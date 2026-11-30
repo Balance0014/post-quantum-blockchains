@@ -1,0 +1,64 @@
+{
+ "date": "2026-11-30",
+ "range": {
+  "from": "2026-11-27",
+  "to": "2026-11-30"
+ },
+ "source": "patrol",
+ "items": [
+  {
+   "date": "2026-11-30",
+   "chain": "bitcoin",
+   "type": "proposal",
+   "stage": null,
+   "en": "Bitcoin: 1 new comment on BIP-362 PR.",
+   "zh": "Bitcoin：BIP-362 PR 新增 1 条评论。",
+   "url": "https://github.com/bitcoin/bips/pull/2294"
+  },
+  {
+   "date": "2026-11-27",
+   "chain": "solana",
+   "type": "code",
+   "stage": null,
+   "en": "Solana: anza-xyz/agave published v4.4.2.",
+   "zh": "Solana：anza-xyz/agave 发布 v4.4.2。",
+   "url": "https://github.com/anza-xyz/agave/releases"
+  },
+  {
+   "date": "2026-11-30",
+   "chain": "qrl",
+   "type": "network",
+   "stage": null,
+   "en": "QRL: network status changed from “running” to “could not be checked”.",
+   "zh": "QRL：网络状态由「运行中」变为「无法核实」。",
+   "url": null
+  },
+  {
+   "date": "2026-11-30",
+   "chain": "quantumcoin",
+   "type": "network",
+   "stage": null,
+   "en": "QuantumCoin: network status changed from “running” to “producing blocks, no code commits in 90 days”.",
+   "zh": "QuantumCoin：网络状态由「运行中」变为「在出块，代码 90 天无提交」。",
+   "url": null
+  },
+  {
+   "date": "2026-11-30",
+   "chain": "ethereum-classic",
+   "type": "network",
+   "stage": null,
+   "en": "Ethereum Classic: network status changed from “running” to “could not be checked”.",
+   "zh": "Ethereum Classic：网络状态由「运行中」变为「无法核实」。",
+   "url": null
+  },
+  {
+   "date": "2026-11-30",
+   "chain": "parano1d",
+   "type": "network",
+   "stage": null,
+   "en": "Parano1d: network status changed from “running” to “could not be checked”.",
+   "zh": "Parano1d：网络状态由「运行中」变为「无法核实」。",
+   "url": null
+  }
+ ]
+}
