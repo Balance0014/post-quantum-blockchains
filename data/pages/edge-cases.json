@@ -12,8 +12,8 @@
   "zh": "难判的几条，我们怎么判"
  },
  "desc": {
-  "en": "How we decide the cases the rules leave open, so you can check them yourself. A few rules need judgment: which category a chain is in, who counts as a core developer, what counts as merged into the official proposal repository, and when code written by a third party counts. The real cases below show how we decide.",
-  "zh": "规则没写死的地方我们怎么判，这一页用真实案例讲清楚，方便你自己复核。需要判断的有几处：一条链归哪一类，谁算核心开发者，什么算合并进官方提案库，第三方写的代码什么时候算数。"
+  "en": "How we decide the cases the rules leave open, so you can check them yourself. A few rules need judgment: which category a chain is in, who counts as a core developer, what counts as merged into the proposal repository, and when code written by a third party counts. The real cases below show how we decide.",
+  "zh": "规则没写死的地方我们怎么判，这一页用真实案例讲清楚，方便你自己复核。需要判断的有几处：一条链归哪一类，谁算核心开发者，什么算合并进提案库，第三方写的代码什么时候算数。"
  },
  "faq": true,
  "sections": [
@@ -31,7 +31,7 @@
      },
      "p": {
       "en": "On 2026-10-19 a Kaspa core developer (the author of KIP-17) opened KIP-22, \"Pay-to-Public-Key-Hash via P2SH\", as a draft pull request (#48) in the official repository, kaspanet/kips. It was not merged on the check date. A different proposal by an outside contributor, also titled \"KIP22\" (#37), is not merged either.",
-      "zh": "2026-10-19，Kaspa 核心开发者（KIP-17 的作者）在官方提案库 kaspanet/kips 提交 KIP-22「Pay-to-Public-Key-Hash via P2SH」草案（拉取请求 #48），到核对日还没合并。另有一位外部贡献者提交的同名、内容不同的「KIP22」（#37），也没合并。"
+      "zh": "2026-10-19，Kaspa 核心开发者（KIP-17 的作者）在提案库 kaspanet/kips 提交 KIP-22「Pay-to-Public-Key-Hash via P2SH」草案（拉取请求 #48），到核对日还没合并。另有一位外部贡献者提交的同名、内容不同的「KIP22」（#37），也没合并。"
      }
     },
     {
@@ -41,7 +41,7 @@
      },
      "p": {
       "en": "Stage 2 needs a proposal merged into the official repository, and an open pull request is not merged, so the core developer's public proposal counts as stage 1, research. The outside contributor's #37 appears on the timeline but sets no stage. KIP-22 also only hides public keys until coins are spent and adds no post-quantum signature, so under rule 2 it could reach stage 2 at most, even once merged.",
-      "zh": "2 档要求提案合并进官方提案库；打开的拉取请求还不算合并，所以核心开发者的公开提案只记 1 档（研究）。外部贡献者的 #37 只放进时间线，不定档。另外，KIP-22 只是把公钥藏到花费时，不带抗量子签名；按规则第 2 条，就算合并了也最多到 2 档。"
+      "zh": "2 档要求提案合并进提案库；打开的拉取请求还不算合并，所以核心开发者的公开提案只记 1 档（研究）。外部贡献者的 #37 只放进时间线，不定档。另外，KIP-22 只是把公钥藏到花费时，不带抗量子签名；按规则第 2 条，就算合并了也最多到 2 档。"
      }
     }
    ]
@@ -60,7 +60,7 @@
      },
      "p": {
       "en": "Cardano's official repository, cardano-foundation/CIPs, has merged two problem statements: CPS-0027 (2026-05-12) and CPS-0030 (2026-08-19). The proposals that would change the protocol are not merged. CIP-0206, which adds ML-DSA and SLH-DSA verification builtins (pull request #1300), is in its last check, and CIP-0197 (#1242) is waiting for its author.",
-      "zh": "Cardano 的官方提案库 cardano-foundation/CIPs 里，已合并两份「问题陈述」：CPS-0027（2026-05-12）和 CPS-0030（2026-08-19）。带协议改动的提案 CIP-0206（ML-DSA 和 SLH-DSA 验签内置函数，拉取请求 #1300）处于最后审查阶段，CIP-0197（#1242）在等作者修改，都还没合并。"
+      "zh": "Cardano 的提案库 cardano-foundation/CIPs 里，已合并两份「问题陈述」：CPS-0027（2026-05-12）和 CPS-0030（2026-08-19）。带协议改动的提案 CIP-0206（ML-DSA 和 SLH-DSA 验签内置函数，拉取请求 #1300）处于最后审查阶段，CIP-0197（#1242）在等作者修改，都还没合并。"
      }
     },
     {
@@ -337,7 +337,7 @@
   }
  ],
  "lede": {
-  "en": "How we decide the cases the rules leave open, so you can check them yourself. A few rules need judgment: which category a chain is in, who counts as a core developer, what counts as merged into the official proposal repository, and when code written by a third party counts. The real cases below show how we decide.",
-  "zh": "规则没写死的地方我们怎么判，这一页用真实案例讲清楚，方便你自己复核。需要判断的有几处：一条链归哪一类，谁算核心开发者，什么算合并进官方提案库，第三方写的代码什么时候算数。"
+  "en": "How we decide the cases the rules leave open, so you can check them yourself. A few rules need judgment: which category a chain is in, who counts as a core developer, what counts as merged into the proposal repository, and when code written by a third party counts. The real cases below show how we decide.",
+  "zh": "规则没写死的地方我们怎么判，这一页用真实案例讲清楚，方便你自己复核。需要判断的有几处：一条链归哪一类，谁算核心开发者，什么算合并进提案库，第三方写的代码什么时候算数。"
  }
 }

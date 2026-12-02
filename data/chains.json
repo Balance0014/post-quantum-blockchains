@@ -67,8 +67,8 @@
      "zh": "主网、Bitcoin Inquisition 29.4 和已合并的 BIP 里都没有抗量子签名。"
     },
     "watch": {
-     "en": "Some coins already show their public key on-chain: old P2PK outputs, reused addresses and Taproot (bc1p) outputs. BIP-360 would add an output type that keeps the key hidden, but it is not a signature scheme.",
-     "zh": "部分币的公钥已经暴露在链上：早期的 P2PK 输出、重复使用的地址，以及 Taproot（bc1p 开头）输出。BIP-360 会新增一种隐藏公钥的输出类型，但它不是签名方案。"
+     "en": "Coins in old P2PK outputs, reused addresses and Taproot (bc1p) outputs already show their public key on-chain.",
+     "zh": "早期 P2PK 输出、重复使用的地址和 Taproot（bc1p 开头）输出里的币，公钥已暴露在链上。"
     },
     "can": {
      "en": "Coins in a P2PKH, P2SH, P2WPKH or P2WSH address that has never been spent from keep their public key off-chain. Not reusing addresses keeps it that way.",
@@ -115,8 +115,8 @@
      "date": "2026-09-18",
      "type": "proposal",
      "grade": "primary",
-     "name": "BIP-362 Output Public Key Exposure Classification (four classes; no consensus change) is proposed as pull request #2294; it is still open.",
-     "zh": "BIP-362 输出公钥暴露分级（分四级，不改共识）以拉取请求 #2294 提出，仍未合并。",
+     "name": "BIP-362 (public-key exposure classes, no consensus change) opened as pull request #2294, still open.",
+     "zh": "BIP-362（公钥暴露分级，不改共识）以拉取请求 #2294 提出，仍未合并。",
      "status": {
       "en": "Open pull request, not merged",
       "zh": "PR 尚未合并"
@@ -1128,8 +1128,8 @@
      "zh": "只有 Nile 测试网启用了 Falcon-512 账户。主网持币人目前没有抗量子选项。"
     },
     "next": {
-     "en": "The independent review that TIP-899's author called planned but not confirmed, then a mainnet governance proposal that switches Falcon-512 on.",
-     "zh": "TIP-899 作者所说「已在计划中，但尚未确定」的独立审计，以及之后在主网启用 Falcon-512 的治理提案。"
+     "en": "An independent review of TIP-899 (planned but not confirmed, per its author), then a mainnet governance proposal to switch Falcon-512 on.",
+     "zh": "TIP-899 的独立审计（作者称已在计划中、尚未确定），之后是在主网启用 Falcon-512 的治理提案。"
     }
    },
    "latest_step": {
@@ -1470,8 +1470,8 @@
      "date": "2026-07-28",
      "type": "mainnet",
      "grade": "primary",
-     "name": "ZIP 258 NU6.3 deployment: mainnet activation height 3,428,143; after activation no new value may enter the Orchard pool, so new shielded value goes to Ironwood",
-     "zh": "ZIP 258 NU6.3 部署：主网激活高度 3,428,143；激活后新资金不能再进入 Orchard 池，新的隐私资金改为进入 Ironwood 池",
+     "name": "ZIP 258: NU6.3 active on mainnet at block 3,428,143; new shielded funds go to Ironwood, not Orchard.",
+     "zh": "ZIP 258：NU6.3 在主网第 3,428,143 号区块激活；新的隐私资金进入 Ironwood 池，不再进入 Orchard 池。",
      "status": {
       "en": "Final; activated on mainnet",
       "zh": "定稿；已在主网激活"
@@ -3762,7 +3762,7 @@
    "last_reviewed": "2026-11-27",
    "migration": {
     "value": "native",
-    "en": "Neptune spends are authorised by hash-preimage locks checked in STARK proofs, with no elliptic-curve signature, so there are no classical-key coins to move.",
+    "en": "Neptune spends are authorized by hash-preimage locks checked in STARK proofs, with no elliptic-curve signature, so there are no classical-key coins to move.",
     "zh": "Neptune 的花费由 STARK 证明中校验的哈希原像锁授权，不用椭圆曲线签名，没有传统密钥下的币需要迁移。",
     "source_url": "https://github.com/Neptune-Crypto/neptune-core/commit/8b155690e8a1d4e29b29e073f6dc6726ed565f1e",
     "grade": "primary",
@@ -5901,8 +5901,8 @@
      "date": "2026-10-26",
      "type": "code",
      "grade": "primary",
-     "name": "neard 2.14.0 released; Universal Accounts, the first post-quantum-capable implicit accounts, are stabilized at protocol version 88.",
-     "zh": "neard 2.14.0 发布；通用账户（首个支持抗量子的隐式账户方案）在协议版本 88 稳定启用。",
+     "name": "neard 2.14.0 released; Universal Accounts (post-quantum-capable implicit accounts) stabilized at protocol version 88.",
+     "zh": "neard 2.14.0 发布；通用账户（支持抗量子的隐式账户）在协议版本 88 稳定启用。",
      "status": {
       "en": "Released; live on mainnet",
       "zh": "已发布；主网已上线"
@@ -7137,8 +7137,8 @@
      "zh": "开发者可以在 Sui 测试网创建 ML-DSA-65 地址并发送测试交易。主网 SUI 目前仍用传统密钥。"
     },
     "next": {
-     "en": "mldsa65_auth switched on in a mainnet protocol version (Sui Foundation target: Q1 2027).",
-     "zh": "主网协议版本打开 mldsa65_auth（Sui 基金会目标：2027 年第一季度）。"
+     "en": "ML-DSA-65 account signatures switched on in a mainnet protocol version (Sui Foundation target: Q1 2027).",
+     "zh": "主网协议版本打开 ML-DSA-65 账户签名（Sui 基金会目标：2027 年第一季度）。"
     }
    },
    "stage_basis": {
@@ -7155,7 +7155,7 @@
      "date": "2025-07-26",
      "type": "research",
      "grade": "official",
-     "name": "Mysten Labs researchers (Baldimtsi, Chalkias, Roy, Sedaghat) publish \"Post-Quantum Readiness in EdDSA Chains\": an EdDSA seed can serve as the witness in a zero-knowledge proof that authorises a new post-quantum key, without changing the address.",
+     "name": "Mysten Labs researchers (Baldimtsi, Chalkias, Roy, Sedaghat) publish \"Post-Quantum Readiness in EdDSA Chains\": an EdDSA seed can serve as the witness in a zero-knowledge proof that authorizes a new post-quantum key, without changing the address.",
      "zh": "Mysten Labs 研究人员（Baldimtsi、Chalkias、Roy、Sedaghat）发表《EdDSA 链的抗量子准备》：用 EdDSA 种子作为零知识证明的见证，授权新的抗量子密钥，无需更换地址。",
      "status": {
       "en": "Research paper (revised 2026-03-20)",
@@ -7222,8 +7222,8 @@
      "date": "2026-11-24",
      "type": "testnet",
      "grade": "primary",
-     "name": "Testnet release testnet-v1.85.1 (Sui protocol version 144). From protocol 143 the protocol config switches on mldsa65_auth (ML-DSA-65 account signatures) on every network except mainnet, so ML-DSA-65 signatures can authorise testnet transfers.",
-     "zh": "测试网版本 testnet-v1.85.1（Sui 协议版本 144）。从协议版本 143 起，协议配置在主网以外的所有网络打开 mldsa65_auth（ML-DSA-65 账户签名），ML-DSA-65 签名可以授权测试网转账。",
+     "name": "Testnet release testnet-v1.85.1 (protocol 144): ML-DSA-65 account signatures are on for every network except mainnet.",
+     "zh": "测试网版本 testnet-v1.85.1（协议版本 144）：主网以外的所有网络已打开 ML-DSA-65 账户签名。",
      "status": {
       "en": "Live on testnet",
       "zh": "测试网已上线"
@@ -12796,8 +12796,8 @@
      "zh": "开发者可以在 Quantumnet 上创建 tz5 账户并发送测试交易；主网 XTZ 仍用传统密钥。"
     },
     "next": {
-     "en": "A protocol proposal that turns tz5_account_enable on for mainnet, passed by governance, would mean stage 4.",
-     "zh": "治理通过一份在主网打开 tz5_account_enable 的协议提案，即到 4 档。"
+     "en": "Governance passes a protocol proposal that turns tz5_account_enable on for mainnet (stage 4).",
+     "zh": "治理通过在主网打开 tz5_account_enable 的协议提案（到 4 档）。"
     }
    },
    "latest_step": {
@@ -14886,7 +14886,7 @@
     "zh": "工作量证明（PoW，KryptoHash）"
    },
    "holder_can_use_today": {
-    "en": "Every transfer is shielded and authorised by a zk-STARK proof built from hash functions; there is no elliptic-curve signature to break.",
+    "en": "Every transfer is shielded and authorized by a zk-STARK proof built from hash functions; there is no elliptic-curve signature to break.",
     "zh": "每笔转账都是隐私转账，由基于哈希函数的 zk-STARK 证明授权，没有椭圆曲线签名可被攻破。"
    },
    "note": {
@@ -14895,7 +14895,7 @@
    },
    "four": {
     "today": {
-     "en": "Every transfer is shielded and authorised by a zk-STARK proof built from hash functions; there is no elliptic-curve signature to break.",
+     "en": "Every transfer is shielded and authorized by a zk-STARK proof built from hash functions; there is no elliptic-curve signature to break.",
      "zh": "每笔转账都是隐私转账，由基于哈希函数的 zk-STARK 证明授权，没有椭圆曲线签名可被攻破。"
     },
     "watch": {
@@ -15009,7 +15009,7 @@
    "last_reviewed": "2026-12-02",
    "migration": {
     "value": "native",
-    "en": "Genoryn spends are authorised by zk-STARK proofs with no signature field since the November 2026 genesis, so there are no classical-key coins to move.",
+    "en": "Genoryn spends are authorized by zk-STARK proofs with no signature field since the November 2026 genesis, so there are no classical-key coins to move.",
     "zh": "自 2026 年 11 月创世起，Genoryn 的花费由 zk-STARK 证明授权，没有签名字段，没有传统密钥下的币需要迁移。",
     "source_url": "https://github.com/genoryn/genoryn/blob/6b985fa038fdfb6f05c98cfe3745b85e74b8460c/crates/krypton-core/src/consensus.rs#L257-L272",
     "grade": "primary",

@@ -10,8 +10,9 @@ sees before any script runs). For every page, in both languages:
      or 90 characters (English pages). Text inside tables, charts (svg), menus, buttons and form fields, and the "ⓘ" definition
      popovers (they are attributes, not page text) does not count.
   3. Judgment words, listed with where they occur; they are only reported, never counted against the limits.
---report prints everything and always exits 0 (used in CI for now). --strict exits 1 when any page has a repeated sentence or a
-long block over the limits.
+--report prints everything and always exits 0. --strict exits 1 when any page has a repeated sentence or a long block over the
+limits. --baseline FILE (used in CI) exits 1 when a page has more long blocks or more repeated sentences than FILE records for it,
+so the text can only get shorter; after a pass that shortens pages, record the new counts with --write-baseline FILE.
 """
 import argparse
 import collections
@@ -111,6 +112,8 @@ def main():
     g = ap.add_mutually_exclusive_group()
     g.add_argument('--report', action='store_true', help='print the counts and always exit 0 (default)')
     g.add_argument('--strict', action='store_true', help='exit 1 when a page has a repeated sentence or a block over the limit')
+    ap.add_argument('--baseline', help='fail when a page has more long blocks or repeated sentences than this JSON file records')
+    ap.add_argument('--write-baseline', help='write the counts of this run to this JSON file')
     args = ap.parse_args()
     site = Path(args.site)
     if not (site / 'index.html').exists():
@@ -123,6 +126,10 @@ def main():
     else:
         rels = DEFAULT_PAGES
     over, total_long, total_rep = 0, 0, 0
+    counts, base = {}, None
+    if args.baseline:
+        import json
+        base = json.loads(Path(args.baseline).read_text(encoding='utf-8'))
     jtotal = collections.Counter()
     print(f'limits: explanation blocks over {LIMIT["zh"]} characters (zh) / {LIMIT["en"]} (en); repeated sentences of {MIN_REPEAT}+ characters\n')
     print(f'{"page":34} {"lang":4} {"blocks":>6} {"chars":>6} {"long":>5} {"repeat":>6} {"judgment words":>14}')
@@ -137,6 +144,7 @@ def main():
                 jtotal[(lang, w)] += len(v)
             total_long += len(r['long']); total_rep += len(r['repeated'])
             over += bool(r['long'] or r['repeated'])
+            counts[f'{lang} /{rel}'] = {'long': len(r['long']), 'repeated': len(r['repeated'])}
             print(f'{("/" + rel):34} {lang:4} {r["blocks"]:>6} {r["chars"]:>6} {len(r["long"]):>5} {len(r["repeated"]):>6} {nj:>14}')
             if args.verbose:
                 for t in r['long']:
@@ -147,6 +155,19 @@ def main():
                     print(f'    word "{w}" x{len(v)}: ' + ' | '.join(v[:4]))
     print(f'\ntotal: {total_long} long blocks, {total_rep} repeated sentences, on {over} page(s) over the limits')
     print('judgment words across the pages checked (report only): ' + ', '.join(f'{l}:{w}={n}' for (l, w), n in sorted(jtotal.items())))
+    if args.write_baseline:
+        import json
+        Path(args.write_baseline).write_text(json.dumps(counts, indent=1, sort_keys=True) + '\n', encoding='utf-8')
+        print(f'baseline written to {args.write_baseline}')
+    if base is not None:
+        worse = [f'{k}: {kind} {v[kind]} > {base[k][kind]}' for k, v in counts.items() if k in base
+                 for kind in ('long', 'repeated') if v[kind] > base[k][kind]]
+        for w in worse:
+            print('MORE THAN THE BASELINE ' + w)
+        if worse:
+            print(f'FAILED: text got denser than {args.baseline}; shorten it, or record a reviewed new baseline with --write-baseline')
+            return 1
+        print(f'no page is denser than {args.baseline}')
     if args.strict and over:
         print('FAILED (--strict)')
         return 1

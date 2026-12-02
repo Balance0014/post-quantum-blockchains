@@ -246,8 +246,8 @@ def merge_grok(path, now=None, dry=False):
         if 'ai_only_removed' in c:
             was, now_n = c['ai_only_removed'], c['ai_only_removed'] + removed
             c['ai_only_removed'] = now_n
-            c['en'] = c['en'].replace(f'Removed {was} posts that matched only the query', f'Removed {now_n} posts that matched only the query')
-            c['zh'] = c['zh'].replace(f'全文没有任何量子词的 {was} 条', f'全文没有任何量子词的 {now_n} 条')
+            c['en'] = c['en'].replace(f'Removed {was:,} posts that matched only the query', f'Removed {now_n:,} posts that matched only the query')
+            c['zh'] = c['zh'].replace(f'全文没有任何量子词的 {was:,} 条', f'全文没有任何量子词的 {now_n:,} 条')
             write(SUMMARY, zh_punct(sm))
 
 

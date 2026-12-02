@@ -3173,6 +3173,10 @@ function renderOfficial() {
     else if (y) { mark(y); const yy = +y.dataset.year;
       panel.innerHTML = `<p class="of-yh"><b>${esc(L("of_year")(yy, docsFor(yy).length))}</b></p>` + docsFor(yy).map(({ it, i }) => `<div class="of-d"><p class="of-meta"><span class="mono">${esc(fmtDate(it.date))}</span> · <b>${esc(T(it.body))}</b></p><p class="of-pt">${esc(T(it.point))}</p>${it.sched.filter((r) => r.say.en.includes(String(yy))).map((r) => `<p class="note-small">${esc(T(r.cat))}${CO()}${esc(T(r.say))}</p>`).join("")}<a href="#of-${i}">${esc(L("of_list_h"))} ↓</a> · <a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(L("of_open"))} ↗</a></div>`).join(""); }
   });
+  /* the panels open on the next deadline from today, so they are never empty */
+  const nextIx = (arr, d) => { const i = arr.findIndex((x) => (d(x) || "") >= D.asof); return i < 0 ? arr.length - 1 : i; };
+  const n0 = document.querySelector(`.of-axis [data-day="${nextIx(days, (x) => x.date)}"]`); if (n0) n0.click();
+  const l0 = lp && document.querySelector(`.ld-grid [data-ld="${nextIx(nodes, (x) => x.date || (x.year ? x.year + "-12-31" : ""))}"]`); if (l0) l0.click();
   document.querySelector(".of-filter").addEventListener("click", (e) => {
     const b = e.target.closest("[data-ofc]"); if (!b) return; const k = b.dataset.ofc;
     document.querySelectorAll("[data-ofc]").forEach((z) => z.setAttribute("aria-pressed", String(z === b)));

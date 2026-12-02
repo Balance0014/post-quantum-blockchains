@@ -31,8 +31,8 @@ jobs:
         run: python3 -B scripts/rank.py --check
       - name: The website builds; Chinese pages use full-width punctuation; no banned words; every internal link resolves
         run: python3 -B scripts/build_site.py --out _site
-      - name: Text density per page (repeated sentences, long explanation blocks, judgment words), report only; --strict is not on yet (scripts/density.py)
-        run: python3 -B scripts/density.py --site _site --report
+      - name: Text density per page (long explanation blocks, repeated sentences) is no higher than the recorded baseline (scripts/density.py, tests/density_baseline.json)
+        run: python3 -B scripts/density.py --site _site --all --baseline tests/density_baseline.json
       - name: The weekly changes page, built from a fixture issue, lists its changes and the new X posts (tests/test_changes_page.py)
         run: python3 -B tests/test_changes_page.py
       - name: The attention merge (a Grok reply: complete UTC days only, ai_only taken off, days replaced and listed) on a fixture (tests/test_attention_merge.py)
