@@ -91,4 +91,4 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh issue create --title "Monthly re-check $(date -u +%Y-%m)" --body "Re-check every row of data/chains.json against its sources (rules: docs/stages.md) and update last_reviewed. Classify any coin that scripts/rank.py lists as new to the top 100: add it to chains.json or to not_listed with a reason. Check that every source link still opens."
+          gh issue create --title "Monthly re-check $(date -u +%Y-%m)" --body "Re-check every row of data/chains.json against its sources (rules: docs/stages.md) and update last_reviewed. Classify any coin that scripts/rank.py lists as new to the market-cap top TOP_N (set in scripts/rank.py): add it to chains.json or to not_listed with a reason. Check that every source link still opens."

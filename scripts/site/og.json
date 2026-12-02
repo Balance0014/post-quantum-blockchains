@@ -1,1 +1,1 @@
-{"chains": 68, "reviewed": "2026-12-02", "by_stage": [14, 20, 6, 2, 7, 19], "top_by_stage": [14, 20, 4, 2, 3, 0], "langs": ["en", "zh"], "width": 1200, "height": 630}
+{"chains": 103, "reviewed": "2026-12-02", "by_stage": [34, 26, 10, 3, 7, 23], "top_by_stage": [34, 26, 6, 3, 4, 0], "native": 23, "top_n": 200, "langs": ["en", "zh"], "width": 1200, "height": 630}

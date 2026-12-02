@@ -27,14 +27,14 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July",
 WORDS = {
     "en": {"brand": "POST-QUANTUM BLOCKCHAINS", "by": "by Balance Zhao · @balance0014",
            "h1": "Which blockchains can sign with <em>post-quantum keys</em> today?",
-           "cap": "The %d largest blockchains, by stage 0 to 5",
+           "cap": "The %d largest blockchains (CoinGecko top %d), by stage 0 to 5",
            "stages": ["Nothing public", "Research", "Formal proposal", "Testnet", "Mainnet opt-in", "Default"],
-           "k_lead": "largest chains offer it on mainnet", "k_all": "chains tracked", "k_date": "data as of"},
+           "k_lead": "largest chains offer it on mainnet", "k_all": "post-quantum native chains", "k_date": "data as of"},
     "zh": {"brand": "抗量子区块链进度表", "by": "作者 Balance Zhao · @balance0014",
            "h1": "哪些区块链今天已能用<em>抗量子签名</em>？",
-           "cap": "市值最大的 %d 条区块链，按 0 到 5 档",
+           "cap": "市值前 %2$d 的 %1$d 条链，按 0 到 5 档",
            "stages": ["无公开进展", "仅有研究", "已有正式提案", "仅限测试网", "主网可选用", "默认抗量子"],
-           "k_lead": "条大链主网已能用", "k_all": "条链已收录", "k_date": "数据截至"},
+           "k_lead": "条大链主网已能用", "k_all": "条原生抗量子链", "k_date": "数据截至"},
 }
 
 
@@ -43,10 +43,16 @@ def load():
     the same "largest chains" cut-off (data/market_cap.json "top") and the same single "data as of" date."""
     import build_site as B
     data, mc, mcap_date, checked, views = B.site_views()
-    top = [v for v in views if v['rank'] is not None]
-    return {"chains": len(views), "reviewed": B.data_as_of(views, checked),
+    top = [v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade']
+    return {"chains": len(views), "reviewed": B.data_as_of(views, checked), "top_n": B.TOP_N,
+            "native": sum(1 for v in views if v['category'] == 'native'),
             "by_stage": [sum(1 for v in views if v["stage"] == s) for s in range(6)],
             "top_by_stage": [sum(1 for v in top if v["stage"] == s) for s in range(6)]}
+
+
+def cap(fmt, n, top_n):
+    """The caption over the bar: how many chains it counts and the market-cap cut-off (TOP_N in scripts/rank.py)."""
+    return fmt.replace("%2$d", str(top_n)).replace("%1$d", str(n)) if "%2$d" in fmt else fmt % (n, top_n)
 
 
 def pretty(iso, lang="en"):
@@ -102,8 +108,8 @@ h1 em{font-style:normal;color:#b0a8fc}
 <div class="legend">%s</div>
 <div class="kpis"><div class="k lead"><b>%d<small>/%d</small></b><span>%s</span></div>
 <div class="k"><b>%d</b><span>%s</span></div><div class="k"><b>%s</b><span>%s</span></div></div>
-""" % (W, H, lang, glyph, w["brand"], "/zh" if lang == "zh" else "", w["by"], w["h1"], w["cap"] % n_top, segs, legend,
-       usable, n_top, w["k_lead"], info["chains"], w["k_all"], pretty(info["reviewed"], lang), w["k_date"])
+""" % (W, H, lang, glyph, w["brand"], "/zh" if lang == "zh" else "", w["by"], w["h1"], cap(w["cap"], n_top, info["top_n"]), segs, legend,
+       usable, n_top, w["k_lead"], info["native"], w["k_all"], pretty(info["reviewed"], lang), w["k_date"])
 
 
 def check(info):
@@ -113,7 +119,7 @@ def check(info):
     except (OSError, ValueError):
         old = {}
     missing = [os.path.basename(p) for p in OUT_PNG.values() if not os.path.exists(p)]
-    if missing or old.get("langs") != sorted(OUT_PNG) or any(old.get(k) != info[k] for k in ("chains", "reviewed", "by_stage", "top_by_stage")):
+    if missing or old.get("langs") != sorted(OUT_PNG) or any(old.get(k) != info.get(k) for k in ("chains", "reviewed", "by_stage", "top_by_stage", "native", "top_n")):
         print("og image is out of date (have %s/%s, data says %s/%s). Run: python3 scripts/og_image.py"
               % (old.get("chains"), old.get("reviewed"), info["chains"], info["reviewed"]))
         return 1
@@ -149,7 +155,7 @@ def render(info):
         shoot(info, lang, png)
     with open(OUT_JSON, "w", encoding="utf-8") as f:
         json.dump({"chains": info["chains"], "reviewed": info["reviewed"], "by_stage": info["by_stage"],
-                   "top_by_stage": info["top_by_stage"], "langs": sorted(OUT_PNG), "width": W, "height": H}, f)
+                   "top_by_stage": info["top_by_stage"], "native": info["native"], "top_n": info["top_n"], "langs": sorted(OUT_PNG), "width": W, "height": H}, f)
         f.write("\n")
 
 

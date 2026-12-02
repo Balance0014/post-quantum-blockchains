@@ -112,9 +112,9 @@ def site_summary_en():
     x, k, n = h['x'], len(h['usable_top']), h['all']
     names = and_list([u['en'] for u in h['usable_top']]) if k else ''
     return '\n'.join([f"Data as of {long_date(h['checked'])}:", '',
-        f"- Of the {h['top']} largest blockchains (CoinGecko top 100 with their own network), **{k}** {'lets' if k == 1 else 'let'} holders use a post-quantum signature on mainnet today{': ' + names if k else ''}.",
+        f"- Of the {h['top']} largest blockchains (chains that need upgrading in the CoinGecko top {h['top_n']}, with their own network), **{k}** {'lets' if k == 1 else 'let'} holders sign with post-quantum keys on mainnet today{': ' + names if k else ''}; **{h['cats']['native']}** post-quantum native chains have done so by default since genesis.",
         f"- Of all **{n}** chains tracked, **{h['use']}** {'offers' if h['use'] == 1 else 'offer'} post-quantum signatures on mainnet ({h['default']} by default, {h['optin']} opt-in).",
-        f"- **{x['chains']}** of the {n} had an official account or a core figure post about their quantum plans on X in the last {x['days']} days ({x['posts']} original {'post' if x['posts'] == 1 else 'posts'}, each checked): [see the posts]({SITE}x/)."])
+        f"- **{x['posts']}** original {'post' if x['posts'] == 1 else 'posts'} on X in the last {x['days']} days in which official accounts or core figures talk about their chain's quantum plans, from {x['chains']} of the {n} chains, each checked: [see the posts]({SITE}x/)."])
 
 def site_summary_zh():
     h = site_headline()
@@ -122,9 +122,9 @@ def site_summary_zh():
     d = date.fromisoformat(h['checked'])
     names = '：' + '、'.join(u['zh'] for u in h['usable_top']) if k else ''
     return '\n'.join([f'数据截至 {d.year} 年 {d.month} 月 {d.day} 日：', '',
-        f"- 市值最大的 {h['top']} 条区块链（CoinGecko 市值前 100 中有自己网络的）里，今天有 **{k}** 条能让持币人在主网上使用抗量子签名{names}。",
+        f"- 市值前 {h['top_n']} 的 {h['top']} 条链（CoinGecko 市值前 {h['top_n']} 中有自己网络、需要升级的链）里，今天有 **{k}** 条能让持币人在主网用上抗量子签名{names}；另有 **{h['cats']['native']}** 条原生抗量子链，从创世起就默认使用。",
         f"- 收录的全部 **{n}** 条链里，主网已能用抗量子签名的有 **{h['use']}** 条（默认 {h['default']} 条、可选 {h['optin']} 条）。",
-        f"- {n} 条里有 **{x['chains']}** 条，近 {x['days']} 天有官方号或核心人物在 X 上谈抗量子（{x['posts']} 条原帖，逐条核对）：[看 X 上的讨论]({SITE}zh/x/)。"])
+        f"- 近 {x['days']} 天有 **{x['posts']}** 条 X 原帖是官方号或核心人物在谈抗量子，来自 {n} 条里的 {x['chains']} 条链，逐条核对：[看 X 上的讨论]({SITE}zh/x/)。"])
 
 def summary_en(projects):
     g, n = groups(projects), len(projects)

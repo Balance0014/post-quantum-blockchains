@@ -76,6 +76,46 @@
   "minima": {
    "en": "Burning is left unverified: the whitepaper describes a burn that users choose to make, not a standing protocol rule.",
    "zh": "销毁记为未核实：白皮书描述的是用户自愿的销毁，不是协议的固定规则。"
+  },
+  "flare": {
+   "en": "FIP.16 changes are rolled out in phases (some need a hard fork); the page lists the 3% rate as a target, so the live rate may still be 5%.",
+   "zh": "FIP.16 的改动分阶段生效（部分需要硬分叉）；页面把 3% 写成目标，所以当前实际的发行率可能仍是 5%。"
+  },
+  "vechain": {
+   "en": "The vechain/docs repository was last updated in 2022 and still calls the consensus proof of authority; the thor node code and docs describe the newer staking-based validator set. The fee split after Hayabusa was not re-verified.",
+   "zh": "vechain/docs 仓库最后更新于 2022 年，仍把共识称为权威证明；thor 节点代码和文档描述的是较新的、基于质押的验证者集合。Hayabusa 之后的手续费分配没有重新核实。"
+  },
+  "aptos": {
+   "en": "No maximum supply is stated on the Aptos pages we read, so supply_cap is left empty rather than confirmed as none.",
+   "zh": "我们读到的 Aptos 页面没有写最大供应量，所以供应上限留空，不代表确认没有上限。"
+  },
+  "terra-classic": {
+   "en": "Chain parameters were read from a community node (publicnode), not an official endpoint; parameters can change by governance.",
+   "zh": "链参数读自社区节点（publicnode），不是官方接口；参数可以经治理修改。"
+  },
+  "tezos": {
+   "en": "The docs read are the development (alpha) protocol pages, which may differ from the protocol live on mainnet.",
+   "zh": "读到的是开发中（alpha）协议的文档，可能和主网上正在运行的协议不同。"
+  },
+  "plasma": {
+   "en": "The docs say inflation is not live yet, so the current supply may equal the initial 10 billion; the schedule is a plan that validators can later change by vote.",
+   "zh": "文档说通胀尚未开启，所以当前供应量可能仍等于初始的 100 亿；发行计划是一份方案，之后验证者可以投票修改。"
+  },
+  "gnosis": {
+   "en": "GNO secures consensus but fees are paid in xDAI; the burn field describes the xDAI base fee.",
+   "zh": "GNO 用于共识质押，但手续费用 xDAI 支付；销毁一项说的是 xDAI 的基础费用。"
+  },
+  "stable": {
+   "en": "Gas is paid in USDT0, so STABLE is listed for staking and consensus only.",
+   "zh": "Gas 用 USDT0 支付，所以 STABLE 只列质押和共识用途。"
+  },
+  "fetch-ai": {
+   "en": "FET also exists as an ERC-20 token on Ethereum; this entry covers the native afet coin of the Fetch.ai mainnet. Gas payment in afet was confirmed from a mainnet transaction fee (15000000afet) and the chain registry, not from a documentation sentence.",
+   "zh": "FET 在以太坊上也有 ERC-20 代币；这一条说的是 Fetch.ai 主网的原生币 afet。用 afet 付 gas 是从一笔主网交易的手续费（15000000afet）和链注册表确认的，不是来自文档里的一句话。"
+  },
+  "kite-2": {
+   "en": "The tokenomics page was written before mainnet and describes some utility as planned; mainnet itself is confirmed live by the public RPC and the mainnet information page.",
+   "zh": "代币经济页写于主网上线之前，部分用途写的是计划；主网本身已由公开 RPC 和主网信息页确认上线。"
   }
  }
 }

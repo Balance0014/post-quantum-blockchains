@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """Refresh the market-cap rank list used to pick "the largest blockchains".
 
-Writes data/market_cap.json: CoinGecko's top N coins by market cap (N = 100 unless --top says otherwise; the file
-records it, and later runs keep it), keeping only rank, id, symbol
+Writes data/market_cap.json: CoinGecko's top TOP_N coins by market cap (TOP_N below is the one place the site's
+"largest blockchains" cut-off is set: the home page, the share image, llms.txt and validate.py all read it), keeping only rank, id, symbol
 and name (no prices). Then checks that every coin in that list is either tracked in data/chains.json
 (by coingecko_id) or listed in chains.json "not_listed" with the reason it is left out.
 
 Usage:
   python3 scripts/rank.py            fetch, write data/market_cap.json, report unclassified coins
-  python3 scripts/rank.py --top 200  the same for the top 200 (CoinGecko returns up to 250 in one page)
   python3 scripts/rank.py --check    only check the current data/market_cap.json (no network)
 Exit code 1 when a top-N coin is neither tracked nor listed as left out, so a person decides.
 """
@@ -23,6 +22,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+TOP_N = 200  # how many of the largest coins by market cap are checked (CoinGecko returns up to 250 in one page)
 URL = 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page={n}&page=1&sparkline=false'
 CTX = ssl.create_default_context(cafile='/etc/ssl/cert.pem') if os.path.exists('/etc/ssl/cert.pem') else ssl.create_default_context()
 
@@ -48,16 +48,13 @@ def unclassified(market, chains):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true')
-    ap.add_argument('--top', type=int, help='how many of the largest coins to list (default: as the current file says, else 100)')
     args = ap.parse_args()
     out = ROOT / 'data/market_cap.json'
     old = json.loads(out.read_text(encoding='utf-8')) if out.exists() else {}
     if args.check:
         market = old
     else:
-        n = args.top or old.get('top') or 100
-        if not 1 <= n <= 250:
-            sys.exit('--top must be between 1 and 250 (one CoinGecko page)')
+        n = TOP_N
         rows = fetch(n)
         if len(rows) < n:
             sys.exit(f'CoinGecko returned {len(rows)} coins, expected {n}')
@@ -73,6 +70,9 @@ def main():
     chains = json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))
     missing = unclassified(market, chains)
     top = market.get('top') or len(market['coins'])
+    if top != TOP_N:
+        print(f'market_cap.json lists the top {top}, but TOP_N is {TOP_N}. Run: python3 scripts/rank.py')
+        return 1
     print(f"market_cap.json: {len(market['coins'])} coins, queried {market['queried_at_utc']}")
     if missing:
         print(f'{len(missing)} top-{top} coin(s) are neither tracked in chains.json nor listed in not_listed:')

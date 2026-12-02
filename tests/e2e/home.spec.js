@@ -82,11 +82,11 @@ test.describe('Home', () => {
     await openFilters(page, phone);
     const more = page.locator('details.moref');
     await expect(more).not.toHaveAttribute('open', '');
-    await expect(page.locator('.fbtn[data-k="scope"]').first()).toBeVisible();
+    await expect(page.locator('.fbtn[data-k="cat"]').first()).toBeVisible();
     await expect(page.locator('.fbtn[data-k="stage"]').first()).toBeVisible();
-    await expect(page.locator('.fbtn[data-k="design"]').first()).toBeHidden();
+    await expect(page.locator('.fbtn[data-k="ss"]').first()).toBeHidden();
     await more.locator('summary').click();
-    await expect(page.locator('.fbtn[data-k="design"]').first()).toBeVisible();
+    await expect(page.locator('.fbtn[data-k="ss"]').first()).toBeVisible();
     await more.locator('summary').click();
     await expect(more).not.toHaveAttribute('open', '');
   });
@@ -146,18 +146,19 @@ test.describe('Home', () => {
 
   test('Filters: active filter chips remove one filter or all', async ({ page, phone }) => {
     await openFilters(page, phone);
-    await page.locator('.fbtn[data-k="scope"][data-v="top"]').click();
+    await page.locator('.fbtn[data-k="cat"][data-v="needs_upgrade"]').click();
     await closeFilters(page, phone);
     await page.fill('#q', 'a');
     await expect(page.locator('#active [data-unset]').first()).toBeVisible();
     await page.locator('#active [data-unset="q"]').click();
     await expect(page.locator('#q')).toHaveValue('');
-    expect(hash(page)).toContain('scope=top');
+    expect(hash(page)).toContain('cat=needs_upgrade');
     const clear = page.locator('#active [data-clear]');
-    if (await clear.count()) { await clear.click(); expect(hash(page)).not.toContain('scope='); }
+    if (await clear.count()) { await clear.click(); expect(hash(page)).not.toContain('cat='); }
   });
 
-  test('Stage bars filter the table, a second press clears it', async ({ page }) => {
+  test('Stage bars filter the table, a second press clears it', async ({ page, phone }) => {
+    await unfold(page, phone, '#fig-stages');
     const bar = page.locator('.stack button[data-stage="1"]');
     await bar.click();
     expect(hash(page)).toContain('stage=1');
@@ -166,9 +167,10 @@ test.describe('Home', () => {
     expect(hash(page)).not.toContain('stage=1');
   });
 
-  test('Stage legend buttons filter the table', async ({ page }) => {
+  test('Stage legend buttons filter the table', async ({ page, phone }) => {
     const n = await page.locator('.legend6 button[data-stage]').count();
     for (let i = 0; i < n; i++) {
+      await unfold(page, phone, '#fig-stages');
       const b = page.locator('.legend6 button[data-stage]').nth(i);
       if (await b.isDisabled()) continue; // a stage no chain has reached yet: nothing to filter
       const st = await b.getAttribute('data-stage');
@@ -360,11 +362,39 @@ test.describe('Home', () => {
   });
 });
 
+test.describe('Categories', () => {
+  test('Two entry cards, one per category, each count from the data; each opens the table on its category', async ({ page, u, request }) => {
+    const all = (await (await request.get(u('data/chains.json'))).json()).chains;
+    const native = all.filter((c) => c.kind === 'native' && c.network_status === 'mainnet').length;
+    await page.goto(u(''));
+    await expect(page.locator('.entries .entry')).toHaveCount(2);
+    await expect(page.locator('.entry.en-nat .en-p')).toContainText(String(native));
+    for (const cat of ['needs_upgrade', 'native']) {
+      await page.locator(`.entry .en-go[data-cat="${cat}"]`).click();
+      expect(hash(page)).toContain(`cat=${cat}`);
+      const ids = await rows(page).evaluateAll((rs) => rs.map((r) => r.dataset.id));
+      expect(ids.length).toBeGreaterThan(0);
+      const want = all.filter((c) => (cat === 'native' ? c.kind === 'native' && c.network_status === 'mainnet' : c.kind === 'upgrading' && c.network_status === 'mainnet')).map((c) => c.id);
+      for (const id of ids) expect(want, `${id} belongs to ${cat}`).toContain(id);
+      await page.goto(u(''));
+    }
+  });
+
+  test('The four values link to the method and about pages', async ({ page, u }) => {
+    await page.goto(u(''));
+    const links = page.locator('.values a');
+    await expect(links).toHaveCount(4);
+    const hrefs = await links.evaluateAll((as) => as.map((a) => new URL(a.href).pathname));
+    expect(hrefs.filter((h) => h.endsWith('/method/')).length).toBe(2);
+    expect(hrefs.filter((h) => h.endsWith('/about/')).length).toBe(2);
+  });
+});
+
 test.describe('Phone first', () => {
   test.beforeEach(async ({ page, u, phone }) => { test.skip(!phone, 'phone layout'); await page.goto(u('')); });
 
-  test('First screen: the answer, the coin search (no separate button) and the largest coins', async ({ page }) => {
-    for (const sel of ['h1', '#check-q', '.hot .hot-c >> nth=0']) await expect(page.locator(sel)).toBeInViewport();
+  test('First screen: the mission, the answer and the coin search (no separate button)', async ({ page }) => {
+    for (const sel of ['.hero .mission', 'h1', '#check-q']) await expect(page.locator(sel)).toBeInViewport();
     await expect(page.locator('#check button[type=submit]')).toBeHidden();
     await page.locator('#check-q').fill('eth');
     await expect(page.locator('#check-l [role=option]').first()).toBeVisible();
@@ -387,7 +417,7 @@ test.describe('Phone first', () => {
   });
 
   test('Filters open in a bottom sheet with counts; the legend is inside; "Show N" and Escape close it', async ({ page }) => {
-    await expect(page.locator('.fbtn[data-k="scope"]').first()).toBeHidden();
+    await expect(page.locator('.fbtn[data-k="cat"]').first()).toBeHidden();
     await page.locator('#fopen').click();
     const sheet = page.locator('#fsheet');
     await expect(sheet).toHaveAttribute('role', 'dialog');

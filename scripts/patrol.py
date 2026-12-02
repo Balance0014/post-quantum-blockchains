@@ -39,6 +39,7 @@ WINDOW_DAYS = 90
 # Public endpoints often sit behind load balancers, and a lagging backend can answer with an old block. Each probe is
 # read at least twice, a few seconds apart, and a third time when the two reads disagree; the highest block wins.
 READS_MIN, READS_MAX, READ_GAP_S = 2, 3, 3
+HEIGHT_ONLY_WAIT_S = 120  # endpoints with a block count but no block time (network.probe.height_only)
 
 CTX = ssl.create_default_context()
 if os.path.exists('/etc/ssl/cert.pem'):  # macOS Python ships without a CA bundle
@@ -134,6 +135,9 @@ def fill(template, values):
     return template
 
 
+TIME_FMTS = ('iso', 'iso_space', 's', 'ms', 'us', 'ns', 'hex_s', 'hex_ms', 'ripple')
+
+
 def parse_time(v, fmt):
     if fmt == 'iso':
         s = str(v).replace('Z', '+00:00')
@@ -142,7 +146,7 @@ def parse_time(v, fmt):
         return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
     if fmt == 'iso_space':  # "2026-11-27 11:40:12", UTC
         return datetime.strptime(str(v), '%Y-%m-%d %H:%M:%S').replace(tzinfo=timezone.utc)
-    n = {'s': lambda x: float(x), 'ms': lambda x: float(x) / 1e3, 'ns': lambda x: float(x) / 1e9,
+    n = {'s': lambda x: float(x), 'ms': lambda x: float(x) / 1e3, 'us': lambda x: float(x) / 1e6, 'ns': lambda x: float(x) / 1e9,
          'hex_s': lambda x: int(x, 16), 'hex_ms': lambda x: int(x, 16) / 1e3,
          'ripple': lambda x: float(x) + 946684800}[fmt](v)
     return datetime.fromtimestamp(n, timezone.utc)
@@ -162,12 +166,14 @@ def latest_block(probe):
             values[key] = pick(obj, path, raw)
     h = values['height']
     height = int(h, 16) if spec.get('height_fmt') == 'hex' else int(float(h))
-    return height, parse_time(values['time'], spec.get('time_fmt', 's'))
+    return height, (parse_time(values['time'], spec.get('time_fmt', 's')) if 'time' in values else None)
 
 
 def read_probe(probe):
     """Read the newest block READS_MIN to READS_MAX times and keep the highest. Returns the block, the time of the read
     that returned it, and every height seen, so a lagging backend shows up in network.json."""
+    if probe.get('height_only'):
+        return read_height_only(probe)
     reads, err = [], None
     for i in range(READS_MAX):
         if i:
@@ -185,6 +191,23 @@ def read_probe(probe):
     return {'ok': True, 'height': h, 'time_utc': iso(t), 'queried_at_utc': iso(q),
             'age_minutes': round(max(0.0, (q - t).total_seconds() / 60), 1), 'source': probe['url'],
             'reads': len(reads), 'heights_seen': sorted({r[0] for r in reads})}
+
+
+def read_height_only(probe):
+    """An endpoint that gives a block count but no block time: read it, wait HEIGHT_ONLY_WAIT_S, read again. A higher
+    count means a block was added after the first read, so the first read's time is the newest block's earliest possible
+    time (its age is overstated by at most the wait). No rise is not a stopped chain: the read fails and the status is
+    could not check, since one source never marks a chain stopped."""
+    h1, _ = latest_block(probe)
+    q1 = now_utc()
+    time.sleep(HEIGHT_ONLY_WAIT_S)
+    h2, _ = latest_block(probe)
+    q2 = now_utc()
+    if h2 <= h1:
+        raise RuntimeError(f'block count did not rise in {HEIGHT_ONLY_WAIT_S} s ({h1} then {h2}); the endpoint gives no block time')
+    return {'ok': True, 'height': h2, 'time_utc': iso(q1), 'queried_at_utc': iso(q2),
+            'age_minutes': round((q2 - q1).total_seconds() / 60, 1), 'source': probe['url'],
+            'reads': 2, 'heights_seen': [h1, h2], 'height_only': True}
 
 
 def threshold_minutes(chain):

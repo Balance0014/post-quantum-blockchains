@@ -12,6 +12,7 @@ Usage: python3 scripts/build_site.py [--out _site] [--base /post-quantum-blockch
 """
 import argparse
 import embeds
+from rank import TOP_N
 import csv
 import io
 import hashlib
@@ -427,7 +428,19 @@ def short_url(u, n=72):
     return s if len(s) <= n else s[:n // 2 - 1] + '…' + s[-(n // 2 - 1):]
 
 
+# The three categories the whole site uses, from two facts and nothing else (not the stage, not the market cap):
+# is there a mainnet, and did that mainnet start with post-quantum signatures by default (docs/stages.md, "Categories").
+CATEGORIES = ('needs_upgrade', 'native', 'pre_mainnet')
+
+
+def category_of(c):
+    if c['network_status'] != 'mainnet':
+        return 'pre_mainnet'
+    return 'native' if c['kind'] == 'native' else 'needs_upgrade'
+
+
 def group_of(c, rank):
+    """Legacy field kept in the API and CSV for existing users (use category): top, optin, native or early."""
     if c['network_status'] != 'mainnet':
         return 'early'
     if c['kind'] == 'native':
@@ -519,7 +532,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
                         branch=got.get('branch'), bots=got.get('bot_commits_90d'), q=(got.get('queried_at_utc') or n.get('block', {}).get('queried_at_utc') or net.get('checked_at_utc')))
         code['also'] = [{'repo': a['repo'], 'c90': a.get('commits_90d')} for a in n.get('code_also', []) if 'error' not in a]
     rank = ranks.get(c.get('coingecko_id')) if ranks else c.get('mcap_rank')
-    if rank is not None and rank > 100:
+    if rank is not None and rank > TOP_N:
         rank = None
     srcs = []
     for s in c.get('sources') or []:
@@ -541,7 +554,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'id': c['id'], 'name': c['name'], 'zh_name': c.get('zh_name'), 'ticker': c['ticker'], 'kind': c['kind'],
         'icon': (ICONS / f"{c['id']}.png").exists(),
         'aliases': c.get('aliases') or [], 'pinyin': c.get('pinyin') or [],
-        'group': group_of(c, rank), 'rank': rank, 'stage': c['stage'], 'algo': c['algo'], 'chips': c['algo_chips'], 'fam': families(c),
+        'group': group_of(c, rank), 'category': category_of(c), 'rank': rank, 'stage': c['stage'], 'algo': c['algo'], 'chips': c['algo_chips'], 'fam': families(c),
         'consensus': c.get('consensus'), 'holder': c['holder_can_use_today'], 'note': c.get('note'), 'four': c.get('four'),
         'latest': {'date': ls.get('date'), 'en': ls.get('text'), 'zh': ls.get('zh'), 'checked': bool(ls.get('is_check_date'))},
         'checked': (n.get('block', {}).get('queried_at_utc') or net.get('checked_at_utc') or '')[:10] or None,
@@ -572,14 +585,14 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
 def evidence_flags(c, sch, block, xchk, rank):
     """Where the evidence behind a stage 4 or 5 rating stops, shown beside the stage (the stage itself is not changed):
     the project's own construction, a variant no outside body has reviewed, no audit found, or network data that
-    has no independent source (outside the top 100)."""
+    has no independent source (outside the top TOP_N)."""
     if c['stage'] < 4:
         return []
     sts = {st for _, st in sch}
     f = [k for k in ('custom', 'var') if k in sts]
     if (c.get('audit') or {}).get('value') == 'none_found':
         f.append('noaudit')
-    # only outside the top 100: the largest chains have many independent explorers even where we read the foundation's endpoint
+    # only outside the top TOP_N: the largest chains have many independent explorers even where we read the foundation's endpoint
     independent = (block.get('ok') and c['network'].get('source_kind') == 'community') or bool(xchk and xchk.get('ok'))
     if rank is None and not independent:
         f.append('projdata')
@@ -709,7 +722,7 @@ def shot_fingerprint(views, months):
     top = sorted((v for v in views if v['rank'] is not None), key=lambda v: v['rank'])
     since = sorted((v for v in views if v['stage'] >= 4 and v['since']), key=lambda v: (v['since']['date'], v['name']))
     doc = {'top': [(v['id'], v['stage']) for v in top],
-           'since': [(v['since']['date'], v['id'], v['stage'], v['since']['grade']) for v in since],
+           'since': [(v['since']['date'], v['id'], v['stage'], v['since']['grade'], v['category']) for v in since],
            'undated': sorted(v['id'] for v in views if v['stage'] >= 4 and not v['since']),
            'months': months['months'],
            'algo': [(v['id'], v['stage'], v['nist']) for v in views if v['stage'] >= 2 and v['nist']],
@@ -728,7 +741,7 @@ def archives():
 def text_pages():
     """Load data/pages/*.json. Each file: slug, group (menu group), nav/title/desc/lede as {en, zh}, optional updated (YYYY-MM-DD),
     and sections: [{id, h: {en, zh} (optional), body: [{p: {en, zh}, label: {en, zh} (optional, a bold run-in lead)} |
-    {list: [{en, zh}, ...]} | {note: {en, zh}}]}]. lede is optional. "{asof}" in any text becomes the data date."""
+    {list: [{en, zh}, ...]} | {note: {en, zh}}]}]. lede is optional. "{asof}" in any text becomes the data date, "{top_n}" the market-cap cut (TOP_N)."""
     out = []
     for f in sorted((ROOT / PAGES_DIR).glob('*.json')) if (ROOT / PAGES_DIR).is_dir() else []:
         doc = json.loads(f.read_text(encoding='utf-8'))
@@ -823,7 +836,7 @@ def home_view(v, lang):
     """The home page only needs what its table, blocks and charts show; everything else is on the chain's own page.
     Long texts carry only the page's language, to keep the page small."""
     n, b, code = v['net'], v['net']['block'], v['net']['code']
-    keep = ('id', 'icon', 'name', 'zh_name', 'aliases', 'pinyin', 'ticker', 'kind', 'group', 'rank', 'stage', 'algo', 'chips', 'fam', 'status', 'schemes', 'nist', 'hybrid',
+    keep = ('id', 'icon', 'name', 'zh_name', 'aliases', 'pinyin', 'ticker', 'kind', 'category', 'rank', 'stage', 'algo', 'chips', 'fam', 'status', 'schemes', 'nist', 'hybrid',
             'cov', 'prog', 'scope', 'design', 'netw', 'claim', 'basis_grade', 'flags', 'econ')
     h = {k: v[k] for k in keep}
     h['level'] = v['ap']['level']
@@ -879,7 +892,7 @@ def milestone_events(views):
 CSV_COLUMNS = ('id', 'name', 'ticker', 'group', 'kind', 'market_cap_rank', 'stage', 'stage_name', 'algorithm',
                'default_signature', 'standard_status', 'security_level', 'publicly_broken_parameters', 'coverage', 'migration', 'migration_source', 'audit', 'audit_source',
                'pq_progress_90d', 'latest_pq_progress', 'network_status', 'pq_mainnet_since', 'pq_mainnet_since_basis',
-               'pq_mainnet_since_source', 'stage_basis', 'stage_source', 'last_reviewed', 'page')
+               'pq_mainnet_since_source', 'stage_basis', 'stage_source', 'last_reviewed', 'page', 'category')
 
 CSV_STATUS = {'std': 'nist_standard', 'sel': 'nist_selected', 'var': 'variant_not_reviewed', 'hash': 'stateful_hash_based',
               'custom': 'own_construction', 'none': 'none'}
@@ -916,16 +929,21 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=())
                     'yes' if 'broken' in v['chips'] else '', v['cov'], mig.get('value', ''), mig.get('source_url', ''),
                     aud.get('value', ''), aud.get('source_url', ''), prog['n90'], (prog['latest'] or {}).get('date', ''),
                     v['net']['status'], s.get('date', ''), s.get('basis', ''), s.get('source_url', ''),
-                    v['basis']['en'], v['basis_src'] or '', v['reviewed'], page(v)])
+                    v['basis']['en'], v['basis_src'] or '', v['reviewed'], page(v), v['category']])
     (d / 'chains.csv').write_text(buf.getvalue(), encoding='utf-8')
-    top = [v for v in views if v['rank'] is not None]
+    top = [v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade']
     by_stage = lambda vs: ', '.join(f'stage {s}: {sum(1 for v in vs if v["stage"] == s)}' for s in range(6))
     lines = [f'# {TEXT["en"]["brand"]}', '',
              f'> An open, source-checked tracker of post-quantum signatures on blockchains. {len(views)} chains, each rated on '
              f'a 0 to 5 scale from primary sources (0 nothing public, 1 research, 2 formal proposal, 3 testnet, 4 mainnet opt-in, '
              f'5 post-quantum by default). Network data checked {checked}; version {release["version"]}. It rates only what is '
              f'already live, does not predict when current cryptography might be broken and says nothing about prices.', '',
-             f'Largest blockchains (CoinGecko top 100 with their own network, {len(top)} chains): {by_stage(top)}.', '',
+             'Three categories, from two facts (is there a mainnet; did it start with post-quantum signatures by default): '
+             f'chains that need upgrading ({sum(1 for v in views if v["category"] == "needs_upgrade")}: mainnet launched with classical signatures, stage 0 to 4, or 5 once post-quantum becomes the default), '
+             f'post-quantum native chains ({sum(1 for v in views if v["category"] == "native")}: post-quantum by default since the current mainnet\'s genesis, always stage 5) and '
+             f'pre-mainnet projects ({sum(1 for v in views if v["category"] == "pre_mainnet")}: testnet or devnet only, built post-quantum, stage 0 to 3). '
+             'The market cap decides only which chains that need upgrading are listed.', '',
+             f'Chains that need upgrading among the CoinGecko top {TOP_N} by market cap ({len(top)} chains with their own network): {by_stage(top)}.', '',
              '## Pages',
              f'- [All chains]({ORIGIN + base}): table, stage charts and timeline; Chinese version at {ORIGIN + base}zh/',
              f'- [Method]({ORIGIN + base}method/): how stages are rated, evidence grades, network checks, coverage and limits']
@@ -984,7 +1002,7 @@ def write_embeds(out, views, checked, release, base):
             (out / f'badges/card{z}' / f"{v['id']}.svg").write_text(embeds.card_svg(v, STAGE_NAMES[lang], lang, checked), encoding='utf-8')
         doc = embeds.chain_api(v, STAGE_NAMES, checked, release['version'], page, badge, card)
         (api / f"{v['id']}.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-        index.append({k: doc[k] for k in ('id', 'name', 'zh_name', 'ticker', 'stage', 'group', 'market_cap_rank', 'last_reviewed')}
+        index.append({k: doc[k] for k in ('id', 'name', 'zh_name', 'ticker', 'stage', 'category', 'group', 'market_cap_rank', 'last_reviewed')}
                      | {'json': f"{ORIGIN + base}data/chains/{v['id']}.json", 'page': page['en']})
     meta = {'schema': 'post-quantum-blockchains/index@1', 'version': release['version'], 'data_checked': checked,
             'license': 'CC BY-NC 4.0, free commercial use on conditions: ' + embeds.LICENSE_URL,
@@ -1003,13 +1021,13 @@ def write_csv(path, header, rows):
 def write_chart_files(out, views, months):
     """One CSV per home page chart, holding exactly the numbers the chart draws ("Download data" under each chart)."""
     d = out / 'data'
-    top = [v for v in views if v['rank'] is not None]
+    top = [v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade']
     write_csv(d / 'chart-top-stages.csv', ('stage', 'stage_name', 'chains', 'chain_ids'),
               [(s, STAGE_NAMES['en'][s], sum(1 for v in top if v['stage'] == s),
                 ' '.join(v['id'] for v in sorted(top, key=lambda v: v['rank']) if v['stage'] == s)) for s in range(6)])
     dated = sorted((v for v in views if v['stage'] >= 4 and v['since']), key=lambda v: (v['since']['date'], v['name']))
-    write_csv(d / 'chart-mainnet-since.csv', ('date', 'chain_id', 'chain', 'stage', 'basis', 'grade', 'running_total', 'source_url'),
-              [(v['since']['date'], v['id'], v['name'], v['stage'], v['since']['basis'], v['since']['grade'], i + 1, v['since']['source_url'])
+    write_csv(d / 'chart-mainnet-since.csv', ('date', 'chain_id', 'chain', 'stage', 'basis', 'grade', 'running_total', 'source_url', 'category'),
+              [(v['since']['date'], v['id'], v['name'], v['stage'], v['since']['basis'], v['since']['grade'], i + 1, v['since']['source_url'], v['category'])
                for i, v in enumerate(dated)])
     write_csv(d / 'chart-milestones-month.csv', ('month',) + tuple(months['types']), months['months'])
 
@@ -1224,12 +1242,15 @@ def page_lastmod(v, checked):
 
 def headline(views, checked):
     """The three figures on the home page, counted once: the website's cards and the README summaries both read them."""
-    top = [v for v in views if v['rank'] is not None]
+    top = [v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade']
     usable_top = sorted((v for v in top if v['stage'] >= 4), key=lambda v: v['rank'])
     use = [v for v in views if v['stage'] >= 4]
+    cats = {k: sum(1 for v in views if v['category'] == k) for k in CATEGORIES}
     default = sum(1 for v in use if v['stage'] == 5)
     nm = lambda v: {'en': v['name'], 'zh': v['zh_name'] or v['name']}
-    return {'checked': checked, 'top': len(top), 'usable_top': [nm(v) for v in usable_top],
+    return {'checked': checked, 'top_n': TOP_N, 'top': len(top), 'usable_top': [nm(v) for v in usable_top], 'cats': cats,
+            'native_first': [dict(nm(v), id=v['id'], date=v['since']['date']) for v in sorted((v for v in views if v['category'] == 'native' and v['since']),
+                                                                                              key=lambda v: v['since']['date'])[:3]],
             'all': len(views), 'use': len(use), 'default': default, 'optin': len(use) - default, 'x': x_stats(views, checked)[0],
             # for "How the home page numbers are counted" on the method page
             'big': [dict(nm(v), stage=v['stage']) for v in sorted((v for v in top if v['rank'] <= 2), key=lambda v: v['rank'])],
@@ -1288,7 +1309,10 @@ def main():
              'zh': lambda v: f"{'查过的地方' if v['stage'] == 0 else '出处'}：{v['basis_src']}" if v['basis_src'] else ''}
     names = {v['id']: {'en': v['name'], 'zh': v['zh_name'], 'icon': v['icon']} for v in views}
     mrank = {x['id']: x['rank'] for x in mc['coins']} if mc else {}
-    left_out = sorted(({'rank': mrank.get(x['coingecko_id']), 'name': x['name'], 'symbol': x['symbol'],
+    # name_en: how an English page writes a coin whose own name is in Chinese (币安人生); a Chinese ticker is left out there
+    left_out = sorted(({'rank': mrank.get(x['coingecko_id']),
+                        'name': {'en': x['name_en'], 'zh': x['name']} if x.get('name_en') else x['name'],
+                        'symbol': {'en': '', 'zh': x['symbol']} if CJK.search(x['symbol']) else x['symbol'],
                         'reason': data['not_listed_reasons'][x['reason']], 'note': x.get('note')}
                        for x in data.get('not_listed', []) if mrank.get(x['coingecko_id'])), key=lambda x: x['rank'])
 
@@ -1305,7 +1329,7 @@ def main():
     for lang in ('en', 'zh'):
         t = TEXT[lang]
         common = {'lang': lang, 'base': base, 'repo': REPO, 'chips': CHIPS, 'checked': checked, 'mcap_date': mcap_date,
-                  'has_changes': bool(changes), 'data_url': REPO + '/tree/main/data', 'chain_count': len(views),
+                  'has_changes': bool(changes), 'data_url': REPO + '/tree/main/data', 'chain_count': len(views), 'top_n': TOP_N,
                   'release': release, 'examples': examples, 'site_url': ORIGIN + path_for(lang, ''), 'site_root': ORIGIN + path_for('en', ''),
                   'asof': asof, 'method': method_versions[-1]['version'], 'shots': shots,
                   'extra': {'designers': bool(people), 'official': bool(tl), 'verify': bool(archs),
@@ -1333,7 +1357,7 @@ def main():
         pages.append((lang, 'about/', dict(common, page='about', chains=[]), t['about_title'], t['about_desc'], None))
         pages.append((lang, 'disclaimer/', dict(common, page='disclaimer', chains=[]), t['disc_title'], t['disc_desc'], None))
         for doc in tpages:
-            d = json.loads(json.dumps(page_text(doc, lang), ensure_ascii=False).replace('{asof}', asof))
+            d = json.loads(json.dumps(page_text(doc, lang), ensure_ascii=False).replace('{asof}', asof).replace('{top_n}', str(TOP_N)))
             pages.append((lang, doc['slug'] + '/', dict(common, page='prose', chains=[], doc=d), d['title'] + t['title_tail'], d['desc'], None))
         if people:
             pages.append((lang, 'designers/', dict(common, page='designers', chains=[], people=people), t['dz_title_t'], t['dz_desc'], None))

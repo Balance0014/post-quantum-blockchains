@@ -273,9 +273,10 @@ test.describe('Discussion on X', () => {
     const w = await xWindow(request);
     await page.goto(u(''));
     const card = page.locator('.kpis .kpi.xk');
-    await expect(card.locator('.v [data-n]')).toHaveText(String(w.chains));
-    await expect(card.locator('.v small')).toHaveText(`/${w.total}`);
-    await expect(card.locator('.l')).toContainText(String(w.posts.length));
+    // the figure is the number of posts; the line under it names how many chains they come from, and the scope is every chain
+    await expect(card.locator('.v [data-n]')).toHaveText(String(w.posts.length));
+    await expect(card.locator('.l')).toContainText(String(w.chains));
+    await expect(card.locator('.scope-l')).toContainText(String(w.total));
     await expect(card.locator('.term')).toHaveCount(1);
     await card.locator('a.xk-go').click();
     await page.waitForURL(`**/${u('x/')}`);
@@ -389,12 +390,13 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     await expect(page.locator(`.fbtn[data-k="${k}"][data-v="${v}"] .n`)).toHaveText(String(n));
   });
 
-  test('The chain title carries the project icon, and a chain without a recorded icon has none', async ({ page, u }) => {
+  test('The chain title carries the project icon, and a chain without a recorded icon shows its first letter instead', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));
     await expect(page.locator('h1 img.cic')).toHaveCount(1);
     await expect.poll(() => page.locator('h1 img.cic').evaluate((im) => im.complete && im.naturalWidth > 0)).toBe(true);
     await page.goto(u('chains/aere-network/'));
-    await expect(page.locator('h1 .cic')).toHaveCount(0);
+    await expect(page.locator('h1 img.cic')).toHaveCount(0);
+    await expect(page.locator('h1 .cic.nic')).toHaveAttribute('data-l', 'A');
   });
 
   test('Token economics: a chain page shows consensus, issuance, burning and the supply cap with sources', async ({ page, u }) => {

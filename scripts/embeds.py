@@ -89,7 +89,7 @@ def chain_api(v, names_all, checked, version, page, badge, card):
         'schema': 'post-quantum-blockchains/chain@1', 'version': version, 'data_checked': checked,
         'id': v['id'], 'name': v['name'], 'zh_name': v.get('zh_name'), 'ticker': v['ticker'],
         'stage': v['stage'], 'stage_name': {'en': names_all['en'][v['stage']], 'zh': names_all['zh'][v['stage']]},
-        'group': v['group'], 'market_cap_rank': v['rank'],
+        'category': v['category'], 'group': v['group'], 'market_cap_rank': v['rank'],
         'algorithm': v['algo'], 'schemes': [{'scheme': k, 'status': st} for k, st in v['schemes']],
         'coverage': v['cov'], 'migration': (v['mig'] or {}).get('value'), 'audit': (v['audit'] or {}).get('value'),
         'post_quantum_mainnet_since': (v['since'] or {}).get('date'),

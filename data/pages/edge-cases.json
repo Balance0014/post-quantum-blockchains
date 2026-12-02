@@ -12,8 +12,8 @@
   "zh": "难判的几条，我们怎么判"
  },
  "desc": {
-  "en": "A few of the rating rules need judgment: who counts as a core developer, what counts as merged into the official proposal repository, and when code written by a third party counts. The real cases below show how we decide, so you can check every rating against the same rules yourself.",
-  "zh": "评档规则里有几处要靠人来判断：谁算核心开发者，什么算合并进官方提案库，第三方写的代码什么时候算数。下面用真实的链说明我们怎么判，你可以拿同一套规则自己复核每一条。"
+  "en": "How we decide the cases the rules leave open, so you can check them yourself. A few rules need judgment: which category a chain is in, who counts as a core developer, what counts as merged into the official proposal repository, and when code written by a third party counts. The real cases below show how we decide.",
+  "zh": "规则没写死的地方我们怎么判，这一页用真实案例讲清楚，方便你自己复核。需要判断的有几处：一条链归哪一类，谁算核心开发者，什么算合并进官方提案库，第三方写的代码什么时候算数。"
  },
  "sections": [
   {
@@ -162,6 +162,123 @@
    ]
   },
   {
+   "id": "categories",
+   "h": {
+    "en": "Which category a chain is in: the boundary cases",
+    "zh": "一条链归哪一类：边界情况"
+   },
+   "body": [
+    {
+     "p": {
+      "en": "Every chain is in one of three categories: chains that need upgrading, post-quantum native chains, and pre-mainnet projects. Two facts decide it: is there a mainnet, and did that mainnet start with post-quantum signatures as the default for new wallets. These are the cases where that needs a rule:",
+      "zh": "每条链归入三类之一：需要升级的链、原生抗量子链、还没上主网的项目。只看两个事实：主网上线了没有，以及这条主网起步时新钱包默认用的是不是抗量子签名。下面几种情况需要专门的规则："
+     }
+    },
+    {
+     "list": [
+      {
+       "en": "A relaunch counts from the new genesis: an old chain that starts again from a new genesis with post-quantum signatures by default is post-quantum native.",
+       "zh": "重新创世：从新创世算。旧链换新创世并默认抗量子签名的，算原生抗量子链。"
+      },
+      {
+       "en": "Where both kinds of signature exist, the default for new wallets decides: classical by default with a post-quantum option is a chain that needs upgrading, at stage 4.",
+       "zh": "两种签名并存：看新钱包默认用哪种。默认传统、可选抗量子的，算需要升级的链（4 档）。"
+      },
+      {
+       "en": "A pre-mainnet project becomes post-quantum native on the day of its mainnet genesis, with a primary source, recorded in the stage history.",
+       "zh": "还没上主网的项目转为原生抗量子链：以主网创世那天为准，要一手出处，记进评级历史。"
+      },
+      {
+       "en": "A mainnet that stops producing blocks keeps its category; its network status shows that blocks have stopped.",
+       "zh": "主网停了出块：类别不变，网络状态显示「出块停了」。"
+      },
+      {
+       "en": "Layer 2s and sidechains are judged by the signatures on their own chain, not by the layer 1 under them.",
+       "zh": "L2、侧链：按它自己这条链上的签名判，不看所在的 L1。"
+      },
+      {
+       "en": "Chains with classical signatures that have only a testnet are not listed; only pre-mainnet projects built post-quantum are.",
+       "zh": "只有测试网的传统签名链不收录；只收按抗量子设计、还没上主网的项目。"
+      },
+      {
+       "en": "The category ignores the market cap and the project's own claims. The market cap decides only which chains that need upgrading are listed (the CoinGecko top {top_n}).",
+       "zh": "类别不看市值，也不看项目方说法；市值只决定「需要升级的链」收不收（CoinGecko 市值前 {top_n}）。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quantum-name",
+   "h": {
+    "en": "DAC, Qubitcoin and Fhenix: \"quantum\" in the name, signatures unchanged → not listed",
+    "zh": "DAC、Qubitcoin 和 Fhenix：名字或宣传里有「量子」，签名没换 → 不收录"
+   },
+   "body": [
+    {
+     "label": {
+      "en": "What happened:",
+      "zh": "事实："
+     },
+     "p": {
+      "en": "DAC (Quantum Chain): section 2 of its yellow paper v1.3.1 says transactions are still signed with standard ECDSA (secp256k1), and section 4 explains why it did not choose Dilithium, SPHINCS+ or XMSS. Qubitcoin (github.com/super-quantum/qubitcoin) is a Bitcoin fork that replaces proof of work with a quantum-circuit puzzle; its signatures are still secp256k1. Fhenix is a fully homomorphic encryption coprocessor on Ethereum and Arbitrum: its \"quantum\" refers to keeping data confidential, and users still sign with Ethereum wallets.",
+      "zh": "DAC（Quantum Chain）：黄皮书 v1.3.1 第 2 节写明交易签名仍是标准 ECDSA（secp256k1），第 4 节说明为什么没选 Dilithium、SPHINCS+ 和 XMSS。Qubitcoin（github.com/super-quantum/qubitcoin）是比特币分叉，换的是量子电路工作量证明，签名仍是 secp256k1。Fhenix 是以太坊和 Arbitrum 上的全同态加密协处理器，它说的「量子」指数据保密，用户仍用以太坊钱包签名。"
+     }
+    },
+    {
+     "label": {
+      "en": "How we rate it:",
+      "zh": "怎么判："
+     },
+     "p": {
+      "en": "Stages look only at the signature holders use to spend; quantum mining, encrypted data or \"quantum\" in the name do not count.",
+      "zh": "档位只看持币人转账用的签名，挖矿方式、加密数据或名字里有「量子」都不算。"
+     }
+    },
+    {
+     "note": {
+      "en": "Sources: DAC yellow paper v1.3.1 (media.dachain.tech/docs/DAC_Yellow_Paper_v1.3.1.pdf); github.com/super-quantum/qubitcoin.",
+      "zh": "出处：DAC 黄皮书 v1.3.1（media.dachain.tech/docs/DAC_Yellow_Paper_v1.3.1.pdf）；github.com/super-quantum/qubitcoin。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lattice-paper",
+   "h": {
+    "en": "The lattice papers of 2026-11-30: do they break chains that use ML-DSA?",
+    "zh": "2026-11-30 的格密码量子算法论文，会不会让 ML-DSA 链失效？"
+   },
+   "body": [
+    {
+     "label": {
+      "en": "What happened:",
+      "zh": "事实："
+     },
+     "p": {
+      "en": "On 2026-11-30 Anthropic published four lattice papers with a Lean formalization. The main result is a quantum algorithm for structured module lattices (including Module-LWE) that is quasi-polynomial in an asymptotic sense. It gives no concrete attack on standardized parameters: the authors say it is faster only at key sizes far larger than those used in practice, is dramatically slower at real-world sizes, and could not be extended into a practical attack. As of 2026-12-02 NIST had not commented; the cryptographers' statement (CIRG) and Cloudflare see no practical threat and recommend continuing migration while keeping algorithms replaceable. The authors say the result lowers long-term confidence in structured lattices.",
+      "zh": "2026-11-30，Anthropic 公开 4 篇格密码论文和 Lean 形式化证明。主结果是一个针对结构化模块格（含 Module-LWE）的量子算法，在渐近意义上是准多项式时间。它没有给出对标准参数的具体攻击：论文作者自己说，这个算法只在比实际大得多的密钥长度上更快，在实际使用的密钥长度上比现有方法慢得多，他们试过把它扩展成现实攻击，做不到。截至 12-02，NIST 没有发表声明；密码学家联合声明（CIRG）和 Cloudflare 认为没有现实威胁，同时建议继续迁移、保留更换算法的能力。论文作者也说，这个结果降低了对结构化格的长期信心。"
+     }
+    },
+    {
+     "label": {
+      "en": "How we rate it:",
+      "zh": "怎么判："
+     },
+     "p": {
+      "en": "No stage and no NIST status changes; we will re-check when NIST responds.",
+      "zh": "档位和 ML-DSA 的 NIST 状态都不因此改变；NIST 有正式表态后我们重核。"
+     }
+    },
+    {
+     "note": {
+      "en": "Sources: github.com/anthropics/formal-math/tree/main/lattices (the papers and proofs); the authors' post on X from Anthropic's account; cirg.org/statements/1; Cloudflare's blog.",
+      "zh": "出处：github.com/anthropics/formal-math/tree/main/lattices（论文和证明）；Anthropic 官方 X 账号上的作者说明；cirg.org/statements/1；Cloudflare 博客。"
+     }
+    }
+   ]
+  },
+  {
    "id": "review",
    "h": {
     "en": "Who reviews",
@@ -178,7 +295,7 @@
   }
  ],
  "lede": {
-  "en": "A few of the rating rules need judgment: who counts as a core developer, what counts as merged into the official proposal repository, and when code written by a third party counts. The real cases below show how we decide, so you can check every rating against the same rules yourself.",
-  "zh": "评档规则里有几处要靠人来判断：谁算核心开发者，什么算合并进官方提案库，第三方写的代码什么时候算数。下面用真实的链说明我们怎么判，你可以拿同一套规则自己复核每一条。"
+  "en": "How we decide the cases the rules leave open, so you can check them yourself. A few rules need judgment: which category a chain is in, who counts as a core developer, what counts as merged into the official proposal repository, and when code written by a third party counts. The real cases below show how we decide.",
+  "zh": "规则没写死的地方我们怎么判，这一页用真实案例讲清楚，方便你自己复核。需要判断的有几处：一条链归哪一类，谁算核心开发者，什么算合并进官方提案库，第三方写的代码什么时候算数。"
  }
 }

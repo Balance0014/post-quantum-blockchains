@@ -42,7 +42,7 @@ The stage answers one question. The table and chain pages add the dimensions bel
 | Standard status | Given per scheme, so a chain that names two schemes has two statuses (Ethereum: ML-DSA is a NIST standard, Falcon is selected but not final). Each scheme is a NIST standard (ML-DSA, SLH-DSA), NIST-selected but not final (Falcon / FN-DSA, SPHINCS+), a variant whose version no outside body has reviewed (a project's own Dilithium, a deterministic Falcon, a reduced-usage SLH-DSA profile), stateful hash-based (XMSS, WOTS+), the project's own construction, or none. Keys made before an upgrade on parameters that were later publicly broken, which nodes still verify, get a separate flag | The algorithm labels in `chains.json` | Each review | Says what the scheme is, not how well the chain implemented it |
 | Security level | Stage 3 and up only ("not applicable" before a scheme is deployed). The NIST category of each parameter set the entry names (ML-DSA-44 is 2, ML-DSA-65 is 3, ML-DSA-87 is 5, Falcon-512 is 1, Falcon-1024 is 5, SLH-DSA-SHA2-128s is 1) | The parameter set named in the algorithm text | Each review | A family named without a parameter set is shown as not stated; an own construction is not assessed |
 | Design | Post-quantum native (the current mainnet has signed post-quantum by default since genesis), added later (launched with classical signatures, post-quantum signatures now run on a public testnet or mainnet: stage 3 and up), or not yet (stage 0 to 2) | `kind` and the stage | Each review | A chain relaunched from a new genesis counts as native from that genesis |
-| Evidence boundary | Tags beside a stage 4 or 5 rating: own construction, variant not reviewed, no audit found, and no independent network data (outside the top 100, where the only block data we read comes from the project's own node or explorer) | Standard status, `audit` and `network` in `chains.json` | Each review | The stage is unchanged; the tags show where the evidence stops |
+| Evidence boundary | Tags beside a stage 4 or 5 rating: own construction, variant not reviewed, no audit found, and no independent network data (outside the top `TOP_N`, where the only block data we read comes from the project's own node or explorer) | Standard status, `audit` and `network` in `chains.json` | Each review | The stage is unchanged; the tags show where the evidence stops |
 | Coverage | Whether new accounts get post-quantum signatures by default, can opt in on mainnet, only on a testnet, or not at all | Follows the stage (5, 4, 3, below 3) | Each review | Says nothing about coins already held under old keys; see migration |
 | Migration | How coins under classical keys reach post-quantum protection: native (none exist), available, testnet, planned, none or unknown | `migration` in `chains.json`, with a primary source or official claim | Each review, stage 2 and up | A plan is recorded as planned even when its date is set |
 | Audit | Whether an outside firm published a report whose scope covers the post-quantum signature code now live: audited, partial (scope or version does not match), none found, unknown | `audit` in `chains.json`, with the report or the place we looked | Each review, stage 3 and up | Self-reviews, bug bounties and proofs of an upstream library are not audits; "none found" means we did not find one |
@@ -53,13 +53,34 @@ The stage answers one question. The table and chain pages add the dimensions bel
 
 We do not count commits by keyword. Words like "quantum" or "dilithium" match renames, dependency bumps and comments as easily as real work, miss work described in other words, and reward projects that write more commit messages. Post-quantum progress is counted from sourced milestones instead.
 
+## Categories
+
+Every chain is in one of three categories, decided by two facts and nothing else: is there a mainnet (a mainnet genesis with blocks visible on a block explorer), and did that mainnet start with post-quantum signatures as the default for new wallets? The stage and the market cap play no part.
+
+| Category | Rule | Stages |
+|---|---|---|
+| **Chains that need upgrading** (`needs_upgrade`) | A mainnet that launched with classical signatures (ECDSA, EdDSA and the like) | 0 to 4; stage 5, marked as an upgrade complete, once post-quantum signatures become the default for new wallets; the chain stays in this category |
+| **Post-quantum native** (`native`) | A mainnet whose new wallets have used post-quantum signatures by default since its genesis | Always 5 |
+| **Pre-mainnet** (`pre_mainnet`) | No mainnet yet, only a testnet or devnet, built post-quantum | 0 to 3 |
+
+The category is worked out from `kind` and `network_status` in `data/chains.json`, not stored; the API carries it as `category`, and the older `group` field stays for existing users.
+
+Edge cases:
+- A relaunch counts from the new genesis: an old chain that starts again from a new genesis with post-quantum signatures by default is post-quantum native.
+- Where both kinds of signature exist, the default for new wallets decides: classical by default with a post-quantum option is a chain that needs upgrading, at stage 4.
+- A pre-mainnet project becomes post-quantum native on the day of its mainnet genesis, with a primary source, recorded in the stage history.
+- A mainnet that stops producing blocks keeps its category; its network status shows that blocks have stopped.
+- Layer 2s and sidechains are judged by the signatures on their own chain, not by the layer 1 under them.
+- Chains with classical signatures that have only a testnet are not listed; only pre-mainnet projects built post-quantum are.
+- The category ignores the market cap and the project's own claims. The market cap decides only which chains that need upgrading are listed.
+
 ## Which chains are listed
 
-- **The largest blockchains.** Every coin in the CoinGecko top 100 by market cap that pays fees or secures consensus on a network of its own, layer 1 or layer 2. Stablecoins, tokenized funds and commodities, wrapped and staked tokens, and exchange, app, governance or meme tokens without their own network are left out. Each coin left out is in `not_listed` in `data/chains.json` with its reason, and [`scripts/rank.py`](../scripts/rank.py) fails CI when a top-100 coin is in neither list.
-- **Chains with a mainnet opt-in.** Chains outside the top 100 that use classical keys by default and already let holders choose a post-quantum option on mainnet.
-- **Post-quantum native and early projects.** Projects with public code or a running network, plus at least one sign of activity: a CoinGecko or CoinMarketCap listing, 50 or more stars on the main GitHub repository, or posts from the project or its community in the last 30 days. Commits by the project's own team do not count as activity. A project without a running mainnet is listed as early. Projects with only a white paper are kept as leads, not listed.
+The market-cap cut-off is `TOP_N` in [`scripts/rank.py`](../scripts/rank.py) (now 200); the home page, the share image, `llms.txt` and `validate.py` all read it.
 
-The groups on the home page are worked out from the data: no mainnet means early; post-quantum by default means native; a top-100 rank means the largest blockchains; anything else at stage 4 is a chain with a mainnet opt-in.
+- **Chains that need upgrading, among the largest coins.** Every coin in the CoinGecko top `TOP_N` by market cap that pays fees or secures consensus on a network of its own, layer 1 or layer 2. Stablecoins, tokenized funds and commodities, wrapped and staked tokens, and exchange, app, governance or meme tokens without their own network are left out. Each coin left out is in `not_listed` in `data/chains.json` with its reason, and [`scripts/rank.py`](../scripts/rank.py) and `validate.py` fail CI when a top-`TOP_N` coin is in neither list.
+- **Chains that need upgrading, outside the largest coins.** Chains outside the top `TOP_N` that use classical keys by default and already let holders choose a post-quantum option on mainnet.
+- **Post-quantum native and pre-mainnet projects.** Projects with public code or a running network, plus at least one sign of activity: a CoinGecko or CoinMarketCap listing, 50 or more stars on the main GitHub repository, or posts from the project or its community in the last 30 days. Commits by the project's own team do not count as activity. A project without a running mainnet is listed as pre-mainnet. Projects with only a white paper are kept as leads, not listed.
 
 ## Network status
 
@@ -116,7 +137,7 @@ The map groups each scheme a chain uses by NIST's mathematical family and colour
 
 | File | Written by | Holds |
 | --- | --- | --- |
-| [`data/chains.json`](../data/chains.json) | People, through pull requests | Stage, milestones, summaries, algorithm labels, the endpoint and repository to check, the top-100 coins left out |
+| [`data/chains.json`](../data/chains.json) | People, through pull requests | Stage, milestones, summaries, algorithm labels, the endpoint and repository to check, the top-`TOP_N` coins left out |
 | [`data/network.json`](../data/network.json) | [`scripts/patrol.py`](../scripts/patrol.py), weekly | Newest block, latest release, commits in 90 days, watched proposals, status |
 | [`data/holders.json`](../data/holders.json) | People, through pull requests | Three sentences per chain for the "For holders" block: where a holder stands today, the signal to watch, whether to act now; written only from the chain's record |
 | [`data/stage-history.json`](../data/stage-history.json) | People, through pull requests | Method versions with the day each took effect, each chain's first published stage and every stage change since, with reason and source |
@@ -126,7 +147,7 @@ The map groups each scheme a chain uses by NIST's mathematical family and colour
 | [`data/icons.json`](../data/icons.json) and `scripts/site/icons/` | People, through pull requests | The coin icon shown for each chain, 64 px, with the exact https file it was copied from (the project's own GitHub organization avatar or a logo file it publishes). `scripts/validate.py` checks that every icon file has an entry with a source and every entry has a file; a chain without a clear source from the project gets no icon and no placeholder |
 | [`data/authority-candidates.json`](../data/authority-candidates.json) | `scripts/official_watch.py` (weekly patrol) | New official documents found in the Federal Register, NIST's publication search and NIST news, waiting for a person to check them; not shown on the website |
 | `data/changes/<date>.json` | [`scripts/patrol.py`](../scripts/patrol.py), weekly | What differs from the previous patrol |
-| [`data/market_cap.json`](../data/market_cap.json) | [`scripts/rank.py`](../scripts/rank.py), monthly | CoinGecko's top 100: rank, ID, symbol and name only |
+| [`data/market_cap.json`](../data/market_cap.json) | [`scripts/rank.py`](../scripts/rank.py), monthly | CoinGecko's top `TOP_N`: rank, ID, symbol and name only |
 | [`data/projects.json`](../data/projects.json) | People, through pull requests | The projects that already use post-quantum cryptography; the tracker links these entries with `projects_id` |
 | `data/chains/<id>.json`, `badges/` on the website | [`scripts/build_site.py`](../scripts/build_site.py), on every build | The JSON API (one file per chain and `data/chains/index.json`), and each chain's badge and card in English and Chinese |
 
@@ -137,6 +158,6 @@ The map groups each scheme a chain uses by NIST's mathematical family and colour
 ## How it stays current
 
 - **Weekly**, every Monday at 01:00 UTC, [`.github/workflows/patrol.yml`](../.github/workflows/patrol.yml) runs the patrol and proposes the new data in a pull request. A person checks each change against its source before merging.
-- **Monthly**, on the first Monday, the patrol also refreshes the market-cap list and opens a re-check issue: every row is checked against its sources, `last_reviewed` is updated, and any coin new to the top 100 is classified.
+- **Monthly**, on the first Monday, the patrol also refreshes the market-cap list and opens a re-check issue: every row is checked against its sources, `last_reviewed` is updated, and any coin new to the top `TOP_N` is classified.
 - **On every change**, CI checks ten facts in [`data/golden.json`](../data/golden.json) that were checked by hand against pinned primary sources (for example Algorand's consensus version 42, NEAR's protocol version 85 and Raqcoin's default key configuration 274). An edit that drops or contradicts one fails, and [`scripts/golden.py`](../scripts/golden.py) `--online` confirms that each pinned source still shows its fact.
 - **Any time**, anyone can [report a correction](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=correction.yml) or [submit a project](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=new-project.yml) with primary sources. The automatic reply comes at once, a maintainer replies within 2 days, and a decision usually comes within 3 days.

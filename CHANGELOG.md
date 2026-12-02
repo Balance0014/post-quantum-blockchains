@@ -13,10 +13,13 @@ Each release opens with a short summary; the details follow.
 - Share, cite and check: every chart and chain page has "Download image" (PNG and SVG, with our credit, the data version, a chart ID and the logo printed at the bottom) and "Copy citation" (one line, APA, BibTeX). Each chain page shares its own card. A chart ID such as v0.5-C03 opens the original at `/v/0.5/#C03`; "Check a chart" in the footer looks one up.
 - New pages: how we rate the hard cases, how to use our data, and a weekly changes page with an RSS feed. A glossary explains 22 terms the first time each appears on a page.
 - The license now says plainly that quoting figures and charts with a credit needs no permission, and that republishing the dataset as a whole has conditions. No stage changed.
+- Coverage grows from 68 to 103 chains: the market-cap cut-off moves from the CoinGecko top 100 to the top 200 (one setting, `TOP_N` in `scripts/rank.py`), and post-quantum projects found through the sweep and on X are added (Genoryn, Neptune Privacy, KVANTA5, Mercatura, Asentum, Retium).
+- One set of words site-wide: every chain is a chain that needs upgrading, a post-quantum native chain, or a pre-mainnet project, decided by two facts only (is there a mainnet, and did it start with post-quantum signatures by default). The home page opens with what the site is for, a headline that names both kinds, two entry cards and four values; the table groups and filters by category; each chart says which chains it covers.
+- 30 more posts on X, checked the same way as before; the edge-cases page adds the category rules, chains with "quantum" in the name but unchanged signatures, and the lattice papers of 2026-11-30 (no stage changes).
 
 **Details**
 - `data/nist-signature-people.json` and `data/authority-timeline.json` (with Chinese labels in `*-labels.json`) feed the designers page and the official timeline page. `scripts/official_watch.py` looks for new official documents weekly and files them for review; nothing goes live on its own.
-- `data/token-economics.json`: consensus, issuance, burn and supply cap for all 68 chains, each with verbatim evidence and its address; CoinGecko supply is reference only. Where sources disagree, the chain page shows a short line from `data/token-economics-labels.json`.
+- `data/token-economics.json`: consensus, issuance, burn and supply cap for 97 of the chains, each with verbatim evidence and its address; CoinGecko supply is reference only. Where sources disagree, the chain page shows a short line from `data/token-economics-labels.json`.
 - `data/icons.json` records the file each of the 62 coin icons was copied from; a chain without a clear source from the project shows no icon. The coin search lists matches with icons and works with the keyboard.
 - The header menu groups every page into four dropdowns (one grouped list behind the menu button on narrow screens), and every page is also linked from the footer. The data version sits in the footer's data column.
 - Contact: corrections, listing requests and questions through GitHub Issues (a question form joins the others); security problems through GitHub's private vulnerability reporting. The site lists no email address.
@@ -31,6 +34,12 @@ Each release opens with a short summary; the details follow.
 - `scripts/lang_purity.py` also checks share metadata: each page's og:image and twitter:image are the card of its own language and exist in the site, and og:image:alt reads in the page's language.
 - A chain without an icon file shows its first letter in a neutral disc, the same size as an icon.
 - LICENSE: "Additional permission 1: quoting" added; permission 2 is now "republishing the dataset" (as a whole or in substantial part). No stage or data value changed.
+- `category` (needs_upgrade, native, pre_mainnet) joins the JSON API, `chains.csv`, `llms.txt` and the chart data; it is computed from `kind` and `network_status`. The old `group` field stays, marked as old, so nothing that reads it breaks.
+- `TOP_N = 200` in `scripts/rank.py` is the only market-cap cut-off: `rank.py`, `validate.py`, the home page, the share image and `llms.txt` all read it. `validate.py` fails when a top-200 coin is neither tracked nor in `not_listed` with a reason.
+- The patrol reads endpoints that give microsecond times (`time_fmt` "us"), POST queries in custom steps, the `cosmos-rest` preset, and endpoints with a block count but no block time (`height_only`: two reads two minutes apart; no rise means could not check, never stopped).
+- A coin whose name is written in Chinese (币安人生) carries `name_en` for English pages.
+- The coin search and the signature-designers search match full pinyin, initials and near misses, and say so when nothing matches, with the closest names.
+- On phones the stage chart folds to its title like the other charts (its bar is also in the first entry card), and the category line under each table heading sits behind its ⓘ.
 
 ## 0.5.0 — November 27, 2026
 

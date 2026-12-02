@@ -8,7 +8,7 @@ test.describe('Navigation', () => {
   test('Back from a chain keeps the filters, "show all" and the scroll position', async ({ page, u, phone }) => {
     await page.goto(u(''));
     if (phone) await page.locator('#fopen').click(); // on a phone the filters live in a sheet
-    await page.locator('.fbtn[data-k="scope"][data-v="top"]').click();
+    await page.locator('.fbtn[data-k="cat"][data-v="needs_upgrade"]').click();
     if (phone) await page.locator('#fsheet .fs-done').click();
     await page.locator('#showall button').click();
     const row = page.locator('#tbody tr.row').nth(25);
@@ -21,8 +21,8 @@ test.describe('Navigation', () => {
     await page.waitForURL(`**/chains/${id}/`);
     await page.goBack();
     await expect(page.locator('#showall button')).toHaveAttribute('aria-expanded', 'true');
-    expect(hash(page)).toContain('scope=top');
-    await expect(page.locator('.fbtn[data-k="scope"][data-v="top"]')).toHaveAttribute('aria-pressed', 'true');
+    expect(hash(page)).toContain('cat=needs_upgrade');
+    await expect(page.locator('.fbtn[data-k="cat"][data-v="needs_upgrade"]')).toHaveAttribute('aria-pressed', 'true');
     await expect.poll(async () => Math.abs((await top()) - y), { message: 'the row is back where the reader left it' }).toBeLessThan(60);
     await page.goForward();
     await page.waitForURL(`**/chains/${id}/`);
@@ -47,11 +47,11 @@ test.describe('Navigation', () => {
   });
 
   test('The language switch keeps the table filters', async ({ page, u, lang }) => {
-    await page.goto(u('#chains?scope=top&stage=1'));
+    await page.goto(u('#chains?cat=needs_upgrade&stage=1'));
     await expect(page.locator('.fbtn[data-k="stage"][data-v="1"]')).toHaveAttribute('aria-pressed', 'true');
     await page.locator('#lang').click();
     await page.waitForURL((url) => url.pathname === other(lang, '/post-quantum-blockchains/' + u('')));
-    expect(hash(page)).toContain('scope=top');
+    expect(hash(page)).toContain('cat=needs_upgrade');
     expect(hash(page)).toContain('stage=1');
     await expect(page.locator('.fbtn[data-k="stage"][data-v="1"]')).toHaveAttribute('aria-pressed', 'true');
   });
@@ -63,8 +63,8 @@ test.describe('Navigation', () => {
   });
 
   test('A link with filters opens the table filtered and sorted', async ({ page, u }) => {
-    await page.goto(u('#chains?scope=top&stage=1&sort=name'));
-    await expect(page.locator('.fbtn[data-k="scope"][data-v="top"]')).toHaveAttribute('aria-pressed', 'true');
+    await page.goto(u('#chains?cat=needs_upgrade&stage=1&sort=name'));
+    await expect(page.locator('.fbtn[data-k="cat"][data-v="needs_upgrade"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('.fbtn[data-k="stage"][data-v="1"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#sortdd [role=option][data-v="name"]')).toHaveAttribute('aria-selected', 'true');
     await expect(page.locator('#chains')).toBeInViewport();

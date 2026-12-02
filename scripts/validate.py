@@ -10,6 +10,8 @@ from urllib.parse import urlsplit
 
 from export import outputs
 from bitcoin_capacity import serialized as capacity_output
+import patrol
+from rank import TOP_N
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -92,6 +94,7 @@ def https(url,where):
 
 X_TYPES={'plan','proposal','release','research','statement'}
 X_SCHEMES=r'ML-DSA|ML-KEM|SLH-DSA|FN-DSA|Falcon|SPHINCS|Dilithium|XMSS|WOTS|LMS|Kyber|NIST|Rainbow|UOV|SQIsign|lattice'
+CJK_RE=re.compile(r'[㐀-鿿豈-﫿]')
 X_QUANTUM_EN=re.compile(r'quantum|signature|'+X_SCHEMES,re.I)
 X_QUANTUM_ZH=re.compile(r'量子|签名|格密码|哈希签名|'+X_SCHEMES,re.I)
 X_POST=re.compile(r'https://(x|twitter)\.com/[A-Za-z0-9_]+/status/\d+')
@@ -193,7 +196,19 @@ def validate_chains():
         if n.get('block_interval_s') is not None:
             require(type(n['block_interval_s']) in (int,float) and n['block_interval_s']>0 and n.get('block_interval_source'),f'Block interval and its source: {cid}')
         if n.get('probe'):
-            https(n['probe']['url'],f'{cid}.network.probe')
+            pr=n['probe']
+            https(pr['url'],f'{cid}.network.probe')
+            # the patrol must be able to read it: a known preset, or steps that between them read the height and the time
+            if 'preset' in pr:
+                require(pr['preset'] in patrol.PRESETS,f'{cid}.network.probe.preset {pr["preset"]!r} is not one of {sorted(patrol.PRESETS)}')
+            else:
+                steps=pr.get('steps') or []
+                require(steps and all(st.get('url') and st.get('method','GET') in ('GET','POST') and isinstance(st.get('extract'),dict) for st in steps),
+                        f'{cid}.network.probe needs a preset or steps with url, GET or POST and extract')
+                got={k for st in steps for k in st['extract']}
+                # height_only: an endpoint with a block count and no block time, read twice by the patrol (see patrol.read_height_only)
+                require(({'height'} if pr.get('height_only') is True else {'height','time'})<=got,f'{cid}.network.probe steps must extract height and time (or height alone with height_only true)')
+                require(pr.get('time_fmt','s') in patrol.TIME_FMTS and pr.get('height_fmt','int') in ('int','hex'),f'{cid}.network.probe time_fmt or height_fmt')
         else:
             bilingual(n.get('no_probe_reason'),f'{cid}.network.no_probe_reason')
         # An independent explorer that confirms or overrules the chain's own endpoint before a chain is called stopped.
@@ -282,14 +297,22 @@ def validate_chains():
     left=[x['coingecko_id'] for x in data['not_listed']]
     require(len(left)==len(set(left)) and not set(left)&set(gecko),'not_listed must not repeat or overlap tracked chains')
     for x in data['not_listed']:
+        # a coin named in Chinese also carries how English pages write it
+        require(not CJK_RE.search(x['name']) or (x.get('name_en') and not CJK_RE.search(x['name_en'])),f"not_listed.{x['coingecko_id']}: a name in Chinese needs name_en (an English page shows no ticker written in Chinese)")
         require(x['reason'] in reasons,f"Unknown reason for {x['coingecko_id']}")
         if x.get('note'):
             bilingual(x['note'],f"not_listed.{x['coingecko_id']}.note")
+    # the market-cap cut-off is one constant (TOP_N in scripts/rank.py): the list must be that long, and every coin in it
+    # is either tracked or left out with a reason
+    market=json.loads((ROOT/'data/market_cap.json').read_text(encoding='utf-8'))
+    require(market.get('top')==TOP_N and len(market['coins'])==TOP_N,f'data/market_cap.json must list the top {TOP_N} (TOP_N in scripts/rank.py); run scripts/rank.py')
+    loose=[f"#{x['rank']} {x['id']}" for x in market['coins'] if x['id'] not in set(gecko)|set(left)]
+    require(not loose,f'top-{TOP_N} coins neither tracked nor in not_listed: {", ".join(loose)}')
     net_path=ROOT/'data/network.json'
     if net_path.exists():
         net=json.loads(net_path.read_text(encoding='utf-8'))
         require(set(net['chains'])=={c['id'] for c in chains},'data/network.json must have one entry per chain; run scripts/patrol.py')
-    print(f'OK: {len(chains)} chains in chains.json, {len(left)} top-100 coins left out with reasons')
+    print(f'OK: {len(chains)} chains in chains.json, {len(left)} top-{TOP_N} coins left out with reasons')
 
 def validate():
     projects=read('projects.json')['projects']

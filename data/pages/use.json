@@ -13,6 +13,10 @@
   "en": "Quote our figures and charts with a credit, no permission needed · Republishing the dataset has conditions",
   "zh": "引用数字和图表，注明出处即可，不用申请 · 整份数据转载另有条件"
  },
+ "lede": {
+  "en": "What you may do with our figures, charts and data, and how to credit them. Quoting needs no permission; republishing the dataset has conditions.",
+  "zh": "我们的数字、图表和数据可以怎么用、怎么注明出处。引用不用申请；整份数据转载另有条件。"
+ },
  "sections": [
   {
    "id": "terms",
