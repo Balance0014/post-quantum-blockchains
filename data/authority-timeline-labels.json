@@ -18,7 +18,9 @@
   "European Commission (for the Member States' NIS Cooperation Group)": "欧盟委员会（代表成员国的网络与信息系统合作组）",
   "Federal Reserve Board (staff working paper, with the Federal Reserve Bank of Chicago)": "美联储理事会（工作人员论文，与芝加哥联储合作）",
   "Cybersecurity and Infrastructure Security Agency (CISA)": "美国网络安全与基础设施安全局",
-  "The White House (Executive Order 14412; published in the Federal Register 2026-06-25)": "白宫（第 14412 号行政令，2026-06-25 刊登于联邦公报）"
+  "The White House (Executive Order 14412; published in the Federal Register 2026-06-25)": "白宫（第 14412 号行政令，2026-06-25 刊登于联邦公报）",
+  "Australian Signals Directorate (ACSC)": "澳大利亚信号局（澳大利亚网络安全中心）",
+  "EU PQC Workstream (NIS Cooperation Group)": "欧盟抗量子工作组（网络与信息系统合作组）"
  },
  "labels": {
   "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2022/05/04/national-security-memorandum-on-promoting-united-states-leadership-in-quantum-computing-while-mitigating-risks-to-vulnerable-cryptographic-systems/": {

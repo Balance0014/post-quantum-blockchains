@@ -350,6 +350,42 @@
    "note": "Date per CSRC (10/27/26); the PDF says 'October 2026'. Cites EO 14412 / M-26-15: key establishment by Dec 31, 2030 and signatures by Dec 31, 2031 for the most sensitive federal systems. PDF: https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf . The report also calls harvest-now-decrypt-later 'one of the main reasons why the transition to post-quantum cryptography is urgent'.",
    "quote_words": 19,
    "quote_verified_in_fetched_source": true
+  },
+  {
+   "date": "2025-09-22",
+   "body": "Australian Signals Directorate (ACSC)",
+   "title": "Planning for post-quantum cryptography",
+   "url": "https://www.cyber.gov.au/publication/planning-for-post-quantum-cryptography",
+   "quote": "By end of 2030: Organisations should have completed their PQC transition.",
+   "summary_en": "ASD recommends that organisations have a refined plan to transition to PQC by end of 2026, have commenced the transition by end of 2028 and have completed it by end of 2030 (a recommendation, not a legal mandate).",
+   "summary_zh": "ASD 建议各机构 2026 年底前有细化的抗量子迁移计划，2028 年底前已开始迁移，2030 年底前完成（建议，非法律强制）。",
+   "category": "deadline",
+   "deadline_years": [
+    2026,
+    2028,
+    2030
+   ],
+   "note": "Date is the page's 'last updated' date (22 Sep 2025). The ISM's own wording on 2030 ('RSA will not be approved beyond 2030') is on the deadline ladder on /official/.",
+   "quote_words": 11,
+   "quote_verified_in_fetched_source": true
+  },
+  {
+   "date": "2025-06-11",
+   "body": "EU PQC Workstream (NIS Cooperation Group)",
+   "title": "A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography, Part 1 (v1.1)",
+   "url": "https://ec.europa.eu/newsroom/dae/redirection/document/117507",
+   "quote": "By 2035, the transition should be completed for as many systems as practically feasible.",
+   "summary_en": "EU roadmap: all Member States start a national transition strategy by end-2026; high-risk use cases are transitioned by end-2030; medium-risk use cases are completed by end-2035 and low-risk ones as far as feasible (a coordinated recommendation to Member States, not an EU regulation).",
+   "summary_zh": "欧盟路线图：成员国 2026 年底前启动国家迁移战略；高风险场景最迟 2030 年底前完成；中风险场景 2035 年底前完成，低风险场景尽可能完成（面向成员国的协调建议，不是欧盟法规）。",
+   "category": "deadline",
+   "deadline_years": [
+    2026,
+    2030,
+    2035
+   ],
+   "note": "Roadmap document of the NIS Cooperation Group's PQC Workstream, 11 June 2025; the news page of 23 June 2025 in the entry above announces it.",
+   "quote_words": 14,
+   "quote_verified_in_fetched_source": true
   }
  ],
  "upcoming": [

@@ -1505,6 +1505,7 @@ def deadline_ladder(F):
       {"checked_at": "YYYY-MM-DD",
        "jurisdictions": [{"id": "us-nist",              # first part before "-" groups rows for the country filter
                           "name_en": "United States (NIST)", "name_zh": "美国（NIST）",   # text in brackets shows smaller
+                          "scope_note_en": "...", "scope_note_zh": "...",   # optional, both: who the row binds, shown under each quote
                           "milestones": [{"year": 2035, "date_if_exact": null or "2030-12-31",
                                           "kind": "start" | "deprecated" | "complete" | "disallow",
                                           "what_en": "...", "what_zh": "...", "body": "NIST", "doc_title": "...",
@@ -1535,6 +1536,10 @@ def deadline_ladder(F):
         (ne, se), (nz, sz) = split(j['name_en'], ' ('), split(j['name_zh'], '（')
         rows.append({'id': j['id'], 'group': j['id'].split('-')[0], 'name': {'en': ne, 'zh': nz},
                      'sub': {'en': se.rstrip(')'), 'zh': sz.rstrip('）')}, 'nodes': nodes})
+        if j.get('scope_note_en') or j.get('scope_note_zh'):  # who the row binds, shown with each of its quotes
+            if not (j.get('scope_note_en') and j.get('scope_note_zh')):
+                sys.exit(f'{w}: scope_note_en and scope_note_zh come together')
+            rows[-1]['scope'] = {'en': j['scope_note_en'], 'zh': j['scope_note_zh']}
     order = lambda r: LADDER_FIRST.index(r['group']) if r['group'] in LADDER_FIRST else len(LADDER_FIRST)
     rows.sort(key=order)  # stable: the rest keep file order
     return {'rows': rows, 'checked': F.get('checked_at'), 'years': list(LADDER_YEARS)}
