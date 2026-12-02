@@ -2407,7 +2407,9 @@ function renderData() {
   const pick = [...D.pick].sort((a, b) => (a.rank || 999) - (b.rank || 999) || a.name.localeCompare(b.name));
   const first = pick[0], o = D.origin + D.base;
   const file = (n, sub) => `<a class="file" href="${D.base}${n.endsWith(".txt") ? "" : "data/"}${n}"><span class="fn mono">${n}</span><span class="fs">${esc(sub)}</span></a>`;
-  const rows = (cols, rs) => `<div class="scalebox"><table class="scale"><thead><tr>${cols.map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${rs.map(([a, b]) => `<tr><td data-l="${esc(cols[0])}"><code class="mono">${esc(a)}</code></td><td data-l="${esc(cols[1])}">${esc(b).replace(/`([^`]+)`/g, "<code>$1</code>")}</td></tr>`).join("")}</tbody></table></div>`;
+  /* a URL as a copyable block: a break may fall only after a "/", each segment (hyphens and all) stays whole, and the copied text is the plain URL */
+  const urlCell = (u, k) => `<span class="urlbox"><span class="verb mono">GET</span><code class="mono url" id="u-${k}">${((m) => (m ? [m[1], ...m[2].split("/")] : u.split("/")))(u.match(/^(https?:\/\/[^/]+)\/(.*)$/)).map((seg, i, a) => `<span class="useg">${esc(seg)}</span>${i < a.length - 1 ? "/<wbr>" : ""}`).join("")}</code><button type="button" class="btn sm" data-copy="u-${k}">${esc(L("copy"))}</button></span>`;
+  const rows = (cols, rs, urls) => `<div class="scalebox"><table class="scale"><thead><tr>${cols.map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${rs.map(([a, b], k) => `<tr><td data-l="${esc(cols[0])}">${urls ? urlCell(a, k) : `<code class="mono">${esc(a)}</code>`}</td><td data-l="${esc(cols[1])}">${esc(b).replace(/`([^`]+)`/g, "<code>$1</code>")}</td></tr>`).join("")}</tbody></table></div>`;
   const ex = `fetch("${o}data/chains/near.json")\n  .then((r) => r.json())\n  .then((c) => console.log(c.name, c.stage, c.stage_name.en, c.data_checked));`;
   const opts = pick.map((c) => `<option value="${c.id}"${c === first ? " selected" : ""}>${esc(name(c))} · ${esc(c.ticker)}</option>`).join("");
   const H = (id, t) => `<h2 id="${id}">${esc(t)}</h2>`;
@@ -2415,7 +2417,7 @@ function renderData() {
     <span class="eyebrow">${esc(L("dp_eyebrow"))}</span><h1>${esc(L("dp_h"))}</h1><p class="lede">${esc(L("dp_lede"))}</p>
     <nav class="toc" aria-label="${esc(L("toc"))}">${L("dp_toc").map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join("")}</nav>
     ${H("files", L("data_dl_h"))}<div class="files">${Object.entries(L("data_files")).map(([n, sub]) => file(n, sub)).join("")}${file("llms.txt", L("data_llms"))}</div><p class="fine-note">${esc(L("data_lic"))}${SEP(L("data_lic"))}<a href="#license">${esc(L("lic_h"))}</a></p>
-    ${H("api", L("api_h"))}<p>${esc(L("api_p"))}</p>${rows(L("api_cols"), L("api_rows").map(([a, b]) => [`GET ${o}${a}`, b]))}
+    ${H("api", L("api_h"))}<p>${esc(L("api_p"))}</p>${rows(L("api_cols"), L("api_rows").map(([a, b]) => [`${o}${a}`, b]), true)}
     <div class="snip"><div class="snip-h"><span>${esc(L("api_ex"))}</span><button type="button" class="btn sm" data-copy="sn-ex">${esc(L("copy"))}</button></div><pre class="mono" id="sn-ex">${esc(ex)}</pre></div>
     <p class="note-small">${esc(L("api_freq")(D.release.version)).replace(/`([^`]+)`/g, "<code>$1</code>")}</p>
     <p>${esc(L("api_help"))}</p><p class="row-btns"><a class="btn primary" href="${URL_INTEGRATE}" target="_blank" rel="noopener">${esc(L("f_integrate"))} ↗</a><a class="btn" href="${D.base}data/openapi.json">OpenAPI</a><a class="btn" href="${D.base}data/schema/chain-v1.json">JSON Schema</a></p>
