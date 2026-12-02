@@ -1935,7 +1935,7 @@ function renderHome() {
       </div>
     </section>
     <section id="chains" class="layer" aria-labelledby="chains-h">
-      ${secH("chains", L("nav_chains"), L("list_h")(D.chains.length), "")}${scopeL(L("sc_all")(D.chains.length))}
+      ${secH("chains", L("nav_chains"), L("list_h")(D.chains.length), "")}
       <div class="toolbar">
         <label class="search">${ICON_SEARCH}<span class="sr">${esc(L("search"))}</span><input id="q" type="search" autocomplete="off" placeholder="${esc(L("search"))}" value="${esc(state.q)}"><kbd aria-hidden="true">/</kbd></label>
         ${sortHTML()}
