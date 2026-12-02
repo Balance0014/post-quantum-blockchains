@@ -568,6 +568,9 @@ test.describe('All pages', () => {
       await expect(page.locator(`#mnav ${sel}`), `menu button lists ${p}`).toHaveCount(1);
       expect(await page.locator(`#foot ${sel}`).count(), `footer links to ${p}`).toBeGreaterThan(0);
     }
+    // quantum attention is a top-level entry: no dropdown to open, and first in the phone menu
+    await expect(page.locator(`#nav > .ng > a[href$="/${u('attention/')}"]`)).toHaveCount(1);
+    await expect(page.locator('#mnav > .mg').first().locator(`a[href$="/${u('attention/')}"]`)).toHaveCount(1);
   });
 
   test('Check a coin: the list shows matches with their icons, and the keyboard opens one', async ({ page, u, lang, phone }) => {

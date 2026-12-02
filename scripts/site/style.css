@@ -187,8 +187,10 @@ nav a[aria-current="page"],nav a[aria-current="location"]{color:var(--accent-ink
 .menu-pop a:hover{background:var(--sunk)}
 /* the four menu groups: dropdowns in the bar; grouped lists behind the menu button on narrow screens */
 .ng{position:relative}
-.ng-b{font:inherit;font-weight:500;font-size:var(--t-md);color:var(--ink-2);background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-md);transition:background var(--ease),color var(--ease)}
-.ng-b:hover,.ng-b[aria-expanded="true"]{background:var(--sunk);color:var(--ink)}
+.ng-b,.ng-a{font:inherit;font-weight:500;font-size:var(--t-md);color:var(--ink-2);background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-md);transition:background var(--ease),color var(--ease)}
+.ng-b:hover,.ng-a:hover,.ng-b[aria-expanded="true"]{background:var(--sunk);color:var(--ink)}
+.ng-a{text-decoration:none}.ng-a[aria-current="page"]{color:var(--ink)}
+.mg-top .mg-a{font-weight:600}
 .ng-b[data-cur]{color:var(--accent-ink)}
 .ng-b .chev{transition:transform var(--ease)}
 .ng-b[aria-expanded="true"] .chev{transform:rotate(180deg)}
@@ -1072,7 +1074,8 @@ footer.site{contain-intrinsic-size:auto 540px}
 .etag:hover,.etag:focus-visible{border-style:solid;border-color:var(--ink-3);color:var(--ink)}
 .etag.static{cursor:help}
 .ledger .c-algo .etags{display:none}
-.ledger td.c-algo .chip{white-space:normal;max-width:100%} /* a long status (Stellar's) wraps inside its column instead of pushing the table past its box */ /* a copy for phone cards, under the signature (the wide row shows them under the name) */
+.ledger td.c-algo .chip{white-space:normal;max-width:100%}
+.chip.ss{white-space:normal;max-width:100%} /* a chain's own scheme label can be a full sentence (Raqcoin): it wraps inside the chip */ /* a long status (Stellar's) wraps inside its column instead of pushing the table past its box */ /* a copy for phone cards, under the signature (the wide row shows them under the name) */
 
 /* signature designers */
 .dzq{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;padding:var(--sp-4);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--sh-1)}
