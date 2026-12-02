@@ -999,7 +999,9 @@ def timeline_view(T, lab):
         if not z:
             sys.exit(f'authority-timeline.json upcoming {u["milestone"]!r}: no Chinese text in authority-timeline-labels.json')
         nxt.append({'what': {'en': u['milestone'], 'zh': z['zh']}, 'when': {'en': u['timing_as_stated'], 'zh': z['timing_zh']},
-                    'key': (u.get('exact_date') or '9999')[:10], 'src': u['official_source'], 'url': u['url'], 'quote': u['quote']})
+                    # in date order; a milestone with only a stated period ("first half of 2027") sorts within its year, one with no date last
+                    'key': (u.get('exact_date') or (re.search(r'\b(20\d\d)\b', u['timing_as_stated']) or [None, '9999'])[1] + '-06')[:10],
+                    'src': u['official_source'], 'url': u['url'], 'quote': u['quote']})
     nxt.sort(key=lambda n: n['key'])
     return {'items': sorted(items, key=lambda x: x['date']), 'next': nxt, 'checked': T['checked_at'],
             'headline': lab['headline'], 'scope': lab['scope']}
