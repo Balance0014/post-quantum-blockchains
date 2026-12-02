@@ -57,18 +57,32 @@ Then open the home page once in each language, run "Check a coin" with `bitcoin`
 
 ## Drill: how long does it take?
 
-The owner runs this once, on a quiet day, with the earlier good run known in advance. Fill in the times; nothing here is filled in yet.
+Run on 2026-12-02 (UTC), just after 0.7.0 went live: way A back to 0.6.0, then way A again forward to 0.7.0. Nothing was
+pushed to `main`. Times are UTC. "Live" means `smoke_live.py` passed with the expected version; the first check after each deploy
+already passed, so the ten-minute Pages cache did not delay either step.
 
-| Step | Way | Started (hh:mm:ss) | Finished (hh:mm:ss) | Seconds | Notes |
-|---|---|---|---|---|---|
-| Find the last good run in Actions | A | | | | |
-| Click Re-run all jobs | A | | | | |
-| Build job finished | A | | | | |
-| Deploy job finished | A | | | | |
-| `smoke_live.py` passes with the old version | A | | | | |
-| Revert commit pushed, pull request opened | B | | | | |
-| Pull request merged | B | | | | |
-| Website run (build and deploy) finished | B | | | | |
-| `smoke_live.py` passes with the old version | B | | | | |
-| Whole way A, from decision to a passing check | A | | | | |
-| Whole way B, from decision to a passing check | B | | | | |
+| Step | Back to 0.6.0 (run 46878703639, `d2c55f1`) | Forward to 0.7.0 (run 46986532486, `3846588`) |
+|---|---|---|
+| Decision, last good run already known | 22:39:32 | 22:40:46 |
+| Re-run requested (`gh run rerun <run id>`) | 22:39:35 | 22:40:50 |
+| Build job | 22:39:41 to 22:40:08 (27 s) | 22:40:55 to 22:41:21 (26 s) |
+| Deploy job | 22:40:13 to 22:40:24 (11 s) | 22:41:26 to 22:41:43 (17 s) |
+| `smoke_live.py` passes with the expected version | 22:40:46 | 22:42:00 |
+| **Whole step, decision to passing check** | **74 s** | **74 s** |
+
+The same commands, for next time:
+
+```
+gh run list --workflow pages.yml -L 10                      # find the run of the version to restore
+gh run rerun <run id>                                       # same as "Re-run all jobs"
+gh run watch <run id> --exit-status
+python3 -B scripts/smoke_live.py --version <version>
+```
+
+To go forward again, re-run the latest `main` run the same way (or start **Website** with "Run workflow" on `main`).
+
+Way B was not drilled: it needs a revert merged into `main`, and way A covered both directions. Expect it to take the review and
+merge time plus about the same one to two minutes of build and deploy.
+
+If `smoke_live.py` reports `FAIL 0` for every address on a Mac, Python cannot find its root certificates; run it with
+`SSL_CERT_FILE=/etc/ssl/cert.pem` in front.
