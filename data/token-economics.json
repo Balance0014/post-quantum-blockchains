@@ -36,8 +36,8 @@
    "other": {
     "zh": "其他",
     "en": "Other",
-    "def_zh": "不属于以上几类，比如安全性依赖以太坊的二层网络。",
-    "def_en": "None of the above, for example a layer 2 whose security relies on Ethereum."
+    "def_zh": "不属于以上几类，比如靠以太坊来确认交易的二层网络。",
+    "def_en": "None of the above, for example a layer 2 that relies on Ethereum to confirm its transactions."
    },
    "unverified": {
     "zh": "未核实",
@@ -2161,6 +2161,44 @@
    "checked_at": "2026-12-02",
    "total_supply_coingecko": 999978111.0,
    "name": "Minima"
+  },
+  "quantaureum": {
+   "consensus": "PoS",
+   "consensus_detail": "QPOS (Proof-of-Stake) with committee-signed finality; network in testnet phase",
+   "supply_cap": null,
+   "issuance": "inflationary",
+   "burn": true,
+   "issuance_detail": "20,000,000 QAU at genesis, then protocol staking rewards with no supply cap; the EIP-1559 base fee is burned (EIP-1559 transactions only, per the project docs). Testnet phase.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://github.com/Quantaureum/qau#readme",
+     "quote": "QPOS (Proof-of-Stake, validators lock stake; block rewards auto-compound)"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://github.com/Quantaureum/qau/blob/main/docs/TOKEN_ECONOMICS.md",
+     "quote": "No fixed supply cap (similar to Ethereum)"
+    },
+    {
+     "field": "issuance",
+     "url": "https://github.com/Quantaureum/qau/blob/main/docs/TOKEN_ECONOMICS.md",
+     "quote": "Total supply grows only through protocol-governed staking rewards"
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/Quantaureum/qau/blob/main/docs/TOKEN_ECONOMICS.md",
+     "quote": "EIP-1559 base fee is burned (removed from supply, credited to no account)"
+    }
+   ],
+   "sources": [
+    "https://github.com/Quantaureum/qau/blob/main/docs/TOKEN_ECONOMICS.md",
+    "https://github.com/Quantaureum/qau/blob/main/configs/economics.json"
+   ],
+   "basis": "fetched",
+   "checked_at": "2026-12-02",
+   "name": "Quantaureum",
+   "total_supply_coingecko": null
   }
  }
 }

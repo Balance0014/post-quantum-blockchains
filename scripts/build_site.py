@@ -352,8 +352,8 @@ def zh_punctuation_errors(page_html):
 # names of things that are not verdicts: 安全审计 (security audit), 安全认证 (certification), 安全官 (a job title).
 BANNED_EN = re.compile(r'\b(safe|safely|safety|guarantee[sd]?|quantum[- ]proof|unhackable|unbreakable|buy|sell|price target)\b', re.I)
 # 安全 as a verdict is banned; as part of a name it is not (安全审计 audit, 安全认证 certification, 安全官 officer, and
-# the agencies and systems named on the official timeline page; 安全性依赖 "whose security relies on", which describes a design)
-BANNED_ZH = re.compile(r'安全(?!审计|认证|官|性依赖)|防量子|买入|卖出|目标价|抄底|稳赚')
+# the agencies and systems named on the official timeline page)
+BANNED_ZH = re.compile(r'安全(?!审计|认证|官)|防量子|买入|卖出|目标价|抄底|稳赚')
 QUOTED = re.compile(r'"[^"]*"|“[^”]*”|「[^」]*」|‘[^’]*’|美国国家安全局|国家安全系统|国家安全备忘录|英国国家网络安全中心|美国网络安全与基础设施安全局')
 
 
