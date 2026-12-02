@@ -273,7 +273,7 @@ const UI = {
     cum_note: (n, k, y, u) => `Running total of chains where post-quantum signatures are live on mainnet, each placed on the day they arrived. ${k} of the ${n} arrived in ${y}.${u ? ` ${u} more have no sourced date yet.` : ""}`,
     cum_total: "chains",
     tap_open: "Tap again to open", copy_link: "Copy a link to this section", link_copied: "Link copied",
-    grp_more: (n) => `+${n} more`, show_all: (n) => `Show all ${n} chains`, show_less: "Show fewer", fs_open: "Filter", fs_h: "Filter the list", fs_done: (n) => `Show ${n} ${n === 1 ? "chain" : "chains"}`, fs_close: "Close filters", am_open: (n) => `Show all ${n} chains`, am_close: "Show the summary only", sub_h: "Chain not listed?", sub_p: "Request a listing with one primary source: code, a release or chain data. We reply within 2 days.", src_site: "This site's data (each entry links its primary source)", howc: "How the numbers are counted", dym: "Did you mean: ", see_native: "See the post-quantum native chains", list_more: (n) => `Show ${n} more`, list_less: "Show fewer",
+    grp_more: (n) => `+${n} more`, show_all: (n) => `Show all ${n} chains`, show_less: "Show fewer", fs_open: "Filter", fs_h: "Filter the list", fs_done: (n) => `Show ${n} ${n === 1 ? "chain" : "chains"}`, fs_close: "Close filters", am_open: (n) => `Show all ${n} chains`, am_close: "Show the summary only", sub_h: "Chain not listed?", sub_p: "Request a listing with one primary source: code, a release or chain data. We reply within 2 days.", src_site: "This site's data (each entry links its primary source)", howc: "How the numbers are counted", theme_to_light: "Switch to light mode", theme_to_dark: "Switch to dark mode", cl_algo: "Matched by algorithm or label", cl_all: (n) => `Show all ${n} in the table`, dym: "Did you mean: ", see_native: "See the post-quantum native chains", list_more: (n) => `Show ${n} more`, list_less: "Show fewer",
     th_cov: "Coverage", th_prog: "Latest post-quantum progress",
     prog_n90: (n) => `${n} in the last 90 days`, prog_none: "None recorded here",
     ss: { std: "NIST standard", sel: "NIST-selected, not final", var: "Variant, version not reviewed", hash: "Stateful hash-based", custom: "Own construction", none: "No post-quantum scheme" },
@@ -562,7 +562,7 @@ const UI = {
     cum_note: (n, k, y, u) => `主网上已能用抗量子签名的链，按上线当天累计，每条链一个点。${n} 条中有 ${k} 条是 ${y} 年上线的。${u ? `另有 ${u} 条尚未找到带出处的日期。` : ""}`,
     cum_total: "条",
     tap_open: "再点一次打开", copy_link: "复制本节链接", link_copied: "链接已复制",
-    grp_more: (n) => `另有 ${n} 条`, show_all: (n) => `显示全部 ${n} 条`, show_less: "收起", fs_open: "筛选", fs_h: "筛选列表", fs_done: (n) => `看这 ${n} 条`, fs_close: "关闭筛选", am_open: (n) => `展开全部 ${n} 条链`, am_close: "只看汇总", sub_h: "没找到你的链？", sub_p: "附一个原始出处（代码、版本发布或链上数据）就能申请收录。2 天内回复。", src_site: "本站数据（每条附原始出处）", howc: "数字怎么算的", dym: "你是不是要找：", see_native: "看原生抗量子链", list_more: (n) => `展开其余 ${n} 条`, list_less: "收起",
+    grp_more: (n) => `另有 ${n} 条`, show_all: (n) => `显示全部 ${n} 条`, show_less: "收起", fs_open: "筛选", fs_h: "筛选列表", fs_done: (n) => `看这 ${n} 条`, fs_close: "关闭筛选", am_open: (n) => `展开全部 ${n} 条链`, am_close: "只看汇总", sub_h: "没找到你的链？", sub_p: "附一个原始出处（代码、版本发布或链上数据）就能申请收录。2 天内回复。", src_site: "本站数据（每条附原始出处）", howc: "数字怎么算的", theme_to_light: "切换到浅色模式", theme_to_dark: "切换到深色模式", cl_algo: "按算法或标签匹配到的链", cl_all: (n) => `在表格里看全部 ${n} 条`, dym: "你是不是要找：", see_native: "看原生抗量子链", list_more: (n) => `展开其余 ${n} 条`, list_less: "收起",
     th_cov: "覆盖", th_prog: "最近一次抗量子进展",
     prog_n90: (n) => `近 90 天 ${n} 条`, prog_none: "本站未收录",
     ss: { std: "NIST 标准", sel: "NIST 选定、未定稿", var: "变体，版本未审", hash: "有状态哈希签名", custom: "项目自研", none: "尚无抗量子方案" },
@@ -1119,7 +1119,7 @@ function capText(c) {
 function econTags(c) {
   if (!c.econ) return "";
   const e = c.econ;
-  const tag = (fk, g, x) => `<button type="button" class="etag" data-k="${fk}" data-v="${esc(x.v)}" data-tip="${esc(econTip(g, x))}">${esc(evLab(g, x.v))}</button>`;
+  const tag = (fk, g, x) => `<button type="button" class="etag" data-k="${fk}" data-v="${esc(x.v)}" data-tip="${esc(econTip(g, x))}"><span>${esc(evLab(g, x.v))}</span></button>`;
   return `<span class="etags">${tag("cons", "consensus", e.cons)}${tag("issue", "issuance", e.issue)}${e.burn.v === "true" ? tag("burn", "burn", e.burn) : ""}</span>`;
 }
 const F = {
@@ -1191,6 +1191,8 @@ function suggest(q) {
   return D.chains.map((c) => [c, Math.min(...keysOf(c).map((k) => Math.min(editDist(n, k, 3), k.length > n.length ? editDist(n, k.slice(0, n.length), 3) : 9)))])
     .filter(([, d]) => d <= Math.min(3, Math.max(1, Math.floor(n.length / 3)))).sort((a, b) => a[1] - b[1] || (a[0].rank || 999) - (b[0].rank || 999)).slice(0, 3).map(([c]) => c);
 }
+/* the closest names as links to their pages, for a search that found nothing (the box and its button; the 404 page has a copy in build_site.py) */
+const dymHTML = (sug) => sug.length ? `<span class="dym">${esc(L("dym"))}${sug.map((c) => `<a href="${chainURL(c.id)}">${esc(name(c))} <span class="mono">${esc(c.ticker)}</span></a>`).join(lang === "zh" ? "、" : ", ")}</span>` : "";
 const passes = (c, k, v) => k === "q" ? hitQ(c, v) : (v == null || F[k].test(c, v));
 const matches = (c, over) => [...KEYS, "q"].every((k) => passes(c, k, over && k in over ? over[k] : state[k]));
 const countWith = (k, v) => D.chains.filter((c) => matches(c, { [k]: v })).length;
@@ -1274,7 +1276,7 @@ function rowHTML(c, later) { /* later: past the first rows a phone shows before 
   return `<tr class="row${later ? " ml" : ""}" data-id="${c.id}">
     <td class="c-chain"><div class="chain"><span class="nmr">${chainIcon(c)}<a class="nm" href="${chainURL(c.id)}">${esc(name(c))}</a>${dotHTML(c)}</span><span class="sub">${sub}</span>${econTags(c)}${noTeam(c)}</div></td>
     <td class="c-stage">${stageCell(c.stage)}${dagger(c.basis_grade)}${flagsHTML(c)}</td>
-    <td class="c-algo"><div class="algo"><span class="a">${esc(T(c.algo))}</span><span class="chips">${ssChips(c)}${c.stage < 3 && c.schemes.some(([k]) => k !== "none") ? term(`<span class="chip">${esc(L("proposed"))}</span>`, DF.proposed, L("proposed"), "plain") : ""}${c.hybrid ? termRef(`<span class="chip">${esc(L("hybrid"))}</span>`, "hybrid", L("hybrid"), "plain") : ""}${c.chips.includes("broken") ? termRef(`<span class="chip ${D.chips.broken.tone}">${esc(T(D.chips.broken))}</span>`, "chips.broken", T(D.chips.broken), "plain") : ""}</span>${c.level != null && c.stage >= 3 ? `<span class="lvl">${levelText(c.level, c.level_open)}</span>` : ""}</div></td>
+    <td class="c-algo"><div class="algo"><span class="a">${esc(T(c.algo))}</span><span class="chips">${ssChips(c)}${c.stage < 3 && c.schemes.some(([k]) => k !== "none") ? term(`<span class="chip">${esc(L("proposed"))}</span>`, DF.proposed, L("proposed"), "plain") : ""}${c.hybrid ? termRef(`<span class="chip">${esc(L("hybrid"))}</span>`, "hybrid", L("hybrid"), "plain") : ""}${c.chips.includes("broken") ? termRef(`<span class="chip ${D.chips.broken.tone}">${esc(T(D.chips.broken))}</span>`, "chips.broken", T(D.chips.broken), "plain") : ""}</span>${c.level != null && c.stage >= 3 ? `<span class="lvl">${levelText(c.level, c.level_open)}</span>` : ""}</div>${econTags(c)}</td>
     <td class="c-cov">${covCell(c)}</td>
     <td class="c-since${c.stage >= 4 ? "" : " none"}">${sinceCell(c)}</td>
     <td class="c-latest">${progCell(c)}</td>
@@ -1802,35 +1804,44 @@ function entryHTML(top) {
 }
 /* the four values, each linked to where it is shown */
 const valuesHTML = () => `<p class="values">${L("values").map((v, i) => `<a href="${href(i < 2 ? "method/" : "about/")}">${esc(v)}</a>`).join('<span aria-hidden="true">·</span>')}</p>`;
-/* "Check a coin" suggestions: names, tickers, aliases and near misses, each with its icon and stage; arrows and Enter pick one */
+/* "Check a coin" suggestions: names, tickers, aliases and near misses, each with its icon and stage, then (as in the table)
+   the chains whose algorithm or labels match (dilithium, sphincs, hash); arrows and Enter pick one, the last row opens them all */
+const CL_MAX = 8;
 function initCheckList() {
   const inp = document.getElementById("check-q"), ul = document.getElementById("check-l");
-  let act = -1, hits = [];
+  let act = -1, hits = [], more = 0;
+  const opts = () => hits.length + (more ? 1 : 0);
   const close = () => { ul.hidden = true; inp.setAttribute("aria-expanded", "false"); inp.removeAttribute("aria-activedescendant"); act = -1; };
-  const mark = (i) => { act = i; [...ul.children].forEach((li, k) => li.setAttribute("aria-selected", String(k === i))); if (i >= 0) inp.setAttribute("aria-activedescendant", `cl-${i}`); };
+  const mark = (i) => { act = i; ul.querySelectorAll("[role=option]").forEach((li, k) => li.setAttribute("aria-selected", String(k === i))); if (i >= 0) inp.setAttribute("aria-activedescendant", `cl-${i}`); };
+  const all = () => { close(); const f = document.getElementById("check"); if (f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event("submit", { cancelable: true })); };
   inp.addEventListener("input", () => {
     const n = norm(inp.value);
-    hits = n ? D.chains.map((c) => [c, nameDist(c, n)]).filter(([, d]) => d !== Infinity).sort((a, b) => a[1] - b[1] || (a[0].rank || 999) - (b[0].rank || 999)).slice(0, 8).map(([c]) => c) : [];
+    const named = n ? D.chains.map((c) => [c, nameDist(c, n)]).filter(([, d]) => d !== Infinity).sort((a, b) => a[1] - b[1] || (a[0].rank || 999) - (b[0].rank || 999)).map(([c]) => c) : [];
+    const byAlgo = n ? D.chains.filter((c) => !named.includes(c) && hay(c).includes(n)).sort(defaultOrder) : [];
+    hits = [...named, ...byAlgo].slice(0, CL_MAX);
+    more = named.length + byAlgo.length > hits.length ? named.length + byAlgo.length : 0;
     if (!hits.length) {
       /* nothing matched: say so in the list, with the closest names and the way to request a listing (as the table does) */
       if (!n) return close();
-      const sug = suggest(inp.value);
-      const dym = sug.length ? `<span class="dym">${esc(L("dym"))}${sug.map((c) => `<a href="${chainURL(c.id)}">${esc(name(c))} <span class="mono">${esc(c.ticker)}</span></a>`).join(lang === "zh" ? "、" : ", ")}</span>` : "";
-      ul.innerHTML = `<li class="cl-none" role="presentation">${notFound(inp.value, dym)}</li>`;
+      ul.innerHTML = `<li class="cl-none" role="presentation">${notFound(inp.value, dymHTML(suggest(inp.value)))}</li>`;
       ul.hidden = false; inp.setAttribute("aria-expanded", "true"); act = -1;
       return;
     }
-    ul.innerHTML = hits.map((c, i) => `<li id="cl-${i}" role="option" aria-selected="false" data-id="${c.id}">${chainIcon(c)}<span class="cn">${esc(name(c))}</span><span class="mono ct">${esc(c.ticker)}</span><b class="gs s${c.stage}" aria-label="${esc(stageTitle(c.stage))}">${c.stage}</b></li>`).join("");
+    const nNamed = Math.min(named.length, hits.length);
+    ul.innerHTML = hits.map((c, i) => `${i === nNamed ? `<li class="cl-h" role="presentation">${esc(L("cl_algo"))}</li>` : ""}<li id="cl-${i}" role="option" aria-selected="false" data-id="${c.id}">${chainIcon(c)}<span class="cn">${esc(name(c))}</span><span class="mono ct">${esc(c.ticker)}</span><b class="gs s${c.stage}" aria-label="${esc(stageTitle(c.stage))}">${c.stage}</b></li>`).join("")
+      + (more ? `<li id="cl-${hits.length}" role="option" aria-selected="false" class="cl-all" data-all>${esc(L("cl_all")(more))} <span aria-hidden="true">→</span></li>` : "");
     ul.hidden = false; inp.setAttribute("aria-expanded", "true"); act = -1;
   });
   inp.addEventListener("keydown", (e) => {
     if (ul.hidden || !hits.length) { if (e.key === "Escape") close(); return; }
-    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); mark((act + (e.key === "ArrowDown" ? 1 : hits.length - 1 + (act < 0 ? 1 : 0))) % hits.length); }
-    else if (e.key === "Enter" && act >= 0) { e.preventDefault(); location.href = chainURL(hits[act].id); }
+    const n = opts();
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); mark((act + (e.key === "ArrowDown" ? 1 : n - 1 + (act < 0 ? 1 : 0))) % n); }
+    else if (e.key === "Enter" && act >= 0) { e.preventDefault(); if (act >= hits.length) all(); else location.href = chainURL(hits[act].id); }
     else if (e.key === "Escape") close();
   });
   ul.addEventListener("mousedown", (e) => {
     if (e.target.closest("a")) { e.preventDefault(); return; } /* keep the list open until the link's click */
+    if (e.target.closest("li[data-all]")) { e.preventDefault(); all(); return; }
     const li = e.target.closest("li[data-id]"); if (li) { e.preventDefault(); location.href = chainURL(li.dataset.id); }
   });
   inp.addEventListener("blur", () => setTimeout(close, 100));
@@ -2008,7 +2019,7 @@ function renderHome() {
     const exact = D.chains.find((c) => keysOf(c).includes(n));
     const hits = D.chains.filter((c) => hitQ(c, v));
     if (exact || hits.length === 1) { location.href = chainURL((exact || hits[0]).id); return; }
-    if (!hits.length) { const sug = suggest(v); x.hidden = false; x.innerHTML = `<span class="ei">${notFound(v, sug.length ? `<span class="dym">${esc(L("dym"))}${sug.map((c) => `<a href="${chainURL(c.id)}">${esc(name(c))} <span class="mono">${esc(c.ticker)}</span></a>`).join(lang === "zh" ? "、" : ", ")}</span>` : "")}</span>`; return; }
+    if (!hits.length) { x.hidden = false; x.innerHTML = `<span class="ei">${notFound(v, dymHTML(suggest(v)))}</span>`; return; }
     x.hidden = true;
     reset({ q: v.slice(0, 80) }); q.value = state.q; renderTable(true); toTable();
   });
@@ -2661,7 +2672,7 @@ function renderProse() {
   const d = D.doc;
   chrome(D.note ? "notes" : d.slug);
   const block = (b) => b.p ? `<p>${b.label ? `<b>${esc(b.label)}</b>${SEP(b.label)}` : ""}${esc(b.p)}</p>` : b.list ? `<ul>${b.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`
-    : b.links ? `<p class="row-btns">${b.links.map((a) => `<a class="btn" href="${esc(a.href)}" target="_blank" rel="noopener">${esc(a.text)} ↗</a>`).join("")}</p>` : `<p class="note-small">${esc(b.note)}</p>`;
+    : b.links ? `<p class="row-btns">${b.label ? `<b class="rb-l">${esc(b.label)}</b>` : ""}${b.links.map((a) => `<a class="btn" href="${esc(a.href)}" target="_blank" rel="noopener">${esc(a.text)} ↗</a>`).join("")}</p>` : `<p class="note-small">${esc(b.note)}</p>`;
   const heads = d.sections.filter((x) => x.h);
   const toc = heads.length > 2 ? `<nav class="toc" aria-label="${esc(L("toc"))}">${heads.map((x) => `<a href="#${x.id}">${esc(x.h)}</a>`).join("")}</nav>` : "";
   put("app", () => `<div class="page"><section class="how"><article class="prose">
@@ -3126,7 +3137,8 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document
 /* theme: follows the system until the reader picks one; the choice is remembered on this device */
 const themeBtn = document.getElementById("theme");
 const isDark = () => { const t = document.documentElement.getAttribute("data-theme"); return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
-const syncTheme = () => { themeBtn.setAttribute("aria-pressed", String(isDark())); const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = isDark() ? "#0d0c13" : "#f8f8fb"; };
+/* the button names what it does: "Switch to light mode" while the dark theme is on, and the other way round */
+const syncTheme = () => { const lab = L(isDark() ? "theme_to_light" : "theme_to_dark"); themeBtn.setAttribute("aria-label", lab); themeBtn.title = lab; const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = isDark() ? "#0d0c13" : "#f8f8fb"; };
 themeBtn.addEventListener("click", () => { const next = isDark() ? "light" : "dark"; document.documentElement.setAttribute("data-theme", next); try { localStorage.setItem("pq-theme", next); } catch (e) { /* storage blocked: the choice lasts for this page only */ } syncTheme(); });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncTheme);
 syncTheme();

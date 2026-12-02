@@ -132,10 +132,40 @@
      ]
     },
     {
-     "note": {
-      "en": "Sources: github.com/anthropics/formal-math/tree/main/lattices (the papers and proofs); the authors' post on X from Anthropic's account; cirg.org/statements/1; Cloudflare's blog.",
-      "zh": "出处：github.com/anthropics/formal-math/tree/main/lattices（论文和证明）；Anthropic 官方 X 账号上的作者说明；cirg.org/statements/1；Cloudflare 博客。"
-     }
+     "label": {
+      "en": "Sources:",
+      "zh": "出处："
+     },
+     "links": [
+      {
+       "href": "https://github.com/anthropics/formal-math/tree/main/lattices",
+       "text": {
+        "en": "The papers and proofs (GitHub)",
+        "zh": "论文和证明（GitHub）"
+       }
+      },
+      {
+       "href": "https://x.com/AnthropicAI/status/2127538548119339339",
+       "text": {
+        "en": "The authors' post on X from Anthropic's account",
+        "zh": "Anthropic 官方 X 账号上的作者说明"
+       }
+      },
+      {
+       "href": "https://cirg.org/statements/1",
+       "text": {
+        "en": "Cryptographers' statement (CIRG)",
+        "zh": "密码学家联合声明（CIRG）"
+       }
+      },
+      {
+       "href": "https://blog.cloudflare.com/pq-is-still-safe/",
+       "text": {
+        "en": "Cloudflare's blog",
+        "zh": "Cloudflare 博客"
+       }
+      }
+     ]
     }
    ]
   }
