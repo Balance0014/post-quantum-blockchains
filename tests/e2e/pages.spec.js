@@ -134,8 +134,8 @@ test.describe('Chain pages', () => {
     await expect(page.locator('.dhead h1 .nteam')).toHaveCount(1);
     await expect(page.locator('.xtalk.xnone')).toContainText(c.no_team_note[lang]);
     await expect(page.locator('.xtalk li')).toHaveCount(0);
-    // the 7-day community count shows only when it is a number
-    await expect(page.locator('.xtalk.xnone .note-small')).toHaveCount(typeof c.x_community_7d === 'number' ? 1 : 0);
+    // the 7-day community count stays in the data but is not shown: a lone count says nothing about progress
+    await expect(page.locator('.xtalk.xnone .note-small')).toHaveCount(0);
   });
 
   test('"X discussion" shows the three newest posts, and "Show more" opens and closes the rest', async ({ page, u, request }) => {

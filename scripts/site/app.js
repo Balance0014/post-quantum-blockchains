@@ -48,7 +48,7 @@ const UI = {
     en_up_h: "Chains that need upgrading", en_up_p: () => "major chains offer post-quantum signatures on mainnet", en_up_all: (K, N) => `All listed chains that need upgrading, major or not: ${K} of ${N} at stage 4 or 5 (mainnet opt-in or default).`, en_nat_l: "by default since genesis", en_up_go: "See all", en_up_big: () => "Bitcoin, Ethereum and Solana: none on mainnet yet.",
     gov_l: "NIST: ECDSA-type signatures deprecated after 2030, disallowed after 2035.", gov_go: "Government deadlines", totop: "Back to top", verdict_go: (k) => `Show the ${k} in the table`,
     nf_tok: ["Tokens issued on another chain (ERC-20, SPL, BEP-20) follow that chain: see ", "Ethereum", ", ", "Solana", " or ", "BNB Chain", "."], sub_gh: "Needs a GitHub account; include a primary source",
-    en_nat_h: "Post-quantum native chains", en_nat_p: (m) => `${m} chains. Earliest:`, en_nat_go: "See all", en_broken: "old-key parameters broken",
+    en_nat_h: "Post-quantum native chains", en_nat_p: (m) => `${m} chains. Earliest:`, en_nat_go: "See all", en_broken: "old parameters broken",
     kpi_nat: "post-quantum native chains, post-quantum by default since genesis",
     ov_native: (m) => `Also ${m} post-quantum native chains, all at stage 5. Show them`,
     tl_keys: { native: "Post-quantum native", needs_upgrade: "Upgraded, opt-in on mainnet" },
@@ -291,17 +291,17 @@ const UI = {
     ss: { std: "NIST standard", sel: "NIST-selected, not final", var: "Variant, version not reviewed", hash: "Stateful hash-based", nonstd: "Not a NIST or IETF standard", custom: "Own construction", none: "No post-quantum scheme" },
     ss_s: { std: "standard", sel: "selected, not final", var: "variant, not reviewed", hash: "hash-based", nonstd: "not a standard", custom: "own construction", none: "none" },
     scheme_other: "Own construction",
-    level: (a, open) => a === "unassessed" ? "Security level not assessed" : a === "not_stated" ? "Parameter set not stated" : `NIST level ${a.join(" / ")}` + (open && open.length ? ` · ${open.join(", ")} set not stated` : ""),
+    level: (a, open) => a === "unassessed" ? "Not assessed" : a === "not_stated" ? "Parameter set not stated" : `NIST level ${a.join(" / ")}` + (open && open.length ? ` · ${open.join(", ")} set not stated` : ""),
     hybrid: "Hybrid",
     cov: { default: "Default for new accounts", optin: "Opt-in on mainnet", testnet: "Testnet only", none: "No post-quantum option on mainnet" },
-    mig: { native: "No classical keys", available: "Migration: available", testnet: "Migration: testnet only", planned: "Migration: planned", none: "Migration: none published", unknown: "Migration: unknown" },
+    mig: { native: "No classical keys", available: "Migration: available", testnet: "Migration: testnet only", planned: "Migration: proposed", none: "Migration: none published", unknown: "Migration: unknown" },
     mig_s: { native: "Native", available: "Available", testnet: "Testnet only", planned: "Planned", none: "None", unknown: "Unknown" },
     audit: { audited: "Audited", partial: "Partly audited", none_found: "No audit found", unknown: "Audit unknown" },
     scope: { top: `Top ${D.top_n} by market cap`, other: "Others" }, design: { native: "Post-quantum native", upgraded: "Added later", notyet: "Not yet" }, early_tag: "Early · testnet only", design_built: "Designed as post-quantum native",
     fl: { custom: "Own construction", nonstd: "Not a NIST or IETF standard", var: "Variant not reviewed", noaudit: "No audit found", projdata: "No independent network data" }, proposed: "Proposed, not deployed", netw: { mainnet: "Mainnet", testnet: "Not on mainnet yet" },
     scope_label: "Scope", design_label: "Design", ss_label: "Standard", cov_label: "Coverage", mig_label: "Migration", audit_label: "Audit", netw_label: "Network", net_label2: "Block status", view_label: "Showing",
     more_filters: "More filters", more_bg: "",
-    view: { use: "On mainnet (stage 4–5)", close: "On a public testnet", move: "Milestone in 90 days", quiet: "No milestone in 12 months", broken: "Keys made before the upgrade use broken parameters", custom: "Own construction", claim: "Project's own statement" },
+    view: { use: "On mainnet (stage 4–5)", close: "On a public testnet", move: "Milestone in 90 days", quiet: "No milestone in 12 months", broken: "Old parameters broken", custom: "Own construction", claim: "Project's own statement" },
     sort_prog: "Latest progress", sort_n90: "Most progress, 90 days", sort_by: "Sort",
     q5_h: "Five questions for holders", q5_note: "",
     q_use_h: "On mainnet today", q_use_r: "Stage 4–5: mainnet opt-in or default",
@@ -310,7 +310,7 @@ const UI = {
     q_move_h: "Milestone in the last 90 days", q_move_r: (d) => `Primary sources, 90 days to ${d}; newest first`,
     q_quiet_h: "No milestone in 12 months", q_quiet_r: (d) => `Top-${D.top_n} chains at stage 0 or 1, none recorded here in the 12 months to ${d}`,
     q_risk_h: "Worth a closer look", q_risk_r: "",
-    risk: { broken: "pre-upgrade keys on publicly broken parameters", custom: "use their own construction, or a variant whose version no outside body has reviewed", claim: "rest a key date or their stage on the project's own statement" },
+    risk: { broken: "old parameters broken", custom: "use their own construction, or a variant whose version no outside body has reviewed", claim: "rest a key date or their stage on the project's own statement" },
     q_show: (n) => `Show ${plural(n, "chain", "chains")} in the table`, q_more: (n) => `+${n} more`, q_none: "None at the moment.",
     dagger_key: "† Project's own statement. Not used to raise a stage.",
     rng: { all: "All · by year", y2: "2 years · by month", m3: "3 months · by week" }, rng_label: "Range",
@@ -349,7 +349,7 @@ const UI = {
     en_up_h: "需要升级的链", en_up_p: () => "条主流链主网提供抗量子签名", en_up_all: (K, N) => `收录的全部需要升级的链（不限主流）：${N} 条里 ${K} 条在第 4 或 5 档（主网可选用或默认）。`, en_nat_l: "从创世起默认使用", en_up_go: "看全部", en_up_big: () => "比特币、以太坊、Solana：主网上都还没有。",
     gov_l: "NIST：ECDSA 类签名 2030 年后弃用，2035 年后禁用。", gov_go: "政府期限", totop: "回到顶部", verdict_go: (k) => `在表格里看这 ${k} 条`,
     nf_tok: ["发在别的链上的代币（ERC-20、SPL、BEP-20）跟着所在的链走：看", "以太坊", "、", "Solana", " 或 ", "BNB Chain", "。"], sub_gh: "需要 GitHub 账号，附出处",
-    en_nat_h: "原生抗量子链", en_nat_p: (m) => `共 ${m} 条，最早的几条：`, en_nat_go: "看全部", en_broken: "旧密钥参数已被攻破",
+    en_nat_h: "原生抗量子链", en_nat_p: (m) => `共 ${m} 条，最早的几条：`, en_nat_go: "看全部", en_broken: "旧参数已被攻破",
     kpi_nat: "条原生抗量子链，从创世起默认使用抗量子签名",
     ov_native: (m) => `另有 ${m} 条原生抗量子链（都是 5 档）。点这里查看`,
     tl_keys: { native: "原生抗量子", needs_upgrade: "升级后可选" },
@@ -591,17 +591,17 @@ const UI = {
     ss: { std: "NIST 标准", sel: "NIST 选定、未定稿", var: "变体，版本未审", hash: "有状态哈希签名", nonstd: "不是 NIST 或 IETF 标准", custom: "项目自研", none: "尚无抗量子方案" },
     ss_s: { std: "标准", sel: "选定未定稿", var: "变体·版本未审", hash: "哈希签名", nonstd: "非标准", custom: "自研", none: "无" },
     scheme_other: "项目自研方案",
-    level: (a, open) => a === "unassessed" ? "强度等级未评估" : a === "not_stated" ? "未写明参数集" : `NIST 强度等级 ${a.join(" / ")}` + (open && open.length ? ` · ${open.join("、")} 未写明参数集` : ""),
+    level: (a, open) => a === "unassessed" ? "未评估" : a === "not_stated" ? "未写明参数集" : `NIST 强度等级 ${a.join(" / ")}` + (open && open.length ? ` · ${open.join("、")} 未写明参数集` : ""),
     hybrid: "混合签名",
     cov: { default: "新账户默认", optin: "主网可选用", testnet: "仅限测试网", none: "主网上没有抗量子选项" },
-    mig: { native: "无传统密钥", available: "迁移：可用", testnet: "迁移：仅测试网", planned: "迁移：计划中", none: "迁移：尚无公开办法", unknown: "迁移：不明" },
+    mig: { native: "无传统密钥", available: "迁移：可用", testnet: "迁移：仅测试网", planned: "迁移：已提案", none: "迁移：尚无公开办法", unknown: "迁移：不明" },
     mig_s: { native: "原生", available: "可迁移", testnet: "仅测试网", planned: "计划中", none: "没有", unknown: "不明" },
     audit: { audited: "已审计", partial: "部分审计", none_found: "未找到审计", unknown: "审计情况不明" },
     scope: { top: `市值前 ${D.top_n} 名`, other: "其他" }, design: { native: "原生抗量子", upgraded: "后来加上", notyet: "还没有" }, early_tag: "早期 · 只有测试网", design_built: "设计为原生抗量子",
     fl: { custom: "自研方案", nonstd: "不是 NIST 或 IETF 标准", var: "变体未审", noaudit: "未找到审计", projdata: "无独立出块数据" }, proposed: "提案中，未部署", netw: { mainnet: "主网", testnet: "还没上主网" },
     scope_label: "范围", design_label: "设计", ss_label: "标准状态", cov_label: "覆盖", mig_label: "迁移路径", audit_label: "审计", netw_label: "网络", net_label2: "出块状态", view_label: "正在看",
     more_filters: "更多筛选", more_bg: "",
-    view: { use: "主网上已有（4–5 档）", close: "仅在公共测试网", move: "近 90 天有进展", quiet: "12 个月无进展", broken: "升级前的旧密钥参数已被攻破", custom: "项目自研", claim: "只有项目方说法" },
+    view: { use: "主网上已有（4–5 档）", close: "仅在公共测试网", move: "近 90 天有进展", quiet: "12 个月无进展", broken: "旧参数已被攻破", custom: "项目自研", claim: "只有项目方说法" },
     sort_prog: "最近进展", sort_n90: "近 90 天进展最多", sort_by: "排序",
     q5_h: "持币人关心的五个问题", q5_note: "",
     q_use_h: "主网上已有", q_use_r: "第 4–5 档：主网可选用或默认",
@@ -610,7 +610,7 @@ const UI = {
     q_move_h: "近 90 天有进展", q_move_r: (d) => `附出处，截至 ${d} 的 90 天；最近的在前`,
     q_quiet_h: "12 个月无进展", q_quiet_r: (d) => `市值前 ${D.top_n}、第 0 或 1 档，截至 ${d} 的 12 个月内未收录进展`,
     q_risk_h: "值得多看一眼", q_risk_r: "",
-    risk: { broken: "升级前的旧密钥所用参数已被公开攻破", custom: "使用项目自研方案，或版本未经外部评估的变体", claim: "关键日期或档位只以项目方说法为依据" },
+    risk: { broken: "旧参数已被攻破", custom: "使用项目自研方案，或版本未经外部评估的变体", claim: "关键日期或档位只以项目方说法为依据" },
     q_show: (n) => `在表格中查看这 ${n} 条`, q_more: (n) => `另有 ${n} 条`, q_none: "目前没有。",
     dagger_key: "† 项目自述，不用于升档。",
     rng: { all: "全部 · 按年", y2: "近 2 年 · 按月", m3: "近 3 个月 · 按周" }, rng_label: "范围",
@@ -654,14 +654,14 @@ Object.assign(UI.en, {
   /* who is speaking: a post whose speaker has not been sorted yet shows no label */
   x_role: { official: "Official", founder_core: "Founder or core developer", proposal_author: "Proposal author", researcher: "Researcher", kol: "Commentator", community: "Community contributor" },
   /* a project with no company or foundation and no named developer on X */
-  no_team_tag: "Decentralized · no company", x_c7: (n, d) => `About ${n} community ${n === 1 ? "post" : "posts"} on X in the last 7 days (counted only, not shown${d ? `; as of ${fmtDate(d)}` : ""})`,
+  no_team_tag: "Decentralized · no company",
   x_rule: "We include only official accounts and people with a public identity and a stated role around the chain. Ordinary users are not named, and questions from holders are not published.",
   x_rule_link: "How we collect posts on X",
   xt_new_h: "New on X", xt_new_p: "Posts by people with a public identity about a chain's quantum plans, checked against the original post. Claims only: they never change a stage.",
 });
 Object.assign(UI.zh, {
   xt_h: "X 上的抗量子讨论", xt_note: "仅为说法，不计入档位。", xt_empty: "暂无收录的帖子。", xt_post: "原帖", xt_checked: (d) => `原帖核对于 ${d}`,
-  xt_type: { plan: "计划或时间表", proposal: "提案讨论", release: "上线", research: "研究", statement: "表态" },
+  xt_type: { plan: "计划或时间表", proposal: "提案", release: "上线", research: "研究", statement: "表态" },
   kpi_x: (c, d) => [`条 X 帖子：近 ${d} 天项目方账号和核心人物`, "谈抗量子计划", `，${c} 条链`],
   kpi_x_go: "看 X 上的讨论", kpi_x_note: "",
   kpi_date_line: (d) => `最近核对 ${d} · 网络数据每周查，出处每月重核`,
@@ -673,7 +673,7 @@ Object.assign(UI.zh, {
   x_all: "全部", x_count: (n) => `${n} 条`, x_filter: "帖子类型",
   x_list_h: (d) => `${d} 以来的全部帖子，新的在上`, x_jump: "按月跳转", x_month: (y, m) => `${y} 年 ${m} 月`, x_month_s: (y, m) => `${y} 年 ${m} 月`, x_month_o: (y, m, n) => `${y} 年 ${m} 月（${n}）`,
   x_role: { official: "官方", founder_core: "创始人或核心开发者", proposal_author: "提案作者", researcher: "研究者", kol: "KOL", community: "社区贡献者" },
-  no_team_tag: "去中心化 · 无项目方", x_c7: (n, d) => `X 上近 7 天约 ${n} 条社区讨论（只计数，不展示${d ? `；截至 ${fmtDate(d)}` : ""}）`,
+  no_team_tag: "去中心化 · 无项目方",
   x_rule: "只收官方号，以及有公开身份、和这条链关系明确的人。普通用户不写名字，持币人的追问不上网站。",
   x_rule_link: "X 上的讨论怎么收录",
   xt_new_h: "X 上的新动态", xt_new_p: "有公开身份的人谈某条链量子计划的帖子，都已打开原帖核对。只算说法，不改变档位。",
@@ -787,7 +787,7 @@ const DEFS = {
       wots: "A hash-based one-time signature such as WOTS+. It is a building block of standards like XMSS, not a standard on its own.",
       nonstd: "Not standardized by NIST or the IETF.",
       custom: "A construction designed by the project itself, without an outside standard.",
-      broken: "Keys made before an upgrade use a parameter set that was later publicly broken. Nodes still verify their signatures, so coins still on those keys rely on the broken parameters. The chain page names the parameters. A chain whose nodes no longer accept such keys does not get this label.",
+      broken: "An earlier parameter set was broken; keys made with it still use it. The chain page names the parameters. A chain whose nodes no longer accept such keys does not get this label.",
       none: "The chain has no post-quantum signature scheme yet.",
     },
     grades: {
@@ -888,7 +888,7 @@ const DEFS = {
       wots: "WOTS+ 这类哈希一次性签名，是 XMSS 等标准的组成部分，单独使用没有对应标准。",
       nonstd: "没有被 NIST 或 IETF 标准化。",
       custom: "项目自己设计的方案，没有外部标准。",
-      broken: "升级前生成的旧密钥所用的参数后来被公开攻破。节点仍验证旧密钥的签名，所以仍在旧密钥上的币依赖这组已被攻破的参数。链详情页写明是哪一组参数。节点已不再接受这类旧密钥的链不挂这个标签。",
+      broken: "早期参数已被攻破，用它生成的密钥仍在用这组参数。链详情页写明是哪一组参数。节点已不再接受这类旧密钥的链不挂这个标签。",
       none: "这条链还没有抗量子签名方案。",
     },
     grades: {
@@ -1284,8 +1284,8 @@ function ssChips(c, full) {
   if (real.length === 1 && !full && !(c.slab && c.slab[real[0][0]])) return ssChip(real[0][1]);
   return real.map(([k, st]) => termRef(`<span class="chip ss ${st}">${esc(ssText(c, k, st, full))}</span>`, "ss." + st, L("ss")[st], "plain")).join("");
 }
-/* "Proposed, not deployed" below stage 3, unless the chain states what is deployed (data/chains.json status_note) */
-const proposedChip = (c) => c.stage < 3 && c.schemes.some(([k]) => k !== "none") ? (c.snote ? `<span class="chip">${esc(T(c.snote))}</span>` : term(`<span class="chip">${esc(L("proposed"))}</span>`, DF.proposed, L("proposed"), "plain")) : "";
+/* "Proposed, not deployed" below stage 3, unless the chain states what is deployed (data/chains.json status_note, shown even without a scheme) */
+const proposedChip = (c) => c.stage < 3 && (c.snote || c.schemes.some(([k]) => k !== "none")) ? (c.snote ? `<span class="chip">${esc(T(c.snote))}</span>` : term(`<span class="chip">${esc(L("proposed"))}</span>`, DF.proposed, L("proposed"), "plain")) : "";
 const levelText = (lv, open) => lv == null ? "" : termRef(esc(L("level")(lv, open)), "level", L("k_level"));
 function sinceCell(c) {
   if (c.stage < 4) return `<span class="na">—</span>`;
@@ -1293,8 +1293,10 @@ function sinceCell(c) {
   if (!c.since) return `${ml}<span class="na">${esc(L("since_na"))}</span>`;
   return `${ml}<span class="sd mono">${esc(fmtDate(c.since.date))}${dagger(c.since.grade)}</span><span class="sb">${esc(L("since_basis")[c.since.basis])}</span>`;
 }
+/* a native chain whose early keys use broken parameters: the "No classical keys" label would mislead, so the data text stands alone */
+const natBroken = (c) => !!c.mig && c.mig.value === "native" && c.chips.includes("broken");
 function covCell(c) {
-  const m = c.mig ? `<span class="mg">${termRef(esc(L("mig")[c.mig.value]), "mig." + c.mig.value, L("mig_label"))}</span>` : "";
+  const m = c.mig && !natBroken(c) ? `<span class="mg">${termRef(esc(L("mig")[c.mig.value]), "mig." + c.mig.value, L("mig_label"))}</span>` : "";
   return `<div class="cov"><span class="cv ${c.cov}">${termRef(esc(L("cov")[c.cov]), "cov." + c.cov, L("cov_label"))}</span>${m}</div>`;
 }
 function progCell(c) {
@@ -2215,11 +2217,11 @@ function renderChain() {
   const expo = c.expo ? `<b>${esc((lang === "zh" && c.expo.figure_zh) || c.expo.figure || "")}</b><br><span class="note-small">${esc((lang === "zh" && c.expo.publisher_zh) || c.expo.publisher || "")}${c.expo.date ? " · " + esc(fmtDate(c.expo.date)) : ""} · ${srcLink(c.expo.source_url)}</span>` : `<span class="note-small">${esc(L("expo_none"))}</span>`;
   const cov = `<div class="card dcard kvgrid">
     ${kv(L("k_new"), `<b>${esc(L("cov")[c.cov])}</b>`, DF.cov[c.cov])}
-    ${c.stage >= 2 ? kv(L("k_mig"), c.mig ? rfield(c.mig, L("mig")) : esc(L("mig").unknown), DF.mig[c.mig ? c.mig.value : "unknown"]) : ""}
+    ${c.stage >= 2 ? (natBroken(c) ? kv(L("k_mig"), esc(T(c.mig)), DF.chips.broken) : kv(L("k_mig"), c.mig ? rfield(c.mig, L("mig")) : esc(L("mig").unknown), DF.mig[c.mig ? c.mig.value : "unknown"])) : ""}
     ${kv(L("k_expo"), expo, expoDef)}
 </div>`;
   const lead = L("today_lead")(c.stage, c.chips.includes("broken"));
-  /* three sentences from data/holders.json, the same three on every chain page: today, the signal to watch, whether to act now */
+  /* three sentences from data/holders.json, the same on every chain page: today and the signal to watch */
   const hold = c.hold || { today: four.today, signal: four.next, action: four.can };
   const hrow = (k, l) => T(hold[k]) && L(l) ? `<div><dt>${esc(L(l))}</dt><dd>${k === "today" ? `<b>${esc(lead)}</b>${SEP(lead)}` : ""}${esc(T(hold[k]))}</dd></div>` : "";
   const holder = `<div class="holder" id="holders"><h2>${esc(L("holder_h"))}</h2><dl>${hrow("today", "hold_today")}${hrow("signal", "hold_signal")}</dl>${crdLine(c)}</div>`;
@@ -2302,8 +2304,8 @@ const newTag = (c) => isNew(c) ? `<span class="newb" title="${esc(L("new_t")(fmt
 const noTeam = (c) => c.no_team ? `<span class="nteam">${esc(L("no_team_tag"))}</span>` : "";
 function xtalkHTML(c) {
   const talk = c.x_talk || [];
-  /* no company and no named developer on X: a note instead of posts, and the community count only when there is one */
-  if (c.no_team) return `<section class="xtalk xnone" aria-labelledby="xt-h"><h3 id="xt-h">${esc(L("xt_h"))}</h3><p>${esc(T(c.no_team_note))}</p>${typeof c.x_c7 === "number" ? `<span class="note-small">${esc(L("x_c7")(c.x_c7, c.x_c7_to))}</span>` : ""}</section>`;
+  /* no company and no named developer on X: a note instead of posts */
+  if (c.no_team) return `<section class="xtalk xnone" aria-labelledby="xt-h"><h3 id="xt-h">${esc(L("xt_h"))}</h3><p>${esc(T(c.no_team_note))}</p></section>`;
   if (!talk.length) return `<section class="xtalk xnone" aria-labelledby="xt-h"><h3 id="xt-h">${esc(L("xt_h"))}</h3><p>${esc(L("xt_empty"))}</p></section>`;
   const more = talk.length > XMAX ? `<li class="more-n"><button type="button" class="link-btn" data-fold aria-expanded="false" data-n="${talk.length - XMAX}">${esc(L("list_more")(talk.length - XMAX))}</button></li>` : "";
   return `<section class="xtalk" aria-labelledby="xt-h"><h3 id="xt-h">${esc(L("xt_h"))}</h3><span class="note-small">${esc(L("xt_note"))}</span><ol class="xl">${talk.map((t, i) => (i < XMAX ? xItem(t) : xItem(t).replace(/^<li/, "<li hidden data-x"))).join("")}${more}</ol></section>`;
@@ -2660,7 +2662,7 @@ Object.assign(METHOD.zh, {
   ev_note: "「默认」看协议或官方钱包对新钱包怎么做，不看有多少人已经换过去。钱包不特意选择就仍生成传统地址、另有抗量子选项的，算 4 档（Q-BitX）。想申请升档，提更正时附上上面这些链接，我们 2 天内回复。",
   nums_h: "首页数字怎么算",
   x_h: "X 上的讨论",
-  x_list: ["链的详情页可以列出 X 上关于这条链抗量子进展的说法。只收有公开身份、和这条链关系明确的人和账号，例如创始人、基金会、核心开发者、提案作者、研究者、钱包、交易所和官方号。帖子本身要谈量子或抗量子才收：项目的普通更新，例如发版、分叉、钱包上架、审计排期，不收，原生抗量子链也一样。", "每一条我们都打开原帖核对，并记下核对日期。每行写明日期、谁发的及其身份、帖子类型（计划或时间表、提案讨论、上线、研究、表态）、我们的一句话转述和原帖链接。每条帖子旁有一个小标签，说明发言人的身份：官方、创始人或核心开发者、提案作者、研究者、KOL、社区贡献者；还没归类的帖子不加标签。详情页显示最新的 3 条，其余点「展开」查看。「X 上的讨论」页按月列出收录以来的全部帖子，新的在上；页顶的统计数字只算近 90 天。", "这些都只是说法，不决定也不改变档位。没有列出帖子的链不会因此扣分：去中心化的链可能本来就没有统一的发言人。没有项目方、也没有公开身份的开发者在 X 上发言的项目，链名旁标「去中心化 · 无项目方」，详情页写明这一点、不列帖子，进展以代码仓库和链上数据为准。普通用户不写名字。"],
+  x_list: ["链的详情页可以列出 X 上关于这条链抗量子进展的说法。只收有公开身份、和这条链关系明确的人和账号，例如创始人、基金会、核心开发者、提案作者、研究者、钱包、交易所和官方号。帖子本身要谈量子或抗量子才收：项目的普通更新，例如发版、分叉、钱包上架、审计排期，不收，原生抗量子链也一样。", "每一条我们都打开原帖核对，并记下核对日期。每行写明日期、谁发的及其身份、帖子类型（计划或时间表、提案、上线、研究、表态）、我们的一句话转述和原帖链接。每条帖子旁有一个小标签，说明发言人的身份：官方、创始人或核心开发者、提案作者、研究者、KOL、社区贡献者；还没归类的帖子不加标签。详情页显示最新的 3 条，其余点「展开」查看。「X 上的讨论」页按月列出收录以来的全部帖子，新的在上；页顶的统计数字只算近 90 天。", "这些都只是说法，不决定也不改变档位。没有列出帖子的链不会因此扣分：去中心化的链可能本来就没有统一的发言人。没有项目方、也没有公开身份的开发者在 X 上发言的项目，链名旁标「去中心化 · 无项目方」，详情页写明这一点、不列帖子，进展以代码仓库和链上数据为准。普通用户不写名字。"],
 });
 function howHTML() {
   const M = METHOD[lang];
