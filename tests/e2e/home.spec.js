@@ -15,15 +15,20 @@ const unfold = async (page, phone, scope) => {
 test.describe('Home', () => {
   test.beforeEach(async ({ page, u }) => { await page.goto(u('')); });
 
-  test('First screen: title, search and three figures, each with a definition', async ({ page }) => {
+  test('First screen: title, search and four figures (the fourth is quantum attention), each with a definition', async ({ page }) => {
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.locator('#check-q')).toBeVisible();
-    await expect(page.locator('.kpis .kpi')).toHaveCount(3);
-    await expect(page.locator('.kpis .kpi .term.i')).toHaveCount(3);
+    await expect(page.locator('.kpis .kpi')).toHaveCount(4);
+    await expect(page.locator('.kpis .kpi .term.i')).toHaveCount(4);
+    await expect(page.locator('.kpis .kpi.attk a[href$="/attention/"]').first()).toBeAttached();
   });
 
   test('A figure\'s ⓘ shows its definition and links to how the home figures are counted', async ({ page }) => {
-    await page.locator('.kpis .kpi .term.i').first().click();
+    const t = page.locator('.kpis .kpi .term.i').first();
+    // the figures sit below the first screen; let the scroll finish first, as a scroll closes an open tooltip
+    await t.scrollIntoViewIfNeeded();
+    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+    await t.click();
     await expect(page.locator('#pop')).toBeVisible();
     await expect(page.locator('#pop a[href*="method/#numbers"]')).toHaveCount(1);
   });
@@ -547,7 +552,10 @@ test.describe('All pages', () => {
 
   test('Every page can be reached from the header menu and from the footer', async ({ page, u }) => {
     await page.goto(u(''));
-    for (const p of ['x/', 'changes/', 'method/', 'data/', 'about/', 'disclaimer/', 'official/', 'designers/']) {
+    // /changes/ is left out of the menu and footer until its first weekly issue; the home timeline still links to it
+    await expect(page.locator(`#nav a[href$="/${u('changes/')}"]`)).toHaveCount(0);
+    expect(await page.locator(`main a[href$="/${u('changes/')}"]`).count(), 'home links to changes/').toBeGreaterThan(0);
+    for (const p of ['x/', 'attention/', 'method/', 'data/', 'about/', 'disclaimer/', 'official/', 'designers/']) {
       const sel = `a[href$="/${u(p)}"]`;
       await expect(page.locator(`#nav ${sel}`), `header dropdown links to ${p}`).toHaveCount(1);
       await expect(page.locator(`#mnav ${sel}`), `menu button lists ${p}`).toHaveCount(1);

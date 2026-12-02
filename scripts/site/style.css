@@ -1060,7 +1060,8 @@ footer.site{contain-intrinsic-size:auto 540px}
 .etag{font:inherit;font-size:11.5px;line-height:1.3;padding:2px var(--sp-2);border-radius:var(--r-sm);border:1px dashed var(--line-2);background:transparent;color:var(--ink-3);cursor:pointer;white-space:nowrap}
 .etag:hover,.etag:focus-visible{border-style:solid;border-color:var(--ink-3);color:var(--ink)}
 .etag.static{cursor:help}
-.ledger .c-algo .etags{display:none} /* a copy for phone cards, under the signature (the wide row shows them under the name) */
+.ledger .c-algo .etags{display:none}
+.ledger td.c-algo .chip{white-space:normal;max-width:100%} /* a long status (Stellar's) wraps inside its column instead of pushing the table past its box */ /* a copy for phone cards, under the signature (the wide row shows them under the name) */
 
 /* signature designers */
 .dzq{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;padding:var(--sp-4);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--sh-1)}
