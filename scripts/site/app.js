@@ -1590,7 +1590,13 @@ function renderHome() {
   const app = document.getElementById("app");
   const q = document.getElementById("q");
   q.value = state.q; /* a link such as #chains?q=near fills the search box as well as the table */
-  const toTable = () => document.getElementById("chains").scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
+  /* the list may change height while it is off screen (it is drawn lazily), which can stop a smooth scroll short; check where it ended */
+  const toTable = () => {
+    const el = document.getElementById("chains");
+    el.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
+    const fix = () => { const r = el.getBoundingClientRect(); if (r.top > window.innerHeight * 0.5 || r.bottom < 0) el.scrollIntoView({ block: "start" }); };
+    setTimeout(fix, 900);
+  };
   const reset = (keep) => { Object.assign(state, DEFAULT, { sort: state.sort }, keep || {}); q.value = state.q; };
   initSort((v) => { state.sort = v; renderTable(true); });
   q.addEventListener("input", () => { state.q = q.value; renderTable(true); });

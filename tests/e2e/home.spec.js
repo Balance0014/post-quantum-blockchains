@@ -375,8 +375,9 @@ test.describe('All pages', () => {
     }
   });
 
-  test('Check a coin: the list shows matches with their icons, and the keyboard opens one', async ({ page, lang, phone }) => {
+  test('Check a coin: the list shows matches with their icons, and the keyboard opens one', async ({ page, u, lang, phone }) => {
     test.skip(phone, 'no keyboard on a phone');
+    await page.goto(u(''));
     await page.fill('#check-q', lang === 'zh' ? '比特' : 'bitc');
     const list = page.locator('#check-l');
     await expect(list).toBeVisible();
