@@ -37,7 +37,14 @@ jobs:
         working-directory: tests/e2e
         env:
           SERVE_DIR: ${{ runner.temp }}/serve
-        run: npx playwright test
+        run: npx playwright test --grep-invert "Speed:"
+      - name: 'Speed budget, alone (one worker, no CPU slowdown: the test machine is slow enough; each filter click within 300 ms)'
+        if: always()
+        working-directory: tests/e2e
+        env:
+          SERVE_DIR: ${{ runner.temp }}/serve
+          SPEED_CPU_SLOWDOWN: '1'
+        run: npx playwright test --grep "Speed:" --workers=1 --reporter=list --output=test-results/speed --project=en-desktop --project=en-phone --project=zh-desktop --project=zh-phone
       - if: always()
         uses: actions/upload-artifact@v4
         with:

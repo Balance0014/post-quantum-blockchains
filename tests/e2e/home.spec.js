@@ -151,22 +151,30 @@ test.describe('Home', () => {
     });
   }
 
-  test('Speed: with the CPU 4x slower, every filter click updates the table within 300 ms', async ({ page, browserName }) => {
+  /* Speed budget: each filter click redraws the table within 300 ms. Locally (before a commit) the CPU is slowed 4x, about a
+     low-end phone. In CI this test runs alone in its own step (workers 1) with no slowdown (SPEED_CPU_SLOWDOWN=1): the test
+     machine is already several times slower than a laptop, and next to other tests it would measure the crowding. The
+     median and slowest click are printed for the trend. */
+  test('Speed: every filter click redraws the table within 300 ms', async ({ page, browserName }, info) => {
     test.skip(browserName !== 'chromium', 'CPU slowdown is a Chromium (CDP) feature');
+    const rate = +process.env.SPEED_CPU_SLOWDOWN || 4;
     const cdp = await page.context().newCDPSession(page);
-    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
-    const slow = await page.evaluate(async () => {
+    if (rate > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate });
+    const ms = await page.evaluate(async () => {
       const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
       const out = [];
       for (const b of [...document.querySelectorAll('.fbtn[data-k]')].filter((x) => !x.disabled && x.dataset.v !== '')) {
-        const t = performance.now(); b.click(); await frame(); const ms = performance.now() - t;
-        if (ms > 300) out.push(`${b.dataset.k}=${b.dataset.v}: ${Math.round(ms)} ms`);
+        const t = performance.now(); b.click(); await frame(); out.push([`${b.dataset.k}=${b.dataset.v}`, Math.round(performance.now() - t)]);
         b.click(); await frame();
       }
       return out;
     });
-    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
-    expect(slow, 'filter clicks slower than 300 ms at 4x CPU slowdown').toEqual([]);
+    if (rate > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+    const v = ms.map(([, x]) => x).sort((a, b) => a - b);
+    const line = `filter click at ${rate}x CPU slowdown, ${info.project.name}: ${v.length} clicks, median ${v[v.length >> 1]} ms, slowest ${v[v.length - 1]} ms`;
+    console.log(line);
+    info.annotations.push({ type: 'speed', description: line });
+    expect(ms.filter(([, x]) => x > 300).map(([k, x]) => `${k}: ${x} ms`), 'filter clicks slower than 300 ms').toEqual([]);
   });
 
   test('Table search: Enter on a chain\'s name opens it', async ({ page }) => {
