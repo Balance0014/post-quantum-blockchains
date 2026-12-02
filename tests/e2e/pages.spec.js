@@ -427,22 +427,16 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     await expect(page).toHaveURL(/official\/$/);
   });
 
-  test('Token economics: a tag under a chain filters the table by its value', async ({ page, u, phone }) => {
+  test('Token economics: rows carry no tags (one line per chain); the chain name\'s hover names them and the filters keep them', async ({ page, u, phone }) => {
     test.skip(phone, 'phone rows are one line without tags; the same values are filters in the sheet');
     await page.goto(u('#chains'));
-    const tag = page.locator('#tbody .etag[data-k]').first();
-    test.skip(!(await tag.count()), 'data/token-economics.json not published yet');
-    const k = await tag.getAttribute('data-k'), v = await tag.getAttribute('data-v');
-    await tag.click();
-    await expect(page).toHaveURL(new RegExp(`[?&]${k}=${v}`));
-    await expect(page.locator(`.fbtn[data-k="${k}"][data-v="${v}"]`)).toHaveAttribute('aria-pressed', 'true');
-    // every row left carries the same tag, and the filter's count matches the rows (the table shows 20 until expanded)
-    if (await page.locator('#showall').isVisible()) await page.locator('#showall button').click();
-    const rows = page.locator('#tbody tr:has(.etags)');
-    const n = await rows.count();
-    expect(n).toBeGreaterThan(0);
-    await expect(page.locator(`#tbody tr:has(.etag[data-k="${k}"][data-v="${v}"])`)).toHaveCount(n);
-    await expect(page.locator(`.fbtn[data-k="${k}"][data-v="${v}"] .n`)).toHaveText(String(n));
+    await expect(page.locator('#tbody .etags')).toHaveCount(0);
+    const nm = page.locator('#tbody tr.row a.nm[title]').first();
+    test.skip(!(await nm.count()), 'data/token-economics.json not published yet');
+    expect((await nm.getAttribute('title')).length).toBeGreaterThan(2);
+    await expect(page.locator('.fbtn[data-k="cons"]').first()).toBeAttached();
+    const hs = await page.locator('#tbody tr.row').evaluateAll((rs) => rs.slice(0, 8).map((r) => r.getBoundingClientRect().height));
+    for (const h of hs) expect(h, 'a table row stays short').toBeLessThan(100);
   });
 
   test('The chain title carries the project icon, and a chain without a recorded icon shows its first letter instead', async ({ page, u }) => {

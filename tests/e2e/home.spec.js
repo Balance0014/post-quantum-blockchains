@@ -320,8 +320,9 @@ test.describe('Home', () => {
     await page.waitForURL(`**/chains/${id}/`);
   });
 
-  test('Timeline range buttons', async ({ page, phone }) => {
-    await unfold(page, phone, '#timeline');
+  test('Milestone page: the month chart's range buttons', async ({ page, phone, u }) => {
+    await page.goto(u('milestones/'));
+    await unfold(page, phone, '#fig-months');
     const n = await page.locator('[data-rng]').count();
     for (let i = n - 1; i >= 0; i--) {
       const b = page.locator('[data-rng]').nth(i);
@@ -366,13 +367,19 @@ test.describe('Home', () => {
     await expect(page.locator('#pop')).toHaveText(/^(Link copied|链接已复制)$/);
   });
 
-  test('Citation copy buttons', async ({ page, phone }) => {
-    await unfold(page, phone, '#data');
-    const cite = (await page.locator('#cite-text').textContent()).trim();
-    await page.locator('#copy-cite').click();
+  test('The lower half is one entry card per page, each opening its page', async ({ page }) => {
+    const cards = page.locator('#more a.more-c');
+    await expect(cards).toHaveCount(6);
+    for (const h of await cards.evaluateAll((as) => as.map((a) => a.getAttribute('href')))) expect(h).toMatch(/(milestones|method|data|about)\/(#\w+)?$/);
+    await expect(page.locator('#how, #data, #contact, #timeline')).toHaveCount(0); // the full text lives only on its own page
+  });
+
+  test('Citation copy buttons (data page)', async ({ page, u }) => {
+    await page.goto(u('data/#cite'));
+    const cite = (await page.locator('#cite-0').textContent()).trim();
+    await page.locator('[data-copy="cite-0"]').click();
     expect((await page.evaluate(() => navigator.clipboard.readText())).trim()).toBe(cite);
-    await expect(page.locator('#pop')).toHaveText(/^(Copied|已复制)$/);
-    await page.locator('[data-bib]').click();
+    await page.locator('[data-copy="cite-2"]').click();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/^@\w+\{/);
   });
 
@@ -552,7 +559,7 @@ test.describe('All pages', () => {
     const menu = page.locator('details.menu'), summary = menu.locator('summary');
     const folded = await summary.isVisible();
     if (folded) {
-      const link = menu.locator('#mnav a[data-sec="timeline"]');
+      const link = menu.locator('#mnav a[data-sec="chains"]');
       await expect(link).toBeHidden();
       await summary.click();
       await expect(menu.locator('.mg-h')).toHaveCount(4);
@@ -583,19 +590,18 @@ test.describe('All pages', () => {
       await page.locator('h1').click();
       await expect(page.locator('#ng-about')).toBeHidden();
       await btn.click();
-      await pop.locator('a[data-sec="timeline"]').click();
+      await pop.locator('a[data-sec="chains"]').click();
       await expect(pop).toBeHidden();
     }
-    await expect(page.locator('#timeline')).toBeInViewport();
+    await expect(page.locator('#chains')).toBeInViewport();
     expect(pathOf(page)).toMatch(/post-quantum-blockchains\/(zh\/)?$/);
   });
 
   test('Every page can be reached from the header menu and from the footer', async ({ page, u }) => {
     await page.goto(u(''));
-    // /changes/ is left out of the menu and footer until its first weekly issue; the home timeline still links to it
-    await expect(page.locator(`#nav a[href$="/${u('changes/')}"]`)).toHaveCount(0);
-    expect(await page.locator(`main a[href$="/${u('changes/')}"]`).count(), 'home links to changes/').toBeGreaterThan(0);
-    for (const p of ['x/', 'attention/', 'method/', 'data/', 'about/', 'disclaimer/', 'official/', 'designers/']) {
+    // /changes/ is linked from nowhere on the home page until its first weekly issue
+    await expect(page.locator(`a[href$="/${u('changes/')}"]`)).toHaveCount(0);
+    for (const p of ['x/', 'attention/', 'method/', 'data/', 'about/', 'disclaimer/', 'official/', 'designers/', 'milestones/']) {
       const sel = `a[href$="/${u(p)}"]`;
       await expect(page.locator(`#nav ${sel}`), `header dropdown links to ${p}`).toHaveCount(1);
       await expect(page.locator(`#mnav ${sel}`), `menu button lists ${p}`).toHaveCount(1);

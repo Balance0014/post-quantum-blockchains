@@ -97,7 +97,8 @@ test.describe('Navigation', () => {
   });
 
   for (const [label, path, id] of [
-    ['home timeline', '#timeline', 'timeline'],
+    ['home chains table', '#chains', 'chains'],
+    ['milestone month chart', 'milestones/#fig-months', 'fig-months'],
     ['method NIST table', 'method/#nist', 'nist'],
     ['chain embed section', 'chains/bitcoin/#d-embed', 'd-embed'],
     ['data page API section', 'data/#api', 'api'],

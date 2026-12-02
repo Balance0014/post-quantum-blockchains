@@ -225,12 +225,10 @@ nav a[aria-current="page"],nav a[aria-current="location"]{color:var(--accent-ink
 }
 
 /* ---------- the one "data as of" line under the header ---------- */
-.asof-bar{border-bottom:1px solid var(--line);background:var(--sunk);font-size:var(--t-xs);color:var(--ink-3)}
-.asof-bar .wrap{display:flex;flex-wrap:wrap;gap:2px var(--sp-3);align-items:center;padding-block:6px}
-.asof-bar b{color:var(--ink);font-weight:600}
-.asof-bar span::before{content:"·";margin-right:var(--sp-3);color:var(--line-2)}
-.asof-bar a{color:var(--accent-ink);margin-left:auto}
-@media (max-width:600px){.asof-bar span:last-of-type{display:none}.asof-bar a{margin-left:0}}
+/* the data date: a small badge in the header (the full dates on hover); phones keep it in the footer only */
+.asof a{display:inline-block;font-size:var(--t-xs);line-height:1;padding:5px 8px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.asof a:hover{border-color:var(--accent);color:var(--ink)}
+@media (max-width:1100px){.asof{display:none}}
 
 /* ---------- largest coins strip ---------- */
 .hot{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);align-items:center}
@@ -961,7 +959,7 @@ tbody.enter tr{animation:rowin 250ms ease both}
 .fl{display:inline-block;font-size:var(--t-xs);line-height:1.3;padding:1px 7px;border-radius:var(--r-full);border:1px solid color-mix(in srgb,var(--warn) 45%,transparent);color:var(--ink-2);background:color-mix(in srgb,var(--warn) 8%,var(--surface))}
 .cap .fls{margin:0 0 0 auto}
 /* narrow phones: the brand name wraps onto two lines instead of being cut off */
-@media (max-width:440px){.brand .bn{white-space:normal;overflow:visible;text-overflow:clip;font-size:14px;line-height:1.15}}
+@media (max-width:440px){.brand .bn{font-size:14px}} /* one line on phones; a long name ends in an ellipsis */
 /* the browser skips layout and paint for sections far below the first screen until they come near;
    the sizes are placeholders, and "auto" keeps each section's real size once it has been drawn */
 /* a section drawn lazily keeps a placeholder of about its own height until it is drawn (measured at 375 px; the
@@ -1252,7 +1250,7 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
   tr.row a.nm{position:relative}
   tr.row a.nm::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
   /* small links in captions and bars: a 44px target without making the line taller */
-  .xk-go,.fig-f a,.asof-bar a,.crumb a,footer.site .fine a{display:inline-flex;align-items:center;min-height:44px;margin-block:-12px}
+  .xk-go,.fig-f a,.crumb a,footer.site .fine a{display:inline-flex;align-items:center;min-height:44px;margin-block:-12px}
   .about-l a{display:inline-flex;align-items:center;min-height:44px}
   /* the credit line wraps with a link on each line: lines 30px apart, so each 44px target stops short of the next line's link */
   footer.site .fcredit{line-height:30px}footer.site .fcredit a{margin-block:-7px}
@@ -1638,3 +1636,110 @@ body:has(.fsheet.open) .totop{display:none}
 .cn-c{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:2px 10px;border:1px solid var(--line);border-radius:var(--r-full);font-size:var(--t-sm);color:var(--ink-2);text-decoration:none;background:var(--surface)}
 .cn-c:hover{border-color:var(--line-2);color:var(--ink)}
 .dz-lk{display:block;margin-top:4px}
+/* the main table: one line per chain on a desktop (about 64px); details live on the chain page */
+@media (min-width:901px){
+  #tbody tr.row .latest .x{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  #tbody tr.row .latest{max-width:340px}
+  #tbody tr.row .n9{display:none}
+  #tbody tr.row .latest{display:grid;grid-template-columns:auto auto 1fr;align-items:baseline;column-gap:8px}
+  #tbody tr.row .latest .d{grid-row:1;grid-column:1}
+  #tbody tr.row .latest .more{grid-row:1;grid-column:2;margin:0}
+  #tbody tr.row .latest .x{grid-row:2;grid-column:1/-1}
+  #tbody tr.row .latest.open .x{-webkit-line-clamp:unset;display:block}
+  #tbody tr.row .cov .cv{white-space:nowrap}
+  #tbody tr.row .algo .lvl{display:none}
+  #tbody tr.row .algo .a{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  #tbody tr.row .algo .chips{flex-wrap:nowrap;overflow:hidden}
+  #tbody tr.row .algo .chips > :not(:first-child){display:none}
+  #tbody tr.row .algo .chips .chip{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  #tbody tr.row .cov .mg{display:none}
+  #tbody tr.row .chain .sub{white-space:nowrap}
+  #tbody tr.row td{padding-block:10px}
+}
+/* chain page top: the verdict, a risk bar when there is one, a row of key facts, the scale; the reasons fold */
+.answer .risk{margin:0;padding:var(--sp-2) var(--sp-3);border-left:3px solid var(--warn,#d9a441);background:color-mix(in srgb,var(--warn,#d9a441) 12%,transparent);border-radius:0 var(--r-md) var(--r-md) 0;color:var(--ink);font-size:var(--t-sm);font-weight:500}
+.answer .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-2) var(--sp-4);margin:var(--sp-2) 0 0}
+.answer .facts > div{display:grid;gap:2px;min-width:0}
+.answer .facts dt{font-size:var(--t-xs);color:var(--ink-3);font-weight:500}
+.answer .facts dd{margin:0;font-size:var(--t-sm);color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0}
+.answer .why > summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;color:var(--accent-ink);font-size:var(--t-sm);font-weight:500}
+.answer .why > summary::-webkit-details-marker{display:none}
+.answer .why[open] > summary .chev{transform:rotate(180deg)}
+.answer .why[open]{display:grid;gap:var(--sp-2)}
+.answer .appeal{display:flex;align-items:center;gap:var(--sp-3)}
+@media (max-width:640px){.answer .facts{grid-template-columns:repeat(2,minmax(0,1fr))}.answer .why > summary{min-height:44px}}
+/* one page width across the site; running text keeps a readable measure inside it */
+.kpis,.dmain,.cnav,.att-sec,.att-cmp,.att-sub,.issue,.stat,.clist,.watch,.howc,.xfact,.xbar,.xall,.xrule,.xsh,.xjump,.rss,.fixrow{max-width:none}
+.prose,.about{max-width:none}
+.prose > p,.prose > ul,.prose > ol,.about > p,.prose li,.dmain p{max-width:76ch}
+/* chain pages on a wide screen: the sections in one column, their contents list held in a right rail */
+@media (min-width:1100px){
+  .page:has(> .dmain){grid-template-columns:minmax(0,1fr) 220px;column-gap:var(--sp-8);grid-auto-flow:row dense}
+  .page:has(> .dmain) > *{grid-column:1/-1}
+  .page:has(> .dmain) > .dmain{grid-column:1}
+  .page:has(> .dmain) > .dtoc{grid-column:2;align-self:start;position:sticky;top:84px;display:grid;gap:2px;flex-direction:column;border:0;padding:0;background:none}
+  .page:has(> .dmain) > .dtoc a{display:block;padding:6px 10px;border-left:2px solid var(--line);border-radius:0;white-space:normal}
+  .page:has(> .dmain) > .dtoc a:hover{border-left-color:var(--accent);color:var(--ink)}
+}
+
+/* ---------- highlights: one accent, one style each (NEW badge, rolling-window pulse, change block) ---------- */
+.newb{display:inline-block;flex:none;font-size:10.5px;font-weight:600;line-height:1;letter-spacing:.04em;text-transform:uppercase;padding:3px 6px;border-radius:var(--r-sm);color:var(--accent-ink);background:var(--accent-soft);vertical-align:middle;white-space:nowrap;cursor:help}
+.dhead h1 .newb{margin-left:var(--sp-2);font-size:var(--t-xs)}
+.pulse{display:inline-flex;align-items:center;gap:6px;margin-left:var(--sp-3);font-size:var(--t-xs);font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--accent-ink);cursor:help}
+.pulse i{position:relative;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.pulse i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);animation:breathe 2.6s ease-out infinite}
+.chg{display:inline-block;padding:1px 6px;border-radius:var(--r-sm);font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent-ink);background:var(--accent-soft)}
+.chg.down{color:var(--ink-2);background:var(--surface-2,var(--surface))}
+/* the five question cards: same height in a row, the button on the card's floor */
+.qcard{display:flex;flex-direction:column}
+.qcard>.qcta{margin-top:auto;align-self:flex-start}
+.qcard .qx{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+/* the home page's lower half: one entry card per page that holds the full text */
+.more-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3)}
+.more-c{position:relative;display:grid;gap:4px;align-content:start;padding:var(--sp-4) var(--sp-5);padding-right:calc(var(--sp-5) + 18px);color:var(--ink);text-decoration:none;transition:border-color var(--ease),background-color var(--ease)}
+.more-c b{font-size:var(--t-md,1.05rem);font-weight:600}
+.more-c span:not(.go-a){font-size:var(--t-sm);color:var(--ink-2)}
+.more-c .go-a{position:absolute;right:var(--sp-4);top:var(--sp-4);color:var(--accent-ink)}
+.more-c:hover{border-color:var(--accent)}
+@media (max-width:900px){.more-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:560px){.more-g{grid-template-columns:minmax(0,1fr)}.more-c{padding:var(--sp-3) var(--sp-4);padding-right:calc(var(--sp-4) + 18px)}}
+.page.ms .fig{margin-top:var(--sp-5)}
+/* chain timeline: two lines per milestone; one that does not count toward the stage is greyed, not tagged */
+.tl .body{gap:4px;padding-bottom:16px}
+.tl .l1{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px var(--sp-2)}
+.tl .l1 .txt{flex:1 1 280px;min-width:0}
+.tl .l2{font-size:var(--t-sm);color:var(--ink-2)}
+.tl.np .body,.tl.np .when{opacity:.55}
+.tl.np .pin::before{filter:grayscale(1)}
+/* attention chart: the credit sits in the chart footer on screen (exports keep it inside the image); phone controls scroll as one row */
+.att-chart .svg-wm{display:none}
+.att-f{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;margin-top:var(--sp-3)}
+.att-f .row-btns{margin:0}
+@media (max-width:640px){.att-ctl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%}.att-ctl::-webkit-scrollbar{display:none}.att-ctl .btn{flex:none}.att-f .wm{margin-left:0}}
+/* footer: one bar (brand and versions, four main links, "More"); the link columns open under it */
+footer.site .wrap{padding-block:var(--sp-5);gap:var(--sp-3)}
+footer.site .fbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-4)}
+footer.site .fbar .brandline{font-weight:600;color:var(--ink);text-decoration:none}
+footer.site .fver2{font-size:var(--t-xs);color:var(--ink-3)}
+footer.site .fmain{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-4);margin-left:auto}
+footer.site .fmain a{color:var(--ink-2);text-decoration:none;font-size:var(--t-sm);padding-block:6px}
+footer.site .fmain a:hover{color:var(--accent-ink);text-decoration:underline}
+footer.site .fmore{flex-basis:auto}
+footer.site .fmore>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-size:var(--t-sm);color:var(--ink-2);padding:6px 10px;border:1px solid var(--line-2);border-radius:999px}
+footer.site .fmore>summary::-webkit-details-marker{display:none}
+footer.site .fmore[open]>summary svg{transform:rotate(180deg)}
+footer.site .fmore[open]{flex-basis:100%;display:grid;gap:var(--sp-4)}
+footer.site .fmore[open]>summary{justify-self:end}
+footer.site .fcredit{font-size:var(--t-xs);color:var(--ink-3);margin:0}
+@media (max-width:640px){footer.site .fmain{margin-left:0;flex-basis:100%}}
+/* data page field table: field names never break mid-word */
+@media (min-width:641px){.page.dp td[data-l]:first-child,.scalebox td:first-child code{white-space:nowrap}.scalebox td:first-child{min-width:220px}}
+/* long text pages (method, data, about): the contents list is a sticky left column on wide screens, one scrolling row on phones */
+@media (min-width:1100px){
+  :is(.page,.prose):has(> nav.toc:not(.dtoc)){display:grid;grid-template-columns:210px minmax(0,1fr);column-gap:var(--sp-8);align-items:start;max-width:none}
+  :is(.page,.prose):has(> nav.toc:not(.dtoc)) > *{grid-column:2}
+  :is(.page,.prose) > nav.toc:not(.dtoc){grid-column:1;grid-row:1 / span 99;position:sticky;top:calc(var(--hh) + var(--sp-4));flex-direction:column;flex-wrap:nowrap;gap:0;max-height:calc(100vh - var(--hh) - 2 * var(--sp-4));overflow:auto;border-left:1px solid var(--line);padding-left:var(--sp-2)}
+  :is(.page,.prose) > nav.toc:not(.dtoc) a{border:0;background:none;border-radius:var(--r-sm);padding:5px 8px;font-size:var(--t-sm)}
+  :is(.page,.prose) > nav.toc:not(.dtoc) a:hover{background:var(--sunk)}
+}
+@media (max-width:640px){:is(.page,.prose) > nav.toc:not(.dtoc){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * var(--sp-4));padding-inline:var(--sp-4)}:is(.page,.prose) > nav.toc:not(.dtoc)::-webkit-scrollbar{display:none}:is(.page,.prose) > nav.toc:not(.dtoc) a{flex:none}}

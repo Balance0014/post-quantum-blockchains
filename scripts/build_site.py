@@ -383,6 +383,8 @@ TEXT = {
            'about_desc': 'Who builds and reviews the tracker, how chains are rated, how it is funded, what the author discloses and how to reach us.',
            'disc_title': 'Disclaimer · Post-Quantum Blockchains',
            'disc_desc': 'What the tracker is and is not: a record of what is live, checked against primary sources. Not investment advice, not a security rating and not a forecast.',
+           'ms_title_t': 'When post-quantum signatures reached mainnet: milestone timeline · Post-Quantum Blockchains',
+           'ms_desc': 'Which blockchains have post-quantum signatures on mainnet and since when, how long each has run, and every proposal, testnet and mainnet milestone by month, from primary sources.',
            'dz_title_t': 'Who designed the post-quantum signature schemes · Post-Quantum Blockchains',
            'dz_desc': 'Look up a name in NIST\'s public record of post-quantum signature submissions: the standards and their author teams, and every other submission by how far it got.',
            'of_title_t': 'Official post-quantum timeline · Post-Quantum Blockchains',
@@ -416,6 +418,8 @@ TEXT = {
            'about_desc': '谁在做、谁在复核这份进度表，怎么评档，资金从哪来，作者的利益披露，以及怎么联系我们。',
            'disc_title': '免责声明 · 抗量子区块链进度表',
            'disc_desc': '这份进度表是什么、不是什么：只记录已经上线的内容，并对照原始出处核对；不是投资建议，不是对链的整体评级，也不做预测。',
+           'ms_title_t': '抗量子签名哪天上了主网：里程碑时间线 · 抗量子区块链进度表',
+           'ms_desc': '哪些区块链的抗量子签名已在主网、从哪天起，各自跑了多久，以及按月的提案、测试网、主网里程碑，全部来自原始出处。',
            'dz_title_t': '抗量子签名算法是谁设计的 · 抗量子区块链进度表',
            'dz_desc': '在 NIST 后量子签名提交的公开记录里查一个名字：已成标准的算法和作者团队，以及其他每一份提交走到了哪一步。',
            'of_title_t': '官方抗量子时间线 · 抗量子区块链进度表',
@@ -687,6 +691,8 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'supply': c.get('supply'),
         'algo_note': c.get('algo_note'),
         'history': stage_history(c, hist) if hist else [],
+        # added after the first release: the date it was first listed (drives the NEW badge for 14 days); None for the first release's chains
+        'listed': (lambda d: None if d == hist['first_default']['date'] else d)(hist['first'].get(c['id'], hist['first_default'])['date']) if hist else None,
         'hold': holder_lines(c, holders) if holders is not None else None,
     }
 
@@ -858,7 +864,7 @@ def text_pages():
         where = f'{PAGES_DIR}/{f.name}'
         slug = doc.get('slug', '')
         if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', slug) or slug in {'chains', 'zh', 'data', 'method', 'about', 'disclaimer', 'x', 'changes',
-                                                                          'designers', 'official', 'assets', 'embed', 'badge', 'card', 'notes', 'v', 'verify'}:
+                                                                          'designers', 'milestones', 'official', 'assets', 'embed', 'badge', 'card', 'notes', 'v', 'verify'}:
             sys.exit(f'{where}: slug must be lowercase words joined by hyphens and not an existing page')
         if doc.get('foot', '') not in PAGE_FOOT:
             sys.exit(f'{where}: foot must be one of {", ".join(PAGE_FOOT[1:])}')
@@ -1812,10 +1818,10 @@ def main():
                   'has_changes': bool(changes), 'data_url': REPO + '/tree/main/data', 'chain_count': len(views), 'top_n': TOP_N,
                   'release': release, 'examples': examples, 'site_url': ORIGIN + path_for(lang, ''), 'site_root': ORIGIN + path_for('en', ''), 'public_root': ORIGIN + PUBLIC_BASE,
                   'asof': asof, 'method': method_versions[-1]['version'], 'shots': shots, 'logo_svg': LOGO_SVG,
-                  'extra': {'designers': bool(people), 'official': bool(tl), 'verify': bool(archs), 'notes': bool(nts), 'attention': bool(att),
+                  'extra': {'milestones': True, 'designers': bool(people), 'official': bool(tl), 'verify': bool(archs), 'notes': bool(nts), 'attention': bool(att),
                             'pages': [{'slug': d['slug'], 'group': d['group'], 'foot': d.get('foot', ''), 'nav': page_text(d['nav'], lang)} for d in tpages]}, 'econ_vocab': econ_vocab,
                   'gloss': [{'t': x['term'][lang], 'd': x['def'][lang], 'm': x['match'][lang]} for x in gloss]}
-        home = dict(common, page='home', xs=xs, head=head, att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views], months=months, events=events)
+        home = dict(common, page='home', xs=xs, head=head, att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views])
         ld = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': t['brand'],
               'description': t['home_desc'].format(n=len(views)), 'url': ORIGIN + path_for(lang, ''),
               'inLanguage': 'zh-Hans' if lang == 'zh' else 'en', 'isAccessibleForFree': True, 'license': embeds.DATA_LICENSE['url'],
@@ -1870,6 +1876,7 @@ def main():
                       'author': {'@type': 'Person', 'name': embeds.HANDLE, 'url': embeds.AUTHOR_URL},
                       'isPartOf': {'@type': 'WebSite', 'name': t['brand'], 'url': ORIGIN + path_for(lang, '')}}
                 pages.append((lang, f"notes/{n['slug']}/", dict(common, page='prose', chains=[], doc=d, note=True), d['title'] + t['title_tail'], d['desc'], ld))
+        pages.append((lang, 'milestones/', dict(common, page='milestones', chains=home['chains'], months=months, events=events), t['ms_title_t'], t['ms_desc'], None))
         if people:
             uses = {}  # NIST submission id -> the chains whose algo_chips name that scheme (biggest first, as in the table)
             for v in sorted(views, key=lambda v: (v['rank'] is None, v['rank'] or 0, v['name'])):

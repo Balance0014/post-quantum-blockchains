@@ -52,7 +52,7 @@ Sources:
 - [raq-guide](https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/doc/MakeNewKey_Parameters_Guide.md) — Signing configurations, default 274 and optional UOV choices. (pinned source documentation)
 - [raq-multisig](https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/script.cpp) — Multisig script handling. (pinned source code)
 - [raq-legacy-break](https://github.com/mkannwischer/breaking-abc) — Attack on legacy ABCMint Rainbow parameters. (attack reproduction)
-- [raq-history](https://raqcoin-club.s3.us-west-004.backblazeb2.com/pdf/Raqcoin%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A.pdf) — Community history describes the rename in 2022. (community research)
+- [raq-history](https://web.archive.org/web/20260207052236/https://raqcoin-club.s3.us-west-004.backblazeb2.com/pdf/Raqcoin%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A.pdf) — Community history describes the rename in 2022 (archived copy; the original file now answers 403). (community research)
 
 ## Mochimo
 
