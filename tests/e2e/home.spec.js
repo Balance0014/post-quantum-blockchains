@@ -42,6 +42,15 @@ test.describe('Home', () => {
     await expect(page.locator('#pop a[href*="method/#numbers"]')).toHaveCount(1);
   });
 
+  test('The table header stays visible just below the site header while the table scrolls (desktop); phones show cards', async ({ page, phone }) => {
+    const th = page.locator('table.ledger th').first();
+    if (phone) { await expect(th).toBeHidden(); return; }
+    await page.locator('table.ledger').scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollBy(0, 700));
+    const [t, hb] = await page.evaluate(() => [document.querySelector('table.ledger th').getBoundingClientRect().top, document.querySelector('.top').getBoundingClientRect().bottom]);
+    expect(Math.abs(t - hb)).toBeLessThan(2);
+  });
+
   test('The stage legend lists only stages that have chains', async ({ page }) => {
     const items = page.locator('#fig-stages .c');
     const n = await items.count();

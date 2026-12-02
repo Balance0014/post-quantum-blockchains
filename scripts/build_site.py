@@ -989,15 +989,15 @@ ATT_COL = {'en': '#2459c9', 'zh': '#0e7468', 'other': '#aea7ed', 'surface': '#ff
 ATT_SVG_TEXT = {
     'en': {'title': 'Quantum attention: posts on X about the quantum threat to crypto and about post-quantum cryptography, per week',
            'sub': lambda l: f"Last 7 days ({l['from']}–{l['to']}): {l['all']:,} posts, {l['vs_52w_avg_x']} times the 52-week average",
-           'mark': 'last 7 days',
-           'key': ('English', 'Chinese', 'Other languages', 'Flagged week (spam or unexplained)', 'Week still running'),
+           'mark': 'last 7 days (complete)',
+           'key': ('English', 'Chinese', 'Other languages', 'Flagged week (spam or unexplained)', 'This week, in progress (day {k} of 7)'),
            'alt': lambda l: f"Quantum attention: posts on X per week about the quantum threat to crypto and about post-quantum cryptography since 2018; last 7 days to {l['to']}: {l['all']:,} posts (Post-Quantum Blockchains by @balance0014)",
            'foot': lambda a, b: f'Source: X official post counts per day, one public query, reposts left out, {a} to {b}',
            'credit': embeds.CREDIT_EN},
     'zh': {'title': '量子热度：X 上讨论量子威胁加密货币和抗量子密码的帖子，每周',
            'sub': lambda l: f"最近 7 天（{l['from']}–{l['to']}）：{l['all']:,} 条，是过去 52 周平均的 {l['vs_52w_avg_x']} 倍",
-           'mark': '最近 7 天',
-           'key': ('英文', '中文', '其他语言', '标注的周（刷屏或原因未明）', '还没过完的一周'),
+           'mark': '近 7 天（已结束）',
+           'key': ('英文', '中文', '其他语言', '标注的周（刷屏或原因未明）', '本周进行中（第 {k}/7 天）'),
            'alt': lambda l: f"量子热度：2018 年起 X 上每周讨论量子威胁加密货币和抗量子密码的帖子；截至 {l['to']} 的最近 7 天 {l['all']:,} 条（抗量子区块链进度表，作者 @balance0014）",
            'foot': lambda a, b: f'来源：X 官方逐日帖子计数，查询条件公开，不含转帖，{a} 至 {b}',
            'credit': embeds.CREDIT_ZH},
@@ -1041,8 +1041,9 @@ def attention_svg(att, lang):
            f'<text x="{ml}" y="34" font-size="18" font-weight="700" fill="{C["ink"]}">{esc(T["title"])}</text>',
            f'<text x="{ml}" y="58" font-size="13" fill="{C["ink2"]}">{esc(T["sub"](l7))}</text>']
     kx = ml
-    for k, (col, name) in enumerate(zip((C['en'], C['zh'], C['other'], 'url(#h)', 'none'), T['key'])):
+    for k, (col, name) in enumerate(zip((C['en'], C['zh'], C['other'], 'url(#h)', 'none'), T['key'] if not rows[-1][5] else T['key'][:-1])):
         dash = f' stroke="{C["ink2"]}" stroke-dasharray="3 2"' if k == 4 else (f' stroke="{C["ink2"]}" stroke-width=".6"' if k == 3 else '')
+        name = name.format(k=att['days_in_last'])
         out.append(f'<rect x="{kx}" y="70" width="11" height="11" rx="2" fill="{col}"{dash}/><text x="{kx + 16}" y="80" font-size="11.5" fill="{C["ink2"]}">{esc(name)}</text>')
         kx += 16 + embeds.text_width(name, 11.5) + 18
     for k in range(int(top // step) + 1):
@@ -1408,6 +1409,30 @@ def two(x, where):
     return {'en': x['en'], 'zh': x['zh']}
 
 
+CAT_ORDER = {'needs_upgrade': 0, 'native': 1, 'pre_mainnet': 2}  # as CAT_ORDER in app.js
+
+
+def chain_nav(v, order, n_related=6):
+    """The links at the foot of a chain page: the chain before and after it in the home table's order (biggest first), and
+    up to six related chains: those with a signature scheme family in common first (ML-DSA, Falcon, SLH-DSA, hash-based;
+    'none' and 'other' say nothing about a scheme), then those in the same category; the nearest in the table first."""
+    at = {x['id']: i for i, x in enumerate(order)}
+    i = at[v['id']]
+    chip = lambda x: {'id': x['id'], 'name': x['name'], 'zh_name': x['zh_name'], 'icon': x['icon'], 'stage': x['stage']}
+    fam = set(v['fam']) - {'none', 'other'}
+    cand = []
+    for x in order:
+        if x['id'] == v['id']:
+            continue
+        share = bool(fam & set(x['fam']))
+        if share or x['category'] == v['category']:
+            cand.append((0 if share else 1, abs(at[x['id']] - i), at[x['id']], x))
+    return {'prev': chip(order[i - 1]) if i else None, 'next': chip(order[i + 1]) if i + 1 < len(order) else None,
+            'rel': [chip(c[3]) for c in sorted(cand, key=lambda c: c[:3])[:n_related]]}
+
+
+# the signature-scheme chips of data/chains.json and the NIST submission each one is (the designers page anchors #a-<id>)
+CHIP_SUBMISSION = {'fips204': 'crystals-dilithium', 'falcon': 'falcon', 'fips205': 'sphincs-plus', 'sphincs': 'sphincs-plus'}
 DZ_STEP = {('original', 'round 3 finalist'): 'r3f', ('original', 'round 3 alternate'): 'r3a', ('original', 'round 2'): 'r2',
            ('original', 'round 1'): 'r1', ('additional', 'round 3'): 'on3', ('additional', 'round 2'): 'on2', ('additional', 'round 1'): 'on1'}
 
@@ -1756,6 +1781,7 @@ def main():
     def path_for(lang, p):
         return base + ('zh/' if lang == 'zh' else '') + p
 
+    order = sorted(views, key=lambda v: (CAT_ORDER[v['category']], v['rank'] or 999, -v['stage'], v['name']))  # the home table's default order
     pages = []  # (lang, rel path, page kind, title, description, window.PQ data, json-ld)
     for lang in ('en', 'zh'):
         t = TEXT[lang]
@@ -1774,6 +1800,7 @@ def main():
                                for f, enc in (('chains.csv', 'text/csv'), ('chains.json', 'application/json'), ('network.json', 'application/json'))]}
         pages.append((lang, '', home, t['home_title'], t['home_desc'].format(n=len(views)), ld))
         for v in views:
+            nav = chain_nav(v, order)
             nm = v['zh_name'] if lang == 'zh' and v['zh_name'] else v['name']
             sp = ' ' if nm[-1].isascii() else ''
             desc = answer[lang](v, nm)
@@ -1782,7 +1809,7 @@ def main():
                   'mainEntity': [{'@type': 'Question', 'name': t['chain_q'].format(name=nm, sp=sp),
                                   'acceptedAnswer': {'@type': 'Answer', 'text': desc + cited[lang](v)}}]}
             page_u, badge_u, card_u, short_u = embed_urls(v, base)
-            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u}),
+            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], nav=nav, embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u}),
                           t['chain_title'].format(name=nm, sp=sp), desc, ld))
         pages.append((lang, 'method/', dict(common, page='method', chains=[], left_out=left_out, head=head, methods=method_versions), t['method_title'], t['method_desc'], None))
         pages.append((lang, 'about/', dict(common, page='about', chains=[]), t['about_title'], t['about_desc'], None))
@@ -1819,7 +1846,13 @@ def main():
                       'isPartOf': {'@type': 'WebSite', 'name': t['brand'], 'url': ORIGIN + path_for(lang, '')}}
                 pages.append((lang, f"notes/{n['slug']}/", dict(common, page='prose', chains=[], doc=d, note=True), d['title'] + t['title_tail'], d['desc'], ld))
         if people:
-            pages.append((lang, 'designers/', dict(common, page='designers', chains=[], people=people), t['dz_title_t'], t['dz_desc'], None))
+            uses = {}  # NIST submission id -> the chains whose algo_chips name that scheme (biggest first, as in the table)
+            for v in sorted(views, key=lambda v: (v['rank'] is None, v['rank'] or 0, v['name'])):
+                for k in v['chips']:
+                    aid = CHIP_SUBMISSION.get(k)
+                    if aid and not any(u['id'] == v['id'] for u in uses.setdefault(aid, [])):
+                        uses[aid].append({'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name']})
+            pages.append((lang, 'designers/', dict(common, page='designers', chains=[], people=people, uses=uses), t['dz_title_t'], t['dz_desc'], None))
         if tl:
             pages.append((lang, 'official/', dict(common, page='official', chains=[], tl=tl), t['of_title_t'], t['of_desc'], None))
         for a in archs:

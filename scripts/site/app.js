@@ -111,6 +111,7 @@ const UI = {
     lead: "lead",
     stage_names: ["Nothing public", "Research", "Proposal", "Testnet", "Mainnet opt-in", "Default"],
     stage_word: "Stage",
+    cn_prev: "Previous chain", cn_next: "Next chain", cn_rel: "Related chains", cn_label: "More chains", cn_dz: "Designers",
     d_back: "All chains", d_today: "Protection today", d_watch: "Watch out for", d_can: "What you can do now", d_next: "What to watch next",
     d_timeline: "Timeline", d_facts: "At a glance", d_stage: "Stage", d_algo: "Algorithm", d_net: "Network", d_checked: "Network data checked", d_unv: "Claims we could not verify",
     d_unv_note: "These are left out of the stage until a primary source confirms them.", d_no_tl: "No dated milestones recorded yet. The sources below back the current entry.",
@@ -139,18 +140,18 @@ const UI = {
     at_h: (n, up, p, x) => `In the last 7 days, ${n} posts on X were about the quantum threat to crypto and about post-quantum cryptography: ${up ? "up" : "down"} ${p}% on the 7 days before and ${x} times the weekly average of the past year.`,
     at_risk: "This measures attention, not risk.", at_cmp: (a, b) => `Last 7 days (${a}–${b}), compared with every full Monday–Sunday week since 2018`,
     at_sub: "Counted every day since 2018 from X’s official post counts, with one public query. It says how much people talk about the subject, not how close a quantum attack is.",
-    at_s1: "posts in the last 7 days", at_s2: "against the 7 days before", at_s2s: (n) => `${n} in the 7 days before`, at_s3: "against the 52-week average", at_s3s: (n) => `average ${n} a week`,
-    at_rank: (k, n) => `${k === 1 ? "Busiest" : ordinal(k) + " busiest"} week since 2018 (of ${n} weeks)`, at_mark: "last 7 days",
+    at_s1: "posts in the last 7 days (complete)", at_s2: "against the 7 days before", at_s2s: (n) => `${n} in the 7 days before`, at_s3: "against the 52-week average", at_s3s: (n) => `average ${n} a week`,
+    at_rank: (k, n) => `${k === 1 ? "Busiest" : ordinal(k) + " busiest"} week since 2018 (of ${n} weeks)`, at_mark: "last 7 days (complete)", at_run: (k) => `This week, in progress (day ${k} of 7)`,
     at_ch: "Posts per week, by language", at_ctl: "Chart range and scale", at_r2: "2 years", at_r5: "5 years", at_rall: "Since 2018", at_lin: "Linear", at_log: "Log",
-    at_en: "English", at_zh: "Chinese", at_other: "Other languages", at_k_flag: "Flagged week", at_k_run: "Week still running",
+    at_en: "English", at_zh: "Chinese", at_other: "Other languages", at_k_flag: "Flagged week",
     at_chart_alt: (a, b) => `Posts on X per week about the quantum threat to crypto and about post-quantum cryptography, ${a} to ${b}, stacked by language, with numbered flags on the peaks`,
     at_flag: (n, d) => `Peak ${n}, ${d}: see what happened at the time`,
-    at_ch_note: (r, m) => `Numbered flags mark peaks: complete weeks with at least ${r} times the median of the 8 normal weeks before and at least ${m} posts; tap one to see what happened at the time. Striped weeks are flagged (spam, or a jump with no matching news): their counts are drawn as they are but left out of the baseline, the rank and the peaks. The week still running has a dashed outline.`,
-    at_tip_all: (n) => `${n} posts`, at_tip_r: (r) => `${r} times the median of the 8 normal weeks before`, at_tip_run: (k) => `Still running: ${k} of 7 days so far`,
+    at_ch_note: (r, m) => `Numbered flags mark peaks: complete weeks with at least ${r} times the median of the 8 normal weeks before and at least ${m} posts; tap one to see what happened at the time. Striped weeks are flagged (spam, or a jump with no matching news): their counts are drawn as they are but left out of the baseline, the rank and the peaks.`,
+    at_tip_all: (n) => `${n} posts`, at_tip_r: (r) => `${r} times the median of the 8 normal weeks before`, 
     at_ev_h: "Peaks and what happened at the time", at_ev_p: "Each peak lists an event only when it happened at the same time and we have checked its primary source. Timing is not proof of cause.",
     at_ev_wait: "Cause not identified", at_ev_note: "Our note on it", at_ev_now: "now",
     at_ev_q: (n, r, b) => `${n} posts that week, ${r} times the usual level; ${b == null ? "not back to the usual level yet" : b > 12 ? "stayed above the earlier level for months" : b === 1 ? "back to the usual level the next week" : `back to the usual level after ${b} weeks`}.`,
-    at_ev_run: (n, d, k) => `${n} posts on ${d}. The week is still running (${k} of 7 days), so it is not compared yet.`,
+    at_ev_run: (n, d, k) => `${n} posts on ${d}. This week, in progress (day ${k} of 7): not compared yet.`,
     at_ev_nopk: (n, d) => `${n} posts on ${d}; that week did not reach the peak rule.`, at_ev_fl: (n) => `${n} posts that week.`, at_ev_flk: "Flagged week",
     at_pr_h: "Attention against readiness",
     at_pr: (n, g, top, k) => `Over the last 52 weeks X had ${n} posts on this${g ? `, ${g} times as many as in 2023` : ""}. Of the ${top} chains in the CoinGecko top ${D.top_n} that need upgrading, ${k} let holders sign with post-quantum keys on mainnet today.`,
@@ -196,7 +197,7 @@ const UI = {
     dz_other_h: "Every other submission, by how far it got", dz_people: (n) => `${n} people`,
     dz_step: { standard: "Chosen as a standard", on3: "Additional call: round 3, being evaluated now", r3f: "Original call: round 3 finalist", r3a: "Original call: round 3 alternate", on2: "Additional call: got as far as round 2", r2: "Original call: got as far as round 2", on1: "Additional call: round 1", r1: "Original call: round 1", wd: "Withdrawn" },
     dz_kem: "Encryption submission with a signature included", dz_wd: { team: "Withdrawn by the submission team", nist: "Marked withdrawn on NIST's page" },
-    dz_src: "NIST page", dz_dl: "Download the list (JSON)",
+    dz_src: "NIST page", dz_use: "Chains using this scheme", dz_use0: "None listed yet", dz_dl: "Download the list (JSON)",
     dz_note: "Facts from NIST's public record only: names, affiliations as the submission documents state them (shown only where a document states one), the scheme and how far it got. No rating of any person. Where an attack is reported, the note says which parameter sets it affected, in NIST's words; a whole scheme is called broken only where NIST says so.",
     dz_checked: (d) => `Checked against NIST's pages on ${d}.`,
     of_title: "What governments have said about moving to post-quantum cryptography",
@@ -216,6 +217,7 @@ const UI = {
     of_mean_h: "What it means for your coins",
     of_mean: ["The signatures being phased out are the classical public-key kinds: ECDSA, EdDSA and RSA.", "Most blockchains sign transactions with exactly these kinds.", "These deadlines govern government systems and do not bind blockchains directly."],
     of_mean_link: "See every chain, sorted by stage", of_all_h: "All sources", of_all_n: (n) => `${n} official documents, the full timeline and what comes next`,
+    of_tbl: "Where each chain stands now: the tracker table",
     of_std: "The current standards and the people who designed them are on the designers page", of_dl2: "Download the deadlines (JSON)",
     of_terms_h: "Terms used on this page", of_checked: (d) => `Every quote checked word for word against the original on ${d}.`,
     asof: (a) => `Data as of ${a}`, asof_net: (n) => `network data checked ${n}`, asof_src: "each chain page shows when its sources were checked", asof_more: "About the dates",
@@ -276,7 +278,7 @@ const UI = {
     fig_src: "Source", fig_checked: (d) => `checked ${d}`, fig_dl: "Download data (CSV)", mcap_src: (d) => `CoinGecko market cap, ${d}`,
     cum_title: "Post-quantum mainnet launches over time",
     cum_note: (n, k, y, u) => `Running total of chains where post-quantum signatures are live on mainnet, each placed on the day they arrived. ${k} of the ${n} arrived in ${y}.${u ? ` ${u} more have no sourced date yet.` : ""}`,
-    cum_total: "chains",
+    cum_total: "chains", nd_note: (n) => `Not shown: no source for the start date (${n}).`,
     tap_open: "Tap again to open", copy_link: "Copy a link to this section", link_copied: "Link copied",
     grp_more: (n) => `+${n} more`, show_all: (n) => `Show all ${n} chains`, show_less: "Show fewer", fs_open: "Filter", fs_h: "Filter the list", fs_done: (n) => `Show ${n} ${n === 1 ? "chain" : "chains"}`, fs_close: "Close filters", am_open: (n) => `Show all ${n} chains`, am_close: "Show the summary only", sub_h: "Chain not listed?", sub_p: "Request a listing with one primary source: code, a release or chain data. We reply within 2 days.", src_site: "This site's data (each entry links its primary source)", howc: "How the numbers are counted", theme_to_light: "Switch to light mode", theme_to_dark: "Switch to dark mode", cl_algo: "Matched by algorithm or label", cl_all: (n) => `Show all ${n} in the table`, dym: "Did you mean: ", see_native: "See the post-quantum native chains", list_more: (n) => `Show ${n} more`, list_less: "Show fewer",
     th_cov: "Coverage", th_prog: "Latest post-quantum progress",
@@ -405,6 +407,7 @@ const UI = {
     lead: "线索",
     stage_names: ["无公开进展", "研究阶段", "已有提案", "仅限测试网", "主网可选用", "默认抗量子签名"],
     stage_word: "档位",
+    cn_prev: "上一条链", cn_next: "下一条链", cn_rel: "相关的链", cn_label: "更多链", cn_dz: "设计者",
     d_back: "全部链", d_today: "当前保护", d_watch: "需要注意", d_can: "现在能做什么", d_next: "接下来关注什么",
     d_timeline: "时间线", d_facts: "速览", d_stage: "档位", d_algo: "算法", d_net: "网络", d_checked: "网络数据核对于", d_unv: "尚未核实的说法",
     d_unv_note: "在原始出处确认之前，这些说法不计入档位。", d_no_tl: "还没有记录带日期的里程碑。当前条目以下方出处为依据。",
@@ -433,18 +436,18 @@ const UI = {
     at_h: (n, up, p, x) => `最近 7 天，X 上讨论量子威胁加密货币和抗量子密码的帖子有 ${n} 条，比前 7 天${up ? "多" : "少"} ${p}%，是过去一年平均每周的 ${x} 倍。`,
     at_risk: "它衡量的是关注度，不是风险。", at_cmp: (a, b) => `最近 7 天（${a}–${b}），和 2018 年以来每个完整周（周一到周日）比`,
     at_sub: "2018 年起逐日统计，数据来自 X 官方的帖子计数，查询条件全部公开。它说明大家谈得多不多，不说明量子攻击离我们多近。",
-    at_s1: "最近 7 天的帖子", at_s2: "比前 7 天", at_s2s: (n) => `前 7 天 ${n} 条`, at_s3: "比过去 52 周平均", at_s3s: (n) => `平均每周 ${n} 条`,
-    at_rank: (k, n) => `2018 年以来第 ${k} 热的一周（共 ${n} 周）`, at_mark: "最近 7 天",
+    at_s1: "最近 7 天的帖子（已结束）", at_s2: "比前 7 天", at_s2s: (n) => `前 7 天 ${n} 条`, at_s3: "比过去 52 周平均", at_s3s: (n) => `平均每周 ${n} 条`,
+    at_rank: (k, n) => `2018 年以来第 ${k} 热的一周（共 ${n} 周）`, at_mark: "近 7 天（已结束）", at_run: (k) => `本周进行中（第 ${k}/7 天）`,
     at_ch: "每周帖子数，按语言分", at_ctl: "图表范围和刻度", at_r2: "近 2 年", at_r5: "近 5 年", at_rall: "2018 年起", at_lin: "线性", at_log: "对数",
-    at_en: "英文", at_zh: "中文", at_other: "其他语言", at_k_flag: "标注的周", at_k_run: "还没过完的一周",
+    at_en: "英文", at_zh: "中文", at_other: "其他语言", at_k_flag: "标注的周", 
     at_chart_alt: (a, b) => `X 上每周讨论量子威胁加密货币和抗量子密码的帖子数，${a} 至 ${b}，按语言叠放，高峰处有编号小旗`,
     at_flag: (n, d) => `高峰 ${n}，${d}：看同期发生的事`,
-    at_ch_note: (r, m) => `编号小旗标出高峰：帖子数至少是前 8 个正常周中位数的 ${r} 倍、且不少于 ${m} 条的完整周，点开看同期发生的事。斜线的周是标注的周（刷屏，或查不到对应新闻的突增）：数照原样画，但不计入基线、排名和高峰。虚线框是还没过完的一周。`,
-    at_tip_all: (n) => `${n} 条帖子`, at_tip_r: (r) => `是前 8 个正常周中位数的 ${r} 倍`, at_tip_run: (k) => `还没过完：目前 ${k} 天`,
+    at_ch_note: (r, m) => `编号小旗标出高峰：帖子数至少是前 8 个正常周中位数的 ${r} 倍、且不少于 ${m} 条的完整周，点开看同期发生的事。斜线的周是标注的周（刷屏，或查不到对应新闻的突增）：数照原样画，但不计入基线、排名和高峰。`,
+    at_tip_all: (n) => `${n} 条帖子`, at_tip_r: (r) => `是前 8 个正常周中位数的 ${r} 倍`,
     at_ev_h: "高峰和同期发生的事", at_ev_p: "只有时间对得上、并且我们核过一手出处的事，才写在对应的高峰下。时间对得上不等于因果。",
     at_ev_wait: "原因未查明", at_ev_note: "我们的解读", at_ev_now: "本周",
     at_ev_q: (n, r, b) => `这一周 ${n} 条，是平时的 ${r} 倍；${b == null ? "还没回到平时水平" : b > 12 ? "之后几个月都高于原来水平" : `${b} 周后回到平时水平`}。`,
-    at_ev_run: (n, d, k) => `${d} 当天 ${n} 条。这一周还没过完（已过 ${k} 天），暂不比较。`,
+    at_ev_run: (n, d, k) => `${d} 当天 ${n} 条。本周进行中（第 ${k}/7 天），暂不比较。`,
     at_ev_nopk: (n, d) => `${d} 当天 ${n} 条；那一周没有达到高峰标准。`, at_ev_fl: (n) => `这一周 ${n} 条。`, at_ev_flk: "标注的周",
     at_pr_h: "热度对照进度",
     at_pr: (n, g, top, k) => `过去 52 周 X 上有 ${n} 条相关帖子${g ? `，是 2023 年全年的 ${g} 倍` : ""}。CoinGecko 前 ${D.top_n} 里需要升级的 ${top} 条链中，今天能让持币人在主网用抗量子签名的有 ${k} 条。`,
@@ -490,7 +493,7 @@ const UI = {
     dz_other_h: "其他每一份提交，按走到哪一步排列", dz_people: (n) => `${n} 人`,
     dz_step: { standard: "被选为标准", on3: "附加签名征集：第 3 轮，正在评估", r3f: "原始征集：第 3 轮决赛方案", r3a: "原始征集：第 3 轮候补方案", on2: "附加签名征集：最远到第 2 轮", r2: "原始征集：最远到第 2 轮", on1: "附加签名征集：第 1 轮", r1: "原始征集：第 1 轮", wd: "已撤回" },
     dz_kem: "加密方案提交里附带签名", dz_wd: { team: "提交团队已撤回", nist: "NIST 页面标为已撤回" },
-    dz_src: "NIST 页面", dz_dl: "下载名单（JSON）",
+    dz_src: "NIST 页面", dz_use: "用这个方案的链", dz_use0: "暂无", dz_dl: "下载名单（JSON）",
     dz_note: "只收 NIST 公开记录里的事实：名字、提交文件写明的所属机构（文件里写了才显示）、参与的算法和走到哪一步，不评价任何人。报告过攻击的，按 NIST 的原话写明影响了哪几组参数；只有 NIST 说整个方案被攻破时，才写整个方案被攻破。",
     dz_checked: (d) => `于 ${d} 对照 NIST 页面核对。`,
     of_title: "官方怎么说：向抗量子密码迁移的时间表",
@@ -510,6 +513,7 @@ const UI = {
     of_mean_h: "和你的币有什么关系",
     of_mean: ["要淘汰的是传统的公钥签名：ECDSA、EdDSA、RSA 这几种。", "大多数区块链签交易用的正是这几种。", "这些期限管的是政府系统，不直接约束区块链。"],
     of_mean_link: "按档位看每条链走到哪一步", of_all_h: "全部原文", of_all_n: (n) => `${n} 份官方文件、完整时间线和接下来的节点`,
+    of_tbl: "每条链现在到哪一档：看主表",
     of_std: "现行标准和它们的设计者，见设计者页", of_dl2: "下载各国期限（JSON）",
     of_terms_h: "本页用到的词", of_checked: (d) => `每条原话都于 ${d} 对照原文逐字核对。`,
     asof: (a) => `数据截至 ${a}`, asof_net: (n) => `网络数据核对于 ${n}`, asof_src: "各链出处的核对日期见各自页面", asof_more: "日期说明",
@@ -570,7 +574,7 @@ const UI = {
     fig_src: "来源", fig_checked: (d) => `核对于 ${d}`, fig_dl: "下载数据（CSV）", mcap_src: (d) => `CoinGecko 市值，${d}`,
     cum_title: "抗量子主网上线时间线",
     cum_note: (n, k, y, u) => `主网上已能用抗量子签名的链，按上线当天累计，每条链一个点。${n} 条中有 ${k} 条是 ${y} 年上线的。${u ? `另有 ${u} 条尚未找到带出处的日期。` : ""}`,
-    cum_total: "条",
+    cum_total: "条", nd_note: (n) => `未显示：没找到上线日期的出处（${n}）。`,
     tap_open: "再点一次打开", copy_link: "复制本节链接", link_copied: "链接已复制",
     grp_more: (n) => `另有 ${n} 条`, show_all: (n) => `显示全部 ${n} 条`, show_less: "收起", fs_open: "筛选", fs_h: "筛选列表", fs_done: (n) => `看这 ${n} 条`, fs_close: "关闭筛选", am_open: (n) => `展开全部 ${n} 条链`, am_close: "只看汇总", sub_h: "没找到你的链？", sub_p: "附一个原始出处（代码、版本发布或链上数据）就能申请收录。2 天内回复。", src_site: "本站数据（每条附原始出处）", howc: "数字怎么算的", theme_to_light: "切换到浅色模式", theme_to_dark: "切换到深色模式", cl_algo: "按算法或标签匹配到的链", cl_all: (n) => `在表格里看全部 ${n} 条`, dym: "你是不是要找：", see_native: "看原生抗量子链", list_more: (n) => `展开其余 ${n} 条`, list_less: "收起",
     th_cov: "覆盖", th_prog: "最近一次抗量子进展",
@@ -1389,6 +1393,8 @@ function fig(o) {
   return `<figure class="fig${f ? " mf" : ""}" id="${o.id}" aria-labelledby="${o.id}-h"><div class="fig-h${f ? " mf-h" : ""}"><div class="fig-t"><${o.h} id="${o.id}-h">${esc(o.title)}</${o.h}>${o.scope ? scopeL(o.scope, "span") : ""}${o.tools || ""}${f ? mfB(o.title) : ""}</div><p>${o.sub}</p></div><div class="fig-b">${o.body}</div>
     <figcaption class="fig-f">${share}${WM()}</figcaption></figure>`;
 }
+/* the chains on mainnet with post-quantum signatures that a "since when" chart cannot place: no sourced start date; named from the data */
+const undatedNote = () => { const u = D.chains.filter((c) => c.stage >= 4 && !c.since); return u.length ? `<p class="note-small fig-nd">${esc(L("nd_note")(u.map(name).join(lang === "zh" ? "、" : ", ")))}</p>` : ""; };
 /* the one-line scope every module carries at its top, in one style: which chains it counts */
 const scopeL = (t, tag = "p") => `<${tag} class="scope-l">${esc(L("scope_l")(t))}</${tag}>`;
 /* ---------- sharing and citing: every chart and chain page offers its image with our credit printed on it, and a citation
@@ -1577,7 +1583,7 @@ function cumHTML() {
   const xl = []; for (let y = y0; y <= yc; y++) xl.push(`<span${(yc - y) % 2 ? ' class="d2"' : ""} style="left:${X(`${y}-01-01`)}%">${y}</span>`);
   const yl = [0, top / 2, top].map((v) => `<span style="bottom:${Y(v)}%">${v}</span>`).join("");
   const k = pts.filter((c) => +c.since.date.slice(0, 4) === yc).length;
-  return fig({ id: "fig-since", h: "h2", scope: L("sc_live")(live.length), title: L("cum_title"), sub: esc(L("cum_note")(N, k, yc, live.length - N)), csv: "chart-mainnet-since.csv", src: SRC_CHAINS,
+  return fig({ id: "fig-since", since: 1, h: "h2", scope: L("sc_live")(live.length), title: L("cum_title"), sub: esc(L("cum_note")(N, k, yc, live.length - N)), csv: "chart-mainnet-since.csv", src: SRC_CHAINS,
     body: `<div class="cum"><div class="yax" aria-hidden="true">${yl}</div><div class="cw"><div class="plot grow-y">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="${line}V100H0Z"/><path d="${line}"/></svg>${lab}${dots}
       <span class="ann" style="right:0;bottom:calc(${Y(N)}% + 12px)"><b>${N}</b> ${esc(L("cum_total"))}</span></div>
@@ -1670,7 +1676,7 @@ function runHTML() {
     return `<a class="rr" href="${chainURL(c.id)}" data-tip="${esc(tip)}" aria-label="${esc(tip)}"><span class="rn">${esc(name(c))}${dagger(c.since.grade)}</span><span class="rt"><i class="rb ${catCls(c)}" style="left:${X(c.since.date)}%"></i><span class="rl${+X(c.since.date) < 14 ? " in" : ""}" style="left:${X(c.since.date)}%">${esc(L("run_len")(days))}</span></span></a>`;
   }).join("");
   const xl = []; for (let y = y0; y <= yc; y++) xl.push(`<span${(yc - y) % 2 ? ' class="d2"' : ""} style="left:${X(`${y}-01-01`)}%">${y}</span>`);
-  return fig({ id: "fig-run", h: "h3", scope: L("sc_live")(D.chains.filter((c) => c.stage >= 4).length), title: L("run_title"), sub: esc(L("run_note")(fmtDate(D.checked))), csv: "chart-mainnet-since.csv", src: SRC_CHAINS,
+  return fig({ id: "fig-run", since: 1, h: "h3", scope: L("sc_live")(D.chains.filter((c) => c.stage >= 4).length), title: L("run_title"), sub: esc(L("run_note")(fmtDate(D.checked))), csv: "chart-mainnet-since.csv", src: SRC_CHAINS,
     body: `<div class="run grow-x">${rows}<div class="rr ax" aria-hidden="true"><span></span><span class="rt xax">${xl.join("")}</span></div></div>${catKeys(dated)}` });
 }
 /* algorithm map: chains at stage 2 or higher, one row per NIST mathematical family (lattice, hash-based, multivariate …),
@@ -2225,7 +2231,7 @@ function renderChain() {
   const ap = c.ap || { params: [] };
   const sizes = ap.params.filter((p) => p.pk && p.sig).map((p) => esc(L("size_row")(p.name, p.pk, p.sig)) + (p.ref ? `<br><span class="note-small">${esc(L("size_ref")(p.ref))}</span>` : "")).join("<br>");
   const algo = `<div class="card dcard kvgrid">
-    ${kv(L("d_algo"), `${esc(T(c.algo))}${chips(c.chips, c.slab)}`, DF.th_algo)}
+    ${kv(L("d_algo"), `${esc(T(c.algo))}${chips(c.chips, c.slab)}${designerLinks(c)}`, DF.th_algo)}
     ${c.category === "pre_mainnet" ? kv(L("design_label"), esc(L("design_built")), DF.design[c.design]) : ""}
     ${kv(L("k_status"), ssChips(c, true) + proposedChip(c), [...new Set(c.schemes.map(([k, st]) => `${L("ss")[st]}${CO()}${DF.ss[st]}`))].join("\n"))}
     ${c.stage < 3 ? kv(L("k_level"), esc(L("na_deploy")), DF.proposed) : ap.level != null ? kv(L("k_level"), esc(L("level")(ap.level, ap.open)), DF.level) : ""}
@@ -2287,12 +2293,24 @@ function renderChain() {
       ${dsec("d-ev", L("d_ev_h"), evidence)}
       ${dsec("d-bg", L("d_bg_h"), bg, L("d_bg_note"))}
       <section class="card fix"><p>${esc(L("d_fix"))}</p><a class="btn primary" href="${fixURL(c)}" target="_blank" rel="noopener">${esc(L("d_fix_btn"))} ↗</a><a class="btn" href="${D.data_url}" target="_blank" rel="noopener">${esc(L("gh"))} ↗</a></section>
-    </div></div>`);
+    </div>${chainNav()}</div>`);
   if (!PRE) {
     initCopy(); document.getElementById("app").addEventListener("click", (e) => { const fd = e.target.closest("[data-fold]"); if (fd) foldList(fd); });
   }
 }
 
+/* the foot of a chain page: the chains before and after it in the table (biggest first) and a few related ones, as small links */
+function chainNav() {
+  const N = D.nav; if (!N) return "";
+  const chip = (c) => `<a class="cn-c" href="${chainURL(c.id)}">${chainIcon(c, 16)}<span>${esc(name(c))}</span></a>`;
+  const step = (c, k, arrow) => c ? `<a class="cn-s ${k}" href="${chainURL(c.id)}" rel="${k}"><span class="note-small">${esc(L(k === "prev" ? "cn_prev" : "cn_next"))}</span><b>${arrow === "l" ? "← " : ""}${esc(name(c))}${arrow === "r" ? " →" : ""}</b></a>` : "<span></span>";
+  return `<nav class="cnav" aria-label="${esc(L("cn_label"))}"><div class="cn-st">${step(N.prev, "prev", "l")}${step(N.next, "next", "r")}</div>${N.rel.length ? `<div class="cn-rel"><span class="note-small">${esc(L("cn_rel"))}</span>${N.rel.map(chip).join("")}</div>` : ""}</nav>`;
+}
+/* a chain's scheme names, each linking to the scheme's card on the designers page */
+const DZ_OF = { fips204: ["crystals-dilithium", "ML-DSA"], falcon: ["falcon", "Falcon"], fips205: ["sphincs-plus", "SLH-DSA"], sphincs: ["sphincs-plus", "SPHINCS+"] };
+const designerLinks = (c) => { if (!(D.extra && D.extra.designers)) return "";
+  const seen = new Set(), ls = c.chips.map((k) => DZ_OF[k]).filter((x) => x && !seen.has(x[0]) && seen.add(x[0]));
+  return ls.length ? `<span class="dz-lk note-small">${esc(L("cn_dz"))}${CO()}${ls.map(([id, n]) => `<a href="${href("designers/")}#a-${id}" translate="no">${esc(n)}</a>`).join(lang === "zh" ? "、" : ", ")}</span>` : ""; };
 /* the X block on a chain page: shown only when there is something; no data means no block, never "nobody said anything" */
 /* a list that shows its first few items: the button opens the rest and folds them again, keeping the button in place */
 function foldList(fd) {
@@ -2445,7 +2463,9 @@ function renderData() {
   const pick = [...D.pick].sort((a, b) => (a.rank || 999) - (b.rank || 999) || a.name.localeCompare(b.name));
   const first = pick[0], o = D.origin + D.base;
   const file = (n, sub) => `<a class="file" href="${D.base}${n.endsWith(".txt") ? "" : "data/"}${n}"><span class="fn mono">${n}</span><span class="fs">${esc(sub)}</span></a>`;
-  const rows = (cols, rs) => `<div class="scalebox"><table class="scale"><thead><tr>${cols.map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${rs.map(([a, b]) => `<tr><td data-l="${esc(cols[0])}"><code class="mono">${esc(a)}</code></td><td data-l="${esc(cols[1])}">${esc(b).replace(/`([^`]+)`/g, "<code>$1</code>")}</td></tr>`).join("")}</tbody></table></div>`;
+  /* a URL as a copyable block: a break may fall only after a "/", each segment (hyphens and all) stays whole, and the copied text is the plain URL */
+  const urlCell = (u, k) => `<span class="urlbox"><span class="verb mono" translate="no">GET</span><code class="mono url" id="u-${k}">${((m) => (m ? [m[1], ...m[2].split("/")] : u.split("/")))(u.match(/^(https?:\/\/[^/]+)\/(.*)$/)).map((seg, i, a) => `<span class="useg">${esc(seg)}</span>${i < a.length - 1 ? "/<wbr>" : ""}`).join("")}</code><button type="button" class="btn sm" data-copy="u-${k}">${esc(L("copy"))}</button></span>`;
+  const rows = (cols, rs, urls) => `<div class="scalebox"><table class="scale"><thead><tr>${cols.map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${rs.map(([a, b], k) => `<tr><td data-l="${esc(cols[0])}">${urls ? urlCell(a, k) : `<code class="mono">${esc(a)}</code>`}</td><td data-l="${esc(cols[1])}">${esc(b).replace(/`([^`]+)`/g, "<code>$1</code>")}</td></tr>`).join("")}</tbody></table></div>`;
   const ex = `fetch("${o}data/chains/near.json")\n  .then((r) => r.json())\n  .then((c) => console.log(c.name, c.stage, c.stage_name.en, c.data_checked));`;
   const opts = pick.map((c) => `<option value="${c.id}"${c === first ? " selected" : ""}>${esc(name(c))} · ${esc(c.ticker)}</option>`).join("");
   const H = (id, t) => `<h2 id="${id}">${esc(t)}</h2>`;
@@ -2453,7 +2473,7 @@ function renderData() {
     <span class="eyebrow">${esc(L("dp_eyebrow"))}</span><h1>${esc(L("dp_h"))}</h1><p class="lede">${esc(L("dp_lede"))}</p>
     <nav class="toc" aria-label="${esc(L("toc"))}">${L("dp_toc").map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join("")}</nav>
     ${H("files", L("data_dl_h"))}<div class="files">${Object.entries(L("data_files")).map(([n, sub]) => file(n, sub)).join("")}${file("llms.txt", L("data_llms"))}</div><p class="fine-note">${esc(L("data_lic"))}${SEP(L("data_lic"))}<a href="#license">${esc(L("lic_h"))}</a></p>
-    ${H("api", L("api_h"))}<p>${esc(L("api_p"))}</p>${rows(L("api_cols"), L("api_rows").map(([a, b]) => [`GET ${o}${a}`, b]))}
+    ${H("api", L("api_h"))}<p>${esc(L("api_p"))}</p>${rows(L("api_cols"), L("api_rows").map(([a, b]) => [`${o}${a}`, b]), true)}
     <div class="snip"><div class="snip-h"><span>${esc(L("api_ex"))}</span><button type="button" class="btn sm" data-copy="sn-ex">${esc(L("copy"))}</button></div><pre class="mono" id="sn-ex">${esc(ex)}</pre></div>
     <p class="note-small">${esc(L("api_freq")(D.release.version)).replace(/`([^`]+)`/g, "<code>$1</code>")}</p>
     <p>${esc(L("api_help"))}</p><p class="row-btns"><a class="btn primary" href="${URL_INTEGRATE}" target="_blank" rel="noopener">${esc(L("f_integrate"))} ↗</a><a class="btn" href="${D.base}data/openapi.json">OpenAPI</a><a class="btn" href="${D.base}data/schema/chain-v1.json">JSON Schema</a></p>
@@ -2814,7 +2834,9 @@ function attChart(rows, eps, log, Wd = 720) {
   const col = (i) => { const a = Math.max(i - 1, 0), b = Math.min(i + 1, rows.length - 1), xa = (x(a) + x(i)) / 2, xb = (x(i) + x(b)) / 2, ya = (y(tot[a]) + y(tot[i])) / 2, yb = (y(tot[i]) + y(tot[b])) / 2, B = (mt + ih).toFixed(1);
     return `${xa.toFixed(1)},${B} ${xa.toFixed(1)},${ya.toFixed(1)} ${x(i).toFixed(1)},${y(tot[i]).toFixed(1)} ${xb.toFixed(1)},${yb.toFixed(1)} ${xb.toFixed(1)},${B}`; };
   const hatch = rows.map((r, i) => r[6] ? `<polygon class="att-flagged" points="${col(i)}" style="fill:url(#att-hatch)"/>` : "").join("");
-  const L1 = rows.length - 1, run = rows.length && !rows[L1][5] ? `<polygon class="att-run" points="${col(L1)}" style="fill:var(--surface);fill-opacity:.5;stroke:var(--ink-2);stroke-width:1.2;stroke-dasharray:4 3"/>` : "";
+  const L1 = rows.length - 1, dil = D.att && D.att.days_in_last, tag = rows.length && !rows[L1][5] && dil ? L("at_run")(dil) : "";
+  const tagW = [...tag].reduce((n, ch) => n + (/[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 1 : .52) * (Wd < 500 ? 9 : 10.5), 0);
+  const run = rows.length && !rows[L1][5] ? `<polygon class="att-run" points="${col(L1)}" style="fill:var(--surface);fill-opacity:.5;stroke:var(--ink-2);stroke-width:1.2;stroke-dasharray:4 3"/>` : "";
   const yr = rows.map((r, i) => [r[0].slice(0, 4), i]).filter(([y4, i]) => i === 0 || rows[i - 1][0].slice(0, 4) !== y4);
   const idx = Object.fromEntries(rows.map((r, i) => [r[0], i]));
   /* flags closer than a flag's width are spread sideways, each with a leader to its week, so every one stays readable and tappable */
@@ -2826,9 +2848,10 @@ function attChart(rows, eps, log, Wd = 720) {
   return `<svg viewBox="0 0 ${Wd} ${Ht}" role="img" aria-label="${esc(L("at_chart_alt")(fmtDate(rows[0][0]), fmtDate(rows[L1][0])))}" style="font-family:var(--f-body)"><defs>${ATT_HATCH}</defs>
     ${ticks.map((v) => `<line x1="${ml}" x2="${Wd - mr}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" style="stroke:var(--line)"/><text x="${ml - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" style="font:500 11px var(--f-mono);fill:var(--ink-3)">${v >= 1000 ? N0(v / 1000) + "k" : N0(v)}</text>`).join("")}
     ${layer(() => 0, (r) => r[1], ATT_C.en)}${layer((r) => r[1], (r) => r[1] + r[2], ATT_C.zh)}${layer((r) => r[1] + r[2], (r) => r[1] + r[2] + r[3], ATT_C.other)}${hatch}${run}
-    ${yr.filter((_, k) => yr.length < (Wd < 500 ? 5 : 8) || k % 2 === 0 || k === yr.length - 1).filter(([, i], k, a) => k === a.length - 1 || x(a[k + 1][1]) - x(i) > 34).map(([y4, i]) => `<text x="${x(i).toFixed(1)}" y="${Ht - 8}" text-anchor="${i === 0 ? "start" : "middle"}" style="font:500 11px var(--f-mono);fill:var(--ink-3)">${y4}</text>`).join("")}
+    ${yr.filter((_, k) => yr.length < (Wd < 500 ? 5 : 8) || k % 2 === 0 || k === yr.length - 1).filter(([, i], k, a) => k === a.length - 1 || x(a[k + 1][1]) - x(i) > 34).filter(([, i]) => !tag || x(i) + 24 < Wd - mr - tagW - 10).map(([y4, i]) => `<text x="${x(i).toFixed(1)}" y="${Ht - 8}" text-anchor="${i === 0 ? "start" : "middle"}" style="font:500 11px var(--f-mono);fill:var(--ink-3)">${y4}</text>`).join("")}
     ${L7 ? (() => { const X = x(L1), Y = y(L7.all), fs = Wd < 500 ? 10 : 11.5; /* the last 7 days: a dot at its count at the right edge, with the number */
       return `<g class="att-l7"><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="4.5" style="fill:var(--ink);stroke:var(--surface);stroke-width:1.5"/><text x="${(X - 8).toFixed(1)}" y="${(Y - 2).toFixed(1)}" text-anchor="end" style="font:700 ${fs}px var(--f-mono);fill:var(--ink)">${N0(L7.all)}</text><text x="${(X - 8).toFixed(1)}" y="${(Y + fs).toFixed(1)}" text-anchor="end" style="font:500 ${fs - 1.5}px var(--f-body);fill:var(--ink-2)">${esc(L("at_mark"))}</text></g>`; })() : ""}
+    ${tag ? `<text class="att-runtag" x="${Wd - mr}" y="${Ht - 8}" text-anchor="end" style="font:500 ${Wd < 500 ? 9 : 10.5}px var(--f-body);fill:var(--ink-2)">${esc(tag)}</text>` : ""}
     <line class="att-cur" x1="0" x2="0" y1="${mt}" y2="${mt + ih}" style="stroke:var(--ink-2);opacity:0"/>
     ${flags}
     <text x="${Wd - mr}" y="14" text-anchor="end" style="font:500 ${Wd < 500 ? 8.5 : 10}px var(--f-mono);fill:var(--ink-3);opacity:.75">github.com/Balance0014/post-quantum-blockchains · @balance0014</text>
@@ -2865,7 +2888,7 @@ function renderAttention() {
     <p class="att-sub">${esc(L("at_sub"))}</p>
     <section class="card att-fig" aria-labelledby="att-ch"><div class="att-fig-h"><h2 id="att-ch">${esc(L("at_ch"))}</h2>
       <div class="att-ctl" role="group" aria-label="${esc(L("at_ctl"))}">${btn("range", "2y", L("at_r2"))}${btn("range", "5y", L("at_r5"))}${btn("range", "all", L("at_rall"))}<span class="att-sep"></span>${btn("log", "false", L("at_lin"))}${btn("log", "true", L("at_log"))}</div></div>
-      <p class="att-key">${[["en", "at_en"], ["zh", "at_zh"], ["other", "at_other"]].map(([k, t]) => `<span><i style="background:${ATT_C[k]}"></i>${esc(L(t))}</span>`).join("")}<span><i class="att-k-flag"></i>${esc(L("at_k_flag"))}</span><span><i class="att-k-run"></i>${esc(L("at_k_run"))}</span></p>
+      <p class="att-key">${[["en", "at_en"], ["zh", "at_zh"], ["other", "at_other"]].map(([k, t]) => `<span><i style="background:${ATT_C[k]}"></i>${esc(L(t))}</span>`).join("")}<span><i class="att-k-flag"></i>${esc(L("at_k_flag"))}</span><span><i class="att-k-dot"></i>${esc(L("at_mark"))}</span>${A.days_in_last < 7 ? `<span><i class="att-k-run"></i>${esc(L("at_run")(A.days_in_last))}</span>` : ""}</p>
       <div class="att-chart" id="att-chart">${attChart(pick(), eps, false)}<div class="att-tip" id="att-tip" hidden></div></div>
       <p class="note-small">${esc(L("at_ch_note")(R.peak_ratio, N0(R.peak_min)))}</p>
       <p class="row-btns"><button type="button" class="btn sm" data-att-dl="svg">${ICON_DL}SVG</button><button type="button" class="btn sm" data-att-dl="png">${ICON_DL}PNG</button></p></section>
@@ -2902,7 +2925,7 @@ function renderAttention() {
     const fx = (e.clientX - r.left) / r.width * g.Wd; if (fx < g.ml || fx > g.Wd - g.mr) { tip.hidden = true; return; }
     const i = Math.round((fx - g.ml) / iw * (rs.length - 1)), w = rs[i], t = w[1] + w[2] + w[3];
     const ln = svg.querySelector(".att-cur"), X = g.ml + i / Math.max(rs.length - 1, 1) * iw; ln.setAttribute("x1", X); ln.setAttribute("x2", X); ln.style.opacity = .5;
-    const extra = w[6] ? A.flags[w[0]] : !w[5] ? L("at_tip_run")(A.days_in_last) : w[4] ? L("at_tip_r")(w[4].toFixed(1)) : "";
+    const extra = w[6] ? A.flags[w[0]] : !w[5] ? L("at_run")(A.days_in_last) : w[4] ? L("at_tip_r")(w[4].toFixed(1)) : "";
     tip.innerHTML = `<b>${esc(wk(w[0]))}</b><span>${esc(L("at_tip_all")(N0(t)))}</span><span>${esc(L("at_en"))}${CO()}${N0(w[1])} · ${esc(L("at_zh"))}${CO()}${N0(w[2])} · ${esc(L("at_other"))}${CO()}${N0(w[3])}</span>${extra ? `<span${w[6] || !w[5] ? ' class="att-tip-x"' : ""}>${esc(extra)}</span>` : ""}`;
     tip.hidden = false; const bx = box.getBoundingClientRect(), left = e.clientX - bx.left;
     tip.style.left = Math.min(Math.max(left - tip.offsetWidth / 2, 0), bx.width - tip.offsetWidth) + "px"; };
@@ -2947,7 +2970,13 @@ function renderDesigners() {
   const src = (a) => `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(L("dz_src"))} ↗</a>`;
   const chips = (a) => (a.kem ? `<span class="chip">${esc(L("dz_kem"))}</span>` : "") + (a.wd ? `<span class="chip">${esc(L("dz_wd")[a.wd])}</span>` : "");
   const note = (a) => a.note ? `<p class="dz-st">${esc(T(a.note))}</p>` : "";
-  const team = (a) => `<ul class="authors">${a.team.map((p) => `<li><b ${NO}>${esc(p.n)}</b>${p.a.length ? `<span lang="en" title="${esc(L("dz_affil"))}">${esc(p.a.join(" · "))}</span>` : ""}</li>`).join("")}</ul>`;
+  const team = (a) => `<ul class="authors">${a.team.map((p) => `<li><b ${NO}>${esc(p.n)}</b>${p.a.length ? `<span class="org" lang="en" title="${esc(L("dz_affil"))}">${esc(p.a.join(" · "))}</span>` : ""}</li>`).join("")}</ul>`;
+  /* the chains whose algo_chips name this scheme (worked out in build_site.py from data/chains.json), each linking to its page */
+  const usedBy = (a, always) => { const u = (D.uses || {})[a.id] || []; if (!u.length && !always) return "";
+    const sep = " ", link = (c) => `<a href="${chainURL(c.id)}" ${NO}>${esc(lang === "zh" ? c.zh_name || c.name : c.name)}</a>`;
+    /* the first ten show; the rest sit behind "+n", so a scheme many chains use does not stretch its card */
+    const more = u.length > 10 ? `<details class="dz-more"><summary>+${u.length - 10}</summary>${u.slice(10).map(link).join(sep)}</details>` : "";
+    return `<p class="dz-use"><span class="k">${esc(L("dz_use"))}</span>${u.length ? u.slice(0, 10).map(link).join(sep) + more : `<span class="none">${esc(L("dz_use0"))}</span>`}</p>`; };
   const std = algos.filter((a) => a.step === "standard"), rest = algos.filter((a) => a.step !== "standard");
   const groups = [];
   for (const a of rest) { const g = groups[groups.length - 1]; if (g && g.k === a.step) g.a.push(a); else groups.push({ k: a.step, a: [a] }); }
@@ -2958,9 +2987,9 @@ function renderDesigners() {
     <p class="dz-counts"><b>${esc(L("dz_counts")(P.counts))}</b>${lang === "zh" ? "" : " "}<span class="note-small">${esc(L("dz_kem_note"))}</span></p>
     <h2 id="standards">${esc(L("dz_std_h"))}</h2>
     <div class="dz-std">${std.map((a) => `<div class="card dz-card" id="a-${esc(a.id)}"><div class="dz-h"><h3 ${NO}>${esc(a.std.name)}</h3><span class="chip std" ${NO}>${esc(a.std.fips)}</span></div>
-      <p class="reach">${esc(a.std.published ? L("dz_pub") : L("dz_drafting"))} · ${esc(L("dz_from")(a.name))} · ${esc(L("dz_team")(a.team.length))}</p>${team(a)}${note(a)}<p class="note-small">${src(a)}</p></div>`).join("")}</div>
+      <p class="reach">${esc(a.std.published ? L("dz_pub") : L("dz_drafting"))} · ${esc(L("dz_from")(a.name))} · ${esc(L("dz_team")(a.team.length))}</p>${team(a)}${note(a)}${usedBy(a, true)}<p class="note-small">${src(a)}</p></div>`).join("")}</div>
     <h2 id="others">${esc(L("dz_other_h"))}</h2>
-    ${groups.map((g, i) => `<details class="dz-g" id="g-${g.k}"${i === 0 ? " open" : ""}><summary><b>${esc(L("dz_step")[g.k])}</b><span class="n">${g.a.length}</span>${ICON_CHEV}</summary><div class="dz-list">${g.a.map((a) => `<div class="dz-row" id="a-${esc(a.id)}"><div class="dz-h"><b ${NO}>${esc(a.name)}</b><span class="dz-c">${chips(a)}${src(a)}</span></div>${note(a)}<p class="dz-names" ${NO}>${a.team.map((p) => esc(p.n)).join(", ")}</p></div>`).join("")}</div></details>`).join("")}
+    ${groups.map((g, i) => `<details class="dz-g" id="g-${g.k}"${i === 0 ? " open" : ""}><summary><b>${esc(L("dz_step")[g.k])}</b><span class="n">${g.a.length}</span>${ICON_CHEV}</summary><div class="dz-list">${g.a.map((a) => `<div class="dz-row" id="a-${esc(a.id)}"><div class="dz-h"><b ${NO}>${esc(a.name)}</b><span class="dz-c">${chips(a)}${src(a)}</span></div>${note(a)}<p class="dz-names" ${NO}>${a.team.map((p) => esc(p.n)).join(", ")}</p>${usedBy(a)}</div>`).join("")}</div></details>`).join("")}
     <p class="note-small">${esc([L("dz_note"), L("dz_checked")(fmtDate(P.checked))].join(lang === "zh" ? "" : " "))}</p>
     <p><a href="${D.base}data/nist-signature-people.json">${ICON_DL} ${esc(L("dz_dl"))}</a></p>
   </article></section></div>`);
@@ -3106,7 +3135,7 @@ function renderOfficial() {
       <div class="of-panel" id="of-panel" aria-live="polite"><p class="note-small">${esc(L("of_pick"))}</p></div>
     </figure>
     <p class="of-scope">${esc(T(TL.scope))}</p>
-    ${D.extra && D.extra.designers ? `<p><a href="${href("designers/")}">${esc(L("of_std"))} →</a></p>` : ""}
+    <p>${D.extra && D.extra.designers ? `<a href="${href("designers/")}">${esc(L("of_std"))} →</a> · ` : ""}<a href="${href("")}#chains">${esc(L("of_tbl"))} →</a></p>
     <h2 id="next">${esc(L("of_next_h"))}</h2><p class="note-small">${esc(L("of_next_note"))}</p>
     <ul class="of-next">${TL.next.map((n) => `<li><b>${esc(T(n.when))}</b><span>${esc(T(n.what))}</span><span class="note-small"><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(T(n.src))} ↗</a></span></li>`).join("")}</ul>
     <h2 id="list">${esc(L("of_list_h"))}</h2>

@@ -165,6 +165,22 @@ test.describe('Chain pages', () => {
     expect(pathOf(page)).toMatch(/post-quantum-blockchains\/(zh\/)?$/);
   });
 
+  test('The foot of a chain page links the chains before and after it in the table and up to six related ones', async ({ page, u }) => {
+    await page.goto(u('chains/near/'));
+    const nav = page.locator('nav.cnav');
+    await expect(nav.locator('a.cn-s')).toHaveCount(2);
+    const rel = nav.locator('.cn-rel a.cn-c');
+    expect(await rel.count()).toBeGreaterThan(0);
+    expect(await rel.count()).toBeLessThanOrEqual(6);
+    await nav.locator('a.cn-s.next').click();
+    await expect(page.locator('nav.cnav')).toBeAttached();
+    expect(pathOf(page)).toMatch(/chains\/litecoin\/$/);
+    // the scheme names in the Algorithm block go to the designers page, when it is built
+    await page.goto(u('chains/near/'));
+    const dz = page.locator('.dz-lk a').first();
+    if (await dz.count()) await expect(dz).toHaveAttribute('href', /designers\/#a-[a-z-]+$/);
+  });
+
   test('Links to our pages open, outside links open a new tab', async ({ page, u, request }) => {
     for (const id of ['bitcoin', 'qrl', 'near']) {
       await page.goto(u(`chains/${id}/`));
@@ -362,6 +378,16 @@ test.describe('Weekly changes page', () => {
 });
 
 test.describe('Reference pages (built once their data file is in data/)', () => {
+  test('Signature designers: each scheme card lists the chains that use it, each linking to its chain page', async ({ page, u, request }) => {
+    const r = await request.get(u('designers/'));
+    test.skip(r.status() === 404, 'data/nist-signature-people.json not published yet, so the page is not built');
+    await page.goto(u('designers/'));
+    const use = page.locator('#a-crystals-dilithium .dz-use');
+    await expect(use.locator('a').first()).toHaveAttribute('href', /chains\/[a-z0-9-]+\/$/);
+    await expect(page.locator('.dz-card .dz-use')).toHaveCount(3);
+    await expect(page.locator('.authors .org').first()).toBeVisible();
+  });
+
   test('Signature designers: a name in the record is found, a name outside it gets the neutral answer', async ({ page, u, request }) => {
     const r = await request.get(u('designers/'));
     test.skip(r.status() === 404, 'data/nist-signature-people.json not published yet, so the page is not built');
