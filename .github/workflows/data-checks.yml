@@ -31,6 +31,8 @@ jobs:
         run: python3 -B scripts/rank.py --check
       - name: The website builds; Chinese pages use full-width punctuation; no banned words; every internal link resolves
         run: python3 -B scripts/build_site.py --out _site
+      - name: Text density per page (repeated sentences, long explanation blocks, judgment words), report only; --strict is not on yet (scripts/density.py)
+        run: python3 -B scripts/density.py --site _site --report
       - name: The weekly changes page, built from a fixture issue, lists its changes and the new X posts (tests/test_changes_page.py)
         run: python3 -B tests/test_changes_page.py
       - name: English pages have no Chinese; Chinese pages use Latin script only for names; every share card (og/twitter image, alt, locale) is in the page language (scripts/lang_purity.py says which)
