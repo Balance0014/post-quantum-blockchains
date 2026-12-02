@@ -1406,6 +1406,28 @@ def two(x, where):
     return {'en': x['en'], 'zh': x['zh']}
 
 
+CAT_ORDER = {'needs_upgrade': 0, 'native': 1, 'pre_mainnet': 2}  # as CAT_ORDER in app.js
+
+
+def chain_nav(v, order, n_related=6):
+    """The links at the foot of a chain page: the chain before and after it in the home table's order (biggest first), and
+    up to six related chains: those with a signature scheme family in common first (ML-DSA, Falcon, SLH-DSA, hash-based;
+    'none' and 'other' say nothing about a scheme), then those in the same category; the nearest in the table first."""
+    at = {x['id']: i for i, x in enumerate(order)}
+    i = at[v['id']]
+    chip = lambda x: {'id': x['id'], 'name': x['name'], 'zh_name': x['zh_name'], 'icon': x['icon'], 'stage': x['stage']}
+    fam = set(v['fam']) - {'none', 'other'}
+    cand = []
+    for x in order:
+        if x['id'] == v['id']:
+            continue
+        share = bool(fam & set(x['fam']))
+        if share or x['category'] == v['category']:
+            cand.append((0 if share else 1, abs(at[x['id']] - i), at[x['id']], x))
+    return {'prev': chip(order[i - 1]) if i else None, 'next': chip(order[i + 1]) if i + 1 < len(order) else None,
+            'rel': [chip(c[3]) for c in sorted(cand, key=lambda c: c[:3])[:n_related]]}
+
+
 # the signature-scheme chips of data/chains.json and the NIST submission each one is (the designers page anchors #a-<id>)
 CHIP_SUBMISSION = {'fips204': 'crystals-dilithium', 'falcon': 'falcon', 'fips205': 'sphincs-plus', 'sphincs': 'sphincs-plus'}
 DZ_STEP = {('original', 'round 3 finalist'): 'r3f', ('original', 'round 3 alternate'): 'r3a', ('original', 'round 2'): 'r2',
@@ -1753,6 +1775,7 @@ def main():
     def path_for(lang, p):
         return base + ('zh/' if lang == 'zh' else '') + p
 
+    order = sorted(views, key=lambda v: (CAT_ORDER[v['category']], v['rank'] or 999, -v['stage'], v['name']))  # the home table's default order
     pages = []  # (lang, rel path, page kind, title, description, window.PQ data, json-ld)
     for lang in ('en', 'zh'):
         t = TEXT[lang]
@@ -1771,6 +1794,7 @@ def main():
                                for f, enc in (('chains.csv', 'text/csv'), ('chains.json', 'application/json'), ('network.json', 'application/json'))]}
         pages.append((lang, '', home, t['home_title'], t['home_desc'].format(n=len(views)), ld))
         for v in views:
+            nav = chain_nav(v, order)
             nm = v['zh_name'] if lang == 'zh' and v['zh_name'] else v['name']
             sp = ' ' if nm[-1].isascii() else ''
             desc = answer[lang](v, nm)
@@ -1779,7 +1803,7 @@ def main():
                   'mainEntity': [{'@type': 'Question', 'name': t['chain_q'].format(name=nm, sp=sp),
                                   'acceptedAnswer': {'@type': 'Answer', 'text': desc + cited[lang](v)}}]}
             page_u, badge_u, card_u = embed_urls(v, base)
-            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], embed={'page': page_u, 'badge': badge_u, 'card': card_u}),
+            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], nav=nav, embed={'page': page_u, 'badge': badge_u, 'card': card_u}),
                           t['chain_title'].format(name=nm, sp=sp), desc, ld))
         pages.append((lang, 'method/', dict(common, page='method', chains=[], left_out=left_out, head=head, methods=method_versions), t['method_title'], t['method_desc'], None))
         pages.append((lang, 'about/', dict(common, page='about', chains=[]), t['about_title'], t['about_desc'], None))
