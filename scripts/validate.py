@@ -48,7 +48,7 @@ def validate_research():
     require((topic/'capacity.json').read_text(encoding='utf-8') == capacity_output(), 'Stale capacity calculation')
     print('OK: 16 unchanged original image files, provenance, dimensions and capacity arithmetic')
 
-STAGE_LABELS=['Nothing public','Research','Formal proposal','Testnet','Mainnet opt-in','Default']
+STAGE_LABELS=['Nothing public','Research','Proposal','Testnet','Mainnet opt-in','Default']
 MILESTONE_TYPES={'research','proposal','code','testnet','mainnet','wallet','thirdparty'}
 DATE_RE=re.compile(r'^\d{4}(-Q[1-4]|-\d{2}(-\d{2})?)?$')
 CJK=re.compile(r'[\u4e00-\u9fff]')

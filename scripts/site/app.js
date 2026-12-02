@@ -77,7 +77,7 @@ const UI = {
     ov_note: (n, d) => `Each of the ${n} has a network of its own; market caps from ${d}. Select a stage to filter the table.`,
     ov_seg: (s, nm, c) => `Stage ${s} · ${nm}: ${plural(c, "chain", "chains")}. Show them in the table`,
     ov_count: (c) => plural(c, "chain", "chains"),
-    ov_rest: (n) => `The other ${n} are at stage 0 or 1: no formal proposal yet.`,
+    ov_rest: (n) => `The other ${n} are at stage 0 or 1.`,
     mo_title: "Post-quantum milestones per month",
     mo_note: (n, a, b) => `Dated proposals, testnet steps and mainnet steps across all ${n} chains, ${a} to ${b}.`,
     mo_fine: "Entries marked \"checked\" record our own checks, not project events, so they are not counted. The current month runs to the check date.",
@@ -108,7 +108,7 @@ const UI = {
     e_src: "Sources", e_consensus: "Consensus", e_release: "Latest release", e_code: "Code activity", e_reviewed: "Sources checked",
     pre: " (pre-release)", tag_only: " (tag only)", also: "Also",
     lead: "lead",
-    stage_names: ["Nothing public", "Research", "Formal proposal", "Testnet", "Mainnet opt-in", "Default"],
+    stage_names: ["Nothing public", "Research", "Proposal", "Testnet", "Mainnet opt-in", "Default"],
     stage_word: "Stage",
     d_back: "All chains", d_today: "Protection today", d_watch: "Watch out for", d_can: "What you can do now", d_next: "What to watch next",
     d_timeline: "Timeline", d_facts: "At a glance", d_stage: "Stage", d_algo: "Algorithm", d_net: "Network", d_checked: "Network data checked", d_unv: "Claims we could not verify",
@@ -371,7 +371,7 @@ const UI = {
     ov_note: (n, d) => `这 ${n} 条都有自己的网络；市值取自 ${d}。点选档位可筛选下方表格。`,
     ov_seg: (s, nm, c) => `第 ${s} 档 · ${nm}：${c} 条。在表格中只看这些`,
     ov_count: (c) => `${c} 条`,
-    ov_rest: (n) => `其余 ${n} 条在第 0 或第 1 档，还没有正式提案。`,
+    ov_rest: (n) => `其余 ${n} 条在第 0 或第 1 档。`,
     mo_title: "每月抗量子里程碑",
     mo_note: (n, a, b) => `全部 ${n} 条链带日期的提案、测试网和主网进展，${a} 至 ${b}。`,
     mo_fine: "标为「核对于」的条目是本站自己的核查记录，不是项目进展，不计入。本月数据截至核对日。",
@@ -401,7 +401,7 @@ const UI = {
     e_src: "出处", e_consensus: "共识机制", e_release: "最新版本", e_code: "代码活跃度", e_reviewed: "出处核对于",
     pre: "（预发布）", tag_only: "（仅有标签，未发正式版本）", also: "另看",
     lead: "线索",
-    stage_names: ["无公开进展", "仅有研究", "已有正式提案", "仅限测试网", "主网可选用", "默认抗量子"],
+    stage_names: ["无公开进展", "研究阶段", "已有提案", "仅限测试网", "主网可选用", "默认抗量子签名"],
     stage_word: "档位",
     d_back: "全部链", d_today: "当前保护", d_watch: "需要注意", d_can: "现在能做什么", d_next: "接下来关注什么",
     d_timeline: "时间线", d_facts: "速览", d_stage: "档位", d_algo: "算法", d_net: "网络", d_checked: "网络数据核对于", d_unv: "尚未核实的说法",
@@ -633,7 +633,7 @@ Object.assign(UI.en, {
   x_lede: "What official accounts and core figures say on X about their chain's quantum plans. Every post is from an official account or a person with a public identity and a stated role around the chain; we opened each original post and recorded the date we checked it. These are claims: they never set or change a stage.",
   x_s: ["chains", "accounts", "original posts", "in the last 30 days"], x_s_h: (n) => `In the last ${n} days`,
   x_fact: (c, u, r, br, top, tt, tu) => `Of the ${c} chains with posts in these 90 days, ${u} offer post-quantum signatures on mainnet and ${r} do not yet (${br}). Of the ${top} chains in the CoinGecko top ${D.top_n} that need upgrading, ${tt} are discussed on X, and ${tu} of those offer post-quantum signatures on mainnet.`,
-  x_stage_short: ["nothing public", "research", "formal proposal", "testnet"],
+  x_stage_short: ["nothing public", "research", "proposal", "testnet"],
   x_all: "All", x_count: (n) => `${n} ${n === 1 ? "post" : "posts"}`, x_filter: "Type of post",
   x_list_h: (d) => `Every post since ${d}, newest first`, x_jump: "Jump to month", x_month: (y, m) => `${MONTHS_EN[m - 1]} ${y}`, x_month_s: (y, m) => `${MON[m - 1]} ${y}`, x_month_o: (y, m, n) => `${MON[m - 1]} ${y} (${n})`,
   /* who is speaking: a post whose speaker has not been sorted yet shows no label */
@@ -654,7 +654,7 @@ Object.assign(UI.zh, {
   x_lede: "看各链官方号和核心人物在 X 上怎么说自家的抗量子计划。每条都来自官方号，或有公开身份、和这条链关系明确的人；每条都打开原帖核对，并记下核对日期。这些都只是说法，不决定也不改变档位。",
   x_s: ["条链", "个账号", "条原帖", "近 30 天"], x_s_h: (n) => `近 ${n} 天`,
   x_fact: (c, u, r, br, top, tt, tu) => `近 90 天有帖子的 ${c} 条链里，主网已能用抗量子签名的 ${u} 条，还不能用的 ${r} 条（${br}）；CoinGecko 前 ${D.top_n} 里需要升级的 ${top} 条里有 ${tt} 条在 X 上谈，其中主网能用的 ${tu} 条。`,
-  x_stage_short: ["无公开进展", "仅有研究", "已有正式提案", "仅限测试网"],
+  x_stage_short: ["无公开进展", "研究阶段", "已有提案", "仅限测试网"],
   x_all: "全部", x_count: (n) => `${n} 条`, x_filter: "帖子类型",
   x_list_h: (d) => `${d} 以来的全部帖子，新的在上`, x_jump: "按月跳转", x_month: (y, m) => `${y} 年 ${m} 月`, x_month_s: (y, m) => `${y} 年 ${m} 月`, x_month_o: (y, m, n) => `${y} 年 ${m} 月（${n}）`,
   x_role: { official: "官方", founder_core: "创始人或核心开发者", proposal_author: "提案作者", researcher: "研究者", kol: "KOL", community: "社区贡献者" },
@@ -1021,7 +1021,7 @@ const chainIcon = (c, sz) => c.icon ? `<img class="cic" src="${D.base}assets/ico
 const info = (def, title) => `<span class="term i" tabindex="0" role="button" aria-label="${esc(title)}" data-def="${esc(def)}" data-title="${esc(title)}">?</span>`;
 const stageName = (s) => L("stage_names")[s];
 const stageTitle = (s) => `${L("stage_word")} ${s} · ${stageName(s)}`;
-/* a largest-coin link read aloud: the chain first, then its stage (比特币 BTC：2 档 · 已有正式提案) */
+/* a largest-coin link read aloud: the chain first, then its stage (比特币 BTC：2 档 · 已有提案) */
 const hotLabel = (c) => lang === "zh" ? `${name(c)} ${c.ticker}：${c.stage} 档 · ${stageName(c.stage)}` : `${name(c)} ${c.ticker}: stage ${c.stage} · ${stageName(c.stage)}`;
 const stageTerm = (s) => term(esc(stageName(s)), DF.stage[s], stageTitle(s));
 

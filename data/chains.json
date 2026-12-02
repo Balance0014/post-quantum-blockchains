@@ -37,7 +37,7 @@
    "coingecko_id": "bitcoin",
    "mcap_rank": 1,
    "stage": 2,
-   "stage_label": "Formal proposal",
+   "stage_label": "Proposal",
    "stage_basis": {
     "en": "BIP-360 and BIP-361 are merged into the BIPs repository as Draft. Neither adds a post-quantum signature, so stage 3 needs one on a test network.",
     "zh": "BIP-360 和 BIP-361 已以草案状态合并进 BIPs 库。两者都不含抗量子签名，要到 3 档，得先有抗量子签名进入测试网。"
@@ -334,7 +334,7 @@
    "coingecko_id": "ethereum",
    "mcap_rank": 2,
    "stage": 2,
-   "stage_label": "Formal proposal",
+   "stage_label": "Proposal",
    "stage_basis": {
     "en": "EIP-8051 (ML-DSA) and EIP-8052 (Falcon-512) verification precompiles are merged into the EIPs repository as Draft. No public testnet lets holder accounts sign with them yet.",
     "zh": "EIP-8051（ML-DSA）和 EIP-8052（Falcon-512）验签预编译已以草案状态合并进 EIPs 库，但还没有公开测试网让持币人账户用它们签名。"
@@ -1423,7 +1423,7 @@
    "coingecko_id": "zcash",
    "mcap_rank": 11,
    "stage": 2,
-   "stage_label": "Formal proposal",
+   "stage_label": "Proposal",
    "stage_basis": {
     "en": "ZIP 2005 is Final and NU6.3 moved new shielded funds into the recoverable Ironwood pool on mainnet. The post-quantum Recovery Protocol is not specified yet, and recoverability alone tops out at stage 2.",
     "zh": "ZIP 2005 已定稿，NU6.3 已在主网把新的隐私资金转入可恢复的 Ironwood 池。抗量子恢复协议尚未制定，而「资金可恢复」最高只评 2 档。"
@@ -4358,7 +4358,7 @@
    "layer": "L1",
    "projects_id": "qanplatform",
    "stage": 2,
-   "stage_label": "Formal proposal",
+   "stage_label": "Proposal",
    "stage_basis": {
     "en": "Official documentation says XLINK pairs ML-DSA-65 with secp256k1 on the public testnet, but no primary source (code or a checked transaction) confirms it, so the stage is capped at 2 as a stated plan.",
     "zh": "官方文档说测试网上 XLINK 把 ML-DSA-65 和 secp256k1 配对使用，但没有原始出处（代码或核对过的交易）能证实，所以按「官方说法」最高记 2 档。"
@@ -6732,7 +6732,7 @@
    "coingecko_id": "stellar",
    "mcap_rank": 20,
    "stage": 2,
-   "stage_label": "Formal proposal",
+   "stage_label": "Proposal",
    "algo": {
     "en": "ML-DSA-44/65/87 (FIPS 204), contract level only",
     "zh": "ML-DSA-44/65/87（FIPS 204），仅限合约层"
@@ -11479,7 +11479,7 @@
    "coingecko_id": null,
    "mcap_rank": null,
    "stage": 2,
-   "stage_label": "Formal proposal",
+   "stage_label": "Proposal",
    "algo": {
     "en": "Dilithium3, the round-3 version (not the FIPS 204 ML-DSA-65 standard), for transactions and consensus; Kyber768 between nodes",
     "zh": "Dilithium3（第三轮版本，不是 FIPS 204 定稿的 ML-DSA-65），用于交易和共识；节点之间用 Kyber768"
@@ -11997,7 +11997,7 @@
    "coingecko_id": "aptos",
    "mcap_rank": 114,
    "stage": 2,
-   "stage_label": "Formal proposal",
+   "stage_label": "Proposal",
    "stage_basis": {
     "en": "AIP-137 (SLH-DSA-SHA2-128s accounts) is merged in the official AIP repository with status Accepted, and the signature code is in aptos-core, but the feature flag is off on mainnet and on testnet.",
     "zh": "AIP-137（SLH-DSA-SHA2-128s 账户）已合并进官方 AIP 库，状态为 Accepted，签名代码也已进入 aptos-core，但主网和测试网的功能开关都还没打开。"
@@ -13017,7 +13017,7 @@
    "coingecko_id": "sei-network",
    "mcap_rank": 139,
    "stage": 2,
-   "stage_label": "Formal proposal",
+   "stage_label": "Proposal",
    "stage_basis": {
     "en": "SIP-5 'Post-Quantum Authorization for EVM Accounts' (ML-DSA-44) is merged in the official SIP repository as Draft; no code is in sei-chain yet.",
     "zh": "SIP-5「EVM 账户的抗量子授权」（ML-DSA-44）已以草案状态合并进官方 SIP 库；sei-chain 里还没有对应代码。"
@@ -15917,7 +15917,7 @@
    "coingecko_id": "asentum",
    "mcap_rank": null,
    "stage": 2,
-   "stage_label": "Formal proposal",
+   "stage_label": "Proposal",
    "stage_basis": {
     "en": "The official website and repository READMEs say every signature is ML-DSA-65 (Dilithium3), and the public testnet is producing blocks. The node code is not public, so the scheme rests on project documentation alone and the stage is capped at 2. Testnet transactions show r and s as 0, so the signature actually used cannot be read from them.",
     "zh": "官网和代码库说明写明所有签名都是 ML-DSA-65（Dilithium3），公开测试网在出块。节点代码不公开，签名方案只有项目文档为证，所以最高记 2 档。测试网交易的签名字段 r 和 s 都是 0，从中看不出实际用的签名。"
@@ -16054,7 +16054,7 @@
    "coingecko_id": null,
    "mcap_rank": null,
    "stage": 2,
-   "stage_label": "Formal proposal",
+   "stage_label": "Proposal",
    "stage_basis": {
     "en": "The official whitepaper (v2.0.2) and the public SDK (crates/retium-sdk/src/key.rs) use ML-DSA-44 as the only signature scheme, and the public testnet is producing blocks. The node code is not public and no on-chain transaction signature was checked, so the stage is capped at 2.",
     "zh": "官方白皮书（v2.0.2）和公开 SDK（crates/retium-sdk/src/key.rs）只用 ML-DSA-44 一种签名，公开测试网在出块。节点代码不公开，链上交易的签名也没核对，所以最高记 2 档。"
