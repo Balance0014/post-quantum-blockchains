@@ -46,7 +46,7 @@ const UI = {
       pre_mainnet: () => "No mainnet yet; built post-quantum." },
     scope_l: (t) => `Scope: ${t}`, sc_top: (n) => `chains in the CoinGecko top ${n} that need upgrading`, sc_all: (n) => `all ${n} chains listed`, sc_live: (n) => `the ${n} chains at stage 4 or 5`,
     en_up_h: "Chains that need upgrading", en_up_p: () => "major chains offer post-quantum signatures on mainnet", en_up_all: (K, N) => `All listed chains that need upgrading, major or not: ${K} of ${N} at stage 4 or 5 (mainnet opt-in or default).`, en_nat_l: "by default since genesis", en_up_go: "See all", en_up_big: () => "Bitcoin, Ethereum and Solana: none on mainnet yet.",
-    gov_l: "NIST: ECDSA-type signatures deprecated after 2030, disallowed after 2035.", gov_go: "Government deadlines", totop: "Back to top", verdict_go: (k) => `Show the ${k} in the table`,
+    gov_l: "NIST: ECDSA-type signatures deprecated after 2030, disallowed under its standards after 2035.", gov_go: "Government deadlines", totop: "Back to top", verdict_go: (k) => `Show the ${k} in the table`,
     nf_tok: ["Tokens issued on another chain (ERC-20, SPL, BEP-20) follow that chain: see ", "Ethereum", ", ", "Solana", " or ", "BNB Chain", "."], sub_gh: "Needs a GitHub account; include a primary source",
     en_nat_h: "Post-quantum native chains", en_nat_p: (m) => `${m} chains. Earliest:`, en_nat_go: "See all", en_broken: "old parameters broken",
     kpi_nat: "post-quantum native chains, post-quantum by default since genesis",
@@ -131,7 +131,7 @@ const UI = {
     tracker: "Tracker",
     foot_fix: "Spot an error, or know a newer milestone? Open a correction with a primary source.",
     foot_btn_fix: "Report an error", foot_btn_submit: "Submit a project", foot_btn_repo: "Open the repository",
-    foot_cite: (v, d) => `Version ${v}, ${d}. Data CC BY 4.0, scripts MIT.`, foot_cite_link: "How to cite", foot_log: "Changelog",
+    foot_cite: (v, d) => `Version ${v}, ${d}. Data CC BY 4.0, scripts MIT.`, foot_cite_link: "How to cite", foot_log: "Code changelog",
     how_h: "How we rate", toc: "On this page", gl_h: "Glossary", gl_p: "", gl_cols: ["Term", "In one line"], ec_more: "how we rate the hard ones", tp_updated: (d) => `Last updated ${d}`,
     nav_notes: "Notes", nt_h: "Notes: what the big news means for post-quantum chains",
     nt_pub: (d) => `Published ${d}`, nt_all: "All notes",
@@ -206,7 +206,7 @@ const UI = {
     of_list_h: "Every document", of_next_h: "Coming next", of_next_note: "Milestones the agencies have announced themselves, with the source. Where no date is announced, we say so and do not guess one.",
     of_quote: "In the document's words", of_sched: "CNSA 2.0, year by year (from the advisory)", of_sched_cols: ["Systems", "As stated"],
     of_open: "Read the original", of_dl: "Download the timeline (JSON)",
-    of_hero: "NIST's final transition plan (IR 8547, October 2026): ECDSA-type signatures, the kind Bitcoin and Ethereum use, are no longer recommended after 2030 and disallowed after 2035 in US federal government systems.",
+    of_hero: "NIST's final transition plan (IR 8547, October 2026): NIST will deprecate quantum-vulnerable signatures such as ECDSA, the kind Bitcoin and Ethereum use, after 2030 and disallow them under its standards and guidelines after 2035.",
     of_hero_src: (d) => `Source: NIST IR 8547, final version, ${d}`,
     of_lad_h: "Deadlines by country",
     of_kind: { start: "Start migrating", deprecated: "No longer recommended", complete: "Complete by", disallow: "Disallowed" }, of_this_year: "this year",
@@ -342,7 +342,7 @@ const UI = {
       pre_mainnet: () => "还没有主网，按抗量子设计。" },
     scope_l: (t) => `范围：${t}`, sc_top: (n) => `CoinGecko 前 ${n} 里需要升级的链`, sc_all: (n) => `收录的 ${n} 条`, sc_live: (n) => `第 4、5 档的 ${n} 条`,
     en_up_h: "需要升级的链", en_up_p: () => "条主流链主网提供抗量子签名", en_up_all: (K, N) => `收录的全部需要升级的链（不限主流）：${N} 条里 ${K} 条在第 4 或 5 档（主网可选用或默认）。`, en_nat_l: "从创世起默认使用", en_up_go: "看全部", en_up_big: () => "比特币、以太坊、Solana：主网上都还没有。",
-    gov_l: "NIST：ECDSA 类签名 2030 年后弃用，2035 年后禁用。", gov_go: "政府期限", totop: "回到顶部", verdict_go: (k) => `在表格里看这 ${k} 条`,
+    gov_l: "NIST：ECDSA 类签名 2030 年后弃用，2035 年后在其标准和指南中禁用。", gov_go: "政府期限", totop: "回到顶部", verdict_go: (k) => `在表格里看这 ${k} 条`,
     nf_tok: ["发在别的链上的代币（ERC-20、SPL、BEP-20）跟着所在的链走：看", "以太坊", "、", "Solana", " 或 ", "BNB Chain", "。"], sub_gh: "需要 GitHub 账号，附出处",
     en_nat_h: "原生抗量子链", en_nat_p: (m) => `共 ${m} 条，最早的几条：`, en_nat_go: "看全部", en_broken: "旧参数已被攻破",
     kpi_nat: "条原生抗量子链，从创世起默认使用抗量子签名",
@@ -351,7 +351,7 @@ const UI = {
     verdict_sub: (names, t3) => `${names ? `今天主网上已有的：${names}。` : ""}${t3 ? `离主网最近、已上公开测试网的：${t3}。` : ""}每个档位都附出处。`,
     kpi_top: (n) => `CoinGecko 前 ${n} 里需要升级的链中，主网已有抗量子签名`,
     who: "给持币人：哪些链今天主网上有抗量子签名。",
-    check_l: "查我的币", f_net: "网络", why: (n) => `为什么是第 ${n} 档`, check_ex: "示例", check_ph: "比特币、ETH、Algorand…", check_go: "查看",
+    check_l: "查一个币", f_net: "网络", why: (n) => `为什么是第 ${n} 档`, check_ex: "示例", check_ph: "比特币、ETH、Algorand…", check_go: "查看",
     big: (names, s, sn) => s >= 4 ? `${names}：已有，第 ${s} 档（${sn}）。` : `${names}：还没有，第 ${s} 档（${sn}）。`,
     scope_eyebrow: (n, d) => `范围：CoinGecko 前 ${D.top_n} 里需要升级的 ${n} 条（都有自己的网络）· 市值取自 ${d}`,
     recon: (all, c, top, use, def, opt, k) => `收录 ${all} 条 = 需要升级的 ${c.needs_upgrade} 条（全部；其中 CoinGecko 前 ${D.top_n} 里的 ${top} 条）+ 原生抗量子链 ${c.native} 条 + 还没上主网的 ${c.pre_mainnet} 条。在第 4 或 5 档（主网可选用或默认）的：收录的 ${all} 条里有 ${use} 条（默认 ${def} 条、可选 ${opt} 条）；CoinGecko 前 ${D.top_n} 里需要升级的 ${top} 条里有 ${k} 条。`,
@@ -426,7 +426,7 @@ const UI = {
     tracker: "本站",
     foot_fix: "发现错误，或掌握更新的进展？附出处提交纠错。",
     foot_btn_fix: "报错", foot_btn_submit: "申请收录", foot_btn_repo: "打开代码库",
-    foot_cite: (v, d) => `版本 ${v}，${d}。数据采用 CC BY 4.0 许可，脚本采用 MIT 许可。`, foot_cite_link: "如何引用", foot_log: "更新记录",
+    foot_cite: (v, d) => `版本 ${v}，${d}。数据采用 CC BY 4.0 许可，脚本采用 MIT 许可。`, foot_cite_link: "如何引用", foot_log: "代码更新记录",
     how_h: "如何评档", toc: "本页目录", gl_h: "术语表", gl_p: "", gl_cols: ["术语", "一句话解释"], ec_more: "难判的几条，我们怎么判", tp_updated: (d) => `更新于 ${d}`,
     nav_notes: "事件解读", nt_h: "事件解读：大事对抗量子链意味着什么",
     nt_pub: (d) => `发布于 ${d}`, nt_all: "全部解读",
@@ -501,7 +501,7 @@ const UI = {
     of_list_h: "全部文件", of_next_h: "接下来", of_next_note: "机构自己公布过的时间点，附出处；没公布日期的照实写，不猜日期。",
     of_quote: "文件原话", of_sched: "CNSA 2.0 分年份要求（摘自公告）", of_sched_cols: ["系统", "要求"],
     of_open: "看原文", of_dl: "下载时间线（JSON）",
-    of_hero: "NIST 最终版迁移计划（IR 8547，2026 年 10 月）：在美国联邦政府系统里，ECDSA 这类签名（比特币、以太坊用的就是）2030 年后不再推荐、2035 年后禁用。",
+    of_hero: "NIST 终版迁移计划（IR 8547，2026 年 10 月）：NIST 将在 2030 年后弃用 ECDSA 这类易受量子攻击的签名（比特币、以太坊用的就是），2035 年后在其标准和指南中禁用。",
     of_hero_src: (d) => `出处：NIST IR 8547 定稿，${d}`,
     of_lad_h: "各国的期限",
     of_kind: { start: "开始迁移", deprecated: "不再推荐", complete: "必须完成", disallow: "禁用" }, of_this_year: "今年",
@@ -531,7 +531,7 @@ const UI = {
     ab_money_h: "资金来源", ab_disc_h: "利益披露", ab_disc: "作者投资抗量子方向，持有表中部分项目的代币。档位只按公开代码、链上参数和提案依公开规则评定，持仓不影响任何档位。",
     ab_contact_h: "联系我们", ab_public: "纠错、申请收录和提问都走 GitHub Issues，用现成的表单提交，每条回复都留有记录。", ab_private: "网站或数据流程的漏洞，通过 GitHub 的私密漏洞报告提交，报告只有维护者能看到。", ab_private_l: "私密报告漏洞",
     ds_title: "免责声明",
-    ds: [["不是投资建议", "这里的任何内容都不是关于取得、持有或处置任何资产的建议，也不评论价格或收益。"], ["不是对链的整体评级", "档位只记录一条链今天在主网上提供哪些抗量子签名、相关工作进展到哪一步，不评价这条链的整体可靠性、代码质量或持币风险。"], ["准确性和日期", "说法都链接出处，并标明核对日期。核对之后出处可能变化，我们也可能出错。依据某条说法行动之前，先看出处。"], ["隐私", "访问统计：我们用 Cloudflare Web Analytics 统计访问量和来源网站。它不用 cookie，不记录你的身份，也不跨网站追踪。"], ["外部链接", "外部链接指向我们无法控制的网站，我们不对其内容，或核对之后发生的变化负责。"], ["不作任何保证", "数据和网站按现状提供，不作任何明示或默示的保证。在法律允许的范围内，作者不对使用本站造成的任何损失负责。"]],
+    ds: [["不是投资建议", "这里的任何内容都不是关于取得、持有或处置任何资产的建议，也不评论价格或收益。"], ["不是对链的整体评级", "档位只记录一条链今天在主网上提供哪些抗量子签名、相关工作进展到哪一步，不评价这条链的整体可靠性、代码质量或持币风险。"], ["准确性和日期", "说法都链接出处，并标明核对日期。核对之后出处可能变化，我们也可能出错。依据某条说法行动之前，先看出处。"], ["隐私", "访问统计：我们用 Cloudflare Web Analytics 统计访问量和来源网站。它不用 cookie，不记录你的身份，也不跨网站追踪。"], ["外部链接", "外部链接指向我们无法控制的网站，我们不对其内容或核对之后发生的变化负责。"], ["不作任何保证", "数据和网站按现状提供，不作任何明示或默示的保证。在法律允许的范围内，作者不对使用本站造成的任何损失负责。"]],
     grp_h: "按分组浏览", grp_note: "选一个分组，下方表格只列这一组的链。",
     grp_cta: (n) => `查看这 ${n} 条链`,
     grp_mix: (a) => a.map(([s, n]) => `${s} 档 ${n}`).join(" · "),
@@ -671,19 +671,19 @@ Object.assign(UI.zh, {
 /* the algorithm map: NIST families and statuses */
 Object.assign(UI.en, {
   nfam: { lattice: "Lattice-based", hash: "Hash-based", multivariate: "Multivariate", code: "Code-based", isogeny: "Isogeny-based", mpcith: "MPC-in-the-Head", symmetric: "Symmetric-based", other: "Other" },
-  nist: { fips: "NIST standard (FIPS 204/205)", draft: "NIST-selected, standard in development (FN-DSA)", sp800208: "NIST stateful hash-based standard (SP 800-208)", round3: "Round 3 candidate, NIST additional signatures", dropped: "Dropped by NIST after round 3 (2022)", broken: "Publicly broken at every parameter set", notnist: "Not submitted to NIST" },
+  nist: { fips: "NIST standard (FIPS 204/205)", draft: "NIST-selected, standard in development (FIPS 206)", sp800208: "NIST stateful hash-based standard (SP 800-208)", round3: "Round 3 candidate, NIST additional signatures", dropped: "Dropped by NIST after round 3 (2022)", broken: "Publicly broken at every parameter set", notnist: "Not submitted to NIST" },
   nist_var: "variant or version not reviewed by NIST", nist_h: "NIST status on the algorithm map", nist_p: "The map groups schemes by NIST\u2019s mathematical families and colors them by where each stands at NIST. A variant keeps the color of the scheme it varies and gets a dashed outline.", nist_cols: ["Status", "What it means", "NIST record"], nist_var_k: "Dashed: variant, version not reviewed", nist_own: "own construction",
   nist_rainbow: "NIST judged all submitted parameter sets below their security targets, and the Rainbow-I (SL1) parameters can be practically broken; no source says the scheme fails at every parameter set. Each chain's parameters are on its chain page", nist_wots: "a part of XMSS and SLH-DSA, not a NIST standard on its own",
   nist_snova: "SNOVA: a key-recovery attack published on 2026-09-22 (Beullens and Hess, ePrint 2026/2154) breaks its six odd-characteristic alternative parameter sets; the recommended q=16 sets are not affected.",
-  nist_next: "NIST status as of 2026-11-28. FN-DSA (FIPS 206) is not final.",
+  nist_next: "NIST status as of 2026-12-02. FIPS 206 (Falcon-based) is still in development.",
 });
 Object.assign(UI.zh, {
   nfam: { lattice: "格", hash: "哈希", multivariate: "多变量", code: "编码", isogeny: "同源", mpcith: "MPC-in-the-Head", symmetric: "对称", other: "其他" },
-  nist: { fips: "NIST 正式标准（FIPS 204/205）", draft: "NIST 已选定、标准制定中（FN-DSA）", sp800208: "NIST 有状态哈希签名标准（SP 800-208）", round3: "NIST 附加签名第 3 轮候选", dropped: "NIST 第 3 轮后落选（2022）", broken: "任何参数下都已被公开攻破", notnist: "没有提交 NIST" },
+  nist: { fips: "NIST 正式标准（FIPS 204/205）", draft: "NIST 已选定、标准制定中（FIPS 206）", sp800208: "NIST 有状态哈希签名标准（SP 800-208）", round3: "NIST 附加签名第 3 轮候选", dropped: "NIST 第 3 轮后落选（2022）", broken: "任何参数下都已被公开攻破", notnist: "没有提交 NIST" },
   nist_var: "变体，或 NIST 没有审查过的版本", nist_h: "算法版图上的 NIST 状态", nist_p: "版图按 NIST 的数学家族给方案分行，按各自在 NIST 的进度上色。变体沿用所变方案的颜色，加虚线框。", nist_cols: ["状态", "含义", "NIST 记录"], nist_var_k: "虚线框：变体，版本未审", nist_own: "项目自研",
   nist_rainbow: "NIST 判定全部提交参数组都低于目标强度，其中 Rainbow-I（SL1）参数可被实际攻破；没有来源说这个方案在任何参数下都被攻破。各链现用的参数见链详情页", nist_wots: "是 XMSS 和 SLH-DSA 的组成部分，单独使用不是 NIST 标准",
   nist_snova: "SNOVA：2026-09-22 公布的密钥恢复攻击（Beullens 和 Hess，ePrint 2026/2154）攻破了它的 6 组奇数特征备选参数；推荐的 q=16 参数不受影响。",
-  nist_next: "NIST 状态截至 2026-11-28；FN-DSA（FIPS 206）尚未定稿。",
+  nist_next: "NIST 状态截至 2026-12-02；FIPS 206（基于 Falcon）仍在制定中。",
 });
 /* data page, embeds and license: strings kept together so both languages stay in step */
 Object.assign(UI.en, {
@@ -755,7 +755,7 @@ const DEFS = {
     stage: [
       "No public post-quantum research, roadmap or proposal from the core developers, the foundation or the main client teams.",
       "Research, a roadmap, an open proposal or prototype code from the core developers, the foundation or the main client teams exists, but nothing is merged into the proposal repository yet. Outside contributors' proposals are shown on the timeline and do not set a stage.",
-      "A quantum-related protocol change is merged into the proposal repository (BIP, EIP, ZIP and so on) at Draft status or later. A chain with no public proposal process counts a protocol specification published by its core team.",
+      "A quantum-related protocol change is merged into the proposal repository (BIP, EIP, ZIP and so on) at Draft status or later. A chain with no public proposal process counts a protocol specification published by its core team. A passing mention of a future quantum measure inside a proposal about something else does not count.",
       "On the chain's public testnet, holders can authorize a transfer with a post-quantum signature.",
       "On mainnet, holders can choose post-quantum signatures for their funds (on Starknet, through account classes; see rule 3 on the method page).",
       "New accounts use post-quantum signatures by default, or transfers require them.",
@@ -770,7 +770,7 @@ const DEFS = {
     chips: {
       fips204: "ML-DSA as published in NIST FIPS 204 (August 2024).",
       fips205: "SLH-DSA as published in NIST FIPS 205 (August 2024).",
-      falcon: "Falcon was selected by NIST and is being standardized as FN-DSA (FIPS 206, not final yet).",
+      falcon: "Falcon was selected by NIST; its standard, FIPS 206, is in development.",
       xmss: "XMSS, a stateful hash-based signature standardized in IETF RFC 8391.",
       family: "From a NIST-selected family, but a pre-standard version (such as round-3 Dilithium) or a parameter set not reviewed here.",
       sphincs: "SPHINCS+, the submission NIST standardized as SLH-DSA. Pre-standard versions differ in details.",
@@ -803,7 +803,7 @@ const DEFS = {
     th_checked: "When the weekly patrol last read this chain's network data.",
     ss: {
       std: "ML-DSA (NIST FIPS 204) or SLH-DSA (NIST FIPS 205): final NIST standards, published August 2024.",
-      sel: "Selected by NIST but not a final standard yet: Falcon (to become FN-DSA, FIPS 206), or SPHINCS+, the scheme SLH-DSA was standardized from.",
+      sel: "Selected by NIST but not a final standard yet: Falcon (its standard, FIPS 206, is in development), or SPHINCS+, the scheme SLH-DSA was standardized from.",
       var: "A variant or pre-standard version of a NIST scheme, such as a project's own Dilithium, a deterministic Falcon or a reduced-usage SLH-DSA profile. No outside body has reviewed the version used, so its security level is not assessed here.",
       hash: "Stateful hash-based signatures. XMSS is standardized in NIST SP 800-208 and IETF RFC 8391; one-time WOTS+ key trees use the same building blocks but are not standardized as built.",
       nonstd: "Not a NIST or IETF standard: a published scheme outside the standards (for example Rainbow)",
@@ -856,7 +856,7 @@ const DEFS = {
     stage: [
       "核心开发者、基金会和主要客户端团队都没有公开的抗量子研究、路线图或提案。",
       "核心开发者、基金会或主要客户端团队有研究、路线图、未合并的提案或原型代码，但还没有内容合并进提案库。外部贡献者的提案只列在时间线上，不计档。",
-      "与量子相关的协议改动已合并进提案库（如 BIP、EIP、ZIP），状态为草案或更高。没有公开提案流程的链，以核心团队发布的协议规范为准。",
+      "与量子相关的协议改动已合并进提案库（如 BIP、EIP、ZIP），状态为草案或更高。没有公开提案流程的链，以核心团队发布的协议规范为准。提案本身讲别的事、只顺带提到将来的量子措施，不算。",
       "在该链的公共测试网上，持币人可以用抗量子签名授权转账。",
       "在主网上，持币人可以为资产选用抗量子签名（Starknet 通过账户类实现，见方法页规则 3）。",
       "新账户默认使用抗量子签名，或转账必须使用抗量子签名。",
@@ -871,7 +871,7 @@ const DEFS = {
     chips: {
       fips204: "ML-DSA，即 NIST 于 2024 年 8 月发布的 FIPS 204 标准。",
       fips205: "SLH-DSA，即 NIST 于 2024 年 8 月发布的 FIPS 205 标准。",
-      falcon: "Falcon 已被 NIST 选定，正以 FN-DSA 之名标准化（FIPS 206 尚未定稿）。",
+      falcon: "Falcon 已被 NIST 选定，其标准 FIPS 206 仍在制定中。",
       xmss: "XMSS，有状态的哈希签名，已由 IETF 定为 RFC 8391 标准。",
       family: "属于 NIST 选定的方案族，但用的是标准发布前的版本（如第三轮 Dilithium），或参数集尚未核实。",
       sphincs: "SPHINCS+，即后来被 NIST 定为 SLH-DSA 的方案；标准发布前的版本在细节上有差别。",
@@ -904,7 +904,7 @@ const DEFS = {
     th_checked: "每周自动巡查最近一次读取这条链网络数据的日期。",
     ss: {
       std: "ML-DSA（NIST FIPS 204）或 SLH-DSA（NIST FIPS 205）：NIST 于 2024 年 8 月发布的正式标准。",
-      sel: "已被 NIST 选定、但还不是正式标准：Falcon（将成为 FN-DSA，即 FIPS 206），或 SLH-DSA 标准化前的 SPHINCS+。",
+      sel: "已被 NIST 选定、但还不是正式标准：Falcon（标准 FIPS 206 制定中），或 SLH-DSA 标准化前的 SPHINCS+。",
       var: "NIST 方案的变体或标准发布前版本，例如项目自己改的 Dilithium、确定性 Falcon、限定用法的 SLH-DSA。所用版本没有经过外部机构评估，不评估它的强度等级。",
       hash: "有状态的哈希签名。XMSS 已由 NIST SP 800-208 和 IETF RFC 8391 标准化；WOTS+ 一次性密钥树用的是同样的构件，但按其做法并没有对应标准。",
       nonstd: "不是 NIST 或 IETF 标准：已公开发表、但不在标准里的方案（如 Rainbow）",
@@ -953,7 +953,7 @@ const DEFS = {
 Object.assign(DEFS.en, {
   nist: {
     fips: "Published as a final standard on 2024-08-13: ML-DSA in FIPS 204 (lattice-based) and SLH-DSA in FIPS 205 (stateless hash-based).",
-    draft: "NIST selected Falcon and is writing it up as FN-DSA in FIPS 206; no final version has been published. Chains run the Falcon submission, which the standard may change in details.",
+    draft: "NIST selected Falcon and is developing its standard, FIPS 206; no final version has been published. Chains run the Falcon submission, which the standard may change in details.",
     sp800208: "LMS/HSS and XMSS/XMSS^MT, final since 2020-10-29. These schemes are stateful: a key must never sign twice from the same state.",
     round3: "One of the 8 schemes left in round 3 of NIST's call for additional signatures (9 announced on 2026-05-14; HAWK withdrew on 2026-07-29). The multivariate candidates are UOV, MAYO, QR-UOV and SNOVA. NIST expects round 3 to take about two years.",
     dropped: "A round 3 finalist that NIST did not advance in 2022. For Rainbow, NIST judged all submitted parameter sets below their security targets, and a 2022 attack recovers keys for the round-2 SL1 parameters, Rainbow(16,32,32,32), in about 53 hours on a laptop. No source says the scheme fails at every parameter set; each chain page names the parameters that chain uses.",
@@ -965,7 +965,7 @@ Object.assign(DEFS.en, {
 Object.assign(DEFS.zh, {
   nist: {
     fips: "2024-08-13 正式发布：ML-DSA 为 FIPS 204（格），SLH-DSA 为 FIPS 205（无状态哈希）。",
-    draft: "NIST 已选定 Falcon，正在把它制定为 FIPS 206（FN-DSA），还没有正式版。链上用的是 Falcon 的提交版本，正式标准可能在细节上有改动。",
+    draft: "NIST 已选定 Falcon，正在制定其标准 FIPS 206，还没有正式版。链上用的是 Falcon 的提交版本，正式标准可能在细节上有改动。",
     sp800208: "LMS/HSS 和 XMSS/XMSS^MT，2020-10-29 起为正式标准。属于有状态签名：同一状态的密钥绝不能签两次。",
     round3: "NIST 附加签名征集第 3 轮剩下的 8 个方案之一（2026-05-14 公布 9 个，HAWK 于 2026-07-29 退出）。多变量类的候选是 UOV、MAYO、QR-UOV 和 SNOVA。NIST 预计第 3 轮约需两年。",
     dropped: "进入过第 3 轮决赛、2022 年未被 NIST 选中的方案。对 Rainbow，NIST 判定全部提交参数组都低于目标强度；2022 年的一项攻击可在笔记本上约 53 小时恢复出第二轮 SL1 参数 Rainbow（16,32,32,32）的密钥。没有来源说这个方案在任何参数下都被攻破；各链详情页写明该链用的参数。",
@@ -1676,7 +1676,7 @@ const NFAMS = ["lattice", "hash", "multivariate", "code", "isogeny", "mpcith", "
 const NSTS = ["fips", "draft", "sp800208", "round3", "dropped", "broken", "notnist"];
 const NIST_SRC = {
   fips: [["https://csrc.nist.gov/pubs/fips/204/final", "FIPS 204"], ["https://csrc.nist.gov/pubs/fips/205/final", "FIPS 205"]],
-  draft: [["https://csrc.nist.gov/projects/post-quantum-cryptography", "NIST PQC"]],
+  draft: [["https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization", "NIST PQC standardization"]],
   sp800208: [["https://csrc.nist.gov/pubs/sp/800/208/final", "SP 800-208"]],
   round3: [["https://csrc.nist.gov/projects/pqc-dig-sig/round-3-additional-signatures", "NIST round 3"]],
   dropped: [["https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8413-upd1.pdf", "NIST IR 8413"], ["https://eprint.iacr.org/2022/214", "Beullens 2022"]],
@@ -1773,7 +1773,7 @@ function clampCheck() {
   if (!clampOn) return;
   document.querySelectorAll(".latest").forEach((l) => { const x = l.querySelector(".x"), b = l.querySelector(".more"); if (b) b.hidden = !(x.scrollHeight > x.clientHeight + 2 || l.classList.contains("open")); });
 }
-/* the sort dropdown's behaviour: click or Enter opens; arrows, Home and End move; Enter or click picks; Escape closes */
+/* the sort dropdown's behavior: click or Enter opens; arrows, Home and End move; Enter or click picks; Escape closes */
 function initSort(onPick) {
   const dd = document.getElementById("sortdd"), btn = dd.querySelector(".dd-btn"), list = dd.querySelector(".dd-list");
   const opts = () => [...list.querySelectorAll("[role=option]")];
@@ -2513,7 +2513,7 @@ const METHOD = {
     dims_h: "Every metric: what it counts, where it comes from, how often, and its limits", dims_cols: ["Metric", "What it counts", "Where it comes from", "How often", "Limits", "Script or file"],
     dims: [
       ["Stage (0 to 5)", "How far a holder can use post-quantum signatures today", "Proposal repositories, client releases, chain parameters; websites count only as plans", "Watched proposals weekly; every row monthly; a person changes the stage", "Protocol level only; wallets, exchanges and bridges are not rated", ["scripts/patrol.py", "data/chains.json"]],
-      ["Standard status and security level", "Where the scheme stands as a standard; the NIST category of each named parameter set", "NIST FIPS 204 and 205, the FN-DSA selection, NIST SP 800-208, IETF RFC 8391, the chain's own specification", "Monthly", "A project's own construction is not assessed; a standard scheme can still be implemented badly", ["scripts/build_site.py"]],
+      ["Standard status and security level", "Where the scheme stands as a standard; the NIST category of each named parameter set", "NIST FIPS 204 and 205, the Falcon selection (FIPS 206 in development), NIST SP 800-208, IETF RFC 8391, the chain's own specification", "Monthly", "A project's own construction is not assessed; a standard scheme can still be implemented badly", ["scripts/build_site.py"]],
       ["Reference sizes", "Public key and signature bytes of each named parameter set", "The algorithm specifications", "When a parameter set is added", "Reference encodings, not whole transactions; a chain's own encoding can differ", ["data/signature-sizes.json"]],
       ["Coverage", "Default for new accounts, opt-in, testnet only, or none", "Follows from the stage", "With the stage", "Says nothing about wallet support", ["scripts/build_site.py"]],
       ["Migration", "Whether coins that already exist can move to post-quantum keys, and how (stage 2 and up)", "Specifications, code and release notes; project posts only when nothing more direct exists, and marked †", "Monthly", "Read from specifications and code; we do not run a migration on mainnet ourselves", ["data/chains.json"]],
@@ -2592,7 +2592,7 @@ const METHOD = {
     dims_h: "每个指标：统计什么、从哪来、多久更新、有什么局限", dims_cols: ["指标", "统计什么", "来源", "更新频率", "局限", "脚本或文件"],
     dims: [
       ["档位（0 到 5）", "持币人今天能在多大程度上用上抗量子签名", "提案库、客户端发布版本、链上参数；官网只记为计划", "跟踪的提案每周查；每行每月重核；档位由人修改", "只看协议层；钱包、交易所和跨链桥不评", ["scripts/patrol.py", "data/chains.json"]],
-      ["标准状态和强度等级", "方案的标准化程度；每个写明的参数集对应的 NIST 强度等级", "NIST FIPS 204 和 205、FN-DSA 选定结果、NIST SP 800-208、IETF RFC 8391、链自己的规范", "每月", "项目自研方案不评估；标准方案也可能实现得不好", ["scripts/build_site.py"]],
+      ["标准状态和强度等级", "方案的标准化程度；每个写明的参数集对应的 NIST 强度等级", "NIST FIPS 204 和 205、Falcon 选定结果（FIPS 206 制定中）、NIST SP 800-208、IETF RFC 8391、链自己的规范", "每月", "项目自研方案不评估；标准方案也可能实现得不好", ["scripts/build_site.py"]],
       ["参考大小", "每个写明的参数集的公钥和签名字节数", "算法规范", "新增参数集时", "是参考编码，不是整笔交易；各链自己的编码可能不同", ["data/signature-sizes.json"]],
       ["覆盖", "新账户默认、可选、仅限测试网或没有", "由档位推出", "随档位", "不反映钱包是否支持", ["scripts/build_site.py"]],
       ["迁移路径", "已有的币能否、以及怎样转到抗量子密钥上（第 2 档及以上）", "规范、代码和发布说明；找不到更直接的记录时才用项目文章，并标 †", "每月", "依据规范和代码判断；不在主网上亲自做迁移", ["data/chains.json"]],

@@ -1337,7 +1337,7 @@
    },
    "latest_step": {
     "date": null,
-    "text": "No public post-quantum research or proposal. The documentation we searched does not mention quantum, and the hyperliquid-dex GitHub organisation has no related issues or code.",
+    "text": "No public post-quantum research or proposal. The documentation we searched does not mention quantum, and the hyperliquid-dex GitHub organization has no related issues or code.",
     "zh": "没有公开的抗量子研究或提案。我们查阅的文档中没有提到量子，GitHub 组织中也没有相关议题或代码。"
    },
    "milestones": [
@@ -1359,7 +1359,7 @@
      "date": "2026-11-27",
      "type": "code",
      "grade": "primary",
-     "name": "hyperliquid-dex GitHub organisation: no post-quantum issues or code",
+     "name": "hyperliquid-dex GitHub organization: no post-quantum issues or code",
      "zh": "hyperliquid-dex GitHub 组织：没有抗量子相关议题或代码",
      "status": {
       "en": "Nothing public",
@@ -1731,7 +1731,7 @@
      "date": "2026-05-21",
      "type": "research",
      "grade": "primary",
-     "name": "Monero Research Lab issue #159: post-quantum signatures (notes that FCMP++ still uses classical signatures for spend authorisation)",
+     "name": "Monero Research Lab issue #159: post-quantum signatures (notes that FCMP++ still uses classical signatures for spend authorization)",
      "zh": "门罗研究实验室议题 #159：抗量子签名（指出 FCMP++ 的转账授权仍使用传统签名）",
      "status": {
       "en": "Open research discussion",
@@ -3741,8 +3741,8 @@
       "zh": "重启后的主网在正常出块。"
      },
      "reason": {
-      "en": "No public block API was reachable (explorer.neptune.cash returned HTTP 502 on 2026-11-27), so block height and timing could not be checked.",
-      "zh": "没有可用的公开出块接口（2026-11-27 访问 explorer.neptune.cash 返回 HTTP 502），所以无法核对区块高度和出块时间。"
+      "en": "No public block API was reachable (explorer.neptune.cash returned HTTP 502 on 2026-12-02), so block height and timing could not be checked.",
+      "zh": "没有可用的公开出块接口（2026-12-02 访问 explorer.neptune.cash 返回 HTTP 502），所以无法核对区块高度和出块时间。"
      },
      "url": "https://neptune.cash/"
     }
@@ -3750,8 +3750,8 @@
    "network": {
     "probe": null,
     "no_probe_reason": {
-     "en": "No public block API found; explorer.neptune.cash returned HTTP 502 on 2026-11-27.",
-     "zh": "没有找到公开的出块接口；2026-11-27 访问 explorer.neptune.cash 返回 502 错误。"
+     "en": "No public block API found; explorer.neptune.cash returned HTTP 502 on 2026-12-02.",
+     "zh": "没有找到公开的出块接口；2026-12-02 访问 explorer.neptune.cash 返回 502 错误。"
     },
     "block_interval_s": 588,
     "block_interval_source": "https://github.com/Neptune-Crypto/neptune-core/blob/master/neptune-primitives/src/network.rs#L107-L112"
@@ -4340,7 +4340,7 @@
    "last_reviewed": "2026-11-27",
    "migration": {
     "value": "native",
-    "en": "Soqucoin has taken ECDSA out of transaction authorisation since block 0 and uses ML-DSA-44, so there are no classical-key coins to move.",
+    "en": "Soqucoin has taken ECDSA out of transaction authorization since block 0 and uses ML-DSA-44, so there are no classical-key coins to move.",
     "zh": "Soqucoin 从第 0 个区块起就把 ECDSA 移出了交易授权，改用 ML-DSA-44，没有传统密钥下的币需要迁移。",
     "source_url": "https://github.com/soqucoin/soqucoin/blob/019f5ab3af10d49a3e1f386516fb821f54cd8b20/README.md#L145",
     "grade": "primary",
@@ -5185,7 +5185,7 @@
     "zh": "协议层没有。Kaspa 标准地址里直接就是 32 字节的 Schnorr 公钥，地址公开在哪里，公钥就公开在哪里。钱包现在就能用 P2SH 地址把公钥藏到花费时，但这不是抗量子签名。"
    },
    "note": {
-    "en": "Pay-to-public-key addresses expose keys from the start. KIP-22 (Draft, open PR #48) would standardise a hashed-key wallet convention with no consensus change; spends still reveal the key and remain breakable by a quantum computer. An older, different 'KIP22' P2MR pull request (#37, outside contributor) is also open.",
+    "en": "Pay-to-public-key addresses expose keys from the start. KIP-22 (Draft, open PR #48) would standardize a hashed-key wallet convention with no consensus change; spends still reveal the key and remain breakable by a quantum computer. An older, different 'KIP22' P2MR pull request (#37, outside contributor) is also open.",
     "zh": "直接付款给公钥的地址从一开始就暴露公钥。KIP-22（草案，PR #48）要把「哈希公钥」钱包做法标准化，不改共识；花费时仍会暴露公钥，量子计算机仍可破解。另有一个外部贡献者提交的、内容不同的旧「KIP22」P2MR 拉取请求（#37）也未合并。"
    },
    "four": {
@@ -5194,11 +5194,11 @@
      "zh": "协议层没有。Kaspa 标准地址里直接就是 32 字节的 Schnorr 公钥，地址公开在哪里，公钥就公开在哪里。钱包现在就能用 P2SH 地址把公钥藏到花费时，但这不是抗量子签名。"
     },
     "watch": {
-     "en": "Pay-to-public-key addresses expose keys from the start. KIP-22 (Draft, open PR #48) would standardise a hashed-key wallet convention with no consensus change; spends still reveal the key and remain breakable by a quantum computer. An older, different 'KIP22' P2MR pull request (#37, outside contributor) is also open.",
+     "en": "Pay-to-public-key addresses expose keys from the start. KIP-22 (Draft, open PR #48) would standardize a hashed-key wallet convention with no consensus change; spends still reveal the key and remain breakable by a quantum computer. An older, different 'KIP22' P2MR pull request (#37, outside contributor) is also open.",
      "zh": "直接付款给公钥的地址从一开始就暴露公钥。KIP-22（草案，PR #48）要把「哈希公钥」钱包做法标准化，不改共识；花费时仍会暴露公钥，量子计算机仍可破解。另有一个外部贡献者提交的、内容不同的旧「KIP22」P2MR 拉取请求（#37）也未合并。"
     },
     "can": {
-     "en": "No post-quantum option. A wallet can use P2SH addresses that hide the key until spending, the convention KIP-22 (#48) would standardise; the key is still revealed when coins move.",
+     "en": "No post-quantum option. A wallet can use P2SH addresses that hide the key until spending, the convention KIP-22 (#48) would standardize; the key is still revealed when coins move.",
      "zh": "没有抗量子选项。钱包可以用 P2SH 地址把公钥藏到花费时，也就是 KIP-22（#48）要标准化的做法；动币时公钥仍会暴露。"
     },
     "next": {
@@ -6184,7 +6184,7 @@
    "stage": 1,
    "stage_label": "Research",
    "algo": {
-    "en": "None yet (research favours Falcon for accounts)",
+    "en": "None yet (research favors Falcon for accounts)",
     "zh": "暂无（研究方向倾向用 Falcon 保护账户）"
    },
    "algo_chips": [
@@ -6199,7 +6199,7 @@
     "zh": "协议层面暂无。DOT 账户用 sr25519、ed25519 或 ECDSA 密钥签名，三者都不抗量子。"
    },
    "note": {
-    "en": "The only concrete account design, RFC #165, is an open draft, and its author writes that nothing can ship until NIST finalises FN-DSA (Falcon).",
+    "en": "The only concrete account design, RFC #165, is an open draft, and its author writes that nothing can ship until NIST finalizes FN-DSA (Falcon).",
     "zh": "目前唯一具体的账户方案 RFC #165 还是未合并的草稿，作者本人写明在 NIST 定稿 FN-DSA（Falcon）之前无法上线。"
    },
    "four": {
@@ -6208,7 +6208,7 @@
      "zh": "协议层面暂无。DOT 账户用 sr25519、ed25519 或 ECDSA 密钥签名，三者都不抗量子。"
     },
     "watch": {
-     "en": "The only concrete account design, RFC #165, is an open draft, and its author writes that nothing can ship until NIST finalises FN-DSA (Falcon).",
+     "en": "The only concrete account design, RFC #165, is an open draft, and its author writes that nothing can ship until NIST finalizes FN-DSA (Falcon).",
      "zh": "目前唯一具体的账户方案 RFC #165 还是未合并的草稿，作者本人写明在 NIST 定稿 FN-DSA（Falcon）之前无法上线。"
     },
     "can": {
@@ -6216,8 +6216,8 @@
      "zh": "目前协议层面没有。RFC #165 提出了混合账户方案。"
     },
     "next": {
-     "en": "RFC #165 being merged into polkadot-fellows/RFCs, and NIST's final FIPS 206 (FN-DSA), which the RFC waits for.",
-     "zh": "RFC #165 合并进 polkadot-fellows/RFCs；以及该 RFC 所等待的 NIST FIPS 206（FN-DSA）正式定稿。"
+     "en": "RFC #165 being merged into polkadot-fellows/RFCs, and NIST's final FIPS 206 (Falcon-based), which the RFC waits for.",
+     "zh": "RFC #165 合并进 polkadot-fellows/RFCs；以及该 RFC 所等待的 NIST FIPS 206（基于 Falcon）正式定稿。"
     }
    },
    "stage_basis": {
@@ -7407,7 +7407,7 @@
      "zh": "目前协议层面没有可用的办法。"
     },
     "next": {
-     "en": "A HIP that adds a post-quantum key type to the Hedera API (Hedera targets 2027, after NIST finalises FIPS 206).",
+     "en": "A HIP that adds a post-quantum key type to the Hedera API (Hedera targets 2027, after NIST finalizes FIPS 206).",
      "zh": "为 Hedera API 加入抗量子密钥类型的 HIP（Hedera 目标 2027 年，待 NIST 定稿 FIPS 206 之后）。"
     }
    },
@@ -7636,7 +7636,7 @@
       "zh": "xdc.network 称「XDC PQ 计划」于 2026 年 3 月启动，分四个阶段推进到 2030 年，设有「量子安全委员会」，有「XIP-PQ-001」社区投票，并把 ML-DSA/Falcon EVM 预编译等事项标为已完成。"
      },
      "reason": {
-      "en": "The site's source sits in the XDCIndia GitHub organisation (XDC Innovation Labs) and its footer says \"Redesign preview\"; its checkmarks contradict its own \"Upcoming\" labels, and XIP-PQ-001 is not in either XIP repository.",
+      "en": "The site's source sits in the XDCIndia GitHub organization (XDC Innovation Labs) and its footer says \"Redesign preview\"; its checkmarks contradict its own \"Upcoming\" labels, and XIP-PQ-001 is not in either XIP repository.",
       "zh": "该网站源码在 GitHub 的 XDCIndia 组织（XDC Innovation Labs）名下，页脚写着「Redesign preview」；页面上的勾选与它自己标注的「即将开始」相矛盾，两个 XIP 仓库里也都没有 XIP-PQ-001。"
      },
      "url": "https://xdc.network/quantum-roadmap"
@@ -7845,8 +7845,8 @@
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "algo": {
-    "en": "ML-DSA-65 (FIPS 204) and original Falcon-512/1024 (not FN-DSA), opt-in",
-    "zh": "ML-DSA-65（FIPS 204）与原版 Falcon-512/1024（不是 FN-DSA），可选用"
+    "en": "ML-DSA-65 (FIPS 204) and original Falcon-512/1024 (not the FIPS 206 version), opt-in",
+    "zh": "ML-DSA-65（FIPS 204）与原版 Falcon-512/1024（不是 FIPS 206 版本），可选用"
    },
    "algo_chips": [
     "fips204",
@@ -7861,8 +7861,8 @@
     "zh": "持币人可以用 btcli 创建 ML-DSA-65 或 Falcon 钱包，把 TAO 转进去；这个账户发出的交易由抗量子签名授权。"
    },
    "note": {
-    "en": "Existing Sr25519/Ed25519 accounts are not converted. Funds stay classically protected until the holder moves them to a new post-quantum account, and Falcon here is the original format, not the final FN-DSA standard.",
-    "zh": "现有的 Sr25519/Ed25519 账户不会自动转换，持币人要自己把资金转到新的抗量子账户才算数；这里的 Falcon 是原始格式，不是最终的 FN-DSA 标准。"
+    "en": "Existing Sr25519/Ed25519 accounts are not converted. Funds stay classically protected until the holder moves them to a new post-quantum account, and Falcon here is the original format, not the final FIPS 206 standard.",
+    "zh": "现有的 Sr25519/Ed25519 账户不会自动转换，持币人要自己把资金转到新的抗量子账户才算数；这里的 Falcon 是原始格式，不是最终的 FIPS 206 标准。"
    },
    "four": {
     "today": {
@@ -7870,16 +7870,16 @@
      "zh": "持币人可以用 btcli 创建 ML-DSA-65 或 Falcon 钱包，把 TAO 转进去；这个账户发出的交易由抗量子签名授权。"
     },
     "watch": {
-     "en": "Existing Sr25519/Ed25519 accounts are not converted. Funds stay classically protected until the holder moves them to a new post-quantum account, and Falcon here is the original format, not the final FN-DSA standard.",
-     "zh": "现有的 Sr25519/Ed25519 账户不会自动转换，持币人要自己把资金转到新的抗量子账户才算数；这里的 Falcon 是原始格式，不是最终的 FN-DSA 标准。"
+     "en": "Existing Sr25519/Ed25519 accounts are not converted. Funds stay classically protected until the holder moves them to a new post-quantum account, and Falcon here is the original format, not the final FIPS 206 standard.",
+     "zh": "现有的 Sr25519/Ed25519 账户不会自动转换，持币人要自己把资金转到新的抗量子账户才算数；这里的 Falcon 是原始格式，不是最终的 FIPS 206 标准。"
     },
     "can": {
      "en": "Per the design docs, a holder can create a fixed or rotating ML-DSA-65 / Falcon-512 / Falcon-1024 wallet and send, stake and use subnets from it. Not verified here: a live mainnet transaction signed this way.",
      "zh": "据设计文档，持币人可以创建固定或轮换的 ML-DSA-65 / Falcon-512 / Falcon-1024 钱包，并用它转账、质押、使用子网。本次未核实：主网上是否已有用这种签名发出的真实交易。"
     },
     "next": {
-     "en": "Whether the post-quantum account types become the default in btcli and the SDK (stage 5), and the final FN-DSA standard for Falcon.",
-     "zh": "btcli 和 SDK 是否把抗量子账户设为默认（第 5 阶段），以及 Falcon 对应的最终 FN-DSA 标准。"
+     "en": "Whether the post-quantum account types become the default in btcli and the SDK (stage 5), and the final FIPS 206 standard for Falcon.",
+     "zh": "btcli 和 SDK 是否把抗量子账户设为默认（第 5 阶段），以及 Falcon 对应的最终 FIPS 206 标准。"
     }
    },
    "stage_basis": {
@@ -13672,7 +13672,7 @@
    "stage": 0,
    "stage_label": "Nothing public",
    "stage_basis": {
-    "en": "No post-quantum research, roadmap or proposal appears in Beam's documentation or its GitHub organisation.",
+    "en": "No post-quantum research, roadmap or proposal appears in Beam's documentation or its GitHub organization.",
     "zh": "Beam 的官方文档和 GitHub 组织中，都没有抗量子研究、路线图或提案。"
    },
    "algo": {
@@ -13696,7 +13696,7 @@
    },
    "latest_step": {
     "date": null,
-    "text": "No public post-quantum research or proposal. The GitHub organisation BuildOnBeam has no related issues or code.",
+    "text": "No public post-quantum research or proposal. The GitHub organization BuildOnBeam has no related issues or code.",
     "zh": "没有公开的抗量子研究或提案。BuildOnBeam 组织中没有相关议题或代码。"
    },
    "milestones": [
@@ -13718,7 +13718,7 @@
      "date": "2026-12-02",
      "type": "code",
      "grade": "primary",
-     "name": "BuildOnBeam GitHub organisation: no post-quantum issues or code",
+     "name": "BuildOnBeam GitHub organization: no post-quantum issues or code",
      "zh": "BuildOnBeam GitHub 组织：没有抗量子相关议题或代码",
      "status": {
       "en": "Nothing public",
@@ -14085,7 +14085,7 @@
      "date": "2026-12-02",
      "type": "code",
      "grade": "primary",
-     "name": "kaiachain GitHub organisation: no post-quantum issues or code; kips repository has no quantum proposal",
+     "name": "kaiachain GitHub organization: no post-quantum issues or code; kips repository has no quantum proposal",
      "zh": "kaiachain GitHub 组织：没有抗量子相关议题或代码；kips 提案库里没有量子相关提案",
      "status": {
       "en": "Nothing public",
@@ -14252,7 +14252,7 @@
    "stage": 0,
    "stage_label": "Nothing public",
    "stage_basis": {
-    "en": "No post-quantum research, roadmap or proposal appears in SOON's documentation or GitHub organisation.",
+    "en": "No post-quantum research, roadmap or proposal appears in SOON's documentation or GitHub organization.",
     "zh": "SOON 的官方文档和 GitHub 组织中，都没有抗量子研究、路线图或提案。"
    },
    "algo": {
@@ -14298,7 +14298,7 @@
      "date": "2026-12-02",
      "type": "code",
      "grade": "primary",
-     "name": "soonlabs GitHub organisation: no post-quantum issues or code",
+     "name": "soonlabs GitHub organization: no post-quantum issues or code",
      "zh": "soonlabs GitHub 组织：没有抗量子相关议题或代码",
      "status": {
       "en": "Nothing public",

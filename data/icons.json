@@ -1,5 +1,5 @@
 {
- "about": "Each chain icon is the project's own mark in its own colours, 64 px, copied into scripts/site/icons/ on the date below and served from this site. src is the exact file it was copied from: the avatar of the project's own GitHub organization (https://github.com/<github>.png), or, where that avatar is not the coin's mark, a logo file the project publishes in its own repository or documentation. A chain whose icon has no clear source from the project itself gets no icon and no placeholder. Each icon is the project's own mark; its copyright stays with the project.",
+ "about": "Each chain icon is the project's own mark in its own colors, 64 px, copied into scripts/site/icons/ on the date below and served from this site. src is the exact file it was copied from: the avatar of the project's own GitHub organization (https://github.com/<github>.png), or, where that avatar is not the coin's mark, a logo file the project publishes in its own repository or documentation. A chain whose icon has no clear source from the project itself gets no icon and no placeholder. Each icon is the project's own mark; its copyright stays with the project.",
  "fetched": "2026-11-28",
  "icons": {
   "bitcoin": {

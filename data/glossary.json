@@ -121,8 +121,8 @@
     "zh": "Falcon · FN-DSA"
    },
    "def": {
-    "en": "A lattice-based signature selected by NIST, with shorter signatures than ML-DSA; its standard, FIPS 206 (FN-DSA), is not final yet.",
-    "zh": "NIST 选定的格密码签名，签名比 ML-DSA 短；正式标准 FIPS 206（名称 FN-DSA）还没定稿。"
+    "en": "A lattice-based signature selected by NIST, with shorter signatures than ML-DSA; its standard, FIPS 206, is in development (NIST talks call it FN-DSA).",
+    "zh": "NIST 选定的格密码签名，签名比 ML-DSA 短；正式标准 FIPS 206 还在制定中（NIST 演讲里称 FN-DSA）。"
    },
    "match": {
     "en": [

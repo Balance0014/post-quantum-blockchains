@@ -76,10 +76,10 @@
    "timing_zh": "2027 年上半年",
    "src_zh": "NIST IR 8610 第 4 节（结论）"
   },
-  "FIPS for FN-DSA (derived from FALCON), called FIPS 206 in NIST talks": {
-   "zh": "FN-DSA 的标准（源自 FALCON，NIST 的演讲里称为 FIPS 206）",
+  "FIPS 206 for Falcon-based signatures (in development)": {
+   "zh": "基于 Falcon 的签名标准 FIPS 206（制定中）",
    "timing_zh": "未公布日期",
-   "src_zh": "NIST IR 8547（2026 年 10 月）第 2 节"
+   "src_zh": "NIST 抗量子密码标准化页；NIST IR 8547（2026 年 10 月）第 2.1.1 节"
   },
   "FIPS for HQC key encapsulation": {
    "zh": "HQC 密钥封装的标准",
@@ -121,8 +121,8 @@
    "timing_zh": "2035 年",
    "src_zh": "美国行政管理和预算局 M-26-15 号备忘录第 5 阶段"
   },
-  "CNSSP 15: all new commercial National Security Systems must support quantum-resistant algorithms": {
-   "zh": "CNSSP 15：所有新的商用国家安全系统须支持抗量子算法",
+  "CNSSP 15: new commercial National Security Systems must be capable of supporting quantum-resistant algorithms": {
+   "zh": "CNSSP 15：新的商用国家安全系统须具备支持抗量子算法的能力",
    "timing_zh": "2027 年起",
    "src_zh": "美国国家安全局新闻稿（2026-10-01）",
    "src_en": "NSA press release, 1 October 2026"

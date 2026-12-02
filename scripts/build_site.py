@@ -70,7 +70,7 @@ PUBLIC_BASE = '/post-quantum-blockchains/'  # where the public site is served; d
 CHIPS = {
     'fips204': {'tone': 'std', 'en': 'ML-DSA · NIST FIPS 204', 'zh': 'ML-DSA · NIST 标准 FIPS 204'},
     'fips205': {'tone': 'std', 'en': 'SLH-DSA · NIST FIPS 205', 'zh': 'SLH-DSA · NIST 标准 FIPS 205'},
-    'falcon': {'tone': 'std', 'en': 'Falcon · NIST-selected (FN-DSA)', 'zh': 'Falcon · NIST 选定（FN-DSA）'},
+    'falcon': {'tone': 'std', 'en': 'Falcon · NIST-selected (FIPS 206 in development)', 'zh': 'Falcon · NIST 选定（FIPS 206 制定中）'},
     'xmss': {'tone': 'std', 'en': 'XMSS · IETF RFC 8391, NIST SP 800-208', 'zh': 'XMSS · IETF 标准 RFC 8391、NIST SP 800-208'},
     'family': {'tone': 'fam', 'en': 'NIST family · pre-standard version or parameters not reviewed', 'zh': 'NIST 同族 · 标准前版本或参数未核'},
     'sphincs': {'tone': 'fam', 'en': 'SPHINCS+ · basis of SLH-DSA', 'zh': 'SPHINCS+ · SLH-DSA 的前身'},
@@ -1927,8 +1927,11 @@ def main():
         jobs = f.name
     try:
         run = subprocess.run(['node', str(SITE_SRC / 'prerender.js'), jobs], capture_output=True, text=True)
+        if run.returncode < 0:  # node was killed by a signal (seen under memory pressure, with no error of its own): try once more
+            print(f'prerender was stopped by signal {-run.returncode}; running it again', file=sys.stderr)
+            run = subprocess.run(['node', str(SITE_SRC / 'prerender.js'), jobs], capture_output=True, text=True)
         if run.returncode:
-            sys.exit('prerender failed:\n' + run.stderr[-3000:])
+            sys.exit(f'prerender failed (exit code {run.returncode}):\n' + run.stderr[-3000:])
         rendered = json.loads(run.stdout)
     finally:
         Path(jobs).unlink()

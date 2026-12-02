@@ -360,7 +360,7 @@
    "zh": "已是 5 档；最新的 v2.6.1 只涉及第 67,000 号区块起的链 ID 规则，不改签名。"
   },
   "action": {
-   "en": "New keys use ML-DSA-44 by default, and ECDSA has been out of transaction authorisation since block 0, so there are no classical-key coins to move.",
+   "en": "New keys use ML-DSA-44 by default, and ECDSA has been out of transaction authorization since block 0, so there are no classical-key coins to move.",
    "zh": "新密钥默认用 ML-DSA-44；从第 0 个区块起交易授权就不用 ECDSA，没有传统密钥下的币需要迁移。"
   }
  },
@@ -510,8 +510,8 @@
    "zh": "协议层面暂无：DOT 账户用 sr25519、ed25519 或 ECDSA 密钥签名，三者都不抗量子。"
   },
   "signal": {
-   "en": "RFC #165 being merged into polkadot-fellows/RFCs, and NIST's final FIPS 206 (FN-DSA), which the RFC waits for.",
-   "zh": "RFC #165 合并进 polkadot-fellows/RFCs，以及它所等待的 NIST FIPS 206（FN-DSA）定稿。"
+   "en": "RFC #165 being merged into polkadot-fellows/RFCs, and NIST's final FIPS 206 (Falcon-based), which the RFC waits for.",
+   "zh": "RFC #165 合并进 polkadot-fellows/RFCs，以及它所等待的 NIST FIPS 206（基于 Falcon）定稿。"
   },
   "action": {
    "en": "There is no post-quantum step to take now; RFC #165, the only concrete account design, is still an open draft.",
@@ -594,7 +594,7 @@
    "zh": "协议层没有：Hedera 账户用 Ed25519 或 ECDSA secp256k1 密钥，Hedera 官方也说两者都不抗量子。"
   },
   "signal": {
-   "en": "A HIP that adds a post-quantum key type to the Hedera API, which the roadmap plans after NIST finalises FIPS 206.",
+   "en": "A HIP that adds a post-quantum key type to the Hedera API, which the roadmap plans after NIST finalizes FIPS 206.",
    "zh": "为 Hedera API 加入抗量子密钥类型的 HIP；路线图计划在 NIST 定稿 FIPS 206 之后推出。"
   },
   "action": {
