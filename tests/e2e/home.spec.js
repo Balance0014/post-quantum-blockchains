@@ -517,6 +517,28 @@ test.describe('All pages', () => {
     }
   });
 
+  test('Stage colours: text on every badge is 4.5:1 or more, and every stage shape stands out 3:1 from the page, in both themes', async ({ page, u }) => {
+    await page.goto(u(''));
+    for (const theme of ['light', 'dark']) {
+      await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
+      const bad = await page.evaluate(() => {
+        const rgb = (c) => (c.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
+        const lum = (c) => { const [r, g, b] = rgb(c).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+        const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+        const page = getComputedStyle(document.querySelector('.card')).backgroundColor, out = [];
+        for (let s = 0; s <= 5; s++) {
+          const b = document.querySelector(`.badge.s${s}`); if (!b) continue;
+          const cs = getComputedStyle(b);
+          if (ratio(cs.color, cs.backgroundColor) < 4.5) out.push(`stage ${s} text ${ratio(cs.color, cs.backgroundColor).toFixed(2)}`);
+          const shape = Math.max(ratio(cs.backgroundColor, page), cs.outlineStyle === 'solid' && !/rgba\(.*, 0\)/.test(cs.outlineColor) ? ratio(cs.outlineColor, page) : 0);
+          if (shape < 3) out.push(`stage ${s} shape ${shape.toFixed(2)}`);
+        }
+        return out;
+      });
+      expect(bad, theme).toEqual([]);
+    }
+  });
+
   test('Home: a first-time visitor gets the system setting, not a forced theme', async ({ page, u }) => {
     await page.goto(u(''));
     await expect(page.locator('html')).not.toHaveAttribute('data-theme', /./);
