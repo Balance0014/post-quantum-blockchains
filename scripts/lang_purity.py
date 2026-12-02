@@ -39,6 +39,7 @@ BIP EIP ERC BEP ZIP CIP CPS LIP DIP KIP XIP AIP ACP HIP SIP PiRC TIP CHIP SIMD M
 CoinGecko
 DAC Qubitcoin Fhenix CIRG Cloudflare Anthropic Lean Module LWE
 OpenAPI Schema macOS Web Analytics cookie HMAC
+KOL
 '''.split())
 CJK = re.compile(r'[㐀-鿿豈-﫿]')
 LATIN = re.compile(r"[A-Za-z][A-Za-z0-9]*")

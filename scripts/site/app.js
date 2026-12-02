@@ -603,12 +603,17 @@ Object.assign(UI.en, {
   kpi_x: (c) => ["original posts on X in the last 90 days in which official accounts or core figures ", "talk about their chain's quantum plans", `, from ${c} chains, each opened and checked`],
   kpi_x_go: "See the posts on X", kpi_x_note: "Claims only; they never change a stage.",
   kpi_date_line: (d) => `Last checked ${d} · network data weekly, sources monthly`,
-  x_eyebrow: (d) => `Discussion on X · 90 days to ${d}`, x_title: "What blockchains say about their quantum plans on X",
+  x_eyebrow: (d) => `Discussion on X · checked to ${d}`, x_title: "What blockchains say about their quantum plans on X",
   x_lede: "What official accounts and core figures say on X about their chain's quantum plans. Every post is from an official account or a person with a public identity and a stated role around the chain; we opened each original post and recorded the date we checked it. These are claims: they never set or change a stage.",
-  x_s: ["chains", "accounts", "original posts", "in the last 30 days"],
-  x_fact: (c, u, r, br, top, tt, tu) => `Of the ${c} chains with posts here, ${u} offer post-quantum signatures on mainnet and ${r} do not yet (${br}). Of the ${top} largest blockchains, ${tt} are discussed on X, and ${tu} of those offer post-quantum signatures on mainnet.`,
+  x_s: ["chains", "accounts", "original posts", "in the last 30 days"], x_s_h: (n) => `In the last ${n} days`,
+  x_fact: (c, u, r, br, top, tt, tu) => `Of the ${c} chains with posts in these 90 days, ${u} offer post-quantum signatures on mainnet and ${r} do not yet (${br}). Of the ${top} largest blockchains, ${tt} are discussed on X, and ${tu} of those offer post-quantum signatures on mainnet.`,
   x_stage_short: ["nothing public", "research", "formal proposal", "testnet"],
   x_all: "All", x_count: (n) => `${n} ${n === 1 ? "post" : "posts"}`, x_filter: "Type of post",
+  x_list_h: "Every post, newest first", x_jump: "Jump to month", x_month: (y, m) => `${MONTHS_EN[m - 1]} ${y}`, x_month_s: (y, m) => `${MON[m - 1]} ${y}`, x_month_o: (y, m, n) => `${MON[m - 1]} ${y} (${n})`,
+  /* who is speaking: a post whose speaker has not been sorted yet shows no label */
+  x_role: { official: "Official", founder_core: "Founder or core developer", proposal_author: "Proposal author", researcher: "Researcher", kol: "Commentator", community: "Community contributor" },
+  /* a project with no company or foundation and no named developer on X */
+  no_team_tag: "Decentralized · no company", x_c7: (n) => `About ${n} community ${n === 1 ? "post" : "posts"} on X in the last 7 days (counted, not shown)`,
   x_rule: "We include only official accounts and people with a public identity and a stated role around the chain. Ordinary users are not named, and questions from holders are not published.",
   x_rule_link: "How we collect posts on X",
   xt_new_h: "New on X", xt_new_p: "Posts by people with a public identity about a chain's quantum plans, checked against the original post. Claims only: they never change a stage.",
@@ -619,12 +624,15 @@ Object.assign(UI.zh, {
   kpi_x: (c) => ["条 X 原帖：近 90 天官方号或核心人物", "在 X 上谈抗量子", `，来自 ${c} 条链，逐条打开核对`],
   kpi_x_go: "看 X 上的讨论", kpi_x_note: "只算说法，不计入档位",
   kpi_date_line: (d) => `最近核对 ${d} · 网络数据每周查，出处每月重核`,
-  x_eyebrow: (d) => `X 上的讨论 · 截至 ${d} 的 90 天`, x_title: "各条链在 X 上怎么谈抗量子",
+  x_eyebrow: (d) => `X 上的讨论 · 核对至 ${d}`, x_title: "各条链在 X 上怎么谈抗量子",
   x_lede: "看各链官方号和核心人物在 X 上怎么说自家的抗量子计划。每条都来自官方号，或有公开身份、和这条链关系明确的人；每条都打开原帖核对，并记下核对日期。这些都只是说法，不决定也不改变档位。",
-  x_s: ["条链", "个账号", "条原帖", "近 30 天"],
-  x_fact: (c, u, r, br, top, tt, tu) => `这 ${c} 条链里，主网已能用抗量子签名的 ${u} 条，还不能用的 ${r} 条（${br}）；市值最大的 ${top} 条里有 ${tt} 条在 X 上谈，其中主网能用的 ${tu} 条。`,
+  x_s: ["条链", "个账号", "条原帖", "近 30 天"], x_s_h: (n) => `近 ${n} 天`,
+  x_fact: (c, u, r, br, top, tt, tu) => `近 90 天有帖子的 ${c} 条链里，主网已能用抗量子签名的 ${u} 条，还不能用的 ${r} 条（${br}）；市值最大的 ${top} 条里有 ${tt} 条在 X 上谈，其中主网能用的 ${tu} 条。`,
   x_stage_short: ["无公开进展", "仅有研究", "已有正式提案", "仅限测试网"],
   x_all: "全部", x_count: (n) => `${n} 条`, x_filter: "帖子类型",
+  x_list_h: "全部帖子，新的在上", x_jump: "按月跳转", x_month: (y, m) => `${y} 年 ${m} 月`, x_month_s: (y, m) => `${y} 年 ${m} 月`, x_month_o: (y, m, n) => `${y} 年 ${m} 月（${n}）`,
+  x_role: { official: "官方", founder_core: "创始人或核心开发者", proposal_author: "提案作者", researcher: "研究者", kol: "KOL", community: "社区贡献者" },
+  no_team_tag: "去中心化 · 无项目方", x_c7: (n) => `X 上近 7 天约 ${n} 条社区讨论（只计数，不展示）`,
   x_rule: "只收官方号，以及有公开身份、和这条链关系明确的人。普通用户不写名字，持币人的追问不上网站。",
   x_rule_link: "X 上的讨论怎么收录",
   xt_new_h: "X 上的新动态", xt_new_p: "有公开身份的人谈某条链量子计划的帖子，都已打开原帖核对。只算说法，不改变档位。",
@@ -1246,7 +1254,7 @@ let expanded = false, openY = 0; /* openY: where the "Show all" button sat on sc
 function rowHTML(c, later) { /* later: past the first rows a phone shows before "Show all" */
   const sub = [esc(c.ticker), c.rank ? termRef(esc(L("rank")(c.rank)), "bg_rank", L("k_mcap")) : ""].filter(Boolean).join(" · ");
   return `<tr class="row${later ? " ml" : ""}" data-id="${c.id}">
-    <td class="c-chain"><div class="chain"><span class="nmr">${chainIcon(c)}<a class="nm" href="${chainURL(c.id)}">${esc(name(c))}</a>${dotHTML(c)}</span><span class="sub">${sub}</span>${econTags(c)}</div></td>
+    <td class="c-chain"><div class="chain"><span class="nmr">${chainIcon(c)}<a class="nm" href="${chainURL(c.id)}">${esc(name(c))}</a>${dotHTML(c)}</span><span class="sub">${sub}</span>${econTags(c)}${noTeam(c)}</div></td>
     <td class="c-stage">${stageCell(c.stage)}${dagger(c.basis_grade)}${flagsHTML(c)}</td>
     <td class="c-algo"><div class="algo"><span class="a">${esc(T(c.algo))}</span><span class="chips">${ssChips(c)}${c.stage < 3 && c.schemes.some(([k]) => k !== "none") ? term(`<span class="chip">${esc(L("proposed"))}</span>`, DF.proposed, L("proposed"), "plain") : ""}${c.hybrid ? termRef(`<span class="chip">${esc(L("hybrid"))}</span>`, "hybrid", L("hybrid"), "plain") : ""}${c.chips.includes("broken") ? termRef(`<span class="chip ${D.chips.broken.tone}">${esc(T(D.chips.broken))}</span>`, "chips.broken", T(D.chips.broken), "plain") : ""}</span>${c.level != null && c.stage >= 3 ? `<span class="lvl">${levelText(c.level, c.level_open)}</span>` : ""}</div></td>
     <td class="c-cov">${covCell(c)}</td>
@@ -2141,7 +2149,7 @@ function renderChain() {
   const toc = [["d-algo", "d_algo_h"], ["d-cov", "d_cov_h"], ["d-prog", "d_prog_h"], ["d-hist", "hist_h"], ["d-ev", "d_ev_h"], ["d-bg", "d_bg_h"]];
   put("app", () => `<div class="page">
     <div class="crumb"><a href="${href("")}">← ${esc(L("d_back"))}</a></div>
-    <header class="dhead"><h1>${chainIcon(c, 40)}${esc(name(c))}${lang === "zh" && c.zh_name ? ` <span class="alt">${esc(c.name)}</span>` : ""}</h1>${citeB("chain", c.id)}<div class="meta">${meta}</div></header>
+    <header class="dhead"><h1>${chainIcon(c, 40)}${esc(name(c))}${lang === "zh" && c.zh_name ? ` <span class="alt">${esc(c.name)}</span>` : ""}${c.no_team ? " " + noTeam(c) : ""}</h1>${citeB("chain", c.id)}<div class="meta">${meta}</div></header>
     <section class="card answer s${c.stage}" aria-label="${esc(L("q")(name(c)))}"><span class="eyebrow">${esc(L("q")(name(c)))}</span>
       <p class="claim">${esc(L("answer")(c.reviewed, name(c), c.stage, stageName(c.stage)))}</p>
       <p class="basis">${esc(T(c.basis))}</p>
@@ -2179,9 +2187,12 @@ function foldList(fd) {
   if (!open) window.scrollBy(0, fd.getBoundingClientRect().top - y);
 }
 const XMAX = 3; // posts on X shown per chain before "Show N more"
-const xItem = (t, who) => `<li><span class="when mono">${esc(fmtDate(t.date))}</span><div class="xb"><div class="xh">${who || ""}<b>${esc(t.who)}</b><span class="xr">${esc(PAR(T(t.relation)).trim())}</span><span class="ttag">${esc(L("xt_type")[t.type])}</span></div><p>${esc(T(t.summary))}</p><span class="note-small"><a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(L("xt_post"))} ↗</a> · ${esc(L("xt_checked")(fmtDate(t.checked)))}</span></div></li>`;
+const xItem = (t, who) => `<li><span class="when mono">${esc(fmtDate(t.date))}</span><div class="xb"><div class="xh">${who || ""}<b>${esc(t.who)}</b>${t.role && L("x_role")[t.role] ? `<span class="xrole">${esc(L("x_role")[t.role])}</span>` : ""}<span class="xr">${esc(PAR(T(t.relation)).trim())}</span><span class="ttag">${esc(L("xt_type")[t.type])}</span></div><p>${esc(T(t.summary))}</p><span class="note-small"><a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(L("xt_post"))} ↗</a> · ${esc(L("xt_checked")(fmtDate(t.checked)))}</span></div></li>`;
+const noTeam = (c) => c.no_team ? `<span class="nteam">${esc(L("no_team_tag"))}</span>` : "";
 function xtalkHTML(c) {
   const talk = c.x_talk || [];
+  /* no company and no named developer on X: a note instead of posts, and the community count only when there is one */
+  if (c.no_team) return `<section class="xtalk xnone" aria-labelledby="xt-h"><h3 id="xt-h">${esc(L("xt_h"))}</h3><p>${esc(T(c.no_team_note))}</p>${typeof c.x_c7 === "number" ? `<span class="note-small">${esc(L("x_c7")(c.x_c7))}</span>` : ""}</section>`;
   if (!talk.length) return "";
   const more = talk.length > XMAX ? `<li class="more-n"><button type="button" class="link-btn" data-fold aria-expanded="false" data-n="${talk.length - XMAX}">${esc(L("list_more")(talk.length - XMAX))}</button></li>` : "";
   return `<section class="xtalk" aria-labelledby="xt-h"><h3 id="xt-h">${esc(L("xt_h"))}</h3><span class="note-small">${esc(L("xt_note"))}</span><ol class="xl">${talk.map((t, i) => (i < XMAX ? xItem(t) : xItem(t).replace(/^<li/, "<li hidden data-x"))).join("")}${more}</ol></section>`;
@@ -2195,12 +2206,23 @@ function renderX() {
   const types = Object.keys(L("xt_type")).filter((k) => X.some((t) => t.type === k));
   const br = s.rest_by_stage.map((n, st) => (n ? `${L("x_stage_short")[st]} ${n}` : "")).filter(Boolean).join(lang === "zh" ? "、" : ", ");
   const fb = (v, lab, n) => `<button type="button" class="fbtn" data-xt="${v}" aria-pressed="${v === "" ? "true" : "false"}">${esc(lab)}<span class="n">${n}</span></button>`;
+  /* every post, grouped by month, newest first; the counts above stay on the last 90 days */
+  const months = [...new Set(X.map((t) => t.date.slice(0, 7)))];
+  const ym = (m) => [+m.slice(0, 4), +m.slice(5, 7)];
+  const who = (t) => nameOf(t.chain) ? `<a class="xc" href="${chainURL(t.chain)}">${chainIcon({ id: t.chain, icon: D.names[t.chain].icon, name: D.names[t.chain].en })}${esc(nameOf(t.chain))}</a> · ` : "";
+  const mon = (m) => { const ts = X.filter((t) => t.date.slice(0, 7) === m); return `<section class="xmon" id="x-${m}" data-m="${m}"><h3 class="xmh">${esc(L("x_month")(...ym(m)))}<span class="n mono">${ts.length}</span></h3><ol class="xl">${ts.map((t) => xItem(t, who(t)).replace(/^<li/, `<li data-t="${t.type}"`)).join("")}</ol></section>`; };
+  const per = (m) => X.filter((t) => t.date.slice(0, 7) === m).length;
+  /* wide screens: a row of month links; phones: one compact menu (CSS shows one or the other) */
+  const jump = months.length > 1 ? `<nav class="xjump" aria-label="${esc(L("x_jump"))}"><span class="lab">${esc(L("x_jump"))}</span>${months.map((m) => `<a class="fbtn" href="#x-${m}" data-jm="${m}">${esc(L("x_month_s")(...ym(m)))}<span class="n">${per(m)}</span></a>`).join("")}<select class="xjsel" aria-label="${esc(L("x_jump"))}"><option value="">${esc(L("x_jump"))}</option>${months.map((m) => `<option value="${m}">${esc(L("x_month_o")(...ym(m), per(m)))}</option>`).join("")}</select></nav>` : "";
   put("app", () => `<div class="page">
     <section class="issue"><span class="eyebrow">${esc(L("x_eyebrow")(fmtDate(D.checked)))}</span><h1>${esc(L("x_title"))}</h1><p>${esc(L("x_lede"))}</p></section>
+    <h2 class="xsh">${esc(L("x_s_h")(s.days))}</h2>
     <div class="stat xs">${[s.chains, s.accounts, s.posts, s.posts30].map((n, i) => `<div class="card"><b data-x="${["chains", "accounts", "posts", "posts30"][i]}">${n}</b><span>${esc(L("x_s")[i])}</span></div>`).join("")}</div>
     <p class="xfact">${esc(L("x_fact")(s.chains, s.usable, s.chains - s.usable, br, s.top, s.top_talk, s.top_usable))}</p>
+    <h2 class="xsh">${esc(L("x_list_h"))}</h2>
+    ${jump}
     <div class="xbar"><div class="fgroup" role="group" aria-label="${esc(L("x_filter"))}">${fb("", L("x_all"), X.length)}${types.map((k) => fb(k, L("xt_type")[k], X.filter((t) => t.type === k).length)).join("")}</div><span class="count" id="xcount" role="status">${esc(L("x_count")(X.length))}</span></div>
-    <section class="xtalk xall" aria-label="${esc(L("nav_x"))}"><ol class="xl" id="xlist">${X.map((t) => xItem(t, nameOf(t.chain) ? `<a class="xc" href="${chainURL(t.chain)}">${chainIcon({ id: t.chain, icon: D.names[t.chain].icon, name: D.names[t.chain].en })}${esc(nameOf(t.chain))}</a> · ` : "").replace(/^<li/, `<li data-t="${t.type}"`)).join("")}</ol></section>
+    <section class="xtalk xall" aria-label="${esc(L("x_list_h"))}"><div id="xlist">${months.map(mon).join("")}</div></section>
     <p class="note-small xrule">${esc(L("x_rule"))}${SEP(L("x_rule"))}<a href="${href("method/")}#xtalk">${esc(L("x_rule_link"))} <span aria-hidden="true">→</span></a></p>
   </div>`);
   if (PRE) return;
@@ -2211,9 +2233,21 @@ function renderX() {
     const v = b.dataset.xt;
     bar.querySelectorAll("[data-xt]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     let n = 0;
-    document.querySelectorAll("#xlist > li").forEach((li) => { const on = !v || li.dataset.t === v; li.hidden = !on; n += on; });
+    /* a month with nothing of this type hides, and so does its link in "Jump to month"; the month counts follow the filter */
+    document.querySelectorAll("#xlist .xmon").forEach((sec) => {
+      let k = 0;
+      sec.querySelectorAll("li[data-t]").forEach((li) => { const on = !v || li.dataset.t === v; li.hidden = !on; k += on; });
+      sec.hidden = !k; n += k;
+      sec.querySelector(".xmh .n").textContent = k;
+      const a = document.querySelector(`.xjump [data-jm="${sec.dataset.m}"]`);
+      if (a) { a.hidden = !k; a.querySelector(".n").textContent = k; }
+      const o = document.querySelector(`.xjsel option[value="${sec.dataset.m}"]`);
+      if (o) { o.disabled = !k; o.textContent = L("x_month_o")(...ym(sec.dataset.m), k); }
+    });
     document.getElementById("xcount").textContent = L("x_count")(n);
   });
+  const sel = document.querySelector(".xjsel");
+  if (sel) sel.addEventListener("change", () => { if (sel.value) { location.hash = `x-${sel.value}`; sel.value = ""; } });
 }
 function renderChanges() {
   chrome("changes");
@@ -2491,12 +2525,12 @@ const METHOD = {
 Object.assign(METHOD.en, {
   nums_h: "How the home page numbers are counted",
   x_h: "Discussion on X",
-  x_list: ["Chain pages can show what people say on X about a chain's post-quantum work. We include only people and accounts with a public identity and a stated role around the chain, such as founders, foundations, core developers, proposal authors, researchers, wallets, exchanges and official accounts. The post itself must be about quantum computing or post-quantum work: a project's ordinary updates, such as releases, forks, wallet listings or audit dates, are not listed, on post-quantum native chains too.", "We open every original post and record the date we checked it. Each line gives the date, who posted and their role, the kind of post (a plan or timeline, a proposal, a release, research or a statement), our one-sentence summary and a link to the post. A chain page shows the three newest; the rest open with \"Show more\".", "These are claims. They never set or change a stage, and a chain with no posts listed is not marked down: a decentralized chain may have no single voice. Ordinary users are not named."],
+  x_list: ["Chain pages can show what people say on X about a chain's post-quantum work. We include only people and accounts with a public identity and a stated role around the chain, such as founders, foundations, core developers, proposal authors, researchers, wallets, exchanges and official accounts. The post itself must be about quantum computing or post-quantum work: a project's ordinary updates, such as releases, forks, wallet listings or audit dates, are not listed, on post-quantum native chains too.", "We open every original post and record the date we checked it. Each line gives the date, who posted and their role, the kind of post (a plan or timeline, a proposal, a release, research or a statement), our one-sentence summary and a link to the post. A small label says who is speaking: official account, founder or core developer, proposal author, researcher, commentator or community contributor; a post we have not sorted yet has no label. A chain page shows the three newest; the rest open with \"Show more\". The On X page lists every post we have recorded, newest first, by month; its headline numbers count the last 90 days.", "These are claims. They never set or change a stage, and a chain with no posts listed is not marked down: a decentralized chain may have no single voice. A project with no company or foundation and no developer with a public identity on X is tagged \"Decentralized · no company\"; its page says so instead of listing posts, and its progress is read from the code repository and on-chain data. Ordinary users are not named."],
 });
 Object.assign(METHOD.zh, {
   nums_h: "首页数字怎么算",
   x_h: "X 上的讨论",
-  x_list: ["链的详情页可以列出 X 上关于这条链抗量子进展的说法。只收有公开身份、和这条链关系明确的人和账号，例如创始人、基金会、核心开发者、提案作者、研究者、钱包、交易所和官方号。帖子本身要谈量子或抗量子才收：项目的普通更新，例如发版、分叉、钱包上架、审计排期，不收，原生抗量子链也一样。", "每一条我们都打开原帖核对，并记下核对日期。每行写明日期、谁发的及其身份、帖子类型（计划或时间表、提案讨论、上线、研究、表态）、我们的一句话转述和原帖链接。详情页显示最新的 3 条，其余点「展开」查看。", "这些都只是说法，不决定也不改变档位。没有列出帖子的链不会因此扣分：去中心化的链可能本来就没有统一的发言人。普通用户不写名字。"],
+  x_list: ["链的详情页可以列出 X 上关于这条链抗量子进展的说法。只收有公开身份、和这条链关系明确的人和账号，例如创始人、基金会、核心开发者、提案作者、研究者、钱包、交易所和官方号。帖子本身要谈量子或抗量子才收：项目的普通更新，例如发版、分叉、钱包上架、审计排期，不收，原生抗量子链也一样。", "每一条我们都打开原帖核对，并记下核对日期。每行写明日期、谁发的及其身份、帖子类型（计划或时间表、提案讨论、上线、研究、表态）、我们的一句话转述和原帖链接。每条帖子旁有一个小标签，说明发言人的身份：官方、创始人或核心开发者、提案作者、研究者、KOL、社区贡献者；还没归类的帖子不加标签。详情页显示最新的 3 条，其余点「展开」查看。「X 上的讨论」页按月列出收录以来的全部帖子，新的在上；页顶的统计数字只算近 90 天。", "这些都只是说法，不决定也不改变档位。没有列出帖子的链不会因此扣分：去中心化的链可能本来就没有统一的发言人。没有项目方、也没有公开身份的开发者在 X 上发言的项目，链名旁标「去中心化 · 无项目方」，详情页写明这一点、不列帖子，进展以代码仓库和链上数据为准。普通用户不写名字。"],
 });
 function howHTML() {
   const M = METHOD[lang];

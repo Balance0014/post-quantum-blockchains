@@ -286,7 +286,7 @@ TEXT = {
            'att_desc': 'Posts on X per week about the quantum threat to cryptocurrencies and the post-quantum upgrade, every day since 2018, from X’s official counts, with the peaks and what lined up with them. Free to cite with the credit.',
            'notes_desc': 'Written only when something big happens. Each note answers the question people are asking, from our data and primary sources.',
            'x_title': 'What blockchains say about their quantum plans on X · Post-Quantum Blockchains',
-           'x_desc': 'Posts on X from the last 90 days by official accounts and people with a public identity around each chain, about its post-quantum plans. Every original post opened and checked; claims only, they never change a stage.',
+           'x_desc': 'Every post on X we have recorded, newest first, by official accounts and people with a public identity around each chain, about its post-quantum plans. Every original post opened and checked; claims only, they never change a stage.',
            'nf_title': 'Page not found · Post-Quantum Blockchains', 'nf_h': 'This page does not exist.', 'nf_p': 'The link may be old, or the chain may be listed under another name. Search the table or start from the overview.',
            'nf_search': 'Search chains, schemes or tickers', 'nf_go': 'Search', 'nf_all': 'All chains', 'nf_method': 'How we rate',
            'about_title': 'About · Post-Quantum Blockchains',
@@ -317,7 +317,7 @@ TEXT = {
            'att_desc': 'X 上每周讨论量子对加密货币的威胁和抗量子升级的帖子数，2018 年起逐日统计，来自 X 官方计数，标出高峰和同期发生的事。注明出处即可引用。',
            'notes_desc': '只在出了大事时写。每篇回答大家正在问的那个问题，用我们的数据和一手出处作答。',
            'x_title': '各条链在 X 上怎么谈抗量子 · 抗量子区块链进度表',
-           'x_desc': '近 90 天各条链的官方号和有公开身份的人在 X 上谈抗量子计划的帖子，每条都打开原帖核对；只算说法，不改变档位。',
+           'x_desc': '各条链的官方号和有公开身份的人在 X 上谈抗量子计划的帖子，收录以来全部列出、新的在上，每条都打开原帖核对；只算说法，不改变档位。',
            'nf_title': '页面不存在 · 抗量子区块链进度表', 'nf_h': '这个页面不存在。', 'nf_p': '链接可能已经过时，或者这条链用的是另一个名字。可以在表格里搜索，或者从总览开始。',
            'nf_search': '搜索链、签名方案或代码', 'nf_go': '搜索', 'nf_all': '全部链', 'nf_method': '评档方法',
            'about_title': '关于我们 · 抗量子区块链进度表',
@@ -575,6 +575,8 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'checked': (n.get('block', {}).get('queried_at_utc') or net.get('checked_at_utc') or '')[:10] or None,
         'reviewed': c['last_reviewed'], 'basis': c['stage_basis'],
         'x_talk': sorted(c.get('x_talk') or [], key=lambda t: t['date'], reverse=True),
+        # no company or foundation and no named developer on X: the X block shows this note (and the 7-day community count, when there is one)
+        'no_team': bool(c.get('no_team')), 'no_team_note': c.get('no_team_note'), 'x_c7': c.get('x_community_7d'),
         'basis_src': bsrc, 'basis_grade': bgrade,
         'since': since,
         'status': standard_status(c), 'schemes': schemes(c), 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': bool(HYBRID.search(c['algo']['en'])),
@@ -923,12 +925,17 @@ def x_stats(views, checked):
     return stats, posts
 
 
+def x_history(views):
+    """Every post on X in the data, newest first: the list on the x/ page (its numbers stay on the last X_DAYS)."""
+    return sorted(({**t, 'chain': v['id']} for v in views for t in v['x_talk']), key=lambda t: (t['date'], t['chain']), reverse=True)
+
+
 def home_view(v, lang):
     """The home page only needs what its table, blocks and charts show; everything else is on the chain's own page.
     Long texts carry only the page's language, to keep the page small."""
     n, b, code = v['net'], v['net']['block'], v['net']['code']
     keep = ('id', 'icon', 'name', 'zh_name', 'aliases', 'pinyin', 'ticker', 'kind', 'category', 'rank', 'stage', 'algo', 'chips', 'fam', 'status', 'schemes', 'nist', 'hybrid',
-            'cov', 'prog', 'scope', 'design', 'netw', 'claim', 'basis_grade', 'flags', 'econ')
+            'cov', 'prog', 'scope', 'design', 'netw', 'claim', 'basis_grade', 'flags', 'econ', 'no_team')
     h = {k: v[k] for k in keep}
     h['level'] = v['ap']['level']
     h['reviewed'] = v['reviewed']
@@ -1040,8 +1047,8 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
              '## Pages',
              f'- [All chains]({ORIGIN + base}): table, stage charts and timeline; Chinese version at {ORIGIN + base}zh/',
              f'- [Method]({ORIGIN + base}method/): how stages are rated, evidence grades, network checks, coverage and limits']
-    lines.append(f'- [On X]({ORIGIN + base}x/): posts on X from the last {X_DAYS} days by official accounts and people with a public '
-                 f'identity around each chain, about its post-quantum plans; each original post checked; claims only, they never change a stage')
+    lines.append(f'- [On X]({ORIGIN + base}x/): every post on X we have recorded, newest first (headline numbers cover the last {X_DAYS} days), by official accounts '
+                 f'and people with a public identity around each chain, about its post-quantum plans; each original post checked; claims only, they never change a stage')
     lines.append(f'- [This week]({ORIGIN + base}changes/): changes found by the weekly patrol, one page per issue (changes/YYYY-MM-DD/), '
                  f'also as RSS ({ORIGIN + base}changes/feed.xml)')
     if att:
@@ -1468,7 +1475,7 @@ def main():
     changes = sorted((json.loads(p.read_text(encoding='utf-8')) for p in changes_dir.glob('*.json')),
                      key=lambda x: x['date'], reverse=True) if changes_dir.exists() else []
     head = headline(views, checked)
-    xs, xposts = head['x'], x_stats(views, checked)[1]
+    xs, xposts = head['x'], x_history(views)
     months = milestone_months(views, checked)
     events = milestone_events(views)
     release = load('data/release.json')

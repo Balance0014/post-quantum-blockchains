@@ -190,6 +190,7 @@
       "zh": "Blockstream 联合创始人兼 CEO",
       "en": "Co-founder and CEO of Blockstream"
      },
+     "role": "researcher",
      "type": "statement",
      "summary": {
       "zh": "称比特币不使用 NIST 的格基签名 ML-DSA，所以不受那篇传闻中的格密码论文影响；比特币的抗量子签名提案选的是更保守的哈希类方案 SLH-DSA 的比特币优化版 SHRINCS；量子计算机目前仍是实验阶段。",
@@ -205,6 +206,7 @@
       "zh": "Blockstream 联合创始人兼 CEO",
       "en": "Co-founder and CEO of Blockstream"
      },
+     "role": "researcher",
      "type": "proposal",
      "summary": {
       "zh": "量子方面的理论成果不改变节奏：比特币会继续按评审和共识推进抗量子签名，路径是 SHRINCS 或其他方案。",
@@ -220,6 +222,7 @@
       "zh": "Blockstream 联合创始人兼 CEO",
       "en": "Co-founder and CEO of Blockstream"
      },
+     "role": "researcher",
      "type": "proposal",
      "summary": {
       "zh": "回应「比特币找不到量子方案就会被超越」：已经有基于哈希的签名方案 SHRINCS，也有一份 BIP 草案。",
@@ -235,6 +238,7 @@
       "zh": "Casa 联合创始人兼首席安全官",
       "en": "Co-founder and Chief Security Officer of Casa"
      },
+     "role": "researcher",
      "type": "research",
      "summary": {
       "zh": "发文认为量子迁移之争不只是「冻不冻结有风险的币」，而是 ECDSA 失效时怎样把产权损失降到最小。",
@@ -491,6 +495,7 @@
       "zh": "以太坊官方号（以太坊基金会维护）",
       "en": "Official Ethereum account, run by the Ethereum Foundation"
      },
+     "role": "official",
      "type": "research",
      "summary": {
       "zh": "专家在剑桥聚会，协调把以太坊的密码学升级为抗量子的研究。",
@@ -506,6 +511,7 @@
       "zh": "以太坊联合创始人",
       "en": "Ethereum co-founder"
      },
+     "role": "founder_core",
      "type": "proposal",
      "summary": {
       "zh": "介绍 EIP-8288（递归 STARK 交易池），希望进入 Hegotá 之后的分叉；好处之一是极便宜的抗量子签名。",
@@ -521,6 +527,7 @@
       "zh": "以太坊基金会官方号",
       "en": "Official Ethereum Foundation account"
      },
+     "role": "official",
      "type": "plan",
      "summary": {
       "zh": "基金会协议组发布优先事项，以「2029 年 12 月前让以太坊 L1 抗量子」为锚。",
@@ -842,6 +849,7 @@
       "zh": "XRP Ledger 基金会官方号",
       "en": "Official XRP Ledger Foundation account"
      },
+     "role": "official",
      "type": "statement",
      "summary": {
       "zh": "基金会 CTO 在 CoinDesk 直播中说，XRP Ledger 在量子准备上「领先且准备充分」。",
@@ -1002,6 +1010,7 @@
       "zh": "Solana 联合创始人",
       "en": "Co-founder of Solana"
      },
+     "role": "founder_core",
      "type": "statement",
      "summary": {
       "zh": "提出一个 Solana 上的「备用锁」设想：用 2/3 多签钱包，其中一把是抗量子签名并可随算法变化轮换，由它控制质押的托管人（lockup custodian）；攻击者要同时拿到原来的冷存提款密钥和抗量子密钥，提款也不依赖新的密码学。目前只是个人设想，不是正式提案。",
@@ -1017,6 +1026,7 @@
       "zh": "Solana 官方号",
       "en": "Official Solana account"
      },
+     "role": "official",
      "type": "research",
      "summary": {
       "zh": "官方号转介绍 Anza 研究员 7 月提出的 Quantumglow：Alpenglow 共识的抗量子改造方案（基于哈希签名），想在保护共识的同时保持快速终局；目前没有正式提案编号。",
@@ -1201,6 +1211,7 @@
       "zh": "TRON DAO 官方号",
       "en": "Official TRON DAO account"
      },
+     "role": "official",
      "type": "statement",
      "summary": {
       "zh": "孙宇晨在新加坡区块链周表示，预计波场会是最早抗量子的网络之一；端到端抗量子签名已在 Nile 测试网上线。",
@@ -1216,6 +1227,7 @@
       "zh": "TRON DAO 创始人",
       "en": "Founder of TRON DAO"
      },
+     "role": "founder_core",
      "type": "release",
      "summary": {
       "zh": "波场的抗量子密码已在测试网上线，随时可以上主网。",
@@ -1231,6 +1243,7 @@
       "zh": "TRON DAO 创始人",
       "en": "Founder of TRON DAO"
      },
+     "role": "founder_core",
      "type": "plan",
      "summary": {
       "zh": "宣布波场抗量子路线图公布。",
@@ -1499,6 +1512,7 @@
       "zh": "Zcash 官方号",
       "en": "Official Zcash account"
      },
+     "role": "official",
      "type": "release",
      "summary": {
       "zh": "Ironwood 升级为 Zcash 引入了「量子可恢复」的隐私票据；ZIP 2005 为此预留了一个域分隔符。",
@@ -2003,6 +2017,7 @@
       "zh": "Starknet 官方号",
       "en": "Official Starknet account"
      },
+     "role": "official",
      "type": "research",
      "summary": {
       "zh": "公开挑战赛把 Falcon-512 验签成本压到每笔约 0.023 美元。",
@@ -2018,6 +2033,7 @@
       "zh": "Starknet 官方号",
       "en": "Official Starknet account"
      },
+     "role": "official",
      "type": "proposal",
      "summary": {
       "zh": "93.5% 的投票同意研究让 Starknet 成为独立的抗量子 L1。",
@@ -2033,6 +2049,7 @@
       "zh": "Starknet 官方号",
       "en": "Official Starknet account"
      },
+     "role": "official",
      "type": "plan",
      "summary": {
       "zh": "正在考虑转为 L1，目标是 2027 年成为第一个完全抗量子的网络。",
@@ -2164,6 +2181,7 @@
       "zh": "Algorand 官方号",
       "en": "Official Algorand account"
      },
+     "role": "official",
      "type": "research",
      "summary": {
       "zh": "Algorand 请首席科学家 Chris Peikert 讲解 Anthropic 新报告对格基抗量子密码意味着什么。",
@@ -2179,6 +2197,7 @@
       "zh": "Algorand 官方号",
       "en": "Official Algorand account"
      },
+     "role": "official",
      "type": "release",
      "summary": {
       "zh": "Algorand 主网上用抗量子签名签署的交易已达 400 万笔。",
@@ -2194,6 +2213,7 @@
       "zh": "Algorand 官方号",
       "en": "Official Algorand account"
      },
+     "role": "official",
      "type": "statement",
      "summary": {
       "zh": "Algorand 从 2022 年起在生产环境用抗量子密码，原生抗量子账户已在主网上线。",
@@ -2209,6 +2229,7 @@
       "zh": "Algorand 官方号",
       "en": "Official Algorand account"
      },
+     "role": "official",
      "type": "release",
      "summary": {
       "zh": "提醒节点升级到 algod v5.1.1，这一版为抗量子账户打下更多基础。",
@@ -2337,6 +2358,7 @@
       "zh": "Nervos 印度社区官方号",
       "en": "Official Nervos India community account"
      },
+     "role": "community",
      "type": "statement",
      "summary": {
       "zh": "CKB 不用分叉就已经上线了 SPHINCS+。",
@@ -2510,7 +2532,13 @@
    "algo_note": {
     "en": "RainbowPro and UOV configurations; multisig is a separate capability. Key configuration selects the signing scheme. Existing keys do not change automatically. A newly installed community client may fail to reach its built-in seed nodes (issue #9).",
     "zh": "可选 RainbowPro 和 UOV 配置；多签是另一项功能。签名方案由密钥配置决定，已有密钥不会自动更换。新装的社区客户端可能连不上内置种子节点（issue #9）。"
-   }
+   },
+   "no_team": true,
+   "no_team_note": {
+    "zh": "纯去中心化的 PoW 项目，和比特币一样没有项目方，也没有公开身份的开发者在 X 上发言；进展以代码仓库和链上数据为准。",
+    "en": "A fully decentralized proof-of-work project: like Bitcoin it has no company or foundation behind it, and no developer with a public identity posts on X. Progress is tracked from its code repository and on-chain data."
+   },
+   "x_community_7d": null
   },
   {
    "id": "mochimo",
@@ -2838,6 +2866,7 @@
       "zh": "QRL 官方号",
       "en": "Official QRL account"
      },
+     "role": "official",
      "type": "statement",
      "summary": {
       "zh": "QRL 称 Anthropic 的格密码论文不影响自家哈希签名的 1.x 网络，2.0 用的 ML-DSA-87、Falcon-1024 和 ML-KEM-1024 在实际中仍然可用，路线图不改，并强调密码算法可替换。",
@@ -2853,6 +2882,7 @@
       "zh": "QRL 官方号",
       "en": "Official QRL account"
      },
+     "role": "official",
      "type": "plan",
      "summary": {
       "zh": "QRL 2.0 让 Solidity 开发者能在抗量子的链上开发。",
@@ -2868,6 +2898,7 @@
       "zh": "QRL 官方号",
       "en": "Official QRL account"
      },
+     "role": "official",
      "type": "research",
      "summary": {
       "zh": "发文分析：AI 会不会在量子计算机之前破解 ECDSA，ML-DSA 会不会是下一个。",
@@ -2883,6 +2914,7 @@
       "zh": "QRL 官方号",
       "en": "Official QRL account"
      },
+     "role": "official",
      "type": "plan",
      "summary": {
       "zh": "重申抗量子从 2018 年上线第一天起就是项目的根基，并宣布 QRL 2.0。",
@@ -3006,6 +3038,7 @@
       "zh": "Tidecoin 官方号",
       "en": "Official Tidecoin account"
      },
+     "role": "official",
      "type": "statement",
      "summary": {
       "zh": "回应 Anthropic 的格密码论文：Falcon 密钥不在论文范围内，该攻击需要量子计算机且在真实参数下不可行，Tidecoin 的 Falcon-512 签名不受影响。",
@@ -3021,6 +3054,7 @@
       "zh": "Tidecoin 官方号",
       "en": "Official Tidecoin account"
      },
+     "role": "official",
      "type": "release",
      "summary": {
       "zh": "v1.0.0rc1 开放测试：新的抗量子分层钱包、加密节点连接、合并挖矿支持（主网未开启）。",
@@ -3036,6 +3070,7 @@
       "zh": "Tidecoin 官方号",
       "en": "Official Tidecoin account"
      },
+     "role": "official",
      "type": "research",
      "summary": {
       "zh": "比较两条路线：把签名做小（Falcon-512，每笔约 1,563 字节），或用证明压缩大签名。",
@@ -3168,6 +3203,7 @@
       "zh": "Abelian 官方号",
       "en": "Official Abelian account"
      },
+     "role": "official",
      "type": "statement",
      "summary": {
       "zh": "评论 Fireblocks 为比特币做的哈希签名加 ECDSA 方案：能让不改共识规则的用户先行迁移，但只是应急办法，长期要靠 BIP-360 这类软分叉；Abelian 称自己的 Blanc Fork 把签名算法可替换做进了协议。",
@@ -3183,6 +3219,7 @@
       "zh": "Abelian 官方号",
       "en": "Official Abelian account"
      },
+     "role": "official",
      "type": "statement",
      "summary": {
       "zh": "回应 Anthropic 的格密码研究：它没有攻破 ML-KEM 和 ML-DSA，但提醒没有哪种算法永久有效；Abelian 称 Blanc Fork 可以随研究进展切换签名方案。",
@@ -3198,6 +3235,7 @@
       "zh": "Abelian 官方号",
       "en": "Official Abelian account"
      },
+     "role": "official",
      "type": "statement",
      "summary": {
       "zh": "主网从 2022 年第一天起，几乎所有交易都用格密码签名。",
@@ -3456,6 +3494,7 @@
       "zh": "QuantumCoin 官方号",
       "en": "Official QuantumCoin account"
      },
+     "role": "official",
      "type": "statement",
      "summary": {
       "zh": "介绍 QuantumCoin 的混合策略：抗量子签名与传统签名并用，其中一层被削弱时另一层仍然起作用。",
@@ -3471,6 +3510,7 @@
       "zh": "QuantumCoin 官方号",
       "en": "Official QuantumCoin account"
      },
+     "role": "official",
      "type": "statement",
      "summary": {
       "zh": "说明 QuantumCoin 每笔交易要多种签名方案同时验证，应急模式下 SLH-DSA 签名由可选变为必须，即使 ML-DSA 被发现有弱点也有后备。",
@@ -3486,6 +3526,7 @@
       "zh": "QuantumCoin 官方号",
       "en": "Official QuantumCoin account"
      },
+     "role": "official",
      "type": "research",
      "summary": {
       "zh": "转发一篇针对 NIST 第三轮格密码方案的新密码分析论文；称对 ML-DSA 没有直接影响，QuantumCoin 用的是混合签名方案。",
@@ -3501,6 +3542,7 @@
       "zh": "QuantumCoin 官方号",
       "en": "Official QuantumCoin account"
      },
+     "role": "official",
      "type": "research",
      "summary": {
       "zh": "称 NIST 候选签名方案 SNOVA 已被攻破，攻击的第一版由 AI 系统发现。按论文（ePrint 2026/2154），攻破的是 6 组备选参数，推荐参数不受影响。",
@@ -3770,6 +3812,7 @@
       "zh": "Quantus 官方号",
       "en": "Official Quantus account"
      },
+     "role": "official",
      "type": "research",
      "summary": {
       "zh": "发布一份对 14 家加密托管机构的评级：目前没有一家支持抗量子密码，4 家公布了计划，评级只依据各家公开文档。",
@@ -3785,6 +3828,7 @@
       "zh": "Quantus 官方号",
       "en": "Official Quantus account"
      },
+     "role": "official",
      "type": "release",
      "summary": {
       "zh": "Quantus 冷钱包上线：用一部闲置手机离线保管私钥，通过二维码传交易数据，签抗量子交易。",
@@ -3800,6 +3844,7 @@
       "zh": "Quantus 官方号",
       "en": "Official Quantus account"
      },
+     "role": "official",
      "type": "release",
      "summary": {
       "zh": "主网上线一周回顾：从创世块起每笔交易都用抗量子签名，没有要迁移的旧 ECDSA 账户。",
@@ -3815,6 +3860,7 @@
       "zh": "Quantus 官方号",
       "en": "Official Quantus account"
      },
+     "role": "official",
      "type": "release",
      "summary": {
       "zh": "宣布主网上线，称 Quantus 是「抗量子的加密货币」；币只能靠挖矿获得。",
@@ -4197,6 +4243,7 @@
       "zh": "Soqucoin 官方号",
       "en": "Official Soqucoin account"
      },
+     "role": "official",
      "type": "statement",
      "summary": {
       "zh": "评论别的项目的抗量子方案属于研究级、需用户自愿启用，并说 Soqucoin 从创世区块起每笔交易都用 ML-DSA-44 签名。",
@@ -4212,6 +4259,7 @@
       "zh": "Soqucoin 官方号",
       "en": "Official Soqucoin account"
      },
+     "role": "official",
      "type": "statement",
      "summary": {
       "zh": "称 Halborn 审计了 1.6 万多行抗量子代码，范围包括链本身，30 个问题都在上线前修完；网络 10 月 13 日起运行。",
@@ -4341,6 +4389,7 @@
       "zh": "QANplatform 官方号",
       "en": "Official QANplatform account"
      },
+     "role": "official",
      "type": "plan",
      "summary": {
       "zh": "10 月进展：执行层代码已交外部审计，并找到了不改动 Lighthouse 也能接入抗量子保护的办法。",
@@ -4871,6 +4920,7 @@
       "zh": "为以太经典维护关键基础设施的开源开发团队",
       "en": "Open-source team that builds and maintains core Ethereum Classic infrastructure"
      },
+     "role": "founder_core",
      "type": "release",
      "summary": {
       "zh": "发文介绍以太经典上第一笔用抗量子签名的付款：他们写的合约 skinnyCAT 用 leanSPHINCS 签名。",
@@ -4886,6 +4936,7 @@
       "zh": "为以太经典维护关键基础设施的开源开发团队",
       "en": "Open-source team that builds and maintains core Ethereum Classic infrastructure"
      },
+     "role": "founder_core",
      "type": "research",
      "summary": {
       "zh": "以太经典的工作量证明和数据结构都基于哈希，预计扛得住量子计算机；薄弱处是交易签名。",
@@ -5184,6 +5235,7 @@
       "zh": "Kaspa 核心开发者",
       "en": "Kaspa core developer"
      },
+     "role": "founder_core",
      "type": "proposal",
      "summary": {
       "zh": "发布 KIP 22：花费之前不暴露公钥，帮 Kaspa 用户防范未来的量子攻击。",
@@ -5568,6 +5620,7 @@
       "zh": "Cardano 官方号",
       "en": "Official Cardano account"
      },
+     "role": "official",
      "type": "proposal",
      "summary": {
       "zh": "本周 CIP 汇总：抗量子签名是新提案之一。",
@@ -5583,6 +5636,7 @@
       "zh": "Cardano 官方号",
       "en": "Official Cardano account"
      },
+     "role": "official",
      "type": "proposal",
      "summary": {
       "zh": "问题陈述 CPS-0030「抗量子结算层」已定稿，可以被采纳。",
@@ -5837,6 +5891,7 @@
       "zh": "NEAR 官方号",
       "en": "Official NEAR account"
      },
+     "role": "official",
      "type": "release",
      "summary": {
       "zh": "任何 NEAR 账户今天都能在主网上用一笔交易加一把 ML-DSA（FIPS 204）密钥，账户和资产不变；Meteor 等钱包已支持。",
@@ -5852,6 +5907,7 @@
       "zh": "NEAR 官方号",
       "en": "Official NEAR account"
      },
+     "role": "official",
      "type": "research",
      "summary": {
       "zh": "由 RFI 和 Safeheron 牵头的银行和监管机构联合体，在 NEAR 测试网上试点抗量子金融基础设施。",
@@ -6362,6 +6418,7 @@
       "zh": "Cosmos Hub 官方号",
       "en": "Official Cosmos Hub account"
      },
+     "role": "official",
      "type": "release",
      "summary": {
       "zh": "抗量子共识密钥和零停机换钥已在 7 月 28 日随 Cosmos SDK v0.55.0、CometBFT v0.40 发布。",
@@ -6377,6 +6434,7 @@
       "zh": "Cosmos 技术栈的开发团队",
       "en": "Team that builds the Cosmos stack"
      },
+     "role": "founder_core",
      "type": "release",
      "summary": {
       "zh": "发布「抗量子账本安全 2026.1」：Cosmos 技术栈第一个原生抗量子密钥选项。",
@@ -6540,6 +6598,7 @@
       "zh": "DFINITY 创始人",
       "en": "Founder of DFINITY"
      },
+     "role": "founder_core",
      "type": "statement",
      "summary": {
       "zh": "认为 AI 发现了区块链所用「抗量子」方案的问题，主张链应转向防范 AI 破解协议，依靠经过多年审查的传统密码，而不是急着上新的抗量子方案。",
@@ -6555,6 +6614,7 @@
       "zh": "DFINITY 创始人",
       "en": "Founder of DFINITY"
      },
+     "role": "founder_core",
      "type": "statement",
      "summary": {
       "zh": "认为能破解密码的量子计算机 2030 年前不会出现；眼下更大的风险是 AI 可能攻破还不成熟的「抗量子」方案，比如 HAWK。",
@@ -6570,6 +6630,7 @@
       "zh": "DFINITY 创始人",
       "en": "Founder of DFINITY"
      },
+     "role": "founder_core",
      "type": "statement",
      "summary": {
       "zh": "认为加密行业更急需的是「抗 AI」的密码学，而不是「抗量子」的密码学。",
@@ -6767,6 +6828,7 @@
       "zh": "Stellar 官方号",
       "en": "Official Stellar account"
      },
+     "role": "official",
      "type": "release",
      "summary": {
       "zh": "Protocol 30（Bell）已在主网上线；这次升级「开始做抗量子签名」。",
@@ -6782,6 +6844,7 @@
       "zh": "Stellar 官方号",
       "en": "Official Stellar account"
      },
+     "role": "official",
      "type": "plan",
      "summary": {
       "zh": "发布 Protocol 30（Bell）：目标之一是开始做抗量子签名；测试网 11 月 3 日、主网 11 月 23 日升级。",
@@ -7145,6 +7208,7 @@
       "zh": "Sui 官方号",
       "en": "Official Sui account"
      },
+     "role": "official",
      "type": "statement",
      "summary": {
       "zh": "Sui 官方号回复 Mysten Labs 联合创始人称：抗量子账户自 10 月起已在 Sui 开发网上运行（开发网，不是主网）。",
@@ -7160,6 +7224,7 @@
       "zh": "Mysten Labs 联合创始人兼首席产品官",
       "en": "Co-founder and Chief Product Officer of Mysten Labs"
      },
+     "role": "founder_core",
      "type": "release",
      "summary": {
       "zh": "Sui 开发网完成第一笔抗量子交易。",
@@ -7175,6 +7240,7 @@
       "zh": "Mysten Labs 联合创始人兼首席产品官",
       "en": "Co-founder and Chief Product Officer of Mysten Labs"
      },
+     "role": "founder_core",
      "type": "plan",
      "summary": {
       "zh": "下周一抗量子账户将在 Sui 开发网上线。",
@@ -7360,6 +7426,7 @@
       "zh": "Hedera 官方号",
       "en": "Official Hedera account"
      },
+     "role": "official",
      "type": "statement",
      "summary": {
       "zh": "转述 Leemon Baird 谈 DeRec 开放标准：从一开始就是抗量子的。",
@@ -7375,6 +7442,7 @@
       "zh": "Hedera 官方号",
       "en": "Official Hedera account"
      },
+     "role": "official",
      "type": "research",
      "summary": {
       "zh": "Hedera 联合创始人 Leemon Baird 谈 DeRec 标准：不用托付他人也能保护密钥等秘密；DeRec 联盟把它作为抗量子的开放标准推进。",
@@ -7890,6 +7958,7 @@
       "zh": "Bittensor 背后的 Opentensor 基金会官方号",
       "en": "Official account of the Opentensor Foundation, behind Bittensor"
      },
+     "role": "official",
      "type": "plan",
      "summary": {
       "zh": "说明抗量子钱包升级将支持 ML-DSA-65、Falcon-512 和 Falcon-1024，并可选自动轮换签名密钥，账户余额和质押不变；称 Anthropic 的发现没有攻破已部署的抗量子标准。",
@@ -7905,6 +7974,7 @@
       "zh": "Bittensor 背后的 Opentensor 基金会官方号",
       "en": "Official account of the Opentensor Foundation, behind Bittensor"
      },
+     "role": "official",
      "type": "release",
      "summary": {
       "zh": "Bittensor 推出抗量子钱包：用户可以用抗量子签名，还能选择自动更换签名密钥。",
@@ -7920,6 +7990,7 @@
       "zh": "Bittensor 背后的 Opentensor 基金会官方号",
       "en": "Official account of the Opentensor Foundation, behind Bittensor"
      },
+     "role": "official",
      "type": "release",
      "summary": {
       "zh": "旧钱包照常可用；想用抗量子签名的，要用兼容的钱包新建账户。",
@@ -8090,6 +8161,7 @@
       "zh": "Cronos 官方号",
       "en": "Official Cronos account"
      },
+     "role": "official",
      "type": "plan",
      "summary": {
       "zh": "官方长文介绍下一次升级 v1.9：共识层加抗量子签名，验证者用沿用自 Cosmos SDK 和 CometBFT 的 ML-DSA 密钥；现有账户和钱包不用动。",
@@ -8749,6 +8821,7 @@
       "zh": "Injective 官方号",
       "en": "Official Injective account"
      },
+     "role": "official",
      "type": "plan",
      "summary": {
       "zh": "官方说开发团队已正式开始做抗量子基础设施。",
@@ -9016,6 +9089,7 @@
       "zh": "Stacks 官方号",
       "en": "Official Stacks account"
      },
+     "role": "official",
      "type": "plan",
      "summary": {
       "zh": "分层推进抗量子：先是个人账户，再是链上历史，最后对所有人默认生效。",
@@ -9031,6 +9105,7 @@
       "zh": "Stacks 官方号",
       "en": "Official Stacks account"
      },
+     "role": "official",
      "type": "research",
      "summary": {
       "zh": "抗量子签名比现在的 Schnorr 签名大 10 到 123 倍，会挤占比特币主链的空间。",
@@ -9876,6 +9951,7 @@
       "zh": "Splendor Quantum 背后的 Splendor Labs 官方号",
       "en": "Official account of Splendor Labs, behind Splendor Quantum"
      },
+     "role": "official",
      "type": "release",
      "summary": {
       "zh": "发布 Splendor 钱包和 Splendor Vault：钱包、商户收款终端和抗量子认证器，都建在 Splendor Quantum 链上。",
@@ -9891,6 +9967,7 @@
       "zh": "Splendor Quantum 背后的 Splendor Labs 官方号",
       "en": "Official account of Splendor Labs, behind Splendor Quantum"
      },
+     "role": "official",
      "type": "release",
      "summary": {
       "zh": "宣布 Splendor Quantum 链上线：原生 ML-DSA-65 签名、ML-KEM-768 加密节点通信，并同时校验 ML-DSA 和 SLH-DSA。",
@@ -10130,6 +10207,7 @@
       "zh": "Qbit 官方号",
       "en": "Official Qbit account"
      },
+     "role": "official",
      "type": "statement",
      "summary": {
       "zh": "称 Anthropic 提到的格密码分析进展不影响 Qbit 的 SLH-DSA 签名：它只靠哈希函数，从创世区块起每笔花费都用它签名，代价是签名约 3680 字节。",
@@ -10145,6 +10223,7 @@
       "zh": "Qbit 官方号",
       "en": "Official Qbit account"
      },
+     "role": "official",
      "type": "release",
      "summary": {
       "zh": "Qbit 钱包上架 Chrome 应用商店：私钥在本机生成和加密，用 SLH-DSA 加 P2MR 做抗量子花费。",
@@ -10305,6 +10384,7 @@
       "zh": "Discrete 官方号",
       "en": "Official Discrete account"
      },
+     "role": "official",
      "type": "plan",
      "summary": {
       "zh": "在准备下一次硬分叉：签名不能重复使用，一次花很多币时数据最多小约 20 倍；还没定日期，公布区块高度前什么都不变。",
@@ -10320,6 +10400,7 @@
       "zh": "Discrete 官方号",
       "en": "Official Discrete account"
      },
+     "role": "official",
      "type": "statement",
      "summary": {
       "zh": "说明隐私边界：未花费输出的归属用抗量子隐身地址藏起来，但金额和花费关系是公开的；隐藏金额是之后的阶段。",
@@ -10716,6 +10797,7 @@
       "zh": "Parano1d 创始人（化名，账号链接到 parano1d.org）",
       "en": "Founder of Parano1d (pseudonymous; the account links to parano1d.org)"
      },
+     "role": "founder_core",
      "type": "research",
      "summary": {
       "zh": "发布由 Parano1d 控制的 EVM 和 Solana 金库：资产留在原链上，取款用抗量子的证明授权；已在 Base Sepolia 和 Solana Devnet 测试网上跑通。",
@@ -10731,6 +10813,7 @@
       "zh": "Parano1d 创始人（化名，账号链接到 parano1d.org）",
       "en": "Founder of Parano1d (pseudonymous; the account links to parano1d.org)"
      },
+     "role": "founder_core",
      "type": "research",
      "summary": {
       "zh": "发布 10 月抗量子可靠性复查：把当月新论文对照实际生产参数逐一评估。",
@@ -11121,6 +11204,7 @@
       "zh": "QoreChain 官方号",
       "en": "Official QoreChain account"
      },
+     "role": "official",
      "type": "release",
      "summary": {
       "zh": "新的抗量子密码库在 6 种编程语言里互相验证 ML-DSA-87 签名，36 种组合全部通过。",
@@ -11136,6 +11220,7 @@
       "zh": "QoreChain 官方号",
       "en": "Official QoreChain account"
      },
+     "role": "official",
      "type": "release",
      "summary": {
       "zh": "第一个主网轻节点注册上线，用的是公开的 Light Node 3.1.10，带抗量子密钥。",
@@ -12053,6 +12138,7 @@
       "zh": "Aptos 官方号",
       "en": "Official Aptos account"
      },
+     "role": "official",
      "type": "plan",
      "summary": {
       "zh": "称 AIP-137 已通过评审：账户可在不转移资产的前提下选用抗量子签名，功能默认关闭，需治理投票开启；Coinbase 的量子顾问委员会也提到了这一点。",
@@ -12068,6 +12154,7 @@
       "zh": "Aptos 官方号",
       "en": "Official Aptos account"
      },
+     "role": "official",
      "type": "plan",
      "summary": {
       "zh": "介绍 AIP-137：为 Aptos 账户增加基于 NIST 标准 SLH-DSA 的可选抗量子签名，旧签名继续可用，由治理在需要时开启。",
@@ -12825,6 +12912,7 @@
       "zh": "Tezos 官方号",
       "en": "Official Tezos account"
      },
+     "role": "official",
      "type": "research",
      "summary": {
       "zh": "介绍 Quantumnet 抗量子实验网的一项做法：不换掉有弱点的随机数算法，而是用加权轮询分配出块权，省去随机数。",
@@ -12840,6 +12928,7 @@
       "zh": "Tezos 官方号",
       "en": "Official Tezos account"
      },
+     "role": "official",
      "type": "research",
      "summary": {
       "zh": "称 Quantumnet 实验网已运行抗量子密钥、共识和 DAL，tz5 账户可以在上面试用。",
@@ -12855,6 +12944,7 @@
       "zh": "Tezos 官方号",
       "en": "Official Tezos account"
      },
+     "role": "official",
      "type": "statement",
      "summary": {
       "zh": "转述联合创始人 Arthur Breitman 在 Token2049 的发言：抗量子既是技术问题也是社会问题，要给用户留足迁移时间所以应尽早动手。",
@@ -12870,6 +12960,7 @@
       "zh": "Tezos 官方号",
       "en": "Official Tezos account"
      },
+     "role": "official",
      "type": "plan",
      "summary": {
       "zh": "官方预告一个完全抗量子的 Tezos 预览网即将推出，并称改动不止钱包密钥。",
@@ -13016,6 +13107,7 @@
       "zh": "Sei 官方号",
       "en": "Official Sei account"
      },
+     "role": "official",
      "type": "plan",
      "summary": {
       "zh": "发布 SIP-5 全文：Sei 的抗量子迁移路径，在量子或 AI 密码攻击成为可能时启用。",
@@ -13031,6 +13123,7 @@
       "zh": "Sei 官方号",
       "en": "Official Sei account"
      },
+     "role": "official",
      "type": "plan",
      "summary": {
       "zh": "宣布 SIP-5 是 Sei 的抗量子迁移计划，量子或 AI 密码攻击成为可能时实施。",
@@ -13368,6 +13461,7 @@
       "zh": "Monad 官方号",
       "en": "Official Monad account"
      },
+     "role": "official",
      "type": "research",
      "summary": {
       "zh": "介绍 Category Labs 做出的抗量子共识，称不牺牲性能。",
@@ -13383,6 +13477,7 @@
       "zh": "Monad 官方号",
       "en": "Official Monad account"
      },
+     "role": "official",
      "type": "plan",
      "summary": {
       "zh": "发布抗量子路线图：先让账户无需换地址就能升级到抗量子认证。",
@@ -14674,6 +14769,7 @@
       "zh": "Theta Network 官方号",
       "en": "Official Theta Network account"
      },
+     "role": "official",
      "type": "research",
      "summary": {
       "zh": "采访首席技术官解读他牵头的论文：破解比特币和以太坊所需的量子硬件估算被减少一半以上，以及这对后续迁移的意义。",
@@ -14689,6 +14785,7 @@
       "zh": "Theta 官方号",
       "en": "Official Theta Network account"
      },
+     "role": "official",
      "type": "research",
      "summary": {
       "zh": "官方号转介绍首席技术官龙杰一（Jieyi Long）作为第一作者的论文：把破解比特币和以太坊密码学核心运算所需的量子成本估算降低了一半以上。",
@@ -15089,6 +15186,7 @@
       "zh": "Neptune Privacy 官方号",
       "en": "Official Neptune Privacy account"
      },
+     "role": "official",
      "type": "statement",
      "summary": {
       "zh": "称 Neptune Privacy 的一层用基于哈希的 STARK（Triton VM）验证有效性，没有可信设置，证明底下也不用 ECDSA 签名；隐私来自 Mutator Set 让交易输入输出无法关联；二层 Leviathan 在此基础上提供可编程性，目前是公共测试网。",
@@ -16043,6 +16141,7 @@
       "zh": "Retium 官方号",
       "en": "Official Retium account"
      },
+     "role": "official",
      "type": "statement",
      "summary": {
       "zh": "官方长帖介绍自研 Rust 一层链，写明采用 ML-DSA 数字签名、交易密钥轮换和原生多签；公共测试网已运行，主网未上线。",

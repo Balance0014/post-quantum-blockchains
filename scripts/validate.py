@@ -93,6 +93,8 @@ def https(url,where):
     require(u.scheme=='https' and u.hostname and not u.username and not u.password,f'Invalid URL: {where}')
 
 X_TYPES={'plan','proposal','release','research','statement'}
+# who is speaking (optional; a post without one shows no label): the labels are in scripts/site/app.js (x_role)
+X_ROLES={'official','founder_core','proposal_author','researcher','kol','community'}
 X_SCHEMES=r'ML-DSA|ML-KEM|SLH-DSA|FN-DSA|Falcon|SPHINCS|Dilithium|XMSS|WOTS|LMS|Kyber|NIST|Rainbow|UOV|SQIsign|lattice'
 CJK_RE=re.compile(r'[㐀-鿿豈-﫿]')
 X_QUANTUM_EN=re.compile(r'quantum|signature|'+X_SCHEMES,re.I)
@@ -278,11 +280,22 @@ def validate_chains():
             require(X_QUANTUM_EN.search((t.get('summary') or {}).get('en') or '') and X_QUANTUM_ZH.search((t.get('summary') or {}).get('zh') or ''),
                     f'summary names the quantum or post-quantum content in English and Chinese (ordinary project updates are not listed): {w}')
             require(X_POST.fullmatch(t.get('url') or ''),f'url is an x.com post: {w}')
+            require('role' not in t or t['role'] in X_ROLES,f'role, when given, is one of {sorted(X_ROLES)}: {w}')
         talk=c.get('x_talk') or []
         require(len({t['url'] for t in talk})==len(talk),f'each X post is listed once: {cid}')
         require([t['date'] for t in talk]==sorted((t['date'] for t in talk),reverse=True),f'x_talk is newest first: {cid}')
         # how many ordinary users asked is an estimate that cannot be checked, and its links would name them: kept off the data
         require('x_asks' not in c,f'x_asks is not published: {cid}')
+        # a project with no company or foundation and no named developer on X: its X block shows a note instead of posts,
+        # plus, when counted, how many community posts there were in 7 days (a number only; the posts are never published)
+        require(c.get('no_team',False) in (True,False),f'no_team is true or false: {cid}')
+        if c.get('no_team'):
+            bilingual(c.get('no_team_note'),f'{cid}.no_team_note')
+            require(not talk,f'a chain with no_team lists no posts on X: {cid}')
+        else:
+            require('no_team_note' not in c and 'x_community_7d' not in c,f'no_team_note and x_community_7d go with no_team: {cid}')
+        n7=c.get('x_community_7d')
+        require(n7 is None or (type(n7) is int and n7>=0),f'x_community_7d is null or a count: {cid}')
     # an alias or pinyin must not point at two chains
     owner={}
     for c in chains:
