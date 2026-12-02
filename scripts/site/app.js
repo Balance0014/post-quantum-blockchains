@@ -835,6 +835,17 @@ const PAR = (s) => (lang === "zh" ? `（${s}）` : ` (${s})`);
 const T = (o) => o == null ? "" : (typeof o === "string" ? o : (o[lang] || o.en || ""));
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return u; } };
+/* a source named so a reader knows what it is: the repository and file for code on GitHub, otherwise the site (and, on
+   English pages, the page's own name from its address) */
+const srcName = (u) => {
+  try {
+    const x = new URL(u), seg = x.pathname.split("/").filter(Boolean).map(decodeURIComponent);
+    if (x.hostname === "raw.githubusercontent.com" && seg.length > 3) return `GitHub · ${seg[0]}/${seg[1]} · ${seg.slice(3).join("/")}`;
+    if (x.hostname === "github.com" && seg.length >= 2) return `GitHub · ${seg[0]}/${seg[1]}${seg.length > 4 ? ` · ${seg.slice(4).join("/")}` : ""}`;
+    const last = seg.length ? seg[seg.length - 1].replace(/\.(html?|md|php)$/, "") : "";
+    return lang === "en" && last && last.length <= 48 ? `${host(u)} · ${last}` : host(u);
+  } catch (e) { return u; }
+};
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 function fmtDate(d) {
   if (!d) return L("undated");
@@ -941,8 +952,8 @@ const evLab = (g, v) => (EV(g)[v] || {})[lang] || v;
 const evDef = (g, v) => (EV(g)[v] || {})["def_" + lang] || "";
 const consOf = (c) => c.econ ? c.econ.cons.v : null;
 const issueOf = (c) => c.econ ? c.econ.issue.v : null;
-const econTip = (g, x) => [evDef(g, x.v), x.src ? L("econ_src")(host(x.src), "") : ""].filter(Boolean).join("\n");
-const econSrc = (x, d) => x && x.src ? `<br><span class="note-small">${esc(L("source"))}${CO()}${srcLink(x.src)}${d ? ` · ${esc(L("e_reviewed"))} ${esc(fmtDate(d))}` : ""}</span>` : "";
+const econTip = (g, x) => [evDef(g, x.v), x.src ? L("econ_src")(srcName(x.src), "") : ""].filter(Boolean).join("\n");
+const econSrc = (x, d) => x && x.src ? `<br><span class="note-small">${esc(L("source"))}${CO()}${srcLink(x.src, srcName(x.src))}${d ? ` · ${esc(L("e_reviewed"))} ${esc(fmtDate(d))}` : ""}</span>` : "";
 /* zh also gives the round figure in 万 or 亿 */
 function bigZh(n) {
   const [u, w] = n >= 1e8 ? [1e8, "亿"] : n >= 1e4 ? [1e4, "万"] : [0, ""];
@@ -1196,7 +1207,7 @@ const ICON_DL = `<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="tr
 const ICON_LINK = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1-1a2.8 2.8 0 014 4l-1 1M9 11.5l-1 1a2.8 2.8 0 01-4-4l1-1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 /* phones: a block folds to its header row; the button is the only control there and the whole row is its target */
 const mfB = (title) => `<button type="button" class="mf-b" aria-expanded="false" aria-label="${esc(title)}">${ICON_CHEV}</button>`;
-const FOLD_M = new Set(["fig-since", "fig-run", "fig-months", "fig-years"]); /* charts a phone shows folded */
+const FOLD_M = new Set(["fig-since", "fig-run", "fig-months", "fig-years", "fig-algo"]); /* charts a phone shows folded */
 function fig(o) {
   const f = FOLD_M.has(o.id);
   return `<figure class="fig${f ? " mf" : ""}" id="${o.id}" aria-labelledby="${o.id}-h"><div class="fig-h${f ? " mf-h" : ""}"><div class="fig-t"><${o.h} id="${o.id}-h">${esc(o.title)}</${o.h}>${o.tools || ""}${f ? mfB(o.title) : ""}</div><p>${o.sub}</p></div><div class="fig-b">${o.body}</div>
@@ -1651,6 +1662,14 @@ function renderHome() {
   initSort((v) => { state.sort = v; renderTable(true); });
   initSheet();
   q.addEventListener("input", () => { state.q = q.value; renderTable(true); });
+  /* Enter on a chain's name opens it: when one row is left, or a row's name or ticker is exactly what was typed */
+  q.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || e.isComposing) return;
+    const t = q.value.trim().toLowerCase(), rs = [...document.querySelectorAll("#tbody tr.row")];
+    const hit = rs.length === 1 ? rs[0] : rs.find((r) => { const c = D.chains.find((x) => x.id === r.dataset.id); return c && [c.name, c.zh_name, c.ticker].some((n) => n && n.toLowerCase() === t); });
+    const a = hit && hit.querySelector('a[href*="/chains/"]');
+    if (t && a) { e.preventDefault(); location.href = a.href; }
+  });
   app.addEventListener("click", (e) => {
     const f = e.target.closest(".fbtn[data-k], .etag[data-k]");
     if (f) { const k = f.dataset.k, v = f.dataset.v === "" ? null : (k === "stage" ? +f.dataset.v : f.dataset.v); state[k] = state[k] === v ? null : v; renderTable(true); return; }
@@ -2417,8 +2436,13 @@ function renderOfficial() {
   </article></section></div>`);
   if (PRE) return;
   const panel = document.getElementById("of-panel"), sc = document.querySelector(".of-scroll");
-  /* on a narrow screen the line scrolls sideways; start at the right end, where today and the deadlines ahead are */
-  if (sc.scrollWidth > sc.clientWidth + 4) { sc.scrollLeft = sc.scrollWidth; document.querySelector(".of-swipe").hidden = false; }
+  /* on a narrow screen the line scrolls sideways; it opens with today a third of the way in, so the latest documents
+     are on its left and the deadlines ahead on its right */
+  if (sc.scrollWidth > sc.clientWidth + 4) {
+    const now = sc.querySelector(".of-today");
+    sc.scrollLeft = Math.max(0, now.getBoundingClientRect().left - sc.getBoundingClientRect().left - sc.clientWidth / 3);
+    document.querySelector(".of-swipe").hidden = false;
+  }
   const mark = (el) => document.querySelectorAll(".of-n, .of-dy").forEach((b) => b.classList.toggle("on", b === el));
   document.querySelector(".of-axis").addEventListener("click", (e) => {
     const n = e.target.closest("[data-day]"), y = e.target.closest("[data-year]");

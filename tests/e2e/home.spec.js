@@ -108,6 +108,13 @@ test.describe('Home', () => {
     expect(tried).toBeGreaterThan(20);
   });
 
+  test('Table search: Enter on a chain\'s name opens it', async ({ page }) => {
+    await page.locator('#q').fill('Solana');
+    await expect(rows(page)).toHaveCount(1);
+    await page.locator('#q').press('Enter');
+    await expect(page).toHaveURL(/chains\/solana\/$/);
+  });
+
   test('Filters: pressing one narrows the table to its count (consensus and issuance included)', async ({ page, phone }) => {
     for (const k of ['cons', 'issue']) {
       await openFilters(page, phone);
@@ -392,8 +399,10 @@ test.describe('Phone first', () => {
     await expect(page.locator('#fopen')).toBeFocused();
   });
 
-  test('The algorithm map shows the count per family; one tap shows every chain', async ({ page }) => {
+  test('The algorithm map is folded to its title; open, it shows the count per family; one tap shows every chain', async ({ page }) => {
     const chips = page.locator('#fig-algo .am');
+    await expect(page.locator('#fig-algo .am-f').first()).toBeHidden();
+    await page.locator('#fig-algo .mf-b').click();
     await expect(chips.first()).toBeHidden();
     await expect(page.locator('#fig-algo .am-f b').first()).toBeVisible();
     await page.locator('#fig-algo .am-more').click();
@@ -408,14 +417,16 @@ test.describe('Phone first', () => {
     await expect(card.locator('.mf-b')).toHaveAttribute('aria-expanded', 'true');
   });
 
-  test('The home page is about eight screens long and never scrolls sideways', async ({ page }) => {
+  test('The home page is at most eight screens long on a 375 by 812 phone and never scrolls sideways', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.reload();
     const r = await page.evaluate(async () => {
       document.querySelectorAll('main section, .duo, #fig-algo, footer.site').forEach((s) => { s.style.contentVisibility = 'visible'; });
       await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
       return { h: document.documentElement.scrollHeight / innerHeight, wide: document.documentElement.scrollWidth > innerWidth };
     });
     expect(r.wide).toBe(false);
-    expect(r.h).toBeLessThan(8.6);
+    expect(r.h).toBeLessThanOrEqual(8);
   });
 
   test('Every control a finger can tap is at least 44 pixels tall (words inside a sentence aside)', async ({ page }) => {

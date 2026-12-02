@@ -1125,12 +1125,17 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
 .fs-b{display:grid;gap:var(--sp-3)}
 .fon:empty{display:none}
 .fon{font:600 11px/18px var(--f-mono);min-width:18px;padding:0 5px;border-radius:var(--r-full);background:var(--accent);color:var(--bg);text-align:center}
-@media (pointer:coarse){
+/* finger-sized targets on touch screens and on any narrow window (a phone may not report a coarse pointer) */
+@media (pointer:coarse), (max-width:640px){
   .btn,.fbtn,.dd-btn,.moref summary,.link-btn,.seg button,.legend6 button{min-height:44px}
   .term.i{position:relative}.term.i::after{content:"";position:absolute;inset:-14px}
   .anchor{min-width:44px;min-height:44px;margin:-10px -10px -10px -4px}
   .brand,.brandline{min-height:44px}
   .menu summary{min-width:44px;min-height:44px}
+  .menu-pop a{display:flex;align-items:center;min-height:44px;box-sizing:border-box}
+  /* a chain's name in a table row: the whole row opens it; the name itself also gets a 44px target */
+  tr.row a.nm{position:relative}
+  tr.row a.nm::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
   /* small links in captions and bars: a 44px target without making the line taller */
   .xk-go,.fig-f a,.asof-bar a{display:inline-flex;align-items:center;min-height:44px;margin-block:-12px}
   /* names inside a sentence: a 44px target that does not make the line taller (the font's height varies by system) */
@@ -1148,15 +1153,18 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
   .check .search{flex:none}
   .check .search input{min-height:48px;font-size:16px}
   .check button[type=submit]{display:none}
-  .hot{display:grid;gap:6px}
-  .hot ul{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-inline:calc(-1 * var(--sp-4));padding:0 var(--sp-4) 2px}
-  .hot ul::-webkit-scrollbar{display:none}
-  .hot li{flex:none;scroll-snap-align:start}
+  /* the eight largest coins in two rows of four, no sideways swipe; "All chains" sits at the end of the label row */
+  .hot{display:grid;gap:6px;position:relative}
+  .hot ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .hot li:last-child{position:absolute;top:-14px;right:-8px}
+  .hot-c{justify-content:center;gap:5px;padding:4px 6px;width:100%;box-sizing:border-box}
+  .hot-c .cic{display:none}
   .hot-more{white-space:nowrap}
   /* the three figures: one row that swipes, the next card peeks in */
   .kpis{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * var(--sp-4));padding:0 var(--sp-4) 2px;gap:10px}
   .kpis::-webkit-scrollbar{display:none}
   .kpis .kpi{flex:0 0 82%;scroll-snap-align:center}
+  .kpi.xk .xk-n{display:none} /* "claims only" is in the figure's definition (ⓘ) */
   /* the list: search, sort and a "Filter" button on one line; filters and legend live in the sheet */
   .toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-2)}
   .toolbar .search{grid-column:1 / -1}
@@ -1174,7 +1182,6 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
   .fs-bg{position:fixed;inset:0;z-index:59;background:rgba(10,10,20,.45)}
   html.sheet-open{overflow:hidden}
   #chains{content-visibility:visible;contain:none} /* a lazily drawn section clips fixed children; the sheet must cover the screen */
-  .hot ul{scroll-padding-inline:var(--sp-4)}
   .kpis{scroll-padding-inline:var(--sp-4)}
   /* one row per chain: name and stage, ticker and rank, the signature on one line; the chain page has the rest */
   .ledger tbody{gap:var(--sp-2)}
@@ -1226,7 +1233,8 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
   footer.site .fcol.open ul{padding-bottom:var(--sp-2)}
   footer.site .fcol a{display:flex;align-items:center;min-height:44px;padding:0}
   footer.site .wrap{padding-block:var(--sp-4) var(--sp-8)}
-  .contacts{gap:var(--sp-2)}
+  .contacts{gap:var(--sp-2);grid-template-columns:repeat(2,minmax(0,1fr))}
+  .contacts .ct:last-child:nth-child(odd){grid-column:1 / -1}
   .ct{padding:10px 14px;gap:2px}
   .ct b{font-size:var(--t-sm)}
   .ct span{font-size:var(--t-xs)}
