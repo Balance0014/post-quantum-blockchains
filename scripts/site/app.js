@@ -29,7 +29,9 @@ const bibtex = () => `@misc{pqblockchains_${D.release.version.replace(/\W/g, "")
   url = {${D.site_url}},
   note = {Data checked ${D.checked}. Licensed CC BY-NC 4.0}
 }`;
-const URL_TALK = REPO + "/discussions", URL_X = "https://x.com/balance0014";
+const URL_ASK = REPO + "/issues/new?template=question.yml", URL_X = "https://x.com/balance0014";
+/* private reporting for security problems with the site or the data pipeline (GitHub security advisories) */
+const URL_VULN = REPO + "/security/advisories/new";
 /* page hooks: where the language switch should land, and copy-with-confirmation (set up in the browser) */
 const TIP = { pos: () => location.hash, copy: () => {} };
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
@@ -173,7 +175,7 @@ const UI = {
     ab_who_h: "Who builds it", ab_how_h: "How chains are rated", ab_how: (v) => `Every chain gets a stage from 0 to 5 under published rules (method v${v}). Only primary sources set a stage: running code, releases, chain data and official proposal repositories. Plans and announcements are shown, never rated.`,
     ab_review_h: "Who checks the work", ab_review: "The maintainer sets every stage. Before a stage changes, its primary sources are checked again in a separate pass, with AI tools helping to read them. Every change is a public commit, and each chain page lists its rating history with the reason and the source.",
     ab_money_h: "Funding", ab_disc_h: "Disclosure", ab_disc: "[To be confirmed: the author's holdings disclosure.]", ab_disc_rule: "No project can pay to be listed or to change its stage.",
-    ab_contact_h: "Contact", ab_email: "Email", ab_email_v: "[To be confirmed: public contact email]", ab_public: "Questions, corrections and new projects go through public channels, so every answer stays on the record.",
+    ab_contact_h: "Contact", ab_public: "Corrections, listing requests and questions go through GitHub Issues, using the issue forms, so every answer stays on the record.", ab_private: "To report a security problem with the site or the data pipeline privately, use GitHub's private vulnerability reporting; only the maintainers see the report.", ab_private_l: "Report a vulnerability privately",
     ds_title: "Disclaimer", ds_lede: "Please read this before you rely on anything on this site.",
     ds: [["Not investment advice", "Nothing here is advice to acquire, hold or dispose of any asset. The site says nothing about prices or returns."], ["Not a security rating", "A stage records which post-quantum signatures a chain offers on mainnet today and how far its work has gone. It does not rate a chain's overall security, its code quality or the risk of holding its coins."], ["No forecast", "No one can say when a quantum computer could break today's signatures, and this site does not predict it."], ["Accuracy and dates", "Every claim links to its source and carries the date it was checked. Sources change after that date, and we can make mistakes. Check the primary source before you act on a claim."], ["Corrections", "Anyone can report an error with a primary source. We reply within 2 days, and a review decision usually comes within 3 days. Every stage change is recorded with its reason and source."], ["Links to other sites", "Links lead to sites we do not control. We are not responsible for their content or for changes made after we checked them."], ["No warranty", "The data and the site are provided as they are, without warranty of any kind. To the extent the law allows, the author is not liable for any loss from using them."]],
     grp_h: "Browse by group", grp_note: "Pick a group to list its chains in the table below.",
@@ -196,8 +198,8 @@ const UI = {
     data_ai_h: "For AI assistants", data_ai_p: "llms.txt lists every page and data file in plain text, so AI assistants and AI search can read the tracker and cite the right page.",
     data_llms: "Pages, data files and every chain's stage", data_cite_h: "How to cite", copy: "Copy", copied: "Copied",
     data_lic: "Data CC BY-NC 4.0, free for commercial use with the credit shown. Scripts MIT.",
-    ct_h: "Talk to us in public", ct_lede: "Questions, corrections and new projects all go through public channels, so every answer stays on the record.",
-    ct: [["Questions and ideas", "GitHub Discussions"], ["Report an error", "GitHub issue, with a primary source"], ["Submit a project", "GitHub issue form"], ["Follow updates", "X · @balance0014"]],
+    ct_h: "Contact us", ct_lede: "Corrections, listing requests and questions go through GitHub Issues, so every answer stays on the record; a security problem with the site or the data pipeline can be reported privately.",
+    ct: [["Report an error", "GitHub issue, with a primary source"], ["Submit a project", "GitHub issue form"], ["Ask a question", "GitHub issue"], ["Report a vulnerability", "Private, through GitHub"], ["Follow updates", "X · @balance0014"]],
     ct_reply: "We reply within 2 days, and a review decision usually comes within 3 days.",
     any: "Any", group_label: "Group", stage_label: "Stage", fam_label: "Algorithm", search_label: "Search",
     fam: { mldsa: "ML-DSA", falcon: "Falcon", slhdsa: "SLH-DSA", hash: "Other hash-based", other: "Custom or other", none: "None yet" },
@@ -395,7 +397,7 @@ const UI = {
     ab_who_h: "谁在做", ab_how_h: "怎么评档", ab_how: (v) => `每条链按公开规则（方法 v${v}）评 0 到 5 档。只有原始出处能定档：在跑的代码、发布版本、链上数据和官方提案库。计划和公告只展示，不评档。`,
     ab_review_h: "谁在复核", ab_review: "每个档位由作者评定。改档之前，会另做一轮原始出处核对，用 AI 工具辅助阅读。每次改动都是公开提交，每个链页都列出评级历史，附原因和出处。",
     ab_money_h: "资金来源", ab_disc_h: "利益披露", ab_disc: "【待定：作者持仓披露】", ab_disc_rule: "任何项目都不能花钱收录或改档。",
-    ab_contact_h: "联系我们", ab_email: "邮箱", ab_email_v: "【待定：对外联系邮箱】", ab_public: "提问、纠错、提交新项目都走公开渠道，每条回复都留有记录。",
+    ab_contact_h: "联系我们", ab_public: "纠错、申请收录和提问都走 GitHub Issues，用现成的表单提交，每条回复都留有记录。", ab_private: "网站或数据流程的漏洞请通过 GitHub 的私密漏洞报告提交，报告只有维护者能看到。", ab_private_l: "私密报告漏洞",
     ds_title: "免责声明", ds_lede: "使用本站任何内容之前，请先读完这一页。",
     ds: [["不是投资建议", "本站任何内容都不是关于取得、持有或处置任何资产的建议，也不评论价格或收益。"], ["不是对链的整体评级", "档位只记录一条链今天在主网上提供哪些抗量子签名、相关工作进展到哪一步，不评价这条链的整体可靠性、代码质量或持币风险。"], ["不做预测", "没有人能说清量子计算机何时能破解现有签名，本站不做预测。"], ["准确性和日期", "每条说法都链接出处，并标明核对日期。核对之后出处可能变化，我们也可能出错。依据某条说法行动之前，请先看原始出处。"], ["纠错", "任何人都可以附上原始出处报错。我们 2 天内回复，审核结果一般 3 天内给出。每次改档都记录原因和出处。"], ["外部链接", "外部链接指向我们无法控制的网站，我们不对其内容，或核对之后发生的变化负责。"], ["不作任何保证", "数据和网站按现状提供，不作任何明示或默示的保证。在法律允许的范围内，作者不对使用本站造成的任何损失负责。"]],
     grp_h: "按分组浏览", grp_note: "选一个分组，下方表格只列这一组的链。",
@@ -418,8 +420,8 @@ const UI = {
     data_ai_h: "给 AI 助手", data_ai_p: "llms.txt 用纯文本列出全部页面和数据文件，方便 AI 助手和 AI 搜索读取本站、引用正确的页面。",
     data_llms: "页面、数据文件和每条链的档位", data_cite_h: "如何引用", copy: "复制", copied: "已复制",
     data_lic: "数据采用 CC BY-NC 4.0 许可，按要求署名即可免费商用；脚本采用 MIT 许可。",
-    ct_h: "通过公开渠道联系我们", ct_lede: "提问、纠错、提交新项目都走公开渠道，每条回复都留有记录。",
-    ct: [["提问和建议", "GitHub Discussions"], ["报错", "GitHub issue，请附原始出处"], ["申请收录", "GitHub issue 表单"], ["关注更新", "X · @balance0014"]],
+    ct_h: "联系我们", ct_lede: "纠错、申请收录和提问都走 GitHub Issues，每条回复都留有记录；网站或数据流程的漏洞可以私下报告。",
+    ct: [["报错", "GitHub issue，请附原始出处"], ["申请收录", "GitHub issue 表单"], ["提问", "GitHub issue"], ["报告漏洞", "通过 GitHub 私下提交"], ["关注更新", "X · @balance0014"]],
     ct_reply: "我们 2 天内回复，审核结果一般 3 天内给出。",
     any: "全部", group_label: "分组", stage_label: "档位", fam_label: "算法", search_label: "搜索",
     fam: { mldsa: "ML-DSA", falcon: "Falcon", slhdsa: "SLH-DSA", hash: "其他哈希签名", other: "自研或其他", none: "尚无" },
@@ -888,7 +890,7 @@ function chrome(view) {
     <div class="fcols">
       ${col(h1, [loc(href("about/"), L("nav_about")), loc(href("method/"), L("nav_method")), loc(href("disclaimer/"), L("nav_disc")), loc(href("about/") + "#contact", L("f_contact")), ext(URL_X, "X · @balance0014")])}
       ${col(D.extra && (D.extra.designers || D.extra.official) ? L("f_h2") : h2, [D.extra && D.extra.official ? loc(href("official/"), L("nav_official")) : "", D.extra && D.extra.designers ? loc(href("designers/"), L("nav_designers")) : "", loc(href("data/"), L("f_api")), `<a href="${D.base}data/chains.csv">${esc(L("f_csv"))}</a>`, `<a href="${D.base}data/stage-history.csv">${esc(L("f_hist"))}</a>`, D.has_changes ? loc(href("changes/"), L("nav_changes")) : "", `<a href="${D.base}llms.txt">llms.txt</a>`])}
-      ${col(h3, [ext(URL_FIX, L("foot_btn_fix")), ext(URL_SUBMIT, L("foot_btn_submit")), ext(URL_LOG, L("f_fixlog")), ext(URL_TALK, "GitHub Discussions"), ext(REPO, L("f_repo"))])}
+      ${col(h3, [ext(URL_FIX, L("foot_btn_fix")), ext(URL_SUBMIT, L("foot_btn_submit")), ext(URL_LOG, L("f_fixlog")), ext(URL_ASK, L("ct")[2][0]), ext(URL_VULN, L("ab_private_l")), ext(REPO, L("f_repo"))])}
       ${col(h4, [loc(href("method/") + "#cite", L("foot_cite_link")), loc(href("data/") + "#license", L("f_lic")), loc(href("method/") + "#versions", L("mv_h")), ext(blob("CHANGELOG.md"), L("foot_log"))])}
     </div>
     <div class="fbase"><a class="brandline" href="${href("")}">${esc(L("brand_name"))}</a><span class="mono">${esc(L("asof")(fmtDate(D.asof)))} · ${esc(L("f_dv")(D.release.data_version))} · ${esc(L("f_mv")(D.method))}</span></div>
@@ -1391,7 +1393,7 @@ function dataHTML() {
     </div></section>`;
 }
 function contactHTML() {
-  const urls = [URL_TALK, URL_FIX, URL_SUBMIT, URL_X];
+  const urls = [URL_FIX, URL_SUBMIT, URL_ASK, URL_VULN, URL_X];
   return `<section id="contact" class="layer" aria-labelledby="contact-h">${secH("contact", L("nav_contact"), L("ct_h"), `${esc(L("ct_lede"))}${SEP(L("ct_lede"))}<b>${esc(L("ct_reply"))}</b>`)}
     <div class="contacts">${L("ct").map(([h, sub], i) => `<a class="card ct" href="${urls[i]}" target="_blank" rel="noopener"><b>${esc(h)} <span aria-hidden="true">↗</span></b><span>${esc(sub)}</span></a>`).join("")}</div>
     <p class="ct-list">${esc(L("ct_list"))}${SEP(L("ct_list"))}<a href="${URL_LOG}" target="_blank" rel="noopener">${esc(L("ct_log"))} ↗</a></p>
@@ -2146,7 +2148,7 @@ function renderMethod() {
 /* ---------- about and disclaimer ---------- */
 function renderAbout() {
   chrome("about");
-  const urls = [URL_TALK, URL_FIX, URL_SUBMIT, URL_X];
+  const urls = [URL_FIX, URL_SUBMIT, URL_ASK, URL_VULN, URL_X];
   const sec = (id, h, body) => `<h2 id="${id}">${esc(h)}</h2>${body}`;
   const toc = [["who", "ab_who_h"], ["rating", "ab_how_h"], ["review", "ab_review_h"], ["funding", "ab_money_h"], ["disclosure", "ab_disc_h"], ["contact", "ab_contact_h"]];
   put("app", () => `<div class="page"><section class="how"><article class="prose">
@@ -2158,7 +2160,7 @@ function renderAbout() {
     ${sec("funding", L("ab_money_h"), `<p>${esc(L("about_money"))}</p><p>${esc(L("about_ind"))}</p>`)}
     ${sec("disclosure", L("ab_disc_h"), `<p>${esc(L("ab_disc"))}</p><p>${esc(L("ab_disc_rule"))}</p>`)}
     ${sec("contact", L("ab_contact_h"), `<p>${esc(L("ab_public"))}${SEP(L("ab_public"))}<b>${esc(L("ct_reply"))}</b></p>
-      <p><b>${esc(L("ab_email"))}${CO()}</b><span>${esc(L("ab_email_v"))}</span></p>
+      <p>${esc(L("ab_private"))}${SEP(L("ab_private"))}<a href="${URL_VULN}" target="_blank" rel="noopener">${esc(L("ab_private_l"))} ↗</a></p>
       <div class="contacts">${L("ct").map(([h, sub], i) => `<a class="card ct" href="${urls[i]}" target="_blank" rel="noopener"><b>${esc(h)} <span aria-hidden="true">↗</span></b><span>${esc(sub)}</span></a>`).join("")}</div>`)}
     <p class="note-small"><a href="${href("disclaimer/")}">${esc(L("nav_disc"))} →</a></p>
   </article></section></div>`);

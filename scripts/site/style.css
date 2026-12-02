@@ -455,7 +455,7 @@ table.ledger{width:100%;border-collapse:separate;border-spacing:0;font-size:var(
 .file .fs{font-size:var(--t-xs);color:var(--ink-3)}
 code.cite{display:block;padding:10px var(--sp-3);border-radius:var(--r-md);background:var(--sunk);border:1px solid var(--line);font:var(--t-xs)/1.6 var(--f-mono);white-space:normal;overflow-wrap:anywhere}
 .box .row{display:flex;gap:var(--sp-3);align-items:center;flex-wrap:wrap;font-size:var(--t-md)}
-.contacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3)}
+.contacts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--sp-3)}
 .ct{display:grid;gap:var(--sp-1);padding:var(--sp-4) var(--sp-5);text-decoration:none;color:var(--ink);transition:border-color var(--ease),box-shadow var(--ease)}
 .ct:hover{border-color:var(--line-2);box-shadow:var(--sh-2)}
 .ct b{font-size:var(--t-base)}
