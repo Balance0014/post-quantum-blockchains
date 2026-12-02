@@ -2049,9 +2049,10 @@ function renderHome() {
     if (!n) return;
     /* an exact name, ticker or alias opens the chain; one close match opens it too; several open the filtered table;
        none offers the nearest names instead of an empty table */
-    const exact = D.chains.find((c) => keysOf(c).includes(n));
+    /* a name, ticker or alias shared by several chains (QTC: Quantus and qtcchain) opens the table with all of them */
+    const exact = D.chains.filter((c) => keysOf(c).includes(n));
     const hits = D.chains.filter((c) => hitQ(c, v));
-    if (exact || hits.length === 1) { location.href = chainURL((exact || hits[0]).id); return; }
+    if (exact.length === 1 || (!exact.length && hits.length === 1)) { location.href = chainURL((exact[0] || hits[0]).id); return; }
     if (!hits.length) { x.hidden = false; x.innerHTML = `<span class="ei">${notFound(v, dymHTML(suggest(v)))}</span>`; return; }
     x.hidden = true;
     reset({ q: v.slice(0, 80) }); q.value = state.q; renderTable(true); toTable();

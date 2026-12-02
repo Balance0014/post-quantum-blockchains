@@ -57,6 +57,13 @@ test.describe('Home', () => {
     });
   }
 
+  test('Check a coin: a ticker two chains share (QTC) opens the table with both, not just the first', async ({ page }) => {
+    await page.fill('#check-q', 'QTC');
+    await page.press('#check-q', 'Enter');
+    await expect(page).toHaveURL(/#chains\?q=QTC/);
+    for (const id of ['quantus', 'qtcchain']) await expect(page.locator(`#tbody tr.row a[href$="/chains/${id}/"]`).first()).toBeAttached();
+  });
+
   test('Check a coin: no match says what is close instead of nothing', async ({ page, phone }) => {
     await page.fill('#check-q', 'qzxqzxqzx');
     if (phone) await page.press('#check-q', 'Enter'); else await page.click('#check button[type=submit]');
