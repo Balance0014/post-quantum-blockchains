@@ -86,7 +86,8 @@ test.describe('Chain pages', () => {
     await expect(page.locator('#d-embed')).toHaveAttribute('open', '');
   });
 
-  test('Copy buttons copy the badge, card and credit code', async ({ page, u }) => {
+  test('Copy buttons copy the badge, card and credit code', async ({ page, u, browserName }) => {
+    test.skip(browserName === 'webkit', 'WebKit does not let a page read the clipboard back; the buttons themselves are tested in Chromium and Firefox');
     await page.goto(u('chains/bitcoin/'));
     await page.locator('#d-embed > summary').click();
     await copyButtons(page);
@@ -200,6 +201,7 @@ test.describe('Method page', () => {
     const a = page.locator('.subbox a');
     await a.scrollIntoViewIfNeeded();
     const [tab] = await Promise.all([page.context().waitForEvent('page'), a.click()]);
+    await tab.waitForURL(/^https?:/);
     expect(tab.url()).toContain('new-project');
     await tab.close();
   });
@@ -235,7 +237,10 @@ test.describe('Data page', () => {
     }
   });
 
-  test('Copy buttons copy each snippet', async ({ page }) => { await copyButtons(page); });
+  test('Copy buttons copy each snippet', async ({ page, browserName }) => {
+    test.skip(browserName === 'webkit', 'WebKit does not let a page read the clipboard back; the buttons themselves are tested in Chromium and Firefox');
+    await copyButtons(page);
+  });
 
   test('Every link in the embed code, the credit line included, opens our site, in both languages', async ({ page, request }) => {
     for (const l of ['en', 'zh']) {
@@ -262,6 +267,7 @@ test.describe('Data page', () => {
       const a = page.locator(sel).first();
       await a.scrollIntoViewIfNeeded();
       const [tab] = await Promise.all([page.context().waitForEvent('page'), a.click()]);
+      await tab.waitForURL(/^https?:/);
       expect(tab.url()).toContain('github.com');
       await tab.close();
     }
@@ -469,7 +475,8 @@ test.describe('404 page', () => {
 test.describe('Sharing and citing', () => {
   const local = (h) => h.replace(/^https:\/\/balance0014\.github\.io/, '').replace(/^\/post-quantum-blockchains\//, '');
 
-  test('Every home chart offers its image (PNG and SVG, our credit printed on it) and a citation in three formats', async ({ page, u, request, lang }) => {
+  test('Every home chart offers its image (PNG and SVG, our credit printed on it) and a citation in three formats', async ({ page, u, request, lang, browserName }) => {
+    test.skip(browserName === 'webkit', 'WebKit does not let a page read the clipboard back; the popover and its copy button are tested in Chromium and Firefox');
     await page.goto(u(''));
     await expect(page.locator('figure.fig .cite-b')).toHaveCount(6);
     const links = await page.locator('figure.fig .dli a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));

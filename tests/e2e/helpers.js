@@ -13,8 +13,11 @@ const test = base.test.extend({
   // a site path in the test's language: u('method/') is /zh/method/ in a Chinese run
   u: async ({ lang }, use) => use((p = '') => (lang === 'zh' ? 'zh/' : '') + p),
   phone: async ({ isMobile }, use) => use(!!isMobile),
-  page: async ({ page, context }, use, info) => {
+  page: async ({ page, context, browserName }, use, info) => {
     const errors = [];
+    // WebKit cannot scroll an element inside a section drawn lazily (content-visibility: auto) into view for a click, so the lazy
+    // drawing is switched off there; the same pages are tested with lazy drawing in Chromium and Firefox
+    if (browserName === 'webkit') await page.addInitScript(() => { document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = '*{content-visibility:visible !important}'; document.head.appendChild(s); }); });
     // Firefox and WebKit have no clipboard permission to grant; their copy buttons are tested without reading it back
     try { await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: ORIGIN }); } catch (e) { /* not supported by this engine */ }
     await context.route((url) => url.origin !== ORIGIN, (route) => (route.request().resourceType() === 'document'
@@ -86,6 +89,7 @@ async function outsideLinks(page) {
   const link = page.locator(`a[target=_blank][href^="http"]:not([href^="${ORIGIN}"]):visible`).first();
   if (await link.count()) {
     const [tab] = await Promise.all([page.context().waitForEvent('page'), link.click()]);
+    await tab.waitForURL(/^https?:/); // WebKit reports an empty address until the new tab has started loading
     expect(new URL(tab.url()).origin).not.toBe(ORIGIN);
     await tab.close();
     expect(page.url().startsWith(ORIGIN)).toBe(true);

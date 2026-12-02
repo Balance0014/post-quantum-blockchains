@@ -6,7 +6,8 @@ const PORT = +process.env.E2E_PORT || 8090; // E2E_PORT lets several checkouts r
 // BASE_URL points the run at an already deployed site (the daily live check) and skips the local web server
 const BASE = (process.env.BASE_URL || `http://127.0.0.1:${PORT}/post-quantum-blockchains/`).replace(/\/?$/, '/');
 const phone = devices['Pixel 7']; // Chromium with a touch screen, 412 by 915
-const iphone = devices['iPhone 14']; // WebKit with a touch screen, 390 by 664 in Safari
+// WebKit with a touch screen; the full 390 by 844 screen, as a page saved to the home screen has it (the preset's 664 is Safari with its toolbars)
+const iphone = { ...devices['iPhone 14'], viewport: { width: 390, height: 844 } };
 const live = !!process.env.BASE_URL;
 module.exports = defineConfig({
   testDir: '.',
