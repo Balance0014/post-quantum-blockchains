@@ -10,8 +10,8 @@
    "zh": "关注抗量子签名提案获得 BIP 编号，或 BIP-360 的代码进入 Bitcoin Inquisition 的 signet 测试网。"
   },
   "action": {
-   "en": "No post-quantum step exists yet; public keys are already on-chain for P2PK outputs, reused addresses and Taproot (bc1p) outputs, but never-spent P2PKH, P2SH, P2WPKH and P2WSH addresses keep theirs off-chain.",
-   "zh": "目前没有可切换的抗量子步骤；P2PK 输出、重复使用的地址和 Taproot（bc1p）地址的公钥已在链上，从未转出过的老式地址则没有。"
+   "en": "No post-quantum step exists yet; public keys are already on-chain for P2PK outputs, for addresses that have sent coins (including coins they receive later) and for Taproot (bc1p) addresses; never-spent addresses starting with 1, 3 or bc1q keep theirs off-chain.",
+   "zh": "目前没有可切换的抗量子步骤；P2PK 输出、转出过币的地址（之后再收到的币也一样）和 Taproot（bc1p）地址的公钥已在链上；从未转出过的 1、3、bc1q 开头地址，公钥不在链上。"
   }
  },
  "ethereum": {
@@ -101,7 +101,7 @@
  "zcash": {
   "today": {
    "en": "Groundwork only: new shielded funds go into the Ironwood pool, but the post-quantum Recovery Protocol is not specified yet, so this is not post-quantum protection today.",
-   "zh": "目前只是铺垫：新的隐私资金进入 Ironwood 池，但抗量子恢复协议尚未写出规范，今天还不算保护。"
+   "zh": "目前只是铺垫：新的隐私资金进入 Ironwood 池，但抗量子恢复协议尚未写出规范，今天还不算抗量子保护。"
   },
   "signal": {
    "en": "Watch for the Recovery Protocol getting a written specification; the wallet migration guide, ZIP 318, is still Draft.",
@@ -115,7 +115,7 @@
  "dogecoin": {
   "today": {
    "en": "Nothing protects funds yet: coins are still spent with ECDSA alone, and Falcon-512 and Dilithium2 exist only in the libdogecoin library.",
-   "zh": "目前没有能保护资金的功能：币仍只靠 ECDSA 签名，Falcon-512 等只在 libdogecoin 库中。"
+   "zh": "目前没有能保护资金的功能：币仍只靠 ECDSA 签名，Falcon-512 和 Dilithium2 只在 libdogecoin 库中。"
   },
   "signal": {
    "en": "Watch for the draft proposal entering the dogecoin/dips track, or post-quantum code reaching Dogecoin Core.",
@@ -137,7 +137,7 @@
   },
   "action": {
    "en": "There is no post-quantum step to take now; the next upgrade, FCMP++ with Carrot, adds some privacy protection but keeps elliptic-curve spend signatures.",
-   "zh": "目前没有需要采取的抗量子步骤；下一次升级 FCMP++ 加 Carrot 只在隐私层面有帮助，转账签名仍基于椭圆曲线。"
+   "zh": "目前没有需要采取的抗量子步骤；下一次升级 FCMP++ 加 Carrot 增加了一些隐私保护，但转账签名仍基于椭圆曲线。"
   }
  },
  "nexus": {
@@ -165,7 +165,7 @@
   },
   "action": {
    "en": "To opt in, deploy an account from one of the three classes and send funds to it; none is audited, two are pre-release, and existing accounts stay classical until moved.",
-   "zh": "部署其中一个账户类的账户并把资金转过去即可选用；三者都未经审计，其中两个是预发布版，现有账户要逐个迁移。"
+   "zh": "部署其中一个账户类的账户并把资金转过去即可选用；三者都未经审计，其中两个是预发布版，现有账户在转走资金前仍用传统密钥。"
   }
  },
  "algorand": {
@@ -175,7 +175,7 @@
   },
   "signal": {
    "en": "Watch for a protocol upgrade that brings in the Falcon-512 and post-quantum LogicSig support added in go-algorand v5.1.1.",
-   "zh": "关注把 go-algorand v5.1.1 新增的 Falcon-512 和 LogicSig 抗量子方案带入协议的升级。"
+   "zh": "关注把 go-algorand v5.1.1 新增的 Falcon-512 和抗量子 LogicSig 支持带入协议的升级。"
   },
   "action": {
    "en": "To opt in, rekey an account to a Falcon address or move ALGO to a Falcon-1024 account; Ed25519 accounts stay as they are until you do.",
@@ -206,8 +206,8 @@
    "zh": "关注是否出现针对配置 274 的公开分析；截至 2026-11-27，本站没有找到。"
   },
   "action": {
-   "en": "Keys made before the upgrade use Rainbow(16,32,32,32), whose parameters were publicly broken in 2022; coins left on old addresses are at risk and should move to new keys.",
-   "zh": "升级前生成的旧密钥用的是 Rainbow（16,32,32,32），这组参数 2022 年已被攻破；还留在旧地址的币有风险，建议迁到新密钥。"
+   "en": "Keys made before the upgrade use Rainbow(16,32,32,32), whose parameters were publicly broken in 2022; coins still on old addresses still use this broken parameter set.",
+   "zh": "升级前生成的旧密钥用的是 Rainbow（16,32,32,32），这组参数 2022 年已被攻破；还留在旧地址的币仍用这组被攻破的参数。"
   }
  },
  "mochimo": {
@@ -269,7 +269,7 @@
  "cellframe": {
   "today": {
    "en": "New Cellframe wallets are Dilithium wallets by default, and every signing option the node offers is post-quantum; the Dilithium is the project's own variant, not ML-DSA.",
-   "zh": "Cellframe 新钱包默认是 Dilithium 钱包，节点提供的签名选项都是抗量子的；这是项目自己的变体，不是 ML-DSA。"
+   "zh": "Cellframe 新钱包默认是 Dilithium 钱包，节点提供的签名选项都是抗量子的；其中的 Dilithium 是项目自己的变体，不是 ML-DSA。"
   },
   "signal": {
    "en": "Watch for an independent way to confirm mainnet is running, such as a public block API; the mainnet date rests on the project's own Telegram post.",
@@ -305,7 +305,7 @@
   },
   "action": {
    "en": "Nothing to move, as there are no classical-key coins; one address type uses an elliptic-curve key only to encrypt payment notifications, which affects privacy, not spending.",
-   "zh": "没有需要迁移的币；有一种地址类型用椭圆曲线密钥加密付款通知，这影响隐私，不影响花费。"
+   "zh": "没有需要迁移的币；有一种地址类型只把椭圆曲线密钥用来加密付款通知，这影响隐私，不影响花费。"
   }
  },
  "quantus": {
@@ -367,7 +367,7 @@
  "qanplatform": {
   "today": {
    "en": "There is no post-quantum option on mainnet; the project documents ML-DSA-65 pairing with secp256k1 (XLINK) on its testnet only.",
-   "zh": "主网没有抗量子选项；项目只在文档里写了测试网上的 ML-DSA-65 与 secp256k1 配对（XLINK）。"
+   "zh": "主网没有抗量子选项；项目文档写的 ML-DSA-65 与 secp256k1 配对（XLINK）只在测试网上。"
   },
   "signal": {
    "en": "Primary evidence of XLINK on the testnet, such as code or a checked transaction, and then a mainnet launch.",
@@ -441,7 +441,7 @@
   },
   "signal": {
    "en": "KIP-22 (#48) being merged, which would mean stage 2 at most, or a KIP that adds a post-quantum signature.",
-   "zh": "KIP-22（#48）合并（它只隐藏公钥，最多 2 档），或出现加入抗量子签名的 KIP。"
+   "zh": "KIP-22（#48）合并（最多到 2 档），或出现加入抗量子签名的 KIP。"
   },
   "action": {
    "en": "There is no post-quantum step to take now; a standard Kaspa address carries the Schnorr public key itself, so the key is public wherever the address is.",
@@ -487,7 +487,7 @@
   },
   "action": {
    "en": "Add an ML-DSA-65 key with near-cli-rs; classical keys stay the default and keep working until deleted, since an Ed25519 or secp256k1 full-access key can still move the funds.",
-   "zh": "用 near-cli-rs 添加 ML-DSA-65 密钥；传统密钥仍是默认，删掉前一直有效，完全访问的旧密钥仍能转走资产。"
+   "zh": "用 near-cli-rs 添加 ML-DSA-65 密钥；传统密钥仍是默认，删掉前一直有效，因为 Ed25519 或 secp256k1 完全访问密钥仍能转走资产。"
   }
  },
  "avalanche": {
@@ -641,7 +641,7 @@
   },
   "action": {
    "en": "Create an ML-DSA-65 or Falcon wallet with btcli and transfer TAO into it; existing Sr25519 and Ed25519 accounts are not converted and stay classical until moved.",
-   "zh": "用 btcli 创建 ML-DSA-65 或 Falcon 钱包并转入 TAO；现有账户不会自动转换，转走前仍是传统保护。"
+   "zh": "用 btcli 创建 ML-DSA-65 或 Falcon 钱包并转入 TAO；现有的 Sr25519 和 Ed25519 账户不会被转换，转走前仍用传统密钥。"
   }
  },
  "cronos": {

@@ -2328,8 +2328,8 @@
    "stage": 5,
    "stage_label": "Default",
    "stage_basis": {
-    "en": "Every mainnet transfer is signed with multivariate Rainbow or UOV keys by default. Since the upgrade at fork height 267120, new keys default to configuration 274 (RAINBOW16_72_8_48), which has no public break: as of 2026-11-27 this site found no public analysis of it. Keys made before the upgrade use the legacy parameters Rainbow(16,32,32,32), which were publicly broken in 2022 (Kannwischer and Panny recovered a private key). Nodes still verify signatures from those older keys so their coins can move; coins still on pre-upgrade keys are therefore at risk and should move to new keys.",
-    "zh": "主网每笔转账默认使用多变量 Rainbow 或 UOV 密钥签名。升级（分叉高度 267120）后，新密钥默认用配置 274（RAINBOW16_72_8_48），暂无公开攻破；截至 2026-11-27，本站没有找到针对这组参数的公开分析。升级前生成的旧密钥用的是旧参数 Rainbow（16,32,32,32），这组参数已被攻破（2022 年 Kannwischer 与 Panny 恢复出私钥）。节点仍能验证旧密钥的签名，旧地址里的币才转得出来；所以还留在旧地址、没迁走的币有风险，建议迁到新密钥。"
+    "en": "Every mainnet transfer is signed with multivariate Rainbow or UOV keys by default. Since the upgrade at fork height 267120, new keys default to configuration 274 (RAINBOW16_72_8_48), which has no public break: as of 2026-11-27 this site found no public analysis of it. Keys made before the upgrade use the legacy parameters Rainbow(16,32,32,32), which were publicly broken in 2022 (Kannwischer and Panny recovered a private key). Nodes still verify signatures from those older keys so their coins can move; coins still on pre-upgrade keys still use this broken parameter set.",
+    "zh": "主网每笔转账默认使用多变量 Rainbow 或 UOV 密钥签名。升级（分叉高度 267120）后，新密钥默认用配置 274（RAINBOW16_72_8_48），暂无公开攻破；截至 2026-11-27，本站没有找到针对这组参数的公开分析。升级前生成的旧密钥用的是旧参数 Rainbow（16,32,32,32），这组参数已被攻破（2022 年 Kannwischer 与 Panny 恢复出私钥）。节点仍能验证旧密钥的签名，旧地址里的币才转得出来；还留在旧地址的币仍用这组被攻破的参数。"
    },
    "pq_mainnet_since": {
     "date": "2018-06-18",
@@ -2354,12 +2354,12 @@
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
-    "en": "Every address signs with Rainbow or UOV keys. Since the upgrade at fork height 267120, new keys default to configuration 274, which has no public break. Keys made before the upgrade use Rainbow(16,32,32,32), whose parameters were publicly broken in 2022. Nodes still verify signatures from those older keys so their coins can move; coins still on pre-upgrade keys are at risk and should move to a new key. Whether the official abcmint client's prebuilt signing library does the same was not checked.",
-    "zh": "每个地址都用 Rainbow 或 UOV 密钥签名。升级（分叉高度 267120）后，新密钥默认用配置 274，暂无公开攻破。升级前生成的旧密钥用的是 Rainbow（16,32,32,32），这组参数 2022 年已被攻破。节点仍能验证旧密钥的签名，旧地址里的币才转得出来；还留在旧地址、没迁走的币有风险，建议迁到新密钥。官方 abcmint 客户端预编译的签名库是否也这样，未核实。"
+    "en": "Every address signs with Rainbow or UOV keys. Since the upgrade at fork height 267120, new keys default to configuration 274, which has no public break. Keys made before the upgrade use Rainbow(16,32,32,32), whose parameters were publicly broken in 2022. Nodes still verify signatures from those older keys so their coins can move; coins still on pre-upgrade keys still use this broken parameter set. Whether the official abcmint client's prebuilt signing library does the same was not checked.",
+    "zh": "每个地址都用 Rainbow 或 UOV 密钥签名。升级（分叉高度 267120）后，新密钥默认用配置 274，暂无公开攻破。升级前生成的旧密钥用的是 Rainbow（16,32,32,32），这组参数 2022 年已被攻破。节点仍能验证旧密钥的签名，旧地址里的币才转得出来；还留在旧地址的币仍用这组被攻破的参数。官方 abcmint 客户端预编译的签名库是否也这样，未核实。"
    },
    "note": {
-    "en": "Since the upgrade at fork height 267120, the guide lists Rainbow configuration 274 (RAINBOW16_72_8_48) as the default for new keys; no public break or public analysis of it was found. Keys made before the upgrade use Rainbow(16,32,32,32): in 2022 Kannwischer and Panny recovered the private key of a legacy ABCMint address that used those parameters. The public node code (src/key.cpp) still verifies signatures from those older keys at any block height, so their coins can move; coins left on pre-upgrade keys are at risk and should move to a new key. The official abcmint client's signing library is prebuilt, and whether it does the same was not checked. NIST UOV candidate parameters are not Raqcoin deployment parameters.",
-    "zh": "升级（分叉高度 267120）后，使用指南将 Rainbow 配置 274（RAINBOW16_72_8_48）列为新密钥的默认，没有找到针对它的公开攻破或公开分析。升级前生成的旧密钥用的是 Rainbow（16,32,32,32）：2022 年 Kannwischer 与 Panny 恢复出一个使用这组参数的旧版 ABCMint 地址的私钥。公开的节点代码（src/key.cpp）在任何区块高度都仍能验证这些旧密钥的签名，旧地址里的币才转得出来；还留在旧密钥上、没迁走的币有风险，建议迁到新密钥。官方 abcmint 客户端的签名库是预编译的，是否也这样未核实。NIST 的 UOV 候选参数并非 Raqcoin 的实际部署参数。"
+    "en": "Since the upgrade at fork height 267120, the guide lists Rainbow configuration 274 (RAINBOW16_72_8_48) as the default for new keys; no public break or public analysis of it was found. Keys made before the upgrade use Rainbow(16,32,32,32): in 2022 Kannwischer and Panny recovered the private key of a legacy ABCMint address that used those parameters. The public node code (src/key.cpp) still verifies signatures from those older keys at any block height, so their coins can move; coins left on pre-upgrade keys still use this broken parameter set. The official abcmint client's signing library is prebuilt, and whether it does the same was not checked. NIST UOV candidate parameters are not Raqcoin deployment parameters.",
+    "zh": "升级（分叉高度 267120）后，使用指南将 Rainbow 配置 274（RAINBOW16_72_8_48）列为新密钥的默认，没有找到针对它的公开攻破或公开分析。升级前生成的旧密钥用的是 Rainbow（16,32,32,32）：2022 年 Kannwischer 与 Panny 恢复出一个使用这组参数的旧版 ABCMint 地址的私钥。公开的节点代码（src/key.cpp）在任何区块高度都仍能验证这些旧密钥的签名，旧地址里的币才转得出来；还留在旧密钥上的币仍用这组被攻破的参数。官方 abcmint 客户端的签名库是预编译的，是否也这样未核实。NIST 的 UOV 候选参数并非 Raqcoin 的实际部署参数。"
    },
    "latest_step": {
     "date": "2026-01-22",
@@ -4344,7 +4344,7 @@
      "type": "thirdparty",
      "grade": "primary",
      "name": "Prototype Electron Cash plugin for Quantumroot vaults; developer-tested only, unaudited, small amounts only.",
-     "zh": "Quantumroot 金库的 Electron Cash 原型插件；仅经开发者测试，未经审计，只建议小额使用。",
+     "zh": "Quantumroot 金库的 Electron Cash 原型插件；仅经开发者测试，未经审计，仅限小额使用。",
      "status": {
       "en": "Third-party wallet prototype; not counted",
       "zh": "第三方钱包原型；不计入档位"

@@ -24,7 +24,7 @@
   "The original-call entries DME and SRTPI are flagged: their round 1 packages describe encryption/KEM and signature variants; see nist_status_note.",
   "FIPS 206 status is quoted from NIST CSRC pages read on 2026-12-02; no FIPS 206 publication page was found there.",
   "2026-12-02 editor review: the 10 maybe_same_as pairs were the same people listed with initials or a typo on NIST pages (e.g. 'J. Patarin' / 'Jacques Patarin'); each pair is merged under the full name, and the other spelling is kept in name_variants_in_nist_listing so search still finds it. People count after merging: 363.",
-  "Counting convention for the page: NIST IR 8240 counts 20 signature schemes in round 1 of the original call; DME and SRTPI are listed here because their packages include a signature variant, but they are not counted in the 20."
+  "Counting convention for the page: NIST IR 8240 counts 20 signature schemes in round 1 of the original call and does not say whether DME and SRTPI are among them. The page uses NIST's count of 20 and lists DME and SRTPI separately, because their packages include a signature variant."
  ],
  "algorithms": [
   {
