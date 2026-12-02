@@ -320,8 +320,8 @@ TEXT = {
            'feed_item': lambda a, b, n, m: f"{a} to {b}: {n} change{'' if n == 1 else 's'}, {'no stage changes' if m == 0 else str(m) + ' stage change' + ('' if m == 1 else 's')}",
            'changes_desc': 'What the weekly patrol found: new releases, proposal status changes, network status changes and stage changes, each with its source.',
            'notes_title': 'Notes: what the big news means for post-quantum chains · Post-Quantum Blockchains',
-           'att_title': 'Quantum attention: how much X talks about the quantum threat to crypto, week by week · Post-Quantum Blockchains',
-           'att_desc': 'Posts on X per week about the quantum threat to cryptocurrencies and the post-quantum upgrade, every day since 2018, from X’s official counts, with the peaks and what lined up with them. Free to cite with the credit.',
+           'att_title': 'Quantum attention: posts on X about the quantum threat to crypto and about post-quantum cryptography, week by week · Post-Quantum Blockchains',
+           'att_desc': 'Posts on X about the quantum threat to crypto and about post-quantum cryptography, counted every day since 2018 from X’s official counts, with the peaks and what happened at the same time. Free to cite with the credit.',
            'notes_desc': 'Written only when something big happens. Each note answers the question people are asking, from our data and primary sources.',
            'x_title': 'What blockchains say about their quantum plans on X · Post-Quantum Blockchains',
            'x_desc': 'Every post on X we have recorded, newest first, by official accounts and people with a public identity around each chain, about its post-quantum plans. Every original post opened and checked; claims only, they never change a stage.',
@@ -352,8 +352,8 @@ TEXT = {
            'feed_item': lambda a, b, n, m: f"{a} 至 {b}：本期 {n} 条变化，{'没有链调整档位' if m == 0 else f'{m} 条链调整了档位'}",
            'changes_desc': '每周巡查发现的变化：新发布版本、提案状态、网络状态和档位调整，每条都附出处。',
            'notes_title': '事件解读：大事对抗量子链意味着什么 · 抗量子区块链进度表',
-           'att_title': '量子热度：X 上每周有多少人讨论量子对加密货币的威胁 · 抗量子区块链进度表',
-           'att_desc': 'X 上每周讨论量子对加密货币的威胁和抗量子升级的帖子数，2018 年起逐日统计，来自 X 官方计数，标出高峰和同期发生的事。注明出处即可引用。',
+           'att_title': '量子热度：X 上讨论量子威胁加密货币和抗量子密码的帖子，按周 · 抗量子区块链进度表',
+           'att_desc': 'X 上讨论量子威胁加密货币和抗量子密码的帖子，2018 年起逐日统计，来自 X 官方计数，标出高峰和同期发生的事。注明出处即可引用。',
            'notes_desc': '只在出了大事时写。每篇回答大家正在问的那个问题，用我们的数据和一手出处作答。',
            'x_title': '各条链在 X 上怎么谈抗量子 · 抗量子区块链进度表',
            'x_desc': '各条链的官方号和有公开身份的人在 X 上谈抗量子计划的帖子，收录以来全部列出、新的在上，每条都打开原帖核对；只算说法，不改变档位。',
@@ -920,6 +920,12 @@ def attention_view(views):
     last52, y2023 = sum(w['all'] for w in comp[-52:]), sum(w['all'] for w in weeks if w['week'].startswith('2023'))
     fl = load('data/attention/flags.json', None) or {}
     flags = {f['week']: f['reason'] for f in fl.get('flags', [])}
+    # the headline numbers come from summary.json, which attention.py writes from the same counts; a build whose counts and
+    # summary disagree stops here rather than print two different numbers
+    bad = AT.summary_errors(daily['days'], weeks)
+    if bad:
+        sys.exit('data/attention/summary.json does not match x_daily.json (run python3 scripts/attention.py):\n' + '\n'.join(bad))
+    summ = load('data/attention/summary.json', None)
     notes = {}  # an event's see_also: notes links the note written on it (its slug ends with the event's date)
     for f in sorted((ROOT / NOTES_DIR).glob('*.json')) if (ROOT / NOTES_DIR).is_dir() else []:
         n = json.loads(f.read_text(encoding='utf-8'))
@@ -940,9 +946,12 @@ def attention_view(views):
     if not meth.get('show_sample_checks'):
         meth = {k: v for k, v in meth.items() if k != 'sample_checks'}  # kept in the file for later, not shown yet
     return {'weeks': [[w['week'], w['en'], w['zh'], w['other'], w['ratio'], int(w['complete']), w['flag'] and w['week']] for w in weeks],
-            'last7': AT.last7(daily['days'], weeks), 'days_in_last': sum(1 for x in daily['days'] if AT.monday(x['date']) == weeks[-1]['week']),
+            'last7': {**AT.last7(daily['days'], weeks), **summ['last7']}, 'days_in_last': sum(1 for x in daily['days'] if AT.monday(x['date']) == weeks[-1]['week']),
             'growth': round(last52 / y2023, 1) if y2023 else None, 'last52': last52, 'y2023': y2023,
-            'episodes': eps, 'pending': other, 'flags': flags, 'cleaning': {k: v for k, v in (fl.get('cleaning') or {}).items() if k in ('en', 'zh')} or None,
+            'episodes': eps, 'pending': other, 'flags': flags,
+            'flagged': [{'week': w['week'], 'all': w['all'], 'reason': flags.get(w['week'])} for w in weeks if w['flag']],
+            'cleaning': {k: v for k, v in (summ.get('cleaning') or {}).items() if k in ('en', 'zh')} or None,
+            'query_note': summ.get('query_note'),
             'ready': sum(1 for v in top if v['stage'] >= 4), 'top': len(top), 'start': daily['start'], 'end': daily['end'],
             'query': (ATT_DIR / 'query.txt').read_text(encoding='utf-8').strip(), 'method': meth,
             'rules': {'peak_ratio': AT.PEAK_RATIO, 'peak_min': AT.PEAK_MIN}}
@@ -950,16 +959,18 @@ def attention_view(views):
 
 ATT_COL = {'en': '#2459c9', 'zh': '#0e7468', 'other': '#aea7ed', 'surface': '#ffffff', 'ink': '#14131f', 'ink2': '#4b495c', 'ink3': '#686779', 'line': '#e4e4eb'}
 ATT_SVG_TEXT = {
-    'en': {'title': 'Quantum attention: posts on X per week about the quantum threat to crypto',
-           'sub': lambda l: f"Last 7 days ({l['from']} to {l['to']}): {l['all']:,} posts, {l['vs_52w_avg_x']} times the 52-week average",
+    'en': {'title': 'Quantum attention: posts on X about the quantum threat to crypto and about post-quantum cryptography, per week',
+           'sub': lambda l: f"Last 7 days ({l['from']}–{l['to']}): {l['all']:,} posts, {l['vs_52w_avg_x']} times the 52-week average",
+           'mark': 'last 7 days',
            'key': ('English', 'Chinese', 'Other languages', 'Flagged week (spam or unexplained)', 'Week still running'),
-           'alt': lambda l: f"Quantum attention: posts on X per week about the quantum threat to crypto since 2018; last 7 days to {l['to']}: {l['all']:,} posts (Post-Quantum Blockchains by @balance0014)",
+           'alt': lambda l: f"Quantum attention: posts on X per week about the quantum threat to crypto and about post-quantum cryptography since 2018; last 7 days to {l['to']}: {l['all']:,} posts (Post-Quantum Blockchains by @balance0014)",
            'foot': lambda a, b: f'Source: X official post counts per day, one public query, reposts left out, {a} to {b}',
            'credit': embeds.CREDIT_EN},
-    'zh': {'title': '量子热度：X 上每周讨论量子对加密货币威胁的帖子数',
-           'sub': lambda l: f"最近 7 天（{l['from']} 至 {l['to']}）：{l['all']:,} 条，是过去 52 周平均的 {l['vs_52w_avg_x']} 倍",
+    'zh': {'title': '量子热度：X 上讨论量子威胁加密货币和抗量子密码的帖子，每周',
+           'sub': lambda l: f"最近 7 天（{l['from']}–{l['to']}）：{l['all']:,} 条，是过去 52 周平均的 {l['vs_52w_avg_x']} 倍",
+           'mark': '最近 7 天',
            'key': ('英文', '中文', '其他语言', '标注的周（刷屏或原因未明）', '还没过完的一周'),
-           'alt': lambda l: f"量子热度：2018 年起 X 上每周讨论量子对加密货币威胁的帖子数；截至 {l['to']} 的最近 7 天 {l['all']:,} 条（抗量子区块链进度表，作者 @balance0014）",
+           'alt': lambda l: f"量子热度：2018 年起 X 上每周讨论量子威胁加密货币和抗量子密码的帖子；截至 {l['to']} 的最近 7 天 {l['all']:,} 条（抗量子区块链进度表，作者 @balance0014）",
            'foot': lambda a, b: f'来源：X 官方逐日帖子计数，查询条件公开，不含转帖，{a} 至 {b}',
            'credit': embeds.CREDIT_ZH},
 }
@@ -1015,6 +1026,11 @@ def attention_svg(att, lang):
             out.append(f'<polygon points="{column(i)}" fill="url(#h)"/>')
     if not rows[-1][5]:
         out.append(f'<polygon points="{column(len(rows) - 1)}" fill="{C["surface"]}" fill-opacity=".5" stroke="{C["ink2"]}" stroke-width="1.2" stroke-dasharray="4 3"/>')
+    # the last 7 days, marked at the right edge: a dot at its count and the number
+    lx, ly = x(len(rows) - 1), y(l7['all'])
+    out.append(f'<circle cx="{f(lx)}" cy="{f(ly)}" r="4.5" fill="{C["ink"]}" stroke="{C["surface"]}" stroke-width="1.5"/>'
+               f'<text x="{f(lx - 9)}" y="{f(ly - 3)}" text-anchor="end" font-size="12" font-weight="700" fill="{C["ink"]}">{l7["all"]:,}</text>'
+               f'<text x="{f(lx - 9)}" y="{f(ly + 11)}" text-anchor="end" font-size="10.5" fill="{C["ink2"]}">{esc(T["mark"])}</text>')
     years = [(r[0][:4], i) for i, r in enumerate(rows) if i == 0 or rows[i - 1][0][:4] != r[0][:4]]
     for y4, i in years:
         out.append(f'<text x="{f(x(i))}" y="{mt + ih + 18}" text-anchor="{"start" if i == 0 else "middle"}" font-size="11" fill="{C["ink3"]}">{y4}</text>')
@@ -1029,7 +1045,7 @@ def write_attention_files(out, att):
     """The attention data next to the pages: both JSON files and the query as they are, plus CSVs with the credit on each row."""
     d = out / 'data' / 'attention'
     d.mkdir(parents=True)
-    for name in ('x_weekly.json', 'x_daily.json', 'query.txt', 'events.json', 'flags.json'):
+    for name in ('x_weekly.json', 'x_daily.json', 'query.txt', 'events.json', 'flags.json', 'summary.json'):
         if (ATT_DIR / name).exists():
             shutil.copyfile(ATT_DIR / name, d / name)
     for lang in ('en', 'zh'):
@@ -1189,11 +1205,11 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
                  f'also as RSS ({ORIGIN + base}changes/feed.xml)')
     if att:
         l7 = att['last7']
-        lines.append(f'- [Quantum attention]({ORIGIN + base}attention/): posts on X per week about the quantum threat to crypto and the post-quantum '
-                     f"upgrade, every day since 2018 (X official counts; query in data/attention/query.txt), with the peaks. Last 7 days "
+        lines.append(f'- [Quantum attention]({ORIGIN + base}attention/): posts on X per week about the quantum threat to crypto and about post-quantum '
+                     f"cryptography, every day since 2018 (X official counts; query in data/attention/query.txt), with the peaks. Last 7 days "
                      f"({l7['from']} to {l7['to']}): {l7['all']:,} posts, {l7['vs_52w_avg_x']} times the 52-week average. Data: "
                      f'{ORIGIN + base}data/attention/x_weekly.csv, x_daily.csv, x_weekly.json, x_daily.json, flags.json (weeks left out of '
-                     f'the baseline and rank), events.json; chart to embed: chart.svg (chart-zh.svg)')
+                     f'the baseline and rank), events.json, summary.json (the headline figures, cleaning and query notes); chart to embed: chart.svg (chart-zh.svg)')
     if nts:
         lines.append(f'- [Notes]({ORIGIN + base}notes/): written only when something big happens, each answering the question people ask, '
                      'from our data and primary sources')

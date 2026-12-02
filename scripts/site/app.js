@@ -132,29 +132,30 @@ const UI = {
     nav_notes: "Notes", nt_h: "Notes: what the big news means for post-quantum chains", nt_lede: "Written only when something big happens. Each note answers the question people are asking, from our data and primary sources, and links to the chains it concerns.",
     nt_pub: (d) => `Published ${d}`, nt_all: "All notes",
     nav_att: "Quantum attention", at_week: (a) => `the week of ${a}`, at_span: (a, b) => `${a} to ${b}`,
-    at_h: (b, n, up, p, x, k) => `In the 7 days to ${b}, ${n} posts on X discussed the quantum threat to crypto: ${up ? "up" : "down"} ${p}% on the 7 days before and ${x} times the weekly average of the past year. ${k === 1 ? "No week since 2018 had more." : k === 2 ? "Only one week since 2018 had more." : `Only ${k - 1} weeks since 2018 had more.`}`,
-    at_sub: "Counted every day since 2018 from X’s official post counts, with one public query. It measures attention, not risk: it says how much people talk about it, not how close a quantum attack is.",
+    at_h: (n, up, p, x) => `In the last 7 days, ${n} posts on X were about the quantum threat to crypto and about post-quantum cryptography: ${up ? "up" : "down"} ${p}% on the 7 days before and ${x} times the weekly average of the past year.`,
+    at_risk: "This measures attention, not risk.", at_cmp: (a, b) => `Last 7 days (${a}–${b}), compared with every full Monday–Sunday week since 2018`,
+    at_sub: "Counted every day since 2018 from X’s official post counts, with one public query. It says how much people talk about the subject, not how close a quantum attack is.",
     at_s1: "posts in the last 7 days", at_s2: "against the 7 days before", at_s2s: (n) => `${n} in the 7 days before`, at_s3: "against the 52-week average", at_s3s: (n) => `average ${n} a week`,
-    at_s4: "against every week since 2018", at_s4s: (n) => `out of ${n} weeks, flagged weeks left out`,
+    at_rank: (k, n) => `${k === 1 ? "Busiest" : ordinal(k) + " busiest"} week since 2018 (of ${n} weeks)`, at_mark: "last 7 days",
     at_ch: "Posts per week, by language", at_ctl: "Chart range and scale", at_r2: "2 years", at_r5: "5 years", at_rall: "Since 2018", at_lin: "Linear", at_log: "Log",
     at_en: "English", at_zh: "Chinese", at_other: "Other languages", at_k_flag: "Flagged week", at_k_run: "Week still running",
-    at_chart_alt: (a, b) => `Posts on X per week about the quantum threat to crypto, ${a} to ${b}, stacked by language, with numbered flags on the peaks`,
+    at_chart_alt: (a, b) => `Posts on X per week about the quantum threat to crypto and about post-quantum cryptography, ${a} to ${b}, stacked by language, with numbered flags on the peaks`,
     at_flag: (n, d) => `Peak ${n}, ${d}: see what happened at the time`,
     at_ch_note: (r, m) => `Numbered flags mark peaks: complete weeks with at least ${r} times the median of the 8 normal weeks before and at least ${m} posts; tap one to see what happened at the time. Striped weeks are flagged (spam, or a jump with no matching news): their counts are drawn as they are but left out of the baseline, the rank and the peaks. The week still running has a dashed outline.`,
     at_tip_all: (n) => `${n} posts`, at_tip_r: (r) => `${r} times the median of the 8 normal weeks before`, at_tip_run: (k) => `Still running: ${k} of 7 days so far`,
     at_ev_h: "Peaks and what happened at the time", at_ev_p: "Each peak lists an event only when it happened at the same time and we have checked its primary source. Timing is not proof of cause.",
-    at_ev_wait: "No event with a checked primary source yet.", at_ev_note: "Our note on it", at_ev_now: "now",
-    at_ev_q: (n, r, b) => `${n} posts that week, ${r} times the usual level; ${b == null ? "not back to the usual level yet" : b === 1 ? "back to the usual level the next week" : `back to the usual level after ${b} weeks`}.`,
+    at_ev_wait: "Cause not identified", at_ev_note: "Our note on it", at_ev_now: "now",
+    at_ev_q: (n, r, b) => `${n} posts that week, ${r} times the usual level; ${b == null ? "not back to the usual level yet" : b > 12 ? "stayed above the earlier level for months" : b === 1 ? "back to the usual level the next week" : `back to the usual level after ${b} weeks`}.`,
     at_ev_run: (n, d, k) => `${n} posts on ${d}. The week is still running (${k} of 7 days), so it is not compared yet.`,
-    at_ev_nopk: (n, d) => `${n} posts on ${d}; that week did not reach the peak rule.`,
+    at_ev_nopk: (n, d) => `${n} posts on ${d}; that week did not reach the peak rule.`, at_ev_fl: (n) => `${n} posts that week.`, at_ev_flk: "Flagged week",
     at_pr_h: "Attention against readiness",
     at_pr: (n, g, top, k) => `Over the last 52 weeks X had ${n} posts on this${g ? `, ${g} times as many as in 2023` : ""}. Of the ${top} largest blockchains that need upgrading, ${k} let holders sign with post-quantum keys on mainnet today.`,
     at_pr_go: "See every chain in the table",
     at_dl_h: "Download, cite and embed", at_dl_w: "Weekly CSV", at_dl_d: "Daily CSV", at_dl_wj: "Weekly JSON", at_dl_dj: "Daily JSON", at_cite_h: "Cite this",
-    at_cite: (n, a, b, up, p, x) => `Quantum attention: ${n} posts on X about the quantum threat to crypto from ${a} to ${b}, ${up ? "up" : "down"} ${p}% on the 7 days before and ${x} times the 52-week average. Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)`,
+    at_cite: (n, a, b, up, p, x) => `Quantum attention: ${n} posts on X about the quantum threat to crypto and about post-quantum cryptography from ${a} to ${b}, ${up ? "up" : "down"} ${p}% on the 7 days before and ${x} times the 52-week average. Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)`,
     at_lic: "Free to use and cite with the credit line, like the rest of our data. Each CSV row carries it.",
     at_emb_h: "Embed the chart", at_emb_p: "The weekly chart since 2018 as an image served by this site, so it updates with the data. The credit is printed in its corner; paste the credit line under it as well.",
-    at_emb_code: "HTML", at_emb_alt: "Quantum attention: posts on X per week about the quantum threat to crypto (Post-Quantum Blockchains by @balance0014)",
+    at_emb_code: "HTML", at_emb_alt: "Quantum attention: posts on X per week about the quantum threat to crypto and about post-quantum cryptography (Post-Quantum Blockchains by @balance0014)",
     at_save_foot: (a) => `Posts on X per week (X official counts), data to ${a} · Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · @balance0014`,
     at_m_h: "Method", at_m1h: "What is counted",
     at_m1: (d) => `Posts on X that match the query below, reposts left out, counted per day by X’s official full-archive counts from ${d}; after that, X’s counts for the last 7 days are merged in every two days. Weeks start on Monday.`,
@@ -165,9 +166,9 @@ const UI = {
     at_m5h: "Peaks and rank",
     at_m5: (r, m) => `A peak is a complete week with at least ${r} times the median of the 8 normal weeks before it (complete and not flagged) and at least ${m} posts; peaks no more than two weeks apart count as one. “Back to the usual level” is the first later normal week under 1.5 times the median before the peak. Rank orders complete weeks by post count, flagged weeks left out (1 is the busiest).`,
     at_m6h: "Limits", at_m7h: "The query",
-    attk_l: "posts on X in the last 7 days about the quantum threat to crypto", attk_t: "the quantum threat to crypto", attk_go: "See quantum attention", attk_n: (p) => `${p} on the 7 days before`,
+    attk_l: "posts on X in the last 7 days about the quantum threat to crypto and about post-quantum cryptography", attk_t: "Quantum attention", attk_go: "See quantum attention", attk_n: (p) => `${p} on the 7 days before`,
     attk_sc: (a, b) => `${a} to ${b}`,
-    attk_def: (d) => `Posts on X in the 7 days to ${d} that match our public query on the quantum threat to crypto and the post-quantum upgrade, reposts left out, from X’s official counts. It measures attention, not risk.`,
+    attk_def: (d) => `Posts on X about the quantum threat to crypto and about post-quantum cryptography in the 7 days to ${d}, counted with our public query from X’s official counts, reposts left out. This measures attention, not risk.`,
     nav_overview: "Overview", nav_timeline: "Timeline", nav_data: "Data & AI", nav_contact: "Contact",
     nav_about: "About", nav_disc: "Disclaimer", brand_name: "Post-Quantum Blockchains",
     nav_designers: "Signature designers", nav_official: "Official timeline", f_h2: "Reference and data",
@@ -421,29 +422,30 @@ const UI = {
     nav_notes: "事件解读", nt_h: "事件解读：大事对抗量子链意味着什么", nt_lede: "只在出了大事时写。每篇回答大家正在问的那个问题，用我们的数据和一手出处作答，并链到相关的链。",
     nt_pub: (d) => `发布于 ${d}`, nt_all: "全部解读",
     nav_att: "量子热度", at_week: (a) => `${a} 起的一周`, at_span: (a, b) => `${a} 至 ${b}`,
-    at_h: (b, n, up, p, x, k) => `截至 ${b} 的 7 天里，X 上有 ${n} 条帖子讨论量子对加密货币的威胁，比前 7 天${up ? "多" : "少"} ${p}%，是过去一年平均每周的 ${x} 倍；${k === 1 ? "2018 年以来没有哪一周比这更多" : `2018 年以来只有 ${k - 1} 周比这更多`}。`,
-    at_sub: "2018 年起逐日统计，数据来自 X 官方的帖子计数，查询条件全部公开。它衡量的是关注度，不是风险：说明大家谈得多不多，不说明量子攻击离我们多近。",
+    at_h: (n, up, p, x) => `最近 7 天，X 上讨论量子威胁加密货币和抗量子密码的帖子有 ${n} 条，比前 7 天${up ? "多" : "少"} ${p}%，是过去一年平均每周的 ${x} 倍。`,
+    at_risk: "它衡量的是关注度，不是风险。", at_cmp: (a, b) => `最近 7 天（${a}–${b}），和 2018 年以来每个完整周（周一到周日）比`,
+    at_sub: "2018 年起逐日统计，数据来自 X 官方的帖子计数，查询条件全部公开。它说明大家谈得多不多，不说明量子攻击离我们多近。",
     at_s1: "最近 7 天的帖子", at_s2: "比前 7 天", at_s2s: (n) => `前 7 天 ${n} 条`, at_s3: "比过去 52 周平均", at_s3s: (n) => `平均每周 ${n} 条`,
-    at_s4: "和 2018 年以来每周比", at_s4s: (n) => `共 ${n} 周，不算标注的周`,
+    at_rank: (k, n) => `2018 年以来第 ${k} 热的一周（共 ${n} 周）`, at_mark: "最近 7 天",
     at_ch: "每周帖子数，按语言分", at_ctl: "图表范围和刻度", at_r2: "近 2 年", at_r5: "近 5 年", at_rall: "2018 年起", at_lin: "线性", at_log: "对数",
     at_en: "英文", at_zh: "中文", at_other: "其他语言", at_k_flag: "标注的周", at_k_run: "还没过完的一周",
-    at_chart_alt: (a, b) => `X 上每周讨论量子对加密货币威胁的帖子数，${a} 至 ${b}，按语言叠放，高峰处有编号小旗`,
+    at_chart_alt: (a, b) => `X 上每周讨论量子威胁加密货币和抗量子密码的帖子数，${a} 至 ${b}，按语言叠放，高峰处有编号小旗`,
     at_flag: (n, d) => `高峰 ${n}，${d}：看同期发生的事`,
     at_ch_note: (r, m) => `编号小旗标出高峰：帖子数至少是前 8 个正常周中位数的 ${r} 倍、且不少于 ${m} 条的完整周，点开看同期发生的事。斜线的周是标注的周（刷屏，或查不到对应新闻的突增）：数照原样画，但不计入基线、排名和高峰。虚线框是还没过完的一周。`,
     at_tip_all: (n) => `${n} 条帖子`, at_tip_r: (r) => `是前 8 个正常周中位数的 ${r} 倍`, at_tip_run: (k) => `还没过完：目前 ${k} 天`,
     at_ev_h: "高峰和同期发生的事", at_ev_p: "只有时间对得上、并且我们核过一手出处的事，才写在对应的高峰下。时间对得上不等于因果。",
-    at_ev_wait: "暂无核过一手出处的事件。", at_ev_note: "我们的解读", at_ev_now: "本周",
-    at_ev_q: (n, r, b) => `这一周 ${n} 条，是平时的 ${r} 倍；${b == null ? "还没回到平时水平" : `${b} 周后回到平时水平`}。`,
+    at_ev_wait: "原因未查明", at_ev_note: "我们的解读", at_ev_now: "本周",
+    at_ev_q: (n, r, b) => `这一周 ${n} 条，是平时的 ${r} 倍；${b == null ? "还没回到平时水平" : b > 12 ? "之后几个月都高于原来水平" : `${b} 周后回到平时水平`}。`,
     at_ev_run: (n, d, k) => `${d} 当天 ${n} 条。这一周还没过完（已过 ${k} 天），暂不比较。`,
-    at_ev_nopk: (n, d) => `${d} 当天 ${n} 条；那一周没有达到高峰标准。`,
+    at_ev_nopk: (n, d) => `${d} 当天 ${n} 条；那一周没有达到高峰标准。`, at_ev_fl: (n) => `这一周 ${n} 条。`, at_ev_flk: "标注的周",
     at_pr_h: "热度对照进度",
     at_pr: (n, g, top, k) => `过去 52 周 X 上有 ${n} 条相关帖子${g ? `，是 2023 年全年的 ${g} 倍` : ""}。市值最大的 ${top} 条需要升级的链里，今天能让持币人在主网用抗量子签名的有 ${k} 条。`,
     at_pr_go: "在主表里看每条链",
     at_dl_h: "下载、引用和嵌入", at_dl_w: "按周 CSV", at_dl_d: "按天 CSV", at_dl_wj: "按周 JSON", at_dl_dj: "按天 JSON", at_cite_h: "引用这句",
-    at_cite: (n, a, b, up, p, x) => `量子热度：${a} 至 ${b} 这 7 天，X 上有 ${n} 条帖子讨论量子对加密货币的威胁，比前 7 天${up ? "多" : "少"} ${p}%，是过去 52 周平均的 ${x} 倍。数据来源：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014）`,
+    at_cite: (n, a, b, up, p, x) => `量子热度：${a} 至 ${b} 这 7 天，X 上讨论量子威胁加密货币和抗量子密码的帖子有 ${n} 条，比前 7 天${up ? "多" : "少"} ${p}%，是过去 52 周平均的 ${x} 倍。数据来源：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014）`,
     at_lic: "和本站其他数据一样，带上署名就可以免费使用和引用；CSV 每一行都带署名。",
     at_emb_h: "嵌入图表", at_emb_p: "2018 年起的周图，图片由本站提供，随数据更新。图角印有署名；贴的时候把下面的署名也一起贴上。",
-    at_emb_code: "HTML 代码", at_emb_alt: "量子热度：X 上每周讨论量子对加密货币威胁的帖子数（抗量子区块链进度表，作者 @balance0014）",
+    at_emb_code: "HTML 代码", at_emb_alt: "量子热度：X 上每周讨论量子威胁加密货币和抗量子密码的帖子数（抗量子区块链进度表，作者 @balance0014）",
     at_save_foot: (a) => `X 上每周帖子数（X 官方计数），数据截至 ${a} · 抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · @balance0014`,
     at_m_h: "方法", at_m1h: "统计什么",
     at_m1: (d) => `X 上符合下面查询条件的帖子，不含转帖，用 X 官方全量计数接口从 ${d} 起逐日统计；之后每 2 天并入 X 官方最近 7 天的计数。每周从周一算起。`,
@@ -454,9 +456,9 @@ const UI = {
     at_m5h: "高峰和排名",
     at_m5: (r, m) => `高峰指一个完整的周，帖子数至少是前 8 个正常周（完整且未标注）中位数的 ${r} 倍，且不少于 ${m} 条；相隔不超过两周的高峰算一次。「回到平时水平」指高峰之后第一个低于高峰前中位数 1.5 倍的正常周。排名按完整周的帖子数从高到低排，不算标注的周（第 1 是最高）。`,
     at_m6h: "局限", at_m7h: "查询条件",
-    attk_l: "条 X 帖子：最近 7 天讨论量子对加密货币的威胁", attk_t: "量子对加密货币的威胁", attk_go: "看量子热度", attk_n: (p) => `比前 7 天${p}`,
+    attk_l: "条 X 帖子：最近 7 天讨论量子威胁加密货币和抗量子密码", attk_t: "量子热度", attk_go: "看量子热度", attk_n: (p) => `比前 7 天${p}`,
     attk_sc: (a, b) => `${a} 至 ${b}`,
-    attk_def: (d) => `截至 ${d} 的 7 天里，X 上符合我们公开查询条件、讨论量子对加密货币的威胁和抗量子升级的帖子数，不含转帖，来自 X 官方计数。它衡量关注度，不是风险。`,
+    attk_def: (d) => `截至 ${d} 的 7 天里，X 上讨论量子威胁加密货币和抗量子密码的帖子数，按我们公开的查询条件、来自 X 官方计数，不含转帖。它衡量的是关注度，不是风险。`,
     nav_overview: "总览", nav_timeline: "时间线", nav_data: "数据与 AI", nav_contact: "联系",
     nav_about: "关于我们", nav_disc: "免责声明", brand_name: "抗量子区块链进度表",
     nav_designers: "签名算法设计者", nav_official: "官方时间线", f_h2: "资料和数据",
@@ -1758,17 +1760,13 @@ function initSort(onPick) {
   /* capture phase: a click on a term's tooltip stops the click from bubbling, and must still close the menu */
   document.addEventListener("click", (e) => { if (!list.hidden && !dd.contains(e.target)) close(false); }, true);
 }
-/* motion: KPI numbers count up once, charts grow the first time they scroll into view (transform and opacity only) */
+/* motion: charts grow the first time they scroll into view (transform and opacity only) */
 function initMotion() {
   if (reduced() || !("IntersectionObserver" in window)) return;
   document.documentElement.classList.add("anim");
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0, rootMargin: "0px 0px -15% 0px" });
   document.querySelectorAll(".fig").forEach((f) => io.observe(f));
-  document.querySelectorAll(".kpi .v [data-n]").forEach((el) => {
-    const n = +el.dataset.n, t0 = performance.now();
-    const step = (t) => { const k = Math.min(1, (t - t0) / 600); el.textContent = N0(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
-    el.textContent = "0"; requestAnimationFrame(step);
-  });
+  /* the figures show their final values from the first paint (no count-up): screenshots and crawlers read the real number */
 }
 /* the third home card: chains with posts on X in the 90 days before the check, counted at build time (D.xs) */
 function xCard() {
@@ -2697,7 +2695,7 @@ const ATT_HATCH = `<pattern id="att-hatch" width="6" height="6" patternUnits="us
 const ATT_G = (Wd) => ({ Wd, Ht: 300, ml: Wd < 500 ? 38 : 48, mr: Wd < 500 ? 8 : 14, mt: 40, mb: 26 });
 function attChart(rows, eps, log, Wd = 720) {
   const { Ht, ml, mr, mt, mb } = ATT_G(Wd), iw = Wd - ml - mr, ih = Ht - mt - mb;
-  const tot = rows.map((r) => r[1] + r[2] + r[3]), mx = Math.max(...tot, 1);
+  const L7 = D.att && D.att.last7, tot = rows.map((r) => r[1] + r[2] + r[3]), mx = Math.max(...tot, L7 ? L7.all : 0, 1);
   /* linear: a round step (1, 2 or 5 times a power of ten) giving four or five gridlines; log: powers of ten */
   const step = (() => { const raw = mx / 4, p = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 5, 10].map((m) => m * p).find((s) => s >= raw); })();
   const lo = 10, top = log ? Math.pow(10, Math.ceil(Math.log10(mx))) : Math.ceil(mx / step) * step;
@@ -2725,6 +2723,8 @@ function attChart(rows, eps, log, Wd = 720) {
     ${ticks.map((v) => `<line x1="${ml}" x2="${Wd - mr}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" style="stroke:var(--line)"/><text x="${ml - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" style="font:500 11px var(--f-mono);fill:var(--ink-3)">${v >= 1000 ? N0(v / 1000) + "k" : N0(v)}</text>`).join("")}
     ${layer(() => 0, (r) => r[1], ATT_C.en)}${layer((r) => r[1], (r) => r[1] + r[2], ATT_C.zh)}${layer((r) => r[1] + r[2], (r) => r[1] + r[2] + r[3], ATT_C.other)}${hatch}${run}
     ${yr.filter((_, k) => yr.length < (Wd < 500 ? 5 : 8) || k % 2 === 0 || k === yr.length - 1).filter(([, i], k, a) => k === a.length - 1 || x(a[k + 1][1]) - x(i) > 34).map(([y4, i]) => `<text x="${x(i).toFixed(1)}" y="${Ht - 8}" text-anchor="${i === 0 ? "start" : "middle"}" style="font:500 11px var(--f-mono);fill:var(--ink-3)">${y4}</text>`).join("")}
+    ${L7 ? (() => { const X = x(L1), Y = y(L7.all), fs = Wd < 500 ? 10 : 11.5; /* the last 7 days: a dot at its count at the right edge, with the number */
+      return `<g class="att-l7"><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="4.5" style="fill:var(--ink);stroke:var(--surface);stroke-width:1.5"/><text x="${(X - 8).toFixed(1)}" y="${(Y - 2).toFixed(1)}" text-anchor="end" style="font:700 ${fs}px var(--f-mono);fill:var(--ink)">${N0(L7.all)}</text><text x="${(X - 8).toFixed(1)}" y="${(Y + fs).toFixed(1)}" text-anchor="end" style="font:500 ${fs - 1.5}px var(--f-body);fill:var(--ink-2)">${esc(L("at_mark"))}</text></g>`; })() : ""}
     <line class="att-cur" x1="0" x2="0" y1="${mt}" y2="${mt + ih}" style="stroke:var(--ink-2);opacity:0"/>
     ${flags}
     <text x="${Wd - mr}" y="14" text-anchor="end" style="font:500 ${Wd < 500 ? 8.5 : 10}px var(--f-mono);fill:var(--ink-3);opacity:.75">github.com/Balance0014/post-quantum-blockchains · @balance0014</text>
@@ -2732,7 +2732,7 @@ function attChart(rows, eps, log, Wd = 720) {
 }
 function renderAttention() {
   chrome("attention");
-  const A = D.att, S = A.last7, wk = (w) => L("at_week")(fmtDate(w)), span = L("at_span")(fmtDate(S.from), fmtDate(S.to));
+  const A = D.att, S = A.last7, wk = (w) => L("at_week")(fmtDate(w));
   const all = A.weeks, eps = A.episodes, up = S.vs_prev7_pct >= 0, pc = N0(Math.abs(S.vs_prev7_pct)), x52 = S.vs_52w_avg_x.toFixed(2);
   const stat = (v, l, s) => `<div class="card"><b>${v}</b><span>${esc(l)}</span>${s ? `<span class="note-small">${esc(s)}</span>` : ""}</div>`;
   const st = { range: "2y", log: false };
@@ -2740,10 +2740,14 @@ function renderAttention() {
   const btn = (k, v, t) => `<button type="button" class="btn sm" data-${k}="${v}" aria-pressed="${String(st[k === "range" ? "range" : "log"]) === String(v)}">${esc(t)}</button>`;
   /* an event: what happened, its primary source, the quoted line and, when we wrote one, our note on it */
   const evHTML = (x) => `<p>${esc(x.what)}${SEP(x.what)}<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(host(x.url))} ↗</a>${x.note ? `${SEP(host(x.url))}<a href="${href("notes/" + x.note + "/")}">${esc(L("at_ev_note"))} →</a>` : ""}</p>${x.quote ? `<blockquote class="att-quote" lang="en">“${esc(x.quote)}”</blockquote>` : ""}`;
-  const row = (id, n, d, body, q) => `<li${id ? ` id="${id}"` : ""} class="att-ev"><span class="att-n mono${typeof n === "number" ? "" : " now"}">${n}</span><div class="att-ev-b"><span class="note-small mono">${esc(fmtDate(d))}</span>${body}<p class="note-small">${esc(q)}</p></div></li>`;
+  const row = (id, n, d, body, q) => `<li${id ? ` id="${id}"` : ""} class="att-ev"><span class="att-n mono${typeof n === "number" ? "" : /^<i/.test(n) ? " fl" : " now"}">${n}</span><div class="att-ev-b"><span class="note-small mono">${esc(fmtDate(d))}</span>${body}<p class="note-small">${esc(q)}</p></div></li>`;
   const pend = A.pending.map((x) => row("", esc(L("at_ev_now")), x.date, evHTML(x), x.week_complete === false ? L("at_ev_run")(N0(x.day_count || 0), fmtDate(x.peak_day), A.days_in_last) : L("at_ev_nopk")(N0(x.day_count || 0), fmtDate(x.peak_day))));
-  const rows = pend.concat(eps.slice().reverse().map((e) => row(`ev-${e.n}`, e.n, e.day,
-    e.events.length ? e.events.map(evHTML).join("") : `<p class="note-small">${esc(L("at_ev_wait"))}</p>`, L("at_ev_q")(N0(e.all), e.ratio.toFixed(1), e.back_weeks)))).join("");
+  /* the peaks and the flagged weeks, newest first: a flagged week shows why it is flagged instead of an event */
+  const items = eps.map((e) => [e.week, row(`ev-${e.n}`, e.n, e.day,
+    e.events.length ? e.events.map(evHTML).join("") : `<p class="note-small">${esc(L("at_ev_wait"))}</p>`, L("at_ev_q")(N0(e.all), e.ratio.toFixed(1), e.back_weeks))])
+    .concat(A.flagged.map((f) => [f.week, row(`fl-${f.week}`, `<i class="att-k-flag" role="img" aria-label="${esc(L("at_ev_flk"))}"></i>`, f.week, `<p>${esc(f.reason)}</p>`, L("at_ev_fl")(N0(f.all)))]))
+    .sort((a, b) => (a[0] < b[0] ? 1 : -1)).map((x) => x[1]);
+  const rows = pend.concat(items).join("");
   const M = A.method || {}, R = A.rules;
   const cite = L("at_cite")(N0(S.all), fmtDate(S.from), fmtDate(S.to), up, pc, x52);
   const dl = (f, t) => `<a class="btn" href="${D.base}data/attention/${f}" download>${ICON_DL}${esc(t)}</a>`;
@@ -2751,8 +2755,9 @@ function renderAttention() {
   const emb = `<a href="${page}"><img src="${svg}" alt="${L("at_emb_alt")}" width="960" height="500" style="max-width:100%;height:auto"></a>`;
   const credit = creditHTML(lang, D.site_root + (lang === "zh" ? "zh/" : ""));
   put("app", () => `<div class="page att">
-    <section class="issue"><span class="eyebrow">${esc(L("nav_att"))}</span><h1>${esc(L("at_h")(fmtDate(S.to), N0(S.all), up, pc, x52, S.rank_among_weeks))}</h1></section>
-    <div class="stat att-stats">${stat(N0(S.all), L("at_s1"), span)}${stat(`${up ? "+" : "−"}${pc}%`, L("at_s2"), L("at_s2s")(N0(S.prev7)))}${stat(`${x52}×`, L("at_s3"), L("at_s3s")(N0(S.avg52)))}${stat(`#${S.rank_among_weeks}`, L("at_s4"), L("at_s4s")(S.weeks_ranked))}</div>
+    <section class="issue"><span class="eyebrow">${esc(L("nav_att"))}</span><h1>${esc(L("at_h")(N0(S.all), up, pc, x52))}</h1><p class="att-risk">${esc(L("at_risk"))}</p></section>
+    <p class="att-cmp">${esc(L("at_cmp")(fmtDate(S.from), fmtDate(S.to)))}</p>
+    <div class="stat att-stats">${stat(N0(S.all), L("at_s1"))}${stat(`${up ? "+" : "−"}${pc}%`, L("at_s2"), L("at_s2s")(N0(S.prev7)))}${stat(`${x52}×`, L("at_s3"), L("at_s3s")(N0(S.avg52)))}${stat(`#${S.rank_among_weeks}`, L("at_rank")(S.rank_among_weeks, S.weeks_ranked))}</div>
     <p class="att-sub">${esc(L("at_sub"))}</p>
     <section class="card att-fig" aria-labelledby="att-ch"><div class="att-fig-h"><h2 id="att-ch">${esc(L("at_ch"))}</h2>
       <div class="att-ctl" role="group" aria-label="${esc(L("at_ctl"))}">${btn("range", "2y", L("at_r2"))}${btn("range", "5y", L("at_r5"))}${btn("range", "all", L("at_rall"))}<span class="att-sep"></span>${btn("log", "false", L("at_lin"))}${btn("log", "true", L("at_log"))}</div></div>
@@ -2778,7 +2783,7 @@ function renderAttention() {
       ${M.sample_checks ? `<p><b>${esc(L("at_m4h"))}</b>${SEP(L("at_m4h"))}${esc(M.sample_checks.map((s) => L("at_m4")(fmtDate(s.date), s.n, s.scope, s.on_topic)).join(lang === "zh" ? "；" : "; "))}${lang === "zh" ? "。" : "."}</p>` : ""}
       <p><b>${esc(L("at_m5h"))}</b>${SEP(L("at_m5h"))}${esc(L("at_m5")(R.peak_ratio, N0(R.peak_min)))}</p>
       ${M.limits ? `<p><b>${esc(L("at_m6h"))}</b></p><ul>${M.limits.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-      <p><b>${esc(L("at_m7h"))}</b>${SEP(L("at_m7h"))}<a href="${D.base}data/attention/query.txt">query.txt</a></p><pre class="mono att-q" translate="no">${esc(A.query)}</pre></section>
+      <p><b>${esc(L("at_m7h"))}</b>${SEP(L("at_m7h"))}<a href="${D.base}data/attention/query.txt">query.txt</a></p><pre class="mono att-q" translate="no">${esc(A.query)}</pre>${A.query_note ? `<p>${esc(A.query_note)}</p>` : ""}</section>
   </div>`);
   if (PRE) return;
   initCopy();

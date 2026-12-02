@@ -1,5 +1,5 @@
 {
- "about": "Weeks whose counts are kept as they are but flagged: drawn hatched on /attention/ and left out of the 8-week baseline, the rank and the peaks (scripts/attention.py). cleaning: what was removed from or flagged in the counts, shown in the method section as given.",
+ "about": "Weeks whose counts are kept as they are but flagged: drawn striped on /attention/ and left out of the 8-week baseline, the rank and the peaks (scripts/attention.py). What was removed from the counts is in summary.json (cleaning).",
  "flags": [
   {
    "week": "2020-08-31",
@@ -29,20 +29,9 @@
    "week": "2021-11-01",
    "kind": "unexplained",
    "reason": {
-    "zh": "原因未明：查不到对应新闻，帖子互动极低；不计入基线和排名",
-    "en": "Unexplained: no matching news and very low engagement; excluded from the baseline and the rank"
+    "zh": "原因未查明：没找到对应的新闻；不计入基线和排名",
+    "en": "Cause not identified: no matching news found; excluded from the baseline and the rank"
    }
   }
- ],
- "cleaning": {
-  "qldb_removed": 1414,
-  "flagged_weeks": [
-   "2020-08-31",
-   "2020-09-07",
-   "2020-11-23",
-   "2021-11-01"
-  ],
-  "zh": "已剔除 AWS「Quantum Ledger Database」产品名误伤的 1414 条（2018-11 至 2019-01，按天实测）；2020 年 3 周日语投资推广刷屏、2021-11-01 那周查不到对应新闻且帖子互动极低，这 4 周不改数、标注，不计入基线和排名。",
-  "en": "Removed 1414 posts that matched only because of the AWS \"Quantum Ledger Database\" product name (Nov 2018–Jan 2019, measured per day). Three weeks of Japanese-language investment-promotion spam in 2020, and the week of 2021-11-01 (no matching news, very low engagement), are kept but flagged and excluded from the baseline and rank."
- }
+ ]
 }

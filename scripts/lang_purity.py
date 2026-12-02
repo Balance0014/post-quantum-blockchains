@@ -166,7 +166,7 @@ def data_names():
               'nist-signature-people.json', 'nist-signature-labels.json', 'authority-timeline.json', 'authority-timeline-labels.json', 'authority-deadlines.json',
               'token-economics.json', 'token-economics-labels.json',
               # the attention page: events at the peaks and the cleaning note
-              'attention/events.json', 'attention/flags.json'):
+              'attention/events.json', 'attention/flags.json', 'attention/summary.json'):
         p = ROOT / 'data' / f
         if p.exists():
             walk(json.loads(p.read_text(encoding='utf-8')))

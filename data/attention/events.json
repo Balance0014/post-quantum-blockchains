@@ -9,7 +9,7 @@
     "en": "Google published its \"quantum supremacy\" experiment in Nature.",
     "zh": "谷歌在《自然》发表「量子优越性」实验结果。"
    },
-   "url": "https://doi.org/10.1038/s41586-019-1666-5",
+   "url": "https://research.google/blog/quantum-supremacy-using-a-programmable-superconducting-processor/",
    "quote": "Today we published the results of this quantum supremacy experiment in the Nature article",
    "kind": "paper"
   },
@@ -42,11 +42,11 @@
    "peak_day": "2024-10-17",
    "date": "2024-10-14",
    "what": {
-    "en": "Vitalik Buterin began his \"Possible futures\" series, writing that quantum computers may start breaking cryptography in the 2030s and Ethereum must move to quantum-resistant signatures.",
-    "zh": "Vitalik Buterin 发表「Possible futures」系列，写到量子计算机可能在 2030 年代开始破解密码，以太坊要换抗量子签名。"
+    "en": "Vitalik Buterin began his \"Possible futures\" series, citing the Metaculus forecast (with wide error bars) that quantum computers will likely start breaking cryptography in the 2030s, and arguing Ethereum must move to quantum-resistant signatures.",
+    "zh": "Vitalik Buterin 发表「Possible futures」系列，引用 Metaculus 的预测（误差范围很大）：量子计算机很可能在 2030 年代开始破解密码；以太坊要换抗量子签名。"
    },
    "url": "https://vitalik.eth.limo/general/2024/10/14/futures1.html",
-   "quote": "quantum computers will likely start breaking cryptography some time in the 2030s",
+   "quote": "Metaculus currently believes, though with wide error bars, that quantum computers will likely start breaking cryptography some time in the 2030s",
    "kind": "blog"
   },
   {
@@ -90,8 +90,8 @@
    "peak_day": "2026-11-30",
    "date": "2026-11-30",
    "what": {
-    "en": "Anthropic published four lattice-cryptography theory papers with an asymptotic attack on the problems behind ML-KEM and ML-DSA, stating it is not practical for their parameter sets.",
-    "zh": "Anthropic 公布四篇格密码理论论文，提出针对 ML-KEM / ML-DSA 底层问题的理论攻击，并说明对现行参数不实用。"
+    "en": "Anthropic published four lattice-cryptography theory papers, including an asymptotic quantum algorithm against the problems behind ML-KEM and ML-DSA, and stated it is not practical for their parameter sets. Discussion had started rising on 26 Nov, before the papers came out.",
+    "zh": "Anthropic 公布四篇格密码理论论文，其中有针对 ML-KEM / ML-DSA 底层问题的渐近量子算法，并说明对现行参数不实用。讨论从 11 月 26 日已开始升温，早于论文公开。"
    },
    "url": "https://github.com/anthropics/formal-math/tree/main/lattices",
    "quote": "The results are asymptotic, and the algorithms are not practical for the parameter sets of ML-KEM and ML-DSA.",

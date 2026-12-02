@@ -6,12 +6,13 @@ run with the query in data/attention/query.txt once for all languages, once with
 "other" is all minus English minus Chinese. After the backfill, X's recent counts (last 7 days) are merged in every
 two days. This script never calls X: it only merges count files someone else fetched and rebuilds the weekly table.
 
-  python3 scripts/attention.py                          rebuild data/attention/x_weekly.json from x_daily.json
+  python3 scripts/attention.py                          rebuild data/attention/x_weekly.json and the computed part of
+                                                        summary.json (last7, yearly, data_through) from x_daily.json
   python3 scripts/attention.py --merge all.json en.json zh.json
                                                         merge new day counts (X's counts response, one file per
                                                         language: all, en, zh in that order; a date already present
                                                         is replaced), then rebuild the weekly table
-  python3 scripts/attention.py --check                  exit 1 if x_weekly.json does not match x_daily.json
+  python3 scripts/attention.py --check                  exit 1 if x_weekly.json or summary.json does not match x_daily.json
 
 Weeks start on Monday. A week is complete when it has all 7 days. Weeks listed in data/attention/flags.json (spam
 floods, or a jump with no matching news) keep their counts but carry a flag and are left out of everything that compares
@@ -30,7 +31,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DIR = ROOT / 'data' / 'attention'
-DAILY, WEEKLY, FLAGS = DIR / 'x_daily.json', DIR / 'x_weekly.json', DIR / 'flags.json'
+DAILY, WEEKLY, FLAGS, SUMMARY = DIR / 'x_daily.json', DIR / 'x_weekly.json', DIR / 'flags.json', DIR / 'summary.json'
+LAST7_KEYS = ('from', 'to', 'all', 'en', 'zh', 'other', 'vs_prev7_pct', 'vs_52w_avg_x', 'vs_base8_x', 'rank_among_weeks', 'weeks_ranked')
 PEAK_RATIO, PEAK_MIN = 2, 1500
 
 
@@ -145,6 +147,19 @@ def merge(files):
     print(f'{len(a)} days merged, {len(doc["days"])} in all, last {doc["end"]}')
 
 
+def summary_part(days, weeks):
+    """The part of summary.json computed from the counts: what the page headline, the home card and the chart images show."""
+    l7 = last7(days, weeks)
+    return {'data_through': days[-1]['date'], 'first_day': days[0]['date'], 'last7': {k: l7[k] for k in LAST7_KEYS},
+            'yearly': {y: sum(x['all'] for x in days if x['date'][:4] == y) for y in sorted({x['date'][:4] for x in days})}}
+
+
+def summary_errors(days, weeks):
+    """Where summary.json differs from the counts (an empty list when it matches)."""
+    have = json.loads(SUMMARY.read_text(encoding='utf-8')) if SUMMARY.exists() else {}
+    return [f'{k}: summary.json has {have.get(k)!r}, the counts give {v!r}' for k, v in summary_part(days, weeks).items() if have.get(k) != v]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--merge', nargs=3, metavar=('ALL', 'EN', 'ZH'))
@@ -152,15 +167,21 @@ def main():
     a = ap.parse_args()
     if a.merge:
         merge(a.merge)
-    want = weekly(load_daily()['days'])
+    days = load_daily()['days']
+    want = weekly(days)
     if a.check:
         have = json.loads(WEEKLY.read_text(encoding='utf-8'))
         if have != want:
             sys.exit('data/attention/x_weekly.json does not match x_daily.json. Run: python3 scripts/attention.py')
-        print(f'attention: {len(want)} weeks match the daily counts, {len(peaks(want))} peaks')
+        bad = summary_errors(days, want)
+        if bad:
+            sys.exit('data/attention/summary.json does not match x_daily.json. Run: python3 scripts/attention.py\n' + '\n'.join(bad))
+        print(f'attention: {len(want)} weeks and the summary match the daily counts, {len(peaks(want))} peaks')
         return
     write(WEEKLY, want)
-    print(f'{len(want)} weeks written, {len(peaks(want))} peaks')
+    doc = json.loads(SUMMARY.read_text(encoding='utf-8')) if SUMMARY.exists() else {}
+    write(SUMMARY, {**doc, **summary_part(days, want)})
+    print(f'{len(want)} weeks and summary.json written, {len(peaks(want))} peaks')
 
 
 if __name__ == '__main__':
