@@ -132,7 +132,7 @@ def families(c):
 # 'var' marks a variant or pre-standard version of a NIST scheme whose version no outside body has reviewed. Publicly
 # keys made before an upgrade on parameters that were later publicly broken, which nodes still verify so the coins can move,
 # are a separate flag (the 'broken' label), not a standard status.
-STATUSES = ('std', 'sel', 'var', 'hash', 'custom', 'none')
+STATUSES = ('std', 'sel', 'var', 'hash', 'nonstd', 'custom', 'none')
 SCHEME_NAMES = {'mldsa': 'ML-DSA', 'falcon': 'Falcon', 'slhdsa': 'SLH-DSA', 'xmss': 'XMSS', 'wots': 'WOTS+',
                 'other': None, 'none': None}
 
@@ -162,7 +162,7 @@ def schemes(c):
         elif any(w in text for w in ('xmss', 'wots', 'winternitz')):
             add('xmss', 'var')
         else:
-            add('other', 'custom')
+            add('other', 'nonstd')  # published, but outside NIST and the IETF (Raqcoin: Rainbow with its own parameters)
     if 'xmss' in chips:
         add('xmss', 'hash')
     if 'wots' in chips:
@@ -241,7 +241,7 @@ def algo_params(c, sizes):
     """Security level and reference sizes of the parameter sets the chain's algorithm text names.
     A project's own construction or variant is 'unassessed': we do not rate a scheme no outside body has reviewed."""
     st = standard_status(c)
-    if st in ('custom', 'var'):
+    if st in ('custom', 'var', 'nonstd'):
         return {'level': 'unassessed', 'params': []}
     if st == 'none':
         return {'level': None, 'params': []}
@@ -675,7 +675,7 @@ def evidence_flags(c, sch, block, xchk, rank):
     if c['stage'] < 4:
         return []
     sts = {st for _, st in sch}
-    f = [k for k in ('custom', 'var') if k in sts]
+    f = [k for k in ('custom', 'var', 'nonstd') if k in sts]
     if (c.get('audit') or {}).get('value') == 'none_found':
         f.append('noaudit')
     # only outside the top TOP_N: the largest chains have many independent explorers even where we read the foundation's endpoint
@@ -1180,11 +1180,11 @@ CSV_COLUMNS = ('id', 'name', 'ticker', 'group', 'kind', 'market_cap_rank', 'stag
                'data_version', 'data_checked')  # columns are only added at the end, never moved
 
 CSV_STATUS = {'std': 'nist_standard', 'sel': 'nist_selected', 'var': 'variant_not_reviewed', 'hash': 'stateful_hash_based',
-              'custom': 'own_construction', 'none': 'none'}
+              'nonstd': 'published_not_standard', 'custom': 'own_construction', 'none': 'none'}
 
 
 def status_csv(v):
-    return '; '.join(f"{SCHEME_NAMES[k] or 'own'}={CSV_STATUS[st]}" if SCHEME_NAMES.get(k) or st == 'custom' else CSV_STATUS[st]
+    return '; '.join(f"{SCHEME_NAMES[k] or 'own'}={CSV_STATUS[st]}" if SCHEME_NAMES.get(k) or st in ('custom', 'nonstd') else CSV_STATUS[st]
                      for k, st in v['schemes'])
 
 
@@ -1262,7 +1262,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
     lines += ['',
              '## Data (CC BY 4.0: use, republish and adapt, commercial use included, with the credit; no permission needed; see LICENSE)',
              f'- [chains.csv]({ORIGIN + base}data/chains.csv): one row per chain: stage, algorithm, default signature (post-quantum or classical), standard status per scheme '
-             f'(nist_standard, nist_selected, variant_not_reviewed, stateful_hash_based, own_construction, none), publicly_broken_parameters (yes when keys made before an upgrade use publicly broken parameters and nodes still verify them so their coins can move), NIST security level, coverage '
+             f'(nist_standard, nist_selected, variant_not_reviewed, stateful_hash_based, published_not_standard, own_construction, none), publicly_broken_parameters (yes when keys made before an upgrade use publicly broken parameters and nodes still verify them so their coins can move), NIST security level, coverage '
              f'(default, opt-in, testnet, none), how existing coins move (migration), audit of the post-quantum code, '
              f'post-quantum milestones with a primary source in the last 90 days and the latest one, network status, '
              f'post-quantum mainnet start date, the sentence the stage rests on and its source, the category, and the credit line to show (credit)',

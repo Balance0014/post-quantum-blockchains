@@ -2562,7 +2562,7 @@
     }
    },
    "flag_label": {
-    "custom": {
+    "nonstd": {
      "en": "Rainbow, own parameters",
      "zh": "Rainbow，自定参数"
     }

@@ -165,10 +165,11 @@
        "sel",
        "var",
        "hash",
+       "nonstd",
        "custom",
        "none"
       ],
-      "description": "std NIST standard, sel selected by NIST and not yet a standard, var a variant NIST has not reviewed, hash stateful hash-based, custom the project's own construction, none no scheme."
+      "description": "std NIST standard, sel selected by NIST and not yet a standard, var a variant NIST has not reviewed, hash stateful hash-based, nonstd a published scheme outside the NIST and IETF standards, custom the project's own construction, none no scheme."
      }
     }
    }

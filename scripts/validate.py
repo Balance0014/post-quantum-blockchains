@@ -300,7 +300,7 @@ def validate_chains():
             require(k in ('mldsa','falcon','slhdsa','xmss','wots','other'),f'scheme_label key is a scheme (mldsa, falcon, slhdsa, xmss, wots, other): {cid}')
             bilingual(lab,f'{cid}.scheme_label.{k}')
         for k,lab in (c.get('flag_label') or {}).items():
-            require(k in ('custom','var','noaudit','projdata'),f'flag_label key is an evidence flag (custom, var, noaudit, projdata): {cid}')
+            require(k in ('custom','var','nonstd','noaudit','projdata'),f'flag_label key is an evidence flag (custom, var, nonstd, noaudit, projdata): {cid}')
             bilingual(lab,f'{cid}.flag_label.{k}')
         if c.get('status_note') is not None:
             bilingual(c['status_note'],f'{cid}.status_note')
