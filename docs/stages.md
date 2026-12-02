@@ -9,10 +9,10 @@ The tracker rates what is live. It doesn't forecast when quantum computers might
 | Stage | Name | Reached when |
 | --- | --- | --- |
 | 0 | Nothing public | No public post-quantum research, roadmap or proposal from the core developers, the foundation or the main client teams. |
-| 1 | Research | Official research, a roadmap, an open proposal or prototype code from the core developers, the foundation or the main client teams exists, but nothing is merged into the official proposal repository yet. Proposals by outside contributors are shown on the timeline and do not set a stage. |
-| 2 | Formal proposal | A quantum-related protocol change is merged into the official proposal repository (BIP, EIP, ZIP and so on) at Draft status or later. A chain with no public proposal process counts a formal protocol specification published by its core team. A passing mention of a future quantum measure inside a proposal about something else does not count. |
-| 3 | Testnet | On the chain's official public testnet, holders can authorize a transfer with a post-quantum signature. |
-| 4 | Mainnet opt-in | On mainnet, holders can choose post-quantum protection for their funds at the protocol level. |
+| 1 | Research | Research, a roadmap, an open proposal or prototype code from the core developers, the foundation or the main client teams exists, but nothing is merged into the proposal repository yet. Proposals by outside contributors are shown on the timeline and do not set a stage. |
+| 2 | Proposal | A quantum-related protocol change is merged into the proposal repository (BIP, EIP, ZIP and so on) at Draft status or later. A chain with no public proposal process counts a protocol specification published by its core team. A passing mention of a future quantum measure inside a proposal about something else does not count. |
+| 3 | Testnet | On the chain's public testnet, holders can authorize a transfer with a post-quantum signature. |
+| 4 | Mainnet opt-in | On mainnet, holders can choose post-quantum signatures for their funds (on Starknet, through account classes; see rule 3). |
 | 5 | Default | New accounts use post-quantum signatures by default, or transfers require them. |
 
 Rules:
@@ -23,12 +23,26 @@ Rules:
 4. Plans and target dates are shown and never rated. When only the project's own documentation or announcements describe a feature, and no code, release or chain data confirms it, the stage is capped at 2 and the reason says so.
 5. Only a person changes a stage, and only with a primary-source milestone in `data/chains.json`. The weekly patrol never does.
 
+## What evidence each stage needs
+
+Node code means the software that validates blocks and transactions on the official network: the full node, validator client or runtime. An SDK, wallet library, explorer or document shows how to sign, not what the network accepts, so on its own it cannot confirm a stage 3 to 5 feature.
+
+| Stage | What must be shown | What counts as proof | Not enough on its own |
+| --- | --- | --- | --- |
+| 1 Research | Post-quantum research, a roadmap, an open proposal or prototype code from the core developers, the foundation or the main client teams | A link to it and the author's role | Work by outside contributors |
+| 2 Proposal | A quantum-related protocol change merged into the proposal repository at Draft or later; with no proposal process, a protocol specification from the core team | The merged file, pinned to a commit | An open pull request; a passing mention inside another proposal |
+| 3 Testnet | Holders can authorize a transfer with a post-quantum signature on the public testnet | Node code or an official release with the feature, plus testnet data showing it is switched on (a protocol setting or enacted proposal read from the chain, or a post-quantum-signed transaction in an explorer) | A blog post, an SDK or a demo |
+| 4 Mainnet opt-in | The same on mainnet, with a way for holders to choose it at the protocol level: an address type, a key type, or on a chain where every account is a contract, an account class | Node code or a release, plus the activation on mainnet (height, protocol version or chain setting), or a post-quantum-signed mainnet transaction | Testnet only; wallets, vaults or contracts by third parties (rule 3) |
+| 5 Default | Stage 4, plus: transfers require post-quantum signatures, or the official wallet creates post-quantum addresses for new wallets by default | The consensus rule, or the official wallet's code | A README or website that says "default" |
+
+"Default" means what the protocol or the official wallet does for a new wallet, not how many holders have moved. A chain whose wallet still makes classical addresses unless asked, with a post-quantum option, is stage 4 (Q-BitX). To ask for a higher stage, open a correction with the links above.
+
 ## Evidence grades
 
 | Grade | What counts | What it can do |
 | --- | --- | --- |
-| Primary source | Running code, releases, chain parameters read from an official endpoint, the official proposal repository | Can set a stage |
-| Official claim | Project websites, blogs, roadmaps | Shown on the timeline as a plan |
+| Primary source | Running code, releases, chain parameters read from the chain, the proposal repository | Can set a stage |
+| Project's own claim | Project websites, blogs, roadmaps | Shown on the timeline as a plan |
 | Unverified | Media, third parties, social posts | Listed apart until a primary source confirms it |
 
 Every date is the day the event happened, in UTC, not the day we read about it. When an entry records our own check (for example, "no post-quantum proposal in the repository" or a block height read from an explorer), it is dated on the check day and marked **checked**, and it is left out of the monthly milestone chart. A data source run by the project itself, or by its community, is labelled as such on the chain page.
@@ -44,11 +58,11 @@ The stage answers one question. The table and chain pages add the dimensions bel
 | Design | Post-quantum native (the current mainnet has signed post-quantum by default since genesis), added later (launched with classical signatures, post-quantum signatures now run on a public testnet or mainnet: stage 3 and up), or not yet (stage 0 to 2) | `kind` and the stage | Each review | A chain relaunched from a new genesis counts as native from that genesis |
 | Evidence boundary | Tags beside a stage 4 or 5 rating: own construction, variant not reviewed, no audit found, and no independent network data (outside the top `TOP_N`, where the only block data we read comes from the project's own node or explorer) | Standard status, `audit` and `network` in `chains.json` | Each review | The stage is unchanged; the tags show where the evidence stops |
 | Coverage | Whether new accounts get post-quantum signatures by default, can opt in on mainnet, only on a testnet, or not at all | Follows the stage (5, 4, 3, below 3) | Each review | Says nothing about coins already held under old keys; see migration |
-| Migration | How coins under classical keys reach post-quantum protection: native (none exist), available, testnet, planned, none or unknown | `migration` in `chains.json`, with a primary source or official claim | Each review, stage 2 and up | A plan is recorded as planned even when its date is set |
+| Migration | How coins under classical keys move to post-quantum keys: native (none exist), available, testnet, planned, none or unknown | `migration` in `chains.json`, with a primary source or the project's own claim | Each review, stage 2 and up | A plan is recorded as planned even when its date is set |
 | Audit | Whether an outside firm published a report whose scope covers the post-quantum signature code now live: audited, partial (scope or version does not match), none found, unknown | `audit` in `chains.json`, with the report or the place we looked | Each review, stage 3 and up | Self-reviews, bug bounties and proofs of an upstream library are not audits; "none found" means we did not find one |
 | Exposure | Coins behind public keys already visible on chain | `exposure` in `chains.json`, only where published research gives a figure | When new research appears | Estimates differ by method; we show one published figure with its date and name the others |
 | Post-quantum progress | Post-quantum events with a primary source dated in the 90 days before the check date, and the newest such event. Counted: the core team opens or merges a post-quantum proposal in the official process; the official client merges post-quantum code; a testnet or mainnet turns on or changes a post-quantum scheme; an official release whose notes include a post-quantum change; an audit report of the post-quantum code; the mainnet launch of a post-quantum native chain. Not counted: ordinary releases, comments and statements, target dates and roadmaps, checks that found nothing new, proposals by outside contributors, and changes that touch only validators, not holders' signatures | Milestones in `chains.json`; an entry that does not count has `progress: false` and is shown greyed on the timeline | Each review | Counts what we recorded, not all work in progress; our own checks are left out |
-| On mainnet since | The day post-quantum signatures became usable on the current mainnet | `pq_mainnet_since` in `chains.json` | Each review, stage 4 and up | Left blank rather than guessed when no source gives the date |
+| On mainnet since | The day the current mainnet first offered post-quantum signatures | `pq_mainnet_since` in `chains.json` | Each review, stage 4 and up | Left blank rather than guessed when no source gives the date |
 | Code activity | Commits to the main repository's default branch in 90 days, leaving out `[bot]` authors | GitHub API, weekly patrol | Weekly | Background only: counts every kind of change, not post-quantum work |
 
 We do not count commits by keyword. Words like "quantum" or "dilithium" match renames, dependency bumps and comments as easily as real work, miss work described in other words, and reward projects that write more commit messages. Post-quantum progress is counted from sourced milestones instead.
@@ -112,12 +126,12 @@ Public RPCs often sit behind load balancers, and a lagging node can answer with 
 | Hash-based · not a standard on its own | A one-time signature such as WOTS+, a building block of standards like XMSS |
 | Not a NIST standard | Not standardized by NIST or the IETF |
 | Custom construction | Designed by the project itself, without an outside standard |
-| Keys made before the upgrade use broken parameters | Keys made before an upgrade use a parameter set that was later publicly broken. Nodes still verify their signatures so those coins can move, so coins left on old keys are at risk until they move to new keys. The chain page names the parameters. A chain whose nodes no longer accept such keys does not get this label |
+| Old parameters broken | An earlier parameter set was broken; keys made with it still use it. The chain page names the parameters. A chain whose nodes no longer accept such keys does not get this label |
 | No post-quantum scheme yet | The chain has no post-quantum signature scheme |
 
 ### On the algorithm map
 
-The map groups each scheme a chain uses by NIST's mathematical family and colours it by NIST status. Families: lattice-based, hash-based (stateless or stateful), multivariate, code-based, isogeny-based, MPC-in-the-Head and symmetric-based; families with no listed chain are left out. A project's own construction sits in the family it is built on, and a variant of a NIST scheme has a dashed outline.
+The map groups each scheme a chain uses by NIST's mathematical family and colors it by NIST status. Families: lattice-based, hash-based (stateless or stateful), multivariate, code-based, isogeny-based, MPC-in-the-Head and symmetric-based; families with no listed chain are left out. A project's own construction sits in the family it is built on, and a variant of a NIST scheme has a dashed outline.
 
 | Status | Meaning |
 | --- | --- |
@@ -157,7 +171,7 @@ The map groups each scheme a chain uses by NIST's mathematical family and colour
 
 ## How it stays current
 
-- **Weekly**, every Monday at 01:00 UTC, [`.github/workflows/patrol.yml`](../.github/workflows/patrol.yml) runs the patrol and proposes the new data in a pull request. A person checks each change against its source before merging.
+- **Weekly**, every Monday at 01:00 UTC, [`.github/workflows/patrol.yml`](../.github/workflows/patrol.yml) runs the patrol and proposes the new data in a pull request. A person checks each change against its source before merging. If a scheduled run fails, [`.github/workflows/ops-alert.yml`](../.github/workflows/ops-alert.yml) opens an issue labelled `ops` (one per workflow, later failures add a comment) and closes it after the next successful run.
 - **Monthly**, on the first Monday, the patrol also refreshes the market-cap list and opens a re-check issue: every row is checked against its sources, `last_reviewed` is updated, and any coin new to the top `TOP_N` is classified.
 - **On every change**, CI checks ten facts in [`data/golden.json`](../data/golden.json) that were checked by hand against pinned primary sources (for example Algorand's consensus version 42, NEAR's protocol version 85 and Raqcoin's default key configuration 274). An edit that drops or contradicts one fails, and [`scripts/golden.py`](../scripts/golden.py) `--online` confirms that each pinned source still shows its fact.
 - **Any time**, anyone can [report a correction](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=correction.yml) or [submit a project](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=new-project.yml) with primary sources. The automatic reply comes at once, a maintainer replies within 2 days, and a decision usually comes within 3 days.

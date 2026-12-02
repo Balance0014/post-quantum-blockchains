@@ -161,6 +161,14 @@
   "q-bitx": {
    "date": "2026-12-02",
    "version": "0.6.0"
+  },
+  "pqch": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "verona": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
   }
  },
  "changes": {

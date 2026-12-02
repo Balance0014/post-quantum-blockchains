@@ -12,6 +12,16 @@ two days. This script never calls X: it only merges count files someone else fet
                                                         merge new day counts (X's counts response, one file per
                                                         language: all, en, zh in that order; a date already present
                                                         is replaced), then rebuild the weekly table
+  python3 scripts/attention.py --merge grok.json [--dry-run]
+                                                        merge Grok's reply (one JSON with all, en, zh, ai_only and
+                                                        ai_only_en as [{date, count}], see grok/约定/search.md): only
+                                                        complete UTC days (before the run's UTC date, not marked
+                                                        partial); the same day's ai_only is subtracted from all and
+                                                        ai_only_en from en (posts the query's AI clause matched with no
+                                                        quantum word); days already present are replaced and every one
+                                                        that moves by more than 1% is listed; then the weekly table and
+                                                        summary.json are rebuilt, zh text with full-width punctuation.
+                                                        --dry-run prints the comparison and writes nothing
   python3 scripts/attention.py --check                  exit 1 if x_weekly.json or summary.json does not match x_daily.json
 
 Weeks start on Monday. A week is complete when it has all 7 days. Weeks listed in data/attention/flags.json (spam
@@ -25,6 +35,7 @@ average of the last 52 complete unflagged weeks and every such week since 2018.
 import argparse
 import datetime as dt
 import json
+import re
 import statistics
 import sys
 from pathlib import Path
@@ -32,7 +43,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DIR = ROOT / 'data' / 'attention'
 DAILY, WEEKLY, FLAGS, SUMMARY = DIR / 'x_daily.json', DIR / 'x_weekly.json', DIR / 'flags.json', DIR / 'summary.json'
-LAST7_KEYS = ('from', 'to', 'all', 'en', 'zh', 'other', 'vs_prev7_pct', 'vs_52w_avg_x', 'vs_base8_x', 'rank_among_weeks', 'weeks_ranked')
+LAST7_KEYS = ('from', 'to', 'all', 'en', 'zh', 'other', 'vs_prev7_pct', 'vs_52w_avg_x', 'vs_base8_x', 'rank_among_weeks', 'rank_week', 'weeks_ranked')
 PEAK_RATIO, PEAK_MIN = 2, 1500
 
 
@@ -77,8 +88,9 @@ def weekly(days, flags=None):
 
 def last7(days, weeks):
     """The headline numbers: the last 7 days in the data (not a calendar week) against the 7 days before, against the
-    average and the median of the last 52 and 8 complete unflagged weeks, and their rank among every such week (1 + the
-    number of weeks with more posts)."""
+    average and the median of the last 52 and 8 complete unflagged weeks. The rank is that of the latest complete unflagged
+    Monday-Sunday week (rank_week, its Monday) among every such week (1 + the number of weeks with more posts), the same
+    figure the attention page shows; the last 7 days are not ranked, as they are not a calendar week."""
     cur, prev = days[-7:], days[-14:-7]
     s = {k: sum(x[k] for x in cur) for k in ('all', 'en', 'zh', 'other')}
     p = sum(x['all'] for x in prev)
@@ -87,7 +99,8 @@ def last7(days, weeks):
     return {'from': cur[0]['date'], 'to': cur[-1]['date'], **s, 'prev7': p, 'vs_prev7_pct': round((s['all'] / p - 1) * 100, 1),
             'avg52': round(avg52), 'vs_52w_avg_x': round(s['all'] / avg52, 2),
             'vs_base8_x': round(s['all'] / statistics.median(w['all'] for w in full[-8:]), 2),
-            'rank_among_weeks': 1 + sum(1 for w in full if w['all'] > s['all']), 'weeks_ranked': len(full)}
+            'rank_among_weeks': 1 + sum(1 for w in full if w['all'] > full[-1]['all']), 'rank_week': full[-1]['week'],
+            'weeks_ranked': len(full)}
 
 
 def peaks(weeks):
@@ -147,6 +160,99 @@ def merge(files):
     print(f'{len(a)} days merged, {len(doc["days"])} in all, last {doc["end"]}')
 
 
+def fix_zh(t):
+    """Full-width punctuation in Chinese text; commas and colons inside numbers (1,500 and 12:30) stay as they are."""
+    t = re.sub(r'(?<!\d),|,(?!\d)', '，', t)
+    t = re.sub(r'(?<!\d):|:(?!\d)', '：', t)
+    return t.replace(';', '；').replace('(', '（').replace(')', '）')
+
+
+def zh_punct(o):
+    """fix_zh on every string held under a 'zh' key, however deep."""
+    if isinstance(o, dict):
+        return {k: (fix_zh(v) if k == 'zh' and isinstance(v, str) else zh_punct(v)) for k, v in o.items()}
+    if isinstance(o, list):
+        return [zh_punct(x) for x in o]
+    return o
+
+
+def grok_days(r, now=None):
+    """{date: {all, en, zh, ai_only, ai_only_en}} for the complete UTC days of a Grok reply, plus the dates left out and
+    why. A day is complete when it is before the UTC date the run was made (run_at) and not marked partial (partial: true
+    on the day's row, or its date in a top-level "partial" list)."""
+    run = dt.datetime.fromisoformat(r['run_at'].replace('Z', '+00:00')) if r.get('run_at') else (now or dt.datetime.now(dt.timezone.utc))
+    today = run.astimezone(dt.timezone.utc).date().isoformat()
+    cols = {k: {x['date']: x['count'] for x in r.get(k) or []} for k in ('all', 'en', 'zh', 'ai_only', 'ai_only_en')}
+    partial = {x['date'] for k in cols for x in r.get(k) or [] if x.get('partial')} | set(r.get('partial') or [])
+    for k in ('all', 'en', 'zh'):
+        if not cols[k]:
+            sys.exit(f'the reply has no "{k}" counts')
+    if not (set(cols['all']) == set(cols['en']) == set(cols['zh'])):
+        sys.exit('all, en and zh must cover the same days')
+    out, skipped = {}, {}
+    for d in sorted(cols['all']):
+        if d >= today:
+            skipped[d] = 'not over yet (UTC)'
+        elif d in partial:
+            skipped[d] = 'marked partial'
+        else:
+            out[d] = {k: cols[k].get(d, 0) for k in cols}
+    return out, skipped
+
+
+def clean_day(d, x):
+    """One day as the site counts it: the posts that matched only the AI clause are taken out of all (and, in English, out
+    of en), en is never below zero and all is never below en plus zh."""
+    e = max(x['en'] - x['ai_only_en'], 0)
+    a = max(x['all'] - x['ai_only'], e + x['zh'])
+    return {'date': d, 'all': a, 'en': e, 'zh': x['zh'], 'other': a - e - x['zh']}
+
+
+def merge_grok(path, now=None, dry=False):
+    """Merge one Grok reply into x_daily.json and fix the cleaning counts in summary.json; the caller rebuilds the rest."""
+    doc = load_daily()
+    by = {x['date']: x for x in doc['days']}
+    got, skipped = grok_days(json.loads(Path(path).read_text(encoding='utf-8')), now)
+    if not got:
+        sys.exit('no complete day in the reply: ' + (', '.join(f'{d} ({w})' for d, w in skipped.items()) or 'it has no days'))
+    first, last = min(got), max(got)
+    if first > (dt.date.fromisoformat(doc['end']) + dt.timedelta(days=1)).isoformat():
+        sys.exit(f'a gap: the data ends {doc["end"]} and the reply starts {first}')
+    dates = [(dt.date.fromisoformat(first) + dt.timedelta(days=i)).isoformat() for i in range((dt.date.fromisoformat(last) - dt.date.fromisoformat(first)).days + 1)]
+    if set(dates) != set(got):
+        sys.exit('the complete days are not one run of consecutive days: ' + ', '.join(sorted(set(dates) - set(got))) + ' missing')
+    diff, removed = [], 0
+    for d in dates:
+        new = clean_day(d, got[d])
+        old = by.get(d)
+        if old:
+            diff.append((d, old['all'], new['all']))
+        else:
+            removed += got[d]['ai_only']  # the cleaning count only grows for days not counted before
+        by[d] = new
+    for d, w in skipped.items():
+        print(f'left out {d}: {w}')
+    print(f'{len(dates)} complete days ({first} to {last}): {len(dates) - len(diff)} new, {len(diff)} replaced')
+    big = [(d, o, n) for d, o, n in diff if o and abs(n - o) / o > 0.01]
+    for d, o, n in big:
+        print(f'  {d}: now {o:,}, reply gives {n:,} ({(n - o) / o * 100:+.1f}%)')
+    print(f'{len(big)} of {len(diff)} replaced days differ by more than 1%')
+    if dry:
+        return
+    doc['days'] = [by[d] for d in sorted(by)]
+    doc['end'] = doc['days'][-1]['date']
+    write(DAILY, doc)
+    if removed and SUMMARY.exists():
+        sm = json.loads(SUMMARY.read_text(encoding='utf-8'))
+        c = sm.get('cleaning') or {}
+        if 'ai_only_removed' in c:
+            was, now_n = c['ai_only_removed'], c['ai_only_removed'] + removed
+            c['ai_only_removed'] = now_n
+            c['en'] = c['en'].replace(f'Removed {was:,} posts that matched only the query', f'Removed {now_n:,} posts that matched only the query')
+            c['zh'] = c['zh'].replace(f'全文没有任何量子词的 {was:,} 条', f'全文没有任何量子词的 {now_n:,} 条')
+            write(SUMMARY, zh_punct(sm))
+
+
 def summary_part(days, weeks):
     """The part of summary.json computed from the counts: what the page headline, the home card and the chart images show."""
     l7 = last7(days, weeks)
@@ -162,11 +268,19 @@ def summary_errors(days, weeks):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--merge', nargs=3, metavar=('ALL', 'EN', 'ZH'))
+    ap.add_argument('--merge', nargs='+', metavar='FILE', help='one Grok reply, or X counts files for all, en, zh')
+    ap.add_argument('--dry-run', action='store_true', help='with a Grok reply: only show the comparison')
     ap.add_argument('--check', action='store_true')
     a = ap.parse_args()
     if a.merge:
-        merge(a.merge)
+        if len(a.merge) == 1:
+            merge_grok(a.merge[0], dry=a.dry_run)
+            if a.dry_run:
+                return
+        elif len(a.merge) == 3:
+            merge(a.merge)
+        else:
+            sys.exit('--merge takes one Grok reply, or three X counts files (all, en, zh)')
     days = load_daily()['days']
     want = weekly(days)
     if a.check:
@@ -176,11 +290,14 @@ def main():
         bad = summary_errors(days, want)
         if bad:
             sys.exit('data/attention/summary.json does not match x_daily.json. Run: python3 scripts/attention.py\n' + '\n'.join(bad))
+        l7, lw = json.loads(SUMMARY.read_text(encoding='utf-8'))['last7'], [w for w in want if normal(w)][-1]
+        if (l7['rank_among_weeks'], l7['rank_week']) != (lw['rank'], lw['week']):  # the page, llms.txt and summary.json give one rank
+            sys.exit(f"summary.json ranks the week of {l7['rank_week']} #{l7['rank_among_weeks']}; x_weekly.json ranks the latest complete week ({lw['week']}) #{lw['rank']}")
         print(f'attention: {len(want)} weeks and the summary match the daily counts, {len(peaks(want))} peaks')
         return
     write(WEEKLY, want)
     doc = json.loads(SUMMARY.read_text(encoding='utf-8')) if SUMMARY.exists() else {}
-    write(SUMMARY, {**doc, **summary_part(days, want)})
+    write(SUMMARY, zh_punct({**doc, **summary_part(days, want)}))
     print(f'{len(want)} weeks and summary.json written, {len(peaks(want))} peaks')
 
 

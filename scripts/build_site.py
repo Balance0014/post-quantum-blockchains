@@ -11,6 +11,7 @@ runs it once in Node (scripts/site/prerender.js) so the HTML is complete before 
 Usage: python3 scripts/build_site.py [--out _site] [--base /post-quantum-blockchains/]
 """
 import argparse
+import base64
 import embeds
 import schema_check
 from rank import TOP_N
@@ -42,19 +43,41 @@ REPO = 'https://github.com/Balance0014/post-quantum-blockchains'
 CF_BEACON = ("<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
              "data-cf-beacon='{\"token\": \"864a6a5a690f49be899d62178ee9ff52\"}'></script><!-- End Cloudflare Web Analytics -->")
 ORIGIN = 'https://balance0014.github.io'
+
+
+def csp_meta(page, analytics):
+    """A <meta> Content-Security-Policy for one built page: it allows exactly what the page loads. Own files; the two Google Fonts
+    hosts; inline styles (the first screen's rules, and style="" values the pages set); the page's own inline scripts and inline
+    event handlers, each by its SHA-256 hash, so no other inline script can run; and, with --analytics, the Cloudflare Web
+    Analytics script and its beacon address. (A meta policy cannot set frame-ancestors; GitHub Pages sends no headers.)"""
+    def h(text):
+        return "'sha256-" + base64.b64encode(hashlib.sha256(text.encode('utf-8')).digest()).decode() + "'"
+    blocks = [m.group(2) for m in re.finditer(r'<script(?![^>]*\bsrc=)([^>]*)>(.*?)</script>', page, re.S) if 'ld+json' not in m.group(1)]
+    attrs = [html.unescape(m.group(1)) for m in re.finditer(r'\son(?:load|error|click|change|input|submit)="([^"]*)"', page)]
+    scripts = ["'self'", "'unsafe-hashes'" if attrs else '', *sorted({h(b) for b in blocks} | {h(a) for a in attrs}),
+               'https://static.cloudflareinsights.com' if analytics else '']
+    rules = [("default-src", "'none'"), ("script-src", ' '.join(x for x in scripts if x)),
+             ("style-src", "'self' 'unsafe-inline' https://fonts.googleapis.com"), ("font-src", "https://fonts.gstatic.com"),
+             ("img-src", "'self' data: blob:"), ("connect-src", "'self' https://cloudflareinsights.com" if analytics else "'self'"),
+             ("manifest-src", "'self'"), ("base-uri", "'self'"), ("form-action", "'self'"), ("object-src", "'none'")]
+    return '<meta http-equiv="Content-Security-Policy" content="' + '; '.join(f'{k} {v}' for k, v in rules) + '">'
+
+
+def add_csp(page, analytics):
+    return page.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + csp_meta(page, analytics), 1)
 PUBLIC_BASE = '/post-quantum-blockchains/'  # where the public site is served; data files link to the site at ORIGIN + PUBLIC_BASE
 
 CHIPS = {
     'fips204': {'tone': 'std', 'en': 'ML-DSA · NIST FIPS 204', 'zh': 'ML-DSA · NIST 标准 FIPS 204'},
     'fips205': {'tone': 'std', 'en': 'SLH-DSA · NIST FIPS 205', 'zh': 'SLH-DSA · NIST 标准 FIPS 205'},
-    'falcon': {'tone': 'std', 'en': 'Falcon · NIST-selected (FN-DSA)', 'zh': 'Falcon · NIST 选定（FN-DSA）'},
+    'falcon': {'tone': 'std', 'en': 'Falcon · NIST-selected (FIPS 206 in development)', 'zh': 'Falcon · NIST 选定（FIPS 206 制定中）'},
     'xmss': {'tone': 'std', 'en': 'XMSS · IETF RFC 8391, NIST SP 800-208', 'zh': 'XMSS · IETF 标准 RFC 8391、NIST SP 800-208'},
     'family': {'tone': 'fam', 'en': 'NIST family · pre-standard version or parameters not reviewed', 'zh': 'NIST 同族 · 标准前版本或参数未核'},
     'sphincs': {'tone': 'fam', 'en': 'SPHINCS+ · basis of SLH-DSA', 'zh': 'SPHINCS+ · SLH-DSA 的前身'},
     'wots': {'tone': 'warn', 'en': 'Hash-based · not a standard on its own', 'zh': '哈希签名 · 单独使用无对应标准'},
     'nonstd': {'tone': 'warn', 'en': 'Not a NIST standard', 'zh': '非 NIST 标准'},
     'custom': {'tone': 'warn', 'en': 'Custom construction', 'zh': '项目自研构造'},
-    'broken': {'tone': 'warn', 'en': 'Keys made before the upgrade use broken parameters', 'zh': '升级前的旧密钥参数已被攻破'},
+    'broken': {'tone': 'warn', 'en': 'Old parameters broken', 'zh': '旧参数已被攻破'},
     'none': {'tone': 'fam', 'en': 'No post-quantum scheme yet', 'zh': '尚无抗量子方案'},
 }
 
@@ -132,7 +155,7 @@ def families(c):
 # 'var' marks a variant or pre-standard version of a NIST scheme whose version no outside body has reviewed. Publicly
 # keys made before an upgrade on parameters that were later publicly broken, which nodes still verify so the coins can move,
 # are a separate flag (the 'broken' label), not a standard status.
-STATUSES = ('std', 'sel', 'var', 'hash', 'custom', 'none')
+STATUSES = ('std', 'sel', 'var', 'hash', 'nonstd', 'custom', 'none')
 SCHEME_NAMES = {'mldsa': 'ML-DSA', 'falcon': 'Falcon', 'slhdsa': 'SLH-DSA', 'xmss': 'XMSS', 'wots': 'WOTS+',
                 'other': None, 'none': None}
 
@@ -162,7 +185,7 @@ def schemes(c):
         elif any(w in text for w in ('xmss', 'wots', 'winternitz')):
             add('xmss', 'var')
         else:
-            add('other', 'custom')
+            add('other', 'nonstd')  # published, but outside NIST and the IETF (Raqcoin: Rainbow with its own parameters)
     if 'xmss' in chips:
         add('xmss', 'hash')
     if 'wots' in chips:
@@ -174,7 +197,7 @@ def schemes(c):
     return out
 
 
-# The algorithm map sorts each scheme into NIST's mathematical family and colours it by its NIST status (the
+# The algorithm map sorts each scheme into NIST's mathematical family and colors it by its NIST status (the
 # NIST record as of 2026-11-28: FIPS 204 and 205 final since 2024-08-13; FN-DSA selected, FIPS 206 in development;
 # SP 800-208 final since 2020-10-29 for LMS and XMSS; the additional-signature call in round 3 since 2026-05-14).
 # A variant keeps the status of the scheme it varies, with a mark that NIST has not reviewed this version.
@@ -241,7 +264,7 @@ def algo_params(c, sizes):
     """Security level and reference sizes of the parameter sets the chain's algorithm text names.
     A project's own construction or variant is 'unassessed': we do not rate a scheme no outside body has reviewed."""
     st = standard_status(c)
-    if st in ('custom', 'var'):
+    if st in ('custom', 'var', 'nonstd'):
         return {'level': 'unassessed', 'params': []}
     if st == 'none':
         return {'level': None, 'params': []}
@@ -316,8 +339,8 @@ LOGO_BARS = ''.join(f'<rect x="{6 + i * 3.4:.1f}" y="{25 - (i + 1) * 3}" width="
 LOGO_SVG = f'<svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#1c1630"/>{LOGO_BARS}</svg>'
 
 
-STAGE_NAMES = {'en': ['Nothing public', 'Research', 'Formal proposal', 'Testnet', 'Mainnet opt-in', 'Default'],
-               'zh': ['无公开进展', '仅有研究', '已有正式提案', '仅限测试网', '主网可选用', '默认抗量子']}
+STAGE_NAMES = {'en': ['Nothing public', 'Research', 'Proposal', 'Testnet', 'Mainnet opt-in', 'Default'],
+               'zh': ['无公开进展', '研究阶段', '已有提案', '仅限测试网', '主网可选用', '默认抗量子签名']}
 
 KIND_ZH = {
     'algorithm specification or reference implementation': '算法规范或参考实现', 'attack reproduction': '攻击复现',
@@ -340,15 +363,15 @@ TEXT = {
            'method_desc': 'The six stages, the rating rules, the network checks with their thresholds, the algorithm labels, the evidence grades and every data field with its source and script.',
            'data_title': 'Data, API and embeds · Post-Quantum Blockchains',
            'arch_title': 'Data version {v}: the charts as published', 'arch_desc': 'The charts and chain share images published with data version {v} on {d}, unchanged, with the data files of that version.',
-           'vf_title': 'Check a chart ID', 'vf_desc': 'Enter the chart ID printed on one of our images to see the original we published and compare.',
-           'data_desc': 'Download the data, read it as a JSON API, embed a live badge or card for any chain, and see the license: CC BY 4.0; use and republish the data, commercial use included, with the credit, no permission needed.',
+           'vf_title': 'Check a chart or screenshot ID', 'vf_desc': 'Enter the ID printed on one of our charts, share cards or chain-page blocks to open the original we published and compare.',
+           'data_desc': 'Download the data, read it as a JSON API, embed a live badge or card for any chain, and see the license. CC BY 4.0: free to republish with credit.',
            'changes_title': 'This week in post-quantum blockchains · Post-Quantum Blockchains',
            'feed_title': 'This week in post-quantum blockchains',
            'feed_item': lambda a, b, n, m: f"{a} to {b}: {n} change{'' if n == 1 else 's'}, {'no stage changes' if m == 0 else str(m) + ' stage change' + ('' if m == 1 else 's')}",
            'changes_desc': 'What the weekly patrol found: new releases, proposal status changes, network status changes and stage changes, each with its source.',
            'notes_title': 'Notes: what the big news means for post-quantum chains · Post-Quantum Blockchains',
-           'att_title': 'Quantum attention: posts on X about the quantum threat to crypto and about post-quantum cryptography, week by week · Post-Quantum Blockchains',
-           'att_desc': 'Posts on X about the quantum threat to crypto and about post-quantum cryptography, counted every day since 2018 from X’s official counts, with the peaks and what happened at the same time. Free to cite with the credit.',
+           'att_title': 'Quantum attention: posts on X mentioning quantum and crypto keywords, week by week · Post-Quantum Blockchains',
+           'att_desc': 'Posts on X mentioning quantum and crypto keywords, counted every day since 2018 from X’s official counts, with the peaks and what happened at the same time. CC BY 4.0: free to republish with credit.',
            'notes_desc': 'Written only when something big happens. Each note answers the question people are asking, from our data and primary sources.',
            'x_title': 'What blockchains say about their quantum plans on X · Post-Quantum Blockchains',
            'x_desc': 'Every post on X we have recorded, newest first, by official accounts and people with a public identity around each chain, about its post-quantum plans. Every original post opened and checked; claims only, they never change a stage.',
@@ -360,29 +383,31 @@ TEXT = {
            'about_desc': 'Who builds and reviews the tracker, how chains are rated, how it is funded, what the author discloses and how to reach us.',
            'disc_title': 'Disclaimer · Post-Quantum Blockchains',
            'disc_desc': 'What the tracker is and is not: a record of what is live, checked against primary sources. Not investment advice, not a security rating and not a forecast.',
+           'ms_title_t': 'When post-quantum signatures reached mainnet: milestone timeline · Post-Quantum Blockchains',
+           'ms_desc': 'Which blockchains have post-quantum signatures on mainnet and since when, how long each has run, and every proposal, testnet and mainnet milestone by month, from primary sources.',
            'dz_title_t': 'Who designed the post-quantum signature schemes · Post-Quantum Blockchains',
            'dz_desc': 'Look up a name in NIST\'s public record of post-quantum signature submissions: the standards and their author teams, and every other submission by how far it got.',
-           'of_title_t': 'Official post-quantum timeline · Post-Quantum Blockchains',
+           'of_title_t': 'Government post-quantum deadlines · Post-Quantum Blockchains',
            'of_desc': 'NIST\'s final transition plan (IR 8547) disallows ECDSA-type signatures in US federal systems after 2035. Each country\'s deadlines, with the original sentence and a link.'},
     'zh': {'brand': '抗量子区块链进度表', 'title_tail': ' · 抗量子区块链进度表', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'gh': '数据在 GitHub', 'check': '查一个币', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
-           'home_title': '抗量子区块链进度表：哪些链已经能用抗量子签名',
+           'home_title': '抗量子区块链进度表：哪些链主网已有抗量子签名',
            'home_desc': '比特币能抗量子吗？逐条核对出处的抗量子进度表，覆盖需要升级的链（含 CoinGecko 前 200 里的）和原生抗量子链，收录 {n} 条，每条评 0 到 5 档；网络数据每周巡查，出处每月重核。',
            'chain_title': '{name}{sp}能抗量子吗？抗量子进展、出处和核对日期',
-           'chain_q': '{name}{sp}能抗量子吗？', 'og_alt_card': '{name}：{s} 档 · {sn}。出处核对于 {d} · 抗量子区块链进度表，作者 @balance0014', 'og_alt': '抗量子区块链进度表：{n} 条链按 0 到 5 档评定，每条都对照原始出处核对。',
+           'chain_q': '{name}{sp}能抗量子吗？', 'og_alt_card': '{name}：{s} 档 · {sn}。出处核对于 {d} · 抗量子区块链进度表，作者 @balance0014', 'og_alt': '抗量子区块链进度表：{n} 条链按 0 到 5 档评定，每条都对照出处核对。',
            'method_title': '评档方法 · 抗量子区块链进度表',
            'method_desc': '六个档位、评档规则、网络核查及其时限、算法标签、证据分级，以及每个数据字段的来源和脚本。',
            'data_title': '数据、接口和嵌入 · 抗量子区块链进度表',
            'arch_title': '数据版本 {v}：发布时的原版图', 'arch_desc': '{d} 随数据版本 {v} 发布的图表和各链分享图，原样保存，附当时的数据文件。',
-           'vf_title': '核对图号', 'vf_desc': '输入我们图片上印的图号，就能看到我们发布的原版，对照有没有被改过。',
-           'data_desc': '下载数据、按 JSON 接口读取、给任意一条链嵌入实时更新的徽章或卡片，以及授权说明：CC BY 4.0；引用、转载、商用都可以，注明出处即可，不用申请。',
+           'vf_title': '核对图或截图的编号', 'vf_desc': '输入我们的图、分享卡或链页档位块上印的编号，打开发布的原件，对照有没有被改过。',
+           'data_desc': '下载数据、按 JSON 接口读取、给任意一条链嵌入实时更新的徽章或卡片，以及授权说明。CC BY 4.0：注明出处即可转载。',
            'changes_title': '本周抗量子进展 · 抗量子区块链进度表',
            'feed_title': '本周抗量子进展',
            'feed_item': lambda a, b, n, m: f"{a} 至 {b}：本期 {n} 条变化，{'没有链调整档位' if m == 0 else f'{m} 条链调整了档位'}",
            'changes_desc': '每周巡查发现的变化：新发布版本、提案状态、网络状态和档位调整，每条都附出处。',
            'notes_title': '事件解读：大事对抗量子链意味着什么 · 抗量子区块链进度表',
-           'att_title': '量子热度：X 上讨论量子威胁加密货币和抗量子密码的帖子，按周 · 抗量子区块链进度表',
-           'att_desc': 'X 上讨论量子威胁加密货币和抗量子密码的帖子，2018 年起逐日统计，来自 X 官方计数，标出高峰和同期发生的事。注明出处即可引用。',
-           'notes_desc': '只在出了大事时写。每篇回答大家正在问的那个问题，用我们的数据和一手出处作答。',
+           'att_title': '量子热度：X 上提到量子和加密关键词的帖子，按周 · 抗量子区块链进度表',
+           'att_desc': 'X 上提到量子和加密关键词的帖子，2018 年起逐日统计，来自 X 官方计数，标出高峰和同期发生的事。CC BY 4.0：注明出处即可转载。',
+           'notes_desc': '只在出了大事时写。每篇回答大家正在问的那个问题，用我们的数据和出处作答。',
            'x_title': '各条链在 X 上怎么谈抗量子 · 抗量子区块链进度表',
            'x_desc': '各条链的官方号和有公开身份的人在 X 上谈抗量子计划的帖子，收录以来全部列出、新的在上，每条都打开原帖核对；只算说法，不改变档位。',
            'nf_title': '页面不存在 · 抗量子区块链进度表', 'nf_h': '这个页面不存在。', 'nf_p': '链接可能已经过时，或者这条链用的是另一个名字。可以在表格里搜索，或者从总览开始。',
@@ -392,10 +417,12 @@ TEXT = {
            'about_title': '关于我们 · 抗量子区块链进度表',
            'about_desc': '谁在做、谁在复核这份进度表，怎么评档，资金从哪来，作者的利益披露，以及怎么联系我们。',
            'disc_title': '免责声明 · 抗量子区块链进度表',
-           'disc_desc': '这份进度表是什么、不是什么：只记录已经上线的内容，并对照原始出处核对；不是投资建议，不是对链的整体评级，也不做预测。',
+           'disc_desc': '这份进度表是什么、不是什么：只记录已经上线的内容，并对照出处核对；不是投资建议，不是对链的整体评级，也不做预测。',
+           'ms_title_t': '抗量子签名哪天上了主网：里程碑时间线 · 抗量子区块链进度表',
+           'ms_desc': '哪些区块链的抗量子签名已在主网、从哪天起，各自跑了多久，以及按月的提案、测试网、主网里程碑，全部来自出处。',
            'dz_title_t': '抗量子签名算法是谁设计的 · 抗量子区块链进度表',
            'dz_desc': '在 NIST 后量子签名提交的公开记录里查一个名字：已成标准的算法和作者团队，以及其他每一份提交走到了哪一步。',
-           'of_title_t': '官方抗量子时间线 · 抗量子区块链进度表',
+           'of_title_t': '各国政府抗量子期限 · 抗量子区块链进度表',
            'of_desc': 'NIST 定稿的迁移计划（IR 8547）规定：2035 年后美国联邦系统禁用 ECDSA 这类签名。各国的迁移期限，每条附原文一句话和链接。'},
 }
 
@@ -443,10 +470,12 @@ def zh_punctuation_errors(page_html):
 # Words a tracker must not use as a conclusion: it rates what is live, it doesn't call anything safe,
 # forecast prices or tell anyone to buy or sell. Quoted titles and claims ("...", 「...」) are exempt, and so are
 # names of things that are not verdicts: 安全审计 (security audit), 安全认证 (certification), 安全官 (a job title).
-BANNED_EN = re.compile(r'\b(safe|safely|safety|guarantee[sd]?|quantum[- ]proof|unhackable|unbreakable|buy|sell|price target)\b', re.I)
+# "official proposal repository" is banned too: Bitcoin and other chains with no official team have a proposal repository,
+# not an official one (BIPs are community documents whose numbers and status the BIP editors handle).
+BANNED_EN = re.compile(r'\b(safe|safely|safety|guarantee[sd]?|quantum[- ]proof|unhackable|unbreakable|buy|sell|price target|official proposal repo\w*)\b', re.I)
 # 安全 as a verdict is banned; as part of a name it is not (安全审计 audit, 安全认证 certification, 安全官 officer, and
 # the agencies and systems named on the official timeline page, among them Canada's 网络安全中心, its Centre for Cyber Security)
-BANNED_ZH = re.compile(r'安全(?!审计|认证|官)|防量子|买入|卖出|目标价|抄底|稳赚')
+BANNED_ZH = re.compile(r'安全(?!审计|认证|官)|防量子|买入|卖出|目标价|抄底|稳赚|官方提案库')
 QUOTED = re.compile(r'"[^"]*"|“[^”]*”|「[^」]*」|‘[^’]*’|美国国家安全局|国家安全系统|国家安全备忘录|英国国家网络安全中心|网络安全中心|美国网络安全与基础设施安全局')
 
 
@@ -645,8 +674,8 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'reviewed': c['last_reviewed'], 'basis': c['stage_basis'],
         'x_talk': sorted(c.get('x_talk') or [], key=lambda t: t['date'], reverse=True),
         # no company or foundation and no named developer on X: the X block shows this note (and the 7-day community count, when there is one)
-        'no_team': bool(c.get('no_team')), 'no_team_note': c.get('no_team_note'), 'x_c7': c.get('x_community_7d'), 'x_c7_to': ((c.get('x_community_7d_window') or {}).get('end') or '')[:10] or None,
-        'basis_src': bsrc, 'basis_grade': bgrade,
+        'no_team': bool(c.get('no_team')), 'no_team_note': c.get('no_team_note'),
+        'basis_src': bsrc, 'basis_grade': bgrade, 'basis_more': c.get('stage_basis_more'),
         'since': since,
         'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'flab': c.get('flag_label') or {}, 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': bool(HYBRID.search(c['algo']['en'])),
         'cov': COVERAGE.get(c['stage'], 'none'), 'mig': field(c, 'migration'), 'audit': field(c, 'audit'), 'expo': field(c, 'exposure'),
@@ -664,6 +693,8 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'supply': c.get('supply'),
         'algo_note': c.get('algo_note'),
         'history': stage_history(c, hist) if hist else [],
+        # added after the first release: the date it was first listed (drives the NEW badge for 14 days); None for the first release's chains
+        'listed': (lambda d: None if d == hist['first_default']['date'] else d)(hist['first'].get(c['id'], hist['first_default'])['date']) if hist else None,
         'hold': holder_lines(c, holders) if holders is not None else None,
     }
 
@@ -675,7 +706,7 @@ def evidence_flags(c, sch, block, xchk, rank):
     if c['stage'] < 4:
         return []
     sts = {st for _, st in sch}
-    f = [k for k in ('custom', 'var') if k in sts]
+    f = [k for k in ('custom', 'var', 'nonstd') if k in sts]
     if (c.get('audit') or {}).get('value') == 'none_found':
         f.append('noaudit')
     # only outside the top TOP_N: the largest chains have many independent explorers even where we read the foundation's endpoint
@@ -835,7 +866,7 @@ def text_pages():
         where = f'{PAGES_DIR}/{f.name}'
         slug = doc.get('slug', '')
         if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', slug) or slug in {'chains', 'zh', 'data', 'method', 'about', 'disclaimer', 'x', 'changes',
-                                                                          'designers', 'official', 'assets', 'embed', 'badge', 'card', 'notes', 'v', 'verify'}:
+                                                                          'designers', 'milestones', 'official', 'assets', 'embed', 'badge', 'card', 'notes', 'v', 'verify'}:
             sys.exit(f'{where}: slug must be lowercase words joined by hyphens and not an existing page')
         if doc.get('foot', '') not in PAGE_FOOT:
             sys.exit(f'{where}: foot must be one of {", ".join(PAGE_FOOT[1:])}')
@@ -973,6 +1004,7 @@ def attention_view(views):
     top = [v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade']
     meth = load('data/attention/method.json', None) or {}
     return {'weeks': [[w['week'], w['en'], w['zh'], w['other'], w['ratio'], int(w['complete']), w['flag'] and w['week']] for w in weeks],
+            'spark': [[w['week'], w['all']] for w in weeks if w['complete']][-12:],  # the home card's 12-week line
             'last7': {**AT.last7(daily['days'], weeks), **summ['last7']}, 'days_in_last': sum(1 for x in daily['days'] if AT.monday(x['date']) == weeks[-1]['week']),
             'growth': round(last52 / y2023, 1) if y2023 else None, 'last52': last52, 'y2023': y2023,
             'episodes': eps, 'pending': other, 'flags': flags,
@@ -986,18 +1018,18 @@ def attention_view(views):
 
 ATT_COL = {'en': '#2459c9', 'zh': '#0e7468', 'other': '#aea7ed', 'surface': '#ffffff', 'ink': '#14131f', 'ink2': '#4b495c', 'ink3': '#686779', 'line': '#e4e4eb'}
 ATT_SVG_TEXT = {
-    'en': {'title': 'Quantum attention: posts on X about the quantum threat to crypto and about post-quantum cryptography, per week',
+    'en': {'title': 'Quantum attention: posts on X mentioning quantum and crypto keywords, per week',
            'sub': lambda l: f"Last 7 days ({l['from']}–{l['to']}): {l['all']:,} posts, {l['vs_52w_avg_x']} times the 52-week average",
-           'mark': 'last 7 days',
-           'key': ('English', 'Chinese', 'Other languages', 'Flagged week (spam or unexplained)', 'Week still running'),
-           'alt': lambda l: f"Quantum attention: posts on X per week about the quantum threat to crypto and about post-quantum cryptography since 2018; last 7 days to {l['to']}: {l['all']:,} posts (Post-Quantum Blockchains by @balance0014)",
+           'mark': 'last 7 days (complete)',
+           'key': ('English', 'Chinese', 'Other languages', 'Flagged week (spam or unexplained)', 'This week, in progress (day {k} of 7)'),
+           'alt': lambda l: f"Quantum attention: posts on X per week mentioning quantum and crypto keywords since 2018; last 7 days to {l['to']}: {l['all']:,} posts (Post-Quantum Blockchains by @balance0014)",
            'foot': lambda a, b: f'Source: X official post counts per day, one public query, reposts left out, {a} to {b}',
            'credit': embeds.CREDIT_EN},
-    'zh': {'title': '量子热度：X 上讨论量子威胁加密货币和抗量子密码的帖子，每周',
+    'zh': {'title': '量子热度：X 上提到量子和加密关键词的帖子，每周',
            'sub': lambda l: f"最近 7 天（{l['from']}–{l['to']}）：{l['all']:,} 条，是过去 52 周平均的 {l['vs_52w_avg_x']} 倍",
-           'mark': '最近 7 天',
-           'key': ('英文', '中文', '其他语言', '标注的周（刷屏或原因未明）', '还没过完的一周'),
-           'alt': lambda l: f"量子热度：2018 年起 X 上每周讨论量子威胁加密货币和抗量子密码的帖子；截至 {l['to']} 的最近 7 天 {l['all']:,} 条（抗量子区块链进度表，作者 @balance0014）",
+           'mark': '近 7 天（已结束）',
+           'key': ('英文', '中文', '其他语言', '标记周（垃圾信息或原因未明）', '本周进行中（第 {k}/7 天）'),
+           'alt': lambda l: f"量子热度：2018 年起 X 上每周提到量子和加密关键词的帖子；截至 {l['to']} 的最近 7 天 {l['all']:,} 条（抗量子区块链进度表，作者 @balance0014）",
            'foot': lambda a, b: f'来源：X 官方逐日帖子计数，查询条件公开，不含转帖，{a} 至 {b}',
            'credit': embeds.CREDIT_ZH},
 }
@@ -1005,7 +1037,7 @@ ATT_SVG_TEXT = {
 
 def attention_svg(att, lang):
     """The weekly chart since 2018 as a stand-alone SVG for embedding (data/attention/chart.svg, chart-zh.svg): light
-    colours written out, the title and the last 7 days on top, the credit in the corner and the source at the bottom.
+    colors written out, the title and the last 7 days on top, the credit in the corner and the source at the bottom.
     Flagged weeks are striped and the week still running has a dashed outline, as on the page."""
     T, C, l7 = ATT_SVG_TEXT[lang], ATT_COL, att['last7']
     W, H, ml, mr, mt, mb = 960, 500, 52, 16, 116, 64
@@ -1040,8 +1072,9 @@ def attention_svg(att, lang):
            f'<text x="{ml}" y="34" font-size="18" font-weight="700" fill="{C["ink"]}">{esc(T["title"])}</text>',
            f'<text x="{ml}" y="58" font-size="13" fill="{C["ink2"]}">{esc(T["sub"](l7))}</text>']
     kx = ml
-    for k, (col, name) in enumerate(zip((C['en'], C['zh'], C['other'], 'url(#h)', 'none'), T['key'])):
+    for k, (col, name) in enumerate(zip((C['en'], C['zh'], C['other'], 'url(#h)', 'none'), T['key'] if not rows[-1][5] else T['key'][:-1])):
         dash = f' stroke="{C["ink2"]}" stroke-dasharray="3 2"' if k == 4 else (f' stroke="{C["ink2"]}" stroke-width=".6"' if k == 3 else '')
+        name = name.format(k=att['days_in_last'])
         out.append(f'<rect x="{kx}" y="70" width="11" height="11" rx="2" fill="{col}"{dash}/><text x="{kx + 16}" y="80" font-size="11.5" fill="{C["ink2"]}">{esc(name)}</text>')
         kx += 16 + embeds.text_width(name, 11.5) + 18
     for k in range(int(top // step) + 1):
@@ -1180,11 +1213,11 @@ CSV_COLUMNS = ('id', 'name', 'ticker', 'group', 'kind', 'market_cap_rank', 'stag
                'data_version', 'data_checked')  # columns are only added at the end, never moved
 
 CSV_STATUS = {'std': 'nist_standard', 'sel': 'nist_selected', 'var': 'variant_not_reviewed', 'hash': 'stateful_hash_based',
-              'custom': 'own_construction', 'none': 'none'}
+              'nonstd': 'published_not_standard', 'custom': 'own_construction', 'none': 'none'}
 
 
 def status_csv(v):
-    return '; '.join(f"{SCHEME_NAMES[k] or 'own'}={CSV_STATUS[st]}" if SCHEME_NAMES.get(k) or st == 'custom' else CSV_STATUS[st]
+    return '; '.join(f"{SCHEME_NAMES[k] or 'own'}={CSV_STATUS[st]}" if SCHEME_NAMES.get(k) or st in ('custom', 'nonstd') else CSV_STATUS[st]
                      for k, st in v['schemes'])
 
 
@@ -1226,7 +1259,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
     by_stage = lambda vs: ', '.join(f'stage {s}: {sum(1 for v in vs if v["stage"] == s)}' for s in range(6))
     lines = [f'# {TEXT["en"]["brand"]}', '',
              f'> An open, source-checked tracker of post-quantum signatures on blockchains. {len(views)} chains, each rated on '
-             f'a 0 to 5 scale from primary sources (0 nothing public, 1 research, 2 formal proposal, 3 testnet, 4 mainnet opt-in, '
+             f'a 0 to 5 scale from primary sources (0 nothing public, 1 research, 2 proposal, 3 testnet, 4 mainnet opt-in, '
              f'5 post-quantum by default). Network data checked {checked}; version {release["version"]}. It rates only what is '
              f'already live, does not predict when current cryptography might be broken and says nothing about prices.', '',
              'Three categories, from two facts (is there a mainnet; did it start with post-quantum signatures by default): '
@@ -1246,9 +1279,10 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
                  f'also as RSS ({ORIGIN + base}changes/feed.xml)')
     if att:
         l7 = att['last7']
-        lines.append(f'- [Quantum attention]({ORIGIN + base}attention/): posts on X per week about the quantum threat to crypto and about post-quantum '
+        lines.append(f'- [Quantum attention]({ORIGIN + base}attention/): posts on X per week mentioning quantum and crypto keywords and about post-quantum '
                      f"cryptography, every day since 2018 (X official counts; query in data/attention/query.txt), with the peaks. Last 7 days "
-                     f"({l7['from']} to {l7['to']}): {l7['all']:,} posts, {l7['vs_52w_avg_x']} times the 52-week average. Data: "
+                     f"({l7['from']} to {l7['to']}): {l7['all']:,} posts, {l7['vs_52w_avg_x']} times the 52-week average; the latest complete week "
+                     f"(from {l7['rank_week']}) ranks #{l7['rank_among_weeks']} of {l7['weeks_ranked']} complete weeks. Data: "
                      f'{ORIGIN + base}data/attention/x_weekly.csv, x_daily.csv, x_weekly.json, x_daily.json, flags.json (weeks left out of '
                      f'the baseline and rank), events.json, summary.json (the headline figures, cleaning and query notes); chart to embed: chart.svg (chart-zh.svg)')
     if nts:
@@ -1262,7 +1296,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
     lines += ['',
              '## Data (CC BY 4.0: use, republish and adapt, commercial use included, with the credit; no permission needed; see LICENSE)',
              f'- [chains.csv]({ORIGIN + base}data/chains.csv): one row per chain: stage, algorithm, default signature (post-quantum or classical), standard status per scheme '
-             f'(nist_standard, nist_selected, variant_not_reviewed, stateful_hash_based, own_construction, none), publicly_broken_parameters (yes when keys made before an upgrade use publicly broken parameters and nodes still verify them so their coins can move), NIST security level, coverage '
+             f'(nist_standard, nist_selected, variant_not_reviewed, stateful_hash_based, published_not_standard, own_construction, none), publicly_broken_parameters (yes when keys made before an upgrade use publicly broken parameters and nodes still verify them so their coins can move), NIST security level, coverage '
              f'(default, opt-in, testnet, none), how existing coins move (migration), audit of the post-quantum code, '
              f'post-quantum milestones with a primary source in the last 90 days and the latest one, network status, '
              f'post-quantum mainnet start date, the sentence the stage rests on and its source, the category, and the credit line to show (credit)',
@@ -1288,7 +1322,8 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
     for v in sorted(views, key=lambda v: (-v['stage'], v['rank'] or 999, v['name'])):
         since = f"; post-quantum on mainnet since {v['since']['date']}" if v['since'] else ''
         extra = ''.join(f'; {k} {x["value"].replace("_", " ")}' for k, x in (('migration', v['mig']), ('audit', v['audit'])) if x)
-        lines.append(f"- [{v['name']} ({v['ticker']})]({page(v)}): stage {v['stage']}, {STAGE_NAMES['en'][v['stage']]}{since}{extra}")
+        warn = f"; {CHIPS['broken']['en'].lower()}" if 'broken' in v['chips'] else ''  # same caveat as the table and the chain page
+        lines.append(f"- [{v['name']} ({v['ticker']})]({page(v)}): stage {v['stage']}, {STAGE_NAMES['en'][v['stage']]}{since}{warn}{extra}")
     (out / 'llms.txt').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
@@ -1297,7 +1332,8 @@ def embed_urls(v, base):
     o = ORIGIN + base
     return ({'en': f"{o}chains/{v['id']}/", 'zh': f"{o}zh/chains/{v['id']}/"},
             {'en': f"{o}badges/{v['id']}.svg", 'zh': f"{o}badges/zh/{v['id']}.svg"},
-            {'en': f"{o}badges/card/{v['id']}.svg", 'zh': f"{o}badges/card/zh/{v['id']}.svg"})
+            {'en': f"{o}badges/card/{v['id']}.svg", 'zh': f"{o}badges/card/zh/{v['id']}.svg"},
+            {'en': f"{o}badges/short/{v['id']}.svg", 'zh': f"{o}badges/short/zh/{v['id']}.svg"})
 
 
 def check_ranks(out):
@@ -1318,7 +1354,7 @@ def check_ranks(out):
 def write_embeds(out, views, checked, release, base):
     """The API (data/chains/index.json and one file per chain) and the badge and card of every chain."""
     api = out / 'data' / 'chains'
-    for sub in ('badges', 'badges/zh', 'badges/card', 'badges/card/zh'):
+    for sub in ('badges', 'badges/zh', 'badges/card', 'badges/card/zh', 'badges/short', 'badges/short/zh'):
         (out / sub).mkdir(parents=True, exist_ok=True)
     api.mkdir(parents=True, exist_ok=True)
     # The published contract: the OpenAPI description (its version is the release's) and the schema of a chain file.
@@ -1332,10 +1368,11 @@ def write_embeds(out, views, checked, release, base):
     bad = []
     index = []
     for v in views:
-        page, badge, card = embed_urls(v, base)
+        page, badge, card, _short = embed_urls(v, base)
         for lang in ('en', 'zh'):
             z = '/zh' if lang == 'zh' else ''
             (out / f'badges{z}' / f"{v['id']}.svg").write_text(embeds.badge_svg(v, STAGE_NAMES[lang], lang), encoding='utf-8')
+            (out / f'badges/short{z}' / f"{v['id']}.svg").write_text(embeds.short_svg(v, STAGE_NAMES[lang], lang), encoding='utf-8')
             (out / f'badges/card{z}' / f"{v['id']}.svg").write_text(embeds.card_svg(v, STAGE_NAMES[lang], lang, checked), encoding='utf-8')
         doc = embeds.chain_api(v, STAGE_NAMES, checked, release['version'], page, badge, card)
         bad += [f"data/chains/{v['id']}.json {e[1:]}" for e in schema_check.errors(doc, schema)]
@@ -1404,6 +1441,30 @@ def two(x, where):
     return {'en': x['en'], 'zh': x['zh']}
 
 
+CAT_ORDER = {'needs_upgrade': 0, 'native': 1, 'pre_mainnet': 2}  # as CAT_ORDER in app.js
+
+
+def chain_nav(v, order, n_related=6):
+    """The links at the foot of a chain page: the chain before and after it in the home table's order (biggest first), and
+    up to six related chains: those with a signature scheme family in common first (ML-DSA, Falcon, SLH-DSA, hash-based;
+    'none' and 'other' say nothing about a scheme), then those in the same category; the nearest in the table first."""
+    at = {x['id']: i for i, x in enumerate(order)}
+    i = at[v['id']]
+    chip = lambda x: {'id': x['id'], 'name': x['name'], 'zh_name': x['zh_name'], 'icon': x['icon'], 'stage': x['stage']}
+    fam = set(v['fam']) - {'none', 'other'}
+    cand = []
+    for x in order:
+        if x['id'] == v['id']:
+            continue
+        share = bool(fam & set(x['fam']))
+        if share or x['category'] == v['category']:
+            cand.append((0 if share else 1, abs(at[x['id']] - i), at[x['id']], x))
+    return {'prev': chip(order[i - 1]) if i else None, 'next': chip(order[i + 1]) if i + 1 < len(order) else None,
+            'rel': [chip(c[3]) for c in sorted(cand, key=lambda c: c[:3])[:n_related]]}
+
+
+# the signature-scheme chips of data/chains.json and the NIST submission each one is (the designers page anchors #a-<id>)
+CHIP_SUBMISSION = {'fips204': 'crystals-dilithium', 'falcon': 'falcon', 'fips205': 'sphincs-plus', 'sphincs': 'sphincs-plus'}
 DZ_STEP = {('original', 'round 3 finalist'): 'r3f', ('original', 'round 3 alternate'): 'r3a', ('original', 'round 2'): 'r2',
            ('original', 'round 1'): 'r1', ('additional', 'round 3'): 'on3', ('additional', 'round 2'): 'on2', ('additional', 'round 1'): 'on1'}
 
@@ -1505,6 +1566,7 @@ def deadline_ladder(F):
       {"checked_at": "YYYY-MM-DD",
        "jurisdictions": [{"id": "us-nist",              # first part before "-" groups rows for the country filter
                           "name_en": "United States (NIST)", "name_zh": "美国（NIST）",   # text in brackets shows smaller
+                          "scope_note_en": "...", "scope_note_zh": "...",   # optional, both: who the row binds, shown under each quote
                           "milestones": [{"year": 2035, "date_if_exact": null or "2030-12-31",
                                           "kind": "start" | "deprecated" | "complete" | "disallow",
                                           "what_en": "...", "what_zh": "...", "body": "NIST", "doc_title": "...",
@@ -1535,6 +1597,10 @@ def deadline_ladder(F):
         (ne, se), (nz, sz) = split(j['name_en'], ' ('), split(j['name_zh'], '（')
         rows.append({'id': j['id'], 'group': j['id'].split('-')[0], 'name': {'en': ne, 'zh': nz},
                      'sub': {'en': se.rstrip(')'), 'zh': sz.rstrip('）')}, 'nodes': nodes})
+        if j.get('scope_note_en') or j.get('scope_note_zh'):  # who the row binds, shown with each of its quotes
+            if not (j.get('scope_note_en') and j.get('scope_note_zh')):
+                sys.exit(f'{w}: scope_note_en and scope_note_zh come together')
+            rows[-1]['scope'] = {'en': j['scope_note_en'], 'zh': j['scope_note_zh']}
     order = lambda r: LADDER_FIRST.index(r['group']) if r['group'] in LADDER_FIRST else len(LADDER_FIRST)
     rows.sort(key=order)  # stable: the rest keep file order
     return {'rows': rows, 'checked': F.get('checked_at'), 'years': list(LADDER_YEARS)}
@@ -1664,6 +1730,9 @@ def headline(views, checked):
     return {'checked': checked, 'top_n': TOP_N, 'top': len(top), 'usable_top': [nm(v) for v in usable_top], 'cats': cats,
             'native_first': [dict(nm(v), id=v['id'], date=v['since']['date']) for v in sorted((v for v in views if v['category'] == 'native' and v['since']),
                                                                                               key=lambda v: v['since']['date'])[:3]],
+            # the home card of native chains names eight: biggest by market cap first, then the earliest on mainnet
+            'native_list': [dict(nm(v), id=v['id'], date=v['since']['date']) for v in sorted((v for v in views if v['category'] == 'native' and v['since']),
+                                                                                             key=lambda v: (v['rank'] or 9999, v['since']['date']))[:8]],
             'all': len(views), 'use': len(use), 'default': default, 'optin': len(use) - default, 'x': x_stats(views, checked)[0],
             # for "How the home page numbers are counted" on the method page
             'big': [dict(nm(v), stage=v['stage']) for v in sorted((v for v in top if v['rank'] <= 2), key=lambda v: v['rank'])],
@@ -1744,24 +1813,28 @@ def main():
     def path_for(lang, p):
         return base + ('zh/' if lang == 'zh' else '') + p
 
+    order = sorted(views, key=lambda v: (CAT_ORDER[v['category']], v['rank'] or 999, -v['stage'], v['name']))  # the home table's default order
     pages = []  # (lang, rel path, page kind, title, description, window.PQ data, json-ld)
     for lang in ('en', 'zh'):
         t = TEXT[lang]
         common = {'lang': lang, 'base': base, 'repo': REPO, 'chips': CHIPS, 'checked': checked, 'mcap_date': mcap_date,
                   'has_changes': bool(changes), 'data_url': REPO + '/tree/main/data', 'chain_count': len(views), 'top_n': TOP_N,
                   'release': release, 'examples': examples, 'site_url': ORIGIN + path_for(lang, ''), 'site_root': ORIGIN + path_for('en', ''), 'public_root': ORIGIN + PUBLIC_BASE,
-                  'asof': asof, 'method': method_versions[-1]['version'], 'shots': shots,
-                  'extra': {'designers': bool(people), 'official': bool(tl), 'verify': bool(archs), 'notes': bool(nts), 'attention': bool(att),
+                  'asof': asof, 'method': method_versions[-1]['version'], 'shots': shots, 'logo_svg': LOGO_SVG,
+                  'extra': {'milestones': True, 'designers': bool(people), 'official': bool(tl), 'verify': bool(archs), 'notes': bool(nts), 'attention': bool(att),
                             'pages': [{'slug': d['slug'], 'group': d['group'], 'foot': d.get('foot', ''), 'nav': page_text(d['nav'], lang)} for d in tpages]}, 'econ_vocab': econ_vocab,
                   'gloss': [{'t': x['term'][lang], 'd': x['def'][lang], 'm': x['match'][lang]} for x in gloss]}
-        home = dict(common, page='home', xs=xs, head=head, att7=att and att['last7'], chains=[home_view(v, lang) for v in views], months=months, events=events)
+        home = dict(common, page='home', xs=xs, head=head, att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views])
         ld = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': t['brand'],
               'description': t['home_desc'].format(n=len(views)), 'url': ORIGIN + path_for(lang, ''),
-              'isAccessibleForFree': True, 'license': embeds.DATA_LICENSE['url'], 'dateModified': checked,
+              'inLanguage': 'zh-Hans' if lang == 'zh' else 'en', 'isAccessibleForFree': True, 'license': embeds.DATA_LICENSE['url'],
+              'creator': {'@type': 'Person', 'name': embeds.AUTHOR, 'alternateName': embeds.HANDLE, 'url': embeds.AUTHOR_URL},
+              'dateModified': release['date'],
               'distribution': [{'@type': 'DataDownload', 'encodingFormat': enc, 'contentUrl': ORIGIN + base + 'data/' + f}
                                for f, enc in (('chains.csv', 'text/csv'), ('chains.json', 'application/json'), ('network.json', 'application/json'))]}
         pages.append((lang, '', home, t['home_title'], t['home_desc'].format(n=len(views)), ld))
         for v in views:
+            nav = chain_nav(v, order)
             nm = v['zh_name'] if lang == 'zh' and v['zh_name'] else v['name']
             sp = ' ' if nm[-1].isascii() else ''
             desc = answer[lang](v, nm)
@@ -1769,8 +1842,8 @@ def main():
                   'dateModified': v['reviewed'], 'url': ORIGIN + path_for(lang, f"chains/{v['id']}/"),
                   'mainEntity': [{'@type': 'Question', 'name': t['chain_q'].format(name=nm, sp=sp),
                                   'acceptedAnswer': {'@type': 'Answer', 'text': desc + cited[lang](v)}}]}
-            page_u, badge_u, card_u = embed_urls(v, base)
-            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], embed={'page': page_u, 'badge': badge_u, 'card': card_u}),
+            page_u, badge_u, card_u, short_u = embed_urls(v, base)
+            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], nav=nav, embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u}),
                           t['chain_title'].format(name=nm, sp=sp), desc, ld))
         pages.append((lang, 'method/', dict(common, page='method', chains=[], left_out=left_out, head=head, methods=method_versions), t['method_title'], t['method_desc'], None))
         pages.append((lang, 'about/', dict(common, page='about', chains=[]), t['about_title'], t['about_desc'], None))
@@ -1806,8 +1879,15 @@ def main():
                       'author': {'@type': 'Person', 'name': embeds.HANDLE, 'url': embeds.AUTHOR_URL},
                       'isPartOf': {'@type': 'WebSite', 'name': t['brand'], 'url': ORIGIN + path_for(lang, '')}}
                 pages.append((lang, f"notes/{n['slug']}/", dict(common, page='prose', chains=[], doc=d, note=True), d['title'] + t['title_tail'], d['desc'], ld))
+        pages.append((lang, 'milestones/', dict(common, page='milestones', chains=home['chains'], months=months, events=events), t['ms_title_t'], t['ms_desc'], None))
         if people:
-            pages.append((lang, 'designers/', dict(common, page='designers', chains=[], people=people), t['dz_title_t'], t['dz_desc'], None))
+            uses = {}  # NIST submission id -> the chains whose algo_chips name that scheme (biggest first, as in the table)
+            for v in sorted(views, key=lambda v: (v['rank'] is None, v['rank'] or 0, v['name'])):
+                for k in v['chips']:
+                    aid = CHIP_SUBMISSION.get(k)
+                    if aid and not any(u['id'] == v['id'] for u in uses.setdefault(aid, [])):
+                        uses[aid].append({'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name']})
+            pages.append((lang, 'designers/', dict(common, page='designers', chains=[], people=people, uses=uses), t['dz_title_t'], t['dz_desc'], None))
         if tl:
             pages.append((lang, 'official/', dict(common, page='official', chains=[], tl=tl), t['of_title_t'], t['of_desc'], None))
         for a in archs:
@@ -1818,7 +1898,13 @@ def main():
             pages.append((lang, 'verify/', dict(common, page='verify', chains=[], archs=[dict(x, files=a['files']) for x, a in zip(arch_list, archs)]),
                           t['vf_title'] + t['title_tail'], t['vf_desc'], None))
         pick = [{'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name'], 'ticker': v['ticker'], 'stage': v['stage'], 'rank': v['rank']} for v in views]
-        pages.append((lang, 'data/', dict(common, page='data', chains=[], pick=pick, origin=ORIGIN), t['data_title'], t['data_desc'], None))
+        ld = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': t['brand'], 'description': t['data_desc'], 'url': ORIGIN + path_for(lang, 'data/'),
+              'inLanguage': 'zh-Hans' if lang == 'zh' else 'en', 'isAccessibleForFree': True, 'license': embeds.DATA_LICENSE['url'],
+              'creator': {'@type': 'Person', 'name': embeds.AUTHOR, 'alternateName': embeds.HANDLE, 'url': embeds.AUTHOR_URL},
+              'dateModified': release['date'],
+              'distribution': [{'@type': 'DataDownload', 'encodingFormat': enc, 'contentUrl': ORIGIN + base + 'data/' + f}
+                               for f, enc in (('chains.csv', 'text/csv'), ('chains.json', 'application/json'))]}
+        pages.append((lang, 'data/', dict(common, page='data', chains=[], pick=pick, origin=ORIGIN), t['data_title'], t['data_desc'], ld))
         pages.append((lang, 'x/', dict(common, page='x', chains=[], names=names, xs=xs,
                                        xposts=[dict(t, summary=one_lang(t['summary'], lang), relation=one_lang(t['relation'], lang)) for t in xposts]),
                       t['x_title'], t['x_desc'], None))
@@ -1844,8 +1930,11 @@ def main():
         jobs = f.name
     try:
         run = subprocess.run(['node', str(SITE_SRC / 'prerender.js'), jobs], capture_output=True, text=True)
+        if run.returncode < 0:  # node was killed by a signal (seen under memory pressure, with no error of its own): try once more
+            print(f'prerender was stopped by signal {-run.returncode}; running it again', file=sys.stderr)
+            run = subprocess.run(['node', str(SITE_SRC / 'prerender.js'), jobs], capture_output=True, text=True)
         if run.returncode:
-            sys.exit('prerender failed:\n' + run.stderr[-3000:])
+            sys.exit(f'prerender failed (exit code {run.returncode}):\n' + run.stderr[-3000:])
         rendered = json.loads(run.stdout)
     finally:
         Path(jobs).unlink()
@@ -1878,7 +1967,7 @@ def main():
     llms = out / 'llms.txt'
     add = [f'- [{a}]({ORIGIN + base}{rel}): {b}' for ok, a, rel, b in (
         (people, 'Signature designers', 'designers/', 'look up a name in NIST\'s public record of post-quantum signature submissions; data/nist-signature-people.json'),
-        (tl, 'Official timeline', 'official/', 'standards, deadlines and risk warnings from official documents to 2035; data/authority-timeline.json')) if ok]
+        (tl, 'Government deadlines', 'official/', 'standards, deadlines and risk warnings from government documents to 2035; data/authority-timeline.json')) if ok]
     if add:
         llms.write_text(llms.read_text(encoding='utf-8').replace('\n## Data', '\n'.join(add) + '\n\n## Data', 1), encoding='utf-8')
     write_embeds(out, views, checked, release, base)
@@ -1938,6 +2027,7 @@ def main():
         css = (f'<style>{crit}</style><link rel="preload" href="{sheet}" as="style" onload="this.onload=null;this.rel=\'stylesheet\'">'
                f'<noscript><link rel="stylesheet" href="{sheet}"></noscript>')
         page = page.replace('\x00css\x00', css)
+        page = add_csp(page, args.analytics)
         dest = out / ('zh' if lang == 'zh' else '') / rel / 'index.html'
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(page, encoding='utf-8')
@@ -1987,6 +2077,8 @@ def main():
         # chain, any match opens the table filtered by it, and no match says so here with the closest names, as the home page does
         + '<script>(function(){var C=' + nf_data + ',X=' + nf_text + ',B=' + json.dumps(base) + ';' + NF_JS + '})()</script>'
         + (CF_BEACON if args.analytics else '') + '</body></html>\n', encoding='utf-8')
+    nf404 = out / '404.html'
+    nf404.write_text(add_csp(nf404.read_text(encoding='utf-8'), args.analytics), encoding='utf-8')
 
     # sitemap with language alternates
     urls = []

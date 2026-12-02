@@ -55,6 +55,9 @@ def check():
     m = B.ARCHIVE / cur['version'] / 'manifest.json'
     if not m.exists():
         errors.append(f'data version {cur["version"]} has no archived images. Run: python3 scripts/archive.py')
+    elif (gone := sorted(set(B.CHART_IDS.values()) - set(json.loads(m.read_text(encoding='utf-8'))['files']))):
+        errors.append(f'archive/v/{cur["version"]}/ has no image for chart {", ".join(gone)}; every chart ID needs one. '
+                      'Delete the folder and run: python3 scripts/archive.py')
     elif json.loads(m.read_text(encoding='utf-8'))['fingerprint'] != cur['fingerprint']:
         errors.append(f'the chart data changed since data version {cur["version"]} was archived. Raise the version in '
                       'data/release.json and CITATION.cff, then run: python3 scripts/archive.py')
@@ -142,6 +145,9 @@ def render():
         subprocess.run(['node', str(B.SITE_SRC / 'shots.js'), str(site), str(out)], check=True)
         shots = json.loads((out / 'shots.json').read_text(encoding='utf-8'))
         (out / 'shots.json').unlink()
+        gone = sorted(set(B.CHART_IDS.values()) - set(shots['files']))
+        if gone:  # a chart moved to another page and the capture did not follow it
+            sys.exit(f'no image was captured for chart {", ".join(gone)}: scripts/site/shots.js visits the pages that hold the charts')
         shrink(out)
         stamp(out, cur['version'])
         (out / 'data').mkdir()

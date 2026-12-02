@@ -4,7 +4,8 @@
 //  - may read and write the clipboard (for the copy buttons).
 const base = require('@playwright/test');
 
-const ORIGIN = 'http://127.0.0.1:8090';
+// The site under test: the local server (E2E_PORT, default 8090) or, with BASE_URL, an already deployed site
+const ORIGIN = process.env.BASE_URL ? new URL(process.env.BASE_URL).origin : `http://127.0.0.1:${+process.env.E2E_PORT || 8090}`;
 const SITE = `${ORIGIN}/post-quantum-blockchains/`;
 
 const test = base.test.extend({
@@ -12,12 +13,17 @@ const test = base.test.extend({
   // a site path in the test's language: u('method/') is /zh/method/ in a Chinese run
   u: async ({ lang }, use) => use((p = '') => (lang === 'zh' ? 'zh/' : '') + p),
   phone: async ({ isMobile }, use) => use(!!isMobile),
-  page: async ({ page, context }, use, info) => {
+  page: async ({ page, context, browserName }, use, info) => {
     const errors = [];
-    await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: ORIGIN });
+    // WebKit cannot scroll an element inside a section drawn lazily (content-visibility: auto) into view for a click, so the lazy
+    // drawing is switched off there; the same pages are tested with lazy drawing in Chromium and Firefox
+    if (browserName === 'webkit') await page.addInitScript(() => { document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = '*{content-visibility:visible !important}'; document.head.appendChild(s); }); });
+    // Firefox and WebKit have no clipboard permission to grant; their copy buttons are tested without reading it back
+    try { await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: ORIGIN }); } catch (e) { /* not supported by this engine */ }
     await context.route((url) => url.origin !== ORIGIN, (route) => (route.request().resourceType() === 'document'
       ? route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>outside</title>' })
-      : route.fulfill({ status: 204, body: '' })));
+      : route.fulfill({ status: 200, contentType: { stylesheet: 'text/css', script: 'text/javascript', font: 'font/woff2' }[route.request().resourceType()] || 'text/plain', body: '' })));
+    // (an empty 200 with the right type, not a 204: WebKit logs an error for a stylesheet that is not text/css)
     page.on('pageerror', (e) => errors.push(`script error: ${e.message}`));
     page.on('console', (m) => { if (m.type() === 'error' && !/status of 404|Failed to load resource/.test(m.text())) errors.push(`console: ${m.text()}`); });
     page.on('response', (r) => {
@@ -83,6 +89,7 @@ async function outsideLinks(page) {
   const link = page.locator(`a[target=_blank][href^="http"]:not([href^="${ORIGIN}"]):visible`).first();
   if (await link.count()) {
     const [tab] = await Promise.all([page.context().waitForEvent('page'), link.click()]);
+    await tab.waitForURL(/^https?:/); // WebKit reports an empty address until the new tab has started loading
     expect(new URL(tab.url()).origin).not.toBe(ORIGIN);
     await tab.close();
     expect(page.url().startsWith(ORIGIN)).toBe(true);

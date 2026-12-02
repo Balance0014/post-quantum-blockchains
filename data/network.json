@@ -6,7 +6,7 @@
   "commercial_use": "Allowed, with the attribution (CC BY 4.0).",
   "terms": "https://github.com/Balance0014/post-quantum-blockchains/blob/main/LICENSE"
  },
- "checked_at_utc": "2026-12-02T10:04:04Z",
+ "checked_at_utc": "2026-12-02T14:56:48Z",
  "window_start": "2026-09-03",
  "rule": {
   "stall_min_minutes": 10,
@@ -3443,6 +3443,63 @@
     "bot_commits_90d": 0,
     "queried_at_utc": "2026-12-02T10:43:43Z",
     "last_commit": "2026-11-02"
+   },
+   "status": "ok"
+  },
+  "pqch": {
+   "threshold_min": 10,
+   "block": {
+    "ok": true,
+    "height": 8362,
+    "time_utc": "2026-12-02T14:56:36Z",
+    "queried_at_utc": "2026-12-02T14:56:55Z",
+    "age_minutes": 0.3,
+    "source": "https://explorer.pqch.org/api/blocks",
+    "reads": 3,
+    "heights_seen": [
+     8361,
+     8362
+    ]
+   },
+   "code": {
+    "repo": "pqch-core/pqch",
+    "release": "v1.0.0",
+    "release_date": "2026-11-27",
+    "prerelease": false,
+    "branch": "main",
+    "commits_90d": 239,
+    "bot_commits_90d": 0,
+    "queried_at_utc": "2026-12-02T14:57:13Z",
+    "last_commit": "2026-12-01"
+   },
+   "status": "ok"
+  },
+  "verona": {
+   "threshold_min": 10,
+   "block": {
+    "ok": true,
+    "height": 26319665,
+    "time_utc": "2026-12-02T14:57:22Z",
+    "queried_at_utc": "2026-12-02T14:57:25Z",
+    "age_minutes": 0.0,
+    "source": "https://api.xion-mainnet-1.burnt.com",
+    "reads": 3,
+    "heights_seen": [
+     26319659,
+     26319661,
+     26319665
+    ]
+   },
+   "code": {
+    "repo": "burnt-labs/xion",
+    "release": "v33.0.2",
+    "release_date": "2026-11-30",
+    "prerelease": false,
+    "branch": "main",
+    "commits_90d": 150,
+    "bot_commits_90d": 4,
+    "queried_at_utc": "2026-12-02T14:57:35Z",
+    "last_commit": "2026-12-01"
    },
    "status": "ok"
   }

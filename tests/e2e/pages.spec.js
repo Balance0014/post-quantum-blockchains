@@ -72,8 +72,9 @@ test.describe('Chain pages', () => {
     });
   }
 
-  test('The embed code is folded into one button that opens and closes', async ({ page, u }) => {
+  test('The embed code sits in the Share menu, folded into one line that opens and closes', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));
+    await page.locator('.answer .share-b').click();
     const d = page.locator('#d-embed'), s = d.locator('summary');
     await expect(d).not.toHaveAttribute('open', '');
     await s.click(); await expect(d).toHaveAttribute('open', '');
@@ -81,13 +82,16 @@ test.describe('Chain pages', () => {
     await s.click(); await expect(d).not.toHaveAttribute('open', '');
   });
 
-  test('A link to the embed code opens it', async ({ page, u }) => {
+  test('A link to the embed code opens the Share menu and the code in it', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/#d-embed'));
     await expect(page.locator('#d-embed')).toHaveAttribute('open', '');
+    await expect(page.locator('#d-embed .snip').first()).toBeVisible();
   });
 
-  test('Copy buttons copy the badge, card and credit code', async ({ page, u }) => {
+  test('Copy buttons copy the badge, card and credit code', async ({ page, u, browserName }) => {
+    test.skip(browserName === 'webkit', 'WebKit does not let a page read the clipboard back; the buttons themselves are tested in Chromium and Firefox');
     await page.goto(u('chains/bitcoin/'));
+    await page.locator('.answer .share-b').click();
     await page.locator('#d-embed > summary').click();
     await copyButtons(page);
     expect(await clip(page)).toContain('chains/bitcoin/');
@@ -101,6 +105,7 @@ test.describe('Chain pages', () => {
 
   test('The badge and card images load', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));
+    await page.locator('.answer .share-b').click();
     await page.locator('#d-embed > summary').click();
     const imgs = page.locator('#d-embed img');
     await imgs.first().scrollIntoViewIfNeeded();
@@ -129,8 +134,8 @@ test.describe('Chain pages', () => {
     await expect(page.locator('.dhead h1 .nteam')).toHaveCount(1);
     await expect(page.locator('.xtalk.xnone')).toContainText(c.no_team_note[lang]);
     await expect(page.locator('.xtalk li')).toHaveCount(0);
-    // the 7-day community count shows only when it is a number
-    await expect(page.locator('.xtalk.xnone .note-small')).toHaveCount(typeof c.x_community_7d === 'number' ? 1 : 0);
+    // the 7-day community count stays in the data but is not shown: a lone count says nothing about progress
+    await expect(page.locator('.xtalk.xnone .note-small')).toHaveCount(0);
   });
 
   test('"X discussion" shows the three newest posts, and "Show more" opens and closes the rest', async ({ page, u, request }) => {
@@ -159,6 +164,22 @@ test.describe('Chain pages', () => {
     await page.goto(u('chains/bitcoin/'));
     await page.locator('.crumb a').click();
     expect(pathOf(page)).toMatch(/post-quantum-blockchains\/(zh\/)?$/);
+  });
+
+  test('The foot of a chain page links the chains before and after it in the table and up to six related ones', async ({ page, u }) => {
+    await page.goto(u('chains/near/'));
+    const nav = page.locator('nav.cnav');
+    await expect(nav.locator('a.cn-s')).toHaveCount(2);
+    const rel = nav.locator('.cn-rel a.cn-c');
+    expect(await rel.count()).toBeGreaterThan(0);
+    expect(await rel.count()).toBeLessThanOrEqual(6);
+    await nav.locator('a.cn-s.next').click();
+    await expect(page.locator('nav.cnav')).toBeAttached();
+    expect(pathOf(page)).toMatch(/chains\/litecoin\/$/);
+    // the scheme names in the Algorithm block go to the designers page, when it is built
+    await page.goto(u('chains/near/'));
+    const dz = page.locator('.dz-lk a').first();
+    if (await dz.count()) await expect(dz).toHaveAttribute('href', /designers\/#a-[a-z-]+$/);
   });
 
   test('Links to our pages open, outside links open a new tab', async ({ page, u, request }) => {
@@ -200,6 +221,7 @@ test.describe('Method page', () => {
     const a = page.locator('.subbox a');
     await a.scrollIntoViewIfNeeded();
     const [tab] = await Promise.all([page.context().waitForEvent('page'), a.click()]);
+    await tab.waitForURL(/^https?:/);
     expect(tab.url()).toContain('new-project');
     await tab.close();
   });
@@ -235,7 +257,10 @@ test.describe('Data page', () => {
     }
   });
 
-  test('Copy buttons copy each snippet', async ({ page }) => { await copyButtons(page); });
+  test('Copy buttons copy each snippet', async ({ page, browserName }) => {
+    test.skip(browserName === 'webkit', 'WebKit does not let a page read the clipboard back; the buttons themselves are tested in Chromium and Firefox');
+    await copyButtons(page);
+  });
 
   test('Every link in the embed code, the credit line included, opens our site, in both languages', async ({ page, request }) => {
     for (const l of ['en', 'zh']) {
@@ -262,6 +287,7 @@ test.describe('Data page', () => {
       const a = page.locator(sel).first();
       await a.scrollIntoViewIfNeeded();
       const [tab] = await Promise.all([page.context().waitForEvent('page'), a.click()]);
+      await tab.waitForURL(/^https?:/);
       expect(tab.url()).toContain('github.com');
       await tab.close();
     }
@@ -293,10 +319,12 @@ test.describe('Discussion on X', () => {
     const w = await xWindow(request);
     await page.goto(u(''));
     const card = page.locator('.kpis .kpi.xk:not(.attk)'); // the attention card shares the card style
-    // the figure is the number of posts; the line under it names how many chains they come from, and the scope is every chain
+    // the figure is the number of posts; the line under it names how many chains they come from, and the scope (every
+    // chain) is stated in the card's ⓘ, not as a line of its own
     await expect(card.locator('.v [data-n]')).toHaveText(String(w.posts.length));
     await expect(card.locator('.l')).toContainText(String(w.chains));
-    await expect(card.locator('.scope-l')).toContainText(String(w.total));
+    await expect(card.locator('.scope-l')).toHaveCount(0);
+    expect(await card.locator('.term').getAttribute('data-scope')).toContain(String(w.total));
     await expect(card.locator('.term')).toHaveCount(1);
     await card.locator('a.xk-go').click();
     await page.waitForURL(`**/${u('x/')}`);
@@ -358,6 +386,16 @@ test.describe('Weekly changes page', () => {
 });
 
 test.describe('Reference pages (built once their data file is in data/)', () => {
+  test('Signature designers: each scheme card lists the chains that use it, each linking to its chain page', async ({ page, u, request }) => {
+    const r = await request.get(u('designers/'));
+    test.skip(r.status() === 404, 'data/nist-signature-people.json not published yet, so the page is not built');
+    await page.goto(u('designers/'));
+    const use = page.locator('#a-crystals-dilithium .dz-use');
+    await expect(use.locator('a').first()).toHaveAttribute('href', /chains\/[a-z0-9-]+\/$/);
+    await expect(page.locator('.dz-card .dz-use')).toHaveCount(3);
+    await expect(page.locator('.authors .org').first()).toBeVisible();
+  });
+
   test('Signature designers: a name in the record is found, a name outside it gets the neutral answer', async ({ page, u, request }) => {
     const r = await request.get(u('designers/'));
     test.skip(r.status() === 404, 'data/nist-signature-people.json not published yet, so the page is not built');
@@ -397,22 +435,16 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     await expect(page).toHaveURL(/official\/$/);
   });
 
-  test('Token economics: a tag under a chain filters the table by its value', async ({ page, u, phone }) => {
+  test('Token economics: rows carry no tags (one line per chain); the chain name\'s hover names them and the filters keep them', async ({ page, u, phone }) => {
     test.skip(phone, 'phone rows are one line without tags; the same values are filters in the sheet');
     await page.goto(u('#chains'));
-    const tag = page.locator('#tbody .etag[data-k]').first();
-    test.skip(!(await tag.count()), 'data/token-economics.json not published yet');
-    const k = await tag.getAttribute('data-k'), v = await tag.getAttribute('data-v');
-    await tag.click();
-    await expect(page).toHaveURL(new RegExp(`[?&]${k}=${v}`));
-    await expect(page.locator(`.fbtn[data-k="${k}"][data-v="${v}"]`)).toHaveAttribute('aria-pressed', 'true');
-    // every row left carries the same tag, and the filter's count matches the rows (the table shows 20 until expanded)
-    if (await page.locator('#showall').isVisible()) await page.locator('#showall button').click();
-    const rows = page.locator('#tbody tr:has(.etags)');
-    const n = await rows.count();
-    expect(n).toBeGreaterThan(0);
-    await expect(page.locator(`#tbody tr:has(.etag[data-k="${k}"][data-v="${v}"])`)).toHaveCount(n);
-    await expect(page.locator(`.fbtn[data-k="${k}"][data-v="${v}"] .n`)).toHaveText(String(n));
+    await expect(page.locator('#tbody .etags')).toHaveCount(0);
+    const nm = page.locator('#tbody tr.row a.nm[title]').first();
+    test.skip(!(await nm.count()), 'data/token-economics.json not published yet');
+    expect((await nm.getAttribute('title')).length).toBeGreaterThan(2);
+    await expect(page.locator('.fbtn[data-k="cons"]').first()).toBeAttached();
+    const hs = await page.locator('#tbody tr.row').evaluateAll((rs) => rs.slice(0, 8).map((r) => r.getBoundingClientRect().height));
+    for (const h of hs) expect(h, 'a table row stays short').toBeLessThan(100);
   });
 
   test('The chain title carries the project icon, and a chain without a recorded icon shows its first letter instead', async ({ page, u }) => {
@@ -466,45 +498,106 @@ test.describe('404 page', () => {
   });
 });
 
+test.describe('Lists of X posts say each thing once', () => {
+  for (const path of ['chains/bitcoin/', 'chains/ethereum/', 'x/']) {
+    test(`/${path}: "original post checked" at most once per list, and a person's role once per run of their posts`, async ({ page, u, lang }) => {
+      await page.goto(u(path));
+      const word = lang === 'zh' ? '原帖核对于' : 'original post checked';
+      const r = await page.evaluate((word) => [...document.querySelectorAll('ol.xl')].map((ol) => {
+        const box = ol.parentElement, n = (box.textContent.match(new RegExp(word, 'g')) || []).length;
+        const li = [...ol.children].filter((x) => x.querySelector('.xh'));
+        let rep = 0;
+        li.forEach((x, i) => { if (i && x.querySelector('.xr') && li[i - 1].querySelector('.xr') && x.querySelector('.xh b').textContent === li[i - 1].querySelector('.xh b').textContent && x.querySelector('.xr').textContent === li[i - 1].querySelector('.xr').textContent) rep++; });
+        return { n, rep };
+      }), word);
+      expect(r.length).toBeGreaterThan(0);
+      expect(r.filter((x) => x.n > 1), 'lists with the check date more than once').toEqual([]);
+      expect(r.filter((x) => x.rep), 'a role repeated on the next post by the same person').toEqual([]);
+    });
+  }
+});
+
+test.describe('Chain page top card says each thing once', () => {
+  for (const id of ['bitcoin', 'tron', 'algorand', 'raqcoin']) {
+    test(`/chains/${id}/: one credit line, one verdict sentence, the long algorithm label only in its section`, async ({ page, u, lang }) => {
+      await page.goto(u(`chains/${id}/`));
+      await expect(page.locator('.answer .crd'), 'credit line in the top card').toHaveCount(1);
+      const claim = (await page.locator('.answer .claim').innerText()).trim();
+      const stage = Number(await page.locator('.answer').evaluate((el) => [...el.classList].find((k) => /^s\d$/.test(k)).slice(1)));
+      /* stages 3 to 5: the sentence is the stage, with "(stage N of 5)"; it is one sentence and never names the stage twice */
+      if (stage >= 3) expect(claim.split(/[.。](?=\s|$)/).filter((x) => x.trim()).length, claim).toBe(1);
+      const facts = await page.locator('.answer .facts').innerText();
+      expect(facts, 'top card algorithm row is short').not.toMatch(/NIST round 3|第三轮/);
+    });
+  }
+});
+
 test.describe('Sharing and citing', () => {
   const local = (h) => h.replace(/^https:\/\/balance0014\.github\.io/, '').replace(/^\/post-quantum-blockchains\//, '');
 
-  test('Every home chart offers its image (PNG and SVG, our credit printed on it) and a citation in three formats', async ({ page, u, request, lang }) => {
-    await page.goto(u(''));
-    await expect(page.locator('figure.fig .cite-b')).toHaveCount(6);
-    const links = await page.locator('figure.fig .dli a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
-    expect(links).toHaveLength(12);
+  test('Every chart (home and milestones) ends with one Share menu and our credit; the menu holds the link, the share card, the citation and the data', async ({ page, u, request, lang, browserName }) => {
+    test.skip(browserName === 'webkit', 'WebKit does not let a page read the clipboard back; the popover and its copy button are tested in Chromium and Firefox');
+    // three charts on the home page and four on the milestones page (the by-year chart is on both), each with PNG and SVG
+    const links = [];
+    for (const [p, n] of [['milestones/', 4], ['', 3]]) {
+      await page.goto(u(p));
+      await expect(page.locator('figure.fig .fig-f .share-b')).toHaveCount(n);
+      await expect(page.locator('figure.fig .fig-f .wm')).toHaveCount(n);
+      await expect(page.locator('figure.fig .fig-f .wm').first()).toHaveText('balance0014.github.io/post-quantum-blockchains · @balance0014');
+      // no file formats shown under a chart: PNG and SVG live inside the menu, SVG under "Other formats"
+      await expect(page.locator('figure.fig .fig-f > :not(.share):not(.wm)')).toHaveCount(0);
+      links.push(...await page.locator('figure.fig .share-pop a[download]').evaluateAll((as) => as.map((a) => a.getAttribute('href')).filter((h) => /\.(png|svg)$/.test(h))));
+    }
+    expect(links).toHaveLength(14);
     for (const h of links) {
       expect(h).toMatch(lang === 'zh' ? /\/v\/[\d.]+\/C0\d-zh\.(png|svg)$/ : /\/v\/[\d.]+\/C0\d\.(png|svg)$/);
       expect((await request.get(local(h))).status(), h).toBe(200);
     }
     const fold = page.locator('#fig-stages .mf-b[aria-expanded="false"]'); // phones show the chart folded at first
     if (await fold.isVisible()) await fold.click();
-    const b = page.locator('#fig-stages .cite-b');
+    const b = page.locator('#fig-stages .share-b');
     await b.scrollIntoViewIfNeeded();
     await b.click();
-    const pop = page.locator('#citepop');
+    await expect(b).toHaveAttribute('aria-expanded', 'true');
+    const pop = page.locator('#sh-fig-stages');
     await expect(pop).toBeVisible();
-    await expect(pop.locator('pre')).toHaveCount(3);
-    await expect(pop.locator('#cp-0')).toHaveText(lang === 'zh'
+    await expect(pop.locator('.sp-card img')).toBeVisible();
+    await expect(pop.locator('.sp-card .note-small')).toHaveText(lang === 'zh' ? '一张带出处和编号的图，可贴到 X 或文章里' : 'An image with our credit and an ID, ready to paste into X or an article.');
+    await pop.locator('[data-shu]').click();
+    expect(await clip(page)).toBe(`https://balance0014.github.io/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}#fig-stages`);
+    await pop.locator('.sp-cite > summary').click();
+    await expect(pop.locator('.sp-cite pre')).toHaveCount(3);
+    await expect(pop.locator('.sp-cite pre').nth(0)).toHaveText(lang === 'zh'
       ? /^数据来源：抗量子区块链进度表（balance0014\.github\.io\/post-quantum-blockchains\/zh\/#fig-stages） · github\.com\/Balance0014\/post-quantum-blockchains · 作者 @balance0014（x\.com\/balance0014），核对于 \S+，数据版本 v[\d.]+。$/
       : /^Data: Post-Quantum Blockchains \(balance0014\.github\.io\/post-quantum-blockchains\/#fig-stages\) · github\.com\/Balance0014\/post-quantum-blockchains · by @balance0014 \(x\.com\/balance0014\), checked .+, data version v[\d.]+\.$/);
-    await expect(pop.locator('#cp-1')).toHaveText(/^Zhao, B\. \(\d{4}\)\. Post-Quantum Blockchains \(data version v[\d.]+\) \[Data set\]\. Retrieved .+, from https:\/\//);
-    await pop.locator('[data-cp="2"]').click();
-    expect(await clip(page)).toMatch(/^@misc\{pqblockchains\d{4}, author = \{Zhao, Balance\}, title = \{Post-Quantum Blockchains\}/);
+    await expect(pop.locator('.sp-cite pre').nth(1)).toHaveText(/^Zhao, B\. \(\d{4}\)\. Post-Quantum Blockchains \(data version v[\d.]+\) \[Data set\]\. Retrieved .+, from https:\/\//);
+    await pop.locator('.sp-cite [data-shc]').nth(2).click();
+    expect(await clip(page)).toMatch(/^@misc\{pqblockchains\d{4},\n  author = \{Zhao, Balance\},\n  title = \{Post-Quantum Blockchains\},/);
     await expect(page.locator('#pop'), 'the "Copied" note').toHaveText(/^(Copied|已复制)$/);
+    await expect(pop.locator('a[href$=".csv"]')).toHaveCount(1);
     await page.keyboard.press('Escape');
     await expect(pop).toBeHidden();
+    await expect(b).toBeFocused();
   });
 
-  test('A chain page shares its own card (chain, stage, date) and offers it as an image', async ({ page, u, request, lang }) => {
+  test('A chain page shares its own card (chain, stage, date); its top card prints our address, version, date and ID once', async ({ page, u, request, lang }) => {
     await page.goto(u('chains/bitcoin/'));
     const og = await page.locator('meta[property="og:image"]').getAttribute('content');
     expect(og).toMatch(new RegExp(`/v/[\\d.]+/cards/bitcoin${lang === 'zh' ? '-zh' : ''}\\.png$`));
     expect((await request.get(local(og))).status()).toBe(200);
-    await expect(page.locator('.dl-card a')).toHaveCount(2);
-    await page.locator('.dhead .cite-b').click();
-    await expect(page.locator('#cp-0')).toContainText('post-quantum-blockchains/' + (lang === 'zh' ? 'zh/' : '') + 'chains/bitcoin/');
+    await expect(page.locator('.share-b')).toHaveCount(1);
+    await page.locator('.answer .share-b').click();
+    await expect(page.locator('.answer .share-pop a[download]')).toHaveCount(2);
+    await expect(page.locator('.answer .share-pop [data-shu]')).toHaveAttribute('data-shu', new RegExp('post-quantum-blockchains/' + (lang === 'zh' ? 'zh/' : '') + 'chains/bitcoin/$'));
+    const crd = page.locator('.answer .crd');
+    await expect(crd).toHaveCount(1);
+    await expect(crd).toHaveText(new RegExp(`^balance0014\\.github\\.io/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}chains/bitcoin/ · @balance0014 · .*v[\\d.]+ · .*\\d{4}-\\d\\d-\\d\\d · .*v[\\d.]+-bitcoin$`));
+    // the ID opens the original on /verify/
+    const id = (await crd.first().locator('a').textContent()).trim();
+    await page.goto(u('verify/'));
+    await page.locator('#vf-q').fill(id);
+    await page.locator('#vf-f button[type=submit]').click();
+    await expect(page).toHaveURL(/\/v\/[\d.]+\/#bitcoin$/);
   });
 
   test('A chart ID opens the original in its version\'s archive; an unknown ID says so', async ({ page, u }) => {

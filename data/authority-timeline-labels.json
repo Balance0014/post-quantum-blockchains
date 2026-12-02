@@ -18,7 +18,9 @@
   "European Commission (for the Member States' NIS Cooperation Group)": "欧盟委员会（代表成员国的网络与信息系统合作组）",
   "Federal Reserve Board (staff working paper, with the Federal Reserve Bank of Chicago)": "美联储理事会（工作人员论文，与芝加哥联储合作）",
   "Cybersecurity and Infrastructure Security Agency (CISA)": "美国网络安全与基础设施安全局",
-  "The White House (Executive Order 14412; published in the Federal Register 2026-06-25)": "白宫（第 14412 号行政令，2026-06-25 刊登于联邦公报）"
+  "The White House (Executive Order 14412; published in the Federal Register 2026-06-25)": "白宫（第 14412 号行政令，2026-06-25 刊登于联邦公报）",
+  "Australian Signals Directorate (ACSC)": "澳大利亚信号局（澳大利亚网络安全中心）",
+  "EU PQC Workstream (NIS Cooperation Group)": "欧盟抗量子工作组（网络与信息系统合作组）"
  },
  "labels": {
   "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2022/05/04/national-security-memorandum-on-promoting-united-states-leadership-in-quantum-computing-while-mitigating-risks-to-vulnerable-cryptographic-systems/": {
@@ -74,10 +76,10 @@
    "timing_zh": "2027 年上半年",
    "src_zh": "NIST IR 8610 第 4 节（结论）"
   },
-  "FIPS for FN-DSA (derived from FALCON), called FIPS 206 in NIST talks": {
-   "zh": "FN-DSA 的标准（源自 FALCON，NIST 的演讲里称为 FIPS 206）",
+  "FIPS 206 for Falcon-based signatures (in development)": {
+   "zh": "基于 Falcon 的签名标准 FIPS 206（制定中）",
    "timing_zh": "未公布日期",
-   "src_zh": "NIST IR 8547（2026 年 10 月）第 2 节"
+   "src_zh": "NIST 抗量子密码标准化页；NIST IR 8547（2026 年 10 月）第 2.1.1 节"
   },
   "FIPS for HQC key encapsulation": {
    "zh": "HQC 密钥封装的标准",
@@ -119,8 +121,8 @@
    "timing_zh": "2035 年",
    "src_zh": "美国行政管理和预算局 M-26-15 号备忘录第 5 阶段"
   },
-  "CNSSP 15: all new commercial National Security Systems must support quantum-resistant algorithms": {
-   "zh": "CNSSP 15：所有新的商用国家安全系统须支持抗量子算法",
+  "CNSSP 15: new commercial National Security Systems must be capable of supporting quantum-resistant algorithms": {
+   "zh": "CNSSP 15：新的商用国家安全系统须具备支持抗量子算法的能力",
    "timing_zh": "2027 年起",
    "src_zh": "美国国家安全局新闻稿（2026-10-01）",
    "src_en": "NSA press release, 1 October 2026"

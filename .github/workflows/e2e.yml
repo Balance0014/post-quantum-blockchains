@@ -1,6 +1,6 @@
 name: Browser tests
-# Clicks every control on every page of the built website in a real browser (Chromium, through Playwright), in
-# English and Chinese, on a desktop screen and a phone: filters, search, sorting, folds, tooltips, copy buttons,
+# Clicks every control on every page of the built website in a real browser (Playwright), in
+# English and Chinese, on a desktop screen and a phone, in Chromium, plus WebKit (iPhone) and Firefox (desktop): filters, search, sorting, folds, tooltips, copy buttons,
 # the embed picker, keyboard use, Back and Forward, the language switch, links that open with filters or at a section,
 # and the 404 page. The run's summary page shows the result as a table of page × control × run; the full report,
 # with a trace of anything that failed, is kept as the "browser-test-report" artifact.
@@ -15,7 +15,7 @@ permissions:
 jobs:
   e2e:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,18 +24,27 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: 'Every workflow file parses (a file GitHub cannot read runs none of its checks and cannot report it itself)'
+        run: python3 -m pip install --quiet pyyaml==6.0.2 && python3 -B scripts/workflow_check.py
       - name: Build the website under its published path
         run: python3 -B scripts/build_site.py --out "$RUNNER_TEMP/serve/post-quantum-blockchains"
-      - name: Install Playwright and Chromium
+      - name: Install Playwright with Chromium, WebKit and Firefox
         working-directory: tests/e2e
         run: |
           npm install --no-audit --no-fund
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps chromium webkit firefox
       - name: Run the tests
         working-directory: tests/e2e
         env:
           SERVE_DIR: ${{ runner.temp }}/serve
-        run: npx playwright test
+        run: npx playwright test --grep-invert "Speed:"
+      - name: 'Speed budget, alone (one worker, no CPU slowdown: the test machine is slow enough; each filter click within 300 ms)'
+        if: always()
+        working-directory: tests/e2e
+        env:
+          SERVE_DIR: ${{ runner.temp }}/serve
+          SPEED_CPU_SLOWDOWN: '1'
+        run: npx playwright test --grep "Speed:" --workers=1 --reporter=list --output=test-results/speed --project=en-desktop --project=en-phone --project=zh-desktop --project=zh-phone
       - if: always()
         uses: actions/upload-artifact@v4
         with:

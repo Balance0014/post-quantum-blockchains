@@ -113,6 +113,11 @@ def comment_for(issue):
         if len(urls) > MAX_LINKS:
             lines.append(f"  - Only the first {MAX_LINKS} links were checked.")
     if kind == 'submission':
+        # these dropdowns are optional in the form so that none is preselected; the choice is still needed
+        unset = [h for h in ('What is it?', 'Deployment status of the post-quantum feature')
+                 if section(body, h) in ('', '_No response_', 'None')]
+        if unset:
+            lines.append('- Not chosen yet: ' + '; '.join(f'"{h}"' for h in unset) + '. Please edit the issue and pick one.')
         name = section(body, 'Project name and ticker')
         found = matches(name) if name else []
         if found:

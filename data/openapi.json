@@ -2,7 +2,7 @@
  "openapi": "3.1.0",
  "info": {
   "title": "Post-Quantum Blockchains API",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "summary": "Read-only JSON, CSV and SVG files on the post-quantum signature stage (0 to 5) of each blockchain.",
   "description": "Static files on GitHub Pages, rebuilt from the data on every update. No key and no sign-up; every response allows cross-origin requests (Access-Control-Allow-Origin: *), so a web page can call it from the browser. Only GET. Rate limits are GitHub Pages' own. Not investment advice and not a security rating; it does not predict when current cryptography might be broken.\n\nStart with /data/chains/index.json for the list of IDs, then /data/chains/{id}.json for one chain. Within schema version 1 fields are only added, never removed or renamed.\n\nVerify a download: every file under /data/ is listed with its SHA-256 in /data/SHA256SUMS (run sha256sum -c SHA256SUMS in a folder holding the files).\n\nStuck? Open an integration help issue: https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=integration.yml (reply within 2 days).",
   "license": {
@@ -155,6 +155,40 @@
    "get": {
     "operationId": "getBadge",
     "summary": "Badge showing the chain's stage (English; /badges/zh/{id}.svg for Chinese)",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "Chain ID, as listed in data/chains/index.json (for example bitcoin, ethereum, qrl).",
+      "schema": {
+       "type": "string",
+       "pattern": "^[a-z0-9-]+$"
+      },
+      "example": "bitcoin"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "image/svg+xml": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "No chain with this ID (GitHub Pages serves its 404 page as HTML)."
+     }
+    }
+   }
+  },
+  "/badges/short/{id}.svg": {
+   "get": {
+    "operationId": "getShortBadge",
+    "summary": "Short badge reading \"PQ stage 2/5\" for the chain's stage (English; /badges/short/zh/{id}.svg for Chinese)",
     "parameters": [
      {
       "name": "id",

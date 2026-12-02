@@ -25,6 +25,7 @@ body:
     id: category
     attributes:
       label: What is it?
+      description: Required. Nothing is selected until you choose, so the answer is yours rather than a default.
       options:
         - Layer 1 blockchain
         - Layer 2 or rollup
@@ -34,11 +35,12 @@ body:
         - Standard, proposal or research
         - Other
     validations:
-      required: true
+      required: false
   - type: dropdown
     id: status
     attributes:
       label: Deployment status of the post-quantum feature
+      description: Required. Nothing is selected until you choose, so the answer is yours rather than a default.
       options:
         - On by default on mainnet
         - Opt-in on mainnet (accounts, locks or scripts users choose)
@@ -46,7 +48,7 @@ body:
         - Demo or prototype
         - Planned or proposed
     validations:
-      required: true
+      required: false
   - type: input
     id: scheme
     attributes:

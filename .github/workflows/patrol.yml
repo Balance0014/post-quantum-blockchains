@@ -6,9 +6,13 @@ name: Weekly patrol
 # It also checks every source link except links to X, which scripts never request (scripts/check_links.py), and opens an issue if one is broken.
 # On the first Monday of a month it also refreshes the market-cap list (scripts/rank.py) and opens a
 # re-check issue for the monthly review of every row.
+# Every day at 02:30 UTC a separate job (pr-status) compares the state of each GitHub pull request linked from a chain
+# milestone (open, draft, merged, closed) with the status text on the site (scripts/pr_drift.py) and opens, or updates,
+# one issue listing the pull requests whose text is out of date. It changes no data.
 on:
   schedule:
     - cron: '0 1 * * 1'
+    - cron: '30 2 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -19,6 +23,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   patrol:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 1 * * 1'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -92,3 +97,38 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh issue create --title "Monthly re-check $(date -u +%Y-%m)" --body "Re-check every row of data/chains.json against its sources (rules: docs/stages.md) and update last_reviewed. Classify any coin that scripts/rank.py lists as new to the market-cap top TOP_N (set in scripts/rank.py): add it to chains.json or to not_listed with a reason. Check that every source link still opens."
+  pr-status:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '30 2 * * *'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Compare linked pull requests with the status text on the site
+        id: prs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # exit 1 is drift (handled by the next step); exit 2 is a failed lookup with no drift, and fails the job
+        run: |
+          set +e
+          python3 -B scripts/pr_drift.py --report "$RUNNER_TEMP/drift.md"
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [ "$code" -le 1 ]
+      - name: Open or update the pull request status issue
+        if: steps.prs.outputs.code == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          title="Pull request status drift"
+          { echo "Checked $(date -u +%F)."; echo ""; cat "$RUNNER_TEMP/drift.md"; } > "$RUNNER_TEMP/drift-issue.md"
+          n="$(gh issue list --state open --search "in:title \"$title\"" --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -n 1)"
+          if [ -n "$n" ]; then
+            gh issue edit "$n" --body-file "$RUNNER_TEMP/drift-issue.md"
+          else
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/drift-issue.md"
+          fi

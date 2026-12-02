@@ -47,6 +47,39 @@
    ]
   },
   {
+   "id": "us-nsa",
+   "name_en": "United States (NSA, national security systems)",
+   "name_zh": "美国（NSA，国家安全系统）",
+   "scope_note_en": "CNSA 2.0 binds US national security systems (NSS), their owners, operators and vendors; not the public.",
+   "scope_note_zh": "CNSA 2.0 约束美国国家安全系统（NSS）及其所有者、运营方和供应商，不约束公众；时间表是 NSA「预期」的。",
+   "milestones": [
+    {
+     "year": 2030,
+     "date_if_exact": null,
+     "kind": "complete",
+     "what_en": "Software and firmware signing: US national security systems (NSS) to use CNSA 2.0 exclusively by 2030.",
+     "what_zh": "软件和固件签名：美国国家安全系统（NSS）2030 年前只用 CNSA 2.0。",
+     "body": "NSA",
+     "doc_title": "NSA Cybersecurity Advisory: Commercial National Security Algorithm Suite 2.0 (PP-22-1338; page header reads Ver. 1.0, Sep 2022), section 'Other requirements for NSS'",
+     "url": "https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF",
+     "quote": "Software and firmware signing: begin transitioning immediately, support and prefer CNSA 2.0 by 2025, and exclusively use CNSA 2.0 by 2030.",
+     "verified": true
+    },
+    {
+     "year": 2035,
+     "date_if_exact": null,
+     "kind": "complete",
+     "what_en": "NSA expects the whole transition to quantum-resistant algorithms for US national security systems to be complete by 2035 (in line with NSM-10).",
+     "what_zh": "NSA 预期美国国家安全系统整体迁移到抗量子算法在 2035 年前完成（对齐 NSM-10）。",
+     "body": "NSA",
+     "doc_title": "NSA Cybersecurity Advisory: Commercial National Security Algorithm Suite 2.0 (PP-22-1338; page header reads Ver. 1.0, Sep 2022), section 'Other requirements for NSS', section 'Timing'",
+     "url": "https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF",
+     "quote": "NSA expects the transition to QR algorithms for NSS to be complete by 2035 in line with NSM-10.",
+     "verified": true
+    }
+   ]
+  },
+  {
    "id": "eu",
    "name_en": "European Union (NIS Cooperation Group roadmap)",
    "name_zh": "欧盟（NIS 合作小组路线图）",
@@ -73,6 +106,18 @@
      "doc_title": "same",
      "url": "https://digital-strategy.ec.europa.eu/en/news/eu-reinforces-its-cybersecurity-post-quantum-cryptography",
      "quote": "the protection of critical infrastructures should be transitioned to PQC as soon as possible, no later than by the end of 2030.",
+     "verified": true
+    },
+    {
+     "year": 2035,
+     "date_if_exact": "2035-12-31",
+     "kind": "complete",
+     "what_en": "By 31 Dec 2035: medium-risk use cases completed; low-risk use cases completed as much as feasible (not every system).",
+     "what_zh": "2035-12-31 前：中风险场景完成迁移；低风险场景「尽可能」完成（不是所有系统）。",
+     "body": "EU PQC Workstream / NIS Cooperation Group",
+     "doc_title": "A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography, Part 1, v1.1, EU PQC Workstream (NIS Cooperation Group), 11 June 2025",
+     "url": "https://ec.europa.eu/newsroom/dae/redirection/document/117507",
+     "quote": "By 2035, the transition should be completed for as many systems as practically feasible.",
      "verified": true
     }
    ]
@@ -179,6 +224,39 @@
      "doc_title": "BSI and partners from 17 other EU member states demand transition to Post-Quantum Cryptography (27 Nov 2024)",
      "url": "https://www.bsi.bund.de/EN/Service-Navi/Presse/Pressemitteilungen/Presse2024/241127_Post-Quantum_Cryptography.html",
      "quote": "the most sensitive use-cases should be protected against these attacks as soon as possible, latest by the end of 2030.",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "australia",
+   "name_en": "Australia (ASD / ISM)",
+   "name_zh": "澳大利亚（ASD / ISM）",
+   "scope_note_en": "Planning page is ASD recommendation; ISM governs Australian government systems.",
+   "scope_note_zh": "规划页是 ASD 的建议；ISM 管辖澳大利亚政府系统。",
+   "milestones": [
+    {
+     "year": 2026,
+     "date_if_exact": "2026-12-31",
+     "kind": "start",
+     "what_en": "ASD recommends organizations have a refined PQC transition plan by end of 2026.",
+     "what_zh": "ASD 建议各机构 2026 年底前有细化的抗量子迁移计划。",
+     "body": "Australian Signals Directorate (ACSC)",
+     "doc_title": "ASD: Planning for post-quantum cryptography (last updated 22 Sep 2025)",
+     "url": "https://www.cyber.gov.au/publication/planning-for-post-quantum-cryptography",
+     "quote": "By end of 2026: Organisations should have a refined plan for their transition to PQC.",
+     "verified": true
+    },
+    {
+     "year": 2030,
+     "date_if_exact": null,
+     "kind": "disallow",
+     "what_en": "Under the ISM, RSA will not be approved beyond 2030 for Australian government systems that follow the ISM (same wording for DH, ECDH and ECDSA).",
+     "what_zh": "按 ISM，遵循 ISM 的澳大利亚政府系统在 2030 年后不再批准使用 RSA（DH、ECDH、ECDSA 同样表述）。",
+     "body": "Australian Signals Directorate (ACSC)",
+     "doc_title": "ASD Information Security Manual (ISM), Guidelines for cryptography (web edition titled 'Information security manual (September 2026)')",
+     "url": "https://www.cyber.gov.au/ism/latest/guidelines-for-cryptography",
+     "quote": "Taking into account projected technological advances in quantum computing, RSA will not be approved beyond 2030.",
      "verified": true
     }
    ]

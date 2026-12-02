@@ -1,0 +1,49 @@
+name: Scheduled run alert
+# When a scheduled workflow fails, open an issue labelled "ops" for it, or comment on the one already open, so a
+# person sees it the same day. Each workflow has at most one open alert; the next successful run closes it.
+# Add a workflow's name to the list below to watch it too.
+on:
+  workflow_run:
+    workflows: ['Weekly patrol', 'Live site check']
+    types: [completed]
+permissions:
+  issues: write
+  actions: read
+concurrency:
+  group: ops-alert-${{ github.event.workflow_run.name }}
+  cancel-in-progress: false
+jobs:
+  alert:
+    if: github.event.workflow_run.conclusion != 'cancelled' && github.event.workflow_run.conclusion != 'skipped'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Open, update or close the alert issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          NAME: ${{ github.event.workflow_run.name }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          EVENT: ${{ github.event.workflow_run.event }}
+          STARTED: ${{ github.event.workflow_run.run_started_at }}
+        run: |
+          title="Scheduled run failing: $NAME"
+          gh label create ops --color B60205 --description "A scheduled workflow failed" 2>/dev/null || true
+          open=$(gh issue list --label ops --state open --limit 50 --json number,title \
+            --jq ".[] | select(.title == \"$title\") | .number" | head -n 1)
+          if [ "$CONCLUSION" = "success" ]; then
+            if [ -n "$open" ]; then
+              gh issue close "$open" --comment "The run of $STARTED succeeded: $RUN_URL"
+            fi
+            exit 0
+          fi
+          body="The $EVENT run of **$NAME** started $STARTED ended with **$CONCLUSION**.
+
+          Run and logs: $RUN_URL
+
+          Find the failed step in the log, fix the cause or re-run it, and note here what happened. The next successful run closes this issue."
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body "$body"
+          else
+            gh issue create --title "$title" --label ops --body "$body"
+          fi

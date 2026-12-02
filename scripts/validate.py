@@ -4,7 +4,7 @@ import hashlib
 import json
 import re
 import struct
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -48,7 +48,7 @@ def validate_research():
     require((topic/'capacity.json').read_text(encoding='utf-8') == capacity_output(), 'Stale capacity calculation')
     print('OK: 16 unchanged original image files, provenance, dimensions and capacity arithmetic')
 
-STAGE_LABELS=['Nothing public','Research','Formal proposal','Testnet','Mainnet opt-in','Default']
+STAGE_LABELS=['Nothing public','Research','Proposal','Testnet','Mainnet opt-in','Default']
 MILESTONE_TYPES={'research','proposal','code','testnet','mainnet','wallet','thirdparty'}
 DATE_RE=re.compile(r'^\d{4}(-Q[1-4]|-\d{2}(-\d{2})?)?$')
 CJK=re.compile(r'[\u4e00-\u9fff]')
@@ -100,6 +100,27 @@ CJK_RE=re.compile(r'[㐀-鿿豈-﫿]')
 X_QUANTUM_EN=re.compile(r'quantum|signature|'+X_SCHEMES,re.I)
 X_QUANTUM_ZH=re.compile(r'量子|签名|格密码|哈希签名|'+X_SCHEMES,re.I)
 X_POST=re.compile(r'https://(x|twitter)\.com/[A-Za-z0-9_]+/status/\d+')
+# An X status ID carries the time the post was made (a "snowflake" ID): milliseconds since the X epoch, shifted left by
+# 22 bits. The date a post is listed under must be that UTC date. Read from the stored URL only; x.com is never requested.
+X_EPOCH_MS=1288834974657
+
+def x_post_date(url):
+    """UTC date (YYYY-MM-DD) at which the X post in this URL was made, from its status ID; None if the URL has no ID."""
+    m=re.search(r'/status/(\d+)',url or '')
+    if not m:
+        return None
+    ms=(int(m.group(1))>>22)+X_EPOCH_MS
+    return datetime.fromtimestamp(ms/1000,timezone.utc).strftime('%Y-%m-%d')
+
+def x_date_errors(chains):
+    """Every listed X post whose date differs from the UTC date in its status ID: (chain, url, stored date, derived date)."""
+    out=[]
+    for c in chains:
+        for t in c.get('x_talk') or []:
+            derived=x_post_date(t.get('url'))
+            if derived and t.get('date')!=derived:
+                out.append((c['id'],t['url'],t.get('date'),derived))
+    return out
 
 def validate_chains():
     """data/chains.json feeds the website; data/projects.json stays the list of projects that already use post-quantum signatures."""
@@ -129,6 +150,10 @@ def validate_chains():
             bilingual(c[f],f'{cid}.{f}')
         if c.get('note'):
             bilingual(c['note'],f'{cid}.note')
+        # an optional link from the stage text to a section of the method page
+        if c.get('stage_basis_more'):
+            require(re.fullmatch(r'[a-z0-9-]+',c['stage_basis_more'].get('anchor') or ''),f'stage_basis_more.anchor is a lowercase heading id: {cid}')
+            bilingual(c['stage_basis_more']['label'],f'{cid}.stage_basis_more.label')
         for k,v in (c.get('four') or {}).items():
             require(k in {'today','watch','can','next'},f'Unknown box {k}: {cid}')
             bilingual(v,f'{cid}.four.{k}')
@@ -300,7 +325,7 @@ def validate_chains():
             require(k in ('mldsa','falcon','slhdsa','xmss','wots','other'),f'scheme_label key is a scheme (mldsa, falcon, slhdsa, xmss, wots, other): {cid}')
             bilingual(lab,f'{cid}.scheme_label.{k}')
         for k,lab in (c.get('flag_label') or {}).items():
-            require(k in ('custom','var','noaudit','projdata'),f'flag_label key is an evidence flag (custom, var, noaudit, projdata): {cid}')
+            require(k in ('custom','var','nonstd','noaudit','projdata','broken'),f'flag_label key is an evidence flag (custom, var, nonstd, noaudit, projdata, broken): {cid}')
             bilingual(lab,f'{cid}.flag_label.{k}')
         if c.get('status_note') is not None:
             bilingual(c['status_note'],f'{cid}.status_note')
@@ -309,6 +334,9 @@ def validate_chains():
         w7=c.get('x_community_7d_window')
         require(w7 is None or (n7 is not None and re.match(r'\d{4}-\d{2}-\d{2}',str(w7.get('start',''))) and re.match(r'\d{4}-\d{2}-\d{2}',str(w7.get('end',''))) and w7.get('source')),
                 f'x_community_7d_window goes with a count and has start, end (ISO dates) and source: {cid}')
+    # each X post is listed under the UTC day it was made, read from its status ID (never from x.com)
+    bad=x_date_errors(chains)
+    require(not bad,'X post date differs from the UTC date in its status ID:\n'+'\n'.join(f'  {cid}: {url} stored {stored}, status ID says {derived}' for cid,url,stored,derived in bad))
     # an alias or pinyin must not point at two chains
     owner={}
     for c in chains:

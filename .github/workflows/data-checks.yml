@@ -24,15 +24,23 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: python3 -B scripts/validate.py
+      - name: 'Each X post is dated by the UTC day in its status ID, read offline (tests/test_x_dates.py on a fixture; scripts/validate.py checks the data)'
+        run: python3 -B tests/test_x_dates.py
       - name: Ten hand-checked facts are still stated in the data (data/golden.json)
         run: python3 -B scripts/golden.py
-      - run: python3 -B -m py_compile scripts/triage.py scripts/patrol.py scripts/rank.py scripts/check_links.py scripts/og_image.py scripts/indexnow.py scripts/golden.py
+      - run: python3 -B -m py_compile scripts/triage.py scripts/patrol.py scripts/rank.py scripts/check_links.py scripts/og_image.py scripts/indexnow.py scripts/golden.py scripts/pr_drift.py
       - name: Every coin in the market-cap top TOP_N (scripts/rank.py) is tracked or left out with a reason
         run: python3 -B scripts/rank.py --check
       - name: The website builds; Chinese pages use full-width punctuation; no banned words; every internal link resolves
         run: python3 -B scripts/build_site.py --out _site
+      - name: Text density per page (long explanation blocks, repeated sentences, phrases repeated across blocks) is no higher than the recorded baseline (scripts/density.py, tests/density_baseline.json)
+        run: python3 -B scripts/density.py --site _site --all --baseline tests/density_baseline.json
+      - name: The density check finds a fact written in two places and fails a page that gets denser (tests/test_density.py)
+        run: python3 -B tests/test_density.py
       - name: The weekly changes page, built from a fixture issue, lists its changes and the new X posts (tests/test_changes_page.py)
         run: python3 -B tests/test_changes_page.py
+      - name: 'The attention merge (a Grok reply: complete UTC days only, ai_only taken off, days replaced and listed) on a fixture (tests/test_attention_merge.py)'
+        run: python3 -B tests/test_attention_merge.py
       - name: English pages have no Chinese; Chinese pages use Latin script only for names; every share card (og/twitter image, alt, locale) is in the page language (scripts/lang_purity.py says which)
         run: python3 -B scripts/lang_purity.py --site _site
       - name: Every outlet (license, READMEs, citation, llms.txt, each chains.csv row, each API file, badges, cards, page footers, this version's archived images) names the repository and @balance0014 (scripts/credit_check.py says which)

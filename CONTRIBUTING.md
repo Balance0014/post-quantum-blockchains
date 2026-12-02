@@ -27,7 +27,7 @@ Once your chain is listed, you can show its stage in your README or on your webs
 [![CHAIN: post-quantum stage N of 5](https://balance0014.github.io/post-quantum-blockchains/badges/CHAIN-ID.svg)](https://balance0014.github.io/post-quantum-blockchains/chains/CHAIN-ID/)
 ```
 
-Replace `CHAIN-ID` with the chain's `id` in [data/chains.json](data/chains.json), for example `algorand`. A 360 × 112 card with the check date is at `badges/card/CHAIN-ID.svg`, and Chinese versions are under `badges/zh/` and `badges/card/zh/`. The badge states a stage. It isn't an endorsement or a security rating.
+Replace `CHAIN-ID` with the chain's `id` in [data/chains.json](data/chains.json), for example `algorand`. A short badge that reads "PQ stage N/5" is at `badges/short/CHAIN-ID.svg`, and a 360 × 112 card with the check date is at `badges/card/CHAIN-ID.svg`. Chinese versions are under `badges/zh/`, `badges/short/zh/` and `badges/card/zh/`. The badge states a stage. It isn't an endorsement or a security rating.
 
 The earlier "Listed on Post-Quantum Blockchains" badge (`badges/listed.svg`) keeps working.
 

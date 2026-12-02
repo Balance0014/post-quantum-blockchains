@@ -71,7 +71,7 @@
    "type": "integer",
    "minimum": 0,
    "maximum": 5,
-   "description": "0 nothing public, 1 research, 2 formal proposal, 3 testnet, 4 mainnet opt-in, 5 post-quantum by default."
+   "description": "0 nothing public, 1 research, 2 proposal, 3 testnet, 4 mainnet opt-in, 5 post-quantum by default."
   },
   "stage_name": {
    "type": "object",
@@ -165,10 +165,11 @@
        "sel",
        "var",
        "hash",
+       "nonstd",
        "custom",
        "none"
       ],
-      "description": "std NIST standard, sel selected by NIST and not yet a standard, var a variant NIST has not reviewed, hash stateful hash-based, custom the project's own construction, none no scheme."
+      "description": "std NIST standard, sel selected by NIST and not yet a standard, var a variant NIST has not reviewed, hash stateful hash-based, nonstd a published scheme outside the NIST and IETF standards, custom the project's own construction, none no scheme."
      }
     }
    }

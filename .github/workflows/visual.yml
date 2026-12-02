@@ -1,0 +1,61 @@
+name: Visual check
+# Manual only. Compares full-page screenshots of the home page, /chains/bitcoin/ and /attention/ (dark and light, English and Chinese,
+# desktop and phone) between a base ref and the ref this run is started on. Pictures depend on the system's fonts, so none are stored
+# in the repository: this run makes the baseline from the base ref on the same Ubuntu runner, then compares. A failure means a page
+# changed by more than 1% of its pixels; the report ("visual-report" artifact) shows old, new and difference.
+on:
+  workflow_dispatch:
+    inputs:
+      base_ref:
+        description: 'Branch, tag or commit to compare against'
+        required: false
+        default: 'main'
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: head
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.base_ref }}
+          path: base
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build both versions under their published path
+        run: |
+          python3 -B base/scripts/build_site.py --out "$RUNNER_TEMP/serve-base/post-quantum-blockchains"
+          python3 -B head/scripts/build_site.py --out "$RUNNER_TEMP/serve-head/post-quantum-blockchains"
+      - name: Install Playwright and Chromium
+        working-directory: head/tests/e2e
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Make the baseline pictures from the base ref
+        working-directory: head/tests/e2e
+        env:
+          VISUAL: '1'
+          SERVE_DIR: ${{ runner.temp }}/serve-base
+        run: npx playwright test visual.spec.js --project=en-desktop --project=en-phone --project=zh-desktop --project=zh-phone --update-snapshots --reporter=line
+      - name: Compare this ref with the baseline
+        working-directory: head/tests/e2e
+        env:
+          VISUAL: '1'
+          SERVE_DIR: ${{ runner.temp }}/serve-head
+        run: npx playwright test visual.spec.js --project=en-desktop --project=en-phone --project=zh-desktop --project=zh-phone --retries=0
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-report
+          path: |
+            head/tests/e2e/report
+            head/tests/e2e/test-results
+          retention-days: 14
