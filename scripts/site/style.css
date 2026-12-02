@@ -1133,8 +1133,10 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
   .menu summary{min-width:44px;min-height:44px}
   /* small links in captions and bars: a 44px target without making the line taller */
   .xk-go,.fig-f a,.asof-bar a{display:inline-flex;align-items:center;min-height:44px;margin-block:-12px}
-  #fig-stages .fig-b a,.ct-list a{padding-block:14px} /* names inside a sentence: a taller target, same line height */
-  .ql li > a,.qnames a,.box .row a,.am,.rc,.rr{min-height:44px;box-sizing:border-box}
+  /* names inside a sentence: a 44px target that does not make the line taller (the font's height varies by system) */
+  #fig-stages .fig-b a,.ct-list a{position:relative}
+  #fig-stages .fig-b a::after,.ct-list a::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+  .ql li > a,.qnames a,.box .row a,.am,.rc,.rr,.qrisk{min-height:44px;box-sizing:border-box}
   .ql li > a,.qnames a,.box .row a{display:inline-flex;align-items:center}
   .cum .pt::after{content:"";position:absolute;inset:-16px;border-radius:50%}
 }
@@ -1193,7 +1195,7 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
   .subbox p{display:none}
   /* folded blocks: the header row stays and opens the rest with one tap */
   .mf-h{position:relative;display:flex;align-items:center;gap:var(--sp-3)}
-  .mf-h > h3,.mf-h > .fig-t > h3,.mf-h > .fig-t > h2{flex:1 1 auto;min-width:0}
+  .mf-h > h3,.mf-h > .fig-t > h3,.mf-h > .fig-t > h2{flex:1 1 0;min-width:0}
   .mf-b{display:inline-grid;place-items:center;flex:none;min-width:44px;min-height:44px;margin:-10px -12px -10px auto;border:0;background:none;color:var(--ink-3);cursor:pointer;border-radius:var(--r-md)}
   .mf-b::after{content:"";position:absolute;inset:0}
   .mf-b .chev{width:16px;height:16px;transition:transform var(--ease)}
@@ -1203,7 +1205,7 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
   .mf:not(.open) .fig-h p,.mf:not(.open) .fig-t > :not(h2):not(h3):not(.mf-b){display:none}
   .mf:not(.open) .fig-h{padding-bottom:var(--sp-4)}
   .fig-h.mf-h{display:grid}
-  .fig-h.mf-h .fig-t{flex-wrap:nowrap}
+  .fig-h.mf-h .fig-t{flex-wrap:wrap} /* the title and its fold button share a row; range buttons take the next */
   .qcard.mf{gap:var(--sp-2)}
   .qcard.mf:not(.open) .qn{font-size:var(--t-xl)}
   .qcard.mf .qh{align-items:center}

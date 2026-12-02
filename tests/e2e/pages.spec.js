@@ -361,7 +361,8 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     await expect(page).toHaveURL(/official\/$/);
   });
 
-  test('Token economics: a tag under a chain filters the table by its value', async ({ page, u }) => {
+  test('Token economics: a tag under a chain filters the table by its value', async ({ page, u, phone }) => {
+    test.skip(phone, 'phone rows are one line without tags; the same values are filters in the sheet');
     await page.goto(u('#chains'));
     const tag = page.locator('#tbody .etag[data-k]').first();
     test.skip(!(await tag.count()), 'data/token-economics.json not published yet');

@@ -5,9 +5,11 @@ const hash = (page) => decodeURIComponent(new URL(page.url()).hash);
 const other = (lang, path) => (lang === 'zh' ? path.replace('/zh/', '/') : path.replace('/post-quantum-blockchains/', '/post-quantum-blockchains/zh/'));
 
 test.describe('Navigation', () => {
-  test('Back from a chain keeps the filters, "show all" and the scroll position', async ({ page, u }) => {
+  test('Back from a chain keeps the filters, "show all" and the scroll position', async ({ page, u, phone }) => {
     await page.goto(u(''));
+    if (phone) await page.locator('#fopen').click(); // on a phone the filters live in a sheet
     await page.locator('.fbtn[data-k="scope"][data-v="top"]').click();
+    if (phone) await page.locator('#fsheet .fs-done').click();
     await page.locator('#showall button').click();
     const row = page.locator('#tbody tr.row').nth(25);
     await row.scrollIntoViewIfNeeded();
