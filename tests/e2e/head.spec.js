@@ -93,10 +93,10 @@ test.describe('Page head', () => {
     expect(await seen(), 'blocked after using the controls').toEqual([]);
   });
 
-  test('the privacy sentence about visit counts is on the about page', async ({ page, u, lang }) => {
-    await page.goto(u('about/'));
+  test('the privacy sentence about visit counts is on the disclaimer page', async ({ page, u, lang }) => {
+    await page.goto(u('disclaimer/'));
     await expect(page.locator('main')).toContainText(lang === 'zh'
-      ? '访问量由 Cloudflare Web Analytics 统计，不设 cookie，不存个人信息。'
-      : 'Visits are counted with Cloudflare Web Analytics, which sets no cookies and stores no personal data.');
+      ? '访问统计：我们用 Cloudflare Web Analytics 统计访问量和来源网站。它不用 cookie，不记录你的身份，也不跨网站追踪。'
+      : 'Visit statistics: we use Cloudflare Web Analytics to count visits and referring sites. It sets no cookies, does not identify you and does not track you across sites.');
   });
 });

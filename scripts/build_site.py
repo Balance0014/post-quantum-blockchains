@@ -197,7 +197,7 @@ def schemes(c):
     return out
 
 
-# The algorithm map sorts each scheme into NIST's mathematical family and colours it by its NIST status (the
+# The algorithm map sorts each scheme into NIST's mathematical family and colors it by its NIST status (the
 # NIST record as of 2026-11-28: FIPS 204 and 205 final since 2024-08-13; FN-DSA selected, FIPS 206 in development;
 # SP 800-208 final since 2020-10-29 for LMS and XMSS; the additional-signature call in round 3 since 2026-05-14).
 # A variant keeps the status of the scheme it varies, with a mark that NIST has not reviewed this version.
@@ -393,7 +393,7 @@ TEXT = {
            'home_title': '抗量子区块链进度表：哪些链主网已有抗量子签名',
            'home_desc': '比特币能抗量子吗？逐条核对出处的抗量子进度表，覆盖需要升级的链（含 CoinGecko 前 200 里的）和原生抗量子链，收录 {n} 条，每条评 0 到 5 档；网络数据每周巡查，出处每月重核。',
            'chain_title': '{name}{sp}能抗量子吗？抗量子进展、出处和核对日期',
-           'chain_q': '{name}{sp}能抗量子吗？', 'og_alt_card': '{name}：{s} 档 · {sn}。出处核对于 {d} · 抗量子区块链进度表，作者 @balance0014', 'og_alt': '抗量子区块链进度表：{n} 条链按 0 到 5 档评定，每条都对照原始出处核对。',
+           'chain_q': '{name}{sp}能抗量子吗？', 'og_alt_card': '{name}：{s} 档 · {sn}。出处核对于 {d} · 抗量子区块链进度表，作者 @balance0014', 'og_alt': '抗量子区块链进度表：{n} 条链按 0 到 5 档评定，每条都对照出处核对。',
            'method_title': '评档方法 · 抗量子区块链进度表',
            'method_desc': '六个档位、评档规则、网络核查及其时限、算法标签、证据分级，以及每个数据字段的来源和脚本。',
            'data_title': '数据、接口和嵌入 · 抗量子区块链进度表',
@@ -407,7 +407,7 @@ TEXT = {
            'notes_title': '事件解读：大事对抗量子链意味着什么 · 抗量子区块链进度表',
            'att_title': '量子热度：X 上提到量子和加密关键词的帖子，按周 · 抗量子区块链进度表',
            'att_desc': 'X 上提到量子和加密关键词的帖子，2018 年起逐日统计，来自 X 官方计数，标出高峰和同期发生的事。CC BY 4.0：注明出处即可转载。',
-           'notes_desc': '只在出了大事时写。每篇回答大家正在问的那个问题，用我们的数据和一手出处作答。',
+           'notes_desc': '只在出了大事时写。每篇回答大家正在问的那个问题，用我们的数据和出处作答。',
            'x_title': '各条链在 X 上怎么谈抗量子 · 抗量子区块链进度表',
            'x_desc': '各条链的官方号和有公开身份的人在 X 上谈抗量子计划的帖子，收录以来全部列出、新的在上，每条都打开原帖核对；只算说法，不改变档位。',
            'nf_title': '页面不存在 · 抗量子区块链进度表', 'nf_h': '这个页面不存在。', 'nf_p': '链接可能已经过时，或者这条链用的是另一个名字。可以在表格里搜索，或者从总览开始。',
@@ -417,9 +417,9 @@ TEXT = {
            'about_title': '关于我们 · 抗量子区块链进度表',
            'about_desc': '谁在做、谁在复核这份进度表，怎么评档，资金从哪来，作者的利益披露，以及怎么联系我们。',
            'disc_title': '免责声明 · 抗量子区块链进度表',
-           'disc_desc': '这份进度表是什么、不是什么：只记录已经上线的内容，并对照原始出处核对；不是投资建议，不是对链的整体评级，也不做预测。',
+           'disc_desc': '这份进度表是什么、不是什么：只记录已经上线的内容，并对照出处核对；不是投资建议，不是对链的整体评级，也不做预测。',
            'ms_title_t': '抗量子签名哪天上了主网：里程碑时间线 · 抗量子区块链进度表',
-           'ms_desc': '哪些区块链的抗量子签名已在主网、从哪天起，各自跑了多久，以及按月的提案、测试网、主网里程碑，全部来自原始出处。',
+           'ms_desc': '哪些区块链的抗量子签名已在主网、从哪天起，各自跑了多久，以及按月的提案、测试网、主网里程碑，全部来自出处。',
            'dz_title_t': '抗量子签名算法是谁设计的 · 抗量子区块链进度表',
            'dz_desc': '在 NIST 后量子签名提交的公开记录里查一个名字：已成标准的算法和作者团队，以及其他每一份提交走到了哪一步。',
            'of_title_t': '各国政府抗量子期限 · 抗量子区块链进度表',
@@ -1035,7 +1035,7 @@ ATT_SVG_TEXT = {
 
 def attention_svg(att, lang):
     """The weekly chart since 2018 as a stand-alone SVG for embedding (data/attention/chart.svg, chart-zh.svg): light
-    colours written out, the title and the last 7 days on top, the credit in the corner and the source at the bottom.
+    colors written out, the title and the last 7 days on top, the credit in the corner and the source at the bottom.
     Flagged weeks are striped and the week still running has a dashed outline, as on the page."""
     T, C, l7 = ATT_SVG_TEXT[lang], ATT_COL, att['last7']
     W, H, ml, mr, mt, mb = 960, 500, 52, 16, 116, 64
@@ -1277,7 +1277,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
                  f'also as RSS ({ORIGIN + base}changes/feed.xml)')
     if att:
         l7 = att['last7']
-        lines.append(f'- [Quantum attention]({ORIGIN + base}attention/): posts on X per week about the quantum threat to crypto and about post-quantum '
+        lines.append(f'- [Quantum attention]({ORIGIN + base}attention/): posts on X per week mentioning quantum and crypto keywords and about post-quantum '
                      f"cryptography, every day since 2018 (X official counts; query in data/attention/query.txt), with the peaks. Last 7 days "
                      f"({l7['from']} to {l7['to']}): {l7['all']:,} posts, {l7['vs_52w_avg_x']} times the 52-week average. Data: "
                      f'{ORIGIN + base}data/attention/x_weekly.csv, x_daily.csv, x_weekly.json, x_daily.json, flags.json (weeks left out of '
@@ -1961,7 +1961,7 @@ def main():
     llms = out / 'llms.txt'
     add = [f'- [{a}]({ORIGIN + base}{rel}): {b}' for ok, a, rel, b in (
         (people, 'Signature designers', 'designers/', 'look up a name in NIST\'s public record of post-quantum signature submissions; data/nist-signature-people.json'),
-        (tl, 'Official timeline', 'official/', 'standards, deadlines and risk warnings from official documents to 2035; data/authority-timeline.json')) if ok]
+        (tl, 'Government deadlines', 'official/', 'standards, deadlines and risk warnings from government documents to 2035; data/authority-timeline.json')) if ok]
     if add:
         llms.write_text(llms.read_text(encoding='utf-8').replace('\n## Data', '\n'.join(add) + '\n\n## Data', 1), encoding='utf-8')
     write_embeds(out, views, checked, release, base)
