@@ -363,7 +363,7 @@ TEXT = {
            'dz_title_t': 'Who designed the post-quantum signature schemes · Post-Quantum Blockchains',
            'dz_desc': 'Look up a name in NIST\'s public record of post-quantum signature submissions: the standards and their author teams, and every other submission by how far it got.',
            'of_title_t': 'Official post-quantum timeline · Post-Quantum Blockchains',
-           'of_desc': 'NIST plans to disallow ECDSA-type signatures, the kind Bitcoin and Ethereum use, in US government systems after 2035. Each country\'s deadlines, with the original sentence and a link.'},
+           'of_desc': 'NIST\'s final transition plan (IR 8547) disallows ECDSA-type signatures in US federal systems after 2035. Each country\'s deadlines, with the original sentence and a link.'},
     'zh': {'brand': '抗量子区块链进度表', 'title_tail': ' · 抗量子区块链进度表', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'gh': '数据在 GitHub', 'check': '查一个币', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
            'home_title': '抗量子区块链进度表：哪些链已经能用抗量子签名',
            'home_desc': '比特币能抗量子吗？逐条核对出处的抗量子进度表，覆盖需要升级的链（含 CoinGecko 前 200 里的）和原生抗量子链，收录 {n} 条，每条评 0 到 5 档；网络数据每周巡查，出处每月重核。',
@@ -396,7 +396,7 @@ TEXT = {
            'dz_title_t': '抗量子签名算法是谁设计的 · 抗量子区块链进度表',
            'dz_desc': '在 NIST 后量子签名提交的公开记录里查一个名字：已成标准的算法和作者团队，以及其他每一份提交走到了哪一步。',
            'of_title_t': '官方抗量子时间线 · 抗量子区块链进度表',
-           'of_desc': '美国 NIST 定稿：ECDSA 这类签名（比特币、以太坊用的就是）2035 年后在美国政府系统里禁用。各国的迁移期限，每条附原文一句话和链接。'},
+           'of_desc': 'NIST 定稿的迁移计划（IR 8547）规定：2035 年后美国联邦系统禁用 ECDSA 这类签名。各国的迁移期限，每条附原文一句话和链接。'},
 }
 
 
@@ -648,7 +648,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'no_team': bool(c.get('no_team')), 'no_team_note': c.get('no_team_note'), 'x_c7': c.get('x_community_7d'), 'x_c7_to': ((c.get('x_community_7d_window') or {}).get('end') or '')[:10] or None,
         'basis_src': bsrc, 'basis_grade': bgrade,
         'since': since,
-        'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': bool(HYBRID.search(c['algo']['en'])),
+        'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'flab': c.get('flag_label') or {}, 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': bool(HYBRID.search(c['algo']['en'])),
         'cov': COVERAGE.get(c['stage'], 'none'), 'mig': field(c, 'migration'), 'audit': field(c, 'audit'), 'expo': field(c, 'exposure'),
         'prog': progress(c, checked), 'scope': 'top' if rank is not None else 'other',
         'design': 'native' if c['kind'] == 'native' else ('upgraded' if c['stage'] >= 3 else 'notyet'), 'netw': 'mainnet' if c['network_status'] == 'mainnet' else 'testnet',
@@ -1121,6 +1121,8 @@ def home_view(v, lang):
         h['slab'] = v['slab']
     if v['snote']:
         h['snote'] = v['snote']
+    if v['flab']:
+        h['flab'] = v['flab']
     h['level'] = v['ap']['level']
     h['reviewed'] = v['reviewed']
     h['level_open'] = v['ap'].get('open') or []

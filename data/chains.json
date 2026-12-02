@@ -1463,7 +1463,7 @@
       "en": "Final",
       "zh": "定稿"
      },
-     "source_url": "https://github.com/zcash/zips/blob/main/zips/zip-2005.md",
+     "source_url": "https://github.com/zcash/zips/blob/13b8af0ef39562f030c1f3c258bf6a604c97273d/zips/zip-2005.md",
      "verified": true
     },
     {
@@ -1502,7 +1502,7 @@
       "en": "Outlined in ZIP 2005, not specified",
       "zh": "ZIP 2005 中有概述，尚未写出规范"
      },
-     "source_url": "https://github.com/zcash/zips/blob/main/zips/zip-2005.md",
+     "source_url": "https://github.com/zcash/zips/blob/13b8af0ef39562f030c1f3c258bf6a604c97273d/zips/zip-2005.md",
      "verified": true,
      "progress": false
     }
@@ -1527,7 +1527,7 @@
     }
    ],
    "sources": [
-    "https://github.com/zcash/zips/blob/main/zips/zip-2005.md",
+    "https://github.com/zcash/zips/blob/13b8af0ef39562f030c1f3c258bf6a604c97273d/zips/zip-2005.md",
     "https://github.com/zcash/zips/blob/main/zips/zip-0258.md",
     "https://github.com/zcash/zips/blob/main/zips/zip-0318.md"
    ],
@@ -2559,6 +2559,12 @@
     "other": {
      "en": "Rainbow with its own parameters (Rainbow was a NIST round 3 finalist, not selected)",
      "zh": "Rainbow，项目自定参数（Rainbow 是 NIST 第三轮决赛方案，未入选）"
+    }
+   },
+   "flag_label": {
+    "custom": {
+     "en": "Rainbow, own parameters",
+     "zh": "Rainbow，自定参数"
     }
    }
   },
@@ -6400,7 +6406,7 @@
       "en": "Released in the SDK; not adopted by the Cosmos Hub",
       "zh": "SDK 已发布；Cosmos Hub 未采用"
      },
-     "source_url": "https://github.com/cosmos/cosmos-sdk/blob/main/CHANGELOG.md",
+     "source_url": "https://github.com/cosmos/cosmos-sdk/blob/0c3dd0e3eb5413ea86fddaa9e8fbe8c16fda815b/CHANGELOG.md",
      "verified": true
     },
     {
@@ -6481,7 +6487,7 @@
    "sources": [
     "https://github.com/cometbft/cometbft/pull/5875",
     "https://github.com/cosmos/cosmos-sdk/pull/26472",
-    "https://github.com/cosmos/cosmos-sdk/blob/main/CHANGELOG.md",
+    "https://github.com/cosmos/cosmos-sdk/blob/0c3dd0e3eb5413ea86fddaa9e8fbe8c16fda815b/CHANGELOG.md",
     "https://github.com/cosmos/cosmos-sdk/pull/26872",
     "https://github.com/cosmos/gaia/blob/f4e63e3abe4a4ced05533ca572d344bf774a2cad/go.mod#L25",
     "https://github.com/cosmos/cosmos-sdk/issues/26954",
@@ -7010,7 +7016,7 @@
       "en": "No public progress",
       "zh": "无公开进展"
      },
-     "source_url": "https://github.com/ton-blockchain/ton/blob/master/crypto/vm/tonops.cpp",
+     "source_url": "https://github.com/ton-blockchain/ton/blob/60d118a7891f0e730b480527eefb91f146a2e0c4/crypto/vm/tonops.cpp",
      "verified": true,
      "checked": true
     },
@@ -7039,7 +7045,7 @@
    ],
    "sources": [
     "https://github.com/ton-blockchain/TEPs",
-    "https://github.com/ton-blockchain/ton/blob/master/crypto/vm/tonops.cpp",
+    "https://github.com/ton-blockchain/ton/blob/60d118a7891f0e730b480527eefb91f146a2e0c4/crypto/vm/tonops.cpp",
     "https://github.com/ton-blockchain/docs",
     "https://github.com/ton-blockchain/ton/releases/tag/v2026.11"
    ],
@@ -7959,7 +7965,7 @@
       "en": "Documented",
       "zh": "已有文档"
      },
-     "source_url": "https://github.com/RaoFoundation/subtensor/blob/main/docs/design/ml-dsa-accounts-spec.md",
+     "source_url": "https://github.com/RaoFoundation/subtensor/blob/8b2a978a98c0d94300dd7c68b190b24b974b7d02/docs/design/ml-dsa-accounts-spec.md",
      "verified": true,
      "checked": true
     }
@@ -8038,7 +8044,7 @@
     "https://github.com/RaoFoundation/subtensor/pull/3291",
     "https://github.com/RaoFoundation/subtensor/releases/tag/v488",
     "https://entrypoint-finney.opentensor.ai",
-    "https://github.com/RaoFoundation/subtensor/blob/main/docs/design/ml-dsa-accounts-spec.md"
+    "https://github.com/RaoFoundation/subtensor/blob/8b2a978a98c0d94300dd7c68b190b24b974b7d02/docs/design/ml-dsa-accounts-spec.md"
    ],
    "network": {
     "probe": {
@@ -11805,7 +11811,7 @@
       "en": "Research paper; no code or proposal found",
       "zh": "研究论文；未找到代码或提案"
      },
-     "source_url": "https://github.com/flare-foundation/developer-hub/blob/main/docs/support/whitepapers.mdx",
+     "source_url": "https://github.com/flare-foundation/developer-hub/blob/8df58d2f3af1c7e54459973ae75c9ee64aeb3eeb/docs/support/whitepapers.mdx",
      "verified": true,
      "progress": false
     },
@@ -11846,7 +11852,7 @@
     "flare-foundation/developer-hub (official docs, cloned 2026-12-02): one hit, the whitepapers page listing the 2022 hybrid ECDSA and CRYSTALS-Dilithium paper"
    ],
    "sources": [
-    "https://github.com/flare-foundation/developer-hub/blob/main/docs/support/whitepapers.mdx",
+    "https://github.com/flare-foundation/developer-hub/blob/8df58d2f3af1c7e54459973ae75c9ee64aeb3eeb/docs/support/whitepapers.mdx",
     "https://github.com/flare-foundation/governance-proposals",
     "https://github.com/flare-foundation/go-flare"
    ],
@@ -12063,7 +12069,7 @@
       "en": "Accepted (status set in April 2026)",
       "zh": "Accepted（2026 年 4 月更新状态）"
      },
-     "source_url": "https://github.com/aptos-foundation/AIPs/blob/main/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md",
+     "source_url": "https://github.com/aptos-foundation/AIPs/blob/d21eb9fff5d1dee3936d76ad85a59f97c7d1cc5a/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md",
      "verified": true,
      "progress": false
     },
@@ -12118,7 +12124,7 @@
     "On-chain 0x1::features::Features read on mainnet and testnet via the official REST API: bit 107 not set on either"
    ],
    "sources": [
-    "https://github.com/aptos-foundation/AIPs/blob/main/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md",
+    "https://github.com/aptos-foundation/AIPs/blob/d21eb9fff5d1dee3936d76ad85a59f97c7d1cc5a/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md",
     "https://github.com/aptos-labs/aptos-core/pull/18293",
     "https://github.com/aptos-labs/aptos-core/pull/18300",
     "https://github.com/aptos-labs/aptos-core/releases/tag/aptos-node-v1.41.5",
@@ -12153,7 +12159,7 @@
     "value": "planned",
     "en": "AIP-137 would let an account rotate its authentication key to an SLH-DSA key, but the feature is not enabled on any public network.",
     "zh": "AIP-137 允许账户把认证密钥轮换为 SLH-DSA 密钥，但该功能在任何公开网络上都还没启用。",
-    "source_url": "https://github.com/aptos-foundation/AIPs/blob/main/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md",
+    "source_url": "https://github.com/aptos-foundation/AIPs/blob/d21eb9fff5d1dee3936d76ad85a59f97c7d1cc5a/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md",
     "grade": "primary",
     "date": "2025-12-10"
    },
@@ -12245,7 +12251,7 @@
       "en": "Topic only; no work shown",
       "zh": "仅有题目，未见工作"
      },
-     "source_url": "https://github.com/provenance-io/docs/blob/master/ecosystem/funding-program/grants-program-details.md",
+     "source_url": "https://github.com/provenance-io/docs/blob/5c08f8b25f03f07a708495fa95452d7516ea64bf/ecosystem/funding-program/grants-program-details.md",
      "verified": true,
      "checked": true,
      "progress": false
@@ -12273,7 +12279,7 @@
     "No separate proposal repository found; the chain uses on-chain governance"
    ],
    "sources": [
-    "https://github.com/provenance-io/docs/blob/master/ecosystem/funding-program/grants-program-details.md",
+    "https://github.com/provenance-io/docs/blob/5c08f8b25f03f07a708495fa95452d7516ea64bf/ecosystem/funding-program/grants-program-details.md",
     "https://github.com/provenance-io/provenance"
    ],
    "network": {
@@ -13069,7 +13075,7 @@
       "en": "Draft",
       "zh": "草案"
      },
-     "source_url": "https://github.com/sei-protocol/sips/blob/main/sips/sip-5.md",
+     "source_url": "https://github.com/sei-protocol/sips/blob/676d79f7cf8d8c7f4d72976829acbc2454004eaa/sips/sip-5.md",
      "verified": true,
      "progress": false
     },
@@ -13096,7 +13102,7 @@
     "sei-protocol/sei-docs (cloned 2026-12-02): the Giga pages mention a post-quantum path in whitepaper v2, a plan, not rated"
    ],
    "sources": [
-    "https://github.com/sei-protocol/sips/blob/main/sips/sip-5.md",
+    "https://github.com/sei-protocol/sips/blob/676d79f7cf8d8c7f4d72976829acbc2454004eaa/sips/sip-5.md",
     "https://github.com/sei-protocol/sips/pull/14",
     "https://github.com/sei-protocol/sei-chain",
     "https://github.com/sei-protocol/sei-docs"
@@ -13122,7 +13128,7 @@
     "value": "planned",
     "en": "SIP-5 (Draft) would let an address bind an ML-DSA-44 key without changing the address, with a later governance-set cutoff for classical signatures.",
     "zh": "SIP-5（草案）允许地址在不换地址的情况下绑定 ML-DSA-44 密钥，之后由治理设定停用传统签名的截止高度。",
-    "source_url": "https://github.com/sei-protocol/sips/blob/main/sips/sip-5.md",
+    "source_url": "https://github.com/sei-protocol/sips/blob/676d79f7cf8d8c7f4d72976829acbc2454004eaa/sips/sip-5.md",
     "grade": "primary",
     "date": "2026-07-27"
    },
@@ -15952,7 +15958,7 @@
       "en": "Project statement",
       "zh": "项目自述"
      },
-     "source_url": "https://github.com/asentum-network/social/blob/main/README.md",
+     "source_url": "https://github.com/asentum-network/social/blob/4c7faf0f808fcba4f7c79778fb10712e0502f4ed/README.md",
      "verified": true
     },
     {
@@ -15991,7 +15997,7 @@
    ],
    "sources": [
     "https://www.asentum.com",
-    "https://github.com/asentum-network/social/blob/main/README.md",
+    "https://github.com/asentum-network/social/blob/4c7faf0f808fcba4f7c79778fb10712e0502f4ed/README.md",
     "https://explorer.asentum.com"
    ],
    "network": {
@@ -16029,7 +16035,7 @@
     "value": "native",
     "en": "The project documentation says every signature is ML-DSA-65 from the start, so there are no classical-key coins to move; this rests on documentation only, as the node code is not public.",
     "zh": "项目文档说从一开始所有签名都是 ML-DSA-65，没有传统密钥下的币需要迁移；这只有文档为证，节点代码不公开。",
-    "source_url": "https://github.com/asentum-network/social/blob/main/README.md",
+    "source_url": "https://github.com/asentum-network/social/blob/4c7faf0f808fcba4f7c79778fb10712e0502f4ed/README.md",
     "grade": "official"
    }
   },

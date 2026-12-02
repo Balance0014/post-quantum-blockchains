@@ -68,7 +68,7 @@ const UI = {
     appeal: "Wrong? Report or appeal", appeal_def: "Opens a correction form prefilled with this chain. A stage changes only with a primary source: code, a release, chain data or the official proposal repository.",
     pop_more: "More on the method page",
     holder_h: "For holders", holder_today: "Today", holder_next: "Next step", holder_note: "No one can say when a quantum computer could break today's signatures; this site does not predict it.",
-    na_deploy: "Not applicable (not deployed yet)", map_multi: "A chain can appear in more than one row.",
+    na_deploy: "Not applicable: rated from stage 3", map_multi: "A chain can appear in more than one row.",
     kpi_use: (d, o) => `of all chains listed offer post-quantum signatures on mainnet: ${d} by default, ${o} opt-in`,
     kpi_all: "chains listed, each rated 0 to 5 against primary sources",
     kpi_date: "last checked. Network data weekly, sources monthly",
@@ -361,7 +361,7 @@ const UI = {
     appeal: "这条不对？报错或申诉", appeal_def: "打开已预填这条链的纠错表单。只有原始出处（代码、版本发布、链上数据或官方提案仓库）才能改变档位。",
     pop_more: "方法页详解",
     holder_h: "给持币人", holder_today: "今天", holder_next: "下一步", holder_note: "没有人能说清量子计算机何时能破解现有签名，本站不做预测。",
-    na_deploy: "不适用（尚未部署）", map_multi: "一条链可能出现在多行。",
+    na_deploy: "不适用：3 档起才评", map_multi: "一条链可能出现在多行。",
     kpi_use: (d, o) => `收录的链中，主网已能用抗量子签名：默认 ${d} 条、可选 ${o} 条`,
     kpi_all: "条链已收录，每条按原始出处评 0 到 5 档",
     kpi_date: "最近核对。网络数据每周查，出处每月重核",
@@ -1031,7 +1031,9 @@ function bar6(s) {
 }
 const stageCell = (s, withTerm) => `<div class="stagecell">${withTerm ? badgeTerm(s) : badge(s)}${bar6(s)}</div>`;
 /* where the evidence behind a stage 4 or 5 rating stops; the stage itself is unchanged */
-const flagsHTML = (c) => c.flags && c.flags.length ? `<span class="fls">${c.flags.map((f) => term(`<span class="fl">${esc(L("fl")[f])}</span>`, DF.fl[f], L("fl")[f], "plain")).join("")}</span>` : "";
+/* a chain can name a flag more exactly (data/chains.json flag_label, e.g. Raqcoin's "Rainbow, own parameters") */
+const flagText = (c, f) => c.flab && c.flab[f] ? T(c.flab[f]) : L("fl")[f];
+const flagsHTML = (c) => c.flags && c.flags.length ? `<span class="fls">${c.flags.map((f) => term(`<span class="fl">${esc(flagText(c, f))}</span>`, DF.fl[f], flagText(c, f), "plain")).join("")}</span>` : "";
 /* milestone types take the colour of the stage they point to */
 const TYPE_STAGE = { research: 1, proposal: 2, code: 2, testnet: 3, mainnet: 4, wallet: 4, thirdparty: 0, tracker: 0, network: 0 };
 
@@ -1264,8 +1266,11 @@ function ssChips(c, full) {
   const real = c.schemes.filter(([k]) => k !== "none");
   if (!real.length) return ssChip("none");
   if (real.length === 1 && !full && !(c.slab && c.slab[real[0][0]])) return ssChip(real[0][1]);
-  return real.map(([k, st]) => termRef(`<span class="chip ss ${st}">${esc(ssText(c, k, st, full))}</span>`, "ss." + st, L("ss")[st], "plain")).join("");
+  return real.map(([k, st]) => ownNonstd(c, k, st) ? termRef(`<span class="chip ss ${st}">${esc(ssText(c, k, st, full))}</span>`, "chips.nonstd", T(D.chips.nonstd), "plain")
+    : termRef(`<span class="chip ss ${st}">${esc(ssText(c, k, st, full))}</span>`, "ss." + st, L("ss")[st], "plain")).join("");
 }
+/* a scheme the chain names itself (Raqcoin's Rainbow with its own parameters) is described as "Not a NIST standard", not as an own construction */
+const ownNonstd = (c, k, st) => st === "custom" && !!(c.slab && c.slab[k]) && c.chips.includes("nonstd");
 /* "Proposed, not deployed" below stage 3, unless the chain states what is deployed (data/chains.json status_note) */
 const proposedChip = (c) => c.stage < 3 && c.schemes.some(([k]) => k !== "none") ? (c.snote ? `<span class="chip">${esc(T(c.snote))}</span>` : term(`<span class="chip">${esc(L("proposed"))}</span>`, DF.proposed, L("proposed"), "plain")) : "";
 const levelText = (lv, open) => lv == null ? "" : termRef(esc(L("level")(lv, open)), "level", L("k_level"));
@@ -2170,7 +2175,7 @@ function renderChain() {
   const algo = `<div class="card dcard kvgrid">
     ${kv(L("d_algo"), `${esc(T(c.algo))}${chips(c.chips, c.slab)}`, DF.th_algo)}
     ${c.category === "pre_mainnet" ? kv(L("design_label"), esc(L("design_built")), DF.design[c.design]) : ""}
-    ${kv(L("k_status"), ssChips(c, true) + proposedChip(c), [...new Set(c.schemes.map(([, st]) => st))].map((st) => `${L("ss")[st]}${CO()}${DF.ss[st]}`).join("\n"))}
+    ${kv(L("k_status"), ssChips(c, true) + proposedChip(c), [...new Set(c.schemes.map(([k, st]) => ownNonstd(c, k, st) ? `${T(D.chips.nonstd)}${CO()}${DF.chips.nonstd}` : `${L("ss")[st]}${CO()}${DF.ss[st]}`))].join("\n"))}
     ${c.stage < 3 ? kv(L("k_level"), esc(L("na_deploy")), DF.proposed) : ap.level != null ? kv(L("k_level"), esc(L("level")(ap.level, ap.open)), DF.level) : ""}
     ${kv(L("k_hybrid"), esc(c.stage >= 3 ? L(c.hybrid ? "yes" : "no") : L("na_deploy")), DF.hybrid)}
     ${kv(L("k_sizes"), sizes)}
