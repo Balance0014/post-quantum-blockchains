@@ -498,6 +498,25 @@ test.describe('404 page', () => {
   });
 });
 
+test.describe('Lists of X posts say each thing once', () => {
+  for (const path of ['chains/bitcoin/', 'chains/ethereum/', 'x/']) {
+    test(`/${path}: "original post checked" at most once per list, and a person's role once per run of their posts`, async ({ page, u, lang }) => {
+      await page.goto(u(path));
+      const word = lang === 'zh' ? '原帖核对于' : 'original post checked';
+      const r = await page.evaluate((word) => [...document.querySelectorAll('ol.xl')].map((ol) => {
+        const box = ol.parentElement, n = (box.textContent.match(new RegExp(word, 'g')) || []).length;
+        const li = [...ol.children].filter((x) => x.querySelector('.xh'));
+        let rep = 0;
+        li.forEach((x, i) => { if (i && x.querySelector('.xr') && li[i - 1].querySelector('.xr') && x.querySelector('.xh b').textContent === li[i - 1].querySelector('.xh b').textContent && x.querySelector('.xr').textContent === li[i - 1].querySelector('.xr').textContent) rep++; });
+        return { n, rep };
+      }), word);
+      expect(r.length).toBeGreaterThan(0);
+      expect(r.filter((x) => x.n > 1), 'lists with the check date more than once').toEqual([]);
+      expect(r.filter((x) => x.rep), 'a role repeated on the next post by the same person').toEqual([]);
+    });
+  }
+});
+
 test.describe('Chain page top card says each thing once', () => {
   for (const id of ['bitcoin', 'tron', 'algorand', 'raqcoin']) {
     test(`/chains/${id}/: one credit line, one verdict sentence, the long algorithm label only in its section`, async ({ page, u, lang }) => {

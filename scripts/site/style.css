@@ -1018,6 +1018,7 @@ footer.site{contain-intrinsic-size:auto 540px}
 /* "Quantum discussion on X": claims, set apart like the unverified block */
 .xtalk{display:grid;gap:var(--sp-2);padding:var(--sp-4) var(--sp-5);margin:var(--sp-4) 0;border:1px dashed var(--line-2);border-radius:var(--r-lg);background:var(--sunk)}
 .xtalk h3{font-size:var(--t-base);margin:0}
+.xck{display:block} /* the one "original post checked" line above a list of posts */
 .xl{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-3)}
 .xl li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--sp-3)}
 .xl .when{font-size:var(--t-xs);color:var(--ink-3);padding-top:2px}
