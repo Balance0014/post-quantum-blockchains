@@ -973,6 +973,7 @@ def attention_view(views):
     top = [v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade']
     meth = load('data/attention/method.json', None) or {}
     return {'weeks': [[w['week'], w['en'], w['zh'], w['other'], w['ratio'], int(w['complete']), w['flag'] and w['week']] for w in weeks],
+            'spark': [[w['week'], w['all']] for w in weeks if w['complete']][-12:],  # the home card's 12-week line
             'last7': {**AT.last7(daily['days'], weeks), **summ['last7']}, 'days_in_last': sum(1 for x in daily['days'] if AT.monday(x['date']) == weeks[-1]['week']),
             'growth': round(last52 / y2023, 1) if y2023 else None, 'last52': last52, 'y2023': y2023,
             'episodes': eps, 'pending': other, 'flags': flags,
@@ -1670,6 +1671,9 @@ def headline(views, checked):
     return {'checked': checked, 'top_n': TOP_N, 'top': len(top), 'usable_top': [nm(v) for v in usable_top], 'cats': cats,
             'native_first': [dict(nm(v), id=v['id'], date=v['since']['date']) for v in sorted((v for v in views if v['category'] == 'native' and v['since']),
                                                                                               key=lambda v: v['since']['date'])[:3]],
+            # the home card of native chains names eight: biggest by market cap first, then the earliest on mainnet
+            'native_list': [dict(nm(v), id=v['id'], date=v['since']['date']) for v in sorted((v for v in views if v['category'] == 'native' and v['since']),
+                                                                                             key=lambda v: (v['rank'] or 9999, v['since']['date']))[:8]],
             'all': len(views), 'use': len(use), 'default': default, 'optin': len(use) - default, 'x': x_stats(views, checked)[0],
             # for "How the home page numbers are counted" on the method page
             'big': [dict(nm(v), stage=v['stage']) for v in sorted((v for v in top if v['rank'] <= 2), key=lambda v: v['rank'])],
@@ -1760,7 +1764,7 @@ def main():
                   'extra': {'designers': bool(people), 'official': bool(tl), 'verify': bool(archs), 'notes': bool(nts), 'attention': bool(att),
                             'pages': [{'slug': d['slug'], 'group': d['group'], 'foot': d.get('foot', ''), 'nav': page_text(d['nav'], lang)} for d in tpages]}, 'econ_vocab': econ_vocab,
                   'gloss': [{'t': x['term'][lang], 'd': x['def'][lang], 'm': x['match'][lang]} for x in gloss]}
-        home = dict(common, page='home', xs=xs, head=head, att7=att and att['last7'], chains=[home_view(v, lang) for v in views], months=months, events=events)
+        home = dict(common, page='home', xs=xs, head=head, att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views], months=months, events=events)
         ld = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': t['brand'],
               'description': t['home_desc'].format(n=len(views)), 'url': ORIGIN + path_for(lang, ''),
               'isAccessibleForFree': True, 'license': embeds.DATA_LICENSE['url'], 'dateModified': checked,

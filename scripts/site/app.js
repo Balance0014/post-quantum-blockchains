@@ -35,7 +35,8 @@ const UI = {
     nav_chains: "Chains", nav_changes: "This week", nav_x: "On X", nav_method: "Method", gh: "Data on GitHub",
     eyebrow: (d) => `Post-quantum signatures · checked ${d}`,
     mission: "We check every claim against primary sources to answer one question for holders: can your coins withstand a quantum attack today?",
-    verdict: (k, n, m, K = String) => `Of the ${n} chains in the CoinGecko top ${D.top_n} that need upgrading, ${k === 0 ? "none lets" : k === 1 ? `${K(1)} lets` : `${K(k)} let`} holders sign with <em>post-quantum keys</em> on mainnet today; ${m} post-quantum native chains have done so by default since genesis.`,
+    verdict: (k, n, m, K = String) => `Of the ${n} <u>major chains</u> that need upgrading, ${k === 0 ? "none lets" : k === 1 ? `${K(1)} lets` : `${K(k)} let`} holders use <em>post-quantum signatures</em> on mainnet today. Another ${m} post-quantum native chains have used them by default since genesis.`,
+    major_def: (n) => `Major chains: the CoinGecko top ${n} by market cap that run their own network.`,
     values: ["Primary sources only", "Open data", "Stages are never paid for", "No prices, no predictions"],
     cat: { needs_upgrade: "Chains that need upgrading", native: "Post-quantum native", pre_mainnet: "Pre-mainnet" },
     cat_label: "Category", cat_done: "Upgrade complete",
@@ -43,10 +44,10 @@ const UI = {
       native: () => "The current mainnet has used post-quantum signatures by default since its genesis. Always stage 5.",
       pre_mainnet: () => "No mainnet yet, only a testnet or devnet, built post-quantum. Stage 0 to 3." },
     scope_l: (t) => `Scope: ${t}`, sc_top: (n) => `chains in the CoinGecko top ${n} that need upgrading`, sc_all: (n) => `all ${n} chains listed`, sc_live: (n) => `all ${n} chains usable on mainnet`,
-    en_up_h: "Chains that need upgrading: how far they have got", en_up_p: (K, N, k, n) => `${K} of all ${N} chains that need upgrading are usable on mainnet today; ${k} of the ${n} in the CoinGecko top ${D.top_n}. Largest coins:`, en_up_go: "Show them in the table", en_up_big: (k) => `Bitcoin, Ethereum and Solana are not among the ${k}: none of them offers post-quantum signatures on mainnet yet.`,
-    gov_l: "Government deadline: NIST will deprecate quantum-vulnerable signatures such as ECDSA after 2030 and disallow them under its standards and guidelines after 2035.", gov_go: "See the official timeline", verdict_go: (k) => `Show the ${k} in the table`,
+    en_up_h: "Chains that need upgrading", en_up_p: () => "major chains usable on mainnet today", en_up_all: (K, N) => `All listed chains that need upgrading, major or not: ${K} of ${N} usable on mainnet.`, en_nat_l: "by default since genesis", en_up_go: "See all", en_up_big: (k) => `Bitcoin, Ethereum and Solana are not among the ${k}: none of them offers post-quantum signatures on mainnet yet.`,
+    gov_l: "Government deadline: NIST will deprecate quantum-vulnerable signatures such as ECDSA after 2030 and disallow them under its standards and guidelines after 2035.", gov_go: "See the official timeline", totop: "Back to top", verdict_go: (k) => `Show the ${k} in the table`,
     nf_tok: ["Tokens issued on another chain (ERC-20, SPL, BEP-20) follow that chain: see ", "Ethereum", ", ", "Solana", " or ", "BNB Chain", "."], sub_gh: "Needs a GitHub account",
-    en_nat_h: "Post-quantum native chains: already in use", en_nat_p: (m) => `${m} chains, post-quantum by default since genesis. The earliest:`, en_nat_go: "Show them in the table", en_broken: "old-key parameters broken",
+    en_nat_h: "Post-quantum native chains", en_nat_p: (m) => `${m} chains, post-quantum by default since genesis. The earliest:`, en_nat_go: "See all", en_broken: "old-key parameters broken",
     kpi_nat: "post-quantum native chains, post-quantum by default since genesis",
     ov_native: (m) => `Also ${m} post-quantum native chains, all at stage 5. Show them`,
     tl_keys: { native: "Post-quantum native", needs_upgrade: "Upgraded, opt-in on mainnet" },
@@ -169,7 +170,7 @@ const UI = {
     at_m5h: "Peaks and rank",
     at_m5: (r, m) => `A peak is a complete week with at least ${r} times the median of the 8 normal weeks before it (complete and not flagged) and at least ${m} posts; peaks no more than two weeks apart count as one. “Back to the usual level” is the first later normal week under 1.5 times the median before the peak. Rank orders complete weeks by post count, flagged weeks left out (1 is the busiest).`,
     at_m6h: "Limits", at_m7h: "The query",
-    attk_l: "posts on X in the last 7 days about the quantum threat to crypto and about post-quantum cryptography", attk_t: "Quantum attention", attk_go: "See quantum attention", attk_n: (p) => `${p} on the 7 days before`,
+    attk_l: "Posts on X about quantum and crypto, last 7 days", attk_sp: (a, b) => `Weekly posts, ${a} to ${b}`, attk_t: "Quantum attention", attk_go: "See quantum attention", attk_n: (p) => `${p} on the 7 days before`,
     attk_sc: (a, b) => `${a} to ${b}`,
     attk_def: (d) => `Posts on X about the quantum threat to crypto and about post-quantum cryptography in the 7 days to ${d}, counted with our public query from X’s official counts, reposts left out. This measures attention, not risk.`,
     nav_overview: "Overview", nav_timeline: "Timeline", nav_data: "Data & AI", nav_contact: "Contact",
@@ -329,7 +330,8 @@ const UI = {
     nav_chains: "链列表", nav_changes: "本周变化", nav_x: "X 上的讨论", nav_method: "评档方法", gh: "数据在 GitHub",
     eyebrow: (d) => `抗量子签名 · 核对于 ${d}`,
     mission: "逐条核对原始出处，回答持币人一个问题：你的币今天扛不扛得住量子攻击。",
-    verdict: (k, n, m, K = String) => `CoinGecko 前 ${D.top_n} 里需要升级的 ${n} 条里，今天有 ${K(k)} 条能让持币人在主网用上<em>抗量子签名</em>；另有 ${m} 条原生抗量子链，从创世起就默认使用抗量子签名。`,
+    verdict: (k, n, m, K = String) => `${n} 条<u>主流链</u>里，有 ${K(k)} 条今天已能让持币人在主网用上<em>抗量子签名</em>；另有 ${m} 条原生抗量子链，从创世起就默认使用抗量子签名。`,
+    major_def: (n) => `主流链：CoinGecko 市值前 ${n} 名中有自己网络的链。`,
     values: ["只认原始出处", "数据全部公开", "档位不收钱", "不谈价格、不做预测"],
     cat: { needs_upgrade: "需要升级的链", native: "原生抗量子链", pre_mainnet: "还没上主网" },
     cat_label: "类别", cat_done: "已完成升级",
@@ -337,10 +339,10 @@ const UI = {
       native: () => "现行主网从创世起就默认用抗量子签名。永远是 5 档。",
       pre_mainnet: () => "还没有主网，只有测试网或开发网，按抗量子设计。0–3 档。" },
     scope_l: (t) => `范围：${t}`, sc_top: (n) => `CoinGecko 前 ${n} 里需要升级的链`, sc_all: (n) => `收录的 ${n} 条`, sc_live: (n) => `全部已在主网能用的 ${n} 条`,
-    en_up_h: "需要升级的链：走到哪一步了", en_up_p: (K, N, k, n) => `需要升级的 ${N} 条（全部）里今天有 ${K} 条主网能用；CoinGecko 前 ${D.top_n} 里需要升级的 ${n} 条里有 ${k} 条。市值最大的币：`, en_up_go: "在表格里看这些链", en_up_big: (k) => `比特币、以太坊、Solana 都不在这 ${k} 条里：还都没有在主网提供抗量子签名。`,
-    gov_l: "政府期限：NIST 2030 年后弃用、2035 年后在其标准和指南下禁用 ECDSA 这类易受量子攻击的签名。", gov_go: "看官方时间线", verdict_go: (k) => `在表格里看这 ${k} 条`,
+    en_up_h: "需要升级的链", en_up_p: () => "条主流链今天主网能用", en_up_all: (K, N) => `收录的全部需要升级的链（不限主流）：${N} 条里 ${K} 条主网能用。`, en_nat_l: "从创世起默认使用", en_up_go: "看全部", en_up_big: (k) => `比特币、以太坊、Solana 都不在这 ${k} 条里：还都没有在主网提供抗量子签名。`,
+    gov_l: "政府期限：NIST 将在 2030 年后弃用 ECDSA 这类易受量子攻击的签名，2035 年后在其标准和指南中禁用。", gov_go: "看官方时间线", totop: "回到顶部", verdict_go: (k) => `在表格里看这 ${k} 条`,
     nf_tok: ["发在别的链上的代币（ERC-20、SPL、BEP-20）跟着所在的链走：看", "以太坊", "、", "Solana", " 或 ", "BNB Chain", "。"], sub_gh: "需要 GitHub 账号",
-    en_nat_h: "原生抗量子链：已经在用的", en_nat_p: (m) => `${m} 条，从创世起默认使用抗量子签名。最早的几条：`, en_nat_go: "在表格里看这些链", en_broken: "旧密钥参数已被攻破",
+    en_nat_h: "原生抗量子链", en_nat_p: (m) => `${m} 条，从创世起默认使用抗量子签名。最早的几条：`, en_nat_go: "看全部", en_broken: "旧密钥参数已被攻破",
     kpi_nat: "条原生抗量子链，从创世起默认使用抗量子签名",
     ov_native: (m) => `另有 ${m} 条原生抗量子链（都是 5 档）。点这里查看`,
     tl_keys: { native: "原生抗量子", needs_upgrade: "升级后可选" },
@@ -462,7 +464,7 @@ const UI = {
     at_m5h: "高峰和排名",
     at_m5: (r, m) => `高峰指一个完整的周，帖子数至少是前 8 个正常周（完整且未标注）中位数的 ${r} 倍，且不少于 ${m} 条；相隔不超过两周的高峰算一次。「回到平时水平」指高峰之后第一个低于高峰前中位数 1.5 倍的正常周。排名按完整周的帖子数从高到低排，不算标注的周（第 1 是最高）。`,
     at_m6h: "局限", at_m7h: "查询条件",
-    attk_l: "条 X 帖子：最近 7 天讨论量子威胁加密货币和抗量子密码", attk_t: "量子热度", attk_go: "看量子热度", attk_n: (p) => `比前 7 天${p}`,
+    attk_l: "X 上谈量子和加密的帖子，近 7 天", attk_sp: (a, b) => `每周帖子数，${a} 至 ${b}`, attk_t: "量子热度", attk_go: "看量子热度", attk_n: (p) => `比前 7 天${p}`,
     attk_sc: (a, b) => `${a} 至 ${b}`,
     attk_def: (d) => `截至 ${d} 的 7 天里，X 上讨论量子威胁加密货币和抗量子密码的帖子数，按我们公开的查询条件、来自 X 官方计数，不含转帖。它衡量的是关注度，不是风险。`,
     nav_overview: "总览", nav_timeline: "时间线", nav_data: "数据与 AI", nav_contact: "联系",
@@ -1303,7 +1305,7 @@ function rowHTML(c, later) { /* later: past the first rows a phone shows before 
   return `<tr class="row${later ? " ml" : ""}" data-id="${c.id}">
     <td class="c-chain"><div class="chain"><span class="nmr">${chainIcon(c)}<a class="nm" href="${chainURL(c.id)}">${esc(name(c))}</a>${dotHTML(c)}</span><span class="sub">${sub}</span>${econTags(c)}${noTeam(c)}</div></td>
     <td class="c-stage">${stageCell(c.stage)}${dagger(c.basis_grade)}${flagsHTML(c)}</td>
-    <td class="c-algo"><div class="algo"><span class="a">${esc(T(c.algo))}</span><span class="chips">${ssChips(c)}${proposedChip(c)}${c.hybrid ? termRef(`<span class="chip">${esc(L("hybrid"))}</span>`, "hybrid", L("hybrid"), "plain") : ""}${c.chips.includes("broken") ? termRef(`<span class="chip ${D.chips.broken.tone}">${esc(T(D.chips.broken))}</span>`, "chips.broken", T(D.chips.broken), "plain") : ""}</span>${c.level != null && c.stage >= 3 ? `<span class="lvl">${levelText(c.level, c.level_open)}</span>` : ""}</div>${econTags(c)}</td>
+    <td class="c-algo"><div class="algo"><span class="a">${esc(T(c.algo))}</span><span class="chips">${ssChips(c)}${proposedChip(c)}${c.hybrid ? termRef(`<span class="chip">${esc(L("hybrid"))}</span>`, "hybrid", L("hybrid"), "plain") : ""}${c.chips.includes("broken") ? termRef(`<span class="chip ${D.chips.broken.tone}">${esc(T((c.flab && c.flab.broken) || D.chips.broken))}</span>`, "chips.broken", T(D.chips.broken), "plain") : ""}</span>${c.level != null && c.stage >= 3 ? `<span class="lvl">${levelText(c.level, c.level_open)}</span>` : ""}</div>${econTags(c)}</td>
     <td class="c-cov">${covCell(c)}</td>
     <td class="c-since${c.stage >= 4 ? "" : " none"}">${sinceCell(c)}</td>
     <td class="c-latest">${progCell(c)}</td>
@@ -1806,11 +1808,19 @@ function xCard() {
   return `<div class="card kpi xk">${scopeL(L("sc_all")(D.chain_count))}${infoRef("kpi.x", t)}<span class="v"><span data-n="${s.posts}">${s.posts}</span></span><span class="l">${esc(a + t + b)}</span><a class="xk-go" href="${href("x/")}">${esc(L("kpi_x_go"))} <span aria-hidden="true">→</span></a><span class="xk-n">${esc(L("kpi_x_note"))}</span></div>`;
 }
 /* quantum attention on the home page: the last 7 days of posts on X about the quantum threat to crypto, linking to /attention/ */
+/* a 12-week line beside the attention figure; the attention page has the full chart */
+function sparkSVG(sp) {
+  if (!sp || sp.length < 2) return "";
+  const vs = sp.map((x) => x[1]), mx = Math.max(...vs), W = 96, Hh = 26, step = W / (vs.length - 1);
+  const pts = vs.map((v, i) => `${(i * step).toFixed(1)},${(Hh - 2 - (v / mx) * (Hh - 4)).toFixed(1)}`).join(" ");
+  const lab = L("attk_sp")(fmtDate(sp[0][0]), fmtDate(sp[sp.length - 1][0]));
+  return `<svg class="spark" viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" role="img" aria-label="${esc(lab)}"><title>${esc(lab)}</title><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+}
 function attCard() {
   const S = D.att7;
   if (!S) return "";
   const p = `${S.vs_prev7_pct >= 0 ? "+" : "−"}${N0(Math.abs(S.vs_prev7_pct))}%`;
-  return `<div class="card kpi xk attk">${scopeL(L("attk_sc")(fmtDate(S.from), fmtDate(S.to)))}${infoRef("attk", L("attk_t"))}<span class="v"><span data-n="${S.all}">${N0(S.all)}</span></span><span class="l">${esc(L("attk_l"))}</span><a class="xk-go" href="${href("attention/")}">${esc(L("attk_go"))} <span aria-hidden="true">→</span></a><span class="xk-n">${esc(L("attk_n")(p))}</span></div>`;
+  return `<div class="card kpi xk attk">${scopeL(L("attk_sc")(fmtDate(S.from), fmtDate(S.to)))}${infoRef("attk", L("attk_t"))}<span class="v"><span data-n="${S.all}">${N0(S.all)}</span>${sparkSVG(S.spark)}</span><span class="l">${esc(L("attk_l"))}</span><a class="xk-go" href="${href("attention/")}">${esc(L("attk_go"))} <span aria-hidden="true">→</span></a><span class="xk-n">${esc(L("attk_n")(p))}</span></div>`;
 }
 /* the definitions behind the three home figures' ⓘ, with the numbers of this build */
 function kpiDefs(H) {
@@ -1824,18 +1834,21 @@ const HOT = 8;
 /* a chain listed as "already in use" whose pre-upgrade keys use broken parameters says so on the spot (Raqcoin) */
 const brokenOld = (id) => { const c = D.chains.find((x) => x.id === id); return !!(c && c.chips.includes("broken")); };
 function entryHTML(top) {
-  /* the card counts the whole category, as the table does when filtered to it; the top-200 subset follows in the same line */
-  const H = D.head, cat = D.chains.filter((c) => c.category === "needs_upgrade"), by = [0, 1, 2, 3, 4, 5].map((s) => cat.filter((c) => c.stage === s).length);
+  /* two cards with one structure: title, a big number, one line, eight named chains, "See all" at the foot.
+     The upgrade card counts major chains only (the headline's denominator); all listed ones are in its ⓘ */
+  const H = D.head, cat = D.chains.filter((c) => c.category === "needs_upgrade");
   const usable = (vs) => vs.filter((c) => c.stage >= 4).length;
+  const by = [0, 1, 2, 3, 4, 5].map((s) => top.filter((c) => c.stage === s).length);
   const bar = `<div class="mini6" role="img" aria-label="${esc(by.map((n, s) => `${stageTitle(s)}${CO()}${n}`).join(lang === "zh" ? "，" : ", "))}">${by.map((n, s) => n ? `<i class="s${s}" style="--n:${n}" data-tip="${esc(L("ov_seg")(s, stageName(s), n))}"></i>` : "").join("")}</div>`;
   const hot = top.slice().sort((a, b) => a.rank - b.rank).slice(0, HOT);
   const coins = `<ul class="en-l">${hot.map((c) => `<li><a class="hot-c" href="${chainURL(c.id)}" title="${esc(hotLabel(c))}" aria-label="${esc(hotLabel(c))}" data-sn="${esc(stageName(c.stage))}">${chainIcon(c, 16)}<b class="mono">${esc(c.ticker)}</b><span class="badge s${c.stage}"><b>${c.stage}</b><span class="hn">${esc(stageName(c.stage))}</span></span></a></li>`).join("")}</ul>`;
-  const first = `<ul class="en-l">${H.native_first.map((c) => `<li><a class="hot-c" href="${chainURL(c.id)}">${chainIcon(D.chains.find((x) => x.id === c.id) || { id: c.id, name: c.en }, 16)}<b>${esc(c[lang] || c.en)}</b><span class="mono en-y">${esc(c.date.slice(0, 4))}</span>${brokenOld(c.id) ? `<span class="chip warn en-w" title="${esc(T(D.chips.broken))}">${esc(L("en_broken"))}</span>` : ""}</a></li>`).join("")}</ul>`;
+  const nat = `<ul class="en-l">${(H.native_list || H.native_first).map((c) => `<li><a class="hot-c nat-c" href="${chainURL(c.id)}" data-sn="${esc(c.date.slice(0, 4))}">${chainIcon(D.chains.find((x) => x.id === c.id) || { id: c.id, name: c.en }, 16)}<b>${esc(c[lang] || c.en)}</b><span class="mono en-y">${esc(c.date.slice(0, 4))}</span>${brokenOld(c.id) ? `<span class="chip warn en-w" title="${esc(T(D.chips.broken))}">${esc(L("en_broken"))}</span>` : ""}</a></li>`).join("")}</ul>`;
   /* the three coins people ask about first, when none of them is among the usable ones */
   const big = ["bitcoin", "ethereum", "solana"].map((id) => top.find((c) => c.id === id));
   const bigL = big.every((c) => c && c.stage < 4) ? `<p class="en-p en-big">${esc(L("en_up_big")(usable(top)))}</p>` : "";
-  const card = (cls, h, p, body, cat, go) => `<div class="card entry ${cls}"><h2 class="en-h">${esc(h)}</h2><p class="en-p">${esc(p)}</p>${body}<button type="button" class="link-btn en-go" data-cat="${cat}">${esc(go)} <span aria-hidden="true">→</span></button></div>`;
-  return `<div class="entries">${card("en-up", L("en_up_h"), L("en_up_p")(usable(cat), cat.length, usable(top), top.length), bar + coins + bigL, "needs_upgrade", L("en_up_go"))}${card("en-nat", L("en_nat_h"), L("en_nat_p")(H.cats.native), first, "native", L("en_nat_go"))}</div>`;
+  const card = (cls, h, num, line, body, cat, go) => `<div class="card entry ${cls}"><h2 class="en-h">${esc(h)}</h2><p class="en-n"><b>${num}</b><span>${line}</span></p>${body}<button type="button" class="link-btn en-go" data-cat="${cat}">${esc(go)} <span aria-hidden="true">→</span></button></div>`;
+  const upLine = `${esc(L("en_up_p")(usable(top), top.length))}${term("?", L("en_up_all")(usable(cat), cat.length), L("en_up_h"), "i")}`;
+  return `<div class="entries">${card("en-up", L("en_up_h"), `${usable(top)}<small>/${top.length}</small>`, upLine, bar + coins + bigL, "needs_upgrade", L("en_up_go"))}${card("en-nat", L("en_nat_h"), H.cats.native, esc(L("en_nat_l")), nat, "native", L("en_nat_go"))}</div>`;
 }
 /* the four values, each linked to where it is shown */
 const valuesHTML = () => `<p class="values">${L("values").map((v, i) => `<a href="${href(i < 2 ? "method/" : "about/")}">${esc(v)}</a>`).join('<span aria-hidden="true">·</span>')}</p>`;
@@ -1928,16 +1941,17 @@ function renderHome() {
   const check = `<form class="check" id="check" role="search"><label for="check-q">${esc(L("check_l"))}</label><span class="search">${ICON_SEARCH}<input id="check-q" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="check-l" autocomplete="off" enterkeyhint="search" placeholder="${esc(L("check_ph"))}"><button type="button" class="check-go" aria-label="${esc(L("check_go"))}"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul id="check-l" class="check-l" role="listbox" aria-label="${esc(L("check_l"))}" hidden></ul></span><button type="submit" class="btn primary">${esc(L("check_go"))}</button>
     <p class="check-x" id="check-x" role="status" hidden></p></form>`;
   const kLink = (k) => k ? `<a class="v-k" href="#chains?cat=needs_upgrade&amp;scope=top&amp;view=use" title="${esc(L("verdict_go")(k))}" aria-label="${esc(L("verdict_go")(k))}">${k}</a>` : String(k);
-  const verdict = L("verdict")(usable.length, top.length, D.head.cats.native, kLink).replace(/<em>(.*?)<\/em>/, (m, t) => `<em>${term(t, DF.pqsig, t)}</em>`);
+  const verdict = L("verdict")(usable.length, top.length, D.head.cats.native, kLink).replace(/<em>(.*?)<\/em>/, (m, t) => `<em>${term(t, DF.pqsig, t)}</em>`).replace(/<u>(.*?)<\/u>/, (m, t) => term(t, L("major_def")(D.top_n), t));
+  const vtags = usable.length ? `<p class="v-tags">${usable.slice().sort((a, b) => a.rank - b.rank).map((c) => `<a class="v-tag" href="${chainURL(c.id)}">${chainIcon(c, 14)}${esc(name(c))}</a>`).join("")}</p>` : "";
   put("app", () => `<div class="page">
     <section id="overview" class="layer" aria-label="${esc(L("nav_overview"))}">
-      <div class="hero"><p class="mission">${esc(L("mission"))}</p><h1>${verdict}</h1>${check}${D.extra && D.extra.official ? `<p class="gov">${esc(L("gov_l"))}${SEP(L("gov_l"))}<a href="${href("official/")}">${esc(L("gov_go"))} <span aria-hidden="true">→</span></a></p>` : ""}</div>
+      <div class="hero"><p class="mission">${esc(L("mission"))}</p><h1>${verdict}</h1>${vtags}${check}${D.extra && D.extra.official ? `<p class="gov">${esc(L("gov_l"))}${SEP(L("gov_l"))}<a href="${href("official/")}">${esc(L("gov_go"))} <span aria-hidden="true">→</span></a></p>` : ""}</div>
       ${entryHTML(top)}
       ${valuesHTML()}
       <div class="kpis">
-        ${kpi(`${num(H.usable_top.length)}<small>/${H.top}</small>`, L("kpi_top")(D.top_n), "lead", "kpi.top", L("sc_top")(D.top_n))}${kpi(num(H.cats.native), L("kpi_nat"), "", "kpi.nat", L("cat").native)}${xCard()}${attCard()}
+        ${xCard()}${attCard()}
       </div>
-      <div class="kpi-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="kpi-dots" aria-hidden="true"><i class="on"></i><i></i></div>
     </section>
     <section id="chains" class="layer" aria-labelledby="chains-h">
       ${secH("chains", L("nav_chains"), L("list_h")(D.chains.length), "")}
@@ -3197,6 +3211,14 @@ document.querySelectorAll(".ng-pop").forEach((p) => p.addEventListener("keydown"
 document.addEventListener("click", (e) => { if (!e.target.closest(".ng") || e.target.closest(".ng-pop a")) ngClose(); });
 document.addEventListener("focusin", (e) => { if (!e.target.closest(".ng")) ngClose(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.querySelector(".ng-b[aria-expanded='true']")) { const b = document.querySelector(".ng-b[aria-expanded='true']"); ngClose(); b.focus(); } });
+/* back to top: shows once the reader is a screen down, on every page */
+const toTop = document.createElement("button");
+toTop.type = "button"; toTop.className = "totop"; toTop.hidden = true; toTop.setAttribute("aria-label", L("totop")); toTop.title = L("totop");
+toTop.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+toTop.addEventListener("click", () => { scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); const h = document.querySelector("main h1, main"); if (h) { if (!h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); } });
+document.body.appendChild(toTop);
+let toTopRaf = 0;
+window.addEventListener("scroll", () => { if (!toTopRaf) toTopRaf = requestAnimationFrame(() => { toTopRaf = 0; toTop.hidden = scrollY < innerHeight; }); }, { passive: true });
 /* theme: follows the system until the reader picks one; the choice is remembered on this device */
 const themeBtn = document.getElementById("theme");
 const isDark = () => { const t = document.documentElement.getAttribute("data-theme"); return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };

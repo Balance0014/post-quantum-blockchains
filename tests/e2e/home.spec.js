@@ -15,12 +15,21 @@ const unfold = async (page, phone, scope) => {
 test.describe('Home', () => {
   test.beforeEach(async ({ page, u }) => { await page.goto(u('')); });
 
-  test('First screen: title, search and four figures (the fourth is quantum attention), each with a definition', async ({ page }) => {
+  test('First screen: title with the usable chains named under it, search, two equal cards, and the X and attention figures', async ({ page }) => {
     await expect(page.locator('h1')).toBeVisible();
+    await expect(page.locator('h1 .term')).toHaveCount(2); // "major chains" and "post-quantum signatures" carry their definitions
+    const k = Number(await page.locator('h1 .v-k').textContent());
+    await expect(page.locator('.hero .v-tags a[href*="/chains/"]')).toHaveCount(k);
     await expect(page.locator('#check-q')).toBeVisible();
-    await expect(page.locator('.kpis .kpi')).toHaveCount(4);
-    await expect(page.locator('.kpis .kpi .term.i')).toHaveCount(4);
+    // the two cards: same structure, same height; each fact (4 of 73, 23 native) is shown once on the page
+    await expect(page.locator('.entries .entry .en-n b')).toHaveCount(2);
+    const hs = await page.locator('.entries .entry').evaluateAll((es) => es.map((e) => Math.round(e.getBoundingClientRect().height)));
+    if (page.viewportSize().width > 640) expect(new Set(hs).size).toBe(1); // side by side they are one height; on a phone they stack
+    await expect(page.locator('.entries .en-nat .hot-c')).toHaveCount(8);
+    await expect(page.locator('.kpis .kpi')).toHaveCount(2);
+    await expect(page.locator('.kpis .kpi .term.i')).toHaveCount(2);
     await expect(page.locator('.kpis .kpi.attk a[href$="/attention/"]').first()).toBeAttached();
+    await expect(page.locator('.kpis .kpi.attk svg.spark')).toHaveCount(1);
   });
 
   test('A figure\'s ⓘ shows its definition and links to how the home figures are counted', async ({ page }) => {
@@ -380,7 +389,7 @@ test.describe('Categories', () => {
     const native = all.filter((c) => c.kind === 'native' && c.network_status === 'mainnet').length;
     await page.goto(u(''));
     await expect(page.locator('.entries .entry')).toHaveCount(2);
-    await expect(page.locator('.entry.en-nat .en-p')).toContainText(String(native));
+    await expect(page.locator('.entry.en-nat .en-n b')).toContainText(String(native));
     for (const cat of ['needs_upgrade', 'native']) {
       await page.locator(`.entry .en-go[data-cat="${cat}"]`).click();
       expect(hash(page)).toContain(`cat=${cat}`);
@@ -402,6 +411,21 @@ test.describe('Categories', () => {
   });
 });
 
+test.describe('Back to top', () => {
+  test('A button appears once the reader is a screen down, and takes them back to the top', async ({ page, u }) => {
+    for (const path of ['', 'chains/bitcoin/']) {
+      await page.goto(u(path));
+      const b = page.locator('.totop');
+      await expect(b).toBeHidden();
+      await page.evaluate(() => scrollTo(0, innerHeight * 1.5));
+      await expect(b).toBeVisible();
+      await b.click();
+      await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(5);
+      await expect(b).toBeHidden();
+    }
+  });
+});
+
 test.describe('Phone first', () => {
   test.beforeEach(async ({ page, u, phone }) => { test.skip(!phone, 'phone layout'); await page.goto(u('')); });
 
@@ -420,7 +444,7 @@ test.describe('Phone first', () => {
     await expect(page.locator('#tbody tr.row .c-latest').first()).toBeHidden();
   });
 
-  test('The three figures are one row that swipes', async ({ page }) => {
+  test('The figures are one row that swipes', async ({ page }) => {
     const box = await page.locator('.kpis').evaluate((k) => ({ sw: k.scrollWidth, cw: k.clientWidth, ox: getComputedStyle(k).overflowX }));
     expect(box.ox).toBe('auto');
     expect(box.sw).toBeGreaterThan(box.cw);
