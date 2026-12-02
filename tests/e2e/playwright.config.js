@@ -2,7 +2,7 @@
 // served the way GitHub Pages serves it. Four runs of every test: English and Chinese, desktop and phone.
 const { defineConfig, devices } = require('@playwright/test');
 
-const PORT = 8090;
+const PORT = +process.env.E2E_PORT || 8090; // E2E_PORT lets several checkouts run the suite at once
 const phone = devices['Pixel 7']; // Chromium with a touch screen, 412 by 915
 module.exports = defineConfig({
   testDir: '.',
