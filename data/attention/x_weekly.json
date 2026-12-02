@@ -5,9 +5,11 @@
   "en": 1548,
   "zh": 0,
   "other": 361,
+  "complete": true,
+  "flag": null,
   "base8": null,
   "ratio": null,
-  "complete": true
+  "rank": 198
  },
  {
   "week": "2018-01-08",
@@ -15,9 +17,11 @@
   "en": 930,
   "zh": 2,
   "other": 367,
+  "complete": true,
+  "flag": null,
   "base8": null,
   "ratio": null,
-  "complete": true
+  "rank": 312
  },
  {
   "week": "2018-01-15",
@@ -25,9 +29,11 @@
   "en": 607,
   "zh": 11,
   "other": 474,
+  "complete": true,
+  "flag": null,
   "base8": null,
   "ratio": null,
-  "complete": true
+  "rank": 355
  },
  {
   "week": "2018-01-22",
@@ -35,9 +41,11 @@
   "en": 786,
   "zh": 11,
   "other": 258,
+  "complete": true,
+  "flag": null,
   "base8": null,
   "ratio": null,
-  "complete": true
+  "rank": 362
  },
  {
   "week": "2018-01-29",
@@ -45,9 +53,11 @@
   "en": 705,
   "zh": 8,
   "other": 221,
-  "base8": 1195.5,
-  "ratio": 0.78,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": null,
+  "ratio": null,
+  "rank": 384
  },
  {
   "week": "2018-02-05",
@@ -55,9 +65,11 @@
   "en": 669,
   "zh": 7,
   "other": 317,
-  "base8": 1092,
-  "ratio": 0.91,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": null,
+  "ratio": null,
+  "rank": 373
  },
  {
   "week": "2018-02-12",
@@ -65,9 +77,11 @@
   "en": 984,
   "zh": 3,
   "other": 366,
-  "base8": 1073.5,
-  "ratio": 1.26,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": null,
+  "ratio": null,
+  "rank": 305
  },
  {
   "week": "2018-02-19",
@@ -75,9 +89,11 @@
   "en": 1069,
   "zh": 4,
   "other": 310,
-  "base8": 1092,
-  "ratio": 1.27,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": null,
+  "ratio": null,
+  "rank": 299
  },
  {
   "week": "2018-02-26",
@@ -85,9 +101,11 @@
   "en": 1429,
   "zh": 9,
   "other": 356,
+  "complete": true,
+  "flag": null,
   "base8": 1195.5,
   "ratio": 1.5,
-  "complete": true
+  "rank": 217
  },
  {
   "week": "2018-03-05",
@@ -95,9 +113,11 @@
   "en": 1245,
   "zh": 13,
   "other": 323,
+  "complete": true,
+  "flag": null,
   "base8": 1195.5,
   "ratio": 1.32,
-  "complete": true
+  "rank": 261
  },
  {
   "week": "2018-03-12",
@@ -105,9 +125,11 @@
   "en": 1902,
   "zh": 6,
   "other": 282,
+  "complete": true,
+  "flag": null,
   "base8": 1222.5,
   "ratio": 1.79,
-  "complete": true
+  "rank": 172
  },
  {
   "week": "2018-03-19",
@@ -115,9 +137,11 @@
   "en": 1350,
   "zh": 6,
   "other": 241,
+  "complete": true,
+  "flag": null,
   "base8": 1368.0,
   "ratio": 1.17,
-  "complete": true
+  "rank": 258
  },
  {
   "week": "2018-03-26",
@@ -125,9 +149,11 @@
   "en": 1125,
   "zh": 5,
   "other": 207,
+  "complete": true,
+  "flag": null,
   "base8": 1482.0,
   "ratio": 0.9,
-  "complete": true
+  "rank": 306
  },
  {
   "week": "2018-04-02",
@@ -135,9 +161,11 @@
   "en": 993,
   "zh": 6,
   "other": 277,
+  "complete": true,
+  "flag": null,
   "base8": 1482.0,
   "ratio": 0.86,
-  "complete": true
+  "rank": 317
  },
  {
   "week": "2018-04-09",
@@ -145,9 +173,11 @@
   "en": 785,
   "zh": 19,
   "other": 288,
+  "complete": true,
+  "flag": null,
   "base8": 1482.0,
   "ratio": 0.74,
-  "complete": true
+  "rank": 356
  },
  {
   "week": "2018-04-16",
@@ -155,9 +185,11 @@
   "en": 809,
   "zh": 6,
   "other": 233,
+  "complete": true,
+  "flag": null,
   "base8": 1482.0,
   "ratio": 0.71,
-  "complete": true
+  "rank": 366
  },
  {
   "week": "2018-04-23",
@@ -165,9 +197,11 @@
   "en": 1422,
   "zh": 6,
   "other": 478,
+  "complete": true,
+  "flag": null,
   "base8": 1459.0,
   "ratio": 1.31,
-  "complete": true
+  "rank": 200
  },
  {
   "week": "2018-04-30",
@@ -175,9 +209,11 @@
   "en": 813,
   "zh": 9,
   "other": 208,
+  "complete": true,
+  "flag": null,
   "base8": 1459.0,
   "ratio": 0.71,
-  "complete": true
+  "rank": 367
  },
  {
   "week": "2018-05-07",
@@ -185,9 +221,11 @@
   "en": 526,
   "zh": 2,
   "other": 281,
+  "complete": true,
+  "flag": null,
   "base8": 1306.5,
   "ratio": 0.62,
-  "complete": true
+  "rank": 413
  },
  {
   "week": "2018-05-14",
@@ -195,9 +233,11 @@
   "en": 1025,
   "zh": 4,
   "other": 305,
+  "complete": true,
+  "flag": null,
   "base8": 1184.0,
   "ratio": 1.13,
-  "complete": true
+  "rank": 307
  },
  {
   "week": "2018-05-21",
@@ -205,9 +245,11 @@
   "en": 811,
   "zh": 6,
   "other": 253,
+  "complete": true,
+  "flag": null,
   "base8": 1184.0,
   "ratio": 0.9,
-  "complete": true
+  "rank": 360
  },
  {
   "week": "2018-05-28",
@@ -215,9 +257,11 @@
   "en": 1167,
   "zh": 11,
   "other": 305,
+  "complete": true,
+  "flag": null,
   "base8": 1081.0,
   "ratio": 1.37,
-  "complete": true
+  "rank": 279
  },
  {
   "week": "2018-06-04",
@@ -225,9 +269,11 @@
   "en": 992,
   "zh": 6,
   "other": 264,
+  "complete": true,
+  "flag": null,
   "base8": 1081.0,
   "ratio": 1.17,
-  "complete": true
+  "rank": 323
  },
  {
   "week": "2018-06-11",
@@ -235,9 +281,11 @@
   "en": 1048,
   "zh": 6,
   "other": 242,
+  "complete": true,
+  "flag": null,
   "base8": 1166.0,
   "ratio": 1.11,
-  "complete": true
+  "rank": 313
  },
  {
   "week": "2018-06-18",
@@ -245,9 +293,11 @@
   "en": 980,
   "zh": 5,
   "other": 289,
+  "complete": true,
+  "flag": null,
   "base8": 1279.0,
   "ratio": 1.0,
-  "complete": true
+  "rank": 319
  },
  {
   "week": "2018-06-25",
@@ -255,9 +305,11 @@
   "en": 980,
   "zh": 9,
   "other": 196,
+  "complete": true,
+  "flag": null,
   "base8": 1268.0,
   "ratio": 0.93,
-  "complete": true
+  "rank": 336
  },
  {
   "week": "2018-07-02",
@@ -265,9 +317,11 @@
   "en": 727,
   "zh": 4,
   "other": 180,
+  "complete": true,
+  "flag": null,
   "base8": 1268.0,
   "ratio": 0.72,
-  "complete": true
+  "rank": 392
  },
  {
   "week": "2018-07-09",
@@ -275,9 +329,11 @@
   "en": 1011,
   "zh": 2,
   "other": 197,
+  "complete": true,
+  "flag": null,
   "base8": 1268.0,
   "ratio": 0.95,
-  "complete": true
+  "rank": 333
  },
  {
   "week": "2018-07-16",
@@ -285,9 +341,11 @@
   "en": 1162,
   "zh": 6,
   "other": 368,
+  "complete": true,
+  "flag": null,
   "base8": 1236.0,
   "ratio": 1.24,
-  "complete": true
+  "rank": 268
  },
  {
   "week": "2018-07-23",
@@ -295,9 +353,11 @@
   "en": 970,
   "zh": 8,
   "other": 202,
+  "complete": true,
+  "flag": null,
   "base8": 1268.0,
   "ratio": 0.93,
-  "complete": true
+  "rank": 338
  },
  {
   "week": "2018-07-30",
@@ -305,9 +365,11 @@
   "en": 774,
   "zh": 5,
   "other": 200,
+  "complete": true,
+  "flag": null,
   "base8": 1236.0,
   "ratio": 0.79,
-  "complete": true
+  "rank": 377
  },
  {
   "week": "2018-08-06",
@@ -315,9 +377,11 @@
   "en": 746,
   "zh": 0,
   "other": 187,
+  "complete": true,
+  "flag": null,
   "base8": 1197.5,
   "ratio": 0.78,
-  "complete": true
+  "rank": 386
  },
  {
   "week": "2018-08-13",
@@ -325,9 +389,11 @@
   "en": 599,
   "zh": 0,
   "other": 180,
+  "complete": true,
+  "flag": null,
   "base8": 1182.5,
   "ratio": 0.66,
-  "complete": true
+  "rank": 418
  },
  {
   "week": "2018-08-20",
@@ -335,9 +401,11 @@
   "en": 555,
   "zh": 2,
   "other": 230,
+  "complete": true,
+  "flag": null,
   "base8": 1079.5,
   "ratio": 0.73,
-  "complete": true
+  "rank": 416
  },
  {
   "week": "2018-08-27",
@@ -345,9 +413,11 @@
   "en": 1213,
   "zh": 3,
   "other": 240,
+  "complete": true,
+  "flag": null,
   "base8": 956.0,
   "ratio": 1.52,
-  "complete": true
+  "rank": 284
  },
  {
   "week": "2018-09-03",
@@ -355,9 +425,11 @@
   "en": 592,
   "zh": 0,
   "other": 250,
+  "complete": true,
+  "flag": null,
   "base8": 1079.5,
   "ratio": 0.78,
-  "complete": true
+  "rank": 406
  },
  {
   "week": "2018-09-10",
@@ -365,9 +437,11 @@
   "en": 535,
   "zh": 1,
   "other": 241,
+  "complete": true,
+  "flag": null,
   "base8": 956.0,
   "ratio": 0.81,
-  "complete": true
+  "rank": 419
  },
  {
   "week": "2018-09-17",
@@ -375,9 +449,11 @@
   "en": 801,
   "zh": 6,
   "other": 305,
+  "complete": true,
+  "flag": null,
   "base8": 887.5,
   "ratio": 1.25,
-  "complete": true
+  "rank": 351
  },
  {
   "week": "2018-09-24",
@@ -385,9 +461,11 @@
   "en": 732,
   "zh": 3,
   "other": 221,
+  "complete": true,
+  "flag": null,
   "base8": 887.5,
   "ratio": 1.08,
-  "complete": true
+  "rank": 379
  },
  {
   "week": "2018-10-01",
@@ -395,9 +473,11 @@
   "en": 953,
   "zh": 0,
   "other": 224,
+  "complete": true,
+  "flag": null,
   "base8": 887.5,
   "ratio": 1.33,
-  "complete": true
+  "rank": 339
  },
  {
   "week": "2018-10-08",
@@ -405,9 +485,11 @@
   "en": 508,
   "zh": 7,
   "other": 195,
+  "complete": true,
+  "flag": null,
   "base8": 899.0,
   "ratio": 0.79,
-  "complete": true
+  "rank": 432
  },
  {
   "week": "2018-10-15",
@@ -415,9 +497,11 @@
   "en": 992,
   "zh": 14,
   "other": 216,
+  "complete": true,
+  "flag": null,
   "base8": 899.0,
   "ratio": 1.36,
-  "complete": true
+  "rank": 331
  },
  {
   "week": "2018-10-22",
@@ -425,9 +509,11 @@
   "en": 739,
   "zh": 3,
   "other": 188,
+  "complete": true,
+  "flag": null,
   "base8": 1034.0,
   "ratio": 0.9,
-  "complete": true
+  "rank": 387
  },
  {
   "week": "2018-10-29",
@@ -435,9 +521,11 @@
   "en": 520,
   "zh": 6,
   "other": 211,
+  "complete": true,
+  "flag": null,
   "base8": 943.0,
   "ratio": 0.78,
-  "complete": true
+  "rank": 428
  },
  {
   "week": "2018-11-05",
@@ -445,9 +533,11 @@
   "en": 541,
   "zh": 15,
   "other": 215,
+  "complete": true,
+  "flag": null,
   "base8": 943.0,
   "ratio": 0.82,
-  "complete": true
+  "rank": 421
  },
  {
   "week": "2018-11-12",
@@ -455,9 +545,11 @@
   "en": 450,
   "zh": 3,
   "other": 247,
+  "complete": true,
+  "flag": null,
   "base8": 943.0,
   "ratio": 0.74,
-  "complete": true
+  "rank": 437
  },
  {
   "week": "2018-11-19",
@@ -465,89 +557,107 @@
   "en": 657,
   "zh": 1,
   "other": 242,
+  "complete": true,
+  "flag": null,
   "base8": 850.5,
   "ratio": 1.06,
-  "complete": true
+  "rank": 393
  },
  {
   "week": "2018-11-26",
-  "all": 1914,
-  "en": 1580,
+  "all": 763,
+  "en": 486,
   "zh": 4,
-  "other": 330,
+  "other": 273,
+  "complete": true,
+  "flag": null,
   "base8": 835.5,
-  "ratio": 2.29,
-  "complete": true
+  "ratio": 0.91,
+  "rank": 424
  },
  {
   "week": "2018-12-03",
-  "all": 991,
-  "en": 681,
+  "all": 867,
+  "en": 575,
   "zh": 20,
-  "other": 290,
-  "base8": 835.5,
-  "ratio": 1.19,
-  "complete": true
+  "other": 272,
+  "complete": true,
+  "flag": null,
+  "base8": 767.0,
+  "ratio": 1.13,
+  "rank": 400
  },
  {
   "week": "2018-12-10",
-  "all": 906,
-  "en": 586,
+  "all": 877,
+  "en": 563,
   "zh": 14,
-  "other": 306,
-  "base8": 915.0,
-  "ratio": 0.99,
-  "complete": true
+  "other": 300,
+  "complete": true,
+  "flag": null,
+  "base8": 819.0,
+  "ratio": 1.07,
+  "rank": 397
  },
  {
   "week": "2018-12-17",
-  "all": 859,
-  "en": 582,
+  "all": 834,
+  "en": 559,
   "zh": 5,
-  "other": 272,
-  "base8": 903.0,
-  "ratio": 0.95,
-  "complete": true
+  "other": 270,
+  "complete": true,
+  "flag": null,
+  "base8": 819.0,
+  "ratio": 1.02,
+  "rank": 408
  },
  {
   "week": "2018-12-24",
-  "all": 792,
-  "en": 565,
+  "all": 769,
+  "en": 542,
   "zh": 10,
   "other": 217,
-  "base8": 879.5,
-  "ratio": 0.9,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": 802.5,
+  "ratio": 0.96,
+  "rank": 423
  },
  {
   "week": "2018-12-31",
-  "all": 728,
-  "en": 490,
+  "all": 678,
+  "en": 441,
   "zh": 5,
-  "other": 233,
-  "base8": 879.5,
-  "ratio": 0.83,
-  "complete": true
+  "other": 232,
+  "complete": true,
+  "flag": null,
+  "base8": 802.5,
+  "ratio": 0.84,
+  "rank": 441
  },
  {
   "week": "2019-01-07",
-  "all": 1162,
-  "en": 868,
+  "all": 1151,
+  "en": 862,
   "zh": 3,
-  "other": 291,
-  "base8": 879.5,
-  "ratio": 1.32,
-  "complete": true
+  "other": 286,
+  "complete": true,
+  "flag": null,
+  "base8": 801.5,
+  "ratio": 1.44,
+  "rank": 343
  },
  {
   "week": "2019-01-14",
-  "all": 1116,
-  "en": 649,
+  "all": 1115,
+  "en": 648,
   "zh": 2,
   "other": 465,
-  "base8": 903.0,
-  "ratio": 1.24,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": 850.5,
+  "ratio": 1.31,
+  "rank": 349
  },
  {
   "week": "2019-01-21",
@@ -555,9 +665,11 @@
   "en": 347,
   "zh": 4,
   "other": 281,
-  "base8": 948.5,
-  "ratio": 0.67,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": 850.5,
+  "ratio": 0.74,
+  "rank": 445
  },
  {
   "week": "2019-01-28",
@@ -565,9 +677,11 @@
   "en": 512,
   "zh": 3,
   "other": 268,
-  "base8": 882.5,
-  "ratio": 0.89,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": 850.5,
+  "ratio": 0.92,
+  "rank": 417
  },
  {
   "week": "2019-02-04",
@@ -575,9 +689,11 @@
   "en": 567,
   "zh": 1,
   "other": 221,
-  "base8": 825.5,
-  "ratio": 0.96,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": 808.5,
+  "ratio": 0.98,
+  "rank": 415
  },
  {
   "week": "2019-02-11",
@@ -585,9 +701,11 @@
   "en": 541,
   "zh": 1,
   "other": 185,
-  "base8": 790.5,
+  "complete": true,
+  "flag": null,
+  "base8": 786.0,
   "ratio": 0.92,
-  "complete": true
+  "rank": 430
  },
  {
   "week": "2019-02-18",
@@ -595,9 +713,11 @@
   "en": 462,
   "zh": 3,
   "other": 218,
-  "base8": 786.0,
-  "ratio": 0.87,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": 776.0,
+  "ratio": 0.88,
+  "rank": 439
  },
  {
   "week": "2019-02-25",
@@ -605,9 +725,11 @@
   "en": 502,
   "zh": 1,
   "other": 374,
-  "base8": 755.5,
+  "complete": true,
+  "flag": null,
+  "base8": 755.0,
   "ratio": 1.16,
-  "complete": true
+  "rank": 398
  },
  {
   "week": "2019-03-04",
@@ -615,9 +737,11 @@
   "en": 453,
   "zh": 1,
   "other": 198,
+  "complete": true,
+  "flag": null,
   "base8": 786.0,
   "ratio": 0.83,
-  "complete": true
+  "rank": 443
  },
  {
   "week": "2019-03-11",
@@ -625,9 +749,11 @@
   "en": 1980,
   "zh": 7,
   "other": 435,
+  "complete": true,
+  "flag": null,
   "base8": 755.0,
   "ratio": 3.21,
-  "complete": true
+  "rank": 163
  },
  {
   "week": "2019-03-18",
@@ -635,9 +761,11 @@
   "en": 2176,
   "zh": 0,
   "other": 496,
+  "complete": true,
+  "flag": null,
   "base8": 755.0,
   "ratio": 3.54,
-  "complete": true
+  "rank": 158
  },
  {
   "week": "2019-03-25",
@@ -645,9 +773,11 @@
   "en": 1540,
   "zh": 2,
   "other": 354,
+  "complete": true,
+  "flag": null,
   "base8": 786.0,
   "ratio": 2.41,
-  "complete": true
+  "rank": 203
  },
  {
   "week": "2019-04-01",
@@ -655,9 +785,11 @@
   "en": 1270,
   "zh": 3,
   "other": 360,
+  "complete": true,
+  "flag": null,
   "base8": 833.0,
   "ratio": 1.96,
-  "complete": true
+  "rank": 253
  },
  {
   "week": "2019-04-08",
@@ -665,9 +797,11 @@
   "en": 1273,
   "zh": 5,
   "other": 298,
+  "complete": true,
+  "flag": null,
   "base8": 1255.0,
   "ratio": 1.26,
-  "complete": true
+  "rank": 262
  },
  {
   "week": "2019-04-15",
@@ -675,9 +809,11 @@
   "en": 1249,
   "zh": 2,
   "other": 362,
+  "complete": true,
+  "flag": null,
   "base8": 1604.5,
   "ratio": 1.01,
-  "complete": true
+  "rank": 257
  },
  {
   "week": "2019-04-22",
@@ -685,9 +821,11 @@
   "en": 1438,
   "zh": 2,
   "other": 286,
+  "complete": true,
+  "flag": null,
   "base8": 1623.0,
   "ratio": 1.06,
-  "complete": true
+  "rank": 231
  },
  {
   "week": "2019-04-29",
@@ -695,9 +833,11 @@
   "en": 1233,
   "zh": 0,
   "other": 271,
+  "complete": true,
+  "flag": null,
   "base8": 1679.5,
   "ratio": 0.9,
-  "complete": true
+  "rank": 273
  },
  {
   "week": "2019-05-06",
@@ -705,9 +845,11 @@
   "en": 1194,
   "zh": 4,
   "other": 302,
+  "complete": true,
+  "flag": null,
   "base8": 1679.5,
   "ratio": 0.89,
-  "complete": true
+  "rank": 275
  },
  {
   "week": "2019-05-13",
@@ -715,9 +857,11 @@
   "en": 1358,
   "zh": 0,
   "other": 372,
+  "complete": true,
+  "flag": null,
   "base8": 1623.0,
   "ratio": 1.07,
-  "complete": true
+  "rank": 227
  },
  {
   "week": "2019-05-20",
@@ -725,9 +869,11 @@
   "en": 1403,
   "zh": 1,
   "other": 300,
+  "complete": true,
+  "flag": null,
   "base8": 1623.0,
   "ratio": 1.05,
-  "complete": true
+  "rank": 236
  },
  {
   "week": "2019-05-27",
@@ -735,9 +881,11 @@
   "en": 1371,
   "zh": 4,
   "other": 301,
+  "complete": true,
+  "flag": null,
   "base8": 1623.0,
   "ratio": 1.03,
-  "complete": true
+  "rank": 244
  },
  {
   "week": "2019-06-03",
@@ -745,9 +893,11 @@
   "en": 1272,
   "zh": 0,
   "other": 300,
+  "complete": true,
+  "flag": null,
   "base8": 1644.5,
   "ratio": 0.96,
-  "complete": true
+  "rank": 263
  },
  {
   "week": "2019-06-10",
@@ -755,9 +905,11 @@
   "en": 1326,
   "zh": 1,
   "other": 260,
+  "complete": true,
+  "flag": null,
   "base8": 1644.5,
   "ratio": 0.97,
-  "complete": true
+  "rank": 259
  },
  {
   "week": "2019-06-17",
@@ -765,9 +917,11 @@
   "en": 1438,
   "zh": 5,
   "other": 286,
+  "complete": true,
+  "flag": null,
   "base8": 1631.5,
   "ratio": 1.06,
-  "complete": true
+  "rank": 229
  },
  {
   "week": "2019-06-24",
@@ -775,9 +929,11 @@
   "en": 1549,
   "zh": 5,
   "other": 305,
+  "complete": true,
+  "flag": null,
   "base8": 1631.5,
   "ratio": 1.14,
-  "complete": true
+  "rank": 206
  },
  {
   "week": "2019-07-01",
@@ -785,9 +941,11 @@
   "en": 1408,
   "zh": 1,
   "other": 405,
+  "complete": true,
+  "flag": null,
   "base8": 1690.0,
   "ratio": 1.07,
-  "complete": true
+  "rank": 215
  },
  {
   "week": "2019-07-08",
@@ -795,9 +953,11 @@
   "en": 1358,
   "zh": 2,
   "other": 378,
+  "complete": true,
+  "flag": null,
   "base8": 1716.5,
   "ratio": 1.01,
-  "complete": true
+  "rank": 226
  },
  {
   "week": "2019-07-15",
@@ -805,9 +965,11 @@
   "en": 1700,
   "zh": 3,
   "other": 303,
+  "complete": true,
+  "flag": null,
   "base8": 1716.5,
   "ratio": 1.17,
-  "complete": true
+  "rank": 190
  },
  {
   "week": "2019-07-22",
@@ -815,9 +977,11 @@
   "en": 1470,
   "zh": 1,
   "other": 313,
+  "complete": true,
+  "flag": null,
   "base8": 1733.5,
   "ratio": 1.03,
-  "complete": true
+  "rank": 219
  },
  {
   "week": "2019-07-29",
@@ -825,9 +989,11 @@
   "en": 1453,
   "zh": 0,
   "other": 276,
+  "complete": true,
+  "flag": null,
   "base8": 1761.0,
   "ratio": 0.98,
-  "complete": true
+  "rank": 230
  },
  {
   "week": "2019-08-05",
@@ -835,9 +1001,11 @@
   "en": 1419,
   "zh": 2,
   "other": 286,
+  "complete": true,
+  "flag": null,
   "base8": 1761.0,
   "ratio": 0.97,
-  "complete": true
+  "rank": 234
  },
  {
   "week": "2019-08-12",
@@ -845,9 +1013,11 @@
   "en": 1327,
   "zh": 5,
   "other": 310,
+  "complete": true,
+  "flag": null,
   "base8": 1761.0,
   "ratio": 0.93,
-  "complete": true
+  "rank": 249
  },
  {
   "week": "2019-08-19",
@@ -855,9 +1025,11 @@
   "en": 1876,
   "zh": 10,
   "other": 337,
+  "complete": true,
+  "flag": null,
   "base8": 1761.0,
   "ratio": 1.26,
-  "complete": true
+  "rank": 170
  },
  {
   "week": "2019-08-26",
@@ -865,9 +1037,11 @@
   "en": 1631,
   "zh": 2,
   "other": 409,
+  "complete": true,
+  "flag": null,
   "base8": 1761.0,
   "ratio": 1.16,
-  "complete": true
+  "rank": 185
  },
  {
   "week": "2019-09-02",
@@ -875,9 +1049,11 @@
   "en": 1930,
   "zh": 17,
   "other": 512,
+  "complete": true,
+  "flag": null,
   "base8": 1761.0,
   "ratio": 1.4,
-  "complete": true
+  "rank": 161
  },
  {
   "week": "2019-09-09",
@@ -885,9 +1061,11 @@
   "en": 1446,
   "zh": 4,
   "other": 383,
+  "complete": true,
+  "flag": null,
   "base8": 1895.0,
   "ratio": 0.97,
-  "complete": true
+  "rank": 210
  },
  {
   "week": "2019-09-16",
@@ -895,9 +1073,11 @@
   "en": 2164,
   "zh": 5,
   "other": 635,
+  "complete": true,
+  "flag": null,
   "base8": 1808.5,
   "ratio": 1.55,
-  "complete": true
+  "rank": 155
  },
  {
   "week": "2019-09-23",
@@ -905,9 +1085,11 @@
   "en": 3082,
   "zh": 27,
   "other": 687,
+  "complete": true,
+  "flag": null,
   "base8": 1937.5,
   "ratio": 1.96,
-  "complete": true
+  "rank": 140
  },
  {
   "week": "2019-09-30",
@@ -915,9 +1097,11 @@
   "en": 1790,
   "zh": 18,
   "other": 360,
+  "complete": true,
+  "flag": null,
   "base8": 2132.5,
   "ratio": 1.02,
-  "complete": true
+  "rank": 175
  },
  {
   "week": "2019-10-07",
@@ -925,9 +1109,11 @@
   "en": 975,
   "zh": 11,
   "other": 334,
+  "complete": true,
+  "flag": null,
   "base8": 2195.5,
   "ratio": 0.6,
-  "complete": true
+  "rank": 311
  },
  {
   "week": "2019-10-14",
@@ -935,9 +1121,11 @@
   "en": 971,
   "zh": 8,
   "other": 257,
+  "complete": true,
+  "flag": null,
   "base8": 2195.5,
   "ratio": 0.56,
-  "complete": true
+  "rank": 326
  },
  {
   "week": "2019-10-21",
@@ -945,9 +1133,11 @@
   "en": 2005,
   "zh": 80,
   "other": 3894,
+  "complete": true,
+  "flag": null,
   "base8": 2105.0,
   "ratio": 2.84,
-  "complete": true
+  "rank": 115
  },
  {
   "week": "2019-10-28",
@@ -955,9 +1145,11 @@
   "en": 1113,
   "zh": 107,
   "other": 915,
+  "complete": true,
+  "flag": null,
   "base8": 2313.5,
   "ratio": 0.92,
-  "complete": true
+  "rank": 179
  },
  {
   "week": "2019-11-04",
@@ -965,9 +1157,11 @@
   "en": 1113,
   "zh": 54,
   "other": 483,
+  "complete": true,
+  "flag": null,
   "base8": 2151.5,
   "ratio": 0.77,
-  "complete": true
+  "rank": 246
  },
  {
   "week": "2019-11-11",
@@ -975,9 +1169,11 @@
   "en": 966,
   "zh": 25,
   "other": 446,
+  "complete": true,
+  "flag": null,
   "base8": 2151.5,
   "ratio": 0.67,
-  "complete": true
+  "rank": 290
  },
  {
   "week": "2019-11-18",
@@ -985,9 +1181,11 @@
   "en": 716,
   "zh": 10,
   "other": 296,
+  "complete": true,
+  "flag": null,
   "base8": 1892.5,
   "ratio": 0.54,
-  "complete": true
+  "rank": 368
  },
  {
   "week": "2019-11-25",
@@ -995,9 +1193,11 @@
   "en": 642,
   "zh": 7,
   "other": 277,
+  "complete": true,
+  "flag": null,
   "base8": 1543.5,
   "ratio": 0.6,
-  "complete": true
+  "rank": 389
  },
  {
   "week": "2019-12-02",
@@ -1005,9 +1205,11 @@
   "en": 789,
   "zh": 7,
   "other": 281,
+  "complete": true,
+  "flag": null,
   "base8": 1378.5,
   "ratio": 0.78,
-  "complete": true
+  "rank": 358
  },
  {
   "week": "2019-12-09",
@@ -1015,9 +1217,11 @@
   "en": 1181,
   "zh": 15,
   "other": 229,
+  "complete": true,
+  "flag": null,
   "base8": 1336.5,
   "ratio": 1.07,
-  "complete": true
+  "rank": 293
  },
  {
   "week": "2019-12-16",
@@ -1025,9 +1229,11 @@
   "en": 856,
   "zh": 15,
   "other": 292,
+  "complete": true,
+  "flag": null,
   "base8": 1431.0,
   "ratio": 0.81,
-  "complete": true
+  "rank": 342
  },
  {
   "week": "2019-12-23",
@@ -1035,9 +1241,11 @@
   "en": 632,
   "zh": 11,
   "other": 276,
+  "complete": true,
+  "flag": null,
   "base8": 1294.0,
   "ratio": 0.71,
-  "complete": true
+  "rank": 390
  },
  {
   "week": "2019-12-30",
@@ -1045,9 +1253,11 @@
   "en": 670,
   "zh": 6,
   "other": 200,
+  "complete": true,
+  "flag": null,
   "base8": 1120.0,
   "ratio": 0.78,
-  "complete": true
+  "rank": 399
  },
  {
   "week": "2020-01-06",
@@ -1055,9 +1265,11 @@
   "en": 1085,
   "zh": 49,
   "other": 193,
+  "complete": true,
+  "flag": null,
   "base8": 1049.5,
   "ratio": 1.26,
-  "complete": true
+  "rank": 309
  },
  {
   "week": "2020-01-13",
@@ -1065,9 +1277,11 @@
   "en": 805,
   "zh": 12,
   "other": 204,
+  "complete": true,
+  "flag": null,
   "base8": 1049.5,
   "ratio": 0.97,
-  "complete": true
+  "rank": 369
  },
  {
   "week": "2020-01-20",
@@ -1075,9 +1289,11 @@
   "en": 587,
   "zh": 9,
   "other": 243,
+  "complete": true,
+  "flag": null,
   "base8": 1049.0,
   "ratio": 0.8,
-  "complete": true
+  "rank": 407
  },
  {
   "week": "2020-01-27",
@@ -1085,9 +1301,11 @@
   "en": 530,
   "zh": 1,
   "other": 242,
+  "complete": true,
+  "flag": null,
   "base8": 1049.0,
   "ratio": 0.74,
-  "complete": true
+  "rank": 420
  },
  {
   "week": "2020-02-03",
@@ -1095,9 +1313,11 @@
   "en": 622,
   "zh": 7,
   "other": 197,
+  "complete": true,
+  "flag": null,
   "base8": 970.0,
   "ratio": 0.85,
-  "complete": true
+  "rank": 410
  },
  {
   "week": "2020-02-10",
@@ -1105,9 +1325,11 @@
   "en": 584,
   "zh": 5,
   "other": 209,
+  "complete": true,
+  "flag": null,
   "base8": 897.5,
   "ratio": 0.89,
-  "complete": true
+  "rank": 414
  },
  {
   "week": "2020-02-17",
@@ -1115,9 +1337,11 @@
   "en": 658,
   "zh": 6,
   "other": 185,
+  "complete": true,
+  "flag": null,
   "base8": 857.5,
   "ratio": 0.99,
-  "complete": true
+  "rank": 405
  },
  {
   "week": "2020-02-24",
@@ -1125,9 +1349,11 @@
   "en": 555,
   "zh": 3,
   "other": 299,
+  "complete": true,
+  "flag": null,
   "base8": 844.0,
   "ratio": 1.02,
-  "complete": true
+  "rank": 403
  },
  {
   "week": "2020-03-02",
@@ -1135,9 +1361,11 @@
   "en": 451,
   "zh": 2,
   "other": 164,
+  "complete": true,
+  "flag": null,
   "base8": 844.0,
   "ratio": 0.73,
-  "complete": true
+  "rank": 447
  },
  {
   "week": "2020-03-09",
@@ -1145,9 +1373,11 @@
   "en": 390,
   "zh": 2,
   "other": 202,
+  "complete": true,
+  "flag": null,
   "base8": 832.5,
   "ratio": 0.71,
-  "complete": true
+  "rank": 450
  },
  {
   "week": "2020-03-16",
@@ -1155,9 +1385,11 @@
   "en": 559,
   "zh": 2,
   "other": 147,
+  "complete": true,
+  "flag": null,
   "base8": 812.0,
   "ratio": 0.87,
-  "complete": true
+  "rank": 435
  },
  {
   "week": "2020-03-23",
@@ -1165,9 +1397,11 @@
   "en": 432,
   "zh": 3,
   "other": 164,
+  "complete": true,
+  "flag": null,
   "base8": 785.5,
   "ratio": 0.76,
-  "complete": true
+  "rank": 449
  },
  {
   "week": "2020-03-30",
@@ -1175,9 +1409,11 @@
   "en": 386,
   "zh": 2,
   "other": 175,
+  "complete": true,
+  "flag": null,
   "base8": 753.0,
   "ratio": 0.75,
-  "complete": true
+  "rank": 452
  },
  {
   "week": "2020-04-06",
@@ -1185,9 +1421,11 @@
   "en": 428,
   "zh": 2,
   "other": 101,
+  "complete": true,
+  "flag": null,
   "base8": 662.5,
   "ratio": 0.8,
-  "complete": true
+  "rank": 457
  },
  {
   "week": "2020-04-13",
@@ -1195,9 +1433,11 @@
   "en": 530,
   "zh": 5,
   "other": 153,
+  "complete": true,
+  "flag": null,
   "base8": 608.0,
   "ratio": 1.13,
-  "complete": true
+  "rank": 438
  },
  {
   "week": "2020-04-20",
@@ -1205,9 +1445,11 @@
   "en": 376,
   "zh": 1,
   "other": 104,
+  "complete": true,
+  "flag": null,
   "base8": 608.0,
   "ratio": 0.79,
-  "complete": true
+  "rank": 459
  },
  {
   "week": "2020-04-27",
@@ -1215,9 +1457,11 @@
   "en": 509,
   "zh": 2,
   "other": 190,
+  "complete": true,
+  "flag": null,
   "base8": 596.5,
   "ratio": 1.18,
-  "complete": true
+  "rank": 436
  },
  {
   "week": "2020-05-04",
@@ -1225,9 +1469,11 @@
   "en": 453,
   "zh": 11,
   "other": 159,
+  "complete": true,
+  "flag": null,
   "base8": 596.5,
   "ratio": 1.04,
-  "complete": true
+  "rank": 446
  },
  {
   "week": "2020-05-11",
@@ -1235,9 +1481,11 @@
   "en": 867,
   "zh": 12,
   "other": 195,
+  "complete": true,
+  "flag": null,
   "base8": 611.0,
   "ratio": 1.76,
-  "complete": true
+  "rank": 359
  },
  {
   "week": "2020-05-18",
@@ -1245,9 +1493,11 @@
   "en": 549,
   "zh": 4,
   "other": 110,
+  "complete": true,
+  "flag": null,
   "base8": 611.0,
   "ratio": 1.09,
-  "complete": true
+  "rank": 442
  },
  {
   "week": "2020-05-25",
@@ -1255,9 +1505,11 @@
   "en": 400,
   "zh": 7,
   "other": 151,
+  "complete": true,
+  "flag": null,
   "base8": 643.0,
   "ratio": 0.87,
-  "complete": true
+  "rank": 453
  },
  {
   "week": "2020-06-01",
@@ -1265,9 +1517,11 @@
   "en": 433,
   "zh": 0,
   "other": 173,
+  "complete": true,
+  "flag": null,
   "base8": 643.0,
   "ratio": 0.94,
-  "complete": true
+  "rank": 448
  },
  {
   "week": "2020-06-08",
@@ -1275,9 +1529,11 @@
   "en": 314,
   "zh": 3,
   "other": 123,
+  "complete": true,
+  "flag": null,
   "base8": 643.0,
   "ratio": 0.68,
-  "complete": true
+  "rank": 460
  },
  {
   "week": "2020-06-15",
@@ -1285,9 +1541,11 @@
   "en": 434,
   "zh": 6,
   "other": 116,
+  "complete": true,
+  "flag": null,
   "base8": 614.5,
   "ratio": 0.9,
-  "complete": true
+  "rank": 454
  },
  {
   "week": "2020-06-22",
@@ -1295,9 +1553,11 @@
   "en": 604,
   "zh": 6,
   "other": 130,
+  "complete": true,
+  "flag": null,
   "base8": 614.5,
   "ratio": 1.2,
-  "complete": true
+  "rank": 427
  },
  {
   "week": "2020-06-29",
@@ -1305,9 +1565,11 @@
   "en": 369,
   "zh": 1,
   "other": 214,
+  "complete": true,
+  "flag": null,
   "base8": 614.5,
   "ratio": 0.95,
-  "complete": true
+  "rank": 451
  },
  {
   "week": "2020-07-06",
@@ -1315,9 +1577,11 @@
   "en": 290,
   "zh": 3,
   "other": 92,
+  "complete": true,
+  "flag": null,
   "base8": 595.0,
   "ratio": 0.65,
-  "complete": true
+  "rank": 461
  },
  {
   "week": "2020-07-13",
@@ -1325,9 +1589,11 @@
   "en": 446,
   "zh": 1,
   "other": 98,
+  "complete": true,
+  "flag": null,
   "base8": 571.0,
   "ratio": 0.95,
-  "complete": true
+  "rank": 455
  },
  {
   "week": "2020-07-20",
@@ -1335,9 +1601,11 @@
   "en": 689,
   "zh": 1,
   "other": 128,
+  "complete": true,
+  "flag": null,
   "base8": 557.0,
   "ratio": 1.47,
-  "complete": true
+  "rank": 412
  },
  {
   "week": "2020-07-27",
@@ -1345,9 +1613,11 @@
   "en": 614,
   "zh": 1,
   "other": 146,
+  "complete": true,
+  "flag": null,
   "base8": 570.0,
   "ratio": 1.34,
-  "complete": true
+  "rank": 425
  },
  {
   "week": "2020-08-03",
@@ -1355,9 +1625,11 @@
   "en": 789,
   "zh": 2,
   "other": 152,
+  "complete": true,
+  "flag": null,
   "base8": 570.0,
   "ratio": 1.65,
-  "complete": true
+  "rank": 382
  },
  {
   "week": "2020-08-10",
@@ -1365,9 +1637,11 @@
   "en": 652,
   "zh": 3,
   "other": 115,
+  "complete": true,
+  "flag": null,
   "base8": 662.0,
   "ratio": 1.16,
-  "complete": true
+  "rank": 422
  },
  {
   "week": "2020-08-17",
@@ -1375,9 +1649,11 @@
   "en": 718,
   "zh": 7,
   "other": 140,
+  "complete": true,
+  "flag": null,
   "base8": 750.5,
   "ratio": 1.15,
-  "complete": true
+  "rank": 401
  },
  {
   "week": "2020-08-24",
@@ -1385,9 +1661,11 @@
   "en": 575,
   "zh": 3,
   "other": 150,
+  "complete": true,
+  "flag": null,
   "base8": 765.5,
   "ratio": 0.95,
-  "complete": true
+  "rank": 429
  },
  {
   "week": "2020-08-31",
@@ -1395,9 +1673,11 @@
   "en": 1467,
   "zh": 34,
   "other": 4247,
+  "complete": true,
+  "flag": "jp_promo",
   "base8": 765.5,
   "ratio": 7.51,
-  "complete": true
+  "rank": null
  },
  {
   "week": "2020-09-07",
@@ -1405,9 +1685,11 @@
   "en": 3699,
   "zh": 215,
   "other": 14179,
-  "base8": 794.0,
-  "ratio": 22.79,
-  "complete": true
+  "complete": true,
+  "flag": "jp_promo",
+  "base8": 765.5,
+  "ratio": 23.64,
+  "rank": null
  },
  {
   "week": "2020-09-14",
@@ -1415,9 +1697,11 @@
   "en": 503,
   "zh": 6,
   "other": 201,
-  "base8": 841.5,
-  "ratio": 0.84,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": 765.5,
+  "ratio": 0.93,
+  "rank": 433
  },
  {
   "week": "2020-09-21",
@@ -1425,9 +1709,11 @@
   "en": 369,
   "zh": 7,
   "other": 152,
-  "base8": 817.5,
-  "ratio": 0.65,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": 765.5,
+  "ratio": 0.69,
+  "rank": 458
  },
  {
   "week": "2020-09-28",
@@ -1435,9 +1721,11 @@
   "en": 432,
   "zh": 2,
   "other": 208,
-  "base8": 817.5,
-  "ratio": 0.79,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": 765.5,
+  "ratio": 0.84,
+  "rank": 444
  },
  {
   "week": "2020-10-05",
@@ -1445,9 +1733,11 @@
   "en": 666,
   "zh": 6,
   "other": 183,
-  "base8": 749.0,
-  "ratio": 1.14,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": 744.5,
+  "ratio": 1.15,
+  "rank": 404
  },
  {
   "week": "2020-10-12",
@@ -1455,9 +1745,11 @@
   "en": 1112,
   "zh": 10,
   "other": 166,
-  "base8": 791.5,
-  "ratio": 1.63,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": 749.0,
+  "ratio": 1.72,
+  "rank": 316
  },
  {
   "week": "2020-10-19",
@@ -1465,9 +1757,11 @@
   "en": 352,
   "zh": 13,
   "other": 179,
-  "base8": 791.5,
-  "ratio": 0.69,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": 749.0,
+  "ratio": 0.73,
+  "rank": 456
  },
  {
   "week": "2020-10-26",
@@ -1475,9 +1769,11 @@
   "en": 722,
   "zh": 7,
   "other": 156,
-  "base8": 782.5,
-  "ratio": 1.13,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": 719.0,
+  "ratio": 1.23,
+  "rank": 395
  },
  {
   "week": "2020-11-02",
@@ -1485,9 +1781,11 @@
   "en": 2090,
   "zh": 18,
   "other": 260,
-  "base8": 782.5,
-  "ratio": 3.03,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": 719.0,
+  "ratio": 3.29,
+  "rank": 164
  },
  {
   "week": "2020-11-09",
@@ -1495,9 +1793,11 @@
   "en": 1928,
   "zh": 48,
   "other": 517,
+  "complete": true,
+  "flag": null,
   "base8": 782.5,
   "ratio": 3.19,
-  "complete": true
+  "rank": 160
  },
  {
   "week": "2020-11-16",
@@ -1505,9 +1805,11 @@
   "en": 717,
   "zh": 5,
   "other": 195,
+  "complete": true,
+  "flag": null,
   "base8": 870.0,
   "ratio": 1.05,
-  "complete": true
+  "rank": 391
  },
  {
   "week": "2020-11-23",
@@ -1515,9 +1817,11 @@
   "en": 3424,
   "zh": 40,
   "other": 8410,
+  "complete": true,
+  "flag": "jp_promo",
   "base8": 901.0,
   "ratio": 13.18,
-  "complete": true
+  "rank": null
  },
  {
   "week": "2020-11-30",
@@ -1525,9 +1829,11 @@
   "en": 805,
   "zh": 7,
   "other": 296,
-  "base8": 1102.5,
-  "ratio": 1.0,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": 901.0,
+  "ratio": 1.23,
+  "rank": 352
  },
  {
   "week": "2020-12-07",
@@ -1535,9 +1841,11 @@
   "en": 700,
   "zh": 13,
   "other": 223,
-  "base8": 1198.0,
-  "ratio": 0.78,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": 1012.5,
+  "ratio": 0.92,
+  "rank": 383
  },
  {
   "week": "2020-12-14",
@@ -1545,9 +1853,11 @@
   "en": 910,
   "zh": 9,
   "other": 265,
+  "complete": true,
+  "flag": null,
   "base8": 1022.0,
   "ratio": 1.16,
-  "complete": true
+  "rank": 337
  },
  {
   "week": "2020-12-21",
@@ -1555,9 +1865,11 @@
   "en": 831,
   "zh": 13,
   "other": 278,
-  "base8": 1146.0,
-  "ratio": 0.98,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": 1022.0,
+  "ratio": 1.1,
+  "rank": 348
  },
  {
   "week": "2020-12-28",
@@ -1565,9 +1877,11 @@
   "en": 814,
   "zh": 9,
   "other": 315,
-  "base8": 1153.0,
-  "ratio": 0.99,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": 1115.0,
+  "ratio": 1.02,
+  "rank": 347
  },
  {
   "week": "2021-01-04",
@@ -1575,9 +1889,11 @@
   "en": 827,
   "zh": 24,
   "other": 235,
+  "complete": true,
+  "flag": null,
   "base8": 1130.0,
   "ratio": 0.96,
-  "complete": true
+  "rank": 357
  },
  {
   "week": "2021-01-11",
@@ -1585,9 +1901,11 @@
   "en": 815,
   "zh": 6,
   "other": 234,
+  "complete": true,
+  "flag": null,
   "base8": 1115.0,
   "ratio": 0.95,
-  "complete": true
+  "rank": 363
  },
  {
   "week": "2021-01-18",
@@ -1595,9 +1913,11 @@
   "en": 624,
   "zh": 1,
   "other": 236,
-  "base8": 1115.0,
-  "ratio": 0.77,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": 1097.0,
+  "ratio": 0.78,
+  "rank": 402
  },
  {
   "week": "2021-01-25",
@@ -1605,9 +1925,11 @@
   "en": 549,
   "zh": 3,
   "other": 270,
+  "complete": true,
+  "flag": null,
   "base8": 1097.0,
   "ratio": 0.75,
-  "complete": true
+  "rank": 411
  },
  {
   "week": "2021-02-01",
@@ -1615,9 +1937,11 @@
   "en": 681,
   "zh": 9,
   "other": 259,
+  "complete": true,
+  "flag": null,
   "base8": 1070.5,
   "ratio": 0.89,
-  "complete": true
+  "rank": 380
  },
  {
   "week": "2021-02-08",
@@ -1625,9 +1949,11 @@
   "en": 723,
   "zh": 17,
   "other": 431,
+  "complete": true,
+  "flag": null,
   "base8": 1070.5,
   "ratio": 1.09,
-  "complete": true
+  "rank": 341
  },
  {
   "week": "2021-02-15",
@@ -1635,9 +1961,11 @@
   "en": 841,
   "zh": 25,
   "other": 584,
+  "complete": true,
+  "flag": null,
   "base8": 1070.5,
   "ratio": 1.35,
-  "complete": true
+  "rank": 286
  },
  {
   "week": "2021-02-22",
@@ -1645,9 +1973,11 @@
   "en": 804,
   "zh": 21,
   "other": 400,
+  "complete": true,
+  "flag": null,
   "base8": 1070.5,
   "ratio": 1.14,
-  "complete": true
+  "rank": 329
  },
  {
   "week": "2021-03-01",
@@ -1655,9 +1985,11 @@
   "en": 760,
   "zh": 17,
   "other": 372,
+  "complete": true,
+  "flag": null,
   "base8": 1070.5,
   "ratio": 1.07,
-  "complete": true
+  "rank": 344
  },
  {
   "week": "2021-03-08",
@@ -1665,9 +1997,11 @@
   "en": 815,
   "zh": 15,
   "other": 284,
+  "complete": true,
+  "flag": null,
   "base8": 1102.0,
   "ratio": 1.01,
-  "complete": true
+  "rank": 350
  },
  {
   "week": "2021-03-15",
@@ -1675,9 +2009,11 @@
   "en": 728,
   "zh": 24,
   "other": 249,
+  "complete": true,
+  "flag": null,
   "base8": 1131.5,
   "ratio": 0.88,
-  "complete": true
+  "rank": 372
  },
  {
   "week": "2021-03-22",
@@ -1685,9 +2021,11 @@
   "en": 825,
   "zh": 11,
   "other": 231,
+  "complete": true,
+  "flag": null,
   "base8": 1131.5,
   "ratio": 0.94,
-  "complete": true
+  "rank": 361
  },
  {
   "week": "2021-03-29",
@@ -1695,9 +2033,11 @@
   "en": 772,
   "zh": 13,
   "other": 268,
+  "complete": true,
+  "flag": null,
   "base8": 1131.5,
   "ratio": 0.93,
-  "complete": true
+  "rank": 365
  },
  {
   "week": "2021-04-05",
@@ -1705,9 +2045,11 @@
   "en": 686,
   "zh": 4,
   "other": 301,
+  "complete": true,
+  "flag": null,
   "base8": 1131.5,
   "ratio": 0.88,
-  "complete": true
+  "rank": 375
  },
  {
   "week": "2021-04-12",
@@ -1715,9 +2057,11 @@
   "en": 942,
   "zh": 12,
   "other": 278,
+  "complete": true,
+  "flag": null,
   "base8": 1090.5,
   "ratio": 1.13,
-  "complete": true
+  "rank": 327
  },
  {
   "week": "2021-04-19",
@@ -1725,9 +2069,11 @@
   "en": 737,
   "zh": 15,
   "other": 240,
+  "complete": true,
+  "flag": null,
   "base8": 1090.5,
   "ratio": 0.91,
-  "complete": true
+  "rank": 374
  },
  {
   "week": "2021-04-26",
@@ -1735,9 +2081,11 @@
   "en": 911,
   "zh": 20,
   "other": 172,
+  "complete": true,
+  "flag": null,
   "base8": 1060.0,
   "ratio": 1.04,
-  "complete": true
+  "rank": 353
  },
  {
   "week": "2021-05-03",
@@ -1745,9 +2093,11 @@
   "en": 773,
   "zh": 46,
   "other": 171,
+  "complete": true,
+  "flag": null,
   "base8": 1060.0,
   "ratio": 0.93,
-  "complete": true
+  "rank": 376
  },
  {
   "week": "2021-05-10",
@@ -1755,9 +2105,11 @@
   "en": 860,
   "zh": 11,
   "other": 183,
+  "complete": true,
+  "flag": null,
   "base8": 1027.0,
   "ratio": 1.03,
-  "complete": true
+  "rank": 364
  },
  {
   "week": "2021-05-17",
@@ -1765,9 +2117,11 @@
   "en": 703,
   "zh": 39,
   "other": 192,
+  "complete": true,
+  "flag": null,
   "base8": 1053.5,
   "ratio": 0.89,
-  "complete": true
+  "rank": 385
  },
  {
   "week": "2021-05-24",
@@ -1775,9 +2129,11 @@
   "en": 1765,
   "zh": 48,
   "other": 268,
+  "complete": true,
+  "flag": null,
   "base8": 1022.5,
   "ratio": 2.04,
-  "complete": true
+  "rank": 184
  },
  {
   "week": "2021-05-31",
@@ -1785,9 +2141,11 @@
   "en": 1233,
   "zh": 13,
   "other": 193,
+  "complete": true,
+  "flag": null,
   "base8": 1023.0,
   "ratio": 1.41,
-  "complete": true
+  "rank": 289
  },
  {
   "week": "2021-06-07",
@@ -1795,9 +2153,11 @@
   "en": 1343,
   "zh": 39,
   "other": 175,
+  "complete": true,
+  "flag": null,
   "base8": 1078.5,
   "ratio": 1.44,
-  "complete": true
+  "rank": 264
  },
  {
   "week": "2021-06-14",
@@ -1805,9 +2165,11 @@
   "en": 976,
   "zh": 7,
   "other": 161,
+  "complete": true,
+  "flag": null,
   "base8": 1078.5,
   "ratio": 1.06,
-  "complete": true
+  "rank": 346
  },
  {
   "week": "2021-06-21",
@@ -1815,9 +2177,11 @@
   "en": 748,
   "zh": 22,
   "other": 157,
+  "complete": true,
+  "flag": null,
   "base8": 1123.5,
   "ratio": 0.83,
-  "complete": true
+  "rank": 388
  },
  {
   "week": "2021-06-28",
@@ -1825,9 +2189,11 @@
   "en": 733,
   "zh": 15,
   "other": 148,
+  "complete": true,
+  "flag": null,
   "base8": 1099.0,
   "ratio": 0.82,
-  "complete": true
+  "rank": 394
  },
  {
   "week": "2021-07-05",
@@ -1835,9 +2201,11 @@
   "en": 681,
   "zh": 4,
   "other": 143,
+  "complete": true,
+  "flag": null,
   "base8": 1099.0,
   "ratio": 0.75,
-  "complete": true
+  "rank": 409
  },
  {
   "week": "2021-07-12",
@@ -1845,9 +2213,11 @@
   "en": 532,
   "zh": 6,
   "other": 171,
+  "complete": true,
+  "flag": null,
   "base8": 1039.0,
   "ratio": 0.68,
-  "complete": true
+  "rank": 434
  },
  {
   "week": "2021-07-19",
@@ -1855,9 +2225,11 @@
   "en": 565,
   "zh": 4,
   "other": 177,
+  "complete": true,
+  "flag": null,
   "base8": 1035.5,
   "ratio": 0.72,
-  "complete": true
+  "rank": 426
  },
  {
   "week": "2021-07-26",
@@ -1865,9 +2237,11 @@
   "en": 778,
   "zh": 7,
   "other": 235,
+  "complete": true,
+  "flag": null,
   "base8": 911.5,
   "ratio": 1.12,
-  "complete": true
+  "rank": 370
  },
  {
   "week": "2021-08-02",
@@ -1875,9 +2249,11 @@
   "en": 533,
   "zh": 9,
   "other": 139,
+  "complete": true,
+  "flag": null,
   "base8": 911.5,
   "ratio": 0.75,
-  "complete": true
+  "rank": 440
  },
  {
   "week": "2021-08-09",
@@ -1885,9 +2261,11 @@
   "en": 762,
   "zh": 13,
   "other": 171,
+  "complete": true,
+  "flag": null,
   "base8": 862.0,
   "ratio": 1.1,
-  "complete": true
+  "rank": 381
  },
  {
   "week": "2021-08-16",
@@ -1895,9 +2273,11 @@
   "en": 1029,
   "zh": 7,
   "other": 160,
+  "complete": true,
+  "flag": null,
   "base8": 862.0,
   "ratio": 1.39,
-  "complete": true
+  "rank": 334
  },
  {
   "week": "2021-08-23",
@@ -1905,9 +2285,11 @@
   "en": 753,
   "zh": 12,
   "other": 334,
+  "complete": true,
+  "flag": null,
   "base8": 862.0,
   "ratio": 1.27,
-  "complete": true
+  "rank": 354
  },
  {
   "week": "2021-08-30",
@@ -1915,9 +2297,11 @@
   "en": 826,
   "zh": 16,
   "other": 175,
+  "complete": true,
+  "flag": null,
   "base8": 887.0,
   "ratio": 1.15,
-  "complete": true
+  "rank": 371
  },
  {
   "week": "2021-09-06",
@@ -1925,9 +2309,11 @@
   "en": 572,
   "zh": 12,
   "other": 139,
+  "complete": true,
+  "flag": null,
   "base8": 981.5,
   "ratio": 0.74,
-  "complete": true
+  "rank": 431
  },
  {
   "week": "2021-09-13",
@@ -1935,9 +2321,11 @@
   "en": 1426,
   "zh": 69,
   "other": 259,
+  "complete": true,
+  "flag": null,
   "base8": 981.5,
   "ratio": 1.79,
-  "complete": true
+  "rank": 223
  },
  {
   "week": "2021-09-20",
@@ -1945,9 +2333,11 @@
   "en": 498,
   "zh": 6,
   "other": 375,
+  "complete": true,
+  "flag": null,
   "base8": 1018.5,
   "ratio": 0.86,
-  "complete": true
+  "rank": 396
  },
  {
   "week": "2021-09-27",
@@ -1955,9 +2345,11 @@
   "en": 1388,
   "zh": 14,
   "other": 426,
+  "complete": true,
+  "flag": null,
   "base8": 981.5,
   "ratio": 1.86,
-  "complete": true
+  "rank": 211
  },
  {
   "week": "2021-10-04",
@@ -1965,9 +2357,11 @@
   "en": 907,
   "zh": 12,
   "other": 534,
+  "complete": true,
+  "flag": null,
   "base8": 1058.0,
   "ratio": 1.37,
-  "complete": true
+  "rank": 285
  },
  {
   "week": "2021-10-11",
@@ -1975,9 +2369,11 @@
   "en": 1115,
   "zh": 14,
   "other": 556,
+  "complete": true,
+  "flag": null,
   "base8": 1147.5,
   "ratio": 1.47,
-  "complete": true
+  "rank": 241
  },
  {
   "week": "2021-10-18",
@@ -1985,9 +2381,11 @@
   "en": 756,
   "zh": 13,
   "other": 526,
+  "complete": true,
+  "flag": null,
   "base8": 1276.0,
   "ratio": 1.01,
-  "complete": true
+  "rank": 314
  },
  {
   "week": "2021-10-25",
@@ -1995,9 +2393,11 @@
   "en": 1141,
   "zh": 14,
   "other": 665,
+  "complete": true,
+  "flag": null,
   "base8": 1374.0,
   "ratio": 1.32,
-  "complete": true
+  "rank": 214
  },
  {
   "week": "2021-11-01",
@@ -2005,9 +2405,11 @@
   "en": 23009,
   "zh": 9,
   "other": 2199,
+  "complete": true,
+  "flag": "unexplained",
   "base8": 1569.0,
   "ratio": 16.07,
-  "complete": true
+  "rank": null
  },
  {
   "week": "2021-11-08",
@@ -2015,9 +2417,11 @@
   "en": 1806,
   "zh": 3,
   "other": 1207,
-  "base8": 1719.5,
-  "ratio": 1.75,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": 1569.0,
+  "ratio": 1.92,
+  "rank": 151
  },
  {
   "week": "2021-11-15",
@@ -2025,9 +2429,11 @@
   "en": 1686,
   "zh": 20,
   "other": 1024,
-  "base8": 1752.5,
-  "ratio": 1.56,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": 1719.5,
+  "ratio": 1.59,
+  "rank": 157
  },
  {
   "week": "2021-11-22",
@@ -2035,9 +2441,11 @@
   "en": 1433,
   "zh": 7,
   "other": 735,
-  "base8": 1824.0,
-  "ratio": 1.19,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": 1752.5,
+  "ratio": 1.24,
+  "rank": 173
  },
  {
   "week": "2021-11-29",
@@ -2045,9 +2453,11 @@
   "en": 2042,
   "zh": 30,
   "other": 761,
-  "base8": 1997.5,
-  "ratio": 1.42,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": 1824.0,
+  "ratio": 1.55,
+  "rank": 154
  },
  {
   "week": "2021-12-06",
@@ -2055,9 +2465,11 @@
   "en": 1597,
   "zh": 65,
   "other": 499,
-  "base8": 2452.5,
-  "ratio": 0.88,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": 1997.5,
+  "ratio": 1.08,
+  "rank": 176
  },
  {
   "week": "2021-12-13",
@@ -2065,9 +2477,11 @@
   "en": 1310,
   "zh": 69,
   "other": 525,
-  "base8": 2452.5,
-  "ratio": 0.78,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": 2168.0,
+  "ratio": 0.88,
+  "rank": 201
  },
  {
   "week": "2021-12-20",
@@ -2075,9 +2489,11 @@
   "en": 1254,
   "zh": 13,
   "other": 274,
-  "base8": 2452.5,
-  "ratio": 0.63,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": 2168.0,
+  "ratio": 0.71,
+  "rank": 267
  },
  {
   "week": "2021-12-27",
@@ -2085,9 +2501,11 @@
   "en": 2879,
   "zh": 15,
   "other": 232,
-  "base8": 2452.5,
-  "ratio": 1.27,
-  "complete": true
+  "complete": true,
+  "flag": null,
+  "base8": 2168.0,
+  "ratio": 1.44,
+  "rank": 149
  },
  {
   "week": "2022-01-03",
@@ -2095,9 +2513,11 @@
   "en": 1445,
   "zh": 12,
   "other": 253,
+  "complete": true,
+  "flag": null,
   "base8": 2452.5,
   "ratio": 0.7,
-  "complete": true
+  "rank": 233
  },
  {
   "week": "2022-01-10",
@@ -2105,9 +2525,11 @@
   "en": 1128,
   "zh": 23,
   "other": 292,
+  "complete": true,
+  "flag": null,
   "base8": 2168.0,
   "ratio": 0.67,
-  "complete": true
+  "rank": 287
  },
  {
   "week": "2022-01-17",
@@ -2115,9 +2537,11 @@
   "en": 1357,
   "zh": 15,
   "other": 267,
+  "complete": true,
+  "flag": null,
   "base8": 2032.5,
   "ratio": 0.81,
-  "complete": true
+  "rank": 250
  },
  {
   "week": "2022-01-24",
@@ -2125,9 +2549,11 @@
   "en": 1795,
   "zh": 14,
   "other": 290,
+  "complete": true,
+  "flag": null,
   "base8": 1807.0,
   "ratio": 1.16,
-  "complete": true
+  "rank": 182
  },
  {
   "week": "2022-01-31",
@@ -2135,9 +2561,11 @@
   "en": 1240,
   "zh": 4,
   "other": 199,
+  "complete": true,
+  "flag": null,
   "base8": 1807.0,
   "ratio": 0.8,
-  "complete": true
+  "rank": 288
  },
  {
   "week": "2022-02-07",
@@ -2145,9 +2573,11 @@
   "en": 1432,
   "zh": 23,
   "other": 229,
+  "complete": true,
+  "flag": null,
   "base8": 1674.5,
   "ratio": 1.01,
-  "complete": true
+  "rank": 242
  },
  {
   "week": "2022-02-14",
@@ -2155,9 +2585,11 @@
   "en": 1554,
   "zh": 22,
   "other": 424,
+  "complete": true,
+  "flag": null,
   "base8": 1661.5,
   "ratio": 1.2,
-  "complete": true
+  "rank": 192
  },
  {
   "week": "2022-02-21",
@@ -2165,9 +2597,11 @@
   "en": 1199,
   "zh": 11,
   "other": 167,
+  "complete": true,
+  "flag": null,
   "base8": 1697.0,
   "ratio": 0.81,
-  "complete": true
+  "rank": 301
  },
  {
   "week": "2022-02-28",
@@ -2175,9 +2609,11 @@
   "en": 1014,
   "zh": 14,
   "other": 247,
+  "complete": true,
+  "flag": null,
   "base8": 1661.5,
   "ratio": 0.77,
-  "complete": true
+  "rank": 318
  },
  {
   "week": "2022-03-07",
@@ -2185,9 +2621,11 @@
   "en": 1429,
   "zh": 15,
   "other": 176,
+  "complete": true,
+  "flag": null,
   "base8": 1541.0,
   "ratio": 1.05,
-  "complete": true
+  "rank": 255
  },
  {
   "week": "2022-03-14",
@@ -2195,9 +2633,11 @@
   "en": 1010,
   "zh": 15,
   "other": 218,
+  "complete": true,
+  "flag": null,
   "base8": 1629.5,
   "ratio": 0.76,
-  "complete": true
+  "rank": 325
  },
  {
   "week": "2022-03-21",
@@ -2205,9 +2645,11 @@
   "en": 962,
   "zh": 38,
   "other": 266,
+  "complete": true,
+  "flag": null,
   "base8": 1531.5,
   "ratio": 0.83,
-  "complete": true
+  "rank": 320
  },
  {
   "week": "2022-03-28",
@@ -2215,9 +2657,11 @@
   "en": 1586,
   "zh": 61,
   "other": 330,
+  "complete": true,
+  "flag": null,
   "base8": 1410.0,
   "ratio": 1.4,
-  "complete": true
+  "rank": 193
  },
  {
   "week": "2022-04-04",
@@ -2225,9 +2669,11 @@
   "en": 1390,
   "zh": 28,
   "other": 276,
+  "complete": true,
+  "flag": null,
   "base8": 1498.5,
   "ratio": 1.13,
-  "complete": true
+  "rank": 240
  },
  {
   "week": "2022-04-11",
@@ -2235,9 +2681,11 @@
   "en": 3692,
   "zh": 53,
   "other": 226,
+  "complete": true,
+  "flag": null,
   "base8": 1498.5,
   "ratio": 2.65,
-  "complete": true
+  "rank": 137
  },
  {
   "week": "2022-04-18",
@@ -2245,9 +2693,11 @@
   "en": 1386,
   "zh": 46,
   "other": 184,
+  "complete": true,
+  "flag": null,
   "base8": 1498.5,
   "ratio": 1.08,
-  "complete": true
+  "rank": 256
  },
  {
   "week": "2022-04-25",
@@ -2255,9 +2705,11 @@
   "en": 1159,
   "zh": 48,
   "other": 183,
+  "complete": true,
+  "flag": null,
   "base8": 1618.0,
   "ratio": 0.86,
-  "complete": true
+  "rank": 298
  },
  {
   "week": "2022-05-02",
@@ -2265,9 +2717,11 @@
   "en": 2237,
   "zh": 38,
   "other": 1459,
+  "complete": true,
+  "flag": null,
   "base8": 1618.0,
   "ratio": 2.31,
-  "complete": true
+  "rank": 142
  },
  {
   "week": "2022-05-09",
@@ -2275,9 +2729,11 @@
   "en": 1011,
   "zh": 41,
   "other": 214,
+  "complete": true,
+  "flag": null,
   "base8": 1655.0,
   "ratio": 0.76,
-  "complete": true
+  "rank": 321
  },
  {
   "week": "2022-05-16",
@@ -2285,9 +2741,11 @@
   "en": 1073,
   "zh": 112,
   "other": 194,
+  "complete": true,
+  "flag": null,
   "base8": 1655.0,
   "ratio": 0.83,
-  "complete": true
+  "rank": 300
  },
  {
   "week": "2022-05-23",
@@ -2295,9 +2753,11 @@
   "en": 1143,
   "zh": 39,
   "other": 140,
+  "complete": true,
+  "flag": null,
   "base8": 1655.0,
   "ratio": 0.8,
-  "complete": true
+  "rank": 310
  },
  {
   "week": "2022-05-30",
@@ -2305,9 +2765,11 @@
   "en": 976,
   "zh": 96,
   "other": 123,
+  "complete": true,
+  "flag": null,
   "base8": 1503.0,
   "ratio": 0.8,
-  "complete": true
+  "rank": 335
  },
  {
   "week": "2022-06-06",
@@ -2315,9 +2777,11 @@
   "en": 1236,
   "zh": 147,
   "other": 168,
+  "complete": true,
+  "flag": null,
   "base8": 1384.5,
   "ratio": 1.12,
-  "complete": true
+  "rank": 266
  },
  {
   "week": "2022-06-13",
@@ -2325,9 +2789,11 @@
   "en": 943,
   "zh": 92,
   "other": 139,
+  "complete": true,
+  "flag": null,
   "base8": 1384.5,
   "ratio": 0.85,
-  "complete": true
+  "rank": 340
  },
  {
   "week": "2022-06-20",
@@ -2335,9 +2801,11 @@
   "en": 1211,
   "zh": 44,
   "other": 181,
+  "complete": true,
+  "flag": null,
   "base8": 1350.5,
   "ratio": 1.06,
-  "complete": true
+  "rank": 291
  },
  {
   "week": "2022-06-27",
@@ -2345,9 +2813,11 @@
   "en": 1004,
   "zh": 75,
   "other": 147,
+  "complete": true,
+  "flag": null,
   "base8": 1350.5,
   "ratio": 0.91,
-  "complete": true
+  "rank": 328
  },
  {
   "week": "2022-07-04",
@@ -2355,9 +2825,11 @@
   "en": 2608,
   "zh": 107,
   "other": 370,
+  "complete": true,
+  "flag": null,
   "base8": 1294.0,
   "ratio": 2.38,
-  "complete": true
+  "rank": 150
  },
  {
   "week": "2022-07-11",
@@ -2365,9 +2837,11 @@
   "en": 1556,
   "zh": 128,
   "other": 164,
+  "complete": true,
+  "flag": null,
   "base8": 1350.5,
   "ratio": 1.37,
-  "complete": true
+  "rank": 207
  },
  {
   "week": "2022-07-18",
@@ -2375,9 +2849,11 @@
   "en": 1354,
   "zh": 57,
   "other": 172,
+  "complete": true,
+  "flag": null,
   "base8": 1379.0,
   "ratio": 1.15,
-  "complete": true
+  "rank": 260
  },
  {
   "week": "2022-07-25",
@@ -2385,9 +2861,11 @@
   "en": 1233,
   "zh": 117,
   "other": 153,
+  "complete": true,
+  "flag": null,
   "base8": 1493.5,
   "ratio": 1.01,
-  "complete": true
+  "rank": 274
  },
  {
   "week": "2022-08-01",
@@ -2395,9 +2873,11 @@
   "en": 2273,
   "zh": 282,
   "other": 216,
+  "complete": true,
+  "flag": null,
   "base8": 1527.0,
   "ratio": 1.81,
-  "complete": true
+  "rank": 156
  },
  {
   "week": "2022-08-08",
@@ -2405,9 +2885,11 @@
   "en": 1234,
   "zh": 278,
   "other": 232,
+  "complete": true,
+  "flag": null,
   "base8": 1543.0,
   "ratio": 1.13,
-  "complete": true
+  "rank": 224
  },
  {
   "week": "2022-08-15",
@@ -2415,9 +2897,11 @@
   "en": 1232,
   "zh": 234,
   "other": 172,
+  "complete": true,
+  "flag": null,
   "base8": 1663.5,
   "ratio": 0.98,
-  "complete": true
+  "rank": 251
  },
  {
   "week": "2022-08-22",
@@ -2425,9 +2909,11 @@
   "en": 1175,
   "zh": 85,
   "other": 145,
+  "complete": true,
+  "flag": null,
   "base8": 1691.0,
   "ratio": 0.83,
-  "complete": true
+  "rank": 295
  },
  {
   "week": "2022-08-29",
@@ -2435,9 +2921,11 @@
   "en": 1116,
   "zh": 102,
   "other": 144,
+  "complete": true,
+  "flag": null,
   "base8": 1691.0,
   "ratio": 0.81,
-  "complete": true
+  "rank": 303
  },
  {
   "week": "2022-09-05",
@@ -2445,9 +2933,11 @@
   "en": 1373,
   "zh": 113,
   "other": 198,
+  "complete": true,
+  "flag": null,
   "base8": 1610.5,
   "ratio": 1.05,
-  "complete": true
+  "rank": 243
  },
  {
   "week": "2022-09-12",
@@ -2455,9 +2945,11 @@
   "en": 1204,
   "zh": 103,
   "other": 187,
+  "complete": true,
+  "flag": null,
   "base8": 1610.5,
   "ratio": 0.93,
-  "complete": true
+  "rank": 277
  },
  {
   "week": "2022-09-19",
@@ -2465,9 +2957,11 @@
   "en": 1520,
   "zh": 139,
   "other": 163,
+  "complete": true,
+  "flag": null,
   "base8": 1570.5,
   "ratio": 1.16,
-  "complete": true
+  "rank": 213
  },
  {
   "week": "2022-09-26",
@@ -2475,9 +2969,11 @@
   "en": 942,
   "zh": 100,
   "other": 176,
+  "complete": true,
+  "flag": null,
   "base8": 1661.0,
   "ratio": 0.73,
-  "complete": true
+  "rank": 332
  },
  {
   "week": "2022-10-03",
@@ -2485,9 +2981,11 @@
   "en": 1237,
   "zh": 117,
   "other": 153,
+  "complete": true,
+  "flag": null,
   "base8": 1566.0,
   "ratio": 0.96,
-  "complete": true
+  "rank": 272
  },
  {
   "week": "2022-10-10",
@@ -2495,9 +2993,11 @@
   "en": 1301,
   "zh": 210,
   "other": 188,
+  "complete": true,
+  "flag": null,
   "base8": 1500.5,
   "ratio": 1.13,
-  "complete": true
+  "rank": 237
  },
  {
   "week": "2022-10-17",
@@ -2505,9 +3005,11 @@
   "en": 1299,
   "zh": 135,
   "other": 210,
+  "complete": true,
+  "flag": null,
   "base8": 1500.5,
   "ratio": 1.1,
-  "complete": true
+  "rank": 248
  },
  {
   "week": "2022-10-24",
@@ -2515,9 +3017,11 @@
   "en": 1277,
   "zh": 173,
   "other": 465,
+  "complete": true,
+  "flag": null,
   "base8": 1575.5,
   "ratio": 1.22,
-  "complete": true
+  "rank": 197
  },
  {
   "week": "2022-10-31",
@@ -2525,9 +3029,11 @@
   "en": 1546,
   "zh": 133,
   "other": 196,
+  "complete": true,
+  "flag": null,
   "base8": 1664.0,
   "ratio": 1.13,
-  "complete": true
+  "rank": 205
  },
  {
   "week": "2022-11-07",
@@ -2535,9 +3041,11 @@
   "en": 1131,
   "zh": 178,
   "other": 181,
+  "complete": true,
+  "flag": null,
   "base8": 1671.5,
   "ratio": 0.89,
-  "complete": true
+  "rank": 278
  },
  {
   "week": "2022-11-14",
@@ -2545,9 +3053,11 @@
   "en": 1022,
   "zh": 233,
   "other": 221,
+  "complete": true,
+  "flag": null,
   "base8": 1671.5,
   "ratio": 0.88,
-  "complete": true
+  "rank": 280
  },
  {
   "week": "2022-11-21",
@@ -2555,9 +3065,11 @@
   "en": 1343,
   "zh": 212,
   "other": 200,
+  "complete": true,
+  "flag": null,
   "base8": 1575.5,
   "ratio": 1.11,
-  "complete": true
+  "rank": 222
  },
  {
   "week": "2022-11-28",
@@ -2565,9 +3077,11 @@
   "en": 1350,
   "zh": 190,
   "other": 185,
+  "complete": true,
+  "flag": null,
   "base8": 1671.5,
   "ratio": 1.03,
-  "complete": true
+  "rank": 232
  },
  {
   "week": "2022-12-05",
@@ -2575,9 +3089,11 @@
   "en": 943,
   "zh": 346,
   "other": 146,
+  "complete": true,
+  "flag": null,
   "base8": 1712.0,
   "ratio": 0.84,
-  "complete": true
+  "rank": 292
  },
  {
   "week": "2022-12-12",
@@ -2585,9 +3101,11 @@
   "en": 841,
   "zh": 142,
   "other": 162,
+  "complete": true,
+  "flag": null,
   "base8": 1684.5,
   "ratio": 0.68,
-  "complete": true
+  "rank": 345
  },
  {
   "week": "2022-12-19",
@@ -2595,9 +3113,11 @@
   "en": 1854,
   "zh": 114,
   "other": 175,
+  "complete": true,
+  "flag": null,
   "base8": 1607.5,
   "ratio": 1.33,
-  "complete": true
+  "rank": 177
  },
  {
   "week": "2022-12-26",
@@ -2605,9 +3125,11 @@
   "en": 2133,
   "zh": 55,
   "other": 127,
+  "complete": true,
+  "flag": null,
   "base8": 1607.5,
   "ratio": 1.44,
-  "complete": true
+  "rank": 168
  },
  {
   "week": "2023-01-02",
@@ -2615,9 +3137,11 @@
   "en": 1913,
   "zh": 115,
   "other": 174,
+  "complete": true,
+  "flag": null,
   "base8": 1607.5,
   "ratio": 1.37,
-  "complete": true
+  "rank": 171
  },
  {
   "week": "2023-01-09",
@@ -2625,9 +3149,11 @@
   "en": 1302,
   "zh": 28,
   "other": 129,
+  "complete": true,
+  "flag": null,
   "base8": 1740.0,
   "ratio": 0.84,
-  "complete": true
+  "rank": 283
  },
  {
   "week": "2023-01-16",
@@ -2635,9 +3161,11 @@
   "en": 1301,
   "zh": 43,
   "other": 192,
+  "complete": true,
+  "flag": null,
   "base8": 1740.0,
   "ratio": 0.88,
-  "complete": true
+  "rank": 269
  },
  {
   "week": "2023-01-23",
@@ -2645,9 +3173,11 @@
   "en": 1047,
   "zh": 72,
   "other": 137,
+  "complete": true,
+  "flag": null,
   "base8": 1630.5,
   "ratio": 0.77,
-  "complete": true
+  "rank": 324
  },
  {
   "week": "2023-01-30",
@@ -2655,9 +3185,11 @@
   "en": 770,
   "zh": 54,
   "other": 137,
+  "complete": true,
+  "flag": null,
   "base8": 1497.5,
   "ratio": 0.64,
-  "complete": true
+  "rank": 378
  },
  {
   "week": "2023-02-06",
@@ -2665,9 +3197,11 @@
   "en": 1085,
   "zh": 110,
   "other": 207,
+  "complete": true,
+  "flag": null,
   "base8": 1497.5,
   "ratio": 0.94,
-  "complete": true
+  "rank": 296
  },
  {
   "week": "2023-02-13",
@@ -2675,9 +3209,11 @@
   "en": 958,
   "zh": 203,
   "other": 168,
+  "complete": true,
+  "flag": null,
   "base8": 1497.5,
   "ratio": 0.89,
-  "complete": true
+  "rank": 308
  },
  {
   "week": "2023-02-20",
@@ -2685,9 +3221,11 @@
   "en": 1031,
   "zh": 81,
   "other": 152,
+  "complete": true,
+  "flag": null,
   "base8": 1430.5,
   "ratio": 0.88,
-  "complete": true
+  "rank": 322
  },
  {
   "week": "2023-02-27",
@@ -2695,9 +3233,11 @@
   "en": 1226,
   "zh": 58,
   "other": 270,
+  "complete": true,
+  "flag": null,
   "base8": 1365.5,
   "ratio": 1.14,
-  "complete": true
+  "rank": 265
  },
  {
   "week": "2023-03-06",
@@ -2705,9 +3245,11 @@
   "en": 1202,
   "zh": 89,
   "other": 173,
+  "complete": true,
+  "flag": null,
   "base8": 1365.5,
   "ratio": 1.07,
-  "complete": true
+  "rank": 281
  },
  {
   "week": "2023-03-13",
@@ -2715,9 +3257,11 @@
   "en": 1388,
   "zh": 120,
   "other": 255,
+  "complete": true,
+  "flag": null,
   "base8": 1365.5,
   "ratio": 1.29,
-  "complete": true
+  "rank": 221
  },
  {
   "week": "2023-03-20",
@@ -2725,9 +3269,11 @@
   "en": 1791,
   "zh": 93,
   "other": 150,
+  "complete": true,
+  "flag": null,
   "base8": 1365.5,
   "ratio": 1.49,
-  "complete": true
+  "rank": 186
  },
  {
   "week": "2023-03-27",
@@ -2735,9 +3281,11 @@
   "en": 1662,
   "zh": 128,
   "other": 220,
+  "complete": true,
+  "flag": null,
   "base8": 1433.0,
   "ratio": 1.4,
-  "complete": true
+  "rank": 189
  },
  {
   "week": "2023-04-03",
@@ -2745,9 +3293,11 @@
   "en": 1234,
   "zh": 107,
   "other": 181,
+  "complete": true,
+  "flag": null,
   "base8": 1509.0,
   "ratio": 1.01,
-  "complete": true
+  "rank": 271
  },
  {
   "week": "2023-04-10",
@@ -2755,9 +3305,11 @@
   "en": 1346,
   "zh": 202,
   "other": 159,
+  "complete": true,
+  "flag": null,
   "base8": 1538.0,
   "ratio": 1.11,
-  "complete": true
+  "rank": 235
  },
  {
   "week": "2023-04-17",
@@ -2765,9 +3317,11 @@
   "en": 1086,
   "zh": 143,
   "other": 182,
+  "complete": true,
+  "flag": null,
   "base8": 1630.5,
   "ratio": 0.87,
-  "complete": true
+  "rank": 294
  },
  {
   "week": "2023-04-24",
@@ -2775,9 +3329,11 @@
   "en": 1428,
   "zh": 135,
   "other": 359,
+  "complete": true,
+  "flag": null,
   "base8": 1630.5,
   "ratio": 1.18,
-  "complete": true
+  "rank": 196
  },
  {
   "week": "2023-05-01",
@@ -2785,9 +3341,11 @@
   "en": 1169,
   "zh": 163,
   "other": 163,
+  "complete": true,
+  "flag": null,
   "base8": 1735.0,
   "ratio": 0.86,
-  "complete": true
+  "rank": 276
  },
  {
   "week": "2023-05-08",
@@ -2795,9 +3353,11 @@
   "en": 1347,
   "zh": 173,
   "other": 210,
+  "complete": true,
+  "flag": null,
   "base8": 1735.0,
   "ratio": 1.0,
-  "complete": true
+  "rank": 228
  },
  {
   "week": "2023-05-15",
@@ -2805,9 +3365,11 @@
   "en": 1159,
   "zh": 108,
   "other": 134,
+  "complete": true,
+  "flag": null,
   "base8": 1718.5,
   "ratio": 0.82,
-  "complete": true
+  "rank": 297
  },
  {
   "week": "2023-05-22",
@@ -2815,9 +3377,11 @@
   "en": 1418,
   "zh": 95,
   "other": 153,
+  "complete": true,
+  "flag": null,
   "base8": 1614.5,
   "ratio": 1.03,
-  "complete": true
+  "rank": 245
  },
  {
   "week": "2023-05-29",
@@ -2825,9 +3389,11 @@
   "en": 1849,
   "zh": 104,
   "other": 150,
+  "complete": true,
+  "flag": null,
   "base8": 1594.0,
   "ratio": 1.32,
-  "complete": true
+  "rank": 181
  },
  {
   "week": "2023-06-05",
@@ -2835,9 +3401,11 @@
   "en": 2058,
   "zh": 147,
   "other": 146,
+  "complete": true,
+  "flag": null,
   "base8": 1686.5,
   "ratio": 1.39,
-  "complete": true
+  "rank": 166
  },
  {
   "week": "2023-06-12",
@@ -2845,9 +3413,11 @@
   "en": 1523,
   "zh": 129,
   "other": 176,
+  "complete": true,
+  "flag": null,
   "base8": 1698.0,
   "ratio": 1.08,
-  "complete": true
+  "rank": 212
  },
  {
   "week": "2023-06-19",
@@ -2855,9 +3425,11 @@
   "en": 1192,
   "zh": 172,
   "other": 170,
+  "complete": true,
+  "flag": null,
   "base8": 1779.0,
   "ratio": 0.86,
-  "complete": true
+  "rank": 270
  },
  {
   "week": "2023-06-26",
@@ -2865,9 +3437,11 @@
   "en": 952,
   "zh": 149,
   "other": 123,
+  "complete": true,
+  "flag": null,
   "base8": 1698.0,
   "ratio": 0.72,
-  "complete": true
+  "rank": 330
  },
  {
   "week": "2023-07-03",
@@ -2875,9 +3449,11 @@
   "en": 1097,
   "zh": 149,
   "other": 215,
+  "complete": true,
+  "flag": null,
   "base8": 1698.0,
   "ratio": 0.86,
-  "complete": true
+  "rank": 282
  },
  {
   "week": "2023-07-10",
@@ -2885,9 +3461,11 @@
   "en": 1539,
   "zh": 160,
   "other": 146,
+  "complete": true,
+  "flag": null,
   "base8": 1600.0,
   "ratio": 1.15,
-  "complete": true
+  "rank": 208
  },
  {
   "week": "2023-07-17",
@@ -2895,9 +3473,11 @@
   "en": 1395,
   "zh": 176,
   "other": 125,
+  "complete": true,
+  "flag": null,
   "base8": 1747.0,
   "ratio": 0.97,
-  "complete": true
+  "rank": 239
  },
  {
   "week": "2023-07-24",
@@ -2905,9 +3485,11 @@
   "en": 1586,
   "zh": 160,
   "other": 139,
+  "complete": true,
+  "flag": null,
   "base8": 1762.0,
   "ratio": 1.07,
-  "complete": true
+  "rank": 204
  },
  {
   "week": "2023-07-31",
@@ -2915,9 +3497,11 @@
   "en": 1528,
   "zh": 281,
   "other": 208,
+  "complete": true,
+  "flag": null,
   "base8": 1762.0,
   "ratio": 1.14,
-  "complete": true
+  "rank": 188
  },
  {
   "week": "2023-08-07",
@@ -2925,9 +3509,11 @@
   "en": 1511,
   "zh": 120,
   "other": 110,
+  "complete": true,
+  "flag": null,
   "base8": 1762.0,
   "ratio": 0.99,
-  "complete": true
+  "rank": 225
  },
  {
   "week": "2023-08-14",
@@ -2935,9 +3521,11 @@
   "en": 2126,
   "zh": 236,
   "other": 185,
+  "complete": true,
+  "flag": null,
   "base8": 1718.5,
   "ratio": 1.48,
-  "complete": true
+  "rank": 159
  },
  {
   "week": "2023-08-21",
@@ -2945,9 +3533,11 @@
   "en": 2122,
   "zh": 162,
   "other": 145,
+  "complete": true,
+  "flag": null,
   "base8": 1793.0,
   "ratio": 1.35,
-  "complete": true
+  "rank": 162
  },
  {
   "week": "2023-08-28",
@@ -2955,9 +3545,11 @@
   "en": 1842,
   "zh": 150,
   "other": 151,
+  "complete": true,
+  "flag": null,
   "base8": 1865.0,
   "ratio": 1.15,
-  "complete": true
+  "rank": 178
  },
  {
   "week": "2023-09-04",
@@ -2965,9 +3557,11 @@
   "en": 1562,
   "zh": 96,
   "other": 133,
+  "complete": true,
+  "flag": null,
   "base8": 1951.0,
   "ratio": 0.92,
-  "complete": true
+  "rank": 218
  },
  {
   "week": "2023-09-11",
@@ -2975,9 +3569,11 @@
   "en": 1107,
   "zh": 107,
   "other": 148,
+  "complete": true,
+  "flag": null,
   "base8": 1951.0,
   "ratio": 0.7,
-  "complete": true
+  "rank": 304
  },
  {
   "week": "2023-09-18",
@@ -2985,9 +3581,11 @@
   "en": 1318,
   "zh": 110,
   "other": 207,
+  "complete": true,
+  "flag": null,
   "base8": 1951.0,
   "ratio": 0.84,
-  "complete": true
+  "rank": 252
  },
  {
   "week": "2023-09-25",
@@ -2995,9 +3593,11 @@
   "en": 1591,
   "zh": 136,
   "other": 182,
+  "complete": true,
+  "flag": null,
   "base8": 1904.0,
   "ratio": 1.0,
-  "complete": true
+  "rank": 199
  },
  {
   "week": "2023-10-02",
@@ -3005,9 +3605,11 @@
   "en": 998,
   "zh": 167,
   "other": 125,
+  "complete": true,
+  "flag": null,
   "base8": 1850.0,
   "ratio": 0.7,
-  "complete": true
+  "rank": 315
  },
  {
   "week": "2023-10-09",
@@ -3015,9 +3617,11 @@
   "en": 1472,
   "zh": 106,
   "other": 120,
+  "complete": true,
+  "flag": null,
   "base8": 1850.0,
   "ratio": 0.92,
-  "complete": true
+  "rank": 238
  },
  {
   "week": "2023-10-16",
@@ -3025,9 +3629,11 @@
   "en": 1238,
   "zh": 238,
   "other": 173,
+  "complete": true,
+  "flag": null,
   "base8": 1744.5,
   "ratio": 0.95,
-  "complete": true
+  "rank": 247
  },
  {
   "week": "2023-10-23",
@@ -3035,9 +3641,11 @@
   "en": 1948,
   "zh": 188,
   "other": 219,
+  "complete": true,
+  "flag": null,
   "base8": 1673.5,
   "ratio": 1.41,
-  "complete": true
+  "rank": 165
  },
  {
   "week": "2023-10-30",
@@ -3045,9 +3653,11 @@
   "en": 1666,
   "zh": 189,
   "other": 250,
+  "complete": true,
+  "flag": null,
   "base8": 1673.5,
   "ratio": 1.26,
-  "complete": true
+  "rank": 180
  },
  {
   "week": "2023-11-06",
@@ -3055,9 +3665,11 @@
   "en": 1216,
   "zh": 233,
   "other": 173,
+  "complete": true,
+  "flag": null,
   "base8": 1673.5,
   "ratio": 0.97,
-  "complete": true
+  "rank": 254
  },
  {
   "week": "2023-11-13",
@@ -3065,9 +3677,11 @@
   "en": 1530,
   "zh": 138,
   "other": 171,
+  "complete": true,
+  "flag": null,
   "base8": 1673.5,
   "ratio": 1.1,
-  "complete": true
+  "rank": 209
  },
  {
   "week": "2023-11-20",
@@ -3075,9 +3689,11 @@
   "en": 1411,
   "zh": 160,
   "other": 193,
+  "complete": true,
+  "flag": null,
   "base8": 1768.5,
   "ratio": 1.0,
-  "complete": true
+  "rank": 220
  },
  {
   "week": "2023-11-27",
@@ -3085,9 +3701,11 @@
   "en": 1828,
   "zh": 256,
   "other": 235,
+  "complete": true,
+  "flag": null,
   "base8": 1731.0,
   "ratio": 1.34,
-  "complete": true
+  "rank": 167
  },
  {
   "week": "2023-12-04",
@@ -3095,9 +3713,11 @@
   "en": 2850,
   "zh": 177,
   "other": 180,
+  "complete": true,
+  "flag": null,
   "base8": 1801.5,
   "ratio": 1.78,
-  "complete": true
+  "rank": 148
  },
  {
   "week": "2023-12-11",
@@ -3105,9 +3725,11 @@
   "en": 1643,
   "zh": 170,
   "other": 207,
+  "complete": true,
+  "flag": null,
   "base8": 1972.0,
   "ratio": 1.02,
-  "complete": true
+  "rank": 187
  },
  {
   "week": "2023-12-18",
@@ -3115,9 +3737,11 @@
   "en": 1671,
   "zh": 182,
   "other": 149,
+  "complete": true,
+  "flag": null,
   "base8": 2062.5,
   "ratio": 0.97,
-  "complete": true
+  "rank": 191
  },
  {
   "week": "2023-12-25",
@@ -3125,9 +3749,11 @@
   "en": 1549,
   "zh": 177,
   "other": 174,
+  "complete": true,
+  "flag": null,
   "base8": 2011.0,
   "ratio": 0.94,
-  "complete": true
+  "rank": 202
  },
  {
   "week": "2024-01-01",
@@ -3135,9 +3761,11 @@
   "en": 1068,
   "zh": 185,
   "other": 124,
+  "complete": true,
+  "flag": null,
   "base8": 1951.0,
   "ratio": 0.71,
-  "complete": true
+  "rank": 302
  },
  {
   "week": "2024-01-08",
@@ -3145,9 +3773,11 @@
   "en": 1560,
   "zh": 217,
   "other": 185,
+  "complete": true,
+  "flag": null,
   "base8": 1951.0,
   "ratio": 1.01,
-  "complete": true
+  "rank": 194
  },
  {
   "week": "2024-01-15",
@@ -3155,9 +3785,11 @@
   "en": 1579,
   "zh": 187,
   "other": 167,
+  "complete": true,
+  "flag": null,
   "base8": 1982.0,
   "ratio": 0.98,
-  "complete": true
+  "rank": 195
  },
  {
   "week": "2024-01-22",
@@ -3165,9 +3797,11 @@
   "en": 1600,
   "zh": 301,
   "other": 183,
+  "complete": true,
+  "flag": null,
   "base8": 1982.0,
   "ratio": 1.05,
-  "complete": true
+  "rank": 183
  },
  {
   "week": "2024-01-29",
@@ -3175,9 +3809,11 @@
   "en": 1852,
   "zh": 163,
   "other": 154,
+  "complete": true,
+  "flag": null,
   "base8": 1982.0,
   "ratio": 1.09,
-  "complete": true
+  "rank": 174
  },
  {
   "week": "2024-02-05",
@@ -3185,9 +3821,11 @@
   "en": 1864,
   "zh": 300,
   "other": 148,
+  "complete": true,
+  "flag": null,
   "base8": 1982.0,
   "ratio": 1.17,
-  "complete": true
+  "rank": 169
  },
  {
   "week": "2024-02-12",
@@ -3195,9 +3833,11 @@
   "en": 1509,
   "zh": 148,
   "other": 150,
+  "complete": true,
+  "flag": null,
   "base8": 1982.0,
   "ratio": 0.91,
-  "complete": true
+  "rank": 216
  },
  {
   "week": "2024-02-19",
@@ -3205,9 +3845,11 @@
   "en": 2729,
   "zh": 210,
   "other": 305,
+  "complete": true,
+  "flag": null,
   "base8": 1947.5,
   "ratio": 1.67,
-  "complete": true
+  "rank": 147
  },
  {
   "week": "2024-02-26",
@@ -3215,9 +3857,11 @@
   "en": 2244,
   "zh": 415,
   "other": 318,
+  "complete": true,
+  "flag": null,
   "base8": 2023.0,
   "ratio": 1.47,
-  "complete": true
+  "rank": 153
  },
  {
   "week": "2024-03-04",
@@ -3225,9 +3869,11 @@
   "en": 3398,
   "zh": 298,
   "other": 247,
+  "complete": true,
+  "flag": null,
   "base8": 2126.5,
   "ratio": 1.85,
-  "complete": true
+  "rank": 138
  },
  {
   "week": "2024-03-11",
@@ -3235,9 +3881,11 @@
   "en": 4045,
   "zh": 346,
   "other": 260,
+  "complete": true,
+  "flag": null,
   "base8": 2240.5,
   "ratio": 2.08,
-  "complete": true
+  "rank": 129
  },
  {
   "week": "2024-03-18",
@@ -3245,9 +3893,11 @@
   "en": 3520,
   "zh": 256,
   "other": 247,
+  "complete": true,
+  "flag": null,
   "base8": 2644.5,
   "ratio": 1.52,
-  "complete": true
+  "rank": 134
  },
  {
   "week": "2024-03-25",
@@ -3255,9 +3905,11 @@
   "en": 3338,
   "zh": 206,
   "other": 203,
+  "complete": true,
+  "flag": null,
   "base8": 3110.5,
   "ratio": 1.2,
-  "complete": true
+  "rank": 141
  },
  {
   "week": "2024-04-01",
@@ -3265,9 +3917,11 @@
   "en": 4283,
   "zh": 165,
   "other": 250,
+  "complete": true,
+  "flag": null,
   "base8": 3495.5,
   "ratio": 1.34,
-  "complete": true
+  "rank": 127
  },
  {
   "week": "2024-04-08",
@@ -3275,9 +3929,11 @@
   "en": 3927,
   "zh": 216,
   "other": 228,
+  "complete": true,
+  "flag": null,
   "base8": 3845.0,
   "ratio": 1.14,
-  "complete": true
+  "rank": 132
  },
  {
   "week": "2024-04-15",
@@ -3285,9 +3941,11 @@
   "en": 3543,
   "zh": 135,
   "other": 302,
+  "complete": true,
+  "flag": null,
   "base8": 3983.0,
   "ratio": 1.0,
-  "complete": true
+  "rank": 136
  },
  {
   "week": "2024-04-22",
@@ -3295,9 +3953,11 @@
   "en": 2828,
   "zh": 231,
   "other": 235,
+  "complete": true,
+  "flag": null,
   "base8": 4001.5,
   "ratio": 0.82,
-  "complete": true
+  "rank": 145
  },
  {
   "week": "2024-04-29",
@@ -3305,9 +3965,11 @@
   "en": 3132,
   "zh": 199,
   "other": 265,
+  "complete": true,
+  "flag": null,
   "base8": 4001.5,
   "ratio": 0.9,
-  "complete": true
+  "rank": 143
  },
  {
   "week": "2024-05-06",
@@ -3315,9 +3977,11 @@
   "en": 5081,
   "zh": 208,
   "other": 248,
+  "complete": true,
+  "flag": null,
   "base8": 4001.5,
   "ratio": 1.38,
-  "complete": true
+  "rank": 118
  },
  {
   "week": "2024-05-13",
@@ -3325,9 +3989,11 @@
   "en": 4744,
   "zh": 196,
   "other": 368,
+  "complete": true,
+  "flag": null,
   "base8": 4001.5,
   "ratio": 1.33,
-  "complete": true
+  "rank": 120
  },
  {
   "week": "2024-05-20",
@@ -3335,9 +4001,11 @@
   "en": 5598,
   "zh": 296,
   "other": 835,
+  "complete": true,
+  "flag": null,
   "base8": 4175.5,
   "ratio": 1.61,
-  "complete": true
+  "rank": 114
  },
  {
   "week": "2024-05-27",
@@ -3345,9 +4013,11 @@
   "en": 3595,
   "zh": 154,
   "other": 1465,
+  "complete": true,
+  "flag": null,
   "base8": 4534.5,
   "ratio": 1.15,
-  "complete": true
+  "rank": 123
  },
  {
   "week": "2024-06-03",
@@ -3355,9 +4025,11 @@
   "en": 2641,
   "zh": 134,
   "other": 1222,
+  "complete": true,
+  "flag": null,
   "base8": 4792.5,
   "ratio": 0.83,
-  "complete": true
+  "rank": 135
  },
  {
   "week": "2024-06-10",
@@ -3365,9 +4037,11 @@
   "en": 3269,
   "zh": 170,
   "other": 147,
+  "complete": true,
+  "flag": null,
   "base8": 4605.5,
   "ratio": 0.78,
-  "complete": true
+  "rank": 144
  },
  {
   "week": "2024-06-17",
@@ -3375,9 +4049,11 @@
   "en": 3618,
   "zh": 144,
   "other": 179,
+  "complete": true,
+  "flag": null,
   "base8": 4605.5,
   "ratio": 0.86,
-  "complete": true
+  "rank": 139
  },
  {
   "week": "2024-06-24",
@@ -3385,9 +4061,11 @@
   "en": 2571,
   "zh": 234,
   "other": 199,
+  "complete": true,
+  "flag": null,
   "base8": 4605.5,
   "ratio": 0.65,
-  "complete": true
+  "rank": 152
  },
  {
   "week": "2024-07-01",
@@ -3395,9 +4073,11 @@
   "en": 3923,
   "zh": 163,
   "other": 345,
+  "complete": true,
+  "flag": null,
   "base8": 4605.5,
   "ratio": 0.96,
-  "complete": true
+  "rank": 131
  },
  {
   "week": "2024-07-08",
@@ -3405,9 +4085,11 @@
   "en": 4373,
   "zh": 114,
   "other": 395,
+  "complete": true,
+  "flag": null,
   "base8": 4214.0,
   "ratio": 1.16,
-  "complete": true
+  "rank": 126
  },
  {
   "week": "2024-07-15",
@@ -3415,9 +4097,11 @@
   "en": 3873,
   "zh": 127,
   "other": 488,
+  "complete": true,
+  "flag": null,
   "base8": 4214.0,
   "ratio": 1.07,
-  "complete": true
+  "rank": 130
  },
  {
   "week": "2024-07-22",
@@ -3425,9 +4109,11 @@
   "en": 4450,
   "zh": 200,
   "other": 947,
+  "complete": true,
+  "flag": null,
   "base8": 4214.0,
   "ratio": 1.33,
-  "complete": true
+  "rank": 117
  },
  {
   "week": "2024-07-29",
@@ -3435,9 +4121,11 @@
   "en": 4094,
   "zh": 132,
   "other": 690,
+  "complete": true,
+  "flag": null,
   "base8": 4214.0,
   "ratio": 1.17,
-  "complete": true
+  "rank": 125
  },
  {
   "week": "2024-08-05",
@@ -3445,9 +4133,11 @@
   "en": 4259,
   "zh": 167,
   "other": 255,
+  "complete": true,
+  "flag": null,
   "base8": 4459.5,
   "ratio": 1.05,
-  "complete": true
+  "rank": 128
  },
  {
   "week": "2024-08-12",
@@ -3455,9 +4145,11 @@
   "en": 5301,
   "zh": 154,
   "other": 452,
+  "complete": true,
+  "flag": null,
   "base8": 4584.5,
   "ratio": 1.29,
-  "complete": true
+  "rank": 116
  },
  {
   "week": "2024-08-19",
@@ -3465,9 +4157,11 @@
   "en": 4482,
   "zh": 160,
   "other": 653,
+  "complete": true,
+  "flag": null,
   "base8": 4781.5,
   "ratio": 1.11,
-  "complete": true
+  "rank": 121
  },
  {
   "week": "2024-08-26",
@@ -3475,9 +4169,11 @@
   "en": 4554,
   "zh": 204,
   "other": 627,
+  "complete": true,
+  "flag": null,
   "base8": 4899.0,
   "ratio": 1.1,
-  "complete": true
+  "rank": 119
  },
  {
   "week": "2024-09-02",
@@ -3485,9 +4181,11 @@
   "en": 3432,
   "zh": 306,
   "other": 627,
+  "complete": true,
+  "flag": null,
   "base8": 5105.5,
   "ratio": 0.85,
-  "complete": true
+  "rank": 133
  },
  {
   "week": "2024-09-09",
@@ -3495,9 +4193,11 @@
   "en": 2709,
   "zh": 236,
   "other": 300,
+  "complete": true,
+  "flag": null,
   "base8": 5105.5,
   "ratio": 0.64,
-  "complete": true
+  "rank": 146
  },
  {
   "week": "2024-09-16",
@@ -3505,9 +4205,11 @@
   "en": 4809,
   "zh": 90,
   "other": 262,
+  "complete": true,
+  "flag": null,
   "base8": 5105.5,
   "ratio": 1.01,
-  "complete": true
+  "rank": 124
  },
  {
   "week": "2024-09-23",
@@ -3515,9 +4217,11 @@
   "en": 4828,
   "zh": 166,
   "other": 242,
+  "complete": true,
+  "flag": null,
   "base8": 5038.5,
   "ratio": 1.04,
-  "complete": true
+  "rank": 122
  },
  {
   "week": "2024-09-30",
@@ -3525,9 +4229,11 @@
   "en": 8694,
   "zh": 175,
   "other": 173,
+  "complete": true,
+  "flag": null,
   "base8": 5198.5,
   "ratio": 1.74,
-  "complete": true
+  "rank": 100
  },
  {
   "week": "2024-10-07",
@@ -3535,9 +4241,11 @@
   "en": 13344,
   "zh": 356,
   "other": 259,
+  "complete": true,
+  "flag": null,
   "base8": 5265.5,
   "ratio": 2.65,
-  "complete": true
+  "rank": 74
  },
  {
   "week": "2024-10-14",
@@ -3545,9 +4253,11 @@
   "en": 16915,
   "zh": 274,
   "other": 332,
+  "complete": true,
+  "flag": null,
   "base8": 5265.5,
   "ratio": 3.33,
-  "complete": true
+  "rank": 54
  },
  {
   "week": "2024-10-21",
@@ -3555,9 +4265,11 @@
   "en": 15367,
   "zh": 274,
   "other": 271,
+  "complete": true,
+  "flag": null,
   "base8": 5310.5,
   "ratio": 3.0,
-  "complete": true
+  "rank": 61
  },
  {
   "week": "2024-10-28",
@@ -3565,9 +4277,11 @@
   "en": 14770,
   "zh": 235,
   "other": 324,
+  "complete": true,
+  "flag": null,
   "base8": 7139.0,
   "ratio": 2.15,
-  "complete": true
+  "rank": 64
  },
  {
   "week": "2024-11-04",
@@ -3575,9 +4289,11 @@
   "en": 9557,
   "zh": 200,
   "other": 351,
+  "complete": true,
+  "flag": null,
   "base8": 11500.5,
   "ratio": 0.88,
-  "complete": true
+  "rank": 90
  },
  {
   "week": "2024-11-11",
@@ -3585,9 +4301,11 @@
   "en": 8672,
   "zh": 207,
   "other": 564,
+  "complete": true,
+  "flag": null,
   "base8": 12033.5,
   "ratio": 0.78,
-  "complete": true
+  "rank": 97
  },
  {
   "week": "2024-11-18",
@@ -3595,9 +4313,11 @@
   "en": 6675,
   "zh": 280,
   "other": 498,
+  "complete": true,
+  "flag": null,
   "base8": 12033.5,
   "ratio": 0.62,
-  "complete": true
+  "rank": 111
  },
  {
   "week": "2024-11-25",
@@ -3605,9 +4325,11 @@
   "en": 7445,
   "zh": 350,
   "other": 568,
+  "complete": true,
+  "flag": null,
   "base8": 12033.5,
   "ratio": 0.69,
-  "complete": true
+  "rank": 106
  },
  {
   "week": "2024-12-02",
@@ -3615,9 +4337,11 @@
   "en": 8942,
   "zh": 322,
   "other": 557,
+  "complete": true,
+  "flag": null,
   "base8": 12033.5,
   "ratio": 0.82,
-  "complete": true
+  "rank": 92
  },
  {
   "week": "2024-12-09",
@@ -3625,9 +4349,11 @@
   "en": 27068,
   "zh": 1383,
   "other": 2716,
+  "complete": true,
+  "flag": null,
   "base8": 9964.5,
   "ratio": 3.13,
-  "complete": true
+  "rank": 21
  },
  {
   "week": "2024-12-16",
@@ -3635,9 +4361,11 @@
   "en": 13414,
   "zh": 480,
   "other": 1774,
+  "complete": true,
+  "flag": null,
   "base8": 9964.5,
   "ratio": 1.57,
-  "complete": true
+  "rank": 62
  },
  {
   "week": "2024-12-23",
@@ -3645,9 +4373,11 @@
   "en": 11549,
   "zh": 494,
   "other": 1075,
+  "complete": true,
+  "flag": null,
   "base8": 9964.5,
   "ratio": 1.32,
-  "complete": true
+  "rank": 80
  },
  {
   "week": "2024-12-30",
@@ -3655,9 +4385,11 @@
   "en": 11594,
   "zh": 327,
   "other": 792,
+  "complete": true,
+  "flag": null,
   "base8": 9964.5,
   "ratio": 1.28,
-  "complete": true
+  "rank": 82
  },
  {
   "week": "2025-01-06",
@@ -3665,9 +4397,11 @@
   "en": 8653,
   "zh": 381,
   "other": 930,
+  "complete": true,
+  "flag": null,
   "base8": 11267.0,
   "ratio": 0.88,
-  "complete": true
+  "rank": 91
  },
  {
   "week": "2025-01-13",
@@ -3675,9 +4409,11 @@
   "en": 13165,
   "zh": 637,
   "other": 754,
+  "complete": true,
+  "flag": null,
   "base8": 11338.5,
   "ratio": 1.28,
-  "complete": true
+  "rank": 69
  },
  {
   "week": "2025-01-20",
@@ -3685,9 +4421,11 @@
   "en": 9169,
   "zh": 496,
   "other": 657,
+  "complete": true,
+  "flag": null,
   "base8": 12915.5,
   "ratio": 0.8,
-  "complete": true
+  "rank": 89
  },
  {
   "week": "2025-01-27",
@@ -3695,9 +4433,11 @@
   "en": 8062,
   "zh": 329,
   "other": 1115,
+  "complete": true,
+  "flag": null,
   "base8": 12915.5,
   "ratio": 0.74,
-  "complete": true
+  "rank": 96
  },
  {
   "week": "2025-02-03",
@@ -3705,9 +4445,11 @@
   "en": 13100,
   "zh": 407,
   "other": 1112,
+  "complete": true,
+  "flag": null,
   "base8": 12915.5,
   "ratio": 1.13,
-  "complete": true
+  "rank": 67
  },
  {
   "week": "2025-02-10",
@@ -3715,9 +4457,11 @@
   "en": 12046,
   "zh": 615,
   "other": 1113,
+  "complete": true,
+  "flag": null,
   "base8": 12915.5,
   "ratio": 1.07,
-  "complete": true
+  "rank": 75
  },
  {
   "week": "2025-02-17",
@@ -3725,9 +4469,11 @@
   "en": 11624,
   "zh": 680,
   "other": 1212,
+  "complete": true,
+  "flag": null,
   "base8": 12915.5,
   "ratio": 1.05,
-  "complete": true
+  "rank": 77
  },
  {
   "week": "2025-02-24",
@@ -3735,9 +4481,11 @@
   "en": 7917,
   "zh": 720,
   "other": 941,
+  "complete": true,
+  "flag": null,
   "base8": 13114.5,
   "ratio": 0.73,
-  "complete": true
+  "rank": 95
  },
  {
   "week": "2025-03-03",
@@ -3745,9 +4493,11 @@
   "en": 7029,
   "zh": 496,
   "other": 1374,
+  "complete": true,
+  "flag": null,
   "base8": 11919.0,
   "ratio": 0.75,
-  "complete": true
+  "rank": 102
  },
  {
   "week": "2025-03-10",
@@ -3755,9 +4505,11 @@
   "en": 6336,
   "zh": 497,
   "other": 684,
+  "complete": true,
+  "flag": null,
   "base8": 11919.0,
   "ratio": 0.63,
-  "complete": true
+  "rank": 109
  },
  {
   "week": "2025-03-17",
@@ -3765,9 +4517,11 @@
   "en": 7233,
   "zh": 429,
   "other": 779,
+  "complete": true,
+  "flag": null,
   "base8": 9950.0,
   "ratio": 0.85,
-  "complete": true
+  "rank": 105
  },
  {
   "week": "2025-03-24",
@@ -3775,9 +4529,11 @@
   "en": 6397,
   "zh": 492,
   "other": 625,
+  "complete": true,
+  "flag": null,
   "base8": 9542.0,
   "ratio": 0.79,
-  "complete": true
+  "rank": 110
  },
  {
   "week": "2025-03-31",
@@ -3785,9 +4541,11 @@
   "en": 6445,
   "zh": 426,
   "other": 687,
+  "complete": true,
+  "flag": null,
   "base8": 9238.5,
   "ratio": 0.82,
-  "complete": true
+  "rank": 108
  },
  {
   "week": "2025-04-07",
@@ -3795,9 +4553,11 @@
   "en": 5916,
   "zh": 426,
   "other": 637,
+  "complete": true,
+  "flag": null,
   "base8": 8670.0,
   "ratio": 0.8,
-  "complete": true
+  "rank": 112
  },
  {
   "week": "2025-04-14",
@@ -3805,9 +4565,11 @@
   "en": 6370,
   "zh": 542,
   "other": 724,
+  "complete": true,
+  "flag": null,
   "base8": 7999.5,
   "ratio": 0.95,
-  "complete": true
+  "rank": 107
  },
  {
   "week": "2025-04-21",
@@ -3815,9 +4577,11 @@
   "en": 7432,
   "zh": 415,
   "other": 607,
+  "complete": true,
+  "flag": null,
   "base8": 7597.0,
   "ratio": 1.11,
-  "complete": true
+  "rank": 104
  },
  {
   "week": "2025-04-28",
@@ -3825,9 +4589,11 @@
   "en": 8241,
   "zh": 307,
   "other": 606,
+  "complete": true,
+  "flag": null,
   "base8": 7597.0,
   "ratio": 1.2,
-  "complete": true
+  "rank": 99
  },
  {
   "week": "2025-05-05",
@@ -3835,9 +4601,11 @@
   "en": 6049,
   "zh": 323,
   "other": 581,
+  "complete": true,
+  "flag": null,
   "base8": 7597.0,
   "ratio": 0.92,
-  "complete": true
+  "rank": 113
  },
  {
   "week": "2025-05-12",
@@ -3845,9 +4613,11 @@
   "en": 7357,
   "zh": 664,
   "other": 601,
+  "complete": true,
+  "flag": null,
   "base8": 7597.0,
   "ratio": 1.13,
-  "complete": true
+  "rank": 103
  },
  {
   "week": "2025-05-19",
@@ -3855,9 +4625,11 @@
   "en": 7778,
   "zh": 1062,
   "other": 822,
+  "complete": true,
+  "flag": null,
   "base8": 7597.0,
   "ratio": 1.27,
-  "complete": true
+  "rank": 94
  },
  {
   "week": "2025-05-26",
@@ -3865,9 +4637,11 @@
   "en": 16217,
   "zh": 1072,
   "other": 1559,
+  "complete": true,
+  "flag": null,
   "base8": 8045.0,
   "ratio": 2.34,
-  "complete": true
+  "rank": 50
  },
  {
   "week": "2025-06-02",
@@ -3875,9 +4649,11 @@
   "en": 9227,
   "zh": 726,
   "other": 1121,
+  "complete": true,
+  "flag": null,
   "base8": 8538.0,
   "ratio": 1.3,
-  "complete": true
+  "rank": 85
  },
  {
   "week": "2025-06-09",
@@ -3885,9 +4661,11 @@
   "en": 9087,
   "zh": 648,
   "other": 951,
+  "complete": true,
+  "flag": null,
   "base8": 8888.0,
   "ratio": 1.2,
-  "complete": true
+  "rank": 87
  },
  {
   "week": "2025-06-16",
@@ -3895,9 +4673,11 @@
   "en": 7732,
   "zh": 940,
   "other": 732,
+  "complete": true,
+  "flag": null,
   "base8": 9408.0,
   "ratio": 1.0,
-  "complete": true
+  "rank": 98
  },
  {
   "week": "2025-06-23",
@@ -3905,9 +4685,11 @@
   "en": 7378,
   "zh": 829,
   "other": 739,
+  "complete": true,
+  "flag": null,
   "base8": 9533.0,
   "ratio": 0.94,
-  "complete": true
+  "rank": 101
  },
  {
   "week": "2025-06-30",
@@ -3915,9 +4697,11 @@
   "en": 9383,
   "zh": 1071,
   "other": 884,
+  "complete": true,
+  "flag": null,
   "base8": 9533.0,
   "ratio": 1.19,
-  "complete": true
+  "rank": 84
  },
  {
   "week": "2025-07-07",
@@ -3925,9 +4709,11 @@
   "en": 9040,
   "zh": 839,
   "other": 650,
+  "complete": true,
+  "flag": null,
   "base8": 10174.0,
   "ratio": 1.03,
-  "complete": true
+  "rank": 88
  },
  {
   "week": "2025-07-14",
@@ -3935,9 +4721,11 @@
   "en": 10881,
   "zh": 2377,
   "other": 912,
+  "complete": true,
+  "flag": null,
   "base8": 10607.5,
   "ratio": 1.34,
-  "complete": true
+  "rank": 73
  },
  {
   "week": "2025-07-21",
@@ -3945,9 +4733,11 @@
   "en": 12121,
   "zh": 440,
   "other": 817,
+  "complete": true,
+  "flag": null,
   "base8": 10880.0,
   "ratio": 1.23,
-  "complete": true
+  "rank": 78
  },
  {
   "week": "2025-07-28",
@@ -3955,9 +4745,11 @@
   "en": 15008,
   "zh": 516,
   "other": 829,
+  "complete": true,
+  "flag": null,
   "base8": 10880.0,
   "ratio": 1.5,
-  "complete": true
+  "rank": 59
  },
  {
   "week": "2025-08-04",
@@ -3965,9 +4757,11 @@
   "en": 11884,
   "zh": 467,
   "other": 703,
+  "complete": true,
+  "flag": null,
   "base8": 11012.0,
   "ratio": 1.19,
-  "complete": true
+  "rank": 81
  },
  {
   "week": "2025-08-11",
@@ -3975,9 +4769,11 @@
   "en": 13012,
   "zh": 628,
   "other": 861,
+  "complete": true,
+  "flag": null,
   "base8": 12196.0,
   "ratio": 1.19,
-  "complete": true
+  "rank": 71
  },
  {
   "week": "2025-08-18",
@@ -3985,9 +4781,11 @@
   "en": 14826,
   "zh": 545,
   "other": 674,
+  "complete": true,
+  "flag": null,
   "base8": 13216.0,
   "ratio": 1.21,
-  "complete": true
+  "rank": 60
  },
  {
   "week": "2025-08-25",
@@ -3995,9 +4793,11 @@
   "en": 18532,
   "zh": 780,
   "other": 936,
+  "complete": true,
+  "flag": null,
   "base8": 13774.0,
   "ratio": 1.47,
-  "complete": true
+  "rank": 47
  },
  {
   "week": "2025-09-01",
@@ -4005,9 +4805,11 @@
   "en": 11396,
   "zh": 911,
   "other": 818,
+  "complete": true,
+  "flag": null,
   "base8": 14335.5,
   "ratio": 0.92,
-  "complete": true
+  "rank": 79
  },
  {
   "week": "2025-09-08",
@@ -4015,9 +4817,11 @@
   "en": 14119,
   "zh": 1182,
   "other": 1170,
+  "complete": true,
+  "flag": null,
   "base8": 14335.5,
   "ratio": 1.15,
-  "complete": true
+  "rank": 58
  },
  {
   "week": "2025-09-15",
@@ -4025,9 +4829,11 @@
   "en": 15982,
   "zh": 1638,
   "other": 1009,
+  "complete": true,
+  "flag": null,
   "base8": 15273.0,
   "ratio": 1.22,
-  "complete": true
+  "rank": 51
  },
  {
   "week": "2025-09-22",
@@ -4035,9 +4841,11 @@
   "en": 15494,
   "zh": 649,
   "other": 1079,
+  "complete": true,
+  "flag": null,
   "base8": 16199.0,
   "ratio": 1.06,
-  "complete": true
+  "rank": 55
  },
  {
   "week": "2025-09-29",
@@ -4045,9 +4853,11 @@
   "en": 13309,
   "zh": 412,
   "other": 892,
+  "complete": true,
+  "flag": null,
   "base8": 16258.0,
   "ratio": 0.9,
-  "complete": true
+  "rank": 68
  },
  {
   "week": "2025-10-06",
@@ -4055,9 +4865,11 @@
   "en": 13061,
   "zh": 644,
   "other": 1091,
+  "complete": true,
+  "flag": null,
   "base8": 16258.0,
   "ratio": 0.91,
-  "complete": true
+  "rank": 66
  },
  {
   "week": "2025-10-13",
@@ -4065,9 +4877,11 @@
   "en": 22077,
   "zh": 1492,
   "other": 1225,
+  "complete": true,
+  "flag": null,
   "base8": 16258.0,
   "ratio": 1.53,
-  "complete": true
+  "rank": 36
  },
  {
   "week": "2025-10-20",
@@ -4075,9 +4889,11 @@
   "en": 30091,
   "zh": 1763,
   "other": 1965,
+  "complete": true,
+  "flag": null,
   "base8": 16846.5,
   "ratio": 2.01,
-  "complete": true
+  "rank": 13
  },
  {
   "week": "2025-10-27",
@@ -4085,9 +4901,11 @@
   "en": 23452,
   "zh": 1634,
   "other": 1336,
+  "complete": true,
+  "flag": null,
   "base8": 16846.5,
   "ratio": 1.57,
-  "complete": true
+  "rank": 30
  },
  {
   "week": "2025-11-03",
@@ -4095,9 +4913,11 @@
   "en": 23290,
   "zh": 1386,
   "other": 1396,
+  "complete": true,
+  "flag": null,
   "base8": 17925.5,
   "ratio": 1.45,
-  "complete": true
+  "rank": 31
  },
  {
   "week": "2025-11-10",
@@ -4105,9 +4925,11 @@
   "en": 26835,
   "zh": 1327,
   "other": 1605,
+  "complete": true,
+  "flag": null,
   "base8": 21711.5,
   "ratio": 1.37,
-  "complete": true
+  "rank": 24
  },
  {
   "week": "2025-11-17",
@@ -4115,9 +4937,11 @@
   "en": 29271,
   "zh": 2934,
   "other": 2205,
+  "complete": true,
+  "flag": null,
   "base8": 25433.0,
   "ratio": 1.35,
-  "complete": true
+  "rank": 12
  },
  {
   "week": "2025-11-24",
@@ -4125,9 +4949,11 @@
   "en": 26861,
   "zh": 2110,
   "other": 1865,
+  "complete": true,
+  "flag": null,
   "base8": 26247.0,
   "ratio": 1.17,
-  "complete": true
+  "rank": 23
  },
  {
   "week": "2025-12-01",
@@ -4135,9 +4961,11 @@
   "en": 32230,
   "zh": 1990,
   "other": 1792,
+  "complete": true,
+  "flag": null,
   "base8": 28094.5,
   "ratio": 1.28,
-  "complete": true
+  "rank": 6
  },
  {
   "week": "2025-12-08",
@@ -4145,9 +4973,11 @@
   "en": 30907,
   "zh": 1994,
   "other": 1778,
+  "complete": true,
+  "flag": null,
   "base8": 30301.5,
   "ratio": 1.14,
-  "complete": true
+  "rank": 10
  },
  {
   "week": "2025-12-15",
@@ -4155,9 +4985,11 @@
   "en": 21193,
   "zh": 1371,
   "other": 1645,
+  "complete": true,
+  "flag": null,
   "base8": 32327.5,
   "ratio": 0.75,
-  "complete": true
+  "rank": 38
  },
  {
   "week": "2025-12-22",
@@ -4165,9 +4997,11 @@
   "en": 12733,
   "zh": 661,
   "other": 1144,
+  "complete": true,
+  "flag": null,
   "base8": 30301.5,
   "ratio": 0.48,
-  "complete": true
+  "rank": 70
  },
  {
   "week": "2025-12-29",
@@ -4175,9 +5009,11 @@
   "en": 9171,
   "zh": 442,
   "other": 1085,
+  "complete": true,
+  "flag": null,
   "base8": 30301.5,
   "ratio": 0.35,
-  "complete": true
+  "rank": 86
  },
  {
   "week": "2026-01-05",
@@ -4185,9 +5021,11 @@
   "en": 8078,
   "zh": 401,
   "other": 1291,
+  "complete": true,
+  "flag": null,
   "base8": 30301.5,
   "ratio": 0.32,
-  "complete": true
+  "rank": 93
  },
  {
   "week": "2026-01-12",
@@ -4195,9 +5033,11 @@
   "en": 9797,
   "zh": 511,
   "other": 1424,
+  "complete": true,
+  "flag": null,
   "base8": 27522.5,
   "ratio": 0.43,
-  "complete": true
+  "rank": 83
  },
  {
   "week": "2026-01-19",
@@ -4205,9 +5045,11 @@
   "en": 12526,
   "zh": 432,
   "other": 1538,
+  "complete": true,
+  "flag": null,
   "base8": 19373.5,
   "ratio": 0.75,
-  "complete": true
+  "rank": 72
  },
  {
   "week": "2026-01-26",
@@ -4215,9 +5057,11 @@
   "en": 11574,
   "zh": 573,
   "other": 1383,
+  "complete": true,
+  "flag": null,
   "base8": 14517.0,
   "ratio": 0.93,
-  "complete": true
+  "rank": 76
  },
  {
   "week": "2026-02-02",
@@ -4225,9 +5069,11 @@
   "en": 13141,
   "zh": 553,
   "other": 1740,
+  "complete": true,
+  "flag": null,
   "base8": 14013.0,
   "ratio": 1.1,
-  "complete": true
+  "rank": 63
  },
  {
   "week": "2026-02-09",
@@ -4235,9 +5081,11 @@
   "en": 15487,
   "zh": 490,
   "other": 2108,
+  "complete": true,
+  "flag": null,
   "base8": 14013.0,
   "ratio": 1.29,
-  "complete": true
+  "rank": 52
  },
  {
   "week": "2026-02-16",
@@ -4245,9 +5093,11 @@
   "en": 17461,
   "zh": 566,
   "other": 2019,
+  "complete": true,
+  "flag": null,
   "base8": 14013.0,
   "ratio": 1.43,
-  "complete": true
+  "rank": 48
  },
  {
   "week": "2026-02-23",
@@ -4255,9 +5105,11 @@
   "en": 16191,
   "zh": 685,
   "other": 2189,
+  "complete": true,
+  "flag": null,
   "base8": 14013.0,
   "ratio": 1.36,
-  "complete": true
+  "rank": 49
  },
  {
   "week": "2026-03-02",
@@ -4265,9 +5117,11 @@
   "en": 14417,
   "zh": 549,
   "other": 1623,
+  "complete": true,
+  "flag": null,
   "base8": 14965.0,
   "ratio": 1.11,
-  "complete": true
+  "rank": 57
  },
  {
   "week": "2026-03-09",
@@ -4275,9 +5129,11 @@
   "en": 13353,
   "zh": 480,
   "other": 1387,
+  "complete": true,
+  "flag": null,
   "base8": 16011.5,
   "ratio": 0.95,
-  "complete": true
+  "rank": 65
  },
  {
   "week": "2026-03-16",
@@ -4285,9 +5141,11 @@
   "en": 18620,
   "zh": 461,
   "other": 1515,
+  "complete": true,
+  "flag": null,
   "base8": 16011.5,
   "ratio": 1.29,
-  "complete": true
+  "rank": 46
  },
  {
   "week": "2026-03-23",
@@ -4295,9 +5153,11 @@
   "en": 25445,
   "zh": 533,
   "other": 2016,
+  "complete": true,
+  "flag": null,
   "base8": 17337.0,
   "ratio": 1.61,
-  "complete": true
+  "rank": 28
  },
  {
   "week": "2026-03-30",
@@ -4305,9 +5165,11 @@
   "en": 57051,
   "zh": 2847,
   "other": 6808,
+  "complete": true,
+  "flag": null,
   "base8": 18575.0,
   "ratio": 3.59,
-  "complete": true
+  "rank": 1
  },
  {
   "week": "2026-04-06",
@@ -4315,9 +5177,11 @@
   "en": 31986,
   "zh": 1221,
   "other": 2453,
+  "complete": true,
+  "flag": null,
   "base8": 19555.5,
   "ratio": 1.82,
-  "complete": true
+  "rank": 8
  },
  {
   "week": "2026-04-13",
@@ -4325,9 +5189,11 @@
   "en": 27833,
   "zh": 1201,
   "other": 2384,
+  "complete": true,
+  "flag": null,
   "base8": 20321.0,
   "ratio": 1.55,
-  "complete": true
+  "rank": 20
  },
  {
   "week": "2026-04-20",
@@ -4335,9 +5201,11 @@
   "en": 27119,
   "zh": 1868,
   "other": 2539,
+  "complete": true,
+  "flag": null,
   "base8": 24295.0,
   "ratio": 1.3,
-  "complete": true
+  "rank": 19
  },
  {
   "week": "2026-04-27",
@@ -4345,9 +5213,11 @@
   "en": 27927,
   "zh": 1318,
   "other": 2423,
+  "complete": true,
+  "flag": null,
   "base8": 29706.0,
   "ratio": 1.07,
-  "complete": true
+  "rank": 18
  },
  {
   "week": "2026-05-04",
@@ -4355,9 +5225,11 @@
   "en": 30706,
   "zh": 638,
   "other": 1891,
+  "complete": true,
+  "flag": null,
   "base8": 31472.0,
   "ratio": 1.06,
-  "complete": true
+  "rank": 16
  },
  {
   "week": "2026-05-11",
@@ -4365,9 +5237,11 @@
   "en": 33271,
   "zh": 650,
   "other": 1766,
+  "complete": true,
+  "flag": null,
   "base8": 31597.0,
   "ratio": 1.13,
-  "complete": true
+  "rank": 7
  },
  {
   "week": "2026-05-18",
@@ -4375,9 +5249,11 @@
   "en": 30664,
   "zh": 633,
   "other": 1969,
+  "complete": true,
+  "flag": null,
   "base8": 32451.5,
   "ratio": 1.03,
-  "complete": true
+  "rank": 15
  },
  {
   "week": "2026-05-25",
@@ -4385,9 +5261,11 @@
   "en": 31927,
   "zh": 1007,
   "other": 1580,
+  "complete": true,
+  "flag": null,
   "base8": 33250.5,
   "ratio": 1.04,
-  "complete": true
+  "rank": 11
  },
  {
   "week": "2026-06-01",
@@ -4395,9 +5273,11 @@
   "en": 31241,
   "zh": 912,
   "other": 1638,
+  "complete": true,
+  "flag": null,
   "base8": 33250.5,
   "ratio": 1.02,
-  "complete": true
+  "rank": 14
  },
  {
   "week": "2026-06-08",
@@ -4405,9 +5285,11 @@
   "en": 26658,
   "zh": 630,
   "other": 1303,
+  "complete": true,
+  "flag": null,
   "base8": 33250.5,
   "ratio": 0.86,
-  "complete": true
+  "rank": 27
  },
  {
   "week": "2026-06-15",
@@ -4415,9 +5297,11 @@
   "en": 27014,
   "zh": 565,
   "other": 1435,
+  "complete": true,
+  "flag": null,
   "base8": 33250.5,
   "ratio": 0.87,
-  "complete": true
+  "rank": 26
  },
  {
   "week": "2026-06-22",
@@ -4425,9 +5309,11 @@
   "en": 32133,
   "zh": 1403,
   "other": 1990,
+  "complete": true,
+  "flag": null,
   "base8": 33250.5,
   "ratio": 1.07,
-  "complete": true
+  "rank": 9
  },
  {
   "week": "2026-06-29",
@@ -4435,9 +5321,11 @@
   "en": 26433,
   "zh": 1254,
   "other": 1509,
+  "complete": true,
+  "flag": null,
   "base8": 33528.5,
   "ratio": 0.87,
-  "complete": true
+  "rank": 25
  },
  {
   "week": "2026-07-06",
@@ -4445,9 +5333,11 @@
   "en": 22610,
   "zh": 589,
   "other": 1361,
+  "complete": true,
+  "flag": null,
   "base8": 33528.5,
   "ratio": 0.73,
-  "complete": true
+  "rank": 37
  },
  {
   "week": "2026-07-13",
@@ -4455,9 +5345,11 @@
   "en": 20902,
   "zh": 528,
   "other": 1066,
+  "complete": true,
+  "flag": null,
   "base8": 31231.0,
   "ratio": 0.72,
-  "complete": true
+  "rank": 41
  },
  {
   "week": "2026-07-20",
@@ -4465,9 +5357,11 @@
   "en": 19485,
   "zh": 644,
   "other": 1091,
+  "complete": true,
+  "flag": null,
   "base8": 29105.0,
   "ratio": 0.73,
-  "complete": true
+  "rank": 44
  },
  {
   "week": "2026-07-27",
@@ -4475,9 +5369,11 @@
   "en": 21098,
   "zh": 620,
   "other": 1277,
+  "complete": true,
+  "flag": null,
   "base8": 28802.5,
   "ratio": 0.8,
-  "complete": true
+  "rank": 40
  },
  {
   "week": "2026-08-03",
@@ -4485,9 +5381,11 @@
   "en": 20153,
   "zh": 620,
   "other": 1219,
+  "complete": true,
+  "flag": null,
   "base8": 26575.5,
   "ratio": 0.83,
-  "complete": true
+  "rank": 43
  },
  {
   "week": "2026-08-10",
@@ -4495,9 +5393,11 @@
   "en": 21254,
   "zh": 698,
   "other": 1370,
+  "complete": true,
+  "flag": null,
   "base8": 23777.5,
   "ratio": 0.98,
-  "complete": true
+  "rank": 39
  },
  {
   "week": "2026-08-17",
@@ -4505,9 +5405,11 @@
   "en": 19466,
   "zh": 576,
   "other": 970,
+  "complete": true,
+  "flag": null,
   "base8": 23158.5,
   "ratio": 0.91,
-  "complete": true
+  "rank": 45
  },
  {
   "week": "2026-08-24",
@@ -4515,9 +5417,11 @@
   "en": 28236,
   "zh": 1022,
   "other": 1738,
+  "complete": true,
+  "flag": null,
   "base8": 22745.5,
   "ratio": 1.36,
-  "complete": true
+  "rank": 22
  },
  {
   "week": "2026-08-31",
@@ -4525,9 +5429,11 @@
   "en": 24329,
   "zh": 617,
   "other": 1064,
+  "complete": true,
+  "flag": null,
   "base8": 22745.5,
   "ratio": 1.14,
-  "complete": true
+  "rank": 32
  },
  {
   "week": "2026-09-07",
@@ -4535,9 +5441,11 @@
   "en": 24593,
   "zh": 701,
   "other": 1331,
+  "complete": true,
+  "flag": null,
   "base8": 22745.5,
   "ratio": 1.17,
-  "complete": true
+  "rank": 29
  },
  {
   "week": "2026-09-14",
@@ -4545,9 +5453,11 @@
   "en": 23332,
   "zh": 665,
   "other": 1067,
+  "complete": true,
+  "flag": null,
   "base8": 23158.5,
   "ratio": 1.08,
-  "complete": true
+  "rank": 35
  },
  {
   "week": "2026-09-21",
@@ -4555,9 +5465,11 @@
   "en": 23772,
   "zh": 776,
   "other": 1173,
+  "complete": true,
+  "flag": null,
   "base8": 24193.0,
   "ratio": 1.06,
-  "complete": true
+  "rank": 33
  },
  {
   "week": "2026-09-28",
@@ -4565,9 +5477,11 @@
   "en": 23396,
   "zh": 758,
   "other": 1076,
+  "complete": true,
+  "flag": null,
   "base8": 25392.5,
   "ratio": 0.99,
-  "complete": true
+  "rank": 34
  },
  {
   "week": "2026-10-05",
@@ -4575,9 +5489,11 @@
   "en": 42456,
   "zh": 2516,
   "other": 3159,
+  "complete": true,
+  "flag": null,
   "base8": 25475.5,
   "ratio": 1.89,
-  "complete": true
+  "rank": 2
  },
  {
   "week": "2026-10-12",
@@ -4585,9 +5501,11 @@
   "en": 39888,
   "zh": 3418,
   "other": 2066,
+  "complete": true,
+  "flag": null,
   "base8": 25865.5,
   "ratio": 1.75,
-  "complete": true
+  "rank": 4
  },
  {
   "week": "2026-10-19",
@@ -4595,9 +5513,11 @@
   "en": 42201,
   "zh": 2338,
   "other": 3141,
+  "complete": true,
+  "flag": null,
   "base8": 26317.5,
   "ratio": 1.81,
-  "complete": true
+  "rank": 3
  },
  {
   "week": "2026-10-26",
@@ -4605,9 +5525,11 @@
   "en": 33535,
   "zh": 2418,
   "other": 1595,
+  "complete": true,
+  "flag": null,
   "base8": 26317.5,
   "ratio": 1.43,
-  "complete": true
+  "rank": 5
  },
  {
   "week": "2026-11-02",
@@ -4615,9 +5537,11 @@
   "en": 19096,
   "zh": 2103,
   "other": 1093,
+  "complete": true,
+  "flag": null,
   "base8": 32086.5,
   "ratio": 0.69,
-  "complete": true
+  "rank": 42
  },
  {
   "week": "2026-11-09",
@@ -4625,9 +5549,11 @@
   "en": 14905,
   "zh": 1594,
   "other": 1059,
+  "complete": true,
+  "flag": null,
   "base8": 31634.5,
   "ratio": 0.56,
-  "complete": true
+  "rank": 53
  },
  {
   "week": "2026-11-16",
@@ -4635,9 +5561,11 @@
   "en": 14305,
   "zh": 1617,
   "other": 1096,
+  "complete": true,
+  "flag": null,
   "base8": 31634.5,
   "ratio": 0.54,
-  "complete": true
+  "rank": 56
  },
  {
   "week": "2026-11-23",
@@ -4645,9 +5573,11 @@
   "en": 28927,
   "zh": 2127,
   "other": 1941,
+  "complete": true,
+  "flag": null,
   "base8": 31389.0,
   "ratio": 1.05,
-  "complete": true
+  "rank": 17
  },
  {
   "week": "2026-11-30",
@@ -4655,8 +5585,10 @@
   "en": 21144,
   "zh": 2987,
   "other": 3404,
+  "complete": false,
+  "flag": null,
   "base8": 35271.5,
-  "ratio": 0.78,
-  "complete": false
+  "ratio": null,
+  "rank": null
  }
 ]

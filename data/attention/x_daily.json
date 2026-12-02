@@ -1,5 +1,5 @@
 {
- "about": "Posts on X per day that match data/attention/query.txt, reposts left out. all: every language; en: lang:en; zh: lang:zh; other = all - en - zh.",
+ "about": "Posts on X per day that match data/attention/query.txt, reposts left out. all: every language; en: lang:en; zh: lang:zh; other = all - en - zh. Cleaned: see flags.json (cleaning).",
  "source": "X API v2 full-archive counts (tweets/counts/all), then recent counts every two days",
  "start": "2018-01-01",
  "end": "2026-12-01",
@@ -2323,141 +2323,141 @@
   },
   {
    "date": "2018-11-28",
-   "all": 569,
-   "en": 511,
+   "all": 130,
+   "en": 85,
    "zh": 0,
-   "other": 58
+   "other": 45
   },
   {
    "date": "2018-11-29",
-   "all": 615,
-   "en": 531,
+   "all": 135,
+   "en": 89,
    "zh": 1,
-   "other": 83
+   "other": 45
   },
   {
    "date": "2018-11-30",
-   "all": 311,
-   "en": 243,
+   "all": 137,
+   "en": 73,
    "zh": 1,
-   "other": 67
+   "other": 63
   },
   {
    "date": "2018-12-01",
-   "all": 118,
-   "en": 97,
+   "all": 89,
+   "en": 68,
    "zh": 0,
    "other": 21
   },
   {
    "date": "2018-12-02",
-   "all": 99,
-   "en": 74,
+   "all": 70,
+   "en": 47,
    "zh": 0,
-   "other": 25
+   "other": 23
   },
   {
    "date": "2018-12-03",
-   "all": 155,
-   "en": 105,
+   "all": 105,
+   "en": 61,
    "zh": 1,
-   "other": 49
+   "other": 43
   },
   {
    "date": "2018-12-04",
-   "all": 130,
-   "en": 80,
+   "all": 111,
+   "en": 68,
    "zh": 1,
-   "other": 49
+   "other": 42
   },
   {
    "date": "2018-12-05",
-   "all": 167,
-   "en": 132,
+   "all": 158,
+   "en": 124,
    "zh": 0,
-   "other": 35
+   "other": 34
   },
   {
    "date": "2018-12-06",
-   "all": 226,
-   "en": 170,
+   "all": 211,
+   "en": 157,
    "zh": 2,
-   "other": 54
+   "other": 52
   },
   {
    "date": "2018-12-07",
-   "all": 149,
-   "en": 88,
+   "all": 134,
+   "en": 74,
    "zh": 3,
-   "other": 58
+   "other": 57
   },
   {
    "date": "2018-12-08",
-   "all": 77,
-   "en": 47,
+   "all": 69,
+   "en": 39,
    "zh": 5,
    "other": 25
   },
   {
    "date": "2018-12-09",
-   "all": 87,
-   "en": 59,
+   "all": 79,
+   "en": 52,
    "zh": 8,
-   "other": 20
+   "other": 19
   },
   {
    "date": "2018-12-10",
-   "all": 114,
-   "en": 57,
+   "all": 104,
+   "en": 48,
    "zh": 6,
-   "other": 51
-  },
-  {
-   "date": "2018-12-11",
-   "all": 201,
-   "en": 164,
-   "zh": 2,
-   "other": 35
-  },
-  {
-   "date": "2018-12-12",
-   "all": 148,
-   "en": 107,
-   "zh": 2,
-   "other": 39
-  },
-  {
-   "date": "2018-12-13",
-   "all": 130,
-   "en": 80,
-   "zh": 0,
    "other": 50
   },
   {
+   "date": "2018-12-11",
+   "all": 199,
+   "en": 163,
+   "zh": 2,
+   "other": 34
+  },
+  {
+   "date": "2018-12-12",
+   "all": 145,
+   "en": 105,
+   "zh": 2,
+   "other": 38
+  },
+  {
+   "date": "2018-12-13",
+   "all": 124,
+   "en": 76,
+   "zh": 0,
+   "other": 48
+  },
+  {
    "date": "2018-12-14",
-   "all": 125,
-   "en": 65,
+   "all": 121,
+   "en": 61,
    "zh": 2,
    "other": 58
   },
   {
    "date": "2018-12-15",
-   "all": 109,
-   "en": 64,
+   "all": 107,
+   "en": 63,
    "zh": 2,
-   "other": 43
+   "other": 42
   },
   {
    "date": "2018-12-16",
-   "all": 79,
-   "en": 49,
+   "all": 77,
+   "en": 47,
    "zh": 0,
    "other": 30
   },
   {
    "date": "2018-12-17",
-   "all": 96,
-   "en": 58,
+   "all": 95,
+   "en": 57,
    "zh": 1,
    "other": 37
   },
@@ -2470,17 +2470,17 @@
   },
   {
    "date": "2018-12-19",
-   "all": 133,
-   "en": 97,
+   "all": 114,
+   "en": 78,
    "zh": 0,
    "other": 36
   },
   {
    "date": "2018-12-20",
-   "all": 118,
-   "en": 72,
+   "all": 116,
+   "en": 71,
    "zh": 0,
-   "other": 46
+   "other": 45
   },
   {
    "date": "2018-12-21",
@@ -2491,17 +2491,17 @@
   },
   {
    "date": "2018-12-22",
-   "all": 90,
-   "en": 54,
+   "all": 89,
+   "en": 53,
    "zh": 1,
    "other": 35
   },
   {
    "date": "2018-12-23",
-   "all": 119,
-   "en": 90,
+   "all": 117,
+   "en": 89,
    "zh": 0,
-   "other": 29
+   "other": 28
   },
   {
    "date": "2018-12-24",
@@ -2512,43 +2512,43 @@
   },
   {
    "date": "2018-12-25",
-   "all": 106,
-   "en": 63,
+   "all": 104,
+   "en": 61,
    "zh": 1,
    "other": 42
   },
   {
    "date": "2018-12-26",
-   "all": 100,
-   "en": 76,
+   "all": 99,
+   "en": 75,
    "zh": 2,
    "other": 22
   },
   {
    "date": "2018-12-27",
-   "all": 85,
-   "en": 47,
+   "all": 83,
+   "en": 45,
    "zh": 1,
    "other": 37
   },
   {
    "date": "2018-12-28",
-   "all": 189,
-   "en": 142,
+   "all": 176,
+   "en": 129,
    "zh": 5,
    "other": 42
   },
   {
    "date": "2018-12-29",
-   "all": 103,
-   "en": 77,
+   "all": 100,
+   "en": 74,
    "zh": 0,
    "other": 26
   },
   {
    "date": "2018-12-30",
-   "all": 141,
-   "en": 113,
+   "all": 139,
+   "en": 111,
    "zh": 0,
    "other": 28
   },
@@ -2561,29 +2561,29 @@
   },
   {
    "date": "2019-01-01",
-   "all": 104,
-   "en": 75,
+   "all": 89,
+   "en": 60,
    "zh": 1,
    "other": 28
   },
   {
    "date": "2019-01-02",
-   "all": 120,
-   "en": 93,
+   "all": 93,
+   "en": 66,
    "zh": 0,
    "other": 27
   },
   {
    "date": "2019-01-03",
-   "all": 99,
-   "en": 64,
+   "all": 93,
+   "en": 59,
    "zh": 1,
-   "other": 34
+   "other": 33
   },
   {
    "date": "2019-01-04",
-   "all": 114,
-   "en": 69,
+   "all": 112,
+   "en": 67,
    "zh": 0,
    "other": 45
   },
@@ -2603,8 +2603,8 @@
   },
   {
    "date": "2019-01-07",
-   "all": 148,
-   "en": 121,
+   "all": 147,
+   "en": 120,
    "zh": 1,
    "other": 26
   },
@@ -2617,24 +2617,24 @@
   },
   {
    "date": "2019-01-09",
-   "all": 168,
-   "en": 105,
+   "all": 165,
+   "en": 103,
    "zh": 0,
-   "other": 63
+   "other": 62
   },
   {
    "date": "2019-01-10",
-   "all": 201,
-   "en": 133,
+   "all": 196,
+   "en": 131,
    "zh": 2,
-   "other": 66
+   "other": 63
   },
   {
    "date": "2019-01-11",
-   "all": 130,
-   "en": 90,
+   "all": 128,
+   "en": 89,
    "zh": 0,
-   "other": 40
+   "other": 39
   },
   {
    "date": "2019-01-12",
@@ -2652,8 +2652,8 @@
   },
   {
    "date": "2019-01-14",
-   "all": 342,
-   "en": 163,
+   "all": 341,
+   "en": 162,
    "zh": 1,
    "other": 178
   },

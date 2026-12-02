@@ -3,8 +3,8 @@
 
 The repository's own files (LICENSE, both READMEs, CITATION.cff, the license block of each data file) and everything
 the website serves for reuse (every page's footer, llms.txt, chains.csv row by row, each API file, every badge and
-card, the archived images of the current data version) must contain both github.com/Balance0014/post-quantum-blockchains
-and @balance0014. Exit 1 lists each outlet that lacks one, so the build's checks go red.
+card, the attention CSVs row by row and its chart images, the archived images of the current data version) must
+contain both github.com/Balance0014/post-quantum-blockchains and @balance0014. Exit 1 lists each outlet that lacks one, so the build's checks go red.
 
 Usage: python3 scripts/credit_check.py [--site _site]
 """
@@ -60,6 +60,14 @@ def main():
         d = json.loads(p.read_text(encoding='utf-8'))
         a = d['attribution']
         need(f'data/chains/{p.name} attribution', a if isinstance(a, str) else a['text'] + ' ' + a.get('text_zh', ''))
+    att = site / 'data' / 'attention'  # quantum attention: each CSV row and the chart images to embed
+    for name in ('x_weekly.csv', 'x_daily.csv'):
+        if (att / name).exists():
+            with open(att / name, encoding='utf-8') as f:
+                for k, row in enumerate(csv.DictReader(f), 2):
+                    need(f'data/attention/{name} line {k}', row.get('credit') or '')
+    for p in sorted(att.glob('*.svg')) if att.is_dir() else []:
+        need(f'data/attention/{p.name}', p.read_text(encoding='utf-8'))
     for p in sorted((site / 'badges').rglob('*.svg')):
         need(str(p.relative_to(site)), p.read_text(encoding='utf-8'))
     # the archived images of the current data version (earlier versions keep the credit they were published with)

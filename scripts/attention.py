@@ -13,9 +13,13 @@ two days. This script never calls X: it only merges count files someone else fet
                                                         is replaced), then rebuild the weekly table
   python3 scripts/attention.py --check                  exit 1 if x_weekly.json does not match x_daily.json
 
-Weeks start on Monday. base8 is the median of the 8 weeks before (fewer at the very start, at least 4); ratio is the
-week's count over base8. A week is complete when it has all 7 days. A peak is a complete week with ratio >= 2 and at
-least 1,500 posts; peaks no more than two weeks apart are one episode (see episodes()).
+Weeks start on Monday. A week is complete when it has all 7 days. Weeks listed in data/attention/flags.json (spam
+floods, or a jump with no matching news) keep their counts but carry a flag and are left out of everything that compares
+weeks: base8 is the median of the 8 complete, unflagged weeks before (empty until there are 8); ratio is a complete
+week's count over base8; rank orders the complete, unflagged weeks by count (1 is the busiest; equal counts keep date
+order). A peak is a complete, unflagged week with ratio >= 2 and at least 1,500 posts; peaks no more than two weeks apart
+are one episode (see episodes()). last7() gives the headline: the last 7 days in the data against the 7 before, the
+average of the last 52 complete unflagged weeks and every such week since 2018.
 """
 import argparse
 import datetime as dt
@@ -26,7 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DIR = ROOT / 'data' / 'attention'
-DAILY, WEEKLY = DIR / 'x_daily.json', DIR / 'x_weekly.json'
+DAILY, WEEKLY, FLAGS = DIR / 'x_daily.json', DIR / 'x_weekly.json', DIR / 'flags.json'
 PEAK_RATIO, PEAK_MIN = 2, 1500
 
 
@@ -35,31 +39,63 @@ def monday(d):
     return (t - dt.timedelta(days=t.weekday())).isoformat()
 
 
-def weekly(days):
+def load_flags():
+    """{monday: kind} for the flagged weeks (none if flags.json is missing)."""
+    if not FLAGS.exists():
+        return {}
+    return {f['week']: f['kind'] for f in json.loads(FLAGS.read_text(encoding='utf-8'))['flags']}
+
+
+def normal(w):
+    return w['complete'] and not w['flag']
+
+
+def weekly(days, flags=None):
     """The weekly table from the daily rows, oldest first."""
+    flags = load_flags() if flags is None else flags
     weeks = {}
     for x in days:
         w = weeks.setdefault(monday(x['date']), {'week': monday(x['date']), 'all': 0, 'en': 0, 'zh': 0, 'days': 0})
         for k in ('all', 'en', 'zh'):
             w[k] += x[k]
         w['days'] += 1
-    out = []
-    for i, w in enumerate(sorted(weeks.values(), key=lambda w: w['week'])):
-        prev = [x['all'] for x in out[max(0, i - 8):i]]
-        base = statistics.median(prev) if len(prev) >= 4 else None
-        out.append({'week': w['week'], 'all': w['all'], 'en': w['en'], 'zh': w['zh'], 'other': w['all'] - w['en'] - w['zh'],
-                    'base8': base, 'ratio': round(w['all'] / base, 2) if base else None, 'complete': w['days'] == 7})
+    out, hist = [], []
+    for w in sorted(weeks.values(), key=lambda w: w['week']):
+        base = statistics.median(hist[-8:]) if len(hist) >= 8 else None
+        row = {'week': w['week'], 'all': w['all'], 'en': w['en'], 'zh': w['zh'], 'other': w['all'] - w['en'] - w['zh'],
+               'complete': w['days'] == 7, 'flag': flags.get(w['week']), 'base8': base,
+               'ratio': round(w['all'] / base, 2) if base and w['days'] == 7 else None, 'rank': None}
+        out.append(row)
+        if normal(row):
+            hist.append(row['all'])
+    for k, w in enumerate(sorted((w for w in out if normal(w)), key=lambda w: -w['all']), 1):
+        w['rank'] = k
     return out
 
 
+def last7(days, weeks):
+    """The headline numbers: the last 7 days in the data (not a calendar week) against the 7 days before, against the
+    average and the median of the last 52 and 8 complete unflagged weeks, and their rank among every such week (1 + the
+    number of weeks with more posts)."""
+    cur, prev = days[-7:], days[-14:-7]
+    s = {k: sum(x[k] for x in cur) for k in ('all', 'en', 'zh', 'other')}
+    p = sum(x['all'] for x in prev)
+    full = [w for w in weeks if normal(w)]
+    avg52 = statistics.mean(w['all'] for w in full[-52:])
+    return {'from': cur[0]['date'], 'to': cur[-1]['date'], **s, 'prev7': p, 'vs_prev7_pct': round((s['all'] / p - 1) * 100, 1),
+            'avg52': round(avg52), 'vs_52w_avg_x': round(s['all'] / avg52, 2),
+            'vs_base8_x': round(s['all'] / statistics.median(w['all'] for w in full[-8:]), 2),
+            'rank_among_weeks': 1 + sum(1 for w in full if w['all'] > s['all']), 'weeks_ranked': len(full)}
+
+
 def peaks(weeks):
-    return [w for w in weeks if w['complete'] and w['ratio'] and w['ratio'] >= PEAK_RATIO and w['all'] >= PEAK_MIN]
+    return [w for w in weeks if normal(w) and w['ratio'] and w['ratio'] >= PEAK_RATIO and w['all'] >= PEAK_MIN]
 
 
 def episodes(weeks, days):
     """Peaks no more than two weeks apart form one episode, numbered from 1 (oldest). Each gives the week with the highest
     ratio, its busiest day, how many times the usual level it reached, and how many weeks it took to fall back: the first
-    later week below 1.5 times the usual level of the episode's first week (None while it has not yet)."""
+    later complete, unflagged week below 1.5 times the usual level of the episode's first week (None while it has not yet)."""
     pk, out = peaks(weeks), []
     for w in pk:
         if out and (dt.date.fromisoformat(w['week']) - dt.date.fromisoformat(out[-1][-1]['week'])).days <= 14:
@@ -73,7 +109,7 @@ def episodes(weeks, days):
         top = max(grp, key=lambda w: w['ratio'])
         usual = grp[0]['base8']
         back = next((j - idx[top['week']] for j in range(idx[grp[-1]['week']] + 1, len(weeks))
-                     if weeks[j]['complete'] and weeks[j]['all'] < 1.5 * usual), None)
+                     if normal(weeks[j]) and weeks[j]['all'] < 1.5 * usual), None)
         span = [(dt.date.fromisoformat(top['week']) + dt.timedelta(days=k)).isoformat() for k in range(7)]
         day = max((d for d in span if d in by_day), key=lambda d: by_day[d])
         res.append({'n': n, 'week': top['week'], 'day': day, 'day_count': by_day[day], 'all': top['all'], 'ratio': top['ratio'],

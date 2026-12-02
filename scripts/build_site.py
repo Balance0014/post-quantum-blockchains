@@ -866,40 +866,136 @@ ATT_DIR = ROOT / 'data' / 'attention'  # quantum attention: X post counts by day
 
 
 def attention_view(views):
-    """The attention page's numbers, all from data/attention/: the last complete week against the one before, the 52 before
-    and every week since 2018; the episodes (peaks); the events that line up with them (events.json, added only once a
-    primary source is checked); and, for comparison, how many of the largest chains let holders use post-quantum keys."""
+    """The attention page's numbers, all from data/attention/: the last 7 days in the data against the 7 before, the
+    52-week average and every week since 2018 (attention.last7); the episodes (peaks) with the events that line up with
+    them, attached by week (events.json, added only once a primary source is checked); the flagged weeks (flags.json);
+    and, for comparison, how many of the largest chains let holders use post-quantum keys."""
     if not (ATT_DIR / 'x_weekly.json').exists():
         return None
     import attention as AT
     weeks = json.loads((ATT_DIR / 'x_weekly.json').read_text(encoding='utf-8'))
     daily = AT.load_daily()
+    by_day = {x['date']: x['all'] for x in daily['days']}
     comp = [w for w in weeks if w['complete']]
-    cur, prev = comp[-1], comp[-2]
-    before = comp[-53:-1]
-    avg52 = sum(w['all'] for w in before) / len(before)
     last52, y2023 = sum(w['all'] for w in comp[-52:]), sum(w['all'] for w in weeks if w['week'].startswith('2023'))
-    ev = load('data/attention/events.json', None) or {}
-    ev = {str(e['n']): e for e in ev.get('events', [])}
+    fl = load('data/attention/flags.json', None) or {}
+    flags = {f['week']: f['reason'] for f in fl.get('flags', [])}
+    notes = {}  # an event's see_also: notes links the note written on it (its slug ends with the event's date)
+    for f in sorted((ROOT / NOTES_DIR).glob('*.json')) if (ROOT / NOTES_DIR).is_dir() else []:
+        n = json.loads(f.read_text(encoding='utf-8'))
+        notes[n['slug'][-10:]] = n['slug']
+    evs = (load('data/attention/events.json', None) or {}).get('events', [])
+    for e in evs:
+        e['note'] = notes.get(e['date']) if e.get('see_also') == 'notes' else None
+        e['day_count'] = by_day.get(e.get('peak_day'))
+    eps = AT.episodes(weeks, daily['days'])
+    for e in eps:
+        e['events'] = [x for x in evs if x['week'] in e['weeks']]
+    wk = {w['week']: w for w in weeks}
+    attached = {x['week'] for e in eps for x in e['events']}
+    # events whose week is not a peak (the week still running, or one that no longer passes the peak rule after a revision)
+    other = [dict(x, week_complete=wk[x['week']]['complete'] if x['week'] in wk else None) for x in evs if x['week'] not in attached]
     top = [v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade']
     meth = load('data/attention/method.json', None) or {}
-    return {'weeks': [[w['week'], w['en'], w['zh'], w['other'], w['ratio'], int(w['complete'])] for w in weeks],
-            'cur': cur, 'prev': prev, 'avg52': round(avg52), 'rank': 1 + sum(1 for w in comp if w['all'] > cur['all']), 'n_weeks': len(comp),
+    if not meth.get('show_sample_checks'):
+        meth = {k: v for k, v in meth.items() if k != 'sample_checks'}  # kept in the file for later, not shown yet
+    return {'weeks': [[w['week'], w['en'], w['zh'], w['other'], w['ratio'], int(w['complete']), w['flag'] and w['week']] for w in weeks],
+            'last7': AT.last7(daily['days'], weeks), 'days_in_last': sum(1 for x in daily['days'] if AT.monday(x['date']) == weeks[-1]['week']),
             'growth': round(last52 / y2023, 1) if y2023 else None, 'last52': last52, 'y2023': y2023,
-            'episodes': [dict(e, event=ev.get(str(e['n']))) for e in AT.episodes(weeks, daily['days'])],
+            'episodes': eps, 'pending': other, 'flags': flags, 'cleaning': {k: v for k, v in (fl.get('cleaning') or {}).items() if k in ('en', 'zh')} or None,
             'ready': sum(1 for v in top if v['stage'] >= 4), 'top': len(top), 'start': daily['start'], 'end': daily['end'],
             'query': (ATT_DIR / 'query.txt').read_text(encoding='utf-8').strip(), 'method': meth,
             'rules': {'peak_ratio': AT.PEAK_RATIO, 'peak_min': AT.PEAK_MIN}}
+
+
+ATT_COL = {'en': '#2459c9', 'zh': '#0e7468', 'other': '#aea7ed', 'surface': '#ffffff', 'ink': '#14131f', 'ink2': '#4b495c', 'ink3': '#686779', 'line': '#e4e4eb'}
+ATT_SVG_TEXT = {
+    'en': {'title': 'Quantum attention: posts on X per week about the quantum threat to crypto',
+           'sub': lambda l: f"Last 7 days ({l['from']} to {l['to']}): {l['all']:,} posts, {l['vs_52w_avg_x']} times the 52-week average",
+           'key': ('English', 'Chinese', 'Other languages', 'Flagged week (spam or unexplained)', 'Week still running'),
+           'alt': lambda l: f"Quantum attention: posts on X per week about the quantum threat to crypto since 2018; last 7 days to {l['to']}: {l['all']:,} posts (Post-Quantum Blockchains by @balance0014)",
+           'foot': lambda a, b: f'Source: X official post counts per day, one public query, reposts left out, {a} to {b}',
+           'credit': embeds.CREDIT_EN},
+    'zh': {'title': '量子热度：X 上每周讨论量子对加密货币威胁的帖子数',
+           'sub': lambda l: f"最近 7 天（{l['from']} 至 {l['to']}）：{l['all']:,} 条，是过去 52 周平均的 {l['vs_52w_avg_x']} 倍",
+           'key': ('英文', '中文', '其他语言', '标注的周（刷屏或原因未明）', '还没过完的一周'),
+           'alt': lambda l: f"量子热度：2018 年起 X 上每周讨论量子对加密货币威胁的帖子数；截至 {l['to']} 的最近 7 天 {l['all']:,} 条（抗量子区块链进度表，作者 @balance0014）",
+           'foot': lambda a, b: f'来源：X 官方逐日帖子计数，查询条件公开，不含转帖，{a} 至 {b}',
+           'credit': embeds.CREDIT_ZH},
+}
+
+
+def attention_svg(att, lang):
+    """The weekly chart since 2018 as a stand-alone SVG for embedding (data/attention/chart.svg, chart-zh.svg): light
+    colours written out, the title and the last 7 days on top, the credit in the corner and the source at the bottom.
+    Flagged weeks are striped and the week still running has a dashed outline, as on the page."""
+    T, C, l7 = ATT_SVG_TEXT[lang], ATT_COL, att['last7']
+    W, H, ml, mr, mt, mb = 960, 500, 52, 16, 116, 64
+    iw, ih = W - ml - mr, H - mt - mb
+    rows = att['weeks']
+    tot = [r[1] + r[2] + r[3] for r in rows]
+    mx = max(tot)
+    raw = mx / 4
+    p = 10 ** (len(str(int(raw))) - 1)
+    step = next(m * p for m in (1, 2, 5, 10) if m * p >= raw)
+    top = -(-mx // step) * step
+    x = lambda i: ml + i / (len(rows) - 1) * iw
+    y = lambda v: mt + ih - v / top * ih
+    f = lambda v: f'{v:.1f}'
+
+    def layer(lo, hi, col):
+        up = [f'{f(x(i))},{f(y(hi(r)))}' for i, r in enumerate(rows)]
+        dn = [f'{f(x(i))},{f(y(lo(r)))}' for i, r in reversed(list(enumerate(rows)))]
+        return f'<path d="M{"L".join(up)}L{"L".join(dn)}Z" fill="{col}"/>'
+
+    def column(i):  # the area of one week: from the midpoint with the week before to the midpoint with the week after
+        a, b = max(i - 1, 0), min(i + 1, len(rows) - 1)
+        xa, xb = (x(a) + x(i)) / 2, (x(i) + x(b)) / 2
+        ya, yb = (y(tot[a]) + y(tot[i])) / 2, (y(tot[i]) + y(tot[b])) / 2
+        return f'{f(xa)},{f(mt + ih)} {f(xa)},{f(ya)} {f(x(i))},{f(y(tot[i]))} {f(xb)},{f(yb)} {f(xb)},{f(mt + ih)}'
+    esc = lambda s: html.escape(s, quote=True)
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{esc(T["alt"](l7))}">',
+           f'<title>{esc(T["alt"](l7))}</title>',
+           f'<defs><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="{C["surface"]}" fill-opacity=".55"/><line x1="0" y1="0" x2="0" y2="6" stroke="{C["ink2"]}" stroke-width="1.6"/></pattern></defs>',
+           f'<rect width="{W}" height="{H}" fill="{C["surface"]}"/>',
+           f'<g font-family="{embeds.FONT}">',
+           f'<text x="{ml}" y="34" font-size="18" font-weight="700" fill="{C["ink"]}">{esc(T["title"])}</text>',
+           f'<text x="{ml}" y="58" font-size="13" fill="{C["ink2"]}">{esc(T["sub"](l7))}</text>']
+    kx = ml
+    for k, (col, name) in enumerate(zip((C['en'], C['zh'], C['other'], 'url(#h)', 'none'), T['key'])):
+        dash = f' stroke="{C["ink2"]}" stroke-dasharray="3 2"' if k == 4 else (f' stroke="{C["ink2"]}" stroke-width=".6"' if k == 3 else '')
+        out.append(f'<rect x="{kx}" y="70" width="11" height="11" rx="2" fill="{col}"{dash}/><text x="{kx + 16}" y="80" font-size="11.5" fill="{C["ink2"]}">{esc(name)}</text>')
+        kx += 16 + embeds.text_width(name, 11.5) + 18
+    for k in range(int(top // step) + 1):
+        v = k * step
+        out.append(f'<line x1="{ml}" x2="{W - mr}" y1="{f(y(v))}" y2="{f(y(v))}" stroke="{C["line"]}"/><text x="{ml - 6}" y="{f(y(v) + 4)}" text-anchor="end" font-size="11" fill="{C["ink3"]}">{f"{v // 1000:,}k" if v >= 1000 else v}</text>')
+    out.append(layer(lambda r: 0, lambda r: r[1], C['en']) + layer(lambda r: r[1], lambda r: r[1] + r[2], C['zh']) + layer(lambda r: r[1] + r[2], lambda r: r[1] + r[2] + r[3], C['other']))
+    for i, r in enumerate(rows):
+        if r[6]:
+            out.append(f'<polygon points="{column(i)}" fill="url(#h)"/>')
+    if not rows[-1][5]:
+        out.append(f'<polygon points="{column(len(rows) - 1)}" fill="{C["surface"]}" fill-opacity=".5" stroke="{C["ink2"]}" stroke-width="1.2" stroke-dasharray="4 3"/>')
+    years = [(r[0][:4], i) for i, r in enumerate(rows) if i == 0 or rows[i - 1][0][:4] != r[0][:4]]
+    for y4, i in years:
+        out.append(f'<text x="{f(x(i))}" y="{mt + ih + 18}" text-anchor="{"start" if i == 0 else "middle"}" font-size="11" fill="{C["ink3"]}">{y4}</text>')
+    out.append(f'<text x="{W - mr}" y="{mt - 14}" text-anchor="end" font-size="11" fill="{C["ink3"]}">{embeds.REPO_SHORT} · {embeds.HANDLE}</text>')
+    out.append(f'<text x="{ml}" y="{H - 30}" font-size="11" fill="{C["ink3"]}">{esc(T["foot"](att["start"], att["end"]))}</text>')
+    out.append(f'<text x="{ml}" y="{H - 13}" font-size="11" fill="{C["ink3"]}">{esc(T["credit"])}</text>')
+    out.append('</g></svg>\n')
+    return ''.join(out)
 
 
 def write_attention_files(out, att):
     """The attention data next to the pages: both JSON files and the query as they are, plus CSVs with the credit on each row."""
     d = out / 'data' / 'attention'
     d.mkdir(parents=True)
-    for name in ('x_weekly.json', 'x_daily.json', 'query.txt') + (('events.json',) if (ATT_DIR / 'events.json').exists() else ()):
-        shutil.copyfile(ATT_DIR / name, d / name)
+    for name in ('x_weekly.json', 'x_daily.json', 'query.txt', 'events.json', 'flags.json'):
+        if (ATT_DIR / name).exists():
+            shutil.copyfile(ATT_DIR / name, d / name)
+    for lang in ('en', 'zh'):
+        (d / f"chart{'-zh' if lang == 'zh' else ''}.svg").write_text(attention_svg(att, lang), encoding='utf-8')
     for name, rows, head in (('x_weekly.csv', json.loads((ATT_DIR / 'x_weekly.json').read_text(encoding='utf-8')),
-                              ['week', 'all', 'en', 'zh', 'other', 'base8', 'ratio', 'complete']),
+                              ['week', 'all', 'en', 'zh', 'other', 'complete', 'flag', 'base8', 'ratio', 'rank']),
                              ('x_daily.csv', json.loads((ATT_DIR / 'x_daily.json').read_text(encoding='utf-8'))['days'], ['date', 'all', 'en', 'zh', 'other'])):
         buf = io.StringIO()
         w = csv.writer(buf, lineterminator='\n')
@@ -1052,9 +1148,12 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
     lines.append(f'- [This week]({ORIGIN + base}changes/): changes found by the weekly patrol, one page per issue (changes/YYYY-MM-DD/), '
                  f'also as RSS ({ORIGIN + base}changes/feed.xml)')
     if att:
+        l7 = att['last7']
         lines.append(f'- [Quantum attention]({ORIGIN + base}attention/): posts on X per week about the quantum threat to crypto and the post-quantum '
-                     f'upgrade, every day since 2018 (X official counts; query in data/attention/query.txt), with the peaks. Data: '
-                     f'{ORIGIN + base}data/attention/x_weekly.csv, x_daily.csv, x_weekly.json, x_daily.json')
+                     f"upgrade, every day since 2018 (X official counts; query in data/attention/query.txt), with the peaks. Last 7 days "
+                     f"({l7['from']} to {l7['to']}): {l7['all']:,} posts, {l7['vs_52w_avg_x']} times the 52-week average. Data: "
+                     f'{ORIGIN + base}data/attention/x_weekly.csv, x_daily.csv, x_weekly.json, x_daily.json, flags.json (weeks left out of '
+                     f'the baseline and rank), events.json; chart to embed: chart.svg (chart-zh.svg)')
     if nts:
         lines.append(f'- [Notes]({ORIGIN + base}notes/): written only when something big happens, each answering the question people ask, '
                      'from our data and primary sources')
@@ -1529,7 +1628,7 @@ def main():
                   'extra': {'designers': bool(people), 'official': bool(tl), 'verify': bool(archs), 'notes': bool(nts), 'attention': bool(att),
                             'pages': [{'slug': d['slug'], 'group': d['group'], 'foot': d.get('foot', ''), 'nav': page_text(d['nav'], lang)} for d in tpages]}, 'econ_vocab': econ_vocab,
                   'gloss': [{'t': x['term'][lang], 'd': x['def'][lang], 'm': x['match'][lang]} for x in gloss]}
-        home = dict(common, page='home', xs=xs, head=head, chains=[home_view(v, lang) for v in views], months=months, events=events)
+        home = dict(common, page='home', xs=xs, head=head, att7=att and att['last7'], chains=[home_view(v, lang) for v in views], months=months, events=events)
         ld = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': t['brand'],
               'description': t['home_desc'].format(n=len(views)), 'url': ORIGIN + path_for(lang, ''),
               'isAccessibleForFree': True, 'license': embeds.DATA_LICENSE['url'], 'dateModified': checked,
@@ -1567,8 +1666,8 @@ def main():
                   'inLanguage': 'zh-Hans' if lang == 'zh' else 'en', 'isAccessibleForFree': True, 'creator': {'@type': 'Person', 'name': embeds.HANDLE, 'url': embeds.AUTHOR_URL},
                   'temporalCoverage': f"{att['start']}/{att['end']}", 'dateModified': att['end'],
                   'distribution': [{'@type': 'DataDownload', 'encodingFormat': enc, 'contentUrl': ORIGIN + base + 'data/attention/' + f}
-                                   for f, enc in (('x_weekly.csv', 'text/csv'), ('x_daily.csv', 'text/csv'), ('x_weekly.json', 'application/json'), ('x_daily.json', 'application/json'))]}
-            pages.append((lang, 'attention/', dict(common, page='attention', chains=[], att=dict(att, method=page_text(att['method'], lang)), origin=ORIGIN),
+                                   for f, enc in (('x_weekly.csv', 'text/csv'), ('x_daily.csv', 'text/csv'), ('x_weekly.json', 'application/json'), ('x_daily.json', 'application/json'), ('chart.svg', 'image/svg+xml'))]}
+            pages.append((lang, 'attention/', dict(common, page='attention', chains=[], att=page_text(att, lang), origin=ORIGIN),
                           t['att_title'], t['att_desc'], ld))
         if nts:  # notes on big events: an index, then one page each with Article structured data
             pages.append((lang, 'notes/', dict(common, page='notes', chains=[], notes=[{k: page_text(n[k], lang) for k in ('slug', 'title', 'desc', 'date')}

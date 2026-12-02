@@ -164,7 +164,9 @@ def data_names():
     for f in ('chains.json', 'network.json', 'sources.json', 'release.json', 'projects.json',
               # the reference pages: NIST's signature submissions, official documents and their Chinese labels
               'nist-signature-people.json', 'nist-signature-labels.json', 'authority-timeline.json', 'authority-timeline-labels.json', 'authority-deadlines.json',
-              'token-economics.json', 'token-economics-labels.json'):
+              'token-economics.json', 'token-economics-labels.json',
+              # the attention page: events at the peaks and the cleaning note
+              'attention/events.json', 'attention/flags.json'):
         p = ROOT / 'data' / f
         if p.exists():
             walk(json.loads(p.read_text(encoding='utf-8')))

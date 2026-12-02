@@ -1,5 +1,6 @@
 {
- "about": "Method notes shown at the foot of /attention/. sample_checks: posts read by hand to see whether they are on topic.",
+ "about": "Method notes shown at the foot of /attention/. sample_checks: posts read by hand to see whether they are on topic; shown only when show_sample_checks is true (off until the checks are redone with the current query).",
+ "show_sample_checks": false,
  "sample_checks": [
   {
    "date": "2026-12-02",
