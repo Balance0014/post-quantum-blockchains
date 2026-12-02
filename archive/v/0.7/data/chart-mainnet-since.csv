@@ -1,0 +1,31 @@
+date,chain_id,chain,stage,basis,grade,running_total,source_url,category
+2018-06-18,raqcoin,Raqcoin,5,genesis,primary,1,https://github.com/abcmint/abcmint/blob/50594f47b04b1f0119804eafda9fc9d58ad712cb/src/main.cpp#L2836,native
+2018-06-25,mochimo,Mochimo,5,genesis,official,2,https://github.com/mochimodev/mochimo/wiki,native
+2018-06-26,qrl,QRL,5,genesis,primary,3,https://github.com/theQRL/QRL/blob/0c2b205d3798a72e84ec4ddd9f8d8fa9ea17df9b/src/qrl/core/genesis.yml#L5,native
+2019-11-12,nexus,Nexus,4,activation,primary,4,https://github.com/Nexusoft/LLL-TAO/blob/8af9c3387244b4d396c0e00ee81cea78bb9c0177/src/TAO/Ledger/timelocks.cpp#L76,needs_upgrade
+2020-12-27,tidecoin,Tidecoin,5,genesis,primary,5,https://explorer.tidecoin.org/block/480ecc7602d8989f32483377ed66381c391dda6215aeef9e80486a7fd3018075,native
+2022-04-17,abelian,Abelian,5,genesis,primary,6,https://github.com/pqabelian/abec/blob/35799bed12f326b10df8227aa93646c563d79cb7/chaincfg/genesis.go#L5101,native
+2023-07-12,cellframe,Cellframe,5,relaunch,official,7,https://t.me/s/cellframeworld/483,native
+2023-12-31,quantumcoin,QuantumCoin,5,genesis,primary,8,https://quantumscan.com/block/1/txn/page,native
+2025-08-05,neptune-cash,Neptune Cash,5,relaunch,primary,9,https://github.com/Neptune-Crypto/neptune-core/blob/4b239d87fc1ca82955c9351dd77045c89f1972ae/neptune-primitives/src/network.rs#L52-L55,native
+2025-11-28,neptune-privacy,Neptune Privacy,5,genesis,primary,10,https://github.com/neptuneprivacy/xnt-core/blob/626a221196cd3bced1361041780d12cac3b04dc2/xnt-core/src/application/config/network.rs#L52-L55,native
+2026-01-13,nervos-ckb,Nervos CKB,4,deployment,primary,11,https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/082c0a19ce4e0b2c0b00f7b46f423f59a30afc71/README.md#L53-L61,needs_upgrade
+2026-05-29,kvanta5,KVANTA5,5,genesis,primary,12,https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/kernel/chainparams.cpp#L141,native
+2026-06-29,qorechain,QoreChain,5,genesis,primary,13,https://explore.qore.network/block/1,native
+2026-07-15,discrete,Discrete,5,genesis,primary,14,https://github.com/discretecoin/discrete/blob/95271fc6b72a434014c53308f2820553417527e3/src/CryptoNoteConfig.h#L349,native
+2026-07-15,qbit,Qbit,5,genesis,primary,15,https://github.com/Qbit-Org/qbit/blob/d868462af42b38820c22ecf3d9016e775d922bb6/src/kernel/chainparams.cpp#L199,native
+2026-07-20,near,NEAR Protocol,4,activation,primary,16,https://explorer.near.org/blocks/6ozJyUy6ajdcSKtUSswL3mJU3NvyzP9ZPo8ufqTagNFt,needs_upgrade
+2026-08-21,parano1d,Parano1d,5,genesis,primary,17,https://github.com/ignotusnemo/parano1d/blob/bf9175a2aa8a95998e8b25c8ae9ce7ac03eed1f2/noid_chain/src/consensus/genesis.rs#L23,native
+2026-08-22,algorand,Algorand,4,activation,primary,18,https://lora.algokit.io/mainnet/block/64318659,needs_upgrade
+2026-09-09,quantus,Quantus,5,genesis,primary,19,https://explorer.quantus.com/blocks/1,native
+2026-09-21,splendor-quantum,Splendor Quantum,5,relaunch,official,20,https://github.com/Splendor-Protocol/splendor-quantum-blockchain/blob/ee3e84e2b58399cd5ea2f0e3c69958f06f1d0f39/readme.md,native
+2026-09-23,aere-network,Aere Network,4,activation,primary,21,https://explorer.aere.network/block/19900000,needs_upgrade
+2026-09-24,q-bitx,Q-BitX,4,activation,primary,22,https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/kernel/chainparams_main.cpp#L113-L115,needs_upgrade
+2026-09-26,xcoin,xCoin,5,genesis,primary,23,https://superknet.com/block/0,native
+2026-10-05,qtcchain,qtcchain,5,relaunch,primary,24,https://qtc.events/block/0,native
+2026-10-13,soqucoin,Soqucoin,5,genesis,primary,25,https://explorer.soqu.org/block-height/1,native
+2026-10-28,verona,Verona,4,activation,primary,26,https://rpc.xion-mainnet-1.burnt.com/block?height=24718000,needs_upgrade
+2026-11-03,genoryn,Genoryn Krypton,5,genesis,primary,27,https://github.com/genoryn/genoryn/blob/6b985fa038fdfb6f05c98cfe3745b85e74b8460c/crates/krypton-core/src/params.rs#L123,native
+2026-11-11,bittensor,Bittensor,4,activation,primary,28,https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9484619,needs_upgrade
+2026-11-27,pqch,PQCH,5,genesis,primary,29,https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/kernel/chainparams.cpp#L212,native
+2026-12-01,mercatura,Mercatura,5,genesis,primary,30,https://github.com/Mercatura-Core/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/doc/mainnet-v1.0.0.md#L9,native

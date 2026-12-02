@@ -2,6 +2,23 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.0 — December 3, 2026
+
+**In short**
+- Stage names are plainer: Research, Proposal (was "Formal proposal") and Default, with matching Chinese names; the rule for each stage is unchanged.
+- Every page says each fact once: the Chinese attention page has half the text it had, the English home page about a third less, and definitions sit behind the ⓘ notes.
+- Facts rechecked against their sources: pull request states for Bittensor, Cronos, Dash and Kaspa, the broken old parameter set on Raqcoin, Falcon named as FIPS 206 (in development), and two chains added (PQCH and Verona); no stage changed.
+- 52 more posts on X fill in each chain's history, 145 in all (was 93), each dated by the UTC day in its status ID.
+- The header keeps every menu label on one line and the site name whole on wide screens, the chain table no longer cuts off its row buttons, and no page scrolls sideways on a phone.
+
+**Details**
+- Chain pages: the stage sentence for stages 3 to 5 is one line ("Post-quantum signatures by default on mainnet (stage 5 of 5)."); the credit line appears once in the top card; a non-standard scheme reads "Rainbow · not a NIST standard" outside the Algorithm section; "Single source for network data" replaces "No independent network data"; exposed keys read "No published figure yet", or "Not applicable" on post-quantum native chains.
+- Lists of X posts give the date the posts were checked once, above the list, and a person's role once per run of their posts.
+- `data/attention/summary.json` ranks the latest complete week (`rank_among_weeks`, `rank_week`, `weeks_ranked`), the figure the attention page and `llms.txt` show; `scripts/attention.py --check` fails if they differ.
+- "Show in the table" no longer pulls the page back to the table after the reader has scrolled away.
+- Checks: every workflow file is parsed before anything runs (`scripts/workflow_check.py`); a text-density baseline fails a page that gets denser (`scripts/density.py`); X post dates are read from their status IDs; the patrol reports pull requests whose state drifts from what a chain page says (`scripts/pr_drift.py`); browser tests add WebKit (iPhone) and Firefox, a 375 px fit with every font 10% larger, and a speed budget of 300 ms per filter click.
+- Archive: `archive/v/0.7/` holds this version's six charts and 106 share cards with IDs such as v0.7-C03; `/v/0.6/` stays as published. `scripts/site/shots.js` now also captures the three charts that moved to the milestones page, and `scripts/archive.py` fails if any chart ID has no image.
+
 ## 0.6.0 — December 2, 2026
 
 **In short**

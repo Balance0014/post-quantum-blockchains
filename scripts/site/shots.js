@@ -183,12 +183,13 @@ const pngSize = (b) => [b.readUInt32BE(16), b.readUInt32BE(20)];
     });
     await c.send("Page.enable", {}, S);
     await c.send("Emulation.setDeviceMetricsOverride", { width: 1100, height: 1000, deviceScaleFactor: 2, mobile: false }, S);
-    for (const lang of ["en", "zh"]) {
+    /* the home page holds most charts and every share card; the milestones page holds the charts shown only there */
+    for (const lang of ["en", "zh"]) for (const pg of ["", "milestones/"]) {
       const sfx = lang === "zh" ? "-zh" : "";
-      await c.send("Page.navigate", { url: `${origin}${base}${lang === "zh" ? "zh/" : ""}?shot=1` }, S);
+      await c.send("Page.navigate", { url: `${origin}${base}${lang === "zh" ? "zh/" : ""}${pg}?shot=1` }, S);
       let shots = null;
       for (let t = 0; t < 120 && !shots; t++) { await sleep(250); shots = await ev("window.SHOTS ? JSON.stringify(window.SHOTS) : null").catch(() => null); }
-      if (!shots) throw new Error(`the ${lang} home page did not lay out its images (?shot=1)`);
+      if (!shots) throw new Error(`the ${lang} ${pg || "home"} page did not lay out its images (?shot=1)`);
       await ev(`window.__toSVG = ${toSVG.toString()}; true`);
       for (const { name, theme } of JSON.parse(shots)) {
         const card = name.startsWith("cards/");
@@ -205,7 +206,7 @@ const pngSize = (b) => [b.readUInt32BE(16), b.readUInt32BE(20)];
         dims[name + sfx] = pngSize(png);
         files.add(name);
       }
-      console.log(`${lang}: ${JSON.parse(shots).length} images`);
+      console.log(`${lang} ${pg || "home"}: ${JSON.parse(shots).length} images`);
     }
     fs.writeFileSync(path.join(outDir, "shots.json"), JSON.stringify({ files: [...files], dims }, null, 1));
   } finally {
