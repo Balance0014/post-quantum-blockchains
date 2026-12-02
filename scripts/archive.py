@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Render and keep the images of one data version: every home chart and every chain's share card, in English and Chinese,
-as PNG and SVG with our credit lines, chart ID and logo printed on them, plus the data files of that version.
+as PNG and SVG with our credit lines, chart ID and logo printed on them, plus the data files of that version and a
+SHA256SUMS of all of them.
 They go to archive/v/<version>/ and are never changed afterwards: the site serves them at /v/<version>/, links its
 "Download image" buttons and chain share cards to the current version's files, and /verify/ opens an ID such as v0.5-C03.
 
@@ -103,7 +104,10 @@ def render():
         (out / 'data').mkdir()
         for f in DATA_FILES:
             shutil.copyfile(site / 'data' / f, out / 'data' / f)
+        # SHA256SUMS: every image and data file of this version, for `sha256sum -c SHA256SUMS` in a downloaded copy
         files = sorted(p.relative_to(out).as_posix() for p in out.rglob('*') if p.is_file())
+        (out / 'SHA256SUMS').write_text(''.join(f'{sha(out / f)}  {f}\n' for f in files), encoding='utf-8')
+        files = sorted(files + ['SHA256SUMS'])
         manifest = {'version': cur['version'], 'release': cur['release'], 'date': cur['date'], 'fingerprint': cur['fingerprint'],
                     'files': sorted(shots['files'], key=lambda n: (n.startswith('cards/'), n)), 'dims': shots['dims'],
                     'data': list(DATA_FILES), 'sha256': {f: sha(out / f) for f in files}}

@@ -16,6 +16,7 @@ Each release opens with a short summary; the details follow.
 - Coverage grows from 68 to 103 chains: the market-cap cut-off moves from the CoinGecko top 100 to the top 200 (one setting, `TOP_N` in `scripts/rank.py`), and post-quantum projects found through the sweep and on X are added (Genoryn, Neptune Privacy, KVANTA5, Mercatura, Asentum, Retium).
 - One set of words site-wide: every chain is a chain that needs upgrading, a post-quantum native chain, or a pre-mainnet project, decided by two facts only (is there a mainnet, and did it start with post-quantum signatures by default). The home page opens with what the site is for, a headline that names both kinds, two entry cards and four values; the table groups and filters by category; each chart says which chains it covers.
 - 30 more posts on X, checked the same way as before; the edge-cases page adds the category rules, chains with "quantum" in the name but unchanged signatures, and the lattice papers of 2026-11-30 (no stage changes).
+- For people who build on the data: an OpenAPI 3.1 description and a JSON Schema of the chain file, SHA-256 checksums of every data file, and an "Integration help" issue form answered within 2 days.
 
 **Details**
 - `data/nist-signature-people.json` and `data/authority-timeline.json` (with Chinese labels in `*-labels.json`) feed the designers page and the official timeline page. `scripts/official_watch.py` looks for new official documents weekly and files them for review; nothing goes live on its own.
@@ -38,6 +39,9 @@ Each release opens with a short summary; the details follow.
 - `TOP_N = 200` in `scripts/rank.py` is the only market-cap cut-off: `rank.py`, `validate.py`, the home page, the share image and `llms.txt` all read it. `validate.py` fails when a top-200 coin is neither tracked nor in `not_listed` with a reason.
 - The patrol reads endpoints that give microsecond times (`time_fmt` "us"), POST queries in custom steps, the `cosmos-rest` preset, and endpoints with a block count but no block time (`height_only`: two reads two minutes apart; no rise means could not check, never stopped).
 - A coin whose name is written in Chinese (币安人生) carries `name_en` for English pages.
+- `data/openapi.json` (OpenAPI 3.1; the build sets `info.version` to the release) and `data/schema/chain-v1.json` (JSON Schema 2020-12) are served under `/data/`. The build checks every `data/chains/{id}.json` against the schema (`scripts/schema_check.py`, standard library only) and stops on a mismatch, so CI goes red before people's code breaks.
+- `data/SHA256SUMS` lists the SHA-256 of every file under `/data/` on each build, and each archive at `/v/<version>/` carries its own `SHA256SUMS`; `/use/` says how to check a download.
+- New issue form "Integration help" (`.github/ISSUE_TEMPLATE/integration.yml`): what you are doing, which address, expected and actual result, code or error. The triage bot answers it with the 2-day promise, the OpenAPI and schema links and a check of the address given, and tags it `integration`. It is linked from the data page, `/use/`, the footer and `llms.txt`, which also lists the OpenAPI, schema and checksum files.
 - The coin search and the signature-designers search match full pinyin, initials and near misses, and say so when nothing matches, with the closest names.
 - On phones the stage chart folds to its title like the other charts (its bar is also in the first entry card), and the category line under each table heading sits behind its ⓘ.
 

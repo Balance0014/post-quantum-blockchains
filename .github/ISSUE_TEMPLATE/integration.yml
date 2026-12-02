@@ -1,0 +1,38 @@
+name: Integration help (接入求助)
+description: Stuck reading the API, the data files, a badge or an embed card? We reply within 2 days and debug it with you in the issue. 2 天内回复，会在 issue 里配合调试。
+title: "Integration help: "
+labels: ["integration"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We reply within 2 days and work through it with you here, in public, so the next person with the same problem finds the answer. 我们 2 天内回复，会在这个 issue 里配合你调试。
+
+        Before you start: the [API description (OpenAPI)](https://balance0014.github.io/post-quantum-blockchains/data/openapi.json), the [schema of a chain file](https://balance0014.github.io/post-quantum-blockchains/data/schema/chain-v1.json) and the [data page](https://balance0014.github.io/post-quantum-blockchains/data/) answer most questions. For a security problem, use private reporting instead (Security tab, Report a vulnerability).
+  - type: textarea
+    id: doing
+    attributes:
+      label: What are you doing?
+      description: What you are building and what you want from the data, for example "a wallet screen that shows each chain's stage" or "an AI agent that answers questions about post-quantum readiness".
+    validations:
+      required: true
+  - type: input
+    id: address
+    attributes:
+      label: Which address or file?
+      description: The URL you call or the file you read.
+      placeholder: https://balance0014.github.io/post-quantum-blockchains/data/chains/bitcoin.json
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Code or error message
+      description: The smallest piece of code that shows the problem, or the full error text. Leave out keys and tokens.
+      render: text

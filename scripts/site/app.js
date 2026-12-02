@@ -22,6 +22,8 @@ const chainURL = (id) => href(`chains/${id}/`);
 const blob = (path) => `${REPO}/blob/main/${path}`;
 const URL_LOG = REPO + "/issues?q=label%3Acorrection";
 const URL_ASK = REPO + "/issues/new?template=question.yml", URL_X = "https://x.com/balance0014";
+/* integration help: a developer or an AI agent stuck on the API, a file, a badge or a card; answered in the issue within 2 days */
+const URL_INTEGRATE = REPO + "/issues/new?template=integration.yml";
 /* private reporting for security problems with the site or the data pipeline (GitHub security advisories) */
 const URL_VULN = REPO + "/security/advisories/new";
 /* page hooks: where the language switch should land, and copy-with-confirmation (set up in the browser) */
@@ -166,7 +168,7 @@ const UI = {
     of_terms_h: "Terms used on this page", of_checked: (d) => `Every quote checked word for word against the original on ${d}.`,
     asof: (a) => `Data as of ${a}`, asof_net: (n) => `network data checked ${n}`, asof_src: "each chain page shows when its sources were checked", asof_more: "About the dates",
     f_h: ["About", "Data", "Corrections", "Cite and license"], f_contact: "Contact", f_api: "Data, API and embeds", f_csv: "All chains (CSV)", f_hist: "Rating history (CSV)",
-    f_dv: (v) => `Data version v${v}`, f_mv: (v) => `Method v${v}`, f_fixlog: "Correction log", f_repo: "Source on GitHub", f_lic: "License", f_terms: "Quote our figures and charts with a credit, no permission needed · Republishing the dataset has conditions", f_use: "How to use our data",
+    f_dv: (v) => `Data version v${v}`, f_mv: (v) => `Method v${v}`, f_fixlog: "Correction log", f_repo: "Source on GitHub", f_lic: "License", f_terms: "Quote our figures and charts with a credit, no permission needed · Republishing the dataset has conditions", f_use: "How to use our data", f_integrate: "Integration help",
     fig_asof: (d) => `data as of ${d}`,
     hot_l: "Largest coins", hot_more: "All chains",
     hold_today: "Where holders stand today", hold_signal: "The signal to watch", hold_action: "Do holders need to act now?",
@@ -407,7 +409,7 @@ const UI = {
     of_terms_h: "本页用到的词", of_checked: (d) => `每条原话都于 ${d} 对照原文逐字核对。`,
     asof: (a) => `数据截至 ${a}`, asof_net: (n) => `网络数据核对于 ${n}`, asof_src: "各链出处的核对日期见各自页面", asof_more: "日期说明",
     f_h: ["关于", "数据", "纠错", "引用和许可"], f_contact: "联系我们", f_api: "数据、接口和嵌入", f_csv: "全部链（CSV）", f_hist: "评级历史（CSV）",
-    f_dv: (v) => `数据版本 v${v}`, f_mv: (v) => `方法 v${v}`, f_fixlog: "纠错记录", f_repo: "GitHub 代码库", f_lic: "许可", f_terms: "引用数字和图表，注明出处即可，不用申请 · 整份数据转载另有条件", f_use: "怎么使用我们的数据",
+    f_dv: (v) => `数据版本 v${v}`, f_mv: (v) => `方法 v${v}`, f_fixlog: "纠错记录", f_repo: "GitHub 代码库", f_lic: "许可", f_terms: "引用数字和图表，注明出处即可，不用申请 · 整份数据转载另有条件", f_use: "怎么使用我们的数据", f_integrate: "接入求助",
     fig_asof: (d) => `数据截至 ${d}`,
     hot_l: "市值最大的币", hot_more: "全部链",
     hold_today: "持币人今天的处境", hold_signal: "要看的信号", hold_action: "现在需不需要动作",
@@ -572,7 +574,8 @@ Object.assign(UI.en, {
   dp_toc: [["files", "Download"], ["api", "API"], ["fields", "Fields"], ["embed", "Embed"], ["license", "License"], ["cite", "Cite"]],
   api_h: "API", api_p: "Plain JSON files on GitHub Pages: no key, no rate limit beyond GitHub's own, and open to any website (CORS is allowed). They are rebuilt from the data on every update.",
   api_cols: ["Request", "Returns"],
-  api_rows: [["data/chains/index.json", "Every chain in one short list: id, name, stage, group, rank, review date and the link to its own file"], ["data/chains/{id}.json", "One chain: stage, algorithm and standard status per scheme, coverage, migration, audit, mainnet start date, the sentence its stage rests on with the source, page, badge and card links, credit and license"], ["data/chains.json", "The full dataset as we maintain it, with milestones and sources"], ["data/chains.csv", "One row per chain, for spreadsheets"], ["data/network.json", "The latest weekly network check"], ["llms.txt", "A plain-text summary for AI assistants"]],
+  api_help: "Stuck on an address, a field, a badge or a card? Open an integration help issue: we reply within 2 days and debug it with you there.",
+  api_rows: [["data/chains/index.json", "Every chain in one short list: id, name, stage, group, rank, review date and the link to its own file"], ["data/chains/{id}.json", "One chain: stage, algorithm and standard status per scheme, coverage, migration, audit, mainnet start date, the sentence its stage rests on with the source, page, badge and card links, credit and license"], ["data/chains.json", "The full dataset as we maintain it, with milestones and sources"], ["data/chains.csv", "One row per chain, for spreadsheets"], ["data/network.json", "The latest weekly network check"], ["llms.txt", "A plain-text summary for AI assistants"], ["data/openapi.json", "OpenAPI 3.1 description of every address above, for code generators and AI agents"], ["data/schema/chain-v1.json", "JSON Schema of `data/chains/{id}.json`; every build is checked against it"], ["data/SHA256SUMS", "SHA-256 of every file under `data/`, to check a download"]],
   api_ex: "Example", api_freq: (v) => `Updates: network data weekly, sources monthly, and whenever a correction is merged. Each file carries the version (now ${v}) and the date its data was checked. A field is only ever added, not renamed or removed, within schema version 1.`,
   fields_h: "Fields of data/chains/{id}.json", fields_cols: ["Field", "Meaning"],
   fields_rows: [["stage, stage_name", "0 to 5, see the method page; the name in English and Chinese"], ["category", "`needs_upgrade` (mainnet launched with classical signatures), `native` (post-quantum by default since genesis) or `pre_mainnet` (testnet or devnet only); see the method page"], ["group", "Old field, kept for existing users; use `category`. `top`, `optin`, `native` or `early`"], ["schemes", "Each signature scheme with its status: `std` (NIST standard), `sel` (NIST-selected, not final), `var` (variant, version not reviewed), `hash` (stateful hash-based, NIST SP 800-208), `custom` (own construction), `none`"], ["coverage", "`default`, `optin`, `testnet` or `none`: who can use post-quantum signatures today"], ["migration, audit", "How existing coins move; whether the post-quantum code has an outside audit"], ["post_quantum_mainnet_since", "The day post-quantum signatures became usable on the current mainnet, or `null`"], ["basis, basis_source", "The sentence the stage rests on, and its primary source"], ["last_reviewed, data_checked", "When a person last reviewed this chain; when the network data was read"], ["page, badge, card", "Links in English and Chinese"], ["attribution, license", "The credit to show and the terms"]],
@@ -597,7 +600,8 @@ Object.assign(UI.zh, {
   dp_toc: [["files", "下载"], ["api", "接口"], ["fields", "字段"], ["embed", "嵌入"], ["license", "授权"], ["cite", "引用"]],
   api_h: "接口", api_p: "放在 GitHub Pages 上的纯 JSON 文件：不用密钥，除 GitHub 自身的限制外不限频，任何网站都能直接读取（允许跨域）。每次更新都按数据重新生成。",
   api_cols: ["请求", "返回内容"],
-  api_rows: [["data/chains/index.json", "全部链的简表：编号、名称、档位、分组、市值排名、核对日期和单条文件的链接"], ["data/chains/{id}.json", "单条链：档位、算法和每个方案的标准状态、覆盖范围、迁移、审计、主网起始日期、档位依据和出处、页面、徽章和卡片链接、署名和授权"], ["data/chains.json", "我们维护的完整数据集，含里程碑和出处"], ["data/chains.csv", "每条链一行，可用表格软件打开"], ["data/network.json", "最近一次每周网络巡查"], ["llms.txt", "给 AI 助手的纯文本摘要"]],
+  api_help: "接口、字段、徽章或卡片接不上？开一个「接入求助」issue：我们 2 天内回复，会在 issue 里配合你调试。",
+  api_rows: [["data/chains/index.json", "全部链的简表：编号、名称、档位、分组、市值排名、核对日期和单条文件的链接"], ["data/chains/{id}.json", "单条链：档位、算法和每个方案的标准状态、覆盖范围、迁移、审计、主网起始日期、档位依据和出处、页面、徽章和卡片链接、署名和授权"], ["data/chains.json", "我们维护的完整数据集，含里程碑和出处"], ["data/chains.csv", "每条链一行，可用表格软件打开"], ["data/network.json", "最近一次每周网络巡查"], ["llms.txt", "给 AI 助手的纯文本摘要"], ["data/openapi.json", "上面所有地址的 OpenAPI 3.1 描述，供代码生成工具和 AI 智能体读取"], ["data/schema/chain-v1.json", "`data/chains/{id}.json` 的 JSON Schema，每次生成都按它校验"], ["data/SHA256SUMS", "`data/` 下每个文件的 SHA-256，用来核对下载的文件"]],
   api_ex: "示例", api_freq: (v) => `更新频率：网络数据每周查，出处每月重核，合并纠错时随时更新。每个文件都带版本号（现在是 ${v}）和数据核对日期。在第 1 版结构内，字段只增加，不改名、不删除。`,
   fields_h: "data/chains/{id}.json 的字段", fields_cols: ["字段", "含义"],
   fields_rows: [["stage、stage_name", "0 到 5 档，见评档方法；中英文档位名"], ["category", "`needs_upgrade`（主网上线时默认用传统签名）、`native`（从创世起默认抗量子）或 `pre_mainnet`（只有测试网或开发网），见评档方法"], ["group", "旧字段，为已有用户保留，请改用 `category`。取值 `top`、`optin`、`native` 或 `early`"], ["schemes", "每个签名方案及其状态：`std`（NIST 标准）、`sel`（NIST 选定、未定稿）、`var`（变体，版本未审）、`hash`（有状态哈希签名，NIST SP 800-208）、`custom`（项目自研）、`none`（尚无）"], ["coverage", "`default`、`optin`、`testnet` 或 `none`：今天谁能用上抗量子签名"], ["migration、audit", "已有的币怎样迁移；抗量子代码有没有外部审计"], ["post_quantum_mainnet_since", "抗量子签名在现行主网上可用的日期，没有则为 `null`"], ["basis、basis_source", "档位依据的那句话及其原始出处"], ["last_reviewed、data_checked", "人工最近一次复核这条链的日期；读取网络数据的日期"], ["page、badge、card", "中英文页面、徽章和卡片的链接"], ["attribution、license", "要显示的署名和授权条款"]],
@@ -952,7 +956,7 @@ function chrome(view) {
     <div class="fcols">
       ${col(h1, [loc(href("about/"), L("nav_about")), loc(href("method/"), L("nav_method")), loc(href("disclaimer/"), L("nav_disc")), loc(href("about/") + "#contact", L("f_contact")), ...tp("about"), ext(URL_X, "X · @balance0014")])}
       ${col(D.extra && (D.extra.designers || D.extra.official) ? L("f_h2") : h2, [D.extra && D.extra.official ? loc(href("official/"), L("nav_official")) : "", D.extra && D.extra.designers ? loc(href("designers/"), L("nav_designers")) : "", loc(href("data/"), L("f_api")), `<a href="${D.base}data/chains.csv">${esc(L("f_csv"))}</a>`, `<a href="${D.base}data/stage-history.csv">${esc(L("f_hist"))}</a>`, loc(href("x/"), L("nav_x")), loc(href("changes/"), L("nav_changes")), ...tp("data"), `<a href="${D.base}llms.txt">llms.txt</a>`, `<span class="fver mono">${esc(L("f_dv")(D.release.data_version))}</span>`])}
-      ${col(h3, [ext(URL_FIX, L("foot_btn_fix")), ext(URL_SUBMIT, L("foot_btn_submit")), ext(URL_LOG, L("f_fixlog")), ext(URL_ASK, L("ct")[2][0]), ext(URL_VULN, L("ab_private_l")), ext(REPO, L("f_repo"))])}
+      ${col(h3, [ext(URL_FIX, L("foot_btn_fix")), ext(URL_SUBMIT, L("foot_btn_submit")), ext(URL_LOG, L("f_fixlog")), ext(URL_ASK, L("ct")[2][0]), ext(URL_INTEGRATE, L("f_integrate")), ext(URL_VULN, L("ab_private_l")), ext(REPO, L("f_repo"))])}
       ${col(h4, [...tp("cite"), loc(href("method/") + "#cite", L("foot_cite_link")), D.extra && D.extra.verify ? loc(href("verify/"), L("vf_nav")) : "", loc(href("data/") + "#license", L("f_lic")), loc(href("method/") + "#versions", L("mv_h")), ext(blob("CHANGELOG.md"), L("foot_log"))])}
     </div>
     <div class="fbase"><a class="brandline" href="${href("")}">${esc(L("brand_name"))}</a><span class="mono">${esc(L("asof")(fmtDate(D.asof)))} · ${esc(L("f_mv")(D.method))}</span></div>
@@ -2200,6 +2204,7 @@ function renderData() {
     ${H("api", L("api_h"))}<p>${esc(L("api_p"))}</p>${rows(L("api_cols"), L("api_rows").map(([a, b]) => [`GET ${o}${a}`, b]))}
     <div class="snip"><div class="snip-h"><span>${esc(L("api_ex"))}</span><button type="button" class="btn sm" data-copy="sn-ex">${esc(L("copy"))}</button></div><pre class="mono" id="sn-ex">${esc(ex)}</pre></div>
     <p class="note-small">${esc(L("api_freq")(D.release.version))}</p>
+    <p>${esc(L("api_help"))}</p><p class="row-btns"><a class="btn primary" href="${URL_INTEGRATE}" target="_blank" rel="noopener">${esc(L("f_integrate"))} ↗</a><a class="btn" href="${D.base}data/openapi.json">OpenAPI</a><a class="btn" href="${D.base}data/schema/chain-v1.json">JSON Schema</a></p>
     ${H("fields", L("fields_h"))}${rows(L("fields_cols"), L("fields_rows"))}
     ${H("embed", L("emb_h"))}<p>${esc(L("emb_p"))}</p>
     <div class="emb-ctl"><label>${esc(L("emb_chain"))}<select id="emb-c">${opts}</select></label>
@@ -2496,7 +2501,8 @@ function renderDisclaimer() {
 function renderProse() {
   const d = D.doc;
   chrome(d.slug);
-  const block = (b) => b.p ? `<p>${b.label ? `<b>${esc(b.label)}</b>${SEP(b.label)}` : ""}${esc(b.p)}</p>` : b.list ? `<ul>${b.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="note-small">${esc(b.note)}</p>`;
+  const block = (b) => b.p ? `<p>${b.label ? `<b>${esc(b.label)}</b>${SEP(b.label)}` : ""}${esc(b.p)}</p>` : b.list ? `<ul>${b.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`
+    : b.links ? `<p class="row-btns">${b.links.map((a) => `<a class="btn" href="${esc(a.href)}" target="_blank" rel="noopener">${esc(a.text)} ↗</a>`).join("")}</p>` : `<p class="note-small">${esc(b.note)}</p>`;
   const heads = d.sections.filter((x) => x.h);
   const toc = heads.length > 2 ? `<nav class="toc" aria-label="${esc(L("toc"))}">${heads.map((x) => `<a href="#${x.id}">${esc(x.h)}</a>`).join("")}</nav>` : "";
   put("app", () => `<div class="page"><section class="how"><article class="prose">

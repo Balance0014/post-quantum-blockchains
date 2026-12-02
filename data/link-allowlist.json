@@ -44,6 +44,10 @@
   {
    "host": "blockonomi.com",
    "reason": "Blockonomi intermittently answers 403 to CI runners (bot protection); the article returned 200 three times from a normal connection, checked by hand on 2026-11-27 (UTC). Cited only as an unverified lead."
+  },
+  {
+   "host": "quantumzeitgeist.com",
+   "reason": "Answers 403 to requests from GitHub Actions runners (bot protection); the cited article opened with plain curl when checked by hand on 2026-12-02 (UTC). Cited only as an unverified lead."
   }
  ]
 }

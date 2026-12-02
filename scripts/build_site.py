@@ -12,6 +12,7 @@ Usage: python3 scripts/build_site.py [--out _site] [--base /post-quantum-blockch
 """
 import argparse
 import embeds
+import schema_check
 from rank import TOP_N
 import csv
 import io
@@ -741,7 +742,7 @@ def archives():
 def text_pages():
     """Load data/pages/*.json. Each file: slug, group (menu group), nav/title/desc/lede as {en, zh}, optional updated (YYYY-MM-DD),
     and sections: [{id, h: {en, zh} (optional), body: [{p: {en, zh}, label: {en, zh} (optional, a bold run-in lead)} |
-    {list: [{en, zh}, ...]} | {note: {en, zh}}]}]. lede is optional. "{asof}" in any text becomes the data date, "{top_n}" the market-cap cut (TOP_N)."""
+    {list: [{en, zh}, ...]} | {note: {en, zh}} | {links: [{href: https URL, text: {en, zh}}, ...]} (a row of buttons)]}]. lede is optional. "{asof}" in any text becomes the data date, "{top_n}" the market-cap cut (TOP_N)."""
     out = []
     for f in sorted((ROOT / PAGES_DIR).glob('*.json')) if (ROOT / PAGES_DIR).is_dir() else []:
         doc = json.loads(f.read_text(encoding='utf-8'))
@@ -764,8 +765,11 @@ def text_pages():
                 sys.exit(f'{where}: section {i + 1} needs an id (lowercase, hyphens), a body, and a heading in en and zh if it has one')
             for b in sec['body']:
                 kinds = set(b) - {'label'}
-                if len(kinds) != 1 or not kinds <= {'p', 'list', 'note'} or ('label' in b and 'p' not in b):
-                    sys.exit(f'{where}: section {sec["id"]}: each body block is one of p (with an optional label), list, note')
+                if len(kinds) != 1 or not kinds <= {'p', 'list', 'note', 'links'} or ('label' in b and 'p' not in b):
+                    sys.exit(f'{where}: section {sec["id"]}: each body block is one of p (with an optional label), list, note, links')
+                if 'links' in b and not all(str(a.get('href', '')).startswith('https://') and a.get('text', {}).get('en') and a['text'].get('zh')
+                                            for a in b['links']):
+                    sys.exit(f'{where}: section {sec["id"]}: each link needs an https:// href and text in en and zh')
         if not doc.get('sections'):
             sys.exit(f'{where}: no sections')
         if banned_words(json.dumps(doc, ensure_ascii=False)):
@@ -967,6 +971,11 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=())
              f'[method-versions.csv]({ORIGIN + base}data/method-versions.csv): each version of the rating rules and the day it took effect',
              f'- [projects.json]({ORIGIN + base}data/projects.json) and [sources.json]({ORIGIN + base}data/sources.json): '
              f'projects that already use post-quantum signatures, with pinned primary sources',
+             f'- API: [data/chains/index.json]({ORIGIN + base}data/chains/index.json) lists every chain; data/chains/{{id}}.json is one chain '
+             f'(no key, cross-origin allowed). [OpenAPI 3.1 description]({ORIGIN + base}data/openapi.json), '
+             f'[JSON Schema of a chain file]({ORIGIN + base}data/schema/chain-v1.json), [SHA256SUMS]({ORIGIN + base}data/SHA256SUMS) of every data file',
+             f'- Integration help: stuck on the API, a file, a badge or a card? Open an issue at {REPO}/issues/new?template=integration.yml '
+             f'(reply within {release.get("reply_within_days", 2)} days, debugged with you in the issue)',
              f'- Repository: {REPO}', '',
              '## How to cite',
              f'Post-Quantum Blockchains (version {release["version"]}, {release["date"]}). {ORIGIN + base} . '
@@ -993,6 +1002,15 @@ def write_embeds(out, views, checked, release, base):
     for sub in ('badges', 'badges/zh', 'badges/card', 'badges/card/zh'):
         (out / sub).mkdir(parents=True, exist_ok=True)
     api.mkdir(parents=True, exist_ok=True)
+    # The published contract: the OpenAPI description (its version is the release's) and the schema of a chain file.
+    # Every chain file is checked against that schema here, so a build that would break people's code stops instead.
+    schema = json.loads((ROOT / 'data' / 'schema' / 'chain-v1.json').read_text(encoding='utf-8'))
+    (out / 'data' / 'schema').mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / 'data' / 'schema' / 'chain-v1.json', out / 'data' / 'schema' / 'chain-v1.json')
+    oas = json.loads((ROOT / 'data' / 'openapi.json').read_text(encoding='utf-8'))
+    oas['info']['version'] = release['version']
+    (out / 'data' / 'openapi.json').write_text(json.dumps(oas, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    bad = []
     index = []
     for v in views:
         page, badge, card = embed_urls(v, base)
@@ -1001,6 +1019,7 @@ def write_embeds(out, views, checked, release, base):
             (out / f'badges{z}' / f"{v['id']}.svg").write_text(embeds.badge_svg(v, STAGE_NAMES[lang], lang), encoding='utf-8')
             (out / f'badges/card{z}' / f"{v['id']}.svg").write_text(embeds.card_svg(v, STAGE_NAMES[lang], lang, checked), encoding='utf-8')
         doc = embeds.chain_api(v, STAGE_NAMES, checked, release['version'], page, badge, card)
+        bad += [f"data/chains/{v['id']}.json {e[1:]}" for e in schema_check.errors(doc, schema)]
         (api / f"{v['id']}.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
         index.append({k: doc[k] for k in ('id', 'name', 'zh_name', 'ticker', 'stage', 'category', 'group', 'market_cap_rank', 'last_reviewed')}
                      | {'json': f"{ORIGIN + base}data/chains/{v['id']}.json", 'page': page['en']})
@@ -1008,6 +1027,17 @@ def write_embeds(out, views, checked, release, base):
             'license': 'CC BY-NC 4.0, free commercial use on conditions: ' + embeds.LICENSE_URL,
             'attribution': f'Data: {embeds.SITE_EN}, by {embeds.AUTHOR}', 'author': embeds.AUTHOR_URL, 'chains': index}
     (api / 'index.json').write_text(json.dumps(meta, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    if bad:
+        sys.exit(f'{len(bad)} problem(s) with data/schema/chain-v1.json (fix the data or embeds.chain_api; within version 1 '
+                 'fields are only added):\n' + '\n'.join(bad[:50]))
+
+
+def write_checksums(out):
+    """data/SHA256SUMS: the SHA-256 of every file under data/, in the format `sha256sum -c SHA256SUMS` reads."""
+    d = out / 'data'
+    files = sorted(p for p in d.rglob('*') if p.is_file() and p.name != 'SHA256SUMS')
+    (d / 'SHA256SUMS').write_text(''.join(f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(d).as_posix()}\n' for p in files),
+                                  encoding='utf-8')
 
 
 def write_csv(path, header, rows):
@@ -1530,6 +1560,7 @@ def main():
         urls.append(f'<url><loc>{ORIGIN + path_for(lang, rel)}</loc><lastmod>{lastmod.get(rel, asof)}</lastmod>{alts}</url>')
     (out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                                      'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(urls) + '\n</urlset>\n', encoding='utf-8')
+    write_checksums(out)
     link_errors = broken_internal_links(out, base)
     if link_errors:
         sys.exit(f'{len(link_errors)} broken internal link(s):\n' + '\n'.join(sorted(set(link_errors))[:50]))

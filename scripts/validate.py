@@ -319,6 +319,10 @@ def validate():
     parameters=read('signature-sizes.json')['parameters']
     sources=read('sources.json')['sources']
     release=read('release.json')
+    oas=read('openapi.json')
+    require(oas['info']['version']==release['version'],f"data/openapi.json info.version is {oas['info']['version']}; release.json says {release['version']}")
+    require(oas['paths']['/data/chains/{id}.json']['get']['responses']['200']['content']['application/json']['schema']['$ref']=='schema/chain-v1.json'
+            and (ROOT/'data'/'schema'/'chain-v1.json').exists(),'data/openapi.json must point the chain file at data/schema/chain-v1.json')
     from embeds import DATA_LICENSE
     for name in ('chains.json','sources.json','network.json'):
         require(read(name).get('license')==DATA_LICENSE,f'{name} starts with the license block in scripts/embeds.py (DATA_LICENSE)')

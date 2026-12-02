@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reply to a new submission or correction with an acknowledgement and automatic checks.
+"""Reply to a new submission, correction or integration help request with an acknowledgement and automatic checks.
 
 Runs from .github/workflows/triage.yml when an issue is opened. It reads the issue from
 GITHUB_EVENT_PATH, never from the command line. It checks that the links open and looks for
@@ -25,6 +25,8 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO_URL = 'https://github.com/Balance0014/post-quantum-blockchains'
 MAX_LINKS = 15
 REPLY_DAYS, DECISION_DAYS = 2, 3
+SITE_URL = 'https://balance0014.github.io/post-quantum-blockchains/'
+INTEGRATION_TITLE = 'Integration help:'
 URL_RE = re.compile(r'https?://[^\s<>()\[\]"\'`]+')
 
 
@@ -88,6 +90,8 @@ def comment_for(issue):
         kind = 'submission'
     elif 'correction' in labels:
         kind = 'correction'
+    elif is_integration(issue):
+        return integration_reply(body)
     else:
         return None
     lines = []
@@ -117,6 +121,46 @@ def comment_for(issue):
         else:
             lines.append('- Already listed: no match by name or ticker.')
     return '\n'.join(lines)
+
+
+def is_integration(issue):
+    labels = {l['name'] for l in issue.get('labels', [])}
+    return 'integration' in labels or (issue.get('title') or '').strip().lower().startswith(INTEGRATION_TITLE.lower())
+
+
+def integration_reply(body):
+    """Reply to an integration help request: when we answer, what to add, and whether the address given opens."""
+    lines = [f"Thanks for opening this. A maintainer will reply within {REPLY_DAYS} days and work through it with you here, "
+             "in this issue, so the next person with the same problem finds the answer too. "
+             f"我们 {REPLY_DAYS} 天内回复，会在这个 issue 里配合你调试。", '',
+             f"While you wait: the [API description (OpenAPI)]({SITE_URL}data/openapi.json) lists every address and field, "
+             f"[data/schema/chain-v1.json]({SITE_URL}data/schema/chain-v1.json) defines a chain file, and "
+             f"[data/chains/index.json]({SITE_URL}data/chains/index.json) lists every chain ID. "
+             "Every address allows cross-origin requests, needs no key and answers GET only.", '',
+             '**Automatic check:**', '']
+    given = links(section(body, 'Which address or file?'))
+    if not given:
+        lines.append('- Address: none found. Please add the URL you call by editing the issue.')
+    else:
+        u = given[0]
+        r = check(u)
+        lines.append(f'- {u}: ' + ('opens.' if not r else f'did not open ({r}).'))
+        if r and u.startswith(SITE_URL + 'data/chains/') and u.endswith('.json'):
+            lines.append(f'  - Chain IDs are lowercase with hyphens, for example bitcoin or bitcoin-cash; '
+                         f'the full list is in {SITE_URL}data/chains/index.json.')
+    lines += ['', 'Please leave out keys, tokens and anything private.']
+    return '\n'.join(lines)
+
+
+def add_label(issue, name):
+    """Tag the issue (GitHub creates the label the first time); a failure here never blocks the reply."""
+    try:
+        req = urllib.request.Request(issue['url'] + '/labels', data=json.dumps({'labels': [name]}).encode(), method='POST',
+                                     headers={'Authorization': 'Bearer ' + os.environ['GITHUB_TOKEN'], 'Accept': 'application/vnd.github+json',
+                                              'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'post-quantum-blockchains-triage'})
+        urllib.request.urlopen(req, timeout=30).close()
+    except Exception as e:
+        print('could not add label:', type(e).__name__)
 
 
 def post(issue, text):
@@ -163,12 +207,14 @@ def main():
     issue = event['issue']
     text = comment_for(issue)
     if text is None:
-        print('not a submission or correction; nothing to do')
+        print('not a submission, correction or integration help request; nothing to do')
         return
     if os.environ.get('TRIAGE_DRY_RUN'):
         print(text)
     else:
         post(issue, text)
+        if is_integration(issue):
+            add_label(issue, 'integration')
 
 
 if __name__ == '__main__':

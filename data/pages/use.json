@@ -58,6 +58,59 @@
      }
     }
    ]
+  },
+  {
+   "id": "integrate",
+   "h": {
+    "en": "Build on the data",
+    "zh": "接入数据"
+   },
+   "body": [
+    {
+     "p": {
+      "en": "Every file is served with cross-origin requests allowed and needs no key. data/openapi.json describes every address, and data/schema/chain-v1.json defines a chain file.",
+      "zh": "所有文件都允许跨域读取，不用密钥。data/openapi.json 描述了每个地址，data/schema/chain-v1.json 定义了单条链的文件。"
+     }
+    },
+    {
+     "label": {
+      "en": "Check a download:",
+      "zh": "核对下载："
+     },
+     "p": {
+      "en": "data/SHA256SUMS lists the SHA-256 of every file under data/. Put the files you downloaded in one folder with it and run \"sha256sum -c SHA256SUMS\"; on macOS, run \"shasum -a 256 -c SHA256SUMS\".",
+      "zh": "data/SHA256SUMS 列出了数据文件夹里每个文件的 SHA-256。把下载的文件和它放在同一个文件夹，运行「sha256sum -c SHA256SUMS」核对；macOS 上运行「shasum -a 256 -c SHA256SUMS」。"
+     }
+    },
+    {
+     "label": {
+      "en": "Stuck?",
+      "zh": "接不上？"
+     },
+     "p": {
+      "en": "Open an integration help issue: we reply within 2 days and debug it with you there.",
+      "zh": "开一个「接入求助」issue：我们 2 天内回复，会在 issue 里配合你调试。"
+     }
+    },
+    {
+     "links": [
+      {
+       "href": "https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=integration.yml",
+       "text": {
+        "en": "Integration help",
+        "zh": "接入求助"
+       }
+      },
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/data/openapi.json",
+       "text": {
+        "en": "OpenAPI description",
+        "zh": "OpenAPI 描述"
+       }
+      }
+     ]
+    }
+   ]
   }
  ]
 }
