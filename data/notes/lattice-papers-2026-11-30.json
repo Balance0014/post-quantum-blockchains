@@ -23,8 +23,8 @@
    "body": [
     {
      "p": {
-      "en": "On 2026-11-30 Anthropic published four lattice papers with a Lean formalization. The main result is a quantum algorithm for structured module lattices (including Module-LWE) that is quasi-polynomial in an asymptotic sense. It gives no concrete attack on standardized parameters: the authors say it is faster only at key sizes far larger than those used in practice, is dramatically slower at real-world sizes, and could not be extended into a practical attack. NIST has not changed the standards: FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA) remain current; the cryptographers' statement (CIRG) and Cloudflare see no practical threat and recommend continuing migration while keeping algorithms replaceable. The authors say the result lowers long-term confidence in structured lattices.",
-      "zh": "2026-11-30，Anthropic 公开 4 篇格密码论文和 Lean 形式化证明。主结果是一个针对结构化模块格（含 Module-LWE）的量子算法，在渐近意义上是准多项式时间。它没有给出对标准参数的具体攻击：论文作者自己说，这个算法只在比实际大得多的密钥长度上更快，在实际使用的密钥长度上比现有方法慢得多，他们试过把它扩展成现实攻击，做不到。NIST 的标准没有改动，FIPS 203（ML-KEM）和 FIPS 204（ML-DSA）仍是现行版本；密码学家联合声明（CIRG）和 Cloudflare 认为没有现实威胁，同时建议继续迁移、保留更换算法的能力。论文作者也说，这个结果降低了对结构化格的长期信心。"
+      "en": "On 2026-11-30 Anthropic published four lattice papers with a Lean formalization. The main result is a quantum algorithm for structured module lattices (including Module-LWE) that is quasi-polynomial in an asymptotic sense. It gives no concrete attack on standardized parameters. The authors state the results are asymptotic and not practical for the parameter sets of ML-KEM and ML-DSA. Whether the attack can be improved to matter in practice is an open question. Cloudflare writes that attacking ML-DSA or ML-KEM with it \"would be orders of magnitude slower\" than the best known classical attacks. NIST has not changed the standards: FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA) remain current; the cryptographers' statement (CIRG) and Cloudflare see no practical threat and recommend continuing migration while keeping algorithms replaceable.",
+      "zh": "2026-11-30，Anthropic 公开 4 篇格密码论文和 Lean 形式化证明。主结果是一个针对结构化模块格（含 Module-LWE）的量子算法，在渐近意义上是准多项式时间。它没有给出对标准参数的具体攻击。作者明确说，这些结果是渐近意义上的，对 ML-KEM 和 ML-DSA 的参数集不实用。这个攻击能否改进到在实际中起作用，目前还没有定论。Cloudflare 写道，用它攻击 ML-DSA 或 ML-KEM，会比已知最好的经典攻击「慢几个数量级」。NIST 的标准没有改动，FIPS 203（ML-KEM）和 FIPS 204（ML-DSA）仍是现行版本；密码学家联合声明（CIRG）和 Cloudflare 认为没有现实威胁，同时建议继续迁移、保留更换算法的能力。"
      }
     }
    ]
@@ -39,8 +39,8 @@
     {
      "list": [
       {
-       "en": "No concrete attack on ML-DSA (FIPS 204) or ML-KEM (FIPS 203) at the parameter sets in use. The authors say the algorithm is slower than known methods at real-world key sizes.",
-       "zh": "没有针对实际参数下 ML-DSA（FIPS 204）或 ML-KEM（FIPS 203）的具体攻击。作者说，在实际使用的密钥长度上，这个算法比现有方法更慢。"
+       "en": "No concrete attack on ML-DSA (FIPS 204) or ML-KEM (FIPS 203) at the parameter sets in use. Cloudflare writes that attacking them with this algorithm \"would be orders of magnitude slower\" than the best known classical attacks.",
+       "zh": "没有针对实际参数下 ML-DSA（FIPS 204）或 ML-KEM（FIPS 203）的具体攻击。Cloudflare 写道，用这个算法攻击它们，会比已知最好的经典攻击「慢几个数量级」。"
       },
       {
        "en": "Nothing about hash-based signatures (SPHINCS+ / SLH-DSA, XMSS, WOTS+): they do not rest on lattices.",
@@ -74,8 +74,8 @@
    "body": [
     {
      "p": {
-      "en": "ML-DSA (Dilithium) and Falcon are lattice schemes. Falcon (FN-DSA) uses NTRU lattices, and the papers likewise give no attack on it at the parameters in use. Our algorithm map shows which chains use each family. Their stages stay as they are: a stage records what holders can use on mainnet, and the papers change nothing there. What we watch next is NIST’s response and statements from the chains’ own teams.",
-      "zh": "ML-DSA（Dilithium）和 Falcon 都是格签名。Falcon（FN-DSA）用的是 NTRU 格，论文同样没有给出在实际参数下针对它的攻击。哪些链用哪一类，见首页的算法版图。这些链的档位不变：档位记录的是持币人在主网上今天能用什么，论文没有改变这一点。接下来我们看 NIST 的回应和各链团队自己的说明。"
+      "en": "ML-DSA (Dilithium) and Falcon are lattice schemes. The papers do not discuss Falcon (FN-DSA), which uses NTRU lattices. Our algorithm map shows which chains use each family. Their stages stay as they are: a stage records what holders can use on mainnet, and the papers change nothing there. What we watch next is NIST’s response and statements from the chains’ own teams.",
+      "zh": "ML-DSA（Dilithium）和 Falcon 都是格签名。论文没有讨论使用 NTRU 格的 Falcon（FN-DSA）。哪些链用哪一类，见首页的算法版图。这些链的档位不变：档位记录的是持币人在主网上今天能用什么，论文没有改变这一点。接下来我们看 NIST 的回应和各链团队自己的说明。"
      }
     },
     {

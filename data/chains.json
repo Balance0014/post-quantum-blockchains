@@ -95,7 +95,7 @@
       "en": "Draft (merged into the BIPs repository; latest version 0.12.1)",
       "zh": "草案（已合并进 BIPs 库，最新版本 0.12.1）"
      },
-     "source_url": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
+     "source_url": "https://github.com/bitcoin/bips/blob/e7263a4cfe500c89e4269889244606953691ca33/bip-0360.mediawiki",
      "verified": true
     },
     {
@@ -249,7 +249,7 @@
     }
    ],
    "sources": [
-    "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
+    "https://github.com/bitcoin/bips/blob/e7263a4cfe500c89e4269889244606953691ca33/bip-0360.mediawiki",
     "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki",
     "https://github.com/bitcoin/bips/pull/2294"
    ],
@@ -303,7 +303,11 @@
     "publisher": "Glassnode",
     "date": "2026-05-20",
     "source_url": "https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/",
-    "grade": "primary"
+    "grade": "primary",
+    "explain": {
+     "en": "Exposed public key: visible on chain. Always for old P2PK and for Taproot (P2TR) outputs; for P2PKH, P2WPKH and P2SH only once the address has sent coins. Until then only a hash of the key is visible.",
+     "zh": "公钥已暴露：链上看得到公钥。老式 P2PK 和 Taproot（P2TR）一直暴露；P2PKH、P2WPKH、P2SH 地址花过钱后才暴露，之前只露出公钥的哈希。"
+    }
    }
   },
   {
@@ -2272,6 +2276,12 @@
     "zh": "没有找到对 Falcon-1024 账户代码的独立审计。",
     "source_url": "https://github.com/algorand/falcon/tree/19f185792c39326bebc173b2a100c2c247423be3",
     "grade": "primary"
+   },
+   "scheme_label": {
+    "falcon": {
+     "en": "Falcon (deterministic variant)",
+     "zh": "Falcon（确定性变体）"
+    }
    }
   },
   {
@@ -2417,8 +2427,8 @@
    "stage": 5,
    "stage_label": "Default",
    "stage_basis": {
-    "en": "Every mainnet transfer is signed with multivariate Rainbow or UOV keys by default. Since the upgrade at fork height 267120, new keys default to configuration 274 (RAINBOW16_72_8_48), which has no public break: as of 2026-11-27 this site found no public analysis of it. Keys made before the upgrade use the legacy parameters Rainbow(16,32,32,32), which were publicly broken in 2022 (Kannwischer and Panny recovered a private key). Nodes still verify signatures from those older keys so their coins can move; coins still on pre-upgrade keys still use this broken parameter set.",
-    "zh": "主网每笔转账默认使用多变量 Rainbow 或 UOV 密钥签名。升级（分叉高度 267120）后，新密钥默认用配置 274（RAINBOW16_72_8_48），暂无公开攻破；截至 2026-11-27，本站没有找到针对这组参数的公开分析。升级前生成的旧密钥用的是旧参数 Rainbow（16,32,32,32），这组参数已被攻破（2022 年 Kannwischer 与 Panny 恢复出私钥）。节点仍能验证旧密钥的签名，旧地址里的币才转得出来；还留在旧地址的币仍用这组被攻破的参数。"
+    "en": "Every mainnet transfer is signed with multivariate Rainbow or UOV keys by default. Since the upgrade at fork height 267120, new keys default to configuration 274 (RAINBOW16_72_8_48): no public analysis found as of 2026-11-27. Keys made before the upgrade use the legacy parameters Rainbow(16,32,32,32), which were publicly broken in 2022 (Kannwischer and Panny recovered a private key). Nodes still verify signatures from those older keys so their coins can move; coins still on pre-upgrade keys still use this broken parameter set.",
+    "zh": "主网每笔转账默认使用多变量 Rainbow 或 UOV 密钥签名。升级（分叉高度 267120）后，新密钥默认用配置 274（RAINBOW16_72_8_48），未见公开分析（截至 2026-11-27）。升级前生成的旧密钥用的是旧参数 Rainbow（16,32,32,32），这组参数已被攻破（2022 年 Kannwischer 与 Panny 恢复出私钥）。节点仍能验证旧密钥的签名，旧地址里的币才转得出来；还留在旧地址的币仍用这组被攻破的参数。"
    },
    "pq_mainnet_since": {
     "date": "2018-06-18",
@@ -2443,12 +2453,12 @@
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
-    "en": "Every address signs with Rainbow or UOV keys. Since the upgrade at fork height 267120, new keys default to configuration 274, which has no public break. Keys made before the upgrade use Rainbow(16,32,32,32), whose parameters were publicly broken in 2022. Nodes still verify signatures from those older keys so their coins can move; coins still on pre-upgrade keys still use this broken parameter set. Whether the official abcmint client's prebuilt signing library does the same was not checked.",
-    "zh": "每个地址都用 Rainbow 或 UOV 密钥签名。升级（分叉高度 267120）后，新密钥默认用配置 274，暂无公开攻破。升级前生成的旧密钥用的是 Rainbow（16,32,32,32），这组参数 2022 年已被攻破。节点仍能验证旧密钥的签名，旧地址里的币才转得出来；还留在旧地址的币仍用这组被攻破的参数。官方 abcmint 客户端预编译的签名库是否也这样，未核实。"
+    "en": "Every address signs with Rainbow or UOV keys. Since the upgrade at fork height 267120, new keys default to configuration 274, with no public analysis found. Keys made before the upgrade use Rainbow(16,32,32,32), whose parameters were publicly broken in 2022. Nodes still verify signatures from those older keys so their coins can move; coins still on pre-upgrade keys still use this broken parameter set. Whether the official abcmint client's prebuilt signing library does the same was not checked.",
+    "zh": "每个地址都用 Rainbow 或 UOV 密钥签名。升级（分叉高度 267120）后，新密钥默认用配置 274，未见公开分析。升级前生成的旧密钥用的是 Rainbow（16,32,32,32），这组参数 2022 年已被攻破。节点仍能验证旧密钥的签名，旧地址里的币才转得出来；还留在旧地址的币仍用这组被攻破的参数。官方 abcmint 客户端预编译的签名库是否也这样，未核实。"
    },
    "note": {
-    "en": "Since the upgrade at fork height 267120, the guide lists Rainbow configuration 274 (RAINBOW16_72_8_48) as the default for new keys; no public break or public analysis of it was found. Keys made before the upgrade use Rainbow(16,32,32,32): in 2022 Kannwischer and Panny recovered the private key of a legacy ABCMint address that used those parameters. The public node code (src/key.cpp) still verifies signatures from those older keys at any block height, so their coins can move; coins left on pre-upgrade keys still use this broken parameter set. The official abcmint client's signing library is prebuilt, and whether it does the same was not checked. NIST UOV candidate parameters are not Raqcoin deployment parameters.",
-    "zh": "升级（分叉高度 267120）后，使用指南将 Rainbow 配置 274（RAINBOW16_72_8_48）列为新密钥的默认，没有找到针对它的公开攻破或公开分析。升级前生成的旧密钥用的是 Rainbow（16,32,32,32）：2022 年 Kannwischer 与 Panny 恢复出一个使用这组参数的旧版 ABCMint 地址的私钥。公开的节点代码（src/key.cpp）在任何区块高度都仍能验证这些旧密钥的签名，旧地址里的币才转得出来；还留在旧密钥上的币仍用这组被攻破的参数。官方 abcmint 客户端的签名库是预编译的，是否也这样未核实。NIST 的 UOV 候选参数并非 Raqcoin 的实际部署参数。"
+    "en": "Since the upgrade at fork height 267120, the guide lists Rainbow configuration 274 (RAINBOW16_72_8_48) as the default for new keys; no public analysis found. Keys made before the upgrade use Rainbow(16,32,32,32): in 2022 Kannwischer and Panny recovered the private key of a legacy ABCMint address that used those parameters. The public node code (src/key.cpp) still verifies signatures from those older keys at any block height, so their coins can move; coins left on pre-upgrade keys still use this broken parameter set. The official abcmint client's signing library is prebuilt, and whether it does the same was not checked. NIST UOV candidate parameters are not Raqcoin deployment parameters.",
+    "zh": "升级（分叉高度 267120）后，使用指南将 Rainbow 配置 274（RAINBOW16_72_8_48）列为新密钥的默认，未见公开分析。升级前生成的旧密钥用的是 Rainbow（16,32,32,32）：2022 年 Kannwischer 与 Panny 恢复出一个使用这组参数的旧版 ABCMint 地址的私钥。公开的节点代码（src/key.cpp）在任何区块高度都仍能验证这些旧密钥的签名，旧地址里的币才转得出来；还留在旧密钥上的币仍用这组被攻破的参数。官方 abcmint 客户端的签名库是预编译的，是否也这样未核实。NIST 的 UOV 候选参数并非 Raqcoin 的实际部署参数。"
    },
    "latest_step": {
     "date": "2026-01-22",
@@ -2517,8 +2527,8 @@
    "last_reviewed": "2026-11-27",
    "migration": {
     "value": "native",
-    "en": "Raqcoin addresses have signed with Rainbow multivariate signatures since the 2018 genesis, so there are no classical-key coins to move. Since the upgrade at fork height 267120, new keys default to configuration 274, which has no public break. Keys made before the upgrade use Rainbow(16,32,32,32), publicly broken in 2022; nodes still verify their signatures so those coins can move, and coins left on them are at risk until moved to a new key (see Algorithm).",
-    "zh": "自 2018 年创世起，Raqcoin 的每个地址都用 Rainbow 多变量签名，没有传统密钥下的币需要迁移。升级（分叉高度 267120）后，新密钥默认用配置 274，暂无公开攻破。升级前生成的旧密钥用的是 Rainbow（16,32,32,32），这组参数 2022 年已被攻破；节点仍能验证旧密钥的签名，旧地址里的币才转得出来，没迁到新密钥之前这些币有风险，见「算法」。",
+    "en": "Raqcoin addresses have signed with Rainbow multivariate signatures since the 2018 genesis, so there are no classical-key coins to move. Since the upgrade at fork height 267120, new keys default to configuration 274, with no public analysis found. Keys made before the upgrade use Rainbow(16,32,32,32), publicly broken in 2022; nodes still verify their signatures so those coins can move, and coins left on them are at risk until moved to a new key (see Algorithm).",
+    "zh": "自 2018 年创世起，Raqcoin 的每个地址都用 Rainbow 多变量签名，没有传统密钥下的币需要迁移。升级（分叉高度 267120）后，新密钥默认用配置 274，未见公开分析。升级前生成的旧密钥用的是 Rainbow（16,32,32,32），这组参数 2022 年已被攻破；节点仍能验证旧密钥的签名，旧地址里的币才转得出来，没迁到新密钥之前这些币有风险，见「算法」。",
     "source_url": "https://github.com/abcmint/abcmint/blob/50594f47b04b1f0119804eafda9fc9d58ad712cb/src/main.cpp#L2836",
     "grade": "primary",
     "date": "2018-06-18"
@@ -2539,7 +2549,18 @@
     "zh": "纯去中心化的 PoW 项目，和比特币一样没有项目方，也没有公开身份的开发者在 X 上发言；进展以代码仓库和链上数据为准。",
     "en": "A fully decentralized proof-of-work project: like Bitcoin it has no company or foundation behind it, and no developer with a public identity posts on X. Progress is tracked from its code repository and on-chain data."
    },
-   "x_community_7d": null
+   "x_community_7d": 127,
+   "x_community_7d_window": {
+    "start": "2026-11-25T10:03:15Z",
+    "end": "2026-12-02T10:03:15Z",
+    "source": "X API recent counts via Grok, query (raqcoin OR \"RAQ coin\" OR #raqcoin) -is:retweet"
+   },
+   "scheme_label": {
+    "other": {
+     "en": "Rainbow with its own parameters (Rainbow was a NIST round 3 finalist, not selected)",
+     "zh": "Rainbow，项目自定参数（Rainbow 是 NIST 第三轮决赛方案，未入选）"
+    }
+   }
   },
   {
    "id": "mochimo",
@@ -2738,14 +2759,14 @@
     {
      "date": "2018-06-26",
      "type": "mainnet",
-     "grade": "official",
+     "grade": "primary",
      "name": "QRL mainnet launches. Every account signs with XMSS, a hash-based scheme.",
      "zh": "QRL 主网上线，所有账户都使用基于哈希的 XMSS 签名。",
      "status": {
       "en": "Live",
       "zh": "运行中"
      },
-     "source_url": "https://www.theqrl.org/blog/happy-two-year-qrl-anniversary/",
+     "source_url": "https://github.com/theQRL/QRL/blob/0c2b205d3798a72e84ec4ddd9f8d8fa9ea17df9b/src/qrl/core/genesis.yml#L5",
      "verified": true
     },
     {
@@ -2940,7 +2961,8 @@
      "time_fmt": "s"
     },
     "block_interval_s": 60,
-    "block_interval_source": "https://explorer.theqrl.org/api/status"
+    "block_interval_source": "https://explorer.theqrl.org/api/status",
+    "source_kind": "project"
    },
    "code": {
     "repo": "theQRL/QRL",
@@ -6776,7 +6798,7 @@
       "en": "Implemented (Protocol 30)",
       "zh": "已实现（Protocol 30）"
      },
-     "source_url": "https://github.com/stellar/stellar-protocol/blob/master/core/cap-0087.md",
+     "source_url": "https://github.com/stellar/stellar-protocol/blob/1ae39233055a0fb94bb737650a39ede8d77d924c/core/cap-0087.md",
      "verified": true
     },
     {
@@ -6866,7 +6888,7 @@
    ],
    "sources": [
     "https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan",
-    "https://github.com/stellar/stellar-protocol/blob/master/core/cap-0087.md",
+    "https://github.com/stellar/stellar-protocol/blob/1ae39233055a0fb94bb737650a39ede8d77d924c/core/cap-0087.md",
     "https://github.com/stellar/stellar-core/releases/tag/v30.0.0",
     "https://github.com/orgs/stellar/discussions/2057",
     "https://stellar.expert/explorer/public/ledger/65633432"
@@ -6893,6 +6915,10 @@
     "zh": "Stellar 的量子准备计划提出，2027 年让经典账户通过 set_options 添加抗量子签名者，之后可以移除旧签名者。",
     "source_url": "https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan",
     "grade": "official"
+   },
+   "status_note": {
+    "en": "Deployed on mainnet at contract level; no account-level option",
+    "zh": "主网合约层已部署，账户层没有选项"
    }
   },
   {
@@ -15752,8 +15778,8 @@
    "stage": 5,
    "stage_label": "Default",
    "stage_basis": {
-    "en": "A Bitcoin Core fork with its own genesis on 2026-12-01: its consensus code verifies ML-DSA-65 signatures for witness version 2 (src/script/interpreter.cpp), and the README lists Witness-v2 ML-DSA-65 as the default wallet ownership, permanently supported.",
-    "zh": "Bitcoin Core 的分叉，2026-12-01 自己创世：共识代码对见证版本 2 验证 ML-DSA-65 签名（src/script/interpreter.cpp），README 写明钱包默认用 Witness-v2 ML-DSA-65，并永久支持。"
+    "en": "A Bitcoin Core fork with its own genesis on 2026-12-01: its consensus code verifies ML-DSA-65 signatures for witness version 2 (src/script/interpreter.cpp), and its wallet code creates only witness version 2 ML-DSA-65 addresses for new addresses and change (src/wallet/wallet.cpp).",
+    "zh": "Bitcoin Core 的分叉，2026-12-01 自己创世：共识代码对见证版本 2 验证 ML-DSA-65 签名（src/script/interpreter.cpp），钱包代码为新地址和找零一律只生成见证版本 2 的 ML-DSA-65 地址（src/wallet/wallet.cpp）。"
    },
    "pq_mainnet_since": {
     "date": "2026-12-01",
@@ -15845,7 +15871,7 @@
    ],
    "sources": [
     "https://github.com/Mercatura-Core/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/src/script/interpreter.cpp#L1776-L1803",
-    "https://github.com/Mercatura-Core/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/README.md#L14",
+    "https://github.com/Mercatura-Core/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/src/wallet/wallet.cpp#L4029",
     "https://github.com/Mercatura-Core/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/doc/mainnet-v1.0.0.md#L9"
    ],
    "network": {

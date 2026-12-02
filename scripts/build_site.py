@@ -42,6 +42,7 @@ REPO = 'https://github.com/Balance0014/post-quantum-blockchains'
 CF_BEACON = ("<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
              "data-cf-beacon='{\"token\": \"864a6a5a690f49be899d62178ee9ff52\"}'></script><!-- End Cloudflare Web Analytics -->")
 ORIGIN = 'https://balance0014.github.io'
+PUBLIC_BASE = '/post-quantum-blockchains/'  # where the public site is served; data files link to the site at ORIGIN + PUBLIC_BASE
 
 CHIPS = {
     'fips204': {'tone': 'std', 'en': 'ML-DSA · NIST FIPS 204', 'zh': 'ML-DSA · NIST 标准 FIPS 204'},
@@ -202,6 +203,20 @@ def nist_map(c):
         scheme = {'mldsa': 'ML-DSA', 'falcon': 'Falcon', 'slhdsa': 'SLH-DSA', 'xmss': 'XMSS', 'wots': 'WOTS+'}[k]
         nst = {'mldsa': 'fips', 'falcon': 'draft', 'slhdsa': 'fips', 'xmss': 'sp800208', 'wots': 'notnist'}[k]
         out.append({'fam': fam, 'scheme': scheme, 'st': nst, 'var': st in ('var', 'sel') and k == 'slhdsa' and 'fips205' not in c['algo_chips'] or st == 'var'})
+        lab = scheme_labels(c).get(k)
+        if lab:
+            out[-1]['label'] = lab
+    return out
+
+
+def scheme_labels(c):
+    """{scheme: {en, zh}}: the name a scheme goes by on every chip, status line and chart for this chain, where the plain
+    'ML-DSA · NIST standard' form would say something wrong. A SPHINCS+ (pre-standard) label takes the SPHINCS+ chip's text;
+    a chain can name its own in chains.json (scheme_label), e.g. a deterministic Falcon variant."""
+    out = {}
+    if 'sphincs' in c['algo_chips'] and 'fips205' not in c['algo_chips']:
+        out['slhdsa'] = {'en': CHIPS['sphincs']['en'], 'zh': CHIPS['sphincs']['zh']}
+    out.update(c.get('scheme_label') or {})
     return out
 
 
@@ -258,6 +273,15 @@ HYBRID = re.compile(r'\bhybrid\b|paired with', re.I)
 COVERAGE = {5: 'default', 4: 'optin', 3: 'testnet'}
 DAY = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 MONTH = re.compile(r'^\d{4}-\d{2}(-\d{2})?$')
+DATED = re.compile(r'^\d{4}-(\d{2}(-\d{2})?|Q[1-4])$')  # a day, a month or a quarter (2025-Q1)
+
+
+def day_of(d):
+    """A sortable day for a milestone date: a month counts as its 15th, a quarter as the 15th of its middle month
+    (the same convention as sortKey in app.js)."""
+    if re.fullmatch(r'\d{4}-Q[1-4]', d):
+        return f'{d[:4]}-{(int(d[-1]) - 1) * 3 + 2:02d}-15'
+    return d if DAY.match(d) else d + '-15'
 
 
 def progress(c, checked):
@@ -265,11 +289,11 @@ def progress(c, checked):
     (not our own checks, and not entries marked progress: false, such as ordinary releases, comments or target dates).
     n90 counts those with a primary source in the 90 days to the check date; latest is the newest of any grade."""
     today = date.fromisoformat(checked)
-    ev = [m for m in c.get('milestones', []) if m.get('verified', True) and not m.get('checked') and m.get('progress', True) and MONTH.match(m.get('date') or '')]
-    age = lambda m: (today - date.fromisoformat(m['date'] if DAY.match(m['date']) else m['date'] + '-15')).days
+    ev = [m for m in c.get('milestones', []) if m.get('verified', True) and not m.get('checked') and m.get('progress', True) and DATED.match(m.get('date') or '')]
+    age = lambda m: (today - date.fromisoformat(day_of(m['date']))).days
     n90 = sum(1 for m in ev if m.get('grade', 'primary') == 'primary' and 0 <= age(m) <= 90)
     y1 = any(0 <= age(m) <= 365 for m in ev)
-    last = max(ev, key=lambda m: m['date'], default=None)
+    last = max(ev, key=lambda m: day_of(m['date']), default=None)
     latest = {'date': last['date'], 'en': last['name'], 'zh': last.get('zh'), 'grade': last.get('grade', 'primary'),
               'url': last.get('source_url'), 'type': last['type']} if last else None
     return {'n90': n90, 'y1': y1, 'latest': latest}
@@ -280,7 +304,7 @@ def field(c, key):
     x = c.get(key)
     if not x:
         return None
-    return {k: x.get(k) for k in ('value', 'en', 'zh', 'source_url', 'grade', 'date', 'auditor', 'figure', 'figure_zh', 'publisher', 'publisher_zh') if x.get(k) is not None}
+    return {k: x.get(k) for k in ('value', 'en', 'zh', 'source_url', 'grade', 'date', 'auditor', 'figure', 'figure_zh', 'publisher', 'publisher_zh', 'explain') if x.get(k) is not None}
 
 
 # The site mark: a staircase of six steps, one per stage, on a dark tile. Inline in the header; also the favicon.
@@ -616,10 +640,10 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'reviewed': c['last_reviewed'], 'basis': c['stage_basis'],
         'x_talk': sorted(c.get('x_talk') or [], key=lambda t: t['date'], reverse=True),
         # no company or foundation and no named developer on X: the X block shows this note (and the 7-day community count, when there is one)
-        'no_team': bool(c.get('no_team')), 'no_team_note': c.get('no_team_note'), 'x_c7': c.get('x_community_7d'),
+        'no_team': bool(c.get('no_team')), 'no_team_note': c.get('no_team_note'), 'x_c7': c.get('x_community_7d'), 'x_c7_to': ((c.get('x_community_7d_window') or {}).get('end') or '')[:10] or None,
         'basis_src': bsrc, 'basis_grade': bgrade,
         'since': since,
-        'status': standard_status(c), 'schemes': schemes(c), 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': bool(HYBRID.search(c['algo']['en'])),
+        'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': bool(HYBRID.search(c['algo']['en'])),
         'cov': COVERAGE.get(c['stage'], 'none'), 'mig': field(c, 'migration'), 'audit': field(c, 'audit'), 'expo': field(c, 'exposure'),
         'prog': progress(c, checked), 'scope': 'top' if rank is not None else 'other',
         'design': 'native' if c['kind'] == 'native' else ('upgraded' if c['stage'] >= 3 else 'notyet'), 'netw': 'mainnet' if c['network_status'] == 'mainnet' else 'testnet',
@@ -1087,6 +1111,11 @@ def home_view(v, lang):
     keep = ('id', 'icon', 'name', 'zh_name', 'aliases', 'pinyin', 'ticker', 'kind', 'category', 'rank', 'stage', 'algo', 'chips', 'fam', 'status', 'schemes', 'nist', 'hybrid',
             'cov', 'prog', 'scope', 'design', 'netw', 'claim', 'basis_grade', 'flags', 'econ', 'no_team')
     h = {k: v[k] for k in keep}
+    # a chain's own scheme names and deployed-status line, only where it has them (the table shows the same text as the chain page)
+    if v['slab']:
+        h['slab'] = v['slab']
+    if v['snote']:
+        h['snote'] = v['snote']
     h['level'] = v['ap']['level']
     h['reviewed'] = v['reviewed']
     h['level_open'] = v['ap'].get('open') or []
@@ -1456,7 +1485,7 @@ def timeline_view(T, lab):
 
 NIST_IR8547 = 'https://csrc.nist.gov/pubs/ir/8547/final'
 DEADLINES = 'data/authority-deadlines.json'
-LADDER_KINDS = ('start', 'complete', 'disallow')
+LADDER_KINDS = ('start', 'deprecated', 'complete', 'disallow')
 LADDER_FIRST = ('us', 'uk', 'eu')  # rows in this order (by the id's first part), then the rest in file order
 LADDER_YEARS = (2024, 2035)
 
@@ -1470,8 +1499,9 @@ def deadline_ladder(F):
        "jurisdictions": [{"id": "us-nist",              # first part before "-" groups rows for the country filter
                           "name_en": "United States (NIST)", "name_zh": "美国（NIST）",   # text in brackets shows smaller
                           "milestones": [{"year": 2035, "date_if_exact": null or "2030-12-31",
-                                          "kind": "start" | "complete" | "disallow",
+                                          "kind": "start" | "deprecated" | "complete" | "disallow",
                                           "what_en": "...", "what_zh": "...", "body": "NIST", "doc_title": "...",
+                                          "doc_title_zh": "..." (optional; the English title shows when missing),
                                           "url": "https://...", "quote": "verbatim sentence", "verified": true}]}]}
     Returns {'rows': [{'id', 'group', 'name': {en, zh}, 'sub': {en, zh}, 'nodes': [{'year', 'date', 'kind', 'what': {en, zh},
     'body', 'doc', 'quote', 'url'}]}], 'checked', 'years': [first, last]}, or None when the file is missing."""
@@ -1490,7 +1520,7 @@ def deadline_ladder(F):
             if d and (not re.fullmatch(r'\d{4}-\d{2}-\d{2}', d) or int(d[:4]) != m['year']):
                 sys.exit(f'{w} {m["year"]}: date_if_exact must be YYYY-MM-DD in that year')
             nodes.append({'year': m['year'], 'date': d, 'kind': m['kind'], 'what': {'en': m['what_en'], 'zh': m['what_zh']},
-                          'body': m.get('body', ''), 'doc': m.get('doc_title', ''), 'quote': m['quote'], 'url': m['url']})
+                          'body': m.get('body', ''), 'doc': {'en': m.get('doc_title', ''), 'zh': m.get('doc_title_zh') or m.get('doc_title', '')}, 'quote': m['quote'], 'url': m['url']})
         if not nodes:
             continue
         nodes.sort(key=lambda n: (n['year'], LADDER_KINDS.index(n['kind'])))
@@ -1637,7 +1667,7 @@ def headline(views, checked):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default='_site')
-    ap.add_argument('--base', default='/post-quantum-blockchains/')
+    ap.add_argument('--base', default=PUBLIC_BASE)
     ap.add_argument('--analytics', action='store_true', help='add the Cloudflare Web Analytics beacon to every page (the Pages deploy only; '
                     'never local previews or test builds, so their visits stay out of the counts)')
     ap.add_argument('--changes', default='data/changes', help='folder of weekly issues (tests pass a fixture folder)')
@@ -1710,7 +1740,7 @@ def main():
         t = TEXT[lang]
         common = {'lang': lang, 'base': base, 'repo': REPO, 'chips': CHIPS, 'checked': checked, 'mcap_date': mcap_date,
                   'has_changes': bool(changes), 'data_url': REPO + '/tree/main/data', 'chain_count': len(views), 'top_n': TOP_N,
-                  'release': release, 'examples': examples, 'site_url': ORIGIN + path_for(lang, ''), 'site_root': ORIGIN + path_for('en', ''),
+                  'release': release, 'examples': examples, 'site_url': ORIGIN + path_for(lang, ''), 'site_root': ORIGIN + path_for('en', ''), 'public_root': ORIGIN + PUBLIC_BASE,
                   'asof': asof, 'method': method_versions[-1]['version'], 'shots': shots,
                   'extra': {'designers': bool(people), 'official': bool(tl), 'verify': bool(archs), 'notes': bool(nts), 'attention': bool(att),
                             'pages': [{'slug': d['slug'], 'group': d['group'], 'foot': d.get('foot', ''), 'nav': page_text(d['nav'], lang)} for d in tpages]}, 'econ_vocab': econ_vocab,

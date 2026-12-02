@@ -293,9 +293,19 @@ def validate_chains():
             bilingual(c.get('no_team_note'),f'{cid}.no_team_note')
             require(not talk,f'a chain with no_team lists no posts on X: {cid}')
         else:
-            require('no_team_note' not in c and 'x_community_7d' not in c,f'no_team_note and x_community_7d go with no_team: {cid}')
+            require('no_team_note' not in c and 'x_community_7d' not in c and 'x_community_7d_window' not in c,f'no_team_note and x_community_7d go with no_team: {cid}')
         n7=c.get('x_community_7d')
         require(n7 is None or (type(n7) is int and n7>=0),f'x_community_7d is null or a count: {cid}')
+        for k,lab in (c.get('scheme_label') or {}).items():
+            require(k in ('mldsa','falcon','slhdsa','xmss','wots','other'),f'scheme_label key is a scheme (mldsa, falcon, slhdsa, xmss, wots, other): {cid}')
+            bilingual(lab,f'{cid}.scheme_label.{k}')
+        if c.get('status_note') is not None:
+            bilingual(c['status_note'],f'{cid}.status_note')
+        if (c.get('exposure') or {}).get('explain') is not None:
+            bilingual(c['exposure']['explain'],f'{cid}.exposure.explain')
+        w7=c.get('x_community_7d_window')
+        require(w7 is None or (n7 is not None and re.match(r'\d{4}-\d{2}-\d{2}',str(w7.get('start',''))) and re.match(r'\d{4}-\d{2}-\d{2}',str(w7.get('end',''))) and w7.get('source')),
+                f'x_community_7d_window goes with a count and has start, end (ISO dates) and source: {cid}')
     # an alias or pinyin must not point at two chains
     owner={}
     for c in chains:

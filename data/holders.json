@@ -198,8 +198,8 @@
  },
  "raqcoin": {
   "today": {
-   "en": "Every Raqcoin address signs with Rainbow or UOV keys; since the upgrade at fork height 267120, new keys default to configuration 274, which has no public break.",
-   "zh": "Raqcoin 每个地址都用 Rainbow 或 UOV 密钥签名；升级（分叉高度 267120）后，新密钥默认用配置 274，暂无公开攻破。"
+   "en": "Every Raqcoin address signs with Rainbow or UOV keys; since the upgrade at fork height 267120, new keys default to configuration 274, with no public analysis found.",
+   "zh": "Raqcoin 每个地址都用 Rainbow 或 UOV 密钥签名；升级（分叉高度 267120）后，新密钥默认用配置 274，未见公开分析。"
   },
   "signal": {
    "en": "Watch for any public analysis of configuration 274; this site found none as of 2026-11-27.",
