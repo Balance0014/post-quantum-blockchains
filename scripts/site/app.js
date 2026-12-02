@@ -27,7 +27,7 @@ const bibtex = () => `@misc{pqblockchains_${D.release.version.replace(/\W/g, "")
   version = {${D.release.version}},
   year = {${D.release.date.slice(0, 4)}},
   url = {${D.site_url}},
-  note = {Data checked ${D.checked}. Licensed CC BY-NC 4.0}
+  note = {Data as of ${D.asof}. Licensed CC BY-NC 4.0}
 }`;
 const URL_ASK = REPO + "/issues/new?template=question.yml", URL_X = "https://x.com/balance0014";
 /* private reporting for security problems with the site or the data pipeline (GitHub security advisories) */
@@ -936,7 +936,7 @@ const evDef = (g, v) => (EV(g)[v] || {})["def_" + lang] || "";
 const consOf = (c) => c.econ ? c.econ.cons.v : null;
 const issueOf = (c) => c.econ ? c.econ.issue.v : null;
 const econTip = (g, x) => [evDef(g, x.v), x.src ? L("econ_src")(host(x.src), "") : ""].filter(Boolean).join("\n");
-const econSrc = (x, d) => x && x.src ? `<br><span class="note-small">${esc(L("source"))}${CO()}${srcLink(x.src)}${d ? ` · ${esc(L("checked_tag"))} ${esc(fmtDate(d))}` : ""}</span>` : "";
+const econSrc = (x, d) => x && x.src ? `<br><span class="note-small">${esc(L("source"))}${CO()}${srcLink(x.src)}${d ? ` · ${esc(L("e_reviewed"))} ${esc(fmtDate(d))}` : ""}</span>` : "";
 /* zh also gives the round figure in 万 or 亿 */
 function bigZh(n) {
   const [u, w] = n >= 1e8 ? [1e8, "亿"] : n >= 1e4 ? [1e4, "万"] : [0, ""];
@@ -1411,7 +1411,7 @@ function dataHTML() {
     <div class="tri">
       <div class="card box mf"><div class="mf-h"><h3>${esc(L("data_dl_h"))}</h3>${mfB(L("data_dl_h"))}</div><div class="files">${Object.entries(L("data_files")).map(([n, sub]) => file(n, sub)).join("")}</div><p class="fine-note">${esc(L("data_lic"))}</p></div>
       <div class="card box mf"><div class="mf-h"><h3>${esc(L("data_ai_h"))}</h3>${mfB(L("data_ai_h"))}</div><p>${esc(L("data_ai_p"))}</p><div class="files">${file("llms.txt", L("data_llms"))}</div></div>
-      <div class="card box mf"><div class="mf-h"><h3>${esc(L("data_cite_h"))}</h3>${mfB(L("data_cite_h"))}</div><code class="cite" id="cite-text">${esc(M.cite(D.release.version, D.release.date, D.site_url))}</code>
+      <div class="card box mf"><div class="mf-h"><h3>${esc(L("data_cite_h"))}</h3>${mfB(L("data_cite_h"))}</div><code class="cite" id="cite-text">${esc(M.cite(D.release.version, D.asof, D.site_url))}</code>
         <div class="row"><button type="button" class="btn" id="copy-cite">${esc(L("copy"))}</button><button type="button" class="btn" data-bib>${esc(L("strip_bib"))}</button><a href="${href("method/")}#cite">${esc(L("foot_cite_link"))} <span aria-hidden="true">→</span></a></div></div>
     </div></section>`;
 }
@@ -2012,7 +2012,7 @@ function renderData() {
     <p>${esc(L("lic_other"))}</p>
     <p class="fine-note">${esc(L("lic_icons"))}</p>
     <p class="row-btns"><a class="btn primary" href="${REPO}/issues/new?template=used-by.yml" target="_blank" rel="noopener">${esc(L("lic_reg"))} ↗</a><a class="btn" href="${blob("LICENSE")}" target="_blank" rel="noopener">${esc(L("lic_full"))} ↗</a><a class="btn" href="${REPO}/issues/new" target="_blank" rel="noopener">${esc(L("lic_ask"))} ↗</a></p>
-    ${H("cite", L("data_cite_h"))}<p><code class="cite" id="cite-text">${esc(M.cite(D.release.version, D.release.date, D.site_url))}</code></p>
+    ${H("cite", L("data_cite_h"))}<p><code class="cite" id="cite-text">${esc(M.cite(D.release.version, D.asof, D.site_url))}</code></p>
     <p class="row-btns"><button type="button" class="btn" data-copy="cite-text">${esc(L("copy"))}</button><a class="btn" href="${blob("CITATION.cff")}" target="_blank" rel="noopener">CITATION.cff ↗</a></p>
     ${submitBox()}
   </article></div>`);
@@ -2092,7 +2092,7 @@ const METHOD = {
       "A snapshot, not a live feed: every entry shows the date its claims were last checked, and an entry not reviewed for 90 days is flagged on its page.",
       "All data and every script are public on GitHub, so anyone can re-run the checks."],
     cite_h: "How to cite",
-    cite: (v, d, url) => `Balance Zhao. Post-Quantum Blockchains, version ${v} (${d}). ${url}. Data licensed CC BY-NC 4.0.`,
+    cite: (v, d, url) => `Balance Zhao. Post-Quantum Blockchains, version ${v}, data as of ${d}. ${url}. Data licensed CC BY-NC 4.0.`,
     cite_p: "To cite one chain, use its page address and the date its claims were last checked, shown at the top of the page. Every data change raises the version number and is recorded in the changelog.",
     cite_files: "Download the data (JSON):", cite_meta: "Citation metadata:",
   },
@@ -2162,7 +2162,7 @@ const METHOD = {
       "这是某一时点的快照，不是实时数据：每条都标明说法最近核对的日期，超过 90 天没有复核的会在页面上提示。",
       "所有数据和脚本都公开在 GitHub 上，谁都可以重新跑一遍核查。"],
     cite_h: "如何引用",
-    cite: (v, d, url) => `Balance Zhao. Post-Quantum Blockchains, version ${v} (${d}). ${url}. Data licensed CC BY-NC 4.0.`,
+    cite: (v, d, url) => `Balance Zhao. Post-Quantum Blockchains, version ${v}, data as of ${d}. ${url}. Data licensed CC BY-NC 4.0.`,
     cite_p: "引用某一条链时，请写它的页面网址和页面顶部标明的最近核对日期。每次数据变更都会升版本号，并记录在更新记录里。",
     cite_files: "下载数据（JSON）：", cite_meta: "引用元数据：",
   },
@@ -2188,7 +2188,7 @@ function howHTML() {
   const raw = (f) => `https://raw.githubusercontent.com/Balance0014/post-quantum-blockchains/main/data/${f}`;
   const H = (id, k) => `<h2 id="${id}">${esc(M[k])}</h2>`;
   const toc = [["stages", "scale_h"], ["rules", "rules_h"], ["groups", "groups_h"], ["network", "net_h"], ["algorithms", "algo_h"], ["evidence", "grades_h"], ["xtalk", "x_h"], ["numbers", "nums_h"], ["charts", "charts_h"], ["data", "dims_h"], ["coverage", "who_h"], ["updates", "cad_h"], ["limits", "open_h"], ["versions", "mv_h"], ["dates", "dates_h"], ["cite", "cite_h"]];
-  const cite = `${H("cite", "cite_h")}<p><code class="cite">${esc(M.cite(D.release.version, D.release.date, D.site_url))}</code></p><p>${esc(M.cite_p)}</p>
+  const cite = `${H("cite", "cite_h")}<p><code class="cite">${esc(M.cite(D.release.version, D.asof, D.site_url))}</code></p><p>${esc(M.cite_p)}</p>
     <p>${esc(M.cite_files)}${SEP(M.cite_files)}${["chains.json", "network.json", "projects.json", "sources.json"].map((f) => `<a href="${raw(f)}" target="_blank" rel="noopener" class="mono">${f}</a>`).join(" · ")}</p>
     <p>${esc(M.cite_meta)}${SEP(M.cite_meta)}<a href="${blob("CITATION.cff")}" target="_blank" rel="noopener" class="mono">CITATION.cff</a> · <a href="${blob("CHANGELOG.md")}" target="_blank" rel="noopener" class="mono">CHANGELOG.md</a></p>`;
   const groups = ["scope", "design", "netw", "ss", "cov", "mig", "audit"].map((k) => F[k].vals.map((v, i) => `<tr><td>${i ? "" : esc(L(LAB[k]))}</td><td>${esc(F[k].lab(v))}</td><td>${esc(F[k].def(v))}</td></tr>`).join("")).join("");

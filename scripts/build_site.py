@@ -1074,14 +1074,15 @@ def site_views():
 
 
 def data_as_of(views, checked):
-    """The one date the whole site is 'as of': the newest of the network check, any chain's source review and any
-    post on X we opened. Every other date on the site is labelled with what was checked that day."""
-    return max([checked] + [v['reviewed'] for v in views] + [t['checked'] for v in views for t in v['x_talk']])
+    """The one date the whole site is 'as of': the newest of the network check, any chain's source review, any
+    post on X we opened and any token-economics source check. Every other date on the site is labelled with what was
+    checked that day."""
+    return max(page_lastmod(v, checked) for v in views)
 
 
 def page_lastmod(v, checked):
     """The newest date behind one chain page, for the sitemap."""
-    return max([checked, v['reviewed']] + [t['checked'] for t in v['x_talk']])
+    return max([checked, v['reviewed']] + [t['checked'] for t in v['x_talk']] + ([v['econ']['checked']] if v.get('econ') else []))
 
 
 def headline(views, checked):
