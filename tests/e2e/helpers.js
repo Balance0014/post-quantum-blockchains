@@ -4,7 +4,7 @@
 //  - may read and write the clipboard (for the copy buttons).
 const base = require('@playwright/test');
 
-const ORIGIN = 'http://127.0.0.1:8090';
+const ORIGIN = `http://127.0.0.1:${+process.env.E2E_PORT || 8090}`; // the same port as playwright.config.js
 const SITE = `${ORIGIN}/post-quantum-blockchains/`;
 
 const test = base.test.extend({
