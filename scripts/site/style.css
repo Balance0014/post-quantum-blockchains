@@ -1315,3 +1315,8 @@ section.arch-i{margin-block:var(--sp-6)}
 .prose p,.prose li,.answer .claim,.answer .basis,.ev,.note-small{overflow-wrap:anywhere}
 /* phones: the correction rule (also in the footer's Corrections group and on the method page) stays off the home page, so the page keeps under eight screens */
 @media (max-width:640px){#contact .ct-list{display:none}}
+/* notes index: one row per note, newest first */
+.prose ol.notes{list-style:none;margin:8px 0 0;padding:0;display:grid}
+.prose ol.notes>li{display:grid;gap:4px;padding:18px 0;border-top:1px solid var(--line)}
+.prose ol.notes h2{font-size:19px;margin:0;line-height:1.35;text-wrap:balance}
+.prose ol.notes p{margin:0;color:var(--ink-2)}

@@ -1,0 +1,147 @@
+{
+ "slug": "lattice-papers-2026-11-30",
+ "date": "2026-12-02",
+ "title": {
+  "en": "Is ML-DSA broken? What the lattice papers of 30 November 2026 mean for post-quantum chains",
+  "zh": "ML-DSA 被破解了吗？11 月 30 日的格密码论文对抗量子链意味着什么"
+ },
+ "desc": {
+  "en": "No. The papers give no attack on ML-DSA at the parameter sets in use, and no chain changes stage. What they show, what they do not, and what it means for seed phrases and for chains that use lattice signatures.",
+  "zh": "没有。论文对实际使用的 ML-DSA 参数没有给出攻击，也没有哪条链因此调档。这篇讲清论文说了什么、没说什么，以及对助记词和用格签名的链意味着什么。"
+ },
+ "lede": {
+  "en": "Short answer: no. Neither ML-DSA nor its standard parameters is broken by these papers, and nothing in our ratings changes. The rest of this note sets out what the papers show, what they do not, and what it means if you hold coins on a chain that uses lattice signatures.",
+  "zh": "简短回答：没有。这几篇论文既没有破解 ML-DSA 方案，也没有破解它的标准参数，我们的评档也不因此改变。下面讲论文说了什么、没说什么，以及你的币如果在用格签名的链上，这意味着什么。"
+ },
+ "sections": [
+  {
+   "id": "what-happened",
+   "h": {
+    "en": "What the papers show",
+    "zh": "论文说了什么"
+   },
+   "body": [
+    {
+     "p": {
+      "en": "On 2026-11-30 Anthropic published four lattice papers with a Lean formalization. The main result is a quantum algorithm for structured module lattices (including Module-LWE) that is quasi-polynomial in an asymptotic sense. It gives no concrete attack on standardized parameters: the authors say it is faster only at key sizes far larger than those used in practice, is dramatically slower at real-world sizes, and could not be extended into a practical attack. As of 2026-12-02 NIST had not commented; the cryptographers' statement (CIRG) and Cloudflare see no practical threat and recommend continuing migration while keeping algorithms replaceable. The authors say the result lowers long-term confidence in structured lattices.",
+      "zh": "2026-11-30，Anthropic 公开 4 篇格密码论文和 Lean 形式化证明。主结果是一个针对结构化模块格（含 Module-LWE）的量子算法，在渐近意义上是准多项式时间。它没有给出对标准参数的具体攻击：论文作者自己说，这个算法只在比实际大得多的密钥长度上更快，在实际使用的密钥长度上比现有方法慢得多，他们试过把它扩展成现实攻击，做不到。截至 12-02，NIST 没有发表声明；密码学家联合声明（CIRG）和 Cloudflare 认为没有现实威胁，同时建议继续迁移、保留更换算法的能力。论文作者也说，这个结果降低了对结构化格的长期信心。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "what-they-do-not",
+   "h": {
+    "en": "What they do not show",
+    "zh": "论文没说什么"
+   },
+   "body": [
+    {
+     "list": [
+      {
+       "en": "No concrete attack on ML-DSA (FIPS 204) or ML-KEM (FIPS 203) at the parameter sets in use. The authors say the algorithm is slower than known methods at real-world key sizes.",
+       "zh": "没有针对实际参数下 ML-DSA（FIPS 204）或 ML-KEM（FIPS 203）的具体攻击。作者说，在实际使用的密钥长度上，这个算法比现有方法更慢。"
+      },
+      {
+       "en": "No change to NIST’s standards: as of 2 December 2026 NIST had not commented.",
+       "zh": "NIST 的标准没有变化：截至 2026-12-02，NIST 没有发表声明。"
+      },
+      {
+       "en": "Nothing about hash-based signatures (SPHINCS+ / SLH-DSA, XMSS, WOTS+): they do not rest on lattices.",
+       "zh": "和基于哈希的签名（SPHINCS+ / SLH-DSA、XMSS、WOTS+）无关：它们不依赖格。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seed-phrases",
+   "h": {
+    "en": "Do seed phrases stop working?",
+    "zh": "助记词会失效吗？"
+   },
+   "body": [
+    {
+     "p": {
+      "en": "No. A BIP-39 seed phrase is turned into a seed by a hash function (PBKDF2 with HMAC-SHA512), not by a lattice, and the papers say nothing about it. On a chain that derives post-quantum keys from that seed, the keys rest on the signature scheme itself, and the papers give no attack on it at the sizes in use.",
+      "zh": "不会。BIP-39 助记词是用哈希函数（PBKDF2 加 HMAC-SHA512）变成种子的，和格无关，论文也没有涉及。在用这个种子派生抗量子密钥的链上，密钥靠的是签名方案本身，而论文对实际使用的参数没有给出攻击。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lattice-chains",
+   "h": {
+    "en": "Chains that use lattice signatures",
+    "zh": "用格签名的链"
+   },
+   "body": [
+    {
+     "p": {
+      "en": "ML-DSA (Dilithium) and Falcon are lattice schemes; Falcon rests on NTRU lattices, another structured kind. Our algorithm map shows which chains use each family. Their stages stay as they are: a stage records what holders can use on mainnet, and the papers change nothing there. What we watch next is NIST’s response and statements from the chains’ own teams.",
+      "zh": "ML-DSA（Dilithium）和 Falcon 都是格签名；Falcon 用的是 NTRU 格，也是一种结构化的格。哪些链用哪一类，见首页的算法版图。这些链的档位不变：档位记录的是持币人在主网上今天能用什么，论文没有改变这一点。接下来我们看 NIST 的回应和各链团队自己的说明。"
+     }
+    },
+    {
+     "links": [
+      {
+       "href": {
+        "en": "https://balance0014.github.io/post-quantum-blockchains/#fig-algo",
+        "zh": "https://balance0014.github.io/post-quantum-blockchains/zh/#fig-algo"
+       },
+       "text": {
+        "en": "Algorithm map",
+        "zh": "算法版图"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "what-we-do",
+   "h": {
+    "en": "What we will do",
+    "zh": "我们接下来怎么做"
+   },
+   "body": [
+    {
+     "p": {
+      "en": "We re-check when NIST responds and log any change, with its source, in This week. How we rated this case is on the edge cases page.",
+      "zh": "NIST 有正式表态后我们重核，有变化就记进「本周变化」，附出处。这一条我们怎么判，写在边界案例页。"
+     }
+    },
+    {
+     "links": [
+      {
+       "href": {
+        "en": "https://balance0014.github.io/post-quantum-blockchains/edge-cases/#lattice-paper",
+        "zh": "https://balance0014.github.io/post-quantum-blockchains/zh/edge-cases/#lattice-paper"
+       },
+       "text": {
+        "en": "Edge cases: the lattice papers",
+        "zh": "边界案例：格密码论文"
+       }
+      },
+      {
+       "href": {
+        "en": "https://balance0014.github.io/post-quantum-blockchains/changes/",
+        "zh": "https://balance0014.github.io/post-quantum-blockchains/zh/changes/"
+       },
+       "text": {
+        "en": "This week",
+        "zh": "本周变化"
+       }
+      }
+     ]
+    },
+    {
+     "note": {
+      "en": "Sources: github.com/anthropics/formal-math/tree/main/lattices (the papers and proofs); the authors' post on X from Anthropic's account; cirg.org/statements/1; Cloudflare's blog.",
+      "zh": "出处：github.com/anthropics/formal-math/tree/main/lattices（论文和证明）；Anthropic 官方 X 账号上的作者说明；cirg.org/statements/1；Cloudflare 博客。"
+     }
+    }
+   ]
+  }
+ ]
+}
