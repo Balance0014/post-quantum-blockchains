@@ -2003,7 +2003,15 @@ function renderHome() {
     const el = document.getElementById("chains");
     el.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
     const fix = () => { const r = el.getBoundingClientRect(); if (r.top > window.innerHeight * 0.5 || r.bottom < 0) el.scrollIntoView({ block: "start" }); };
-    setTimeout(fix, 900);
+    /* the check 0.9 s later corrects a smooth scroll that stopped short; once the reader scrolls away from the table
+       themselves, it is dropped, so the page never jumps back under their finger */
+    const INPUT = ["wheel", "touchstart", "keydown", "pointerdown"];
+    let last = Math.abs(el.getBoundingClientRect().top), t = 0;
+    const stop = () => { clearTimeout(t); window.removeEventListener("scroll", away); INPUT.forEach((k) => window.removeEventListener(k, stop, true)); };
+    const away = () => { const d = Math.abs(el.getBoundingClientRect().top); if (d > last + 4) stop(); else last = d; };
+    window.addEventListener("scroll", away, { passive: true });
+    setTimeout(() => INPUT.forEach((k) => window.addEventListener(k, stop, { capture: true, passive: true })), 0); /* after the click that called it */
+    t = setTimeout(() => { stop(); fix(); }, 900);
   };
   const reset = (keep) => { Object.assign(state, DEFAULT, { sort: state.sort }, keep || {}); q.value = state.q; };
   initSort((v) => { state.sort = v; renderTable(true); });

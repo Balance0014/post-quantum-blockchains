@@ -125,6 +125,9 @@ test.describe('Home', () => {
     await openFilters(page, phone);
     await page.locator('details.moref summary').click();
     const n = await page.locator('.fbtn[data-k]').count();
+    /* one click on and one off per button (65 now; about 10 ms of page work each): the time allowed grows with the count,
+       since a slow test machine needs about a second per button for the clicks and checks alone */
+    test.setTimeout(Math.max(90000, 30000 + n * 2500));
     let tried = 0;
     for (let i = 0; i < n; i++) {
       const b = page.locator('.fbtn[data-k]').nth(i);
@@ -300,6 +303,31 @@ test.describe('Home', () => {
     await expect(btn).toHaveAttribute('aria-expanded', 'false');
     await expect(rows(page)).toHaveCount(20);
     expect(Math.abs(y1 - y0), 'the button is back where it was when the list was opened').toBeLessThan(5);
+  });
+
+  test('The chain table fits its box with every font 10% larger, so no row control is cut off', async ({ page, phone }) => {
+    test.skip(phone, 'the phone list has no table box');
+    await page.locator('#tbody').scrollIntoViewIfNeeded();
+    const [tw, bw] = await page.evaluate(() => {
+      const els = [...document.querySelectorAll('body *')], px = els.map((e) => parseFloat(getComputedStyle(e).fontSize));
+      els.forEach((e, i) => { e.style.fontSize = `${px[i] * 1.1}px`; });
+      const t = document.querySelector('#tbody').closest('table');
+      return [Math.round(t.getBoundingClientRect().width), t.parentElement.clientWidth];
+    });
+    expect(tw, 'table width against its box').toBeLessThanOrEqual(bw);
+  });
+
+  test('After "show in the table", scrolling back up is not undone a moment later', async ({ page, phone }) => {
+    /* reduced motion: the jump to the table is instant, so the reader can take over at once in every browser
+       (WebKit lets a running smooth scroll win over a scroll made from a script) */
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await unfold(page, phone, '#questions');
+    await page.locator('[data-view]').first().click();
+    await page.waitForTimeout(150);
+    /* the reader takes over (a wheel turn or a touch) and goes back to the top of the page */
+    await page.evaluate((k) => { window.dispatchEvent(new Event(k)); window.scrollTo(0, 0); }, phone ? 'touchstart' : 'wheel');
+    await page.waitForTimeout(1300);
+    expect(await page.evaluate(() => window.scrollY), 'the page jumped back to the table').toBeLessThan(50);
   });
 
   test('"More" on a row expands the latest step and folds it', async ({ page, phone }) => {
