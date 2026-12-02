@@ -43,8 +43,8 @@
        "zh": "没有针对实际参数下 ML-DSA（FIPS 204）或 ML-KEM（FIPS 203）的具体攻击。作者说，在实际使用的密钥长度上，这个算法比现有方法更慢。"
       },
       {
-       "en": "No change to NIST’s standards: as of 2 December 2026 NIST had not commented.",
-       "zh": "NIST 的标准没有变化：截至 2026-12-02，NIST 没有发表声明。"
+       "en": "NIST’s standards are unchanged: FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA) are still the current versions.",
+       "zh": "NIST 的标准没有改动，FIPS 203（ML-KEM）和 FIPS 204（ML-DSA）仍是现行版本。"
       },
       {
        "en": "Nothing about hash-based signatures (SPHINCS+ / SLH-DSA, XMSS, WOTS+): they do not rest on lattices.",
@@ -78,8 +78,8 @@
    "body": [
     {
      "p": {
-      "en": "ML-DSA (Dilithium) and Falcon are lattice schemes; Falcon rests on NTRU lattices, another structured kind. Our algorithm map shows which chains use each family. Their stages stay as they are: a stage records what holders can use on mainnet, and the papers change nothing there. What we watch next is NIST’s response and statements from the chains’ own teams.",
-      "zh": "ML-DSA（Dilithium）和 Falcon 都是格签名；Falcon 用的是 NTRU 格，也是一种结构化的格。哪些链用哪一类，见首页的算法版图。这些链的档位不变：档位记录的是持币人在主网上今天能用什么，论文没有改变这一点。接下来我们看 NIST 的回应和各链团队自己的说明。"
+      "en": "ML-DSA (Dilithium) and Falcon are lattice schemes. Falcon (FN-DSA) uses NTRU lattices, and the papers likewise give no attack on it at the parameters in use. Our algorithm map shows which chains use each family. Their stages stay as they are: a stage records what holders can use on mainnet, and the papers change nothing there. What we watch next is NIST’s response and statements from the chains’ own teams.",
+      "zh": "ML-DSA（Dilithium）和 Falcon 都是格签名。Falcon（FN-DSA）用的是 NTRU 格，论文同样没有给出在实际参数下针对它的攻击。哪些链用哪一类，见首页的算法版图。这些链的档位不变：档位记录的是持币人在主网上今天能用什么，论文没有改变这一点。接下来我们看 NIST 的回应和各链团队自己的说明。"
      }
     },
     {
