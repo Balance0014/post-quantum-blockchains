@@ -50,13 +50,34 @@ def stage_words(stage, names, lang):
     return f'第 {stage} 档 · {names[stage]}' if lang == 'zh' else f'Stage {stage} · {names[stage]}'
 
 
+def badge_label(v, names, lang):
+    """What a screen reader and the SVG <title> say for a badge: the chain, its stage and the credit line."""
+    nm = v['zh_name'] if lang == 'zh' and v.get('zh_name') else v['name']
+    right = stage_words(v['stage'], names, lang)
+    return (f'{nm}{" " if nm[-1].isascii() else ""}{right}。{SITE_ZH}，作者 {HANDLE}（{REPO_SHORT}）' if lang == 'zh'
+            else f'{nm} is at stage {v["stage"]} of 5, {names[v["stage"]]}. {SITE_EN} by {HANDLE} ({REPO_SHORT})')
+
+
+def short_svg(v, names, lang):
+    """The short badge: one stage-coloured piece reading "PQ stage 2/5" (抗量子 2/5 档), with the same credit line in its title."""
+    s = v['stage']
+    text = f'抗量子 {s}/5 档' if lang == 'zh' else f'PQ stage {s}/5'
+    W = round(text_width(text) + 16)
+    label = badge_label(v, names, lang)
+    tw = text_width(text)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="20" role="img" aria-label="{escape(label)}">'
+            f'<title>{escape(label)}</title><clipPath id="r"><rect width="{W}" height="20" rx="3" fill="#fff"/></clipPath>'
+            f'<g clip-path="url(#r)"><rect width="{W}" height="20" fill="{STAGE_BG[s]}"/></g>'
+            f'<g text-anchor="middle" font-family="{FONT}" font-size="11">'
+            f'<text x="{round(W / 2, 1)}" y="15" fill="#010101" fill-opacity=".25" textLength="{tw}">{escape(text)}</text>'
+            f'<text x="{round(W / 2, 1)}" y="14" fill="{STAGE_FG[s]}" textLength="{tw}">{escape(text)}</text></g></svg>\n')
+
+
 def badge_svg(v, names, lang):
     left, right = (SITE_ZH if lang == 'zh' else SITE_EN), stage_words(v['stage'], names, lang)
     lw, rw = text_width(left) + 16, text_width(right) + 16
     W = round(lw + rw)
-    nm = v['zh_name'] if lang == 'zh' and v.get('zh_name') else v['name']
-    label = (f'{nm}{" " if nm[-1].isascii() else ""}{right}。{SITE_ZH}，作者 {HANDLE}（{REPO_SHORT}）' if lang == 'zh'
-             else f'{nm} is at stage {v["stage"]} of 5, {names[v["stage"]]}. {SITE_EN} by {HANDLE} ({REPO_SHORT})')
+    label = badge_label(v, names, lang)
     s, fg = v['stage'], STAGE_FG[v['stage']]
     t = lambda x, cx, s_, col: (f'<text x="{cx}" y="15" fill="#010101" fill-opacity=".25" textLength="{text_width(s_)}">{escape(s_)}</text>'
                                 f'<text x="{cx}" y="14" fill="{col}" textLength="{text_width(s_)}">{escape(s_)}</text>')
@@ -115,7 +136,10 @@ def snippets(v, lang):
     nm = v.get('zh_name') if zh and v.get('zh_name') else v['name']
     page = f"{SITE_URL}{'zh/' if zh else ''}chains/{v['id']}/"
     badge = f"{SITE_URL}badges/{'zh/' if zh else ''}{v['id']}.svg"
+    short = f"{SITE_URL}badges/short/{'zh/' if zh else ''}{v['id']}.svg"
     alt = (f"{nm}：抗量子第 {v['stage']} 档（{SITE_ZH}，作者 {HANDLE}）" if zh
            else f"{nm}: post-quantum stage {v['stage']} of 5 ({SITE_EN} by {HANDLE})")
     return {'page': page, 'md': f'[![{alt}]({badge})]({page})',
-            'html': f'<a href="{page}"><img src="{badge}" alt="{alt}" height="20"></a>'}
+            'html': f'<a href="{page}"><img src="{badge}" alt="{alt}" height="20"></a>',
+            'short_md': f'[![{alt}]({short})]({page})',
+            'short_html': f'<a href="{page}"><img src="{short}" alt="{alt}" height="20"></a>'}

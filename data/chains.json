@@ -37,7 +37,7 @@
    "coingecko_id": "bitcoin",
    "mcap_rank": 1,
    "stage": 2,
-   "stage_label": "Formal proposal",
+   "stage_label": "Proposal",
    "stage_basis": {
     "en": "BIP-360 and BIP-361 are merged into the BIPs repository as Draft. Neither adds a post-quantum signature, so stage 3 needs one on a test network.",
     "zh": "BIP-360 和 BIP-361 已以草案状态合并进 BIPs 库。两者都不含抗量子签名，要到 3 档，得先有抗量子签名进入测试网。"
@@ -334,7 +334,7 @@
    "coingecko_id": "ethereum",
    "mcap_rank": 2,
    "stage": 2,
-   "stage_label": "Formal proposal",
+   "stage_label": "Proposal",
    "stage_basis": {
     "en": "EIP-8051 (ML-DSA) and EIP-8052 (Falcon-512) verification precompiles are merged into the EIPs repository as Draft. No public testnet lets holder accounts sign with them yet.",
     "zh": "EIP-8051（ML-DSA）和 EIP-8052（Falcon-512）验签预编译已以草案状态合并进 EIPs 库，但还没有公开测试网让持币人账户用它们签名。"
@@ -1423,7 +1423,7 @@
    "coingecko_id": "zcash",
    "mcap_rank": 11,
    "stage": 2,
-   "stage_label": "Formal proposal",
+   "stage_label": "Proposal",
    "stage_basis": {
     "en": "ZIP 2005 is Final and NU6.3 moved new shielded funds into the recoverable Ironwood pool on mainnet. The post-quantum Recovery Protocol is not specified yet, and recoverability alone tops out at stage 2.",
     "zh": "ZIP 2005 已定稿，NU6.3 已在主网把新的隐私资金转入可恢复的 Ironwood 池。抗量子恢复协议尚未制定，而「资金可恢复」最高只评 2 档。"
@@ -4362,7 +4362,7 @@
    "layer": "L1",
    "projects_id": "qanplatform",
    "stage": 2,
-   "stage_label": "Formal proposal",
+   "stage_label": "Proposal",
    "stage_basis": {
     "en": "Official documentation says XLINK pairs ML-DSA-65 with secp256k1 on the public testnet, but no primary source (code or a checked transaction) confirms it, so the stage is capped at 2 as a stated plan.",
     "zh": "官方文档说测试网上 XLINK 把 ML-DSA-65 和 secp256k1 配对使用，但没有原始出处（代码或核对过的交易）能证实，所以按「官方说法」最高记 2 档。"
@@ -6736,7 +6736,7 @@
    "coingecko_id": "stellar",
    "mcap_rank": 20,
    "stage": 2,
-   "stage_label": "Formal proposal",
+   "stage_label": "Proposal",
    "algo": {
     "en": "ML-DSA-44/65/87 (FIPS 204), contract level only",
     "zh": "ML-DSA-44/65/87（FIPS 204），仅限合约层"
@@ -11483,7 +11483,7 @@
    "coingecko_id": null,
    "mcap_rank": null,
    "stage": 2,
-   "stage_label": "Formal proposal",
+   "stage_label": "Proposal",
    "algo": {
     "en": "Dilithium3, the round-3 version (not the FIPS 204 ML-DSA-65 standard), for transactions and consensus; Kyber768 between nodes",
     "zh": "Dilithium3（第三轮版本，不是 FIPS 204 定稿的 ML-DSA-65），用于交易和共识；节点之间用 Kyber768"
@@ -12001,7 +12001,7 @@
    "coingecko_id": "aptos",
    "mcap_rank": 114,
    "stage": 2,
-   "stage_label": "Formal proposal",
+   "stage_label": "Proposal",
    "stage_basis": {
     "en": "AIP-137 (SLH-DSA-SHA2-128s accounts) is merged in the official AIP repository with status Accepted, and the signature code is in aptos-core, but the feature flag is off on mainnet and on testnet.",
     "zh": "AIP-137（SLH-DSA-SHA2-128s 账户）已合并进官方 AIP 库，状态为 Accepted，签名代码也已进入 aptos-core，但主网和测试网的功能开关都还没打开。"
@@ -13021,7 +13021,7 @@
    "coingecko_id": "sei-network",
    "mcap_rank": 139,
    "stage": 2,
-   "stage_label": "Formal proposal",
+   "stage_label": "Proposal",
    "stage_basis": {
     "en": "SIP-5 'Post-Quantum Authorization for EVM Accounts' (ML-DSA-44) is merged in the official SIP repository as Draft; no code is in sei-chain yet.",
     "zh": "SIP-5「EVM 账户的抗量子授权」（ML-DSA-44）已以草案状态合并进官方 SIP 库；sei-chain 里还没有对应代码。"
@@ -15921,7 +15921,7 @@
    "coingecko_id": "asentum",
    "mcap_rank": null,
    "stage": 2,
-   "stage_label": "Formal proposal",
+   "stage_label": "Proposal",
    "stage_basis": {
     "en": "The official website and repository READMEs say every signature is ML-DSA-65 (Dilithium3), and the public testnet is producing blocks. The node code is not public, so the scheme rests on project documentation alone and the stage is capped at 2. Testnet transactions show r and s as 0, so the signature actually used cannot be read from them.",
     "zh": "官网和代码库说明写明所有签名都是 ML-DSA-65（Dilithium3），公开测试网在出块。节点代码不公开，签名方案只有项目文档为证，所以最高记 2 档。测试网交易的签名字段 r 和 s 都是 0，从中看不出实际用的签名。"
@@ -16058,10 +16058,17 @@
    "coingecko_id": null,
    "mcap_rank": null,
    "stage": 2,
-   "stage_label": "Formal proposal",
+   "stage_label": "Proposal",
    "stage_basis": {
     "en": "The official whitepaper (v2.0.2) and the public SDK (crates/retium-sdk/src/key.rs) use ML-DSA-44 as the only signature scheme, and the public testnet is producing blocks. The node code is not public and no on-chain transaction signature was checked, so the stage is capped at 2.",
     "zh": "官方白皮书（v2.0.2）和公开 SDK（crates/retium-sdk/src/key.rs）只用 ML-DSA-44 一种签名，公开测试网在出块。节点代码不公开，链上交易的签名也没核对，所以最高记 2 档。"
+   },
+   "stage_basis_more": {
+    "anchor": "stage-evidence",
+    "label": {
+     "en": "What each stage needs",
+     "zh": "每一档要交什么证据"
+    }
    },
    "algo": {
     "en": "ML-DSA-44 (FIPS 204), the only scheme",
@@ -16433,6 +16440,298 @@
     "source_url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/README.md#L218-L224",
     "grade": "primary",
     "date": "2026-09-24"
+   }
+  },
+  {
+   "id": "pqch",
+   "name": "PQCH",
+   "zh_name": null,
+   "aliases": [
+    "PostQuantum Cash"
+   ],
+   "pinyin": [],
+   "ticker": "PQCH",
+   "kind": "native",
+   "network_status": "mainnet",
+   "layer": "L1",
+   "coingecko_id": null,
+   "mcap_rank": null,
+   "stage": 5,
+   "stage_label": "Default",
+   "stage_basis": {
+    "en": "A Bitcoin Core fork with its own genesis on 2026-11-27. Consensus rejects classical output types from genesis (src/validation.cpp, post-quantum rules from height 0); the script interpreter verifies ML-DSA-44 together with Schnorr for normal spends and SLH-DSA-SHA2-128s as a recovery path; the wallet code creates only post-quantum P2MR addresses (src/wallet/wallet.cpp).",
+    "zh": "Bitcoin Core 的分叉，2026-11-27 自己创世。共识层自创世起拒绝经典输出类型（src/validation.cpp，抗量子规则从高度 0 生效）；脚本解释器验证普通花费的 ML-DSA-44 + Schnorr 双签，以及恢复路径的 SLH-DSA-SHA2-128s；钱包代码只生成抗量子 P2MR 地址（src/wallet/wallet.cpp）。"
+   },
+   "pq_mainnet_since": {
+    "date": "2026-11-27",
+    "basis": "genesis",
+    "event": {
+     "en": "Genesis block time set in the chain parameters (2026-11-27 23:00:00 UTC); the post-quantum output rules apply from height 0.",
+     "zh": "链参数中设定的创世区块时间（2026-11-27 23:00:00 UTC）；抗量子输出规则从高度 0 起生效。"
+    },
+    "source_url": "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/kernel/chainparams.cpp#L212",
+    "grade": "primary"
+   },
+   "algo": {
+    "en": "ML-DSA-44 (FIPS 204) together with Schnorr for normal spends; SLH-DSA-SHA2-128s (FIPS 205) as a recovery path",
+    "zh": "普通花费用 ML-DSA-44（FIPS 204）和 Schnorr 双签；SLH-DSA-SHA2-128s（FIPS 205）作恢复路径"
+   },
+   "algo_chips": [
+    "fips204",
+    "fips205"
+   ],
+   "consensus": {
+    "en": "PoW",
+    "zh": "工作量证明（PoW）"
+   },
+   "holder_can_use_today": {
+    "en": "Yes, required: the network accepts only post-quantum P2MR outputs, and the wallet makes pqc1p… addresses. The mainnet was five days old when we checked.",
+    "zh": "可以，而且必须：网络只接受抗量子 P2MR 输出，钱包生成 pqc1p… 地址。我们核查时主网上线五天。"
+   },
+   "note": {
+    "en": "The mainnet launched on 2026-11-27. The repository has no stars, the coin is not on CoinGecko or CoinMarketCap, and the only block data comes from the project's own explorer. Activity found: posts on the project's Telegram channel (30 Nov 2026) and release v1.0.0.",
+    "zh": "主网 2026-11-27 上线。代码库没有星标，币没上 CoinGecko 和 CoinMarketCap，区块数据只有项目自己的浏览器。找到的活跃迹象：项目 Telegram 频道的发帖（2026-11-30）和 v1.0.0 发布。"
+   },
+   "latest_step": {
+    "date": "2026-11-27",
+    "text": "Mainnet launched with release v1.0.0; the post-quantum output rules apply from the genesis block.",
+    "zh": "主网随 v1.0.0 发布上线，抗量子输出规则自创世块起生效。"
+   },
+   "milestones": [
+    {
+     "date": "2026-11-27",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "Mainnet genesis; consensus rejects classical output types from height 0.",
+     "zh": "主网创世；共识层自高度 0 起拒绝经典输出类型。",
+     "status": {
+      "en": "Live",
+      "zh": "运行中"
+     },
+     "source_url": "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/kernel/chainparams.cpp#L278",
+     "verified": true
+    },
+    {
+     "date": "2026-11-27",
+     "type": "mainnet",
+     "grade": "official",
+     "name": "Release v1.0.0.",
+     "zh": "v1.0.0 发布。",
+     "status": {
+      "en": "Released",
+      "zh": "已发布"
+     },
+     "source_url": "https://github.com/pqch-core/pqch/releases/tag/v1.0.0",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": null,
+     "type": "code",
+     "grade": "primary",
+     "name": "The wallet makes only post-quantum P2MR addresses and refuses other address types.",
+     "zh": "钱包只生成抗量子 P2MR 地址，拒绝其他地址类型。",
+     "status": {
+      "en": "In the mainnet client",
+      "zh": "已在主网客户端中"
+     },
+     "source_url": "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/wallet/wallet.cpp#L3108-L3111",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": null,
+     "type": "code",
+     "grade": "primary",
+     "name": "The script interpreter verifies ML-DSA-44 and SLH-DSA-SHA2-128s signatures.",
+     "zh": "脚本解释器验证 ML-DSA-44 和 SLH-DSA-SHA2-128s 签名。",
+     "status": {
+      "en": "In the mainnet client",
+      "zh": "已在主网客户端中"
+     },
+     "source_url": "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/script/interpreter.cpp#L1750-L1756",
+     "verified": true,
+     "progress": false
+    }
+   ],
+   "unverified": [],
+   "sources": [
+    "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/wallet/wallet.cpp#L3108-L3111",
+    "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/validation.cpp#L807-L810",
+    "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/kernel/chainparams.cpp#L278",
+    "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/script/interpreter.cpp#L1750-L1756",
+    "https://github.com/pqch-core/pqch/releases/tag/v1.0.0"
+   ],
+   "network": {
+    "probe": {
+     "url": "https://explorer.pqch.org/api/blocks",
+     "steps": [
+      {
+       "url": "https://explorer.pqch.org/api/blocks",
+       "extract": {
+        "height": "0.height",
+        "time": "0.timestamp"
+       }
+      }
+     ],
+     "time_fmt": "s"
+    },
+    "block_interval_s": 60,
+    "block_interval_source": "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/kernel/chainparams.cpp#L157",
+    "source_kind": "project"
+   },
+   "code": {
+    "repo": "pqch-core/pqch"
+   },
+   "last_reviewed": "2026-12-02",
+   "migration": {
+    "value": "native",
+    "en": "PQCH has accepted only post-quantum (or keyless) outputs since its genesis on 27 Nov 2026, so there are no classical-key coins to move.",
+    "zh": "PQCH 自 2026-11-27 创世起只接受抗量子（或无密钥）输出，没有传统密钥下的币需要迁移。",
+    "source_url": "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/validation.cpp#L807-L810",
+    "grade": "primary",
+    "date": "2026-11-27"
+   }
+  },
+  {
+   "id": "verona",
+   "name": "Verona",
+   "zh_name": null,
+   "aliases": [
+    "XION"
+   ],
+   "pinyin": [],
+   "ticker": "VERONA",
+   "kind": "upgrading",
+   "network_status": "mainnet",
+   "layer": "L1",
+   "coingecko_id": "verona",
+   "mcap_rank": null,
+   "stage": 4,
+   "stage_label": "Mainnet opt-in",
+   "stage_basis": {
+    "en": "Since the v32 upgrade on 2026-10-28 (height 24,718,000), mainnet accepts ML-DSA-65 account keys: the node runs Cosmos SDK v0.55.0, whose signature check verifies ML-DSA-65 (x/auth/ante/sigverify.go), and the chain's auth parameters include sig_verify_cost_mldsa65 = 750. secp256k1 stays the default, so holders opt in.",
+    "zh": "2026-10-28 的 v32 升级（高度 24,718,000）之后，主网接受 ML-DSA-65 账户密钥：节点用 Cosmos SDK v0.55.0，其签名检查验证 ML-DSA-65（x/auth/ante/sigverify.go），链上 auth 参数里有 sig_verify_cost_mldsa65 = 750。默认仍是 secp256k1，持币人可自选。"
+   },
+   "pq_mainnet_since": {
+    "date": "2026-10-28",
+    "basis": "activation",
+    "event": {
+     "en": "The v32 upgrade was applied at height 24,718,000, with block time 2026-10-28 13:21:51 UTC; from then on mainnet accepts ML-DSA-65 account keys.",
+     "zh": "v32 升级在高度 24,718,000 生效，区块时间为 2026-10-28 13:21:51 UTC；自此主网接受 ML-DSA-65 账户密钥。"
+    },
+    "source_url": "https://rpc.xion-mainnet-1.burnt.com/block?height=24718000",
+    "grade": "primary"
+   },
+   "algo": {
+    "en": "ML-DSA-65 (FIPS 204) account keys",
+    "zh": "ML-DSA-65（FIPS 204）账户密钥"
+   },
+   "algo_chips": [
+    "fips204"
+   ],
+   "consensus": {
+    "en": "PoS (CometBFT)",
+    "zh": "权益证明（PoS，CometBFT）"
+   },
+   "holder_can_use_today": {
+    "en": "Yes, as an option: an account can use an ML-DSA-65 key. Ledger devices support only secp256k1, and we did not check other wallets.",
+    "zh": "可以，可选：账户可以用 ML-DSA-65 密钥。Ledger 只支持 secp256k1，其他钱包我们没核。"
+   },
+   "note": {
+    "en": "Verona was formerly called XION. The rating covers account (holder) signatures. Validator consensus keys on mainnet are still ed25519. We did not check whether any mainnet account already uses an ML-DSA-65 key, or which wallets can create one.",
+    "zh": "Verona 原名 XION。评档针对账户（持币人）签名。主网验证者的共识密钥仍是 ed25519。我们没有核实主网上是否已有账户在用 ML-DSA-65 密钥，也没有核实哪些钱包能创建这种账户。"
+   },
+   "latest_step": {
+    "date": "2026-10-28",
+    "text": "The v32 upgrade (height 24,718,000) turned on ML-DSA-65 account keys on mainnet; secp256k1 stays the default.",
+    "zh": "v32 升级（高度 24,718,000）在主网开启 ML-DSA-65 账户密钥；默认仍是 secp256k1。"
+   },
+   "milestones": [
+    {
+     "date": "2026-10-28",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "The v32 upgrade is applied at height 24,718,000; mainnet accepts ML-DSA-65 account keys, opt-in.",
+     "zh": "v32 升级在高度 24,718,000 生效；主网接受 ML-DSA-65 账户密钥，可选用。",
+     "status": {
+      "en": "Live, opt-in",
+      "zh": "已上线，可选用"
+     },
+     "source_url": "https://rpc.xion-mainnet-1.burnt.com/block?height=24718000",
+     "verified": true
+    },
+    {
+     "date": "2026-10-28",
+     "type": "mainnet",
+     "grade": "official",
+     "name": "Release v32.0.0 adds ML-DSA-65 (NIST FIPS 204) signatures for native account keys.",
+     "zh": "v32.0.0 发布，为原生账户密钥加入 ML-DSA-65（NIST FIPS 204）签名。",
+     "status": {
+      "en": "Released",
+      "zh": "已发布"
+     },
+     "source_url": "https://github.com/burnt-labs/xion/releases/tag/v32.0.0",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": null,
+     "type": "code",
+     "grade": "primary",
+     "name": "Cosmos SDK v0.55.0, which the chain runs, verifies ML-DSA-65 account signatures (code pinned to a commit).",
+     "zh": "链所用的 Cosmos SDK v0.55.0 可验证 ML-DSA-65 账户签名（代码固定到具体提交）。",
+     "status": {
+      "en": "In the mainnet client",
+      "zh": "已在主网客户端中"
+     },
+     "source_url": "https://github.com/cosmos/cosmos-sdk/blob/64fd208a11fb54f7ffdca1a1290c2cfbbc254e49/x/auth/ante/sigverify.go#L593-L594",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-12-02",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "Chain data check: the auth parameters of xion-mainnet-1 include sig_verify_cost_mldsa65 = 750.",
+     "zh": "链上数据核查：xion-mainnet-1 的 auth 参数里有 sig_verify_cost_mldsa65 = 750。",
+     "status": {
+      "en": "Checked",
+      "zh": "已核查"
+     },
+     "source_url": "https://api.xion-mainnet-1.burnt.com/cosmos/auth/v1beta1/params",
+     "verified": true,
+     "checked": true,
+     "progress": false
+    }
+   ],
+   "unverified": [],
+   "sources": [
+    "https://github.com/cosmos/cosmos-sdk/blob/64fd208a11fb54f7ffdca1a1290c2cfbbc254e49/x/auth/ante/sigverify.go#L593-L594",
+    "https://github.com/cosmos/cosmos-sdk/blob/64fd208a11fb54f7ffdca1a1290c2cfbbc254e49/crypto/keyring/keyring.go#L213",
+    "https://github.com/burnt-labs/xion/blob/b5ce16d26f9bd33a1d2631df36355a507a02c63b/go.mod#L43",
+    "https://github.com/burnt-labs/xion/releases/tag/v32.0.0",
+    "https://api.xion-mainnet-1.burnt.com/cosmos/auth/v1beta1/params"
+   ],
+   "network": {
+    "probe": {
+     "preset": "cosmos-rest",
+     "url": "https://api.xion-mainnet-1.burnt.com"
+    },
+    "block_interval_s": null,
+    "block_interval_source": null
+   },
+   "code": {
+    "repo": "burnt-labs/xion"
+   },
+   "last_reviewed": "2026-12-02",
+   "migration": {
+    "value": "available",
+    "en": "A Verona holder can set up an account with an ML-DSA-65 key and move coins to it; secp256k1 accounts keep working, so moving is the holder's choice.",
+    "zh": "Verona 持币人可以建一个用 ML-DSA-65 密钥的账户，把币转过去；secp256k1 账户照常可用，转不转由持币人决定。",
+    "source_url": "https://github.com/burnt-labs/xion/releases/tag/v32.0.0",
+    "grade": "official",
+    "date": "2026-10-28"
    }
   }
  ],

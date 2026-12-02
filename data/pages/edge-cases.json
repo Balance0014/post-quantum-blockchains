@@ -136,8 +136,8 @@
   {
    "id": "starknet",
    "h": {
-    "en": "Starknet: why third-party account contracts count as stage 4",
-    "zh": "Starknet：第三方写的账户合约为什么算 4 档"
+    "en": "Starknet (stage 4) and Stellar (stage 2): when an account contract counts",
+    "zh": "Starknet（4 档）和 Stellar（2 档）：账户合约什么时候算数"
    },
    "body": [
     {
@@ -158,6 +158,16 @@
      "p": {
       "en": "Rule 3 says third-party wallets, vaults and contracts never change a stage. Starknet is the one exception, because its protocol leaves signing to the account contract. A post-quantum account class that is declared on mainnet and that holders can use directly therefore counts as mainnet opt-in, stage 4. The chain page names each author, says whether it is audited, and carries a \"no audit found\" tag. Tags never lower a stage; they show where the evidence stops.",
       "zh": "规则第 3 条，第三方钱包、金库和合约不改档。唯一的例外就是 Starknet 这类链：协议本来就把「怎么签名」交给账户合约，所以主网上已经声明、持币人能直接用的抗量子账户类，算「主网可自选」，4 档。链页同时写明作者是谁、有没有审计，并挂「未找到审计」标签。标签不降档，只说明证据到哪为止。"
+     }
+    },
+    {
+     "label": {
+      "en": "Compared with Stellar:",
+      "zh": "和 Stellar 比："
+     },
+     "p": {
+      "en": "Both chains let a mainnet contract check a post-quantum signature, so they can look alike. The difference is what an account is. On Starknet every account is a contract and the protocol has no signature of its own, so the account class a holder deploys is the account. On Stellar, accounts are built into the protocol and sign with Ed25519; since Protocol 30 a Soroban contract can verify ML-DSA, but a holder gets that only by moving funds into a contract account someone else wrote, which rule 3 does not count. Stellar stays at stage 2 until post-quantum signers can be added to ordinary G… accounts, which the Stellar Development Foundation plans for 2027 (a plan, so not rated).",
+      "zh": "两条链的主网上都有合约能验证抗量子签名，看起来很像。区别在于账户是什么。Starknet 上每个账户本身就是合约，协议没有自带的签名，持币人部署的账户类就是账户。Stellar 的账户是协议自带的，用 Ed25519 签名；Protocol 30 之后，Soroban 合约能验证 ML-DSA，但持币人要把资金转进别人写的合约账户才用得上，按规则 3 不算数。等普通的 G… 账户能加上抗量子签名者（Stellar 发展基金会计划在 2027 年做到，计划不参与评档），Stellar 才会往上走。"
      }
     }
    ]

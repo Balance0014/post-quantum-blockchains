@@ -48,7 +48,7 @@ def validate_research():
     require((topic/'capacity.json').read_text(encoding='utf-8') == capacity_output(), 'Stale capacity calculation')
     print('OK: 16 unchanged original image files, provenance, dimensions and capacity arithmetic')
 
-STAGE_LABELS=['Nothing public','Research','Formal proposal','Testnet','Mainnet opt-in','Default']
+STAGE_LABELS=['Nothing public','Research','Proposal','Testnet','Mainnet opt-in','Default']
 MILESTONE_TYPES={'research','proposal','code','testnet','mainnet','wallet','thirdparty'}
 DATE_RE=re.compile(r'^\d{4}(-Q[1-4]|-\d{2}(-\d{2})?)?$')
 CJK=re.compile(r'[\u4e00-\u9fff]')
@@ -129,6 +129,10 @@ def validate_chains():
             bilingual(c[f],f'{cid}.{f}')
         if c.get('note'):
             bilingual(c['note'],f'{cid}.note')
+        # an optional link from the stage text to a section of the method page
+        if c.get('stage_basis_more'):
+            require(re.fullmatch(r'[a-z0-9-]+',c['stage_basis_more'].get('anchor') or ''),f'stage_basis_more.anchor is a lowercase heading id: {cid}')
+            bilingual(c['stage_basis_more']['label'],f'{cid}.stage_basis_more.label')
         for k,v in (c.get('four') or {}).items():
             require(k in {'today','watch','can','next'},f'Unknown box {k}: {cid}')
             bilingual(v,f'{cid}.four.{k}')

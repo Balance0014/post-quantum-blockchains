@@ -10,7 +10,7 @@ The tracker rates what is live. It doesn't forecast when quantum computers might
 | --- | --- | --- |
 | 0 | Nothing public | No public post-quantum research, roadmap or proposal from the core developers, the foundation or the main client teams. |
 | 1 | Research | Official research, a roadmap, an open proposal or prototype code from the core developers, the foundation or the main client teams exists, but nothing is merged into the official proposal repository yet. Proposals by outside contributors are shown on the timeline and do not set a stage. |
-| 2 | Formal proposal | A quantum-related protocol change is merged into the official proposal repository (BIP, EIP, ZIP and so on) at Draft status or later. A chain with no public proposal process counts a formal protocol specification published by its core team. A passing mention of a future quantum measure inside a proposal about something else does not count. |
+| 2 | Proposal | A quantum-related protocol change is merged into the official proposal repository (BIP, EIP, ZIP and so on) at Draft status or later. A chain with no public proposal process counts a formal protocol specification published by its core team. A passing mention of a future quantum measure inside a proposal about something else does not count. |
 | 3 | Testnet | On the chain's official public testnet, holders can authorize a transfer with a post-quantum signature. |
 | 4 | Mainnet opt-in | On mainnet, holders can choose post-quantum protection for their funds at the protocol level. |
 | 5 | Default | New accounts use post-quantum signatures by default, or transfers require them. |
@@ -22,6 +22,20 @@ Rules:
 3. Third-party wallets, vaults and contracts are listed on the timeline but never change a chain's stage. One exception: on a chain where every account is a contract and the protocol has no built-in account signature (Starknet), a post-quantum account class declared on mainnet counts, whoever wrote it; the chain's entry names the author and whether it is audited.
 4. Plans and target dates are shown and never rated. When only the project's own documentation or announcements describe a feature, and no code, release or chain data confirms it, the stage is capped at 2 and the reason says so.
 5. Only a person changes a stage, and only with a primary-source milestone in `data/chains.json`. The weekly patrol never does.
+
+## What evidence each stage needs
+
+Node code means the software that validates blocks and transactions on the official network: the full node, validator client or runtime. An SDK, wallet library, explorer or document shows how to sign, not what the network accepts, so on its own it cannot confirm a stage 3 to 5 feature.
+
+| Stage | What must be shown | What counts as proof | Not enough on its own |
+| --- | --- | --- | --- |
+| 1 Research | Post-quantum research, a roadmap, an open proposal or prototype code from the core developers, the foundation or the main client teams | A link to it and the author's role | Work by outside contributors |
+| 2 Proposal | A quantum-related protocol change merged into the official proposal repository at Draft or later; with no proposal process, a formal specification from the core team | The merged file, pinned to a commit | An open pull request; a passing mention inside another proposal |
+| 3 Testnet | Holders can authorize a transfer with a post-quantum signature on the official public testnet | Node code or an official release with the feature, plus testnet data showing it is switched on (a protocol setting or enacted proposal read from the chain, or a post-quantum-signed transaction in an explorer) | A blog post, an SDK or a demo |
+| 4 Mainnet opt-in | The same on mainnet, with a way for holders to choose it at the protocol level: an address type, a key type, or on a chain where every account is a contract, an account class | Node code or a release, plus the activation on mainnet (height, protocol version or chain setting), or a post-quantum-signed mainnet transaction | Testnet only; wallets, vaults or contracts by third parties (rule 3) |
+| 5 Default | Stage 4, plus: transfers require post-quantum signatures, or the official wallet creates post-quantum addresses for new wallets by default | The consensus rule, or the official wallet's code | A README or website that says "default" |
+
+"Default" means what the protocol or the official wallet does for a new wallet, not how many holders have moved. A chain whose wallet still makes classical addresses unless asked, with a post-quantum option, is stage 4 (Q-BitX). To ask for a higher stage, open a correction with the links above; we reply within 2 days.
 
 ## Evidence grades
 

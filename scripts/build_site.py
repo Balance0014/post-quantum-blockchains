@@ -316,8 +316,8 @@ LOGO_BARS = ''.join(f'<rect x="{6 + i * 3.4:.1f}" y="{25 - (i + 1) * 3}" width="
 LOGO_SVG = f'<svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#1c1630"/>{LOGO_BARS}</svg>'
 
 
-STAGE_NAMES = {'en': ['Nothing public', 'Research', 'Formal proposal', 'Testnet', 'Mainnet opt-in', 'Default'],
-               'zh': ['无公开进展', '仅有研究', '已有正式提案', '仅限测试网', '主网可选用', '默认抗量子']}
+STAGE_NAMES = {'en': ['Nothing public', 'Research', 'Proposal', 'Testnet', 'Mainnet opt-in', 'Default'],
+               'zh': ['无公开进展', '研究阶段', '已有提案', '仅限测试网', '主网可选用', '默认抗量子签名']}
 
 KIND_ZH = {
     'algorithm specification or reference implementation': '算法规范或参考实现', 'attack reproduction': '攻击复现',
@@ -646,7 +646,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'x_talk': sorted(c.get('x_talk') or [], key=lambda t: t['date'], reverse=True),
         # no company or foundation and no named developer on X: the X block shows this note (and the 7-day community count, when there is one)
         'no_team': bool(c.get('no_team')), 'no_team_note': c.get('no_team_note'), 'x_c7': c.get('x_community_7d'), 'x_c7_to': ((c.get('x_community_7d_window') or {}).get('end') or '')[:10] or None,
-        'basis_src': bsrc, 'basis_grade': bgrade,
+        'basis_src': bsrc, 'basis_grade': bgrade, 'basis_more': c.get('stage_basis_more'),
         'since': since,
         'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'flab': c.get('flag_label') or {}, 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': bool(HYBRID.search(c['algo']['en'])),
         'cov': COVERAGE.get(c['stage'], 'none'), 'mig': field(c, 'migration'), 'audit': field(c, 'audit'), 'expo': field(c, 'exposure'),
@@ -1227,7 +1227,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
     by_stage = lambda vs: ', '.join(f'stage {s}: {sum(1 for v in vs if v["stage"] == s)}' for s in range(6))
     lines = [f'# {TEXT["en"]["brand"]}', '',
              f'> An open, source-checked tracker of post-quantum signatures on blockchains. {len(views)} chains, each rated on '
-             f'a 0 to 5 scale from primary sources (0 nothing public, 1 research, 2 formal proposal, 3 testnet, 4 mainnet opt-in, '
+             f'a 0 to 5 scale from primary sources (0 nothing public, 1 research, 2 proposal, 3 testnet, 4 mainnet opt-in, '
              f'5 post-quantum by default). Network data checked {checked}; version {release["version"]}. It rates only what is '
              f'already live, does not predict when current cryptography might be broken and says nothing about prices.', '',
              'Three categories, from two facts (is there a mainnet; did it start with post-quantum signatures by default): '
@@ -1299,7 +1299,8 @@ def embed_urls(v, base):
     o = ORIGIN + base
     return ({'en': f"{o}chains/{v['id']}/", 'zh': f"{o}zh/chains/{v['id']}/"},
             {'en': f"{o}badges/{v['id']}.svg", 'zh': f"{o}badges/zh/{v['id']}.svg"},
-            {'en': f"{o}badges/card/{v['id']}.svg", 'zh': f"{o}badges/card/zh/{v['id']}.svg"})
+            {'en': f"{o}badges/card/{v['id']}.svg", 'zh': f"{o}badges/card/zh/{v['id']}.svg"},
+            {'en': f"{o}badges/short/{v['id']}.svg", 'zh': f"{o}badges/short/zh/{v['id']}.svg"})
 
 
 def check_ranks(out):
@@ -1320,7 +1321,7 @@ def check_ranks(out):
 def write_embeds(out, views, checked, release, base):
     """The API (data/chains/index.json and one file per chain) and the badge and card of every chain."""
     api = out / 'data' / 'chains'
-    for sub in ('badges', 'badges/zh', 'badges/card', 'badges/card/zh'):
+    for sub in ('badges', 'badges/zh', 'badges/card', 'badges/card/zh', 'badges/short', 'badges/short/zh'):
         (out / sub).mkdir(parents=True, exist_ok=True)
     api.mkdir(parents=True, exist_ok=True)
     # The published contract: the OpenAPI description (its version is the release's) and the schema of a chain file.
@@ -1334,10 +1335,11 @@ def write_embeds(out, views, checked, release, base):
     bad = []
     index = []
     for v in views:
-        page, badge, card = embed_urls(v, base)
+        page, badge, card, _short = embed_urls(v, base)
         for lang in ('en', 'zh'):
             z = '/zh' if lang == 'zh' else ''
             (out / f'badges{z}' / f"{v['id']}.svg").write_text(embeds.badge_svg(v, STAGE_NAMES[lang], lang), encoding='utf-8')
+            (out / f'badges/short{z}' / f"{v['id']}.svg").write_text(embeds.short_svg(v, STAGE_NAMES[lang], lang), encoding='utf-8')
             (out / f'badges/card{z}' / f"{v['id']}.svg").write_text(embeds.card_svg(v, STAGE_NAMES[lang], lang, checked), encoding='utf-8')
         doc = embeds.chain_api(v, STAGE_NAMES, checked, release['version'], page, badge, card)
         bad += [f"data/chains/{v['id']}.json {e[1:]}" for e in schema_check.errors(doc, schema)]
@@ -1779,8 +1781,8 @@ def main():
                   'dateModified': v['reviewed'], 'url': ORIGIN + path_for(lang, f"chains/{v['id']}/"),
                   'mainEntity': [{'@type': 'Question', 'name': t['chain_q'].format(name=nm, sp=sp),
                                   'acceptedAnswer': {'@type': 'Answer', 'text': desc + cited[lang](v)}}]}
-            page_u, badge_u, card_u = embed_urls(v, base)
-            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], embed={'page': page_u, 'badge': badge_u, 'card': card_u}),
+            page_u, badge_u, card_u, short_u = embed_urls(v, base)
+            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u}),
                           t['chain_title'].format(name=nm, sp=sp), desc, ld))
         pages.append((lang, 'method/', dict(common, page='method', chains=[], left_out=left_out, head=head, methods=method_versions), t['method_title'], t['method_desc'], None))
         pages.append((lang, 'about/', dict(common, page='about', chains=[]), t['about_title'], t['about_desc'], None))

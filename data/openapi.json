@@ -185,6 +185,40 @@
     }
    }
   },
+  "/badges/short/{id}.svg": {
+   "get": {
+    "operationId": "getShortBadge",
+    "summary": "Short badge reading \"PQ stage 2/5\" for the chain's stage (English; /badges/short/zh/{id}.svg for Chinese)",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "Chain ID, as listed in data/chains/index.json (for example bitcoin, ethereum, qrl).",
+      "schema": {
+       "type": "string",
+       "pattern": "^[a-z0-9-]+$"
+      },
+      "example": "bitcoin"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "image/svg+xml": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "No chain with this ID (GitHub Pages serves its 404 page as HTML)."
+     }
+    }
+   }
+  },
   "/badges/card/{id}.svg": {
    "get": {
     "operationId": "getCard",

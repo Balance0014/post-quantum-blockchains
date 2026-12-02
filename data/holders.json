@@ -1455,5 +1455,33 @@
    "en": "To opt in, make a post-quantum address with getnewaddress \"\" pq and send coins to it; coins under classical addresses stay exposed until moved.",
    "zh": "要启用，用 getnewaddress \"\" pq 生成抗量子地址并把币转过去；传统地址里的币在转移前仍暴露。"
   }
+ },
+ "pqch": {
+  "today": {
+   "en": "PQCH is post-quantum by default: the network accepts only post-quantum P2MR outputs, and the wallet makes only pqc1p… addresses.",
+   "zh": "PQCH 默认抗量子：网络只接受抗量子 P2MR 输出，钱包只生成 pqc1p… 地址。"
+  },
+  "signal": {
+   "en": "Watch for independent explorers, nodes and miners; today the only block data comes from the project's own explorer.",
+   "zh": "关注独立的区块浏览器、节点和矿工；目前区块数据只有项目自己的浏览器。"
+  },
+  "action": {
+   "en": "Nothing to move: PQCH has accepted only post-quantum (or keyless) outputs since its genesis, so there are no classical-key coins.",
+   "zh": "没有需要迁移的币：PQCH 自创世起只接受抗量子（或无密钥）输出，没有传统密钥下的币。"
+  }
+ },
+ "verona": {
+  "today": {
+   "en": "Post-quantum signing is opt-in on mainnet: an account can use an ML-DSA-65 key since the v32 upgrade, while secp256k1 stays the default.",
+   "zh": "主网上抗量子签名需自行选择开启：自 v32 升级起，账户可以用 ML-DSA-65 密钥，默认仍是 secp256k1。"
+  },
+  "signal": {
+   "en": "Watch for wallet support for ML-DSA-65 accounts and for any change to the default key type; Ledger devices support only secp256k1.",
+   "zh": "关注钱包对 ML-DSA-65 账户的支持，以及默认密钥类型是否变化；Ledger 只支持 secp256k1。"
+  },
+  "action": {
+   "en": "To opt in, set up an account with an ML-DSA-65 key and move coins to it; coins under secp256k1 accounts stay exposed until moved.",
+   "zh": "要启用，建一个用 ML-DSA-65 密钥的账户并把币转过去；secp256k1 账户里的币在转移前仍暴露。"
+  }
  }
 }
