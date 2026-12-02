@@ -37,7 +37,7 @@ jobs:
         run: python3 -B tests/test_density.py
       - name: The weekly changes page, built from a fixture issue, lists its changes and the new X posts (tests/test_changes_page.py)
         run: python3 -B tests/test_changes_page.py
-      - name: The attention merge (a Grok reply: complete UTC days only, ai_only taken off, days replaced and listed) on a fixture (tests/test_attention_merge.py)
+      - name: 'The attention merge (a Grok reply: complete UTC days only, ai_only taken off, days replaced and listed) on a fixture (tests/test_attention_merge.py)'
         run: python3 -B tests/test_attention_merge.py
       - name: English pages have no Chinese; Chinese pages use Latin script only for names; every share card (og/twitter image, alt, locale) is in the page language (scripts/lang_purity.py says which)
         run: python3 -B scripts/lang_purity.py --site _site

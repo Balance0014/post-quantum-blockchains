@@ -1,0 +1,21 @@
+name: Workflow files
+# Parses every workflow file in .github/workflows. A workflow GitHub cannot read is shown only as a "workflow file
+# issue" and none of its checks run, and it cannot report that itself; this file (and the browser tests) report it.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  workflows:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 'Every workflow file parses and has triggers, jobs and steps (scripts/workflow_check.py)'
+        run: python3 -m pip install --quiet pyyaml==6.0.2 && python3 -B scripts/workflow_check.py

@@ -24,6 +24,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: 'Every workflow file parses (a file GitHub cannot read runs none of its checks and cannot report it itself)'
+        run: python3 -m pip install --quiet pyyaml==6.0.2 && python3 -B scripts/workflow_check.py
       - name: Build the website under its published path
         run: python3 -B scripts/build_site.py --out "$RUNNER_TEMP/serve/post-quantum-blockchains"
       - name: Install Playwright with Chromium, WebKit and Firefox
