@@ -7522,7 +7522,7 @@
      "en": "Mainnet switched on hashed accounts, which allow ML-DSA-65 and Falcon keys, at block 9,484,619. This site read an archive node on 2026-11-27: the switch is unset at block 9,484,618 and on at block 9,484,619.",
      "zh": "主网在第 9,484,619 个区块打开哈希账户开关，允许使用 ML-DSA-65 和 Falcon 密钥。本站 2026-11-27 读取归档节点：第 9,484,618 个区块时开关未设置，第 9,484,619 个区块时已打开。"
     },
-    "source_url": "https://www.taostats.io/block/9484619",
+    "source_url": "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9484619",
     "grade": "primary"
    },
    "latest_step": {
@@ -7581,7 +7581,7 @@
       "en": "Live on mainnet",
       "zh": "主网已上线"
      },
-     "source_url": "https://www.taostats.io/block/9484619",
+     "source_url": "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9484619",
      "verified": true
     },
     {
