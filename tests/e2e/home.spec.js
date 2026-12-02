@@ -473,7 +473,7 @@ test.describe('All pages', () => {
 
   test('Every page can be reached from the header menu and from the footer', async ({ page, u }) => {
     await page.goto(u(''));
-    for (const p of ['x/', 'method/', 'data/', 'about/', 'disclaimer/', 'official/', 'designers/']) {
+    for (const p of ['x/', 'changes/', 'method/', 'data/', 'about/', 'disclaimer/', 'official/', 'designers/']) {
       const sel = `a[href$="/${u(p)}"]`;
       await expect(page.locator(`#nav ${sel}`), `header dropdown links to ${p}`).toHaveCount(1);
       await expect(page.locator(`#mnav ${sel}`), `menu button lists ${p}`).toHaveCount(1);

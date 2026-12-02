@@ -119,6 +119,7 @@ const UI = {
     source: "Source", undated: "Undated", status: "Status",
     c_eyebrow: "This week", c_title: (n, s) => `${n} change${n === 1 ? "" : "s"} logged, ${s === 0 ? "no stage changes" : s + " stage change" + (s === 1 ? "" : "s")}.`,
     c_sub: "Found by the weekly patrol and reviewed by a person before publishing. A stage changes only when a primary source supports it.",
+    c_empty_h: "Changes, week by week", c_empty_p: "After each weekly patrol, the changes a person has checked are listed here: new releases, proposal status, network status and stage changes, each with its source. No issue has been published yet.", c_rss: "Follow by RSS", c_rss_p: "Paste this address into any feed reader to get each new issue:",
     c_s1: "stage changes", c_s2: "changes logged", c_s3: "chains checked", c_stage: "Stage", c_older: "Earlier issues",
     tracker: "Tracker",
     foot_fix: "The data lives on GitHub. Spot an error, or know a newer milestone? Open a correction with a primary source. We reply within 2 days, and a review decision usually comes within 3 days.",
@@ -342,6 +343,7 @@ const UI = {
     source: "出处", undated: "日期不详", status: "状态",
     c_eyebrow: "本周变化", c_title: (n, s) => `本期记录 ${n} 条变化，${s === 0 ? "没有链调整档位" : `${s} 条链调整了档位`}。`,
     c_sub: "由每周自动巡查发现，经人工核对后发布。只有原始出处支持时，才会调整档位。",
+    c_empty_h: "每周变化记录", c_empty_p: "每周巡查之后，经人工核对的变化会列在这里：新发布版本、提案状态、网络状态和档位调整，每条都附出处。目前还没有发布过一期。", c_rss: "用 RSS 订阅", c_rss_p: "把这个地址粘贴到任意 RSS 阅读器，每出一期都会收到：",
     c_s1: "次档位调整", c_s2: "条变化", c_s3: "条链已核对", c_stage: "档位", c_older: "往期",
     tracker: "本站",
     foot_fix: "数据公开在 GitHub 上。发现错误，或掌握更新的进展？请附上原始出处提交纠错。我们 2 天内回复，审核结果一般 3 天内给出。",
@@ -886,7 +888,7 @@ function chrome(view) {
   const ex = D.extra || {};
   const groups = [
     ["tracker", [["#overview", "nav_overview"], ["#chains", "ng_chains"], ["#timeline", "ng_timeline"]]],
-    ["updates", [ex.official && ["official/", "nav_official"], ["x/", "nav_x"], D.has_changes && ["changes/", "nav_changes"]]],
+    ["updates", [ex.official && ["official/", "nav_official"], ["x/", "nav_x"], ["changes/", "nav_changes"]]],
     ["research", [ex.designers && ["designers/", "nav_designers"], ["method/", "nav_method"], ["data/", "ng_data"]]],
     ["about", [["about/", "nav_about"], ["disclaimer/", "nav_disc"]]],
   ].map(([g, items]) => [g, items.filter(Boolean)]);
@@ -905,7 +907,7 @@ function chrome(view) {
   put("foot", `
     <div class="fcols">
       ${col(h1, [loc(href("about/"), L("nav_about")), loc(href("method/"), L("nav_method")), loc(href("disclaimer/"), L("nav_disc")), loc(href("about/") + "#contact", L("f_contact")), ext(URL_X, "X · @balance0014")])}
-      ${col(D.extra && (D.extra.designers || D.extra.official) ? L("f_h2") : h2, [D.extra && D.extra.official ? loc(href("official/"), L("nav_official")) : "", D.extra && D.extra.designers ? loc(href("designers/"), L("nav_designers")) : "", loc(href("data/"), L("f_api")), `<a href="${D.base}data/chains.csv">${esc(L("f_csv"))}</a>`, `<a href="${D.base}data/stage-history.csv">${esc(L("f_hist"))}</a>`, loc(href("x/"), L("nav_x")), D.has_changes ? loc(href("changes/"), L("nav_changes")) : "", `<a href="${D.base}llms.txt">llms.txt</a>`, `<span class="fver mono">${esc(L("f_dv")(D.release.data_version))}</span>`])}
+      ${col(D.extra && (D.extra.designers || D.extra.official) ? L("f_h2") : h2, [D.extra && D.extra.official ? loc(href("official/"), L("nav_official")) : "", D.extra && D.extra.designers ? loc(href("designers/"), L("nav_designers")) : "", loc(href("data/"), L("f_api")), `<a href="${D.base}data/chains.csv">${esc(L("f_csv"))}</a>`, `<a href="${D.base}data/stage-history.csv">${esc(L("f_hist"))}</a>`, loc(href("x/"), L("nav_x")), loc(href("changes/"), L("nav_changes")), `<a href="${D.base}llms.txt">llms.txt</a>`, `<span class="fver mono">${esc(L("f_dv")(D.release.data_version))}</span>`])}
       ${col(h3, [ext(URL_FIX, L("foot_btn_fix")), ext(URL_SUBMIT, L("foot_btn_submit")), ext(URL_LOG, L("f_fixlog")), ext(URL_ASK, L("ct")[2][0]), ext(URL_VULN, L("ab_private_l")), ext(REPO, L("f_repo"))])}
       ${col(h4, [loc(href("method/") + "#cite", L("foot_cite_link")), loc(href("data/") + "#license", L("f_lic")), loc(href("method/") + "#versions", L("mv_h")), ext(blob("CHANGELOG.md"), L("foot_log"))])}
     </div>
@@ -1618,7 +1620,7 @@ function renderHome() {
       ${runHTML()}
       ${monthsHTML()}
       ${sinceHTML()}
-      ${D.has_changes ? `<a class="btn more-link" href="${href("changes/")}">${esc(L("tl_changes"))} <span aria-hidden="true">→</span></a>` : ""}
+      <a class="btn more-link" href="${href("changes/")}">${esc(L("tl_changes"))} <span aria-hidden="true">→</span></a>
     </section>
     ${howShort()}
     ${dataHTML()}
@@ -1938,6 +1940,13 @@ function renderX() {
 }
 function renderChanges() {
   chrome("changes");
+  const feedURL = D.origin + D.feed;
+  const rss = `<section class="card rss" aria-labelledby="rss-h"><h2 id="rss-h">${esc(L("c_rss"))}</h2><p>${esc(L("c_rss_p"))}</p><div class="rss-row"><code class="mono" id="feed-url">${esc(feedURL)}</code><button type="button" class="btn" data-copy-feed>${esc(L("copy"))}</button><a class="btn" href="${esc(D.feed)}">RSS</a></div></section>`;
+  if (!D.changes.length) {
+    put("app", () => `<div class="page"><section class="issue"><span class="eyebrow">${esc(L("c_eyebrow"))}</span><h1>${esc(L("c_empty_h"))}</h1><p>${esc(L("c_empty_p"))}</p></section>${rss}</div>`);
+    if (!PRE) initFeedCopy();
+    return;
+  }
   const [C, ...older] = D.changes;
   const nameOf = (id) => { const c = D.names[id]; return c ? (lang === "zh" && c.zh ? c.zh : c.en) : null; };
   const items = C.items.map((it) => {
@@ -1955,8 +1964,14 @@ function renderChanges() {
     <ol class="clist">${items}</ol>
     ${D.xnew && D.xnew.length ? `<section class="xtalk xnew" aria-labelledby="xn-h"><h2 id="xn-h" style="font-size:19px">${esc(L("xt_new_h"))}</h2><p class="note-small">${esc(L("xt_new_p"))}</p><ol class="xl">${D.xnew.map((t) => xItem(t, nameOf(t.chain) ? `<a class="xc" href="${chainURL(t.chain)}">${chainIcon({ id: t.chain, icon: D.names[t.chain].icon })}${esc(nameOf(t.chain))}</a> · ` : "")).join("")}</ol></section>` : ""}
     ${older.length ? `<section class="watch"><h2 style="font-size:19px">${esc(L("c_older"))}</h2><ul>${older.map((o) => `<li>${esc(fmtDate(o.range.from))} – ${esc(fmtDate(o.range.to))} · ${esc(L("c_title")(o.items.length, o.items.filter((i) => i.stage && i.stage[0] !== i.stage[1]).length))}</li>`).join("")}</ul></section>` : ""}
+    ${rss}
     <section class="card fix" style="max-width:860px"><p>${esc(L("foot_fix"))}</p><a class="btn primary" href="${URL_FIX}" target="_blank" rel="noopener">${esc(L("foot_btn_fix"))} ↗</a></section>
   </div>`);
+  if (!PRE) initFeedCopy();
+}
+function initFeedCopy() {
+  const b = document.querySelector("[data-copy-feed]");
+  if (b) b.addEventListener("click", () => TIP.copy(b, document.getElementById("feed-url").textContent, L("copied"), document.getElementById("feed-url")));
 }
 
 /* ---------- embeds and the data page ---------- */

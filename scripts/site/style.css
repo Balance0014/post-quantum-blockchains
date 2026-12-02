@@ -1229,3 +1229,10 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
   .ct b{font-size:var(--t-sm)}
   .ct span{font-size:var(--t-xs)}
 }
+
+/* weekly page: RSS box */
+.rss{padding:var(--sp-5);display:grid;gap:var(--sp-2);max-width:860px}
+.rss h2{font-size:var(--t-lg)}
+.rss p{color:var(--ink-2);font-size:var(--t-md);margin:0}
+.rss-row{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+.rss-row code{flex:1 1 260px;min-width:0;padding:var(--sp-2) var(--sp-3);border:1px solid var(--line);border-radius:var(--r-md);background:var(--sunk);font-size:var(--t-sm);overflow-wrap:anywhere}

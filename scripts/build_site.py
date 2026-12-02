@@ -269,6 +269,8 @@ TEXT = {
            'data_title': 'Data, API and embeds · Post-Quantum Blockchains',
            'data_desc': 'Download the data, read it as a JSON API, embed a live badge or card for any chain, and see the license: CC BY-NC 4.0, free for commercial use with credit.',
            'changes_title': 'This week in post-quantum blockchains · Post-Quantum Blockchains',
+           'feed_title': 'This week in post-quantum blockchains',
+           'feed_item': lambda a, b, n, m: f"{a} to {b}: {n} change{'' if n == 1 else 's'}, {'no stage changes' if m == 0 else str(m) + ' stage change' + ('' if m == 1 else 's')}",
            'changes_desc': 'What the weekly patrol found: new releases, proposal status changes, network status changes and stage changes, each with its source.',
            'x_title': 'What blockchains say about their quantum plans on X · Post-Quantum Blockchains',
            'x_desc': 'Posts on X from the last 90 days by official accounts and people with a public identity around each chain, about its post-quantum plans. Every original post opened and checked; claims only, they never change a stage.',
@@ -292,6 +294,8 @@ TEXT = {
            'data_title': '数据、接口和嵌入 · 抗量子区块链进度表',
            'data_desc': '下载数据、按 JSON 接口读取、给任意一条链嵌入实时更新的徽章或卡片，以及授权说明：CC BY-NC 4.0，署名即可免费商用。',
            'changes_title': '本周抗量子进展 · 抗量子区块链进度表',
+           'feed_title': '本周抗量子进展',
+           'feed_item': lambda a, b, n, m: f"{a} 至 {b}：本期 {n} 条变化，{'没有链调整档位' if m == 0 else f'{m} 条链调整了档位'}",
            'changes_desc': '每周巡查发现的变化：新发布版本、提案状态、网络状态和档位调整，每条都附出处。',
            'x_title': '各条链在 X 上怎么谈抗量子 · 抗量子区块链进度表',
            'x_desc': '近 90 天各条链的官方号和有公开身份的人在 X 上谈抗量子计划的帖子，每条都打开原帖核对；只算说法，不改变档位。',
@@ -819,8 +823,7 @@ def write_data_files(out, views, checked, release, base, has_changes):
              f'- [Method]({ORIGIN + base}method/): how stages are rated, evidence grades, network checks, coverage and limits']
     lines.append(f'- [On X]({ORIGIN + base}x/): posts on X from the last {X_DAYS} days by official accounts and people with a public '
                  f'identity around each chain, about its post-quantum plans; each original post checked; claims only, they never change a stage')
-    if has_changes:
-        lines.append(f'- [This week]({ORIGIN + base}changes/): changes found by the weekly patrol')
+    lines.append(f'- [This week]({ORIGIN + base}changes/): changes found by the weekly patrol, also as RSS ({ORIGIN + base}changes/feed.xml)')
     lines.append(f'- [About]({ORIGIN + base}about/): who builds and reviews the tracker, funding, disclosure and contact')
     lines.append(f'- [Disclaimer]({ORIGIN + base}disclaimer/): not investment advice, not a security rating, not a forecast')
     lines += ['',
@@ -1073,6 +1076,30 @@ def site_views():
     return data, mc, mcap_date, checked, views
 
 
+def write_feeds(out, changes, base):
+    """RSS 2.0, one feed per language: an item per weekly issue, newest first, linking to the weekly page."""
+    from email.utils import format_datetime
+    from datetime import datetime, timezone
+    esc = lambda x: html.escape(x or '', quote=True)
+    rfc = lambda d: format_datetime(datetime.strptime(d, '%Y-%m-%d').replace(hour=12, tzinfo=timezone.utc))
+    for lang in ('en', 'zh'):
+        t, page = TEXT[lang], ORIGIN + base + ('zh/' if lang == 'zh' else '') + 'changes/'
+        items = ''
+        for c in changes:
+            n, m = len(c['items']), sum(1 for i in c['items'] if i.get('stage') and i['stage'][0] != i['stage'][1])
+            body = '\n'.join(f"{i['date']} · {i.get(lang) or i.get('en', '')}" for i in c['items'])
+            items += (f'<item><title>{esc(t["feed_item"](c["range"]["from"], c["range"]["to"], n, m))}</title><link>{page}#{c["date"]}</link>'
+                      f'<guid isPermaLink="false">pq-weekly-{lang}-{c["date"]}</guid><pubDate>{rfc(c["date"])}</pubDate><description>{esc(body)}</description></item>')
+        last = rfc(changes[0]['date']) if changes else ''
+        xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
+               f'<title>{esc(t["feed_title"])}</title><link>{page}</link><description>{esc(t["changes_desc"])}</description>'
+               f'<language>{"zh-cn" if lang == "zh" else "en"}</language><atom:link href="{page}feed.xml" rel="self" type="application/rss+xml"/>'
+               + (f'<lastBuildDate>{last}</lastBuildDate>' if last else '') + items + '</channel></rss>\n')
+        d = out / ('zh/changes' if lang == 'zh' else 'changes')
+        d.mkdir(parents=True, exist_ok=True)
+        (d / 'feed.xml').write_text(xml, encoding='utf-8')
+
+
 def data_as_of(views, checked):
     """The one date the whole site is 'as of': the newest of the network check, any chain's source review, any
     post on X we opened and any token-economics source check. Every other date on the site is labelled with what was
@@ -1191,11 +1218,12 @@ def main():
         pages.append((lang, 'x/', dict(common, page='x', chains=[], names=names, xs=xs,
                                        xposts=[dict(t, summary=one_lang(t['summary'], lang), relation=one_lang(t['relation'], lang)) for t in xposts]),
                       t['x_title'], t['x_desc'], None))
-        if changes:
-            since = changes[0]['range']['from']
-            xnew = sorted(({**t, 'chain': v['id']} for v in views for t in v['x_talk'] if t['date'] >= since), key=lambda t: t['date'], reverse=True)
-            pages.append((lang, 'changes/', dict(common, page='changes', chains=[], changes=changes, names=names, xnew=xnew),
-                          t['changes_title'], t['changes_desc'], None))
+        # the weekly page always exists (with its RSS feed); before the first issue it says so
+        since = changes[0]['range']['from'] if changes else None
+        xnew = sorted(({**t, 'chain': v['id']} for v in views for t in v['x_talk'] if t['date'] >= since), key=lambda t: t['date'], reverse=True) if since else []
+        pages.append((lang, 'changes/', dict(common, page='changes', chains=[], changes=changes, names=names, xnew=xnew, origin=ORIGIN,
+                                             feed=path_for(lang, 'changes/') + 'feed.xml'),
+                      t['changes_title'], t['changes_desc'], None))
     for lang, rel, d, *_ in pages:
         d['alt'] = path_for('zh' if lang == 'en' else 'en', rel)
 
@@ -1246,6 +1274,7 @@ def main():
             f'<body><p><a href="{to}">{esc(TEXT[l]["data_title"])}</a></p></body></html>\n', encoding='utf-8')
     # robots.txt: crawlers read it only at the domain root, so this copy documents the intent for this project path
     # and points to the sitemap; the root of balance0014.github.io is served by another repository.
+    write_feeds(out, changes, base)
     (out / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {ORIGIN + base}sitemap.xml\n', encoding='utf-8')
     (out / 'assets' / 'logo.svg').write_text(LOGO_SVG.replace(' class="logo"', ' xmlns="http://www.w3.org/2000/svg" width="32" height="32"')
                                              .replace(' aria-hidden="true" focusable="false"', '') + '\n', encoding='utf-8')
@@ -1261,6 +1290,7 @@ def main():
             'alt': d['alt'], 'alt_lang': 'zh-Hans' if other == 'zh' else 'en', 'other_lang': t['other_lang'],
             'other_lang_label': t['other_lang_label'], 'repo': REPO, 'gh': esc(t['gh']), 'check': esc(t['check']), 'menu': esc(t['menu']),
             'logo': LOGO_SVG, 'theme_label': esc(t['theme']),
+            'feed': ORIGIN + path_for(lang, 'changes/') + 'feed.xml', 'feed_title': esc(t['feed_title']),
             'nav': r['nav'], 'mnav': r['mnav'], 'app': r['app'], 'foot': r['foot'], 'asof': r['asof'], 'data': script_json(d),
             'jsonld': f'<script type="application/ld+json">{script_json(ld)}</script>' if ld else '',
             'og_type': 'article' if d['page'] == 'chain' else 'website', 'og_image': ORIGIN + base + 'assets/og.png',
