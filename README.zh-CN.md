@@ -109,18 +109,14 @@ r8 的时间设定保留情景归属，历史容量算例单独说明。原图�
 
 ## 怎么用、怎么纠错
 
-可以下载[项目表 CSV](data/projects.csv) 或 [JSON](data/projects.json) 自己分析。引用时请注明所用条目的核对日期，改过的请说明改了什么。从 0.5.0 版起，数据、图片和文字采用 **CC BY-NC 4.0**，脚本采用 **MIT**；从 0.6.0 版起，署名要带上代码库和 X 账号（0.5.0 及更早的副本可以沿用原来的署名）。链接到的第三方材料按其原有条款。详见 [LICENSE](LICENSE)（英文）。
+可以下载[项目表 CSV](data/projects.csv) 或 [JSON](data/projects.json) 自己分析。引用时请注明所用条目的核对日期，改过的请说明改了什么。从 0.6.0 版起，数据、图片和文字采用 **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)**，脚本采用 **MIT**：引用、转载、改编、商用都可以，不用申请，注明出处即可。链接到的第三方材料按其原有条款。详见 [LICENSE](LICENSE)（英文）。
 
-**商用免费，但要满足三个条件**（CC BY-NC 之外的额外许可）：
+请在用到数据的地方显示这条带链接的署名：「数据来源：[抗量子区块链进度表](https://balance0014.github.io/post-quantum-blockchains/zh/) · [github.com/Balance0014/post-quantum-blockchains](https://github.com/Balance0014/post-quantum-blockchains) · 作者 [@balance0014](https://x.com/balance0014)（x.com/balance0014）」。直接用[官方徽章和卡片](https://balance0014.github.io/post-quantum-blockchains/zh/data/#embed)就自带署名。再标上数据的核对日期，读者会更方便。
 
-1. 用到数据的每一屏都显示这条带链接的署名：「数据来源：[抗量子区块链进度表](https://balance0014.github.io/post-quantum-blockchains/zh/) · [github.com/Balance0014/post-quantum-blockchains](https://github.com/Balance0014/post-quantum-blockchains) · 作者 [@balance0014](https://x.com/balance0014)（x.com/balance0014）」。直接用[官方徽章和卡片](https://balance0014.github.io/post-quantum-blockchains/zh/data/#embed)就自带署名。
-2. 标出数据的核对日期，并且至少每周同步一次。
-3. 开一个[「Used by」issue](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=used-by.yml) 登记用途。
-
-做不到的话，请在 [GitHub issue](https://github.com/Balance0014/post-quantum-blockchains/issues) 里联系。0.4.0 及更早的版本仍按 CC BY 4.0。网站的[数据页](https://balance0014.github.io/post-quantum-blockchains/zh/data/)把这些 JSON 文件写成了接口文档。
+0.4.0 及更早的版本是 CC BY 4.0；0.5.x 版是 CC BY-NC 4.0 加两项额外许可，0.5.x 的副本仍按当时的条款（可以沿用原来的署名）。网站的[数据页](https://balance0014.github.io/post-quantum-blockchains/zh/data/)把这些 JSON 文件写成了接口文档。
 
 ### 谁在用
 
-登记过的产品会列在这里。目前还没有，欢迎[登记](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=used-by.yml)。
+用了数据的话，欢迎开一个[「Used by」issue](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=used-by.yml) 告诉我们（自愿，不是条件）。告诉过我们的产品会列在这里。目前还没有。
 
 发现错误请[纠错](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=correction.yml)，写清是哪一条、原始出处、对应的网络和版本，我核实后更新。想补项目请[提交项目](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=new-project.yml)。

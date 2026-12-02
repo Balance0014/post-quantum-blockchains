@@ -11,7 +11,7 @@ version: 0.6.0
 date-released: 2026-12-02
 url: "https://balance0014.github.io/post-quantum-blockchains/"
 repository-code: "https://github.com/Balance0014/post-quantum-blockchains"
-license: CC-BY-NC-4.0
+license: CC-BY-4.0
 abstract: "A continuously maintained, source-checked map of post-quantum cryptography in blockchains: a stage tracker website that rates each chain from stage 0 to 5 against primary sources (chains that need upgrading among the CoinGecko top 200, post-quantum native chains and pre-mainnet projects), a weekly network patrol, project deployments, signing parameters and charts generated from the data, and a Bitcoin migration research note. Each entry carries its own review date. Website: https://balance0014.github.io/post-quantum-blockchains/"
 preferred-citation:
   type: data

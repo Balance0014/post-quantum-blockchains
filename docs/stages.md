@@ -153,7 +153,7 @@ The map groups each scheme a chain uses by NIST's mathematical family and colour
 
 [`scripts/build_site.py`](../scripts/build_site.py) builds the website from these files, and [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) publishes it whenever `main` changes.
 
-`chains.json`, `sources.json` and `network.json` start with a `license` block: CC BY-NC 4.0, with the two additional permissions in [LICENSE](../LICENSE): quoting figures and charts with a credit, and republishing the dataset on conditions.
+`chains.json`, `sources.json` and `network.json` start with a `license` block: CC BY 4.0 from version 0.6.0, with the credit line to show; see [LICENSE](../LICENSE).
 
 ## How it stays current
 

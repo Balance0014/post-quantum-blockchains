@@ -19,9 +19,9 @@ CREDIT_EN = f'Data: {SITE_EN} · {REPO_SHORT} · by {HANDLE} ({X_SHORT})'
 CREDIT_ZH = f'数据来源：{SITE_ZH} · {REPO_SHORT} · 作者 {HANDLE}（{X_SHORT}）'
 # the license block at the top of chains.json, sources.json and network.json, and in each chain's API file
 DATA_LICENSE = {
-    'name': 'CC BY-NC 4.0', 'url': 'https://creativecommons.org/licenses/by-nc/4.0/',
+    'name': 'CC BY 4.0', 'url': 'https://creativecommons.org/licenses/by/4.0/',
     'attribution': CREDIT_EN,
-    'commercial_use': 'Free with the attribution on every screen, the check date shown, weekly updates and a "Used by" registration.',
+    'commercial_use': 'Allowed, with the attribution (CC BY 4.0).',
     'terms': LICENSE_URL,
 }
 # the site's stage colours (light theme), with text that reads on each

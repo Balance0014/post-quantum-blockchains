@@ -239,7 +239,7 @@ test.describe('Data page', () => {
     expect(idx.headers()['content-type']).toContain('json');
     const one = await (await request.get('data/chains/bitcoin.json')).json();
     expect(one.schema).toBe('post-quantum-blockchains/chain@1');
-    expect(one.license.name).toBe('CC BY-NC 4.0');
+    expect(one.license.name).toBe('CC BY 4.0');
     for (const f of ['data/chains.json', 'data/chains.csv']) expect((await request.get(f)).status(), f).toBe(200);
   });
 

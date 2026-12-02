@@ -112,19 +112,15 @@ Building with post-quantum cryptography, or know a project that is? [Open a subm
 
 ## Reuse or contribute
 
-Download the data, cite the review date of the entries you use and say what you changed. From version 0.5.0, data, charts and prose are **CC BY-NC 4.0**, and scripts are **MIT**; from version 0.6.0 the credit names the repository and the X account (copies of 0.5.0 and earlier may keep their old credit). Linked third-party material keeps its own terms. See [LICENSE](LICENSE).
+Download the data, cite the review date of the entries you use and say what you changed. From version 0.6.0, data, charts and prose are under **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)** and scripts under **MIT**: use them for anything, commercial use included, with no permission needed, as long as you credit us. Linked third-party material keeps its own terms. See [LICENSE](LICENSE).
 
-**Commercial use is free on three conditions** (an additional permission beyond CC BY-NC):
+Please credit us where the data is shown, with its links: "Data: [Post-Quantum Blockchains](https://balance0014.github.io/post-quantum-blockchains/) · [github.com/Balance0014/post-quantum-blockchains](https://github.com/Balance0014/post-quantum-blockchains) · by [@balance0014](https://x.com/balance0014) (x.com/balance0014)". The [official badge and card](https://balance0014.github.io/post-quantum-blockchains/data/#embed) carry it for you. Adding the date the data was checked helps your readers.
 
-1. Every screen that uses the data shows this credit with its links: "Data: [Post-Quantum Blockchains](https://balance0014.github.io/post-quantum-blockchains/) · [github.com/Balance0014/post-quantum-blockchains](https://github.com/Balance0014/post-quantum-blockchains) · by [@balance0014](https://x.com/balance0014) (x.com/balance0014)". The [official badge and card](https://balance0014.github.io/post-quantum-blockchains/data/#embed) carry it for you.
-2. Show the date the data was checked, and update your copy at least once a week.
-3. Register the use in a ["Used by" issue](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=used-by.yml).
-
-Can't meet them? Ask in a [GitHub issue](https://github.com/Balance0014/post-quantum-blockchains/issues). Versions up to 0.4.0 stay under CC BY 4.0. The website's [data page](https://balance0014.github.io/post-quantum-blockchains/data/) documents the JSON files as an API.
+Versions up to 0.4.0 are CC BY 4.0; 0.5.x was CC BY-NC 4.0 with two additional permissions, and copies of 0.5.x stay under those terms (they may keep their old credit). The website's [data page](https://balance0014.github.io/post-quantum-blockchains/data/) documents the JSON files as an API.
 
 ### Used by
 
-Products that registered a use are listed here. None yet: [register yours](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=used-by.yml).
+If you use the data, you're welcome to tell us in a ["Used by" issue](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=used-by.yml) (optional). Products that tell us are listed here. None yet.
 
 To correct something, send the specific claim, a primary source and the network or version it applies to. Project teams are welcome; changes go through the same evidence check. [Report a correction](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=correction.yml) or [submit a project](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=new-project.yml).
 

@@ -1,10 +1,10 @@
 {
  "schema_version": 1,
  "license": {
-  "name": "CC BY-NC 4.0",
-  "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "name": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)",
-  "commercial_use": "Free with the attribution on every screen, the check date shown, weekly updates and a \"Used by\" registration.",
+  "commercial_use": "Allowed, with the attribution (CC BY 4.0).",
   "terms": "https://github.com/Balance0014/post-quantum-blockchains/blob/main/LICENSE"
  },
  "about": "Post-quantum stage of each chain on the site. Stage rules: docs/stages.md. Network results are written by scripts/patrol.py to data/network.json.",

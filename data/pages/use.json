@@ -10,12 +10,12 @@
   "zh": "怎么使用我们的数据"
  },
  "desc": {
-  "en": "Quote our figures and charts with a credit, no permission needed · Republishing the dataset has conditions",
-  "zh": "引用数字和图表，注明出处即可，不用申请 · 整份数据转载另有条件"
+  "en": "Use, quote and republish our figures, charts and data, commercial use included, with a credit · No permission needed",
+  "zh": "引用、转载、商用我们的数字、图表和数据都可以，注明出处即可 · 不用申请"
  },
  "lede": {
-  "en": "What you may do with our figures, charts and data, and how to credit them. Quoting needs no permission; republishing the dataset has conditions.",
-  "zh": "我们的数字、图表和数据可以怎么用、怎么注明出处。引用不用申请；整份数据转载另有条件。"
+  "en": "What you may do with our figures, charts and data, and how to credit them. They are under CC BY 4.0: any use, commercial use included, needs no permission, only the credit.",
+  "zh": "我们的数字、图表和数据可以怎么用、怎么注明出处。它们采用 CC BY 4.0：任何用途都可以，商用也可以，不用申请，注明出处即可。"
  },
  "sections": [
   {
@@ -23,22 +23,22 @@
    "body": [
     {
      "label": {
-      "en": "Quoting: no permission needed.",
-      "zh": "引用：不用申请。"
+      "en": "Any use: no permission needed.",
+      "zh": "怎么用：不用申请。"
      },
      "p": {
-      "en": "Quote our figures, charts or a short passage in a report, article, post, slide deck or video, commercial ones included, as long as you credit us: \"Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014), data as of {asof}\". From data version 0.6.0 the credit names the repository and the X account; copies of 0.5.0 and earlier may keep their old credit. Keep the credit that comes with each chart.",
-      "zh": "在报告、文章、帖子、课件、视频里引用我们的数字、图表或一小段文字，商用也可以，注明出处就行。出处写法：「数据来源：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014），数据截至 {asof}」。从 0.6.0 版起，署名要带上代码库和 X 账号；0.5.0 及更早的副本可以沿用原来的署名。图表自带的出处请保留。"
+      "en": "Quote, copy, republish or adapt our figures, charts, text and data in a report, article, post, slide deck, video, website, app or database, commercial ones included, as long as you credit us: \"Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014), data as of {asof}\". From data version 0.6.0 the credit names the repository and the X account; copies of 0.5.0 and earlier may keep their old credit. Keep the credit that comes with each chart.",
+      "zh": "在报告、文章、帖子、课件、视频、网站、应用或数据库里引用、复制、转载或改编我们的数字、图表、文字和数据，商用也可以，注明出处就行。出处写法：「数据来源：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014），数据截至 {asof}」。从 0.6.0 版起，署名要带上代码库和 X 账号；0.5.0 及更早的副本可以沿用原来的署名。图表自带的出处请保留。"
      }
     },
     {
      "label": {
-      "en": "Republishing the dataset: conditions apply.",
-      "zh": "整份转载：有条件。"
+      "en": "How to credit:",
+      "zh": "怎么署名："
      },
      "p": {
-      "en": "To put all or most of the data into your own website, app, database or paid product, you need to do three things. Show the credit and links above on every screen that uses the data, or use the official badge or card. Show the check date and update from here at least once a week. Register the use by opening a \"Used by\" issue on GitHub. If you can't meet these, ask in an issue.",
-      "zh": "把整份数据或其中大部分放进你自己的网站、应用、数据库或付费产品，需要做到三点：每个用到数据的画面显示上面的出处和链接（或直接用官方徽章、卡片）；显示核对日期，并至少每周从这里更新一次；在 GitHub 开一个「Used by」登记。做不到的，开一个 issue 来问。"
+      "en": "Show the credit and its links where the data is shown, as far as the medium allows, not only in a footer or an about page; the official badge or card carries it for you. We also ask, without making it a condition, that you show the check date and keep your copy up to date. If you like, tell us about your use in a \"Used by\" issue on GitHub; it is optional.",
+      "zh": "在用到数据的地方显示上面的出处和链接，按媒介的条件尽量做到，不要只放在页脚或「关于」页；直接用官方徽章、卡片就自带署名。另外请标出核对日期，并及时同步更新，这是请求，不是条件。愿意的话，可以在 GitHub 开一个「Used by」告诉我们，自愿。"
      }
     },
     {
@@ -53,8 +53,8 @@
     },
     {
      "note": {
-      "en": "Full terms are in the LICENSE file: data, charts and text are CC BY-NC 4.0 with the two additional permissions above; scripts are MIT.",
-      "zh": "法律全文见 LICENSE：数据、图表、文字为 CC BY-NC 4.0 加上述两项额外许可；脚本为 MIT。"
+      "en": "Full terms are in the LICENSE file: from version 0.6.0, data, charts and text are CC BY 4.0, and scripts are MIT. Version 0.5.x was CC BY-NC 4.0 with two additional permissions, and copies of 0.5.x stay under those terms; versions up to 0.4.0 are CC BY 4.0.",
+      "zh": "法律全文见 LICENSE：从 0.6.0 版起，数据、图表、文字为 CC BY 4.0，脚本为 MIT。0.5.x 版是 CC BY-NC 4.0 加两项额外许可，0.5.x 的副本仍按当时的条款；0.4.0 及更早的版本是 CC BY 4.0。"
      }
     }
    ]
