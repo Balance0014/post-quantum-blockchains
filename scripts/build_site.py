@@ -681,6 +681,7 @@ def meta_desc(text, lang):
     return out
 
 
+OG_IMAGE = {'en': 'og.png', 'zh': 'og-zh.png'}  # scripts/og_image.py renders both
 PAGES_DIR = 'data/pages'  # text pages (how to use the data, edge cases, ...): one JSON file each, built only when the file exists
 PAGE_GROUPS = ('updates', 'research', 'about')
 
@@ -1293,7 +1294,8 @@ def main():
     (out / 'assets').mkdir(parents=True)
     for name, b in asset_src.items():
         (out / 'assets' / name).write_bytes(b)
-    shutil.copyfile(SITE_SRC / 'og.png', out / 'assets' / 'og.png')
+    for og in OG_IMAGE.values():  # the share card, one per language
+        shutil.copyfile(SITE_SRC / og, out / 'assets' / og)
     shutil.copytree(ICONS, out / 'assets' / 'icons', dirs_exist_ok=True)
     # Google Search Console: its site verification file, copied as it is to the site root (a public token, not a secret; not in the sitemap)
     for f in SITE_SRC.glob('google*.html'):
@@ -1343,7 +1345,7 @@ def main():
             'feed': ORIGIN + path_for(lang, 'changes/') + 'feed.xml', 'feed_title': esc(t['feed_title']),
             'nav': r['nav'], 'mnav': r['mnav'], 'app': r['app'], 'foot': r['foot'], 'asof': r['asof'], 'data': script_json(d),
             'jsonld': f'<script type="application/ld+json">{script_json(ld)}</script>' if ld else '',
-            'og_type': 'article' if d['page'] == 'chain' else 'website', 'og_image': ORIGIN + base + 'assets/og.png',
+            'og_type': 'article' if d['page'] == 'chain' else 'website', 'og_image': ORIGIN + base + 'assets/' + OG_IMAGE[lang],
             'og_alt': esc(t['og_alt'].format(n=len(views))),
         }
         # the first screen's rules are inlined; the full stylesheet loads without blocking the first paint

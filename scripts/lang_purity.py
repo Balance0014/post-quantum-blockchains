@@ -47,7 +47,11 @@ NOISE = [re.compile(p) for p in (
 SKIP_TAGS = {'script', 'style', 'pre', 'code', 'kbd', 'samp', 'svg', 'template', 'noscript'}
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 TEXT_ATTRS = ('data-def', 'data-title', 'data-tip', 'aria-label', 'placeholder', 'title', 'alt')
-META_TEXT = {'description', 'og:title', 'og:description', 'twitter:title', 'twitter:description'}
+META_TEXT = {'description', 'og:title', 'og:description', 'og:image:alt', 'twitter:title', 'twitter:description', 'twitter:image:alt'}
+# what a shared link shows: the card image and locale must be the page's language too (an English post once showed the
+# English card under a Chinese title, because both languages used one image and nothing checked it)
+SHARE_IMAGE = {'en': re.compile(r'/og\.png$|/[^/]+(?<!-zh)\.png$'), 'zh': re.compile(r'-zh\.png$')}
+SHARE_LOCALE = {'en': 'en_US', 'zh': 'zh_CN'}
 # Chinese punctuation is full width and carries its own space: a half-width space after it shows as a gap.
 ZH_PUNCT = '。，：；！？、'
 ZH_GAP = re.compile(f'[{ZH_PUNCT}] ')
@@ -63,6 +67,7 @@ class Reader(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.page_lang, self.stack, self.out = page_lang, [], []
         self.prev, self.gaps = '', []  # the text just before, across inline tags; spaces after Chinese punctuation
+        self.share = {}  # og:image, twitter:image, og:locale and <html lang>
 
     def skipping(self):
         return any(s[1] for s in self.stack)
@@ -70,9 +75,14 @@ class Reader(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag == 'meta':
-            if (a.get('name') or a.get('property')) in META_TEXT and a.get('content') and not self.skipping():
+            key = a.get('name') or a.get('property')
+            if key in META_TEXT and a.get('content') and not self.skipping():
                 self.out.append(('meta', a['content']))
+            if key in ('og:image', 'twitter:image', 'og:locale', 'og:title'):
+                self.share[key] = a.get('content') or ''
             return
+        if tag == 'html':
+            self.share['lang'] = a.get('lang') or ''
         lang = a.get('lang')
         other = bool(lang) and not lang.lower().startswith(self.page_lang)
         href = a.get('href') or ''
@@ -158,6 +168,28 @@ def data_names():
     return names | (zh_words & en_words)
 
 
+def share_errors(rel, lang, sh, site):
+    """A page's share card: an image of its own language that exists in the site, the same image for X, its locale."""
+    if not any(k in sh for k in ('og:title', 'og:image', 'twitter:image')):
+        return []  # not a page meant to be shared (badge gallery, verification file)
+    out = []
+    if not sh.get('lang', '').lower().startswith(lang):
+        out.append(f'{rel}: <html lang="{sh.get("lang")}"> on a {lang} page')
+    if 'og:image' not in sh:
+        return out + [f'{rel}: og:title but no og:image']
+    img = sh.get('og:image', '')
+    if sh.get('twitter:image') != img:
+        out.append(f'{rel}: twitter:image {sh.get("twitter:image")} is not og:image {img}')
+    if not SHARE_IMAGE[lang].search(img):
+        out.append(f'{rel}: share image {img} is not the {lang} card')
+    m = re.search(r'/post-quantum-blockchains/(.+)$', img)
+    if not m or not (site / m.group(1)).exists():
+        out.append(f'{rel}: share image {img} is not in the site')
+    if sh.get('og:locale') != SHARE_LOCALE[lang]:
+        out.append(f'{rel}: og:locale {sh.get("og:locale")} on a {lang} page')
+    return out
+
+
 def check(site):
     allowed = ALLOWED | data_names()
     errors = []
@@ -167,6 +199,7 @@ def check(site):
         r = Reader('zh' if zh else 'en')
         r.feed(p.read_text(encoding='utf-8'))
         seen = set()
+        errors += share_errors(rel, 'zh' if zh else 'en', r.share, site)
         if zh:
             errors += [f'{rel}: half-width space after Chinese punctuation: {g[:80]}' for g in dict.fromkeys(r.gaps)]
         for where, text in r.out:
