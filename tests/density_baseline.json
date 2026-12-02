@@ -15,534 +15,534 @@
   "repeated": 7
  },
  "en /chains/abelian/": {
-  "long": 11,
+  "long": 10,
   "phrases": 6,
-  "repeated": 7
+  "repeated": 6
  },
  "en /chains/aere-network/": {
-  "long": 8,
+  "long": 7,
   "phrases": 7,
-  "repeated": 4
+  "repeated": 3
  },
  "en /chains/akash/": {
-  "long": 5,
+  "long": 4,
   "phrases": 3,
-  "repeated": 6
+  "repeated": 5
  },
  "en /chains/algorand/": {
-  "long": 11,
+  "long": 10,
   "phrases": 8,
-  "repeated": 5
+  "repeated": 4
  },
  "en /chains/aptos/": {
-  "long": 9,
+  "long": 8,
   "phrases": 6,
-  "repeated": 6
+  "repeated": 5
  },
  "en /chains/arweave/": {
-  "long": 5,
+  "long": 4,
   "phrases": 3,
-  "repeated": 4
+  "repeated": 3
  },
  "en /chains/asentum/": {
-  "long": 6,
+  "long": 5,
   "phrases": 3,
-  "repeated": 3
+  "repeated": 2
  },
  "en /chains/avalanche/": {
-  "long": 7,
+  "long": 6,
   "phrases": 6,
-  "repeated": 5
+  "repeated": 4
  },
  "en /chains/beam/": {
-  "long": 5,
+  "long": 4,
   "phrases": 2,
-  "repeated": 5
+  "repeated": 4
  },
  "en /chains/beldex/": {
-  "long": 5,
+  "long": 4,
   "phrases": 2,
-  "repeated": 5
+  "repeated": 4
  },
  "en /chains/bitcoin-cash/": {
-  "long": 7,
+  "long": 6,
   "phrases": 6,
-  "repeated": 5
+  "repeated": 4
  },
  "en /chains/bitcoin-sv/": {
-  "long": 5,
+  "long": 4,
   "phrases": 3,
-  "repeated": 3
+  "repeated": 2
  },
  "en /chains/bitcoin/": {
-  "long": 10,
+  "long": 9,
   "phrases": 7,
-  "repeated": 6
+  "repeated": 5
  },
  "en /chains/bittensor/": {
-  "long": 11,
+  "long": 10,
   "phrases": 10,
-  "repeated": 6
+  "repeated": 5
  },
  "en /chains/bittorrent-chain/": {
-  "long": 6,
+  "long": 5,
   "phrases": 4,
-  "repeated": 6
+  "repeated": 5
  },
  "en /chains/bitway/": {
-  "long": 5,
+  "long": 4,
   "phrases": 3,
-  "repeated": 3
+  "repeated": 2
  },
  "en /chains/bnb-chain/": {
-  "long": 6,
+  "long": 5,
   "phrases": 6,
-  "repeated": 4
+  "repeated": 3
  },
  "en /chains/canton-network/": {
-  "long": 7,
+  "long": 6,
   "phrases": 5,
-  "repeated": 3
+  "repeated": 2
  },
  "en /chains/cardano/": {
-  "long": 7,
+  "long": 6,
   "phrases": 10,
-  "repeated": 8
+  "repeated": 7
  },
  "en /chains/celestia/": {
-  "long": 7,
+  "long": 6,
   "phrases": 4,
-  "repeated": 3
+  "repeated": 2
  },
  "en /chains/cellframe/": {
-  "long": 9,
+  "long": 8,
   "phrases": 7,
-  "repeated": 5
+  "repeated": 4
  },
  "en /chains/conflux/": {
-  "long": 5,
+  "long": 4,
   "phrases": 4,
-  "repeated": 6
+  "repeated": 5
  },
  "en /chains/cosmos/": {
-  "long": 9,
+  "long": 8,
   "phrases": 5,
-  "repeated": 3
+  "repeated": 2
  },
  "en /chains/cronos/": {
-  "long": 8,
+  "long": 7,
   "phrases": 6,
-  "repeated": 4
+  "repeated": 3
  },
  "en /chains/dash/": {
-  "long": 6,
+  "long": 5,
   "phrases": 2,
-  "repeated": 4
+  "repeated": 3
  },
  "en /chains/decred/": {
-  "long": 6,
+  "long": 5,
   "phrases": 2,
-  "repeated": 4
+  "repeated": 3
  },
  "en /chains/dilithion/": {
-  "long": 10,
+  "long": 9,
   "phrases": 2,
-  "repeated": 4
+  "repeated": 3
  },
  "en /chains/discrete/": {
-  "long": 11,
+  "long": 10,
   "phrases": 3,
-  "repeated": 5
+  "repeated": 4
  },
  "en /chains/dogecoin/": {
-  "long": 7,
+  "long": 6,
   "phrases": 5,
-  "repeated": 2
+  "repeated": 1
  },
  "en /chains/ethereum-classic/": {
-  "long": 9,
+  "long": 8,
   "phrases": 7,
-  "repeated": 6
+  "repeated": 5
  },
  "en /chains/ethereum/": {
-  "long": 10,
+  "long": 9,
   "phrases": 5,
-  "repeated": 4
+  "repeated": 3
  },
  "en /chains/fetch-ai/": {
-  "long": 5,
+  "long": 4,
   "phrases": 4,
-  "repeated": 5
+  "repeated": 4
  },
  "en /chains/filecoin/": {
-  "long": 6,
+  "long": 5,
   "phrases": 4,
-  "repeated": 4
+  "repeated": 3
  },
  "en /chains/flare/": {
-  "long": 7,
+  "long": 6,
   "phrases": 6,
-  "repeated": 5
+  "repeated": 4
  },
  "en /chains/gate-layer/": {
-  "long": 6,
+  "long": 5,
   "phrases": 5,
-  "repeated": 6
+  "repeated": 5
  },
  "en /chains/genoryn/": {
-  "long": 8,
+  "long": 7,
   "phrases": 4,
-  "repeated": 4
+  "repeated": 3
  },
  "en /chains/gnosis/": {
-  "long": 6,
+  "long": 5,
   "phrases": 3,
-  "repeated": 5
+  "repeated": 4
  },
  "en /chains/hedera/": {
-  "long": 9,
+  "long": 8,
   "phrases": 10,
-  "repeated": 4
+  "repeated": 3
  },
  "en /chains/hyperliquid/": {
-  "long": 7,
+  "long": 6,
   "phrases": 4,
-  "repeated": 4
+  "repeated": 3
  },
  "en /chains/injective/": {
-  "long": 8,
+  "long": 7,
   "phrases": 4,
-  "repeated": 2
+  "repeated": 1
  },
  "en /chains/internet-computer/": {
-  "long": 10,
+  "long": 9,
   "phrases": 5,
-  "repeated": 5
+  "repeated": 4
  },
  "en /chains/iota/": {
-  "long": 7,
+  "long": 6,
   "phrases": 2,
-  "repeated": 5
+  "repeated": 4
  },
  "en /chains/kaia/": {
-  "long": 5,
-  "phrases": 2,
-  "repeated": 4
- },
- "en /chains/kaspa/": {
-  "long": 8,
-  "phrases": 7,
-  "repeated": 5
- },
- "en /chains/kcc/": {
-  "long": 5,
-  "phrases": 3,
-  "repeated": 6
- },
- "en /chains/kite-2/": {
-  "long": 5,
-  "phrases": 3,
-  "repeated": 4
- },
- "en /chains/kvanta5/": {
-  "long": 8,
-  "phrases": 5,
-  "repeated": 4
- },
- "en /chains/litecoin/": {
-  "long": 7,
-  "phrases": 7,
-  "repeated": 2
- },
- "en /chains/mantle/": {
-  "long": 6,
-  "phrases": 6,
-  "repeated": 5
- },
- "en /chains/memecore/": {
-  "long": 5,
-  "phrases": 3,
-  "repeated": 4
- },
- "en /chains/mercatura/": {
-  "long": 8,
-  "phrases": 4,
-  "repeated": 3
- },
- "en /chains/minima/": {
-  "long": 9,
-  "phrases": 3,
-  "repeated": 4
- },
- "en /chains/mochimo/": {
-  "long": 8,
-  "phrases": 3,
-  "repeated": 4
- },
- "en /chains/monad/": {
-  "long": 9,
-  "phrases": 6,
-  "repeated": 5
- },
- "en /chains/monero/": {
-  "long": 7,
-  "phrases": 3,
-  "repeated": 2
- },
- "en /chains/near/": {
-  "long": 10,
-  "phrases": 8,
-  "repeated": 6
- },
- "en /chains/neptune-cash/": {
-  "long": 8,
-  "phrases": 5,
-  "repeated": 5
- },
- "en /chains/neptune-privacy/": {
-  "long": 9,
-  "phrases": 5,
-  "repeated": 4
- },
- "en /chains/nervos-ckb/": {
-  "long": 8,
-  "phrases": 3,
-  "repeated": 4
- },
- "en /chains/nexus/": {
-  "long": 9,
-  "phrases": 3,
-  "repeated": 6
- },
- "en /chains/ozone-chain/": {
-  "long": 7,
-  "phrases": 4,
-  "repeated": 4
- },
- "en /chains/parano1d/": {
-  "long": 9,
-  "phrases": 8,
-  "repeated": 8
- },
- "en /chains/pearl/": {
-  "long": 6,
-  "phrases": 5,
-  "repeated": 4
- },
- "en /chains/pi-network/": {
-  "long": 5,
-  "phrases": 3,
-  "repeated": 3
- },
- "en /chains/plasma/": {
-  "long": 5,
-  "phrases": 2,
-  "repeated": 4
- },
- "en /chains/polkadot/": {
-  "long": 7,
-  "phrases": 3,
-  "repeated": 3
- },
- "en /chains/polygon/": {
-  "long": 7,
-  "phrases": 3,
-  "repeated": 2
- },
- "en /chains/pqch/": {
-  "long": 8,
-  "phrases": 7,
-  "repeated": 4
- },
- "en /chains/provenance/": {
-  "long": 7,
-  "phrases": 5,
-  "repeated": 4
- },
- "en /chains/q-bitx/": {
-  "long": 6,
-  "phrases": 3,
-  "repeated": 3
- },
- "en /chains/qanplatform/": {
-  "long": 9,
-  "phrases": 2,
-  "repeated": 5
- },
- "en /chains/qbit/": {
-  "long": 12,
-  "phrases": 6,
-  "repeated": 6
- },
- "en /chains/qorechain/": {
-  "long": 11,
-  "phrases": 7,
-  "repeated": 6
- },
- "en /chains/qrl/": {
-  "long": 10,
-  "phrases": 8,
-  "repeated": 6
- },
- "en /chains/qtcchain/": {
-  "long": 9,
-  "phrases": 3,
-  "repeated": 6
- },
- "en /chains/quantaureum/": {
-  "long": 7,
-  "phrases": 7,
-  "repeated": 4
- },
- "en /chains/quantumcoin/": {
-  "long": 13,
-  "phrases": 9,
-  "repeated": 6
- },
- "en /chains/quantus/": {
-  "long": 11,
-  "phrases": 5,
-  "repeated": 6
- },
- "en /chains/raqcoin/": {
-  "long": 6,
-  "phrases": 3,
-  "repeated": 5
- },
- "en /chains/retium/": {
-  "long": 7,
-  "phrases": 5,
-  "repeated": 3
- },
- "en /chains/ritual/": {
-  "long": 6,
-  "phrases": 2,
-  "repeated": 4
- },
- "en /chains/sei/": {
-  "long": 7,
-  "phrases": 8,
-  "repeated": 5
- },
- "en /chains/solana/": {
-  "long": 8,
-  "phrases": 5,
-  "repeated": 3
- },
- "en /chains/soon/": {
-  "long": 5,
-  "phrases": 2,
-  "repeated": 5
- },
- "en /chains/soqucoin/": {
-  "long": 9,
-  "phrases": 5,
-  "repeated": 5
- },
- "en /chains/splendor-quantum/": {
-  "long": 11,
-  "phrases": 8,
-  "repeated": 6
- },
- "en /chains/stable/": {
-  "long": 5,
-  "phrases": 3,
-  "repeated": 4
- },
- "en /chains/stacks/": {
-  "long": 8,
-  "phrases": 5,
-  "repeated": 3
- },
- "en /chains/starknet/": {
-  "long": 8,
-  "phrases": 7,
-  "repeated": 5
- },
- "en /chains/stellar/": {
-  "long": 8,
-  "phrases": 8,
-  "repeated": 3
- },
- "en /chains/sui/": {
-  "long": 7,
-  "phrases": 7,
-  "repeated": 6
- },
- "en /chains/terra-classic/": {
   "long": 4,
   "phrases": 2,
   "repeated": 3
  },
- "en /chains/tezos/": {
-  "long": 10,
-  "phrases": 7,
-  "repeated": 7
- },
- "en /chains/theta/": {
+ "en /chains/kaspa/": {
   "long": 7,
-  "phrases": 5,
-  "repeated": 6
- },
- "en /chains/thorchain/": {
-  "long": 6,
-  "phrases": 3,
+  "phrases": 7,
   "repeated": 4
  },
- "en /chains/tidecoin/": {
-  "long": 11,
-  "phrases": 5,
-  "repeated": 5
- },
- "en /chains/ton/": {
-  "long": 6,
-  "phrases": 5,
-  "repeated": 5
- },
- "en /chains/tron/": {
-  "long": 8,
-  "phrases": 7,
-  "repeated": 5
- },
- "en /chains/vechain/": {
-  "long": 6,
-  "phrases": 4,
-  "repeated": 5
- },
- "en /chains/verona/": {
-  "long": 8,
-  "phrases": 6,
-  "repeated": 2
- },
- "en /chains/whitechain/": {
-  "long": 5,
+ "en /chains/kcc/": {
+  "long": 4,
   "phrases": 3,
   "repeated": 5
  },
- "en /chains/x-layer/": {
+ "en /chains/kite-2/": {
+  "long": 4,
+  "phrases": 3,
+  "repeated": 3
+ },
+ "en /chains/kvanta5/": {
+  "long": 7,
+  "phrases": 5,
+  "repeated": 3
+ },
+ "en /chains/litecoin/": {
+  "long": 6,
+  "phrases": 7,
+  "repeated": 1
+ },
+ "en /chains/mantle/": {
   "long": 5,
+  "phrases": 6,
+  "repeated": 4
+ },
+ "en /chains/memecore/": {
+  "long": 4,
+  "phrases": 3,
+  "repeated": 3
+ },
+ "en /chains/mercatura/": {
+  "long": 7,
+  "phrases": 4,
+  "repeated": 2
+ },
+ "en /chains/minima/": {
+  "long": 8,
+  "phrases": 3,
+  "repeated": 3
+ },
+ "en /chains/mochimo/": {
+  "long": 7,
+  "phrases": 3,
+  "repeated": 3
+ },
+ "en /chains/monad/": {
+  "long": 8,
+  "phrases": 6,
+  "repeated": 4
+ },
+ "en /chains/monero/": {
+  "long": 6,
+  "phrases": 3,
+  "repeated": 1
+ },
+ "en /chains/near/": {
+  "long": 9,
+  "phrases": 8,
+  "repeated": 5
+ },
+ "en /chains/neptune-cash/": {
+  "long": 7,
+  "phrases": 5,
+  "repeated": 4
+ },
+ "en /chains/neptune-privacy/": {
+  "long": 8,
+  "phrases": 5,
+  "repeated": 3
+ },
+ "en /chains/nervos-ckb/": {
+  "long": 7,
+  "phrases": 3,
+  "repeated": 3
+ },
+ "en /chains/nexus/": {
+  "long": 8,
+  "phrases": 3,
+  "repeated": 5
+ },
+ "en /chains/ozone-chain/": {
+  "long": 6,
+  "phrases": 4,
+  "repeated": 3
+ },
+ "en /chains/parano1d/": {
+  "long": 8,
+  "phrases": 8,
+  "repeated": 7
+ },
+ "en /chains/pearl/": {
+  "long": 5,
+  "phrases": 5,
+  "repeated": 3
+ },
+ "en /chains/pi-network/": {
+  "long": 4,
+  "phrases": 3,
+  "repeated": 2
+ },
+ "en /chains/plasma/": {
+  "long": 4,
+  "phrases": 2,
+  "repeated": 3
+ },
+ "en /chains/polkadot/": {
+  "long": 6,
+  "phrases": 3,
+  "repeated": 2
+ },
+ "en /chains/polygon/": {
+  "long": 6,
+  "phrases": 3,
+  "repeated": 1
+ },
+ "en /chains/pqch/": {
+  "long": 7,
+  "phrases": 7,
+  "repeated": 3
+ },
+ "en /chains/provenance/": {
+  "long": 6,
+  "phrases": 5,
+  "repeated": 3
+ },
+ "en /chains/q-bitx/": {
+  "long": 5,
+  "phrases": 3,
+  "repeated": 2
+ },
+ "en /chains/qanplatform/": {
+  "long": 8,
   "phrases": 2,
   "repeated": 4
  },
- "en /chains/xcoin/": {
-  "long": 7,
+ "en /chains/qbit/": {
+  "long": 11,
+  "phrases": 6,
+  "repeated": 5
+ },
+ "en /chains/qorechain/": {
+  "long": 10,
+  "phrases": 7,
+  "repeated": 5
+ },
+ "en /chains/qrl/": {
+  "long": 9,
+  "phrases": 8,
+  "repeated": 5
+ },
+ "en /chains/qtcchain/": {
+  "long": 8,
   "phrases": 3,
   "repeated": 5
  },
- "en /chains/xdc-network/": {
-  "long": 7,
-  "phrases": 4,
+ "en /chains/quantaureum/": {
+  "long": 6,
+  "phrases": 7,
   "repeated": 3
  },
- "en /chains/xrp-ledger/": {
-  "long": 8,
+ "en /chains/quantumcoin/": {
+  "long": 12,
+  "phrases": 9,
+  "repeated": 5
+ },
+ "en /chains/quantus/": {
+  "long": 10,
+  "phrases": 5,
+  "repeated": 5
+ },
+ "en /chains/raqcoin/": {
+  "long": 5,
   "phrases": 3,
+  "repeated": 4
+ },
+ "en /chains/retium/": {
+  "long": 6,
+  "phrases": 5,
   "repeated": 2
  },
- "en /chains/zcash/": {
-  "long": 8,
-  "phrases": 4,
+ "en /chains/ritual/": {
+  "long": 5,
+  "phrases": 2,
   "repeated": 3
+ },
+ "en /chains/sei/": {
+  "long": 6,
+  "phrases": 8,
+  "repeated": 4
+ },
+ "en /chains/solana/": {
+  "long": 7,
+  "phrases": 5,
+  "repeated": 2
+ },
+ "en /chains/soon/": {
+  "long": 4,
+  "phrases": 2,
+  "repeated": 4
+ },
+ "en /chains/soqucoin/": {
+  "long": 8,
+  "phrases": 5,
+  "repeated": 4
+ },
+ "en /chains/splendor-quantum/": {
+  "long": 10,
+  "phrases": 8,
+  "repeated": 5
+ },
+ "en /chains/stable/": {
+  "long": 4,
+  "phrases": 3,
+  "repeated": 3
+ },
+ "en /chains/stacks/": {
+  "long": 7,
+  "phrases": 5,
+  "repeated": 2
+ },
+ "en /chains/starknet/": {
+  "long": 7,
+  "phrases": 7,
+  "repeated": 4
+ },
+ "en /chains/stellar/": {
+  "long": 7,
+  "phrases": 8,
+  "repeated": 2
+ },
+ "en /chains/sui/": {
+  "long": 6,
+  "phrases": 7,
+  "repeated": 5
+ },
+ "en /chains/terra-classic/": {
+  "long": 3,
+  "phrases": 2,
+  "repeated": 2
+ },
+ "en /chains/tezos/": {
+  "long": 9,
+  "phrases": 7,
+  "repeated": 6
+ },
+ "en /chains/theta/": {
+  "long": 6,
+  "phrases": 5,
+  "repeated": 5
+ },
+ "en /chains/thorchain/": {
+  "long": 5,
+  "phrases": 3,
+  "repeated": 3
+ },
+ "en /chains/tidecoin/": {
+  "long": 10,
+  "phrases": 5,
+  "repeated": 4
+ },
+ "en /chains/ton/": {
+  "long": 5,
+  "phrases": 5,
+  "repeated": 4
+ },
+ "en /chains/tron/": {
+  "long": 7,
+  "phrases": 7,
+  "repeated": 4
+ },
+ "en /chains/vechain/": {
+  "long": 5,
+  "phrases": 4,
+  "repeated": 4
+ },
+ "en /chains/verona/": {
+  "long": 7,
+  "phrases": 6,
+  "repeated": 1
+ },
+ "en /chains/whitechain/": {
+  "long": 4,
+  "phrases": 3,
+  "repeated": 4
+ },
+ "en /chains/x-layer/": {
+  "long": 4,
+  "phrases": 2,
+  "repeated": 3
+ },
+ "en /chains/xcoin/": {
+  "long": 6,
+  "phrases": 3,
+  "repeated": 4
+ },
+ "en /chains/xdc-network/": {
+  "long": 6,
+  "phrases": 4,
+  "repeated": 2
+ },
+ "en /chains/xrp-ledger/": {
+  "long": 7,
+  "phrases": 3,
+  "repeated": 1
+ },
+ "en /chains/zcash/": {
+  "long": 7,
+  "phrases": 4,
+  "repeated": 2
  },
  "en /changes/": {
   "long": 1,
@@ -625,534 +625,534 @@
   "repeated": 3
  },
  "zh /chains/abelian/": {
-  "long": 12,
+  "long": 11,
   "phrases": 16,
-  "repeated": 5
+  "repeated": 4
  },
  "zh /chains/aere-network/": {
-  "long": 12,
+  "long": 11,
   "phrases": 24,
-  "repeated": 3
+  "repeated": 2
  },
  "zh /chains/akash/": {
-  "long": 3,
+  "long": 2,
   "phrases": 8,
-  "repeated": 4
+  "repeated": 3
  },
  "zh /chains/algorand/": {
-  "long": 14,
+  "long": 13,
   "phrases": 17,
-  "repeated": 5
+  "repeated": 4
  },
  "zh /chains/aptos/": {
-  "long": 13,
+  "long": 12,
   "phrases": 18,
-  "repeated": 6
+  "repeated": 5
  },
  "zh /chains/arweave/": {
-  "long": 3,
+  "long": 2,
   "phrases": 8,
-  "repeated": 3
+  "repeated": 2
  },
  "zh /chains/asentum/": {
-  "long": 6,
+  "long": 5,
   "phrases": 5,
-  "repeated": 2
+  "repeated": 1
  },
  "zh /chains/avalanche/": {
-  "long": 7,
+  "long": 6,
   "phrases": 9,
-  "repeated": 4
+  "repeated": 3
  },
  "zh /chains/beam/": {
-  "long": 4,
+  "long": 3,
   "phrases": 9,
-  "repeated": 3
+  "repeated": 2
  },
  "zh /chains/beldex/": {
-  "long": 4,
+  "long": 3,
   "phrases": 7,
-  "repeated": 3
+  "repeated": 2
  },
  "zh /chains/bitcoin-cash/": {
-  "long": 11,
+  "long": 10,
   "phrases": 24,
-  "repeated": 3
+  "repeated": 2
  },
  "zh /chains/bitcoin-sv/": {
-  "long": 4,
+  "long": 3,
   "phrases": 6,
-  "repeated": 2
+  "repeated": 1
  },
  "zh /chains/bitcoin/": {
-  "long": 12,
+  "long": 11,
   "phrases": 14,
-  "repeated": 5
+  "repeated": 4
  },
  "zh /chains/bittensor/": {
-  "long": 13,
+  "long": 12,
   "phrases": 23,
-  "repeated": 5
+  "repeated": 4
  },
  "zh /chains/bittorrent-chain/": {
-  "long": 4,
+  "long": 3,
   "phrases": 8,
-  "repeated": 4
+  "repeated": 3
  },
  "zh /chains/bitway/": {
-  "long": 4,
+  "long": 3,
   "phrases": 11,
-  "repeated": 2
+  "repeated": 1
  },
  "zh /chains/bnb-chain/": {
-  "long": 7,
+  "long": 6,
   "phrases": 13,
-  "repeated": 3
+  "repeated": 2
  },
  "zh /chains/canton-network/": {
-  "long": 10,
+  "long": 9,
   "phrases": 15,
-  "repeated": 2
+  "repeated": 1
  },
  "zh /chains/cardano/": {
-  "long": 13,
+  "long": 12,
   "phrases": 14,
-  "repeated": 6
+  "repeated": 5
  },
  "zh /chains/celestia/": {
-  "long": 7,
+  "long": 6,
   "phrases": 11,
-  "repeated": 2
+  "repeated": 1
  },
  "zh /chains/cellframe/": {
-  "long": 10,
+  "long": 9,
   "phrases": 13,
-  "repeated": 3
+  "repeated": 2
  },
  "zh /chains/conflux/": {
-  "long": 3,
+  "long": 2,
   "phrases": 7,
-  "repeated": 4
+  "repeated": 3
  },
  "zh /chains/cosmos/": {
-  "long": 12,
+  "long": 11,
   "phrases": 21,
-  "repeated": 2
+  "repeated": 1
  },
  "zh /chains/cronos/": {
-  "long": 11,
+  "long": 10,
   "phrases": 16,
-  "repeated": 2
+  "repeated": 1
  },
  "zh /chains/dash/": {
-  "long": 6,
+  "long": 5,
   "phrases": 11,
-  "repeated": 2
+  "repeated": 1
  },
  "zh /chains/decred/": {
-  "long": 6,
+  "long": 5,
   "phrases": 8,
-  "repeated": 2
+  "repeated": 1
  },
  "zh /chains/dilithion/": {
-  "long": 13,
+  "long": 12,
   "phrases": 19,
-  "repeated": 3
+  "repeated": 2
  },
  "zh /chains/discrete/": {
-  "long": 12,
+  "long": 11,
   "phrases": 12,
-  "repeated": 4
+  "repeated": 3
  },
  "zh /chains/dogecoin/": {
-  "long": 9,
+  "long": 8,
   "phrases": 16,
-  "repeated": 1
+  "repeated": 0
  },
  "zh /chains/ethereum-classic/": {
-  "long": 12,
+  "long": 11,
   "phrases": 14,
-  "repeated": 4
+  "repeated": 3
  },
  "zh /chains/ethereum/": {
-  "long": 11,
+  "long": 10,
   "phrases": 21,
-  "repeated": 5
+  "repeated": 4
  },
  "zh /chains/fetch-ai/": {
-  "long": 8,
+  "long": 7,
   "phrases": 11,
-  "repeated": 4
+  "repeated": 3
  },
  "zh /chains/filecoin/": {
-  "long": 5,
+  "long": 4,
   "phrases": 8,
-  "repeated": 3
+  "repeated": 2
  },
  "zh /chains/flare/": {
-  "long": 7,
+  "long": 6,
   "phrases": 12,
-  "repeated": 4
+  "repeated": 3
  },
  "zh /chains/gate-layer/": {
-  "long": 5,
+  "long": 4,
   "phrases": 10,
-  "repeated": 4
+  "repeated": 3
  },
  "zh /chains/genoryn/": {
-  "long": 10,
+  "long": 9,
   "phrases": 14,
-  "repeated": 3
+  "repeated": 2
  },
  "zh /chains/gnosis/": {
-  "long": 4,
+  "long": 3,
   "phrases": 8,
-  "repeated": 4
+  "repeated": 3
  },
  "zh /chains/hedera/": {
-  "long": 13,
+  "long": 12,
   "phrases": 13,
-  "repeated": 3
+  "repeated": 2
  },
  "zh /chains/hyperliquid/": {
-  "long": 7,
+  "long": 6,
   "phrases": 11,
-  "repeated": 3
+  "repeated": 2
  },
  "zh /chains/injective/": {
-  "long": 7,
+  "long": 6,
   "phrases": 11,
-  "repeated": 2
+  "repeated": 1
  },
  "zh /chains/internet-computer/": {
-  "long": 11,
+  "long": 10,
   "phrases": 11,
-  "repeated": 4
+  "repeated": 3
  },
  "zh /chains/iota/": {
-  "long": 8,
+  "long": 7,
   "phrases": 10,
-  "repeated": 3
+  "repeated": 2
  },
  "zh /chains/kaia/": {
-  "long": 4,
+  "long": 3,
   "phrases": 7,
-  "repeated": 3
+  "repeated": 2
  },
  "zh /chains/kaspa/": {
-  "long": 10,
+  "long": 9,
   "phrases": 15,
-  "repeated": 3
+  "repeated": 2
  },
  "zh /chains/kcc/": {
-  "long": 5,
+  "long": 4,
   "phrases": 9,
-  "repeated": 4
+  "repeated": 3
  },
  "zh /chains/kite-2/": {
-  "long": 6,
+  "long": 5,
   "phrases": 10,
-  "repeated": 3
+  "repeated": 2
  },
  "zh /chains/kvanta5/": {
-  "long": 10,
+  "long": 9,
   "phrases": 10,
-  "repeated": 3
+  "repeated": 2
  },
  "zh /chains/litecoin/": {
-  "long": 9,
+  "long": 8,
   "phrases": 12,
-  "repeated": 1
+  "repeated": 0
  },
  "zh /chains/mantle/": {
-  "long": 7,
+  "long": 6,
   "phrases": 11,
-  "repeated": 4
+  "repeated": 3
  },
  "zh /chains/memecore/": {
-  "long": 4,
+  "long": 3,
   "phrases": 6,
-  "repeated": 3
+  "repeated": 2
  },
  "zh /chains/mercatura/": {
-  "long": 10,
+  "long": 9,
   "phrases": 10,
-  "repeated": 2
+  "repeated": 1
  },
  "zh /chains/minima/": {
-  "long": 10,
+  "long": 9,
   "phrases": 13,
-  "repeated": 3
+  "repeated": 2
  },
  "zh /chains/mochimo/": {
-  "long": 7,
+  "long": 6,
   "phrases": 12,
-  "repeated": 3
+  "repeated": 2
  },
  "zh /chains/monad/": {
-  "long": 5,
+  "long": 4,
   "phrases": 11,
-  "repeated": 4
+  "repeated": 3
  },
  "zh /chains/monero/": {
-  "long": 7,
+  "long": 6,
   "phrases": 6,
-  "repeated": 2
+  "repeated": 1
  },
  "zh /chains/near/": {
-  "long": 15,
+  "long": 14,
   "phrases": 23,
-  "repeated": 5
+  "repeated": 4
  },
  "zh /chains/neptune-cash/": {
-  "long": 11,
+  "long": 10,
   "phrases": 13,
-  "repeated": 4
+  "repeated": 3
  },
  "zh /chains/neptune-privacy/": {
-  "long": 12,
+  "long": 11,
   "phrases": 13,
-  "repeated": 3
+  "repeated": 2
  },
  "zh /chains/nervos-ckb/": {
-  "long": 11,
+  "long": 10,
   "phrases": 16,
-  "repeated": 3
+  "repeated": 2
  },
  "zh /chains/nexus/": {
-  "long": 11,
+  "long": 10,
   "phrases": 18,
-  "repeated": 4
+  "repeated": 3
  },
  "zh /chains/ozone-chain/": {
-  "long": 7,
+  "long": 6,
   "phrases": 9,
-  "repeated": 3
+  "repeated": 2
  },
  "zh /chains/parano1d/": {
-  "long": 13,
+  "long": 12,
   "phrases": 16,
-  "repeated": 6
+  "repeated": 5
  },
  "zh /chains/pearl/": {
-  "long": 11,
+  "long": 10,
   "phrases": 12,
-  "repeated": 2
+  "repeated": 1
  },
  "zh /chains/pi-network/": {
-  "long": 5,
+  "long": 4,
   "phrases": 7,
-  "repeated": 2
+  "repeated": 1
  },
  "zh /chains/plasma/": {
-  "long": 5,
-  "phrases": 8,
-  "repeated": 3
- },
- "zh /chains/polkadot/": {
-  "long": 10,
-  "phrases": 11,
-  "repeated": 2
- },
- "zh /chains/polygon/": {
-  "long": 8,
-  "phrases": 12,
-  "repeated": 2
- },
- "zh /chains/pqch/": {
-  "long": 12,
-  "phrases": 14,
-  "repeated": 3
- },
- "zh /chains/provenance/": {
-  "long": 5,
-  "phrases": 10,
-  "repeated": 3
- },
- "zh /chains/q-bitx/": {
-  "long": 10,
-  "phrases": 10,
-  "repeated": 2
- },
- "zh /chains/qanplatform/": {
-  "long": 10,
-  "phrases": 12,
-  "repeated": 3
- },
- "zh /chains/qbit/": {
-  "long": 16,
-  "phrases": 19,
-  "repeated": 4
- },
- "zh /chains/qorechain/": {
-  "long": 14,
-  "phrases": 21,
-  "repeated": 5
- },
- "zh /chains/qrl/": {
-  "long": 13,
-  "phrases": 20,
-  "repeated": 5
- },
- "zh /chains/qtcchain/": {
-  "long": 8,
-  "phrases": 16,
-  "repeated": 5
- },
- "zh /chains/quantaureum/": {
-  "long": 8,
-  "phrases": 15,
-  "repeated": 5
- },
- "zh /chains/quantumcoin/": {
-  "long": 15,
-  "phrases": 22,
-  "repeated": 5
- },
- "zh /chains/quantus/": {
-  "long": 13,
-  "phrases": 14,
-  "repeated": 5
- },
- "zh /chains/raqcoin/": {
-  "long": 9,
-  "phrases": 15,
-  "repeated": 4
- },
- "zh /chains/retium/": {
-  "long": 7,
-  "phrases": 9,
-  "repeated": 1
- },
- "zh /chains/ritual/": {
   "long": 4,
   "phrases": 8,
-  "repeated": 3
- },
- "zh /chains/sei/": {
-  "long": 9,
-  "phrases": 15,
-  "repeated": 4
- },
- "zh /chains/solana/": {
-  "long": 12,
-  "phrases": 14,
   "repeated": 2
  },
- "zh /chains/soon/": {
-  "long": 3,
-  "phrases": 7,
-  "repeated": 3
- },
- "zh /chains/soqucoin/": {
+ "zh /chains/polkadot/": {
   "long": 9,
-  "phrases": 14,
-  "repeated": 4
- },
- "zh /chains/splendor-quantum/": {
-  "long": 16,
-  "phrases": 23,
-  "repeated": 5
- },
- "zh /chains/stable/": {
-  "long": 6,
-  "phrases": 10,
-  "repeated": 3
- },
- "zh /chains/stacks/": {
-  "long": 8,
-  "phrases": 13,
-  "repeated": 2
- },
- "zh /chains/starknet/": {
-  "long": 11,
-  "phrases": 25,
-  "repeated": 5
- },
- "zh /chains/stellar/": {
-  "long": 12,
-  "phrases": 24,
-  "repeated": 3
- },
- "zh /chains/sui/": {
-  "long": 10,
-  "phrases": 24,
-  "repeated": 5
- },
- "zh /chains/terra-classic/": {
-  "long": 3,
-  "phrases": 7,
-  "repeated": 2
- },
- "zh /chains/tezos/": {
-  "long": 16,
-  "phrases": 21,
-  "repeated": 6
- },
- "zh /chains/theta/": {
-  "long": 6,
-  "phrases": 8,
-  "repeated": 4
- },
- "zh /chains/thorchain/": {
-  "long": 3,
-  "phrases": 9,
-  "repeated": 3
- },
- "zh /chains/tidecoin/": {
-  "long": 11,
-  "phrases": 14,
-  "repeated": 4
- },
- "zh /chains/ton/": {
-  "long": 8,
-  "phrases": 8,
-  "repeated": 4
- },
- "zh /chains/tron/": {
-  "long": 9,
-  "phrases": 23,
-  "repeated": 4
- },
- "zh /chains/vechain/": {
-  "long": 3,
-  "phrases": 8,
-  "repeated": 4
- },
- "zh /chains/verona/": {
-  "long": 13,
-  "phrases": 16,
+  "phrases": 11,
   "repeated": 1
  },
- "zh /chains/whitechain/": {
-  "long": 3,
-  "phrases": 8,
-  "repeated": 3
+ "zh /chains/polygon/": {
+  "long": 7,
+  "phrases": 12,
+  "repeated": 1
  },
- "zh /chains/x-layer/": {
-  "long": 3,
-  "phrases": 9,
-  "repeated": 3
+ "zh /chains/pqch/": {
+  "long": 11,
+  "phrases": 14,
+  "repeated": 2
  },
- "zh /chains/xcoin/": {
-  "long": 5,
-  "phrases": 9,
-  "repeated": 4
+ "zh /chains/provenance/": {
+  "long": 4,
+  "phrases": 10,
+  "repeated": 2
  },
- "zh /chains/xdc-network/": {
-  "long": 8,
+ "zh /chains/q-bitx/": {
+  "long": 9,
+  "phrases": 10,
+  "repeated": 1
+ },
+ "zh /chains/qanplatform/": {
+  "long": 9,
   "phrases": 12,
   "repeated": 2
  },
- "zh /chains/xrp-ledger/": {
-  "long": 10,
-  "phrases": 13,
+ "zh /chains/qbit/": {
+  "long": 15,
+  "phrases": 19,
+  "repeated": 3
+ },
+ "zh /chains/qorechain/": {
+  "long": 13,
+  "phrases": 21,
+  "repeated": 4
+ },
+ "zh /chains/qrl/": {
+  "long": 12,
+  "phrases": 20,
+  "repeated": 4
+ },
+ "zh /chains/qtcchain/": {
+  "long": 7,
+  "phrases": 16,
+  "repeated": 4
+ },
+ "zh /chains/quantaureum/": {
+  "long": 7,
+  "phrases": 15,
+  "repeated": 4
+ },
+ "zh /chains/quantumcoin/": {
+  "long": 14,
+  "phrases": 22,
+  "repeated": 4
+ },
+ "zh /chains/quantus/": {
+  "long": 12,
+  "phrases": 14,
+  "repeated": 4
+ },
+ "zh /chains/raqcoin/": {
+  "long": 8,
+  "phrases": 15,
+  "repeated": 3
+ },
+ "zh /chains/retium/": {
+  "long": 6,
+  "phrases": 9,
+  "repeated": 0
+ },
+ "zh /chains/ritual/": {
+  "long": 3,
+  "phrases": 8,
   "repeated": 2
  },
- "zh /chains/zcash/": {
-  "long": 10,
-  "phrases": 11,
+ "zh /chains/sei/": {
+  "long": 7,
+  "phrases": 13,
+  "repeated": 3
+ },
+ "zh /chains/solana/": {
+  "long": 11,
+  "phrases": 14,
+  "repeated": 1
+ },
+ "zh /chains/soon/": {
+  "long": 2,
+  "phrases": 7,
   "repeated": 2
+ },
+ "zh /chains/soqucoin/": {
+  "long": 8,
+  "phrases": 14,
+  "repeated": 3
+ },
+ "zh /chains/splendor-quantum/": {
+  "long": 15,
+  "phrases": 23,
+  "repeated": 4
+ },
+ "zh /chains/stable/": {
+  "long": 5,
+  "phrases": 10,
+  "repeated": 2
+ },
+ "zh /chains/stacks/": {
+  "long": 7,
+  "phrases": 13,
+  "repeated": 1
+ },
+ "zh /chains/starknet/": {
+  "long": 10,
+  "phrases": 25,
+  "repeated": 4
+ },
+ "zh /chains/stellar/": {
+  "long": 11,
+  "phrases": 24,
+  "repeated": 2
+ },
+ "zh /chains/sui/": {
+  "long": 9,
+  "phrases": 23,
+  "repeated": 4
+ },
+ "zh /chains/terra-classic/": {
+  "long": 2,
+  "phrases": 7,
+  "repeated": 1
+ },
+ "zh /chains/tezos/": {
+  "long": 15,
+  "phrases": 21,
+  "repeated": 5
+ },
+ "zh /chains/theta/": {
+  "long": 5,
+  "phrases": 8,
+  "repeated": 3
+ },
+ "zh /chains/thorchain/": {
+  "long": 2,
+  "phrases": 9,
+  "repeated": 2
+ },
+ "zh /chains/tidecoin/": {
+  "long": 10,
+  "phrases": 14,
+  "repeated": 3
+ },
+ "zh /chains/ton/": {
+  "long": 7,
+  "phrases": 8,
+  "repeated": 3
+ },
+ "zh /chains/tron/": {
+  "long": 8,
+  "phrases": 22,
+  "repeated": 3
+ },
+ "zh /chains/vechain/": {
+  "long": 2,
+  "phrases": 8,
+  "repeated": 3
+ },
+ "zh /chains/verona/": {
+  "long": 12,
+  "phrases": 16,
+  "repeated": 0
+ },
+ "zh /chains/whitechain/": {
+  "long": 2,
+  "phrases": 8,
+  "repeated": 2
+ },
+ "zh /chains/x-layer/": {
+  "long": 2,
+  "phrases": 9,
+  "repeated": 2
+ },
+ "zh /chains/xcoin/": {
+  "long": 4,
+  "phrases": 9,
+  "repeated": 3
+ },
+ "zh /chains/xdc-network/": {
+  "long": 7,
+  "phrases": 12,
+  "repeated": 1
+ },
+ "zh /chains/xrp-ledger/": {
+  "long": 9,
+  "phrases": 13,
+  "repeated": 1
+ },
+ "zh /chains/zcash/": {
+  "long": 9,
+  "phrases": 11,
+  "repeated": 1
  },
  "zh /changes/": {
   "long": 1,
@@ -1215,7 +1215,7 @@
   "repeated": 0
  },
  "zh /x/": {
-  "long": 69,
+  "long": 68,
   "phrases": 81,
   "repeated": 19
  }

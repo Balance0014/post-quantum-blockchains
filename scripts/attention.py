@@ -43,7 +43,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DIR = ROOT / 'data' / 'attention'
 DAILY, WEEKLY, FLAGS, SUMMARY = DIR / 'x_daily.json', DIR / 'x_weekly.json', DIR / 'flags.json', DIR / 'summary.json'
-LAST7_KEYS = ('from', 'to', 'all', 'en', 'zh', 'other', 'vs_prev7_pct', 'vs_52w_avg_x', 'vs_base8_x', 'rank_among_weeks', 'weeks_ranked')
+LAST7_KEYS = ('from', 'to', 'all', 'en', 'zh', 'other', 'vs_prev7_pct', 'vs_52w_avg_x', 'vs_base8_x', 'rank_among_weeks', 'rank_week', 'weeks_ranked')
 PEAK_RATIO, PEAK_MIN = 2, 1500
 
 
@@ -88,8 +88,9 @@ def weekly(days, flags=None):
 
 def last7(days, weeks):
     """The headline numbers: the last 7 days in the data (not a calendar week) against the 7 days before, against the
-    average and the median of the last 52 and 8 complete unflagged weeks, and their rank among every such week (1 + the
-    number of weeks with more posts)."""
+    average and the median of the last 52 and 8 complete unflagged weeks. The rank is that of the latest complete unflagged
+    Monday-Sunday week (rank_week, its Monday) among every such week (1 + the number of weeks with more posts), the same
+    figure the attention page shows; the last 7 days are not ranked, as they are not a calendar week."""
     cur, prev = days[-7:], days[-14:-7]
     s = {k: sum(x[k] for x in cur) for k in ('all', 'en', 'zh', 'other')}
     p = sum(x['all'] for x in prev)
@@ -98,7 +99,8 @@ def last7(days, weeks):
     return {'from': cur[0]['date'], 'to': cur[-1]['date'], **s, 'prev7': p, 'vs_prev7_pct': round((s['all'] / p - 1) * 100, 1),
             'avg52': round(avg52), 'vs_52w_avg_x': round(s['all'] / avg52, 2),
             'vs_base8_x': round(s['all'] / statistics.median(w['all'] for w in full[-8:]), 2),
-            'rank_among_weeks': 1 + sum(1 for w in full if w['all'] > s['all']), 'weeks_ranked': len(full)}
+            'rank_among_weeks': 1 + sum(1 for w in full if w['all'] > full[-1]['all']), 'rank_week': full[-1]['week'],
+            'weeks_ranked': len(full)}
 
 
 def peaks(weeks):
@@ -288,6 +290,9 @@ def main():
         bad = summary_errors(days, want)
         if bad:
             sys.exit('data/attention/summary.json does not match x_daily.json. Run: python3 scripts/attention.py\n' + '\n'.join(bad))
+        l7, lw = json.loads(SUMMARY.read_text(encoding='utf-8'))['last7'], [w for w in want if normal(w)][-1]
+        if (l7['rank_among_weeks'], l7['rank_week']) != (lw['rank'], lw['week']):  # the page, llms.txt and summary.json give one rank
+            sys.exit(f"summary.json ranks the week of {l7['rank_week']} #{l7['rank_among_weeks']}; x_weekly.json ranks the latest complete week ({lw['week']}) #{lw['rank']}")
         print(f'attention: {len(want)} weeks and the summary match the daily counts, {len(peaks(want))} peaks')
         return
     write(WEEKLY, want)

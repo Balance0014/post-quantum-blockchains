@@ -498,6 +498,21 @@ test.describe('404 page', () => {
   });
 });
 
+test.describe('Chain page top card says each thing once', () => {
+  for (const id of ['bitcoin', 'tron', 'algorand', 'raqcoin']) {
+    test(`/chains/${id}/: one credit line, one verdict sentence, the long algorithm label only in its section`, async ({ page, u, lang }) => {
+      await page.goto(u(`chains/${id}/`));
+      await expect(page.locator('.answer .crd'), 'credit line in the top card').toHaveCount(1);
+      const claim = (await page.locator('.answer .claim').innerText()).trim();
+      const stage = Number(await page.locator('.answer').evaluate((el) => [...el.classList].find((k) => /^s\d$/.test(k)).slice(1)));
+      /* stages 3 to 5: the sentence is the stage, with "(stage N of 5)"; it is one sentence and never names the stage twice */
+      if (stage >= 3) expect(claim.split(/[.。](?=\s|$)/).filter((x) => x.trim()).length, claim).toBe(1);
+      const facts = await page.locator('.answer .facts').innerText();
+      expect(facts, 'top card algorithm row is short').not.toMatch(/NIST round 3|第三轮/);
+    });
+  }
+});
+
 test.describe('Sharing and citing', () => {
   const local = (h) => h.replace(/^https:\/\/balance0014\.github\.io/, '').replace(/^\/post-quantum-blockchains\//, '');
 
@@ -546,7 +561,7 @@ test.describe('Sharing and citing', () => {
     await expect(b).toBeFocused();
   });
 
-  test('A chain page shares its own card (chain, stage, date); its stage and holder blocks print our address, version, date and ID', async ({ page, u, request, lang }) => {
+  test('A chain page shares its own card (chain, stage, date); its top card prints our address, version, date and ID once', async ({ page, u, request, lang }) => {
     await page.goto(u('chains/bitcoin/'));
     const og = await page.locator('meta[property="og:image"]').getAttribute('content');
     expect(og).toMatch(new RegExp(`/v/[\\d.]+/cards/bitcoin${lang === 'zh' ? '-zh' : ''}\\.png$`));
@@ -556,8 +571,8 @@ test.describe('Sharing and citing', () => {
     await expect(page.locator('.answer .share-pop a[download]')).toHaveCount(2);
     await expect(page.locator('.answer .share-pop [data-shu]')).toHaveAttribute('data-shu', new RegExp('post-quantum-blockchains/' + (lang === 'zh' ? 'zh/' : '') + 'chains/bitcoin/$'));
     const crd = page.locator('.answer .crd');
-    await expect(crd).toHaveCount(2);
-    for (let i = 0; i < 2; i++) await expect(crd.nth(i)).toHaveText(new RegExp(`^balance0014\\.github\\.io/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}chains/bitcoin/ · @balance0014 · .*v[\\d.]+ · .*\\d{4}-\\d\\d-\\d\\d · .*v[\\d.]+-bitcoin$`));
+    await expect(crd).toHaveCount(1);
+    await expect(crd).toHaveText(new RegExp(`^balance0014\\.github\\.io/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}chains/bitcoin/ · @balance0014 · .*v[\\d.]+ · .*\\d{4}-\\d\\d-\\d\\d · .*v[\\d.]+-bitcoin$`));
     // the ID opens the original on /verify/
     const id = (await crd.first().locator('a').textContent()).trim();
     await page.goto(u('verify/'));

@@ -128,6 +128,22 @@ test.describe('Fits the screen', () => {
     expect(wide, 'pages wider than the screen').toEqual([]);
   });
 
+  for (const width of [1280, 1440]) {
+    test(`At ${width} px every header link sits on one line, the site name is whole and a heading never splits a defined term`, async ({ page, u, phone }) => {
+      test.skip(phone, 'desktop runs only');
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(u(''));
+      const r = await page.evaluate(() => ({
+        multi: [...document.querySelectorAll('header .ng-b, header .ng-a')].filter((e) => e.getClientRects().length > 1 || e.getBoundingClientRect().height > 48).map((e) => e.textContent.trim()),
+        cut: (() => { const b = document.querySelector('.brand .bn'); return !!b && b.scrollWidth > b.clientWidth; })(),
+        split: [...document.querySelectorAll('h1 .term, h2 .term, h3 .term')].filter((e) => e.getClientRects().length > 1).map((e) => e.textContent.trim()),
+      }));
+      expect(r.multi, 'header links on two lines').toEqual([]);
+      expect(r.cut, 'site name cut off').toBe(false);
+      expect(r.split, 'terms split across lines in a heading').toEqual([]);
+    });
+  }
+
   for (const path of ['', 'chains/bitcoin/', 'chains/raqcoin/', 'x/', 'method/', 'data/']) {
     test(`No sideways scrolling, everything opened: /${path}`, async ({ page, u }) => {
       await page.goto(u(path));
