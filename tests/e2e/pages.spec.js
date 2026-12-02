@@ -491,7 +491,7 @@ test.describe('Sharing and citing', () => {
       : /^Data: Post-Quantum Blockchains \(balance0014\.github\.io\/post-quantum-blockchains\/#fig-stages\) · github\.com\/Balance0014\/post-quantum-blockchains · by @balance0014 \(x\.com\/balance0014\), checked .+, data version v[\d.]+\.$/);
     await expect(pop.locator('#cp-1')).toHaveText(/^Zhao, B\. \(\d{4}\)\. Post-Quantum Blockchains \(data version v[\d.]+\) \[Data set\]\. Retrieved .+, from https:\/\//);
     await pop.locator('[data-cp="2"]').click();
-    expect(await clip(page)).toMatch(/^@misc\{pqblockchains\d{4}, author = \{Zhao, Balance\}, title = \{Post-Quantum Blockchains\}/);
+    expect(await clip(page)).toMatch(/^@misc\{pqblockchains\d{4},\n  author = \{Zhao, Balance\},\n  title = \{Post-Quantum Blockchains\},/);
     await expect(page.locator('#pop'), 'the "Copied" note').toHaveText(/^(Copied|已复制)$/);
     await page.keyboard.press('Escape');
     await expect(pop).toBeHidden();

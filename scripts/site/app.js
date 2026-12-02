@@ -1403,7 +1403,7 @@ function citeSet(url, checked) {
   return [
     [L("cite_one"), L("cite_line")(url.replace(/^https?:\/\//, ""), fmtDate(checked), v)],
     ["APA", `Zhao, B. (${y}). Post-Quantum Blockchains (data version ${v}) [Data set]. Retrieved ${MONTHS_EN[t.getMonth()]} ${t.getDate()}, ${t.getFullYear()}, from ${url}`],
-    ["BibTeX", `@misc{pqblockchains${y}, author = {Zhao, Balance}, title = {Post-Quantum Blockchains}, year = {${y}}, note = {Data version ${v}, checked ${checked}}, url = {${url}}, urldate = {${today}}}`],
+    ["BibTeX", `@misc{pqblockchains${y},\n  author = {Zhao, Balance},\n  title = {Post-Quantum Blockchains},\n  year = {${y}},\n  note = {Data version ${v}, checked ${checked}},\n  url = {${url}},\n  urldate = {${today}}\n}`],
   ];
 }
 /* a citation printed in a page; the reader's own date replaces the build's when the page opens (initCite) */
@@ -1419,9 +1419,9 @@ function citeOpen(b) {
   const [k, id] = b.dataset.cite.split(":");
   const set = k === "chain" ? citeSet(`${D.site_url}chains/${id}/`, D.chains[0].reviewed) : citeSet(`${D.site_url}#${id}`, D.asof);
   p.setAttribute("aria-label", L("cite_pop"));
-  p.innerHTML = set.map(([h, x], i) => `<div class="cp-r"><div class="cp-h"><b>${esc(h)}</b><button type="button" class="btn sm" data-cp="${i}">${esc(L("copy"))}</button></div><pre class="mono" id="cp-${i}">${esc(x)}</pre></div>`).join("");
+  p.innerHTML = set.map(([h, x], i) => `<div class="cp-r"><div class="cp-h"><b>${esc(h)}</b><button type="button" class="btn sm" data-cp="${i}">${esc(L("copy"))}</button></div><pre class="mono" id="cp-${i}">${esc(x).split("/").map((t) => t.replace(/[^\s(){}<>]*-[^\s(){}<>]*/g, (w) => `<span class="nw">${w}</span>`)).join("/<wbr>")}</pre></div>`).join("");
   p.hidden = false;
-  const r = b.getBoundingClientRect(), w = Math.min(460, innerWidth - 32);
+  const r = b.getBoundingClientRect(), w = Math.min(620, innerWidth - 32);
   p.style.width = w + "px";
   p.style.left = Math.max(16, Math.min(r.left, innerWidth - w - 16)) + scrollX + "px";
   p.style.top = r.bottom + scrollY + 6 + "px";
