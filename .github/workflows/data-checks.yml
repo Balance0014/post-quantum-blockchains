@@ -24,9 +24,11 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: python3 -B scripts/validate.py
+      - name: 'Each X post is dated by the UTC day in its status ID, read offline (tests/test_x_dates.py on a fixture; scripts/validate.py checks the data)'
+        run: python3 -B tests/test_x_dates.py
       - name: Ten hand-checked facts are still stated in the data (data/golden.json)
         run: python3 -B scripts/golden.py
-      - run: python3 -B -m py_compile scripts/triage.py scripts/patrol.py scripts/rank.py scripts/check_links.py scripts/og_image.py scripts/indexnow.py scripts/golden.py
+      - run: python3 -B -m py_compile scripts/triage.py scripts/patrol.py scripts/rank.py scripts/check_links.py scripts/og_image.py scripts/indexnow.py scripts/golden.py scripts/pr_drift.py
       - name: Every coin in the market-cap top TOP_N (scripts/rank.py) is tracked or left out with a reason
         run: python3 -B scripts/rank.py --check
       - name: The website builds; Chinese pages use full-width punctuation; no banned words; every internal link resolves

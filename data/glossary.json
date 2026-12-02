@@ -381,7 +381,7 @@
    },
    "def": {
     "en": "The numbered improvement proposals of Bitcoin, Ethereum, Cardano, Kaspa and Zcash.",
-    "zh": "各链官方改进提案的编号：比特币、以太坊、Cardano、Kaspa、Zcash。"
+    "zh": "各链改进提案的编号：比特币、以太坊、Cardano、Kaspa、Zcash。"
    },
    "match": {
     "en": [

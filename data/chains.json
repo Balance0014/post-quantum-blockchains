@@ -1017,8 +1017,8 @@
      "role": "founder_core",
      "type": "statement",
      "summary": {
-      "zh": "提出一个 Solana 上的「备用锁」设想：用 2/3 多签钱包，其中一把是抗量子签名并可随算法变化轮换，由它控制质押的托管人（lockup custodian）；攻击者要同时拿到原来的冷存提款密钥和抗量子密钥，提款也不依赖新的密码学。目前只是个人设想，不是正式提案。",
-      "en": "Sketches a 'bunker mode' on Solana: a 2-of-3 multisig where one key is a post-quantum signature that can be rotated as the algorithms change, controlling the stake (lockup) custodian. An attacker would need both the ordinary cold-storage withdrawal key and the post-quantum key, and withdrawals would not rely on the new cryptography. A personal idea, not a formal proposal."
+      "zh": "提出一个 Solana 上的「备用锁」设想：用 2/3 多签钱包，其中一把是抗量子签名并可随算法变化轮换，由它控制质押的托管人（lockup custodian）；攻击者要同时拿到原来的冷存提款密钥和抗量子密钥，提款也不依赖新的密码学。目前没有对应的 SIMD 提案。",
+      "en": "Sketches a 'bunker mode' on Solana: a 2-of-3 multisig where one key is a post-quantum signature that can be rotated as the algorithms change, controlling the stake (lockup) custodian. An attacker would need both the ordinary cold-storage withdrawal key and the post-quantum key, and withdrawals would not rely on the new cryptography. No SIMD proposal exists for it."
      },
      "url": "https://x.com/toly/status/2127448554340041174",
      "checked": "2026-12-02"
@@ -1033,8 +1033,8 @@
      "role": "official",
      "type": "research",
      "summary": {
-      "zh": "官方号转介绍 Anza 研究员 7 月提出的 Quantumglow：Alpenglow 共识的抗量子改造方案（基于哈希签名），想在保护共识的同时保持快速终局；目前没有正式提案编号。",
-      "en": "Shares Quantumglow, proposed by Anza researchers in July: a post-quantum (hash-based) adaptation of the Alpenglow consensus that aims to keep fast finality. No SIMD number yet."
+      "zh": "发帖提到 Quantumglow，称 Solana 在抗量子准备上起步早、目前仍领先。Quantumglow 是 Anza 7 月的研究设计（基于哈希的 Alpenglow），尚无 SIMD。",
+      "en": "Posts 'Quantumglow' and says Solana has been early in quantum readiness and remains ahead. Quantumglow is Anza's July research design for a hash-based Alpenglow; no SIMD yet."
      },
      "url": "https://x.com/solana/status/2113312835350516163",
      "checked": "2026-11-28"
@@ -1168,8 +1168,8 @@
      "date": "2026-07-02",
      "type": "testnet",
      "grade": "primary",
-     "name": "Nile committee proposal 20628 sets ALLOW_FN_DSA_512 (parameter 1000 in the Nile code) to 1, switching Falcon-512 on; it was approved. No proposal has switched on ML-DSA-44 (parameter 1001). Proposal state read from a public Nile node on 2026-11-27.",
-     "zh": "Nile 委员会第 20628 号提案把 ALLOW_FN_DSA_512（Nile 代码中的第 1000 号参数）设为 1，启用 Falcon-512，已获通过。ML-DSA-44（第 1001 号参数）还没有提案启用。提案状态于 2026-11-27 从公开的 Nile 节点读取。",
+     "name": "Nile committee proposal 20628 sets ALLOW_FN_DSA_512 (parameter 1000 in the Nile code) to 1, switching Falcon-512 on; it was approved. No proposal has switched on ML-DSA-44 (parameter 1001). Proposal state read from a public Nile node on 2026-12-02.",
+     "zh": "Nile 委员会第 20628 号提案把 ALLOW_FN_DSA_512（Nile 代码中的第 1000 号参数）设为 1，启用 Falcon-512，已获通过。ML-DSA-44（第 1001 号参数）还没有提案启用。提案状态于 2026-12-02 从公开的 Nile 节点读取。",
      "status": {
       "en": "Live on testnet",
       "zh": "测试网运行中"
@@ -1241,7 +1241,7 @@
      "checked": "2026-11-28"
     },
     {
-     "date": "2026-09-05",
+     "date": "2026-09-06",
      "who": "Justin Sun",
      "relation": {
       "zh": "TRON DAO 创始人",
@@ -1296,7 +1296,10 @@
     "zh": "还没有审计：TIP-899 作者 2026 年 7 月表示，第三方审计计划尚未确定。",
     "source_url": "https://github.com/tronprotocol/tips/issues/899",
     "grade": "primary"
-   }
+   },
+   "searched": [
+    "Nile public node, read 2026-12-02: POST https://nile.trongrid.io/wallet/getproposalbyid {\"id\":20628} returns state APPROVED, parameters [{key: 1000, value: 1}], 28 approvals, created 2026-07-02 03:36 UTC; POST https://nile.trongrid.io/wallet/getchainparameters returns getAllowFnDsa512 = 1 and no value for getAllowMlDsa44"
+   ]
   },
   {
    "id": "hyperliquid",
@@ -1345,8 +1348,8 @@
      "date": "2026-11-27",
      "type": "research",
      "grade": "official",
-     "name": "Official documentation: no mention of quantum; signing uses EIP-712",
-     "zh": "官方文档：没有提到量子；签名使用 EIP-712",
+     "name": "Official documentation: no mention of quantum",
+     "zh": "官方文档：没有提到量子",
      "status": {
       "en": "Nothing public",
       "zh": "无公开进展"
@@ -2061,8 +2064,8 @@
      "role": "official",
      "type": "plan",
      "summary": {
-      "zh": "正在考虑转为 L1，目标是 2027 年成为第一个完全抗量子的网络。",
-      "en": "Actively considering becoming an L1, with 2027 as the target to become the first fully quantum-resistant network."
+      "zh": "称正在考虑转为 L1；转了之后有望在 2027 年成为首个完全抗量子的网络。",
+      "en": "Actively considering becoming an L1, which it says would let it become the first fully quantum-resistant network, with 2027 as the target."
      },
      "url": "https://x.com/Starknet/status/2108113391525204034",
      "checked": "2026-11-28"
@@ -2222,7 +2225,7 @@
      "checked": "2026-11-28"
     },
     {
-     "date": "2026-11-23",
+     "date": "2026-11-24",
      "who": "Algorand",
      "relation": {
       "zh": "Algorand 官方号",
@@ -2231,14 +2234,14 @@
      "role": "official",
      "type": "statement",
      "summary": {
-      "zh": "Algorand 从 2022 年起在生产环境用抗量子密码，原生抗量子账户已在主网上线。",
-      "en": "Algorand has run post-quantum cryptography in production since 2022, with native post-quantum accounts live on mainnet."
+      "zh": "称自 2022 年起在生产环境用抗量子签名（状态证明）；原生抗量子账户现已在主网上线。",
+      "en": "Says post-quantum signatures have been in production use since 2022 (State Proofs); native post-quantum accounts are now live on mainnet."
      },
      "url": "https://x.com/Algorand/status/2125296895728001173",
      "checked": "2026-11-28"
     },
     {
-     "date": "2026-11-21",
+     "date": "2026-11-22",
      "who": "Algorand",
      "relation": {
       "zh": "Algorand 官方号",
@@ -3579,7 +3582,7 @@
      "checked": "2026-11-28"
     },
     {
-     "date": "2026-09-23",
+     "date": "2026-09-25",
      "who": "QuantumCoin",
      "relation": {
       "zh": "QuantumCoin 官方号",
@@ -3588,8 +3591,8 @@
      "role": "official",
      "type": "research",
      "summary": {
-      "zh": "称 NIST 候选签名方案 SNOVA 已被攻破，攻击的第一版由 AI 系统发现。按论文（ePrint 2026/2154），攻破的是 6 组备选参数，推荐参数不受影响。",
-      "en": "Says SNOVA, a candidate in NIST's additional signature round, has been broken, with an AI system finding the first version of the attack. Per the paper (ePrint 2026/2154), the attack breaks six alternative parameter sets; the recommended sets are not affected."
+      "zh": "称 NIST 候选签名方案 SNOVA 已被攻破，攻击的第一版由 AI 系统发现。按论文（ePrint 2026/2154），6 组备选参数的强度低于声称值，其中 4 组已实际恢复私钥；推荐参数不受影响。",
+      "en": "Says SNOVA, a candidate in NIST's additional signature round, has been broken, with an AI system finding the first version of the attack. Per the paper (ePrint 2026/2154), six alternative parameter sets fall short of their claimed security, and private keys were actually recovered for four of them; the recommended parameters are not affected."
      },
      "url": "https://x.com/TheQuantumCoin/status/2103497564310130765",
      "checked": "2026-11-28"
@@ -5046,8 +5049,8 @@
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
-    "en": "A Dash team member's open pull request (#6354) adds ML-DSA-65 identity keys to Dash Platform. Nothing is merged, and coins on the Core chain are not covered.",
-    "zh": "Dash 团队成员提交的拉取请求 #6354 为 Dash Platform 增加 ML-DSA-65 身份密钥，尚未合并，也不涉及 Core 链上的币。"
+    "en": "A Dash team member's pull request (#6354), merged into v5.2-dev on 2026-12-02, adds ML-DSA-65 identity keys to Dash Platform. No release includes it yet, and coins on the Core chain are not covered.",
+    "zh": "Dash 团队成员的拉取请求 #6354 于 2026-12-02 合并进 v5.2-dev，为 Dash Platform 增加 ML-DSA-65 身份密钥；还没有发布版包含它，Core 链上的币也不涉及。"
    },
    "algo": {
     "en": "None yet (a Platform pull request proposes ML-DSA-65, FIPS 204)",
@@ -5082,8 +5085,8 @@
      "zh": "目前 Dash 上没有抗量子选项。"
     },
     "next": {
-     "en": "Pull request #6354 being merged and protocol version 16 reaching the Dash Platform testnet; the Core chain would need a separate DIP.",
-     "zh": "拉取请求 #6354 合并、协议版本 16 上到 Dash Platform 测试网；Core 链还需要另提 DIP。"
+     "en": "Protocol version 16 reaching the Dash Platform testnet; the Core chain would need a separate DIP.",
+     "zh": "协议版本 16 上到 Dash Platform 测试网；Core 链还需要另提 DIP。"
     }
    },
    "latest_step": {
@@ -5114,8 +5117,8 @@
      "name": "dashpay/platform pull request #6354: ML-DSA-65 identity keys from Platform protocol version 16, usable as an identity's master key; uses the ml-dsa crate 0.1.2, which the author notes has no audit he has seen.",
      "zh": "dashpay/platform 拉取请求 #6354：从 Platform 协议版本 16 起支持 ML-DSA-65 身份密钥，可作身份主密钥；使用 ml-dsa 0.1.2 库，作者注明未见过审计。",
      "status": {
-      "en": "Open; not merged",
-      "zh": "未合并"
+      "en": "Merged into v5.2-dev; not released",
+      "zh": "已合并（v5.2-dev），未发布"
      },
      "source_url": "https://github.com/dashpay/platform/pull/6354",
      "verified": true,
@@ -5127,7 +5130,7 @@
    "searched": [
     "dashpay/dips (cloned): grepped quantum, ML-DSA, Dilithium, Falcon, FN-DSA, SLH-DSA, SPHINCS, XMSS, Winternitz, lattice, Lamport — none; DIP pull requests matching 'quantum' in search (#161, #195, #196) are privacy proposals",
     "dashpay/dash issues/PRs 'quantum' — no post-quantum work (matches are BLS operator keys and release checklists)",
-    "dashpay/platform issues/PRs 'quantum': PR #6354 (open, 2026-11-27)",
+    "dashpay/platform issues/PRs 'quantum': PR #6354 (merged 2026-12-02)",
     "GitHub Discussions org:dashpay 'quantum' — none",
     "Web search for a Dash Core Group post-quantum plan — none found"
    ],
@@ -5208,8 +5211,8 @@
    },
    "latest_step": {
     "date": "2026-10-19",
-    "text": "A Kaspa core developer opened KIP-22 (Pay-to-Public-Key-Hash via P2SH) as a Draft pull request: it hides public keys until spending, adds no post-quantum signature, and is not merged.",
-    "zh": "Kaspa 核心开发者提交 KIP-22（Pay-to-Public-Key-Hash via P2SH）草案拉取请求：把公钥藏到花费时，不含抗量子签名，尚未合并。"
+    "text": "A Kaspa core developer opened a pull request for KIP-22 (Pay-to-Public-Key-Hash via P2SH), status Draft: it hides public keys until spending, adds no post-quantum signature, and is not merged.",
+    "zh": "Kaspa 核心开发者为草案状态的 KIP-22（Pay-to-Public-Key-Hash via P2SH）提交拉取请求：把公钥藏到花费时，不含抗量子签名，尚未合并。"
    },
    "milestones": [
     {
@@ -5258,8 +5261,8 @@
      "date": "2026-10-19",
      "type": "proposal",
      "grade": "primary",
-     "name": "A Kaspa core developer opened KIP-22 (Pay-to-Public-Key-Hash via P2SH) as a Draft pull request: it hides public keys until spending, adds no post-quantum signature, and is not merged.",
-     "zh": "Kaspa 核心开发者提交 KIP-22（Pay-to-Public-Key-Hash via P2SH）草案拉取请求：把公钥藏到花费时，不含抗量子签名，尚未合并。",
+     "name": "A Kaspa core developer opened a pull request for KIP-22 (Pay-to-Public-Key-Hash via P2SH), status Draft: it hides public keys until spending, adds no post-quantum signature, and is not merged.",
+     "zh": "Kaspa 核心开发者为草案状态的 KIP-22（Pay-to-Public-Key-Hash via P2SH）提交拉取请求：把公钥藏到花费时，不含抗量子签名，尚未合并。",
      "status": {
       "en": "Open pull request; not merged",
       "zh": "拉取请求未合并"
@@ -5682,8 +5685,8 @@
      "role": "official",
      "type": "proposal",
      "summary": {
-      "zh": "问题陈述 CPS-0030「抗量子结算层」已定稿，可以被采纳。",
-      "en": "The problem statement CPS-0030 (Quantum-secure settlement layer) has been finalized and is ready to be adopted."
+      "zh": "称 CPS-0030（抗量子结算层）已定稿可采纳；状态仍为 Open，未提改动。",
+      "en": "Calls CPS-0030, the problem statement for a quantum-secure settlement layer, finalized and ready to be adopted. It is still Status: Open and proposes no change."
      },
      "url": "https://x.com/Cardano/status/2096639360959402152",
      "checked": "2026-11-28"
@@ -6667,7 +6670,7 @@
      "checked": "2026-11-28"
     },
     {
-     "date": "2026-10-07",
+     "date": "2026-10-09",
      "who": "Dominic Williams",
      "relation": {
       "zh": "DFINITY 创始人",
@@ -7290,7 +7293,7 @@
      "role": "founder_core",
      "type": "plan",
      "summary": {
-      "zh": "下周一抗量子账户将在 Sui 开发网上线。",
+      "zh": "下周一 Sui 开发网将上线抗量子账户。",
       "en": "Post-quantum accounts go live on the Sui devnet next Monday."
      },
      "url": "https://x.com/EmanAbio/status/2108622958348444001",
@@ -7909,8 +7912,8 @@
      "name": "PR #3220 opened: ML-DSA-65 and Falcon wallets plus optional key rotation, by the core maintainers.",
      "zh": "提交 PR #3220：加入 ML-DSA-65 与 Falcon 钱包以及可选的密钥轮换，由核心维护者提交。",
      "status": {
-      "en": "Closed, superseded by #3291",
-      "zh": "已关闭，由 #3291 取代"
+      "en": "Merged into release-487 on 2026-10-27",
+      "zh": "于 2026 年 10 月 27 日合并进 release-487"
      },
      "source_url": "https://github.com/RaoFoundation/subtensor/pull/3220",
      "verified": true,
@@ -7920,8 +7923,8 @@
      "date": "2026-10-27",
      "type": "code",
      "grade": "primary",
-     "name": "PR #3291 'Release 487 - Quantum Resistant Wallets' merged into main.",
-     "zh": "PR #3291「Release 487 - 抗量子钱包」合并进主分支。",
+     "name": "PR #3291 'Release 487 - Quantum Resistant Wallets' merged into main (version bump; the wallet code is in #3220).",
+     "zh": "PR #3291「Release 487 - 抗量子钱包」合并进主分支（只含版本号变更，钱包代码在 #3220）。",
      "status": {
       "en": "Merged",
       "zh": "已合并"
@@ -8040,8 +8043,8 @@
      "role": "official",
      "type": "release",
      "summary": {
-      "zh": "旧钱包照常可用；想用抗量子签名的，要用兼容的钱包新建账户。",
-      "en": "Existing wallets keep working; users who want quantum-resistant signing create a new account with compatible wallet software."
+      "zh": "旧钱包照常；抗量子新账户需兼容钱包，带密钥轮换的须交 0.2 TAO 永久押金。",
+      "en": "Existing wallets keep working. New quantum-resistant accounts need compatible wallet software; rotating-key accounts must register with a one-time 0.2 TAO deposit that stays locked."
      },
      "url": "https://x.com/opentensor/status/2118654365691179324",
      "checked": "2026-11-28"
@@ -8078,9 +8081,9 @@
    "last_reviewed": "2026-11-27",
    "migration": {
     "value": "available",
-    "en": "A Bittensor holder can create an ML-DSA-65 or Falcon account and transfer TAO to it; the spec says changing scheme creates a new identity, so assets move by ordinary transfer.",
-    "zh": "Bittensor 持币人可以新建 ML-DSA-65 或 Falcon 账户，再把 TAO 转过去；规范写明换签名方案就是换一个新身份，所以资产靠普通转账迁移。",
-    "source_url": "https://github.com/RaoFoundation/subtensor/blob/24e1fc7b12ea7ce9d390925dac602ba961997824/docs/design/ml-dsa-accounts-spec.md#L83",
+    "en": "A holder creates an ML-DSA-65 or Falcon account and transfers TAO to it; a new scheme is a new identity. Rotating-key accounts pay a permanent registration deposit, 0.2 TAO by default.",
+    "zh": "持币人新建 ML-DSA-65 或 Falcon 账户，再把 TAO 转过去；换签名方案就是换新身份。带密钥轮换的账户要交永久锁定的注册押金，默认 0.2 TAO。",
+    "source_url": "https://github.com/RaoFoundation/subtensor/blob/24e1fc7b12ea7ce9d390925dac602ba961997824/docs/design/ml-dsa-accounts-spec.md#L77-L83",
     "grade": "primary",
     "date": "2026-11-05"
    },
@@ -8147,21 +8150,21 @@
     }
    },
    "stage_basis": {
-    "en": "Cronos v1.9 is planned to add ML-DSA-65 validator consensus keys. The upgrade exists only as an open, unmerged draft pull request (cronos #2263, SDK v0.55.1 / CometBFT v0.40); there is no v1.9 release or testnet, and the PR keeps ML-DSA-65 out of the allowed validator key types for now.",
-    "zh": "Cronos v1.9 计划加入 ML-DSA-65 验证者共识密钥，但目前只有一个未合并的草案拉取请求（cronos #2263，SDK v0.55.1 / CometBFT v0.40）；没有 v1.9 发布版，也没有测试网，且该 PR 暂不把 ML-DSA-65 加入允许的验证者密钥类型。"
+    "en": "Cronos v1.9 is planned to add ML-DSA-65 validator consensus keys. The upgrade exists only as an open, unmerged pull request (cronos #2263, SDK v0.55.1 / CometBFT v0.40); there is no v1.9 release or testnet, and the PR keeps ML-DSA-65 out of the allowed validator key types for now.",
+    "zh": "Cronos v1.9 计划加入 ML-DSA-65 验证者共识密钥，但目前只有一个未合并的拉取请求（cronos #2263，SDK v0.55.1 / CometBFT v0.40）；没有 v1.9 发布版，也没有测试网，且该 PR 暂不把 ML-DSA-65 加入允许的验证者密钥类型。"
    },
    "latest_step": {
     "date": "2026-11-25",
-    "text": "Cronos described v1.9 as adding ML-DSA validator signatures from Cosmos SDK v0.55 / CometBFT v0.40; the code is an open draft pull request, with no release date.",
-    "zh": "Cronos 官方介绍 v1.9 将引入来自 Cosmos SDK v0.55 / CometBFT v0.40 的 ML-DSA 验证者签名；代码目前是未合并的草案拉取请求，没有发布日期。"
+    "text": "Cronos described v1.9 as adding ML-DSA validator signatures from Cosmos SDK v0.55 / CometBFT v0.40; the code is an open, unmerged pull request, with no release date.",
+    "zh": "Cronos 官方介绍 v1.9 将引入来自 Cosmos SDK v0.55 / CometBFT v0.40 的 ML-DSA 验证者签名；代码目前是未合并的拉取请求，没有发布日期。"
    },
    "milestones": [
     {
      "date": "2026-11-13",
      "type": "code",
      "grade": "primary",
-     "name": "Pull request #2263 (draft, open): upgrades Cronos to Cosmos SDK v0.55.1 and CometBFT v0.40, adds the v1.9 upgrade handler, and tests ML-DSA-65 validator key rotation.",
-     "zh": "拉取请求 #2263（草案，未合并）：把 Cronos 升级到 Cosmos SDK v0.55.1 和 CometBFT v0.40，加入 v1.9 升级处理器，并测试 ML-DSA-65 验证者密钥轮换。",
+     "name": "Pull request #2263 (open): upgrades Cronos to Cosmos SDK v0.55.1 and CometBFT v0.40, adds the v1.9 upgrade handler, and tests ML-DSA-65 validator key rotation.",
+     "zh": "拉取请求 #2263（未合并）：把 Cronos 升级到 Cosmos SDK v0.55.1 和 CometBFT v0.40，加入 v1.9 升级处理器，并测试 ML-DSA-65 验证者密钥轮换。",
      "status": {
       "en": "Open pull request; not merged",
       "zh": "拉取请求未合并"
@@ -13173,7 +13176,7 @@
      "role": "official",
      "type": "plan",
      "summary": {
-      "zh": "宣布 SIP-5 是 Sei 的抗量子迁移计划，量子或 AI 密码攻击成为可能时实施。",
+      "zh": "宣布 SIP-5 为抗量子迁移计划，若量子或 AI 攻击现有密码成为可能则实施。",
       "en": "Announces SIP-5 as Sei's post-quantum migration plan, to be implemented if a quantum or AI-related cryptographic attack becomes possible."
      },
      "url": "https://x.com/SeiNetwork/status/2107870046924267945",
@@ -16198,8 +16201,8 @@
      "role": "official",
      "type": "statement",
      "summary": {
-      "zh": "官方长帖介绍自研 Rust 一层链，写明采用 ML-DSA 数字签名、交易密钥轮换和原生多签；公共测试网已运行，主网未上线。",
-      "en": "Official long post describing its from-scratch Rust L1 with ML-DSA signatures, transaction key rotation and native multisig; a public testnet is running, mainnet is not live."
+      "zh": "官方长帖介绍自研 Rust 一层链，采用 ML-DSA 签名、交易密钥轮换和原生多签，公共测试网已运行；帖中未提主网。",
+      "en": "Official long post describing its from-scratch Rust L1 with ML-DSA signatures, transaction key rotation and native multisig, and a running public testnet. It does not mention a mainnet."
      },
      "url": "https://x.com/RetiumChain/status/2122121219000660210",
      "checked": "2026-12-02"
