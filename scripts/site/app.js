@@ -1015,9 +1015,11 @@ const sortKey = (d) => d ? d.replace("-Q1", "-02").replace("-Q2", "-05").replace
 const name = (c) => lang === "zh" && c.zh_name ? c.zh_name : c.name;
 const list = (a) => a.length < 2 ? a.join("") : a.slice(0, -1).join(lang === "zh" ? "、" : ", ") + L("and") + a[a.length - 1];
 /* a label with a definition: hover, focus or tap shows it */
-const term = (label, def, title, cls) => `<span class="term${cls ? " " + cls : ""}" tabindex="0" data-def="${esc(def)}"${title ? ` data-title="${esc(title)}"` : ""}>${label}</span>`;
+/* a short term ("nb") is kept on one line inside a heading on wide screens; a long one wraps like any text */
+const nb = (label) => String(label).replace(/<[^>]*>/g, "").length <= (lang === "zh" ? 10 : 24) ? " nb" : "";
+const term = (label, def, title, cls) => `<span class="term${cls ? " " + cls : ""}${nb(label)}" tabindex="0" data-def="${esc(def)}"${title ? ` data-title="${esc(title)}"` : ""}>${label}</span>`;
 /* the same, with the definition looked up by key when shown (keeps the repeated table rows small) */
-const termRef = (label, ref, title, cls) => `<span class="term${cls ? " " + cls : ""}" tabindex="0" data-ref="${ref}"${title ? ` data-title="${esc(title)}"` : ""}>${label}</span>`;
+const termRef = (label, ref, title, cls) => `<span class="term${cls ? " " + cls : ""}${nb(label)}" tabindex="0" data-ref="${ref}"${title ? ` data-title="${esc(title)}"` : ""}>${label}</span>`;
 const refDef = (ref) => ref.split(".").reduce((o, k) => (o == null ? o : o[k]), DF);
 /* an ⓘ whose definition is looked up at show time (DF path), with a link to its section of the method page */
 const infoRef = (ref, title, scope) => `<span class="term i" tabindex="0" role="button" aria-label="${esc(title)}" data-ref="${ref}" data-title="${esc(title)}"${scope ? ` data-scope="${esc(L("scope_l")(scope) + (lang === "zh" ? "。" : "."))}"` : ""}>?</span>`;
@@ -2253,7 +2255,7 @@ function renderChain() {
     <section class="card answer s${c.stage}" aria-label="${esc(L("q")(name(c)))}"><span class="eyebrow">${esc(L("q")(name(c)))}</span>
       <p class="claim">${esc(L("answer")(c.reviewed, name(c), c.stage, stageName(c.stage)))}</p>
       ${c.chips.includes("broken") ? `<p class="risk" role="note">${esc(T((c.flab && c.flab.broken) || D.chips.broken))}</p>` : ""}
-      <dl class="facts"><div><dt>${esc(L("d_algo_h"))}</dt><dd>${ssChips(c) || "—"}</dd></div><div><dt>${esc(L("d_cov_h"))}</dt><dd>${esc(L("cov")[c.cov])}</dd></div><div><dt>${esc(L("f_net"))}</dt><dd><span class="nw">${dotHTML(c)} ${esc(L("st_" + c.net.status))}</span></dd></div></dl>
+      <dl class="facts"><div><dt>${esc(L("d_algo_h"))}</dt><dd>${ssChips(c) || "—"}</dd></div><div><dt>${esc(L("d_cov_h"))}</dt><dd>${esc(L("cov")[c.cov])}</dd></div><div><dt>${esc(L("f_net"))}</dt><dd>${((w) => `<span class="nw">${dotHTML(c)} ${esc(w[0])}</span>${w.length > 1 ? " " + esc(w.slice(1).join(" ")) : ""}`)(L("st_" + c.net.status).split(" "))}</dd></div></dl>
       <div class="scalebox6"><div class="cap">${badgeTerm(c.stage)}<span>${esc(L("d_scale"))}</span>${flagsHTML(c)}</div>${scale6(c.stage)}</div>
       <details class="why"><summary>${esc(L("why")(c.stage))}${ICON_CHEV}</summary>
       <p class="basis">${esc(T(c.basis))}${c.basis_more ? `${SEP(T(c.basis))}<a href="${href("method/")}#${c.basis_more.anchor}">${esc(T(c.basis_more.label))} →</a>` : ""}</p>

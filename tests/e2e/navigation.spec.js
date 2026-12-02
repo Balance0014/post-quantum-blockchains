@@ -128,6 +128,23 @@ test.describe('Fits the screen', () => {
     expect(wide, 'pages wider than the screen').toEqual([]);
   });
 
+  /* the test machine's fonts can be wider than ours: every text 10% larger must still fit a 375 px phone */
+  test('With every font 10% larger, the main pages still fit a 375 px wide phone screen', async ({ page, u, phone }) => {
+    test.skip(!phone, 'phone runs only');
+    await page.setViewportSize({ width: 375, height: 812 });
+    const wide = [];
+    for (const p of ['', 'chains/bitcoin/', 'chains/raqcoin/', 'chains/quantus/', 'chains/algorand/', 'x/', 'attention/', 'method/', 'data/']) {
+      await page.goto(u(p));
+      const [sw, cw] = await page.evaluate(() => {
+        const els = [...document.querySelectorAll('body *')], px = els.map((e) => parseFloat(getComputedStyle(e).fontSize));
+        els.forEach((e, i) => { e.style.fontSize = `${px[i] * 1.1}px`; });
+        return [document.documentElement.scrollWidth, document.documentElement.clientWidth];
+      });
+      if (sw > cw) wide.push(`/${p}: ${sw} > ${cw}`);
+    }
+    expect(wide, 'pages wider than the screen with 10% larger text').toEqual([]);
+  });
+
   for (const width of [1280, 1440]) {
     test(`At ${width} px every header link sits on one line, the site name is whole and a heading never splits a defined term`, async ({ page, u, phone }) => {
       test.skip(phone, 'desktop runs only');
@@ -136,7 +153,7 @@ test.describe('Fits the screen', () => {
       const r = await page.evaluate(() => ({
         multi: [...document.querySelectorAll('header .ng-b, header .ng-a')].filter((e) => e.getClientRects().length > 1 || e.getBoundingClientRect().height > 48).map((e) => e.textContent.trim()),
         cut: (() => { const b = document.querySelector('.brand .bn'); return !!b && b.scrollWidth > b.clientWidth; })(),
-        split: [...document.querySelectorAll('h1 .term, h2 .term, h3 .term')].filter((e) => e.getClientRects().length > 1).map((e) => e.textContent.trim()),
+        split: [...document.querySelectorAll('h1 .term.nb, h2 .term.nb, h3 .term.nb')].filter((e) => e.getClientRects().length > 1).map((e) => e.textContent.trim()),
       }));
       expect(r.multi, 'header links on two lines').toEqual([]);
       expect(r.cut, 'site name cut off').toBe(false);
