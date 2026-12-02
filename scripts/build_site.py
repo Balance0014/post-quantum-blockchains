@@ -296,7 +296,7 @@ TEXT = {
            'dz_title_t': 'Who designed the post-quantum signature schemes · Post-Quantum Blockchains',
            'dz_desc': 'Look up a name in NIST\'s public record of post-quantum signature submissions: the standards and their author teams, and every other submission by how far it got.',
            'of_title_t': 'Official post-quantum timeline · Post-Quantum Blockchains',
-           'of_desc': 'Standards, deadlines and risk warnings from NIST, the NSA, the White House and other agencies on one line to 2035, each with the original sentence and a link.'},
+           'of_desc': 'NIST plans to disallow ECDSA-type signatures, the kind Bitcoin and Ethereum use, in US government systems after 2035. Each country\'s deadlines, with the original sentence and a link.'},
     'zh': {'brand': '抗量子区块链进度表', 'title_tail': ' · 抗量子区块链进度表', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'gh': '数据在 GitHub', 'check': '查一个币', 'menu': '菜单', 'theme': '深色模式', 'og_locale': 'zh_CN',
            'home_title': '抗量子区块链进度表：哪些链已经能用抗量子签名',
            'home_desc': '比特币能抗量子吗？逐条核对出处的抗量子进度表，覆盖市值最大的区块链和原生抗量子链，共 {n} 条，每条评 0 到 5 档；网络数据每周巡查，出处每月重核。',
@@ -327,7 +327,7 @@ TEXT = {
            'dz_title_t': '抗量子签名算法是谁设计的 · 抗量子区块链进度表',
            'dz_desc': '在 NIST 后量子签名提交的公开记录里查一个名字：已成标准的算法和作者团队，以及其他每一份提交走到了哪一步。',
            'of_title_t': '官方抗量子时间线 · 抗量子区块链进度表',
-           'of_desc': 'NIST、美国国家安全局、白宫等机构发布的标准、截止时间和风险提示，画在一条到 2035 年的时间轴上，每条附原文一句话和链接。'},
+           'of_desc': '美国 NIST 定稿：ECDSA 这类签名（比特币、以太坊用的就是）2035 年后在美国政府系统里禁用。各国的迁移期限，每条附原文一句话和链接。'},
 }
 
 
@@ -376,9 +376,9 @@ def zh_punctuation_errors(page_html):
 # names of things that are not verdicts: 安全审计 (security audit), 安全认证 (certification), 安全官 (a job title).
 BANNED_EN = re.compile(r'\b(safe|safely|safety|guarantee[sd]?|quantum[- ]proof|unhackable|unbreakable|buy|sell|price target)\b', re.I)
 # 安全 as a verdict is banned; as part of a name it is not (安全审计 audit, 安全认证 certification, 安全官 officer, and
-# the agencies and systems named on the official timeline page)
+# the agencies and systems named on the official timeline page, among them Canada's 网络安全中心, its Centre for Cyber Security)
 BANNED_ZH = re.compile(r'安全(?!审计|认证|官)|防量子|买入|卖出|目标价|抄底|稳赚')
-QUOTED = re.compile(r'"[^"]*"|“[^”]*”|「[^」]*」|‘[^’]*’|美国国家安全局|国家安全系统|国家安全备忘录|英国国家网络安全中心|美国网络安全与基础设施安全局')
+QUOTED = re.compile(r'"[^"]*"|“[^”]*”|「[^」]*」|‘[^’]*’|美国国家安全局|国家安全系统|国家安全备忘录|英国国家网络安全中心|网络安全中心|美国网络安全与基础设施安全局')
 
 
 def banned_words(text):
@@ -416,6 +416,7 @@ def broken_internal_links(out, base):
                 continue
             path, _, frag = target.partition('#')
             path = path.split('?')[0]
+            frag = frag.split('?')[0]  # "#chains?sort=stage_d": the table at #chains, opened with those filters
             if not path:
                 dest = f
             elif path.startswith(base):
@@ -1264,8 +1265,60 @@ def timeline_view(T, lab):
                     'key': (u.get('exact_date') or (re.search(r'\b(20\d\d)\b', u['timing_as_stated']) or [None, '9999'])[1] + '-06')[:10],
                     'src': {'en': z.get('src_en', u['official_source']), 'zh': src_zh}, 'url': u['url'], 'quote': u['quote']})
     nxt.sort(key=lambda n: n['key'])
-    return {'items': sorted(items, key=lambda x: x['date']), 'next': nxt, 'checked': T['checked_at'],
-            'headline': lab['headline'], 'scope': lab['scope']}
+    items.sort(key=lambda x: x['date'])
+    # the page's one-line conclusion cites the final NIST IR 8547 (ECDSA-type signatures deprecated after 2030, disallowed after 2035)
+    nist = next((x for x in items if x['url'] == NIST_IR8547), None)
+    return {'items': items, 'next': nxt, 'checked': T['checked_at'], 'headline': lab['headline'], 'scope': lab['scope'],
+            'nist': nist and {'date': nist['date'], 'url': nist['url'], 'quote': nist['quote']}, 'ladder': deadline_ladder(load(DEADLINES))}
+
+
+NIST_IR8547 = 'https://csrc.nist.gov/pubs/ir/8547/final'
+DEADLINES = 'data/authority-deadlines.json'
+LADDER_KINDS = ('start', 'complete', 'disallow')
+LADDER_FIRST = ('us', 'uk', 'eu')  # rows in this order (by the id's first part), then the rest in file order
+LADDER_YEARS = (2024, 2035)
+
+
+def deadline_ladder(F):
+    """The deadline ladder on /official/: one row per country or region, each node a dated step with its verbatim quote.
+
+    Reads data/authority-deadlines.json, shaped like this (only milestones with verified: true are shown; a row with
+    none is left out; years outside 2024-2035 are left out):
+      {"checked_at": "YYYY-MM-DD",
+       "jurisdictions": [{"id": "us-nist",              # first part before "-" groups rows for the country filter
+                          "name_en": "United States (NIST)", "name_zh": "美国（NIST）",   # text in brackets shows smaller
+                          "milestones": [{"year": 2035, "date_if_exact": null or "2030-12-31",
+                                          "kind": "start" | "complete" | "disallow",
+                                          "what_en": "...", "what_zh": "...", "body": "NIST", "doc_title": "...",
+                                          "url": "https://...", "quote": "verbatim sentence", "verified": true}]}]}
+    Returns {'rows': [{'id', 'group', 'name': {en, zh}, 'sub': {en, zh}, 'nodes': [{'year', 'date', 'kind', 'what': {en, zh},
+    'body', 'doc', 'quote', 'url'}]}], 'checked', 'years': [first, last]}, or None when the file is missing."""
+    if not F:
+        return None
+    rows = []
+    for j in F['jurisdictions']:
+        w = f'authority-deadlines.json {j.get("id")}'
+        nodes = []
+        for m in j['milestones']:
+            if m.get('verified') is not True or not LADDER_YEARS[0] <= m['year'] <= LADDER_YEARS[1]:
+                continue
+            if m['kind'] not in LADDER_KINDS or not m.get('quote') or not m.get('url', '').startswith('https://') or not m.get('what_en') or not m.get('what_zh'):
+                sys.exit(f'{w} {m.get("year")}: needs kind in {LADDER_KINDS}, a quote, an https url and what_en / what_zh')
+            d = m.get('date_if_exact')
+            if d and (not re.fullmatch(r'\d{4}-\d{2}-\d{2}', d) or int(d[:4]) != m['year']):
+                sys.exit(f'{w} {m["year"]}: date_if_exact must be YYYY-MM-DD in that year')
+            nodes.append({'year': m['year'], 'date': d, 'kind': m['kind'], 'what': {'en': m['what_en'], 'zh': m['what_zh']},
+                          'body': m.get('body', ''), 'doc': m.get('doc_title', ''), 'quote': m['quote'], 'url': m['url']})
+        if not nodes:
+            continue
+        nodes.sort(key=lambda n: (n['year'], LADDER_KINDS.index(n['kind'])))
+        split = lambda s, o: (s.split(o, 1) + [''])[:2]
+        (ne, se), (nz, sz) = split(j['name_en'], ' ('), split(j['name_zh'], '（')
+        rows.append({'id': j['id'], 'group': j['id'].split('-')[0], 'name': {'en': ne, 'zh': nz},
+                     'sub': {'en': se.rstrip(')'), 'zh': sz.rstrip('）')}, 'nodes': nodes})
+    order = lambda r: LADDER_FIRST.index(r['group']) if r['group'] in LADDER_FIRST else len(LADDER_FIRST)
+    rows.sort(key=order)  # stable: the rest keep file order
+    return {'rows': rows, 'checked': F.get('checked_at'), 'years': list(LADDER_YEARS)}
 
 
 def econ_views(E, ids, notes):
@@ -1588,6 +1641,8 @@ def main():
     for k, name in (('people', 'nist-signature-people.json'), ('timeline', 'authority-timeline.json'), ('econ', 'token-economics.json')):
         if (ROOT / EXTRA[k]).exists():
             shutil.copyfile(ROOT / EXTRA[k], out / 'data' / name)
+    if tl and tl.get('ladder'):
+        shutil.copyfile(ROOT / DEADLINES, out / 'data' / 'authority-deadlines.json')
     llms = out / 'llms.txt'
     add = [f'- [{a}]({ORIGIN + base}{rel}): {b}' for ok, a, rel, b in (
         (people, 'Signature designers', 'designers/', 'look up a name in NIST\'s public record of post-quantum signature submissions; data/nist-signature-people.json'),

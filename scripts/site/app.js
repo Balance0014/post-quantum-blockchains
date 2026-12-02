@@ -195,6 +195,14 @@ const UI = {
     of_list_h: "Every document", of_next_h: "Coming next", of_next_note: "Milestones the agencies have announced themselves, with the source. Where no date is announced, we say so and do not guess one.",
     of_quote: "In the document's words", of_sched: "CNSA 2.0, year by year (from the advisory)", of_sched_cols: ["Systems", "As stated"],
     of_swipe: "Swipe the line sideways for earlier documents.", of_open: "Read the original", of_dl: "Download the timeline (JSON)",
+    of_hero: (n) => `NIST, the US standards body, has made it final: ECDSA-type signatures, the kind Bitcoin and Ethereum use, are no longer recommended after 2030 and are disallowed after 2035. The rule covers US government systems.${n > 0 ? ` That leaves <b class="of-cd">${n}</b> ${n === 1 ? "year" : "years"}.` : ""}`,
+    of_hero_src: (d) => `Source: NIST IR 8547, final version, ${d}`,
+    of_lad_h: "Deadlines by country", of_lad_note: "Select a point to read the original sentence.",
+    of_kind: { start: "Start", complete: "Complete by", disallow: "Disallowed" }, of_this_year: "this year",
+    of_mean_h: "What it means for your coins",
+    of_mean: ["The signatures being phased out are the classical public-key kinds: ECDSA, EdDSA and RSA.", "Most blockchains sign transactions with exactly these kinds.", "These deadlines govern government systems and do not bind blockchains directly. Compliance rules at exchanges and custodians will follow them."],
+    of_mean_link: "See every chain, sorted by stage", of_all_h: "All sources", of_all_n: (n) => `${n} official documents, the full timeline and what comes next`,
+    of_std: "The current standards and the people who designed them are on the designers page", of_dl2: "Download the deadlines (JSON)",
     of_terms_h: "Terms used on this page", of_checked: (d) => `Every quote checked word for word against the original on ${d}.`,
     asof: (a) => `Data as of ${a}`, asof_net: (n) => `network data checked ${n}`, asof_src: "each chain page shows when its sources were checked", asof_more: "About the dates",
     f_h: ["About", "Data", "Corrections", "Cite and license"], f_contact: "Contact", f_api: "Data, API and embeds", f_csv: "All chains (CSV)", f_hist: "Rating history (CSV)",
@@ -207,7 +215,7 @@ const UI = {
     dates_h: "Dates on this site", dates: (a, n) => [`Data as of ${a}: the newest date behind anything on the site (a network check, a source review or a post on X we opened). It shows under the header of every page.`, `Network data checked ${n}: when the weekly patrol last read each chain's newest block and code activity.`, "Sources checked: on each chain page, the day its claims were last checked against their primary sources.", "Original post checked: on each post on X, the day we opened the original post.", "Milestone dates are the day the event happened, in UTC, not the day we read about it."],
     ab_title: "About this tracker", ab_lede: "Every holder able to see, and check for themselves, where their chain stands. This page covers who builds the tracker, how chains are rated, who checks the work, how it is paid for, what the author discloses and how to reach us.",
     ab_who_h: "Who builds it", ab_how_h: "How chains are rated", ab_how: (v) => `Every chain gets a stage from 0 to 5 under published rules (method v${v}). Only primary sources set a stage: running code, releases, chain data and official proposal repositories. Plans and announcements are shown, never rated.`,
-    ab_review_h: "Who checks the work", ab_review: "The maintainer sets every stage. Before a stage changes, its primary sources are checked again in a separate pass, with AI tools helping to read them. Every change is a public commit, and each chain page lists its rating history with the reason and the source.",
+    ab_review_h: "Who checks the work", ab_review: "The maintainer sets every stage. Before a stage changes, its primary sources are checked again in a separate pass, with AI tools helping to read them. Every change is a public commit, and each chain page lists its rating history with the reason and the source. Every stage comes with its primary sources, which anyone can open and check.",
     ab_money_h: "Funding", ab_disc_h: "Disclosure", ab_disc: "The author invests in post-quantum projects and holds tokens of some networks listed here. Stages are set only from public code, on-chain parameters and official proposals under the published rules; holdings never change a stage.", ab_disc_rule: "No project can pay to be listed or to change its stage.",
     ab_contact_h: "Contact", ab_public: "Corrections, listing requests and questions go through GitHub Issues, using the issue forms, so every answer stays on the record.", ab_private: "To report a security problem with the site or the data pipeline privately, use GitHub's private vulnerability reporting; only the maintainers see the report.", ab_private_l: "Report a vulnerability privately",
     ds_title: "Disclaimer", ds_lede: "What this site is not, and the limits of its data: please read this before you rely on anything here.",
@@ -467,6 +475,14 @@ const UI = {
     of_list_h: "全部文件", of_next_h: "接下来", of_next_note: "机构自己公布过的时间点，附出处；没公布日期的照实写，不猜日期。",
     of_quote: "文件原话", of_sched: "CNSA 2.0 分年份要求（摘自公告）", of_sched_cols: ["系统", "要求"],
     of_swipe: "左右滑动时间轴，看更早的文件。", of_open: "看原文", of_dl: "下载时间线（JSON）",
+    of_hero: (n) => `美国 NIST 定稿规定：ECDSA 这类签名（比特币、以太坊用的就是）2030 年后不再推荐、2035 年后禁用——管的是美国政府系统。${n > 0 ? `还有 <b class="of-cd">${n}</b> 年。` : ""}`,
+    of_hero_src: (d) => `出处：NIST IR 8547 定稿，${d}`,
+    of_lad_h: "各国的期限", of_lad_note: "点一个节点看原文。",
+    of_kind: { start: "开始", complete: "必须完成", disallow: "禁用" }, of_this_year: "今年",
+    of_mean_h: "和你的币有什么关系",
+    of_mean: ["要淘汰的是传统的公钥签名：ECDSA、EdDSA、RSA 这几种。", "大多数区块链签交易用的正是这几种。", "这些期限管的是政府系统，不直接约束区块链；但交易所和托管机构的合规要求会跟着变。"],
+    of_mean_link: "按档位看每条链走到哪一步", of_all_h: "全部原文", of_all_n: (n) => `${n} 份官方文件、完整时间线和接下来的节点`,
+    of_std: "现行标准和它们的设计者，见设计者页", of_dl2: "下载各国期限（JSON）",
     of_terms_h: "本页用到的词", of_checked: (d) => `每条原话都于 ${d} 对照原文逐字核对。`,
     asof: (a) => `数据截至 ${a}`, asof_net: (n) => `网络数据核对于 ${n}`, asof_src: "各链出处的核对日期见各自页面", asof_more: "日期说明",
     f_h: ["关于", "数据", "纠错", "引用和许可"], f_contact: "联系我们", f_api: "数据、接口和嵌入", f_csv: "全部链（CSV）", f_hist: "评级历史（CSV）",
@@ -479,7 +495,7 @@ const UI = {
     dates_h: "本站的日期", dates: (a, n) => [`数据截至 ${a}：全站所有内容背后最新的日期（网络核查、出处核对或打开 X 原帖的日子），显示在每页顶栏下方。`, `网络数据核对于 ${n}：每周巡查最近一次读取各条链最新区块和代码活跃度的日子。`, "出处核对于：每个链页上，这条链的说法最近一次对照原始出处核对的日子。", "原帖核对于：每条 X 帖子上，我们打开原帖核对的日子。", "里程碑日期是事件发生的日子（UTC），不是我们读到的日子。"],
     ab_title: "关于这份进度表", ab_lede: "让每个持币人都能自己看懂、自己核对自己币的抗量子进度。这一页讲谁在做、怎么评档、谁在复核、资金从哪来、作者的利益披露，以及怎么联系我们。",
     ab_who_h: "谁在做", ab_how_h: "怎么评档", ab_how: (v) => `每条链按公开规则（方法 v${v}）评 0 到 5 档。只有原始出处能定档：在跑的代码、发布版本、链上数据和官方提案库。计划和公告只展示，不评档。`,
-    ab_review_h: "谁在复核", ab_review: "每个档位由作者评定。改档之前，会另做一轮原始出处核对，用 AI 工具辅助阅读。每次改动都是公开提交，每个链页都列出评级历史，附原因和出处。",
+    ab_review_h: "谁在复核", ab_review: "每个档位由作者评定。改档之前，会另做一轮原始出处核对，用 AI 工具辅助阅读。每次改动都是公开提交，每个链页都列出评级历史，附原因和出处。每个档位都附原始出处，任何人可以点开核对。",
     ab_money_h: "资金来源", ab_disc_h: "利益披露", ab_disc: "作者投资抗量子方向，持有表中部分项目的代币。档位只按公开代码、链上参数和官方提案依公开规则评定，持仓不影响任何档位。", ab_disc_rule: "任何项目都不能花钱收录或改档。",
     ab_contact_h: "联系我们", ab_public: "纠错、申请收录和提问都走 GitHub Issues，用现成的表单提交，每条回复都留有记录。", ab_private: "网站或数据流程的漏洞请通过 GitHub 的私密漏洞报告提交，报告只有维护者能看到。", ab_private_l: "私密报告漏洞",
     ds_title: "免责声明", ds_lede: "本站不是什么、数据有哪些局限：使用本站任何内容之前，请先读完这一页。",
@@ -2827,8 +2843,54 @@ function renderOfficial() {
   const plain = (s) => esc(s);
   const cats = Object.keys(L("of_cat"));
   const tm = termer();
+  /* 1. the one-line conclusion: years left until 2035, counted from the data date and again from the reader's clock */
+  const left = (y) => 2035 - y;
+  const NI = TL.nist;
+  const hero = `<section class="card of-hero" aria-labelledby="of-h1"><p class="of-big" id="of-hero">${L("of_hero")(left(+today.slice(0, 4)))}</p>
+    ${NI ? `<p class="of-src"><a href="${esc(NI.url)}" target="_blank" rel="noopener">${esc(L("of_hero_src")(fmtDate(NI.date)))} ↗</a></p>
+    <blockquote class="of-q" lang="en"><span class="note-small" lang="${lang}">${esc(L("of_quote"))}</span>“${esc(NI.quote)}”</blockquote>` : ""}</section>`;
+  /* 2. the deadline ladder: one row per country or region on 2024-2035 (rows and nodes come ready from build_site.py) */
+  const LD = TL.ladder, KD = L("of_kind");
+  let ladder = "";
+  const nodes = [];
+  if (LD && LD.rows.length) {
+    const [ya, yb] = LD.years, span = yb - ya + 1, cx = (y) => ((y - ya + 0.5) / span * 100).toFixed(2);
+    const tx = ((msUTC(today) - Date.UTC(ya, 0, 1)) / (Date.UTC(yb + 1, 0, 1) - Date.UTC(ya, 0, 1)) * 100).toFixed(2);
+    const when = (n) => n.date ? fmtDate(n.date) : String(n.year);
+    LD.rows.forEach((r) => r.nodes.forEach((n) => nodes.push(Object.assign({ row: r, ix: nodes.length }, n))));
+    const lab = (n) => `${when(n)} · ${KD[n.kind]} · ${T(n.row.name)}${CO()}${T(n.what)}`;
+    const mk = (k) => `<i class="ld-mk k-${k}" aria-hidden="true"></i>`;
+    const dot = (n, i, k) => `<button type="button" class="ld-n k-${n.kind}" data-ld="${i}" style="left:${cx(n.year)}%;--k:${k}" aria-label="${esc(lab(n))}">${mk(n.kind)}<span class="ld-y">${n.year}</span></button>`;
+    const rowHTML = (r) => { const seen = {}; return `<div class="ld-row"><div class="ld-name"><b>${esc(T(r.name))}</b>${T(r.sub) ? `<span>${esc(T(r.sub))}</span>` : ""}</div><div class="ld-track">${nodes.filter((n) => n.row === r).map((n) => { const k = seen[n.year] = (seen[n.year] || 0) + 1; return dot(n, n.ix, k - 1); }).join("")}</div></div>`; };
+    const groups = [...new Set(LD.rows.map((r) => r.group))];
+    const gname = (g) => T(LD.rows.find((r) => r.group === g).name);
+    const years = [...new Set(nodes.map((n) => n.year))].sort();
+    const ty = +today.slice(0, 4);
+    const item = (n) => `<details class="ld-it" data-g="${esc(n.row.group)}"><summary>${mk(n.kind)}<span class="ld-it-h"><b>${esc(T(n.row.name))}</b> · ${esc(KD[n.kind])}${n.date ? ` · <span class="mono">${esc(fmtDate(n.date))}</span>` : ""}</span><span class="ld-it-w">${esc(T(n.what))}</span>${ICON_CHEV}</summary>${quoteHTML(n, false)}</details>`;
+    ladder = `<h2 id="deadlines">${esc(L("of_lad_h"))}</h2>
+    <figure class="card of-lad"><div class="ld-legend">${Object.keys(KD).map((k) => `<span>${mk(k)}${esc(KD[k])}</span>`).join("")}<span class="ld-lt"><i aria-hidden="true"></i>${esc(L("of_today"))}</span></div>
+      <div class="ld-filter" role="group" aria-label="${esc(L("of_lad_h"))}">${["", ...groups].map((g) => `<button type="button" class="fbtn" data-ldg="${esc(g)}" aria-pressed="${!g}">${esc(g ? gname(g) : L("of_all"))}</button>`).join("")}</div>
+      <div class="ld-grid" style="--tx:${tx}">
+        <div class="ld-row ld-head" aria-hidden="true"><div class="ld-name"></div><div class="ld-track">${Array.from({ length: span }, (_, k) => `<span style="left:${cx(ya + k)}%">${ya + k}</span>`).join("")}</div></div>
+        ${LD.rows.map(rowHTML).join("")}
+        <div class="ld-today" aria-hidden="true"><span>${esc(L("of_today"))}</span></div>
+      </div>
+      <div class="ld-list">${years.map((y) => `<section class="ld-yg" data-y="${y}"><h3>${y}${y === ty ? ` <span class="ld-ty">${esc(L("of_this_year"))}</span>` : ""}</h3>${nodes.filter((n) => n.year === y).map(item).join("")}</section>`).join("")}</div>
+      <div class="of-panel ld-panel" id="ld-panel" aria-live="polite"><p class="note-small">${esc(L("of_lad_note"))}</p></div>
+    </figure>`;
+  }
+  function quoteHTML(n, what = true) {
+    return `<div class="of-d">${what ? `<p class="of-pt">${esc(T(n.what))}</p>` : ""}<blockquote class="of-q" lang="en"><span class="note-small" lang="${lang}">${esc(L("of_quote"))}</span>“${esc(n.quote)}”</blockquote>
+      <p class="note-small"><span lang="en">${esc(n.doc || n.body)}</span> · <a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(L("of_open"))} ↗</a></p></div>`;
+  }
+  /* 3. what it means for coins */
+  const mean = `<h2 id="coins">${esc(L("of_mean_h"))}</h2><ul class="of-mean">${L("of_mean").map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+    <p class="of-mean-a"><a href="${href("")}#chains?sort=stage_d">${esc(L("of_mean_link"))} →</a></p>`;
   put("app", () => `<div class="page"><section class="how of"><article class="prose wide">
-    <span class="eyebrow">${esc(L("nav_official"))}</span><h1>${esc(L("of_title"))}</h1><p class="lede">${esc(L("of_lede"))}</p>
+    <span class="eyebrow">${esc(L("nav_official"))}</span><h1 id="of-h1">${esc(L("of_title"))}</h1>
+    ${hero}${ladder}${mean}
+    <details class="of-all" id="all"><summary><span><b>${esc(L("of_all_h"))}</b><span class="note-small">${esc(L("of_all_n")(items.length))}</span></span>${ICON_CHEV}</summary><div class="of-all-b">
+    <p>${esc(L("of_lede"))}</p>
     <figure class="card of-axis-box"><figcaption>${esc(L("of_axis"))}</figcaption>
       <p class="of-head">${esc(T(TL.headline))}</p>
       <div class="of-scroll"><div class="of-axis">
@@ -2841,24 +2903,50 @@ function renderOfficial() {
       <div class="of-panel" id="of-panel" aria-live="polite"><p class="note-small">${esc(L("of_pick"))}</p></div>
     </figure>
     <p class="of-scope">${esc(T(TL.scope))}</p>
-    <div class="of-terms"><h2 id="terms">${esc(L("of_terms_h"))}</h2><dl>${DF.terms.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl></div>
+    ${D.extra && D.extra.designers ? `<p><a href="${href("designers/")}">${esc(L("of_std"))} →</a></p>` : ""}
     <h2 id="next">${esc(L("of_next_h"))}</h2><p class="note-small">${esc(L("of_next_note"))}</p>
     <ul class="of-next">${TL.next.map((n) => `<li><b>${esc(T(n.when))}</b><span>${esc(T(n.what))}</span><span class="note-small"><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(T(n.src))} ↗</a></span></li>`).join("")}</ul>
     <h2 id="list">${esc(L("of_list_h"))}</h2>
     <div class="of-filter" role="group" aria-label="${esc(L("of_list_h"))}">${["", ...cats].map((k) => `<button type="button" class="fbtn" data-ofc="${k}" aria-pressed="${!k}">${esc(k ? L("of_cat")[k] : L("of_all"))}</button>`).join("")}</div>
     <ol class="of-list">${items.map((it, i) => ({ it, i })).reverse().map(({ it, i }) => `<li id="of-${i}" data-cat="${esc(it.cat)}">${detail(it, tm)}</li>`).join("")}</ol>
     <p class="note-small">${esc(L("of_checked")(fmtDate(TL.checked)))}</p>
-    <p><a href="${D.base}data/authority-timeline.json">${ICON_DL} ${esc(L("of_dl"))}</a></p>
+    <p><a href="${D.base}data/authority-timeline.json">${ICON_DL} ${esc(L("of_dl"))}</a>${LD ? `<br><a href="${D.base}data/authority-deadlines.json">${ICON_DL} ${esc(L("of_dl2"))}</a>` : ""}</p>
+    </div></details>
   </article></section></div>`);
   if (PRE) return;
-  const panel = document.getElementById("of-panel"), sc = document.querySelector(".of-scroll");
-  /* on a narrow screen the line scrolls sideways; it opens with today a third of the way in, so the latest documents
-     are on its left and the deadlines ahead on its right */
-  if (sc.scrollWidth > sc.clientWidth + 4) {
-    const now = sc.querySelector(".of-today");
-    sc.scrollLeft = Math.max(0, now.getBoundingClientRect().left - sc.getBoundingClientRect().left - sc.clientWidth / 3);
-    document.querySelector(".of-swipe").hidden = false;
+  /* the countdown follows the reader's own clock once the page runs */
+  const nowY = new Date().getFullYear();
+  if (nowY > +today.slice(0, 4)) document.getElementById("of-hero").innerHTML = L("of_hero")(left(nowY));
+  /* ladder: a point opens its quote below the rows (wide screens); on phones each step is its own expandable line */
+  const lp = document.getElementById("ld-panel");
+  if (lp) {
+    document.querySelector(".ld-grid").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-ld]"); if (!b) return; const n = nodes[+b.dataset.ld];
+      document.querySelectorAll(".ld-n").forEach((z) => z.classList.toggle("on", z === b));
+      lp.innerHTML = `<p class="of-meta"><span class="mono">${esc(n.date ? fmtDate(n.date) : String(n.year))}</span> · <b>${esc(T(n.row.name))}</b> · ${esc(KD[n.kind])}</p>${quoteHTML(n)}`;
+    });
+    document.querySelector(".ld-filter").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-ldg]"); if (!b) return; const g = b.dataset.ldg;
+      document.querySelectorAll("[data-ldg]").forEach((z) => z.setAttribute("aria-pressed", String(z === b)));
+      document.querySelectorAll(".ld-it").forEach((it) => { it.hidden = !!g && it.dataset.g !== g; });
+      document.querySelectorAll(".ld-yg").forEach((s) => { s.hidden = !s.querySelector(".ld-it:not([hidden])"); });
+    });
   }
+  /* "All sources" stays closed until asked for; a link into it (#of-3, #next, #list) opens it */
+  const all = document.getElementById("all");
+  const openFor = () => { const h = location.hash.slice(1); if (h && (h === "all" || /^of-\d+$/.test(h) || h === "next" || h === "list")) { all.open = true; const t = document.getElementById(h); if (t) t.scrollIntoView(); } };
+  window.addEventListener("hashchange", openFor); openFor();
+  const panel = document.getElementById("of-panel"), sc = document.querySelector(".of-scroll");
+  let placed = false;
+  /* on a narrow screen the line scrolls sideways; it opens with today a third of the way in, so the latest documents
+     are on its left and the deadlines ahead on its right (measured once the section is open) */
+  const place = () => { if (placed || !all.open) return; placed = true;
+    if (sc.scrollWidth > sc.clientWidth + 4) {
+      const now = sc.querySelector(".of-today");
+      sc.scrollLeft = Math.max(0, now.getBoundingClientRect().left - sc.getBoundingClientRect().left - sc.clientWidth / 3);
+      document.querySelector(".of-swipe").hidden = false;
+    } };
+  all.addEventListener("toggle", place); place();
   const mark = (el) => document.querySelectorAll(".of-n, .of-dy").forEach((b) => b.classList.toggle("on", b === el));
   document.querySelector(".of-axis").addEventListener("click", (e) => {
     const n = e.target.closest("[data-day]"), y = e.target.closest("[data-year]");

@@ -169,7 +169,7 @@
     2030,
     2035
    ],
-   "note": "Draft, marked withdrawn on the PDF (superseded by the Oct 2026 final). The draft deprecated only 112-bit parameters after 2030; the final covers all quantum-vulnerable algorithms. Quote is from the draft's Table 2.",
+   "note": "Draft, superseded by the Oct 2026 final (CSRC: 'Obsoleted on October 27, 2026 by IR 8547'). The draft deprecated only 112-bit parameters after 2030; the final covers all quantum-vulnerable algorithms. Quote is from the draft's Table 2.",
    "quote_words": 6,
    "quote_verified_in_fetched_source": true
   },
