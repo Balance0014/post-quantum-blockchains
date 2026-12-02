@@ -30,7 +30,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE_SRC = ROOT / 'scripts' / 'site'
 # Reference data with pages of their own; a page and its links appear only once its file is in data/ (tests pass fixtures)
 EXTRA = {'people': 'data/nist-signature-people.json', 'timeline': 'data/authority-timeline.json', 'econ': 'data/token-economics.json'}
-EXTRA_LABELS = {'people': 'data/nist-signature-labels.json', 'timeline': 'data/authority-timeline-labels.json'}
+EXTRA_LABELS = {'people': 'data/nist-signature-labels.json', 'timeline': 'data/authority-timeline-labels.json',
+                'econ': 'data/token-economics-labels.json'}
 REPO = 'https://github.com/Balance0014/post-quantum-blockchains'
 ORIGIN = 'https://balance0014.github.io'
 
@@ -351,8 +352,8 @@ def zh_punctuation_errors(page_html):
 # names of things that are not verdicts: 安全审计 (security audit), 安全认证 (certification), 安全官 (a job title).
 BANNED_EN = re.compile(r'\b(safe|safely|safety|guarantee[sd]?|quantum[- ]proof|unhackable|unbreakable|buy|sell|price target)\b', re.I)
 # 安全 as a verdict is banned; as part of a name it is not (安全审计 audit, 安全认证 certification, 安全官 officer, and
-# the agencies and systems named on the official timeline page)
-BANNED_ZH = re.compile(r'安全(?!审计|认证|官)|防量子|买入|卖出|目标价|抄底|稳赚')
+# the agencies and systems named on the official timeline page; 安全性依赖 "whose security relies on", which describes a design)
+BANNED_ZH = re.compile(r'安全(?!审计|认证|官|性依赖)|防量子|买入|卖出|目标价|抄底|稳赚')
 QUOTED = re.compile(r'"[^"]*"|“[^”]*”|「[^」]*」|‘[^’]*’|美国国家安全局|国家安全系统|国家安全备忘录|英国国家网络安全中心|美国网络安全与基础设施安全局')
 
 
@@ -915,10 +916,6 @@ def script_json(obj):
     return json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
 
-ECON_CONS = ('pow', 'pos', 'dpos', 'poa', 'bft', 'l2', 'other', 'unknown')
-ECON_ISSUE = ('fixed', 'inflation', 'burn', 'unknown')
-
-
 def two(x, where):
     if not (isinstance(x, dict) and x.get('en') and x.get('zh')):
         sys.exit(f'{where}: needs an English and a Chinese text')
@@ -1007,37 +1004,46 @@ def timeline_view(T, lab):
             'headline': lab['headline'], 'scope': lab['scope']}
 
 
-def econ_views(E, ids):
-    """data/token-economics.json: consensus, supply cap and issuance per chain, each with its source and check date.
-    A value nobody has checked stays out (the page shows 'not checked')."""
+def econ_views(E, ids, notes):
+    """data/token-economics.json: consensus, issuance, burn and supply cap per chain, each with the address it was read from.
+    Tag names and definitions come from its vocab. A disagreement between sources is a research note; the page shows the
+    short public line for it from data/token-economics-labels.json, which every disagreement needs in both languages."""
+    V = E['vocab']
     out = {}
     for cid, e in E['chains'].items():
         w = f'token-economics.json {cid}'
         if cid not in ids:
             sys.exit(f'{w}: no such chain in chains.json')
-        def part(k):
-            x = e.get(k)
-            if not x:
-                return None
-            if not x.get('src', '').startswith('https://') or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', x.get('checked', '')):
-                sys.exit(f'{w} {k}: needs an https source (src) and a check date')
-            return x
-        cons, cap, issue = part('cons'), part('cap'), part('issue')
-        v = {}
-        if cons:
-            if cons.get('cat') not in ECON_CONS:
-                sys.exit(f'{w} cons: cat must be one of {ECON_CONS}')
-            v['cons'] = {'cat': cons['cat'], 'name': two(cons['name'], w) if cons.get('name') else None, 'src': cons['src'], 'checked': cons['checked']}
-        if cap:
-            if cap.get('has') not in (True, False):
-                sys.exit(f'{w} cap: has must be true or false')
-            v['cap'] = {'has': cap['has'], 'amount': two(cap['amount'], w) if cap.get('amount') else None, 'src': cap['src'], 'checked': cap['checked']}
-        if issue:
-            if not issue.get('cats') or any(c not in ECON_ISSUE for c in issue['cats']):
-                sys.exit(f'{w} issue: cats must come from {ECON_ISSUE}')
-            v['issue'] = {'cats': issue['cats'], 'note': two(issue['note'], w) if issue.get('note') else None, 'src': issue['src'], 'checked': issue['checked']}
-        if v:
-            out[cid] = v
+        if e.get('consensus') not in V['consensus'] or e.get('issuance') not in V['issuance']:
+            sys.exit(f'{w}: consensus and issuance must be vocab keys')
+        burn = {True: 'true', False: 'false', 'unverified': 'unverified'}.get(e.get('burn'))
+        cap = e.get('supply_cap')
+        if burn is None or not (cap is None or cap == 'unverified' or (isinstance(cap, int) and cap > 0)):
+            sys.exit(f'{w}: burn must be true, false or "unverified"; supply_cap a whole number, null or "unverified"')
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', e.get('checked_at', '')):
+            sys.exit(f'{w}: needs checked_at')
+        # CoinGecko is shown for reference only and is never the source of a value
+        ok = lambda u: isinstance(u, str) and u.startswith('https://') and 'coingecko.com' not in u
+        ev = [x for x in e.get('evidence', []) if ok(x.get('url'))]
+        srcs = [u for u in e.get('sources', []) if ok(u)]
+
+        def src(*fields):
+            for x in ev:
+                if x['field'] in fields:
+                    return x['url']
+            return (srcs or [x['url'] for x in ev] or [None])[0]
+        v = {'cons': {'v': e['consensus'], 'src': src('consensus', 'consensus_detail')},
+             'issue': {'v': e['issuance'], 'src': src('issuance', 'issuance_detail')},
+             'burn': {'v': burn, 'src': src('burn')},
+             'cap': {'v': cap, 'src': src('supply_cap')}, 'checked': e['checked_at'], 'note': None}
+        if any(x['src'] is None for x in (v['cons'], v['issue'], v['burn'], v['cap'])):
+            sys.exit(f'{w}: needs at least one https source that is not CoinGecko')
+        if e.get('disagreement'):
+            v['note'] = two(notes.get(cid), f'token-economics-labels.json note {cid} (the data records a disagreement)')
+        out[cid] = v
+    extra = sorted(set(notes) - {k for k, e in E['chains'].items() if e.get('disagreement')})
+    if extra:
+        sys.exit(f'token-economics-labels.json: notes for chains with no disagreement: {extra}')
     return out
 
 
@@ -1055,7 +1061,7 @@ def site_views():
     hist, holders = load('data/stage-history.json'), load('data/holders.json', {})
     views = [chain_view(c, net, ranks, projects, sources, sizes, checked, hist, holders) for c in data['chains']]
     E = load(EXTRA['econ'], None)
-    econ = econ_views(E, {v['id'] for v in views}) if E else {}
+    econ = econ_views(E, {v['id'] for v in views}, load(EXTRA_LABELS['econ'])['note']) if E else {}
     for v in views:
         v['econ'] = econ.get(v['id'])
     today = date.fromisoformat(checked)
@@ -1102,6 +1108,7 @@ def main():
     people, tl = load(EXTRA['people']), load(EXTRA['timeline'])
     people = people and people_view(people, load(EXTRA_LABELS['people']))
     tl = tl and timeline_view(tl, load(EXTRA_LABELS['timeline']))
+    econ_vocab = (load(EXTRA['econ'], None) or {}).get('vocab')
     base = args.base if args.base.endswith('/') else args.base + '/'
     out = (ROOT / args.out).resolve()
 
@@ -1149,7 +1156,7 @@ def main():
         common = {'lang': lang, 'base': base, 'repo': REPO, 'chips': CHIPS, 'checked': checked, 'mcap_date': mcap_date,
                   'has_changes': bool(changes), 'data_url': REPO + '/tree/main/data', 'chain_count': len(views),
                   'release': release, 'examples': examples, 'site_url': ORIGIN + path_for(lang, ''), 'site_root': ORIGIN + path_for('en', ''),
-                  'asof': asof, 'method': method_versions[-1]['version'], 'extra': {'designers': bool(people), 'official': bool(tl)}}
+                  'asof': asof, 'method': method_versions[-1]['version'], 'extra': {'designers': bool(people), 'official': bool(tl)}, 'econ_vocab': econ_vocab}
         home = dict(common, page='home', xs=xs, head=head, chains=[home_view(v, lang) for v in views], months=months, events=events)
         ld = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': t['brand'],
               'description': t['home_desc'].format(n=len(views)), 'url': ORIGIN + path_for(lang, ''),

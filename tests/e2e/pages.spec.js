@@ -369,6 +369,23 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     await tag.click();
     await expect(page).toHaveURL(new RegExp(`[?&]${k}=${v}`));
     await expect(page.locator(`.fbtn[data-k="${k}"][data-v="${v}"]`)).toHaveAttribute('aria-pressed', 'true');
+    // every row left carries the same tag, and the filter's count matches the rows (the table shows 20 until expanded)
+    if (await page.locator('#showall').isVisible()) await page.locator('#showall button').click();
+    const rows = page.locator('#tbody tr:has(.etags)');
+    const n = await rows.count();
+    expect(n).toBeGreaterThan(0);
+    await expect(page.locator(`#tbody tr:has(.etag[data-k="${k}"][data-v="${v}"])`)).toHaveCount(n);
+    await expect(page.locator(`.fbtn[data-k="${k}"][data-v="${v}"] .n`)).toHaveText(String(n));
+  });
+
+  test('Token economics: a chain page shows consensus, issuance, burning and the supply cap with sources', async ({ page, u }) => {
+    await page.goto(u('chains/bitcoin/'));
+    const cap = page.locator('.kv:has(.v .mono)').filter({ hasText: '21,000,000 BTC' });
+    test.skip(!(await cap.count()), 'data/token-economics.json not published yet');
+    await expect(cap.locator('a[href^="https://"]')).toHaveCount(1);
+    // 'not verified' is shown as a value, not hidden
+    await page.goto(u('chains/hyperliquid/'));
+    await expect(page.locator('.kv .v .mono').filter({ hasText: /Not verified|未核实/ })).toHaveCount(1);
   });
 });
 

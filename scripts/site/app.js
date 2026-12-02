@@ -128,9 +128,7 @@ const UI = {
     nav_about: "About", nav_disc: "Disclaimer", brand_name: "Post-Quantum Blockchains",
     nav_designers: "Signature designers", nav_official: "Official timeline", f_h2: "Reference and data",
     cons_label: "Consensus", issue_label: "Issuance", cap_label: "Supply cap",
-    cons: { pow: "Proof of work", pos: "Proof of stake", dpos: "Delegated proof of stake", poa: "Proof of authority", bft: "Byzantine fault tolerant", l2: "Layer 2", other: "Other", unknown: "Not verified" },
-    issue: { fixed: "Fixed supply", inflation: "Ongoing issuance", burn: "Fees burned", unknown: "Not verified" },
-    cap_yes: (a) => `Capped at ${a}`, cap_no: "No supply cap", cap_unknown: "Cap not verified",
+    burn_label: "Burning", cap_none: "No cap", cap_unver: "Not verified", cap_about: () => "", econ_note: "Sources differ",
     econ_src: (h, d) => `Source: ${h}${d ? ` · checked ${d}` : ""}`,
     dz_title: "Who designed the post-quantum signature schemes",
     dz_lede: "These are the people named in NIST's public record of post-quantum signature submissions. For first-hand analysis of a signature scheme, start with their papers and their posts on NIST's public post-quantum forum.",
@@ -352,9 +350,7 @@ const UI = {
     nav_about: "关于我们", nav_disc: "免责声明", brand_name: "抗量子区块链进度表",
     nav_designers: "签名算法设计者", nav_official: "官方时间线", f_h2: "资料和数据",
     cons_label: "共识机制", issue_label: "发行方式", cap_label: "总量上限",
-    cons: { pow: "工作量证明", pos: "权益证明", dpos: "委托权益证明", poa: "权威证明", bft: "拜占庭容错", l2: "二层网络", other: "其他", unknown: "未核实" },
-    issue: { fixed: "固定总量", inflation: "持续增发", burn: "手续费销毁", unknown: "未核实" },
-    cap_yes: (a) => `上限 ${a}`, cap_no: "没有总量上限", cap_unknown: "上限未核实",
+    burn_label: "销毁", cap_none: "没有上限", cap_unver: "未核实", cap_about: (s, exact) => `（${exact ? "" : "约 "}${s}）`, econ_note: "出处说法不一",
     econ_src: (h, d) => `出处：${h}${d ? ` · 核对于 ${d}` : ""}`,
     dz_title: "抗量子签名算法是谁设计的",
     dz_lede: "这是 NIST 公开记录里，向 NIST 提交过后量子签名算法的人。想看签名算法的一手分析，可以从这些人的论文和他们在 NIST 后量子公开论坛上的发言找起。",
@@ -816,15 +812,11 @@ Object.assign(DEFS.zh, {
 const L = (k) => UI[lang][k];
 /* definitions for the token-economics tags and the terms on the official timeline page */
 Object.assign(DEFS.en, {
-  cons: { pow: "Miners compete with computing work to add blocks.", pos: "Validators lock up coins as stake and take turns adding blocks.", dpos: "Holders vote for a small set of block producers.", poa: "A fixed set of approved validators adds blocks.", bft: "A known set of validators agrees on each block by voting; a block is final once enough of them sign.", l2: "Blocks are produced on this network and settled on another chain.", other: "A design that fits none of the groups above; the tag names it.", unknown: "Not checked against a primary source yet." },
-  issue: { fixed: "No new coins after a set total.", inflation: "New coins keep being created, for example as block rewards.", burn: "Part of the fees is destroyed, which can offset or exceed new issuance.", unknown: "Not checked against a primary source yet." },
-  cap: "Whether the protocol sets a maximum number of coins, and what it is.",
+  cap: "The most coins the protocol allows, as the project states it: a number, no cap (new coins keep being issued), or not verified.",
   terms: [["NIST", "The US National Institute of Standards and Technology, the agency that writes the US government's cryptography standards.", []], ["FIPS", "Federal Information Processing Standard: the numbered standards NIST publishes, such as FIPS 204 for ML-DSA.", ["FIPS"]], ["Post-quantum cryptography (PQC)", "Algorithms designed to resist attacks by quantum computers.", ["PQC", "quantum-resistant"]], ["Harvest now, decrypt later", "Someone records encrypted data today and decrypts it once a quantum computer can. It is about keeping data secret; for signatures, the risk is someone forging a signature once a key can be broken.", ["harvest-now-decrypt-later", "Harvest Now Decrypt Later"]], ["Key establishment", "How two parties agree on a shared key to encrypt what they send. It is separate from signatures, which prove who authorized something.", ["key establishment", "key-establishment"]], ["CNSA 2.0", "The US National Security Agency's list of algorithms that US national security systems must move to, with dates by kind of system.", ["CNSA 2.0"]], ["Deprecated, then disallowed", "NIST's two steps for retiring an algorithm: first still allowed but discouraged, then no longer allowed.", ["deprecated", "disallowed"]]],
 });
 Object.assign(DEFS.zh, {
-  cons: { pow: "矿工用算力竞争出块。", pos: "验证者质押币，轮流出块。", dpos: "持币人投票选出少数出块节点。", poa: "由一组事先批准的验证者出块。", bft: "一组已知的验证者对每个区块投票，签名的验证者够多，区块就最终确定。", l2: "在本网络出块，在另一条链上结算。", other: "不属于以上几类的设计，标签上写出它的名字。", unknown: "还没有对照原始出处核实。" },
-  issue: { fixed: "达到设定总量后不再产生新币。", inflation: "持续产生新币，例如出块奖励。", burn: "一部分手续费被销毁，可能抵消甚至超过新发行。", unknown: "还没有对照原始出处核实。" },
-  cap: "协议是否规定币的最大数量，以及是多少。",
+  cap: "协议允许的币的最大数量，以项目方写的为准：一个数，或没有上限（持续增发新币），或未核实。",
   terms: [["NIST", "美国国家标准与技术研究院，负责制定美国政府密码标准的机构。", []], ["FIPS", "美国联邦信息处理标准，NIST 发布的带编号的正式标准，比如 ML-DSA 是 FIPS 204。", ["FIPS"]], ["抗量子密码", "设计上能抵御量子计算机攻击的算法，英文简称 PQC。", ["抗量子算法", "抗量子密码"]], ["先收集后解密", "有人今天先把加密数据存下来，等量子计算机能破解时再解密。它针对的是数据保密；对签名来说，风险是密钥被破解后有人能伪造签名。", ["先收集后解密"]], ["密钥建立", "双方商定一把共享密钥、用来加密通信的步骤；和签名不是一回事，签名证明的是谁授权了某件事。", ["密钥建立"]], ["CNSA 2.0", "美国国家安全局公布的、美国国家安全系统必须换用的算法清单，并按系统类型给出时间。", ["CNSA 2.0"]], ["先弃用，再禁用", "NIST 淘汰算法的两步：先是仍允许但不推荐，再是不再允许。", ["弃用", "禁用"]]],
 });
 const DF = DEFS[lang];
@@ -918,18 +910,41 @@ const VIEWS = ["use", "close", "move", "quiet", "broken", "custom", "claim"];
 const SORTS = ["default", "stage_d", "stage_a", "prog", "n90", "since", "name"];
 /* every filter: its values, the label of each value, and the test a chain must pass */
 /* token economics (data/token-economics.json): consensus group, supply cap and issuance, each with its source */
-const CONS = ["pow", "pos", "dpos", "poa", "bft", "l2", "other", "unknown"], ISSUES = ["fixed", "inflation", "burn", "unknown"];
-const consOf = (c) => (c.econ && c.econ.cons && c.econ.cons.cat) || "unknown";
-const issueOf = (c) => (c.econ && c.econ.issue && c.econ.issue.cats && c.econ.issue.cats.length) ? c.econ.issue.cats : ["unknown"];
-const econTip = (def, x) => [def, x && T(x.name), x && x.src ? L("econ_src")(host(x.src), x.checked ? fmtDate(x.checked) : "") : ""].filter(Boolean).join("\n");
-const econSrc = (x) => x && x.src ? `<br><span class="note-small">${esc(L("source"))}${CO()}${srcLink(x.src)}${x.checked ? ` · ${esc(L("checked_tag"))} ${esc(fmtDate(x.checked))}` : ""}</span>` : "";
-function capLabel(c) { const x = c.econ && c.econ.cap; return !x || x.has == null ? L("cap_unknown") : x.has ? L("cap_yes")(T(x.amount)) : L("cap_no"); }
-/* the three short tags under a chain's name; a click filters the table by that value, hovering shows the definition and source */
+/* tag names and definitions come with the data (vocab), word for word; a chain the file does not cover gets no tags */
+const EV = (g) => (D.econ_vocab && D.econ_vocab[g]) || {};
+const CONS = Object.keys(EV("consensus")), ISSUES = Object.keys(EV("issuance"));
+const evLab = (g, v) => (EV(g)[v] || {})[lang] || v;
+const evDef = (g, v) => (EV(g)[v] || {})["def_" + lang] || "";
+const consOf = (c) => c.econ ? c.econ.cons.v : null;
+const issueOf = (c) => c.econ ? c.econ.issue.v : null;
+const econTip = (g, x) => [evDef(g, x.v), x.src ? L("econ_src")(host(x.src), "") : ""].filter(Boolean).join("\n");
+const econSrc = (x, d) => x && x.src ? `<br><span class="note-small">${esc(L("source"))}${CO()}${srcLink(x.src)}${d ? ` · ${esc(L("checked_tag"))} ${esc(fmtDate(d))}` : ""}</span>` : "";
+/* zh also gives the round figure in 万 or 亿 */
+function bigZh(n) {
+  const [u, w] = n >= 1e8 ? [1e8, "亿"] : n >= 1e4 ? [1e4, "万"] : [0, ""];
+  if (!u) return "";
+  const r = +(n / u).toFixed(n / u >= 100 ? 0 : 2);
+  return L("cap_about")(r + " " + w, Math.abs(r * u - n) < 0.5);
+}
+/* the chain's own name for its consensus, when it adds something to the group name */
+function consName(c) {
+  const n = T(c.consensus), v = c.econ.cons.v;
+  return n && n !== v && !n.startsWith(evLab("consensus", v)) ? n : "";
+}
+function capText(c) {
+  const v = c.econ.cap.v;
+  if (v === null) return L("cap_none");
+  if (v === "unverified") return L("cap_unver");
+  const z = lang === "zh" ? bigZh(v) : "";
+  return `${v.toLocaleString("en-US")} ${c.ticker}${z}`;
+}
+/* two or three short tags under a chain's name: consensus and issuance filter the table when clicked, and the burn tag shows only
+   when the protocol burns coins; hovering shows the definition and where the value was read */
 function econTags(c) {
   if (!c.econ) return "";
-  const e = c.econ, k = consOf(c);
-  const tag = (fk, v, label, tip) => `<button type="button" class="etag" data-k="${fk}" data-v="${v}" data-tip="${esc(tip)}">${esc(label)}</button>`;
-  return `<span class="etags">${tag("cons", k, k === "other" && e.cons && e.cons.name ? T(e.cons.name) : L("cons")[k], econTip(DF.cons[k], e.cons))}${e.cap ? `<span class="etag static" tabindex="0" data-tip="${esc(econTip(DF.cap, e.cap))}">${esc(capLabel(c))}</span>` : ""}${issueOf(c).map((v) => tag("issue", v, L("issue")[v], econTip(DF.issue[v], e.issue))).join("")}</span>`;
+  const e = c.econ;
+  const tag = (fk, g, x) => `<button type="button" class="etag" data-k="${fk}" data-v="${esc(x.v)}" data-tip="${esc(econTip(g, x))}">${esc(evLab(g, x.v))}</button>`;
+  return `<span class="etags">${tag("cons", "consensus", e.cons)}${tag("issue", "issuance", e.issue)}${e.burn.v === "true" ? `<span class="etag static" tabindex="0" data-tip="${esc(econTip("burn", e.burn))}">${esc(evLab("burn", "true"))}</span>` : ""}</span>`;
 }
 const F = {
   scope: { vals: ["top", "other"], lab: (v) => L("scope")[v], def: (v) => DF.scope[v], test: (c, v) => c.scope === v },
@@ -943,8 +958,8 @@ const F = {
   netw: { vals: ["mainnet", "testnet"], lab: (v) => L("netw")[v], def: (v) => DF.netw[v], test: (c, v) => c.netw === v },
   net: { vals: NETS, lab: (v) => L("st_" + v), def: (v) => DF["st_" + v], test: (c, v) => c.net.status === v },
   view: { vals: VIEWS, lab: (v) => L("view")[v], def: () => DF.view, test: (c, v) => VIEW[v](c) },
-  cons: { vals: CONS, lab: (v) => L("cons")[v], def: (v) => DF.cons[v], test: (c, v) => consOf(c) === v },
-  issue: { vals: ISSUES, lab: (v) => L("issue")[v], def: (v) => DF.issue[v], test: (c, v) => issueOf(c).includes(v) },
+  cons: { vals: CONS, lab: (v) => evLab("consensus", v), def: (v) => evDef("consensus", v), test: (c, v) => consOf(c) === v },
+  issue: { vals: ISSUES, lab: (v) => evLab("issuance", v), def: (v) => evDef("issuance", v), test: (c, v) => issueOf(c) === v },
 };
 const VIEW = {
   use: (c) => c.stage >= 4, close: (c) => c.stage === 3, move: (c) => c.prog.n90 > 0,
@@ -1736,9 +1751,11 @@ function renderChain() {
     ${kv(L("d_net"), `<span class="dot ${b.status}" style="margin-right:7px"></span>${statusTerm(b.status)}<br>${blockHTML(c)}`, DF.th_net)}
     ${b.code ? kv(L("e_code"), codeHTML(b.code)) : ""}
     ${kv(L("k_mcap"), c.rank ? esc(L("rank")(c.rank)) + `<br><span class="note-small">${esc(L("mcap_src")(fmtDate(D.mcap_date)))}</span>` : "—", DF.bg_rank)}
-    ${c.econ ? kv(L("cons_label"), `<b>${esc(L("cons")[consOf(c)])}</b>${c.econ.cons && c.econ.cons.name ? ` · ${esc(T(c.econ.cons.name))}` : ""}${econSrc(c.econ.cons)}`, DF.cons[consOf(c)])
-      + kv(L("cap_label"), `${esc(capLabel(c))}${econSrc(c.econ.cap)}`, DF.cap)
-      + kv(L("issue_label"), `${issueOf(c).map((v) => esc(L("issue")[v])).join(" · ")}${c.econ.issue && T(c.econ.issue.note) ? `<br>${esc(T(c.econ.issue.note))}` : ""}${econSrc(c.econ.issue)}`, issueOf(c).map((v) => `${L("issue")[v]}${CO()}${DF.issue[v]}`).join("\n"))
+    ${c.econ ? kv(L("cons_label"), `<b>${esc(evLab("consensus", c.econ.cons.v))}</b>${consName(c) ? ` · ${esc(consName(c))}` : ""}${econSrc(c.econ.cons)}`, evDef("consensus", c.econ.cons.v))
+      + kv(L("issue_label"), `<b>${esc(evLab("issuance", c.econ.issue.v))}</b>${econSrc(c.econ.issue)}`, evDef("issuance", c.econ.issue.v))
+      + kv(L("burn_label"), `${esc(evLab("burn", c.econ.burn.v))}${econSrc(c.econ.burn)}`, evDef("burn", c.econ.burn.v))
+      + kv(L("cap_label"), `<span class="mono">${esc(capText(c))}</span>${econSrc(c.econ.cap, c.econ.checked)}`, DF.cap)
+      + (c.econ.note ? kv(L("econ_note"), esc(T(c.econ.note))) : "")
       : c.consensus ? kv(L("e_consensus"), esc(T(c.consensus))) : ""}
     ${c.supply ? kv(L("k_supply"), `${esc(T(c.supply))}<br><span class="note-small">${esc(L("source"))}${CO()}${srcLink(c.supply.source_url)}${dagger(c.supply.grade)}</span>`, DF.supply) : ""}
     ${kv(L("d_checked"), `<span class="mono">${esc(fmtDate(c.checked) || "—")}</span>`, DF.th_checked)}</div>`;
