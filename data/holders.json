@@ -10,8 +10,8 @@
    "zh": "关注抗量子签名提案获得 BIP 编号，或 BIP-360 的代码进入 Bitcoin Inquisition 的 signet 测试网。"
   },
   "action": {
-   "en": "No post-quantum step exists yet; public keys are already on-chain for P2PK outputs, for addresses that have sent coins (including coins they receive later) and for Taproot (bc1p) addresses; never-spent addresses starting with 1, 3 or bc1q keep theirs off-chain.",
-   "zh": "目前没有可切换的抗量子步骤；P2PK 输出、转出过币的地址（之后再收到的币也一样）和 Taproot（bc1p）地址的公钥已在链上；从未转出过的 1、3、bc1q 开头地址，公钥不在链上。"
+   "en": "There is no post-quantum signature to move to yet. The coins exposed first are those whose public key is already on chain: P2PK outputs, reused addresses and Taproot (bc1p) addresses. An address that has never spent keeps its public key hidden until it spends. This is not a forecast of when keys could be broken.",
+   "zh": "还没有可以换过去的抗量子签名。最先暴露的是公钥已经上链的币：P2PK 输出、重复使用过的地址和 Taproot（bc1p）地址。从没花过币的地址，要到花币时才公开公钥。这不是对密钥何时会被破解的预测。"
   }
  },
  "ethereum": {
