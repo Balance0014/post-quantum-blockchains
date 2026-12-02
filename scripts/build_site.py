@@ -1298,7 +1298,8 @@ def embed_urls(v, base):
     o = ORIGIN + base
     return ({'en': f"{o}chains/{v['id']}/", 'zh': f"{o}zh/chains/{v['id']}/"},
             {'en': f"{o}badges/{v['id']}.svg", 'zh': f"{o}badges/zh/{v['id']}.svg"},
-            {'en': f"{o}badges/card/{v['id']}.svg", 'zh': f"{o}badges/card/zh/{v['id']}.svg"})
+            {'en': f"{o}badges/card/{v['id']}.svg", 'zh': f"{o}badges/card/zh/{v['id']}.svg"},
+            {'en': f"{o}badges/short/{v['id']}.svg", 'zh': f"{o}badges/short/zh/{v['id']}.svg"})
 
 
 def check_ranks(out):
@@ -1319,7 +1320,7 @@ def check_ranks(out):
 def write_embeds(out, views, checked, release, base):
     """The API (data/chains/index.json and one file per chain) and the badge and card of every chain."""
     api = out / 'data' / 'chains'
-    for sub in ('badges', 'badges/zh', 'badges/card', 'badges/card/zh'):
+    for sub in ('badges', 'badges/zh', 'badges/card', 'badges/card/zh', 'badges/short', 'badges/short/zh'):
         (out / sub).mkdir(parents=True, exist_ok=True)
     api.mkdir(parents=True, exist_ok=True)
     # The published contract: the OpenAPI description (its version is the release's) and the schema of a chain file.
@@ -1333,10 +1334,11 @@ def write_embeds(out, views, checked, release, base):
     bad = []
     index = []
     for v in views:
-        page, badge, card = embed_urls(v, base)
+        page, badge, card, _short = embed_urls(v, base)
         for lang in ('en', 'zh'):
             z = '/zh' if lang == 'zh' else ''
             (out / f'badges{z}' / f"{v['id']}.svg").write_text(embeds.badge_svg(v, STAGE_NAMES[lang], lang), encoding='utf-8')
+            (out / f'badges/short{z}' / f"{v['id']}.svg").write_text(embeds.short_svg(v, STAGE_NAMES[lang], lang), encoding='utf-8')
             (out / f'badges/card{z}' / f"{v['id']}.svg").write_text(embeds.card_svg(v, STAGE_NAMES[lang], lang, checked), encoding='utf-8')
         doc = embeds.chain_api(v, STAGE_NAMES, checked, release['version'], page, badge, card)
         bad += [f"data/chains/{v['id']}.json {e[1:]}" for e in schema_check.errors(doc, schema)]
@@ -1775,8 +1777,8 @@ def main():
                   'dateModified': v['reviewed'], 'url': ORIGIN + path_for(lang, f"chains/{v['id']}/"),
                   'mainEntity': [{'@type': 'Question', 'name': t['chain_q'].format(name=nm, sp=sp),
                                   'acceptedAnswer': {'@type': 'Answer', 'text': desc + cited[lang](v)}}]}
-            page_u, badge_u, card_u = embed_urls(v, base)
-            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], embed={'page': page_u, 'badge': badge_u, 'card': card_u}),
+            page_u, badge_u, card_u, short_u = embed_urls(v, base)
+            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u}),
                           t['chain_title'].format(name=nm, sp=sp), desc, ld))
         pages.append((lang, 'method/', dict(common, page='method', chains=[], left_out=left_out, head=head, methods=method_versions), t['method_title'], t['method_desc'], None))
         pages.append((lang, 'about/', dict(common, page='about', chains=[]), t['about_title'], t['about_desc'], None))
