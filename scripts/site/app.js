@@ -1160,7 +1160,7 @@ function progCell(c) {
   return `<div class="latest"><span class="d">${esc(fmtDate(l.date))}${dagger(l.grade)}</span><span class="x">${esc(x)}</span><button type="button" class="more" hidden aria-expanded="false">${esc(L("more"))}</button>${n}</div>`;
 }
 /* the list shows the first rows, then a "show all" button (no-JS pages list everything) */
-const FIRST = 20, FIRST_M = 10;
+const FIRST = 20, FIRST_M = 8; /* phones show eight before "Show all", so the home page stays under eight screens */
 let expanded = false, openY = 0; /* openY: where the "Show all" button sat on screen when the list was opened */
 function rowHTML(c, later) { /* later: past the first rows a phone shows before "Show all" */
   const sub = [esc(c.ticker), c.rank ? termRef(esc(L("rank")(c.rank)), "bg_rank", L("k_mcap")) : ""].filter(Boolean).join(" · ");

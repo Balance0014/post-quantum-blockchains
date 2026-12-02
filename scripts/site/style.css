@@ -931,12 +931,12 @@ tbody.enter tr{animation:rowin 250ms ease both}
 .layer + .layer,.duo,#fig-algo,footer.site{content-visibility:auto;contain-intrinsic-size:auto 450px}
 #questions{contain-intrinsic-size:auto 460px}
 #how{contain-intrinsic-size:auto 435px}
-#chains{contain-intrinsic-size:auto 1460px}
+#chains{contain-intrinsic-size:auto 1280px}
 #timeline{contain-intrinsic-size:auto 430px}
 #data{contain-intrinsic-size:auto 312px}
 #charts{contain-intrinsic-size:auto 290px}
 #fig-algo{contain-intrinsic-size:auto 60px}
-#contact{contain-intrinsic-size:auto 620px}
+#contact{contain-intrinsic-size:auto 510px}
 .duo{contain-intrinsic-size:auto 180px}
 footer.site{contain-intrinsic-size:auto 540px}
 @media (min-width:900px){
@@ -1311,3 +1311,7 @@ section.arch-i{margin-block:var(--sp-6)}
 .vf-r input{flex:1 1 220px;min-width:0;min-height:44px;padding:0 var(--sp-3);border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--ink);font-size:16px}
 .vf-f label{display:block;margin-bottom:var(--sp-2);font-weight:600}
 .vf-m{color:var(--danger,#b42318);margin-top:var(--sp-2)}
+/* running text that quotes code names or bare addresses (hash_lock_from_after_image_192_bit_security, a PDF path) breaks inside them rather than widen the page on a phone */
+.prose p,.prose li,.answer .claim,.answer .basis,.ev,.note-small{overflow-wrap:anywhere}
+/* phones: the correction rule (also in the footer's Corrections group and on the method page) stays off the home page, so the page keeps under eight screens */
+@media (max-width:640px){#contact .ct-list{display:none}}

@@ -364,7 +364,7 @@ test.describe('Home', () => {
 
 test.describe('Categories', () => {
   test('Two entry cards, one per category, each count from the data; each opens the table on its category', async ({ page, u, request }) => {
-    const all = (await (await request.get(u('data/chains.json'))).json()).chains;
+    const all = (await (await request.get('data/chains.json')).json()).chains;
     const native = all.filter((c) => c.kind === 'native' && c.network_status === 'mainnet').length;
     await page.goto(u(''));
     await expect(page.locator('.entries .entry')).toHaveCount(2);
@@ -400,11 +400,11 @@ test.describe('Phone first', () => {
     await expect(page.locator('#check-l [role=option]').first()).toBeVisible();
   });
 
-  test('The coin list starts within two screens, one line per chain, ten before "Show all"', async ({ page }) => {
+  test('The coin list starts within two screens, one line per chain, eight before "Show all"', async ({ page }) => {
     const vh = page.viewportSize().height;
     const top = await page.locator('#tbody tr.row').first().evaluate((r) => r.getBoundingClientRect().top + scrollY);
     expect(top).toBeLessThan(2 * vh);
-    await expect(page.locator('#tbody tr.row:visible')).toHaveCount(10);
+    await expect(page.locator('#tbody tr.row:visible')).toHaveCount(8);
     await expect(page.locator('#tbody tr.row .c-latest').first()).toBeHidden();
   });
 
