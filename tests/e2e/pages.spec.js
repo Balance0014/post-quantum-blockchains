@@ -332,9 +332,50 @@ test.describe('Weekly changes page', () => {
   });
 });
 
+test.describe('Reference pages (built once their data file is in data/)', () => {
+  test('Signature designers: a name in the record is found, a name outside it gets the neutral answer', async ({ page, u, request }) => {
+    const r = await request.get(u('designers/'));
+    test.skip(r.status() === 404, 'data/nist-signature-people.json not published yet, so the page is not built');
+    await page.goto(u('designers/'));
+    const q = page.locator('#dzq-i');
+    await expect(q).toBeVisible();
+    const name = (await page.locator('.dz-card .authors b').first().textContent()).trim();
+    await q.fill(name.split(' ').pop());
+    await q.press('Enter');
+    await expect(page.locator('.dz-hits li.card').first()).toContainText(name);
+    await q.fill('Zzqq Nobody');
+    await q.press('Enter');
+    await expect(page.locator('.dz-none')).toBeVisible();
+    await expect(page.locator('.dz-hits')).toHaveCount(0);
+  });
+
+  test('Official timeline: a point opens its original sentence and link', async ({ page, u, request }) => {
+    const r = await request.get(u('official/'));
+    test.skip(r.status() === 404, 'data/authority-timeline.json not published yet, so the page is not built');
+    await page.goto(u('official/'));
+    await expect(page.locator('.of-today')).toBeAttached();
+    const n = page.locator('.of-n').last();
+    await n.scrollIntoViewIfNeeded();
+    await n.click();
+    await expect(page.locator('#of-panel a[href^="https://"]')).toBeVisible();
+    await expect(page).toHaveURL(/official\/$/);
+  });
+
+  test('Token economics: a tag under a chain filters the table by its value', async ({ page, u }) => {
+    await page.goto(u('#chains'));
+    const tag = page.locator('#tbody .etag[data-k]').first();
+    test.skip(!(await tag.count()), 'data/token-economics.json not published yet');
+    const k = await tag.getAttribute('data-k'), v = await tag.getAttribute('data-v');
+    await tag.click();
+    await expect(page).toHaveURL(new RegExp(`[?&]${k}=${v}`));
+    await expect(page.locator(`.fbtn[data-k="${k}"][data-v="${v}"]`)).toHaveAttribute('aria-pressed', 'true');
+  });
+});
+
 test.describe('404 page', () => {
-  test('A missing address shows the 404 page, and its search opens the table', async ({ page, lang }) => {
-    const r = await page.goto('chains/no-such-chain/');
+  test('A missing address shows the 404 page in its language, and its search opens the table', async ({ page, lang, u }) => {
+    const r = await page.goto(u('chains/no-such-chain/'));
+    await expect(page.locator(`#nfq-${lang === 'zh' ? 'en' : 'zh'}`)).toBeHidden();
     expect(r.status()).toBe(404);
     const form = page.locator(`#nfq-${lang}`);
     await expect(form).toBeVisible();

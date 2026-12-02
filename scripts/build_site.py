@@ -20,6 +20,7 @@ from html.parser import HTMLParser
 import json
 import re
 import shutil
+import unicodedata
 import subprocess
 import sys
 import tempfile
@@ -28,6 +29,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE_SRC = ROOT / 'scripts' / 'site'
+# Reference data with pages of their own; a page and its links appear only once its file is in data/ (tests pass fixtures)
+EXTRA = {'people': 'data/nist-signature-people.json', 'timeline': 'data/authority-timeline.json', 'econ': 'data/token-economics.json'}
 REPO = 'https://github.com/Balance0014/post-quantum-blockchains'
 ORIGIN = 'https://balance0014.github.io'
 
@@ -272,7 +275,11 @@ TEXT = {
            'about_title': 'About · Post-Quantum Blockchains',
            'about_desc': 'Who builds and reviews the tracker, how chains are rated, how it is funded, what the author discloses and how to reach us.',
            'disc_title': 'Disclaimer · Post-Quantum Blockchains',
-           'disc_desc': 'What the tracker is and is not: a record of what is live, checked against primary sources. Not investment advice, not a security rating and not a forecast.'},
+           'disc_desc': 'What the tracker is and is not: a record of what is live, checked against primary sources. Not investment advice, not a security rating and not a forecast.',
+           'dz_title_t': 'Who designed the post-quantum signature schemes · Post-Quantum Blockchains',
+           'dz_desc': 'Look up a name in NIST\'s public record of post-quantum signature submissions: the standards and their author teams, and every other submission by how far it got.',
+           'of_title_t': 'Official post-quantum timeline · Post-Quantum Blockchains',
+           'of_desc': 'Standards, deadlines and risk warnings from NIST, the NSA, the White House and other agencies on one line to 2035, each with the original sentence and a link.'},
     'zh': {'brand': '抗量子区块链进度表', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'gh': '数据在 GitHub', 'check': '查一个币', 'menu': '菜单', 'theme': '深色模式', 'og_locale': 'zh_CN',
            'home_title': '抗量子区块链进度表：哪些链已经能用抗量子签名',
            'home_desc': '比特币能抗量子吗？逐条核对出处的抗量子进度表，覆盖市值最大的区块链和原生抗量子链，共 {n} 条，每条评 0 到 5 档；网络数据每周巡查，出处每月重核。',
@@ -291,7 +298,11 @@ TEXT = {
            'about_title': '关于我们 · 抗量子区块链进度表',
            'about_desc': '谁在做、谁在复核这份进度表，怎么评档，资金从哪来，作者的利益披露，以及怎么联系我们。',
            'disc_title': '免责声明 · 抗量子区块链进度表',
-           'disc_desc': '这份进度表是什么、不是什么：只记录已经上线的内容，并对照原始出处核对；不是投资建议，不是对链的整体评级，也不做预测。'},
+           'disc_desc': '这份进度表是什么、不是什么：只记录已经上线的内容，并对照原始出处核对；不是投资建议，不是对链的整体评级，也不做预测。',
+           'dz_title_t': '抗量子签名算法是谁设计的 · 抗量子区块链进度表',
+           'dz_desc': '在 NIST 后量子签名提交的公开记录里查一个名字：已成标准的算法和作者团队，以及其他每一份提交走到了哪一步。',
+           'of_title_t': '官方抗量子时间线 · 抗量子区块链进度表',
+           'of_desc': 'NIST、美国国家安全局、白宫等机构发布的标准、截止时间和风险提示，画在一条到 2035 年的时间轴上，每条附原文一句话和链接。'},
 }
 
 
@@ -339,7 +350,9 @@ def zh_punctuation_errors(page_html):
 # forecast prices or tell anyone to buy or sell. Quoted titles and claims ("...", 「...」) are exempt, and so are
 # names of things that are not verdicts: 安全审计 (security audit), 安全认证 (certification), 安全官 (a job title).
 BANNED_EN = re.compile(r'\b(safe|safely|safety|guarantee[sd]?|quantum[- ]proof|unhackable|unbreakable|buy|sell|price target)\b', re.I)
-BANNED_ZH = re.compile(r'安全(?!审计|认证|官)|防量子|买入|卖出|目标价|抄底|稳赚')
+# 安全 as a verdict is banned; as part of a name it is not (安全审计 audit, 安全认证 certification, 安全官 officer,
+# 国家安全局 the National Security Agency)
+BANNED_ZH = re.compile(r'安全(?!审计|认证|官|局)|防量子|买入|卖出|目标价|抄底|稳赚')
 QUOTED = re.compile(r'"[^"]*"|“[^”]*”|「[^」]*」|‘[^’]*’')
 
 
@@ -697,7 +710,7 @@ def home_view(v, lang):
     Long texts carry only the page's language, to keep the page small."""
     n, b, code = v['net'], v['net']['block'], v['net']['code']
     keep = ('id', 'name', 'zh_name', 'aliases', 'pinyin', 'ticker', 'kind', 'group', 'rank', 'stage', 'algo', 'chips', 'fam', 'status', 'schemes', 'nist', 'hybrid',
-            'cov', 'prog', 'scope', 'design', 'netw', 'claim', 'basis_grade', 'flags')
+            'cov', 'prog', 'scope', 'design', 'netw', 'claim', 'basis_grade', 'flags', 'econ')
     h = {k: v[k] for k in keep}
     h['level'] = v['ap']['level']
     h['level_open'] = v['ap'].get('open') or []
@@ -902,6 +915,92 @@ def script_json(obj):
     return json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
 
+DZ_STEPS = ('standard', 'r3', 'r2', 'r1', 'on3', 'on2', 'on1')
+OF_CATS = ('standard', 'deadline', 'risk')
+ECON_CONS = ('pow', 'pos', 'dpos', 'poa', 'bft', 'l2', 'other', 'unknown')
+ECON_ISSUE = ('fixed', 'inflation', 'burn', 'unknown')
+
+
+def name_key(s):
+    """A person's name for matching: accents dropped, lower case, punctuation as spaces (the page searches the same way)."""
+    s = ''.join(ch for ch in unicodedata.normalize('NFKD', s) if not unicodedata.combining(ch))
+    return ' '.join(re.sub(r'[^a-z0-9\u4e00-\u9fff]+', ' ', s.lower()).split())
+
+
+def two(x, where):
+    if not (isinstance(x, dict) and x.get('en') and x.get('zh')):
+        sys.exit(f'{where}: needs an English and a Chinese text')
+    return {'en': x['en'], 'zh': x['zh']}
+
+
+def people_view(P):
+    """data/nist-signature-people.json as the designers page shows it: standards first, then each step NIST reached,
+    with the totals counted here so the page and the file never disagree."""
+    algos = []
+    for a in P['algos']:
+        w = f"nist-signature-people.json {a.get('id')}"
+        if a.get('step') not in DZ_STEPS or not a.get('url', '').startswith('https://') or not a.get('authors'):
+            sys.exit(f'{w}: needs a step in {DZ_STEPS}, an https url and authors')
+        if (a['step'] == 'standard') != bool(a.get('std')):
+            sys.exit(f'{w}: a standard needs its standard name (std), and only a standard has one')
+        algos.append({'id': a['id'], 'name': a['name'], 'std': a.get('std'), 'step': a['step'], 'url': a['url'],
+                      'broken': two(a['broken'], w) if a.get('broken') else None,
+                      'authors': [{'name': p['name'], 'affil': p.get('affil') or ''} for p in a['authors']]})
+    algos.sort(key=lambda a: DZ_STEPS.index(a['step']))
+    names = {name_key(p['name']) for a in algos for p in a['authors']}
+    return {'counts': {'submissions': len(algos), 'authors': len(names), 'standards': sum(1 for a in algos if a['std'])},
+            'algos': algos, 'checked': P['checked']}
+
+
+def timeline_view(T):
+    """data/authority-timeline.json: official documents only, each with its date, agency, original title, one sentence
+    quoted from it and a link; 'next' holds dates the agencies announced themselves."""
+    items = []
+    for i, it in enumerate(T['items']):
+        w = f'authority-timeline.json item {i}'
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', it.get('date', '')) or it.get('cat') not in OF_CATS or not it.get('url', '').startswith('https://') or not it.get('title'):
+            sys.exit(f'{w}: needs a date (YYYY-MM-DD), a category in {OF_CATS}, an https url and the original title')
+        items.append({'date': it['date'], 'agency': two(it['agency'], w), 'title': it['title'], 'point': two(it['point'], w),
+                      'cat': it['cat'], 'url': it['url'], 'label': two(it['label'], w) if it.get('label') else None})
+    nxt = [{'when': two(n['when'], 'authority-timeline.json next'), 'what': two(n['what'], 'authority-timeline.json next'), 'url': n.get('url')}
+           for n in T.get('next', [])]
+    return {'items': sorted(items, key=lambda x: x['date']), 'next': nxt, 'checked': T['checked']}
+
+
+def econ_views(E, ids):
+    """data/token-economics.json: consensus, supply cap and issuance per chain, each with its source and check date.
+    A value nobody has checked stays out (the page shows 'not checked')."""
+    out = {}
+    for cid, e in E['chains'].items():
+        w = f'token-economics.json {cid}'
+        if cid not in ids:
+            sys.exit(f'{w}: no such chain in chains.json')
+        def part(k):
+            x = e.get(k)
+            if not x:
+                return None
+            if not x.get('src', '').startswith('https://') or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', x.get('checked', '')):
+                sys.exit(f'{w} {k}: needs an https source (src) and a check date')
+            return x
+        cons, cap, issue = part('cons'), part('cap'), part('issue')
+        v = {}
+        if cons:
+            if cons.get('cat') not in ECON_CONS:
+                sys.exit(f'{w} cons: cat must be one of {ECON_CONS}')
+            v['cons'] = {'cat': cons['cat'], 'name': two(cons['name'], w) if cons.get('name') else None, 'src': cons['src'], 'checked': cons['checked']}
+        if cap:
+            if cap.get('has') not in (True, False):
+                sys.exit(f'{w} cap: has must be true or false')
+            v['cap'] = {'has': cap['has'], 'amount': two(cap['amount'], w) if cap.get('amount') else None, 'src': cap['src'], 'checked': cap['checked']}
+        if issue:
+            if not issue.get('cats') or any(c not in ECON_ISSUE for c in issue['cats']):
+                sys.exit(f'{w} issue: cats must come from {ECON_ISSUE}')
+            v['issue'] = {'cats': issue['cats'], 'note': two(issue['note'], w) if issue.get('note') else None, 'src': issue['src'], 'checked': issue['checked']}
+        if v:
+            out[cid] = v
+    return out
+
+
 def site_views():
     """Every chain as the pages show it, read from data/: (chains.json, market caps, market-cap date, check date, views)."""
     data = load('data/chains.json')
@@ -915,6 +1014,10 @@ def site_views():
     checked = (net.get('checked_at_utc') or '')[:10] or max(c['last_reviewed'] for c in data['chains'])
     hist, holders = load('data/stage-history.json'), load('data/holders.json', {})
     views = [chain_view(c, net, ranks, projects, sources, sizes, checked, hist, holders) for c in data['chains']]
+    E = load(EXTRA['econ'], None)
+    econ = econ_views(E, {v['id'] for v in views}) if E else {}
+    for v in views:
+        v['econ'] = econ.get(v['id'])
     today = date.fromisoformat(checked)
     for v in views:
         v['stale_days'] = (today - date.fromisoformat(v['reviewed'])).days
@@ -952,7 +1055,12 @@ def main():
     ap.add_argument('--out', default='_site')
     ap.add_argument('--base', default='/post-quantum-blockchains/')
     ap.add_argument('--changes', default='data/changes', help='folder of weekly issues (tests pass a fixture folder)')
+    for k, f in EXTRA.items():
+        ap.add_argument(f'--{k}', default=f, help=f'reference data file (default {f})')
     args = ap.parse_args()
+    EXTRA.update({k: getattr(args, k) for k in EXTRA})
+    people, tl = load(EXTRA['people']), load(EXTRA['timeline'])
+    people, tl = people and people_view(people), tl and timeline_view(tl)
     base = args.base if args.base.endswith('/') else args.base + '/'
     out = (ROOT / args.out).resolve()
 
@@ -1000,7 +1108,7 @@ def main():
         common = {'lang': lang, 'base': base, 'repo': REPO, 'chips': CHIPS, 'checked': checked, 'mcap_date': mcap_date,
                   'has_changes': bool(changes), 'data_url': REPO + '/tree/main/data', 'chain_count': len(views),
                   'release': release, 'examples': examples, 'site_url': ORIGIN + path_for(lang, ''), 'site_root': ORIGIN + path_for('en', ''),
-                  'asof': asof, 'method': method_versions[-1]['version']}
+                  'asof': asof, 'method': method_versions[-1]['version'], 'extra': {'designers': bool(people), 'official': bool(tl)}}
         home = dict(common, page='home', xs=xs, head=head, chains=[home_view(v, lang) for v in views], months=months, events=events)
         ld = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': t['brand'],
               'description': t['home_desc'].format(n=len(views)), 'url': ORIGIN + path_for(lang, ''),
@@ -1022,6 +1130,10 @@ def main():
         pages.append((lang, 'method/', dict(common, page='method', chains=[], left_out=left_out, head=head, methods=method_versions), t['method_title'], t['method_desc'], None))
         pages.append((lang, 'about/', dict(common, page='about', chains=[]), t['about_title'], t['about_desc'], None))
         pages.append((lang, 'disclaimer/', dict(common, page='disclaimer', chains=[]), t['disc_title'], t['disc_desc'], None))
+        if people:
+            pages.append((lang, 'designers/', dict(common, page='designers', chains=[], people=people), t['dz_title_t'], t['dz_desc'], None))
+        if tl:
+            pages.append((lang, 'official/', dict(common, page='official', chains=[], tl=tl), t['of_title_t'], t['of_desc'], None))
         pick = [{'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name'], 'ticker': v['ticker'], 'stage': v['stage'], 'rank': v['rank']} for v in views]
         pages.append((lang, 'data/', dict(common, page='data', chains=[], pick=pick, origin=ORIGIN), t['data_title'], t['data_desc'], None))
         pages.append((lang, 'x/', dict(common, page='x', chains=[], names=names, xs=xs,
@@ -1060,6 +1172,15 @@ def main():
     (out / f'{key}.txt').write_text(key + '\n', encoding='utf-8')
     esc = lambda s: html.escape(s or '', quote=True)
     write_data_files(out, views, checked, release, base, bool(changes))
+    for k, name in (('people', 'nist-signature-people.json'), ('timeline', 'authority-timeline.json'), ('econ', 'token-economics.json')):
+        if (ROOT / EXTRA[k]).exists():
+            shutil.copyfile(ROOT / EXTRA[k], out / 'data' / name)
+    llms = out / 'llms.txt'
+    add = [f'- [{a}]({ORIGIN + base}{rel}): {b}' for ok, a, rel, b in (
+        (people, 'Signature designers', 'designers/', 'look up a name in NIST\'s public record of post-quantum signature submissions; data/nist-signature-people.json'),
+        (tl, 'Official timeline', 'official/', 'standards, deadlines and risk warnings from official documents to 2035; data/authority-timeline.json')) if ok]
+    if add:
+        llms.write_text(llms.read_text(encoding='utf-8').replace('\n## Data', '\n'.join(add) + '\n\n## Data', 1), encoding='utf-8')
     write_embeds(out, views, checked, release, base)
     write_chart_files(out, views, months)
     write_history_file(out, views, method_versions)

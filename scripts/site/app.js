@@ -126,6 +126,30 @@ const UI = {
     how_h: "How we rate", toc: "On this page",
     nav_overview: "Overview", nav_timeline: "Timeline", nav_data: "Data & AI", nav_contact: "Contact",
     nav_about: "About", nav_disc: "Disclaimer", brand_name: "Post-Quantum Blockchains",
+    nav_designers: "Signature designers", nav_official: "Official timeline", f_h2: "Reference and data",
+    cons_label: "Consensus", issue_label: "Issuance", cap_label: "Supply cap",
+    cons: { pow: "Proof of work", pos: "Proof of stake", dpos: "Delegated proof of stake", poa: "Proof of authority", bft: "Byzantine fault tolerant", l2: "Layer 2", other: "Other", unknown: "Not verified" },
+    issue: { fixed: "Fixed supply", inflation: "Ongoing issuance", burn: "Fees burned", unknown: "Not verified" },
+    cap_yes: (a) => `Capped at ${a}`, cap_no: "No supply cap", cap_unknown: "Cap not verified",
+    econ_src: (h, d) => `Source: ${h}${d ? ` · checked ${d}` : ""}`,
+    dz_title: "Who designed the post-quantum signature schemes",
+    dz_lede: "These are the authors named in NIST's public record of post-quantum signature submissions. For first-hand analysis of a signature scheme, start with their papers and their posts on NIST's public post-quantum forum.",
+    dz_q_l: "Look up a name", dz_q_ph: "A name, as written in a submission", dz_q_go: "Look up",
+    dz_found: (n) => n === 1 ? "Found in NIST's submission record:" : `${n} matches in NIST's submission record:`,
+    dz_none: (q) => `“${q}” is not in NIST's record of post-quantum signature submissions. This list only covers people who submitted a signature scheme to NIST; not being on it says nothing about other research.`,
+    dz_counts: (s, a, std) => `NIST received ${s} post-quantum signature submissions from ${a} named authors; ${std} of the schemes became standards.`,
+    dz_std_h: "The standards", dz_other_h: "Other submissions, by how far they got", dz_authors: (n) => `${n} authors`, dz_affil_note: "Affiliations are as written in the submission, at the time it was made.",
+    dz_dl: "Download the list (JSON)", dz_src: "NIST record",
+    dz_step: { standard: "Became a standard", r3: "Original call: reached round 3", r2: "Original call: reached round 2", r1: "Original call: round 1", on3: "Additional call: reached round 3", on2: "Additional call: reached round 2", on1: "Additional call: round 1" },
+    dz_checked: (d) => `List checked against NIST's pages on ${d}.`, of_checked: (d) => `Every entry checked against the original on ${d}.`,
+    dz_note: "Facts from NIST's public record only: names, affiliations as submitted, the scheme and how far it got. No rating of any person. A broken scheme names what was broken: one parameter set, or the whole scheme.",
+    of_title: "What governments have said about the move to post-quantum cryptography",
+    of_lede: "Official documents only: standards, deadlines and risk warnings from NIST (the US standards agency), the National Security Agency, the White House and other agencies. Each entry quotes the original and links to it.",
+    of_axis: "Official dates from the first documents to 2035", of_today: "Today", of_pick: "Tap a point to read what the document says.",
+    of_cat: { standard: "Standard", deadline: "Deadline", risk: "Risk warning" }, of_all: "All",
+    of_list_h: "Every document", of_next_h: "Coming next", of_next_note: "Dates the agencies have announced themselves, with the source. We do not guess dates.",
+    of_swipe: "Swipe the line sideways for earlier documents.", of_open: "Read the original", of_dl: "Download the timeline (JSON)",
+    of_terms_h: "Terms used here",
     asof: (a) => `Data as of ${a}`, asof_net: (n) => `network data checked ${n}`, asof_src: "each chain page shows when its sources were checked", asof_more: "About the dates",
     f_h: ["About", "Data", "Corrections", "Cite and license"], f_contact: "Contact", f_api: "Data, API and embeds", f_csv: "All chains (CSV)", f_hist: "Rating history (CSV)",
     f_dv: (v) => `Data version v${v}`, f_mv: (v) => `Method v${v}`, f_fixlog: "Correction log", f_repo: "Source on GitHub", f_lic: "License", f_terms: "Data CC BY-NC 4.0 (free commercial use with credit), scripts MIT.",
@@ -314,6 +338,30 @@ const UI = {
     how_h: "如何评档", toc: "本页目录",
     nav_overview: "总览", nav_timeline: "时间线", nav_data: "数据与 AI", nav_contact: "联系",
     nav_about: "关于我们", nav_disc: "免责声明", brand_name: "抗量子区块链进度表",
+    nav_designers: "签名算法设计者", nav_official: "官方时间线", f_h2: "资料和数据",
+    cons_label: "共识机制", issue_label: "发行方式", cap_label: "总量上限",
+    cons: { pow: "工作量证明", pos: "权益证明", dpos: "委托权益证明", poa: "权威证明", bft: "拜占庭容错", l2: "二层网络", other: "其他", unknown: "未核实" },
+    issue: { fixed: "固定总量", inflation: "持续增发", burn: "手续费销毁", unknown: "未核实" },
+    cap_yes: (a) => `上限 ${a}`, cap_no: "没有总量上限", cap_unknown: "上限未核实",
+    econ_src: (h, d) => `出处：${h}${d ? ` · 核对于 ${d}` : ""}`,
+    dz_title: "抗量子签名算法是谁设计的",
+    dz_lede: "这是 NIST 公开记录里，向后量子标准化提交过签名算法的作者名单。想看签名算法的一手分析，可以从这些人的论文和他们在 NIST 后量子公开论坛上的发言找起。",
+    dz_q_l: "查一个名字", dz_q_ph: "按提交文件里的写法输入名字", dz_q_go: "查询",
+    dz_found: (n) => n === 1 ? "在 NIST 的提交记录里找到：" : `在 NIST 的提交记录里找到 ${n} 个匹配：`,
+    dz_none: (q) => `NIST 签名算法的提交记录里没有「${q}」这个名字。这份名单只收向 NIST 提交过签名算法的人，没提交过不代表没有别的研究。`,
+    dz_counts: (s, a, std) => `NIST 共收到 ${s} 份后量子签名提交，署名作者 ${a} 位，其中 ${std} 个算法成为标准。`,
+    dz_std_h: "已成为标准的算法", dz_other_h: "其他提交，按走到哪一步排列", dz_authors: (n) => `${n} 位作者`, dz_affil_note: "所属机构照提交文件当时的写法。",
+    dz_dl: "下载名单（JSON）", dz_src: "NIST 原文",
+    dz_step: { standard: "成为标准", r3: "原始征集：进入第 3 轮", r2: "原始征集：进入第 2 轮", r1: "原始征集：第 1 轮", on3: "附加签名征集：进入第 3 轮", on2: "附加签名征集：进入第 2 轮", on1: "附加签名征集：第 1 轮" },
+    dz_checked: (d) => `名单于 ${d} 对照 NIST 页面核对。`, of_checked: (d) => `每条都于 ${d} 对照原文核对。`,
+    dz_note: "只收 NIST 公开记录里的事实：名字、提交时写的所属机构、参与的算法和走到哪一步，不评价任何人。被攻破的算法写明攻破的是哪组参数，还是整个方案。",
+    of_title: "官方怎么说：向抗量子密码迁移的时间表",
+    of_lede: "只收官方一手文件：NIST、美国国家安全局、白宫等机构发布的标准、截止时间和风险提示。每条都摘原文并附链接。",
+    of_axis: "从最早的官方文件到 2035 年的官方时间点", of_today: "今天", of_pick: "点一个节点，看文件原文怎么说。",
+    of_cat: { standard: "标准", deadline: "截止时间", risk: "风险提示" }, of_all: "全部",
+    of_list_h: "全部文件", of_next_h: "接下来", of_next_note: "机构自己公布过的时间点，附出处；不猜日期。",
+    of_swipe: "左右滑动时间轴，看更早的文件。", of_open: "看原文", of_dl: "下载时间线（JSON）",
+    of_terms_h: "本页用到的词",
     asof: (a) => `数据截至 ${a}`, asof_net: (n) => `网络数据核对于 ${n}`, asof_src: "各链出处的核对日期见各自页面", asof_more: "日期说明",
     f_h: ["关于", "数据", "纠错", "引用和许可"], f_contact: "联系我们", f_api: "数据、接口和嵌入", f_csv: "全部链（CSV）", f_hist: "评级历史（CSV）",
     f_dv: (v) => `数据版本 v${v}`, f_mv: (v) => `方法 v${v}`, f_fixlog: "纠错记录", f_repo: "GitHub 代码库", f_lic: "许可", f_terms: "数据采用 CC BY-NC 4.0 许可（署名后可免费商用），脚本采用 MIT 许可。",
@@ -742,6 +790,19 @@ Object.assign(DEFS.zh, {
   nist_var: "NIST 方案的变体，或 NIST 没有审查过的版本，例如确定性的 Falcon、项目自己的 Dilithium、不属于 SP 800-230 草案参数集的限次 SLH-DSA，或者用自己参数的 UOV。",
 });
 const L = (k) => UI[lang][k];
+/* definitions for the token-economics tags and the terms on the official timeline page */
+Object.assign(DEFS.en, {
+  cons: { pow: "Miners compete with computing work to add blocks.", pos: "Validators lock up coins as stake and take turns adding blocks.", dpos: "Holders vote for a small set of block producers.", poa: "A fixed set of approved validators adds blocks.", bft: "A known set of validators agrees on each block by voting; a block is final once enough of them sign.", l2: "Blocks are produced on this network and settled on another chain.", other: "A design that fits none of the groups above; the tag names it.", unknown: "Not checked against a primary source yet." },
+  issue: { fixed: "No new coins after a set total.", inflation: "New coins keep being created, for example as block rewards.", burn: "Part of the fees is destroyed, which can offset or exceed new issuance.", unknown: "Not checked against a primary source yet." },
+  cap: "Whether the protocol sets a maximum number of coins, and what it is.",
+  terms: [["NIST", "The US National Institute of Standards and Technology, the agency that writes the US government's cryptography standards."], ["Harvest now, decrypt later", "Someone records encrypted data today and decrypts it once a quantum computer can. It is about secrecy of data; for signatures, the risk is someone forging a signature once a key can be broken."], ["CNSA 2.0", "The US National Security Agency's list of algorithms that US national security systems must move to, with dates by system type."], ["Deprecated, then disallowed", "NIST's two steps for retiring an algorithm: first still allowed but discouraged, then no longer allowed."]],
+});
+Object.assign(DEFS.zh, {
+  cons: { pow: "矿工用算力竞争出块。", pos: "验证者质押币，轮流出块。", dpos: "持币人投票选出少数出块节点。", poa: "由一组事先批准的验证者出块。", bft: "一组已知的验证者对每个区块投票，签名的验证者够多，区块就最终确定。", l2: "在本网络出块，在另一条链上结算。", other: "不属于以上几类的设计，标签上写出它的名字。", unknown: "还没有对照原始出处核实。" },
+  issue: { fixed: "达到设定总量后不再产生新币。", inflation: "持续产生新币，例如出块奖励。", burn: "一部分手续费被销毁，可能抵消甚至超过新发行。", unknown: "还没有对照原始出处核实。" },
+  cap: "协议是否规定币的最大数量，以及是多少。",
+  terms: [["NIST", "美国国家标准与技术研究院，负责制定美国政府密码标准的机构。"], ["先收集后解密", "有人今天先把加密数据存下来，等量子计算机能破解时再解密。它针对的是数据保密；对签名来说，风险是密钥被破解后有人能伪造签名。"], ["CNSA 2.0", "美国国家安全局公布的、美国「国家安全系统」必须换用的算法清单，并按系统类型给出时间。"], ["先弃用，再禁用", "NIST 淘汰算法的两步：先是仍允许但不推荐，再是不再允许。"]],
+});
 const DF = DEFS[lang];
 const CO = () => (lang === "zh" ? "：" : ": ");
 const PAR = (s) => (lang === "zh" ? `（${s}）` : ` (${s})`);
@@ -796,6 +857,8 @@ const ICON_GO = `<svg class="go" width="16" height="16" viewBox="0 0 16 16" aria
 /* ---------- shared chrome ---------- */
 function chrome(view) {
   const nav = [["overview", "nav_overview"], ["chains", "nav_chains"], ["timeline", "nav_timeline"], ["x/", "nav_x"], ["method/", "nav_method"], ["data/", "nav_data"], ["about/", "nav_about"]];
+  if (D.extra && D.extra.official) nav.splice(5, 0, ["official/", "nav_official"]);
+  if (D.extra && D.extra.designers) nav.splice(5, 0, ["designers/", "nav_designers"]);
   put("nav", nav.map(([p, k]) => p.endsWith("/")
     ? `<a href="${href(p)}"${view === p.slice(0, -1) ? ' aria-current="page"' : ""}>${esc(L(k))}</a>`
     : `<a href="${href("")}#${p}" data-sec="${p}">${esc(L(k))}</a>`).join(""));
@@ -808,7 +871,7 @@ function chrome(view) {
   put("foot", `
     <div class="fcols">
       ${col(h1, [loc(href("about/"), L("nav_about")), loc(href("method/"), L("nav_method")), loc(href("disclaimer/"), L("nav_disc")), loc(href("about/") + "#contact", L("f_contact")), ext(URL_X, "X · @balance0014")])}
-      ${col(h2, [loc(href("data/"), L("f_api")), `<a href="${D.base}data/chains.csv">${esc(L("f_csv"))}</a>`, `<a href="${D.base}data/stage-history.csv">${esc(L("f_hist"))}</a>`, D.has_changes ? loc(href("changes/"), L("nav_changes")) : "", `<a href="${D.base}llms.txt">llms.txt</a>`])}
+      ${col(D.extra && (D.extra.designers || D.extra.official) ? L("f_h2") : h2, [D.extra && D.extra.official ? loc(href("official/"), L("nav_official")) : "", D.extra && D.extra.designers ? loc(href("designers/"), L("nav_designers")) : "", loc(href("data/"), L("f_api")), `<a href="${D.base}data/chains.csv">${esc(L("f_csv"))}</a>`, `<a href="${D.base}data/stage-history.csv">${esc(L("f_hist"))}</a>`, D.has_changes ? loc(href("changes/"), L("nav_changes")) : "", `<a href="${D.base}llms.txt">llms.txt</a>`])}
       ${col(h3, [ext(URL_FIX, L("foot_btn_fix")), ext(URL_SUBMIT, L("foot_btn_submit")), ext(URL_LOG, L("f_fixlog")), ext(URL_TALK, "GitHub Discussions"), ext(REPO, L("f_repo"))])}
       ${col(h4, [loc(href("method/") + "#cite", L("foot_cite_link")), loc(href("data/") + "#license", L("f_lic")), loc(href("method/") + "#versions", L("mv_h")), ext(blob("CHANGELOG.md"), L("foot_log"))])}
     </div>
@@ -830,6 +893,20 @@ const AUDITS = ["audited", "partial", "none_found", "unknown"];
 const VIEWS = ["use", "close", "move", "quiet", "broken", "custom", "claim"];
 const SORTS = ["default", "stage_d", "stage_a", "prog", "n90", "since", "name"];
 /* every filter: its values, the label of each value, and the test a chain must pass */
+/* token economics (data/token-economics.json): consensus group, supply cap and issuance, each with its source */
+const CONS = ["pow", "pos", "dpos", "poa", "bft", "l2", "other", "unknown"], ISSUES = ["fixed", "inflation", "burn", "unknown"];
+const consOf = (c) => (c.econ && c.econ.cons && c.econ.cons.cat) || "unknown";
+const issueOf = (c) => (c.econ && c.econ.issue && c.econ.issue.cats && c.econ.issue.cats.length) ? c.econ.issue.cats : ["unknown"];
+const econTip = (def, x) => [def, x && T(x.name), x && x.src ? L("econ_src")(host(x.src), x.checked ? fmtDate(x.checked) : "") : ""].filter(Boolean).join("\n");
+const econSrc = (x) => x && x.src ? `<br><span class="note-small">${esc(L("source"))}${CO()}${srcLink(x.src)}${x.checked ? ` · ${esc(L("checked_tag"))} ${esc(fmtDate(x.checked))}` : ""}</span>` : "";
+function capLabel(c) { const x = c.econ && c.econ.cap; return !x || x.has == null ? L("cap_unknown") : x.has ? L("cap_yes")(T(x.amount)) : L("cap_no"); }
+/* the three short tags under a chain's name; a click filters the table by that value, hovering shows the definition and source */
+function econTags(c) {
+  if (!c.econ) return "";
+  const e = c.econ, k = consOf(c);
+  const tag = (fk, v, label, tip) => `<button type="button" class="etag" data-k="${fk}" data-v="${v}" data-tip="${esc(tip)}">${esc(label)}</button>`;
+  return `<span class="etags">${tag("cons", k, L("cons")[k], econTip(DF.cons[k], e.cons))}${e.cap ? `<span class="etag static" tabindex="0" data-tip="${esc(econTip(DF.cap, e.cap))}">${esc(capLabel(c))}</span>` : ""}${issueOf(c).map((v) => tag("issue", v, L("issue")[v], econTip(DF.issue[v], e.issue))).join("")}</span>`;
+}
 const F = {
   scope: { vals: ["top", "other"], lab: (v) => L("scope")[v], def: (v) => DF.scope[v], test: (c, v) => c.scope === v },
   stage: { vals: [0, 1, 2, 3, 4, 5], lab: (v) => stageTitle(v), def: (v) => DF.stage[v], test: (c, v) => c.stage === v },
@@ -842,13 +919,15 @@ const F = {
   netw: { vals: ["mainnet", "testnet"], lab: (v) => L("netw")[v], def: (v) => DF.netw[v], test: (c, v) => c.netw === v },
   net: { vals: NETS, lab: (v) => L("st_" + v), def: (v) => DF["st_" + v], test: (c, v) => c.net.status === v },
   view: { vals: VIEWS, lab: (v) => L("view")[v], def: () => DF.view, test: (c, v) => VIEW[v](c) },
+  cons: { vals: CONS, lab: (v) => L("cons")[v], def: (v) => DF.cons[v], test: (c, v) => consOf(c) === v },
+  issue: { vals: ISSUES, lab: (v) => L("issue")[v], def: (v) => DF.issue[v], test: (c, v) => issueOf(c).includes(v) },
 };
 const VIEW = {
   use: (c) => c.stage >= 4, close: (c) => c.stage === 3, move: (c) => c.prog.n90 > 0,
   quiet: (c) => c.rank != null && c.stage <= 1 && !c.prog.y1,
   broken: (c) => c.chips.includes("broken"), custom: (c) => hasSS(c, "custom") || hasSS(c, "var"), claim: (c) => c.claim,
 };
-const MAIN_F = ["scope", "stage"], MORE_F = ["design", "ss", "cov", "fam", "mig", "audit", "netw", "net"];
+const MAIN_F = ["scope", "stage"], MORE_F = ["design", "ss", "cov", "fam", "mig", "audit", "netw", "net", "cons", "issue"];
 const KEYS = [...MAIN_F, ...MORE_F, "view"];
 const DEFAULT = Object.assign(Object.fromEntries(KEYS.map((k) => [k, null])), { q: "", sort: "default" });
 const state = Object.assign({}, DEFAULT);
@@ -974,7 +1053,7 @@ let expanded = false, openY = 0; /* openY: where the "Show all" button sat on sc
 function rowHTML(c, later) {
   const sub = [esc(c.ticker), c.rank ? termRef(esc(L("rank")(c.rank)), "bg_rank", L("k_mcap")) : ""].filter(Boolean).join(" · ");
   return `<tr class="row${later ? " later" : ""}" data-id="${c.id}">
-    <td class="c-chain"><div class="chain"><span class="nmr"><a class="nm" href="${chainURL(c.id)}">${esc(name(c))}</a>${dotHTML(c)}</span><span class="sub">${sub}</span></div></td>
+    <td class="c-chain"><div class="chain"><span class="nmr"><a class="nm" href="${chainURL(c.id)}">${esc(name(c))}</a>${dotHTML(c)}</span><span class="sub">${sub}</span>${econTags(c)}</div></td>
     <td class="c-stage">${stageCell(c.stage)}${dagger(c.basis_grade)}${flagsHTML(c)}</td>
     <td class="c-algo"><div class="algo"><span class="a">${esc(T(c.algo))}</span><span class="chips">${ssChips(c)}${c.stage < 3 && c.schemes.some(([k]) => k !== "none") ? term(`<span class="chip">${esc(L("proposed"))}</span>`, DF.proposed, L("proposed"), "plain") : ""}${c.hybrid ? termRef(`<span class="chip">${esc(L("hybrid"))}</span>`, "hybrid", L("hybrid"), "plain") : ""}${c.chips.includes("broken") ? termRef(`<span class="chip ${D.chips.broken.tone}">${esc(T(D.chips.broken))}</span>`, "chips.broken", T(D.chips.broken), "plain") : ""}</span>${c.level != null && c.stage >= 3 ? `<span class="lvl">${levelText(c.level, c.level_open)}</span>` : ""}</div></td>
     <td class="c-cov">${covCell(c)}</td>
@@ -1000,7 +1079,7 @@ function tableBody() {
   return { html, count: L("shown")(rows.length, D.chains.length), total: rows.length };
 }
 /* filter rows; each button shows how many chains it would list, and its definition on hover */
-const LAB = { scope: "scope_label", stage: "stage_label", design: "design_label", ss: "ss_label", cov: "cov_label", fam: "fam_label", mig: "mig_label", audit: "audit_label", netw: "netw_label", net: "net_label2", view: "view_label", q: "search_label" };
+const LAB = { cons: "cons_label", issue: "issue_label", scope: "scope_label", stage: "stage_label", design: "design_label", ss: "ss_label", cov: "cov_label", fam: "fam_label", mig: "mig_label", audit: "audit_label", netw: "netw_label", net: "net_label2", view: "view_label", q: "search_label" };
 const fLabel = (k, v) => k === "q" ? `“${v}”` : F[k].lab(v);
 function fbtn(k, v, inner, tip) {
   const n = countWith(k, v), on = state[k] === v;
@@ -1014,10 +1093,12 @@ function frow(k) {
   const all = k === "fam" ? DF.f_fam : f.vals.map((v) => `${f.lab(v)}${CO()}${f.def(v)}`).join("\n");
   return `<div class="frow" role="group" aria-label="${esc(L(LAB[k]))}"><span class="lab">${esc(L(LAB[k]))}${info(all, L(LAB[k]))}</span><div class="fopts">${fbtn(k, null, esc(L("any")))}${f.vals.map((v) => fbtn(k, v, inner(v), k === "fam" ? "" : `${f.lab(v)}${CO()}${f.def(v)}`)).join("")}</div></div>`;
 }
+const HAS_ECON = () => D.chains.some((c) => c.econ);
 function filtersHTML() {
   const nMore = MORE_F.filter((k) => state[k] != null).length;
+  const more = MORE_F.filter((k) => HAS_ECON() || (k !== "cons" && k !== "issue"));
   return `<div class="filters">${MAIN_F.map(frow).join("")}
-    <details class="moref"${nMore ? " open" : ""}><summary><span>${esc(L("more_filters"))}</span><span class="mb">${esc(L("more_bg"))}</span>${ICON_CHEV}</summary><div class="filters">${MORE_F.map(frow).join("")}</div></details></div>`;
+    <details class="moref"${nMore ? " open" : ""}><summary><span>${esc(L("more_filters"))}</span><span class="mb">${esc(L("more_bg"))}</span>${ICON_CHEV}</summary><div class="filters">${more.map(frow).join("")}</div></details></div>`;
 }
 function activeHTML() {
   const chips = [];
@@ -1430,7 +1511,7 @@ function renderHome() {
   initSort((v) => { state.sort = v; renderTable(true); });
   q.addEventListener("input", () => { state.q = q.value; renderTable(true); });
   app.addEventListener("click", (e) => {
-    const f = e.target.closest(".fbtn[data-k]");
+    const f = e.target.closest(".fbtn[data-k], .etag[data-k]");
     if (f) { const k = f.dataset.k, v = f.dataset.v === "" ? null : (k === "stage" ? +f.dataset.v : f.dataset.v); state[k] = state[k] === v ? null : v; renderTable(true); return; }
     const u = e.target.closest("[data-unset]");
     if (u) { const k = u.dataset.unset; if (k === "q") { state.q = ""; q.value = ""; } else state[k] = null; renderTable(true); q.focus(); return; }
@@ -1521,19 +1602,20 @@ function renderHome() {
   };
   window.addEventListener("pagehide", () => { try { history.replaceState(Object.assign({ y: window.scrollY, exp: expanded }, anchorNow()), ""); } catch (e) { /* not allowed in some frames */ } });
   if (back && back.exp) expanded = true;
-  if (fromHash || back) { renderTable(false); if (!back) document.getElementById("chains").scrollIntoView(); mark(); }
-  /* "#timeline" and other section links: land on the section again once fonts and charts have settled, unless the reader has scrolled */
+  if (fromHash || back) { renderTable(false); mark(); }
+  /* "#timeline", "#chains?…" and other section links: land on the section again once fonts, charts and the sections above
+     (drawn lazily with content-visibility, so their height is a guess until then) have settled, unless the reader has scrolled */
   const backTo = () => {
     const el = back.row ? document.querySelector(`#tbody tr.row[data-id="${CSS.escape(back.row)}"]`) : back.sec && document.getElementById(back.sec);
     if (el) window.scrollBy(0, el.getBoundingClientRect().top - back.off); else window.scrollTo(0, back.y);
   };
-  const sec = back ? { scrollIntoView: backTo } : !fromHash && /^#[a-z]+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+  const sec = back ? { scrollIntoView: backTo } : fromHash ? document.getElementById("chains") : /^#[a-z]+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
   if (sec) {
     let moved = false;
     const stop = () => { moved = true; };
     ["wheel", "touchstart", "keydown"].forEach((t) => window.addEventListener(t, stop, { once: true, passive: true }));
     const go = () => { if (!moved) { sec.scrollIntoView(); mark(); } };
-    go(); requestAnimationFrame(go);
+    go(); requestAnimationFrame(() => requestAnimationFrame(go));
     if (document.fonts) document.fonts.ready.then(() => requestAnimationFrame(go));
     window.addEventListener("load", go, { once: true });
   }
@@ -1630,7 +1712,10 @@ function renderChain() {
     ${kv(L("d_net"), `<span class="dot ${b.status}" style="margin-right:7px"></span>${statusTerm(b.status)}<br>${blockHTML(c)}`, DF.th_net)}
     ${b.code ? kv(L("e_code"), codeHTML(b.code)) : ""}
     ${kv(L("k_mcap"), c.rank ? esc(L("rank")(c.rank)) + `<br><span class="note-small">${esc(L("mcap_src")(fmtDate(D.mcap_date)))}</span>` : "—", DF.bg_rank)}
-    ${c.consensus ? kv(L("e_consensus"), esc(T(c.consensus))) : ""}
+    ${c.econ ? kv(L("cons_label"), `<b>${esc(L("cons")[consOf(c)])}</b>${c.econ.cons && c.econ.cons.name ? ` · ${esc(T(c.econ.cons.name))}` : ""}${econSrc(c.econ.cons)}`, DF.cons[consOf(c)])
+      + kv(L("cap_label"), `${esc(capLabel(c))}${econSrc(c.econ.cap)}`, DF.cap)
+      + kv(L("issue_label"), `${issueOf(c).map((v) => esc(L("issue")[v])).join(" · ")}${c.econ.issue && T(c.econ.issue.note) ? `<br>${esc(T(c.econ.issue.note))}` : ""}${econSrc(c.econ.issue)}`, issueOf(c).map((v) => `${L("issue")[v]}${CO()}${DF.issue[v]}`).join("\n"))
+      : c.consensus ? kv(L("e_consensus"), esc(T(c.consensus))) : ""}
     ${c.supply ? kv(L("k_supply"), `${esc(T(c.supply))}<br><span class="note-small">${esc(L("source"))}${CO()}${srcLink(c.supply.source_url)}${dagger(c.supply.grade)}</span>`, DF.supply) : ""}
     ${kv(L("d_checked"), `<span class="mono">${esc(fmtDate(c.checked) || "—")}</span>`, DF.th_checked)}</div>`;
   const meta = [`<span class="mono">${esc(c.ticker)}</span>`, c.rank ? `<span>${termRef(esc(L("rank")(c.rank)), "bg_rank", L("k_mcap"))}</span>` : "", `<span>${c.group === "early" ? termRef(esc(L("early_tag")), "k_early", L("early_tag")) : termRef(esc(L("design")[c.design]), "design." + c.design, L("design_label"))}</span>`,
@@ -2044,6 +2129,97 @@ function renderDisclaimer() {
   </article></section></div>`);
 }
 
+/* ---------- signature designers (NIST's public record) ---------- */
+const nameKey = (s) => String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9一-鿿]+/g, " ").trim();
+function renderDesigners() {
+  chrome("designers");
+  const P = D.people, algos = P.algos;
+  const authors = (a) => `<ul class="authors">${a.authors.map((p) => `<li><b translate="no">${esc(p.name)}</b>${p.affil ? `<span lang="en">${esc(p.affil)}</span>` : ""}</li>`).join("")}</ul>`;
+  const stepL = (a) => L("dz_step")[a.step];
+  const reached = (a) => `<span class="reach">${esc(stepL(a))}</span>`;
+  const broken = (a) => a.broken ? `<p class="note-small brk">${esc(T(a.broken))}</p>` : "";
+  const src = (a) => a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(L("dz_src"))} ↗</a>` : "";
+  const std = algos.filter((a) => a.std);
+  const groups = [];
+  for (const a of algos.filter((x) => !x.std)) { const g = groups.find((x) => x.k === stepL(a)); if (g) g.a.push(a); else groups.push({ k: stepL(a), a: [a] }); }
+  put("app", () => `<div class="page"><section class="how dz"><article class="prose wide">
+    <span class="eyebrow">${esc(L("nav_designers"))}</span><h1>${esc(L("dz_title"))}</h1><p class="lede">${esc(L("dz_lede"))}</p>
+    <form class="check dzq" id="dzq" role="search"><label for="dzq-i">${esc(L("dz_q_l"))}</label><span class="search">${ICON_SEARCH}<input id="dzq-i" type="search" autocomplete="off" placeholder="${esc(L("dz_q_ph"))}"></span><button type="submit" class="btn primary">${esc(L("dz_q_go"))}</button></form>
+    <div class="dz-res" id="dz-res" role="status" aria-live="polite"></div>
+    <p class="dz-counts"><b>${esc(L("dz_counts")(P.counts.submissions, P.counts.authors, P.counts.standards))}</b></p>
+    <h2 id="standards">${esc(L("dz_std_h"))}</h2>
+    <div class="dz-std">${std.map((a) => `<div class="card dz-card" id="a-${esc(a.id)}"><div class="dz-h"><h3 translate="no">${esc(a.name)}</h3><span class="chip std" translate="no">${esc(a.std)}</span></div>${reached(a)}${authors(a)}<p class="note-small">${esc(L("dz_authors")(a.authors.length))} · ${src(a)}</p></div>`).join("")}</div>
+    <h2 id="others">${esc(L("dz_other_h"))}</h2>
+    ${groups.map((g, i) => `<details class="dz-g"${i === 0 ? " open" : ""}><summary><b>${esc(g.k)}</b><span class="n">${g.a.length}</span>${ICON_CHEV}</summary><div class="dz-list">${g.a.map((a) => `<div class="dz-row" id="a-${esc(a.id)}"><div class="dz-h"><b translate="no">${esc(a.name)}</b>${src(a)}</div>${broken(a)}<p class="dz-names" translate="no">${a.authors.map((p) => esc(p.name)).join(lang === "zh" ? "、" : ", ")}</p></div>`).join("")}</div></details>`).join("")}
+    <p class="note-small">${esc([L("dz_affil_note"), L("dz_note"), L("dz_checked")(fmtDate(P.checked))].join(lang === "zh" ? "" : " "))}</p>
+    <p><a href="${D.base}data/nist-signature-people.json">${ICON_DL} ${esc(L("dz_dl"))}</a></p>
+  </article></section></div>`);
+  if (PRE) return;
+  const people = new Map();
+  for (const a of algos) for (const p of a.authors) { const k = nameKey(p.name); if (!people.has(k)) people.set(k, { name: p.name, affil: new Set(), algos: [] }); const x = people.get(k); if (p.affil) x.affil.add(p.affil); x.algos.push(a); }
+  const res = document.getElementById("dz-res"), inp = document.getElementById("dzq-i");
+  document.getElementById("dzq").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const q = inp.value.trim(), n = nameKey(q);
+    if (n.length < 2) { res.innerHTML = ""; return; }
+    const words = n.split(" ");
+    const hits = [...people.values()].filter((p) => { const k = nameKey(p.name); return words.every((w) => k.split(" ").some((t) => t.startsWith(w))); });
+    res.innerHTML = hits.length ? `<p>${esc(L("dz_found")(hits.length))}</p><ul class="dz-hits">${hits.slice(0, 12).map((p) => `<li class="card"><b translate="no">${esc(p.name)}</b>${p.affil.size ? `<span class="note-small" lang="en">${esc([...p.affil].join(" · "))}</span>` : ""}<ul>${p.algos.map((a) => `<li><a href="#a-${esc(a.id)}" translate="no">${esc(a.name)}</a> · ${esc(stepL(a))}${a.std ? ` · <span translate="no">${esc(a.std)}</span>` : ""}${a.url ? ` · <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(L("dz_src"))} ↗</a>` : ""}</li>`).join("")}</ul></li>`).join("")}</ul>`
+      : `<p class="dz-none">${esc(L("dz_none")(q.slice(0, 60)))}</p>`;
+  });
+}
+
+/* ---------- official timeline ---------- */
+function renderOfficial() {
+  chrome("official");
+  const items = [...D.tl.items].sort((a, b) => a.date.localeCompare(b.date));
+  const today = D.asof, y0 = +items[0].date.slice(0, 4), y1 = 2035;
+  const T0 = Date.UTC(y0, 0, 1), T1 = Date.UTC(y1 + 1, 0, 1), x = (d) => ((msUTC(d) - T0) / (T1 - T0) * 100).toFixed(2);
+  const years = []; for (let y = y0; y <= y1; y++) years.push(y);
+  /* labels sit above the line; a label too close to the one before it moves up a row (three rows, then it repeats) */
+  const lvl = [], last = [-99, -99, -99];
+  items.forEach((it, i) => { const p = +x(it.date); let l = last.findIndex((q) => p - q > 13); if (l < 0) l = i % 3; lvl[i] = l; last[l] = p; });
+  const node = (it, i) => `<a class="of-n c-${esc(it.cat)}${it.date > today ? " fut" : ""}" href="#of-${i}" data-of="${i}" style="left:${x(it.date)}%;--l:${lvl[i]}" aria-label="${esc(`${fmtDate(it.date)} · ${T(it.agency)} · ${lang === "zh" ? `「${it.title}」` : it.title}`)}"><i></i>${it.label ? `<span class="of-lb${+x(it.date) > 90 ? " end" : +x(it.date) < 6 ? " start" : ""}">${esc(T(it.label))}</span>` : ""}</a>`;
+  const detail = (it, i) => `<div class="of-d" id="of-d-${i}"><span class="mono">${esc(fmtDate(it.date))}</span> · <b>${esc(T(it.agency))}</b> · <span class="chip">${esc(L("of_cat")[it.cat])}</span><p class="of-t" lang="en">${esc(it.title)}</p><p>${esc(T(it.point))}</p><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(L("of_open"))} ↗</a></div>`;
+  const cats = Object.keys(L("of_cat"));
+  put("app", () => `<div class="page"><section class="how of"><article class="prose wide">
+    <span class="eyebrow">${esc(L("nav_official"))}</span><h1>${esc(L("of_title"))}</h1><p class="lede">${esc(L("of_lede"))}</p>
+    <figure class="card of-axis-box"><figcaption>${esc(L("of_axis"))}</figcaption>
+      <div class="of-scroll"><div class="of-axis">
+        <div class="of-line"></div><div class="of-today" style="left:${x(today)}%"><span>${esc(L("of_today"))}</span></div>
+        ${years.map((y) => `<span class="of-y${y % 5 ? "" : " major"}" style="left:${x(`${y}-01-01`)}%">${y % 5 && y !== y0 ? "" : y}</span>`).join("")}
+        ${items.map(node).join("")}
+      </div></div>
+      <p class="note-small of-swipe" hidden>${esc(L("of_swipe"))}</p>
+      <div class="of-legend">${cats.map((k) => `<span class="c-${k}"><i></i>${esc(L("of_cat")[k])}</span>`).join("")}</div>
+      <div class="of-panel" id="of-panel" aria-live="polite"><p class="note-small">${esc(L("of_pick"))}</p></div>
+    </figure>
+    <div class="of-terms"><h2 id="terms">${esc(L("of_terms_h"))}</h2><dl>${DF.terms.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl></div>
+    ${D.tl.next && D.tl.next.length ? `<h2 id="next">${esc(L("of_next_h"))}</h2><p class="note-small">${esc(L("of_next_note"))}</p><ul class="of-next">${D.tl.next.map((n) => `<li><b>${esc(T(n.when))}</b> · ${esc(T(n.what))}${n.url ? `${lang === "zh" ? "" : " · "}<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(L("of_open"))} ↗</a>` : ""}</li>`).join("")}</ul>` : ""}
+    <h2 id="list">${esc(L("of_list_h"))}</h2>
+    <div class="of-filter" role="group">${["", ...cats].map((k) => `<button type="button" class="fbtn" data-ofc="${k}" aria-pressed="${!k}">${esc(k ? L("of_cat")[k] : L("of_all"))}</button>`).join("")}</div>
+    <ol class="of-list">${items.map((it, i) => ({ it, i })).reverse().map(({ it, i }) => `<li id="of-${i}" data-cat="${esc(it.cat)}">${detail(it, i)}</li>`).join("")}</ol>
+    <p class="note-small">${esc(L("of_checked")(fmtDate(D.tl.checked)))}</p>
+    <p><a href="${D.base}data/authority-timeline.json">${ICON_DL} ${esc(L("of_dl"))}</a></p>
+  </article></section></div>`);
+  if (PRE) return;
+  const panel = document.getElementById("of-panel");
+  /* on a narrow screen the line scrolls sideways; start at the right end, where today and the official deadlines are */
+  const sc = document.querySelector(".of-scroll");
+  if (sc.scrollWidth > sc.clientWidth + 4) { sc.scrollLeft = sc.scrollWidth; document.querySelector(".of-swipe").hidden = false; }
+  document.querySelector(".of-axis").addEventListener("click", (e) => {
+    const n = e.target.closest("[data-of]"); if (!n) return;
+    e.preventDefault(); const i = +n.dataset.of;
+    document.querySelectorAll(".of-n").forEach((b) => b.classList.toggle("on", b === n));
+    panel.innerHTML = detail(items[i], i).replace(' id="of-d-' + i + '"', "");
+  });
+  document.querySelector(".of-filter").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-ofc]"); if (!b) return; const k = b.dataset.ofc;
+    document.querySelectorAll("[data-ofc]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    document.querySelectorAll(".of-list > li").forEach((li) => { li.hidden = !!k && li.dataset.cat !== k; });
+  });
+}
+
 /* ---------- definitions popover, chart tooltips, theme and language ---------- */
 if (!PRE) {
 const pop = document.getElementById("pop");
@@ -2120,5 +2296,5 @@ langA.addEventListener("click", () => { langA.href = langA.getAttribute("href").
 }
 
 /* ---------- start ---------- */
-({ home: renderHome, chain: renderChain, changes: renderChanges, x: renderX, method: renderMethod, data: renderData, about: renderAbout, disclaimer: renderDisclaimer })[D.page]();
+({ home: renderHome, chain: renderChain, changes: renderChanges, x: renderX, method: renderMethod, data: renderData, about: renderAbout, disclaimer: renderDisclaimer, designers: renderDesigners, official: renderOfficial })[D.page]();
 if (PRE) globalThis.OUT = OUT;
