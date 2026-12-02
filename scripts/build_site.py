@@ -1443,7 +1443,7 @@ def main():
             'jsonld': f'<script type="application/ld+json">{script_json(ld)}</script>' if ld else '',
             'og_type': 'article' if d['page'] == 'chain' else 'website', 'og_image': ORIGIN + base + fill_img,
             'og_alt': esc(t['og_alt'].format(n=len(views)) if 'cards/' not in fill_img else
-                          t['og_alt_card'].format(name=nm_of(d, lang), s=d['chains'][0]['stage'], sn=STAGE_NAMES[lang][d['chains'][0]['stage']], d=d['chains'][0]['reviewed'])),
+                          t['og_alt_card'].format(name=nm_of(d, lang), s=d['chains'][0]['stage'], sn=STAGE_NAMES[lang][d['chains'][0]['stage']], d=asof)),
         }
         # the first screen's rules are inlined; the full stylesheet loads without blocking the first paint
         fill['css'] = '\x00css\x00'

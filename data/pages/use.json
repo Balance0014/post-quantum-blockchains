@@ -23,8 +23,8 @@
       "zh": "引用：不用申请。"
      },
      "p": {
-      "en": "Quote our figures, charts or a short passage in a report, article, post, slide deck or video, commercial ones included, as long as you credit us: \"Data: Post-Quantum Blockchains (balance0014.github.io/post-quantum-blockchains), checked {asof}\". Keep the credit that comes with each chart.",
-      "zh": "在报告、文章、帖子、课件、视频里引用我们的数字、图表或一小段文字，商用也可以，注明出处就行。出处写法：「数据：抗量子区块链进度表（balance0014.github.io/post-quantum-blockchains），核对于 {asof}」。图表自带的出处请保留。"
+      "en": "Quote our figures, charts or a short passage in a report, article, post, slide deck or video, commercial ones included, as long as you credit us: \"Data: Post-Quantum Blockchains (balance0014.github.io/post-quantum-blockchains), data as of {asof}\". Keep the credit that comes with each chart.",
+      "zh": "在报告、文章、帖子、课件、视频里引用我们的数字、图表或一小段文字，商用也可以，注明出处就行。出处写法：「数据：抗量子区块链进度表（balance0014.github.io/post-quantum-blockchains），数据截至 {asof}」。图表自带的出处请保留。"
      }
     },
     {

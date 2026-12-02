@@ -194,10 +194,10 @@ const UI = {
     cite_line: (u, d, v) => `Data: Post-Quantum Blockchains (${u}), checked ${d}, data version ${v}.`,
     shot_l1: "Post-Quantum Blockchains · balance0014.github.io/post-quantum-blockchains", shot_l2: (d, v, id) => `Data as of ${d} · data version ${v} · chart ${id} · Free to quote with a credit`,
     card_l1: (nm, s, sn) => [nm, `: stage ${s} · ${sn}`], card_l2: (d) => `As of ${d} · Post-Quantum Blockchains`, card_id: "Chart",
-    arch_orig: (d) => [`This is the original published on ${d}; `, "the latest version is here", "."], arch_h: (v) => `Data version ${v}: the charts as published`,
+    arch_orig: (d) => [`This is the original, published on ${d}. `, "See the latest version", "."], arch_h: (v) => `Data version ${v}: the charts as published`,
     arch_lede: (d) => `Every chart and share image we published with this data version on ${d}, with its data files. These files are never changed; newer data gets a new version.`,
     arch_data: "Data files of this version", arch_cards: "Chain share images", arch_charts: "Charts",
-    vf_nav: "Check a chart", vf_title: "Check a chart ID", vf_p: "Got a chart with a chart ID? Enter it here to see the original we published and compare.",
+    vf_nav: "Check a chart", vf_title: "Check a chart ID", vf_p: "Have a chart with a chart ID? Enter the ID to see the original we published and compare the two.",
     vf_label: "Chart ID", vf_go: "Check", vf_bad: (id) => `No chart we published has the ID "${id}". A chart ID looks like v0.5-C03 or v0.5-bitcoin.`, vf_list: "Versions we have published",
     data_llms: "Pages, data files and every chain's stage", data_cite_h: "How to cite", copy: "Copy", copied: "Copied",
     data_lic: "Quote our figures and charts with a credit, no permission needed. Republishing the dataset has conditions.",
@@ -1320,7 +1320,7 @@ function buildShots() {
     const [nm, rest] = L("card_l1")(name(c), c.stage, stageName(c.stage));
     return `<div class="shot-card" data-shot="cards/${c.id}" data-theme-shot="dark"><div class="sc-u">balance0014.github.io/post-quantum-blockchains${lang === "zh" ? "/zh" : ""}</div>
       <div class="sc-m">${chainIcon(c, 96).replace(' loading="lazy"', "")}<h1><b>${esc(nm)}</b>${esc(rest)}</h1></div>${scale6(c.stage)}
-      <div class="sc-f"><span>${esc(L("card_l2")(fmtDate(c.reviewed)))}</span><span class="sc-id">${esc(L("card_id"))} ${dv}-${c.id}${logo}</span></div></div>`;
+      <div class="sc-f"><span>${esc(L("card_l2")(fmtDate(D.asof)))}</span><span class="sc-id">${esc(L("card_id"))} ${dv}-${c.id}${logo}</span></div></div>`;
   }).join("");
   document.getElementById("app").innerHTML = `<div class="shots">${charts}${cards}</div>`;
   document.querySelectorAll(".shots .nic").forEach((e) => { e.textContent = e.dataset.l; e.classList.add("txt"); }); /* drawn as text, so the SVG keeps it */

@@ -29,34 +29,24 @@ WORDS = {
            "h1": "Which blockchains can sign with <em>post-quantum keys</em> today?",
            "cap": "The %d largest blockchains, by stage 0 to 5",
            "stages": ["Nothing public", "Research", "Formal proposal", "Testnet", "Mainnet opt-in", "Default"],
-           "k_lead": "largest chains offer it on mainnet", "k_all": "chains tracked", "k_date": "last checked"},
+           "k_lead": "largest chains offer it on mainnet", "k_all": "chains tracked", "k_date": "data as of"},
     "zh": {"brand": "抗量子区块链进度表", "by": "作者 Balance Zhao · @balance0014",
            "h1": "哪些区块链今天已能用<em>抗量子签名</em>？",
            "cap": "市值最大的 %d 条区块链，按 0 到 5 档",
            "stages": ["无公开进展", "仅有研究", "已有正式提案", "仅限测试网", "主网可选用", "默认抗量子"],
-           "k_lead": "条大链主网已能用", "k_all": "条链已收录", "k_date": "最近核对"},
+           "k_lead": "条大链主网已能用", "k_all": "条链已收录", "k_date": "数据截至"},
 }
 
 
 def load():
-    with open(DATA, encoding="utf-8") as f:
-        chains = json.load(f)["chains"]
-    # Market-cap ranks as the website reads them (scripts/build_site.py): data/market_cap.json when present.
-    mc_path = os.path.join(ROOT, "data", "market_cap.json")
-    ranks, top_n = None, 100
-    if os.path.exists(mc_path):
-        with open(mc_path, encoding="utf-8") as f:
-            mc = json.load(f)
-        ranks = {x["id"]: x["rank"] for x in mc["coins"]}
-        top_n = mc.get("top") or len(mc["coins"])
-    def rank(c):
-        r = ranks.get(c.get("coingecko_id")) if ranks is not None else c.get("mcap_rank")
-        return r if r is not None and r <= (top_n if ranks is not None else 100) else None
-    top = [c for c in chains if rank(c) is not None]
-    return {"chains": len(chains),
-            "reviewed": max(c["last_reviewed"] for c in chains if c.get("last_reviewed")),
-            "by_stage": [sum(1 for c in chains if c["stage"] == s) for s in range(6)],
-            "top_by_stage": [sum(1 for c in top if c["stage"] == s) for s in range(6)]}
+    """The card's numbers, read the way the website reads them (scripts/build_site.py), so card and page agree:
+    the same "largest chains" cut-off (data/market_cap.json "top") and the same single "data as of" date."""
+    import build_site as B
+    data, mc, mcap_date, checked, views = B.site_views()
+    top = [v for v in views if v['rank'] is not None]
+    return {"chains": len(views), "reviewed": B.data_as_of(views, checked),
+            "by_stage": [sum(1 for v in views if v["stage"] == s) for s in range(6)],
+            "top_by_stage": [sum(1 for v in top if v["stage"] == s) for s in range(6)]}
 
 
 def pretty(iso, lang="en"):
@@ -102,16 +92,17 @@ h1 em{font-style:normal;color:#b0a8fc}
 .k b{display:block;font:600 40px/1 "JetBrains Mono",Menlo,monospace;color:#eeeef5}.k b small{font-size:22px;color:#9796a6}
 .k{flex:none;white-space:nowrap}.k span{display:block;margin-top:8px;font:500 17px/1.25 Inter,"PingFang SC","Noto Sans SC",sans-serif;color:#bdbccc}
 .k.lead b{color:#b0a8fc}
-.head{display:flex;justify-content:space-between;align-items:center}.sign{text-align:right;white-space:nowrap;font:500 15px/1.55 "JetBrains Mono",Menlo,monospace;color:#9796a6}
+.zh .cap,.zh .by{font-family:"PingFang SC","Noto Sans SC",Inter,sans-serif;letter-spacing:0}.zh h1{font-size:64px;line-height:1.15;margin-top:52px;max-width:none;white-space:nowrap}.zh .cap{margin-top:64px;font-size:20px}.zh .bar{margin-top:18px}.zh .legend{margin-top:20px;font-size:18px}.head{display:flex;justify-content:space-between;align-items:center}.sign{text-align:right;white-space:nowrap;font:500 15px/1.55 "JetBrains Mono",Menlo,monospace;color:#9796a6}
 </style>
-<div class="head"><div class="brand"><span class="glyph">%s</span>%s</div><div class="sign">balance0014.github.io/post-quantum-blockchains%s<br>%s</div></div>
+<body class="%s">
+<div class="head"><div class="brand"><span class="glyph">%s</span>%s</div><div class="sign">balance0014.github.io/post-quantum-blockchains%s<br><span class="by">%s</span></div></div>
 <h1>%s</h1>
 <div class="cap">%s</div>
 <div class="bar">%s</div>
 <div class="legend">%s</div>
 <div class="kpis"><div class="k lead"><b>%d<small>/%d</small></b><span>%s</span></div>
 <div class="k"><b>%d</b><span>%s</span></div><div class="k"><b>%s</b><span>%s</span></div></div>
-""" % (W, H, glyph, w["brand"], "/zh" if lang == "zh" else "", w["by"], w["h1"], w["cap"] % n_top, segs, legend,
+""" % (W, H, lang, glyph, w["brand"], "/zh" if lang == "zh" else "", w["by"], w["h1"], w["cap"] % n_top, segs, legend,
        usable, n_top, w["k_lead"], info["chains"], w["k_all"], pretty(info["reviewed"], lang), w["k_date"])
 
 

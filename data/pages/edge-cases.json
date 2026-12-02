@@ -77,7 +77,7 @@
   {
    "id": "bitcoin",
    "h": {
-    "en": "Bitcoin: proposals merged, but they only hide keys → capped at stage 2, short of stage 3",
+    "en": "Bitcoin: proposals merged, but they only hide keys → capped at stage 2",
     "zh": "Bitcoin：提案合并了，但只藏公钥 → 2 档封顶，到不了 3 档"
    },
    "body": [
@@ -106,7 +106,7 @@
   {
    "id": "validators",
    "h": {
-    "en": "Cronos and XDC: only validator signatures change → no protection for holders, stage 1",
+    "en": "Cronos and XDC: only validator signatures change → holders' keys unchanged, stage 1",
     "zh": "Cronos、XDC：只改验证者签名 → 不算持币人的保护，1 档"
    },
    "body": [
