@@ -267,7 +267,7 @@ TEXT = {
            'method_title': 'How we rate post-quantum readiness · Post-Quantum Blockchains',
            'method_desc': 'The six stages, the rating rules, the network checks with their thresholds, the algorithm labels, the evidence grades and every data field with its source and script.',
            'data_title': 'Data, API and embeds · Post-Quantum Blockchains',
-           'data_desc': 'Download the data, read it as a JSON API, embed a live badge or card for any chain, and see the license: CC BY-NC 4.0, free for commercial use with credit.',
+           'data_desc': 'Download the data, read it as a JSON API, embed a live badge or card for any chain, and see the license: CC BY-NC 4.0; quote our figures and charts with a credit, no permission needed.',
            'changes_title': 'This week in post-quantum blockchains · Post-Quantum Blockchains',
            'feed_title': 'This week in post-quantum blockchains',
            'feed_item': lambda a, b, n, m: f"{a} to {b}: {n} change{'' if n == 1 else 's'}, {'no stage changes' if m == 0 else str(m) + ' stage change' + ('' if m == 1 else 's')}",
@@ -292,7 +292,7 @@ TEXT = {
            'method_title': '评档方法 · 抗量子区块链进度表',
            'method_desc': '六个档位、评档规则、网络核查及其时限、算法标签、证据分级，以及每个数据字段的来源和脚本。',
            'data_title': '数据、接口和嵌入 · 抗量子区块链进度表',
-           'data_desc': '下载数据、按 JSON 接口读取、给任意一条链嵌入实时更新的徽章或卡片，以及授权说明：CC BY-NC 4.0，署名即可免费商用。',
+           'data_desc': '下载数据、按 JSON 接口读取、给任意一条链嵌入实时更新的徽章或卡片，以及授权说明：CC BY-NC 4.0；引用数字和图表，注明出处即可，不用申请。',
            'changes_title': '本周抗量子进展 · 抗量子区块链进度表',
            'feed_title': '本周抗量子进展',
            'feed_item': lambda a, b, n, m: f"{a} 至 {b}：本期 {n} 条变化，{'没有链调整档位' if m == 0 else f'{m} 条链调整了档位'}",
@@ -684,11 +684,13 @@ def meta_desc(text, lang):
 OG_IMAGE = {'en': 'og.png', 'zh': 'og-zh.png'}  # scripts/og_image.py renders both
 PAGES_DIR = 'data/pages'  # text pages (how to use the data, edge cases, ...): one JSON file each, built only when the file exists
 PAGE_GROUPS = ('updates', 'research', 'about')
+PAGE_FOOT = ('', 'about', 'data', 'cite')  # footer column: the menu group's own by default
 
 
 def text_pages():
     """Load data/pages/*.json. Each file: slug, group (menu group), nav/title/desc/lede as {en, zh}, optional updated (YYYY-MM-DD),
-    and sections: [{id, h: {en, zh}, body: [{p: {en, zh}} | {list: [{en, zh}, ...]} | {note: {en, zh}}]}]."""
+    and sections: [{id, h: {en, zh} (optional), body: [{p: {en, zh}, label: {en, zh} (optional, a bold run-in lead)} |
+    {list: [{en, zh}, ...]} | {note: {en, zh}}]}]. lede is optional. "{asof}" in any text becomes the data date."""
     out = []
     for f in sorted((ROOT / PAGES_DIR).glob('*.json')) if (ROOT / PAGES_DIR).is_dir() else []:
         doc = json.loads(f.read_text(encoding='utf-8'))
@@ -697,21 +699,44 @@ def text_pages():
         if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', slug) or slug in {'chains', 'zh', 'data', 'method', 'about', 'disclaimer', 'x', 'changes',
                                                                           'designers', 'official', 'assets', 'embed', 'badge', 'card'}:
             sys.exit(f'{where}: slug must be lowercase words joined by hyphens and not an existing page')
+        if doc.get('foot', '') not in PAGE_FOOT:
+            sys.exit(f'{where}: foot must be one of {", ".join(PAGE_FOOT[1:])}')
         if doc.get('group') not in PAGE_GROUPS:
             sys.exit(f'{where}: group must be one of {", ".join(PAGE_GROUPS)}')
         for k in ('nav', 'title', 'desc', 'lede'):
+            if k == 'lede' and k not in doc:
+                continue
             if not (isinstance(doc.get(k), dict) and doc[k].get('en') and doc[k].get('zh')):
                 sys.exit(f'{where}: {k} needs both en and zh')
         for i, sec in enumerate(doc.get('sections') or []):
-            if not re.fullmatch(r'[a-z0-9-]+', sec.get('id', '')) or not (sec.get('h') or {}).get('en') or not sec.get('body'):
-                sys.exit(f'{where}: section {i + 1} needs an id (lowercase, hyphens), a heading in en and zh, and a body')
+            if not re.fullmatch(r'[a-z0-9-]+', sec.get('id', '')) or ('h' in sec and not (sec['h'].get('en') and sec['h'].get('zh'))) or not sec.get('body'):
+                sys.exit(f'{where}: section {i + 1} needs an id (lowercase, hyphens), a body, and a heading in en and zh if it has one')
             for b in sec['body']:
-                if len(b) != 1 or next(iter(b)) not in ('p', 'list', 'note'):
-                    sys.exit(f'{where}: section {sec["id"]}: each body block is one of p, list, note')
+                kinds = set(b) - {'label'}
+                if len(kinds) != 1 or not kinds <= {'p', 'list', 'note'} or ('label' in b and 'p' not in b):
+                    sys.exit(f'{where}: section {sec["id"]}: each body block is one of p (with an optional label), list, note')
         if not doc.get('sections'):
             sys.exit(f'{where}: no sections')
+        if banned_words(json.dumps(doc, ensure_ascii=False)):
+            sys.exit(f'{where}: banned word: {banned_words(json.dumps(doc, ensure_ascii=False))}')
         out.append(doc)
     return out
+
+
+GLOSSARY = 'data/glossary.json'  # one-line explanations of terms, shown where each first appears on a page
+
+
+def glossary():
+    g = load(GLOSSARY)
+    if not g:
+        return []
+    for i, x in enumerate(g['terms']):
+        for k in ('term', 'def', 'match'):
+            if not (isinstance(x.get(k), dict) and x[k].get('en') and x[k].get('zh')):
+                sys.exit(f'{GLOSSARY}: term {i + 1} needs {k} in en and zh')
+        if banned_words(json.dumps(x, ensure_ascii=False)):
+            sys.exit(f'{GLOSSARY}: term {i + 1} uses a banned word: {banned_words(json.dumps(x, ensure_ascii=False))}')
+    return g['terms']
 
 
 def page_text(x, lang):
@@ -873,7 +898,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=())
     for d in tpages:
         lines.append(f"- [{d['nav']['en']}]({ORIGIN + base}{d['slug']}/): {d['desc']['en']}")
     lines += ['',
-             '## Data (CC BY-NC 4.0; free commercial use with the credit, see LICENSE)',
+             '## Data (CC BY-NC 4.0; quote figures and charts with a credit, no permission needed; republishing the dataset has conditions, see LICENSE)',
              f'- [chains.csv]({ORIGIN + base}data/chains.csv): one row per chain: stage, algorithm, default signature (post-quantum or classical), standard status per scheme '
              f'(nist_standard, nist_selected, variant_not_reviewed, stateful_hash_based, own_construction, none), publicly_broken_parameters (yes when keys made before an upgrade use publicly broken parameters and nodes still verify them so their coins can move), NIST security level, coverage '
              f'(default, opt-in, testnet, none), how existing coins move (migration), audit of the post-quantum code, '
@@ -1184,6 +1209,7 @@ def main():
     EXTRA.update({k: getattr(args, k) for k in EXTRA})
     people, tl = load(EXTRA['people']), load(EXTRA['timeline'])
     tpages = text_pages()
+    gloss = glossary()
     people = people and people_view(people, load(EXTRA_LABELS['people']))
     tl = tl and timeline_view(tl, load(EXTRA_LABELS['timeline']))
     econ_vocab = (load(EXTRA['econ'], None) or {}).get('vocab')
@@ -1235,7 +1261,8 @@ def main():
                   'has_changes': bool(changes), 'data_url': REPO + '/tree/main/data', 'chain_count': len(views),
                   'release': release, 'examples': examples, 'site_url': ORIGIN + path_for(lang, ''), 'site_root': ORIGIN + path_for('en', ''),
                   'asof': asof, 'method': method_versions[-1]['version'], 'extra': {'designers': bool(people), 'official': bool(tl),
-                            'pages': [{'slug': d['slug'], 'group': d['group'], 'nav': page_text(d['nav'], lang)} for d in tpages]}, 'econ_vocab': econ_vocab}
+                            'pages': [{'slug': d['slug'], 'group': d['group'], 'foot': d.get('foot', ''), 'nav': page_text(d['nav'], lang)} for d in tpages]}, 'econ_vocab': econ_vocab,
+                  'gloss': [{'t': x['term'][lang], 'd': x['def'][lang], 'm': x['match'][lang]} for x in gloss]}
         home = dict(common, page='home', xs=xs, head=head, chains=[home_view(v, lang) for v in views], months=months, events=events)
         ld = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': t['brand'],
               'description': t['home_desc'].format(n=len(views)), 'url': ORIGIN + path_for(lang, ''),
@@ -1258,7 +1285,7 @@ def main():
         pages.append((lang, 'about/', dict(common, page='about', chains=[]), t['about_title'], t['about_desc'], None))
         pages.append((lang, 'disclaimer/', dict(common, page='disclaimer', chains=[]), t['disc_title'], t['disc_desc'], None))
         for doc in tpages:
-            d = page_text(doc, lang)
+            d = json.loads(json.dumps(page_text(doc, lang), ensure_ascii=False).replace('{asof}', asof))
             pages.append((lang, doc['slug'] + '/', dict(common, page='prose', chains=[], doc=d), d['title'] + t['title_tail'], d['desc'], None))
         if people:
             pages.append((lang, 'designers/', dict(common, page='designers', chains=[], people=people), t['dz_title_t'], t['dz_desc'], None))

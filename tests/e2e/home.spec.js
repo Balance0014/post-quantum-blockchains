@@ -116,8 +116,11 @@ test.describe('Home', () => {
   });
 
   test('Filters: pressing one narrows the table to its count (consensus and issuance included)', async ({ page, phone }) => {
+    // consensus and issuance sit under "More filters"
+    const more = async () => { const d = page.locator('details.moref'); if (!(await d.evaluate((x) => x.open))) await d.locator('summary').click(); };
     for (const k of ['cons', 'issue']) {
       await openFilters(page, phone);
+      await more();
       // the smallest group of this filter that has chains, so every matching row fits before "Show all"
       const opts = await page.locator(`.fbtn[data-k="${k}"]:not([data-v=""])`).evaluateAll((bs) => bs.map((b) => ({ v: b.dataset.v, n: +b.querySelector('.n').textContent })).filter((o) => o.n > 0));
       test.skip(!opts.length, `no ${k} filter on this build`);
@@ -131,6 +134,7 @@ test.describe('Home', () => {
       await expect(rows(page)).toHaveCount(o.n);
       // back to every chain
       await openFilters(page, phone);
+      await more();
       await page.locator(`.fbtn[data-k="${k}"][data-v=""]`).click();
       await closeFilters(page, phone);
       await expect.poll(() => rows(page).count()).toBeGreaterThan(o.n);

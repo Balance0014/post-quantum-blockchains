@@ -1,0 +1,443 @@
+{
+ "source": "github运营/抗量子平台/网站文字_2026-12-02.md §2",
+ "terms": [
+  {
+   "term": {
+    "en": "post-quantum signature",
+    "zh": "抗量子签名"
+   },
+   "def": {
+    "en": "A digital signature that, as far as anyone knows today, a large quantum computer could not forge.",
+    "zh": "一种数字签名，按目前所知，即使有足够大的量子计算机也伪造不了。"
+   },
+   "match": {
+    "en": [
+     "post-quantum signatures",
+     "post-quantum signature"
+    ],
+    "zh": [
+     "抗量子签名"
+    ]
+   }
+  },
+  {
+   "term": {
+    "en": "Shor's algorithm",
+    "zh": "Shor 算法"
+   },
+   "def": {
+    "en": "A quantum algorithm that lets a large enough quantum computer work out a private key from its public key, breaking today's elliptic-curve signatures.",
+    "zh": "一种量子算法：足够大的量子计算机用它能从公钥算出私钥，现在主流的椭圆曲线签名都会被它破解。"
+   },
+   "match": {
+    "en": [
+     "Shor's algorithm",
+     "Shor’s algorithm"
+    ],
+    "zh": [
+     "Shor 算法"
+    ]
+   }
+  },
+  {
+   "term": {
+    "en": "ECDSA · secp256k1",
+    "zh": "ECDSA · secp256k1"
+   },
+   "def": {
+    "en": "The signature scheme Bitcoin and Ethereum use today; secp256k1 is the elliptic curve it runs on. Not post-quantum.",
+    "zh": "比特币和以太坊现在用的签名方案；secp256k1 是它用的椭圆曲线。不抗量子。"
+   },
+   "match": {
+    "en": [
+     "ECDSA",
+     "secp256k1"
+    ],
+    "zh": [
+     "ECDSA",
+     "secp256k1"
+    ]
+   }
+  },
+  {
+   "term": {
+    "en": "Schnorr",
+    "zh": "Schnorr"
+   },
+   "def": {
+    "en": "Another elliptic-curve signature, used by Bitcoin's Taproot among others. Not post-quantum.",
+    "zh": "比特币 Taproot 等使用的另一种椭圆曲线签名。不抗量子。"
+   },
+   "match": {
+    "en": [
+     "Schnorr"
+    ],
+    "zh": [
+     "Schnorr"
+    ]
+   }
+  },
+  {
+   "term": {
+    "en": "Ed25519",
+    "zh": "Ed25519"
+   },
+   "def": {
+    "en": "The elliptic-curve signature used by Solana, Cardano and others. Not post-quantum.",
+    "zh": "Solana、Cardano 等使用的椭圆曲线签名。不抗量子。"
+   },
+   "match": {
+    "en": [
+     "Ed25519"
+    ],
+    "zh": [
+     "Ed25519"
+    ]
+   }
+  },
+  {
+   "term": {
+    "en": "ML-DSA (Dilithium)",
+    "zh": "ML-DSA（Dilithium）"
+   },
+   "def": {
+    "en": "A lattice-based signature NIST made a standard in 2024 (FIPS 204), developed from CRYSTALS-Dilithium.",
+    "zh": "NIST 2024 年定为正式标准（FIPS 204）的格密码签名，由 CRYSTALS-Dilithium 演变而来。"
+   },
+   "match": {
+    "en": [
+     "ML-DSA",
+     "Dilithium"
+    ],
+    "zh": [
+     "ML-DSA",
+     "Dilithium"
+    ]
+   }
+  },
+  {
+   "term": {
+    "en": "Falcon · FN-DSA",
+    "zh": "Falcon · FN-DSA"
+   },
+   "def": {
+    "en": "A lattice-based signature selected by NIST, with shorter signatures than ML-DSA; its standard, FIPS 206 (FN-DSA), is not final yet.",
+    "zh": "NIST 选定的格密码签名，签名比 ML-DSA 短；正式标准 FIPS 206（名称 FN-DSA）还没定稿。"
+   },
+   "match": {
+    "en": [
+     "Falcon",
+     "FN-DSA"
+    ],
+    "zh": [
+     "Falcon",
+     "FN-DSA"
+    ]
+   }
+  },
+  {
+   "term": {
+    "en": "SLH-DSA (SPHINCS+)",
+    "zh": "SLH-DSA（SPHINCS+）"
+   },
+   "def": {
+    "en": "A hash-based signature NIST made a standard in 2024 (FIPS 205); it relies only on hash functions and has large signatures.",
+    "zh": "NIST 2024 年定为正式标准（FIPS 205）的哈希签名，只依赖哈希函数，签名较大。"
+   },
+   "match": {
+    "en": [
+     "SLH-DSA",
+     "SPHINCS+"
+    ],
+    "zh": [
+     "SLH-DSA",
+     "SPHINCS+"
+    ]
+   }
+  },
+  {
+   "term": {
+    "en": "XMSS · WOTS+",
+    "zh": "XMSS · WOTS+"
+   },
+   "def": {
+    "en": "Stateful hash-based signatures. A WOTS+ key signs only once; XMSS combines many such keys to sign many times. The signer must track which keys are used, or keys can leak.",
+    "zh": "有状态的哈希签名：WOTS+ 一把密钥只能签一次，XMSS 把很多把组合起来签多次，签名方必须记住哪些用过，否则会泄露密钥。"
+   },
+   "match": {
+    "en": [
+     "XMSS",
+     "WOTS+"
+    ],
+    "zh": [
+     "XMSS",
+     "WOTS+"
+    ]
+   }
+  },
+  {
+   "term": {
+    "en": "lattice-based",
+    "zh": "格密码"
+   },
+   "def": {
+    "en": "Cryptography whose security rests on hard problems in mathematical lattices; ML-DSA and Falcon are lattice-based.",
+    "zh": "建立在「格」上的数学难题之上的一类密码，ML-DSA 和 Falcon 属于这一类。"
+   },
+   "match": {
+    "en": [
+     "lattice-based",
+     "Lattice-based"
+    ],
+    "zh": [
+     "格密码"
+    ]
+   }
+  },
+  {
+   "term": {
+    "en": "hash-based",
+    "zh": "哈希签名"
+   },
+   "def": {
+    "en": "Signatures whose security rests only on hash functions, such as SLH-DSA and XMSS; usually seen as the most conservative choice.",
+    "zh": "只依赖哈希函数的一类签名，SLH-DSA 和 XMSS 属于这一类，一般被看作最保守的选择。"
+   },
+   "match": {
+    "en": [
+     "hash-based",
+     "Hash-based"
+    ],
+    "zh": [
+     "哈希签名"
+    ]
+   }
+  },
+  {
+   "term": {
+    "en": "NIST security category",
+    "zh": "NIST 强度等级"
+   },
+   "def": {
+    "en": "NIST's strength levels for post-quantum schemes, 1 to 5: level 1 is roughly as hard to break as AES-128, level 5 roughly as hard as AES-256.",
+    "zh": "NIST 给抗量子方案定的 1 到 5 级强度：1 级大致相当于破解 AES-128 的难度，5 级大致相当于 AES-256。"
+   },
+   "match": {
+    "en": [
+     "NIST security category",
+     "NIST security level",
+     "security category"
+    ],
+    "zh": [
+     "强度等级"
+    ]
+   }
+  },
+  {
+   "term": {
+    "en": "exposed public key",
+    "zh": "公钥暴露"
+   },
+   "def": {
+    "en": "A public key that is already visible on chain, because the address is the key itself or the address has spent before. These are the coins a quantum computer could attack.",
+    "zh": "公钥已经出现在链上，比如地址本身就是公钥，或者这个地址花过钱；量子计算机能攻击的就是这类币。"
+   },
+   "match": {
+    "en": [
+     "exposed public keys",
+     "exposed public key",
+     "public key exposed",
+     "exposed keys"
+    ],
+    "zh": [
+     "公钥暴露",
+     "暴露的公钥",
+     "公钥已暴露"
+    ]
+   }
+  },
+  {
+   "term": {
+    "en": "P2MR (BIP-360)",
+    "zh": "P2MR（BIP-360）"
+   },
+   "def": {
+    "en": "A new Bitcoin output type from BIP-360 (pay to Merkle root) that keeps the public key hidden while coins sit; it adds no post-quantum signature.",
+    "zh": "比特币提案 BIP-360 里的新输出类型（付款给默克尔根），币存着时不暴露公钥；它本身不带抗量子签名。"
+   },
+   "match": {
+    "en": [
+     "P2MR"
+    ],
+    "zh": [
+     "P2MR"
+    ]
+   }
+  },
+  {
+   "term": {
+    "en": "harvest now, decrypt later",
+    "zh": "先收集、后解密"
+   },
+   "def": {
+    "en": "Storing encrypted data today to decrypt once quantum computers can. For signatures, the matching risk is that any public key already published could later yield its private key.",
+    "zh": "先把今天的加密数据存下来，等量子计算机成熟再解密。放到签名上，对应的风险是：公钥一旦公开，将来就可能被算出私钥。"
+   },
+   "match": {
+    "en": [
+     "harvest now, decrypt later",
+     "Harvest now, decrypt later",
+     "harvest-now-decrypt-later"
+    ],
+    "zh": [
+     "先收集、后解密",
+     "先收集后解密"
+    ]
+   }
+  },
+  {
+   "term": {
+    "en": "CNSA 2.0",
+    "zh": "CNSA 2.0"
+   },
+   "def": {
+    "en": "The NSA's 2022 algorithm requirements: US national security systems are to complete the move to quantum-resistant algorithms by 2035.",
+    "zh": "美国国家安全局 2022 年发布的算法要求：美国国家安全系统要在 2035 年前完成向抗量子算法的迁移。"
+   },
+   "match": {
+    "en": [
+     "CNSA 2.0"
+    ],
+    "zh": [
+     "CNSA 2.0"
+    ]
+   }
+  },
+  {
+   "term": {
+    "en": "testnet · mainnet",
+    "zh": "测试网 · 主网"
+   },
+   "def": {
+    "en": "A testnet is for developers to try things and its coins have no value; mainnet is the network where real money moves.",
+    "zh": "测试网给开发者试用，上面的币没有价值；主网是真实资金在跑的网络。"
+   },
+   "match": {
+    "en": [
+     "testnet",
+     "mainnet",
+     "Testnet",
+     "Mainnet"
+    ],
+    "zh": [
+     "测试网",
+     "主网"
+    ]
+   }
+  },
+  {
+   "term": {
+    "en": "mainnet opt-in",
+    "zh": "主网可自选"
+   },
+   "def": {
+    "en": "Holders can choose post-quantum protection for their coins on mainnet, but it is not the default.",
+    "zh": "持币人可以在主网上自己选择让币受抗量子签名保护，但默认还不是。"
+   },
+   "match": {
+    "en": [
+     "mainnet opt-in",
+     "Mainnet opt-in"
+    ],
+    "zh": [
+     "主网可自选",
+     "主网可选用"
+    ]
+   }
+  },
+  {
+   "term": {
+    "en": "post-quantum native",
+    "zh": "抗量子原生"
+   },
+   "def": {
+    "en": "A chain whose current mainnet has used post-quantum signatures by default since genesis.",
+    "zh": "当前主网从创世起就默认使用抗量子签名的链。"
+   },
+   "match": {
+    "en": [
+     "post-quantum native",
+     "Post-quantum native"
+    ],
+    "zh": [
+     "抗量子原生"
+    ]
+   }
+  },
+  {
+   "term": {
+    "en": "BIP · EIP · CIP · KIP · ZIP",
+    "zh": "BIP · EIP · CIP · KIP · ZIP"
+   },
+   "def": {
+    "en": "The numbered improvement proposals of Bitcoin, Ethereum, Cardano, Kaspa and Zcash.",
+    "zh": "各链官方改进提案的编号：比特币、以太坊、Cardano、Kaspa、Zcash。"
+   },
+   "match": {
+    "en": [
+     "BIP",
+     "EIP",
+     "CIP",
+     "KIP",
+     "ZIP"
+    ],
+    "zh": [
+     "BIP",
+     "EIP",
+     "CIP",
+     "KIP",
+     "ZIP"
+    ]
+   }
+  },
+  {
+   "term": {
+    "en": "problem statement (CPS)",
+    "zh": "问题陈述"
+   },
+   "def": {
+    "en": "A Cardano document type that describes a problem without specifying a protocol change.",
+    "zh": "Cardano 提案库里的一类文件，只描述问题，不提出具体的协议改动。"
+   },
+   "match": {
+    "en": [
+     "problem statements",
+     "problem statement",
+     "CPS"
+    ],
+    "zh": [
+     "问题陈述"
+    ]
+   }
+  },
+  {
+   "term": {
+    "en": "STARK",
+    "zh": "STARK"
+   },
+   "def": {
+    "en": "A zero-knowledge proof that relies only on hash functions and is generally considered quantum-resistant.",
+    "zh": "一种只依赖哈希函数的零知识证明，一般认为能抵御量子计算机。"
+   },
+   "match": {
+    "en": [
+     "STARK",
+     "STARKs"
+    ],
+    "zh": [
+     "STARK"
+    ]
+   }
+  }
+ ]
+}

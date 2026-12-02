@@ -125,8 +125,8 @@ const UI = {
     foot_fix: "The data lives on GitHub. Spot an error, or know a newer milestone? Open a correction with a primary source. We reply within 2 days, and a review decision usually comes within 3 days.",
     foot_btn_fix: "Report an error", foot_btn_submit: "Submit a project", foot_btn_repo: "Open the repository",
     foot_fine: "A tracker, not a forecast. It rates only what is already live, never predicts when today's cryptography might be broken, and says nothing about prices. Stages are never paid for. Data and scripts are public, so anyone can check them.",
-    foot_cite: (v, d) => `Version ${v}, ${d}. Data CC BY-NC 4.0 (free commercial use with credit), scripts MIT.`, foot_cite_link: "How to cite", foot_log: "Changelog",
-    how_h: "How we rate", toc: "On this page", tp_updated: (d) => `Last updated ${d}`,
+    foot_cite: (v, d) => `Version ${v}, ${d}. Data CC BY-NC 4.0, scripts MIT.`, foot_cite_link: "How to cite", foot_log: "Changelog",
+    how_h: "How we rate", toc: "On this page", gl_h: "Glossary", gl_p: "Each term explains itself the first time it appears on a page: hover over it, or tap it on a phone.", gl_cols: ["Term", "In one line"], ec_more: "how we rate the hard ones", tp_updated: (d) => `Last updated ${d}`,
     nav_overview: "Overview", nav_timeline: "Timeline", nav_data: "Data & AI", nav_contact: "Contact",
     nav_about: "About", nav_disc: "Disclaimer", brand_name: "Post-Quantum Blockchains",
     nav_designers: "Signature designers", nav_official: "Official timeline", f_h2: "Reference and data",
@@ -166,7 +166,7 @@ const UI = {
     of_terms_h: "Terms used on this page", of_checked: (d) => `Every quote checked word for word against the original on ${d}.`,
     asof: (a) => `Data as of ${a}`, asof_net: (n) => `network data checked ${n}`, asof_src: "each chain page shows when its sources were checked", asof_more: "About the dates",
     f_h: ["About", "Data", "Corrections", "Cite and license"], f_contact: "Contact", f_api: "Data, API and embeds", f_csv: "All chains (CSV)", f_hist: "Rating history (CSV)",
-    f_dv: (v) => `Data version v${v}`, f_mv: (v) => `Method v${v}`, f_fixlog: "Correction log", f_repo: "Source on GitHub", f_lic: "License", f_terms: "Data CC BY-NC 4.0 (free commercial use with credit), scripts MIT.",
+    f_dv: (v) => `Data version v${v}`, f_mv: (v) => `Method v${v}`, f_fixlog: "Correction log", f_repo: "Source on GitHub", f_lic: "License", f_terms: "Quote our figures and charts with a credit, no permission needed · Republishing the dataset has conditions", f_use: "How to use our data",
     fig_asof: (d) => `data as of ${d}`,
     hot_l: "Largest coins", hot_more: "All chains",
     hold_today: "Where holders stand today", hold_signal: "The signal to watch", hold_action: "Do holders need to act now?",
@@ -176,7 +176,7 @@ const UI = {
     ab_title: "About this tracker", ab_lede: "Who builds it, how chains are rated, who checks the work, how it is paid for, what the author discloses and how to reach us.",
     ab_who_h: "Who builds it", ab_how_h: "How chains are rated", ab_how: (v) => `Every chain gets a stage from 0 to 5 under published rules (method v${v}). Only primary sources set a stage: running code, releases, chain data and official proposal repositories. Plans and announcements are shown, never rated.`,
     ab_review_h: "Who checks the work", ab_review: "The maintainer sets every stage. Before a stage changes, its primary sources are checked again in a separate pass, with AI tools helping to read them. Every change is a public commit, and each chain page lists its rating history with the reason and the source.",
-    ab_money_h: "Funding", ab_disc_h: "Disclosure", ab_disc: "[To be confirmed: the author's holdings disclosure.]", ab_disc_rule: "No project can pay to be listed or to change its stage.",
+    ab_money_h: "Funding", ab_disc_h: "Disclosure", ab_disc: "The author holds coins of some of the projects rated here. Stages follow only the published rules and primary sources, whether or not the author holds the coin.", ab_disc_rule: "No project can pay to be listed or to change its stage.",
     ab_contact_h: "Contact", ab_public: "Corrections, listing requests and questions go through GitHub Issues, using the issue forms, so every answer stays on the record.", ab_private: "To report a security problem with the site or the data pipeline privately, use GitHub's private vulnerability reporting; only the maintainers see the report.", ab_private_l: "Report a vulnerability privately",
     ds_title: "Disclaimer", ds_lede: "Please read this before you rely on anything on this site.",
     ds: [["Not investment advice", "Nothing here is advice to acquire, hold or dispose of any asset. The site says nothing about prices or returns."], ["Not a security rating", "A stage records which post-quantum signatures a chain offers on mainnet today and how far its work has gone. It does not rate a chain's overall security, its code quality or the risk of holding its coins."], ["No forecast", "No one can say when a quantum computer could break today's signatures, and this site does not predict it."], ["Accuracy and dates", "Every claim links to its source and carries the date it was checked. Sources change after that date, and we can make mistakes. Check the primary source before you act on a claim."], ["Corrections", "Anyone can report an error with a primary source. We reply within 2 days, and a review decision usually comes within 3 days. Every stage change is recorded with its reason and source."], ["Links to other sites", "Links lead to sites we do not control. We are not responsible for their content or for changes made after we checked them."], ["No warranty", "The data and the site are provided as they are, without warranty of any kind. To the extent the law allows, the author is not liable for any loss from using them."]],
@@ -199,7 +199,7 @@ const UI = {
     data_dl_h: "Download", data_files: { "chains.csv": "One row per chain, for spreadsheets", "chains.json": "Every chain with its stage, evidence and milestones", "network.json": "The latest weekly network check", "sources.json": "Pinned primary sources" },
     data_ai_h: "For AI assistants", data_ai_p: "llms.txt lists every page and data file in plain text, so AI assistants and AI search can read the tracker and cite the right page.",
     data_llms: "Pages, data files and every chain's stage", data_cite_h: "How to cite", copy: "Copy", copied: "Copied",
-    data_lic: "Data CC BY-NC 4.0, free for commercial use with the credit shown. Scripts MIT.",
+    data_lic: "Quote our figures and charts with a credit, no permission needed. Republishing the dataset has conditions.",
     ct_h: "Contact us", ct_lede: "Corrections, listing requests and questions go through GitHub Issues, so every answer stays on the record; a security problem with the site or the data pipeline can be reported privately.",
     ct: [["Report an error", "GitHub issue, with a primary source"], ["Submit a project", "GitHub issue form"], ["Ask a question", "GitHub issue"], ["Report a vulnerability", "Private, through GitHub"], ["Follow updates", "X · @balance0014"]],
     ct_reply: "We reply within 2 days, and a review decision usually comes within 3 days.",
@@ -349,8 +349,8 @@ const UI = {
     foot_fix: "数据公开在 GitHub 上。发现错误，或掌握更新的进展？请附上原始出处提交纠错。我们 2 天内回复，审核结果一般 3 天内给出。",
     foot_btn_fix: "报错", foot_btn_submit: "申请收录", foot_btn_repo: "打开代码库",
     foot_fine: "本站是进度追踪，不做预测：只按已经上线的内容评档，不预测量子计算机何时能破解现有密码，也不评论币价。档位不能花钱买。数据和脚本全部公开，谁都可以复核。",
-    foot_cite: (v, d) => `版本 ${v}，${d}。数据采用 CC BY-NC 4.0 许可（署名后可免费商用），脚本采用 MIT 许可。`, foot_cite_link: "如何引用", foot_log: "更新记录",
-    how_h: "如何评档", toc: "本页目录", tp_updated: (d) => `更新于 ${d}`,
+    foot_cite: (v, d) => `版本 ${v}，${d}。数据采用 CC BY-NC 4.0 许可，脚本采用 MIT 许可。`, foot_cite_link: "如何引用", foot_log: "更新记录",
+    how_h: "如何评档", toc: "本页目录", gl_h: "术语表", gl_p: "每个术语在一页里第一次出现时都带解释：电脑上把鼠标移上去，手机上点一下。", gl_cols: ["术语", "一句话解释"], ec_more: "难判的几条，我们怎么判", tp_updated: (d) => `更新于 ${d}`,
     nav_overview: "总览", nav_timeline: "时间线", nav_data: "数据与 AI", nav_contact: "联系",
     nav_about: "关于我们", nav_disc: "免责声明", brand_name: "抗量子区块链进度表",
     nav_designers: "签名算法设计者", nav_official: "官方时间线", f_h2: "资料和数据",
@@ -390,7 +390,7 @@ const UI = {
     of_terms_h: "本页用到的词", of_checked: (d) => `每条原话都于 ${d} 对照原文逐字核对。`,
     asof: (a) => `数据截至 ${a}`, asof_net: (n) => `网络数据核对于 ${n}`, asof_src: "各链出处的核对日期见各自页面", asof_more: "日期说明",
     f_h: ["关于", "数据", "纠错", "引用和许可"], f_contact: "联系我们", f_api: "数据、接口和嵌入", f_csv: "全部链（CSV）", f_hist: "评级历史（CSV）",
-    f_dv: (v) => `数据版本 v${v}`, f_mv: (v) => `方法 v${v}`, f_fixlog: "纠错记录", f_repo: "GitHub 代码库", f_lic: "许可", f_terms: "数据采用 CC BY-NC 4.0 许可（署名后可免费商用），脚本采用 MIT 许可。",
+    f_dv: (v) => `数据版本 v${v}`, f_mv: (v) => `方法 v${v}`, f_fixlog: "纠错记录", f_repo: "GitHub 代码库", f_lic: "许可", f_terms: "引用数字和图表，注明出处即可，不用申请 · 整份数据转载另有条件", f_use: "怎么使用我们的数据",
     fig_asof: (d) => `数据截至 ${d}`,
     hot_l: "市值最大的币", hot_more: "全部链",
     hold_today: "持币人今天的处境", hold_signal: "要看的信号", hold_action: "现在需不需要动作",
@@ -400,7 +400,7 @@ const UI = {
     ab_title: "关于这份进度表", ab_lede: "谁在做、怎么评档、谁在复核、资金从哪来、作者的利益披露，以及怎么联系我们。",
     ab_who_h: "谁在做", ab_how_h: "怎么评档", ab_how: (v) => `每条链按公开规则（方法 v${v}）评 0 到 5 档。只有原始出处能定档：在跑的代码、发布版本、链上数据和官方提案库。计划和公告只展示，不评档。`,
     ab_review_h: "谁在复核", ab_review: "每个档位由作者评定。改档之前，会另做一轮原始出处核对，用 AI 工具辅助阅读。每次改动都是公开提交，每个链页都列出评级历史，附原因和出处。",
-    ab_money_h: "资金来源", ab_disc_h: "利益披露", ab_disc: "【待定：作者持仓披露】", ab_disc_rule: "任何项目都不能花钱收录或改档。",
+    ab_money_h: "资金来源", ab_disc_h: "利益披露", ab_disc: "作者持有本站评过的部分项目的币。档位只按公开规则和原始出处评定，和作者持不持有无关。", ab_disc_rule: "任何项目都不能花钱收录或改档。",
     ab_contact_h: "联系我们", ab_public: "纠错、申请收录和提问都走 GitHub Issues，用现成的表单提交，每条回复都留有记录。", ab_private: "网站或数据流程的漏洞请通过 GitHub 的私密漏洞报告提交，报告只有维护者能看到。", ab_private_l: "私密报告漏洞",
     ds_title: "免责声明", ds_lede: "使用本站任何内容之前，请先读完这一页。",
     ds: [["不是投资建议", "本站任何内容都不是关于取得、持有或处置任何资产的建议，也不评论价格或收益。"], ["不是对链的整体评级", "档位只记录一条链今天在主网上提供哪些抗量子签名、相关工作进展到哪一步，不评价这条链的整体可靠性、代码质量或持币风险。"], ["不做预测", "没有人能说清量子计算机何时能破解现有签名，本站不做预测。"], ["准确性和日期", "每条说法都链接出处，并标明核对日期。核对之后出处可能变化，我们也可能出错。依据某条说法行动之前，请先看原始出处。"], ["纠错", "任何人都可以附上原始出处报错。我们 2 天内回复，审核结果一般 3 天内给出。每次改档都记录原因和出处。"], ["外部链接", "外部链接指向我们无法控制的网站，我们不对其内容，或核对之后发生的变化负责。"], ["不作任何保证", "数据和网站按现状提供，不作任何明示或默示的保证。在法律允许的范围内，作者不对使用本站造成的任何损失负责。"]],
@@ -423,7 +423,7 @@ const UI = {
     data_dl_h: "下载", data_files: { "chains.csv": "每条链一行，可用表格软件打开", "chains.json": "每条链的档位、依据和里程碑", "network.json": "最近一次每周网络巡查", "sources.json": "固定版本的原始出处" },
     data_ai_h: "给 AI 助手", data_ai_p: "llms.txt 用纯文本列出全部页面和数据文件，方便 AI 助手和 AI 搜索读取本站、引用正确的页面。",
     data_llms: "页面、数据文件和每条链的档位", data_cite_h: "如何引用", copy: "复制", copied: "已复制",
-    data_lic: "数据采用 CC BY-NC 4.0 许可，按要求署名即可免费商用；脚本采用 MIT 许可。",
+    data_lic: "引用数字和图表，注明出处即可，不用申请；整份数据转载另有条件。",
     ct_h: "联系我们", ct_lede: "纠错、申请收录和提问都走 GitHub Issues，每条回复都留有记录；网站或数据流程的漏洞可以私下报告。",
     ct: [["报错", "GitHub issue，请附原始出处"], ["申请收录", "GitHub issue 表单"], ["提问", "GitHub issue"], ["报告漏洞", "通过 GitHub 私下提交"], ["关注更新", "X · @balance0014"]],
     ct_reply: "我们 2 天内回复，审核结果一般 3 天内给出。",
@@ -542,7 +542,7 @@ Object.assign(UI.zh, {
 });
 /* data page, embeds and license: strings kept together so both languages stay in step */
 Object.assign(UI.en, {
-  dp_eyebrow: "Data & AI", dp_h: "Data, API and embeds", dp_lede: "Everything on this site is public: download the files, read them as a JSON API, or embed a live badge or card for any chain. Free for commercial use when you show the credit.",
+  dp_eyebrow: "Data & AI", dp_h: "Data, API and embeds", dp_lede: "Everything on this site is public: download the files, read them as a JSON API, or embed a live badge or card for any chain. Quote our figures and charts with a credit, no permission needed.",
   dp_toc: [["files", "Download"], ["api", "API"], ["fields", "Fields"], ["embed", "Embed"], ["license", "License"], ["cite", "Cite"]],
   api_h: "API", api_p: "Plain JSON files on GitHub Pages: no key, no rate limit beyond GitHub's own, and open to any website (CORS is allowed). They are rebuilt from the data on every update.",
   api_cols: ["Request", "Returns"],
@@ -560,13 +560,13 @@ Object.assign(UI.en, {
   lic_icons: "Chain icons are each project's own mark in its own colours, copied from the project's GitHub organization or a logo file it publishes (data/icons.json gives the source of each); their copyright stays with each project. A chain without a clear source shows no icon.",
   charts_h: "Charts",
   emb_page_h: "Embed this chain", emb_page_p: "Put this chain's live badge or card in a README or on a website. It updates itself and carries the credit.", emb_more: "More embeds and the license",
-  lic_h: "License", lic_p: "Data, charts and text: CC BY-NC 4.0 from version 0.5.0. Scripts: MIT. Commercial use is free when all three conditions are met:",
+  lic_h: "License", lic_p: "Data, charts and text: CC BY-NC 4.0 from version 0.5.0. Scripts: MIT. Quote our figures and charts with a credit, no permission needed. Republishing the dataset has conditions:",
   lic_list: ["Every screen that uses the data shows the credit below with both links, or the official badge or card. A credit only in a footer or an about page does not count.", "The check date is shown, and your copy is updated at least once a week.", "The use is registered in a “Used by” issue. Registered products are listed in the README."],
   lic_ask: "Ask in a GitHub issue", lic_credit: "Credit to show", lic_other: "Can't meet the conditions? Ask in a GitHub issue. Versions up to 0.4.0 stay under CC BY 4.0.", lic_reg: "Register a use", lic_full: "Full license",
   credit: "Data: Post-Quantum Blockchains, by Balance Zhao",
 });
 Object.assign(UI.zh, {
-  dp_eyebrow: "数据与 AI", dp_h: "数据、接口和嵌入", dp_lede: "本站的一切都公开：可以下载文件、按 JSON 接口读取，也可以给任意一条链嵌入实时更新的徽章或卡片。按要求署名即可免费商用。",
+  dp_eyebrow: "数据与 AI", dp_h: "数据、接口和嵌入", dp_lede: "本站的一切都公开：可以下载文件、按 JSON 接口读取，也可以给任意一条链嵌入实时更新的徽章或卡片。引用数字和图表，注明出处即可，不用申请。",
   dp_toc: [["files", "下载"], ["api", "接口"], ["fields", "字段"], ["embed", "嵌入"], ["license", "授权"], ["cite", "引用"]],
   api_h: "接口", api_p: "放在 GitHub Pages 上的纯 JSON 文件：不用密钥，除 GitHub 自身的限制外不限频，任何网站都能直接读取（允许跨域）。每次更新都按数据重新生成。",
   api_cols: ["请求", "返回内容"],
@@ -584,7 +584,7 @@ Object.assign(UI.zh, {
   lic_icons: "链的图标是各项目自己的标识和配色，取自项目的 GitHub 组织或项目自己发布的标识文件（每个图标的出处记录在数据文件里），版权归各项目；没有明确出处的链不放图标。",
   charts_h: "图表",
   emb_page_h: "嵌入这条链", emb_page_p: "把这条链的实时徽章或卡片放进 README 或网站。它会自动更新，并且自带署名。", emb_more: "更多嵌入方式和授权说明",
-  lic_h: "授权", lic_p: "从 0.5.0 版起，数据、图表和文字采用 CC BY-NC 4.0，脚本采用 MIT。满足下面三个条件即可免费商用：",
+  lic_h: "授权", lic_p: "从 0.5.0 版起，数据、图表和文字采用 CC BY-NC 4.0，脚本采用 MIT。引用数字和图表，注明出处即可，不用申请；整份数据转载另有条件：",
   lic_list: ["用到数据的每一屏都显示下面这条带两个链接的署名，或者直接用官方徽章或卡片。只放在页脚或「关于」页不算。", "标出核对日期，并且至少每周同步一次。", "开一个「Used by」issue 登记用途，登记过的产品会列在 README 里。"],
   lic_ask: "在 GitHub issue 里联系", lic_credit: "要显示的署名", lic_other: "做不到这些条件？请在 GitHub issue 里联系。0.4.0 及更早的版本仍按 CC BY 4.0。", lic_reg: "登记用途", lic_full: "完整授权条款",
   credit: "数据来源：Post-Quantum Blockchains，作者 Balance Zhao",
@@ -917,18 +917,20 @@ function chrome(view) {
   const ext = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`;
   const loc = (u, t) => `<a href="${u}">${esc(t)}</a>`;
   const [h1, h2, h3, h4] = L("f_h");
-  const tp = (g) => tpages(g).map((x) => loc(href(x.slug + "/"), x.nav));
+  /* text pages in the footer: by their "foot" column, else by menu group (updates → data, research → cite, about → about) */
+  const FOOT_OF = { updates: "data", research: "cite", about: "about" };
+  const tp = (col) => ((D.extra || {}).pages || []).filter((x) => (x.foot || FOOT_OF[x.group]) === col).map((x) => loc(href(x.slug + "/"), x.nav));
   const col = (h, links) => `<nav class="fcol mf" aria-label="${esc(h)}"><div class="mf-h"><h2>${esc(h)}</h2>${mfB(h)}</div><ul>${links.filter(Boolean).map((a) => `<li>${a}</li>`).join("")}</ul></nav>`;
   put("foot", `
     <div class="fcols">
       ${col(h1, [loc(href("about/"), L("nav_about")), loc(href("method/"), L("nav_method")), loc(href("disclaimer/"), L("nav_disc")), loc(href("about/") + "#contact", L("f_contact")), ...tp("about"), ext(URL_X, "X · @balance0014")])}
-      ${col(D.extra && (D.extra.designers || D.extra.official) ? L("f_h2") : h2, [D.extra && D.extra.official ? loc(href("official/"), L("nav_official")) : "", D.extra && D.extra.designers ? loc(href("designers/"), L("nav_designers")) : "", loc(href("data/"), L("f_api")), `<a href="${D.base}data/chains.csv">${esc(L("f_csv"))}</a>`, `<a href="${D.base}data/stage-history.csv">${esc(L("f_hist"))}</a>`, loc(href("x/"), L("nav_x")), loc(href("changes/"), L("nav_changes")), ...tp("updates"), `<a href="${D.base}llms.txt">llms.txt</a>`, `<span class="fver mono">${esc(L("f_dv")(D.release.data_version))}</span>`])}
+      ${col(D.extra && (D.extra.designers || D.extra.official) ? L("f_h2") : h2, [D.extra && D.extra.official ? loc(href("official/"), L("nav_official")) : "", D.extra && D.extra.designers ? loc(href("designers/"), L("nav_designers")) : "", loc(href("data/"), L("f_api")), `<a href="${D.base}data/chains.csv">${esc(L("f_csv"))}</a>`, `<a href="${D.base}data/stage-history.csv">${esc(L("f_hist"))}</a>`, loc(href("x/"), L("nav_x")), loc(href("changes/"), L("nav_changes")), ...tp("data"), `<a href="${D.base}llms.txt">llms.txt</a>`, `<span class="fver mono">${esc(L("f_dv")(D.release.data_version))}</span>`])}
       ${col(h3, [ext(URL_FIX, L("foot_btn_fix")), ext(URL_SUBMIT, L("foot_btn_submit")), ext(URL_LOG, L("f_fixlog")), ext(URL_ASK, L("ct")[2][0]), ext(URL_VULN, L("ab_private_l")), ext(REPO, L("f_repo"))])}
-      ${col(h4, [...tp("research"), loc(href("method/") + "#cite", L("foot_cite_link")), loc(href("data/") + "#license", L("f_lic")), loc(href("method/") + "#versions", L("mv_h")), ext(blob("CHANGELOG.md"), L("foot_log"))])}
+      ${col(h4, [...tp("cite"), loc(href("method/") + "#cite", L("foot_cite_link")), loc(href("data/") + "#license", L("f_lic")), loc(href("method/") + "#versions", L("mv_h")), ext(blob("CHANGELOG.md"), L("foot_log"))])}
     </div>
     <div class="fbase"><a class="brandline" href="${href("")}">${esc(L("brand_name"))}</a><span class="mono">${esc(L("asof")(fmtDate(D.asof)))} · ${esc(L("f_mv")(D.method))}</span></div>
     <p class="fine">${esc(L("foot_fine"))}</p>
-    <p class="fine">${esc(L("f_terms"))}</p>`);
+    <p class="fine">${esc(L("f_terms"))} · <a href="${href("use/")}">${esc(L("f_use"))}</a></p>`);
 }
 
 /* ---------- home ---------- */
@@ -2050,7 +2052,7 @@ function renderData() {
     <div class="snip"><div class="snip-h"><span>${esc(L("lic_credit"))}</span><button type="button" class="btn sm" data-copy="sn-credit">${esc(L("copy"))}</button></div><pre class="mono" id="sn-credit">${esc(snippets(first, embURLs(first.id), lang).credit)}</pre></div>
     <p>${esc(L("lic_other"))}</p>
     <p class="fine-note">${esc(L("lic_icons"))}</p>
-    <p class="row-btns"><a class="btn primary" href="${REPO}/issues/new?template=used-by.yml" target="_blank" rel="noopener">${esc(L("lic_reg"))} ↗</a><a class="btn" href="${blob("LICENSE")}" target="_blank" rel="noopener">${esc(L("lic_full"))} ↗</a><a class="btn" href="${REPO}/issues/new" target="_blank" rel="noopener">${esc(L("lic_ask"))} ↗</a></p>
+    <p class="row-btns"><a class="btn" href="${href("use/")}">${esc(L("f_use"))} →</a><a class="btn primary" href="${REPO}/issues/new?template=used-by.yml" target="_blank" rel="noopener">${esc(L("lic_reg"))} ↗</a><a class="btn" href="${blob("LICENSE")}" target="_blank" rel="noopener">${esc(L("lic_full"))} ↗</a><a class="btn" href="${REPO}/issues/new" target="_blank" rel="noopener">${esc(L("lic_ask"))} ↗</a></p>
     ${H("cite", L("data_cite_h"))}<p><code class="cite" id="cite-text">${esc(M.cite(D.release.version, D.asof, D.site_url))}</code></p>
     <p class="row-btns"><button type="button" class="btn" data-copy="cite-text">${esc(L("copy"))}</button><a class="btn" href="${blob("CITATION.cff")}" target="_blank" rel="noopener">CITATION.cff ↗</a></p>
     ${submitBox()}
@@ -2275,7 +2277,10 @@ function numbersHTML() {
 }
 function renderMethod() {
   chrome("method");
-  put("app", () => `<div class="page">${howHTML()}
+  const ec = ((D.extra || {}).pages || []).find((x) => x.slug === "edge-cases");
+  const gl = (D.gloss || []).length ? `<section class="layer how" id="terms"><div class="sec-h"><div class="h2row"><h2>${esc(L("gl_h"))}</h2></div><p>${esc(L("gl_p"))}</p></div>
+    <div class="tscroll"><table class="scale gl-t"><thead><tr><th scope="col">${esc(L("gl_cols")[0])}</th><th scope="col">${esc(L("gl_cols")[1])}</th></tr></thead><tbody>${D.gloss.map((g) => `<tr><th scope="row">${esc(g.t)}</th><td>${esc(g.d)}</td></tr>`).join("")}</tbody></table></div></section>` : "";
+  put("app", () => `<div class="page">${howHTML()}${ec ? `<p class="note-small ec-link"><a href="${href("edge-cases/")}">${esc(ec.nav)}${CO()}${esc(L("ec_more"))} →</a></p>` : ""}${gl}
     <div class="fixrow">${submitBox()}<section class="card fix"><p>${esc(L("foot_fix"))}</p><a class="btn" href="${URL_FIX}" target="_blank" rel="noopener">${esc(L("foot_btn_fix"))} ↗</a></section></div></div>`);
 }
 
@@ -2312,12 +2317,13 @@ function renderDisclaimer() {
 function renderProse() {
   const d = D.doc;
   chrome(d.slug);
-  const block = (b) => b.p ? `<p>${esc(b.p)}</p>` : b.list ? `<ul>${b.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="note-small">${esc(b.note)}</p>`;
-  const toc = d.sections.length > 2 ? `<nav class="toc" aria-label="${esc(L("toc"))}">${d.sections.map((x) => `<a href="#${x.id}">${esc(x.h)}</a>`).join("")}</nav>` : "";
+  const block = (b) => b.p ? `<p>${b.label ? `<b>${esc(b.label)}</b>${SEP(b.label)}` : ""}${esc(b.p)}</p>` : b.list ? `<ul>${b.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="note-small">${esc(b.note)}</p>`;
+  const heads = d.sections.filter((x) => x.h);
+  const toc = heads.length > 2 ? `<nav class="toc" aria-label="${esc(L("toc"))}">${heads.map((x) => `<a href="#${x.id}">${esc(x.h)}</a>`).join("")}</nav>` : "";
   put("app", () => `<div class="page"><section class="how"><article class="prose">
-    <span class="eyebrow">${esc(L("ng")[d.group])}</span><h1>${esc(d.title)}</h1><p class="lede">${esc(d.lede)}</p>
+    <span class="eyebrow">${esc(L("ng")[d.group])}</span><h1>${esc(d.title)}</h1>${d.lede ? `<p class="lede">${esc(d.lede)}</p>` : ""}
     ${d.updated ? `<p class="note-small mono">${esc(L("tp_updated")(fmtDate(d.updated)))}</p>` : ""}${toc}
-    ${d.sections.map((x) => `<h2 id="${x.id}">${esc(x.h)}</h2>${x.body.map(block).join("")}`).join("")}
+    ${d.sections.map((x) => `${x.h ? `<h2 id="${x.id}">${esc(x.h)}</h2>` : `<div id="${x.id}"></div>`}${x.body.map(block).join("")}`).join("")}
     <p class="note-small"><a href="${href("about/")}">${esc(L("nav_about"))} →</a> · <a href="${href("method/")}">${esc(L("nav_method"))} →</a></p>
   </article></section></div>`);
 }
@@ -2548,6 +2554,41 @@ const langA = document.getElementById("lang");
 langA.addEventListener("click", () => { langA.href = langA.getAttribute("href").split("#")[0] + TIP.pos(); });
 }
 
+/* ---------- glossary: the first time a term appears in a page's text, it gets a dotted underline and explains itself
+   on hover, focus or tap (data/glossary.json; the method page lists every term at #terms) ---------- */
+const GL_SKIP = "a, button, label, summary, h1, h2, h3, code, pre, kbd, .term, .badge, .chip, .gs, input, select, textarea, svg, thead, #tbody, .fsheet, .toc, .hot, .menu, .mono, [aria-hidden='true'], [role='img'], .scale6, .legend6, .legend, .keybar, .of-axis, #terms";
+function glossify(root) {
+  const G = (D.gloss || []).map((g) => ({ ...g, rx: new RegExp(g.m.map((m) => {
+    const e = m.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    /* a number joined to a Latin term belongs to it: BIP-360, ML-DSA-65, Falcon-512 */
+    return /^[\x00-\x7f]/.test(m) ? `(?<![A-Za-z0-9-])${e}(?:-[0-9]+)?(?![A-Za-z0-9])` : e;
+  }).sort((a, b) => b.length - a.length).join("|")) }));
+  if (!root || !G.length) return;
+  /* a term the page already explains (a definition chip or ⓘ) counts as seen */
+  const seen = new Set(G.filter((g) => [...root.querySelectorAll(".term")].some((t) => g.rx.test(t.textContent))).map((g) => g.t));
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.nodeValue.trim() && !n.parentElement.closest(GL_SKIP) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT) });
+  const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (let node of nodes) {
+    for (;;) {
+      let best = null;
+      for (const g of G) {
+        if (seen.has(g.t)) continue;
+        const m = g.rx.exec(node.nodeValue);
+        if (m && (!best || m.index < best.m.index || (m.index === best.m.index && m[0].length > best.m[0].length))) best = { g, m };
+      }
+      if (!best) break;
+      const { g, m } = best;
+      const mid = node.splitText(m.index), rest = mid.splitText(m[0].length);
+      const span = document.createElement("span");
+      span.className = "term gl"; span.tabIndex = 0; span.setAttribute("role", "button");
+      span.dataset.title = g.t; span.dataset.def = g.d;
+      mid.replaceWith(span); span.appendChild(mid);
+      seen.add(g.t); node = rest;
+    }
+  }
+}
+
 /* ---------- start ---------- */
 ({ home: renderHome, chain: renderChain, changes: renderChanges, x: renderX, method: renderMethod, data: renderData, about: renderAbout, disclaimer: renderDisclaimer, prose: renderProse, designers: renderDesigners, official: renderOfficial })[D.page]();
 if (PRE) globalThis.OUT = OUT;
+else glossify(document.getElementById("app"));

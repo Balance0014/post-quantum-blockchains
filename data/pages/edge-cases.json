@@ -1,0 +1,184 @@
+{
+ "slug": "edge-cases",
+ "group": "research",
+ "foot": "about",
+ "updated": "2026-12-02",
+ "nav": {
+  "en": "Edge cases",
+  "zh": "边界案例"
+ },
+ "title": {
+  "en": "Edge cases: how we rate the hard ones",
+  "zh": "难判的几条，我们怎么判"
+ },
+ "desc": {
+  "en": "A few of the rating rules need judgment: who counts as a core developer, what counts as merged into the official proposal repository, and when code written by a third party counts. The real cases below show how we decide, so you can check every rating against the same rules yourself.",
+  "zh": "评档规则里有几处要靠人来判断：谁算核心开发者，什么算合并进官方提案库，第三方写的代码什么时候算数。下面用真实的链说明我们怎么判，你可以拿同一套规则自己复核每一条。"
+ },
+ "sections": [
+  {
+   "id": "kaspa",
+   "h": {
+    "en": "Kaspa: a core developer's proposal, not merged yet → stage 1",
+    "zh": "Kaspa：核心开发者提了提案，还没合并 → 1 档"
+   },
+   "body": [
+    {
+     "label": {
+      "en": "What happened:",
+      "zh": "事实："
+     },
+     "p": {
+      "en": "On 2026-10-19 a Kaspa core developer (the author of KIP-17) opened KIP-22, \"Pay-to-Public-Key-Hash via P2SH\", as a draft pull request (#48) in the official repository, kaspanet/kips. It was not merged on the check date. A different proposal by an outside contributor, also titled \"KIP22\" (#37), is not merged either.",
+      "zh": "2026-10-19，Kaspa 核心开发者（KIP-17 的作者）在官方提案库 kaspanet/kips 提交 KIP-22「Pay-to-Public-Key-Hash via P2SH」草案（拉取请求 #48），到核对日还没合并。另有一位外部贡献者提交的同名、内容不同的「KIP22」（#37），也没合并。"
+     }
+    },
+    {
+     "label": {
+      "en": "How we rate it:",
+      "zh": "怎么判："
+     },
+     "p": {
+      "en": "Stage 2 needs a proposal merged into the official repository, and an open pull request is not merged, so the core developer's public proposal counts as stage 1, research. The outside contributor's #37 appears on the timeline but sets no stage. KIP-22 also only hides public keys until coins are spent and adds no post-quantum signature, so under rule 2 it could reach stage 2 at most, even once merged.",
+      "zh": "2 档要求提案合并进官方提案库；打开的拉取请求还不算合并，所以核心开发者的公开提案只记 1 档（研究）。外部贡献者的 #37 只放进时间线，不定档。另外，KIP-22 只是把公钥藏到花费时，不带抗量子签名；按规则第 2 条，就算合并了也最多到 2 档。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cardano",
+   "h": {
+    "en": "Cardano: what was merged is a problem statement, not a proposal → stage 1",
+    "zh": "Cardano：合并的是问题陈述，不是提案 → 1 档"
+   },
+   "body": [
+    {
+     "label": {
+      "en": "What happened:",
+      "zh": "事实："
+     },
+     "p": {
+      "en": "Cardano's official repository, cardano-foundation/CIPs, has merged two problem statements: CPS-0027 (2026-05-12) and CPS-0030 (2026-08-19). The proposals that would change the protocol are not merged. CIP-0206, which adds ML-DSA and SLH-DSA verification builtins (pull request #1300), is in its last check, and CIP-0197 (#1242) is waiting for its author.",
+      "zh": "Cardano 的官方提案库 cardano-foundation/CIPs 里，已合并两份「问题陈述」：CPS-0027（2026-05-12）和 CPS-0030（2026-08-19）。带协议改动的提案 CIP-0206（ML-DSA 和 SLH-DSA 验签内置函数，拉取请求 #1300）处于最后审查阶段，CIP-0197（#1242）在等作者修改，都还没合并。"
+     }
+    },
+    {
+     "label": {
+      "en": "How we rate it:",
+      "zh": "怎么判："
+     },
+     "p": {
+      "en": "Not everything merged into that repository is a proposal. A problem statement describes a problem and specifies no protocol change, so it does not reach stage 2. Cardano moves to stage 2 once a CIP that changes the protocol, such as CIP-0206 or CIP-0197, is merged.",
+      "zh": "合并进同一个库的，不一定都是提案。问题陈述只描述问题，不提出协议改动，所以不算 2 档。CIP-0206 或 CIP-0197 这样带协议改动的 CIP 合并后，Cardano 才升到 2 档。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bitcoin",
+   "h": {
+    "en": "Bitcoin: proposals merged, but they only hide keys → capped at stage 2, short of stage 3",
+    "zh": "Bitcoin：提案合并了，但只藏公钥 → 2 档封顶，到不了 3 档"
+   },
+   "body": [
+    {
+     "label": {
+      "en": "What happened:",
+      "zh": "事实："
+     },
+     "p": {
+      "en": "BIP-360 (P2MR, a new output type that keeps the public key hidden while coins sit) and BIP-361 (a migration and legacy-signature sunset plan) are merged into the BIPs repository as drafts. Neither adds a post-quantum signature.",
+      "zh": "BIP-360（P2MR，一种钱存着时不暴露公钥的新输出类型）和 BIP-361（迁移和旧签名退役计划）已以草案状态合并进 BIPs 库。两者都不带抗量子签名。"
+     }
+    },
+    {
+     "label": {
+      "en": "How we rate it:",
+      "zh": "怎么判："
+     },
+     "p": {
+      "en": "A merged formal proposal gives stage 2. Stage 3 needs holders to be able to authorize a transfer with a post-quantum signature on the official testnet. Hiding keys reduces exposure but is not a post-quantum signature, so Bitcoin moves up only when a post-quantum scheme runs on a test network.",
+      "zh": "有合并的正式提案，所以是 2 档。3 档要求持币人能在官方测试网上用抗量子签名授权转账；藏公钥只能减少暴露，不是抗量子签名，所以要等某个抗量子签名方案进入测试网才能升 3 档。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "validators",
+   "h": {
+    "en": "Cronos and XDC: only validator signatures change → no protection for holders, stage 1",
+    "zh": "Cronos、XDC：只改验证者签名 → 不算持币人的保护，1 档"
+   },
+   "body": [
+    {
+     "label": {
+      "en": "What happened:",
+      "zh": "事实："
+     },
+     "p": {
+      "en": "Cronos plans to add ML-DSA-65 validator consensus keys in v1.9. So far there is only an open, unmerged draft pull request (#2263), with no release and no testnet. XDC's Falcon prototype sits on an unmerged branch and signs blocks and votes.",
+      "zh": "Cronos 计划在 v1.9 给验证者共识密钥加 ML-DSA-65，目前只有一个未合并的草案拉取请求（#2263），没有发布版也没有测试网。XDC 的 Falcon 原型在一个未合并的分支里，签的是区块和投票。"
+     }
+    },
+    {
+     "label": {
+      "en": "How we rate it:",
+      "zh": "怎么判："
+     },
+     "p": {
+      "en": "A stage answers whether holders can protect their own coins with a post-quantum signature. Validator signatures protect block production and consensus, not holders' accounts, so this work counts as research (stage 1) and is left out of post-quantum progress.",
+      "zh": "档位回答的是「持币人能不能用抗量子签名保护自己的币」。验证者签名只保护出块和共识，不保护持币人的账户，所以这类工作记为研究（1 档），也不计入「抗量子进展」。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "starknet",
+   "h": {
+    "en": "Starknet: why third-party account contracts count as stage 4",
+    "zh": "Starknet：第三方写的账户合约为什么算 4 档"
+   },
+   "body": [
+    {
+     "label": {
+      "en": "What happened:",
+      "zh": "事实："
+     },
+     "p": {
+      "en": "Every Starknet account is a contract, and the protocol has no built-in account signature. Three Falcon-512 account classes are declared on mainnet: two from the OpenZeppelin Contracts for Cairo v4.1.0-rc.0 pre-release, and S2morrow, published by an individual developer. None has a published audit.",
+      "zh": "Starknet 上每个账户都是合约，协议本身没有内置的账户签名。主网上已声明 3 个 Falcon-512 账户类：两个来自 OpenZeppelin Contracts for Cairo v4.1.0-rc.0（预发布版），一个是个人开发者发布的 S2morrow。三个都没有公开的审计报告。"
+     }
+    },
+    {
+     "label": {
+      "en": "How we rate it:",
+      "zh": "怎么判："
+     },
+     "p": {
+      "en": "Rule 3 says third-party wallets, vaults and contracts never change a stage. Starknet is the one exception, because its protocol leaves signing to the account contract. A post-quantum account class that is declared on mainnet and that holders can use directly therefore counts as mainnet opt-in, stage 4. The chain page names each author, says whether it is audited, and carries a \"no audit found\" tag. Tags never lower a stage; they show where the evidence stops.",
+      "zh": "规则第 3 条，第三方钱包、金库和合约不改档。唯一的例外就是 Starknet 这类链：协议本来就把「怎么签名」交给账户合约，所以主网上已经声明、持币人能直接用的抗量子账户类，算「主网可自选」，4 档。链页同时写明作者是谁、有没有审计，并挂「未找到审计」标签。标签不降档，只说明证据到哪为止。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "review",
+   "h": {
+    "en": "Who reviews",
+    "zh": "谁来复核"
+   },
+   "body": [
+    {
+     "p": {
+      "en": "The maintainer sets every stage, using the rules above. Before a stage changes, its primary sources are checked again in a separate pass, with AI tools helping to read them. The change goes in as a public commit on GitHub, and the chain's rating history records the date, the reason and the source. If you think a rating is wrong, open a correction issue on GitHub with the primary source, and we reply within two days.",
+      "zh": "每个档位由作者评定，判断按上面这套规则。改档之前，会另做一轮原始出处核对（用 AI 工具辅助阅读），改动作为公开提交记进 GitHub，链页的评级历史写明日期、原因和出处。你觉得哪条判错了，在 GitHub 开一个纠错 issue，附上原始出处，我们 2 天内回复。"
+     }
+    }
+   ]
+  }
+ ],
+ "lede": {
+  "en": "A few of the rating rules need judgment: who counts as a core developer, what counts as merged into the official proposal repository, and when code written by a third party counts. The real cases below show how we decide, so you can check every rating against the same rules yourself.",
+  "zh": "评档规则里有几处要靠人来判断：谁算核心开发者，什么算合并进官方提案库，第三方写的代码什么时候算数。下面用真实的链说明我们怎么判，你可以拿同一套规则自己复核每一条。"
+ }
+}

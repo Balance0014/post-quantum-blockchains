@@ -1,0 +1,59 @@
+{
+ "slug": "use",
+ "group": "research",
+ "nav": {
+  "en": "How to use our data",
+  "zh": "怎么使用我们的数据"
+ },
+ "title": {
+  "en": "How to use our data",
+  "zh": "怎么使用我们的数据"
+ },
+ "desc": {
+  "en": "Quote our figures and charts with a credit, no permission needed · Republishing the dataset has conditions",
+  "zh": "引用数字和图表，注明出处即可，不用申请 · 整份数据转载另有条件"
+ },
+ "sections": [
+  {
+   "id": "terms",
+   "body": [
+    {
+     "label": {
+      "en": "Quoting: no permission needed.",
+      "zh": "引用：不用申请。"
+     },
+     "p": {
+      "en": "Quote our figures, charts or a short passage in a report, article, post, slide deck or video, commercial ones included, as long as you credit us: \"Data: Post-Quantum Blockchains (balance0014.github.io/post-quantum-blockchains), checked {asof}\". Keep the credit that comes with each chart.",
+      "zh": "在报告、文章、帖子、课件、视频里引用我们的数字、图表或一小段文字，商用也可以，注明出处就行。出处写法：「数据：抗量子区块链进度表（balance0014.github.io/post-quantum-blockchains），核对于 {asof}」。图表自带的出处请保留。"
+     }
+    },
+    {
+     "label": {
+      "en": "Republishing the dataset: conditions apply.",
+      "zh": "整份转载：有条件。"
+     },
+     "p": {
+      "en": "To put all or most of the data into your own website, app, database or paid product, you need to do three things. Show the credit and links above on every screen that uses the data, or use the official badge or card. Show the check date and update from here at least once a week. Register the use by opening a \"Used by\" issue on GitHub. If you can't meet these, ask in an issue.",
+      "zh": "把整份数据或其中大部分放进你自己的网站、应用、数据库或付费产品，需要做到三点：每个用到数据的画面显示上面的出处和链接（或直接用官方徽章、卡片）；显示核对日期，并至少每周从这里更新一次；在 GitHub 开一个「Used by」登记。做不到的，开一个 issue 来问。"
+     }
+    },
+    {
+     "label": {
+      "en": "Not allowed:",
+      "zh": "不能做的："
+     },
+     "p": {
+      "en": "passing the data on without the credit, presenting our stages as your own rating, or implying that we endorse any project.",
+      "zh": "去掉出处转发；把我们的档位说成你自己的评级；暗示我们为任何项目背书。"
+     }
+    },
+    {
+     "note": {
+      "en": "Full terms are in the LICENSE file: data, charts and text are CC BY-NC 4.0 with the two additional permissions above; scripts are MIT.",
+      "zh": "法律全文见 LICENSE：数据、图表、文字为 CC BY-NC 4.0 加上述两项额外许可；脚本为 MIT。"
+     }
+    }
+   ]
+  }
+ ]
+}
