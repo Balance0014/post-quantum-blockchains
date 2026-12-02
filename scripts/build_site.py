@@ -943,12 +943,15 @@ def people_view(P):
             sys.exit(f'{w}: needs a step in {DZ_STEPS}, an https url and authors')
         if (a['step'] == 'standard') != bool(a.get('std')):
             sys.exit(f'{w}: a standard needs its standard name (std), and only a standard has one')
-        algos.append({'id': a['id'], 'name': a['name'], 'std': a.get('std'), 'step': a['step'], 'url': a['url'],
+        if a.get('draft') and a['step'] != 'standard':
+            sys.exit(f'{w}: only a scheme selected for a standard can have a draft standard')
+        algos.append({'id': a['id'], 'name': a['name'], 'std': a.get('std'), 'step': a['step'], 'draft': bool(a.get('draft')), 'url': a['url'],
                       'broken': two(a['broken'], w) if a.get('broken') else None,
                       'authors': [{'name': p['name'], 'affil': p.get('affil') or ''} for p in a['authors']]})
     algos.sort(key=lambda a: DZ_STEPS.index(a['step']))
     names = {name_key(p['name']) for a in algos for p in a['authors']}
-    return {'counts': {'submissions': len(algos), 'authors': len(names), 'standards': sum(1 for a in algos if a['std'])},
+    return {'counts': {'submissions': len(algos), 'authors': len(names), 'standards': sum(1 for a in algos if a['std']),
+                       'draft': sum(1 for a in algos if a['draft'])},
             'algos': algos, 'checked': P['checked']}
 
 

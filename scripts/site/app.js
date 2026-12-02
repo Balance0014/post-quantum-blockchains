@@ -137,8 +137,9 @@ const UI = {
     dz_q_l: "Look up a name", dz_q_ph: "A name, as written in a submission", dz_q_go: "Look up",
     dz_found: (n) => n === 1 ? "Found in NIST's submission record:" : `${n} matches in NIST's submission record:`,
     dz_none: (q) => `“${q}” is not in NIST's record of post-quantum signature submissions. This list only covers people who submitted a signature scheme to NIST; not being on it says nothing about other research.`,
-    dz_counts: (s, a, std) => `NIST received ${s} post-quantum signature submissions from ${a} named authors; ${std} of the schemes became standards.`,
-    dz_std_h: "The standards", dz_other_h: "Other submissions, by how far they got", dz_authors: (n) => `${n} authors`, dz_affil_note: "Affiliations are as written in the submission, at the time it was made.",
+    dz_counts: (s, a, std, dr) => `NIST received ${s} post-quantum signature submissions from ${a} named authors; ${std} of the schemes were chosen as standards${dr ? ` (for ${dr} of them the standard is still a draft)` : ""}.`,
+    dz_step_draft: "Chosen for a standard; the standard is still a draft",
+    dz_std_h: "Chosen as standards", dz_other_h: "Other submissions, by how far they got", dz_authors: (n) => `${n} authors`, dz_affil_note: "Affiliations are as written in the submission, at the time it was made.",
     dz_dl: "Download the list (JSON)", dz_src: "NIST record",
     dz_step: { standard: "Became a standard", r3: "Original call: reached round 3", r2: "Original call: reached round 2", r1: "Original call: round 1", on3: "Additional call: reached round 3", on2: "Additional call: reached round 2", on1: "Additional call: round 1" },
     dz_checked: (d) => `List checked against NIST's pages on ${d}.`, of_checked: (d) => `Every entry checked against the original on ${d}.`,
@@ -349,8 +350,9 @@ const UI = {
     dz_q_l: "查一个名字", dz_q_ph: "按提交文件里的写法输入名字", dz_q_go: "查询",
     dz_found: (n) => n === 1 ? "在 NIST 的提交记录里找到：" : `在 NIST 的提交记录里找到 ${n} 个匹配：`,
     dz_none: (q) => `NIST 签名算法的提交记录里没有「${q}」这个名字。这份名单只收向 NIST 提交过签名算法的人，没提交过不代表没有别的研究。`,
-    dz_counts: (s, a, std) => `NIST 共收到 ${s} 份后量子签名提交，署名作者 ${a} 位，其中 ${std} 个算法成为标准。`,
-    dz_std_h: "已成为标准的算法", dz_other_h: "其他提交，按走到哪一步排列", dz_authors: (n) => `${n} 位作者`, dz_affil_note: "所属机构照提交文件当时的写法。",
+    dz_counts: (s, a, std, dr) => `NIST 共收到 ${s} 份后量子签名提交，署名作者 ${a} 位，其中 ${std} 个算法被选为标准${dr ? `（${dr} 个的标准文本仍是草案）` : ""}。`,
+    dz_step_draft: "已选为标准，标准文本仍是草案",
+    dz_std_h: "被选为标准的算法", dz_other_h: "其他提交，按走到哪一步排列", dz_authors: (n) => `${n} 位作者`, dz_affil_note: "所属机构照提交文件当时的写法。",
     dz_dl: "下载名单（JSON）", dz_src: "NIST 原文",
     dz_step: { standard: "成为标准", r3: "原始征集：进入第 3 轮", r2: "原始征集：进入第 2 轮", r1: "原始征集：第 1 轮", on3: "附加签名征集：进入第 3 轮", on2: "附加签名征集：进入第 2 轮", on1: "附加签名征集：第 1 轮" },
     dz_checked: (d) => `名单于 ${d} 对照 NIST 页面核对。`, of_checked: (d) => `每条都于 ${d} 对照原文核对。`,
@@ -905,7 +907,7 @@ function econTags(c) {
   if (!c.econ) return "";
   const e = c.econ, k = consOf(c);
   const tag = (fk, v, label, tip) => `<button type="button" class="etag" data-k="${fk}" data-v="${v}" data-tip="${esc(tip)}">${esc(label)}</button>`;
-  return `<span class="etags">${tag("cons", k, L("cons")[k], econTip(DF.cons[k], e.cons))}${e.cap ? `<span class="etag static" tabindex="0" data-tip="${esc(econTip(DF.cap, e.cap))}">${esc(capLabel(c))}</span>` : ""}${issueOf(c).map((v) => tag("issue", v, L("issue")[v], econTip(DF.issue[v], e.issue))).join("")}</span>`;
+  return `<span class="etags">${tag("cons", k, k === "other" && e.cons && e.cons.name ? T(e.cons.name) : L("cons")[k], econTip(DF.cons[k], e.cons))}${e.cap ? `<span class="etag static" tabindex="0" data-tip="${esc(econTip(DF.cap, e.cap))}">${esc(capLabel(c))}</span>` : ""}${issueOf(c).map((v) => tag("issue", v, L("issue")[v], econTip(DF.issue[v], e.issue))).join("")}</span>`;
 }
 const F = {
   scope: { vals: ["top", "other"], lab: (v) => L("scope")[v], def: (v) => DF.scope[v], test: (c, v) => c.scope === v },
@@ -2135,7 +2137,7 @@ function renderDesigners() {
   chrome("designers");
   const P = D.people, algos = P.algos;
   const authors = (a) => `<ul class="authors">${a.authors.map((p) => `<li><b translate="no">${esc(p.name)}</b>${p.affil ? `<span lang="en">${esc(p.affil)}</span>` : ""}</li>`).join("")}</ul>`;
-  const stepL = (a) => L("dz_step")[a.step];
+  const stepL = (a) => a.draft ? L("dz_step_draft") : L("dz_step")[a.step];
   const reached = (a) => `<span class="reach">${esc(stepL(a))}</span>`;
   const broken = (a) => a.broken ? `<p class="note-small brk">${esc(T(a.broken))}</p>` : "";
   const src = (a) => a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(L("dz_src"))} ↗</a>` : "";
@@ -2146,7 +2148,7 @@ function renderDesigners() {
     <span class="eyebrow">${esc(L("nav_designers"))}</span><h1>${esc(L("dz_title"))}</h1><p class="lede">${esc(L("dz_lede"))}</p>
     <form class="check dzq" id="dzq" role="search"><label for="dzq-i">${esc(L("dz_q_l"))}</label><span class="search">${ICON_SEARCH}<input id="dzq-i" type="search" autocomplete="off" placeholder="${esc(L("dz_q_ph"))}"></span><button type="submit" class="btn primary">${esc(L("dz_q_go"))}</button></form>
     <div class="dz-res" id="dz-res" role="status" aria-live="polite"></div>
-    <p class="dz-counts"><b>${esc(L("dz_counts")(P.counts.submissions, P.counts.authors, P.counts.standards))}</b></p>
+    <p class="dz-counts"><b>${esc(L("dz_counts")(P.counts.submissions, P.counts.authors, P.counts.standards, P.counts.draft))}</b></p>
     <h2 id="standards">${esc(L("dz_std_h"))}</h2>
     <div class="dz-std">${std.map((a) => `<div class="card dz-card" id="a-${esc(a.id)}"><div class="dz-h"><h3 translate="no">${esc(a.name)}</h3><span class="chip std" translate="no">${esc(a.std)}</span></div>${reached(a)}${authors(a)}<p class="note-small">${esc(L("dz_authors")(a.authors.length))} · ${src(a)}</p></div>`).join("")}</div>
     <h2 id="others">${esc(L("dz_other_h"))}</h2>
