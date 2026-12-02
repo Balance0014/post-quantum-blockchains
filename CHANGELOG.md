@@ -1,6 +1,32 @@
 # Changelog
 
+Each release opens with a short summary; the details follow.
+
+## Unreleased
+
+**In short**
+- An About page (who builds and checks the tracker, funding, disclosure, contact) and a Disclaimer page, linked from a footer that now has four columns: about, data, corrections, cite and license.
+- One date for the whole site: "data as of" sits under the header of every page; the network check, source reviews and posts on X each carry their own labelled date.
+- Every chain page has the same three sentences for holders (where they stand today, the signal to watch, whether to act now) and a rating history table; the method has a version number (v1.0) and a version table.
+- The home page lists the largest coins with their stages right under the answer.
+
+**Details**
+- `data/holders.json`: three sentences per chain in English and Chinese, written only from that chain's record in `chains.json`. The build stops if a chain is missing one.
+- `data/stage-history.json`: method versions, each chain's first published stage and every stage change since (Kaspa and Cronos, 2026-11-28), with reason and source. The build stops if a history does not end at the current stage. Downloads: `data/stage-history.csv` and `data/method-versions.csv`.
+- The header's main button is now "Check a coin"; GitHub stays in the footer and the menu. The footer shows "Data version v0.5" and "Method v1.0" instead of the full release number.
+- The 404 page shows one language: Chinese under `/zh/`, English elsewhere. `/badges/` now leads to the embed section of the data page. The site serves a `robots.txt` that points to the sitemap, and each chain's sitemap entry carries the newest date behind that page.
+- No stage, data value or license text changed.
+
 ## 0.5.0 — November 27, 2026
+
+**In short**
+- A stage tracker website in English and Chinese: every chain rated 0 to 5 against primary sources, with its own page, a home table with filters, charts and a method page.
+- Coverage: every CoinGecko top-100 coin with its own network, plus older chains with a mainnet opt-in and post-quantum native projects.
+- A weekly network patrol, posts on X as claims that never set a stage, and a data page with a JSON API, badges and cards.
+- Data, charts and text move to CC BY-NC 4.0 with free commercial use on conditions; scripts stay MIT.
+- Stage changes on 2026-11-28: Kaspa and Cronos move from 0 to 1.
+
+**Details**
 
 - **License.** From this version, the data, charts and text are under CC BY-NC 4.0 with an additional permission: commercial use is free when every screen that uses the data shows the credit with both links (or the official badge or card), shows the check date and updates at least weekly, and is registered in a "Used by" issue. Scripts stay MIT. Versions up to 0.4.0 stay under CC BY 4.0. `LICENSE`, `CITATION.cff`, both READMEs, the website and a `license` block at the top of `chains.json`, `sources.json` and `network.json` say the same.
 - **Data, API and embeds.** A data page lists the files, documents a JSON API (`data/chains/index.json` and one file per chain, schema `post-quantum-blockchains/chain@1`, with every field explained), and offers a live badge and a 360 × 112 card for every chain in English and Chinese, with one-click copy. Badges and cards are rebuilt from the data on every build and carry the credit. Charts and figures cite "this site's data (each entry links its primary source)" and link to the data page instead of naming a file.
@@ -35,6 +61,12 @@
 - Five source links that no longer open, or close the connection for automated clients, now point to archived copies of the same pages: Abelian milestones, the Neptune Cash genesis block and three Cellframe pages.
 
 ## 0.4.0 — November 27, 2026
+
+**In short**
+- The repository becomes a maintained map instead of an October 23 snapshot.
+- Charts and README summaries are drawn from the data, and CI fails when they fall out of date.
+
+**Details**
 
 - The repository is now a continuously maintained map rather than an October 23 snapshot. The READMEs open with what it is, separate chains and projects from resources, and state what gets listed and how quickly submissions are reviewed (within 7 days).
 - Both charts are now drawn from the data by `scripts/charts.py` as SVG, with a "data as of" date: a deployment timeline and an algorithm map with a log-scale size comparison. They replace the hand-drawn October 23 PNGs, which remain in the git history.

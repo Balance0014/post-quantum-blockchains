@@ -118,6 +118,8 @@ The map groups each scheme a chain uses by NIST's mathematical family and colour
 | --- | --- | --- |
 | [`data/chains.json`](../data/chains.json) | People, through pull requests | Stage, milestones, summaries, algorithm labels, the endpoint and repository to check, the top-100 coins left out |
 | [`data/network.json`](../data/network.json) | [`scripts/patrol.py`](../scripts/patrol.py), weekly | Newest block, latest release, commits in 90 days, watched proposals, status |
+| [`data/holders.json`](../data/holders.json) | People, through pull requests | Three sentences per chain for the "For holders" block: where a holder stands today, the signal to watch, whether to act now; written only from the chain's record |
+| [`data/stage-history.json`](../data/stage-history.json) | People, through pull requests | Method versions with the day each took effect, each chain's first published stage and every stage change since, with reason and source |
 | `data/changes/<date>.json` | [`scripts/patrol.py`](../scripts/patrol.py), weekly | What differs from the previous patrol |
 | [`data/market_cap.json`](../data/market_cap.json) | [`scripts/rank.py`](../scripts/rank.py), monthly | CoinGecko's top 100: rank, ID, symbol and name only |
 | [`data/projects.json`](../data/projects.json) | People, through pull requests | The projects that already use post-quantum cryptography; the tracker links these entries with `projects_id` |

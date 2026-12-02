@@ -1,0 +1,44 @@
+{
+ "about": "Rating history. 'method' lists every version of the rating rules (docs/stages.md) with the day it took effect and the chains it re-rated. 'first' is the day each chain got its first published stage (the default is the first version of the website, below); 'changes' lists every stage change since, with its reason and primary source. scripts/build_site.py checks that each chain's last change ends at its current stage, shows the table on each chain page and writes data/stage-history.csv.",
+ "first_default": {
+  "date": "2026-11-27",
+  "version": "0.5.0"
+ },
+ "method": [
+  {
+   "version": "1.0",
+   "date": "2026-11-27",
+   "en": "First published rules: six stages from 0 to 5 and five rules (the highest stage primary sources support; stages 3 to 5 need a post-quantum way to authorize spending, so key hiding tops out at stage 2; third-party wallets and contracts never change a stage; a feature only the project's own documents describe is capped at stage 2; only a person changes a stage), with three evidence grades.",
+   "zh": "首个公开版本：0 到 5 共六档，五条规则（按原始出处能支持的最高一档评；3 到 5 档要有抗量子的花费授权方式，只隐藏公钥最多 2 档；第三方钱包和合约不改档；只有项目方自己文档描述的功能最多 2 档；只有人能改档），以及三级证据分级。",
+   "rerated": []
+  }
+ ],
+ "first": {
+  "quantaureum": {
+   "date": "2026-11-28",
+   "version": "0.5.0"
+  }
+ },
+ "changes": {
+  "kaspa": [
+   {
+    "date": "2026-11-28",
+    "from": 0,
+    "to": 1,
+    "en": "A Kaspa core developer opened KIP-22 as a Draft pull request; it hides keys only and is not merged.",
+    "zh": "Kaspa 核心开发者提交 KIP-22 草案拉取请求；只做公钥隐藏，尚未合并。",
+    "source_url": "https://github.com/kaspanet/kips/pull/48"
+   }
+  ],
+  "cronos": [
+   {
+    "date": "2026-11-28",
+    "from": 0,
+    "to": 1,
+    "en": "An open draft pull request in the Cronos repository tests ML-DSA-65 validator keys; it is not merged or released.",
+    "zh": "Cronos 官方代码库里一个未合并的草案拉取请求测试了 ML-DSA-65 验证者密钥；尚未合并，也没有发布。",
+    "source_url": "https://github.com/crypto-org-chain/cronos/pull/2263"
+   }
+  ]
+ }
+}

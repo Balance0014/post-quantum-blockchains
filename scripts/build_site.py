@@ -254,7 +254,7 @@ KIND_ZH = {
 }
 
 TEXT = {
-    'en': {'brand': 'Post-Quantum Blockchains', 'other_lang': '中文', 'other_lang_label': '切换到中文', 'gh': 'Data on GitHub', 'menu': 'Menu', 'theme': 'Dark mode', 'og_locale': 'en_US',
+    'en': {'brand': 'Post-Quantum Blockchains', 'other_lang': '中文', 'other_lang_label': '切换到中文', 'gh': 'Data on GitHub', 'check': 'Check a coin', 'menu': 'Menu', 'theme': 'Dark mode', 'og_locale': 'en_US',
            'home_title': 'Post-Quantum Blockchains: which chains are quantum-resistant today',
            'home_desc': 'Is Bitcoin quantum-resistant? A source-checked tracker of post-quantum signatures on the largest blockchains and on chains built post-quantum: {n} chains, each rated 0 to 5, with network data checked every week.',
            'chain_title': 'Is {name}{sp}quantum-resistant? Post-quantum status, sources and date',
@@ -268,8 +268,12 @@ TEXT = {
            'x_title': 'What blockchains say about their quantum plans on X · Post-Quantum Blockchains',
            'x_desc': 'Posts on X from the last 90 days by official accounts and people with a public identity around each chain, about its post-quantum plans. Every original post opened and checked; claims only, they never change a stage.',
            'nf_title': 'Page not found · Post-Quantum Blockchains', 'nf_h': 'This page does not exist.', 'nf_p': 'The link may be old, or the chain may be listed under another name. Search the table or start from the overview.',
-           'nf_search': 'Search chains, schemes or tickers', 'nf_go': 'Search', 'nf_all': 'All chains', 'nf_method': 'How we rate'},
-    'zh': {'brand': '抗量子区块链进度表', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'gh': '数据在 GitHub', 'menu': '菜单', 'theme': '深色模式', 'og_locale': 'zh_CN',
+           'nf_search': 'Search chains, schemes or tickers', 'nf_go': 'Search', 'nf_all': 'All chains', 'nf_method': 'How we rate',
+           'about_title': 'About · Post-Quantum Blockchains',
+           'about_desc': 'Who builds and reviews the tracker, how chains are rated, how it is funded, what the author discloses and how to reach us.',
+           'disc_title': 'Disclaimer · Post-Quantum Blockchains',
+           'disc_desc': 'What the tracker is and is not: a record of what is live, checked against primary sources. Not investment advice, not a security rating and not a forecast.'},
+    'zh': {'brand': '抗量子区块链进度表', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'gh': '数据在 GitHub', 'check': '查一个币', 'menu': '菜单', 'theme': '深色模式', 'og_locale': 'zh_CN',
            'home_title': '抗量子区块链进度表：哪些链已经能用抗量子签名',
            'home_desc': '比特币能抗量子吗？逐条核对出处的抗量子进度表，覆盖市值最大的区块链和原生抗量子链，共 {n} 条，每条评 0 到 5 档；网络数据每周巡查，出处每月重核。',
            'chain_title': '{name}{sp}能抗量子吗？抗量子进展、出处和核对日期',
@@ -283,7 +287,11 @@ TEXT = {
            'x_title': '各条链在 X 上怎么谈抗量子 · 抗量子区块链进度表',
            'x_desc': '近 90 天各条链的官方号和有公开身份的人在 X 上谈抗量子计划的帖子，每条都打开原帖核对；只算说法，不改变档位。',
            'nf_title': '页面不存在 · 抗量子区块链进度表', 'nf_h': '这个页面不存在。', 'nf_p': '链接可能已经过时，或者这条链用的是另一个名字。可以在表格里搜索，或者从总览开始。',
-           'nf_search': '搜索链、签名方案或代码', 'nf_go': '搜索', 'nf_all': '全部链', 'nf_method': '评档方法'},
+           'nf_search': '搜索链、签名方案或代码', 'nf_go': '搜索', 'nf_all': '全部链', 'nf_method': '评档方法',
+           'about_title': '关于我们 · 抗量子区块链进度表',
+           'about_desc': '谁在做、谁在复核这份进度表，怎么评档，资金从哪来，作者的利益披露，以及怎么联系我们。',
+           'disc_title': '免责声明 · 抗量子区块链进度表',
+           'disc_desc': '这份进度表是什么、不是什么：只记录已经上线的内容，并对照原始出处核对；不是投资建议，不是对链的整体评级，也不做预测。'},
 }
 
 
@@ -440,7 +448,36 @@ def basis_source(c, projects, sources):
     return first if isinstance(first, str) or first is None else first['url']
 
 
-def chain_view(c, net, ranks, projects, sources, sizes, checked):
+def stage_history(c, hist):
+    """The chain's rating history, oldest first: its first published stage, then every change with reason and source.
+    The last entry must end at the current stage, or the build stops."""
+    changes = sorted(hist['changes'].get(c['id'], []), key=lambda x: x['date'])
+    first = hist['first'].get(c['id'], hist['first_default'])
+    start = changes[0]['from'] if changes else c['stage']
+    rows = [{'date': first['date'], 'from': None, 'to': start, 'version': first['version']}]
+    for x in changes:
+        if x['from'] != rows[-1]['to']:
+            sys.exit(f"data/stage-history.json: {c['id']} change on {x['date']} starts at {x['from']}, but the stage before it is {rows[-1]['to']}")
+        rows.append({'date': x['date'], 'from': x['from'], 'to': x['to'], 'en': x['en'], 'zh': x['zh'], 'url': x['source_url']})
+    if rows[-1]['to'] != c['stage']:
+        sys.exit(f"data/stage-history.json: {c['id']} history ends at stage {rows[-1]['to']}, but data/chains.json says {c['stage']}")
+    return rows
+
+
+HOLDER_KEYS = ('today', 'signal', 'action')
+
+
+def holder_lines(c, holders):
+    """The three sentences of the 'For holders' block: where a holder stands today, the signal to watch, and whether
+    anything needs doing now. Every chain must have all three in both languages, or the build stops."""
+    h = holders.get(c['id'])
+    missing = [f'{k}.{l}' for k in HOLDER_KEYS for l in ('en', 'zh') if not ((h or {}).get(k) or {}).get(l)]
+    if missing:
+        sys.exit(f"data/holders.json: {c['id']} is missing {', '.join(missing)}")
+    return {k: h[k] for k in HOLDER_KEYS}
+
+
+def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, holders=None):
     n = net.get('chains', {}).get(c['id'], {})
     b = n.get('block', {})
     block = {'ok': bool(b.get('ok')), 'url': b.get('source'), 'q': b.get('queried_at_utc')}
@@ -503,6 +540,8 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked):
         'flags': evidence_flags(c, schemes(c), block, xchk, rank),
         'supply': c.get('supply'),
         'algo_note': c.get('algo_note'),
+        'history': stage_history(c, hist) if hist else [],
+        'hold': holder_lines(c, holders) if holders is not None else None,
     }
 
 
@@ -766,6 +805,8 @@ def write_data_files(out, views, checked, release, base, has_changes):
                  f'identity around each chain, about its post-quantum plans; each original post checked; claims only, they never change a stage')
     if has_changes:
         lines.append(f'- [This week]({ORIGIN + base}changes/): changes found by the weekly patrol')
+    lines.append(f'- [About]({ORIGIN + base}about/): who builds and reviews the tracker, funding, disclosure and contact')
+    lines.append(f'- [Disclaimer]({ORIGIN + base}disclaimer/): not investment advice, not a security rating, not a forecast')
     lines += ['',
              '## Data (CC BY-NC 4.0; free commercial use with the credit, see LICENSE)',
              f'- [chains.csv]({ORIGIN + base}data/chains.csv): one row per chain: stage, algorithm, default signature (post-quantum or classical), standard status per scheme '
@@ -775,6 +816,8 @@ def write_data_files(out, views, checked, release, base, has_changes):
              f'post-quantum mainnet start date, the sentence the stage rests on and its source',
              f'- [chains.json]({ORIGIN + base}data/chains.json): every chain with its stage, evidence, milestones and sources',
              f'- [network.json]({ORIGIN + base}data/network.json): the latest weekly network check (newest block, code activity)',
+             f'- [stage-history.csv]({ORIGIN + base}data/stage-history.csv): every chain\'s first published stage and each change since, with reason and source; '
+             f'[method-versions.csv]({ORIGIN + base}data/method-versions.csv): each version of the rating rules and the day it took effect',
              f'- [projects.json]({ORIGIN + base}data/projects.json) and [sources.json]({ORIGIN + base}data/sources.json): '
              f'projects that already use post-quantum signatures, with pinned primary sources',
              f'- Repository: {REPO}', '',
@@ -842,6 +885,19 @@ def write_chart_files(out, views, months):
     write_csv(d / 'chart-milestones-month.csv', ('month',) + tuple(months['types']), months['months'])
 
 
+def write_history_file(out, views, methods):
+    """data/stage-history.csv: every chain's first published stage and each change since, with reason and source."""
+    rows = []
+    for v in sorted(views, key=lambda v: v['id']):
+        for h in v['history']:
+            rows.append((v['id'], v['name'], h['date'], '' if h['from'] is None else h['from'], h['to'],
+                         'first_rating' if h['from'] is None else 'change', h.get('en') or f"First published stage (version {h['version']})",
+                         h.get('url') or ''))
+    write_csv(out / 'data' / 'stage-history.csv', ('chain_id', 'chain', 'date', 'from_stage', 'to_stage', 'kind', 'reason', 'source_url'), rows)
+    write_csv(out / 'data' / 'method-versions.csv', ('version', 'effective', 'change', 'rerated_chains'),
+              [(m['version'], m['date'], m['en'], ' '.join(m['rerated'])) for m in methods])
+
+
 def script_json(obj):
     return json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
@@ -857,11 +913,23 @@ def site_views():
     sources = {s['id']: s for s in load('data/sources.json')['sources']}
     sizes = {p['id']: p for p in load('data/signature-sizes.json')['parameters']}
     checked = (net.get('checked_at_utc') or '')[:10] or max(c['last_reviewed'] for c in data['chains'])
-    views = [chain_view(c, net, ranks, projects, sources, sizes, checked) for c in data['chains']]
+    hist, holders = load('data/stage-history.json'), load('data/holders.json', {})
+    views = [chain_view(c, net, ranks, projects, sources, sizes, checked, hist, holders) for c in data['chains']]
     today = date.fromisoformat(checked)
     for v in views:
         v['stale_days'] = (today - date.fromisoformat(v['reviewed'])).days
     return data, mc, mcap_date, checked, views
+
+
+def data_as_of(views, checked):
+    """The one date the whole site is 'as of': the newest of the network check, any chain's source review and any
+    post on X we opened. Every other date on the site is labelled with what was checked that day."""
+    return max([checked] + [v['reviewed'] for v in views] + [t['checked'] for v in views for t in v['x_talk']])
+
+
+def page_lastmod(v, checked):
+    """The newest date behind one chain page, for the sitemap."""
+    return max([checked, v['reviewed']] + [t['checked'] for t in v['x_talk']])
 
 
 def headline(views, checked):
@@ -897,7 +965,11 @@ def main():
     months = milestone_months(views, checked)
     events = milestone_events(views)
     release = load('data/release.json')
-    release = {'version': release['version'], 'date': release['published_on']}
+    release = {'version': release['version'], 'date': release['published_on'],
+               'data_version': '.'.join(release['version'].split('.')[:2])}
+    hist = load('data/stage-history.json')
+    method_versions = hist['method']
+    asof = data_as_of(views, checked)
     # One example chain per stage for the stage table: the highest-ranked coin at that stage, else the first listed.
     examples = []
     for s in range(6):
@@ -927,7 +999,8 @@ def main():
         t = TEXT[lang]
         common = {'lang': lang, 'base': base, 'repo': REPO, 'chips': CHIPS, 'checked': checked, 'mcap_date': mcap_date,
                   'has_changes': bool(changes), 'data_url': REPO + '/tree/main/data', 'chain_count': len(views),
-                  'release': release, 'examples': examples, 'site_url': ORIGIN + path_for(lang, ''), 'site_root': ORIGIN + path_for('en', '')}
+                  'release': release, 'examples': examples, 'site_url': ORIGIN + path_for(lang, ''), 'site_root': ORIGIN + path_for('en', ''),
+                  'asof': asof, 'method': method_versions[-1]['version']}
         home = dict(common, page='home', xs=xs, head=head, chains=[home_view(v, lang) for v in views], months=months, events=events)
         ld = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': t['brand'],
               'description': t['home_desc'].format(n=len(views)), 'url': ORIGIN + path_for(lang, ''),
@@ -946,7 +1019,9 @@ def main():
             page_u, badge_u, card_u = embed_urls(v, base)
             pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], embed={'page': page_u, 'badge': badge_u, 'card': card_u}),
                           t['chain_title'].format(name=nm, sp=sp), desc, ld))
-        pages.append((lang, 'method/', dict(common, page='method', chains=[], left_out=left_out, head=head), t['method_title'], t['method_desc'], None))
+        pages.append((lang, 'method/', dict(common, page='method', chains=[], left_out=left_out, head=head, methods=method_versions), t['method_title'], t['method_desc'], None))
+        pages.append((lang, 'about/', dict(common, page='about', chains=[]), t['about_title'], t['about_desc'], None))
+        pages.append((lang, 'disclaimer/', dict(common, page='disclaimer', chains=[]), t['disc_title'], t['disc_desc'], None))
         pick = [{'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name'], 'ticker': v['ticker'], 'stage': v['stage'], 'rank': v['rank']} for v in views]
         pages.append((lang, 'data/', dict(common, page='data', chains=[], pick=pick, origin=ORIGIN), t['data_title'], t['data_desc'], None))
         pages.append((lang, 'x/', dict(common, page='x', chains=[], names=names, xs=xs,
@@ -983,13 +1058,24 @@ def main():
     # IndexNow: the key file sits next to the pages; .github/workflows/pages.yml pings IndexNow after each deploy.
     key = (SITE_SRC / 'indexnow-key.txt').read_text(encoding='utf-8').strip()
     (out / f'{key}.txt').write_text(key + '\n', encoding='utf-8')
+    esc = lambda s: html.escape(s or '', quote=True)
     write_data_files(out, views, checked, release, base, bool(changes))
     write_embeds(out, views, checked, release, base)
     write_chart_files(out, views, months)
+    write_history_file(out, views, method_versions)
+    # /badges/ and /badges/zh/ hold only the image files; their index sends readers to the embed section of the data page
+    for sub, l in (('badges', 'en'), ('badges/zh', 'zh')):
+        to = path_for(l, 'data/') + '#embed'
+        (out / sub / 'index.html').write_text(
+            f'<!doctype html><html lang="{"zh-Hans" if l == "zh" else "en"}"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+            f'<meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{ORIGIN + to}"><title>{esc(TEXT[l]["data_title"])}</title></head>'
+            f'<body><p><a href="{to}">{esc(TEXT[l]["data_title"])}</a></p></body></html>\n', encoding='utf-8')
+    # robots.txt: crawlers read it only at the domain root, so this copy documents the intent for this project path
+    # and points to the sitemap; the root of balance0014.github.io is served by another repository.
+    (out / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {ORIGIN + base}sitemap.xml\n', encoding='utf-8')
     (out / 'assets' / 'logo.svg').write_text(LOGO_SVG.replace(' class="logo"', ' xmlns="http://www.w3.org/2000/svg" width="32" height="32"')
                                              .replace(' aria-hidden="true" focusable="false"', '') + '\n', encoding='utf-8')
     shutil.copyfile(SITE_SRC / 'apple-touch-icon.png', out / 'assets' / 'apple-touch-icon.png')
-    esc = lambda s: html.escape(s or '', quote=True)
     zh_errors = []
     for (lang, rel, d, title, desc, ld), r in zip(pages, rendered):
         t = TEXT[lang]
@@ -999,9 +1085,9 @@ def main():
             'canonical': ORIGIN + path_for(lang, rel), 'url_en': ORIGIN + path_for('en', rel), 'url_zh': ORIGIN + path_for('zh', rel),
             'brand': esc(t['brand']), 'og_locale': t['og_locale'], 'base': base, 'v': version, 'home': path_for(lang, ''),
             'alt': d['alt'], 'alt_lang': 'zh-Hans' if other == 'zh' else 'en', 'other_lang': t['other_lang'],
-            'other_lang_label': t['other_lang_label'], 'repo': REPO, 'gh': esc(t['gh']), 'menu': esc(t['menu']),
+            'other_lang_label': t['other_lang_label'], 'repo': REPO, 'gh': esc(t['gh']), 'check': esc(t['check']), 'menu': esc(t['menu']),
             'logo': LOGO_SVG, 'theme_label': esc(t['theme']),
-            'nav': r['nav'], 'app': r['app'], 'foot': r['foot'], 'data': script_json(d),
+            'nav': r['nav'], 'app': r['app'], 'foot': r['foot'], 'asof': r['asof'], 'data': script_json(d),
             'jsonld': f'<script type="application/ld+json">{script_json(ld)}</script>' if ld else '',
             'og_type': 'article' if d['page'] == 'chain' else 'website', 'og_image': ORIGIN + base + 'assets/og.png',
             'og_alt': esc(t['og_alt'].format(n=len(views))),
@@ -1023,11 +1109,12 @@ def main():
         tp.feed(page)
         zh_errors += [f'{lang}/{rel}: banned word "{w}"' for w in banned_words(' '.join(tp.out))]
 
-    # 404 page (GitHub Pages serves /404.html for any missing path): the site header, both languages, a search that
-    # opens the table filtered by the missing path's last word, and links back. Absolute links: it is served at any depth.
+    # 404 page (GitHub Pages serves /404.html for any missing path): the site header, a search that opens the table
+    # filtered by the missing path's last word, and links back. Absolute links: it is served at any depth. It holds both
+    # languages but shows one: Chinese under /zh/, English elsewhere (English when scripts are off).
     def nf_block(l):
         t, home = TEXT[l], path_for(l, '')
-        return (f'<section class="nf-l" lang="{l}"><h1>{esc(t["nf_h"])}</h1><p>{esc(t["nf_p"])}</p>'
+        return (f'<section class="nf-l" lang="{l}"{" hidden" if l == "zh" else ""}><h1>{esc(t["nf_h"])}</h1><p>{esc(t["nf_p"])}</p>'
                 f'<form class="nf-q" action="{home}" role="search" data-home="{home}"><label class="sr" for="nfq-{l}">{esc(t["nf_search"])}</label>'
                 f'<input id="nfq-{l}" name="q" type="search" placeholder="{esc(t["nf_search"])}" autocomplete="off">'
                 f'<button class="btn primary" type="submit">{esc(t["nf_go"])}</button></form>'
@@ -1041,9 +1128,14 @@ def main():
         f'<title>{esc(t["nf_title"])}</title><link rel="icon" href="{base}assets/logo.svg" type="image/svg+xml">'
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600&display=swap">'
         f'<link rel="stylesheet" href="{base}assets/style.css?v={version}"></head><body>'
-        f'<header class="top"><div class="wrap"><a class="brand" href="{base}">{LOGO_SVG}<span class="bn">{esc(t["brand"])}</span></a>'
-        f'<div class="tools"><a class="btn primary" href="{REPO}" target="_blank" rel="noopener">{esc(t["gh"])} ↗</a></div></div></header>'
+        f'<header class="top"><div class="wrap"><a class="brand" id="nf-brand" href="{base}">{LOGO_SVG}<span class="bn">{esc(t["brand"])}</span></a>'
+        f'<div class="tools"><a class="btn primary" id="nf-check" href="{base}#check">{esc(t["check"])}</a></div></div></header>'
         f'<main><div class="wrap nf"><div class="code" aria-hidden="true">404</div>{nf_block("en")}{nf_block("zh")}</div></main>'
+        # under /zh/ the page switches to Chinese: the block, the title, the header and the document language
+        f'<script>(function(){{if(location.pathname.indexOf({json.dumps(base + "zh/")})!==0)return;var s=document.querySelectorAll(".nf-l");'
+        f's[0].hidden=true;s[1].hidden=false;document.documentElement.lang="zh-Hans";document.title={json.dumps(TEXT["zh"]["nf_title"])};'
+        f'var b=document.getElementById("nf-brand");b.href={json.dumps(base + "zh/")};b.querySelector(".bn").textContent={json.dumps(TEXT["zh"]["brand"])};'
+        f'var c=document.getElementById("nf-check");c.href={json.dumps(base + "zh/#check")};c.textContent={json.dumps(TEXT["zh"]["check"])}}})()</script>'
         # The table reads its filters from the address hash; prefill the search with the missing path's last word.
         '<script>(function(){var w=decodeURIComponent(location.pathname).split("/").filter(Boolean).pop()||"";'
         'w=w.replace(/\\.html?$/,"").replace(/[-_]+/g," ").slice(0,40);'
@@ -1054,10 +1146,11 @@ def main():
 
     # sitemap with language alternates
     urls = []
+    lastmod = {f"chains/{v['id']}/": page_lastmod(v, checked) for v in views}
     for lang, rel, *_ in pages:
         alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{ORIGIN + path_for(l, rel)}"/>'
                        for l, h in (('en', 'en'), ('zh', 'zh-Hans')))
-        urls.append(f'<url><loc>{ORIGIN + path_for(lang, rel)}</loc><lastmod>{checked}</lastmod>{alts}</url>')
+        urls.append(f'<url><loc>{ORIGIN + path_for(lang, rel)}</loc><lastmod>{lastmod.get(rel, asof)}</lastmod>{alts}</url>')
     (out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                                      'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(urls) + '\n</urlset>\n', encoding='utf-8')
     link_errors = broken_internal_links(out, base)
