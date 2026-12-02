@@ -43,7 +43,9 @@ const UI = {
       native: () => "The current mainnet has used post-quantum signatures by default since its genesis. Always stage 5.",
       pre_mainnet: () => "No mainnet yet, only a testnet or devnet, built post-quantum. Stage 0 to 3." },
     scope_l: (t) => `Scope: ${t}`, sc_top: (n) => `chains in the CoinGecko top ${n} that need upgrading`, sc_all: (n) => `all ${n} chains listed`, sc_live: (n) => `all ${n} chains usable on mainnet`,
-    en_up_h: "Chains that need upgrading: how far they have got", en_up_p: (K, N, k, n) => `${K} of all ${N} chains that need upgrading are usable on mainnet today; ${k} of the ${n} in the CoinGecko top ${D.top_n}. Largest coins:`, en_up_go: "Show them in the table",
+    en_up_h: "Chains that need upgrading: how far they have got", en_up_p: (K, N, k, n) => `${K} of all ${N} chains that need upgrading are usable on mainnet today; ${k} of the ${n} in the CoinGecko top ${D.top_n}. Largest coins:`, en_up_go: "Show them in the table", en_up_big: (k) => `Bitcoin, Ethereum and Solana are not among the ${k}: none of them offers post-quantum signatures on mainnet yet.`,
+    gov_l: "Government deadline: US federal systems must stop using ECDSA-type signatures after 2035 (NIST).", gov_go: "See the official timeline", verdict_go: (k) => `Show the ${k} in the table`,
+    nf_tok: ["Tokens issued on another chain (ERC-20, SPL, BEP-20) follow that chain: see ", "Ethereum", ", ", "Solana", " or ", "BNB Chain", "."], sub_gh: "Needs a GitHub account",
     en_nat_h: "Post-quantum native chains: already in use", en_nat_p: (m) => `${m} chains, post-quantum by default since genesis. The earliest:`, en_nat_go: "Show them in the table",
     kpi_nat: "post-quantum native chains, post-quantum by default since genesis",
     ov_native: (m) => `Also ${m} post-quantum native chains, all at stage 5. Show them`,
@@ -334,7 +336,9 @@ const UI = {
       native: () => "现行主网从创世起就默认用抗量子签名。永远是 5 档。",
       pre_mainnet: () => "还没有主网，只有测试网或开发网，按抗量子设计。0–3 档。" },
     scope_l: (t) => `范围：${t}`, sc_top: (n) => `CoinGecko 前 ${n} 里需要升级的链`, sc_all: (n) => `收录的 ${n} 条`, sc_live: (n) => `全部已在主网能用的 ${n} 条`,
-    en_up_h: "需要升级的链：走到哪一步了", en_up_p: (K, N, k, n) => `需要升级的 ${N} 条（全部）里今天有 ${K} 条主网能用；CoinGecko 前 ${D.top_n} 里需要升级的 ${n} 条里有 ${k} 条。市值最大的币：`, en_up_go: "在表格里看这些链",
+    en_up_h: "需要升级的链：走到哪一步了", en_up_p: (K, N, k, n) => `需要升级的 ${N} 条（全部）里今天有 ${K} 条主网能用；CoinGecko 前 ${D.top_n} 里需要升级的 ${n} 条里有 ${k} 条。市值最大的币：`, en_up_go: "在表格里看这些链", en_up_big: (k) => `比特币、以太坊、Solana 都不在这 ${k} 条里：还都没有在主网提供抗量子签名。`,
+    gov_l: "政府期限：美国联邦系统 2035 年后禁用 ECDSA 这类签名（NIST）。", gov_go: "看官方时间线", verdict_go: (k) => `在表格里看这 ${k} 条`,
+    nf_tok: ["发在别的链上的代币（ERC-20、SPL、BEP-20）跟着所在的链走：看", "以太坊", "、", "Solana", " 或 ", "BNB Chain", "。"], sub_gh: "需要 GitHub 账号",
     en_nat_h: "原生抗量子链：已经在用的", en_nat_p: (m) => `${m} 条，从创世起默认使用抗量子签名。最早的几条：`, en_nat_go: "在表格里看这些链",
     kpi_nat: "条原生抗量子链，从创世起默认使用抗量子签名",
     ov_native: (m) => `另有 ${m} 条原生抗量子链（都是 5 档）。点这里查看`,
@@ -1484,8 +1488,15 @@ const SRC_CHAINS = `<a href="${href("data/")}">${esc(L("src_site"))}</a>`;
 /* a search for the idea rather than a coin ("抗量子", "quantum", "PQ", "原生") gets the native chains, not look-alike names */
 const PQ_WORDS = /抗量子|量子|原生|quantum|post[- ]?quantum|^\s*pq\s*$|pqc|native/i;
 const pqHint = (q) => PQ_WORDS.test(q) ? `<span class="dym"><a href="${href("")}#chains?cat=native">${esc(L("see_native"))} →</a></span>` : "";
-const notFound = (q, dym) => `<b>${esc(L("nf_q")(q.trim().slice(0, 40)))}</b>${PQ_WORDS.test(q) ? pqHint(q) : dym}<span>${esc(L("nf_hint"))}</span><span>${esc(L("sub_h"))}${SEP(L("sub_h"))}<a href="${URL_SUBMIT}" target="_blank" rel="noopener">${esc(L("foot_btn_submit"))} ↗</a></span>`;
-const submitBox = () => `<div class="card subbox"><div><b>${esc(L("sub_h"))}</b><p>${esc(L("sub_p"))}</p></div><a class="btn primary" href="${URL_SUBMIT}" target="_blank" rel="noopener">${esc(L("foot_btn_submit"))} ↗</a></div>`;
+const notFound = (q, dym) => `<b>${esc(L("nf_q")(q.trim().slice(0, 40)))}</b>${PQ_WORDS.test(q) ? pqHint(q) : dym}<span>${esc(L("nf_hint"))}</span>${tokHint()}<span><a href="${URL_SUBMIT}" target="_blank" rel="noopener">${esc(L("foot_btn_submit"))} ↗</a> <small class="gh">${esc(L("sub_gh"))}</small></span>`;
+const submitBox = () => `<div class="card subbox"><div><b>${esc(L("sub_h"))}</b><p>${esc(L("sub_p"))}</p></div><div class="sub-go"><a class="btn primary" href="${URL_SUBMIT}" target="_blank" rel="noopener">${esc(L("foot_btn_submit"))} ↗</a><small class="gh">${esc(L("sub_gh"))}</small></div></div>`;
+/* tokens on another chain (ERC-20, SPL, BEP-20) are not chains: point to the chain they live on */
+const TOK_CHAINS = ["ethereum", "solana", "bnb-chain"];
+function tokHint() {
+  if (!TOK_CHAINS.every((id) => D.chains.some((c) => c.id === id))) return "";
+  /* the words in odd places are the three chain names, each linked to its page */
+  return `<span class="tok">${L("nf_tok").map((w, i) => i % 2 ? `<a href="${chainURL(TOK_CHAINS[(i - 1) / 2])}">${esc(w)}</a>` : esc(w)).join("")}</span>`;
+}
 const anchorBtn = (id, title) => `<button type="button" class="anchor" data-anchor="${id}" aria-label="${esc(L("copy_link"))}${CO()}${esc(title)}">${ICON_LINK}</button>`;
 const secH = (id, eyebrow, title, lede) => `<div class="sec-h">${eyebrow ? `<span class="eyebrow">${esc(eyebrow)}</span>` : ""}<div class="h2row"><h2 id="${id}-h">${esc(title)}</h2>${anchorBtn(id, title)}</div>${lede ? `<p>${lede}</p>` : ""}</div>`;
 /* chart 1: the largest chains as one bar stacked by stage */
@@ -1809,8 +1820,11 @@ function entryHTML(top) {
   const hot = top.slice().sort((a, b) => a.rank - b.rank).slice(0, HOT);
   const coins = `<ul class="en-l">${hot.map((c) => `<li><a class="hot-c" href="${chainURL(c.id)}" title="${esc(hotLabel(c))}" aria-label="${esc(hotLabel(c))}">${chainIcon(c, 16)}<b class="mono">${esc(c.ticker)}</b><span class="badge s${c.stage}"><b>${c.stage}</b><span class="hn">${esc(stageName(c.stage))}</span></span></a></li>`).join("")}</ul>`;
   const first = `<ul class="en-l">${H.native_first.map((c) => `<li><a class="hot-c" href="${chainURL(c.id)}">${chainIcon(D.chains.find((x) => x.id === c.id) || { id: c.id, name: c.en }, 16)}<b>${esc(c[lang] || c.en)}</b><span class="mono en-y">${esc(c.date.slice(0, 4))}</span></a></li>`).join("")}</ul>`;
+  /* the three coins people ask about first, when none of them is among the usable ones */
+  const big = ["bitcoin", "ethereum", "solana"].map((id) => top.find((c) => c.id === id));
+  const bigL = big.every((c) => c && c.stage < 4) ? `<p class="en-p en-big">${esc(L("en_up_big")(usable(top)))}</p>` : "";
   const card = (cls, h, p, body, cat, go) => `<div class="card entry ${cls}"><h2 class="en-h">${esc(h)}</h2><p class="en-p">${esc(p)}</p>${body}<button type="button" class="link-btn en-go" data-cat="${cat}">${esc(go)} <span aria-hidden="true">→</span></button></div>`;
-  return `<div class="entries">${card("en-up", L("en_up_h"), L("en_up_p")(usable(cat), cat.length, usable(top), top.length), bar + coins, "needs_upgrade", L("en_up_go"))}${card("en-nat", L("en_nat_h"), L("en_nat_p")(H.cats.native), first, "native", L("en_nat_go"))}</div>`;
+  return `<div class="entries">${card("en-up", L("en_up_h"), L("en_up_p")(usable(cat), cat.length, usable(top), top.length), bar + coins + bigL, "needs_upgrade", L("en_up_go"))}${card("en-nat", L("en_nat_h"), L("en_nat_p")(H.cats.native), first, "native", L("en_nat_go"))}</div>`;
 }
 /* the four values, each linked to where it is shown */
 const valuesHTML = () => `<p class="values">${L("values").map((v, i) => `<a href="${href(i < 2 ? "method/" : "about/")}">${esc(v)}</a>`).join('<span aria-hidden="true">·</span>')}</p>`;
@@ -1902,10 +1916,11 @@ function renderHome() {
   if (D.att7) DF.attk = L("attk_def")(fmtDate(D.att7.to));
   const check = `<form class="check" id="check" role="search"><label for="check-q">${esc(L("check_l"))}</label><span class="search">${ICON_SEARCH}<input id="check-q" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="check-l" autocomplete="off" placeholder="${esc(L("check_ph"))}"><ul id="check-l" class="check-l" role="listbox" aria-label="${esc(L("check_l"))}" hidden></ul></span><button type="submit" class="btn primary">${esc(L("check_go"))}</button>
     <p class="check-x" id="check-x" role="status" hidden></p></form>`;
-  const verdict = L("verdict")(usable.length, top.length, D.head.cats.native).replace(/<em>(.*?)<\/em>/, (m, t) => `<em>${term(t, DF.pqsig, t)}</em>`);
+  const kLink = (k) => k ? `<a class="v-k" href="#chains?cat=needs_upgrade&amp;scope=top&amp;view=use" title="${esc(L("verdict_go")(k))}" aria-label="${esc(L("verdict_go")(k))}">${k}</a>` : String(k);
+  const verdict = L("verdict")(usable.length, top.length, D.head.cats.native, kLink).replace(/<em>(.*?)<\/em>/, (m, t) => `<em>${term(t, DF.pqsig, t)}</em>`);
   put("app", () => `<div class="page">
     <section id="overview" class="layer" aria-label="${esc(L("nav_overview"))}">
-      <div class="hero"><p class="mission">${esc(L("mission"))}</p><h1>${verdict}</h1>${check}</div>
+      <div class="hero"><p class="mission">${esc(L("mission"))}</p><h1>${verdict}</h1>${check}${D.extra && D.extra.official ? `<p class="gov">${esc(L("gov_l"))}${SEP(L("gov_l"))}<a href="${href("official/")}">${esc(L("gov_go"))} <span aria-hidden="true">→</span></a></p>` : ""}</div>
       ${entryHTML(top)}
       ${valuesHTML()}
       <div class="kpis">
