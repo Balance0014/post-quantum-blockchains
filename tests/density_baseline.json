@@ -45,9 +45,9 @@
   "repeated": 3
  },
  "en /chains/asentum/": {
-  "long": 5,
-  "phrases": 3,
-  "repeated": 2
+  "long": 8,
+  "phrases": 5,
+  "repeated": 4
  },
  "en /chains/avalanche/": {
   "long": 6,
@@ -95,7 +95,7 @@
   "repeated": 2
  },
  "en /chains/bnb-chain/": {
-  "long": 5,
+  "long": 6,
   "phrases": 6,
   "repeated": 3
  },
@@ -165,9 +165,9 @@
   "repeated": 5
  },
  "en /chains/ethereum/": {
-  "long": 9,
-  "phrases": 5,
-  "repeated": 3
+  "long": 8,
+  "phrases": 6,
+  "repeated": 4
  },
  "en /chains/fetch-ai/": {
   "long": 4,
@@ -245,9 +245,9 @@
   "repeated": 3
  },
  "en /chains/kvanta5/": {
-  "long": 7,
-  "phrases": 5,
-  "repeated": 3
+  "long": 10,
+  "phrases": 7,
+  "repeated": 5
  },
  "en /chains/litecoin/": {
   "long": 6,
@@ -265,9 +265,9 @@
   "repeated": 3
  },
  "en /chains/mercatura/": {
-  "long": 7,
-  "phrases": 4,
-  "repeated": 2
+  "long": 10,
+  "phrases": 6,
+  "repeated": 4
  },
  "en /chains/minima/": {
   "long": 8,
@@ -275,7 +275,7 @@
   "repeated": 3
  },
  "en /chains/mochimo/": {
-  "long": 7,
+  "long": 8,
   "phrases": 3,
   "repeated": 3
  },
@@ -285,9 +285,9 @@
   "repeated": 4
  },
  "en /chains/monero/": {
-  "long": 6,
-  "phrases": 3,
-  "repeated": 1
+  "long": 9,
+  "phrases": 7,
+  "repeated": 3
  },
  "en /chains/near/": {
   "long": 9,
@@ -425,9 +425,9 @@
   "repeated": 4
  },
  "en /chains/solana/": {
-  "long": 7,
-  "phrases": 5,
-  "repeated": 2
+  "long": 8,
+  "phrases": 6,
+  "repeated": 4
  },
  "en /chains/soon/": {
   "long": 4,
@@ -535,14 +535,14 @@
   "repeated": 2
  },
  "en /chains/xrp-ledger/": {
-  "long": 7,
-  "phrases": 3,
-  "repeated": 1
+  "long": 8,
+  "phrases": 5,
+  "repeated": 2
  },
  "en /chains/zcash/": {
-  "long": 7,
-  "phrases": 4,
-  "repeated": 2
+  "long": 9,
+  "phrases": 6,
+  "repeated": 3
  },
  "en /changes/": {
   "long": 1,
@@ -605,9 +605,9 @@
   "repeated": 0
  },
  "en /x/": {
-  "long": 87,
-  "phrases": 37,
-  "repeated": 21
+  "long": 135,
+  "phrases": 65,
+  "repeated": 37
  },
  "zh /": {
   "long": 6,
@@ -655,9 +655,9 @@
   "repeated": 2
  },
  "zh /chains/asentum/": {
-  "long": 5,
-  "phrases": 5,
-  "repeated": 1
+  "long": 7,
+  "phrases": 6,
+  "repeated": 3
  },
  "zh /chains/avalanche/": {
   "long": 6,
@@ -685,7 +685,7 @@
   "repeated": 1
  },
  "zh /chains/bitcoin/": {
-  "long": 11,
+  "long": 10,
   "phrases": 14,
   "repeated": 4
  },
@@ -705,7 +705,7 @@
   "repeated": 1
  },
  "zh /chains/bnb-chain/": {
-  "long": 6,
+  "long": 7,
   "phrases": 13,
   "repeated": 2
  },
@@ -777,7 +777,7 @@
  "zh /chains/ethereum/": {
   "long": 10,
   "phrases": 21,
-  "repeated": 4
+  "repeated": 5
  },
  "zh /chains/fetch-ai/": {
   "long": 7,
@@ -855,9 +855,9 @@
   "repeated": 2
  },
  "zh /chains/kvanta5/": {
-  "long": 9,
-  "phrases": 10,
-  "repeated": 2
+  "long": 12,
+  "phrases": 11,
+  "repeated": 4
  },
  "zh /chains/litecoin/": {
   "long": 8,
@@ -875,9 +875,9 @@
   "repeated": 2
  },
  "zh /chains/mercatura/": {
-  "long": 9,
-  "phrases": 10,
-  "repeated": 1
+  "long": 10,
+  "phrases": 12,
+  "repeated": 3
  },
  "zh /chains/minima/": {
   "long": 9,
@@ -885,7 +885,7 @@
   "repeated": 2
  },
  "zh /chains/mochimo/": {
-  "long": 6,
+  "long": 7,
   "phrases": 12,
   "repeated": 2
  },
@@ -895,9 +895,9 @@
   "repeated": 3
  },
  "zh /chains/monero/": {
-  "long": 6,
-  "phrases": 6,
-  "repeated": 1
+  "long": 7,
+  "phrases": 7,
+  "repeated": 3
  },
  "zh /chains/near/": {
   "long": 14,
@@ -1036,8 +1036,8 @@
  },
  "zh /chains/solana/": {
   "long": 11,
-  "phrases": 14,
-  "repeated": 1
+  "phrases": 15,
+  "repeated": 3
  },
  "zh /chains/soon/": {
   "long": 2,
@@ -1065,7 +1065,7 @@
   "repeated": 1
  },
  "zh /chains/starknet/": {
-  "long": 10,
+  "long": 11,
   "phrases": 25,
   "repeated": 4
  },
@@ -1146,13 +1146,13 @@
  },
  "zh /chains/xrp-ledger/": {
   "long": 9,
-  "phrases": 13,
-  "repeated": 1
+  "phrases": 12,
+  "repeated": 2
  },
  "zh /chains/zcash/": {
-  "long": 9,
+  "long": 10,
   "phrases": 11,
-  "repeated": 1
+  "repeated": 2
  },
  "zh /changes/": {
   "long": 1,
@@ -1215,8 +1215,8 @@
   "repeated": 0
  },
  "zh /x/": {
-  "long": 68,
-  "phrases": 81,
-  "repeated": 19
+  "long": 97,
+  "phrases": 110,
+  "repeated": 34
  }
 }

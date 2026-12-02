@@ -184,6 +184,22 @@
    "unverified": [],
    "x_talk": [
     {
+     "date": "2026-12-01",
+     "who": "Adam Back",
+     "relation": {
+      "zh": "Blockstream 联合创始人兼 CEO",
+      "en": "Co-founder and CEO of Blockstream"
+     },
+     "role": "researcher",
+     "type": "statement",
+     "summary": {
+      "zh": "称此前的格密码论文没有现实的经典或量子影响，主要供复杂性理论研究者参考。",
+      "en": "Says the lattice paper turned out to have no real-world classical or quantum impact, of interest mostly to complexity theorists."
+     },
+     "url": "https://x.com/adam3us/status/2127654758450110619",
+     "checked": "2026-12-02"
+    },
+    {
      "date": "2026-11-30",
      "who": "Adam Back",
      "relation": {
@@ -216,6 +232,22 @@
      "checked": "2026-11-28"
     },
     {
+     "date": "2026-11-23",
+     "who": "Blockstream",
+     "relation": {
+      "zh": "Blockstream 公司账号（其研究团队做抗量子签名）",
+      "en": "Blockstream company account; its research team works on post-quantum signatures"
+     },
+     "role": "researcher",
+     "type": "research",
+     "summary": {
+      "zh": "称其研究团队在四款硬件钱包（含 Jade Plus）上测试五种哈希签名方案，均能签名。",
+      "en": "Says its research team tested five hash-based signature schemes on four hardware wallets, including Jade Plus, and all could sign."
+     },
+     "url": "https://x.com/Blockstream/status/2124662424296968468",
+     "checked": "2026-12-02"
+    },
+    {
      "date": "2026-11-04",
      "who": "Adam Back",
      "relation": {
@@ -232,6 +264,22 @@
      "checked": "2026-11-28"
     },
     {
+     "date": "2026-10-29",
+     "who": "Blockstream",
+     "relation": {
+      "zh": "Blockstream 公司账号（其研究团队做抗量子签名）",
+      "en": "Blockstream company account; its research team works on post-quantum signatures"
+     },
+     "role": "researcher",
+     "type": "research",
+     "summary": {
+      "zh": "称其研究团队把硬件钱包签署抗量子交易的时间从 20 多秒降到约 3 秒。",
+      "en": "Says its research team cut the time to sign a post-quantum transaction on a hardware wallet from over 20 seconds to about 3."
+     },
+     "url": "https://x.com/Blockstream/status/2115909357238206836",
+     "checked": "2026-12-02"
+    },
+    {
      "date": "2026-09-16",
      "who": "Jameson Lopp",
      "relation": {
@@ -246,6 +294,38 @@
      },
      "url": "https://x.com/lopp/status/2100267873822249329",
      "checked": "2026-11-28"
+    },
+    {
+     "date": "2025-12-10",
+     "who": "Blockstream",
+     "relation": {
+      "zh": "Blockstream 公司账号（其研究团队做抗量子签名）",
+      "en": "Blockstream company account; its research team works on post-quantum signatures"
+     },
+     "role": "researcher",
+     "type": "research",
+     "summary": {
+      "zh": "分析适用于比特币的抗量子签名方案，称签名约 3-4 KB，基于哈希函数。",
+      "en": "Analyzes post-quantum signature schemes optimized for Bitcoin, with signature sizes of about 3-4 KB, built on hash functions."
+     },
+     "url": "https://x.com/Blockstream/status/1998623435929563224",
+     "checked": "2026-12-02"
+    },
+    {
+     "date": "2024-12-21",
+     "who": "Adam Back",
+     "relation": {
+      "zh": "Blockstream 联合创始人兼 CEO",
+      "en": "Co-founder and CEO of Blockstream"
+     },
+     "role": "researcher",
+     "type": "statement",
+     "summary": {
+      "zh": "回复中称 Taproot 的抗量子思路，是对备用花费路径做抗量子承诺；Taproot 使用未哈希的公钥。",
+      "en": "In a reply, says the Taproot post-quantum plan was a post-quantum commitment to alternate spend paths; Taproot uses unhashed public keys."
+     },
+     "url": "https://x.com/adam3us/status/1870447241187770601",
+     "checked": "2026-12-02"
     }
    ],
    "sources": [
@@ -493,6 +573,38 @@
    "unverified": [],
    "x_talk": [
     {
+     "date": "2026-11-23",
+     "who": "Ethereum Foundation",
+     "relation": {
+      "zh": "以太坊基金会官方号",
+      "en": "Official Ethereum Foundation account"
+     },
+     "role": "official",
+     "type": "research",
+     "summary": {
+      "zh": "分享 Kevaundray 的文章《PQAI #0：为后量子、后 AI 时代准备以太坊》。",
+      "en": "Shares \"PQAI #0: Preparing Ethereum for a post-quantum, post-AI world\" by Kevaundray."
+     },
+     "url": "https://x.com/ethereumfndn/status/2125011648675029353",
+     "checked": "2026-12-02"
+    },
+    {
+     "date": "2026-11-03",
+     "who": "Ethereum Foundation",
+     "relation": {
+      "zh": "以太坊基金会官方号",
+      "en": "Official Ethereum Foundation account"
+     },
+     "role": "official",
+     "type": "research",
+     "summary": {
+      "zh": "称量子威胁的预估时间提前，以太坊三层实现抗量子的预估也提前；leanVM 已端到端形式化验证。",
+      "en": "Says Q-Day estimates have moved up, as have estimates for quantum resistance on all three layers, and that leanVM is verified end to end."
+     },
+     "url": "https://x.com/ethereumfndn/status/2117717427920498698",
+     "checked": "2026-12-02"
+    },
+    {
      "date": "2026-10-31",
      "who": "Ethereum",
      "relation": {
@@ -507,6 +619,38 @@
      },
      "url": "https://x.com/ethereum/status/2116576765506437319",
      "checked": "2026-11-28"
+    },
+    {
+     "date": "2026-10-07",
+     "who": "Vitalik Buterin",
+     "relation": {
+      "zh": "以太坊联合创始人",
+      "en": "Ethereum co-founder"
+     },
+     "role": "founder_core",
+     "type": "statement",
+     "summary": {
+      "zh": "称不建议现在匆忙把资金转入新钱包，但应尽量减少对易受量子和 AI 攻击的密码学的依赖。",
+      "en": "Says nobody should scramble to new wallets today, but exposure to quantum-vulnerable and AI-vulnerable cryptography should be minimized."
+     },
+     "url": "https://x.com/VitalikButerin/status/2107976296320106851",
+     "checked": "2026-12-02"
+    },
+    {
+     "date": "2026-09-30",
+     "who": "Ethereum Foundation",
+     "relation": {
+      "zh": "以太坊基金会官方号",
+      "en": "Official Ethereum Foundation account"
+     },
+     "role": "official",
+     "type": "research",
+     "summary": {
+      "zh": "发起公开挑战：设计无状态哈希签名用于抗量子以太坊，用 Lean 证明，并刷新体积乘验证周期的纪录。",
+      "en": "Opens a challenge to design stateless hash-based signatures for post-quantum Ethereum, proven in Lean, to beat the size-times-cycles record."
+     },
+     "url": "https://x.com/ethereumfndn/status/2105314932283814382",
+     "checked": "2026-12-02"
     },
     {
      "date": "2026-09-09",
@@ -539,6 +683,86 @@
      },
      "url": "https://x.com/ethereumfndn/status/2096976125511541198",
      "checked": "2026-11-28"
+    },
+    {
+     "date": "2026-08-20",
+     "who": "Ethereum Foundation",
+     "relation": {
+      "zh": "以太坊基金会官方号",
+      "en": "Official Ethereum Foundation account"
+     },
+     "role": "official",
+     "type": "research",
+     "summary": {
+      "zh": "发起自动研究挑战，以基于哈希的 SNARK 推进抗量子以太坊，由 Lean 4 证明验证。",
+      "en": "Opens an autoresearch challenge to advance post-quantum Ethereum with hash-based SNARKs, verified by Lean 4 proofs."
+     },
+     "url": "https://x.com/ethereumfndn/status/2090485714660302877",
+     "checked": "2026-12-02"
+    },
+    {
+     "date": "2026-08-10",
+     "who": "Vitalik Buterin",
+     "relation": {
+      "zh": "以太坊联合创始人",
+      "en": "Ethereum co-founder"
+     },
+     "role": "founder_core",
+     "type": "plan",
+     "summary": {
+      "zh": "称把 2023 年路线图叠到当前 Strawmap 上，应对量子攻击的事项优先级上调。",
+      "en": "Says overlaying his 2023 roadmap on the current Strawmap shows work against quantum attacks moved up in priority."
+     },
+     "url": "https://x.com/VitalikButerin/status/2086824673556467938",
+     "checked": "2026-12-02"
+    },
+    {
+     "date": "2025-04-23",
+     "who": "Vitalik Buterin",
+     "relation": {
+      "zh": "以太坊联合创始人",
+      "en": "Ethereum co-founder"
+     },
+     "role": "founder_core",
+     "type": "statement",
+     "summary": {
+      "zh": "回复中称需要用基于哈希的方案取代 KZG，因为要抵御量子计算就必须如此。",
+      "en": "In a reply, says KZG must be replaced with something hash-based, since quantum resistance requires it."
+     },
+     "url": "https://x.com/VitalikButerin/status/1915169931303301563",
+     "checked": "2026-12-02"
+    },
+    {
+     "date": "2024-11-11",
+     "who": "Vitalik Buterin",
+     "relation": {
+      "zh": "以太坊联合创始人",
+      "en": "Ethereum co-founder"
+     },
+     "role": "founder_core",
+     "type": "statement",
+     "summary": {
+      "zh": "回复中称放弃 Verkle 的核心原因是应对量子计算，因此需要基于哈希的证明。",
+      "en": "In a reply, says the whole point of skipping Verkle is quantum resistance, so hash-based proofs are wanted."
+     },
+     "url": "https://x.com/VitalikButerin/status/1856120687003652099",
+     "checked": "2026-12-02"
+    },
+    {
+     "date": "2022-06-04",
+     "who": "Vitalik Buterin",
+     "relation": {
+      "zh": "以太坊联合创始人",
+      "en": "Ethereum co-founder"
+     },
+     "role": "founder_core",
+     "type": "statement",
+     "summary": {
+      "zh": "回复中称曾把 Merkle 加 STARK 当作抗量子备选，没有考虑过 Verkle 加 SNARK。",
+      "en": "In a reply, says Merkle plus STARK was considered as the post-quantum backup, but Verkle plus SNARK was not."
+     },
+     "url": "https://x.com/VitalikButerin/status/1533179038956630016",
+     "checked": "2026-12-02"
     }
    ],
    "sources": [
@@ -747,7 +971,25 @@
      "label": "BEP-736 PR"
     }
    ],
-   "last_reviewed": "2026-11-27"
+   "last_reviewed": "2026-11-27",
+   "x_talk": [
+    {
+     "date": "2026-05-15",
+     "who": "BNB Chain",
+     "relation": {
+      "zh": "BNB Chain 官方号",
+      "en": "Official BNB Chain account"
+     },
+     "role": "official",
+     "type": "research",
+     "summary": {
+      "zh": "发布研究报告，探讨 BSC 的抗量子迁移路径，含 ML-DSA-44 交易签名和 pqSTARK 聚合。",
+      "en": "Publishes a report on a possible BSC post-quantum migration path, including ML-DSA-44 transaction signatures and pqSTARK aggregation."
+     },
+     "url": "https://x.com/BNBCHAIN/status/2055121021548552472",
+     "checked": "2026-12-02"
+    }
+   ]
   },
   {
    "id": "xrp-ledger",
@@ -861,6 +1103,22 @@
      },
      "url": "https://x.com/XRPLF/status/2115849216643781059",
      "checked": "2026-11-28"
+    },
+    {
+     "date": "2026-05-19",
+     "who": "XRP Ledger Foundation",
+     "relation": {
+      "zh": "XRP Ledger 基金会官方号",
+      "en": "Official XRP Ledger Foundation account"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "zh": "称 XRP 账本内置密钥轮换，可切换到抗量子签名，同时保留原 r 地址。",
+      "en": "Says built-in key rotation lets XRP Ledger users switch to quantum-resistant signatures while keeping the same r-addresses."
+     },
+     "url": "https://x.com/XRPLF/status/2056799801065574415",
+     "checked": "2026-12-02"
     }
    ],
    "sources": [
@@ -1024,6 +1282,22 @@
      "checked": "2026-12-02"
     },
     {
+     "date": "2026-11-03",
+     "who": "Anatoly Yakovenko (toly)",
+     "relation": {
+      "zh": "Solana 联合创始人",
+      "en": "Co-founder of Solana"
+     },
+     "role": "founder_core",
+     "type": "statement",
+     "summary": {
+      "zh": "称加密货币的最大威胁是钓鱼和社会工程，而不是 AI 破解数学或量子计算机。",
+      "en": "Says phishing and social engineering, not AI breaking math or quantum computers, are the biggest threat to crypto."
+     },
+     "url": "https://x.com/toly/status/2117655384991384041",
+     "checked": "2026-12-02"
+    },
+    {
      "date": "2026-10-22",
      "who": "Solana",
      "relation": {
@@ -1038,6 +1312,22 @@
      },
      "url": "https://x.com/solana/status/2113312835350516163",
      "checked": "2026-11-28"
+    },
+    {
+     "date": "2025-12-16",
+     "who": "Solana",
+     "relation": {
+      "zh": "Solana 官方号",
+      "en": "Official Solana account"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "zh": "称 Solana 基金会已在一个 Solana 测试网上部署抗量子签名。",
+      "en": "Says the Solana Foundation has put post-quantum signatures on a Solana testnet."
+     },
+     "url": "https://x.com/solana/status/2000949886607618088",
+     "checked": "2026-12-02"
     }
    ],
    "sources": [
@@ -1255,6 +1545,38 @@
      },
      "url": "https://x.com/justinsuntron/status/2096499977208098997",
      "checked": "2026-11-28"
+    },
+    {
+     "date": "2026-08-27",
+     "who": "TRON DAO",
+     "relation": {
+      "zh": "TRON DAO 官方号",
+      "en": "Official TRON DAO account"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "zh": "称抗量子网络升级的目标是年底前完成。",
+      "en": "Says a quantum-resistant network upgrade is targeted for completion by year-end."
+     },
+     "url": "https://x.com/trondao/status/2093047600849006884",
+     "checked": "2026-12-02"
+    },
+    {
+     "date": "2026-08-08",
+     "who": "Justin Sun",
+     "relation": {
+      "zh": "TRON DAO 创始人",
+      "en": "Founder of TRON DAO"
+     },
+     "role": "founder_core",
+     "type": "statement",
+     "summary": {
+      "zh": "称抗量子方案正在 Nile 测试网测试，目标是成为首个抗量子区块链网络。",
+      "en": "Says post-quantum security is being tested on the Nile testnet, aiming to become the first quantum-resistant blockchain network."
+     },
+     "url": "https://x.com/justinsuntron/status/2086048336008859820",
+     "checked": "2026-12-02"
     }
    ],
    "sources": [
@@ -1513,6 +1835,38 @@
    "unverified": [],
    "x_talk": [
     {
+     "date": "2026-11-27",
+     "who": "Zcash",
+     "relation": {
+      "zh": "Zcash 官方号",
+      "en": "Official Zcash account"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "zh": "称 Shielded Labs 的 Epoch 项目旨在建抗量子屏蔽池，并发布首份技术更新。",
+      "en": "Says Shielded Labs' Epoch project aims to build a high-throughput post-quantum shielded pool, and shares its first technical update."
+     },
+     "url": "https://x.com/Zcash/status/2126352338218566043",
+     "checked": "2026-12-02"
+    },
+    {
+     "date": "2026-11-07",
+     "who": "Zooko Wilcox",
+     "relation": {
+      "zh": "Zcash 创始人",
+      "en": "Founder of Zcash"
+     },
+     "role": "founder_core",
+     "type": "statement",
+     "summary": {
+      "zh": "称一项结果表明，量子计算机攻击哈希函数并无指数级优势。",
+      "en": "Says a result strongly suggests quantum computers have no exponential advantage in attacking hash functions."
+     },
+     "url": "https://x.com/zooko/status/2119089643153174547",
+     "checked": "2026-12-02"
+    },
+    {
      "date": "2026-10-24",
      "who": "Zcash",
      "relation": {
@@ -1527,6 +1881,54 @@
      },
      "url": "https://x.com/Zcash/status/2114081549704626363",
      "checked": "2026-11-28"
+    },
+    {
+     "date": "2026-10-18",
+     "who": "Zcash",
+     "relation": {
+      "zh": "Zcash 官方号",
+      "en": "Official Zcash account"
+     },
+     "role": "official",
+     "type": "research",
+     "summary": {
+      "zh": "分享用一次性接收查看密钥实现 Zcash 抗量子不可链接交换的研究。",
+      "en": "Shares work on post-quantum unlinkable swaps for Zcash using one-time incoming viewing keys."
+     },
+     "url": "https://x.com/Zcash/status/2111775762135085182",
+     "checked": "2026-12-02"
+    },
+    {
+     "date": "2026-10-05",
+     "who": "Zooko Wilcox",
+     "relation": {
+      "zh": "Zcash 创始人",
+      "en": "Founder of Zcash"
+     },
+     "role": "founder_core",
+     "type": "research",
+     "summary": {
+      "zh": "宣布 HashSmash 开放科研项目，检验 SHA-256 等哈希函数；称抗量子密码学依赖哈希。",
+      "en": "Announces HashSmash, an open science project testing hashes such as SHA-256 and BLAKE3; notes post-quantum cryptography depends on hashes."
+     },
+     "url": "https://x.com/zooko/status/2107093458183713107",
+     "checked": "2026-12-02"
+    },
+    {
+     "date": "2025-10-29",
+     "who": "Zooko Wilcox",
+     "relation": {
+      "zh": "Zcash 创始人",
+      "en": "Founder of Zcash"
+     },
+     "role": "founder_core",
+     "type": "research",
+     "summary": {
+      "zh": "称已设计出更高效的抗量子数字签名算法，并预告与两位密码学者的节目。",
+      "en": "Says \"we\" have devised a more efficient post-quantum signature algorithm, in a post about an on-air talk with two cryptographers."
+     },
+     "url": "https://x.com/zooko/status/1983544768039899487",
+     "checked": "2026-12-02"
     }
    ],
    "sources": [
@@ -1792,7 +2194,57 @@
      "label": "MRL #159"
     }
    ],
-   "last_reviewed": "2026-11-27"
+   "last_reviewed": "2026-11-27",
+   "x_talk": [
+    {
+     "date": "2026-06-02",
+     "who": "Monero",
+     "relation": {
+      "zh": "Monero 项目主账号",
+      "en": "Monero project's main X account"
+     },
+     "role": "community",
+     "type": "proposal",
+     "summary": {
+      "zh": "称 Jamtis-PQ 是拟议中的 Monero 地址协议升级，用于抗量子加密。",
+      "en": "Says Jamtis-PQ is a proposed upgrade to Monero's addressing protocol for post-quantum encryption."
+     },
+     "url": "https://x.com/monero/status/2061882639267565576",
+     "checked": "2026-12-02"
+    },
+    {
+     "date": "2026-03-31",
+     "who": "Monero",
+     "relation": {
+      "zh": "Monero 项目主账号",
+      "en": "Monero project's main X account"
+     },
+     "role": "community",
+     "type": "research",
+     "summary": {
+      "zh": "称 FCMP++ 的前向保密可抵御量子计算机这类攻击者；实验室还在研究其他部分的抗量子加密。",
+      "en": "Says FCMP++ gives forward secrecy against a quantum-computer adversary, and the lab is researching post-quantum encryption for other parts."
+     },
+     "url": "https://x.com/monero/status/2039052154531352988",
+     "checked": "2026-12-02"
+    },
+    {
+     "date": "2025-10-28",
+     "who": "Monero",
+     "relation": {
+      "zh": "Monero 项目主账号",
+      "en": "Monero project's main X account"
+     },
+     "role": "community",
+     "type": "research",
+     "summary": {
+      "zh": "称研究实验室在研究抗量子加密；Jamtis 旨在抵御具备量子能力的对手。",
+      "en": "Says the Monero Research Lab is researching post-quantum encryption; Jamtis aims at forward secrecy against a quantum-enabled adversary."
+     },
+     "url": "https://x.com/monero/status/1983259501835763993",
+     "checked": "2026-12-02"
+    }
+   ]
   },
   {
    "id": "nexus",
@@ -2023,6 +2475,22 @@
    "unverified": [],
    "x_talk": [
     {
+     "date": "2026-11-27",
+     "who": "Starknet",
+     "relation": {
+      "zh": "Starknet 官方号",
+      "en": "Official Starknet account"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "zh": "称 STARK 基于哈希、SNARK 依赖曲线，因此 STARK 经得起量子计算机。",
+      "en": "Says STARKs are built on hashes while SNARKs lean on curves, so STARKs will survive quantum computers."
+     },
+     "url": "https://x.com/Starknet/status/2126276425040920739",
+     "checked": "2026-12-02"
+    },
+    {
      "date": "2026-10-29",
      "who": "Starknet",
      "relation": {
@@ -2053,6 +2521,22 @@
      },
      "url": "https://x.com/Starknet/status/2113545376997515564",
      "checked": "2026-11-28"
+    },
+    {
+     "date": "2026-10-21",
+     "who": "Starknet",
+     "relation": {
+      "zh": "Starknet 官方号",
+      "en": "Official Starknet account"
+     },
+     "role": "official",
+     "type": "research",
+     "summary": {
+      "zh": "发起挑战，降低抗量子签名成本：Falcon-512 签名耗 4840 万 gas，纪录约 2600 万。",
+      "en": "Opens a challenge to make quantum-resistant signatures cheaper: a Falcon-512 signature costs 48.4 million gas, the record about 26 million."
+     },
+     "url": "https://x.com/Starknet/status/2112922637848703424",
+     "checked": "2026-12-02"
     },
     {
      "date": "2026-10-08",
@@ -2255,6 +2739,86 @@
      },
      "url": "https://x.com/Algorand/status/2124503420052856872",
      "checked": "2026-11-28"
+    },
+    {
+     "date": "2023-04-19",
+     "who": "Algorand",
+     "relation": {
+      "zh": "Algorand 官方号",
+      "en": "Official Algorand account"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "zh": "引述 Chris Peikert：互操作和抗量子是两大重点，状态证明可同时解决。",
+      "en": "Quotes Chris Peikert: interoperability and post-quantum security are high priorities, and State Proofs address both."
+     },
+     "url": "https://x.com/Algorand/status/1648733199042740245",
+     "checked": "2026-12-02"
+    },
+    {
+     "date": "2022-08-17",
+     "who": "Algorand",
+     "relation": {
+      "zh": "Algorand 官方号",
+      "en": "Official Algorand account"
+     },
+     "role": "official",
+     "type": "research",
+     "summary": {
+      "zh": "分享其 CTO 的博客，介绍促成 Falcon 的研究；称 Algorand 使用这一抗量子签名方案。",
+      "en": "Shares its CTO's blog on the work that led to Falcon, the post-quantum signature scheme it says is used on Algorand."
+     },
+     "url": "https://x.com/Algorand/status/1560008588298436608",
+     "checked": "2026-12-02"
+    },
+    {
+     "date": "2022-03-16",
+     "who": "Algorand",
+     "relation": {
+      "zh": "Algorand 官方号",
+      "en": "Official Algorand account"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "zh": "称节点运行者现可与参与密钥一并生成并登记 Falcon 密钥，为状态证明的第一步。",
+      "en": "Says node runners can now generate and register Falcon keys alongside participation keys, a first step toward State Proofs."
+     },
+     "url": "https://x.com/Algorand/status/1504144133849460740",
+     "checked": "2026-12-02"
+    },
+    {
+     "date": "2020-08-04",
+     "who": "Algorand",
+     "relation": {
+      "zh": "Algorand 官方号",
+      "en": "Official Algorand account"
+     },
+     "role": "official",
+     "type": "research",
+     "summary": {
+      "zh": "祝贺其密码学工程师 Zhenfei Zhang 参与 NIST 抗量子标准化第三轮的 2 个候选算法。",
+      "en": "Congratulates engineer Zhenfei Zhang on contributing to two candidate algorithms in NIST's third round of post-quantum standardization."
+     },
+     "url": "https://x.com/Algorand/status/1290759071965089792",
+     "checked": "2026-12-02"
+    },
+    {
+     "date": "2019-02-05",
+     "who": "Algorand",
+     "relation": {
+      "zh": "Algorand 官方号",
+      "en": "Official Algorand account"
+     },
+     "role": "official",
+     "type": "research",
+     "summary": {
+      "zh": "祝贺其密码学工程师 Zhenfei Zhang 参与 NIST 抗量子标准化第二轮的 4 个候选算法。",
+      "en": "Congratulates engineer Zhenfei Zhang on contributing to four candidate algorithms in NIST's second round of post-quantum standardization."
+     },
+     "url": "https://x.com/Algorand/status/1092793167525625856",
+     "checked": "2026-12-02"
     }
    ],
    "extra_sources": [
@@ -2704,7 +3268,25 @@
    "algo_note": {
     "en": "WOTS+ transaction signatures. One active signing scheme in the reviewed material.",
     "zh": "交易使用 WOTS+ 签名。核查资料中只有这一种在用的签名方案。"
-   }
+   },
+   "x_talk": [
+    {
+     "date": "2026-12-01",
+     "who": "Mochimo",
+     "relation": {
+      "zh": "Mochimo 官方号",
+      "en": "Official Mochimo account"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "zh": "称自 2018 年主网起使用基于哈希的 WOTS+ 签名，不依赖格假设，无需迁移。",
+      "en": "Says it has used hash-based WOTS+ signatures since its June 2018 mainnet, with no lattice assumptions and nothing to migrate."
+     },
+     "url": "https://x.com/mochimocrypto/status/2127563366608896006",
+     "checked": "2026-12-02"
+    }
+   ]
   },
   {
    "id": "qrl",
@@ -2967,6 +3549,118 @@
      },
      "url": "https://x.com/QRLedger/status/2095134180237545635",
      "checked": "2026-11-28"
+    },
+    {
+     "date": "2022-09-16",
+     "who": "QRL",
+     "relation": {
+      "zh": "QRL 官方号",
+      "en": "Official QRL account"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "zh": "推出抗量子公共开发网预发布版，兼容以太坊 Web3 生态。",
+      "en": "Introduces a post-quantum public devnet pre-release compatible with the Ethereum Web3 ecosystem."
+     },
+     "url": "https://x.com/QRLedger/status/1570894616714711042",
+     "checked": "2026-12-02"
+    },
+    {
+     "date": "2020-11-04",
+     "who": "QRL",
+     "relation": {
+      "zh": "QRL 官方号",
+      "en": "Official QRL account"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "zh": "欢迎 NIST 推进推荐 XMSS 哈希签名方案，并称 QRL 因此是唯一使用 NIST 批准抗量子方案的区块链。",
+      "en": "Welcomes NIST moving toward recommending XMSS; says this makes QRL the only blockchain using a NIST-approved post-quantum scheme."
+     },
+     "url": "https://x.com/QRLedger/status/1323800175219888129",
+     "checked": "2026-12-02"
+    },
+    {
+     "date": "2020-05-20",
+     "who": "QRL",
+     "relation": {
+      "zh": "QRL 官方号",
+      "en": "Official QRL account"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "zh": "称基于 XMSS 的抗量子保护将登陆以太坊主网及其他合约平台，技术源自 QRL。",
+      "en": "Says XMSS-based post-quantum security is coming to Ethereum mainnet and other smart-contract platforms, powered by the tech behind QRL."
+     },
+     "url": "https://x.com/QRLedger/status/1263175155892867073",
+     "checked": "2026-12-02"
+    },
+    {
+     "date": "2020-04-07",
+     "who": "QRL",
+     "relation": {
+      "zh": "QRL 官方号",
+      "en": "Official QRL account"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "zh": "介绍 Bromine 硬分叉：称主网新增抗量子的加权阈值多重签名地址和交易。",
+      "en": "Describes the Bromine hard fork, which it says brings quantum-resistant weighted-threshold multisignature addresses to mainnet."
+     },
+     "url": "https://x.com/QRLedger/status/1247632323450986496",
+     "checked": "2026-12-02"
+    },
+    {
+     "date": "2019-10-25",
+     "who": "QRL",
+     "relation": {
+      "zh": "QRL 官方号",
+      "en": "Official QRL account"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "zh": "宣布设立 QRL 基金会研究部门，推进抗量子密码标准，回应谷歌的量子优越性成果。",
+      "en": "Announces a QRL Foundation research arm to advance post-quantum cryptographic standards, in response to Google's quantum supremacy result."
+     },
+     "url": "https://x.com/QRLedger/status/1187767190851739648",
+     "checked": "2026-12-02"
+    },
+    {
+     "date": "2019-02-07",
+     "who": "QRL",
+     "relation": {
+      "zh": "QRL 官方号",
+      "en": "Official QRL account"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "zh": "转述 NIST 就有状态哈希签名征求意见，称 NIST 拟批准 LMS 和 XMSS。",
+      "en": "Notes NIST's request for comments on stateful hash-based signatures, saying NIST intends to approve both LMS and XMSS."
+     },
+     "url": "https://x.com/QRLedger/status/1093551187947913217",
+     "checked": "2026-12-02"
+    },
+    {
+     "date": "2018-06-02",
+     "who": "QRL",
+     "relation": {
+      "zh": "QRL 官方号",
+      "en": "Official QRL account"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "zh": "称 QRL 采用 Winternitz OTS+ 和 XMSS 签名来抵御量子计算机。",
+      "en": "Says QRL uses Winternitz OTS+ and XMSS signatures to achieve quantum resistance."
+     },
+     "url": "https://x.com/QRLedger/status/1002924570725240832",
+     "checked": "2026-12-02"
     }
    ],
    "network": {
@@ -15781,7 +16475,57 @@
     "source_url": "https://github.com/Kvanta-Organization/Kvanta5-Core/releases/tag/1.0.3",
     "grade": "primary",
     "date": "2026-06-02"
-   }
+   },
+   "x_talk": [
+    {
+     "date": "2026-12-01",
+     "who": "KVANTA5",
+     "relation": {
+      "zh": "KVANTA5 官方号",
+      "en": "Official KVANTA5 account"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "zh": "披露 77,190 号区块：124 个 ML-DSA-87 签名输入、905,862 字节，费用 0.0233 KV5；称约为 ECDSA 载荷的 67 倍。",
+      "en": "Reports block #77,190: 124 ML-DSA-87 signed inputs, 905,862 bytes, 0.0233 KV5 in total fees; says that is about 67 times an ECDSA payload."
+     },
+     "url": "https://x.com/Kvanta5_QR/status/2127818339024097365",
+     "checked": "2026-12-02"
+    },
+    {
+     "date": "2026-11-25",
+     "who": "KVANTA5",
+     "relation": {
+      "zh": "KVANTA5 官方号",
+      "en": "Official KVANTA5 account"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "zh": "介绍设计：原生 P2QR 输出、ML-DSA-87 签名；称没有传统 ECDSA 签名路径。",
+      "en": "Describes its design: native P2QR outputs and ML-DSA-87 signatures, with, it says, no legacy ECDSA signing path."
+     },
+     "url": "https://x.com/Kvanta5_QR/status/2125481104538791991",
+     "checked": "2026-12-02"
+    },
+    {
+     "date": "2026-07-07",
+     "who": "KVANTA5",
+     "relation": {
+      "zh": "KVANTA5 官方号",
+      "en": "Official KVANTA5 account"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "zh": "称 283 号区块（2026-06-02）含 ML-DSA-87 交易，自称主网首笔；签名无传统部分。",
+      "en": "Says block #283 (2 June 2026) holds an ML-DSA-87 transaction it calls the first on a public mainnet, with no classical signature component."
+     },
+     "url": "https://x.com/Kvanta5_QR/status/2074359981923553609",
+     "checked": "2026-12-02"
+    }
+   ]
   },
   {
    "id": "mercatura",
@@ -15917,7 +16661,57 @@
     "source_url": "https://github.com/Mercatura-Core/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/README.md#L37",
     "grade": "primary",
     "date": "2026-12-01"
-   }
+   },
+   "x_talk": [
+    {
+     "date": "2026-11-17",
+     "who": "Mercatura",
+     "relation": {
+      "zh": "Mercatura 官方号",
+      "en": "Official Mercatura account"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "zh": "称首笔 MercaWeave 交易已在测试网确认，该方案为抗量子多输入签名。",
+      "en": "Says the first MercaWeave transaction, a post-quantum multi-input scheme, has confirmed on its testnet."
+     },
+     "url": "https://x.com/MercaturaCore/status/2122492415999422576",
+     "checked": "2026-12-02"
+    },
+    {
+     "date": "2026-11-03",
+     "who": "Mercatura",
+     "relation": {
+      "zh": "Mercatura 官方号",
+      "en": "Official Mercatura account"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "zh": "介绍 MercaWeave：称每个密钥用一个 ML-DSA-65 签名，抗量子交易最多缩小 98%；开发中，尚未启用。",
+      "en": "Introduces MercaWeave, which it says shrinks post-quantum transactions up to 98% with one ML-DSA-65 signature per key; not yet activated."
+     },
+     "url": "https://x.com/MercaturaCore/status/2117559370003456000",
+     "checked": "2026-12-02"
+    },
+    {
+     "date": "2026-11-01",
+     "who": "Mercatura",
+     "relation": {
+      "zh": "Mercatura 官方号",
+      "en": "Official Mercatura account"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "zh": "发布 Mercatura Core v0.1.3，点对点连接强制使用抗量子加密。",
+      "en": "Releases Mercatura Core v0.1.3 with mandatory post-quantum encrypted peer-to-peer connections."
+     },
+     "url": "https://x.com/MercaturaCore/status/2116896435035853163",
+     "checked": "2026-12-02"
+    }
+   ]
   },
   {
    "id": "asentum",
@@ -16054,7 +16848,57 @@
     "zh": "项目文档说从一开始所有签名都是 ML-DSA-65，没有传统密钥下的币需要迁移；这只有文档为证，节点代码不公开。",
     "source_url": "https://github.com/asentum-network/social/blob/4c7faf0f808fcba4f7c79778fb10712e0502f4ed/README.md",
     "grade": "official"
-   }
+   },
+   "x_talk": [
+    {
+     "date": "2026-11-30",
+     "who": "Asentum",
+     "relation": {
+      "zh": "Asentum 官方号",
+      "en": "Official Asentum account"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "zh": "列出每个签名用 ML-DSA-65、账户原生抗量子、无传统签名回退，均自创世块起。",
+      "en": "Lists ML-DSA-65 for every signature, native post-quantum accounts and no classical signature fallback, all from genesis."
+     },
+     "url": "https://x.com/Asentum/status/2127521778293412019",
+     "checked": "2026-12-02"
+    },
+    {
+     "date": "2026-10-25",
+     "who": "Asentum",
+     "relation": {
+      "zh": "Asentum 官方号",
+      "en": "Official Asentum account"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "zh": "称共识由抗量子签名保护：Aura 负责出块，GRANDPA 负责终局。",
+      "en": "Says post-quantum signatures secure its consensus, with Aura producing blocks and GRANDPA finalizing them."
+     },
+     "url": "https://x.com/Asentum/status/2114211472024707441",
+     "checked": "2026-12-02"
+    },
+    {
+     "date": "2026-07-29",
+     "who": "Asentum",
+     "relation": {
+      "zh": "Asentum 官方号",
+      "en": "Official Asentum account"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "zh": "称智能合约调用接口时，密钥同时用 X25519 与 ML-KEM-768 加密，一层被破，另一层仍有效。",
+      "en": "Says smart-contract API keys are encrypted with X25519 and ML-KEM-768 together, so if one is broken the other still holds."
+     },
+     "url": "https://x.com/Asentum/status/2082282183834616117",
+     "checked": "2026-12-02"
+    }
+   ]
   },
   {
    "id": "retium",
