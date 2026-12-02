@@ -15,6 +15,7 @@
   "en": "How we decide the cases the rules leave open, so you can check them yourself. A few rules need judgment: which category a chain is in, who counts as a core developer, what counts as merged into the official proposal repository, and when code written by a third party counts. The real cases below show how we decide.",
   "zh": "规则没写死的地方我们怎么判，这一页用真实案例讲清楚，方便你自己复核。需要判断的有几处：一条链归哪一类，谁算核心开发者，什么算合并进官方提案库，第三方写的代码什么时候算数。"
  },
+ "faq": true,
  "sections": [
   {
    "id": "kaspa",
@@ -291,7 +292,8 @@
       "zh": "每个档位由作者评定，判断按上面这套规则。改档之前，会另做一轮原始出处核对（用 AI 工具辅助阅读），改动作为公开提交记进 GitHub，链页的评级历史写明日期、原因和出处。你觉得哪条判错了，在 GitHub 开一个纠错 issue，附上原始出处，我们 2 天内回复。"
      }
     }
-   ]
+   ],
+   "faq": false
   }
  ],
  "lede": {

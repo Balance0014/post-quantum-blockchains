@@ -10,8 +10,8 @@ A continuously maintained, source-checked map of post-quantum cryptography in bl
 Data as of December 2, 2026:
 
 - Of the 73 largest blockchains (chains that need upgrading in the CoinGecko top 200, with their own network), **4** let holders sign with post-quantum keys on mainnet today: NEAR Protocol, Bittensor, Algorand and Starknet; **23** post-quantum native chains have done so by default since genesis.
-- Of all **103** chains tracked, **30** offer post-quantum signatures on mainnet (23 by default, 7 opt-in).
-- **92** original posts on X in the last 90 days in which official accounts or core figures talk about their chain's quantum plans, from 41 of the 103 chains, each checked: [see the posts](https://balance0014.github.io/post-quantum-blockchains/x/).
+- Of all **104** chains tracked, **31** offer post-quantum signatures on mainnet (23 by default, 8 opt-in).
+- **92** original posts on X in the last 90 days in which official accounts or core figures talk about their chain's quantum plans, from 41 of the 104 chains, each checked: [see the posts](https://balance0014.github.io/post-quantum-blockchains/x/).
 <!-- /summary -->
 
 ## What's in the map
@@ -112,11 +112,11 @@ Building with post-quantum cryptography, or know a project that is? [Open a subm
 
 ## Reuse or contribute
 
-Download the data, cite the review date of the entries you use and say what you changed. From version 0.5.0, data, charts and prose are **CC BY-NC 4.0**, and scripts are **MIT**. Linked third-party material keeps its own terms. See [LICENSE](LICENSE).
+Download the data, cite the review date of the entries you use and say what you changed. From version 0.5.0, data, charts and prose are **CC BY-NC 4.0**, and scripts are **MIT**; from version 0.6.0 the credit names the repository and the X account (copies of 0.5.0 and earlier may keep their old credit). Linked third-party material keeps its own terms. See [LICENSE](LICENSE).
 
 **Commercial use is free on three conditions** (an additional permission beyond CC BY-NC):
 
-1. Every screen that uses the data shows this credit with both links: "Data: [Post-Quantum Blockchains](https://balance0014.github.io/post-quantum-blockchains/), by [Balance Zhao](https://x.com/balance0014)". The [official badge and card](https://balance0014.github.io/post-quantum-blockchains/data/#embed) carry it for you.
+1. Every screen that uses the data shows this credit with its links: "Data: [Post-Quantum Blockchains](https://balance0014.github.io/post-quantum-blockchains/) · [github.com/Balance0014/post-quantum-blockchains](https://github.com/Balance0014/post-quantum-blockchains) · by [@balance0014](https://x.com/balance0014) (x.com/balance0014)". The [official badge and card](https://balance0014.github.io/post-quantum-blockchains/data/#embed) carry it for you.
 2. Show the date the data was checked, and update your copy at least once a week.
 3. Register the use in a ["Used by" issue](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=used-by.yml).
 

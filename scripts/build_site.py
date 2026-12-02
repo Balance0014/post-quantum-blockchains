@@ -36,6 +36,11 @@ EXTRA = {'people': 'data/nist-signature-people.json', 'timeline': 'data/authorit
 EXTRA_LABELS = {'people': 'data/nist-signature-labels.json', 'timeline': 'data/authority-timeline-labels.json',
                 'econ': 'data/token-economics-labels.json'}
 REPO = 'https://github.com/Balance0014/post-quantum-blockchains'
+# Cloudflare Web Analytics (no cookies, no personal identifiers; the token is public by design and sits in every page).
+# Added only with --analytics, which .github/workflows/pages.yml passes. A future Content-Security-Policy must allow
+# static.cloudflareinsights.com (script) and cloudflareinsights.com (beacon requests).
+CF_BEACON = ("<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
+             "data-cf-beacon='{\"token\": \"864a6a5a690f49be899d62178ee9ff52\"}'></script><!-- End Cloudflare Web Analytics -->")
 ORIGIN = 'https://balance0014.github.io'
 
 CHIPS = {
@@ -265,7 +270,7 @@ TEXT = {
            'home_title': 'Post-Quantum Blockchains: which chains are quantum-resistant today',
            'home_desc': 'Is Bitcoin quantum-resistant? A source-checked tracker of post-quantum signatures on the largest blockchains and on chains built post-quantum: {n} chains, each rated 0 to 5, with network data checked every week.',
            'chain_title': 'Is {name}{sp}quantum-resistant? Post-quantum status, sources and date',
-           'chain_q': 'Is {name} quantum-resistant?', 'og_alt_card': '{name}: stage {s} · {sn}. As of {d} · Post-Quantum Blockchains', 'og_alt': 'Post-Quantum Blockchains: {n} chains rated from stage 0 to 5, each checked against primary sources.',
+           'chain_q': 'Is {name} quantum-resistant?', 'og_alt_card': '{name}: stage {s} · {sn}. Sources checked {d} · Post-Quantum Blockchains by @balance0014', 'og_alt': 'Post-Quantum Blockchains: {n} chains rated from stage 0 to 5, each checked against primary sources.',
            'method_title': 'How we rate post-quantum readiness · Post-Quantum Blockchains',
            'method_desc': 'The six stages, the rating rules, the network checks with their thresholds, the algorithm labels, the evidence grades and every data field with its source and script.',
            'data_title': 'Data, API and embeds · Post-Quantum Blockchains',
@@ -292,7 +297,7 @@ TEXT = {
            'home_title': '抗量子区块链进度表：哪些链已经能用抗量子签名',
            'home_desc': '比特币能抗量子吗？逐条核对出处的抗量子进度表，覆盖市值最大的区块链和原生抗量子链，共 {n} 条，每条评 0 到 5 档；网络数据每周巡查，出处每月重核。',
            'chain_title': '{name}{sp}能抗量子吗？抗量子进展、出处和核对日期',
-           'chain_q': '{name}{sp}能抗量子吗？', 'og_alt_card': '{name}：{s} 档 · {sn}。截至 {d} · 抗量子区块链进度表', 'og_alt': '抗量子区块链进度表：{n} 条链按 0 到 5 档评定，每条都对照原始出处核对。',
+           'chain_q': '{name}{sp}能抗量子吗？', 'og_alt_card': '{name}：{s} 档 · {sn}。出处核对于 {d} · 抗量子区块链进度表，作者 @balance0014', 'og_alt': '抗量子区块链进度表：{n} 条链按 0 到 5 档评定，每条都对照原始出处核对。',
            'method_title': '评档方法 · 抗量子区块链进度表',
            'method_desc': '六个档位、评档规则、网络核查及其时限、算法标签、证据分级，以及每个数据字段的来源和脚本。',
            'data_title': '数据、接口和嵌入 · 抗量子区块链进度表',
@@ -741,6 +746,7 @@ def archives():
 
 def text_pages():
     """Load data/pages/*.json. Each file: slug, group (menu group), nav/title/desc/lede as {en, zh}, optional updated (YYYY-MM-DD),
+    optional faq: true (FAQPage structured data, one question per headed section; a section with faq: false is left out),
     and sections: [{id, h: {en, zh} (optional), body: [{p: {en, zh}, label: {en, zh} (optional, a bold run-in lead)} |
     {list: [{en, zh}, ...]} | {note: {en, zh}} | {links: [{href: https URL, text: {en, zh}}, ...]} (a row of buttons)]}]. lede is optional. "{asof}" in any text becomes the data date, "{top_n}" the market-cap cut (TOP_N)."""
     out = []
@@ -896,7 +902,7 @@ def milestone_events(views):
 CSV_COLUMNS = ('id', 'name', 'ticker', 'group', 'kind', 'market_cap_rank', 'stage', 'stage_name', 'algorithm',
                'default_signature', 'standard_status', 'security_level', 'publicly_broken_parameters', 'coverage', 'migration', 'migration_source', 'audit', 'audit_source',
                'pq_progress_90d', 'latest_pq_progress', 'network_status', 'pq_mainnet_since', 'pq_mainnet_since_basis',
-               'pq_mainnet_since_source', 'stage_basis', 'stage_source', 'last_reviewed', 'page', 'category')
+               'pq_mainnet_since_source', 'stage_basis', 'stage_source', 'last_reviewed', 'page', 'category', 'credit')
 
 CSV_STATUS = {'std': 'nist_standard', 'sel': 'nist_selected', 'var': 'variant_not_reviewed', 'hash': 'stateful_hash_based',
               'custom': 'own_construction', 'none': 'none'}
@@ -933,7 +939,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=())
                     'yes' if 'broken' in v['chips'] else '', v['cov'], mig.get('value', ''), mig.get('source_url', ''),
                     aud.get('value', ''), aud.get('source_url', ''), prog['n90'], (prog['latest'] or {}).get('date', ''),
                     v['net']['status'], s.get('date', ''), s.get('basis', ''), s.get('source_url', ''),
-                    v['basis']['en'], v['basis_src'] or '', v['reviewed'], page(v), v['category']])
+                    v['basis']['en'], v['basis_src'] or '', v['reviewed'], page(v), v['category'], embeds.CREDIT_EN])  # the credit travels with every row
     (d / 'chains.csv').write_text(buf.getvalue(), encoding='utf-8')
     top = [v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade']
     by_stage = lambda vs: ', '.join(f'stage {s}: {sum(1 for v in vs if v["stage"] == s)}' for s in range(6))
@@ -946,7 +952,9 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=())
              f'chains that need upgrading ({sum(1 for v in views if v["category"] == "needs_upgrade")}: mainnet launched with classical signatures, stage 0 to 4, or 5 once post-quantum becomes the default), '
              f'post-quantum native chains ({sum(1 for v in views if v["category"] == "native")}: post-quantum by default since the current mainnet\'s genesis, always stage 5) and '
              f'pre-mainnet projects ({sum(1 for v in views if v["category"] == "pre_mainnet")}: testnet or devnet only, built post-quantum, stage 0 to 3). '
-             'The market cap decides only which chains that need upgrading are listed.', '',
+             f'Chains that need upgrading are listed when they run their own network among the CoinGecko top {TOP_N} by market cap, or when '
+             f'their mainnet already lets holders use post-quantum signatures (stage 4 or 5) and they have public code and a sign of activity outside the team; '
+             'post-quantum native chains and pre-mainnet projects are listed whatever their market cap.', '',
              f'Chains that need upgrading among the CoinGecko top {TOP_N} by market cap ({len(top)} chains with their own network): {by_stage(top)}.', '',
              '## Pages',
              f'- [All chains]({ORIGIN + base}): table, stage charts and timeline; Chinese version at {ORIGIN + base}zh/',
@@ -964,7 +972,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=())
              f'(nist_standard, nist_selected, variant_not_reviewed, stateful_hash_based, own_construction, none), publicly_broken_parameters (yes when keys made before an upgrade use publicly broken parameters and nodes still verify them so their coins can move), NIST security level, coverage '
              f'(default, opt-in, testnet, none), how existing coins move (migration), audit of the post-quantum code, '
              f'post-quantum milestones with a primary source in the last 90 days and the latest one, network status, '
-             f'post-quantum mainnet start date, the sentence the stage rests on and its source',
+             f'post-quantum mainnet start date, the sentence the stage rests on and its source, the category, and the credit line to show (credit)',
              f'- [chains.json]({ORIGIN + base}data/chains.json): every chain with its stage, evidence, milestones and sources',
              f'- [network.json]({ORIGIN + base}data/network.json): the latest weekly network check (newest block, code activity)',
              f'- [stage-history.csv]({ORIGIN + base}data/stage-history.csv): every chain\'s first published stage and each change since, with reason and source; '
@@ -980,6 +988,9 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=())
              '## How to cite',
              f'Post-Quantum Blockchains (version {release["version"]}, {release["date"]}). {ORIGIN + base} . '
              f'Cite the chain page and the date you read it; stages change when primary sources do.', '',
+             'When you quote or reuse the data, write this credit line (from data version 0.6.0):', '',
+             f'{embeds.CREDIT_EN}', '',
+             f'Repository: {embeds.REPO_URL} · X: {embeds.AUTHOR_URL} (@balance0014)', '',
              '## Chains']
     for v in sorted(views, key=lambda v: (-v['stage'], v['rank'] or 999, v['name'])):
         since = f"; post-quantum on mainnet since {v['since']['date']}" if v['since'] else ''
@@ -1025,7 +1036,7 @@ def write_embeds(out, views, checked, release, base):
                      | {'json': f"{ORIGIN + base}data/chains/{v['id']}.json", 'page': page['en']})
     meta = {'schema': 'post-quantum-blockchains/index@1', 'version': release['version'], 'data_checked': checked,
             'license': 'CC BY-NC 4.0, free commercial use on conditions: ' + embeds.LICENSE_URL,
-            'attribution': f'Data: {embeds.SITE_EN}, by {embeds.AUTHOR}', 'author': embeds.AUTHOR_URL, 'chains': index}
+            'attribution': embeds.CREDIT_EN, 'repo': embeds.REPO_URL, 'author': embeds.AUTHOR_URL, 'chains': index}
     (api / 'index.json').write_text(json.dumps(meta, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     if bad:
         sys.exit(f'{len(bad)} problem(s) with data/schema/chain-v1.json (fix the data or embeds.chain_api; within version 1 '
@@ -1292,6 +1303,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default='_site')
     ap.add_argument('--base', default='/post-quantum-blockchains/')
+    ap.add_argument('--analytics', action='store_true', help='add the Cloudflare Web Analytics beacon to every page (the Pages deploy only; '
+                    'never local previews or test builds, so their visits stay out of the counts)')
     ap.add_argument('--changes', default='data/changes', help='folder of weekly issues (tests pass a fixture folder)')
     for k, f in EXTRA.items():
         ap.add_argument(f'--{k}', default=f, help=f'reference data file (default {f})')
@@ -1388,7 +1401,15 @@ def main():
         pages.append((lang, 'disclaimer/', dict(common, page='disclaimer', chains=[]), t['disc_title'], t['disc_desc'], None))
         for doc in tpages:
             d = json.loads(json.dumps(page_text(doc, lang), ensure_ascii=False).replace('{asof}', asof).replace('{top_n}', str(TOP_N)))
-            pages.append((lang, doc['slug'] + '/', dict(common, page='prose', chains=[], doc=d), d['title'] + t['title_tail'], d['desc'], None))
+            ld = None
+            if d.get('faq'):  # a page of questions and answers: one Question per headed section (each has its own anchor)
+                url = ORIGIN + path_for(lang, doc['slug'] + '/')
+                ans = lambda sec: ' '.join(((b['label'] + ('' if b['label'][-1] in '。，：；！？、' else ' ')) if b.get('label') else '') + b['p'] if 'p' in b else ' '.join(b['list']) if 'list' in b
+                                           else b.get('note', '') for b in sec['body'] if 'links' not in b).strip()
+                ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'zh-Hans' if lang == 'zh' else 'en', 'url': url,
+                      'mainEntity': [{'@type': 'Question', 'name': sec['h'], 'url': f"{url}#{sec['id']}",
+                                      'acceptedAnswer': {'@type': 'Answer', 'text': ans(sec)}} for sec in d['sections'] if sec.get('h') and sec.get('faq', True)]}
+            pages.append((lang, doc['slug'] + '/', dict(common, page='prose', chains=[], doc=d), d['title'] + t['title_tail'], d['desc'], ld))
         if people:
             pages.append((lang, 'designers/', dict(common, page='designers', chains=[], people=people), t['dz_title_t'], t['dz_desc'], None))
         if tl:
@@ -1495,9 +1516,10 @@ def main():
             'feed': ORIGIN + path_for(lang, 'changes/') + 'feed.xml', 'feed_title': esc(t['feed_title']),
             'nav': r['nav'], 'mnav': r['mnav'], 'app': r['app'], 'foot': r['foot'], 'asof': r['asof'], 'data': script_json(d),
             'jsonld': f'<script type="application/ld+json">{script_json(ld)}</script>' if ld else '',
+            'analytics': CF_BEACON if args.analytics else '',
             'og_type': 'article' if d['page'] == 'chain' else 'website', 'og_image': ORIGIN + base + fill_img,
             'og_alt': esc(t['og_alt'].format(n=len(views)) if 'cards/' not in fill_img else
-                          t['og_alt_card'].format(name=nm_of(d, lang), s=d['chains'][0]['stage'], sn=STAGE_NAMES[lang][d['chains'][0]['stage']], d=asof)),
+                          t['og_alt_card'].format(name=nm_of(d, lang), s=d['chains'][0]['stage'], sn=STAGE_NAMES[lang][d['chains'][0]['stage']], d=d['chains'][0]['reviewed'])),
         }
         # the first screen's rules are inlined; the full stylesheet loads without blocking the first paint
         fill['css'] = '\x00css\x00'
@@ -1531,7 +1553,7 @@ def main():
     (out / '404.html').write_text(
         '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
         '<meta name="color-scheme" content="light dark"><meta name="robots" content="noindex">'
-        '<script>try{var t=localStorage.getItem("pq-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>'
+        '<script>var t=null;try{t=localStorage.getItem("pq-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")</script>'
         f'<title>{esc(t["nf_title"])}</title><link rel="icon" href="{base}assets/logo.svg" type="image/svg+xml">'
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600&display=swap">'
         f'<link rel="stylesheet" href="{base}assets/style.css?v={version}"></head><body>'
@@ -1549,7 +1571,7 @@ def main():
         'document.querySelectorAll(".nf-q").forEach(function(f){var i=f.querySelector("input");if(w&&!/^(chains|zh|method|\\d+)$/.test(w))i.value=w;'
         'f.addEventListener("submit",function(e){e.preventDefault();var q=i.value.trim();'
         'location.href=f.dataset.home+(q?"#chains?q="+encodeURIComponent(q):"#chains")})})})()</script>'
-        '</body></html>\n', encoding='utf-8')
+        + (CF_BEACON if args.analytics else '') + '</body></html>\n', encoding='utf-8')
 
     # sitemap with language alternates
     urls = []

@@ -1,7 +1,7 @@
 """Per-chain JSON (the API), badges and cards that other sites embed.
 
-Every embed carries the credit the license asks for: the badge and the card name the site, link to the chain's page,
-and the HTML snippets add the author's link. Badges and cards are rebuilt from the data on every build, so a page
+Every embed carries the credit the license asks for: the badge and the card name the site, the repository and the X
+handle (@balance0014), link to the chain's page, and the HTML snippets add the full credit line with three links. Badges and cards are rebuilt from the data on every build, so a page
 that embeds one always shows the current stage and check date without copying anything.
 """
 from html import escape
@@ -11,10 +11,16 @@ SITE_ZH = '抗量子区块链进度表'
 AUTHOR, AUTHOR_URL = 'Balance Zhao', 'https://x.com/balance0014'
 LICENSE_URL = 'https://github.com/Balance0014/post-quantum-blockchains/blob/main/LICENSE'
 SITE_URL = 'https://balance0014.github.io/post-quantum-blockchains/'
+REPO_URL = 'https://github.com/Balance0014/post-quantum-blockchains'
+REPO_SHORT, HANDLE, X_SHORT = 'github.com/Balance0014/post-quantum-blockchains', '@balance0014', 'x.com/balance0014'
+# The one credit line (from data version 0.6.0): every outlet carries the repository and the X handle.
+# scripts/credit_check.py fails the build's checks when an outlet lacks either.
+CREDIT_EN = f'Data: {SITE_EN} · {REPO_SHORT} · by {HANDLE} ({X_SHORT})'
+CREDIT_ZH = f'数据来源：{SITE_ZH} · {REPO_SHORT} · 作者 {HANDLE}（{X_SHORT}）'
 # the license block at the top of chains.json, sources.json and network.json, and in each chain's API file
 DATA_LICENSE = {
     'name': 'CC BY-NC 4.0', 'url': 'https://creativecommons.org/licenses/by-nc/4.0/',
-    'attribution': f'Data: {SITE_EN} ({SITE_URL}), by {AUTHOR} ({AUTHOR_URL})',
+    'attribution': CREDIT_EN,
     'commercial_use': 'Free with the attribution on every screen, the check date shown, weekly updates and a "Used by" registration.',
     'terms': LICENSE_URL,
 }
@@ -49,8 +55,8 @@ def badge_svg(v, names, lang):
     lw, rw = text_width(left) + 16, text_width(right) + 16
     W = round(lw + rw)
     nm = v['zh_name'] if lang == 'zh' and v.get('zh_name') else v['name']
-    label = (f'{SITE_ZH}：{nm}{" " if nm[-1].isascii() else ""}{right}' if lang == 'zh'
-             else f'{SITE_EN}: {nm} is at stage {v["stage"]} of 5, {names[v["stage"]]}')
+    label = (f'{nm}{" " if nm[-1].isascii() else ""}{right}。{SITE_ZH}，作者 {HANDLE}（{REPO_SHORT}）' if lang == 'zh'
+             else f'{nm} is at stage {v["stage"]} of 5, {names[v["stage"]]}. {SITE_EN} by {HANDLE} ({REPO_SHORT})')
     s, fg = v['stage'], STAGE_FG[v['stage']]
     t = lambda x, cx, s_, col: (f'<text x="{cx}" y="15" fill="#010101" fill-opacity=".25" textLength="{text_width(s_)}">{escape(s_)}</text>'
                                 f'<text x="{cx}" y="14" fill="{col}" textLength="{text_width(s_)}">{escape(s_)}</text>')
@@ -69,7 +75,8 @@ def card_svg(v, names, lang, checked):
     stage_line = f'第 {s} 档（最高 5 档）：{names[s]}' if zh else f'Stage {s} of 5: {names[s]}'
     date_line = f'核对于 {checked}' if zh else f'Checked {checked}'
     brand = SITE_ZH if zh else SITE_EN
-    label = f'{brand}：{nm}，{stage_line}。{date_line}。' if zh else f'{brand}: {nm}, {stage_line}. {date_line}.'
+    credit = CREDIT_ZH if zh else CREDIT_EN
+    label = f'{nm}，{stage_line}。{date_line}。{credit}' if zh else f'{nm}, {stage_line}. {date_line}. {credit}'
     edge = ' stroke="#cfcfda"'
     bars = ''.join(f'<rect x="{20 + i * 27}" y="62" width="24" height="8" rx="2" fill="{STAGE_BG[i] if i <= s else "#eeeef3"}"'
                    f'{edge if i > s or i == 0 else ""}/>' for i in range(6))
@@ -80,7 +87,8 @@ def card_svg(v, names, lang, checked):
             f'<text x="20" y="32" font-size="18" font-weight="600" fill="#1c1630">{escape(nm)}</text>'
             f'<text x="340" y="32" font-size="12" text-anchor="end" fill="#5b5873">{escape(v["ticker"])}</text>'
             f'<text x="20" y="52" font-size="13" fill="#2d2943">{escape(stage_line)}</text>{bars}'
-            f'<text x="20" y="94" font-size="11.5" fill="#5b5873">{escape(date_line)} · {escape(brand)}</text></g></svg>\n')
+            f'<text x="20" y="88" font-size="11.5" fill="#5b5873">{escape(date_line)} · {escape(brand)}</text>'
+            f'<text x="20" y="102" font-size="9.5" fill="#6c6985">{HANDLE} · {REPO_SHORT}</text></g></svg>\n')
 
 
 def chain_api(v, names_all, checked, version, page, badge, card):
@@ -95,8 +103,7 @@ def chain_api(v, names_all, checked, version, page, badge, card):
         'post_quantum_mainnet_since': (v['since'] or {}).get('date'),
         'basis': v['basis'], 'basis_source': v['basis_src'], 'last_reviewed': v['reviewed'],
         'page': page, 'badge': badge, 'card': card,
-        'attribution': {'text': f'Data: {SITE_EN}, by {AUTHOR}', 'text_zh': f'数据来源：{SITE_EN}，作者 {AUTHOR}',
-                        'site': SITE_URL, 'author': AUTHOR_URL},
+        'attribution': {'text': CREDIT_EN, 'text_zh': CREDIT_ZH, 'site': SITE_URL, 'repo': REPO_URL, 'author': AUTHOR_URL, 'handle': HANDLE},
         'license': {k: v for k, v in DATA_LICENSE.items() if k != 'attribution'},
     }
 
@@ -107,6 +114,7 @@ def snippets(v, lang):
     nm = v.get('zh_name') if zh and v.get('zh_name') else v['name']
     page = f"{SITE_URL}{'zh/' if zh else ''}chains/{v['id']}/"
     badge = f"{SITE_URL}badges/{'zh/' if zh else ''}{v['id']}.svg"
-    alt = f"{nm}：抗量子第 {v['stage']} 档" if zh else f"{nm}: post-quantum stage {v['stage']} of 5"
+    alt = (f"{nm}：抗量子第 {v['stage']} 档（{SITE_ZH}，作者 {HANDLE}）" if zh
+           else f"{nm}: post-quantum stage {v['stage']} of 5 ({SITE_EN} by {HANDLE})")
     return {'page': page, 'md': f'[![{alt}]({badge})]({page})',
             'html': f'<a href="{page}"><img src="{badge}" alt="{alt}" height="20"></a>'}

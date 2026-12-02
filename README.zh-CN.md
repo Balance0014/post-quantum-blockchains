@@ -10,8 +10,8 @@
 数据截至 2026 年 12 月 2 日：
 
 - 市值前 200 的 73 条链（CoinGecko 市值前 200 中有自己网络、需要升级的链）里，今天有 **4** 条能让持币人在主网用上抗量子签名：NEAR Protocol、Bittensor、Algorand、Starknet；另有 **23** 条原生抗量子链，从创世起就默认使用。
-- 收录的全部 **103** 条链里，主网已能用抗量子签名的有 **30** 条（默认 23 条、可选 7 条）。
-- 近 90 天有 **92** 条 X 原帖是官方号或核心人物在谈抗量子，来自 103 条里的 41 条链，逐条核对：[看 X 上的讨论](https://balance0014.github.io/post-quantum-blockchains/zh/x/)。
+- 收录的全部 **104** 条链里，主网已能用抗量子签名的有 **31** 条（默认 23 条、可选 8 条）。
+- 近 90 天有 **92** 条 X 原帖是官方号或核心人物在谈抗量子，来自 104 条里的 41 条链，逐条核对：[看 X 上的讨论](https://balance0014.github.io/post-quantum-blockchains/zh/x/)。
 <!-- /summary -->
 
 ## 全景图里有什么
@@ -109,11 +109,11 @@ r8 的时间设定保留情景归属，历史容量算例单独说明。原图�
 
 ## 怎么用、怎么纠错
 
-可以下载[项目表 CSV](data/projects.csv) 或 [JSON](data/projects.json) 自己分析。引用时请注明所用条目的核对日期，改过的请说明改了什么。从 0.5.0 版起，数据、图片和文字采用 **CC BY-NC 4.0**，脚本采用 **MIT**。链接到的第三方材料按其原有条款。详见 [LICENSE](LICENSE)（英文）。
+可以下载[项目表 CSV](data/projects.csv) 或 [JSON](data/projects.json) 自己分析。引用时请注明所用条目的核对日期，改过的请说明改了什么。从 0.5.0 版起，数据、图片和文字采用 **CC BY-NC 4.0**，脚本采用 **MIT**；从 0.6.0 版起，署名要带上代码库和 X 账号（0.5.0 及更早的副本可以沿用原来的署名）。链接到的第三方材料按其原有条款。详见 [LICENSE](LICENSE)（英文）。
 
 **商用免费，但要满足三个条件**（CC BY-NC 之外的额外许可）：
 
-1. 用到数据的每一屏都显示这条带两个链接的署名：「数据来源：[Post-Quantum Blockchains](https://balance0014.github.io/post-quantum-blockchains/zh/)，作者 [Balance Zhao](https://x.com/balance0014)」。直接用[官方徽章和卡片](https://balance0014.github.io/post-quantum-blockchains/zh/data/#embed)就自带署名。
+1. 用到数据的每一屏都显示这条带链接的署名：「数据来源：[抗量子区块链进度表](https://balance0014.github.io/post-quantum-blockchains/zh/) · [github.com/Balance0014/post-quantum-blockchains](https://github.com/Balance0014/post-quantum-blockchains) · 作者 [@balance0014](https://x.com/balance0014)（x.com/balance0014）」。直接用[官方徽章和卡片](https://balance0014.github.io/post-quantum-blockchains/zh/data/#embed)就自带署名。
 2. 标出数据的核对日期，并且至少每周同步一次。
 3. 开一个[「Used by」issue](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=used-by.yml) 登记用途。
 

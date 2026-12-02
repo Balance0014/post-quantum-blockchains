@@ -25,12 +25,12 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
 # the words on the card, in each language (the site's own wording: scripts/site/app.js)
 WORDS = {
-    "en": {"brand": "POST-QUANTUM BLOCKCHAINS", "by": "by Balance Zhao · @balance0014",
+    "en": {"brand": "POST-QUANTUM BLOCKCHAINS", "by": "by @balance0014 · github.com/Balance0014/post-quantum-blockchains",
            "h1": "Which blockchains can sign with <em>post-quantum keys</em> today?",
            "cap": "The %d largest blockchains (CoinGecko top %d), by stage 0 to 5",
            "stages": ["Nothing public", "Research", "Formal proposal", "Testnet", "Mainnet opt-in", "Default"],
            "k_lead": "largest chains offer it on mainnet", "k_all": "post-quantum native chains", "k_date": "data as of"},
-    "zh": {"brand": "抗量子区块链进度表", "by": "作者 Balance Zhao · @balance0014",
+    "zh": {"brand": "抗量子区块链进度表", "by": "作者 @balance0014 · github.com/Balance0014/post-quantum-blockchains",
            "h1": "哪些区块链今天已能用<em>抗量子签名</em>？",
            "cap": "市值前 %2$d 的 %1$d 条链，按 0 到 5 档",
            "stages": ["无公开进展", "仅有研究", "已有正式提案", "仅限测试网", "主网可选用", "默认抗量子"],
@@ -75,7 +75,8 @@ def html(info, lang="en"):
     segs = "".join(
         '<div class="seg" style="flex:%d 1 0;background:%s;color:%s"><i>%d</i><b>%d</b></div>' % (n, STAGE_BG[s], STAGE_FG[s], s, n)
         for s, n in enumerate(top) if n)
-    legend = "".join('<span><i style="background:%s"></i>%d %s</span>' % (STAGE_BG[s], s, label) for s, label in enumerate(w["stages"]))
+    # only stages that have a segment in the bar; native chains (always stage 5) are counted apart, in the figures below
+    legend = "".join('<span><i style="background:%s"></i>%d %s</span>' % (STAGE_BG[s], s, label) for s, label in enumerate(w["stages"]) if top[s])
     from build_site import LOGO_SVG  # the site's own mark, so the share image and the site carry the same logo
     glyph = LOGO_SVG
     return """<!doctype html><meta charset="utf-8">

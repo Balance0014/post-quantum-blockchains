@@ -626,9 +626,20 @@ test.describe('All pages', () => {
     }
   });
 
-  test('Home: a first-time visitor gets the system setting, not a forced theme', async ({ page, u }) => {
+  test('Home: a first-time visitor gets the dark theme even when the system is set to light', async ({ page, u }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.evaluate(() => { try { localStorage.removeItem('pq-theme'); } catch (e) {} });
     await page.goto(u(''));
-    await expect(page.locator('html')).not.toHaveAttribute('data-theme', /./);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#0d0c13');
+  });
+
+  test('Home: a visitor who chose light gets light', async ({ page, u }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto(u(''));
+    await page.evaluate(() => localStorage.setItem('pq-theme', 'light'));
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   });
 
   test('Home: the theme switch flips and is remembered', async ({ page, u }) => {

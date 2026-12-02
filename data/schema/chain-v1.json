@@ -320,7 +320,8 @@
    "type": "object",
    "required": [
     "text",
-    "site"
+    "site",
+    "repo"
    ],
    "properties": {
     "text": {
@@ -338,8 +339,18 @@
      "type": "string",
      "format": "uri",
      "pattern": "^https://"
+    },
+    "repo": {
+     "type": "string",
+     "format": "uri",
+     "pattern": "^https://github\\.com/"
+    },
+    "handle": {
+     "type": "string",
+     "pattern": "^@"
     }
-   }
+   },
+   "description": "The credit to show: text (English) and text_zh name the site, the repository and the X handle; site, repo and author are the three links."
   },
   "license": {
    "type": "object",

@@ -3,7 +3,7 @@
  "license": {
   "name": "CC BY-NC 4.0",
   "url": "https://creativecommons.org/licenses/by-nc/4.0/",
-  "attribution": "Data: Post-Quantum Blockchains (https://balance0014.github.io/post-quantum-blockchains/), by Balance Zhao (https://x.com/balance0014)",
+  "attribution": "Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)",
   "commercial_use": "Free with the attribution on every screen, the check date shown, weekly updates and a \"Used by\" registration.",
   "terms": "https://github.com/Balance0014/post-quantum-blockchains/blob/main/LICENSE"
  },
@@ -16150,6 +16150,154 @@
     "probe_source": "https://docs.ritualfoundation.org (rpc.ritualfoundation.org is the RPC listed in the official docs)"
    },
    "last_reviewed": "2026-12-02"
+  },
+  {
+   "id": "q-bitx",
+   "name": "Q-BitX",
+   "zh_name": null,
+   "aliases": [
+    "QBX",
+    "QBitX",
+    "Q BitX"
+   ],
+   "pinyin": [],
+   "ticker": "QBX",
+   "kind": "upgrading",
+   "network_status": "mainnet",
+   "layer": "L1",
+   "coingecko_id": null,
+   "mcap_rank": null,
+   "stage": 4,
+   "stage_label": "Mainnet opt-in",
+   "stage_basis": {
+    "en": "A SHA256d proof-of-work chain derived from Bitcoin Core. From block 230,000 (2026-09-24) its consensus code verifies Dilithium signatures in native post-quantum witness outputs (src/script/interpreter.cpp, SCRIPT_VERIFY_PQ_WITNESS), and the wallet makes a post-quantum address with getnewaddress \"\" pq. The wallet's default address type is still the classical bech32 one, and classical scripts stay valid, so post-quantum protection is opt-in.",
+    "zh": "源自 Bitcoin Core 的 SHA256d 工作量证明链。从第 230,000 号区块（2026-09-24）起，共识代码对原生抗量子见证输出验证 Dilithium 签名（src/script/interpreter.cpp，SCRIPT_VERIFY_PQ_WITNESS），钱包用 getnewaddress \"\" pq 生成抗量子地址。钱包默认地址类型仍是传统的 bech32，传统脚本也继续有效，所以抗量子保护是可选的。"
+   },
+   "pq_mainnet_since": {
+    "date": "2026-09-24",
+    "basis": "activation",
+    "event": {
+     "en": "Native post-quantum witness activated at block 230,000, mined 2026-09-24 13:49:33 UTC (block time read from the project explorer).",
+     "zh": "原生抗量子见证在第 230,000 号区块激活，该区块挖出于 2026-09-24 13:49:33 UTC（区块时间取自项目自己的区块浏览器）。"
+    },
+    "source_url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/kernel/chainparams_main.cpp#L113-L115",
+    "grade": "primary"
+   },
+   "algo": {
+    "en": "Opt-in Dilithium3 (pq-crystals reference code; whether it is the round-3 version or FIPS 204 ML-DSA-65 was not reviewed)",
+    "zh": "可选用的 Dilithium3（pq-crystals 参考代码；是第三轮版本还是 FIPS 204 定稿的 ML-DSA-65，没有核实）"
+   },
+   "algo_chips": [
+    "family"
+   ],
+   "consensus": {
+    "en": "PoW (SHA256d)",
+    "zh": "工作量证明（SHA256d）"
+   },
+   "holder_can_use_today": {
+    "en": "A holder can create a post-quantum address with getnewaddress \"\" pq and move coins to it; the default bech32 addresses stay classical.",
+    "zh": "持币人可以用 getnewaddress \"\" pq 生成抗量子地址并把币转过去；默认的 bech32 地址仍是传统签名。"
+   },
+   "note": {
+    "en": "Opt-in, not the default. Not listed on CoinGecko, and the explorer and the exchanges that list QBX are run by the team. Activity outside the team comes from a third-party mining pool program (artschekoff/qbitx-pool) and a third-party wallet (L2b2n).",
+    "zh": "可选，不是默认。没有上 CoinGecko；区块浏览器和上架 QBX 的交易所都由团队自己运营。团队以外的活跃迹象来自第三方矿池程序（artschekoff/qbitx-pool）和第三方钱包（L2b2n）。"
+   },
+   "four": {
+    "today": {
+     "en": "A holder can make a post-quantum address with getnewaddress \"\" pq and move coins to it; the default bech32 addresses stay classical.",
+     "zh": "持币人可以用 getnewaddress \"\" pq 生成抗量子地址并把币转过去；默认的 bech32 地址仍是传统签名。"
+    },
+    "watch": {
+     "en": "Opt-in only, no audit was found, and the explorer and exchanges are run by the team.",
+     "zh": "只是可选；没找到审计；区块浏览器和交易所由团队自己运营。"
+    },
+    "can": {
+     "en": "Create a post-quantum address in the official wallet with getnewaddress \"\" pq and move coins to it; keep the wallet file private and backed up.",
+     "zh": "在官方钱包里用 getnewaddress \"\" pq 生成抗量子地址，把币转过去；钱包文件要保密并备份。"
+    },
+    "next": {
+     "en": "Post-quantum addresses as the wallet default (stage 5) and an independent audit.",
+     "zh": "把抗量子地址设为钱包默认（第 5 档），以及独立审计。"
+    }
+   },
+   "latest_step": {
+    "date": "2026-09-24",
+    "text": "Native post-quantum witness activated at block 230,000.",
+    "zh": "原生抗量子见证在第 230,000 号区块激活。"
+   },
+   "milestones": [
+    {
+     "date": "2026-05-03",
+     "type": "code",
+     "grade": "primary",
+     "name": "Post-quantum witness support added to consensus and wallet.",
+     "zh": "共识和钱包加入抗量子见证支持。",
+     "status": {
+      "en": "Merged",
+      "zh": "已合并"
+     },
+     "source_url": "https://github.com/q-bitx/Source-/commits/main/src/kernel/chainparams_main.cpp",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-09-24",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "Native post-quantum witness activated at block 230,000; Dilithium signatures verified by consensus, opt-in.",
+     "zh": "原生抗量子见证在第 230,000 号区块激活；共识验证 Dilithium 签名，可选用。",
+     "status": {
+      "en": "Live, opt-in",
+      "zh": "已上线，可选用"
+     },
+     "source_url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/script/interpreter.cpp#L338-L346",
+     "verified": true
+    }
+   ],
+   "unverified": [],
+   "searched": [
+    "q-bitx/Source- at f8d7ecd: src/script/interpreter.cpp (CheckDilithiumSignature, SCRIPT_VERIFY_PQ_WITNESS), src/kernel/chainparams_main.cpp (nPQSigopsHeight and nPQWitnessHeight 230000), src/wallet/wallet.h (DEFAULT_ADDRESS_TYPE bech32), crypto/dilithium/CMakeLists.txt (DILITHIUM_MODE=3), README.md (getnewaddress \"\" pq)",
+    "explorer.qbitx.org/api on 2026-12-02: network (height 260,207) and the header of block 230,000",
+    "Third-party activity: github.com/artschekoff/qbitx-pool",
+    "CoinGecko: no listing"
+   ],
+   "sources": [
+    "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/script/interpreter.cpp#L338-L346",
+    "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/kernel/chainparams_main.cpp#L113-L115",
+    "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/wallet/wallet.h#L152",
+    "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/README.md#L218-L224"
+   ],
+   "network": {
+    "probe": {
+     "url": "https://explorer.qbitx.org/api/network",
+     "steps": [
+      {
+       "url": "https://explorer.qbitx.org/api/network",
+       "extract": {
+        "height": "height",
+        "time": "time"
+       }
+      }
+     ],
+     "time_fmt": "s"
+    },
+    "block_interval_s": 150,
+    "block_interval_source": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/kernel/chainparams_main.cpp#L109",
+    "probe_source": "explorer.qbitx.org/api/network is the data endpoint of the project explorer; it answered with chain main on 2026-12-02",
+    "source_kind": "project"
+   },
+   "code": {
+    "repo": "q-bitx/Source-"
+   },
+   "last_reviewed": "2026-12-02",
+   "migration": {
+    "value": "available",
+    "en": "Coins under classical addresses move by sending them to a post-quantum address made with getnewaddress \"\" pq; classical scripts stay valid.",
+    "zh": "传统地址里的币，转到用 getnewaddress \"\" pq 生成的抗量子地址即可迁移；传统脚本继续有效。",
+    "source_url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/README.md#L218-L224",
+    "grade": "primary",
+    "date": "2026-09-24"
+   }
   }
  ],
  "not_listed_reasons": {

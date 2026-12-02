@@ -38,7 +38,7 @@ PoW PoS DPoS PoX BFT KES VRF Rollup OP Stack L1 L2 EVM WASM VM SDK CLI RPC P2P U
 BIP EIP ERC BEP ZIP CIP CPS LIP DIP KIP XIP AIP ACP HIP SIP PiRC TIP CHIP SIMD MIP FLIP PR
 CoinGecko
 DAC Qubitcoin Fhenix CIRG Cloudflare Anthropic Lean Module LWE
-OpenAPI Schema macOS
+OpenAPI Schema macOS Web Analytics cookie
 '''.split())
 CJK = re.compile(r'[㐀-鿿豈-﫿]')
 LATIN = re.compile(r"[A-Za-z][A-Za-z0-9]*")
@@ -80,7 +80,7 @@ class Reader(HTMLParser):
             key = a.get('name') or a.get('property')
             if key in META_TEXT and a.get('content') and not self.skipping():
                 self.out.append(('meta', a['content']))
-            if key in ('og:image', 'twitter:image', 'og:locale', 'og:title'):
+            if key in ('og:image', 'twitter:image', 'og:locale', 'og:title', 'og:image:alt', 'description'):
                 self.share[key] = a.get('content') or ''
             return
         if tag == 'html':
@@ -189,6 +189,13 @@ def share_errors(rel, lang, sh, site):
         out.append(f'{rel}: share image {img} is not in the site')
     if sh.get('og:locale') != SHARE_LOCALE[lang]:
         out.append(f'{rel}: og:locale {sh.get("og:locale")} on a {lang} page')
+    # a chain page's card carries the chain's own date, the one its first sentence gives ("sources checked" / 出处核对于);
+    # until the version's cards are rendered the page shares the site card, which has no chain date
+    if '/chains/' in '/' + rel and '/cards/' in img:
+        said = re.search(r'(?:sources checked|出处核对于) (\d{4}-\d{2}-\d{2})', sh.get('description', ''))
+        alt = re.search(r'(?:Sources checked|出处核对于) (\d{4}-\d{2}-\d{2})', sh.get('og:image:alt', ''))
+        if not said or not alt or said.group(1) != alt.group(1):
+            out.append(f'{rel}: og:image:alt date {alt and alt.group(1)} is not the page\'s sources-checked date {said and said.group(1)}')
     return out
 
 

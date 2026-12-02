@@ -2,7 +2,7 @@
 
 Each release opens with a short summary; the details follow.
 
-## Unreleased
+## 0.6.0 — December 2, 2026
 
 **In short**
 - Two reference pages: who designed the post-quantum signature schemes NIST received (search by name), and an official timeline of standards, deadlines and warnings to 2035.
@@ -40,6 +40,7 @@ Each release opens with a short summary; the details follow.
 - The patrol reads endpoints that give microsecond times (`time_fmt` "us"), POST queries in custom steps, the `cosmos-rest` preset, and endpoints with a block count but no block time (`height_only`: two reads two minutes apart; no rise means could not check, never stopped).
 - A coin whose name is written in Chinese (币安人生) carries `name_en` for English pages.
 - `data/openapi.json` (OpenAPI 3.1; the build sets `info.version` to the release) and `data/schema/chain-v1.json` (JSON Schema 2020-12) are served under `/data/`. The build checks every `data/chains/{id}.json` against the schema (`scripts/schema_check.py`, standard library only) and stops on a mismatch, so CI goes red before people's code breaks.
+- Data version 0.6 (`data/release.json`, `CITATION.cff`, `info.version` of the OpenAPI file): its charts and chain share cards are archived at `archive/v/0.6/`. The 35 chains added in this release carry their own first-published entry (0.6.0) in `data/stage-history.json`.
 - `data/SHA256SUMS` lists the SHA-256 of every file under `/data/` on each build, and each archive at `/v/<version>/` carries its own `SHA256SUMS`; `/use/` says how to check a download.
 - New issue form "Integration help" (`.github/ISSUE_TEMPLATE/integration.yml`): what you are doing, which address, expected and actual result, code or error. The triage bot answers it with the 2-day promise, the OpenAPI and schema links and a check of the address given, and tags it `integration`. It is linked from the data page, `/use/`, the footer and `llms.txt`, which also lists the OpenAPI, schema and checksum files.
 - The coin search and the signature-designers search match full pinyin, initials and near misses, and say so when nothing matches, with the closest names.

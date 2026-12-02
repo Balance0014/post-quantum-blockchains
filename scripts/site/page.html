@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<script>try{var t=localStorage.getItem("pq-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<meta name="theme-color" content="#f8f8fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0c13" media="(prefers-color-scheme: dark)">
+<!-- dark by default: a visitor who never chose gets the dark theme, whatever the system says; a choice is kept in localStorage pq-theme -->
+<script>var t=null;try{t=localStorage.getItem("pq-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")</script>
+<meta name="theme-color" content="#0d0c13">
 <link rel="icon" href="{{base}}assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{base}}assets/apple-touch-icon.png">
 <title>{{title}}</title>
@@ -56,5 +56,6 @@
 <div id="pop" role="tooltip" hidden></div>
 <script>window.PQ={{data}};</script>
 <script src="{{base}}assets/app.js?v={{v}}" defer></script>
+{{analytics}}
 </body>
 </html>

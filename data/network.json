@@ -2,11 +2,11 @@
  "license": {
   "name": "CC BY-NC 4.0",
   "url": "https://creativecommons.org/licenses/by-nc/4.0/",
-  "attribution": "Data: Post-Quantum Blockchains (https://balance0014.github.io/post-quantum-blockchains/), by Balance Zhao (https://x.com/balance0014)",
+  "attribution": "Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)",
   "commercial_use": "Free with the attribution on every screen, the check date shown, weekly updates and a \"Used by\" registration.",
   "terms": "https://github.com/Balance0014/post-quantum-blockchains/blob/main/LICENSE"
  },
- "checked_at_utc": "2026-12-02T06:28:25Z",
+ "checked_at_utc": "2026-12-02T07:03:11Z",
  "window_start": "2026-09-03",
  "rule": {
   "stall_min_minutes": 10,
@@ -3100,6 +3100,33 @@
      51539692,
      51539717
     ]
+   },
+   "status": "ok"
+  },
+  "q-bitx": {
+   "threshold_min": 15,
+   "block": {
+    "ok": true,
+    "height": 260210,
+    "time_utc": "2026-12-02T07:02:42Z",
+    "queried_at_utc": "2026-12-02T07:03:12Z",
+    "age_minutes": 0.5,
+    "source": "https://explorer.qbitx.org/api/network",
+    "reads": 2,
+    "heights_seen": [
+     260210
+    ]
+   },
+   "code": {
+    "repo": "q-bitx/Source-",
+    "release": "v0.4.0",
+    "release_date": "2026-10-26",
+    "prerelease": false,
+    "branch": "main",
+    "commits_90d": 21,
+    "bot_commits_90d": 0,
+    "queried_at_utc": "2026-12-02T07:03:21Z",
+    "last_commit": "2026-11-02"
    },
    "status": "ok"
   }

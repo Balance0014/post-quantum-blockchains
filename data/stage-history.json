@@ -17,6 +17,150 @@
   "quantaureum": {
    "date": "2026-11-28",
    "version": "0.5.0"
+  },
+  "filecoin": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "flare": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "vechain": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "aptos": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "provenance": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "celestia": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "bittorrent-chain": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "bitcoin-sv": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "terra-classic": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "tezos": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "sei": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "plasma": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "gnosis": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "monad": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "ozone-chain": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "beam": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "thorchain": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "decred": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "kaia": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "conflux": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "soon": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "iota": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "arweave": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "akash": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "theta": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "genoryn": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "neptune-privacy": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "stable": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "fetch-ai": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "kite-2": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "kvanta5": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "mercatura": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "asentum": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "retium": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "ritual": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
+  },
+  "q-bitx": {
+   "date": "2026-12-02",
+   "version": "0.6.0"
   }
  },
  "changes": {

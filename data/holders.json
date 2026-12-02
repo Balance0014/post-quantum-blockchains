@@ -1441,5 +1441,19 @@
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上还没有可切换的抗量子方案，目前没有可做的抗量子操作。"
   }
+ },
+ "q-bitx": {
+  "today": {
+   "en": "Post-quantum signing is opt-in on mainnet: a holder can make a Dilithium address with getnewaddress \"\" pq, while bech32 addresses remain the default.",
+   "zh": "主网上抗量子签名需自行选择开启：持币人可用 getnewaddress \"\" pq 生成 Dilithium 地址，默认仍是 bech32 地址。"
+  },
+  "signal": {
+   "en": "Watch for post-quantum addresses becoming the wallet default and for an independent audit.",
+   "zh": "关注抗量子地址成为钱包默认，以及独立审计。"
+  },
+  "action": {
+   "en": "To opt in, make a post-quantum address with getnewaddress \"\" pq and send coins to it; coins under classical addresses stay exposed until moved.",
+   "zh": "要启用，用 getnewaddress \"\" pq 生成抗量子地址并把币转过去；传统地址里的币在转移前仍暴露。"
+  }
  }
 }

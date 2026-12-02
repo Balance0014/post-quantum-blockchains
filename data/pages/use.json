@@ -27,8 +27,8 @@
       "zh": "引用：不用申请。"
      },
      "p": {
-      "en": "Quote our figures, charts or a short passage in a report, article, post, slide deck or video, commercial ones included, as long as you credit us: \"Data: Post-Quantum Blockchains (balance0014.github.io/post-quantum-blockchains), data as of {asof}\". Keep the credit that comes with each chart.",
-      "zh": "在报告、文章、帖子、课件、视频里引用我们的数字、图表或一小段文字，商用也可以，注明出处就行。出处写法：「数据：抗量子区块链进度表（balance0014.github.io/post-quantum-blockchains），数据截至 {asof}」。图表自带的出处请保留。"
+      "en": "Quote our figures, charts or a short passage in a report, article, post, slide deck or video, commercial ones included, as long as you credit us: \"Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014), data as of {asof}\". From data version 0.6.0 the credit names the repository and the X account; copies of 0.5.0 and earlier may keep their old credit. Keep the credit that comes with each chart.",
+      "zh": "在报告、文章、帖子、课件、视频里引用我们的数字、图表或一小段文字，商用也可以，注明出处就行。出处写法：「数据来源：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014），数据截至 {asof}」。从 0.6.0 版起，署名要带上代码库和 X 账号；0.5.0 及更早的副本可以沿用原来的署名。图表自带的出处请保留。"
      }
     },
     {

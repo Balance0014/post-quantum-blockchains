@@ -15,14 +15,19 @@ data/release.json and CITATION.cff first: a version's images stay as they were p
 """
 import hashlib
 import json
+import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
+import zlib
+from html import escape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_site as B  # noqa: E402
+import embeds as E  # noqa: E402
 
 ROOT = B.ROOT
 DATA_FILES = ('chains.csv', 'chains.json', 'chart-top-stages.csv', 'chart-mainnet-since.csv', 'chart-milestones-month.csv', 'stage-history.csv')
@@ -86,6 +91,43 @@ def shrink(folder):
             tmp.unlink()
 
 
+def credit_fields(version, rel):
+    """What every archived image says about itself, readable without looking at it: author, source, copyright, license, chart ID."""
+    stem = re.sub(r'-zh$', '', Path(rel).stem)
+    return {'Title': f'v{version}-{stem}', 'Author': f'{E.AUTHOR} ({E.HANDLE}, {E.X_SHORT})', 'Source': E.REPO_URL,
+            'Copyright': E.CREDIT_EN, 'License': f"{E.DATA_LICENSE['name']} ({E.DATA_LICENSE['url']}); terms {E.LICENSE_URL}"}
+
+
+def png_with_text(data, fields):
+    """The PNG with one iTXt chunk (UTF-8) per field, right after IHDR."""
+    def chunk(kind, body):
+        return struct.pack('>I', len(body)) + kind + body + struct.pack('>I', zlib.crc32(kind + body) & 0xffffffff)
+    end_ihdr = 8 + 4 + 4 + 13 + 4
+    extra = b''.join(chunk(b'iTXt', k.encode('latin-1') + b'\0\0\0' + b'\0' + b'\0' + v.encode('utf-8')) for k, v in fields.items())
+    return data[:end_ihdr] + extra + data[end_ihdr:]
+
+
+def svg_with_metadata(text, fields):
+    """The SVG with a Dublin Core <metadata> block right after its opening tag."""
+    dc = {'Title': 'title', 'Author': 'creator', 'Source': 'source', 'Copyright': 'rights'}
+    meta = ('<metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" '
+            'xmlns:cc="http://creativecommons.org/ns#"><rdf:Description rdf:about="">'
+            + ''.join(f'<dc:{dc[k]}>{escape(v)}</dc:{dc[k]}>' for k, v in fields.items() if k in dc)
+            + f'<cc:license rdf:resource="{E.DATA_LICENSE["url"]}"/></rdf:Description></rdf:RDF></metadata>')
+    i = text.index('>', text.index('<svg')) + 1
+    return text[:i] + meta + text[i:]
+
+
+def stamp(folder, version):
+    """Write the credit into every image file of an archive (after shrinking, which would drop PNG text chunks)."""
+    for p in sorted(folder.rglob('*')):
+        rel = p.relative_to(folder).as_posix()
+        if p.suffix == '.png':
+            p.write_bytes(png_with_text(p.read_bytes(), credit_fields(version, rel)))
+        elif p.suffix == '.svg':
+            p.write_text(svg_with_metadata(p.read_text(encoding='utf-8'), credit_fields(version, rel)), encoding='utf-8')
+
+
 def render():
     cur = current()
     dest = B.ARCHIVE / cur['version']
@@ -101,6 +143,7 @@ def render():
         shots = json.loads((out / 'shots.json').read_text(encoding='utf-8'))
         (out / 'shots.json').unlink()
         shrink(out)
+        stamp(out, cur['version'])
         (out / 'data').mkdir()
         for f in DATA_FILES:
             shutil.copyfile(site / 'data' / f, out / 'data' / f)

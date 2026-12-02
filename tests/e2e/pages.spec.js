@@ -40,8 +40,12 @@ async function embedLinks(page, request) {
   expect(codes.length).toBeGreaterThan(0);
   const urls = [...new Set(codes.flatMap((c) => [...c.matchAll(/(?:href="|\]\(|src=")(https:\/\/[^"\s)]+)/g)].map((m) => m[1])))];
   expect(urls.length).toBeGreaterThan(2);
+  // the credit line names the repository and the X account (from data version 0.6.0)
+  expect(urls).toContain('https://github.com/Balance0014/post-quantum-blockchains');
+  expect(codes.join('\n')).toContain('@balance0014');
   for (const url of urls) {
     if (/^https:\/\/x\.com\//.test(url)) continue; // the author's X profile: scripts never request X
+    if (url === 'https://github.com/Balance0014/post-quantum-blockchains') continue; // the repository, checked by the link checker
     expect(url, 'embed links use the published address').toMatch(/^https:\/\/balance0014\.github\.io\/post-quantum-blockchains\//);
     const local = url.replace('https://balance0014.github.io/post-quantum-blockchains/', '');
     expect((await request.get(local)).status(), url).toBe(200);
