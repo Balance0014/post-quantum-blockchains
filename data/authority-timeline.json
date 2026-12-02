@@ -270,8 +270,8 @@
    "title": "Securing the Nation Against Advanced Cryptographic Attacks",
    "url": "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/",
    "quote": "transition all HVAs and high impact systems to use PQC for key establishment by December 31, 2030",
-   "summary_en": "Orders federal high-value and high-impact systems to move key establishment to PQC by end-2030 and digital signatures by end-2031.",
-   "summary_zh": "要求联邦高价值和高影响系统 2030 年底前把密钥建立迁到抗量子算法，2031 年底前迁移数字签名。",
+   "summary_en": "Orders federal high-value and high-impact systems, national security systems excluded, to move key establishment to PQC by end-2030 and digital signatures by end-2031.",
+   "summary_zh": "要求联邦高价值和高影响系统（不含国家安全系统）2030 年底前把密钥建立迁到抗量子算法，2031 年底前迁移数字签名。",
    "category": "deadline",
    "deadline_years": [
     2030,

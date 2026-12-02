@@ -72,8 +72,9 @@ test.describe('Chain pages', () => {
     });
   }
 
-  test('The embed code is folded into one button that opens and closes', async ({ page, u }) => {
+  test('The embed code sits in the Share menu, folded into one line that opens and closes', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));
+    await page.locator('.answer .share-b').click();
     const d = page.locator('#d-embed'), s = d.locator('summary');
     await expect(d).not.toHaveAttribute('open', '');
     await s.click(); await expect(d).toHaveAttribute('open', '');
@@ -81,13 +82,15 @@ test.describe('Chain pages', () => {
     await s.click(); await expect(d).not.toHaveAttribute('open', '');
   });
 
-  test('A link to the embed code opens it', async ({ page, u }) => {
+  test('A link to the embed code opens the Share menu and the code in it', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/#d-embed'));
     await expect(page.locator('#d-embed')).toHaveAttribute('open', '');
+    await expect(page.locator('#d-embed .snip').first()).toBeVisible();
   });
 
   test('Copy buttons copy the badge, card and credit code', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));
+    await page.locator('.answer .share-b').click();
     await page.locator('#d-embed > summary').click();
     await copyButtons(page);
     expect(await clip(page)).toContain('chains/bitcoin/');
@@ -101,6 +104,7 @@ test.describe('Chain pages', () => {
 
   test('The badge and card images load', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));
+    await page.locator('.answer .share-b').click();
     await page.locator('#d-embed > summary').click();
     const imgs = page.locator('#d-embed img');
     await imgs.first().scrollIntoViewIfNeeded();
@@ -469,10 +473,14 @@ test.describe('404 page', () => {
 test.describe('Sharing and citing', () => {
   const local = (h) => h.replace(/^https:\/\/balance0014\.github\.io/, '').replace(/^\/post-quantum-blockchains\//, '');
 
-  test('Every home chart offers its image (PNG and SVG, our credit printed on it) and a citation in three formats', async ({ page, u, request, lang }) => {
+  test('Every home chart ends with one Share menu and our credit; the menu holds the link, the share card, the citation and the data', async ({ page, u, request, lang }) => {
     await page.goto(u(''));
-    await expect(page.locator('figure.fig .cite-b')).toHaveCount(6);
-    const links = await page.locator('figure.fig .dli a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    await expect(page.locator('figure.fig .fig-f .share-b')).toHaveCount(6);
+    await expect(page.locator('figure.fig .fig-f .wm')).toHaveCount(6);
+    await expect(page.locator('figure.fig .fig-f .wm').first()).toHaveText('balance0014.github.io/post-quantum-blockchains · @balance0014');
+    // no file formats shown under a chart: PNG and SVG live inside the menu, SVG under "Other formats"
+    await expect(page.locator('figure.fig .fig-f > :not(.share):not(.wm)')).toHaveCount(0);
+    const links = await page.locator('figure.fig .share-pop a[download]').evaluateAll((as) => as.map((a) => a.getAttribute('href')).filter((h) => /\.(png|svg)$/.test(h)));
     expect(links).toHaveLength(12);
     for (const h of links) {
       expect(h).toMatch(lang === 'zh' ? /\/v\/[\d.]+\/C0\d-zh\.(png|svg)$/ : /\/v\/[\d.]+\/C0\d\.(png|svg)$/);
@@ -480,31 +488,49 @@ test.describe('Sharing and citing', () => {
     }
     const fold = page.locator('#fig-stages .mf-b[aria-expanded="false"]'); // phones show the chart folded at first
     if (await fold.isVisible()) await fold.click();
-    const b = page.locator('#fig-stages .cite-b');
+    const b = page.locator('#fig-stages .share-b');
     await b.scrollIntoViewIfNeeded();
     await b.click();
-    const pop = page.locator('#citepop');
+    await expect(b).toHaveAttribute('aria-expanded', 'true');
+    const pop = page.locator('#sh-fig-stages');
     await expect(pop).toBeVisible();
-    await expect(pop.locator('pre')).toHaveCount(3);
-    await expect(pop.locator('#cp-0')).toHaveText(lang === 'zh'
+    await expect(pop.locator('.sp-card img')).toBeVisible();
+    await expect(pop.locator('.sp-card .note-small')).toHaveText(lang === 'zh' ? '一张带出处和编号的图，可贴到 X 或文章里' : 'An image with our credit and an ID, ready to paste into X or an article.');
+    await pop.locator('[data-shu]').click();
+    expect(await clip(page)).toBe(`https://balance0014.github.io/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}#fig-stages`);
+    await pop.locator('.sp-cite > summary').click();
+    await expect(pop.locator('.sp-cite pre')).toHaveCount(3);
+    await expect(pop.locator('.sp-cite pre').nth(0)).toHaveText(lang === 'zh'
       ? /^数据来源：抗量子区块链进度表（balance0014\.github\.io\/post-quantum-blockchains\/zh\/#fig-stages） · github\.com\/Balance0014\/post-quantum-blockchains · 作者 @balance0014（x\.com\/balance0014），核对于 \S+，数据版本 v[\d.]+。$/
       : /^Data: Post-Quantum Blockchains \(balance0014\.github\.io\/post-quantum-blockchains\/#fig-stages\) · github\.com\/Balance0014\/post-quantum-blockchains · by @balance0014 \(x\.com\/balance0014\), checked .+, data version v[\d.]+\.$/);
-    await expect(pop.locator('#cp-1')).toHaveText(/^Zhao, B\. \(\d{4}\)\. Post-Quantum Blockchains \(data version v[\d.]+\) \[Data set\]\. Retrieved .+, from https:\/\//);
-    await pop.locator('[data-cp="2"]').click();
+    await expect(pop.locator('.sp-cite pre').nth(1)).toHaveText(/^Zhao, B\. \(\d{4}\)\. Post-Quantum Blockchains \(data version v[\d.]+\) \[Data set\]\. Retrieved .+, from https:\/\//);
+    await pop.locator('.sp-cite [data-shc]').nth(2).click();
     expect(await clip(page)).toMatch(/^@misc\{pqblockchains\d{4},\n  author = \{Zhao, Balance\},\n  title = \{Post-Quantum Blockchains\},/);
     await expect(page.locator('#pop'), 'the "Copied" note').toHaveText(/^(Copied|已复制)$/);
+    await expect(pop.locator('a[href$=".csv"]')).toHaveCount(1);
     await page.keyboard.press('Escape');
     await expect(pop).toBeHidden();
+    await expect(b).toBeFocused();
   });
 
-  test('A chain page shares its own card (chain, stage, date) and offers it as an image', async ({ page, u, request, lang }) => {
+  test('A chain page shares its own card (chain, stage, date); its stage and holder blocks print our address, version, date and ID', async ({ page, u, request, lang }) => {
     await page.goto(u('chains/bitcoin/'));
     const og = await page.locator('meta[property="og:image"]').getAttribute('content');
     expect(og).toMatch(new RegExp(`/v/[\\d.]+/cards/bitcoin${lang === 'zh' ? '-zh' : ''}\\.png$`));
     expect((await request.get(local(og))).status()).toBe(200);
-    await expect(page.locator('.dl-card a')).toHaveCount(2);
-    await page.locator('.dhead .cite-b').click();
-    await expect(page.locator('#cp-0')).toContainText('post-quantum-blockchains/' + (lang === 'zh' ? 'zh/' : '') + 'chains/bitcoin/');
+    await expect(page.locator('.share-b')).toHaveCount(1);
+    await page.locator('.answer .share-b').click();
+    await expect(page.locator('.answer .share-pop a[download]')).toHaveCount(2);
+    await expect(page.locator('.answer .share-pop [data-shu]')).toHaveAttribute('data-shu', new RegExp('post-quantum-blockchains/' + (lang === 'zh' ? 'zh/' : '') + 'chains/bitcoin/$'));
+    const crd = page.locator('.answer .crd');
+    await expect(crd).toHaveCount(2);
+    for (let i = 0; i < 2; i++) await expect(crd.nth(i)).toHaveText(new RegExp(`^balance0014\\.github\\.io/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}chains/bitcoin/ · @balance0014 · .*v[\\d.]+ · .*\\d{4}-\\d\\d-\\d\\d · .*v[\\d.]+-bitcoin$`));
+    // the ID opens the original on /verify/
+    const id = (await crd.first().locator('a').textContent()).trim();
+    await page.goto(u('verify/'));
+    await page.locator('#vf-q').fill(id);
+    await page.locator('#vf-f button[type=submit]').click();
+    await expect(page).toHaveURL(/\/v\/[\d.]+\/#bitcoin$/);
   });
 
   test('A chart ID opens the original in its version\'s archive; an unknown ID says so', async ({ page, u }) => {
