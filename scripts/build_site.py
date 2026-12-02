@@ -975,8 +975,8 @@ def main():
     for s in range(6):
         at = sorted((v for v in views if v['stage'] == s), key=lambda v: (v['rank'] or 999, v['name']))
         examples.append({k: at[0][k] for k in ('id', 'name', 'zh_name')} if at else None)
-    answer = {'en': lambda v, nm: f"As of {v['reviewed']}, {nm} is at stage {v['stage']} of 5: {STAGE_NAMES['en'][v['stage']]}. {v['basis']['en']}",
-              'zh': lambda v, nm: f"截至 {v['reviewed']}，{nm}{' ' if nm[-1].isascii() else ''}处于第 {v['stage']} 档（最高 5 档）：{STAGE_NAMES['zh'][v['stage']]}。{v['basis']['zh']}"}
+    answer = {'en': lambda v, nm: f"{nm} is at stage {v['stage']} of 5: {STAGE_NAMES['en'][v['stage']]} (sources checked {v['reviewed']}). {v['basis']['en']}",
+              'zh': lambda v, nm: f"{nm}{' ' if nm[-1].isascii() else ''}处于第 {v['stage']} 档（最高 5 档）：{STAGE_NAMES['zh'][v['stage']]}（出处核对于 {v['reviewed']}）。{v['basis']['zh']}"}
     cited = {'en': lambda v: f" {'Where we looked' if v['stage'] == 0 else 'Source'}: {v['basis_src']}" if v['basis_src'] else '',
              'zh': lambda v: f"{'查过的地方' if v['stage'] == 0 else '出处'}：{v['basis_src']}" if v['basis_src'] else ''}
     names = {v['id']: {'en': v['name'], 'zh': v['zh_name']} for v in views}

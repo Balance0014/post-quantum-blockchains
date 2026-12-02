@@ -3,7 +3,7 @@
  "bitcoin": {
   "today": {
    "en": "Bitcoin has no post-quantum signature on mainnet, in Bitcoin Inquisition 29.4 or in a merged proposal, so holders cannot sign with one; stage 2 rests on two Draft BIPs that prepare a migration.",
-   "zh": "比特币主网上没有抗量子签名，持币人无法使用；2 档只是因为有两份为迁移做准备的 BIP 草案。"
+   "zh": "比特币主网、Bitcoin Inquisition 29.4 和已合并的提案里都没有抗量子签名，持币人无法使用；2 档只是因为有两份为迁移做准备的 BIP 草案。"
   },
   "signal": {
    "en": "Watch for a post-quantum signature proposal getting a BIP number, or BIP-360 code reaching Bitcoin Inquisition's signet.",
@@ -282,8 +282,8 @@
  },
  "quantumcoin": {
   "today": {
-   "en": "Every QuantumCoin transfer carries a hybrid signature: Ed25519 plus ML-DSA, with an embedded SLH-DSA key.",
-   "zh": "QuantumCoin 每笔转账都带混合签名：Ed25519 加 ML-DSA，并嵌入 SLH-DSA 公钥。"
+   "en": "Since block 3,426,263 the default QuantumCoin signature is a hybrid of Ed25519 and ML-DSA with an embedded SLH-DSA key; the earlier pre-standard hybrid (Ed25519 with Dilithium and SPHINCS+) is still accepted.",
+   "zh": "自区块 3,426,263 起，QuantumCoin 默认使用 Ed25519 加 ML-DSA 的混合签名，并嵌入 SLH-DSA 公钥；早期标准发布前的混合签名（Ed25519 加 Dilithium 和 SPHINCS+）仍被接受。"
   },
   "signal": {
    "en": "Watch the main repository for new releases; the latest is test-v2.0.85, with no newer commits as of 2026-11-27.",
@@ -632,8 +632,8 @@
  },
  "bittensor": {
   "today": {
-   "en": "On mainnet, a holder can opt in to an ML-DSA-65 or Falcon account; Sr25519 and Ed25519 stay the default.",
-   "zh": "在主网上，持币人可以选用 ML-DSA-65 或 Falcon 账户；默认仍是 Sr25519 和 Ed25519。"
+   "en": "On mainnet, a holder can opt in to an ML-DSA-65 or Falcon account, while Sr25519 and Ed25519 stay the default; a live mainnet transaction signed this way has not been verified here.",
+   "zh": "在主网上，持币人可以选用 ML-DSA-65 或 Falcon 账户，默认仍是 Sr25519 和 Ed25519；本站尚未核实主网上有这样签名的真实交易。"
   },
   "signal": {
    "en": "Whether the post-quantum account types become the default in btcli and the SDK, which would mean stage 5.",
@@ -744,8 +744,8 @@
  },
  "stacks": {
   "today": {
-   "en": "No post-quantum signing is available at protocol level on mainnet; accounts use secp256k1, and only one demo contract has verified a Lamport signature.",
-   "zh": "主网协议层目前无法使用抗量子签名；账户用 secp256k1，只有一个演示合约验证过 Lamport 签名。"
+   "en": "No post-quantum signing is available at protocol level on mainnet; accounts use secp256k1, and the Lamport-signature demo contract Stacks Labs published is a proof of concept, not a protocol feature.",
+   "zh": "主网协议层目前无法使用抗量子签名；账户用 secp256k1，Stacks Labs 发布的 Lamport 签名演示合约只是概念验证，不是协议功能。"
   },
   "signal": {
    "en": "Watch for a SIP in stacksgov/sips for post-quantum signatures or a new account type.",
@@ -836,8 +836,8 @@
    "zh": "关注旧链 2691 的迁移桥公布（由此开始 90 天 1:1 迁移窗口），以及验证者准入开放。"
   },
   "action": {
-   "en": "New SQ: addresses use ML-DSA-65 by default; SPLD still on legacy EVM chain 2691 is not covered until it is migrated.",
-   "zh": "以「SQ:」开头的新地址默认使用 ML-DSA-65；仍在旧 EVM 链 2691 上的 SPLD 要迁移后才算在内。"
+   "en": "New SQ: addresses can only use ML-DSA-65, as the chain has no ECDSA account type; SPLD still on legacy EVM chain 2691 is not covered until it is migrated.",
+   "zh": "以「SQ:」开头的新地址只能用 ML-DSA-65，这条链没有 ECDSA 账户类型；仍在旧 EVM 链 2691 上的 SPLD 要迁移后才算在内。"
   }
  },
  "qbit": {
@@ -912,8 +912,8 @@
  },
  "qorechain": {
   "today": {
-   "en": "QoreChain is post-quantum by default: Cosmos-lane transfers must carry an ML-DSA-87 signature alongside the classical one.",
-   "zh": "QoreChain 默认抗量子：Cosmos 通道的转账必须在传统签名之外再带 ML-DSA-87 签名。"
+   "en": "On QoreChain mainnet, Cosmos-lane transfers must carry an ML-DSA-87 signature alongside the classical one; inside a window opened by a post-quantum-signed message, EVM transactions are authorized by secp256k1 alone.",
+   "zh": "QoreChain 主网上，Cosmos 通道的转账必须在传统签名之外再带 ML-DSA-87 签名；在由抗量子签名消息打开的窗口内，EVM 交易仍只由 secp256k1 授权。"
   },
   "signal": {
    "en": "Watch for validator consensus keys moving off Ed25519, or a governance change to hybrid_signature_mode.",
