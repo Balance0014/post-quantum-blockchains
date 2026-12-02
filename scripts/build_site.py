@@ -1405,6 +1405,8 @@ def two(x, where):
     return {'en': x['en'], 'zh': x['zh']}
 
 
+# the signature-scheme chips of data/chains.json and the NIST submission each one is (the designers page anchors #a-<id>)
+CHIP_SUBMISSION = {'fips204': 'crystals-dilithium', 'falcon': 'falcon', 'fips205': 'sphincs-plus', 'sphincs': 'sphincs-plus'}
 DZ_STEP = {('original', 'round 3 finalist'): 'r3f', ('original', 'round 3 alternate'): 'r3a', ('original', 'round 2'): 'r2',
            ('original', 'round 1'): 'r1', ('additional', 'round 3'): 'on3', ('additional', 'round 2'): 'on2', ('additional', 'round 1'): 'on1'}
 
@@ -1813,7 +1815,13 @@ def main():
                       'isPartOf': {'@type': 'WebSite', 'name': t['brand'], 'url': ORIGIN + path_for(lang, '')}}
                 pages.append((lang, f"notes/{n['slug']}/", dict(common, page='prose', chains=[], doc=d, note=True), d['title'] + t['title_tail'], d['desc'], ld))
         if people:
-            pages.append((lang, 'designers/', dict(common, page='designers', chains=[], people=people), t['dz_title_t'], t['dz_desc'], None))
+            uses = {}  # NIST submission id -> the chains whose algo_chips name that scheme (biggest first, as in the table)
+            for v in sorted(views, key=lambda v: (v['rank'] is None, v['rank'] or 0, v['name'])):
+                for k in v['chips']:
+                    aid = CHIP_SUBMISSION.get(k)
+                    if aid and not any(u['id'] == v['id'] for u in uses.setdefault(aid, [])):
+                        uses[aid].append({'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name']})
+            pages.append((lang, 'designers/', dict(common, page='designers', chains=[], people=people, uses=uses), t['dz_title_t'], t['dz_desc'], None))
         if tl:
             pages.append((lang, 'official/', dict(common, page='official', chains=[], tl=tl), t['of_title_t'], t['of_desc'], None))
         for a in archs:

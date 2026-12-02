@@ -1100,6 +1100,12 @@ footer.site{contain-intrinsic-size:auto 540px}
 .prose ul.authors{list-style:none;padding:0;gap:6px}
 .authors li{display:grid;line-height:1.35}
 .authors li span{font-size:var(--t-sm);color:var(--ink-3)}
+.authors li .org{display:block;font-size:var(--t-xs, 12px)}
+.dz-use{margin:0;font-size:var(--t-sm);color:var(--ink-2);display:flex;flex-wrap:wrap;gap:2px var(--sp-2);align-items:baseline}
+.dz-use .k{color:var(--ink-3)}
+.dz-use .none{color:var(--ink-3)}
+.dz-use{display:block}.dz-use .k{display:block}.dz-use a{margin-right:var(--sp-2);display:inline-block}
+.dz-use details.dz-more{border:0;background:none;font-size:inherit}.dz-use .dz-more summary{cursor:pointer;color:var(--accent);padding:0;min-height:0}.dz-use .dz-more a{font-size:inherit}
 details.dz-g{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
 details.dz-g summary{cursor:pointer;display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-3) var(--sp-4);min-height:44px;list-style:none}
 details.dz-g summary::-webkit-details-marker{display:none}
