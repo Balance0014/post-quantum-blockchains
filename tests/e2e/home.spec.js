@@ -144,6 +144,24 @@ test.describe('Home', () => {
     expect(tried).toBeGreaterThan(20);
   });
 
+  test('Speed: with the CPU 4x slower, every filter click updates the table within 300 ms', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'CPU slowdown is a Chromium (CDP) feature');
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    const slow = await page.evaluate(async () => {
+      const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const out = [];
+      for (const b of [...document.querySelectorAll('.fbtn[data-k]')].filter((x) => !x.disabled && x.dataset.v !== '')) {
+        const t = performance.now(); b.click(); await frame(); const ms = performance.now() - t;
+        if (ms > 300) out.push(`${b.dataset.k}=${b.dataset.v}: ${Math.round(ms)} ms`);
+        b.click(); await frame();
+      }
+      return out;
+    });
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+    expect(slow, 'filter clicks slower than 300 ms at 4x CPU slowdown').toEqual([]);
+  });
+
   test('Table search: Enter on a chain\'s name opens it', async ({ page }) => {
     await page.locator('#q').fill('Solana');
     await expect(rows(page)).toHaveCount(1);
