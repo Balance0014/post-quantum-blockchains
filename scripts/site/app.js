@@ -193,7 +193,7 @@ const UI = {
     since_year: (a, t) => `+${a} · ${t} in total`, since_undated: "No sourced date yet",
     since_tip: (nm, d, b) => `${nm} · since ${d}, ${b}`,
     tl_changes: "Every change, week by week",
-    how_more: "Read the full method",
+    how_more: "Read the full method", st_tap: "Tap a stage to read what it means.",
     data_h: "Open data for people and AI", data_lede: "Every number on this site comes from public files. Download them, reuse them and cite them.",
     data_dl_h: "Download", data_files: { "chains.csv": "One row per chain, for spreadsheets", "chains.json": "Every chain with its stage, evidence and milestones", "network.json": "The latest weekly network check", "sources.json": "Pinned primary sources" },
     data_ai_h: "For AI assistants", data_ai_p: "llms.txt lists every page and data file in plain text, so AI assistants and AI search can read the tracker and cite the right page.",
@@ -213,7 +213,7 @@ const UI = {
     cum_note: (n, k, y, u) => `Running total of chains where post-quantum signatures are live on mainnet, each placed on the day they arrived. ${k} of the ${n} arrived in ${y}.${u ? ` ${u} more have no sourced date yet.` : ""}`,
     cum_total: "chains",
     tap_open: "Tap again to open", copy_link: "Copy a link to this section", link_copied: "Link copied",
-    grp_more: (n) => `+${n} more`, show_all: (n) => `Show all ${n} chains`, show_less: "Show fewer", sub_h: "Chain not listed?", sub_p: "Request a listing with one primary source: code, a release or chain data. We reply within 2 days.", src_site: "This site's data (each entry links its primary source)", howc: "How the numbers are counted", dym: "Did you mean: ", list_more: (n) => `Show ${n} more`, list_less: "Show fewer",
+    grp_more: (n) => `+${n} more`, show_all: (n) => `Show all ${n} chains`, show_less: "Show fewer", fs_open: "Filter", fs_h: "Filter the list", fs_done: (n) => `Show ${n} ${n === 1 ? "chain" : "chains"}`, fs_close: "Close filters", am_open: (n) => `Show all ${n} chains`, am_close: "Show the summary only", sub_h: "Chain not listed?", sub_p: "Request a listing with one primary source: code, a release or chain data. We reply within 2 days.", src_site: "This site's data (each entry links its primary source)", howc: "How the numbers are counted", dym: "Did you mean: ", list_more: (n) => `Show ${n} more`, list_less: "Show fewer",
     th_cov: "Coverage", th_prog: "Latest post-quantum progress",
     prog_n90: (n) => `${n} in the last 90 days`, prog_none: "None recorded here",
     ss: { std: "NIST standard", sel: "NIST-selected, not final", var: "Variant, version not reviewed", hash: "Stateful hash-based", custom: "Own construction", none: "No post-quantum scheme" },
@@ -416,7 +416,7 @@ const UI = {
     since_year: (a, t) => `新增 ${a} · 累计 ${t}`, since_undated: "尚无带出处的日期",
     since_tip: (nm, d, b) => `${nm} · ${d} 起，${b}`,
     tl_changes: "每周变化记录",
-    how_more: "阅读完整的评档方法",
+    how_more: "阅读完整的评档方法", st_tap: "点一个档位，看它的定义。",
     data_h: "开放数据，人和 AI 都能直接用", data_lede: "本站每个数字都来自公开文件，可以下载、复用和引用。",
     data_dl_h: "下载", data_files: { "chains.csv": "每条链一行，可用表格软件打开", "chains.json": "每条链的档位、依据和里程碑", "network.json": "最近一次每周网络巡查", "sources.json": "固定版本的原始出处" },
     data_ai_h: "给 AI 助手", data_ai_p: "llms.txt 用纯文本列出全部页面和数据文件，方便 AI 助手和 AI 搜索读取本站、引用正确的页面。",
@@ -436,7 +436,7 @@ const UI = {
     cum_note: (n, k, y, u) => `主网上已能用抗量子签名的链，按上线当天累计，每条链一个点。${n} 条中有 ${k} 条是 ${y} 年上线的。${u ? `另有 ${u} 条尚未找到带出处的日期。` : ""}`,
     cum_total: "条",
     tap_open: "再点一次打开", copy_link: "复制本节链接", link_copied: "链接已复制",
-    grp_more: (n) => `另有 ${n} 条`, show_all: (n) => `显示全部 ${n} 条`, show_less: "收起", sub_h: "没找到你的链？", sub_p: "附一个原始出处（代码、版本发布或链上数据）就能申请收录。2 天内回复。", src_site: "本站数据（每条附原始出处）", howc: "数字怎么算的", dym: "你是不是要找：", list_more: (n) => `展开其余 ${n} 条`, list_less: "收起",
+    grp_more: (n) => `另有 ${n} 条`, show_all: (n) => `显示全部 ${n} 条`, show_less: "收起", fs_open: "筛选", fs_h: "筛选列表", fs_done: (n) => `看这 ${n} 条`, fs_close: "关闭筛选", am_open: (n) => `展开全部 ${n} 条链`, am_close: "只看汇总", sub_h: "没找到你的链？", sub_p: "附一个原始出处（代码、版本发布或链上数据）就能申请收录。2 天内回复。", src_site: "本站数据（每条附原始出处）", howc: "数字怎么算的", dym: "你是不是要找：", list_more: (n) => `展开其余 ${n} 条`, list_less: "收起",
     th_cov: "覆盖", th_prog: "最近一次抗量子进展",
     prog_n90: (n) => `近 90 天 ${n} 条`, prog_none: "本站未收录",
     ss: { std: "NIST 标准", sel: "NIST 选定、未定稿", var: "变体，版本未审", hash: "有状态哈希签名", custom: "项目自研", none: "尚无抗量子方案" },
@@ -901,7 +901,7 @@ function chrome(view) {
   const ext = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`;
   const loc = (u, t) => `<a href="${u}">${esc(t)}</a>`;
   const [h1, h2, h3, h4] = L("f_h");
-  const col = (h, links) => `<nav class="fcol" aria-label="${esc(h)}"><h2>${esc(h)}</h2><ul>${links.filter(Boolean).map((a) => `<li>${a}</li>`).join("")}</ul></nav>`;
+  const col = (h, links) => `<nav class="fcol mf" aria-label="${esc(h)}"><div class="mf-h"><h2>${esc(h)}</h2>${mfB(h)}</div><ul>${links.filter(Boolean).map((a) => `<li>${a}</li>`).join("")}</ul></nav>`;
   put("foot", `
     <div class="fcols">
       ${col(h1, [loc(href("about/"), L("nav_about")), loc(href("method/"), L("nav_method")), loc(href("disclaimer/"), L("nav_disc")), loc(href("about/") + "#contact", L("f_contact")), ext(URL_X, "X · @balance0014")])}
@@ -1107,11 +1107,11 @@ function progCell(c) {
   return `<div class="latest"><span class="d">${esc(fmtDate(l.date))}${dagger(l.grade)}</span><span class="x">${esc(x)}</span><button type="button" class="more" hidden aria-expanded="false">${esc(L("more"))}</button>${n}</div>`;
 }
 /* the list shows the first rows, then a "show all" button (no-JS pages list everything) */
-const FIRST = 20;
+const FIRST = 20, FIRST_M = 10;
 let expanded = false, openY = 0; /* openY: where the "Show all" button sat on screen when the list was opened */
-function rowHTML(c, later) {
+function rowHTML(c, later) { /* later: past the first rows a phone shows before "Show all" */
   const sub = [esc(c.ticker), c.rank ? termRef(esc(L("rank")(c.rank)), "bg_rank", L("k_mcap")) : ""].filter(Boolean).join(" · ");
-  return `<tr class="row${later ? " later" : ""}" data-id="${c.id}">
+  return `<tr class="row${later ? " ml" : ""}" data-id="${c.id}">
     <td class="c-chain"><div class="chain"><span class="nmr">${chainIcon(c)}<a class="nm" href="${chainURL(c.id)}">${esc(name(c))}</a>${dotHTML(c)}</span><span class="sub">${sub}</span>${econTags(c)}</div></td>
     <td class="c-stage">${stageCell(c.stage)}${dagger(c.basis_grade)}${flagsHTML(c)}</td>
     <td class="c-algo"><div class="algo"><span class="a">${esc(T(c.algo))}</span><span class="chips">${ssChips(c)}${c.stage < 3 && c.schemes.some(([k]) => k !== "none") ? term(`<span class="chip">${esc(L("proposed"))}</span>`, DF.proposed, L("proposed"), "plain") : ""}${c.hybrid ? termRef(`<span class="chip">${esc(L("hybrid"))}</span>`, "hybrid", L("hybrid"), "plain") : ""}${c.chips.includes("broken") ? termRef(`<span class="chip ${D.chips.broken.tone}">${esc(T(D.chips.broken))}</span>`, "chips.broken", T(D.chips.broken), "plain") : ""}</span>${c.level != null && c.stage >= 3 ? `<span class="lvl">${levelText(c.level, c.level_open)}</span>` : ""}</div></td>
@@ -1124,10 +1124,11 @@ function tableBody() {
   const rows = filtered();
   const grouped = state.sort === "default" && isDefault();
   let html = "", last = null, i = 0;
+  const cut = !expanded && rows.length > FIRST;
   for (const c of rows) {
     if (!expanded && i >= FIRST) { i++; continue; } /* rows after the first ones are built only when the reader asks for them */
     if (grouped && c.group !== last) { last = c.group; html += `<tr class="grp"><td colspan="7"><span class="gt">${term(esc(L("g_" + c.group)), DF["g_" + c.group], L("g_" + c.group))}</span><span class="gs">${esc(L("g_" + c.group + "_s"))}</span></td></tr>`; }
-    html += rowHTML(c, false); i++;
+    html += rowHTML(c, cut && i >= FIRST_M); i++;
   }
   if (!rows.length) {
     const sug = state.q.trim() ? suggest(state.q) : [];
@@ -1152,6 +1153,8 @@ function frow(k) {
   const all = k === "fam" ? DF.f_fam : f.vals.map((v) => `${f.lab(v)}${CO()}${f.def(v)}`).join("\n");
   return `<div class="frow" role="group" aria-label="${esc(L(LAB[k]))}"><span class="lab">${esc(L(LAB[k]))}${info(all, L(LAB[k]))}</span><div class="fopts">${fbtn(k, null, esc(L("any")))}${f.vals.map((v) => fbtn(k, v, inner(v), k === "fam" ? "" : `${f.lab(v)}${CO()}${f.def(v)}`)).join("")}</div></div>`;
 }
+const nOn = () => KEYS.filter((k) => state[k] != null).length; /* filters set, shown on the phone's "Filter" button */
+const ICON_FILTER = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M4.5 8h7M6.5 12h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 const HAS_ECON = () => D.chains.some((c) => c.econ);
 function filtersHTML() {
   const nMore = MORE_F.filter((k) => state[k] != null).length;
@@ -1185,8 +1188,12 @@ function sortHTML() {
 /* charts: every one has a title, a one-line subtitle, the source and date, and its numbers as a CSV */
 const ICON_DL = `<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ICON_LINK = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1-1a2.8 2.8 0 014 4l-1 1M9 11.5l-1 1a2.8 2.8 0 01-4-4l1-1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+/* phones: a block folds to its header row; the button is the only control there and the whole row is its target */
+const mfB = (title) => `<button type="button" class="mf-b" aria-expanded="false" aria-label="${esc(title)}">${ICON_CHEV}</button>`;
+const FOLD_M = new Set(["fig-since", "fig-run", "fig-months", "fig-years"]); /* charts a phone shows folded */
 function fig(o) {
-  return `<figure class="fig" id="${o.id}" aria-labelledby="${o.id}-h"><div class="fig-h"><div class="fig-t"><${o.h} id="${o.id}-h">${esc(o.title)}</${o.h}>${o.tools || ""}</div><p>${o.sub}</p></div><div class="fig-b">${o.body}</div>
+  const f = FOLD_M.has(o.id);
+  return `<figure class="fig${f ? " mf" : ""}" id="${o.id}" aria-labelledby="${o.id}-h"><div class="fig-h${f ? " mf-h" : ""}"><div class="fig-t"><${o.h} id="${o.id}-h">${esc(o.title)}</${o.h}>${o.tools || ""}${f ? mfB(o.title) : ""}</div><p>${o.sub}</p></div><div class="fig-b">${o.body}</div>
     <figcaption class="fig-f"><span>${esc(L("fig_src"))}${CO()}${o.src} · ${esc(L("fig_asof")(fmtDate(D.asof)))}</span>${o.csv ? `<span class="acts"><a href="${D.base}data/${o.csv}" download>${ICON_DL}${esc(L("fig_dl"))}</a></span>` : ""}</figcaption></figure>`;
 }
 const SRC_CHAINS = `<a href="${href("data/")}">${esc(L("src_site"))}</a>`;
@@ -1363,7 +1370,7 @@ function algoMapHTML() {
   const keys = used.map((v) => `<span><i class="ssw n-${v}"></i>${term(esc(L("nist")[v]), DF.nist[v], L("nist")[v])}</span>`).join("")
     + (entries.some(({ n }) => n.var) ? `<span><i class="ssw vr" aria-hidden="true"></i>${term(esc(L("nist_var_k")), DF.nist_var, L("nist_var_k"))}</span>` : "");
   return fig({ id: "fig-algo", h: "h3", title: L("am_title"), sub: esc(`${L("am_note")(cs.length)}${SEP(L("am_note")(cs.length))}${L("map_multi")}`), src: `${SRC_CHAINS} · <a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener">NIST ↗</a>`,
-    body: `<div class="amap">${rows}</div><div class="keys">${keys}<span><i class="amd" aria-hidden="true"></i>${esc(L("cov").default)}</span></div><p class="fine-note">${esc(L("nist_next"))}</p>` });
+    body: `<div class="amap" id="amap">${rows}</div><button type="button" class="btn am-more" aria-expanded="false" aria-controls="amap" data-n="${cs.length}">${esc(L("am_open")(cs.length))}</button><div class="keys">${keys}<span><i class="amd" aria-hidden="true"></i>${esc(L("cov").default)}</span></div><p class="fine-note">${esc(L("nist_next"))}</p>` });
 }
 /* layer 2: the five questions a holder asks; each card states its rule and opens the matching table */
 function q5HTML() {
@@ -1373,7 +1380,7 @@ function q5HTML() {
   /* a long list shows its first entries and a button that unfolds the rest in place, and folds them again */
   const more = (n, max) => n > max ? `<li class="more-n"><button type="button" class="link-btn" data-fold aria-expanded="false" data-n="${n - max}">${esc(L("list_more")(n - max))}</button></li>` : "";
   const items = (a, max, f) => a.map((c, i) => i < max ? f(c) : f(c).replace(/^<li/, "<li hidden data-x")).join("");
-  const card = (cls, h, rule, n, body, v) => `<div class="card qcard ${cls}"><div class="qh"><h3>${esc(h)}</h3><span class="qn">${n}</span></div><p class="qr">${esc(rule)}</p>${body}${v ? show(v, n) : ""}</div>`;
+  const card = (cls, h, rule, n, body, v) => `<div class="card qcard ${cls} mf"><div class="qh mf-h"><h3>${esc(h)}</h3><span class="qn">${n}</span>${mfB(h)}</div><p class="qr">${esc(rule)}</p>${body}${v ? show(v, n) : ""}</div>`;
   const use = by("use").sort((a, b) => b.stage - a.stage || (a.since ? a.since.date : "9").localeCompare(b.since ? b.since.date : "9"));
   const tag = (c) => `<span class="qt ${c.stage === 5 ? "def" : "opt"}">${esc(L(c.stage === 5 ? "t_default" : "t_optin"))}</span>${c.schemes.filter(([k]) => k !== "none").map(([k, st]) => `<span class="qt ss ${st}">${esc(SCHEME[k] ? `${SCHEME[k]} · ${L("ss_s")[st]}` : L("ss")[st])}</span>`).join("")}${c.audit ? `<span class="qt au ${c.audit}">${esc(L("audit")[c.audit])}</span>` : ""}`;
   const close = by("close").sort((a, b) => (a.rank || 999) - (b.rank || 999));
@@ -1394,7 +1401,7 @@ function q5HTML() {
 function howShort() {
   const M = METHOD[lang];
   return `<section id="how" class="layer" aria-labelledby="how-h">${secH("how", L("nav_method"), L("how_h"), esc(M.lede))}
-    <div class="stages6">${DF.stage.map((t, s) => `<div class="card st">${badge(s)}${bar6(s)}<p>${esc(t)}</p></div>`).join("")}</div>
+    <div class="stages6">${DF.stage.map((t, s) => `<div class="card st">${badgeTerm(s)}${bar6(s)}<p>${esc(t)}</p></div>`).join("")}</div><p class="st-tap">${esc(L("st_tap"))}</p>
     <a class="btn more-link" href="${href("method/")}">${esc(L("how_more"))} <span aria-hidden="true">→</span></a></section>`;
 }
 function dataHTML() {
@@ -1402,9 +1409,9 @@ function dataHTML() {
   const file = (n, sub) => `<a class="file" href="${D.base}${n.endsWith(".txt") ? "" : "data/"}${n}"><span class="fn mono">${n}</span><span class="fs">${esc(sub)}</span></a>`;
   return `<section id="data" class="layer" aria-labelledby="data-h">${secH("data", L("nav_data"), L("data_h"), esc(L("data_lede")))}
     <div class="tri">
-      <div class="card box"><h3>${esc(L("data_dl_h"))}</h3><div class="files">${Object.entries(L("data_files")).map(([n, sub]) => file(n, sub)).join("")}</div><p class="fine-note">${esc(L("data_lic"))}</p></div>
-      <div class="card box"><h3>${esc(L("data_ai_h"))}</h3><p>${esc(L("data_ai_p"))}</p><div class="files">${file("llms.txt", L("data_llms"))}</div></div>
-      <div class="card box"><h3>${esc(L("data_cite_h"))}</h3><code class="cite" id="cite-text">${esc(M.cite(D.release.version, D.release.date, D.site_url))}</code>
+      <div class="card box mf"><div class="mf-h"><h3>${esc(L("data_dl_h"))}</h3>${mfB(L("data_dl_h"))}</div><div class="files">${Object.entries(L("data_files")).map(([n, sub]) => file(n, sub)).join("")}</div><p class="fine-note">${esc(L("data_lic"))}</p></div>
+      <div class="card box mf"><div class="mf-h"><h3>${esc(L("data_ai_h"))}</h3>${mfB(L("data_ai_h"))}</div><p>${esc(L("data_ai_p"))}</p><div class="files">${file("llms.txt", L("data_llms"))}</div></div>
+      <div class="card box mf"><div class="mf-h"><h3>${esc(L("data_cite_h"))}</h3>${mfB(L("data_cite_h"))}</div><code class="cite" id="cite-text">${esc(M.cite(D.release.version, D.release.date, D.site_url))}</code>
         <div class="row"><button type="button" class="btn" id="copy-cite">${esc(L("copy"))}</button><button type="button" class="btn" data-bib>${esc(L("strip_bib"))}</button><a href="${href("method/")}#cite">${esc(L("foot_cite_link"))} <span aria-hidden="true">→</span></a></div></div>
     </div></section>`;
 }
@@ -1413,7 +1420,7 @@ function contactHTML() {
   return `<section id="contact" class="layer" aria-labelledby="contact-h">${secH("contact", L("nav_contact"), L("ct_h"), `${esc(L("ct_lede"))}${SEP(L("ct_lede"))}<b>${esc(L("ct_reply"))}</b>`)}
     <div class="contacts">${L("ct").map(([h, sub], i) => `<a class="card ct" href="${urls[i]}" target="_blank" rel="noopener"><b>${esc(h)} <span aria-hidden="true">↗</span></b><span>${esc(sub)}</span></a>`).join("")}</div>
     <p class="ct-list">${esc(L("ct_list"))}${SEP(L("ct_list"))}<a href="${URL_LOG}" target="_blank" rel="noopener">${esc(L("ct_log"))} ↗</a></p>
-    <div class="card about" id="about"><h3>${esc(L("about_h"))}</h3><p>${esc(L("about_who"))}</p><p>${esc(L("about_money"))}</p><p>${esc(L("about_ind"))}</p>
+    <div class="card about mf" id="about"><div class="mf-h"><h3>${esc(L("about_h"))}</h3>${mfB(L("about_h"))}</div><p>${esc(L("about_who"))}</p><p>${esc(L("about_money"))}</p><p>${esc(L("about_ind"))}</p>
       <p class="about-l"><span>${esc(L("about_links"))}${CO()}</span><a href="https://github.com/Balance0014" target="_blank" rel="noopener">GitHub · Balance0014 ↗</a><a href="${URL_X}" target="_blank" rel="noopener">X · @balance0014 ↗</a></p></div></section>`;
 }
 const reduced = () => !PRE && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1425,6 +1432,8 @@ function renderTable(write) {
   document.getElementById("count").textContent = t.count;
   const more = document.getElementById("showall"); more.hidden = t.total <= FIRST; more.firstElementChild.textContent = expanded ? L("show_less") : L("show_all")(t.total); more.firstElementChild.setAttribute("aria-expanded", String(expanded));
   document.getElementById("active").innerHTML = activeHTML();
+  document.getElementById("fon").textContent = nOn() || "";
+  document.querySelector(".fs-done").textContent = L("fs_done")(t.total);
   document.querySelectorAll(".fbtn[data-k]").forEach((b) => {
     const k = b.dataset.k, v = b.dataset.v === "" ? null : (k === "stage" ? +b.dataset.v : b.dataset.v);
     const n = countWith(k, v), on = state[k] === v;
@@ -1525,6 +1534,35 @@ function initCheckList() {
   ul.addEventListener("mousedown", (e) => { const li = e.target.closest("li[data-id]"); if (li) { e.preventDefault(); location.href = chainURL(li.dataset.id); } });
   inp.addEventListener("blur", () => setTimeout(close, 100));
 }
+/* phones: the filters and the legend open in a sheet from the bottom of the screen; Escape, the backdrop, × or "Show N" close it */
+function initSheet() {
+  const btn = document.getElementById("fopen"), sh = document.getElementById("fsheet"), bg = document.getElementById("fsbg");
+  const phone = matchMedia("(max-width:640px)");
+  const close = (refocus) => {
+    if (!sh.classList.contains("open")) return;
+    sh.classList.remove("open"); bg.hidden = true; btn.setAttribute("aria-expanded", "false");
+    sh.removeAttribute("role"); sh.removeAttribute("aria-modal"); document.documentElement.classList.remove("sheet-open");
+    if (refocus) btn.focus({ preventScroll: true });
+  };
+  btn.addEventListener("click", () => {
+    sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true");
+    sh.classList.add("open"); bg.hidden = false; btn.setAttribute("aria-expanded", "true"); document.documentElement.classList.add("sheet-open");
+    sh.querySelector(".fs-x").focus({ preventScroll: true });
+  });
+  bg.addEventListener("click", () => close(true));
+  sh.querySelector(".fs-x").addEventListener("click", () => close(true));
+  sh.querySelector(".fs-done").addEventListener("click", () => { close(false); document.getElementById("chains").scrollIntoView({ block: "start" }); btn.focus({ preventScroll: true }); });
+  sh.addEventListener("keydown", (e) => {
+    if (!sh.classList.contains("open")) return;
+    if (e.key === "Escape") { e.stopPropagation(); close(true); return; }
+    if (e.key !== "Tab") return;
+    const f = [...sh.querySelectorAll("button:not([disabled]), summary, [tabindex='0']")].filter((x) => x.offsetParent);
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+  phone.addEventListener("change", () => close(false));
+}
 function renderHome() {
   chrome("home");
   const fromHash = !PRE && readHash();
@@ -1554,10 +1592,15 @@ function renderHome() {
       <div class="toolbar">
         <label class="search">${ICON_SEARCH}<span class="sr">${esc(L("search"))}</span><input id="q" type="search" autocomplete="off" placeholder="${esc(L("search"))}" value="${esc(state.q)}"><kbd aria-hidden="true">/</kbd></label>
         ${sortHTML()}
+        <button type="button" class="btn fopen" id="fopen" aria-haspopup="dialog" aria-controls="fsheet" aria-expanded="false">${ICON_FILTER}${esc(L("fs_open"))}<span class="fon" id="fon">${nOn() || ""}</span></button>
       </div>
-      ${filtersHTML()}
+      <div class="fsheet" id="fsheet" aria-labelledby="fsheet-h">
+        <div class="fs-h"><b id="fsheet-h">${esc(L("fs_h"))}</b><button type="button" class="btn icon fs-x" aria-label="${esc(L("fs_close"))}">×</button></div>
+        <div class="fs-b">${filtersHTML()}${keybarHTML()}</div>
+        <div class="fs-f"><button type="button" class="btn" data-clear>${esc(L("clear_all"))}</button><button type="button" class="btn primary fs-done">${esc(L("fs_done")(tb.total))}</button></div>
+      </div>
+      <div class="fs-bg" id="fsbg" hidden></div>
       <div class="list-h"><div class="active-f" id="active">${activeHTML()}</div><span class="count" id="count" role="status">${esc(tb.count)}</span></div>
-      ${keybarHTML()}
       <div class="tablebox"><table class="ledger">
         <thead><tr>${th("th_chain", "name", "c-chain")}${th("th_stage", "stage", "c-stage")}${th("th_algo", null, "c-algo")}${th("th_cov", null, "c-cov")}${th("th_since", "since", "c-since")}${th("th_prog", "prog", "c-latest")}<th scope="col" class="c-go"><span class="sr">${esc(L("th_open"))}</span></th></tr></thead>
         <tbody id="tbody">${tb.html}</tbody></table></div>
@@ -1599,13 +1642,16 @@ function renderHome() {
   };
   const reset = (keep) => { Object.assign(state, DEFAULT, { sort: state.sort }, keep || {}); q.value = state.q; };
   initSort((v) => { state.sort = v; renderTable(true); });
+  initSheet();
   q.addEventListener("input", () => { state.q = q.value; renderTable(true); });
   app.addEventListener("click", (e) => {
     const f = e.target.closest(".fbtn[data-k], .etag[data-k]");
     if (f) { const k = f.dataset.k, v = f.dataset.v === "" ? null : (k === "stage" ? +f.dataset.v : f.dataset.v); state[k] = state[k] === v ? null : v; renderTable(true); return; }
     const u = e.target.closest("[data-unset]");
     if (u) { const k = u.dataset.unset; if (k === "q") { state.q = ""; q.value = ""; } else state[k] = null; renderTable(true); q.focus(); return; }
-    if (e.target.closest("[data-clear]")) { reset(); renderTable(true); q.focus(); return; }
+    if (e.target.closest("[data-clear]")) { reset(); renderTable(true); if (!e.target.closest("#fsheet")) q.focus(); return; }
+    const am = e.target.closest(".am-more");
+    if (am) { const open = document.getElementById("amap").classList.toggle("open"); am.setAttribute("aria-expanded", String(open)); am.textContent = open ? L("am_close") : L("am_open")(+am.dataset.n); if (!open) document.getElementById("fig-algo").scrollIntoView({ block: "nearest" }); return; }
     const vw = e.target.closest("[data-view]");
     if (vw) { reset({ view: vw.dataset.view }); renderTable(true); toTable(); return; }
     const rg = e.target.closest("[data-rng]");
@@ -1616,7 +1662,7 @@ function renderHome() {
     if (a) { const id = a.dataset.anchor, qs = id === "chains" ? stateQS() : ""; const hash = "#" + id + (qs ? "?" + qs : ""); history.replaceState(null, "", hash); TIP.copy(a, location.origin + location.pathname + hash, L("link_copied")); return; }
     /* "Show all" expands in place; "Show fewer" folds the list and returns the reader to where they opened it */
     if (e.target.closest("#showall button")) {
-      if (!expanded) { expanded = true; openY = document.querySelector("#showall button").getBoundingClientRect().top; renderTable(false); const r = document.querySelectorAll(".ledger tr.row")[FIRST]; if (r) r.querySelector("a").focus({ preventScroll: true }); }
+      if (!expanded) { expanded = true; openY = document.querySelector("#showall button").getBoundingClientRect().top; renderTable(false); const r = document.querySelectorAll(".ledger tr.row")[matchMedia("(max-width:640px)").matches ? FIRST_M : FIRST]; if (r) r.querySelector("a").focus({ preventScroll: true }); }
       else { expanded = false; renderTable(false); const b = document.querySelector("#showall button"); window.scrollBy(0, b.getBoundingClientRect().top - openY); b.focus({ preventScroll: true }); }
       return;
     }
@@ -2416,6 +2462,7 @@ document.addEventListener("keydown", (e) => {
   if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); if (pinned === t) hidePop(); else pin(t); }
 }, true);
 window.addEventListener("scroll", () => { if (!pop.hidden) hidePop(); }, { passive: true });
+document.addEventListener("click", (e) => { const b = e.target.closest(".mf-b"); if (b) b.setAttribute("aria-expanded", String(b.closest(".mf").classList.toggle("open"))); });
 /* header menu groups: a button opens its list; arrows move inside it, Escape or a click elsewhere closes it */
 const ngClose = (except) => document.querySelectorAll(".ng-b[aria-expanded='true']").forEach((b) => { if (b !== except) { b.setAttribute("aria-expanded", "false"); document.getElementById(b.getAttribute("aria-controls")).hidden = true; } });
 const ngOpen = (b, focusFirst) => { ngClose(b); b.setAttribute("aria-expanded", "true"); const p = document.getElementById(b.getAttribute("aria-controls")); p.hidden = false; if (focusFirst) p.querySelector("a").focus(); };

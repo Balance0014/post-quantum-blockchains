@@ -1112,3 +1112,114 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
 .check-l .cn{font-weight:600;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .check-l .ct{color:var(--ink-3);font-size:var(--t-xs)}
 .check-l .gs{margin-left:auto;display:grid;place-items:center;width:18px;height:18px;border-radius:5px;background:var(--sc);color:var(--si);font:600 11px/1 var(--f-mono);flex:none}
+
+/* ---------- phone first (12-03): short home, sheet filters, swipe rows, 44px targets ---------- */
+.fopen,.fs-h,.fs-f,.am-more,.mf-b,.st-tap{display:none}
+.fsheet{display:grid;gap:var(--sp-3)}
+.fs-b{display:grid;gap:var(--sp-3)}
+.fon:empty{display:none}
+.fon{font:600 11px/18px var(--f-mono);min-width:18px;padding:0 5px;border-radius:var(--r-full);background:var(--accent);color:var(--bg);text-align:center}
+@media (pointer:coarse){
+  .btn,.fbtn,.dd-btn,.moref summary,.link-btn,.seg button,.legend6 button{min-height:44px}
+  .term.i{position:relative}.term.i::after{content:"";position:absolute;inset:-14px}
+  .anchor{min-width:44px;min-height:44px;margin:-10px -10px -10px -4px}
+  .brand,.brandline{min-height:44px}
+  .menu summary{min-width:44px;min-height:44px}
+  /* small links in captions and bars: a 44px target without making the line taller */
+  .xk-go,.fig-f a,.asof-bar a{display:inline-flex;align-items:center;min-height:44px;margin-block:-12px}
+  #fig-stages .fig-b a,.ct-list a{padding-block:14px} /* names inside a sentence: a taller target, same line height */
+  .ql li > a,.qnames a,.box .row a,.am,.rc,.rr{min-height:44px;box-sizing:border-box}
+  .ql li > a,.qnames a,.box .row a{display:inline-flex;align-items:center}
+  .cum .pt::after{content:"";position:absolute;inset:-16px;border-radius:50%}
+}
+@media (max-width:640px){
+  /* first screen: the answer, the coin search (suggestions as you type, Enter opens), the largest coins */
+  .hero{gap:var(--sp-3)}
+  .hero h1{font-size:25px;line-height:1.22}
+  .check{display:grid;gap:6px}
+  .check .search{flex:none}
+  .check .search input{min-height:48px;font-size:16px}
+  .check button[type=submit]{display:none}
+  .hot{display:grid;gap:6px}
+  .hot ul{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-inline:calc(-1 * var(--sp-4));padding:0 var(--sp-4) 2px}
+  .hot ul::-webkit-scrollbar{display:none}
+  .hot li{flex:none;scroll-snap-align:start}
+  .hot-more{white-space:nowrap}
+  /* the three figures: one row that swipes, the next card peeks in */
+  .kpis{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * var(--sp-4));padding:0 var(--sp-4) 2px;gap:10px}
+  .kpis::-webkit-scrollbar{display:none}
+  .kpis .kpi{flex:0 0 82%;scroll-snap-align:center}
+  /* the list: search, sort and a "Filter" button on one line; filters and legend live in the sheet */
+  .toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-2)}
+  .toolbar .search{grid-column:1 / -1}
+  .toolbar .search input{min-height:44px;font-size:16px}
+  .fopen{display:inline-flex;min-height:44px}
+  .fsheet{position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:86dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:0;background:var(--surface);border-radius:var(--r-xl,18px) var(--r-xl,18px) 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.25);transform:translateY(105%);visibility:hidden;transition:transform 220ms ease,visibility 0s linear 220ms}
+  .fsheet.open{transform:none;visibility:visible;transition:transform 220ms ease}
+  .fs-h{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--line)}
+  .fs-h b{font-family:var(--f-display);font-size:var(--t-lg)}
+  .fs-x{min-width:44px;min-height:44px;font-size:22px;line-height:1}
+  .fs-b{overflow-y:auto;overscroll-behavior:contain;padding:var(--sp-3) var(--sp-4) var(--sp-4)}
+  .fs-b .fopts{flex-wrap:wrap;overflow:visible;margin-inline:0;padding-inline:0}
+  .fs-b .keybar{border:0;padding:var(--sp-3) 0 0;border-top:1px dashed var(--line-2);border-radius:0;background:none}
+  .fs-f{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--sp-2);padding:var(--sp-3) var(--sp-4) max(var(--sp-3),env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+  .fs-bg{position:fixed;inset:0;z-index:59;background:rgba(10,10,20,.45)}
+  html.sheet-open{overflow:hidden}
+  #chains{content-visibility:visible;contain:none} /* a lazily drawn section clips fixed children; the sheet must cover the screen */
+  .hot ul{scroll-padding-inline:var(--sp-4)}
+  .kpis{scroll-padding-inline:var(--sp-4)}
+  /* one row per chain: name and stage, ticker and rank, the signature on one line; the chain page has the rest */
+  .ledger tbody{gap:var(--sp-2)}
+  .ledger tr.row{padding:10px 14px;gap:4px var(--sp-3);min-height:44px}
+  .ledger tr.row .etags,.ledger tr.row td.c-cov,.ledger tr.row td.c-since:not(.none),.ledger tr.row td.c-latest,.ledger tr.row .c-algo .chips,.ledger tr.row .c-algo .lvl,.ledger tr.row .fls,.ledger tr.row .stagecell .bar6{display:none}
+  .ledger tr.row td.c-algo .a{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--t-sm);color:var(--ink-2)}
+  .ledger tr.row td.c-stage{align-self:start}
+  .ledger tr.ml{display:none}
+  .grp .gs{font-size:var(--t-xs)}
+  /* algorithm map: the count per family first, every chain one tap away */
+  .amap:not(.open) .am-c{display:none}
+  .amap:not(.open) .am-r{gap:0}
+  .amap:not(.open) ~ .keys{display:none}
+  .amap:not(.open) .am-f{padding:var(--sp-2) 0;border-bottom:1px solid var(--line)}
+  .am-more{display:flex;width:100%;margin-top:var(--sp-3)}
+  .sec-h .eyebrow{display:none}
+  .subbox{padding:var(--sp-3) var(--sp-4);gap:var(--sp-2)}
+  .subbox p{display:none}
+  /* folded blocks: the header row stays and opens the rest with one tap */
+  .mf-h{position:relative;display:flex;align-items:center;gap:var(--sp-3)}
+  .mf-h > h3,.mf-h > .fig-t > h3,.mf-h > .fig-t > h2{flex:1 1 auto;min-width:0}
+  .mf-b{display:inline-grid;place-items:center;flex:none;min-width:44px;min-height:44px;margin:-10px -12px -10px auto;border:0;background:none;color:var(--ink-3);cursor:pointer;border-radius:var(--r-md)}
+  .mf-b::after{content:"";position:absolute;inset:0}
+  .mf-b .chev{width:16px;height:16px;transition:transform var(--ease)}
+  .mf.open .mf-b .chev{transform:rotate(180deg)}
+  .mf-h a,.mf-h button:not(.mf-b),.mf-h .term{position:relative;z-index:1}
+  .mf:not(.open) > :not(.mf-h){display:none}
+  .mf:not(.open) .fig-h p,.mf:not(.open) .fig-t > :not(h2):not(h3):not(.mf-b){display:none}
+  .mf:not(.open) .fig-h{padding-bottom:var(--sp-4)}
+  .fig-h.mf-h{display:grid}
+  .fig-h.mf-h .fig-t{flex-wrap:nowrap}
+  .qcard.mf{gap:var(--sp-2)}
+  .qcard.mf:not(.open) .qn{font-size:var(--t-xl)}
+  .qcard.mf .qh{align-items:center}
+  .box.mf{padding:14px var(--sp-4)}
+  .card.about.mf:not(.open){padding:14px var(--sp-4)}
+  /* method summary, contacts: denser cards */
+  /* method summary: the six stages as one row of tappable badges (each opens its definition); the full text is on the method page */
+  .stages6{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+  .stages6 .st{display:block;padding:0;border:0;background:none;box-shadow:none}
+  .stages6 .st .bar6,.stages6 .st p{display:none}
+  .stages6 .st .term{display:inline-flex;align-items:center;min-height:44px}
+  .st-tap{display:block;margin:0;font-size:var(--t-xs);color:var(--ink-3)}
+  /* footer: each column folds to its heading; links are full-height targets when open */
+  footer.site .fcols{grid-template-columns:minmax(0,1fr);gap:0}
+  footer.site .fcol{border-bottom:1px solid var(--line)}
+  footer.site .fcol .mf-h{min-height:48px}
+  footer.site .fcol h2{margin:0}
+  footer.site .fcol.open ul{padding-bottom:var(--sp-2)}
+  footer.site .fcol a{display:flex;align-items:center;min-height:44px;padding:0}
+  footer.site .wrap{padding-block:var(--sp-4) var(--sp-8)}
+  .contacts{gap:var(--sp-2)}
+  .ct{padding:10px 14px;gap:2px}
+  .ct b{font-size:var(--t-sm)}
+  .ct span{font-size:var(--t-xs)}
+}

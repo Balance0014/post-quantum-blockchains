@@ -3,6 +3,14 @@ const { test, expect, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks }
 
 const rows = (page) => page.locator('#tbody tr.row');
 const hash = (page) => decodeURIComponent(new URL(page.url()).hash);
+// on a phone the filters live in a sheet behind the "Filter" button, and some blocks fold to their header row
+const openFilters = async (page, phone) => { if (phone) { await page.locator('#fopen').click(); await expect(page.locator('#fsheet')).toBeInViewport(); } };
+const closeFilters = async (page, phone) => { if (phone) { await page.locator('#fsheet .fs-done').click(); await expect(page.locator('#fsheet')).not.toHaveClass(/open/); } };
+const unfold = async (page, phone, scope) => {
+  if (!phone) return;
+  const bs = page.locator(`${scope} .mf-b[aria-expanded="false"]`);
+  while (await bs.count()) { await bs.first().scrollIntoViewIfNeeded(); await bs.first().click(); }
+};
 
 test.describe('Home', () => {
   test.beforeEach(async ({ page, u }) => { await page.goto(u('')); });
@@ -41,9 +49,9 @@ test.describe('Home', () => {
     });
   }
 
-  test('Check a coin: no match says what is close instead of nothing', async ({ page }) => {
+  test('Check a coin: no match says what is close instead of nothing', async ({ page, phone }) => {
     await page.fill('#check-q', 'qzxqzxqzx');
-    await page.click('#check button[type=submit]');
+    if (phone) await page.press('#check-q', 'Enter'); else await page.click('#check button[type=submit]');
     await expect(page.locator('#check-x')).toBeVisible();
     await expect(page.locator('#check-x')).not.toHaveText('');
   });
@@ -67,7 +75,8 @@ test.describe('Home', () => {
     else await expect(page.locator('#tbody tr.row[data-id="solana"]')).toBeVisible();
   });
 
-  test('Filters: two rows shown, the rest under "More filters"', async ({ page }) => {
+  test('Filters: two rows shown, the rest under "More filters"', async ({ page, phone }) => {
+    await openFilters(page, phone);
     const more = page.locator('details.moref');
     await expect(more).not.toHaveAttribute('open', '');
     await expect(page.locator('.fbtn[data-k="scope"]').first()).toBeVisible();
@@ -79,7 +88,8 @@ test.describe('Home', () => {
     await expect(more).not.toHaveAttribute('open', '');
   });
 
-  test('Filters: every button turns on and off, and the address follows', async ({ page }) => {
+  test('Filters: every button turns on and off, and the address follows', async ({ page, phone }) => {
+    await openFilters(page, phone);
     await page.locator('details.moref summary').click();
     const n = await page.locator('.fbtn[data-k]').count();
     let tried = 0;
@@ -98,8 +108,10 @@ test.describe('Home', () => {
     expect(tried).toBeGreaterThan(20);
   });
 
-  test('Filters: active filter chips remove one filter or all', async ({ page }) => {
+  test('Filters: active filter chips remove one filter or all', async ({ page, phone }) => {
+    await openFilters(page, phone);
     await page.locator('.fbtn[data-k="scope"][data-v="top"]').click();
+    await closeFilters(page, phone);
     await page.fill('#q', 'a');
     await expect(page.locator('#active [data-unset]').first()).toBeVisible();
     await page.locator('#active [data-unset="q"]').click();
@@ -129,7 +141,8 @@ test.describe('Home', () => {
     }
   });
 
-  test('Question cards: each list folds open and closed, in place', async ({ page }) => {
+  test('Question cards: each list folds open and closed, in place', async ({ page, phone }) => {
+    await unfold(page, phone, '#questions');
     const n = await page.locator('[data-fold]').count();
     expect(n).toBeGreaterThan(0);
     for (let i = 0; i < n; i++) {
@@ -148,10 +161,11 @@ test.describe('Home', () => {
     }
   });
 
-  test('Question cards: "show in the table" buttons filter the table', async ({ page }) => {
+  test('Question cards: "show in the table" buttons filter the table', async ({ page, phone }) => {
     const n = await page.locator('[data-view]').count();
     expect(n).toBeGreaterThan(0);
     for (let i = 0; i < n; i++) {
+      await unfold(page, phone, '#questions');
       const b = page.locator('[data-view]').nth(i);
       const v = await b.getAttribute('data-view');
       await b.click();
@@ -219,7 +233,8 @@ test.describe('Home', () => {
     expect(Math.abs(y1 - y0), 'the button is back where it was when the list was opened').toBeLessThan(5);
   });
 
-  test('"More" on a row expands the latest step and folds it', async ({ page }) => {
+  test('"More" on a row expands the latest step and folds it', async ({ page, phone }) => {
+    test.skip(phone, 'the phone list shows one line per chain; the chain page has the latest step');
     await page.locator('#tbody').scrollIntoViewIfNeeded();
     const more = page.locator('#tbody .more:visible').first();
     await expect(more).toBeVisible();
@@ -237,7 +252,8 @@ test.describe('Home', () => {
     await page.waitForURL(`**/chains/${id}/`);
   });
 
-  test('Timeline range buttons', async ({ page }) => {
+  test('Timeline range buttons', async ({ page, phone }) => {
+    await unfold(page, phone, '#timeline');
     const n = await page.locator('[data-rng]').count();
     for (let i = n - 1; i >= 0; i--) {
       const b = page.locator('[data-rng]').nth(i);
@@ -282,7 +298,8 @@ test.describe('Home', () => {
     await expect(page.locator('#pop')).toHaveText(/^(Link copied|链接已复制)$/);
   });
 
-  test('Citation copy buttons', async ({ page }) => {
+  test('Citation copy buttons', async ({ page, phone }) => {
+    await unfold(page, phone, '#data');
     const cite = (await page.locator('#cite-text').textContent()).trim();
     await page.locator('#copy-cite').click();
     expect((await page.evaluate(() => navigator.clipboard.readText())).trim()).toBe(cite);
@@ -304,6 +321,95 @@ test.describe('Home', () => {
     const [tab] = await Promise.all([page.context().waitForEvent('page'), a.click()]);
     expect(tab.url()).toContain('github.com');
     await tab.close();
+  });
+});
+
+test.describe('Phone first', () => {
+  test.beforeEach(async ({ page, u, phone }) => { test.skip(!phone, 'phone layout'); await page.goto(u('')); });
+
+  test('First screen: the answer, the coin search (no separate button) and the largest coins', async ({ page }) => {
+    for (const sel of ['h1', '#check-q', '.hot .hot-c >> nth=0']) await expect(page.locator(sel)).toBeInViewport();
+    await expect(page.locator('#check button[type=submit]')).toBeHidden();
+    await page.locator('#check-q').fill('eth');
+    await expect(page.locator('#check-l [role=option]').first()).toBeVisible();
+  });
+
+  test('The coin list starts within two screens, one line per chain, ten before "Show all"', async ({ page }) => {
+    const vh = page.viewportSize().height;
+    const top = await page.locator('#tbody tr.row').first().evaluate((r) => r.getBoundingClientRect().top + scrollY);
+    expect(top).toBeLessThan(2 * vh);
+    await expect(page.locator('#tbody tr.row:visible')).toHaveCount(10);
+    await expect(page.locator('#tbody tr.row .c-latest').first()).toBeHidden();
+  });
+
+  test('The three figures are one row that swipes', async ({ page }) => {
+    const box = await page.locator('.kpis').evaluate((k) => ({ sw: k.scrollWidth, cw: k.clientWidth, ox: getComputedStyle(k).overflowX }));
+    expect(box.ox).toBe('auto');
+    expect(box.sw).toBeGreaterThan(box.cw);
+    const ys = await page.locator('.kpis .kpi').evaluateAll((ks) => ks.map((k) => Math.round(k.getBoundingClientRect().top)));
+    expect(new Set(ys).size).toBe(1);
+  });
+
+  test('Filters open in a bottom sheet with counts; the legend is inside; "Show N" and Escape close it', async ({ page }) => {
+    await expect(page.locator('.fbtn[data-k="scope"]').first()).toBeHidden();
+    await page.locator('#fopen').click();
+    const sheet = page.locator('#fsheet');
+    await expect(sheet).toHaveAttribute('role', 'dialog');
+    await expect(sheet.locator('.keybar')).toBeVisible();
+    const b = sheet.locator('.fbtn[data-k="stage"][data-v="4"]');
+    const n = Number(await b.locator('.n').textContent());
+    await b.click();
+    await expect(sheet.locator('.fs-done')).toContainText(String(n));
+    await expect(page.locator('#fon')).toHaveText('1');
+    await sheet.locator('.fs-done').click();
+    await expect(sheet).not.toHaveClass(/open/);
+    await expect(page.locator('#tbody tr.row')).toHaveCount(n);
+    await page.locator('#fopen').click();
+    await page.keyboard.press('Escape');
+    await expect(sheet).not.toHaveClass(/open/);
+    await expect(page.locator('#fopen')).toBeFocused();
+  });
+
+  test('The algorithm map shows the count per family; one tap shows every chain', async ({ page }) => {
+    const chips = page.locator('#fig-algo .am');
+    await expect(chips.first()).toBeHidden();
+    await expect(page.locator('#fig-algo .am-f b').first()).toBeVisible();
+    await page.locator('#fig-algo .am-more').click();
+    await expect(chips.first()).toBeVisible();
+  });
+
+  test('Folded blocks open with one tap on their header row', async ({ page }) => {
+    const card = page.locator('#questions .qcard').first();
+    await expect(card.locator('.qr')).toBeHidden();
+    await card.locator('.qh').click();
+    await expect(card.locator('.qr')).toBeVisible();
+    await expect(card.locator('.mf-b')).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  test('The home page is about eight screens long and never scrolls sideways', async ({ page }) => {
+    const r = await page.evaluate(async () => {
+      document.querySelectorAll('main section, .duo, #fig-algo, footer.site').forEach((s) => { s.style.contentVisibility = 'visible'; });
+      await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
+      return { h: document.documentElement.scrollHeight / innerHeight, wide: document.documentElement.scrollWidth > innerWidth };
+    });
+    expect(r.wide).toBe(false);
+    expect(r.h).toBeLessThan(8.6);
+  });
+
+  test('Every control a finger can tap is at least 44 pixels tall (words inside a sentence aside)', async ({ page }) => {
+    const small = await page.evaluate(async () => {
+      document.querySelectorAll('main section, .duo, #fig-algo, footer.site').forEach((s) => { s.style.contentVisibility = 'visible'; });
+      document.querySelectorAll('.mf-b').forEach((b) => b.click()); // open every fold so its contents are measured too
+      await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
+      const out = [];
+      document.querySelectorAll('a[href], button, input, summary, [role=button]').forEach((e) => {
+        if (!e.offsetParent || e.closest('#fsheet:not(.open), .menu-pop, tr.row, h1, h2, h3, p, .sub, .gs, .qx')) return;
+        const r = e.getBoundingClientRect(), af = getComputedStyle(e, '::after');
+        if (r.width && r.height < 43.5 && !(af.content !== 'none' && af.position === 'absolute')) out.push(`${e.tagName} "${(e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 30)}" ${Math.round(r.height)}px`);
+      });
+      return out;
+    });
+    expect(small).toEqual([]);
   });
 });
 
