@@ -987,7 +987,7 @@ def timeline_view(T, lab):
             if not z:
                 sys.exit(f'{w}: schedule row {r["category"]!r} has no Chinese text in authority-timeline-labels.json')
             sched.append({'cat': {'en': r['category'], 'zh': z['zh']}, 'say': {'en': r['as_stated'], 'zh': z['as_stated_zh']}})
-        items.append({'date': e['date'], 'body': {'en': e['body'], 'zh': lab['bodies'][e['body']]}, 'title': e['title'], 'url': e['url'],
+        items.append({'date': e['date'], 'body': {'en': lab.get('body_en', {}).get(e['body'], e['body']), 'zh': lab['bodies'][e['body']]}, 'title': e['title'], 'url': e['url'],
                       'quote': e['quote'], 'point': {'en': e['summary_en'], 'zh': e['summary_zh'], **lab.get('summary_override', {}).get(e['url'], {})}, 'cat': OF_CAT[e['category']],
                       'years': e.get('deadline_years', []), 'sched': sched, 'label': lab['labels'].get(e['url'])})
     nxt = []
@@ -995,10 +995,11 @@ def timeline_view(T, lab):
         z = lab['upcoming'].get(u['milestone'])
         if not z:
             sys.exit(f'authority-timeline.json upcoming {u["milestone"]!r}: no Chinese text in authority-timeline-labels.json')
+        src_zh = z.get('src_zh') or sys.exit(f'authority-timeline.json upcoming {u["milestone"]!r}: no Chinese source label (src_zh)')
         nxt.append({'what': {'en': u['milestone'], 'zh': z['zh']}, 'when': {'en': u['timing_as_stated'], 'zh': z['timing_zh']},
                     # in date order; a milestone with only a stated period ("first half of 2027") sorts within its year, one with no date last
                     'key': (u.get('exact_date') or (re.search(r'\b(20\d\d)\b', u['timing_as_stated']) or [None, '9999'])[1] + '-06')[:10],
-                    'src': u['official_source'], 'url': u['url'], 'quote': u['quote']})
+                    'src': {'en': z.get('src_en', u['official_source']), 'zh': src_zh}, 'url': u['url'], 'quote': u['quote']})
     nxt.sort(key=lambda n: n['key'])
     return {'items': sorted(items, key=lambda x: x['date']), 'next': nxt, 'checked': T['checked_at'],
             'headline': lab['headline'], 'scope': lab['scope']}

@@ -71,55 +71,69 @@
  "upcoming": {
   "NIST additional-signatures round 3: next NIST PQC Standardization Conference": {
    "zh": "NIST 附加签名第 3 轮：下一届 NIST 后量子标准化会议",
-   "timing_zh": "2027 年上半年"
+   "timing_zh": "2027 年上半年",
+   "src_zh": "NIST IR 8610 第 4 节（结论）"
   },
   "FIPS for FN-DSA (derived from FALCON), called FIPS 206 in NIST talks": {
    "zh": "FN-DSA 的标准（源自 FALCON，NIST 的演讲里称为 FIPS 206）",
-   "timing_zh": "未公布日期"
+   "timing_zh": "未公布日期",
+   "src_zh": "NIST IR 8547（2026 年 10 月）第 2 节"
   },
   "FIPS for HQC key encapsulation": {
    "zh": "HQC 密钥封装的标准",
-   "timing_zh": "未公布日期"
+   "timing_zh": "未公布日期",
+   "src_zh": "NIST IR 8547（2026 年 10 月）第 2 节"
   },
   "NIST deprecates quantum-vulnerable public-key cryptography": {
    "zh": "NIST 弃用易受量子攻击的公钥密码",
-   "timing_zh": "2030 年后"
+   "timing_zh": "2030 年后",
+   "src_zh": "NIST IR 8547"
   },
   "NIST disallows quantum-vulnerable public-key cryptography": {
    "zh": "NIST 禁用易受量子攻击的公钥密码",
-   "timing_zh": "2035 年后"
+   "timing_zh": "2035 年后",
+   "src_zh": "NIST IR 8547"
   },
   "Federal high-value and high-impact systems: PQC key establishment": {
    "zh": "美国联邦高价值和高影响系统：密钥建立换成抗量子算法",
-   "timing_zh": "2030 年 12 月 31 日前"
+   "timing_zh": "2030 年 12 月 31 日前",
+   "src_zh": "第 14412 号行政令第 4（b）（ii）节"
   },
   "Federal high-value and high-impact systems: PQC digital signatures": {
    "zh": "美国联邦高价值和高影响系统：数字签名换成抗量子算法",
-   "timing_zh": "2031 年 12 月 31 日前"
+   "timing_zh": "2031 年 12 月 31 日前",
+   "src_zh": "第 14412 号行政令第 4（b）（iii）节"
   },
   "NIST internal PQC migration pilot completed": {
    "zh": "NIST 内部的抗量子迁移试点完成",
-   "timing_zh": "最迟 2027 年 12 月 31 日"
+   "timing_zh": "最迟 2027 年 12 月 31 日",
+   "src_zh": "第 14412 号行政令第 4（c）节"
   },
   "Federal contractors required to comply with NIST FIPS including PQC algorithms (FAR Council to publish proposed rule within 180 days of the order)": {
    "zh": "联邦承包商须遵守包含抗量子算法的 NIST 标准（联邦采购规则委员会须在行政令发布后 180 天内公布规则草案）",
-   "timing_zh": "承包商 2030 年 12 月 31 日前达标"
+   "timing_zh": "承包商 2030 年 12 月 31 日前达标",
+   "src_zh": "第 14412 号行政令第 6（c）节"
   },
   "Completion of federal migration (all remaining systems)": {
    "zh": "美国联邦完成全部迁移（其余所有系统）",
-   "timing_zh": "2035 年"
+   "timing_zh": "2035 年",
+   "src_zh": "美国行政管理和预算局 M-26-15 号备忘录第 5 阶段"
   },
   "CNSSP 15: all new commercial National Security Systems must support quantum-resistant algorithms": {
    "zh": "CNSSP 15：所有新的商用国家安全系统须支持抗量子算法",
-   "timing_zh": "2027 年起"
+   "timing_zh": "2027 年起",
+   "src_zh": "美国国家安全局新闻稿（2026-10-01）",
+   "src_en": "NSA press release, 1 October 2026"
   },
   "UK: discovery and initial plan": {
    "zh": "英国：完成盘点和初步计划",
-   "timing_zh": "2028 年前"
+   "timing_zh": "2028 年前",
+   "src_zh": "英国国家网络安全中心"
   },
   "EU: all Member States start the transition": {
    "zh": "欧盟：所有成员国开始迁移",
-   "timing_zh": "2026 年底前"
+   "timing_zh": "2026 年底前",
+   "src_zh": "欧盟委员会新闻稿（2025-06-23）"
   }
  },
  "summary_override": {
@@ -132,5 +146,8 @@
   "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/3148990/nsa-releases-future-quantum-resistant-qr-algorithm-requirements-for-national-se/": {
    "zh": "NSA 公布 CNSA 2.0（美国国家安全系统用的算法清单）：软件和固件签名到 2025 年优先使用新的抗量子算法，到 2030 年只用新算法；整体迁移到 2035 年完成。"
   }
+ },
+ "body_en": {
+  "The White House (Executive Order 14412; published in the Federal Register 2026-06-25)": "The White House (Executive Order 14412; published in the Federal Register on 25 June 2026)"
  }
 }
