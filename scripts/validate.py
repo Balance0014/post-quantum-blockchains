@@ -4,7 +4,7 @@ import hashlib
 import json
 import re
 import struct
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -100,6 +100,27 @@ CJK_RE=re.compile(r'[㐀-鿿豈-﫿]')
 X_QUANTUM_EN=re.compile(r'quantum|signature|'+X_SCHEMES,re.I)
 X_QUANTUM_ZH=re.compile(r'量子|签名|格密码|哈希签名|'+X_SCHEMES,re.I)
 X_POST=re.compile(r'https://(x|twitter)\.com/[A-Za-z0-9_]+/status/\d+')
+# An X status ID carries the time the post was made (a "snowflake" ID): milliseconds since the X epoch, shifted left by
+# 22 bits. The date a post is listed under must be that UTC date. Read from the stored URL only; x.com is never requested.
+X_EPOCH_MS=1288834974657
+
+def x_post_date(url):
+    """UTC date (YYYY-MM-DD) at which the X post in this URL was made, from its status ID; None if the URL has no ID."""
+    m=re.search(r'/status/(\d+)',url or '')
+    if not m:
+        return None
+    ms=(int(m.group(1))>>22)+X_EPOCH_MS
+    return datetime.fromtimestamp(ms/1000,timezone.utc).strftime('%Y-%m-%d')
+
+def x_date_errors(chains):
+    """Every listed X post whose date differs from the UTC date in its status ID: (chain, url, stored date, derived date)."""
+    out=[]
+    for c in chains:
+        for t in c.get('x_talk') or []:
+            derived=x_post_date(t.get('url'))
+            if derived and t.get('date')!=derived:
+                out.append((c['id'],t['url'],t.get('date'),derived))
+    return out
 
 def validate_chains():
     """data/chains.json feeds the website; data/projects.json stays the list of projects that already use post-quantum signatures."""
@@ -313,6 +334,9 @@ def validate_chains():
         w7=c.get('x_community_7d_window')
         require(w7 is None or (n7 is not None and re.match(r'\d{4}-\d{2}-\d{2}',str(w7.get('start',''))) and re.match(r'\d{4}-\d{2}-\d{2}',str(w7.get('end',''))) and w7.get('source')),
                 f'x_community_7d_window goes with a count and has start, end (ISO dates) and source: {cid}')
+    # each X post is listed under the UTC day it was made, read from its status ID (never from x.com)
+    bad=x_date_errors(chains)
+    require(not bad,'X post date differs from the UTC date in its status ID:\n'+'\n'.join(f'  {cid}: {url} stored {stored}, status ID says {derived}' for cid,url,stored,derived in bad))
     # an alias or pinyin must not point at two chains
     owner={}
     for c in chains:
