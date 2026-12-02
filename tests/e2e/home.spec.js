@@ -363,6 +363,25 @@ test.describe('Home', () => {
     expect(await page.evaluate(() => window.scrollY), 'the page jumped back to the table').toBeLessThan(50);
   });
 
+  /* "Check a coin" with a name several chains share (QTC: Quantus and qtcchain) opens the filtered table: the rows must end
+     up in view, at 375 and 400 px on a phone and on a desktop. The page above the table can still grow while the smooth
+     scroll runs (fonts, images, a phone keyboard closing); that growth is simulated, and must not stop the correction */
+  for (const width of [375, 400, 0]) {
+    test(`Check a coin: after "Check" the matching rows are in view${width ? ` at ${width} px` : ''}`, async ({ page, phone, u }) => {
+      test.skip(!!width !== !!phone, width ? 'phone runs only' : 'desktop runs only');
+      if (width) await page.setViewportSize({ width, height: 760 });
+      await page.goto(u(''));
+      await page.locator('#check-q').fill('QTC');
+      await page.locator('#check .check-go, #check button[type=submit]').locator('visible=true').last().click();
+      await page.waitForTimeout(120);
+      await page.evaluate(() => { const d = document.createElement('div'); d.style.height = '500px'; document.querySelector('main').prepend(d); });
+      await expect(page.locator('#tbody tr.row')).toHaveCount(2);
+      await page.waitForTimeout(2200); // where the page settles, after the last correction
+      const r = await page.evaluate(() => { const b = document.querySelector('#tbody tr.row').getBoundingClientRect(); return [Math.round(b.top), Math.round(b.bottom), innerHeight]; });
+      expect(r[0] >= 0 && r[1] <= r[2], `the first matching row is on screen (top ${r[0]}, bottom ${r[1]}, screen ${r[2]})`).toBe(true);
+    });
+  }
+
   test('"More" on a row expands the latest step and folds it', async ({ page, phone }) => {
     test.skip(phone, 'the phone list shows one line per chain; the chain page has the latest step');
     await page.locator('#tbody').scrollIntoViewIfNeeded();

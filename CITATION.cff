@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the data version and the date you checked it, for example: Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014), checked 2026-12-03, data version v0.7. Every chart and chain page on the website has a Copy citation button with this line, APA and BibTeX."
+message: "Please cite the data version and the date you checked it, for example: Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014), checked 2026-12-03, data version v0.7.1. Every chart and chain page on the website has a Copy citation button with this line, APA and BibTeX."
 title: "Post-Quantum Blockchains"
 type: dataset
 authors:
@@ -7,7 +7,7 @@ authors:
     given-names: Balance
     alias: "@balance0014"
     website: "https://x.com/balance0014"
-version: 0.7.0
+version: 0.7.1
 date-released: 2026-12-03
 url: "https://balance0014.github.io/post-quantum-blockchains/"
 repository-code: "https://github.com/Balance0014/post-quantum-blockchains"
@@ -21,7 +21,7 @@ preferred-citation:
       given-names: Balance
       alias: "@balance0014"
       website: "https://x.com/balance0014"
-  version: "v0.7"
+  version: "v0.7.1"
   year: 2026
   url: "https://balance0014.github.io/post-quantum-blockchains/"
-  notes: "Data version v0.7. Cite the date you checked the data, and the page address for one chain or chart."
+  notes: "Data version v0.7.1. Cite the date you checked the data, and the page address for one chain or chart."
