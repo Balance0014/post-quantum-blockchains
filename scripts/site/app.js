@@ -329,7 +329,7 @@ const UI = {
     nav_chains: "链列表", nav_changes: "本周变化", nav_x: "X 上的讨论", nav_method: "评档方法", gh: "数据在 GitHub",
     eyebrow: (d) => `抗量子签名 · 核对于 ${d}`,
     mission: "逐条核对原始出处，回答持币人一个问题：你的币今天扛不扛得住量子攻击。",
-    verdict: (k, n, m, K = String) => `CoinGecko 前 ${D.top_n} 里需要升级的 ${n} 条里，今天有 ${K(k)} 条能让持币人在主网用上<em>抗量子签名</em>；另有 ${m} 条原生抗量子链，从创世起就默认使用。`,
+    verdict: (k, n, m, K = String) => `CoinGecko 前 ${D.top_n} 里需要升级的 ${n} 条里，今天有 ${K(k)} 条能让持币人在主网用上<em>抗量子签名</em>；另有 ${m} 条原生抗量子链，从创世起就默认使用抗量子签名。`,
     values: ["只认原始出处", "数据全部公开", "档位不收钱", "不谈价格、不做预测"],
     cat: { needs_upgrade: "需要升级的链", native: "原生抗量子链", pre_mainnet: "还没上主网" },
     cat_label: "类别", cat_done: "已完成升级",
