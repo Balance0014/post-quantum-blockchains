@@ -238,7 +238,8 @@ nav a[aria-current="page"],nav a[aria-current="location"]{color:var(--accent-ink
 .hot-c:hover{border-color:var(--accent);background:var(--accent-soft)}
 .hot-c > b{font-size:var(--t-sm)}
 .hot-more{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--sp-2);color:var(--accent-ink);font-size:var(--t-sm);text-decoration:none}
-@media (max-width:600px){.hot-c .badge{padding-right:3px}.hot-c .hn{display:none}}
+/* phones: each of the largest coins keeps its stage name, in small type on a second line inside the same 44px pill */
+@media (max-width:600px){.hot-c .badge{padding-right:3px}.hot-c .hn{display:none}.en-up .en-l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.en-l .hot-c{flex-wrap:wrap;justify-content:center;row-gap:0;padding:2px 4px;width:100%;min-width:0;box-sizing:border-box}.en-l .hot-c::after{content:attr(data-sn);flex:0 0 100%;text-align:center;font-size:9.5px;line-height:1.15;font-weight:500;color:var(--ink-2)}}
 @media (max-width:600px){.ledger tr.grp .gs{display:none}} /* phones: the category's definition is behind its ⓘ; the line under the heading would run to five lines */
 
 /* ---------- rating history ---------- */
@@ -900,6 +901,13 @@ tbody.enter tr{animation:rowin 250ms ease both}
 .hero .big{color:var(--ink);font-size:var(--t-md);font-weight:600;margin:0}
 .check{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);max-width:640px}
 .check label{font-weight:600;font-size:var(--t-sm)}
+/* the arrow inside the coin box: phones only, where the "Check" button is hidden */
+.check-go{display:none;position:absolute;right:2px;top:50%;transform:translateY(-50%);width:44px;height:44px;align-items:center;justify-content:center;border:0;border-radius:var(--r-md);background:none;color:var(--accent,var(--ink));cursor:pointer}
+.check-go:focus-visible{outline:2px solid var(--accent,var(--ink));outline-offset:-4px}
+/* phones: dots under the swiping figures */
+.kpi-dots{display:none;justify-content:center;gap:6px;margin-top:-10px}
+.kpi-dots i{width:6px;height:6px;border-radius:50%;background:var(--line-2)}
+.kpi-dots i.on{background:var(--ink-2);width:16px;border-radius:3px}
 .check .search{flex:1 1 240px;min-width:0}
 .strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:var(--t-sm);color:var(--ink-3)}
 .strip a,.strip .link-btn{color:var(--accent-ink)}
@@ -1226,7 +1234,7 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
   tr.row a.nm{display:inline-flex;align-items:center;min-height:44px;margin-block:-11px}
   .eyebrow a{display:inline-flex;align-items:center;min-height:44px;margin-block:-14px}
   .toc a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}
-  .values a{min-height:44px;margin-block:-6px}
+  .values a{min-height:44px;margin-block:-12px} /* 44px tap height, rows 24px apart (WCAG 2.5.8 spacing) */
   .btn.sm{min-height:44px}
   .dym a,.nf-q input,.nf-q .btn{min-height:44px}.dym a{display:inline-flex;align-items:center;gap:.3em}
 
@@ -1246,7 +1254,7 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
 @media (max-width:640px){
   /* first screen: the answer, the coin search (suggestions as you type, Enter opens), the largest coins */
   .hero h1{font-size:23px;line-height:1.22}
-  .hero .gov{font-size:14px;line-height:1.45}
+  .hero .gov{font-size:13px;line-height:1.4}
   .en-go{margin-block:-6px}
   .hero{gap:8px}.hero .mission{line-height:1.4}.entries{gap:8px}.entry{gap:6px}.en-l{row-gap:4px}
   .duo,.q5{gap:8px}
@@ -1255,6 +1263,9 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
   .check .search{flex:none}
   .check .search input{min-height:48px;font-size:16px}
   .check button[type=submit]{display:none}
+  .check .check-go{display:flex}
+  .check .search input{padding-right:52px}
+  .kpi-dots{display:flex}
   /* the eight largest coins in two rows of four, no sideways swipe; "All chains" sits at the end of the label row */
   .hot{display:grid;gap:6px;position:relative}
   .hot ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -1266,6 +1277,7 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
   .kpis{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * var(--sp-4));padding:0 var(--sp-4) 2px;gap:10px}
   .kpis::-webkit-scrollbar{display:none}
   .kpis .kpi{flex:0 0 82%;scroll-snap-align:center}
+  .kpis .kpi .l{font-size:12.5px;line-height:1.38}
   .kpi.xk .xk-n{display:none} /* "claims only" is in the figure's definition (ⓘ) */
   /* the list: search, sort and a "Filter" button on one line; filters and legend live in the sheet */
   .toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-2)}

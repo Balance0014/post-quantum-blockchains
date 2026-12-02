@@ -1826,7 +1826,7 @@ function entryHTML(top) {
   const usable = (vs) => vs.filter((c) => c.stage >= 4).length;
   const bar = `<div class="mini6" role="img" aria-label="${esc(by.map((n, s) => `${stageTitle(s)}${CO()}${n}`).join(lang === "zh" ? "，" : ", "))}">${by.map((n, s) => n ? `<i class="s${s}" style="--n:${n}" data-tip="${esc(L("ov_seg")(s, stageName(s), n))}"></i>` : "").join("")}</div>`;
   const hot = top.slice().sort((a, b) => a.rank - b.rank).slice(0, HOT);
-  const coins = `<ul class="en-l">${hot.map((c) => `<li><a class="hot-c" href="${chainURL(c.id)}" title="${esc(hotLabel(c))}" aria-label="${esc(hotLabel(c))}">${chainIcon(c, 16)}<b class="mono">${esc(c.ticker)}</b><span class="badge s${c.stage}"><b>${c.stage}</b><span class="hn">${esc(stageName(c.stage))}</span></span></a></li>`).join("")}</ul>`;
+  const coins = `<ul class="en-l">${hot.map((c) => `<li><a class="hot-c" href="${chainURL(c.id)}" title="${esc(hotLabel(c))}" aria-label="${esc(hotLabel(c))}" data-sn="${esc(stageName(c.stage))}">${chainIcon(c, 16)}<b class="mono">${esc(c.ticker)}</b><span class="badge s${c.stage}"><b>${c.stage}</b><span class="hn">${esc(stageName(c.stage))}</span></span></a></li>`).join("")}</ul>`;
   const first = `<ul class="en-l">${H.native_first.map((c) => `<li><a class="hot-c" href="${chainURL(c.id)}">${chainIcon(D.chains.find((x) => x.id === c.id) || { id: c.id, name: c.en }, 16)}<b>${esc(c[lang] || c.en)}</b><span class="mono en-y">${esc(c.date.slice(0, 4))}</span>${brokenOld(c.id) ? `<span class="chip warn en-w" title="${esc(T(D.chips.broken))}">${esc(L("en_broken"))}</span>` : ""}</a></li>`).join("")}</ul>`;
   /* the three coins people ask about first, when none of them is among the usable ones */
   const big = ["bitcoin", "ethereum", "solana"].map((id) => top.find((c) => c.id === id));
@@ -1922,7 +1922,7 @@ function renderHome() {
   const H = D.head; /* the three figures, counted at build time by headline() in build_site.py, the same numbers as the README */
   DF.kpi = kpiDefs(H);
   if (D.att7) DF.attk = L("attk_def")(fmtDate(D.att7.to));
-  const check = `<form class="check" id="check" role="search"><label for="check-q">${esc(L("check_l"))}</label><span class="search">${ICON_SEARCH}<input id="check-q" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="check-l" autocomplete="off" placeholder="${esc(L("check_ph"))}"><ul id="check-l" class="check-l" role="listbox" aria-label="${esc(L("check_l"))}" hidden></ul></span><button type="submit" class="btn primary">${esc(L("check_go"))}</button>
+  const check = `<form class="check" id="check" role="search"><label for="check-q">${esc(L("check_l"))}</label><span class="search">${ICON_SEARCH}<input id="check-q" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="check-l" autocomplete="off" enterkeyhint="search" placeholder="${esc(L("check_ph"))}"><button type="button" class="check-go" aria-label="${esc(L("check_go"))}"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul id="check-l" class="check-l" role="listbox" aria-label="${esc(L("check_l"))}" hidden></ul></span><button type="submit" class="btn primary">${esc(L("check_go"))}</button>
     <p class="check-x" id="check-x" role="status" hidden></p></form>`;
   const kLink = (k) => k ? `<a class="v-k" href="#chains?cat=needs_upgrade&amp;scope=top&amp;view=use" title="${esc(L("verdict_go")(k))}" aria-label="${esc(L("verdict_go")(k))}">${k}</a>` : String(k);
   const verdict = L("verdict")(usable.length, top.length, D.head.cats.native, kLink).replace(/<em>(.*?)<\/em>/, (m, t) => `<em>${term(t, DF.pqsig, t)}</em>`);
@@ -1934,6 +1934,7 @@ function renderHome() {
       <div class="kpis">
         ${kpi(`${num(H.usable_top.length)}<small>/${H.top}</small>`, L("kpi_top")(D.top_n), "lead", "kpi.top", L("sc_top")(D.top_n))}${kpi(num(H.cats.native), L("kpi_nat"), "", "kpi.nat", L("cat").native)}${xCard()}${attCard()}
       </div>
+      <div class="kpi-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
     </section>
     <section id="chains" class="layer" aria-labelledby="chains-h">
       ${secH("chains", L("nav_chains"), L("list_h")(D.chains.length), "")}
@@ -2043,6 +2044,11 @@ function renderHome() {
   document.querySelectorAll("[data-bib]").forEach((b) => b.addEventListener("click", () => TIP.copy(b, citeSet(D.site_url, D.asof)[2][1], L("copied"))));
   /* "Check a coin": an exact name or ticker opens its page; anything else opens the table filtered by it */
   initCheckList();
+  /* phones: the four figures swipe; the dots under them show which one is in view */
+  const kp = document.querySelector(".kpis"), dots = document.querySelectorAll(".kpi-dots i");
+  if (kp && dots.length) kp.addEventListener("scroll", () => { const cs = [...kp.children], m = kp.scrollLeft + kp.clientWidth / 2; let k = 0; cs.forEach((c, n) => { if (c.offsetLeft <= m) k = n; }); dots.forEach((d, n) => d.classList.toggle("on", n === k)); }, { passive: true });
+  /* phones hide the "Check" button; the arrow inside the field submits the same form */
+  document.querySelector("#check .check-go").addEventListener("click", () => { const f = document.getElementById("check"); if (f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event("submit", { cancelable: true })); });
   document.getElementById("check").addEventListener("submit", (e) => {
     e.preventDefault();
     const v = document.getElementById("check-q").value.trim(), n = norm(v), x = document.getElementById("check-x");
