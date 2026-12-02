@@ -126,7 +126,7 @@ const UI = {
     foot_btn_fix: "Report an error", foot_btn_submit: "Submit a project", foot_btn_repo: "Open the repository",
     foot_fine: "A tracker, not a forecast. It rates only what is already live, never predicts when today's cryptography might be broken, and says nothing about prices. Stages are never paid for. Data and scripts are public, so anyone can check them.",
     foot_cite: (v, d) => `Version ${v}, ${d}. Data CC BY-NC 4.0 (free commercial use with credit), scripts MIT.`, foot_cite_link: "How to cite", foot_log: "Changelog",
-    how_h: "How we rate", toc: "On this page",
+    how_h: "How we rate", toc: "On this page", tp_updated: (d) => `Last updated ${d}`,
     nav_overview: "Overview", nav_timeline: "Timeline", nav_data: "Data & AI", nav_contact: "Contact",
     nav_about: "About", nav_disc: "Disclaimer", brand_name: "Post-Quantum Blockchains",
     nav_designers: "Signature designers", nav_official: "Official timeline", f_h2: "Reference and data",
@@ -350,7 +350,7 @@ const UI = {
     foot_btn_fix: "报错", foot_btn_submit: "申请收录", foot_btn_repo: "打开代码库",
     foot_fine: "本站是进度追踪，不做预测：只按已经上线的内容评档，不预测量子计算机何时能破解现有密码，也不评论币价。档位不能花钱买。数据和脚本全部公开，谁都可以复核。",
     foot_cite: (v, d) => `版本 ${v}，${d}。数据采用 CC BY-NC 4.0 许可（署名后可免费商用），脚本采用 MIT 许可。`, foot_cite_link: "如何引用", foot_log: "更新记录",
-    how_h: "如何评档", toc: "本页目录",
+    how_h: "如何评档", toc: "本页目录", tp_updated: (d) => `更新于 ${d}`,
     nav_overview: "总览", nav_timeline: "时间线", nav_data: "数据与 AI", nav_contact: "联系",
     nav_about: "关于我们", nav_disc: "免责声明", brand_name: "抗量子区块链进度表",
     nav_designers: "签名算法设计者", nav_official: "官方时间线", f_h2: "资料和数据",
@@ -882,6 +882,9 @@ const statusTerm = (st) => termRef(esc(L("st_" + st)), "st_" + st, L("st_" + st)
 const ICON_SEARCH = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 const ICON_GO = `<svg class="go" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
+/* text pages from data/pages/*.json (built only when their file exists), by menu group */
+const tpages = (g) => ((D.extra || {}).pages || []).filter((x) => x.group === g);
+
 /* ---------- shared chrome ---------- */
 function chrome(view) {
   /* the menu in four groups: dropdowns in the header bar, grouped lists behind the menu button on narrow screens */
@@ -891,11 +894,11 @@ function chrome(view) {
     ["updates", [ex.official && ["official/", "nav_official"], ["x/", "nav_x"], ["changes/", "nav_changes"]]],
     ["research", [ex.designers && ["designers/", "nav_designers"], ["method/", "nav_method"], ["data/", "ng_data"]]],
     ["about", [["about/", "nav_about"], ["disclaimer/", "nav_disc"]]],
-  ].map(([g, items]) => [g, items.filter(Boolean)]);
+  ].map(([g, items]) => [g, items.concat(tpages(g).map((x) => [x.slug + "/", null, x.nav])).filter(Boolean)]);
   const here = (p) => !p.startsWith("#") && view === p.slice(0, -1);
-  const navA = ([p, k]) => p.startsWith("#")
+  const navA = ([p, k, raw]) => p.startsWith("#")
     ? `<a href="${href("")}${p}" data-sec="${p.slice(1)}">${esc(L(k))}</a>`
-    : `<a href="${href(p)}"${here(p) ? ' aria-current="page"' : ""}>${esc(L(k))}</a>`;
+    : `<a href="${href(p)}"${here(p) ? ' aria-current="page"' : ""}>${esc(raw || L(k))}</a>`;
   put("nav", groups.map(([g, items]) => `<div class="ng"><button type="button" class="ng-b" aria-expanded="false" aria-controls="ng-${g}"${items.some(([p]) => here(p)) ? " data-cur" : ""}>${esc(L("ng")[g])}${ICON_CHEV}</button><div class="ng-pop" id="ng-${g}" hidden>${items.map(navA).join("")}</div></div>`).join(""));
   put("mnav", groups.map(([g, items]) => `<div class="mg" role="group" aria-labelledby="mg-${g}"><span class="mg-h" id="mg-${g}">${esc(L("ng")[g])}</span>${items.map(navA).join("")}</div>`).join(""));
   /* one line under the header on every page: the single "data as of" date, with the network check labelled apart */
@@ -903,13 +906,14 @@ function chrome(view) {
   const ext = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`;
   const loc = (u, t) => `<a href="${u}">${esc(t)}</a>`;
   const [h1, h2, h3, h4] = L("f_h");
+  const tp = (g) => tpages(g).map((x) => loc(href(x.slug + "/"), x.nav));
   const col = (h, links) => `<nav class="fcol mf" aria-label="${esc(h)}"><div class="mf-h"><h2>${esc(h)}</h2>${mfB(h)}</div><ul>${links.filter(Boolean).map((a) => `<li>${a}</li>`).join("")}</ul></nav>`;
   put("foot", `
     <div class="fcols">
-      ${col(h1, [loc(href("about/"), L("nav_about")), loc(href("method/"), L("nav_method")), loc(href("disclaimer/"), L("nav_disc")), loc(href("about/") + "#contact", L("f_contact")), ext(URL_X, "X · @balance0014")])}
-      ${col(D.extra && (D.extra.designers || D.extra.official) ? L("f_h2") : h2, [D.extra && D.extra.official ? loc(href("official/"), L("nav_official")) : "", D.extra && D.extra.designers ? loc(href("designers/"), L("nav_designers")) : "", loc(href("data/"), L("f_api")), `<a href="${D.base}data/chains.csv">${esc(L("f_csv"))}</a>`, `<a href="${D.base}data/stage-history.csv">${esc(L("f_hist"))}</a>`, loc(href("x/"), L("nav_x")), loc(href("changes/"), L("nav_changes")), `<a href="${D.base}llms.txt">llms.txt</a>`, `<span class="fver mono">${esc(L("f_dv")(D.release.data_version))}</span>`])}
+      ${col(h1, [loc(href("about/"), L("nav_about")), loc(href("method/"), L("nav_method")), loc(href("disclaimer/"), L("nav_disc")), loc(href("about/") + "#contact", L("f_contact")), ...tp("about"), ext(URL_X, "X · @balance0014")])}
+      ${col(D.extra && (D.extra.designers || D.extra.official) ? L("f_h2") : h2, [D.extra && D.extra.official ? loc(href("official/"), L("nav_official")) : "", D.extra && D.extra.designers ? loc(href("designers/"), L("nav_designers")) : "", loc(href("data/"), L("f_api")), `<a href="${D.base}data/chains.csv">${esc(L("f_csv"))}</a>`, `<a href="${D.base}data/stage-history.csv">${esc(L("f_hist"))}</a>`, loc(href("x/"), L("nav_x")), loc(href("changes/"), L("nav_changes")), ...tp("updates"), `<a href="${D.base}llms.txt">llms.txt</a>`, `<span class="fver mono">${esc(L("f_dv")(D.release.data_version))}</span>`])}
       ${col(h3, [ext(URL_FIX, L("foot_btn_fix")), ext(URL_SUBMIT, L("foot_btn_submit")), ext(URL_LOG, L("f_fixlog")), ext(URL_ASK, L("ct")[2][0]), ext(URL_VULN, L("ab_private_l")), ext(REPO, L("f_repo"))])}
-      ${col(h4, [loc(href("method/") + "#cite", L("foot_cite_link")), loc(href("data/") + "#license", L("f_lic")), loc(href("method/") + "#versions", L("mv_h")), ext(blob("CHANGELOG.md"), L("foot_log"))])}
+      ${col(h4, [...tp("research"), loc(href("method/") + "#cite", L("foot_cite_link")), loc(href("data/") + "#license", L("f_lic")), loc(href("method/") + "#versions", L("mv_h")), ext(blob("CHANGELOG.md"), L("foot_log"))])}
     </div>
     <div class="fbase"><a class="brandline" href="${href("")}">${esc(L("brand_name"))}</a><span class="mono">${esc(L("asof")(fmtDate(D.asof)))} · ${esc(L("f_mv")(D.method))}</span></div>
     <p class="fine">${esc(L("foot_fine"))}</p>
@@ -2284,6 +2288,20 @@ function renderDisclaimer() {
   </article></section></div>`);
 }
 
+/* ---------- text pages (data/pages/*.json): headings, paragraphs, lists and notes, in the page's language ---------- */
+function renderProse() {
+  const d = D.doc;
+  chrome(d.slug);
+  const block = (b) => b.p ? `<p>${esc(b.p)}</p>` : b.list ? `<ul>${b.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="note-small">${esc(b.note)}</p>`;
+  const toc = d.sections.length > 2 ? `<nav class="toc" aria-label="${esc(L("toc"))}">${d.sections.map((x) => `<a href="#${x.id}">${esc(x.h)}</a>`).join("")}</nav>` : "";
+  put("app", () => `<div class="page"><section class="how"><article class="prose">
+    <span class="eyebrow">${esc(L("ng")[d.group])}</span><h1>${esc(d.title)}</h1><p class="lede">${esc(d.lede)}</p>
+    ${d.updated ? `<p class="note-small mono">${esc(L("tp_updated")(fmtDate(d.updated)))}</p>` : ""}${toc}
+    ${d.sections.map((x) => `<h2 id="${x.id}">${esc(x.h)}</h2>${x.body.map(block).join("")}`).join("")}
+    <p class="note-small"><a href="${href("about/")}">${esc(L("nav_about"))} →</a> · <a href="${href("method/")}">${esc(L("nav_method"))} →</a></p>
+  </article></section></div>`);
+}
+
 /* ---------- signature designers (NIST's public record) ---------- */
 const nameKey = (s) => String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[.'’]/g, "").replace(/[^a-z0-9一-鿿]+/g, " ").trim();
 function renderDesigners() {
@@ -2506,5 +2524,5 @@ langA.addEventListener("click", () => { langA.href = langA.getAttribute("href").
 }
 
 /* ---------- start ---------- */
-({ home: renderHome, chain: renderChain, changes: renderChanges, x: renderX, method: renderMethod, data: renderData, about: renderAbout, disclaimer: renderDisclaimer, designers: renderDesigners, official: renderOfficial })[D.page]();
+({ home: renderHome, chain: renderChain, changes: renderChanges, x: renderX, method: renderMethod, data: renderData, about: renderAbout, disclaimer: renderDisclaimer, prose: renderProse, designers: renderDesigners, official: renderOfficial })[D.page]();
 if (PRE) globalThis.OUT = OUT;

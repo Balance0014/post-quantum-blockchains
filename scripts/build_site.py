@@ -259,7 +259,7 @@ KIND_ZH = {
 }
 
 TEXT = {
-    'en': {'brand': 'Post-Quantum Blockchains', 'other_lang': '中文', 'other_lang_label': '切换到中文', 'gh': 'Data on GitHub', 'check': 'Check a coin', 'menu': 'Menu', 'theme': 'Dark mode', 'og_locale': 'en_US',
+    'en': {'brand': 'Post-Quantum Blockchains', 'title_tail': ' · Post-Quantum Blockchains', 'other_lang': '中文', 'other_lang_label': '切换到中文', 'gh': 'Data on GitHub', 'check': 'Check a coin', 'menu': 'Menu', 'theme': 'Dark mode', 'og_locale': 'en_US',
            'home_title': 'Post-Quantum Blockchains: which chains are quantum-resistant today',
            'home_desc': 'Is Bitcoin quantum-resistant? A source-checked tracker of post-quantum signatures on the largest blockchains and on chains built post-quantum: {n} chains, each rated 0 to 5, with network data checked every week.',
            'chain_title': 'Is {name}{sp}quantum-resistant? Post-quantum status, sources and date',
@@ -284,7 +284,7 @@ TEXT = {
            'dz_desc': 'Look up a name in NIST\'s public record of post-quantum signature submissions: the standards and their author teams, and every other submission by how far it got.',
            'of_title_t': 'Official post-quantum timeline · Post-Quantum Blockchains',
            'of_desc': 'Standards, deadlines and risk warnings from NIST, the NSA, the White House and other agencies on one line to 2035, each with the original sentence and a link.'},
-    'zh': {'brand': '抗量子区块链进度表', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'gh': '数据在 GitHub', 'check': '查一个币', 'menu': '菜单', 'theme': '深色模式', 'og_locale': 'zh_CN',
+    'zh': {'brand': '抗量子区块链进度表', 'title_tail': ' · 抗量子区块链进度表', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'gh': '数据在 GitHub', 'check': '查一个币', 'menu': '菜单', 'theme': '深色模式', 'og_locale': 'zh_CN',
            'home_title': '抗量子区块链进度表：哪些链已经能用抗量子签名',
            'home_desc': '比特币能抗量子吗？逐条核对出处的抗量子进度表，覆盖市值最大的区块链和原生抗量子链，共 {n} 条，每条评 0 到 5 档；网络数据每周巡查，出处每月重核。',
            'chain_title': '{name}{sp}能抗量子吗？抗量子进展、出处和核对日期',
@@ -681,6 +681,49 @@ def meta_desc(text, lang):
     return out
 
 
+PAGES_DIR = 'data/pages'  # text pages (how to use the data, edge cases, ...): one JSON file each, built only when the file exists
+PAGE_GROUPS = ('updates', 'research', 'about')
+
+
+def text_pages():
+    """Load data/pages/*.json. Each file: slug, group (menu group), nav/title/desc/lede as {en, zh}, optional updated (YYYY-MM-DD),
+    and sections: [{id, h: {en, zh}, body: [{p: {en, zh}} | {list: [{en, zh}, ...]} | {note: {en, zh}}]}]."""
+    out = []
+    for f in sorted((ROOT / PAGES_DIR).glob('*.json')) if (ROOT / PAGES_DIR).is_dir() else []:
+        doc = json.loads(f.read_text(encoding='utf-8'))
+        where = f'{PAGES_DIR}/{f.name}'
+        slug = doc.get('slug', '')
+        if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', slug) or slug in {'chains', 'zh', 'data', 'method', 'about', 'disclaimer', 'x', 'changes',
+                                                                          'designers', 'official', 'assets', 'embed', 'badge', 'card'}:
+            sys.exit(f'{where}: slug must be lowercase words joined by hyphens and not an existing page')
+        if doc.get('group') not in PAGE_GROUPS:
+            sys.exit(f'{where}: group must be one of {", ".join(PAGE_GROUPS)}')
+        for k in ('nav', 'title', 'desc', 'lede'):
+            if not (isinstance(doc.get(k), dict) and doc[k].get('en') and doc[k].get('zh')):
+                sys.exit(f'{where}: {k} needs both en and zh')
+        for i, sec in enumerate(doc.get('sections') or []):
+            if not re.fullmatch(r'[a-z0-9-]+', sec.get('id', '')) or not (sec.get('h') or {}).get('en') or not sec.get('body'):
+                sys.exit(f'{where}: section {i + 1} needs an id (lowercase, hyphens), a heading in en and zh, and a body')
+            for b in sec['body']:
+                if len(b) != 1 or next(iter(b)) not in ('p', 'list', 'note'):
+                    sys.exit(f'{where}: section {sec["id"]}: each body block is one of p, list, note')
+        if not doc.get('sections'):
+            sys.exit(f'{where}: no sections')
+        out.append(doc)
+    return out
+
+
+def page_text(x, lang):
+    """One language out of an {en, zh} text, or out of every such text inside a list or dict."""
+    if isinstance(x, dict) and set(x) <= {'en', 'zh'} and 'en' in x:
+        return x.get(lang) or x['en']
+    if isinstance(x, dict):
+        return {k: page_text(v, lang) for k, v in x.items()}
+    if isinstance(x, list):
+        return [page_text(v, lang) for v in x]
+    return x
+
+
 def one_lang(x, lang):
     """Keep only the page's language in an {en, zh} text (English stays as the fallback when Chinese is missing)."""
     if isinstance(x, dict) and 'en' in x and 'zh' in x:
@@ -789,7 +832,7 @@ def level_csv(ap):
     return ' / '.join(str(x) for x in lv) + ''.join(f'; {f} set not stated' for f in ap.get('open') or [])
 
 
-def write_data_files(out, views, checked, release, base, has_changes):
+def write_data_files(out, views, checked, release, base, has_changes, tpages=()):
     """Data downloads and llms.txt, served next to the pages so people and AI assistants can read the tracker without
     the website. They are written fresh from data/ on every build, so they always match the pages."""
     d = out / 'data'
@@ -826,6 +869,8 @@ def write_data_files(out, views, checked, release, base, has_changes):
     lines.append(f'- [This week]({ORIGIN + base}changes/): changes found by the weekly patrol, also as RSS ({ORIGIN + base}changes/feed.xml)')
     lines.append(f'- [About]({ORIGIN + base}about/): who builds and reviews the tracker, funding, disclosure and contact')
     lines.append(f'- [Disclaimer]({ORIGIN + base}disclaimer/): not investment advice, not a security rating, not a forecast')
+    for d in tpages:
+        lines.append(f"- [{d['nav']['en']}]({ORIGIN + base}{d['slug']}/): {d['desc']['en']}")
     lines += ['',
              '## Data (CC BY-NC 4.0; free commercial use with the credit, see LICENSE)',
              f'- [chains.csv]({ORIGIN + base}data/chains.csv): one row per chain: stage, algorithm, default signature (post-quantum or classical), standard status per scheme '
@@ -1137,6 +1182,7 @@ def main():
     args = ap.parse_args()
     EXTRA.update({k: getattr(args, k) for k in EXTRA})
     people, tl = load(EXTRA['people']), load(EXTRA['timeline'])
+    tpages = text_pages()
     people = people and people_view(people, load(EXTRA_LABELS['people']))
     tl = tl and timeline_view(tl, load(EXTRA_LABELS['timeline']))
     econ_vocab = (load(EXTRA['econ'], None) or {}).get('vocab')
@@ -1187,7 +1233,8 @@ def main():
         common = {'lang': lang, 'base': base, 'repo': REPO, 'chips': CHIPS, 'checked': checked, 'mcap_date': mcap_date,
                   'has_changes': bool(changes), 'data_url': REPO + '/tree/main/data', 'chain_count': len(views),
                   'release': release, 'examples': examples, 'site_url': ORIGIN + path_for(lang, ''), 'site_root': ORIGIN + path_for('en', ''),
-                  'asof': asof, 'method': method_versions[-1]['version'], 'extra': {'designers': bool(people), 'official': bool(tl)}, 'econ_vocab': econ_vocab}
+                  'asof': asof, 'method': method_versions[-1]['version'], 'extra': {'designers': bool(people), 'official': bool(tl),
+                            'pages': [{'slug': d['slug'], 'group': d['group'], 'nav': page_text(d['nav'], lang)} for d in tpages]}, 'econ_vocab': econ_vocab}
         home = dict(common, page='home', xs=xs, head=head, chains=[home_view(v, lang) for v in views], months=months, events=events)
         ld = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': t['brand'],
               'description': t['home_desc'].format(n=len(views)), 'url': ORIGIN + path_for(lang, ''),
@@ -1209,6 +1256,9 @@ def main():
         pages.append((lang, 'method/', dict(common, page='method', chains=[], left_out=left_out, head=head, methods=method_versions), t['method_title'], t['method_desc'], None))
         pages.append((lang, 'about/', dict(common, page='about', chains=[]), t['about_title'], t['about_desc'], None))
         pages.append((lang, 'disclaimer/', dict(common, page='disclaimer', chains=[]), t['disc_title'], t['disc_desc'], None))
+        for doc in tpages:
+            d = page_text(doc, lang)
+            pages.append((lang, doc['slug'] + '/', dict(common, page='prose', chains=[], doc=d), d['title'] + t['title_tail'], d['desc'], None))
         if people:
             pages.append((lang, 'designers/', dict(common, page='designers', chains=[], people=people), t['dz_title_t'], t['dz_desc'], None))
         if tl:
@@ -1252,7 +1302,7 @@ def main():
     key = (SITE_SRC / 'indexnow-key.txt').read_text(encoding='utf-8').strip()
     (out / f'{key}.txt').write_text(key + '\n', encoding='utf-8')
     esc = lambda s: html.escape(s or '', quote=True)
-    write_data_files(out, views, checked, release, base, bool(changes))
+    write_data_files(out, views, checked, release, base, bool(changes), tpages)
     for k, name in (('people', 'nist-signature-people.json'), ('timeline', 'authority-timeline.json'), ('econ', 'token-economics.json')):
         if (ROOT / EXTRA[k]).exists():
             shutil.copyfile(ROOT / EXTRA[k], out / 'data' / name)
