@@ -121,28 +121,35 @@ test.describe('Home', () => {
     await expect(more).not.toHaveAttribute('open', '');
   });
 
-  test('Filters: every button turns on and off, and the address follows', async ({ page, phone }) => {
-    await openFilters(page, phone);
-    await page.locator('details.moref summary').click();
-    const n = await page.locator('.fbtn[data-k]').count();
-    /* one click on and one off per button (65 now; about 10 ms of page work each): the time allowed grows with the count,
-       since a slow test machine needs about a second per button for the clicks and checks alone */
-    test.setTimeout(Math.max(90000, 30000 + n * 2500));
-    let tried = 0;
-    for (let i = 0; i < n; i++) {
-      const b = page.locator('.fbtn[data-k]').nth(i);
-      if (await b.isDisabled() || (await b.getAttribute('data-v')) === '') continue;
-      const k = await b.getAttribute('data-k'), v = await b.getAttribute('data-v');
-      await b.click();
-      await expect(b).toHaveAttribute('aria-pressed', 'true');
-      expect(hash(page)).toContain(`${k}=${v}`);
-      await b.click();
-      await expect(b).toHaveAttribute('aria-pressed', 'false');
-      expect(hash(page)).not.toContain(`${k}=${v}`);
-      tried++;
-    }
-    expect(tried).toBeGreaterThan(20);
+  /* every filter button, one test per filter group so each fits its time in every browser (WebKit on the test machine
+     takes about 3 s a click); the guard below fails if the page gains a group this list does not name */
+  const FILTER_GROUPS = ['stage', 'cat', 'ss', 'fam', 'cov', 'mig', 'audit', 'net', 'netw', 'cons', 'issue'];
+  test('Filters: the per-group tests below cover every filter group on the page', async ({ page }) => {
+    const ks = await page.locator('.fbtn[data-k]').evaluateAll((bs) => [...new Set(bs.map((b) => b.dataset.k))].sort());
+    expect(ks).toEqual([...FILTER_GROUPS].sort());
   });
+  for (const g of FILTER_GROUPS) {
+    test(`Filters (${g}): every button turns on and off, and the address follows`, async ({ page, phone }) => {
+      await openFilters(page, phone);
+      await page.locator('details.moref summary').click();
+      const bs = page.locator(`.fbtn[data-k="${g}"]`);
+      const n = await bs.count();
+      let tried = 0;
+      for (let i = 0; i < n; i++) {
+        const b = bs.nth(i);
+        if (await b.isDisabled() || (await b.getAttribute('data-v')) === '') continue;
+        const v = await b.getAttribute('data-v');
+        await b.click();
+        await expect(b).toHaveAttribute('aria-pressed', 'true');
+        expect(hash(page)).toContain(`${g}=${v}`);
+        await b.click();
+        await expect(b).toHaveAttribute('aria-pressed', 'false');
+        expect(hash(page)).not.toContain(`${g}=${v}`);
+        tried++;
+      }
+      expect(tried, `buttons tried in ${g}`).toBeGreaterThan(0);
+    });
+  }
 
   test('Speed: with the CPU 4x slower, every filter click updates the table within 300 ms', async ({ page, browserName }) => {
     test.skip(browserName !== 'chromium', 'CPU slowdown is a Chromium (CDP) feature');
