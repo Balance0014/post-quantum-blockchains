@@ -1493,7 +1493,7 @@ section.arch-i{margin-block:var(--sp-6)}
 @media (max-width:640px){.att-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.att-stats .card{padding:10px 12px}.att-stats b{font-size:22px}.att-fig{padding:var(--sp-4)}.page.att .issue h1{font-size:23px;line-height:1.25}}
 
 /* official page: the conclusion, the deadline ladder, what it means; everything else in "All sources" */
-.of-hero{margin:var(--sp-4) 0 0;padding:var(--sp-5);display:grid;gap:var(--sp-2);border-left:4px solid var(--bad)}
+.of-hero{margin:var(--sp-4) 0 0;padding:var(--sp-5);display:grid;gap:var(--sp-2);border-left:4px solid var(--accent)}
 .of-big{margin:0;font-size:var(--t-xl);line-height:1.5;font-weight:600;color:var(--ink)}
 .of-cd{font:600 var(--t-3xl)/1 var(--f-mono);color:var(--ink);font-variant-numeric:tabular-nums;padding:0 2px}
 .of-src{margin:0;font-size:var(--t-sm)}
@@ -1716,7 +1716,7 @@ body:has(.fsheet.open) .totop{display:none}
 .att-chart .svg-wm{display:none}
 .att-f{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;margin-top:var(--sp-3)}
 .att-f .row-btns{margin:0}
-@media (max-width:640px){.att-ctl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%}.att-ctl::-webkit-scrollbar{display:none}.att-ctl .btn{flex:none}.att-f .wm{margin-left:0}}
+@media (max-width:640px){.att-fig{grid-template-columns:minmax(0,1fr);min-width:0}.att-fig>*,.att-fig-h{min-width:0;max-width:100%}.att-ctl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%}.att-ctl::-webkit-scrollbar{display:none}.att-ctl .btn{flex:none}.att-f .wm{margin-left:0}}
 /* footer: one bar (brand and versions, four main links, "More"); the link columns open under it */
 footer.site .wrap{padding-block:var(--sp-5);gap:var(--sp-3)}
 footer.site .fbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-4)}
@@ -1744,3 +1744,12 @@ footer.site .fcredit{font-size:var(--t-xs);color:var(--ink-3);margin:0}
   :is(.page,.prose) > nav.toc:not(.dtoc) a:hover{background:var(--sunk)}
 }
 @media (max-width:640px){:is(.page,.prose) > nav.toc:not(.dtoc){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * var(--sp-4));padding-inline:var(--sp-4)}:is(.page,.prose) > nav.toc:not(.dtoc)::-webkit-scrollbar{display:none}:is(.page,.prose) > nav.toc:not(.dtoc) a{flex:none}}
+/* a caught script error: one bar at the foot of the screen with the report link */
+.errbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--sp-4) + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:var(--sp-3);max-width:calc(100% - 2 * var(--sp-4));padding:8px 8px 8px 14px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line-2);box-shadow:var(--sh-2);font-size:var(--t-sm);color:var(--ink)}
+.errbar a{white-space:nowrap;color:var(--accent-ink)}
+/* the "?" stays 16px but its tap target is 24px */
+.term.i{position:relative}
+.term.i::after{content:"";position:absolute;inset:-4px}
+@media (max-width:640px){footer.site .fmain a,footer.site .fmore>summary{min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}}
+/* an open Share menu sits above the blocks that follow its own and is not clipped by its section (a later chart showed through it) */
+:is(.fig,.card,.answer,.duo,.layer,section,main section):has(.share-b[aria-expanded="true"]){position:relative;z-index:56;content-visibility:visible} /* content-visibility:auto clips what overflows it */

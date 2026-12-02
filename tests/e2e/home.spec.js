@@ -321,7 +321,7 @@ test.describe('Home', () => {
     await page.waitForURL(`**/chains/${id}/`);
   });
 
-  test('Milestone page: the month chart's range buttons', async ({ page, phone, u }) => {
+  test('Milestone page: range buttons on the month chart', async ({ page, phone, u }) => {
     await page.goto(u('milestones/'));
     await unfold(page, phone, '#fig-months');
     const n = await page.locator('[data-rng]').count();
@@ -473,13 +473,14 @@ test.describe('Phone first', () => {
     expect(new Set(ys).size).toBe(1);
   });
 
-  test('Filters open in a bottom sheet with counts; the legend is inside; "Show N" and Escape close it', async ({ page }) => {
+  test('Filters open in a bottom sheet with counts; stage buttons carry their names; "Show N" and Escape close it', async ({ page, lang }) => {
     await expect(page.locator('.fbtn[data-k="cat"]').first()).toBeHidden();
     await page.locator('#fopen').click();
     const sheet = page.locator('#fsheet');
     await expect(sheet).toHaveAttribute('role', 'dialog');
-    await expect(sheet.locator('.keybar')).toBeVisible();
+    await expect(sheet.locator('.keybar')).toHaveCount(0); // the colour legend is on the method page, not in the filters
     const b = sheet.locator('.fbtn[data-k="stage"][data-v="4"]');
+    await expect(b).toContainText(lang === 'zh' ? '4 · ' : '4 · Mainnet');
     const n = Number(await b.locator('.n').textContent());
     await b.click();
     await expect(sheet.locator('.fs-done')).toContainText(String(n));

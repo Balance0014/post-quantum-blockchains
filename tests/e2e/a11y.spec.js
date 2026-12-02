@@ -12,7 +12,7 @@ async function tabTo(page, selector, max = 150) {
 }
 
 test.describe('Keyboard only', () => {
-  test('Check a coin, the chain page, the citation popover and its copy button', async ({ page, u, phone, lang, browserName }) => {
+  test('Check a coin, the chain page, the Share menu, its copy button and the citation', async ({ page, u, phone, lang, browserName }) => {
     test.skip(phone, 'a phone has no keyboard; the same controls are clicked in live.spec.js and pages.spec.js');
     await page.goto(u(''));
     // 1. into the search box: the first Tab stops are the skip link, then the header
@@ -25,29 +25,33 @@ test.describe('Keyboard only', () => {
     await page.keyboard.press('Enter');
     await page.waitForURL('**/chains/bitcoin/');
     expect(pathOf(page)).toMatch(/\/chains\/bitcoin\/$/);
-    // 2. on the chain page, Tab to the citation button; Enter opens the popover and moves focus into it
+    // 2. on the chain page, Tab to the Share button; Enter opens the menu
     await expect(page.locator('h1')).toBeVisible();
-    await tabTo(page, '.dhead .cite-b');
-    await expect(page.locator('.dhead .cite-b')).toBeFocused();
+    const b = page.locator('.answer .share-b');
+    await tabTo(page, '.answer .share-b');
+    await expect(b).toBeFocused();
     await page.keyboard.press('Enter');
-    const pop = page.locator('#citepop');
+    const pop = page.locator('#sh-chain');
     await expect(pop).toBeVisible();
-    await expect(pop).toHaveAttribute('role', 'dialog');
     await expect(pop).toHaveAttribute('aria-label', /.+/);
-    await expect(page.locator('.dhead .cite-b')).toHaveAttribute('aria-expanded', 'true');
-    await expect(pop.locator('button[data-cp="0"]')).toBeFocused();
-    // 3. Tab to the second format and copy it with the keyboard
-    await page.keyboard.press('Tab');
-    await expect(pop.locator('button[data-cp="1"]')).toBeFocused();
-    const text = (await pop.locator('#cp-1').textContent()).trim();
+    await expect(b).toHaveAttribute('aria-expanded', 'true');
+    // 3. Tab into the menu to the link's copy button and copy it with the keyboard
+    const cb = pop.locator('[data-shu]');
+    await tabTo(page, '#sh-chain [data-shu]');
+    await expect(cb).toBeFocused();
+    const url = await cb.getAttribute('data-shu');
     await page.keyboard.press('Enter');
-    await expect(page.locator('#pop')).toHaveText(/^(Copied|已复制)$/);
-    if (browserName === 'chromium') expect((await page.evaluate(() => navigator.clipboard.readText())).trim()).toBe(text);
-    // 4. Escape closes the popover and gives focus back to the button
+    await expect(page.locator('#pop')).toHaveText(/^(Link copied|链接已复制|Copied|已复制)$/);
+    if (browserName === 'chromium') expect((await page.evaluate(() => navigator.clipboard.readText())).trim()).toBe(url);
+    // 4. the citation formats open from the keyboard too
+    await tabTo(page, '#sh-chain .sp-cite > summary');
+    await page.keyboard.press('Enter');
+    await expect(pop.locator('.sp-cite pre')).toHaveCount(3);
+    // 5. Escape closes the menu and gives focus back to the button
     await page.keyboard.press('Escape');
     await expect(pop).toBeHidden();
-    await expect(page.locator('.dhead .cite-b')).toBeFocused();
-    await expect(page.locator('.dhead .cite-b')).toHaveAttribute('aria-expanded', 'false');
+    await expect(b).toBeFocused();
+    await expect(b).toHaveAttribute('aria-expanded', 'false');
   });
 
   test('the first Tab on any page offers a way past the menu', async ({ page, u, phone }) => {
@@ -106,15 +110,18 @@ test.describe('Structure for assistive technology', () => {
     });
   }
 
-  test('every chart on the home page has a title, a source line and a text alternative', async ({ page, u, phone }) => {
-    await page.goto(u(''));
-    const figs = await page.evaluate(() => [...document.querySelectorAll('figure.fig')].map((f) => {
+  test('every chart on the home and milestones pages has a title, a source line and a text alternative', async ({ page, u, phone }) => {
+    const figs = [];
+    for (const p of ['', 'milestones/']) {
+    await page.goto(u(p));
+    figs.push(...await page.evaluate(() => [...document.querySelectorAll('figure.fig')].map((f) => {
       const body = f.querySelector('.fig-b');
       const alt = body && body.querySelector('[role=img][aria-label], img[alt]:not([alt=""]), table, ul, ol, dl');
       const text = body ? (body.textContent || '').replace(/\s+/g, ' ').trim() : '';
       return { id: f.id, titled: !!(f.getAttribute('aria-labelledby') && document.getElementById(f.getAttribute('aria-labelledby'))?.textContent.trim()),
                caption: !!f.querySelector('figcaption'), alt: !!alt, chars: text.length };
-    }));
+    })));
+    }
     expect(figs.length).toBeGreaterThanOrEqual(6);
     for (const f of figs) {
       expect(f.titled, `${f.id} has a heading naming it`).toBe(true);

@@ -172,3 +172,22 @@ test.describe('JavaScript turned off', () => {
     expect(pathOf(page)).toContain('nope-nope');
   });
 });
+
+test.describe('A script error', () => {
+  test('A script error offers one "Report a problem" link with the page and the message filled in, and is kept only in this browser', async ({ page, u }) => {
+    await page.goto(u('chains/bitcoin/'));
+    // an error event as the browser raises it for an uncaught error (dispatched, so the suite's own error watch stays quiet)
+    await page.evaluate(() => window.dispatchEvent(new ErrorEvent('error', { message: 'example failure' })));
+    const bar = page.locator('.errbar');
+    await expect(bar).toBeVisible();
+    const href = await bar.locator('a').getAttribute('href');
+    expect(href).toContain('/issues/new?template=site-problem.yml');
+    expect(href).toContain('page=' + encodeURIComponent(new URL(page.url()).pathname));
+    expect(href).toContain('error=example%20failure');
+    const kept = await page.evaluate(() => JSON.parse(localStorage.getItem('pq-errors') || '[]'));
+    expect(kept.at(-1)).toMatchObject({ m: 'example failure' });
+    expect(Object.keys(kept.at(-1)).sort()).toEqual(['m', 'p', 't']);
+    await bar.locator('button').click();
+    await expect(bar).toHaveCount(0);
+  });
+});

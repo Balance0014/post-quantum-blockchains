@@ -1,11 +1,11 @@
 // A small check that runs against a deployed site: BASE_URL=https://balance0014.github.io/post-quantum-blockchains/ npx playwright test
 // (then only this file runs, in English on a desktop; .github/workflows/live-smoke.yml does it every day). Without BASE_URL it runs
 // against the local build like every other file. It follows what a visitor does: check a coin, open its page, look at the attention
-// page, open the citation popover.
+// page, open the Share menu and its citation.
 const { test, expect, pathOf } = require('./helpers');
 
 test.describe('Live smoke', () => {
-  test('Check a coin opens the chain page, which has its stage and a citation popover', async ({ page, u, lang }) => {
+  test('Check a coin opens the chain page, which has its stage and a Share menu with the citation', async ({ page, u, lang }) => {
     await page.goto(u(''));
     await expect(page.locator('h1')).toBeVisible();
     await page.fill('#check-q', 'bitcoin');
@@ -13,11 +13,13 @@ test.describe('Live smoke', () => {
     await page.waitForURL('**/chains/bitcoin/');
     await expect(page.locator('h1')).toContainText(lang === 'zh' ? '比特币' : 'Bitcoin');
     await expect(page.locator('.badge').first()).toBeVisible();
-    await page.locator('.dhead .cite-b').click();
-    await expect(page.locator('#citepop')).toBeVisible();
-    await expect(page.locator('#cp-0')).toContainText('post-quantum-blockchains/' + (lang === 'zh' ? 'zh/' : '') + 'chains/bitcoin/');
+    await page.locator('.answer .share-b').click();
+    const pop = page.locator('#sh-chain');
+    await expect(pop).toBeVisible();
+    await pop.locator('.sp-cite > summary').click();
+    await expect(pop.locator('.sp-cite pre').first()).toContainText('post-quantum-blockchains/' + (lang === 'zh' ? 'zh/' : '') + 'chains/bitcoin/');
     await page.keyboard.press('Escape');
-    await expect(page.locator('#citepop')).toBeHidden();
+    await expect(pop).toBeHidden();
   });
 
   test('The attention page and the data file answer', async ({ page, u, request }) => {

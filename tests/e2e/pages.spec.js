@@ -501,9 +501,9 @@ test.describe('Sharing and citing', () => {
 
   test('Every chart (home and milestones) ends with one Share menu and our credit; the menu holds the link, the share card, the citation and the data', async ({ page, u, request, lang, browserName }) => {
     test.skip(browserName === 'webkit', 'WebKit does not let a page read the clipboard back; the popover and its copy button are tested in Chromium and Firefox');
-    // three charts on the home page and three on the milestones page, six in all, each with PNG and SVG
+    // three charts on the home page and four on the milestones page (the by-year chart is on both), each with PNG and SVG
     const links = [];
-    for (const [p, n] of [['milestones/', 3], ['', 3]]) {
+    for (const [p, n] of [['milestones/', 4], ['', 3]]) {
       await page.goto(u(p));
       await expect(page.locator('figure.fig .fig-f .share-b')).toHaveCount(n);
       await expect(page.locator('figure.fig .fig-f .wm')).toHaveCount(n);
@@ -512,7 +512,7 @@ test.describe('Sharing and citing', () => {
       await expect(page.locator('figure.fig .fig-f > :not(.share):not(.wm)')).toHaveCount(0);
       links.push(...await page.locator('figure.fig .share-pop a[download]').evaluateAll((as) => as.map((a) => a.getAttribute('href')).filter((h) => /\.(png|svg)$/.test(h))));
     }
-    expect(links).toHaveLength(12);
+    expect(links).toHaveLength(14);
     for (const h of links) {
       expect(h).toMatch(lang === 'zh' ? /\/v\/[\d.]+\/C0\d-zh\.(png|svg)$/ : /\/v\/[\d.]+\/C0\d\.(png|svg)$/);
       expect((await request.get(local(h))).status(), h).toBe(200);

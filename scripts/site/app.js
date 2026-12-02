@@ -24,6 +24,7 @@ const URL_LOG = REPO + "/issues?q=label%3Acorrection";
 const URL_ASK = REPO + "/issues/new?template=question.yml", URL_X = "https://x.com/balance0014";
 /* integration help: a developer or an AI agent stuck on the API, a file, a badge or a card; answered in the issue within 2 days */
 const URL_INTEGRATE = REPO + "/issues/new?template=integration.yml";
+const URL_BUG = REPO + "/issues/new?template=site-problem.yml";
 /* private reporting for security problems with the site or the data pipeline (GitHub security advisories) */
 const URL_VULN = REPO + "/security/advisories/new";
 /* page hooks: where the language switch should land, and copy-with-confirmation (set up in the browser) */
@@ -223,7 +224,7 @@ const UI = {
     more_cards: [["milestones/", "Milestone timeline", "When each chain's post-quantum signatures reached mainnet, and every milestone by month."], ["method/", "How we rate", "The six stages and the evidence each one needs."], ["data/", "Data and API", "Every table as CSV or JSON, an API, and llms.txt for AI tools."], ["data/#cite", "Cite and share", "A ready citation, the credit line and embed code."], ["about/#contact", "Contact", "Report an error, request a listing or ask a question on GitHub."], ["about/", "About", "Who builds the tracker, and the rules it keeps."]],
     pulse: "Rolling 7 days", pulse_t: "New daily counts are merged every two days",
     new_b: "New", new_t: (d) => `Added to the tracker on ${d}`,
-    upd: (d) => `Updated ${d}`,
+    upd: (d) => `Updated ${d}`, err_t: "Part of this page did not work as it should.", err_l: "Report a problem", err_x: "Dismiss",
     asof: (a) => `Data as of ${a}`, asof_net: (n) => `network data checked ${n}`, asof_src: "each chain page shows when its sources were checked", asof_more: "About the dates",
     f_h: ["About", "Data", "Corrections", "Cite and license"], f_contact: "Contact", f_api: "Data, API and embeds", f_csv: "All chains (CSV)", f_hist: "Rating history (CSV)",
     f_dv: (v) => `Data version v${v}`, f_mv: (v) => `Method v${v}`, f_fixlog: "Correction log", f_repo: "Source on GitHub", f_lic: "License", f_terms: "Free to quote with credit", f_lic_l: "Data license", f_main: "Main links", f_more: "More", f_nofc: "Not a forecast; stages are never paid for", f_use: "How to use our data", f_integrate: "Integration help",
@@ -523,7 +524,7 @@ const UI = {
     more_cards: [["milestones/", "里程碑时间线", "每条链的抗量子签名哪天上了主网，以及按月的全部里程碑。"], ["method/", "如何评档", "六个档位，以及每档需要什么证据。"], ["data/", "数据和接口", "每张表都有 CSV 和 JSON、接口，以及给 AI 用的 llms.txt。"], ["data/#cite", "引用和分享", "现成的引用格式、署名和嵌入代码。"], ["about/#contact", "联系", "在 GitHub 上纠错、申请收录或提问。"], ["about/", "关于", "谁在做这个进度表，以及它守的规矩。"]],
     pulse: "滚动 7 天", pulse_t: "每两天并入新的每日计数",
     new_b: "新收录", new_t: (d) => `${d} 收录`,
-    upd: (d) => `更新于 ${d}`,
+    upd: (d) => `更新于 ${d}`, err_t: "本页有部分功能没能正常运行。", err_l: "报告问题", err_x: "关闭",
     asof: (a) => `数据截至 ${a}`, asof_net: (n) => `网络数据核对于 ${n}`, asof_src: "各链出处的核对日期见各自页面", asof_more: "日期说明",
     f_h: ["关于", "数据", "纠错", "引用和许可"], f_contact: "联系我们", f_api: "数据、接口和嵌入", f_csv: "全部链（CSV）", f_hist: "评级历史（CSV）",
     f_dv: (v) => `数据版本 v${v}`, f_mv: (v) => `方法 v${v}`, f_fixlog: "纠错记录", f_repo: "GitHub 代码库", f_lic: "许可", f_terms: "引用请署名", f_lic_l: "数据许可", f_main: "主要链接", f_more: "更多", f_nofc: "不做预测，档位不收钱", f_use: "怎么使用我们的数据", f_integrate: "接入求助",
@@ -1103,7 +1104,7 @@ function chrome(view) {
     <div class="fcols">
       ${col(h1, [loc(href("about/"), L("nav_about")), loc(href("method/"), L("nav_method")), loc(href("disclaimer/"), L("nav_disc")), loc(href("about/") + "#contact", L("f_contact")), ...tp("about"), ext(URL_X, "X · @balance0014")])}
       ${col(D.extra && (D.extra.designers || D.extra.official) ? L("f_h2") : h2, [D.extra && D.extra.milestones ? loc(href("milestones/"), L("ng_timeline")) : "", D.extra && D.extra.official ? loc(href("official/"), L("nav_official")) : "", D.extra && D.extra.designers ? loc(href("designers/"), L("nav_designers")) : "", loc(href("data/"), L("f_api")), D.extra && D.extra.attention ? loc(href("attention/"), L("nav_att")) : "", `<a href="${D.base}data/chains.csv">${esc(L("f_csv"))}</a>`, `<a href="${D.base}data/stage-history.csv">${esc(L("f_hist"))}</a>`, loc(href("x/"), L("nav_x")),  D.extra && D.extra.notes ? loc(href("notes/"), L("nav_notes")) : "", ...tp("data"), `<a href="${D.base}llms.txt">llms.txt</a>`, `<span class="fver mono">${esc(L("f_dv")(D.release.data_version))}</span>`])}
-      ${col(h3, [ext(URL_FIX, L("foot_btn_fix")), ext(URL_SUBMIT, L("foot_btn_submit")), ext(URL_LOG, L("f_fixlog")), ext(URL_ASK, L("ct")[2][0]), ext(URL_INTEGRATE, L("f_integrate")), ext(URL_VULN, L("ab_private_l")), ext(REPO, L("f_repo"))])}
+      ${col(h3, [ext(URL_FIX, L("foot_btn_fix")), ext(URL_SUBMIT, L("foot_btn_submit")), ext(URL_LOG, L("f_fixlog")), ext(URL_ASK, L("ct")[2][0]), ext(URL_INTEGRATE, L("f_integrate")), ext(URL_BUG, L("err_l")), ext(URL_VULN, L("ab_private_l")), ext(REPO, L("f_repo"))])}
       ${col(h4, [...tp("cite"), loc(href("method/") + "#cite", L("foot_cite_link")), D.extra && D.extra.verify ? loc(href("verify/"), L("vf_nav")) : "", loc(href("data/") + "#license", L("f_lic")), loc(href("method/") + "#versions", L("mv_h")), ext(blob("CHANGELOG.md"), L("foot_log"))])}
     </div>
       </details></div>
@@ -1344,7 +1345,7 @@ function fbtn(k, v, inner, tip) {
 }
 function frow(k) {
   const f = F[k];
-  const inner = (v) => k === "stage" ? `<i class="sw s${v}" aria-hidden="true"></i>${v}<span class="sr"> · ${esc(stageName(v))}</span>`
+  const inner = (v) => k === "stage" ? `<i class="sw s${v}" aria-hidden="true"></i>${v} · ${esc(stageName(v))}`
     : k === "net" ? `<span class="dot ${v}" aria-hidden="true"></span>${esc(f.lab(v))}` : k === "ss" ? `<i class="ssw ${v}" aria-hidden="true"></i>${esc(f.lab(v))}` : esc(f.lab(v));
   /* the row's "?" lists every option with its definition (the same text as the method page) */
   const all = k === "fam" ? DF.f_fam : f.vals.map((v) => `${f.lab(v)}${CO()}${f.def(v)}`).join("\n");
@@ -1368,12 +1369,6 @@ function activeHTML() {
     chips.push(`<button type="button" class="fchip" data-unset="${k}" aria-label="${esc(L("remove")(text))}">${esc(text)}<span class="x" aria-hidden="true">×</span></button>`);
   }
   return chips.length ? chips.join("") + `<button type="button" class="link-btn" data-clear>${esc(L("clear_all"))}</button>` : "";
-}
-/* the legend beside the table: stage colours, standard-status colours and the dagger */
-function keybarHTML() {
-  const st = [0, 1, 2, 3, 4, 5].map((s) => `<span class="ks s${s}"><i aria-hidden="true"></i><b>${s}</b>${stageTerm(s)}</span>`).join("");
-  const ss = STATUSES.filter((v) => D.chains.some((c) => hasSS(c, v))).map((v) => `<span class="ks"><i class="ssw ${v}" aria-hidden="true"></i>${termRef(esc(L("ss")[v]), "ss." + v, L("ss")[v])}</span>`).join("");
-  return `<div class="keybar" role="note" aria-label="${esc(L("keys_h"))}"><div class="kg"><span class="kt">${esc(L("stage_label"))}</span>${st}</div><div class="kg"><span class="kt">${esc(L("ss_label"))}</span>${ss}</div><div class="kg"><span class="kd">${esc(L("dagger_key"))}</span></div></div>`;
 }
 /* the sort control: a design-system dropdown (listbox), operable by mouse, touch and keyboard */
 const ICON_CHEV = `<svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -1978,7 +1973,7 @@ function renderHome() {
       </div>
       <div class="fsheet" id="fsheet" aria-labelledby="fsheet-h">
         <div class="fs-h"><b id="fsheet-h">${esc(L("fs_h"))}</b><button type="button" class="btn icon fs-x" aria-label="${esc(L("fs_close"))}">×</button></div>
-        <div class="fs-b">${filtersHTML()}${keybarHTML()}</div>
+        <div class="fs-b">${filtersHTML()}</div>
         <div class="fs-f"><button type="button" class="btn" data-clear>${esc(L("clear_all"))}</button><button type="button" class="btn primary fs-done">${esc(L("fs_done")(tb.total))}</button></div>
       </div>
       <div class="fs-bg" id="fsbg" hidden></div>
@@ -2937,6 +2932,24 @@ function renderNotes() {
   </article></section></div>`);
 }
 
+/* a script error on the page: kept in this browser only (the last ten: time, page path and message; nothing about the
+   reader) and offered as a one-click report to a GitHub issue form, with the path and the message filled in */
+function initErrors() {
+  let shown = false;
+  const note = (m) => {
+    m = String(m || "").slice(0, 300);
+    try { const k = "pq-errors", a = JSON.parse(localStorage.getItem(k) || "[]"); a.push({ t: new Date().toISOString(), p: location.pathname, m }); localStorage.setItem(k, JSON.stringify(a.slice(-10))); } catch (e) { /* storage off: still offer the report */ }
+    if (shown) return; shown = true;
+    const u = `${URL_BUG}&page=${encodeURIComponent(location.pathname)}&error=${encodeURIComponent(m)}`;
+    const bar = document.createElement("div");
+    bar.className = "errbar"; bar.setAttribute("role", "status");
+    bar.innerHTML = `<span>${esc(L("err_t"))}</span><a href="${u}" target="_blank" rel="noopener">${esc(L("err_l"))} ↗</a><button type="button" class="btn icon sm" aria-label="${esc(L("err_x"))}">×</button>`;
+    bar.querySelector("button").addEventListener("click", () => bar.remove());
+    document.body.appendChild(bar);
+  };
+  window.addEventListener("error", (e) => { if (e.target && e.target !== window) return; note(e.message); }); /* a missing image or file is not a script error */
+  window.addEventListener("unhandledrejection", (e) => note(e.reason && e.reason.message || e.reason));
+}
 /* ---------- milestone timeline: when post-quantum signatures reached mainnet, three views of the same dates ---------- */
 function renderMilestones() {
   chrome("milestones");
@@ -3370,3 +3383,4 @@ function glossify(root) {
 if (PRE) globalThis.OUT = OUT;
 else if (D.page === "home" && /[?&]shot=1\b/.test(location.search)) buildShots();
 else { glossify(document.getElementById("app")); initCite(); initShare(); }
+if (!PRE) initErrors();

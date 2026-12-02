@@ -1,0 +1,24 @@
+name: Report a site problem
+description: A page that does not load, a button that does nothing, a chart that does not draw. For a wrong value or rating, use "Correction" instead.
+title: "Site problem: "
+labels: ["site-problem"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The page address, or the part after balance0014.github.io/post-quantum-blockchains/
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you saw. Your browser and device help.
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Error message (filled in by the page, if it caught one)
+      render: text

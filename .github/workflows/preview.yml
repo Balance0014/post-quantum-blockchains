@@ -47,8 +47,10 @@ jobs:
         run: |
           npx --yes wrangler@3.114.0 pages project list | grep -q "$PROJECT" || npx --yes wrangler@3.114.0 pages project create "$PROJECT" --production-branch=main
           npx --yes wrangler@3.114.0 pages deploy _preview --project-name="$PROJECT" --branch="$BRANCH" --commit-dirty=true | tee deploy.log
-          url=$(grep -oE 'https://[a-z0-9-]+\.'"$PROJECT"'\.pages\.dev' deploy.log | tail -1)
           alias=$(echo "$BRANCH" | tr 'A-Z' 'a-z' | sed -E 's/[^a-z0-9-]+/-/g; s/^-+|-+$//g' | cut -c1-28)
+          # the per-push address (a hash host); the branch alias is printed too and is reported on its own line
+          url=$(grep -oE 'https://[a-z0-9-]+\.'"$PROJECT"'\.pages\.dev' deploy.log | grep -v "^https://$alias\." | head -1)
+          [ -n "$url" ] || url="https://$alias.$PROJECT.pages.dev"
           echo "url=$url/post-quantum-blockchains/" >> "$GITHUB_OUTPUT"
           echo "branch_url=https://$alias.$PROJECT.pages.dev/post-quantum-blockchains/" >> "$GITHUB_OUTPUT"
           { echo "### Preview"; echo "This push: $url/post-quantum-blockchains/"; echo "Branch (follows the latest push): https://$alias.$PROJECT.pages.dev/post-quantum-blockchains/"; } >> "$GITHUB_STEP_SUMMARY"
