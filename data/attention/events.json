@@ -42,6 +42,18 @@
    "peak_day": "2024-10-17",
    "date": "2024-10-14",
    "what": {
+    "en": "Mid-October press reports covered a Shanghai University paper (Chinese Journal of Computers, May 2024 issue) on attacking RSA with a D-Wave quantum annealer; the annealer alone factored a 22-bit integer (2,269,753), far below the 2,048-bit keys in real use.",
+    "zh": "10 月中旬多家媒体报道上海大学的一篇论文（《计算机学报》2024 年第 5 期）：用 D-Wave 量子退火机攻击 RSA，纯退火方案分解了 22 位整数 2269753，远小于实际使用的 2048 位密钥。"
+   },
+   "url": "http://cjc.ict.ac.cn/online/bfpub/wc-2024131102439.pdf",
+   "quote": "decompose the two million level of integers 2269753 using D-Wave Advantage",
+   "kind": "paper, press coverage"
+  },
+  {
+   "week": "2024-10-14",
+   "peak_day": "2024-10-17",
+   "date": "2024-10-14",
+   "what": {
     "en": "Vitalik Buterin began his \"Possible futures\" series, citing the Metaculus forecast (with wide error bars) that quantum computers will likely start breaking cryptography in the 2030s, and arguing Ethereum must move to quantum-resistant signatures.",
     "zh": "Vitalik Buterin 发表「Possible futures」系列，引用 Metaculus 的预测（误差范围很大）：量子计算机很可能在 2030 年代开始破解密码；以太坊要换抗量子签名。"
    },
@@ -98,5 +110,51 @@
    "kind": "paper",
    "see_also": "notes"
   }
- ]
+ ],
+ "flags": [
+  {
+   "week": "2020-08-31",
+   "reason": {
+    "zh": "日语投资推广刷屏，不计入基线和排名",
+    "en": "Japanese-language investment promotion spam; excluded from the baseline and the rank"
+   }
+  },
+  {
+   "week": "2020-09-07",
+   "reason": {
+    "zh": "日语投资推广刷屏，不计入基线和排名",
+    "en": "Japanese-language investment promotion spam; excluded from the baseline and the rank"
+   }
+  },
+  {
+   "week": "2020-11-23",
+   "reason": {
+    "zh": "日语投资推广刷屏，不计入基线和排名",
+    "en": "Japanese-language investment promotion spam; excluded from the baseline and the rank"
+   }
+  },
+  {
+   "week": "2021-11-01",
+   "reason": {
+    "zh": "原因未查明：没找到对应的新闻；不计入基线和排名",
+    "en": "Cause not identified: no matching news found; excluded from the baseline and the rank"
+   }
+  }
+ ],
+ "cleaning": {
+  "qldb_removed": 1414,
+  "ai_only_removed": 2701,
+  "flagged_weeks": [
+   "2020-08-31",
+   "2020-09-07",
+   "2020-11-23",
+   "2021-11-01"
+  ],
+  "zh": "已剔除 AWS「Quantum Ledger Database」产品名误伤的 1414 条（2018-11 至 2019-01，按天实测）；已剔除只因查询里 AI 那一句命中、全文没有任何量子词的 2701 条（2026-10-01 起按天实测，之前每月只有几十条，未剔除）；2020 年 3 周日语投资推广刷屏、2021-11-01 那周没找到对应新闻，这 4 周不改数、标注，不计入基线和排名。",
+  "en": "Removed 1414 posts that matched only because of the AWS \"Quantum Ledger Database\" product name (Nov 2018–Jan 2019, measured per day). Removed 2701 posts that matched only the query's AI clause and contain no quantum term at all (measured per day from 1 Oct 2026; earlier, a few dozen a month, not removed). Three weeks of Japanese-language investment-promotion spam in 2020, and the week of 2021-11-01 (no matching news found), are kept but flagged and excluded from the baseline and rank."
+ },
+ "query_note": {
+  "zh": "查询 v3，一条查询用于全部历史，2026-12-02 从 2018 年起整段重拉（X 接口 counts/all，按天）。排除 \"quantum ai\" 等词，是因为同名的交易机器人和骗局品牌会刷屏。删掉的帖不再计数，旧数会随时间略降。",
+  "en": "Query v3: one query for the whole history, re-pulled from 2018 on 2 Dec 2026 (X API counts/all, per day). \"quantum ai\" and similar names are excluded because trading-bot and scam brands with those names flood results. Deleted posts drop out of the counts, so older numbers can fall slightly over time."
+ }
 }
