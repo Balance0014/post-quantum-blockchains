@@ -218,7 +218,7 @@
     2026,
     2030
    ],
-   "note": "The 2030 deadline is the same page's next sentence: 'no later than by the end of 2030'. Roadmap page: https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography . A 2035 milestone is reported in secondary sources but was not verified from the primary roadmap text.",
+   "note": "The 2030 deadline is the same page's next sentence: 'no later than by the end of 2030'. Roadmap page: https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography . The 2035 milestone is in the roadmap document itself (PQC Workstream, Part 1 v1.1), listed as its own entry.",
    "quote_words": 14,
    "quote_verified_in_fetched_source": true
   },
