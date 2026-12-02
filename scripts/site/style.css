@@ -198,6 +198,14 @@ nav a[aria-current="page"],nav a[aria-current="location"]{color:var(--accent-ink
 .mg + .mg{border-top:1px solid var(--line);padding-top:var(--sp-2);margin-top:var(--sp-1,4px)}
 .mg-h{padding:4px var(--sp-3) 2px;font-size:var(--t-xs);font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
 .menu-pop{max-height:calc(100vh - 80px);overflow:auto}
+/* phones: the four groups in two columns, so About fits without scrolling the menu */
+@media (max-width:640px){
+  .menu-pop{width:min(calc(100vw - 32px),440px)}
+  #mnav{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--sp-2);align-items:start}
+  #mnav .mg + .mg{border-top:0;padding-top:0;margin-top:0}
+  #mnav .mg:nth-child(n+3){border-top:1px solid var(--line);padding-top:var(--sp-2);margin-top:var(--sp-1,4px)}
+  #mnav a{padding-inline:var(--sp-2)}
+}
 .fver{color:var(--ink-3);font-size:var(--t-sm)}
 @media (max-width:960px){
   nav.main{display:none}
@@ -1025,6 +1033,8 @@ footer.site{contain-intrinsic-size:auto 540px}
 .xmh{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--t-base);margin:0}
 .xmh .n{font-size:11px;font-weight:500;color:var(--ink-3);background:var(--surface);border-radius:var(--r-full);padding:0 6px}
 /* who is speaking, and a project with no company: neutral labels, never a judgement */
+.xroles{list-style:none;margin:var(--sp-2) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px var(--sp-4)}
+.xroles li{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--t-sm)}.xroles .n{color:var(--ink-3)}
 .xrole,.nteam{font-size:11.5px;line-height:1.3;padding:1px 7px;border-radius:var(--r-sm);border:1px solid var(--line-2);color:var(--ink-2);background:var(--surface);white-space:nowrap}
 .nteam{display:inline-block;width:fit-content;margin-top:4px}
 .dhead h1 .nteam{margin:0;font-size:var(--t-sm);font-weight:500;letter-spacing:0;line-height:1.3}

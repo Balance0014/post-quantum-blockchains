@@ -58,7 +58,7 @@ const UI = {
     scope_eyebrow: (n, d) => `Scope: the ${n} chains in the CoinGecko top ${D.top_n} that need upgrading, each with a network of its own · market caps from ${d}`,
     recon: (all, c, top, use, def, opt, k) => `Listed: ${all} chains = ${c.needs_upgrade} that need upgrading (${top} of them in the CoinGecko top ${D.top_n}) + ${c.native} post-quantum native + ${c.pre_mainnet} pre-mainnet. Usable on mainnet today: ${use} of all ${all} chains listed (${def} by default, ${opt} opt-in); ${k} of the ${top} chains in the CoinGecko top ${D.top_n} that need upgrading.`,
     recon_dates: (dated, use) => `The timeline dates ${dated} of the ${use}; the rest have no sourced date yet.`,
-    recon_mig: (nat, def, names) => `Migration shows ${nat} native rather than ${def}: ${names} still has coins outside its post-quantum chain.`,
+    recon_mig: (nat, def, extra, ne, miss, nm) => `Migration shows ${nat} native rather than ${def}: ${[extra && `it also counts ${extra}, built post-quantum but not on mainnet yet`, miss && `it leaves out ${miss}, which still ${nm === 1 ? "has coins outside its post-quantum chain" : "have coins outside their post-quantum chains"}`].filter(Boolean).join("; ")}.`,
     strip_bib: "Copy BibTeX",
     about_h: "About", about_who: "Built and maintained by Balance Zhao, an AI and crypto writer who has researched post-quantum blockchains since 2020.",
     about_money: "Self-funded. Listing is free, no project pays to be listed or rated, and the site carries no sponsors or ads.",
@@ -66,6 +66,7 @@ const UI = {
     about_links: "Profiles", ct_list: "To be listed or re-rated, open an issue with a primary source: code at a pinned commit, a release, chain data or the official proposal repository. A project's own statement alone never raises a stage.",
     ct_log: "Public correction log",
     appeal: "Wrong? Report or appeal", appeal_def: "Opens a correction form prefilled with this chain. A stage changes only with a primary source: code, a release, chain data or the official proposal repository.",
+    appeal_more: "The maintainer re-checks the primary sources and replies on the issue within 2 days, with reasons. With new evidence you can reopen the issue or file a new one; every change is logged in the data history.",
     pop_more: "More on the method page",
     holder_h: "For holders", holder_today: "Today", holder_next: "Next step", holder_note: "No one can say when a quantum computer could break today's signatures; this site does not predict it.",
     na_deploy: "Not applicable: rated from stage 3", map_multi: "A chain can appear in more than one row.",
@@ -351,7 +352,7 @@ const UI = {
     scope_eyebrow: (n, d) => `范围：CoinGecko 前 ${D.top_n} 里需要升级的 ${n} 条（都有自己的网络）· 市值取自 ${d}`,
     recon: (all, c, top, use, def, opt, k) => `收录 ${all} 条 = 需要升级的 ${c.needs_upgrade} 条（全部；其中 CoinGecko 前 ${D.top_n} 里的 ${top} 条）+ 原生抗量子链 ${c.native} 条 + 还没上主网的 ${c.pre_mainnet} 条。主网上今天已能用抗量子签名的：收录的 ${all} 条里有 ${use} 条（默认 ${def} 条、可选 ${opt} 条）；CoinGecko 前 ${D.top_n} 里需要升级的 ${top} 条里有 ${k} 条。`,
     recon_dates: (dated, use) => `时间线标出了这 ${use} 条中 ${dated} 条的上线日期，其余还没有带出处的日期。`,
-    recon_mig: (nat, def, names) => `迁移筛选里「原生」是 ${nat} 条而不是 ${def} 条：${names} 还有币不在抗量子链上。`,
+    recon_mig: (nat, def, extra, ne, miss, nm) => `迁移筛选里「原生」是 ${nat} 条而不是 ${def} 条：${[extra && `多算了还没上主网、按抗量子设计的${/^[A-Za-z0-9]/.test(extra) ? " " : ""}${extra}`, miss && `没算 ${miss}，${nm > 1 ? "它们" : "它"}还有币不在抗量子链上`].filter(Boolean).join("；")}。`,
     strip_bib: "复制 BibTeX",
     about_h: "关于", about_who: "由 Balance Zhao 制作和维护：AI 与加密内容作者，2020 年起研究抗量子区块链。",
     about_money: "自费运营。收录免费，没有项目为收录或评级付费，本站没有赞助和广告。",
@@ -359,6 +360,7 @@ const UI = {
     about_links: "主页", ct_list: "要收录或改档，请开 issue 并附原始出处：固定版本的代码、版本发布、链上数据或官方提案仓库。只有项目方自己的说法，不会据此升档。",
     ct_log: "公开的纠错记录",
     appeal: "这条不对？报错或申诉", appeal_def: "打开已预填这条链的纠错表单。只有原始出处（代码、版本发布、链上数据或官方提案仓库）才能改变档位。",
+    appeal_more: "维护者对照原始出处重新核对，2 天内在 issue 里回复并说明理由。有新证据可以重开或另提；每次改动都留在数据历史里。",
     pop_more: "方法页详解",
     holder_h: "给持币人", holder_today: "今天", holder_next: "下一步", holder_note: "没有人能说清量子计算机何时能破解现有签名，本站不做预测。",
     na_deploy: "不适用：3 档起才评", map_multi: "一条链可能出现在多行。",
@@ -624,7 +626,7 @@ Object.assign(UI.en, {
   xt_h: "Quantum discussion on X", xt_note: "These are claims. They do not count toward the stage.", xt_empty: "No posts recorded yet. We list only posts about quantum from official accounts, founders, proposal authors and named researchers.", xt_post: "Post", xt_checked: (d) => `original post checked ${d}`,
   xt_type: { plan: "Plan or timeline", proposal: "Proposal", release: "Release", research: "Research", statement: "Statement" },
   /* the home card and the x/ page: every number is counted at build time from data/chains.json */
-  kpi_x: (c) => ["original posts on X in the last 90 days in which official accounts or core figures ", "talk about their chain's quantum plans", `, from ${c} chains, each opened and checked`],
+  kpi_x: (c, d) => [`original posts on X in the last ${d} days in which official accounts or core figures `, "talk about their chain's quantum plans", `, from ${c} chains, each opened and checked`],
   kpi_x_go: "See the posts on X", kpi_x_note: "Claims only; they never change a stage.",
   kpi_date_line: (d) => `Last checked ${d} · network data weekly, sources monthly`,
   x_eyebrow: (d) => `Discussion on X · checked to ${d}`, x_title: "What blockchains say about their quantum plans on X",
@@ -633,7 +635,7 @@ Object.assign(UI.en, {
   x_fact: (c, u, r, br, top, tt, tu) => `Of the ${c} chains with posts in these 90 days, ${u} offer post-quantum signatures on mainnet and ${r} do not yet (${br}). Of the ${top} chains in the CoinGecko top ${D.top_n} that need upgrading, ${tt} are discussed on X, and ${tu} of those offer post-quantum signatures on mainnet.`,
   x_stage_short: ["nothing public", "research", "formal proposal", "testnet"],
   x_all: "All", x_count: (n) => `${n} ${n === 1 ? "post" : "posts"}`, x_filter: "Type of post",
-  x_list_h: "Every post, newest first", x_jump: "Jump to month", x_month: (y, m) => `${MONTHS_EN[m - 1]} ${y}`, x_month_s: (y, m) => `${MON[m - 1]} ${y}`, x_month_o: (y, m, n) => `${MON[m - 1]} ${y} (${n})`,
+  x_list_h: (d) => `Every post since ${d}, newest first`, x_jump: "Jump to month", x_month: (y, m) => `${MONTHS_EN[m - 1]} ${y}`, x_month_s: (y, m) => `${MON[m - 1]} ${y}`, x_month_o: (y, m, n) => `${MON[m - 1]} ${y} (${n})`,
   /* who is speaking: a post whose speaker has not been sorted yet shows no label */
   x_role: { official: "Official", founder_core: "Founder or core developer", proposal_author: "Proposal author", researcher: "Researcher", kol: "Commentator", community: "Community contributor" },
   /* a project with no company or foundation and no named developer on X */
@@ -645,7 +647,7 @@ Object.assign(UI.en, {
 Object.assign(UI.zh, {
   xt_h: "X 上的抗量子讨论", xt_note: "这些是说法，不计入档位。", xt_empty: "暂无收录的帖子。只收官方号、创始人、提案作者和有公开身份的研究者谈量子的帖子。", xt_post: "原帖", xt_checked: (d) => `原帖核对于 ${d}`,
   xt_type: { plan: "计划或时间表", proposal: "提案讨论", release: "上线", research: "研究", statement: "表态" },
-  kpi_x: (c) => ["条 X 原帖：近 90 天官方号或核心人物", "在 X 上谈抗量子", `，来自 ${c} 条链，逐条打开核对`],
+  kpi_x: (c, d) => [`条 X 原帖：近 ${d} 天官方号或核心人物`, "在 X 上谈抗量子", `，来自 ${c} 条链，逐条打开核对`],
   kpi_x_go: "看 X 上的讨论", kpi_x_note: "只算说法，不计入档位",
   kpi_date_line: (d) => `最近核对 ${d} · 网络数据每周查，出处每月重核`,
   x_eyebrow: (d) => `X 上的讨论 · 核对至 ${d}`, x_title: "各条链在 X 上怎么谈抗量子",
@@ -654,7 +656,7 @@ Object.assign(UI.zh, {
   x_fact: (c, u, r, br, top, tt, tu) => `近 90 天有帖子的 ${c} 条链里，主网已能用抗量子签名的 ${u} 条，还不能用的 ${r} 条（${br}）；CoinGecko 前 ${D.top_n} 里需要升级的 ${top} 条里有 ${tt} 条在 X 上谈，其中主网能用的 ${tu} 条。`,
   x_stage_short: ["无公开进展", "仅有研究", "已有正式提案", "仅限测试网"],
   x_all: "全部", x_count: (n) => `${n} 条`, x_filter: "帖子类型",
-  x_list_h: "全部帖子，新的在上", x_jump: "按月跳转", x_month: (y, m) => `${y} 年 ${m} 月`, x_month_s: (y, m) => `${y} 年 ${m} 月`, x_month_o: (y, m, n) => `${y} 年 ${m} 月（${n}）`,
+  x_list_h: (d) => `${d} 以来的全部帖子，新的在上`, x_jump: "按月跳转", x_month: (y, m) => `${y} 年 ${m} 月`, x_month_s: (y, m) => `${y} 年 ${m} 月`, x_month_o: (y, m, n) => `${y} 年 ${m} 月（${n}）`,
   x_role: { official: "官方", founder_core: "创始人或核心开发者", proposal_author: "提案作者", researcher: "研究者", kol: "KOL", community: "社区贡献者" },
   no_team_tag: "去中心化 · 无项目方", x_c7: (n, d) => `X 上近 7 天约 ${n} 条社区讨论（只计数，不展示${d ? `；截至 ${fmtDate(d)}` : ""}）`,
   x_rule: "只收官方号，以及有公开身份、和这条链关系明确的人。普通用户不写名字，持币人的追问不上网站。",
@@ -1055,7 +1057,7 @@ function chrome(view) {
   const ex = D.extra || {};
   const groups = [
     ["tracker", [["#overview", "nav_overview"], ["#chains", "ng_chains"], ["#timeline", "ng_timeline"]]],
-    ["updates", [ex.official && ["official/", "nav_official"], ["x/", "nav_x"], ["changes/", "nav_changes"], ex.notes && ["notes/", "nav_notes"]]],
+    ["updates", [ex.official && ["official/", "nav_official"], ["x/", "nav_x"], ex.notes && ["notes/", "nav_notes"]]],
     ["research", [ex.designers && ["designers/", "nav_designers"], ["method/", "nav_method"], ["data/", "ng_data"], ex.attention && ["attention/", "nav_att"]]],
     ["about", [["about/", "nav_about"], ["disclaimer/", "nav_disc"]]],
   ].map(([g, items]) => [g, items.concat(tpages(g).map((x) => [x.slug + "/", null, x.nav])).filter(Boolean)]);
@@ -1077,7 +1079,7 @@ function chrome(view) {
   put("foot", `
     <div class="fcols">
       ${col(h1, [loc(href("about/"), L("nav_about")), loc(href("method/"), L("nav_method")), loc(href("disclaimer/"), L("nav_disc")), loc(href("about/") + "#contact", L("f_contact")), ...tp("about"), ext(URL_X, "X · @balance0014")])}
-      ${col(D.extra && (D.extra.designers || D.extra.official) ? L("f_h2") : h2, [D.extra && D.extra.official ? loc(href("official/"), L("nav_official")) : "", D.extra && D.extra.designers ? loc(href("designers/"), L("nav_designers")) : "", loc(href("data/"), L("f_api")), D.extra && D.extra.attention ? loc(href("attention/"), L("nav_att")) : "", `<a href="${D.base}data/chains.csv">${esc(L("f_csv"))}</a>`, `<a href="${D.base}data/stage-history.csv">${esc(L("f_hist"))}</a>`, loc(href("x/"), L("nav_x")), loc(href("changes/"), L("nav_changes")), D.extra && D.extra.notes ? loc(href("notes/"), L("nav_notes")) : "", ...tp("data"), `<a href="${D.base}llms.txt">llms.txt</a>`, `<span class="fver mono">${esc(L("f_dv")(D.release.data_version))}</span>`])}
+      ${col(D.extra && (D.extra.designers || D.extra.official) ? L("f_h2") : h2, [D.extra && D.extra.official ? loc(href("official/"), L("nav_official")) : "", D.extra && D.extra.designers ? loc(href("designers/"), L("nav_designers")) : "", loc(href("data/"), L("f_api")), D.extra && D.extra.attention ? loc(href("attention/"), L("nav_att")) : "", `<a href="${D.base}data/chains.csv">${esc(L("f_csv"))}</a>`, `<a href="${D.base}data/stage-history.csv">${esc(L("f_hist"))}</a>`, loc(href("x/"), L("nav_x")),  D.extra && D.extra.notes ? loc(href("notes/"), L("nav_notes")) : "", ...tp("data"), `<a href="${D.base}llms.txt">llms.txt</a>`, `<span class="fver mono">${esc(L("f_dv")(D.release.data_version))}</span>`])}
       ${col(h3, [ext(URL_FIX, L("foot_btn_fix")), ext(URL_SUBMIT, L("foot_btn_submit")), ext(URL_LOG, L("f_fixlog")), ext(URL_ASK, L("ct")[2][0]), ext(URL_INTEGRATE, L("f_integrate")), ext(URL_VULN, L("ab_private_l")), ext(REPO, L("f_repo"))])}
       ${col(h4, [...tp("cite"), loc(href("method/") + "#cite", L("foot_cite_link")), D.extra && D.extra.verify ? loc(href("verify/"), L("vf_nav")) : "", loc(href("data/") + "#license", L("f_lic")), loc(href("method/") + "#versions", L("mv_h")), ext(blob("CHANGELOG.md"), L("foot_log"))])}
     </div>
@@ -1798,7 +1800,7 @@ function initMotion() {
 }
 /* the third home card: chains with posts on X in the 90 days before the check, counted at build time (D.xs) */
 function xCard() {
-  const s = D.xs, [a, t, b] = L("kpi_x")(s.chains);
+  const s = D.xs, [a, t, b] = L("kpi_x")(s.chains, s.days);
   return `<div class="card kpi xk">${scopeL(L("sc_all")(D.chain_count))}${infoRef("kpi.x", t)}<span class="v"><span data-n="${s.posts}">${s.posts}</span></span><span class="l">${esc(a + t + b)}</span><a class="xk-go" href="${href("x/")}">${esc(L("kpi_x_go"))} <span aria-hidden="true">→</span></a><span class="xk-n">${esc(L("kpi_x_note"))}</span></div>`;
 }
 /* quantum attention on the home page: the last 7 days of posts on X about the quantum threat to crypto, linking to /attention/ */
@@ -2223,7 +2225,7 @@ function renderChain() {
       ${c.basis_src ? `<span class="cite-src">${esc(L("answer_src")(c.stage))}${CO()}${srcLink(c.basis_src)}${dagger(c.basis_grade)}</span>` : ""}
       <div class="scalebox6"><div class="cap">${badgeTerm(c.stage)}<span>${esc(L("d_scale"))}</span>${flagsHTML(c)}</div>${scale6(c.stage)}${sinceLine(c)}${hasShot(`cards/${c.id}`) ? `<p class="dl-card">${imgDL(`cards/${c.id}`)}</p>` : ""}</div>
       ${holder}
-      <div class="appeal"><a class="btn" href="${fixURL(c)}" target="_blank" rel="noopener">${esc(L("appeal"))} ↗</a><span class="note-small">${esc(L("appeal_def"))}</span></div></section>
+      <div class="appeal"><a class="btn" href="${fixURL(c)}" target="_blank" rel="noopener">${esc(L("appeal"))} ↗</a><span class="note-small">${esc(L("appeal_def"))}${SEP(L("appeal_def"))}${esc(L("appeal_more"))}</span></div></section>
     ${c.stale_days > 90 ? `<p class="stale" role="note">${esc(L("stale")(c.reviewed, c.stale_days))}</p>` : ""}
     <nav class="toc dtoc" aria-label="${esc(L("toc"))}">${toc.map(([id, k]) => `<a href="#${id}">${esc(L(k))}</a>`).join("")}</nav>
     <div class="dmain">
@@ -2281,15 +2283,19 @@ function renderX() {
   const per = (m) => X.filter((t) => t.date.slice(0, 7) === m).length;
   /* wide screens: a row of month links; phones: one compact menu (CSS shows one or the other) */
   const jump = months.length > 1 ? `<nav class="xjump" aria-label="${esc(L("x_jump"))}"><span class="lab">${esc(L("x_jump"))}</span>${months.map((m) => `<a class="fbtn" href="#x-${m}" data-jm="${m}">${esc(L("x_month_s")(...ym(m)))}<span class="n">${per(m)}</span></a>`).join("")}<select class="xjsel" aria-label="${esc(L("x_jump"))}"><option value="">${esc(L("x_jump"))}</option>${months.map((m) => `<option value="${m}">${esc(L("x_month_o")(...ym(m), per(m)))}</option>`).join("")}</select></nav>` : "";
+  /* the list holds every recorded post, so its heading names where it starts; the figures above count the last s.days days */
+  const listH = L("x_list_h")(fmtDate(X.reduce((a, t) => (t.date < a ? t.date : a), X.length ? X[0].date : D.checked)));
+  /* who is posting: the six roles, one per line, with how many of the posts below each one wrote */
+  const roles = `<ul class="xroles">${Object.entries(L("x_role")).map(([k, v]) => `<li><span class="xrole">${esc(v)}</span><span class="n">${esc(L("x_count")(X.filter((t) => t.role === k).length))}</span></li>`).join("")}</ul>`;
   put("app", () => `<div class="page">
-    <section class="issue"><span class="eyebrow">${esc(L("x_eyebrow")(fmtDate(D.checked)))}</span><h1>${esc(L("x_title"))}</h1><p>${esc(L("x_lede"))}</p></section>
+    <section class="issue"><span class="eyebrow">${esc(L("x_eyebrow")(fmtDate(D.checked)))}</span><h1>${esc(L("x_title"))}</h1><p>${esc(L("x_lede"))}</p>${roles}</section>
     <h2 class="xsh">${esc(L("x_s_h")(s.days))}</h2>
     <div class="stat xs">${[s.chains, s.accounts, s.posts, s.posts30].map((n, i) => `<div class="card"><b data-x="${["chains", "accounts", "posts", "posts30"][i]}">${n}</b><span>${esc(L("x_s")[i])}</span></div>`).join("")}</div>
     <p class="xfact">${esc(L("x_fact")(s.chains, s.usable, s.chains - s.usable, br, s.top, s.top_talk, s.top_usable))}</p>
-    <h2 class="xsh">${esc(L("x_list_h"))}</h2>
+    <h2 class="xsh">${esc(listH)}</h2>
     ${jump}
     <div class="xbar"><div class="fgroup" role="group" aria-label="${esc(L("x_filter"))}">${fb("", L("x_all"), X.length)}${types.map((k) => fb(k, L("xt_type")[k], X.filter((t) => t.type === k).length)).join("")}</div><span class="count" id="xcount" role="status">${esc(L("x_count")(X.length))}</span></div>
-    <section class="xtalk xall" aria-label="${esc(L("x_list_h"))}"><div id="xlist">${months.map(mon).join("")}</div></section>
+    <section class="xtalk xall" aria-label="${esc(listH)}"><div id="xlist">${months.map(mon).join("")}</div></section>
     <p class="note-small xrule">${esc(L("x_rule"))}${SEP(L("x_rule"))}<a href="${href("method/")}#xtalk">${esc(L("x_rule_link"))} <span aria-hidden="true">→</span></a></p>
   </div>`);
   if (PRE) return;
@@ -2654,10 +2660,12 @@ function numbersHTML() {
   DF.kpi = kpiDefs(H);
   const stages = [...new Set(H.big.map((b) => b.stage))];
   const bigLine = stages.map((st) => esc(L("big")(list(H.big.filter((b) => b.stage === st).map((b) => b[lang] || b.en)), st, "\u0001")).replace("\u0001", stageTerm(st))).join(" ");
-  const nn = list(H.not_nat.map((b) => b[lang] || b.en));
+  const nn = list(H.not_nat.map((b) => b[lang] || b.en)), ne = list((H.nat_extra || []).map((b) => b[lang] || b.en));
+  /* the sentence names both differences, and only when they add up */
+  const migOk = H.nat_mig !== H.default && H.nat_mig === H.default - H.not_nat.length + (H.nat_extra || []).length;
   return `<section class="numbers"><h2 id="numbers">${esc(L("nums_h"))}</h2><p>${bigLine}</p>
     <p>${esc(L("recon")(H.all, H.cats, H.top, H.use, H.default, H.optin, H.usable_top.length))}</p>
-    <ul>${H.dated < H.use ? `<li>${esc(L("recon_dates")(H.dated, H.use))}</li>` : ""}${H.not_nat.length ? `<li>${esc(L("recon_mig")(H.nat_mig, H.default, nn))}</li>` : ""}<li>${esc(DF.kpi.x)}</li></ul>
+    <ul>${H.dated < H.use ? `<li>${esc(L("recon_dates")(H.dated, H.use))}</li>` : ""}${migOk ? `<li>${esc(L("recon_mig")(H.nat_mig, H.default, ne, (H.nat_extra || []).length, nn, H.not_nat.length))}</li>` : ""}<li>${esc(DF.kpi.x)}</li></ul>
     <p>${esc(L("scope_eyebrow")(H.top, fmtDate(D.mcap_date || D.checked)))}${lang === "zh" ? "。" : ". "}${esc(L("who"))}</p></section>`;
 }
 function renderMethod() {
@@ -2944,7 +2952,7 @@ function termer() {
       for (const m of ms) {
         const i = out.indexOf(esc(m));
         if (i < 0) continue;
-        out = out.slice(0, i) + `<span class="term" tabindex="0" role="button" data-title="${esc(t)}" data-def="${esc(d)}">${esc(m)}</span>` + out.slice(i + esc(m).length);
+        out = out.slice(0, i) + `<span class="term" tabindex="0" data-title="${esc(t)}" data-def="${esc(d)}">${esc(m)}</span>` + out.slice(i + esc(m).length);
         seen.add(t); break;
       }
     }
@@ -3119,14 +3127,17 @@ function methodAnchor(ref) {
   if (k.startsWith("st_")) return "network";
   return "";
 }
+let described = null; /* the term the open tooltip describes (aria-describedby="pop") */
+function undescribe() { if (described) described.removeAttribute("aria-describedby"); described = null; }
 function showPop(el, tapped) {
   const def = el.dataset.def || (el.dataset.ref && refDef(el.dataset.ref));
   const more = el.dataset.ref && methodAnchor(el.dataset.ref);
   if (def) pop.innerHTML = (el.dataset.title ? `<b>${esc(el.dataset.title)}</b>` : "") + esc(def) + (more ? `<a class="pmore" href="${href("method/")}#${more}">${esc(L("pop_more"))} →</a>` : "");
   else pop.innerHTML = esc(el.dataset.tip) + (tapped && el.matches("a[href]") ? `<span class="hint">${esc(L("tap_open"))}</span>` : "");
   place(el);
+  if (described !== el) { undescribe(); if (el.matches(".term")) { el.setAttribute("aria-describedby", "pop"); described = el; } }
 }
-function hidePop() { pop.hidden = true; pinned = null; pop.classList.remove("pinned"); }
+function hidePop() { pop.hidden = true; pinned = null; pop.classList.remove("pinned"); undescribe(); }
 function pin(el, tapped) { pinned = el; pop.classList.add("pinned"); showPop(el, tapped); }
 /* copy text, confirm next to the control; if the browser refuses, select the text instead */
 TIP.copy = (el, text, done, selectEl) => {
@@ -3137,9 +3148,9 @@ TIP.copy = (el, text, done, selectEl) => {
 const tipOf = (t) => t && t.closest && t.closest(".term, [data-tip]");
 document.addEventListener("pointerdown", (e) => { touch = e.pointerType === "touch" || e.pointerType === "pen"; }, true);
 document.addEventListener("mouseover", (e) => { const t = tipOf(e.target); if (t && !pinned && !touch) showPop(t); });
-document.addEventListener("mouseout", (e) => { const t = tipOf(e.target); if (t && !pinned && !t.contains(e.relatedTarget)) pop.hidden = true; });
+document.addEventListener("mouseout", (e) => { const t = tipOf(e.target); if (t && !pinned && !t.contains(e.relatedTarget)) { pop.hidden = true; undescribe(); } });
 document.addEventListener("focusin", (e) => { const t = tipOf(e.target); if (t && !touch) showPop(t); });
-document.addEventListener("focusout", (e) => { if (tipOf(e.target) && !pinned) pop.hidden = true; });
+document.addEventListener("focusout", (e) => { if (tipOf(e.target) && !pinned) { pop.hidden = true; undescribe(); } });
 document.addEventListener("click", (e) => {
   const t = e.target.closest(".term");
   if (t) { e.preventDefault(); e.stopPropagation(); if (pinned === t) hidePop(); else pin(t); return; }
@@ -3255,7 +3266,8 @@ function glossify(root) {
       const { g, m } = best;
       const mid = node.splitText(m.index), rest = mid.splitText(m[0].length);
       const span = document.createElement("span");
-      span.className = "term gl"; span.tabIndex = 0; span.setAttribute("role", "button");
+      /* no button role: a term stays part of the sentence for screen readers; its definition is the description */
+      span.className = "term gl"; span.tabIndex = 0;
       span.dataset.title = g.t; span.dataset.def = g.d;
       mid.replaceWith(span); span.appendChild(mid);
       seen.add(g.t); node = rest;
