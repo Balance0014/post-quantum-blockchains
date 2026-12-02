@@ -2,7 +2,7 @@
 
 一张持续维护、逐条核对出处的全景图，记录抗量子密码在区块链里的应用：哪些网络在用、用在哪里、有什么限制。项目方可以自己提交，每一条都标着最后核对的日期。
 
-**[打开网站](https://balance0014.github.io/post-quantum-blockchains/zh/)**：市值最大的区块链、原生抗量子链和还没上主网的抗量子项目，每条评 0 到 5 档，每周巡查一次（[评档规则](docs/stages.md)，英文）。
+**[打开网站](https://balance0014.github.io/post-quantum-blockchains/zh/)**：需要升级的链（含 CoinGecko 前 200 里的）、原生抗量子链和还没上主网的抗量子项目，每条评 0 到 5 档，每周巡查一次（[评档规则](docs/stages.md)，英文）。
 
 **[提交项目](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=new-project.yml)** · [项目对比](docs/projects.md) · [资源列表](docs/resources.md) · [签名尺寸](docs/signature-sizes.md) · [下载 CSV](data/projects.csv) · [纠错](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=correction.yml) · [English](README.md)
 
@@ -18,7 +18,7 @@
 
 | 部分 | 内容 |
 | --- | --- |
-| [抗量子进度网站](https://balance0014.github.io/post-quantum-blockchains/zh/) | 持币人今天能不能用抗量子签名？为市值最大的区块链和原生抗量子链评 0 到 5 档，每周读取每条链的最新区块、发布版本和代码活跃度。数据在 [chains.json](data/chains.json)，规则在 [stages.md](docs/stages.md)。 |
+| [抗量子进度网站](https://balance0014.github.io/post-quantum-blockchains/zh/) | 持币人今天能不能用抗量子签名？为需要升级的链和原生抗量子链评 0 到 5 档，每周读取每条链的最新区块、发布版本和代码活跃度。数据在 [chains.json](data/chains.json)，规则在 [stages.md](docs/stages.md)。 |
 | [链与项目](docs/projects.md) | 用抗量子密码签交易、锁资金或证明状态的网络：已经部署什么、用在哪里、从什么时候开始、有什么限制。也有 [CSV](data/projects.csv) 和 [JSON](data/projects.json) 版本。 |
 | [资源列表](docs/resources.md) | 标准、比特币提案、钱包、库和论文（英文）。 |
 | [算法](#算法地图) | 每个项目用了哪类方案，以及参考用的[公钥和签名尺寸](docs/signature-sizes.md)。 |

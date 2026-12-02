@@ -2,7 +2,7 @@
 
 A continuously maintained, source-checked map of post-quantum cryptography in blockchains: which networks use it, for what, and with which limits. Projects can submit themselves, and every entry shows the date it was last checked.
 
-**[Open the website](https://balance0014.github.io/post-quantum-blockchains/)**: the largest blockchains by market cap, the post-quantum native chains and the post-quantum projects not yet on mainnet, rated from stage 0 to 5 and checked every week ([how it's rated](docs/stages.md)).
+**[Open the website](https://balance0014.github.io/post-quantum-blockchains/)**: the chains that need upgrading (including those in the CoinGecko top 200), the post-quantum native chains and the post-quantum projects not yet on mainnet, rated from stage 0 to 5 and checked every week ([how it's rated](docs/stages.md)).
 
 **[Submit a project](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=new-project.yml)** · [Browse the projects](docs/projects.md) · [Resources](docs/resources.md) · [Compare signature sizes](docs/signature-sizes.md) · [Download CSV](data/projects.csv) · [Report a correction](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=correction.yml) · [中文](README.zh-CN.md)
 
@@ -18,7 +18,7 @@ Data as of December 2, 2026:
 
 | Part | What it covers |
 | --- | --- |
-| [Stage tracker website](https://balance0014.github.io/post-quantum-blockchains/) | Can holders use a post-quantum signature today? Stage 0 to 5 for the largest blockchains and the post-quantum chains, with each chain's newest block, releases and code activity read every week. Data in [chains.json](data/chains.json), rules in [stages.md](docs/stages.md). |
+| [Stage tracker website](https://balance0014.github.io/post-quantum-blockchains/) | Can holders use a post-quantum signature today? Stage 0 to 5 for the chains that need upgrading and the post-quantum chains, with each chain's newest block, releases and code activity read every week. Data in [chains.json](data/chains.json), rules in [stages.md](docs/stages.md). |
 | [Chains and projects](docs/projects.md) | Networks that use post-quantum cryptography to sign transactions, lock funds or prove state: what is deployed, where, since when and with which limits. Also as [CSV](data/projects.csv) and [JSON](data/projects.json). |
 | [Resources](docs/resources.md) | Standards, Bitcoin proposals, wallets, libraries and papers. |
 | [Algorithms](#algorithm-map) | Which scheme families each project uses, plus reference [public-key and signature sizes](docs/signature-sizes.md). |
