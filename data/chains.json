@@ -2557,8 +2557,8 @@
    },
    "scheme_label": {
     "other": {
-     "en": "Rainbow with its own parameters (Rainbow was a NIST round 3 finalist, not selected)",
-     "zh": "Rainbow，项目自定参数（Rainbow 是 NIST 第三轮决赛方案，未入选）"
+     "en": "Rainbow by default with the project's own parameters (Rainbow was a NIST round-3 finalist, not selected). Keys made before the upgrade at height 267120 use Rainbow(16,32,32,32), publicly broken in 2022, and coins still on those keys use the broken parameters.",
+     "zh": "默认用 Rainbow，参数由项目自定（Rainbow 是 NIST 第三轮决赛方案，未入选）。高度 267120 升级前生成的密钥用 Rainbow（16,32,32,32），这组参数 2022 年已被公开攻破，还留在这些密钥上的币用的仍是被攻破的参数。"
     }
    },
    "flag_label": {

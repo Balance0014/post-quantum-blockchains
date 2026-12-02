@@ -25,12 +25,13 @@ body:
     id: how
     attributes:
       label: How do you show the data?
+      description: Required. Nothing is selected until you choose, so the answer is yours rather than a default.
       options:
         - Official badge or card
         - Our own design, with the credit line and its links
         - Through the JSON files (API), with the credit line and its links
     validations:
-      required: true
+      required: false
   - type: dropdown
     id: commercial
     attributes:

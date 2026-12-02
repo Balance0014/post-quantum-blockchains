@@ -44,9 +44,9 @@ const UI = {
       pre_mainnet: () => "No mainnet yet, only a testnet or devnet, built post-quantum. Stage 0 to 3." },
     scope_l: (t) => `Scope: ${t}`, sc_top: (n) => `chains in the CoinGecko top ${n} that need upgrading`, sc_all: (n) => `all ${n} chains listed`, sc_live: (n) => `all ${n} chains usable on mainnet`,
     en_up_h: "Chains that need upgrading: how far they have got", en_up_p: (K, N, k, n) => `${K} of all ${N} chains that need upgrading are usable on mainnet today; ${k} of the ${n} in the CoinGecko top ${D.top_n}. Largest coins:`, en_up_go: "Show them in the table", en_up_big: (k) => `Bitcoin, Ethereum and Solana are not among the ${k}: none of them offers post-quantum signatures on mainnet yet.`,
-    gov_l: "Government deadline: US federal systems must stop using ECDSA-type signatures after 2035 (NIST).", gov_go: "See the official timeline", verdict_go: (k) => `Show the ${k} in the table`,
+    gov_l: "Government deadline: NIST will deprecate quantum-vulnerable signatures such as ECDSA after 2030 and disallow them under its standards and guidelines after 2035.", gov_go: "See the official timeline", verdict_go: (k) => `Show the ${k} in the table`,
     nf_tok: ["Tokens issued on another chain (ERC-20, SPL, BEP-20) follow that chain: see ", "Ethereum", ", ", "Solana", " or ", "BNB Chain", "."], sub_gh: "Needs a GitHub account",
-    en_nat_h: "Post-quantum native chains: already in use", en_nat_p: (m) => `${m} chains, post-quantum by default since genesis. The earliest:`, en_nat_go: "Show them in the table",
+    en_nat_h: "Post-quantum native chains: already in use", en_nat_p: (m) => `${m} chains, post-quantum by default since genesis. The earliest:`, en_nat_go: "Show them in the table", en_broken: "old-key parameters broken",
     kpi_nat: "post-quantum native chains, post-quantum by default since genesis",
     ov_native: (m) => `Also ${m} post-quantum native chains, all at stage 5. Show them`,
     tl_keys: { native: "Post-quantum native", needs_upgrade: "Upgraded, opt-in on mainnet" },
@@ -338,9 +338,9 @@ const UI = {
       pre_mainnet: () => "还没有主网，只有测试网或开发网，按抗量子设计。0–3 档。" },
     scope_l: (t) => `范围：${t}`, sc_top: (n) => `CoinGecko 前 ${n} 里需要升级的链`, sc_all: (n) => `收录的 ${n} 条`, sc_live: (n) => `全部已在主网能用的 ${n} 条`,
     en_up_h: "需要升级的链：走到哪一步了", en_up_p: (K, N, k, n) => `需要升级的 ${N} 条（全部）里今天有 ${K} 条主网能用；CoinGecko 前 ${D.top_n} 里需要升级的 ${n} 条里有 ${k} 条。市值最大的币：`, en_up_go: "在表格里看这些链", en_up_big: (k) => `比特币、以太坊、Solana 都不在这 ${k} 条里：还都没有在主网提供抗量子签名。`,
-    gov_l: "政府期限：美国联邦系统 2035 年后禁用 ECDSA 这类签名（NIST）。", gov_go: "看官方时间线", verdict_go: (k) => `在表格里看这 ${k} 条`,
+    gov_l: "政府期限：NIST 2030 年后弃用、2035 年后在其标准和指南下禁用 ECDSA 这类易受量子攻击的签名。", gov_go: "看官方时间线", verdict_go: (k) => `在表格里看这 ${k} 条`,
     nf_tok: ["发在别的链上的代币（ERC-20、SPL、BEP-20）跟着所在的链走：看", "以太坊", "、", "Solana", " 或 ", "BNB Chain", "。"], sub_gh: "需要 GitHub 账号",
-    en_nat_h: "原生抗量子链：已经在用的", en_nat_p: (m) => `${m} 条，从创世起默认使用抗量子签名。最早的几条：`, en_nat_go: "在表格里看这些链",
+    en_nat_h: "原生抗量子链：已经在用的", en_nat_p: (m) => `${m} 条，从创世起默认使用抗量子签名。最早的几条：`, en_nat_go: "在表格里看这些链", en_broken: "旧密钥参数已被攻破",
     kpi_nat: "条原生抗量子链，从创世起默认使用抗量子签名",
     ov_native: (m) => `另有 ${m} 条原生抗量子链（都是 5 档）。点这里查看`,
     tl_keys: { native: "原生抗量子", needs_upgrade: "升级后可选" },
@@ -1818,6 +1818,8 @@ function kpiDefs(H) {
 /* the two kinds of chain side by side under the answer: how far the chains that need upgrading have got (a stage bar
    and the largest coins), and the post-quantum native chains already in use (how many, and the earliest) */
 const HOT = 8;
+/* a chain listed as "already in use" whose pre-upgrade keys use broken parameters says so on the spot (Raqcoin) */
+const brokenOld = (id) => { const c = D.chains.find((x) => x.id === id); return !!(c && c.chips.includes("broken")); };
 function entryHTML(top) {
   /* the card counts the whole category, as the table does when filtered to it; the top-200 subset follows in the same line */
   const H = D.head, cat = D.chains.filter((c) => c.category === "needs_upgrade"), by = [0, 1, 2, 3, 4, 5].map((s) => cat.filter((c) => c.stage === s).length);
@@ -1825,7 +1827,7 @@ function entryHTML(top) {
   const bar = `<div class="mini6" role="img" aria-label="${esc(by.map((n, s) => `${stageTitle(s)}${CO()}${n}`).join(lang === "zh" ? "，" : ", "))}">${by.map((n, s) => n ? `<i class="s${s}" style="--n:${n}" data-tip="${esc(L("ov_seg")(s, stageName(s), n))}"></i>` : "").join("")}</div>`;
   const hot = top.slice().sort((a, b) => a.rank - b.rank).slice(0, HOT);
   const coins = `<ul class="en-l">${hot.map((c) => `<li><a class="hot-c" href="${chainURL(c.id)}" title="${esc(hotLabel(c))}" aria-label="${esc(hotLabel(c))}">${chainIcon(c, 16)}<b class="mono">${esc(c.ticker)}</b><span class="badge s${c.stage}"><b>${c.stage}</b><span class="hn">${esc(stageName(c.stage))}</span></span></a></li>`).join("")}</ul>`;
-  const first = `<ul class="en-l">${H.native_first.map((c) => `<li><a class="hot-c" href="${chainURL(c.id)}">${chainIcon(D.chains.find((x) => x.id === c.id) || { id: c.id, name: c.en }, 16)}<b>${esc(c[lang] || c.en)}</b><span class="mono en-y">${esc(c.date.slice(0, 4))}</span></a></li>`).join("")}</ul>`;
+  const first = `<ul class="en-l">${H.native_first.map((c) => `<li><a class="hot-c" href="${chainURL(c.id)}">${chainIcon(D.chains.find((x) => x.id === c.id) || { id: c.id, name: c.en }, 16)}<b>${esc(c[lang] || c.en)}</b><span class="mono en-y">${esc(c.date.slice(0, 4))}</span>${brokenOld(c.id) ? `<span class="chip warn en-w" title="${esc(T(D.chips.broken))}">${esc(L("en_broken"))}</span>` : ""}</a></li>`).join("")}</ul>`;
   /* the three coins people ask about first, when none of them is among the usable ones */
   const big = ["bitcoin", "ethereum", "solana"].map((id) => top.find((c) => c.id === id));
   const bigL = big.every((c) => c && c.stage < 4) ? `<p class="en-p en-big">${esc(L("en_up_big")(usable(top)))}</p>` : "";

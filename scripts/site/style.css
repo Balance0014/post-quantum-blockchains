@@ -273,6 +273,7 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .en-l{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--sp-2)}
 .en-l .hot-c{min-height:44px}
 .en-y{font-size:var(--t-xs);color:var(--ink-3)}
+.en-w{font-size:var(--t-xs);white-space:nowrap}
 .en-go{justify-self:start;min-height:44px}
 .mini6{display:flex;gap:2px;height:10px;border-radius:var(--r-full);overflow:hidden}
 .mini6 i{flex:var(--n) 1 0;background:var(--sc)}
