@@ -43,13 +43,15 @@ def load():
         chains = json.load(f)["chains"]
     # Market-cap ranks as the website reads them (scripts/build_site.py): data/market_cap.json when present.
     mc_path = os.path.join(ROOT, "data", "market_cap.json")
-    ranks = None
+    ranks, top_n = None, 100
     if os.path.exists(mc_path):
         with open(mc_path, encoding="utf-8") as f:
-            ranks = {x["id"]: x["rank"] for x in json.load(f)["coins"]}
+            mc = json.load(f)
+        ranks = {x["id"]: x["rank"] for x in mc["coins"]}
+        top_n = mc.get("top") or len(mc["coins"])
     def rank(c):
         r = ranks.get(c.get("coingecko_id")) if ranks is not None else c.get("mcap_rank")
-        return r if r is not None and r <= 100 else None
+        return r if r is not None and r <= (top_n if ranks is not None else 100) else None
     top = [c for c in chains if rank(c) is not None]
     return {"chains": len(chains),
             "reviewed": max(c["last_reviewed"] for c in chains if c.get("last_reviewed")),
