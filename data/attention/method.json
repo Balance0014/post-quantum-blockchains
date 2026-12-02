@@ -1,0 +1,63 @@
+{
+ "about": "Method notes shown at the foot of /attention/. sample_checks: posts read by hand to see whether they are on topic.",
+ "sample_checks": [
+  {
+   "date": "2026-12-02",
+   "scope": {
+    "en": "all languages",
+    "zh": "全部语言"
+   },
+   "n": 30,
+   "on_topic": 27
+  },
+  {
+   "date": "2026-12-02",
+   "scope": {
+    "en": "Chinese",
+    "zh": "中文"
+   },
+   "n": 20,
+   "on_topic": 13
+  }
+ ],
+ "excluded": [
+  {
+   "en": "reposts",
+   "zh": "转帖"
+  },
+  {
+   "en": "“Quantum AI” trading scams",
+   "zh": "「Quantum AI」交易骗局"
+  },
+  {
+   "en": "the “quantum financial system” conspiracy theory",
+   "zh": "「量子金融系统」阴谋论"
+  },
+  {
+   "en": "`Quantum Cats` (an NFT collection)",
+   "zh": "`Quantum Cats`（一个 NFT 系列）"
+  },
+  {
+   "en": "`P vs NP`",
+   "zh": "`P vs NP`"
+  },
+  {
+   "en": "news round-ups in Chinese (`日报`, `早报`, `快讯`, `要闻`)",
+   "zh": "新闻合集（日报、早报、快讯、要闻）"
+  }
+ ],
+ "limits": [
+  {
+   "en": "Bot posts are counted along with everyone else's.",
+   "zh": "机器人发的帖子也算在内。"
+  },
+  {
+   "en": "Deleted posts are not counted, so older weeks can read a little lower than they were at the time.",
+   "zh": "删除的帖子不计，所以较早的周可能比当时略低。"
+  },
+  {
+   "en": "It counts attention, not opinion: it is not a price signal and says nothing about whether people are positive or negative.",
+   "zh": "它只数关注度，不分看法：不是价格信号，也不代表看多或看空。"
+  }
+ ]
+}

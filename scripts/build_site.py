@@ -282,6 +282,8 @@ TEXT = {
            'feed_item': lambda a, b, n, m: f"{a} to {b}: {n} change{'' if n == 1 else 's'}, {'no stage changes' if m == 0 else str(m) + ' stage change' + ('' if m == 1 else 's')}",
            'changes_desc': 'What the weekly patrol found: new releases, proposal status changes, network status changes and stage changes, each with its source.',
            'notes_title': 'Notes: what the big news means for post-quantum chains · Post-Quantum Blockchains',
+           'att_title': 'Quantum attention: how much X talks about the quantum threat to crypto, week by week · Post-Quantum Blockchains',
+           'att_desc': 'Posts on X per week about the quantum threat to cryptocurrencies and the post-quantum upgrade, every day since 2018, from X’s official counts, with the peaks and what lined up with them. Free to cite with the credit.',
            'notes_desc': 'Written only when something big happens. Each note answers the question people are asking, from our data and primary sources.',
            'x_title': 'What blockchains say about their quantum plans on X · Post-Quantum Blockchains',
            'x_desc': 'Posts on X from the last 90 days by official accounts and people with a public identity around each chain, about its post-quantum plans. Every original post opened and checked; claims only, they never change a stage.',
@@ -311,6 +313,8 @@ TEXT = {
            'feed_item': lambda a, b, n, m: f"{a} 至 {b}：本期 {n} 条变化，{'没有链调整档位' if m == 0 else f'{m} 条链调整了档位'}",
            'changes_desc': '每周巡查发现的变化：新发布版本、提案状态、网络状态和档位调整，每条都附出处。',
            'notes_title': '事件解读：大事对抗量子链意味着什么 · 抗量子区块链进度表',
+           'att_title': '量子热度：X 上每周有多少人讨论量子对加密货币的威胁 · 抗量子区块链进度表',
+           'att_desc': 'X 上每周讨论量子对加密货币的威胁和抗量子升级的帖子数，2018 年起逐日统计，来自 X 官方计数，标出高峰和同期发生的事。注明出处即可引用。',
            'notes_desc': '只在出了大事时写。每篇回答大家正在问的那个问题，用我们的数据和一手出处作答。',
            'x_title': '各条链在 X 上怎么谈抗量子 · 抗量子区块链进度表',
            'x_desc': '近 90 天各条链的官方号和有公开身份的人在 X 上谈抗量子计划的帖子，每条都打开原帖核对；只算说法，不改变档位。',
@@ -855,6 +859,53 @@ def one_lang(x, lang):
 X_DAYS = 90  # the home card and the x/ page count posts on X in this many days up to the network check
 
 
+ATT_DIR = ROOT / 'data' / 'attention'  # quantum attention: X post counts by day and week (scripts/attention.py)
+
+
+def attention_view(views):
+    """The attention page's numbers, all from data/attention/: the last complete week against the one before, the 52 before
+    and every week since 2018; the episodes (peaks); the events that line up with them (events.json, added only once a
+    primary source is checked); and, for comparison, how many of the largest chains let holders use post-quantum keys."""
+    if not (ATT_DIR / 'x_weekly.json').exists():
+        return None
+    import attention as AT
+    weeks = json.loads((ATT_DIR / 'x_weekly.json').read_text(encoding='utf-8'))
+    daily = AT.load_daily()
+    comp = [w for w in weeks if w['complete']]
+    cur, prev = comp[-1], comp[-2]
+    before = comp[-53:-1]
+    avg52 = sum(w['all'] for w in before) / len(before)
+    last52, y2023 = sum(w['all'] for w in comp[-52:]), sum(w['all'] for w in weeks if w['week'].startswith('2023'))
+    ev = load('data/attention/events.json', None) or {}
+    ev = {str(e['n']): e for e in ev.get('events', [])}
+    top = [v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade']
+    meth = load('data/attention/method.json', None) or {}
+    return {'weeks': [[w['week'], w['en'], w['zh'], w['other'], w['ratio'], int(w['complete'])] for w in weeks],
+            'cur': cur, 'prev': prev, 'avg52': round(avg52), 'rank': 1 + sum(1 for w in comp if w['all'] > cur['all']), 'n_weeks': len(comp),
+            'growth': round(last52 / y2023, 1) if y2023 else None, 'last52': last52, 'y2023': y2023,
+            'episodes': [dict(e, event=ev.get(str(e['n']))) for e in AT.episodes(weeks, daily['days'])],
+            'ready': sum(1 for v in top if v['stage'] >= 4), 'top': len(top), 'start': daily['start'], 'end': daily['end'],
+            'query': (ATT_DIR / 'query.txt').read_text(encoding='utf-8').strip(), 'method': meth,
+            'rules': {'peak_ratio': AT.PEAK_RATIO, 'peak_min': AT.PEAK_MIN}}
+
+
+def write_attention_files(out, att):
+    """The attention data next to the pages: both JSON files and the query as they are, plus CSVs with the credit on each row."""
+    d = out / 'data' / 'attention'
+    d.mkdir(parents=True)
+    for name in ('x_weekly.json', 'x_daily.json', 'query.txt') + (('events.json',) if (ATT_DIR / 'events.json').exists() else ()):
+        shutil.copyfile(ATT_DIR / name, d / name)
+    for name, rows, head in (('x_weekly.csv', json.loads((ATT_DIR / 'x_weekly.json').read_text(encoding='utf-8')),
+                              ['week', 'all', 'en', 'zh', 'other', 'base8', 'ratio', 'complete']),
+                             ('x_daily.csv', json.loads((ATT_DIR / 'x_daily.json').read_text(encoding='utf-8'))['days'], ['date', 'all', 'en', 'zh', 'other'])):
+        buf = io.StringIO()
+        w = csv.writer(buf, lineterminator='\n')
+        w.writerow(head + ['credit'])
+        for r in rows:
+            w.writerow([('' if r[k] is None else str(r[k]).lower() if isinstance(r[k], bool) else r[k]) for k in head] + [embeds.CREDIT_EN])
+        (d / name).write_text(buf.getvalue(), encoding='utf-8')
+
+
 def x_stats(views, checked):
     """Posts on X in the X_DAYS before the check: the numbers on the home card and the x/ page, and the posts themselves."""
     day = date.fromisoformat(checked)
@@ -949,7 +1000,7 @@ def level_csv(ap):
     return ' / '.join(str(x) for x in lv) + ''.join(f'; {f} set not stated' for f in ap.get('open') or [])
 
 
-def write_data_files(out, views, checked, release, base, has_changes, tpages=(), nts=()):
+def write_data_files(out, views, checked, release, base, has_changes, tpages=(), nts=(), att=None):
     """Data downloads and llms.txt, served next to the pages so people and AI assistants can read the tracker without
     the website. They are written fresh from data/ on every build, so they always match the pages."""
     d = out / 'data'
@@ -992,6 +1043,10 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
                  f'identity around each chain, about its post-quantum plans; each original post checked; claims only, they never change a stage')
     lines.append(f'- [This week]({ORIGIN + base}changes/): changes found by the weekly patrol, one page per issue (changes/YYYY-MM-DD/), '
                  f'also as RSS ({ORIGIN + base}changes/feed.xml)')
+    if att:
+        lines.append(f'- [Quantum attention]({ORIGIN + base}attention/): posts on X per week about the quantum threat to crypto and the post-quantum '
+                     f'upgrade, every day since 2018 (X official counts; query in data/attention/query.txt), with the peaks. Data: '
+                     f'{ORIGIN + base}data/attention/x_weekly.csv, x_daily.csv, x_weekly.json, x_daily.json')
     if nts:
         lines.append(f'- [Notes]({ORIGIN + base}notes/): written only when something big happens, each answering the question people ask, '
                      'from our data and primary sources')
@@ -1355,6 +1410,7 @@ def main():
     out = (ROOT / args.out).resolve()
 
     data, mc, mcap_date, checked, views = site_views()
+    att = attention_view(views)
     changes_dir = ROOT / args.changes
     changes = sorted((json.loads(p.read_text(encoding='utf-8')) for p in changes_dir.glob('*.json')),
                      key=lambda x: x['date'], reverse=True) if changes_dir.exists() else []
@@ -1410,7 +1466,7 @@ def main():
                   'has_changes': bool(changes), 'data_url': REPO + '/tree/main/data', 'chain_count': len(views), 'top_n': TOP_N,
                   'release': release, 'examples': examples, 'site_url': ORIGIN + path_for(lang, ''), 'site_root': ORIGIN + path_for('en', ''),
                   'asof': asof, 'method': method_versions[-1]['version'], 'shots': shots,
-                  'extra': {'designers': bool(people), 'official': bool(tl), 'verify': bool(archs), 'notes': bool(nts),
+                  'extra': {'designers': bool(people), 'official': bool(tl), 'verify': bool(archs), 'notes': bool(nts), 'attention': bool(att),
                             'pages': [{'slug': d['slug'], 'group': d['group'], 'foot': d.get('foot', ''), 'nav': page_text(d['nav'], lang)} for d in tpages]}, 'econ_vocab': econ_vocab,
                   'gloss': [{'t': x['term'][lang], 'd': x['def'][lang], 'm': x['match'][lang]} for x in gloss]}
         home = dict(common, page='home', xs=xs, head=head, chains=[home_view(v, lang) for v in views], months=months, events=events)
@@ -1445,6 +1501,15 @@ def main():
                       'mainEntity': [{'@type': 'Question', 'name': sec['h'], 'url': f"{url}#{sec['id']}",
                                       'acceptedAnswer': {'@type': 'Answer', 'text': ans(sec)}} for sec in d['sections'] if sec.get('h') and sec.get('faq', True)]}
             pages.append((lang, doc['slug'] + '/', dict(common, page='prose', chains=[], doc=d), d['title'] + t['title_tail'], d['desc'], ld))
+        if att:  # quantum attention: X post counts by week, with the peaks
+            url = ORIGIN + path_for(lang, 'attention/')
+            ld = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': t['att_title'].split(' · ')[0], 'description': t['att_desc'], 'url': url,
+                  'inLanguage': 'zh-Hans' if lang == 'zh' else 'en', 'isAccessibleForFree': True, 'creator': {'@type': 'Person', 'name': embeds.HANDLE, 'url': embeds.AUTHOR_URL},
+                  'temporalCoverage': f"{att['start']}/{att['end']}", 'dateModified': att['end'],
+                  'distribution': [{'@type': 'DataDownload', 'encodingFormat': enc, 'contentUrl': ORIGIN + base + 'data/attention/' + f}
+                                   for f, enc in (('x_weekly.csv', 'text/csv'), ('x_daily.csv', 'text/csv'), ('x_weekly.json', 'application/json'), ('x_daily.json', 'application/json'))]}
+            pages.append((lang, 'attention/', dict(common, page='attention', chains=[], att=dict(att, method=page_text(att['method'], lang)), origin=ORIGIN),
+                          t['att_title'], t['att_desc'], ld))
         if nts:  # notes on big events: an index, then one page each with Article structured data
             pages.append((lang, 'notes/', dict(common, page='notes', chains=[], notes=[{k: page_text(n[k], lang) for k in ('slug', 'title', 'desc', 'date')}
                                                                                      for n in nts]), t['notes_title'], t['notes_desc'], None))
@@ -1517,7 +1582,9 @@ def main():
     key = (SITE_SRC / 'indexnow-key.txt').read_text(encoding='utf-8').strip()
     (out / f'{key}.txt').write_text(key + '\n', encoding='utf-8')
     esc = lambda s: html.escape(s or '', quote=True)
-    write_data_files(out, views, checked, release, base, bool(changes), tpages, nts)
+    write_data_files(out, views, checked, release, base, bool(changes), tpages, nts, att)
+    if att:
+        write_attention_files(out, att)
     for k, name in (('people', 'nist-signature-people.json'), ('timeline', 'authority-timeline.json'), ('econ', 'token-economics.json')):
         if (ROOT / EXTRA[k]).exists():
             shutil.copyfile(ROOT / EXTRA[k], out / 'data' / name)
@@ -1631,6 +1698,8 @@ def main():
     urls = []
     lastmod = {f"chains/{v['id']}/": page_lastmod(v, checked) for v in views} | {f"changes/{c['date']}/": c['date'] for c in changes}
     lastmod |= {f"notes/{n['slug']}/": n.get('updated') or n['date'] for n in nts}
+    if att:
+        lastmod['attention/'] = att['end']
     for lang, rel, *_ in pages:
         alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{ORIGIN + path_for(l, rel)}"/>'
                        for l, h in (('en', 'en'), ('zh', 'zh-Hans')))

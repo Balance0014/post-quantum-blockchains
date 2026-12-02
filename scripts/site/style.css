@@ -1320,3 +1320,28 @@ section.arch-i{margin-block:var(--sp-6)}
 .prose ol.notes>li{display:grid;gap:4px;padding:18px 0;border-top:1px solid var(--line)}
 .prose ol.notes h2{font-size:19px;margin:0;line-height:1.35;text-wrap:balance}
 .prose ol.notes p{margin:0;color:var(--ink-2)}
+/* quantum attention page */
+.att-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.att-stats .card{display:grid;gap:2px;align-content:start}
+.att-stats .card .note-small{color:var(--ink-3)}
+.att-fig{display:grid;gap:var(--sp-3);padding:var(--sp-5);min-width:0}
+.att-fig-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--sp-3)}
+.att-fig-h h2{font-size:19px;margin:0}
+.att-ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.att-ctl .btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.att-sep{width:1px;height:20px;background:var(--line-2);margin:0 4px}
+.att-key{display:flex;flex-wrap:wrap;gap:var(--sp-4);margin:0;font-size:var(--t-sm);color:var(--ink-2)}
+.att-key span{display:inline-flex;align-items:center;gap:6px}.att-key i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.att-chart{position:relative;min-width:0;touch-action:pan-y}
+.att-chart svg{display:block;width:100%;height:auto}
+.att-tip{position:absolute;top:0;z-index:2;display:grid;gap:2px;max-width:280px;padding:8px 10px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);box-shadow:var(--sh-pop);font-size:var(--t-sm);color:var(--ink-2);pointer-events:none}
+.att-tip b{color:var(--ink)}
+.att-sec{display:grid;gap:var(--sp-3);min-width:0;max-width:860px}
+.att-sec h2{font-size:19px;margin:0}
+.att-evs{list-style:none;margin:0;padding:0;display:grid}
+.att-ev{display:grid;grid-template-columns:36px minmax(0,1fr);gap:var(--sp-3);padding:var(--sp-3) 0;border-top:1px solid var(--line);scroll-margin-top:calc(var(--hh) + 16px)}
+.att-ev:target{background:var(--accent-soft)}
+.att-n{display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--line-2);border-radius:50%;font-weight:600}
+.att-ev-b{display:grid;gap:2px;min-width:0}.att-ev-b p{margin:0}
+.att-q{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;padding:var(--sp-3);background:var(--sunk);border-radius:var(--r-md)}
+@media (max-width:640px){.att-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.att-fig{padding:var(--sp-4)}}
