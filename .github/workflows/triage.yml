@@ -7,7 +7,7 @@ permissions:
   issues: write
 jobs:
   reply:
-    if: contains(github.event.issue.labels.*.name, 'project submission') || contains(github.event.issue.labels.*.name, 'correction')
+    if: contains(github.event.issue.labels.*.name, 'project submission') || contains(github.event.issue.labels.*.name, 'correction') || contains(github.event.issue.labels.*.name, 'integration') || startsWith(github.event.issue.title, 'Integration help:')
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4

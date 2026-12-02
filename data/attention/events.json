@@ -1,0 +1,102 @@
+{
+ "about": "Events that happened at the same time as a peak, each with a checked primary source. week: the Monday of the peak week it belongs to (events attach by week, never by peak number). date: the day of the event; peak_day: the busiest day. see_also: notes links the note on the event.",
+ "events": [
+  {
+   "week": "2019-10-21",
+   "peak_day": "2019-10-24",
+   "date": "2019-10-23",
+   "what": {
+    "en": "Google published its \"quantum supremacy\" experiment in Nature.",
+    "zh": "谷歌在《自然》发表「量子优越性」实验结果。"
+   },
+   "url": "https://research.google/blog/quantum-supremacy-using-a-programmable-superconducting-processor/",
+   "quote": "Today we published the results of this quantum supremacy experiment in the Nature article",
+   "kind": "paper"
+  },
+  {
+   "week": "2022-04-11",
+   "peak_day": "2022-04-14",
+   "date": "2022-04-08",
+   "what": {
+    "en": "OpenSSH 9.0 made the post-quantum NTRU Prime + X25519 hybrid key exchange the default.",
+    "zh": "OpenSSH 9.0 发布，默认改用抗量子的 NTRU Prime + X25519 混合密钥交换。"
+   },
+   "url": "https://www.openssh.org/txt/release-9.0",
+   "quote": "use the hybrid Streamlined NTRU Prime + x25519 key exchange method by default",
+   "kind": "release notes"
+  },
+  {
+   "week": "2022-07-04",
+   "peak_day": "2022-07-06",
+   "date": "2022-07-05",
+   "what": {
+    "en": "NIST announced the first four quantum-resistant algorithms it would standardize.",
+    "zh": "NIST 公布首批四个将要标准化的抗量子算法。"
+   },
+   "url": "https://www.nist.gov/news-events/news/2022/07/nist-announces-first-four-quantum-resistant-cryptographic-algorithms",
+   "quote": "",
+   "kind": "government"
+  },
+  {
+   "week": "2024-10-14",
+   "peak_day": "2024-10-17",
+   "date": "2024-10-14",
+   "what": {
+    "en": "Vitalik Buterin began his \"Possible futures\" series, citing the Metaculus forecast (with wide error bars) that quantum computers will likely start breaking cryptography in the 2030s, and arguing Ethereum must move to quantum-resistant signatures.",
+    "zh": "Vitalik Buterin 发表「Possible futures」系列，引用 Metaculus 的预测（误差范围很大）：量子计算机很可能在 2030 年代开始破解密码；以太坊要换抗量子签名。"
+   },
+   "url": "https://vitalik.eth.limo/general/2024/10/14/futures1.html",
+   "quote": "Metaculus currently believes, though with wide error bars, that quantum computers will likely start breaking cryptography some time in the 2030s",
+   "kind": "blog"
+  },
+  {
+   "week": "2024-12-09",
+   "peak_day": "2024-12-10",
+   "date": "2024-12-09",
+   "what": {
+    "en": "Google announced its Willow quantum chip and progress on error correction.",
+    "zh": "谷歌发布 Willow 量子芯片，称在纠错上取得进展。"
+   },
+   "url": "https://blog.google/technology/research/google-willow-quantum-chip/",
+   "quote": "Our new chip demonstrates error correction and performance that paves the way to a useful, large-scale quantum computer",
+   "kind": "company blog"
+  },
+  {
+   "week": "2025-05-26",
+   "peak_day": "2025-05-27",
+   "date": "2025-05-09",
+   "what": {
+    "en": "BlackRock added a quantum-computing risk factor to the iShares Bitcoin Trust (IBIT) filing (filed 9 May, widely reported around 26 May).",
+    "zh": "贝莱德在比特币 ETF（IBIT）的注册文件里加入量子计算风险提示（5 月 9 日提交，5 月 26 日前后被媒体广泛报道）。"
+   },
+   "url": "https://www.sec.gov/Archives/edgar/data/1980994/000143774925015853/bit20250418_posam.htm",
+   "quote": "quantum computing could result in the cryptography underlying the Bitcoin network becoming ineffective",
+   "kind": "SEC filing"
+  },
+  {
+   "week": "2026-03-30",
+   "peak_day": "2026-03-31",
+   "date": "2026-03-31",
+   "what": {
+    "en": "Google Quantum AI reported a roughly 20-fold cut in the physical qubits needed to break 256-bit elliptic-curve cryptography.",
+    "zh": "谷歌量子 AI 发文称，破解 256 位椭圆曲线所需的物理量子比特约减少到原来的 1/20。"
+   },
+   "url": "https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/",
+   "quote": "approximately 20-fold reduction in the number of physical qubits required to solve ECDLP-256",
+   "kind": "company blog"
+  },
+  {
+   "week": "2026-11-30",
+   "peak_day": "2026-11-30",
+   "date": "2026-11-30",
+   "what": {
+    "en": "Anthropic published four lattice-cryptography theory papers, including an asymptotic quantum algorithm against the problems behind ML-KEM and ML-DSA, and stated it is not practical for their parameter sets. Discussion had started rising on 26 Nov, before the papers came out.",
+    "zh": "Anthropic 公布四篇格密码理论论文，其中有针对 ML-KEM / ML-DSA 底层问题的渐近量子算法，并说明对现行参数不实用。讨论从 11 月 26 日已开始升温，早于论文公开。"
+   },
+   "url": "https://github.com/anthropics/formal-math/tree/main/lattices",
+   "quote": "The results are asymptotic, and the algorithms are not practical for the parameter sets of ML-KEM and ML-DSA.",
+   "kind": "paper",
+   "see_also": "notes"
+  }
+ ]
+}

@@ -1,0 +1,333 @@
+{
+ "slug": "edge-cases",
+ "group": "research",
+ "foot": "about",
+ "updated": "2026-12-02",
+ "nav": {
+  "en": "Edge cases",
+  "zh": "边界案例"
+ },
+ "title": {
+  "en": "Edge cases: how we rate the hard ones",
+  "zh": "难判的几条，我们怎么判"
+ },
+ "desc": {
+  "en": "How we decide the cases the rules leave open, so you can check them yourself. A few rules need judgment: which category a chain is in, who counts as a core developer, what counts as merged into the official proposal repository, and when code written by a third party counts. The real cases below show how we decide.",
+  "zh": "规则没写死的地方我们怎么判，这一页用真实案例讲清楚，方便你自己复核。需要判断的有几处：一条链归哪一类，谁算核心开发者，什么算合并进官方提案库，第三方写的代码什么时候算数。"
+ },
+ "faq": true,
+ "sections": [
+  {
+   "id": "kaspa",
+   "h": {
+    "en": "Kaspa: a core developer's proposal, not merged yet → stage 1",
+    "zh": "Kaspa：核心开发者提了提案，还没合并 → 1 档"
+   },
+   "body": [
+    {
+     "label": {
+      "en": "What happened:",
+      "zh": "事实："
+     },
+     "p": {
+      "en": "On 2026-10-19 a Kaspa core developer (the author of KIP-17) opened KIP-22, \"Pay-to-Public-Key-Hash via P2SH\", as a draft pull request (#48) in the official repository, kaspanet/kips. It was not merged on the check date. A different proposal by an outside contributor, also titled \"KIP22\" (#37), is not merged either.",
+      "zh": "2026-10-19，Kaspa 核心开发者（KIP-17 的作者）在官方提案库 kaspanet/kips 提交 KIP-22「Pay-to-Public-Key-Hash via P2SH」草案（拉取请求 #48），到核对日还没合并。另有一位外部贡献者提交的同名、内容不同的「KIP22」（#37），也没合并。"
+     }
+    },
+    {
+     "label": {
+      "en": "How we rate it:",
+      "zh": "怎么判："
+     },
+     "p": {
+      "en": "Stage 2 needs a proposal merged into the official repository, and an open pull request is not merged, so the core developer's public proposal counts as stage 1, research. The outside contributor's #37 appears on the timeline but sets no stage. KIP-22 also only hides public keys until coins are spent and adds no post-quantum signature, so under rule 2 it could reach stage 2 at most, even once merged.",
+      "zh": "2 档要求提案合并进官方提案库；打开的拉取请求还不算合并，所以核心开发者的公开提案只记 1 档（研究）。外部贡献者的 #37 只放进时间线，不定档。另外，KIP-22 只是把公钥藏到花费时，不带抗量子签名；按规则第 2 条，就算合并了也最多到 2 档。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cardano",
+   "h": {
+    "en": "Cardano: what was merged is a problem statement, not a proposal → stage 1",
+    "zh": "Cardano：合并的是问题陈述，不是提案 → 1 档"
+   },
+   "body": [
+    {
+     "label": {
+      "en": "What happened:",
+      "zh": "事实："
+     },
+     "p": {
+      "en": "Cardano's official repository, cardano-foundation/CIPs, has merged two problem statements: CPS-0027 (2026-05-12) and CPS-0030 (2026-08-19). The proposals that would change the protocol are not merged. CIP-0206, which adds ML-DSA and SLH-DSA verification builtins (pull request #1300), is in its last check, and CIP-0197 (#1242) is waiting for its author.",
+      "zh": "Cardano 的官方提案库 cardano-foundation/CIPs 里，已合并两份「问题陈述」：CPS-0027（2026-05-12）和 CPS-0030（2026-08-19）。带协议改动的提案 CIP-0206（ML-DSA 和 SLH-DSA 验签内置函数，拉取请求 #1300）处于最后审查阶段，CIP-0197（#1242）在等作者修改，都还没合并。"
+     }
+    },
+    {
+     "label": {
+      "en": "How we rate it:",
+      "zh": "怎么判："
+     },
+     "p": {
+      "en": "Not everything merged into that repository is a proposal. A problem statement describes a problem and specifies no protocol change, so it does not reach stage 2. Cardano moves to stage 2 once a CIP that changes the protocol, such as CIP-0206 or CIP-0197, is merged.",
+      "zh": "合并进同一个库的，不一定都是提案。问题陈述只描述问题，不提出协议改动，所以不算 2 档。CIP-0206 或 CIP-0197 这样带协议改动的 CIP 合并后，Cardano 才升到 2 档。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bitcoin",
+   "h": {
+    "en": "Bitcoin: proposals merged, but they only hide keys → capped at stage 2",
+    "zh": "Bitcoin：提案合并了，但只藏公钥 → 2 档封顶，到不了 3 档"
+   },
+   "body": [
+    {
+     "label": {
+      "en": "What happened:",
+      "zh": "事实："
+     },
+     "p": {
+      "en": "BIP-360 (P2MR, a new output type that keeps the public key hidden while coins sit) and BIP-361 (a migration and legacy-signature sunset plan) are merged into the BIPs repository as drafts. Neither adds a post-quantum signature.",
+      "zh": "BIP-360（P2MR，一种钱存着时不暴露公钥的新输出类型）和 BIP-361（迁移和旧签名退役计划）已以草案状态合并进 BIPs 库。两者都不带抗量子签名。"
+     }
+    },
+    {
+     "label": {
+      "en": "How we rate it:",
+      "zh": "怎么判："
+     },
+     "p": {
+      "en": "A merged formal proposal gives stage 2. Stage 3 needs holders to be able to authorize a transfer with a post-quantum signature on the official testnet. Hiding keys reduces exposure but is not a post-quantum signature, so Bitcoin moves up only when a post-quantum scheme runs on a test network.",
+      "zh": "有合并的正式提案，所以是 2 档。3 档要求持币人能在官方测试网上用抗量子签名授权转账；藏公钥只能减少暴露，不是抗量子签名，所以要等某个抗量子签名方案进入测试网才能升 3 档。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "validators",
+   "h": {
+    "en": "Cronos and XDC: only validator signatures change → holders' keys unchanged, stage 1",
+    "zh": "Cronos、XDC：只改验证者签名 → 不算持币人的保护，1 档"
+   },
+   "body": [
+    {
+     "label": {
+      "en": "What happened:",
+      "zh": "事实："
+     },
+     "p": {
+      "en": "Cronos plans to add ML-DSA-65 validator consensus keys in v1.9. So far there is only an open, unmerged draft pull request (#2263), with no release and no testnet. XDC's Falcon prototype sits on an unmerged branch and signs blocks and votes.",
+      "zh": "Cronos 计划在 v1.9 给验证者共识密钥加 ML-DSA-65，目前只有一个未合并的草案拉取请求（#2263），没有发布版也没有测试网。XDC 的 Falcon 原型在一个未合并的分支里，签的是区块和投票。"
+     }
+    },
+    {
+     "label": {
+      "en": "How we rate it:",
+      "zh": "怎么判："
+     },
+     "p": {
+      "en": "A stage answers whether holders can protect their own coins with a post-quantum signature. Validator signatures protect block production and consensus, not holders' accounts, so this work counts as research (stage 1) and is left out of post-quantum progress.",
+      "zh": "档位回答的是「持币人能不能用抗量子签名保护自己的币」。验证者签名只保护出块和共识，不保护持币人的账户，所以这类工作记为研究（1 档），也不计入「抗量子进展」。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "starknet",
+   "h": {
+    "en": "Starknet: why third-party account contracts count as stage 4",
+    "zh": "Starknet：第三方写的账户合约为什么算 4 档"
+   },
+   "body": [
+    {
+     "label": {
+      "en": "What happened:",
+      "zh": "事实："
+     },
+     "p": {
+      "en": "Every Starknet account is a contract, and the protocol has no built-in account signature. Three Falcon-512 account classes are declared on mainnet: two from the OpenZeppelin Contracts for Cairo v4.1.0-rc.0 pre-release, and S2morrow, published by an individual developer. None has a published audit.",
+      "zh": "Starknet 上每个账户都是合约，协议本身没有内置的账户签名。主网上已声明 3 个 Falcon-512 账户类：两个来自 OpenZeppelin Contracts for Cairo v4.1.0-rc.0（预发布版），一个是个人开发者发布的 S2morrow。三个都没有公开的审计报告。"
+     }
+    },
+    {
+     "label": {
+      "en": "How we rate it:",
+      "zh": "怎么判："
+     },
+     "p": {
+      "en": "Rule 3 says third-party wallets, vaults and contracts never change a stage. Starknet is the one exception, because its protocol leaves signing to the account contract. A post-quantum account class that is declared on mainnet and that holders can use directly therefore counts as mainnet opt-in, stage 4. The chain page names each author, says whether it is audited, and carries a \"no audit found\" tag. Tags never lower a stage; they show where the evidence stops.",
+      "zh": "规则第 3 条，第三方钱包、金库和合约不改档。唯一的例外就是 Starknet 这类链：协议本来就把「怎么签名」交给账户合约，所以主网上已经声明、持币人能直接用的抗量子账户类，算「主网可自选」，4 档。链页同时写明作者是谁、有没有审计，并挂「未找到审计」标签。标签不降档，只说明证据到哪为止。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "categories",
+   "h": {
+    "en": "Which category a chain is in: the boundary cases",
+    "zh": "一条链归哪一类：边界情况"
+   },
+   "body": [
+    {
+     "p": {
+      "en": "Every chain is in one of three categories: chains that need upgrading, post-quantum native chains, and pre-mainnet projects. Two facts decide it: is there a mainnet, and did that mainnet start with post-quantum signatures as the default for new wallets. These are the cases where that needs a rule:",
+      "zh": "每条链归入三类之一：需要升级的链、原生抗量子链、还没上主网的项目。只看两个事实：主网上线了没有，以及这条主网起步时新钱包默认用的是不是抗量子签名。下面几种情况需要专门的规则："
+     }
+    },
+    {
+     "list": [
+      {
+       "en": "A relaunch counts from the new genesis: an old chain that starts again from a new genesis with post-quantum signatures by default is post-quantum native.",
+       "zh": "重新创世：从新创世算。旧链换新创世并默认抗量子签名的，算原生抗量子链。"
+      },
+      {
+       "en": "Where both kinds of signature exist, the default for new wallets decides: classical by default with a post-quantum option is a chain that needs upgrading, at stage 4.",
+       "zh": "两种签名并存：看新钱包默认用哪种。默认传统、可选抗量子的，算需要升级的链（4 档）。"
+      },
+      {
+       "en": "A pre-mainnet project becomes post-quantum native on the day of its mainnet genesis, with a primary source, recorded in the stage history.",
+       "zh": "还没上主网的项目转为原生抗量子链：以主网创世那天为准，要一手出处，记进评级历史。"
+      },
+      {
+       "en": "A mainnet that stops producing blocks keeps its category; its network status shows that blocks have stopped.",
+       "zh": "主网停了出块：类别不变，网络状态显示「出块停了」。"
+      },
+      {
+       "en": "Layer 2s and sidechains are judged by the signatures on their own chain, not by the layer 1 under them.",
+       "zh": "L2、侧链：按它自己这条链上的签名判，不看所在的 L1。"
+      },
+      {
+       "en": "Chains with classical signatures that have only a testnet are not listed; only pre-mainnet projects built post-quantum are.",
+       "zh": "只有测试网的传统签名链不收录；只收按抗量子设计、还没上主网的项目。"
+      },
+      {
+       "en": "The category ignores the market cap and the project's own claims. The market cap decides only which chains that need upgrading are listed (the CoinGecko top {top_n}).",
+       "zh": "类别不看市值，也不看项目方说法；市值只决定「需要升级的链」收不收（CoinGecko 市值前 {top_n}）。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quantum-name",
+   "h": {
+    "en": "DAC, Qubitcoin and Fhenix: \"quantum\" in the name, signatures unchanged → not listed",
+    "zh": "DAC、Qubitcoin 和 Fhenix：名字或宣传里有「量子」，签名没换 → 不收录"
+   },
+   "body": [
+    {
+     "label": {
+      "en": "What happened:",
+      "zh": "事实："
+     },
+     "p": {
+      "en": "DAC (Quantum Chain): section 2 of its yellow paper v1.3.1 says transactions are still signed with standard ECDSA (secp256k1), and section 4 explains why it did not choose Dilithium, SPHINCS+ or XMSS. Qubitcoin (github.com/super-quantum/qubitcoin) is a Bitcoin fork that replaces proof of work with a quantum-circuit puzzle; its signatures are still secp256k1. Fhenix is a fully homomorphic encryption coprocessor on Ethereum and Arbitrum: its \"quantum\" refers to keeping data confidential, and users still sign with Ethereum wallets.",
+      "zh": "DAC（Quantum Chain）：黄皮书 v1.3.1 第 2 节写明交易签名仍是标准 ECDSA（secp256k1），第 4 节说明为什么没选 Dilithium、SPHINCS+ 和 XMSS。Qubitcoin（github.com/super-quantum/qubitcoin）是比特币分叉，换的是量子电路工作量证明，签名仍是 secp256k1。Fhenix 是以太坊和 Arbitrum 上的全同态加密协处理器，它说的「量子」指数据保密，用户仍用以太坊钱包签名。"
+     }
+    },
+    {
+     "label": {
+      "en": "How we rate it:",
+      "zh": "怎么判："
+     },
+     "p": {
+      "en": "Stages look only at the signature holders use to spend; quantum mining, encrypted data or \"quantum\" in the name do not count.",
+      "zh": "档位只看持币人转账用的签名，挖矿方式、加密数据或名字里有「量子」都不算。"
+     }
+    },
+    {
+     "note": {
+      "en": "Sources: DAC yellow paper v1.3.1 (media.dachain.tech/docs/DAC_Yellow_Paper_v1.3.1.pdf); github.com/super-quantum/qubitcoin.",
+      "zh": "出处：DAC 黄皮书 v1.3.1（media.dachain.tech/docs/DAC_Yellow_Paper_v1.3.1.pdf）；github.com/super-quantum/qubitcoin。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lattice-paper",
+   "h": {
+    "en": "The lattice papers of 2026-11-30: do they break chains that use ML-DSA?",
+    "zh": "2026-11-30 的格密码量子算法论文，会不会让 ML-DSA 链失效？"
+   },
+   "body": [
+    {
+     "label": {
+      "en": "What happened:",
+      "zh": "事实："
+     },
+     "p": {
+      "en": "On 2026-11-30 Anthropic published four lattice papers with a Lean formalization. The main result is a quantum algorithm for structured module lattices (including Module-LWE) that is quasi-polynomial in an asymptotic sense. It gives no concrete attack on standardized parameters. The authors state the results are asymptotic and not practical for the parameter sets of ML-KEM and ML-DSA. Whether the attack can be improved to matter in practice is an open question. Cloudflare writes that attacking ML-DSA or ML-KEM with it \"would be orders of magnitude slower\" than the best known classical attacks. NIST has not changed the standards: FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA) remain current; the cryptographers' statement (CIRG) and Cloudflare see no practical threat and recommend continuing migration while keeping algorithms replaceable.",
+      "zh": "2026-11-30，Anthropic 公开 4 篇格密码论文和 Lean 形式化证明。主结果是一个针对结构化模块格（含 Module-LWE）的量子算法，在渐近意义上是准多项式时间。它没有给出对标准参数的具体攻击。作者明确说，这些结果是渐近意义上的，对 ML-KEM 和 ML-DSA 的参数集不实用。这个攻击能否改进到在实际中起作用，目前还没有定论。Cloudflare 写道，用它攻击 ML-DSA 或 ML-KEM，会比已知最好的经典攻击「慢几个数量级」。NIST 的标准没有改动，FIPS 203（ML-KEM）和 FIPS 204（ML-DSA）仍是现行版本；密码学家联合声明（CIRG）和 Cloudflare 认为没有现实威胁，同时建议继续迁移、保留更换算法的能力。"
+     }
+    },
+    {
+     "label": {
+      "en": "How we rate it:",
+      "zh": "怎么判："
+     },
+     "p": {
+      "en": "No stage and no NIST status changes; we will re-check when NIST responds.",
+      "zh": "档位和 ML-DSA 的 NIST 状态都不因此改变；NIST 有正式表态后我们重核。"
+     }
+    },
+    {
+     "label": {
+      "en": "Sources:",
+      "zh": "出处："
+     },
+     "links": [
+      {
+       "href": "https://github.com/anthropics/formal-math/tree/main/lattices",
+       "text": {
+        "en": "The papers and proofs (GitHub)",
+        "zh": "论文和证明（GitHub）"
+       }
+      },
+      {
+       "href": "https://x.com/AnthropicAI/status/2127538548119339339",
+       "text": {
+        "en": "The authors' post on X from Anthropic's account",
+        "zh": "Anthropic 官方 X 账号上的作者说明"
+       }
+      },
+      {
+       "href": "https://cirg.org/statements/1",
+       "text": {
+        "en": "Cryptographers' statement (CIRG)",
+        "zh": "密码学家联合声明（CIRG）"
+       }
+      },
+      {
+       "href": "https://blog.cloudflare.com/pq-is-still-safe/",
+       "text": {
+        "en": "Cloudflare's blog",
+        "zh": "Cloudflare 博客"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "review",
+   "h": {
+    "en": "Who reviews",
+    "zh": "谁来复核"
+   },
+   "body": [
+    {
+     "p": {
+      "en": "The maintainer sets every stage, using the rules above. Before a stage changes, its primary sources are checked again in a separate pass, with AI tools helping to read them. The change goes in as a public commit on GitHub, and the chain's rating history records the date, the reason and the source. If you think a rating is wrong, open a correction issue on GitHub with the primary source, and we reply within two days.",
+      "zh": "每个档位由作者评定，判断按上面这套规则。改档之前，会另做一轮原始出处核对（用 AI 工具辅助阅读），改动作为公开提交记进 GitHub，链页的评级历史写明日期、原因和出处。你觉得哪条判错了，在 GitHub 开一个纠错 issue，附上原始出处，我们 2 天内回复。"
+     }
+    }
+   ],
+   "faq": false
+  }
+ ],
+ "lede": {
+  "en": "How we decide the cases the rules leave open, so you can check them yourself. A few rules need judgment: which category a chain is in, who counts as a core developer, what counts as merged into the official proposal repository, and when code written by a third party counts. The real cases below show how we decide.",
+  "zh": "规则没写死的地方我们怎么判，这一页用真实案例讲清楚，方便你自己复核。需要判断的有几处：一条链归哪一类，谁算核心开发者，什么算合并进官方提案库，第三方写的代码什么时候算数。"
+ }
+}

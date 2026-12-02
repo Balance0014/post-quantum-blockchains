@@ -1,6 +1,7 @@
 name: Weekly patrol
 # Every Monday 01:00 UTC: read each chain's newest block, latest release, commits in 90 days and the watched
-# proposals (scripts/patrol.py), then propose the new data in a pull request. A person reviews it before
+# proposals (scripts/patrol.py), look for new official post-quantum documents (scripts/official_watch.py, candidates
+# for the official timeline page that a person checks before adding), then propose the new data in a pull request. A person reviews it before
 # anything is published; the patrol never changes a stage.
 # It also checks every source link except links to X, which scripts never request (scripts/check_links.py), and opens an issue if one is broken.
 # On the first Monday of a month it also refreshes the market-cap list (scripts/rank.py) and opens a
@@ -28,6 +29,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 -B scripts/patrol.py --report "$RUNNER_TEMP/report.md"
+      - name: Look for new official post-quantum documents (candidates for review only; the website does not read them)
+        continue-on-error: true
+        run: python3 -B scripts/official_watch.py --report "$RUNNER_TEMP/report.md"
       - name: Check that every source link still opens
         id: links
         continue-on-error: true
@@ -87,4 +91,4 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh issue create --title "Monthly re-check $(date -u +%Y-%m)" --body "Re-check every row of data/chains.json against its sources (rules: docs/stages.md) and update last_reviewed. Classify any coin that scripts/rank.py lists as new to the top 100: add it to chains.json or to not_listed with a reason. Check that every source link still opens."
+          gh issue create --title "Monthly re-check $(date -u +%Y-%m)" --body "Re-check every row of data/chains.json against its sources (rules: docs/stages.md) and update last_reviewed. Classify any coin that scripts/rank.py lists as new to the market-cap top TOP_N (set in scripts/rank.py): add it to chains.json or to not_listed with a reason. Check that every source link still opens."

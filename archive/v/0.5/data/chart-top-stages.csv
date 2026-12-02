@@ -1,0 +1,7 @@
+stage,stage_name,chains,chain_ids
+0,Nothing public,14,hyperliquid whitechain avalanche ton memecore x-layer bitway mantle ethereum-classic kcc gate-layer injective pi-network beldex
+1,Research,20,bnb-chain xrp-ledger solana dogecoin monero cardano bitcoin-cash litecoin canton-network hedera cronos polkadot internet-computer polygon kaspa pearl cosmos xdc-network stacks dash
+2,Formal proposal,4,bitcoin ethereum zcash stellar
+3,Testnet,2,tron sui
+4,Mainnet opt-in,3,near bittensor algorand
+5,Default,0,

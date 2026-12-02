@@ -97,5 +97,5 @@ body:
           required: true
         - label: I haven't included seed phrases, private keys, private infrastructure details or personal contact information.
           required: true
-        - label: My text can be published under the repository's license (CC BY-NC 4.0 with its additional permission for commercial use), as described in its LICENSE.
+        - label: My text can be published under the repository's license (CC BY 4.0), as described in its LICENSE.
           required: true

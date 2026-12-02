@@ -1,0 +1,121 @@
+{
+ "about": "Short public lines for data/token-economics.json: where that file records a disagreement between sources, the chain page shows this line under the supply cap. Every disagreement needs one, in English and Chinese.",
+ "note": {
+  "bnb-chain": {
+   "en": "The BNB Chain website states a total of 202,000,000 BNB; the often-quoted 200 million was not found on an official page.",
+   "zh": "BNB Chain 官网写的总量是 202,000,000 BNB；常见的「2 亿」没有在官方页面上找到。"
+  },
+  "solana": {
+   "en": "Proposals to make inflation fall faster (SIMD-0550, in review; SIMD-0228, which did not reach quorum) have not taken effect; Solana's docs call the current schedule a proposed one.",
+   "zh": "加快通胀下降的提案（SIMD-0550 仍在评审；SIMD-0228 未达到法定票数）都还没有生效；Solana 文档把现行的发行计划标为「拟议」。"
+  },
+  "hyperliquid": {
+   "en": "CoinGecko shows a maximum supply of 1,000,000,000; the official docs state no maximum, so the cap is left unverified.",
+   "zh": "CoinGecko 显示最大供应量 1,000,000,000，官方文档没有写上限，所以上限记为未核实。"
+  },
+  "dogecoin": {
+   "en": "The 100 billion DOGE limit in the code applies to a single output, not to total supply, which CoinGecko shows at about 157 billion; the block reward code calls the 10,000 DOGE reward per block constant inflation.",
+   "zh": "代码里 1000 亿 DOGE 的限制只针对单笔输出，不是总量上限，CoinGecko 显示总量已约 1570 亿；区块奖励代码把每块 10,000 DOGE 的奖励称为「持续通胀」。"
+  },
+  "starknet": {
+   "en": "The docs describe minting with no end date and state no maximum; CoinGecko also shows no maximum, with about 10.2 billion in total supply.",
+   "zh": "文档描述的增发没有终点，也没写上限；CoinGecko 同样没有最大供应量，总量约 102 亿。"
+  },
+  "ethereum-classic": {
+   "en": "210.7 million is the upper bound stated in ECIP-1017, which assumes two uncle blocks in every block; it is not a fixed number in the code.",
+   "zh": "2.107 亿是 ECIP-1017 给出的上界（假设每个区块都带两个叔块），不是代码里写死的数。"
+  },
+  "dash": {
+   "en": "No hard cap is stated: the docs project a total of 17.74 to 18.92 million, and the 21 million in the code is only a validity check.",
+   "zh": "没有找到明确的总量上限：文档预计总量在 1774 万到 1892 万之间，代码里的 2100 万只是校验用的界限。"
+  },
+  "kaspa": {
+   "en": "The often-quoted 28.7 billion was not found on an official page; the 29 billion KAS limit in the code applies to a single transaction amount.",
+   "zh": "常见的「287 亿」没有在官方页面上找到；代码里 290 亿 KAS 的限制只针对单笔交易金额。"
+  },
+  "beldex": {
+   "en": "The project's docs state no maximum supply; CoinGecko also shows none, with about 9.94 billion in total supply.",
+   "zh": "项目文档没有写最大供应量；CoinGecko 同样没有，总量约 99.4 亿。"
+  },
+  "near": {
+   "en": "Older NEAR documents cite 5% inflation; the current mainnet configuration sets at most 2.5% a year. News reports say a proposal to lower the ceiling to 1.6% (HSP-029) was approved in November 2026; it needs a protocol upgrade before it applies.",
+   "zh": "较早的 NEAR 文档写的是 5% 通胀；现行主网配置是每年最多 2.5%。据媒体报道，把上限降到 1.6% 的提案（HSP-029）已于 2026 年 11 月通过，要等协议升级后才生效。"
+  },
+  "cosmos": {
+   "en": "The inflation range of 7% to 10% comes from the chain's current on-chain parameters.",
+   "zh": "7% 到 10% 的通胀范围取自链上当前参数。"
+  },
+  "stellar": {
+   "en": "Stellar's docs say about 50 billion; its official supply page lists 50,001,786,839.91, and CoinGecko shows 50,001,786,837.",
+   "zh": "Stellar 文档写的是约 500 亿；官方供应量页面列出 50,001,786,839.91，CoinGecko 显示 50,001,786,837。"
+  },
+  "cronos": {
+   "en": "CoinGecko shows a maximum supply of 100 billion; the Cronos docs state no maximum.",
+   "zh": "CoinGecko 显示最大供应量 1000 亿，Cronos 文档没有写上限。"
+  },
+  "mantle": {
+   "en": "CoinGecko's 6.22 billion is not a cap: the project's docs state there is no hard cap, and the token contract lets its owner mint up to 2% a year (switched off for now).",
+   "zh": "CoinGecko 上的 62.2 亿不是上限：项目文档写明没有硬上限，代币合约允许所有者每年增发最多 2%（目前关闭）。"
+  },
+  "gate-layer": {
+   "en": "CoinGecko shows a maximum supply of 142.6 million GT; the official docs state none.",
+   "zh": "CoinGecko 显示 GT 最大供应量 1.426 亿，官方文档没有写。"
+  },
+  "x-layer": {
+   "en": "Burning is left unverified: the same OKX announcement says OKB sent to a burn address is destroyed and also that the burn functions were removed, and no statement on burning layer 2 fees was found.",
+   "zh": "销毁记为未核实：同一份 OKX 公告既说转到销毁地址的 OKB 会被销毁，又说销毁功能已移除；也没有找到关于二层手续费销毁的说法。"
+  },
+  "bitway": {
+   "en": "CoinGecko shows 10 billion BTW; the chain's genesis holds about 1.04 billion and a live node reported about 1.12 billion, with no cap on inflation. The official BTW page describes BTW as a BEP20/ERC20 token, so how it relates to the native coin is unclear.",
+   "zh": "CoinGecko 显示 100 亿 BTW；链的创世数据约 10.4 亿，运行中的节点报告约 11.2 亿，通胀没有上限。官方 BTW 页面把它写成 BEP20/ERC20 代币，它和原生币的关系不清楚。"
+  },
+  "qorechain": {
+   "en": "CoinGecko shows 5.01 billion; the project's README states there is no maximum supply, and this page follows the README.",
+   "zh": "CoinGecko 显示 50.1 亿；项目说明文件写明没有最大供应量，本页以说明文件为准。"
+  },
+  "minima": {
+   "en": "Burning is left unverified: the whitepaper describes a burn that users choose to make, not a standing protocol rule.",
+   "zh": "销毁记为未核实：白皮书描述的是用户自愿的销毁，不是协议的固定规则。"
+  },
+  "flare": {
+   "en": "FIP.16 changes are rolled out in phases (some need a hard fork); the page lists the 3% rate as a target, so the live rate may still be 5%.",
+   "zh": "FIP.16 的改动分阶段生效（部分需要硬分叉）；页面把 3% 写成目标，所以当前实际的发行率可能仍是 5%。"
+  },
+  "vechain": {
+   "en": "The vechain/docs repository was last updated in 2022 and still calls the consensus proof of authority; the thor node code and docs describe the newer staking-based validator set. The fee split after Hayabusa was not re-verified.",
+   "zh": "vechain/docs 仓库最后更新于 2022 年，仍把共识称为权威证明；thor 节点代码和文档描述的是较新的、基于质押的验证者集合。Hayabusa 之后的手续费分配没有重新核实。"
+  },
+  "aptos": {
+   "en": "No maximum supply is stated on the Aptos pages we read, so supply_cap is left empty rather than confirmed as none.",
+   "zh": "我们读到的 Aptos 页面没有写最大供应量，所以供应上限留空，不代表确认没有上限。"
+  },
+  "terra-classic": {
+   "en": "Chain parameters were read from a community node (publicnode), not an official endpoint; parameters can change by governance.",
+   "zh": "链参数读自社区节点（publicnode），不是官方接口；参数可以经治理修改。"
+  },
+  "tezos": {
+   "en": "The docs read are the development (alpha) protocol pages, which may differ from the protocol live on mainnet.",
+   "zh": "读到的是开发中（alpha）协议的文档，可能和主网上正在运行的协议不同。"
+  },
+  "plasma": {
+   "en": "The docs say inflation is not live yet, so the current supply may equal the initial 10 billion; the schedule is a plan that validators can later change by vote.",
+   "zh": "文档说通胀尚未开启，所以当前供应量可能仍等于初始的 100 亿；发行计划是一份方案，之后验证者可以投票修改。"
+  },
+  "gnosis": {
+   "en": "GNO secures consensus but fees are paid in xDAI; the burn field describes the xDAI base fee.",
+   "zh": "GNO 用于共识质押，但手续费用 xDAI 支付；销毁一项说的是 xDAI 的基础费用。"
+  },
+  "stable": {
+   "en": "Gas is paid in USDT0, so STABLE is listed for staking and consensus only.",
+   "zh": "Gas 用 USDT0 支付，所以 STABLE 只列质押和共识用途。"
+  },
+  "fetch-ai": {
+   "en": "FET also exists as an ERC-20 token on Ethereum; this entry covers the native afet coin of the Fetch.ai mainnet. Gas payment in afet was confirmed from a mainnet transaction fee (15000000afet) and the chain registry, not from a documentation sentence.",
+   "zh": "FET 在以太坊上也有 ERC-20 代币；这一条说的是 Fetch.ai 主网的原生币 afet。用 afet 付 gas 是从一笔主网交易的手续费（15000000afet）和链注册表确认的，不是来自文档里的一句话。"
+  },
+  "kite-2": {
+   "en": "The tokenomics page was written before mainnet and describes some utility as planned; mainnet itself is confirmed live by the public RPC and the mainnet information page.",
+   "zh": "代币经济页写于主网上线之前，部分用途写的是计划；主网本身已由公开 RPC 和主网信息页确认上线。"
+  }
+ }
+}

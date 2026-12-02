@@ -1,11 +1,68 @@
 # Changelog
 
+Each release opens with a short summary; the details follow.
+
+## 0.6.0 — December 2, 2026
+
+**In short**
+- Two reference pages: who designed the post-quantum signature schemes NIST received (search by name), and an official timeline of standards, deadlines and warnings to 2035.
+- Each chain in the table carries consensus, issuance and burn tags that filter it; chain pages add the supply cap, each value with its source. Coin icons come from each project's own files.
+- The table now comes right after the first screen, and the header menu has four groups: Tracker, Updates, Research and About.
+- Every chain page has three sentences for holders and a rating history; About and Disclaimer pages, one "data as of" date for the site, and contact through GitHub only.
+- Quantum attention (/attention/): posts on X per week about the quantum threat to crypto and about post-quantum cryptography, counted every day since 2018 from X’s official counts, by language. The headline gives the last 7 days against the 7 before, the 52-week average and every week since 2018; the peaks list what happened at the same time, each with its primary source and quote; four flagged weeks (spam, or a jump with no matching news) are striped and left out of the baseline, rank and peaks. Downloads (CSV, JSON), a chart to embed with the credit printed on it, the cleaning notes and the full query. The home page links it with the last 7 days.
+- Notes (/notes/), written only when something big happens: the first asks whether the lattice papers of 30 November 2026 break ML-DSA. Each weekly issue now has its own page (/changes/YYYY-MM-DD/), which the RSS feed links to.
+- Phone first: the home page fits in about seven phone screens, every control is at least 44 pixels tall, filters open in a sheet, and the stage colours keep their contrast in both themes.
+- Share, cite and check: every chart and chain page has "Download image" (PNG and SVG, with our credit, the data version, a chart ID and the logo printed at the bottom) and "Copy citation" (one line, APA, BibTeX). Each chain page shares its own card. A chart ID such as v0.5-C03 opens the original at `/v/0.5/#C03`; "Check a chart" in the footer looks one up.
+- New pages: how we rate the hard cases, how to use our data, and a weekly changes page with an RSS feed. A glossary explains 22 terms the first time each appears on a page.
+- Data, charts and text are under CC BY 4.0 again from 0.6.0, with the credit line "Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)": any use, commercial use included, needs no permission. 0.5.x stays CC BY-NC 4.0 with its two additional permissions. No stage changed.
+- Coverage grows from 68 to 103 chains: the market-cap cut-off moves from the CoinGecko top 100 to the top 200 (one setting, `TOP_N` in `scripts/rank.py`), and post-quantum projects found through the sweep and on X are added (Genoryn, Neptune Privacy, KVANTA5, Mercatura, Asentum, Retium).
+- One set of words site-wide: every chain is a chain that needs upgrading, a post-quantum native chain, or a pre-mainnet project, decided by two facts only (is there a mainnet, and did it start with post-quantum signatures by default). The home page opens with what the site is for, a headline that names both kinds, two entry cards and four values; the table groups and filters by category; each chart says which chains it covers.
+- 30 more posts on X, checked the same way as before; the edge-cases page adds the category rules, chains with "quantum" in the name but unchanged signatures, and the lattice papers of 2026-11-30 (no stage changes).
+- For people who build on the data: an OpenAPI 3.1 description and a JSON Schema of the chain file, SHA-256 checksums of every data file, and an "Integration help" issue form answered within 2 days.
+
+**Details**
+- `data/nist-signature-people.json` and `data/authority-timeline.json` (with Chinese labels in `*-labels.json`) feed the designers page and the official timeline page. `scripts/official_watch.py` looks for new official documents weekly and files them for review; nothing goes live on its own.
+- `data/token-economics.json`: consensus, issuance, burn and supply cap for 97 of the chains, each with verbatim evidence and its address; CoinGecko supply is reference only. Where sources disagree, the chain page shows a short line from `data/token-economics-labels.json`.
+- `data/icons.json` records the file each of the 62 coin icons was copied from; a chain without a clear source from the project shows no icon. The coin search lists matches with icons and works with the keyboard.
+- The header menu groups every page into four dropdowns (one grouped list behind the menu button on narrow screens), and every page is also linked from the footer. The data version sits in the footer's data column.
+- Contact: corrections, listing requests and questions through GitHub Issues (a question form joins the others); security problems through GitHub's private vulnerability reporting. The site lists no email address.
+- `data/holders.json`: three sentences per chain in English and Chinese, written only from that chain's record in `chains.json`. The build stops if a chain is missing one.
+- `data/stage-history.json`: method versions, each chain's first published stage and every stage change since (Kaspa and Cronos, 2026-11-28), with reason and source. The build stops if a history does not end at the current stage. Downloads: `data/stage-history.csv` and `data/method-versions.csv`.
+- The header's main button is now "Check a coin"; GitHub stays in the footer and the menu. The footer shows "Data version v0.5" and "Method v1.0" instead of the full release number.
+- The 404 page shows one language: Chinese under `/zh/`, English elsewhere. `/badges/` now leads to the embed section of the data page. The site serves a `robots.txt` that points to the sitemap, and each chain's sitemap entry carries the newest date behind that page.
+- `scripts/archive.py` renders every home chart and every chain's share card once per data version (headless Chrome via `scripts/site/shots.js`), in English and Chinese, as PNG and SVG, and keeps them with that version's data files in `archive/v/<version>/`. Archived files never change: `archive.py --check` (run in Data checks) fails if one was edited, if the chart data changed without a new data version, or if CITATION.cff disagrees. Raise the version in `data/release.json` and CITATION.cff before archiving changed data.
+- The site serves each archive at `/v/<version>/` (and `/zh/v/<version>/`), links "Download image" and the chain share cards (og:image, `-zh` for Chinese pages) to the current version, and `/verify/` opens a chart ID. The home, data and method pages show the same three citation formats as the buttons; CITATION.cff gains a preferred citation.
+- The single "data as of" date appears under the header of every page, with the network check date beside it; the method page explains each date.
+- `data/glossary.json` holds the 22 terms (English and Chinese); `data/pages/*.json` holds the text pages, which join the menu, footer, sitemap and llms.txt on their own.
+- `scripts/lang_purity.py` also checks share metadata: each page's og:image and twitter:image are the card of its own language and exist in the site, and og:image:alt reads in the page's language.
+- A chain without an icon file shows its first letter in a neutral disc, the same size as an icon.
+- License: CC BY 4.0 from 0.6.0 (`LICENSES/CC-BY-4.0.txt`); the two additional permissions and the "Used by" registration go, since CC BY already allows commercial use. The credit line is the requested manner of attribution under section 3(a); a "Used by" issue is now an optional invitation. `LICENSE`, `CITATION.cff`, both READMEs, `/use/`, the data page, the API index, the OpenAPI file, chart footers and the `license` block of `chains.json`, `sources.json` and `network.json` say the same. No stage or data value changed.
+- `category` (needs_upgrade, native, pre_mainnet) joins the JSON API, `chains.csv`, `llms.txt` and the chart data; it is computed from `kind` and `network_status`. The old `group` field stays, marked as old, so nothing that reads it breaks.
+- `TOP_N = 200` in `scripts/rank.py` is the only market-cap cut-off: `rank.py`, `validate.py`, the home page, the share image and `llms.txt` all read it. `validate.py` fails when a top-200 coin is neither tracked nor in `not_listed` with a reason.
+- The patrol reads endpoints that give microsecond times (`time_fmt` "us"), POST queries in custom steps, the `cosmos-rest` preset, and endpoints with a block count but no block time (`height_only`: two reads two minutes apart; no rise means could not check, never stopped).
+- A coin whose name is written in Chinese (币安人生) carries `name_en` for English pages.
+- `data/openapi.json` (OpenAPI 3.1; the build sets `info.version` to the release) and `data/schema/chain-v1.json` (JSON Schema 2020-12) are served under `/data/`. The build checks every `data/chains/{id}.json` against the schema (`scripts/schema_check.py`, standard library only) and stops on a mismatch, so CI goes red before people's code breaks.
+- Data version 0.6 (`data/release.json`, `CITATION.cff`, `info.version` of the OpenAPI file): its charts and chain share cards are archived at `archive/v/0.6/`. The 35 chains added in this release carry their own first-published entry (0.6.0) in `data/stage-history.json`.
+- `data/SHA256SUMS` lists the SHA-256 of every file under `/data/` on each build, and each archive at `/v/<version>/` carries its own `SHA256SUMS`; `/use/` says how to check a download.
+- New issue form "Integration help" (`.github/ISSUE_TEMPLATE/integration.yml`): what you are doing, which address, expected and actual result, code or error. The triage bot answers it with the 2-day promise, the OpenAPI and schema links and a check of the address given, and tags it `integration`. It is linked from the data page, `/use/`, the footer and `llms.txt`, which also lists the OpenAPI, schema and checksum files.
+- The coin search and the signature-designers search match full pinyin, initials and near misses, and say so when nothing matches, with the closest names.
+- On phones the stage chart folds to its title like the other charts (its bar is also in the first entry card), and the category line under each table heading sits behind its ⓘ.
+
 ## 0.5.0 — November 27, 2026
+
+**In short**
+- A stage tracker website in English and Chinese: every chain rated 0 to 5 against primary sources, with its own page, a home table with filters, charts and a method page.
+- Coverage: every CoinGecko top-100 coin with its own network, plus older chains with a mainnet opt-in and post-quantum native projects.
+- A weekly network patrol, posts on X as claims that never set a stage, and a data page with a JSON API, badges and cards.
+- Data, charts and text move to CC BY-NC 4.0 with free commercial use on conditions; scripts stay MIT.
+- Stage changes on 2026-11-28: Kaspa and Cronos move from 0 to 1.
+
+**Details**
 
 - **License.** From this version, the data, charts and text are under CC BY-NC 4.0 with an additional permission: commercial use is free when every screen that uses the data shows the credit with both links (or the official badge or card), shows the check date and updates at least weekly, and is registered in a "Used by" issue. Scripts stay MIT. Versions up to 0.4.0 stay under CC BY 4.0. `LICENSE`, `CITATION.cff`, both READMEs, the website and a `license` block at the top of `chains.json`, `sources.json` and `network.json` say the same.
 - **Data, API and embeds.** A data page lists the files, documents a JSON API (`data/chains/index.json` and one file per chain, schema `post-quantum-blockchains/chain@1`, with every field explained), and offers a live badge and a 360 × 112 card for every chain in English and Chinese, with one-click copy. Badges and cards are rebuilt from the data on every build and carry the credit. Charts and figures cite "this site's data (each entry links its primary source)" and link to the data page instead of naming a file.
 - **Algorithm map by NIST family.** Rows are NIST's mathematical families (lattice, hash-based, multivariate, code-based, isogeny, MPC-in-the-Head, symmetric); colour is NIST status: final standard (FIPS 204 and 205, 2024-08-13), selected with the standard in development (FN-DSA, FIPS 206), stateful hash-based standard (SP 800-208, 2020-10-29), candidate in round 3 of the additional signatures (8 candidates; NIST expects the round to take about two years), dropped by NIST after round 3 (Rainbow, 2022: all submitted parameter sets below target, the SL1 parameters practically broken), publicly broken at every parameter set (none on the map), or not submitted to NIST. Variants have a dashed outline. Raqcoin's Rainbow and UOV keys sit under multivariate. The method page adds a NIST status table with its sources.
-- **Search.** The table search and "Check a coin" ignore case, spaces and hyphens, match aliases (BNB Chain, BSC and 币安链; Polygon, MATIC and POL; TON and Toncoin), the pinyin initials of Chinese names (ggb for 狗狗币) and names with one wrong letter (two from eight letters), and suggest the nearest names instead of an empty result.
+- **Search.** The table search and "Check a coin" ignore case, spaces and hyphens, match aliases (BNB Chain, BSC and 币安链; Polygon, MATIC and POL; TON and Toncoin), the full pinyin and the initials of Chinese names (gougoubi and ggb for 狗狗币; `validate.py` requires both) and names with one wrong letter (two from eight letters), and suggest the nearest names instead of an empty result; with no match, the "Check a coin" list says so, offers the three nearest names and links to the listing request, as the table does. The signature-designer search follows the same rules, also matching ü/ue, ö/oe, ä/ae and ß/ss, and offers the three nearest names when nothing matches.
 - **Chinese names.** 18 chains get the names mainland China market sites use (比特币, 以太坊, 瑞波币, 波场, 莱特币, 狗狗币, 门罗币, 大零币, 艾达币 and others); brand names without a common Chinese name stay as they are. Chinese pages show "name + ticker" in the coin list. `scripts/lang_purity.py` runs in CI: English pages must have no Chinese, and Chinese pages may use Latin script only for names, tickers, standards and other proper nouns.
 - **Home page.** The first screen keeps the answer, one line, "Check a coin" and three figures, each with its definition behind an ⓘ; how the home page numbers are counted is a section of the method page. The stage chart lists only stages that have chains, and the chain page keeps the badge and card code behind one button for project teams. Filters are lighter, with counts as small badges, and only scope and stage show until "More filters" is opened. Every list that expands folds back to where the reader was, and Back from a chain page restores the filters, "show all" and the scroll position. "Submit a project" sits on the home, method and data pages.
 - **X posts.** `x_talk` (dated posts by people or official accounts with a public identity, with their role around the chain, the post's type (plan or timeline, proposal, release, research or statement), a one-sentence summary in each language, the link and the day we opened it), with validation. They show on chain pages (the three newest, the rest behind "Show more") and on the weekly changes page, as claims that never set a stage, and only when there is checked data. Questions from ordinary holders are not published.
@@ -35,6 +92,13 @@
 - Five source links that no longer open, or close the connection for automated clients, now point to archived copies of the same pages: Abelian milestones, the Neptune Cash genesis block and three Cellframe pages.
 
 ## 0.4.0 — November 27, 2026
+
+**In short**
+- The repository becomes a maintained map instead of an October 23 snapshot.
+- Charts and README summaries are drawn from the data, and CI fails when they fall out of date.
+- Listed projects can show a badge that links back to their entry.
+
+**Details**
 
 - The repository is now a continuously maintained map rather than an October 23 snapshot. The READMEs open with what it is, separate chains and projects from resources, and state what gets listed and how quickly submissions are reviewed (within 7 days).
 - Both charts are now drawn from the data by `scripts/charts.py` as SVG, with a "data as of" date: a deployment timeline and an algorithm map with a log-scale size comparison. They replace the hand-drawn October 23 PNGs, which remain in the git history.

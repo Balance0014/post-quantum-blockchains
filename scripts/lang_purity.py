@@ -28,26 +28,33 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Names a Chinese page may use as they are. Case-sensitive: "PR" passes, "pr" does not.
 ALLOWED = set('''
-AI API CSV Balance Zhao Pages meme JSON JSONL HTML SVG PNG Markdown README UTC X GitHub Discussions Issues CC BY NC MIT BibTeX CFF
-NIST FIPS SP IETF RFC ISO IR CNSA NSA BSI ANSSI ETSI QR
+AI API CSV Balance Zhao Pages meme JSON JSONL HTML SVG PNG Markdown README UTC X GitHub Discussions Issues CC BY NC MIT BibTeX CFF RSS
+NIST FIPS SP IETF RFC ISO IR CNSA NSA PQC BSI ANSSI ETSI QR
 ML DSA KEM SLH FN Falcon Dilithium CRYSTALS Kyber SPHINCS SHA SHA2 SHA3 SHAKE XMSS XMSSMT MT LMS HSS LM OTS WOTS
 UOV MAYO SNOVA QR-UOV Rainbow SQIsign FAEST MQOM SDitH HAWK CROSS LESS Mirath PERK RYDE BLISS NTRU qTESLA Picnic
-ePrint Beullens Hess q Gitea SIDH SIKE
+ePrint Beullens Hess q Gitea SIDH SIKE Shor LICENSE APA BibTeX PNG SVG
 ECDSA EdDSA Ed25519 Ed448 Schnorr BLS secp256k1 secp256r1 P256 Curve25519 RSA ElGamal ZK STARK SNARK zk
 PoW PoS DPoS PoX BFT KES VRF Rollup OP Stack L1 L2 EVM WASM VM SDK CLI RPC P2P UTXO DeFi NFT
 BIP EIP ERC BEP ZIP CIP CPS LIP DIP KIP XIP AIP ACP HIP SIP PiRC TIP CHIP SIMD MIP FLIP PR
 CoinGecko
+DAC Qubitcoin Fhenix CIRG Cloudflare Anthropic Lean Module LWE
+OpenAPI Schema macOS Web Analytics cookie HMAC
+KOL
 '''.split())
 CJK = re.compile(r'[㐀-鿿豈-﫿]')
 LATIN = re.compile(r"[A-Za-z][A-Za-z0-9]*")
 # Stripped before looking for words: links, hosts, paths, handles, colours, numbers with units, parameter names.
 NOISE = [re.compile(p) for p in (
-    r'https?://\S+', r'\b[\w-]+(?:\.[\w-]+)+(?:/\S*)?', r'(?:^|\s)/\S+', r'\S+/\S+', r'@\w+', r'#[0-9a-fA-F]{3,8}\b',
+    r'https?://\S+', r'\S+/\S+', r'\b[\w-]+(?:\.[\w-]+)+(?:/\S*)?', r'(?:^|\s)/\S+', r'@\w+',  # paths before file names r'#[0-9a-fA-F]{3,8}\b',
     r'\b\w*_\w*\b', r'\[bot\]', r'\b0x[0-9a-fA-F]+\b')]
 SKIP_TAGS = {'script', 'style', 'pre', 'code', 'kbd', 'samp', 'svg', 'template', 'noscript'}
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 TEXT_ATTRS = ('data-def', 'data-title', 'data-tip', 'aria-label', 'placeholder', 'title', 'alt')
-META_TEXT = {'description', 'og:title', 'og:description', 'twitter:title', 'twitter:description'}
+META_TEXT = {'description', 'og:title', 'og:description', 'og:image:alt', 'twitter:title', 'twitter:description', 'twitter:image:alt'}
+# what a shared link shows: the card image and locale must be the page's language too (an English post once showed the
+# English card under a Chinese title, because both languages used one image and nothing checked it)
+SHARE_IMAGE = {'en': re.compile(r'/og\.png$|/[^/]+(?<!-zh)\.png$'), 'zh': re.compile(r'-zh\.png$')}
+SHARE_LOCALE = {'en': 'en_US', 'zh': 'zh_CN'}
 # Chinese punctuation is full width and carries its own space: a half-width space after it shows as a gap.
 ZH_PUNCT = '。，：；！？、'
 ZH_GAP = re.compile(f'[{ZH_PUNCT}] ')
@@ -63,6 +70,7 @@ class Reader(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.page_lang, self.stack, self.out = page_lang, [], []
         self.prev, self.gaps = '', []  # the text just before, across inline tags; spaces after Chinese punctuation
+        self.share = {}  # og:image, twitter:image, og:locale and <html lang>
 
     def skipping(self):
         return any(s[1] for s in self.stack)
@@ -70,9 +78,14 @@ class Reader(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag == 'meta':
-            if (a.get('name') or a.get('property')) in META_TEXT and a.get('content') and not self.skipping():
+            key = a.get('name') or a.get('property')
+            if key in META_TEXT and a.get('content') and not self.skipping():
                 self.out.append(('meta', a['content']))
+            if key in ('og:image', 'twitter:image', 'og:locale', 'og:title', 'og:image:alt', 'description'):
+                self.share[key] = a.get('content') or ''
             return
+        if tag == 'html':
+            self.share['lang'] = a.get('lang') or ''
         lang = a.get('lang')
         other = bool(lang) and not lang.lower().startswith(self.page_lang)
         href = a.get('href') or ''
@@ -128,6 +141,12 @@ def data_names():
     for c in json.loads((ROOT / 'data/market_cap.json').read_text(encoding='utf-8'))['coins']:
         names.update(LATIN.findall(f"{c['name']} {c['symbol']}"))
 
+    # signature schemes submitted to NIST, by name
+    p = ROOT / 'data/nist-signature-people.json'
+    if p.exists():
+        for a in json.loads(p.read_text(encoding='utf-8'))['algorithms']:
+            names.update(LATIN.findall(a['name']))
+
     def walk(o, key=''):
         if isinstance(o, dict):
             for k, v in o.items():
@@ -142,11 +161,45 @@ def data_names():
                 zh_words.update(words(o))
             else:
                 en_words.update(LATIN.findall(o))
-    for f in ('chains.json', 'network.json', 'sources.json', 'release.json', 'projects.json'):
+    for f in ('chains.json', 'network.json', 'sources.json', 'release.json', 'projects.json',
+              # the reference pages: NIST's signature submissions, official documents and their Chinese labels
+              'nist-signature-people.json', 'nist-signature-labels.json', 'authority-timeline.json', 'authority-timeline-labels.json', 'authority-deadlines.json',
+              'token-economics.json', 'token-economics-labels.json',
+              # the attention page: events at the peaks and the cleaning note
+              'attention/events.json', 'attention/flags.json', 'attention/summary.json'):
         p = ROOT / 'data' / f
         if p.exists():
             walk(json.loads(p.read_text(encoding='utf-8')))
     return names | (zh_words & en_words)
+
+
+def share_errors(rel, lang, sh, site):
+    """A page's share card: an image of its own language that exists in the site, the same image for X, its locale."""
+    if not any(k in sh for k in ('og:title', 'og:image', 'twitter:image')):
+        return []  # not a page meant to be shared (badge gallery, verification file)
+    out = []
+    if not sh.get('lang', '').lower().startswith(lang):
+        out.append(f'{rel}: <html lang="{sh.get("lang")}"> on a {lang} page')
+    if 'og:image' not in sh:
+        return out + [f'{rel}: og:title but no og:image']
+    img = sh.get('og:image', '')
+    if sh.get('twitter:image') != img:
+        out.append(f'{rel}: twitter:image {sh.get("twitter:image")} is not og:image {img}')
+    if not SHARE_IMAGE[lang].search(img):
+        out.append(f'{rel}: share image {img} is not the {lang} card')
+    m = re.search(r'/post-quantum-blockchains/(.+)$', img)
+    if not m or not (site / m.group(1)).exists():
+        out.append(f'{rel}: share image {img} is not in the site')
+    if sh.get('og:locale') != SHARE_LOCALE[lang]:
+        out.append(f'{rel}: og:locale {sh.get("og:locale")} on a {lang} page')
+    # a chain page's card carries the chain's own date, the one its first sentence gives ("sources checked" / 出处核对于);
+    # until the version's cards are rendered the page shares the site card, which has no chain date
+    if '/chains/' in '/' + rel and '/cards/' in img:
+        said = re.search(r'(?:sources checked|出处核对于) (\d{4}-\d{2}-\d{2})', sh.get('description', ''))
+        alt = re.search(r'(?:Sources checked|出处核对于) (\d{4}-\d{2}-\d{2})', sh.get('og:image:alt', ''))
+        if not said or not alt or said.group(1) != alt.group(1):
+            out.append(f'{rel}: og:image:alt date {alt and alt.group(1)} is not the page\'s sources-checked date {said and said.group(1)}')
+    return out
 
 
 def check(site):
@@ -158,6 +211,7 @@ def check(site):
         r = Reader('zh' if zh else 'en')
         r.feed(p.read_text(encoding='utf-8'))
         seen = set()
+        errors += share_errors(rel, 'zh' if zh else 'en', r.share, site)
         if zh:
             errors += [f'{rel}: half-width space after Chinese punctuation: {g[:80]}' for g in dict.fromkeys(r.gaps)]
         for where, text in r.out:

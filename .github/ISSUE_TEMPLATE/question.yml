@@ -1,0 +1,12 @@
+name: Ask a question
+description: A question about the data, a rating or how the site works. Answers stay public. For a security problem with the site or the data pipeline, use private reporting instead (Security tab, Report a vulnerability).
+title: "Question: "
+labels: ["question"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: If it is about one chain or one value, name it or paste the page address.
+    validations:
+      required: true

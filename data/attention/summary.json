@@ -1,0 +1,63 @@
+{
+ "about": "The figures the page, the home card, the chart images and llms.txt read. last7, yearly and data_through are rewritten by scripts/attention.py from x_daily.json and checked in CI; cleaning, query_note, flag_text, peak_rule and rank_rule come from the content owner and are shown as written.",
+ "data_through": "2026-12-01",
+ "first_day": "2018-01-01",
+ "last7": {
+  "from": "2026-11-25",
+  "to": "2026-12-01",
+  "all": 54292,
+  "en": 44943,
+  "zh": 4652,
+  "other": 4697,
+  "vs_prev7_pct": 225.0,
+  "vs_52w_avg_x": 2.02,
+  "vs_base8_x": 1.55,
+  "rank_among_weeks": 2,
+  "weeks_ranked": 461
+ },
+ "yearly": {
+  "2018": 59443,
+  "2019": 86630,
+  "2020": 77090,
+  "2021": 92195,
+  "2022": 90420,
+  "2023": 92874,
+  "2024": 337623,
+  "2025": 806705,
+  "2026": 1308298
+ },
+ "cleaning": {
+  "qldb_removed": 1414,
+  "ai_only_removed": 2701,
+  "flagged_weeks": [
+   "2020-08-31",
+   "2020-09-07",
+   "2020-11-23",
+   "2021-11-01"
+  ],
+  "zh": "已剔除 AWS「Quantum Ledger Database」产品名误伤的 1414 条（2018-11 至 2019-01，按天实测）；已剔除只因查询里 AI 那一句命中、全文没有任何量子词的 2701 条（2026-10-01 起按天实测，之前每月只有几十条，未剔除）；2020 年 3 周日语投资推广刷屏、2021-11-01 那周没找到对应新闻，这 4 周不改数、标注，不计入基线和排名。",
+  "en": "Removed 1414 posts that matched only because of the AWS \"Quantum Ledger Database\" product name (Nov 2018–Jan 2019, measured per day). Removed 2701 posts that matched only the query's AI clause and contain no quantum term at all (measured per day from 1 Oct 2026; earlier, a few dozen a month, not removed). Three weeks of Japanese-language investment-promotion spam in 2020, and the week of 2021-11-01 (no matching news found), are kept but flagged and excluded from the baseline and rank."
+ },
+ "query_note": {
+  "zh": "查询 v3，一条查询用于全部历史，2026-12-02 从 2018 年起整段重拉（X 接口 counts/all，按天）。排除 \"quantum ai\" 等词，是因为同名的交易机器人和骗局品牌会刷屏。删掉的帖不再计数，旧数会随时间略降。",
+  "en": "Query v3: one query for the whole history, re-pulled from 2018 on 2 Dec 2026 (X API counts/all, per day). \"quantum ai\" and similar names are excluded because trading-bot and scam brands with those names flood results. Deleted posts drop out of the counts, so older numbers can fall slightly over time."
+ },
+ "flag_text": {
+  "jp_promo": {
+   "zh": "日语投资推广刷屏，不计入基线和排名",
+   "en": "Japanese-language investment promotion spam; excluded from the baseline and the rank"
+  },
+  "unexplained": {
+   "zh": "原因未查明：没找到对应的新闻；不计入基线和排名",
+   "en": "Cause not identified: no matching news found; excluded from the baseline and the rank"
+  }
+ },
+ "peak_rule": {
+  "zh": "某周讨论量 ≥ 前 8 个正常周中位数的 2 倍，且 ≥ 1，500 条",
+  "en": "a week with at least 2x the median of the previous 8 normal weeks and at least 1,500 posts"
+ },
+ "rank_rule": {
+  "zh": "按周讨论量从高到低排，只算完整的周，不算标注的刷屏周",
+  "en": "weeks ranked by post count; complete weeks only; flagged spam weeks excluded"
+ }
+}

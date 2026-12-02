@@ -1,0 +1,548 @@
+{
+ "checked_at": "2026-12-02",
+ "scope_note": "Every quote was machine-checked as a verbatim substring of the text fetched from the listed official source (field quote_verified_in_fetched_source). Entries are sorted by date. The NSA CNSA 2.0 year-by-year table was read from the advisory PDF (Ver. 1.0, Sep 2022) and checked verbatim.",
+ "entries": [
+  {
+   "date": "2022-05-04",
+   "body": "The White House",
+   "title": "National Security Memorandum on Promoting United States Leadership in Quantum Computing While Mitigating Risks to Vulnerable Cryptographic Systems (NSM-10)",
+   "url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2022/05/04/national-security-memorandum-on-promoting-united-states-leadership-in-quantum-computing-while-mitigating-risks-to-vulnerable-cryptographic-systems/",
+   "quote": "with the goal of mitigating as much of the quantum risk as is feasible by 2035",
+   "summary_en": "Sets 2035 as the goal for mitigating as much quantum risk as is feasible in cryptographic systems.",
+   "summary_zh": "设定目标：到 2035 年，尽可能降低密码系统面临的量子风险。",
+   "category": "deadline",
+   "deadline_years": [
+    2035
+   ],
+   "note": "Document is on the archived Biden-era White House site (bidenwhitehouse.archives.gov).",
+   "quote_words": 16,
+   "quote_verified_in_fetched_source": true
+  },
+  {
+   "date": "2022-09-07",
+   "body": "National Security Agency (NSA)",
+   "title": "NSA Releases Future Quantum-Resistant (QR) Algorithm Requirements for National Security Systems",
+   "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/3148990/nsa-releases-future-quantum-resistant-qr-algorithm-requirements-for-national-se/",
+   "quote": "now is the time to plan, prepare and budget for a transition to QR algorithms",
+   "summary_en": "Announces CNSA 2.0 for US national security systems: software and firmware signing should prefer the new quantum-resistant algorithms by 2025 and use them exclusively by 2030; the whole transition is to be complete by 2035.",
+   "summary_zh": "NSA 公布 CNSA 2.0（美国国家安全系统用的算法清单）：软件和固件签名 2025 年起优先用新的抗量子算法、2030 年起只用新算法；整体迁移 2035 年完成。",
+   "category": "deadline",
+   "deadline_years": [
+    2025,
+    2026,
+    2027,
+    2030,
+    2033,
+    2035
+   ],
+   "note": "Year-by-year table read from the advisory PDF (Ver. 1.0, Sep 2022) on 2026-12-02 by the editor; each line in 'schedule' is verbatim from the PDF. CNSA 2.0 binds US national security systems, not public blockchains; it is shown as the clearest official signal of how fast signatures are expected to move.",
+   "quote_words": 15,
+   "quote_verified_in_fetched_source": true,
+   "advisory_pdf": "https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF",
+   "advisory_version": "PP-22-1338, SEP 2022 Ver. 1.0",
+   "schedule": [
+    {
+     "category": "Software and firmware signing",
+     "as_stated": "begin transitioning immediately, support and prefer CNSA 2.0 by 2025, and exclusively use CNSA 2.0 by 2030."
+    },
+    {
+     "category": "Web browsers/servers and cloud services",
+     "as_stated": "support and prefer CNSA 2.0 by 2025, and exclusively use CNSA 2.0 by 2033 (footnote: hybrid may be allowed)"
+    },
+    {
+     "category": "Traditional networking equipment (e.g., virtual private networks, routers)",
+     "as_stated": "support and prefer CNSA 2.0 by 2026, and exclusively use CNSA 2.0 by 2030."
+    },
+    {
+     "category": "Operating systems",
+     "as_stated": "support and prefer CNSA 2.0 by 2027, and exclusively use CNSA 2.0 by 2033."
+    },
+    {
+     "category": "Niche equipment (e.g., constrained devices, large public-key infrastructure systems)",
+     "as_stated": "support and prefer CNSA 2.0 by 2030, and exclusively use CNSA 2.0 by 2033."
+    },
+    {
+     "category": "Custom applications and legacy equipment",
+     "as_stated": "update or replace by 2033."
+    }
+   ],
+   "schedule_quote": "NSA expects the transition to QR algorithms for NSS to be complete by 2035 in line with NSM-10.",
+   "schedule_verified_in_pdf": true
+  },
+  {
+   "date": "2022-11-18",
+   "body": "Office of Management and Budget (OMB)",
+   "title": "M-23-02, Migrating to Post-Quantum Cryptography",
+   "url": "https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf",
+   "quote": "agencies are directed to submit a prioritized inventory of information systems and assets",
+   "summary_en": "Directs federal agencies to submit a prioritized inventory of systems using quantum-vulnerable cryptography every year until 2035.",
+   "summary_zh": "要求联邦机构每年提交使用易受量子攻击密码的系统清单，持续到 2035 年。",
+   "category": "deadline",
+   "deadline_years": [
+    2023,
+    2035
+   ],
+   "note": "First inventory was due May 4, 2023, then annually until 2035 or until superseded.",
+   "quote_words": 13,
+   "quote_verified_in_fetched_source": true
+  },
+  {
+   "date": "2022-12-21",
+   "body": "U.S. Congress",
+   "title": "Quantum Computing Cybersecurity Preparedness Act (Public Law 117-260)",
+   "url": "https://www.congress.gov/117/plaws/publ260/PLAW-117publ260.pdf",
+   "quote": "adversaries of the United States to steal sensitive encrypted data today using classical computers, and wait until sufficiently powerful quantum systems are available to decrypt it",
+   "summary_en": "Congress finds that adversaries may steal encrypted data now and decrypt it once powerful quantum systems exist.",
+   "summary_zh": "国会在法案中指出：对手可能现在窃取加密数据，等量子系统足够强大后再解密。",
+   "category": "risk-warning",
+   "deadline_years": [],
+   "note": "Statute text (Congress, not the White House).",
+   "quote_words": 26,
+   "quote_verified_in_fetched_source": true
+  },
+  {
+   "date": "2024-08-13",
+   "body": "NIST (U.S. Department of Commerce)",
+   "title": "FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+   "url": "https://csrc.nist.gov/pubs/fips/203/final",
+   "quote": "At present, ML-KEM is believed to be secure, even against adversaries who possess a quantum computer.",
+   "summary_en": "Final standard for ML-KEM, a key-establishment method believed secure against quantum computers.",
+   "summary_zh": "ML-KEM 密钥封装标准定稿，称其被认为即使对拥有量子计算机的对手也安全。",
+   "category": "standard",
+   "deadline_years": [],
+   "note": "CSRC page carries an errata planning note dated 11/17/2025 (a future revision is planned).",
+   "quote_words": 16,
+   "quote_verified_in_fetched_source": true
+  },
+  {
+   "date": "2024-08-13",
+   "body": "NIST (U.S. Department of Commerce)",
+   "title": "FIPS 204, Module-Lattice-Based Digital Signature Standard",
+   "url": "https://csrc.nist.gov/pubs/fips/204/final",
+   "quote": "This standard specifies ML-DSA, a set of algorithms that can be used to generate and verify digital signatures.",
+   "summary_en": "Final standard for ML-DSA, a post-quantum digital signature method.",
+   "summary_zh": "ML-DSA 数字签名标准定稿。",
+   "category": "standard",
+   "deadline_years": [],
+   "note": "CSRC page carries an errata planning note dated 07/31/2026.",
+   "quote_words": 18,
+   "quote_verified_in_fetched_source": true
+  },
+  {
+   "date": "2024-08-13",
+   "body": "NIST (U.S. Department of Commerce)",
+   "title": "FIPS 205, Stateless Hash-Based Digital Signature Standard",
+   "url": "https://csrc.nist.gov/pubs/fips/205/final",
+   "quote": "This standard specifies the stateless hash-based digital signature algorithm (SLH-DSA).",
+   "summary_en": "Final standard for SLH-DSA, a hash-based post-quantum digital signature method.",
+   "summary_zh": "SLH-DSA 基于哈希的数字签名标准定稿。",
+   "category": "standard",
+   "deadline_years": [],
+   "note": "",
+   "quote_words": 10,
+   "quote_verified_in_fetched_source": true
+  },
+  {
+   "date": "2024-08-13",
+   "body": "NIST (U.S. Department of Commerce)",
+   "title": "NIST Releases First 3 Finalized Post-Quantum Encryption Standards",
+   "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards",
+   "quote": "NIST is encouraging computer system administrators to begin transitioning to the new standards as soon as possible.",
+   "summary_en": "NIST releases FIPS 203, 204 and 205 and urges administrators to start transitioning now.",
+   "summary_zh": "NIST 发布 FIPS 203、204、205，并鼓励系统管理员尽快开始迁移。",
+   "category": "standard",
+   "deadline_years": [],
+   "note": "Federal Register notice of the issuance: https://www.federalregister.gov/documents/2024/08/14/2024-17956/announcing-issuance-of-federal-information-processing-standards-fips-fips-203-module-lattice-based",
+   "quote_words": 17,
+   "quote_verified_in_fetched_source": true
+  },
+  {
+   "date": "2024-11-12",
+   "body": "NIST (U.S. Department of Commerce)",
+   "title": "NIST IR 8547 (Initial Public Draft), Transition to Post-Quantum Cryptography Standards",
+   "url": "https://csrc.nist.gov/pubs/ir/8547/ipd",
+   "quote": "Deprecated after 2030 Disallowed after 2035",
+   "summary_en": "Draft timeline table: 112-bit RSA and ECDSA deprecated after 2030; all quantum-vulnerable signatures disallowed after 2035.",
+   "summary_zh": "草案时间表：112 位强度的 RSA 与 ECDSA 2030 年后弃用，所有易受量子攻击的签名 2035 年后禁用。",
+   "category": "deadline",
+   "deadline_years": [
+    2030,
+    2035
+   ],
+   "note": "Draft, superseded by the Oct 2026 final (CSRC: 'Obsoleted on October 27, 2026 by IR 8547'). The draft deprecated only 112-bit parameters after 2030; the final covers all quantum-vulnerable algorithms. Quote is from the draft's Table 2.",
+   "quote_words": 6,
+   "quote_verified_in_fetched_source": true
+  },
+  {
+   "date": "2025-03-11",
+   "body": "NIST (U.S. Department of Commerce)",
+   "title": "NIST IR 8545, Status Report on the Fourth Round of the NIST Post-Quantum Cryptography Standardization Process",
+   "url": "https://csrc.nist.gov/pubs/ir/8545/final",
+   "quote": "The only key-establishment algorithm that will be standardized is HQC",
+   "summary_en": "NIST selects HQC for standardization as a second key-establishment algorithm.",
+   "summary_zh": "NIST 选定 HQC 进入标准化，作为第二种密钥建立算法。",
+   "category": "standard",
+   "deadline_years": [],
+   "note": "Selection date March 11, 2025 per the CSRC PQC project page ('HQC was selected for standardization on March 11, 2025'); the IR page shows 'March 2025'. A FIPS for HQC is 'under development' (NIST IR 8547, Oct 2026); no draft found on csrc.nist.gov. CSRC publication search lists IR 8545 with release date 3/11/2025.",
+   "quote_words": 10,
+   "quote_verified_in_fetched_source": true
+  },
+  {
+   "date": "2025-03-20",
+   "body": "UK National Cyber Security Centre (NCSC)",
+   "title": "Timelines for migration to post-quantum cryptography",
+   "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+   "quote": "Complete migration to PQC of all your systems, services and products",
+   "summary_en": "UK targets: discovery and plan by 2028, priority migration by 2031, full migration by 2035.",
+   "summary_zh": "英国目标：2028 年前完成盘点和计划，2031 年前完成优先迁移，2035 年前全部迁移。",
+   "category": "deadline",
+   "deadline_years": [
+    2028,
+    2031,
+    2035
+   ],
+   "note": "First published 2025-03-20; page metadata shows last modified 2026-08-03.",
+   "quote_words": 11,
+   "quote_verified_in_fetched_source": true
+  },
+  {
+   "date": "2025-06-23",
+   "body": "European Commission (for the Member States' NIS Cooperation Group)",
+   "title": "EU reinforces its cybersecurity with post-quantum cryptography",
+   "url": "https://digital-strategy.ec.europa.eu/en/news/eu-reinforces-its-cybersecurity-post-quantum-cryptography",
+   "quote": "All Member States should start transitioning to post-quantum cryptography by the end of 2026.",
+   "summary_en": "EU roadmap: all Member States start the transition by end-2026 and move critical infrastructure by end-2030.",
+   "summary_zh": "欧盟路线图：成员国 2026 年底前启动迁移，关键基础设施最迟 2030 年底前完成。",
+   "category": "deadline",
+   "deadline_years": [
+    2026,
+    2030
+   ],
+   "note": "The 2030 deadline is the same page's next sentence: 'no later than by the end of 2030'. Roadmap page: https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography . A 2035 milestone is reported in secondary sources but was not verified from the primary roadmap text.",
+   "quote_words": 14,
+   "quote_verified_in_fetched_source": true
+  },
+  {
+   "date": "2025-09",
+   "body": "Federal Reserve Board (staff working paper, with the Federal Reserve Bank of Chicago)",
+   "title": "“Harvest Now Decrypt Later”: Examining Post-Quantum Cryptography and the Data Privacy Risks for Distributed Ledger Networks (FEDS 2025-093)",
+   "url": "https://www.federalreserve.gov/econres/feds/harvest-now-decrypt-later-examining-post-quantum-cryptography-and-the-data-privacy-risks-for-distributed-ledger-networks.htm",
+   "quote": "we highlight a present, active, and in some circumstances unavoidable data privacy risk posed by future-state quantum computers",
+   "summary_en": "Fed staff paper says harvest-now-decrypt-later is a present data-privacy risk for distributed ledger networks such as Bitcoin.",
+   "summary_zh": "美联储工作人员论文称，「先收集后解密」是分布式账本网络（以比特币为例）当下就存在的数据隐私风险。",
+   "category": "risk-warning",
+   "deadline_years": [],
+   "note": "Official page and PDF give only 'September 2025' (no day). Staff working paper: the paper states the views are the authors' own, not the Board's. PDF: https://www.federalreserve.gov/econres/feds/files/2025093pap.pdf",
+   "quote_words": 18,
+   "quote_verified_in_fetched_source": true
+  },
+  {
+   "date": "2026-01-23",
+   "body": "Cybersecurity and Infrastructure Security Agency (CISA)",
+   "title": "Product Categories for Technologies That Use Post-Quantum Cryptography Standards",
+   "url": "https://www.cisa.gov/resources-tools/resources/product-categories-technologies-use-post-quantum-cryptography-standards",
+   "quote": "organizations should acquire only PQC-capable products when planning acquisitions and procuring products in these categories",
+   "summary_en": "CISA lists product categories where post-quantum products are widely available and says to buy only those.",
+   "summary_zh": "CISA 列出已普遍有抗量子产品的品类，并称采购这些品类时只应买支持抗量子的产品。",
+   "category": "standard",
+   "deadline_years": [],
+   "note": "Issued under EO 14306. CISA says the list is updated regularly.",
+   "quote_words": 15,
+   "quote_verified_in_fetched_source": true
+  },
+  {
+   "date": "2026-05-14",
+   "body": "NIST (U.S. Department of Commerce)",
+   "title": "NIST IR 8610, Status Report on the Second Round of the Additional Digital Signature Schemes for the NIST Post-Quantum Cryptography Standardization Process",
+   "url": "https://csrc.nist.gov/pubs/ir/8610/final",
+   "quote": "NIST has selected nine candidate algorithms to move forward to the third round of evaluation",
+   "summary_en": "Nine additional signature candidates advance to round 3: FAEST, HAWK, MAYO, MQOM, QR-UOV, SDitH, SNOVA, SQIsign, UOV.",
+   "summary_zh": "九个附加签名候选方案进入第三轮：FAEST、HAWK、MAYO、MQOM、QR-UOV、SDitH、SNOVA、SQIsign、UOV。",
+   "category": "standard",
+   "deadline_years": [],
+   "note": "NIST's round-3 page (csrc.nist.gov/projects/pqc-dig-sig/round-3-additional-signatures) later says the HAWK submission team has withdrawn HAWK.",
+   "quote_words": 15,
+   "quote_verified_in_fetched_source": true
+  },
+  {
+   "date": "2026-06-22",
+   "body": "The White House (Executive Order 14412; published in the Federal Register 2026-06-25)",
+   "title": "Securing the Nation Against Advanced Cryptographic Attacks",
+   "url": "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/",
+   "quote": "transition all HVAs and high impact systems to use PQC for key establishment by December 31, 2030",
+   "summary_en": "Orders federal high-value and high-impact systems to move key establishment to PQC by end-2030 and digital signatures by end-2031.",
+   "summary_zh": "要求联邦高价值和高影响系统 2030 年底前把密钥建立迁到抗量子算法，2031 年底前迁移数字签名。",
+   "category": "deadline",
+   "deadline_years": [
+    2030,
+    2031
+   ],
+   "note": "Signatures deadline is item (iii) of the same section: December 31, 2031. Text verified against the Federal Register PDF (https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf; FR page https://www.federalregister.gov/documents/2026/06/25/2026-12909/securing-the-nation-against-advanced-cryptographic-attacks). Excludes National Security Systems.",
+   "quote_words": 17,
+   "quote_verified_in_fetched_source": true
+  },
+  {
+   "date": "2026-06-24",
+   "body": "Office of Management and Budget (OMB)",
+   "title": "M-26-15, Execution of the Migration to Post-Quantum Cryptography",
+   "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf",
+   "quote": "mitigating as much quantum risk as feasible by December 31, 2030",
+   "summary_en": "Federal agencies must migrate by risk, aiming to mitigate as much quantum risk as feasible by end-2030, with phases running to 2035.",
+   "summary_zh": "联邦机构须按风险分阶段迁移，目标是 2030 年底前尽可能降低量子风险，阶段延续到 2035 年。",
+   "category": "deadline",
+   "deadline_years": [
+    2030,
+    2031,
+    2035
+   ],
+   "note": "Does not apply to national security systems. Phase 4 (signatures) is 2031; Phase 5 (full migration) is 2035.",
+   "quote_words": 11,
+   "quote_verified_in_fetched_source": true
+  },
+  {
+   "date": "2026-10-01",
+   "body": "National Security Agency (NSA)",
+   "title": "NSA Announces Post-Quantum Cryptography Measures to Safeguard National Security Systems Against Quantum Computing Threats",
+   "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4615285/nsa-announces-post-quantum-cryptography-measures-to-safeguard-national-security/",
+   "quote": "Legacy systems that cannot support quantum-resilient algorithms are to be phased out by 2030.",
+   "summary_en": "Under CNSSP 15, new commercial national security systems must support quantum-resistant algorithms from 2027; legacy systems are phased out by 2030.",
+   "summary_zh": "按 CNSSP 15，2027 年起新的商用国家安全系统须支持抗量子算法，2030 年前淘汰不能支持的旧系统。",
+   "category": "deadline",
+   "deadline_years": [
+    2027,
+    2030
+   ],
+   "note": "Preceding sentence: 'starting in 2027, all new commercial NSS must be capable of supporting quantum-resistant algorithms.'",
+   "quote_words": 14,
+   "quote_verified_in_fetched_source": true
+  },
+  {
+   "date": "2026-10-01",
+   "body": "National Security Agency (NSA)",
+   "title": "Post-Quantum Cryptography: A Digital Armor",
+   "url": "https://www.nsa.gov/Cybersecurity/Post-Quantum-Cryptography-Resource-Hub/Article-Display/Article/4616296/post-quantum-cryptography-a-digital-armor/",
+   "quote": "The HNDL approach is a strategy where adversaries intercept encrypted data today and store it for future decryption at scale when quantum capabilities are available.",
+   "summary_en": "NSA defines harvest-now-decrypt-later: adversaries collect encrypted data today to decrypt once quantum capability exists.",
+   "summary_zh": "NSA 解释「先收集后解密」：对手今天截获加密数据，等有量子能力后再解密。",
+   "category": "risk-warning",
+   "deadline_years": [
+    2027,
+    2030
+   ],
+   "note": "Same page says new commercial NSS must support CNSA 2.0 algorithms by 2027, with legacy systems phased out by 2030.",
+   "quote_words": 25,
+   "quote_verified_in_fetched_source": true
+  },
+  {
+   "date": "2026-10-27",
+   "body": "NIST (U.S. Department of Commerce)",
+   "title": "NIST IR 8547, Transition to Post-Quantum Cryptography Standards",
+   "url": "https://csrc.nist.gov/pubs/ir/8547/final",
+   "quote": "NIST will deprecate quantum-vulnerable public-key cryptography after 2030 and disallow its use under NIST standards and guidelines after 2035.",
+   "summary_en": "NIST: quantum-vulnerable public-key cryptography (RSA, ECDSA, EdDSA, DH, ECDH) deprecated after 2030 and disallowed after 2035.",
+   "summary_zh": "NIST：易受量子攻击的公钥密码（RSA、ECDSA、EdDSA、DH、ECDH）2030 年后弃用，2035 年后禁用。",
+   "category": "deadline",
+   "deadline_years": [
+    2030,
+    2031,
+    2035
+   ],
+   "note": "Date per CSRC (10/27/26); the PDF says 'October 2026'. Cites EO 14412 / M-26-15: key establishment by Dec 31, 2030 and signatures by Dec 31, 2031 for the most sensitive federal systems. PDF: https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf . The report also calls harvest-now-decrypt-later 'one of the main reasons why the transition to post-quantum cryptography is urgent'.",
+   "quote_words": 19,
+   "quote_verified_in_fetched_source": true
+  }
+ ],
+ "upcoming": [
+  {
+   "milestone": "NIST additional-signatures round 3: next NIST PQC Standardization Conference",
+   "timing_as_stated": "first half of 2027",
+   "exact_date": null,
+   "official_source": "NIST IR 8610, Section 4 (Conclusion)",
+   "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8610.pdf",
+   "quote": "NIST plans to host another NIST PQC Standardization Conference in the first half of 2027.",
+   "note": "NIST has not announced a date for the end of round 3 or for the next selection decision. The report only says 'Over the next several months' the community should evaluate the nine candidates. Round-3 tweak deadline was August 14, 2026 (past)."
+  },
+  {
+   "milestone": "FIPS for FN-DSA (derived from FALCON), called FIPS 206 in NIST talks",
+   "timing_as_stated": "no date announced",
+   "exact_date": null,
+   "official_source": "NIST IR 8547 (Oct 2026), Section 2",
+   "url": "https://csrc.nist.gov/pubs/ir/8547/final",
+   "quote": "NIST is developing a FIPS that specifies a digital signature algorithm derived from FALCON",
+   "note": "On 2026-12-02 csrc.nist.gov/pubs/fips/206/final and /ipd return 404 and a CSRC publication search for 'FN-DSA' returns no records, so no draft FIPS 206 is published there."
+  },
+  {
+   "milestone": "FIPS for HQC key encapsulation",
+   "timing_as_stated": "no date announced",
+   "exact_date": null,
+   "official_source": "NIST IR 8547 (Oct 2026), Section 2",
+   "url": "https://csrc.nist.gov/pubs/ir/8547/final",
+   "quote": "A FIPS that specifies HQC-KEM is under development.",
+   "note": "No draft found on csrc.nist.gov."
+  },
+  {
+   "milestone": "NIST deprecates quantum-vulnerable public-key cryptography",
+   "timing_as_stated": "after 2030",
+   "exact_date": "2030 (year only)",
+   "official_source": "NIST IR 8547",
+   "url": "https://csrc.nist.gov/pubs/ir/8547/final",
+   "quote": "NIST will deprecate quantum-vulnerable public-key cryptography after 2030",
+   "note": ""
+  },
+  {
+   "milestone": "NIST disallows quantum-vulnerable public-key cryptography",
+   "timing_as_stated": "after 2035",
+   "exact_date": "2035 (year only)",
+   "official_source": "NIST IR 8547",
+   "url": "https://csrc.nist.gov/pubs/ir/8547/final",
+   "quote": "disallow its use under NIST standards and guidelines after 2035",
+   "note": ""
+  },
+  {
+   "milestone": "Federal high-value and high-impact systems: PQC key establishment",
+   "timing_as_stated": "December 31, 2030",
+   "exact_date": "2030-12-31",
+   "official_source": "Executive Order 14412, Sec. 4(b)(ii)",
+   "url": "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/",
+   "quote": "transition all HVAs and high impact systems to use PQC for key establishment by December 31, 2030",
+   "note": ""
+  },
+  {
+   "milestone": "Federal high-value and high-impact systems: PQC digital signatures",
+   "timing_as_stated": "December 31, 2031",
+   "exact_date": "2031-12-31",
+   "official_source": "Executive Order 14412, Sec. 4(b)(iii)",
+   "url": "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/",
+   "quote": "transition all HVAs and high impact systems to use PQC for digital signatures by December 31, 2031",
+   "note": ""
+  },
+  {
+   "milestone": "NIST internal PQC migration pilot completed",
+   "timing_as_stated": "no later than December 31, 2027",
+   "exact_date": "2027-12-31",
+   "official_source": "Executive Order 14412, Sec. 4(c)",
+   "url": "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/",
+   "quote": "to be completed no later than December 31, 2027",
+   "note": ""
+  },
+  {
+   "milestone": "Federal contractors required to comply with NIST FIPS including PQC algorithms (FAR Council to publish proposed rule within 180 days of the order)",
+   "timing_as_stated": "December 31, 2030 for contractor compliance",
+   "exact_date": "2030-12-31",
+   "official_source": "Executive Order 14412, Sec. 6(c)",
+   "url": "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/",
+   "quote": "to require covered contractors to comply by December 31, 2030",
+   "note": "The proposed-rule due date is stated relative to the June 22, 2026 order ('Within 180 days'); no calendar date is stated."
+  },
+  {
+   "milestone": "Completion of federal migration (all remaining systems)",
+   "timing_as_stated": "2035",
+   "exact_date": "2035 (year only)",
+   "official_source": "OMB M-26-15, Phase 5",
+   "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf",
+   "quote": "Phase 5 (Full Migration – 2035)",
+   "note": ""
+  },
+  {
+   "milestone": "CNSSP 15: all new commercial National Security Systems must support quantum-resistant algorithms",
+   "timing_as_stated": "starting in 2027",
+   "exact_date": "2027 (year only)",
+   "official_source": "NSA press release, Oct. 1, 2026",
+   "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4615285/nsa-announces-post-quantum-cryptography-measures-to-safeguard-national-security/",
+   "quote": "starting in 2027, all new commercial NSS must be capable of supporting quantum-resistant algorithms",
+   "note": "An exact 'January 1, 2027' date appears in secondary search snippets of the NSA CNSA 2.0 FAQ but could not be verified in the primary PDF (HTTP 403)."
+  },
+  {
+   "milestone": "UK: discovery and initial plan",
+   "timing_as_stated": "by 2028",
+   "exact_date": "2028 (year only)",
+   "official_source": "UK NCSC",
+   "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+   "quote": "By 2028 Define your migration goals",
+   "note": "Also by 2031 (priority migration) and 2035 (full migration)."
+  },
+  {
+   "milestone": "EU: all Member States start the transition",
+   "timing_as_stated": "by the end of 2026",
+   "exact_date": "2026-12-31",
+   "official_source": "European Commission press release, 23 June 2025",
+   "url": "https://digital-strategy.ec.europa.eu/en/news/eu-reinforces-its-cybersecurity-post-quantum-cryptography",
+   "quote": "All Member States should start transitioning to post-quantum cryptography by the end of 2026.",
+   "note": ""
+  }
+ ],
+ "feeds": [
+  {
+   "name": "Federal Register API (documents search)",
+   "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=post-quantum&order=newest&per_page=10",
+   "tested": "2026-12-02 with curl -g",
+   "status": "works",
+   "format": "JSON, no key needed",
+   "returns_relevant_items": "yes, partly",
+   "detail": "count=32 for 'post-quantum'. Returns EO 14412 (2026-06-25), NIST FIPS 203-205 issuance notice (2024-08-14), 2023 draft FIPS notice. Misses NIST IRs and CSRC drafts (not Federal Register documents). Agency filter conditions[agencies][]=national-institute-of-standards-and-technology returned 6 items, newest 2024-10-09. Good for presidential documents and FIPS approvals only."
+  },
+  {
+   "name": "Federal Register search RSS",
+   "url": "https://www.federalregister.gov/documents/search.rss?conditions[term]=post-quantum&order=newest",
+   "tested": "2026-12-02",
+   "status": "blocked",
+   "format": "RSS",
+   "returns_relevant_items": "no",
+   "detail": "HTTP 200 but an HTML 'Request Access' page, 0 items. Use the JSON API instead."
+  },
+  {
+   "name": "CSRC publications search (server-rendered HTML)",
+   "url": "https://csrc.nist.gov/publications/search?keywords-lg=post-quantum&sortBy-lg=releaseDate+DESC&viewMode-lg=brief&ipp-lg=25&status-lg=Final",
+   "tested": "2026-12-02",
+   "status": "works as a scrapable page, not an API",
+   "format": "HTML table with release dates",
+   "returns_relevant_items": "yes",
+   "detail": "63 final records for 'post-quantum'; first row is IR 8547 (Final) 10/27/2026, then IR 8610 5/14/2026. Change status-lg=Draft for drafts. No JSON, CSV or RSS export link found on the page. This is the only source that lists NIST IRs and FIPS pages, so poll and diff it."
+  },
+  {
+   "name": "CSRC own RSS or Atom feed",
+   "url": "https://csrc.nist.gov/CSRC/media/feeds/publications/pubs-feed.xml",
+   "tested": "2026-12-02",
+   "status": "not found",
+   "format": "n/a",
+   "returns_relevant_items": "no",
+   "detail": "Guessed CSRC feed paths (/CSRC/media/feeds/..., /rss/news.xml, /news/rss) all returned 404. The CSRC page footer links only to https://www.nist.gov/news-events/nist-rss-feeds and to a GovDelivery email sign-up (https://public.govdelivery.com/accounts/USNIST/subscriber/new?qsp=USNIST_3), so CSRC appears to have no public feed."
+  },
+  {
+   "name": "NIST news RSS (all news)",
+   "url": "https://www.nist.gov/news-events/news/rss.xml",
+   "tested": "2026-12-02",
+   "status": "works",
+   "format": "RSS 2.0, 40 items",
+   "returns_relevant_items": "yes, sparse",
+   "detail": "Contains 'NIST Report Provides Guidelines for Transition to Post-Quantum Cryptography Standards' (Tue, 27 Oct 2026). Only NIST press-style news; no CSRC publications such as IR 8610. Filter titles for 'Post-Quantum'."
+  },
+  {
+   "name": "NIST news RSS by topic: cybersecurity",
+   "url": "https://www.nist.gov/news-events/cybersecurity/rss.xml",
+   "tested": "2026-12-02",
+   "status": "empty",
+   "format": "RSS 2.0",
+   "returns_relevant_items": "no",
+   "detail": "Valid feed with zero items. Other topic feeds are listed at https://www.nist.gov/news-events/nist-rss-feeds (for example information technology)."
+  },
+  {
+   "name": "NIST NVD CVE API",
+   "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=1",
+   "tested": "2026-12-02",
+   "status": "works",
+   "format": "JSON",
+   "returns_relevant_items": "no",
+   "detail": "Vulnerability records only; contains no standards or policy documents."
+  },
+  {
+   "name": "NIST PQC news page (manual weekly check)",
+   "url": "https://csrc.nist.gov/projects/post-quantum-cryptography/news",
+   "tested": "2026-12-02",
+   "status": "works as a page",
+   "format": "HTML list with dates",
+   "returns_relevant_items": "yes",
+   "detail": "Lists dated PQC announcements (top item: IR 8547, October 27, 2026). Additional-signatures news page: https://csrc.nist.gov/projects/pqc-dig-sig/news (top item May 14, 2026). No machine-readable version found."
+  }
+ ]
+}

@@ -10,6 +10,8 @@ from urllib.parse import urlsplit
 
 from export import outputs
 from bitcoin_capacity import serialized as capacity_output
+import patrol
+from rank import TOP_N
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -91,7 +93,10 @@ def https(url,where):
     require(u.scheme=='https' and u.hostname and not u.username and not u.password,f'Invalid URL: {where}')
 
 X_TYPES={'plan','proposal','release','research','statement'}
+# who is speaking (optional; a post without one shows no label): the labels are in scripts/site/app.js (x_role)
+X_ROLES={'official','founder_core','proposal_author','researcher','kol','community'}
 X_SCHEMES=r'ML-DSA|ML-KEM|SLH-DSA|FN-DSA|Falcon|SPHINCS|Dilithium|XMSS|WOTS|LMS|Kyber|NIST|Rainbow|UOV|SQIsign|lattice'
+CJK_RE=re.compile(r'[㐀-鿿豈-﫿]')
 X_QUANTUM_EN=re.compile(r'quantum|signature|'+X_SCHEMES,re.I)
 X_QUANTUM_ZH=re.compile(r'量子|签名|格密码|哈希签名|'+X_SCHEMES,re.I)
 X_POST=re.compile(r'https://(x|twitter)\.com/[A-Za-z0-9_]+/status/\d+')
@@ -104,6 +109,13 @@ def validate_chains():
     project_ids={p['id'] for p in read('projects.json')['projects']}
     from build_site import CHIPS, banned_words
     projects_by_id={p['id']:p for p in read('projects.json')['projects']}
+    # chain icons: one PNG per entry and an entry per PNG, each with the exact https file it was copied from; no icon without a record
+    icons=read('icons.json')['icons']; idir=ROOT/'scripts'/'site'/'icons'; ids={c['id'] for c in chains}
+    require(set(icons)<=ids,f'icons.json names only listed chains: {sorted(set(icons)-ids)}')
+    require({f.stem for f in idir.glob('*.png')}==set(icons),'every icon file has an entry in icons.json and every entry has a file')
+    for cid,i in icons.items():
+        require(re.fullmatch(r'[A-Za-z0-9-]+',i.get('github') or '') and (idir/f'{cid}.png').read_bytes()[:8]==b'\x89PNG\r\n\x1a\n',f'icon {cid}: a GitHub organization and a PNG file')
+        require(bool(re.fullmatch(r'https://\S+',i.get('src') or '')),f'icon {cid}: src is the https address of the file the icon was copied from')
     source_type={s['id']:s['source_type'] for s in read('sources.json')['sources']}
     gecko=[c['coingecko_id'] for c in chains if c.get('coingecko_id')]
     require(len(gecko)==len(set(gecko)),'Duplicate coingecko_id in chains.json')
@@ -186,7 +198,19 @@ def validate_chains():
         if n.get('block_interval_s') is not None:
             require(type(n['block_interval_s']) in (int,float) and n['block_interval_s']>0 and n.get('block_interval_source'),f'Block interval and its source: {cid}')
         if n.get('probe'):
-            https(n['probe']['url'],f'{cid}.network.probe')
+            pr=n['probe']
+            https(pr['url'],f'{cid}.network.probe')
+            # the patrol must be able to read it: a known preset, or steps that between them read the height and the time
+            if 'preset' in pr:
+                require(pr['preset'] in patrol.PRESETS,f'{cid}.network.probe.preset {pr["preset"]!r} is not one of {sorted(patrol.PRESETS)}')
+            else:
+                steps=pr.get('steps') or []
+                require(steps and all(st.get('url') and st.get('method','GET') in ('GET','POST') and isinstance(st.get('extract'),dict) for st in steps),
+                        f'{cid}.network.probe needs a preset or steps with url, GET or POST and extract')
+                got={k for st in steps for k in st['extract']}
+                # height_only: an endpoint with a block count and no block time, read twice by the patrol (see patrol.read_height_only)
+                require(({'height'} if pr.get('height_only') is True else {'height','time'})<=got,f'{cid}.network.probe steps must extract height and time (or height alone with height_only true)')
+                require(pr.get('time_fmt','s') in patrol.TIME_FMTS and pr.get('height_fmt','int') in ('int','hex'),f'{cid}.network.probe time_fmt or height_fmt')
         else:
             bilingual(n.get('no_probe_reason'),f'{cid}.network.no_probe_reason')
         # An independent explorer that confirms or overrules the chain's own endpoint before a chain is called stopped.
@@ -228,11 +252,21 @@ def validate_chains():
         for w in c.get('watch',[]):
             require(w['type'] in {'pr','issue','file'} and w['label'] and w['repo'],f'Watch entry: {cid}')
         date.fromisoformat(c['last_reviewed'])
-        # Chinese name only where one is in common use; search aliases and pinyin initials of Chinese names
+        # Chinese name only where one is in common use; search aliases, and full pinyin and initials of Chinese names
         require(c.get('zh_name') is None or (isinstance(c['zh_name'],str) and re.search(r'[\u4e00-\u9fff]',c['zh_name'])),f'zh_name is null or a Chinese name: {cid}')
         for f in ('aliases','pinyin'):
             require(isinstance(c.get(f,[]),list) and all(isinstance(a,str) and a.strip()==a and a for a in c.get(f,[])),f'{f} is a list of trimmed strings: {cid}')
-        require(all(re.fullmatch(r'[a-z]+',x) for x in c.get('pinyin',[])),f'pinyin holds lowercase initials only: {cid}')
+        require(all(re.fullmatch(r'[a-z]+',x) for x in c.get('pinyin',[])),f'pinyin holds lowercase letters only: {cid}')
+        # a Chinese name is found by its full pinyin (gougoubi) and by its initials (ggb): the initials are one letter per
+        # character (Latin letters in the name kept as they are), and the full form spells them in the same order
+        if c.get('zh_name'):
+            zn=c['zh_name']; latin=re.sub(r'[^a-z]','',zn.lower()); n=len(re.findall(r'[\u4e00-\u9fff]',zn))+len(latin)
+            py=c.get('pinyin',[])
+            ini=[x for x in py if len(x)==n]
+            def spells(f,i):
+                it=iter(f); return f[0]==i[0] and all(ch in it for ch in i)
+            require(ini and any(len(f)>n and spells(f,i) for f in py for i in ini),
+                    f'pinyin of {zn} needs both the full pinyin and the initials (e.g. gougoubi and ggb): {cid}')
         # What people with a public identity say on X about the chain's quantum plans: claims, never part of the stage.
         for i,t in enumerate(c.get('x_talk') or []):
             w=f'{cid}.x_talk[{i}]'
@@ -246,11 +280,35 @@ def validate_chains():
             require(X_QUANTUM_EN.search((t.get('summary') or {}).get('en') or '') and X_QUANTUM_ZH.search((t.get('summary') or {}).get('zh') or ''),
                     f'summary names the quantum or post-quantum content in English and Chinese (ordinary project updates are not listed): {w}')
             require(X_POST.fullmatch(t.get('url') or ''),f'url is an x.com post: {w}')
+            require('role' not in t or t['role'] in X_ROLES,f'role, when given, is one of {sorted(X_ROLES)}: {w}')
         talk=c.get('x_talk') or []
         require(len({t['url'] for t in talk})==len(talk),f'each X post is listed once: {cid}')
         require([t['date'] for t in talk]==sorted((t['date'] for t in talk),reverse=True),f'x_talk is newest first: {cid}')
         # how many ordinary users asked is an estimate that cannot be checked, and its links would name them: kept off the data
         require('x_asks' not in c,f'x_asks is not published: {cid}')
+        # a project with no company or foundation and no named developer on X: its X block shows a note instead of posts,
+        # plus, when counted, how many community posts there were in 7 days (a number only; the posts are never published)
+        require(c.get('no_team',False) in (True,False),f'no_team is true or false: {cid}')
+        if c.get('no_team'):
+            bilingual(c.get('no_team_note'),f'{cid}.no_team_note')
+            require(not talk,f'a chain with no_team lists no posts on X: {cid}')
+        else:
+            require('no_team_note' not in c and 'x_community_7d' not in c and 'x_community_7d_window' not in c,f'no_team_note and x_community_7d go with no_team: {cid}')
+        n7=c.get('x_community_7d')
+        require(n7 is None or (type(n7) is int and n7>=0),f'x_community_7d is null or a count: {cid}')
+        for k,lab in (c.get('scheme_label') or {}).items():
+            require(k in ('mldsa','falcon','slhdsa','xmss','wots','other'),f'scheme_label key is a scheme (mldsa, falcon, slhdsa, xmss, wots, other): {cid}')
+            bilingual(lab,f'{cid}.scheme_label.{k}')
+        for k,lab in (c.get('flag_label') or {}).items():
+            require(k in ('custom','var','noaudit','projdata'),f'flag_label key is an evidence flag (custom, var, noaudit, projdata): {cid}')
+            bilingual(lab,f'{cid}.flag_label.{k}')
+        if c.get('status_note') is not None:
+            bilingual(c['status_note'],f'{cid}.status_note')
+        if (c.get('exposure') or {}).get('explain') is not None:
+            bilingual(c['exposure']['explain'],f'{cid}.exposure.explain')
+        w7=c.get('x_community_7d_window')
+        require(w7 is None or (n7 is not None and re.match(r'\d{4}-\d{2}-\d{2}',str(w7.get('start',''))) and re.match(r'\d{4}-\d{2}-\d{2}',str(w7.get('end',''))) and w7.get('source')),
+                f'x_community_7d_window goes with a count and has start, end (ISO dates) and source: {cid}')
     # an alias or pinyin must not point at two chains
     owner={}
     for c in chains:
@@ -265,20 +323,32 @@ def validate_chains():
     left=[x['coingecko_id'] for x in data['not_listed']]
     require(len(left)==len(set(left)) and not set(left)&set(gecko),'not_listed must not repeat or overlap tracked chains')
     for x in data['not_listed']:
+        # a coin named in Chinese also carries how English pages write it
+        require(not CJK_RE.search(x['name']) or (x.get('name_en') and not CJK_RE.search(x['name_en'])),f"not_listed.{x['coingecko_id']}: a name in Chinese needs name_en (an English page shows no ticker written in Chinese)")
         require(x['reason'] in reasons,f"Unknown reason for {x['coingecko_id']}")
         if x.get('note'):
             bilingual(x['note'],f"not_listed.{x['coingecko_id']}.note")
+    # the market-cap cut-off is one constant (TOP_N in scripts/rank.py): the list must be that long, and every coin in it
+    # is either tracked or left out with a reason
+    market=json.loads((ROOT/'data/market_cap.json').read_text(encoding='utf-8'))
+    require(market.get('top')==TOP_N and len(market['coins'])==TOP_N,f'data/market_cap.json must list the top {TOP_N} (TOP_N in scripts/rank.py); run scripts/rank.py')
+    loose=[f"#{x['rank']} {x['id']}" for x in market['coins'] if x['id'] not in set(gecko)|set(left)]
+    require(not loose,f'top-{TOP_N} coins neither tracked nor in not_listed: {", ".join(loose)}')
     net_path=ROOT/'data/network.json'
     if net_path.exists():
         net=json.loads(net_path.read_text(encoding='utf-8'))
         require(set(net['chains'])=={c['id'] for c in chains},'data/network.json must have one entry per chain; run scripts/patrol.py')
-    print(f'OK: {len(chains)} chains in chains.json, {len(left)} top-100 coins left out with reasons')
+    print(f'OK: {len(chains)} chains in chains.json, {len(left)} top-{TOP_N} coins left out with reasons')
 
 def validate():
     projects=read('projects.json')['projects']
     parameters=read('signature-sizes.json')['parameters']
     sources=read('sources.json')['sources']
     release=read('release.json')
+    oas=read('openapi.json')
+    require(oas['info']['version']==release['version'],f"data/openapi.json info.version is {oas['info']['version']}; release.json says {release['version']}")
+    require(oas['paths']['/data/chains/{id}.json']['get']['responses']['200']['content']['application/json']['schema']['$ref']=='schema/chain-v1.json'
+            and (ROOT/'data'/'schema'/'chain-v1.json').exists(),'data/openapi.json must point the chain file at data/schema/chain-v1.json')
     from embeds import DATA_LICENSE
     for name in ('chains.json','sources.json','network.json'):
         require(read(name).get('license')==DATA_LICENSE,f'{name} starts with the license block in scripts/embeds.py (DATA_LICENSE)')

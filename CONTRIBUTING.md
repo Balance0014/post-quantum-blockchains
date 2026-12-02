@@ -53,7 +53,7 @@ Include the regenerated CSVs, tables, charts and README summaries in the same pu
 
 Maintainers review evidence before merging. Promotional copy, price targets and unsupported whole-chain security labels will not be added. Source disagreement is useful information; describe it rather than hiding it.
 
-Contributions to data, charts and prose are published under the repository's license for them (CC BY-NC 4.0 with the additional permission for commercial use in [LICENSE](LICENSE)); script contributions follow MIT, as described in [LICENSE](LICENSE). Submit only work you have the right to contribute. Linked third-party material keeps its own license.
+Contributions to data, charts and prose are published under the repository's license for them (CC BY 4.0 from version 0.6.0, see [LICENSE](LICENSE)); script contributions follow MIT, as described in [LICENSE](LICENSE). Submit only work you have the right to contribute. Linked third-party material keeps its own license.
 
 ## Migration research notes
 

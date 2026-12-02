@@ -3,6 +3,10 @@ description: Report an incorrect or outdated detail with sources.
 title: "Correction: "
 labels: ["correction"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        A maintainer replies within 2 days; a review decision usually comes within 3 days. You will get either the change, or a reply with the reasons and sources.
   - type: input
     id: project
     attributes:
@@ -28,5 +32,17 @@ body:
     attributes:
       label: Network, version and date
       description: Identify mainnet, testnet, demo, opt-in feature or planned upgrade.
+    validations:
+      required: true
+  - type: dropdown
+    id: affiliation
+    attributes:
+      label: Your relationship to the project
+      description: Choose all that apply.
+      multiple: true
+      options:
+        - I work on or for this project
+        - I hold its token or have another financial interest
+        - No affiliation
     validations:
       required: true

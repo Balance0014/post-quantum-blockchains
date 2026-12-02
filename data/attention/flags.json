@@ -1,0 +1,37 @@
+{
+ "about": "Weeks whose counts are kept as they are but flagged: drawn striped on /attention/ and left out of the 8-week baseline, the rank and the peaks (scripts/attention.py). What was removed from the counts is in summary.json (cleaning).",
+ "flags": [
+  {
+   "week": "2020-08-31",
+   "kind": "jp_promo",
+   "reason": {
+    "zh": "日语投资推广刷屏，不计入基线和排名",
+    "en": "Japanese-language investment promotion spam; excluded from the baseline and the rank"
+   }
+  },
+  {
+   "week": "2020-09-07",
+   "kind": "jp_promo",
+   "reason": {
+    "zh": "日语投资推广刷屏，不计入基线和排名",
+    "en": "Japanese-language investment promotion spam; excluded from the baseline and the rank"
+   }
+  },
+  {
+   "week": "2020-11-23",
+   "kind": "jp_promo",
+   "reason": {
+    "zh": "日语投资推广刷屏，不计入基线和排名",
+    "en": "Japanese-language investment promotion spam; excluded from the baseline and the rank"
+   }
+  },
+  {
+   "week": "2021-11-01",
+   "kind": "unexplained",
+   "reason": {
+    "zh": "原因未查明：没找到对应的新闻；不计入基线和排名",
+    "en": "Cause not identified: no matching news found; excluded from the baseline and the rank"
+   }
+  }
+ ]
+}

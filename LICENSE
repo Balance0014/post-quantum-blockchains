@@ -4,46 +4,48 @@ Copyright (c) 2026 Balance Zhao
 
 Data, charts and text
 ---------------------
-From version 0.5.0, the original data compilation, charts and prose in this
+From version 0.6.0, the original data compilation, charts and prose in this
 repository and on the website are licensed under Creative Commons
-Attribution-NonCommercial 4.0 International (CC BY-NC 4.0), with the
-additional permission below.
-Full terms: LICENSES/CC-BY-NC-4.0.txt
-Canonical license: https://creativecommons.org/licenses/by-nc/4.0/
+Attribution 4.0 International (CC BY 4.0).
+Full terms: LICENSES/CC-BY-4.0.txt
+Canonical license: https://creativecommons.org/licenses/by/4.0/
 
-Versions up to and including 0.4.0 were released under CC BY 4.0
-(https://creativecommons.org/licenses/by/4.0/). Those copies stay under
-CC BY 4.0; the change applies only to version 0.5.0 and later.
+You may share and adapt them for any purpose, commercial use included,
+free of charge and without asking, as long as you give the credit below.
 
-Attribution
------------
-Show this credit, with both links, on every screen, page or view that uses
-the data:
+License history:
+  - Versions up to and including 0.4.0: CC BY 4.0.
+  - Versions 0.5.x: CC BY-NC 4.0 (LICENSES/CC-BY-NC-4.0.txt) with two
+    additional permissions (quoting; republishing on conditions). Copies of
+    0.5.x stay under those terms.
+  - From version 0.6.0: CC BY 4.0. The images and data files archived for
+    version 0.6 in archive/v/0.6/ were made before this change and still name
+    CC BY-NC 4.0; they are under CC BY 4.0 too.
 
-  Data: Post-Quantum Blockchains
-  (https://balance0014.github.io/post-quantum-blockchains/),
-  by Balance Zhao (https://x.com/balance0014)
+Credit
+------
+From version 0.6.0, this is the manner of attribution we request under
+section 3(a) of CC BY 4.0. Show this credit where the data, a chart or our
+text is shown, with the repository and the X account as links where the
+medium allows (and, where a link fits, the name linked to
+https://balance0014.github.io/post-quantum-blockchains/):
 
-A credit that appears only in a footer, an "about" page or the source code
-does not meet this condition. The official badge and card (see "Embeds" on
-the website's data page) carry the credit for you.
+  Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains
+  · by @balance0014 (x.com/balance0014)
 
-Additional permission: commercial use
--------------------------------------
-As an additional permission beyond CC BY-NC 4.0, Balance Zhao permits
-commercial use of the data, charts and text, free of charge, on three
-conditions:
+  Repository: https://github.com/Balance0014/post-quantum-blockchains
+  X: https://x.com/balance0014
 
-  1. Every screen, page or view that shows the data displays the credit
-     above with both links, or shows the official badge or card.
-  2. The date the data was checked is shown, and the copy you show is
-     updated from this repository or website at least once a week.
-  3. The use is registered by opening a "Used by" issue at
-     https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=used-by.yml
+As is reasonable for the medium, put it next to the data, not only in a
+footer, an "about" page or the source code. Keep any credit shown on a
+chart. The official badge and card (see "Embeds" on the website's
+data page) carry the credit for you. Copies of version 0.5.0 and earlier may
+keep the credit their version asked for.
 
-If you cannot meet these conditions, ask for permission in a GitHub issue
-at https://github.com/Balance0014/post-quantum-blockchains/issues. Without
-the conditions met or a separate permission, commercial use is not licensed.
+We also ask, without making it a condition, that you add the date the data
+was checked ("checked <date>"), keep your copy up to date, and, if you like,
+tell us about your use in a "Used by" issue:
+https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=used-by.yml
 
 Scripts
 -------

@@ -40,8 +40,12 @@ async function embedLinks(page, request) {
   expect(codes.length).toBeGreaterThan(0);
   const urls = [...new Set(codes.flatMap((c) => [...c.matchAll(/(?:href="|\]\(|src=")(https:\/\/[^"\s)]+)/g)].map((m) => m[1])))];
   expect(urls.length).toBeGreaterThan(2);
+  // the credit line names the repository and the X account (from data version 0.6.0)
+  expect(urls).toContain('https://github.com/Balance0014/post-quantum-blockchains');
+  expect(codes.join('\n')).toContain('@balance0014');
   for (const url of urls) {
     if (/^https:\/\/x\.com\//.test(url)) continue; // the author's X profile: scripts never request X
+    if (url === 'https://github.com/Balance0014/post-quantum-blockchains') continue; // the repository, checked by the link checker
     expect(url, 'embed links use the published address').toMatch(/^https:\/\/balance0014\.github\.io\/post-quantum-blockchains\//);
     const local = url.replace('https://balance0014.github.io/post-quantum-blockchains/', '');
     expect((await request.get(local)).status(), url).toBe(200);
@@ -108,11 +112,25 @@ test.describe('Chain pages', () => {
     }
   });
 
-  test('"X discussion" is left out when there is nothing to show', async ({ page, u, request }) => {
+  test('"X discussion" with nothing recorded says so in one line and lists no posts', async ({ page, u, request }) => {
     const all = await (await request.get('data/chains.json')).json();
-    const quiet = all.chains.find((c) => !(c.x_talk || []).length);
+    const quiet = all.chains.find((c) => !(c.x_talk || []).length && !c.no_team);
     await page.goto(u(`chains/${quiet.id}/`));
-    await expect(page.locator('.xtalk')).toHaveCount(0);
+    await expect(page.locator('.xtalk')).toHaveCount(1);
+    await expect(page.locator('.xtalk.xnone p')).toHaveCount(1);
+    await expect(page.locator('.xtalk .xl li')).toHaveCount(0);
+  });
+
+  test('A project with no company: a neutral tag by the name, and a note instead of posts on X', async ({ page, u, lang, request }) => {
+    const all = await (await request.get('data/chains.json')).json();
+    const c = all.chains.find((x) => x.no_team);
+    test.skip(!c, 'no chain is marked no_team');
+    await page.goto(u(`chains/${c.id}/`));
+    await expect(page.locator('.dhead h1 .nteam')).toHaveCount(1);
+    await expect(page.locator('.xtalk.xnone')).toContainText(c.no_team_note[lang]);
+    await expect(page.locator('.xtalk li')).toHaveCount(0);
+    // the 7-day community count shows only when it is a number
+    await expect(page.locator('.xtalk.xnone .note-small')).toHaveCount(typeof c.x_community_7d === 'number' ? 1 : 0);
   });
 
   test('"X discussion" shows the three newest posts, and "Show more" opens and closes the rest', async ({ page, u, request }) => {
@@ -235,7 +253,7 @@ test.describe('Data page', () => {
     expect(idx.headers()['content-type']).toContain('json');
     const one = await (await request.get('data/chains/bitcoin.json')).json();
     expect(one.schema).toBe('post-quantum-blockchains/chain@1');
-    expect(one.license.name).toBe('CC BY-NC 4.0');
+    expect(one.license.name).toBe('CC BY 4.0');
     for (const f of ['data/chains.json', 'data/chains.csv']) expect((await request.get(f)).status(), f).toBe(200);
   });
 
@@ -260,26 +278,29 @@ test.describe('Data page', () => {
   });
 });
 
-// the posts on X the home card and the x/ page count: the 90 days up to the network check, worked out here from the data
+// the posts on X the home card and the x/ page count: the 90 days up to the network check, worked out here from the data;
+// the x/ page lists every post (all)
 async function xWindow(request) {
   const [all, net] = await Promise.all([(await request.get('data/chains.json')).json(), (await request.get('data/network.json')).json()]);
   const to = net.checked_at_utc.slice(0, 10), from = new Date(Date.parse(to) - 90 * 864e5).toISOString().slice(0, 10);
   const posts = all.chains.flatMap((c) => (c.x_talk || []).filter((t) => t.date >= from && t.date <= to).map((t) => ({ ...t, chain: c.id })));
-  return { posts, chains: new Set(posts.map((t) => t.chain)).size, total: all.chains.length };
+  const every = all.chains.flatMap((c) => (c.x_talk || []).map((t) => ({ ...t, chain: c.id })));
+  return { posts, every, chains: new Set(posts.map((t) => t.chain)).size, total: all.chains.length };
 }
 
 test.describe('Discussion on X', () => {
   test('Home: the X card counts what the data holds and opens the X page', async ({ page, u, request }) => {
     const w = await xWindow(request);
     await page.goto(u(''));
-    const card = page.locator('.kpis .kpi.xk');
-    await expect(card.locator('.v [data-n]')).toHaveText(String(w.chains));
-    await expect(card.locator('.v small')).toHaveText(`/${w.total}`);
-    await expect(card.locator('.l')).toContainText(String(w.posts.length));
+    const card = page.locator('.kpis .kpi.xk:not(.attk)'); // the attention card shares the card style
+    // the figure is the number of posts; the line under it names how many chains they come from, and the scope is every chain
+    await expect(card.locator('.v [data-n]')).toHaveText(String(w.posts.length));
+    await expect(card.locator('.l')).toContainText(String(w.chains));
+    await expect(card.locator('.scope-l')).toContainText(String(w.total));
     await expect(card.locator('.term')).toHaveCount(1);
     await card.locator('a.xk-go').click();
     await page.waitForURL(`**/${u('x/')}`);
-    await expect(page.locator('#xlist > li')).toHaveCount(w.posts.length);
+    await expect(page.locator('#xlist li[data-t]')).toHaveCount(w.every.length);
   });
 
   test('X page: counts, every post, and the type filters', async ({ page, u, request }) => {
@@ -288,28 +309,32 @@ test.describe('Discussion on X', () => {
     await expect(page.locator('[data-x="chains"]')).toHaveText(String(w.chains));
     await expect(page.locator('[data-x="posts"]')).toHaveText(String(w.posts.length));
     await expect(page.locator('[data-x="accounts"]')).toHaveText(String(new Set(w.posts.map((t) => t.who)).size));
-    const items = page.locator('#xlist > li');
-    await expect(items).toHaveCount(w.posts.length);
+    const items = page.locator('#xlist li[data-t]');
+    await expect(items).toHaveCount(w.every.length);
     // shown as "25 Nov 2026" or "2026-11-25": compare as days, not as text
     const days = (await items.locator('.when').allTextContents()).map((d) => Date.parse(d));
     expect(days.every((d) => !Number.isNaN(d)), 'every date reads').toBe(true);
     expect(days, 'newest first').toEqual([...days].sort((a, b) => b - a));
     const links = await page.locator('#xlist a[href*="/status/"]').evaluateAll((as) => as.map((x) => x.href));
-    expect(links.length).toBe(w.posts.length);
+    expect(links.length).toBe(w.every.length);
     for (const h of links) expect(h).toMatch(/^https:\/\/(x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+/);
-    expect(await page.locator('#xlist a[href*="/chains/"]').count(), 'each post links its chain').toBe(w.posts.length);
+    expect(await page.locator('#xlist a[href*="/chains/"]').count(), 'each post links its chain').toBe(w.every.length);
+    // one heading per month with posts, and a link to each month
+    const months = [...new Set(w.every.map((t) => t.date.slice(0, 7)))];
+    await expect(page.locator('#xlist .xmon')).toHaveCount(months.length);
+    if (months.length > 1) await expect(page.locator('.xjump a[href^="#x-"]')).toHaveCount(months.length);
     const btns = page.locator('.xbar [data-xt]');
     const n = await btns.count();
     expect(n).toBeGreaterThan(2);
     for (let i = 1; i < n; i++) {
-      const b = btns.nth(i), type = await b.getAttribute('data-xt'), want = w.posts.filter((t) => t.type === type).length;
+      const b = btns.nth(i), type = await b.getAttribute('data-xt'), want = w.every.filter((t) => t.type === type).length;
       await b.click();
       await expect(b).toHaveAttribute('aria-pressed', 'true');
-      await expect(page.locator('#xlist > li:visible')).toHaveCount(want);
+      await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(want);
       await expect(page.locator('#xcount')).toContainText(String(want));
     }
     await btns.first().click();
-    await expect(page.locator('#xlist > li:visible')).toHaveCount(w.posts.length);
+    await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(w.every.length);
   });
 
   test('X page: links to our pages open, outside links open a new tab, the rule links to the method', async ({ page, u, request }) => {
@@ -332,17 +357,103 @@ test.describe('Weekly changes page', () => {
   });
 });
 
+test.describe('Reference pages (built once their data file is in data/)', () => {
+  test('Signature designers: a name in the record is found, a name outside it gets the neutral answer', async ({ page, u, request }) => {
+    const r = await request.get(u('designers/'));
+    test.skip(r.status() === 404, 'data/nist-signature-people.json not published yet, so the page is not built');
+    await page.goto(u('designers/'));
+    const q = page.locator('#dzq-i');
+    await expect(q).toBeVisible();
+    const name = (await page.locator('.dz-card .authors b').first().textContent()).trim();
+    await q.fill(name.split(' ').pop());
+    await q.press('Enter');
+    await expect(page.locator('.dz-hits li.card').first()).toContainText(name);
+    /* one wrong letter from four letters on, two from eight; ü as u or ue */
+    for (const [typed, found] of [['dukas', 'Léo Ducas'], ['Bernstien', 'Bernstein'], ['lyubashevski', 'Lyubashevsky'], ['huelsing', 'Hülsing'], ['hulsing', 'Hülsing']]) {
+      await q.fill(typed);
+      await q.press('Enter');
+      await expect(page.locator('.dz-hits'), typed).toContainText(found);
+    }
+    await q.fill('Bernxxxin');
+    await q.press('Enter');
+    await expect(page.locator('.dz-none')).toBeVisible();
+    await expect(page.locator('#dz-res .dym [data-dz]').first()).toContainText('Bernstein');
+    await q.fill('Zzqq Nobody');
+    await q.press('Enter');
+    await expect(page.locator('.dz-none')).toBeVisible();
+    await expect(page.locator('.dz-hits')).toHaveCount(0);
+  });
+
+  test('Official timeline: a point opens its original sentence and link', async ({ page, u, request }) => {
+    const r = await request.get(u('official/'));
+    test.skip(r.status() === 404, 'data/authority-timeline.json not published yet, so the page is not built');
+    await page.goto(u('official/'));
+    await expect(page.locator('.of-today')).toBeAttached();
+    await page.locator('details.of-all > summary').click(); // the full timeline sits in "All sources", closed at first
+    const n = page.locator('.of-n').last();
+    await n.scrollIntoViewIfNeeded();
+    await n.click();
+    await expect(page.locator('#of-panel a[href^="https://"]')).toBeVisible();
+    await expect(page).toHaveURL(/official\/$/);
+  });
+
+  test('Token economics: a tag under a chain filters the table by its value', async ({ page, u, phone }) => {
+    test.skip(phone, 'phone rows are one line without tags; the same values are filters in the sheet');
+    await page.goto(u('#chains'));
+    const tag = page.locator('#tbody .etag[data-k]').first();
+    test.skip(!(await tag.count()), 'data/token-economics.json not published yet');
+    const k = await tag.getAttribute('data-k'), v = await tag.getAttribute('data-v');
+    await tag.click();
+    await expect(page).toHaveURL(new RegExp(`[?&]${k}=${v}`));
+    await expect(page.locator(`.fbtn[data-k="${k}"][data-v="${v}"]`)).toHaveAttribute('aria-pressed', 'true');
+    // every row left carries the same tag, and the filter's count matches the rows (the table shows 20 until expanded)
+    if (await page.locator('#showall').isVisible()) await page.locator('#showall button').click();
+    const rows = page.locator('#tbody tr:has(.etags)');
+    const n = await rows.count();
+    expect(n).toBeGreaterThan(0);
+    await expect(page.locator(`#tbody tr:has(.etag[data-k="${k}"][data-v="${v}"])`)).toHaveCount(n);
+    await expect(page.locator(`.fbtn[data-k="${k}"][data-v="${v}"] .n`)).toHaveText(String(n));
+  });
+
+  test('The chain title carries the project icon, and a chain without a recorded icon shows its first letter instead', async ({ page, u }) => {
+    await page.goto(u('chains/bitcoin/'));
+    await expect(page.locator('h1 img.cic')).toHaveCount(1);
+    await expect.poll(() => page.locator('h1 img.cic').evaluate((im) => im.complete && im.naturalWidth > 0)).toBe(true);
+    await page.goto(u('chains/aere-network/'));
+    await expect(page.locator('h1 img.cic')).toHaveCount(0);
+    await expect(page.locator('h1 .cic.nic')).toHaveAttribute('data-l', 'A');
+  });
+
+  test('Token economics: a chain page shows consensus, issuance, burning and the supply cap with sources', async ({ page, u }) => {
+    await page.goto(u('chains/bitcoin/'));
+    const cap = page.locator('.kv:has(.v .mono)').filter({ hasText: '21,000,000 BTC' });
+    test.skip(!(await cap.count()), 'data/token-economics.json not published yet');
+    await expect(cap.locator('a[href^="https://"]')).toHaveCount(1);
+    // 'not verified' is shown as a value, not hidden
+    await page.goto(u('chains/hyperliquid/'));
+    await expect(page.locator('.kv .v .mono').filter({ hasText: /Not verified|未核实/ })).toHaveCount(1);
+  });
+});
+
 test.describe('404 page', () => {
-  test('A missing address shows the 404 page, and its search opens the table', async ({ page, lang }) => {
-    const r = await page.goto('chains/no-such-chain/');
+  test('A missing address shows the 404 page in its language, and its search opens the table or the chain', async ({ page, lang, u }) => {
+    const r = await page.goto(u('chains/no-such-chain/'));
+    await expect(page.locator(`#nfq-${lang === 'zh' ? 'en' : 'zh'}`)).toBeHidden();
     expect(r.status()).toBe(404);
     const form = page.locator(`#nfq-${lang}`);
     await expect(form).toBeVisible();
     await expect(form).toHaveValue('no such chain');
-    await form.fill('bitcoin');
+    // a word that matches several chains opens the table filtered by it
+    await form.fill('dilithium');
     await form.press('Enter');
-    await page.waitForURL(/#chains\?q=bitcoin$/);
-    await expect(page.locator('#tbody tr.row[data-id="bitcoin"]')).toBeVisible();
+    await page.waitForURL(/#chains\?q=dilithium$/);
+    await expect(page.locator('#tbody tr.row').first()).toBeVisible();
+    expect(page.url().includes('/zh/')).toBe(lang === 'zh');
+    // an exact chain name opens that chain's page
+    await page.goto(u('chains/no-such-chain/'));
+    await page.locator(`#nfq-${lang}`).fill('bitcoin');
+    await page.locator(`#nfq-${lang}`).press('Enter');
+    await page.waitForURL(/chains\/bitcoin\/$/);
     expect(page.url().includes('/zh/')).toBe(lang === 'zh');
   });
 
@@ -352,5 +463,59 @@ test.describe('404 page', () => {
     expect(hrefs.length).toBe(4);
     for (const h of hrefs) expect((await request.get(h.split('#')[0])).status(), h).toBe(200);
     expect(hrefs.every((h) => h.startsWith(ORIGIN))).toBe(true);
+  });
+});
+
+test.describe('Sharing and citing', () => {
+  const local = (h) => h.replace(/^https:\/\/balance0014\.github\.io/, '').replace(/^\/post-quantum-blockchains\//, '');
+
+  test('Every home chart offers its image (PNG and SVG, our credit printed on it) and a citation in three formats', async ({ page, u, request, lang }) => {
+    await page.goto(u(''));
+    await expect(page.locator('figure.fig .cite-b')).toHaveCount(6);
+    const links = await page.locator('figure.fig .dli a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    expect(links).toHaveLength(12);
+    for (const h of links) {
+      expect(h).toMatch(lang === 'zh' ? /\/v\/[\d.]+\/C0\d-zh\.(png|svg)$/ : /\/v\/[\d.]+\/C0\d\.(png|svg)$/);
+      expect((await request.get(local(h))).status(), h).toBe(200);
+    }
+    const fold = page.locator('#fig-stages .mf-b[aria-expanded="false"]'); // phones show the chart folded at first
+    if (await fold.isVisible()) await fold.click();
+    const b = page.locator('#fig-stages .cite-b');
+    await b.scrollIntoViewIfNeeded();
+    await b.click();
+    const pop = page.locator('#citepop');
+    await expect(pop).toBeVisible();
+    await expect(pop.locator('pre')).toHaveCount(3);
+    await expect(pop.locator('#cp-0')).toHaveText(lang === 'zh'
+      ? /^数据来源：抗量子区块链进度表（balance0014\.github\.io\/post-quantum-blockchains\/zh\/#fig-stages） · github\.com\/Balance0014\/post-quantum-blockchains · 作者 @balance0014（x\.com\/balance0014），核对于 \S+，数据版本 v[\d.]+。$/
+      : /^Data: Post-Quantum Blockchains \(balance0014\.github\.io\/post-quantum-blockchains\/#fig-stages\) · github\.com\/Balance0014\/post-quantum-blockchains · by @balance0014 \(x\.com\/balance0014\), checked .+, data version v[\d.]+\.$/);
+    await expect(pop.locator('#cp-1')).toHaveText(/^Zhao, B\. \(\d{4}\)\. Post-Quantum Blockchains \(data version v[\d.]+\) \[Data set\]\. Retrieved .+, from https:\/\//);
+    await pop.locator('[data-cp="2"]').click();
+    expect(await clip(page)).toMatch(/^@misc\{pqblockchains\d{4}, author = \{Zhao, Balance\}, title = \{Post-Quantum Blockchains\}/);
+    await expect(page.locator('#pop'), 'the "Copied" note').toHaveText(/^(Copied|已复制)$/);
+    await page.keyboard.press('Escape');
+    await expect(pop).toBeHidden();
+  });
+
+  test('A chain page shares its own card (chain, stage, date) and offers it as an image', async ({ page, u, request, lang }) => {
+    await page.goto(u('chains/bitcoin/'));
+    const og = await page.locator('meta[property="og:image"]').getAttribute('content');
+    expect(og).toMatch(new RegExp(`/v/[\\d.]+/cards/bitcoin${lang === 'zh' ? '-zh' : ''}\\.png$`));
+    expect((await request.get(local(og))).status()).toBe(200);
+    await expect(page.locator('.dl-card a')).toHaveCount(2);
+    await page.locator('.dhead .cite-b').click();
+    await expect(page.locator('#cp-0')).toContainText('post-quantum-blockchains/' + (lang === 'zh' ? 'zh/' : '') + 'chains/bitcoin/');
+  });
+
+  test('A chart ID opens the original in its version\'s archive; an unknown ID says so', async ({ page, u }) => {
+    await page.goto(u('verify/'));
+    await page.locator('#vf-q').fill('v0.5-not-a-chart');
+    await page.locator('#vf-f button[type=submit]').click();
+    await expect(page.locator('#vf-m')).toBeVisible();
+    await page.locator('#vf-q').fill('v0.5-c03');
+    await page.locator('#vf-f button[type=submit]').click();
+    await expect(page).toHaveURL(/\/v\/0\.5\/#C03$/);
+    await expect(page.locator('#C03 img')).toBeVisible();
+    await expect(page.locator('#C03 .note-small a')).toHaveAttribute('href', /#fig-months$/);
   });
 });

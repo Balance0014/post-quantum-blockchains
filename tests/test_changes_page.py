@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""The weekly changes page, built from a fixture issue: it lists the issue's changes and, under "New on X", every
-checked X post dated inside the issue's range and none older. Runs without network:
+"""The weekly changes page, built from two fixture issues: it lists the newest issue's changes and, under "New on X",
+every checked X post dated inside the issue's range and none older; each issue also has its own page at
+/changes/YYYY-MM-DD/, which the feed, the sitemap and the "Earlier issues" list link to. Runs without network:
 
   python3 -B tests/test_changes_page.py
 """
@@ -34,9 +35,18 @@ class ChangesPage(unittest.TestCase):
             {'date': since, 'chain': cid, 'type': 'code', 'stage': None, 'en': 'Fixture change for the test.',
              'zh': '测试用的变化。', 'url': 'https://github.com/Balance0014/post-quantum-blockchains'}]}
         (tmp / 'changes/2099-01-01.json').write_text(json.dumps(issue, ensure_ascii=False), encoding='utf-8')
+        old = {'date': '2000-01-08', 'range': {'from': '2000-01-01', 'to': '2000-01-07'}, 'source': 'test', 'items': [
+            {'date': '2000-01-03', 'chain': cid, 'type': 'code', 'stage': None, 'en': 'Older fixture change.',
+             'zh': '更早的测试变化。', 'url': 'https://github.com/Balance0014/post-quantum-blockchains'}]}
+        (tmp / 'changes/2000-01-08.json').write_text(json.dumps(old, ensure_ascii=False), encoding='utf-8')
         subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/build_site.py'), '--out', str(tmp / 'site'),
                         '--changes', str(tmp / 'changes')], check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
-        cls.html = {l: (tmp / 'site' / p / 'changes/index.html').read_text(encoding='utf-8') for l, p in (('en', ''), ('zh', 'zh'))}
+        site = tmp / 'site'
+        cls.html = {l: (site / p / 'changes/index.html').read_text(encoding='utf-8') for l, p in (('en', ''), ('zh', 'zh'))}
+        cls.issue = {(l, d): (site / p / 'changes' / d / 'index.html').read_text(encoding='utf-8')
+                     for l, p in (('en', ''), ('zh', 'zh')) for d in ('2099-01-01', '2000-01-08')}
+        cls.feed = {l: (site / p / 'changes/feed.xml').read_text(encoding='utf-8') for l, p in (('en', ''), ('zh', 'zh'))}
+        cls.sitemap = (site / 'sitemap.xml').read_text(encoding='utf-8')
 
     @classmethod
     def tearDownClass(cls):
@@ -64,6 +74,23 @@ class ChangesPage(unittest.TestCase):
         order = sorted(self.inside, key=sec.find)
         self.assertEqual([self.date[u] for u in order], sorted((self.date[u] for u in order), reverse=True))
         self.assertGreaterEqual(sec.count('/chains/'), len(self.inside))
+
+
+    def test_each_issue_has_its_own_page(self):
+        self.assertIn('Fixture change for the test.', self.issue['en', '2099-01-01'])
+        self.assertIn('Older fixture change.', self.issue['en', '2000-01-08'])
+        self.assertIn('更早的测试变化。', self.issue['zh', '2000-01-08'])
+        self.assertNotIn('Fixture change for the test.', self.issue['en', '2000-01-08'], 'an older issue does not show newer changes')
+        for lang in ('en', 'zh'):
+            self.assertRegex(self.html[lang], r'href="[^"]*changes/2000-01-08/"', f'{lang}: "Earlier issues" links to the issue page')
+        for d in ('2099-01-01', '2000-01-08'):
+            self.assertIn(f'changes/{d}/</loc>', self.sitemap)
+
+    def test_feed_links_each_issue_page(self):
+        for lang in ('en', 'zh'):
+            links = re.findall(r'<item>.*?<link>([^<]+)</link>', self.feed[lang])
+            self.assertEqual(len(links), 2)
+            self.assertTrue(links[0].endswith('changes/2099-01-01/') and links[1].endswith('changes/2000-01-08/'), links)
 
 
 if __name__ == '__main__':

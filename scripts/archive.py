@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Render and keep the images of one data version: every home chart and every chain's share card, in English and Chinese,
+as PNG and SVG with our credit lines, chart ID and logo printed on them, plus the data files of that version and a
+SHA256SUMS of all of them.
+They go to archive/v/<version>/ and are never changed afterwards: the site serves them at /v/<version>/, links its
+"Download image" buttons and chain share cards to the current version's files, and /verify/ opens an ID such as v0.5-C03.
+
+Usage:
+  python3 scripts/archive.py           render archive/v/<data version>/ (needs Chrome and Node 22+; refuses if it exists)
+  python3 scripts/archive.py --check   exit 1 if the current data version has no archive, its images no longer match
+                                       the data, or an archived file was changed (no Chrome needed)
+
+When the chart data changes (a stage, a new chain, a milestone, the market-cap order), raise the version in
+data/release.json and CITATION.cff first: a version's images stay as they were published.
+"""
+import hashlib
+import json
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+import zlib
+from html import escape
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_site as B  # noqa: E402
+import embeds as E  # noqa: E402
+
+ROOT = B.ROOT
+DATA_FILES = ('chains.csv', 'chains.json', 'chart-top-stages.csv', 'chart-mainnet-since.csv', 'chart-milestones-month.csv', 'stage-history.csv')
+
+
+def current():
+    data, mc, mcap_date, checked, views = B.site_views()
+    release = json.loads((ROOT / 'data' / 'release.json').read_text(encoding='utf-8'))
+    return {'version': B.data_version(release['version']), 'release': release['version'],
+            'fingerprint': B.shot_fingerprint(views, B.milestone_months(views, checked)), 'date': B.data_as_of(views, checked)}
+
+
+def sha(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def check():
+    cur, errors = current(), []
+    for m in sorted(B.ARCHIVE.glob('*/manifest.json')) if B.ARCHIVE.exists() else []:
+        man = json.loads(m.read_text(encoding='utf-8'))
+        for rel, h in man['sha256'].items():
+            p = m.parent / rel
+            if not p.exists() or sha(p) != h:
+                errors.append(f'archive/v/{man["version"]}/{rel} was changed or removed; archived files never change')
+    m = B.ARCHIVE / cur['version'] / 'manifest.json'
+    if not m.exists():
+        errors.append(f'data version {cur["version"]} has no archived images. Run: python3 scripts/archive.py')
+    elif json.loads(m.read_text(encoding='utf-8'))['fingerprint'] != cur['fingerprint']:
+        errors.append(f'the chart data changed since data version {cur["version"]} was archived. Raise the version in '
+                      'data/release.json and CITATION.cff, then run: python3 scripts/archive.py')
+    cff = (ROOT / 'CITATION.cff').read_text(encoding='utf-8')
+    if f'version: "v{cur["version"]}"' not in cff or f'version: {cur["release"]}' not in cff:
+        errors.append(f'CITATION.cff should say version: {cur["release"]} and, under preferred-citation, version: "v{cur["version"]}"')
+    for e in errors:
+        print(e)
+    if not errors:
+        print(f'archive for data version {cur["version"]} is current')
+    return 1 if errors else 0
+
+
+def shrink(folder):
+    """Fewer bytes per PNG with no visible change: pngquant when installed, else a 256-colour palette with Pillow."""
+    pngs = list(folder.rglob('*.png'))
+    if shutil.which('pngquant'):
+        for p in pngs:
+            subprocess.run(['pngquant', '--force', '--skip-if-larger', '--quality', '80-98', '--output', str(p), '--', str(p)], check=False)
+        return
+    try:
+        from PIL import Image
+    except ImportError:
+        print('note: neither pngquant nor Pillow is installed; PNGs are kept as Chrome wrote them', file=sys.stderr)
+        return
+    for p in pngs:
+        before = p.stat().st_size
+        tmp = p.with_suffix('.q.png')
+        with Image.open(p) as im:
+            im.convert('RGB').quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(tmp, optimize=True)
+        if tmp.stat().st_size < before:
+            tmp.replace(p)
+        else:
+            tmp.unlink()
+
+
+def credit_fields(version, rel):
+    """What every archived image says about itself, readable without looking at it: author, source, copyright, license, chart ID."""
+    stem = re.sub(r'-zh$', '', Path(rel).stem)
+    return {'Title': f'v{version}-{stem}', 'Author': f'{E.AUTHOR} ({E.HANDLE}, {E.X_SHORT})', 'Source': E.REPO_URL,
+            'Copyright': E.CREDIT_EN, 'License': f"{E.DATA_LICENSE['name']} ({E.DATA_LICENSE['url']}); terms {E.LICENSE_URL}"}
+
+
+def png_with_text(data, fields):
+    """The PNG with one iTXt chunk (UTF-8) per field, right after IHDR."""
+    def chunk(kind, body):
+        return struct.pack('>I', len(body)) + kind + body + struct.pack('>I', zlib.crc32(kind + body) & 0xffffffff)
+    end_ihdr = 8 + 4 + 4 + 13 + 4
+    extra = b''.join(chunk(b'iTXt', k.encode('latin-1') + b'\0\0\0' + b'\0' + b'\0' + v.encode('utf-8')) for k, v in fields.items())
+    return data[:end_ihdr] + extra + data[end_ihdr:]
+
+
+def svg_with_metadata(text, fields):
+    """The SVG with a Dublin Core <metadata> block right after its opening tag."""
+    dc = {'Title': 'title', 'Author': 'creator', 'Source': 'source', 'Copyright': 'rights'}
+    meta = ('<metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" '
+            'xmlns:cc="http://creativecommons.org/ns#"><rdf:Description rdf:about="">'
+            + ''.join(f'<dc:{dc[k]}>{escape(v)}</dc:{dc[k]}>' for k, v in fields.items() if k in dc)
+            + f'<cc:license rdf:resource="{E.DATA_LICENSE["url"]}"/></rdf:Description></rdf:RDF></metadata>')
+    i = text.index('>', text.index('<svg')) + 1
+    return text[:i] + meta + text[i:]
+
+
+def stamp(folder, version):
+    """Write the credit into every image file of an archive (after shrinking, which would drop PNG text chunks)."""
+    for p in sorted(folder.rglob('*')):
+        rel = p.relative_to(folder).as_posix()
+        if p.suffix == '.png':
+            p.write_bytes(png_with_text(p.read_bytes(), credit_fields(version, rel)))
+        elif p.suffix == '.svg':
+            p.write_text(svg_with_metadata(p.read_text(encoding='utf-8'), credit_fields(version, rel)), encoding='utf-8')
+
+
+def render():
+    cur = current()
+    dest = B.ARCHIVE / cur['version']
+    if dest.exists():
+        sys.exit(f'archive/v/{cur["version"]}/ exists, and archived images never change. If the chart data changed, raise the '
+                 'version in data/release.json and CITATION.cff first.')
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        site, out = tmp / 'site', tmp / 'out'
+        out.mkdir()
+        subprocess.run([sys.executable, '-B', str(ROOT / 'scripts' / 'build_site.py'), '--out', str(site)], check=True)
+        subprocess.run(['node', str(B.SITE_SRC / 'shots.js'), str(site), str(out)], check=True)
+        shots = json.loads((out / 'shots.json').read_text(encoding='utf-8'))
+        (out / 'shots.json').unlink()
+        shrink(out)
+        stamp(out, cur['version'])
+        (out / 'data').mkdir()
+        for f in DATA_FILES:
+            shutil.copyfile(site / 'data' / f, out / 'data' / f)
+        # SHA256SUMS: every image and data file of this version, for `sha256sum -c SHA256SUMS` in a downloaded copy
+        files = sorted(p.relative_to(out).as_posix() for p in out.rglob('*') if p.is_file())
+        (out / 'SHA256SUMS').write_text(''.join(f'{sha(out / f)}  {f}\n' for f in files), encoding='utf-8')
+        files = sorted(files + ['SHA256SUMS'])
+        manifest = {'version': cur['version'], 'release': cur['release'], 'date': cur['date'], 'fingerprint': cur['fingerprint'],
+                    'files': sorted(shots['files'], key=lambda n: (n.startswith('cards/'), n)), 'dims': shots['dims'],
+                    'data': list(DATA_FILES), 'sha256': {f: sha(out / f) for f in files}}
+        (out / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+        B.ARCHIVE.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(out, dest)
+    size = sum(p.stat().st_size for p in dest.rglob('*') if p.is_file())
+    print(f'archive/v/{cur["version"]}/: {len(manifest["files"])} images x 2 languages x PNG and SVG, {size // 1024} KB')
+
+
+if __name__ == '__main__':
+    sys.exit(check() if '--check' in sys.argv else render())

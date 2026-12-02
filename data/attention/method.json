@@ -1,0 +1,47 @@
+{
+ "about": "Method notes shown at the foot of /attention/. spot_check: posts read by hand to see whether they are on topic, as one sentence per language.",
+ "spot_check": {
+  "en": "Spot check, 2 Dec 2026: of 30 posts drawn evenly over the last 7 days, 25 were about the quantum threat to crypto or post-quantum cryptography and 5 were promotion or mentioned quantum only in passing; of 20 Chinese-language posts, 15 were on topic.",
+  "zh": "抽检（2026-12-02）：最近 7 天按时间均匀抽 30 条，25 条在谈量子对加密货币的威胁或抗量子密码，5 条是推广或只是顺带提到量子；中文帖抽 20 条，15 条切题。"
+ },
+ "excluded": [
+  {
+   "en": "reposts",
+   "zh": "转帖"
+  },
+  {
+   "en": "“Quantum AI” trading scams",
+   "zh": "「Quantum AI」交易骗局"
+  },
+  {
+   "en": "the “quantum financial system” conspiracy theory",
+   "zh": "「量子金融系统」阴谋论"
+  },
+  {
+   "en": "`Quantum Cats` (an NFT collection)",
+   "zh": "`Quantum Cats`（一个 NFT 系列）"
+  },
+  {
+   "en": "`P vs NP`",
+   "zh": "`P vs NP`"
+  },
+  {
+   "en": "news round-ups in Chinese (`日报`, `早报`, `快讯`, `要闻`)",
+   "zh": "新闻合集（日报、早报、快讯、要闻）"
+  }
+ ],
+ "limits": [
+  {
+   "en": "Bot posts are counted along with everyone else's.",
+   "zh": "机器人发的帖子也算在内。"
+  },
+  {
+   "en": "Deleted posts are not counted, so older weeks can read a little lower than they were at the time.",
+   "zh": "删除的帖子不计，所以较早的周可能比当时略低。"
+  },
+  {
+   "en": "It counts attention, not opinion: it is not a price signal and says nothing about whether people are positive or negative.",
+   "zh": "它只数关注度，不分看法：不是价格信号，也不代表看多或看空。"
+  }
+ ]
+}

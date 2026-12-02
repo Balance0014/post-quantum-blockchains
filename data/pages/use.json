@@ -1,0 +1,116 @@
+{
+ "slug": "use",
+ "group": "research",
+ "nav": {
+  "en": "How to use our data",
+  "zh": "怎么使用我们的数据"
+ },
+ "title": {
+  "en": "How to use our data",
+  "zh": "怎么使用我们的数据"
+ },
+ "desc": {
+  "en": "Use, quote and republish our figures, charts and data, commercial use included, with a credit · No permission needed",
+  "zh": "引用、转载、商用我们的数字、图表和数据都可以，注明出处即可 · 不用申请"
+ },
+ "lede": {
+  "en": "What you may do with our figures, charts and data, and how to credit them. They are under CC BY 4.0: any use, commercial use included, needs no permission, only the credit.",
+  "zh": "我们的数字、图表和数据可以怎么用、怎么注明出处。它们采用 CC BY 4.0：任何用途都可以，商用也可以，不用申请，注明出处即可。"
+ },
+ "sections": [
+  {
+   "id": "terms",
+   "body": [
+    {
+     "label": {
+      "en": "Any use: no permission needed.",
+      "zh": "怎么用：不用申请。"
+     },
+     "p": {
+      "en": "Quote, copy, republish or adapt our figures, charts, text and data in a report, article, post, slide deck, video, website, app or database, commercial ones included, as long as you credit us: \"Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014), data as of {asof}\". From data version 0.6.0 the credit names the repository and the X account; copies of 0.5.0 and earlier may keep their old credit. Keep the credit that comes with each chart.",
+      "zh": "在报告、文章、帖子、课件、视频、网站、应用或数据库里引用、复制、转载或改编我们的数字、图表、文字和数据，商用也可以，注明出处就行。出处写法：「数据来源：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014），数据截至 {asof}」。从 0.6.0 版起，署名要带上代码库和 X 账号；0.5.0 及更早的副本可以沿用原来的署名。图表自带的出处请保留。"
+     }
+    },
+    {
+     "label": {
+      "en": "How to credit:",
+      "zh": "怎么署名："
+     },
+     "p": {
+      "en": "Show the credit and its links where the data is shown, as far as the medium allows, not only in a footer or an about page; the official badge or card carries it for you. We also ask, without making it a condition, that you show the check date and keep your copy up to date. If you like, tell us about your use in a \"Used by\" issue on GitHub; it is optional.",
+      "zh": "在用到数据的地方显示上面的出处和链接，按媒介的条件尽量做到，不要只放在页脚或「关于」页；直接用官方徽章、卡片就自带署名。另外请标出核对日期，并及时同步更新，这是请求，不是条件。愿意的话，可以在 GitHub 开一个「Used by」告诉我们，自愿。"
+     }
+    },
+    {
+     "label": {
+      "en": "Not allowed:",
+      "zh": "不能做的："
+     },
+     "p": {
+      "en": "passing the data on without the credit, presenting our stages as your own rating, or implying that we endorse any project.",
+      "zh": "去掉出处转发；把我们的档位说成你自己的评级；暗示我们为任何项目背书。"
+     }
+    },
+    {
+     "note": {
+      "en": "Full terms are in the LICENSE file: from version 0.6.0, data, charts and text are CC BY 4.0, and scripts are MIT. Version 0.5.x was CC BY-NC 4.0 with two additional permissions, and copies of 0.5.x stay under those terms; versions up to 0.4.0 are CC BY 4.0.",
+      "zh": "法律全文见 LICENSE：从 0.6.0 版起，数据、图表、文字为 CC BY 4.0，脚本为 MIT。0.5.x 版是 CC BY-NC 4.0 加两项额外许可，0.5.x 的副本仍按当时的条款；0.4.0 及更早的版本是 CC BY 4.0。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "integrate",
+   "h": {
+    "en": "Build on the data",
+    "zh": "接入数据"
+   },
+   "body": [
+    {
+     "p": {
+      "en": "Every file is served with cross-origin requests allowed and needs no key. data/openapi.json describes every address, and data/schema/chain-v1.json defines a chain file.",
+      "zh": "所有文件都允许跨域读取，不用密钥。data/openapi.json 描述了每个地址，data/schema/chain-v1.json 定义了单条链的文件。"
+     }
+    },
+    {
+     "label": {
+      "en": "Check a download:",
+      "zh": "核对下载："
+     },
+     "p": {
+      "en": "data/SHA256SUMS lists the SHA-256 of every file under data/. Put the files you downloaded in one folder with it and run \"sha256sum -c SHA256SUMS\"; on macOS, run \"shasum -a 256 -c SHA256SUMS\".",
+      "zh": "data/SHA256SUMS 列出了数据文件夹里每个文件的 SHA-256。把下载的文件和它放在同一个文件夹，运行「sha256sum -c SHA256SUMS」核对；macOS 上运行「shasum -a 256 -c SHA256SUMS」。"
+     }
+    },
+    {
+     "label": {
+      "en": "Stuck?",
+      "zh": "接不上？"
+     },
+     "p": {
+      "en": "Open an integration help issue: we reply within 2 days and debug it with you there.",
+      "zh": "开一个「接入求助」issue：我们 2 天内回复，会在 issue 里配合你调试。"
+     }
+    },
+    {
+     "links": [
+      {
+       "href": "https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=integration.yml",
+       "text": {
+        "en": "Integration help",
+        "zh": "接入求助"
+       }
+      },
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/data/openapi.json",
+       "text": {
+        "en": "OpenAPI description",
+        "zh": "OpenAPI 描述"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
