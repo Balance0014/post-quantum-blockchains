@@ -646,7 +646,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'x_talk': sorted(c.get('x_talk') or [], key=lambda t: t['date'], reverse=True),
         # no company or foundation and no named developer on X: the X block shows this note (and the 7-day community count, when there is one)
         'no_team': bool(c.get('no_team')), 'no_team_note': c.get('no_team_note'), 'x_c7': c.get('x_community_7d'), 'x_c7_to': ((c.get('x_community_7d_window') or {}).get('end') or '')[:10] or None,
-        'basis_src': bsrc, 'basis_grade': bgrade,
+        'basis_src': bsrc, 'basis_grade': bgrade, 'basis_more': c.get('stage_basis_more'),
         'since': since,
         'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'flab': c.get('flag_label') or {}, 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': bool(HYBRID.search(c['algo']['en'])),
         'cov': COVERAGE.get(c['stage'], 'none'), 'mig': field(c, 'migration'), 'audit': field(c, 'audit'), 'expo': field(c, 'exposure'),

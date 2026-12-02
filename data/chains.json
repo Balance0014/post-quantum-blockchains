@@ -16059,6 +16059,13 @@
     "en": "The official whitepaper (v2.0.2) and the public SDK (crates/retium-sdk/src/key.rs) use ML-DSA-44 as the only signature scheme, and the public testnet is producing blocks. The node code is not public and no on-chain transaction signature was checked, so the stage is capped at 2.",
     "zh": "官方白皮书（v2.0.2）和公开 SDK（crates/retium-sdk/src/key.rs）只用 ML-DSA-44 一种签名，公开测试网在出块。节点代码不公开，链上交易的签名也没核对，所以最高记 2 档。"
    },
+   "stage_basis_more": {
+    "anchor": "stage-evidence",
+    "label": {
+     "en": "What each stage needs",
+     "zh": "每一档要交什么证据"
+    }
+   },
    "algo": {
     "en": "ML-DSA-44 (FIPS 204), the only scheme",
     "zh": "ML-DSA-44（FIPS 204），唯一的签名方案"

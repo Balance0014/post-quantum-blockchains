@@ -129,6 +129,10 @@ def validate_chains():
             bilingual(c[f],f'{cid}.{f}')
         if c.get('note'):
             bilingual(c['note'],f'{cid}.note')
+        # an optional link from the stage text to a section of the method page
+        if c.get('stage_basis_more'):
+            require(re.fullmatch(r'[a-z0-9-]+',c['stage_basis_more'].get('anchor') or ''),f'stage_basis_more.anchor is a lowercase heading id: {cid}')
+            bilingual(c['stage_basis_more']['label'],f'{cid}.stage_basis_more.label')
         for k,v in (c.get('four') or {}).items():
             require(k in {'today','watch','can','next'},f'Unknown box {k}: {cid}')
             bilingual(v,f'{cid}.four.{k}')
