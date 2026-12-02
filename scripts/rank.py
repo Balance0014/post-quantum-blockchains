@@ -6,9 +6,13 @@ Writes data/market_cap.json: CoinGecko's top TOP_N coins by market cap (TOP_N be
 and name (no prices). Then checks that every coin in that list is either tracked in data/chains.json
 (by coingecko_id) or listed in chains.json "not_listed" with the reason it is left out.
 
+Every chain's mcap_rank in data/chains.json is copied from market_cap.json (None outside the top N), so chains.json,
+chains.csv and the API always give the same rank; --check fails when they drift apart.
+
 Usage:
-  python3 scripts/rank.py            fetch, write data/market_cap.json, report unclassified coins
-  python3 scripts/rank.py --check    only check the current data/market_cap.json (no network)
+  python3 scripts/rank.py            fetch, write data/market_cap.json, copy the ranks into chains.json, report unclassified coins
+  python3 scripts/rank.py --sync     copy the ranks of the current market_cap.json into chains.json (no network)
+  python3 scripts/rank.py --check    only check the current data/market_cap.json and the ranks in chains.json (no network)
 Exit code 1 when a top-N coin is neither tracked nor listed as left out, so a person decides.
 """
 import argparse
@@ -45,13 +49,40 @@ def unclassified(market, chains):
     return [c for c in market['coins'] if c['id'] not in tracked and c['id'] not in left_out]
 
 
+def rank_drift(market, chains):
+    """Chains whose mcap_rank differs from market_cap.json: [(id, in chains.json, in market_cap.json)]."""
+    by = {c['id']: c['rank'] for c in market['coins']}
+    return [(c['id'], c.get('mcap_rank'), by.get(c.get('coingecko_id'))) for c in chains['chains']
+            if c.get('mcap_rank') != by.get(c.get('coingecko_id'))]
+
+
+def sync_ranks(market):
+    path = ROOT / 'data/chains.json'
+    chains = json.loads(path.read_text(encoding='utf-8'))
+    by = {c['id']: c['rank'] for c in market['coins']}
+    n = 0
+    for c in chains['chains']:
+        want = by.get(c.get('coingecko_id'))
+        if c.get('mcap_rank') != want:
+            if 'mcap_rank' not in c:  # keep the field next to coingecko_id, where the other chains have it
+                items = list(c.items())
+                at = next((i + 1 for i, (k, _) in enumerate(items) if k == 'coingecko_id'), len(items))
+                c.clear()
+                c.update(items[:at] + [('mcap_rank', want)] + items[at:])
+            c['mcap_rank'] = want
+            n += 1
+    path.write_text(json.dumps(chains, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    print(f'chains.json: {n} rank(s) copied from market_cap.json')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true')
+    ap.add_argument('--sync', action='store_true')
     args = ap.parse_args()
     out = ROOT / 'data/market_cap.json'
     old = json.loads(out.read_text(encoding='utf-8')) if out.exists() else {}
-    if args.check:
+    if args.check or args.sync:
         market = old
     else:
         n = TOP_N
@@ -67,6 +98,8 @@ def main():
                       for c in sorted(rows, key=lambda c: c['market_cap_rank'] or 999)],
         }
         out.write_text(json.dumps(market, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    if not args.check:
+        sync_ranks(market)
     chains = json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))
     missing = unclassified(market, chains)
     top = market.get('top') or len(market['coins'])
@@ -74,6 +107,12 @@ def main():
         print(f'market_cap.json lists the top {top}, but TOP_N is {TOP_N}. Run: python3 scripts/rank.py')
         return 1
     print(f"market_cap.json: {len(market['coins'])} coins, queried {market['queried_at_utc']}")
+    drift = rank_drift(market, chains)
+    if drift:
+        print(f'{len(drift)} chain(s) in chains.json have a different mcap_rank from market_cap.json. Run: python3 scripts/rank.py --sync')
+        for i, have, want in drift[:20]:
+            print(f'  {i}: {have} in chains.json, {want} in market_cap.json')
+        return 1
     if missing:
         print(f'{len(missing)} top-{top} coin(s) are neither tracked in chains.json nor listed in not_listed:')
         for c in missing:

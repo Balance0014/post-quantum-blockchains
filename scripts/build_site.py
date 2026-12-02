@@ -1140,7 +1140,8 @@ def milestone_events(views):
 CSV_COLUMNS = ('id', 'name', 'ticker', 'group', 'kind', 'market_cap_rank', 'stage', 'stage_name', 'algorithm',
                'default_signature', 'standard_status', 'security_level', 'publicly_broken_parameters', 'coverage', 'migration', 'migration_source', 'audit', 'audit_source',
                'pq_progress_90d', 'latest_pq_progress', 'network_status', 'pq_mainnet_since', 'pq_mainnet_since_basis',
-               'pq_mainnet_since_source', 'stage_basis', 'stage_source', 'last_reviewed', 'page', 'category', 'credit')
+               'pq_mainnet_since_source', 'stage_basis', 'stage_source', 'last_reviewed', 'page', 'category', 'credit',
+               'data_version', 'data_checked')  # columns are only added at the end, never moved
 
 CSV_STATUS = {'std': 'nist_standard', 'sel': 'nist_selected', 'var': 'variant_not_reviewed', 'hash': 'stateful_hash_based',
               'custom': 'own_construction', 'none': 'none'}
@@ -1163,8 +1164,13 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
     the website. They are written fresh from data/ on every build, so they always match the pages."""
     d = out / 'data'
     d.mkdir()
-    for name in ('chains.json', 'network.json', 'projects.json', 'sources.json'):
+    for name in ('network.json', 'projects.json', 'sources.json'):
         shutil.copyfile(ROOT / 'data' / name, d / name)
+    # chains.json as we maintain it, stamped with the data version and check date like the API files
+    full = load('data/chains.json')
+    full = {k: full[k] for k in ('schema_version',)} | {'version': release['version'], 'data_checked': checked} | \
+        {k: v for k, v in full.items() if k != 'schema_version'}
+    (d / 'chains.json').write_text(json.dumps(full, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     page = lambda v: ORIGIN + base + f"chains/{v['id']}/"
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator='\n')
@@ -1177,7 +1183,8 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
                     'yes' if 'broken' in v['chips'] else '', v['cov'], mig.get('value', ''), mig.get('source_url', ''),
                     aud.get('value', ''), aud.get('source_url', ''), prog['n90'], (prog['latest'] or {}).get('date', ''),
                     v['net']['status'], s.get('date', ''), s.get('basis', ''), s.get('source_url', ''),
-                    v['basis']['en'], v['basis_src'] or '', v['reviewed'], page(v), v['category'], embeds.CREDIT_EN])  # the credit travels with every row
+                    v['basis']['en'], v['basis_src'] or '', v['reviewed'], page(v), v['category'], embeds.CREDIT_EN,  # the credit travels with every row
+                    release['version'], checked])
     (d / 'chains.csv').write_text(buf.getvalue(), encoding='utf-8')
     top = [v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade']
     by_stage = lambda vs: ', '.join(f'stage {s}: {sum(1 for v in vs if v["stage"] == s)}' for s in range(6))
@@ -1255,6 +1262,21 @@ def embed_urls(v, base):
     return ({'en': f"{o}chains/{v['id']}/", 'zh': f"{o}zh/chains/{v['id']}/"},
             {'en': f"{o}badges/{v['id']}.svg", 'zh': f"{o}badges/zh/{v['id']}.svg"},
             {'en': f"{o}badges/card/{v['id']}.svg", 'zh': f"{o}badges/card/zh/{v['id']}.svg"})
+
+
+def check_ranks(out):
+    """chains.json, chains.csv and the API must give every chain the same market-cap rank (all come from
+    data/market_cap.json through scripts/rank.py); stop the build when they differ."""
+    d = out / 'data'
+    full = {c['id']: c.get('mcap_rank') for c in json.loads((d / 'chains.json').read_text(encoding='utf-8'))['chains']}
+    with open(d / 'chains.csv', encoding='utf-8') as f:
+        sheet = {r['id']: int(r['market_cap_rank']) if r['market_cap_rank'] else None for r in csv.DictReader(f)}
+    api = {c['id']: c['market_cap_rank'] for c in json.loads((d / 'chains' / 'index.json').read_text(encoding='utf-8'))['chains']}
+    bad = [f'{i}: chains.json {full.get(i)}, chains.csv {sheet.get(i)}, API {api.get(i)}'
+           for i in sorted(set(full) | set(sheet) | set(api)) if not (full.get(i) == sheet.get(i) == api.get(i))]
+    if bad:
+        sys.exit(f'{len(bad)} chain(s) have different market-cap ranks in chains.json, chains.csv and the API '
+                 '(run python3 scripts/rank.py --sync):\n' + '\n'.join(bad[:30]))
 
 
 def write_embeds(out, views, checked, release, base):
@@ -1534,7 +1556,7 @@ def site_views():
     projects = {p['id']: p for p in load('data/projects.json')['projects']}
     sources = {s['id']: s for s in load('data/sources.json')['sources']}
     sizes = {p['id']: p for p in load('data/signature-sizes.json')['parameters']}
-    checked = (net.get('checked_at_utc') or '')[:10] or max(c['last_reviewed'] for c in data['chains'])
+    checked = net_checked(net) or max(c['last_reviewed'] for c in data['chains'])
     hist, holders = load('data/stage-history.json'), load('data/holders.json', {})
     views = [chain_view(c, net, ranks, projects, sources, sizes, checked, hist, holders) for c in data['chains']]
     E = load(EXTRA['econ'], None)
@@ -1569,6 +1591,17 @@ def write_feeds(out, changes, base):
         d = out / ('zh/changes' if lang == 'zh' else 'changes')
         d.mkdir(parents=True, exist_ok=True)
         (d / 'feed.xml').write_text(xml, encoding='utf-8')
+
+
+def net_checked(net):
+    """The date shown as 'network data checked': the oldest of every chain's own block check (a chain the patrol
+    could not read keeps the run's date), so the header never claims a fresher check than the stalest chain had."""
+    run = (net.get('checked_at_utc') or '')[:10]
+    chains = net.get('chains') or {}
+    rows = chains.values() if isinstance(chains, dict) else chains
+    days = [((r.get('block') or {}).get('queried_at_utc') or run)[:10] for r in rows] + [run]
+    days = [d for d in days if d]
+    return min(days) if days else None
 
 
 def data_as_of(views, checked):
@@ -1810,6 +1843,7 @@ def main():
     if add:
         llms.write_text(llms.read_text(encoding='utf-8').replace('\n## Data', '\n'.join(add) + '\n\n## Data', 1), encoding='utf-8')
     write_embeds(out, views, checked, release, base)
+    check_ranks(out)
     write_chart_files(out, views, months)
     write_history_file(out, views, method_versions)
     # /badges/ and /badges/zh/ hold only the image files; their index sends readers to the embed section of the data page
