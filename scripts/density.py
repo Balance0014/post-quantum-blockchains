@@ -9,9 +9,12 @@ sees before any script runs). For every page, in both languages:
   2. Long explanation blocks: a visible paragraph, list item, definition or caption longer than 40 characters (Chinese pages)
      or 90 characters (English pages). Text inside tables, charts (svg), menus, buttons and form fields, and the "ⓘ" definition
      popovers (they are attributes, not page text) does not count.
-  3. Judgment words, listed with where they occur; they are only reported, never counted against the limits.
+  3. Repeated phrases: 10+ characters (Chinese) or 30+ (English) shared by two or more different blocks of the page, so
+     one fact written in several places shows up even when the sentences around it differ. Menus, tables, buttons, the
+     footer and the credit line under figures are left out.
+  4. Judgment words, listed with where they occur; they are only reported, never counted against the limits.
 --report prints everything and always exits 0. --strict exits 1 when any page has a repeated sentence or a long block over the
-limits. --baseline FILE (used in CI) exits 1 when a page has more long blocks or more repeated sentences than FILE records for it,
+limits. --baseline FILE (used in CI) exits 1 when a page has more long blocks, repeated sentences or repeated phrases than FILE records,
 so the text can only get shorter; after a pass that shortens pages, record the new counts with --write-baseline FILE.
 """
 import argparse
@@ -32,13 +35,15 @@ BLOCK = {'p', 'li', 'dd', 'dt', 'figcaption', 'blockquote', 'h1', 'h2', 'h3', 'h
 EXPLAIN = {'p', 'li', 'dd', 'figcaption', 'blockquote'}  # blocks that count as explanations (not headings, labels or buttons)
 SKIP_TAGS = {'script', 'style', 'svg', 'noscript', 'template', 'table', 'nav', 'button', 'select', 'textarea', 'label', 'head', 'pre', 'code'}
 SKIP_CLASS = {'sr', 'chips', 'chip', 'term', 'toc', 'kpis', 'embed', 'snip', 'fig-b', 'fig-f', 'acts', 'cite', 'dli'}
+WM_CLASS = {'crd', 'wm', 'svg-wm'}  # the credit/watermark line under a figure or card: left out of the phrase check
+MIN_PHRASE = {'zh': 10, 'en': 30}
 VOID = {'br', 'img', 'input', 'meta', 'link', 'hr', 'source', 'wbr', 'col', 'area', 'base', 'track'}
 
 
 class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.stack, self.out, self.cur, self.cur_tag, self.hidden = [], [], [], None, 0
+        self.stack, self.out, self.cur, self.cur_tag, self.hidden, self.wm, self.cur_wm = [], [], [], None, 0, 0, False
 
     def start_block(self, tag):
         self.flush()
@@ -46,9 +51,9 @@ class Page(HTMLParser):
 
     def flush(self):
         text = re.sub(r'\s+', ' ', ''.join(self.cur)).strip()
-        self.cur = []
+        self.cur, wm, self.cur_wm = [], self.cur_wm, False
         if text:
-            self.out.append((self.cur_tag, text))
+            self.out.append((self.cur_tag, text, wm))
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -58,15 +63,18 @@ class Page(HTMLParser):
             return
         skip = (tag in SKIP_TAGS or 'hidden' in a or a.get('aria-hidden') == 'true' or a.get('role') == 'tooltip'
                 or bool(SKIP_CLASS & set((a.get('class') or '').split())))
-        self.stack.append((tag, skip))
+        wm = bool(WM_CLASS & set((a.get('class') or '').split())) or tag == 'footer'
+        self.stack.append((tag, skip, wm))
         self.hidden += skip
+        self.wm += wm
         if tag in BLOCK:
             self.start_block(tag)
 
     def handle_endtag(self, tag):
         while self.stack:
-            t, skip = self.stack.pop()
+            t, skip, wm = self.stack.pop()
             self.hidden -= skip
+            self.wm -= wm
             if t == tag:
                 break
         if tag in BLOCK:
@@ -76,6 +84,7 @@ class Page(HTMLParser):
     def handle_data(self, data):
         if not self.hidden:
             self.cur.append(data)
+            self.cur_wm = self.cur_wm or (self.wm > 0 and bool(data.strip()))
 
 
 def sentences(text, lang):
@@ -83,12 +92,37 @@ def sentences(text, lang):
     return [p.strip() for p in parts if p and p.strip()]
 
 
+def repeated_phrases(blocks, n):
+    """Phrases of n or more characters that appear in two or more different blocks of the page (the same fact written
+    in several places). Each phrase is grown to its longest shared form, and a phrase inside a longer one is not counted."""
+    norm = [re.sub(r'\s+', ' ', b) for b in blocks]
+    where = collections.defaultdict(set)
+    for i, b in enumerate(norm):
+        for k in range(len(b) - n + 1):
+            where[b[k:k + n]].add(i)
+    shared = {g for g, s in where.items() if len(s) > 1 and g.strip() and not g.strip().isdigit()}
+    found = set()
+    for b in norm:
+        k = 0
+        while k <= len(b) - n:
+            if b[k:k + n] in shared:
+                e = k
+                while e + 1 <= len(b) - n and b[e + 1:e + 1 + n] in shared:
+                    e += 1
+                found.add(b[k:e + n].strip())
+                k = e + n
+            else:
+                k += 1
+    return sorted(p for p in found if not any(p != q and p in q for q in found))
+
+
 def check_page(path, lang):
     p = Page()
     p.feed(path.read_text(encoding='utf-8', errors='ignore'))
     p.flush()
-    blocks = [t for _, t in p.out]
-    explain = [t for tag, t in p.out if tag in EXPLAIN]
+    blocks = [t for _, t, _ in p.out]
+    explain = [t for tag, t, _ in p.out if tag in EXPLAIN]
+    phrases = repeated_phrases([t for _, t, wm in p.out if not wm], MIN_PHRASE[lang])
     sents = collections.Counter(s for t in blocks for s in sentences(t, lang) if len(s) >= MIN_REPEAT)
     repeated = [(s, n) for s, n in sents.items() if n > 1]
     long = sorted((t for t in explain if len(t) > LIMIT[lang]), key=len, reverse=True)
@@ -100,7 +134,7 @@ def check_page(path, lang):
         found = [m.start() for m in re.finditer(pat, text, re.I if lang == 'en' else 0)]
         if found:
             judge[w] = [text[max(0, i - 14):i + len(w) + 14].replace('\n', ' ') for i in found]
-    return {'blocks': len(blocks), 'chars': sum(map(len, blocks)), 'explain': len(explain), 'long': long, 'repeated': repeated, 'judge': judge}
+    return {'blocks': len(blocks), 'chars': sum(map(len, blocks)), 'explain': len(explain), 'long': long, 'repeated': repeated, 'phrases': phrases, 'judge': judge}
 
 
 def main():
@@ -132,7 +166,7 @@ def main():
         base = json.loads(Path(args.baseline).read_text(encoding='utf-8'))
     jtotal = collections.Counter()
     print(f'limits: explanation blocks over {LIMIT["zh"]} characters (zh) / {LIMIT["en"]} (en); repeated sentences of {MIN_REPEAT}+ characters\n')
-    print(f'{"page":34} {"lang":4} {"blocks":>6} {"chars":>6} {"long":>5} {"repeat":>6} {"judgment words":>14}')
+    print(f'{"page":34} {"lang":4} {"blocks":>6} {"chars":>6} {"long":>5} {"repeat":>6} {"phrase":>6} {"judgment words":>14}')
     for rel in rels:
         for lang in ('en', 'zh'):
             f = site / ('zh' if lang == 'zh' else '') / rel / 'index.html'
@@ -144,13 +178,15 @@ def main():
                 jtotal[(lang, w)] += len(v)
             total_long += len(r['long']); total_rep += len(r['repeated'])
             over += bool(r['long'] or r['repeated'])
-            counts[f'{lang} /{rel}'] = {'long': len(r['long']), 'repeated': len(r['repeated'])}
-            print(f'{("/" + rel):34} {lang:4} {r["blocks"]:>6} {r["chars"]:>6} {len(r["long"]):>5} {len(r["repeated"]):>6} {nj:>14}')
+            counts[f'{lang} /{rel}'] = {'long': len(r['long']), 'repeated': len(r['repeated']), 'phrases': len(r['phrases'])}
+            print(f'{("/" + rel):34} {lang:4} {r["blocks"]:>6} {r["chars"]:>6} {len(r["long"]):>5} {len(r["repeated"]):>6} {len(r["phrases"]):>6} {nj:>14}')
             if args.verbose:
                 for t in r['long']:
                     print(f'    long [{len(t)}] {t[:110]}')
                 for s, n in r['repeated']:
                     print(f'    repeated x{n}: {s[:90]}')
+                for s in r['phrases']:
+                    print(f'    phrase in 2+ blocks: {s[:90]}')
                 for w, v in r['judge'].items():
                     print(f'    word "{w}" x{len(v)}: ' + ' | '.join(v[:4]))
     print(f'\ntotal: {total_long} long blocks, {total_rep} repeated sentences, on {over} page(s) over the limits')
@@ -161,7 +197,7 @@ def main():
         print(f'baseline written to {args.write_baseline}')
     if base is not None:
         worse = [f'{k}: {kind} {v[kind]} > {base[k][kind]}' for k, v in counts.items() if k in base
-                 for kind in ('long', 'repeated') if v[kind] > base[k][kind]]
+                 for kind in ('long', 'repeated', 'phrases') if v[kind] > base[k].get(kind, v[kind])]
         for w in worse:
             print('MORE THAN THE BASELINE ' + w)
         if worse:

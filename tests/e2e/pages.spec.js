@@ -319,10 +319,12 @@ test.describe('Discussion on X', () => {
     const w = await xWindow(request);
     await page.goto(u(''));
     const card = page.locator('.kpis .kpi.xk:not(.attk)'); // the attention card shares the card style
-    // the figure is the number of posts; the line under it names how many chains they come from, and the scope is every chain
+    // the figure is the number of posts; the line under it names how many chains they come from, and the scope (every
+    // chain) is stated in the card's ⓘ, not as a line of its own
     await expect(card.locator('.v [data-n]')).toHaveText(String(w.posts.length));
     await expect(card.locator('.l')).toContainText(String(w.chains));
-    await expect(card.locator('.scope-l')).toContainText(String(w.total));
+    await expect(card.locator('.scope-l')).toHaveCount(0);
+    expect(await card.locator('.term').getAttribute('data-scope')).toContain(String(w.total));
     await expect(card.locator('.term')).toHaveCount(1);
     await card.locator('a.xk-go').click();
     await page.waitForURL(`**/${u('x/')}`);
