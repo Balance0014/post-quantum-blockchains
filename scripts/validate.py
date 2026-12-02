@@ -235,11 +235,21 @@ def validate_chains():
         for w in c.get('watch',[]):
             require(w['type'] in {'pr','issue','file'} and w['label'] and w['repo'],f'Watch entry: {cid}')
         date.fromisoformat(c['last_reviewed'])
-        # Chinese name only where one is in common use; search aliases and pinyin initials of Chinese names
+        # Chinese name only where one is in common use; search aliases, and full pinyin and initials of Chinese names
         require(c.get('zh_name') is None or (isinstance(c['zh_name'],str) and re.search(r'[\u4e00-\u9fff]',c['zh_name'])),f'zh_name is null or a Chinese name: {cid}')
         for f in ('aliases','pinyin'):
             require(isinstance(c.get(f,[]),list) and all(isinstance(a,str) and a.strip()==a and a for a in c.get(f,[])),f'{f} is a list of trimmed strings: {cid}')
-        require(all(re.fullmatch(r'[a-z]+',x) for x in c.get('pinyin',[])),f'pinyin holds lowercase initials only: {cid}')
+        require(all(re.fullmatch(r'[a-z]+',x) for x in c.get('pinyin',[])),f'pinyin holds lowercase letters only: {cid}')
+        # a Chinese name is found by its full pinyin (gougoubi) and by its initials (ggb): the initials are one letter per
+        # character (Latin letters in the name kept as they are), and the full form spells them in the same order
+        if c.get('zh_name'):
+            zn=c['zh_name']; latin=re.sub(r'[^a-z]','',zn.lower()); n=len(re.findall(r'[\u4e00-\u9fff]',zn))+len(latin)
+            py=c.get('pinyin',[])
+            ini=[x for x in py if len(x)==n]
+            def spells(f,i):
+                it=iter(f); return f[0]==i[0] and all(ch in it for ch in i)
+            require(ini and any(len(f)>n and spells(f,i) for f in py for i in ini),
+                    f'pinyin of {zn} needs both the full pinyin and the initials (e.g. gougoubi and ggb): {cid}')
         # What people with a public identity say on X about the chain's quantum plans: claims, never part of the stage.
         for i,t in enumerate(c.get('x_talk') or []):
             w=f'{cid}.x_talk[{i}]'

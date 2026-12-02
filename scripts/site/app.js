@@ -441,7 +441,7 @@ const UI = {
     fam: { mldsa: "ML-DSA", falcon: "Falcon", slhdsa: "SLH-DSA", hash: "其他哈希签名", other: "自研或其他", none: "尚无" },
     remove: (x) => `移除筛选：${x}`, clear_all: "全部清除", clear_filters: "清除全部筛选",
     empty_h: "没有符合这些条件的链。", empty_p: "去掉一个筛选条件，或换个搜索词试试。",
-    nf_q: (q) => `没有找到「${q}」。`, nf_hint: "试试英文名、代号（如 BTC、ETH），或中文名的拼音首字母（如狗狗币打 ggb）。",
+    nf_q: (q) => `没有找到「${q}」。`, nf_hint: "试试英文名、代号（如 BTC、ETH），或中文名的拼音（如狗狗币打 gougoubi 或 ggb）。",
     keys_h: "颜色说明",
     fig_src: "来源", fig_checked: (d) => `核对于 ${d}`, fig_dl: "下载数据（CSV）", mcap_src: (d) => `CoinGecko 市值，${d}`,
     cum_title: "抗量子主网上线时间线",
@@ -1024,7 +1024,7 @@ const defaultOrder = (a, b) => GROUP_ORDER[a.group] - GROUP_ORDER[b.group] || (a
 /* search text: names, ticker, algorithm and labels, plus the older names of each family (Dilithium, SPHINCS+, FN-DSA) */
 const FAM_WORDS = { mldsa: "ml-dsa dilithium", falcon: "falcon fn-dsa", slhdsa: "slh-dsa sphincs", hash: "hash xmss wots winternitz", other: "", none: "" };
 /* search ignores case, spaces, hyphens and dots; names also match their aliases (BSC, MATIC, 瑞波), the pinyin
-   initials of Chinese names (ggb → 狗狗币) and, from four letters on, a name with one letter wrong (two from eight letters) */
+   full pinyin or initials of Chinese names (gougoubi or ggb → 狗狗币) and, from four letters on, a name with one letter wrong (two from eight letters) */
 const norm = (s) => String(s || "").normalize("NFKC").toLowerCase().replace(/[\s\-_.·'’()（）]/g, "");
 const hay = (c) => c._hay || (c._hay = norm([c.algo.en, c.algo.zh, ...c.chips.map((k) => `${D.chips[k].en} ${D.chips[k].zh}`), ...c.fam.map((f) => FAM_WORDS[f])].join("|")));
 const keysOf = (c) => c._keys || (c._keys = [c.name, c.zh_name, c.ticker, c.id, `${name(c)} ${c.ticker}`, ...(c.aliases || []), ...(c.pinyin || [])].filter(Boolean).map(norm));
@@ -1652,17 +1652,28 @@ function initCheckList() {
   inp.addEventListener("input", () => {
     const n = norm(inp.value);
     hits = n ? D.chains.map((c) => [c, nameDist(c, n)]).filter(([, d]) => d !== Infinity).sort((a, b) => a[1] - b[1] || (a[0].rank || 999) - (b[0].rank || 999)).slice(0, 8).map(([c]) => c) : [];
-    if (!hits.length) return close();
+    if (!hits.length) {
+      /* nothing matched: say so in the list, with the closest names and the way to request a listing (as the table does) */
+      if (!n) return close();
+      const sug = suggest(inp.value);
+      const dym = sug.length ? `<span class="dym">${esc(L("dym"))}${sug.map((c) => `<a href="${chainURL(c.id)}">${esc(name(c))} <span class="mono">${esc(c.ticker)}</span></a>`).join(lang === "zh" ? "、" : ", ")}</span>` : "";
+      ul.innerHTML = `<li class="cl-none" role="presentation">${notFound(inp.value, dym)}</li>`;
+      ul.hidden = false; inp.setAttribute("aria-expanded", "true"); act = -1;
+      return;
+    }
     ul.innerHTML = hits.map((c, i) => `<li id="cl-${i}" role="option" aria-selected="false" data-id="${c.id}">${chainIcon(c)}<span class="cn">${esc(name(c))}</span><span class="mono ct">${esc(c.ticker)}</span><b class="gs s${c.stage}" aria-label="${esc(stageTitle(c.stage))}">${c.stage}</b></li>`).join("");
     ul.hidden = false; inp.setAttribute("aria-expanded", "true"); act = -1;
   });
   inp.addEventListener("keydown", (e) => {
-    if (ul.hidden) return;
+    if (ul.hidden || !hits.length) { if (e.key === "Escape") close(); return; }
     if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); mark((act + (e.key === "ArrowDown" ? 1 : hits.length - 1 + (act < 0 ? 1 : 0))) % hits.length); }
     else if (e.key === "Enter" && act >= 0) { e.preventDefault(); location.href = chainURL(hits[act].id); }
     else if (e.key === "Escape") close();
   });
-  ul.addEventListener("mousedown", (e) => { const li = e.target.closest("li[data-id]"); if (li) { e.preventDefault(); location.href = chainURL(li.dataset.id); } });
+  ul.addEventListener("mousedown", (e) => {
+    if (e.target.closest("a")) { e.preventDefault(); return; } /* keep the list open until the link's click */
+    const li = e.target.closest("li[data-id]"); if (li) { e.preventDefault(); location.href = chainURL(li.dataset.id); }
+  });
   inp.addEventListener("blur", () => setTimeout(close, 100));
 }
 /* phones: the filters and the legend open in a sheet from the bottom of the screen; Escape, the backdrop, × or "Show N" close it */
@@ -1834,7 +1845,7 @@ function renderHome() {
     const exact = D.chains.find((c) => keysOf(c).includes(n));
     const hits = D.chains.filter((c) => hitQ(c, v));
     if (exact || hits.length === 1) { location.href = chainURL((exact || hits[0]).id); return; }
-    if (!hits.length) { const sug = suggest(v); x.hidden = false; x.innerHTML = sug.length ? `${esc(L("dym"))}${sug.map((c) => `<a href="${chainURL(c.id)}">${esc(name(c))} <span class="mono">${esc(c.ticker)}</span></a>`).join(lang === "zh" ? "、" : ", ")}` : `<span class="ei">${notFound(v, "")}</span>`; return; }
+    if (!hits.length) { const sug = suggest(v); x.hidden = false; x.innerHTML = `<span class="ei">${notFound(v, sug.length ? `<span class="dym">${esc(L("dym"))}${sug.map((c) => `<a href="${chainURL(c.id)}">${esc(name(c))} <span class="mono">${esc(c.ticker)}</span></a>`).join(lang === "zh" ? "、" : ", ")}</span>` : "")}</span>`; return; }
     x.hidden = true;
     reset({ q: v.slice(0, 80) }); q.value = state.q; renderTable(true); toTable();
   });
@@ -2438,7 +2449,11 @@ function renderProse() {
 }
 
 /* ---------- signature designers (NIST's public record) ---------- */
-const nameKey = (s) => String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[.'’]/g, "").replace(/[^a-z0-9一-鿿]+/g, " ").trim();
+/* a name's search form: no accents or case, ß as ss, and ue/oe/ae folded to u/o/a so Hülsing, Huelsing and Hulsing meet */
+const deKey = (s) => String(s || "").replace(/ß/g, "ss").replace(/([AaOoUu])\u0308/g, "$1").replace(/[äÄ]/g, "a").replace(/[öÖ]/g, "o").replace(/[üÜ]/g, "u");
+const wordDist = (w, t) => { const a = w.replace(/ae/g, "a").replace(/oe/g, "o").replace(/ue/g, "u"), b = t.replace(/ae/g, "a").replace(/oe/g, "o").replace(/ue/g, "u");
+  return Math.min(editDist(a, b, 3), b.length > a.length ? editDist(a, b.slice(0, a.length), 3) : 9); };
+const nameKey = (s) => deKey(s).normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[.'’]/g, "").replace(/[^a-z0-9一-鿿]+/g, " ").trim();
 function renderDesigners() {
   chrome("designers");
   const P = D.people, algos = P.algos, NO = 'translate="no"';
@@ -2468,15 +2483,34 @@ function renderDesigners() {
   const keys = P.people.map((p) => [p.n, ...p.v].map((n) => nameKey(n).split(" ")));
   const res = document.getElementById("dz-res"), inp = document.getElementById("dzq-i");
   const openTo = (id) => { const el = document.getElementById("a-" + id); if (!el) return; const d = el.closest("details"); if (d) d.open = true; };
-  res.addEventListener("click", (e) => { const a = e.target.closest("a[data-to]"); if (a) openTo(a.dataset.to); });
+  res.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-to]"); if (a) openTo(a.dataset.to);
+    const b = e.target.closest("[data-dz]"); if (b) { inp.value = b.dataset.dz; document.getElementById("dzq").requestSubmit(); }
+  });
   document.getElementById("dzq").addEventListener("submit", (e) => {
     e.preventDefault();
     const q = inp.value.trim().slice(0, 80), words = nameKey(q).split(" ").filter(Boolean);
     if (!words.length) { res.innerHTML = ""; return; }
-    /* every word typed must start a word of the name, or of one of its other spellings on NIST's pages */
-    const hits = P.people.filter((p, i) => keys[i].some((k) => words.every((w) => k.some((t) => t.startsWith(w)))));
+    /* every word typed must start a word of the name, or of one of its other spellings on NIST's pages; as in the
+       table, from four letters on one letter may be wrong (two from eight), and ü/ue, ö/oe, ä/ae, ß/ss all match */
+    /* how far each person's name is from the words typed (0: every word starts a word of the name); the closest ones win,
+       so "Ducas" shows Léo Ducas and not also Lucas */
+    const score = (i, lim) => Math.min(...keys[i].map((k) => {
+      let sum = 0;
+      for (const w of words) { const d = Math.min(...k.map((t) => (t.startsWith(w) ? 0 : wordDist(w, t)))); if (d > lim(w)) return Infinity; sum += d; }
+      return sum;
+    }));
+    const scored = P.people.map((p, i) => [p, score(i, (w) => (w.length >= 8 ? 2 : w.length >= 4 ? 1 : 0))]).filter(([, d]) => d !== Infinity);
+    const best = Math.min(...scored.map(([, d]) => d));
+    const hits = scored.filter(([, d]) => d === best).map(([p]) => p);
     const asked = `<p class="note-small">${esc(L("dz_asked")(q))}</p>`;
-    if (!hits.length) { res.innerHTML = asked + `<p class="dz-none">${esc(L("dz_none"))}</p>`; return; }
+    if (!hits.length) {
+      const near = words.every((w) => w.length >= 3) ? P.people.map((p, i) => [p, score(i, (w) => Math.min(3, Math.ceil(w.length / 3)))])
+        .filter(([, d]) => d !== Infinity).sort((a, b) => a[1] - b[1]).slice(0, 3).map(([p]) => p) : [];
+      const dym = near.length ? `<p class="dym">${esc(L("dym"))}${near.map((p) => `<button type="button" class="link-btn" data-dz="${esc(p.n)}" ${NO}>${esc(p.n)}</button>`).join(lang === "zh" ? "、" : ", ")}</p>` : "";
+      res.innerHTML = asked + `<p class="dz-none">${esc(L("dz_none"))}</p>` + dym;
+      return;
+    }
     res.innerHTML = asked + `<p>${esc(L("dz_found")(hits.length))}</p><ul class="dz-hits">${hits.slice(0, 10).map((p) => `<li class="card"><b ${NO}>${esc(p.n)}</b>${p.a.length ? `<span class="note-small">${esc(L("dz_affil"))}${CO()}<span lang="en">${esc(p.a.join(" · "))}</span></span>` : ""}${p.v.filter((v) => v !== p.n).length ? `<span class="note-small" ${NO}>${esc(L("dz_also")(p.v.filter((v) => v !== p.n).join(", ")))}</span>` : ""}<ul>${p.g.map((id) => byId.get(id)).filter(Boolean).map((a) => `<li><a href="#a-${esc(a.id)}" data-to="${esc(a.id)}" ${NO}>${esc(a.std ? (lang === "zh" ? `${a.std.name}（${a.name}）` : `${a.std.name} (${a.name})`) : a.name)}</a> · ${esc(a.step === "standard" ? `${a.std.fips} · ${a.std.published ? L("dz_pub") : L("dz_drafting")}` : stepL(a))}${a.wd ? ` · ${esc(L("dz_wd")[a.wd])}` : ""} · ${src(a)}</li>`).join("")}</ul></li>`).join("")}</ul>${hits.length > 10 ? `<p class="note-small">${esc(L("dz_more")(hits.length - 10))}</p>` : ""}`;
   });
 }

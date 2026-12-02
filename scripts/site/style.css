@@ -903,11 +903,13 @@ tbody.enter tr{animation:rowin 250ms ease both}
 @media (max-width:440px){.brand .bn{white-space:normal;overflow:visible;text-overflow:clip;font-size:14px;line-height:1.15}}
 /* the browser skips layout and paint for sections far below the first screen until they come near;
    the sizes are placeholders, and "auto" keeps each section's real size once it has been drawn */
-.layer + .layer,.duo,#fig-algo,footer.site{content-visibility:auto;contain-intrinsic-size:auto 1000px}
-#questions{contain-intrinsic-size:auto 2200px}
-#chains{contain-intrinsic-size:auto 6900px}
-#timeline{contain-intrinsic-size:auto 2700px}
-.duo{contain-intrinsic-size:auto 1200px}
+/* a section drawn lazily keeps a placeholder of about its own height until it is drawn (measured at 375 px; the
+   wide-screen sizes follow), so the scroll bar, jumps to a section and page-length checks see the real page */
+.layer + .layer,.duo,#fig-algo,footer.site{content-visibility:auto;contain-intrinsic-size:auto 450px}
+#questions{contain-intrinsic-size:auto 490px}
+#chains{contain-intrinsic-size:auto 1480px}
+#timeline{contain-intrinsic-size:auto 460px}
+.duo{contain-intrinsic-size:auto 1020px}
 footer.site{contain-intrinsic-size:auto 400px}
 @media (min-width:900px){
   .layer + .layer,#fig-algo{contain-intrinsic-size:auto 700px}
@@ -1117,6 +1119,9 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
 .check-l li[aria-selected="true"],.check-l li:hover{background:var(--sunk)}
 .check-l .cn{font-weight:600;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .check-l .ct{color:var(--ink-3);font-size:var(--t-xs)}
+.check-l li.cl-none{display:grid;gap:var(--sp-2);cursor:default;padding:var(--sp-3);white-space:normal;color:var(--ink-2)}
+.check-l li.cl-none:hover{background:none}
+.check-l li.cl-none a{display:inline-flex;align-items:center;min-height:44px}
 .check-l .gs{margin-left:auto;display:grid;place-items:center;width:18px;height:18px;border-radius:5px;background:var(--sc);color:var(--si);font:600 11px/1 var(--f-mono);flex:none}
 
 /* ---------- phone first (12-03): short home, sheet filters, swipe rows, 44px targets ---------- */
@@ -1128,6 +1133,7 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
 /* finger-sized targets on touch screens and on any narrow window (a phone may not report a coarse pointer) */
 @media (pointer:coarse), (max-width:640px){
   .btn,.fbtn,.dd-btn,.moref summary,.link-btn,.seg button,.legend6 button{min-height:44px}
+  .btn.icon{width:44px}
   .term.i{position:relative}.term.i::after{content:"";position:absolute;inset:-14px}
   .term.gl{position:relative}.term.gl::after{content:"";position:absolute;inset:-13px 0}
   .anchor{min-width:44px;min-height:44px;margin:-10px -10px -10px -4px}

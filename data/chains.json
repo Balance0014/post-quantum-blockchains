@@ -23,6 +23,9 @@
     "大饼"
    ],
    "pinyin": [
+    "bitebi",
+    "bite",
+    "dabing",
     "btb",
     "bt",
     "db"
@@ -294,6 +297,9 @@
     "Ether"
    ],
    "pinyin": [
+    "yitaifang",
+    "yitaibi",
+    "yitai",
     "ytf",
     "ytb",
     "yt"
@@ -583,6 +589,9 @@
     "Binance Coin"
    ],
    "pinyin": [
+    "bianlian",
+    "bianzhinenglian",
+    "bianbi",
     "bal",
     "baznl",
     "bab"
@@ -725,6 +734,9 @@
     "瑞波链"
    ],
    "pinyin": [
+    "ruibobi",
+    "ruibo",
+    "ruibolian",
     "rbb",
     "rb",
     "rbl"
@@ -1019,6 +1031,9 @@
     "波场币"
    ],
    "pinyin": [
+    "bochang",
+    "bochanglian",
+    "bochangbi",
     "bc",
     "bcl",
     "bcb"
@@ -1349,6 +1364,8 @@
     "零币"
    ],
    "pinyin": [
+    "dalingbi",
+    "lingbi",
     "dlb",
     "lb"
    ],
@@ -1495,6 +1512,8 @@
     "狗币"
    ],
    "pinyin": [
+    "gougoubi",
+    "goubi",
     "ggb",
     "gb"
    ],
@@ -1614,6 +1633,8 @@
     "门罗"
    ],
    "pinyin": [
+    "menluobi",
+    "menluo",
     "mlb",
     "ml"
    ],
@@ -4197,6 +4218,8 @@
     "BCash"
    ],
    "pinyin": [
+    "bitebixianjin",
+    "bitexianjin",
     "btbxj",
     "btxj"
    ],
@@ -4408,6 +4431,8 @@
     "莱特"
    ],
    "pinyin": [
+    "laitebi",
+    "laite",
     "ltb",
     "lt"
    ],
@@ -4555,6 +4580,8 @@
     "以太坊经典"
    ],
    "pinyin": [
+    "yitaijingdian",
+    "yitaifangjingdian",
     "ytjd",
     "ytfjd"
    ],
@@ -4744,6 +4771,9 @@
     "暗黑币"
    ],
    "pinyin": [
+    "dashibi",
+    "dashi",
+    "anheibi",
     "dsb",
     "ds",
     "ahb"
@@ -5201,6 +5231,10 @@
     "卡尔达诺链"
    ],
    "pinyin": [
+    "aidabi",
+    "aida",
+    "kaerdanuo",
+    "kaerdanuolian",
     "adb",
     "ad",
     "kedn",
@@ -5717,6 +5751,9 @@
     "雪崩币"
    ],
    "pinyin": [
+    "xuebeng",
+    "xuebengxieyi",
+    "xuebengbi",
     "xb",
     "xbxy",
     "xbb"
@@ -5867,6 +5904,9 @@
     "波卡链"
    ],
    "pinyin": [
+    "boka",
+    "bokabi",
+    "bokalian",
     "bk",
     "bkb",
     "bkl"
@@ -6019,6 +6059,8 @@
     "阿童木币"
    ],
    "pinyin": [
+    "atongmu",
+    "atongmubi",
     "att",
     "attb"
    ],
@@ -6225,6 +6267,7 @@
     "Dfinity"
    ],
    "pinyin": [
+    "hulianwangjisuanji",
     "hlwjsj"
    ],
    "ticker": "ICP",
@@ -6405,6 +6448,9 @@
     "流明"
    ],
    "pinyin": [
+    "hengxingbi",
+    "hengxing",
+    "liuming",
     "hxb",
     "hx",
     "lm"
@@ -7989,6 +8035,8 @@
     "库币社区链"
    ],
    "pinyin": [
+    "kubilian",
+    "kubishequlian",
     "kbl",
     "kbsql"
    ],
@@ -8116,6 +8164,8 @@
     "Polygon Ecosystem Token"
    ],
    "pinyin": [
+    "mati",
+    "matilian",
     "mt",
     "mtl"
    ],
@@ -8513,6 +8563,7 @@
     "Pi币"
    ],
    "pinyin": [
+    "paibi",
     "pb"
    ],
    "ticker": "PI",

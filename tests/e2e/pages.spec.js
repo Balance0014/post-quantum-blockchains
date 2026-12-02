@@ -343,6 +343,16 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     await q.fill(name.split(' ').pop());
     await q.press('Enter');
     await expect(page.locator('.dz-hits li.card').first()).toContainText(name);
+    /* one wrong letter from four letters on, two from eight; ü as u or ue */
+    for (const [typed, found] of [['dukas', 'Léo Ducas'], ['Bernstien', 'Bernstein'], ['lyubashevski', 'Lyubashevsky'], ['huelsing', 'Hülsing'], ['hulsing', 'Hülsing']]) {
+      await q.fill(typed);
+      await q.press('Enter');
+      await expect(page.locator('.dz-hits'), typed).toContainText(found);
+    }
+    await q.fill('Bernxxxin');
+    await q.press('Enter');
+    await expect(page.locator('.dz-none')).toBeVisible();
+    await expect(page.locator('#dz-res .dym [data-dz]').first()).toContainText('Bernstein');
     await q.fill('Zzqq Nobody');
     await q.press('Enter');
     await expect(page.locator('.dz-none')).toBeVisible();

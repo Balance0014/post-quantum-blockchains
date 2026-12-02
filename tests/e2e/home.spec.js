@@ -40,6 +40,9 @@ test.describe('Home', () => {
     ['ticker', { en: 'eth', zh: 'ETH' }, 'ethereum'],
     ['alias', { en: 'BSC', zh: '币安链' }, 'bnb-chain'],
     ['pinyin initials', { en: 'Dogecoin', zh: 'ggb' }, 'dogecoin'],
+    ['full pinyin', { en: 'gougoubi', zh: 'gougoubi' }, 'dogecoin'],
+    ['full pinyin (bitebi)', { en: 'bitebi', zh: 'bitebi' }, 'bitcoin'],
+    ['full pinyin (yitaifang)', { en: 'yitaifang', zh: 'yitaifang' }, 'ethereum'],
     ['one letter wrong', { en: 'soalna', zh: 'soalna' }, 'solana'],
   ]) {
     test(`Check a coin: ${label} opens the chain`, async ({ page, lang }) => {
@@ -425,12 +428,16 @@ test.describe('Phone first', () => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.reload();
     const r = await page.evaluate(async () => {
+      /* first as a reader meets it, with sections not yet drawn holding their placeholders (the scroll bar and the
+         jumps to a section use these), then with every section drawn */
+      const before = document.documentElement.scrollHeight / innerHeight;
       document.querySelectorAll('main section, .duo, #fig-algo, footer.site').forEach((s) => { s.style.contentVisibility = 'visible'; });
       await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
-      return { h: document.documentElement.scrollHeight / innerHeight, wide: document.documentElement.scrollWidth > innerWidth };
+      return { before, h: document.documentElement.scrollHeight / innerHeight, wide: document.documentElement.scrollWidth > innerWidth };
     });
     expect(r.wide).toBe(false);
     expect(r.h).toBeLessThanOrEqual(8);
+    expect(r.before, 'placeholders of sections not yet drawn keep the page about its real length').toBeLessThanOrEqual(8);
   });
 
   test('Every control a finger can tap is at least 44 pixels tall (words inside a sentence aside)', async ({ page }) => {
@@ -531,6 +538,18 @@ test.describe('All pages', () => {
     await expect(first).toHaveAttribute('aria-selected', 'true');
     await page.press('#check-q', 'Enter');
     await page.waitForURL('**/chains/bitcoin/');
+  });
+
+  test('Check a coin: with no match the list says so, with the listing request', async ({ page, u }) => {
+    await page.goto(u(''));
+    await page.fill('#check-q', 'asdfgh');
+    const list = page.locator('#check-l');
+    await expect(list).toBeVisible();
+    await expect(list).toContainText('asdfgh');
+    await expect(list.locator('[role=option]')).toHaveCount(0);
+    await expect(list.locator('a[href*="new-project"]')).toHaveCount(1);
+    await page.fill('#check-q', 'gougoubi');
+    await expect(list.locator('[role=option][data-id="dogecoin"]')).toHaveCount(1);
   });
 
   test('Check a coin: Escape closes the list', async ({ page, u }) => {
