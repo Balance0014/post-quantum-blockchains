@@ -37,6 +37,8 @@ jobs:
         run: python3 -B scripts/lang_purity.py --site _site
       - name: The share image shows the current chain count and review date
         run: python3 -B scripts/og_image.py --check
+      - name: The archived chart images match the data version (archive/v/, never changed once published)
+        run: python3 -B scripts/archive.py --check
       - name: Keep the built website for review (download "website-preview" from the run page)
         if: matrix.python-version == '3.12'
         uses: actions/upload-artifact@v4

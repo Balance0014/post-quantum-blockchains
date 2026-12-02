@@ -1129,6 +1129,7 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
 @media (pointer:coarse), (max-width:640px){
   .btn,.fbtn,.dd-btn,.moref summary,.link-btn,.seg button,.legend6 button{min-height:44px}
   .term.i{position:relative}.term.i::after{content:"";position:absolute;inset:-14px}
+  .term.gl{position:relative}.term.gl::after{content:"";position:absolute;inset:-13px 0}
   .anchor{min-width:44px;min-height:44px;margin:-10px -10px -10px -4px}
   .brand,.brandline{min-height:44px}
   .menu summary{min-width:44px;min-height:44px}
@@ -1246,3 +1247,32 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
 .rss p{color:var(--ink-2);font-size:var(--t-md);margin:0}
 .rss-row{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
 .rss-row code{flex:1 1 260px;min-width:0;padding:var(--sp-2) var(--sp-3);border:1px solid var(--line);border-radius:var(--r-md);background:var(--sunk);font-size:var(--t-sm);overflow-wrap:anywhere}
+/* a chain without an icon file: its first letter in a neutral disc, the same size as an icon */
+.cic.nic{display:inline-grid;place-items:center;background:var(--line);color:var(--ink-2);font:600 calc(var(--sz,20px) * .5)/1 var(--f-mono)}
+.cic.nic::before{content:attr(data-l)}.cic.nic.txt::before{content:none}
+/* copy a citation (beside each chart title and each chain name) and download a chart as an image */
+.cite-b{display:inline-flex;align-items:center;gap:6px;margin-left:auto;padding:4px 10px;border:1px solid var(--line-2);border-radius:var(--r-full);background:none;color:var(--ink-2);font:500 var(--t-xs)/1.2 var(--f-sans);cursor:pointer;white-space:nowrap}
+.cite-b:hover,.cite-b[aria-expanded="true"]{color:var(--ink);border-color:var(--ink-3)}
+.dhead .cite-b{margin:var(--sp-2) 0 0;justify-self:start;align-self:flex-start;width:auto}
+.citepop{position:absolute;z-index:60;display:grid;gap:var(--sp-3);padding:var(--sp-4);background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-lg,12px);box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.cp-h{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2);margin-bottom:var(--sp-1);font-size:var(--t-sm)}
+.citepop pre{margin:0;padding:var(--sp-2) var(--sp-3);white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.5;background:var(--bg);border-radius:8px;color:var(--ink-2);user-select:all}
+.dli{display:inline-flex;align-items:center;gap:6px}
+.dli a{padding:0 2px}
+.dl-card{margin:var(--sp-3) 0 0;font-size:var(--t-sm)}
+@media (pointer:coarse), (max-width:640px){
+  .cite-b{min-height:44px;padding-inline:14px}
+  .dli a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px}
+}
+/* archive of a data version, and the chart ID check */
+.arch img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r-md);background:#fff}
+.arch-i{scroll-margin-top:96px}
+.arch-i:target{outline:3px solid var(--accent);outline-offset:6px;border-radius:var(--r-md)}
+section.arch-i{margin-block:var(--sp-6)}
+.arch-c{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--sp-5)}
+.arch-c figure{margin:0}.arch-c figcaption{margin-top:var(--sp-2);font-size:var(--t-sm)}
+.arch-c figcaption .note-small{margin:var(--sp-1) 0}
+.vf-r{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.vf-r input{flex:1 1 220px;min-width:0;min-height:44px;padding:0 var(--sp-3);border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--ink);font-size:16px}
+.vf-f label{display:block;margin-bottom:var(--sp-2);font-weight:600}
+.vf-m{color:var(--danger,#b42318);margin-top:var(--sp-2)}

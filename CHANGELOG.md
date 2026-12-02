@@ -9,7 +9,10 @@ Each release opens with a short summary; the details follow.
 - Each chain in the table carries consensus, issuance and burn tags that filter it; chain pages add the supply cap, each value with its source. Coin icons come from each project's own files.
 - The table now comes right after the first screen, and the header menu has four groups: Tracker, Updates, Research and About.
 - Every chain page has three sentences for holders and a rating history; About and Disclaimer pages, one "data as of" date for the site, and contact through GitHub only.
-- No stage or license text changed.
+- Phone first: the home page fits in about seven phone screens, every control is at least 44 pixels tall, filters open in a sheet, and the stage colours keep their contrast in both themes.
+- Share, cite and check: every chart and chain page has "Download image" (PNG and SVG, with our credit, the data version, a chart ID and the logo printed at the bottom) and "Copy citation" (one line, APA, BibTeX). Each chain page shares its own card. A chart ID such as v0.5-C03 opens the original at `/v/0.5/#C03`; "Check a chart" in the footer looks one up.
+- New pages: how we rate the hard cases, how to use our data, and a weekly changes page with an RSS feed. A glossary explains 22 terms the first time each appears on a page.
+- The license now says plainly that quoting figures and charts with a credit needs no permission, and that republishing the dataset as a whole has conditions. No stage changed.
 
 **Details**
 - `data/nist-signature-people.json` and `data/authority-timeline.json` (with Chinese labels in `*-labels.json`) feed the designers page and the official timeline page. `scripts/official_watch.py` looks for new official documents weekly and files them for review; nothing goes live on its own.
@@ -21,7 +24,13 @@ Each release opens with a short summary; the details follow.
 - `data/stage-history.json`: method versions, each chain's first published stage and every stage change since (Kaspa and Cronos, 2026-11-28), with reason and source. The build stops if a history does not end at the current stage. Downloads: `data/stage-history.csv` and `data/method-versions.csv`.
 - The header's main button is now "Check a coin"; GitHub stays in the footer and the menu. The footer shows "Data version v0.5" and "Method v1.0" instead of the full release number.
 - The 404 page shows one language: Chinese under `/zh/`, English elsewhere. `/badges/` now leads to the embed section of the data page. The site serves a `robots.txt` that points to the sitemap, and each chain's sitemap entry carries the newest date behind that page.
-- No stage, data value or license text changed.
+- `scripts/archive.py` renders every home chart and every chain's share card once per data version (headless Chrome via `scripts/site/shots.js`), in English and Chinese, as PNG and SVG, and keeps them with that version's data files in `archive/v/<version>/`. Archived files never change: `archive.py --check` (run in Data checks) fails if one was edited, if the chart data changed without a new data version, or if CITATION.cff disagrees. Raise the version in `data/release.json` and CITATION.cff before archiving changed data.
+- The site serves each archive at `/v/<version>/` (and `/zh/v/<version>/`), links "Download image" and the chain share cards (og:image, `-zh` for Chinese pages) to the current version, and `/verify/` opens a chart ID. The home, data and method pages show the same three citation formats as the buttons; CITATION.cff gains a preferred citation.
+- The single "data as of" date appears under the header of every page, with the network check date beside it; the method page explains each date.
+- `data/glossary.json` holds the 22 terms (English and Chinese); `data/pages/*.json` holds the text pages, which join the menu, footer, sitemap and llms.txt on their own.
+- `scripts/lang_purity.py` also checks share metadata: each page's og:image and twitter:image are the card of its own language and exist in the site, and og:image:alt reads in the page's language.
+- A chain without an icon file shows its first letter in a neutral disc, the same size as an icon.
+- LICENSE: "Additional permission 1: quoting" added; permission 2 is now "republishing the dataset" (as a whole or in substantial part). No stage or data value changed.
 
 ## 0.5.0 — November 27, 2026
 

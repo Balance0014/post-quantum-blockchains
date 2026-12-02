@@ -263,10 +263,12 @@ TEXT = {
            'home_title': 'Post-Quantum Blockchains: which chains are quantum-resistant today',
            'home_desc': 'Is Bitcoin quantum-resistant? A source-checked tracker of post-quantum signatures on the largest blockchains and on chains built post-quantum: {n} chains, each rated 0 to 5, with network data checked every week.',
            'chain_title': 'Is {name}{sp}quantum-resistant? Post-quantum status, sources and date',
-           'chain_q': 'Is {name} quantum-resistant?', 'og_alt': 'Post-Quantum Blockchains: {n} chains rated from stage 0 to 5, each checked against primary sources.',
+           'chain_q': 'Is {name} quantum-resistant?', 'og_alt_card': '{name}: stage {s} · {sn}. As of {d} · Post-Quantum Blockchains', 'og_alt': 'Post-Quantum Blockchains: {n} chains rated from stage 0 to 5, each checked against primary sources.',
            'method_title': 'How we rate post-quantum readiness · Post-Quantum Blockchains',
            'method_desc': 'The six stages, the rating rules, the network checks with their thresholds, the algorithm labels, the evidence grades and every data field with its source and script.',
            'data_title': 'Data, API and embeds · Post-Quantum Blockchains',
+           'arch_title': 'Data version {v}: the charts as published', 'arch_desc': 'The charts and chain share images published with data version {v} on {d}, unchanged, with the data files of that version.',
+           'vf_title': 'Check a chart ID', 'vf_desc': 'Enter the chart ID printed on one of our images to see the original we published and compare.',
            'data_desc': 'Download the data, read it as a JSON API, embed a live badge or card for any chain, and see the license: CC BY-NC 4.0; quote our figures and charts with a credit, no permission needed.',
            'changes_title': 'This week in post-quantum blockchains · Post-Quantum Blockchains',
            'feed_title': 'This week in post-quantum blockchains',
@@ -288,10 +290,12 @@ TEXT = {
            'home_title': '抗量子区块链进度表：哪些链已经能用抗量子签名',
            'home_desc': '比特币能抗量子吗？逐条核对出处的抗量子进度表，覆盖市值最大的区块链和原生抗量子链，共 {n} 条，每条评 0 到 5 档；网络数据每周巡查，出处每月重核。',
            'chain_title': '{name}{sp}能抗量子吗？抗量子进展、出处和核对日期',
-           'chain_q': '{name}{sp}能抗量子吗？', 'og_alt': '抗量子区块链进度表：{n} 条链按 0 到 5 档评定，每条都对照原始出处核对。',
+           'chain_q': '{name}{sp}能抗量子吗？', 'og_alt_card': '{name}：{s} 档 · {sn}。截至 {d} · 抗量子区块链进度表', 'og_alt': '抗量子区块链进度表：{n} 条链按 0 到 5 档评定，每条都对照原始出处核对。',
            'method_title': '评档方法 · 抗量子区块链进度表',
            'method_desc': '六个档位、评档规则、网络核查及其时限、算法标签、证据分级，以及每个数据字段的来源和脚本。',
            'data_title': '数据、接口和嵌入 · 抗量子区块链进度表',
+           'arch_title': '数据版本 {v}：发布时的原版图', 'arch_desc': '{d} 随数据版本 {v} 发布的图表和各链分享图，原样保存，附当时的数据文件。',
+           'vf_title': '核对图号', 'vf_desc': '输入我们图片上印的图号，就能看到我们发布的原版，对照有没有被改过。',
            'data_desc': '下载数据、按 JSON 接口读取、给任意一条链嵌入实时更新的徽章或卡片，以及授权说明：CC BY-NC 4.0；引用数字和图表，注明出处即可，不用申请。',
            'changes_title': '本周抗量子进展 · 抗量子区块链进度表',
            'feed_title': '本周抗量子进展',
@@ -687,6 +691,40 @@ PAGE_GROUPS = ('updates', 'research', 'about')
 PAGE_FOOT = ('', 'about', 'data', 'cite')  # footer column: the menu group's own by default
 
 
+# Images with our credit printed on them (charts and chain share cards), rendered once per data version by
+# scripts/archive.py and kept for good in archive/v/<version>/: the site links its downloads and chain share cards to the
+# current version's files, and /v/<version>/ shows every version as it was published.
+ARCHIVE = ROOT / 'archive' / 'v'
+CHART_IDS = {'fig-stages': 'C01', 'fig-since': 'C02', 'fig-months': 'C03', 'fig-years': 'C04', 'fig-run': 'C05', 'fig-algo': 'C06'}
+
+
+def data_version(version):
+    """0.5.0 -> 0.5 (as the footer shows it); a patch release keeps its third number: 0.5.1."""
+    parts = version.split('.')
+    return '.'.join(parts[:2]) if len(parts) < 3 or parts[2] == '0' else version
+
+
+def shot_fingerprint(views, months):
+    """Everything the archived images draw, so the build can tell whether they still match the data."""
+    top = sorted((v for v in views if v['rank'] is not None), key=lambda v: v['rank'])
+    since = sorted((v for v in views if v['stage'] >= 4 and v['since']), key=lambda v: (v['since']['date'], v['name']))
+    doc = {'top': [(v['id'], v['stage']) for v in top],
+           'since': [(v['since']['date'], v['id'], v['stage'], v['since']['grade']) for v in since],
+           'undated': sorted(v['id'] for v in views if v['stage'] >= 4 and not v['since']),
+           'months': months['months'],
+           'algo': [(v['id'], v['stage'], v['nist']) for v in views if v['stage'] >= 2 and v['nist']],
+           'cards': [(v['id'], v['name'], v['zh_name'], v['stage'], v['reviewed'], bool(v['icon'])) for v in views]}
+    return hashlib.sha256(json.dumps(doc, sort_keys=True, ensure_ascii=False, default=str).encode('utf-8')).hexdigest()[:16]
+
+
+def archives():
+    """The archived versions, oldest first: each folder's manifest.json (written by scripts/archive.py)."""
+    out = []
+    for m in ARCHIVE.glob('*/manifest.json') if ARCHIVE.exists() else []:
+        out.append(json.loads(m.read_text(encoding='utf-8')))
+    return sorted(out, key=lambda a: [int(x) for x in a['version'].split('.')])
+
+
 def text_pages():
     """Load data/pages/*.json. Each file: slug, group (menu group), nav/title/desc/lede as {en, zh}, optional updated (YYYY-MM-DD),
     and sections: [{id, h: {en, zh} (optional), body: [{p: {en, zh}, label: {en, zh} (optional, a bold run-in lead)} |
@@ -789,6 +827,7 @@ def home_view(v, lang):
             'cov', 'prog', 'scope', 'design', 'netw', 'claim', 'basis_grade', 'flags', 'econ')
     h = {k: v[k] for k in keep}
     h['level'] = v['ap']['level']
+    h['reviewed'] = v['reviewed']
     h['level_open'] = v['ap'].get('open') or []
     h['mig'] = {'value': v['mig']['value']} if v['mig'] else None
     h['audit'] = v['audit']['value'] if v['audit'] else None
@@ -1226,7 +1265,15 @@ def main():
     events = milestone_events(views)
     release = load('data/release.json')
     release = {'version': release['version'], 'date': release['published_on'],
-               'data_version': '.'.join(release['version'].split('.')[:2])}
+               'data_version': data_version(release['version'])}
+    archs = archives()
+    fp = shot_fingerprint(views, months)
+    cur = next((a for a in archs if a['version'] == release['data_version']), None)
+    shots = {'v': cur['version'], 'date': cur['date'], 'files': cur['files']} if cur and cur['fingerprint'] == fp else None
+    if not shots:
+        print(f"note: no images for data version {release['data_version']} match the data yet (python3 scripts/archive.py renders them); "
+              'chart downloads and chain share cards are left out', file=sys.stderr)
+    arch_list = [{'v': a['version'], 'date': a['date']} for a in archs]
     hist = load('data/stage-history.json')
     method_versions = hist['method']
     asof = data_as_of(views, checked)
@@ -1260,7 +1307,8 @@ def main():
         common = {'lang': lang, 'base': base, 'repo': REPO, 'chips': CHIPS, 'checked': checked, 'mcap_date': mcap_date,
                   'has_changes': bool(changes), 'data_url': REPO + '/tree/main/data', 'chain_count': len(views),
                   'release': release, 'examples': examples, 'site_url': ORIGIN + path_for(lang, ''), 'site_root': ORIGIN + path_for('en', ''),
-                  'asof': asof, 'method': method_versions[-1]['version'], 'extra': {'designers': bool(people), 'official': bool(tl),
+                  'asof': asof, 'method': method_versions[-1]['version'], 'shots': shots,
+                  'extra': {'designers': bool(people), 'official': bool(tl), 'verify': bool(archs),
                             'pages': [{'slug': d['slug'], 'group': d['group'], 'foot': d.get('foot', ''), 'nav': page_text(d['nav'], lang)} for d in tpages]}, 'econ_vocab': econ_vocab,
                   'gloss': [{'t': x['term'][lang], 'd': x['def'][lang], 'm': x['match'][lang]} for x in gloss]}
         home = dict(common, page='home', xs=xs, head=head, chains=[home_view(v, lang) for v in views], months=months, events=events)
@@ -1291,6 +1339,13 @@ def main():
             pages.append((lang, 'designers/', dict(common, page='designers', chains=[], people=people), t['dz_title_t'], t['dz_desc'], None))
         if tl:
             pages.append((lang, 'official/', dict(common, page='official', chains=[], tl=tl), t['of_title_t'], t['of_desc'], None))
+        for a in archs:
+            pages.append((lang, f"v/{a['version']}/", dict(common, page='archive', chains=[], arch=a, latest=release['data_version'],
+                                                         names=names, figs={n: f for f, n in CHART_IDS.items()}),
+                          t['arch_title'].format(v='v' + a['version']) + t['title_tail'], t['arch_desc'].format(v='v' + a['version'], d=a['date']), None))
+        if archs:
+            pages.append((lang, 'verify/', dict(common, page='verify', chains=[], archs=[dict(x, files=a['files']) for x, a in zip(arch_list, archs)]),
+                          t['vf_title'] + t['title_tail'], t['vf_desc'], None))
         pick = [{'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name'], 'ticker': v['ticker'], 'stage': v['stage'], 'rank': v['rank']} for v in views]
         pages.append((lang, 'data/', dict(common, page='data', chains=[], pick=pick, origin=ORIGIN), t['data_title'], t['data_desc'], None))
         pages.append((lang, 'x/', dict(common, page='x', chains=[], names=names, xs=xs,
@@ -1324,6 +1379,8 @@ def main():
     for og in OG_IMAGE.values():  # the share card, one per language
         shutil.copyfile(SITE_SRC / og, out / 'assets' / og)
     shutil.copytree(ICONS, out / 'assets' / 'icons', dirs_exist_ok=True)
+    if ARCHIVE.exists():  # every archived version, as it was published
+        shutil.copytree(ARCHIVE, out / 'v', dirs_exist_ok=True, ignore=shutil.ignore_patterns('manifest.json'))
     # Google Search Console: its site verification file, copied as it is to the site root (a public token, not a secret; not in the sitemap)
     for f in SITE_SRC.glob('google*.html'):
         shutil.copyfile(f, out / f.name)
@@ -1358,10 +1415,22 @@ def main():
     (out / 'assets' / 'logo.svg').write_text(LOGO_SVG.replace(' class="logo"', ' xmlns="http://www.w3.org/2000/svg" width="32" height="32"')
                                              .replace(' aria-hidden="true" focusable="false"', '') + '\n', encoding='utf-8')
     shutil.copyfile(SITE_SRC / 'apple-touch-icon.png', out / 'assets' / 'apple-touch-icon.png')
+    def share_image(d, lang):
+        """A chain page shares its own card (chain, stage, date) when this data version's cards are archived; others the site card."""
+        n = d['page'] == 'chain' and f"cards/{d['chains'][0]['id']}"
+        if n and shots and n in shots['files']:
+            return f"v/{shots['v']}/{n}{'-zh' if lang == 'zh' else ''}.png"
+        return 'assets/' + OG_IMAGE[lang]
+
+    def nm_of(d, lang):
+        c = d['chains'][0]
+        return c['zh_name'] if lang == 'zh' and c['zh_name'] else c['name']
+
     zh_errors = []
     for (lang, rel, d, title, desc, ld), r in zip(pages, rendered):
         t = TEXT[lang]
         other = 'zh' if lang == 'en' else 'en'
+        fill_img = share_image(d, lang)
         fill = {
             'html_lang': 'zh-Hans' if lang == 'zh' else 'en', 'title': esc(title), 'description': esc(meta_desc(desc, lang) if d['page'] == 'chain' else desc),
             'canonical': ORIGIN + path_for(lang, rel), 'url_en': ORIGIN + path_for('en', rel), 'url_zh': ORIGIN + path_for('zh', rel),
@@ -1372,8 +1441,9 @@ def main():
             'feed': ORIGIN + path_for(lang, 'changes/') + 'feed.xml', 'feed_title': esc(t['feed_title']),
             'nav': r['nav'], 'mnav': r['mnav'], 'app': r['app'], 'foot': r['foot'], 'asof': r['asof'], 'data': script_json(d),
             'jsonld': f'<script type="application/ld+json">{script_json(ld)}</script>' if ld else '',
-            'og_type': 'article' if d['page'] == 'chain' else 'website', 'og_image': ORIGIN + base + 'assets/' + OG_IMAGE[lang],
-            'og_alt': esc(t['og_alt'].format(n=len(views))),
+            'og_type': 'article' if d['page'] == 'chain' else 'website', 'og_image': ORIGIN + base + fill_img,
+            'og_alt': esc(t['og_alt'].format(n=len(views)) if 'cards/' not in fill_img else
+                          t['og_alt_card'].format(name=nm_of(d, lang), s=d['chains'][0]['stage'], sn=STAGE_NAMES[lang][d['chains'][0]['stage']], d=d['chains'][0]['reviewed'])),
         }
         # the first screen's rules are inlined; the full stylesheet loads without blocking the first paint
         fill['css'] = '\x00css\x00'

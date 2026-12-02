@@ -21,14 +21,6 @@ const href = (p) => D.base + (lang === "zh" ? "zh/" : "") + p;
 const chainURL = (id) => href(`chains/${id}/`);
 const blob = (path) => `${REPO}/blob/main/${path}`;
 const URL_LOG = REPO + "/issues?q=label%3Acorrection";
-const bibtex = () => `@misc{pqblockchains_${D.release.version.replace(/\W/g, "")},
-  author = {Zhao, Balance},
-  title = {Post-Quantum Blockchains},
-  version = {${D.release.version}},
-  year = {${D.release.date.slice(0, 4)}},
-  url = {${D.site_url}},
-  note = {Data as of ${D.asof}. Licensed CC BY-NC 4.0}
-}`;
 const URL_ASK = REPO + "/issues/new?template=question.yml", URL_X = "https://x.com/balance0014";
 /* private reporting for security problems with the site or the data pipeline (GitHub security advisories) */
 const URL_VULN = REPO + "/security/advisories/new";
@@ -198,6 +190,15 @@ const UI = {
     data_h: "Open data for people and AI", data_lede: "Every number on this site comes from public files. Download them, reuse them and cite them.",
     data_dl_h: "Download", data_files: { "chains.csv": "One row per chain, for spreadsheets", "chains.json": "Every chain with its stage, evidence and milestones", "network.json": "The latest weekly network check", "sources.json": "Pinned primary sources" },
     data_ai_h: "For AI assistants", data_ai_p: "llms.txt lists every page and data file in plain text, so AI assistants and AI search can read the tracker and cite the right page.",
+    fig_img: "Download image", cite_b: "Copy citation", cite_one: "One line", cite_pop: "Copy a citation",
+    cite_line: (u, d, v) => `Data: Post-Quantum Blockchains (${u}), checked ${d}, data version ${v}.`,
+    shot_l1: "Post-Quantum Blockchains · balance0014.github.io/post-quantum-blockchains", shot_l2: (d, v, id) => `Data as of ${d} · data version ${v} · chart ${id} · Free to quote with a credit`,
+    card_l1: (nm, s, sn) => [nm, `: stage ${s} · ${sn}`], card_l2: (d) => `As of ${d} · Post-Quantum Blockchains`, card_id: "Chart",
+    arch_orig: (d) => [`This is the original published on ${d}; `, "the latest version is here", "."], arch_h: (v) => `Data version ${v}: the charts as published`,
+    arch_lede: (d) => `Every chart and share image we published with this data version on ${d}, with its data files. These files are never changed; newer data gets a new version.`,
+    arch_data: "Data files of this version", arch_cards: "Chain share images", arch_charts: "Charts",
+    vf_nav: "Check a chart", vf_title: "Check a chart ID", vf_p: "Got a chart with a chart ID? Enter it here to see the original we published and compare.",
+    vf_label: "Chart ID", vf_go: "Check", vf_bad: (id) => `No chart we published has the ID "${id}". A chart ID looks like v0.5-C03 or v0.5-bitcoin.`, vf_list: "Versions we have published",
     data_llms: "Pages, data files and every chain's stage", data_cite_h: "How to cite", copy: "Copy", copied: "Copied",
     data_lic: "Quote our figures and charts with a credit, no permission needed. Republishing the dataset has conditions.",
     ct_h: "Contact us", ct_lede: "Corrections, listing requests and questions go through GitHub Issues, so every answer stays on the record; a security problem with the site or the data pipeline can be reported privately.",
@@ -422,6 +423,15 @@ const UI = {
     data_h: "开放数据，人和 AI 都能直接用", data_lede: "本站每个数字都来自公开文件，可以下载、复用和引用。",
     data_dl_h: "下载", data_files: { "chains.csv": "每条链一行，可用表格软件打开", "chains.json": "每条链的档位、依据和里程碑", "network.json": "最近一次每周网络巡查", "sources.json": "固定版本的原始出处" },
     data_ai_h: "给 AI 助手", data_ai_p: "llms.txt 用纯文本列出全部页面和数据文件，方便 AI 助手和 AI 搜索读取本站、引用正确的页面。",
+    fig_img: "下载图片", cite_b: "复制引用", cite_one: "一句话", cite_pop: "复制引用",
+    cite_line: (u, d, v) => `数据：抗量子区块链进度表（${u}），核对于 ${d}，数据版本 ${v}。`,
+    shot_l1: "抗量子区块链进度表 · balance0014.github.io/post-quantum-blockchains", shot_l2: (d, v, id) => `数据截至 ${d} · 数据版本 ${v} · 图号 ${id} · 引用注明出处即可`,
+    card_l1: (nm, s, sn) => [nm, `：${s} 档 · ${sn}`], card_l2: (d) => `截至 ${d} · 抗量子区块链进度表`, card_id: "图号",
+    arch_orig: (d) => [`这是 ${d} 发布的原版；`, "最新版在这里", ""], arch_h: (v) => `数据版本 ${v}：发布时的原版图`,
+    arch_lede: (d) => `${d} 随这个数据版本发布的每张图和分享图，连同当时的数据文件。这些文件不再改动；数据更新会换新的版本号。`,
+    arch_data: "这个版本的数据文件", arch_cards: "各链分享图", arch_charts: "图表",
+    vf_nav: "核对一张图", vf_title: "核对图号", vf_p: "拿到一张印着图号的图，在这里输入图号，就能看到我们发布的原版，对照有没有被改过。",
+    vf_label: "图号", vf_go: "核对", vf_bad: (id) => `没有找到图号「${id}」。图号的样子是 v0.5-C03 或 v0.5-bitcoin。`, vf_list: "已发布的版本",
     data_llms: "页面、数据文件和每条链的档位", data_cite_h: "如何引用", copy: "复制", copied: "已复制",
     data_lic: "引用数字和图表，注明出处即可，不用申请；整份数据转载另有条件。",
     ct_h: "联系我们", ct_lede: "纠错、申请收录和提问都走 GitHub Issues，每条回复都留有记录；网站或数据流程的漏洞可以私下报告。",
@@ -866,7 +876,8 @@ const refDef = (ref) => ref.split(".").reduce((o, k) => (o == null ? o : o[k]), 
 /* an ⓘ whose definition is looked up at show time (DF path), with a link to its section of the method page */
 const infoRef = (ref, title) => `<span class="term i" tabindex="0" role="button" aria-label="${esc(title)}" data-ref="${ref}" data-title="${esc(title)}">?</span>`;
 /* a chain's icon: its project's own mark, served from this site (data/icons.json records each file's source); no icon, no placeholder */
-const chainIcon = (c, sz) => c.icon ? `<img class="cic" src="${D.base}assets/icons/${c.id}.png" width="${sz || 20}" height="${sz || 20}" alt="" loading="lazy" decoding="async">` : "";
+const chainIcon = (c, sz) => c.icon ? `<img class="cic" src="${D.base}assets/icons/${c.id}.png" width="${sz || 20}" height="${sz || 20}" alt="" loading="lazy" decoding="async">`
+  : `<span class="cic nic" style="--sz:${sz || 20}px" data-l="${esc((c.name || "?").charAt(0).toUpperCase())}" aria-hidden="true"></span>`;
 const info = (def, title) => `<span class="term i" tabindex="0" role="button" aria-label="${esc(title)}" data-def="${esc(def)}" data-title="${esc(title)}">?</span>`;
 const stageName = (s) => L("stage_names")[s];
 const stageTitle = (s) => `${L("stage_word")} ${s} · ${stageName(s)}`;
@@ -926,7 +937,7 @@ function chrome(view) {
       ${col(h1, [loc(href("about/"), L("nav_about")), loc(href("method/"), L("nav_method")), loc(href("disclaimer/"), L("nav_disc")), loc(href("about/") + "#contact", L("f_contact")), ...tp("about"), ext(URL_X, "X · @balance0014")])}
       ${col(D.extra && (D.extra.designers || D.extra.official) ? L("f_h2") : h2, [D.extra && D.extra.official ? loc(href("official/"), L("nav_official")) : "", D.extra && D.extra.designers ? loc(href("designers/"), L("nav_designers")) : "", loc(href("data/"), L("f_api")), `<a href="${D.base}data/chains.csv">${esc(L("f_csv"))}</a>`, `<a href="${D.base}data/stage-history.csv">${esc(L("f_hist"))}</a>`, loc(href("x/"), L("nav_x")), loc(href("changes/"), L("nav_changes")), ...tp("data"), `<a href="${D.base}llms.txt">llms.txt</a>`, `<span class="fver mono">${esc(L("f_dv")(D.release.data_version))}</span>`])}
       ${col(h3, [ext(URL_FIX, L("foot_btn_fix")), ext(URL_SUBMIT, L("foot_btn_submit")), ext(URL_LOG, L("f_fixlog")), ext(URL_ASK, L("ct")[2][0]), ext(URL_VULN, L("ab_private_l")), ext(REPO, L("f_repo"))])}
-      ${col(h4, [...tp("cite"), loc(href("method/") + "#cite", L("foot_cite_link")), loc(href("data/") + "#license", L("f_lic")), loc(href("method/") + "#versions", L("mv_h")), ext(blob("CHANGELOG.md"), L("foot_log"))])}
+      ${col(h4, [...tp("cite"), loc(href("method/") + "#cite", L("foot_cite_link")), D.extra && D.extra.verify ? loc(href("verify/"), L("vf_nav")) : "", loc(href("data/") + "#license", L("f_lic")), loc(href("method/") + "#versions", L("mv_h")), ext(blob("CHANGELOG.md"), L("foot_log"))])}
     </div>
     <div class="fbase"><a class="brandline" href="${href("")}">${esc(L("brand_name"))}</a><span class="mono">${esc(L("asof")(fmtDate(D.asof)))} · ${esc(L("f_mv")(D.method))}</span></div>
     <p class="fine">${esc(L("foot_fine"))}</p>
@@ -1211,9 +1222,110 @@ const ICON_LINK = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="
 const mfB = (title) => `<button type="button" class="mf-b" aria-expanded="false" aria-label="${esc(title)}">${ICON_CHEV}</button>`;
 const FOLD_M = new Set(["fig-since", "fig-run", "fig-months", "fig-years", "fig-algo"]); /* charts a phone shows folded */
 function fig(o) {
-  const f = FOLD_M.has(o.id);
-  return `<figure class="fig${f ? " mf" : ""}" id="${o.id}" aria-labelledby="${o.id}-h"><div class="fig-h${f ? " mf-h" : ""}"><div class="fig-t"><${o.h} id="${o.id}-h">${esc(o.title)}</${o.h}>${o.tools || ""}${f ? mfB(o.title) : ""}</div><p>${o.sub}</p></div><div class="fig-b">${o.body}</div>
-    <figcaption class="fig-f"><span>${esc(L("fig_src"))}${CO()}${o.src} · ${esc(L("fig_asof")(fmtDate(D.asof)))}</span>${o.csv ? `<span class="acts"><a href="${D.base}data/${o.csv}" download>${ICON_DL}${esc(L("fig_dl"))}</a></span>` : ""}</figcaption></figure>`;
+  const f = FOLD_M.has(o.id), n = CHART_ID[o.id];
+  return `<figure class="fig${f ? " mf" : ""}" id="${o.id}" aria-labelledby="${o.id}-h"><div class="fig-h${f ? " mf-h" : ""}"><div class="fig-t"><${o.h} id="${o.id}-h">${esc(o.title)}</${o.h}>${o.tools || ""}${n ? citeB("fig", o.id) : ""}${f ? mfB(o.title) : ""}</div><p>${o.sub}</p></div><div class="fig-b">${o.body}</div>
+    <figcaption class="fig-f"><span>${esc(L("fig_src"))}${CO()}${o.src} · ${esc(L("fig_asof")(fmtDate(D.asof)))}</span>${o.csv || (n && hasShot(n)) ? `<span class="acts">${o.csv ? `<a href="${D.base}data/${o.csv}" download>${ICON_DL}${esc(L("fig_dl"))}</a>` : ""}${n ? imgDL(n) : ""}</span>` : ""}</figcaption></figure>`;
+}
+/* ---------- sharing and citing: every chart and chain page offers its image with our credit printed on it, and a citation
+   in three formats. The images are rendered once per data version (scripts/archive.py) and kept for good under /v/{version}/,
+   so a chart ID printed on an image (v0.5-C03) opens the original. ---------- */
+const CHART_ID = { "fig-stages": "C01", "fig-since": "C02", "fig-months": "C03", "fig-years": "C04", "fig-run": "C05", "fig-algo": "C06" };
+const SH = D.shots || null; /* {v, date, files}: the archived images of the current data version, when they match the data */
+const hasShot = (n) => !!(SH && SH.files.includes(n));
+const ICON_QUOTE = `<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 9.5h3.5V13H3zM3 9.5C3 6 4.5 4 7 3.5M9.5 9.5H13V13H9.5zM9.5 9.5c0-3.5 1.5-5.5 4-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+const shotURL = (n, ext) => `${D.base}v/${SH.v}/${n}${lang === "zh" ? "-zh" : ""}.${ext}`;
+const imgDL = (n) => hasShot(n) ? `<span class="dli">${ICON_DL}<span>${esc(L("fig_img"))}</span>${["png", "svg"].map((x) =>
+  `<a href="${shotURL(n, x)}" download="post-quantum-blockchains-v${SH.v}-${n.replace("cards/", "")}${lang === "zh" ? "-zh" : ""}.${x}">${x.toUpperCase()}</a>`).join("")}</span>` : "";
+const citeB = (k, id) => `<button type="button" class="cite-b" data-cite="${k}:${id}" aria-haspopup="dialog" aria-expanded="false">${ICON_QUOTE}<span>${esc(L("cite_b"))}</span></button>`;
+const MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+/* three formats: one line in the page's language, APA and BibTeX (CITATION.cff says the same) */
+function citeSet(url, checked) {
+  const v = "v" + D.release.data_version, y = checked.slice(0, 4), t = new Date();
+  const today = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+  return [
+    [L("cite_one"), L("cite_line")(url.replace(/^https?:\/\//, ""), fmtDate(checked), v)],
+    ["APA", `Zhao, B. (${y}). Post-Quantum Blockchains (data version ${v}) [Data set]. Retrieved ${MONTHS_EN[t.getMonth()]} ${t.getDate()}, ${t.getFullYear()}, from ${url}`],
+    ["BibTeX", `@misc{pqblockchains${y}, author = {Zhao, Balance}, title = {Post-Quantum Blockchains}, year = {${y}}, note = {Data version ${v}, checked ${checked}}, url = {${url}}, urldate = {${today}}}`],
+  ];
+}
+/* a citation printed in a page; the reader's own date replaces the build's when the page opens (initCite) */
+const citeCode = (i, url, d, id, tag = "code") => `<${tag} class="cite${tag === "pre" ? " mono" : ""}"${id ? ` id="${id}"` : ""} data-cf="${i}" data-u="${esc(url)}" data-d="${d}">${esc(citeSet(url, d)[i][1])}</${tag}>`;
+function citeClose(focus) {
+  const p = document.getElementById("citepop"), b = document.querySelector(".cite-b[aria-expanded='true']");
+  if (p) p.hidden = true;
+  if (b) { b.setAttribute("aria-expanded", "false"); if (focus) b.focus(); }
+}
+function citeOpen(b) {
+  let p = document.getElementById("citepop");
+  if (!p) { p = document.createElement("div"); p.id = "citepop"; p.className = "citepop"; p.setAttribute("role", "dialog"); document.body.appendChild(p); }
+  const [k, id] = b.dataset.cite.split(":");
+  const set = k === "chain" ? citeSet(`${D.site_url}chains/${id}/`, D.chains[0].reviewed) : citeSet(`${D.site_url}#${id}`, D.asof);
+  p.setAttribute("aria-label", L("cite_pop"));
+  p.innerHTML = set.map(([h, x], i) => `<div class="cp-r"><div class="cp-h"><b>${esc(h)}</b><button type="button" class="btn sm" data-cp="${i}">${esc(L("copy"))}</button></div><pre class="mono" id="cp-${i}">${esc(x)}</pre></div>`).join("");
+  p.hidden = false;
+  const r = b.getBoundingClientRect(), w = Math.min(460, innerWidth - 32);
+  p.style.width = w + "px";
+  p.style.left = Math.max(16, Math.min(r.left, innerWidth - w - 16)) + scrollX + "px";
+  p.style.top = r.bottom + scrollY + 6 + "px";
+  b.setAttribute("aria-expanded", "true");
+  p.querySelector("button").focus({ preventScroll: true });
+}
+function initCite() {
+  document.querySelectorAll("[data-cf]").forEach((e) => { e.textContent = citeSet(e.dataset.u, e.dataset.d)[+e.dataset.cf][1]; });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".cite-b");
+    if (b) { const was = b.getAttribute("aria-expanded") === "true"; citeClose(); if (!was) citeOpen(b); return; }
+    const c = e.target.closest("#citepop [data-cp]");
+    if (c) { const pre = document.getElementById("cp-" + c.dataset.cp); TIP.copy(c, pre.textContent, L("copied"), pre); return; }
+    if (!e.target.closest("#citepop")) citeClose();
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.querySelector(".cite-b[aria-expanded='true']")) citeClose(true); });
+}
+/* ?shot=1 on the home page: lays out every chart and every chain's share card as it is printed in the image files, with
+   the two credit lines and the logo, for scripts/site/shots.js to capture (the page itself never shows these) */
+const SHOT_CSS = `.shooting *,.shooting *::before,.shooting *::after{transition:none!important;animation:none!important}.shooting body>:not(main){display:none!important}.shooting main,.shooting #app{margin:0!important;padding:0!important;max-width:none!important}
+.shots{display:grid;gap:48px;padding:48px;justify-items:start;background:var(--bg)}
+.shot{width:960px;box-sizing:border-box;padding:12px 0 24px;background:var(--surface);display:grid;gap:18px}.shot a{text-decoration:none;color:inherit}
+.shot .fig{margin:0;border:0;padding:0;box-shadow:none;background:none;max-width:none;content-visibility:visible}
+.shot .fig-f{display:none}
+.shot-f{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin:0 var(--sp-5);border-top:1px solid var(--line);padding-top:14px;font:500 13px/1.6 var(--f-sans);color:var(--ink-2)}
+.shot-f b{display:block;font-weight:600;color:var(--ink)}.shot-f svg,.sc-id svg{width:36px;height:36px;flex:none}
+.shot-card{width:1200px;height:630px;padding:52px 64px 44px;display:flex;flex-direction:column;gap:0;background:var(--bg)}
+.sc-u{font:500 18px/1 var(--f-mono);color:var(--ink-3);letter-spacing:.02em}
+.sc-m{margin-top:auto;display:flex;align-items:center;gap:28px}.sc-m .cic{--sz:96px!important;width:96px;height:96px}
+.sc-m h1{margin:0;font:600 60px/1.08 var(--f-display);letter-spacing:-.02em;color:var(--ink-2)}.sc-m h1 b{color:var(--ink);font-weight:600}
+.shot-card .scale6{margin-top:44px;gap:10px}.shot-card .scale6 .lv{font-size:19px;gap:14px}.shot-card .scale6 .lv .n{font-size:20px}
+.shot-card .scale6 .blk{height:24px;border-radius:7px}.shot-card .scale6 .lv.cur .blk{height:40px;margin-block:-8px}
+.sc-f{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:24px;border-top:2px solid var(--line);padding-top:22px;font:500 20px/1.3 var(--f-sans);color:var(--ink-2)}
+.sc-id{display:flex;align-items:center;gap:16px;font:500 17px/1 var(--f-mono);color:var(--ink-3)}`;
+function buildShots() {
+  const de = document.documentElement;
+  de.classList.add("shooting"); de.classList.remove("anim");
+  const st = document.createElement("style"); st.textContent = SHOT_CSS; document.head.appendChild(st);
+  const logo = document.querySelector("svg.logo").outerHTML, dv = "v" + D.release.data_version;
+  const charts = Object.entries(CHART_ID).map(([fid, n]) => {
+    const f = document.getElementById(fid);
+    if (!f) return "";
+    const c = f.cloneNode(true);
+    c.classList.remove("mf", "open"); c.classList.add("in");
+    /* a line that asks the reader to click means nothing on an image */
+    c.querySelectorAll(".fig-h > p").forEach((p) => { p.textContent = p.textContent.replace(/\s*(Select a stage to filter the table\.|点选档位可筛选下方表格。)$/, ""); });
+    c.querySelectorAll(".fig-t > :not(h2):not(h3), .am-more, .qcta, .anchor, .mf-b").forEach((e) => e.remove());
+    c.querySelectorAll(".amap").forEach((e) => e.classList.add("open"));
+    c.querySelectorAll("[id]").forEach((e) => e.removeAttribute("id"));
+    c.removeAttribute("id");
+    return `<div class="shot" data-shot="${n}" data-theme-shot="light">${c.outerHTML}<div class="shot-f"><div><b>${esc(L("shot_l1"))}</b><span>${esc(L("shot_l2")(fmtDate(D.asof), dv, `${dv}-${n}`))}</span></div>${logo}</div></div>`;
+  }).join("");
+  const cards = D.chains.map((c) => {
+    const [nm, rest] = L("card_l1")(name(c), c.stage, stageName(c.stage));
+    return `<div class="shot-card" data-shot="cards/${c.id}" data-theme-shot="dark"><div class="sc-u">balance0014.github.io/post-quantum-blockchains${lang === "zh" ? "/zh" : ""}</div>
+      <div class="sc-m">${chainIcon(c, 96).replace(' loading="lazy"', "")}<h1><b>${esc(nm)}</b>${esc(rest)}</h1></div>${scale6(c.stage)}
+      <div class="sc-f"><span>${esc(L("card_l2")(fmtDate(c.reviewed)))}</span><span class="sc-id">${esc(L("card_id"))} ${dv}-${c.id}${logo}</span></div></div>`;
+  }).join("");
+  document.getElementById("app").innerHTML = `<div class="shots">${charts}${cards}</div>`;
+  document.querySelectorAll(".shots .nic").forEach((e) => { e.textContent = e.dataset.l; e.classList.add("txt"); }); /* drawn as text, so the SVG keeps it */
+  const imgs = [...document.querySelectorAll(".shots img")].map((i) => i.complete ? null : new Promise((ok) => { i.onload = i.onerror = ok; }));
+  Promise.all([document.fonts.ready, ...imgs]).then(() => { window.SHOTS = [...document.querySelectorAll("[data-shot]")].map((e) => ({ name: e.dataset.shot, theme: e.dataset.themeShot })); });
 }
 const SRC_CHAINS = `<a href="${href("data/")}">${esc(L("src_site"))}</a>`;
 /* a search with no match: what was searched, how else to search, and the way to ask for a listing */
@@ -1430,7 +1542,7 @@ function dataHTML() {
     <div class="tri">
       <div class="card box mf"><div class="mf-h"><h3>${esc(L("data_dl_h"))}</h3>${mfB(L("data_dl_h"))}</div><div class="files">${Object.entries(L("data_files")).map(([n, sub]) => file(n, sub)).join("")}</div><p class="fine-note">${esc(L("data_lic"))}</p></div>
       <div class="card box mf"><div class="mf-h"><h3>${esc(L("data_ai_h"))}</h3>${mfB(L("data_ai_h"))}</div><p>${esc(L("data_ai_p"))}</p><div class="files">${file("llms.txt", L("data_llms"))}</div></div>
-      <div class="card box mf"><div class="mf-h"><h3>${esc(L("data_cite_h"))}</h3>${mfB(L("data_cite_h"))}</div><code class="cite" id="cite-text">${esc(M.cite(D.release.version, D.asof, D.site_url))}</code>
+      <div class="card box mf"><div class="mf-h"><h3>${esc(L("data_cite_h"))}</h3>${mfB(L("data_cite_h"))}</div>${citeCode(0, D.site_url, D.asof, "cite-text")}
         <div class="row"><button type="button" class="btn" id="copy-cite">${esc(L("copy"))}</button><button type="button" class="btn" data-bib>${esc(L("strip_bib"))}</button><a href="${href("method/")}#cite">${esc(L("foot_cite_link"))} <span aria-hidden="true">→</span></a></div></div>
     </div></section>`;
 }
@@ -1710,8 +1822,7 @@ function renderHome() {
   });
   const copy = document.getElementById("copy-cite");
   copy.addEventListener("click", () => TIP.copy(copy, document.getElementById("cite-text").textContent, L("copied"), document.getElementById("cite-text")));
-  document.querySelectorAll("[data-cite]").forEach((b) => b.addEventListener("click", () => TIP.copy(b, document.getElementById("cite-text").textContent, L("copied"))));
-  document.querySelectorAll("[data-bib]").forEach((b) => b.addEventListener("click", () => TIP.copy(b, bibtex(), L("copied"))));
+  document.querySelectorAll("[data-bib]").forEach((b) => b.addEventListener("click", () => TIP.copy(b, citeSet(D.site_url, D.asof)[2][1], L("copied"))));
   /* "Check a coin": an exact name or ticker opens its page; anything else opens the table filtered by it */
   initCheckList();
   document.getElementById("check").addEventListener("submit", (e) => {
@@ -1890,12 +2001,12 @@ function renderChain() {
   const toc = [["d-algo", "d_algo_h"], ["d-cov", "d_cov_h"], ["d-prog", "d_prog_h"], ["d-hist", "hist_h"], ["d-ev", "d_ev_h"], ["d-bg", "d_bg_h"]];
   put("app", () => `<div class="page">
     <div class="crumb"><a href="${href("")}">← ${esc(L("d_back"))}</a></div>
-    <header class="dhead"><h1>${chainIcon(c, 40)}${esc(name(c))}${lang === "zh" && c.zh_name ? ` <span class="alt">${esc(c.name)}</span>` : ""}</h1><div class="meta">${meta}</div></header>
+    <header class="dhead"><h1>${chainIcon(c, 40)}${esc(name(c))}${lang === "zh" && c.zh_name ? ` <span class="alt">${esc(c.name)}</span>` : ""}</h1>${citeB("chain", c.id)}<div class="meta">${meta}</div></header>
     <section class="card answer s${c.stage}" aria-label="${esc(L("q")(name(c)))}"><span class="eyebrow">${esc(L("q")(name(c)))}</span>
       <p class="claim">${esc(L("answer")(c.reviewed, name(c), c.stage, stageName(c.stage)))}</p>
       <p class="basis">${esc(T(c.basis))}</p>
       ${c.basis_src ? `<span class="cite-src">${esc(L("answer_src")(c.stage))}${CO()}${srcLink(c.basis_src)}${dagger(c.basis_grade)}</span>` : ""}
-      <div class="scalebox6"><div class="cap">${badgeTerm(c.stage)}<span>${esc(L("d_scale"))}</span>${flagsHTML(c)}</div>${scale6(c.stage)}${sinceLine(c)}</div>
+      <div class="scalebox6"><div class="cap">${badgeTerm(c.stage)}<span>${esc(L("d_scale"))}</span>${flagsHTML(c)}</div>${scale6(c.stage)}${sinceLine(c)}${hasShot(`cards/${c.id}`) ? `<p class="dl-card">${imgDL(`cards/${c.id}`)}</p>` : ""}</div>
       ${holder}
       <div class="appeal"><a class="btn" href="${fixURL(c)}" target="_blank" rel="noopener">${esc(L("appeal"))} ↗</a><span class="note-small">${esc(L("appeal_def"))}</span></div></section>
     ${c.stale_days > 90 ? `<p class="stale" role="note">${esc(L("stale")(c.reviewed, c.stale_days))}</p>` : ""}
@@ -1949,7 +2060,7 @@ function renderX() {
     <div class="stat xs">${[s.chains, s.accounts, s.posts, s.posts30].map((n, i) => `<div class="card"><b data-x="${["chains", "accounts", "posts", "posts30"][i]}">${n}</b><span>${esc(L("x_s")[i])}</span></div>`).join("")}</div>
     <p class="xfact">${esc(L("x_fact")(s.chains, s.usable, s.chains - s.usable, br, s.top, s.top_talk, s.top_usable))}</p>
     <div class="xbar"><div class="fgroup" role="group" aria-label="${esc(L("x_filter"))}">${fb("", L("x_all"), X.length)}${types.map((k) => fb(k, L("xt_type")[k], X.filter((t) => t.type === k).length)).join("")}</div><span class="count" id="xcount" role="status">${esc(L("x_count")(X.length))}</span></div>
-    <section class="xtalk xall" aria-label="${esc(L("nav_x"))}"><ol class="xl" id="xlist">${X.map((t) => xItem(t, nameOf(t.chain) ? `<a class="xc" href="${chainURL(t.chain)}">${chainIcon({ id: t.chain, icon: D.names[t.chain].icon })}${esc(nameOf(t.chain))}</a> · ` : "").replace(/^<li/, `<li data-t="${t.type}"`)).join("")}</ol></section>
+    <section class="xtalk xall" aria-label="${esc(L("nav_x"))}"><ol class="xl" id="xlist">${X.map((t) => xItem(t, nameOf(t.chain) ? `<a class="xc" href="${chainURL(t.chain)}">${chainIcon({ id: t.chain, icon: D.names[t.chain].icon, name: D.names[t.chain].en })}${esc(nameOf(t.chain))}</a> · ` : "").replace(/^<li/, `<li data-t="${t.type}"`)).join("")}</ol></section>
     <p class="note-small xrule">${esc(L("x_rule"))}${SEP(L("x_rule"))}<a href="${href("method/")}#xtalk">${esc(L("x_rule_link"))} <span aria-hidden="true">→</span></a></p>
   </div>`);
   if (PRE) return;
@@ -1988,7 +2099,7 @@ function renderChanges() {
     <section class="issue"><span class="eyebrow">${esc(L("c_eyebrow"))} · ${esc(range)}</span><h1>${esc(L("c_title")(C.items.length, changed))}</h1><p>${esc(L("c_sub"))}</p></section>
     <div class="stat"><div class="card"><b>${changed}</b><span>${esc(L("c_s1"))}</span></div><div class="card"><b>${C.items.length}</b><span>${esc(L("c_s2"))}</span></div><div class="card"><b>${D.chain_count}</b><span>${esc(L("c_s3"))}</span></div></div>
     <ol class="clist">${items}</ol>
-    ${D.xnew && D.xnew.length ? `<section class="xtalk xnew" aria-labelledby="xn-h"><h2 id="xn-h" style="font-size:19px">${esc(L("xt_new_h"))}</h2><p class="note-small">${esc(L("xt_new_p"))}</p><ol class="xl">${D.xnew.map((t) => xItem(t, nameOf(t.chain) ? `<a class="xc" href="${chainURL(t.chain)}">${chainIcon({ id: t.chain, icon: D.names[t.chain].icon })}${esc(nameOf(t.chain))}</a> · ` : "")).join("")}</ol></section>` : ""}
+    ${D.xnew && D.xnew.length ? `<section class="xtalk xnew" aria-labelledby="xn-h"><h2 id="xn-h" style="font-size:19px">${esc(L("xt_new_h"))}</h2><p class="note-small">${esc(L("xt_new_p"))}</p><ol class="xl">${D.xnew.map((t) => xItem(t, nameOf(t.chain) ? `<a class="xc" href="${chainURL(t.chain)}">${chainIcon({ id: t.chain, icon: D.names[t.chain].icon, name: D.names[t.chain].en })}${esc(nameOf(t.chain))}</a> · ` : "")).join("")}</ol></section>` : ""}
     ${older.length ? `<section class="watch"><h2 style="font-size:19px">${esc(L("c_older"))}</h2><ul>${older.map((o) => `<li>${esc(fmtDate(o.range.from))} – ${esc(fmtDate(o.range.to))} · ${esc(L("c_title")(o.items.length, o.items.filter((i) => i.stage && i.stage[0] !== i.stage[1]).length))}</li>`).join("")}</ul></section>` : ""}
     ${rss}
     <section class="card fix" style="max-width:860px"><p>${esc(L("foot_fix"))}</p><a class="btn primary" href="${URL_FIX}" target="_blank" rel="noopener">${esc(L("foot_btn_fix"))} ↗</a></section>
@@ -2053,8 +2164,8 @@ function renderData() {
     <p>${esc(L("lic_other"))}</p>
     <p class="fine-note">${esc(L("lic_icons"))}</p>
     <p class="row-btns"><a class="btn" href="${href("use/")}">${esc(L("f_use"))} →</a><a class="btn primary" href="${REPO}/issues/new?template=used-by.yml" target="_blank" rel="noopener">${esc(L("lic_reg"))} ↗</a><a class="btn" href="${blob("LICENSE")}" target="_blank" rel="noopener">${esc(L("lic_full"))} ↗</a><a class="btn" href="${REPO}/issues/new" target="_blank" rel="noopener">${esc(L("lic_ask"))} ↗</a></p>
-    ${H("cite", L("data_cite_h"))}<p><code class="cite" id="cite-text">${esc(M.cite(D.release.version, D.asof, D.site_url))}</code></p>
-    <p class="row-btns"><button type="button" class="btn" data-copy="cite-text">${esc(L("copy"))}</button><a class="btn" href="${blob("CITATION.cff")}" target="_blank" rel="noopener">CITATION.cff ↗</a></p>
+    ${H("cite", L("data_cite_h"))}${citeSet(D.site_url, D.asof).map(([h], i) => `<div class="snip"><div class="snip-h"><span>${esc(h)}</span><button type="button" class="btn sm" data-copy="cite-${i}">${esc(L("copy"))}</button></div>${citeCode(i, D.site_url, D.asof, `cite-${i}`, "pre")}</div>`).join("")}
+    <p class="row-btns"><a class="btn" href="${blob("CITATION.cff")}" target="_blank" rel="noopener">CITATION.cff ↗</a></p>
     ${submitBox()}
   </article></div>`);
   if (PRE) return;
@@ -2133,7 +2244,6 @@ const METHOD = {
       "A snapshot, not a live feed: every entry shows the date its claims were last checked, and an entry not reviewed for 90 days is flagged on its page.",
       "All data and every script are public on GitHub, so anyone can re-run the checks."],
     cite_h: "How to cite",
-    cite: (v, d, url) => `Balance Zhao. Post-Quantum Blockchains, version ${v}, data as of ${d}. ${url}. Data licensed CC BY-NC 4.0.`,
     cite_p: "To cite one chain, use its page address and the date its claims were last checked, shown at the top of the page. Every data change raises the version number and is recorded in the changelog.",
     cite_files: "Download the data (JSON):", cite_meta: "Citation metadata:",
   },
@@ -2203,7 +2313,6 @@ const METHOD = {
       "这是某一时点的快照，不是实时数据：每条都标明说法最近核对的日期，超过 90 天没有复核的会在页面上提示。",
       "所有数据和脚本都公开在 GitHub 上，谁都可以重新跑一遍核查。"],
     cite_h: "如何引用",
-    cite: (v, d, url) => `Balance Zhao. Post-Quantum Blockchains, version ${v}, data as of ${d}. ${url}. Data licensed CC BY-NC 4.0.`,
     cite_p: "引用某一条链时，请写它的页面网址和页面顶部标明的最近核对日期。每次数据变更都会升版本号，并记录在更新记录里。",
     cite_files: "下载数据（JSON）：", cite_meta: "引用元数据：",
   },
@@ -2229,7 +2338,7 @@ function howHTML() {
   const raw = (f) => `https://raw.githubusercontent.com/Balance0014/post-quantum-blockchains/main/data/${f}`;
   const H = (id, k) => `<h2 id="${id}">${esc(M[k])}</h2>`;
   const toc = [["stages", "scale_h"], ["rules", "rules_h"], ["groups", "groups_h"], ["network", "net_h"], ["algorithms", "algo_h"], ["evidence", "grades_h"], ["xtalk", "x_h"], ["numbers", "nums_h"], ["charts", "charts_h"], ["data", "dims_h"], ["coverage", "who_h"], ["updates", "cad_h"], ["limits", "open_h"], ["versions", "mv_h"], ["dates", "dates_h"], ["cite", "cite_h"]];
-  const cite = `${H("cite", "cite_h")}<p><code class="cite">${esc(M.cite(D.release.version, D.asof, D.site_url))}</code></p><p>${esc(M.cite_p)}</p>
+  const cite = `${H("cite", "cite_h")}${citeSet(D.site_url, D.asof).map(([h], i) => `<p><b>${esc(h)}</b><br>${citeCode(i, D.site_url, D.asof)}</p>`).join("")}<p>${esc(M.cite_p)}</p>
     <p>${esc(M.cite_files)}${SEP(M.cite_files)}${["chains.json", "network.json", "projects.json", "sources.json"].map((f) => `<a href="${raw(f)}" target="_blank" rel="noopener" class="mono">${f}</a>`).join(" · ")}</p>
     <p>${esc(M.cite_meta)}${SEP(M.cite_meta)}<a href="${blob("CITATION.cff")}" target="_blank" rel="noopener" class="mono">CITATION.cff</a> · <a href="${blob("CHANGELOG.md")}" target="_blank" rel="noopener" class="mono">CHANGELOG.md</a></p>`;
   const groups = ["scope", "design", "netw", "ss", "cov", "mig", "audit"].map((k) => F[k].vals.map((v, i) => `<tr><td>${i ? "" : esc(L(LAB[k]))}</td><td>${esc(F[k].lab(v))}</td><td>${esc(F[k].def(v))}</td></tr>`).join("")).join("");
@@ -2554,6 +2663,47 @@ const langA = document.getElementById("lang");
 langA.addEventListener("click", () => { langA.href = langA.getAttribute("href").split("#")[0] + TIP.pos(); });
 }
 
+/* ---------- /v/{version}/: the images and data files of one data version, as published; #C03 or #bitcoin opens one ---------- */
+function renderArchive() {
+  chrome("archive");
+  const a = D.arch, v = a.version, sfx = lang === "zh" ? "-zh" : "", dir = `${D.base}v/${v}/`;
+  const orig = (latest) => { const [x, y, z] = L("arch_orig")(fmtDate(a.date)); return `<p class="note-small">${esc(x)}<a href="${latest}">${esc(y)}</a>${esc(z)}</p>`; };
+  const dl = (n) => ["png", "svg"].map((x) => `<a href="${dir}${n}${sfx}.${x}" download="post-quantum-blockchains-v${v}-${n.replace("cards/", "")}${sfx}.${x}">${x.toUpperCase()}</a>`).join(" · ");
+  const dim = (n) => { const d = (a.dims || {})[n + sfx]; return d ? ` width="${d[0]}" height="${d[1]}"` : ""; };
+  const charts = a.files.filter((n) => !n.startsWith("cards/"));
+  const cards = a.files.filter((n) => n.startsWith("cards/"));
+  const nm = (id) => { const x = D.names[id]; return x ? (lang === "zh" && x.zh ? x.zh : x.en) : id; };
+  put("app", () => `<div class="page"><article class="prose arch">
+    <span class="eyebrow mono">v${esc(v)}</span><h1>${esc(L("arch_h")("v" + v))}</h1><p class="lede">${esc(L("arch_lede")(fmtDate(a.date)))}</p>
+    <h2>${esc(L("arch_charts"))}</h2>
+    ${charts.map((n) => `<section class="arch-i" id="${n}"><h3 class="mono">v${esc(v)}-${esc(n)}</h3>${orig(href("") + "#" + D.figs[n])}
+      <img src="${dir}${n}${sfx}.png"${dim(n)} alt="v${esc(v)}-${esc(n)}" loading="lazy"><p class="dli">${ICON_DL}${dl(n)}</p></section>`).join("")}
+    ${a.data && a.data.length ? `<h2>${esc(L("arch_data"))}</h2><ul class="arch-d">${a.data.map((f) => `<li><a class="mono" href="${dir}data/${f}" download>${esc(f)}</a></li>`).join("")}</ul>` : ""}
+    ${cards.length ? `<h2>${esc(L("arch_cards"))}</h2><div class="arch-c">${cards.map((n) => { const id = n.slice(6);
+      return `<figure class="arch-i" id="${id}"><img src="${dir}${n}${sfx}.png" width="600" height="315" alt="${esc(nm(id))} · v${esc(v)}-${esc(id)}" loading="lazy">
+        <figcaption><b class="mono">v${esc(v)}-${esc(id)}</b> · ${esc(nm(id))}${orig(chainURL(id))}<span class="dli">${dl(n)}</span></figcaption></figure>`; }).join("")}</div>` : ""}
+  </article></div>`);
+}
+/* ---------- /verify/: type the chart ID printed on an image, open its original ---------- */
+function renderVerify() {
+  chrome("verify");
+  put("app", () => `<div class="page"><article class="prose vf">
+    <h1>${esc(L("vf_title"))}</h1><p class="lede">${esc(L("vf_p"))}</p>
+    <form class="vf-f" id="vf-f" novalidate><label for="vf-q">${esc(L("vf_label"))}</label><div class="vf-r"><input id="vf-q" class="mono" type="text" autocomplete="off" spellcheck="false" placeholder="v${esc(D.release.data_version)}-C03">
+      <button class="btn primary" type="submit">${esc(L("vf_go"))}</button></div><p class="vf-m" id="vf-m" role="alert" hidden></p></form>
+    <h2>${esc(L("vf_list"))}</h2><ul>${D.archs.slice().reverse().map((x) => `<li><a class="mono" href="${href(`v/${x.v}/`)}">v${esc(x.v)}</a> · ${esc(fmtDate(x.date))}</li>`).join("")}</ul>
+  </article></div>`);
+  if (PRE) return;
+  document.getElementById("vf-f").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const raw = document.getElementById("vf-q").value.trim(), m = /^v?(\d+(?:\.\d+){1,2})[-\s#/]+([a-z0-9-]+)$/i.exec(raw.replace(/^.*\/v\//, "v"));
+    const a = m && D.archs.find((x) => x.v === m[1]);
+    const item = m && (/^c\d+$/i.test(m[2]) ? m[2].toUpperCase() : m[2].toLowerCase());
+    if (a && (a.files.includes(item) || a.files.includes("cards/" + item))) { location.href = href(`v/${a.v}/`) + "#" + item; return; }
+    const msg = document.getElementById("vf-m"); msg.textContent = L("vf_bad")(raw.slice(0, 40)); msg.hidden = false;
+  });
+}
+
 /* ---------- glossary: the first time a term appears in a page's text, it gets a dotted underline and explains itself
    on hover, focus or tap (data/glossary.json; the method page lists every term at #terms) ---------- */
 const GL_SKIP = "a, button, label, summary, h1, h2, h3, code, pre, kbd, .term, .badge, .chip, .gs, input, select, textarea, svg, thead, #tbody, .fsheet, .toc, .hot, .menu, .mono, [aria-hidden='true'], [role='img'], .scale6, .legend6, .legend, .keybar, .of-axis, #terms";
@@ -2589,6 +2739,7 @@ function glossify(root) {
 }
 
 /* ---------- start ---------- */
-({ home: renderHome, chain: renderChain, changes: renderChanges, x: renderX, method: renderMethod, data: renderData, about: renderAbout, disclaimer: renderDisclaimer, prose: renderProse, designers: renderDesigners, official: renderOfficial })[D.page]();
+({ home: renderHome, chain: renderChain, changes: renderChanges, x: renderX, method: renderMethod, data: renderData, about: renderAbout, disclaimer: renderDisclaimer, prose: renderProse, designers: renderDesigners, official: renderOfficial, archive: renderArchive, verify: renderVerify })[D.page]();
 if (PRE) globalThis.OUT = OUT;
-else glossify(document.getElementById("app"));
+else if (D.page === "home" && /[?&]shot=1\b/.test(location.search)) buildShots();
+else { glossify(document.getElementById("app")); initCite(); }
