@@ -1434,7 +1434,7 @@ section.arch-i{margin-block:var(--sp-6)}
 .att-key span{display:inline-flex;align-items:center;gap:6px}.att-key i{width:12px;height:12px;border-radius:3px;display:inline-block}
 .att-chart{position:relative;min-width:0;touch-action:pan-y}
 .att-chart svg{display:block;width:100%;height:auto}
-.att-tip{position:absolute;top:0;z-index:2;display:grid;gap:2px;max-width:280px;padding:8px 10px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);box-shadow:var(--sh-pop);font-size:var(--t-sm);color:var(--ink-2);pointer-events:none}
+.att-tip{position:absolute;top:26px;z-index:2;display:grid;gap:2px;max-width:280px;padding:8px 10px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);box-shadow:var(--sh-pop);font-size:var(--t-sm);color:var(--ink-2);pointer-events:none}
 .att-tip b{color:var(--ink)}
 .att-sec{display:grid;gap:var(--sp-3);min-width:0;max-width:860px}
 .att-sec h2{font-size:19px;margin:0}
@@ -1446,6 +1446,7 @@ section.arch-i{margin-block:var(--sp-6)}
 .att-q{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;padding:var(--sp-3);background:var(--sunk);border-radius:var(--r-md)}
 .att-key .att-k-flag,.att-n .att-k-flag{background:repeating-linear-gradient(45deg,var(--ink-2) 0 1.5px,transparent 1.5px 4px);box-shadow:inset 0 0 0 1px var(--line-2)}
 .att-key .att-k-run{border:1.5px dashed var(--ink-2)}
+.att-key .att-k-dot{width:9px;height:9px;border-radius:50%;background:var(--ink);margin:0 1px}
 .att-chart a circle{cursor:pointer}.att-chart a:focus-visible circle{stroke:var(--accent);stroke-width:2}
 .att-tip .att-tip-x{color:var(--ink)}
 .att-risk{margin:0;font-weight:600;color:var(--ink)}

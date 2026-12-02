@@ -988,15 +988,15 @@ ATT_COL = {'en': '#2459c9', 'zh': '#0e7468', 'other': '#aea7ed', 'surface': '#ff
 ATT_SVG_TEXT = {
     'en': {'title': 'Quantum attention: posts on X about the quantum threat to crypto and about post-quantum cryptography, per week',
            'sub': lambda l: f"Last 7 days ({l['from']}–{l['to']}): {l['all']:,} posts, {l['vs_52w_avg_x']} times the 52-week average",
-           'mark': 'last 7 days',
-           'key': ('English', 'Chinese', 'Other languages', 'Flagged week (spam or unexplained)', 'Week still running'),
+           'mark': 'last 7 days (complete)',
+           'key': ('English', 'Chinese', 'Other languages', 'Flagged week (spam or unexplained)', 'This week, in progress (day {k} of 7)'),
            'alt': lambda l: f"Quantum attention: posts on X per week about the quantum threat to crypto and about post-quantum cryptography since 2018; last 7 days to {l['to']}: {l['all']:,} posts (Post-Quantum Blockchains by @balance0014)",
            'foot': lambda a, b: f'Source: X official post counts per day, one public query, reposts left out, {a} to {b}',
            'credit': embeds.CREDIT_EN},
     'zh': {'title': '量子热度：X 上讨论量子威胁加密货币和抗量子密码的帖子，每周',
            'sub': lambda l: f"最近 7 天（{l['from']}–{l['to']}）：{l['all']:,} 条，是过去 52 周平均的 {l['vs_52w_avg_x']} 倍",
-           'mark': '最近 7 天',
-           'key': ('英文', '中文', '其他语言', '标注的周（刷屏或原因未明）', '还没过完的一周'),
+           'mark': '近 7 天（已结束）',
+           'key': ('英文', '中文', '其他语言', '标注的周（刷屏或原因未明）', '本周进行中（第 {k}/7 天）'),
            'alt': lambda l: f"量子热度：2018 年起 X 上每周讨论量子威胁加密货币和抗量子密码的帖子；截至 {l['to']} 的最近 7 天 {l['all']:,} 条（抗量子区块链进度表，作者 @balance0014）",
            'foot': lambda a, b: f'来源：X 官方逐日帖子计数，查询条件公开，不含转帖，{a} 至 {b}',
            'credit': embeds.CREDIT_ZH},
@@ -1040,8 +1040,9 @@ def attention_svg(att, lang):
            f'<text x="{ml}" y="34" font-size="18" font-weight="700" fill="{C["ink"]}">{esc(T["title"])}</text>',
            f'<text x="{ml}" y="58" font-size="13" fill="{C["ink2"]}">{esc(T["sub"](l7))}</text>']
     kx = ml
-    for k, (col, name) in enumerate(zip((C['en'], C['zh'], C['other'], 'url(#h)', 'none'), T['key'])):
+    for k, (col, name) in enumerate(zip((C['en'], C['zh'], C['other'], 'url(#h)', 'none'), T['key'] if not rows[-1][5] else T['key'][:-1])):
         dash = f' stroke="{C["ink2"]}" stroke-dasharray="3 2"' if k == 4 else (f' stroke="{C["ink2"]}" stroke-width=".6"' if k == 3 else '')
+        name = name.format(k=att['days_in_last'])
         out.append(f'<rect x="{kx}" y="70" width="11" height="11" rx="2" fill="{col}"{dash}/><text x="{kx + 16}" y="80" font-size="11.5" fill="{C["ink2"]}">{esc(name)}</text>')
         kx += 16 + embeds.text_width(name, 11.5) + 18
     for k in range(int(top // step) + 1):
