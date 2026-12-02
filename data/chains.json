@@ -58,13 +58,13 @@
     "zh": "没有抗量子签名。目前唯一的办法是不让公钥上链：从未转出过的老式地址（1、3、bc1q 开头）在第一次转出前公钥不会公开；P2PK 输出、重复使用的地址和 Taproot（bc1p 开头）地址，公钥已经在链上（见 BIP-360 的暴露情况表）。"
    },
    "note": {
-    "en": "Stage 2 rests on BIP-360 and BIP-361 being merged as Draft. Neither is a post-quantum signature, so Bitcoin cannot move past stage 2 until a post-quantum signature reaches a test network.",
-    "zh": "2 档的依据是 BIP-360 和 BIP-361 已以草案状态合并。两者都不是抗量子签名，所以在抗量子签名进入测试网之前，比特币不会超过 2 档。"
+    "en": "Stage 3 needs a post-quantum signature on a test network.",
+    "zh": "要到 3 档，需要抗量子签名进入测试网。"
    },
    "four": {
     "today": {
-     "en": "Bitcoin has no post-quantum signature on mainnet, in Bitcoin Inquisition 29.4 or in a merged proposal. Its stage 2 comes from two Draft BIPs that prepare a migration.",
-     "zh": "比特币的主网、Bitcoin Inquisition 29.4 和已合并的提案中都没有抗量子签名。评为 2 档，是因为有两份为迁移做准备的 BIP 草案。"
+     "en": "There is no post-quantum signature on mainnet, in Bitcoin Inquisition 29.4 or in any merged BIP.",
+     "zh": "主网、Bitcoin Inquisition 29.4 和已合并的 BIP 里都没有抗量子签名。"
     },
     "watch": {
      "en": "Some coins already show their public key on-chain: old P2PK outputs, reused addresses and Taproot (bc1p) outputs. BIP-360 would add an output type that keeps the key hidden, but it is not a signature scheme.",
@@ -142,11 +142,11 @@
      "date": "2026-07-22",
      "type": "testnet",
      "grade": "primary",
-     "name": "Bitcoin Inquisition 29.4 (the signet client for testing proposed soft forks) lists BIPs 446, 54, 118, 119, 347, 348 and 349; BIP-360, 361 and 362 are not among them.",
-     "zh": "Bitcoin Inquisition 29.4（在 signet 上试验软分叉提案的客户端）收录了 BIP 446、54、118、119、347、348 和 349，不含 BIP-360、361 和 362。",
+     "name": "Bitcoin Inquisition 29.4 (the signet client for testing proposed soft forks) lists BIPs 446, 54, 118, 119, 347, 348 and 349; not BIP-360, 361 or 362.",
+     "zh": "Bitcoin Inquisition 29.4（在 signet 上试验软分叉提案的客户端）收录 BIP 446、54、118、119、347、348 和 349，不含 BIP-360、361、362。",
      "status": {
-      "en": "Not on any test network",
-      "zh": "未进入任何测试网"
+      "en": "Not in Bitcoin Inquisition 29.4",
+      "zh": "不在 Bitcoin Inquisition 29.4 中"
      },
      "source_url": "https://github.com/bitcoin-inquisition/bitcoin/releases/tag/v29.4-inq",
      "verified": true,
@@ -207,7 +207,7 @@
       "en": "Co-founder and CEO of Blockstream"
      },
      "role": "researcher",
-     "type": "proposal",
+     "type": "statement",
      "summary": {
       "zh": "量子方面的理论成果不改变节奏：比特币会继续按评审和共识推进抗量子签名，路径是 SHRINCS 或其他方案。",
       "en": "Says theoretical quantum results change nothing: Bitcoin will keep moving through review and consensus toward post-quantum signatures, via SHRINCS or another scheme."
@@ -223,10 +223,10 @@
       "en": "Co-founder and CEO of Blockstream"
      },
      "role": "researcher",
-     "type": "proposal",
+     "type": "statement",
      "summary": {
       "zh": "回应「比特币找不到量子方案就会被超越」：已经有基于哈希的签名方案 SHRINCS，也有一份 BIP 草案。",
-      "en": "Replying to an alarmist claim, points to hash-based signatures, SHRINCS and an existing draft BIP."
+      "en": "Replying to a claim that Bitcoin will be overtaken without a quantum answer, points to hash-based signatures, SHRINCS and an existing draft BIP."
      },
      "url": "https://x.com/adam3us/status/2117891287139447263",
      "checked": "2026-11-28"
@@ -651,8 +651,8 @@
     "zh": "协议层没有抗量子选项。"
    },
    "note": {
-    "en": "The report does not say whether the tests ran on a private testbed or a public network, and no post-quantum feature is on BSC testnet or mainnet. BEP-575, 707, 708, 713, 726 and 736 are all open pull requests or Drafts in bnb-chain/BEPs; none is merged.",
-    "zh": "测试报告没有说明测试是在私有环境还是公开网络上进行；BSC 的测试网和主网上都没有抗量子功能。BEP-575、707、708、713、726 和 736 在 bnb-chain/BEPs 中都是未合并的拉取请求或草案。"
+    "en": "The BNB Chain migration study does not say whether its tests ran on a private testbed or a public network, and no post-quantum feature is on BSC testnet or mainnet. BEP-575, 707, 708, 713, 726 and 736 are all open pull requests or Drafts in bnb-chain/BEPs; none is merged.",
+    "zh": "BNB Chain 的迁移研究没有说明测试是在私有环境还是公开网络上进行；BSC 的测试网和主网上都没有抗量子功能。BEP-575、707、708、713、726 和 736 在 bnb-chain/BEPs 中都是未合并的拉取请求或草案。"
    },
    "latest_step": {
     "date": "2026-11-13",
@@ -914,8 +914,8 @@
     "zh": "协议层暂无。有第三方开源的保险库代码，用基于哈希的一次性签名锁定 SOL，但这不是 Solana 的官方功能，不计入档位。"
    },
    "note": {
-    "en": "If the Project Eleven testnet is confirmed as a public Solana testnet with post-quantum accounts, Solana would move to stage 3.",
-    "zh": "如果 Project Eleven 的测试网被确认是支持抗量子账户的 Solana 公开测试网，Solana 将升至 3 档。"
+    "en": "Project Eleven's post-quantum testnet could not be confirmed as a public Solana testnet.",
+    "zh": "无法确认 Project Eleven 的抗量子测试网是 Solana 的公共测试网。"
    },
    "latest_step": {
     "date": "2026-07-30",
@@ -1095,7 +1095,7 @@
     "zh": "Nile 测试网经委员会第 20628 号提案启用了 Falcon-512，持币人可以在测试网上用它签名；最新主网版本没有抗量子参数。"
    },
    "algo": {
-    "en": "Falcon-512 on in testnet; ML-DSA-44 built, off",
+    "en": "Falcon-512 on testnet; ML-DSA-44 built, not enabled",
     "zh": "Falcon-512 已在测试网启用；ML-DSA-44 已实现，未启用"
    },
    "algo_chips": [
@@ -1116,16 +1116,16 @@
    },
    "four": {
     "today": {
-     "en": "Among the top 10 chains by market cap tracked here, TRON is the only one where holders can sign with a post-quantum key on an official public testnet: Falcon-512 is on in the Nile testnet.",
-     "zh": "在本站收录的市值前 10 条链里，TRON 是唯一能在官方公开测试网上用抗量子密钥签名的：Nile 测试网已启用 Falcon-512。"
+     "en": "As of 2 Dec 2026, TRON is the only tracked chain in the market-cap top 10 with a post-quantum signature on a public testnet: Falcon-512 on Nile.",
+     "zh": "截至 2026-12-02，在收录的市值前 10 条链里，只有 TRON 在公共测试网上有抗量子签名：Nile 测试网已启用 Falcon-512。"
     },
     "watch": {
      "en": "The latest mainnet release has no post-quantum switch, and press reports of a Q3 2026 mainnet launch did not come true. TIP-899 is still a Draft.",
      "zh": "最新主网版本没有抗量子开关；媒体所说的 2026 年第三季度上主网并未发生。TIP-899 仍是草案。"
     },
     "can": {
-     "en": "Developers can try Falcon-512 accounts on the Nile testnet. Mainnet holders have no post-quantum option yet.",
-     "zh": "开发者可以在 Nile 测试网上试用 Falcon-512 账户。主网持币人目前没有抗量子选项。"
+     "en": "Falcon-512 accounts are switched on only in the Nile testnet. Mainnet holders have no post-quantum option yet.",
+     "zh": "只有 Nile 测试网启用了 Falcon-512 账户。主网持币人目前没有抗量子选项。"
     },
     "next": {
      "en": "The independent review that TIP-899's author called planned but not confirmed, then a mainnet governance proposal that switches Falcon-512 on.",
@@ -1337,8 +1337,8 @@
    },
    "latest_step": {
     "date": null,
-    "text": "No public post-quantum research or proposal. The full official documentation does not mention quantum, and the hyperliquid-dex GitHub organisation has no related issues or code.",
-    "zh": "没有公开的抗量子研究或提案。官方文档全文未提及「量子」，GitHub 组织中也没有相关议题或代码。"
+    "text": "No public post-quantum research or proposal. The documentation we searched does not mention quantum, and the hyperliquid-dex GitHub organisation has no related issues or code.",
+    "zh": "没有公开的抗量子研究或提案。我们查阅的文档中没有提到量子，GitHub 组织中也没有相关议题或代码。"
    },
    "milestones": [
     {
@@ -1550,6 +1550,10 @@
     "source_url": "https://github.com/zcash/zips/blob/a389d2a7e6054b366d31db9362c8f04ca525daa5/zips/zip-2005.md#L98-L101",
     "grade": "primary",
     "date": "2026-07-28"
+   },
+   "status_note": {
+    "en": "Recoverability live on mainnet; no post-quantum signature",
+    "zh": "可恢复性已在主网上线；没有抗量子签名"
    }
   },
   {
@@ -1574,8 +1578,8 @@
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
-    "en": "Falcon-512 and Dilithium2 exist only in the libdogecoin library and in a draft proposal without a number. Nothing is in Dogecoin Core.",
-    "zh": "Falcon-512 和 Dilithium2 只存在于 libdogecoin 库和一份没有编号的草案提案中，Dogecoin Core 里没有。"
+    "en": "Falcon-512 and Dilithium2 exist only in the libdogecoin library and in an unnumbered draft. Nothing is in Dogecoin Core.",
+    "zh": "Falcon-512 和 Dilithium2 只存在于 libdogecoin 库和一份没有编号的草案中，Dogecoin Core 里没有。"
    },
    "algo": {
     "en": "Falcon-512, Dilithium2 (library only)",
@@ -1594,8 +1598,8 @@
     "zh": "没有能保护资金的功能。写入 OP_RETURN 的实验性抗量子「承诺」按设计不改变共识，币仍只靠 ECDSA 签名保护。"
    },
    "note": {
-    "en": "The draft states it 'can be adapted to a DIP process if/when a formal DIP track is preferred'. Until it enters the dogecoin/dips track, it counts as a proposal (stage 1), not a merged spec.",
-    "zh": "草案称，如果日后更倾向于走正式的 DIP 流程，它「可以改写为 DIP」。在进入 dogecoin/dips 之前，它只算提案（1 档），不算已合并的规范。"
+    "en": "The draft states it 'can be adapted to a DIP process if/when a formal DIP track is preferred'. Until it enters the dogecoin/dips track, it counts as a draft (stage 1), not a merged proposal.",
+    "zh": "草案称，如果日后更倾向于走正式的 DIP 流程，它「可以改写为 DIP」。在进入 dogecoin/dips 之前，它只算草案（1 档），不算已合并的提案。"
    },
    "latest_step": {
     "date": "2026-08-05",
@@ -1831,7 +1835,7 @@
     "zh": "持币人可以把签名链换成 Falcon-512；传统 Brainpool 签名仍然有效。"
    },
    "note": {
-    "en": "Do not treat every Nexus account as post-quantum.",
+    "en": "Not every Nexus account is post-quantum.",
     "zh": "并非所有 Nexus 账户都抗量子。"
    },
    "latest_step": {
@@ -2098,6 +2102,12 @@
     "zh": "没有找到对 Falcon-512 账户类的独立审计；OpenZeppelin 的验证器仓库自己写明是实验性的、未经审计。",
     "source_url": "https://github.com/OpenZeppelin/cairo-pq-verifiers",
     "grade": "primary"
+   },
+   "flag_label": {
+    "noaudit": {
+     "en": "Account-contract layer, not protocol; unaudited",
+     "zh": "账户合约层，不在协议层；未审计"
+    }
    }
   },
   {
@@ -2427,8 +2437,8 @@
    "stage": 5,
    "stage_label": "Default",
    "stage_basis": {
-    "en": "Every mainnet transfer is signed with multivariate Rainbow or UOV keys by default. Since the upgrade at fork height 267120, new keys default to configuration 274 (RAINBOW16_72_8_48): no public analysis found as of 2026-11-27. Keys made before the upgrade use the legacy parameters Rainbow(16,32,32,32), which were publicly broken in 2022 (Kannwischer and Panny recovered a private key). Nodes still verify signatures from those older keys so their coins can move; coins still on pre-upgrade keys still use this broken parameter set.",
-    "zh": "主网每笔转账默认使用多变量 Rainbow 或 UOV 密钥签名。升级（分叉高度 267120）后，新密钥默认用配置 274（RAINBOW16_72_8_48），未见公开分析（截至 2026-11-27）。升级前生成的旧密钥用的是旧参数 Rainbow（16,32,32,32），这组参数已被攻破（2022 年 Kannwischer 与 Panny 恢复出私钥）。节点仍能验证旧密钥的签名，旧地址里的币才转得出来；还留在旧地址的币仍用这组被攻破的参数。"
+    "en": "Every mainnet transfer is signed with multivariate Rainbow or UOV keys by default. Old parameters broken (see Algorithm).",
+    "zh": "主网每笔转账默认使用多变量 Rainbow 或 UOV 密钥签名。旧参数已被攻破，见「算法」。"
    },
    "pq_mainnet_since": {
     "date": "2018-06-18",
@@ -2453,12 +2463,12 @@
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
-    "en": "Every address signs with Rainbow or UOV keys. Since the upgrade at fork height 267120, new keys default to configuration 274, with no public analysis found. Keys made before the upgrade use Rainbow(16,32,32,32), whose parameters were publicly broken in 2022. Nodes still verify signatures from those older keys so their coins can move; coins still on pre-upgrade keys still use this broken parameter set. Whether the official abcmint client's prebuilt signing library does the same was not checked.",
-    "zh": "每个地址都用 Rainbow 或 UOV 密钥签名。升级（分叉高度 267120）后，新密钥默认用配置 274，未见公开分析。升级前生成的旧密钥用的是 Rainbow（16,32,32,32），这组参数 2022 年已被攻破。节点仍能验证旧密钥的签名，旧地址里的币才转得出来；还留在旧地址的币仍用这组被攻破的参数。官方 abcmint 客户端预编译的签名库是否也这样，未核实。"
+    "en": "Every address signs with Rainbow or UOV keys. Old parameters broken (see Algorithm).",
+    "zh": "每个地址都用 Rainbow 或 UOV 密钥签名。旧参数已被攻破，见「算法」。"
    },
    "note": {
-    "en": "Since the upgrade at fork height 267120, the guide lists Rainbow configuration 274 (RAINBOW16_72_8_48) as the default for new keys; no public analysis found. Keys made before the upgrade use Rainbow(16,32,32,32): in 2022 Kannwischer and Panny recovered the private key of a legacy ABCMint address that used those parameters. The public node code (src/key.cpp) still verifies signatures from those older keys at any block height, so their coins can move; coins left on pre-upgrade keys still use this broken parameter set. The official abcmint client's signing library is prebuilt, and whether it does the same was not checked. NIST UOV candidate parameters are not Raqcoin deployment parameters.",
-    "zh": "升级（分叉高度 267120）后，使用指南将 Rainbow 配置 274（RAINBOW16_72_8_48）列为新密钥的默认，未见公开分析。升级前生成的旧密钥用的是 Rainbow（16,32,32,32）：2022 年 Kannwischer 与 Panny 恢复出一个使用这组参数的旧版 ABCMint 地址的私钥。公开的节点代码（src/key.cpp）在任何区块高度都仍能验证这些旧密钥的签名，旧地址里的币才转得出来；还留在旧密钥上的币仍用这组被攻破的参数。官方 abcmint 客户端的签名库是预编译的，是否也这样未核实。NIST 的 UOV 候选参数并非 Raqcoin 的实际部署参数。"
+    "en": "NIST's UOV candidate parameters are not the parameters Raqcoin deploys.",
+    "zh": "NIST 的 UOV 候选参数并非 Raqcoin 的实际部署参数。"
    },
    "latest_step": {
     "date": "2026-01-22",
@@ -2527,8 +2537,8 @@
    "last_reviewed": "2026-11-27",
    "migration": {
     "value": "native",
-    "en": "Raqcoin addresses have signed with Rainbow multivariate signatures since the 2018 genesis, so there are no classical-key coins to move. Since the upgrade at fork height 267120, new keys default to configuration 274, with no public analysis found. Keys made before the upgrade use Rainbow(16,32,32,32), publicly broken in 2022; nodes still verify their signatures so those coins can move, and coins left on them are at risk until moved to a new key (see Algorithm).",
-    "zh": "自 2018 年创世起，Raqcoin 的每个地址都用 Rainbow 多变量签名，没有传统密钥下的币需要迁移。升级（分叉高度 267120）后，新密钥默认用配置 274，未见公开分析。升级前生成的旧密钥用的是 Rainbow（16,32,32,32），这组参数 2022 年已被攻破；节点仍能验证旧密钥的签名，旧地址里的币才转得出来，没迁到新密钥之前这些币有风险，见「算法」。",
+    "en": "No classical-key coins: addresses have signed with Rainbow since the 2018 genesis. Keys created before the upgrade still use the broken parameters.",
+    "zh": "没有传统密钥下的币：自 2018 年创世起，地址都用 Rainbow 签名。升级前生成的密钥仍用已被攻破的参数。",
     "source_url": "https://github.com/abcmint/abcmint/blob/50594f47b04b1f0119804eafda9fc9d58ad712cb/src/main.cpp#L2836",
     "grade": "primary",
     "date": "2018-06-18"
@@ -2541,13 +2551,13 @@
     "grade": "primary"
    },
    "algo_note": {
-    "en": "RainbowPro and UOV configurations; multisig is a separate capability. Key configuration selects the signing scheme. Existing keys do not change automatically. A newly installed community client may fail to reach its built-in seed nodes (issue #9).",
-    "zh": "可选 RainbowPro 和 UOV 配置；多签是另一项功能。签名方案由密钥配置决定，已有密钥不会自动更换。新装的社区客户端可能连不上内置种子节点（issue #9）。"
+    "en": "RainbowPro and UOV configurations; the key configuration selects the scheme. Since fork height 267120, new keys default to configuration 274 (RAINBOW16_72_8_48); no public analysis of it found as of 2026-11-27. Keys made before that fork use the legacy parameter set Rainbow(16,32,32,32), broken in 2022 by Beullens' attack, which runs on classical computers, not quantum ones: Kannwischer and Panny used it to recover the private key of a legacy ABCMint address. The public node code still verifies signatures from those older keys; whether the abcmint reference client's prebuilt signing library also does was not checked.",
+    "zh": "可选 RainbowPro 与 UOV 两类配置，由密钥配置决定方案。分叉高度 267120 起，新密钥默认用配置 274（RAINBOW16_72_8_48），截至 2026-11-27 未见公开分析。该分叉之前生成的密钥用旧参数组 Rainbow（16,32,32,32）；这组参数 2022 年被 Beullens 的攻击攻破，该攻击在经典计算机上运行，不是量子攻击：Kannwischer 与 Panny 用它恢复出一个旧版 ABCMint 地址的私钥。公开的节点代码仍验证这些旧密钥的签名；abcmint 参考客户端预编译的签名库是否也这样，未核实。"
    },
    "no_team": true,
    "no_team_note": {
-    "zh": "纯去中心化的 PoW 项目，和比特币一样没有项目方，也没有公开身份的开发者在 X 上发言；进展以代码仓库和链上数据为准。",
-    "en": "A fully decentralized proof-of-work project: like Bitcoin it has no company or foundation behind it, and no developer with a public identity posts on X. Progress is tracked from its code repository and on-chain data."
+    "en": "No company, foundation or public-identity developer. Tracked from code and chain data.",
+    "zh": "没有公司、基金会和公开身份的开发者；进展来自代码库和链上数据。"
    },
    "x_community_7d": 127,
    "x_community_7d_window": {
@@ -2567,8 +2577,8 @@
      "zh": "Rainbow，自定参数"
     },
     "broken": {
-     "en": "Stage 5. Note: keys made before the chain's parameter upgrade use parameters publicly broken in 2022.",
-     "zh": "第 5 档。注意：链上换参数之前生成的旧密钥，用的参数 2022 年已被公开攻破。"
+     "en": "Old parameters broken",
+     "zh": "旧参数已被攻破"
     }
    }
   },
@@ -2735,8 +2745,8 @@
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
-    "en": "XMSS transaction signatures. Hash-function choice and descriptor fields; not arbitrary switching between signature families.",
-    "zh": "交易使用 XMSS 签名。可选择哈希函数并设置描述字段，但不能在不同签名族之间随意切换。"
+    "en": "Every account signs with XMSS.",
+    "zh": "所有账户都用 XMSS 签名。"
    },
    "note": {
     "en": "XMSS is stateful: each address can sign a limited number of times, and a one-time key index must never be reused.",
@@ -2752,8 +2762,8 @@
      "zh": "XMSS 是有状态签名：每个地址可签名的次数固定，一次性密钥序号绝不能重复使用，钱包必须记录用到了哪一个。"
     },
     "can": {
-     "en": "Use a wallet that tracks the one-time key index, and check how many signatures your address has left before it runs out.",
-     "zh": "使用能记录一次性密钥序号的钱包，并在次数用完前查看地址还剩多少次签名。"
+     "en": "Each XMSS address can sign a limited number of times: the one-time key index has to be tracked, and the address cannot sign once it runs out.",
+     "zh": "每个 XMSS 地址可签名的次数有限：需要记录一次性密钥序号，次数用完后地址不能再签名。"
     },
     "next": {
      "en": "QRL 2.0, which moves to NIST's ML-DSA and proof of stake. It is on Testnet V2, and the project says mainnet depends on audits and has no date.",
@@ -3489,7 +3499,7 @@
     "zh": "每笔转账都带混合签名：Ed25519 加 ML-DSA，并带 SLH-DSA 公钥。"
    },
    "note": {
-    "en": "Do not assume every protocol phase uses exactly the same component combination. ML-KEM node handshakes are not transaction signatures. The pre-standard Dilithium and SPHINCS+ hybrid (with Ed25519) is still accepted, and was the default before block 3,426,263.",
+    "en": "Protocol phases do not all use the same component combination. ML-KEM node handshakes are not transaction signatures. The pre-standard Dilithium and SPHINCS+ hybrid (with Ed25519) is still accepted, and was the default before block 3,426,263.",
     "zh": "不同协议阶段的签名组合不一定相同。节点间的 ML-KEM 握手不是交易签名。标准化之前的 Dilithium 加 SPHINCS+ 混合签名（含 Ed25519）仍被接受，在区块 3,426,263 之前是默认方案。"
    },
    "latest_step": {
@@ -4383,8 +4393,8 @@
     "zh": "主网没有抗量子选项。项目文档写了测试网上的 ML-DSA-65 配对（XLINK）。"
    },
    "note": {
-    "en": "The traded QANX token does not establish a live native post-quantum mainnet. The original 2024 announcement used the Dilithium name; do not backdate current parameters.",
-    "zh": "QANX 代币在交易，不代表原生抗量子主网已上线。2024 年最初的公告用的是 Dilithium 这个名字，不要把现在的参数往前套。"
+    "en": "The traded QANX token does not establish a live native post-quantum mainnet. The original 2024 announcement used the Dilithium name; today's parameters say nothing about what was announced then.",
+    "zh": "QANX 代币在交易，不代表原生抗量子主网已上线。2024 年最初的公告用的是 Dilithium 这个名字，现在的参数不能说明当时的情况。"
    },
    "latest_step": {
     "date": "2026-02-27",
@@ -4512,8 +4522,8 @@
      "zh": "Quantumroot 是未经审计的第三方代码。作者 2025 年 12 月表示，在有经过审计的钱包之前不宜存入真实资金；Electron Cash 插件也提示只用小额。"
     },
     "can": {
-     "en": "Try a Quantumroot vault with small amounts (developer-preview contracts, prototype Electron Cash plugin), or keep standard addresses and follow CHIP-2026-06.",
-     "zh": "可以小额试用 Quantumroot 金库（开发者预览版合约、Electron Cash 原型插件），或者继续用普通地址，关注 CHIP-2026-06 的进展。"
+     "en": "Quantumroot vaults are developer-preview contracts with a prototype Electron Cash plugin. Standard addresses have no post-quantum option.",
+     "zh": "Quantumroot 金库是开发者预览版合约，配有 Electron Cash 原型插件。普通地址没有抗量子选项。"
     },
     "next": {
      "en": "Whether node teams take CHIP-2026-06 into a network upgrade. Activation on chipnet, BCH's upgrade test network, would mean stage 3.",
@@ -5794,8 +5804,8 @@
      "zh": "添加抗量子密钥不会删掉旧密钥：账户上只要还留着一把 Ed25519 或 secp256k1 完全访问密钥，就仍能用它转走资产。验证人和区块签名仍是 Ed25519。"
     },
     "can": {
-     "en": "Add an ML-DSA-65 full-access key with near-cli-rs, then delete the classical keys. Since protocol version 88, new universal accounts (0u…) can be derived from post-quantum keys.",
-     "zh": "用 near-cli-rs 添加 ML-DSA-65 完全访问密钥，再删掉传统密钥。协议版本 88 起，新的通用账户（0u…）可以由抗量子密钥派生。"
+     "en": "A holder can add an ML-DSA-65 access key with near-cli-rs; classical keys stay valid until deleted. Since protocol version 88, new universal accounts (0u…) can be derived from post-quantum keys.",
+     "zh": "持币人可以用 near-cli-rs 添加 ML-DSA-65 访问密钥；传统密钥删除前一直有效。协议版本 88 起，新的通用账户（0u…）可以由抗量子密钥派生。"
     },
     "next": {
      "en": "Stage 5 would need new accounts to use post-quantum keys by default. NEP-645 lists validator keys and on-chain verification host functions as follow-ups.",
@@ -6202,8 +6212,8 @@
      "zh": "目前唯一具体的账户方案 RFC #165 还是未合并的草稿，作者本人写明在 NIST 定稿 FN-DSA（Falcon）之前无法上线。"
     },
     "can": {
-     "en": "Nothing protocol-level today. Follow RFC #165 for the proposed hybrid account design.",
-     "zh": "目前协议层面没有可用的办法。可以关注 RFC #165 里的混合账户方案。"
+     "en": "Nothing protocol-level today. RFC #165 proposes a hybrid account design.",
+     "zh": "目前协议层面没有。RFC #165 提出了混合账户方案。"
     },
     "next": {
      "en": "RFC #165 being merged into polkadot-fellows/RFCs, and NIST's final FIPS 206 (FN-DSA), which the RFC waits for.",
@@ -6355,8 +6365,8 @@
      "zh": "按 SDK 文档，账户不能原地迁移：改用 ML-DSA 要新建账户再把资金转过去。允许账户换公钥的 PR（MsgChangePubKey）尚未合并。"
     },
     "can": {
-     "en": "Nothing on the Hub yet. Developers can try ML-DSA-65 accounts on a local or test chain built with Cosmos SDK v0.55.",
-     "zh": "Hub 上暂时没有办法。开发者可以在基于 Cosmos SDK v0.55 搭建的本地链或测试链上试用 ML-DSA-65 账户。"
+     "en": "Nothing on the Hub yet. Cosmos SDK v0.55 supports ML-DSA-65 accounts on chains built with it.",
+     "zh": "Hub 上暂时没有。Cosmos SDK v0.55 支持 ML-DSA-65 账户，基于它搭建的链可以使用。"
     },
     "next": {
      "en": "A Gaia release that moves the Hub to Cosmos SDK v0.55 or later, followed by the Hub's testnet and mainnet upgrade proposals.",
@@ -7864,8 +7874,8 @@
      "zh": "现有的 Sr25519/Ed25519 账户不会自动转换，持币人要自己把资金转到新的抗量子账户才算数；这里的 Falcon 是原始格式，不是最终的 FN-DSA 标准。"
     },
     "can": {
-     "en": "Create a fixed or rotating ML-DSA-65 / Falcon-512 / Falcon-1024 wallet and send, stake and use subnets from it (per the design docs). Not verified here: a live mainnet transaction signed this way.",
-     "zh": "创建固定或轮换的 ML-DSA-65 / Falcon-512 / Falcon-1024 钱包，并用它转账、质押、使用子网（据设计文档）。本次未核实：主网上是否已有用这种签名发出的真实交易。"
+     "en": "Per the design docs, a holder can create a fixed or rotating ML-DSA-65 / Falcon-512 / Falcon-1024 wallet and send, stake and use subnets from it. Not verified here: a live mainnet transaction signed this way.",
+     "zh": "据设计文档，持币人可以创建固定或轮换的 ML-DSA-65 / Falcon-512 / Falcon-1024 钱包，并用它转账、质押、使用子网。本次未核实：主网上是否已有用这种签名发出的真实交易。"
     },
     "next": {
      "en": "Whether the post-quantum account types become the default in btcli and the SDK (stage 5), and the final FN-DSA standard for Falcon.",
@@ -8434,8 +8444,8 @@
      "date": "2026-11-27",
      "type": "research",
      "grade": "primary",
-     "name": "kcc-community/KIPs (official proposal repo, last push 2022-05-13): no quantum-related proposal.",
-     "zh": "kcc-community/KIPs（官方提案仓库，最近一次更新在 2022-05-13）：没有与抗量子相关的提案。",
+     "name": "kcc-community/KIPs (proposal repository, last push 2022-05-13): no quantum-related proposal.",
+     "zh": "kcc-community/KIPs（提案库，最近一次更新在 2022-05-13）：没有与抗量子相关的提案。",
      "status": {
       "en": "No public progress",
       "zh": "无公开进展"
@@ -9056,8 +9066,8 @@
      "zh": "主网上的演示只是一个概念验证金库合约，转了 1,000 聪的 sBTC；它是合约而非协议功能，仓库自己也说投入生产还需要密钥管理和更多审查。"
     },
     "can": {
-     "en": "Nothing post-quantum at protocol level. A developer can read the demo vault contract.",
-     "zh": "协议层面没有任何抗量子功能可用；开发者可以参考演示金库合约。"
+     "en": "Nothing post-quantum at protocol level. A demo vault contract exists.",
+     "zh": "协议层面没有任何抗量子功能；另有一个演示金库合约。"
     },
     "next": {
      "en": "A SIP in stacksgov/sips for post-quantum signatures or a new account type.",
@@ -9235,8 +9245,8 @@
      "zh": "没有公开进展不代表项目内部没有计划；本表只统计公开信息。"
     },
     "can": {
-     "en": "Nothing post-quantum yet; keep an eye on the project's official repositories and blog.",
-     "zh": "目前还没有可用的抗量子功能；请关注项目的官方仓库和博客。"
+     "en": "Nothing post-quantum yet.",
+     "zh": "目前还没有抗量子功能。"
     },
     "next": {
      "en": "An official research note, roadmap item or proposal from the core team.",
@@ -9354,8 +9364,8 @@
      "zh": "没有公开进展不代表项目内部没有计划；本表只统计公开信息。"
     },
     "can": {
-     "en": "Nothing post-quantum yet; keep an eye on the project's official repositories and blog.",
-     "zh": "目前还没有可用的抗量子功能；请关注项目的官方仓库和博客。"
+     "en": "Nothing post-quantum yet.",
+     "zh": "目前还没有抗量子功能。"
     },
     "next": {
      "en": "An official research note, roadmap item or proposal from the core team.",
@@ -9473,8 +9483,8 @@
      "zh": "没有公开进展不代表项目内部没有计划；本表只统计公开信息。"
     },
     "can": {
-     "en": "Nothing post-quantum yet; keep an eye on the project's official repositories and blog.",
-     "zh": "目前还没有可用的抗量子功能；请关注项目的官方仓库和博客。"
+     "en": "Nothing post-quantum yet.",
+     "zh": "目前还没有抗量子功能。"
     },
     "next": {
      "en": "An official research note, roadmap item or proposal from the core team.",
@@ -9592,8 +9602,8 @@
      "zh": "没有公开进展不代表项目内部没有计划；本表只统计公开信息。"
     },
     "can": {
-     "en": "Nothing post-quantum yet; keep an eye on the project's official repositories and blog.",
-     "zh": "目前还没有可用的抗量子功能；请关注项目的官方仓库和博客。"
+     "en": "Nothing post-quantum yet.",
+     "zh": "目前还没有抗量子功能。"
     },
     "next": {
      "en": "An official research note, roadmap item or proposal from the core team.",
@@ -9708,8 +9718,8 @@
      "zh": "未能核实 OP_CHECKXMSSSIG 是否已在主网共识中启用；XMSS 库是有状态的，重复使用消息编号会使其失效。"
     },
     "can": {
-     "en": "Nothing post-quantum yet; follow PR #111 and issue #113.",
-     "zh": "目前还没有可用的抗量子功能；可关注 PR #111 和议题 #113。"
+     "en": "Nothing post-quantum yet. Related work: PR #111 and issue #113.",
+     "zh": "目前还没有抗量子功能。相关进展：PR #111 和议题 #113。"
     },
     "next": {
      "en": "A PIP covering P2MR/XMSS, or a merged PQ wallet.",
@@ -9893,8 +9903,8 @@
      "zh": "主网已多次重置（当前创世于 2026-09-21 生成）；目前只有项目方运行的 1 个验证者为区块出具证书（法定数 1/1，验证者公开准入尚未开放）；代码仓自己写明没有第三方审计。"
     },
     "can": {
-     "en": "Use Splendor Wallet (Android/iOS) or the Splendor Quantum Wallet Chrome extension, hold SPLD at an SQ: address and send ML-DSA-65-signed transfers. Check the network and the SQ: prefix before sending; a 0x address is not a Quantum destination.",
-     "zh": "用 Splendor Wallet（Android/iOS）或 Splendor Quantum Wallet 浏览器扩展，把 SPLD 存在以「SQ:」开头的地址并发起 ML-DSA-65 签名的转账。转账前核对网络和「SQ:」前缀；0x 地址不是 Quantum 链的收款地址。"
+     "en": "Splendor Wallet (Android/iOS) and the Splendor Quantum Wallet Chrome extension hold SPLD at SQ: addresses and send ML-DSA-65-signed transfers. A 0x address is not a Quantum destination.",
+     "zh": "Splendor Wallet（Android/iOS）和 Splendor Quantum Wallet 浏览器扩展把 SPLD 存在以「SQ:」开头的地址，并发起 ML-DSA-65 签名的转账。0x 地址不是 Quantum 链的收款地址。"
     },
     "next": {
      "en": "Publication of the bridge from chain 2691 (it starts the 90-day 1:1 migration window) and the opening of validator admission.",
@@ -10130,8 +10140,8 @@
      "zh": "这个参数集不是 FIPS 205 标准参数：标准 SLH-DSA-SHA2-128s 签名为 7,856 字节，这里只有 3,680 字节，每把密钥按设计最多只能签 2^30 次。这个上限是钱包规则，不是共识规则：共识验证不记使用次数。钱包按每份描述符副本计数，同一把密钥放进多个钱包可能超限。"
     },
     "can": {
-     "en": "Hold QBT in Qbit Core or the Qbit Wallet Chrome extension and receive to fresh P2MR addresses; keep each key in one wallet only.",
-     "zh": "用 Qbit Core 或 Qbit Wallet 浏览器扩展持有 QBT，用新的 P2MR 地址收款；每把密钥只放在一个钱包里。"
+     "en": "Qbit Core and the Qbit Wallet Chrome extension hold QBT and receive to fresh P2MR addresses.",
+     "zh": "Qbit Core 和 Qbit Wallet 浏览器扩展可以持有 QBT，并用新的 P2MR 地址收款。"
     },
     "next": {
      "en": "Any soft fork that activates one of the reserved P2MR leaf versions for another signature system.",
@@ -10733,8 +10743,8 @@
      "zh": "证明系统和 Poseidon2b 哈希都是项目自行设计，没有 NIST 或 IETF 标准；「NIST PQC Category 1」是项目在自设前提下的评估，不是外部认证。P2P 层的节点身份使用 Ed25519。"
     },
     "can": {
-     "en": "Hold NOID in the official desktop or web wallet and send proof-authorized transfers; keep the master secret (or the photo it was derived from) private and backed up.",
-     "zh": "用官方桌面钱包或网页钱包持有 NOID 并发起证明授权的转账；主秘密（或派生它的照片）要保密并备份。"
+     "en": "The official desktop and web wallets hold NOID and send proof-authorized transfers.",
+     "zh": "官方桌面钱包和网页钱包可以持有 NOID，并发起证明授权的转账。"
     },
     "next": {
      "en": "Independent review of the threat model and proof stack.",
@@ -10966,8 +10976,8 @@
      "zh": "10 个验证者全部由 Aere 基金会运营，尚无完成的第三方审计；节点间传输和每条共识消息的一部分仍使用 secp256k1（项目自己公布的局限）。"
     },
     "can": {
-     "en": "Generate an ML-DSA account with the project's open signing library and transfer funds to it with a type-0x50 transaction; check that wallets and libraries can read type-0x50 transactions first.",
-     "zh": "用项目开源的签名库生成 ML-DSA 账户，再用 0x50 类型交易把资金转过去；先确认所用钱包和库能读取 0x50 类型交易。"
+     "en": "A holder can generate an ML-DSA account with the project's open signing library and transfer funds to it with a type-0x50 transaction, which needs wallet and library support.",
+     "zh": "持币人可以用项目开源的签名库生成 ML-DSA 账户，再用 0x50 类型交易把资金转过去；这类交易需要钱包和库支持。"
     },
     "next": {
      "en": "Making ML-DSA accounts the default (stage 5), AIP-22 stage E (removing the remaining ECDSA from consensus messages) and a third-party audit.",
@@ -11355,8 +11365,8 @@
      "zh": "Winternitz 密钥只能用一次：重复使用会削弱保护，所以钱包必须记录哪些密钥已经用过（TreeKey 有使用计数）。这套构造是项目自己把 Winternitz 签名和密钥树组合起来的，不是 XMSS、LMS 这类标准方案。"
     },
     "can": {
-     "en": "Run a node or use the official wallet; avoid running the same seed on two nodes at once so the key-use counter stays in step.",
-     "zh": "运行节点或使用官方钱包；不要在两个节点上同时运行同一个种子，以免密钥使用计数不同步。"
+     "en": "Holders use a node or the official wallet. Running the same seed on two nodes at once can put the key-use counter out of step.",
+     "zh": "持币人通过节点或官方钱包使用。同一个种子同时在两个节点上运行，可能导致密钥使用计数不同步。"
     },
     "next": {
      "en": "Repository activity (last push 2026-08-31) and any change to the default key tree.",
@@ -15088,8 +15098,8 @@
      "zh": "这是 Neptune Cash 的分叉，沿用同一套设计，也带着同样的证明系统风险（2026 年 1 月曾公开 Triton VM 漏洞）。近期区块没有确认，也没找到审计。"
     },
     "can": {
-     "en": "Run xnt-core from the official releases and use its wallet; keep the wallet file private and backed up.",
-     "zh": "用官方发布版运行 xnt-core 并使用其钱包；钱包文件要保密并备份。"
+     "en": "xnt-core from the official releases includes a wallet.",
+     "zh": "官方发布版的 xnt-core 自带钱包。"
     },
     "next": {
      "en": "A readable block API and an independent audit.",
@@ -15664,8 +15674,8 @@
      "zh": "共识层是否仍接受传统脚本，没有核实。项目规模小：没有上 CoinGecko，也没找到审计。"
     },
     "can": {
-     "en": "Run the official release and use its wallet, which makes P2QR addresses; keep the wallet file private and backed up.",
-     "zh": "运行官方发布版并使用自带钱包，它生成 P2QR 地址；钱包文件要保密并备份。"
+     "en": "The official release includes a wallet that makes P2QR addresses.",
+     "zh": "官方发布版自带钱包，生成 P2QR 地址。"
     },
     "next": {
      "en": "An independent audit, and a check of whether classical scripts are still accepted by consensus.",
@@ -15830,8 +15840,8 @@
      "zh": "主网刚上线，项目规模小，也没找到审计。网络没有机器可读的出块接口。"
     },
     "can": {
-     "en": "Run release v1.0.0 and use its wallet; keep the wallet file private and backed up.",
-     "zh": "运行 v1.0.0 发布版并使用自带钱包；钱包文件要保密并备份。"
+     "en": "Release v1.0.0 includes a wallet.",
+     "zh": "v1.0.0 发布版自带钱包。"
     },
     "next": {
      "en": "A machine-readable block endpoint, months of steady blocks, and an independent audit.",
@@ -16355,8 +16365,8 @@
      "zh": "只是可选；没找到审计；区块浏览器和交易所由团队自己运营。"
     },
     "can": {
-     "en": "Create a post-quantum address in the official wallet with getnewaddress \"\" pq and move coins to it; keep the wallet file private and backed up.",
-     "zh": "在官方钱包里用 getnewaddress \"\" pq 生成抗量子地址，把币转过去；钱包文件要保密并备份。"
+     "en": "The official wallet makes a post-quantum address with getnewaddress \"\" pq, and coins can be moved to it.",
+     "zh": "官方钱包可用 getnewaddress \"\" pq 生成抗量子地址，币可以转过去。"
     },
     "next": {
      "en": "Post-quantum addresses as the wallet default (stage 5) and an independent audit.",

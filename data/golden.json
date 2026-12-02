@@ -71,7 +71,7 @@
    "id": "raqcoin-config-274",
    "fact": "Raqcoin's default key configuration is 274 (Rainbow SL1, RAINBOW16_72_8_48), a different parameter set from the publicly broken legacy Rainbow(16,32,32,32).",
    "data": [
-    {"chain": "raqcoin", "field": "note.en", "contains": ["274", "RAINBOW16_72_8_48", "Rainbow(16,32,32,32)"]}
+    {"chain": "raqcoin", "field": "algo_note.en", "contains": ["274", "RAINBOW16_72_8_48", "Rainbow(16,32,32,32)"]}
    ],
    "source": {"repo": "RAQ-coin/Raqcoin", "ref": "160790d5bedd1332722159ce0e0035d6c81f88aa", "path": "doc/MakeNewKey_Parameters_Guide.md", "lines": [38, 38], "contains": ["config_value = 274"]}
   },
