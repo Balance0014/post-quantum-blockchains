@@ -544,7 +544,8 @@ code.cite{display:block;padding:10px var(--sp-3);border-radius:var(--r-md);backg
 .since-line .k{font-size:var(--t-xs);font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
 .since-line b{font-size:var(--t-base);color:var(--ink)}
 .since-line .src{color:var(--ink-3);overflow-wrap:anywhere}
-.since-line.na{color:var(--ink-3)}
+.fig-nd{margin:var(--sp-3) 0 0}
+.since-line.na{display:block;color:var(--ink-3)}
 .answer{border-left:4px solid var(--sc);padding:var(--sp-5) var(--sp-6);display:grid;gap:10px}
 .answer .claim{font-family:var(--f-display);font-size:clamp(19px,2.2vw,23px);line-height:1.35;font-weight:600;color:var(--ink);text-wrap:pretty}
 .answer .basis{font-size:16px;color:var(--ink-2);max-width:75ch}
