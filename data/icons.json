@@ -1,0 +1,255 @@
+{
+ "about": "Each chain icon is the project's own mark in its own colours, 64 px, copied into scripts/site/icons/ on the date below and served from this site. src is the exact file it was copied from: the avatar of the project's own GitHub organization (https://github.com/<github>.png), or, where that avatar is not the coin's mark, a logo file the project publishes in its own repository or documentation. A chain whose icon has no clear source from the project itself gets no icon and no placeholder. Each icon is the project's own mark; its copyright stays with the project.",
+ "fetched": "2026-11-28",
+ "icons": {
+  "bitcoin": {
+   "github": "bitcoin",
+   "src": "https://raw.githubusercontent.com/bitcoin/bitcoin/master/share/pixmaps/bitcoin256.png"
+  },
+  "ethereum": {
+   "github": "ethereum",
+   "src": "https://github.com/ethereum.png"
+  },
+  "bnb-chain": {
+   "github": "bnb-chain",
+   "src": "https://github.com/bnb-chain.png"
+  },
+  "xrp-ledger": {
+   "github": "XRPLF",
+   "src": "https://github.com/XRPLF.png"
+  },
+  "solana": {
+   "github": "solana-foundation",
+   "src": "https://github.com/solana-foundation.png"
+  },
+  "tron": {
+   "github": "tronprotocol",
+   "src": "https://github.com/tronprotocol.png"
+  },
+  "hyperliquid": {
+   "github": "hyperliquid-dex",
+   "src": "https://github.com/hyperliquid-dex.png"
+  },
+  "zcash": {
+   "github": "zcash",
+   "src": "https://github.com/zcash.png"
+  },
+  "dogecoin": {
+   "github": "dogecoin",
+   "src": "https://github.com/dogecoin.png"
+  },
+  "monero": {
+   "github": "monero-project",
+   "src": "https://github.com/monero-project.png"
+  },
+  "nexus": {
+   "github": "Nexusoft",
+   "src": "https://github.com/Nexusoft.png"
+  },
+  "starknet": {
+   "github": "starknet-io",
+   "src": "https://github.com/starknet-io.png"
+  },
+  "algorand": {
+   "github": "algorand",
+   "src": "https://github.com/algorand.png"
+  },
+  "nervos-ckb": {
+   "github": "nervosnetwork",
+   "src": "https://github.com/nervosnetwork.png"
+  },
+  "raqcoin": {
+   "github": "RAQ-coin",
+   "src": "https://github.com/RAQ-coin.png"
+  },
+  "mochimo": {
+   "github": "mochimodev",
+   "src": "https://github.com/mochimodev.png"
+  },
+  "qrl": {
+   "github": "theQRL",
+   "src": "https://github.com/theQRL.png"
+  },
+  "tidecoin": {
+   "github": "tidecoin",
+   "src": "https://github.com/tidecoin.png"
+  },
+  "abelian": {
+   "github": "pqabelian",
+   "src": "https://github.com/pqabelian.png"
+  },
+  "cellframe": {
+   "github": "demlabs-cellframe",
+   "src": "https://github.com/demlabs-cellframe.png"
+  },
+  "quantumcoin": {
+   "github": "quantumcoinproject",
+   "src": "https://github.com/quantumcoinproject.png"
+  },
+  "neptune-cash": {
+   "github": "Neptune-Crypto",
+   "src": "https://github.com/Neptune-Crypto.png"
+  },
+  "quantus": {
+   "github": "Quantus-Network",
+   "src": "https://github.com/Quantus-Network.png"
+  },
+  "qtcchain": {
+   "github": "qtcchain",
+   "src": "https://github.com/qtcchain.png"
+  },
+  "soqucoin": {
+   "github": "soqucoin",
+   "src": "https://github.com/soqucoin.png"
+  },
+  "qanplatform": {
+   "github": "QANplatform",
+   "src": "https://github.com/QANplatform.png"
+  },
+  "litecoin": {
+   "github": "litecoin-project",
+   "src": "https://github.com/litecoin-project.png"
+  },
+  "ethereum-classic": {
+   "github": "ethereumclassic",
+   "src": "https://github.com/ethereumclassic.png"
+  },
+  "dash": {
+   "github": "dashpay",
+   "src": "https://github.com/dashpay.png"
+  },
+  "kaspa": {
+   "github": "kaspanet",
+   "src": "https://github.com/kaspanet.png"
+  },
+  "beldex": {
+   "github": "Beldex-Coin",
+   "src": "https://github.com/Beldex-Coin.png"
+  },
+  "cardano": {
+   "github": "cardano-foundation",
+   "src": "https://github.com/cardano-foundation.png"
+  },
+  "near": {
+   "github": "near",
+   "src": "https://github.com/near.png"
+  },
+  "avalanche": {
+   "github": "avalanche-foundation",
+   "src": "https://github.com/avalanche-foundation.png"
+  },
+  "polkadot": {
+   "github": "polkadot-fellows",
+   "src": "https://github.com/polkadot-fellows.png"
+  },
+  "cosmos": {
+   "github": "cosmos",
+   "src": "https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/images/atom.png"
+  },
+  "internet-computer": {
+   "github": "dfinity",
+   "src": "https://github.com/dfinity.png"
+  },
+  "stellar": {
+   "github": "stellar",
+   "src": "https://github.com/stellar.png"
+  },
+  "ton": {
+   "github": "ton-blockchain",
+   "src": "https://github.com/ton-blockchain.png"
+  },
+  "sui": {
+   "github": "sui-foundation",
+   "src": "https://docs.sui.io/img/logo.svg"
+  },
+  "hedera": {
+   "github": "hashgraph",
+   "src": "https://github.com/hashgraph.png"
+  },
+  "xdc-network": {
+   "github": "XinFinOrg",
+   "src": "https://github.com/XinFinOrg.png"
+  },
+  "canton-network": {
+   "github": "canton-network",
+   "src": "https://github.com/canton-network.png"
+  },
+  "bittensor": {
+   "github": "opentensor",
+   "src": "https://github.com/opentensor.png"
+  },
+  "mantle": {
+   "github": "mantle-xyz",
+   "src": "https://github.com/mantle-xyz.png"
+  },
+  "kcc": {
+   "github": "kcc-community",
+   "src": "https://github.com/kcc-community.png"
+  },
+  "polygon": {
+   "github": "0xPolygon",
+   "src": "https://github.com/0xPolygon.png"
+  },
+  "gate-layer": {
+   "github": "gatechain",
+   "src": "https://github.com/gatechain.png"
+  },
+  "injective": {
+   "github": "InjectiveLabs",
+   "src": "https://github.com/InjectiveLabs.png"
+  },
+  "pi-network": {
+   "github": "PiNetwork",
+   "src": "https://github.com/PiNetwork.png"
+  },
+  "stacks": {
+   "github": "stacks-network",
+   "src": "https://github.com/stacks-network.png"
+  },
+  "whitechain": {
+   "github": "whitechain-labs",
+   "src": "https://github.com/whitechain-labs.png"
+  },
+  "memecore": {
+   "github": "MemeCore-Foundation",
+   "src": "https://github.com/MemeCore-Foundation.png"
+  },
+  "x-layer": {
+   "github": "okx",
+   "src": "https://github.com/okx.png"
+  },
+  "bitway": {
+   "github": "bitwaylabs",
+   "src": "https://github.com/bitwaylabs.png"
+  },
+  "pearl": {
+   "github": "pearl-research-labs",
+   "src": "https://github.com/pearl-research-labs.png"
+  },
+  "splendor-quantum": {
+   "github": "Splendor-Protocol",
+   "src": "https://github.com/Splendor-Protocol.png"
+  },
+  "qbit": {
+   "github": "Qbit-Org",
+   "src": "https://github.com/Qbit-Org.png"
+  },
+  "discrete": {
+   "github": "discretecoin",
+   "src": "https://github.com/discretecoin.png"
+  },
+  "dilithion": {
+   "github": "dilithion",
+   "src": "https://github.com/dilithion.png"
+  },
+  "qorechain": {
+   "github": "qorechain",
+   "src": "https://github.com/qorechain.png"
+  },
+  "minima": {
+   "github": "minima-global",
+   "src": "https://github.com/minima-global.png"
+  }
+ },
+ "fetched_note": "Copied 2026-11-28; re-checked 2026-12-02 against each chain's records (Cronos left out: its avatar came from an organization with no name or website and its file from a community registry)."
+}

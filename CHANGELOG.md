@@ -5,12 +5,18 @@ Each release opens with a short summary; the details follow.
 ## Unreleased
 
 **In short**
-- An About page (who builds and checks the tracker, funding, disclosure, contact) and a Disclaimer page, linked from a footer that now has four columns: about, data, corrections, cite and license.
-- One date for the whole site: "data as of" sits under the header of every page; the network check, source reviews and posts on X each carry their own labelled date.
-- Every chain page has the same three sentences for holders (where they stand today, the signal to watch, whether to act now) and a rating history table; the method has a version number (v1.0) and a version table.
-- The home page lists the largest coins with their stages right under the answer.
+- Two reference pages: who designed the post-quantum signature schemes NIST received (search by name), and an official timeline of standards, deadlines and warnings to 2035.
+- Each chain in the table carries consensus, issuance and burn tags that filter it; chain pages add the supply cap, each value with its source. Coin icons come from each project's own files.
+- The table now comes right after the first screen, and the header menu has four groups: Tracker, Updates, Research and About.
+- Every chain page has three sentences for holders and a rating history; About and Disclaimer pages, one "data as of" date for the site, and contact through GitHub only.
+- No stage or license text changed.
 
 **Details**
+- `data/nist-signature-people.json` and `data/authority-timeline.json` (with Chinese labels in `*-labels.json`) feed the designers page and the official timeline page. `scripts/official_watch.py` looks for new official documents weekly and files them for review; nothing goes live on its own.
+- `data/token-economics.json`: consensus, issuance, burn and supply cap for all 68 chains, each with verbatim evidence and its address; CoinGecko supply is reference only. Where sources disagree, the chain page shows a short line from `data/token-economics-labels.json`.
+- `data/icons.json` records the file each of the 62 coin icons was copied from; a chain without a clear source from the project shows no icon. The coin search lists matches with icons and works with the keyboard.
+- The header menu groups every page into four dropdowns (one grouped list behind the menu button on narrow screens), and every page is also linked from the footer. The data version sits in the footer's data column.
+- Contact: corrections, listing requests and questions through GitHub Issues (a question form joins the others); security problems through GitHub's private vulnerability reporting. The site lists no email address.
 - `data/holders.json`: three sentences per chain in English and Chinese, written only from that chain's record in `chains.json`. The build stops if a chain is missing one.
 - `data/stage-history.json`: method versions, each chain's first published stage and every stage change since (Kaspa and Cronos, 2026-11-28), with reason and source. The build stops if a history does not end at the current stage. Downloads: `data/stage-history.csv` and `data/method-versions.csv`.
 - The header's main button is now "Check a coin"; GitHub stays in the footer and the menu. The footer shows "Data version v0.5" and "Method v1.0" instead of the full release number.
@@ -65,6 +71,7 @@ Each release opens with a short summary; the details follow.
 **In short**
 - The repository becomes a maintained map instead of an October 23 snapshot.
 - Charts and README summaries are drawn from the data, and CI fails when they fall out of date.
+- Listed projects can show a badge that links back to their entry.
 
 **Details**
 

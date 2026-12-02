@@ -28,6 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE_SRC = ROOT / 'scripts' / 'site'
+ICONS = SITE_SRC / 'icons'  # each project's own mark, 64 px; data/icons.json records the file each was copied from
 # Reference data with pages of their own; a page and its links appear only once its file is in data/ (tests pass fixtures)
 EXTRA = {'people': 'data/nist-signature-people.json', 'timeline': 'data/authority-timeline.json', 'econ': 'data/token-economics.json'}
 EXTRA_LABELS = {'people': 'data/nist-signature-labels.json', 'timeline': 'data/authority-timeline-labels.json',
@@ -530,6 +531,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
     since = c.get('pq_mainnet_since')
     return {
         'id': c['id'], 'name': c['name'], 'zh_name': c.get('zh_name'), 'ticker': c['ticker'], 'kind': c['kind'],
+        'icon': (ICONS / f"{c['id']}.png").exists(),
         'aliases': c.get('aliases') or [], 'pinyin': c.get('pinyin') or [],
         'group': group_of(c, rank), 'rank': rank, 'stage': c['stage'], 'algo': c['algo'], 'chips': c['algo_chips'], 'fam': families(c),
         'consensus': c.get('consensus'), 'holder': c['holder_can_use_today'], 'note': c.get('note'), 'four': c.get('four'),
@@ -710,7 +712,7 @@ def home_view(v, lang):
     """The home page only needs what its table, blocks and charts show; everything else is on the chain's own page.
     Long texts carry only the page's language, to keep the page small."""
     n, b, code = v['net'], v['net']['block'], v['net']['code']
-    keep = ('id', 'name', 'zh_name', 'aliases', 'pinyin', 'ticker', 'kind', 'group', 'rank', 'stage', 'algo', 'chips', 'fam', 'status', 'schemes', 'nist', 'hybrid',
+    keep = ('id', 'icon', 'name', 'zh_name', 'aliases', 'pinyin', 'ticker', 'kind', 'group', 'rank', 'stage', 'algo', 'chips', 'fam', 'status', 'schemes', 'nist', 'hybrid',
             'cov', 'prog', 'scope', 'design', 'netw', 'claim', 'basis_grade', 'flags', 'econ')
     h = {k: v[k] for k in keep}
     h['level'] = v['ap']['level']
@@ -1136,7 +1138,7 @@ def main():
               'zh': lambda v, nm: f"{nm}{' ' if nm[-1].isascii() else ''}处于第 {v['stage']} 档（最高 5 档）：{STAGE_NAMES['zh'][v['stage']]}（出处核对于 {v['reviewed']}）。{v['basis']['zh']}"}
     cited = {'en': lambda v: f" {'Where we looked' if v['stage'] == 0 else 'Source'}: {v['basis_src']}" if v['basis_src'] else '',
              'zh': lambda v: f"{'查过的地方' if v['stage'] == 0 else '出处'}：{v['basis_src']}" if v['basis_src'] else ''}
-    names = {v['id']: {'en': v['name'], 'zh': v['zh_name']} for v in views}
+    names = {v['id']: {'en': v['name'], 'zh': v['zh_name'], 'icon': v['icon']} for v in views}
     mrank = {x['id']: x['rank'] for x in mc['coins']} if mc else {}
     left_out = sorted(({'rank': mrank.get(x['coingecko_id']), 'name': x['name'], 'symbol': x['symbol'],
                         'reason': data['not_listed_reasons'][x['reason']], 'note': x.get('note')}
@@ -1213,6 +1215,7 @@ def main():
     for name, b in asset_src.items():
         (out / 'assets' / name).write_bytes(b)
     shutil.copyfile(SITE_SRC / 'og.png', out / 'assets' / 'og.png')
+    shutil.copytree(ICONS, out / 'assets' / 'icons', dirs_exist_ok=True)
     # Google Search Console: its site verification file, copied as it is to the site root (a public token, not a secret; not in the sitemap)
     for f in SITE_SRC.glob('google*.html'):
         shutil.copyfile(f, out / f.name)
@@ -1257,7 +1260,7 @@ def main():
             'alt': d['alt'], 'alt_lang': 'zh-Hans' if other == 'zh' else 'en', 'other_lang': t['other_lang'],
             'other_lang_label': t['other_lang_label'], 'repo': REPO, 'gh': esc(t['gh']), 'check': esc(t['check']), 'menu': esc(t['menu']),
             'logo': LOGO_SVG, 'theme_label': esc(t['theme']),
-            'nav': r['nav'], 'app': r['app'], 'foot': r['foot'], 'asof': r['asof'], 'data': script_json(d),
+            'nav': r['nav'], 'mnav': r['mnav'], 'app': r['app'], 'foot': r['foot'], 'asof': r['asof'], 'data': script_json(d),
             'jsonld': f'<script type="application/ld+json">{script_json(ld)}</script>' if ld else '',
             'og_type': 'article' if d['page'] == 'chain' else 'website', 'og_image': ORIGIN + base + 'assets/og.png',
             'og_alt': esc(t['og_alt'].format(n=len(views))),

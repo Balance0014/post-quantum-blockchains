@@ -378,6 +378,14 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     await expect(page.locator(`.fbtn[data-k="${k}"][data-v="${v}"] .n`)).toHaveText(String(n));
   });
 
+  test('The chain title carries the project icon, and a chain without a recorded icon has none', async ({ page, u }) => {
+    await page.goto(u('chains/bitcoin/'));
+    await expect(page.locator('h1 img.cic')).toHaveCount(1);
+    await expect.poll(() => page.locator('h1 img.cic').evaluate((im) => im.complete && im.naturalWidth > 0)).toBe(true);
+    await page.goto(u('chains/aere-network/'));
+    await expect(page.locator('h1 .cic')).toHaveCount(0);
+  });
+
   test('Token economics: a chain page shows consensus, issuance, burning and the supply cap with sources', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));
     const cap = page.locator('.kv:has(.v .mono)').filter({ hasText: '21,000,000 BTC' });

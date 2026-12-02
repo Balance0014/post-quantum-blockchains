@@ -323,22 +323,91 @@ test.describe('All pages', () => {
 
   test('Home: the header menu opens and closes', async ({ page, u }) => {
     await page.goto(u(''));
-    // up to 1100 px wide the section links fold behind the menu button; wider, they sit in the header bar
+    // up to 960 px wide the four menu groups fold behind the menu button as grouped lists; wider, each group is a dropdown in the bar
     const menu = page.locator('details.menu'), summary = menu.locator('summary');
     const folded = await summary.isVisible();
-    const link = folded ? menu.locator('a[data-sec="timeline"]') : page.locator('nav.main a[data-sec="timeline"]');
     if (folded) {
+      const link = menu.locator('#mnav a[data-sec="timeline"]');
       await expect(link).toBeHidden();
       await summary.click();
+      await expect(menu.locator('.mg-h')).toHaveCount(4);
       await expect(link).toBeVisible();
       await page.keyboard.press('Escape');
       await expect(menu).not.toHaveAttribute('open', '');
       await summary.click();
+      await link.click();
+      await expect(menu).not.toHaveAttribute('open', '');
+    } else {
+      const btn = page.locator('nav.main .ng-b[aria-controls="ng-tracker"]'), pop = page.locator('#ng-tracker');
+      await expect(page.locator('nav.main .ng-b')).toHaveCount(4);
+      await expect(pop).toBeHidden();
+      await btn.click();
+      await expect(btn).toHaveAttribute('aria-expanded', 'true');
+      await expect(pop).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(pop).toBeHidden();
+      await expect(btn).toBeFocused();
+      // keyboard: ArrowDown opens the group and moves into it
+      await page.keyboard.press('ArrowDown');
+      await expect(pop.locator('a').first()).toBeFocused();
+      await page.keyboard.press('ArrowDown');
+      await expect(pop.locator('a').nth(1)).toBeFocused();
+      // opening another group closes this one; a click elsewhere closes all
+      await page.locator('nav.main .ng-b[aria-controls="ng-about"]').click();
+      await expect(pop).toBeHidden();
+      await page.locator('h1').click();
+      await expect(page.locator('#ng-about')).toBeHidden();
+      await btn.click();
+      await pop.locator('a[data-sec="timeline"]').click();
+      await expect(pop).toBeHidden();
     }
-    await link.click();
     await expect(page.locator('#timeline')).toBeInViewport();
-    await expect(menu).not.toHaveAttribute('open', '');
     expect(pathOf(page)).toMatch(/post-quantum-blockchains\/(zh\/)?$/);
+  });
+
+  test('Every page can be reached from the header menu and from the footer', async ({ page, u }) => {
+    await page.goto(u(''));
+    for (const p of ['x/', 'method/', 'data/', 'about/', 'disclaimer/', 'official/', 'designers/']) {
+      const sel = `a[href$="/${u(p)}"]`;
+      await expect(page.locator(`#nav ${sel}`), `header dropdown links to ${p}`).toHaveCount(1);
+      await expect(page.locator(`#mnav ${sel}`), `menu button lists ${p}`).toHaveCount(1);
+      expect(await page.locator(`#foot ${sel}`).count(), `footer links to ${p}`).toBeGreaterThan(0);
+    }
+  });
+
+  test('Check a coin: the list shows matches with their icons, and the keyboard opens one', async ({ page, lang, phone }) => {
+    test.skip(phone, 'no keyboard on a phone');
+    await page.fill('#check-q', lang === 'zh' ? '比特' : 'bitc');
+    const list = page.locator('#check-l');
+    await expect(list).toBeVisible();
+    const first = list.locator('[role=option]').first();
+    await expect(first).toContainText('BTC');
+    await expect(first.locator('img.cic')).toHaveCount(1);
+    await page.press('#check-q', 'ArrowDown');
+    await expect(first).toHaveAttribute('aria-selected', 'true');
+    await page.press('#check-q', 'Enter');
+    await page.waitForURL('**/chains/bitcoin/');
+  });
+
+  test('Check a coin: Escape closes the list', async ({ page, u }) => {
+    await page.goto(u(''));
+    await page.fill('#check-q', 'eth');
+    await expect(page.locator('#check-l')).toBeVisible();
+    await page.press('#check-q', 'Escape');
+    await expect(page.locator('#check-l')).toBeHidden();
+  });
+
+  test('The chain table comes before the charts, and chains with a recorded icon show it', async ({ page, u }) => {
+    await page.goto(u(''));
+    const y = async (sel) => (await page.locator(sel).boundingBox()).y;
+    expect(await y('#chains')).toBeLessThan(await y('#charts'));
+    await page.locator('#showall button').click();
+    const imgs = page.locator('#tbody tr.row img.cic');
+    expect(await imgs.count()).toBeGreaterThan(40);
+    for (const i of [0, 1, 2]) {
+      await imgs.nth(i).scrollIntoViewIfNeeded();
+      await expect.poll(() => imgs.nth(i).evaluate((im) => im.complete && im.naturalWidth > 0)).toBe(true);
+    }
   });
 
   test('Home: a first-time visitor gets the system setting, not a forced theme', async ({ page, u }) => {

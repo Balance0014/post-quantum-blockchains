@@ -179,7 +179,21 @@ nav a[aria-current="page"],nav a[aria-current="location"]{color:var(--accent-ink
 .menu-pop nav{display:grid;gap:2px}
 .menu-pop a{display:block;padding:10px var(--sp-3);border-radius:var(--r-md);text-decoration:none;color:var(--ink);font-size:var(--t-base)}
 .menu-pop a:hover{background:var(--sunk)}
-@media (max-width:1100px){
+/* the four menu groups: dropdowns in the bar; grouped lists behind the menu button on narrow screens */
+.ng{position:relative}
+.ng-b{font:inherit;font-weight:500;font-size:var(--t-md);color:var(--ink-2);background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-md);transition:background var(--ease),color var(--ease)}
+.ng-b:hover,.ng-b[aria-expanded="true"]{background:var(--sunk);color:var(--ink)}
+.ng-b[data-cur]{color:var(--accent-ink)}
+.ng-b .chev{transition:transform var(--ease)}
+.ng-b[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.ng-pop{position:absolute;left:0;top:calc(100% + 6px);z-index:40;min-width:200px;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-lg);box-shadow:var(--sh-pop);padding:var(--sp-2);display:grid;gap:2px}
+.ng-pop a{display:block;white-space:nowrap}
+.mg{display:grid;gap:2px}
+.mg + .mg{border-top:1px solid var(--line);padding-top:var(--sp-2);margin-top:var(--sp-1,4px)}
+.mg-h{padding:4px var(--sp-3) 2px;font-size:var(--t-xs);font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+.menu-pop{max-height:calc(100vh - 80px);overflow:auto}
+.fver{color:var(--ink-3);font-size:var(--t-sm)}
+@media (max-width:960px){
   nav.main{display:none}
   .menu{display:block}
 }
@@ -1080,3 +1094,21 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
 .dz-c{display:inline-flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;font-size:var(--t-sm)}
 .dz-hits > li > .note-small{display:block}
 @media (max-width:600px){.of-next li{grid-template-columns:1fr}.of-next li .note-small{grid-column:1}}
+/* chain icons: each project's own mark on a white plate, ringed so dark logos stay visible on the dark theme */
+.cic{width:var(--sz,20px);height:var(--sz,20px);border-radius:50%;flex:none;object-fit:cover;background:#fff;box-shadow:0 0 0 1px var(--line-2);vertical-align:middle}
+:root[data-theme="dark"] .cic{box-shadow:0 0 0 1.5px var(--ink-3)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cic{box-shadow:0 0 0 1.5px var(--ink-3)}}
+.nmr .cic{margin-right:6px}
+.dhead h1{display:flex;align-items:center;gap:.3em;flex-wrap:wrap}
+.dhead h1 .cic{width:.85em;height:.85em}
+.xc{display:inline-flex;align-items:center;gap:6px}
+.xc .cic{width:18px;height:18px}
+.hot-c .cic{width:16px;height:16px}
+/* "Check a coin" suggestions */
+.check .search{position:relative}
+.check-l{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;list-style:none;margin:0;padding:4px;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-md);box-shadow:var(--sh-pop);max-height:320px;overflow:auto}
+.check-l li{display:flex;align-items:center;gap:var(--sp-2);padding:7px var(--sp-2);border-radius:var(--r-sm);cursor:pointer;font-size:var(--t-sm)}
+.check-l li[aria-selected="true"],.check-l li:hover{background:var(--sunk)}
+.check-l .cn{font-weight:600;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.check-l .ct{color:var(--ink-3);font-size:var(--t-xs)}
+.check-l .gs{margin-left:auto;display:grid;place-items:center;width:18px;height:18px;border-radius:5px;background:var(--sc);color:var(--si);font:600 11px/1 var(--f-mono);flex:none}
