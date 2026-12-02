@@ -1,0 +1,57 @@
+{
+ "about": "Labels the designers page needs beside data/nist-signature-people.json (which stays as researched): the standard each selected scheme became, the round 1 entries that are encryption submissions with a signature included (not counted among NIST's 20 signature schemes), who withdrew a withdrawn entry, and the Chinese text of each NIST status note. scripts/build_site.py stops if a scheme with a status note has no Chinese text here.",
+ "standards": {
+  "crystals-dilithium": {
+   "name": "ML-DSA",
+   "fips": "FIPS 204",
+   "published": true
+  },
+  "sphincs-plus": {
+   "name": "SLH-DSA",
+   "fips": "FIPS 205",
+   "published": true
+  },
+  "falcon": {
+   "name": "FN-DSA",
+   "fips": "FIPS 206",
+   "published": false
+  }
+ },
+ "kem_with_signature": [
+  "dme",
+  "srtpi"
+ ],
+ "withdrawn": {
+  "hawk": "team",
+  "ranksign": "nist",
+  "srtpi": "nist"
+ },
+ "status_zh": {
+  "crystals-dilithium": "第 3 轮后被选入标准化（NIST IR 8413）。以 ML-DSA 之名定为 FIPS 204（正式版，2024 年 8 月 13 日发布；NIST 说明它源自 CRYSTALS-Dilithium 提交）。",
+  "sphincs-plus": "第 3 轮后被选入标准化（NIST IR 8413）。以 SLH-DSA 之名定为 FIPS 205（正式版，2024 年 8 月 13 日发布；NIST 说明它源自 SPHINCS+ 提交）。",
+  "falcon": "第 3 轮后被选入标准化（NIST IR 8413）。按 2026-12-02 读到的 NIST 页面：NIST 正在制定一份源自 FALCON 的签名算法标准（NIST 新闻，2024 年 8 月 13 日），项目页称标准化正在进行；NIST 网站上还没有 FIPS 206 的发布页面。",
+  "dme": "收录原因：它的第 1 轮提交自称是公钥、签名和密钥封装系统（见封面和规格书标题）。NIST IR 8240 没有说明是否把它算进 20 个签名方案。",
+  "gemss": "第 3 轮候补方案，NIST 没有让它继续（NIST IR 8413）。IR 8413 记录了第 3 轮的一个密钥恢复攻击，它实际上表明 HFEv- 结构里的「醋变量」和「减号」两种修饰没有带来实质的保护，动摇了 GeMSS 的基本设计原则；NIST 没有列出哪组参数不受影响。",
+  "luov": "没有进入第 3 轮（NIST IR 8309）。IR 8309：第 2 轮的一个差分攻击明显影响了 LUOV 第 2 轮的各组参数。",
+  "mqdss": "没有进入第 3 轮（NIST IR 8309）。IR 8309：第 2 轮的一个伪造攻击动摇了所提交参数的强度声明，实际影响是轮数要多 40%、密钥要大 50%；它的证明本身没有被推翻。",
+  "picnic": "第 3 轮候补方案；没有被选中，是因为 NIST 选了性能特点相近的 SPHINCS+ 来标准化（NIST IR 8413）。NIST 没有报告 Picnic 被攻破。",
+  "qtesla": "没有进入第 3 轮（NIST IR 8309）。IR 8309：强度论证受到质疑后，作者撤回了第 2 轮 12 组参数中的 10 组，保留 q-TESLA-p-I 和 q-TESLA-p-III。",
+  "rainbow": "第 3 轮决赛方案；NIST 没有选它做标准（NIST IR 8413）。IR 8413 记录了第 3 轮的攻击：第一个让各组参数的强度降低了 20 到 55 比特（按随机存取机模型计）；后来一个攻击在一台笔记本电脑上用两天多一点恢复了第 1 级参数的私钥；NIST 说所有参数组都低于目标强度，并对这个方案缺乏信心。",
+  "ranksign": "NIST 第 1 轮提交页把它标为已撤回。",
+  "srtpi": "NIST 第 1 轮提交页把它标为已撤回。按封面，这份提交同时包含一个公钥加密系统（SRTPI）和一个签名方案（TPSig）；NIST IR 8240 统计第 1 轮有 20 个签名方案，这里收录它是因为提交包里有签名方案。",
+  "cross": "没有进入第 3 轮（NIST IR 8610）。NIST：第 2 轮的一个攻击让团队在第 2 轮修订中改了参数。",
+  "faest": "第 3 轮候选方案（NIST IR 8610）。",
+  "hawk": "在 NIST IR 8610 里是第 3 轮候选方案；NIST 第 3 轮页面写明，提交团队已把 HAWK 撤出附加签名评选。",
+  "less": "没有进入第 3 轮（NIST IR 8610）。NIST：第 2 轮的一个攻击把攻击 LESS 各组参数的具体复杂度降低了 12 比特（第 1 级）到 24 比特（第 5 级）；渐近复杂度不变。",
+  "mayo": "第 3 轮候选方案（NIST IR 8610）。NIST：楔形攻击对 MAYO2 参数组（第 1 级）影响明显，强度差了约 30 比特；MAYO1、MAYO3 和 MAYO5 没有被报告受影响。",
+  "mira": "NIST 在第 2 轮把 MIRA 和 MiRitH 合并列为 Mirath。",
+  "mirath": "第 2 轮候选方案，NIST 说明它由 MIRA 和 MiRitH 合并而成；没有进入第 3 轮（NIST IR 8610）。",
+  "mirith": "NIST 在第 2 轮把 MIRA 和 MiRitH 合并列为 Mirath。",
+  "mqom": "第 3 轮候选方案（NIST IR 8610）。",
+  "qr-uov": "第 3 轮候选方案（NIST IR 8610）。NIST：QR-UOV 没有任何一组参数被攻破，也不受特征为 2 的楔形攻击影响。",
+  "sdith": "第 3 轮候选方案（NIST IR 8610）。",
+  "snova": "第 3 轮候选方案（NIST IR 8610）。NIST：SNOVA 第 1 轮遭到的攻击影响了部分提交的参数组；第 2 轮一种楔形攻击的变体攻破了大部分提议的参数组，差距往往很大；最初提议的参数组中有一些没有被攻破；团队提出了奇特征的修改；NIST 说 SNOVA 还没有定型。NIST 没有说整个方案被攻破。",
+  "sqisign": "第 3 轮候选方案（NIST IR 8610）。IR 8528：攻破 SIKE 的那些攻击对 SQIsign 不起作用，因为 SQIsign 不公开 SIKE 那种额外的同源信息。",
+  "uov": "第 3 轮候选方案（NIST IR 8610）。NIST：第 2 轮的楔形攻击及后续工作影响了 4 组提议参数中的 3 组（uov-Ip、uov-III、uov-V），使它们低于目标强度；NIST 说这些结果主要用于选参数，并没有推翻 UOV 的结构。"
+ }
+}

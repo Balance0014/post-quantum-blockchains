@@ -133,24 +133,35 @@ const UI = {
     cap_yes: (a) => `Capped at ${a}`, cap_no: "No supply cap", cap_unknown: "Cap not verified",
     econ_src: (h, d) => `Source: ${h}${d ? ` · checked ${d}` : ""}`,
     dz_title: "Who designed the post-quantum signature schemes",
-    dz_lede: "These are the authors named in NIST's public record of post-quantum signature submissions. For first-hand analysis of a signature scheme, start with their papers and their posts on NIST's public post-quantum forum.",
-    dz_q_l: "Look up a name", dz_q_ph: "A name, as written in a submission", dz_q_go: "Look up",
-    dz_found: (n) => n === 1 ? "Found in NIST's submission record:" : `${n} matches in NIST's submission record:`,
-    dz_none: (q) => `“${q}” is not in NIST's record of post-quantum signature submissions. This list only covers people who submitted a signature scheme to NIST; not being on it says nothing about other research.`,
-    dz_counts: (s, a, std, dr) => `NIST received ${s} post-quantum signature submissions from ${a} named authors; ${std} of the schemes were chosen as standards${dr ? ` (for ${dr} of them the standard is still a draft)` : ""}.`,
-    dz_step_draft: "Chosen for a standard; the standard is still a draft",
-    dz_std_h: "Chosen as standards", dz_other_h: "Other submissions, by how far they got", dz_authors: (n) => `${n} authors`, dz_affil_note: "Affiliations are as written in the submission, at the time it was made.",
-    dz_dl: "Download the list (JSON)", dz_src: "NIST record",
-    dz_step: { standard: "Became a standard", r3: "Original call: reached round 3", r2: "Original call: reached round 2", r1: "Original call: round 1", on3: "Additional call: reached round 3", on2: "Additional call: reached round 2", on1: "Additional call: round 1" },
-    dz_checked: (d) => `List checked against NIST's pages on ${d}.`, of_checked: (d) => `Every entry checked against the original on ${d}.`,
-    dz_note: "Facts from NIST's public record only: names, affiliations as submitted, the scheme and how far it got. No rating of any person. A broken scheme names what was broken: one parameter set, or the whole scheme.",
-    of_title: "What governments have said about the move to post-quantum cryptography",
-    of_lede: "Official documents only: standards, deadlines and risk warnings from NIST (the US standards agency), the National Security Agency, the White House and other agencies. Each entry quotes the original and links to it.",
-    of_axis: "Official dates from the first documents to 2035", of_today: "Today", of_pick: "Tap a point to read what the document says.",
+    dz_lede: "These are the people named in NIST's public record of post-quantum signature submissions. For first-hand analysis of a signature scheme, start with their papers and their posts on NIST's public post-quantum forum.",
+    dz_q_l: "Look up a name", dz_q_ph: "A name; accents optional", dz_q_go: "Look up",
+    dz_found: (n) => n === 1 ? "Found in NIST's signature submissions:" : `${n} people in NIST's signature submissions match:`,
+    dz_asked: (q) => `You looked up “${q}”.`,
+    dz_none: "This name is not in NIST's record of signature submissions. The list only covers people who submitted a signature scheme to NIST; not having submitted one says nothing about other research.",
+    dz_more: (n) => `${n} more match; type more of the name.`,
+    dz_also: (v) => `Also written on NIST's pages as: ${v}`,
+    dz_affil: "Affiliation at submission",
+    dz_counts: (c) => `NIST received ${c.orig + c.add} signature submissions (${c.orig} in round 1 of the original call, as NIST IR 8240 counts them, and ${c.add} in round 1 of the additional call) from ${c.authors} people. ${c.std} were chosen as standards: FIPS 204 and FIPS 205 are published; FN-DSA (FIPS 206) is still being drafted.`,
+    dz_kem_note: "DME and SRTPI are listed but not counted among the 20: they are encryption submissions with a signature included.",
+    dz_std_h: "Chosen as standards", dz_from: (n) => `From the ${n} submission`, dz_team: (n) => `${n} people on the team`,
+    dz_pub: "Published", dz_drafting: "Standard still being drafted",
+    dz_other_h: "Every other submission, by how far it got", dz_people: (n) => `${n} people`,
+    dz_step: { standard: "Chosen as a standard", on3: "Additional call: round 3, being evaluated now", r3f: "Original call: round 3 finalist", r3a: "Original call: round 3 alternate", on2: "Additional call: got as far as round 2", r2: "Original call: got as far as round 2", on1: "Additional call: round 1", r1: "Original call: round 1", wd: "Withdrawn" },
+    dz_kem: "Encryption submission with a signature included", dz_wd: { team: "Withdrawn by the submission team", nist: "Marked withdrawn on NIST's page" },
+    dz_src: "NIST page", dz_dl: "Download the list (JSON)",
+    dz_note: "Facts from NIST's public record only: names, affiliations as the submission documents state them (shown only where a document states one), the scheme and how far it got. No rating of any person. Where an attack is reported, the note says which parameter sets it affected, in NIST's words; a whole scheme is called broken only where NIST says so.",
+    dz_checked: (d) => `Checked against NIST's pages on ${d}.`,
+    of_title: "What governments have said about moving to post-quantum cryptography",
+    of_lede: "Official documents only: standards, deadlines and risk warnings from NIST (the US standards agency), the National Security Agency, the White House and other agencies. Each entry quotes the original word for word and links to it.",
+    of_axis: "Official documents and the deadlines they set, to 2035", of_today: "Today",
+    of_axis_note: "Dots above the line: the day a document came out. Red years below it: deadlines a document sets. Select either to read it.",
+    of_pick: "Select a dot or a year on the line.",
+    of_year: (y, n) => `${y}: ${n === 1 ? "1 document sets a deadline" : `${n} documents set deadlines`} this year`,
     of_cat: { standard: "Standard", deadline: "Deadline", risk: "Risk warning" }, of_all: "All",
-    of_list_h: "Every document", of_next_h: "Coming next", of_next_note: "Dates the agencies have announced themselves, with the source. We do not guess dates.",
+    of_list_h: "Every document", of_next_h: "Coming next", of_next_note: "Milestones the agencies have announced themselves, with the source. Where no date is announced, we say so and do not guess one.",
+    of_quote: "In the document's words", of_sched: "CNSA 2.0, year by year (from the advisory)", of_sched_cols: ["Systems", "As stated"],
     of_swipe: "Swipe the line sideways for earlier documents.", of_open: "Read the original", of_dl: "Download the timeline (JSON)",
-    of_terms_h: "Terms used here",
+    of_terms_h: "Terms used on this page", of_checked: (d) => `Every quote checked word for word against the original on ${d}.`,
     asof: (a) => `Data as of ${a}`, asof_net: (n) => `network data checked ${n}`, asof_src: "each chain page shows when its sources were checked", asof_more: "About the dates",
     f_h: ["About", "Data", "Corrections", "Cite and license"], f_contact: "Contact", f_api: "Data, API and embeds", f_csv: "All chains (CSV)", f_hist: "Rating history (CSV)",
     f_dv: (v) => `Data version v${v}`, f_mv: (v) => `Method v${v}`, f_fixlog: "Correction log", f_repo: "Source on GitHub", f_lic: "License", f_terms: "Data CC BY-NC 4.0 (free commercial use with credit), scripts MIT.",
@@ -346,24 +357,35 @@ const UI = {
     cap_yes: (a) => `上限 ${a}`, cap_no: "没有总量上限", cap_unknown: "上限未核实",
     econ_src: (h, d) => `出处：${h}${d ? ` · 核对于 ${d}` : ""}`,
     dz_title: "抗量子签名算法是谁设计的",
-    dz_lede: "这是 NIST 公开记录里，向后量子标准化提交过签名算法的作者名单。想看签名算法的一手分析，可以从这些人的论文和他们在 NIST 后量子公开论坛上的发言找起。",
-    dz_q_l: "查一个名字", dz_q_ph: "按提交文件里的写法输入名字", dz_q_go: "查询",
-    dz_found: (n) => n === 1 ? "在 NIST 的提交记录里找到：" : `在 NIST 的提交记录里找到 ${n} 个匹配：`,
-    dz_none: (q) => `NIST 签名算法的提交记录里没有「${q}」这个名字。这份名单只收向 NIST 提交过签名算法的人，没提交过不代表没有别的研究。`,
-    dz_counts: (s, a, std, dr) => `NIST 共收到 ${s} 份后量子签名提交，署名作者 ${a} 位，其中 ${std} 个算法被选为标准${dr ? `（${dr} 个的标准文本仍是草案）` : ""}。`,
-    dz_step_draft: "已选为标准，标准文本仍是草案",
-    dz_std_h: "被选为标准的算法", dz_other_h: "其他提交，按走到哪一步排列", dz_authors: (n) => `${n} 位作者`, dz_affil_note: "所属机构照提交文件当时的写法。",
-    dz_dl: "下载名单（JSON）", dz_src: "NIST 原文",
-    dz_step: { standard: "成为标准", r3: "原始征集：进入第 3 轮", r2: "原始征集：进入第 2 轮", r1: "原始征集：第 1 轮", on3: "附加签名征集：进入第 3 轮", on2: "附加签名征集：进入第 2 轮", on1: "附加签名征集：第 1 轮" },
-    dz_checked: (d) => `名单于 ${d} 对照 NIST 页面核对。`, of_checked: (d) => `每条都于 ${d} 对照原文核对。`,
-    dz_note: "只收 NIST 公开记录里的事实：名字、提交时写的所属机构、参与的算法和走到哪一步，不评价任何人。被攻破的算法写明攻破的是哪组参数，还是整个方案。",
+    dz_lede: "这是 NIST 公开记录里，向 NIST 提交过后量子签名算法的人。想看签名算法的一手分析，可以从这些人的论文和他们在 NIST 后量子公开论坛上的发言找起。",
+    dz_q_l: "查一个名字", dz_q_ph: "输入名字，可不带重音符号", dz_q_go: "查询",
+    dz_found: (n) => n === 1 ? "在 NIST 的签名算法提交记录里找到：" : `在 NIST 的签名算法提交记录里有 ${n} 人匹配：`,
+    dz_asked: (q) => `你查的是：「${q}」`,
+    dz_none: "NIST 签名算法的提交记录里没有这个名字；这份名单只收向 NIST 提交过签名算法的人，没提交过不代表没有别的研究。",
+    dz_more: (n) => `还有 ${n} 人匹配，名字多输几个字母可以缩小范围。`,
+    dz_also: (v) => `NIST 页面上也写作：${v}`,
+    dz_affil: "提交时所属机构",
+    dz_counts: (c) => `NIST 共收到 ${c.orig + c.add} 份签名提交（原始征集第 1 轮 ${c.orig} 份，按 NIST IR 8240 的统计；附加签名征集第 1 轮 ${c.add} 份），署名作者 ${c.authors} 位；${c.std} 个被选为标准：FIPS 204 和 FIPS 205 已发布，FN-DSA（FIPS 206）仍在起草。`,
+    dz_kem_note: "DME 和 SRTPI 也列在名单里，但不算在 20 份之内：它们是加密方案的提交，里面附带签名。",
+    dz_std_h: "被选为标准的算法", dz_from: (n) => `源自 ${n} 提交`, dz_team: (n) => `团队 ${n} 人`,
+    dz_pub: "已发布", dz_drafting: "标准仍在起草",
+    dz_other_h: "其他每一份提交，按走到哪一步排列", dz_people: (n) => `${n} 人`,
+    dz_step: { standard: "被选为标准", on3: "附加签名征集：第 3 轮，正在评估", r3f: "原始征集：第 3 轮决赛方案", r3a: "原始征集：第 3 轮候补方案", on2: "附加签名征集：最远到第 2 轮", r2: "原始征集：最远到第 2 轮", on1: "附加签名征集：第 1 轮", r1: "原始征集：第 1 轮", wd: "已撤回" },
+    dz_kem: "加密方案提交里附带签名", dz_wd: { team: "提交团队已撤回", nist: "NIST 页面标为已撤回" },
+    dz_src: "NIST 页面", dz_dl: "下载名单（JSON）",
+    dz_note: "只收 NIST 公开记录里的事实：名字、提交文件写明的所属机构（文件里写了才显示）、参与的算法和走到哪一步，不评价任何人。报告过攻击的，按 NIST 的原话写明影响了哪几组参数；只有 NIST 说整个方案被攻破时，才写整个方案被攻破。",
+    dz_checked: (d) => `于 ${d} 对照 NIST 页面核对。`,
     of_title: "官方怎么说：向抗量子密码迁移的时间表",
-    of_lede: "只收官方一手文件：NIST、美国国家安全局、白宫等机构发布的标准、截止时间和风险提示。每条都摘原文并附链接。",
-    of_axis: "从最早的官方文件到 2035 年的官方时间点", of_today: "今天", of_pick: "点一个节点，看文件原文怎么说。",
+    of_lede: "只收官方一手文件：NIST、美国国家安全局、白宫等机构发布的标准、截止时间和风险提示。每条都逐字摘录原文并附链接。",
+    of_axis: "官方文件和它们定下的期限，一直到 2035 年", of_today: "今天",
+    of_axis_note: "线上方的圆点：文件发布的日子；线下方的红色年份：文件定下的截止年份。点任何一个看原文。",
+    of_pick: "点线上的圆点或年份。",
+    of_year: (y, n) => `${y} 年：有 ${n} 份文件把期限定在这一年`,
     of_cat: { standard: "标准", deadline: "截止时间", risk: "风险提示" }, of_all: "全部",
-    of_list_h: "全部文件", of_next_h: "接下来", of_next_note: "机构自己公布过的时间点，附出处；不猜日期。",
+    of_list_h: "全部文件", of_next_h: "接下来", of_next_note: "机构自己公布过的时间点，附出处；没公布日期的照实写，不猜日期。",
+    of_quote: "文件原话", of_sched: "CNSA 2.0 分年份要求（摘自公告）", of_sched_cols: ["系统", "要求"],
     of_swipe: "左右滑动时间轴，看更早的文件。", of_open: "看原文", of_dl: "下载时间线（JSON）",
-    of_terms_h: "本页用到的词",
+    of_terms_h: "本页用到的词", of_checked: (d) => `每条原话都于 ${d} 对照原文逐字核对。`,
     asof: (a) => `数据截至 ${a}`, asof_net: (n) => `网络数据核对于 ${n}`, asof_src: "各链出处的核对日期见各自页面", asof_more: "日期说明",
     f_h: ["关于", "数据", "纠错", "引用和许可"], f_contact: "联系我们", f_api: "数据、接口和嵌入", f_csv: "全部链（CSV）", f_hist: "评级历史（CSV）",
     f_dv: (v) => `数据版本 v${v}`, f_mv: (v) => `方法 v${v}`, f_fixlog: "纠错记录", f_repo: "GitHub 代码库", f_lic: "许可", f_terms: "数据采用 CC BY-NC 4.0 许可（署名后可免费商用），脚本采用 MIT 许可。",
@@ -797,13 +819,13 @@ Object.assign(DEFS.en, {
   cons: { pow: "Miners compete with computing work to add blocks.", pos: "Validators lock up coins as stake and take turns adding blocks.", dpos: "Holders vote for a small set of block producers.", poa: "A fixed set of approved validators adds blocks.", bft: "A known set of validators agrees on each block by voting; a block is final once enough of them sign.", l2: "Blocks are produced on this network and settled on another chain.", other: "A design that fits none of the groups above; the tag names it.", unknown: "Not checked against a primary source yet." },
   issue: { fixed: "No new coins after a set total.", inflation: "New coins keep being created, for example as block rewards.", burn: "Part of the fees is destroyed, which can offset or exceed new issuance.", unknown: "Not checked against a primary source yet." },
   cap: "Whether the protocol sets a maximum number of coins, and what it is.",
-  terms: [["NIST", "The US National Institute of Standards and Technology, the agency that writes the US government's cryptography standards."], ["Harvest now, decrypt later", "Someone records encrypted data today and decrypts it once a quantum computer can. It is about secrecy of data; for signatures, the risk is someone forging a signature once a key can be broken."], ["CNSA 2.0", "The US National Security Agency's list of algorithms that US national security systems must move to, with dates by system type."], ["Deprecated, then disallowed", "NIST's two steps for retiring an algorithm: first still allowed but discouraged, then no longer allowed."]],
+  terms: [["NIST", "The US National Institute of Standards and Technology, the agency that writes the US government's cryptography standards.", []], ["FIPS", "Federal Information Processing Standard: the numbered standards NIST publishes, such as FIPS 204 for ML-DSA.", ["FIPS"]], ["Post-quantum cryptography (PQC)", "Algorithms designed to resist attacks by quantum computers.", ["PQC", "quantum-resistant"]], ["Harvest now, decrypt later", "Someone records encrypted data today and decrypts it once a quantum computer can. It is about keeping data secret; for signatures, the risk is someone forging a signature once a key can be broken.", ["harvest-now-decrypt-later", "Harvest Now Decrypt Later"]], ["Key establishment", "How two parties agree on a shared key to encrypt what they send. It is separate from signatures, which prove who authorized something.", ["key establishment", "key-establishment"]], ["CNSA 2.0", "The US National Security Agency's list of algorithms that US national security systems must move to, with dates by kind of system.", ["CNSA 2.0"]], ["Deprecated, then disallowed", "NIST's two steps for retiring an algorithm: first still allowed but discouraged, then no longer allowed.", ["deprecated", "disallowed"]]],
 });
 Object.assign(DEFS.zh, {
   cons: { pow: "矿工用算力竞争出块。", pos: "验证者质押币，轮流出块。", dpos: "持币人投票选出少数出块节点。", poa: "由一组事先批准的验证者出块。", bft: "一组已知的验证者对每个区块投票，签名的验证者够多，区块就最终确定。", l2: "在本网络出块，在另一条链上结算。", other: "不属于以上几类的设计，标签上写出它的名字。", unknown: "还没有对照原始出处核实。" },
   issue: { fixed: "达到设定总量后不再产生新币。", inflation: "持续产生新币，例如出块奖励。", burn: "一部分手续费被销毁，可能抵消甚至超过新发行。", unknown: "还没有对照原始出处核实。" },
   cap: "协议是否规定币的最大数量，以及是多少。",
-  terms: [["NIST", "美国国家标准与技术研究院，负责制定美国政府密码标准的机构。"], ["先收集后解密", "有人今天先把加密数据存下来，等量子计算机能破解时再解密。它针对的是数据保密；对签名来说，风险是密钥被破解后有人能伪造签名。"], ["CNSA 2.0", "美国国家安全局公布的、美国「国家安全系统」必须换用的算法清单，并按系统类型给出时间。"], ["先弃用，再禁用", "NIST 淘汰算法的两步：先是仍允许但不推荐，再是不再允许。"]],
+  terms: [["NIST", "美国国家标准与技术研究院，负责制定美国政府密码标准的机构。", []], ["FIPS", "美国联邦信息处理标准，NIST 发布的带编号的正式标准，比如 ML-DSA 是 FIPS 204。", ["FIPS"]], ["抗量子密码", "设计上能抵御量子计算机攻击的算法，英文简称 PQC。", ["抗量子算法", "抗量子密码"]], ["先收集后解密", "有人今天先把加密数据存下来，等量子计算机能破解时再解密。它针对的是数据保密；对签名来说，风险是密钥被破解后有人能伪造签名。", ["先收集后解密"]], ["密钥建立", "双方商定一把共享密钥、用来加密通信的步骤；和签名不是一回事，签名证明的是谁授权了某件事。", ["密钥建立"]], ["CNSA 2.0", "美国国家安全局公布的、美国国家安全系统必须换用的算法清单，并按系统类型给出时间。", ["CNSA 2.0"]], ["先弃用，再禁用", "NIST 淘汰算法的两步：先是仍允许但不推荐，再是不再允许。", ["弃用", "禁用"]]],
 });
 const DF = DEFS[lang];
 const CO = () => (lang === "zh" ? "：" : ": ");
@@ -2132,92 +2154,131 @@ function renderDisclaimer() {
 }
 
 /* ---------- signature designers (NIST's public record) ---------- */
-const nameKey = (s) => String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9一-鿿]+/g, " ").trim();
+const nameKey = (s) => String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[.'’]/g, "").replace(/[^a-z0-9一-鿿]+/g, " ").trim();
 function renderDesigners() {
   chrome("designers");
-  const P = D.people, algos = P.algos;
-  const authors = (a) => `<ul class="authors">${a.authors.map((p) => `<li><b translate="no">${esc(p.name)}</b>${p.affil ? `<span lang="en">${esc(p.affil)}</span>` : ""}</li>`).join("")}</ul>`;
-  const stepL = (a) => a.draft ? L("dz_step_draft") : L("dz_step")[a.step];
-  const reached = (a) => `<span class="reach">${esc(stepL(a))}</span>`;
-  const broken = (a) => a.broken ? `<p class="note-small brk">${esc(T(a.broken))}</p>` : "";
-  const src = (a) => a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(L("dz_src"))} ↗</a>` : "";
-  const std = algos.filter((a) => a.std);
+  const P = D.people, algos = P.algos, NO = 'translate="no"';
+  const stepL = (a) => L("dz_step")[a.step];
+  const src = (a) => `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(L("dz_src"))} ↗</a>`;
+  const chips = (a) => (a.kem ? `<span class="chip">${esc(L("dz_kem"))}</span>` : "") + (a.wd ? `<span class="chip">${esc(L("dz_wd")[a.wd])}</span>` : "");
+  const note = (a) => a.note ? `<p class="dz-st">${esc(T(a.note))}</p>` : "";
+  const team = (a) => `<ul class="authors">${a.team.map((p) => `<li><b ${NO}>${esc(p.n)}</b>${p.a.length ? `<span lang="en" title="${esc(L("dz_affil"))}">${esc(p.a.join(" · "))}</span>` : ""}</li>`).join("")}</ul>`;
+  const std = algos.filter((a) => a.step === "standard"), rest = algos.filter((a) => a.step !== "standard");
   const groups = [];
-  for (const a of algos.filter((x) => !x.std)) { const g = groups.find((x) => x.k === stepL(a)); if (g) g.a.push(a); else groups.push({ k: stepL(a), a: [a] }); }
+  for (const a of rest) { const g = groups[groups.length - 1]; if (g && g.k === a.step) g.a.push(a); else groups.push({ k: a.step, a: [a] }); }
   put("app", () => `<div class="page"><section class="how dz"><article class="prose wide">
     <span class="eyebrow">${esc(L("nav_designers"))}</span><h1>${esc(L("dz_title"))}</h1><p class="lede">${esc(L("dz_lede"))}</p>
-    <form class="check dzq" id="dzq" role="search"><label for="dzq-i">${esc(L("dz_q_l"))}</label><span class="search">${ICON_SEARCH}<input id="dzq-i" type="search" autocomplete="off" placeholder="${esc(L("dz_q_ph"))}"></span><button type="submit" class="btn primary">${esc(L("dz_q_go"))}</button></form>
+    <form class="dzq" id="dzq" role="search"><label for="dzq-i">${esc(L("dz_q_l"))}</label><span class="search">${ICON_SEARCH}<input id="dzq-i" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(L("dz_q_ph"))}"></span><button type="submit" class="btn primary">${esc(L("dz_q_go"))}</button></form>
     <div class="dz-res" id="dz-res" role="status" aria-live="polite"></div>
-    <p class="dz-counts"><b>${esc(L("dz_counts")(P.counts.submissions, P.counts.authors, P.counts.standards, P.counts.draft))}</b></p>
+    <p class="dz-counts"><b>${esc(L("dz_counts")(P.counts))}</b>${lang === "zh" ? "" : " "}<span class="note-small">${esc(L("dz_kem_note"))}</span></p>
     <h2 id="standards">${esc(L("dz_std_h"))}</h2>
-    <div class="dz-std">${std.map((a) => `<div class="card dz-card" id="a-${esc(a.id)}"><div class="dz-h"><h3 translate="no">${esc(a.name)}</h3><span class="chip std" translate="no">${esc(a.std)}</span></div>${reached(a)}${authors(a)}<p class="note-small">${esc(L("dz_authors")(a.authors.length))} · ${src(a)}</p></div>`).join("")}</div>
+    <div class="dz-std">${std.map((a) => `<div class="card dz-card" id="a-${esc(a.id)}"><div class="dz-h"><h3 ${NO}>${esc(a.std.name)}</h3><span class="chip std" ${NO}>${esc(a.std.fips)}</span></div>
+      <p class="reach">${esc(a.std.published ? L("dz_pub") : L("dz_drafting"))} · ${esc(L("dz_from")(a.name))} · ${esc(L("dz_team")(a.team.length))}</p>${team(a)}${note(a)}<p class="note-small">${src(a)}</p></div>`).join("")}</div>
     <h2 id="others">${esc(L("dz_other_h"))}</h2>
-    ${groups.map((g, i) => `<details class="dz-g"${i === 0 ? " open" : ""}><summary><b>${esc(g.k)}</b><span class="n">${g.a.length}</span>${ICON_CHEV}</summary><div class="dz-list">${g.a.map((a) => `<div class="dz-row" id="a-${esc(a.id)}"><div class="dz-h"><b translate="no">${esc(a.name)}</b>${src(a)}</div>${broken(a)}<p class="dz-names" translate="no">${a.authors.map((p) => esc(p.name)).join(lang === "zh" ? "、" : ", ")}</p></div>`).join("")}</div></details>`).join("")}
-    <p class="note-small">${esc([L("dz_affil_note"), L("dz_note"), L("dz_checked")(fmtDate(P.checked))].join(lang === "zh" ? "" : " "))}</p>
+    ${groups.map((g, i) => `<details class="dz-g" id="g-${g.k}"${i === 0 ? " open" : ""}><summary><b>${esc(L("dz_step")[g.k])}</b><span class="n">${g.a.length}</span>${ICON_CHEV}</summary><div class="dz-list">${g.a.map((a) => `<div class="dz-row" id="a-${esc(a.id)}"><div class="dz-h"><b ${NO}>${esc(a.name)}</b><span class="dz-c">${chips(a)}${src(a)}</span></div>${note(a)}<p class="dz-names" ${NO}>${a.team.map((p) => esc(p.n)).join(", ")}</p></div>`).join("")}</div></details>`).join("")}
+    <p class="note-small">${esc([L("dz_note"), L("dz_checked")(fmtDate(P.checked))].join(lang === "zh" ? "" : " "))}</p>
     <p><a href="${D.base}data/nist-signature-people.json">${ICON_DL} ${esc(L("dz_dl"))}</a></p>
   </article></section></div>`);
   if (PRE) return;
-  const people = new Map();
-  for (const a of algos) for (const p of a.authors) { const k = nameKey(p.name); if (!people.has(k)) people.set(k, { name: p.name, affil: new Set(), algos: [] }); const x = people.get(k); if (p.affil) x.affil.add(p.affil); x.algos.push(a); }
+  const byId = new Map(algos.map((a) => [a.id, a]));
+  const keys = P.people.map((p) => [p.n, ...p.v].map((n) => nameKey(n).split(" ")));
   const res = document.getElementById("dz-res"), inp = document.getElementById("dzq-i");
+  const openTo = (id) => { const el = document.getElementById("a-" + id); if (!el) return; const d = el.closest("details"); if (d) d.open = true; };
+  res.addEventListener("click", (e) => { const a = e.target.closest("a[data-to]"); if (a) openTo(a.dataset.to); });
   document.getElementById("dzq").addEventListener("submit", (e) => {
     e.preventDefault();
-    const q = inp.value.trim(), n = nameKey(q);
-    if (n.length < 2) { res.innerHTML = ""; return; }
-    const words = n.split(" ");
-    const hits = [...people.values()].filter((p) => { const k = nameKey(p.name); return words.every((w) => k.split(" ").some((t) => t.startsWith(w))); });
-    res.innerHTML = hits.length ? `<p>${esc(L("dz_found")(hits.length))}</p><ul class="dz-hits">${hits.slice(0, 12).map((p) => `<li class="card"><b translate="no">${esc(p.name)}</b>${p.affil.size ? `<span class="note-small" lang="en">${esc([...p.affil].join(" · "))}</span>` : ""}<ul>${p.algos.map((a) => `<li><a href="#a-${esc(a.id)}" translate="no">${esc(a.name)}</a> · ${esc(stepL(a))}${a.std ? ` · <span translate="no">${esc(a.std)}</span>` : ""}${a.url ? ` · <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(L("dz_src"))} ↗</a>` : ""}</li>`).join("")}</ul></li>`).join("")}</ul>`
-      : `<p class="dz-none">${esc(L("dz_none")(q.slice(0, 60)))}</p>`;
+    const q = inp.value.trim().slice(0, 80), words = nameKey(q).split(" ").filter(Boolean);
+    if (!words.length) { res.innerHTML = ""; return; }
+    /* every word typed must start a word of the name, or of one of its other spellings on NIST's pages */
+    const hits = P.people.filter((p, i) => keys[i].some((k) => words.every((w) => k.some((t) => t.startsWith(w)))));
+    const asked = `<p class="note-small">${esc(L("dz_asked")(q))}</p>`;
+    if (!hits.length) { res.innerHTML = asked + `<p class="dz-none">${esc(L("dz_none"))}</p>`; return; }
+    res.innerHTML = asked + `<p>${esc(L("dz_found")(hits.length))}</p><ul class="dz-hits">${hits.slice(0, 10).map((p) => `<li class="card"><b ${NO}>${esc(p.n)}</b>${p.a.length ? `<span class="note-small">${esc(L("dz_affil"))}${CO()}<span lang="en">${esc(p.a.join(" · "))}</span></span>` : ""}${p.v.filter((v) => v !== p.n).length ? `<span class="note-small" ${NO}>${esc(L("dz_also")(p.v.filter((v) => v !== p.n).join(", ")))}</span>` : ""}<ul>${p.g.map((id) => byId.get(id)).filter(Boolean).map((a) => `<li><a href="#a-${esc(a.id)}" data-to="${esc(a.id)}" ${NO}>${esc(a.std ? (lang === "zh" ? `${a.std.name}（${a.name}）` : `${a.std.name} (${a.name})`) : a.name)}</a> · ${esc(a.step === "standard" ? `${a.std.fips} · ${a.std.published ? L("dz_pub") : L("dz_drafting")}` : stepL(a))}${a.wd ? ` · ${esc(L("dz_wd")[a.wd])}` : ""} · ${src(a)}</li>`).join("")}</ul></li>`).join("")}</ul>${hits.length > 10 ? `<p class="note-small">${esc(L("dz_more")(hits.length - 10))}</p>` : ""}`;
   });
 }
 
 /* ---------- official timeline ---------- */
+/* the first time a defined term appears in the page's text, it explains itself on hover, focus or tap */
+function termer() {
+  const seen = new Set();
+  return (text) => {
+    let out = esc(text);
+    for (const [t, d, ms] of DF.terms) {
+      if (seen.has(t)) continue;
+      for (const m of ms) {
+        const i = out.indexOf(esc(m));
+        if (i < 0) continue;
+        out = out.slice(0, i) + `<span class="term" tabindex="0" role="button" data-title="${esc(t)}" data-def="${esc(d)}">${esc(m)}</span>` + out.slice(i + esc(m).length);
+        seen.add(t); break;
+      }
+    }
+    return out;
+  };
+}
 function renderOfficial() {
   chrome("official");
-  const items = [...D.tl.items].sort((a, b) => a.date.localeCompare(b.date));
-  const today = D.asof, y0 = +items[0].date.slice(0, 4), y1 = 2035;
+  const TL = D.tl, items = TL.items, today = D.asof, y0 = +items[0].date.slice(0, 4), y1 = 2035;
   const T0 = Date.UTC(y0, 0, 1), T1 = Date.UTC(y1 + 1, 0, 1), x = (d) => ((msUTC(d) - T0) / (T1 - T0) * 100).toFixed(2);
   const years = []; for (let y = y0; y <= y1; y++) years.push(y);
-  /* labels sit above the line; a label too close to the one before it moves up a row (three rows, then it repeats) */
-  const lvl = [], last = [-99, -99, -99];
-  items.forEach((it, i) => { const p = +x(it.date); let l = last.findIndex((q) => p - q > 13); if (l < 0) l = i % 3; lvl[i] = l; last[l] = p; });
-  const node = (it, i) => `<a class="of-n c-${esc(it.cat)}${it.date > today ? " fut" : ""}" href="#of-${i}" data-of="${i}" style="left:${x(it.date)}%;--l:${lvl[i]}" aria-label="${esc(`${fmtDate(it.date)} · ${T(it.agency)} · ${lang === "zh" ? `「${it.title}」` : it.title}`)}"><i></i>${it.label ? `<span class="of-lb${+x(it.date) > 90 ? " end" : +x(it.date) < 6 ? " start" : ""}">${esc(T(it.label))}</span>` : ""}</a>`;
-  const detail = (it, i) => `<div class="of-d" id="of-d-${i}"><span class="mono">${esc(fmtDate(it.date))}</span> · <b>${esc(T(it.agency))}</b> · <span class="chip">${esc(L("of_cat")[it.cat])}</span><p class="of-t" lang="en">${esc(it.title)}</p><p>${esc(T(it.point))}</p><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(L("of_open"))} ↗</a></div>`;
+  /* documents published the same day share one dot */
+  const days = []; items.forEach((it, i) => { const g = days[days.length - 1]; if (g && g.date === it.date) g.ix.push(i); else days.push({ date: it.date, ix: [i] }); });
+  /* labels sit above the line; a label that would touch the one before it on its row moves up a row (widths are
+     estimated for a 500-pixel line, its width on a phone) */
+  const lvl = [], right = [-1e9, -1e9, -1e9, -1e9];
+  days.forEach((g, k) => { const lab = g.ix.map((i) => items[i].label).find(Boolean); g.lab = lab; if (!lab) return;
+    const t = T(lab), w = [...t].reduce((n, ch) => n + (/[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 12 : 6.6), 0) + 8, c = +x(g.date) * 5;
+    let l = right.findIndex((r) => c - w / 2 > r + 4); if (l < 0) l = right.indexOf(Math.min(...right)); lvl[k] = l; right[l] = c + w / 2; });
+  const dyears = [...new Set(items.flatMap((it) => it.years))].filter((y) => y >= y0 && y <= y1).sort();
+  const docsFor = (y) => items.map((it, i) => ({ it, i })).filter(({ it }) => it.years.includes(y));
+  const edge = (p) => +p > 90 ? " end" : +p < 6 ? " start" : "";
+  const dot = (g, k) => { const it = items[g.ix[0]], cat = g.ix.every((i) => items[i].cat === it.cat) ? it.cat : "mixed";
+    return `<a class="of-n c-${cat}" href="#of-${g.ix[0]}" data-day="${k}" style="left:${x(g.date)}%;--l:${lvl[k] || 0}" aria-label="${esc(`${fmtDate(g.date)} · ${[...new Set(g.ix.map((i) => T(items[i].body)))].join(lang === "zh" ? "、" : ", ")}`)}"><i></i>${g.ix.length > 1 ? `<span class="of-k">${g.ix.length}</span>` : ""}${g.lab ? `<span class="of-lb${edge(x(g.date))}">${esc(T(g.lab))}</span>` : ""}</a>`; };
+  const yr = (y) => `<button type="button" class="of-dy" data-year="${y}" style="left:${x(`${y}-01-01`)}%" aria-label="${esc(L("of_year")(y, docsFor(y).length))}">${y}</button>`;
+  const sched = (it) => it.sched.length ? `<div class="tscroll"><table class="of-sched"><caption>${esc(L("of_sched"))}</caption><thead><tr>${L("of_sched_cols").map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${it.sched.map((r) => `<tr><td>${esc(T(r.cat))}</td><td>${esc(T(r.say))}${lang === "zh" ? `<br><span class="note-small" lang="en">${esc(r.say.en)}</span>` : ""}</td></tr>`).join("")}</tbody></table></div>` : "";
+  const detail = (it, tm) => `<div class="of-d"><p class="of-meta"><span class="mono">${esc(fmtDate(it.date))}</span> · <b>${esc(T(it.body))}</b> · <span class="chip c-${it.cat}">${esc(L("of_cat")[it.cat])}</span></p>
+    <p class="of-t" lang="en">${esc(it.title)}</p><p class="of-pt">${tm(T(it.point))}</p>
+    <blockquote class="of-q" lang="en"><span class="note-small">${esc(L("of_quote"))}</span>“${esc(it.quote)}”</blockquote>${sched(it)}
+    <a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(L("of_open"))} ↗</a></div>`;
+  const plain = (s) => esc(s);
   const cats = Object.keys(L("of_cat"));
+  const tm = termer();
   put("app", () => `<div class="page"><section class="how of"><article class="prose wide">
     <span class="eyebrow">${esc(L("nav_official"))}</span><h1>${esc(L("of_title"))}</h1><p class="lede">${esc(L("of_lede"))}</p>
     <figure class="card of-axis-box"><figcaption>${esc(L("of_axis"))}</figcaption>
+      <p class="of-head">${esc(T(TL.headline))}</p>
       <div class="of-scroll"><div class="of-axis">
         <div class="of-line"></div><div class="of-today" style="left:${x(today)}%"><span>${esc(L("of_today"))}</span></div>
-        ${years.map((y) => `<span class="of-y${y % 5 ? "" : " major"}" style="left:${x(`${y}-01-01`)}%">${y % 5 && y !== y0 ? "" : y}</span>`).join("")}
-        ${items.map(node).join("")}
+        ${years.filter((y) => !dyears.includes(y)).map((y) => `<span class="of-y" style="left:${x(`${y}-01-01`)}%">${y % 5 && y !== y0 ? "·" : y}</span>`).join("")}
+        ${days.map(dot).join("")}${dyears.map(yr).join("")}
       </div></div>
       <p class="note-small of-swipe" hidden>${esc(L("of_swipe"))}</p>
-      <div class="of-legend">${cats.map((k) => `<span class="c-${k}"><i></i>${esc(L("of_cat")[k])}</span>`).join("")}</div>
+      <p class="note-small">${esc(L("of_axis_note"))}</p>
       <div class="of-panel" id="of-panel" aria-live="polite"><p class="note-small">${esc(L("of_pick"))}</p></div>
     </figure>
+    <p class="of-scope">${esc(T(TL.scope))}</p>
     <div class="of-terms"><h2 id="terms">${esc(L("of_terms_h"))}</h2><dl>${DF.terms.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl></div>
-    ${D.tl.next && D.tl.next.length ? `<h2 id="next">${esc(L("of_next_h"))}</h2><p class="note-small">${esc(L("of_next_note"))}</p><ul class="of-next">${D.tl.next.map((n) => `<li><b>${esc(T(n.when))}</b> · ${esc(T(n.what))}${n.url ? `${lang === "zh" ? "" : " · "}<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(L("of_open"))} ↗</a>` : ""}</li>`).join("")}</ul>` : ""}
+    <h2 id="next">${esc(L("of_next_h"))}</h2><p class="note-small">${esc(L("of_next_note"))}</p>
+    <ul class="of-next">${TL.next.map((n) => `<li><b>${esc(T(n.when))}</b><span>${esc(T(n.what))}</span><span class="note-small"><a href="${esc(n.url)}" target="_blank" rel="noopener" lang="en">${esc(n.src)} ↗</a></span></li>`).join("")}</ul>
     <h2 id="list">${esc(L("of_list_h"))}</h2>
-    <div class="of-filter" role="group">${["", ...cats].map((k) => `<button type="button" class="fbtn" data-ofc="${k}" aria-pressed="${!k}">${esc(k ? L("of_cat")[k] : L("of_all"))}</button>`).join("")}</div>
-    <ol class="of-list">${items.map((it, i) => ({ it, i })).reverse().map(({ it, i }) => `<li id="of-${i}" data-cat="${esc(it.cat)}">${detail(it, i)}</li>`).join("")}</ol>
-    <p class="note-small">${esc(L("of_checked")(fmtDate(D.tl.checked)))}</p>
+    <div class="of-filter" role="group" aria-label="${esc(L("of_list_h"))}">${["", ...cats].map((k) => `<button type="button" class="fbtn" data-ofc="${k}" aria-pressed="${!k}">${esc(k ? L("of_cat")[k] : L("of_all"))}</button>`).join("")}</div>
+    <ol class="of-list">${items.map((it, i) => ({ it, i })).reverse().map(({ it, i }) => `<li id="of-${i}" data-cat="${esc(it.cat)}">${detail(it, tm)}</li>`).join("")}</ol>
+    <p class="note-small">${esc(L("of_checked")(fmtDate(TL.checked)))}</p>
     <p><a href="${D.base}data/authority-timeline.json">${ICON_DL} ${esc(L("of_dl"))}</a></p>
   </article></section></div>`);
   if (PRE) return;
-  const panel = document.getElementById("of-panel");
-  /* on a narrow screen the line scrolls sideways; start at the right end, where today and the official deadlines are */
-  const sc = document.querySelector(".of-scroll");
+  const panel = document.getElementById("of-panel"), sc = document.querySelector(".of-scroll");
+  /* on a narrow screen the line scrolls sideways; start at the right end, where today and the deadlines ahead are */
   if (sc.scrollWidth > sc.clientWidth + 4) { sc.scrollLeft = sc.scrollWidth; document.querySelector(".of-swipe").hidden = false; }
+  const mark = (el) => document.querySelectorAll(".of-n, .of-dy").forEach((b) => b.classList.toggle("on", b === el));
   document.querySelector(".of-axis").addEventListener("click", (e) => {
-    const n = e.target.closest("[data-of]"); if (!n) return;
-    e.preventDefault(); const i = +n.dataset.of;
-    document.querySelectorAll(".of-n").forEach((b) => b.classList.toggle("on", b === n));
-    panel.innerHTML = detail(items[i], i).replace(' id="of-d-' + i + '"', "");
+    const n = e.target.closest("[data-day]"), y = e.target.closest("[data-year]");
+    if (n) { e.preventDefault(); mark(n); panel.innerHTML = days[+n.dataset.day].ix.map((i) => detail(items[i], plain)).join(""); }
+    else if (y) { mark(y); const yy = +y.dataset.year;
+      panel.innerHTML = `<p class="of-yh"><b>${esc(L("of_year")(yy, docsFor(yy).length))}</b></p>` + docsFor(yy).map(({ it, i }) => `<div class="of-d"><p class="of-meta"><span class="mono">${esc(fmtDate(it.date))}</span> · <b>${esc(T(it.body))}</b></p><p class="of-pt">${esc(T(it.point))}</p>${it.sched.filter((r) => r.say.en.includes(String(yy))).map((r) => `<p class="note-small">${esc(T(r.cat))}${CO()}${esc(T(r.say))}</p>`).join("")}<a href="#of-${i}">${esc(L("of_list_h"))} ↓</a> · <a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(L("of_open"))} ↗</a></div>`).join(""); }
   });
   document.querySelector(".of-filter").addEventListener("click", (e) => {
     const b = e.target.closest("[data-ofc]"); if (!b) return; const k = b.dataset.ofc;
-    document.querySelectorAll("[data-ofc]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    document.querySelectorAll("[data-ofc]").forEach((z) => z.setAttribute("aria-pressed", String(z === b)));
     document.querySelectorAll(".of-list > li").forEach((li) => { li.hidden = !!k && li.dataset.cat !== k; });
   });
 }

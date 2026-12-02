@@ -20,7 +20,6 @@ from html.parser import HTMLParser
 import json
 import re
 import shutil
-import unicodedata
 import subprocess
 import sys
 import tempfile
@@ -31,6 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE_SRC = ROOT / 'scripts' / 'site'
 # Reference data with pages of their own; a page and its links appear only once its file is in data/ (tests pass fixtures)
 EXTRA = {'people': 'data/nist-signature-people.json', 'timeline': 'data/authority-timeline.json', 'econ': 'data/token-economics.json'}
+EXTRA_LABELS = {'people': 'data/nist-signature-labels.json', 'timeline': 'data/authority-timeline-labels.json'}
 REPO = 'https://github.com/Balance0014/post-quantum-blockchains'
 ORIGIN = 'https://balance0014.github.io'
 
@@ -350,10 +350,10 @@ def zh_punctuation_errors(page_html):
 # forecast prices or tell anyone to buy or sell. Quoted titles and claims ("...", 「...」) are exempt, and so are
 # names of things that are not verdicts: 安全审计 (security audit), 安全认证 (certification), 安全官 (a job title).
 BANNED_EN = re.compile(r'\b(safe|safely|safety|guarantee[sd]?|quantum[- ]proof|unhackable|unbreakable|buy|sell|price target)\b', re.I)
-# 安全 as a verdict is banned; as part of a name it is not (安全审计 audit, 安全认证 certification, 安全官 officer,
-# 国家安全局 the National Security Agency)
-BANNED_ZH = re.compile(r'安全(?!审计|认证|官|局)|防量子|买入|卖出|目标价|抄底|稳赚')
-QUOTED = re.compile(r'"[^"]*"|“[^”]*”|「[^」]*」|‘[^’]*’')
+# 安全 as a verdict is banned; as part of a name it is not (安全审计 audit, 安全认证 certification, 安全官 officer, and
+# the agencies and systems named on the official timeline page)
+BANNED_ZH = re.compile(r'安全(?!审计|认证|官)|防量子|买入|卖出|目标价|抄底|稳赚')
+QUOTED = re.compile(r'"[^"]*"|“[^”]*”|「[^」]*」|‘[^’]*’|美国国家安全局|国家安全系统|国家安全备忘录|英国国家网络安全中心|美国网络安全与基础设施安全局')
 
 
 def banned_words(text):
@@ -915,16 +915,8 @@ def script_json(obj):
     return json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
 
-DZ_STEPS = ('standard', 'r3', 'r2', 'r1', 'on3', 'on2', 'on1')
-OF_CATS = ('standard', 'deadline', 'risk')
 ECON_CONS = ('pow', 'pos', 'dpos', 'poa', 'bft', 'l2', 'other', 'unknown')
 ECON_ISSUE = ('fixed', 'inflation', 'burn', 'unknown')
-
-
-def name_key(s):
-    """A person's name for matching: accents dropped, lower case, punctuation as spaces (the page searches the same way)."""
-    s = ''.join(ch for ch in unicodedata.normalize('NFKD', s) if not unicodedata.combining(ch))
-    return ' '.join(re.sub(r'[^a-z0-9\u4e00-\u9fff]+', ' ', s.lower()).split())
 
 
 def two(x, where):
@@ -933,41 +925,84 @@ def two(x, where):
     return {'en': x['en'], 'zh': x['zh']}
 
 
-def people_view(P):
-    """data/nist-signature-people.json as the designers page shows it: standards first, then each step NIST reached,
-    with the totals counted here so the page and the file never disagree."""
+DZ_STEP = {('original', 'round 3 finalist'): 'r3f', ('original', 'round 3 alternate'): 'r3a', ('original', 'round 2'): 'r2',
+           ('original', 'round 1'): 'r1', ('additional', 'round 3'): 'on3', ('additional', 'round 2'): 'on2', ('additional', 'round 1'): 'on1'}
+
+
+def people_view(P, lab):
+    """data/nist-signature-people.json (as researched) with data/nist-signature-labels.json, as the designers page shows it.
+    The totals follow NIST's own counting: round 1 of the original call (20 signature schemes per NIST IR 8240; the
+    encryption submissions with a signature included are listed but not counted) plus round 1 of the additional call."""
+    people = P['people']
+    affil = {}  # (person, scheme) -> affiliations the scheme's submission documents state
+    for x in people:
+        for a in x.get('affiliation_sources', []):
+            affil.setdefault((x['name'], a['algorithm']), []).append(a['affiliation'])
     algos = []
-    for a in P['algos']:
-        w = f"nist-signature-people.json {a.get('id')}"
-        if a.get('step') not in DZ_STEPS or not a.get('url', '').startswith('https://') or not a.get('authors'):
-            sys.exit(f'{w}: needs a step in {DZ_STEPS}, an https url and authors')
-        if (a['step'] == 'standard') != bool(a.get('std')):
-            sys.exit(f'{w}: a standard needs its standard name (std), and only a standard has one')
-        if a.get('draft') and a['step'] != 'standard':
-            sys.exit(f'{w}: only a scheme selected for a standard can have a draft standard')
-        algos.append({'id': a['id'], 'name': a['name'], 'std': a.get('std'), 'step': a['step'], 'draft': bool(a.get('draft')), 'url': a['url'],
-                      'broken': two(a['broken'], w) if a.get('broken') else None,
-                      'authors': [{'name': p['name'], 'affil': p.get('affil') or ''} for p in a['authors']]})
-    algos.sort(key=lambda a: DZ_STEPS.index(a['step']))
-    names = {name_key(p['name']) for a in algos for p in a['authors']}
-    return {'counts': {'submissions': len(algos), 'authors': len(names), 'standards': sum(1 for a in algos if a['std']),
-                       'draft': sum(1 for a in algos if a['draft'])},
-            'algos': algos, 'checked': P['checked']}
+    for a in P['algorithms']:
+        w = f"nist-signature-people.json {a['id']}"
+        std = lab['standards'].get(a['id'])
+        if std:
+            step = 'standard'
+        elif a['furthest'] == 'withdrawn':
+            step = 'wd'
+            if a['id'] not in lab['withdrawn']:
+                sys.exit(f'{w}: withdrawn, but nist-signature-labels.json does not say who withdrew it')
+        else:
+            step = DZ_STEP.get((a['call'], a['furthest']))
+        if not step or not a['source_url'].startswith('https://'):
+            sys.exit(f'{w}: unknown call and stage {a["call"]!r} / {a["furthest"]!r}, or no https source')
+        note = a.get('nist_status_note')
+        if note and a['id'] not in lab['status_zh']:
+            sys.exit(f'{w}: its NIST status note has no Chinese text in nist-signature-labels.json')
+        team = [{'n': x['name'], 'a': affil.get((x['name'], a['id']), [])} for x in people if a['id'] in x['algorithms']]
+        if len(team) != a['submitter_count']:
+            sys.exit(f'{w}: {len(team)} people list it, submitter_count says {a["submitter_count"]}')
+        algos.append({'id': a['id'], 'name': a['name'], 'call': a['call'], 'step': step, 'std': std, 'url': a['source_url'],
+                      'note': {'en': note, 'zh': lab['status_zh'][a['id']]} if note else None,
+                      'kem': a['id'] in lab['kem_with_signature'], 'wd': lab['withdrawn'].get(a['id']), 'team': team})
+    order = ('standard', 'on3', 'r3f', 'r3a', 'on2', 'r2', 'on1', 'r1', 'wd')
+    algos.sort(key=lambda a: (order.index(a['step']), a['name'].lower()))
+    orig = sum(1 for a in P['algorithms'] if a['call'] == 'original' and 1 in a['rounds_listed'] and a['id'] not in lab['kem_with_signature'])
+    add = sum(1 for a in P['algorithms'] if a['call'] == 'additional' and 1 in a['rounds_listed'])
+    return {'counts': {'orig': orig, 'add': add, 'authors': len(people), 'std': len(lab['standards'])},
+            'algos': algos, 'checked': P['checked_at'],
+            'people': [{'n': x['name'], 'v': x.get('name_variants_in_nist_listing', []), 'a': x['affiliations'], 'g': x['algorithms']} for x in people]}
 
 
-def timeline_view(T):
-    """data/authority-timeline.json: official documents only, each with its date, agency, original title, one sentence
-    quoted from it and a link; 'next' holds dates the agencies announced themselves."""
+OF_CAT = {'standard': 'standard', 'deadline': 'deadline', 'risk-warning': 'risk'}
+
+
+def timeline_view(T, lab):
+    """data/authority-timeline.json (as researched) with data/authority-timeline-labels.json: official documents only, each
+    with its date, agency, original title, a verbatim quote, a one-line summary and the deadline years it sets;
+    'next' holds milestones the agencies announced themselves (no date is guessed)."""
     items = []
-    for i, it in enumerate(T['items']):
-        w = f'authority-timeline.json item {i}'
-        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', it.get('date', '')) or it.get('cat') not in OF_CATS or not it.get('url', '').startswith('https://') or not it.get('title'):
-            sys.exit(f'{w}: needs a date (YYYY-MM-DD), a category in {OF_CATS}, an https url and the original title')
-        items.append({'date': it['date'], 'agency': two(it['agency'], w), 'title': it['title'], 'point': two(it['point'], w),
-                      'cat': it['cat'], 'url': it['url'], 'label': two(it['label'], w) if it.get('label') else None})
-    nxt = [{'when': two(n['when'], 'authority-timeline.json next'), 'what': two(n['what'], 'authority-timeline.json next'), 'url': n.get('url')}
-           for n in T.get('next', [])]
-    return {'items': sorted(items, key=lambda x: x['date']), 'next': nxt, 'checked': T['checked']}
+    for i, e in enumerate(T['entries']):
+        w = f'authority-timeline.json entry {i} ({e.get("title", "")[:40]})'
+        if not re.fullmatch(r'\d{4}-\d{2}(-\d{2})?', e.get('date', '')) or e.get('category') not in OF_CAT or not e.get('url', '').startswith('https://'):
+            sys.exit(f'{w}: needs a date, a category in {tuple(OF_CAT)} and an https url')
+        if e['body'] not in lab['bodies']:
+            sys.exit(f'{w}: agency {e["body"]!r} has no Chinese name in authority-timeline-labels.json')
+        sched = []
+        for r in e.get('schedule', []):
+            z = lab['schedule'].get(r['category'])
+            if not z:
+                sys.exit(f'{w}: schedule row {r["category"]!r} has no Chinese text in authority-timeline-labels.json')
+            sched.append({'cat': {'en': r['category'], 'zh': z['zh']}, 'say': {'en': r['as_stated'], 'zh': z['as_stated_zh']}})
+        items.append({'date': e['date'], 'body': {'en': e['body'], 'zh': lab['bodies'][e['body']]}, 'title': e['title'], 'url': e['url'],
+                      'quote': e['quote'], 'point': {'en': e['summary_en'], 'zh': e['summary_zh'], **lab.get('summary_override', {}).get(e['url'], {})}, 'cat': OF_CAT[e['category']],
+                      'years': e.get('deadline_years', []), 'sched': sched, 'label': lab['labels'].get(e['url'])})
+    nxt = []
+    for u in T.get('upcoming', []):
+        z = lab['upcoming'].get(u['milestone'])
+        if not z:
+            sys.exit(f'authority-timeline.json upcoming {u["milestone"]!r}: no Chinese text in authority-timeline-labels.json')
+        nxt.append({'what': {'en': u['milestone'], 'zh': z['zh']}, 'when': {'en': u['timing_as_stated'], 'zh': z['timing_zh']},
+                    'key': (u.get('exact_date') or '9999')[:10], 'src': u['official_source'], 'url': u['url'], 'quote': u['quote']})
+    nxt.sort(key=lambda n: n['key'])
+    return {'items': sorted(items, key=lambda x: x['date']), 'next': nxt, 'checked': T['checked_at'],
+            'headline': lab['headline'], 'scope': lab['scope']}
 
 
 def econ_views(E, ids):
@@ -1063,7 +1098,8 @@ def main():
     args = ap.parse_args()
     EXTRA.update({k: getattr(args, k) for k in EXTRA})
     people, tl = load(EXTRA['people']), load(EXTRA['timeline'])
-    people, tl = people and people_view(people), tl and timeline_view(tl)
+    people = people and people_view(people, load(EXTRA_LABELS['people']))
+    tl = tl and timeline_view(tl, load(EXTRA_LABELS['timeline']))
     base = args.base if args.base.endswith('/') else args.base + '/'
     out = (ROOT / args.out).resolve()
 

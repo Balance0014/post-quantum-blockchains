@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # Names a Chinese page may use as they are. Case-sensitive: "PR" passes, "pr" does not.
 ALLOWED = set('''
 AI API CSV Balance Zhao Pages meme JSON JSONL HTML SVG PNG Markdown README UTC X GitHub Discussions Issues CC BY NC MIT BibTeX CFF
-NIST FIPS SP IETF RFC ISO IR CNSA NSA BSI ANSSI ETSI QR
+NIST FIPS SP IETF RFC ISO IR CNSA NSA PQC BSI ANSSI ETSI QR
 ML DSA KEM SLH FN Falcon Dilithium CRYSTALS Kyber SPHINCS SHA SHA2 SHA3 SHAKE XMSS XMSSMT MT LMS HSS LM OTS WOTS
 UOV MAYO SNOVA QR-UOV Rainbow SQIsign FAEST MQOM SDitH HAWK CROSS LESS Mirath PERK RYDE BLISS NTRU qTESLA Picnic
 ePrint Beullens Hess q Gitea SIDH SIKE
@@ -128,6 +128,12 @@ def data_names():
     for c in json.loads((ROOT / 'data/market_cap.json').read_text(encoding='utf-8'))['coins']:
         names.update(LATIN.findall(f"{c['name']} {c['symbol']}"))
 
+    # signature schemes submitted to NIST, by name
+    p = ROOT / 'data/nist-signature-people.json'
+    if p.exists():
+        for a in json.loads(p.read_text(encoding='utf-8'))['algorithms']:
+            names.update(LATIN.findall(a['name']))
+
     def walk(o, key=''):
         if isinstance(o, dict):
             for k, v in o.items():
@@ -142,7 +148,10 @@ def data_names():
                 zh_words.update(words(o))
             else:
                 en_words.update(LATIN.findall(o))
-    for f in ('chains.json', 'network.json', 'sources.json', 'release.json', 'projects.json'):
+    for f in ('chains.json', 'network.json', 'sources.json', 'release.json', 'projects.json',
+              # the reference pages: NIST's signature submissions, official documents and their Chinese labels
+              'nist-signature-people.json', 'nist-signature-labels.json', 'authority-timeline.json', 'authority-timeline-labels.json',
+              'token-economics.json'):
         p = ROOT / 'data' / f
         if p.exists():
             walk(json.loads(p.read_text(encoding='utf-8')))
