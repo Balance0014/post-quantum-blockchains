@@ -160,7 +160,7 @@ const UI = {
     at_m_h: "Method", at_m1h: "What is counted",
     at_m1: (d) => `Posts on X that match the query below, reposts left out, counted per day by X’s official full-archive counts from ${d}; after that, X’s counts for the last 7 days are merged in every two days. Weeks start on Monday.`,
     at_m2h: "Languages", at_m2: "English is X’s `lang:en` and Chinese is `lang:zh`; other languages are all posts minus English minus Chinese.",
-    at_m3h: "Left out", at_m4h: "Checked by hand", at_m4: (d, n, s, k) => `on ${d} we read ${n} posts (${s}): ${k} were on topic`, at_mch: "Cleaning",
+    at_m3h: "Left out", at_mch: "Cleaning",
     at_m8h: "Headline numbers",
     at_m8: (d) => `The sentence and the four numbers at the top use the last 7 days in the data (to ${d}), not a calendar week, so they move whenever new counts come in. They compare those 7 days with the 7 days before; with the average of the last 52 complete, unflagged weeks; and with every complete, unflagged week since 2018 (rank = 1 + the number of weeks with more posts).`,
     at_m5h: "Peaks and rank",
@@ -450,7 +450,7 @@ const UI = {
     at_m_h: "方法", at_m1h: "统计什么",
     at_m1: (d) => `X 上符合下面查询条件的帖子，不含转帖，用 X 官方全量计数接口从 ${d} 起逐日统计；之后每 2 天并入 X 官方最近 7 天的计数。每周从周一算起。`,
     at_m2h: "语言划分", at_m2: "英文是 X 的 `lang:en`，中文是 `lang:zh`；其他语言 = 全部 − 英文 − 中文。",
-    at_m3h: "排除", at_m4h: "人工抽检", at_m4: (d, n, s, k) => `${d} 抽读 ${n} 条（${s}），${k} 条切题`, at_mch: "清洗",
+    at_m3h: "排除", at_mch: "清洗",
     at_m8h: "顶部的数",
     at_m8: (d) => `一句话和 4 个数都用数据里最近的 7 天（截至 ${d}），不是日历周，每次并入新计数都会更新：和前 7 天比；和最近 52 个完整、未标注的周的平均比；和 2018 年以来每个完整、未标注的周比（排名 = 比它多的周数 + 1）。`,
     at_m5h: "高峰和排名",
@@ -2780,7 +2780,7 @@ function renderAttention() {
       <p><b>${esc(L("at_m2h"))}</b>${SEP(L("at_m2h"))}${codeify(L("at_m2"))}</p>
       ${M.excluded ? `<p><b>${esc(L("at_m3h"))}</b>${SEP(L("at_m3h"))}${list(M.excluded.map(codeify))}${lang === "zh" ? "。" : "."}</p>` : ""}
       ${A.cleaning ? `<p><b>${esc(L("at_mch"))}</b>${SEP(L("at_mch"))}${esc(A.cleaning)}</p>` : ""}
-      ${M.sample_checks ? `<p><b>${esc(L("at_m4h"))}</b>${SEP(L("at_m4h"))}${esc(M.sample_checks.map((s) => L("at_m4")(fmtDate(s.date), s.n, s.scope, s.on_topic)).join(lang === "zh" ? "；" : "; "))}${lang === "zh" ? "。" : "."}</p>` : ""}
+      ${M.spot_check ? `<p>${esc(M.spot_check)}</p>` : ""}
       <p><b>${esc(L("at_m5h"))}</b>${SEP(L("at_m5h"))}${esc(L("at_m5")(R.peak_ratio, N0(R.peak_min)))}</p>
       ${M.limits ? `<p><b>${esc(L("at_m6h"))}</b></p><ul>${M.limits.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
       <p><b>${esc(L("at_m7h"))}</b>${SEP(L("at_m7h"))}<a href="${D.base}data/attention/query.txt">query.txt</a></p><pre class="mono att-q" translate="no">${esc(A.query)}</pre>${A.query_note ? `<p>${esc(A.query_note)}</p>` : ""}</section>

@@ -943,8 +943,6 @@ def attention_view(views):
     other = [dict(x, week_complete=wk[x['week']]['complete'] if x['week'] in wk else None) for x in evs if x['week'] not in attached]
     top = [v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade']
     meth = load('data/attention/method.json', None) or {}
-    if not meth.get('show_sample_checks'):
-        meth = {k: v for k, v in meth.items() if k != 'sample_checks'}  # kept in the file for later, not shown yet
     return {'weeks': [[w['week'], w['en'], w['zh'], w['other'], w['ratio'], int(w['complete']), w['flag'] and w['week']] for w in weeks],
             'last7': {**AT.last7(daily['days'], weeks), **summ['last7']}, 'days_in_last': sum(1 for x in daily['days'] if AT.monday(x['date']) == weeks[-1]['week']),
             'growth': round(last52 / y2023, 1) if y2023 else None, 'last52': last52, 'y2023': y2023,

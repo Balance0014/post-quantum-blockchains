@@ -1,26 +1,9 @@
 {
- "about": "Method notes shown at the foot of /attention/. sample_checks: posts read by hand to see whether they are on topic; shown only when show_sample_checks is true (off until the checks are redone with the current query).",
- "show_sample_checks": false,
- "sample_checks": [
-  {
-   "date": "2026-12-02",
-   "scope": {
-    "en": "all languages",
-    "zh": "全部语言"
-   },
-   "n": 30,
-   "on_topic": 27
-  },
-  {
-   "date": "2026-12-02",
-   "scope": {
-    "en": "Chinese",
-    "zh": "中文"
-   },
-   "n": 20,
-   "on_topic": 13
-  }
- ],
+ "about": "Method notes shown at the foot of /attention/. spot_check: posts read by hand to see whether they are on topic, as one sentence per language.",
+ "spot_check": {
+  "en": "Spot check, 2 Dec 2026: of 30 posts drawn evenly over the last 7 days, 25 were about the quantum threat to crypto or post-quantum cryptography and 5 were promotion or mentioned quantum only in passing; of 20 Chinese-language posts, 15 were on topic.",
+  "zh": "抽检（2026-12-02）：最近 7 天按时间均匀抽 30 条，25 条在谈量子对加密货币的威胁或抗量子密码，5 条是推广或只是顺带提到量子；中文帖抽 20 条，15 条切题。"
+ },
  "excluded": [
   {
    "en": "reposts",
