@@ -1,0 +1,51 @@
+name: Live site check
+# Every day at 06:30 UTC, and on demand: opens the PUBLISHED site in a real browser (tests/e2e/live.spec.js, English, desktop)
+# and does what a visitor does: check a coin, open its page, open the attention page, open the citation popover. Then
+# scripts/smoke_live.py checks that the pages and the data file answer and carry one data version.
+# When it fails, .github/workflows/ops-alert.yml opens (or updates) an issue labelled "ops"; the next green run closes it.
+on:
+  schedule:
+    - cron: '30 6 * * *'
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: 'Site address to check (default: the published site)'
+        required: false
+        default: 'https://balance0014.github.io/post-quantum-blockchains/'
+permissions:
+  contents: read
+concurrency:
+  group: live-smoke
+  cancel-in-progress: false
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      BASE_URL: ${{ inputs.base_url || 'https://balance0014.github.io/post-quantum-blockchains/' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pages and data answer, with one data version
+        run: python3 -B scripts/smoke_live.py "$BASE_URL"
+      - name: Install Playwright and Chromium
+        working-directory: tests/e2e
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Check a coin, a chain page, the attention page and the citation popover in a browser
+        working-directory: tests/e2e
+        run: npx playwright test --project=en-desktop --retries=2
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-check-report
+          path: |
+            tests/e2e/report
+            tests/e2e/test-results
+          retention-days: 7

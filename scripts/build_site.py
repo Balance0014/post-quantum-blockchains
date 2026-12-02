@@ -11,6 +11,7 @@ runs it once in Node (scripts/site/prerender.js) so the HTML is complete before 
 Usage: python3 scripts/build_site.py [--out _site] [--base /post-quantum-blockchains/]
 """
 import argparse
+import base64
 import embeds
 import schema_check
 from rank import TOP_N
@@ -42,6 +43,28 @@ REPO = 'https://github.com/Balance0014/post-quantum-blockchains'
 CF_BEACON = ("<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
              "data-cf-beacon='{\"token\": \"864a6a5a690f49be899d62178ee9ff52\"}'></script><!-- End Cloudflare Web Analytics -->")
 ORIGIN = 'https://balance0014.github.io'
+
+
+def csp_meta(page, analytics):
+    """A <meta> Content-Security-Policy for one built page: it allows exactly what the page loads. Own files; the two Google Fonts
+    hosts; inline styles (the first screen's rules, and style="" values the pages set); the page's own inline scripts and inline
+    event handlers, each by its SHA-256 hash, so no other inline script can run; and, with --analytics, the Cloudflare Web
+    Analytics script and its beacon address. (A meta policy cannot set frame-ancestors; GitHub Pages sends no headers.)"""
+    def h(text):
+        return "'sha256-" + base64.b64encode(hashlib.sha256(text.encode('utf-8')).digest()).decode() + "'"
+    blocks = [m.group(2) for m in re.finditer(r'<script(?![^>]*\bsrc=)([^>]*)>(.*?)</script>', page, re.S) if 'ld+json' not in m.group(1)]
+    attrs = [html.unescape(m.group(1)) for m in re.finditer(r'\son(?:load|error|click|change|input|submit)="([^"]*)"', page)]
+    scripts = ["'self'", "'unsafe-hashes'" if attrs else '', *sorted({h(b) for b in blocks} | {h(a) for a in attrs}),
+               'https://static.cloudflareinsights.com' if analytics else '']
+    rules = [("default-src", "'none'"), ("script-src", ' '.join(x for x in scripts if x)),
+             ("style-src", "'self' 'unsafe-inline' https://fonts.googleapis.com"), ("font-src", "https://fonts.gstatic.com"),
+             ("img-src", "'self' data: blob:"), ("connect-src", "'self' https://cloudflareinsights.com" if analytics else "'self'"),
+             ("manifest-src", "'self'"), ("base-uri", "'self'"), ("form-action", "'self'"), ("object-src", "'none'")]
+    return '<meta http-equiv="Content-Security-Policy" content="' + '; '.join(f'{k} {v}' for k, v in rules) + '">'
+
+
+def add_csp(page, analytics):
+    return page.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + csp_meta(page, analytics), 1)
 PUBLIC_BASE = '/post-quantum-blockchains/'  # where the public site is served; data files link to the site at ORIGIN + PUBLIC_BASE
 
 CHIPS = {
@@ -1795,7 +1818,9 @@ def main():
         home = dict(common, page='home', xs=xs, head=head, att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views], months=months, events=events)
         ld = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': t['brand'],
               'description': t['home_desc'].format(n=len(views)), 'url': ORIGIN + path_for(lang, ''),
-              'isAccessibleForFree': True, 'license': embeds.DATA_LICENSE['url'], 'dateModified': checked,
+              'inLanguage': 'zh-Hans' if lang == 'zh' else 'en', 'isAccessibleForFree': True, 'license': embeds.DATA_LICENSE['url'],
+              'creator': {'@type': 'Person', 'name': embeds.AUTHOR, 'alternateName': embeds.HANDLE, 'url': embeds.AUTHOR_URL},
+              'dateModified': release['date'],
               'distribution': [{'@type': 'DataDownload', 'encodingFormat': enc, 'contentUrl': ORIGIN + base + 'data/' + f}
                                for f, enc in (('chains.csv', 'text/csv'), ('chains.json', 'application/json'), ('network.json', 'application/json'))]}
         pages.append((lang, '', home, t['home_title'], t['home_desc'].format(n=len(views)), ld))
@@ -1863,7 +1888,13 @@ def main():
             pages.append((lang, 'verify/', dict(common, page='verify', chains=[], archs=[dict(x, files=a['files']) for x, a in zip(arch_list, archs)]),
                           t['vf_title'] + t['title_tail'], t['vf_desc'], None))
         pick = [{'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name'], 'ticker': v['ticker'], 'stage': v['stage'], 'rank': v['rank']} for v in views]
-        pages.append((lang, 'data/', dict(common, page='data', chains=[], pick=pick, origin=ORIGIN), t['data_title'], t['data_desc'], None))
+        ld = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': t['brand'], 'description': t['data_desc'], 'url': ORIGIN + path_for(lang, 'data/'),
+              'inLanguage': 'zh-Hans' if lang == 'zh' else 'en', 'isAccessibleForFree': True, 'license': embeds.DATA_LICENSE['url'],
+              'creator': {'@type': 'Person', 'name': embeds.AUTHOR, 'alternateName': embeds.HANDLE, 'url': embeds.AUTHOR_URL},
+              'dateModified': release['date'],
+              'distribution': [{'@type': 'DataDownload', 'encodingFormat': enc, 'contentUrl': ORIGIN + base + 'data/' + f}
+                               for f, enc in (('chains.csv', 'text/csv'), ('chains.json', 'application/json'))]}
+        pages.append((lang, 'data/', dict(common, page='data', chains=[], pick=pick, origin=ORIGIN), t['data_title'], t['data_desc'], ld))
         pages.append((lang, 'x/', dict(common, page='x', chains=[], names=names, xs=xs,
                                        xposts=[dict(t, summary=one_lang(t['summary'], lang), relation=one_lang(t['relation'], lang)) for t in xposts]),
                       t['x_title'], t['x_desc'], None))
@@ -1983,6 +2014,7 @@ def main():
         css = (f'<style>{crit}</style><link rel="preload" href="{sheet}" as="style" onload="this.onload=null;this.rel=\'stylesheet\'">'
                f'<noscript><link rel="stylesheet" href="{sheet}"></noscript>')
         page = page.replace('\x00css\x00', css)
+        page = add_csp(page, args.analytics)
         dest = out / ('zh' if lang == 'zh' else '') / rel / 'index.html'
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(page, encoding='utf-8')
@@ -2032,6 +2064,8 @@ def main():
         # chain, any match opens the table filtered by it, and no match says so here with the closest names, as the home page does
         + '<script>(function(){var C=' + nf_data + ',X=' + nf_text + ',B=' + json.dumps(base) + ';' + NF_JS + '})()</script>'
         + (CF_BEACON if args.analytics else '') + '</body></html>\n', encoding='utf-8')
+    nf404 = out / '404.html'
+    nf404.write_text(add_csp(nf404.read_text(encoding='utf-8'), args.analytics), encoding='utf-8')
 
     # sitemap with language alternates
     urls = []
