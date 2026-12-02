@@ -73,7 +73,8 @@ def card_svg(v, names, lang, checked):
     nm = v['zh_name'] if zh and v.get('zh_name') else v['name']
     s = v['stage']
     stage_line = f'第 {s} 档（最高 5 档）：{names[s]}' if zh else f'Stage {s} of 5: {names[s]}'
-    date_line = f'核对于 {checked}' if zh else f'Checked {checked}'
+    # the chain's own sources-checked date, the same one its page and share card give (not the site-wide data date)
+    date_line = f'出处核对于 {v["reviewed"]}' if zh else f'Sources checked {v["reviewed"]}'
     brand = SITE_ZH if zh else SITE_EN
     credit = CREDIT_ZH if zh else CREDIT_EN
     label = f'{nm}，{stage_line}。{date_line}。{credit}' if zh else f'{nm}, {stage_line}. {date_line}. {credit}'
