@@ -1005,6 +1005,7 @@ footer.site{contain-intrinsic-size:auto 540px}
 .fixrow{display:grid;gap:var(--sp-3);max-width:820px}
 .fixrow .subbox{margin-top:0}
 .check-x{flex-basis:100%;margin:0;font-size:var(--t-sm);color:var(--ink-2)}
+.check-x,.check-l{overflow-wrap:anywhere} /* a long word typed into the search is broken, not pushed past the screen edge */
 /* NIST status colours on the algorithm map; dashed = variant or version not reviewed */
 .n-fips{--ssc:var(--ss-std)}.n-draft{--ssc:var(--ss-sel)}.n-sp800208{--ssc:var(--ss-hash)}.n-round3{--ssc:var(--nist-r3)}.n-dropped{--ssc:var(--nist-dropped)}.n-broken{--ssc:var(--ss-broken)}.n-notnist{--ssc:var(--ss-custom)}
 .keys i.ssw[class*="n-"]{background:var(--ssc)}

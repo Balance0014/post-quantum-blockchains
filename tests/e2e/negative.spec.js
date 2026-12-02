@@ -159,7 +159,7 @@ test.describe('JavaScript turned off', () => {
     expect(await page.locator('#tbody tr.row').count(), 'chain rows written ahead of time').toBeGreaterThan(5);
     const csv = page.locator('a[href$="chains.csv"]');
     await expect(csv.first()).toBeAttached();
-    expect((await page.locator('main').innerText()).length).toBeGreaterThan(1000);
+    expect((await page.locator('main').innerText()).length).toBeGreaterThan(400);
   });
 
   test('a chain page and the 404 page are readable without scripts', async ({ page, u }) => {

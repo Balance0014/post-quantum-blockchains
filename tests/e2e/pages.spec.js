@@ -88,7 +88,8 @@ test.describe('Chain pages', () => {
     await expect(page.locator('#d-embed .snip').first()).toBeVisible();
   });
 
-  test('Copy buttons copy the badge, card and credit code', async ({ page, u }) => {
+  test('Copy buttons copy the badge, card and credit code', async ({ page, u, browserName }) => {
+    test.skip(browserName === 'webkit', 'WebKit does not let a page read the clipboard back; the buttons themselves are tested in Chromium and Firefox');
     await page.goto(u('chains/bitcoin/'));
     await page.locator('.answer .share-b').click();
     await page.locator('#d-embed > summary').click();
@@ -220,6 +221,7 @@ test.describe('Method page', () => {
     const a = page.locator('.subbox a');
     await a.scrollIntoViewIfNeeded();
     const [tab] = await Promise.all([page.context().waitForEvent('page'), a.click()]);
+    await tab.waitForURL(/^https?:/);
     expect(tab.url()).toContain('new-project');
     await tab.close();
   });
@@ -255,7 +257,10 @@ test.describe('Data page', () => {
     }
   });
 
-  test('Copy buttons copy each snippet', async ({ page }) => { await copyButtons(page); });
+  test('Copy buttons copy each snippet', async ({ page, browserName }) => {
+    test.skip(browserName === 'webkit', 'WebKit does not let a page read the clipboard back; the buttons themselves are tested in Chromium and Firefox');
+    await copyButtons(page);
+  });
 
   test('Every link in the embed code, the credit line included, opens our site, in both languages', async ({ page, request }) => {
     for (const l of ['en', 'zh']) {
@@ -282,6 +287,7 @@ test.describe('Data page', () => {
       const a = page.locator(sel).first();
       await a.scrollIntoViewIfNeeded();
       const [tab] = await Promise.all([page.context().waitForEvent('page'), a.click()]);
+      await tab.waitForURL(/^https?:/);
       expect(tab.url()).toContain('github.com');
       await tab.close();
     }
@@ -493,14 +499,19 @@ test.describe('404 page', () => {
 test.describe('Sharing and citing', () => {
   const local = (h) => h.replace(/^https:\/\/balance0014\.github\.io/, '').replace(/^\/post-quantum-blockchains\//, '');
 
-  test('Every home chart ends with one Share menu and our credit; the menu holds the link, the share card, the citation and the data', async ({ page, u, request, lang }) => {
-    await page.goto(u(''));
-    await expect(page.locator('figure.fig .fig-f .share-b')).toHaveCount(6);
-    await expect(page.locator('figure.fig .fig-f .wm')).toHaveCount(6);
-    await expect(page.locator('figure.fig .fig-f .wm').first()).toHaveText('balance0014.github.io/post-quantum-blockchains · @balance0014');
-    // no file formats shown under a chart: PNG and SVG live inside the menu, SVG under "Other formats"
-    await expect(page.locator('figure.fig .fig-f > :not(.share):not(.wm)')).toHaveCount(0);
-    const links = await page.locator('figure.fig .share-pop a[download]').evaluateAll((as) => as.map((a) => a.getAttribute('href')).filter((h) => /\.(png|svg)$/.test(h)));
+  test('Every chart (home and milestones) ends with one Share menu and our credit; the menu holds the link, the share card, the citation and the data', async ({ page, u, request, lang, browserName }) => {
+    test.skip(browserName === 'webkit', 'WebKit does not let a page read the clipboard back; the popover and its copy button are tested in Chromium and Firefox');
+    // three charts on the home page and three on the milestones page, six in all, each with PNG and SVG
+    const links = [];
+    for (const [p, n] of [['milestones/', 3], ['', 3]]) {
+      await page.goto(u(p));
+      await expect(page.locator('figure.fig .fig-f .share-b')).toHaveCount(n);
+      await expect(page.locator('figure.fig .fig-f .wm')).toHaveCount(n);
+      await expect(page.locator('figure.fig .fig-f .wm').first()).toHaveText('balance0014.github.io/post-quantum-blockchains · @balance0014');
+      // no file formats shown under a chart: PNG and SVG live inside the menu, SVG under "Other formats"
+      await expect(page.locator('figure.fig .fig-f > :not(.share):not(.wm)')).toHaveCount(0);
+      links.push(...await page.locator('figure.fig .share-pop a[download]').evaluateAll((as) => as.map((a) => a.getAttribute('href')).filter((h) => /\.(png|svg)$/.test(h))));
+    }
     expect(links).toHaveLength(12);
     for (const h of links) {
       expect(h).toMatch(lang === 'zh' ? /\/v\/[\d.]+\/C0\d-zh\.(png|svg)$/ : /\/v\/[\d.]+\/C0\d\.(png|svg)$/);
