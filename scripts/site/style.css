@@ -1542,6 +1542,15 @@ section.arch-i{margin-block:var(--sp-6)}
 .of-mean li{position:relative;padding-left:30px;line-height:1.55;counter-increment:m}
 .of-mean li::before{content:counter(m);position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:var(--sunk);color:var(--ink-2);font:600 12px/20px var(--f-mono);text-align:center}
 .of-mean-a{font-weight:600}
+details.att-fold{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);min-width:0}
+details.att-fold > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-3) var(--sp-4);min-height:44px;font-weight:600}
+details.att-fold > summary::-webkit-details-marker{display:none}
+details.att-fold > summary h2{margin:0}
+details.att-fold > summary .chev{transition:transform var(--ease)}
+details.att-fold[open] > summary .chev{transform:rotate(180deg)}
+.att-fold-b{padding:0 var(--sp-4) var(--sp-4);display:grid;gap:var(--sp-3);min-width:0}
+details.att-m{border:0;background:none}
+details.att-m > summary,details.att-m .att-fold-b{padding-inline:0}
 details.of-all{margin-top:var(--sp-6);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
 details.of-all > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-3) var(--sp-4);min-height:44px}
 details.of-all > summary::-webkit-details-marker{display:none}
