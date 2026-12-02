@@ -112,11 +112,13 @@ test.describe('Chain pages', () => {
     }
   });
 
-  test('"X discussion" is left out when there is nothing to show', async ({ page, u, request }) => {
+  test('"X discussion" with nothing recorded says so in one line and lists no posts', async ({ page, u, request }) => {
     const all = await (await request.get('data/chains.json')).json();
     const quiet = all.chains.find((c) => !(c.x_talk || []).length && !c.no_team);
     await page.goto(u(`chains/${quiet.id}/`));
-    await expect(page.locator('.xtalk')).toHaveCount(0);
+    await expect(page.locator('.xtalk')).toHaveCount(1);
+    await expect(page.locator('.xtalk.xnone p')).toHaveCount(1);
+    await expect(page.locator('.xtalk .xl li')).toHaveCount(0);
   });
 
   test('A project with no company: a neutral tag by the name, and a note instead of posts on X', async ({ page, u, lang, request }) => {
@@ -290,7 +292,7 @@ test.describe('Discussion on X', () => {
   test('Home: the X card counts what the data holds and opens the X page', async ({ page, u, request }) => {
     const w = await xWindow(request);
     await page.goto(u(''));
-    const card = page.locator('.kpis .kpi.xk');
+    const card = page.locator('.kpis .kpi.xk:not(.attk)'); // the attention card shares the card style
     // the figure is the number of posts; the line under it names how many chains they come from, and the scope is every chain
     await expect(card.locator('.v [data-n]')).toHaveText(String(w.posts.length));
     await expect(card.locator('.l')).toContainText(String(w.chains));
@@ -387,6 +389,7 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     test.skip(r.status() === 404, 'data/authority-timeline.json not published yet, so the page is not built');
     await page.goto(u('official/'));
     await expect(page.locator('.of-today')).toBeAttached();
+    await page.locator('details.of-all > summary').click(); // the full timeline sits in "All sources", closed at first
     const n = page.locator('.of-n').last();
     await n.scrollIntoViewIfNeeded();
     await n.click();
@@ -433,17 +436,24 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
 });
 
 test.describe('404 page', () => {
-  test('A missing address shows the 404 page in its language, and its search opens the table', async ({ page, lang, u }) => {
+  test('A missing address shows the 404 page in its language, and its search opens the table or the chain', async ({ page, lang, u }) => {
     const r = await page.goto(u('chains/no-such-chain/'));
     await expect(page.locator(`#nfq-${lang === 'zh' ? 'en' : 'zh'}`)).toBeHidden();
     expect(r.status()).toBe(404);
     const form = page.locator(`#nfq-${lang}`);
     await expect(form).toBeVisible();
     await expect(form).toHaveValue('no such chain');
-    await form.fill('bitcoin');
+    // a word that matches several chains opens the table filtered by it
+    await form.fill('dilithium');
     await form.press('Enter');
-    await page.waitForURL(/#chains\?q=bitcoin$/);
-    await expect(page.locator('#tbody tr.row[data-id="bitcoin"]')).toBeVisible();
+    await page.waitForURL(/#chains\?q=dilithium$/);
+    await expect(page.locator('#tbody tr.row').first()).toBeVisible();
+    expect(page.url().includes('/zh/')).toBe(lang === 'zh');
+    // an exact chain name opens that chain's page
+    await page.goto(u('chains/no-such-chain/'));
+    await page.locator(`#nfq-${lang}`).fill('bitcoin');
+    await page.locator(`#nfq-${lang}`).press('Enter');
+    await page.waitForURL(/chains\/bitcoin\/$/);
     expect(page.url().includes('/zh/')).toBe(lang === 'zh');
   });
 
@@ -468,6 +478,8 @@ test.describe('Sharing and citing', () => {
       expect(h).toMatch(lang === 'zh' ? /\/v\/[\d.]+\/C0\d-zh\.(png|svg)$/ : /\/v\/[\d.]+\/C0\d\.(png|svg)$/);
       expect((await request.get(local(h))).status(), h).toBe(200);
     }
+    const fold = page.locator('#fig-stages .mf-b[aria-expanded="false"]'); // phones show the chart folded at first
+    if (await fold.isVisible()) await fold.click();
     const b = page.locator('#fig-stages .cite-b');
     await b.scrollIntoViewIfNeeded();
     await b.click();
@@ -475,8 +487,8 @@ test.describe('Sharing and citing', () => {
     await expect(pop).toBeVisible();
     await expect(pop.locator('pre')).toHaveCount(3);
     await expect(pop.locator('#cp-0')).toHaveText(lang === 'zh'
-      ? /^数据：抗量子区块链进度表（balance0014\.github\.io\/post-quantum-blockchains\/zh\/#fig-stages），核对于 \S+，数据版本 v[\d.]+。$/
-      : /^Data: Post-Quantum Blockchains \(balance0014\.github\.io\/post-quantum-blockchains\/#fig-stages\), checked .+, data version v[\d.]+\.$/);
+      ? /^数据来源：抗量子区块链进度表（balance0014\.github\.io\/post-quantum-blockchains\/zh\/#fig-stages） · github\.com\/Balance0014\/post-quantum-blockchains · 作者 @balance0014（x\.com\/balance0014），核对于 \S+，数据版本 v[\d.]+。$/
+      : /^Data: Post-Quantum Blockchains \(balance0014\.github\.io\/post-quantum-blockchains\/#fig-stages\) · github\.com\/Balance0014\/post-quantum-blockchains · by @balance0014 \(x\.com\/balance0014\), checked .+, data version v[\d.]+\.$/);
     await expect(pop.locator('#cp-1')).toHaveText(/^Zhao, B\. \(\d{4}\)\. Post-Quantum Blockchains \(data version v[\d.]+\) \[Data set\]\. Retrieved .+, from https:\/\//);
     await pop.locator('[data-cp="2"]').click();
     expect(await clip(page)).toMatch(/^@misc\{pqblockchains\d{4}, author = \{Zhao, Balance\}, title = \{Post-Quantum Blockchains\}/);

@@ -96,7 +96,10 @@ var exact=C.filter(function(c){return c.k.indexOf(n)>=0})[0];if(exact){location.
 if(C.some(function(c){return dist(c,n)!==Infinity||c.h.indexOf(n)>=0})){location.href=home+"#chains?q="+encodeURIComponent(q.slice(0,80));return}
 r.appendChild(el("b",null,T.nf_none.replace("{q}",q.slice(0,40))));r.appendChild(document.createTextNode(" "));
 if(PQ.test(q)){var s=el("span","dym"),a=el("a",null,T.nf_native+" →");a.href=home+"#chains?cat=native";s.appendChild(a);r.appendChild(s)}else dym(r,suggest(n));
-r.appendChild(document.createTextNode(" "+T.nf_hint))})})
+r.appendChild(document.createTextNode(" "+T.nf_hint));
+/* tokens on another chain follow that chain */
+var tk=el("span","tok"),U=["ethereum","solana","bnb-chain"];T.nf_tok.forEach(function(w,i){if(i%2){var a=el("a",null,w);a.href=home+"chains/"+U[(i-1)/2]+"/";tk.appendChild(a)}
+else tk.appendChild(document.createTextNode(w))});r.appendChild(tk)})})
 """
 
 
@@ -352,6 +355,7 @@ TEXT = {
            'nf_title': 'Page not found · Post-Quantum Blockchains', 'nf_h': 'This page does not exist.', 'nf_p': 'The link may be old, or the chain may be listed under another name. Search the table or start from the overview.',
            'nf_search': 'Search chains, schemes or tickers', 'nf_go': 'Search', 'nf_all': 'All chains', 'nf_method': 'How we rate',
            'nf_none': 'No chain matches “{q}”.', 'nf_dym': 'Did you mean: ', 'nf_native': 'See the post-quantum native chains', 'nf_hint': 'Try the English name or the ticker (such as BTC or ETH).',
+           'nf_tok': ['Tokens issued on another chain (ERC-20, SPL, BEP-20) follow that chain: see ', 'Ethereum', ', ', 'Solana', ' or ', 'BNB Chain', '.'],
            'about_title': 'About · Post-Quantum Blockchains',
            'about_desc': 'Who builds and reviews the tracker, how chains are rated, how it is funded, what the author discloses and how to reach us.',
            'disc_title': 'Disclaimer · Post-Quantum Blockchains',
@@ -359,7 +363,7 @@ TEXT = {
            'dz_title_t': 'Who designed the post-quantum signature schemes · Post-Quantum Blockchains',
            'dz_desc': 'Look up a name in NIST\'s public record of post-quantum signature submissions: the standards and their author teams, and every other submission by how far it got.',
            'of_title_t': 'Official post-quantum timeline · Post-Quantum Blockchains',
-           'of_desc': 'NIST plans to disallow ECDSA-type signatures, the kind Bitcoin and Ethereum use, in US government systems after 2035. Each country\'s deadlines, with the original sentence and a link.'},
+           'of_desc': 'NIST\'s final transition plan (IR 8547) disallows ECDSA-type signatures in US federal systems after 2035. Each country\'s deadlines, with the original sentence and a link.'},
     'zh': {'brand': '抗量子区块链进度表', 'title_tail': ' · 抗量子区块链进度表', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'gh': '数据在 GitHub', 'check': '查一个币', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
            'home_title': '抗量子区块链进度表：哪些链已经能用抗量子签名',
            'home_desc': '比特币能抗量子吗？逐条核对出处的抗量子进度表，覆盖需要升级的链（含 CoinGecko 前 200 里的）和原生抗量子链，收录 {n} 条，每条评 0 到 5 档；网络数据每周巡查，出处每月重核。',
@@ -384,6 +388,7 @@ TEXT = {
            'nf_title': '页面不存在 · 抗量子区块链进度表', 'nf_h': '这个页面不存在。', 'nf_p': '链接可能已经过时，或者这条链用的是另一个名字。可以在表格里搜索，或者从总览开始。',
            'nf_search': '搜索链、签名方案或代码', 'nf_go': '搜索', 'nf_all': '全部链', 'nf_method': '评档方法',
            'nf_none': '没有找到「{q}」。', 'nf_dym': '你是不是要找：', 'nf_native': '看原生抗量子链', 'nf_hint': '试试英文名、代号（如 BTC、ETH），或中文名的拼音（如狗狗币打 gougoubi 或 ggb）。',
+           'nf_tok': ['发在别的链上的代币（ERC-20、SPL、BEP-20）跟着所在的链走：看', '以太坊', '、', 'Solana', ' 或 ', 'BNB Chain', '。'],
            'about_title': '关于我们 · 抗量子区块链进度表',
            'about_desc': '谁在做、谁在复核这份进度表，怎么评档，资金从哪来，作者的利益披露，以及怎么联系我们。',
            'disc_title': '免责声明 · 抗量子区块链进度表',
@@ -391,7 +396,7 @@ TEXT = {
            'dz_title_t': '抗量子签名算法是谁设计的 · 抗量子区块链进度表',
            'dz_desc': '在 NIST 后量子签名提交的公开记录里查一个名字：已成标准的算法和作者团队，以及其他每一份提交走到了哪一步。',
            'of_title_t': '官方抗量子时间线 · 抗量子区块链进度表',
-           'of_desc': '美国 NIST 定稿：ECDSA 这类签名（比特币、以太坊用的就是）2035 年后在美国政府系统里禁用。各国的迁移期限，每条附原文一句话和链接。'},
+           'of_desc': 'NIST 定稿的迁移计划（IR 8547）规定：2035 年后美国联邦系统禁用 ECDSA 这类签名。各国的迁移期限，每条附原文一句话和链接。'},
 }
 
 
@@ -643,7 +648,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'no_team': bool(c.get('no_team')), 'no_team_note': c.get('no_team_note'), 'x_c7': c.get('x_community_7d'), 'x_c7_to': ((c.get('x_community_7d_window') or {}).get('end') or '')[:10] or None,
         'basis_src': bsrc, 'basis_grade': bgrade,
         'since': since,
-        'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': bool(HYBRID.search(c['algo']['en'])),
+        'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'flab': c.get('flag_label') or {}, 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': bool(HYBRID.search(c['algo']['en'])),
         'cov': COVERAGE.get(c['stage'], 'none'), 'mig': field(c, 'migration'), 'audit': field(c, 'audit'), 'expo': field(c, 'exposure'),
         'prog': progress(c, checked), 'scope': 'top' if rank is not None else 'other',
         'design': 'native' if c['kind'] == 'native' else ('upgraded' if c['stage'] >= 3 else 'notyet'), 'netw': 'mainnet' if c['network_status'] == 'mainnet' else 'testnet',
@@ -1116,6 +1121,8 @@ def home_view(v, lang):
         h['slab'] = v['slab']
     if v['snote']:
         h['snote'] = v['snote']
+    if v['flab']:
+        h['flab'] = v['flab']
     h['level'] = v['ap']['level']
     h['reviewed'] = v['reviewed']
     h['level_open'] = v['ap'].get('open') or []
@@ -1661,7 +1668,9 @@ def headline(views, checked):
             # for "How the home page numbers are counted" on the method page
             'big': [dict(nm(v), stage=v['stage']) for v in sorted((v for v in top if v['rank'] <= 2), key=lambda v: v['rank'])],
             'dated': sum(1 for v in use if v['since']), 'nat_mig': sum(1 for v in views if v['mig'] and v['mig']['value'] == 'native'),
-            'not_nat': [nm(v) for v in use if v['stage'] == 5 and not (v['mig'] and v['mig']['value'] == 'native')]}
+            'not_nat': [nm(v) for v in use if v['stage'] == 5 and not (v['mig'] and v['mig']['value'] == 'native')],
+            # and the other way round: migration-native chains that are not on mainnet yet, so not counted as default
+            'nat_extra': [nm(v) for v in views if v['stage'] != 5 and v['category'] == 'pre_mainnet' and v['mig'] and v['mig']['value'] == 'native']}
 
 
 def main():
@@ -1956,7 +1965,7 @@ def main():
                                              f"{v['zh_name']} {v['ticker']}" if v['zh_name'] else None, *v['aliases'], *v['pinyin']] if x],
                            'h': '|'.join([v['algo'].get('en', ''), v['algo'].get('zh', ''), *[f"{CHIPS[k]['en']} {CHIPS[k]['zh']}" for k in v['chips']],
                                           *[FAM_WORDS.get(f, '') for f in v['fam']]])} for v in views], ensure_ascii=False).replace('</', '<\\/')
-    nf_text = json.dumps({l: {k: TEXT[l][k] for k in ('nf_none', 'nf_dym', 'nf_native', 'nf_hint')} for l in ('en', 'zh')}, ensure_ascii=False)
+    nf_text = json.dumps({l: {k: TEXT[l][k] for k in ('nf_none', 'nf_dym', 'nf_native', 'nf_hint', 'nf_tok')} for l in ('en', 'zh')}, ensure_ascii=False)
     t = TEXT['en']
     (out / '404.html').write_text(
         '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
