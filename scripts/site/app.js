@@ -1543,6 +1543,7 @@ function initCheckList() {
 /* phones: the filters and the legend open in a sheet from the bottom of the screen; Escape, the backdrop, × or "Show N" close it */
 function initSheet() {
   const btn = document.getElementById("fopen"), sh = document.getElementById("fsheet"), bg = document.getElementById("fsbg");
+  if (!btn || !sh || !bg) return; // a page cached before the sheet existed: the filters still work inline
   const phone = matchMedia("(max-width:640px)");
   const close = (refocus) => {
     if (!sh.classList.contains("open")) return;

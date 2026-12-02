@@ -108,6 +108,28 @@ test.describe('Home', () => {
     expect(tried).toBeGreaterThan(20);
   });
 
+  test('Filters: pressing one narrows the table to its count (consensus and issuance included)', async ({ page, phone }) => {
+    for (const k of ['cons', 'issue']) {
+      await openFilters(page, phone);
+      // the smallest group of this filter that has chains, so every matching row fits before "Show all"
+      const opts = await page.locator(`.fbtn[data-k="${k}"]:not([data-v=""])`).evaluateAll((bs) => bs.map((b) => ({ v: b.dataset.v, n: +b.querySelector('.n').textContent })).filter((o) => o.n > 0));
+      test.skip(!opts.length, `no ${k} filter on this build`);
+      const o = opts.sort((a, b) => a.n - b.n)[0];
+      expect(o.n).toBeLessThanOrEqual(10);
+      const b = page.locator(`.fbtn[data-k="${k}"][data-v="${o.v}"]`);
+      await b.click();
+      await expect(b).toHaveAttribute('aria-pressed', 'true');
+      expect(hash(page)).toContain(`${k}=${o.v}`);
+      await closeFilters(page, phone);
+      await expect(rows(page)).toHaveCount(o.n);
+      // back to every chain
+      await openFilters(page, phone);
+      await page.locator(`.fbtn[data-k="${k}"][data-v=""]`).click();
+      await closeFilters(page, phone);
+      await expect.poll(() => rows(page).count()).toBeGreaterThan(o.n);
+    }
+  });
+
   test('Filters: active filter chips remove one filter or all', async ({ page, phone }) => {
     await openFilters(page, phone);
     await page.locator('.fbtn[data-k="scope"][data-v="top"]').click();
@@ -525,7 +547,8 @@ test.describe('All pages', () => {
         const rgb = (c) => (c.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
         const lum = (c) => { const [r, g, b] = rgb(c).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
         const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
-        const page = getComputedStyle(document.querySelector('.card')).backgroundColor, out = [];
+        // the surface badges sit on: the first card with a background of its own (some cards are transparent)
+        const page = [...document.querySelectorAll('.card')].map((c) => getComputedStyle(c).backgroundColor).find((c) => !/rgba\(.*, 0\)|transparent/.test(c)), out = [];
         for (let s = 0; s <= 5; s++) {
           const b = document.querySelector(`.badge.s${s}`); if (!b) continue;
           const cs = getComputedStyle(b);
