@@ -51,7 +51,7 @@
   },
   {
    "host": "voyager.online",
-   "reason": "Voyager, the Starknet block explorer, puts automated requests behind a Cloudflare check (403 to GitHub Actions runners and to headless browsers, seen on 2026-12-03 (UTC)). The cited pages are its public contract-class pages."
+   "reason": "Voyager, the Starknet block explorer, answers automated requests with a Cloudflare check (403); the class pages open in a browser. A class can also be checked with the Starknet RPC method starknet_getClass."
   }
  ]
 }

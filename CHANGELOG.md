@@ -43,6 +43,7 @@ Each release opens with a short summary; the details follow.
 - Tests: card balance and text overflow at 1440 and 375 px on twelve pages; place kept across language switches; 44 px tap targets on /official/ and /designers/; the algorithm matrix, consensus filter, month picker and run toggle.
 - Wording: `data/retired-terms.json` lists 123 retired words and labels; `scripts/validate.py` fails when one comes back in an interface string or a data text (`tests/test_wording.py`). Archived versions keep their own words.
 - Consensus: each chain's `consensus` text is its category's standard label, alone or followed by " · " and the engine (51 chains rewritten; the notes of Dogecoin, Pi Network, MemeCore, Pearl and Qbit keep the detail the old wording carried); `scripts/validate.py` fails a chain whose text does not start with its category's label. "No public progress" in 30 chains' latest-milestone lines reads "No public work".
+- Timeline additions: Starknet adds the non-binding Snapshot poll that closed on 22 Oct 2026, where 93.52% of STRK voting power backed researching an independent post-quantum L1 (research only, not counted as progress); Quantus adds its Cold Wallet 1.2.0+9 release of 17 Aug 2026.
 - Archive: `archive/v/0.7.3/` holds this version's charts and share cards; earlier versions stay as published. Its chart images no longer end a caption with a stray "?" (the definition button, flattened into the text in 0.7–0.7.2), and `scripts/archive.py` refuses a render that does; chain icons in the charts load before capture.
 
 ## 0.7.2 — December 3, 2026
