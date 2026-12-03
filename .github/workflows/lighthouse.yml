@@ -57,8 +57,8 @@ jobs:
           print(table)
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
               out.write('## Lighthouse, mobile\n\n' + table + '\n')
-          if len(runs) != 4 or any(len(rs) != 3 for rs in runs.values()) or low:
-              sys.exit('Below 95: ' + ', '.join(low) if low else f'expected 4 pages with 3 runs each, found {[(k, len(v)) for k, v in runs.items()]}')
+          if len(runs) != 5 or any(len(rs) != 3 for rs in runs.values()) or low:
+              sys.exit('Below 95: ' + ', '.join(low) if low else f'expected 5 pages with 3 runs each, found {[(k, len(v)) for k, v in runs.items()]}')
           EOF
       - if: always()
         uses: actions/upload-artifact@v4

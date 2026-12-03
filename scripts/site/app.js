@@ -1390,7 +1390,7 @@ function fig(o) {
   const f = FOLD_M.has(o.id);
   const share = shareMenu({ id: o.id, url: `${D.site_url}${FIG_PAGE[o.id] || ""}#${o.id}`, date: D.asof, csv: o.csv,
     src: `${esc(L("fig_src"))}${CO()}${o.src} · ${esc(L("fig_asof")(fmtDate(D.asof)))}` });
-  return `<figure class="fig${f ? " mf" : ""}" id="${o.id}" aria-labelledby="${o.id}-h"><figcaption class="fig-h${f ? " mf-h" : ""}"><div class="fig-t"><${o.h} id="${o.id}-h">${esc(o.title)}</${o.h}>${o.scope ? scopeL(o.scope, "span") : ""}${o.tools || ""}<span class="fig-sh">${share}</span>${f ? mfB(o.title) : ""}</div>${o.sub ? `<p>${o.sub}</p>` : ""}</figcaption><div class="fig-b">${o.body}</div></figure>`;
+  return `<figure class="fig${f ? " mf" : ""}" id="${o.id}" aria-labelledby="${o.id}-h"><figcaption class="fig-h${f ? " mf-h" : ""}"><div class="fig-t"><${o.h} id="${o.id}-h">${esc(o.title)}</${o.h}>${o.scope ? scopeL(o.scope, "span") : ""}${o.tools || ""}<span class="fig-sh">${share}</span>${f ? mfB(o.title) : ""}</div>${o.sub ? `<p>${o.sub}</p>` : ""}</figcaption><div class="fig-b">${WMC()}${o.body}</div></figure>`;
 }
 /* the chains on mainnet with post-quantum signatures that a "since when" chart cannot place: no sourced start date; named from the data */
 const undatedNote = () => { const u = D.chains.filter((c) => c.stage >= 4 && !c.since); return u.length ? `<p class="note-small fig-nd">${esc(L("nd_note")(u.map(name).join(lang === "zh" ? "、" : ", ")))}</p>` : ""; };
@@ -1404,9 +1404,12 @@ const SH = D.shots || null; /* {v, date, files}: the archived images of the curr
 const hasShot = (n) => !!(SH && SH.files.includes(n));
 const ICON_QUOTE = `<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 9.5h3.5V13H3zM3 9.5C3 6 4.5 4 7 3.5M9.5 9.5H13V13H9.5zM9.5 9.5c0-3.5 1.5-5.5 4-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
 const shotURL = (n, ext) => `${D.base}v/${SH.v}/${n}${lang === "zh" ? "-zh" : ""}.${ext}`;
-/* the credit every on-screen chart carries in its bottom right corner, the same words the archived image prints */
-const CREDIT = "balance0014.github.io/post-quantum-blockchains · @balance0014";
-const WM = () => `<span class="wm"><span class="wm-l" aria-hidden="true">${D.logo_svg || ""}</span><span>${CREDIT}</span></span>`;
+
+/* the watermark every chart carries in the middle of its plot area, under the data: the X handle and the site address, faint
+   (boss 11-29: "my X account's watermark", in the chart's empty middle). The same block is in the archived images, which are
+   screenshots of these charts, and in the saved /attention/ chart. */
+const WM_H = "@balance0014", WM_U = "balance0014.github.io/post-quantum-blockchains";
+const WMC = () => `<div class="wm-c" aria-hidden="true"><b>${WM_H}</b><span>${WM_U}</span></div>`;
 /* the footer line of a chain-page block that people screenshot: page, author, data version, date checked and the ID that
    /verify/ opens (the chain's share card in this version's archive) */
 const crdLine = (c) => `<p class="crd mono">${esc(`${D.site_url.replace(/^https?:\/\//, "")}chains/${c.id}/`)} · @balance0014 · ${esc(L("crd_v")(D.release.data_version))} · ${esc(L("fig_checked")(c.reviewed))}${hasShot(`cards/${c.id}`) ? ` · ${esc(L("crd_id"))} <a href="${href("verify/")}">v${esc(SH.v)}-${esc(c.id)}</a>` : ""}</p>`;
@@ -1452,6 +1455,8 @@ function initShare() {
     if (!e.target.closest(".share")) shareClose();
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.querySelector(".share-b[aria-expanded='true']")) shareClose(true); });
+  /* a control cut short with an ellipsis (one line only, rule 12-03) shows its full words on hover */
+  document.addEventListener("pointerover", (e) => { const c = e.target.closest && e.target.closest(".chip,.btn,.ttag,.nptag,.att-n"); if (c && !c.title && c.scrollWidth > c.clientWidth + 1) c.title = c.textContent.trim(); });
   /* a link to #d-embed opens the menu and its embed section */
   const emb = () => { const d = location.hash === "#d-embed" && document.getElementById("d-embed"); if (d) { const sh = d.closest(".share"); shareOpen(sh.querySelector(".share-b")); d.open = true; sh.scrollIntoView({ block: "center" }); } };
   emb(); addEventListener("hashchange", emb);
@@ -2851,7 +2856,7 @@ const ATT_HATCH = `<pattern id="att-hatch" width="6" height="6" patternUnits="us
 /* the weekly chart as an SVG string: three stacked layers (English, Chinese, other languages), linear or log scale, numbered
    flags on the peaks (each links to its row in the table), flagged weeks striped, the week still running outlined with
    dashes, and the credit in the corner so a saved copy keeps it. rows: [week, en, zh, other, ratio, complete, flagged] */
-const ATT_G = (Wd) => ({ Wd, Ht: 300, ml: Wd < 500 ? 38 : 48, mr: Wd < 500 ? 8 : 14, mt: 40, mb: 26 });
+const ATT_G = (Wd) => ({ Wd, Ht: 300, ml: Wd < 500 ? 38 : 48, mr: Wd < 500 ? 8 : 14, mt: 44, mb: 26 });
 function attChart(rows, eps, log, Wd = 720) {
   const { Ht, ml, mr, mt, mb } = ATT_G(Wd), iw = Wd - ml - mr, ih = Ht - mt - mb;
   const L7 = D.att && D.att.last7, tot = rows.map((r) => r[1] + r[2] + r[3]), mx = Math.max(...tot, L7 ? L7.all : 0, 1);
@@ -2869,8 +2874,7 @@ function attChart(rows, eps, log, Wd = 720) {
   const col = (i) => { const a = Math.max(i - 1, 0), b = Math.min(i + 1, rows.length - 1), xa = (x(a) + x(i)) / 2, xb = (x(i) + x(b)) / 2, ya = (y(tot[a]) + y(tot[i])) / 2, yb = (y(tot[i]) + y(tot[b])) / 2, B = (mt + ih).toFixed(1);
     return `${xa.toFixed(1)},${B} ${xa.toFixed(1)},${ya.toFixed(1)} ${x(i).toFixed(1)},${y(tot[i]).toFixed(1)} ${xb.toFixed(1)},${yb.toFixed(1)} ${xb.toFixed(1)},${B}`; };
   const hatch = rows.map((r, i) => r[6] ? `<polygon class="att-flagged" points="${col(i)}" style="fill:url(#att-hatch)"/>` : "").join("");
-  const L1 = rows.length - 1, dil = D.att && D.att.days_in_last, tag = rows.length && !rows[L1][5] && dil ? L("at_run")(dil) : "";
-  const tagW = [...tag].reduce((n, ch) => n + (/[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 1 : .52) * (Wd < 500 ? 9 : 10.5), 0);
+  const L1 = rows.length - 1;
   const run = rows.length && !rows[L1][5] ? `<polygon class="att-run" points="${col(L1)}" style="fill:var(--surface);fill-opacity:.5;stroke:var(--ink-2);stroke-width:1.2;stroke-dasharray:4 3"/>` : "";
   const yr = rows.map((r, i) => [r[0].slice(0, 4), i]).filter(([y4, i]) => i === 0 || rows[i - 1][0].slice(0, 4) !== y4);
   const idx = Object.fromEntries(rows.map((r, i) => [r[0], i]));
@@ -2878,18 +2882,30 @@ function attChart(rows, eps, log, Wd = 720) {
   const fl = eps.filter((e) => e.week in idx).map((e) => ({ e, i: idx[e.week], X: x(idx[e.week]) }));
   fl.forEach((f, k) => { f.cx = Math.max(f.X, k ? fl[k - 1].cx + 23 : ml + 12); }); /* the first flag stays clear of the y-axis labels */
   for (let k = fl.length - 1; k >= 0; k--) fl[k].cx = Math.min(fl[k].cx, k < fl.length - 1 ? fl[k + 1].cx - 23 : Wd - mr - 11);
-  const flags = fl.map(({ e, i, X, cx }) => { const Y = Math.max(y(tot[i]), mt + 10), C = cx.toFixed(1);
-    return `<a href="#ev-${e.n}" aria-label="${esc(L("at_flag")(e.n, fmtDate(e.day)))}"><line x1="${X.toFixed(1)}" x2="${C}" y1="${Y}" y2="${(Y - 11).toFixed(1)}" style="stroke:var(--ink-3)"/><circle cx="${C}" cy="${(Y - 22).toFixed(1)}" r="11" style="fill:var(--surface);stroke:var(--ink-2)"/><text x="${C}" y="${(Y - 18.5).toFixed(1)}" text-anchor="middle" style="font:600 10px var(--f-mono);fill:var(--ink)">${e.n}</text></a>`; }).join("");
+  fl.forEach((f, k) => { f.lv = k && f.cx - fl[k - 1].cx < 24 && !fl[k - 1].lv ? 1 : 0; });
+  /* the leader runs from the peak (P) up to the flag; a flag on the second height sits 24px higher */
+  const fgeo = fl.map((f) => ({ cx: f.cx, X: f.X, P: Math.max(y(tot[f.i]), mt + 10), cy: Math.max(Math.max(y(tot[f.i]), mt + 10) - 22 - f.lv * 24, 13) }));
+  const flags = fl.map(({ e, i, X, cx, lv }) => { const P = Math.max(y(tot[i]), mt + 10), cy = Math.max(P - 22 - lv * 24, 13), C = cx.toFixed(1);
+    return `<a href="#ev-${e.n}" aria-label="${esc(L("at_flag")(e.n, fmtDate(e.day)))}"><line x1="${X.toFixed(1)}" x2="${C}" y1="${P.toFixed(1)}" y2="${(cy + 11).toFixed(1)}" style="stroke:var(--ink-3)"/><circle cx="${C}" cy="${cy.toFixed(1)}" r="11" style="fill:var(--surface);stroke:var(--ink-2)"/><text x="${C}" y="${(cy + 3.5).toFixed(1)}" text-anchor="middle" style="font:600 10px var(--f-mono);fill:var(--ink)">${e.n}</text></a>`; }).join("");
   return `<svg viewBox="0 0 ${Wd} ${Ht}" role="img" aria-label="${esc(L("at_chart_alt")(fmtDate(rows[0][0]), fmtDate(rows[L1][0])))}" style="font-family:var(--f-body)"><defs>${ATT_HATCH}</defs>
     ${ticks.map((v) => `<line x1="${ml}" x2="${Wd - mr}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" style="stroke:var(--line)"/><text x="${ml - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" style="font:500 11px var(--f-mono);fill:var(--ink-3)">${v >= 1000 ? N0(v / 1000) + "k" : N0(v)}</text>`).join("")}
+    <g class="wm-c-svg" aria-hidden="true" style="pointer-events:none;opacity:.08;fill:var(--ink)"><text x="${(ml + iw / 2).toFixed(1)}" y="${(mt + ih / 2).toFixed(1)}" text-anchor="middle" style="font:700 ${Wd < 500 ? 22 : 32}px var(--f-body)">${WM_H}</text><text x="${(ml + iw / 2).toFixed(1)}" y="${(mt + ih / 2 + (Wd < 500 ? 16 : 22)).toFixed(1)}" text-anchor="middle" style="font:500 ${Wd < 500 ? 9 : 12}px var(--f-mono)">${WM_U}</text></g>
     ${layer(() => 0, (r) => r[1], ATT_C.en)}${layer((r) => r[1], (r) => r[1] + r[2], ATT_C.zh)}${layer((r) => r[1] + r[2], (r) => r[1] + r[2] + r[3], ATT_C.other)}${hatch}${run}
-    ${yr.filter((_, k) => yr.length < (Wd < 500 ? 5 : 8) || k % 2 === 0 || k === yr.length - 1).filter(([, i], k, a) => k === a.length - 1 || x(a[k + 1][1]) - x(i) > 34).filter(([, i]) => !tag || x(i) + 24 < Wd - mr - tagW - 10).map(([y4, i]) => `<text x="${x(i).toFixed(1)}" y="${Ht - 8}" text-anchor="${i === 0 ? "start" : "middle"}" style="font:500 11px var(--f-mono);fill:var(--ink-3)">${y4}</text>`).join("")}
+    ${yr.filter((_, k) => yr.length < (Wd < 500 ? 5 : 8) || k % 2 === 0 || k === yr.length - 1).filter(([, i], k, a) => k === a.length - 1 || x(a[k + 1][1]) - x(i) > 34).map(([y4, i]) => `<text x="${x(i).toFixed(1)}" y="${Ht - 8}" text-anchor="${i === 0 ? "start" : "middle"}" style="font:500 11px var(--f-mono);fill:var(--ink-3)">${y4}</text>`).join("")}
     ${L7 ? (() => { const X = x(L1), Y = y(L7.all), fs = Wd < 500 ? 10 : 11.5; /* the last 7 days: a dot at its count at the right edge, with the number */
-      return `<g class="att-l7"><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="4.5" style="fill:var(--ink);stroke:var(--surface);stroke-width:1.5"/><text x="${(X - 8).toFixed(1)}" y="${(Y - 2).toFixed(1)}" text-anchor="end" style="font:700 ${fs}px var(--f-mono);fill:var(--ink)">${N0(L7.all)}</text><text x="${(X - 8).toFixed(1)}" y="${(Y + fs).toFixed(1)}" text-anchor="end" style="font:500 ${fs - 1.5}px var(--f-body);fill:var(--ink-2)">${esc(L("at_mark"))}</text></g>`; })() : ""}
-    ${tag ? `<text class="att-runtag" x="${Wd - mr}" y="${Ht - 8}" text-anchor="end" style="font:500 ${Wd < 500 ? 9 : 10.5}px var(--f-body);fill:var(--ink-2)">${esc(tag)}</text>` : ""}
+      /* the two-line label goes left of the dot, at the first height that clears every flag; a halo keeps it readable over the layers */
+      const lw = Math.max(N0(L7.all).length * fs * .62, [...L("at_mark")].reduce((n, ch) => n + (/[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 1 : .55) * (fs - 1.5), 0)), lh = fs * 2.6;
+      const box = (t) => ({ l: X - 8 - lw, r: X - 8, t, b: t + lh });
+      /* what the label must clear: each flag with its leader down to its peak, and the top of the layers under the label */
+      const obst = fgeo.map((f) => ({ l: Math.min(f.cx, f.X) - 13, r: Math.max(f.cx, f.X) + 13, t: f.cy - 12, b: f.P }));
+      const over = (q) => obst.filter((o) => o.r > q.l && o.l < q.r && o.b > q.t && o.t < q.b).length + (rows.some((r, i) => x(i) > q.l - 2 && x(i) < q.r + 2 && y(tot[i]) < q.b + 2) ? 1 : 0);
+      const tops = [Y - fs - 1, Y - lh - 8, mt + 2, Y + 8, mt + ih - lh - 2, 2].map((t) => Math.min(Math.max(t, 2), Ht - mb - lh));
+      const T = tops.find((t) => !over(box(t))) ?? tops.reduce((a, t) => (over(box(t)) < over(box(a)) ? t : a), tops[0]), halo = "paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round";
+      const lead = Math.abs(T + lh / 2 - Y) > lh ? `<line x1="${X.toFixed(1)}" x2="${X.toFixed(1)}" y1="${(T < Y ? T + lh : T).toFixed(1)}" y2="${(T < Y ? Y - 6 : Y + 6).toFixed(1)}" style="stroke:var(--ink-3);stroke-dasharray:2 2"/>` : ""; /* a far label points to its dot */
+      return `<g class="att-l7">${lead}<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="4.5" style="fill:var(--ink);stroke:var(--surface);stroke-width:1.5"/><text x="${(X - 8).toFixed(1)}" y="${(T + fs).toFixed(1)}" text-anchor="end" style="font:700 ${fs}px var(--f-mono);fill:var(--ink);${halo}">${N0(L7.all)}</text><text x="${(X - 8).toFixed(1)}" y="${(T + fs * 2.35).toFixed(1)}" text-anchor="end" style="font:500 ${fs - 1.5}px var(--f-body);fill:var(--ink-2);${halo}">${esc(L("at_mark"))}</text></g>`; })() : ""}
     <line class="att-cur" x1="0" x2="0" y1="${mt}" y2="${mt + ih}" style="stroke:var(--ink-2);opacity:0"/>
     ${flags}
-    <text class="svg-wm" x="${Wd - mr}" y="14" text-anchor="end" style="font:500 ${Wd < 500 ? 8.5 : 10}px var(--f-mono);fill:var(--ink-3);opacity:.75">github.com/Balance0014/post-quantum-blockchains · @balance0014</text>
+    
   </svg>`;
 }
 function renderAttention() {
@@ -2926,7 +2942,7 @@ function renderAttention() {
       <div class="att-ctl" role="group" aria-label="${esc(L("at_ctl"))}"><span class="att-g">${btn("range", "2y", L("at_r2"))}${btn("range", "5y", L("at_r5"))}${btn("range", "all", L("at_rall"))}</span><span class="att-sep"></span><span class="att-g">${btn("log", "false", L("at_lin"))}${btn("log", "true", L("at_log"))}</span></div></div>
       <p class="att-key">${[["en", "at_en"], ["zh", "at_zh"], ["other", "at_other"]].map(([k, t]) => `<span><i style="background:${ATT_C[k]}"></i>${esc(L(t))}</span>`).join("")}<span><i class="att-k-flag"></i>${esc(L("at_k_flag"))}${info(L("at_ch_note")(R.peak_ratio, N0(R.peak_min)), L("at_k_flag"))}</span><span><i class="att-k-dot"></i>${esc(L("at_mark"))}</span>${A.days_in_last < 7 ? `<span><i class="att-k-run"></i>${esc(L("at_run")(A.days_in_last))}</span>` : ""}</p>
       <div class="att-chart" id="att-chart">${attChart(pick(), eps, false)}<div class="att-tip" id="att-tip" hidden></div></div>
-      <div class="fig-f att-f"><span class="row-btns"><button type="button" class="btn sm" data-att-dl="svg">${ICON_DL}SVG</button><button type="button" class="btn sm" data-att-dl="png">${ICON_DL}PNG</button></span>${WM()}</div></section>
+      <div class="fig-f att-f"><span class="row-btns"><button type="button" class="btn sm" data-att-dl="svg">${ICON_DL}SVG</button><button type="button" class="btn sm" data-att-dl="png">${ICON_DL}PNG</button></span></div></section>
     <section class="att-sec" aria-labelledby="att-ev-h"><h2 id="att-ev-h">${esc(L("at_ev_h"))}</h2><p class="note-small">${esc(L("at_ev_p"))}</p><ol class="att-evs">${rows}</ol></section>
     <section class="card att-sec" aria-labelledby="att-pr-h"><h2 id="att-pr-h">${esc(L("at_pr_h"))}</h2><p>${esc(L("at_pr")(N0(A.last52), A.growth, A.top, A.ready))}</p><p><a href="${href("")}#chains">${esc(L("at_pr_go"))} →</a></p></section>
     <section class="att-sec" aria-labelledby="att-dl-h"><h2 id="att-dl-h">${esc(L("at_dl_h"))}</h2>
@@ -2968,8 +2984,8 @@ function renderAttention() {
 }
 /* a saved chart: the colors resolved (a file has no page styles), a background, and a bottom line with source and date */
 function attSave(kind, rows, log) {
-  const cs = getComputedStyle(document.documentElement), res = (s) => s.replace(/var\((--[a-z0-9-]+)\)/g, (_, v) => cs.getPropertyValue(v).trim() || "#888");
-  const foot = `<text x="48" y="318" style="font:500 11px sans-serif;fill:${cs.getPropertyValue("--ink-3").trim()}">${esc(L("at_save_foot")(fmtDate(D.att.end)))}</text>`;
+  const cs = getComputedStyle(document.documentElement), res = (s) => s.replace(/var\((--[a-z0-9-]+)\)/g, (_, v) => (cs.getPropertyValue(v).trim() || "#888").replace(/"/g, "'"));
+  const foot = `<text x="48" y="318" style="font:500 11px sans-serif;fill:${cs.getPropertyValue("--ink-3").trim()}">${esc(L("at_save_foot")(fmtDate(D.att.end)))}${D.att.days_in_last < 7 ? esc(` · ${L("at_run")(D.att.days_in_last)}`) : ""}</text>`;
   const s = res(attChart(rows, D.att.episodes, log, 720)).replace(/viewBox="0 0 720 300"/, 'viewBox="0 0 720 330" width="1440" height="660" xmlns="http://www.w3.org/2000/svg"')
     .replace(/(<svg[^>]*>)/, `$1<rect width="720" height="330" fill="${cs.getPropertyValue("--surface").trim()}"/>`).replace(/<\/svg>$/, `${foot}</svg>`).replace(/<a [^>]*>|<\/a>/g, "");
   const name = `quantum-attention-${D.att.end}${lang === "zh" ? "-zh" : ""}`;
@@ -3167,7 +3183,7 @@ function renderOfficial() {
     ladder = `<h2 id="deadlines">${esc(L("of_lad_h"))}</h2>
     <figure class="card of-lad"><div class="ld-legend">${Object.keys(KD).map((k) => `<span>${mk(k)}${esc(KD[k])}</span>`).join("")}<span class="ld-lt"><i aria-hidden="true"></i>${esc(L("of_today"))}</span></div>
       <div class="ld-filter" role="group" aria-label="${esc(L("of_lad_h"))}">${["", ...groups].map((g) => `<button type="button" class="fbtn" data-ldg="${esc(g)}" aria-pressed="${!g}">${esc(g ? gname(g) : L("of_all"))}</button>`).join("")}</div>
-      <div class="ld-grid" style="--tx:${tx}">
+      <div class="ld-grid" style="--tx:${tx}">${WMC()}
         <div class="ld-row ld-head" aria-hidden="true"><div class="ld-name"></div><div class="ld-track">${Array.from({ length: span }, (_, k) => `<span style="left:${cx(ya + k)}%">${ya + k}</span>`).join("")}</div></div>
         ${LD.rows.map(rowHTML).join("")}
         <div class="ld-today" aria-hidden="true"><span>${esc(L("of_today"))}</span></div>

@@ -114,7 +114,9 @@ kbd{font:500 11px/1 var(--f-mono);border:1px solid var(--line-2);border-bottom-w
 .stagecell{display:grid;gap:var(--sp-2);justify-items:start}
 /* algorithm label */
 .chips{display:flex;flex-wrap:wrap;gap:var(--sp-1)}
-.chip{font-size:11.5px;line-height:1.3;padding:2px var(--sp-2);border-radius:var(--r-full);border:1px solid var(--line-2);color:var(--ink-2);white-space:nowrap;background:var(--surface)}
+.chip{font-size:11.5px;line-height:1.3;padding:2px var(--sp-2);border-radius:var(--r-full);border:1px solid var(--line-2);color:var(--ink-2);white-space:nowrap;background:var(--surface);display:inline-block;vertical-align:middle;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+/* rule 12-03: a control's words stay on one line (buttons, pills, labels); too long, they end in an ellipsis and the full text is its title */
+.btn,.ttag,.nptag,.att-n,[role=tab]{white-space:nowrap;text-overflow:ellipsis;max-width:100%}
 .chip.warn{border-color:color-mix(in srgb,var(--warn) 45%,transparent);color:var(--warn);background:var(--warn-bg)}
 .chip.bad{border-color:color-mix(in srgb,var(--bad) 45%,transparent);color:var(--bad);background:var(--bad-bg)}
 .chip.fam{background:var(--sunk)}
@@ -139,7 +141,11 @@ kbd{font:500 11px/1 var(--f-mono);border:1px solid var(--line-2);border-bottom-w
 .fig-h{display:grid;gap:var(--sp-1);padding:var(--sp-5) var(--sp-5) 0}
 .fig-h h2,.fig-h h3{font-size:var(--t-lg);line-height:1.3}
 .fig-h p{font-size:var(--t-sm);color:var(--ink-2)}
-.fig-b{padding:var(--sp-5);min-width:0}
+.fig-b{padding:var(--sp-5);min-width:0;position:relative;isolation:isolate}
+.ld-grid{isolation:isolate}
+.wm-c{position:absolute;inset:0;z-index:-1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;pointer-events:none;user-select:none;color:var(--ink);opacity:.08;text-align:center;overflow:hidden}
+.wm-c b{font:700 clamp(22px,3.2vw,34px)/1.1 var(--f-body);letter-spacing:-.01em}
+.wm-c span{font:500 12px/1.3 var(--f-mono)}
 .fig-f{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-2) var(--sp-4);padding:var(--sp-3) var(--sp-5);border-top:1px solid var(--line);font-size:var(--t-xs);color:var(--ink-3)}
 .fig-f .acts{display:flex;gap:var(--sp-4)}
 .fig-f a{color:var(--ink-2);text-decoration:none;font-weight:500;display:inline-flex;gap:var(--sp-1);align-items:center}
@@ -1073,7 +1079,7 @@ footer.site{contain-intrinsic-size:auto 540px}
 .xnone p{margin:0;font-size:var(--t-sm);color:var(--ink-2)}
 @media (max-width:640px){.stat.xs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* long labels (such as the NIST family label) wrap on a phone instead of widening the page */
-@media (max-width:640px){.chip{white-space:normal;overflow-wrap:anywhere;border-radius:var(--r-sm)}}
+
 /* the three home figures: an ⓘ in the corner holds the definition */
 .kpi{position:relative}
 .kpi > .term.i{position:absolute;top:var(--sp-3);right:var(--sp-3);margin:0}
@@ -1093,8 +1099,7 @@ footer.site{contain-intrinsic-size:auto 540px}
 .etag:hover,.etag:focus-visible{border-style:solid;border-color:var(--ink-3);color:var(--ink)}
 .etag.static{cursor:help}
 .ledger .c-algo .etags{display:none}
-.ledger td.c-algo .chip{white-space:normal;max-width:100%}
-.chip.ss{white-space:normal;max-width:100%} /* a chain's own scheme label can be a full sentence (Raqcoin): it wraps inside the chip */ /* a long status (Stellar's) wraps inside its column instead of pushing the table past its box */ /* a copy for phone cards, under the signature (the wide row shows them under the name) */
+
 
 /* signature designers */
 .dzq{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;padding:var(--sp-4);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--sh-1)}
@@ -1486,7 +1491,7 @@ section.arch-i{margin-block:var(--sp-6)}
 .att-risk{margin:0;font-weight:600;color:var(--ink)}
 .att-cmp{margin:0 0 calc(-1 * var(--sp-2));max-width:860px;font-size:var(--t-sm);color:var(--ink-2)}
 .att-n.fl{border-style:dashed}.att-n.fl i{width:14px;height:14px;border-radius:3px;display:inline-block}
-.att-n.now{width:auto;min-width:28px;padding:0 7px;border-radius:14px;font-size:11px;font-weight:600;color:var(--accent-ink);border-color:var(--accent)}
+.att-n.now{white-space:nowrap;width:auto;min-width:28px;padding:0 7px;border-radius:14px;font-size:11px;font-weight:600;color:var(--accent-ink);border-color:var(--accent)}
 .att-quote{margin:4px 0 0;padding:2px 0 2px var(--sp-3);border-left:2px solid var(--line-2);color:var(--ink-2);font-size:var(--t-sm);font-style:italic;overflow-wrap:anywhere}
 .att-sec h3{font-size:16px;margin:var(--sp-3) 0 0}
 .att-emb-prev{display:block;max-width:560px;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
@@ -1716,7 +1721,6 @@ body:has(.fsheet.open) .totop{display:none}
 .tl .l1 .txt{flex:1 1 280px;min-width:0}
 .tl .l2{font-size:var(--t-sm);color:var(--ink-2)}
 /* attention chart: the credit sits in the chart footer on screen (exports keep it inside the image); phone controls scroll as one row */
-.att-chart .svg-wm{display:none}
 .att-f{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;margin-top:var(--sp-3)}
 .att-f .row-btns{margin:0}
 @media (max-width:640px){.att-fig{grid-template-columns:minmax(0,1fr);min-width:0}.att-fig>*,.att-fig-h{min-width:0;max-width:100%}.att-ctl{max-width:100%}.att-sep{display:none}.att-f .wm{margin-left:0}}
