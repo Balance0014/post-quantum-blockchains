@@ -853,8 +853,8 @@
    "stage": 2,
    "stage_label": "Proposal",
    "stage_basis": {
-    "en": "BEP-736, adding ML-DSA-44 and SLH-DSA verification precompiles, was merged as a Draft on 2026-12-03, but no post-quantum feature is on BSC testnet or mainnet yet.",
-    "zh": "BEP-736（ML-DSA-44 和 SLH-DSA 验签预编译）于 2026-12-03 以草案状态合并进 BEPs 库；但 BSC 的测试网和主网上都还没有抗量子功能。"
+    "en": "On 2026-12-03 BEP-736, a Draft for post-quantum signature-verification precompiles, entered the BEPs repository; BSC testnet and mainnet have no such feature yet.",
+    "zh": "2026-12-03，抗量子验签预编译的草案 BEP-736 进入 BEPs 库；BSC 测试网和主网都还没有这项功能。"
    },
    "algo": {
     "en": "ML-DSA-44, SLH-DSA (BEP-736 merged as Draft; not deployed)",
@@ -4153,8 +4153,8 @@
     "zh": "新钱包默认是 Dilithium 钱包，节点提供的所有签名选项都是抗量子的。"
    },
    "note": {
-    "en": "Scope is native CF-20 assets, not ERC-20/BEP-20 tokens. Picnic is a historical/deprecated route, not a current wallet option in this release. Shipovnik: a verifier flaw that Fireblocks published for Shipovnik (its write-up does not name Cellframe) is still in the dap-sdk code, but the build files suggest current nodes do not compile Shipovnik in. scan.cellframe.net opened on 2026-12-03; the explorer API (api.explorer.cellframe.net) answers, but its newest block timestamp is from 2026-12-02, so we have not confirmed recent blocks. The mainnet date rests on the project's own Telegram post.",
-    "zh": "范围限于原生 CF-20 资产，不含 ERC-20/BEP-20 代币。Shipovnik：Fireblocks 公布的 Shipovnik 验签漏洞（文章没有点名 Cellframe）仍在 dap-sdk 代码中，但从构建文件看，当前节点没有编译 Shipovnik。2026-12-03 可以打开 scan.cellframe.net；浏览器的 API（api.explorer.cellframe.net）也能访问，但它给出的最新区块时间停在 2026-12-02，所以没有确认近期区块。主网日期只出自项目自己的 Telegram 帖子。"
+    "en": "Scope is native CF-20 assets, not ERC-20/BEP-20 tokens. Picnic is a historical/deprecated route, not a current wallet option in this release. Shipovnik: a verifier flaw that Fireblocks published for Shipovnik (its write-up does not name Cellframe) is still in the dap-sdk code, but the build files suggest current nodes do not compile Shipovnik in. The mainnet date rests on the project's own Telegram post.",
+    "zh": "范围限于原生 CF-20 资产，不含 ERC-20/BEP-20 代币。Shipovnik：Fireblocks 公布的 Shipovnik 验签漏洞（文章没有点名 Cellframe）仍在 dap-sdk 代码中，但从构建文件看，当前节点没有编译 Shipovnik。主网日期只出自项目自己的 Telegram 帖子。"
    },
    "latest_step": {
     "date": "2023-07-13",

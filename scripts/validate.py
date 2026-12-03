@@ -396,8 +396,13 @@ def validate_chains():
         else:
             bilingual(n.get('no_probe_reason'),f'{cid}.network.no_probe_reason')
         # An independent explorer that confirms or overrules the chain's own endpoint before a chain is called stopped.
+        if n.get('probe'):  # 12-03: the page links to a page a person can read, never to an API root or JSON
+            require('view_url' in n,f'{cid}.network.view_url: name the explorer page a reader can open (or null to show the source name only)')
+            if n['view_url'] is not None:
+                https(n['view_url'],f'{cid}.network.view_url')
         if n.get('check'):
             require(n.get('probe'),f'An independent check needs a probe to check: {cid}')
+            require('view_url' in n['check'],f'{cid}.network.check.view_url: the readable page of the independent explorer (or null)')
             https(n['check']['url'],f'{cid}.network.check')
         require(n.get('source_kind') in (None,'project','community'),f'network.source_kind is project or community: {cid}')
         # Researched dimensions: how existing coins move (stage 2 and up), whether the post-quantum code is audited
