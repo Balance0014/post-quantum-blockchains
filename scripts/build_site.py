@@ -564,6 +564,12 @@ def link_label(u):
                 span = ln.group(1) + (f'–{ln.group(2)}' if ln.group(2) else '')
                 return gh(f'{f}, line{"s" if ln.group(2) else ""} {span}', f'{f} 行 {span}')
             return gh(f)
+    # a block explorer's transaction or block page: what it is and its short id; the explorer goes in the tooltip (12-03)
+    if len(parts) == 2 and parts[0] in ('tx', 'transaction') and len(parts[1]) > 16:
+        return {'en': f'Transaction {parts[1][:8]}…', 'zh': f'交易 {parts[1][:8]}…', 'title': hst}
+    if len(parts) == 2 and parts[0] in ('block', 'blocks'):
+        n = f'{int(parts[1]):,}' if parts[1].isdigit() else parts[1][:8] + '…'
+        return {'en': f'Block {n}', 'zh': f'区块 {n}', 'title': hst}
     if hst == 'eips.ethereum.org' and parts and prop(parts[-1]):
         p = prop(parts[-1])
         return both(f'EIP-{p.group(2)}')
