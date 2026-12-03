@@ -2071,7 +2071,7 @@ function renderHome() {
   put("app", () => `<div class="page">
     <section id="overview" class="layer" aria-label="${esc(L("nav_overview"))}">
       <!-- the head (12-03): one question, the coin search under it, then the answer for all chains as a lede, then Share -->
-      <div class="hero"><h1>${esc(L("hero_q"))}</h1>${check}<div class="hero-lede">${verdict.split(/(?<=；)|(?<=\.) (?=\d)/).map((x) => `<p>${x}</p>`).join("")}</div><!--pg-share--></div>
+      <div class="hero"><h1>${esc(L("hero_q"))}</h1>${check}<div class="hero-lede">${verdict.split(/(?<=；)|(?<=\.) (?=\d)/).map((x) => `<p>${x.replace(/(<a class="v-k"[^>]*>\d+<\/a>|\d+) 条/g, (m, n) => `<span class="nw">${n} 条</span>`)}</p>`).join("")}</div><!--pg-share--></div>
       ${lpStrip()}
       ${entryHTML(top)}
       ${D.extra && D.extra.official ? `<p class="gov">${esc(L("gov_l"))}${SEP(L("gov_l"))}<a href="${href("official/")}">${esc(L("gov_go"))} →</a></p>` : ""}

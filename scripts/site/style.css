@@ -278,7 +278,8 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .hero .hero-lede p{margin:0;font:inherit;color:inherit;max-width:none}
 .hero .hero-lede{margin:0;font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:var(--ink-2);max-width:62ch;text-wrap:pretty}
 .hero .hero-lede em{font-style:normal;color:var(--accent-ink)}
-.hero .hero-lede .term{white-space:nowrap} /* a defined term never breaks across lines, so a tap on it lands on it */
+.hero .hero-lede:lang(zh){word-break:keep-all} /* Chinese breaks only at spaces and punctuation, so no word (提供) is split */
+.hero .hero-lede .term,.hero .hero-lede .nw{white-space:nowrap} /* a defined term never breaks across lines, so a tap on it lands on it */
 .hero .hero-lede .v-k{position:relative;z-index:1} /* the number's tap area wins over a term's on the next line */
 .hero p{color:var(--ink-2);font-size:var(--t-lg);max-width:68ch}
 /* the two kinds of chain, side by side under the answer (stacked on a phone) */
