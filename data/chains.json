@@ -2431,8 +2431,8 @@
      "role": "official",
      "type": "proposal",
      "summary": {
-      "zh": "93.5% 的投票同意研究让 Starknet 成为独立的抗量子 L1。",
-      "en": "93.5% voted to research Starknet becoming an independent post-quantum L1."
+      "en": "Announces the result of the post-quantum L1 research poll.",
+      "zh": "公布抗量子 L1 研究投票的结果。"
      },
      "url": "https://x.com/Starknet/status/2113545376997515564",
      "checked": "2026-11-28"
