@@ -2997,8 +2997,8 @@
      "zh": "Rainbow，自定参数"
     },
     "broken": {
-     "en": "Old parameters broken",
-     "zh": "旧参数已被攻破"
+     "en": "The original Rainbow(16,32,32,32) parameter set was broken by a classical-computer attack; this affects only keys made before block 267,120.",
+     "zh": "原参数集 Rainbow（16,32,32,32）已被经典计算机攻击破解（只影响分叉高度 267,120 之前生成的密钥）。"
     }
    },
    "extra_sources": [

@@ -328,9 +328,20 @@
    "body": [
     {
      "p": {
-      "en": "The maintainer sets every stage, using the rules above. Before a stage changes, its primary sources are checked again in a separate pass, with AI tools helping to read them. The change goes in as a public commit on GitHub, and the chain's rating history records the date, the reason and the source. If you think a rating is wrong, open a correction issue on GitHub with the primary source, and we reply within two days.",
-      "zh": "每个档位由作者评定，判断按上面这套规则。改档之前，会另做一轮原始出处核对（用 AI 工具辅助阅读），改动作为公开提交记进 GitHub，链页的评级历史写明日期、原因和出处。你觉得哪条判错了，在 GitHub 开一个纠错 issue，附上原始出处，我们 2 天内回复。"
+      "en": "Who reviews the ratings, and how a correction is handled, is on the About page.",
+      "zh": "谁来复核档位、纠错怎么处理，写在关于页。"
      }
+    },
+    {
+     "links": [
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/about/#review",
+       "text": {
+        "en": "Who checks the work",
+        "zh": "谁在复核"
+       }
+      }
+     ]
     }
    ],
    "faq": false

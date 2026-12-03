@@ -1794,6 +1794,12 @@ footer.site .fcredit{font-size:var(--t-xs);color:var(--ink-3);margin:0}
 #d-prog .xtalk{margin-top:var(--sp-5)}
 @media (max-width:640px){.tl-more{padding-left:0}}
 /* rule I: the first Tab shows a link that jumps past the header to the content */
-.skip{position:absolute;left:max(8px,env(safe-area-inset-left,0px));top:-60px;z-index:100;padding:10px 16px;border-radius:var(--r-md);background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+.skip{min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;position:absolute;left:max(8px,env(safe-area-inset-left,0px));top:-60px;z-index:100;padding:10px 16px;border-radius:var(--r-md);background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
 .skip:focus{top:calc(8px + env(safe-area-inset-top,0px));outline:2px solid var(--accent);outline-offset:2px}
 main:focus{outline:none}
+/* rule C: the X page leads with one number; the others are one line under it */
+.stat.xs.one{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3) var(--sp-5)}
+.stat.xs.one .card{flex:none}
+.xs-sub{margin:0;color:var(--ink-2);flex:1 1 260px;min-width:0}
+.xs-sub b{color:var(--ink);font-weight:600}
+.xroles-h{margin:var(--sp-4) 0 var(--sp-2);font-size:var(--t-sm);color:var(--ink-2)}

@@ -635,9 +635,10 @@ test.describe('Warning labels', () => {
       expect(text.match(TEXT), 'warning wording in an overview place').toBeNull();
     });
   }
-  test('The table filter and the chain page still carry the warning (Raqcoin)', async ({ page, u }) => {
+  test('The table filter and the chain page still carry the warning (Raqcoin), in one small line naming the parameter set and no amber bar', async ({ page, u }) => {
     await page.goto(u('chains/raqcoin/'));
-    await expect(page.locator('.answer .risk[role="note"]')).toHaveCount(1);
+    await expect(page.locator('.answer .risk')).toHaveCount(0);
+    await expect(page.locator('.answer .facts-note')).toHaveText(/Rainbow[(（]16,32,32,32[)）].*267,120/);
     await page.goto(u('#chains?view=broken'));
     await expect(page.locator('#tbody tr.row')).toHaveCount(1);
     await expect(page.locator('#tbody tr.row')).toContainText('Raqcoin');
@@ -707,7 +708,9 @@ test.describe('Side-by-side blocks', () => {
 // Rule B: a chain's timeline is its key events, oldest first, by the day each happened; our own checks are not rows
 test.describe('Chain timelines', () => {
   const IDS = ['bitcoin', 'ethereum', 'solana', 'raqcoin', 'near', 'qrl', 'monero', 'kaspa', 'tron', 'dash'];
-  const day = (s) => { const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(s || ''); return m ? `${m[1]}-${m[2]}-${m[3] || '15'}` : null; };
+  // the same convention as build_site.day_of: a month counts as its 15th, a quarter as the 15th of its middle month
+  const day = (s) => { const q = /^(\d{4})-Q([1-4])$/.exec(s || ''); if (q) return `${q[1]}-${String((q[2] - 1) * 3 + 2).padStart(2, '0')}-15`;
+    const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(s || ''); return m ? `${m[1]}-${m[2]}-${m[3] || '15'}` : null; };
   test('Rows run oldest to newest, dateless rows sit in their own list at the end, and no row is one of our checks', async ({ page, u, request }) => {
     const all = await (await request.get('data/chains.json')).json();
     for (const id of IDS) {
@@ -831,4 +834,46 @@ test.describe('Accessibility', () => {
       expect(bad, 'home table').toEqual([]);
     });
   }
+});
+
+// Rule C: one thing is said once on a page. A sentence of 8 words or more (16 characters in Chinese) in the page's running
+// text may not appear twice. Per-item labels are not running text: table cells, list-row headers, source and date lines
+// (small print), the posts in an X list, chart captions, navigation, footer and the disclaimer.
+test.describe('Each thing said once', () => {
+  const PAGES = ['', 'method/', 'about/', 'edge-cases/', 'official/', 'designers/', 'milestones/', 'attention/', 'x/', 'use/', 'notes/', 'data/'];
+  const repeated = (main) => {
+    /* per-item fields: a designer card's NIST status and names, a flagged week's reason on the attention page */
+    const SKIP = 'table, summary, .note-small, small, figure, figcaption, .xl, nav, footer, [hidden], .disclaimer, button, .chip, .ttag, .l2, .of-meta, .kv .k, .dz-st, .dz-names, .att-ev';
+    const zh = document.documentElement.lang.startsWith('zh');
+    const seen = new Map();
+    const BLOCK = 'p, dd, blockquote, li, .txt, .claim, .basis';
+    for (const e of main.querySelectorAll(BLOCK)) {
+      if (e.closest(SKIP) || e.querySelector(BLOCK)) continue; // the innermost block only, so no text is read twice
+      const c = e.cloneNode(true); c.querySelectorAll(SKIP).forEach((x) => x.remove());
+      for (let s of c.textContent.split(zh ? /(?<=[。！？；])/ : /(?<=[.!?;])\s+/)) {
+        s = s.replace(/\s+/g, ' ').trim();
+        const n = zh ? (s.match(/[一-鿿]/g) || []).length / 2 : s.split(' ').length;
+        if (n >= 8) seen.set(s, (seen.get(s) || 0) + 1);
+      }
+    }
+    return [...seen].filter(([, v]) => v > 1).map(([s, v]) => `${v}× ${s.slice(0, 90)}`);
+  };
+  test('Running text on the main pages has no sentence twice', async ({ page, u }) => {
+    for (const p of PAGES) {
+      const r = await page.goto(u(p));
+      if (r.status() !== 200) continue;
+      expect(await page.locator('main').evaluate(repeated), p || 'home').toEqual([]);
+    }
+  });
+  test('Running text on every chain page has no sentence twice', async ({ page, u, request, phone }) => {
+    test.skip(phone, 'the text is the same at every width');
+    const ids = (await (await request.get('data/chains/index.json')).json()).chains.map((c) => c.id);
+    const bad = [];
+    for (const id of ids) {
+      await page.goto(u(`chains/${id}/`));
+      const r = await page.locator('main').evaluate(repeated);
+      if (r.length) bad.push(`${id}: ${r.join(' | ')}`);
+    }
+    expect(bad).toEqual([]);
+  });
 });
