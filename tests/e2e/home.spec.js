@@ -576,14 +576,21 @@ test.describe('Phone first', () => {
     await expect(page.locator('#fopen')).toBeFocused();
   });
 
-  test('The algorithm map is folded to its title; open, it shows the count per family; one tap shows every chain', async ({ page }) => {
-    const chips = page.locator('#fig-algo .am');
-    await expect(page.locator('#fig-algo .am-f').first()).toBeHidden();
-    await page.locator('#fig-algo .mf-b').click();
-    await expect(chips.first()).toBeHidden();
-    await expect(page.locator('#fig-algo .am-f b').first()).toBeVisible();
-    await page.locator('#fig-algo .am-more').click();
-    await expect(chips.first()).toBeVisible();
+  test('The algorithm map is a family-by-stage matrix of counts; a number lists its chains, each linking to its page (F1)', async ({ page, phone }) => {
+    const fig = page.locator('#fig-algo');
+    if (phone) await fig.locator('.mf-b').click();
+    await expect(fig.locator('table.amx thead th')).toHaveCount(6);
+    await expect(fig.locator('.am, .amd, .ssw')).toHaveCount(0); // no chip cloud, no dot or dash codes
+    const b = fig.locator('[data-am]').first();
+    const n = +(await b.textContent());
+    await b.click();
+    await expect(b).toHaveAttribute('aria-expanded', 'true');
+    const list = fig.locator('#am-list [data-for]:visible li a');
+    await expect(list).toHaveCount(n);
+    await expect(list.first()).toHaveAttribute('href', /chains\/[a-z0-9-]+\/$/);
+    await b.click();
+    await expect(fig.locator('#am-list')).toBeHidden();
+    expect(await fig.locator('tbody th').allInnerTexts()).not.toContainEqual(expect.stringMatching(/, own construction|自研方案$/));
   });
 
   test('Folded blocks open with one tap on their header row', async ({ page }) => {

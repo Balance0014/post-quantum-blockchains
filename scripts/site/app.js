@@ -319,7 +319,7 @@ const UI = {
     wk: (d) => `week of ${d}`,
     run_title: "How long post-quantum signatures have run on mainnet", run_note: (d) => `One bar per chain, from the day post-quantum signatures reached its current mainnet to ${d}.`,
     run_len: (days) => days >= 365 ? `${(days / 365.25).toFixed(1)} years` : days >= 60 ? `${Math.round(days / 30.44)} months` : plural(days, "day", "days"),
-    am_title: "Algorithm map", am_note: (n) => `The ${n} chains at stage 2 or higher, by signature family; color shows NIST status.`,
+    am_title: "Algorithm map", am_note2: (n) => `The ${n} chains at stage 2 or higher, counted by signature family and stage.`, am_fam: "Family", am_all: "Chains", am_cell: (n, f, st) => `${n} ${n === 1 ? "chain" : "chains"}: ${f}, ${st}`, am_key: "Tap a number to list its chains. A chain with schemes from two families counts in both rows.", am_note: (n) => `The ${n} chains at stage 2 or higher, by signature family; color shows NIST status.`,
     d_algo_h: "Algorithm", d_cov_h: "Coverage", d_prog_h: "Progress", d_ev_h: "Evidence", d_bg_h: "Chain facts",
     d_bg_note: "",
     k_status: "Standard status", k_level: "Security level", k_sizes: "Reference sizes", k_hybrid: "Hybrid signature", k_audit: "Audit of the post-quantum code",
@@ -613,7 +613,7 @@ const UI = {
     wk: (d) => `${d} 当周`,
     run_title: "抗量子签名在主网上运行了多久", run_note: (d) => `每条链一根条，从抗量子签名上现行主网那天起，到 ${d} 为止。`,
     run_len: (days) => days >= 365 ? `${(days / 365.25).toFixed(1)} 年` : days >= 60 ? `${Math.round(days / 30.44)} 个月` : `${days} 天`,
-    am_title: "算法版图", am_note: (n) => `第 2 档及以上的 ${n} 条链，按签名家族分行，颜色为 NIST 状态。`,
+    am_title: "算法版图", am_note2: (n) => `第 2 档及以上的 ${n} 条链，按签名家族和档位计数。`, am_fam: "家族", am_all: "链数", am_cell: (n, f, st) => `${n} 条链：${f}，${st}`, am_key: "点数字看是哪些链。一条链若用了两个家族的方案，两行都计。", am_note: (n) => `第 2 档及以上的 ${n} 条链，按签名家族分行，颜色为 NIST 状态。`,
     d_algo_h: "算法", d_cov_h: "覆盖", d_prog_h: "进展", d_ev_h: "证据", d_bg_h: "链的基本情况",
     d_bg_note: "",
     k_status: "标准状态", k_level: "强度等级", k_sizes: "参考大小", k_hybrid: "混合签名", k_audit: "抗量子代码的审计",
@@ -1723,25 +1723,23 @@ const NIST_SRC = {
   broken: [["https://eprint.iacr.org/2022/975", "Castryck and Decru 2022 (SIKE)"]],
 };
 function algoMapHTML() {
+  /* F1: a small matrix, signature family by stage (2 to 5); each cell counts the chains, and a tap lists them below.
+     No colour, dash or dot codes: the stage badges head the columns and the one-line key says what a number means */
   const cs = D.chains.filter((c) => c.stage >= 2 && c.nist && c.nist.length);
-  const entries = cs.flatMap((c) => c.nist.map((n) => ({ c, n })));
-  const rows = NFAMS.map((f) => {
-    const inR = entries.filter(({ n }) => n.fam === f)
-      .sort((a, b) => NSTS.indexOf(a.n.st) - NSTS.indexOf(b.n.st) || b.c.stage - a.c.stage || (a.c.rank || 999) - (b.c.rank || 999) || a.c.name.localeCompare(b.c.name));
-    if (!inR.length) return "";
-    const schemes = [...new Set(inR.map(({ n }) => n.scheme || L("nist_own")))].join(lang === "zh" ? "、" : ", ");
-    const chips = inR.map(({ c, n }) => {
-      const sch = n.label ? T(n.label) : n.scheme || L("nist_own");
-      const tip = `${name(c)} · ${stageTitle(c.stage)} · ${sch} · ${L("nist")[n.st]}${n.var ? " · " + L("nist_var") : ""}${n.scheme === "Rainbow" ? " · " + L("nist_rainbow") : ""}${n.scheme === "WOTS+" ? " · " + L("nist_wots") : ""}${c.stage === 5 ? " · " + L("cov").default : ""}`;
-      return `<a class="am n-${n.st}${n.var ? " vr" : ""}${c.stage === 5 ? " dft" : ""}" href="${chainURL(c.id)}" data-tip="${esc(tip)}" aria-label="${esc(tip)}"><b>${c.stage}</b>${esc(name(c))}<span class="am-s">${esc(sch)}</span></a>`;
-    }).join("");
-    return `<div class="am-r"><div class="am-f"><span>${esc(L("nfam")[f])}<b>${inR.length}</b></span><small>${esc(schemes)}</small></div><span class="am-c">${chips}</span></div>`;
+  const ST = [2, 3, 4, 5];
+  const cell = (f, s) => [...new Map(cs.filter((c) => c.stage === s && c.nist.some((n) => n.fam === f)).map((c) => [c.id, c])).values()]
+    .sort((a, b) => (a.rank || 999) - (b.rank || 999) || a.name.localeCompare(b.name));
+  const fams = NFAMS.filter((f) => ST.some((s) => cell(f, s).length));
+  const named = (f) => [...new Set(cs.flatMap((c) => c.nist.filter((n) => n.fam === f && n.scheme).map((n) => n.scheme)))].join(lang === "zh" ? "、" : ", ");
+  const head = `<tr><th scope="col">${esc(L("am_fam"))}</th>${ST.map((s) => `<th scope="col"><span class="badge s${s}" title="${esc(stageTitle(s))}"><b>${s}</b><span class="hn">${esc(stageName(s))}</span></span></th>`).join("")}<th scope="col">${esc(L("am_all"))}</th></tr>`;
+  const body = fams.map((f) => {
+    const tot = new Set(ST.flatMap((s) => cell(f, s).map((c) => c.id))).size, nm = named(f);
+    return `<tr><th scope="row"><span class="am-fn">${esc(L("nfam")[f])}</span>${nm ? `<small>${esc(nm)}</small>` : ""}</th>${ST.map((s) => { const n = cell(f, s).length;
+      return `<td>${n ? `<button type="button" class="am-n s${s}" data-am="${f}-${s}" aria-expanded="false" aria-controls="am-list" aria-label="${esc(L("am_cell")(n, L("nfam")[f], stageTitle(s)))}">${n}</button>` : `<span class="am-0" aria-label="0">·</span>`}</td>`; }).join("")}<td class="am-t">${tot}</td></tr>`;
   }).join("");
-  const used = NSTS.filter((v) => entries.some(({ n }) => n.st === v));
-  const keys = used.map((v) => `<span><i class="ssw n-${v}"></i>${term(esc(L("nist")[v]), DF.nist[v], L("nist")[v])}</span>`).join("")
-    + (entries.some(({ n }) => n.var) ? `<span><i class="ssw vr" aria-hidden="true"></i>${term(esc(L("nist_var_k")), DF.nist_var, L("nist_var_k"))}</span>` : "");
-  return fig({ id: "fig-algo", h: "h3", title: L("am_title"), sub: esc(L("am_note")(cs.length)) + info(L("map_multi"), L("am_title")), src: `${SRC_CHAINS} · <a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener">NIST ↗</a>`,
-    body: `<div class="amap" id="amap">${rows}</div><button type="button" class="btn am-more" aria-expanded="false" aria-controls="amap" data-n="${cs.length}">${esc(L("am_open")(cs.length))}</button><div class="keys">${keys}<span><i class="amd" aria-hidden="true"></i>${esc(L("cov").default)}</span></div><p class="fine-note">${esc(L("nist_next"))}</p>` });
+  const lists = fams.flatMap((f) => ST.map((s) => { const l = cell(f, s); return l.length ? `<div data-for="${f}-${s}" hidden><p class="am-lh">${esc(L("nfam")[f])} · ${esc(stageTitle(s))}</p><ul class="am-cl">${l.map((c) => `<li><a href="${chainURL(c.id)}">${chainIcon(c, 16)}${esc(name(c))}</a></li>`).join("")}</ul></div>` : ""; })).join("");
+  return fig({ id: "fig-algo", h: "h3", title: L("am_title"), sub: esc(L("am_note2")(cs.length)), src: `${SRC_CHAINS} · <a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener">NIST ↗</a>`,
+    body: `<div class="amx-w"><table class="amx" id="amap"><thead>${head}</thead><tbody>${body}</tbody></table></div><div class="am-list" id="am-list" hidden>${lists}</div><p class="fine-note">${esc(L("am_key"))}</p>` });
 }
 /* layer 2: the five questions a holder asks; each card states its rule and opens the matching table */
 function q5HTML() {
@@ -2078,6 +2076,11 @@ function renderHome() {
     const u = e.target.closest("[data-unset]");
     if (u) { const k = u.dataset.unset; if (k === "q") { state.q = ""; q.value = ""; } else state[k] = null; renderTable(true); q.focus(); return; }
     if (e.target.closest("[data-clear]")) { reset(); renderTable(true); if (!e.target.closest("#fsheet")) q.focus(); return; }
+    const an = e.target.closest("[data-am]");
+    if (an) { const box = document.getElementById("am-list"), k = an.dataset.am, was = an.getAttribute("aria-expanded") === "true";
+      document.querySelectorAll("[data-am]").forEach((b) => b.setAttribute("aria-expanded", "false"));
+      box.querySelectorAll("[data-for]").forEach((d) => { d.hidden = was || d.dataset.for !== k; });
+      box.hidden = was; if (!was) an.setAttribute("aria-expanded", "true"); return; }
     const am = e.target.closest(".am-more");
     if (am) { const open = document.getElementById("amap").classList.toggle("open"); am.setAttribute("aria-expanded", String(open)); am.textContent = open ? L("am_close") : L("am_open")(+am.dataset.n); if (!open) document.getElementById("fig-algo").scrollIntoView({ block: "nearest" }); return; }
     const ct = e.target.closest("[data-cat]");

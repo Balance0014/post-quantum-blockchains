@@ -1838,3 +1838,20 @@ main:focus{outline:none}
 .hot-c .en-y .hn{display:inline;color:var(--si);font-weight:600}
 .of-cd{margin:var(--sp-2) 0 0;color:var(--ink-2);font-size:var(--t-sm)}.of-cd b{font-size:var(--t-lg);color:var(--ink)} /* O4: neutral, not an alarm */
 .sc-crd{margin:var(--sp-2) 0 0;font:500 11px/1.4 var(--f-mono);color:var(--ink-3);opacity:.8} /* O8: a screenshot of the stage card keeps where it came from */
+/* F1: the algorithm matrix, family by stage */
+.amx-w{overflow-x:auto;scrollbar-width:thin}
+.amx{width:100%;border-collapse:collapse;font-size:var(--t-sm)}
+.amx th,.amx td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.amx thead th{font-weight:500;color:var(--ink-3);border-bottom-color:var(--line-2)}
+.amx thead th:first-child,.amx tbody th{text-align:left}
+.amx tbody th{font-weight:600;color:var(--ink)}
+.amx tbody th small{display:block;font-weight:400;font-size:var(--t-xs);color:var(--ink-3);margin-top:2px}
+.amx .am-t{font:500 var(--t-sm) var(--f-mono);color:var(--ink-2)}
+.am-n{min-width:34px;min-height:32px;padding:0 10px;border:0;border-radius:var(--r-full);background:var(--sc);color:var(--si);font:600 var(--t-sm) var(--f-mono);cursor:pointer}
+.am-n[aria-expanded="true"]{outline:2px solid var(--accent);outline-offset:2px}
+.am-0{color:var(--ink-3)}
+.am-list{margin-top:var(--sp-3);padding:var(--sp-3) var(--sp-4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--sunk)}
+.am-lh{margin:0 0 var(--sp-2);font-size:var(--t-xs);color:var(--ink-3)}
+.am-cl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:var(--t-sm)}
+.am-cl a{display:inline-flex;align-items:center;gap:6px;color:var(--ink);min-height:32px}
+@media (max-width:640px){.amx .hn{display:none}.amx th,.amx td{padding:8px 6px}.am-n{min-width:44px;min-height:44px}.am-cl a{min-height:44px}}
