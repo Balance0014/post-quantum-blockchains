@@ -136,7 +136,7 @@ const UI = {
     c_s1: "stage changes", c_s2: "changes logged", c_s3: "chains checked", c_stage: "Stage", c_older: "Earlier issues",
     tracker: "Tracker",
     foot_fix: "Spot an error, or know a newer milestone? Open a correction with a primary source.",
-    foot_btn_fix: "Report an error", foot_btn_submit: "Submit a project", foot_btn_repo: "Open the repository",
+    f_by: "By ", f_onx: "@balance0014 on X", foot_btn_fix: "Report an error", foot_btn_submit: "Submit a project", foot_btn_repo: "Open the repository",
     foot_cite: (v, d) => `Version ${v}, ${d}. Data CC BY 4.0, scripts MIT.`, foot_cite_link: "How to cite", foot_log: "Code changelog",
     how_h: "How we rate", toc: "On this page", gl_h: "Glossary", gl_p: "", gl_cols: ["Term", "In one line"], ec_more: "how we rate the hard ones", tp_updated: (d) => `Last updated ${d}`,
     nav_notes: "Notes", nt_h: "Notes: what the big news means for post-quantum chains",
@@ -432,7 +432,7 @@ const UI = {
     c_s1: "次档位调整", c_s2: "条变化", c_s3: "条链已核对", c_stage: "档位", c_older: "往期",
     tracker: "本站",
     foot_fix: "发现错误，或掌握更新的进展？附出处提交纠错。",
-    foot_btn_fix: "报错", foot_btn_submit: "申请收录", foot_btn_repo: "打开代码库",
+    f_by: "作者 ", f_onx: "X 上的 @balance0014", foot_btn_fix: "报错", foot_btn_submit: "申请收录", foot_btn_repo: "打开代码库",
     foot_cite: (v, d) => `版本 ${v}，${d}。数据采用 CC BY 4.0 许可，脚本采用 MIT 许可。`, foot_cite_link: "如何引用", foot_log: "代码更新记录",
     how_h: "如何评档", toc: "本页目录", gl_h: "术语表", gl_p: "", gl_cols: ["术语", "一句话解释"], ec_more: "难判的几条，我们怎么判", tp_updated: (d) => `更新于 ${d}`,
     nav_notes: "事件解读", nt_h: "事件解读：大事对抗量子链意味着什么",
@@ -1108,7 +1108,8 @@ function chrome(view) {
       ${col(h4, [...tp("cite"), loc(href("method/") + "#cite", L("foot_cite_link")), D.extra && D.extra.verify ? loc(href("verify/"), L("vf_nav")) : "", loc(href("data/") + "#license", L("f_lic")), loc(href("method/") + "#versions", L("mv_h")), ext(blob("CHANGELOG.md"), L("foot_log"))])}
     </div>
       </details></div>
-    <p class="fine fcredit">${creditHTML(lang, href(""), ' target="_blank" rel="noopener"')} · <a href="${href("data/")}#license">${esc(L("f_terms"))}</a> · <a href="${href("about/")}#rating">${esc(L("f_nofc"))}</a></p>`);
+    <p class="fine fcredit"><span>${lang === "zh" ? "数据来源：" : "Data: "}<a href="${href("")}">${esc(L("brand_name"))}</a> · <a href="${REPO}" target="_blank" rel="noopener">github.com/Balance0014/post-quantum-blockchains</a></span>
+      <span>${esc(L("f_by"))}<a href="${URL_X}" target="_blank" rel="noopener">${esc(L("f_onx"))}</a> · <a href="${href("data/")}#license">${esc(L("f_terms"))}</a> · <a href="${href("about/")}#rating">${esc(L("f_nofc"))}</a></span></p>`);
 }
 
 /* ---------- home ---------- */
@@ -1902,7 +1903,9 @@ function entryHTML(top) {
   return `<div class="entries">${card("en-up", L("en_up_h"), `${usable(top)}<small>/${top.length}</small>`, upLine, bar + coins + bigL, "needs_upgrade", L("en_up_go"))}${card("en-nat", L("en_nat_h"), H.cats.native, esc(L("en_nat_l")), nat, "native", L("en_nat_go"))}</div>`;
 }
 /* the four values, each linked to where it is shown */
-const valuesHTML = () => `<p class="values">${L("values").map((v, i) => `<a href="${href(i < 2 ? "method/" : "about/")}">${esc(v)}</a>`).join('<span aria-hidden="true">·</span>')}</p>`;
+/* F10: each value carries its own "·" before it; the wrapper clips the one that starts a line, so a wrapped row never
+   begins or ends with a hanging dot */
+const valuesHTML = () => `<div class="values-w"><p class="values">${L("values").map((v, i) => `<a href="${href(i < 2 ? "method/" : "about/")}">${esc(v)}</a>`).join("")}</p></div>`;
 /* "Check a coin" suggestions: names, tickers, aliases and near misses, each with its icon and stage, then (as in the table)
    the chains whose algorithm or labels match (dilithium, sphincs, hash); arrows and Enter pick one, the last row opens them all */
 const CL_MAX = 8;
@@ -2924,12 +2927,13 @@ function attChart(rows, eps, log, Wd = 720) {
     ${yr.filter((_, k) => yr.length < (Wd < 500 ? 5 : 8) || k % 2 === 0 || k === yr.length - 1).filter(([, i], k, a) => k === a.length - 1 || x(a[k + 1][1]) - x(i) > 34).map(([y4, i]) => `<text x="${x(i).toFixed(1)}" y="${Ht - 8}" text-anchor="${i === 0 ? "start" : "middle"}" style="font:500 11px var(--f-mono);fill:var(--ink-3)">${y4}</text>`).join("")}
     ${L7 ? (() => { const X = x(L1), Y = y(L7.all), fs = Wd < 500 ? 10 : 11.5; /* the last 7 days: a dot at its count at the right edge, with the number */
       /* the two-line label goes left of the dot, at the first height that clears every flag; a halo keeps it readable over the layers */
-      const lw = Math.max(N0(L7.all).length * fs * .62, [...L("at_mark")].reduce((n, ch) => n + (/[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 1 : .55) * (fs - 1.5), 0)), lh = fs * 2.6;
+      const lw = Math.max(N0(L7.all).length * fs * .62, [...L("at_mark")].reduce((n, ch) => n + (/[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 1 : .6) * (fs - 1.5), 0)) + 4, lh = fs * 2.6;
       const box = (t) => ({ l: X - 8 - lw, r: X - 8, t, b: t + lh });
       /* what the label must clear: each flag with its leader down to its peak, and the top of the layers under the label */
       const obst = fgeo.map((f) => ({ l: Math.min(f.cx, f.X) - 13, r: Math.max(f.cx, f.X) + 13, t: f.cy - 12, b: f.P }));
       const over = (q) => obst.filter((o) => o.r > q.l && o.l < q.r && o.b > q.t && o.t < q.b).length + (rows.some((r, i) => x(i) > q.l - 2 && x(i) < q.r + 2 && y(tot[i]) < q.b + 2) ? 1 : 0);
-      const tops = [Y - fs - 1, Y - lh - 8, mt + 2, Y + 8, mt + ih - lh - 2, 2].map((t) => Math.min(Math.max(t, 2), Ht - mb - lh));
+      /* the preferred heights first, then every height down the plot in 4 px steps */
+      const tops = [Y - fs - 1, Y - lh - 8, mt + 2, Y + 8, mt + ih - lh - 2, 2, ...Array.from({ length: Math.ceil(Ht / 4) }, (_, i) => 2 + i * 4)].map((t) => Math.min(Math.max(t, 2), Ht - mb - lh));
       const T = tops.find((t) => !over(box(t))) ?? tops.reduce((a, t) => (over(box(t)) < over(box(a)) ? t : a), tops[0]), halo = "paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round";
       const lead = Math.abs(T + lh / 2 - Y) > lh ? `<line x1="${X.toFixed(1)}" x2="${X.toFixed(1)}" y1="${(T < Y ? T + lh : T).toFixed(1)}" y2="${(T < Y ? Y - 6 : Y + 6).toFixed(1)}" style="stroke:var(--ink-3);stroke-dasharray:2 2"/>` : ""; /* a far label points to its dot */
       return `<g class="att-l7">${lead}<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="4.5" style="fill:var(--ink);stroke:var(--surface);stroke-width:1.5"/><text x="${(X - 8).toFixed(1)}" y="${(T + fs).toFixed(1)}" text-anchor="end" style="font:700 ${fs}px var(--f-mono);fill:var(--ink);${halo}">${N0(L7.all)}</text><text x="${(X - 8).toFixed(1)}" y="${(T + fs * 2.35).toFixed(1)}" text-anchor="end" style="font:500 ${fs - 1.5}px var(--f-body);fill:var(--ink-2);${halo}">${esc(L("at_mark"))}</text></g>`; })() : ""}

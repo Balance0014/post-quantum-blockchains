@@ -296,7 +296,9 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .mini6{display:flex;gap:2px;height:10px;border-radius:var(--r-full);overflow:hidden}
 .mini6 i{flex:var(--n) 1 0;background:var(--sc)}
 .mini6 i.s0{box-shadow:inset 0 0 0 1px var(--line-2)}
-.values{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-2);align-items:center;margin:0;font-size:var(--t-sm);color:var(--ink-3)}
+.values-w{overflow:hidden;padding-block:12px;margin-block:-12px}
+.values{display:flex;flex-wrap:wrap;row-gap:var(--sp-1);align-items:center;margin:0 0 0 -22px;font-size:var(--t-sm);color:var(--ink-3)}
+.values a::before{content:"·" / "";display:inline-block;width:22px;text-align:center;color:var(--ink-3);text-decoration:none}
 .values a{color:var(--ink-2);text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
 .values a:hover{color:var(--accent-ink);text-decoration:underline}
 /* every module's scope, in one style: which chains it counts */
@@ -603,7 +605,7 @@ code.cite{display:block;padding:10px var(--sp-3);border-radius:var(--r-md);backg
 .side{display:grid;gap:14px;position:sticky;top:calc(var(--hh) + var(--sp-4))}
 .panel{padding:var(--sp-4) var(--sp-5);display:grid;gap:14px}
 .panel h3{font-family:var(--f-body);font-size:var(--t-xs);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
-.kv{display:grid;gap:var(--sp-1);align-content:start}
+.kv{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-1);align-content:start} /* a long chip ends in an ellipsis instead of widening the page */
 .kv .k{font-size:var(--t-xs);color:var(--ink-3)}
 .kv .v{font-size:var(--t-md);overflow-wrap:anywhere}
 .unv{border:1px dashed var(--line-2);border-radius:var(--r-lg);padding:var(--sp-4) var(--sp-5);display:grid;gap:10px;background:var(--surface)}
@@ -1355,10 +1357,10 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
   .ledger tr.row .c-algo .etag[data-k=burn]{display:none}
   .ledger tr.row .c-algo .etag > span{padding:0 5px;border:1px dashed var(--line-2);border-radius:var(--r-sm);line-height:15px}
   .ledger tr.row .c-algo .etag:hover > span,.ledger tr.row .c-algo .etag:focus-visible > span{border-style:solid;border-color:var(--ink-3)}
-  /* chain page contents: every pill in view, wrapping onto more lines (a row that swiped hid half of them, and a mouse
-     could not scroll it); not pinned, so the wrapped lines do not cover the page */
-  .dtoc{position:static;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-  .dtoc a{white-space:nowrap}
+  /* F12: chain page contents in one line that swipes sideways, pinned under the header (one line covers little) */
+  .dtoc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .dtoc::-webkit-scrollbar{display:none}
+  .dtoc a{white-space:nowrap;flex:none}
   .ledger tr.ml{display:none}
   .grp .gs{font-size:var(--t-xs)}
   /* algorithm map: the count per family first, every chain one tap away */
@@ -1702,7 +1704,8 @@ body:has(.fsheet.open) .totop{display:none}
 /* the five question cards: same height in a row, the button on the card's floor */
 .qcard{display:flex;flex-direction:column}
 .qcard>.qcta{margin-top:auto;align-self:flex-start}
-.qcard .qx{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+/* F3: the next step under a chain stays inside the card: at most two lines, then an ellipsis (full text on hover) */
+.qcard .qx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere}
 /* the home page's lower half: one entry card per page that holds the full text */
 .more-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3)}
 .more-c{position:relative;display:grid;gap:4px;align-content:start;padding:var(--sp-4) var(--sp-5);padding-right:calc(var(--sp-5) + 18px);color:var(--ink);text-decoration:none;transition:border-color var(--ease),background-color var(--ease)}
@@ -1736,7 +1739,8 @@ footer.site .fmore>summary::-webkit-details-marker{display:none}
 footer.site .fmore[open]>summary svg{transform:rotate(180deg)}
 footer.site .fmore[open]{flex-basis:100%;display:grid;gap:var(--sp-4)}
 footer.site .fmore[open]>summary{justify-self:end}
-footer.site .fcredit{font-size:var(--t-xs);color:var(--ink-3);margin:0}
+footer.site .fcredit{font-size:var(--t-xs);color:var(--ink-3);margin:0;display:grid;gap:2px}
+footer.site .fcredit > span{display:block;overflow-wrap:anywhere}
 @media (max-width:640px){footer.site .fmain{margin-left:0;flex-basis:100%}}
 /* data page field table: field names never break mid-word */
 @media (min-width:641px){.page.dp td[data-l]:first-child,.scalebox td:first-child code{white-space:nowrap}.scalebox td:first-child{min-width:220px}}
@@ -1809,3 +1813,5 @@ main:focus{outline:none}
 /* D4: hidden separators between chips (copy and screen readers); the hero's "Proposed: …" algorithm line */
 .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .scalebox6 .cap .young{font-size:var(--t-xs);color:var(--ink-3);white-space:nowrap}
+.chips > *{min-width:0;max-width:100%} /* a chip inside its hover wrapper may shrink to the line and end in an ellipsis */
+.fig-h > *,.fig-t > *{min-width:0} /* a long range control scrolls inside the caption instead of widening the page */

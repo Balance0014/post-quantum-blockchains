@@ -465,7 +465,7 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     const nm = page.locator('#tbody tr.row a.nm[title]').first();
     test.skip(!(await nm.count()), 'data/token-economics.json not published yet');
     expect((await nm.getAttribute('title')).length).toBeGreaterThan(2);
-    await expect(page.locator('.fbtn[data-k="cons"]').first()).toBeAttached();
+    await expect(page.locator('.fsel[data-k="cons"]')).toBeAttached();
     const hs = await page.locator('#tbody tr.row').evaluateAll((rs) => rs.slice(0, 8).map((r) => r.getBoundingClientRect().height));
     for (const h of hs) expect(h, 'a table row stays short').toBeLessThan(100);
   });
