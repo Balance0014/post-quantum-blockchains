@@ -157,7 +157,7 @@ test.describe('Fits the screen', () => {
       await page.setViewportSize({ width, height: 812 });
       const cut = [];
       for (const p of ['', '#filters', 'chains/bitcoin/', 'chains/quantus/', 'attention/', 'method/', 'data/', 'about/', 'x/', 'milestones/', 'official/', 'designers/',
-        'notes/', 'notes/lattice-papers-2026-11-30/', 'verify/', 'changes/', 'disclaimer/']) {
+        'edge-cases/', 'verify/', 'changes/', 'disclaimer/']) {
         await page.goto(u(p === '#filters' ? '' : p));
         if (p === '#filters') { await page.locator('#fopen').click(); await page.waitForTimeout(400); }
         const found = await page.evaluate(() => {

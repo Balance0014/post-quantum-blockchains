@@ -687,9 +687,9 @@ test.describe('All pages', () => {
 
   test('Every page can be reached from the header menu and from the footer', async ({ page, u }) => {
     await page.goto(u(''));
-    // /changes/ is linked from nowhere on the home page until its first weekly issue
-    await expect(page.locator(`a[href$="/${u('changes/')}"]`)).toHaveCount(0);
-    for (const p of ['x/', 'attention/', 'method/', 'data/', 'about/', 'disclaimer/', 'official/', 'designers/', 'milestones/']) {
+    // /changes/ is in the menus once it has an issue (the 0.7.3 corrections are its first); /notes/ was withdrawn in 0.7.3
+    await expect(page.locator(`a[href*="/notes/"]`)).toHaveCount(0);
+    for (const p of ['x/', 'attention/', 'method/', 'data/', 'about/', 'disclaimer/', 'official/', 'designers/', 'milestones/', 'changes/']) {
       const sel = `a[href$="/${u(p)}"]`;
       await expect(page.locator(`#nav ${sel}`), `header dropdown links to ${p}`).toHaveCount(1);
       await expect(page.locator(`#mnav ${sel}`), `menu button lists ${p}`).toHaveCount(1);

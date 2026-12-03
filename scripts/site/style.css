@@ -626,6 +626,14 @@ ul.src{margin:0;padding-left:var(--sp-5);display:grid;gap:6px;font-size:var(--t-
 .stat b{font:600 26px var(--f-mono)}
 .stat span{font-size:var(--t-sm);color:var(--ink-3)}
 .clist{list-style:none;margin:0;padding:0;display:grid;max-width:860px}
+/* a corrections issue: one group per chain, one line per corrected fact */
+.cr-list{max-width:860px;display:grid;gap:var(--sp-4);margin:var(--sp-4) 0}
+.cr-g h2{font-size:19px;margin:0 0 6px}
+.cr-t{width:100%;border-collapse:collapse;font-size:var(--t-md)}
+.cr-t th,.cr-t td{text-align:left;vertical-align:top;padding:var(--sp-2) 12px var(--sp-2) 0;border-bottom:1px solid var(--line)}
+.cr-t th{font-weight:600;color:var(--ink-2);width:9.5em}
+@media (max-width:560px){.cr-t th{width:6.5em;font-size:13px}}
+.corr-line{margin:var(--sp-2) 0 0}
 .ci{display:grid;grid-template-columns:100px minmax(0,1fr);gap:var(--sp-1) var(--sp-4);padding:var(--sp-4) 0;border-bottom:1px solid var(--line)}
 .ci .when{font:var(--t-xs) var(--f-mono);color:var(--ink-3);padding-top:3px}
 .ci .body{display:grid;gap:6px}
@@ -1452,11 +1460,6 @@ section.arch-i{margin-block:var(--sp-6)}
 .prose p,.prose li,.answer .claim,.answer .basis,.ev,.note-small{overflow-wrap:anywhere}
 /* phones: the correction rule (also in the footer's Corrections group and on the method page) stays off the home page, so the page keeps under eight screens */
 @media (max-width:640px){#contact .ct-list{display:none}}
-/* notes index: one row per note, newest first */
-.prose ol.notes{list-style:none;margin:8px 0 0;padding:0;display:grid}
-.prose ol.notes>li{display:grid;gap:4px;padding:18px 0;border-top:1px solid var(--line)}
-.prose ol.notes h2{font-size:19px;margin:0;line-height:1.35;text-wrap:balance}
-.prose ol.notes p{margin:0;color:var(--ink-2)}
 /* quantum attention page */
 .att-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
 .att-stats .card{display:grid;gap:2px;align-content:start}

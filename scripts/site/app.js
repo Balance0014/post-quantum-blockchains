@@ -132,6 +132,8 @@ const UI = {
     source: "Source", undated: "Undated", status: "Status",
     c_eyebrow: "This week", c_title: (n, s) => `${n} change${n === 1 ? "" : "s"} logged, ${s === 0 ? "no stage changes" : s + " stage change" + (s === 1 ? "" : "s")}.`,
     c_sub: "Changes since last week, reviewed by a person.",
+    cr_sub: "Facts corrected in this release, one row per change, by chain.", cr_n: (n) => `${n} correction${n === 1 ? "" : "s"}`,
+    cr_line: (d, w) => `Corrected ${d}: ${w}`, cr_f: { timeline: "Timeline", latest: "Latest change", since: "On mainnet since" },
     c_empty_h: "Changes, week by week", c_empty_p: "No issues yet.", c_rss: "Follow by RSS",
     c_s1: "stage changes", c_s2: "changes logged", c_s3: "chains checked", c_stage: "Stage", c_older: "Earlier issues",
     tracker: "Tracker",
@@ -139,8 +141,6 @@ const UI = {
     f_by: "By ", f_onx: "@balance0014 on X", foot_btn_fix: "Report an error", foot_btn_submit: "Submit a project", foot_btn_repo: "Open the repository",
     foot_cite: (v, d) => `Version ${v}, ${d}. Data CC BY 4.0, scripts MIT.`, foot_cite_link: "How to cite", foot_log: "Code changelog",
     how_h: "How we rate", toc: "On this page", gl_h: "Glossary", gl_p: "", gl_cols: ["Term", "In one line"], ec_more: "how we rate the hard ones", tp_updated: (d) => `Last updated ${d}`,
-    nav_notes: "Notes", nt_h: "Notes: what the big news means for post-quantum chains",
-    nt_pub: (d) => `Published ${d}`, nt_all: "All notes",
     nav_att: "Quantum attention", nav_att_s: "Attention", at_week: (a) => `the week of ${a}`, at_span: (a, b) => `${a} to ${b}`,
     at_h: (n, up, p) => `${n} posts on X mentioning quantum and crypto keywords in the last 7 days, ${up ? "up" : "down"} ${p}% on the 7 days before.`, at_sc_h: "How many are on topic",
     at_risk: "This measures attention, not risk.", at_cmp: (a, b) => `Last 7 days: ${a}–${b}`,
@@ -154,7 +154,7 @@ const UI = {
     at_ch_note: (r, m) => `Numbered flags mark peaks: complete weeks with at least ${r} times the median of the 8 normal weeks before and at least ${m} posts; tap one to see what happened at the time. Striped weeks are flagged (spam, or a jump with no matching news): their counts are drawn as they are but left out of the baseline, the rank and the peaks.`,
     at_tip_all: (n) => `${n} posts`, at_tip_r: (r) => `${r} times the median of the 8 normal weeks before`, 
     at_ev_h: "Peaks and what happened at the time", at_ev_p: "Timing is not proof of cause.",
-    at_ev_wait: "Cause not identified", at_ev_note: "Our note on it", at_ev_now: "now",
+    at_ev_wait: "Cause not identified", at_ev_now: "now",
     at_ev_q: (n, r, b) => `${n} posts that week, ${r} times the usual level; ${b == null ? "not back to the usual level yet" : b > 12 ? "stayed above the earlier level for months" : b === 1 ? "back to the usual level the next week" : `back to the usual level after ${b} weeks`}.`,
     at_ev_run: (n, d, k) => `${n} posts on ${d}. This week, in progress (day ${k} of 7): not compared yet.`,
     at_ev_nopk: (n, d) => `${n} posts on ${d}; that week did not reach the peak rule.`, at_ev_fl: (n) => `${n} posts that week.`, at_ev_flk: "Flagged week",
@@ -239,6 +239,7 @@ const UI = {
     ab_title: "About this tracker",
     ab_who_h: "Who builds it", ab_how_h: "How chains are rated", ab_how: (v) => `Every chain gets a stage from 0 to 5 under published rules (method v${v}). Only primary sources set a stage: running code, releases, chain data and proposal repositories. Plans and announcements are shown, never rated. We make no forecasts.`,
     ab_review_h: "Who checks the work", ab_review: "The maintainer sets every stage. Before a stage changes, its primary sources are checked again in a separate pass, with AI tools helping to read them. Every change is a public commit, and each chain page lists its rating history with the reason and the source. Each stage links its sources, or where we looked.",
+    ab_fix_h: "Corrections", ab_fix: ["We correct facts, dates and stages.", "We answer ", "GitHub Issues", " within 2 days.", "When a fact changes, we record it on ", "This week", " and note it on that chain's page as “Corrected <date>: <what changed>”."],
     ab_money_h: "Funding", ab_disc_h: "Disclosure", ab_disc: "The author invests in post-quantum projects and holds tokens of some networks listed here. Stages are set only from public code, on-chain parameters and proposals under the published rules; holdings never change a stage.",
     ab_contact_h: "Contact", ab_public: "Corrections, listing requests and questions go through GitHub Issues, using the issue forms, so every answer stays on the record.", ab_private: "To report a security problem with the site or the data pipeline privately, use GitHub's private vulnerability reporting; only the maintainers see the report.", ab_private_l: "Report a vulnerability privately",
     ds_title: "Disclaimer",
@@ -428,6 +429,8 @@ const UI = {
     source: "出处", undated: "日期不详", status: "状态",
     c_eyebrow: "本周变化", c_title: (n, s) => `本期记录 ${n} 条变化，${s === 0 ? "没有链调整档位" : `${s} 条链调整了档位`}。`,
     c_sub: "上周以来的变化，经人工核对。",
+    cr_sub: "这一版更正过的事实，一处一行，按链分组。", cr_n: (n) => `${n} 处更正`,
+    cr_line: (d, w) => `已更正 ${d}：${w}`, cr_f: { timeline: "时间线", latest: "最近一次变化", since: "抗量子主网起始" },
     c_empty_h: "每周变化记录", c_empty_p: "还没有发布过一期。", c_rss: "用 RSS 订阅",
     c_s1: "次档位调整", c_s2: "条变化", c_s3: "条链已核对", c_stage: "档位", c_older: "往期",
     tracker: "本站",
@@ -435,8 +438,6 @@ const UI = {
     f_by: "作者 ", f_onx: "X 上的 @balance0014", foot_btn_fix: "报错", foot_btn_submit: "申请收录", foot_btn_repo: "打开代码库",
     foot_cite: (v, d) => `版本 ${v}，${d}。数据采用 CC BY 4.0 许可，脚本采用 MIT 许可。`, foot_cite_link: "如何引用", foot_log: "代码更新记录",
     how_h: "如何评档", toc: "本页目录", gl_h: "术语表", gl_p: "", gl_cols: ["术语", "一句话解释"], ec_more: "难判的几条，我们怎么判", tp_updated: (d) => `更新于 ${d}`,
-    nav_notes: "事件解读", nt_h: "事件解读：大事对抗量子链意味着什么",
-    nt_pub: (d) => `发布于 ${d}`, nt_all: "全部解读",
     nav_att: "量子热度", nav_att_s: "量子热度", at_week: (a) => `${a} 起的一周`, at_span: (a, b) => `${a} 至 ${b}`,
     at_h: (n, up, p) => `最近 7 天 X 上提到量子和加密关键词的帖子有 ${n} 条，比前 7 天${up ? "多" : "少"} ${p}%。`, at_sc_h: "有多少切题",
     at_risk: "它衡量的是关注度，不是风险。", at_cmp: (a, b) => `最近 7 天：${a}–${b}`,
@@ -450,7 +451,7 @@ const UI = {
     at_ch_note: (r, m) => `编号小旗标出高峰：帖子数至少是前 8 个正常周中位数的 ${r} 倍、且不少于 ${m} 条的完整周，点开看同期发生的事。斜纹为标记周（垃圾信息，或查不到对应新闻的突增）：数照原样画，但不计入基线、排名和高峰。`,
     at_tip_all: (n) => `${n} 条帖子`, at_tip_r: (r) => `是前 8 个正常周中位数的 ${r} 倍`,
     at_ev_h: "高峰和同期发生的事", at_ev_p: "时间对得上不等于因果。",
-    at_ev_wait: "原因未查明", at_ev_note: "我们的解读", at_ev_now: "本周",
+    at_ev_wait: "原因未查明", at_ev_now: "本周",
     at_ev_q: (n, r, b) => `这一周 ${n} 条，是平时的 ${r} 倍；${b == null ? "还没回到平时水平" : b > 12 ? "之后几个月都高于原来水平" : `${b} 周后回到平时水平`}。`,
     at_ev_run: (n, d, k) => `${d} 当天 ${n} 条。本周进行中（第 ${k}/7 天），暂不比较。`,
     at_ev_nopk: (n, d) => `${d} 当天 ${n} 条；那一周没有达到高峰标准。`, at_ev_fl: (n) => `这一周 ${n} 条。`, at_ev_flk: "标记周",
@@ -535,6 +536,7 @@ const UI = {
     ab_title: "关于这份进度表",
     ab_who_h: "谁在做", ab_how_h: "怎么评档", ab_how: (v) => `每条链按公开规则（方法 v${v}）评 0 到 5 档。只有原始出处能定档：在跑的代码、发布版本、链上数据和提案库。计划和公告只展示，不评档。我们不做预测。`,
     ab_review_h: "谁在复核", ab_review: "每个档位由作者评定。改档之前，会另做一轮出处核对，用 AI 工具辅助阅读。每次改动都是公开提交，每个链页都列出评级历史，附原因和出处。每个档位都附出处；没有出处的写查过哪里。",
+    ab_fix_h: "纠错", ab_fix: ["我们纠正事实、日期和档位。", "我们 2 天内回复 ", "GitHub 上的问题", "。", "事实有更正时，记入", "本周变化", "，并在该链页面注明「已更正〈日期〉：〈改了什么〉」。"],
     ab_money_h: "资金来源", ab_disc_h: "利益披露", ab_disc: "作者投资抗量子方向，持有表中部分项目的代币。档位只按公开代码、链上参数和提案依公开规则评定，持仓不影响任何档位。",
     ab_contact_h: "联系我们", ab_public: "纠错、申请收录和提问都走 GitHub Issues，用现成的表单提交，每条回复都留有记录。", ab_private: "网站或数据流程的漏洞，通过 GitHub 的私密漏洞报告提交，报告只有维护者能看到。", ab_private_l: "私密报告漏洞",
     ds_title: "免责声明",
@@ -1074,7 +1076,7 @@ function chrome(view) {
   const ex = D.extra || {};
   const groups = [
     ["tracker", [["#overview", "nav_overview"], ["#chains", "ng_chains"], ex.milestones && ["milestones/", "ng_timeline"]]],
-    ["updates", [ex.official && ["official/", "nav_official"], ["x/", "nav_x"], ex.notes && ["notes/", "nav_notes"]]],
+    ["updates", [ex.official && ["official/", "nav_official"], ["x/", "nav_x"], D.has_changes && ["changes/", "nav_changes"]]],
     ["research", [ex.designers && ["designers/", "nav_designers"], ["method/", "nav_method"], ["data/", "ng_data"]]],
     ["about", [["about/", "nav_about"], ["disclaimer/", "nav_disc"]]],
   ].map(([g, items]) => [g, items.concat(tpages(g).map((x) => [x.slug + "/", null, x.nav])).filter(Boolean)]);
@@ -1103,7 +1105,7 @@ function chrome(view) {
       <details class="fmore"><summary>${esc(L("f_more"))}${ICON_CHEV}</summary>
     <div class="fcols">
       ${col(h1, [loc(href("about/"), L("nav_about")), loc(href("method/"), L("nav_method")), loc(href("disclaimer/"), L("nav_disc")), loc(href("about/") + "#contact", L("f_contact")), ...tp("about"), ext(URL_X, "X · @balance0014")])}
-      ${col(D.extra && (D.extra.designers || D.extra.official) ? L("f_h2") : h2, [D.extra && D.extra.milestones ? loc(href("milestones/"), L("ng_timeline")) : "", D.extra && D.extra.official ? loc(href("official/"), L("nav_official")) : "", D.extra && D.extra.designers ? loc(href("designers/"), L("nav_designers")) : "", loc(href("data/"), L("f_api")), D.extra && D.extra.attention ? loc(href("attention/"), L("nav_att")) : "", `<a href="${D.base}data/chains.csv">${esc(L("f_csv"))}</a>`, `<a href="${D.base}data/stage-history.csv">${esc(L("f_hist"))}</a>`, loc(href("x/"), L("nav_x")),  D.extra && D.extra.notes ? loc(href("notes/"), L("nav_notes")) : "", ...tp("data"), `<a href="${D.base}llms.txt">llms.txt</a>`, `<span class="fver mono">${esc(L("f_dv")(D.release.data_version))}</span>`])}
+      ${col(D.extra && (D.extra.designers || D.extra.official) ? L("f_h2") : h2, [D.extra && D.extra.milestones ? loc(href("milestones/"), L("ng_timeline")) : "", D.extra && D.extra.official ? loc(href("official/"), L("nav_official")) : "", D.extra && D.extra.designers ? loc(href("designers/"), L("nav_designers")) : "", loc(href("data/"), L("f_api")), D.extra && D.extra.attention ? loc(href("attention/"), L("nav_att")) : "", `<a href="${D.base}data/chains.csv">${esc(L("f_csv"))}</a>`, `<a href="${D.base}data/stage-history.csv">${esc(L("f_hist"))}</a>`, loc(href("x/"), L("nav_x")), D.has_changes ? loc(href("changes/"), L("nav_changes")) : "", ...tp("data"), `<a href="${D.base}llms.txt">llms.txt</a>`, `<span class="fver mono">${esc(L("f_dv")(D.release.data_version))}</span>`])}
       ${col(h3, [ext(URL_FIX, L("foot_btn_fix")), ext(URL_SUBMIT, L("foot_btn_submit")), ext(URL_LOG, L("f_fixlog")), ext(URL_ASK, L("ct")[2][0]), ext(URL_INTEGRATE, L("f_integrate")), ext(URL_BUG, L("err_l")), ext(URL_VULN, L("ab_private_l")), ext(REPO, L("f_repo"))])}
       ${col(h4, [...tp("cite"), loc(href("method/") + "#cite", L("foot_cite_link")), D.extra && D.extra.verify ? loc(href("verify/"), L("vf_nav")) : "", loc(href("data/") + "#license", L("f_lic")), loc(href("method/") + "#versions", L("mv_h")), ext(blob("CHANGELOG.md"), L("foot_log"))])}
     </div>
@@ -2336,6 +2338,7 @@ function renderChain() {
       ${holder}
       <div class="appeal"><a class="btn" href="${fixURL(c)}" target="_blank" rel="noopener" title="${esc(L("appeal_def"))}">${esc(L("appeal"))} ↗</a></div></section>
     ${c.stale_days > 90 ? `<p class="stale" role="note">${esc(L("stale")(c.reviewed, c.stale_days))}</p>` : ""}
+    ${D.corr ? `<p class="note-small corr-line"><a href="${href(`changes/${D.corr.date}/`)}#${esc(c.id)}">${esc(L("cr_line")(fmtDate(D.corr.date), T(D.corr.short)))} →</a></p>` : ""}
     ${tocNav(toc.map(([id, k]) => [id, L(k)]), "dtoc")}
     <div class="dmain">
       ${noScheme ? dsec("d-algo", L("d_algo_h"), algo.replace(/<\/div>$/, "") + cov.replace(/^<div class="card dcard kvgrid">/, "")) : dsec("d-algo", L("d_algo_h"), algo) + dsec("d-cov", L("d_cov_h"), cov)}
@@ -2463,6 +2466,25 @@ function renderChanges() {
   }
   const [C, ...older] = D.changes;
   const nameOf = (id) => { const c = D.names[id]; return c ? (lang === "zh" && c.zh ? c.zh : c.en) : null; };
+  /* an issue in the "Earlier issues" list: a weekly issue by its range and counts, a corrections issue by its title */
+  const nOf = (o) => o.kind === "corrections" ? o.chains.reduce((n, g) => n + g.items.length, 0) : 0;
+  const olderHTML = older.length ? `<section class="watch"><h2 style="font-size:19px">${esc(L("c_older"))}</h2><ul>${older.map((o) => o.kind === "corrections"
+    ? `<li><a href="${href(`changes/${o.date}/`)}">${esc(T(o.title))}</a> · ${esc(fmtDate(o.date))} · ${esc(L("cr_n")(nOf(o)))}</li>`
+    : `<li><a href="${href(`changes/${o.date}/`)}">${esc(fmtDate(o.range.from))} – ${esc(fmtDate(o.range.to))}</a> · ${esc(L("c_title")(o.items.length, o.items.filter((i) => i.stage && i.stage[0] !== i.stage[1]).length))}</li>`).join("")}</ul></section>` : "";
+  const fixBox = `<section class="card fix" style="max-width:860px"><p>${esc(L("foot_fix"))}</p><a class="btn primary" href="${URL_FIX}" target="_blank" rel="noopener">${esc(L("foot_btn_fix"))} ↗</a></section>`;
+  if (C.kind === "corrections") {
+    /* a corrections issue: one group per chain (its anchor is the chain id, which the chain page's "Corrected" line links to) */
+    const groups = C.chains.map((g) => `<section class="cr-g" id="${esc(g.chain)}" aria-labelledby="cr-${esc(g.chain)}"><h2 id="cr-${esc(g.chain)}"><a href="${chainURL(g.chain)}">${esc(nameOf(g.chain) || g.chain)}</a></h2><table class="cr-t"><tbody>${g.items.map((x) => `<tr><th scope="row">${esc(L("cr_f")[x.field])}</th><td>${esc(T(x))}</td></tr>`).join("")}</tbody></table></section>`).join("");
+    put("app", () => `<div class="page">
+    <section class="issue"><span class="eyebrow">${esc(L("c_eyebrow"))}</span><h1>${esc(T(C.title))}</h1><p data-desc>${esc(L("cr_sub"))}</p></section>
+    <div class="cr-list">${groups}</div>
+    ${olderHTML}
+    ${rss}
+    ${fixBox}
+  </div>`);
+    if (!PRE) initFeedCopy();
+    return;
+  }
   const items = C.items.map((it) => {
     const nm = nameOf(it.chain);
     const who = nm ? `<a href="${chainURL(it.chain)}">${esc(nm)}</a>` : esc(L("tracker"));
@@ -2477,9 +2499,9 @@ function renderChanges() {
     <div class="stat"><div class="card"><b>${changed}</b><span>${esc(L("c_s1"))}</span></div><div class="card"><b>${C.items.length}</b><span>${esc(L("c_s2"))}</span></div><div class="card"><b>${D.chain_count}</b><span>${esc(L("c_s3"))}</span></div></div>
     <ol class="clist">${items}</ol>
     ${D.xnew && D.xnew.length ? `<section class="xtalk xnew" aria-labelledby="xn-h"><h2 id="xn-h" style="font-size:19px">${esc(L("xt_new_h"))}</h2><p class="note-small">${esc(L("xt_new_p"))}</p>${((xl) => `${xl.head}<ol class="xl">${xl.items.join("")}</ol>`)(xList(D.xnew, (t) => nameOf(t.chain) ? `<a class="xc" href="${chainURL(t.chain)}">${chainIcon({ id: t.chain, icon: D.names[t.chain].icon, name: D.names[t.chain].en })}${esc(nameOf(t.chain))}</a> · ` : ""))}</section>` : ""}
-    ${older.length ? `<section class="watch"><h2 style="font-size:19px">${esc(L("c_older"))}</h2><ul>${older.map((o) => `<li><a href="${href(`changes/${o.date}/`)}">${esc(fmtDate(o.range.from))} – ${esc(fmtDate(o.range.to))}</a> · ${esc(L("c_title")(o.items.length, o.items.filter((i) => i.stage && i.stage[0] !== i.stage[1]).length))}</li>`).join("")}</ul></section>` : ""}
+    ${olderHTML}
     ${rss}
-    <section class="card fix" style="max-width:860px"><p>${esc(L("foot_fix"))}</p><a class="btn primary" href="${URL_FIX}" target="_blank" rel="noopener">${esc(L("foot_btn_fix"))} ↗</a></section>
+    ${fixBox}
   </div>`);
   if (!PRE) initFeedCopy();
 }
@@ -2823,13 +2845,14 @@ function renderAbout() {
   chrome("about");
   const urls = [URL_FIX, URL_SUBMIT, URL_ASK, URL_VULN, URL_X];
   const sec = (id, h, body) => `<h2 id="${id}">${esc(h)}</h2>${body}`;
-  const toc = [["who", "ab_who_h"], ["rating", "ab_how_h"], ["review", "ab_review_h"], ["funding", "ab_money_h"], ["disclosure", "ab_disc_h"], ["contact", "ab_contact_h"]];
+  const toc = [["who", "ab_who_h"], ["rating", "ab_how_h"], ["review", "ab_review_h"], ["corrections", "ab_fix_h"], ["funding", "ab_money_h"], ["disclosure", "ab_disc_h"], ["contact", "ab_contact_h"]];
   put("app", () => `<div class="page"><section class="how"><article class="prose">
     <span class="eyebrow">${esc(L("nav_about"))}</span><h1>${esc(L("ab_title"))}</h1>
     ${tocNav(toc.map(([id, k]) => [id, L(k)]))}
     ${sec("who", L("ab_who_h"), `<p>${esc(L("about_who"))}</p><p class="about-l"><span>${esc(L("about_links"))}${CO()}</span><a href="https://github.com/Balance0014" target="_blank" rel="noopener">GitHub · Balance0014 ↗</a> · <a href="${URL_X}" target="_blank" rel="noopener">X · @balance0014 ↗</a></p>`)}
     ${sec("rating", L("ab_how_h"), `<p>${esc(L("ab_how")(D.method))}${SEP(L("ab_how")(D.method))}<a href="${href("method/")}">${esc(L("nav_method"))} →</a></p>`)}
     ${sec("review", L("ab_review_h"), `<p>${esc(L("ab_review"))}${SEP(L("ab_review"))}<a href="${URL_LOG}" target="_blank" rel="noopener">${esc(L("ct_log"))} ↗</a></p>`)}
+    ${((f) => sec("corrections", L("ab_fix_h"), `<p>${esc(f[0])}${SEP(f[0])}${esc(f[1])}<a href="${REPO}/issues" target="_blank" rel="noopener">${esc(f[2])} ↗</a>${esc(f[3])}${SEP(f[3])}${esc(f[4])}<a href="${href("changes/")}">${esc(f[5])}</a>${esc(f[6])}</p>`))(L("ab_fix"))}
     ${sec("funding", L("ab_money_h"), `<p>${esc(L("about_money"))}</p>`)}
     ${sec("disclosure", L("ab_disc_h"), `<p>${esc(L("ab_disc"))}</p>`)}
     ${sec("contact", L("ab_contact_h"), `<p>${esc(L("ab_public"))}${SEP(L("ab_public"))}<b>${esc(L("ct_reply"))}</b></p>
@@ -2854,14 +2877,18 @@ function renderDisclaimer() {
 const siteLink = (u) => { if (!D.public_root || !u.startsWith(D.public_root)) return null; const r = u.slice(D.public_root.length); return /\.[a-z]+(#|$)/.test(r) || r.startsWith("zh/") ? D.base + r : href(r); };
 function renderProse() {
   const d = D.doc;
-  chrome(D.note ? "notes" : d.slug);
-  const block = (b) => b.p ? `<p>${b.label ? `<b>${esc(b.label)}</b>${SEP(b.label)}` : ""}${esc(b.p)}</p>` : b.list ? `<ul>${b.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`
+  chrome(d.slug);
+  /* a list item may carry the sources of its one statement: bracketed links after it, as the data writes them */
+  const [bo, bc] = lang === "zh" ? ["〔", "〕"] : [" [", "]"];
+  const srcA = (a) => { const own = siteLink(a.href); return own ? `<a href="${esc(own)}">${esc(a.text)}</a>` : `<a href="${esc(a.href)}" target="_blank" rel="noopener">${esc(a.text)}</a>`; };
+  const li = (x) => typeof x === "string" ? esc(x) : esc(x.text) + x.src.map((a) => bo + srcA(a) + bc).join("");
+  const block = (b) => b.p ? `<p>${b.label ? `<b>${esc(b.label)}</b>${SEP(b.label)}` : ""}${esc(b.p)}</p>` : b.list ? `${b.label ? `<p class="ul-l"><b>${esc(b.label)}</b></p>` : ""}<ul>${b.list.map((x) => `<li>${li(x)}</li>`).join("")}</ul>`
     : b.links ? `<p class="row-btns">${b.label ? `<b class="rb-l">${esc(b.label)}</b>` : ""}${b.links.map((a) => { const own = siteLink(a.href); return own ? `<a class="btn" href="${esc(own)}">${esc(a.text)} →</a>` : `<a class="btn" href="${esc(a.href)}" target="_blank" rel="noopener">${esc(a.text)} ↗</a>`; }).join("")}</p>` : `<p class="note-small">${esc(b.note)}</p>`;
   const heads = d.sections.filter((x) => x.h);
   const toc = heads.length > 2 ? tocNav(heads.map((x) => [x.id, x.h])) : "";
   put("app", () => `<div class="page"><section class="how"><article class="prose">
-    <span class="eyebrow">${D.note ? `<a href="${href("notes/")}">${esc(L("nav_notes"))}</a>` : esc(L("ng")[d.group])}</span><h1>${esc(d.title)}</h1>${d.lede ? `<p class="lede" data-desc>${esc(d.lede)}</p>` : ""}
-    ${D.note ? `<p class="note-small mono">${esc(L("nt_pub")(fmtDate(d.date)))}${d.updated ? ` · ${esc(L("tp_updated")(fmtDate(d.updated)))}` : ""}</p>` : d.updated ? `<p class="note-small mono">${esc(L("tp_updated")(fmtDate(d.updated)))}</p>` : ""}${toc}
+    <span class="eyebrow">${esc(L("ng")[d.group])}</span><h1>${esc(d.title)}</h1>${d.lede ? `<p class="lede" data-desc>${esc(d.lede)}</p>` : ""}
+    ${d.updated ? `<p class="note-small mono">${esc(L("tp_updated")(fmtDate(d.updated)))}</p>` : ""}${toc}
     ${d.sections.map((x) => `${x.h ? `<h2 id="${x.id}">${esc(x.h)}</h2>` : `<div id="${x.id}"></div>`}${x.body.map(block).join("")}`).join("")}
     <p class="note-small"><a href="${href("about/")}">${esc(L("nav_about"))} →</a> · <a href="${href("method/")}">${esc(L("nav_method"))} →</a></p>
   </article></section></div>`);
@@ -2940,8 +2967,8 @@ function renderAttention() {
   const st = { range: "2y", log: false };
   const pick = () => st.range === "all" ? all : all.slice(-(st.range === "2y" ? 104 : 260));
   const btn = (k, v, t) => `<button type="button" class="btn sm" data-${k}="${v}" aria-pressed="${String(st[k === "range" ? "range" : "log"]) === String(v)}">${esc(t)}</button>`;
-  /* an event: what happened, its primary source, the quoted line and, when we wrote one, our note on it */
-  const evHTML = (x) => `<p>${esc(x.what)}${SEP(x.what)}<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(host(x.url))} ↗</a>${x.note ? `${SEP(host(x.url))}<a href="${href("notes/" + x.note + "/")}">${esc(L("at_ev_note"))} →</a>` : ""}</p>${x.quote ? `<blockquote class="att-quote" lang="en">“${esc(x.quote)}”</blockquote>` : ""}`;
+  /* an event: what happened, its primary source and the quoted line */
+  const evHTML = (x) => `<p>${esc(x.what)}${SEP(x.what)}<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(host(x.url))} ↗</a></p>${x.quote ? `<blockquote class="att-quote" lang="en">“${esc(x.quote)}”</blockquote>` : ""}`;
   const row = (id, n, d, body, q) => `<li${id ? ` id="${id}"` : ""} class="att-ev"><span class="att-n mono${typeof n === "number" ? "" : /^<i/.test(n) ? " fl" : " now"}">${n}</span><div class="att-ev-b"><span class="note-small mono">${esc(fmtDate(d))}</span>${body}<p class="note-small">${esc(q)}</p></div></li>`;
   const pend = A.pending.map((x) => row("", esc(L("at_ev_now")), x.date, evHTML(x), x.week_complete === false ? L("at_ev_run")(N0(x.day_count || 0), fmtDate(x.peak_day), A.days_in_last) : L("at_ev_nopk")(N0(x.day_count || 0), fmtDate(x.peak_day))));
   /* the peaks and the flagged weeks, newest first: a flagged week shows why it is flagged instead of an event */
@@ -3018,15 +3045,6 @@ function attSave(kind, rows, log) {
   if (kind === "svg") return save(blob, "svg");
   const img = new Image(); img.onload = () => { const c = document.createElement("canvas"); c.width = 1440; c.height = 660; c.getContext("2d").drawImage(img, 0, 0, 1440, 660); c.toBlob((b) => save(b, "png"), "image/png"); };
   img.src = URL.createObjectURL(blob);
-}
-
-/* notes on big events: newest first, each with its date, the question it answers and one line on the answer */
-function renderNotes() {
-  chrome("notes");
-  put("app", () => `<div class="page"><section class="how"><article class="prose">
-    <span class="eyebrow">${esc(L("ng").updates)}</span><h1>${esc(L("nt_h"))}</h1>
-    <ol class="notes">${D.notes.map((n) => `<li><span class="note-small mono">${esc(fmtDate(n.date))}</span><h2><a href="${href(`notes/${n.slug}/`)}">${esc(n.title)}</a></h2><p>${esc(n.desc)}</p></li>`).join("")}</ol>
-  </article></section></div>`);
 }
 
 /* a script error on the page: kept in this browser only (the last ten: time, page path and message; nothing about the
@@ -3568,7 +3586,7 @@ const PLACE = (() => {
 })();
 
 /* ---------- start ---------- */
-({ home: renderHome, chain: renderChain, changes: renderChanges, x: renderX, method: renderMethod, data: renderData, about: renderAbout, disclaimer: renderDisclaimer, prose: renderProse, notes: renderNotes, attention: renderAttention, designers: renderDesigners, milestones: renderMilestones, official: renderOfficial, archive: renderArchive, verify: renderVerify })[D.page]();
+({ home: renderHome, chain: renderChain, changes: renderChanges, x: renderX, method: renderMethod, data: renderData, about: renderAbout, disclaimer: renderDisclaimer, prose: renderProse, attention: renderAttention, designers: renderDesigners, milestones: renderMilestones, official: renderOfficial, archive: renderArchive, verify: renderVerify })[D.page]();
 if (PRE) globalThis.OUT = OUT;
 else if ((D.page === "home" || D.page === "milestones") && /[?&]shot=1\b/.test(location.search)) buildShots();
 else { glossify(document.getElementById("app")); initCite(); initShare(); if (PLACE.pending) PLACE.restore(PLACE.pending); }

@@ -367,11 +367,9 @@ TEXT = {
            'changes_title': 'This week in post-quantum blockchains · Post-Quantum Blockchains',
            'feed_title': 'This week in post-quantum blockchains',
            'feed_item': lambda a, b, n, m: f"{a} to {b}: {n} change{'' if n == 1 else 's'}, {'no stage changes' if m == 0 else str(m) + ' stage change' + ('' if m == 1 else 's')}",
-           'changes_desc': 'What the weekly patrol found: new releases, proposal status changes, network status changes and stage changes, each with its source.',
-           'notes_title': 'Notes: what the big news means for post-quantum chains · Post-Quantum Blockchains',
+           'changes_desc': 'What the weekly patrol found: new releases, proposal status changes, network status changes and stage changes, each with its source; and the facts we corrected, by chain.',
            'att_title': 'Quantum attention: posts on X mentioning quantum and crypto keywords, week by week · Post-Quantum Blockchains',
            'att_desc': 'Posts on X mentioning quantum and crypto keywords, counted every day since 2018 from X’s official counts, with the peaks and what happened at the same time. CC BY 4.0: free to republish with credit.',
-           'notes_desc': 'What the big news means for post-quantum chains: each note answers the question people are asking, from our data and primary sources.',
            'x_title': 'What blockchains say about their quantum plans on X · Post-Quantum Blockchains',
            'nf_title': 'Page not found · Post-Quantum Blockchains', 'nf_h': 'This page does not exist.', 'nf_p': 'The link may be old, or the chain may be listed under another name. Search the table or start from the overview.',
            'nf_search': 'Search chains, schemes or tickers', 'nf_go': 'Search', 'nf_all': 'All chains', 'nf_method': 'How we rate',
@@ -397,11 +395,9 @@ TEXT = {
            'changes_title': '本周抗量子进展 · 抗量子区块链进度表',
            'feed_title': '本周抗量子进展',
            'feed_item': lambda a, b, n, m: f"{a} 至 {b}：本期 {n} 条变化，{'没有链调整档位' if m == 0 else f'{m} 条链调整了档位'}",
-           'changes_desc': '每周巡查发现的变化：新发布版本、提案状态、网络状态和档位调整，每条都附出处。',
-           'notes_title': '事件解读：大事对抗量子链意味着什么 · 抗量子区块链进度表',
+           'changes_desc': '每周巡查发现的变化：新发布版本、提案状态、网络状态和档位调整，每条都附出处；以及我们更正过的事实，按链列出。',
            'att_title': '量子热度：X 上提到量子和加密关键词的帖子，按周 · 抗量子区块链进度表',
            'att_desc': 'X 上提到量子和加密关键词的帖子，2018 年起逐日统计，来自 X 官方计数，标出高峰和同期发生的事。CC BY 4.0：注明出处即可转载。',
-           'notes_desc': '大事对抗量子链意味着什么：每篇回答大家正在问的那个问题，用我们的数据和出处作答。',
            'x_title': '各条链在 X 上怎么谈抗量子 · 抗量子区块链进度表',
            'nf_title': '页面不存在 · 抗量子区块链进度表', 'nf_h': '这个页面不存在。', 'nf_p': '链接可能已经过时，或者这条链用的是另一个名字。可以在表格里搜索，或者从总览开始。',
            'nf_search': '搜索链、签名方案或代码', 'nf_go': '搜索', 'nf_all': '全部链', 'nf_method': '评档方法',
@@ -864,7 +860,9 @@ def text_pages():
     """Load data/pages/*.json. Each file: slug, group (menu group), nav/title/desc/lede as {en, zh}, optional updated (YYYY-MM-DD),
     optional faq: true (FAQPage structured data, one question per headed section; a section with faq: false is left out),
     and sections: [{id, h: {en, zh} (optional), body: [{p: {en, zh}, label: {en, zh} (optional, a bold run-in lead)} |
-    {list: [{en, zh}, ...]} | {note: {en, zh}} | {links: [{href: https URL, text: {en, zh}}, ...], label: {en, zh} (optional)} (a row of buttons)]}]. lede is optional. "{asof}" in any text becomes the data date, "{top_n}" the market-cap cut (TOP_N)."""
+    {list: [{en, zh} | {text: {en, zh}, src: [{href, text: {en, zh}}, ...]}, ...], label: {en, zh} (optional)} (src: the sources of that
+    one statement, as links after it) | {note: {en, zh}} | {links: [{href: https URL, text: {en, zh}}, ...], label: {en, zh} (optional)}
+    (a row of buttons)]}]. A block with faq: true is the section's answer in the FAQPage data, without its label (else the whole body is). lede is optional. "{asof}" in any text becomes the data date, "{top_n}" the market-cap cut (TOP_N)."""
     out = []
     for f in sorted((ROOT / PAGES_DIR).glob('*.json')) if (ROOT / PAGES_DIR).is_dir() else []:
         doc = json.loads(f.read_text(encoding='utf-8'))
@@ -882,7 +880,7 @@ def text_pages():
 
 
 def check_text_doc(doc, where, keys=('nav', 'title', 'desc', 'lede')):
-    """The parts a text page and a note share: titles in both languages, sections of known blocks, no banned word."""
+    """A text page's titles in both languages, sections of known blocks, and no banned word."""
     for k in keys:
         if k == 'lede' and k not in doc:
             continue
@@ -892,14 +890,17 @@ def check_text_doc(doc, where, keys=('nav', 'title', 'desc', 'lede')):
         if not re.fullmatch(r'[a-z0-9-]+', sec.get('id', '')) or ('h' in sec and not (sec['h'].get('en') and sec['h'].get('zh'))) or not sec.get('body'):
             sys.exit(f'{where}: section {i + 1} needs an id (lowercase, hyphens), a body, and a heading in en and zh if it has one')
         for b in sec['body']:
-            kinds = set(b) - {'label'}
-            if len(kinds) != 1 or not kinds <= {'p', 'list', 'note', 'links'} or ('label' in b and not kinds & {'p', 'links'}):
-                sys.exit(f'{where}: section {sec["id"]}: each body block is one of p or links (each with an optional label), list, note')
+            kinds = set(b) - {'label', 'faq'}
+            if len(kinds) != 1 or not kinds <= {'p', 'list', 'note', 'links'} or ('label' in b and not kinds & {'p', 'links', 'list'}) or b.get('faq', True) is not True:
+                sys.exit(f'{where}: section {sec["id"]}: each body block is one of p, links or list (each with an optional label), note; faq can only be true')
             # href is one https URL, or {en, zh} when each language links to its own page
             urls = lambda h: [h.get('en'), h.get('zh')] if isinstance(h, dict) else [h]
-            if 'links' in b and not all(all(str(u or '').startswith('https://') for u in urls(a.get('href'))) and a.get('text', {}).get('en')
-                                        and a['text'].get('zh') for a in b['links']):
+            link_ok = lambda a: all(str(u or '').startswith('https://') for u in urls(a.get('href'))) and a.get('text', {}).get('en') and a['text'].get('zh')
+            if not all(link_ok(a) for a in b.get('links', []) + [a for x in b.get('list', []) for a in x.get('src', [])]):
                 sys.exit(f'{where}: section {sec["id"]}: each link needs an https:// href (or one per language) and text in en and zh')
+            if any(not ((set(x) == {'en', 'zh'} and x['en'] and x['zh']) or (set(x) == {'text', 'src'} and x['text'].get('en') and x['text'].get('zh') and x['src']))
+                   for x in b.get('list', [])):
+                sys.exit(f'{where}: section {sec["id"]}: each list item is {{en, zh}} or {{text: {{en, zh}}, src: [links]}}')
     if not doc.get('sections'):
         sys.exit(f'{where}: no sections')
     if banned_words(json.dumps(doc, ensure_ascii=False)):
@@ -907,22 +908,9 @@ def check_text_doc(doc, where, keys=('nav', 'title', 'desc', 'lede')):
     return doc
 
 
-NOTES_DIR = 'data/notes'  # notes on big events (/notes/{slug}/): written only when something happens, titled with the question people ask
-
-
-def notes():
-    """Load data/notes/*.json, newest first. Each file has the text-page fields (slug, title, desc, lede, sections; optional faq)
-    without the menu ones, plus date (YYYY-MM-DD, first published) and optional updated."""
-    out = []
-    for f in sorted((ROOT / NOTES_DIR).glob('*.json')) if (ROOT / NOTES_DIR).is_dir() else []:
-        doc = json.loads(f.read_text(encoding='utf-8'))
-        where = f'{NOTES_DIR}/{f.name}'
-        if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', doc.get('slug', '')) or f.stem != doc['slug']:
-            sys.exit(f'{where}: slug must be lowercase words joined by hyphens, the same as the file name')
-        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', doc.get('date', '')) or not re.fullmatch(r'(\d{4}-\d{2}-\d{2})?', doc.get('updated', '')):
-            sys.exit(f'{where}: date (and updated, if given) must be YYYY-MM-DD')
-        out.append(check_text_doc(doc, where, ('title', 'desc', 'lede')))
-    return sorted(out, key=lambda d: d['date'], reverse=True)
+# /notes/ (notes on big events) was withdrawn in 0.7.3: its four old addresses stay as redirect pages to the edge case they
+# covered, and scripts/validate.py checks that nothing else is published under /notes/
+NOTES_REDIRECTS = {'notes/': 'edge-cases/#lattice-2026-11-30', 'notes/lattice-papers-2026-11-30/': 'edge-cases/#lattice-2026-11-30'}
 
 
 GLOSSARY = 'data/glossary.json'  # one-line explanations of terms, shown where each first appears on a page
@@ -991,13 +979,8 @@ def attention_view(views):
     if bad:
         sys.exit('data/attention/summary.json does not match x_daily.json (run python3 scripts/attention.py):\n' + '\n'.join(bad))
     summ = load('data/attention/summary.json', None)
-    notes = {}  # an event's see_also: notes links the note written on it (its slug ends with the event's date)
-    for f in sorted((ROOT / NOTES_DIR).glob('*.json')) if (ROOT / NOTES_DIR).is_dir() else []:
-        n = json.loads(f.read_text(encoding='utf-8'))
-        notes[n['slug'][-10:]] = n['slug']
     evs = (load('data/attention/events.json', None) or {}).get('events', [])
     for e in evs:
-        e['note'] = notes.get(e['date']) if e.get('see_also') == 'notes' else None
         e['day_count'] = by_day.get(e.get('peak_day'))
     eps = AT.episodes(weeks, daily['days'])
     for e in eps:
@@ -1233,7 +1216,7 @@ def level_csv(ap):
     return ' / '.join(str(x) for x in lv) + ''.join(f'; {f} set not stated' for f in ap.get('open') or [])
 
 
-def write_data_files(out, views, checked, release, base, has_changes, tpages=(), nts=(), att=None):
+def write_data_files(out, views, checked, release, base, has_changes, tpages=(), att=None):
     """Data downloads and llms.txt, served next to the pages so people and AI assistants can read the tracker without
     the website. They are written fresh from data/ on every build, so they always match the pages."""
     d = out / 'data'
@@ -1280,7 +1263,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
              f'- [Method]({ORIGIN + base}method/): how stages are rated, evidence grades, network checks, coverage and limits']
     lines.append(f'- [On X]({ORIGIN + base}x/): every post on X we have recorded, newest first (headline numbers cover the last {X_DAYS} days), by official accounts '
                  f'and people with a public identity around each chain, about its post-quantum plans; each original post checked; claims only, they never change a stage')
-    lines.append(f'- [This week]({ORIGIN + base}changes/): changes found by the weekly patrol, one page per issue (changes/YYYY-MM-DD/), '
+    lines.append(f'- [This week]({ORIGIN + base}changes/): changes found by the weekly patrol, and the facts corrected in a release, one page per issue (changes/YYYY-MM-DD/), '
                  f'also as RSS ({ORIGIN + base}changes/feed.xml)')
     if att:
         l7 = att['last7']
@@ -1290,10 +1273,6 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
                      f"(from {l7['rank_week']}) ranks #{l7['rank_among_weeks']} of {l7['weeks_ranked']} complete weeks. Data: "
                      f'{ORIGIN + base}data/attention/x_weekly.csv, x_daily.csv, x_weekly.json, x_daily.json, flags.json (weeks left out of '
                      f'the baseline and rank), events.json, summary.json (the headline figures, cleaning and query notes); chart to embed: chart.svg (chart-zh.svg)')
-    if nts:
-        lines.append(f'- [Notes]({ORIGIN + base}notes/): written only when something big happens, each answering the question people ask, '
-                     'from our data and primary sources')
-        lines += [f"  - [{n['title']['en']}]({ORIGIN + base}notes/{n['slug']}/): {n['desc']['en']}" for n in nts]
     lines.append(f'- [About]({ORIGIN + base}about/): who builds and reviews the tracker, funding, disclosure and contact')
     lines.append(f'- [Disclaimer]({ORIGIN + base}disclaimer/): not investment advice, not a security rating, not a forecast')
     for d in tpages:
@@ -1677,8 +1656,44 @@ def site_views():
     return data, mc, mcap_date, checked, views
 
 
-def write_feeds(out, changes, base):
-    """RSS 2.0, one feed per language: an item per weekly issue, newest first, linking to that issue's own page."""
+# what a corrected fact is, as the corrections table labels its rows
+CORR_FIELDS = {'timeline': {'en': 'Timeline', 'zh': '时间线'}, 'latest': {'en': 'Latest change', 'zh': '最近一次变化'},
+               'since': {'en': 'On mainnet since', 'zh': '抗量子主网起始'}}
+
+
+def corrections(changes, ids):
+    """Check the corrections issues in data/changes/ (kind: corrections, written by hand when a release corrects facts) and
+    return, per chain, the newest one: {date, short} for the line on that chain page, which links to the issue."""
+    out = {}
+    for c in changes:
+        if c.get('kind') != 'corrections':
+            continue
+        where = f"data/changes/{c.get('date')}.json"
+        two = lambda x: isinstance(x, dict) and x.get('en') and x.get('zh')
+        if not (re.fullmatch(r'\d{4}-\d{2}-\d{2}', c.get('date', '')) and two(c.get('title')) and c.get('chains')):
+            sys.exit(f'{where}: a corrections issue needs date (YYYY-MM-DD), title in en and zh, and chains')
+        for g in c['chains']:
+            if g.get('chain') not in ids or not two(g.get('short')) or not g.get('items') or not all(two(x) and x.get('field') in CORR_FIELDS for x in g['items']):
+                sys.exit(f"{where}: {g.get('chain')}: each chain needs a listed chain id, short in en and zh, and items in en and zh, "
+                         f"each with a field ({', '.join(CORR_FIELDS)})")
+            if g['chain'] in [x['chain'] for x in c['chains']][:c['chains'].index(g)]:
+                sys.exit(f"{where}: {g['chain']} is listed twice; one group per chain")
+            out.setdefault(g['chain'], {'date': c['date'], 'short': g['short']})
+        if banned_words(json.dumps(c, ensure_ascii=False)):
+            sys.exit(f'{where}: banned word: {banned_words(json.dumps(c, ensure_ascii=False))}')
+    return out
+
+
+def issue_title(c, lang):
+    """An issue's headline: a corrections issue's title, or a weekly issue's range and counts."""
+    if c.get('kind') == 'corrections':
+        return c['title'][lang]
+    n, m = len(c['items']), sum(1 for x in c['items'] if x.get('stage') and x['stage'][0] != x['stage'][1])
+    return TEXT[lang]['feed_item'](c['range']['from'], c['range']['to'], n, m)
+
+
+def write_feeds(out, changes, base, names):
+    """RSS 2.0, one feed per language: an item per issue (weekly or corrections), newest first, linking to that issue's own page."""
     from email.utils import format_datetime
     from datetime import datetime, timezone
     esc = lambda x: html.escape(x or '', quote=True)
@@ -1687,9 +1702,12 @@ def write_feeds(out, changes, base):
         t, page = TEXT[lang], ORIGIN + base + ('zh/' if lang == 'zh' else '') + 'changes/'
         items = ''
         for c in changes:
-            n, m = len(c['items']), sum(1 for i in c['items'] if i.get('stage') and i['stage'][0] != i['stage'][1])
-            body = '\n'.join(f"{i['date']} · {i.get(lang) or i.get('en', '')}" for i in c['items'])
-            items += (f'<item><title>{esc(t["feed_item"](c["range"]["from"], c["range"]["to"], n, m))}</title><link>{page}{c["date"]}/</link>'
+            if c.get('kind') == 'corrections':
+                body = '\n'.join(f"{names[g['chain']][lang] or names[g['chain']]['en']} · {CORR_FIELDS[x['field']][lang]} · {x[lang]}"
+                                 for g in c['chains'] for x in g['items'])
+            else:
+                body = '\n'.join(f"{i['date']} · {i.get(lang) or i.get('en', '')}" for i in c['items'])
+            items += (f'<item><title>{esc(issue_title(c, lang))}</title><link>{page}{c["date"]}/</link>'
                       f'<guid isPermaLink="false">pq-weekly-{lang}-{c["date"]}</guid><pubDate>{rfc(c["date"])}</pubDate><description>{esc(body)}</description></item>')
         last = rfc(changes[0]['date']) if changes else ''
         xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
@@ -1760,7 +1778,6 @@ def main():
     EXTRA.update({k: getattr(args, k) for k in EXTRA})
     people, tl = load(EXTRA['people']), load(EXTRA['timeline'])
     tpages = text_pages()
-    nts = notes()
     gloss = glossary()
     people = people and people_view(people, load(EXTRA_LABELS['people']))
     tl = tl and timeline_view(tl, load(EXTRA_LABELS['timeline']))
@@ -1773,6 +1790,7 @@ def main():
     changes_dir = ROOT / args.changes
     changes = sorted((json.loads(p.read_text(encoding='utf-8')) for p in changes_dir.glob('*.json')),
                      key=lambda x: x['date'], reverse=True) if changes_dir.exists() else []
+    corr = corrections(changes, {v['id'] for v in views})
     head = headline(views, checked)
     xs, xposts = head['x'], x_history(views)
     months = milestone_months(views, checked)
@@ -1826,7 +1844,7 @@ def main():
                   'has_changes': bool(changes), 'data_url': REPO + '/tree/main/data', 'chain_count': len(views), 'top_n': TOP_N,
                   'release': release, 'examples': examples, 'site_url': ORIGIN + path_for(lang, ''), 'site_root': ORIGIN + path_for('en', ''), 'public_root': ORIGIN + PUBLIC_BASE,
                   'asof': asof, 'method': method_versions[-1]['version'], 'shots': shots, 'logo_svg': LOGO_SVG,
-                  'extra': {'milestones': True, 'designers': bool(people), 'official': bool(tl), 'verify': bool(archs), 'notes': bool(nts), 'attention': bool(att),
+                  'extra': {'milestones': True, 'designers': bool(people), 'official': bool(tl), 'verify': bool(archs), 'attention': bool(att),
                             'pages': [{'slug': d['slug'], 'group': d['group'], 'foot': d.get('foot', ''), 'nav': page_text(d['nav'], lang)} for d in tpages]}, 'econ_vocab': econ_vocab,
                   'gloss': [{'t': x['term'][lang], 'd': x['def'][lang], 'm': x['match'][lang]} for x in gloss]}
         home = dict(common, page='home', xs=xs, head=head, att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views])
@@ -1848,7 +1866,7 @@ def main():
                   'mainEntity': [{'@type': 'Question', 'name': t['chain_q'].format(name=nm, sp=sp),
                                   'acceptedAnswer': {'@type': 'Answer', 'text': desc + cited[lang](v)}}]}
             page_u, badge_u, card_u, short_u = embed_urls(v, base)
-            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], nav=nav, embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u}),
+            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], nav=nav, corr=corr.get(v['id']), embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u}),
                           t['chain_title'].format(name=nm, sp=sp), desc, ld))
         pages.append((lang, 'method/', dict(common, page='method', chains=[], left_out=left_out, head=head, methods=method_versions), t['method_title'], '', None))
         pages.append((lang, 'about/', dict(common, page='about', chains=[]), t['about_title'], t['about_desc'], None))
@@ -1858,8 +1876,10 @@ def main():
             ld = None
             if d.get('faq'):  # a page of questions and answers: one Question per headed section (each has its own anchor)
                 url = ORIGIN + path_for(lang, doc['slug'] + '/')
-                ans = lambda sec: ' '.join(((b['label'] + ('' if b['label'][-1] in '。，：；！？、' else ' ')) if b.get('label') else '') + b['p'] if 'p' in b else ' '.join(b['list']) if 'list' in b
-                                           else b.get('note', '') for b in sec['body'] if 'links' not in b).strip()
+                item = lambda x: x if isinstance(x, str) else x['text']
+                ans = lambda sec: ' '.join(((b['label'] + ('' if b['label'][-1] in '。，：；！？、' else ' ')) if b.get('label') and not b.get('faq') else '') + b['p'] if 'p' in b
+                                           else ' '.join(map(item, b['list'])) if 'list' in b else b.get('note', '')
+                                           for b in sec['body'] if 'links' not in b and (b.get('faq') or not any(x.get('faq') for x in sec['body']))).strip()
                 ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'zh-Hans' if lang == 'zh' else 'en', 'url': url,
                       'mainEntity': [{'@type': 'Question', 'name': sec['h'], 'url': f"{url}#{sec['id']}",
                                       'acceptedAnswer': {'@type': 'Answer', 'text': ans(sec)}} for sec in d['sections'] if sec.get('h') and sec.get('faq', True)]}
@@ -1873,17 +1893,6 @@ def main():
                                    for f, enc in (('x_weekly.csv', 'text/csv'), ('x_daily.csv', 'text/csv'), ('x_weekly.json', 'application/json'), ('x_daily.json', 'application/json'), ('chart.svg', 'image/svg+xml'))]}
             pages.append((lang, 'attention/', dict(common, page='attention', chains=[], att=page_text(att, lang), origin=ORIGIN),
                           t['att_title'], t['att_desc'], ld))
-        if nts:  # notes on big events: an index, then one page each with Article structured data
-            pages.append((lang, 'notes/', dict(common, page='notes', chains=[], notes=[{k: page_text(n[k], lang) for k in ('slug', 'title', 'desc', 'date')}
-                                                                                     for n in nts]), t['notes_title'], t['notes_desc'], None))
-            for n in nts:
-                d = json.loads(json.dumps(dict(page_text(n, lang), group='updates'), ensure_ascii=False).replace('{asof}', asof).replace('{top_n}', str(TOP_N)))
-                url = ORIGIN + path_for(lang, f"notes/{n['slug']}/")
-                ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': d['title'], 'description': d['desc'], 'url': url,
-                      'inLanguage': 'zh-Hans' if lang == 'zh' else 'en', 'datePublished': n['date'], 'dateModified': n.get('updated') or n['date'],
-                      'author': {'@type': 'Person', 'name': embeds.HANDLE, 'url': embeds.AUTHOR_URL},
-                      'isPartOf': {'@type': 'WebSite', 'name': t['brand'], 'url': ORIGIN + path_for(lang, '')}}
-                pages.append((lang, f"notes/{n['slug']}/", dict(common, page='prose', chains=[], doc=d, note=True), d['title'] + t['title_tail'], d['desc'], ld))
         pages.append((lang, 'milestones/', dict(common, page='milestones', chains=home['chains'], months=months, events=events), t['ms_title_t'], '', None))
         if people:
             uses = {}  # NIST submission id -> the chains whose algo_chips name that scheme (biggest first, as in the table)
@@ -1914,19 +1923,18 @@ def main():
                                        xposts=[dict(t, summary=one_lang(t['summary'], lang), relation=one_lang(t['relation'], lang)) for t in xposts]),
                       t['x_title'], '', None))
         # the weekly page always exists (with its RSS feed); before the first issue it says so
-        since = changes[0]['range']['from'] if changes else None
+        since = changes[0]['range']['from'] if changes and 'range' in changes[0] else None
         xnew = sorted(({**t, 'chain': v['id']} for v in views for t in v['x_talk'] if t['date'] >= since), key=lambda t: t['date'], reverse=True) if since else []
         pages.append((lang, 'changes/', dict(common, page='changes', chains=[], changes=changes, names=names, xnew=xnew, origin=ORIGIN,
                                              feed=path_for(lang, 'changes/') + 'feed.xml'),
                       t['changes_title'], t['changes_desc'], None))
         # every issue also has its own address (/changes/YYYY-MM-DD/), so an old issue stays findable; the feed links there
         for i, c in enumerate(changes):
-            n, m = len(c['items']), sum(1 for x in c['items'] if x.get('stage') and x['stage'][0] != x['stage'][1])
             xin = sorted(({**t, 'chain': v['id']} for v in views for t in v['x_talk'] if c['range']['from'] <= t['date'] <= c['range']['to']),
-                         key=lambda t: t['date'], reverse=True)
+                         key=lambda t: t['date'], reverse=True) if 'range' in c else []
             pages.append((lang, f"changes/{c['date']}/", dict(common, page='changes', chains=[], changes=changes[i:], issue=c['date'], names=names,
                                                              xnew=xin, origin=ORIGIN, feed=path_for(lang, 'changes/') + 'feed.xml'),
-                          t['feed_item'](c['range']['from'], c['range']['to'], n, m) + t['title_tail'], t['changes_desc'], None))
+                          issue_title(c, lang) + t['title_tail'], t['changes_desc'], None))
     for lang, rel, d, *_ in pages:
         d['alt'] = path_for('zh' if lang == 'en' else 'en', rel)
 
@@ -1961,7 +1969,7 @@ def main():
     key = (SITE_SRC / 'indexnow-key.txt').read_text(encoding='utf-8').strip()
     (out / f'{key}.txt').write_text(key + '\n', encoding='utf-8')
     esc = lambda s: html.escape(s or '', quote=True)
-    write_data_files(out, views, checked, release, base, bool(changes), tpages, nts, att)
+    write_data_files(out, views, checked, release, base, bool(changes), tpages, att)
     if att:
         write_attention_files(out, att)
     for k, name in (('people', 'nist-signature-people.json'), ('timeline', 'authority-timeline.json'), ('econ', 'token-economics.json')):
@@ -1986,9 +1994,27 @@ def main():
             f'<!doctype html><html lang="{"zh-Hans" if l == "zh" else "en"}"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
             f'<meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{ORIGIN + to}"><title>{esc(TEXT[l]["data_title"])}</title></head>'
             f'<body><p><a href="{to}">{esc(TEXT[l]["data_title"])}</a></p></body></html>\n', encoding='utf-8')
+    # the withdrawn /notes/ addresses: one redirect page each, in both languages, to the edge case that replaced them
+    # (noindex, left out of the sitemap; scripts/validate.py allows nothing else under /notes/)
+    ec = next((d for d in tpages if d['slug'] == 'edge-cases'), None)
+    for rel, target in NOTES_REDIRECTS.items():
+        anchor = target.split('#')[1]
+        if not ec or not any(sec['id'] == anchor for sec in ec['sections']):
+            sys.exit(f'/{rel} redirects to /{target}, which does not exist (data/pages/edge-cases.json needs a section with id "{anchor}")')
+        for l in ('en', 'zh'):
+            to = path_for(l, target)
+            name = next(sec['h'][l] for sec in ec['sections'] if sec['id'] == anchor)
+            line = (f'这一页已撤下，内容见边界案例：<a href="{to}">{esc(name)}</a>' if l == 'zh' else
+                    f'This page has been withdrawn. See the edge case: <a href="{to}">{esc(name)}</a>')
+            dest = out / ('zh' if l == 'zh' else '') / rel / 'index.html'
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(
+                f'<!doctype html><html lang="{"zh-Hans" if l == "zh" else "en"}"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+                f'<meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{ORIGIN + to}"><title>{esc(name)}</title></head>'
+                f'<body><p>{line}</p></body></html>\n', encoding='utf-8')
     # robots.txt: crawlers read it only at the domain root, so this copy documents the intent for this project path
     # and points to the sitemap; the root of balance0014.github.io is served by another repository.
-    write_feeds(out, changes, base)
+    write_feeds(out, changes, base, names)
     (out / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {ORIGIN + base}sitemap.xml\n', encoding='utf-8')
     (out / 'assets' / 'logo.svg').write_text(LOGO_SVG.replace(' class="logo"', ' xmlns="http://www.w3.org/2000/svg" width="32" height="32"')
                                              .replace(' aria-hidden="true" focusable="false"', '') + '\n', encoding='utf-8')
@@ -2097,7 +2123,6 @@ def main():
     # sitemap with language alternates
     urls = []
     lastmod = {f"chains/{v['id']}/": page_lastmod(v, checked) for v in views} | {f"changes/{c['date']}/": c['date'] for c in changes}
-    lastmod |= {f"notes/{n['slug']}/": n.get('updated') or n['date'] for n in nts}
     if att:
         lastmod['attention/'] = att['end']
     for lang, rel, *_ in pages:

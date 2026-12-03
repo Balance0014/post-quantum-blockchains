@@ -486,6 +486,41 @@ def validate_chains():
         require(set(net['chains'])=={c['id'] for c in chains},'data/network.json must have one entry per chain; run scripts/patrol.py')
     print(f'OK: {len(chains)} chains in chains.json, {len(left)} top-{TOP_N} coins left out with reasons')
 
+# /notes/ was withdrawn in 0.7.3. Its four old addresses stay only as redirect pages (noindex, a meta refresh, a canonical link
+# to the edge case that replaced them, not in the sitemap); no note data and no other page may come back under /notes/.
+NOTES_REDIRECT_PAGES={'notes/','notes/lattice-papers-2026-11-30/','zh/notes/','zh/notes/lattice-papers-2026-11-30/'}
+
+def notes_errors(root=ROOT, site=None):
+    """What breaks the /notes/ withdrawal: note files in data/notes/ or a text page using the slug, in the source; and, in a
+    built site (when given), any page under notes/ or zh/notes/ that is not one of the four redirect pages, a redirect page
+    that is indexable or does not redirect, or a /notes/ address in the sitemap."""
+    out=[]
+    out+=[f'data/notes/{f.name}: /notes/ is withdrawn; this content belongs on a page that is still published' for f in sorted((root/'data/notes').glob('*.json'))]
+    for f in sorted((root/'data/pages').glob('*.json')):
+        if json.loads(f.read_text(encoding='utf-8')).get('slug')=='notes':
+            out.append(f'data/pages/{f.name}: the slug "notes" is withdrawn')
+    if site is not None:
+        site=Path(site)
+        for top in ('notes','zh/notes'):
+            for f in sorted((site/top).rglob('*')) if (site/top).is_dir() else []:
+                if f.is_dir():
+                    continue
+                rel=f.relative_to(site).as_posix()
+                page=rel[:-len('index.html')] if rel.endswith('/index.html') else None
+                if page not in NOTES_REDIRECT_PAGES:
+                    out.append(f'{rel}: only the four redirect pages may be published under /notes/')
+                    continue
+                h=f.read_text(encoding='utf-8')
+                checks=(('noindex',r'<meta name="robots" content="noindex">'),('a meta refresh',r'<meta http-equiv="refresh" content="0; url=[^"]+/edge-cases/#[a-z0-9-]+">'),
+                        ('a canonical link to the edge case',r'<link rel="canonical" href="https://[^"]+/edge-cases/#[a-z0-9-]+">'))
+                out+=[f'{rel}: a redirect page needs {what}' for what,rx in checks if not re.search(rx,h)]
+                if re.search(r'<main\b|<article\b|<h[1-6]\b',h) or len(re.findall(r'<p\b',h))!=1:
+                    out.append(f'{rel}: a redirect page has one line with a link and no content')
+        sm=site/'sitemap.xml'
+        if sm.exists() and re.search(r'<loc>[^<]*/notes/',sm.read_text(encoding='utf-8')):
+            out.append('sitemap.xml lists a /notes/ address; the redirect pages stay out of it')
+    return out
+
 def validate():
     projects=read('projects.json')['projects']
     parameters=read('signature-sizes.json')['parameters']
@@ -539,7 +574,18 @@ def validate():
     require('L2' in by_name['Starknet']['consensus'],'Starknet snapshot must retain L2 scope')
     validate_research()
     validate_chains()
+    bad=notes_errors()
+    require(not bad,'/notes/ is withdrawn:\n'+'\n'.join('  '+x for x in bad))
     print(f"OK: {len(projects)} projects, {len(parameters)} size references, {len(sources)} sources, generated charts, tables and README summaries")
 
 if __name__=='__main__':
-    validate()
+    import argparse
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--site',help='check only the built website in this folder: nothing under /notes/ but the four redirect pages')
+    args=ap.parse_args()
+    if args.site:
+        bad=notes_errors(site=args.site)
+        require(not bad,'/notes/ is withdrawn:\n'+'\n'.join('  '+x for x in bad))
+        print(f'OK: {args.site} publishes nothing under /notes/ but the {len(NOTES_REDIRECT_PAGES)} redirect pages')
+    else:
+        validate()
