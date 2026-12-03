@@ -381,7 +381,7 @@ TEXT = {
            'disc_desc': 'What the tracker is and is not: a record of what is live, checked against primary sources. Not investment advice, not a security rating and not a forecast.',
            'ms_title_t': 'When post-quantum signatures reached mainnet: milestone timeline · Post-Quantum Blockchains',
            'dz_title_t': 'Who designed the post-quantum signature schemes · Post-Quantum Blockchains',
-           'of_title_t': 'Government post-quantum deadlines · Post-Quantum Blockchains'},
+           'of_title_t': 'Government deadlines · Post-Quantum Blockchains'},
     'zh': {'brand': '抗量子区块链进度表', 'title_tail': ' · 抗量子区块链进度表', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'check': '查一个币', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
            'home_title': '抗量子区块链进度表：哪些链主网已有抗量子签名',
            'home_desc': '比特币能抗量子吗？逐条核对出处的抗量子进度表，覆盖需要升级的链（含 CoinGecko 前 200 里的）和原生抗量子链，收录 {n} 条，每条评 0 到 5 档；网络数据每周巡查，出处每月重核。',
@@ -409,7 +409,7 @@ TEXT = {
            'disc_desc': '这份进度表是什么、不是什么：只记录已经上线的内容，并对照出处核对；不是投资建议，不是对链的整体评级，也不做预测。',
            'ms_title_t': '抗量子签名哪天上了主网：里程碑时间线 · 抗量子区块链进度表',
            'dz_title_t': '抗量子签名算法是谁设计的 · 抗量子区块链进度表',
-           'of_title_t': '各国政府抗量子期限 · 抗量子区块链进度表'},
+           'of_title_t': '政府期限 · 抗量子区块链进度表'},
 }
 
 

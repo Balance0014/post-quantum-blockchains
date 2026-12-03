@@ -1819,3 +1819,4 @@ main:focus{outline:none}
 .chips > *{min-width:0;max-width:100%} /* a chip inside its hover wrapper may shrink to the line and end in an ellipsis */
 .fig-h > *,.fig-t > *{min-width:0} /* a long range control scrolls inside the caption instead of widening the page */
 .term:has(> .chip){min-width:0;max-width:100%} /* any chip in its hover wrapper, in any flex row (hero facts too), may shrink to the line */
+.arch-fold>summary{cursor:pointer;margin-block:var(--sp-5) var(--sp-4)}.arch-fold>summary h2{display:inline;margin:0}

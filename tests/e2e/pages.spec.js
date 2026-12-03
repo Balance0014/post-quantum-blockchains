@@ -484,9 +484,9 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     const cap = page.locator('.kv:has(.v .mono)').filter({ hasText: '21,000,000 BTC' });
     test.skip(!(await cap.count()), 'data/token-economics.json not published yet');
     await expect(cap.locator('a[href^="https://"]')).toHaveCount(1);
-    // 'not verified' is shown as a value, not hidden
+    // a row with no value ('not verified') is not shown at all
     await page.goto(u('chains/hyperliquid/'));
-    await expect(page.locator('.kv .v .mono').filter({ hasText: /Not verified|未核实/ })).toHaveCount(1);
+    await expect(page.locator('.kv .v').filter({ hasText: /^(Not verified|未核实)$/ })).toHaveCount(0);
   });
 });
 
@@ -627,7 +627,9 @@ test.describe('Sharing and citing', () => {
     await page.locator('#vf-f button[type=submit]').click();
     await expect(page).toHaveURL(/\/v\/0\.5\/#C03$/);
     await expect(page.locator('#C03 img')).toBeVisible();
-    await expect(page.locator('#C03 .note-small a')).toHaveAttribute('href', /#fig-months$/);
+    // the page says once that these are the original files; the items do not repeat it
+    await expect(page.locator('.arch > .note-small a')).toHaveCount(1);
+    await expect(page.locator('#C03 .note-small')).toHaveCount(0);
   });
 });
 
