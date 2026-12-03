@@ -1875,3 +1875,4 @@ main:focus{outline:none}
   .dzq .search input{min-height:44px;height:44px}
 }
 .src .sk{display:block;font-size:12px;color:var(--ink-3)} /* F12: the source type on its own line, so no "·" hangs at a line start */
+@media (max-width:640px){.answer .facts > div:has(.chip),.answer .facts > div:has(.nw){grid-column:1/-1}} /* F12: the algorithm chip and the network status get the full row on a phone, so neither breaks at its "·" */
