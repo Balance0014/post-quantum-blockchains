@@ -6,6 +6,9 @@
 <meta name="color-scheme" content="light dark">
 <!-- dark by default: a visitor who never chose gets the dark theme, whatever the system says; a choice is kept in localStorage pq-theme -->
 <script>var t=null;try{t=localStorage.getItem("pq-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")</script>
+<!-- the reader's place (PLACE in app.js): a page opened by the language switch, Back/Forward or a reload is held from painting
+     (render-blocking until #pq-end is parsed; elsewhere hidden) and scrolled to the saved anchors first, so it never shows its top -->
+<script>(function(){var d=document.documentElement;try{history.scrollRestoration="manual"}catch(e){}try{var g=function(k){return JSON.parse(sessionStorage.getItem(k)||"null")},n=performance.getEntriesByType?performance.getEntriesByType("navigation")[0]:null,h=g("pq-place-lang"),r=null;if(h){sessionStorage.removeItem("pq-place-lang");if(h.to===location.pathname&&Date.now()-h.at<60000&&(!n||n.type==="navigate")){r=h.rec;r.x=1}}if(!r&&n&&(n.type==="back_forward"||n.type==="reload"))r=(g("pq-place")||{})[location.pathname+location.hash]||null;if(!r||!(r.y>0))return;window.PQ_PLACE=r;if(/^#[A-Za-z][\w-]*$/.test(location.hash)){window.PQ_HASH=location.hash;history.replaceState(history.state,"",location.pathname+location.search)}d.classList.add("pq-hold","pq-cv");var l=document.createElement("link");l.rel="expect";l.href="#pq-end";l.setAttribute("blocking","render");document.head.appendChild(l);setTimeout(function(){d.classList.remove("pq-hold","pq-cv")},3000)}catch(e){}})()</script>
 <meta name="theme-color" content="#0d0c13">
 <link rel="icon" href="{{base}}assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{base}}assets/apple-touch-icon.png">
@@ -39,11 +42,11 @@
 {{jsonld}}
 </head>
 <body>
+<a class="skip" href="#main">{{skip}}</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="{{home}}">{{logo}}<span class="bn">{{brand}}</span></a>
   <nav class="main" id="nav" aria-label="{{menu}}">{{nav}}</nav>
   <div class="tools">
-    <span class="asof" id="asof">{{asof}}</span>
     <a class="btn" id="lang" href="{{alt}}" hreflang="{{alt_lang}}" lang="{{alt_lang}}" aria-label="{{other_lang_label}}">{{other_lang}}</a>
     <button class="btn icon theme" id="theme" type="button" aria-label="{{theme_label}}" title="{{theme_label}}"><svg class="moon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 016.4 2.5a5.6 5.6 0 107.1 7.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><svg class="sun" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
     <a class="btn primary gh" href="{{home}}#check">{{check}}</a>
@@ -51,8 +54,10 @@
       <div class="menu-pop"><nav id="mnav" aria-label="{{menu}}">{{mnav}}</nav><a href="{{repo}}" target="_blank" rel="noopener">{{gh}} ↗</a></div></details>
   </div>
 </div></header>
-<main><div class="wrap" id="app">{{app}}</div></main>
+<main id="main" tabindex="-1"><div class="wrap" id="app">{{app}}</div></main>
 <footer class="site"><div class="wrap" id="foot">{{foot}}</div></footer>
+<script>(function(){var r=window.PQ_PLACE,d=document.documentElement;if(!r)return;var f=function(a){return a.row?document.querySelector('#tbody tr.row[data-id="'+a.row+'"]'):a.id&&document.getElementById(a.id)},ok=(r.a||[]).some(function(a){var e=f(a);if(!e||!e.getClientRects().length)return false;var b=e.getBoundingClientRect();window.scrollBy(0,b.top-(r.x&&a.frac!=null?-a.frac*b.height:a.off));return true});if(!ok)window.scrollTo(0,r.x?r.f*(d.scrollHeight-innerHeight):r.y);if(!/[?=]/.test(location.hash)&&!r.exp&&!r.xs)d.classList.remove("pq-hold")})()</script>
+<div id="pq-end" hidden></div>
 <div id="pop" role="tooltip" hidden></div>
 <script>window.PQ={{data}};</script>
 <script src="{{base}}assets/app.js?v={{v}}" defer></script>

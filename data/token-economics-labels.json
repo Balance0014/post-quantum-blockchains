@@ -14,8 +14,8 @@
    "zh": "CoinGecko 显示最大供应量 1,000,000,000，官方文档没有写上限，所以上限记为未核实。"
   },
   "dogecoin": {
-   "en": "The 100 billion DOGE limit in the code applies to a single output, not to total supply, which CoinGecko shows at about 157 billion; the block reward code calls the 10,000 DOGE reward per block constant inflation.",
-   "zh": "代码里 1000 亿 DOGE 的限制只针对单笔输出，不是总量上限，CoinGecko 显示总量已约 1570 亿；区块奖励代码把每块 10,000 DOGE 的奖励称为「持续通胀」。"
+   "en": "The code's MAX_MONEY constant is 10 billion DOGE (a code comment says 100B). It limits each output and each transaction's total output, not total supply, which CoinGecko shows at about 157 billion; the block reward code calls the 10,000 DOGE reward per block constant inflation.",
+   "zh": "代码里的 MAX_MONEY 常量是 100 亿 DOGE（源码注释写的是 100B，与常量不一致）。它只限制单个输出和一笔交易的输出总额，不是总量上限；CoinGecko 显示总量已约 1570 亿。区块奖励代码把每块 10,000 DOGE 的奖励称为「持续通胀」。"
   },
   "starknet": {
    "en": "The docs describe minting with no end date and state no maximum; CoinGecko also shows no maximum, with about 10.2 billion in total supply.",

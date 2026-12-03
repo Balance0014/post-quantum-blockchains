@@ -123,7 +123,7 @@ def site_summary_zh():
     names = '：' + '、'.join(u['zh'] for u in h['usable_top']) if k else ''
     return '\n'.join([f'数据截至 {d.year} 年 {d.month} 月 {d.day} 日：', '',
         f"- CoinGecko 前 {h['top_n']} 里需要升级的 {h['top']} 条（都有自己的网络）里，今天有 **{k}** 条能让持币人在主网用上抗量子签名{names}；另有 **{h['cats']['native']}** 条原生抗量子链，从创世起就默认使用抗量子签名。",
-        f"- 收录的 **{n}** 条链里，**{h['use']}** 条已在主网可选用或默认使用抗量子签名（默认 {h['default']} 条、可选 {h['optin']} 条）。",
+        f"- 收录的 **{n}** 条链里，**{h['use']}** 条已在主网可选或默认使用抗量子签名（默认 {h['default']} 条、可选 {h['optin']} 条）。",
         f"- 近 {x['days']} 天有 **{x['posts']}** 条 X 原帖是官方号或核心人物在谈抗量子，来自 {n} 条里的 {x['chains']} 条链，逐条核对：[看 X 上的讨论]({SITE}zh/x/)。"])
 
 def summary_en(projects):
@@ -151,7 +151,7 @@ def summary_zh(projects):
         out.append(f"- **{len(g['optin'])} 个**只把它做成可选账户、可选锁或演示：{'、'.join(p['name'] for p in g['optin'])}。")
     if g['offmain']:
         names = '、'.join(f"{p['name']}（{ZH_NETWORK.get(p['network_status'], p['network_status'])}）" for p in g['offmain'])
-        out.append(f"- **{len(g['offmain'])} 个**还没上主网：{names}。")
+        out.append(f"- **{len(g['offmain'])} 个**主网未上线：{names}。")
     return '\n'.join(out)
 
 def pinned_count(sources):

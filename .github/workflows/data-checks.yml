@@ -33,13 +33,19 @@ jobs:
         run: python3 -B scripts/rank.py --check
       - name: The website builds; Chinese pages use full-width punctuation; no banned words; every internal link resolves
         run: python3 -B scripts/build_site.py --out _site
+      - name: '/notes/ stays withdrawn: nothing under it but the four redirect pages, none in the sitemap (scripts/validate.py --site; tests/test_notes_withdrawn.py)'
+        run: |
+          python3 -B scripts/validate.py --site _site
+          python3 -B tests/test_notes_withdrawn.py
       - name: Text density per page (long explanation blocks, repeated sentences, phrases repeated across blocks) is no higher than the recorded baseline (scripts/density.py, tests/density_baseline.json)
         run: python3 -B scripts/density.py --site _site --all --baseline tests/density_baseline.json
       - name: The density check finds a fact written in two places and fails a page that gets denser (tests/test_density.py)
         run: python3 -B tests/test_density.py
       - name: 'Milestones citing a GitHub release or a line of code: the offline rules on fixtures (tests/test_release_dates.py)'
         run: python3 -B tests/test_release_dates.py
-      - name: The weekly changes page, built from a fixture issue, lists its changes and the new X posts (tests/test_changes_page.py)
+      - name: 'Timelines list key events only: dates in order, no check rows, latest step = newest row, "Yes, if you opt in" only with an official tool (tests/test_timeline_rules.py)'
+        run: python3 -B tests/test_timeline_rules.py
+      - name: The changes pages, built from fixture issues (a same-day corrections and patrol pair), stay Latest milestones and give each issue its own page (tests/test_changes_page.py)
         run: python3 -B tests/test_changes_page.py
       - name: 'The attention merge (a Grok reply: complete UTC days only, ai_only taken off, days replaced and listed) on a fixture (tests/test_attention_merge.py)'
         run: python3 -B tests/test_attention_merge.py

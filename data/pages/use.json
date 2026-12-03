@@ -28,7 +28,7 @@
      },
      "p": {
       "en": "Quote, copy, republish or adapt our figures, charts, text and data in a report, article, post, slide deck, video, website, app or database, commercial ones included, as long as you credit us: \"Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014), data as of {asof}\". From data version 0.6.0 the credit names the repository and the X account; copies of 0.5.0 and earlier may keep their old credit. Keep the credit that comes with each chart.",
-      "zh": "在报告、文章、帖子、课件、视频、网站、应用或数据库里引用、复制、转载或改编我们的数字、图表、文字和数据，商用也可以，注明出处就行。出处写法：「数据来源：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014），数据截至 {asof}」。从 0.6.0 版起，署名要带上代码库和 X 账号；0.5.0 及更早的副本可以沿用原来的署名。图表自带的出处请保留。"
+      "zh": "在报告、文章、帖子、课件、视频、网站、应用或数据库里引用、复制、转载或改编我们的数字、图表、文字和数据，商用也可以，注明出处就行。出处写法：「出处：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014），数据截至 {asof}」。从 0.6.0 版起，署名要带上代码库和 X 账号；0.5.0 及更早的副本可以沿用原来的署名。图表自带的出处请保留。"
      }
     },
     {
@@ -48,13 +48,13 @@
      },
      "p": {
       "en": "passing the data on without the credit, presenting our stages as your own rating, or implying that we endorse any project.",
-      "zh": "去掉出处转发；把我们的档位说成你自己的评级；暗示我们为任何项目背书。"
+      "zh": "去掉出处转发；把我们的阶段说成你自己的评级；暗示我们为任何项目背书。"
      }
     },
     {
      "note": {
-      "en": "Full terms are in the LICENSE file: from version 0.6.0, data, charts and text are CC BY 4.0, and scripts are MIT. Version 0.5.x was CC BY-NC 4.0 with two additional permissions, and copies of 0.5.x stay under those terms; versions up to 0.4.0 are CC BY 4.0.",
-      "zh": "法律全文见 LICENSE：从 0.6.0 版起，数据、图表、文字为 CC BY 4.0，脚本为 MIT。0.5.x 版是 CC BY-NC 4.0 加两项额外许可，0.5.x 的副本仍按当时的条款；0.4.0 及更早的版本是 CC BY 4.0。"
+      "en": "Full terms are in the LICENSE file: from version 0.6.0, data, charts and text are CC BY 4.0, and scripts are MIT.",
+      "zh": "法律全文见 LICENSE：从 0.6.0 版起，数据、图表、文字为 CC BY 4.0，脚本为 MIT。"
      }
     }
    ]

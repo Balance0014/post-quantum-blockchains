@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Weekly patrol: is each network still running, and did anything change?
+"""Daily patrol: is each network still running, and did anything change?
 
 For every chain in data/chains.json this reads
   - the latest block (height and timestamp) from the endpoint listed under `network.probe`,
@@ -327,9 +327,9 @@ def zh_state(s):
 
 STATUS_TEXT = {
     'ok': ('running', '运行中'),
-    'quiet': ('producing blocks, no code commits in 90 days', '在出块，代码 90 天无提交'),
-    'stalled': ('no recent block', '出块停了'),
-    'unknown': ('could not be checked', '无法核实'),
+    'quiet': ('running · no commits in 90 days', '运行中 · 代码 90 天无提交'),
+    'stalled': ('no recent block', '近期无新区块'),
+    'unknown': ('could not be checked', '暂时无法检查'),
 }
 
 
@@ -452,7 +452,11 @@ def main():
         prev = old['checked_at_utc'][:10]
         issue = {'date': today, 'range': {'from': prev, 'to': today}, 'source': 'patrol', 'items': items}
         (ROOT / 'data/changes').mkdir(exist_ok=True)
-        (ROOT / f'data/changes/{today}.json').write_text(json.dumps(issue, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+        out = ROOT / f'data/changes/{today}.json'
+        # never overwrite a hand-written corrections issue of the same day (12-03: a patrol run replaced the release's corrections)
+        if out.exists() and json.loads(out.read_text(encoding='utf-8')).get('kind') == 'corrections':
+            out = ROOT / f'data/changes/{today}-patrol.json'
+        out.write_text(json.dumps(issue, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     if args.report:
         Path(args.report).write_text(report(chains, result, items, failures), encoding='utf-8')
     print(f'{len(result["chains"])} chains, {len(items)} changes, {failures} failed lookups')

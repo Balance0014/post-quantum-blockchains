@@ -1,29 +1,29 @@
 {
  "checked_at": "2026-12-02",
- "about": "Consensus and token economics per chain for the main table's tags and filters. Every value comes from a primary source fetched on checked_at (evidence quotes are verbatim, at most 25 words); 'unverified' means no primary statement was found. CoinGecko total supply is shown for reference only and is never used as evidence for a cap. Not investment advice; no prices.",
+ "about": "Consensus and token economics per chain for the main table's tags and filters. Every value comes from a primary source fetched on checked_at (evidence quotes are verbatim, at most 25 words); 'unverified' means the published primary material is not enough to tell. CoinGecko total supply is shown for reference only and is never used as evidence for a cap. Not investment advice; no prices.",
  "vocab": {
   "consensus": {
    "PoW": {
-    "zh": "工作量证明",
-    "en": "Proof of work",
+    "zh": "工作量证明（PoW）",
+    "en": "Proof of Work (PoW)",
     "def_zh": "靠挖矿出块：矿机比拼算力，谁先算出难题谁记账。",
     "def_en": "Blocks come from mining: machines compete to solve a puzzle, and the winner adds the block."
    },
    "PoS": {
-    "zh": "权益证明",
-    "en": "Proof of stake",
+    "zh": "权益证明（PoS）",
+    "en": "Proof of Stake (PoS)",
     "def_zh": "按质押的币多少选出验证者来出块。",
     "def_en": "Validators are chosen by how many coins they stake."
    },
    "DPoS": {
-    "zh": "委托权益证明",
-    "en": "Delegated proof of stake",
+    "zh": "委托权益证明（DPoS）",
+    "en": "Delegated Proof of Stake (DPoS)",
     "def_zh": "持币人投票选出一小组固定的出块者。",
     "def_en": "Holders vote in a small, fixed set of block producers."
    },
    "PoA": {
-    "zh": "许可节点",
-    "en": "Proof of authority",
+    "zh": "权威证明（PoA）",
+    "en": "Proof of Authority (PoA)",
     "def_zh": "出块的节点由项目方或基金会指定或批准。",
     "def_en": "Block producers are picked or approved by the project or a foundation."
    },
@@ -33,17 +33,41 @@
     "def_zh": "每个节点信任一份验证者名单，靠名单上多数同意达成一致，不按质押选人。",
     "def_en": "Each node trusts a list of validators and follows what most of them agree on; validators are not chosen by stake."
    },
-   "other": {
-    "zh": "其他",
-    "en": "Other",
-    "def_zh": "不属于以上几类，比如靠以太坊来确认交易的二层网络。",
-    "def_en": "None of the above, for example a layer 2 that relies on Ethereum to confirm its transactions."
-   },
    "unverified": {
     "zh": "未核实",
     "en": "Not verified",
-    "def_zh": "没找到项目方的一手说法，不猜。",
-    "def_en": "No first-hand statement from the project was found; we do not guess."
+    "def_zh": "项目方公开的一手材料（节点代码或明确说明）不足以看出怎么出块，不猜。",
+    "def_en": "The project has not published enough first-hand material (node code or a clear statement) to tell how blocks are made; we do not guess."
+   },
+   "Rollup": {
+    "zh": "二层 Rollup",
+    "en": "Layer 2 rollup",
+    "def_zh": "二层网络：排序器给交易排序，由底层链（多为以太坊）确认。",
+    "def_en": "A layer 2: a sequencer orders transactions and an underlying chain, usually Ethereum, confirms them."
+   },
+   "Hybrid": {
+    "zh": "混合（PoW + PoS）",
+    "en": "Hybrid (PoW + PoS)",
+    "def_zh": "同时靠挖矿和质押来出块或确认区块。",
+    "def_en": "Both mining and staking are used to produce or confirm blocks."
+   },
+   "StorageProof": {
+    "zh": "存储证明",
+    "en": "Proof of Storage",
+    "def_zh": "靠证明自己存了数据来争取出块。",
+    "def_en": "Block rights come from proving you store data."
+   },
+   "PoX": {
+    "zh": "转移证明（PoX）",
+    "en": "Proof of Transfer (PoX)",
+    "def_zh": "矿工把比特币转给质押者来争取出块，区块锚定在比特币上。",
+    "def_en": "Miners send bitcoin to stackers to win blocks, and blocks are anchored to Bitcoin."
+   },
+   "PoM": {
+    "zh": "数学证明（项目自称）",
+    "en": "Proof of Math (project's term)",
+    "def_zh": "项目自己的说法：区块怎么排由质数运算决定，验证者只执行和互相核对。",
+    "def_en": "The project's own term: prime-number arithmetic fixes the block layout; validators execute and cross-check."
    }
   },
   "issuance": {
@@ -432,7 +456,7 @@
    "basis": "fetched",
    "checked_at": "2026-12-02",
    "total_supply_coingecko": 156983252859.06805,
-   "disagreement": "Code has MAX_MONEY of 100B DOGE, but it is only a per-output sanity limit (actual supply already exceeds it per CoinGecko ~157B); the block subsidy code labels the 10,000 DOGE reward \"Constant inflation\".",
+   "disagreement": "Code has MAX_MONEY of 10,000,000,000 * COIN (10 billion DOGE; its comment says 100B), but it only limits each output and each transaction's total output (actual supply already exceeds it per CoinGecko ~157B); the block subsidy code labels the 10,000 DOGE reward \"Constant inflation\".",
    "name": "Dogecoin"
   },
   "monero": {
@@ -470,8 +494,8 @@
    "name": "Monero"
   },
   "nexus": {
-   "consensus": "other",
-   "consensus_detail": "Three mining/staking channels in the ledger code: Proof of stake channel, Prime channel, Hash channel (plus a Private channel)",
+   "consensus": "Hybrid",
+   "consensus_detail": "Three block channels in the ledger code: proof of stake, Prime (proof of work) and Hash (proof of work)",
    "supply_cap": "unverified",
    "issuance": "unverified",
    "burn": "unverified",
@@ -479,8 +503,8 @@
    "evidence": [
     {
      "field": "consensus",
-     "url": "https://raw.githubusercontent.com/Nexusoft/LLL-TAO/master/src/TAO/Ledger/include/enum.h",
-     "quote": "Proof of stake channel. **/ STAKE = 0x00, /** Prime channel. **/ PRIME = 0x01, /** Hash channel. **/ HASH = 0x02"
+     "url": "https://github.com/Nexusoft/LLL-TAO/blob/8af9c3387244b4d396c0e00ee81cea78bb9c0177/src/TAO/Ledger/include/enum.h#L245-L256",
+     "quote": "Proof of stake channel."
     },
     {
      "field": "issuance_detail",
@@ -489,13 +513,13 @@
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-03",
    "total_supply_coingecko": null,
    "name": "Nexus"
   },
   "starknet": {
-   "consensus": "other",
-   "consensus_detail": "Ethereum L2 Validity Rollup; docs say it is still centralized and moving towards a validator staking protocol (STRK/BTC staking, block attestation)",
+   "consensus": "Rollup",
+   "consensus_detail": "Validity (zero-knowledge) rollup on Ethereum",
    "supply_cap": null,
    "issuance": "inflationary",
    "burn": false,
@@ -504,12 +528,7 @@
     {
      "field": "consensus",
      "url": "https://docs.starknet.io/learn/protocol/data-availability",
-     "quote": "Starknet is a Validity Rollup, which means that after consolidating and proving a set of changes"
-    },
-    {
-     "field": "consensus",
-     "url": "https://docs.starknet.io/learn/protocol/staking",
-     "quote": "While Starknet is currently still centralized, it is gradually moving towards employing a staking protocol"
+     "quote": "Starknet is a Validity Rollup"
     },
     {
      "field": "supply_cap",
@@ -529,7 +548,7 @@
    ],
    "disagreement": "None: CoinGecko max_supply is null and total ~10.2B, consistent with 10B initial plus minted rewards. supply_cap is null because docs describe open-ended minting; no explicit 'no cap' sentence exists.",
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-03",
    "total_supply_coingecko": 10198900000.0,
    "name": "Starknet"
   },
@@ -700,13 +719,18 @@
    "name": "Abelian"
   },
   "cellframe": {
-   "consensus": "unverified",
-   "consensus_detail": "Node config for Backbone: main chain consensus=esbocs, zerochain consensus=dag_poa; no official page found mapping ESBOCS to PoS or PoA (cellframe.net and docs unreachable or JS-only)",
+   "consensus": "PoS",
+   "consensus_detail": "ESBOCS: validators come from the delegated-stake list (zerochain uses a separate authority chain)",
    "supply_cap": "unverified",
    "issuance": "unverified",
    "burn": "unverified",
    "issuance_detail": "No primary tokenomics page could be fetched (cellframe.net returned errors; wiki and docs are JavaScript-only).",
    "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://github.com/demlabs-cellframe/cellframe-sdk/blob/efec97eb18b84b4f2705ffe253f35ccb7ac9a015/modules/consensus/esbocs/dap_chain_cs_esbocs.c#L1026",
+     "quote": "dap_chain_net_srv_stake_get_validators(a_chain->net_id, false, NULL)"
+    },
     {
      "field": "consensus_detail",
      "url": "https://raw.githubusercontent.com/demlabs-cellframe/cellframe-node/master/dist/etc/network/Backbone/main.cfg",
@@ -719,7 +743,7 @@
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-03",
    "total_supply_coingecko": null,
    "name": "Cellframe"
   },
@@ -1352,7 +1376,22 @@
      "quote": "The TON Blockchain uses a Proof-of-Stake (PoS) approach for generating new blocks in the shardchains and the masterchain."
     },
     {
+     "field": "consensus",
+     "url": "https://docs.ton.org/llms/foundations/consensus/catchain-overview/content.md",
+     "quote": "This page describes the legacy Catchain 1.0 consensus protocol. For the modern consensus version, read the whitepaper"
+    },
+    {
+     "field": "consensus",
+     "url": "https://docs.ton.org/llms/foundations/whitepapers/simplex/content.md",
+     "quote": "is a leader-based consensus protocol"
+    },
+    {
      "field": "supply_cap",
+     "url": "https://docs.ton.org/llms/foundations/whitepapers/ton/content.md",
+     "quote": "This supply will increase very slowly, as rewards to validators for mining new masterchain and shardchain blocks accumulate."
+    },
+    {
+     "field": "issuance",
      "url": "https://docs.ton.org/llms/foundations/whitepapers/ton/content.md",
      "quote": "This supply will increase very slowly, as rewards to validators for mining new masterchain and shardchain blocks accumulate."
     },
@@ -1524,8 +1563,8 @@
    "name": "Canton Network"
   },
   "bittensor": {
-   "consensus": "other",
-   "consensus_detail": "Yuma Consensus (subnet validator weight scoring) on the Subtensor chain",
+   "consensus": "PoA",
+   "consensus_detail": "Subtensor chain: Aura block production and GRANDPA finality by a permissioned authority set; a move to nominated proof of stake is planned. Yuma Consensus only scores subnet rewards",
    "supply_cap": 21000000,
    "issuance": "capped-emission",
    "burn": true,
@@ -1533,13 +1572,13 @@
    "evidence": [
     {
      "field": "consensus",
-     "url": "https://raw.githubusercontent.com/opentensor/subtensor/main/README.md",
-     "quote": "it runs consensus, records subnet and neuron state, handles staking and emissions, and moves value"
+     "url": "https://www.bittensor.com/docs/concepts/chain-consensus",
+     "quote": "Subtensor currently uses Proof of Authority (PoA) for blockchain consensus."
     },
     {
      "field": "consensus",
-     "url": "https://raw.githubusercontent.com/opentensor/subtensor/main/pallets/subtensor/src/lib.rs",
-     "quote": "Run the configured Yuma algorithm."
+     "url": "https://github.com/RaoFoundation/subtensor/blob/24df82f16984c684f0380344c27c3715995cb1dd/pallets/admin-utils/src/lib.rs#L380-L391",
+     "quote": "The extrinsic sets the new authorities for Aura consensus."
     },
     {
      "field": "supply_cap",
@@ -1563,7 +1602,7 @@
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-03",
    "total_supply_coingecko": 11733079.376417076,
    "name": "Bittensor"
   },
@@ -1598,8 +1637,8 @@
    "name": "Cronos"
   },
   "mantle": {
-   "consensus": "other",
-   "consensus_detail": "Ethereum L2 rollup (OP Stack based, ZK validity proofs via Succinct) with a single sequencer ordering transactions; not a PoW/PoS chain of its own",
+   "consensus": "Rollup",
+   "consensus_detail": "Ethereum layer 2 built on the OP Stack; a sequencer produces the rollup blocks",
    "supply_cap": null,
    "issuance": "other",
    "burn": "unverified",
@@ -1633,7 +1672,7 @@
    ],
    "disagreement": "Existing draft treated 6.22B as a max_supply (CoinGecko only); the project docs state no hard cap and the token contract allows owner minting of up to 2% per year (currently disabled).",
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-03",
    "total_supply_coingecko": 6219316794.889999,
    "name": "Mantle"
   },
@@ -1706,8 +1745,8 @@
    "name": "Polygon PoS"
   },
   "gate-layer": {
-   "consensus": "other",
-   "consensus_detail": "Layer 2 built on the Optimism OP Stack, using Gate Chain (Tendermint-based PoS) as settlement layer",
+   "consensus": "Rollup",
+   "consensus_detail": "Layer 2 built on the Optimism OP Stack",
    "supply_cap": "unverified",
    "issuance": "unverified",
    "burn": true,
@@ -1726,7 +1765,7 @@
    ],
    "disagreement": "CoinGecko lists a 142.6M max supply for GT; the official docs fetched state none.",
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-03",
    "total_supply_coingecko": 116981347.48568875,
    "name": "Gate Layer / GateChain"
   },
@@ -1799,8 +1838,8 @@
    "name": "Pi Network"
   },
   "stacks": {
-   "consensus": "other",
-   "consensus_detail": "Proof of Transfer (PoX), anchored to Bitcoin; Nakamoto release with signers (PoX-5 active)",
+   "consensus": "PoX",
+   "consensus_detail": "Proof of Transfer, anchored to Bitcoin (SIP-007)",
    "supply_cap": null,
    "issuance": "inflationary",
    "burn": "unverified",
@@ -1808,13 +1847,8 @@
    "evidence": [
     {
      "field": "consensus",
-     "url": "https://raw.githubusercontent.com/stacksgov/sips/main/sips/sip-007/sip-007-stacking-consensus.md",
-     "quote": "This SIP proposes to change the mining mechanism of the Stacks blockchain from proof-of-burn (SIP-001) to proof-of-transfer."
-    },
-    {
-     "field": "consensus",
-     "url": "https://docs.stacks.co/learn/stacks-101/what-is-stacks.md",
-     "quote": "anchors Stacks blocks to Bitcoin blocks"
+     "url": "https://github.com/stacksgov/sips/blob/14584fd0f3510d2fba4337f5e8802bd7f9230d97/sips/sip-007/sip-007-stacking-consensus.md#L43",
+     "quote": "proof-of-transfer (PoX)"
     },
     {
      "field": "supply_cap",
@@ -1838,13 +1872,13 @@
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-03",
    "total_supply_coingecko": 1887138961.569629,
    "name": "Stacks"
   },
   "whitechain": {
-   "consensus": "other",
-   "consensus_detail": "EVM-compatible Layer 2 on the OP Stack settling on Ethereum, single sequencer at launch (legacy L1 was PoA until the 26 Oct 2026 migration)",
+   "consensus": "Rollup",
+   "consensus_detail": "EVM layer 2 built on the OP Stack",
    "supply_cap": 400000000,
    "issuance": "unverified",
    "burn": "unverified",
@@ -1856,18 +1890,13 @@
      "quote": "Whitechain is an EVM-compatible Layer 2 blockchain built on the OP Stack"
     },
     {
-     "field": "consensus",
-     "url": "https://docs.whitechain.io/learn/general/faq.md",
-     "quote": "a single sequencer node is run by a designated infrastructure operator"
-    },
-    {
      "field": "supply_cap",
      "url": "https://whitechain.io/",
      "quote": "a fixed maximum supply of 400 million"
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-03",
    "total_supply_coingecko": 293131085.0,
    "name": "Whitechain"
   },
@@ -1911,8 +1940,8 @@
    "name": "MemeCore"
   },
   "x-layer": {
-   "consensus": "other",
-   "consensus_detail": "Ethereum Layer 2 optimistic rollup built by OKX on an enhanced Optimism Stack (OP Stack), trusted sequencer; native gas token is OKB",
+   "consensus": "Rollup",
+   "consensus_detail": "Ethereum layer 2 built by OKX on the Optimism Stack",
    "supply_cap": 21000000,
    "issuance": "fixed-supply",
    "burn": "unverified",
@@ -1936,7 +1965,7 @@
    ],
    "disagreement": "Burn left unverified: the same OKX announcement says the contract auto-burns OKB sent to a blackhole address yet also removes burning functions; no primary statement on L2 fee burn found.",
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-03",
    "total_supply_coingecko": 21000000.0,
    "name": "X Layer"
   },
@@ -2201,8 +2230,8 @@
    "total_supply_coingecko": null
   },
   "filecoin": {
-   "consensus": "other",
-   "consensus_detail": "Expected Consensus: block-winning odds follow a storage provider's share of network power (storage, not stake or hashing)",
+   "consensus": "StorageProof",
+   "consensus_detail": "Expected Consensus: block winners are drawn in proportion to storage power (Proof of Spacetime)",
    "supply_cap": 2000000000,
    "issuance": "capped-emission",
    "burn": true,
@@ -2210,8 +2239,8 @@
    "evidence": [
     {
      "field": "consensus",
-     "url": "https://raw.githubusercontent.com/filecoin-project/filecoin-docs/main/storage-providers/agent-quickstart.md",
-     "quote": "Your odds of winning a block are proportional to your share of network power."
+     "url": "https://github.com/filecoin-project/filecoin-docs/blob/64cee51a1e172c454d6372af9c74d1c5dbbe30ae/core-concepts/filecoin-virtual-machine/consensus.md",
+     "quote": "weighted according to the respective storage power they contribute"
     },
     {
      "field": "supply_cap",
@@ -2230,7 +2259,7 @@
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-03",
    "name": "Filecoin"
   },
   "flare": {
@@ -2638,17 +2667,23 @@
    "name": "Ozone Chain"
   },
   "beam": {
-   "consensus": "unverified",
-   "consensus_detail": "No first-hand statement found on the pages read",
+   "consensus": "PoS",
+   "consensus_detail": "Avalanche L1; validators stake at least 20,000 BEAM and 1 Node Token",
    "supply_cap": "unverified",
    "issuance": "unverified",
    "burn": "unverified",
    "issuance_detail": "No official source stating consensus, supply, issuance or burning was found; only the network details page (native token BEAM, 18 decimals) was read.",
-   "evidence": [],
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://docs.onbeam.com/nodes/requirements",
+     "quote": "Stake at least 1 Node Token (ERC-721)"
+    }
+   ],
    "sources": [
     "https://docs.avax.network/explorer/mainnet/beam/details"
    ],
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-03",
    "basis": "fetched",
    "name": "Beam"
   },
@@ -2690,8 +2725,8 @@
    "name": "THORChain"
   },
   "decred": {
-   "consensus": "other",
-   "consensus_detail": "Hybrid: proof-of-work mining plus proof-of-stake ticket voting",
+   "consensus": "Hybrid",
+   "consensus_detail": "Proof-of-work mining plus proof-of-stake ticket voting",
    "supply_cap": "unverified",
    "issuance": "other",
    "burn": "unverified",
@@ -2699,8 +2734,8 @@
    "evidence": [
     {
      "field": "consensus",
-     "url": "https://github.com/decred/dcrd/blob/master/README.md",
-     "quote": "It utilizes a hybrid proof-of-work and proof-of-stake mining system"
+     "url": "https://github.com/decred/dcrd/blob/3c623a7fa80cecc299421a84fcda2e7b11dc9bee/README.md#L12",
+     "quote": "hybrid proof-of-work and proof-of-stake mining system"
     },
     {
      "field": "issuance",
@@ -2712,7 +2747,7 @@
     "https://github.com/decred/dcrd/blob/master/README.md",
     "https://github.com/decred/dcrd/blob/master/chaincfg/mainnetparams.go"
    ],
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-03",
    "basis": "fetched",
    "name": "Decred"
   },
@@ -2750,7 +2785,7 @@
    "name": "Kaia"
   },
   "conflux": {
-   "consensus": "other",
+   "consensus": "Hybrid",
    "consensus_detail": "Tree-Graph proof-of-work chain with a proof-of-stake finality chain (CIP-43)",
    "supply_cap": "unverified",
    "issuance": "unverified",
@@ -2759,8 +2794,8 @@
    "evidence": [
     {
      "field": "consensus",
-     "url": "https://github.com/Conflux-Chain/CIPs/blob/master/CIPs/cip-43.md",
-     "quote": "a stand-alone PoS chain, which monitors the process of the PoW chain (the tree-graph structure)"
+     "url": "https://github.com/Conflux-Chain/CIPs/blob/d215aed23c3b9db0e4638633ffd61b9beda32a81/CIPs/cip-43.md#L17",
+     "quote": "a stand-alone PoS chain, which monitors the process of the PoW chain"
     },
     {
      "field": "burn",
@@ -2772,13 +2807,13 @@
     "https://github.com/Conflux-Chain/CIPs/blob/master/CIPs/cip-43.md",
     "https://github.com/Conflux-Chain/CIPs/blob/master/CIPs/cip-107.md"
    ],
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-03",
    "basis": "fetched",
    "name": "Conflux"
   },
   "soon": {
-   "consensus": "other",
-   "consensus_detail": "Layer 2 rollup that settles on Ethereum, with SVM execution",
+   "consensus": "Rollup",
+   "consensus_detail": "Layer 2 that settles on Ethereum",
    "supply_cap": "unverified",
    "issuance": "inflationary",
    "burn": "unverified",
@@ -2799,7 +2834,7 @@
     "https://docs.soo.network/introduction/tokenomics.md",
     "https://docs.soo.network/introduction/soon-mainnet.md"
    ],
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-03",
    "basis": "fetched",
    "name": "SOON"
   },
@@ -2835,13 +2870,18 @@
    "name": "IOTA"
   },
   "arweave": {
-   "consensus": "unverified",
-   "consensus_detail": "No first-hand statement on the consensus type found on the pages read",
+   "consensus": "StorageProof",
+   "consensus_detail": "Proof of Access: miners prove access to stored data chunks and meet a hash difficulty",
    "supply_cap": 66000016,
    "issuance": "capped-emission",
    "burn": "unverified",
    "issuance_detail": "The node code sets total supply (genesis balances plus total emission) at 66,000,015,859,279,336,957 winston, about 66 million AR, and notes that extra emission may start in the far future if the endowment pool runs empty.",
    "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://github.com/ArweaveTeam/arweave/blob/933a8a99a12f4c1dfaab4a33ad02d002e2be1a0c/apps/arweave/src/ar_poa.erl#L1-L2",
+     "quote": "implements all mechanisms required to validate a proof of access"
+    },
     {
      "field": "supply_cap",
      "url": "https://github.com/ArweaveTeam/arweave/blob/master/apps/arweave_lib/include/arweave_lib_constants_pricing.hrl",
@@ -2856,7 +2896,7 @@
    "sources": [
     "https://github.com/ArweaveTeam/arweave/blob/master/apps/arweave_lib/include/arweave_lib_constants_pricing.hrl"
    ],
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-03",
    "basis": "fetched",
    "name": "Arweave"
   },
@@ -3046,6 +3086,208 @@
    "basis": "fetched",
    "checked_at": "2026-12-02",
    "name": "Ritual"
+  },
+  "genoryn": {
+   "name": "Genoryn Krypton",
+   "consensus": "PoW",
+   "consensus_detail": "Proof of work (KryptoHash)",
+   "supply_cap": 21000000,
+   "issuance": "capped-emission",
+   "burn": false,
+   "issuance_detail": "5 GNR per 60-second block, halving every 2,100,000 blocks, no premine.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://github.com/genoryn/genoryn/blob/6b985fa038fdfb6f05c98cfe3745b85e74b8460c/README.md#L33",
+     "quote": "proof-of-work cryptocurrency"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://github.com/genoryn/genoryn/blob/6b985fa038fdfb6f05c98cfe3745b85e74b8460c/crates/krypton-core/src/emission.rs#L8",
+     "quote": "MAX_SUPPLY: u64 = 21_000_000 * COIN"
+    }
+   ],
+   "basis": "fetched",
+   "checked_at": "2026-12-03"
+  },
+  "neptune-privacy": {
+   "name": "Neptune Privacy",
+   "consensus": "PoW",
+   "consensus_detail": "Proof of work: memory-hard guessing with the Tip5 hash",
+   "supply_cap": null,
+   "issuance": "inflationary",
+   "burn": false,
+   "issuance_detail": "Block subsidy falls over 72 generations, then stays at a constant tail emission.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://github.com/neptuneprivacy/xnt-core/blob/626a221196cd3bced1361041780d12cac3b04dc2/docs/src/consensus/mining.md#L8",
+     "quote": "sends the block's hash below the target"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://github.com/neptuneprivacy/xnt-core/blob/626a221196cd3bced1361041780d12cac3b04dc2/xnt-core/src/protocol/consensus/block/mod.rs#L407-L412",
+     "quote": "TAIL_EMISSION_BLOCK_SUBSIDY"
+    }
+   ],
+   "basis": "fetched",
+   "checked_at": "2026-12-03"
+  },
+  "kvanta5": {
+   "name": "KVANTA5",
+   "consensus": "PoW",
+   "consensus_detail": "Proof of work on a Bitcoin Core code base",
+   "supply_cap": 231000000,
+   "issuance": "capped-emission",
+   "burn": false,
+   "issuance_detail": "About 60-second blocks, halving every 2,100,000 blocks.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/README.md#L30",
+     "quote": "Kvanta5 is a proof-of-work cryptocurrency designed for quantum-resistant ownership"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/README.md#L56",
+     "quote": "231,000,000 KV5"
+    }
+   ],
+   "basis": "fetched",
+   "checked_at": "2026-12-03"
+  },
+  "mercatura": {
+   "name": "Mercatura",
+   "consensus": "PoW",
+   "consensus_detail": "Proof of work (MercaHash V2)",
+   "supply_cap": null,
+   "issuance": "inflationary",
+   "burn": false,
+   "issuance_detail": "Bootstrap issuance, then adaptive emission that never drops below a perpetual subsidy floor.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://github.com/Mercatura-Core/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/README.md#L12",
+     "quote": "MercaHash V2 from genesis"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://github.com/Mercatura-Core/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/src/consensus/mercatura_controller.h#L24",
+     "quote": "MERCATURA_PERPETUAL_SUBSIDY_FLOOR{23'782}"
+    }
+   ],
+   "basis": "fetched",
+   "checked_at": "2026-12-03"
+  },
+  "asentum": {
+   "name": "Asentum",
+   "consensus": "unverified",
+   "consensus_detail": "The website describes a rotating BFT committee of about 100 validators with GRANDPA finality; how validators are chosen is not stated and the node code is not public (testnet)",
+   "supply_cap": "unverified",
+   "issuance": "unverified",
+   "burn": "unverified",
+   "issuance_detail": "The website shows a 1b ASE supply figure but does not say it is a maximum.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://www.asentum.com",
+     "quote": "A rotating ~100-validator BFT committee"
+    }
+   ],
+   "basis": "fetched",
+   "checked_at": "2026-12-03"
+  },
+  "retium": {
+   "name": "Retium",
+   "consensus": "PoM",
+   "consensus_detail": "Proof of Math, the project's own term; testnet validators stake, and mainnet plans purchased validator seats (testnet)",
+   "supply_cap": 1000000000,
+   "issuance": "fixed-supply",
+   "burn": true,
+   "issuance_detail": "All RTM is created at genesis; 1% of every fee is burned.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://docs.retium.org/whitepaper",
+     "quote": "Retium calls its consensus Proof of Math"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://docs.retium.org/whitepaper",
+     "quote": "no RTM is ever minted after genesis"
+    }
+   ],
+   "basis": "fetched",
+   "checked_at": "2026-12-03"
+  },
+  "q-bitx": {
+   "name": "Q-BitX",
+   "consensus": "PoW",
+   "consensus_detail": "Proof of work (SHA256d)",
+   "supply_cap": 21000000,
+   "issuance": "capped-emission",
+   "burn": false,
+   "issuance_detail": "Bitcoin-style schedule with a 21 million cap.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/README.md#L12",
+     "quote": "SHA256d PoW"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/consensus/amount.h#L26",
+     "quote": "MAX_MONEY = 21000000 * COIN"
+    }
+   ],
+   "basis": "fetched",
+   "checked_at": "2026-12-03"
+  },
+  "pqch": {
+   "name": "PQCH",
+   "consensus": "PoW",
+   "consensus_detail": "Proof of work (RandomX)",
+   "supply_cap": 58900000,
+   "issuance": "capped-emission",
+   "burn": false,
+   "issuance_detail": "7 PQCH per block, halving every 4,207,000 blocks.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/kernel/chainparams.cpp#L149",
+     "quote": "consensus.fPowUseRandomX = true;"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/consensus/amount.h#L26-L27",
+     "quote": "maximum supply of 58,900,000 PQCH"
+    }
+   ],
+   "basis": "fetched",
+   "checked_at": "2026-12-03"
+  },
+  "verona": {
+   "name": "Verona",
+   "consensus": "PoS",
+   "consensus_detail": "Proof of stake on CometBFT (Cosmos SDK), up to 35 validators",
+   "supply_cap": null,
+   "issuance": "inflationary",
+   "burn": false,
+   "issuance_detail": "The mint module sets inflation between 10% and 42% and no maximum supply.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://api.xion-mainnet-1.burnt.com/cosmos/staking/v1beta1/params",
+     "quote": "\"max_validators\":35"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://api.xion-mainnet-1.burnt.com/cosmos/mint/v1beta1/params",
+     "quote": "\"max_supply\":\"0\""
+    }
+   ],
+   "basis": "fetched",
+   "checked_at": "2026-12-03"
   }
  }
 }

@@ -1,5 +1,5 @@
 {
- "about": "Events that happened at the same time as a peak, each with a checked primary source. week: the Monday of the peak week it belongs to (events attach by week, never by peak number). date: the day of the event; peak_day: the busiest day. see_also: notes links the note on the event.",
+ "about": "Events that happened at the same time as a peak, each with a checked primary source. week: the Monday of the peak week it belongs to (events attach by week, never by peak number). date: the day of the event; peak_day: the busiest day.",
  "events": [
   {
    "week": "2019-10-21",
@@ -107,8 +107,7 @@
    },
    "url": "https://github.com/anthropics/formal-math/tree/main/lattices",
    "quote": "The results are asymptotic, and the algorithms are not practical for the parameter sets of ML-KEM and ML-DSA.",
-   "kind": "paper",
-   "see_also": "notes"
+   "kind": "paper"
   }
  ],
  "flags": [

@@ -148,6 +148,10 @@ def render():
         gone = sorted(set(B.CHART_IDS.values()) - set(shots['files']))
         if gone:  # a chart moved to another page and the capture did not follow it
             sys.exit(f'no image was captured for chart {", ".join(gone)}: scripts/site/shots.js visits the pages that hold the charts')
+        # a definition button flattened into a caption leaves "…sentence.?" in the image
+        stray = sorted(f.name for f in out.rglob('*.svg') if re.search(r'[.。]\?</text>', f.read_text(encoding='utf-8')))
+        if stray:
+            sys.exit(f'a "?" button was printed into {", ".join(stray[:5])}: remove .term.i before rewriting caption text')
         shrink(out)
         stamp(out, cur['version'])
         (out / 'data').mkdir()

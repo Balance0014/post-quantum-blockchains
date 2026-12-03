@@ -13,6 +13,9 @@ Everything else on a Chinese page is reported, so an English sentence or an untr
 Chinese pages also fail on a half-width space right after full-width punctuation (。，：；！？、), including across
 inline tags ("<b>不能。</b> 暂无"), since the punctuation already carries its own space.
 
+Both languages also fail on a date written into a web address or path: the page script writes "2025-05-15" as
+"15 May 2025" on English pages, and must never do so inside a link label like "example.org/2025-05-15-upgrade".
+
 Not checked, because they are not running text: scripts, styles, code samples (pre, code, kbd), elements marked
 with another language (the language switch), link text that is a URL or a repository path, and metadata other than
 the page title and description.
@@ -28,7 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Names a Chinese page may use as they are. Case-sensitive: "PR" passes, "pr" does not.
 ALLOWED = set('''
-AI API CSV Balance Zhao Pages meme JSON JSONL HTML SVG PNG Markdown README UTC X GitHub Discussions Issues CC BY NC MIT BibTeX CFF RSS
+AI API CSV LogicSig Balance Zhao Pages meme JSON JSONL HTML SVG PNG Markdown README UTC X GitHub Discussions Issues CC BY NC MIT BibTeX CFF RSS
 NIST FIPS SP IETF RFC ISO IR CNSA NSA PQC BSI ANSSI ETSI QR
 ML DSA KEM SLH FN Falcon Dilithium CRYSTALS Kyber SPHINCS SHA SHA2 SHA3 SHAKE XMSS XMSSMT MT LMS HSS LM OTS WOTS
 UOV MAYO SNOVA QR-UOV Rainbow SQIsign FAEST MQOM SDitH HAWK CROSS LESS Mirath PERK RYDE BLISS NTRU qTESLA Picnic
@@ -37,7 +40,7 @@ ECDSA EdDSA Ed25519 Ed448 Schnorr BLS secp256k1 secp256r1 P256 Curve25519 RSA El
 PoW PoS DPoS PoX BFT KES VRF Rollup OP Stack L1 L2 EVM WASM VM SDK CLI RPC P2P UTXO DeFi NFT
 BIP EIP ERC BEP ZIP CIP CPS LIP DIP KIP XIP AIP ACP HIP SIP PiRC TIP CHIP SIMD MIP FLIP PR
 CoinGecko
-DAC Qubitcoin Fhenix CIRG Cloudflare Anthropic Lean Module LWE
+DAC Qubitcoin Fhenix CIRG Cloudflare Anthropic Lean Module LWE search
 OpenAPI Schema macOS Web Analytics cookie HMAC
 KOL
 '''.split())
@@ -192,14 +195,27 @@ def share_errors(rel, lang, sh, site):
         out.append(f'{rel}: share image {img} is not in the site')
     if sh.get('og:locale') != SHARE_LOCALE[lang]:
         out.append(f'{rel}: og:locale {sh.get("og:locale")} on a {lang} page')
-    # a chain page's card carries the chain's own date, the one its first sentence gives ("sources checked" / 出处核对于);
+    # a chain page's card carries the chain's own date, the one its first sentence gives ("last checked" / 最近核对);
     # until the version's cards are rendered the page shares the site card, which has no chain date
     if '/chains/' in '/' + rel and '/cards/' in img:
-        said = re.search(r'(?:sources checked|出处核对于) (\d{4}-\d{2}-\d{2})', sh.get('description', ''))
-        alt = re.search(r'(?:Sources checked|出处核对于) (\d{4}-\d{2}-\d{2})', sh.get('og:image:alt', ''))
+        said = re.search(r'(?:last checked|最近核对) (\d{4}-\d{2}-\d{2})', sh.get('description', ''))
+        alt = re.search(r'(?:Last checked|最近核对) (\d{4}-\d{2}-\d{2})', sh.get('og:image:alt', ''))
         if not said or not alt or said.group(1) != alt.group(1):
             out.append(f'{rel}: og:image:alt date {alt and alt.group(1)} is not the page\'s sources-checked date {said and said.group(1)}')
     return out
+
+
+MON = 'Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec'
+# a reader's date glued to a path or host character on either side: the formatter rewrote part of an address
+GLUED = re.compile(rf'(?<=[A-Za-z_/.])\d{{1,2}} (?:{MON}) \d{{4}}|(?<![\d])\d{{1,2}} (?:{MON}) \d{{4}}(?=[A-Za-z_/]|-[A-Za-z0-9])')
+
+
+def glued_dates(rel, page):
+    """A date the page script formatted inside a web address or path (link labels, code, any visible text)."""
+    text = re.sub(r'<(script|style)\b.*?</\1>', '', page, flags=re.S)
+    text = re.sub(r'<[^>]+>', '\x00', text)
+    return [f'{rel}: a date was rewritten inside an address: {m.group(0)!r} in {text[max(0, m.start() - 40):m.end() + 20].replace(chr(0), "")!r}'
+            for m in GLUED.finditer(text)]
 
 
 def check(site):
@@ -209,7 +225,9 @@ def check(site):
         rel = p.relative_to(site).as_posix()
         zh = rel.startswith('zh/')
         r = Reader('zh' if zh else 'en')
-        r.feed(p.read_text(encoding='utf-8'))
+        page = p.read_text(encoding='utf-8')
+        r.feed(page)
+        errors += glued_dates(rel, page)
         seen = set()
         errors += share_errors(rel, 'zh' if zh else 'en', r.share, site)
         if zh:

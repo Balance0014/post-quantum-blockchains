@@ -1,0 +1,103 @@
+// Every download and copy control on the site, clicked for real in every engine (Chromium, WebKit, Firefox):
+//  - a download saves a file larger than 0 bytes; a PNG decodes to a width and height; an SVG parses as XML and carries
+//    our watermark (@balance0014); JSON parses; CSV has a header line;
+//  - a copy button puts the text on the clipboard (Chromium reads it back) or, where the browser refuses, selects the
+//    text so it can be copied by hand; either way the reader gets the text.
+// Added after the /attention/ PNG button saved nothing in Chrome (12-03): the saved SVG carried a font list with double
+// quotes inside a style attribute, so it was not valid XML and the PNG step failed without an error.
+const { test, expect } = require('./helpers');
+const fs = require('fs');
+
+const PAGES = ['attention/', '', 'milestones/', 'data/', 'changes/', 'chains/bitcoin/'];
+
+const png = (b) => (b.length > 24 && b.readUInt32BE(0) === 0x89504e47 ? { w: b.readUInt32BE(16), h: b.readUInt32BE(20) } : null);
+
+async function checkFile(page, d) {
+  const name = d.suggestedFilename(), file = await d.path(), b = fs.readFileSync(file);
+  expect(b.length, `${name} is not empty`).toBeGreaterThan(0);
+  const ext = name.split('.').pop().toLowerCase();
+  if (ext === 'png') {
+    const s = png(b);
+    expect(s, `${name} is a PNG`).not.toBeNull();
+    expect(s.w * s.h, `${name} has a width and height`).toBeGreaterThan(0);
+  } else if (ext === 'svg') {
+    const t = b.toString('utf8');
+    const err = await page.evaluate((x) => { const doc = new DOMParser().parseFromString(x, 'image/svg+xml'); const e = doc.querySelector('parsererror'); return e ? e.textContent.slice(0, 200) : ''; }, t);
+    expect(err, `${name} parses as SVG`).toBe('');
+    expect(t, `${name} carries the watermark`).toContain('@balance0014');
+  } else if (ext === 'json') {
+    expect(() => JSON.parse(b.toString('utf8')), `${name} parses as JSON`).not.toThrow();
+  } else if (ext === 'csv') {
+    expect(b.toString('utf8').split('\n')[0].split(',').length, `${name} has a header line`).toBeGreaterThan(1);
+  }
+  return name;
+}
+
+// make a control reachable the way a reader does: open its share panel or its folded section first
+async function reveal(page, el) {
+  if (await el.isVisible()) return;
+  const pop = await el.evaluate((n) => { const p = n.closest('.share-pop'); return p && p.hidden ? p.id : ''; });
+  if (pop) {
+    // a reader closes the share menu that is open (on a phone a sheet over the page) before opening the next one
+    if (await page.locator('.share-pop:not([hidden])').count()) await page.keyboard.press('Escape');
+    const sb = page.locator(`.share-b[aria-controls="${pop}"]`);
+    // phones show some charts folded: open the chart first, as a reader taps its chevron
+    if (!(await sb.isVisible())) { const mf = sb.locator('xpath=ancestor::figure[1]').locator('.mf-b[aria-expanded="false"]'); if (await mf.count()) await mf.click(); }
+    await sb.click();
+  }
+  while (await el.evaluate((n) => !!n.closest('details:not([open])'))) await el.evaluate((n) => n.closest('details:not([open])').querySelector('summary').click());
+}
+
+test.describe('Downloads and copies', () => {
+  for (const p of PAGES) {
+    test(`/${p}: every download saves a real file`, async ({ page, u }) => {
+      await page.goto(u(p));
+      const ctl = page.locator('a[download], button[data-att-dl]');
+      const n = await ctl.count();
+      if (p === 'attention/') expect(n, 'the chart offers SVG and PNG').toBeGreaterThanOrEqual(2);
+      for (let i = 0; i < n; i++) {
+        const el = ctl.nth(i);
+        await reveal(page, el);
+        const wait = page.waitForEvent('download', { timeout: 15_000 });
+        if (await el.isVisible()) await el.click(); else await el.evaluate((a) => a.click());
+        await checkFile(page, await wait);
+      }
+    });
+  }
+
+  test('The archived images of the current version download as real PNG and SVG files', async ({ page, u, request }) => {
+    await page.goto(u('verify/'));
+    const v = await page.locator('.page a.mono[href*="/v/"]').first().getAttribute('href');
+    await page.goto(v);
+    const links = page.locator('a[download]');
+    expect(await links.count()).toBeGreaterThan(10);
+    for (const i of [0, 1, 2, 3]) { // the first chart in PNG and SVG, and the next one: the same code serves all of them
+      const el = links.nth(i);
+      const wait = page.waitForEvent('download', { timeout: 15_000 });
+      await el.evaluate((a) => a.click());
+      await checkFile(page, await wait);
+    }
+  });
+
+  for (const p of PAGES) {
+    test(`/${p}: every copy button gives the reader its text`, async ({ page, u, browserName }) => {
+      await page.goto(u(p));
+      const btns = page.locator('[data-copy], [data-copy-feed]');
+      const n = await btns.count();
+      for (let i = 0; i < n; i++) {
+        const b = btns.nth(i);
+        await reveal(page, b);
+        const want = await b.evaluate((x) => { const id = x.dataset.copy; const el = id && document.getElementById(id); return (el ? el.textContent : '').trim(); });
+        await page.evaluate(() => getSelection().removeAllRanges());
+        await b.click();
+        if (browserName === 'chromium') {
+          const got = () => page.evaluate(() => navigator.clipboard.readText().then((t) => t.trim()));
+          if (want) await expect.poll(got).toBe(want); else await expect.poll(got).not.toBe('');
+        } else {
+          // WebKit and Firefox may refuse the clipboard to a script; then the text is selected for the reader instead
+          await expect.poll(() => b.evaluate((x) => x.classList.contains('done') || getSelection().toString().trim().length > 0)).toBe(true);
+        }
+      }
+    });
+  }
+});

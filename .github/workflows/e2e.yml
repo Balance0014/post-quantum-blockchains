@@ -28,6 +28,8 @@ jobs:
         run: python3 -m pip install --quiet pyyaml==6.0.2 && python3 -B scripts/workflow_check.py
       - name: Build the website under its published path
         run: python3 -B scripts/build_site.py --out "$RUNNER_TEMP/serve/post-quantum-blockchains"
+      - name: 'A second build at /pqb-same-day/ with a patrol issue dated the same day as the newest issue (pages.spec.js checks /changes/ with it)'
+        run: python3 -B tests/e2e/same_day_build.py "$RUNNER_TEMP/serve"
       - name: Install Playwright with Chromium, WebKit and Firefox
         working-directory: tests/e2e
         run: |

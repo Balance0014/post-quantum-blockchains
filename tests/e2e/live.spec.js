@@ -13,7 +13,7 @@ test.describe('Live smoke', () => {
     await page.waitForURL('**/chains/bitcoin/');
     await expect(page.locator('h1')).toContainText(lang === 'zh' ? '比特币' : 'Bitcoin');
     await expect(page.locator('.badge').first()).toBeVisible();
-    await page.locator('.answer .share-b').click();
+    await page.locator('.dhead .share-b').click();
     const pop = page.locator('#sh-chain');
     await expect(pop).toBeVisible();
     await pop.locator('.sp-cite > summary').click();

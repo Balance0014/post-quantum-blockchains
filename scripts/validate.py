@@ -48,7 +48,7 @@ def validate_research():
     require((topic/'capacity.json').read_text(encoding='utf-8') == capacity_output(), 'Stale capacity calculation')
     print('OK: 16 unchanged original image files, provenance, dimensions and capacity arithmetic')
 
-STAGE_LABELS=['Nothing public','Research','Proposal','Testnet','Mainnet opt-in','Default']
+STAGE_LABELS=['No public work','Research','Proposal','Testnet','Mainnet opt-in','Mainnet default']
 MILESTONE_TYPES={'research','proposal','code','testnet','mainnet','wallet','thirdparty'}
 DATE_RE=re.compile(r'^\d{4}(-Q[1-4]|-\d{2}(-\d{2})?)?$')
 CJK=re.compile(r'[\u4e00-\u9fff]')
@@ -91,6 +91,154 @@ def bilingual(obj,where):
 def https(url,where):
     u=urlsplit(url or '')
     require(u.scheme=='https' and u.hostname and not u.username and not u.password,f'Invalid URL: {where}')
+
+# The timeline lists the chain's key events, dated by the day each happened (docs: 0.7.3 rule B). Our own checks live in
+# `checks`, closed-without-merge items in `closed_unmerged`, a chain whose only rows were checks that found nothing has
+# `nothing_public`, and a stage 4 chain whose holders get "Yes, if you opt in" names its official wallet or tool in `pq_tool`.
+CHECK_TEXT=re.compile(r'checked \d|network check|chain data check',re.I)
+# a row whose status opens like this is a standalone negative statement, a check that found nothing, or a closed item
+# a timeline row that is only a version release ("Release v2.1.0.", "Qbit Core v1.0.1."): ordinary releases are not
+# timeline events (method page, 0.7.3)
+VERSION_ONLY=re.compile(r'^(?!.*\b(?:test|main|dev)net)\s*(?:release\s+)?(?:[A-Za-z][\w.-]*\s+){0,3}(?:release\s+)?v?\d+(?:\.\d+){1,3}(?:[-+][\w.]+)?\s*(?:release(?:d)?)?\.?\s*$',re.I)
+NEGATIVE_STATUS=re.compile(r'^\s*(closed\b|not on\b|not in\b|not released|nothing\b|no public work|no public progress|no post-quantum content|no pq proposal)',re.I)
+YES_EN=re.compile(r'^\s*yes\b',re.I)
+YES_ZH=re.compile(r'^\s*(可以|能)[，,：:]')
+
+def sort_day(d):
+    """A sortable day for a milestone date: a month counts as its 15th, a quarter as the 15th of its middle month
+    (the convention of build_site.day_of and sortKey in app.js)."""
+    if re.fullmatch(r'\d{4}-Q[1-4]',d):
+        return f'{d[:4]}-{(int(d[-1])-1)*3+2:02d}-15'
+    return d if re.fullmatch(r'\d{4}-\d{2}-\d{2}',d) else (d+'-15' if re.fullmatch(r'\d{4}-\d{2}',d) else d+'-07-01')
+
+def timeline_errors(c):
+    """Rule B and rule E for one chain entry: a list of messages, empty when the entry passes."""
+    cid=c.get('id','?'); out=[]
+    ms=c.get('milestones') or []
+    dates=[m.get('date') for m in ms]
+    # oldest to newest; rows without a date only at the end
+    first_none=next((i for i,x in enumerate(dates) if not x),len(dates))
+    if any(dates[first_none:]):
+        out.append(f'{cid}: a milestone without a date must come after every dated one')
+    days=[sort_day(x) for x in dates[:first_none]]
+    for i in range(1,len(days)):
+        if days[i]<days[i-1]:
+            out.append(f'{cid}: milestones out of order ({dates[i-1]} before {dates[i]}); keep them oldest to newest')
+    for i,m in enumerate(ms):
+        w=f'{cid}.milestones[{i}]'
+        status=(m.get('status') or {}).get('en') or ''
+        if VERSION_ONLY.match(m.get('name') or ''):
+            out.append(f'{w}: {m.get("name")!r} is only a version release; ordinary releases are not timeline events')
+        if m.get('checked') is True:
+            out.append(f'{w}: our own check is not a milestone; move it to checks')
+        for t in (m.get('name') or '',m.get('zh') or '',status):
+            if CHECK_TEXT.search(t):
+                out.append(f'{w}: text reads like our own check ({CHECK_TEXT.search(t).group(0)!r}); move it to checks')
+        if NEGATIVE_STATUS.match(status):
+            out.append(f'{w}: status {status!r} marks a negative statement or a closed-without-merge item: delete the row, fold it into its proposal row, or use closed_unmerged')
+    # latest_step is the newest dated milestone; without one it has no date, or it is the date of our last check
+    ls=c.get('latest_step') or {}
+    dated=[m for m in ms if m.get('date')]
+    if dated:
+        top=max(sort_day(m['date']) for m in dated)
+        if ls.get('date') not in {m['date'] for m in dated if sort_day(m['date'])==top}:
+            out.append(f'{cid}: latest_step date {ls.get("date")} is not the newest milestone date {[m["date"] for m in dated if sort_day(m["date"])==top][0]}')
+        if ls.get('is_check_date'):
+            out.append(f'{cid}: latest_step is a milestone, not a check date')
+    elif ls.get('date'):
+        last=max([k.get('date') or '' for k in c.get('checks') or []] or [''])
+        if not (ls.get('is_check_date') is True and ls['date']==last):
+            out.append(f'{cid}: with no dated milestone, latest_step has no date or is the date of the last check (is_check_date true)')
+    for i,k in enumerate(c.get('checks') or []):
+        w=f'{cid}.checks[{i}]'
+        if not (re.fullmatch(r'\d{4}-\d{2}-\d{2}',k.get('date') or '') and k.get('type') in MILESTONE_TYPES and k.get('grade') in {'primary','official'}
+                and (k.get('name') or '').strip() and (k.get('zh') or '').strip() and isinstance(k.get('nothing_found'),bool)
+                and urlsplit(k.get('source_url') or '').scheme=='https'):
+            out.append(f'{w}: needs date (YYYY-MM-DD), type, grade, name, zh, https source_url and nothing_found true or false')
+    np_=c.get('nothing_public')
+    if np_ is not None:
+        nf=[k for k in c.get('checks') or [] if k.get('nothing_found')]
+        if ms or not nf:
+            out.append(f'{cid}: nothing_public is only for a chain with no milestones whose checks found nothing')
+        elif np_.get('checked')!=max(k['date'] for k in nf):
+            out.append(f'{cid}: nothing_public.checked must be the date of the last check that found nothing')
+        if 'url' in np_ and urlsplit(np_['url'] or '').scheme!='https':
+            out.append(f'{cid}: nothing_public.url must be https')
+    elif not ms and (c.get('checks') or []) and all(k.get('nothing_found') for k in c['checks']):
+        out.append(f'{cid}: no milestones and every check found nothing: add nothing_public')
+    for i,x in enumerate(c.get('closed_unmerged') or []):
+        if not ((x.get('name') or '').strip() and (x.get('zh') or '').strip() and re.fullmatch(r'\d{4}-\d{2}-\d{2}',x.get('date') or '')
+                and urlsplit(x.get('url') or '').scheme=='https'):
+            out.append(f'{cid}.closed_unmerged[{i}]: needs name, zh, date (YYYY-MM-DD, the day it was closed) and an https url')
+    # rule E: "Yes, if you opt in" only with an official wallet or tool that a source shows
+    t=c.get('pq_tool')
+    if t is not None:
+        if c.get('stage')!=4:
+            out.append(f'{cid}: pq_tool is recorded for stage 4 chains only')
+        if not ((t.get('name') or '').strip() and urlsplit(t.get('url') or '').scheme=='https'):
+            out.append(f'{cid}: pq_tool needs a name and the https url of the source that shows it')
+    elif c.get('stage')==4:
+        for where,txt in (('holder_can_use_today',c.get('holder_can_use_today')),('four.today',(c.get('four') or {}).get('today'))):
+            if txt and (YES_EN.match(txt.get('en') or '') or YES_ZH.match(txt.get('zh') or '')):
+                out.append(f'{cid}.{where}: opens with "Yes" but no official wallet or tool is recorded (pq_tool)')
+    return out
+
+# The hero's "Why stage N" sentence is read by holders, not developers (0.7.3 rule D): one plain sentence of at most
+# BASIS_MAX_WORDS words, with no hex hashes or source file paths. Those details belong in the chain's sources and algo_note.
+BASIS_MAX_WORDS=30
+BASIS_TECH=re.compile(r'0x[0-9a-f]{6,}|src/|\.(go|cpp|rs|py)\b')
+
+def cited_urls(c, projects=None, sources=None):
+    """Every address a chain page shows as evidence: its sources, milestone and check sources, extra sources, and the
+    sources of its listed project."""
+    out = set()
+    for s in c.get('sources') or []:
+        out.add(s if isinstance(s, str) else s.get('url'))
+    for key in ('milestones', 'checks'):
+        for m in c.get(key) or []:
+            out.add(m.get('source_url'))
+            for x in m.get('extra_sources') or []:
+                out.add(x if isinstance(x, str) else x.get('url'))
+    for x in c.get('extra_sources') or []:
+        out.add(x if isinstance(x, str) else x.get('url'))
+    p = (projects or {}).get(c.get('projects_id')) if c.get('projects_id') else None
+    for sid in (p or {}).get('sources', []):
+        out.add((sources or {}).get(sid, {}).get('url'))
+    out.discard(None)
+    return out
+
+
+def basis_cite_errors(c, projects=None, sources=None):
+    """12-03: the stage sentence at the top of a chain page must cite a source that supports it. Every chain at stage 2
+    or more names that source in basis_cite, with a "supports" line saying what in the source backs the sentence, and
+    the source must be one the page already lists as evidence (so a reader finds it in the evidence list too)."""
+    b = c.get('basis_cite')
+    if not b:
+        return [f"{c['id']} is at stage {c['stage']} but has no basis_cite (url + supports) for its stage sentence"] if c.get('stage', 0) >= 2 else []
+    out = []
+    if not isinstance(b.get('url'), str) or not b['url'].startswith('https://'):
+        out.append(f"{c['id']}.basis_cite.url must be an https address")
+    lb = b.get('label')  # optional: the link's words when the page cites the same site twice (12-03)
+    if lb is not None and not (isinstance(lb, dict) and all(isinstance(lb.get(k), str) and lb[k].strip() for k in ('en', 'zh'))):
+        out.append(f"{c['id']}.basis_cite.label needs English and Chinese text")
+    if len((b.get('supports') or '').split()) < 4:
+        out.append(f"{c['id']}.basis_cite.supports must say in a few words what in the source backs the stage sentence")
+    if b.get('url') not in cited_urls(c, projects, sources):
+        out.append(f"{c['id']}.basis_cite.url is not among the chain's sources, milestones or extra sources: {b.get('url')}")
+    return out
+
+
+def basis_errors(c):
+    """Problems with a chain's stage_basis.en: too many words, or a hash or file path."""
+    en=(c.get('stage_basis') or {}).get('en') or ''
+    out=[]
+    n=len(en.split())
+    if n>BASIS_MAX_WORDS:
+        out.append(f"{c['id']}.stage_basis.en has {n} words; the hero sentence is at most {BASIS_MAX_WORDS} (move details to sources or algo_note)")
+    m=BASIS_TECH.search(en)
+    if m:
+        out.append(f"{c['id']}.stage_basis.en contains {m.group(0)!r}: hashes and file paths go in sources or algo_note, not the hero sentence")
+    return out
 
 X_TYPES={'plan','proposal','release','research','statement'}
 # who is speaking (optional; a post without one shows no label): the labels are in scripts/site/app.js (x_role)
@@ -138,6 +286,7 @@ def validate_chains():
         require(re.fullmatch(r'[A-Za-z0-9-]+',i.get('github') or '') and (idir/f'{cid}.png').read_bytes()[:8]==b'\x89PNG\r\n\x1a\n',f'icon {cid}: a GitHub organization and a PNG file')
         require(bool(re.fullmatch(r'https://\S+',i.get('src') or '')),f'icon {cid}: src is the https address of the file the icon was copied from')
     source_type={s['id']:s['source_type'] for s in read('sources.json')['sources']}
+    holders=read('holders.json')
     gecko=[c['coingecko_id'] for c in chains if c.get('coingecko_id')]
     require(len(gecko)==len(set(gecko)),'Duplicate coingecko_id in chains.json')
     for c in chains:
@@ -150,6 +299,8 @@ def validate_chains():
             bilingual(c[f],f'{cid}.{f}')
         if c.get('note'):
             bilingual(c['note'],f'{cid}.note')
+        if c.get('algo_label'):  # replaces the stage's algorithm wording on the chain page (12-03, stellar)
+            bilingual(c['algo_label'],f'{cid}.algo_label')
         # an optional link from the stage text to a section of the method page
         if c.get('stage_basis_more'):
             require(re.fullmatch(r'[a-z0-9-]+',c['stage_basis_more'].get('anchor') or ''),f'stage_basis_more.anchor is a lowercase heading id: {cid}')
@@ -173,6 +324,15 @@ def validate_chains():
                 bilingual(m['status'],f'{w}.status')
             https(m.get('source_url'),w)
             require(isinstance(m.get('progress',True),bool),f'progress is true or false: {w}')
+        errs=basis_errors(c)
+        require(not errs,'Stage sentence (0.7.3 rule D):\n  '+'\n  '.join(errs))
+        errs=basis_cite_errors(c,projects_by_id,{s["id"]:s for s in read("sources.json")["sources"]})
+        require(not errs,'Stage sentence source (12-03):\n  '+'\n  '.join(errs))
+        errs=timeline_errors(c)
+        require(not errs,'Timeline rules (0.7.3 rule B and E):\n  '+'\n  '.join(errs))
+        if c['stage']==4 and not c.get('pq_tool'):
+            today=(holders.get(cid) or {}).get('today') or {}
+            require(not (YES_EN.match(today.get('en') or '') or YES_ZH.match(today.get('zh') or '')),f'data/holders.json {cid}.today opens with "Yes" but chains.json records no official wallet or tool (pq_tool)')
         # The day post-quantum signatures became usable on the current mainnet: genesis for native chains, the
         # upgrade's activation (or first deployment) for the rest. Only stage 4 and 5 chains have one.
         since=c.get('pq_mainnet_since')
@@ -189,9 +349,11 @@ def validate_chains():
             https(u['url'],f'{cid}.unverified[{i}]')
         # Every chain cites at least one primary source; a stage of 2 or more rests on one.
         proj=projects_by_id.get(c.get('projects_id'))
-        primary_ms=[m for m in c['milestones'] if m['grade']=='primary']
+        # our own checks (moved out of the timeline in 0.7.3) still count as the evidence they always were
+        primary_ms=[m for m in c['milestones']+(c.get('checks') or []) if m['grade']=='primary']
         primary_src=[s for s in (proj or {}).get('sources',[]) if source_type[s] in PRIMARY_TYPES]
-        require(primary_ms or primary_src,f'Needs at least one primary source: {cid}')
+        # a closed-without-merge pull request is cited from the repository's own record: a primary source too
+        require(primary_ms or primary_src or c.get('closed_unmerged'),f'Needs at least one primary source: {cid}')
         # Stage 3 and up: a post-quantum signature can spend coins on a public testnet or mainnet, shown by
         # a primary testnet/mainnet milestone, or by a listed project on that network with a primary source (code,
         # release, chain data) behind it.
@@ -239,8 +401,13 @@ def validate_chains():
         else:
             bilingual(n.get('no_probe_reason'),f'{cid}.network.no_probe_reason')
         # An independent explorer that confirms or overrules the chain's own endpoint before a chain is called stopped.
+        if n.get('probe'):  # 12-03: the page links to a page a person can read, never to an API root or JSON
+            require('view_url' in n,f'{cid}.network.view_url: name the explorer page a reader can open (or null to show the source name only)')
+            if n['view_url'] is not None:
+                https(n['view_url'],f'{cid}.network.view_url')
         if n.get('check'):
             require(n.get('probe'),f'An independent check needs a probe to check: {cid}')
+            require('view_url' in n['check'],f'{cid}.network.check.view_url: the readable page of the independent explorer (or null)')
             https(n['check']['url'],f'{cid}.network.check')
         require(n.get('source_kind') in (None,'project','community'),f'network.source_kind is project or community: {cid}')
         # Researched dimensions: how existing coins move (stage 2 and up), whether the post-quantum code is audited
@@ -373,6 +540,124 @@ def validate_chains():
         require(set(net['chains'])=={c['id'] for c in chains},'data/network.json must have one entry per chain; run scripts/patrol.py')
     print(f'OK: {len(chains)} chains in chains.json, {len(left)} top-{TOP_N} coins left out with reasons')
 
+# /notes/ was withdrawn in 0.7.3. Its four old addresses stay only as redirect pages (noindex, a meta refresh, a canonical link
+# to the edge case that replaced them, not in the sitemap); no note data and no other page may come back under /notes/.
+NOTES_REDIRECT_PAGES={'notes/','notes/lattice-papers-2026-11-30/','zh/notes/','zh/notes/lattice-papers-2026-11-30/'}
+
+def consensus_errors(chains,econ):
+    """N (0.7.3): a chain's consensus as shown starts with the standard name of its category in data/token-economics.json,
+    optionally followed by " · " and an engine name (Proof of Stake (PoS) · CometBFT)."""
+    out=[]; voc=econ['vocab']['consensus']; cat={k:v['consensus'] for k,v in econ['chains'].items()}
+    for c in chains:
+        k=cat.get(c['id'])
+        if k is None:
+            out.append(f"{c['id']}: no consensus category in data/token-economics.json"); continue
+        for l in ('en','zh'):
+            lab=voc[k][l]; v=(c.get('consensus') or {}).get(l,'')
+            if not (v==lab or v.startswith(lab+' · ') or v.startswith(lab+'· ')):
+                out.append(f"{c['id']}: consensus {l} {v!r} does not start with its category {lab!r} ({k})")
+    return out
+
+
+def corrections_errors(chains,root=ROOT):
+    """A corrections issue's "Now <date>" row must match the chain's latest milestone, so a later data change cannot leave it stale."""
+    out=[]; latest={c['id']:(c.get('latest_step') or {}).get('date') for c in chains}
+    for f in sorted((root/'data'/'changes').glob('*.json')):
+        c=json.loads(f.read_text())
+        if c.get('kind')!='corrections': continue
+        for g in c.get('chains',[]):
+            for x in g.get('items',[]):
+                m=re.fullmatch(r'现为 (\S+)。',x.get('zh','')) if x.get('field')=='latest' else None
+                if m and m.group(1)!=latest.get(g['chain']):
+                    out.append(f"{f.name}: {g['chain']} says the latest milestone is now {m.group(1)}; data/chains.json has {latest.get(g['chain'])}")
+    return out
+
+
+def notes_errors(root=ROOT, site=None):
+    """What breaks the /notes/ withdrawal: note files in data/notes/ or a text page using the slug, in the source; and, in a
+    built site (when given), any page under notes/ or zh/notes/ that is not one of the four redirect pages, a redirect page
+    that is indexable or does not redirect, or a /notes/ address in the sitemap."""
+    out=[]
+    out+=[f'data/notes/{f.name}: /notes/ is withdrawn; this content belongs on a page that is still published' for f in sorted((root/'data/notes').glob('*.json'))]
+    for f in sorted((root/'data/pages').glob('*.json')):
+        if json.loads(f.read_text(encoding='utf-8')).get('slug')=='notes':
+            out.append(f'data/pages/{f.name}: the slug "notes" is withdrawn')
+    if site is not None:
+        site=Path(site)
+        for top in ('notes','zh/notes'):
+            for f in sorted((site/top).rglob('*')) if (site/top).is_dir() else []:
+                if f.is_dir():
+                    continue
+                rel=f.relative_to(site).as_posix()
+                page=rel[:-len('index.html')] if rel.endswith('/index.html') else None
+                if page not in NOTES_REDIRECT_PAGES:
+                    out.append(f'{rel}: only the four redirect pages may be published under /notes/')
+                    continue
+                h=f.read_text(encoding='utf-8')
+                checks=(('noindex',r'<meta name="robots" content="noindex">'),('a meta refresh',r'<meta http-equiv="refresh" content="0; url=[^"]+/edge-cases/#[a-z0-9-]+">'),
+                        ('a canonical link to the edge case',r'<link rel="canonical" href="https://[^"]+/edge-cases/#[a-z0-9-]+">'))
+                out+=[f'{rel}: a redirect page needs {what}' for what,rx in checks if not re.search(rx,h)]
+                if re.search(r'<main\b|<article\b|<h[1-6]\b',h) or len(re.findall(r'<p\b',h))!=1:
+                    out.append(f'{rel}: a redirect page has one line with a link and no content')
+        sm=site/'sitemap.xml'
+        if sm.exists() and re.search(r'<loc>[^<]*/notes/',sm.read_text(encoding='utf-8')):
+            out.append('sitemap.xml lists a /notes/ address; the redirect pages stay out of it')
+    return out
+
+# 0.7.3 wording: one word per idea (the word list in data/retired-terms.json), and the Chinese "档" is gone for "阶段".
+DANG=re.compile(r'(?<![文存归])档(?!案)')
+STRING_LITERAL=re.compile(r'"((?:[^"\\\n]|\\.)*)"|\'((?:[^\'\\\n]|\\.)*)\'|`((?:[^`\\]|\\.)*)`')
+UI_FILES=('scripts/site/app.js','scripts/build_site.py','scripts/og_image.py','scripts/embeds.py','scripts/export.py','scripts/patrol.py','scripts/triage.py')
+
+def dang_errors(text,where):
+    """Lines of a text where the Chinese word 档 appears on its own: 文档, 存档, 归档 and 档案 are other words and pass."""
+    out=[]
+    for n,line in enumerate(text.splitlines(),1):
+        m=DANG.search(line)
+        if m:
+            out.append(f'{where}:{n}: write "阶段" (stage) instead of "档": …{line[max(0,m.start()-10):m.end()+10].strip()}…')
+    return out
+
+def retired_hits(strings,terms,where):
+    """Retired words in a list of strings: "exact" matches a whole string, "contains" any part of one."""
+    out=[]
+    for s in strings:
+        for t in terms:
+            if (s==t['term']) if t['match']=='exact' else (t['term'] in s):
+                out.append(f"{where}: retired wording \"{t['term']}\"; now \"{t['now']}\" (data/retired-terms.json)")
+    return out
+
+def json_strings(x):
+    if isinstance(x,str):
+        yield x
+    elif isinstance(x,dict):
+        for v in x.values():
+            yield from json_strings(v)
+    elif isinstance(x,list):
+        for v in x:
+            yield from json_strings(v)
+
+def wording_errors(root=ROOT):
+    """Two checks, archive/ left out: no "档" in the Chinese text (README.zh-CN.md, the data, docs and the site scripts),
+    and none of the retired words (data/retired-terms.json) in an interface string or a data text."""
+    root=Path(root)
+    out=[]
+    files=[p for p in sorted((root/'data').rglob('*.json'))]+[p for p in sorted((root/'docs').glob('*.md'))]
+    files+=[root/'README.zh-CN.md']+[p for p in sorted((root/'scripts').rglob('*')) if p.suffix in ('.py','.js','.html','.css') and p.name!='validate.py']
+    for p in files:
+        if p.is_file() and p.name!='retired-terms.json' and 'archive' not in p.relative_to(root).parts:
+            out+=dang_errors(p.read_text(encoding='utf-8'),p.relative_to(root).as_posix())
+    terms=json.loads((root/'data/retired-terms.json').read_text(encoding='utf-8'))['terms']
+    for rel in UI_FILES:
+        f=root/rel
+        if f.is_file():
+            strings=[next(g for g in m.groups() if g is not None) for m in STRING_LITERAL.finditer(f.read_text(encoding='utf-8'))]
+            out+=retired_hits(strings,terms,rel)
+    for p in sorted((root/'data').rglob('*.json')):
+        if p.name!='retired-terms.json':
+            out+=retired_hits(json_strings(json.loads(p.read_text(encoding='utf-8'))),terms,p.relative_to(root).as_posix())
+    return sorted(set(out))
+
 def validate():
     projects=read('projects.json')['projects']
     parameters=read('signature-sizes.json')['parameters']
@@ -426,7 +711,24 @@ def validate():
     require('L2' in by_name['Starknet']['consensus'],'Starknet snapshot must retain L2 scope')
     validate_research()
     validate_chains()
+    errs=corrections_errors(read('chains.json')['chains'])
+    require(not errs,'Corrections out of date:\n  '+'\n  '.join(errs))
+    errs=consensus_errors(read('chains.json')['chains'],read('token-economics.json'))
+    require(not errs,'Consensus names (0.7.3 N):\n  '+'\n  '.join(errs))
+    bad=wording_errors()
+    require(not bad,'Wording (0.7.3):\n'+'\n'.join('  '+x for x in bad[:60]))
+    bad=notes_errors()
+    require(not bad,'/notes/ is withdrawn:\n'+'\n'.join('  '+x for x in bad))
     print(f"OK: {len(projects)} projects, {len(parameters)} size references, {len(sources)} sources, generated charts, tables and README summaries")
 
 if __name__=='__main__':
-    validate()
+    import argparse
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--site',help='check only the built website in this folder: nothing under /notes/ but the four redirect pages')
+    args=ap.parse_args()
+    if args.site:
+        bad=notes_errors(site=args.site)
+        require(not bad,'/notes/ is withdrawn:\n'+'\n'.join('  '+x for x in bad))
+        print(f'OK: {args.site} publishes nothing under /notes/ but the {len(NOTES_REDIRECT_PAGES)} redirect pages')
+    else:
+        validate()

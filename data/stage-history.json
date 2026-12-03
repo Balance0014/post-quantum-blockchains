@@ -9,7 +9,7 @@
    "version": "1.0",
    "date": "2026-11-27",
    "en": "First published rules: six stages from 0 to 5 and five rules (the highest stage primary sources support; stages 3 to 5 need a post-quantum way to authorize spending, so key hiding tops out at stage 2; third-party wallets and contracts never change a stage; a feature only the project's own documents describe is capped at stage 2; only a person changes a stage), with three evidence grades.",
-   "zh": "首个公开版本：0 到 5 共六档，五条规则（按原始出处能支持的最高一档评；3 到 5 档要有抗量子的花费授权方式，只隐藏公钥最多 2 档；第三方钱包和合约不改档；只有项目方自己文档描述的功能最多 2 档；只有人能改档），以及三级证据分级。",
+   "zh": "首个公开版本：0 到 5 共六个阶段，五条规则（按原始出处能支持的最高阶段评；阶段 3 到 5 要有抗量子的花费授权方式，只隐藏公钥最多阶段 2；第三方钱包和合约不调整阶段；只有项目方自己文档描述的功能最多阶段 2；只有人能调整阶段），以及三级证据分级。",
    "rerated": []
   }
  ],
@@ -190,6 +190,16 @@
     "en": "An open draft pull request in the Cronos repository tests ML-DSA-65 validator keys; it is not merged or released.",
     "zh": "Cronos 官方代码库里一个未合并的草案拉取请求测试了 ML-DSA-65 验证者密钥；尚未合并，也没有发布。",
     "source_url": "https://github.com/crypto-org-chain/cronos/pull/2263"
+   }
+  ],
+  "bnb-chain": [
+   {
+    "date": "2026-12-03",
+    "from": 1,
+    "to": 2,
+    "en": "BEP-736 merged into the BEPs repository as a Draft.",
+    "zh": "BEP-736 已以草案状态合并进 BEPs 库。",
+    "source_url": "https://github.com/bnb-chain/BEPs/blob/49c3369326be966d988cdd63801e858f45c3bacb/BEPs/BEP-736.md"
    }
   ]
  }

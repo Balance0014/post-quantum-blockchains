@@ -31,7 +31,7 @@ import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from urllib.parse import parse_qs, quote, urlparse
+from urllib.parse import parse_qs, quote, unquote, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / 'data'
@@ -91,7 +91,7 @@ def host_slot(host):
 def github_api(url):
     """The GitHub API address that confirms a github.com link, or None for pages the API does not cover."""
     u = urlparse(url)
-    parts = [p for p in u.path.split('/') if p]
+    parts = [unquote(p) for p in u.path.split('/') if p]  # decoded once, so quote() below encodes once (a tag "v1+9" is "v1%2B9" in the link)
     if not parts:
         return None
     if len(parts) == 1:

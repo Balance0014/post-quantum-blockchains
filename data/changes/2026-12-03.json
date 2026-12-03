@@ -1,0 +1,597 @@
+{
+ "date": "2026-12-03",
+ "kind": "corrections",
+ "version": "0.7.3",
+ "about": "Facts corrected in data version 0.7.3, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date). Written by hand, not by the patrol.",
+ "title": {
+  "en": "What changed in 0.7.3",
+  "zh": "0.7.3 有什么变化"
+ },
+ "chains": [
+  {
+   "chain": "abelian",
+   "short": {
+    "en": "two missing upgrades added",
+    "zh": "补上两次升级"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 2 Aug 2024 row, when block 300,000 switches signing to the PQRingCTX lattice scheme.",
+     "zh": "补上 2024-08-02 一行，第 300,000 块起签名换用 PQRingCTX 格方案。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 31 Dec 2025 row on the Aconcagua hard fork at block 464,000 (dual proof of work; signing unchanged).",
+     "zh": "补上 2025-12-31 一行，第 464,000 块的 Aconcagua 硬分叉（改为双工作量证明，签名不变）。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 31 Dec 2025.",
+     "zh": "现为 2025-12-31。"
+    }
+   ]
+  },
+  {
+   "chain": "aere-network",
+   "short": {
+    "en": "timeline sources and wording",
+    "zh": "时间线出处和措辞"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The 4 Sep 2026 row now cites block 17,047,600 on the explorer.",
+     "zh": "2026-09-04 一行的出处改为区块浏览器上的第 17,047,600 块。"
+    },
+    {
+     "field": "timeline",
+     "en": "The 30 Oct 2026 row names block 25,080,000 and keeps only what both official sources state: every block header carries the proposer's Falcon-512 seal (validator layer).",
+     "zh": "2026-10-30 一行写明第 25,080,000 块，只保留两份官方材料都写到的内容：每个区块头都带提议者的 Falcon-512 封印（验证者层）。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 30 Oct 2026.",
+     "zh": "现为 2026-10-30。"
+    }
+   ]
+  },
+  {
+   "chain": "aptos",
+   "short": {
+    "en": "AIP-137 acceptance date",
+    "zh": "AIP-137 的接受日期"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The AIP-137 row gives the day it was accepted, 7 Apr 2026.",
+     "zh": "AIP-137 一行写明接受日 2026-04-07。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin",
+   "short": {
+    "en": "BIP-360 rows merged, a duplicate removed",
+    "zh": "BIP-360 两行合一，删去重复行"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The closed Bitcoin Core pull request #33163 is now part of the BIP-360 row's status.",
+     "zh": "已关闭的 Bitcoin Core 拉取请求 #33163 并入 BIP-360 一行的状态。"
+    },
+    {
+     "field": "timeline",
+     "en": "Removed the separate 18 Aug 2025 row on pull request #33163.",
+     "zh": "删去 2025-08-18 关于拉取请求 #33163 的单独一行。"
+    },
+    {
+     "field": "timeline",
+     "en": "Removed an undated row on post-quantum signature candidates; it repeated the 26 Aug 2026 SHRINCS row.",
+     "zh": "删去一条没有日期的抗量子签名候选记录，它与 2026-08-26 的 SHRINCS 一行重复。"
+    }
+   ]
+  },
+  {
+   "chain": "cellframe",
+   "short": {
+    "en": "mainnet date and source corrected",
+    "zh": "主网日期和出处更正"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 13 Jul 2023 row: the official channel announces that the Backbone mainnet is live on new node software.",
+     "zh": "补上 2023-07-13 一行：官方频道宣布 Backbone 主网换用新节点软件上线。"
+    },
+    {
+     "field": "since",
+     "en": "The post-quantum mainnet date is now 13 Jul 2023 (was 12 Jul 2023), sourced to the official channel's \"Mainnet is live!\" post that day.",
+     "zh": "抗量子主网日期改为 2023-07-13（原为 2023-07-12），出处为官方频道当天的「Mainnet is live!」帖子。"
+    },
+    {
+     "field": "timeline",
+     "en": "The 26 Nov 2026 row on the wallet command's default is a code check, so it moved out of the timeline.",
+     "zh": "2026-11-26 关于钱包命令默认设置的一行是代码核对，移出时间线。"
+    },
+    {
+     "field": "note",
+     "en": "The note no longer dates the Shipovnik verifier flaw that Fireblocks published; that date could not be confirmed.",
+     "zh": "备注不再写 Fireblocks 公布 Shipovnik 验证缺陷的日期；该日期未能核实。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 13 Jul 2023.",
+     "zh": "现为 2023-07-13。"
+    }
+   ]
+  },
+  {
+   "chain": "cronos",
+   "short": {
+    "en": "a row sourced to X removed",
+    "zh": "删去以 X 帖为出处的一行"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Removed the 25 Nov 2026 row on a Cronos article; a post on X is not a timeline source.",
+     "zh": "删去 2026-11-25 关于 Cronos 文章的一行；X 上的帖子不作时间线出处。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 13 Nov 2026.",
+     "zh": "现为 2026-11-13。"
+    }
+   ]
+  },
+  {
+   "chain": "dash",
+   "short": {
+    "en": "pull request #6354 dated by its merge",
+    "zh": "#6354 改按合并日记"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The pull request #6354 row is dated 2 Dec 2026, the day it was merged.",
+     "zh": "拉取请求 #6354 一行按合并日 2026-12-02 记。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 2 Dec 2026.",
+     "zh": "现为 2026-12-02。"
+    }
+   ]
+  },
+  {
+   "chain": "dilithion",
+   "short": {
+    "en": "mainnet launch day set",
+    "zh": "主网上线日期定准"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The mainnet launch is dated 28 Jan 2026, the day of its first block; it was given as January 2026.",
+     "zh": "主网上线定为第一个区块的日期 2026-01-28，原来只记到 2026-01。"
+    },
+    {
+     "field": "timeline",
+     "en": "Removed the 14 Aug 2026 release v4.5.1; an ordinary release is not a key event.",
+     "zh": "删去 2026-08-14 的 v4.5.1 发布；普通版本发布不算关键事件。"
+    },
+    {
+     "field": "since",
+     "en": "Now 28 Jan 2026; there was no date before.",
+     "zh": "定为 2026-01-28，此前没有日期。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 28 Jan 2026.",
+     "zh": "现为 2026-01-28。"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum",
+   "short": {
+    "en": "proposal dates corrected, EIP-8141 rows merged",
+    "zh": "提案日期更正，EIP-8141 两行合一"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The EIP-8141 row now gives both steps: created as a Draft on 29 Jan 2026, scheduled for inclusion in Hegotá on 27 Aug 2026.",
+     "zh": "EIP-8141 一行写明两步：2026-01-29 以草案创建，2026-08-27 排入 Hegotá 升级。"
+    },
+    {
+     "field": "timeline",
+     "en": "Removed the separate 27 Aug 2026 row; it repeated the EIP-8141 row.",
+     "zh": "删去 2026-08-27 的单独一行，它与 EIP-8141 一行重复。"
+    },
+    {
+     "field": "timeline",
+     "en": "Removed the 27 Jun 2026 row on the Ethereum Foundation's roadmap page; it was dated by a page update, not an event.",
+     "zh": "删去 2026-06-27 关于以太坊基金会路线图页面的一行；它按页面改动日记日，不是事件。"
+    },
+    {
+     "field": "timeline",
+     "en": "Proposals are now dated by their first merge into the EIPs repository: EIP-8052 20 Nov 2025 (was 17 Oct 2025), EIP-8051 17 Dec 2025 (was 15 Oct 2025), EIP-8288 9 Sep 2026 (was 3 Jun 2026).",
+     "zh": "提案改按第一次合并进 EIPs 仓库的日子记：EIP-8052 为 2025-11-20（原为 2025-10-17），EIP-8051 为 2025-12-17（原为 2025-10-15），EIP-8288 为 2026-09-09（原为 2026-06-03）。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 1 Sep 2026 row on EIP-8355, ML-DSA verification precompiles proposed as an alternative to EIP-8051.",
+     "zh": "补上 2026-09-01 一行：EIP-8355，作为 EIP-8051 替代方案提出的 ML-DSA 验签预编译。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 9 Sep 2026.",
+     "zh": "现为 2026-09-09。"
+    }
+   ]
+  },
+  {
+   "chain": "kaspa",
+   "short": {
+    "en": "a comment row removed",
+    "zh": "删去一条评论记录"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Removed the 8 Dec 2025 row on a reply in rusty-kaspa issue #767; a comment is not an event.",
+     "zh": "删去 2025-12-08 关于 Kaspa 节点仓库第 767 号议题下一条回复的一行；评论不算事件。"
+    }
+   ]
+  },
+  {
+   "chain": "kvanta5",
+   "short": {
+    "en": "classical signatures in P2SH noted",
+    "zh": "写明 P2SH 里仍可能用传统签名"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The note now says that consensus lets new outputs be only native P2QR or P2SH, and that a P2SH output whose redeem script is not P2QR follows ordinary script rules, so classical signatures remain possible there.",
+     "zh": "备注写明：共识只允许新输出为原生 P2QR 或 P2SH；赎回脚本不是 P2QR 的 P2SH 输出按普通脚本规则校验，因此那里仍可能使用传统签名。"
+    }
+   ]
+  },
+  {
+   "chain": "litecoin",
+   "short": {
+    "en": "LIP-0003 date corrected",
+    "zh": "LIP-0003 日期更正"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "LIP-0003 is now dated 21 Oct 2019 (was 20 Oct 2019), the day it was first merged.",
+     "zh": "LIP-0003 改记为 2019-10-21（原为 2019-10-20），即第一次合并的日子。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 21 Oct 2019.",
+     "zh": "现为 2019-10-21。"
+    }
+   ]
+  },
+  {
+   "chain": "monero",
+   "short": {
+    "en": "who opened the discussion, a check row removed",
+    "zh": "讨论发起人更正，删去一条核对记录"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Removed the 17 Oct 2026 row on the FCMP++/Carrot hard-fork table; it recorded a check, not an event.",
+     "zh": "删去 2026-10-17 关于 FCMP++/Carrot 硬分叉表的一行；那是核对记录，不是事件。"
+    },
+    {
+     "field": "latest",
+     "en": "The 21 May 2026 discussion on post-quantum spend signatures was opened by an outside contributor in the Monero Research Lab repository, not by the Lab.",
+     "zh": "2026-05-21 关于抗量子花费签名的讨论，是外部贡献者在 Monero Research Lab 仓库里发起的，不是该实验室发起的。"
+    }
+   ]
+  },
+  {
+   "chain": "near",
+   "short": {
+    "en": "20 Jul 2026 row records the upgrade",
+    "zh": "2026-07-20 一行改记升级生效"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The 20 Jul 2026 row records mainnet moving to protocol version 86 at block 207,762,734, not the start of voting.",
+     "zh": "2026-07-20 一行改记主网在第 207,762,734 块升级到协议版本 86，不再写投票开始。"
+    }
+   ]
+  },
+  {
+   "chain": "neptune-cash",
+   "short": {
+    "en": "incident rows merged",
+    "zh": "事故记录并入重启和恢复两行"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The inflation bug found on 4 Jul 2025 is now part of the 5 Aug 2025 relaunch row.",
+     "zh": "2025-07-04 发现的通胀漏洞并入 2025-08-05 主网重启一行。"
+    },
+    {
+     "field": "timeline",
+     "en": "Removed the separate 4 Jul 2025 row on the inflation bug.",
+     "zh": "删去 2025-07-04 通胀漏洞的单独一行。"
+    },
+    {
+     "field": "timeline",
+     "en": "Removed the 5 Aug 2025 row on the relaunch's genesis parameters; it is the same event as the relaunch.",
+     "zh": "删去 2025-08-05 提交重启创世参数的一行，它和重启是同一件事。"
+    },
+    {
+     "field": "timeline",
+     "en": "The Triton VM vulnerability disclosed on 21 Jan 2026 is now part of the 3 Feb 2026 row on the network resuming.",
+     "zh": "2026-01-21 披露的 Triton VM 漏洞并入 2026-02-03 网络恢复一行。"
+    },
+    {
+     "field": "timeline",
+     "en": "Removed the separate 21 Jan 2026 row on the vulnerability.",
+     "zh": "删去 2026-01-21 漏洞的单独一行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 3 Feb 2026.",
+     "zh": "现为 2026-02-03。"
+    }
+   ]
+  },
+  {
+   "chain": "nexus",
+   "short": {
+    "en": "default-switch row merged, a check moved out",
+    "zh": "默认方案一行合并，核对移出"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The 30 Oct 2019 switch of the default scheme from Falcon to Brainpool is now part of the 12 Nov 2019 Tritium row.",
+     "zh": "2019-10-30 默认方案由 Falcon 改为 Brainpool 一事，并入 2019-11-12 Tritium 一行。"
+    },
+    {
+     "field": "timeline",
+     "en": "Removed the separate 30 Oct 2019 row.",
+     "zh": "删去 2019-10-30 的单独一行。"
+    },
+    {
+     "field": "timeline",
+     "en": "The 10 Apr 2026 row on release 5.1.6 is a code check, so it moved out of the timeline.",
+     "zh": "2026-04-10 关于 5.1.6 版本的一行是代码核对，移出时间线。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 12 Nov 2019.",
+     "zh": "现为 2019-11-12。"
+    }
+   ]
+  },
+  {
+   "chain": "qorechain",
+   "short": {
+    "en": "hybrid signatures required from genesis",
+    "zh": "创世起即要求混合签名"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "The genesis file already requires hybrid signatures that include ML-DSA-87, with classical fallback off; this was marked as not checked before.",
+     "zh": "创世文件已要求包含 ML-DSA-87 的混合签名，并关闭经典签名回退；此前标为未核实。"
+    },
+    {
+     "field": "timeline",
+     "en": "Removed the 24 Nov 2026 row on release v3.2.8; ordinary releases are not timeline events.",
+     "zh": "删去 2026-11-24 关于 v3.2.8 版本发布的一行；普通版本发布不算时间线事件。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 29 Jun 2026.",
+     "zh": "现为 2026-06-29。"
+    }
+   ]
+  },
+  {
+   "chain": "qtcchain",
+   "short": {
+    "en": "two restart rows merged",
+    "zh": "重启两行合一"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The two 5 Oct 2026 rows on the mainnet restart are now one.",
+     "zh": "2026-10-05 关于主网重启的两行合为一行。"
+    },
+    {
+     "field": "timeline",
+     "en": "Removed the separate row on block 1 minting 2,000,000 QTC; the restart row now says so.",
+     "zh": "删去第 1 块铸出 2,000,000 QTC 的单独一行，重启一行已写明。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 5 Oct 2026.",
+     "zh": "现为 2026-10-05。"
+    }
+   ]
+  },
+  {
+   "chain": "quantumcoin",
+   "short": {
+    "en": "genesis added, a test release removed",
+    "zh": "补上创世，删去测试版发布"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 31 Dec 2023 row on the mainnet genesis.",
+     "zh": "补上 2023-12-31 主网创世一行。"
+    },
+    {
+     "field": "timeline",
+     "en": "Removed the 29 Aug 2026 node release test-v2.0.85; a test-tag release is not a key event.",
+     "zh": "删去 2026-08-29 的节点发布 test-v2.0.85；测试标签发布不算关键事件。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 3 Feb 2026.",
+     "zh": "现为 2026-02-03。"
+    }
+   ]
+  },
+  {
+   "chain": "raqcoin",
+   "short": {
+    "en": "fork and client added, two rows removed",
+    "zh": "补上分叉和客户端，删去两行"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 1 Feb 2023 row on the fork at block 267,120, which accepts larger Rainbow/UOV parameter sets for new keys.",
+     "zh": "补上 2023-02-01 一行，第 267,120 块分叉，新密钥可用更大的 Rainbow/UOV 参数集。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 7 Jan 2026 row on community client Raqcoin v0.1.0.",
+     "zh": "补上 2026-01-07 社区客户端 Raqcoin v0.1.0 一行。"
+    },
+    {
+     "field": "timeline",
+     "en": "Removed the 7 Jul 2022 third-party row; the fork row now covers it.",
+     "zh": "删去 2022-07-07 的第三方一行，已并入分叉一行。"
+    },
+    {
+     "field": "timeline",
+     "en": "Removed the 22 Jan 2026 code-snapshot row.",
+     "zh": "删去 2026-01-22 的代码快照一行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 7 Jan 2026.",
+     "zh": "现为 2026-01-07。"
+    }
+   ]
+  },
+  {
+   "chain": "starknet",
+   "short": {
+    "en": "account classes dated, mainnet date set",
+    "zh": "账户类按声明日记，定了上主网日期"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The S2morrow Falcon-512 account class is dated 26 Feb 2026, the day it was declared on mainnet (block 7,185,368).",
+     "zh": "S2morrow Falcon-512 账户类按主网声明日 2026-02-26 记（第 7,185,368 块）。"
+    },
+    {
+     "field": "timeline",
+     "en": "The two OpenZeppelin Falcon-512 account classes are dated 23 Nov 2026, the day they were declared on mainnet.",
+     "zh": "两个 OpenZeppelin Falcon-512 账户类按主网声明日 2026-11-23 记。"
+    },
+    {
+     "field": "since",
+     "en": "Now 26 Feb 2026; there was no date before.",
+     "zh": "定为 2026-02-26，此前没有日期。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 23 Nov 2026.",
+     "zh": "现为 2026-11-23。"
+    }
+   ]
+  },
+  {
+   "chain": "tidecoin",
+   "short": {
+    "en": "release candidate added",
+    "zh": "补上候选版"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 14 Oct 2026 row on release candidate v1.0.0rc1 (a pre-release; its new schemes are not active on mainnet).",
+     "zh": "补上 2026-10-14 候选版 v1.0.0rc1 一行（预发布，新方案在主网未启用）。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 14 Oct 2026.",
+     "zh": "现为 2026-10-14。"
+    }
+   ]
+  },
+  {
+   "chain": "tron",
+   "short": {
+    "en": "two rows removed",
+    "zh": "删去两行"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Removed the 22 Oct 2026 row saying the mainnet release has no post-quantum parameter; a negative statement is not an event.",
+     "zh": "删去 2026-10-22 说主网版本没有抗量子参数的一行；否定陈述不算事件。"
+    },
+    {
+     "field": "timeline",
+     "en": "Removed the 18 Nov 2026 row on a comment by the author of TIP-899; a comment is not an event.",
+     "zh": "删去 2026-11-18 关于 TIP-899 作者一条评论的一行；评论不算事件。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 2 Jul 2026.",
+     "zh": "现为 2026-07-02。"
+    }
+   ]
+  },
+  {
+   "chain": "xdc-network",
+   "short": {
+    "en": "prototype dated by its start",
+    "zh": "原型分支按开始日记"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The poc_falcon prototype branch is dated 28 Jun 2025, the day it started; it was dated 9 Aug 2025, its last commit.",
+     "zh": "poc_falcon 原型分支按开始日 2025-06-28 记，原来按最后一次提交日 2025-08-09 记。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 28 Jun 2025.",
+     "zh": "现为 2025-06-28。"
+    }
+   ]
+  },
+  {
+   "chain": "zcash",
+   "short": {
+    "en": "proposal dates corrected",
+    "zh": "提案日期更正"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Proposals are now dated by their first merge into the ZIPs repository: ZIP 2005 17 Oct 2025 (was 31 Mar 2025), ZIP 318 21 Jul 2026 (was 16 Jun 2026).",
+     "zh": "提案改按第一次合并进 ZIP 仓库的日子记：ZIP 2005 为 2025-10-17（原为 2025-03-31），ZIP 318 为 2026-07-21（原为 2026-06-16）。"
+    }
+   ]
+  }
+ ]
+}

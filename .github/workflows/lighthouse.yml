@@ -21,14 +21,14 @@ jobs:
           node-version: '22'
       - name: Build the website under its published path
         run: python3 -B scripts/build_site.py --out "$RUNNER_TEMP/serve/post-quantum-blockchains"
-      - name: Audit four pages, three runs each
+      - name: Audit five pages, three runs each
         run: |
           # served compressed and cacheable, as GitHub Pages serves it (scripts/serve_site.py says why)
           python3 scripts/serve_site.py "$RUNNER_TEMP/serve" 8080 &
           sleep 2
           mkdir -p lighthouse
           for run in 1 2 3; do
-            for page in home:/ zh-home:/zh/ chain-bitcoin:/chains/bitcoin/ method:/method/; do
+            for page in home:/ zh-home:/zh/ chain-bitcoin:/chains/bitcoin/ chain-raqcoin:/chains/raqcoin/ method:/method/; do
               name="${page%%:*}"; path="${page#*:}"
               npx --yes lighthouse@12.6.1 "http://localhost:8080/post-quantum-blockchains$path" --quiet \
                 --chrome-flags="--headless=new --no-sandbox" \
@@ -57,8 +57,8 @@ jobs:
           print(table)
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
               out.write('## Lighthouse, mobile\n\n' + table + '\n')
-          if len(runs) != 4 or any(len(rs) != 3 for rs in runs.values()) or low:
-              sys.exit('Below 95: ' + ', '.join(low) if low else f'expected 4 pages with 3 runs each, found {[(k, len(v)) for k, v in runs.items()]}')
+          if len(runs) != 5 or any(len(rs) != 3 for rs in runs.values()) or low:
+              sys.exit('Below 95: ' + ', '.join(low) if low else f'expected 5 pages with 3 runs each, found {[(k, len(v)) for k, v in runs.items()]}')
           EOF
       - if: always()
         uses: actions/upload-artifact@v4

@@ -15,31 +15,73 @@ const unfold = async (page, phone, scope) => {
 test.describe('Home', () => {
   test.beforeEach(async ({ page, u }) => { await page.goto(u('')); });
 
-  test('First screen: title with the usable chains named under it, search, two equal cards, and the X and attention figures', async ({ page }) => {
-    await expect(page.locator('h1')).toBeVisible();
-    await expect(page.locator('h1 .term')).toHaveCount(2); // "major chains" and "post-quantum signatures" carry their definitions
-    const k = Number(await page.locator('h1 .v-k').textContent());
-    await expect(page.locator('.hero .v-tags a[href*="/chains/"]')).toHaveCount(k);
+  test('First screen: the question, the coin search under it, the answer as a lede, Share; two equal cards, and one card for quantum talk on X', async ({ page, lang, phone }) => {
+    // the head (12-03): h1 (a question) → the search → the lede with the answer → Share, nothing else
+    await expect(page.locator('h1')).toHaveText(lang === 'zh' ? '你的币，今天扛得住量子攻击吗？' : 'Can your coin withstand a quantum attack today?');
+    expect(await page.locator('.hero > *').evaluateAll((es) => es.map((e) => e.matches('h1') ? 'h1' : e.matches('form.check') ? 'form' : e.matches('.hero-lede') ? 'lede' : e.matches('.pg-share') ? 'share' : e.className)))
+      .toEqual(['h1', 'form', 'lede', 'share']);
     await expect(page.locator('#check-q')).toBeVisible();
+    await expect(page.locator('#check-q')).toHaveAccessibleName(lang === 'zh' ? '查一个币' : 'Check a coin'); // the label is there for screen readers, hidden on screen
+    const lede = page.locator('.hero .hero-lede');
+    expect((await lede.textContent()).match(/\d+/g), 'the lede gives the three figures').toHaveLength(3);
+    await expect(lede.locator('.term:not(.gl)')).toHaveCount(2); // "major chains" and "post-quantum signatures" carry their definitions (the glossary adds its own)
+    await expect(lede.locator('a.v-k')).toHaveCount(1);
+    const k = Number(await lede.locator('a.v-k').textContent());
     // the two cards: same structure, same height; each fact (4 of 73, 23 native) is shown once on the page
     await expect(page.locator('.entries .entry .en-n b')).toHaveCount(2);
     const hs = await page.locator('.entries .entry').evaluateAll((es) => es.map((e) => Math.round(e.getBoundingClientRect().height)));
     if (page.viewportSize().width > 640) expect(new Set(hs).size).toBe(1); // side by side they are one height; on a phone they stack
-    await expect(page.locator('.entries .en-nat .hot-c')).toHaveCount(8);
-    await expect(page.locator('.kpis .kpi')).toHaveCount(2);
-    await expect(page.locator('.kpis .kpi .term.i')).toHaveCount(2);
-    await expect(page.locator('.kpis .kpi.attk a[href$="/attention/"]').first()).toBeAttached();
+    // the native card (12-03): the eight most recently active native chains, most recent first, each with "N days ago · kind"
+    await expect(page.locator('.entries .en-nat .nat-a')).toHaveCount(8);
+    const act = await page.locator('.entries .en-nat .nat-w').evaluateAll((ws) => ws.map((w) => w.dataset.ago));
+    expect(act, 'most recently active first').toEqual([...act].sort().reverse());
+    for (const w of await page.locator('.entries .en-nat .nat-w').allTextContents()) expect(w).toMatch(/ · /);
+    // the lede's number opens the table on exactly those chains
+    await lede.locator('a.v-k').click();
+    await expect(page.locator('#tbody tr.row:visible')).toHaveCount(k);
+    await page.goto(page.url().split('#')[0]);
+    // one card: the 7-day count and its change, linking to the attention page and to the posts on X
+    await expect(page.locator('.kpis .kpi')).toHaveCount(1);
+    await expect(page.locator('.kpis .kpi .term.i')).toHaveCount(1);
+    await expect(page.locator('.kpis .kpi.talk a[href$="/attention/"]')).toHaveCount(1);
+    await expect(page.locator('.kpis .kpi.talk a[href$="/x/"]')).toHaveCount(1);
     await expect(page.locator('.kpis .kpi.attk svg.spark')).toHaveCount(1);
   });
 
-  test('A figure\'s ⓘ shows its definition and links to how the home figures are counted', async ({ page }) => {
+  test('The latest-progress strip: the three newest timeline events, newest first, each naming its chain, leading to /changes/', async ({ page, phone }) => {
+    const li = page.locator('.lp-strip li');
+    await expect(li).toHaveCount(3);
+    // on a phone each one is a single line at least 28 px high, and the whole line opens the chain (12-03)
+    if (phone) for (const h of await li.evaluateAll((ls) => ls.map((l) => l.getBoundingClientRect().height))) { expect(h).toBeGreaterThanOrEqual(28); expect(h).toBeLessThan(40); }
+    if (phone) { const r = await li.first().boundingBox(); expect(await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y).closest('.lps-c'), [r.x + r.width - 8, r.y + r.height / 2])).toBe(true); }
+    const ev = await page.evaluate(() => window.PQ.recent3.map((e) => e.date));
+    expect(ev).toEqual([...ev].sort().reverse());
+    await expect(page.locator('.lp-strip li .lps-c[href*="/chains/"]')).toHaveCount(3);
+    await expect(page.locator('.lp-strip h2 a')).toHaveAttribute('href', /\/changes\/$/);
+    for (const t of await page.locator('.lp-strip .lps-t').all()) expect((await t.getAttribute('title')).startsWith((await t.textContent()).trim())).toBe(true);
+  });
+
+  // 12-03: the sparkline was cut in two after its draw-in (a dash pattern measured against pathLength); once drawn, and with
+  // motion off, the line carries no dash pattern, so it is whole
+  test('The quantum-talk sparkline is whole once drawn, and with motion off', async ({ page, browser }) => {
+    const sp = page.locator('.kpis .kpi.attk svg.spark polyline');
+    await page.waitForTimeout(1800);
+    expect(await sp.evaluate((e) => getComputedStyle(e).strokeDasharray)).toBe('none');
+    const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+    const p2 = await ctx.newPage();
+    await p2.goto(page.url());
+    expect(await p2.locator('.kpis .kpi.attk svg.spark polyline').evaluate((e) => getComputedStyle(e).strokeDasharray)).toBe('none');
+    await ctx.close();
+  });
+
+  test('The quantum-talk card\'s ⓘ shows its definition', async ({ page }) => {
     const t = page.locator('.kpis .kpi .term.i').first();
     // the figures sit below the first screen; let the scroll finish first, as a scroll closes an open tooltip
     await t.scrollIntoViewIfNeeded();
     await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
     await t.click();
     await expect(page.locator('#pop')).toBeVisible();
-    await expect(page.locator('#pop a[href*="method/#numbers"]')).toHaveCount(1);
+    await expect(page.locator('#pop')).toContainText(/X|量子/);
   });
 
   test('The table header stays visible just below the site header while the table scrolls (desktop); phones show cards', async ({ page, phone }) => {
@@ -122,8 +164,9 @@ test.describe('Home', () => {
   });
 
   /* every filter button, one test per filter group so each fits its time in every browser (WebKit on the test machine
-     takes about 3 s a click); the guard below fails if the page gains a group this list does not name */
-  const FILTER_GROUPS = ['stage', 'cat', 'ss', 'fam', 'cov', 'mig', 'audit', 'net', 'netw', 'cons', 'issue'];
+     takes about 3 s a click); the guard below fails if the page gains a group this list does not name. Consensus is a row of
+     options again since 12-03 (boss: the same as Category and Stage) */
+  const FILTER_GROUPS = ['stage', 'cat', 'cons', 'ss', 'fam', 'cov', 'mig', 'audit', 'net', 'netw', 'issue'];
   test('Filters: the per-group tests below cover every filter group on the page', async ({ page }) => {
     const ks = await page.locator('.fbtn[data-k]').evaluateAll((bs) => [...new Set(bs.map((b) => b.dataset.k))].sort());
     expect(ks).toEqual([...FILTER_GROUPS].sort());
@@ -382,16 +425,14 @@ test.describe('Home', () => {
     });
   }
 
-  test('"More" on a row expands the latest step and folds it', async ({ page, phone }) => {
+  test('The latest step in a row is a date and a summary of two lines at most, with the full text on hover', async ({ page, phone }) => {
     test.skip(phone, 'the phone list shows one line per chain; the chain page has the latest step');
     await page.locator('#tbody').scrollIntoViewIfNeeded();
-    const more = page.locator('#tbody .more:visible').first();
-    await expect(more).toBeVisible();
-    await more.click();
-    await expect(more).toHaveAttribute('aria-expanded', 'true');
-    await expect(more.locator('xpath=ancestor::*[contains(@class,"latest")][1]')).toHaveClass(/open/);
-    await more.click();
-    await expect(more).toHaveAttribute('aria-expanded', 'false');
+    const x = page.locator('#tbody .latest .x:not(.na)').first();
+    await expect(x).toHaveAttribute('title', /\S/);
+    const lines = await x.evaluate((e) => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)));
+    expect(lines).toBeLessThanOrEqual(2);
+    await expect(page.locator('#tbody .more')).toHaveCount(0);
   });
 
   test('A table row opens its chain', async ({ page }) => {
@@ -474,7 +515,7 @@ test.describe('Home', () => {
   });
 
   test('"Submit a project" opens the form in a new tab', async ({ page }) => {
-    const a = page.locator('.subbox a');
+    const a = page.locator('.sub-l a');
     await expect(a).toHaveAttribute('href', /new-project/);
     const [tab] = await Promise.all([page.context().waitForEvent('page'), a.click()]);
     await tab.waitForURL(/^https?:/);
@@ -529,8 +570,8 @@ test.describe('Back to top', () => {
 test.describe('Phone first', () => {
   test.beforeEach(async ({ page, u, phone }) => { test.skip(!phone, 'phone layout'); await page.goto(u('')); });
 
-  test('First screen: the mission, the answer and the coin search (no separate button)', async ({ page }) => {
-    for (const sel of ['.hero .mission', 'h1', '#check-q']) await expect(page.locator(sel)).toBeInViewport();
+  test('First screen: the question, the coin search and the answer (no separate button)', async ({ page }) => {
+    for (const sel of ['h1', '#check-q', '.hero .hero-lede']) await expect(page.locator(sel)).toBeInViewport();
     await expect(page.locator('#check button[type=submit]')).toBeHidden();
     await page.locator('#check-q').fill('eth');
     await expect(page.locator('#check-l [role=option]').first()).toBeVisible();
@@ -545,12 +586,12 @@ test.describe('Phone first', () => {
     await expect(page.locator('#tbody tr.row .c-latest').first()).toBeHidden();
   });
 
-  test('The figures are one row that swipes', async ({ page }) => {
-    const box = await page.locator('.kpis').evaluate((k) => ({ sw: k.scrollWidth, cw: k.clientWidth, ox: getComputedStyle(k).overflowX }));
-    expect(box.ox).toBe('auto');
-    expect(box.sw).toBeGreaterThan(box.cw);
-    const ys = await page.locator('.kpis .kpi').evaluateAll((ks) => ks.map((k) => Math.round(k.getBoundingClientRect().top)));
-    expect(new Set(ys).size).toBe(1);
+  test('The quantum-talk card fits the screen, with nothing cut in half', async ({ page }) => {
+    const box = await page.locator('.kpis').evaluate((k) => ({ sw: k.scrollWidth, cw: k.clientWidth }));
+    expect(box.sw).toBeLessThanOrEqual(box.cw + 1);
+    const r = await page.locator('.kpis .kpi').boundingBox();
+    expect(r.x).toBeGreaterThanOrEqual(0);
+    expect(r.x + r.width).toBeLessThanOrEqual(page.viewportSize().width + 1);
   });
 
   test('Filters open in a bottom sheet with counts; stage buttons carry their names; "Show N" and Escape close it', async ({ page, lang }) => {
@@ -574,14 +615,21 @@ test.describe('Phone first', () => {
     await expect(page.locator('#fopen')).toBeFocused();
   });
 
-  test('The algorithm map is folded to its title; open, it shows the count per family; one tap shows every chain', async ({ page }) => {
-    const chips = page.locator('#fig-algo .am');
-    await expect(page.locator('#fig-algo .am-f').first()).toBeHidden();
-    await page.locator('#fig-algo .mf-b').click();
-    await expect(chips.first()).toBeHidden();
-    await expect(page.locator('#fig-algo .am-f b').first()).toBeVisible();
-    await page.locator('#fig-algo .am-more').click();
-    await expect(chips.first()).toBeVisible();
+  test('The algorithm map is a family-by-stage matrix of counts; a number lists its chains, each linking to its page (F1)', async ({ page, phone }) => {
+    const fig = page.locator('#fig-algo');
+    if (phone) await fig.locator('.mf-b').click();
+    await expect(fig.locator('table.amx thead th')).toHaveCount(6);
+    await expect(fig.locator('.am, .amd, .ssw')).toHaveCount(0); // no chip cloud, no dot or dash codes
+    const b = fig.locator('[data-am]').first();
+    const n = +(await b.textContent());
+    await b.click();
+    await expect(b).toHaveAttribute('aria-expanded', 'true');
+    const list = fig.locator('#am-list [data-for]:visible li a');
+    await expect(list).toHaveCount(n);
+    await expect(list.first()).toHaveAttribute('href', /chains\/[a-z0-9-]+\/$/);
+    await b.click();
+    await expect(fig.locator('#am-list')).toBeHidden();
+    expect(await fig.locator('tbody th').allInnerTexts()).not.toContainEqual(expect.stringMatching(/, custom scheme|自研方案$/));
   });
 
   test('Folded blocks open with one tap on their header row', async ({ page }) => {
@@ -599,7 +647,7 @@ test.describe('Phone first', () => {
       /* first as a reader meets it, with sections not yet drawn holding their placeholders (the scroll bar and the
          jumps to a section use these), then with every section drawn */
       const before = document.documentElement.scrollHeight / innerHeight;
-      document.querySelectorAll('main section, .duo, #fig-algo, footer.site').forEach((s) => { s.style.contentVisibility = 'visible'; });
+      document.querySelectorAll('main section, .figs, #fig-algo, footer.site').forEach((s) => { s.style.contentVisibility = 'visible'; });
       await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
       return { before, h: document.documentElement.scrollHeight / innerHeight, wide: document.documentElement.scrollWidth > innerWidth };
     });
@@ -610,7 +658,7 @@ test.describe('Phone first', () => {
 
   test('Every control a finger can tap is at least 44 pixels tall (words inside a sentence aside)', async ({ page }) => {
     const small = await page.evaluate(async () => {
-      document.querySelectorAll('main section, .duo, #fig-algo, footer.site').forEach((s) => { s.style.contentVisibility = 'visible'; });
+      document.querySelectorAll('main section, .figs, #fig-algo, footer.site').forEach((s) => { s.style.contentVisibility = 'visible'; });
       document.querySelectorAll('.mf-b').forEach((b) => b.click()); // open every fold so its contents are measured too
       await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
       const out = [];
@@ -685,9 +733,9 @@ test.describe('All pages', () => {
 
   test('Every page can be reached from the header menu and from the footer', async ({ page, u }) => {
     await page.goto(u(''));
-    // /changes/ is linked from nowhere on the home page until its first weekly issue
-    await expect(page.locator(`a[href$="/${u('changes/')}"]`)).toHaveCount(0);
-    for (const p of ['x/', 'attention/', 'method/', 'data/', 'about/', 'disclaimer/', 'official/', 'designers/', 'milestones/']) {
+    // /changes/ is in the menus once it has an issue (the 0.7.3 corrections are its first); /notes/ was withdrawn in 0.7.3
+    await expect(page.locator(`a[href*="/notes/"]`)).toHaveCount(0);
+    for (const p of ['x/', 'attention/', 'method/', 'data/', 'about/', 'disclaimer/', 'official/', 'designers/', 'milestones/', 'changes/']) {
       const sel = `a[href$="/${u(p)}"]`;
       await expect(page.locator(`#nav ${sel}`), `header dropdown links to ${p}`).toHaveCount(1);
       await expect(page.locator(`#mnav ${sel}`), `menu button lists ${p}`).toHaveCount(1);
@@ -797,4 +845,30 @@ test.describe('All pages', () => {
     await page.locator('#theme').click();
     await expect(html).toHaveAttribute('data-theme', before);
   });
+});
+
+// Rule L (boss 12-03): token economics are visible in the table, not only as a filter
+test.describe('Consensus in the table', () => {
+  for (const w of [375, 1440]) {
+    test(`At ${w}px the Bitcoin row shows PoW next to its ticker, with its definition; the consensus menu sits with the first filters`, async ({ page, u, isMobile, browserName }) => {
+      test.skip(isMobile || browserName !== 'chromium', 'the width is set by the test');
+      await page.setViewportSize({ width: w, height: 900 });
+      await page.goto(u(''));
+      const sub = page.locator('tr.row[data-id="bitcoin"] .sub');
+      await expect(sub).toBeVisible();
+      await expect(sub).toContainText(/BTC · PoW · /);
+      await expect(sub.locator('.term', { hasText: 'PoW' })).toHaveAttribute('data-def', /.+/);
+      // the consensus options are in the first filter rows, not under "More filters" (a row of options since 12-03)
+      const sel = page.locator('.filters .fbtn[data-k="cons"][data-v="PoW"]');
+      await expect(sel).toHaveCount(1);
+      expect(await sel.evaluate((s) => !!s.closest('.moref'))).toBe(false);
+      if (w >= 1000) {
+        const n = await page.locator('tr.row').count();
+        await sel.click();
+        await expect(page).toHaveURL(/cons=PoW|PoW/);
+        expect(await page.locator('tr.row').count()).toBeLessThanOrEqual(n);
+        await expect(page.locator('tr.row[data-id="bitcoin"]')).toBeVisible();
+      }
+    });
+  }
 });

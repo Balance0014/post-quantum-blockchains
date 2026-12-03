@@ -6,8 +6,8 @@
   "commercial_use": "Allowed, with the attribution (CC BY 4.0).",
   "terms": "https://github.com/Balance0014/post-quantum-blockchains/blob/main/LICENSE"
  },
- "checked_at_utc": "2026-12-02T14:56:48Z",
- "window_start": "2026-09-03",
+ "checked_at_utc": "2026-12-03T09:44:06Z",
+ "window_start": "2026-09-04",
  "rule": {
   "stall_min_minutes": 10,
   "stall_multiple": 6,
@@ -895,14 +895,14 @@
    "threshold_min": 15,
    "block": {
     "ok": true,
-    "height": 3222957,
-    "time_utc": "2026-12-02T05:51:48Z",
-    "queried_at_utc": "2026-12-02T10:13:27Z",
-    "age_minutes": 261.6,
+    "height": 3223612,
+    "time_utc": "2026-12-03T09:42:55Z",
+    "queried_at_utc": "2026-12-03T09:44:08Z",
+    "age_minutes": 1.2,
     "source": "https://litecoinspace.org/api",
     "reads": 2,
     "heights_seen": [
-     3222957
+     3223612
     ]
    },
    "code": {
@@ -916,7 +916,7 @@
     "queried_at_utc": "2026-12-02T10:13:44Z",
     "last_commit": "2026-11-13"
    },
-   "status": "unknown"
+   "status": "ok"
   },
   "ethereum-classic": {
    "threshold_min": 10,

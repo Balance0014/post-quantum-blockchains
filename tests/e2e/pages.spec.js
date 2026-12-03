@@ -87,7 +87,7 @@ test.describe('Chain pages', () => {
 
   test('The embed code sits in the Share menu, folded into one line that opens and closes', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));
-    await page.locator('.answer .share-b').click();
+    await page.locator('.dhead .share-b').click();
     const d = page.locator('#d-embed'), s = d.locator('summary');
     await expect(d).not.toHaveAttribute('open', '');
     await s.click(); await expect(d).toHaveAttribute('open', '');
@@ -104,7 +104,7 @@ test.describe('Chain pages', () => {
   test('Copy buttons copy the badge, card and credit code', async ({ page, u, browserName }) => {
     test.skip(browserName === 'webkit', 'WebKit does not let a page read the clipboard back; the buttons themselves are tested in Chromium and Firefox');
     await page.goto(u('chains/bitcoin/'));
-    await page.locator('.answer .share-b').click();
+    await page.locator('.dhead .share-b').click();
     await page.locator('#d-embed > summary').click();
     await copyButtons(page);
     expect(await clip(page)).toContain('chains/bitcoin/');
@@ -118,7 +118,7 @@ test.describe('Chain pages', () => {
 
   test('The badge and card images load', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));
-    await page.locator('.answer .share-b').click();
+    await page.locator('.dhead .share-b').click();
     await page.locator('#d-embed > summary').click();
     const imgs = page.locator('#d-embed img');
     await imgs.first().scrollIntoViewIfNeeded();
@@ -328,22 +328,16 @@ async function xWindow(request) {
 }
 
 test.describe('Discussion on X', () => {
-  test('Home: the X card counts what the data holds and opens the X page', async ({ page, u, request }) => {
+  test('Home: the quantum-talk card opens the X page, which lists what the data holds', async ({ page, u, request }) => {
     const w = await xWindow(request);
     await page.goto(u(''));
-    const card = page.locator('.kpis .kpi.xk:not(.attk)'); // the attention card shares the card style
-    // the figure is the number of posts; the line under it names how many chains they come from, and the scope (every
-    // chain) is stated in the card's ⓘ, not as a line of its own
-    await expect(card.locator('.v [data-n]')).toHaveText(String(w.posts.length));
-    await expect(card.locator('.l')).toContainText(String(w.chains));
-    await expect(card.locator('.scope-l')).toHaveCount(0);
-    expect(await card.locator('.term').getAttribute('data-scope')).toContain(String(w.total));
-    await expect(card.locator('.term')).toHaveCount(1);
-    await card.locator('a.xk-go').click();
+    await page.locator('.kpis .kpi.talk a[href$="/x/"]').click();
     await page.waitForURL(`**/${u('x/')}`);
     await expect(page.locator('#xlist li[data-t]')).toHaveCount(w.every.length);
   });
 
+  // 12-03: the list shows the newest LIM posts that match until "Show more"; a chosen month shows all of that month
+  const LIM = 20;
   test('X page: counts, every post, and the type filters', async ({ page, u, request }) => {
     const w = await xWindow(request);
     await page.goto(u('x/'));
@@ -360,10 +354,28 @@ test.describe('Discussion on X', () => {
     expect(links.length).toBe(w.every.length);
     for (const h of links) expect(h).toMatch(/^https:\/\/(x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+/);
     expect(await page.locator('#xlist a[href*="/chains/"]').count(), 'each post links its chain').toBe(w.every.length);
-    // one heading per month with posts, and a link to each month
+    // one heading per month with posts; months are a filter (one menu, newest first, "2026-12 (15)"), not a tiled row
     const months = [...new Set(w.every.map((t) => t.date.slice(0, 7)))];
     await expect(page.locator('#xlist .xmon')).toHaveCount(months.length);
-    if (months.length > 1) await expect(page.locator('.xjump a[href^="#x-"]')).toHaveCount(months.length);
+    await expect(page.locator('.xjump, .xbar a[href^="#x-"]')).toHaveCount(0);
+    if (months.length > 1) {
+      const sel = page.locator('.xbar select#xm');
+      await expect(sel.locator('option')).toHaveCount(months.length + 1);
+      const vals = await sel.locator('option').evaluateAll((os) => os.map((o) => o.value).slice(1));
+      expect(vals, 'newest first').toEqual([...months].sort().reverse());
+      const m = months[months.length - 1], k = w.every.filter((t) => t.date.startsWith(m)).length;
+      await expect(sel.locator(`option[value="${m}"]`)).toHaveText(new RegExp(`^${m}\\s?[(（]${k}[)）]$`));
+      await sel.selectOption(m);
+      await expect(page).toHaveURL(new RegExp(`#m-${m}$`));
+      await expect(page.locator('#xlist .xmon:visible')).toHaveCount(1);
+      await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(k);
+      // the address opens the same view
+      await page.goto(u(`x/#m-${m}`));
+      await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(k);
+      await expect(sel).toHaveValue(m);
+      await sel.selectOption('');
+      await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(Math.min(LIM, w.every.length));
+    }
     const btns = page.locator('.xbar [data-xt]');
     const n = await btns.count();
     expect(n).toBeGreaterThan(2);
@@ -371,11 +383,39 @@ test.describe('Discussion on X', () => {
       const b = btns.nth(i), type = await b.getAttribute('data-xt'), want = w.every.filter((t) => t.type === type).length;
       await b.click();
       await expect(b).toHaveAttribute('aria-pressed', 'true');
-      await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(want);
+      await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(Math.min(LIM, want));
       await expect(page.locator('#xcount')).toContainText(String(want));
     }
     await btns.first().click();
-    await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(w.every.length);
+    await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(Math.min(LIM, w.every.length));
+    // "Show more (N)" opens the rest
+    if (w.every.length > LIM) {
+      await expect(page.locator('#xmore')).toHaveText(new RegExp(String(w.every.length - LIM)));
+      await page.locator('#xmore').click();
+      await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(w.every.length);
+      await expect(page.locator('#xmore')).toBeHidden();
+    }
+  });
+
+  test('X page: three figures, the role chips in one row, and a chain menu that works with the type filter', async ({ page, u, request, phone }) => {
+    const w = await xWindow(request);
+    await page.goto(u('x/'));
+    await expect(page.locator('.xks .xk')).toHaveCount(3);
+    await expect(page.locator('.xks .xk').first().locator('b')).toHaveText(String(w.every.length));
+    await expect(page.locator('[data-x="posts30"]')).toHaveText(/^\d+$/);
+    const tops = await page.locator('.xroles li').evaluateAll((ls) => ls.map((l) => Math.round(l.getBoundingClientRect().top)));
+    if (!phone) expect(new Set(tops).size, 'the role chips share one row').toBe(1);
+    // the chain with the most posts, then one of its types
+    const by = {}; for (const t of w.every) by[t.chain] = (by[t.chain] || 0) + 1;
+    const [id, n] = Object.entries(by).sort((a, b) => b[1] - a[1])[0];
+    await page.locator('select#xc').selectOption(id);
+    await expect(page.locator('#xcount')).toContainText(String(n));
+    await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(Math.min(LIM, n));
+    expect(await page.locator('#xlist li[data-t]:visible').evaluateAll((ls) => ls.every((l) => l.dataset.c === ls[0].dataset.c))).toBe(true);
+    const type = w.every.find((t) => t.chain === id).type, k = w.every.filter((t) => t.chain === id && t.type === type).length;
+    await page.locator(`.xbar [data-xt="${type}"]`).click();
+    await expect(page.locator('#xcount')).toContainText(String(k));
+    await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(Math.min(LIM, k));
   });
 
   test('X page: links to our pages open, outside links open a new tab, the rule links to the method', async ({ page, u, request }) => {
@@ -398,7 +438,61 @@ test.describe('Weekly changes page', () => {
   });
 });
 
+// 12-03: with the daily patrol, a patrol issue can land on a day that already has a corrections issue. same_day_build.py builds
+// that case at /pqb-same-day/ (e2e.yml runs it): /changes/ stays "Latest milestones", and each issue opens at its own address
+test.describe('Changes: a patrol issue on the same day as a corrections issue', () => {
+  test('/changes/ stays "Latest milestones" and lists both issues; each opens at its own address', async ({ page, request, lang }) => {
+    const B = `/pqb-same-day/${lang === 'zh' ? 'zh/' : ''}`;
+    if ((await request.get(B + 'changes/')).status() !== 200) {
+      expect(process.env.CI, 'CI builds the same-day site first (e2e.yml)').toBeFalsy();
+      test.skip(true, 'run python3 -B tests/e2e/same_day_build.py <serve dir> first');
+    }
+    await page.goto(B + 'changes/');
+    await expect(page.locator('h1')).toHaveText(lang === 'zh' ? '最新进展' : 'Latest milestones');
+    await expect(page.locator('.lp-tab tbody tr').first()).toBeVisible();
+    await expect(page.locator('#app')).not.toContainText(lang === 'zh' ? '浏览器测试用的巡查变化。' : 'Fixture patrol change for the browser test.');
+    const hrefs = await page.locator('section.watch a').evaluateAll((as) => as.map((a) => new URL(a.href).pathname));
+    const patrol = hrefs.find((h) => /\/changes\/\d{4}-\d{2}-\d{2}-patrol\/$/.test(h));
+    expect(patrol, 'the list links the patrol issue at changes/<date>-patrol/').toBeTruthy();
+    const corr = patrol.replace(/-patrol\/$/, '/');
+    expect(hrefs, 'and the corrections issue of the same day at changes/<date>/').toContain(corr);
+    // the patrol issue's own page shows its change
+    await page.locator(`section.watch a[href$="${patrol.split('/changes/')[1]}"]`).click();
+    await expect(page).toHaveURL(new RegExp(`${patrol}$`));
+    await expect(page.locator('.clist')).toContainText(lang === 'zh' ? '浏览器测试用的巡查变化。' : 'Fixture patrol change for the browser test.');
+    // the corrections issue keeps its address and its corrections
+    expect((await page.goto(corr)).status()).toBe(200);
+    await expect(page.locator('h1')).not.toHaveText(lang === 'zh' ? '最新进展' : 'Latest milestones');
+    expect(await page.locator('.cr-g').count()).toBeGreaterThan(0);
+    await expect(page.locator('#app')).not.toContainText(lang === 'zh' ? '浏览器测试用的巡查变化。' : 'Fixture patrol change for the browser test.');
+  });
+});
+
 test.describe('Reference pages (built once their data file is in data/)', () => {
+  test('Signature designers (F5): each standard lists four names, then Show all opens the rest; every other submission starts folded', async ({ page, u, request }) => {
+    test.skip((await request.get(u('designers/'))).status() !== 200, 'designers page not built');
+    await page.goto(u('designers/'));
+    for (const card of await page.locator('.dz-card').all()) {
+      const n = await card.locator('.authors li:not(.more-n)').count();
+      await expect(card.locator('.authors li:not(.more-n):visible')).toHaveCount(Math.min(n, 4));
+      if (n > 4) { await card.locator('[data-fold]').click(); await expect(card.locator('.authors li:not(.more-n):visible')).toHaveCount(n); }
+    }
+    await expect(page.locator('details.dz-g[open]')).toHaveCount(0);
+    expect(await page.locator('.dz-std').innerText()).not.toContain('404');
+  });
+
+  test('Milestones (F4): the run chart shows its twelve longest first with the length in its own column; Show all opens the rest', async ({ page, u }) => {
+    await page.goto(u('milestones/'));
+    await expect(page.locator('#fig-years')).toHaveCount(0);
+    const fold = page.locator('#fig-run .mf-b[aria-expanded="false"]'); if (await fold.count() && await fold.isVisible()) await fold.click(); // phones show the chart folded
+    const rows = page.locator('#run-rows .rr:not(.ax)');
+    const n = await rows.count();
+    await expect(page.locator('#run-rows .rr:not(.ax):visible')).toHaveCount(Math.min(n, 12));
+    const xs = await page.locator('#run-rows .rr:not(.ax):visible .rl').evaluateAll((ls) => ls.map((l) => Math.round(l.getBoundingClientRect().right)));
+    expect(new Set(xs).size, 'the lengths line up in one column').toBe(1);
+    if (n > 12) { await page.locator('[data-run]').click(); await expect(page.locator('#run-rows .rr:not(.ax):visible')).toHaveCount(n); }
+  });
+
   test('Signature designers: each scheme card lists the chains that use it, each linking to its chain page', async ({ page, u, request }) => {
     const r = await request.get(u('designers/'));
     test.skip(r.status() === 404, 'data/nist-signature-people.json not published yet, so the page is not built');
@@ -406,7 +500,9 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     const use = page.locator('#a-crystals-dilithium .dz-use');
     await expect(use.locator('a').first()).toHaveAttribute('href', /chains\/[a-z0-9-]+\/$/);
     await expect(page.locator('.dz-card .dz-use')).toHaveCount(3);
-    await expect(page.locator('.authors .org').first()).toBeVisible();
+    // affiliations show under the names (the first card's first one is behind Show all since F5)
+    await page.locator('#a-crystals-dilithium [data-fold]').click();
+    await expect(page.locator('#a-crystals-dilithium .authors .org').first()).toBeVisible();
   });
 
   test('Signature designers: a name in the record is found, a name outside it gets the neutral answer', async ({ page, u, request }) => {
@@ -420,7 +516,7 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     await q.press('Enter');
     await expect(page.locator('.dz-hits li.card').first()).toContainText(name);
     /* one wrong letter from four letters on, two from eight; ü as u or ue */
-    for (const [typed, found] of [['dukas', 'Léo Ducas'], ['Bernstien', 'Bernstein'], ['lyubashevski', 'Lyubashevsky'], ['huelsing', 'Hülsing'], ['hulsing', 'Hülsing']]) {
+    for (const [typed, found] of [['dukas', 'Léo Ducas'], ['Bernstien', 'Bernstein'], ['lyubashevski', 'Lyubashevsky'], ['huelsing', 'Hülsing'], ['hulsing', 'Hülsing'], ['杜卡斯', 'Léo Ducas'], ['dukasi', 'Léo Ducas']]) {
       await q.fill(typed);
       await q.press('Enter');
       await expect(page.locator('.dz-hits'), typed).toContainText(found);
@@ -474,9 +570,16 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     const cap = page.locator('.kv:has(.v .mono)').filter({ hasText: '21,000,000 BTC' });
     test.skip(!(await cap.count()), 'data/token-economics.json not published yet');
     await expect(cap.locator('a[href^="https://"]')).toHaveCount(1);
-    // 'not verified' is shown as a value, not hidden
+    // a row with no value ('not verified') is not shown (G4), except the supply cap, which always has its row (O3, 12-03)
     await page.goto(u('chains/hyperliquid/'));
-    await expect(page.locator('.kv .v .mono').filter({ hasText: /Not verified|未核实/ })).toHaveCount(1);
+    const unv = page.locator('.kv').filter({ has: page.locator('.v', { hasText: /^(Not verified|未核实)$/ }) });
+    await expect(unv).toHaveCount(1);
+    await expect(unv.locator('.k')).toHaveText(/Supply cap|总量上限|Max supply|最大供应量/);
+    // every chain has a record since 0.7.3 (12-03); a recorded cap of none reads "No maximum" with its source
+    await page.goto(u('chains/verona/'));
+    const none = page.locator('.kv').filter({ has: page.locator('.v', { hasText: /^(No maximum|无上限)/ }) });
+    await expect(none).toHaveCount(1);
+    await expect(none.locator('a[href^="https://"]')).toHaveCount(1);
   });
 });
 
@@ -513,9 +616,9 @@ test.describe('404 page', () => {
 
 test.describe('Lists of X posts say each thing once', () => {
   for (const path of ['chains/bitcoin/', 'chains/ethereum/', 'x/']) {
-    test(`/${path}: "original post checked" at most once per list, and a person's role once per run of their posts`, async ({ page, u, lang }) => {
+    test(`/${path}: "X post checked" at most once per list, and a person's role once per run of their posts`, async ({ page, u, lang }) => {
       await page.goto(u(path));
-      const word = lang === 'zh' ? '原帖核对于' : 'original post checked';
+      const word = lang === 'zh' ? 'X 帖核对' : 'X post checked'; // 12-03: each kind of date has its own name
       const r = await page.evaluate((word) => [...document.querySelectorAll('ol.xl')].map((ol) => {
         const box = ol.parentElement, n = (box.textContent.match(new RegExp(word, 'g')) || []).length;
         const li = [...ol.children].filter((x) => x.querySelector('.xh'));
@@ -534,7 +637,11 @@ test.describe('Chain page top card says each thing once', () => {
   for (const id of ['bitcoin', 'tron', 'algorand', 'raqcoin']) {
     test(`/chains/${id}/: one credit line, one verdict sentence, the long algorithm label only in its section`, async ({ page, u, lang }) => {
       await page.goto(u(`chains/${id}/`));
-      await expect(page.locator('.answer .crd'), 'credit line in the top card').toHaveCount(1);
+      // 12-03: the page's Share menu moved by the title; its foot holds the one credit line of the page
+      await expect(page.locator('main .crd'), 'one credit line on the page').toHaveCount(1);
+      await expect(page.locator('.dhead .share-pop .crd'), 'credit line in the page\'s Share menu').toHaveCount(1);
+      // O8 (12-03): a faint site · @balance0014 mark at the foot of the card, so a screenshot keeps its source; it is not the credit line
+      await expect(page.locator('.answer > .sc-mark')).toHaveText(/balance0014\.github\.io\/post-quantum-blockchains.*@balance0014/);
       const claim = (await page.locator('.answer .claim').innerText()).trim();
       const stage = Number(await page.locator('.answer').evaluate((el) => [...el.classList].find((k) => /^s\d$/.test(k)).slice(1)));
       /* stages 3 to 5: the sentence is the stage, with "(stage N of 5)"; it is one sentence and never names the stage twice */
@@ -548,15 +655,14 @@ test.describe('Chain page top card says each thing once', () => {
 test.describe('Sharing and citing', () => {
   const local = (h) => h.replace(/^https:\/\/balance0014\.github\.io/, '').replace(/^\/post-quantum-blockchains\//, '');
 
-  test('Every chart (home and milestones) ends with one Share menu and our credit; the menu holds the link, the citation and the data, and no image to download', async ({ page, u, lang, browserName }) => {
+  test('Every chart (home and milestones) has one Share menu in its head; the menu holds the link, the citation and the data, and no image to download', async ({ page, u, lang, browserName }) => {
     test.skip(browserName === 'webkit', 'WebKit does not let a page read the clipboard back; the popover and its copy button are tested in Chromium and Firefox');
-    // three charts on the home page and four on the milestones page (the by-year chart is on both)
-    for (const [p, n] of [['milestones/', 4], ['', 3]]) {
+    // three charts on the home page and three on the milestones page (the by-year chart is on the home page only since 12-03)
+    for (const [p, n] of [['milestones/', 3], ['', 3]]) {
       await page.goto(u(p));
-      await expect(page.locator('figure.fig .fig-f .share-b')).toHaveCount(n);
-      await expect(page.locator('figure.fig .fig-f .wm')).toHaveCount(n);
-      await expect(page.locator('figure.fig .fig-f .wm').first()).toHaveText('balance0014.github.io/post-quantum-blockchains · @balance0014');
-      await expect(page.locator('figure.fig .fig-f > :not(.share):not(.wm)')).toHaveCount(0);
+      // Share is a small button in the card head; the credit line is printed on the archived images, not on the page
+      await expect(page.locator('figure.fig .fig-h .share-b')).toHaveCount(n);
+      await expect(page.locator('figure.fig .wm, figure.fig .fig-f')).toHaveCount(0);
       // no share card, image download or "other formats" in any share menu: link previews (og:image) still use the images
       await expect(page.locator('.share-pop img, .share-pop .sp-card, .share-pop .sp-more')).toHaveCount(0);
       await expect(page.locator('.share-pop a[href$=".png"], .share-pop a[href$=".svg"]')).toHaveCount(0);
@@ -574,8 +680,8 @@ test.describe('Sharing and citing', () => {
     await pop.locator('.sp-cite > summary').click();
     await expect(pop.locator('.sp-cite pre')).toHaveCount(3);
     await expect(pop.locator('.sp-cite pre').nth(0)).toHaveText(lang === 'zh'
-      ? /^数据来源：抗量子区块链进度表（balance0014\.github\.io\/post-quantum-blockchains\/zh\/#fig-stages） · github\.com\/Balance0014\/post-quantum-blockchains · 作者 @balance0014（x\.com\/balance0014），核对于 \S+，数据版本 v[\d.]+。$/
-      : /^Data: Post-Quantum Blockchains \(balance0014\.github\.io\/post-quantum-blockchains\/#fig-stages\) · github\.com\/Balance0014\/post-quantum-blockchains · by @balance0014 \(x\.com\/balance0014\), checked .+, data version v[\d.]+\.$/);
+      ? /^出处：抗量子区块链进度表（balance0014\.github\.io\/post-quantum-blockchains\/zh\/#fig-stages） · github\.com\/Balance0014\/post-quantum-blockchains · 作者 @balance0014（x\.com\/balance0014），数据核对 \S+，数据版本 v[\d.]+。$/
+      : /^Data: Post-Quantum Blockchains \(balance0014\.github\.io\/post-quantum-blockchains\/#fig-stages\) · github\.com\/Balance0014\/post-quantum-blockchains · by @balance0014 \(x\.com\/balance0014\), data checked .+, data version v[\d.]+\.$/);
     await expect(pop.locator('.sp-cite pre').nth(1)).toHaveText(/^Zhao, B\. \(\d{4}\)\. Post-Quantum Blockchains \(data version v[\d.]+\) \[Data set\]\. Retrieved .+, from https:\/\//);
     await pop.locator('.sp-cite [data-shc]').nth(2).click();
     expect(await clip(page)).toMatch(/^@misc\{pqblockchains\d{4},\n  author = \{Zhao, Balance\},\n  title = \{Post-Quantum Blockchains\},/);
@@ -586,20 +692,21 @@ test.describe('Sharing and citing', () => {
     await expect(b).toBeFocused();
   });
 
-  test('A chain page keeps its own card as the link preview (chain, stage, date) but offers no image to download; its top card prints our address, version, date and ID once', async ({ page, u, request, lang }) => {
+  test('A chain page keeps its own card as the link preview (chain, stage, date) but offers no image to download; the share panel ends with our address, version, date and ID, once (not in the hero)', async ({ page, u, request, lang }) => {
     await page.goto(u('chains/bitcoin/'));
     const og = await page.locator('meta[property="og:image"]').getAttribute('content');
     expect(og).toMatch(new RegExp(`/v/[\\d.]+/cards/bitcoin${lang === 'zh' ? '-zh' : ''}\\.png$`));
     expect((await request.get(local(og))).status()).toBe(200);
     await expect(page.locator('.share-b')).toHaveCount(1);
-    await page.locator('.answer .share-b').click();
+    await page.locator('.dhead .share-b').click();
     // no share card or image download; the embed section keeps its badge previews
-    await expect(page.locator('.answer .share-pop .sp-card, .answer .share-pop a[href$=".png"], .answer .share-pop a[href*="/cards/"]')).toHaveCount(0);
-    await expect(page.locator('.answer .share-pop img:not(.embx img)')).toHaveCount(0);
-    await expect(page.locator('.answer .share-pop [data-shu]')).toHaveAttribute('data-shu', new RegExp('post-quantum-blockchains/' + (lang === 'zh' ? 'zh/' : '') + 'chains/bitcoin/$'));
-    const crd = page.locator('.answer .crd');
+    await expect(page.locator('.dhead .share-pop .sp-card, .dhead .share-pop a[href$=".png"], .dhead .share-pop a[href*="/cards/"]')).toHaveCount(0);
+    await expect(page.locator('.dhead .share-pop img:not(.embx img)')).toHaveCount(0);
+    await expect(page.locator('.dhead .share-pop [data-shu]')).toHaveAttribute('data-shu', new RegExp('post-quantum-blockchains/' + (lang === 'zh' ? 'zh/' : '') + 'chains/bitcoin/$'));
+    await expect(page.locator('.answer > .crd, .answer .crd-row > .crd')).toHaveCount(0);
+    const crd = page.locator('.dhead .share-pop .crd');
     await expect(crd).toHaveCount(1);
-    await expect(crd).toHaveText(new RegExp(`^balance0014\\.github\\.io/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}chains/bitcoin/ · @balance0014 · .*v[\\d.]+ · .*\\d{4}-\\d\\d-\\d\\d · .*v[\\d.]+-bitcoin$`));
+    await expect(crd).toHaveText(new RegExp(`^balance0014\\.github\\.io/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}chains/bitcoin/ · @balance0014 · .*v[\\d.]+ · .*(\\d{4}-\\d\\d-\\d\\d|\\d{1,2} [A-Z][a-z]{2} \\d{4}) · .*v[\\d.]+-bitcoin$`));
     // the ID opens the original on /verify/
     const id = (await crd.first().locator('a').textContent()).trim();
     await page.goto(u('verify/'));
@@ -617,6 +724,308 @@ test.describe('Sharing and citing', () => {
     await page.locator('#vf-f button[type=submit]').click();
     await expect(page).toHaveURL(/\/v\/0\.5\/#C03$/);
     await expect(page.locator('#C03 img')).toBeVisible();
-    await expect(page.locator('#C03 .note-small a')).toHaveAttribute('href', /#fig-months$/);
+    // the page says once that these are the original files; the items do not repeat it
+    await expect(page.locator('.arch > .note-small a')).toHaveCount(1);
+    await expect(page.locator('#C03 .note-small')).toHaveCount(0);
+  });
+});
+
+test.describe('Warning labels', () => {
+  /* A warning label ("old parameters broken", a risk note) belongs where it has room
+     to explain itself: the table, which has its own column and filter, and the chain page. Overview places (the home
+     page's cards and charts, the X page, the attention page, lists and summary strips, the share cards behind link
+     previews) show none. */
+  const LABEL = '.chip.warn, .en-w, p.risk, .risk[role="note"]';
+  const TEXT = /old parameters broken|旧参数已被攻破/i;
+  const OVERVIEW = [
+    ['', '#overview, #charts, #questions, #more'],
+    ['x/', 'main'], ['attention/', 'main'], ['milestones/', 'main'], ['changes/', 'main'],
+  ];
+  for (const [p, scope] of OVERVIEW) {
+    test(`No warning label in the overview places of /${p}`, async ({ page, u }) => {
+      await page.goto(u(p));
+      await page.waitForLoadState('networkidle');
+      const area = page.locator(scope);
+      expect(await area.count(), `${scope} exists`).toBeGreaterThan(0);
+      const found = await area.locator(LABEL).evaluateAll((es) => es.map((e) => `${e.className}: ${e.textContent.trim().slice(0, 60)}`));
+      expect(found, 'warning labels in an overview place').toEqual([]);
+      const text = (await area.allInnerTexts()).join('\n');
+      expect(text.match(TEXT), 'warning wording in an overview place').toBeNull();
+    });
+  }
+  test('The table filter and the chain page still carry the warning (Raqcoin), in one small line naming the parameter set and no amber bar', async ({ page, u }) => {
+    await page.goto(u('chains/raqcoin/'));
+    await expect(page.locator('.answer .risk')).toHaveCount(0);
+    await expect(page.locator('.answer .facts-note')).toHaveText(/Rainbow[(（]16,32,32,32[)）].*267,120/);
+    await page.goto(u('#chains?view=broken'));
+    await expect(page.locator('#tbody tr.row')).toHaveCount(1);
+    await expect(page.locator('#tbody tr.row')).toContainText('Raqcoin');
+  });
+  test('The table rows carry no warning, audit or recoverability label', async ({ page, u }) => {
+    await page.goto(u('#chains'));
+    await page.locator('#showall button').click().catch(() => {});
+    await expect(page.locator('#tbody tr.row').first()).toBeAttached();
+    expect(await page.locator('#tbody').locator('.chip.warn, .fls, .fl, .mg, .bar6').count()).toBe(0);
+    expect(((await page.locator('#tbody').allInnerTexts()).join('\n')).match(/old parameters broken|旧参数已被攻破|no audit found|未找到审计/i)).toBeNull();
+  });
+  test('The native-chain card on the home page shows every chain it names, two per row', async ({ page, u }) => {
+    await page.goto(u(''));
+    const li = page.locator('.en-nat .en-l li');
+    const n = await li.count();
+    expect(n).toBeGreaterThanOrEqual(8);
+    expect(await li.evaluateAll((es) => es.filter((e) => e.getBoundingClientRect().height > 0).length), 'none hidden').toBe(n);
+    const w = await page.locator('.en-nat .en-l').evaluate((ul) => ({ ul: ul.getBoundingClientRect().width, li: [...ul.children].map((e) => e.getBoundingClientRect().width) }));
+    for (const x of w.li) expect(x, 'each name takes half the row').toBeLessThan(w.ul * 0.6);
+  });
+  test('The share cards behind link previews carry no warning label', async ({ page, u }) => {
+    await page.goto(u('?shot=1'));
+    await expect(page.locator('.shot-card').first()).toBeAttached();
+    expect(await page.locator('.shot-card').locator(LABEL).count()).toBe(0);
+    const text = (await page.locator('.shot-card').allTextContents()).join('\n');
+    expect(text.match(TEXT)).toBeNull();
+  });
+});
+
+test.describe('Side-by-side blocks', () => {
+  /* Blocks laid out next to each other in one row must look like a pair: neither may be far taller than its
+     neighbour, or the shorter one sits on a large empty area. Each block is measured at its natural height (not
+     stretched to the row). Fails when, in one row, the taller is more than 1.5 times and more than 200 px taller than
+     the shorter. A sidebar (the contents list beside a long page) is meant to be short and is left out. */
+  const PAGES = ['', 'milestones/', 'attention/', 'x/', 'method/', 'data/', 'about/', 'official/', 'designers/', 'verify/', 'changes/', 'chains/bitcoin/', 'chains/quantus/', 'chains/raqcoin/'];
+  for (const p of PAGES) {
+    test(`/${p}: blocks in one row are of similar height`, async ({ page, u, isMobile }) => {
+      test.skip(isMobile, 'phones stack every block in one column');
+      await page.goto(u(p));
+      await page.waitForLoadState('networkidle');
+      const bad = await page.evaluate(() => {
+        document.querySelectorAll('main *').forEach((s) => { if (getComputedStyle(s).contentVisibility === 'auto') s.style.contentVisibility = 'visible'; });
+        const out = [];
+        const vis = (e) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.position !== 'absolute' && cs.position !== 'fixed'; };
+        const name = (e) => `${e.tagName.toLowerCase()}${e.id ? '#' + e.id : ''}${e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : ''}`;
+        const natural = (k) => { const a = k.style.alignSelf, h = k.style.height; k.style.alignSelf = 'start'; k.style.height = 'auto'; const v = k.getBoundingClientRect().height; k.style.alignSelf = a; k.style.height = h; return v; };
+        for (const box of document.querySelectorAll('main *')) {
+          if (!/grid|flex/.test(getComputedStyle(box).display) || !vis(box)) continue;
+          const kids = [...box.children].filter((k) => vis(k) && !/^(NAV|ASIDE)$/.test(k.tagName) && getComputedStyle(k).position !== 'sticky' && k.getBoundingClientRect().width >= 220 && k.getBoundingClientRect().height >= 120);
+          if (kids.length < 2) continue;
+          const rows = [];
+          for (const k of kids) { const t = k.getBoundingClientRect().top; const row = rows.find((r) => Math.abs(r.t - t) < 4); if (row) row.k.push(k); else rows.push({ t, k: [k] }); }
+          for (const r of rows) {
+            if (r.k.length < 2) continue;
+            const m = r.k.map((k) => ({ k, h: natural(k) }));
+            const hi = Math.max(...m.map((x) => x.h)), lo = Math.min(...m.map((x) => x.h));
+            if (hi > lo * 1.5 && hi - lo > 200) out.push(`${name(box)}: ${m.map((x) => `${name(x.k)} ${Math.round(x.h)}px`).join(' vs ')}`);
+          }
+        }
+        return [...new Set(out)];
+      });
+      expect(bad, 'unbalanced side-by-side blocks').toEqual([]);
+    });
+  }
+});
+
+// Rule B: a chain's timeline is its key events, newest first (every dated list on the site is; boss rule), by the day each
+// happened; our own checks are not rows
+test.describe('Chain timelines', () => {
+  const IDS = ['bitcoin', 'ethereum', 'solana', 'raqcoin', 'near', 'qrl', 'monero', 'kaspa', 'tron', 'dash'];
+  // the same convention as build_site.day_of: a month counts as its 15th, a quarter as the 15th of its middle month
+  const day = (s) => { const q = /^(\d{4})-Q([1-4])$/.exec(s || ''); if (q) return `${q[1]}-${String((q[2] - 1) * 3 + 2).padStart(2, '0')}-15`;
+    const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(s || ''); return m ? `${m[1]}-${m[2]}-${m[3] || '15'}` : null; };
+  test('Rows run newest to oldest, dateless rows sit in their own list at the end, and no row is one of our checks', async ({ page, u, request }) => {
+    const all = await (await request.get('data/chains.json')).json();
+    for (const id of IDS) {
+      const ms = ((all.chains || all).find((c) => c.id === id) || {}).milestones || [];
+      await page.goto(u(`chains/${id}/`));
+      const rows = page.locator('#d-prog .tlbox > ol.timeline > li.tl');
+      const texts = await rows.locator('.txt').allTextContents();
+      for (const t of texts) expect(t, `${id}: a check is not an event`).not.toMatch(/\bchecked \d|network check|chain data check|核对于 \d/i);
+      const dates = ms.filter((m) => m.verified !== false && m.date).map((m) => day(m.date));
+      expect(dates, `${id}: dates in the data run oldest to newest`).toEqual([...dates].sort());
+      // dated rows are all in the main list, newest first (the data keeps them oldest first); a dateless row is never above a dated one
+      expect(await rows.count(), id).toBe(dates.length);
+      const shown = await rows.evaluateAll((ls) => ls.map((l) => l.dataset.d));
+      expect(shown, `${id}: rows run newest first`).toEqual([...shown].sort().reverse());
+      if (dates.length) expect(shown[0], `${id}: the first row is the latest event`).toBe(dates[dates.length - 1]);
+      await expect(page.locator('#d-prog .tlbox > ol.timeline .when.nd'), id).toHaveCount(0);
+      const nd = ms.filter((m) => m.verified !== false && !m.date).length;
+      await expect(page.locator('#d-prog .tl-nd li.tl'), id).toHaveCount(nd);
+      await expect(page.locator('#d-prog .tl', { hasText: /Closed without merge|未合并即关闭/ }), id).toHaveCount(0);
+    }
+  });
+
+  test('At most six rows show at first; the rest open with one button and fold again', async ({ page, u }) => {
+    await page.goto(u('chains/bitcoin/'));
+    const rows = page.locator('#d-prog .tlbox > ol.timeline > li.tl');
+    const n = await rows.count();
+    test.skip(n <= 6, 'needs a chain with more than six rows');
+    await expect(page.locator('#d-prog .tlbox > ol.timeline > li.tl:visible')).toHaveCount(6);
+    const b = page.locator('#d-prog .tl-more button');
+    await b.click();
+    await expect(page.locator('#d-prog .tlbox > ol.timeline > li.tl:visible')).toHaveCount(n);
+    await b.click();
+    await expect(page.locator('#d-prog .tlbox > ol.timeline > li.tl:visible')).toHaveCount(6);
+  });
+
+  test('The latest event is named by the timeline title; no 90-day block; posts on X come after the timeline', async ({ page, u }) => {
+    for (const id of ['bitcoin', 'raqcoin', 'ethereum']) {
+      await page.goto(u(`chains/${id}/`));
+      await expect(page.locator('#d-prog .section-h .note-small'), id).toHaveText(/^(Latest: |最近：)/);
+      await expect(page.locator('#d-prog'), id).not.toContainText(/in the last 90 days|近 90 天已录入/);
+      const order = await page.locator('#d-prog').evaluate((s) => { const t = s.querySelector('.tlbox, .tl-nothing'), x = s.querySelector('.xtalk');
+        return !t || !x || !!(t.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING); });
+      expect(order, `${id}: X block after the timeline`).toBe(true);
+    }
+  });
+
+  test('A row has one type label; a status that repeats it is not written', async ({ page, u }) => {
+    for (const id of ['bitcoin', 'ethereum', 'raqcoin']) {
+      await page.goto(u(`chains/${id}/`));
+      const bad = await page.locator('#d-prog li.tl').evaluateAll((ls) => ls.filter((li) => li.querySelectorAll('.ttag').length !== 1
+        || /^(Status|状态)[:：]\s*(Merged|Released|Live|Running|Testnet|Published|Live on mainnet|Live on testnet|Public)\s*(·|$)/i.test((li.querySelector('.l2') || {}).textContent || '')).map((li) => li.textContent.slice(0, 80)));
+      expect(bad, id).toEqual([]);
+    }
+  });
+});
+
+// Rule H: one date style a page; one "Last checked" on a chain page
+test.describe('Dates', () => {
+  const PAGES = ['', 'chains/bitcoin/', 'chains/raqcoin/', 'chains/cardano/', 'method/', 'official/', 'designers/', 'x/', 'edge-cases/', 'use/', 'attention/', 'milestones/', 'changes/', 'about/'];
+  test('English pages write days as "27 Nov 2026"; Chinese pages as 2026-11-27, never as 年月日', async ({ page, u, lang }) => {
+    for (const p of PAGES) {
+      const r = await page.goto(u(p));
+      if (r.status() !== 200) continue;
+      const text = await page.locator('main').evaluate((m) => { const c = m.cloneNode(true);
+        c.querySelectorAll('code, pre, blockquote, textarea, script, style, [hidden]').forEach((e) => e.remove()); return c.textContent; });
+      const re = lang === 'zh' ? /\d{4} ?年 ?\d{1,2} ?月 ?\d{1,2} ?日/ : /\b\d{4}-\d{2}-\d{2}\b/;
+      expect(text.match(re), `${p || 'home'}: ${(text.match(new RegExp(`.{0,40}${re.source}.{0,20}`)) || [''])[0]}`).toBeNull();
+    }
+  });
+  test('A chain page shows one "Data checked", whose ⓘ lists each part\'s own date', async ({ page, u }) => {
+    await page.goto(u('chains/bitcoin/'));
+    await expect(page.locator('main')).not.toContainText(/Network data checked|网络数据核对于|Sources checked|出处核对于/);
+    await expect(page.locator('.dhead .meta').getByText(/^(Data checked|数据核对)$/)).toHaveCount(1);
+  });
+  // 12-03 (boss, review 11): every date on a chain page is named for what it is (data checked, corrected, X post checked, site
+  // check, supply data checked), and one name never carries two different dates on the same page
+  for (const id of ['bitcoin', 'ethereum', 'raqcoin', 'qrl']) {
+    test(`/chains/${id}/: one name, one date`, async ({ page, u, lang }) => {
+      await page.goto(u(`chains/${id}/`));
+      const t = await page.locator('main').evaluate((m) => m.innerText);
+      const NAMES = lang === 'zh' ? ['数据核对', 'X 帖核对', '本站核查', '供应数据核对', '最近核对'] : ['Data checked', 'X post checked', 'Site check', 'supply data checked', 'Last checked', 'last checked'];
+      const D = lang === 'zh' ? '(\\d{4}-\\d{2}-\\d{2})' : '(\\d{1,2} [A-Z][a-z]{2} \\d{4})';
+      const bad = [];
+      for (const n of NAMES) {
+        const ds = new Set([...t.matchAll(new RegExp(`(?<![\\w\\u4e00-\\u9fff])${n}[ :：]*${D}`, 'g'))].map((m) => m[1]));
+        if (ds.size > 1) bad.push(`${n}: ${[...ds].join(', ')}`);
+      }
+      expect(bad).toEqual([]);
+      expect(t, 'the old shared name is gone').not.toMatch(lang === 'zh' ? /最近核对/ : /[Ll]ast checked/);
+    });
+  }
+});
+
+// Rule I: a skip link, and text contrast on the chain-page timeline and the home table
+test.describe('Accessibility', () => {
+  test('The first Tab shows "Skip to content", which moves focus to the content', async ({ page, u, phone }) => {
+    test.skip(phone, 'keyboard');
+    await page.goto(u('chains/bitcoin/'));
+    await page.keyboard.press('Tab');
+    const s = page.locator('a.skip');
+    await expect(s).toBeFocused();
+    await expect(s).toBeInViewport();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('main#main')).toBeFocused();
+  });
+
+  const settle = (page) => page.evaluate(() => Promise.race([Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))), new Promise((r) => setTimeout(r, 3000))]));
+  const contrast = (sel) => (els) => {
+    /* computed colours come as rgb()/rgba() (0–255) or, from color-mix(), as color(srgb r g b / a) (0–1) */
+    const rgb = (c) => { const k = c.startsWith('color(') ? 255 : 1, m = c.replace(/^color\(srgb/, '').match(/[\d.]+/g).map(Number);
+      return { r: m[0] * k, g: m[1] * k, b: m[2] * k, a: m.length > 3 ? m[3] : 1 }; };
+    const lum = ({ r, g, b }) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+    const bgOf = (e) => { for (let n = e; n; n = n.parentElement) { const c = rgb(getComputedStyle(n).backgroundColor); if (c.a > 0.5) return c; } return rgb(getComputedStyle(document.body).backgroundColor); };
+    const out = [];
+    for (const e of els) {
+      if (!e.textContent.trim() || !e.getClientRects().length) continue;
+      const cs = getComputedStyle(e); let op = 1; for (let n = e; n; n = n.parentElement) op *= +getComputedStyle(n).opacity;
+      const fg = rgb(cs.color), bg = bgOf(e), a = fg.a * op;
+      const mix = { r: fg.r * a + bg.r * (1 - a), g: fg.g * a + bg.g * (1 - a), b: fg.b * a + bg.b * (1 - a) };
+      const [L1, L2] = [lum(mix), lum(bg)].sort((x, y) => y - x), ratio = (L1 + 0.05) / (L2 + 0.05);
+      const size = parseFloat(cs.fontSize), large = size >= 24 || (size >= 18.66 && +cs.fontWeight >= 700);
+      if (ratio < (large ? 3 : 4.5)) out.push(`${e.className || e.tagName} "${e.textContent.trim().slice(0, 30)}" ${ratio.toFixed(2)}`);
+    }
+    return out;
+  };
+  for (const theme of ['dark', 'light']) {
+    test(`Text on the chain-page timeline and in the home table reaches 4.5:1 (${theme})`, async ({ page, u, phone }) => {
+      for (const p of ['chains/bitcoin/', 'chains/raqcoin/', 'chains/near/']) {
+        await page.goto(u(p));
+        await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
+        await settle(page);
+        if (await page.locator('#d-prog .tl-more button').count()) await page.locator('#d-prog .tl-more button').click();
+        const bad = await page.locator('#d-prog li.tl .ttag, #d-prog li.tl .nptag, #d-prog li.tl .txt, #d-prog li.tl .when, #d-prog li.tl .l2, #d-prog .section-h .note-small').evaluateAll(contrast());
+        expect(bad, p).toEqual([]);
+      }
+      await page.goto(u(''));
+      await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
+      await page.locator('#tbody').scrollIntoViewIfNeeded();
+      await settle(page);
+      const bad = await page.locator('#tbody tr:nth-child(-n+40) td :is(span, a, b, small, button, div):not(svg *), #tbody tr:nth-child(-n+40) td').evaluateAll(contrast());
+      expect(bad, 'home table').toEqual([]);
+    });
+  }
+});
+
+// Rule C: one thing is said once on a page. A sentence of 8 words or more (16 characters in Chinese) in the page's running
+// text may not appear twice. Per-item labels are not running text: table cells, list-row headers, source and date lines
+// (small print), the posts in an X list, chart captions, navigation, footer and the disclaimer.
+test.describe('Each thing said once', () => {
+  const PAGES = ['', 'method/', 'about/', 'edge-cases/', 'official/', 'designers/', 'milestones/', 'attention/', 'x/', 'use/', 'changes/', 'data/'];
+  const repeated = (main) => {
+    /* per-item fields: a designer card's NIST status and names, a flagged week's reason on the attention page */
+    const SKIP = 'table, summary, .note-small, small, figure, figcaption, .xl, nav, footer, [hidden], .disclaimer, button, .chip, .ttag, .l2, .of-meta, .kv .k, .dz-st, .dz-names, .att-ev';
+    const zh = document.documentElement.lang.startsWith('zh');
+    const seen = new Map();
+    const BLOCK = 'p, dd, blockquote, li, .txt, .claim, .basis';
+    for (const e of main.querySelectorAll(BLOCK)) {
+      if (e.closest(SKIP) || e.querySelector(BLOCK)) continue; // the innermost block only, so no text is read twice
+      const c = e.cloneNode(true); c.querySelectorAll(SKIP).forEach((x) => x.remove());
+      for (let s of c.textContent.split(zh ? /(?<=[。！？；])/ : /(?<=[.!?;])\s+/)) {
+        s = s.replace(/\s+/g, ' ').trim();
+        const n = zh ? (s.match(/[一-鿿]/g) || []).length / 2 : s.split(' ').length;
+        if (n >= 8) seen.set(s, (seen.get(s) || 0) + 1);
+      }
+    }
+    return [...seen].filter(([, v]) => v > 1).map(([s, v]) => `${v}× ${s.slice(0, 90)}`);
+  };
+  test('Running text on the main pages has no sentence twice', async ({ page, u }) => {
+    for (const p of PAGES) {
+      const r = await page.goto(u(p));
+      if (r.status() !== 200) continue;
+      expect(await page.locator('main').evaluate(repeated), p || 'home').toEqual([]);
+    }
+  });
+  test('Running text on every chain page has no sentence twice', async ({ page, u, request, phone }) => {
+    test.skip(phone, 'the text is the same at every width');
+    const ids = (await (await request.get('data/chains/index.json')).json()).chains.map((c) => c.id);
+    const bad = [];
+    for (const id of ids) {
+      await page.goto(u(`chains/${id}/`));
+      const r = await page.locator('main').evaluate(repeated);
+      if (r.length) bad.push(`${id}: ${r.join(' | ')}`);
+    }
+    expect(bad).toEqual([]);
+  });
+  // 12-03: a Chinese date followed by a time kept its space ("2025-11-28 00:00 UTC", never "2025-11-2800:00")
+  test('A date followed by a time keeps the space between them', async ({ page, u, lang }) => {
+    await page.goto(u('chains/neptune-privacy/'));
+    const t = await page.locator('#app').evaluate((e) => e.textContent); // a phone folds some sections; their text is still the page's
+    expect(t).not.toMatch(/\d{4}-\d{2}-\d{2}\d{2}:\d{2}/);
+    expect(t).toContain(lang === 'zh' ? '2025-11-28 00:00 UTC' : '28 Nov 2025');
+  });
+  // 12-03: the rules above and below the designers' count line run the full width of the column
+  test('The designers count line spans its column', async ({ page, u }) => {
+    await page.goto(u('designers/'));
+    const [w, pw] = await page.locator('.dz-counts').evaluate((e) => [e.getBoundingClientRect().width, document.getElementById('standards').getBoundingClientRect().width]);
+    expect(w).toBeGreaterThan(pw * 0.97);
   });
 });

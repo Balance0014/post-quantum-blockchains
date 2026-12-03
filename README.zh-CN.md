@@ -2,7 +2,7 @@
 
 一张持续维护、逐条核对出处的全景图，记录抗量子密码在区块链里的应用：哪些网络在用、用在哪里、有什么限制。项目方可以自己提交，每一条都标着最后核对的日期。
 
-**[打开网站](https://balance0014.github.io/post-quantum-blockchains/zh/)**：需要升级的链（含 CoinGecko 前 200 里的）、原生抗量子链和还没上主网的抗量子项目，每条评 0 到 5 档，每周巡查一次（[评档规则](docs/stages.md)，英文）。
+**[打开网站](https://balance0014.github.io/post-quantum-blockchains/zh/)**：需要升级的链（含 CoinGecko 前 200 里的）、原生抗量子链和主网未上线的抗量子项目，每条评定阶段 0 到 5，每周巡查一次（[阶段判定规则](docs/stages.md)，英文）。
 
 **[提交项目](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=new-project.yml)** · [项目对比](docs/projects.md) · [资源列表](docs/resources.md) · [签名尺寸](docs/signature-sizes.md) · [下载 CSV](data/projects.csv) · [纠错](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=correction.yml) · [English](README.md)
 
@@ -10,7 +10,7 @@
 数据截至 2026 年 12 月 2 日：
 
 - CoinGecko 前 200 里需要升级的 73 条（都有自己的网络）里，今天有 **4** 条能让持币人在主网用上抗量子签名：NEAR Protocol、Bittensor、Algorand、Starknet；另有 **24** 条原生抗量子链，从创世起就默认使用抗量子签名。
-- 收录的 **106** 条链里，**33** 条已在主网可选用或默认使用抗量子签名（默认 24 条、可选 9 条）。
+- 收录的 **106** 条链里，**33** 条已在主网可选或默认使用抗量子签名（默认 24 条、可选 9 条）。
 - 近 90 天有 **114** 条 X 原帖是官方号或核心人物在谈抗量子，来自 106 条里的 45 条链，逐条核对：[看 X 上的讨论](https://balance0014.github.io/post-quantum-blockchains/zh/x/)。
 <!-- /summary -->
 
@@ -18,7 +18,7 @@
 
 | 部分 | 内容 |
 | --- | --- |
-| [抗量子进度网站](https://balance0014.github.io/post-quantum-blockchains/zh/) | 持币人今天能不能用抗量子签名？为需要升级的链和原生抗量子链评 0 到 5 档，每周读取每条链的最新区块、发布版本和代码活跃度。数据在 [chains.json](data/chains.json)，规则在 [stages.md](docs/stages.md)。 |
+| [抗量子进度网站](https://balance0014.github.io/post-quantum-blockchains/zh/) | 持币人今天能不能用抗量子签名？为需要升级的链和原生抗量子链评定阶段 0 到 5，每周读取每条链的最新区块、发布版本和代码活跃度。数据在 [chains.json](data/chains.json)，规则在 [stages.md](docs/stages.md)。 |
 | [链与项目](docs/projects.md) | 用抗量子密码签交易、锁资金或证明状态的网络：已经部署什么、用在哪里、从什么时候开始、有什么限制。也有 [CSV](data/projects.csv) 和 [JSON](data/projects.json) 版本。 |
 | [资源列表](docs/resources.md) | 标准、比特币提案、钱包、库和论文（英文）。 |
 | [算法](#算法地图) | 每个项目用了哪类方案，以及参考用的[公钥和签名尺寸](docs/signature-sizes.md)。 |
@@ -29,7 +29,7 @@
 
 - **25 个里有 20 个**，日常交易默认就走抗量子方案。
 - **4 个**只把它做成可选账户、可选锁或演示：Nexus、Starknet、Algorand、Nervos CKB。
-- **1 个**还没上主网：QANplatform（测试网）。
+- **1 个**主网未上线：QANplatform（测试网）。
 <!-- /projects-summary -->
 
 **收录门槛**：每条说法都要有公开的一手出处，比如发布说明、规格文档、治理记录，或固定到具体提交的代码；还要写清状态：主网默认开启、可选、测试网、演示还是计划中。完整标准见[方法说明](docs/methodology.md)（英文）和下文[提交项目](#提交项目)。
@@ -46,7 +46,7 @@
 
 ### 部署时间线
 
-每张卡片上的年份是卡片写明的那个节点：主网上线、后来的密码学升级，或者公开测试网，不代表卡片上的功能当年都已经有了。卡片左侧的竖条表示抗量子方案是默认开启、可选或演示，还是还没上主网。
+每张卡片上的年份是卡片写明的那个节点：主网上线、后来的密码学升级，或者公开测试网，不代表卡片上的功能当年都已经有了。卡片左侧的竖条表示抗量子方案是默认开启、可选或演示，还是主网未上线。
 
 ![各项目抗量子部署时间线，含共识机制、抗量子方案、算法可替换性和限制](charts/deployment-timeline.svg)
 
@@ -105,13 +105,13 @@ r8 的时间设定保留情景归属，历史容量算例单独说明。原图�
 - 收录免费，不卖位置。条目只描述已经部署的东西，不是打分，也不是背书。
 - 如果你是项目方成员，请在表里说明。项目方提交一样欢迎，核对标准相同。
 
-**已收录的链**可以在自己的 README 或官网上放实时档位徽章，例如 [![Algorand：抗量子第 4 档](https://balance0014.github.io/post-quantum-blockchains/badges/zh/algorand.svg)](https://balance0014.github.io/post-quantum-blockchains/zh/chains/algorand/)。徽章随数据自动更新，并链回这条链的页面。复制即用的代码见[数据页](https://balance0014.github.io/post-quantum-blockchains/zh/data/#embed)或 [CONTRIBUTING](CONTRIBUTING.md#stage-badge)（英文）。
+**已收录的链**可以在自己的 README 或官网上放实时阶段徽章，例如 [![Algorand：抗量子阶段 4](https://balance0014.github.io/post-quantum-blockchains/badges/zh/algorand.svg)](https://balance0014.github.io/post-quantum-blockchains/zh/chains/algorand/)。徽章随数据自动更新，并链回这条链的页面。复制即用的代码见[数据页](https://balance0014.github.io/post-quantum-blockchains/zh/data/#embed)或 [CONTRIBUTING](CONTRIBUTING.md#stage-badge)（英文）。
 
 ## 怎么用、怎么纠错
 
 可以下载[项目表 CSV](data/projects.csv) 或 [JSON](data/projects.json) 自己分析。引用时请注明所用条目的核对日期，改过的请说明改了什么。从 0.6.0 版起，数据、图片和文字采用 **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)**，脚本采用 **MIT**：引用、转载、改编、商用都可以，不用申请，注明出处即可。链接到的第三方材料按其原有条款。详见 [LICENSE](LICENSE)（英文）。
 
-请在用到数据的地方显示这条带链接的署名：「数据来源：[抗量子区块链进度表](https://balance0014.github.io/post-quantum-blockchains/zh/) · [github.com/Balance0014/post-quantum-blockchains](https://github.com/Balance0014/post-quantum-blockchains) · 作者 [@balance0014](https://x.com/balance0014)（x.com/balance0014）」。直接用[官方徽章和卡片](https://balance0014.github.io/post-quantum-blockchains/zh/data/#embed)就自带署名。再标上数据的核对日期，读者会更方便。
+请在用到数据的地方显示这条带链接的署名：「出处：[抗量子区块链进度表](https://balance0014.github.io/post-quantum-blockchains/zh/) · [github.com/Balance0014/post-quantum-blockchains](https://github.com/Balance0014/post-quantum-blockchains) · 作者 [@balance0014](https://x.com/balance0014)（x.com/balance0014）」。直接用[官方徽章和卡片](https://balance0014.github.io/post-quantum-blockchains/zh/data/#embed)就自带署名。再标上数据的核对日期，读者会更方便。
 
 0.4.0 及更早的版本是 CC BY 4.0；0.5.x 版是 CC BY-NC 4.0 加两项额外许可，0.5.x 的副本仍按当时的条款（可以沿用原来的署名）。网站的[数据页](https://balance0014.github.io/post-quantum-blockchains/zh/data/)把这些 JSON 文件写成了接口文档。
 
