@@ -111,7 +111,7 @@ const UI = {
     today_lead: (s, tool) => s === 5 ? "Yes, by default." : s === 4 ? (tool ? "Yes, if you opt in." : "Possible on mainnet; no wallet support confirmed yet.") : s === 3 ? "Only on a testnet." : "No.",
     xchk_ok: (h, a) => `Independent explorer: block #${h}, ${a} min old.`, xchk_no: "The independent explorer did not answer.", xchk_none: "Only this source shows an old block, and no independent explorer confirms it, so the network is marked “could not check”.",
     own_src: { project: "Read from the project's own node or explorer, not an independent one.", community: "Read from a community-run explorer." },
-    e_src: "Sources", e_consensus: "Consensus", e_release: "Latest release", e_code: "Code activity", e_reviewed: "Last checked", checked_each: (r, n, m) => `Each part of this page has its own check date.\nSources and claims, by a person: ${r}\nNetwork and code data: ${n}\nMarket-cap rank: ${m}`,
+    e_src: "Sources", e_consensus: "Consensus", e_release: "Latest release", e_code: "Code activity", e_reviewed: "Last checked", checked_each: (r, n, m, x, e) => `Each part of this page has its own check date.\nSources and claims, by a person: ${r}\nNetwork and code data: ${n}\nMarket-cap rank: ${m}${x ? `\nPosts on X, originals opened: ${x}` : ""}${e ? `\nSupply and fees: ${e}` : ""}`,
     archived: (k) => `${k} (archived copy)`, pre: " (pre-release)", tag_only: " (tag only)", also: "Also", also_n: (r, n) => ` (${r}: ${n.toLocaleString("en-US")})`,
     lead: "lead",
     stage_names: ["Nothing public", "Research", "Proposal", "Testnet", "Mainnet opt-in", "Default"],
@@ -210,7 +210,7 @@ const UI = {
     of_year: (y, n) => `${y}: ${n === 1 ? "1 document sets a deadline" : `${n} documents set deadlines`} this year`,
     of_cat: { standard: "Standard", deadline: "Deadline", risk: "Risk warning" }, of_all: "All",
     of_list_h: "Every document", of_next_h: "Coming next", of_next_note: "Milestones the agencies have announced themselves, with the source. Where no date is announced, we say so and do not guess one.",
-    of_quote: "In the document's words", of_quoted: "Quoted earlier on this page.", of_sched: "CNSA 2.0, year by year (from the advisory)", of_sched_cols: ["Systems", "As stated"],
+    of_quote: "In the document's words", of_sched: "CNSA 2.0, year by year (from the advisory)", of_sched_cols: ["Systems", "As stated"],
     of_open: "Read the original", of_dl: "Download the timeline (JSON)",
     of_hero: "NIST's final transition plan (IR 8547, October 2026): NIST will deprecate quantum-vulnerable signatures such as ECDSA, the kind Bitcoin and Ethereum use, after 2030 and disallow them under its standards and guidelines after 2035.",
     of_hero_src: (d) => `Source: NIST IR 8547, final version, ${d}`,
@@ -408,7 +408,7 @@ const UI = {
     today_lead: (s, tool) => s === 5 ? "能，默认就是。" : s === 4 ? (tool ? "能，需要自己选用。" : "主网上可行，还没核实到钱包支持。") : s === 3 ? "只在测试网上。" : "不能。",
     xchk_ok: (h, a) => `独立区块浏览器：第 ${h} 号区块，${a} 分钟前。`, xchk_no: "独立区块浏览器没有响应。", xchk_none: "只有这一个来源显示区块过旧，没有独立的区块浏览器可以印证，所以网络状态记为「无法核实」。",
     own_src: { project: "数据来自项目自己的节点或浏览器，不是独立来源。", community: "数据来自社区运营的区块浏览器。" },
-    e_src: "出处", e_consensus: "共识机制", e_release: "最新版本", e_code: "代码活跃度", e_reviewed: "最近核对", checked_each: (r, n, m) => `本页各部分各有核对日期。\n出处和说法（人工）：${r}\n网络和代码数据：${n}\n市值排名：${m}`,
+    e_src: "出处", e_consensus: "共识机制", e_release: "最新版本", e_code: "代码活跃度", e_reviewed: "最近核对", checked_each: (r, n, m, x, e) => `本页各部分各有核对日期。\n出处和说法（人工）：${r}\n网络和代码数据：${n}\n市值排名：${m}${x ? `\nX 帖子（打开原帖）：${x}` : ""}${e ? `\n供应和手续费：${e}` : ""}`,
     archived: (k) => `${k}（存档）`, pre: "（预发布）", tag_only: "（仅有标签，未发正式版本）", also: "另看", also_n: (r, n) => `（${r}：${n.toLocaleString("en-US")} 次）`,
     lead: "线索",
     stage_names: ["无公开进展", "研究阶段", "已有提案", "仅限测试网", "主网可选用", "默认抗量子签名"],
@@ -506,7 +506,7 @@ const UI = {
     of_year: (y, n) => `${y} 年：有 ${n} 份文件把期限定在这一年`,
     of_cat: { standard: "标准", deadline: "截止时间", risk: "风险提示" }, of_all: "全部",
     of_list_h: "全部文件", of_next_h: "接下来", of_next_note: "机构自己公布过的时间点，附出处；没公布日期的照实写，不猜日期。",
-    of_quote: "文件原话", of_quoted: "原话已在本页上文引用。", of_sched: "CNSA 2.0 分年份要求（摘自公告）", of_sched_cols: ["系统", "要求"],
+    of_quote: "文件原话", of_sched: "CNSA 2.0 分年份要求（摘自公告）", of_sched_cols: ["系统", "要求"],
     of_open: "看原文", of_dl: "下载时间线（JSON）",
     of_hero: "NIST 终版迁移计划（IR 8547，2026 年 10 月）：NIST 将在 2030 年后弃用 ECDSA 这类易受量子攻击的签名（比特币、以太坊用的就是），2035 年后在其标准和指南中禁用。",
     of_hero_src: (d) => `出处：NIST IR 8547 定稿，${d}`,
@@ -531,7 +531,7 @@ const UI = {
     hold_today: "今天能不能用上抗量子签名？", hold_signal: "关注信号", hold_action: "",
     hist_h: "评级历史", hist_cols: ["日期", "档位", "原因", "出处"], hist_first: (v) => `首次公开评级（版本 ${v}）`, hist_note: "", hist_dl: "全部链的评级历史（CSV）",
     mv_h: "方法版本", mv_cols: ["版本", "生效日期", "改了什么", "因此重评的链"], mv_none: "无", mv_dl: "方法版本（CSV）", mv_now: (v) => `方法 v${v}`,
-    dates_h: "本站的日期", dates: (a, n) => [`数据截至 ${a}：全站所有内容背后最新的日期（网络核查、出处核对或打开 X 原帖的日子），显示在每页顶栏下方。`, `网络数据核对于 ${n}：每周巡查最近一次读取各条链最新区块和代码活跃度的日子。`, "最近核对：每个链页上，这条链的说法最近一次对照出处核对的日子；它的 ⓘ 里另列网络数据和市值排名的日期。", "原帖核对于：每条 X 帖子上，我们打开原帖核对的日子。", "里程碑日期是事件发生的日子（UTC），不是我们读到的日子。"],
+    dates_h: "本站的日期", dates: (a, n) => [`数据截至 ${a}：全站所有内容背后最新的日期（网络核查、出处核对或打开 X 原帖的日子），显示在每页顶栏下方。`, `网络数据核对于 ${n}：每周巡查最近一次读取各条链最新区块和代码活跃度的日子。`, "最近核对：链页上，说法最近一次对照出处核对的日子；ⓘ 里另列其他日期。", "原帖核对于：每条 X 帖子上，我们打开原帖核对的日子。", "里程碑日期是事件发生的日子（UTC），不是我们读到的日子。"],
     ab_title: "关于这份进度表",
     ab_who_h: "谁在做", ab_how_h: "怎么评档", ab_how: (v) => `每条链按公开规则（方法 v${v}）评 0 到 5 档。只有原始出处能定档：在跑的代码、发布版本、链上数据和提案库。计划和公告只展示，不评档。我们不做预测。`,
     ab_review_h: "谁在复核", ab_review: "每个档位由作者评定。改档之前，会另做一轮出处核对，用 AI 工具辅助阅读。每次改动都是公开提交，每个链页都列出评级历史，附原因和出处。每个档位都附出处；没有出处的写查过哪里。",
@@ -1968,7 +1968,7 @@ function renderHome() {
     <p class="check-x" id="check-x" role="status" hidden></p></form>`;
   const kLink = (k) => k ? `<a class="v-k" href="#chains?cat=needs_upgrade&amp;scope=top&amp;view=use" title="${esc(L("verdict_go")(k))}" aria-label="${esc(L("verdict_go")(k))}">${k}</a>` : String(k);
   const verdict = L("verdict")(usable.length, top.length, D.head.cats.native, kLink).replace(/<em>(.*?)<\/em>/, (m, t) => `<em>${term(t, DF.pqsig, t)}</em>`).replace(/<u>(.*?)<\/u>/, (m, t) => term(t, L("major_def")(D.top_n), t));
-  const vtags = usable.length ? `<p class="v-tags"><span class="v-lead">${esc(L("v_lead"))}</span>${usable.slice().sort((a, b) => a.rank - b.rank).map((c) => `<a class="v-tag" href="${chainURL(c.id)}">${chainIcon(c, 14)}${esc(name(c))}</a>`).join("")}</p>` : "";
+  const vtags = usable.length ? `<div class="v-tags"><span class="v-lead">${esc(L("v_lead"))}</span>${usable.slice().sort((a, b) => a.rank - b.rank).map((c) => `<a class="v-tag" href="${chainURL(c.id)}">${chainIcon(c, 14)}${esc(name(c))}</a>`).join("")}</div>` : "";
   put("app", () => `<div class="page">
     <section id="overview" class="layer" aria-label="${esc(L("nav_overview"))}">
       <div class="hero"><p class="mission">${esc(L("mission"))}</p><h1>${verdict}</h1>${vtags}${check}</div>
@@ -2199,9 +2199,11 @@ function tlItem(m) {
   const grade = m.grade || "primary", ts = TYPE_STAGE[m.type] ?? 0;
   const np = m.np ? ` title="${esc(L("np_tag") + CO() + DF.np)}"` : "";
   const st = m.status && !SAME_AS_TYPE.test(`${m.type}:${(m.status.en || m.status).trim()}`) ? m.status : null;
-  const l2 = [st ? `${esc(L("status"))}${CO()}${esc(T(st))}` : "", m.url ? srcLink(m.url) : ""].filter(Boolean).join(" · ");
+  /* with a status, the second line is "Status · source"; without one, the source link ends the first line */
+  const l2 = st ? [`${esc(L("status"))}${CO()}${esc(T(st))}`, m.url ? srcLink(m.url) : ""].filter(Boolean).join(" · ") : "";
+  const inl = !st && m.url ? ` <span class="tl-src">${srcLink(m.url)}</span>` : "";
   return `<li class="tl s${ts}${grade === "official" ? " off" : ""}${m.np ? " np" : ""}"${np}><span class="when${m.date ? "" : " nd"}">${esc(m.date ? fmtDate(m.date) : L("tl_nodate"))}</span><span class="pin" aria-hidden="true"></span>
-    <div class="body"><div class="l1">${term(`<span class="ttag s${ts}">${esc(L("types")[m.type])}</span>`, DF.types[m.type], L("types")[m.type], "plain")}${m.np ? `<span class="nptag">${esc(L("np_tag"))}</span>` : ""}<span class="txt">${esc(T(m))}${grade === "official" ? `<sup class="dg" title="${esc(L("grades").official)}">†</sup><span class="sr">${esc(L("grades").official)}</span>` : ""}</span></div>
+    <div class="body"><div class="l1">${term(`<span class="ttag s${ts}">${esc(L("types")[m.type])}</span>`, DF.types[m.type], L("types")[m.type], "plain")}${m.np ? `<span class="nptag">${esc(L("np_tag"))}</span>` : ""}<span class="txt">${esc(T(m))}${grade === "official" ? `<sup class="dg" title="${esc(L("grades").official)}">†</sup><span class="sr">${esc(L("grades").official)}</span>` : ""}${inl}</span></div>
     ${l2 ? `<div class="l2">${l2}</div>` : ""}</div></li>`;
 }
 function scale6(s) {
@@ -2275,20 +2277,22 @@ function renderChain() {
   const progNote = p.latest ? L("tl_latest")(fmtDate(p.latest.date), L("types")[p.latest.type]) : "";
   const evidence = `${srcList}${unv}<p class="note-small">${esc(L("dagger_key"))}</p>`;
   const b = c.net;
+  /* the supply rows cite each source once: a row whose source is the row above's says nothing more */
+  const cited = new Set(); const eSrc = (x) => { const u = x && x.src; if (!u || cited.has(u)) return ""; cited.add(u); return econSrc(x); };
   const bg = `<div class="card dcard kvgrid">
     ${kv(L("d_net"), `<span class="dot ${b.status}" style="margin-right:7px"></span>${statusTerm(b.status)}<br>${blockHTML(c)}`, DF.th_net)}
     ${b.code ? kv(L("e_code"), codeHTML(b.code)) : ""}
     ${kv(L("k_mcap"), c.rank ? esc(L("rank")(c.rank)) + `<br><span class="note-small">${esc(L("mcap_src")(fmtDate(D.mcap_date)))}</span>` : "—", DF.bg_rank)}
-    ${c.econ ? kv(L("cons_label"), `<b>${esc(evLab("consensus", c.econ.cons.v))}</b>${consName(c) ? ` · ${esc(consName(c))}` : ""}${econSrc(c.econ.cons)}`, evDef("consensus", c.econ.cons.v))
-      + kv(L("issue_label"), `<b>${esc(evLab("issuance", c.econ.issue.v))}</b>${econSrc(c.econ.issue)}`, evDef("issuance", c.econ.issue.v))
-      + kv(L("burn_label"), `${esc(evLab("burn", c.econ.burn.v))}${econSrc(c.econ.burn)}`, evDef("burn", c.econ.burn.v))
-      + kv(L("cap_label"), `<span class="mono">${esc(capText(c))}</span>${econSrc(c.econ.cap, c.econ.checked)}`, DF.cap)
+    ${c.econ ? kv(L("cons_label"), `<b>${esc(evLab("consensus", c.econ.cons.v))}</b>${consName(c) ? ` · ${esc(consName(c))}` : ""}${eSrc(c.econ.cons)}`, evDef("consensus", c.econ.cons.v))
+      + kv(L("issue_label"), `<b>${esc(evLab("issuance", c.econ.issue.v))}</b>${eSrc(c.econ.issue)}`, evDef("issuance", c.econ.issue.v))
+      + kv(L("burn_label"), `${esc(evLab("burn", c.econ.burn.v))}${eSrc(c.econ.burn)}`, evDef("burn", c.econ.burn.v))
+      + kv(L("cap_label"), `<span class="mono">${esc(capText(c))}</span>${eSrc(c.econ.cap)}`, DF.cap)
       + (c.econ.note ? kv(L("econ_note"), esc(T(c.econ.note))) : "")
       : c.consensus ? kv(L("e_consensus"), esc(T(c.consensus))) : ""}
     ${c.supply ? kv(L("k_supply"), `${esc(T(c.supply))}<br><span class="note-small">${esc(L("source"))}${CO()}${srcLink(c.supply.source_url)}${dagger(c.supply.grade)}</span>`, DF.supply) : ""}
 </div>`;
   const meta = [`<span class="mono">${esc(c.ticker)}</span>`, c.rank ? `<span>${termRef(esc(L("rank")(c.rank)), "bg_rank", L("k_mcap"))}</span>` : "", `<span class="catm">${termRef(esc(L("cat")[c.category]), "cat." + c.category, L("cat_label"))}${c.category === "needs_upgrade" && c.stage === 5 ? ` · ${esc(L("cat_done"))}` : ""}</span>`,
-    `<span>${term(esc(L("e_reviewed")), L("checked_each")(fmtDate(c.reviewed), fmtDate(c.checked), fmtDate(D.mcap_date)), L("e_reviewed"))} <span class="mono">${esc(fmtDate(c.reviewed))}</span></span>`].filter(Boolean).join('<span aria-hidden="true">·</span>');
+    `<span>${term(esc(L("e_reviewed")), L("checked_each")(fmtDate(c.reviewed), fmtDate(c.checked), fmtDate(D.mcap_date), (c.x_talk || []).reduce((a, t) => (t.checked > a ? t.checked : a), "") && fmtDate((c.x_talk || []).reduce((a, t) => (t.checked > a ? t.checked : a), "")), c.econ && c.econ.checked && fmtDate(c.econ.checked)), L("e_reviewed"))} <span class="mono">${esc(fmtDate(c.reviewed))}</span></span>`].filter(Boolean).join('<span aria-hidden="true">·</span>');
   /* no post-quantum scheme yet: the hero already says so, and the algorithm and coverage cards are one (rule C4) */
   const noScheme = !c.schemes.some(([k]) => k !== "none");
   const toc = [["d-algo", "d_algo_h"], ...(noScheme ? [] : [["d-cov", "d_cov_h"]]), ["d-prog", "d_prog_h"], ["d-hist", "hist_h"], ["d-ev", "d_ev_h"], ["d-bg", "d_bg_h"]];
@@ -2341,14 +2345,15 @@ function foldList(fd) {
   if (!open) window.scrollBy(0, fd.getBoundingClientRect().top - y);
 }
 const XMAX = 3; // posts on X shown per chain before "Show N more"
-const xItem = (t, who, o = {}) => `<li><span class="when mono">${esc(fmtDate(t.date))}</span><div class="xb"><div class="xh">${who || ""}<b>${esc(t.who)}</b>${t.role && L("x_role")[t.role] ? `<span class="xrole">${esc(L("x_role")[t.role])}</span>` : ""}${o.rel === false ? "" : `<span class="xr">${esc(PAR(T(t.relation)).trim())}</span>`}<span class="ttag">${esc(L("xt_type")[t.type])}</span></div><p>${esc(T(t.summary))}</p><span class="note-small"><a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(L("xt_post"))} ↗</a>${t.checked === o.day ? "" : ` · ${esc(L(o.day ? "xt_checked_s" : "xt_checked")(fmtDate(t.checked)))}`}</span></div></li>`;
+const xItem = (t, who, o = {}) => `<li><span class="when mono">${esc(fmtDate(t.date))}</span><div class="xb"><div class="xh">${who || ""}<b>${esc(t.who)}</b>${t.role && L("x_role")[t.role] ? `<span class="xrole">${esc(L("x_role")[t.role])}</span>` : ""}${o.rel === false ? "" : `<span class="xr">${esc(PAR(T(t.relation)).trim())}</span>`}<span class="ttag">${esc(L("xt_type")[t.type])}</span></div><p>${esc(T(t.summary))}</p><span class="note-small"><a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(L("xt_post"))} ↗</a>${o.nock || t.checked === o.day ? "" : ` · ${esc(L(o.day ? "xt_checked_s" : "xt_checked")(fmtDate(t.checked)))}`}</span></div></li>`;
 /* one list of posts says each thing once: the date most of its posts were checked goes in one line above it, and only a post
    checked on another day carries its own date; a person's role is written on the first of their posts in a row, not again */
-function xList(ts, who) {
+/* on a chain page (nock) the posts carry no check dates: the page has one "Last checked", whose ⓘ gives the posts' date */
+function xList(ts, who, nock) {
   const n = {}; ts.forEach((t) => { n[t.checked] = (n[t.checked] || 0) + 1; });
   const day = Object.keys(n).sort((a, b) => n[b] - n[a] || (a < b ? 1 : -1))[0];
-  const items = ts.map((t, i) => xItem(t, who ? who(t) : "", { day, rel: !(i > 0 && ts[i - 1].who === t.who && ts[i - 1].chain === t.chain && T(ts[i - 1].relation) === T(t.relation)) }));
-  return { head: day ? `<span class="note-small xck">${esc(L("xt_checked")(fmtDate(day)))}</span>` : "", items };
+  const items = ts.map((t, i) => xItem(t, who ? who(t) : "", { day, nock, rel: !(i > 0 && ts[i - 1].who === t.who && ts[i - 1].chain === t.chain && T(ts[i - 1].relation) === T(t.relation)) }));
+  return { head: day && !nock ? `<span class="note-small xck">${esc(L("xt_checked")(fmtDate(day)))}</span>` : "", items };
 }
 const isNew = (c) => !!c.listed && Date.parse(D.asof) - Date.parse(c.listed) <= 14 * 864e5; /* first listed in the last 14 days */
 const newTag = (c) => isNew(c) ? `<span class="newb" title="${esc(L("new_t")(fmtDate(c.listed)))}">${esc(L("new_b"))}</span>` : "";
@@ -3125,9 +3130,9 @@ function renderOfficial() {
     return `<a class="of-n c-${cat}" href="#of-${g.ix[0]}" data-day="${k}" style="left:${x(g.date)}%;--l:${lvl[k] || 0}" aria-label="${esc(`${fmtDate(g.date)} · ${[...new Set(g.ix.map((i) => T(items[i].body)))].join(lang === "zh" ? "、" : ", ")}`)}"><i></i>${g.ix.length > 1 ? `<span class="of-k">${g.ix.length}</span>` : ""}${g.lab ? `<span class="of-lb${edge(x(g.date))}">${esc(T(g.lab))}</span>` : ""}</a>`; };
   const yr = (y) => `<button type="button" class="of-dy" data-year="${y}" style="left:${x(`${y}-01-01`)}%" aria-label="${esc(L("of_year")(y, docsFor(y).length))}">${y}</button>`;
   const sched = (it) => it.sched.length ? `<div class="tscroll"><table class="of-sched"><caption>${esc(L("of_sched"))}</caption><thead><tr>${L("of_sched_cols").map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${it.sched.map((r) => `<tr><td>${esc(T(r.cat))}</td><td>${esc(T(r.say))}${lang === "zh" ? `<br><span class="note-small" lang="en">${esc(r.say.en)}</span>` : ""}</td></tr>`).join("")}</tbody></table></div>` : "";
-  /* rule C: a quote is printed once on the page; later places that cite the same words say where it is */
+  /* rule C: a quote is printed once on the page, where it first appears */
   const shownQ = new Set(), once = (q) => !q || !shownQ.has(q) ? (q && shownQ.add(q), true) : false;
-  const quoted = (q, tm) => tm === plain || once(q) ? `<blockquote class="of-q" lang="en"><span class="note-small" lang="${lang}">${esc(L("of_quote"))}</span>“${esc(q)}”</blockquote>` : `<p class="note-small">${esc(L("of_quoted"))}</p>`;
+  const quoted = (q, tm) => tm === plain || once(q) ? `<blockquote class="of-q" lang="en"><span class="note-small" lang="${lang}">${esc(L("of_quote"))}</span>“${esc(q)}”</blockquote>` : "";
   const detail = (it, tm) => `<div class="of-d"><p class="of-meta"><span class="mono">${esc(fmtDate(it.date))}</span> · <b>${esc(T(it.body))}</b> · <span class="chip c-${it.cat}">${esc(L("of_cat")[it.cat])}</span></p>
     <p class="of-t" lang="en">${esc(it.title)}</p><p class="of-pt">${tm(T(it.point))}</p>
     ${quoted(it.quote, tm)}${sched(it)}

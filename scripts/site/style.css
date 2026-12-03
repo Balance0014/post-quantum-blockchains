@@ -1803,3 +1803,4 @@ main:focus{outline:none}
 .xs-sub{margin:0;color:var(--ink-2);flex:1 1 260px;min-width:0}
 .xs-sub b{color:var(--ink);font-weight:600}
 .xroles-h{margin:var(--sp-4) 0 var(--sp-2);font-size:var(--t-sm);color:var(--ink-2)}
+.tl-src{font-size:var(--t-sm);white-space:nowrap}

@@ -649,6 +649,9 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
                          'kind': {'en': s['source_type'], 'zh': KIND_ZH[s['source_type']]}})
     for s in c.get('extra_sources') or []:
         srcs.append({'url': s['url'], 'label': short_url(s['url'])})
+    # a source listed twice (a row moved into the evidence that was already cited) is shown once, with the label it had first
+    seen_u = set()
+    srcs = [s for s in srcs if not (s['url'] in seen_u or seen_u.add(s['url']))]
     ls = c['latest_step']
     bsrc = basis_source(c, projects, sources)
     bgrade = next((m.get('grade', 'primary') for m in c.get('milestones', []) if m.get('source_url') == bsrc), 'primary')
