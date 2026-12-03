@@ -839,8 +839,8 @@
     "fips205"
    ],
    "consensus": {
-    "en": "PoSA (Proof of Staked Authority)",
-    "zh": "权益权威证明（PoSA）"
+    "en": "Proof of Stake (PoS) · PoSA",
+    "zh": "权益证明（PoS）· PoSA"
    },
    "holder_can_use_today": {
     "en": "There is no post-quantum option at the protocol level.",
@@ -995,8 +995,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "Federated consensus (XRP LCP)",
-    "zh": "联邦共识（XRP LCP）"
+    "en": "Trusted-list consensus · XRP LCP",
+    "zh": "节点名单共识 · XRP LCP"
    },
    "holder_can_use_today": {
     "en": "There is no post-quantum option on mainnet.",
@@ -1901,16 +1901,16 @@
     "family"
    ],
    "consensus": {
-    "en": "PoW (merge-mined with Litecoin)",
-    "zh": "工作量证明（与莱特币合并挖矿）"
+    "en": "Proof of Work (PoW)",
+    "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
     "en": "Nothing that protects funds. The experimental post-quantum 'commitments' written into OP_RETURN outputs are consensus-neutral by design, so coins are still spent with ECDSA alone.",
     "zh": "没有能保护资金的功能。写入 OP_RETURN 的实验性抗量子「承诺」按设计不改变共识，币仍只靠 ECDSA 签名保护。"
    },
    "note": {
-    "en": "The draft states it 'can be adapted to a DIP process if/when a formal DIP track is preferred'. Until it enters the dogecoin/dips track, it counts as a draft (stage 1), not a merged proposal.",
-    "zh": "草案称，如果日后更倾向于走正式的 DIP 流程，它「可以改写为 DIP」。在进入 dogecoin/dips 之前，它只算草案（阶段 1），不算已合并的提案。"
+    "en": "The draft states it 'can be adapted to a DIP process if/when a formal DIP track is preferred'. Until it enters the dogecoin/dips track, it counts as a draft (stage 1), not a merged proposal. Dogecoin is merge-mined with Litecoin.",
+    "zh": "草案称，如果日后更倾向于走正式的 DIP 流程，它「可以改写为 DIP」。在进入 dogecoin/dips 之前，它只算草案（阶段 1），不算已合并的提案。狗狗币与莱特币联合挖矿。"
    },
    "latest_step": {
     "date": "2026-05-21",
@@ -2174,8 +2174,8 @@
     "falcon"
    ],
    "consensus": {
-    "en": "PoW + PoS",
-    "zh": "工作量证明 + 权益证明"
+    "en": "Hybrid (PoW + PoS)",
+    "zh": "混合（PoW + PoS）"
    },
    "holder_can_use_today": {
     "en": "A holder can switch a signature chain to Falcon-512; classical Brainpool signatures stay valid.",
@@ -2316,8 +2316,8 @@
     "falcon"
    ],
    "consensus": {
-    "en": "L2 · PoS rollout",
-    "zh": "以太坊 L2 · 正逐步引入权益证明"
+    "en": "Layer 2 rollup",
+    "zh": "二层 Rollup"
    },
    "holder_can_use_today": {
     "en": "A holder can deploy an account from one of three Falcon-512 account classes declared on mainnet: two OpenZeppelin pre-release classes, or the S2morrow class by an individual developer. None is audited. Ordinary accounts use Stark-curve ECDSA. Starknet's validity proofs are STARKs, which rest on hash functions.",
@@ -3127,8 +3127,8 @@
     "wots"
    ],
    "consensus": {
-    "en": "PoW (the website says it has moved to PoS)",
-    "zh": "工作量证明（PoW；官网说已转为权益证明）"
+    "en": "Proof of Work (PoW)",
+    "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
     "en": "Every transfer is signed with a WOTS+ one-time signature.",
@@ -3840,8 +3840,8 @@
     "custom"
    ],
    "consensus": {
-    "en": "Dual PoW",
-    "zh": "双工作量证明"
+    "en": "Proof of Work (PoW)",
+    "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
     "en": "Every transfer uses the project's own lattice-based scheme (PQRingCT).",
@@ -4005,8 +4005,8 @@
     "family"
    ],
    "consensus": {
-    "en": "PoS + PoA",
-    "zh": "权益证明 + 权威证明"
+    "en": "Proof of Stake (PoS)",
+    "zh": "权益证明（PoS）"
    },
    "holder_can_use_today": {
     "en": "New wallets are Dilithium wallets, and every signing option the node offers is post-quantum.",
@@ -4500,6 +4500,19 @@
     "zh": "主网运行时从上线版本 v1.0.0-gm 起就接受 Dilithium87 和 Dilithium65（即 ML-DSA-87 和 ML-DSA-65）签名。"
    },
    "milestones": [
+    {
+     "date": "2026-08-17",
+     "type": "wallet",
+     "grade": "primary",
+     "verified": true,
+     "name": "Quantus Cold Wallet, an air-gapped ML-DSA transaction signer, has its first release (cold-wallet-v1.2.0+9).",
+     "zh": "Quantus 冷钱包首次发布（cold-wallet-v1.2.0+9），这是一个离线签名的 ML-DSA 交易签名器。",
+     "source_url": "https://github.com/Quantus-Network/quantus-apps/releases/tag/cold-wallet-v1.2.0%2B9",
+     "status": {
+      "en": "Released",
+      "zh": "已发布"
+     }
+    },
     {
      "date": "2026-09-09",
      "type": "mainnet",
@@ -5066,8 +5079,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "PoA · Testnet",
-    "zh": "权威证明 · 测试网"
+    "en": "Proof of Authority (PoA) · Testnet",
+    "zh": "权威证明（PoA）· 测试网"
    },
    "holder_can_use_today": {
     "en": "No post-quantum option on mainnet. The project documents ML-DSA-65 pairing (XLINK) on its testnet.",
@@ -5464,7 +5477,7 @@
      "name": "litecoin-project/lips: no post-quantum LIP.",
      "zh": "litecoin-project/lips：没有抗量子 LIP。",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/litecoin-project/lips",
@@ -5764,7 +5777,7 @@
      "name": "dashpay/dips: no post-quantum DIP (open DIP pull requests cover shielded payments and private documents).",
      "zh": "dashpay/dips：没有抗量子 DIP（未合并的 DIP 拉取请求涉及隐私支付和私密文档）。",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/dashpay/dips",
@@ -6072,7 +6085,7 @@
      "name": "Beldex-Coin GitHub organization: no issue or pull request mentions quantum.",
      "zh": "Beldex-Coin GitHub 组织：没有任何议题或拉取请求提到量子。",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/Beldex-Coin",
@@ -6085,7 +6098,7 @@
      "name": "beldex.io: no mention of post-quantum cryptography and no roadmap item for it.",
      "zh": "beldex.io：没有提到抗量子密码，也没有相关路线图条目。",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://www.beldex.io/",
@@ -6745,7 +6758,7 @@
      "name": "avalanche-foundation/ACPs: no quantum-related ACP.",
      "zh": "avalanche-foundation/ACPs：没有与量子相关的 ACP。",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/avalanche-foundation/ACPs",
@@ -6758,7 +6771,7 @@
      "name": "ava-labs/avalanchego issues and pull requests: nothing on post-quantum signatures.",
      "zh": "ava-labs/avalanchego 的议题和拉取请求：没有抗量子签名相关内容。",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/ava-labs/avalanchego",
@@ -6801,8 +6814,8 @@
     "none"
    ],
    "consensus": {
-    "en": "NPoS (BABE + GRANDPA)",
-    "zh": "提名权益证明（NPoS，BABE + GRANDPA）"
+    "en": "Proof of Stake (PoS) · BABE + GRANDPA",
+    "zh": "权益证明（PoS）· BABE + GRANDPA"
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level. DOT accounts sign with sr25519, ed25519 or ECDSA keys, and none of these is post-quantum.",
@@ -6917,7 +6930,7 @@
      "name": "Merged RFC texts in polkadot-fellows/RFCs and issues/PRs in paritytech/polkadot-sdk: no merged post-quantum change for accounts or consensus.",
      "zh": "polkadot-fellows/RFCs 已合并的 RFC 文本，以及 paritytech/polkadot-sdk 的 issue 和 PR：账户和共识都没有已合并的抗量子改动。",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/polkadot-fellows/RFCs/tree/main/text",
@@ -7149,8 +7162,8 @@
     "none"
    ],
    "consensus": {
-    "en": "Internet Computer Consensus (subnet BFT, NNS-governed)",
-    "zh": "Internet Computer 共识（子网 BFT，由 NNS 治理）"
+    "en": "Trusted-list consensus · Internet Computer Consensus",
+    "zh": "节点名单共识 · Internet Computer Consensus"
    },
    "holder_can_use_today": {
     "en": "ICP accounts and neurons are controlled by elliptic-curve keys, and the network certifies its state with threshold BLS signatures; neither is post-quantum.",
@@ -7312,7 +7325,7 @@
      "name": "dfinity/ic and dfinity/internet-identity issues and PRs: no post-quantum signature work.",
      "zh": "dfinity/ic 和 dfinity/internet-identity 的 issue 与 PR：没有抗量子签名相关工作。",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/dfinity/ic/issues?q=quantum",
@@ -7353,8 +7366,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "SCP (federated Byzantine agreement)",
-    "zh": "恒星共识协议（SCP，联邦拜占庭协议）"
+    "en": "Trusted-list consensus · SCP",
+    "zh": "节点名单共识 · SCP"
    },
    "holder_can_use_today": {
     "en": "On mainnet, a Soroban contract account can now require an ML-DSA signature, since Protocol 30 added ML-DSA verification. Ordinary G… accounts and every transaction envelope still sign with Ed25519.",
@@ -7653,7 +7666,7 @@
      "name": "ton-blockchain/TEPs: no quantum-related TEP among merged texts, issues or PRs.",
      "zh": "ton-blockchain/TEPs：已合并文本、issue 和 PR 中都没有量子相关的 TEP。",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/ton-blockchain/TEPs",
@@ -7666,7 +7679,7 @@
      "name": "TVM signature instructions in ton-blockchain/ton: CHKSIGNU/CHKSIGNS (Ed25519), ECRECOVER (secp256k1), P256_CHKSIGNU/S and BLS — no post-quantum check.",
      "zh": "ton-blockchain/ton 中 TVM 的验签指令：CHKSIGNU/CHKSIGNS（Ed25519）、ECRECOVER（secp256k1）、P256_CHKSIGNU/S 和 BLS，没有抗量子验签。",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/ton-blockchain/ton/blob/60d118a7891f0e730b480527eefb91f146a2e0c4/crypto/vm/tonops.cpp",
@@ -7679,7 +7692,7 @@
      "name": "Official documentation (ton-blockchain/docs, 542 text files): no mention of quantum or post-quantum signatures.",
      "zh": "官方文档（ton-blockchain/docs，542 个文本文件）：没有提到量子或抗量子签名。",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/ton-blockchain/docs",
@@ -7979,8 +7992,8 @@
     "none"
    ],
    "consensus": {
-    "en": "Hashgraph (aBFT, stake-weighted)",
-    "zh": "哈希图（Hashgraph，异步拜占庭容错，按质押加权）"
+    "en": "Proof of Stake (PoS) · Hashgraph",
+    "zh": "权益证明（PoS）· Hashgraph"
    },
    "holder_can_use_today": {
     "en": "Hedera accounts use Ed25519 or ECDSA secp256k1 keys, and Hedera itself says neither is quantum-resistant.",
@@ -8144,8 +8157,8 @@
     "none"
    ],
    "consensus": {
-    "en": "XDPoS 2.0 (delegated PoS, BFT)",
-    "zh": "XDPoS 2.0（委托权益证明，BFT）"
+    "en": "Delegated Proof of Stake (DPoS) · XDPoS 2.0",
+    "zh": "委托权益证明（DPoS）· XDPoS 2.0"
    },
    "holder_can_use_today": {
     "en": "XDC accounts are Ethereum-style secp256k1 accounts, and no post-quantum signing has been merged into the node software.",
@@ -8242,7 +8255,7 @@
      "name": "XIP repositories: XDC-Community/XIPs.github.io (3 XIPs, last updated 2023) and XinFinOrg/XIP (empty) contain no post-quantum proposal.",
      "zh": "XIP 仓库：XDC-Community/XIPs.github.io（3 个 XIP，2023 年后未更新）和 XinFinOrg/XIP（空仓库）都没有抗量子提案。",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/XDC-Community/XIPs.github.io",
@@ -8274,8 +8287,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "BFT sequencing by Super Validators (Global Synchronizer)",
-    "zh": "由超级验证者进行 BFT 排序（Global Synchronizer）"
+    "en": "Trusted-list consensus · Global Synchronizer",
+    "zh": "节点名单共识 · Global Synchronizer"
    },
    "holder_can_use_today": {
     "en": "Nothing on the public network. Parties holding CC sign with elliptic-curve keys (Ed25519 by default); ML-DSA-65 exists in Canton only behind an experimental switch.",
@@ -8399,7 +8412,7 @@
      "name": "canton-foundation/cips: no post-quantum CIP (\"CC Quantum\" in CIP-0114 is an unrelated holdings unit).",
      "zh": "canton-foundation/cips：没有抗量子相关的 CIP（CIP-0114 中的「CC Quantum」是与此无关的持仓单位）。",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/canton-foundation/cips",
@@ -8430,8 +8443,8 @@
     "falcon"
    ],
    "consensus": {
-    "en": "Proof of stake: TAO is staked to validators; blocks by Aura and GRANDPA",
-    "zh": "权益证明：TAO 质押给验证者；出块用 Aura 和 GRANDPA"
+    "en": "Proof of Authority (PoA) · Aura + GRANDPA",
+    "zh": "权威证明（PoA）· Aura + GRANDPA"
    },
    "holder_can_use_today": {
     "en": "A holder can create an ML-DSA-65 or Falcon wallet with btcli and move TAO into it. Transactions from that account are authorized by the post-quantum signature.",
@@ -8698,8 +8711,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "PoS (CometBFT, Cosmos SDK with EVM)",
-    "zh": "权益证明（PoS，CometBFT，Cosmos SDK 加 EVM）"
+    "en": "Proof of Authority (PoA) · CometBFT",
+    "zh": "权威证明（PoA）· CometBFT"
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level. Accounts use secp256k1 (EVM) signatures only, and v1.9 is not released.",
@@ -8838,8 +8851,8 @@
     "none"
    ],
    "consensus": {
-    "en": "Ethereum L2 (OP Stack rollup)",
-    "zh": "以太坊 L2（基于 OP Stack 的 rollup）"
+    "en": "Layer 2 rollup · OP Stack",
+    "zh": "二层 Rollup · OP Stack"
    },
    "holder_can_use_today": {
     "en": "Mantle accounts use secp256k1 (EVM) signatures only.",
@@ -8914,7 +8927,7 @@
      "name": "mantle-xyz/mantle-v2: no quantum-related issue or PR.",
      "zh": "mantle-xyz/mantle-v2：没有与抗量子相关的议题或 PR。",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/mantle-xyz/mantle-v2/issues?q=quantum",
@@ -8927,7 +8940,7 @@
      "name": "mantle-xyz/op-geth: no quantum-related issue or PR.",
      "zh": "mantle-xyz/op-geth：没有与抗量子相关的议题或 PR。",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/mantle-xyz/op-geth",
@@ -8970,8 +8983,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoSA (proof of staked authority)",
-    "zh": "权益权威证明（PoSA）"
+    "en": "Delegated Proof of Stake (DPoS) · PoSA",
+    "zh": "委托权益证明（DPoS）· PoSA"
    },
    "holder_can_use_today": {
     "en": "KCC accounts use secp256k1 (EVM) signatures only.",
@@ -9044,7 +9057,7 @@
      "name": "kcc-community/KIPs (proposal repository, last push 2022-05-13): no quantum-related proposal.",
      "zh": "kcc-community/KIPs（提案库，最近一次更新在 2022-05-13）：没有与抗量子相关的提案。",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/kcc-community/KIPs",
@@ -9057,7 +9070,7 @@
      "name": "kcc-community/kcc: no quantum-related issue or PR.",
      "zh": "kcc-community/kcc：没有与抗量子相关的议题或 PR。",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/kcc-community/kcc",
@@ -9102,8 +9115,8 @@
     "fips205"
    ],
    "consensus": {
-    "en": "PoS (Bor block producers, Heimdall validators)",
-    "zh": "权益证明（PoS，Bor 出块，Heimdall 验证）"
+    "en": "Proof of Stake (PoS) · Bor + Heimdall",
+    "zh": "权益证明（PoS）· Bor + Heimdall"
    },
    "holder_can_use_today": {
     "en": "Polygon PoS accounts use secp256k1 (EVM) signatures only.",
@@ -9203,7 +9216,7 @@
      "name": "0xPolygon/Polygon-Improvement-Proposals: no quantum, ML-DSA, Falcon or Dilithium proposal.",
      "zh": "0xPolygon/Polygon-Improvement-Proposals：没有与抗量子、ML-DSA、Falcon 或 Dilithium 相关的提案。",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/0xPolygon/Polygon-Improvement-Proposals",
@@ -9237,8 +9250,8 @@
     "none"
    ],
    "consensus": {
-    "en": "Gate Layer: L2 rollup; GateChain: Tendermint-based PoS",
-    "zh": "Gate Layer：L2 rollup；GateChain：基于 Tendermint 的权益证明"
+    "en": "Layer 2 rollup",
+    "zh": "二层 Rollup"
    },
    "holder_can_use_today": {
     "en": "Accounts use secp256k1 (EVM) signatures only.",
@@ -9311,7 +9324,7 @@
      "name": "gatechain/node-binary (Gate Layer and GateChain node releases): no quantum-related issue or PR.",
      "zh": "gatechain/node-binary（Gate Layer 与 GateChain 节点发布仓库）：没有与抗量子相关的议题或 PR。",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/gatechain/node-binary",
@@ -9324,7 +9337,7 @@
      "name": "gatechain-docs: no post-quantum page found in the file tree.",
      "zh": "gatechain-docs：文件目录里没有抗量子相关页面。",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/gatechain/gatechain-docs",
@@ -9468,7 +9481,7 @@
      "name": "InjectiveLabs/injective-chain-releases: no quantum-related issue or PR.",
      "zh": "InjectiveLabs/injective-chain-releases：没有与抗量子相关的议题或 PR。",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/InjectiveLabs/injective-chain-releases",
@@ -9507,16 +9520,16 @@
     "none"
    ],
    "consensus": {
-    "en": "Stellar Consensus Protocol (fork of Stellar Core)",
-    "zh": "恒星共识协议（基于 Stellar Core 修改）"
+    "en": "Trusted-list consensus · SCP",
+    "zh": "节点名单共识 · SCP"
    },
    "holder_can_use_today": {
     "en": "Accounts use Ed25519 signatures only.",
     "zh": "账户只用 Ed25519 签名。"
    },
    "note": {
-    "en": "PiRC contains many outside submissions that mention quantum; none is from the core team and none is merged.",
-    "zh": "PiRC 里有不少外部提交提到 quantum，但没有一条来自核心团队，也没有合并。"
+    "en": "PiRC contains many outside submissions that mention quantum; none is from the core team and none is merged. Its consensus is the Stellar Consensus Protocol, from a fork of Stellar Core.",
+    "zh": "PiRC 里有不少外部提交提到 quantum，但没有一条来自核心团队，也没有合并。其共识是 Stellar 共识协议（SCP），来自 Stellar Core 的分叉。"
    },
    "four": {
     "today": {
@@ -9587,7 +9600,7 @@
      "name": "PiNetwork/PiRC (official RFC repo; last core-team commit 2026-04-17): 8 outside submissions mention quantum, none from the core team, none merged. Recorded as proposals; stage stays 0.",
      "zh": "PiNetwork/PiRC（官方 RFC 仓库，核心团队最近一次提交在 2026-04-17）：有 8 条外部提交提到 quantum，均非核心团队所提，均未合并，按提案记录，阶段保持 0。",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/PiNetwork/PiRC/issues?q=quantum",
@@ -9621,8 +9634,8 @@
     "none"
    ],
    "consensus": {
-    "en": "Proof of Transfer, anchored to Bitcoin",
-    "zh": "转移证明（PoX），锚定比特币"
+    "en": "Proof of Transfer (PoX)",
+    "zh": "转移证明（PoX）"
    },
    "holder_can_use_today": {
     "en": "Nothing at account level. Stacks accounts use secp256k1 signatures.",
@@ -9763,7 +9776,7 @@
      "name": "stacksgov/sips (SIP repo): no quantum or post-quantum SIP (0 hits).",
      "zh": "stacksgov/sips（SIP 仓库）：没有与量子或抗量子相关的 SIP（0 条命中）。",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/stacksgov/sips",
@@ -9793,8 +9806,8 @@
     "none"
    ],
    "consensus": {
-    "en": "Layer 2 rollup (OP Stack, settles on Ethereum)",
-    "zh": "二层 Rollup（OP Stack，结算在以太坊）"
+    "en": "Layer 2 rollup · OP Stack",
+    "zh": "二层 Rollup · OP Stack"
    },
    "holder_can_use_today": {
     "en": "Holders use the classical signatures of the chain's EVM-style accounts; no post-quantum option is public.",
@@ -9868,7 +9881,7 @@
      "name": "whitechain-labs/node and WhiteBIT-Exchange/wbt: no quantum-related issue or PR",
      "zh": "whitechain-labs/node 与 WhiteBIT-Exchange/wbt：没有与量子相关的议题或 PR",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/whitechain-labs/node",
@@ -9881,7 +9894,7 @@
      "name": "docs.whitechain.io: no post-quantum item",
      "zh": "docs.whitechain.io：没有抗量子条目",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://docs.whitechain.io/llms.txt",
@@ -9914,16 +9927,16 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (Proof of Meme: staking and delegation)",
-    "zh": "权益证明（PoS，项目称 Proof of Meme：质押与委托）"
+    "en": "Proof of Stake (PoS)",
+    "zh": "权益证明（PoS）"
    },
    "holder_can_use_today": {
     "en": "Holders use the classical signatures of the chain's EVM-style accounts; no post-quantum option is public.",
     "zh": "持币人使用该链 EVM 类账户的传统签名；没有公开的抗量子选项。"
    },
    "note": {
-    "en": "Absence of public work is not a statement about the project's private plans; this tracker only counts what is public.",
-    "zh": "没有公开进展不代表项目内部没有计划；本表只统计公开信息。"
+    "en": "Absence of public work is not a statement about the project's private plans; this tracker only counts what is public. MemeCore calls its consensus Proof of Meme: validators are chosen by staking and delegation.",
+    "zh": "没有公开进展不代表项目内部没有计划；本表只统计公开信息。MemeCore 把它的共识称为 Proof of Meme：验证者按质押和委托选出。"
    },
    "four": {
     "today": {
@@ -9986,7 +9999,7 @@
      "name": "Go-MemeCore: no quantum-related issue or PR",
      "zh": "Go-MemeCore：没有与量子相关的议题或 PR",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/MemeCore-Foundation/Go-MemeCore",
@@ -9999,7 +10012,7 @@
      "name": "docs.memecore.com: no post-quantum item",
      "zh": "docs.memecore.com：没有抗量子条目",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://docs.memecore.com/llms.txt",
@@ -10035,8 +10048,8 @@
     "none"
    ],
    "consensus": {
-    "en": "Layer 2 on Ethereum with a sequencer",
-    "zh": "以太坊二层网络，由排序器出块"
+    "en": "Layer 2 rollup",
+    "zh": "二层 Rollup"
    },
    "holder_can_use_today": {
     "en": "Holders use the classical signatures of the chain's EVM-style accounts; no post-quantum option is public.",
@@ -10110,7 +10123,7 @@
      "name": "okx/xlayer-reth, xlayer-docs, xlayer-toolkit: no quantum-related issue or PR",
      "zh": "okx/xlayer-reth、xlayer-docs、xlayer-toolkit：没有与量子相关的议题或 PR",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/okx/xlayer-reth",
@@ -10123,7 +10136,7 @@
      "name": "X Layer docs and public roadmap: no post-quantum item",
      "zh": "X Layer 文档和公开路线图：没有抗量子条目",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://web3.okx.com/xlayer",
@@ -10156,8 +10169,8 @@
     "none"
    ],
    "consensus": {
-    "en": "DPoS (CometBFT, Cosmos SDK)",
-    "zh": "委托权益证明（DPoS，CometBFT，Cosmos SDK）"
+    "en": "Proof of Stake (PoS) · CometBFT",
+    "zh": "权益证明（PoS）· CometBFT"
    },
    "holder_can_use_today": {
     "en": "Holders sign with the chain's classical Cosmos SDK account keys; no post-quantum option is public.",
@@ -10242,7 +10255,7 @@
      "name": "bitwaylabs/bitway and networks: no quantum-related issue or PR",
      "zh": "bitwaylabs/bitway 与 networks：没有与量子相关的议题或 PR",
      "status": {
-      "en": "No public progress",
+      "en": "No public work",
       "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/bitwaylabs/bitway",
@@ -10276,16 +10289,16 @@
     "nonstd"
    ],
    "consensus": {
-    "en": "PoW (proof of useful work: matrix multiplication)",
-    "zh": "工作量证明（PoW，有用工作量证明：矩阵乘法）"
+    "en": "Proof of Work (PoW)",
+    "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
     "en": "A holder cannot create a post-quantum address today: the wallet's partial PQ support was removed on 2026-10-26 pending a full P2MR wallet.",
     "zh": "持币人今天无法创建抗量子地址：钱包里的部分抗量子支持已于 2026-10-26 移除，等待完整的 P2MR 钱包。"
    },
    "note": {
-    "en": "Whether OP_CHECKXMSSSIG is active in mainnet consensus was not verified; the XMSS library is stateful, and reusing a message uid breaks it.",
-    "zh": "未能核实 OP_CHECKXMSSSIG 是否已在主网共识中启用；XMSS 库是有状态的，重复使用消息编号会使其失效。"
+    "en": "Whether OP_CHECKXMSSSIG is active in mainnet consensus was not verified; the XMSS library is stateful, and reusing a message uid breaks it. Its proof of work is what the project calls proof of useful work: mining performs matrix multiplications.",
+    "zh": "未能核实 OP_CHECKXMSSSIG 是否已在主网共识中启用；XMSS 库是有状态的，重复使用消息编号会使其失效。它的工作量证明被项目称为「有用工作量证明」：挖矿做的是矩阵乘法。"
    },
    "four": {
     "today": {
@@ -10462,8 +10475,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "BFT (one validator today)",
-    "zh": "BFT（目前只有 1 个验证者）"
+    "en": "Trusted-list consensus",
+    "zh": "节点名单共识"
    },
    "holder_can_use_today": {
     "en": "Native SPLD on Splendor Quantum is held at SQ: addresses and every transfer is signed with ML-DSA-65. SPLD still on the legacy EVM chain 2691 is not covered until it is migrated.",
@@ -10705,16 +10718,16 @@
     "nonstd"
    ],
    "consensus": {
-    "en": "PoW (SHA-256 + AuxPoW merge mining)",
-    "zh": "工作量证明（PoW，SHA-256，支持 AuxPoW 合并挖矿）"
+    "en": "Proof of Work (PoW) · SHA-256",
+    "zh": "工作量证明（PoW）· SHA-256"
    },
    "holder_can_use_today": {
     "en": "QBT sits in P2MR outputs that hide the spend key until first use, and every spend carries a hash-based SLH-DSA-family signature. There are no elliptic-curve spend paths on the launch chain.",
     "zh": "QBT 存放在 P2MR 输出里，首次花费前不暴露花费公钥；每次花费都带一个基于哈希的 SLH-DSA 系签名。上线链上没有椭圆曲线花费路径。"
    },
    "note": {
-    "en": "The profile is not a FIPS 205 parameter set: FIPS 205 SLH-DSA-SHA2-128s signatures are 7,856 bytes, this one is 3,680 bytes and is designed for at most 2^30 signatures per key. That limit is a wallet rule, not a consensus rule: consensus verifiers keep no usage counter. The wallet tracks that limit per descriptor copy, so using one key in several wallets can exceed it.",
-    "zh": "这个参数集不是 FIPS 205 标准参数：标准 SLH-DSA-SHA2-128s 签名为 7,856 字节，这里只有 3,680 字节，每把密钥按设计最多只能签 2^30 次。这个上限是钱包规则，不是共识规则：共识验证不记使用次数。钱包按每份描述符副本计数，同一把密钥放进多个钱包可能超限。"
+    "en": "The profile is not a FIPS 205 parameter set: FIPS 205 SLH-DSA-SHA2-128s signatures are 7,856 bytes, this one is 3,680 bytes and is designed for at most 2^30 signatures per key. That limit is a wallet rule, not a consensus rule: consensus verifiers keep no usage counter. The wallet tracks that limit per descriptor copy, so using one key in several wallets can exceed it. Mining is SHA-256 proof of work with AuxPoW merge mining.",
+    "zh": "这个参数集不是 FIPS 205 标准参数：标准 SLH-DSA-SHA2-128s 签名为 7,856 字节，这里只有 3,680 字节，每把密钥按设计最多只能签 2^30 次。这个上限是钱包规则，不是共识规则：共识验证不记使用次数。钱包按每份描述符副本计数，同一把密钥放进多个钱包可能超限。挖矿采用 SHA-256 工作量证明，并支持 AuxPoW 联合挖矿。"
    },
    "four": {
     "today": {
@@ -11285,8 +11298,8 @@
     "custom"
    ],
    "consensus": {
-    "en": "PoW (Poseidon2b) with proof-validated state",
-    "zh": "工作量证明（PoW，Poseidon2b），状态由证明验证"
+    "en": "Proof of Work (PoW) · Poseidon2b",
+    "zh": "工作量证明（PoW）· Poseidon2b"
    },
    "holder_can_use_today": {
     "en": "A NOID holder controls coins through a secret, not a key pair; every spend proves knowledge of that secret in zero knowledge, and no public key or signature appears on chain.",
@@ -11508,8 +11521,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "QBFT (PoA; 10 Foundation-run validators)",
-    "zh": "QBFT（权威证明，10 个由基金会运行的验证者）"
+    "en": "Proof of Authority (PoA) · QBFT",
+    "zh": "权威证明（PoA）· QBFT"
    },
    "holder_can_use_today": {
     "en": "A holder can move funds to an account created from an ML-DSA key and spend it with type-0x50 transactions that carry no classical signature. Ordinary secp256k1 accounts, the default, stay exposed.",
@@ -11695,8 +11708,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "CometBFT PoS",
-    "zh": "权益证明（PoS，CometBFT）"
+    "en": "Proof of Stake (PoS) · CometBFT",
+    "zh": "权益证明（PoS）· CometBFT"
    },
    "holder_can_use_today": {
     "en": "On mainnet, transfers on the Cosmos lane must carry an ML-DSA-87 signature in addition to the classical one; an account without a registered PQ key cannot use the EVM lane at all.",
@@ -12044,8 +12057,8 @@
     "family"
    ],
    "consensus": {
-    "en": "PoS (QPOS) · Testnet",
-    "zh": "权益证明（QPOS）· 测试网"
+    "en": "Proof of Stake (PoS) · QPOS · Testnet",
+    "zh": "权益证明（PoS）· QPOS · 测试网"
    },
    "holder_can_use_today": {
     "en": "No holder transfer could be confirmed. The project's own node (chain ID 1668) has produced blocks since its genesis on 2026-09-07, but the 20 blocks sampled on 2026-11-28 held no transactions. The public testnet endpoints are down, and the project contradicts itself on whether the mainnet is live.",
@@ -12213,8 +12226,8 @@
     "none"
    ],
    "consensus": {
-    "en": "Expected Consensus (storage power)",
-    "zh": "预期共识（按存储算力）"
+    "en": "Proof of Storage · Expected Consensus",
+    "zh": "存储证明 · Expected Consensus"
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level: the documentation describes no post-quantum signature option.",
@@ -13008,8 +13021,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (Delivery and Bttc validators)",
-    "zh": "权益证明（Delivery 与 Bttc 验证者）"
+    "en": "Proof of Stake (PoS)",
+    "zh": "权益证明（PoS）"
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level: the documentation describes no post-quantum signature option.",
@@ -13854,8 +13867,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (staked GNO)",
-    "zh": "权益证明（质押 GNO）"
+    "en": "Proof of Stake (PoS)",
+    "zh": "权益证明（PoS）"
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level: the documentation describes no post-quantum signature option.",
@@ -14107,8 +14120,8 @@
     "family"
    ],
    "consensus": {
-    "en": "PoA (QBFT)",
-    "zh": "许可节点（QBFT）"
+    "en": "Proof of Authority (PoA) · QBFT",
+    "zh": "权威证明（PoA）· QBFT"
    },
    "holder_can_use_today": {
     "en": "Nothing documented for holders: the post-quantum claim covers node-to-node channels, and the node code is a Besu fork.",
@@ -14228,8 +14241,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (Avalanche L1 validators)",
-    "zh": "权益证明（Avalanche L1 验证者）"
+    "en": "Proof of Stake (PoS)",
+    "zh": "权益证明（PoS）"
    },
    "holder_can_use_today": {
     "en": "Accounts are EVM wallets and transactions use classical ECDSA signatures.",
@@ -14334,8 +14347,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (bonded nodes, CometBFT)",
-    "zh": "权益证明（节点绑定质押，CometBFT）"
+    "en": "Proof of Stake (PoS) · CometBFT",
+    "zh": "权益证明（PoS）· CometBFT"
    },
    "holder_can_use_today": {
     "en": "Classical signatures only. Cross-chain vaults are signed with a threshold signature scheme (TSS) over classical elliptic curves.",
@@ -14448,8 +14461,8 @@
     "none"
    ],
    "consensus": {
-    "en": "Hybrid PoW and PoS",
-    "zh": "PoW 与 PoS 混合"
+    "en": "Hybrid (PoW + PoS)",
+    "zh": "混合（PoW + PoS）"
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level: spending uses classical secp256k1 signatures.",
@@ -14718,8 +14731,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoW with a PoS finality chain",
-    "zh": "PoW，外加 PoS 终局链"
+    "en": "Hybrid (PoW + PoS)",
+    "zh": "混合（PoW + PoS）"
    },
    "holder_can_use_today": {
     "en": "Classical ECDSA signatures on both Core Space and eSpace accounts.",
@@ -14817,8 +14830,8 @@
     "none"
    ],
    "consensus": {
-    "en": "Rollup settling on Ethereum",
-    "zh": "在以太坊上结算的 Rollup"
+    "en": "Layer 2 rollup",
+    "zh": "二层 Rollup"
    },
    "holder_can_use_today": {
     "en": "Solana-style accounts with Ed25519 signatures.",
@@ -14923,7 +14936,7 @@
     "none"
    ],
    "consensus": {
-    "en": "Delegated PoS",
+    "en": "Delegated Proof of Stake (DPoS)",
     "zh": "委托权益证明（DPoS）"
    },
    "holder_can_use_today": {
@@ -15088,8 +15101,8 @@
     "none"
    ],
    "consensus": {
-    "en": "Proof of work (storage-based mining)",
-    "zh": "工作量证明（以存储为基础的挖矿）"
+    "en": "Proof of Storage",
+    "zh": "存储证明"
    },
    "holder_can_use_today": {
     "en": "Wallets sign with RSA by default; ECDSA (secp256k1) keys are also supported.",
@@ -15299,8 +15312,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (multi-level BFT)",
-    "zh": "权益证明（多层 BFT）"
+    "en": "Proof of Stake (PoS)",
+    "zh": "权益证明（PoS）"
    },
    "holder_can_use_today": {
     "en": "Classical elliptic-curve signatures on EVM-style accounts.",
@@ -15767,8 +15780,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (StableBFT, built on CometBFT; STABLE is staked by delegation)",
-    "zh": "权益证明（StableBFT，基于 CometBFT；STABLE 通过委托质押）"
+    "en": "Proof of Stake (PoS) · StableBFT",
+    "zh": "权益证明（PoS）· StableBFT"
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level: accounts are standard Ethereum key pairs, and the documentation describes no post-quantum signature option.",
@@ -15893,8 +15906,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (Tendermint BFT, Cosmos SDK; FET denom afet is staked)",
-    "zh": "权益证明（Tendermint BFT，Cosmos SDK；质押的是 afet 单位的 FET）"
+    "en": "Proof of Stake (PoS) · Tendermint",
+    "zh": "权益证明（PoS）· Tendermint"
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level: the documentation describes no post-quantum signature option, and mainnet validators sign with Ed25519.",
@@ -16013,8 +16026,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (validators and delegators stake KITE)",
-    "zh": "权益证明（验证人和委托人质押 KITE）"
+    "en": "Proof of Stake (PoS)",
+    "zh": "权益证明（PoS）"
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level: the documentation describes standard EVM wallets and no post-quantum signature option.",
@@ -16754,8 +16767,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "Not verified · Testnet",
-    "zh": "未核实 · 测试网"
+    "en": "Proof of Math (project's term) · Testnet",
+    "zh": "数学证明（项目自称）· 测试网"
    },
    "holder_can_use_today": {
     "en": "No mainnet yet. The node code is not public; the official SDK signs only with ML-DSA-44, and no on-chain transaction was checked.",
@@ -16904,8 +16917,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (staked RITUAL)",
-    "zh": "权益证明（质押 RITUAL）"
+    "en": "Proof of Stake (PoS)",
+    "zh": "权益证明（PoS）"
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level: the documentation describes no post-quantum signature option.",

@@ -31,6 +31,16 @@ Replace `CHAIN-ID` with the chain's `id` in [data/chains.json](data/chains.json)
 
 The earlier "Listed on Post-Quantum Blockchains" badge (`badges/listed.svg`) keeps working.
 
+## Wording
+
+Labels and names follow five rules, in English and Chinese alike. Words we have retired are listed in [data/retired-terms.json](data/retired-terms.json), and `scripts/validate.py` rejects them.
+
+1. **One word per concept**, with one Chinese term for each English one.
+2. **State the fact, not a verdict.** A label never claims more than its evidence: "No identified team", not "Decentralized".
+3. **Words in one set share one form.** Stage names are all nouns, not a mix of phrases and sentences.
+4. **Formal written Chinese**, without colloquial phrasing.
+5. **Use the industry's own term where one exists**: NIST's security category and deprecated, CoinGecko's Max supply, Proof of Stake (PoS). The brand term 抗量子 stays as it is.
+
 ## Pull requests
 
 For an issue or a pull request, please include:

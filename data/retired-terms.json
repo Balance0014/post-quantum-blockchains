@@ -610,6 +610,11 @@
    "term": "项目自研构造",
    "match": "contains",
    "now": "自研方案"
+  },
+  {
+   "term": "No public progress",
+   "match": "exact",
+   "now": "No public work"
   }
  ]
 }

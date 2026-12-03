@@ -16,7 +16,7 @@ REPO_SHORT, HANDLE, X_SHORT = 'github.com/Balance0014/post-quantum-blockchains',
 # The one credit line (from data version 0.6.0): every outlet carries the repository and the X handle.
 # scripts/credit_check.py fails the build's checks when an outlet lacks either.
 CREDIT_EN = f'Data: {SITE_EN} · {REPO_SHORT} · by {HANDLE} ({X_SHORT})'
-CREDIT_ZH = f'数据来源：{SITE_ZH} · {REPO_SHORT} · 作者 {HANDLE}（{X_SHORT}）'
+CREDIT_ZH = f'出处：{SITE_ZH} · {REPO_SHORT} · 作者 {HANDLE}（{X_SHORT}）'
 # the license block at the top of chains.json, sources.json and network.json, and in each chain's API file
 DATA_LICENSE = {
     'name': 'CC BY 4.0', 'url': 'https://creativecommons.org/licenses/by/4.0/',

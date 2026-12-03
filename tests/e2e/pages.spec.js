@@ -616,7 +616,7 @@ test.describe('Sharing and citing', () => {
     await pop.locator('.sp-cite > summary').click();
     await expect(pop.locator('.sp-cite pre')).toHaveCount(3);
     await expect(pop.locator('.sp-cite pre').nth(0)).toHaveText(lang === 'zh'
-      ? /^数据来源：抗量子区块链进度表（balance0014\.github\.io\/post-quantum-blockchains\/zh\/#fig-stages） · github\.com\/Balance0014\/post-quantum-blockchains · 作者 @balance0014（x\.com\/balance0014），最近核对 \S+，数据版本 v[\d.]+。$/
+      ? /^出处：抗量子区块链进度表（balance0014\.github\.io\/post-quantum-blockchains\/zh\/#fig-stages） · github\.com\/Balance0014\/post-quantum-blockchains · 作者 @balance0014（x\.com\/balance0014），最近核对 \S+，数据版本 v[\d.]+。$/
       : /^Data: Post-Quantum Blockchains \(balance0014\.github\.io\/post-quantum-blockchains\/#fig-stages\) · github\.com\/Balance0014\/post-quantum-blockchains · by @balance0014 \(x\.com\/balance0014\), last checked .+, data version v[\d.]+\.$/);
     await expect(pop.locator('.sp-cite pre').nth(1)).toHaveText(/^Zhao, B\. \(\d{4}\)\. Post-Quantum Blockchains \(data version v[\d.]+\) \[Data set\]\. Retrieved .+, from https:\/\//);
     await pop.locator('.sp-cite [data-shc]').nth(2).click();

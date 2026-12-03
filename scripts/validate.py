@@ -495,6 +495,21 @@ def validate_chains():
 # to the edge case that replaced them, not in the sitemap); no note data and no other page may come back under /notes/.
 NOTES_REDIRECT_PAGES={'notes/','notes/lattice-papers-2026-11-30/','zh/notes/','zh/notes/lattice-papers-2026-11-30/'}
 
+def consensus_errors(chains,econ):
+    """N (0.7.3): a chain's consensus as shown starts with the standard name of its category in data/token-economics.json,
+    optionally followed by " · " and an engine name (Proof of Stake (PoS) · CometBFT)."""
+    out=[]; voc=econ['vocab']['consensus']; cat={k:v['consensus'] for k,v in econ['chains'].items()}
+    for c in chains:
+        k=cat.get(c['id'])
+        if k is None:
+            out.append(f"{c['id']}: no consensus category in data/token-economics.json"); continue
+        for l in ('en','zh'):
+            lab=voc[k][l]; v=(c.get('consensus') or {}).get(l,'')
+            if not (v==lab or v.startswith(lab+' · ') or v.startswith(lab+'· ')):
+                out.append(f"{c['id']}: consensus {l} {v!r} does not start with its category {lab!r} ({k})")
+    return out
+
+
 def corrections_errors(chains,root=ROOT):
     """A corrections issue's "Now <date>" row must match the chain's latest milestone, so a later data change cannot leave it stale."""
     out=[]; latest={c['id']:(c.get('latest_step') or {}).get('date') for c in chains}
@@ -649,6 +664,8 @@ def validate():
     validate_chains()
     errs=corrections_errors(read('chains.json')['chains'])
     require(not errs,'Corrections out of date:\n  '+'\n  '.join(errs))
+    errs=consensus_errors(read('chains.json')['chains'],read('token-economics.json'))
+    require(not errs,'Consensus names (0.7.3 N):\n  '+'\n  '.join(errs))
     bad=wording_errors()
     require(not bad,'Wording (0.7.3):\n'+'\n'.join('  '+x for x in bad[:60]))
     bad=notes_errors()
