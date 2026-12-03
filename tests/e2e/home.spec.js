@@ -25,10 +25,11 @@ test.describe('Home', () => {
     await expect(page.locator('.entries .entry .en-n b')).toHaveCount(2);
     const hs = await page.locator('.entries .entry').evaluateAll((es) => es.map((e) => Math.round(e.getBoundingClientRect().height)));
     if (page.viewportSize().width > 640) expect(new Set(hs).size).toBe(1); // side by side they are one height; on a phone they stack
-    await expect(page.locator('.entries .en-nat .hot-c')).toHaveCount(8);
-    // newest launch first, as every dated list on the site is (12-03)
-    const yrs = await page.locator('.entries .en-nat .hot-c').evaluateAll((as) => as.map((a) => a.dataset.sn));
-    expect(yrs, 'native chains run newest launch first').toEqual([...yrs].sort().reverse());
+    // the native card (12-03): the eight most recently active native chains, most recent first, each with "N days ago · kind"
+    await expect(page.locator('.entries .en-nat .nat-a')).toHaveCount(8);
+    const act = await page.locator('.entries .en-nat .nat-w').evaluateAll((ws) => ws.map((w) => w.dataset.ago));
+    expect(act, 'most recently active first').toEqual([...act].sort().reverse());
+    for (const w of await page.locator('.entries .en-nat .nat-w').allTextContents()) expect(w).toMatch(/ · /);
     // the label counts the chains it names ("These 4:"), so it never reads as the whole mainnet count further down (12-03)
     const n = await page.locator('.hero .v-tags .v-tag').count();
     await expect(page.locator('.hero .v-tags .v-lead')).toHaveText(new RegExp(`^(These ${n}:|这 ${n} 条：)$`));
@@ -38,6 +39,16 @@ test.describe('Home', () => {
     await expect(page.locator('.kpis .kpi.talk a[href$="/attention/"]')).toHaveCount(1);
     await expect(page.locator('.kpis .kpi.talk a[href$="/x/"]')).toHaveCount(1);
     await expect(page.locator('.kpis .kpi.attk svg.spark')).toHaveCount(1);
+  });
+
+  test('The latest-progress strip: the three newest timeline events, newest first, each naming its chain, leading to /changes/', async ({ page }) => {
+    const li = page.locator('.lp-strip li');
+    await expect(li).toHaveCount(3);
+    const ev = await page.evaluate(() => window.PQ.recent3.map((e) => e.date));
+    expect(ev).toEqual([...ev].sort().reverse());
+    await expect(page.locator('.lp-strip li .lps-c[href*="/chains/"]')).toHaveCount(3);
+    await expect(page.locator('.lp-strip h2 a')).toHaveAttribute('href', /\/changes\/$/);
+    for (const t of await page.locator('.lp-strip .lps-t').all()) expect((await t.getAttribute('title')).startsWith((await t.textContent()).trim())).toBe(true);
   });
 
   test('The quantum-talk card\'s ⓘ shows its definition', async ({ page }) => {
@@ -130,9 +141,9 @@ test.describe('Home', () => {
   });
 
   /* every filter button, one test per filter group so each fits its time in every browser (WebKit on the test machine
-     takes about 3 s a click); the guard below fails if the page gains a group this list does not name. Consensus is a menu
-     since 12-03 (rule L), tested in "Consensus in the table" */
-  const FILTER_GROUPS = ['stage', 'cat', 'ss', 'fam', 'cov', 'mig', 'audit', 'net', 'netw', 'issue'];
+     takes about 3 s a click); the guard below fails if the page gains a group this list does not name. Consensus is a row of
+     options again since 12-03 (boss: the same as Category and Stage) */
+  const FILTER_GROUPS = ['stage', 'cat', 'cons', 'ss', 'fam', 'cov', 'mig', 'audit', 'net', 'netw', 'issue'];
   test('Filters: the per-group tests below cover every filter group on the page', async ({ page }) => {
     const ks = await page.locator('.fbtn[data-k]').evaluateAll((bs) => [...new Set(bs.map((b) => b.dataset.k))].sort());
     expect(ks).toEqual([...FILTER_GROUPS].sort());
@@ -824,13 +835,13 @@ test.describe('Consensus in the table', () => {
       await expect(sub).toBeVisible();
       await expect(sub).toContainText(/BTC · PoW · /);
       await expect(sub.locator('.term', { hasText: 'PoW' })).toHaveAttribute('data-def', /.+/);
-      // the menu is in the first filter rows, not under "More filters"
-      const sel = page.locator('.filters select.fsel[data-k="cons"]');
+      // the consensus options are in the first filter rows, not under "More filters" (a row of options since 12-03)
+      const sel = page.locator('.filters .fbtn[data-k="cons"][data-v="PoW"]');
       await expect(sel).toHaveCount(1);
       expect(await sel.evaluate((s) => !!s.closest('.moref'))).toBe(false);
       if (w >= 1000) {
         const n = await page.locator('tr.row').count();
-        await sel.selectOption('PoW');
+        await sel.click();
         await expect(page).toHaveURL(/cons=PoW|PoW/);
         expect(await page.locator('tr.row').count()).toBeLessThanOrEqual(n);
         await expect(page.locator('tr.row[data-id="bitcoin"]')).toBeVisible();

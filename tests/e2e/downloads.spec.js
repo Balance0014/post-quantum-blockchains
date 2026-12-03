@@ -38,6 +38,8 @@ async function reveal(page, el) {
   if (await el.isVisible()) return;
   const pop = await el.evaluate((n) => { const p = n.closest('.share-pop'); return p && p.hidden ? p.id : ''; });
   if (pop) {
+    // a reader closes the share menu that is open (on a phone a sheet over the page) before opening the next one
+    if (await page.locator('.share-pop:not([hidden])').count()) await page.keyboard.press('Escape');
     const sb = page.locator(`.share-b[aria-controls="${pop}"]`);
     // phones show some charts folded: open the chart first, as a reader taps its chevron
     if (!(await sb.isVisible())) { const mf = sb.locator('xpath=ancestor::figure[1]').locator('.mf-b[aria-expanded="false"]'); if (await mf.count()) await mf.click(); }

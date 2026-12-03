@@ -88,7 +88,7 @@ test.describe('Page head', () => {
     await page.fill('#check-q', 'eth');
     await expect(page.locator('#check-l')).toBeVisible();
     await page.goto(u('chains/bitcoin/'));
-    await page.locator('.answer .share-b').click();
+    await page.locator('.dhead .share-b').click();
     await expect(page.locator('#sh-chain')).toBeVisible();
     expect(await seen(), 'blocked after using the controls').toEqual([]);
   });

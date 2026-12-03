@@ -27,8 +27,8 @@ test.describe('Keyboard only', () => {
     expect(pathOf(page)).toMatch(/\/chains\/bitcoin\/$/);
     // 2. on the chain page, Tab to the Share button; Enter opens the menu
     await expect(page.locator('h1')).toBeVisible();
-    const b = page.locator('.answer .share-b');
-    await tabTo(page, '.answer .share-b');
+    const b = page.locator('.dhead .share-b');
+    await tabTo(page, '.dhead .share-b');
     await expect(b).toBeFocused();
     await page.keyboard.press('Enter');
     const pop = page.locator('#sh-chain');

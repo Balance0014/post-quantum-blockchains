@@ -87,7 +87,7 @@ test.describe('Chain pages', () => {
 
   test('The embed code sits in the Share menu, folded into one line that opens and closes', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));
-    await page.locator('.answer .share-b').click();
+    await page.locator('.dhead .share-b').click();
     const d = page.locator('#d-embed'), s = d.locator('summary');
     await expect(d).not.toHaveAttribute('open', '');
     await s.click(); await expect(d).toHaveAttribute('open', '');
@@ -104,7 +104,7 @@ test.describe('Chain pages', () => {
   test('Copy buttons copy the badge, card and credit code', async ({ page, u, browserName }) => {
     test.skip(browserName === 'webkit', 'WebKit does not let a page read the clipboard back; the buttons themselves are tested in Chromium and Firefox');
     await page.goto(u('chains/bitcoin/'));
-    await page.locator('.answer .share-b').click();
+    await page.locator('.dhead .share-b').click();
     await page.locator('#d-embed > summary').click();
     await copyButtons(page);
     expect(await clip(page)).toContain('chains/bitcoin/');
@@ -118,7 +118,7 @@ test.describe('Chain pages', () => {
 
   test('The badge and card images load', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));
-    await page.locator('.answer .share-b').click();
+    await page.locator('.dhead .share-b').click();
     await page.locator('#d-embed > summary').click();
     const imgs = page.locator('#d-embed img');
     await imgs.first().scrollIntoViewIfNeeded();
@@ -521,7 +521,7 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     const nm = page.locator('#tbody tr.row a.nm[title]').first();
     test.skip(!(await nm.count()), 'data/token-economics.json not published yet');
     expect((await nm.getAttribute('title')).length).toBeGreaterThan(2);
-    await expect(page.locator('.fsel[data-k="cons"]')).toBeAttached();
+    await expect(page.locator('.fbtn[data-k="cons"]').first()).toBeAttached();
     const hs = await page.locator('#tbody tr.row').evaluateAll((rs) => rs.slice(0, 8).map((r) => r.getBoundingClientRect().height));
     for (const h of hs) expect(h, 'a table row stays short').toBeLessThan(100);
   });
@@ -586,9 +586,9 @@ test.describe('404 page', () => {
 
 test.describe('Lists of X posts say each thing once', () => {
   for (const path of ['chains/bitcoin/', 'chains/ethereum/', 'x/']) {
-    test(`/${path}: "original post last checked" at most once per list, and a person's role once per run of their posts`, async ({ page, u, lang }) => {
+    test(`/${path}: "X post checked" at most once per list, and a person's role once per run of their posts`, async ({ page, u, lang }) => {
       await page.goto(u(path));
-      const word = lang === 'zh' ? '原帖最近核对' : 'original post last checked';
+      const word = lang === 'zh' ? 'X 帖核对' : 'X post checked'; // 12-03: each kind of date has its own name
       const r = await page.evaluate((word) => [...document.querySelectorAll('ol.xl')].map((ol) => {
         const box = ol.parentElement, n = (box.textContent.match(new RegExp(word, 'g')) || []).length;
         const li = [...ol.children].filter((x) => x.querySelector('.xh'));
@@ -607,7 +607,9 @@ test.describe('Chain page top card says each thing once', () => {
   for (const id of ['bitcoin', 'tron', 'algorand', 'raqcoin']) {
     test(`/chains/${id}/: one credit line, one verdict sentence, the long algorithm label only in its section`, async ({ page, u, lang }) => {
       await page.goto(u(`chains/${id}/`));
-      await expect(page.locator('.answer .crd'), 'credit line in the top card').toHaveCount(1);
+      // 12-03: the page's Share menu moved by the title; its foot holds the one credit line of the page
+      await expect(page.locator('main .crd'), 'one credit line on the page').toHaveCount(1);
+      await expect(page.locator('.dhead .share-pop .crd'), 'credit line in the page\'s Share menu').toHaveCount(1);
       // O8 (12-03): a faint site · @balance0014 mark at the foot of the card, so a screenshot keeps its source; it is not the credit line
       await expect(page.locator('.answer > .sc-mark')).toHaveText(/balance0014\.github\.io\/post-quantum-blockchains.*@balance0014/);
       const claim = (await page.locator('.answer .claim').innerText()).trim();
@@ -648,8 +650,8 @@ test.describe('Sharing and citing', () => {
     await pop.locator('.sp-cite > summary').click();
     await expect(pop.locator('.sp-cite pre')).toHaveCount(3);
     await expect(pop.locator('.sp-cite pre').nth(0)).toHaveText(lang === 'zh'
-      ? /^出处：抗量子区块链进度表（balance0014\.github\.io\/post-quantum-blockchains\/zh\/#fig-stages） · github\.com\/Balance0014\/post-quantum-blockchains · 作者 @balance0014（x\.com\/balance0014），最近核对 \S+，数据版本 v[\d.]+。$/
-      : /^Data: Post-Quantum Blockchains \(balance0014\.github\.io\/post-quantum-blockchains\/#fig-stages\) · github\.com\/Balance0014\/post-quantum-blockchains · by @balance0014 \(x\.com\/balance0014\), last checked .+, data version v[\d.]+\.$/);
+      ? /^出处：抗量子区块链进度表（balance0014\.github\.io\/post-quantum-blockchains\/zh\/#fig-stages） · github\.com\/Balance0014\/post-quantum-blockchains · 作者 @balance0014（x\.com\/balance0014），数据核对 \S+，数据版本 v[\d.]+。$/
+      : /^Data: Post-Quantum Blockchains \(balance0014\.github\.io\/post-quantum-blockchains\/#fig-stages\) · github\.com\/Balance0014\/post-quantum-blockchains · by @balance0014 \(x\.com\/balance0014\), data checked .+, data version v[\d.]+\.$/);
     await expect(pop.locator('.sp-cite pre').nth(1)).toHaveText(/^Zhao, B\. \(\d{4}\)\. Post-Quantum Blockchains \(data version v[\d.]+\) \[Data set\]\. Retrieved .+, from https:\/\//);
     await pop.locator('.sp-cite [data-shc]').nth(2).click();
     expect(await clip(page)).toMatch(/^@misc\{pqblockchains\d{4},\n  author = \{Zhao, Balance\},\n  title = \{Post-Quantum Blockchains\},/);
@@ -666,13 +668,13 @@ test.describe('Sharing and citing', () => {
     expect(og).toMatch(new RegExp(`/v/[\\d.]+/cards/bitcoin${lang === 'zh' ? '-zh' : ''}\\.png$`));
     expect((await request.get(local(og))).status()).toBe(200);
     await expect(page.locator('.share-b')).toHaveCount(1);
-    await page.locator('.answer .share-b').click();
+    await page.locator('.dhead .share-b').click();
     // no share card or image download; the embed section keeps its badge previews
-    await expect(page.locator('.answer .share-pop .sp-card, .answer .share-pop a[href$=".png"], .answer .share-pop a[href*="/cards/"]')).toHaveCount(0);
-    await expect(page.locator('.answer .share-pop img:not(.embx img)')).toHaveCount(0);
-    await expect(page.locator('.answer .share-pop [data-shu]')).toHaveAttribute('data-shu', new RegExp('post-quantum-blockchains/' + (lang === 'zh' ? 'zh/' : '') + 'chains/bitcoin/$'));
+    await expect(page.locator('.dhead .share-pop .sp-card, .dhead .share-pop a[href$=".png"], .dhead .share-pop a[href*="/cards/"]')).toHaveCount(0);
+    await expect(page.locator('.dhead .share-pop img:not(.embx img)')).toHaveCount(0);
+    await expect(page.locator('.dhead .share-pop [data-shu]')).toHaveAttribute('data-shu', new RegExp('post-quantum-blockchains/' + (lang === 'zh' ? 'zh/' : '') + 'chains/bitcoin/$'));
     await expect(page.locator('.answer > .crd, .answer .crd-row > .crd')).toHaveCount(0);
-    const crd = page.locator('.answer .share-pop .crd');
+    const crd = page.locator('.dhead .share-pop .crd');
     await expect(crd).toHaveCount(1);
     await expect(crd).toHaveText(new RegExp(`^balance0014\\.github\\.io/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}chains/bitcoin/ · @balance0014 · .*v[\\d.]+ · .*(\\d{4}-\\d\\d-\\d\\d|\\d{1,2} [A-Z][a-z]{2} \\d{4}) · .*v[\\d.]+-bitcoin$`));
     // the ID opens the original on /verify/
@@ -867,11 +869,28 @@ test.describe('Dates', () => {
       expect(text.match(re), `${p || 'home'}: ${(text.match(new RegExp(`.{0,40}${re.source}.{0,20}`)) || [''])[0]}`).toBeNull();
     }
   });
-  test('A chain page shows one "Last checked", whose ⓘ lists each part\'s own date', async ({ page, u }) => {
+  test('A chain page shows one "Data checked", whose ⓘ lists each part\'s own date', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));
     await expect(page.locator('main')).not.toContainText(/Network data checked|网络数据核对于|Sources checked|出处核对于/);
-    await expect(page.locator('.dhead .meta').getByText(/^(Last checked|最近核对)$/)).toHaveCount(1);
+    await expect(page.locator('.dhead .meta').getByText(/^(Data checked|数据核对)$/)).toHaveCount(1);
   });
+  // 12-03 (boss, review 11): every date on a chain page is named for what it is (data checked, corrected, X post checked, site
+  // check, supply data checked), and one name never carries two different dates on the same page
+  for (const id of ['bitcoin', 'ethereum', 'raqcoin', 'qrl']) {
+    test(`/chains/${id}/: one name, one date`, async ({ page, u, lang }) => {
+      await page.goto(u(`chains/${id}/`));
+      const t = await page.locator('main').evaluate((m) => m.innerText);
+      const NAMES = lang === 'zh' ? ['数据核对', 'X 帖核对', '本站核查', '供应数据核对', '最近核对'] : ['Data checked', 'X post checked', 'Site check', 'supply data checked', 'Last checked', 'last checked'];
+      const D = lang === 'zh' ? '(\\d{4}-\\d{2}-\\d{2})' : '(\\d{1,2} [A-Z][a-z]{2} \\d{4})';
+      const bad = [];
+      for (const n of NAMES) {
+        const ds = new Set([...t.matchAll(new RegExp(`(?<![\\w\\u4e00-\\u9fff])${n}[ :：]*${D}`, 'g'))].map((m) => m[1]));
+        if (ds.size > 1) bad.push(`${n}: ${[...ds].join(', ')}`);
+      }
+      expect(bad).toEqual([]);
+      expect(t, 'the old shared name is gone').not.toMatch(lang === 'zh' ? /最近核对/ : /[Ll]ast checked/);
+    });
+  }
 });
 
 // Rule I: a skip link, and text contrast on the chain-page timeline and the home table

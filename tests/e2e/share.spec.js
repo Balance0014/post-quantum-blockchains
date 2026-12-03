@@ -1,0 +1,114 @@
+// 12-03 batch (boss's own use), checked in both languages:
+//  - Sharing follows the mainstream pattern: every main page and every chain page has one "Share this page" button by its
+//    title; the menu offers X, Telegram, Reddit and LinkedIn first (each the platform's official share address carrying the
+//    page's canonical URL), then the link with its Copy button, then citation and data as secondary rows. A chart's menu shares
+//    the page URL plus the chart's #anchor.
+//  - /changes/ is "Latest milestones" (最新进展): stage changes first, then every chain's timeline events of the last 90 days,
+//    newest first, then the site's own corrections, folded.
+//  - /designers/: the other submissions are grouped by round with the day NIST announced it, newest first.
+//  - No "Updated" pill in the header and no data/method version label in the footer.
+const { test, expect } = require('./helpers');
+
+const NETS = [['x', 'https://x.com/intent/tweet?'], ['telegram', 'https://t.me/share/url?'], ['reddit', 'https://www.reddit.com/submit?'], ['linkedin', 'https://www.linkedin.com/sharing/share-offsite/?']];
+const MAIN = ['', 'x/', 'attention/', 'milestones/', 'official/', 'designers/', 'changes/', 'chains/bitcoin/'];
+
+// the menu's rows in order: platform row, then the link row, then everything else
+const rowOrder = (pop) => pop.evaluate((p) => [...p.children].map((r) => r.classList.contains('sp-net') ? 'net' : r.querySelector('[data-shu]') ? 'link' : 'other'));
+
+test.describe('Share this page', () => {
+  for (const p of MAIN) {
+    test(`/${p}: one "Share this page" button by the title; platforms first, then the canonical link`, async ({ page, u, lang }) => {
+      await page.goto(u(p));
+      const canon = await page.locator('link[rel="canonical"]').getAttribute('href');
+      const b = page.locator(p.startsWith('chains/') ? '.dhead .share-b' : 'h1 + .pg-share .share-b');
+      await expect(b).toHaveCount(1);
+      await expect(b).toHaveText(lang === 'zh' ? '分享这一页' : 'Share this page');
+      await b.click();
+      const pop = page.locator(`#${await b.getAttribute('aria-controls')}`);
+      await expect(pop).toBeVisible();
+      const order = await rowOrder(pop);
+      expect(order.slice(0, 2)).toEqual(['net', 'link']);
+      const nets = pop.locator('.sp-net a[data-net]');
+      expect(await nets.evaluateAll((a) => a.map((x) => x.dataset.net))).toEqual(NETS.map((n) => n[0]));
+      const og = await page.locator('meta[property="og:title"]').getAttribute('content');
+      for (const [k, base] of NETS) {
+        const href = await pop.locator(`a[data-net="${k}"]`).getAttribute('href');
+        expect(href.startsWith(base), `${k} uses its official share address`).toBe(true);
+        expect(new URL(href).searchParams.get('url'), `${k} carries the canonical URL`).toBe(canon);
+        if (k !== 'linkedin') expect(new URL(href).searchParams.get(k === 'reddit' ? 'title' : 'text'), `${k} carries the page title`).toBe(og);
+      }
+      await expect(pop.locator('[data-shu]')).toHaveAttribute('data-shu', canon);
+    });
+  }
+
+  test('A chart menu: platforms first, then the page URL with the chart anchor; citation and data below', async ({ page, u }) => {
+    await page.goto(u(''));
+    const fig = page.locator('figure.fig[id]').first();
+    const id = await fig.getAttribute('id');
+    const b = fig.locator('.share-b');
+    const fold = fig.locator('.mf-b[aria-expanded="false"]'); if (await fold.count() && await fold.isVisible()) await fold.click();
+    await b.click();
+    const pop = page.locator(`#${await b.getAttribute('aria-controls')}`);
+    const order = await rowOrder(pop);
+    expect(order.slice(0, 2)).toEqual(['net', 'link']);
+    const url = await pop.locator('[data-shu]').getAttribute('data-shu');
+    expect(url).toMatch(new RegExp(`/post-quantum-blockchains/(zh/)?#${id}$`));
+    expect(new URL(await pop.locator('a[data-net="x"]').getAttribute('href')).searchParams.get('url')).toBe(url);
+  });
+});
+
+test.describe('Latest milestones (/changes/)', () => {
+  test('Stage changes first, then the last 90 days of timeline events newest first, then the site corrections folded', async ({ page, u, lang }) => {
+    await page.goto(u('changes/'));
+    await expect(page.locator('h1')).toHaveText(lang === 'zh' ? '最新进展' : 'Latest milestones');
+    const rows = page.locator('.lp-tab tbody tr');
+    expect(await rows.count()).toBeGreaterThan(0);
+    const d = await rows.evaluateAll((r) => r.map((x) => x.dataset.d));
+    expect(d, 'newest first').toEqual([...d].sort().reverse());
+    const asof = new Date(d[0]); expect(Math.round((asof - new Date(d[d.length - 1])) / 864e5)).toBeLessThanOrEqual(90);
+    // every row: date, chain link, type tag, one line of text, and its source
+    for (const r of await rows.all()) { await expect(r.locator('.lp-c a')).toHaveCount(1); await expect(r.locator('.ttag')).toHaveCount(1); }
+    const pos = await page.evaluate(() => ['.rel, .rel-none', '.lp-tab', 'details.cr-all'].map((s) => { const e = document.querySelector(s); return e ? [...document.querySelectorAll('*')].indexOf(e) : -1; }));
+    expect(pos.every((x) => x >= 0)).toBe(true);
+    expect(pos, 'stage changes, then events, then corrections').toEqual([...pos].sort((a, b) => a - b));
+    await expect(page.locator('details.cr-all')).not.toHaveAttribute('open', '');
+    await expect(page.locator('details.cr-all > summary')).toHaveText(lang === 'zh' ? /^本站更正（\d+ 处）$/ : /^Site corrections \(\d+\)$/);
+    // the menus call it by the new name too
+    const nav = await page.evaluate(() => [...document.querySelectorAll('a[href]')].filter((a) => /\/changes\/$/.test(a.href)).map((a) => a.textContent.trim()));
+    expect(nav).toContain(lang === 'zh' ? '最新进展' : 'Latest milestones');
+  });
+});
+
+test.describe('Signature designers: rounds by date', () => {
+  test('Every other submission is grouped by round, each with its NIST date and source, newest first', async ({ page, u, lang }) => {
+    await page.goto(u('designers/'));
+    await expect(page.locator('#others')).toContainText(lang === 'zh' ? '新的在前' : 'newest first');
+    const d = await page.locator('details.dz-g[data-d]').evaluateAll((g) => g.map((x) => x.dataset.d));
+    expect(d.length).toBeGreaterThan(3);
+    expect(d).toEqual([...d].sort().reverse());
+    for (const g of await page.locator('details.dz-g[data-d]').all()) {
+      await expect(g.locator('summary .dz-d')).toHaveText(/\d/);
+      await expect(g.locator('.dz-gs a[href^="https://csrc.nist.gov/"]')).toHaveCount(1);
+    }
+  });
+
+  test('The search box is one clean field: the wrapper draws no border or fill, the input does', async ({ page, u }) => {
+    await page.goto(u('designers/'));
+    const s = await page.evaluate(() => { const w = getComputedStyle(document.querySelector('.dzq .search')), i = getComputedStyle(document.querySelector('#dzq-i'));
+      return { wb: w.borderTopWidth, wbg: w.backgroundColor, ib: i.borderTopWidth }; });
+    expect(s.wb).toBe('0px');
+    expect(s.wbg).toBe('rgba(0, 0, 0, 0)');
+    expect(parseFloat(s.ib)).toBeGreaterThan(0);
+  });
+});
+
+test.describe('No meta labels in the chrome', () => {
+  for (const p of ['', 'chains/bitcoin/', 'method/']) {
+    test(`/${p}: no "Updated" pill in the header, no version label in the footer`, async ({ page, u }) => {
+      await page.goto(u(p));
+      await expect(page.locator('#asof, .asof, .fver2')).toHaveCount(0);
+      // the bar itself (the folded "More" lists keep their link to each version's archive)
+      expect(await page.locator('footer.site .fbar').evaluate((b) => [...b.children].filter((x) => !x.matches('.fmore')).map((x) => x.textContent).join(' '))).not.toMatch(/v\d+\.\d+/);
+    });
+  }
+});

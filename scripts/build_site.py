@@ -370,7 +370,7 @@ TEXT = {
            'arch_title': 'Data version {v}: the charts as published',
            'vf_title': 'Check a chart or screenshot ID',
            'data_desc': 'Download the data, read it as a JSON API, embed a live badge or card for any chain, and see the license. CC BY 4.0: free to republish with credit.',
-           'changes_title': 'Weekly changes in post-quantum blockchains · Post-Quantum Blockchains',
+           'changes_title': 'Latest milestones in post-quantum blockchains · Post-Quantum Blockchains',
            'feed_title': 'Weekly changes in post-quantum blockchains',
            'feed_item': lambda a, b, n, m: f"{a} to {b}: {n} change{'' if n == 1 else 's'}, {'no stage changes' if m == 0 else str(m) + ' stage change' + ('' if m == 1 else 's')}",
            'changes_desc': 'What the weekly patrol found: new releases, proposal status changes, network status changes and stage changes, each with its source; and the facts we corrected, by chain.',
@@ -398,7 +398,7 @@ TEXT = {
            'arch_title': '数据版本 {v}：发布时的原版图',
            'vf_title': '核对图或截图的编号',
            'data_desc': '下载数据、按 JSON 接口读取、给任意一条链嵌入实时更新的徽章或卡片，以及授权说明。CC BY 4.0：注明出处即可转载。',
-           'changes_title': '每周变化 · 抗量子区块链进度表',
+           'changes_title': '最新进展 · 抗量子区块链进度表',
            'feed_title': '每周变化',
            'feed_item': lambda a, b, n, m: f"{a} 至 {b}：本期 {n} 条变化，{'没有链调整阶段' if m == 0 else f'{m} 条链调整了阶段'}",
            'changes_desc': '每周巡查发现的变化：新发布版本、提案状态、网络状态和阶段调整，每条都附出处；以及我们更正过的事实，按链列出。',
@@ -528,6 +528,48 @@ def load(rel, default=None):
     return json.loads(p.read_text(encoding='utf-8')) if p.exists() else default
 
 
+def link_label(u):
+    """A source link's words, in plain language, from the address itself (12-03: no raw long addresses as link text): a pull
+    request is "PR #33163" (the repository in its tooltip), an improvement proposal file is "BIP-360 text" (「BIP-360 正文」), a
+    code file is its name with the lines, a release its tag. Other addresses keep their short form."""
+    m = re.match(r'https?://(?:www\.)?([^/]+)(/[^?#]*)?(?:\?[^#]*)?(?:#(.*))?$', u)
+    if not m:
+        return short_url(u)
+    hst, path, frag = m.group(1).lower(), m.group(2) or '', m.group(3) or ''
+    parts = [x for x in path.split('/') if x]
+    both = lambda en, zh=None: {'en': en, 'zh': zh or en}
+    prop = lambda f: re.match(r'(bip|eip|cip|sip|tip|zip|nep|aip|chip|xls|sep|pip|kip|mip)-?0*(\d+)\b', f, re.I)
+    if hst == 'github.com' and len(parts) >= 2:
+        # the kind and number; the repository goes in the link's tooltip (a repository name repeated across a page's
+        # sources read as noise, 12-03). A folder keeps its path, which is what it is.
+        r, rest = f'{parts[0]}/{parts[1]}', parts[2:]
+        gh = lambda en, zh=None, t=None: {'en': en, 'zh': zh or en, 'title': t or r}
+        if len(rest) >= 2 and rest[0] == 'pull':
+            return gh(f'PR #{rest[1]}')
+        if len(rest) >= 2 and rest[0] == 'issues':
+            return gh(f'Issue #{rest[1]}', f'议题 #{rest[1]}')
+        if len(rest) >= 2 and rest[0] == 'commit':
+            return gh(f'Commit {rest[1][:7]}', '提交记录', f'{r}@{rest[1][:7]}')
+        if len(rest) >= 3 and rest[:2] == ['releases', 'tag']:
+            return gh(f'Release {rest[2]}', f'发布版 {rest[2]}')
+        if len(rest) >= 3 and rest[0] == 'tree':
+            return both(f'github.com/{r}/{"/".join(rest[2:])}')
+        if len(rest) >= 3 and rest[0] == 'blob':
+            f = rest[-1]
+            p = prop(f)
+            if p:
+                return both(f'{p.group(1).upper()}-{p.group(2)} text', f'{p.group(1).upper()}-{p.group(2)} 正文')
+            ln = re.match(r'L(\d+)(?:-L(\d+))?$', frag)
+            if ln:
+                span = ln.group(1) + (f'–{ln.group(2)}' if ln.group(2) else '')
+                return gh(f'{f}, line{"s" if ln.group(2) else ""} {span}', f'{f} 行 {span}')
+            return gh(f)
+    if hst == 'eips.ethereum.org' and parts and prop(parts[-1]):
+        p = prop(parts[-1])
+        return both(f'EIP-{p.group(2)}')
+    return short_url(u)
+
+
 def short_url(u, n=72):
     s = re.sub(r'^https?://(www\.)?', '', u).rstrip('/')
     return s if len(s) <= n else s[:n // 2 - 1] + '…' + s[-(n // 2 - 1):]
@@ -642,15 +684,15 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
     srcs = []
     for s in c.get('sources') or []:
         u = s if isinstance(s, str) else s['url']
-        srcs.append({'url': u, 'label': short_url(u)})
+        srcs.append({'url': u, 'label': link_label(u)})
     if c.get('projects_id'):
         p = projects.get(c['projects_id'])
         for sid in (p or {}).get('sources', []):
             s = sources[sid]
-            srcs.append({'url': s['url'], 'label': short_url(s['url']),
+            srcs.append({'url': s['url'], 'label': link_label(s['url']),
                          'kind': {'en': s['source_type'], 'zh': KIND_ZH[s['source_type']]}})
     for s in c.get('extra_sources') or []:
-        srcs.append({'url': s['url'], 'label': short_url(s['url'])})
+        srcs.append({'url': s['url'], 'label': link_label(s['url'])})
     # a source listed twice (a row moved into the evidence that was already cited) is shown once, with the label it had first
     seen_u = set()
     srcs = [s for s in srcs if not (s['url'] in seen_u or seen_u.add(s['url']))]
@@ -1759,6 +1801,29 @@ def page_lastmod(v, checked):
     return max([checked, v['reviewed']] + [t['checked'] for t in v['x_talk']] + ([v['econ']['checked']] if v.get('econ') else []))
 
 
+def native_activity(views, checked, n=8):
+    """The latest activity of each post-quantum native chain, newest first: the newest of its latest dated timeline event, its
+    latest post on X by the project's official account, and its latest code release or commit (from the weekly network check).
+    On the same day an event outranks a post, a post a release, a release a commit. Only dates up to the check date count."""
+    rank = {'tl': 0, 'x': 1, 'rel': 2, 'commit': 3}
+    out = []
+    for v in views:
+        if v['category'] != 'native':
+            continue
+        cand = [(m['date'], 'tl') for m in v['timeline'] if m.get('date') and len(m['date']) == 10 and m['date'] <= checked]
+        cand += [(t['date'], 'x') for t in v['x_talk'] if t.get('role') == 'official' and t['date'] <= checked]
+        code = (v['net'] or {}).get('code') or {}
+        if code.get('rel_date') and code['rel_date'][:10] <= checked:
+            cand.append((code['rel_date'][:10], 'rel'))
+        if code.get('last') and code['last'][:10] <= checked:
+            cand.append((code['last'][:10], 'commit'))
+        if not cand:
+            continue
+        d, k = max(cand, key=lambda x: (x[0], -rank[x[1]]))
+        out.append({'id': v['id'], 'en': v['name'], 'zh': v['zh_name'] or v['name'], 'date': d, 'kind': k, 'live': (v['net'] or {}).get('status') in ('ok', 'quiet')})
+    return sorted(out, key=lambda x: (x['date'], x['id']), reverse=True)[:n]
+
+
 def headline(views, checked):
     """The three figures on the home page, counted once: the website's cards and the README summaries both read them."""
     top = [v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade']
@@ -1775,6 +1840,8 @@ def headline(views, checked):
             'native_list': sorted([dict(nm(v), id=v['id'], date=v['since']['date']) for v in sorted((v for v in views if v['category'] == 'native' and v['since']),
                                                                                                     key=lambda v: (v['rank'] or 9999, v['since']['date']))[:8]],
                                   key=lambda x: x['date'], reverse=True),
+            # the home card of native chains (12-03): the eight most recently active, newest first, each with its latest activity
+            'native_act': native_activity(views, checked),
             'all': len(views), 'use': len(use), 'default': default, 'optin': len(use) - default, 'x': x_stats(views, checked)[0],
             # for "How the home page numbers are counted" on the method page
             'big': [dict(nm(v), stage=v['stage']) for v in sorted((v for v in top if v['rank'] <= 2), key=lambda v: v['rank'])],
@@ -1782,6 +1849,14 @@ def headline(views, checked):
             'not_nat': [nm(v) for v in use if v['stage'] == 5 and not (v['mig'] and v['mig']['value'] == 'native')],
             # and the other way round: migration-native chains that are not on mainnet yet, so not counted as default
             'nat_extra': [nm(v) for v in views if v['stage'] != 5 and v['category'] == 'pre_mainnet' and v['mig'] and v['mig']['value'] == 'native']}
+
+
+def recent_events(views, upto, days=90):
+    """Latest milestones: every chain's dated timeline events in the last `days` days to `upto`, newest first (the chain pages' records)."""
+    lo = (date.fromisoformat(upto) - timedelta(days=days)).isoformat()
+    out = [{'id': v['id'], 'date': t['date'], 'type': t['type'], 'en': t['en'], 'zh': t.get('zh'), 'url': t.get('url'), 'np': t.get('np')}
+           for v in views for t in v['timeline'] if t.get('date') and len(t['date']) == 10 and lo < t['date'] <= upto]
+    return sorted(out, key=lambda x: (x['date'], x['id']), reverse=True)
 
 
 def release_diff(views, release, hist):
@@ -1845,6 +1920,7 @@ def main():
     hist = load('data/stage-history.json')
     method_versions = hist['method']
     rel = release_diff(views, release, hist)
+    recent = recent_events(views, release['date'])
     asof = data_as_of(views, checked)
     # One example chain per stage for the stage table: the highest-ranked coin at that stage, else the first listed.
     examples = []
@@ -1884,7 +1960,7 @@ def main():
                   'extra': {'milestones': True, 'designers': bool(people), 'official': bool(tl), 'verify': bool(archs), 'attention': bool(att),
                             'pages': [{'slug': d['slug'], 'group': d['group'], 'foot': d.get('foot', ''), 'nav': page_text(d['nav'], lang)} for d in tpages]}, 'econ_vocab': econ_vocab,
                   'gloss': [{'t': x['term'][lang], 'd': x['def'][lang], 'm': x['match'][lang]} for x in gloss]}
-        home = dict(common, page='home', xs=xs, head=head, att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views])
+        home = dict(common, page='home', xs=xs, head=head, recent3=[e for e in recent if not e['np']][:3], att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views])
         ld = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': t['brand'],
               'description': t['home_desc'].format(n=len(views)), 'url': ORIGIN + path_for(lang, ''),
               'inLanguage': 'zh-Hans' if lang == 'zh' else 'en', 'isAccessibleForFree': True, 'license': embeds.DATA_LICENSE['url'],
@@ -1962,7 +2038,7 @@ def main():
         # the weekly page always exists (with its RSS feed); before the first issue it says so
         since = changes[0]['range']['from'] if changes and 'range' in changes[0] else None
         xnew = sorted(({**t, 'chain': v['id']} for v in views for t in v['x_talk'] if t['date'] >= since), key=lambda t: t['date'], reverse=True) if since else []
-        pages.append((lang, 'changes/', dict(common, page='changes', chains=[], changes=changes, names=names, xnew=xnew, origin=ORIGIN, rel=rel,
+        pages.append((lang, 'changes/', dict(common, page='changes', chains=[], changes=changes, names=names, xnew=xnew, origin=ORIGIN, rel=rel, recent=recent,
                                              feed=path_for(lang, 'changes/') + 'feed.xml'),
                       t['changes_title'], t['changes_desc'], None))
         # every issue also has its own address (/changes/YYYY-MM-DD/), so an old issue stays findable; the feed links there
@@ -2089,7 +2165,7 @@ def main():
             'other_lang_label': t['other_lang_label'], 'skip': esc(t['skip']), 'repo': REPO, 'gh': esc(t['gh']), 'check': esc(t['check']), 'menu': esc(t['menu']),
             'logo': LOGO_SVG, 'theme_label': esc(t['theme']),
             'feed': ORIGIN + path_for(lang, 'changes/') + 'feed.xml', 'feed_title': esc(t['feed_title']),
-            'nav': r['nav'], 'mnav': r['mnav'], 'app': r['app'], 'foot': r['foot'], 'asof': r['asof'], 'data': script_json(d),
+            'nav': r['nav'], 'mnav': r['mnav'], 'app': r['app'], 'foot': r['foot'],  'data': script_json(d),
             'jsonld': f'<script type="application/ld+json">{script_json(ld)}</script>' if ld else '',
             'analytics': CF_BEACON if args.analytics else '',
             'og_type': 'article' if d['page'] == 'chain' else 'website', 'og_image': ORIGIN + base + fill_img,
