@@ -1,0 +1,302 @@
+{
+ "about": "Official post-quantum migration deadlines by country or region, for the deadline ladder on /official/. Only milestones whose quote was checked word for word against the original (verified: true) are kept here; kind is start, deprecated, complete or disallow. Shape: jurisdictions[].milestones[] with year, date_if_exact (YYYY-MM-DD or null), kind, what_en, what_zh, body, doc_title, url, quote, verified.",
+ "checked_at": "2026-12-02",
+ "jurisdictions": [
+  {
+   "id": "us-nist",
+   "name_en": "United States (NIST)",
+   "name_zh": "美国（NIST）",
+   "milestones": [
+    {
+     "year": 2030,
+     "date_if_exact": null,
+     "kind": "deprecated",
+     "what_en": "After 2030, NIST no longer recommends any quantum-vulnerable digital signature (ECDSA, EdDSA, RSA); they still work but are discouraged.",
+     "what_zh": "2030 年后 NIST 不再推荐所有易受量子攻击的签名（ECDSA、EdDSA、RSA）：仍可用，但不鼓励。",
+     "body": "NIST",
+     "doc_title": "NIST IR 8547 (Final), Transition to Post-Quantum Cryptography Standards, Oct 2026",
+     "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+     "quote": "NIST will instead deprecate all quantum-vulnerable digital signature algorithms after 2030 and disallow their use under NIST standards and guidelines after 2035.",
+     "verified": true
+    },
+    {
+     "year": 2035,
+     "date_if_exact": null,
+     "kind": "disallow",
+     "what_en": "NIST disallows quantum-vulnerable signatures under its standards after 2035.",
+     "what_zh": "2035 年后 NIST 标准下禁用易受量子攻击的签名。",
+     "body": "NIST",
+     "doc_title": "NIST IR 8547 (Final), Oct 2026",
+     "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+     "quote": "disallow their use under NIST standards and guidelines after 2035",
+     "verified": true
+    },
+    {
+     "year": 2031,
+     "date_if_exact": "2031-12-31",
+     "kind": "complete",
+     "what_en": "US federal high-value and high-impact systems must use PQC digital signatures by Dec 31, 2031 (key establishment: Dec 31, 2030).",
+     "what_zh": "美国联邦高价值/高影响系统须在 2031-12-31 前改用抗量子签名（密钥建立：2030-12-31）。",
+     "body": "NIST IR 8547 citing EO 14412 / OMB M-26-15",
+     "doc_title": "EO 14412, cited in NIST IR 8547 §4",
+     "doc_title_zh": "EO 14412，见 NIST IR 8547 §4 引用",
+     "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+     "quote": "must adopt post-quantum cryptography for key establishment by December 31, 2030, and for digital signatures by December 31, 2031.",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "us-nsa",
+   "name_en": "United States (NSA, national security systems)",
+   "name_zh": "美国（NSA，国家安全系统）",
+   "scope_note_en": "CNSA 2.0 binds US national security systems (NSS), their owners, operators and vendors; not the public.",
+   "scope_note_zh": "CNSA 2.0 约束美国国家安全系统（NSS）及其所有者、运营方和供应商，不约束公众；时间表是 NSA「预期」的。",
+   "milestones": [
+    {
+     "year": 2030,
+     "date_if_exact": null,
+     "kind": "complete",
+     "what_en": "Software and firmware signing: US national security systems (NSS) to use CNSA 2.0 exclusively by 2030.",
+     "what_zh": "软件和固件签名：美国国家安全系统（NSS）2030 年前只用 CNSA 2.0。",
+     "body": "NSA",
+     "doc_title": "NSA Cybersecurity Advisory: Commercial National Security Algorithm Suite 2.0 (PP-22-1338; page header reads Ver. 1.0, Sep 2022), section 'Other requirements for NSS'",
+     "url": "https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF",
+     "quote": "Software and firmware signing: begin transitioning immediately, support and prefer CNSA 2.0 by 2025, and exclusively use CNSA 2.0 by 2030.",
+     "verified": true
+    },
+    {
+     "year": 2035,
+     "date_if_exact": null,
+     "kind": "complete",
+     "what_en": "NSA expects the whole transition to quantum-resistant algorithms for US national security systems to be complete by 2035 (in line with NSM-10).",
+     "what_zh": "NSA 预期美国国家安全系统整体迁移到抗量子算法在 2035 年前完成（对齐 NSM-10）。",
+     "body": "NSA",
+     "doc_title": "NSA Cybersecurity Advisory: Commercial National Security Algorithm Suite 2.0 (PP-22-1338; page header reads Ver. 1.0, Sep 2022), section 'Other requirements for NSS', section 'Timing'",
+     "url": "https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF",
+     "quote": "NSA expects the transition to QR algorithms for NSS to be complete by 2035 in line with NSM-10.",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "eu",
+   "name_en": "European Union (NIS Cooperation Group roadmap)",
+   "name_zh": "欧盟（NIS 合作小组路线图）",
+   "milestones": [
+    {
+     "year": 2026,
+     "date_if_exact": "2026-12-31",
+     "kind": "start",
+     "what_en": "All Member States start transitioning to PQC by end of 2026.",
+     "what_zh": "成员国 2026 年底前启动迁移。",
+     "body": "European Commission / NIS Cooperation Group",
+     "doc_title": "EU reinforces its cybersecurity with post-quantum cryptography (23 June 2025)",
+     "url": "https://digital-strategy.ec.europa.eu/en/news/eu-reinforces-its-cybersecurity-post-quantum-cryptography",
+     "quote": "All Member States should start transitioning to post-quantum cryptography by the end of 2026.",
+     "verified": true
+    },
+    {
+     "year": 2030,
+     "date_if_exact": "2030-12-31",
+     "kind": "complete",
+     "what_en": "Critical infrastructure transitioned no later than end of 2030.",
+     "what_zh": "关键基础设施最迟 2030 年底前完成迁移。",
+     "body": "European Commission / NIS Cooperation Group",
+     "doc_title": "same",
+     "url": "https://digital-strategy.ec.europa.eu/en/news/eu-reinforces-its-cybersecurity-post-quantum-cryptography",
+     "quote": "the protection of critical infrastructures should be transitioned to PQC as soon as possible, no later than by the end of 2030.",
+     "verified": true
+    },
+    {
+     "year": 2035,
+     "date_if_exact": "2035-12-31",
+     "kind": "complete",
+     "what_en": "By 31 Dec 2035: medium-risk use cases completed; low-risk use cases completed as much as feasible (not every system).",
+     "what_zh": "2035-12-31 前：中风险场景完成迁移；低风险场景「尽可能」完成（不是所有系统）。",
+     "body": "EU PQC Workstream / NIS Cooperation Group",
+     "doc_title": "A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography, Part 1, v1.1, EU PQC Workstream (NIS Cooperation Group), 11 June 2025",
+     "url": "https://ec.europa.eu/newsroom/dae/redirection/document/117507",
+     "quote": "By 2035, the transition should be completed for as many systems as practically feasible.",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "uk",
+   "name_en": "United Kingdom (NCSC)",
+   "name_zh": "英国（NCSC）",
+   "milestones": [
+    {
+     "year": 2028,
+     "date_if_exact": null,
+     "kind": "start",
+     "what_en": "Full discovery of cryptography in use and an initial migration plan.",
+     "what_zh": "盘点全部在用密码并做出初步迁移计划。",
+     "body": "UK NCSC",
+     "doc_title": "Timelines for migration to post-quantum cryptography (published 20 Mar 2025)",
+     "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+     "quote": "Carry out a full discovery exercise",
+     "verified": true
+    },
+    {
+     "year": 2031,
+     "date_if_exact": null,
+     "kind": "complete",
+     "what_en": "Early, highest-priority migration done.",
+     "what_zh": "最优先的迁移完成。",
+     "body": "UK NCSC",
+     "doc_title": "same",
+     "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+     "quote": "Carry out your early, highest-priority PQC migration activities",
+     "verified": true
+    },
+    {
+     "year": 2035,
+     "date_if_exact": null,
+     "kind": "complete",
+     "what_en": "All systems, services and products migrated.",
+     "what_zh": "所有系统、服务和产品完成迁移。",
+     "body": "UK NCSC",
+     "doc_title": "same",
+     "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+     "quote": "Complete migration to PQC of all your systems, services and products",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "canada",
+   "name_en": "Canada (Cyber Centre, federal government)",
+   "name_zh": "加拿大（网络安全中心，联邦政府）",
+   "milestones": [
+    {
+     "year": 2026,
+     "date_if_exact": null,
+     "kind": "start",
+     "what_en": "From April 2026 departments have an initial PQC migration plan and report progress yearly.",
+     "what_zh": "2026 年 4 月起各部门须有初步迁移计划并每年汇报进度。",
+     "body": "Canadian Centre for Cyber Security",
+     "doc_title": "Roadmap for the migration to post-quantum cryptography for the Government of Canada (ITSM.40.001), June 2025",
+     "url": "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001",
+     "quote": "Develop an initial departmental PQC migration plan",
+     "verified": true
+    },
+    {
+     "year": 2031,
+     "date_if_exact": null,
+     "kind": "complete",
+     "what_en": "High-priority systems fully migrated by end of 2031.",
+     "what_zh": "高优先级系统 2031 年底前迁完。",
+     "body": "Canadian Centre for Cyber Security",
+     "doc_title": "same",
+     "url": "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001",
+     "quote": "Completion of PQC migration of high priority systems",
+     "verified": true
+    },
+    {
+     "year": 2035,
+     "date_if_exact": null,
+     "kind": "complete",
+     "what_en": "All remaining systems migrated by end of 2035.",
+     "what_zh": "其余系统 2035 年底前迁完。",
+     "body": "Canadian Centre for Cyber Security",
+     "doc_title": "same",
+     "url": "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001",
+     "quote": "Completion of PQC migration of remaining systems",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "germany",
+   "name_en": "Germany + 17 EU states (BSI statement)",
+   "name_zh": "德国 + 17 个欧盟成员国（BSI 声明）",
+   "note": "Oct 2026 German national migration guideline reported by secondary media only; not fetched from primary.",
+   "milestones": [
+    {
+     "year": 2030,
+     "date_if_exact": null,
+     "kind": "complete",
+     "what_en": "Most sensitive use-cases protected by end of 2030 at the latest.",
+     "what_zh": "最敏感场景最迟 2030 年底前受保护。",
+     "body": "BSI and 17 other EU member states",
+     "doc_title": "BSI and partners from 17 other EU member states demand transition to Post-Quantum Cryptography (27 Nov 2024)",
+     "url": "https://www.bsi.bund.de/EN/Service-Navi/Presse/Pressemitteilungen/Presse2024/241127_Post-Quantum_Cryptography.html",
+     "quote": "the most sensitive use-cases should be protected against these attacks as soon as possible, latest by the end of 2030.",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "australia",
+   "name_en": "Australia (ASD / ISM)",
+   "name_zh": "澳大利亚（ASD / ISM）",
+   "scope_note_en": "Planning page is ASD recommendation; ISM governs Australian government systems.",
+   "scope_note_zh": "规划页是 ASD 的建议；ISM 管辖澳大利亚政府系统。",
+   "milestones": [
+    {
+     "year": 2026,
+     "date_if_exact": "2026-12-31",
+     "kind": "start",
+     "what_en": "ASD recommends organizations have a refined PQC transition plan by end of 2026.",
+     "what_zh": "ASD 建议各机构 2026 年底前有细化的抗量子迁移计划。",
+     "body": "Australian Signals Directorate (ACSC)",
+     "doc_title": "ASD: Planning for post-quantum cryptography (last updated 22 Sep 2025)",
+     "url": "https://www.cyber.gov.au/publication/planning-for-post-quantum-cryptography",
+     "quote": "By end of 2026: Organisations should have a refined plan for their transition to PQC.",
+     "verified": true
+    },
+    {
+     "year": 2030,
+     "date_if_exact": null,
+     "kind": "disallow",
+     "what_en": "Under the ISM, RSA will not be approved beyond 2030 for Australian government systems that follow the ISM (same wording for DH, ECDH and ECDSA).",
+     "what_zh": "按 ISM，遵循 ISM 的澳大利亚政府系统在 2030 年后不再批准使用 RSA（DH、ECDH、ECDSA 同样表述）。",
+     "body": "Australian Signals Directorate (ACSC)",
+     "doc_title": "ASD Information Security Manual (ISM), Guidelines for cryptography (web edition titled 'Information security manual (September 2026)')",
+     "url": "https://www.cyber.gov.au/ism/latest/guidelines-for-cryptography",
+     "quote": "Taking into account projected technological advances in quantum computing, RSA will not be approved beyond 2030.",
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "ir8547": {
+  "status": "FINAL, published October 2026 (document history: 10/27/26). The Initial Public Draft (12 Nov 2024) is marked 'Obsoleted on October 27, 2026 by IR 8547' (obsoleted, not withdrawn).",
+  "current_url": "https://csrc.nist.gov/pubs/ir/8547/final",
+  "pdf_url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+  "table2_rows": [
+   {
+    "algorithm": "ECDSA",
+    "parameters": "≥ 112 bits of classical security strength",
+    "rule": "Deprecated after 2030, Disallowed after 2035"
+   },
+   {
+    "algorithm": "EdDSA",
+    "parameters": "≥ 128 bits of classical security strength",
+    "rule": "Deprecated after 2030, Disallowed after 2035"
+   },
+   {
+    "algorithm": "RSA",
+    "parameters": "≥ 112 bits of classical security strength",
+    "rule": "Deprecated after 2030, Disallowed after 2035"
+   }
+  ],
+  "table_quote": "ECDSA [FIPS186] ≥ 112 bits of classical security strength Deprecated after 2030 Disallowed after 2035",
+  "text_quote": "NIST will instead deprecate all quantum-vulnerable digital signature algorithms after 2030 and disallow their use under NIST standards and guidelines after 2035.",
+  "split_112_vs_128": "In the FINAL there is no 112/128 split: all rows are deprecated after 2030 and disallowed after 2035. Final says NIST dropped the older plan to disallow 112-bit public-key at 1 Jan 2031. Draft (2024) split by strength; draft text not re-fetched today (only its status page), so the draft's exact split was not re-checked that day.",
+  "secp256k1": "Bitcoin/Ethereum secp256k1 (~128-bit) is ECDSA with ≥112-bit strength: deprecated after 2030, disallowed after 2035 (the '≥' covers 128). Document does not name secp256k1. Bitcoin Taproot Schnorr is not EdDSA but is equally quantum-vulnerable (inference, not in doc).",
+  "caveat": "Binds US federal use of NIST standards, not Bitcoin/Ethereum. Federal HVAs must move signatures by 2031-12-31 (EO 14412).",
+  "verified": true
+ },
+ "not_covered": [
+  "France ANSSI",
+  "Netherlands",
+  "Japan",
+  "South Korea",
+  "Singapore MAS",
+  "China",
+  "Germany Oct 2026 guideline primary text"
+ ]
+}

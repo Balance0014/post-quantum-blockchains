@@ -1,0 +1,63 @@
+{
+ "schema": "post-quantum-blockchains/chain@1",
+ "version": "0.7.3",
+ "data_checked": "2026-12-02",
+ "id": "xrp-ledger",
+ "name": "XRP Ledger",
+ "zh_name": "瑞波币",
+ "ticker": "XRP",
+ "stage": 1,
+ "stage_name": {
+  "en": "Research",
+  "zh": "研究"
+ },
+ "category": "needs_upgrade",
+ "group": "top",
+ "market_cap_rank": 6,
+ "algorithm": {
+  "en": "ML-DSA (experimental branch)",
+  "zh": "ML-DSA（实验分支）"
+ },
+ "schemes": [
+  {
+   "scheme": "mldsa",
+   "status": "std"
+  }
+ ],
+ "coverage": "none",
+ "migration": null,
+ "audit": null,
+ "post_quantum_mainnet_since": null,
+ "basis": {
+  "en": "Ripple has published a post-quantum roadmap, and a Dilithium key type is merged only into rippled's experimental alphanet branch, not into a release.",
+  "zh": "Ripple 发布了抗量子路线图；Dilithium 密钥类型只合并进 rippled 的实验分支 alphanet，没有进入正式版本。"
+ },
+ "basis_source": "https://github.com/XRPLF/rippled/commit/97d1770e895f616bde3470318c41d0c01d0f5688",
+ "last_reviewed": "2026-11-27",
+ "page": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/chains/xrp-ledger/",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/zh/chains/xrp-ledger/"
+ },
+ "badge": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/xrp-ledger.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/zh/xrp-ledger.svg"
+ },
+ "card": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/card/xrp-ledger.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/card/zh/xrp-ledger.svg"
+ },
+ "attribution": {
+  "text": "Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)",
+  "text_zh": "出处：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014）",
+  "site": "https://balance0014.github.io/post-quantum-blockchains/",
+  "repo": "https://github.com/Balance0014/post-quantum-blockchains",
+  "author": "https://x.com/balance0014",
+  "handle": "@balance0014"
+ },
+ "license": {
+  "name": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "commercial_use": "Allowed, with the attribution (CC BY 4.0).",
+  "terms": "https://github.com/Balance0014/post-quantum-blockchains/blob/main/LICENSE"
+ }
+}

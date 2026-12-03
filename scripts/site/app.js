@@ -1526,8 +1526,8 @@ function buildShots() {
     const c = f.cloneNode(true);
     c.classList.remove("mf", "open"); c.classList.add("in");
     /* a line that asks the reader to click means nothing on an image */
+    c.querySelectorAll(".fig-t > :not(h2):not(h3), .am-more, .qcta, .anchor, .mf-b, .term.i").forEach((e) => e.remove()); /* the ⓘ buttons too, before the text below is rewritten (or their "?" stays as text) */
     c.querySelectorAll(".fig-h > p").forEach((p) => { p.textContent = p.textContent.replace(/\s*(Select a stage to filter the table\.|点选阶段可筛选下方表格。)$/, ""); });
-    c.querySelectorAll(".fig-t > :not(h2):not(h3), .am-more, .qcta, .anchor, .mf-b, .term.i").forEach((e) => e.remove()); /* the ⓘ buttons too: an image cannot open them */
     c.querySelectorAll(".ov-nat").forEach((e) => { e.textContent = e.textContent.replace(/\s*(Show them|点这里查看)\s*→?\s*$/, ""); });
     c.querySelectorAll('[aria-hidden="true"]').forEach((e) => { if (/^[→↗]$/.test(e.textContent.trim())) e.remove(); });
     c.querySelectorAll(".amap").forEach((e) => e.classList.add("open"));
@@ -1544,6 +1544,7 @@ function buildShots() {
   }).join("");
   document.getElementById("app").innerHTML = `<div class="shots">${charts}${cards}</div>`;
   document.querySelectorAll(".shots .nic").forEach((e) => { e.textContent = e.dataset.l; e.classList.add("txt"); }); /* drawn as text, so the SVG keeps it */
+  document.querySelectorAll(".shots img[loading=lazy]").forEach((i) => { i.loading = "eager"; }); /* off-screen lazy images would never load */
   const imgs = [...document.querySelectorAll(".shots img")].map((i) => i.complete ? null : new Promise((ok) => { i.onload = i.onerror = ok; }));
   Promise.all([document.fonts.ready, ...imgs]).then(() => { window.SHOTS = [...document.querySelectorAll("[data-shot]")].map((e) => ({ name: e.dataset.shot, theme: e.dataset.themeShot })); });
 }

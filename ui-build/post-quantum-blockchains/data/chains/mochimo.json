@@ -1,0 +1,63 @@
+{
+ "schema": "post-quantum-blockchains/chain@1",
+ "version": "0.7.3",
+ "data_checked": "2026-12-02",
+ "id": "mochimo",
+ "name": "Mochimo",
+ "zh_name": null,
+ "ticker": "MCM",
+ "stage": 5,
+ "stage_name": {
+  "en": "Mainnet default",
+  "zh": "主网默认"
+ },
+ "category": "native",
+ "group": "native",
+ "market_cap_rank": null,
+ "algorithm": {
+  "en": "WOTS+ (hash-based, one-time)",
+  "zh": "WOTS+（哈希，一次性签名）"
+ },
+ "schemes": [
+  {
+   "scheme": "wots",
+   "status": "hash"
+  }
+ ],
+ "coverage": "default",
+ "migration": "native",
+ "audit": "none_found",
+ "post_quantum_mainnet_since": "2018-06-25",
+ "basis": {
+  "en": "Every mainnet transfer is signed with WOTS+ one-time signatures.",
+  "zh": "主网每笔转账都使用 WOTS+ 一次性签名。"
+ },
+ "basis_source": "https://github.com/mochimodev/mochimo/tree/bbbaceabe5c21b5d8a094cf34c050d28e4ae93f4",
+ "last_reviewed": "2026-11-27",
+ "page": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/chains/mochimo/",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/zh/chains/mochimo/"
+ },
+ "badge": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/mochimo.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/zh/mochimo.svg"
+ },
+ "card": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/card/mochimo.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/card/zh/mochimo.svg"
+ },
+ "attribution": {
+  "text": "Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)",
+  "text_zh": "出处：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014）",
+  "site": "https://balance0014.github.io/post-quantum-blockchains/",
+  "repo": "https://github.com/Balance0014/post-quantum-blockchains",
+  "author": "https://x.com/balance0014",
+  "handle": "@balance0014"
+ },
+ "license": {
+  "name": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "commercial_use": "Allowed, with the attribution (CC BY 4.0).",
+  "terms": "https://github.com/Balance0014/post-quantum-blockchains/blob/main/LICENSE"
+ }
+}

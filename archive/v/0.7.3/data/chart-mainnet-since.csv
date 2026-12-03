@@ -5,7 +5,7 @@ date,chain_id,chain,stage,basis,grade,running_total,source_url,category
 2019-11-12,nexus,Nexus,4,activation,primary,4,https://github.com/Nexusoft/LLL-TAO/blob/8af9c3387244b4d396c0e00ee81cea78bb9c0177/src/TAO/Ledger/timelocks.cpp#L76,needs_upgrade
 2020-12-27,tidecoin,Tidecoin,5,genesis,primary,5,https://explorer.tidecoin.org/block/480ecc7602d8989f32483377ed66381c391dda6215aeef9e80486a7fd3018075,native
 2022-04-17,abelian,Abelian,5,genesis,primary,6,https://github.com/pqabelian/abec/blob/35799bed12f326b10df8227aa93646c563d79cb7/chaincfg/genesis.go#L5101,native
-2023-07-12,cellframe,Cellframe,5,relaunch,official,7,https://cellframe.net/blog/ama-with-ceo-dmitry-gerasimov-july-13-2023/,native
+2023-07-13,cellframe,Cellframe,5,relaunch,official,7,https://t.me/cellframeworld/488,native
 2023-12-31,quantumcoin,QuantumCoin,5,genesis,primary,8,https://quantumscan.com/block/1/txn/page,native
 2025-08-05,neptune-cash,Neptune Cash,5,relaunch,primary,9,https://github.com/Neptune-Crypto/neptune-core/blob/4b239d87fc1ca82955c9351dd77045c89f1972ae/neptune-primitives/src/network.rs#L52-L55,native
 2025-11-28,neptune-privacy,Neptune Privacy,5,genesis,primary,10,https://github.com/neptuneprivacy/xnt-core/blob/626a221196cd3bced1361041780d12cac3b04dc2/xnt-core/src/application/config/network.rs#L52-L55,native
@@ -13,7 +13,7 @@ date,chain_id,chain,stage,basis,grade,running_total,source_url,category
 2026-01-28,dilithion,Dilithion,5,genesis,primary,12,https://explorer.dilithion.org/api/blocks.php?height=1,native
 2026-02-26,starknet,Starknet,4,activation,primary,13,https://voyager.online/class/0x37c7626b50ba517835c9556b53bce57cb6633704bb702f8c2f13a44cf151d5,needs_upgrade
 2026-05-29,kvanta5,KVANTA5,5,genesis,primary,14,https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/kernel/chainparams.cpp#L141,native
-2026-06-29,qorechain,QoreChain,5,genesis,primary,15,https://explore.qore.network/block/1,native
+2026-06-29,qorechain,QoreChain,5,genesis,primary,15,https://rpc.qore.host/genesis_chunked?chunk=0,native
 2026-07-15,discrete,Discrete,5,genesis,primary,16,https://github.com/discretecoin/discrete/blob/95271fc6b72a434014c53308f2820553417527e3/src/CryptoNoteConfig.h#L349,native
 2026-07-15,qbit,Qbit,5,genesis,primary,17,https://github.com/Qbit-Org/qbit/blob/d868462af42b38820c22ecf3d9016e775d922bb6/src/kernel/chainparams.cpp#L199,native
 2026-07-20,near,NEAR Protocol,4,activation,primary,18,https://explorer.near.org/blocks/6ozJyUy6ajdcSKtUSswL3mJU3NvyzP9ZPo8ufqTagNFt,needs_upgrade

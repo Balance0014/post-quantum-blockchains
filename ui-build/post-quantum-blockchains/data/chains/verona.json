@@ -1,0 +1,63 @@
+{
+ "schema": "post-quantum-blockchains/chain@1",
+ "version": "0.7.3",
+ "data_checked": "2026-12-02",
+ "id": "verona",
+ "name": "Verona",
+ "zh_name": null,
+ "ticker": "VERONA",
+ "stage": 4,
+ "stage_name": {
+  "en": "Mainnet opt-in",
+  "zh": "主网可选"
+ },
+ "category": "needs_upgrade",
+ "group": "optin",
+ "market_cap_rank": null,
+ "algorithm": {
+  "en": "ML-DSA-65 (FIPS 204) account keys",
+  "zh": "ML-DSA-65（FIPS 204）账户密钥"
+ },
+ "schemes": [
+  {
+   "scheme": "mldsa",
+   "status": "std"
+  }
+ ],
+ "coverage": "optin",
+ "migration": "available",
+ "audit": null,
+ "post_quantum_mainnet_since": "2026-10-28",
+ "basis": {
+  "en": "Since the v32 upgrade on 2026-10-28, mainnet accepts ML-DSA-65 account keys, verified by the node's Cosmos SDK code, while secp256k1 stays the default, so holders opt in.",
+  "zh": "2026-10-28 的 v32 升级之后，主网接受 ML-DSA-65 账户密钥，由节点的 Cosmos SDK 代码验证；默认仍是 secp256k1，持币人可自选。"
+ },
+ "basis_source": "https://github.com/burnt-labs/xion/releases/tag/v32.0.0",
+ "last_reviewed": "2026-12-02",
+ "page": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/chains/verona/",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/zh/chains/verona/"
+ },
+ "badge": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/verona.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/zh/verona.svg"
+ },
+ "card": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/card/verona.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/card/zh/verona.svg"
+ },
+ "attribution": {
+  "text": "Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)",
+  "text_zh": "出处：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014）",
+  "site": "https://balance0014.github.io/post-quantum-blockchains/",
+  "repo": "https://github.com/Balance0014/post-quantum-blockchains",
+  "author": "https://x.com/balance0014",
+  "handle": "@balance0014"
+ },
+ "license": {
+  "name": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "commercial_use": "Allowed, with the attribution (CC BY 4.0).",
+  "terms": "https://github.com/Balance0014/post-quantum-blockchains/blob/main/LICENSE"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "schema": "post-quantum-blockchains/chain@1",
+ "version": "0.7.3",
+ "data_checked": "2026-12-02",
+ "id": "cardano",
+ "name": "Cardano",
+ "zh_name": "艾达币",
+ "ticker": "ADA",
+ "stage": 1,
+ "stage_name": {
+  "en": "Research",
+  "zh": "研究"
+ },
+ "category": "needs_upgrade",
+ "group": "top",
+ "market_cap_rank": 18,
+ "algorithm": {
+  "en": "None yet",
+  "zh": "暂无"
+ },
+ "schemes": [
+  {
+   "scheme": "none",
+   "status": "none"
+  }
+ ],
+ "coverage": "none",
+ "migration": null,
+ "audit": null,
+ "post_quantum_mainnet_since": null,
+ "basis": {
+  "en": "Input Output runs a post-quantum research program, and two problem statements (CPS-0027 and CPS-0030) are merged, but no CIP with a protocol change is.",
+  "zh": "Input Output 在做抗量子研究，两份问题陈述（CPS-0027 和 CPS-0030）已合并，但还没有包含协议改动的 CIP 合并。"
+ },
+ "basis_source": "https://www.iog.io/news/cardano-vision-2026-the-research-program-securing-cardano",
+ "last_reviewed": "2026-11-27",
+ "page": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/chains/cardano/",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/zh/chains/cardano/"
+ },
+ "badge": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/cardano.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/zh/cardano.svg"
+ },
+ "card": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/card/cardano.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/card/zh/cardano.svg"
+ },
+ "attribution": {
+  "text": "Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)",
+  "text_zh": "出处：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014）",
+  "site": "https://balance0014.github.io/post-quantum-blockchains/",
+  "repo": "https://github.com/Balance0014/post-quantum-blockchains",
+  "author": "https://x.com/balance0014",
+  "handle": "@balance0014"
+ },
+ "license": {
+  "name": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "commercial_use": "Allowed, with the attribution (CC BY 4.0).",
+  "terms": "https://github.com/Balance0014/post-quantum-blockchains/blob/main/LICENSE"
+ }
+}

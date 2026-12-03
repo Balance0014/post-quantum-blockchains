@@ -1,0 +1,63 @@
+{
+ "schema": "post-quantum-blockchains/chain@1",
+ "version": "0.7.3",
+ "data_checked": "2026-12-02",
+ "id": "raqcoin",
+ "name": "Raqcoin",
+ "zh_name": null,
+ "ticker": "RAQ",
+ "stage": 5,
+ "stage_name": {
+  "en": "Mainnet default",
+  "zh": "主网默认"
+ },
+ "category": "native",
+ "group": "native",
+ "market_cap_rank": null,
+ "algorithm": {
+  "en": "Rainbow / UOV (multivariate)",
+  "zh": "Rainbow / UOV（多变量）"
+ },
+ "schemes": [
+  {
+   "scheme": "other",
+   "status": "nonstd"
+  }
+ ],
+ "coverage": "default",
+ "migration": "native",
+ "audit": "none_found",
+ "post_quantum_mainnet_since": "2018-06-18",
+ "basis": {
+  "en": "Every mainnet transfer is signed with multivariate Rainbow or UOV keys by default.",
+  "zh": "主网每笔转账默认使用多变量 Rainbow 或 UOV 密钥签名。"
+ },
+ "basis_source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/script.cpp",
+ "last_reviewed": "2026-12-03",
+ "page": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/chains/raqcoin/",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/zh/chains/raqcoin/"
+ },
+ "badge": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/raqcoin.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/zh/raqcoin.svg"
+ },
+ "card": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/card/raqcoin.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/card/zh/raqcoin.svg"
+ },
+ "attribution": {
+  "text": "Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)",
+  "text_zh": "出处：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014）",
+  "site": "https://balance0014.github.io/post-quantum-blockchains/",
+  "repo": "https://github.com/Balance0014/post-quantum-blockchains",
+  "author": "https://x.com/balance0014",
+  "handle": "@balance0014"
+ },
+ "license": {
+  "name": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "commercial_use": "Allowed, with the attribution (CC BY 4.0).",
+  "terms": "https://github.com/Balance0014/post-quantum-blockchains/blob/main/LICENSE"
+ }
+}

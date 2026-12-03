@@ -1,0 +1,63 @@
+{
+ "schema": "post-quantum-blockchains/chain@1",
+ "version": "0.7.3",
+ "data_checked": "2026-12-02",
+ "id": "sui",
+ "name": "Sui",
+ "zh_name": null,
+ "ticker": "SUI",
+ "stage": 3,
+ "stage_name": {
+  "en": "Testnet",
+  "zh": "测试网"
+ },
+ "category": "needs_upgrade",
+ "group": "top",
+ "market_cap_rank": 31,
+ "algorithm": {
+  "en": "ML-DSA-65 (FIPS 204)",
+  "zh": "ML-DSA-65（FIPS 204）"
+ },
+ "schemes": [
+  {
+   "scheme": "mldsa",
+   "status": "std"
+  }
+ ],
+ "coverage": "testnet",
+ "migration": "testnet",
+ "audit": "none_found",
+ "post_quantum_mainnet_since": null,
+ "basis": {
+  "en": "ML-DSA-65 account signatures are on from protocol 143 on every network except mainnet; the public testnet runs protocol 144, and the latest mainnet release, at 142, has them off.",
+  "zh": "从协议版本 143 起，ML-DSA-65 账户签名在主网以外的所有网络开启；公开测试网运行协议版本 144，最新主网版本（协议版本 142）仍未开启。"
+ },
+ "basis_source": "https://github.com/MystenLabs/sui/releases/tag/testnet-v1.85.1",
+ "last_reviewed": "2026-11-27",
+ "page": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/chains/sui/",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/zh/chains/sui/"
+ },
+ "badge": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/sui.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/zh/sui.svg"
+ },
+ "card": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/card/sui.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/card/zh/sui.svg"
+ },
+ "attribution": {
+  "text": "Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)",
+  "text_zh": "出处：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014）",
+  "site": "https://balance0014.github.io/post-quantum-blockchains/",
+  "repo": "https://github.com/Balance0014/post-quantum-blockchains",
+  "author": "https://x.com/balance0014",
+  "handle": "@balance0014"
+ },
+ "license": {
+  "name": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "commercial_use": "Allowed, with the attribution (CC BY 4.0).",
+  "terms": "https://github.com/Balance0014/post-quantum-blockchains/blob/main/LICENSE"
+ }
+}

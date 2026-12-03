@@ -1,0 +1,63 @@
+{
+ "schema": "post-quantum-blockchains/chain@1",
+ "version": "0.7.3",
+ "data_checked": "2026-12-02",
+ "id": "dash",
+ "name": "Dash",
+ "zh_name": "达世币",
+ "ticker": "DASH",
+ "stage": 1,
+ "stage_name": {
+  "en": "Research",
+  "zh": "研究"
+ },
+ "category": "needs_upgrade",
+ "group": "top",
+ "market_cap_rank": 102,
+ "algorithm": {
+  "en": "None yet (a Platform pull request proposes ML-DSA-65, FIPS 204)",
+  "zh": "暂无（Platform 拉取请求提议 ML-DSA-65，FIPS 204）"
+ },
+ "schemes": [
+  {
+   "scheme": "mldsa",
+   "status": "std"
+  }
+ ],
+ "coverage": "none",
+ "migration": null,
+ "audit": null,
+ "post_quantum_mainnet_since": null,
+ "basis": {
+  "en": "A Dash team member's pull request, merged on 2026-12-02, adds ML-DSA-65 identity keys to Dash Platform, but no release includes it, and coins on the Core chain are not covered.",
+  "zh": "Dash 团队成员的拉取请求于 2026-12-02 合并，为 Dash Platform 增加 ML-DSA-65 身份密钥，但还没有发布版包含它，Core 链上的币也不涉及。"
+ },
+ "basis_source": "https://github.com/dashpay/platform/pull/6354",
+ "last_reviewed": "2026-11-27",
+ "page": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/chains/dash/",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/zh/chains/dash/"
+ },
+ "badge": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/dash.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/zh/dash.svg"
+ },
+ "card": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/card/dash.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/card/zh/dash.svg"
+ },
+ "attribution": {
+  "text": "Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)",
+  "text_zh": "出处：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014）",
+  "site": "https://balance0014.github.io/post-quantum-blockchains/",
+  "repo": "https://github.com/Balance0014/post-quantum-blockchains",
+  "author": "https://x.com/balance0014",
+  "handle": "@balance0014"
+ },
+ "license": {
+  "name": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "commercial_use": "Allowed, with the attribution (CC BY 4.0).",
+  "terms": "https://github.com/Balance0014/post-quantum-blockchains/blob/main/LICENSE"
+ }
+}

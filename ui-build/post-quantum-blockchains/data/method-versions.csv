@@ -1,0 +1,2 @@
+version,effective,change,rerated_chains
+1.0,2026-11-27,"First published rules: six stages from 0 to 5 and five rules (the highest stage primary sources support; stages 3 to 5 need a post-quantum way to authorize spending, so key hiding tops out at stage 2; third-party wallets and contracts never change a stage; a feature only the project's own documents describe is capped at stage 2; only a person changes a stage), with three evidence grades.",

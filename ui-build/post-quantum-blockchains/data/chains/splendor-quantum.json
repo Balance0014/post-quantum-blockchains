@@ -1,0 +1,63 @@
+{
+ "schema": "post-quantum-blockchains/chain@1",
+ "version": "0.7.3",
+ "data_checked": "2026-12-02",
+ "id": "splendor-quantum",
+ "name": "Splendor Quantum",
+ "zh_name": null,
+ "ticker": "SPLD",
+ "stage": 5,
+ "stage_name": {
+  "en": "Mainnet default",
+  "zh": "主网默认"
+ },
+ "category": "native",
+ "group": "native",
+ "market_cap_rank": null,
+ "algorithm": {
+  "en": "ML-DSA-65 (FIPS 204) for transactions, blocks and votes; SHA3-256 addresses",
+  "zh": "ML-DSA-65（FIPS 204）用于交易、区块和验证者投票；地址用 SHA3-256"
+ },
+ "schemes": [
+  {
+   "scheme": "mldsa",
+   "status": "std"
+  }
+ ],
+ "coverage": "default",
+ "migration": "planned",
+ "audit": "none_found",
+ "post_quantum_mainnet_since": "2026-09-21",
+ "basis": {
+  "en": "On the live mainnet, the node code signs every native transaction, block and validator vote with ML-DSA-65 and derives every address from an ML-DSA-65 key, with no ECDSA account type.",
+  "zh": "在运行中的主网上，节点代码用 ML-DSA-65 签署每笔原生交易、每个区块和每次验证者投票，所有地址都由 ML-DSA-65 密钥派生，没有 ECDSA 账户类型。"
+ },
+ "basis_source": "https://github.com/Splendor-Protocol/splendor-quantum-blockchain/blob/ee3e84e2b58399cd5ea2f0e3c69958f06f1d0f39/readme.md",
+ "last_reviewed": "2026-11-27",
+ "page": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/chains/splendor-quantum/",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/zh/chains/splendor-quantum/"
+ },
+ "badge": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/splendor-quantum.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/zh/splendor-quantum.svg"
+ },
+ "card": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/card/splendor-quantum.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/card/zh/splendor-quantum.svg"
+ },
+ "attribution": {
+  "text": "Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)",
+  "text_zh": "出处：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014）",
+  "site": "https://balance0014.github.io/post-quantum-blockchains/",
+  "repo": "https://github.com/Balance0014/post-quantum-blockchains",
+  "author": "https://x.com/balance0014",
+  "handle": "@balance0014"
+ },
+ "license": {
+  "name": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "commercial_use": "Allowed, with the attribution (CC BY 4.0).",
+  "terms": "https://github.com/Balance0014/post-quantum-blockchains/blob/main/LICENSE"
+ }
+}

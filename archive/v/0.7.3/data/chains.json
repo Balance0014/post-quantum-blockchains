@@ -42,7 +42,7 @@
    "stage_label": "Proposal",
    "stage_basis": {
     "en": "BIP-360 and BIP-361 are merged into the BIPs repository as Draft, but neither adds a post-quantum signature, so stage 3 needs one on a test network.",
-    "zh": "BIP-360 和 BIP-361 已以草案状态合并进 BIPs 库，但两者都不含抗量子签名，要到 3 档，得先有抗量子签名进入测试网。"
+    "zh": "BIP-360 和 BIP-361 已以草案状态合并进 BIPs 库，但两者都不含抗量子签名，要到阶段 3，得先有抗量子签名进入测试网。"
    },
    "algo": {
     "en": "None yet. BIP-360 hides keys but adds no signature",
@@ -52,7 +52,7 @@
     "none"
    ],
    "consensus": {
-    "en": "PoW",
+    "en": "Proof of Work (PoW)",
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
@@ -61,7 +61,7 @@
    },
    "note": {
     "en": "Stage 3 needs a post-quantum signature on a test network.",
-    "zh": "要到 3 档，需要抗量子签名进入测试网。"
+    "zh": "要到阶段 3，需要抗量子签名进入测试网。"
    },
    "four": {
     "today": {
@@ -78,7 +78,7 @@
     },
     "next": {
      "en": "A post-quantum signature proposal getting a BIP number, or BIP-360 code reaching Bitcoin Inquisition's signet. Either is the next step toward stage 3.",
-     "zh": "抗量子签名提案获得 BIP 编号，或 BIP-360 的代码进入 Bitcoin Inquisition 的 signet 测试网。任何一项实现，都是迈向 3 档的下一步。"
+     "zh": "抗量子签名提案获得 BIP 编号，或 BIP-360 的代码进入 Bitcoin Inquisition 的 signet 测试网。任何一项实现，都是迈向阶段 3 的下一步。"
     }
    },
    "latest_step": {
@@ -396,7 +396,7 @@
     "falcon"
    ],
    "consensus": {
-    "en": "PoS",
+    "en": "Proof of Stake (PoS)",
     "zh": "权益证明（PoS）"
    },
    "holder_can_use_today": {
@@ -405,20 +405,20 @@
    },
    "note": {
     "en": "About ten client teams build post-quantum consensus clients from the EF's leanSpec (pq.ethereum.org). That work covers validator signatures, not holder accounts, so it does not count toward stage 3.",
-    "zh": "约十个客户端团队正依据基金会的 leanSpec（pq.ethereum.org）开发抗量子共识客户端。这项工作针对验证者签名，不涉及持币人账户，因此不计入 3 档。"
+    "zh": "约十个客户端团队正依据基金会的 leanSpec（pq.ethereum.org）开发抗量子共识客户端。这项工作针对验证者签名，不涉及持币人账户，因此不计入阶段 3。"
    },
    "four": {
     "today": {
      "en": "Ethereum accounts still sign with secp256k1 on mainnet. Its stage 2 comes from Draft EIPs for ML-DSA and Falcon verification.",
-     "zh": "以太坊主网账户仍使用 secp256k1 签名。评为 2 档，依据是 ML-DSA 和 Falcon 验签的 EIP 草案。"
+     "zh": "以太坊主网账户仍使用 secp256k1 签名。评为阶段 2，依据是 ML-DSA 和 Falcon 验签的 EIP 草案。"
     },
     "watch": {
      "en": "Post-quantum work on consensus clients covers validator signatures, not your account. The Foundation's December 2029 target is a plan and is not rated.",
-     "zh": "共识客户端上的抗量子工作针对的是验证者签名，与你的账户无关。基金会 2029 年 12 月的目标只是计划，不参与评档。"
+     "zh": "共识客户端上的抗量子工作针对的是验证者签名，与你的账户无关。基金会 2029 年 12 月的目标只是计划，不计入阶段判定。"
     },
     "can": {
      "en": "There is nothing to switch on at the protocol level yet. Post-quantum wallets offered today are third-party code and are not counted here.",
-     "zh": "协议层目前没有可以启用的功能。市面上的抗量子钱包都是第三方代码，不计入档位。"
+     "zh": "协议层目前没有可以启用的功能。市面上的抗量子钱包都是第三方代码，不计入阶段。"
     },
     "next": {
      "en": "An activation date for the Hegotá upgrade, which lists EIP-8141 (Frame Transaction) as Scheduled for Inclusion, and whether EIP-8051 or EIP-8052 is scheduled too.",
@@ -426,26 +426,13 @@
     }
    },
    "latest_step": {
-    "date": "2026-09-07",
-    "text": "Ethereum Foundation protocol priorities: target of an L1 quantum-resistant across all three layers by December 2029, to be reassessed in January 2027.",
-    "zh": "以太坊基金会协议优先事项：目标是 2029 年 12 月前 L1 三层都抗量子，2027 年 1 月重新评估。"
+    "date": "2026-09-09",
+    "text": "EIP-8288, which aggregates signatures and proofs for EIP-8141 frame transactions to make post-quantum signatures cheaper to verify, was merged as a Draft. EIP-8141 is scheduled for inclusion in the Hegotá upgrade, with no activation date.",
+    "zh": "EIP-8288 以草案合并：为 EIP-8141 帧交易聚合签名和证明，降低抗量子签名的验证成本。EIP-8141 已列入 Hegotá 升级计划，尚无激活日期。"
    },
    "milestones": [
     {
-     "date": "2025-10-15",
-     "type": "proposal",
-     "grade": "primary",
-     "name": "EIP-8051 precompile for ML-DSA signature verification",
-     "zh": "EIP-8051：ML-DSA 验签预编译",
-     "status": {
-      "en": "Draft",
-      "zh": "草案"
-     },
-     "source_url": "https://eips.ethereum.org/EIPS/eip-8051",
-     "verified": true
-    },
-    {
-     "date": "2025-10-17",
+     "date": "2025-11-20",
      "type": "proposal",
      "grade": "primary",
      "name": "EIP-8052 precompile for Falcon-512 signature verification",
@@ -455,6 +442,19 @@
       "zh": "草案"
      },
      "source_url": "https://eips.ethereum.org/EIPS/eip-8052",
+     "verified": true
+    },
+    {
+     "date": "2025-12-17",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "EIP-8051 precompile for ML-DSA signature verification",
+     "zh": "EIP-8051：ML-DSA 验签预编译",
+     "status": {
+      "en": "Draft",
+      "zh": "草案"
+     },
+     "source_url": "https://eips.ethereum.org/EIPS/eip-8051",
      "verified": true
     },
     {
@@ -472,7 +472,34 @@
      "progress": false
     },
     {
-     "date": "2026-06-03",
+     "date": "2026-09-01",
+     "type": "proposal",
+     "name": "EIP-8355 Precompiles for ML-DSA Verification: precompiles that verify ML-DSA-44, ML-DSA-65 and ML-DSA-87 signatures, proposed as an alternative to EIP-8051.",
+     "zh": "EIP-8355「ML-DSA 验签预编译」：为 ML-DSA-44、ML-DSA-65 和 ML-DSA-87 签名提供验签预编译，作为 EIP-8051 之外的另一种方案提出。",
+     "source_url": "https://github.com/ethereum/EIPs/blob/54e1f09368557d380f08e44c3db6155355a4771c/EIPS/eip-8355.md",
+     "status": {
+      "en": "Draft",
+      "zh": "草案"
+     },
+     "grade": "primary",
+     "verified": true
+    },
+    {
+     "date": "2026-09-07",
+     "type": "research",
+     "grade": "official",
+     "name": "EF Protocol cluster target: L1 quantum-resistant across all three layers by December 2029, to be reassessed in January 2027",
+     "zh": "基金会协议组目标：2029 年 12 月前让 L1 三个层面全部抗量子，2027 年 1 月重新评估",
+     "status": {
+      "en": "Target (not rated)",
+      "zh": "目标（不计入阶段判定）"
+     },
+     "source_url": "https://blog.ethereum.org/2026/09/07/protocol-priorities",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-09-09",
      "type": "proposal",
      "grade": "primary",
      "name": "EIP-8288 In-mempool signature and proof aggregation: a new EIP-8141 frame mode that aggregates signatures and STARK proofs into one recursive STARK per block, to make post-quantum signatures cheaper to verify. It adds no signature scheme of its own.",
@@ -486,25 +513,11 @@
      "progress": false
     },
     {
-     "date": "2026-09-07",
-     "type": "research",
-     "grade": "official",
-     "name": "EF Protocol cluster target: L1 quantum-resistant across all three layers by December 2029, to be reassessed in January 2027",
-     "zh": "基金会协议组目标：2029 年 12 月前让 L1 三个层面全部抗量子，2027 年 1 月重新评估",
-     "status": {
-      "en": "Target (not rated)",
-      "zh": "目标（不参与评档）"
-     },
-     "source_url": "https://blog.ethereum.org/2026/09/07/protocol-priorities",
-     "verified": true,
-     "progress": false
-    },
-    {
      "date": null,
      "type": "research",
      "grade": "official",
      "name": "About ten client teams build post-quantum consensus clients from the EF's leanSpec. This covers validator signatures, not holder accounts, so it does not count toward stage 3.",
-     "zh": "约十个客户端团队正依据基金会的 leanSpec 开发抗量子共识客户端。这项工作针对验证者签名，不涉及持币人账户，因此不计入 3 档。",
+     "zh": "约十个客户端团队正依据基金会的 leanSpec 开发抗量子共识客户端。这项工作针对验证者签名，不涉及持币人账户，因此不计入阶段 3。",
      "status": {
       "en": "In development",
       "zh": "开发中"
@@ -758,8 +771,7 @@
     "en": "Ethereum's post-quantum plan moves accounts to post-quantum signatures through account abstraction and signature-verification precompiles; no activation date is set.",
     "zh": "以太坊的抗量子计划是通过账户抽象和签名验证预编译，让账户改用抗量子签名；还没有定启用日期。",
     "source_url": "https://pq.ethereum.org/",
-    "grade": "official",
-    "date": "2026-06-27"
+    "grade": "official"
    },
    "exposure": {
     "figure": "20.5 million ETH in the 1,000 largest accounts",
@@ -829,8 +841,8 @@
     "fips205"
    ],
    "consensus": {
-    "en": "PoSA (Proof of Staked Authority)",
-    "zh": "权益权威证明（PoSA）"
+    "en": "Proof of Stake (PoS) · PoSA",
+    "zh": "权益证明（PoS）· PoSA"
    },
    "holder_can_use_today": {
     "en": "There is no post-quantum option at the protocol level.",
@@ -985,8 +997,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "Federated consensus (XRP LCP)",
-    "zh": "联邦共识（XRP LCP）"
+    "en": "Trusted-list consensus · XRP LCP",
+    "zh": "节点名单共识 · XRP LCP"
    },
    "holder_can_use_today": {
     "en": "There is no post-quantum option on mainnet.",
@@ -1010,7 +1022,7 @@
      "zh": "Ripple 的四阶段抗量子路线图；第 4 阶段（通过新修正案引入原生抗量子签名）目标为 2028 年",
      "status": {
       "en": "Roadmap from Ripple (a company), target not rated",
-      "zh": "Ripple 公司的路线图，目标不参与评档"
+      "zh": "Ripple 公司的路线图，目标不计入阶段判定"
      },
      "source_url": "https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/",
      "verified": true,
@@ -1120,12 +1132,12 @@
     "falcon"
    ],
    "consensus": {
-    "en": "PoS",
+    "en": "Proof of Stake (PoS)",
     "zh": "权益证明（PoS）"
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level. Third-party open-source vault code that locks SOL behind hash-based one-time signatures exists (blueshift-gg/solana-winternitz-vault); it is not a Solana feature and is not counted.",
-    "zh": "协议层暂无。有第三方开源的保险库代码，用基于哈希的一次性签名锁定 SOL，但这不是 Solana 的官方功能，不计入档位。"
+    "zh": "协议层暂无。有第三方开源的保险库代码，用基于哈希的一次性签名锁定 SOL，但这不是 Solana 的官方功能，不计入阶段。"
    },
    "note": {
     "en": "Project Eleven's post-quantum testnet could not be confirmed as a public Solana testnet.",
@@ -1328,7 +1340,7 @@
     "fips204"
    ],
    "consensus": {
-    "en": "DPoS",
+    "en": "Delegated Proof of Stake (DPoS)",
     "zh": "委托权益证明（DPoS）"
    },
    "holder_can_use_today": {
@@ -1544,7 +1556,7 @@
    "coingecko_id": "hyperliquid",
    "mcap_rank": 10,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in Hyperliquid's documentation or its GitHub organization.",
     "zh": "Hyperliquid 的官方文档和 GitHub 组织中，都没有抗量子研究、路线图或提案。"
@@ -1557,8 +1569,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (HyperBFT)",
-    "zh": "权益证明（HyperBFT）"
+    "en": "Proof of Stake (PoS) · HyperBFT",
+    "zh": "权益证明（PoS）· HyperBFT"
    },
    "holder_can_use_today": {
     "en": "Accounts are EVM wallets.",
@@ -1566,7 +1578,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -1614,8 +1626,8 @@
      "name": "Official documentation: no mention of quantum",
      "zh": "官方文档：没有提到量子",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/signing",
      "nothing_found": true
@@ -1627,8 +1639,8 @@
      "name": "hyperliquid-dex GitHub organization: no post-quantum issues or code",
      "zh": "hyperliquid-dex GitHub 组织：没有抗量子相关议题或代码",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/hyperliquid-dex",
      "nothing_found": true
@@ -1661,7 +1673,7 @@
    "stage_label": "Proposal",
    "stage_basis": {
     "en": "ZIP 2005 is final and new shielded funds now land in the recoverable Ironwood pool, yet no post-quantum recovery protocol is specified, and recoverability alone tops out at stage 2.",
-    "zh": "ZIP 2005 已定稿，新的隐私资金现在落入可恢复的 Ironwood 池，但还没有抗量子恢复协议的规范；「资金可恢复」最高只评 2 档。"
+    "zh": "ZIP 2005 已定稿，新的隐私资金现在落入可恢复的 Ironwood 池，但还没有抗量子恢复协议的规范；「资金可恢复」最高只评定阶段 2。"
    },
    "algo": {
     "en": "Recovery protocol, not yet specified",
@@ -1671,7 +1683,7 @@
     "none"
    ],
    "consensus": {
-    "en": "PoW",
+    "en": "Proof of Work (PoW)",
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
@@ -1680,7 +1692,7 @@
    },
    "note": {
     "en": "Zcash's quantum-related consensus change is live on mainnet, but it is capped at stage 2 because recoverability is not a post-quantum way to spend. The 2026-07-28 activation date is the timestamp of block 3,428,143 on a public block explorer.",
-    "zh": "Zcash 的量子相关共识改动已在主网上线，但由于「可恢复」并不是抗量子的转账方式，最高只评 2 档。2026-07-28 这个激活日期，取自公开区块浏览器上第 3,428,143 号区块的时间戳。"
+    "zh": "Zcash 的量子相关共识改动已在主网上线，但由于「可恢复」并不是抗量子的转账方式，最高只评定阶段 2。2026-07-28 这个激活日期，取自公开区块浏览器上第 3,428,143 号区块的时间戳。"
    },
    "latest_step": {
     "date": "2026-07-28",
@@ -1689,20 +1701,20 @@
    },
    "milestones": [
     {
-     "date": "2025-03-31",
+     "date": "2025-10-17",
      "type": "proposal",
      "grade": "primary",
      "name": "ZIP 2005 Ironwood Quantum Recoverability ('does not by itself make the protocol secure against quantum adversaries')",
      "zh": "ZIP 2005 Ironwood 量子可恢复性（原文称其「本身并不能让协议抵御量子攻击者」）",
      "status": {
-      "en": "Final",
-      "zh": "定稿"
+      "en": "Final since 6 Nov 2026",
+      "zh": "2026-11-06 定稿"
      },
      "source_url": "https://github.com/zcash/zips/blob/13b8af0ef39562f030c1f3c258bf6a604c97273d/zips/zip-2005.md",
      "verified": true
     },
     {
-     "date": "2026-06-16",
+     "date": "2026-07-21",
      "type": "proposal",
      "grade": "primary",
      "name": "ZIP 318 Orchard to Ironwood Migration (wallet best practices)",
@@ -1891,21 +1903,21 @@
     "family"
    ],
    "consensus": {
-    "en": "PoW (merge-mined with Litecoin)",
-    "zh": "工作量证明（与莱特币合并挖矿）"
+    "en": "Proof of Work (PoW)",
+    "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
     "en": "Nothing that protects funds. The experimental post-quantum 'commitments' written into OP_RETURN outputs are consensus-neutral by design, so coins are still spent with ECDSA alone.",
     "zh": "没有能保护资金的功能。写入 OP_RETURN 的实验性抗量子「承诺」按设计不改变共识，币仍只靠 ECDSA 签名保护。"
    },
    "note": {
-    "en": "The draft states it 'can be adapted to a DIP process if/when a formal DIP track is preferred'. Until it enters the dogecoin/dips track, it counts as a draft (stage 1), not a merged proposal.",
-    "zh": "草案称，如果日后更倾向于走正式的 DIP 流程，它「可以改写为 DIP」。在进入 dogecoin/dips 之前，它只算草案（1 档），不算已合并的提案。"
+    "en": "The draft states it 'can be adapted to a DIP process if/when a formal DIP track is preferred'. Until it enters the dogecoin/dips track, it counts as a draft (stage 1), not a merged proposal. Dogecoin is merge-mined with Litecoin.",
+    "zh": "草案称，如果日后更倾向于走正式的 DIP 流程，它「可以改写为 DIP」。在进入 dogecoin/dips 之前，它只算草案（阶段 1），不算已合并的提案。狗狗币与莱特币联合挖矿。"
    },
    "latest_step": {
     "date": "2026-05-21",
-    "text": "libdogecoin PR #294 merged: post-quantum carrier support and Raccoon-G. Library layer only, not Dogecoin Core.",
-    "zh": "libdogecoin PR #294 合并：抗量子载体支持和 Raccoon-G。只在库层，不在 Dogecoin Core。"
+    "text": "libdogecoin PR #294 merged: post-quantum carrier support and Raccoon-G, a lattice-based signature that is not a NIST scheme. Library layer only, not Dogecoin Core.",
+    "zh": "libdogecoin 合并 PR #294：抗量子载体支持和 Raccoon-G（格密码签名，不是 NIST 方案）。只在工具库层面，不在 Dogecoin Core 里。"
    },
    "milestones": [
     {
@@ -1956,7 +1968,7 @@
      },
      "reason": {
       "en": "We did not retrieve the Foundation's own announcement. Either way, the draft describes such transactions as consensus-neutral, so they would not change the stage.",
-      "zh": "没有拿到基金会的原始公告。无论是否属实，草案都把这类交易定为不改变共识，不影响档位。"
+      "zh": "没有拿到基金会的原始公告。无论是否属实，草案都把这类交易定为不改变共识，不影响阶段。"
      },
      "url": "https://www.dlnews.com/articles/defi/dogecoin-developers-prepare-for-quantum-threat/"
     }
@@ -2011,7 +2023,7 @@
     "none"
    ],
    "consensus": {
-    "en": "PoW",
+    "en": "Proof of Work (PoW)",
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
@@ -2020,12 +2032,12 @@
    },
    "note": {
     "en": "Carrot's quantum-related property concerns privacy (who paid whom), not protection of funds from theft, so it does not count toward the stage.",
-    "zh": "Carrot 与量子相关的特性关乎隐私（谁付钱给谁），不涉及防止资金被盗，因此不计入档位。"
+    "zh": "Carrot 与量子相关的特性关乎隐私（谁付钱给谁），不涉及防止资金被盗，因此不计入阶段。"
    },
    "latest_step": {
     "date": "2026-05-21",
-    "text": "The Monero Research Lab opened a discussion on post-quantum spend signatures. The next upgrade (FCMP++ with Carrot addressing) adds some privacy protection against quantum observers but keeps elliptic-curve spend signatures, and it is not on mainnet yet.",
-    "zh": "门罗研究实验室开启了抗量子转账签名的讨论。下一次升级（FCMP++ 加 Carrot 地址）能在隐私层面防范部分量子观察者，但转账签名仍基于椭圆曲线，且尚未上线主网。"
+    "text": "An outside contributor opened a discussion on post-quantum spend signatures in the Monero Research Lab repository. The next upgrade (FCMP++ with Carrot addressing) adds some privacy protection against quantum observers but keeps elliptic-curve spend signatures, and it is not on mainnet yet.",
+    "zh": "一位外部贡献者在门罗研究实验室的代码库里发起了抗量子转账签名的讨论。下一次升级（FCMP++ 加 Carrot 地址）能在隐私层面防范部分量子观察者，但转账签名仍基于椭圆曲线，且尚未上线主网。"
    },
    "milestones": [
     {
@@ -2164,8 +2176,8 @@
     "falcon"
    ],
    "consensus": {
-    "en": "PoW + PoS",
-    "zh": "工作量证明 + 权益证明"
+    "en": "Hybrid (PoW + PoS)",
+    "zh": "混合（PoW + PoS）"
    },
    "holder_can_use_today": {
     "en": "A holder can switch a signature chain to Falcon-512; classical Brainpool signatures stay valid.",
@@ -2296,7 +2308,7 @@
    "stage_label": "Mainnet opt-in",
    "stage_basis": {
     "en": "Three Falcon-512 account classes declared on mainnet, two by OpenZeppelin and one by an individual developer, none with a published audit, count because every Starknet account is a contract.",
-    "zh": "主网已声明 3 个 Falcon-512 账户类（OpenZeppelin 两个、个人开发者一个，都没有公开审计）；Starknet 的每个账户都是合约，所以计入档位。"
+    "zh": "主网已声明 3 个 Falcon-512 账户类（OpenZeppelin 两个、个人开发者一个，都没有公开审计）；Starknet 的每个账户都是合约，所以计入阶段。"
    },
    "algo": {
     "en": "Falcon-512 account classes; STARK proofs",
@@ -2306,8 +2318,8 @@
     "falcon"
    ],
    "consensus": {
-    "en": "L2 · PoS rollout",
-    "zh": "以太坊 L2 · 正逐步引入权益证明"
+    "en": "Layer 2 rollup",
+    "zh": "二层 Rollup"
    },
    "holder_can_use_today": {
     "en": "A holder can deploy an account from one of three Falcon-512 account classes declared on mainnet: two OpenZeppelin pre-release classes, or the S2morrow class by an individual developer. None is audited. Ordinary accounts use Stark-curve ECDSA. Starknet's validity proofs are STARKs, which rest on hash functions.",
@@ -2541,7 +2553,7 @@
     "falcon"
    ],
    "consensus": {
-    "en": "PoS",
+    "en": "Proof of Stake (PoS)",
     "zh": "权益证明（PoS）"
    },
    "holder_can_use_today": {
@@ -2554,8 +2566,8 @@
    },
    "latest_step": {
     "date": "2026-11-19",
-    "text": "go-algorand v5.1.1 adds Falcon-512 next to Falcon-1024 and a post-quantum LogicSig scheme. No protocol upgrade yet.",
-    "zh": "go-algorand v5.1.1 在 Falcon-1024 之外新增 Falcon-512，以及用于 LogicSig 的抗量子方案。尚未包含协议升级。"
+    "text": "go-algorand v5.1.1 adds Falcon-512 next to Falcon-1024, a post-quantum account scheme for LogicSigs and infrastructure for hybrid accounts; no protocol upgrade.",
+    "zh": "go-algorand v5.1.1 在 Falcon-1024 之外加入 Falcon-512、用于 LogicSig 的抗量子账户方案以及混合账户的基础设施；没有协议升级。"
    },
    "milestones": [
     {
@@ -2822,7 +2834,7 @@
     "fips205"
    ],
    "consensus": {
-    "en": "PoW",
+    "en": "Proof of Work (PoW)",
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
@@ -2920,7 +2932,7 @@
    "layer": "L1",
    "projects_id": "raqcoin",
    "stage": 5,
-   "stage_label": "Default",
+   "stage_label": "Mainnet default",
    "stage_basis": {
     "en": "Every mainnet transfer is signed with multivariate Rainbow or UOV keys by default.",
     "zh": "主网每笔转账默认使用多变量 Rainbow 或 UOV 密钥签名。"
@@ -2944,7 +2956,7 @@
     "broken"
    ],
    "consensus": {
-    "en": "PoW",
+    "en": "Proof of Work (PoW)",
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
@@ -2952,8 +2964,8 @@
     "zh": "每个地址都用 Rainbow 或 UOV 密钥签名。新密钥默认用配置 274，这组配置没有公开分析。"
    },
    "note": {
-    "en": "Keys made with the original Rainbow(16,32,32,32) parameters, before block 267,120, are still accepted; their private keys can be recovered with a published classical attack.",
-    "zh": "分叉高度 267,120 之前用原参数 Rainbow（16,32,32,32）生成的密钥仍被接受，这类密钥的私钥可以用已公开的经典攻击恢复。"
+    "en": "Keys made with the original Rainbow(16,32,32,32) parameters, before block 267,120, are still accepted; their private keys can be recovered with a published classical attack. Configuration 274, the default for new keys, is Rainbow(16,72,8,48), which the code labels Security Level 1; it is not one of the NIST Rainbow parameter sets, and we found no published analysis of it.",
+    "zh": "分叉高度 267,120 之前用原参数 Rainbow（16,32,32,32）生成的密钥仍被接受，这类密钥的私钥可以用已公开的经典攻击恢复。新密钥默认用的配置 274 是 Rainbow（16,72,8,48），代码里标注为「Security Level 1」；它不是 NIST 的 Rainbow 参数组，我们没有找到对它的公开分析。"
    },
    "latest_step": {
     "date": "2026-01-07",
@@ -3077,6 +3089,9 @@
      "label": "key.cpp at 160790d5: newer configurations from block 267,120, configuration 274 by default, legacy keys still verified",
      "url": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/key.cpp#L110-L133"
     }
+   ],
+   "sources": [
+    "https://github.com/abcmint/abcmint/blob/50594f47b04b1f0119804eafda9fc9d58ad712cb/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L179"
    ]
   },
   {
@@ -3091,7 +3106,7 @@
    "layer": "L1",
    "projects_id": "mochimo",
    "stage": 5,
-   "stage_label": "Default",
+   "stage_label": "Mainnet default",
    "stage_basis": {
     "en": "Every mainnet transfer is signed with WOTS+ one-time signatures.",
     "zh": "主网每笔转账都使用 WOTS+ 一次性签名。"
@@ -3114,8 +3129,8 @@
     "wots"
    ],
    "consensus": {
-    "en": "PoW (the website says it has moved to PoS)",
-    "zh": "工作量证明（PoW；官网说已转为权益证明）"
+    "en": "Proof of Work (PoW)",
+    "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
     "en": "Every transfer is signed with a WOTS+ one-time signature.",
@@ -3127,8 +3142,8 @@
    },
    "latest_step": {
     "date": "2018-06-25",
-    "text": "Mainnet launched; every transfer is signed with WOTS+ one-time signatures.",
-    "zh": "主网上线；每笔转账都用 WOTS+ 一次性签名。"
+    "text": "Mainnet launches; every transfer is signed with WOTS+ one-time signatures.",
+    "zh": "主网上线，每笔转账都用 WOTS+ 一次性签名。"
    },
    "milestones": [
     {
@@ -3233,7 +3248,7 @@
    "coingecko_id": "quantum-resistant-ledger",
    "projects_id": "qrl",
    "stage": 5,
-   "stage_label": "Default",
+   "stage_label": "Mainnet default",
    "stage_basis": {
     "en": "Every QRL 1.x mainnet account has signed with XMSS since launch in June 2018.",
     "zh": "QRL 1.x 主网的所有账户自 2018 年 6 月上线起就使用 XMSS 签名。"
@@ -3256,7 +3271,7 @@
     "xmss"
    ],
    "consensus": {
-    "en": "PoW",
+    "en": "Proof of Work (PoW)",
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
@@ -3626,7 +3641,7 @@
    "layer": "L1",
    "projects_id": "tidecoin",
    "stage": 5,
-   "stage_label": "Default",
+   "stage_label": "Mainnet default",
    "stage_basis": {
     "en": "Falcon-512 signs every mainnet transfer.",
     "zh": "主网每笔转账都使用 Falcon-512 签名。"
@@ -3649,7 +3664,7 @@
     "falcon"
    ],
    "consensus": {
-    "en": "PoW",
+    "en": "Proof of Work (PoW)",
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
@@ -3804,7 +3819,7 @@
    "layer": "L1",
    "projects_id": "abelian",
    "stage": 5,
-   "stage_label": "Default",
+   "stage_label": "Mainnet default",
    "stage_basis": {
     "en": "Every mainnet transfer uses Abelian's lattice-based PQRingCT or PQRingCTX scheme.",
     "zh": "主网每笔转账都使用 Abelian 自己的格密码方案 PQRingCT 或 PQRingCTX。"
@@ -3827,8 +3842,8 @@
     "custom"
    ],
    "consensus": {
-    "en": "Dual PoW",
-    "zh": "双工作量证明"
+    "en": "Proof of Work (PoW)",
+    "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
     "en": "Every transfer uses the project's own lattice-based scheme (PQRingCT).",
@@ -3979,7 +3994,7 @@
    "layer": "L1",
    "projects_id": "cellframe",
    "stage": 5,
-   "stage_label": "Default",
+   "stage_label": "Mainnet default",
    "stage_basis": {
     "en": "The node creates Dilithium wallets by default, so native transfers use a post-quantum signature unless the holder picks another type; whether the mainnet is running could not be checked independently.",
     "zh": "节点默认创建 Dilithium 钱包，所以原生转账默认用抗量子签名，除非持币人另选签名类型；主网是否在运行未能独立核实。"
@@ -3992,30 +4007,30 @@
     "family"
    ],
    "consensus": {
-    "en": "PoS + PoA",
-    "zh": "权益证明 + 权威证明"
+    "en": "Proof of Stake (PoS)",
+    "zh": "权益证明（PoS）"
    },
    "holder_can_use_today": {
     "en": "New wallets are Dilithium wallets, and every signing option the node offers is post-quantum.",
     "zh": "新钱包默认是 Dilithium 钱包，节点提供的所有签名选项都是抗量子的。"
    },
    "note": {
-    "en": "Scope is native CF-20 assets, not ERC-20/BEP-20 tokens. Picnic is a historical/deprecated route, not a current wallet option in this release. Shipovnik: the verifier flaw Fireblocks published on 2026-09-15 is still in the dap-sdk code, but the build files suggest current nodes do not compile Shipovnik in. There is no public block API, scan.cellframe.net timed out on 2026-11-27, and the mainnet date rests on the project's own Telegram post.",
-    "zh": "范围限于原生 CF-20 资产，不含 ERC-20/BEP-20 代币。Shipovnik：Fireblocks 于 2026-09-15 公布的验签漏洞仍在 dap-sdk 代码中，但从构建文件看，当前节点没有编译 Shipovnik。没有公开的出块接口，2026-11-27 访问 scan.cellframe.net 超时，主网日期只出自项目自己的 Telegram 帖子。"
+    "en": "Scope is native CF-20 assets, not ERC-20/BEP-20 tokens. Picnic is a historical/deprecated route, not a current wallet option in this release. Shipovnik: a verifier flaw that Fireblocks published for Shipovnik (its write-up does not name Cellframe) is still in the dap-sdk code, but the build files suggest current nodes do not compile Shipovnik in. There is no public block API, scan.cellframe.net timed out on 2026-11-27, and the mainnet date rests on the project's own Telegram post.",
+    "zh": "范围限于原生 CF-20 资产，不含 ERC-20/BEP-20 代币。Shipovnik：Fireblocks 公布的 Shipovnik 验签漏洞（文章没有点名 Cellframe）仍在 dap-sdk 代码中，但从构建文件看，当前节点没有编译 Shipovnik。没有公开的出块接口，2026-11-27 访问 scan.cellframe.net 超时，主网日期只出自项目自己的 Telegram 帖子。"
    },
    "latest_step": {
-    "date": "2023-07-12",
-    "text": "Mainnet launched on the new node software.",
-    "zh": "主网在新节点软件上启动。"
+    "date": "2023-07-13",
+    "text": "Cellframe's official channel announces that the Backbone mainnet is live on new node software.",
+    "zh": "Cellframe 官方频道宣布 Backbone 主网换用新节点软件上线。"
    },
    "milestones": [
     {
-     "date": "2023-07-12",
+     "date": "2023-07-13",
      "type": "mainnet",
-     "name": "Cellframe mainnet launches (Backbone network on the new node software).",
-     "zh": "Cellframe 主网上线（Backbone 网络换用新节点软件）。",
+     "name": "Cellframe's official channel announces that the Backbone mainnet is live on new node software.",
+     "zh": "Cellframe 官方频道宣布 Backbone 主网换用新节点软件上线。",
      "grade": "official",
-     "source_url": "https://cellframe.net/blog/ama-with-ceo-dmitry-gerasimov-july-13-2023/",
+     "source_url": "https://t.me/cellframeworld/488",
      "verified": true
     }
    ],
@@ -4068,13 +4083,13 @@
     "date": "2026-11-26"
    },
    "pq_mainnet_since": {
-    "date": "2023-07-12",
+    "date": "2023-07-13",
     "basis": "relaunch",
     "event": {
-     "en": "The Backbone mainnet went live on new software; its wallets have signed with Dilithium by default since then.",
-     "zh": "Backbone 主网换用新软件上线；此后钱包默认用 Dilithium 签名。"
+     "en": "Cellframe's official channel posted \"Mainnet is live!\" on 13 July 2023 (12:47 UTC), the same day it updated the Backbone network to new node software.",
+     "zh": "Cellframe 官方频道 2023-07-13（12:47 UTC）发布「主网上线」，同日 Backbone 网络换用新节点软件。"
     },
-    "source_url": "https://cellframe.net/blog/ama-with-ceo-dmitry-gerasimov-july-13-2023/",
+    "source_url": "https://t.me/cellframeworld/488",
     "grade": "official"
    },
    "audit": {
@@ -4104,6 +4119,10 @@
      "source_url": "https://github.com/demlabs-cellframe/cellframe-sdk/blob/efec97eb18b84b4f2705ffe253f35ccb7ac9a015/modules/net/dap_chain_node_cli_cmd.c#L2396-L2401",
      "nothing_found": false
     }
+   ],
+   "sources": [
+    "https://cellframe.net/blog/ama-with-ceo-dmitry-gerasimov-july-13-2023/",
+    "https://www.fireblocks.com/blog/shipovnik-signature-forgery-discovered"
    ]
   },
   {
@@ -4118,7 +4137,7 @@
    "layer": "L1",
    "projects_id": "quantumcoin",
    "stage": 5,
-   "stage_label": "Default",
+   "stage_label": "Mainnet default",
    "stage_basis": {
     "en": "Mainnet transfers use hybrid signatures: after block 3,426,263 the default is Ed25519 + ML-DSA, with an SLH-DSA public key embedded in the signature (compact mode).",
     "zh": "主网转账使用混合签名：区块 3,426,263 之后，默认是 Ed25519 加 ML-DSA，签名里嵌入 SLH-DSA 公钥（紧凑模式）。"
@@ -4143,7 +4162,7 @@
     "family"
    ],
    "consensus": {
-    "en": "PoS",
+    "en": "Proof of Stake (PoS)",
     "zh": "权益证明（PoS）"
    },
    "holder_can_use_today": {
@@ -4306,7 +4325,7 @@
    "layer": "L1",
    "projects_id": "neptune-cash",
    "stage": 5,
-   "stage_label": "Default",
+   "stage_label": "Mainnet default",
    "stage_basis": {
     "en": "Mainnet spends are authorized by hash-preimage locks checked in STARK proofs, with no elliptic-curve signature.",
     "zh": "主网的花费由哈希原像锁授权，并在 STARK 证明中验证，不使用椭圆曲线签名。"
@@ -4329,7 +4348,7 @@
     "custom"
    ],
    "consensus": {
-    "en": "PoW",
+    "en": "Proof of Work (PoW)",
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
@@ -4443,7 +4462,7 @@
    "layer": "L1",
    "projects_id": "quantus",
    "stage": 5,
-   "stage_label": "Default",
+   "stage_label": "Mainnet default",
    "stage_basis": {
     "en": "Mainnet transfers have been signed with ML-DSA by default since launch on 9 September 2026.",
     "zh": "主网自 2026-09-09 上线起，转账默认使用 ML-DSA 签名。"
@@ -4466,7 +4485,7 @@
     "fips204"
    ],
    "consensus": {
-    "en": "PoW",
+    "en": "Proof of Work (PoW)",
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
@@ -4479,10 +4498,23 @@
    },
    "latest_step": {
     "date": "2026-09-09",
-    "text": "Mainnet launched; the runtime accepts ML-DSA-87 and ML-DSA-65 signatures.",
-    "zh": "主网上线；运行时接受 ML-DSA-87 和 ML-DSA-65 签名。"
+    "text": "Mainnet runtime accepts Dilithium87 and Dilithium65 (ML-DSA-87 and ML-DSA-65) signatures from the launch tag v1.0.0-gm onward.",
+    "zh": "主网运行时从上线版本 v1.0.0-gm 起就接受 Dilithium87 和 Dilithium65（即 ML-DSA-87 和 ML-DSA-65）签名。"
    },
    "milestones": [
+    {
+     "date": "2026-08-17",
+     "type": "wallet",
+     "grade": "primary",
+     "verified": true,
+     "name": "Quantus Cold Wallet, an air-gapped ML-DSA transaction signer, has its first release (cold-wallet-v1.2.0+9).",
+     "zh": "Quantus 冷钱包首次发布（cold-wallet-v1.2.0+9），这是一个离线签名的 ML-DSA 交易签名器。",
+     "source_url": "https://github.com/Quantus-Network/quantus-apps/releases/tag/cold-wallet-v1.2.0%2B9",
+     "status": {
+      "en": "Released",
+      "zh": "已发布"
+     }
+    },
     {
      "date": "2026-09-09",
      "type": "mainnet",
@@ -4633,7 +4665,7 @@
    "layer": "L1",
    "projects_id": "xcoin",
    "stage": 5,
-   "stage_label": "Default",
+   "stage_label": "Mainnet default",
    "stage_basis": {
     "en": "Mainnet transfers are signed with ML-DSA-65 by default, with an SLH-DSA fallback leaf.",
     "zh": "主网转账默认使用 ML-DSA-65 签名，另有 SLH-DSA 备用路径。"
@@ -4657,7 +4689,7 @@
     "fips205"
    ],
    "consensus": {
-    "en": "PoW",
+    "en": "Proof of Work (PoW)",
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
@@ -4670,8 +4702,8 @@
    },
    "latest_step": {
     "date": "2026-09-26",
-    "text": "Mainnet genesis block, with ML-DSA-65 signing from the start.",
-    "zh": "主网创世区块，从一开始就用 ML-DSA-65 签名。"
+    "text": "Mainnet genesis block, with ML-DSA-65 signing and SLH-DSA-SHA2-128s fallback leaves from the start.",
+    "zh": "主网创世区块，从一开始就用 ML-DSA-65 签名，另有 SLH-DSA-SHA2-128s 备用分支。"
    },
    "milestones": [
     {
@@ -4743,7 +4775,7 @@
    "layer": "L1",
    "projects_id": "qtcchain",
    "stage": 5,
-   "stage_label": "Default",
+   "stage_label": "Mainnet default",
    "stage_basis": {
     "en": "Mainnet transfers are signed with ML-DSA-44 by default, with SLH-DSA as a fallback.",
     "zh": "主网转账默认使用 ML-DSA-44 签名，SLH-DSA 作为备用。"
@@ -4767,7 +4799,7 @@
     "fips205"
    ],
    "consensus": {
-    "en": "PoW",
+    "en": "Proof of Work (PoW)",
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
@@ -4780,8 +4812,8 @@
    },
    "latest_step": {
     "date": "2026-10-05",
-    "text": "Mainnet restarted from a new genesis block (v0.2.0); block 1 mints 2,000,000 QTC to the project treasury.",
-    "zh": "主网从新的创世区块重启（v0.2.0）；第 1 块向项目金库铸出 2,000,000 QTC。"
+    "text": "The project abandons mainnet v1 and restarts from a new genesis block (v0.2.0); block 1 pays 2,000,000 QTC to the project treasury.",
+    "zh": "项目放弃主网 v1，从新的创世区块重启（v0.2.0）；第 1 个区块向项目金库支付 2,000,000 QTC。"
    },
    "milestones": [
     {
@@ -4877,7 +4909,7 @@
    "layer": "L1",
    "projects_id": "soqucoin",
    "stage": 5,
-   "stage_label": "Default",
+   "stage_label": "Mainnet default",
    "stage_basis": {
     "en": "Mainnet transfers are signed with ML-DSA-44 by default.",
     "zh": "主网转账默认使用 ML-DSA-44 签名。"
@@ -4900,7 +4932,7 @@
     "fips204"
    ],
    "consensus": {
-    "en": "PoW",
+    "en": "Proof of Work (PoW)",
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
@@ -4913,8 +4945,8 @@
    },
    "latest_step": {
     "date": "2026-10-13",
-    "text": "Mainnet block 1, with ML-DSA-44 post-quantum outputs from the start.",
-    "zh": "主网第 1 块，从一开始就有 ML-DSA-44 抗量子输出。"
+    "text": "Mainnet block 1, with post-quantum (PQ-WSH) outputs signed with ML-DSA-44 from the start.",
+    "zh": "主网第 1 个区块，从一开始就使用以 ML-DSA-44 签名的抗量子（PQ-WSH）输出。"
    },
    "milestones": [
     {
@@ -5039,7 +5071,7 @@
    "stage_label": "Proposal",
    "stage_basis": {
     "en": "Official documentation says XLINK pairs ML-DSA-65 with secp256k1 on the public testnet, but no code or checked transaction confirms it, so the stage is capped at 2.",
-    "zh": "官方文档说测试网上 XLINK 把 ML-DSA-65 和 secp256k1 配对使用，但没有代码或核对过的交易能证实，所以最高记 2 档。"
+    "zh": "官方文档说测试网上 XLINK 把 ML-DSA-65 和 secp256k1 配对使用，但没有代码或核对过的交易能证实，所以最高记阶段 2。"
    },
    "algo": {
     "en": "ML-DSA-65 paired with secp256k1",
@@ -5049,8 +5081,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "PoA · Testnet",
-    "zh": "权威证明 · 测试网"
+    "en": "Proof of Authority (PoA) · Testnet",
+    "zh": "权威证明（PoA）· 测试网"
    },
    "holder_can_use_today": {
     "en": "No post-quantum option on mainnet. The project documents ML-DSA-65 pairing (XLINK) on its testnet.",
@@ -5161,7 +5193,7 @@
     "falcon"
    ],
    "consensus": {
-    "en": "PoW",
+    "en": "Proof of Work (PoW)",
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
@@ -5187,7 +5219,7 @@
     },
     "next": {
      "en": "Whether node teams take CHIP-2026-06 into a network upgrade. Activation on chipnet, BCH's upgrade test network, would mean stage 3.",
-     "zh": "节点团队是否把 CHIP-2026-06 纳入网络升级。若在 BCH 的升级测试网 chipnet 上激活，即到 3 档。"
+     "zh": "节点团队是否把 CHIP-2026-06 纳入网络升级。若在 BCH 的升级测试网 chipnet 上激活，即到阶段 3。"
     }
    },
    "latest_step": {
@@ -5260,7 +5292,7 @@
      },
      "reason": {
       "en": "Community press release with no wallet versions and no audit; not checked against wallet release notes. Third-party wallets would not raise the stage anyway.",
-      "zh": "社区新闻稿，没有给出钱包版本或审计信息，未与钱包发布说明核对；第三方钱包本来也不计入档位。"
+      "zh": "社区新闻稿，没有给出钱包版本或审计信息，未与钱包发布说明核对；第三方钱包本来也不计入阶段。"
      },
      "url": "https://thequantuminsider.com/2026/05/26/bitcoin-quantumroot-vaults-go-live-on-cashvm-upgrade-unlocks-turing-complete-defi-on-l1-with-cashtokens/"
     }
@@ -5345,7 +5377,7 @@
     "none"
    ],
    "consensus": {
-    "en": "PoW",
+    "en": "Proof of Work (PoW)",
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
@@ -5375,20 +5407,20 @@
     }
    },
    "latest_step": {
-    "date": "2019-10-20",
+    "date": "2019-10-21",
     "text": "LIP-0003 (MWEB) plans an ElGamal switch commitment for amount commitments, to be activated if quantum computers become a threat.",
     "zh": "LIP-0003（MWEB）计划为金额承诺加入 ElGamal 切换承诺，在量子计算机构成威胁时启用。"
    },
    "milestones": [
     {
-     "date": "2019-10-20",
+     "date": "2019-10-21",
      "type": "proposal",
      "grade": "primary",
      "name": "LIP-0003 (MWEB, Draft) says MimbleWimble will get an ElGamal switch commitment, to be activated by miner signaling if quantum computers become a threat, and that the implementation still needs discussion. It protects amount commitments, not holder keys.",
      "zh": "LIP-0003（MWEB，草案）提到 MimbleWimble 将带 ElGamal 切换承诺，量子计算机构成威胁时由矿工信号激活，并说明具体实现还要讨论。它保护的是金额承诺，不是持币人密钥。",
      "status": {
       "en": "Mention only; does not count",
-      "zh": "仅提及，不计入档位"
+      "zh": "仅提及，不计入阶段"
      },
      "source_url": "https://github.com/litecoin-project/lips/blob/73cb2a6cea05b3891e7986ca215e7ccf4a49cb41/lip-0003.mediawiki#L219-L227",
      "verified": true,
@@ -5447,8 +5479,8 @@
      "name": "litecoin-project/lips: no post-quantum LIP.",
      "zh": "litecoin-project/lips：没有抗量子 LIP。",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/litecoin-project/lips",
      "nothing_found": true
@@ -5475,7 +5507,7 @@
    "coingecko_id": "ethereum-classic",
    "mcap_rank": 71,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "stage_basis": {
     "en": "There is no post-quantum work from ETC's core developers; the only proposal is an outside contributor's open ECIP pull request (#557).",
     "zh": "ETC 核心开发者没有抗量子方面的工作；唯一的提案是外部贡献者提交、尚未合并的 ECIP 拉取请求 #557。"
@@ -5488,12 +5520,12 @@
     "none"
    ],
    "consensus": {
-    "en": "PoW",
+    "en": "Proof of Work (PoW)",
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level. A third-party, unaudited demo contract (skinnyCAT by Classix) lets holders lock ETC to a leanSPHINCS key on mainnet; it is not part of ETC and does not change the stage.",
-    "zh": "协议层没有。第三方、未审计的演示合约 skinnyCAT（Classix 团队）允许持币人在主网把 ETC 锁到 leanSPHINCS 密钥下；它不属于 ETC 协议，不改变档位。"
+    "zh": "协议层没有。第三方、未审计的演示合约 skinnyCAT（Classix 团队）允许持币人在主网把 ETC 锁到 leanSPHINCS 密钥下；它不属于 ETC 协议，不改变阶段。"
    },
    "note": {
     "en": "Even if the draft precompile were adopted, it would let contracts verify ML-DSA signatures; ordinary accounts would still be controlled by their existing keys. skinnyCAT still needs an ordinary ECDSA account to pay gas.",
@@ -5502,7 +5534,7 @@
    "four": {
     "today": {
      "en": "Nothing at the protocol level. A third-party, unaudited demo contract (skinnyCAT by Classix) lets holders lock ETC to a leanSPHINCS key on mainnet; it is not part of ETC and does not change the stage.",
-     "zh": "协议层没有。第三方、未审计的演示合约 skinnyCAT（Classix 团队）允许持币人在主网把 ETC 锁到 leanSPHINCS 密钥下；它不属于 ETC 协议，不改变档位。"
+     "zh": "协议层没有。第三方、未审计的演示合约 skinnyCAT（Classix 团队）允许持币人在主网把 ETC 锁到 leanSPHINCS 密钥下；它不属于 ETC 协议，不改变阶段。"
     },
     "watch": {
      "en": "Even if the draft precompile were adopted, it would let contracts verify ML-DSA signatures; ordinary accounts would still be controlled by their existing keys. skinnyCAT still needs an ordinary ECDSA account to pay gas.",
@@ -5514,13 +5546,13 @@
     },
     "next": {
      "en": "Whether ECIP pull request #557 (ML-DSA precompile) is merged as a Draft ECIP, which would mean stage 2.",
-     "zh": "ECIP 拉取请求 #557（ML-DSA 预编译）是否以草案状态合并，合并即到 2 档。"
+     "zh": "ECIP 拉取请求 #557（ML-DSA 预编译）是否以草案状态合并，合并即到阶段 2。"
     }
    },
    "latest_step": {
     "date": "2026-01-26",
-    "text": "ECIPs pull request #557 opened: draft ML-DSA verification precompile from an outside contributor, marked WIP.",
-    "zh": "ECIPs 拉取请求 #557 开启：外部贡献者提交的 ML-DSA 验证预编译草案，标为 WIP。"
+    "text": "ECIPs pull request #557: draft 'Quantum-resistance for Ethereum Classic: ML-DSA verification precompile' from an outside contributor (GravityLabLLC), marked WIP.",
+    "zh": "ECIPs 拉取请求 #557：外部贡献者（GravityLabLLC）提交的「Quantum-resistance for Ethereum Classic: ML-DSA verification precompile」草案，标注 WIP。"
    },
    "milestones": [
     {
@@ -5661,7 +5693,7 @@
     "fips204"
    ],
    "consensus": {
-    "en": "PoW",
+    "en": "Proof of Work (PoW)",
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
@@ -5747,8 +5779,8 @@
      "name": "dashpay/dips: no post-quantum DIP (open DIP pull requests cover shielded payments and private documents).",
      "zh": "dashpay/dips：没有抗量子 DIP（未合并的 DIP 拉取请求涉及隐私支付和私密文档）。",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/dashpay/dips",
      "nothing_found": true
@@ -5781,7 +5813,7 @@
     "none"
    ],
    "consensus": {
-    "en": "PoW",
+    "en": "Proof of Work (PoW)",
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
@@ -5807,7 +5839,7 @@
     },
     "next": {
      "en": "KIP-22 (#48) being merged (stage 2 at most, since it only hides keys), or a KIP that adds a post-quantum signature.",
-     "zh": "KIP-22（#48）合并（它只隐藏公钥，最多 2 档），或出现加入抗量子签名的 KIP。"
+     "zh": "KIP-22（#48）合并（它只隐藏公钥，最多阶段 2），或出现加入抗量子签名的 KIP。"
     }
    },
    "latest_step": {
@@ -5824,7 +5856,7 @@
      "zh": "社区 KIP 草案「P2PKH-Blake2b-256-via-P2SH Shor's Algorithm Resistant Addresses」（bitcoinsSG）：钱包层地址，把公钥藏到花费时；不改共识。",
      "status": {
       "en": "Outside the KIP repo; hides keys only; not counted",
-      "zh": "不在 KIP 库内；只隐藏公钥；不计入档位"
+      "zh": "不在 KIP 库内；只隐藏公钥；不计入阶段"
      },
      "source_url": "https://github.com/bitcoinsSG/Kaspas-Phase-I-Towards-Quantum-Resiliency",
      "verified": true,
@@ -5945,7 +5977,7 @@
    "coingecko_id": "beldex",
    "mcap_rank": 94,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "stage_basis": {
     "en": "As of 2026-11-27, no post-quantum research, code or roadmap from the Beldex team was found; a press release mentions the topic with nothing behind it.",
     "zh": "截至 2026-11-27 未找到 Beldex 团队的抗量子研究、代码或路线图；只有一篇新闻稿提到这个方向，没有任何实质内容。"
@@ -5958,7 +5990,7 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS",
+    "en": "Proof of Stake (PoS)",
     "zh": "权益证明（PoS）"
    },
    "holder_can_use_today": {
@@ -6055,8 +6087,8 @@
      "name": "Beldex-Coin GitHub organization: no issue or pull request mentions quantum.",
      "zh": "Beldex-Coin GitHub 组织：没有任何议题或拉取请求提到量子。",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/Beldex-Coin",
      "nothing_found": true
@@ -6068,8 +6100,8 @@
      "name": "beldex.io: no mention of post-quantum cryptography and no roadmap item for it.",
      "zh": "beldex.io：没有提到抗量子密码，也没有相关路线图条目。",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://www.beldex.io/",
      "nothing_found": true
@@ -6118,7 +6150,7 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS",
+    "en": "Proof of Stake (PoS)",
     "zh": "权益证明（PoS）"
    },
    "holder_can_use_today": {
@@ -6144,7 +6176,7 @@
     },
     "next": {
      "en": "CIP-0206 (ML-DSA and SLH-DSA builtins, in 'Last Check') or CIP-0197 being merged would mean stage 2.",
-     "zh": "CIP-0206（ML-DSA 和 SLH-DSA 内置函数，处于「Last Check」阶段）或 CIP-0197 合并，即到 2 档。"
+     "zh": "CIP-0206（ML-DSA 和 SLH-DSA 内置函数，处于「Last Check」阶段）或 CIP-0197 合并，即到阶段 2。"
     }
    },
    "latest_step": {
@@ -6375,7 +6407,7 @@
     "fips204"
    ],
    "consensus": {
-    "en": "PoS",
+    "en": "Proof of Stake (PoS)",
     "zh": "权益证明（PoS）"
    },
    "holder_can_use_today": {
@@ -6401,7 +6433,7 @@
     },
     "next": {
      "en": "Stage 5 would need new accounts to use post-quantum keys by default. NEP-645 lists validator keys and on-chain verification host functions as follow-ups.",
-     "zh": "要到 5 档，需要新账户默认使用抗量子密钥。NEP-645 把验证人密钥和链上验证主机函数列为后续工作。"
+     "zh": "要到阶段 5，需要新账户默认使用抗量子密钥。NEP-645 把验证人密钥和链上验证主机函数列为后续工作。"
     }
    },
    "latest_step": {
@@ -6625,7 +6657,7 @@
    "coingecko_id": "avalanche-2",
    "mcap_rank": 28,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "stage_basis": {
     "en": "There is no post-quantum research, roadmap or proposal from Ava Labs or the Avalanche Foundation; a community idea was closed without becoming an ACP.",
     "zh": "Ava Labs 和 Avalanche 基金会都没有抗量子研究、路线图或提案；一份社区设想被关闭，没有成为 ACP。"
@@ -6638,7 +6670,7 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS",
+    "en": "Proof of Stake (PoS)",
     "zh": "权益证明（PoS）"
    },
    "holder_can_use_today": {
@@ -6664,7 +6696,7 @@
     },
     "next": {
      "en": "A post-quantum ACP in avalanche-foundation/ACPs; once merged as a proposal, that would mean stage 2.",
-     "zh": "avalanche-foundation/ACPs 出现抗量子 ACP；作为提案合并即到 2 档。"
+     "zh": "avalanche-foundation/ACPs 出现抗量子 ACP；作为提案合并即到阶段 2。"
     }
    },
    "latest_step": {
@@ -6728,8 +6760,8 @@
      "name": "avalanche-foundation/ACPs: no quantum-related ACP.",
      "zh": "avalanche-foundation/ACPs：没有与量子相关的 ACP。",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/avalanche-foundation/ACPs",
      "nothing_found": true
@@ -6741,8 +6773,8 @@
      "name": "ava-labs/avalanchego issues and pull requests: nothing on post-quantum signatures.",
      "zh": "ava-labs/avalanchego 的议题和拉取请求：没有抗量子签名相关内容。",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/ava-labs/avalanchego",
      "nothing_found": true
@@ -6784,8 +6816,8 @@
     "none"
    ],
    "consensus": {
-    "en": "NPoS (BABE + GRANDPA)",
-    "zh": "提名权益证明（NPoS，BABE + GRANDPA）"
+    "en": "Proof of Stake (PoS) · BABE + GRANDPA",
+    "zh": "权益证明（PoS）· BABE + GRANDPA"
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level. DOT accounts sign with sr25519, ed25519 or ECDSA keys, and none of these is post-quantum.",
@@ -6900,8 +6932,8 @@
      "name": "Merged RFC texts in polkadot-fellows/RFCs and issues/PRs in paritytech/polkadot-sdk: no merged post-quantum change for accounts or consensus.",
      "zh": "polkadot-fellows/RFCs 已合并的 RFC 文本，以及 paritytech/polkadot-sdk 的 issue 和 PR：账户和共识都没有已合并的抗量子改动。",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/polkadot-fellows/RFCs/tree/main/text",
      "nothing_found": true
@@ -6938,8 +6970,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "PoS (CometBFT)",
-    "zh": "权益证明（PoS，CometBFT）"
+    "en": "Proof of Stake (PoS) · CometBFT",
+    "zh": "权益证明（PoS）· CometBFT"
    },
    "holder_can_use_today": {
     "en": "Nothing on the Cosmos Hub. Accounts still sign with secp256k1; the ML-DSA-65 account keys in Cosmos SDK v0.55 reach ATOM holders only if the Hub upgrades to that SDK version.",
@@ -6973,8 +7005,8 @@
    },
    "latest_step": {
     "date": "2026-10-13",
-    "text": "cosmos-sdk pull requests open for account rekeying (#26865) and ML-DSA-65 key derivation in its own namespace (#26872).",
-    "zh": "cosmos-sdk 有两个拉取请求开启：账户换钥（#26865）和在独立命名空间派生 ML-DSA-65 密钥（#26872）。"
+    "text": "Open cosmos-sdk PRs: #26865 (account rekeying via MsgChangePubKey, revised ADR-034) and #26872 (derive ML-DSA-65 keys in their own PQHD/BIP85 namespace).",
+    "zh": "cosmos-sdk 未合并的 PR：#26865（通过 MsgChangePubKey 让账户换公钥，修订版 ADR-034）和 #26872（ML-DSA-65 密钥改用独立的 PQHD/BIP85 派生路径）。"
    },
    "milestones": [
     {
@@ -7132,8 +7164,8 @@
     "none"
    ],
    "consensus": {
-    "en": "Internet Computer Consensus (subnet BFT, NNS-governed)",
-    "zh": "Internet Computer 共识（子网 BFT，由 NNS 治理）"
+    "en": "Trusted-list consensus · Internet Computer Consensus",
+    "zh": "节点名单共识 · Internet Computer Consensus"
    },
    "holder_can_use_today": {
     "en": "ICP accounts and neurons are controlled by elliptic-curve keys, and the network certifies its state with threshold BLS signatures; neither is post-quantum.",
@@ -7167,8 +7199,8 @@
    },
    "latest_step": {
     "date": "2021-12-20",
-    "text": "NNS motion 35660 \"Long Term R&D: PQ Security\" adopted: a research goal with no design or dates.",
-    "zh": "NNS 动议 35660「Long Term R&D: PQ Security」通过：一个研究目标，没有设计和日期。"
+    "text": "NNS motion 35660 \"Long Term R&D: PQ Security\" adopted: objective \"make the IC secure against quantum-capable attackers\", led by Jens Groth and Andrea Cerulli.",
+    "zh": "NNS 动议 35660「长期研发：抗量子安全」获通过：目标是让 IC 能抵御具备量子能力的攻击者，由 Jens Groth 和 Andrea Cerulli 牵头。"
    },
    "milestones": [
     {
@@ -7295,8 +7327,8 @@
      "name": "dfinity/ic and dfinity/internet-identity issues and PRs: no post-quantum signature work.",
      "zh": "dfinity/ic 和 dfinity/internet-identity 的 issue 与 PR：没有抗量子签名相关工作。",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/dfinity/ic/issues?q=quantum",
      "nothing_found": true
@@ -7336,8 +7368,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "SCP (federated Byzantine agreement)",
-    "zh": "恒星共识协议（SCP，联邦拜占庭协议）"
+    "en": "Trusted-list consensus · SCP",
+    "zh": "节点名单共识 · SCP"
    },
    "holder_can_use_today": {
     "en": "On mainnet, a Soroban contract account can now require an ML-DSA signature, since Protocol 30 added ML-DSA verification. Ordinary G… accounts and every transaction envelope still sign with Ed25519.",
@@ -7367,7 +7399,7 @@
    },
    "stage_basis": {
     "en": "Since Protocol 30 implemented CAP-0087, mainnet smart contracts can verify ML-DSA signatures, but accounts still sign with Ed25519, and a contract account written by someone else does not count.",
-    "zh": "协议版本 30 实施 CAP-0087 后，主网合约可以验证 ML-DSA 签名；但账户仍用 Ed25519 签名，他人编写的合约账户不计入档位。"
+    "zh": "协议版本 30 实施 CAP-0087 后，主网合约可以验证 ML-DSA 签名；但账户仍用 Ed25519 签名，他人编写的合约账户不计入阶段。"
    },
    "latest_step": {
     "date": "2026-11-23",
@@ -7437,7 +7469,7 @@
      "zh": "Protocol 30 自第 65633432 号账本起在主网生效（StellarExpert 显示从这个账本起为协议版本 30，前一个账本为 29）：Soroban 合约可以验证 ML-DSA-44/65/87 签名。经典账户和交易签名不变。",
      "status": {
       "en": "Live on mainnet, contract level only (does not raise the stage)",
-      "zh": "主网已上线，仅限合约层（不提升档位）"
+      "zh": "主网已上线，仅限合约层（不提升阶段）"
      },
      "source_url": "https://stellar.expert/explorer/public/ledger/65633432",
      "verified": true
@@ -7539,7 +7571,7 @@
    "coingecko_id": "the-open-network",
    "mcap_rank": 30,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "algo": {
     "en": "None",
     "zh": "暂无"
@@ -7548,8 +7580,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (Catchain 2.0)",
-    "zh": "权益证明（PoS，Catchain 2.0）"
+    "en": "Proof of Stake (PoS) · Catchain 2.0",
+    "zh": "权益证明（PoS）· Catchain 2.0"
    },
    "holder_can_use_today": {
     "en": "TON wallets are smart contracts that check Ed25519 signatures, and the TVM has no post-quantum signature instruction a wallet could use instead.",
@@ -7636,8 +7668,8 @@
      "name": "ton-blockchain/TEPs: no quantum-related TEP among merged texts, issues or PRs.",
      "zh": "ton-blockchain/TEPs：已合并文本、issue 和 PR 中都没有量子相关的 TEP。",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/ton-blockchain/TEPs",
      "nothing_found": true
@@ -7649,8 +7681,8 @@
      "name": "TVM signature instructions in ton-blockchain/ton: CHKSIGNU/CHKSIGNS (Ed25519), ECRECOVER (secp256k1), P256_CHKSIGNU/S and BLS — no post-quantum check.",
      "zh": "ton-blockchain/ton 中 TVM 的验签指令：CHKSIGNU/CHKSIGNS（Ed25519）、ECRECOVER（secp256k1）、P256_CHKSIGNU/S 和 BLS，没有抗量子验签。",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/ton-blockchain/ton/blob/60d118a7891f0e730b480527eefb91f146a2e0c4/crypto/vm/tonops.cpp",
      "nothing_found": true
@@ -7662,8 +7694,8 @@
      "name": "Official documentation (ton-blockchain/docs, 542 text files): no mention of quantum or post-quantum signatures.",
      "zh": "官方文档（ton-blockchain/docs，542 个文本文件）：没有提到量子或抗量子签名。",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/ton-blockchain/docs",
      "nothing_found": true
@@ -7695,8 +7727,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "DPoS (Mysticeti)",
-    "zh": "委托权益证明（DPoS，Mysticeti）"
+    "en": "Delegated Proof of Stake (DPoS) · Mysticeti",
+    "zh": "委托权益证明（DPoS）· Mysticeti"
    },
    "holder_can_use_today": {
     "en": "On Sui testnet, accounts can sign transactions with ML-DSA-65, on their own or as a multisig member alongside an Ed25519 key.",
@@ -7927,7 +7959,18 @@
     "zh": "没有找到对 Sui 集成代码的独立审计。底层 mldsa-native 库有形式化证明，Mysten Labs 重新跑过。",
     "source_url": "https://github.com/MystenLabs/mysten-mldsa-native-rs/blob/6026df816483127133f464f3be7c08fd98ff4904/VERIFICATION.md",
     "grade": "primary"
-   }
+   },
+   "checks": [
+    {
+     "date": "2026-12-03",
+     "type": "mainnet",
+     "grade": "primary",
+     "nothing_found": false,
+     "name": "Mainnet runs protocol version 142 with mldsa65_auth off, and the protocol config in mainnet-v1.85.2 turns it on only for chains other than mainnet.",
+     "zh": "主网运行协议版本 142，mldsa65_auth 关闭；mainnet-v1.85.2 的协议配置只在主网以外的链上打开它。",
+     "source_url": "https://github.com/MystenLabs/sui/blob/e36218779b8cae73cd5cd3bb07d7eef899385fa1/crates/sui-protocol-config/src/lib.rs#L5090-L5093"
+    }
+   ]
   },
   {
    "id": "hedera",
@@ -7951,8 +7994,8 @@
     "none"
    ],
    "consensus": {
-    "en": "Hashgraph (aBFT, stake-weighted)",
-    "zh": "哈希图（Hashgraph，异步拜占庭容错，按质押加权）"
+    "en": "Proof of Stake (PoS) · Hashgraph",
+    "zh": "权益证明（PoS）· Hashgraph"
    },
    "holder_can_use_today": {
     "en": "Hedera accounts use Ed25519 or ECDSA secp256k1 keys, and Hedera itself says neither is quantum-resistant.",
@@ -8116,8 +8159,8 @@
     "none"
    ],
    "consensus": {
-    "en": "XDPoS 2.0 (delegated PoS, BFT)",
-    "zh": "XDPoS 2.0（委托权益证明，BFT）"
+    "en": "Delegated Proof of Stake (DPoS) · XDPoS 2.0",
+    "zh": "委托权益证明（DPoS）· XDPoS 2.0"
    },
    "holder_can_use_today": {
     "en": "XDC accounts are Ethereum-style secp256k1 accounts, and no post-quantum signing has been merged into the node software.",
@@ -8214,8 +8257,8 @@
      "name": "XIP repositories: XDC-Community/XIPs.github.io (3 XIPs, last updated 2023) and XinFinOrg/XIP (empty) contain no post-quantum proposal.",
      "zh": "XIP 仓库：XDC-Community/XIPs.github.io（3 个 XIP，2023 年后未更新）和 XinFinOrg/XIP（空仓库）都没有抗量子提案。",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/XDC-Community/XIPs.github.io",
      "nothing_found": true
@@ -8246,8 +8289,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "BFT sequencing by Super Validators (Global Synchronizer)",
-    "zh": "由超级验证者进行 BFT 排序（Global Synchronizer）"
+    "en": "Trusted-list consensus · Global Synchronizer",
+    "zh": "节点名单共识 · Global Synchronizer"
    },
    "holder_can_use_today": {
     "en": "Nothing on the public network. Parties holding CC sign with elliptic-curve keys (Ed25519 by default); ML-DSA-65 exists in Canton only behind an experimental switch.",
@@ -8281,8 +8324,8 @@
    },
    "latest_step": {
     "date": "2026-08-26",
-    "text": "Digital Asset's mid-2026 update: Canton plans to implement post-quantum algorithms over the next 6–12 months; ML-DSA signing is available behind an experimental flag.",
-    "zh": "Digital Asset 2026 年年中更新：Canton 计划在未来 6 到 12 个月内实现抗量子算法；ML-DSA 签名已可通过实验开关使用。"
+    "text": "Digital Asset's mid-2026 update: implement PQC over the next 6–12 months; ML-DSA signing behind an experimental flag; migration in three steps (implement schemes, ecosystem support, move parties to PQC keys).",
+    "zh": "Digital Asset 2026 年年中更新：未来 6 到 12 个月实现抗量子密码；ML-DSA 签名已可通过实验开关使用；迁移分三步（实现算法、生态支持、参与方改用抗量子密钥）。"
    },
    "milestones": [
     {
@@ -8371,8 +8414,8 @@
      "name": "canton-foundation/cips: no post-quantum CIP (\"CC Quantum\" in CIP-0114 is an unrelated holdings unit).",
      "zh": "canton-foundation/cips：没有抗量子相关的 CIP（CIP-0114 中的「CC Quantum」是与此无关的持仓单位）。",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/canton-foundation/cips",
      "nothing_found": true
@@ -8402,8 +8445,8 @@
     "falcon"
    ],
    "consensus": {
-    "en": "Proof of stake: TAO is staked to validators; blocks by Aura and GRANDPA",
-    "zh": "权益证明：TAO 质押给验证者；出块用 Aura 和 GRANDPA"
+    "en": "Proof of Authority (PoA) · Aura + GRANDPA",
+    "zh": "权威证明（PoA）· Aura + GRANDPA"
    },
    "holder_can_use_today": {
     "en": "A holder can create an ML-DSA-65 or Falcon wallet with btcli and move TAO into it. Transactions from that account are authorized by the post-quantum signature.",
@@ -8447,8 +8490,8 @@
    },
    "latest_step": {
     "date": "2026-11-11",
-    "text": "Mainnet turned on hashed accounts, which allow ML-DSA-65 and Falcon keys, at block 9,484,619.",
-    "zh": "主网在第 9,484,619 号区块开启哈希账户，允许 ML-DSA-65 和 Falcon 密钥。"
+    "text": "Mainnet turns on hashed accounts, which allow ML-DSA-65 and Falcon keys, at block 9,484,619 (17:46 UTC). An archive-node read by this site shows AdminUtils.HashedAccountsEnabled unset at block 9,484,618 and true at block 9,484,619.",
+    "zh": "主网在第 9,484,619 个区块（UTC 17:46）打开哈希账户开关，允许使用 ML-DSA-65 和 Falcon 密钥。本站读取归档节点：第 9,484,618 个区块时 AdminUtils.HashedAccountsEnabled 未设置，第 9,484,619 个区块时为开启。"
    },
    "milestones": [
     {
@@ -8670,8 +8713,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "PoS (CometBFT, Cosmos SDK with EVM)",
-    "zh": "权益证明（PoS，CometBFT，Cosmos SDK 加 EVM）"
+    "en": "Proof of Authority (PoA) · CometBFT",
+    "zh": "权威证明（PoA）· CometBFT"
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level. Accounts use secp256k1 (EVM) signatures only, and v1.9 is not released.",
@@ -8801,7 +8844,7 @@
    "coingecko_id": "mantle",
    "mcap_rank": 57,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "algo": {
     "en": "None yet",
     "zh": "暂无"
@@ -8810,8 +8853,8 @@
     "none"
    ],
    "consensus": {
-    "en": "Ethereum L2 (OP Stack rollup)",
-    "zh": "以太坊 L2（基于 OP Stack 的 rollup）"
+    "en": "Layer 2 rollup · OP Stack",
+    "zh": "二层 Rollup · OP Stack"
    },
    "holder_can_use_today": {
     "en": "Mantle accounts use secp256k1 (EVM) signatures only.",
@@ -8886,8 +8929,8 @@
      "name": "mantle-xyz/mantle-v2: no quantum-related issue or PR.",
      "zh": "mantle-xyz/mantle-v2：没有与抗量子相关的议题或 PR。",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/mantle-xyz/mantle-v2/issues?q=quantum",
      "nothing_found": true
@@ -8899,8 +8942,8 @@
      "name": "mantle-xyz/op-geth: no quantum-related issue or PR.",
      "zh": "mantle-xyz/op-geth：没有与抗量子相关的议题或 PR。",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/mantle-xyz/op-geth",
      "nothing_found": true
@@ -8933,7 +8976,7 @@
    "coingecko_id": "kucoin-shares",
    "mcap_rank": 75,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "algo": {
     "en": "None yet",
     "zh": "暂无"
@@ -8942,8 +8985,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoSA (proof of staked authority)",
-    "zh": "权益权威证明（PoSA）"
+    "en": "Delegated Proof of Stake (DPoS) · PoSA",
+    "zh": "委托权益证明（DPoS）· PoSA"
    },
    "holder_can_use_today": {
     "en": "KCC accounts use secp256k1 (EVM) signatures only.",
@@ -9016,8 +9059,8 @@
      "name": "kcc-community/KIPs (proposal repository, last push 2022-05-13): no quantum-related proposal.",
      "zh": "kcc-community/KIPs（提案库，最近一次更新在 2022-05-13）：没有与抗量子相关的提案。",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/kcc-community/KIPs",
      "nothing_found": true
@@ -9029,8 +9072,8 @@
      "name": "kcc-community/kcc: no quantum-related issue or PR.",
      "zh": "kcc-community/kcc：没有与抗量子相关的议题或 PR。",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/kcc-community/kcc",
      "nothing_found": true
@@ -9074,8 +9117,8 @@
     "fips205"
    ],
    "consensus": {
-    "en": "PoS (Bor block producers, Heimdall validators)",
-    "zh": "权益证明（PoS，Bor 出块，Heimdall 验证）"
+    "en": "Proof of Stake (PoS) · Bor + Heimdall",
+    "zh": "权益证明（PoS）· Bor + Heimdall"
    },
    "holder_can_use_today": {
     "en": "Polygon PoS accounts use secp256k1 (EVM) signatures only.",
@@ -9175,8 +9218,8 @@
      "name": "0xPolygon/Polygon-Improvement-Proposals: no quantum, ML-DSA, Falcon or Dilithium proposal.",
      "zh": "0xPolygon/Polygon-Improvement-Proposals：没有与抗量子、ML-DSA、Falcon 或 Dilithium 相关的提案。",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/0xPolygon/Polygon-Improvement-Proposals",
      "nothing_found": true
@@ -9200,7 +9243,7 @@
    "coingecko_id": "gatechain-token",
    "mcap_rank": 78,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "algo": {
     "en": "None yet",
     "zh": "暂无"
@@ -9209,8 +9252,8 @@
     "none"
    ],
    "consensus": {
-    "en": "Gate Layer: L2 rollup; GateChain: Tendermint-based PoS",
-    "zh": "Gate Layer：L2 rollup；GateChain：基于 Tendermint 的权益证明"
+    "en": "Layer 2 rollup",
+    "zh": "二层 Rollup"
    },
    "holder_can_use_today": {
     "en": "Accounts use secp256k1 (EVM) signatures only.",
@@ -9283,8 +9326,8 @@
      "name": "gatechain/node-binary (Gate Layer and GateChain node releases): no quantum-related issue or PR.",
      "zh": "gatechain/node-binary（Gate Layer 与 GateChain 节点发布仓库）：没有与抗量子相关的议题或 PR。",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/gatechain/node-binary",
      "nothing_found": true
@@ -9296,8 +9339,8 @@
      "name": "gatechain-docs: no post-quantum page found in the file tree.",
      "zh": "gatechain-docs：文件目录里没有抗量子相关页面。",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/gatechain/gatechain-docs",
      "nothing_found": true
@@ -9320,7 +9363,7 @@
    "coingecko_id": "injective-protocol",
    "mcap_rank": 89,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "algo": {
     "en": "None yet",
     "zh": "暂无"
@@ -9329,8 +9372,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (CometBFT)",
-    "zh": "权益证明（PoS，CometBFT）"
+    "en": "Proof of Stake (PoS) · CometBFT",
+    "zh": "权益证明（PoS）· CometBFT"
    },
    "holder_can_use_today": {
     "en": "Accounts use secp256k1 (and Ethereum-style) signatures only.",
@@ -9440,8 +9483,8 @@
      "name": "InjectiveLabs/injective-chain-releases: no quantum-related issue or PR.",
      "zh": "InjectiveLabs/injective-chain-releases：没有与抗量子相关的议题或 PR。",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/InjectiveLabs/injective-chain-releases",
      "nothing_found": true
@@ -9470,7 +9513,7 @@
    "coingecko_id": "pi-network",
    "mcap_rank": 91,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "algo": {
     "en": "None yet",
     "zh": "暂无"
@@ -9479,16 +9522,16 @@
     "none"
    ],
    "consensus": {
-    "en": "Stellar Consensus Protocol (fork of Stellar Core)",
-    "zh": "恒星共识协议（基于 Stellar Core 修改）"
+    "en": "Trusted-list consensus · SCP",
+    "zh": "节点名单共识 · SCP"
    },
    "holder_can_use_today": {
     "en": "Accounts use Ed25519 signatures only.",
     "zh": "账户只用 Ed25519 签名。"
    },
    "note": {
-    "en": "PiRC contains many outside submissions that mention quantum; none is from the core team and none is merged.",
-    "zh": "PiRC 里有不少外部提交提到 quantum，但没有一条来自核心团队，也没有合并。"
+    "en": "PiRC contains many outside submissions that mention quantum; none is from the core team and none is merged. Its consensus is the Stellar Consensus Protocol, from a fork of Stellar Core.",
+    "zh": "PiRC 里有不少外部提交提到 quantum，但没有一条来自核心团队，也没有合并。其共识是 Stellar 共识协议（SCP），来自 Stellar Core 的分叉。"
    },
    "four": {
     "today": {
@@ -9559,8 +9602,8 @@
      "name": "PiNetwork/PiRC (official RFC repo; last core-team commit 2026-04-17): 8 outside submissions mention quantum, none from the core team, none merged. Recorded as proposals; stage stays 0.",
      "zh": "PiNetwork/PiRC（官方 RFC 仓库，核心团队最近一次提交在 2026-04-17）：有 8 条外部提交提到 quantum，均非核心团队所提，均未合并，按提案记录，阶段保持 0。",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/PiNetwork/PiRC/issues?q=quantum",
      "nothing_found": true
@@ -9593,8 +9636,8 @@
     "none"
    ],
    "consensus": {
-    "en": "Proof of Transfer, anchored to Bitcoin",
-    "zh": "转移证明（PoX），锚定比特币"
+    "en": "Proof of Transfer (PoX)",
+    "zh": "转移证明（PoX）"
    },
    "holder_can_use_today": {
     "en": "Nothing at account level. Stacks accounts use secp256k1 signatures.",
@@ -9735,8 +9778,8 @@
      "name": "stacksgov/sips (SIP repo): no quantum or post-quantum SIP (0 hits).",
      "zh": "stacksgov/sips（SIP 仓库）：没有与量子或抗量子相关的 SIP（0 条命中）。",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/stacksgov/sips",
      "nothing_found": true
@@ -9756,7 +9799,7 @@
    "coingecko_id": "whitebit",
    "mcap_rank": 15,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "algo": {
     "en": "None yet",
     "zh": "暂无"
@@ -9765,8 +9808,8 @@
     "none"
    ],
    "consensus": {
-    "en": "Layer 2 rollup (OP Stack, settles on Ethereum)",
-    "zh": "二层 Rollup（OP Stack，结算在以太坊）"
+    "en": "Layer 2 rollup · OP Stack",
+    "zh": "二层 Rollup · OP Stack"
    },
    "holder_can_use_today": {
     "en": "Holders use the classical signatures of the chain's EVM-style accounts; no post-quantum option is public.",
@@ -9840,8 +9883,8 @@
      "name": "whitechain-labs/node and WhiteBIT-Exchange/wbt: no quantum-related issue or PR",
      "zh": "whitechain-labs/node 与 WhiteBIT-Exchange/wbt：没有与量子相关的议题或 PR",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/whitechain-labs/node",
      "nothing_found": true
@@ -9853,8 +9896,8 @@
      "name": "docs.whitechain.io: no post-quantum item",
      "zh": "docs.whitechain.io：没有抗量子条目",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://docs.whitechain.io/llms.txt",
      "nothing_found": true
@@ -9877,7 +9920,7 @@
    "coingecko_id": "memecore",
    "mcap_rank": 46,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "algo": {
     "en": "None yet",
     "zh": "暂无"
@@ -9886,16 +9929,16 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (Proof of Meme: staking and delegation)",
-    "zh": "权益证明（PoS，项目称 Proof of Meme：质押与委托）"
+    "en": "Proof of Stake (PoS)",
+    "zh": "权益证明（PoS）"
    },
    "holder_can_use_today": {
     "en": "Holders use the classical signatures of the chain's EVM-style accounts; no post-quantum option is public.",
     "zh": "持币人使用该链 EVM 类账户的传统签名；没有公开的抗量子选项。"
    },
    "note": {
-    "en": "Absence of public work is not a statement about the project's private plans; this tracker only counts what is public.",
-    "zh": "没有公开进展不代表项目内部没有计划；本表只统计公开信息。"
+    "en": "Absence of public work is not a statement about the project's private plans; this tracker only counts what is public. MemeCore calls its consensus Proof of Meme: validators are chosen by staking and delegation.",
+    "zh": "没有公开进展不代表项目内部没有计划；本表只统计公开信息。MemeCore 把它的共识称为 Proof of Meme：验证者按质押和委托选出。"
    },
    "four": {
     "today": {
@@ -9958,8 +10001,8 @@
      "name": "Go-MemeCore: no quantum-related issue or PR",
      "zh": "Go-MemeCore：没有与量子相关的议题或 PR",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/MemeCore-Foundation/Go-MemeCore",
      "nothing_found": true
@@ -9971,8 +10014,8 @@
      "name": "docs.memecore.com: no post-quantum item",
      "zh": "docs.memecore.com：没有抗量子条目",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://docs.memecore.com/llms.txt",
      "nothing_found": true
@@ -9998,7 +10041,7 @@
    "coingecko_id": "okb",
    "mcap_rank": 44,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "algo": {
     "en": "None yet",
     "zh": "暂无"
@@ -10007,8 +10050,8 @@
     "none"
    ],
    "consensus": {
-    "en": "Layer 2 on Ethereum with a sequencer",
-    "zh": "以太坊二层网络，由排序器出块"
+    "en": "Layer 2 rollup",
+    "zh": "二层 Rollup"
    },
    "holder_can_use_today": {
     "en": "Holders use the classical signatures of the chain's EVM-style accounts; no post-quantum option is public.",
@@ -10082,8 +10125,8 @@
      "name": "okx/xlayer-reth, xlayer-docs, xlayer-toolkit: no quantum-related issue or PR",
      "zh": "okx/xlayer-reth、xlayer-docs、xlayer-toolkit：没有与量子相关的议题或 PR",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/okx/xlayer-reth",
      "nothing_found": true
@@ -10095,8 +10138,8 @@
      "name": "X Layer docs and public roadmap: no post-quantum item",
      "zh": "X Layer 文档和公开路线图：没有抗量子条目",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://web3.okx.com/xlayer",
      "nothing_found": true
@@ -10119,7 +10162,7 @@
    "coingecko_id": "bitway",
    "mcap_rank": 34,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "algo": {
     "en": "None yet",
     "zh": "暂无"
@@ -10128,8 +10171,8 @@
     "none"
    ],
    "consensus": {
-    "en": "DPoS (CometBFT, Cosmos SDK)",
-    "zh": "委托权益证明（DPoS，CometBFT，Cosmos SDK）"
+    "en": "Proof of Stake (PoS) · CometBFT",
+    "zh": "权益证明（PoS）· CometBFT"
    },
    "holder_can_use_today": {
     "en": "Holders sign with the chain's classical Cosmos SDK account keys; no post-quantum option is public.",
@@ -10214,8 +10257,8 @@
      "name": "bitwaylabs/bitway and networks: no quantum-related issue or PR",
      "zh": "bitwaylabs/bitway 与 networks：没有与量子相关的议题或 PR",
      "status": {
-      "en": "No public progress",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/bitwaylabs/bitway",
      "nothing_found": true
@@ -10248,16 +10291,16 @@
     "nonstd"
    ],
    "consensus": {
-    "en": "PoW (proof of useful work: matrix multiplication)",
-    "zh": "工作量证明（PoW，有用工作量证明：矩阵乘法）"
+    "en": "Proof of Work (PoW)",
+    "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
     "en": "A holder cannot create a post-quantum address today: the wallet's partial PQ support was removed on 2026-10-26 pending a full P2MR wallet.",
     "zh": "持币人今天无法创建抗量子地址：钱包里的部分抗量子支持已于 2026-10-26 移除，等待完整的 P2MR 钱包。"
    },
    "note": {
-    "en": "Whether OP_CHECKXMSSSIG is active in mainnet consensus was not verified; the XMSS library is stateful, and reusing a message uid breaks it.",
-    "zh": "未能核实 OP_CHECKXMSSSIG 是否已在主网共识中启用；XMSS 库是有状态的，重复使用消息编号会使其失效。"
+    "en": "Whether OP_CHECKXMSSSIG is active in mainnet consensus was not verified; the XMSS library is stateful, and reusing a message uid breaks it. Its proof of work is what the project calls proof of useful work: mining performs matrix multiplications.",
+    "zh": "未能核实 OP_CHECKXMSSSIG 是否已在主网共识中启用；XMSS 库是有状态的，重复使用消息编号会使其失效。它的工作量证明被项目称为「有用工作量证明」：挖矿做的是矩阵乘法。"
    },
    "four": {
     "today": {
@@ -10425,7 +10468,7 @@
    "coingecko_id": null,
    "mcap_rank": null,
    "stage": 5,
-   "stage_label": "Default",
+   "stage_label": "Mainnet default",
    "algo": {
     "en": "ML-DSA-65 (FIPS 204) for transactions, blocks and votes; SHA3-256 addresses",
     "zh": "ML-DSA-65（FIPS 204）用于交易、区块和验证者投票；地址用 SHA3-256"
@@ -10434,8 +10477,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "BFT (one validator today)",
-    "zh": "BFT（目前只有 1 个验证者）"
+    "en": "Trusted-list consensus",
+    "zh": "节点名单共识"
    },
    "holder_can_use_today": {
     "en": "Native SPLD on Splendor Quantum is held at SQ: addresses and every transfer is signed with ML-DSA-65. SPLD still on the legacy EVM chain 2691 is not covered until it is migrated.",
@@ -10668,7 +10711,7 @@
    "coingecko_id": null,
    "mcap_rank": null,
    "stage": 5,
-   "stage_label": "Default",
+   "stage_label": "Mainnet default",
    "algo": {
     "en": "SLH-DSA-SHA2-128s-bounded30: a reduced-usage SLH-DSA profile (3,680-byte signatures, 2^30 signatures per key)",
     "zh": "SLH-DSA-SHA2-128s-bounded30：限次使用的 SLH-DSA 变体（签名 3,680 字节，每把密钥最多 2^30 次签名）"
@@ -10677,16 +10720,16 @@
     "nonstd"
    ],
    "consensus": {
-    "en": "PoW (SHA-256 + AuxPoW merge mining)",
-    "zh": "工作量证明（PoW，SHA-256，支持 AuxPoW 合并挖矿）"
+    "en": "Proof of Work (PoW) · SHA-256",
+    "zh": "工作量证明（PoW）· SHA-256"
    },
    "holder_can_use_today": {
     "en": "QBT sits in P2MR outputs that hide the spend key until first use, and every spend carries a hash-based SLH-DSA-family signature. There are no elliptic-curve spend paths on the launch chain.",
     "zh": "QBT 存放在 P2MR 输出里，首次花费前不暴露花费公钥；每次花费都带一个基于哈希的 SLH-DSA 系签名。上线链上没有椭圆曲线花费路径。"
    },
    "note": {
-    "en": "The profile is not a FIPS 205 parameter set: FIPS 205 SLH-DSA-SHA2-128s signatures are 7,856 bytes, this one is 3,680 bytes and is designed for at most 2^30 signatures per key. That limit is a wallet rule, not a consensus rule: consensus verifiers keep no usage counter. The wallet tracks that limit per descriptor copy, so using one key in several wallets can exceed it.",
-    "zh": "这个参数集不是 FIPS 205 标准参数：标准 SLH-DSA-SHA2-128s 签名为 7,856 字节，这里只有 3,680 字节，每把密钥按设计最多只能签 2^30 次。这个上限是钱包规则，不是共识规则：共识验证不记使用次数。钱包按每份描述符副本计数，同一把密钥放进多个钱包可能超限。"
+    "en": "The profile is not a FIPS 205 parameter set: FIPS 205 SLH-DSA-SHA2-128s signatures are 7,856 bytes, this one is 3,680 bytes and is designed for at most 2^30 signatures per key. That limit is a wallet rule, not a consensus rule: consensus verifiers keep no usage counter. The wallet tracks that limit per descriptor copy, so using one key in several wallets can exceed it. Mining is SHA-256 proof of work with AuxPoW merge mining.",
+    "zh": "这个参数集不是 FIPS 205 标准参数：标准 SLH-DSA-SHA2-128s 签名为 7,856 字节，这里只有 3,680 字节，每把密钥按设计最多只能签 2^30 次。这个上限是钱包规则，不是共识规则：共识验证不记使用次数。钱包按每份描述符副本计数，同一把密钥放进多个钱包可能超限。挖矿采用 SHA-256 工作量证明，并支持 AuxPoW 联合挖矿。"
    },
    "four": {
     "today": {
@@ -10721,9 +10764,9 @@
     "grade": "primary"
    },
    "latest_step": {
-    "date": "2026-11-13",
-    "text": "Qbit Core v1.0.1 released.",
-    "zh": "Qbit Core v1.0.1 发布。"
+    "date": "2026-07-16",
+    "text": "Qbit Core v1.0.0 launches mainnet; commands default to mainnet.",
+    "zh": "Qbit Core v1.0.0 启动主网，命令默认连主网。"
    },
    "milestones": [
     {
@@ -10764,20 +10807,6 @@
      },
      "source_url": "https://github.com/Qbit-Org/qbit/releases/tag/v1.0.0",
      "verified": true
-    },
-    {
-     "date": "2026-11-13",
-     "type": "code",
-     "grade": "primary",
-     "name": "Qbit Core v1.0.1.",
-     "zh": "Qbit Core v1.0.1。",
-     "status": {
-      "en": "Released",
-      "zh": "已发布"
-     },
-     "source_url": "https://github.com/Qbit-Org/qbit/releases/tag/v1.0.1",
-     "verified": true,
-     "progress": false
     }
    ],
    "unverified": [
@@ -10898,7 +10927,7 @@
    "coingecko_id": null,
    "mcap_rank": null,
    "stage": 5,
-   "stage_label": "Default",
+   "stage_label": "Mainnet default",
    "algo": {
     "en": "ML-DSA-65 (FIPS 204) spend and block signatures; ML-KEM-768 (FIPS 203) output delivery",
     "zh": "ML-DSA-65（FIPS 204）用于花费和区块签名；ML-KEM-768（FIPS 203）用于输出投递"
@@ -10907,8 +10936,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "PoW (DiscretePower)",
-    "zh": "工作量证明（PoW，DiscretePower 算法）"
+    "en": "Proof of Work (PoW) · DiscretePower",
+    "zh": "工作量证明（PoW）· DiscretePower"
    },
    "holder_can_use_today": {
     "en": "Every XDS output belongs to an ML-DSA-65 spend key and every spend carries an ML-DSA-65 signature; the chain has no elliptic-curve outputs to migrate.",
@@ -10951,9 +10980,9 @@
     "grade": "primary"
    },
    "latest_step": {
-    "date": "2026-08-27",
-    "text": "Release v.0.9.10 of the node and tools.",
-    "zh": "节点和工具发布 v.0.9.10。"
+    "date": "2026-07-15",
+    "text": "Mainnet live with ML-DSA-65 ownership from genesis.",
+    "zh": "主网上线，自创世起所有权使用 ML-DSA-65。"
    },
    "milestones": [
     {
@@ -10968,20 +10997,6 @@
      },
      "source_url": "https://discrete.cash/",
      "verified": true
-    },
-    {
-     "date": "2026-08-27",
-     "type": "code",
-     "grade": "primary",
-     "name": "Release v.0.9.10 of the node and tools.",
-     "zh": "节点和工具发布 v.0.9.10。",
-     "status": {
-      "en": "Released",
-      "zh": "已发布"
-     },
-     "source_url": "https://github.com/discretecoin/discrete/releases/tag/v.0.9.10",
-     "verified": true,
-     "progress": false
     }
    ],
    "unverified": [],
@@ -11093,7 +11108,7 @@
    "coingecko_id": null,
    "mcap_rank": null,
    "stage": 5,
-   "stage_label": "Default",
+   "stage_label": "Mainnet default",
    "algo": {
     "en": "ML-DSA-65 (FIPS 204); the project calls it CRYSTALS-Dilithium3",
     "zh": "ML-DSA-65（FIPS 204）；项目称之为 CRYSTALS-Dilithium3"
@@ -11102,8 +11117,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "PoW (RandomX)",
-    "zh": "工作量证明（PoW，RandomX 算法）"
+    "en": "Proof of Work (PoW) · RandomX",
+    "zh": "工作量证明（PoW）· RandomX"
    },
    "holder_can_use_today": {
     "en": "DIL transfers are signed with ML-DSA-65-sized keys and signatures (1,952-byte public key, 3,309-byte signature); there is no ECDSA path on the chain.",
@@ -11276,17 +11291,17 @@
    "coingecko_id": "parano1d",
    "mcap_rank": null,
    "stage": 5,
-   "stage_label": "Default",
+   "stage_label": "Mainnet default",
    "algo": {
-    "en": "Custom construction: hash-based zero-knowledge spend proofs (Poseidon2b; FROST-GKR and FRI-Binius); no public-key signatures",
-    "zh": "项目自研构造：基于哈希的零知识花费证明（Poseidon2b；FROST-GKR 与 FRI-Binius）；不使用公钥签名"
+    "en": "Custom scheme: hash-based zero-knowledge spend proofs (Poseidon2b; FROST-GKR and FRI-Binius); no public-key signatures",
+    "zh": "自研方案：基于哈希的零知识花费证明（Poseidon2b；FROST-GKR 与 FRI-Binius）；不使用公钥签名"
    },
    "algo_chips": [
     "custom"
    ],
    "consensus": {
-    "en": "PoW (Poseidon2b) with proof-validated state",
-    "zh": "工作量证明（PoW，Poseidon2b），状态由证明验证"
+    "en": "Proof of Work (PoW) · Poseidon2b",
+    "zh": "工作量证明（PoW）· Poseidon2b"
    },
    "holder_can_use_today": {
     "en": "A NOID holder controls coins through a secret, not a key pair; every spend proves knowledge of that secret in zero knowledge, and no public key or signature appears on chain.",
@@ -11329,9 +11344,9 @@
     "grade": "primary"
    },
    "latest_step": {
-    "date": "2026-10-23",
-    "text": "Release v2.1.0.",
-    "zh": "发布 v2.1.0。"
+    "date": "2026-10-05",
+    "text": "Release v2.0.1 (v2 protocol: 30-second blocks, new proof classes).",
+    "zh": "发布 v2.0.1（v2 协议：30 秒出块，新的证明类别）。"
    },
    "milestones": [
     {
@@ -11359,20 +11374,6 @@
      },
      "source_url": "https://github.com/ignotusnemo/parano1d/releases/tag/v2.0.1",
      "verified": true
-    },
-    {
-     "date": "2026-10-23",
-     "type": "code",
-     "grade": "primary",
-     "name": "Release v2.1.0.",
-     "zh": "发布 v2.1.0。",
-     "status": {
-      "en": "Released",
-      "zh": "已发布"
-     },
-     "source_url": "https://github.com/ignotusnemo/parano1d/releases/tag/v2.1.0",
-     "verified": true,
-     "progress": false
     }
    ],
    "unverified": [
@@ -11522,8 +11523,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "QBFT (PoA; 10 Foundation-run validators)",
-    "zh": "QBFT（权威证明，10 个由基金会运行的验证者）"
+    "en": "Proof of Authority (PoA) · QBFT",
+    "zh": "权威证明（PoA）· QBFT"
    },
    "holder_can_use_today": {
     "en": "A holder can move funds to an account created from an ML-DSA key and spend it with type-0x50 transactions that carry no classical signature. Ordinary secp256k1 accounts, the default, stay exposed.",
@@ -11548,7 +11549,7 @@
     },
     "next": {
      "en": "Making ML-DSA accounts the default (stage 5), AIP-22 stage E (removing the remaining ECDSA from consensus messages) and a third-party audit.",
-     "zh": "把 ML-DSA 账户设为默认（第 5 档）、AIP-22 E 阶段（去掉共识消息中剩余的 ECDSA）以及第三方审计。"
+     "zh": "把 ML-DSA 账户设为默认（阶段 5）、AIP-22 E 阶段（去掉共识消息中剩余的 ECDSA）以及第三方审计。"
     }
    },
    "stage_basis": {
@@ -11700,7 +11701,7 @@
    "coingecko_id": "qorechain",
    "mcap_rank": null,
    "stage": 5,
-   "stage_label": "Default",
+   "stage_label": "Mainnet default",
    "algo": {
     "en": "Hybrid: classical + ML-DSA-87 (FIPS 204), both required",
     "zh": "混合签名：经典签名 + ML-DSA-87（FIPS 204），两者都必需"
@@ -11709,8 +11710,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "CometBFT PoS",
-    "zh": "权益证明（PoS，CometBFT）"
+    "en": "Proof of Stake (PoS) · CometBFT",
+    "zh": "权益证明（PoS）· CometBFT"
    },
    "holder_can_use_today": {
     "en": "On mainnet, transfers on the Cosmos lane must carry an ML-DSA-87 signature in addition to the classical one; an account without a registered PQ key cannot use the EVM lane at all.",
@@ -11746,16 +11747,16 @@
     "date": "2026-06-29",
     "basis": "genesis",
     "event": {
-     "en": "Block 1 of mainnet qorechain-vladi. As of 2026-11-27 the chain parameters require hybrid signatures that include ML-DSA-87; whether they did from block 1 was not checked.",
-     "zh": "主网 qorechain-vladi 的第 1 个区块。截至 2026-11-27，链上参数要求包含 ML-DSA-87 的混合签名；是否从第 1 个区块起就如此，未核实。"
+     "en": "Block 1 of mainnet qorechain-vladi (29 Jun 2026, 17:03:09 UTC). The genesis file already requires hybrid signatures that include ML-DSA-87, with classical fallback off.",
+     "zh": "主网 qorechain-vladi 第 1 块（2026-06-29 17:03:09 UTC）。创世文件已要求包含 ML-DSA-87 的混合签名，关闭经典签名回退。"
     },
-    "source_url": "https://explore.qore.network/block/1",
+    "source_url": "https://rpc.qore.host/genesis_chunked?chunk=0",
     "grade": "primary"
    },
    "latest_step": {
-    "date": "2026-11-24",
-    "text": "qorechain-core v3.2.8 released.",
-    "zh": "qorechain-core 发布 v3.2.8。"
+    "date": "2026-06-29",
+    "text": "Mainnet qorechain-vladi block 1.",
+    "zh": "主网 qorechain-vladi 第 1 个区块。"
    },
    "milestones": [
     {
@@ -11769,19 +11770,6 @@
       "zh": "运行中"
      },
      "source_url": "https://explore.qore.network/block/1",
-     "verified": true
-    },
-    {
-     "date": "2026-11-24",
-     "type": "code",
-     "grade": "primary",
-     "name": "Release v3.2.8 (testnet manifest v3.2.10 the same day); it sets the x/pqc defaults to hybrid signatures required, classical fallback off and Dilithium-5 (ML-DSA-87) as the default algorithm, which the mainnet init script does not override.",
-     "zh": "发布 v3.2.8（同日测试网清单 v3.2.10）；它把 x/pqc 默认设为必须使用混合签名、关闭传统签名回退、默认算法 Dilithium-5（ML-DSA-87），主网初始化脚本没有覆盖这些默认值。",
-     "status": {
-      "en": "Released",
-      "zh": "已发布"
-     },
-     "source_url": "https://github.com/qorechain/qorechain-core/releases/tag/v3.2.8",
      "verified": true
     }
    ],
@@ -11908,7 +11896,7 @@
    "coingecko_id": "minima",
    "mcap_rank": null,
    "stage": 5,
-   "stage_label": "Default",
+   "stage_label": "Mainnet default",
    "algo": {
     "en": "Winternitz one-time signatures in a Merkle key tree (TreeKey; SHA3-256, w = 8)",
     "zh": "Winternitz 一次性签名组成的 Merkle 密钥树（TreeKey；SHA3-256，w = 8）"
@@ -11917,8 +11905,8 @@
     "wots"
    ],
    "consensus": {
-    "en": "PoW (TxPoW)",
-    "zh": "工作量证明（PoW，TxPoW）"
+    "en": "Proof of Work (PoW) · TxPoW",
+    "zh": "工作量证明（PoW）· TxPoW"
    },
    "holder_can_use_today": {
     "en": "Every MINIMA coin is spent with a hash-based Winternitz signature from the owner's key tree; there is no elliptic-curve path. A default key allows 262,144 signatures (64 keys per level, 3 levels).",
@@ -12071,8 +12059,8 @@
     "family"
    ],
    "consensus": {
-    "en": "PoS (QPOS) · Testnet",
-    "zh": "权益证明（QPOS）· 测试网"
+    "en": "Proof of Stake (PoS) · QPOS · Testnet",
+    "zh": "权益证明（PoS）· QPOS · 测试网"
    },
    "holder_can_use_today": {
     "en": "No holder transfer could be confirmed. The project's own node (chain ID 1668) has produced blocks since its genesis on 2026-09-07, but the 20 blocks sampled on 2026-11-28 held no transactions. The public testnet endpoints are down, and the project contradicts itself on whether the mainnet is live.",
@@ -12102,7 +12090,7 @@
    },
    "stage_basis": {
     "en": "The core developer's whitepaper, backed by node code, requires Dilithium3 for every signature, but no holder transfer could be confirmed on any network, so it stays at stage 2.",
-    "zh": "核心开发者的白皮书规定所有签名都用 Dilithium3，节点代码也印证了这一点，但在任何网络上都无法确认持币人能转账，所以停在第 2 档。"
+    "zh": "核心开发者的白皮书规定所有签名都用 Dilithium3，节点代码也印证了这一点，但在任何网络上都无法确认持币人能转账，所以停在阶段 2。"
    },
    "latest_step": {
     "date": "2026-11-23",
@@ -12169,7 +12157,7 @@
      },
      "reason": {
       "en": "Whitepaper §10.2; no switch for it was found in the node code. It does not count toward the stage.",
-      "zh": "出自白皮书 10.2 节；节点代码里没有找到对应的开关。不计入档位。"
+      "zh": "出自白皮书 10.2 节；节点代码里没有找到对应的开关。不计入阶段。"
      },
      "url": "https://github.com/Quantaureum/qau/blob/b8734aaddda799edbef11955f4f5759ebb959b8f/docs/WHITEPAPER.md#L233-L240"
     }
@@ -12227,7 +12215,7 @@
    "coingecko_id": "filecoin",
    "mcap_rank": 103,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in the Filecoin proposal repository, the node code, the documentation or the main GitHub organization.",
     "zh": "Filecoin 的提案库、节点代码、官方文档和主 GitHub 组织中，都没有抗量子研究、路线图或提案。"
@@ -12240,8 +12228,8 @@
     "none"
    ],
    "consensus": {
-    "en": "Expected Consensus (storage power)",
-    "zh": "预期共识（按存储算力）"
+    "en": "Proof of Storage · Expected Consensus",
+    "zh": "存储证明 · Expected Consensus"
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level: the documentation describes no post-quantum signature option.",
@@ -12249,7 +12237,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -12291,8 +12279,8 @@
      "name": "filecoin-project/FIPs: no quantum or post-quantum proposal (searched 11 terms)",
      "zh": "filecoin-project/FIPs：没有量子或抗量子相关提案（搜索了 11 个关键词）",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/filecoin-project/FIPs",
      "nothing_found": true
@@ -12304,8 +12292,8 @@
      "name": "filecoin-docs: no post-quantum text",
      "zh": "filecoin-docs：没有抗量子相关内容",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/filecoin-project/filecoin-docs",
      "nothing_found": true
@@ -12341,8 +12329,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (Snowman++)",
-    "zh": "权益证明（Snowman++）"
+    "en": "Proof of Stake (PoS) · Snowman++",
+    "zh": "权益证明（PoS）· Snowman++"
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level: no post-quantum signature option is live; the 2022 paper is research only.",
@@ -12367,7 +12355,7 @@
     },
     "next": {
      "en": "A Flare improvement proposal for a post-quantum signature being merged would mean stage 2.",
-     "zh": "Flare 改进提案库合并一份抗量子签名提案，即到 2 档。"
+     "zh": "Flare 改进提案库合并一份抗量子签名提案，即到阶段 2。"
     }
    },
    "latest_step": {
@@ -12462,7 +12450,7 @@
    "coingecko_id": "vechain",
    "mcap_rank": 108,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in the VeChain proposal repository, the node code or the documentation.",
     "zh": "VeChain 的提案库、节点代码和官方文档中，都没有抗量子研究、路线图或提案。"
@@ -12475,8 +12463,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (Hayabusa)",
-    "zh": "权益证明（Hayabusa）"
+    "en": "Proof of Stake (PoS) · Hayabusa",
+    "zh": "权益证明（PoS）· Hayabusa"
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level: the documentation describes no post-quantum signature option.",
@@ -12484,7 +12472,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -12537,8 +12525,8 @@
      "name": "vechain/VIPs: no quantum or post-quantum proposal; VIP-255 adds BLS12-381 and secp256r1 precompiles only",
      "zh": "vechain/VIPs：没有量子或抗量子相关提案；VIP-255 只加入 BLS12-381 和 secp256r1 预编译",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/vechain/VIPs/blob/master/vips/VIP-255.md",
      "nothing_found": true
@@ -12550,8 +12538,8 @@
      "name": "vechain/thor node code: no post-quantum code",
      "zh": "vechain/thor 节点代码：没有抗量子代码",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/vechain/thor",
      "nothing_found": true
@@ -12587,8 +12575,8 @@
     "fips205"
    ],
    "consensus": {
-    "en": "PoS (AptosBFT)",
-    "zh": "权益证明（AptosBFT）"
+    "en": "Proof of Stake (PoS) · AptosBFT",
+    "zh": "权益证明（PoS）· AptosBFT"
    },
    "holder_can_use_today": {
     "en": "Nothing yet: SLH_DSA_SHA2_128S_SIGNATURE (feature 107) is off on Aptos mainnet and testnet, so accounts still sign with classical keys.",
@@ -12596,7 +12584,7 @@
    },
    "note": {
     "en": "The code is released, and the on-chain switch decides when it works. Stage 3 needs it enabled on a public testnet.",
-    "zh": "代码已随版本发布，何时可用取决于链上开关；开到公开测试网才算 3 档。"
+    "zh": "代码已随版本发布，何时可用取决于链上开关；开到公开测试网才算阶段 3。"
    },
    "four": {
     "today": {
@@ -12613,7 +12601,7 @@
     },
     "next": {
      "en": "Feature 107 switched on in the testnet feature set would mean stage 3.",
-     "zh": "测试网功能集打开功能 107，即到 3 档。"
+     "zh": "测试网功能集打开功能 107，即到阶段 3。"
     }
    },
    "latest_step": {
@@ -12790,7 +12778,7 @@
    "coingecko_id": "hash-2",
    "mcap_rank": 115,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in the Provenance node code or documentation; the grants page lists a post-quantum research topic with no effort or bounty set.",
     "zh": "Provenance 的节点代码和官方文档中没有抗量子研究、路线图或提案；资助计划页只列了一个抗量子研究题目，没有设定工作量或奖励。"
@@ -12803,8 +12791,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (Tendermint BFT)",
-    "zh": "权益证明（Tendermint BFT）"
+    "en": "Proof of Stake (PoS) · Tendermint BFT",
+    "zh": "权益证明（PoS）· Tendermint BFT"
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level: the documentation describes no post-quantum signature option.",
@@ -12812,7 +12800,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -12866,8 +12854,8 @@
      "name": "provenance-io/provenance node code: no post-quantum code",
      "zh": "provenance-io/provenance 节点代码：没有抗量子代码",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/provenance-io/provenance",
      "nothing_found": true
@@ -12903,8 +12891,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (CometBFT)",
-    "zh": "权益证明（CometBFT）"
+    "en": "Proof of Stake (PoS) · CometBFT",
+    "zh": "权益证明（PoS）· CometBFT"
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level: Celestia validators are ed25519 only, and the ML-DSA-65 prototype touches counterparty verification, not holders' signatures.",
@@ -12929,7 +12917,7 @@
     },
     "next": {
      "en": "A Celestia improvement proposal (CIP) for post-quantum signatures being merged would mean stage 2.",
-     "zh": "Celestia 改进提案（CIP）库合并一份抗量子签名提案，即到 2 档。"
+     "zh": "Celestia 改进提案（CIP）库合并一份抗量子签名提案，即到阶段 2。"
     }
    },
    "latest_step": {
@@ -13022,7 +13010,7 @@
    "coingecko_id": "bittorrent",
    "mcap_rank": 123,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in the BitTorrent Chain node code, the Delivery layer, the documentation or the GitHub organization.",
     "zh": "BitTorrent Chain 的节点代码、Delivery 层、官方文档和 GitHub 组织中，都没有抗量子研究、路线图或提案。"
@@ -13035,8 +13023,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (Delivery and Bttc validators)",
-    "zh": "权益证明（Delivery 与 Bttc 验证者）"
+    "en": "Proof of Stake (PoS)",
+    "zh": "权益证明（PoS）"
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level: the documentation describes no post-quantum signature option.",
@@ -13044,7 +13032,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -13089,8 +13077,8 @@
      "name": "bttcprotocol/bttc and bttcprotocol/delivery: no post-quantum code",
      "zh": "bttcprotocol/bttc 与 bttcprotocol/delivery：没有抗量子代码",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/bttcprotocol/bttc",
      "nothing_found": true
@@ -13102,8 +13090,8 @@
      "name": "bttc-docs: no post-quantum text",
      "zh": "bttc-docs：没有抗量子相关内容",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/bttcprotocol/bttc-docs",
      "nothing_found": true
@@ -13131,7 +13119,7 @@
    "coingecko_id": "bitcoin-cash-sv",
    "mcap_rank": 124,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in the Bitcoin SV node code or the Bitcoin SV GitHub organization.",
     "zh": "Bitcoin SV 的节点代码和 GitHub 组织中，都没有抗量子研究、路线图或提案。"
@@ -13144,7 +13132,7 @@
     "none"
    ],
    "consensus": {
-    "en": "PoW",
+    "en": "Proof of Work (PoW)",
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
@@ -13153,7 +13141,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -13210,8 +13198,8 @@
      "name": "bitcoin-sv/bitcoin-sv node code: no post-quantum code",
      "zh": "bitcoin-sv/bitcoin-sv 节点代码：没有抗量子代码",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/bitcoin-sv/bitcoin-sv",
      "nothing_found": true
@@ -13239,7 +13227,7 @@
    "coingecko_id": "terra-luna",
    "mcap_rank": 137,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in the Terra Classic node code.",
     "zh": "Terra Classic 的节点代码中，没有抗量子研究、路线图或提案。"
@@ -13252,8 +13240,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (Tendermint BFT)",
-    "zh": "权益证明（Tendermint BFT）"
+    "en": "Proof of Stake (PoS) · Tendermint BFT",
+    "zh": "权益证明（PoS）· Tendermint BFT"
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level: the node code has no post-quantum signature option.",
@@ -13261,7 +13249,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -13300,8 +13288,8 @@
      "name": "classic-terra/core node code and issues: no post-quantum code or discussion",
      "zh": "classic-terra/core 节点代码和议题：没有抗量子代码或讨论",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/classic-terra/core",
      "nothing_found": true
@@ -13338,8 +13326,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "PoS (Tenderbake)",
-    "zh": "权益证明（Tenderbake）"
+    "en": "Proof of Stake (PoS) · Tenderbake",
+    "zh": "权益证明（PoS）· Tenderbake"
    },
    "holder_can_use_today": {
     "en": "On Quantumnet, tz5 accounts (ML-DSA-44) can authorize transactions. On mainnet the tz5_account_enable flag is off.",
@@ -13364,7 +13352,7 @@
     },
     "next": {
      "en": "Governance passes a protocol proposal that turns tz5_account_enable on for mainnet (stage 4).",
-     "zh": "治理通过在主网打开 tz5_account_enable 的协议提案（到 4 档）。"
+     "zh": "治理通过在主网打开 tz5_account_enable 的协议提案（到阶段 4）。"
     }
    },
    "latest_step": {
@@ -13612,8 +13600,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "DPoS (Twin Turbo)",
-    "zh": "委托权益证明（Twin Turbo）"
+    "en": "Delegated Proof of Stake (DPoS) · Twin Turbo",
+    "zh": "委托权益证明（DPoS）· Twin Turbo"
    },
    "holder_can_use_today": {
     "en": "Nothing yet: SIP-5 is a Draft, and sei-chain has no ML-DSA code.",
@@ -13638,7 +13626,7 @@
     },
     "next": {
      "en": "ML-DSA-44 account authorization running on the Sei public testnet would mean stage 3.",
-     "zh": "ML-DSA-44 账户授权在 Sei 公开测试网上跑起来，即到 3 档。"
+     "zh": "ML-DSA-44 账户授权在 Sei 公开测试网上跑起来，即到阶段 3。"
     }
    },
    "latest_step": {
@@ -13763,7 +13751,7 @@
    "coingecko_id": "plasma",
    "mcap_rank": 143,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in Plasma's public documentation pages we read or in its GitHub organization.",
     "zh": "我们读到的 Plasma 公开文档页面和 GitHub 组织中，都没有抗量子研究、路线图或提案。"
@@ -13776,7 +13764,7 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS",
+    "en": "Proof of Stake (PoS)",
     "zh": "权益证明（PoS）"
    },
    "holder_can_use_today": {
@@ -13785,7 +13773,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -13828,8 +13816,8 @@
      "name": "Plasma documentation (tokenomics page read): no mention of quantum or post-quantum",
      "zh": "Plasma 文档（读了代币经济页）：没有提到量子或抗量子",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://docs.plasma.to/docs/get-started/xpl/tokenomics",
      "nothing_found": true
@@ -13841,8 +13829,8 @@
      "name": "PlasmaLaboratories GitHub organization: no post-quantum issues or code",
      "zh": "PlasmaLaboratories GitHub 组织：没有抗量子相关议题或代码",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/PlasmaLaboratories",
      "nothing_found": true
@@ -13868,7 +13856,7 @@
    "coingecko_id": "gnosis",
    "mcap_rank": 145,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in the Gnosis documentation or its GitHub organization.",
     "zh": "Gnosis 的官方文档和 GitHub 组织中，都没有抗量子研究、路线图或提案。"
@@ -13881,8 +13869,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (staked GNO)",
-    "zh": "权益证明（质押 GNO）"
+    "en": "Proof of Stake (PoS)",
+    "zh": "权益证明（PoS）"
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level: the documentation describes no post-quantum signature option.",
@@ -13890,7 +13878,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -13933,8 +13921,8 @@
      "name": "Gnosis documentation: no post-quantum text",
      "zh": "Gnosis 官方文档：没有抗量子相关内容",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/gnosischain/documentation",
      "nothing_found": true
@@ -13946,8 +13934,8 @@
      "name": "gnosischain GitHub organization: no post-quantum issues or code",
      "zh": "gnosischain GitHub 组织：没有抗量子相关议题或代码",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/gnosischain",
      "nothing_found": true
@@ -13983,8 +13971,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (MonadBFT)",
-    "zh": "权益证明（MonadBFT）"
+    "en": "Proof of Stake (PoS) · MonadBFT",
+    "zh": "权益证明（PoS）· MonadBFT"
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level: the documentation describes no post-quantum signature option.",
@@ -13992,7 +13980,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": "2026-10-23",
@@ -14087,8 +14075,8 @@
      "name": "category-labs/monad-bft node code: no post-quantum code",
      "zh": "category-labs/monad-bft 节点代码：没有抗量子代码",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/category-labs/monad-bft",
      "nothing_found": true
@@ -14100,8 +14088,8 @@
      "name": "Monad documentation: no post-quantum text",
      "zh": "Monad 文档：没有抗量子相关内容",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://docs.monad.xyz",
      "nothing_found": true
@@ -14134,8 +14122,8 @@
     "family"
    ],
    "consensus": {
-    "en": "PoA (QBFT)",
-    "zh": "许可节点（QBFT）"
+    "en": "Proof of Authority (PoA) · QBFT",
+    "zh": "权威证明（PoA）· QBFT"
    },
    "holder_can_use_today": {
     "en": "Nothing documented for holders: the post-quantum claim covers node-to-node channels, and the node code is a Besu fork.",
@@ -14160,7 +14148,7 @@
     },
     "next": {
      "en": "A published specification or code for post-quantum account signatures would mean stage 2 or higher.",
-     "zh": "公开抗量子账户签名的规范或代码，即到 2 档或更高。"
+     "zh": "公开抗量子账户签名的规范或代码，即到阶段 2 或更高。"
     }
    },
    "latest_step": {
@@ -14242,7 +14230,7 @@
    "coingecko_id": "beam-2",
    "mcap_rank": 153,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in Beam's documentation or its GitHub organization.",
     "zh": "Beam 的官方文档和 GitHub 组织中，都没有抗量子研究、路线图或提案。"
@@ -14255,8 +14243,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (Avalanche L1 validators)",
-    "zh": "权益证明（Avalanche L1 验证者）"
+    "en": "Proof of Stake (PoS)",
+    "zh": "权益证明（PoS）"
    },
    "holder_can_use_today": {
     "en": "Accounts are EVM wallets and transactions use classical ECDSA signatures.",
@@ -14264,7 +14252,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -14306,8 +14294,8 @@
      "name": "Beam page in the Avalanche docs lists the EVM network details; no post-quantum content",
      "zh": "Avalanche 文档中的 Beam 页面只列出 EVM 网络信息，没有抗量子内容",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://docs.avax.network/explorer/mainnet/beam/details",
      "nothing_found": true
@@ -14319,8 +14307,8 @@
      "name": "BuildOnBeam GitHub organization: no post-quantum issues or code",
      "zh": "BuildOnBeam GitHub 组织：没有抗量子相关议题或代码",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/BuildOnBeam",
      "nothing_found": true
@@ -14348,7 +14336,7 @@
    "coingecko_id": "thorchain",
    "mcap_rank": 158,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in THORChain's documentation or its node repository.",
     "zh": "THORChain 的官方文档和节点代码库中，都没有抗量子研究、路线图或提案。"
@@ -14361,8 +14349,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (bonded nodes, CometBFT)",
-    "zh": "权益证明（节点绑定质押，CometBFT）"
+    "en": "Proof of Stake (PoS) · CometBFT",
+    "zh": "权益证明（PoS）· CometBFT"
    },
    "holder_can_use_today": {
     "en": "Classical signatures only. Cross-chain vaults are signed with a threshold signature scheme (TSS) over classical elliptic curves.",
@@ -14370,7 +14358,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -14425,8 +14413,8 @@
      "name": "THORChain docs index and full text: no mention of quantum",
      "zh": "THORChain 官方文档索引和全文：没有提到量子",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://docs.thorchain.org/llms.txt",
      "nothing_found": true
@@ -14438,8 +14426,8 @@
      "name": "thornode repository (GitLab, cloned 2026-12-02): grep finds no post-quantum code",
      "zh": "thornode 代码库（GitLab，2026-12-02 克隆）：全库检索没有抗量子代码",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://gitlab.com/thorchain/thornode",
      "nothing_found": true
@@ -14475,8 +14463,8 @@
     "none"
    ],
    "consensus": {
-    "en": "Hybrid PoW and PoS",
-    "zh": "PoW 与 PoS 混合"
+    "en": "Hybrid (PoW + PoS)",
+    "zh": "混合（PoW + PoS）"
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level: spending uses classical secp256k1 signatures.",
@@ -14575,7 +14563,7 @@
     },
     "next": {
      "en": "A post-quantum signature proposal merged into decred/dcps would mean stage 2.",
-     "zh": "若有抗量子签名提案合并进 decred/dcps，即到 2 档。"
+     "zh": "若有抗量子签名提案合并进 decred/dcps，即到阶段 2。"
     }
    },
    "checks": [
@@ -14586,8 +14574,8 @@
      "name": "decred/dcps (the Decred Change Proposals repository): no quantum or post-quantum proposal",
      "zh": "decred/dcps（Decred 改进提案库）：没有量子或抗量子相关提案",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/decred/dcps",
      "nothing_found": true
@@ -14614,7 +14602,7 @@
    "coingecko_id": "kaia",
    "mcap_rank": 164,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in Kaia's documentation, node repository or KIP repository.",
     "zh": "Kaia 的官方文档、节点代码库和 KIP 提案库中，都没有抗量子研究、路线图或提案。"
@@ -14627,8 +14615,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (Istanbul BFT)",
-    "zh": "权益证明（Istanbul BFT）"
+    "en": "Proof of Stake (PoS) · Istanbul BFT",
+    "zh": "权益证明（PoS）· Istanbul BFT"
    },
    "holder_can_use_today": {
     "en": "Classical ECDSA signatures on EVM-style accounts.",
@@ -14636,7 +14624,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -14652,7 +14640,7 @@
      },
      "reason": {
       "en": "Press coverage of a vendor deal. No launch date, code or release from Kaia; a third-party layer would not change the stage.",
-      "zh": "只有媒体报道的厂商合作；Kaia 没有给出上线日期、代码或发布；第三方保护层也不改变档位。"
+      "zh": "只有媒体报道的厂商合作；Kaia 没有给出上线日期、代码或发布；第三方保护层也不改变阶段。"
      },
      "url": "https://quantumzeitgeist.com/btq-technologies-protect-line-next/"
     }
@@ -14688,8 +14676,8 @@
      "name": "docs.kaia.io index: no post-quantum page",
      "zh": "docs.kaia.io 文档索引：没有抗量子页面",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://docs.kaia.io/llms.txt",
      "nothing_found": true
@@ -14701,8 +14689,8 @@
      "name": "kaiachain GitHub organization: no post-quantum issues or code; kips repository has no quantum proposal",
      "zh": "kaiachain GitHub 组织：没有抗量子相关议题或代码；kips 提案库里没有量子相关提案",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/kaiachain",
      "nothing_found": true
@@ -14732,7 +14720,7 @@
    "coingecko_id": "conflux-token",
    "mcap_rank": 170,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in Conflux's proposal repository or node repository.",
     "zh": "Conflux 的提案库和节点代码库中，都没有抗量子研究、路线图或提案。"
@@ -14745,8 +14733,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoW with a PoS finality chain",
-    "zh": "PoW，外加 PoS 终局链"
+    "en": "Hybrid (PoW + PoS)",
+    "zh": "混合（PoW + PoS）"
    },
    "holder_can_use_today": {
     "en": "Classical ECDSA signatures on both Core Space and eSpace accounts.",
@@ -14754,7 +14742,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -14794,8 +14782,8 @@
      "name": "Conflux-Chain/CIPs: no quantum proposal; CIP-166 (CLZ opcode, Draft) names post-quantum schemes only as one possible use",
      "zh": "Conflux-Chain/CIPs：没有量子相关提案；CIP-166（CLZ 操作码，草案）只把抗量子签名列为可能用途之一",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/Conflux-Chain/CIPs",
      "nothing_found": true
@@ -14807,8 +14795,8 @@
      "name": "conflux-rust node repository: no post-quantum code",
      "zh": "conflux-rust 节点代码库：没有抗量子代码",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/Conflux-Chain/conflux-rust",
      "nothing_found": true
@@ -14831,7 +14819,7 @@
    "coingecko_id": "soon-2",
    "mcap_rank": 171,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in SOON's documentation or GitHub organization.",
     "zh": "SOON 的官方文档和 GitHub 组织中，都没有抗量子研究、路线图或提案。"
@@ -14844,8 +14832,8 @@
     "none"
    ],
    "consensus": {
-    "en": "Rollup settling on Ethereum",
-    "zh": "在以太坊上结算的 Rollup"
+    "en": "Layer 2 rollup",
+    "zh": "二层 Rollup"
    },
    "holder_can_use_today": {
     "en": "Solana-style accounts with Ed25519 signatures.",
@@ -14853,7 +14841,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -14895,8 +14883,8 @@
      "name": "SOON docs index and full text: no mention of quantum",
      "zh": "SOON 官方文档索引和全文：没有提到量子",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://docs.soo.network/llms.txt",
      "nothing_found": true
@@ -14908,8 +14896,8 @@
      "name": "soonlabs GitHub organization: no post-quantum issues or code",
      "zh": "soonlabs GitHub 组织：没有抗量子相关议题或代码",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/soonlabs",
      "nothing_found": true
@@ -14950,7 +14938,7 @@
     "none"
    ],
    "consensus": {
-    "en": "Delegated PoS",
+    "en": "Delegated Proof of Stake (DPoS)",
     "zh": "委托权益证明（DPoS）"
    },
    "holder_can_use_today": {
@@ -15057,7 +15045,7 @@
     },
     "next": {
      "en": "A post-quantum account authenticator published and deployed on mainnet would mean stage 4; a formal protocol specification would mean stage 2.",
-     "zh": "若有抗量子账户验证器在主网上线，可到 4 档；若发布正式的协议规范，可到 2 档。"
+     "zh": "若有抗量子账户验证器在主网上线，可到阶段 4；若发布正式的协议规范，可到阶段 2。"
     }
    },
    "checks": [
@@ -15068,8 +15056,8 @@
      "name": "IOTA mainnet signature schemes read from the docs: Ed25519 (0x00), ECDSA Secp256k1 (0x01), ECDSA Secp256r1 (0x02). No Winternitz one-time signatures in the current node code.",
      "zh": "从官方文档读到的 IOTA 主网签名方案：Ed25519（0x00）、ECDSA Secp256k1（0x01）、ECDSA Secp256r1（0x02）。当前节点代码里没有 Winternitz 一次性签名。",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/iotaledger/iota/blob/develop/docs/content/developer/cryptography/transaction-auth/signatures.mdx",
      "nothing_found": true
@@ -15102,7 +15090,7 @@
    "coingecko_id": "arweave",
    "mcap_rank": 184,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in Arweave's documentation or node repository.",
     "zh": "Arweave 的官方文档和节点代码库中，都没有抗量子研究、路线图或提案。"
@@ -15115,8 +15103,8 @@
     "none"
    ],
    "consensus": {
-    "en": "Proof of work (storage-based mining)",
-    "zh": "工作量证明（以存储为基础的挖矿）"
+    "en": "Proof of Storage",
+    "zh": "存储证明"
    },
    "holder_can_use_today": {
     "en": "Wallets sign with RSA by default; ECDSA (secp256k1) keys are also supported.",
@@ -15124,7 +15112,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -15175,8 +15163,8 @@
      "name": "Arweave developer docs index and full text: no mention of quantum",
      "zh": "Arweave 开发者文档索引和全文：没有提到量子",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://docs.arweave.org/developers/llms.txt",
      "nothing_found": true
@@ -15188,8 +15176,8 @@
      "name": "ArweaveTeam/arweave node repository: no post-quantum code or issues",
      "zh": "ArweaveTeam/arweave 节点代码库：没有抗量子代码或议题",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/ArweaveTeam/arweave",
      "nothing_found": true
@@ -15212,7 +15200,7 @@
    "coingecko_id": "akash-network",
    "mcap_rank": 190,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in Akash's proposal repository or node repository.",
     "zh": "Akash 的提案库和节点代码库中，都没有抗量子研究、路线图或提案。"
@@ -15225,8 +15213,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (CometBFT)",
-    "zh": "权益证明（CometBFT）"
+    "en": "Proof of Stake (PoS) · CometBFT",
+    "zh": "权益证明（PoS）· CometBFT"
    },
    "holder_can_use_today": {
     "en": "Cosmos-style accounts with classical secp256k1 signatures.",
@@ -15234,7 +15222,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -15274,8 +15262,8 @@
      "name": "akash-network/AEP (Akash Enhancement Proposals): no post-quantum proposal",
      "zh": "akash-network/AEP（Akash 改进提案库）：没有抗量子提案",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/akash-network/AEP",
      "nothing_found": true
@@ -15287,8 +15275,8 @@
      "name": "akash-network/node: no post-quantum code or issues",
      "zh": "akash-network/node：没有抗量子代码或议题",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/akash-network/node",
      "nothing_found": true
@@ -15313,7 +15301,7 @@
    "coingecko_id": "theta-token",
    "mcap_rank": 200,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in Theta's documentation or node repository.",
     "zh": "Theta 的官方文档和节点代码库中，都没有抗量子研究、路线图或提案。"
@@ -15326,8 +15314,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (multi-level BFT)",
-    "zh": "权益证明（多层 BFT）"
+    "en": "Proof of Stake (PoS)",
+    "zh": "权益证明（PoS）"
    },
    "holder_can_use_today": {
     "en": "Classical elliptic-curve signatures on EVM-style accounts.",
@@ -15335,7 +15323,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -15408,8 +15396,8 @@
      "name": "Theta docs index and full text: no mention of quantum",
      "zh": "Theta 官方文档索引和全文：没有提到量子",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://docs.thetatoken.org/llms.txt",
      "nothing_found": true
@@ -15421,8 +15409,8 @@
      "name": "theta-protocol-ledger node repository: no post-quantum code or issues",
      "zh": "theta-protocol-ledger 节点代码库：没有抗量子代码或议题",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/thetatoken/theta-protocol-ledger",
      "nothing_found": true
@@ -15448,7 +15436,7 @@
    "coingecko_id": null,
    "mcap_rank": null,
    "stage": 5,
-   "stage_label": "Default",
+   "stage_label": "Mainnet default",
    "stage_basis": {
     "en": "Since the 2026-11-03 mainnet genesis, a spend is accepted only with a valid zk-STARK proof, and the core code has no signature field and no elliptic-curve signing path.",
     "zh": "自 2026-11-03 主网创世起，花费只有在 zk-STARK 证明通过时才被接受，核心代码里没有签名字段，也没有椭圆曲线签名路径。"
@@ -15471,8 +15459,8 @@
     "custom"
    ],
    "consensus": {
-    "en": "PoW (KryptoHash)",
-    "zh": "工作量证明（PoW，KryptoHash）"
+    "en": "Proof of Work (PoW) · KryptoHash",
+    "zh": "工作量证明（PoW）· KryptoHash"
    },
    "holder_can_use_today": {
     "en": "Every transfer is shielded and authorized by a zk-STARK proof built from hash functions; there is no elliptic-curve signature to break.",
@@ -15501,9 +15489,9 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-01",
-    "text": "Release v1.0.65.",
-    "zh": "发布 v1.0.65。"
+    "date": "2026-11-03",
+    "text": "Mainnet launch: genesis anchored to Bitcoin block 974,438, no premine.",
+    "zh": "主网上线：创世区块锚定比特币第 974,438 号区块，没有预挖。"
    },
    "milestones": [
     {
@@ -15518,34 +15506,6 @@
      },
      "source_url": "https://github.com/genoryn/genoryn/blob/6b985fa038fdfb6f05c98cfe3745b85e74b8460c/docs/launch.md#L3",
      "verified": true
-    },
-    {
-     "date": "2026-11-03",
-     "type": "code",
-     "grade": "primary",
-     "name": "Release v1.0.0.",
-     "zh": "发布 v1.0.0。",
-     "status": {
-      "en": "Released",
-      "zh": "已发布"
-     },
-     "source_url": "https://github.com/genoryn/genoryn/releases/tag/v1.0.0",
-     "verified": true,
-     "progress": false
-    },
-    {
-     "date": "2026-12-01",
-     "type": "code",
-     "grade": "primary",
-     "name": "Release v1.0.65.",
-     "zh": "发布 v1.0.65。",
-     "status": {
-      "en": "Released",
-      "zh": "已发布"
-     },
-     "source_url": "https://github.com/genoryn/genoryn/releases/tag/v1.0.65",
-     "verified": true,
-     "progress": false
     }
    ],
    "unverified": [
@@ -15625,7 +15585,9 @@
    "sources": [
     "https://github.com/genoryn/genoryn/blob/6b985fa038fdfb6f05c98cfe3745b85e74b8460c/crates/krypton-core/src/consensus.rs#L257-L272",
     "https://github.com/genoryn/genoryn/blob/6b985fa038fdfb6f05c98cfe3745b85e74b8460c/docs/launch.md#L3",
-    "https://genoryn.io/v1/info"
+    "https://genoryn.io/v1/info",
+    "https://github.com/genoryn/genoryn/releases/tag/v1.0.0",
+    "https://github.com/genoryn/genoryn/releases/tag/v1.0.65"
    ]
   },
   {
@@ -15643,7 +15605,7 @@
    "coingecko_id": "neptune-privacy",
    "mcap_rank": null,
    "stage": 5,
-   "stage_label": "Default",
+   "stage_label": "Mainnet default",
    "stage_basis": {
     "en": "A Neptune Cash fork with its own 2025-11-28 genesis: spends use hash locks checked in STARK proofs, and a keyword search of its code found no elliptic-curve signature code.",
     "zh": "Neptune Cash 的分叉，2025-11-28 自己创世：花费用哈希锁，在 STARK 证明中验证；对其代码做关键字搜索，没有找到椭圆曲线签名代码。"
@@ -15666,7 +15628,7 @@
     "custom"
    ],
    "consensus": {
-    "en": "PoW",
+    "en": "Proof of Work (PoW)",
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
@@ -15696,25 +15658,11 @@
     }
    },
    "latest_step": {
-    "date": "2026-11-13",
-    "text": "xnt-core v0.3.2.",
-    "zh": "xnt-core v0.3.2。"
+    "date": "2025-11-28",
+    "text": "Launch date set in the node's code for the network's own genesis.",
+    "zh": "节点代码里写明网络自己创世的启动日期。"
    },
    "milestones": [
-    {
-     "date": "2025-11-27",
-     "type": "code",
-     "grade": "primary",
-     "name": "Release v0.1.0.",
-     "zh": "发布 v0.1.0。",
-     "status": {
-      "en": "Released",
-      "zh": "已发布"
-     },
-     "source_url": "https://github.com/neptuneprivacy/xnt-core/releases/tag/v0.1.0",
-     "verified": true,
-     "progress": false
-    },
     {
      "date": "2025-11-28",
      "type": "mainnet",
@@ -15727,34 +15675,6 @@
      },
      "source_url": "https://github.com/neptuneprivacy/xnt-core/blob/626a221196cd3bced1361041780d12cac3b04dc2/xnt-core/src/application/config/network.rs#L52-L55",
      "verified": true
-    },
-    {
-     "date": "2026-01-21",
-     "type": "code",
-     "grade": "primary",
-     "name": "Release v0.2.0.",
-     "zh": "发布 v0.2.0。",
-     "status": {
-      "en": "Released",
-      "zh": "已发布"
-     },
-     "source_url": "https://github.com/neptuneprivacy/xnt-core/releases/tag/v0.2.0",
-     "verified": true,
-     "progress": false
-    },
-    {
-     "date": "2026-11-13",
-     "type": "code",
-     "grade": "primary",
-     "name": "Release v0.3.2.",
-     "zh": "发布 v0.3.2。",
-     "status": {
-      "en": "Released",
-      "zh": "已发布"
-     },
-     "source_url": "https://github.com/neptuneprivacy/xnt-core/releases/tag/v0.3.2",
-     "verified": true,
-     "progress": false
     }
    ],
    "unverified": [
@@ -15812,7 +15732,10 @@
    "sources": [
     "https://github.com/neptuneprivacy/xnt-core/blob/626a221196cd3bced1361041780d12cac3b04dc2/xnt-core/src/application/config/network.rs#L52-L55",
     "https://github.com/neptuneprivacy/xnt-core/blob/626a221196cd3bced1361041780d12cac3b04dc2/xnt-core/src/protocol/consensus/transaction/lock_script.rs#L68",
-    "https://api.coingecko.com/api/v3/coins/neptune-privacy"
+    "https://api.coingecko.com/api/v3/coins/neptune-privacy",
+    "https://github.com/neptuneprivacy/xnt-core/releases/tag/v0.1.0",
+    "https://github.com/neptuneprivacy/xnt-core/releases/tag/v0.2.0",
+    "https://github.com/neptuneprivacy/xnt-core/releases/tag/v0.3.2"
    ],
    "x_talk": [
     {
@@ -15846,7 +15769,7 @@
    "coingecko_id": "stable-2",
    "mcap_rank": 106,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in the Stable documentation or its GitHub organization.",
     "zh": "Stable 的官方文档和 GitHub 组织中，都没有抗量子研究、路线图或提案。"
@@ -15859,8 +15782,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (StableBFT, built on CometBFT; STABLE is staked by delegation)",
-    "zh": "权益证明（StableBFT，基于 CometBFT；STABLE 通过委托质押）"
+    "en": "Proof of Stake (PoS) · StableBFT",
+    "zh": "权益证明（PoS）· StableBFT"
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level: accounts are standard Ethereum key pairs, and the documentation describes no post-quantum signature option.",
@@ -15868,7 +15791,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "four": {
     "today": {
@@ -15885,7 +15808,7 @@
     },
     "next": {
      "en": "An official post-quantum research post, roadmap or proposal from the core team would mean stage 1.",
-     "zh": "核心团队发布官方抗量子研究、路线图或提案，即到 1 档。"
+     "zh": "核心团队发布官方抗量子研究、路线图或提案，即到阶段 1。"
     }
    },
    "latest_step": {
@@ -15931,8 +15854,8 @@
      "name": "Stable documentation (llms-full.txt, English): no mention of quantum, ML-DSA, Falcon, SPHINCS, XMSS, Winternitz or lattice",
      "zh": "Stable 官方文档（llms-full.txt 英文全文）：没有出现 quantum、ML-DSA、Falcon、SPHINCS、XMSS、Winternitz、lattice",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://docs.stable.xyz/llms-full.txt",
      "nothing_found": true
@@ -15944,8 +15867,8 @@
      "name": "stablelabs GitHub organization: no post-quantum issues or code (GitHub search for 'quantum' returned 0 issues and 0 code hits)",
      "zh": "stablelabs GitHub 组织：没有抗量子相关议题或代码（GitHub 搜索「quantum」议题和代码均为 0 条）",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/stablelabs",
      "nothing_found": true
@@ -15972,7 +15895,7 @@
    "coingecko_id": "fetch-ai",
    "mcap_rank": 125,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in the Fetch.ai proposal repositories (FIPs), the fetchd node code or the official network documentation.",
     "zh": "Fetch.ai 的提案库（FIPs）、节点代码 fetchd 和官方网络文档中，都没有抗量子研究、路线图或提案。"
@@ -15985,8 +15908,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (Tendermint BFT, Cosmos SDK; FET denom afet is staked)",
-    "zh": "权益证明（Tendermint BFT，Cosmos SDK；质押的是 afet 单位的 FET）"
+    "en": "Proof of Stake (PoS) · Tendermint",
+    "zh": "权益证明（PoS）· Tendermint"
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level: the documentation describes no post-quantum signature option, and mainnet validators sign with Ed25519.",
@@ -15994,7 +15917,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "four": {
     "today": {
@@ -16011,7 +15934,7 @@
     },
     "next": {
      "en": "An official post-quantum research post, roadmap or proposal from the core team would mean stage 1.",
-     "zh": "核心团队发布官方抗量子研究、路线图或提案，即到 1 档。"
+     "zh": "核心团队发布官方抗量子研究、路线图或提案，即到阶段 1。"
     }
    },
    "latest_step": {
@@ -16055,8 +15978,8 @@
      "name": "fetchai/FIPs and fetchai/improvement-proposals: no quantum or post-quantum proposal (searched 9 terms)",
      "zh": "fetchai/FIPs 和 fetchai/improvement-proposals：没有量子或抗量子相关提案（搜索了 9 个关键词）",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/fetchai/FIPs",
      "nothing_found": true
@@ -16068,8 +15991,8 @@
      "name": "fetchai/fetchd node code: no post-quantum code",
      "zh": "fetchai/fetchd 节点代码：没有抗量子代码",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/fetchai/fetchd",
      "nothing_found": true
@@ -16092,7 +16015,7 @@
    "coingecko_id": "kite-2",
    "mcap_rank": 133,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in the Kite documentation or its GitHub organization.",
     "zh": "Kite 的官方文档和 GitHub 组织中，都没有抗量子研究、路线图或提案。"
@@ -16105,8 +16028,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (validators and delegators stake KITE)",
-    "zh": "权益证明（验证人和委托人质押 KITE）"
+    "en": "Proof of Stake (PoS)",
+    "zh": "权益证明（PoS）"
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level: the documentation describes standard EVM wallets and no post-quantum signature option.",
@@ -16114,7 +16037,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "four": {
     "today": {
@@ -16131,7 +16054,7 @@
     },
     "next": {
      "en": "An official post-quantum research post, roadmap or proposal from the core team would mean stage 1.",
-     "zh": "核心团队发布官方抗量子研究、路线图或提案，即到 1 档。"
+     "zh": "核心团队发布官方抗量子研究、路线图或提案，即到阶段 1。"
     }
    },
    "latest_step": {
@@ -16179,8 +16102,8 @@
      "name": "Kite documentation (llms-full.txt): no mention of post-quantum, ML-DSA, Dilithium, Falcon, SPHINCS, XMSS, Winternitz or lattice",
      "zh": "Kite 官方文档（llms-full.txt）：没有出现 post-quantum、ML-DSA、Dilithium、Falcon、SPHINCS、XMSS、Winternitz、lattice",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://docs.gokite.ai/llms-full.txt",
      "nothing_found": true
@@ -16192,8 +16115,8 @@
      "name": "gokite-ai GitHub organization: no post-quantum issues or code",
      "zh": "gokite-ai GitHub 组织：没有抗量子相关议题或代码",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/gokite-ai",
      "nothing_found": true
@@ -16219,7 +16142,7 @@
    "coingecko_id": null,
    "mcap_rank": null,
    "stage": 5,
-   "stage_label": "Default",
+   "stage_label": "Mainnet default",
    "stage_basis": {
     "en": "Since release 1.0.3, the wallet creates only post-quantum P2QR addresses, whose ML-DSA-87 signatures the consensus code verifies on a mainnet that is producing blocks.",
     "zh": "自 1.0.3 版起，钱包只生成抗量子 P2QR 地址；这类地址的 ML-DSA-87 签名由共识代码检查，主网在出块。"
@@ -16242,7 +16165,7 @@
     "fips204"
    ],
    "consensus": {
-    "en": "PoW",
+    "en": "Proof of Work (PoW)",
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
@@ -16250,8 +16173,8 @@
     "zh": "可以，默认就是：钱包生成抗量子的 P2QR 地址，共识代码验证这些地址的 ML-DSA-87 签名。"
    },
    "note": {
-    "en": "Whether consensus still accepts classical Bitcoin scripts was not checked. Not listed on CoinGecko. Activity outside the team comes from independent mining pools (1miner.net, NitroPool) and a third-party GPU miner.",
-    "zh": "共识层是否仍接受传统的比特币脚本，没有核实。没有上 CoinGecko。团队以外的活跃迹象来自独立矿池（1miner.net、NitroPool）和第三方 GPU 挖矿程序。"
+    "en": "Consensus lets new transactions create only native P2QR or P2SH outputs; a P2SH output whose redeem script is not P2QR is checked with ordinary script rules, so classical signatures remain possible inside P2SH scripts (read from the code, not tested on chain). Not listed on CoinGecko. Activity outside the team comes from independent mining pools (1miner.net, NitroPool) and a third-party GPU miner.",
+    "zh": "共识只允许新交易生成原生 P2QR 或 P2SH 输出；赎回脚本不是 P2QR 的 P2SH 输出按普通脚本规则检查，所以 P2SH 脚本里仍可能用传统签名（据代码判断，未在链上实测）。没有上 CoinGecko。团队以外的活跃迹象来自独立矿池（1miner.net、NitroPool）和第三方 GPU 挖矿程序。"
    },
    "four": {
     "today": {
@@ -16328,7 +16251,8 @@
    "sources": [
     "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/consensus/kvanta5p2qr.cpp#L192",
     "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/kernel/chainparams.cpp#L141",
-    "https://github.com/Kvanta-Organization/Kvanta5-Core/releases/tag/1.0.3"
+    "https://github.com/Kvanta-Organization/Kvanta5-Core/releases/tag/1.0.3",
+    "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/consensus/tx_check.cpp"
    ],
    "network": {
     "probe": {
@@ -16439,7 +16363,7 @@
    "coingecko_id": null,
    "mcap_rank": null,
    "stage": 5,
-   "stage_label": "Default",
+   "stage_label": "Mainnet default",
    "stage_basis": {
     "en": "A Bitcoin Core fork with its own genesis on 2026-12-01 whose consensus code verifies ML-DSA-65 signatures and whose wallet uses only ML-DSA-65 addresses for new addresses and change.",
     "zh": "Bitcoin Core 的分叉，2026-12-01 自己创世：共识代码校验 ML-DSA-65 签名，新地址和找零都只用 ML-DSA-65 地址。"
@@ -16462,7 +16386,7 @@
     "fips204"
    ],
    "consensus": {
-    "en": "PoW",
+    "en": "Proof of Work (PoW)",
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
@@ -16631,7 +16555,7 @@
    "stage_label": "Proposal",
    "stage_basis": {
     "en": "Project documents name ML-DSA-65 as the only signature, but the node code is not public and testnet transactions do not show the signature, so the stage is capped at 2.",
-    "zh": "项目文档称 ML-DSA-65 是唯一的签名方案，但节点代码没有公开，测试网交易里也看不到签名，所以最高记 2 档。"
+    "zh": "项目文档称 ML-DSA-65 是唯一的签名方案，但节点代码没有公开，测试网交易里也看不到签名，所以最高记阶段 2。"
    },
    "algo": {
     "en": "ML-DSA-65 (Dilithium3), per the project documentation",
@@ -16828,13 +16752,13 @@
    "stage_label": "Proposal",
    "stage_basis": {
     "en": "The official whitepaper and public SDK use only ML-DSA-44, but the node code is not public and no testnet signature was checked, so the stage is capped at 2.",
-    "zh": "官方白皮书和公开 SDK 都以 ML-DSA-44 为唯一签名，但节点代码不公开，测试网交易的签名也没核对，所以最高记 2 档。"
+    "zh": "官方白皮书和公开 SDK 都以 ML-DSA-44 为唯一签名，但节点代码不公开，测试网交易的签名也没核对，所以最高记阶段 2。"
    },
    "stage_basis_more": {
     "anchor": "stage-evidence",
     "label": {
      "en": "What each stage needs",
-     "zh": "每一档要交什么证据"
+     "zh": "每个阶段要交什么证据"
     }
    },
    "algo": {
@@ -16845,8 +16769,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "Not verified · Testnet",
-    "zh": "未核实 · 测试网"
+    "en": "Proof of Math (project's term) · Testnet",
+    "zh": "数学证明（项目自称）· 测试网"
    },
    "holder_can_use_today": {
     "en": "No mainnet yet. The node code is not public; the official SDK signs only with ML-DSA-44, and no on-chain transaction was checked.",
@@ -16982,7 +16906,7 @@
    "coingecko_id": "ritual",
    "mcap_rank": 90,
    "stage": 0,
-   "stage_label": "Nothing public",
+   "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in the Ritual documentation or its public GitHub repositories; accounts sign with secp256k1, and passkey transactions with P-256 or secp256k1.",
     "zh": "Ritual 的官方文档和公开的 GitHub 代码库中，都没有抗量子研究、路线图或提案；账户用 secp256k1 签名，通行密钥交易用 P-256 或 secp256k1。"
@@ -16995,8 +16919,8 @@
     "none"
    ],
    "consensus": {
-    "en": "PoS (staked RITUAL)",
-    "zh": "权益证明（质押 RITUAL）"
+    "en": "Proof of Stake (PoS)",
+    "zh": "权益证明（PoS）"
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level: the documentation describes no post-quantum signature option.",
@@ -17004,7 +16928,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -17042,8 +16966,8 @@
      "name": "Ritual documentation: no post-quantum text",
      "zh": "Ritual 官方文档：没有抗量子相关内容",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://docs.ritualfoundation.org",
      "nothing_found": true
@@ -17055,8 +16979,8 @@
      "name": "ritual-net and ritual-foundation GitHub organizations: no post-quantum code",
      "zh": "ritual-net 和 ritual-foundation 两个 GitHub 组织：没有抗量子相关代码",
      "status": {
-      "en": "Nothing public",
-      "zh": "无公开进展"
+      "en": "No public work",
+      "zh": "暂无公开进展"
      },
      "source_url": "https://github.com/ritual-net",
      "nothing_found": true
@@ -17106,8 +17030,8 @@
     "family"
    ],
    "consensus": {
-    "en": "PoW (SHA256d)",
-    "zh": "工作量证明（SHA256d）"
+    "en": "Proof of Work (PoW) · SHA256d",
+    "zh": "工作量证明（PoW）· SHA256d"
    },
    "holder_can_use_today": {
     "en": "A holder can create a post-quantum address with getnewaddress \"\" pq and move coins to it; the default bech32 addresses stay classical.",
@@ -17132,13 +17056,13 @@
     },
     "next": {
      "en": "Post-quantum addresses as the wallet default (stage 5) and an independent audit.",
-     "zh": "把抗量子地址设为钱包默认（第 5 档），以及独立审计。"
+     "zh": "把抗量子地址设为钱包默认（阶段 5），以及独立审计。"
     }
    },
    "latest_step": {
-    "date": "2026-09-24",
-    "text": "Native post-quantum witness activated at block 230,000.",
-    "zh": "原生抗量子见证在第 230,000 号区块激活。"
+    "date": "2026-10-22",
+    "text": "From block 238,938 (mined 22 Oct 2026, 07:14 UTC), block rewards can also pay to native post-quantum witness addresses, and the mining interface defaults to them; the older post-quantum reward format stays valid.",
+    "zh": "自第 238,938 号区块（2026-10-22 07:14 UTC 挖出）起，出块奖励也可以付到原生抗量子见证地址，挖矿接口默认用这种地址；原有的抗量子奖励格式继续有效。"
    },
    "milestones": [
     {
@@ -17166,6 +17090,19 @@
       "zh": "已上线，可选用"
      },
      "source_url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/script/interpreter.cpp#L338-L346",
+     "verified": true
+    },
+    {
+     "date": "2026-10-22",
+     "type": "mainnet",
+     "name": "From block 238,938 (mined 22 Oct 2026, 07:14 UTC), block rewards can also pay to native post-quantum witness addresses, and the mining interface defaults to them; the older post-quantum reward format stays valid.",
+     "zh": "自第 238,938 号区块（2026-10-22 07:14 UTC 挖出）起，出块奖励也可以付到原生抗量子见证地址，挖矿接口默认用这种地址；原有的抗量子奖励格式继续有效。",
+     "source_url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/kernel/chainparams_main.cpp#L116-L117",
+     "status": {
+      "en": "Active on mainnet",
+      "zh": "主网已生效"
+     },
+     "grade": "primary",
      "verified": true
     }
    ],
@@ -17237,7 +17174,7 @@
    "coingecko_id": null,
    "mcap_rank": null,
    "stage": 5,
-   "stage_label": "Default",
+   "stage_label": "Mainnet default",
    "stage_basis": {
     "en": "A Bitcoin Core fork with its own genesis on 2026-11-27 whose consensus rejects classical outputs and whose wallet creates only post-quantum P2MR addresses.",
     "zh": "Bitcoin Core 的分叉，2026-11-27 自己创世：共识层拒绝经典输出，钱包只生成抗量子 P2MR 地址。"
@@ -17261,7 +17198,7 @@
     "fips205"
    ],
    "consensus": {
-    "en": "PoW",
+    "en": "Proof of Work (PoW)",
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
@@ -17290,20 +17227,6 @@
      },
      "source_url": "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/kernel/chainparams.cpp#L141",
      "verified": true
-    },
-    {
-     "date": "2026-11-27",
-     "type": "mainnet",
-     "grade": "official",
-     "name": "Release v1.0.0.",
-     "zh": "v1.0.0 发布。",
-     "status": {
-      "en": "Released",
-      "zh": "已发布"
-     },
-     "source_url": "https://github.com/pqch-core/pqch/releases/tag/v1.0.0",
-     "verified": true,
-     "progress": false
     }
    ],
    "unverified": [],
@@ -17366,6 +17289,7 @@
    "aliases": [
     "XION"
    ],
+   "formerly": "XION",
    "pinyin": [],
    "ticker": "VERONA",
    "kind": "upgrading",
@@ -17397,8 +17321,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "PoS (CometBFT)",
-    "zh": "权益证明（PoS，CometBFT）"
+    "en": "Proof of Stake (PoS) · CometBFT",
+    "zh": "权益证明（PoS）· CometBFT"
    },
    "holder_can_use_today": {
     "en": "An account can use an ML-DSA-65 key as an option. Ledger devices support only secp256k1, and we did not check other wallets.",
@@ -17406,7 +17330,7 @@
    },
    "note": {
     "en": "Verona was formerly called XION. The rating covers account (holder) signatures. Validator consensus keys on mainnet are still ed25519. We did not check whether any mainnet account already uses an ML-DSA-65 key, or which wallets can create one.",
-    "zh": "Verona 原名 XION。评档针对账户（持币人）签名。主网验证者的共识密钥仍是 ed25519。我们没有核实主网上是否已有账户在用 ML-DSA-65 密钥，也没有核实哪些钱包能创建这种账户。"
+    "zh": "Verona 原名 XION。阶段判定针对账户（持币人）签名。主网验证者的共识密钥仍是 ed25519。我们没有核实主网上是否已有账户在用 ML-DSA-65 密钥，也没有核实哪些钱包能创建这种账户。"
    },
    "latest_step": {
     "date": "2026-10-28",

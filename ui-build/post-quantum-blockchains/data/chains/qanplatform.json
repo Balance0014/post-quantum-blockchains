@@ -1,0 +1,63 @@
+{
+ "schema": "post-quantum-blockchains/chain@1",
+ "version": "0.7.3",
+ "data_checked": "2026-12-02",
+ "id": "qanplatform",
+ "name": "QANplatform",
+ "zh_name": null,
+ "ticker": "QANX",
+ "stage": 2,
+ "stage_name": {
+  "en": "Proposal",
+  "zh": "提案"
+ },
+ "category": "pre_mainnet",
+ "group": "early",
+ "market_cap_rank": null,
+ "algorithm": {
+  "en": "ML-DSA-65 paired with secp256k1",
+  "zh": "ML-DSA-65 与 secp256k1 配对"
+ },
+ "schemes": [
+  {
+   "scheme": "mldsa",
+   "status": "std"
+  }
+ ],
+ "coverage": "none",
+ "migration": "unknown",
+ "audit": null,
+ "post_quantum_mainnet_since": null,
+ "basis": {
+  "en": "Official documentation says XLINK pairs ML-DSA-65 with secp256k1 on the public testnet, but no code or checked transaction confirms it, so the stage is capped at 2.",
+  "zh": "官方文档说测试网上 XLINK 把 ML-DSA-65 和 secp256k1 配对使用，但没有代码或核对过的交易能证实，所以最高记阶段 2。"
+ },
+ "basis_source": null,
+ "last_reviewed": "2026-11-27",
+ "page": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/chains/qanplatform/",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/zh/chains/qanplatform/"
+ },
+ "badge": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/qanplatform.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/zh/qanplatform.svg"
+ },
+ "card": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/card/qanplatform.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/card/zh/qanplatform.svg"
+ },
+ "attribution": {
+  "text": "Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)",
+  "text_zh": "出处：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014）",
+  "site": "https://balance0014.github.io/post-quantum-blockchains/",
+  "repo": "https://github.com/Balance0014/post-quantum-blockchains",
+  "author": "https://x.com/balance0014",
+  "handle": "@balance0014"
+ },
+ "license": {
+  "name": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "commercial_use": "Allowed, with the attribution (CC BY 4.0).",
+  "terms": "https://github.com/Balance0014/post-quantum-blockchains/blob/main/LICENSE"
+ }
+}

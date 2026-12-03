@@ -1,0 +1,63 @@
+{
+ "schema": "post-quantum-blockchains/chain@1",
+ "version": "0.7.3",
+ "data_checked": "2026-12-02",
+ "id": "stellar",
+ "name": "Stellar",
+ "zh_name": "恒星币",
+ "ticker": "XLM",
+ "stage": 2,
+ "stage_name": {
+  "en": "Proposal",
+  "zh": "提案"
+ },
+ "category": "needs_upgrade",
+ "group": "top",
+ "market_cap_rank": 20,
+ "algorithm": {
+  "en": "ML-DSA-44/65/87 (FIPS 204), contract level only",
+  "zh": "ML-DSA-44/65/87（FIPS 204），仅限合约层"
+ },
+ "schemes": [
+  {
+   "scheme": "mldsa",
+   "status": "std"
+  }
+ ],
+ "coverage": "none",
+ "migration": "planned",
+ "audit": null,
+ "post_quantum_mainnet_since": null,
+ "basis": {
+  "en": "Since Protocol 30 implemented CAP-0087, mainnet smart contracts can verify ML-DSA signatures, but accounts still sign with Ed25519, and a contract account written by someone else does not count.",
+  "zh": "协议版本 30 实施 CAP-0087 后，主网合约可以验证 ML-DSA 签名；但账户仍用 Ed25519 签名，他人编写的合约账户不计入阶段。"
+ },
+ "basis_source": "https://github.com/stellar/stellar-protocol/blob/1ae39233055a0fb94bb737650a39ede8d77d924c/core/cap-0087.md",
+ "last_reviewed": "2026-11-27",
+ "page": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/chains/stellar/",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/zh/chains/stellar/"
+ },
+ "badge": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/stellar.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/zh/stellar.svg"
+ },
+ "card": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/card/stellar.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/card/zh/stellar.svg"
+ },
+ "attribution": {
+  "text": "Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)",
+  "text_zh": "出处：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014）",
+  "site": "https://balance0014.github.io/post-quantum-blockchains/",
+  "repo": "https://github.com/Balance0014/post-quantum-blockchains",
+  "author": "https://x.com/balance0014",
+  "handle": "@balance0014"
+ },
+ "license": {
+  "name": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "commercial_use": "Allowed, with the attribution (CC BY 4.0).",
+  "terms": "https://github.com/Balance0014/post-quantum-blockchains/blob/main/LICENSE"
+ }
+}

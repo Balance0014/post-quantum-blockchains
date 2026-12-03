@@ -1,0 +1,63 @@
+{
+ "schema": "post-quantum-blockchains/chain@1",
+ "version": "0.7.3",
+ "data_checked": "2026-12-02",
+ "id": "retium",
+ "name": "Retium",
+ "zh_name": null,
+ "ticker": "RTM",
+ "stage": 2,
+ "stage_name": {
+  "en": "Proposal",
+  "zh": "提案"
+ },
+ "category": "pre_mainnet",
+ "group": "early",
+ "market_cap_rank": null,
+ "algorithm": {
+  "en": "ML-DSA-44 (FIPS 204), the only scheme",
+  "zh": "ML-DSA-44（FIPS 204），唯一的签名方案"
+ },
+ "schemes": [
+  {
+   "scheme": "mldsa",
+   "status": "std"
+  }
+ ],
+ "coverage": "none",
+ "migration": "native",
+ "audit": null,
+ "post_quantum_mainnet_since": null,
+ "basis": {
+  "en": "The official whitepaper and public SDK use only ML-DSA-44, but the node code is not public and no testnet signature was checked, so the stage is capped at 2.",
+  "zh": "官方白皮书和公开 SDK 都以 ML-DSA-44 为唯一签名，但节点代码不公开，测试网交易的签名也没核对，所以最高记阶段 2。"
+ },
+ "basis_source": "https://docs.retium.org/whitepaper",
+ "last_reviewed": "2026-12-02",
+ "page": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/chains/retium/",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/zh/chains/retium/"
+ },
+ "badge": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/retium.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/zh/retium.svg"
+ },
+ "card": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/card/retium.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/card/zh/retium.svg"
+ },
+ "attribution": {
+  "text": "Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)",
+  "text_zh": "出处：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014）",
+  "site": "https://balance0014.github.io/post-quantum-blockchains/",
+  "repo": "https://github.com/Balance0014/post-quantum-blockchains",
+  "author": "https://x.com/balance0014",
+  "handle": "@balance0014"
+ },
+ "license": {
+  "name": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "commercial_use": "Allowed, with the attribution (CC BY 4.0).",
+  "terms": "https://github.com/Balance0014/post-quantum-blockchains/blob/main/LICENSE"
+ }
+}

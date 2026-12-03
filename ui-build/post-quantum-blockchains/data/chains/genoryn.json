@@ -1,0 +1,63 @@
+{
+ "schema": "post-quantum-blockchains/chain@1",
+ "version": "0.7.3",
+ "data_checked": "2026-12-02",
+ "id": "genoryn",
+ "name": "Genoryn Krypton",
+ "zh_name": null,
+ "ticker": "GNR",
+ "stage": 5,
+ "stage_name": {
+  "en": "Mainnet default",
+  "zh": "主网默认"
+ },
+ "category": "native",
+ "group": "native",
+ "market_cap_rank": null,
+ "algorithm": {
+  "en": "Hash-preimage authorization proven in zk-STARKs (Winterfell, Rescue-Prime); ML-KEM-1024 + X25519 for payment data",
+  "zh": "哈希原像授权，用 zk-STARK 证明（Winterfell，Rescue-Prime）；付款数据用 ML-KEM-1024 + X25519 加密"
+ },
+ "schemes": [
+  {
+   "scheme": "other",
+   "status": "custom"
+  }
+ ],
+ "coverage": "default",
+ "migration": "native",
+ "audit": "none_found",
+ "post_quantum_mainnet_since": "2026-11-03",
+ "basis": {
+  "en": "Since the 2026-11-03 mainnet genesis, a spend is accepted only with a valid zk-STARK proof, and the core code has no signature field and no elliptic-curve signing path.",
+  "zh": "自 2026-11-03 主网创世起，花费只有在 zk-STARK 证明通过时才被接受，核心代码里没有签名字段，也没有椭圆曲线签名路径。"
+ },
+ "basis_source": "https://github.com/genoryn/genoryn/blob/6b985fa038fdfb6f05c98cfe3745b85e74b8460c/docs/launch.md#L3",
+ "last_reviewed": "2026-12-02",
+ "page": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/chains/genoryn/",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/zh/chains/genoryn/"
+ },
+ "badge": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/genoryn.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/zh/genoryn.svg"
+ },
+ "card": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/card/genoryn.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/card/zh/genoryn.svg"
+ },
+ "attribution": {
+  "text": "Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)",
+  "text_zh": "出处：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014）",
+  "site": "https://balance0014.github.io/post-quantum-blockchains/",
+  "repo": "https://github.com/Balance0014/post-quantum-blockchains",
+  "author": "https://x.com/balance0014",
+  "handle": "@balance0014"
+ },
+ "license": {
+  "name": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "commercial_use": "Allowed, with the attribution (CC BY 4.0).",
+  "terms": "https://github.com/Balance0014/post-quantum-blockchains/blob/main/LICENSE"
+ }
+}

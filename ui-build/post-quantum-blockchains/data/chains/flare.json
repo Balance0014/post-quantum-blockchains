@@ -1,0 +1,63 @@
+{
+ "schema": "post-quantum-blockchains/chain@1",
+ "version": "0.7.3",
+ "data_checked": "2026-12-02",
+ "id": "flare",
+ "name": "Flare",
+ "zh_name": null,
+ "ticker": "FLR",
+ "stage": 1,
+ "stage_name": {
+  "en": "Research",
+  "zh": "研究"
+ },
+ "category": "needs_upgrade",
+ "group": "top",
+ "market_cap_rank": 105,
+ "algorithm": {
+  "en": "None yet",
+  "zh": "暂无"
+ },
+ "schemes": [
+  {
+   "scheme": "none",
+   "status": "none"
+  }
+ ],
+ "coverage": "none",
+ "migration": null,
+ "audit": null,
+ "post_quantum_mainnet_since": null,
+ "basis": {
+  "en": "Flare lists its own 2022 whitepaper on a hybrid ECDSA and CRYSTALS-Dilithium transaction type for the EVM, but no Flare improvement proposal, client code or testnet follows it.",
+  "zh": "Flare 在官方文档中列出自己 2022 年的白皮书，提出在 EVM 中加入 ECDSA 与 CRYSTALS-Dilithium 的混合交易类型，但此后没有 Flare 改进提案、客户端代码或测试网跟进。"
+ },
+ "basis_source": "https://github.com/flare-foundation/developer-hub/blob/8df58d2f3af1c7e54459973ae75c9ee64aeb3eeb/docs/support/whitepapers.mdx",
+ "last_reviewed": "2026-12-02",
+ "page": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/chains/flare/",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/zh/chains/flare/"
+ },
+ "badge": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/flare.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/zh/flare.svg"
+ },
+ "card": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/card/flare.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/card/zh/flare.svg"
+ },
+ "attribution": {
+  "text": "Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)",
+  "text_zh": "出处：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014）",
+  "site": "https://balance0014.github.io/post-quantum-blockchains/",
+  "repo": "https://github.com/Balance0014/post-quantum-blockchains",
+  "author": "https://x.com/balance0014",
+  "handle": "@balance0014"
+ },
+ "license": {
+  "name": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "commercial_use": "Allowed, with the attribution (CC BY 4.0).",
+  "terms": "https://github.com/Balance0014/post-quantum-blockchains/blob/main/LICENSE"
+ }
+}

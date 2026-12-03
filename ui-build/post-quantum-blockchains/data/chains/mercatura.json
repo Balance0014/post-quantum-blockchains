@@ -1,0 +1,63 @@
+{
+ "schema": "post-quantum-blockchains/chain@1",
+ "version": "0.7.3",
+ "data_checked": "2026-12-02",
+ "id": "mercatura",
+ "name": "Mercatura",
+ "zh_name": null,
+ "ticker": "MCA",
+ "stage": 5,
+ "stage_name": {
+  "en": "Mainnet default",
+  "zh": "主网默认"
+ },
+ "category": "native",
+ "group": "native",
+ "market_cap_rank": null,
+ "algorithm": {
+  "en": "ML-DSA-65 (FIPS 204), witness version 2",
+  "zh": "ML-DSA-65（FIPS 204），见证版本 2"
+ },
+ "schemes": [
+  {
+   "scheme": "mldsa",
+   "status": "std"
+  }
+ ],
+ "coverage": "default",
+ "migration": "native",
+ "audit": null,
+ "post_quantum_mainnet_since": "2026-12-01",
+ "basis": {
+  "en": "A Bitcoin Core fork with its own genesis on 2026-12-01 whose consensus code verifies ML-DSA-65 signatures and whose wallet uses only ML-DSA-65 addresses for new addresses and change.",
+  "zh": "Bitcoin Core 的分叉，2026-12-01 自己创世：共识代码校验 ML-DSA-65 签名，新地址和找零都只用 ML-DSA-65 地址。"
+ },
+ "basis_source": "https://github.com/Mercatura-Core/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/src/script/interpreter.cpp#L1776-L1803",
+ "last_reviewed": "2026-12-02",
+ "page": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/chains/mercatura/",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/zh/chains/mercatura/"
+ },
+ "badge": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/mercatura.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/zh/mercatura.svg"
+ },
+ "card": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/card/mercatura.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/card/zh/mercatura.svg"
+ },
+ "attribution": {
+  "text": "Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)",
+  "text_zh": "出处：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014）",
+  "site": "https://balance0014.github.io/post-quantum-blockchains/",
+  "repo": "https://github.com/Balance0014/post-quantum-blockchains",
+  "author": "https://x.com/balance0014",
+  "handle": "@balance0014"
+ },
+ "license": {
+  "name": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "commercial_use": "Allowed, with the attribution (CC BY 4.0).",
+  "terms": "https://github.com/Balance0014/post-quantum-blockchains/blob/main/LICENSE"
+ }
+}

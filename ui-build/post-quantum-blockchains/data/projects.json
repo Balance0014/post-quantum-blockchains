@@ -1,0 +1,826 @@
+{
+  "schema_version": "1.0",
+  "snapshot_date": "2026-10-23",
+  "projects": [
+    {
+      "id": "raqcoin",
+      "name": "Raqcoin",
+      "ticker": "RAQ",
+      "network_status": "mainnet",
+      "consensus": "PoW",
+      "timeline_year": 2018,
+      "timeline_milestone": "Jun · ABCMint genesis",
+      "chart_cryptography": "RainbowPro / UOV; multisig",
+      "chart_agility": "Agility: multiple signature schemes",
+      "chart_note": "Renamed in 2022; pre-upgrade keys use broken Rainbow parameters",
+      "crypto_uses": [
+        {
+          "scheme": "RainbowPro / UOV",
+          "family": "multivariate",
+          "scope": "configuration-dependent"
+        }
+      ],
+      "last_reviewed": "2026-11-28",
+      "milestone_note": "The 2018 milestone is ABCMint genesis, not UOV deployment. Community materials describe a 2022 rename.",
+      "consensus_note": "PoW.",
+      "signing_note": "RainbowPro and UOV configurations; multisig is a separate capability.",
+      "agility_note": "Key configuration selects the signing scheme. Existing keys do not change automatically.",
+      "caveat": "Since the upgrade at fork height 267120, new keys default to Rainbow configuration 274, with no public break. Keys made before the upgrade use the legacy Rainbow(16,32,32,32) parameters, publicly broken in 2022 (Kannwischer and Panny). Nodes still verify signatures from those older keys so their coins can move; coins left on them are at risk and should move to new keys. Whether the official client's prebuilt signing library does the same was not checked. NIST UOV candidate parameters are not Raqcoin deployment parameters.",
+      "sources": [
+        "raq-info",
+        "raq-guide",
+        "raq-multisig",
+        "raq-legacy-break",
+        "raq-history"
+      ]
+    },
+    {
+      "id": "mochimo",
+      "name": "Mochimo",
+      "ticker": "MCM",
+      "network_status": "mainnet",
+      "consensus": "PoW",
+      "timeline_year": 2018,
+      "timeline_milestone": "Jun · Mainnet launch",
+      "chart_cryptography": "WOTS+ transaction signatures",
+      "chart_agility": "Agility: WOTS+ only today",
+      "chart_note": "Website says PoS; public code is PoW",
+      "crypto_uses": [
+        {
+          "scheme": "WOTS+",
+          "family": "hash-based",
+          "scope": "transaction signing"
+        }
+      ],
+      "last_reviewed": "2026-11-28",
+      "milestone_note": "Mainnet launched in June 2018.",
+      "consensus_note": "The public node repository (v3.1.0-beta, April 2026) still contains PoW code only. The project website says the network has moved from PoW to PoS and mining is retired, without a date or block height.",
+      "signing_note": "WOTS+ transaction signatures.",
+      "agility_note": "One active signing scheme in the reviewed material.",
+      "caveat": "The switch to proof of stake rests on the project's website alone; the public node repository still shows PoW code. The signing scheme remained WOTS+. No claim that a future protocol upgrade could never change it.",
+      "sources": [
+        "mcm-home",
+        "mcm-explorer",
+        "mcm-code"
+      ]
+    },
+    {
+      "id": "qrl",
+      "name": "QRL",
+      "ticker": "QRL",
+      "network_status": "mainnet",
+      "consensus": "PoW",
+      "timeline_year": 2018,
+      "timeline_milestone": "Jun · Mainnet launch",
+      "chart_cryptography": "XMSS transaction signatures",
+      "chart_agility": "Agility: hash choice; descriptor extensions",
+      "chart_note": "1.x mainnet: PoW; 2.0 PoS: testnet",
+      "crypto_uses": [
+        {
+          "scheme": "XMSS",
+          "family": "hash-based",
+          "scope": "transaction signing"
+        }
+      ],
+      "last_reviewed": "2026-11-28",
+      "milestone_note": "Mainnet launched in June 2018.",
+      "consensus_note": "QRL 1.x mainnet uses PoW; QRL 2.0 PoS was a testnet in this snapshot.",
+      "signing_note": "XMSS transaction signatures.",
+      "agility_note": "Hash-function choice and descriptor fields; not arbitrary switching between signature families.",
+      "caveat": "XMSS is stateful. The RFC size example is not QRL transaction serialization.",
+      "sources": [
+        "qrl-history",
+        "qrl-status",
+        "qrl-xmss",
+        "qrl-address"
+      ]
+    },
+    {
+      "id": "nexus",
+      "name": "Nexus",
+      "ticker": "NXS",
+      "network_status": "mainnet",
+      "consensus": "PoW + PoS",
+      "timeline_year": 2019,
+      "timeline_milestone": "Nov · Tritium mainnet upgrade",
+      "chart_cryptography": "Opt-in Falcon-512; Brainpool also valid",
+      "chart_agility": "Agility: signature-chain key / scheme rotation",
+      "chart_note": "Falcon is optional; Brainpool remains classical",
+      "crypto_uses": [
+        {
+          "scheme": "Falcon-512",
+          "family": "lattice-based",
+          "scope": "opt-in authorization"
+        }
+      ],
+      "last_reviewed": "2026-11-28",
+      "milestone_note": "November 2019 is the Tritium upgrade, not the original chain genesis in 2014.",
+      "consensus_note": "PoW and PoS channels.",
+      "signing_note": "Opt-in Falcon-512; classical Brainpool signatures remain valid.",
+      "agility_note": "Signature chains commit to a subsequent key and scheme.",
+      "caveat": "Do not treat every Nexus account as post-quantum.",
+      "sources": [
+        "nxs-history",
+        "nxs-release",
+        "nxs-activation",
+        "nxs-explorer",
+        "nxs-signing",
+        "nxs-falcon"
+      ]
+    },
+    {
+      "id": "tidecoin",
+      "name": "Tidecoin",
+      "ticker": "TDC",
+      "network_status": "mainnet",
+      "consensus": "PoW",
+      "timeline_year": 2020,
+      "timeline_milestone": "Dec · Mainnet launch",
+      "chart_cryptography": "Falcon-512 live; ML-DSA in upgrade code",
+      "chart_agility": "Agility: upgrade-gated scheme support",
+      "chart_note": "Multi-scheme upgrade not active on mainnet",
+      "crypto_uses": [
+        {
+          "scheme": "Falcon-512",
+          "family": "lattice-based",
+          "scope": "mainnet transaction signing"
+        }
+      ],
+      "last_reviewed": "2026-11-28",
+      "milestone_note": "Genesis was December 27, 2020.",
+      "consensus_note": "PoW; the reviewed default mainnet parameters disable the AuxPoW activation gate.",
+      "signing_note": "Falcon-512 active; Falcon-1024 and ML-DSA exist in upgrade code.",
+      "agility_note": "Multiple schemes are implemented behind an activation gate.",
+      "caveat": "Implemented upgrade support does not establish that it is active on mainnet.",
+      "sources": [
+        "tdc-readme",
+        "tdc-activation",
+        "tdc-validation"
+      ]
+    },
+    {
+      "id": "starknet",
+      "name": "Starknet",
+      "ticker": "STRK",
+      "network_status": "mainnet",
+      "consensus": "L2 · PoS rollout",
+      "timeline_year": 2021,
+      "timeline_milestone": "Nov · L2 Mainnet Alpha",
+      "chart_cryptography": "STARK proofs; opt-in Falcon-512 account classes",
+      "chart_agility": "Agility: account abstraction / contract upgrades",
+      "chart_note": "Independent L1: research proposal stage",
+      "crypto_uses": [
+        {
+          "scheme": "Falcon-512",
+          "family": "lattice-based",
+          "scope": "opt-in account classes (pre-release, unaudited)"
+        },
+        {
+          "scheme": "STARK",
+          "family": "hash-based",
+          "scope": "validity proofs"
+        }
+      ],
+      "last_reviewed": "2026-11-28",
+      "milestone_note": "November 2021 is L2 Mainnet Alpha, not an independent L1 launch.",
+      "consensus_note": "Ethereum L2 with a phased PoS rollout.",
+      "signing_note": "STARK validity proofs. Falcon-512 account classes are declared on mainnet (an OpenZeppelin pre-release and S2morrow); none has a published audit.",
+      "agility_note": "Account abstraction and contract upgrades can change account verification logic.",
+      "caveat": "The Falcon-512 account classes are pre-release or experimental and have no published audit, and existing accounts must move to them one by one. Ethereum settlement and bridge dependencies remain. The L1 vote supported research, not a move.",
+      "sources": [
+        "strk-launch",
+        "strk-account",
+        "strk-staking",
+        "strk-vote",
+        "strk-scope"
+      ]
+    },
+    {
+      "id": "abelian",
+      "name": "Abelian",
+      "ticker": "ABEL",
+      "network_status": "mainnet",
+      "consensus": "Dual PoW",
+      "timeline_year": 2022,
+      "timeline_milestone": "Apr · Mainnet launch",
+      "chart_cryptography": "PQRingCT / PQRingCTX lattice schemes",
+      "chart_agility": "Agility: versioned cryptographic schemes",
+      "chart_note": "Jan 2026: ABEL-ETHash + ABEL-Nakamoto",
+      "crypto_uses": [
+        {
+          "scheme": "PQRingCT / PQRingCTX",
+          "family": "lattice-based",
+          "scope": "custom transaction authorization"
+        }
+      ],
+      "last_reviewed": "2026-11-28",
+      "milestone_note": "Mainnet launched in April 2022.",
+      "consensus_note": "Dual PoW: ABEL-ETHash and ABEL-Nakamoto after the Aconcagua upgrade.",
+      "signing_note": "Custom lattice-based PQRingCT/PQRingCTX schemes.",
+      "agility_note": "Versioned cryptographic schemes; mining algorithm choice is a separate matter.",
+      "caveat": "These schemes are not ML-DSA. Dual PoW does not mean PoW plus PoS. QDay is a separate L2.",
+      "sources": [
+        "abel-launch",
+        "abel-upgrade",
+        "abel-consensus",
+        "abel-schemes"
+      ]
+    },
+    {
+      "id": "algorand",
+      "name": "Algorand",
+      "ticker": "ALGO",
+      "network_status": "mainnet",
+      "consensus": "PoS",
+      "timeline_year": 2022,
+      "timeline_milestone": "State Proofs deployed on mainnet",
+      "chart_cryptography": "Opt-in Falcon accounts; State Proofs",
+      "chart_agility": "Agility: rekeying / programmable authorization",
+      "chart_note": "Chain launched in 2019; consensus still classical",
+      "crypto_uses": [
+        {
+          "scheme": "Falcon",
+          "family": "lattice-based",
+          "scope": "opt-in accounts and State Proofs"
+        }
+      ],
+      "last_reviewed": "2026-11-28",
+      "milestone_note": "The timeline uses the 2022 State Proofs milestone. The chain launched in 2019.",
+      "consensus_note": "Pure Proof of Stake.",
+      "signing_note": "Falcon State Proofs and opt-in Falcon account authorization.",
+      "agility_note": "Rekeying and programmable authorization; native Falcon-1024 accounts are also documented.",
+      "caveat": "State Proofs and account signing have different roles. Consensus participation keys remain classical; app and wallet support still matters.",
+      "sources": [
+        "algo-pq",
+        "algo-account",
+        "algo-rekey",
+        "algo-consensus"
+      ]
+    },
+    {
+      "id": "cellframe",
+      "name": "Cellframe",
+      "ticker": "CELL",
+      "network_status": "mainnet",
+      "consensus": "PoS + PoA",
+      "timeline_year": 2023,
+      "timeline_milestone": "Jul · Native mainnet launch",
+      "chart_cryptography": "Dilithium / Falcon / SPHINCS+",
+      "chart_agility": "Agility: multiple native signing schemes",
+      "chart_note": "Main chain: PoS; zerochain: PoA · CF-20 only",
+      "crypto_uses": [
+        {
+          "scheme": "Dilithium / Falcon",
+          "family": "lattice-based",
+          "scope": "native wallet options"
+        },
+        {
+          "scheme": "SPHINCS+",
+          "family": "hash-based",
+          "scope": "native wallet option"
+        }
+      ],
+      "last_reviewed": "2026-11-28",
+      "milestone_note": "Native mainnet launched in July 2023.",
+      "consensus_note": "PoS on the main transaction chain; PoA on the zerochain.",
+      "signing_note": "Native-wallet options include Dilithium, Falcon and SPHINCS+.",
+      "agility_note": "Multiple native signing schemes, subject to network and wallet support.",
+      "caveat": "Scope is native CF-20 assets, not ERC-20/BEP-20 tokens. Picnic is a historical/deprecated route, not a current wallet option in this release.",
+      "sources": [
+        "cell-launch",
+        "cell-consensus",
+        "cell-assets",
+        "cell-wallet"
+      ]
+    },
+    {
+      "id": "quantumcoin",
+      "name": "QuantumCoin",
+      "ticker": "Q",
+      "network_status": "mainnet",
+      "consensus": "PoS",
+      "timeline_year": 2023,
+      "timeline_milestone": "Dec · Mainnet launch",
+      "chart_cryptography": "Hybrid PQ + Ed25519 signatures",
+      "chart_agility": "Agility: protocol switching / emergency mode",
+      "chart_note": "Signing modes activate at protocol thresholds",
+      "crypto_uses": [
+        {
+          "scheme": "ML-DSA",
+          "family": "lattice-based",
+          "scope": "hybrid component; protocol-dependent"
+        },
+        {
+          "scheme": "SLH-DSA",
+          "family": "hash-based",
+          "scope": "hybrid/emergency component; protocol-dependent"
+        }
+      ],
+      "last_reviewed": "2026-11-28",
+      "milestone_note": "Mainnet launched on December 31, 2023.",
+      "consensus_note": "PoS with deposit-weighted BFT.",
+      "signing_note": "Hybrid post-quantum and Ed25519 signing; ML-DSA and SLH-DSA components.",
+      "agility_note": "Signing modes change at protocol thresholds and in emergency mode.",
+      "caveat": "Do not assume every protocol phase uses exactly the same component combination. ML-KEM node handshakes are not transaction signatures.",
+      "sources": [
+        "q-faq",
+        "q-signatures",
+        "q-policy",
+        "q-config"
+      ]
+    },
+    {
+      "id": "qanplatform",
+      "name": "QANplatform",
+      "ticker": "QANX",
+      "network_status": "testnet",
+      "consensus": "PoA · Testnet",
+      "timeline_year": 2024,
+      "timeline_milestone": "May · Public testnet launch announced",
+      "chart_cryptography": "ML-DSA-65; XLINK links to secp256k1",
+      "chart_agility": "Agility: fixed XLINK signature pairing",
+      "chart_note": "Testnet uses PoA; transition to PoS is planned",
+      "crypto_uses": [
+        {
+          "scheme": "ML-DSA-65",
+          "family": "lattice-based",
+          "scope": "XLINK testnet pairing with secp256k1"
+        }
+      ],
+      "last_reviewed": "2026-11-28",
+      "milestone_note": "May 2024 is the public testnet announcement, not a public mainnet launch.",
+      "consensus_note": "PoA on the reviewed public testnet; PoS is planned.",
+      "signing_note": "XLINK pairs ML-DSA-65 with secp256k1.",
+      "agility_note": "A fixed signature pairing in the reviewed XLINK path.",
+      "caveat": "The traded QANX token does not establish a live native post-quantum mainnet. The original 2024 announcement used the Dilithium name; do not backdate current parameters.",
+      "sources": [
+        "qan-launch",
+        "qan-validation",
+        "qan-xlink"
+      ]
+    },
+    {
+      "id": "neptune-cash",
+      "name": "Neptune Cash",
+      "ticker": "NPT",
+      "network_status": "mainnet",
+      "consensus": "PoW",
+      "timeline_year": 2025,
+      "timeline_milestone": "Feb · First launch; Aug · Relaunch",
+      "chart_cryptography": "Hash-based spending; STARK proofs",
+      "chart_agility": "Agility: programmable lock scripts",
+      "chart_note": "Current chain relaunched on Aug 5",
+      "crypto_uses": [
+        {
+          "scheme": "Hash preimages",
+          "family": "hash-based",
+          "scope": "spending conditions"
+        },
+        {
+          "scheme": "Triton STARK",
+          "family": "hash-based",
+          "scope": "validity proofs"
+        }
+      ],
+      "last_reviewed": "2026-11-28",
+      "milestone_note": "First launch in February 2025; the current chain relaunched on August 5, 2025.",
+      "consensus_note": "PoW.",
+      "signing_note": "Hash-preimage spending conditions and Triton STARK validity proofs.",
+      "agility_note": "Programmable lock scripts.",
+      "caveat": "A STARK proof and a hash-preimage spending condition are not a fixed-size standard digital signature.",
+      "sources": [
+        "npt-relaunch",
+        "npt-genesis",
+        "npt-mining",
+        "npt-spending",
+        "npt-lock"
+      ]
+    },
+    {
+      "id": "nervos-ckb",
+      "name": "Nervos CKB",
+      "ticker": "CKB",
+      "network_status": "mainnet",
+      "consensus": "PoW",
+      "timeline_year": 2026,
+      "timeline_milestone": "Jan · SPHINCS+ lock deployed on mainnet",
+      "chart_cryptography": "Opt-in SPHINCS+ lock script",
+      "chart_agility": "Agility: deployable lock scripts",
+      "chart_note": "Chain launched in 2019; existing funds must migrate",
+      "crypto_uses": [
+        {
+          "scheme": "SPHINCS+",
+          "family": "hash-based",
+          "scope": "opt-in spending lock"
+        }
+      ],
+      "last_reviewed": "2026-11-28",
+      "milestone_note": "January 2026 marks the SPHINCS+ lock deployment. CKB mainnet launched in 2019.",
+      "consensus_note": "PoW, using NC-Max and Eaglesong.",
+      "signing_note": "An opt-in SPHINCS+ spending lock.",
+      "agility_note": "New verification logic can be deployed as lock scripts.",
+      "caveat": "Existing cells must satisfy their old spending rules before migration. Default secp256k1 cells do not change automatically.",
+      "sources": [
+        "ckb-lock",
+        "ckb-consensus",
+        "ckb-agility",
+        "ckb-genesis"
+      ]
+    },
+    {
+      "id": "quantus",
+      "name": "Quantus",
+      "ticker": "QTC",
+      "network_status": "mainnet",
+      "consensus": "PoW",
+      "timeline_year": 2026,
+      "timeline_milestone": "Sep 9 · Mainnet launch",
+      "chart_cryptography": "ML-DSA-87 / ML-DSA-65 signatures",
+      "chart_agility": "Agility: parameter-set selection",
+      "chart_note": "ML-DSA-65 requires runtime spec 139+",
+      "crypto_uses": [
+        {
+          "scheme": "ML-DSA-87 / ML-DSA-65",
+          "family": "lattice-based",
+          "scope": "transaction signing; runtime conditions apply"
+        }
+      ],
+      "last_reviewed": "2026-11-28",
+      "milestone_note": "Mainnet launched on September 9, 2026.",
+      "consensus_note": "PoW with Poseidon2 mining.",
+      "signing_note": "ML-DSA-87 and ML-DSA-65 transaction signing.",
+      "agility_note": "Parameter-set selection within ML-DSA.",
+      "caveat": "ML-DSA-65 requires runtime spec 139 or later and compatible account tooling. Quantus and qtcchain both use QTC but are separate chains.",
+      "sources": [
+        "quantus-launch",
+        "quantus-consensus",
+        "quantus-runtime"
+      ]
+    },
+    {
+      "id": "xcoin",
+      "name": "xCoin",
+      "ticker": "XID",
+      "network_status": "mainnet",
+      "consensus": "PoW",
+      "timeline_year": 2026,
+      "timeline_milestone": "Sep 26 · Mainnet launch",
+      "chart_cryptography": "ML-DSA-65; SLH-DSA fallback",
+      "chart_agility": "Agility: precommitted fallback leaves",
+      "chart_note": "Fallback key must be in the spending tree",
+      "crypto_uses": [
+        {
+          "scheme": "ML-DSA-65",
+          "family": "lattice-based",
+          "scope": "primary signing"
+        },
+        {
+          "scheme": "SLH-DSA-SHA2-128s",
+          "family": "hash-based",
+          "scope": "precommitted fallback"
+        }
+      ],
+      "last_reviewed": "2026-11-28",
+      "milestone_note": "The project whitepaper dates mainnet genesis to September 26, 2026.",
+      "consensus_note": "PoW, using MetalDAG.",
+      "signing_note": "ML-DSA-65 primary signing; SLH-DSA-SHA2-128s fallback leaves.",
+      "agility_note": "Cross-family fallback requires committing to the alternative spending leaf in advance.",
+      "caveat": "This is not a claim that every spend carries both signatures or that a new fallback can be added after a key is compromised.",
+      "sources": [
+        "xid-whitepaper",
+        "xid-explorer"
+      ]
+    },
+    {
+      "id": "qtcchain",
+      "name": "qtcchain",
+      "ticker": "QTC",
+      "network_status": "mainnet",
+      "consensus": "PoW",
+      "timeline_year": 2026,
+      "timeline_milestone": "Sep 30 · v1 mainnet launch",
+      "chart_cryptography": "ML-DSA-44; SLH-DSA fallback",
+      "chart_agility": "Agility: multi-scheme script leaves",
+      "chart_note": "Oct 5 v2 re-genesis; unrelated to Quantus",
+      "crypto_uses": [
+        {
+          "scheme": "ML-DSA-44",
+          "family": "lattice-based",
+          "scope": "primary signing"
+        },
+        {
+          "scheme": "SLH-DSA",
+          "family": "hash-based",
+          "scope": "fallback/multisig"
+        }
+      ],
+      "last_reviewed": "2026-11-28",
+      "milestone_note": "v1 launched September 30, 2026; v2 re-genesis was October 5, 2026.",
+      "consensus_note": "PoW with MatMul mining.",
+      "signing_note": "ML-DSA-44 primary signing; SLH-DSA fallback/multisig.",
+      "agility_note": "Per-key scheme selection and multiple script leaves.",
+      "caveat": "Falcon is reserved in the reviewed specification. qtcchain is unrelated to Quantus despite the shared QTC ticker. The repository records a v2 treasury allocation; inclusion is not a fair-launch endorsement.",
+      "sources": [
+        "qtc-readme",
+        "qtc-spec",
+        "qtc-explorer"
+      ]
+    },
+    {
+      "id": "soqucoin",
+      "name": "Soqucoin",
+      "ticker": "SOQ",
+      "network_status": "mainnet",
+      "consensus": "PoW",
+      "timeline_year": 2026,
+      "timeline_milestone": "Oct 13 · Mainnet launch",
+      "chart_cryptography": "ML-DSA-44 transaction signatures",
+      "chart_agility": "Agility: one active signing scheme",
+      "chart_note": "Scrypt PoW with AuxPoW support",
+      "crypto_uses": [
+        {
+          "scheme": "ML-DSA-44",
+          "family": "lattice-based",
+          "scope": "transaction signing"
+        }
+      ],
+      "last_reviewed": "2026-11-28",
+      "milestone_note": "Mainnet block 1 was mined on October 13, 2026.",
+      "consensus_note": "Scrypt PoW with AuxPoW support.",
+      "signing_note": "ML-DSA-44 transaction signing.",
+      "agility_note": "One active transaction-signing scheme in the snapshot.",
+      "caveat": "XMSS experiments are not counted as a mainnet signing path. Public blocks do not establish user adoption or independent security certification.",
+      "sources": [
+        "soq-foundation",
+        "soq-code",
+        "soq-explorer"
+      ]
+    },
+    {
+      "id": "splendor-quantum",
+      "name": "Splendor Quantum",
+      "ticker": "SPLD",
+      "network_status": "mainnet",
+      "consensus": "BFT",
+      "timeline_year": 2026,
+      "timeline_milestone": "Sep 21 · Mainnet genesis (re-mint)",
+      "chart_cryptography": "ML-DSA-65 accounts, blocks, votes",
+      "chart_agility": "Agility: one account signing scheme",
+      "chart_note": "One validator today; chain 2691 is separate",
+      "crypto_uses": [
+        {
+          "scheme": "ML-DSA-65",
+          "family": "lattice-based",
+          "scope": "transactions, blocks and validator votes"
+        },
+        {
+          "scheme": "SLH-DSA",
+          "family": "hash-based",
+          "scope": "second signature on SQVL dual-signed instructions"
+        }
+      ],
+      "last_reviewed": "2026-11-27",
+      "milestone_note": "The current mainnet genesis was minted on September 21, 2026, after earlier resets.",
+      "consensus_note": "BFT with ML-DSA-65 votes; at review one validator certified blocks and public admission had not opened.",
+      "signing_note": "ML-DSA-65 for native transactions, blocks and validator votes; addresses are SHA3-256 of the public key.",
+      "agility_note": "One account signing scheme; the SQVL module adds dual ML-DSA-65 + SLH-DSA instructions.",
+      "caveat": "SPLD on the legacy Splendor EVM chain 2691 is a separate network until migrated. The repository states there is no third-party audit.",
+      "sources": [
+        "spld-readme",
+        "spld-news",
+        "spld-status"
+      ]
+    },
+    {
+      "id": "qbit",
+      "name": "Qbit",
+      "ticker": "QBT",
+      "network_status": "mainnet",
+      "consensus": "PoW",
+      "timeline_year": 2026,
+      "timeline_milestone": "Jul 15 · Mainnet genesis",
+      "chart_cryptography": "Bounded SLH-DSA spends (P2MR)",
+      "chart_agility": "Agility: reserved P2MR leaf versions",
+      "chart_note": "SHA-256 PoW plus AuxPoW merge mining",
+      "crypto_uses": [
+        {
+          "scheme": "SLH-DSA-SHA2-128s-bounded30",
+          "family": "hash-based",
+          "scope": "P2MR spend authorization"
+        }
+      ],
+      "last_reviewed": "2026-11-27",
+      "milestone_note": "Mainnet genesis was July 15, 2026; Qbit Core v1.0.0 followed on July 16.",
+      "consensus_note": "SHA-256 PoW with an AuxPoW merge-mining lane feeding the same chain.",
+      "signing_note": "OP_CHECKSIGPQC with a single SLH-DSA-SHA2-128s-bounded30 profile inside P2MR outputs.",
+      "agility_note": "One active profile; reserved leaf versions allow a later soft fork to add another.",
+      "caveat": "The bounded profile is not a FIPS 205 parameter set and is safe only up to 2^30 signatures per key.",
+      "sources": [
+        "qbit-spec",
+        "qbit-params",
+        "qbit-release"
+      ]
+    },
+    {
+      "id": "discrete",
+      "name": "Discrete",
+      "ticker": "XDS",
+      "network_status": "mainnet",
+      "consensus": "PoW",
+      "timeline_year": 2026,
+      "timeline_milestone": "Jul 15 · Mainnet launch",
+      "chart_cryptography": "ML-DSA-65 spends; ML-KEM-768 delivery",
+      "chart_agility": "Agility: one active signing scheme",
+      "chart_note": "CryptoNote lineage; amounts public",
+      "crypto_uses": [
+        {
+          "scheme": "ML-DSA-65",
+          "family": "lattice-based",
+          "scope": "spend authorization and block signatures"
+        },
+        {
+          "scheme": "ML-KEM-768",
+          "family": "lattice-based",
+          "scope": "stealth output delivery (key encapsulation)"
+        }
+      ],
+      "last_reviewed": "2026-11-27",
+      "milestone_note": "The project dates mainnet to July 15, 2026.",
+      "consensus_note": "PoW using DiscretePower, which binds each mining candidate to an ML-DSA-65 signature.",
+      "signing_note": "ML-DSA-65 spend authorization; ML-KEM-768 encapsulation for output delivery.",
+      "agility_note": "One active signing scheme; changing frozen parameters requires a hard fork.",
+      "caveat": "Spending reveals the long-term spend key and amounts are public in Phase 1; finality is node-local.",
+      "sources": [
+        "xds-readme",
+        "xds-site",
+        "xds-config"
+      ]
+    },
+    {
+      "id": "dilithion",
+      "name": "Dilithion",
+      "ticker": "DIL",
+      "network_status": "mainnet",
+      "consensus": "PoW",
+      "timeline_year": 2026,
+      "timeline_milestone": "Jan 28 · Mainnet launch",
+      "chart_cryptography": "ML-DSA-65 (Dilithium3) signatures",
+      "chart_agility": "Agility: one active signing scheme",
+      "chart_note": "RandomX PoW; DilV is a second chain",
+      "crypto_uses": [
+        {
+          "scheme": "ML-DSA-65 (named Dilithium3)",
+          "family": "lattice-based",
+          "scope": "transaction signing"
+        }
+      ],
+      "last_reviewed": "2026-11-27",
+      "milestone_note": "The repository dates the mainnet launch (a fair-launch reset) to January 28, 2026.",
+      "consensus_note": "RandomX PoW; a VDF consensus phase is implemented but pending activation.",
+      "signing_note": "Dilithium mode 3 from the FIPS 204 reference code, i.e. ML-DSA-65 sizes and encoding.",
+      "agility_note": "One active signing scheme.",
+      "caveat": "DIL bridged to Base relies on Base accounts, not on Dilithium. The project uses the Dilithium3 name rather than ML-DSA-65.",
+      "sources": [
+        "dil-readme",
+        "dil-signer",
+        "dil-params"
+      ]
+    },
+    {
+      "id": "parano1d",
+      "name": "Parano1d",
+      "ticker": "NOID",
+      "network_status": "mainnet",
+      "consensus": "PoW",
+      "timeline_year": 2026,
+      "timeline_milestone": "Aug 21 · Mainnet genesis",
+      "chart_cryptography": "Hash-based ZK spend proofs; no signatures",
+      "chart_agility": "Agility: height-activated protocol versions",
+      "chart_note": "Own proof stack; Poseidon2b hash",
+      "crypto_uses": [
+        {
+          "scheme": "Poseidon2b preimage proof",
+          "family": "hash-based",
+          "scope": "spend authorization"
+        },
+        {
+          "scheme": "FROST-GKR / FRI-Binius proofs",
+          "family": "hash-based",
+          "scope": "transaction, state and history validity"
+        }
+      ],
+      "last_reviewed": "2026-11-27",
+      "milestone_note": "Mainnet genesis was August 21, 2026; v2 releases followed in October 2026.",
+      "consensus_note": "PoW orders blocks whose state transitions are already proven.",
+      "signing_note": "No public-key transaction signature: spends prove knowledge of a secret's Poseidon2b preimage.",
+      "agility_note": "Protocol versions activate at announced heights.",
+      "caveat": "A zero-knowledge proof of a hash preimage is not a standard digital signature, and the proof stack is not standardized. P2P peer identity uses Ed25519.",
+      "sources": [
+        "noid-readme",
+        "noid-release",
+        "noid-explorer"
+      ]
+    },
+    {
+      "id": "aere-network",
+      "name": "Aere Network",
+      "ticker": "AERE",
+      "network_status": "mainnet",
+      "consensus": "QBFT (PoA)",
+      "timeline_year": 2026,
+      "timeline_milestone": "Sep 23 · Opt-in ML-DSA transactions",
+      "chart_cryptography": "Opt-in ML-DSA tx; Falcon/SLH-DSA seals",
+      "chart_agility": "Agility: per-transaction ML-DSA parameter set",
+      "chart_note": "ECDSA accounts remain the default",
+      "crypto_uses": [
+        {
+          "scheme": "ML-DSA-44 / ML-DSA-65 / ML-DSA-87",
+          "family": "lattice-based",
+          "scope": "opt-in type-0x50 transactions"
+        },
+        {
+          "scheme": "Falcon-512",
+          "family": "lattice-based",
+          "scope": "validator seals and header proposer seal"
+        },
+        {
+          "scheme": "SLH-DSA-SHA2-128s",
+          "family": "hash-based",
+          "scope": "anchor certificate seals"
+        }
+      ],
+      "last_reviewed": "2026-11-27",
+      "milestone_note": "Type-0x50 ML-DSA transactions were enabled on chain 2800 from block 19,900,000 (September 23, 2026).",
+      "consensus_note": "QBFT with ten validators, all run by the Aere Foundation at review.",
+      "signing_note": "Opt-in ML-DSA-44/65/87 transactions beside the default secp256k1 path; Falcon-512 and SLH-DSA validator seals.",
+      "agility_note": "The ML-DSA parameter set is chosen per transaction by an algorithm identifier.",
+      "caveat": "PQ accounts are opt-in; secp256k1 accounts, node transport and part of each consensus message remain classical. No completed third-party audit.",
+      "sources": [
+        "aere-aip20",
+        "aere-status",
+        "aere-claims"
+      ]
+    },
+    {
+      "id": "qorechain",
+      "name": "QoreChain",
+      "ticker": "QOR",
+      "network_status": "mainnet",
+      "consensus": "PoS",
+      "timeline_year": 2026,
+      "timeline_milestone": "Jun 29 · Mainnet block 1",
+      "chart_cryptography": "Hybrid classical + ML-DSA-87 (required)",
+      "chart_agility": "Agility: governance-set enforcement mode",
+      "chart_note": "EVM lane uses PQ-opened windows",
+      "crypto_uses": [
+        {
+          "scheme": "ML-DSA-87 (hybrid with classical)",
+          "family": "lattice-based",
+          "scope": "required transaction signature; EVM window authorization"
+        }
+      ],
+      "last_reviewed": "2026-11-27",
+      "milestone_note": "Mainnet block 1 is dated June 29, 2026.",
+      "consensus_note": "CometBFT PoS; validator consensus keys were Ed25519 at review.",
+      "signing_note": "Every Cosmos-lane transaction carries a classical and an ML-DSA-87 signature; mainnet parameters require the hybrid form.",
+      "agility_note": "Enforcement mode (disabled/optional/required) and key migration are governed on chain.",
+      "caveat": "EVM transactions inside an open window are authorized by secp256k1 alone, and validator keys are classical.",
+      "sources": [
+        "qore-readme",
+        "qore-params",
+        "qore-genesis"
+      ]
+    },
+    {
+      "id": "minima",
+      "name": "Minima",
+      "ticker": "MINIMA",
+      "network_status": "mainnet",
+      "consensus": "PoW",
+      "timeline_year": 2024,
+      "timeline_milestone": "Nov · Native coin launch (CMC date)",
+      "chart_cryptography": "Winternitz OTS key tree",
+      "chart_agility": "Agility: programmable scripts (KISS VM)",
+      "chart_note": "One-time keys; use counter matters",
+      "crypto_uses": [
+        {
+          "scheme": "Winternitz OTS (TreeKey)",
+          "family": "hash-based",
+          "scope": "transaction signatures"
+        }
+      ],
+      "last_reviewed": "2026-11-27",
+      "milestone_note": "CoinMarketCap dates the native coin's launch to November 26, 2024; no project source dating the mainnet launch was found.",
+      "consensus_note": "TxPoW: transactions carry their own proof of work, and blocks are formed from them.",
+      "signing_note": "KISS VM signature checks verify TreeKey signatures built from Winternitz one-time signatures (SHA3-256, w = 8).",
+      "agility_note": "Coins are locked by scripts, so the locking logic is programmable; the signature primitive itself is fixed in the node.",
+      "caveat": "One-time keys depend on correct use tracking, and the Winternitz key-tree construction is not a standardized scheme.",
+      "sources": [
+        "mini-wots",
+        "mini-treekey",
+        "mini-checksig",
+        "mini-explorer"
+      ]
+    }
+  ]
+}

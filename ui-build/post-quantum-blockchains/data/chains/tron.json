@@ -1,0 +1,67 @@
+{
+ "schema": "post-quantum-blockchains/chain@1",
+ "version": "0.7.3",
+ "data_checked": "2026-12-02",
+ "id": "tron",
+ "name": "TRON",
+ "zh_name": "波场",
+ "ticker": "TRX",
+ "stage": 3,
+ "stage_name": {
+  "en": "Testnet",
+  "zh": "测试网"
+ },
+ "category": "needs_upgrade",
+ "group": "top",
+ "market_cap_rank": 9,
+ "algorithm": {
+  "en": "Falcon-512 on testnet; ML-DSA-44 built, not enabled",
+  "zh": "Falcon-512 已在测试网启用；ML-DSA-44 已实现，未启用"
+ },
+ "schemes": [
+  {
+   "scheme": "mldsa",
+   "status": "std"
+  },
+  {
+   "scheme": "falcon",
+   "status": "sel"
+  }
+ ],
+ "coverage": "testnet",
+ "migration": "testnet",
+ "audit": "none_found",
+ "post_quantum_mainnet_since": null,
+ "basis": {
+  "en": "Falcon-512 is switched on in the Nile testnet by committee proposal 20628, so holders can sign with it there, but the latest mainnet release has no post-quantum parameter.",
+  "zh": "Nile 测试网经委员会第 20628 号提案启用了 Falcon-512，持币人可以在测试网上用它签名；最新主网版本没有抗量子参数。"
+ },
+ "basis_source": "https://github.com/tron-nile-testnet/nile-testnet/blob/bc7752b638d9aa4da413c78645dcff1a1aa8e40a/actuator/src/main/java/org/tron/core/utils/ProposalUtil.java#L1095-L1096",
+ "last_reviewed": "2026-11-27",
+ "page": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/chains/tron/",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/zh/chains/tron/"
+ },
+ "badge": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/tron.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/zh/tron.svg"
+ },
+ "card": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/card/tron.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/card/zh/tron.svg"
+ },
+ "attribution": {
+  "text": "Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)",
+  "text_zh": "出处：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014）",
+  "site": "https://balance0014.github.io/post-quantum-blockchains/",
+  "repo": "https://github.com/Balance0014/post-quantum-blockchains",
+  "author": "https://x.com/balance0014",
+  "handle": "@balance0014"
+ },
+ "license": {
+  "name": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "commercial_use": "Allowed, with the attribution (CC BY 4.0).",
+  "terms": "https://github.com/Balance0014/post-quantum-blockchains/blob/main/LICENSE"
+ }
+}

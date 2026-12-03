@@ -1,0 +1,63 @@
+{
+ "schema": "post-quantum-blockchains/chain@1",
+ "version": "0.7.3",
+ "data_checked": "2026-12-02",
+ "id": "solana",
+ "name": "Solana",
+ "zh_name": null,
+ "ticker": "SOL",
+ "stage": 1,
+ "stage_name": {
+  "en": "Research",
+  "zh": "研究"
+ },
+ "category": "needs_upgrade",
+ "group": "top",
+ "market_cap_rank": 7,
+ "algorithm": {
+  "en": "Falcon (proposal closed); hash-based (research)",
+  "zh": "Falcon（提案已关闭）；哈希方案（研究中）"
+ },
+ "schemes": [
+  {
+   "scheme": "falcon",
+   "status": "sel"
+  }
+ ],
+ "coverage": "none",
+ "migration": null,
+ "audit": null,
+ "post_quantum_mainnet_since": null,
+ "basis": {
+  "en": "Anza's Falcon implementation is an open draft pull request in solana-sdk, and the Falcon syscall proposal SIMD-0461 was closed without merge.",
+  "zh": "Anza 的 Falcon 实现在 solana-sdk 中仍是未合并的草案拉取请求；Falcon 系统调用提案 SIMD-0461 已关闭，未合并。"
+ },
+ "basis_source": "https://github.com/anza-xyz/solana-sdk/pull/537",
+ "last_reviewed": "2026-11-27",
+ "page": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/chains/solana/",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/zh/chains/solana/"
+ },
+ "badge": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/solana.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/zh/solana.svg"
+ },
+ "card": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/card/solana.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/card/zh/solana.svg"
+ },
+ "attribution": {
+  "text": "Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)",
+  "text_zh": "出处：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014）",
+  "site": "https://balance0014.github.io/post-quantum-blockchains/",
+  "repo": "https://github.com/Balance0014/post-quantum-blockchains",
+  "author": "https://x.com/balance0014",
+  "handle": "@balance0014"
+ },
+ "license": {
+  "name": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "commercial_use": "Allowed, with the attribution (CC BY 4.0).",
+  "terms": "https://github.com/Balance0014/post-quantum-blockchains/blob/main/LICENSE"
+ }
+}

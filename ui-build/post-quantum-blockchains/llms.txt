@@ -1,0 +1,147 @@
+# Post-Quantum Blockchains
+
+> An open, source-checked tracker of post-quantum signatures on blockchains. 106 chains, each rated on a 0 to 5 scale from primary sources (0 nothing public, 1 research, 2 proposal, 3 testnet, 4 mainnet opt-in, 5 post-quantum by default). Network data as of 2026-12-02; version 0.7.3. It rates only what is already live, does not predict when current cryptography might be broken and says nothing about prices.
+
+Three categories, from two facts (is there a mainnet; did it start with post-quantum signatures by default): chains that need upgrading (78: mainnet launched with classical signatures, stage 0 to 4, or 5 once post-quantum becomes the default), post-quantum native chains (24: post-quantum by default since the current mainnet's genesis, always stage 5) and pre-mainnet projects (4: testnet or devnet only, built post-quantum, stage 0 to 3). Chains that need upgrading are listed when they run their own network among the CoinGecko top 200 by market cap, or when their mainnet already lets holders use post-quantum signatures (stage 4 or 5) and they have public code and a sign of activity outside the team; post-quantum native chains and pre-mainnet projects are listed whatever their market cap.
+
+Chains that need upgrading among the CoinGecko top 200 by market cap (73 chains with their own network): stage 0: 34, stage 1: 26, stage 2: 6, stage 3: 3, stage 4: 4, stage 5: 0.
+
+## Pages
+- [All chains](https://balance0014.github.io/post-quantum-blockchains/): table, stage charts and timeline; Chinese version at https://balance0014.github.io/post-quantum-blockchains/zh/
+- [Method](https://balance0014.github.io/post-quantum-blockchains/method/): how stages are rated, evidence grades, network checks, coverage and limits
+- [On X](https://balance0014.github.io/post-quantum-blockchains/x/): every post on X we have recorded, newest first (headline numbers cover the last 90 days), by official accounts and people with a public identity around each chain, about its post-quantum plans; each original post checked; claims only, they never change a stage
+- [Weekly changes](https://balance0014.github.io/post-quantum-blockchains/changes/): changes found by the weekly patrol, and the facts corrected in a release, one page per issue (changes/YYYY-MM-DD/), also as RSS (https://balance0014.github.io/post-quantum-blockchains/changes/feed.xml)
+- [Quantum attention](https://balance0014.github.io/post-quantum-blockchains/attention/): posts on X per week mentioning quantum and crypto keywords and about post-quantum cryptography, every day since 2018 (X official counts; query in data/attention/query.txt), with the peaks. Last 7 days (2026-11-25 to 2026-12-01): 54,292 posts, 2.02 times the 52-week average; the latest complete week (from 2026-11-23) ranks #17 of 461 complete weeks. Data: https://balance0014.github.io/post-quantum-blockchains/data/attention/x_weekly.csv, x_daily.csv, x_weekly.json, x_daily.json, flags.json (weeks left out of the baseline and rank), events.json, summary.json (the headline figures, cleaning and query notes); chart to embed: chart.svg (chart-zh.svg)
+- [About](https://balance0014.github.io/post-quantum-blockchains/about/): who builds and reviews the tracker, funding, disclosure and contact
+- [Disclaimer](https://balance0014.github.io/post-quantum-blockchains/disclaimer/): not investment advice, not a security rating, not a forecast
+- [Edge cases](https://balance0014.github.io/post-quantum-blockchains/edge-cases/): How we decide the cases the rules leave open, so you can check them yourself. A few rules need judgment: which category a chain is in, who counts as a core developer, what counts as merged into the proposal repository, and when code written by a third party counts. The real cases below show how we decide.
+- [How to use our data](https://balance0014.github.io/post-quantum-blockchains/use/): Use, quote and republish our figures, charts and data, commercial use included, with a credit · No permission needed
+- [Signature designers](https://balance0014.github.io/post-quantum-blockchains/designers/): look up a name in NIST's public record of post-quantum signature submissions; data/nist-signature-people.json
+- [Government deadlines](https://balance0014.github.io/post-quantum-blockchains/official/): standards, deadlines and risk warnings from government documents to 2035; data/authority-timeline.json
+
+## Data (CC BY 4.0: use, republish and adapt, commercial use included, with the credit; no permission needed; see LICENSE)
+- [chains.csv](https://balance0014.github.io/post-quantum-blockchains/data/chains.csv): one row per chain: stage, algorithm, default signature (post-quantum or classical), standard status per scheme (nist_standard, nist_selected, variant_not_reviewed, stateful_hash_based, published_not_standard, own_construction, none), publicly_broken_parameters (yes when keys made before an upgrade use publicly broken parameters and nodes still verify them so their coins can move), NIST security level, coverage (default, opt-in, testnet, none), how existing coins move (migration), audit of the post-quantum code, post-quantum milestones with a primary source in the last 90 days and the latest one, network status, post-quantum mainnet start date, the sentence the stage rests on and its source, the category, and the credit line to show (credit)
+- [chains.json](https://balance0014.github.io/post-quantum-blockchains/data/chains.json): every chain with its stage, evidence, milestones and sources
+- [network.json](https://balance0014.github.io/post-quantum-blockchains/data/network.json): the latest weekly network check (newest block, code activity)
+- [stage-history.csv](https://balance0014.github.io/post-quantum-blockchains/data/stage-history.csv): every chain's first published stage and each change since, with reason and source; [method-versions.csv](https://balance0014.github.io/post-quantum-blockchains/data/method-versions.csv): each version of the rating rules and the day it took effect
+- [projects.json](https://balance0014.github.io/post-quantum-blockchains/data/projects.json) and [sources.json](https://balance0014.github.io/post-quantum-blockchains/data/sources.json): projects that already use post-quantum signatures, with pinned primary sources
+- API: [data/chains/index.json](https://balance0014.github.io/post-quantum-blockchains/data/chains/index.json) lists every chain; data/chains/{id}.json is one chain (no key, cross-origin allowed). [OpenAPI 3.1 description](https://balance0014.github.io/post-quantum-blockchains/data/openapi.json), [JSON Schema of a chain file](https://balance0014.github.io/post-quantum-blockchains/data/schema/chain-v1.json), [SHA256SUMS](https://balance0014.github.io/post-quantum-blockchains/data/SHA256SUMS) of every data file
+- Integration help: stuck on the API, a file, a badge or a card? Open an issue at https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=integration.yml (reply within 2 days, debugged with you in the issue)
+- Repository: https://github.com/Balance0014/post-quantum-blockchains
+
+## How to cite
+Post-Quantum Blockchains (version 0.7.3, 2026-12-03). https://balance0014.github.io/post-quantum-blockchains/ . Cite the chain page and the date you read it; stages change when primary sources do.
+
+When you quote or reuse the data, write this credit line (from data version 0.6.0):
+
+Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)
+
+Repository: https://github.com/Balance0014/post-quantum-blockchains · X: https://x.com/balance0014 (@balance0014)
+
+## Chains
+- [Abelian (ABEL)](https://balance0014.github.io/post-quantum-blockchains/chains/abelian/): stage 5, Mainnet default; post-quantum on mainnet since 2022-04-17; migration native; audit none found
+- [Cellframe (CELL)](https://balance0014.github.io/post-quantum-blockchains/chains/cellframe/): stage 5, Mainnet default; post-quantum on mainnet since 2023-07-13; migration native; audit partial
+- [Dilithion (DIL)](https://balance0014.github.io/post-quantum-blockchains/chains/dilithion/): stage 5, Mainnet default; post-quantum on mainnet since 2026-01-28; migration native; audit none found
+- [Discrete (XDS)](https://balance0014.github.io/post-quantum-blockchains/chains/discrete/): stage 5, Mainnet default; post-quantum on mainnet since 2026-07-15; migration native; audit none found
+- [Genoryn Krypton (GNR)](https://balance0014.github.io/post-quantum-blockchains/chains/genoryn/): stage 5, Mainnet default; post-quantum on mainnet since 2026-11-03; migration native; audit none found
+- [KVANTA5 (KV5)](https://balance0014.github.io/post-quantum-blockchains/chains/kvanta5/): stage 5, Mainnet default; post-quantum on mainnet since 2026-05-29; migration native
+- [Mercatura (MCA)](https://balance0014.github.io/post-quantum-blockchains/chains/mercatura/): stage 5, Mainnet default; post-quantum on mainnet since 2026-12-01; migration native
+- [Minima (MINIMA)](https://balance0014.github.io/post-quantum-blockchains/chains/minima/): stage 5, Mainnet default; migration native; audit partial
+- [Mochimo (MCM)](https://balance0014.github.io/post-quantum-blockchains/chains/mochimo/): stage 5, Mainnet default; post-quantum on mainnet since 2018-06-25; migration native; audit none found
+- [Neptune Cash (NPT)](https://balance0014.github.io/post-quantum-blockchains/chains/neptune-cash/): stage 5, Mainnet default; post-quantum on mainnet since 2025-08-05; migration native; audit none found
+- [Neptune Privacy (XNT)](https://balance0014.github.io/post-quantum-blockchains/chains/neptune-privacy/): stage 5, Mainnet default; post-quantum on mainnet since 2025-11-28; migration native; audit none found
+- [PQCH (PQCH)](https://balance0014.github.io/post-quantum-blockchains/chains/pqch/): stage 5, Mainnet default; post-quantum on mainnet since 2026-11-27; migration native
+- [Parano1d (NOID)](https://balance0014.github.io/post-quantum-blockchains/chains/parano1d/): stage 5, Mainnet default; post-quantum on mainnet since 2026-08-21; migration native; audit none found
+- [QRL (QRL)](https://balance0014.github.io/post-quantum-blockchains/chains/qrl/): stage 5, Mainnet default; post-quantum on mainnet since 2018-06-26; migration native; audit partial
+- [Qbit (QBT)](https://balance0014.github.io/post-quantum-blockchains/chains/qbit/): stage 5, Mainnet default; post-quantum on mainnet since 2026-07-15; migration native; audit none found
+- [QoreChain (QOR)](https://balance0014.github.io/post-quantum-blockchains/chains/qorechain/): stage 5, Mainnet default; post-quantum on mainnet since 2026-06-29; migration native; audit none found
+- [QuantumCoin (Q)](https://balance0014.github.io/post-quantum-blockchains/chains/quantumcoin/): stage 5, Mainnet default; post-quantum on mainnet since 2023-12-31; migration native; audit none found
+- [Quantus (QTC)](https://balance0014.github.io/post-quantum-blockchains/chains/quantus/): stage 5, Mainnet default; post-quantum on mainnet since 2026-09-09; migration native; audit partial
+- [Raqcoin (RAQ)](https://balance0014.github.io/post-quantum-blockchains/chains/raqcoin/): stage 5, Mainnet default; post-quantum on mainnet since 2018-06-18; old parameters broken; migration native; audit none found
+- [Soqucoin (SOQ)](https://balance0014.github.io/post-quantum-blockchains/chains/soqucoin/): stage 5, Mainnet default; post-quantum on mainnet since 2026-10-13; migration native; audit partial
+- [Splendor Quantum (SPLD)](https://balance0014.github.io/post-quantum-blockchains/chains/splendor-quantum/): stage 5, Mainnet default; post-quantum on mainnet since 2026-09-21; migration planned; audit none found
+- [Tidecoin (TDC)](https://balance0014.github.io/post-quantum-blockchains/chains/tidecoin/): stage 5, Mainnet default; post-quantum on mainnet since 2020-12-27; migration native; audit none found
+- [qtcchain (QTC)](https://balance0014.github.io/post-quantum-blockchains/chains/qtcchain/): stage 5, Mainnet default; post-quantum on mainnet since 2026-10-05; migration native; audit none found
+- [xCoin (XID)](https://balance0014.github.io/post-quantum-blockchains/chains/xcoin/): stage 5, Mainnet default; post-quantum on mainnet since 2026-09-26; migration native; audit none found
+- [NEAR Protocol (NEAR)](https://balance0014.github.io/post-quantum-blockchains/chains/near/): stage 4, Mainnet opt-in; post-quantum on mainnet since 2026-07-20; migration available; audit none found
+- [Bittensor (TAO)](https://balance0014.github.io/post-quantum-blockchains/chains/bittensor/): stage 4, Mainnet opt-in; post-quantum on mainnet since 2026-11-11; migration available; audit none found
+- [Algorand (ALGO)](https://balance0014.github.io/post-quantum-blockchains/chains/algorand/): stage 4, Mainnet opt-in; post-quantum on mainnet since 2026-08-22; migration available; audit none found
+- [Starknet (STRK)](https://balance0014.github.io/post-quantum-blockchains/chains/starknet/): stage 4, Mainnet opt-in; post-quantum on mainnet since 2026-02-26; migration available; audit none found
+- [Aere Network (AERE)](https://balance0014.github.io/post-quantum-blockchains/chains/aere-network/): stage 4, Mainnet opt-in; post-quantum on mainnet since 2026-09-23; migration available; audit none found
+- [Nervos CKB (CKB)](https://balance0014.github.io/post-quantum-blockchains/chains/nervos-ckb/): stage 4, Mainnet opt-in; post-quantum on mainnet since 2026-01-13; migration available; audit partial
+- [Nexus (NXS)](https://balance0014.github.io/post-quantum-blockchains/chains/nexus/): stage 4, Mainnet opt-in; post-quantum on mainnet since 2019-11-12; migration available; audit none found
+- [Q-BitX (QBX)](https://balance0014.github.io/post-quantum-blockchains/chains/q-bitx/): stage 4, Mainnet opt-in; post-quantum on mainnet since 2026-09-24; migration available
+- [Verona (VERONA)](https://balance0014.github.io/post-quantum-blockchains/chains/verona/): stage 4, Mainnet opt-in; post-quantum on mainnet since 2026-10-28; migration available
+- [TRON (TRX)](https://balance0014.github.io/post-quantum-blockchains/chains/tron/): stage 3, Testnet; migration testnet; audit none found
+- [Sui (SUI)](https://balance0014.github.io/post-quantum-blockchains/chains/sui/): stage 3, Testnet; migration testnet; audit none found
+- [Tezos (XTZ)](https://balance0014.github.io/post-quantum-blockchains/chains/tezos/): stage 3, Testnet; migration testnet; audit none found
+- [Bitcoin (BTC)](https://balance0014.github.io/post-quantum-blockchains/chains/bitcoin/): stage 2, Proposal; migration planned
+- [Ethereum (ETH)](https://balance0014.github.io/post-quantum-blockchains/chains/ethereum/): stage 2, Proposal; migration planned
+- [Zcash (ZEC)](https://balance0014.github.io/post-quantum-blockchains/chains/zcash/): stage 2, Proposal; migration planned
+- [Stellar (XLM)](https://balance0014.github.io/post-quantum-blockchains/chains/stellar/): stage 2, Proposal; migration planned
+- [Aptos (APT)](https://balance0014.github.io/post-quantum-blockchains/chains/aptos/): stage 2, Proposal; migration planned
+- [Sei (SEI)](https://balance0014.github.io/post-quantum-blockchains/chains/sei/): stage 2, Proposal; migration planned
+- [Asentum (ASE)](https://balance0014.github.io/post-quantum-blockchains/chains/asentum/): stage 2, Proposal; migration native
+- [QANplatform (QANX)](https://balance0014.github.io/post-quantum-blockchains/chains/qanplatform/): stage 2, Proposal; migration unknown
+- [Quantaureum (QAU)](https://balance0014.github.io/post-quantum-blockchains/chains/quantaureum/): stage 2, Proposal; migration native
+- [Retium (RTM)](https://balance0014.github.io/post-quantum-blockchains/chains/retium/): stage 2, Proposal; migration native
+- [BNB Chain (BNB)](https://balance0014.github.io/post-quantum-blockchains/chains/bnb-chain/): stage 1, Research
+- [XRP Ledger (XRP)](https://balance0014.github.io/post-quantum-blockchains/chains/xrp-ledger/): stage 1, Research
+- [Solana (SOL)](https://balance0014.github.io/post-quantum-blockchains/chains/solana/): stage 1, Research
+- [Dogecoin (DOGE)](https://balance0014.github.io/post-quantum-blockchains/chains/dogecoin/): stage 1, Research
+- [Monero (XMR)](https://balance0014.github.io/post-quantum-blockchains/chains/monero/): stage 1, Research
+- [Cardano (ADA)](https://balance0014.github.io/post-quantum-blockchains/chains/cardano/): stage 1, Research
+- [Bitcoin Cash (BCH)](https://balance0014.github.io/post-quantum-blockchains/chains/bitcoin-cash/): stage 1, Research
+- [Litecoin (LTC)](https://balance0014.github.io/post-quantum-blockchains/chains/litecoin/): stage 1, Research
+- [Canton Network (CC)](https://balance0014.github.io/post-quantum-blockchains/chains/canton-network/): stage 1, Research
+- [Hedera (HBAR)](https://balance0014.github.io/post-quantum-blockchains/chains/hedera/): stage 1, Research
+- [Cronos (CRO)](https://balance0014.github.io/post-quantum-blockchains/chains/cronos/): stage 1, Research
+- [Polkadot (DOT)](https://balance0014.github.io/post-quantum-blockchains/chains/polkadot/): stage 1, Research
+- [Internet Computer (ICP)](https://balance0014.github.io/post-quantum-blockchains/chains/internet-computer/): stage 1, Research
+- [Polygon PoS (POL)](https://balance0014.github.io/post-quantum-blockchains/chains/polygon/): stage 1, Research
+- [Kaspa (KAS)](https://balance0014.github.io/post-quantum-blockchains/chains/kaspa/): stage 1, Research
+- [Pearl (PEARL)](https://balance0014.github.io/post-quantum-blockchains/chains/pearl/): stage 1, Research
+- [Cosmos Hub (ATOM)](https://balance0014.github.io/post-quantum-blockchains/chains/cosmos/): stage 1, Research
+- [XDC Network (XDC)](https://balance0014.github.io/post-quantum-blockchains/chains/xdc-network/): stage 1, Research
+- [Stacks (STX)](https://balance0014.github.io/post-quantum-blockchains/chains/stacks/): stage 1, Research
+- [Dash (DASH)](https://balance0014.github.io/post-quantum-blockchains/chains/dash/): stage 1, Research
+- [Flare (FLR)](https://balance0014.github.io/post-quantum-blockchains/chains/flare/): stage 1, Research
+- [Celestia (TIA)](https://balance0014.github.io/post-quantum-blockchains/chains/celestia/): stage 1, Research
+- [Monad (MON)](https://balance0014.github.io/post-quantum-blockchains/chains/monad/): stage 1, Research
+- [Ozone Chain (OZO)](https://balance0014.github.io/post-quantum-blockchains/chains/ozone-chain/): stage 1, Research
+- [Decred (DCR)](https://balance0014.github.io/post-quantum-blockchains/chains/decred/): stage 1, Research
+- [IOTA (IOTA)](https://balance0014.github.io/post-quantum-blockchains/chains/iota/): stage 1, Research
+- [Hyperliquid (HYPE)](https://balance0014.github.io/post-quantum-blockchains/chains/hyperliquid/): stage 0, No public work
+- [Whitechain (WBT)](https://balance0014.github.io/post-quantum-blockchains/chains/whitechain/): stage 0, No public work
+- [Avalanche (AVAX)](https://balance0014.github.io/post-quantum-blockchains/chains/avalanche/): stage 0, No public work
+- [TON (GRAM)](https://balance0014.github.io/post-quantum-blockchains/chains/ton/): stage 0, No public work
+- [Bitway (BTW)](https://balance0014.github.io/post-quantum-blockchains/chains/bitway/): stage 0, No public work
+- [X Layer (OKB)](https://balance0014.github.io/post-quantum-blockchains/chains/x-layer/): stage 0, No public work
+- [MemeCore (M)](https://balance0014.github.io/post-quantum-blockchains/chains/memecore/): stage 0, No public work
+- [Mantle (MNT)](https://balance0014.github.io/post-quantum-blockchains/chains/mantle/): stage 0, No public work
+- [Ethereum Classic (ETC)](https://balance0014.github.io/post-quantum-blockchains/chains/ethereum-classic/): stage 0, No public work
+- [KuCoin Community Chain (KCS)](https://balance0014.github.io/post-quantum-blockchains/chains/kcc/): stage 0, No public work
+- [Gate Layer / GateChain (GT)](https://balance0014.github.io/post-quantum-blockchains/chains/gate-layer/): stage 0, No public work
+- [Injective (INJ)](https://balance0014.github.io/post-quantum-blockchains/chains/injective/): stage 0, No public work
+- [Ritual (RITUAL)](https://balance0014.github.io/post-quantum-blockchains/chains/ritual/): stage 0, No public work
+- [Pi Network (PI)](https://balance0014.github.io/post-quantum-blockchains/chains/pi-network/): stage 0, No public work
+- [Beldex (BDX)](https://balance0014.github.io/post-quantum-blockchains/chains/beldex/): stage 0, No public work
+- [Filecoin (FIL)](https://balance0014.github.io/post-quantum-blockchains/chains/filecoin/): stage 0, No public work
+- [Stable (STABLE)](https://balance0014.github.io/post-quantum-blockchains/chains/stable/): stage 0, No public work
+- [VeChain (VET)](https://balance0014.github.io/post-quantum-blockchains/chains/vechain/): stage 0, No public work
+- [Provenance Blockchain (HASH)](https://balance0014.github.io/post-quantum-blockchains/chains/provenance/): stage 0, No public work
+- [BitTorrent Chain (BTT)](https://balance0014.github.io/post-quantum-blockchains/chains/bittorrent-chain/): stage 0, No public work
+- [Bitcoin SV (BSV)](https://balance0014.github.io/post-quantum-blockchains/chains/bitcoin-sv/): stage 0, No public work
+- [Fetch.ai (FET)](https://balance0014.github.io/post-quantum-blockchains/chains/fetch-ai/): stage 0, No public work
+- [Kite (KITE)](https://balance0014.github.io/post-quantum-blockchains/chains/kite-2/): stage 0, No public work
+- [Terra Classic (LUNC)](https://balance0014.github.io/post-quantum-blockchains/chains/terra-classic/): stage 0, No public work
+- [Plasma (XPL)](https://balance0014.github.io/post-quantum-blockchains/chains/plasma/): stage 0, No public work
+- [Gnosis Chain (GNO)](https://balance0014.github.io/post-quantum-blockchains/chains/gnosis/): stage 0, No public work
+- [Beam (BEAM)](https://balance0014.github.io/post-quantum-blockchains/chains/beam/): stage 0, No public work
+- [THORChain (RUNE)](https://balance0014.github.io/post-quantum-blockchains/chains/thorchain/): stage 0, No public work
+- [Kaia (KAIA)](https://balance0014.github.io/post-quantum-blockchains/chains/kaia/): stage 0, No public work
+- [Conflux (CFX)](https://balance0014.github.io/post-quantum-blockchains/chains/conflux/): stage 0, No public work
+- [SOON (SOON)](https://balance0014.github.io/post-quantum-blockchains/chains/soon/): stage 0, No public work
+- [Arweave (AR)](https://balance0014.github.io/post-quantum-blockchains/chains/arweave/): stage 0, No public work
+- [Akash Network (AKT)](https://balance0014.github.io/post-quantum-blockchains/chains/akash/): stage 0, No public work
+- [Theta Network (THETA)](https://balance0014.github.io/post-quantum-blockchains/chains/theta/): stage 0, No public work

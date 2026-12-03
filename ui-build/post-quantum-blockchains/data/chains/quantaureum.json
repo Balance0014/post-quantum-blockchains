@@ -1,0 +1,63 @@
+{
+ "schema": "post-quantum-blockchains/chain@1",
+ "version": "0.7.3",
+ "data_checked": "2026-12-02",
+ "id": "quantaureum",
+ "name": "Quantaureum",
+ "zh_name": null,
+ "ticker": "QAU",
+ "stage": 2,
+ "stage_name": {
+  "en": "Proposal",
+  "zh": "提案"
+ },
+ "category": "pre_mainnet",
+ "group": "early",
+ "market_cap_rank": null,
+ "algorithm": {
+  "en": "Dilithium3, the round-3 version (not the FIPS 204 ML-DSA-65 standard), for transactions and consensus; Kyber768 between nodes",
+  "zh": "Dilithium3（第三轮版本，不是 FIPS 204 定稿的 ML-DSA-65），用于交易和共识；节点之间用 Kyber768"
+ },
+ "schemes": [
+  {
+   "scheme": "mldsa",
+   "status": "var"
+  }
+ ],
+ "coverage": "none",
+ "migration": "native",
+ "audit": null,
+ "post_quantum_mainnet_since": null,
+ "basis": {
+  "en": "The core developer's whitepaper, backed by node code, requires Dilithium3 for every signature, but no holder transfer could be confirmed on any network, so it stays at stage 2.",
+  "zh": "核心开发者的白皮书规定所有签名都用 Dilithium3，节点代码也印证了这一点，但在任何网络上都无法确认持币人能转账，所以停在阶段 2。"
+ },
+ "basis_source": "https://github.com/Quantaureum/qau/blob/b8734aaddda799edbef11955f4f5759ebb959b8f/docs/WHITEPAPER.md#L28-L30",
+ "last_reviewed": "2026-11-28",
+ "page": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/chains/quantaureum/",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/zh/chains/quantaureum/"
+ },
+ "badge": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/quantaureum.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/zh/quantaureum.svg"
+ },
+ "card": {
+  "en": "https://balance0014.github.io/post-quantum-blockchains/badges/card/quantaureum.svg",
+  "zh": "https://balance0014.github.io/post-quantum-blockchains/badges/card/zh/quantaureum.svg"
+ },
+ "attribution": {
+  "text": "Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)",
+  "text_zh": "出处：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014）",
+  "site": "https://balance0014.github.io/post-quantum-blockchains/",
+  "repo": "https://github.com/Balance0014/post-quantum-blockchains",
+  "author": "https://x.com/balance0014",
+  "handle": "@balance0014"
+ },
+ "license": {
+  "name": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "commercial_use": "Allowed, with the attribution (CC BY 4.0).",
+  "terms": "https://github.com/Balance0014/post-quantum-blockchains/blob/main/LICENSE"
+ }
+}
