@@ -80,6 +80,10 @@
   {
    "host": "xdcscan.com",
    "reason": "XDCScan answers 403 to automated requests (bot protection); the block explorer page opened in a browser on 2026-12-03."
+  },
+  {
+   "host": "hyperevmscan.io",
+   "reason": "HyperEVMScan answers 403 to automated requests (bot protection); the block explorer page opened in a browser on 2026-12-03."
   }
  ]
 }
