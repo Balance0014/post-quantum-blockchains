@@ -13,6 +13,9 @@ Everything else on a Chinese page is reported, so an English sentence or an untr
 Chinese pages also fail on a half-width space right after full-width punctuation (。，：；！？、), including across
 inline tags ("<b>不能。</b> 暂无"), since the punctuation already carries its own space.
 
+Both languages also fail on a date written into a web address or path: the page script writes "2025-05-15" as
+"15 May 2025" on English pages, and must never do so inside a link label like "example.org/2025-05-15-upgrade".
+
 Not checked, because they are not running text: scripts, styles, code samples (pre, code, kbd), elements marked
 with another language (the language switch), link text that is a URL or a repository path, and metadata other than
 the page title and description.
@@ -202,6 +205,19 @@ def share_errors(rel, lang, sh, site):
     return out
 
 
+MON = 'Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec'
+# a reader's date glued to a path or host character on either side: the formatter rewrote part of an address
+GLUED = re.compile(rf'(?<=[A-Za-z_/.])\d{{1,2}} (?:{MON}) \d{{4}}|(?<![\d])\d{{1,2}} (?:{MON}) \d{{4}}(?=[A-Za-z_/]|-[A-Za-z0-9])')
+
+
+def glued_dates(rel, page):
+    """A date the page script formatted inside a web address or path (link labels, code, any visible text)."""
+    text = re.sub(r'<(script|style)\b.*?</\1>', '', page, flags=re.S)
+    text = re.sub(r'<[^>]+>', '\x00', text)
+    return [f'{rel}: a date was rewritten inside an address: {m.group(0)!r} in {text[max(0, m.start() - 40):m.end() + 20].replace(chr(0), "")!r}'
+            for m in GLUED.finditer(text)]
+
+
 def check(site):
     allowed = ALLOWED | data_names()
     errors = []
@@ -209,7 +225,9 @@ def check(site):
         rel = p.relative_to(site).as_posix()
         zh = rel.startswith('zh/')
         r = Reader('zh' if zh else 'en')
-        r.feed(p.read_text(encoding='utf-8'))
+        page = p.read_text(encoding='utf-8')
+        r.feed(page)
+        errors += glued_dates(rel, page)
         seen = set()
         errors += share_errors(rel, 'zh' if zh else 'en', r.share, site)
         if zh:

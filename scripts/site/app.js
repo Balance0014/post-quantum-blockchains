@@ -12,7 +12,7 @@ const put = (id, html) => { if (HYD) return; const h = oneDateStyle(typeof html 
 /* rule H: one date style per page. English pages write a day as "27 Nov 2026" everywhere a reader sees it, including dates inside
    data text; tags, attributes, code and quoted samples keep the machine form. Chinese pages write a day as 2026-11-27 (a month alone stays 2026 年 11 月). */
 const oneDateStyle = (h) => h.split(/(<(script|style|code|pre|textarea|blockquote)\b[\s\S]*?<\/\2>|<[^>]*>)/).map((x, i) => (i % 3 === 1 ? x : i % 3 === 2 ? ""
-  : window.PQ.lang === "en" ? x.replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, (d) => fmtDate(d))
+  : window.PQ.lang === "en" ? x.replace(/(?<![\w/.-])(\d{4})-(\d{2})-(\d{2})(?![\w/]|-\w)/g, (d) => fmtDate(d)) /* never a date that is part of an address or path (example.org/2025-05-15-upgrade) */
   : x.replace(/(\d{4}) ?年 ?(\d{1,2}) ?月 ?(\d{1,2}) ?日 ?(?=([\u4e00-\u9fff])?)/g, (_, y, m, d, cjk) => `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}${cjk ? " " : ""}`))).join("");
 const D = window.PQ;
 const lang = D.lang;

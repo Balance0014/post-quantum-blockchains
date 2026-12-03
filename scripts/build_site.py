@@ -1770,9 +1770,11 @@ def headline(views, checked):
     return {'checked': checked, 'top_n': TOP_N, 'top': len(top), 'usable_top': [nm(v) for v in usable_top], 'cats': cats,
             'native_first': [dict(nm(v), id=v['id'], date=v['since']['date']) for v in sorted((v for v in views if v['category'] == 'native' and v['since']),
                                                                                               key=lambda v: v['since']['date'])[:3]],
-            # the home card of native chains names eight: biggest by market cap first, then the earliest on mainnet
-            'native_list': [dict(nm(v), id=v['id'], date=v['since']['date']) for v in sorted((v for v in views if v['category'] == 'native' and v['since']),
-                                                                                             key=lambda v: (v['rank'] or 9999, v['since']['date']))[:8]],
+            # the home card of native chains names eight (biggest by market cap first, then the earliest on mainnet) and lists
+            # them newest launch first, as every dated list on the site is
+            'native_list': sorted([dict(nm(v), id=v['id'], date=v['since']['date']) for v in sorted((v for v in views if v['category'] == 'native' and v['since']),
+                                                                                                    key=lambda v: (v['rank'] or 9999, v['since']['date']))[:8]],
+                                  key=lambda x: x['date'], reverse=True),
             'all': len(views), 'use': len(use), 'default': default, 'optin': len(use) - default, 'x': x_stats(views, checked)[0],
             # for "How the home page numbers are counted" on the method page
             'big': [dict(nm(v), stage=v['stage']) for v in sorted((v for v in top if v['rank'] <= 2), key=lambda v: v['rank'])],

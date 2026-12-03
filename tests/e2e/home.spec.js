@@ -26,6 +26,9 @@ test.describe('Home', () => {
     const hs = await page.locator('.entries .entry').evaluateAll((es) => es.map((e) => Math.round(e.getBoundingClientRect().height)));
     if (page.viewportSize().width > 640) expect(new Set(hs).size).toBe(1); // side by side they are one height; on a phone they stack
     await expect(page.locator('.entries .en-nat .hot-c')).toHaveCount(8);
+    // newest launch first, as every dated list on the site is (12-03)
+    const yrs = await page.locator('.entries .en-nat .hot-c').evaluateAll((as) => as.map((a) => a.dataset.sn));
+    expect(yrs, 'native chains run newest launch first').toEqual([...yrs].sort().reverse());
     // the label counts the chains it names ("These 4:"), so it never reads as the whole mainnet count further down (12-03)
     const n = await page.locator('.hero .v-tags .v-tag').count();
     await expect(page.locator('.hero .v-tags .v-lead')).toHaveText(new RegExp(`^(These ${n}:|这 ${n} 条：)$`));
