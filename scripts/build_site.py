@@ -363,7 +363,7 @@ KIND_ZH = {
 TEXT = {
     'en': {'brand': 'Post-Quantum Blockchains', 'title_tail': ' · Post-Quantum Blockchains', 'other_lang': '中文', 'other_lang_label': '切换到中文', 'skip': 'Skip to content', 'gh': 'Data on GitHub', 'check': 'Check a coin', 'menu': 'Menu', 'theme': 'Switch to light mode', 'og_locale': 'en_US',
            'home_title': 'Post-Quantum Blockchains: which chains are quantum-resistant today',
-           'home_desc': 'Is Bitcoin quantum-resistant? A source-checked tracker of post-quantum signatures on the chains that need upgrading, including those in the CoinGecko top 200, and on chains built post-quantum: {n} chains listed, each rated 0 to 5, with network data checked every week.',
+           'home_desc': 'Is Bitcoin quantum-resistant? A source-checked tracker of post-quantum signatures on the chains that need upgrading, including those in the CoinGecko top 200, and on chains built post-quantum: {n} chains listed, each rated 0 to 5; network and X data updated daily, sources re-checked monthly.',
            'chain_title': 'Is {name}{sp}quantum-resistant? Post-quantum status, sources and date',
            'chain_q': 'Is {name} quantum-resistant?', 'og_alt_card': '{name}: stage {s} · {sn}. Last checked {d} · Post-Quantum Blockchains by @balance0014', 'og_alt': 'Post-Quantum Blockchains: {n} chains rated from stage 0 to 5, each checked against primary sources.',
            'method_title': 'Method: how stages are assigned · Post-Quantum Blockchains',
@@ -372,9 +372,9 @@ TEXT = {
            'vf_title': 'Check a chart or screenshot ID',
            'data_desc': 'Download the data, read it as a JSON API, embed a live badge or card for any chain, and see the license. CC BY 4.0: free to republish with credit.',
            'changes_title': 'Latest milestones in post-quantum blockchains · Post-Quantum Blockchains',
-           'feed_title': 'Weekly changes in post-quantum blockchains',
+           'feed_title': 'Changes in post-quantum blockchains',
            'feed_item': lambda a, b, n, m: f"{a} to {b}: {n} change{'' if n == 1 else 's'}, {'no stage changes' if m == 0 else str(m) + ' stage change' + ('' if m == 1 else 's')}",
-           'changes_desc': 'What the weekly patrol found: new releases, proposal status changes, network status changes and stage changes, each with its source; and the facts we corrected, by chain.',
+           'changes_desc': 'What the daily patrol found: new releases, proposal status changes, network status changes and stage changes, each with its source; and the facts we corrected, by chain.',
            'att_title': 'Quantum attention: posts on X mentioning quantum and crypto keywords, week by week · Post-Quantum Blockchains',
            'att_desc': 'Posts on X mentioning quantum and crypto keywords, counted every day since 2018 from X’s official counts, with the peaks and what happened at the same time. CC BY 4.0: free to republish with credit.',
            'x_title': 'What blockchains say about their quantum plans on X · Post-Quantum Blockchains',
@@ -391,7 +391,7 @@ TEXT = {
            'of_title_t': 'Government deadlines · Post-Quantum Blockchains'},
     'zh': {'brand': '抗量子区块链进度表', 'title_tail': ' · 抗量子区块链进度表', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'check': '查一个币', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
            'home_title': '抗量子区块链进度表：哪些链主网已有抗量子签名',
-           'home_desc': '比特币能抗量子吗？逐条核对出处的抗量子进度表，覆盖需要升级的链（含 CoinGecko 前 200 里的）和原生抗量子链，收录 {n} 条，每条评定阶段 0 到 5；网络数据每周巡查，出处每月重核。',
+           'home_desc': '比特币能抗量子吗？逐条核对出处的抗量子进度表，覆盖需要升级的链（含 CoinGecko 前 200 里的）和原生抗量子链，收录 {n} 条，每条评定阶段 0 到 5；网络和 X 数据每天更新，出处每月重核。',
            'chain_title': '{name}{sp}能抗量子吗？抗量子进展、出处和核对日期',
            'chain_q': '{name}{sp}能抗量子吗？', 'og_alt_card': '{name}：阶段 {s} · {sn}。最近核对 {d} · 抗量子区块链进度表，作者 @balance0014', 'og_alt': '抗量子区块链进度表：{n} 条链按阶段 0 到 5 评定，每条都对照出处核对。',
            'method_title': '方法说明 · 抗量子区块链进度表',
@@ -400,9 +400,9 @@ TEXT = {
            'vf_title': '核对图或截图的编号',
            'data_desc': '下载数据、按 JSON 接口读取、给任意一条链嵌入实时更新的徽章或卡片，以及授权说明。CC BY 4.0：注明出处即可转载。',
            'changes_title': '最新进展 · 抗量子区块链进度表',
-           'feed_title': '每周变化',
+           'feed_title': '变化记录',
            'feed_item': lambda a, b, n, m: f"{a} 至 {b}：本期 {n} 条变化，{'没有链调整阶段' if m == 0 else f'{m} 条链调整了阶段'}",
-           'changes_desc': '每周巡查发现的变化：新发布版本、提案状态、网络状态和阶段调整，每条都附出处；以及我们更正过的事实，按链列出。',
+           'changes_desc': '每日巡查发现的变化：新发布版本、提案状态、网络状态和阶段调整，每条都附出处；以及我们更正过的事实，按链列出。',
            'att_title': '量子关注度：X 上提到量子和加密关键词的帖子，按周 · 抗量子区块链进度表',
            'att_desc': 'X 上提到量子和加密关键词的帖子，2018 年起逐日统计，来自 X 官方计数，标出高峰和同期发生的事。CC BY 4.0：注明出处即可转载。',
            'x_title': '各条链在 X 上怎么谈抗量子 · 抗量子区块链进度表',
@@ -1332,7 +1332,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
              f'- [Method]({ORIGIN + base}method/): how stages are rated, evidence grades, network checks, coverage and limits']
     lines.append(f'- [On X]({ORIGIN + base}x/): every post on X we have recorded, newest first (headline numbers cover the last {X_DAYS} days), by official accounts '
                  f'and people with a public identity around each chain, about its post-quantum plans; each original post checked; claims only, they never change a stage')
-    lines.append(f'- [Weekly changes]({ORIGIN + base}changes/): changes found by the weekly patrol, and the facts corrected in a release, one page per issue (changes/YYYY-MM-DD/), '
+    lines.append(f'- [Changes]({ORIGIN + base}changes/): changes found by the daily patrol, and the facts corrected in a release, one page per issue (changes/YYYY-MM-DD/), '
                  f'also as RSS ({ORIGIN + base}changes/feed.xml)')
     if att:
         l7 = att['last7']
@@ -1354,7 +1354,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
              f'post-quantum milestones with a primary source in the last 90 days and the latest one, network status, '
              f'post-quantum mainnet start date, the sentence the stage rests on and its source, the category, and the credit line to show (credit)',
              f'- [chains.json]({ORIGIN + base}data/chains.json): every chain with its stage, evidence, milestones and sources',
-             f'- [network.json]({ORIGIN + base}data/network.json): the latest weekly network check (newest block, code activity)',
+             f'- [network.json]({ORIGIN + base}data/network.json): the latest daily network check (newest block, code activity)',
              f'- [stage-history.csv]({ORIGIN + base}data/stage-history.csv): every chain\'s first published stage and each change since, with reason and source; '
              f'[method-versions.csv]({ORIGIN + base}data/method-versions.csv): each version of the rating rules and the day it took effect',
              f'- [projects.json]({ORIGIN + base}data/projects.json) and [sources.json]({ORIGIN + base}data/sources.json): '
