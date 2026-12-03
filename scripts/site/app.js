@@ -50,7 +50,7 @@ const UI = {
       native: () => "Post-quantum by default since genesis.",
       pre_mainnet: () => "No mainnet yet; built post-quantum." },
     scope_l: (t) => `Scope: ${t}`, sc_top: (n) => `chains in the CoinGecko top ${n} that need upgrading`, sc_all: (n) => `all ${n} chains listed`, sc_live: (n) => `the ${n} chains at stage 4 or 5`,
-    en_up_h: "Chains that need upgrading", en_up_p: () => "major chains offer post-quantum signatures on mainnet", en_up_all: (K, N) => `All listed chains that need upgrading, major or not: ${K} of ${N} at stage 4 or 5 (mainnet opt-in or default).`, en_nat_l: "by default since genesis", en_up_go: "See all", en_up_big: () => "Bitcoin, Ethereum and Solana: none on mainnet yet.",
+    en_up_h: "Chains that need upgrading", en_up_p: () => "major chains offer post-quantum signatures on mainnet", en_up_all: (K, N) => `All listed chains that need upgrading, major or not: ${K} of ${N} at stage 4 or 5 (mainnet opt-in or default).`, en_nat_l: "by default since genesis", en_up_go: "See all",
     gov_l: "NIST: ECDSA-type signatures deprecated after 2030, disallowed under its standards after 2035.", gov_go: "Government deadlines", totop: "Back to top", verdict_go: (k) => `Show the ${k} in the table`,
     nf_tok: ["Tokens issued on another chain (ERC-20, SPL, BEP-20) follow that chain: see ", "Ethereum", ", ", "Solana", " or ", "BNB Chain", "."], sub_gh: "Needs a GitHub account; include a primary source",
     en_nat_h: "Post-quantum native chains", en_nat_p: (m) => `${m} chains. Earliest:`, en_nat_go: "See all",
@@ -345,7 +345,7 @@ const UI = {
       native: () => "创世起默认抗量子签名。",
       pre_mainnet: () => "还没有主网，按抗量子设计。" },
     scope_l: (t) => `范围：${t}`, sc_top: (n) => `CoinGecko 前 ${n} 里需要升级的链`, sc_all: (n) => `收录的 ${n} 条`, sc_live: (n) => `第 4、5 档的 ${n} 条`,
-    en_up_h: "需要升级的链", en_up_p: () => "条主流链主网提供抗量子签名", en_up_all: (K, N) => `收录的全部需要升级的链（不限主流）：${N} 条里 ${K} 条在第 4 或 5 档（主网可选用或默认）。`, en_nat_l: "从创世起默认使用", en_up_go: "看全部", en_up_big: () => "比特币、以太坊、Solana：主网上都还没有。",
+    en_up_h: "需要升级的链", en_up_p: () => "条主流链主网提供抗量子签名", en_up_all: (K, N) => `收录的全部需要升级的链（不限主流）：${N} 条里 ${K} 条在第 4 或 5 档（主网可选用或默认）。`, en_nat_l: "从创世起默认使用", en_up_go: "看全部",
     gov_l: "NIST：ECDSA 类签名 2030 年后弃用，2035 年后在其标准和指南中禁用。", gov_go: "政府期限", totop: "回到顶部", verdict_go: (k) => `在表格里看这 ${k} 条`,
     nf_tok: ["发在别的链上的代币（ERC-20、SPL、BEP-20）跟着所在的链走：看", "以太坊", "、", "Solana", " 或 ", "BNB Chain", "。"], sub_gh: "需要 GitHub 账号，附出处",
     en_nat_h: "原生抗量子链", en_nat_p: (m) => `共 ${m} 条，最早的几条：`, en_nat_go: "看全部",
@@ -1887,16 +1887,15 @@ function entryHTML(top) {
   const H = D.head, cat = D.chains.filter((c) => c.category === "needs_upgrade");
   const usable = (vs) => vs.filter((c) => c.stage >= 4).length;
   const by = [0, 1, 2, 3, 4, 5].map((s) => top.filter((c) => c.stage === s).length);
-  const bar = `<div class="mini6" role="img" aria-label="${esc(by.map((n, s) => `${stageTitle(s)}${CO()}${n}`).join(lang === "zh" ? "，" : ", "))}">${by.map((n, s) => n ? `<i class="s${s}" style="--n:${n}" data-tip="${esc(L("ov_seg")(s, stageName(s), n))}"></i>` : "").join("")}</div>`;
+  const bar = `<div class="mini6" role="img" aria-label="${esc(by.map((n, s) => `${stageTitle(s)}${CO()}${n}`).join(lang === "zh" ? "，" : ", "))}">${by.map((n, s) => n ? `<i class="s${s}" style="--n:${n}" data-tip="${esc(L("ov_seg")(s, stageName(s), n))}"></i>` : "").join("")}</div>
+    <div class="mini6-l" aria-hidden="true">${by.map((n, s) => n ? `<span style="--n:${n}">${s}</span>` : "").join("")}</div>`; /* F2: each colour named by its stage number under it */
   const hot = top.slice().sort((a, b) => a.rank - b.rank).slice(0, HOT);
   const coins = `<ul class="en-l">${hot.map((c) => `<li><a class="hot-c" href="${chainURL(c.id)}" title="${esc(hotLabel(c))}" aria-label="${esc(hotLabel(c))}" data-sn="${esc(stageName(c.stage))}">${chainIcon(c, 16)}<b class="mono">${esc(c.ticker)}</b><span class="badge s${c.stage}"><b>${c.stage}</b><span class="hn">${esc(stageName(c.stage))}</span></span></a></li>`).join("")}</ul>`;
-  const nat = `<ul class="en-l">${(H.native_list || H.native_first).map((c) => `<li><a class="hot-c nat-c" href="${chainURL(c.id)}" data-sn="${esc(c.date.slice(0, 4))}">${chainIcon(D.chains.find((x) => x.id === c.id) || { id: c.id, name: c.en }, 16)}<b>${esc(c[lang] || c.en)}</b><span class="mono en-y">${esc(c.date.slice(0, 4))}</span></a></li>`).join("")}</ul>`;
-  /* the three coins people ask about first, when none of them is among the usable ones */
-  const big = ["bitcoin", "ethereum", "solana"].map((id) => top.find((c) => c.id === id));
-  const bigL = big.every((c) => c && c.stage < 4) ? `<p class="en-p en-big">${esc(L("en_up_big")())}</p>` : "";
+  const nat = `<ul class="en-l">${(H.native_list || H.native_first).map((c) => `<li><a class="hot-c nat-c" href="${chainURL(c.id)}" data-sn="${esc(c.date.slice(0, 4))}">${chainIcon(D.chains.find((x) => x.id === c.id) || { id: c.id, name: c.en }, 16)}<b>${esc(c[lang] || c.en)}</b><span class="badge s5 en-y"><span class="hn mono">${esc(c.date.slice(0, 4))}</span></span></a></li>`).join("")}</ul>`;
+  /* F2: the line "Bitcoin, Ethereum and Solana: none on mainnet yet" is gone: their pills above already say it (rule C) */
   const card = (cls, h, num, line, body, cat, go) => `<div class="card entry ${cls}"><h2 class="en-h">${esc(h)}</h2><p class="en-n"><b>${num}</b><span>${line}</span></p>${body}<button type="button" class="link-btn en-go" data-cat="${cat}">${esc(go)} <span aria-hidden="true">→</span></button></div>`;
   const upLine = `${esc(L("en_up_p")(usable(top), top.length))}${term("?", L("en_up_all")(usable(cat), cat.length), L("en_up_h"), "i")}`;
-  return `<div class="entries">${card("en-up", L("en_up_h"), `${usable(top)}<small>/${top.length}</small>`, upLine, bar + coins + bigL, "needs_upgrade", L("en_up_go"))}${card("en-nat", L("en_nat_h"), H.cats.native, esc(L("en_nat_l")), nat, "native", L("en_nat_go"))}</div>`;
+  return `<div class="entries">${card("en-up", L("en_up_h"), `${usable(top)}<small>/${top.length}</small>`, upLine, bar + coins, "needs_upgrade", L("en_up_go"))}${card("en-nat", L("en_nat_h"), H.cats.native, esc(L("en_nat_l")), nat, "native", L("en_nat_go"))}</div>`;
 }
 /* the four values, each linked to where it is shown */
 /* F10: each value carries its own "·" before it; the wrapper clips the one that starts a line, so a wrapped row never

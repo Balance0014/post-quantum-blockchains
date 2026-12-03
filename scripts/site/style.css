@@ -296,6 +296,8 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .mini6{display:flex;gap:2px;height:10px;border-radius:var(--r-full);overflow:hidden}
 .mini6 i{flex:var(--n) 1 0;background:var(--sc)}
 .mini6 i.s0{box-shadow:inset 0 0 0 1px var(--line-2)}
+.mini6-l{display:flex;gap:2px;margin-top:-4px;font:500 11px/1 var(--f-mono);color:var(--ink-3)}
+.mini6-l span{flex:var(--n) 1 0;text-align:center;min-width:0}
 .values-w{overflow:hidden;padding-block:12px;margin-block:-12px}
 .values{display:flex;flex-wrap:wrap;row-gap:var(--sp-1);align-items:center;margin:0 0 0 -22px;font-size:var(--t-sm);color:var(--ink-3)}
 .values a::before{content:"·" / "";display:inline-block;width:22px;text-align:center;color:var(--ink-3);text-decoration:none}
@@ -1831,3 +1833,6 @@ main:focus{outline:none}
   .frow .fbtn{padding:5px 9px;gap:6px}
   .frow .fsel{min-height:32px;padding:4px 10px;border-radius:var(--r-full)}
 }
+/* F2: the native card's years use the stage pill's shape, so both cards read alike; phones keep the year */
+.hot-c .en-y{padding-left:var(--sp-3)}
+.hot-c .en-y .hn{display:inline;color:var(--si);font-weight:600}
