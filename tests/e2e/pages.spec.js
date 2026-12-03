@@ -548,23 +548,18 @@ test.describe('Chain page top card says each thing once', () => {
 test.describe('Sharing and citing', () => {
   const local = (h) => h.replace(/^https:\/\/balance0014\.github\.io/, '').replace(/^\/post-quantum-blockchains\//, '');
 
-  test('Every chart (home and milestones) ends with one Share menu and our credit; the menu holds the link, the share card, the citation and the data', async ({ page, u, request, lang, browserName }) => {
+  test('Every chart (home and milestones) ends with one Share menu and our credit; the menu holds the link, the citation and the data, and no image to download', async ({ page, u, lang, browserName }) => {
     test.skip(browserName === 'webkit', 'WebKit does not let a page read the clipboard back; the popover and its copy button are tested in Chromium and Firefox');
-    // three charts on the home page and four on the milestones page (the by-year chart is on both), each with PNG and SVG
-    const links = [];
+    // three charts on the home page and four on the milestones page (the by-year chart is on both)
     for (const [p, n] of [['milestones/', 4], ['', 3]]) {
       await page.goto(u(p));
       await expect(page.locator('figure.fig .fig-f .share-b')).toHaveCount(n);
       await expect(page.locator('figure.fig .fig-f .wm')).toHaveCount(n);
       await expect(page.locator('figure.fig .fig-f .wm').first()).toHaveText('balance0014.github.io/post-quantum-blockchains · @balance0014');
-      // no file formats shown under a chart: PNG and SVG live inside the menu, SVG under "Other formats"
       await expect(page.locator('figure.fig .fig-f > :not(.share):not(.wm)')).toHaveCount(0);
-      links.push(...await page.locator('figure.fig .share-pop a[download]').evaluateAll((as) => as.map((a) => a.getAttribute('href')).filter((h) => /\.(png|svg)$/.test(h))));
-    }
-    expect(links).toHaveLength(14);
-    for (const h of links) {
-      expect(h).toMatch(lang === 'zh' ? /\/v\/[\d.]+\/C0\d-zh\.(png|svg)$/ : /\/v\/[\d.]+\/C0\d\.(png|svg)$/);
-      expect((await request.get(local(h))).status(), h).toBe(200);
+      // no share card, image download or "other formats" in any share menu: link previews (og:image) still use the images
+      await expect(page.locator('.share-pop img, .share-pop .sp-card, .share-pop .sp-more')).toHaveCount(0);
+      await expect(page.locator('.share-pop a[href$=".png"], .share-pop a[href$=".svg"]')).toHaveCount(0);
     }
     const fold = page.locator('#fig-stages .mf-b[aria-expanded="false"]'); // phones show the chart folded at first
     if (await fold.isVisible()) await fold.click();
@@ -574,8 +569,6 @@ test.describe('Sharing and citing', () => {
     await expect(b).toHaveAttribute('aria-expanded', 'true');
     const pop = page.locator('#sh-fig-stages');
     await expect(pop).toBeVisible();
-    await expect(pop.locator('.sp-card img')).toBeVisible();
-    await expect(pop.locator('.sp-card .note-small')).toHaveText(lang === 'zh' ? '一张带出处和编号的图，可贴到 X 或文章里' : 'An image with our credit and an ID, ready to paste into X or an article.');
     await pop.locator('[data-shu]').click();
     expect(await clip(page)).toBe(`https://balance0014.github.io/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}#fig-stages`);
     await pop.locator('.sp-cite > summary').click();
@@ -593,14 +586,16 @@ test.describe('Sharing and citing', () => {
     await expect(b).toBeFocused();
   });
 
-  test('A chain page shares its own card (chain, stage, date); its top card prints our address, version, date and ID once', async ({ page, u, request, lang }) => {
+  test('A chain page keeps its own card as the link preview (chain, stage, date) but offers no image to download; its top card prints our address, version, date and ID once', async ({ page, u, request, lang }) => {
     await page.goto(u('chains/bitcoin/'));
     const og = await page.locator('meta[property="og:image"]').getAttribute('content');
     expect(og).toMatch(new RegExp(`/v/[\\d.]+/cards/bitcoin${lang === 'zh' ? '-zh' : ''}\\.png$`));
     expect((await request.get(local(og))).status()).toBe(200);
     await expect(page.locator('.share-b')).toHaveCount(1);
     await page.locator('.answer .share-b').click();
-    await expect(page.locator('.answer .share-pop a[download]')).toHaveCount(2);
+    // no share card or image download; the embed section keeps its badge previews
+    await expect(page.locator('.answer .share-pop .sp-card, .answer .share-pop a[href$=".png"], .answer .share-pop a[href*="/cards/"]')).toHaveCount(0);
+    await expect(page.locator('.answer .share-pop img:not(.embx img)')).toHaveCount(0);
     await expect(page.locator('.answer .share-pop [data-shu]')).toHaveAttribute('data-shu', new RegExp('post-quantum-blockchains/' + (lang === 'zh' ? 'zh/' : '') + 'chains/bitcoin/$'));
     const crd = page.locator('.answer .crd');
     await expect(crd).toHaveCount(1);
@@ -623,5 +618,53 @@ test.describe('Sharing and citing', () => {
     await expect(page).toHaveURL(/\/v\/0\.5\/#C03$/);
     await expect(page.locator('#C03 img')).toBeVisible();
     await expect(page.locator('#C03 .note-small a')).toHaveAttribute('href', /#fig-months$/);
+  });
+});
+
+test.describe('Warning labels', () => {
+  /* A warning label ("old parameters broken", a risk note) belongs where it has room
+     to explain itself: the table, which has its own column and filter, and the chain page. Overview places (the home
+     page's cards and charts, the X page, the attention page, lists and summary strips, the share cards behind link
+     previews) show none. */
+  const LABEL = '.chip.warn, .en-w, p.risk, .risk[role="note"]';
+  const TEXT = /old parameters broken|旧参数已被攻破/i;
+  const OVERVIEW = [
+    ['', '#overview, #charts, #questions, #more'],
+    ['x/', 'main'], ['attention/', 'main'], ['milestones/', 'main'], ['notes/', 'main'], ['changes/', 'main'],
+  ];
+  for (const [p, scope] of OVERVIEW) {
+    test(`No warning label in the overview places of /${p}`, async ({ page, u }) => {
+      await page.goto(u(p));
+      await page.waitForLoadState('networkidle');
+      const area = page.locator(scope);
+      expect(await area.count(), `${scope} exists`).toBeGreaterThan(0);
+      const found = await area.locator(LABEL).evaluateAll((es) => es.map((e) => `${e.className}: ${e.textContent.trim().slice(0, 60)}`));
+      expect(found, 'warning labels in an overview place').toEqual([]);
+      const text = (await area.allInnerTexts()).join('\n');
+      expect(text.match(TEXT), 'warning wording in an overview place').toBeNull();
+    });
+  }
+  test('The table filter and the chain page still carry the warning (Raqcoin)', async ({ page, u }) => {
+    await page.goto(u('chains/raqcoin/'));
+    await expect(page.locator('.answer .risk[role="note"]')).toHaveCount(1);
+    await page.goto(u('#chains?view=broken'));
+    await expect(page.locator('#tbody tr.row')).toHaveCount(1);
+    await expect(page.locator('#tbody tr.row')).toContainText('Raqcoin');
+  });
+  test('The native-chain card on the home page shows every chain it names, two per row', async ({ page, u }) => {
+    await page.goto(u(''));
+    const li = page.locator('.en-nat .en-l li');
+    const n = await li.count();
+    expect(n).toBeGreaterThanOrEqual(8);
+    expect(await li.evaluateAll((es) => es.filter((e) => e.getBoundingClientRect().height > 0).length), 'none hidden').toBe(n);
+    const w = await page.locator('.en-nat .en-l').evaluate((ul) => ({ ul: ul.getBoundingClientRect().width, li: [...ul.children].map((e) => e.getBoundingClientRect().width) }));
+    for (const x of w.li) expect(x, 'each name takes half the row').toBeLessThan(w.ul * 0.6);
+  });
+  test('The share cards behind link previews carry no warning label', async ({ page, u }) => {
+    await page.goto(u('?shot=1'));
+    await expect(page.locator('.shot-card').first()).toBeAttached();
+    expect(await page.locator('.shot-card').locator(LABEL).count()).toBe(0);
+    const text = (await page.locator('.shot-card').allTextContents()).join('\n');
+    expect(text.match(TEXT)).toBeNull();
   });
 });

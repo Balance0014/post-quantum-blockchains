@@ -48,7 +48,7 @@ const UI = {
     en_up_h: "Chains that need upgrading", en_up_p: () => "major chains offer post-quantum signatures on mainnet", en_up_all: (K, N) => `All listed chains that need upgrading, major or not: ${K} of ${N} at stage 4 or 5 (mainnet opt-in or default).`, en_nat_l: "by default since genesis", en_up_go: "See all", en_up_big: () => "Bitcoin, Ethereum and Solana: none on mainnet yet.",
     gov_l: "NIST: ECDSA-type signatures deprecated after 2030, disallowed under its standards after 2035.", gov_go: "Government deadlines", totop: "Back to top", verdict_go: (k) => `Show the ${k} in the table`,
     nf_tok: ["Tokens issued on another chain (ERC-20, SPL, BEP-20) follow that chain: see ", "Ethereum", ", ", "Solana", " or ", "BNB Chain", "."], sub_gh: "Needs a GitHub account; include a primary source",
-    en_nat_h: "Post-quantum native chains", en_nat_p: (m) => `${m} chains. Earliest:`, en_nat_go: "See all", en_broken: "old parameters broken",
+    en_nat_h: "Post-quantum native chains", en_nat_p: (m) => `${m} chains. Earliest:`, en_nat_go: "See all",
     kpi_nat: "post-quantum native chains, post-quantum by default since genesis",
     ov_native: (m) => `Also ${m} post-quantum native chains, all at stage 5. Show them`,
     tl_keys: { native: "Post-quantum native", needs_upgrade: "Upgraded, opt-in on mainnet" },
@@ -256,14 +256,14 @@ const UI = {
     data_h: "Open data for people and AI", data_lede: "Every number on this site comes from public files. Download them, reuse them and cite them.",
     data_dl_h: "Download", data_files: { "chains.csv": "One row per chain, for spreadsheets", "chains.json": "Every chain with its stage, evidence and milestones", "network.json": "The latest weekly network check", "sources.json": "Pinned primary sources" },
     data_ai_h: "For AI assistants", data_ai_p: "llms.txt: every page and data file in plain text.",
-    fig_img: "Download image", share: "Share", sh_link: "Link", sh_card: "Share card", sh_card_p: "An image with our credit and an ID, ready to paste into X or an article.", sh_more: "Other formats", sh_data: "Data", crd_v: (v) => `data v${v}`, crd_id: "ID", cite_b: "Copy citation", cite_one: "One line", cite_pop: "Copy a citation",
+    share: "Share", sh_link: "Link", sh_data: "Data", crd_v: (v) => `data v${v}`, crd_id: "ID", cite_b: "Copy citation", cite_one: "One line", cite_pop: "Copy a citation",
     cite_line: (u, d, v) => `Data: Post-Quantum Blockchains (${u}) · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014), checked ${d}, data version ${v}.`,
     shot_l1: "Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · @balance0014", shot_l2: (d, v, id) => `Data as of ${d} · data version ${v} · chart ${id} · Free to quote with a credit`,
     card_l1: (nm, s, sn) => [nm, `: stage ${s} · ${sn}`], card_l2: (d) => `Sources checked ${d} · github.com/Balance0014/post-quantum-blockchains`, card_id: "Chart",
     arch_orig: (d) => [`This is the original, published on ${d}. `, "See the latest version", "."], arch_h: (v) => `Data version ${v}: the charts as published`,
     arch_lede: (d) => `Every chart and share image we published with this data version on ${d}, with its data files. These files are never changed; newer data gets a new version.`,
     arch_data: "Data files of this version", arch_cards: "Chain share images", arch_charts: "Charts",
-    vf_nav: "Check an ID", vf_title: "Check a chart or screenshot ID", vf_p: "Every chart, share card and chain-page block we publish prints an ID such as v0.7-C03 or v0.7-bitcoin. Enter the ID from a screenshot to open the original from that data version: if a number, stage or sentence differs, the screenshot was changed.",
+    vf_nav: "Check an ID", vf_title: "Check a chart or screenshot ID", vf_p: "Every chart, link preview image and chain-page block we publish prints an ID such as v0.7-C03 or v0.7-bitcoin. Enter the ID from a screenshot to open the original from that data version: if a number, stage or sentence differs, the screenshot was changed.",
     vf_label: "ID", vf_go: "Check", vf_bad: (id) => `No chart we published has the ID "${id}". An ID looks like v0.7-C03 or v0.7-bitcoin.`, vf_list: "Versions we have published",
     data_llms: "Pages, data files and every chain's stage", data_cite_h: "How to cite", copy: "Copy", copied: "Copied",
     data_lic: "CC BY 4.0: free to republish with credit.",
@@ -300,13 +300,13 @@ const UI = {
     view: { use: "On mainnet (stage 4–5)", close: "On a public testnet", move: "Milestone in 90 days", quiet: "No milestone in 12 months", broken: "Old parameters broken", custom: "Own construction", claim: "Project's own statement" },
     sort_prog: "Latest progress", sort_n90: "Most progress, 90 days", sort_by: "Sort",
     q5_h: "Five questions for holders", q5_note: "",
+    q_risk_h: "Caveats in the evidence", q_risk_r: "",
+    risk: { custom: (n) => `${n} ${n === 1 ? "chain uses its" : "chains use their"} own construction, or a variant whose version no outside body has reviewed`, claim: (n) => `${n} ${n === 1 ? "chain rests" : "chains rest"} a key date or its stage on the project's own statement` },
     q_use_h: "On mainnet today", q_use_r: "Stage 4–5: mainnet opt-in or default",
     t_default: "Used by default", t_optin: "Can be chosen",
     q_close_h: "On a public testnet", q_close_r: "Stage 3, with the next step",
     q_move_h: "Milestone in the last 90 days", q_move_r: (d) => `Primary sources, 90 days to ${d}; newest first`,
     q_quiet_h: "No milestone in 12 months", q_quiet_r: (d) => `Top-${D.top_n} chains at stage 0 or 1, none recorded here in the 12 months to ${d}`,
-    q_risk_h: "Worth a closer look", q_risk_r: "",
-    risk: { broken: "old parameters broken", custom: "use their own construction, or a variant whose version no outside body has reviewed", claim: "rest a key date or their stage on the project's own statement" },
     q_show: (n) => `Show ${plural(n, "chain", "chains")} in the table`, q_more: (n) => `+${n} more`, q_none: "None at the moment.",
     dagger_key: "† Project's own statement. Not used to raise a stage.",
     rng: { all: "All · by year", y2: "2 years · by month", m3: "3 months · by week" }, rng_label: "Range",
@@ -345,7 +345,7 @@ const UI = {
     en_up_h: "需要升级的链", en_up_p: () => "条主流链主网提供抗量子签名", en_up_all: (K, N) => `收录的全部需要升级的链（不限主流）：${N} 条里 ${K} 条在第 4 或 5 档（主网可选用或默认）。`, en_nat_l: "从创世起默认使用", en_up_go: "看全部", en_up_big: () => "比特币、以太坊、Solana：主网上都还没有。",
     gov_l: "NIST：ECDSA 类签名 2030 年后弃用，2035 年后在其标准和指南中禁用。", gov_go: "政府期限", totop: "回到顶部", verdict_go: (k) => `在表格里看这 ${k} 条`,
     nf_tok: ["发在别的链上的代币（ERC-20、SPL、BEP-20）跟着所在的链走：看", "以太坊", "、", "Solana", " 或 ", "BNB Chain", "。"], sub_gh: "需要 GitHub 账号，附出处",
-    en_nat_h: "原生抗量子链", en_nat_p: (m) => `共 ${m} 条，最早的几条：`, en_nat_go: "看全部", en_broken: "旧参数已被攻破",
+    en_nat_h: "原生抗量子链", en_nat_p: (m) => `共 ${m} 条，最早的几条：`, en_nat_go: "看全部",
     kpi_nat: "条原生抗量子链，从创世起默认使用抗量子签名",
     ov_native: (m) => `另有 ${m} 条原生抗量子链（都是 5 档）。点这里查看`,
     tl_keys: { native: "原生抗量子", needs_upgrade: "升级后可选" },
@@ -551,14 +551,14 @@ const UI = {
     data_h: "开放数据，人和 AI 都能直接用", data_lede: "本站每个数字都来自公开文件，可以下载、复用和引用。",
     data_dl_h: "下载", data_files: { "chains.csv": "每条链一行，可用表格软件打开", "chains.json": "每条链的档位、依据和里程碑", "network.json": "最近一次每周网络巡查", "sources.json": "固定版本的原始出处" },
     data_ai_h: "给 AI 助手", data_ai_p: "llms.txt：全站页面和数据文件的纯文本清单。",
-    fig_img: "下载图片", share: "分享", sh_link: "链接", sh_card: "分享卡", sh_card_p: "一张带出处和编号的图，可贴到 X 或文章里", sh_more: "其他格式", sh_data: "数据", crd_v: (v) => `数据版本 v${v}`, crd_id: "编号", cite_b: "复制引用", cite_one: "一句话", cite_pop: "复制引用",
+    share: "分享", sh_link: "链接", sh_data: "数据", crd_v: (v) => `数据版本 v${v}`, crd_id: "编号", cite_b: "复制引用", cite_one: "一句话", cite_pop: "复制引用",
     cite_line: (u, d, v) => `数据来源：抗量子区块链进度表（${u}） · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014），核对于 ${d}，数据版本 ${v}。`,
     shot_l1: "抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · @balance0014", shot_l2: (d, v, id) => `数据截至 ${d} · 数据版本 ${v} · 图号 ${id} · 引用注明出处即可`,
     card_l1: (nm, s, sn) => [nm, `：${s} 档 · ${sn}`], card_l2: (d) => `出处核对于 ${d} · github.com/Balance0014/post-quantum-blockchains`, card_id: "图号",
     arch_orig: (d) => [`这是 ${d} 发布的原版；`, "最新版在这里", ""], arch_h: (v) => `数据版本 ${v}：发布时的原版图`,
     arch_lede: (d) => `${d} 随这个数据版本发布的每张图和分享图，连同当时的数据文件。这些文件不再改动；数据更新会换新的版本号。`,
     arch_data: "这个版本的数据文件", arch_cards: "各链分享图", arch_charts: "图表",
-    vf_nav: "核对编号", vf_title: "核对图或截图的编号", vf_p: "我们发布的每张图、分享卡和链页档位块都印着编号，比如 v0.7-C03 或 v0.7-bitcoin。输入截图上的编号，打开那个数据版本的原件对照：数字、档位或句子有不一样，就是截图被改过。",
+    vf_nav: "核对编号", vf_title: "核对图或截图的编号", vf_p: "我们发布的每张图、链接预览图和链页档位块都印着编号，比如 v0.7-C03 或 v0.7-bitcoin。输入截图上的编号，打开那个数据版本的原件对照：数字、档位或句子有不一样，就是截图被改过。",
     vf_label: "编号", vf_go: "核对", vf_bad: (id) => `没有找到图号「${id}」。编号的样子是 v0.7-C03 或 v0.7-bitcoin。`, vf_list: "已发布的版本",
     data_llms: "页面、数据文件和每条链的档位", data_cite_h: "如何引用", copy: "复制", copied: "已复制",
     data_lic: "CC BY 4.0：注明出处即可转载。",
@@ -595,13 +595,13 @@ const UI = {
     view: { use: "主网上已有（4–5 档）", close: "仅在公共测试网", move: "近 90 天有进展", quiet: "12 个月无进展", broken: "旧参数已被攻破", custom: "项目自研", claim: "只有项目方说法" },
     sort_prog: "最近进展", sort_n90: "近 90 天进展最多", sort_by: "排序",
     q5_h: "持币人关心的五个问题", q5_note: "",
+    q_risk_h: "证据里的注意事项", q_risk_r: "",
+    risk: { custom: (n) => `${n} 条链使用项目自研方案，或版本未经外部评估的变体`, claim: (n) => `${n} 条链的关键日期或档位只以项目方说法为依据` },
     q_use_h: "主网上已有", q_use_r: "第 4–5 档：主网可选用或默认",
     t_default: "已默认使用", t_optin: "可选使用",
     q_close_h: "仅在公共测试网", q_close_r: "第 3 档，附下一步",
     q_move_h: "近 90 天有进展", q_move_r: (d) => `附出处，截至 ${d} 的 90 天；最近的在前`,
     q_quiet_h: "12 个月无进展", q_quiet_r: (d) => `市值前 ${D.top_n}、第 0 或 1 档，截至 ${d} 的 12 个月内未收录进展`,
-    q_risk_h: "值得多看一眼", q_risk_r: "",
-    risk: { broken: "旧参数已被攻破", custom: "使用项目自研方案，或版本未经外部评估的变体", claim: "关键日期或档位只以项目方说法为依据" },
     q_show: (n) => `在表格中查看这 ${n} 条`, q_more: (n) => `另有 ${n} 条`, q_none: "目前没有。",
     dagger_key: "† 项目自述，不用于升档。",
     rng: { all: "全部 · 按年", y2: "近 2 年 · 按月", m3: "近 3 个月 · 按周" }, rng_label: "范围",
@@ -1382,8 +1382,8 @@ const mfB = (title) => `<button type="button" class="mf-b" aria-expanded="false"
 const FIG_PAGE = { "fig-since": "milestones/", "fig-run": "milestones/", "fig-months": "milestones/" }; /* charts shown on the milestones page, not the home page */
 const FOLD_M = new Set(["fig-stages", "fig-since", "fig-run", "fig-months", "fig-years", "fig-algo"]); /* charts a phone shows folded (the stage chart's bar is also in the first entry card) */
 function fig(o) {
-  const f = FOLD_M.has(o.id), n = CHART_ID[o.id];
-  const share = shareMenu({ id: o.id, url: `${D.site_url}${FIG_PAGE[o.id] || ""}#${o.id}`, date: D.asof, shot: n && hasShot(n) ? n : null, csv: o.csv,
+  const f = FOLD_M.has(o.id);
+  const share = shareMenu({ id: o.id, url: `${D.site_url}${FIG_PAGE[o.id] || ""}#${o.id}`, date: D.asof, csv: o.csv,
     src: `${esc(L("fig_src"))}${CO()}${o.src} · ${esc(L("fig_asof")(fmtDate(D.asof)))}` });
   return `<figure class="fig${f ? " mf" : ""}" id="${o.id}" aria-labelledby="${o.id}-h"><div class="fig-h${f ? " mf-h" : ""}"><div class="fig-t"><${o.h} id="${o.id}-h">${esc(o.title)}</${o.h}>${o.scope ? scopeL(o.scope, "span") : ""}${o.tools || ""}${f ? mfB(o.title) : ""}</div>${o.sub ? `<p>${o.sub}</p>` : ""}</div><div class="fig-b">${o.body}</div>
     <figcaption class="fig-f">${share}${WM()}</figcaption></figure>`;
@@ -1400,23 +1400,21 @@ const SH = D.shots || null; /* {v, date, files}: the archived images of the curr
 const hasShot = (n) => !!(SH && SH.files.includes(n));
 const ICON_QUOTE = `<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 9.5h3.5V13H3zM3 9.5C3 6 4.5 4 7 3.5M9.5 9.5H13V13H9.5zM9.5 9.5c0-3.5 1.5-5.5 4-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
 const shotURL = (n, ext) => `${D.base}v/${SH.v}/${n}${lang === "zh" ? "-zh" : ""}.${ext}`;
-/* the credit every on-screen chart carries in its bottom right corner, the same words the downloaded image prints */
+/* the credit every on-screen chart carries in its bottom right corner, the same words the archived image prints */
 const CREDIT = "balance0014.github.io/post-quantum-blockchains · @balance0014";
 const WM = () => `<span class="wm"><span class="wm-l" aria-hidden="true">${D.logo_svg || ""}</span><span>${CREDIT}</span></span>`;
 /* the footer line of a chain-page block that people screenshot: page, author, data version, date checked and the ID that
    /verify/ opens (the chain's share card in this version's archive) */
 const crdLine = (c) => `<p class="crd mono">${esc(`${D.site_url.replace(/^https?:\/\//, "")}chains/${c.id}/`)} · @balance0014 · ${esc(L("crd_v")(D.release.data_version))} · ${esc(L("fig_checked")(c.reviewed))}${hasShot(`cards/${c.id}`) ? ` · ${esc(L("crd_id"))} <a href="${href("verify/")}">v${esc(SH.v)}-${esc(c.id)}</a>` : ""}</p>`;
 const ICON_SHARE = `<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V2.5M5 5.5l3-3 3 3M3.5 8.5v4.5h9V8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-/* one "Share" button per chart or chain block; everything else lives in its menu: the link, the share card (thumbnail,
-   PNG, other formats), the citation in three formats, the data and the embed code */
+/* one "Share" button per chart or chain block; everything else lives in its menu: the link, the citation in three
+   formats, the data and the embed code. The images in /v/{version}/ stay for /verify/ and for link previews (og:image). */
 const citeFmt = (x) => esc(x).split("/").map((t) => t.replace(/[^\s(){}<>]*-[^\s(){}<>]*/g, (w) => `<span class="nw">${w}</span>`)).join("/<wbr>");
 function shareMenu(o) {
-  const pop = `sh-${o.id}`, fn = (x) => `post-quantum-blockchains-v${SH ? SH.v : ""}-${(o.shot || "").replace("cards/", "")}${lang === "zh" ? "-zh" : ""}.${x}`;
+  const pop = `sh-${o.id}`;
   const rows = [
     o.src ? `<p class="sp-src note-small">${o.src}</p>` : "",
     `<div class="sp-r"><b>${esc(L("sh_link"))}</b><div class="sp-l"><code class="mono">${citeFmt(o.url)}</code><button type="button" class="btn sm" data-shu="${esc(o.url)}">${esc(L("copy"))}</button></div></div>`,
-    o.shot ? `<div class="sp-r sp-card"><b>${esc(L("sh_card"))}</b><img src="${shotURL(o.shot, "png")}" alt="" loading="lazy" decoding="async"><p class="note-small">${esc(L("sh_card_p"))}</p>
-      <div class="sp-a"><a class="btn sm" href="${shotURL(o.shot, "png")}" download="${fn("png")}">${ICON_DL}<span>${esc(L("fig_img"))}</span></a><details class="sp-more"><summary>${esc(L("sh_more"))}</summary><a href="${shotURL(o.shot, "svg")}" download="${fn("svg")}">SVG</a></details></div></div>` : "",
     `<details class="sp-r sp-cite"><summary>${ICON_QUOTE}<b>${esc(L("cite_b"))}</b>${ICON_CHEV}</summary>${citeSet(o.url, o.date).map(([h], i) => `<div class="cp-r"><div class="cp-h"><b>${esc(h)}</b><button type="button" class="btn sm" data-shc>${esc(L("copy"))}</button></div>${citeCode(i, o.url, o.date, `${pop}-c${i}`, "pre")}</div>`).join("")}</details>`,
     o.csv ? `<div class="sp-r"><b>${esc(L("sh_data"))}</b><a href="${D.base}data/${o.csv}" download>${ICON_DL}<span>${esc(L("fig_dl"))}</span></a></div>` : "",
     o.embed ? `<details class="sp-r embx" id="d-embed"><summary>${esc(L("emb_btn"))}${ICON_CHEV}</summary><div class="embx-b">${o.embed}</div></details>` : "",
@@ -1729,7 +1727,8 @@ function q5HTML() {
   const close = by("close").sort((a, b) => (a.rank || 999) - (b.rank || 999));
   const move = by("move").sort((a, b) => progKey(b).localeCompare(progKey(a)) || defaultOrder(a, b));
   const quiet = by("quiet").sort((a, b) => a.rank - b.rank);
-  const risk = ["broken", "custom", "claim"].map((v) => { const n = by(v).length; return `<li><button type="button" class="qrisk" data-view="${v}"${n ? "" : " disabled"}><b>${n}</b><span>${esc(L("risk")[v])}</span><span class="go-a" aria-hidden="true">→</span></button></li>`; }).join("");
+  /* caveats as full sentences with the count in body colour; "old parameters broken" is shown only in the table and on the chain page */
+  const risk = ["custom", "claim"].map((v) => { const n = by(v).length; return `<li><button type="button" class="qrisk" data-view="${v}"${n ? "" : " disabled"}><span>${esc(L("risk")[v](n))}</span><span class="go-a" aria-hidden="true">→</span></button></li>`; }).join("");
   const M = 5; /* each card shows its first five; the rest fold open in place, and the button opens them all in the table */
   const cards = [
     card("q-use", L("q_use_h"), L("q_use_r"), use.length, `<ul class="ql tags">${items(use, M, (c) => link(c))}${more(use.length, M)}</ul>`, "use"),
@@ -1846,8 +1845,6 @@ function kpiDefs(H) {
 /* the two kinds of chain side by side under the answer: how far the chains that need upgrading have got (a stage bar
    and the largest coins), and the post-quantum native chains already in use (how many, and the earliest) */
 const HOT = 8;
-/* a chain listed as "already in use" whose pre-upgrade keys use broken parameters says so on the spot (Raqcoin) */
-const brokenOld = (id) => { const c = D.chains.find((x) => x.id === id); return !!(c && c.chips.includes("broken")); };
 function entryHTML(top) {
   /* two cards with one structure: title, a big number, one line, eight named chains, "See all" at the foot.
      The upgrade card counts major chains only (the headline's denominator); all listed ones are in its ⓘ */
@@ -1857,7 +1854,7 @@ function entryHTML(top) {
   const bar = `<div class="mini6" role="img" aria-label="${esc(by.map((n, s) => `${stageTitle(s)}${CO()}${n}`).join(lang === "zh" ? "，" : ", "))}">${by.map((n, s) => n ? `<i class="s${s}" style="--n:${n}" data-tip="${esc(L("ov_seg")(s, stageName(s), n))}"></i>` : "").join("")}</div>`;
   const hot = top.slice().sort((a, b) => a.rank - b.rank).slice(0, HOT);
   const coins = `<ul class="en-l">${hot.map((c) => `<li><a class="hot-c" href="${chainURL(c.id)}" title="${esc(hotLabel(c))}" aria-label="${esc(hotLabel(c))}" data-sn="${esc(stageName(c.stage))}">${chainIcon(c, 16)}<b class="mono">${esc(c.ticker)}</b><span class="badge s${c.stage}"><b>${c.stage}</b><span class="hn">${esc(stageName(c.stage))}</span></span></a></li>`).join("")}</ul>`;
-  const nat = `<ul class="en-l">${(H.native_list || H.native_first).map((c) => `<li><a class="hot-c nat-c" href="${chainURL(c.id)}" data-sn="${esc(c.date.slice(0, 4))}">${chainIcon(D.chains.find((x) => x.id === c.id) || { id: c.id, name: c.en }, 16)}<b>${esc(c[lang] || c.en)}</b><span class="mono en-y">${esc(c.date.slice(0, 4))}</span>${brokenOld(c.id) ? `<span class="chip warn en-w" title="${esc(T(D.chips.broken))}">${esc(L("en_broken"))}</span>` : ""}</a></li>`).join("")}</ul>`;
+  const nat = `<ul class="en-l">${(H.native_list || H.native_first).map((c) => `<li><a class="hot-c nat-c" href="${chainURL(c.id)}" data-sn="${esc(c.date.slice(0, 4))}">${chainIcon(D.chains.find((x) => x.id === c.id) || { id: c.id, name: c.en }, 16)}<b>${esc(c[lang] || c.en)}</b><span class="mono en-y">${esc(c.date.slice(0, 4))}</span></a></li>`).join("")}</ul>`;
   /* the three coins people ask about first, when none of them is among the usable ones */
   const big = ["bitcoin", "ethereum", "solana"].map((id) => top.find((c) => c.id === id));
   const bigL = big.every((c) => c && c.stage < 4) ? `<p class="en-p en-big">${esc(L("en_up_big")())}</p>` : "";
@@ -2279,7 +2276,7 @@ function renderChain() {
       <details class="why"><summary>${esc(L("why")(c.stage))}${ICON_CHEV}</summary>
       <p class="basis">${esc(T(c.basis))}${c.basis_more ? `${SEP(T(c.basis))}<a href="${href("method/")}#${c.basis_more.anchor}">${esc(T(c.basis_more.label))} →</a>` : ""}</p>
       ${c.basis_src ? `<span class="cite-src">${esc(L("answer_src")(c.stage))}${CO()}${srcLink(c.basis_src)}${dagger(c.basis_grade)}</span>` : ""}${sinceLine(c)}</details>
-      <div class="crd-row">${shareMenu({ id: "chain", url: `${D.site_url}chains/${c.id}/`, date: c.reviewed, shot: hasShot(`cards/${c.id}`) ? `cards/${c.id}` : null, embed: embedBody(c, D.embed, lang, true) + `<p class="note-small"><a href="${href("data/")}#embed">${esc(L("emb_more"))} →</a></p>` })}${crdLine(c)}</div>
+      <div class="crd-row">${shareMenu({ id: "chain", url: `${D.site_url}chains/${c.id}/`, date: c.reviewed, embed: embedBody(c, D.embed, lang, true) + `<p class="note-small"><a href="${href("data/")}#embed">${esc(L("emb_more"))} →</a></p>` })}${crdLine(c)}</div>
       ${holder}
       <div class="appeal"><a class="btn" href="${fixURL(c)}" target="_blank" rel="noopener" title="${esc(L("appeal_def"))}">${esc(L("appeal"))} ↗</a></div></section>
     ${c.stale_days > 90 ? `<p class="stale" role="note">${esc(L("stale")(c.reviewed, c.stale_days))}</p>` : ""}
