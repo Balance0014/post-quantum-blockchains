@@ -2078,7 +2078,7 @@ def main():
             c = d['chains'][0]
             nm, tk = (c['zh_name'] if lang == 'zh' and c.get('zh_name') else c['name']), c.get('ticker') or ''
             if re.fullmatch(r'[A-Za-z]{1,10}', tk) and tk_n[tk] == 1 and nm in st:
-                st = st.replace(nm, f'{nm}（${tk.upper()}）' if lang == 'zh' else f'{nm} (${tk.upper()})', 1)
+                st = st.replace(nm, f'{nm} ${tk.upper()} ' if lang == 'zh' else f'{nm} ${tk.upper()}', 1)  # X makes a $ code a link only after a space
         d['share_t'] = st
 
     with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as f:

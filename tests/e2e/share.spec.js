@@ -36,7 +36,7 @@ test.describe('Share this page', () => {
         expect(href.startsWith(base), `${k} uses its official share address`).toBe(true);
         expect(new URL(href).searchParams.get('url'), `${k} carries the canonical URL`).toBe(canon);
         // a chain page adds the coin's $ code after its name (12-03, boss); every other page sends its title as it is
-        const want = p.startsWith('chains/bitcoin') ? og.replace(lang === 'zh' ? '比特币' : 'Bitcoin', lang === 'zh' ? '比特币（$BTC）' : 'Bitcoin ($BTC)') : og;
+        const want = p.startsWith('chains/bitcoin') ? og.replace(lang === 'zh' ? '比特币' : 'Bitcoin', lang === 'zh' ? '比特币 $BTC ' : 'Bitcoin $BTC') : og;
         if (k !== 'linkedin') expect(new URL(href).searchParams.get(k === 'reddit' ? 'title' : 'text'), `${k} carries the page title`).toBe(want);
       }
       await expect(pop.locator('[data-shu]')).toHaveAttribute('data-shu', canon);
@@ -121,7 +121,8 @@ test.describe('No meta labels in the chrome', () => {
     expect(hrefs.length).toBeGreaterThan(0);
     for (const h of hrefs) {
       const q = new URL(h).searchParams, t = q.get('text') || q.get('title');
-      expect(t).toContain(lang === 'zh' ? '（$RAQ）' : 'Raqcoin ($RAQ)');
+      expect(t).toContain(lang === 'zh' ? ' $RAQ ' : 'Raqcoin $RAQ ');
+      expect(t, 'X links a $ code only after a space').toMatch(/(^|\s)\$RAQ\b/);
     }
     await page.goto(u('chains/qtcchain/'));
     const t2 = await page.locator('a[data-net="x"]').first().getAttribute('data-t');
