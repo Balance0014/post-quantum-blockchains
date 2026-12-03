@@ -1,5 +1,5 @@
-name: Weekly patrol
-# Every Monday 01:00 UTC: read each chain's newest block, latest release, commits in 90 days and the watched
+name: Daily patrol
+# Every day 04:30 UTC (done before 06:00 UTC, boss 12-03): read each chain's newest block, latest release, commits in 90 days and the watched
 # proposals (scripts/patrol.py), look for new official post-quantum documents (scripts/official_watch.py, candidates
 # for the official timeline page that a person checks before adding), then propose the new data in a pull request. A person reviews it before
 # anything is published; the patrol never changes a stage.
@@ -13,7 +13,7 @@ name: Weekly patrol
 # with the mainnet class (scripts/release_dates.py), in a second issue. It changes no data.
 on:
   schedule:
-    - cron: '0 1 * * 1'
+    - cron: '30 4 * * *'
     - cron: '30 2 * * *'
   workflow_dispatch:
 permissions:
@@ -25,7 +25,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   patrol:
-    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 1 * * 1'
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '30 4 * * *'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -51,7 +51,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           {
-            echo "The weekly link check found source links that no longer open. Replace each with a working or archived copy of the same page, or add the host to data/link-allowlist.json with the reason if it only blocks automated requests."
+            echo "The daily link check found source links that no longer open. Replace each with a working or archived copy of the same page, or add the host to data/link-allowlist.json with the reason if it only blocks automated requests."
             echo ""
             cat "$RUNNER_TEMP/links.md"
           } > "$RUNNER_TEMP/links-issue.md"
@@ -59,7 +59,7 @@ jobs:
       - name: First Monday of the month, refresh market-cap ranks
         id: rank
         run: |
-          if [ "$(date -u +%d)" -le 7 ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if { [ "$(date -u +%d)" -le 7 ] && [ "$(date -u +%u)" = 1 ]; } || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "monthly=true" >> "$GITHUB_OUTPUT"
             {
               echo ""
@@ -83,16 +83,16 @@ jobs:
           # the README's figures are counted from the data (scripts/export.py); keep them in step
           python3 -B scripts/export.py > /dev/null
           git add data README.md README.zh-CN.md
-          git commit -q -m "Weekly patrol $day"
+          git commit -q -m "Daily patrol $day"
           git push -f origin "$branch"
-          if gh pr create --base main --head "$branch" --title "Weekly patrol $day" --body-file "$RUNNER_TEMP/report.md"; then exit 0; fi
+          if gh pr create --base main --head "$branch" --title "Daily patrol $day" --body-file "$RUNNER_TEMP/report.md"; then exit 0; fi
           # Repositories can stop Actions from opening pull requests. Then open an issue that links the branch.
           {
-            echo "This week's patrol data is on branch \`$branch\`. Actions may not open pull requests in this repository, so open one from the branch: https://github.com/$GITHUB_REPOSITORY/compare/main...$branch"
+            echo "Today's patrol data is on branch \`$branch\`. Actions may not open pull requests in this repository, so open one from the branch: https://github.com/$GITHUB_REPOSITORY/compare/main...$branch"
             echo ""
             cat "$RUNNER_TEMP/report.md"
           } > "$RUNNER_TEMP/issue.md"
-          gh issue create --title "Weekly patrol $day" --body-file "$RUNNER_TEMP/issue.md"
+          gh issue create --title "Daily patrol $day" --body-file "$RUNNER_TEMP/issue.md"
       - name: Open the monthly re-check issue
         if: steps.rank.outputs.monthly == 'true' && github.event_name == 'schedule'
         env:

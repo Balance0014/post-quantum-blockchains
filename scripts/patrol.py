@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Weekly patrol: is each network still running, and did anything change?
+"""Daily patrol: is each network still running, and did anything change?
 
 For every chain in data/chains.json this reads
   - the latest block (height and timestamp) from the endpoint listed under `network.probe`,
