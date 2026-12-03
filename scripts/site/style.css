@@ -1806,3 +1806,6 @@ main:focus{outline:none}
 .xs-sub b{color:var(--ink);font-weight:600}
 .xroles-h{margin:var(--sp-4) 0 var(--sp-2);font-size:var(--t-sm);color:var(--ink-2)}
 .tl-src{font-size:var(--t-sm);white-space:nowrap}
+/* D4: hidden separators between chips (copy and screen readers); the hero's "Proposed: …" algorithm line */
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.scalebox6 .cap .young{font-size:var(--t-xs);color:var(--ink-3);white-space:nowrap}

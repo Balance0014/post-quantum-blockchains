@@ -258,6 +258,44 @@
   },
   {
    "term": {
+    "en": "P2PK",
+    "zh": "P2PK"
+   },
+   "def": {
+    "en": "Pay to public key: Bitcoin's earliest output type, used by many coins mined in 2009 and 2010. The full public key is written on the chain, so it is public before the coins are ever spent.",
+    "zh": "付款给公钥：比特币最早的输出类型，2009、2010 年挖出的很多币用的就是它。完整公钥写在链上，币还没花出去公钥就已公开。"
+   },
+   "match": {
+    "en": [
+     "P2PK"
+    ],
+    "zh": [
+     "P2PK"
+    ]
+   }
+  },
+  {
+   "term": {
+    "en": "Taproot (bc1p)",
+    "zh": "Taproot（bc1p）"
+   },
+   "def": {
+    "en": "Bitcoin's output type since November 2021, with addresses that start with bc1p. The address holds a public key, so the key is public as soon as coins arrive.",
+    "zh": "比特币 2021 年 11 月起的输出类型，地址以 bc1p 开头。地址里就含公钥，所以币一到账公钥就已公开。"
+   },
+   "match": {
+    "en": [
+     "Taproot",
+     "bc1p"
+    ],
+    "zh": [
+     "Taproot",
+     "bc1p"
+    ]
+   }
+  },
+  {
+   "term": {
     "en": "P2MR (BIP-360)",
     "zh": "P2MR（BIP-360）"
    },
@@ -267,10 +305,12 @@
    },
    "match": {
     "en": [
-     "P2MR"
+     "P2MR",
+     "BIP-360"
     ],
     "zh": [
-     "P2MR"
+     "P2MR",
+     "BIP-360"
     ]
    }
   },

@@ -659,7 +659,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
     return {
         'id': c['id'], 'name': c['name'], 'zh_name': c.get('zh_name'), 'ticker': c['ticker'], 'kind': c['kind'],
         'icon': (ICONS / f"{c['id']}.png").exists(),
-        'aliases': c.get('aliases') or [], 'pinyin': c.get('pinyin') or [],
+        'aliases': c.get('aliases') or [], 'pinyin': c.get('pinyin') or [], 'formerly': c.get('formerly'),
         'group': group_of(c, rank), 'category': category_of(c), 'rank': rank, 'stage': c['stage'], 'algo': c['algo'], 'chips': c['algo_chips'], 'fam': families(c),
         'consensus': c.get('consensus'), 'holder': c['holder_can_use_today'], 'note': c.get('note'), 'four': c.get('four'),
         'latest': {'date': ls.get('date'), 'en': ls.get('text'), 'zh': ls.get('zh'), 'checked': bool(ls.get('is_check_date'))},
