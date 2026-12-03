@@ -178,6 +178,23 @@ def timeline_errors(c):
                 out.append(f'{cid}.{where}: opens with "Yes" but no official wallet or tool is recorded (pq_tool)')
     return out
 
+# The hero's "Why stage N" sentence is read by holders, not developers (0.7.3 rule D): one plain sentence of at most
+# BASIS_MAX_WORDS words, with no hex hashes or source file paths. Those details belong in the chain's sources and algo_note.
+BASIS_MAX_WORDS=30
+BASIS_TECH=re.compile(r'0x[0-9a-f]{6,}|src/|\.(go|cpp|rs|py)\b')
+
+def basis_errors(c):
+    """Problems with a chain's stage_basis.en: too many words, or a hash or file path."""
+    en=(c.get('stage_basis') or {}).get('en') or ''
+    out=[]
+    n=len(en.split())
+    if n>BASIS_MAX_WORDS:
+        out.append(f"{c['id']}.stage_basis.en has {n} words; the hero sentence is at most {BASIS_MAX_WORDS} (move details to sources or algo_note)")
+    m=BASIS_TECH.search(en)
+    if m:
+        out.append(f"{c['id']}.stage_basis.en contains {m.group(0)!r}: hashes and file paths go in sources or algo_note, not the hero sentence")
+    return out
+
 X_TYPES={'plan','proposal','release','research','statement'}
 # who is speaking (optional; a post without one shows no label): the labels are in scripts/site/app.js (x_role)
 X_ROLES={'official','founder_core','proposal_author','researcher','kol','community'}
@@ -260,6 +277,8 @@ def validate_chains():
                 bilingual(m['status'],f'{w}.status')
             https(m.get('source_url'),w)
             require(isinstance(m.get('progress',True),bool),f'progress is true or false: {w}')
+        errs=basis_errors(c)
+        require(not errs,'Stage sentence (0.7.3 rule D):\n  '+'\n  '.join(errs))
         errs=timeline_errors(c)
         require(not errs,'Timeline rules (0.7.3 rule B and E):\n  '+'\n  '.join(errs))
         if c['stage']==4 and not c.get('pq_tool'):
