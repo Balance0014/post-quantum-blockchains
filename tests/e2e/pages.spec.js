@@ -992,4 +992,10 @@ test.describe('Each thing said once', () => {
     expect(t).not.toMatch(/\d{4}-\d{2}-\d{2}\d{2}:\d{2}/);
     expect(t).toContain(lang === 'zh' ? '2025-11-28 00:00 UTC' : '28 Nov 2025');
   });
+  // 12-03: the rules above and below the designers' count line run the full width of the column
+  test('The designers count line spans its column', async ({ page, u }) => {
+    await page.goto(u('designers/'));
+    const [w, pw] = await page.locator('.dz-counts').evaluate((e) => [e.getBoundingClientRect().width, e.parentElement.getBoundingClientRect().width]);
+    expect(w).toBeGreaterThan(pw * 0.97);
+  });
 });

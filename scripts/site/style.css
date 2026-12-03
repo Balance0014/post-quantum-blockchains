@@ -1131,7 +1131,7 @@ footer.site{contain-intrinsic-size:auto 540px}
 .dz-hits{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-2)}
 .dz-hits > li{padding:var(--sp-3) var(--sp-4);display:grid;gap:4px}
 .dz-hits ul{padding-left:var(--sp-4)}
-.dz-counts{font-size:var(--t-md);padding:var(--sp-3) 0;border-block:1px solid var(--line)}
+.dz-counts{font-size:var(--t-md);padding:var(--sp-3) 0;border-block:1px solid var(--line);width:100%;max-width:none;box-sizing:border-box} /* 12-03: the rules above and below run the full width */
 .dz-std{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--sp-3)}
 .dz-card{padding:var(--sp-4);display:grid;gap:var(--sp-2);align-content:start}
 .dz-h{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:baseline;justify-content:space-between}

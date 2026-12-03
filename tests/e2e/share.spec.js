@@ -111,4 +111,18 @@ test.describe('No meta labels in the chrome', () => {
       expect(await page.locator('footer.site .fbar').evaluate((b) => [...b.children].filter((x) => !x.matches('.fmore')).map((x) => x.textContent).join(' '))).not.toMatch(/v\d+\.\d+/);
     });
   }
+  // 12-03 (boss): a chain page shares its own title with the coin's $ code after the name (X makes it a link), the same
+  // sentence on every network; a code two chains share is left out
+  test('A chain page shares its title with the coin\'s $ code; a shared code is left out', async ({ page, u, lang }) => {
+    await page.goto(u('chains/raqcoin/'));
+    const hrefs = await page.locator('a[data-net]').evaluateAll((as) => as.filter((a) => a.dataset.net !== 'linkedin').map((a) => a.href));
+    expect(hrefs.length).toBeGreaterThan(0);
+    for (const h of hrefs) {
+      const q = new URL(h).searchParams, t = q.get('text') || q.get('title');
+      expect(t).toContain(lang === 'zh' ? '（$RAQ）' : 'Raqcoin ($RAQ)');
+    }
+    await page.goto(u('chains/qtcchain/'));
+    const t2 = await page.locator('a[data-net="x"]').first().getAttribute('data-t');
+    expect(t2).not.toContain('$');
+  });
 });
