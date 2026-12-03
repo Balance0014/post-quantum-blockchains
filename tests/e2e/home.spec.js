@@ -15,12 +15,18 @@ const unfold = async (page, phone, scope) => {
 test.describe('Home', () => {
   test.beforeEach(async ({ page, u }) => { await page.goto(u('')); });
 
-  test('First screen: title with the usable chains named under it, search, two equal cards, and one card for quantum talk on X', async ({ page }) => {
-    await expect(page.locator('h1')).toBeVisible();
-    await expect(page.locator('h1 .term')).toHaveCount(2); // "major chains" and "post-quantum signatures" carry their definitions
-    const k = Number(await page.locator('h1 .v-k').textContent());
-    await expect(page.locator('.hero .v-tags a[href*="/chains/"]')).toHaveCount(k);
+  test('First screen: the question, the coin search under it, the answer as a lede, Share; two equal cards, and one card for quantum talk on X', async ({ page, lang, phone }) => {
+    // the head (12-03): h1 (a question) → the search → the lede with the answer → Share, nothing else
+    await expect(page.locator('h1')).toHaveText(lang === 'zh' ? '你的币，今天扛得住量子攻击吗？' : 'Can your coin withstand a quantum attack today?');
+    expect(await page.locator('.hero > *').evaluateAll((es) => es.map((e) => e.matches('h1') ? 'h1' : e.matches('form.check') ? 'form' : e.matches('.hero-lede') ? 'lede' : e.matches('.pg-share') ? 'share' : e.className)))
+      .toEqual(['h1', 'form', 'lede', 'share']);
     await expect(page.locator('#check-q')).toBeVisible();
+    await expect(page.locator('#check-q')).toHaveAccessibleName(lang === 'zh' ? '查一个币' : 'Check a coin'); // the label is there for screen readers, hidden on screen
+    const lede = page.locator('.hero .hero-lede');
+    expect((await lede.textContent()).match(/\d+/g), 'the lede gives the three figures').toHaveLength(3);
+    await expect(lede.locator('.term:not(.gl)')).toHaveCount(2); // "major chains" and "post-quantum signatures" carry their definitions (the glossary adds its own)
+    await expect(lede.locator('a.v-k')).toHaveCount(1);
+    const k = Number(await lede.locator('a.v-k').textContent());
     // the two cards: same structure, same height; each fact (4 of 73, 23 native) is shown once on the page
     await expect(page.locator('.entries .entry .en-n b')).toHaveCount(2);
     const hs = await page.locator('.entries .entry').evaluateAll((es) => es.map((e) => Math.round(e.getBoundingClientRect().height)));
@@ -30,9 +36,10 @@ test.describe('Home', () => {
     const act = await page.locator('.entries .en-nat .nat-w').evaluateAll((ws) => ws.map((w) => w.dataset.ago));
     expect(act, 'most recently active first').toEqual([...act].sort().reverse());
     for (const w of await page.locator('.entries .en-nat .nat-w').allTextContents()) expect(w).toMatch(/ · /);
-    // the label counts the chains it names ("These 4:"), so it never reads as the whole mainnet count further down (12-03)
-    const n = await page.locator('.hero .v-tags .v-tag').count();
-    await expect(page.locator('.hero .v-tags .v-lead')).toHaveText(new RegExp(`^(These ${n}:|这 ${n} 条：)$`));
+    // the lede's number opens the table on exactly those chains
+    await lede.locator('a.v-k').click();
+    await expect(page.locator('#tbody tr.row:visible')).toHaveCount(k);
+    await page.goto(page.url().split('#')[0]);
     // one card: the 7-day count and its change, linking to the attention page and to the posts on X
     await expect(page.locator('.kpis .kpi')).toHaveCount(1);
     await expect(page.locator('.kpis .kpi .term.i')).toHaveCount(1);
@@ -41,9 +48,12 @@ test.describe('Home', () => {
     await expect(page.locator('.kpis .kpi.attk svg.spark')).toHaveCount(1);
   });
 
-  test('The latest-progress strip: the three newest timeline events, newest first, each naming its chain, leading to /changes/', async ({ page }) => {
+  test('The latest-progress strip: the three newest timeline events, newest first, each naming its chain, leading to /changes/', async ({ page, phone }) => {
     const li = page.locator('.lp-strip li');
     await expect(li).toHaveCount(3);
+    // on a phone each one is a single line at least 28 px high, and the whole line opens the chain (12-03)
+    if (phone) for (const h of await li.evaluateAll((ls) => ls.map((l) => l.getBoundingClientRect().height))) { expect(h).toBeGreaterThanOrEqual(28); expect(h).toBeLessThan(40); }
+    if (phone) { const r = await li.first().boundingBox(); expect(await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y).closest('.lps-c'), [r.x + r.width - 8, r.y + r.height / 2])).toBe(true); }
     const ev = await page.evaluate(() => window.PQ.recent3.map((e) => e.date));
     expect(ev).toEqual([...ev].sort().reverse());
     await expect(page.locator('.lp-strip li .lps-c[href*="/chains/"]')).toHaveCount(3);
@@ -560,8 +570,8 @@ test.describe('Back to top', () => {
 test.describe('Phone first', () => {
   test.beforeEach(async ({ page, u, phone }) => { test.skip(!phone, 'phone layout'); await page.goto(u('')); });
 
-  test('First screen: the mission, the answer and the coin search (no separate button)', async ({ page }) => {
-    for (const sel of ['.hero .mission', 'h1', '#check-q']) await expect(page.locator(sel)).toBeInViewport();
+  test('First screen: the question, the coin search and the answer (no separate button)', async ({ page }) => {
+    for (const sel of ['h1', '#check-q', '.hero .hero-lede']) await expect(page.locator(sel)).toBeInViewport();
     await expect(page.locator('#check button[type=submit]')).toBeHidden();
     await page.locator('#check-q').fill('eth');
     await expect(page.locator('#check-l [role=option]').first()).toBeVisible();
