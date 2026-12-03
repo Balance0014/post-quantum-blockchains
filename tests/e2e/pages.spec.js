@@ -571,6 +571,8 @@ test.describe('Chain page top card says each thing once', () => {
     test(`/chains/${id}/: one credit line, one verdict sentence, the long algorithm label only in its section`, async ({ page, u, lang }) => {
       await page.goto(u(`chains/${id}/`));
       await expect(page.locator('.answer .crd'), 'credit line in the top card').toHaveCount(1);
+      // O8 (12-03): a faint site · @balance0014 mark at the foot of the card, so a screenshot keeps its source; it is not the credit line
+      await expect(page.locator('.answer > .sc-mark')).toHaveText(/balance0014\.github\.io\/post-quantum-blockchains.*@balance0014/);
       const claim = (await page.locator('.answer .claim').innerText()).trim();
       const stage = Number(await page.locator('.answer').evaluate((el) => [...el.classList].find((k) => /^s\d$/.test(k)).slice(1)));
       /* stages 3 to 5: the sentence is the stage, with "(stage N of 5)"; it is one sentence and never names the stage twice */
