@@ -577,7 +577,7 @@ test.describe('Sharing and citing', () => {
     await expect(b).toBeFocused();
   });
 
-  test('A chain page keeps its own card as the link preview (chain, stage, date) but offers no image to download; its top card prints our address, version, date and ID once', async ({ page, u, request, lang }) => {
+  test('A chain page keeps its own card as the link preview (chain, stage, date) but offers no image to download; the share panel ends with our address, version, date and ID, once (not in the hero)', async ({ page, u, request, lang }) => {
     await page.goto(u('chains/bitcoin/'));
     const og = await page.locator('meta[property="og:image"]').getAttribute('content');
     expect(og).toMatch(new RegExp(`/v/[\\d.]+/cards/bitcoin${lang === 'zh' ? '-zh' : ''}\\.png$`));
@@ -588,9 +588,10 @@ test.describe('Sharing and citing', () => {
     await expect(page.locator('.answer .share-pop .sp-card, .answer .share-pop a[href$=".png"], .answer .share-pop a[href*="/cards/"]')).toHaveCount(0);
     await expect(page.locator('.answer .share-pop img:not(.embx img)')).toHaveCount(0);
     await expect(page.locator('.answer .share-pop [data-shu]')).toHaveAttribute('data-shu', new RegExp('post-quantum-blockchains/' + (lang === 'zh' ? 'zh/' : '') + 'chains/bitcoin/$'));
-    const crd = page.locator('.answer .crd');
+    await expect(page.locator('.answer > .crd, .answer .crd-row > .crd')).toHaveCount(0);
+    const crd = page.locator('.answer .share-pop .crd');
     await expect(crd).toHaveCount(1);
-    await expect(crd).toHaveText(new RegExp(`^balance0014\\.github\\.io/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}chains/bitcoin/ · @balance0014 · .*v[\\d.]+ · .*\\d{4}-\\d\\d-\\d\\d · .*v[\\d.]+-bitcoin$`));
+    await expect(crd).toHaveText(new RegExp(`^balance0014\\.github\\.io/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}chains/bitcoin/ · @balance0014 · .*v[\\d.]+ · .*(\\d{4}-\\d\\d-\\d\\d|\\d{1,2} [A-Z][a-z]{2} \\d{4}) · .*v[\\d.]+-bitcoin$`));
     // the ID opens the original on /verify/
     const id = (await crd.first().locator('a').textContent()).trim();
     await page.goto(u('verify/'));
