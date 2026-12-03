@@ -620,3 +620,51 @@ test.describe('Sharing and citing', () => {
     await expect(page.locator('#C03 .note-small a')).toHaveAttribute('href', /#fig-months$/);
   });
 });
+
+test.describe('Warning labels', () => {
+  /* A warning label ("old parameters broken", the "Worth a closer look" counts, a risk note) belongs where it has room
+     to explain itself: the table, which has its own column and filter, and the chain page. Overview places (the home
+     page's cards and charts, the X page, the attention page, lists and summary strips, the share cards behind link
+     previews) show none. */
+  const LABEL = '.chip.warn, .en-w, .qrisk, .q-risk, p.risk, .risk[role="note"]';
+  const TEXT = /old parameters broken|旧参数已被攻破/i;
+  const OVERVIEW = [
+    ['', '#overview, #charts, #questions, #more'],
+    ['x/', 'main'], ['attention/', 'main'], ['milestones/', 'main'], ['notes/', 'main'], ['changes/', 'main'],
+  ];
+  for (const [p, scope] of OVERVIEW) {
+    test(`No warning label in the overview places of /${p}`, async ({ page, u }) => {
+      await page.goto(u(p));
+      await page.waitForLoadState('networkidle');
+      const area = page.locator(scope);
+      expect(await area.count(), `${scope} exists`).toBeGreaterThan(0);
+      const found = await area.locator(LABEL).evaluateAll((es) => es.map((e) => `${e.className}: ${e.textContent.trim().slice(0, 60)}`));
+      expect(found, 'warning labels in an overview place').toEqual([]);
+      const text = (await area.allInnerTexts()).join('\n');
+      expect(text.match(TEXT), 'warning wording in an overview place').toBeNull();
+    });
+  }
+  test('The table filter and the chain page still carry the warning (Raqcoin)', async ({ page, u }) => {
+    await page.goto(u('chains/raqcoin/'));
+    await expect(page.locator('.answer .risk[role="note"]')).toHaveCount(1);
+    await page.goto(u('#chains?view=broken'));
+    await expect(page.locator('#tbody tr.row')).toHaveCount(1);
+    await expect(page.locator('#tbody tr.row')).toContainText('Raqcoin');
+  });
+  test('The native-chain card on the home page shows every chain it names, two per row', async ({ page, u }) => {
+    await page.goto(u(''));
+    const li = page.locator('.en-nat .en-l li');
+    const n = await li.count();
+    expect(n).toBeGreaterThanOrEqual(8);
+    expect(await li.evaluateAll((es) => es.filter((e) => e.getBoundingClientRect().height > 0).length), 'none hidden').toBe(n);
+    const w = await page.locator('.en-nat .en-l').evaluate((ul) => ({ ul: ul.getBoundingClientRect().width, li: [...ul.children].map((e) => e.getBoundingClientRect().width) }));
+    for (const x of w.li) expect(x, 'each name takes half the row').toBeLessThan(w.ul * 0.6);
+  });
+  test('The share cards behind link previews carry no warning label', async ({ page, u }) => {
+    await page.goto(u('?shot=1'));
+    await expect(page.locator('.shot-card').first()).toBeAttached();
+    expect(await page.locator('.shot-card').locator(LABEL).count()).toBe(0);
+    const text = (await page.locator('.shot-card').allTextContents()).join('\n');
+    expect(text.match(TEXT)).toBeNull();
+  });
+});

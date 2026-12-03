@@ -286,7 +286,6 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .en-l{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--sp-2)}
 .en-l .hot-c{min-height:44px}
 .en-y{font-size:var(--t-xs);color:var(--ink-3)}
-.en-w{font-size:var(--t-xs);white-space:nowrap}
 .en-go{justify-self:start;min-height:44px}
 .mini6{display:flex;gap:2px;height:10px;border-radius:var(--r-full);overflow:hidden}
 .mini6 i{flex:var(--n) 1 0;background:var(--sc)}
@@ -822,10 +821,10 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 .moref[open] summary .chev{transform:rotate(180deg)}
 .moref > .filters{margin-top:var(--sp-2)}
 #pop{white-space:pre-line}
-/* five questions */
+/* four questions */
 .q5{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--sp-3)}
 .qcard{grid-column:span 2;padding:var(--sp-4) var(--sp-5);display:grid;gap:var(--sp-3);align-content:start;transition:transform var(--ease),box-shadow var(--ease),border-color var(--ease)}
-.qcard.q-quiet,.qcard.q-risk{grid-column:span 3}
+.qcard.q-move,.qcard.q-quiet{grid-column:span 3}
 .qcard:hover{transform:translateY(-2px);box-shadow:var(--sh-2);border-color:var(--line-2)}
 .qh{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-3)}
 .qh h3{font-size:var(--t-base)}
@@ -847,15 +846,8 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 .qd{font-size:var(--t-xs);color:var(--ink-3)}
 .qnames{font-size:var(--t-sm);line-height:1.6;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px var(--sp-3)}
 .qnames a{color:var(--ink)}
-.qrl{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-2)}
-.qrisk{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:var(--sp-3);align-items:center;padding:var(--sp-2) var(--sp-3);border:1px solid var(--line);border-radius:var(--r-md);cursor:pointer;font-size:var(--t-sm);transition:border-color var(--ease),background var(--ease)}
-.qrisk b{font:600 var(--t-xl)/1 var(--f-mono);color:var(--warn)}
-.qrisk:hover{border-color:var(--line-2);background:var(--sunk)}
-.qrisk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.qrisk[disabled]{opacity:.55;cursor:default}
-.qrisk .go-a{color:var(--ink-3)}
 .qcta{justify-self:start}
-@media (max-width:980px){.q5{grid-template-columns:minmax(0,1fr)}.qcard,.qcard.q-quiet,.qcard.q-risk{grid-column:auto}}
+@media (max-width:980px){.q5{grid-template-columns:minmax(0,1fr)}.qcard,.qcard.q-move,.qcard.q-quiet{grid-column:auto}}
 /* algorithm map */
 .amap{display:grid;gap:var(--sp-3)}
 .am-r{display:grid;grid-template-columns:150px minmax(0,1fr);gap:var(--sp-3);align-items:start}
@@ -1278,7 +1270,7 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
   #fig-stages .fig-b a,.ct-list a,.tok a,.gov a,.v-k{position:relative}
   #fig-stages .fig-b a::after,.ct-list a::after,.tok a::after,.gov a::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
   .v-k::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
-  .ql li > a,.qnames a,.box .row a,.am,.rc,.rr,.qrisk{min-height:44px;box-sizing:border-box}
+  .ql li > a,.qnames a,.box .row a,.am,.rc,.rr{min-height:44px;box-sizing:border-box}
   .ql li > a,.qnames a,.box .row a{display:inline-flex;align-items:center}
   .cum .pt::after{content:"";position:absolute;inset:-16px;border-radius:50%}
 }
@@ -1305,8 +1297,6 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
   .en-nat .en-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 6px}
   .en-nat .en-l .hot-c{justify-content:flex-start;padding-inline:10px}
   .en-nat .en-l .hot-c::after{content:none}
-  .en-nat .en-l li:has(.en-w){grid-column:1/-1}
-  .en-nat .en-l:has(.en-w) li:nth-child(8){display:none}
   .kpis .kpi:not(.attk){grid-template-columns:auto minmax(0,1fr);column-gap:10px}
   .kpis .kpi:not(.attk) > *{grid-column:1/-1}
   .kpis .kpi:not(.attk) > .v{grid-column:1;grid-row:1}
@@ -1636,8 +1626,6 @@ body:has(.fsheet.open) .totop{display:none}
   .entries .en-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
   .entries .en-l .hot-c{width:100%;box-sizing:border-box;min-width:0}
   .entries .en-l .hot-c > b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-  .en-nat .en-l li:has(.en-w){grid-column:1/-1}
-  .en-nat .en-l:has(.en-w) li:nth-child(8){display:none}
 }
 /* chain page foot: previous and next chain in the table, and related chains */
 .cnav{display:grid;gap:var(--sp-3);margin-top:var(--sp-8);padding-top:var(--sp-4);border-top:1px solid var(--line);max-width:960px}
