@@ -2978,7 +2978,6 @@ function attChart(rows, eps, log, Wd = 720) {
     return `<a href="#ev-${e.n}" aria-label="${esc(L("at_flag")(e.n, fmtDate(e.day)))}"><line x1="${X.toFixed(1)}" x2="${C}" y1="${P.toFixed(1)}" y2="${(cy + 11).toFixed(1)}" style="stroke:var(--ink-3)"/><circle cx="${C}" cy="${cy.toFixed(1)}" r="11" style="fill:var(--surface);stroke:var(--ink-2)"/><text x="${C}" y="${(cy + 3.5).toFixed(1)}" text-anchor="middle" style="font:600 10px var(--f-mono);fill:var(--ink)">${e.n}</text></a>`; }).join("");
   return `<svg viewBox="0 0 ${Wd} ${Ht}" role="img" aria-label="${esc(L("at_chart_alt")(fmtDate(rows[0][0]), fmtDate(rows[L1][0])))}" style="font-family:var(--f-body)"><defs>${ATT_HATCH}</defs>
     ${ticks.map((v) => `<line x1="${ml}" x2="${Wd - mr}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" style="stroke:var(--line)"/><text x="${ml - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" style="font:500 11px var(--f-mono);fill:var(--ink-3)">${v >= 1000 ? N0(v / 1000) + "k" : N0(v)}</text>`).join("")}
-    <g class="wm-c-svg" aria-hidden="true" style="pointer-events:none;opacity:.08;fill:var(--ink)"><text x="${(ml + iw / 2).toFixed(1)}" y="${(mt + ih / 2).toFixed(1)}" text-anchor="middle" style="font:700 ${Wd < 500 ? 22 : 32}px var(--f-body)">${WM_H}</text><text x="${(ml + iw / 2).toFixed(1)}" y="${(mt + ih / 2 + (Wd < 500 ? 16 : 22)).toFixed(1)}" text-anchor="middle" style="font:500 ${Wd < 500 ? 9 : 12}px var(--f-mono)">${WM_U}</text></g>
     ${layer(() => 0, (r) => r[1], ATT_C.en)}${layer((r) => r[1], (r) => r[1] + r[2], ATT_C.zh)}${layer((r) => r[1] + r[2], (r) => r[1] + r[2] + r[3], ATT_C.other)}${hatch}${run}
     ${yr.filter((_, k) => yr.length < (Wd < 500 ? 5 : 8) || k % 2 === 0 || k === yr.length - 1).filter(([, i], k, a) => k === a.length - 1 || x(a[k + 1][1]) - x(i) > 34).map(([y4, i]) => `<text x="${x(i).toFixed(1)}" y="${Ht - 8}" text-anchor="${i === 0 ? "start" : "middle"}" style="font:500 11px var(--f-mono);fill:var(--ink-3)">${y4}</text>`).join("")}
     ${L7 ? (() => { const X = x(L1), Y = y(L7.all), fs = Wd < 500 ? 10 : 11.5; /* the last 7 days: a dot at its count at the right edge, with the number */
@@ -2996,7 +2995,7 @@ function attChart(rows, eps, log, Wd = 720) {
       return `<g class="att-l7">${lead}<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="4.5" style="fill:var(--ink);stroke:var(--surface);stroke-width:1.5"/><text x="${(X - 8).toFixed(1)}" y="${(T + fs).toFixed(1)}" text-anchor="end" style="font:700 ${fs}px var(--f-mono);fill:var(--ink);${halo}">${N0(L7.all)}</text><text x="${(X - 8).toFixed(1)}" y="${(T + fs * 2.35).toFixed(1)}" text-anchor="end" style="font:500 ${fs - 1.5}px var(--f-body);fill:var(--ink-2);${halo}">${esc(L("at_mark"))}</text></g>`; })() : ""}
     <line class="att-cur" x1="0" x2="0" y1="${mt}" y2="${mt + ih}" style="stroke:var(--ink-2);opacity:0"/>
     ${flags}
-    
+    <g class="wm-c-svg" aria-hidden="true" style="pointer-events:none;opacity:.07;fill:var(--ink)"><text x="${(ml + iw / 2).toFixed(1)}" y="${(mt + ih / 2).toFixed(1)}" text-anchor="middle" style="font:700 ${Wd < 500 ? 22 : 32}px var(--f-body)">${WM_H}</text><text x="${(ml + iw / 2).toFixed(1)}" y="${(mt + ih / 2 + (Wd < 500 ? 16 : 22)).toFixed(1)}" text-anchor="middle" style="font:500 ${Wd < 500 ? 9 : 12}px var(--f-mono)">${WM_U}</text></g>
   </svg>`;
 }
 function renderAttention() {
