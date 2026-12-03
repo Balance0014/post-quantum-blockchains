@@ -791,13 +791,14 @@ test.describe('Side-by-side blocks', () => {
   }
 });
 
-// Rule B: a chain's timeline is its key events, oldest first, by the day each happened; our own checks are not rows
+// Rule B: a chain's timeline is its key events, newest first (every dated list on the site is; boss rule), by the day each
+// happened; our own checks are not rows
 test.describe('Chain timelines', () => {
   const IDS = ['bitcoin', 'ethereum', 'solana', 'raqcoin', 'near', 'qrl', 'monero', 'kaspa', 'tron', 'dash'];
   // the same convention as build_site.day_of: a month counts as its 15th, a quarter as the 15th of its middle month
   const day = (s) => { const q = /^(\d{4})-Q([1-4])$/.exec(s || ''); if (q) return `${q[1]}-${String((q[2] - 1) * 3 + 2).padStart(2, '0')}-15`;
     const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(s || ''); return m ? `${m[1]}-${m[2]}-${m[3] || '15'}` : null; };
-  test('Rows run oldest to newest, dateless rows sit in their own list at the end, and no row is one of our checks', async ({ page, u, request }) => {
+  test('Rows run newest to oldest, dateless rows sit in their own list at the end, and no row is one of our checks', async ({ page, u, request }) => {
     const all = await (await request.get('data/chains.json')).json();
     for (const id of IDS) {
       const ms = ((all.chains || all).find((c) => c.id === id) || {}).milestones || [];
@@ -807,8 +808,11 @@ test.describe('Chain timelines', () => {
       for (const t of texts) expect(t, `${id}: a check is not an event`).not.toMatch(/\bchecked \d|network check|chain data check|核对于 \d/i);
       const dates = ms.filter((m) => m.verified !== false && m.date).map((m) => day(m.date));
       expect(dates, `${id}: dates in the data run oldest to newest`).toEqual([...dates].sort());
-      // dated rows are all in the main list, in data order; a dateless row is never above a dated one
+      // dated rows are all in the main list, newest first (the data keeps them oldest first); a dateless row is never above a dated one
       expect(await rows.count(), id).toBe(dates.length);
+      const shown = await rows.evaluateAll((ls) => ls.map((l) => l.dataset.d));
+      expect(shown, `${id}: rows run newest first`).toEqual([...shown].sort().reverse());
+      if (dates.length) expect(shown[0], `${id}: the first row is the latest event`).toBe(dates[dates.length - 1]);
       await expect(page.locator('#d-prog .tlbox > ol.timeline .when.nd'), id).toHaveCount(0);
       const nd = ms.filter((m) => m.verified !== false && !m.date).length;
       await expect(page.locator('#d-prog .tl-nd li.tl'), id).toHaveCount(nd);

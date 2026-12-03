@@ -2254,7 +2254,8 @@ function dsec(id, h, body, note) { return `<section class="dsec" id="${id}" aria
 function renderChain() {
   const c = D.chains[0];
   chrome("home");
-  const tl = c.timeline.filter((m) => m.date).sort((a, b) => sortKey(a.date).localeCompare(sortKey(b.date))), nodate = c.timeline.filter((m) => !m.date);
+  /* every dated list is newest first (boss rule): the latest event leads, the oldest fold under "Show N earlier" at the end */
+  const tl = c.timeline.filter((m) => m.date).sort((a, b) => sortKey(b.date).localeCompare(sortKey(a.date))), nodate = c.timeline.filter((m) => !m.date);
   const four = c.four || { today: c.holder, watch: c.note };
   const box = (k, l) => T(four[k]) ? `<div class="card"><h3>${esc(L(l))}</h3><p>${esc(T(four[k]))}</p></div>` : "";
   const unv = c.unverified && c.unverified.length ? `<section class="unv"><h3>${esc(L("d_unv"))}${info(L("d_unv_note"), L("d_unv"))}</h3>${c.unverified.map((u) => `<div class="it"><span>${esc(T(u.claim))}</span><span class="why">${esc(T(u.reason))}</span><a href="${esc(u.url)}" target="_blank" rel="noopener" style="font-size:13px">${esc(L("lead"))}${CO()}${esc(host(u.url))} ↗</a></div>`).join("")}</section>` : "";
@@ -2263,7 +2264,7 @@ function renderChain() {
   const closed = (c.closed || []).length ? `<p class="note-small tl-closed">${esc(L("tl_closed"))}${CO()}${c.closed.map((x) => `${esc(T(x))}${x.date ? esc(PAR(fmtDate(x.date))) : ""}${x.url ? (lang === "zh" ? "" : " ") + srcLink(x.url) : ""}`).join(lang === "zh" ? "；" : "; ")}</p>` : "";
   const nd = nodate.length ? `<div class="tl-nd"><h3>${esc(L("tl_nd_h"))}</h3><ol class="timeline">${nodate.map(tlItem).join("")}</ol></div>` : "";
   const nothing = c.nothing ? `<p class="tl-nothing">${esc(L("tl_nothing")(fmtDate(c.nothing.checked)))}${c.nothing.url ? SEP(L("tl_nothing")("")) + srcLink(c.nothing.url) : ""}</p>` : "";
-  const timeline = tl.length ? `<div class="tlbox"><ol class="timeline">${earlier}${tl.map((m, i) => i < hid ? tlItem(m).replace(/^<li/, "<li hidden data-x") : tlItem(m)).join("")}</ol>${closed}${nd}</div>`
+  const timeline = tl.length ? `<div class="tlbox"><ol class="timeline">${tl.map((m, i) => (i >= TL_SHOW ? tlItem(m).replace(/^<li/, "<li hidden data-x") : tlItem(m)).replace(/^<li/, `<li data-d="${sortKey(m.date)}"`)).join("")}${earlier}</ol>${closed}${nd}</div>`
     : nothing || nd ? `${nothing}${closed}${nd}` : `<p style="color:var(--ink-2);margin:0">${esc(L("d_no_tl"))}</p>${closed}`;
   const srcs = c.sources || [];
   /* an archived copy is named by what it is, not by its long archive address */

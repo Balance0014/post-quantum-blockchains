@@ -1801,7 +1801,7 @@ footer.site .fcredit > span{display:block;overflow-wrap:anywhere}
 .tl.np .pin::before{background:var(--surface);box-shadow:0 0 0 3px var(--bg),inset 0 0 0 2px var(--ink-3)}
 .tl .txt sup.dg{font-size:.75em;vertical-align:super;line-height:0}
 .tl .when.nd{font-style:italic}
-.tl-more{list-style:none;padding:0 0 var(--sp-3) 124px}
+.tl-more{list-style:none;padding:var(--sp-2) 0 0 124px} /* after the newest rows, before nothing: the older rows open above it */
 .tl-closed{margin:var(--sp-2) 0 0}
 .tl-nd{margin-top:var(--sp-5)}
 .tl-nd h3{font-family:var(--f-body);font-size:var(--t-xs);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);margin:0 0 var(--sp-3)}
