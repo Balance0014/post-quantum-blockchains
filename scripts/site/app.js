@@ -2267,7 +2267,7 @@ function renderChain() {
   const archName = (s) => { const k = T(s.kind), n = L("archived")(k); if (archKinds.filter((x) => x === k).length < 2) return n;
     const m = s.url.match(/\/web\/(\d{4})(\d{2})(\d{2})/); /* two copies of the same kind: told apart by the date they were archived */
     return m ? `${n} · ${fmtDate(`${m[1]}-${m[2]}-${m[3]}`)}` : n; };
-  const srcList = srcs.length ? `<ul class="src">${srcs.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(arch(s) ? archName(s) : s.label || host(s.url))}</a>${s.kind && !arch(s) ? ` <span style="color:var(--ink-3)">· ${esc(T(s.kind))}</span>` : ""}</li>`).join("")}</ul>` : "";
+  const srcList = srcs.length ? `<ul class="src">${srcs.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(arch(s) ? archName(s) : s.label || host(s.url))}</a>${s.kind && !arch(s) ? `<span class="sk"><span class="vh"> · </span>${esc(T(s.kind))}</span>` : ""}</li>`).join("")}</ul>` : "";
   const ap = c.ap || { params: [] };
   const sizes = ap.params.filter((p) => p.pk && p.sig).map((p) => esc(L("size_row")(p.name, p.pk, p.sig)) + (p.ref ? `<br><span class="note-small">${esc(L("size_ref")(p.ref))}</span>` : "")).join("<br>");
   const algo = `<div class="card dcard kvgrid">
