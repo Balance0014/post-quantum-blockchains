@@ -612,10 +612,17 @@ def words(text):
 
 
 def basis_source(c, projects, sources):
-    """The one source the opening answer cites. A listed project cites its strongest pinned primary source (code before
-    docs). Other chains cite the primary (else official) milestone of a type that supports the stage whose name shares the
-    most words with the stage basis, newest first on ties; else the closest graded milestone, else the first source.
-    Node endpoints are skipped: the chain page shows those readings in its network panel."""
+    """The one source the opening answer cites. 12-03: a chain names it with basis_cite, a source whose "supports" line
+    says what in it backs the sentence (every chain at stage 2 or more must; scripts/validate.py checks it, and the build
+    stops without it). A chain without one (stages 0 and 1, which cite where we looked) keeps the old choice: a listed
+    project's strongest pinned primary source (code before docs); else the primary (else official) milestone of a type
+    that supports the stage whose name shares the most words with the stage basis, newest first on ties; else the
+    closest graded milestone, else the first source. Node endpoints are skipped: the chain page shows those readings in
+    its network panel."""
+    if c.get('basis_cite'):
+        return c['basis_cite']['url']
+    if c['stage'] >= 2:
+        sys.exit(f"data/chains.json: {c['id']} is at stage {c['stage']} but names no basis_cite (the source whose supports line backs its stage sentence)")
     p = projects.get(c.get('projects_id')) if c.get('projects_id') else None
     ranked = [sources[sid] for sid in (p or {}).get('sources', []) if sources[sid]['source_type'] in SOURCE_ORDER]
     if ranked:

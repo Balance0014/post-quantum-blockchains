@@ -456,7 +456,7 @@
    "basis": "fetched",
    "checked_at": "2026-12-02",
    "total_supply_coingecko": 156983252859.06805,
-   "disagreement": "Code has MAX_MONEY of 100B DOGE, but it is only a per-output sanity limit (actual supply already exceeds it per CoinGecko ~157B); the block subsidy code labels the 10,000 DOGE reward \"Constant inflation\".",
+   "disagreement": "Code has MAX_MONEY of 10,000,000,000 * COIN (10 billion DOGE; its comment says 100B), but it only limits each output and each transaction's total output (actual supply already exceeds it per CoinGecko ~157B); the block subsidy code labels the 10,000 DOGE reward \"Constant inflation\".",
    "name": "Dogecoin"
   },
   "monero": {
@@ -1376,7 +1376,22 @@
      "quote": "The TON Blockchain uses a Proof-of-Stake (PoS) approach for generating new blocks in the shardchains and the masterchain."
     },
     {
+     "field": "consensus",
+     "url": "https://docs.ton.org/llms/foundations/consensus/catchain-overview/content.md",
+     "quote": "This page describes the legacy Catchain 1.0 consensus protocol. For the modern consensus version, read the whitepaper"
+    },
+    {
+     "field": "consensus",
+     "url": "https://docs.ton.org/llms/foundations/whitepapers/simplex/content.md",
+     "quote": "is a leader-based consensus protocol"
+    },
+    {
      "field": "supply_cap",
+     "url": "https://docs.ton.org/llms/foundations/whitepapers/ton/content.md",
+     "quote": "This supply will increase very slowly, as rewards to validators for mining new masterchain and shardchain blocks accumulate."
+    },
+    {
+     "field": "issuance",
      "url": "https://docs.ton.org/llms/foundations/whitepapers/ton/content.md",
      "quote": "This supply will increase very slowly, as rewards to validators for mining new masterchain and shardchain blocks accumulate."
     },

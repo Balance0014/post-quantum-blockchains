@@ -299,7 +299,8 @@
      "url": "https://blockstream.info/api"
     },
     "block_interval_s": 600,
-    "block_interval_source": "https://github.com/bitcoin/bitcoin/blob/master/src/kernel/chainparams.cpp"
+    "block_interval_source": "https://github.com/bitcoin/bitcoin/blob/master/src/kernel/chainparams.cpp",
+    "view_url": "https://blockstream.info/"
    },
    "code": {
     "repo": "bitcoin/bitcoin"
@@ -354,7 +355,11 @@
      "label": "Bitcoin Core pull request #33163 (BIP-360 implementation), closed without merge",
      "url": "https://github.com/bitcoin/bitcoin/pull/33163"
     }
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://github.com/bitcoin/bips/blob/e7263a4cfe500c89e4269889244606953691ca33/bip-0360.mediawiki",
+    "supports": "BIP-360 as merged (Draft): a new P2MR output type without a key path; it adds no post-quantum signature."
+   }
   },
   {
    "id": "ethereum",
@@ -439,7 +444,7 @@
       "en": "Draft",
       "zh": "草案"
      },
-     "source_url": "https://eips.ethereum.org/EIPS/eip-8052",
+     "source_url": "https://github.com/ethereum/EIPs/blob/f06ef587294d2b9ccef76f79e76d93bf374f0732/EIPS/eip-8052.md",
      "verified": true
     },
     {
@@ -452,7 +457,7 @@
       "en": "Draft",
       "zh": "草案"
      },
-     "source_url": "https://eips.ethereum.org/EIPS/eip-8051",
+     "source_url": "https://github.com/ethereum/EIPs/blob/108c8f7fb89a448afd63b45a862dbe7b6a6fe24a/EIPS/eip-8051.md",
      "verified": true
     },
     {
@@ -735,7 +740,8 @@
      "url": "https://ethereum-rpc.publicnode.com"
     },
     "block_interval_s": 12,
-    "block_interval_source": "https://ethereum.org/en/developers/docs/blocks/"
+    "block_interval_source": "https://ethereum.org/en/developers/docs/blocks/",
+    "view_url": "https://etherscan.io/blocks"
    },
    "code": {
     "repo": "ethereum/go-ethereum"
@@ -794,8 +800,28 @@
     {
      "label": "Ethereum Foundation post-quantum roadmap hub: fork milestones with no dates per fork; about ten client teams build post-quantum consensus clients from leanSpec (validator signatures, not holder accounts)",
      "url": "https://pq.ethereum.org/"
+    },
+    {
+     "label": "EIP-8051 as merged (Draft), pinned to merge commit 108c8f7",
+     "url": "https://github.com/ethereum/EIPs/blob/108c8f7fb89a448afd63b45a862dbe7b6a6fe24a/EIPS/eip-8051.md"
+    },
+    {
+     "label": "EIP-8052 as merged (Draft), pinned to merge commit f06ef58",
+     "url": "https://github.com/ethereum/EIPs/blob/f06ef587294d2b9ccef76f79e76d93bf374f0732/EIPS/eip-8052.md"
+    },
+    {
+     "label": "EIP-8051 on eips.ethereum.org",
+     "url": "https://eips.ethereum.org/EIPS/eip-8051"
+    },
+    {
+     "label": "EIP-8052 on eips.ethereum.org",
+     "url": "https://eips.ethereum.org/EIPS/eip-8052"
     }
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://github.com/ethereum/EIPs/blob/108c8f7fb89a448afd63b45a862dbe7b6a6fe24a/EIPS/eip-8051.md",
+    "supports": "EIP-8051 file as merged into the EIPs repository: status Draft, a precompile for ML-DSA signature verification (EIP-8052, for Falcon-512, is cited beside it)."
+   }
   },
   {
    "id": "bnb-chain",
@@ -824,15 +850,15 @@
    "layer": "L1",
    "coingecko_id": "binancecoin",
    "mcap_rank": 4,
-   "stage": 1,
-   "stage_label": "Research",
+   "stage": 2,
+   "stage_label": "Proposal",
    "stage_basis": {
-    "en": "BNB Chain has published a migration study, but its post-quantum proposals BEP-713 and BEP-736 are still open pull requests, and nothing is merged.",
-    "zh": "BNB Chain 发布了迁移研究，抗量子提案 BEP-713 和 BEP-736 仍是未合并的拉取请求。"
+    "en": "BEP-736, adding ML-DSA-44 and SLH-DSA verification precompiles, was merged as a Draft on 2026-12-03, but no post-quantum feature is on BSC testnet or mainnet yet.",
+    "zh": "BEP-736（ML-DSA-44 和 SLH-DSA 验签预编译）于 2026-12-03 以草案状态合并进 BEPs 库；但 BSC 的测试网和主网上都还没有抗量子功能。"
    },
    "algo": {
-    "en": "ML-DSA-44, SLH-DSA (open proposal)",
-    "zh": "ML-DSA-44、SLH-DSA（提案未合并）"
+    "en": "ML-DSA-44, SLH-DSA (BEP-736 merged as Draft; not deployed)",
+    "zh": "ML-DSA-44、SLH-DSA（BEP-736 已合并为草案，未部署）"
    },
    "algo_chips": [
     "fips204",
@@ -847,13 +873,14 @@
     "zh": "协议层没有抗量子选项。"
    },
    "note": {
-    "en": "The BNB Chain migration study does not say whether its tests ran on a private testbed or a public network, and no post-quantum feature is on BSC testnet or mainnet. BEP-575, 707, 708, 713, 726 and 736 are all open pull requests or Drafts in bnb-chain/BEPs; none is merged.",
-    "zh": "BNB Chain 的迁移研究没有说明测试是在私有环境还是公开网络上进行；BSC 的测试网和主网上都没有抗量子功能。BEP-575、707、708、713、726 和 736 在 bnb-chain/BEPs 中都是未合并的拉取请求或草案。"
+    "en": "The BNB Chain migration study does not say whether its tests ran on a private testbed or a public network, and no post-quantum feature is on BSC testnet or mainnet. BEP-736 is merged as a Draft; BEP-575, 707, 708, 713 and 726 are still open pull requests in bnb-chain/BEPs.",
+    "zh": "BNB Chain 的迁移研究没有说明测试是在私有环境还是公开网络上进行；BSC 的测试网和主网上都没有抗量子功能。BEP-736 已以草案合并；BEP-575、707、708、713、726 在 bnb-chain/BEPs 中仍是未合并的拉取请求。"
    },
    "latest_step": {
-    "date": "2026-11-13",
-    "text": "BEP-736 (ML-DSA-44 and SLH-DSA verification precompiles) opened as a pull request. The migration roadmap BEP-713 is still unmerged.",
-    "zh": "BEP-736（ML-DSA-44 和 SLH-DSA 验签预编译）已提交，尚未合并；迁移路线图 BEP-713 也未合并。"
+    "date": "2026-12-03",
+    "text": "BEP-736 (ML-DSA-44 and SLH-DSA verification precompiles) was merged into the BEPs repository as a Draft. The migration roadmap BEP-713 is still unmerged.",
+    "zh": "BEP-736（ML-DSA-44 和 SLH-DSA 验签预编译）已以草案状态合并进 BEPs 库；迁移路线图 BEP-713 仍未合并。",
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -885,24 +912,26 @@
      "progress": false
     },
     {
-     "date": "2026-11-13",
+     "date": "2026-12-03",
      "type": "proposal",
      "grade": "primary",
      "name": "BEP-736 Post-Quantum Signature Verification Precompiles",
      "zh": "BEP-736 抗量子签名验证预编译",
      "status": {
-      "en": "Open pull request, not merged",
-      "zh": "PR 尚未合并"
+      "en": "Draft (merged into the BEPs repository on 2026-12-03)",
+      "zh": "草案（2026-12-03 已合并进 BEPs 库）"
      },
-     "source_url": "https://github.com/bnb-chain/BEPs/pull/736",
-     "verified": true
+     "source_url": "https://github.com/bnb-chain/BEPs/blob/49c3369326be966d988cdd63801e858f45c3bacb/BEPs/BEP-736.md",
+     "verified": true,
+     "checked": false
     }
    ],
    "unverified": [],
    "sources": [
     "https://www.bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report",
     "https://github.com/bnb-chain/BEPs/pull/713",
-    "https://github.com/bnb-chain/BEPs/pull/736"
+    "https://github.com/bnb-chain/BEPs/pull/736",
+    "https://github.com/bnb-chain/BEPs/blob/49c3369326be966d988cdd63801e858f45c3bacb/BEPs/BEP-736.md"
    ],
    "network": {
     "probe": {
@@ -910,7 +939,8 @@
      "url": "https://bsc-dataseed.bnbchain.org"
     },
     "block_interval_s": null,
-    "block_interval_source": null
+    "block_interval_source": null,
+    "view_url": "https://bscscan.com/blocks"
    },
    "code": {
     "repo": "bnb-chain/bsc"
@@ -923,13 +953,14 @@
      "label": "BEP-713 PR"
     },
     {
+     "type": "file",
      "repo": "bnb-chain/BEPs",
-     "number": 736,
-     "type": "pr",
-     "label": "BEP-736 PR"
+     "path": "BEPs/BEP-736.md",
+     "pattern": "^\\s*Status:\\s*(.+)$",
+     "label": "BEP-736"
     }
    ],
-   "last_reviewed": "2026-11-27",
+   "last_reviewed": "2026-12-03",
    "x_talk": [
     {
      "date": "2026-05-15",
@@ -955,7 +986,25 @@
      "date": "2026-05-11",
      "url": "https://github.com/bnb-chain/bsc/pull/3660"
     }
-   ]
+   ],
+   "extra_sources": [
+    {
+     "label": "BEP-736 pull request #736 (merged 2026-12-03 08:15:30 UTC, merge commit 49c3369)",
+     "url": "https://github.com/bnb-chain/BEPs/pull/736"
+    }
+   ],
+   "basis_cite": {
+    "url": "https://github.com/bnb-chain/BEPs/blob/49c3369326be966d988cdd63801e858f45c3bacb/BEPs/BEP-736.md",
+    "supports": "BEP-736 file as merged: Status: Draft, Type: Standards; it adds precompiles for ML-DSA-44 and SLH-DSA-SHA2-128s signature verification."
+   },
+   "migration": {
+    "value": "planned",
+    "en": "BEP-713, a four-phase post-quantum migration roadmap for BSC, is still an open pull request; no activation date is set.",
+    "zh": "BEP-713（BSC 抗量子迁移路线图，分四个阶段）仍是未合并的拉取请求，还没有定启用日期。",
+    "source_url": "https://github.com/bnb-chain/BEPs/pull/713",
+    "grade": "primary",
+    "date": "2026-09-10"
+   }
   },
   {
    "id": "xrp-ledger",
@@ -1097,7 +1146,8 @@
      "url": "https://xrplcluster.com"
     },
     "block_interval_s": null,
-    "block_interval_source": null
+    "block_interval_source": null,
+    "view_url": "https://livenet.xrpl.org/"
    },
    "code": {
     "repo": "XRPLF/rippled"
@@ -1266,7 +1316,8 @@
      "url": "https://api.mainnet-beta.solana.com"
     },
     "block_interval_s": null,
-    "block_interval_source": null
+    "block_interval_source": null,
+    "view_url": "https://explorer.solana.com/"
    },
    "code": {
     "repo": "anza-xyz/agave"
@@ -1508,7 +1559,8 @@
      "url": "https://api.trongrid.io"
     },
     "block_interval_s": 3,
-    "block_interval_source": "https://github.com/tronprotocol/java-tron/blob/b33eed89a6a424c498d4fb1b03ca2c86eddf4840/common/src/main/java/org/tron/core/config/Parameter.java#L70"
+    "block_interval_source": "https://github.com/tronprotocol/java-tron/blob/b33eed89a6a424c498d4fb1b03ca2c86eddf4840/common/src/main/java/org/tron/core/config/Parameter.java#L70",
+    "view_url": "https://tronscan.org/#/blockchain/blocks"
    },
    "code": {
     "repo": "tronprotocol/java-tron"
@@ -1539,7 +1591,11 @@
    },
    "searched": [
     "Nile public node, read 2026-12-02: POST https://nile.trongrid.io/wallet/getproposalbyid {\"id\":20628} returns state APPROVED, parameters [{key: 1000, value: 1}], 28 approvals, created 2026-07-02 03:36 UTC; POST https://nile.trongrid.io/wallet/getchainparameters returns getAllowFnDsa512 = 1 and no value for getAllowMlDsa44"
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://github.com/tronprotocol/tips/issues/899",
+    "supports": "Nile code: parameter 1000 (ALLOW_FN_DSA_512), which committee proposal 20628 set to 1, switching Falcon-512 on in the Nile testnet."
+   }
   },
   {
    "id": "hyperliquid",
@@ -1607,7 +1663,8 @@
      "url": "https://rpc.hyperliquid.xyz/evm"
     },
     "block_interval_s": null,
-    "block_interval_source": null
+    "block_interval_source": null,
+    "view_url": "https://hyperevmscan.io/"
    },
    "code": {
     "note": {
@@ -1848,7 +1905,8 @@
      "url": "https://api.blockchair.com/zcash/stats"
     },
     "block_interval_s": 75,
-    "block_interval_source": "https://zips.z.cash/zip-0208"
+    "block_interval_source": "https://zips.z.cash/zip-0208",
+    "view_url": "https://blockchair.com/zcash"
    },
    "code": {
     "repo": "ZcashFoundation/zebra"
@@ -1865,6 +1923,10 @@
    "status_note": {
     "en": "Recoverability live on mainnet; no post-quantum signature",
     "zh": "可恢复性已在主网上线；没有抗量子签名"
+   },
+   "basis_cite": {
+    "url": "https://github.com/zcash/zips/blob/13b8af0ef39562f030c1f3c258bf6a604c97273d/zips/zip-2005.md",
+    "supports": "ZIP 2005 Ironwood Quantum Recoverability; it says it does not by itself make the protocol secure against quantum adversaries."
    }
   },
   {
@@ -1981,12 +2043,17 @@
      "url": "https://api.blockchair.com/dogecoin/stats"
     },
     "block_interval_s": 60,
-    "block_interval_source": "https://github.com/dogecoin/dogecoin/blob/master/src/chainparams.cpp"
+    "block_interval_source": "https://github.com/dogecoin/dogecoin/blob/master/src/chainparams.cpp",
+    "view_url": "https://dogechain.info/"
    },
    "code": {
     "repo": "dogecoin/dogecoin"
    },
-   "last_reviewed": "2026-11-27"
+   "last_reviewed": "2026-11-27",
+   "basis_cite": {
+    "url": "https://github.com/dogecoinfoundation/libdogecoin/pull/288",
+    "supports": "libdogecoin PR #288: liboqs-based Falcon-512 and Dilithium2 support in the library layer."
+   }
   },
   {
    "id": "monero",
@@ -2073,7 +2140,8 @@
      "time_fmt": "s"
     },
     "block_interval_s": 120,
-    "block_interval_source": "https://github.com/monero-project/monero/blob/master/src/cryptonote_config.h"
+    "block_interval_source": "https://github.com/monero-project/monero/blob/master/src/cryptonote_config.h",
+    "view_url": "https://xmrchain.net/"
    },
    "code": {
     "repo": "monero-project/monero"
@@ -2240,7 +2308,8 @@
      "time_fmt": "s"
     },
     "block_interval_s": 66,
-    "block_interval_source": "https://explorer.nexus.io/api/v1/mainnet/ledger/list/blocks?limit=100&verbose=summary (average of the last 100 blocks, 2026-11-27)"
+    "block_interval_source": "https://explorer.nexus.io/api/v1/mainnet/ledger/list/blocks?limit=100&verbose=summary (average of the last 100 blocks, 2026-11-27)",
+    "view_url": "https://explorer.nexus.io/"
    },
    "code": {
     "repo": "Nexusoft/LLL-TAO",
@@ -2287,7 +2356,11 @@
      "source_url": "https://github.com/Nexusoft/LLL-TAO/blob/1185145534a20ed4d2288e4513c505f271be536d/src/TAO/Ledger/include/enum.h#L211-L215",
      "nothing_found": false
     }
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://github.com/Nexusoft/LLL-TAO/blob/8af9c3387244b4d396c0e00ee81cea78bb9c0177/src/TAO/Ledger/transaction.cpp",
+    "supports": "Transaction code: Falcon or Brainpool verification and signature-chain handling."
+   }
   },
   {
    "id": "starknet",
@@ -2486,7 +2559,8 @@
      "url": "https://starknet-rpc.publicnode.com"
     },
     "block_interval_s": null,
-    "block_interval_source": null
+    "block_interval_source": null,
+    "view_url": "https://voyager.online/"
    },
    "code": {
     "repo": "NethermindEth/juno",
@@ -2529,6 +2603,10 @@
     },
     "source_url": "https://voyager.online/class/0x37c7626b50ba517835c9556b53bce57cb6633704bb702f8c2f13a44cf151d5",
     "grade": "primary"
+   },
+   "basis_cite": {
+    "url": "https://github.com/OpenZeppelin/cairo-contracts/releases/tag/v4.1.0-rc.0",
+    "supports": "Voyager page of a Falcon-512 account class declared on Starknet mainnet."
    }
   },
   {
@@ -2777,7 +2855,8 @@
      "url": "https://mainnet-api.algonode.cloud"
     },
     "block_interval_s": null,
-    "block_interval_source": null
+    "block_interval_source": null,
+    "view_url": "https://lora.algokit.io/mainnet"
    },
    "code": {
     "repo": "algorand/go-algorand"
@@ -2807,6 +2886,10 @@
    "pq_tool": {
     "name": "algokey pq",
     "url": "https://github.com/algorand/go-algorand/releases/tag/v5.0.0-stable"
+   },
+   "basis_cite": {
+    "url": "https://github.com/algorand/go-algorand/blob/da5946a14568c0cbaa2c9daf4241882de12f3c16/config/consensus.go#L1542",
+    "supports": "Mainnet block 64,318,659, where mainnet moves to consensus version 42, which enables Falcon-1024 accounts."
    }
   },
   {
@@ -2901,7 +2984,8 @@
      "url": "https://mainnet.ckb.dev/rpc"
     },
     "block_interval_s": null,
-    "block_interval_source": null
+    "block_interval_source": null,
+    "view_url": "https://explorer.nervos.org/"
    },
    "code": {
     "repo": "nervosnetwork/ckb"
@@ -2932,8 +3016,16 @@
     {
      "label": "ScaleBit final audit report of the quantum-resistant lock script (cover date 21 Nov 2025)",
      "url": "https://scalebit.xyz/reports/20251216-Quantum-Resistant-Lock-Script-Final-Audit-Report.pdf"
+    },
+    {
+     "label": "Deployment transaction on the CKB explorer: block 18,363,853, 2026-01-13 00:58:43 UTC",
+     "url": "https://explorer.nervos.org/transaction/0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a"
     }
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://github.com/nervosnetwork/quantum-resistant-lock-script/tree/082c0a19ce4e0b2c0b00f7b46f423f59a30afc71",
+    "supports": "Lock script repository: the SPHINCS+ implementation and its mainnet deployment parameters."
+   }
   },
   {
    "id": "raqcoin",
@@ -3032,7 +3124,8 @@
      "time_fmt": "s"
     },
     "block_interval_s": 600,
-    "block_interval_source": "https://github.com/abcmint/abcmint/blob/master/src/miner.cpp#L1319"
+    "block_interval_source": "https://github.com/abcmint/abcmint/blob/master/src/miner.cpp#L1319",
+    "view_url": "https://abcscan.io/"
    },
    "code": {
     "repo": "RAQ-coin/Raqcoin",
@@ -3107,7 +3200,11 @@
    ],
    "sources": [
     "https://github.com/abcmint/abcmint/blob/50594f47b04b1f0119804eafda9fc9d58ad712cb/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L179"
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/doc/MakeNewKey_Parameters_Guide.md",
+    "supports": "Key parameter guide: Rainbow Compressed SL1 (configuration 274) is the default, with optional UOV configurations."
+   }
   },
   {
    "id": "mochimo",
@@ -3194,7 +3291,8 @@
      "time_fmt": "ms"
     },
     "block_interval_s": 60,
-    "block_interval_source": "https://api.mochimo.org/network/status (average of the last 200 blocks, 2026-11-27)"
+    "block_interval_source": "https://api.mochimo.org/network/status (average of the last 200 blocks, 2026-11-27)",
+    "view_url": "https://mochimo.org/explorer/"
    },
    "code": {
     "repo": "mochimodev/mochimo"
@@ -3246,7 +3344,11 @@
      "label": "tx.c: transactions verified with WOTS+",
      "url": "https://github.com/mochimodev/mochimo/blob/bbbaceabe5c21b5d8a094cf34c050d28e4ae93f4/src/tx.c#L653"
     }
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://github.com/mochimodev/mochimo/tree/bbbaceabe5c21b5d8a094cf34c050d28e4ae93f4",
+    "supports": "Pinned node implementation, which signs transfers with WOTS+ one-time signatures."
+   }
   },
   {
    "id": "qrl",
@@ -3583,7 +3685,8 @@
     },
     "block_interval_s": 60,
     "block_interval_source": "https://explorer.theqrl.org/api/status",
-    "source_kind": "project"
+    "source_kind": "project",
+    "view_url": "https://explorer.theqrl.org/"
    },
    "code": {
     "repo": "theQRL/QRL",
@@ -3642,7 +3745,11 @@
      "source_url": "https://explorer.theqrl.org/block/4442254",
      "nothing_found": false
     }
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://github.com/theQRL/QRL/blob/a98af67d8d525e4ae102f77dc41c0ec0fb66db80/src/qrl/crypto/xmss.py",
+    "supports": "XMSS implementation used by QRL 1.x accounts, with its hash choices."
+   }
   },
   {
    "id": "tidecoin",
@@ -3796,7 +3903,8 @@
      "time_fmt": "s"
     },
     "block_interval_s": 66,
-    "block_interval_source": "https://explorer.tidecoin.org (average of the last 200 blocks, 2026-11-27)"
+    "block_interval_source": "https://explorer.tidecoin.org (average of the last 200 blocks, 2026-11-27)",
+    "view_url": "https://explorer.tidecoin.org/"
    },
    "code": {
     "repo": "tidecoin/tidecoin"
@@ -3820,6 +3928,10 @@
    "algo_note": {
     "en": "Falcon-512 active; Falcon-1024 and ML-DSA exist in upgrade code. Multiple schemes are implemented behind an activation gate.",
     "zh": "Falcon-512 已启用；Falcon-1024 和 ML-DSA 在升级代码中。多种方案已实现，但需达到激活条件才会启用。"
+   },
+   "basis_cite": {
+    "url": "https://github.com/tidecoin/tidecoin/blob/7d653be5d24e73b49d101578afb33d8d7a889c1d/README.md",
+    "supports": "README table: \"Signatures (active since genesis) | Falcon-512\"."
    }
   },
   {
@@ -3968,7 +4080,8 @@
      "time_fmt": "s"
     },
     "block_interval_s": 253,
-    "block_interval_source": "https://api.pqabelian.io/v2/summary (avgBlockTimeLast1k, 2026-11-27)"
+    "block_interval_source": "https://api.pqabelian.io/v2/summary (avgBlockTimeLast1k, 2026-11-27)",
+    "view_url": "https://explorer.pqabelian.io/"
    },
    "code": {
     "repo": "pqabelian/abec"
@@ -3995,6 +4108,16 @@
    },
    "sources": [
     "https://api.pqabelian.io/v2/block/detail?height=300000"
+   ],
+   "basis_cite": {
+    "url": "https://github.com/pqabelian/abec/blob/35799bed12f326b10df8227aa93646c563d79cb7/abecryptox/abecrypto.go#L256-L286",
+    "supports": "TransferTxVerify: each transfer is verified with PQRingCT or PQRingCTX, chosen by its crypto scheme version."
+   },
+   "extra_sources": [
+    {
+     "label": "Transfer verification: PQRingCT or PQRingCTX by scheme version (abecryptox/abecrypto.go)",
+     "url": "https://github.com/pqabelian/abec/blob/35799bed12f326b10df8227aa93646c563d79cb7/abecryptox/abecrypto.go#L256-L286"
+    }
    ]
   },
   {
@@ -4030,8 +4153,8 @@
     "zh": "新钱包默认是 Dilithium 钱包，节点提供的所有签名选项都是抗量子的。"
    },
    "note": {
-    "en": "Scope is native CF-20 assets, not ERC-20/BEP-20 tokens. Picnic is a historical/deprecated route, not a current wallet option in this release. Shipovnik: a verifier flaw that Fireblocks published for Shipovnik (its write-up does not name Cellframe) is still in the dap-sdk code, but the build files suggest current nodes do not compile Shipovnik in. There is no public block API, scan.cellframe.net timed out on 2026-11-27, and the mainnet date rests on the project's own Telegram post.",
-    "zh": "范围限于原生 CF-20 资产，不含 ERC-20/BEP-20 代币。Shipovnik：Fireblocks 公布的 Shipovnik 验签漏洞（文章没有点名 Cellframe）仍在 dap-sdk 代码中，但从构建文件看，当前节点没有编译 Shipovnik。没有公开的出块接口，2026-11-27 访问 scan.cellframe.net 超时，主网日期只出自项目自己的 Telegram 帖子。"
+    "en": "Scope is native CF-20 assets, not ERC-20/BEP-20 tokens. Picnic is a historical/deprecated route, not a current wallet option in this release. Shipovnik: a verifier flaw that Fireblocks published for Shipovnik (its write-up does not name Cellframe) is still in the dap-sdk code, but the build files suggest current nodes do not compile Shipovnik in. scan.cellframe.net opened on 2026-12-03; the explorer API (api.explorer.cellframe.net) answers, but its newest block timestamp is from 2026-12-02, so we have not confirmed recent blocks. The mainnet date rests on the project's own Telegram post.",
+    "zh": "范围限于原生 CF-20 资产，不含 ERC-20/BEP-20 代币。Shipovnik：Fireblocks 公布的 Shipovnik 验签漏洞（文章没有点名 Cellframe）仍在 dap-sdk 代码中，但从构建文件看，当前节点没有编译 Shipovnik。2026-12-03 可以打开 scan.cellframe.net；浏览器的 API（api.explorer.cellframe.net）也能访问，但它给出的最新区块时间停在 2026-12-02，所以没有确认近期区块。主网日期只出自项目自己的 Telegram 帖子。"
    },
    "latest_step": {
     "date": "2023-07-13",
@@ -4056,8 +4179,8 @@
       "zh": "Cellframe 主网今天仍在出块"
      },
      "reason": {
-      "en": "scan.cellframe.net and cellframe.net did not open from our checker on 2026-11-27; the code repositories were updated on 2026-11-26.",
-      "zh": "2026-11-27 我们的核查环境打不开 scan.cellframe.net 和 cellframe.net；代码仓库 2026-11-26 仍有更新。"
+      "en": "scan.cellframe.net opened on 2026-12-03; the explorer API (api.explorer.cellframe.net) answers, but its newest block timestamp is from 2026-12-02, so we have not confirmed recent blocks.",
+      "zh": "2026-12-03 可以打开 scan.cellframe.net；浏览器的 API（api.explorer.cellframe.net）也能访问，但它给出的最新区块时间停在 2026-12-02，所以没有确认近期区块。"
      },
      "url": "https://github.com/demlabs-cellframe/cellframe-node"
     }
@@ -4138,7 +4261,11 @@
    "sources": [
     "https://cellframe.net/blog/ama-with-ceo-dmitry-gerasimov-july-13-2023/",
     "https://www.fireblocks.com/blog/shipovnik-signature-forgery-discovered"
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://github.com/demlabs-cellframe/cellframe-sdk/blob/efec97eb18b84b4f2705ffe253f35ccb7ac9a015/modules/net/dap_chain_node_cli_cmd.c#L2396-L2401",
+    "supports": "wallet new: when no signature type is given, the node uses SIG_TYPE_DILITHIUM."
+   }
   },
   {
    "id": "quantumcoin",
@@ -4286,7 +4413,8 @@
      "url": "https://public.rpc.quantumcoinapi.com"
     },
     "block_interval_s": null,
-    "block_interval_source": null
+    "block_interval_source": null,
+    "view_url": "https://quantumscan.com/"
    },
    "code": {
     "repo": "quantumcoinproject/quantum-coin-go"
@@ -4326,7 +4454,11 @@
    },
    "sources": [
     "https://github.com/quantumcoinproject/quantum-coin-go/releases/tag/test-v2.0.85"
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://github.com/quantumcoinproject/quantum-coin-go/blob/a8952bb87e4d0bfe3c8d550662d0bcbbc40c2abd/crypto/cryptobase/cryptobase.go",
+    "supports": "Signing modes: the hybrid Ed25519 + ML-DSA signature with an embedded SLH-DSA key, and the conditions that switch modes."
+   }
   },
   {
    "id": "neptune-cash",
@@ -4463,7 +4595,11 @@
     "https://neptune.cash/articles/inflation-bug-discovered",
     "https://github.com/Neptune-Crypto/neptune-core/commit/8b155690e8a1d4e29b29e073f6dc6726ed565f1e",
     "https://neptune.cash/articles/critical-vulnerability-disclosure"
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://github.com/Neptune-Crypto/neptune-core/blob/db304e79eb722b1c5654c9854360701af10f3749/neptune-consensus/src/transaction/lock_script.rs",
+    "supports": "Lock script code: how spends are unlocked, at the reviewed revision."
+   }
   },
   {
    "id": "quantus",
@@ -4630,7 +4766,8 @@
      "time_fmt": "iso"
     },
     "block_interval_s": null,
-    "block_interval_source": null
+    "block_interval_source": null,
+    "view_url": "https://explorer.quantus.com/"
    },
    "code": {
     "repo": "Quantus-Network/chain"
@@ -4644,6 +4781,10 @@
     {
      "label": "quantus-cli: command-line wallet default scheme",
      "url": "https://github.com/Quantus-Network/quantus-cli/blob/702c4ff7843adae36cb647580282212d6913f52b/src/wallet/keystore.rs#L40-L43"
+    },
+    {
+     "label": "Mainnet runtime signature types",
+     "url": "https://github.com/Quantus-Network/chain/blob/75fe2ccc8a77f93a016259b9e8772cb386cb23ee/primitives/dilithium-crypto/src/types.rs#L71-L74"
     }
    ],
    "migration": {
@@ -4666,6 +4807,10 @@
    "algo_note": {
     "en": "ML-DSA-87 and ML-DSA-65 transaction signing. Parameter-set selection within ML-DSA.",
     "zh": "交易使用 ML-DSA-87 和 ML-DSA-65 签名。可在 ML-DSA 的参数集之间选择。"
+   },
+   "basis_cite": {
+    "url": "https://github.com/Quantus-Network/chain/blob/75fe2ccc8a77f93a016259b9e8772cb386cb23ee/primitives/dilithium-crypto/src/types.rs#L71-L74",
+    "supports": "Mainnet runtime signature types from the launch tag: Dilithium87 and Dilithium65 (ML-DSA-87 and ML-DSA-65)."
    }
   },
   {
@@ -4752,7 +4897,8 @@
     },
     "block_interval_s": 296,
     "block_interval_source": "https://superknet.com/api/blocktimes.csv (average of the last 288 blocks, 2026-11-27)",
-    "source_kind": "project"
+    "source_kind": "project",
+    "view_url": "https://superknet.com/"
    },
    "code": {
     "repo": "SystemThreat/xCoin"
@@ -4776,6 +4922,24 @@
    "algo_note": {
     "en": "ML-DSA-65 primary signing; SLH-DSA-SHA2-128s fallback leaves. Cross-family fallback requires committing to the alternative spending leaf in advance.",
     "zh": "主签名为 ML-DSA-65，备用分支为 SLH-DSA-SHA2-128s。跨签名族的备用路径需要事先承诺对应的支出分支。"
+   },
+   "extra_sources": [
+    {
+     "label": "Consensus rule: every output must be witness v3 post-quantum (or OP_RETURN); \"bad-txout-not-pq\" otherwise (code at 4e81e950)",
+     "url": "https://github.com/SystemThreat/xCoin/blob/4e81e950d73e273011594cb7a93babb601b3357b/src/consensus/tx_check.cpp#L37-L72"
+    },
+    {
+     "label": "Mainnet parameters: permitV2Outputs = false",
+     "url": "https://github.com/SystemThreat/xCoin/blob/4e81e950d73e273011594cb7a93babb601b3357b/src/kernel/chainparams.cpp#L257"
+    },
+    {
+     "label": "Witness v3 leaves: ML-DSA-65 (XCOIN_LEAF_PQ) and SLH-DSA-SHA2-128s (XCOIN_LEAF_SLH)",
+     "url": "https://github.com/SystemThreat/xCoin/blob/4e81e950d73e273011594cb7a93babb601b3357b/src/script/interpreter.h#L221-L222"
+    }
+   ],
+   "basis_cite": {
+    "url": "https://github.com/SystemThreat/xCoin/blob/4e81e950d73e273011594cb7a93babb601b3357b/src/consensus/tx_check.cpp#L37-L72",
+    "supports": "Consensus rule at 4e81e950: every output must be witness v3 post-quantum (ML-DSA-65 leaf, SLH-DSA fallback leaf) or OP_RETURN; mainnet permits no v2 outputs."
    }
   },
   {
@@ -4867,7 +5031,8 @@
     },
     "block_interval_s": 670,
     "block_interval_source": "https://qtc.events/blocks (average of the last 50 blocks, 2026-11-27)",
-    "source_kind": "project"
+    "source_kind": "project",
+    "view_url": "https://qtc.events/blocks"
    },
    "code": {
     "repo": "qtcchain/qtc"
@@ -4910,7 +5075,11 @@
    ],
    "sources": [
     "https://qtc.events/block/8f7632ddba14a8f941281880aa7bb0953f7cbaecb7468a91f2d48b009f985459"
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://github.com/qtcchain/qtc/blob/5adbc7d5c2ac252804fd3c61fce3b9bbc3ad9c24/doc/qtc-pqc-spec.md",
+    "supports": "Signature spec: \"Active primary signature algorithm: ML-DSA-44\", with SLH-DSA reserved as the fallback."
+   }
   },
   {
    "id": "soqucoin",
@@ -5033,7 +5202,8 @@
      "time_fmt": "s"
     },
     "block_interval_s": 61,
-    "block_interval_source": "https://explorer.soqu.org (average of the last 200 blocks, 2026-11-27)"
+    "block_interval_source": "https://explorer.soqu.org (average of the last 200 blocks, 2026-11-27)",
+    "view_url": "https://explorer.soqu.org/"
    },
    "code": {
     "repo": "soqucoin/soqucoin"
@@ -5069,7 +5239,11 @@
      "label": "ECDSA_ELIMINATION.md: all transaction signing uses ML-DSA-44",
      "url": "https://github.com/soqucoin/soqucoin/blob/019f5ab3af10d49a3e1f386516fb821f54cd8b20/doc/ECDSA_ELIMINATION.md#L49"
     }
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://github.com/soqucoin/soqucoin/blob/019f5ab3af10d49a3e1f386516fb821f54cd8b20/doc/ECDSA_ELIMINATION.md#L49",
+    "supports": "\"All transaction signing in Soqucoin uses Dilithium (ML-DSA-44) exclusively\"."
+   }
   },
   {
    "id": "qanplatform",
@@ -5138,7 +5312,8 @@
      "url": "https://rpc-testnet.qanplatform.com"
     },
     "block_interval_s": null,
-    "block_interval_source": null
+    "block_interval_source": null,
+    "view_url": "https://rpc-testnet.qanplatform.com"
    },
    "code": {
     "note": {
@@ -5171,7 +5346,11 @@
      "source_url": "https://testnet.qanscan.com/block/4148845",
      "nothing_found": false
     }
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://github.com/QANplatform/docs/blob/86e989de7ddee89ae737a5d191f7f806ba6c8e1a/testnet/setup/qan-xlink/desktop-app.md",
+    "supports": "XLINK documentation: ML-DSA-65 paired with secp256k1 on the public testnet."
+   }
   },
   {
    "id": "bitcoin-cash",
@@ -5335,7 +5514,8 @@
      "url": "https://api.blockchair.com/bitcoin-cash/stats"
     },
     "block_interval_s": 600,
-    "block_interval_source": "https://github.com/bitcoin-cash-node/bitcoin-cash-node/blob/master/src/chainparams.cpp#L101"
+    "block_interval_source": "https://github.com/bitcoin-cash-node/bitcoin-cash-node/blob/master/src/chainparams.cpp#L101",
+    "view_url": "https://blockchair.com/bitcoin-cash"
    },
    "code": {
     "repo": "bitcoin-cash-node/bitcoin-cash-node",
@@ -5474,7 +5654,13 @@
      "url": "https://litecoinspace.org/api"
     },
     "block_interval_s": 150,
-    "block_interval_source": "https://github.com/litecoin-project/litecoin/blob/master/src/chainparams.cpp#L87"
+    "block_interval_source": "https://github.com/litecoin-project/litecoin/blob/master/src/chainparams.cpp#L87",
+    "view_url": "https://litecoinspace.org/",
+    "check": {
+     "preset": "blockchair",
+     "url": "https://api.blockchair.com/litecoin/stats",
+     "view_url": "https://blockchair.com/litecoin"
+    }
    },
    "code": {
     "repo": "litecoin-project/litecoin"
@@ -5655,7 +5841,8 @@
     },
     "block_interval_s": 12.2,
     "block_interval_source": "https://etc.blockscout.com/api/v2/stats",
-    "block_interval_note": "No fixed target block time is published; 12.2 s is Blockscout's average_block_time (12,232 ms) read on 2026-11-27."
+    "block_interval_note": "No fixed target block time is published; 12.2 s is Blockscout's average_block_time (12,232 ms) read on 2026-11-27.",
+    "view_url": "https://etc.blockscout.com/"
    },
    "code": {
     "repo": "etclabscore/core-geth",
@@ -5777,7 +5964,8 @@
      "url": "https://api.blockchair.com/dash/stats"
     },
     "block_interval_s": 150,
-    "block_interval_source": "https://github.com/dashpay/dash/blob/develop/src/kernel/chainparams.cpp#L213"
+    "block_interval_source": "https://github.com/dashpay/dash/blob/develop/src/kernel/chainparams.cpp#L213",
+    "view_url": "https://insight.dash.org/insight/"
    },
    "code": {
     "repo": "dashpay/dash",
@@ -5966,7 +6154,8 @@
     },
     "block_interval_s": 0.1,
     "block_interval_source": "https://github.com/kaspanet/kips/blob/master/kip-0014.md",
-    "probe_note": "Kaspa is a DAG with no single block height; the probe reports the DAA score of a current tip block."
+    "probe_note": "Kaspa is a DAG with no single block height; the probe reports the DAA score of a current tip block.",
+    "view_url": "https://explorer.kaspa.org/"
    },
    "code": {
     "repo": "kaspanet/rusty-kaspa"
@@ -6088,7 +6277,8 @@
      "height_fmt": "int"
     },
     "block_interval_s": 30,
-    "block_interval_source": "https://github.com/Beldex-Coin/beldex/blob/dev/src/cryptonote_config.h#L84"
+    "block_interval_source": "https://github.com/Beldex-Coin/beldex/blob/dev/src/cryptonote_config.h#L84",
+    "view_url": "https://explorer.beldex.io/"
    },
    "code": {
     "repo": "Beldex-Coin/beldex"
@@ -6158,11 +6348,12 @@
     "zh": "Input Output 在做抗量子研究，两份问题陈述（CPS-0027 和 CPS-0030）已合并，但还没有包含协议改动的 CIP 合并。"
    },
    "algo": {
-    "en": "None yet",
-    "zh": "暂无"
+    "en": "ML-DSA, SLH-DSA (open proposal CIP-0206; not merged)",
+    "zh": "ML-DSA、SLH-DSA（CIP-0206 提案未合并）"
    },
    "algo_chips": [
-    "none"
+    "fips204",
+    "fips205"
    ],
    "consensus": {
     "en": "Proof of Stake (PoS)",
@@ -6353,7 +6544,8 @@
     },
     "block_interval_s": 20,
     "block_interval_source": "https://book.play.dev.cardano.org/environments/mainnet/shelley-genesis.json",
-    "block_interval_note": "Average, not fixed: slotLength 1 s divided by activeSlotsCoeff 0.05."
+    "block_interval_note": "Average, not fixed: slotLength 1 s divided by activeSlotsCoeff 0.05.",
+    "view_url": "https://cexplorer.io/"
    },
    "code": {
     "repo": "IntersectMBO/cardano-node",
@@ -6401,8 +6593,8 @@
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "stage_basis": {
-    "en": "ML-DSA-65 keys have been live on mainnet since protocol version 85: any account can add one and sign transfers with it, while classical keys stay the default.",
-    "zh": "ML-DSA-65 密钥自协议版本 85 起已在主网启用：任何账户都可以添加并用它签名转账，默认仍是传统密钥。"
+    "en": "Since protocol version 86 (block 207,762,734, 2026-07-20), any account can add an ML-DSA-65 key and sign transfers with it, while classical keys stay the default.",
+    "zh": "自协议版本 86（2026-07-20，第 207,762,734 块）起，任何账户都可以添加 ML-DSA-65 密钥并用它签转账，传统密钥仍是默认。"
    },
    "pq_mainnet_since": {
     "date": "2026-07-20",
@@ -6520,7 +6712,7 @@
       "en": "Live",
       "zh": "已上线"
      },
-     "source_url": "https://github.com/near/nearcore/releases/tag/2.13.0",
+     "source_url": "https://explorer.near.org/blocks/6ozJyUy6ajdcSKtUSswL3mJU3NvyzP9ZPo8ufqTagNFt",
      "verified": true
     },
     {
@@ -6620,7 +6812,8 @@
      "url": "https://rpc.mainnet.near.org"
     },
     "block_interval_s": 0.6,
-    "block_interval_source": "https://github.com/near/nearcore/blob/master/nearcore/src/config.rs#L77"
+    "block_interval_source": "https://github.com/near/nearcore/blob/master/nearcore/src/config.rs#L77",
+    "view_url": "https://explorer.near.org/"
    },
    "code": {
     "repo": "near/nearcore",
@@ -6647,7 +6840,17 @@
    "pq_tool": {
     "name": "near-cli-rs",
     "url": "https://github.com/near/near-cli-rs/releases/tag/v0.28.0"
-   }
+   },
+   "basis_cite": {
+    "url": "https://explorer.near.org/blocks/6ozJyUy6ajdcSKtUSswL3mJU3NvyzP9ZPo8ufqTagNFt",
+    "supports": "Mainnet block 207,762,734 (2026-07-20 10:26:55 UTC), running protocol version 86, which turns ML-DSA-65 keys on."
+   },
+   "extra_sources": [
+    {
+     "label": "Block 207,762,734 on the NEAR explorer: protocol version 86",
+     "url": "https://explorer.near.org/blocks/6ozJyUy6ajdcSKtUSswL3mJU3NvyzP9ZPo8ufqTagNFt"
+    }
+   ]
   },
   {
    "id": "avalanche",
@@ -6753,7 +6956,8 @@
     },
     "block_interval_s": 0.8,
     "block_interval_source": "https://github.com/avalanche-foundation/ACPs/blob/main/ACPs/226-dynamic-minimum-block-times/README.md",
-    "block_interval_note": "No fixed target since ACP-226 (dynamic minimum block delay, Activated). 0.8 s is the average of the last 100 C-Chain blocks, from timestampMilliseconds on the official RPC at 2026-11-27 14:19 UTC. The probe covers the C-Chain only."
+    "block_interval_note": "No fixed target since ACP-226 (dynamic minimum block delay, Activated). 0.8 s is the average of the last 100 C-Chain blocks, from timestampMilliseconds on the official RPC at 2026-11-27 14:19 UTC. The probe covers the C-Chain only.",
+    "view_url": "https://subnets.avax.network/c-chain"
    },
    "code": {
     "repo": "ava-labs/avalanchego"
@@ -6929,7 +7133,8 @@
      "height_fmt": "int"
     },
     "block_interval_s": 6,
-    "block_interval_source": "https://github.com/polkadot-fellows/runtimes/blob/main/relay/polkadot/constants/src/lib.rs"
+    "block_interval_source": "https://github.com/polkadot-fellows/runtimes/blob/main/relay/polkadot/constants/src/lib.rs",
+    "view_url": "https://polkadot.subscan.io/"
    },
    "code": {
     "repo": "paritytech/polkadot-sdk",
@@ -7140,7 +7345,8 @@
      "url": "https://cosmos-rest.publicnode.com"
     },
     "block_interval_s": 5.6,
-    "block_interval_source": "No protocol target published; average of blocks 34073844 to 34073944 (564 s / 100 blocks) read from the Cosmos Hub REST API: https://cosmos-rest.publicnode.com/cosmos/base/tendermint/v1beta1/blocks/34073844"
+    "block_interval_source": "No protocol target published; average of blocks 34073844 to 34073944 (564 s / 100 blocks) read from the Cosmos Hub REST API: https://cosmos-rest.publicnode.com/cosmos/base/tendermint/v1beta1/blocks/34073844",
+    "view_url": "https://www.mintscan.io/cosmos"
    },
    "code": {
     "repo": "cosmos/gaia",
@@ -7325,7 +7531,8 @@
      "height_fmt": "int"
     },
     "block_interval_s": 5.4,
-    "block_interval_source": "No target: the ICP ledger adds a block per transaction. Average of the last 100 ICP ledger blocks (40744593 to 40744692) from the dashboard's ledger API: https://ledger-api.internetcomputer.org/v2/transactions?limit=100&sort_by=-block_height"
+    "block_interval_source": "No target: the ICP ledger adds a block per transaction. Average of the last 100 ICP ledger blocks (40744593 to 40744692) from the dashboard's ledger API: https://ledger-api.internetcomputer.org/v2/transactions?limit=100&sort_by=-block_height",
+    "view_url": "https://dashboard.internetcomputer.org/"
    },
    "code": {
     "repo": "dfinity/ic",
@@ -7547,7 +7754,8 @@
      "url": "https://horizon.stellar.org"
     },
     "block_interval_s": 5,
-    "block_interval_source": "https://github.com/stellar/stellar-protocol/blob/master/core/cap-0070.md"
+    "block_interval_source": "https://github.com/stellar/stellar-protocol/blob/master/core/cap-0070.md",
+    "view_url": "https://stellar.expert/explorer/public"
    },
    "code": {
     "repo": "stellar/stellar-core",
@@ -7567,6 +7775,14 @@
    "status_note": {
     "en": "Deployed on mainnet at contract level; no account-level option",
     "zh": "主网合约层已部署，账户层没有选项"
+   },
+   "basis_cite": {
+    "url": "https://github.com/stellar/stellar-protocol/blob/1ae39233055a0fb94bb737650a39ede8d77d924c/core/cap-0087.md",
+    "supports": "CAP-0087, host functions for ML-DSA signature verification, implemented in Protocol 30."
+   },
+   "algo_label": {
+    "en": "ML-DSA (live on mainnet for smart contracts; no account-level option)",
+    "zh": "ML-DSA（主网合约层已部署；账户层暂无）"
    }
   },
   {
@@ -7666,7 +7882,8 @@
      "height_fmt": "int"
     },
     "block_interval_s": 0.4,
-    "block_interval_source": "https://docs.ton.org/ecosystem/subsecond"
+    "block_interval_source": "https://docs.ton.org/ecosystem/subsecond",
+    "view_url": "https://tonviewer.com/"
    },
    "code": {
     "repo": "ton-blockchain/ton",
@@ -7950,7 +8167,8 @@
      "height_fmt": "int"
     },
     "block_interval_s": 0.24,
-    "block_interval_source": "No published checkpoint target; average of the last 1000 mainnet checkpoints (349797628 to 349798628, 242 s) read from Sui GraphQL: https://graphql.mainnet.sui.io/graphql"
+    "block_interval_source": "No published checkpoint target; average of the last 1000 mainnet checkpoints (349797628 to 349798628, 242 s) read from Sui GraphQL: https://graphql.mainnet.sui.io/graphql",
+    "view_url": "https://suiscan.xyz/mainnet/home"
    },
    "code": {
     "repo": "MystenLabs/sui",
@@ -7985,7 +8203,11 @@
      "zh": "主网运行协议版本 142，mldsa65_auth 关闭；mainnet-v1.85.2 的协议配置只在主网以外的链上打开它。",
      "source_url": "https://github.com/MystenLabs/sui/blob/e36218779b8cae73cd5cd3bb07d7eef899385fa1/crates/sui-protocol-config/src/lib.rs#L5090-L5093"
     }
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://github.com/MystenLabs/sui/pull/28530",
+    "supports": "Release testnet-v1.85.1 (protocol 144): ML-DSA-65 account signatures on for every network except mainnet."
+   }
   },
   {
    "id": "hedera",
@@ -8128,7 +8350,8 @@
      "height_fmt": "int"
     },
     "block_interval_s": 2,
-    "block_interval_source": "https://github.com/hiero-ledger/hiero-improvement-proposals/blob/main/HIP/hip-415.md"
+    "block_interval_source": "https://github.com/hiero-ledger/hiero-improvement-proposals/blob/main/HIP/hip-415.md",
+    "view_url": "https://hashscan.io/"
    },
    "code": {
     "repo": "hiero-ledger/hiero-consensus-node",
@@ -8258,7 +8481,8 @@
      "url": "https://erpc.xinfin.network"
     },
     "block_interval_s": 2,
-    "block_interval_source": "https://github.com/XinFinOrg/XDPoSChain/blob/main/params/config_networks.go"
+    "block_interval_source": "https://github.com/XinFinOrg/XDPoSChain/blob/main/params/config_networks.go",
+    "view_url": "https://xdcscan.com/"
    },
    "code": {
     "repo": "XinFinOrg/XDPoSChain"
@@ -8645,7 +8869,8 @@
      "url": "https://lite.chain.opentensor.ai"
     },
     "block_interval_s": 12,
-    "block_interval_source": "https://github.com/RaoFoundation/subtensor/blob/main/common/src/lib.rs"
+    "block_interval_source": "https://github.com/RaoFoundation/subtensor/blob/main/common/src/lib.rs",
+    "view_url": "https://taostats.io/"
    },
    "code": {
     "repo": "RaoFoundation/subtensor",
@@ -8701,6 +8926,10 @@
    "pq_tool": {
     "name": "btcli",
     "url": "https://github.com/RaoFoundation/subtensor/blob/b6a81d144078eac18bd25c3af7cb31579bb670f3/sdk/python/bittensor/cli/commands/wallet.py#L86-L88"
+   },
+   "basis_cite": {
+    "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v488",
+    "supports": "Release v488 (runtime 488); its notes list PR #3291, Quantum Resistant Wallets."
    }
   },
   {
@@ -8821,7 +9050,8 @@
      "url": "https://evm.cronos.org"
     },
     "block_interval_s": 0.41,
-    "block_interval_source": "https://evm.cronos.org"
+    "block_interval_source": "https://evm.cronos.org",
+    "view_url": "https://explorer.cronos.org/"
    },
    "code": {
     "repo": "crypto-org-chain/cronos",
@@ -8927,7 +9157,8 @@
      "url": "https://rpc.mantle.xyz"
     },
     "block_interval_s": 2,
-    "block_interval_source": "https://rpc.mantle.xyz"
+    "block_interval_source": "https://rpc.mantle.xyz",
+    "view_url": "https://explorer.mantle.xyz/"
    },
    "code": {
     "repo": "mantle-xyz/mantle-v2",
@@ -9057,7 +9288,8 @@
      "url": "https://rpc-mainnet.kcc.network"
     },
     "block_interval_s": 3,
-    "block_interval_source": "https://rpc-mainnet.kcc.network"
+    "block_interval_source": "https://rpc-mainnet.kcc.network",
+    "view_url": "https://scan.kcc.io/"
    },
    "code": {
     "repo": "kcc-community/kcc",
@@ -9215,7 +9447,8 @@
      "url": "https://polygon-bor-rpc.publicnode.com"
     },
     "block_interval_s": 1.5,
-    "block_interval_source": "https://polygon-bor-rpc.publicnode.com"
+    "block_interval_source": "https://polygon-bor-rpc.publicnode.com",
+    "view_url": "https://polygonscan.com/"
    },
    "code": {
     "repo": "0xPolygon/bor",
@@ -9324,7 +9557,8 @@
      "url": "https://gatelayer-mainnet.gatenode.cc"
     },
     "block_interval_s": 1,
-    "block_interval_source": "https://gatelayer-mainnet.gatenode.cc"
+    "block_interval_source": "https://gatelayer-mainnet.gatenode.cc",
+    "view_url": null
    },
    "code": {
     "repo": "gatechain/node-binary",
@@ -9484,7 +9718,8 @@
      "url": "https://sentry.tm.injective.network"
     },
     "block_interval_s": 0.61,
-    "block_interval_source": "No protocol target published; average of blocks 193674042 to 193675042 (614 s / 1000 blocks) read on 2026-11-28 from the Injective CometBFT RPC, which keeps only recent blocks: https://sentry.tm.injective.network/status"
+    "block_interval_source": "No protocol target published; average of blocks 193674042 to 193675042 (614 s / 1000 blocks) read on 2026-11-28 from the Injective CometBFT RPC, which keeps only recent blocks: https://sentry.tm.injective.network/status",
+    "view_url": "https://explorer.injective.network/"
    },
    "code": {
     "repo": "InjectiveLabs/injective-chain-releases"
@@ -9594,7 +9829,8 @@
      "url": "https://api.mainnet.minepi.com"
     },
     "block_interval_s": 5,
-    "block_interval_source": "https://api.mainnet.minepi.com/ledgers?order=desc&limit=100"
+    "block_interval_source": "https://api.mainnet.minepi.com/ledgers?order=desc&limit=100",
+    "view_url": "https://minepi.com/blockexplorer"
    },
    "code": {
     "repo": "PiNetwork/PiRC",
@@ -9769,7 +10005,8 @@
      "height_fmt": "int"
     },
     "block_interval_s": 9.3,
-    "block_interval_source": "https://api.hiro.so/extended/v2/blocks?limit=30"
+    "block_interval_source": "https://api.hiro.so/extended/v2/blocks?limit=30",
+    "view_url": "https://explorer.hiro.so/"
    },
    "code": {
     "repo": "stacks-network/stacks-core",
@@ -9881,7 +10118,8 @@
     },
     "block_interval_s": 1,
     "block_interval_source": "https://rpc.whitechain.io",
-    "block_interval_note": "No published target found; average of the last 100 blocks via https://rpc.whitechain.io on 2026-11-27 = 1.0 s"
+    "block_interval_note": "No published target found; average of the last 100 blocks via https://rpc.whitechain.io on 2026-11-27 = 1.0 s",
+    "view_url": "https://explorer.whitechain.io/"
    },
    "code": {
     "repo": "whitechain-labs/node",
@@ -10002,7 +10240,8 @@
     },
     "block_interval_s": 7,
     "block_interval_source": "https://rpc.memecore.net",
-    "block_interval_note": "No published target found; average of the last 100 blocks via https://rpc.memecore.net on 2026-11-27 = 7.0 s"
+    "block_interval_note": "No published target found; average of the last 100 blocks via https://rpc.memecore.net on 2026-11-27 = 7.0 s",
+    "view_url": null
    },
    "code": {
     "repo": "MemeCore-Foundation/Go-MemeCore"
@@ -10122,7 +10361,8 @@
      "url": "https://rpc.xlayer.tech"
     },
     "block_interval_s": 1,
-    "block_interval_source": "https://web3.okx.com/xlayer/docs/developer/build-on-xlayer/about-xlayer"
+    "block_interval_source": "https://web3.okx.com/xlayer/docs/developer/build-on-xlayer/about-xlayer",
+    "view_url": "https://www.okx.com/web3/explorer/xlayer"
    },
    "code": {
     "repo": "okx/xlayer-reth",
@@ -10255,7 +10495,8 @@
     },
     "block_interval_s": 22,
     "block_interval_source": "https://bitway.api.kjnodes.com",
-    "block_interval_note": "No published target found; average of the last 100 blocks before the latest one returned by https://bitway.api.kjnodes.com = 22.3 s"
+    "block_interval_note": "No published target found; average of the last 100 blocks before the latest one returned by https://bitway.api.kjnodes.com = 22.3 s",
+    "view_url": null
    },
    "code": {
     "repo": "bitwaylabs/bitway",
@@ -10445,7 +10686,8 @@
     },
     "block_interval_s": 194,
     "block_interval_source": "https://github.com/pearl-research-labs/pearl/blob/master/node/chaincfg/params.go#L374",
-    "block_interval_note": "TargetTimePerBlock is 3 min 14 s (194 s)."
+    "block_interval_note": "TargetTimePerBlock is 3 min 14 s (194 s).",
+    "view_url": "https://blockbook.pearlresearch.ai/"
    },
    "code": {
     "repo": "pearl-research-labs/pearl",
@@ -10664,7 +10906,8 @@
     },
     "block_interval_s": 2,
     "block_interval_source": "https://github.com/Splendor-Protocol/splendor-quantum-blockchain/blob/ee3e84e2b58399cd5ea2f0e3c69958f06f1d0f39/readme.md#L768",
-    "source_kind": "project"
+    "source_kind": "project",
+    "view_url": "https://explorer.splendor.org/"
    },
    "code": {
     "repo": "Splendor-Protocol/splendor-quantum-blockchain",
@@ -10711,7 +10954,11 @@
      "label": "mldsa.go: ML-DSA-65 signing in the node code (pinned commit)",
      "url": "https://github.com/Splendor-Protocol/splendor-quantum-blockchain/blob/ee3e84e2b58399cd5ea2f0e3c69958f06f1d0f39/core/crypto/mldsa.go"
     }
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://github.com/Splendor-Protocol/splendor-quantum-blockchain/blob/ee3e84e2b58399cd5ea2f0e3c69958f06f1d0f39/readme.md",
+    "supports": "README: ML-DSA-65 signing surfaces (transactions, blocks, votes, addresses) on the re-minted mainnet."
+   }
   },
   {
    "id": "qbit",
@@ -10902,7 +11149,8 @@
     },
     "block_interval_s": 60,
     "block_interval_source": "https://github.com/Qbit-Org/qbit/blob/d868462af42b38820c22ecf3d9016e775d922bb6/src/kernel/chainparams.cpp#L152",
-    "source_kind": "project"
+    "source_kind": "project",
+    "view_url": "https://mempool.qbit.org/"
    },
    "code": {
     "repo": "Qbit-Org/qbit"
@@ -10927,6 +11175,10 @@
    "algo_note": {
     "en": "Mainnet runs restricted-output mode from genesis (fRestrictedOutputMode = true, P2MR active at height 0); spends are authorized by OP_CHECKSIGPQC with the SLH-DSA-SHA2-128s-bounded30 profile, and legacy CHECKSIG fails inside P2MR. Mainnet check: height 193,900 on 2026-11-27 at 14:07 UTC.",
     "zh": "主网从创世起运行受限输出模式（fRestrictedOutputMode = true，P2MR 在高度 0 生效）；花费由 OP_CHECKSIGPQC 按 SLH-DSA-SHA2-128s-bounded30 参数授权，P2MR 内的旧式 CHECKSIG 会失败。主网核对：2026-11-27 14:07 UTC 高度 193,900。"
+   },
+   "basis_cite": {
+    "url": "https://github.com/Qbit-Org/qbit/blob/d868462af42b38820c22ecf3d9016e775d922bb6/doc/consensus/p2mr-v1.md",
+    "supports": "P2MR consensus spec: active at height 0, OP_CHECKSIGPQC and the bounded SLH-DSA profile."
    }
   },
   {
@@ -11083,7 +11335,8 @@
      "height_fmt": "int"
     },
     "block_interval_s": 90,
-    "block_interval_source": "https://github.com/discretecoin/discrete/blob/95271fc6b72a434014c53308f2820553417527e3/src/CryptoNoteConfig.h#L28"
+    "block_interval_source": "https://github.com/discretecoin/discrete/blob/95271fc6b72a434014c53308f2820553417527e3/src/CryptoNoteConfig.h#L28",
+    "view_url": "https://discrete.cash/"
    },
    "code": {
     "repo": "discretecoin/discrete",
@@ -11108,6 +11361,10 @@
     "zh": "没有找到独立审计；ML-DSA 代码来自内置的 liboqs，项目自己说仍需要外部审查。",
     "source_url": "https://github.com/discretecoin/discrete/blob/95271fc6b72a434014c53308f2820553417527e3/README.md",
     "grade": "primary"
+   },
+   "basis_cite": {
+    "url": "https://github.com/discretecoin/discrete/blob/95271fc6b72a434014c53308f2820553417527e3/README.md",
+    "supports": "README role table: \"Wallet spend key / signatures | ML-DSA-65 | FIPS 204\"."
    }
   },
   {
@@ -11249,7 +11506,8 @@
      "height_fmt": "int"
     },
     "block_interval_s": 240,
-    "block_interval_source": "https://github.com/dilithion/dilithion/blob/2afb0e96b064741fa2bfb92d5b9b8c0e61734769/src/core/chainparams.cpp#L41"
+    "block_interval_source": "https://github.com/dilithion/dilithion/blob/2afb0e96b064741fa2bfb92d5b9b8c0e61734769/src/core/chainparams.cpp#L41",
+    "view_url": "https://explorer.dilithion.org/"
    },
    "code": {
     "repo": "dilithion/dilithion",
@@ -11291,7 +11549,11 @@
      "source_url": "https://github.com/dilithion/dilithion/blob/2afb0e96b064741fa2bfb92d5b9b8c0e61734769/depends/dilithium/ref/params.h",
      "nothing_found": false
     }
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://github.com/dilithion/dilithion/blob/2afb0e96b064741fa2bfb92d5b9b8c0e61734769/depends/dilithium/ref/params.h",
+    "supports": "Bundled Dilithium reference parameters, FIPS 204 mode 3 (ML-DSA-65)."
+   }
   },
   {
    "id": "parano1d",
@@ -11480,7 +11742,8 @@
     },
     "block_interval_s": 30,
     "block_interval_source": "https://github.com/ignotusnemo/parano1d/blob/bf9175a2aa8a95998e8b25c8ae9ce7ac03eed1f2/README.md#L127",
-    "source_kind": "community"
+    "source_kind": "community",
+    "view_url": "https://noidexplorer.org/"
    },
    "code": {
     "repo": "ignotusnemo/parano1d",
@@ -11514,6 +11777,10 @@
     "zh": "到第 3,223,778 号区块为止，共识奖励 90% 给矿工，5% 给 O（1）网络基金，5% 给 Parano1d Lab。",
     "source_url": "https://github.com/ignotusnemo/parano1d/blob/bf9175a2aa8a95998e8b25c8ae9ce7ac03eed1f2/docs/protocol/economics.md#L56-L62",
     "grade": "official"
+   },
+   "basis_cite": {
+    "url": "https://github.com/ignotusnemo/parano1d/blob/bf9175a2aa8a95998e8b25c8ae9ce7ac03eed1f2/README.md",
+    "supports": "README: \"Signatureless authorization\": coins are owned through a secret and spent with a proof of it."
    }
   },
   {
@@ -11674,7 +11941,8 @@
     },
     "block_interval_s": 0.5,
     "block_interval_source": "https://aere.network/",
-    "block_interval_note": "0.5 s target stated on the project site; the project's verifiable-claims.json measured 0.591 s over 100,000 blocks on 2026-11-24."
+    "block_interval_note": "0.5 s target stated on the project site; the project's verifiable-claims.json measured 0.591 s over 100,000 blocks on 2026-11-24.",
+    "view_url": "https://explorer.aere.network/"
    },
    "code": {
     "repo": "aere-network/aere-node",
@@ -11701,6 +11969,10 @@
     "zh": "项目的审计页面写明还没有完成任何外部审计。",
     "source_url": "https://aere.network/audits.html",
     "grade": "official"
+   },
+   "basis_cite": {
+    "url": "https://git.aere.network/aere-network/aere-research/src/commit/6e0f7d6363bfde59f4703c371648aa1bbcd58949/aips/AIP-20.md",
+    "supports": "AIP-20: the type-0x50 ML-DSA transaction format and its activation record."
    }
   },
   {
@@ -11853,7 +12125,8 @@
     },
     "block_interval_s": 4.8,
     "block_interval_source": "https://rpc.qore.host",
-    "block_interval_note": "No published target (the README says an on-chain agent tunes block time); measured on rpc.qore.host: blocks 4,434,413 to 4,434,513 took 482 s on 2026-11-27."
+    "block_interval_note": "No published target (the README says an on-chain agent tunes block time); measured on rpc.qore.host: blocks 4,434,413 to 4,434,513 took 482 s on 2026-11-27.",
+    "view_url": null
    },
    "code": {
     "repo": "qorechain/qorechain-core",
@@ -11896,7 +12169,11 @@
      "label": "x/pqc params.go at v3.2.8: hybrid signatures required, classical fallback off, Dilithium-5 default",
      "url": "https://github.com/qorechain/qorechain-core/blob/f0860795c974042c4a160933bae38c4b83549356/x/pqc/types/params.go#L22-L34"
     }
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://github.com/qorechain/qorechain-core/blob/dbd55d11c125de066cd6958bd57c76023bd5bd93/README.md",
+    "supports": "README: hybrid ML-DSA-87 signatures, enforcement modes and EVM windows."
+   }
   },
   {
    "id": "minima",
@@ -12003,7 +12280,8 @@
     "block_interval_s": 49.2,
     "block_interval_source": "https://explorer.minima.global/api/trpc/txpow.stats",
     "block_interval_note": "No published target; averageBlockTime was 49.23 s on the explorer on 2026-11-27.",
-    "source_kind": "project"
+    "source_kind": "project",
+    "view_url": "https://explorer.minima.global/"
    },
    "code": {
     "repo": "minima-global/Minima"
@@ -12050,7 +12328,11 @@
      "source_url": "https://explorer.minima.global",
      "nothing_found": false
     }
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://github.com/minima-global/Minima/blob/52542f25605a28a776e9b3b43b0808a05dceab01/src/org/minima/objects/keys/Winternitz.java",
+    "supports": "Winternitz one-time signature code (BouncyCastle, SHA3-256, w = 8)."
+   }
   },
   {
    "id": "quantaureum",
@@ -12190,7 +12472,8 @@
     },
     "block_interval_s": null,
     "block_interval_source": null,
-    "source_kind": "project"
+    "source_kind": "project",
+    "view_url": null
    },
    "code": {
     "repo": "Quantaureum/qau"
@@ -12212,7 +12495,11 @@
      "label": "Network guide (NETWORK.md): testnet phase, chain ID 1669; mainnet preset 1668 configured in code",
      "url": "https://github.com/Quantaureum/qau/blob/b8734aaddda799edbef11955f4f5759ebb959b8f/docs/NETWORK.md#L3"
     }
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://github.com/Quantaureum/qau/blob/b8734aaddda799edbef11955f4f5759ebb959b8f/docs/WHITEPAPER.md#L28-L30",
+    "supports": "Whitepaper in the node repository: Dilithium3 for block, attestation and transaction signatures."
+   }
   },
   {
    "id": "filecoin",
@@ -12280,7 +12567,8 @@
     },
     "block_interval_s": null,
     "block_interval_source": null,
-    "probe_source": "https://github.com/filecoin-project/filecoin-docs/blob/main/build/advanced/multicall.md (Glif public node, linked in the official docs)"
+    "probe_source": "https://github.com/filecoin-project/filecoin-docs/blob/main/build/advanced/multicall.md (Glif public node, linked in the official docs)",
+    "view_url": "https://filfox.info/"
    },
    "code": {
     "repo": "filecoin-project/lotus"
@@ -12374,13 +12662,13 @@
     }
    },
    "latest_step": {
-    "date": "2022-07-05",
+    "date": "2022-07",
     "text": "Flare's whitepaper 'A hybrid post-quantum digital signature scheme for the EVM' is listed on its developer hub; nothing newer was found.",
     "zh": "Flare 开发者中心列出白皮书《EVM 的混合抗量子数字签名方案》；没有找到更新的内容。"
    },
    "milestones": [
     {
-     "date": "2022-07-05",
+     "date": "2022-07",
      "type": "research",
      "grade": "official",
      "name": "Flare lists the whitepaper 'A hybrid post-quantum digital signature scheme for the EVM': a new EVM transaction type that carries both an ECDSA and a CRYSTALS-Dilithium signature.",
@@ -12414,7 +12702,8 @@
     },
     "block_interval_s": null,
     "block_interval_source": null,
-    "probe_source": "https://github.com/flare-foundation/developer-hub/blob/main/docs/network/0-overview.mdx"
+    "probe_source": "https://github.com/flare-foundation/developer-hub/blob/main/docs/network/0-overview.mdx",
+    "view_url": "https://flarescan.com/"
    },
    "code": {
     "repo": "flare-foundation/go-flare"
@@ -12526,7 +12815,8 @@
     },
     "block_interval_s": null,
     "block_interval_source": null,
-    "probe_source": "https://github.com/vechain/thor (the public Thor REST API served by a Thor node)"
+    "probe_source": "https://github.com/vechain/thor (the public Thor REST API served by a Thor node)",
+    "view_url": "https://explore.vechain.org/"
    },
    "code": {
     "repo": "vechain/thor"
@@ -12716,7 +13006,8 @@
     },
     "block_interval_s": null,
     "block_interval_source": null,
-    "probe_source": "https://aptos.dev/network/nodes/networks (official Aptos Labs public REST API)"
+    "probe_source": "https://aptos.dev/network/nodes/networks (official Aptos Labs public REST API)",
+    "view_url": "https://explorer.aptoslabs.com/?network=mainnet"
    },
    "code": {
     "repo": "aptos-labs/aptos-core"
@@ -12778,7 +13069,11 @@
      "source_url": "https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
      "nothing_found": false
     }
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://github.com/aptos-foundation/AIPs/blob/d21eb9fff5d1dee3936d76ad85a59f97c7d1cc5a/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md",
+    "supports": "AIP-137, post-quantum Aptos accounts via SLH-DSA-SHA2-128s signatures, as merged (Accepted)."
+   }
   },
   {
    "id": "provenance",
@@ -12842,7 +13137,8 @@
     },
     "block_interval_s": null,
     "block_interval_source": null,
-    "probe_source": "https://api.provenance.io (Provenance's own domain; REST path /cosmos/base/tendermint/v1beta1/blocks/latest)"
+    "probe_source": "https://api.provenance.io (Provenance's own domain; REST path /cosmos/base/tendermint/v1beta1/blocks/latest)",
+    "view_url": "https://explorer.provenance.io/"
    },
    "code": {
     "repo": "provenance-io/provenance"
@@ -12963,7 +13259,8 @@
     },
     "block_interval_s": null,
     "block_interval_source": null,
-    "probe_source": "https://github.com/celestiaorg/docs/blob/main/app/operate/networks/mainnet-beta/page.mdx (P-OPS endpoints listed in the official docs)"
+    "probe_source": "https://github.com/celestiaorg/docs/blob/main/app/operate/networks/mainnet-beta/page.mdx (P-OPS endpoints listed in the official docs)",
+    "view_url": "https://celenium.io/"
    },
    "code": {
     "repo": "celestiaorg/celestia-app",
@@ -13075,7 +13372,8 @@
     },
     "block_interval_s": null,
     "block_interval_source": null,
-    "probe_source": "https://github.com/bttcprotocol/bttc-docs (BTTC mainnet RPC; the endpoint answered eth_blockNumber on 2026-12-02)"
+    "probe_source": "https://github.com/bttcprotocol/bttc-docs (BTTC mainnet RPC; the endpoint answered eth_blockNumber on 2026-12-02)",
+    "view_url": "https://bttcscan.com/"
    },
    "code": {
     "repo": "bttcprotocol/bttc",
@@ -13199,7 +13497,8 @@
     },
     "block_interval_s": 600,
     "block_interval_source": "https://github.com/bitcoin-sv/bitcoin-sv/blob/master/src/chainparams.cpp (mainnet: consensus.nPowTargetSpacing = 10 * 60)",
-    "probe_source": "WhatsOnChain, a community explorer API; the project runs no public RPC that we found"
+    "probe_source": "WhatsOnChain, a community explorer API; the project runs no public RPC that we found",
+    "view_url": "https://whatsonchain.com/"
    },
    "code": {
     "repo": "bitcoin-sv/bitcoin-sv"
@@ -13289,7 +13588,8 @@
     },
     "block_interval_s": null,
     "block_interval_source": null,
-    "probe_source": "https://github.com/classic-terra/core/blob/main/README.md (LCD endpoint linked from the official README; run by a community validator)"
+    "probe_source": "https://github.com/classic-terra/core/blob/main/README.md (LCD endpoint linked from the official README; run by a community validator)",
+    "view_url": "https://finder.terra.money/classic"
    },
    "code": {
     "repo": "classic-terra/core"
@@ -13481,7 +13781,8 @@
     },
     "block_interval_s": null,
     "block_interval_source": null,
-    "probe_source": "https://teztnets.com/teztnets.json (lists rpc.tzbeta.net as the Tezos mainnet RPC)"
+    "probe_source": "https://teztnets.com/teztnets.json (lists rpc.tzbeta.net as the Tezos mainnet RPC)",
+    "view_url": "https://tzkt.io/"
    },
    "code": {
     "repo": "tezos/tezos",
@@ -13587,7 +13888,11 @@
      "source_url": "https://quantumnet.pqpark.dal.nomadic-labs.com/rpc/chains/main/blocks/head/context/constants",
      "nothing_found": false
     }
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://research-development.nomadic-labs.com/ushuaia-announcement.html",
+    "supports": "Tezos Commons announcement of Quantumnet, the test network where tz5 (ML-DSA-44) accounts are enabled."
+   }
   },
   {
    "id": "sei",
@@ -13686,7 +13991,8 @@
     },
     "block_interval_s": null,
     "block_interval_source": null,
-    "probe_source": "https://github.com/sei-protocol/sei-docs (listed in the official Sei docs)"
+    "probe_source": "https://github.com/sei-protocol/sei-docs (listed in the official Sei docs)",
+    "view_url": "https://seitrace.com/"
    },
    "code": {
     "repo": "sei-protocol/sei-chain",
@@ -13751,7 +14057,11 @@
      "source_url": "https://github.com/sei-protocol/sei-chain",
      "nothing_found": true
     }
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://github.com/sei-protocol/sips/blob/676d79f7cf8d8c7f4d72976829acbc2454004eaa/sips/sip-5.md",
+    "supports": "SIP-5 'Post-Quantum Authorization for EVM Accounts' (ML-DSA-44), as merged (Draft)."
+   }
   },
   {
    "id": "plasma",
@@ -13814,7 +14124,8 @@
     },
     "block_interval_s": null,
     "block_interval_source": null,
-    "probe_source": "Plasma's own domain (plasma.to); the endpoint answered eth_blockNumber on 2026-12-02. The official docs page that lists it could not be fetched"
+    "probe_source": "Plasma's own domain (plasma.to); the endpoint answered eth_blockNumber on 2026-12-02. The official docs page that lists it could not be fetched",
+    "view_url": "https://plasmascan.to/"
    },
    "code": {
     "note": {
@@ -13919,7 +14230,8 @@
     },
     "block_interval_s": null,
     "block_interval_source": null,
-    "probe_source": "https://github.com/gnosischain/documentation (rpc.gnosischain.com is used in the official docs)"
+    "probe_source": "https://github.com/gnosischain/documentation (rpc.gnosischain.com is used in the official docs)",
+    "view_url": "https://gnosisscan.io/"
    },
    "code": {
     "repo": "gnosischain/reth_gnosis",
@@ -14039,7 +14351,8 @@
     },
     "block_interval_s": null,
     "block_interval_source": null,
-    "probe_source": "Monad's own domain (monad.xyz); the endpoint answered eth_blockNumber on 2026-12-02. The official docs page that lists it was not checked"
+    "probe_source": "Monad's own domain (monad.xyz); the endpoint answered eth_blockNumber on 2026-12-02. The official docs page that lists it was not checked",
+    "view_url": "https://monadscan.com/"
    },
    "code": {
     "repo": "category-labs/monad-bft",
@@ -14194,7 +14507,8 @@
     },
     "block_interval_s": null,
     "block_interval_source": null,
-    "probe_source": "node1.ozonechain.io on the project's own domain; the endpoint answered eth_blockNumber on 2026-12-02. No official page listing it was found"
+    "probe_source": "node1.ozonechain.io on the project's own domain; the endpoint answered eth_blockNumber on 2026-12-02. No official page listing it was found",
+    "view_url": null
    },
    "code": {
     "repo": "Ozone-chain/Ozonechain",
@@ -14292,7 +14606,8 @@
      "kind": "evm"
     },
     "block_interval_s": null,
-    "block_interval_source": null
+    "block_interval_source": null,
+    "view_url": null
    },
    "code": {
     "note": {
@@ -14409,7 +14724,8 @@
      "time_fmt": "iso"
     },
     "block_interval_s": null,
-    "block_interval_source": null
+    "block_interval_source": null,
+    "view_url": "https://runescan.io/"
    },
    "code": {
     "repo": "thorchain/thornode",
@@ -14554,7 +14870,8 @@
      "kind": "other"
     },
     "block_interval_s": 300,
-    "block_interval_source": "https://github.com/decred/dcrd/blob/master/chaincfg/mainnetparams.go"
+    "block_interval_source": "https://github.com/decred/dcrd/blob/master/chaincfg/mainnetparams.go",
+    "view_url": "https://dcrdata.decred.org/"
    },
    "code": {
     "repo": "decred/dcrd",
@@ -14677,7 +14994,8 @@
      "kind": "evm"
     },
     "block_interval_s": null,
-    "block_interval_source": null
+    "block_interval_source": null,
+    "view_url": "https://kaiascan.io/"
    },
    "code": {
     "repo": "kaiachain/kaia"
@@ -14783,7 +15101,8 @@
      "kind": "evm"
     },
     "block_interval_s": null,
-    "block_interval_source": null
+    "block_interval_source": null,
+    "view_url": "https://evm.confluxscan.io/"
    },
    "code": {
     "repo": "Conflux-Chain/conflux-rust"
@@ -14881,7 +15200,8 @@
      "kind": "other"
     },
     "block_interval_s": null,
-    "block_interval_source": null
+    "block_interval_source": null,
+    "view_url": "https://explorer.soo.network/"
    },
    "code": {
     "note": {
@@ -15039,7 +15359,8 @@
      "height_fmt": "int"
     },
     "block_interval_s": null,
-    "block_interval_source": null
+    "block_interval_source": null,
+    "view_url": "https://explorer.iota.org/"
    },
    "code": {
     "repo": "iotaledger/iota"
@@ -15164,7 +15485,8 @@
      "height_fmt": "int"
     },
     "block_interval_s": 120,
-    "block_interval_source": "https://github.com/ArweaveTeam/arweave/blob/master/apps/arweave_lib/include/arweave_lib_constants_base.hrl"
+    "block_interval_source": "https://github.com/ArweaveTeam/arweave/blob/master/apps/arweave_lib/include/arweave_lib_constants_base.hrl",
+    "view_url": "https://viewblock.io/arweave"
    },
    "code": {
     "repo": "ArweaveTeam/arweave"
@@ -15263,7 +15585,8 @@
      "kind": "cosmos"
     },
     "block_interval_s": null,
-    "block_interval_source": null
+    "block_interval_source": null,
+    "view_url": "https://www.mintscan.io/akash"
    },
    "code": {
     "repo": "akash-network/node"
@@ -15363,7 +15686,8 @@
      "kind": "evm"
     },
     "block_interval_s": null,
-    "block_interval_source": null
+    "block_interval_source": null,
+    "view_url": "https://explorer.thetatoken.org/"
    },
    "code": {
     "repo": "thetatoken/theta-protocol-ledger"
@@ -15565,7 +15889,8 @@
     },
     "block_interval_s": 60,
     "block_interval_source": "https://github.com/genoryn/genoryn/blob/6b985fa038fdfb6f05c98cfe3745b85e74b8460c/crates/krypton-core/src/difficulty.rs#L4",
-    "source_kind": "project"
+    "source_kind": "project",
+    "view_url": "https://genoryn.io/"
    },
    "code": {
     "repo": "genoryn/genoryn"
@@ -15603,6 +15928,16 @@
     "https://genoryn.io/v1/info",
     "https://github.com/genoryn/genoryn/releases/tag/v1.0.0",
     "https://github.com/genoryn/genoryn/releases/tag/v1.0.65"
+   ],
+   "basis_cite": {
+    "url": "https://github.com/genoryn/genoryn/blob/6b985fa038fdfb6f05c98cfe3745b85e74b8460c/crates/krypton-core/src/consensus.rs#L257-L272",
+    "supports": "verify_proof in the consensus code: a spend without a valid proof is rejected (\"invalid spend proof\")."
+   },
+   "extra_sources": [
+    {
+     "label": "Consensus: verify_proof rejects a spend without a valid proof",
+     "url": "https://github.com/genoryn/genoryn/blob/6b985fa038fdfb6f05c98cfe3745b85e74b8460c/crates/krypton-core/src/consensus.rs#L257-L272"
+    }
    ]
   },
   {
@@ -15769,6 +16104,16 @@
      "url": "https://x.com/NeptunePrivacy/status/2108230669214072966",
      "checked": "2026-12-02"
     }
+   ],
+   "basis_cite": {
+    "url": "https://github.com/neptuneprivacy/xnt-core/blob/626a221196cd3bced1361041780d12cac3b04dc2/xnt-core/src/protocol/consensus/transaction/lock_script.rs#L68",
+    "supports": "Lock script code: spends are unlocked by a hash lock checked in the proof, with no signature."
+   },
+   "extra_sources": [
+    {
+     "label": "Lock script (spending rule)",
+     "url": "https://github.com/neptuneprivacy/xnt-core/blob/626a221196cd3bced1361041780d12cac3b04dc2/xnt-core/src/protocol/consensus/transaction/lock_script.rs#L68"
+    }
    ]
   },
   {
@@ -15852,7 +16197,8 @@
     },
     "block_interval_s": 0.7,
     "block_interval_source": "https://docs.stable.xyz/en/reference/mainnet-information",
-    "probe_source": "https://rpc.stable.xyz (Stable's own public RPC, listed on the official mainnet information page)"
+    "probe_source": "https://rpc.stable.xyz (Stable's own public RPC, listed on the official mainnet information page)",
+    "view_url": null
    },
    "code": {
     "note": {
@@ -15979,7 +16325,8 @@
     "block_interval_s": 5,
     "block_interval_source": "https://rest-fetchhub.fetch.ai/cosmos/mint/v1beta1/params",
     "block_interval_note": "Nominal: the mint module's blocks_per_year is 6311520 (5 s); blocks measured on 2026-12-02 averaged about 5.7 s.",
-    "probe_source": "https://rest-fetchhub.fetch.ai (Fetch.ai's own REST endpoint, first in the chain registry list; path /cosmos/base/tendermint/v1beta1/blocks/latest)"
+    "probe_source": "https://rest-fetchhub.fetch.ai (Fetch.ai's own REST endpoint, first in the chain registry list; path /cosmos/base/tendermint/v1beta1/blocks/latest)",
+    "view_url": "https://www.mintscan.io/fetchai"
    },
    "code": {
     "repo": "fetchai/fetchd"
@@ -16099,7 +16446,8 @@
     "block_interval_s": 2,
     "block_interval_source": "https://rpc.gokite.ai",
     "block_interval_note": "Measured by us on 2026-12-02: 24 blocks in 48 s on the public RPC. The documentation does not state a block time.",
-    "probe_source": "https://rpc.gokite.ai (Kite's own public RPC, listed on the official mainnet network information page)"
+    "probe_source": "https://rpc.gokite.ai (Kite's own public RPC, listed on the official mainnet network information page)",
+    "view_url": "https://kitescan.ai/"
    },
    "code": {
     "repo": "gokite-ai/gokite-chain",
@@ -16293,7 +16641,8 @@
     "block_interval_s": 60,
     "block_interval_source": "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/kernel/chainparams.cpp#L110",
     "probe_source": "api.kvanta5.live/rpc is the data endpoint of the project explorer kvanta5.live; it answered getblockchaininfo with chain main on 2026-12-02",
-    "source_kind": "project"
+    "source_kind": "project",
+    "view_url": null
    },
    "code": {
     "repo": "Kvanta-Organization/Kvanta5-Core"
@@ -16360,6 +16709,10 @@
    "algo_note": {
     "en": "An open-source node derived from Bitcoin Core; the verification code for P2QR outputs is in src/consensus/kvanta5p2qr.cpp. Classical ECDSA descriptors can be read but not used for new addresses (release 1.0.3).",
     "zh": "源自 Bitcoin Core 的开源节点；P2QR 输出的验签代码在 src/consensus/kvanta5p2qr.cpp。传统 ECDSA 描述符只能读取，不能用来生成新地址（1.0.3 版）。"
+   },
+   "basis_cite": {
+    "url": "https://github.com/Kvanta-Organization/Kvanta5-Core/releases/tag/1.0.0",
+    "supports": "Consensus code that verifies ML-DSA-87 signatures for P2QR outputs."
    }
   },
   {
@@ -16550,6 +16903,10 @@
    "algo_note": {
     "en": "Consensus check: src/script/interpreter.cpp (witness version 2). Wallet address rule: src/wallet/wallet.cpp.",
     "zh": "共识检查：src/script/interpreter.cpp（见证版本 2）。钱包地址规则：src/wallet/wallet.cpp。"
+   },
+   "basis_cite": {
+    "url": "https://github.com/Mercatura-Core/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/src/script/interpreter.cpp#L1776-L1803",
+    "supports": "Consensus code that verifies ML-DSA-65 signatures for witness version 2."
    }
   },
   {
@@ -16663,7 +17020,8 @@
     "block_interval_s": null,
     "block_interval_source": null,
     "probe_source": "testnet.asentum.com is the RPC behind the official testnet explorer explorer.asentum.com",
-    "source_kind": "project"
+    "source_kind": "project",
+    "view_url": "https://testnet.asentum.com"
    },
    "last_reviewed": "2026-12-02",
    "migration": {
@@ -16747,7 +17105,11 @@
      "source_url": "https://explorer.asentum.com",
      "nothing_found": false
     }
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://github.com/asentum-network/social/blob/4c7faf0f808fcba4f7c79778fb10712e0502f4ed/README.md",
+    "supports": "Official repository README: every signature is ML-DSA-65 (Dilithium3)."
+   }
   },
   {
    "id": "retium",
@@ -16857,7 +17219,8 @@
     "block_interval_s": null,
     "block_interval_source": null,
     "probe_source": "rpc.retium.org/api is the data endpoint of the official explorer retium.net; it gives the count of finalized blocks but no block times, so the patrol reads it twice, two minutes apart",
-    "source_kind": "project"
+    "source_kind": "project",
+    "view_url": null
    },
    "last_reviewed": "2026-12-02",
    "migration": {
@@ -16903,6 +17266,10 @@
    "algo_note": {
     "en": "The SDK's key code is crates/retium-sdk/src/key.rs; the whitepaper is version 2.0.2.",
     "zh": "SDK 的密钥代码在 crates/retium-sdk/src/key.rs；白皮书版本为 2.0.2。"
+   },
+   "basis_cite": {
+    "url": "https://docs.retium.org/whitepaper",
+    "supports": "Whitepaper v2.0.2: ML-DSA-44 is the only signature scheme from the first block."
    }
   },
   {
@@ -16970,7 +17337,8 @@
     },
     "block_interval_s": null,
     "block_interval_source": null,
-    "probe_source": "https://docs.ritualfoundation.org (rpc.ritualfoundation.org is the RPC listed in the official docs)"
+    "probe_source": "https://docs.ritualfoundation.org (rpc.ritualfoundation.org is the RPC listed in the official docs)",
+    "view_url": null
    },
    "last_reviewed": "2026-12-02",
    "checks": [
@@ -17104,7 +17472,7 @@
       "en": "Live, opt-in",
       "zh": "已上线，可选用"
      },
-     "source_url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/script/interpreter.cpp#L338-L346",
+     "source_url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/kernel/chainparams_main.cpp#L113-L115",
      "verified": true
     },
     {
@@ -17151,7 +17519,8 @@
     "block_interval_s": 150,
     "block_interval_source": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/kernel/chainparams_main.cpp#L109",
     "probe_source": "explorer.qbitx.org/api/network is the data endpoint of the project explorer; it answered with chain main on 2026-12-02",
-    "source_kind": "project"
+    "source_kind": "project",
+    "view_url": "https://explorer.qbitx.org/"
    },
    "code": {
     "repo": "q-bitx/Source-"
@@ -17172,7 +17541,25 @@
    "algo_note": {
     "en": "A SHA256d proof-of-work chain derived from Bitcoin Core. From block 230,000 (2026-09-24) the check runs on native post-quantum witness outputs (src/script/interpreter.cpp, SCRIPT_VERIFY_PQ_WITNESS); the wallet's default address type is the classical bech32 one.",
     "zh": "源自 Bitcoin Core 的 SHA256d 工作量证明链。从第 230,000 号区块（2026-09-24）起，这项检查作用于原生抗量子见证输出（src/script/interpreter.cpp，SCRIPT_VERIFY_PQ_WITNESS）；钱包默认地址类型是传统的 bech32。"
-   }
+   },
+   "basis_cite": {
+    "url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/kernel/chainparams_main.cpp#L113-L115",
+    "supports": "Mainnet parameters: consensus.nPQWitnessHeight = 230000, the post-quantum witness activation height."
+   },
+   "extra_sources": [
+    {
+     "label": "Consensus verifies Dilithium signatures on post-quantum witness addresses (script/interpreter.cpp)",
+     "url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/script/interpreter.cpp#L338-L346"
+    },
+    {
+     "label": "Block 230,000 on the project explorer: 2026-09-24 13:49:33 UTC",
+     "url": "https://explorer.qbitx.org/block/230000"
+    },
+    {
+     "label": "Block 238,938 on the project explorer: 2026-10-22 07:14:01 UTC",
+     "url": "https://explorer.qbitx.org/block/238938"
+    }
+   ]
   },
   {
    "id": "pqch",
@@ -17268,7 +17655,8 @@
     },
     "block_interval_s": 60,
     "block_interval_source": "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/kernel/chainparams.cpp#L157",
-    "source_kind": "project"
+    "source_kind": "project",
+    "view_url": "https://explorer.pqch.org/"
    },
    "code": {
     "repo": "pqch-core/pqch"
@@ -17295,6 +17683,10 @@
    "algo_note": {
     "en": "Consensus rejects classical output types from height 0 (src/validation.cpp); the script interpreter verifies ML-DSA-44 together with Schnorr for normal spends and SLH-DSA-SHA2-128s as a recovery path; the wallet code creates only P2MR addresses (src/wallet/wallet.cpp).",
     "zh": "共识层自高度 0 起拒绝经典输出类型（src/validation.cpp）；脚本解释器验证普通花费的 ML-DSA-44 + Schnorr 双签，以及恢复路径的 SLH-DSA-SHA2-128s；钱包代码只生成 P2MR 地址（src/wallet/wallet.cpp）。"
+   },
+   "basis_cite": {
+    "url": "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/kernel/chainparams.cpp#L141",
+    "supports": "Mainnet parameters: classical output types are rejected from height 0 (PQRulesHeight)."
    }
   },
   {
@@ -17395,7 +17787,8 @@
      "url": "https://api.xion-mainnet-1.burnt.com"
     },
     "block_interval_s": null,
-    "block_interval_source": null
+    "block_interval_source": null,
+    "view_url": "https://www.mintscan.io/xion"
    },
    "code": {
     "repo": "burnt-labs/xion"
@@ -17433,6 +17826,10 @@
    "algo_note": {
     "en": "The node runs Cosmos SDK v0.55.0, whose signature check verifies ML-DSA-65 (x/auth/ante/sigverify.go); the chain's auth parameters include sig_verify_cost_mldsa65 = 750. The v32 upgrade applied at height 24,718,000.",
     "zh": "节点用 Cosmos SDK v0.55.0，其签名检查验证 ML-DSA-65（x/auth/ante/sigverify.go）；链上 auth 参数里有 sig_verify_cost_mldsa65 = 750。v32 升级在高度 24,718,000 生效。"
+   },
+   "basis_cite": {
+    "url": "https://github.com/burnt-labs/xion/releases/tag/v32.0.0",
+    "supports": "Release v32.0.0, which adds ML-DSA-65 (FIPS 204) signatures for native account keys."
    }
   }
  ],

@@ -188,6 +188,43 @@ def timeline_errors(c):
 BASIS_MAX_WORDS=30
 BASIS_TECH=re.compile(r'0x[0-9a-f]{6,}|src/|\.(go|cpp|rs|py)\b')
 
+def cited_urls(c, projects=None, sources=None):
+    """Every address a chain page shows as evidence: its sources, milestone and check sources, extra sources, and the
+    sources of its listed project."""
+    out = set()
+    for s in c.get('sources') or []:
+        out.add(s if isinstance(s, str) else s.get('url'))
+    for key in ('milestones', 'checks'):
+        for m in c.get(key) or []:
+            out.add(m.get('source_url'))
+            for x in m.get('extra_sources') or []:
+                out.add(x if isinstance(x, str) else x.get('url'))
+    for x in c.get('extra_sources') or []:
+        out.add(x if isinstance(x, str) else x.get('url'))
+    p = (projects or {}).get(c.get('projects_id')) if c.get('projects_id') else None
+    for sid in (p or {}).get('sources', []):
+        out.add((sources or {}).get(sid, {}).get('url'))
+    out.discard(None)
+    return out
+
+
+def basis_cite_errors(c, projects=None, sources=None):
+    """12-03: the stage sentence at the top of a chain page must cite a source that supports it. Every chain at stage 2
+    or more names that source in basis_cite, with a "supports" line saying what in the source backs the sentence, and
+    the source must be one the page already lists as evidence (so a reader finds it in the evidence list too)."""
+    b = c.get('basis_cite')
+    if not b:
+        return [f"{c['id']} is at stage {c['stage']} but has no basis_cite (url + supports) for its stage sentence"] if c.get('stage', 0) >= 2 else []
+    out = []
+    if not isinstance(b.get('url'), str) or not b['url'].startswith('https://'):
+        out.append(f"{c['id']}.basis_cite.url must be an https address")
+    if len((b.get('supports') or '').split()) < 4:
+        out.append(f"{c['id']}.basis_cite.supports must say in a few words what in the source backs the stage sentence")
+    if b.get('url') not in cited_urls(c, projects, sources):
+        out.append(f"{c['id']}.basis_cite.url is not among the chain's sources, milestones or extra sources: {b.get('url')}")
+    return out
+
+
 def basis_errors(c):
     """Problems with a chain's stage_basis.en: too many words, or a hash or file path."""
     en=(c.get('stage_basis') or {}).get('en') or ''
@@ -284,6 +321,8 @@ def validate_chains():
             require(isinstance(m.get('progress',True),bool),f'progress is true or false: {w}')
         errs=basis_errors(c)
         require(not errs,'Stage sentence (0.7.3 rule D):\n  '+'\n  '.join(errs))
+        errs=basis_cite_errors(c,projects_by_id,{s["id"]:s for s in read("sources.json")["sources"]})
+        require(not errs,'Stage sentence source (12-03):\n  '+'\n  '.join(errs))
         errs=timeline_errors(c)
         require(not errs,'Timeline rules (0.7.3 rule B and E):\n  '+'\n  '.join(errs))
         if c['stage']==4 and not c.get('pq_tool'):

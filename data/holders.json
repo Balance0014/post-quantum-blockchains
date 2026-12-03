@@ -30,12 +30,12 @@
  },
  "bnb-chain": {
   "today": {
-   "en": "BNB Chain mainnet has no post-quantum option; the proposals BEP-713 and BEP-736 are still open pull requests.",
-   "zh": "币安链主网上没有抗量子选项；BEP-713 和 BEP-736 提案仍是未合并的拉取请求。"
+   "en": "BNB Chain mainnet has no post-quantum option. BEP-736, which adds ML-DSA-44 and SLH-DSA verification precompiles for smart contracts, was merged as a Draft on 2026-12-03; BEP-713 is still an open pull request.",
+   "zh": "币安链主网上没有抗量子选项。为智能合约增加 ML-DSA-44 和 SLH-DSA 验签预编译的 BEP-736 已于 2026-12-03 以草案状态合并；BEP-713 仍是未合并的拉取请求。"
   },
   "signal": {
-   "en": "Watch for BEP-713 or BEP-736 being merged.",
-   "zh": "关注 BEP-713 或 BEP-736 是否合并。"
+   "en": "Watch for BEP-736 being scheduled into a BSC hard fork, and for BEP-713 being merged.",
+   "zh": "关注 BEP-736 是否排进 BSC 的硬分叉，以及 BEP-713 是否合并。"
   },
   "action": {
    "en": "There is no post-quantum step to take now; no post-quantum feature is on BSC testnet or mainnet.",
