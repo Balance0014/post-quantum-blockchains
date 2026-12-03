@@ -51,6 +51,19 @@ test.describe('Home', () => {
     for (const t of await page.locator('.lp-strip .lps-t').all()) expect((await t.getAttribute('title')).startsWith((await t.textContent()).trim())).toBe(true);
   });
 
+  // 12-03: the sparkline was cut in two after its draw-in (a dash pattern measured against pathLength); once drawn, and with
+  // motion off, the line carries no dash pattern, so it is whole
+  test('The quantum-talk sparkline is whole once drawn, and with motion off', async ({ page, browser }) => {
+    const sp = page.locator('.kpis .kpi.attk svg.spark polyline');
+    await page.waitForTimeout(1800);
+    expect(await sp.evaluate((e) => getComputedStyle(e).strokeDasharray)).toBe('none');
+    const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+    const p2 = await ctx.newPage();
+    await p2.goto(page.url());
+    expect(await p2.locator('.kpis .kpi.attk svg.spark polyline').evaluate((e) => getComputedStyle(e).strokeDasharray)).toBe('none');
+    await ctx.close();
+  });
+
   test('The quantum-talk card\'s ⓘ shows its definition', async ({ page }) => {
     const t = page.locator('.kpis .kpi .term.i').first();
     // the figures sit below the first screen; let the scroll finish first, as a scroll closes an open tooltip

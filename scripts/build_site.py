@@ -20,6 +20,7 @@ import io
 import hashlib
 import html
 from html.parser import HTMLParser
+import collections
 import json
 import re
 import shutil
@@ -2067,8 +2068,18 @@ def main():
             pages.append((lang, f"changes/{c['date']}/", dict(common, page='changes', chains=[], changes=changes[i:], issue=c['date'], names=names, rel=rel if i == 0 else None,
                                                              xnew=xin, origin=ORIGIN, feed=path_for(lang, 'changes/') + 'feed.xml'),
                           issue_title(c, lang) + t['title_tail'], t['changes_desc'], None))
-    for lang, rel, d, *_ in pages:
+    # the words a share sends (12-03): the page's own title; a chain page adds its coin's $ code after the name (X makes it a
+    # link), letters only and only when no other chain has the same code, the same sentence for every network
+    tk_n = collections.Counter(v.get('ticker') for v in views)
+    for lang, rel, d, title, *_ in pages:
         d['alt'] = path_for('zh' if lang == 'en' else 'en', rel)
+        st = title
+        if d.get('page') == 'chain':
+            c = d['chains'][0]
+            nm, tk = (c['zh_name'] if lang == 'zh' and c.get('zh_name') else c['name']), c.get('ticker') or ''
+            if re.fullmatch(r'[A-Za-z]{1,10}', tk) and tk_n[tk] == 1 and nm in st:
+                st = st.replace(nm, f'{nm}（${tk.upper()}）' if lang == 'zh' else f'{nm} (${tk.upper()})', 1)
+        d['share_t'] = st
 
     with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as f:
         json.dump([p[2] for p in pages], f, ensure_ascii=False)
