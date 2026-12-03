@@ -336,6 +336,8 @@ test.describe('Discussion on X', () => {
     await expect(page.locator('#xlist li[data-t]')).toHaveCount(w.every.length);
   });
 
+  // 12-03: the list shows the newest LIM posts that match until "Show more"; a chosen month shows all of that month
+  const LIM = 20;
   test('X page: counts, every post, and the type filters', async ({ page, u, request }) => {
     const w = await xWindow(request);
     await page.goto(u('x/'));
@@ -372,7 +374,7 @@ test.describe('Discussion on X', () => {
       await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(k);
       await expect(sel).toHaveValue(m);
       await sel.selectOption('');
-      await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(w.every.length);
+      await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(Math.min(LIM, w.every.length));
     }
     const btns = page.locator('.xbar [data-xt]');
     const n = await btns.count();
@@ -381,11 +383,39 @@ test.describe('Discussion on X', () => {
       const b = btns.nth(i), type = await b.getAttribute('data-xt'), want = w.every.filter((t) => t.type === type).length;
       await b.click();
       await expect(b).toHaveAttribute('aria-pressed', 'true');
-      await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(want);
+      await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(Math.min(LIM, want));
       await expect(page.locator('#xcount')).toContainText(String(want));
     }
     await btns.first().click();
-    await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(w.every.length);
+    await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(Math.min(LIM, w.every.length));
+    // "Show more (N)" opens the rest
+    if (w.every.length > LIM) {
+      await expect(page.locator('#xmore')).toHaveText(new RegExp(String(w.every.length - LIM)));
+      await page.locator('#xmore').click();
+      await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(w.every.length);
+      await expect(page.locator('#xmore')).toBeHidden();
+    }
+  });
+
+  test('X page: three figures, the role chips in one row, and a chain menu that works with the type filter', async ({ page, u, request, phone }) => {
+    const w = await xWindow(request);
+    await page.goto(u('x/'));
+    await expect(page.locator('.xks .xk')).toHaveCount(3);
+    await expect(page.locator('.xks .xk').first().locator('b')).toHaveText(String(w.every.length));
+    await expect(page.locator('[data-x="posts30"]')).toHaveText(/^\d+$/);
+    const tops = await page.locator('.xroles li').evaluateAll((ls) => ls.map((l) => Math.round(l.getBoundingClientRect().top)));
+    if (!phone) expect(new Set(tops).size, 'the role chips share one row').toBe(1);
+    // the chain with the most posts, then one of its types
+    const by = {}; for (const t of w.every) by[t.chain] = (by[t.chain] || 0) + 1;
+    const [id, n] = Object.entries(by).sort((a, b) => b[1] - a[1])[0];
+    await page.locator('select#xc').selectOption(id);
+    await expect(page.locator('#xcount')).toContainText(String(n));
+    await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(Math.min(LIM, n));
+    expect(await page.locator('#xlist li[data-t]:visible').evaluateAll((ls) => ls.every((l) => l.dataset.c === ls[0].dataset.c))).toBe(true);
+    const type = w.every.find((t) => t.chain === id).type, k = w.every.filter((t) => t.chain === id && t.type === type).length;
+    await page.locator(`.xbar [data-xt="${type}"]`).click();
+    await expect(page.locator('#xcount')).toContainText(String(k));
+    await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(Math.min(LIM, k));
   });
 
   test('X page: links to our pages open, outside links open a new tab, the rule links to the method', async ({ page, u, request }) => {

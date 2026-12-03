@@ -55,7 +55,7 @@ const UI = {
     nf_tok: ["Tokens issued on another chain (ERC-20, SPL, BEP-20) follow that chain: see ", "Ethereum", ", ", "Solana", " or ", "BNB Chain", "."], sub_gh: "Needs a GitHub account; include a primary source",
     en_nat_h: "Post-quantum native chains", en_nat_p: (m) => `${m} chains. Earliest:`, en_nat_go: "See all",
     kpi_nat: "post-quantum native chains, post-quantum by default since genesis",
-    ov_native: (m) => `Also ${m} post-quantum native chains, all at stage 5. Show them`,
+    ov_native: (m) => `Also ${m} post-quantum native chains, all at stage 5.`, ov_native_go: "Show them",
     tl_keys: { native: "Post-quantum native", needs_upgrade: "Upgraded, opt-in on mainnet" },
     verdict_sub: (names, t3) => `${names ? `On mainnet today: ${names}. ` : ""}${t3 ? `Next closest, on a public testnet: ${t3}. ` : ""}Every rating links to a primary source.`,
     kpi_top: (n) => `of the chains in the CoinGecko top ${n} that need upgrading offer post-quantum signatures on mainnet`,
@@ -132,7 +132,7 @@ const UI = {
     source: "Source", undated: "Undated", status: "Status",
     c_eyebrow: "Weekly changes", c_title: (n, s) => `${n} change${n === 1 ? "" : "s"} logged, ${s === 0 ? "no stage changes" : s + " stage change" + (s === 1 ? "" : "s")}.`,
     c_sub: "Changes since last week, reviewed by a person.",
-    cr_sub: "Facts corrected in this release, one row per change, by chain.", cr_n: (n) => `${n} correction${n === 1 ? "" : "s"}`,
+    cr_sub: "Facts corrected in this release, one row per change, by chain.", rel_h: (v) => `What changed for holders in ${v}`, rel_none: (p) => `No chain changed stage and no chain was added since version ${p}.`, rel_add: "New chain", cr_all: (n) => `Corrections (${n})`, cr_n: (n) => `${n} correction${n === 1 ? "" : "s"}`,
     cr_line: (d, w) => `Corrected ${d}: ${w}`, cr_f: { timeline: "Timeline", latest: "Latest milestone", since: "Post-quantum since", note: "Note" },
     c_empty_h: "Changes, week by week", c_empty_p: "No issues yet.", c_rss: "Follow by RSS",
     c_s1: "stage changes", c_s2: "changes logged", c_s3: "chains checked", c_stage: "Stage", c_older: "Earlier issues",
@@ -146,7 +146,7 @@ const UI = {
     at_risk: "This measures attention, not risk.", at_cmp: (a, b) => `Last 7 days: ${a}–${b}`,
     at_sub: "",
     at_s1: "posts in the last 7 days (complete)", at_s2: "against the 7 days before", at_s2s: (n) => `${n} in the 7 days before`, at_s3: "against the 52-week average", at_s3s: (n) => `average ${n} a week`,
-    at_rank: (k, n, w) => `${k === 1 ? "Highest" : ordinal(k) + " highest"} of ${n} complete weeks since 2018 (week of ${w})`, at_rank_def: "Only complete Monday–Sunday weeks are ranked; the week in progress is not. Flagged weeks are left out.", at_mark: "last 7 days (complete)", at_run: (k) => `This week, in progress (day ${k} of 7)`,
+    at_rank: (k, n, w) => `${k === 1 ? "Highest" : ordinal(k) + " highest"} of ${n} complete weeks since 2018 (week of ${w})`, at_rank_def: "Only complete Monday–Sunday weeks are ranked; the week in progress is not. Flagged weeks are left out.", at_mark: "rolling 7-day total", at_run: (k) => `This week so far (day ${k} of 7)`,
     at_ch: "Posts per week, by language", at_ctl: "Chart range and scale", at_r2: "2 years", at_r5: "5 years", at_rall: "Since 2018", at_lin: "Linear", at_log: "Log",
     at_posts: "Posts", at_en: "English", at_zh: "Chinese", at_other: "Other languages", at_k_flag: "Flagged week",
     at_chart_alt: (a, b) => `Posts on X per week mentioning quantum and crypto keywords, ${a} to ${b}, stacked by language, with numbered flags on the peaks`,
@@ -154,9 +154,9 @@ const UI = {
     at_ch_note: (r, m) => `Numbered flags mark peaks: complete weeks with at least ${r} times the median of the 8 normal weeks before and at least ${m} posts; tap one to see what happened at the time. Striped weeks are flagged (spam, or a jump with no matching news): their counts are drawn as they are but left out of the baseline, the rank and the peaks.`,
     at_tip_all: (n) => `${n} posts`, at_tip_r: (r) => `${r} times the median of the 8 normal weeks before`, 
     at_ev_h: "Peaks and what happened at the time", at_ev_p: "Timing is not proof of cause.",
-    at_ev_wait: "Cause not identified", at_ev_now: "now",
+    at_ev_wait: "Cause not identified", at_ev_none: (n) => `No event found (peak ${n})`, at_ev_none_n: "“No event found”: no event with a primary source was found for that week.", at_ev_now: "now",
     at_ev_q: (n, r, b) => `${n} posts that week, ${r} times the usual level; ${b == null ? "not back to the usual level yet" : b > 12 ? "stayed above the earlier level for months" : b === 1 ? "back to the usual level the next week" : `back to the usual level after ${b} weeks`}.`,
-    at_ev_run: (n, d, k) => `${n} posts on ${d}. This week, in progress (day ${k} of 7): not compared yet.`,
+    at_ev_run: (n, d, k) => `${n} posts on ${d}. This week so far (day ${k} of 7): not compared yet.`,
     at_ev_nopk: (n, d) => `${n} posts on ${d}; that week did not reach the peak rule.`, at_ev_fl: (n) => `${n} posts that week.`, at_ev_flk: "Flagged week",
     at_dl_h: "Download, cite and embed", at_dl_w: "Weekly CSV", at_dl_d: "Daily CSV", at_dl_wj: "Weekly JSON", at_dl_dj: "Daily JSON", at_cite_h: "Cite this",
     at_cite_acc: (v, d) => `, data version ${v}, accessed ${d}.`,
@@ -304,7 +304,7 @@ const UI = {
     view: { use: "On mainnet (stage 4–5)", close: "On a public testnet", move: "Milestone in 90 days", quiet: "No milestone in 12 months", broken: "Old parameters broken", custom: "Custom scheme", claim: "Project statement only" },
     sort_prog: "Latest milestone", sort_n90: "Most progress, 90 days", sort_by: "Sort",
     q5_h: "Five questions for holders", q5_note: "",
-    q_risk_h: "Caveats", q_risk_r: "",
+    q_risk_h: "What should holders watch for?", q_risk_r: "",
     risk: { custom: (n) => `${n} ${n === 1 ? "chain uses" : "chains use"} a custom scheme, or a variant with no outside review`, claim: (n) => `${n} ${n === 1 ? "chain rests" : "chains rest"} a key date or its stage on the project's own statement` },
     q_use_h: "On mainnet today", q_use_r: "Stage 4–5: mainnet opt-in or default",
     t_default: "Used by default", t_optin: "Can be chosen",
@@ -351,7 +351,7 @@ const UI = {
     nf_tok: ["发在别的链上的代币（ERC-20、SPL、BEP-20）跟着所在的链走：看", "以太坊", "、", "Solana", " 或 ", "BNB Chain", "。"], sub_gh: "需要 GitHub 账号，附出处",
     en_nat_h: "原生抗量子链", en_nat_p: (m) => `共 ${m} 条，最早的几条：`, en_nat_go: "看全部",
     kpi_nat: "条原生抗量子链，从创世起默认使用抗量子签名",
-    ov_native: (m) => `另有 ${m} 条原生抗量子链（都是阶段 5）。点这里查看`,
+    ov_native: (m) => `另有 ${m} 条原生抗量子链（都是阶段 5）。`, ov_native_go: "点这里查看",
     tl_keys: { native: "原生抗量子", needs_upgrade: "升级后可选" },
     verdict_sub: (names, t3) => `${names ? `今天主网上已有的：${names}。` : ""}${t3 ? `离主网最近、已上公开测试网的：${t3}。` : ""}每个阶段都附出处。`,
     kpi_top: (n) => `CoinGecko 前 ${n} 里需要升级的链中，主网已有抗量子签名`,
@@ -426,7 +426,7 @@ const UI = {
     source: "出处", undated: "日期不详", status: "状态",
     c_eyebrow: "每周变化", c_title: (n, s) => `本期记录 ${n} 条变化，${s === 0 ? "没有链调整阶段" : `${s} 条链调整了阶段`}。`,
     c_sub: "上周以来的变化，经人工核对。",
-    cr_sub: "这一版更正过的事实，一处一行，按链分组。", cr_n: (n) => `${n} 处更正`,
+    cr_sub: "这一版更正过的事实，一处一行，按链分组。", rel_h: (v) => `${v} 版对持币人的变化`, rel_none: (p) => `与 ${p} 版相比，没有链的阶段变化，也没有新增链。`, rel_add: "新增链", cr_all: (n) => `更正（${n} 处）`, cr_n: (n) => `${n} 处更正`,
     cr_line: (d, w) => `${d} 更正：${w}`, cr_f: { timeline: "时间线", latest: "最新里程碑", since: "抗量子启用时间", note: "备注" },
     c_empty_h: "每周变化记录", c_empty_p: "还没有发布过一期。", c_rss: "用 RSS 订阅",
     c_s1: "次阶段调整", c_s2: "条变化", c_s3: "条链已核对", c_stage: "阶段", c_older: "往期",
@@ -440,7 +440,7 @@ const UI = {
     at_risk: "它衡量的是关注度，不是风险。", at_cmp: (a, b) => `最近 7 天：${a}–${b}`,
     at_sub: "",
     at_s1: "最近 7 天的帖子（已结束）", at_s2: "比前 7 天", at_s2s: (n) => `前 7 天 ${n} 条`, at_s3: "比过去 52 周平均", at_s3s: (n) => `平均每周 ${n} 条`,
-    at_rank: (k, n, w) => `在 2018 年以来 ${n} 个完整周中排第 ${k}（${w} 当周）`, at_rank_def: "只给完整的周（周一到周日）排名，进行中的周不排；标记周不计。", at_mark: "近 7 天（已结束）", at_run: (k) => `本周进行中（第 ${k}/7 天）`,
+    at_rank: (k, n, w) => `在 2018 年以来 ${n} 个完整周中排第 ${k}（${w} 当周）`, at_rank_def: "只给完整的周（周一到周日）排名，进行中的周不排；标记周不计。", at_mark: "滚动 7 天合计", at_run: (k) => `本周至今（第 ${k}/7 天）`,
     at_ch: "每周帖子数，按语言分", at_ctl: "图表范围和刻度", at_r2: "近 2 年", at_r5: "近 5 年", at_rall: "2018 年起", at_lin: "线性", at_log: "对数",
     at_posts: "帖子", at_en: "英文", at_zh: "中文", at_other: "其他语言", at_k_flag: "标记周", 
     at_chart_alt: (a, b) => `X 上每周提到量子和加密关键词的帖子数，${a} 至 ${b}，按语言叠放，高峰处有编号小旗`,
@@ -448,9 +448,9 @@ const UI = {
     at_ch_note: (r, m) => `编号小旗标出高峰：帖子数至少是前 8 个正常周中位数的 ${r} 倍、且不少于 ${m} 条的完整周，点开看同期发生的事。斜纹为标记周（垃圾信息，或查不到对应新闻的突增）：数照原样画，但不计入基线、排名和高峰。`,
     at_tip_all: (n) => `${n} 条帖子`, at_tip_r: (r) => `是前 8 个正常周中位数的 ${r} 倍`,
     at_ev_h: "高峰和同期发生的事", at_ev_p: "时间对得上不等于因果。",
-    at_ev_wait: "原因未查明", at_ev_now: "本周",
+    at_ev_wait: "原因未查明", at_ev_none: (n) => `未找到事件（${n} 号峰）`, at_ev_none_n: "“未找到事件”：那一周没有找到带一手出处的事件。", at_ev_now: "本周",
     at_ev_q: (n, r, b) => `这一周 ${n} 条，是平时的 ${r} 倍；${b == null ? "还没回到平时水平" : b > 12 ? "之后几个月都高于原来水平" : `${b} 周后回到平时水平`}。`,
-    at_ev_run: (n, d, k) => `${d} 当天 ${n} 条。本周进行中（第 ${k}/7 天），暂不比较。`,
+    at_ev_run: (n, d, k) => `${d} 当天 ${n} 条。本周至今（第 ${k}/7 天），暂不比较。`,
     at_ev_nopk: (n, d) => `${d} 当天 ${n} 条；那一周没有达到高峰标准。`, at_ev_fl: (n) => `这一周 ${n} 条。`, at_ev_flk: "标记周",
     at_dl_h: "下载、引用和嵌入", at_dl_w: "按周 CSV", at_dl_d: "按天 CSV", at_dl_wj: "按周 JSON", at_dl_dj: "按天 JSON", at_cite_h: "引用这句",
     at_cite_acc: (v, d) => `，数据版本 ${v}，取用于 ${d}。`,
@@ -598,7 +598,7 @@ const UI = {
     view: { use: "主网已可用（阶段 4–5）", close: "仅公共测试网", move: "近 90 天有里程碑", quiet: "12 个月无里程碑", broken: "旧参数已被攻破", custom: "自研方案", claim: "仅有项目自述" },
     sort_prog: "最新里程碑", sort_n90: "近 90 天进展最多", sort_by: "排序",
     q5_h: "持币人关心的五个问题", q5_note: "",
-    q_risk_h: "需留意", q_risk_r: "",
+    q_risk_h: "要留意什么？", q_risk_r: "",
     risk: { custom: (n) => `${n} 条链使用自研方案，或版本未经外部评估的变体`, claim: (n) => `${n} 条链的关键日期或阶段只以项目自述为依据` },
     q_use_h: "主网已可用", q_use_r: "阶段 4–5：主网可选或默认",
     t_default: "已默认使用", t_optin: "可选使用",
@@ -643,7 +643,7 @@ Object.assign(UI.en, {
   x_s: ["chains", "accounts", "original posts", "in the last 30 days"], x_s_h: (n) => `In the last ${n} days`,
   x_fact: (c, u, r, br, top, tt, tu, nat) => `Of the ${c} chains with posts in these 90 days, ${u} (${nat} of them post-quantum native) offer post-quantum signatures on mainnet and ${r} do not yet (${br}). Of the ${top} chains in the CoinGecko top ${D.top_n} that need upgrading, ${tt} are discussed on X, and ${tu} of those offer post-quantum signatures on mainnet.`,
   x_stage_short: ["nothing public", "research", "proposal", "testnet"],
-  x_roles_h: (n) => `Who wrote the ${n} posts recorded here`, x_s_sub: (a, c, m) => `from ${a} accounts on ${c} chains; ${m} of them in the last 30 days.`,
+  x_roles_h: (n) => `Who wrote the ${n} posts`, x_k: (d) => ["posts in all", `in the last ${d} days`, "in the last 30 days"], x_k_sub: (a, ch) => `${a} accounts · ${ch} chains`, x_clab: "Chain", x_call: "All chains", x_more: (n) => `Show more (${n})`, x_s_sub: (a, c, m) => `from ${a} accounts on ${c} chains; ${m} of them in the last 30 days.`,
   x_all: "All", x_count: (n) => `${n} ${n === 1 ? "post" : "posts"}`, x_filter: "Type of post",
   x_list_h: (d) => `Every post since ${d}, newest first`, x_jump: "Jump to month", x_mlab: "Month", x_mall: "All months", x_mo: (m, n) => `${m} (${n})`, x_month: (y, m) => `${MONTHS_EN[m - 1]} ${y}`, x_month_s: (y, m) => `${MON[m - 1]} ${y}`, x_month_o: (y, m, n) => `${MON[m - 1]} ${y} (${n})`,
   /* who is speaking: a post whose speaker has not been sorted yet shows no label */
@@ -665,7 +665,7 @@ Object.assign(UI.zh, {
   x_s: ["条链", "个账号", "条原帖", "近 30 天"], x_s_h: (n) => `近 ${n} 天`,
   x_fact: (c, u, r, br, top, tt, tu, nat) => `近 90 天有帖子的 ${c} 条链里，主网已有抗量子签名的 ${u} 条（其中原生抗量子链 ${nat} 条），还没有的 ${r} 条（${br}）；CoinGecko 前 ${D.top_n} 里需要升级的 ${top} 条里有 ${tt} 条在 X 上谈，其中主网已有的 ${tu} 条。`,
   x_stage_short: ["暂无公开进展", "研究", "提案", "测试网"],
-  x_roles_h: (n) => `已收录的 ${n} 条帖子是谁发的`, x_s_sub: (a, c, m) => `来自 ${c} 条链的 ${a} 个账号，其中近 30 天 ${m} 条。`,
+  x_roles_h: (n) => `这 ${n} 条是谁发的`, x_k: (d) => ["条帖子（全部）", `条（近 ${d} 天）`, "条（近 30 天）"], x_k_sub: (a, ch) => `${a} 个账号 · ${ch} 条链`, x_clab: "链", x_call: "全部链", x_more: (n) => `再显示 ${n} 条`, x_s_sub: (a, c, m) => `来自 ${c} 条链的 ${a} 个账号，其中近 30 天 ${m} 条。`,
   x_all: "全部", x_count: (n) => `${n} 条`, x_filter: "帖子类型",
   x_list_h: (d) => `${d} 以来的全部帖子，新的在上`, x_jump: "按月跳转", x_mlab: "月份", x_mall: "全部月份", x_mo: (m, n) => `${m}（${n}）`, x_month: (y, m) => `${y} 年 ${m} 月`, x_month_s: (y, m) => `${y} 年 ${m} 月`, x_month_o: (y, m, n) => `${y} 年 ${m} 月（${n}）`,
   x_role: { official: "官方", founder_core: "创始人或核心开发者", proposal_author: "提案作者", researcher: "研究者", kol: "评论者", community: "社区贡献者" },
@@ -1403,11 +1403,12 @@ const ICON_LINK = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="
 const mfB = (title) => `<button type="button" class="mf-b" aria-expanded="false" aria-label="${esc(title)}">${ICON_CHEV}</button>`;
 const FIG_PAGE = { "fig-since": "milestones/", "fig-run": "milestones/", "fig-months": "milestones/" }; /* charts shown on the milestones page, not the home page */
 const FOLD_M = new Set(["fig-stages", "fig-since", "fig-run", "fig-months", "fig-years", "fig-algo"]); /* charts a phone shows folded (the stage chart's bar is also in the first entry card) */
+const OPEN_M = new Set(["fig-stages", "fig-since"]); /* the first chart of the home and milestones pages starts open on a phone (12-03) */
 function fig(o) {
-  const f = FOLD_M.has(o.id);
+  const f = FOLD_M.has(o.id), op = f && OPEN_M.has(o.id);
   const share = shareMenu({ id: o.id, url: `${D.site_url}${FIG_PAGE[o.id] || ""}#${o.id}`, date: D.asof, csv: o.csv,
     src: `${esc(L("fig_src"))}${CO()}${o.src} · ${esc(L("fig_asof")(fmtDate(D.asof)))}` });
-  return `<figure class="fig${f ? " mf" : ""}" id="${o.id}" aria-labelledby="${o.id}-h"><figcaption class="fig-h${f ? " mf-h" : ""}"><div class="fig-t"><${o.h} id="${o.id}-h">${esc(o.title)}</${o.h}>${o.scope ? scopeL(o.scope, "span") : ""}${o.tools || ""}<span class="fig-sh">${share}</span>${f ? mfB(o.title) : ""}</div>${o.sub ? `<p>${o.sub}</p>` : ""}</figcaption><div class="fig-b">${WMC()}${o.body}</div></figure>`;
+  return `<figure class="fig${f ? " mf" : ""}${op ? " open" : ""}" id="${o.id}" aria-labelledby="${o.id}-h"><figcaption class="fig-h${f ? " mf-h" : ""}"><div class="fig-t"><${o.h} id="${o.id}-h">${esc(o.title)}</${o.h}>${o.scope ? scopeL(o.scope, "span") : ""}${o.tools || ""}<span class="fig-sh">${share}</span>${f ? (op ? mfB(o.title).replace('aria-expanded="false"', 'aria-expanded="true"') : mfB(o.title)) : ""}</div>${o.sub ? `<p>${o.sub}</p>` : ""}</figcaption><div class="fig-b">${WMC()}${o.body}</div></figure>`;
 }
 /* the chains on mainnet with post-quantum signatures that a "since when" chart cannot place: no sourced start date; named from the data */
 const undatedNote = () => { const u = D.chains.filter((c) => c.stage >= 4 && !c.since); return u.length ? `<p class="note-small fig-nd">${esc(L("nd_note")(u.map(name).join(lang === "zh" ? "、" : ", ")))}</p>` : ""; };
@@ -1528,7 +1529,7 @@ function buildShots() {
     /* a line that asks the reader to click means nothing on an image */
     c.querySelectorAll(".fig-t > :not(h2):not(h3), .am-more, .qcta, .anchor, .mf-b, .term.i").forEach((e) => e.remove()); /* the ⓘ buttons too, before the text below is rewritten (or their "?" stays as text) */
     c.querySelectorAll(".fig-h > p").forEach((p) => { p.textContent = p.textContent.replace(/\s*(Select a stage to filter the table\.|点选阶段可筛选下方表格。)$/, ""); });
-    c.querySelectorAll(".ov-nat").forEach((e) => { e.textContent = e.textContent.replace(/\s*(Show them|点这里查看)\s*→?\s*$/, ""); });
+    c.querySelectorAll(".ov-nat button").forEach((e) => e.remove());
     c.querySelectorAll('[aria-hidden="true"]').forEach((e) => { if (/^[→↗]$/.test(e.textContent.trim())) e.remove(); });
     c.querySelectorAll(".amap").forEach((e) => e.classList.add("open"));
     c.querySelectorAll("[id]").forEach((e) => e.removeAttribute("id"));
@@ -1576,7 +1577,7 @@ function stackHTML(top) {
   const legend = by.map((n, s) => n === 0 ? "" : `<button type="button" class="s${s}" data-stage="${s}" aria-label="${esc(L("ov_seg")(s, stageName(s), n))}"><span class="k"><i></i>${s} · ${esc(stageName(s))}</span><span class="c">${n}</span></button>`).join("");
   const who = `<div class="who">${[5, 4, 3, 2].filter((s) => by[s]).map((s) => `<div class="who-r">${badge(s)}<span>${top.filter((c) => c.stage === s).sort((a, b) => a.rank - b.rank).map((c) => `<a href="${chainURL(c.id)}">${esc(name(c))}</a>`).join(lang === "zh" ? "、" : ", ")}</span></div>`).join("")}
     <p class="note-small">${esc(L("ov_rest")(by[0] + by[1]))}</p>
-    <button type="button" class="link-btn ov-nat" data-cat="native">${esc(L("ov_native")(D.head.cats.native))} <span aria-hidden="true">→</span></button></div>`;
+    <p class="ov-nat">${esc(L("ov_native")(D.head.cats.native))}${lang === "zh" ? "" : " "}<button type="button" class="link-btn" data-cat="native">${esc(L("ov_native_go"))} <span aria-hidden="true">→</span></button></p></div>`;
   return fig({ id: "fig-stages", h: "h2", tools: info(L("ov_note")(top.length, fmtDate(D.mcap_date)), L("ov_title")(top.length)), title: L("ov_title")(top.length), sub: "", csv: "chart-top-stages.csv",
     src: `${SRC_CHAINS} · ${esc(L("mcap_src")(fmtDate(D.mcap_date)))}`,
     body: `<div class="stack grow-x" role="group" aria-label="${esc(L("ov_title")(top.length))}">${segs}</div><div class="legend6">${legend}</div>${who}` });
@@ -2416,7 +2417,7 @@ function renderX() {
   const months = [...new Set(X.map((t) => t.date.slice(0, 7)))];
   const ym = (m) => [+m.slice(0, 4), +m.slice(5, 7)];
   const who = (t) => nameOf(t.chain) ? `<a class="xc" href="${chainURL(t.chain)}">${chainIcon({ id: t.chain, icon: D.names[t.chain].icon, name: D.names[t.chain].en })}${esc(nameOf(t.chain))}</a> · ` : "";
-  const mon = (m) => { const ts = X.filter((t) => t.date.slice(0, 7) === m), xl = xList(ts, who); return `<section class="xmon" id="x-${m}" data-m="${m}"><h3 class="xmh">${esc(L("x_month")(...ym(m)))}<span class="n mono">${ts.length}</span></h3>${xl.head}<ol class="xl">${xl.items.map((h, i) => h.replace(/^<li/, `<li data-t="${ts[i].type}"`)).join("")}</ol></section>`; };
+  const mon = (m) => { const ts = X.filter((t) => t.date.slice(0, 7) === m), xl = xList(ts, who); return `<section class="xmon" id="x-${m}" data-m="${m}"><h3 class="xmh">${esc(L("x_month")(...ym(m)))}<span class="n mono">${ts.length}</span></h3>${xl.head}<ol class="xl">${xl.items.map((h, i) => h.replace(/^<li/, `<li data-t="${ts[i].type}" data-c="${ts[i].chain}"`)).join("")}</ol></section>`; };
   const per = (m) => X.filter((t) => t.date.slice(0, 7) === m).length;
   /* F6 (boss 12-03 "a filter, not a tiled row"): one Month menu next to the type filter, newest first, "2026-12 (15)";
      a chosen month shows only that month and goes into the address as #m-2026-12, so the view can be shared */
@@ -2425,39 +2426,57 @@ function renderX() {
   const listH = L("x_list_h")(fmtDate(X.reduce((a, t) => (t.date < a ? t.date : a), X.length ? X[0].date : D.checked)));
   /* who is posting: the six roles, one per line, with how many of the posts below each one wrote */
   /* rule C: the list names its own total; a role nobody posted under is left out */
-  const roles = `<p class="xroles-h">${esc(L("x_roles_h")(X.length))}</p><ul class="xroles">${Object.entries(L("x_role")).map(([k, v]) => [v, X.filter((t) => t.role === k).length]).filter(([, n]) => n).map(([v, n]) => `<li><span class="xrole">${esc(v)}</span><span class="n">${esc(L("x_count")(n))}</span></li>`).join("")}</ul>`;
+  /* 12-03: one compact row of role chips, each with its count */
+  const roles = `<div class="xroles"><span class="lab">${esc(L("x_roles_h")(X.length))}</span><ul>${Object.entries(L("x_role")).map(([k, v]) => [v, X.filter((t) => t.role === k).length]).filter(([, n]) => n).map(([v, n]) => `<li><span class="xrole">${esc(v)}</span><span class="n mono">${n}</span></li>`).join("")}</ul></div>`;
+  /* three figures from the data: every post recorded, the last s.days days, the last 30 days */
+  const allWho = new Set(X.map((t) => t.who)).size, allCh = new Set(X.map((t) => t.chain)).size, K = L("x_k")(s.days);
+  const kc = (b, lab, sub) => `<div class="card xk"><b>${b}</b><span class="l">${esc(lab)}</span>${sub ? `<small>${sub}</small>` : ""}</div>`;
+  const kpis = `<div class="xks">${kc(X.length, K[0], esc(L("x_k_sub")(allWho, allCh)))}${kc(`<span data-x="posts">${s.posts}</span>`, K[1], L("x_k_sub")(`<span data-x="accounts">${s.accounts}</span>`, `<span data-x="chains">${s.chains}</span>`))}${kc(`<span data-x="posts30">${s.posts30}</span>`, K[2], "")}</div>`;
+  /* a chain menu: the chains with posts, by name, each with its count; it works with the type filter and the month menu */
+  const chs = [...new Set(X.map((t) => t.chain))].filter((id) => nameOf(id)).sort((a, b) => nameOf(a).localeCompare(nameOf(b)));
+  const csel = `<label class="xmsel"><span class="lab">${esc(L("x_clab"))}</span><select id="xc">${[`<option value="">${esc(L("x_call"))}</option>`, ...chs.map((id) => `<option value="${id}">${esc(L("x_mo")(nameOf(id), X.filter((t) => t.chain === id).length))}</option>`)].join("")}</select></label>`;
   put("app", () => `<div class="page">
-    <section class="issue"><span class="eyebrow">${esc(L("x_eyebrow")(fmtDate(D.checked)))}</span><h1>${esc(L("x_title"))}</h1><p data-desc>${esc(L("x_lede"))}</p>${roles}</section>
-    <h2 class="xsh">${esc(L("x_s_h")(s.days))}</h2>
-    <div class="stat xs one"><div class="card"><b data-x="posts">${s.posts}</b><span>${esc(L("x_s")[2])}</span></div><p class="xs-sub">${L("x_s_sub")(`<b data-x="accounts">${s.accounts}</b>`, `<b data-x="chains">${s.chains}</b>`, `<b data-x="posts30">${s.posts30}</b>`)}</p></div>
-    <p class="xfact">${esc(L("x_fact")(s.chains, s.usable, s.chains - s.usable, br, s.top, s.top_talk, s.top_usable, s.usable_native))}</p>
+    <section class="issue"><span class="eyebrow">${esc(L("x_eyebrow")(fmtDate(D.checked)))}</span><h1>${esc(L("x_title"))}</h1><p data-desc>${esc(L("x_lede"))}</p></section>
+    ${kpis}${roles}
     <h2 class="xsh">${esc(listH)}</h2>
-    <div class="xbar"><div class="fgroup" role="group" aria-label="${esc(L("x_filter"))}">${fb("", L("x_all"), X.length)}${types.map((k) => fb(k, L("xt_type")[k], X.filter((t) => t.type === k).length)).join("")}</div>${msel}<span class="count" id="xcount" role="status">${esc(L("x_count")(X.length))}</span></div>
-    <section class="xtalk xall" aria-label="${esc(listH)}"><div id="xlist">${months.map(mon).join("")}</div></section>
+    <div class="xbar"><div class="fgroup" role="group" aria-label="${esc(L("x_filter"))}">${fb("", L("x_all"), X.length)}${types.map((k) => fb(k, L("xt_type")[k], X.filter((t) => t.type === k).length)).join("")}</div><div class="xsels">${csel}${msel}</div><span class="count" id="xcount" role="status">${esc(L("x_count")(X.length))}</span></div>
+    <section class="xtalk xall" aria-label="${esc(listH)}"><div id="xlist">${months.map(mon).join("")}</div><button type="button" class="btn xmore" id="xmore" hidden></button></section>
+    <p class="note-small xfact">${esc(L("x_fact")(s.chains, s.usable, s.chains - s.usable, br, s.top, s.top_talk, s.top_usable, s.usable_native))}</p>
     <p class="note-small xrule">${esc(L("x_rule"))}${SEP(L("x_rule"))}<a href="${href("method/")}#xtalk">${esc(L("x_rule_link"))} <span aria-hidden="true">→</span></a></p>
   </div>`);
   if (PRE) return;
-  const bar = document.querySelector(".xbar"), sel = document.getElementById("xm");
-  const st = { t: "", m: "" };
+  const bar = document.querySelector(".xbar"), sel = document.getElementById("xm"), csl = document.getElementById("xc"), more = document.getElementById("xmore");
+  /* t type, c chain, m month; without a month only the newest LIM matching posts show until "Show more" (without script, all show) */
+  const st = { t: "", c: "", m: "", all: false }, LIM = 20;
   /* one pass applies both filters: a post shows when its type matches; a month shows when it is the chosen one (or all) and
      still has a post; the month menu's counts follow the type filter, and a month with none of that type is disabled */
   const apply = () => {
-    let n = 0;
+    let n = 0, idx = 0;
     bar.querySelectorAll("[data-xt]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.xt === st.t)));
     document.querySelectorAll("#xlist .xmon").forEach((sec) => {
-      let k = 0;
-      sec.querySelectorAll("li[data-t]").forEach((li) => { const on = !st.t || li.dataset.t === st.t; li.hidden = !on; k += on; });
+      let k = 0, vis = 0;
+      const inM = !st.m || sec.dataset.m === st.m;
+      sec.querySelectorAll("li[data-t]").forEach((li) => {
+        const on = (!st.t || li.dataset.t === st.t) && (!st.c || li.dataset.c === st.c);
+        const show = on && inM && (st.m || st.all || idx < LIM);
+        if (on && inM) idx++;
+        li.hidden = !show; k += on; vis += show;
+      });
       sec.querySelector(".xmh .n").textContent = k;
       const o = sel && sel.querySelector(`option[value="${sec.dataset.m}"]`);
       if (o) { o.disabled = !k; o.textContent = L("x_mo")(sec.dataset.m, k); }
-      const show = k > 0 && (!st.m || sec.dataset.m === st.m);
-      sec.hidden = !show; if (show) n += k;
+      sec.hidden = !vis; if (inM) n += k;
     });
+    const rest = st.m || st.all ? 0 : Math.max(0, idx - LIM);
+    more.hidden = !rest; more.textContent = L("x_more")(rest);
     document.getElementById("xcount").textContent = L("x_count")(n);
     if (sel) sel.value = st.m;
+    if (csl) csl.value = st.c;
   };
   const fromHash = () => { const h = location.hash.match(/^#(?:m|x)-(\d{4}-\d{2})$/); st.m = h && months.includes(h[1]) ? h[1] : ""; apply(); };
-  bar.addEventListener("click", (e) => { const b = e.target.closest("[data-xt]"); if (!b) return; st.t = b.dataset.xt; apply(); });
+  bar.addEventListener("click", (e) => { const b = e.target.closest("[data-xt]"); if (!b) return; st.t = b.dataset.xt; st.all = false; apply(); });
+  if (csl) csl.addEventListener("change", () => { st.c = csl.value; st.all = false; apply(); });
+  more.addEventListener("click", () => { st.all = true; apply(); });
   if (sel) sel.addEventListener("change", () => { st.m = sel.value; history.replaceState(null, "", st.m ? `#m-${st.m}` : location.pathname + location.search); apply(); });
   window.addEventListener("hashchange", fromHash);
   fromHash();
@@ -2482,14 +2501,25 @@ function renderChanges() {
   if (C.kind === "corrections") {
     /* a corrections issue: one group per chain (its anchor is the chain id, which the chain page's "Corrected" line links to) */
     const groups = C.chains.map((g) => `<section class="cr-g" id="${esc(g.chain)}" aria-labelledby="cr-${esc(g.chain)}"><h2 id="cr-${esc(g.chain)}"><a href="${chainURL(g.chain)}">${esc(nameOf(g.chain) || g.chain)}</a></h2><table class="cr-t"><tbody>${g.items.map((x) => `<tr><th scope="row">${esc(L("cr_f")[x.field])}</th><td>${esc(T(x))}</td></tr>`).join("")}</tbody></table></section>`).join("");
+    /* first what changed for holders in this release (stage changes and new chains, from the data), then the corrections, folded */
+    const R = D.rel, nmL = (id) => `<a href="${chainURL(id)}">${esc(nameOf(id) || id)}</a>`;
+    const relHTML = R ? `<section class="card rel" aria-labelledby="rel-h"><h2 id="rel-h">${esc(L("rel_h")(R.version))}</h2>${R.stage.length || R.added.length
+      ? `<ul>${R.stage.map((s) => `<li>${nmL(s.id)} · ${esc(L("c_stage"))} <span class="mono">${s.from} → ${s.to}</span>${s.date ? ` · ${esc(fmtDate(s.date))}` : ""}${s.url ? ` · <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(host(s.url))} ↗</a>` : ""}</li>`).join("")}${R.added.map((id) => `<li>${esc(L("rel_add"))} · ${nmL(id)}</li>`).join("")}</ul>`
+      : `<p>${esc(L("rel_none")(R.prev))}</p>`}</section>` : "";
     put("app", () => `<div class="page">
-    <section class="issue"><span class="eyebrow">${esc(L("c_eyebrow"))}</span><h1>${esc(T(C.title))}</h1><p data-desc>${esc(L("cr_sub"))}</p></section>
-    <div class="cr-list">${groups}</div>
+    <section class="issue"><span class="eyebrow">${esc(L("c_eyebrow"))}</span><h1>${esc(T(C.title))}</h1></section>
+    ${relHTML}
+    <details class="cr-all"><summary>${esc(L("cr_all")(nOf(C)))}${ICON_CHEV}</summary><p data-desc class="note-small">${esc(L("cr_sub"))}</p><div class="cr-list">${groups}</div></details>
     ${olderHTML}
     ${rss}
     ${fixBox}
   </div>`);
-    if (!PRE) initFeedCopy();
+    if (!PRE) {
+      initFeedCopy();
+      /* a chain page's "Corrected" link points to its group: open the fold so the rows show */
+      const openTo = () => { const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); const d = t && t.closest("details"); if (d && !d.open) { d.open = true; t.scrollIntoView(); } };
+      openTo(); window.addEventListener("hashchange", openTo);
+    }
     return;
   }
   const items = C.items.map((it) => {
@@ -2978,12 +3008,13 @@ function renderAttention() {
   const pick = () => st.range === "all" ? all : all.slice(-(st.range === "2y" ? 104 : 260));
   const btn = (k, v, t) => `<button type="button" class="btn sm" data-${k}="${v}" aria-pressed="${String(st[k === "range" ? "range" : "log"]) === String(v)}">${esc(t)}</button>`;
   /* an event: what happened, its primary source and the quoted line */
-  const evHTML = (x) => `<p>${esc(x.what)}${SEP(x.what)}<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(host(x.url))} ↗</a></p>${x.quote ? `<blockquote class="att-quote" lang="en">“${esc(x.quote)}”</blockquote>` : ""}`;
-  const row = (id, n, d, body, q) => `<li${id ? ` id="${id}"` : ""} class="att-ev"><span class="att-n mono${typeof n === "number" ? "" : /^<i/.test(n) ? " fl" : " now"}">${n}</span><div class="att-ev-b"><span class="note-small mono">${esc(fmtDate(d))}</span>${body}<p class="note-small">${esc(q)}</p></div></li>`;
+  const evHTML = (x) => `<p>${esc(x.what)}${SEP(x.what)}<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(host(x.url))} ↗</a></p>${x.quote ? `<blockquote class="att-quote" lang="en">${lang === "zh" ? `<span class="q-src" lang="zh">原文</span>` : ""}“${esc(x.quote)}”</blockquote>` : ""}`;
+  const row = (id, n, d, body, q) => `<li${id ? ` id="${id}"` : ""} class="att-ev"><span class="att-n mono${typeof n === "number" ? "" : /^<i/.test(n) ? " fl" : " now"}">${n}</span><div class="att-ev-b"><span class="note-small mono">${esc(fmtDate(d))}</span>${body}${q ? `<p class="note-small">${esc(q)}</p>` : ""}</div></li>`;
   const pend = A.pending.map((x) => row("", esc(L("at_ev_now")), x.date, evHTML(x), x.week_complete === false ? L("at_ev_run")(N0(x.day_count || 0), fmtDate(x.peak_day), A.days_in_last) : L("at_ev_nopk")(N0(x.day_count || 0), fmtDate(x.peak_day))));
   /* the peaks and the flagged weeks, newest first: a flagged week shows why it is flagged instead of an event */
-  const items = eps.filter((e) => e.events.length).map((e) => [e.week, row(`ev-${e.n}`, e.n, e.day,
-    e.events.map(evHTML).join(""), L("at_ev_q")(N0(e.all), e.ratio.toFixed(1), e.back_weeks))])
+  /* every numbered peak has its row (12-03): one with no sourced event says so instead of being left out */
+  const items = eps.map((e) => [e.week, row(`ev-${e.n}`, e.n, e.day,
+    ...(e.events.length ? [e.events.map(evHTML).join(""), L("at_ev_q")(N0(e.all), e.ratio.toFixed(1), e.back_weeks)] : [`<p>${esc(L("at_ev_none")(e.n))}</p>`, ""]))])
     .sort((a, b) => (a[0] < b[0] ? 1 : -1)).map((x) => x[1]);
   /* peaks with no cause found and flagged weeks (spam or a jump with no matching news) are listed in the method note, newest first */
   const hc = L("hist_cols"), xTable = (rs) => `<div class="scalebox"><table class="scale"><thead><tr><th scope="col">${esc(hc[0])}</th><th scope="col">${esc(L("at_posts"))}</th><th scope="col">${esc(hc[2])}</th></tr></thead><tbody>${rs.map(([id, d, n, why]) => `<tr id="${id}"><td class="mono" data-l="${esc(hc[0])}">${esc(fmtDate(d))}</td><td data-l="${esc(L("at_posts"))}">${esc(N0(n))}</td><td data-l="${esc(hc[2])}">${esc(why)}</td></tr>`).join("")}</tbody></table></div>`;
@@ -3009,7 +3040,7 @@ function renderAttention() {
       <p class="att-key">${[["en", "at_en"], ["zh", "at_zh"], ["other", "at_other"]].map(([k, t]) => `<span><i style="background:${ATT_C[k]}"></i>${esc(L(t))}</span>`).join("")}<span><i class="att-k-flag"></i>${esc(L("at_k_flag"))}${info(L("at_ch_note")(R.peak_ratio, N0(R.peak_min)), L("at_k_flag"))}</span><span><i class="att-k-dot"></i>${esc(L("at_mark"))}</span>${A.days_in_last < 7 ? `<span><i class="att-k-run"></i>${esc(L("at_run")(A.days_in_last))}</span>` : ""}</p>
       <div class="att-chart" id="att-chart">${attChart(pick(), eps, false)}<div class="att-tip" id="att-tip" hidden></div></div>
       <div class="fig-f att-f"><span class="row-btns"><button type="button" class="btn sm" data-att-dl="svg">${ICON_DL}SVG</button><button type="button" class="btn sm" data-att-dl="png">${ICON_DL}PNG</button></span></div></section>
-    <section class="att-sec" aria-labelledby="att-ev-h"><h2 id="att-ev-h">${esc(L("at_ev_h"))}</h2><p class="note-small">${esc(L("at_ev_p"))}</p><ol class="att-evs">${rows}</ol></section>
+    <section class="att-sec" aria-labelledby="att-ev-h"><h2 id="att-ev-h">${esc(L("at_ev_h"))}</h2><p class="note-small">${esc(L("at_ev_p"))}</p><ol class="att-evs">${rows}</ol>${noCause.length ? `<p class="note-small">${esc(L("at_ev_none_n"))}</p>` : ""}</section>
     <section class="att-sec" aria-labelledby="att-dl-h"><h2 id="att-dl-h">${esc(L("at_dl_h"))}</h2>
       <p class="row-btns">${dl("x_weekly.csv", L("at_dl_w"))}${dl("x_daily.csv", L("at_dl_d"))}${dl("x_weekly.json", L("at_dl_wj"))}${dl("x_daily.json", L("at_dl_dj"))}</p>
       ${fold(L("at_cite_h"), snipBox("att-cite", L("at_cite_h"), cite))}
@@ -3022,7 +3053,6 @@ function renderAttention() {
       ${M.excluded ? `<p><b>${esc(L("at_m3h"))}</b>${SEP(L("at_m3h"))}${list(M.excluded.map(codeify))}${lang === "zh" ? "。" : "."}</p>` : ""}
       ${A.cleaning ? `<p><b>${esc(L("at_mch"))}</b>${SEP(L("at_mch"))}${esc(A.cleaning)}</p>` : ""}
       <p><b>${esc(L("at_m5h"))}</b>${SEP(L("at_m5h"))}${esc(L("at_m5")(R.peak_ratio, N0(R.peak_min)))}</p>
-      ${noCause.length ? `<p><b>${esc(L("at_ev_wait"))}</b></p>${xTable(noCause.map((e) => [`ev-${e.n}`, e.day, e.all, L("at_tip_r")(e.ratio.toFixed(1))]))}` : ""}
       ${flagged.length ? `<p><b>${esc(L("at_k_flag"))}</b></p>${xTable(flagged.map((f) => [`fl-${f.week}`, f.week, f.all, f.reason]))}` : ""}
       ${M.limits ? `<p><b>${esc(L("at_m6h"))}</b></p><ul>${M.limits.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
       <p><b>${esc(L("at_m7h"))}</b>${SEP(L("at_m7h"))}<a href="${D.base}data/attention/query.txt">query.txt</a></p>${A.query_note ? `<p>${esc(A.query_note)}</p>` : ""}</div></details></section>

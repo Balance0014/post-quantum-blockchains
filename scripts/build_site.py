@@ -1782,6 +1782,23 @@ def headline(views, checked):
             'nat_extra': [nm(v) for v in views if v['stage'] != 5 and v['category'] == 'pre_mainnet' and v['mig'] and v['mig']['value'] == 'native']}
 
 
+def release_diff(views, release, hist):
+    """What changed for holders in this data version against the last archived one (archive/v/<version>/data/chains.json):
+    chains whose stage changed, with the dated, sourced step from stage-history.json, and chains added. None with no earlier archive."""
+    key = lambda v: tuple(int(x) for x in v.split('.'))
+    cur = release['data_version']
+    prev = sorted((p.name for p in ARCHIVE.iterdir() if (p / 'data' / 'chains.json').is_file() and key(p.name) < key(cur)), key=key) if ARCHIVE.exists() else []
+    if not prev:
+        return None
+    old = {c['id']: c['stage'] for c in json.loads((ARCHIVE / prev[-1] / 'data' / 'chains.json').read_text(encoding='utf-8'))['chains']}
+    stage = []
+    for v in views:
+        if v['id'] in old and old[v['id']] != v['stage']:
+            step = next((h for h in sorted(hist['changes'].get(v['id'], []), key=lambda h: h['date'], reverse=True) if h['to'] == v['stage']), {})
+            stage.append({'id': v['id'], 'from': old[v['id']], 'to': v['stage'], 'date': step.get('date'), 'url': step.get('source_url')})
+    return {'version': cur, 'date': release['date'], 'prev': prev[-1], 'stage': stage, 'added': [v['id'] for v in views if v['id'] not in old]}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default='_site')
@@ -1825,6 +1842,7 @@ def main():
     arch_list = [{'v': a['version'], 'date': a['date']} for a in archs]
     hist = load('data/stage-history.json')
     method_versions = hist['method']
+    rel = release_diff(views, release, hist)
     asof = data_as_of(views, checked)
     # One example chain per stage for the stage table: the highest-ranked coin at that stage, else the first listed.
     examples = []
@@ -1942,14 +1960,14 @@ def main():
         # the weekly page always exists (with its RSS feed); before the first issue it says so
         since = changes[0]['range']['from'] if changes and 'range' in changes[0] else None
         xnew = sorted(({**t, 'chain': v['id']} for v in views for t in v['x_talk'] if t['date'] >= since), key=lambda t: t['date'], reverse=True) if since else []
-        pages.append((lang, 'changes/', dict(common, page='changes', chains=[], changes=changes, names=names, xnew=xnew, origin=ORIGIN,
+        pages.append((lang, 'changes/', dict(common, page='changes', chains=[], changes=changes, names=names, xnew=xnew, origin=ORIGIN, rel=rel,
                                              feed=path_for(lang, 'changes/') + 'feed.xml'),
                       t['changes_title'], t['changes_desc'], None))
         # every issue also has its own address (/changes/YYYY-MM-DD/), so an old issue stays findable; the feed links there
         for i, c in enumerate(changes):
             xin = sorted(({**t, 'chain': v['id']} for v in views for t in v['x_talk'] if c['range']['from'] <= t['date'] <= c['range']['to']),
                          key=lambda t: t['date'], reverse=True) if 'range' in c else []
-            pages.append((lang, f"changes/{c['date']}/", dict(common, page='changes', chains=[], changes=changes[i:], issue=c['date'], names=names,
+            pages.append((lang, f"changes/{c['date']}/", dict(common, page='changes', chains=[], changes=changes[i:], issue=c['date'], names=names, rel=rel if i == 0 else None,
                                                              xnew=xin, origin=ORIGIN, feed=path_for(lang, 'changes/') + 'feed.xml'),
                           issue_title(c, lang) + t['title_tail'], t['changes_desc'], None))
     for lang, rel, d, *_ in pages:

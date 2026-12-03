@@ -1876,3 +1876,44 @@ main:focus{outline:none}
 }
 .src .sk{display:block;font-size:12px;color:var(--ink-3)} /* F12: the source type on its own line, so no "·" hangs at a line start */
 @media (max-width:640px){.answer .facts > div:has(.chip),.answer .facts > div:has(.nw){grid-column:1/-1}} /* F12: the algorithm chip and the network status get the full row on a phone, so neither breaks at its "·" */
+
+/* 12-03 visual review */
+.kpis:has(> .kpi:only-child){grid-template-columns:minmax(0,1fr);max-width:none} /* one card fills the row */
+.gov{max-width:none}
+@media (max-width:760px){.kpis .kpi:only-child{flex-basis:100%}}
+.answer .facts .chip.ss{white-space:normal;overflow:visible;text-overflow:clip;border-radius:var(--r-md);text-align:left} /* a status that is a phrase wraps instead of being cut */
+.rel{max-width:860px;display:grid;gap:var(--sp-2)}.rel h2{font-size:19px;margin:0}.rel ul{margin:0;padding-left:1.2em;display:grid;gap:6px}.rel p{margin:0}
+.cr-all{max-width:860px}.cr-all > summary{cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;list-style:none}.cr-all > summary::-webkit-details-marker{display:none}
+.cr-all > summary .chev{width:16px;height:16px;transition:transform var(--ease)}.cr-all[open] > summary .chev{transform:rotate(180deg)}
+/* 12-03 visual review, second part */
+.qcard{display:flex;flex-direction:column}.qcard .qcta{margin-top:auto;align-self:flex-start} /* the button sits at the card's bottom */
+.qcard.q-quiet{grid-column:span 2}.qcard.q-risk{grid-column:span 4} /* the bottom row keeps the top row's column lines */
+@media (max-width:980px){.qcard.q-quiet,.qcard.q-risk{grid-column:auto}}
+@media (min-width:981px){ /* five cards: three, then two that share the row */
+  .files,.contacts{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .files > *,.contacts > *{grid-column:span 2}
+  .files > :nth-child(3n+1):nth-last-child(2),.files > :nth-child(3n+1):nth-last-child(2) ~ *,
+  .contacts > :nth-child(3n+1):nth-last-child(2),.contacts > :nth-child(3n+1):nth-last-child(2) ~ *{grid-column:span 3}
+  .files > :nth-child(3n+1):last-child,.contacts > :nth-child(3n+1):last-child{grid-column:1 / -1}
+}
+@media (min-width:761px) and (max-width:980px){.files > :last-child:nth-child(odd){grid-column:1 / -1}}
+@media (min-width:901px){#tbody tr.row .latest .x{-webkit-line-clamp:2}} /* the latest milestone gets two lines */
+@media (max-width:640px){
+  .entries .en-l > li{display:flex}.entries .en-l > li > .hot-c{flex:1 1 auto;width:100%} /* cards in a row share one height */
+  .en-nat .en-l .hot-c{flex-wrap:nowrap;min-width:0}.en-nat .en-l .hot-c > b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.en-nat .en-l .hot-c .badge{flex:none}
+}
+@media (max-width:480px){.legend6{grid-template-columns:minmax(0,1fr)}}
+.legend6 .k{white-space:nowrap}
+.ov-nat{margin:var(--sp-2) 0 0;font-size:var(--t-sm);color:var(--ink-2)}
+.att-quote .q-src{display:inline-block;margin-right:6px;padding:0 6px;border:1px solid var(--line-2);border-radius:var(--r-sm);font-size:11px;font-style:normal;color:var(--ink-3);vertical-align:1px}
+.xks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);max-width:860px}
+.xk{display:grid;gap:2px;padding:var(--sp-3) var(--sp-4)}.xk b{font:600 var(--t-2xl)/1.1 var(--f-mono);color:var(--ink)}.xk .l{font-size:var(--t-sm);color:var(--ink-2)}.xk small{font-size:var(--t-xs);color:var(--ink-3)}
+.xroles{display:flex;flex-wrap:wrap;align-items:center;gap:6px var(--sp-3);margin:0;font-size:var(--t-sm)}
+.xroles .lab{color:var(--ink-3)}.xroles ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px var(--sp-3)}
+.xroles li{display:inline-flex;align-items:center;gap:6px}.xroles .n{color:var(--ink-3)}
+.xsels{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3)}
+.xsels select{max-width:220px}
+.xmore{margin-top:var(--sp-3)}
+@media (max-width:640px){.xks{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.xk{padding:var(--sp-2) 10px}.xk b{font-size:var(--t-xl)}.xk small{display:none}.xsels{width:100%}.xsels .xmsel{flex:1 1 140px;min-width:0}.xsels select{max-width:none;width:100%}}
+.xmsel .lab{white-space:nowrap}
+.card.rel{padding:var(--sp-4) var(--sp-5)}

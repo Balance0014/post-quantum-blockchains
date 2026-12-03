@@ -1,7 +1,8 @@
 // Two layout rules (12-03), checked at three widths (375, 768, 1440) in both languages:
 //  - a control's words stay on one line: every button, pill, chip and label has one line box of text (counted with
 //    Range.getClientRects on its text), so Chinese never breaks a word like 本周 into 本 / 周; too long, it ends in an
-//    ellipsis. Row-style buttons that hold a full sentence (.qrisk) are not controls of this kind.
+//    ellipsis. Row-style buttons that hold a full sentence (.qrisk) and the status tag in a chain page's answer line, which
+//    can be a phrase and wraps instead of being cut (12-03), are not controls of this kind.
 //  - text in a chart never overlaps: within one chart, the boxes of its labels and its numbered flags are pairwise apart,
 //    for every range and scale the chart offers.
 const { test, expect } = require('./helpers');
@@ -9,7 +10,7 @@ const { test, expect } = require('./helpers');
 const WIDTHS = [375, 768, 1440];
 const PAGES = ['', 'chains/bitcoin/', 'chains/near/', 'chains/raqcoin/', 'chains/algorand/', 'chains/qrl/', 'chains/starknet/', 'chains/stellar/',
   'official/', 'attention/', 'x/', 'milestones/', 'method/', 'data/', 'designers/', 'about/', 'edge-cases/', 'verify/', 'use/'];
-const CONTROLS = 'button:not(.qrisk), .btn, .chip, .ttag, .nptag, .att-n, [role=tab]';
+const CONTROLS = 'button:not(.qrisk), .btn, .chip:not(.answer .facts .chip.ss), .ttag, .nptag, .att-n, [role=tab]';
 
 const wrapped = (sel) => [...document.querySelectorAll(sel)].filter((e) => e.offsetParent && e.textContent.trim() && !e.closest('[hidden]')).map((e) => {
   const tops = []; const tw = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let n;
