@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""The weekly changes page, built from two fixture issues: it lists the newest issue's changes and, under "New on X",
-every checked X post dated inside the issue's range and none older; each issue also has its own page at
-/changes/YYYY-MM-DD/, which the feed, the sitemap and the "Earlier issues" list link to. Runs without network:
+"""The changes pages, built from fixture issues: a corrections issue and a patrol issue written the same day, and an older
+patrol issue. /changes/ stays "Latest milestones" whatever the newest issue is (12-03) and lists every issue; each issue
+has its own page, the same-day patrol one at /changes/YYYY-MM-DD-patrol/ so it never takes the corrections issue's
+address. A patrol issue's page lists its changes and, under "New on X", every checked X post dated inside its range and
+none older; the feed, the sitemap and the lists link each issue page. Runs without network:
 
   python3 -B tests/test_changes_page.py
 """
@@ -14,6 +16,12 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def shown(h):
+    """The page as drawn (from #app to the next script), without the page data that carries the later issues too."""
+    a = h.find('id="app"')
+    return h[a:h.find('<script', a)]
 
 
 class ChangesPage(unittest.TestCase):
@@ -34,7 +42,11 @@ class ChangesPage(unittest.TestCase):
         issue = {'date': '2099-01-01', 'range': {'from': since, 'to': '2099-01-01'}, 'source': 'test', 'items': [
             {'date': since, 'chain': cid, 'type': 'code', 'stage': None, 'en': 'Fixture change for the test.',
              'zh': '测试用的变化。', 'url': 'https://github.com/Balance0014/post-quantum-blockchains'}]}
-        (tmp / 'changes/2099-01-01.json').write_text(json.dumps(issue, ensure_ascii=False), encoding='utf-8')
+        (tmp / 'changes/2099-01-01-patrol.json').write_text(json.dumps(issue, ensure_ascii=False), encoding='utf-8')
+        corr = {'date': '2099-01-01', 'kind': 'corrections', 'title': {'en': 'Fixture corrections', 'zh': '测试用的更正'},
+                'chains': [{'chain': cid, 'short': {'en': 'one fixture fix', 'zh': '一处测试更正'},
+                            'items': [{'field': 'timeline', 'en': 'Fixture correction row.', 'zh': '测试用的更正行。'}]}]}
+        (tmp / 'changes/2099-01-01.json').write_text(json.dumps(corr, ensure_ascii=False), encoding='utf-8')
         old = {'date': '2000-01-08', 'range': {'from': '2000-01-01', 'to': '2000-01-07'}, 'source': 'test', 'items': [
             {'date': '2000-01-03', 'chain': cid, 'type': 'code', 'stage': None, 'en': 'Older fixture change.',
              'zh': '更早的测试变化。', 'url': 'https://github.com/Balance0014/post-quantum-blockchains'}]}
@@ -44,7 +56,7 @@ class ChangesPage(unittest.TestCase):
         site = tmp / 'site'
         cls.html = {l: (site / p / 'changes/index.html').read_text(encoding='utf-8') for l, p in (('en', ''), ('zh', 'zh'))}
         cls.issue = {(l, d): (site / p / 'changes' / d / 'index.html').read_text(encoding='utf-8')
-                     for l, p in (('en', ''), ('zh', 'zh')) for d in ('2099-01-01', '2000-01-08')}
+                     for l, p in (('en', ''), ('zh', 'zh')) for d in ('2099-01-01-patrol', '2099-01-01', '2000-01-08')}
         cls.feed = {l: (site / p / 'changes/feed.xml').read_text(encoding='utf-8') for l, p in (('en', ''), ('zh', 'zh'))}
         cls.sitemap = (site / 'sitemap.xml').read_text(encoding='utf-8')
 
@@ -53,13 +65,27 @@ class ChangesPage(unittest.TestCase):
         cls.tmp.cleanup()
 
     def x_section(self, lang):
-        m = re.search(r'<section class="xtalk xnew".*?</section>', self.html[lang], re.S)
+        m = re.search(r'<section class="xtalk xnew".*?</section>', self.issue[lang, '2099-01-01-patrol'], re.S)
         self.assertIsNotNone(m, f'{lang}: the changes page has a "New on X" section')
         return m.group(0)
 
+    def test_index_stays_latest_milestones_and_lists_every_issue(self):
+        for lang, h1 in (('en', 'Latest milestones'), ('zh', '最新进展')):
+            self.assertRegex(self.html[lang], rf'<h1>{h1}</h1>', f'{lang}: /changes/ is still the milestones page after a patrol issue')
+            self.assertIn('class="lp-tab"', self.html[lang])
+            self.assertNotIn('Fixture change for the test.', shown(self.html[lang]), f'{lang}: the patrol issue is not shown in place of the milestones')
+            for d in ('2099-01-01-patrol', '2099-01-01', '2000-01-08'):
+                self.assertRegex(self.html[lang], rf'href="[^"]*changes/{d}/"', f'{lang}: the list links {d}')
+
     def test_lists_the_change(self):
-        self.assertIn('Fixture change for the test.', self.html['en'])
-        self.assertIn('测试用的变化。', self.html['zh'])
+        self.assertIn('Fixture change for the test.', self.issue['en', '2099-01-01-patrol'])
+        self.assertIn('测试用的变化。', self.issue['zh', '2099-01-01-patrol'])
+
+    def test_same_day_issues_keep_their_own_pages(self):
+        self.assertIn('Fixture correction row.', self.issue['en', '2099-01-01'])
+        self.assertIn('测试用的更正行。', self.issue['zh', '2099-01-01'])
+        self.assertNotIn('Fixture change for the test.', shown(self.issue['en', '2099-01-01']))
+        self.assertNotIn('Fixture correction row.', shown(self.issue['en', '2099-01-01-patrol']))
 
     def test_x_posts_in_range_and_only_those(self):
         for lang in ('en', 'zh'):
@@ -77,20 +103,18 @@ class ChangesPage(unittest.TestCase):
 
 
     def test_each_issue_has_its_own_page(self):
-        self.assertIn('Fixture change for the test.', self.issue['en', '2099-01-01'])
         self.assertIn('Older fixture change.', self.issue['en', '2000-01-08'])
         self.assertIn('更早的测试变化。', self.issue['zh', '2000-01-08'])
-        self.assertNotIn('Fixture change for the test.', self.issue['en', '2000-01-08'], 'an older issue does not show newer changes')
+        self.assertNotIn('Fixture change for the test.', shown(self.issue['en', '2000-01-08']), 'an older issue does not show newer changes')
         for lang in ('en', 'zh'):
-            self.assertRegex(self.html[lang], r'href="[^"]*changes/2000-01-08/"', f'{lang}: "Earlier issues" links to the issue page')
-        for d in ('2099-01-01', '2000-01-08'):
+            self.assertRegex(self.issue[lang, '2099-01-01'], r'href="[^"]*changes/2000-01-08/"', f'{lang}: "Earlier issues" links to the issue page')
+        for d in ('2099-01-01-patrol', '2099-01-01', '2000-01-08'):
             self.assertIn(f'changes/{d}/</loc>', self.sitemap)
 
     def test_feed_links_each_issue_page(self):
         for lang in ('en', 'zh'):
             links = re.findall(r'<item>.*?<link>([^<]+)</link>', self.feed[lang])
-            self.assertEqual(len(links), 2)
-            self.assertTrue(links[0].endswith('changes/2099-01-01/') and links[1].endswith('changes/2000-01-08/'), links)
+            self.assertEqual([l.split('changes/')[1] for l in links], ['2099-01-01-patrol/', '2099-01-01/', '2000-01-08/'])
 
 
 if __name__ == '__main__':

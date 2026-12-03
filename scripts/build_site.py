@@ -1743,7 +1743,7 @@ def corrections(changes, ids):
     for c in changes:
         if c.get('kind') != 'corrections':
             continue
-        where = f"data/changes/{c.get('date')}.json"
+        where = f"data/changes/{c.get('slug', c.get('date'))}.json"
         two = lambda x: isinstance(x, dict) and x.get('en') and x.get('zh')
         if not (re.fullmatch(r'\d{4}-\d{2}-\d{2}', c.get('date', '')) and two(c.get('title')) and c.get('chains')):
             sys.exit(f'{where}: a corrections issue needs date (YYYY-MM-DD), title in en and zh, and chains')
@@ -1753,7 +1753,7 @@ def corrections(changes, ids):
                          f"each with a field ({', '.join(CORR_FIELDS)})")
             if g['chain'] in [x['chain'] for x in c['chains']][:c['chains'].index(g)]:
                 sys.exit(f"{where}: {g['chain']} is listed twice; one group per chain")
-            out.setdefault(g['chain'], {'date': c['date'], 'short': g['short']})
+            out.setdefault(g['chain'], {'date': c['date'], 'slug': c.get('slug', c['date']), 'short': g['short']})
         if banned_words(json.dumps(c, ensure_ascii=False)):
             sys.exit(f'{where}: banned word: {banned_words(json.dumps(c, ensure_ascii=False))}')
     return out
@@ -1782,8 +1782,8 @@ def write_feeds(out, changes, base, names):
                                  for g in c['chains'] for x in g['items'])
             else:
                 body = '\n'.join(f"{i['date']} · {i.get(lang) or i.get('en', '')}" for i in c['items'])
-            items += (f'<item><title>{esc(issue_title(c, lang))}</title><link>{page}{c["date"]}/</link>'
-                      f'<guid isPermaLink="false">pq-weekly-{lang}-{c["date"]}</guid><pubDate>{rfc(c["date"])}</pubDate><description>{esc(body)}</description></item>')
+            items += (f'<item><title>{esc(issue_title(c, lang))}</title><link>{page}{c["slug"]}/</link>'
+                      f'<guid isPermaLink="false">pq-weekly-{lang}-{c["slug"]}</guid><pubDate>{rfc(c["date"])}</pubDate><description>{esc(body)}</description></item>')
         last = rfc(changes[0]['date']) if changes else ''
         xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
                f'<title>{esc(t["feed_title"])}</title><link>{page}</link><description>{esc(t["changes_desc"])}</description>'
@@ -1915,8 +1915,13 @@ def main():
     data, mc, mcap_date, checked, views = site_views()
     att = attention_view(views)
     changes_dir = ROOT / args.changes
-    changes = sorted((json.loads(p.read_text(encoding='utf-8')) for p in changes_dir.glob('*.json')),
-                     key=lambda x: x['date'], reverse=True) if changes_dir.exists() else []
+    # each issue's address is its file name (12-03): changes/YYYY-MM-DD/, and a patrol issue written on a day that already has a
+    # corrections issue is YYYY-MM-DD-patrol.json, so it gets changes/YYYY-MM-DD-patrol/ instead of taking the other's address
+    changes = sorted(({**json.loads(p.read_text(encoding='utf-8')), 'slug': p.stem} for p in changes_dir.glob('*.json')),
+                     key=lambda x: (x['date'], x['slug']), reverse=True) if changes_dir.exists() else []
+    for c in changes:
+        if not re.fullmatch(re.escape(c['date']) + r'(-[a-z]+)?', c['slug']):
+            sys.exit(f"{args.changes}/{c['slug']}.json: the file name is the issue's date (YYYY-MM-DD), optionally followed by -word, as in -patrol")
     corr = corrections(changes, {v['id'] for v in views})
     head = headline(views, checked)
     xs, xposts = head['x'], x_history(views)
@@ -2055,17 +2060,18 @@ def main():
         pages.append((lang, 'x/', dict(common, page='x', chains=[], names=names, xs=xs,
                                        xposts=[dict(t, summary=one_lang(t['summary'], lang), relation=one_lang(t['relation'], lang)) for t in xposts]),
                       t['x_title'], '', None))
-        # the weekly page always exists (with its RSS feed); before the first issue it says so
-        since = changes[0]['range']['from'] if changes and 'range' in changes[0] else None
-        xnew = sorted(({**t, 'chain': v['id']} for v in views for t in v['x_talk'] if t['date'] >= since), key=lambda t: t['date'], reverse=True) if since else []
-        pages.append((lang, 'changes/', dict(common, page='changes', chains=[], changes=changes, names=names, xnew=xnew, origin=ORIGIN, rel=rel, recent=recent, stage90=stage90,
+        # /changes/ always exists (with its RSS feed) and is always "Latest milestones" (12-03); each issue, a patrol's or a
+        # release's corrections, is listed below with its own page, so a new patrol issue never replaces the milestones
+        pages.append((lang, 'changes/', dict(common, page='changes', chains=[], changes=changes, names=names, origin=ORIGIN, rel=rel, recent=recent, stage90=stage90,
                                              feed=path_for(lang, 'changes/') + 'feed.xml'),
                       t['changes_title'], t['changes_desc'], None))
-        # every issue also has its own address (/changes/YYYY-MM-DD/), so an old issue stays findable; the feed links there
+        # every issue also has its own address (/changes/<file name>/), so an old issue stays findable; the feed links there.
+        # The release summary goes with the newest corrections issue, wherever a patrol issue sorts
+        cr0 = next((x for x in changes if x.get('kind') == 'corrections'), None)
         for i, c in enumerate(changes):
             xin = sorted(({**t, 'chain': v['id']} for v in views for t in v['x_talk'] if c['range']['from'] <= t['date'] <= c['range']['to']),
                          key=lambda t: t['date'], reverse=True) if 'range' in c else []
-            pages.append((lang, f"changes/{c['date']}/", dict(common, page='changes', chains=[], changes=changes[i:], issue=c['date'], names=names, rel=rel if i == 0 else None,
+            pages.append((lang, f"changes/{c['slug']}/", dict(common, page='changes', chains=[], changes=changes[i:], issue=c['slug'], names=names, rel=rel if c is cr0 else None,
                                                              xnew=xin, origin=ORIGIN, feed=path_for(lang, 'changes/') + 'feed.xml'),
                           issue_title(c, lang) + t['title_tail'], t['changes_desc'], None))
     # the words a share sends (12-03): the page's own title; a chain page adds its coin's $ code after the name (X makes it a
@@ -2265,7 +2271,7 @@ def main():
 
     # sitemap with language alternates
     urls = []
-    lastmod = {f"chains/{v['id']}/": page_lastmod(v, checked) for v in views} | {f"changes/{c['date']}/": c['date'] for c in changes}
+    lastmod = {f"chains/{v['id']}/": page_lastmod(v, checked) for v in views} | {f"changes/{c['slug']}/": c['date'] for c in changes}
     if att:
         lastmod['attention/'] = att['end']
     for lang, rel, *_ in pages:

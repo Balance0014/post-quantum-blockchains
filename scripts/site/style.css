@@ -638,6 +638,8 @@ ul.src{margin:0;padding-left:var(--sp-5);display:grid;gap:6px;font-size:var(--t-
 .cr-t th,.cr-t td{text-align:left;vertical-align:top;padding:var(--sp-2) 12px var(--sp-2) 0;border-bottom:1px solid var(--line)}
 .cr-t th{font-weight:600;color:var(--ink-2);width:9.5em}
 @media (max-width:560px){.cr-t th{width:6.5em;font-size:13px}}
+/* the issues list: the date column fits its date on one line, at every width */
+.cr-t.iss-t th{width:1%;white-space:nowrap;font-weight:500}
 .corr-line{margin:var(--sp-2) 0 0}
 .ci{display:grid;grid-template-columns:100px minmax(0,1fr);gap:var(--sp-1) var(--sp-4);padding:var(--sp-4) 0;border-bottom:1px solid var(--line)}
 .ci .when{font:var(--t-xs) var(--f-mono);color:var(--ink-3);padding-top:3px}

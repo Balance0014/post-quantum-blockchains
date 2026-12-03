@@ -438,6 +438,36 @@ test.describe('Weekly changes page', () => {
   });
 });
 
+// 12-03: with the daily patrol, a patrol issue can land on a day that already has a corrections issue. same_day_build.py builds
+// that case at /pqb-same-day/ (e2e.yml runs it): /changes/ stays "Latest milestones", and each issue opens at its own address
+test.describe('Changes: a patrol issue on the same day as a corrections issue', () => {
+  test('/changes/ stays "Latest milestones" and lists both issues; each opens at its own address', async ({ page, request, lang }) => {
+    const B = `/pqb-same-day/${lang === 'zh' ? 'zh/' : ''}`;
+    if ((await request.get(B + 'changes/')).status() !== 200) {
+      expect(process.env.CI, 'CI builds the same-day site first (e2e.yml)').toBeFalsy();
+      test.skip(true, 'run python3 -B tests/e2e/same_day_build.py <serve dir> first');
+    }
+    await page.goto(B + 'changes/');
+    await expect(page.locator('h1')).toHaveText(lang === 'zh' ? '最新进展' : 'Latest milestones');
+    await expect(page.locator('.lp-tab tbody tr').first()).toBeVisible();
+    await expect(page.locator('#app')).not.toContainText(lang === 'zh' ? '浏览器测试用的巡查变化。' : 'Fixture patrol change for the browser test.');
+    const hrefs = await page.locator('section.watch a').evaluateAll((as) => as.map((a) => new URL(a.href).pathname));
+    const patrol = hrefs.find((h) => /\/changes\/\d{4}-\d{2}-\d{2}-patrol\/$/.test(h));
+    expect(patrol, 'the list links the patrol issue at changes/<date>-patrol/').toBeTruthy();
+    const corr = patrol.replace(/-patrol\/$/, '/');
+    expect(hrefs, 'and the corrections issue of the same day at changes/<date>/').toContain(corr);
+    // the patrol issue's own page shows its change
+    await page.locator(`section.watch a[href$="${patrol.split('/changes/')[1]}"]`).click();
+    await expect(page).toHaveURL(new RegExp(`${patrol}$`));
+    await expect(page.locator('.clist')).toContainText(lang === 'zh' ? '浏览器测试用的巡查变化。' : 'Fixture patrol change for the browser test.');
+    // the corrections issue keeps its address and its corrections
+    expect((await page.goto(corr)).status()).toBe(200);
+    await expect(page.locator('h1')).not.toHaveText(lang === 'zh' ? '最新进展' : 'Latest milestones');
+    expect(await page.locator('.cr-g').count()).toBeGreaterThan(0);
+    await expect(page.locator('#app')).not.toContainText(lang === 'zh' ? '浏览器测试用的巡查变化。' : 'Fixture patrol change for the browser test.');
+  });
+});
+
 test.describe('Reference pages (built once their data file is in data/)', () => {
   test('Signature designers (F5): each standard lists four names, then Show all opens the rest; every other submission starts folded', async ({ page, u, request }) => {
     test.skip((await request.get(u('designers/'))).status() !== 200, 'designers page not built');
