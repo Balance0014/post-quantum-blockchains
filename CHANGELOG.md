@@ -2,6 +2,18 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.2 — December 3, 2026
+
+**In short**
+- More first-hand sources behind the scheme names: QoreChain, QuantumCoin, Soqucoin and Asentum now cite their own README, code or website where the project itself names ML-DSA or SLH-DSA; QRL and Mochimo cite the node code that signs with XMSS and WOTS+. No stage or scheme name changed.
+- Ethereum's EIP-8141 milestone drops a description its cited source (EIP-8081) does not give, and Soqucoin's migration note now links the document that says all transaction signing uses ML-DSA-44.
+
+**Details**
+- Added sources: QoreChain `README.md#L167` and `x/pqc/types/algorithm.go#L12`; QuantumCoin `README.md#L99` and `crypto/cryptobase/cryptobase.go#L309-L320`; Soqucoin `src/pubkey.cpp#L11` and `doc/ECDSA_ELIMINATION.md#L49`; Asentum's website and the `asentum-connect` README; QRL `README.md#L12` and `src/qrl/core/txs/Transaction.py#L333`; Mochimo `src/wots.c#L188` and `src/tx.c#L653`. Code links are pinned to a commit.
+- Ethereum: the milestone reads "EIP-8141 Frame Transaction"; its status still cites EIP-8081 for "Scheduled for Inclusion in Hegotá".
+- Soqucoin: the migration note linked a README table row about PAT; it now links `doc/ECDSA_ELIMINATION.md#L49`.
+- Archive: `archive/v/0.7.2/` holds this version's charts and share cards; earlier versions stay as published.
+
 ## 0.7.1 — December 3, 2026
 
 **In short**

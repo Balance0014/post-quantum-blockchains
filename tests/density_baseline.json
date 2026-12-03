@@ -276,7 +276,7 @@
  },
  "en /chains/mochimo/": {
   "long": 8,
-  "phrases": 3,
+  "phrases": 4,
   "repeated": 3
  },
  "en /chains/monad/": {
@@ -376,12 +376,12 @@
  },
  "en /chains/qorechain/": {
   "long": 10,
-  "phrases": 5,
+  "phrases": 6,
   "repeated": 3
  },
  "en /chains/qrl/": {
   "long": 9,
-  "phrases": 6,
+  "phrases": 7,
   "repeated": 5
  },
  "en /chains/qtcchain/": {
@@ -436,7 +436,7 @@
  },
  "en /chains/soqucoin/": {
   "long": 8,
-  "phrases": 3,
+  "phrases": 4,
   "repeated": 3
  },
  "en /chains/splendor-quantum/": {
@@ -655,8 +655,8 @@
   "repeated": 2
  },
  "zh /chains/asentum/": {
-  "long": 7,
-  "phrases": 6,
+  "long": 8,
+  "phrases": 8,
   "repeated": 1
  },
  "zh /chains/avalanche/": {
@@ -776,7 +776,7 @@
  },
  "zh /chains/ethereum/": {
   "long": 10,
-  "phrases": 20,
+  "phrases": 19,
   "repeated": 3
  },
  "zh /chains/fetch-ai/": {
@@ -885,8 +885,8 @@
   "repeated": 2
  },
  "zh /chains/mochimo/": {
-  "long": 7,
-  "phrases": 12,
+  "long": 9,
+  "phrases": 14,
   "repeated": 2
  },
  "zh /chains/monad/": {
@@ -985,12 +985,12 @@
   "repeated": 3
  },
  "zh /chains/qorechain/": {
-  "long": 13,
-  "phrases": 21,
+  "long": 15,
+  "phrases": 23,
   "repeated": 2
  },
  "zh /chains/qrl/": {
-  "long": 12,
+  "long": 14,
   "phrases": 19,
   "repeated": 4
  },
@@ -1005,8 +1005,8 @@
   "repeated": 4
  },
  "zh /chains/quantumcoin/": {
-  "long": 14,
-  "phrases": 22,
+  "long": 16,
+  "phrases": 23,
   "repeated": 2
  },
  "zh /chains/quantus/": {
@@ -1045,7 +1045,7 @@
   "repeated": 2
  },
  "zh /chains/soqucoin/": {
-  "long": 8,
+  "long": 10,
   "phrases": 14,
   "repeated": 2
  },

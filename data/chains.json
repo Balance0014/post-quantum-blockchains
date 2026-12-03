@@ -493,8 +493,8 @@
      "date": "2026-01-29",
      "type": "proposal",
      "grade": "primary",
-     "name": "EIP-8141 Frame Transaction (account abstraction; route away from secp256k1 keys)",
-     "zh": "EIP-8141 帧交易（账户抽象，让账户可以弃用 secp256k1 密钥）",
+     "name": "EIP-8141 Frame Transaction",
+     "zh": "EIP-8141 帧交易",
      "status": {
       "en": "Draft; Scheduled for Inclusion in Hegotá per EIP-8081; no activation date",
       "zh": "草案；EIP-8081 将其列为 Hegotá「计划纳入」；尚无激活日期"
@@ -3288,6 +3288,16 @@
      "url": "https://x.com/mochimocrypto/status/2127563366608896006",
      "checked": "2026-12-02"
     }
+   ],
+   "extra_sources": [
+    {
+     "label": "wots.c: WOTS+ implementation",
+     "url": "https://github.com/mochimodev/mochimo/blob/bbbaceabe5c21b5d8a094cf34c050d28e4ae93f4/src/wots.c#L188"
+    },
+    {
+     "label": "tx.c: transactions verified with WOTS+",
+     "url": "https://github.com/mochimodev/mochimo/blob/bbbaceabe5c21b5d8a094cf34c050d28e4ae93f4/src/tx.c#L653"
+    }
    ]
   },
   {
@@ -3707,7 +3717,17 @@
     "grade": "primary",
     "auditor": "X41 D-Sec",
     "date": "2018-09-01"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "README: XMSS instead of ECDSA",
+     "url": "https://github.com/theQRL/QRL/blob/0c2b205d3798a72e84ec4ddd9f8d8fa9ea17df9b/README.md#L12"
+    },
+    {
+     "label": "Transaction.py: XMSS signature check",
+     "url": "https://github.com/theQRL/QRL/blob/0c2b205d3798a72e84ec4ddd9f8d8fa9ea17df9b/src/qrl/core/txs/Transaction.py#L333"
+    }
+   ]
   },
   {
    "id": "tidecoin",
@@ -4310,6 +4330,14 @@
     {
      "label": "Switch block 3,426,263 (defaults/config.go)",
      "url": "https://github.com/quantumcoinproject/quantum-coin-go/blob/a8952bb87e4d0bfe3c8d550662d0bcbbc40c2abd/defaults/config.go#L323"
+    },
+    {
+     "label": "README: ML-DSA and SLH-DSA naming in code",
+     "url": "https://github.com/quantumcoinproject/quantum-coin-go/blob/a8952bb87e4d0bfe3c8d550662d0bcbbc40c2abd/README.md#L99"
+    },
+    {
+     "label": "cryptobase.go: signature algorithm by block",
+     "url": "https://github.com/quantumcoinproject/quantum-coin-go/blob/a8952bb87e4d0bfe3c8d550662d0bcbbc40c2abd/crypto/cryptobase/cryptobase.go#L309-L320"
     }
    ],
    "migration": {
@@ -5041,7 +5069,7 @@
     "value": "native",
     "en": "Soqucoin has taken ECDSA out of transaction authorization since block 0 and uses ML-DSA-44, so there are no classical-key coins to move.",
     "zh": "Soqucoin 从第 0 个区块起就把 ECDSA 移出了交易授权，改用 ML-DSA-44，没有传统密钥下的币需要迁移。",
-    "source_url": "https://github.com/soqucoin/soqucoin/blob/019f5ab3af10d49a3e1f386516fb821f54cd8b20/README.md#L145",
+    "source_url": "https://github.com/soqucoin/soqucoin/blob/019f5ab3af10d49a3e1f386516fb821f54cd8b20/doc/ECDSA_ELIMINATION.md#L49",
     "grade": "primary",
     "date": "2026-10-13"
    },
@@ -5057,7 +5085,17 @@
    "algo_note": {
     "en": "ML-DSA-44 transaction signing. One active transaction-signing scheme in the snapshot.",
     "zh": "交易使用 ML-DSA-44 签名。核查时只有这一种在用的交易签名方案。"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "pubkey.cpp: ML-DSA-44 (FIPS 204) verification",
+     "url": "https://github.com/soqucoin/soqucoin/blob/019f5ab3af10d49a3e1f386516fb821f54cd8b20/src/pubkey.cpp#L11"
+    },
+    {
+     "label": "ECDSA_ELIMINATION.md: all transaction signing uses ML-DSA-44",
+     "url": "https://github.com/soqucoin/soqucoin/blob/019f5ab3af10d49a3e1f386516fb821f54cd8b20/doc/ECDSA_ELIMINATION.md#L49"
+    }
+   ]
   },
   {
    "id": "qanplatform",
@@ -12020,7 +12058,17 @@
     "zh": "没有找到对 ML-DSA-87 代码的独立审计；更新日志提到过一次未署名的早期审计。",
     "source_url": "https://github.com/qorechain/qorechain-core/blob/dbd55d11c125de066cd6958bd57c76023bd5bd93/SECURITY.md",
     "grade": "primary"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "README: ML-DSA-87 (Dilithium-5) hybrid signatures",
+     "url": "https://github.com/qorechain/qorechain-core/blob/dbd55d11c125de066cd6958bd57c76023bd5bd93/README.md#L167"
+    },
+    {
+     "label": "algorithm.go: Dilithium-5, NIST FIPS 204",
+     "url": "https://github.com/qorechain/qorechain-core/blob/f0860795c974042c4a160933bae38c4b83549356/x/pqc/types/algorithm.go#L12"
+    }
+   ]
   },
   {
    "id": "minima",
@@ -16900,6 +16948,16 @@
      },
      "url": "https://x.com/Asentum/status/2082282183834616117",
      "checked": "2026-12-02"
+    }
+   ],
+   "extra_sources": [
+    {
+     "label": "Official website: ML-DSA-65 (Dilithium3)",
+     "url": "https://www.asentum.com"
+    },
+    {
+     "label": "asentum-connect README: signed with ML-DSA-65",
+     "url": "https://github.com/asentum-network/asentum-connect/blob/915320a2327f31f5f391810c6ad1abf53fa33dee/README.md#L165"
     }
    ]
   },
