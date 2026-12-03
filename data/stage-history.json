@@ -9,7 +9,7 @@
    "version": "1.0",
    "date": "2026-11-27",
    "en": "First published rules: six stages from 0 to 5 and five rules (the highest stage primary sources support; stages 3 to 5 need a post-quantum way to authorize spending, so key hiding tops out at stage 2; third-party wallets and contracts never change a stage; a feature only the project's own documents describe is capped at stage 2; only a person changes a stage), with three evidence grades.",
-   "zh": "首个公开版本：0 到 5 共六档，五条规则（按原始出处能支持的最高一档评；3 到 5 档要有抗量子的花费授权方式，只隐藏公钥最多 2 档；第三方钱包和合约不改档；只有项目方自己文档描述的功能最多 2 档；只有人能改档），以及三级证据分级。",
+   "zh": "首个公开版本：0 到 5 共六个阶段，五条规则（按原始出处能支持的最高阶段评；阶段 3 到 5 要有抗量子的花费授权方式，只隐藏公钥最多阶段 2；第三方钱包和合约不调整阶段；只有项目方自己文档描述的功能最多阶段 2；只有人能调整阶段），以及三级证据分级。",
    "rerated": []
   }
  ],

@@ -32,7 +32,7 @@ WORDS = {
            "k_lead": "of them offer it on mainnet", "k_all": "post-quantum native chains", "k_date": "data as of"},
     "zh": {"brand": "抗量子区块链进度表", "by": "作者 @balance0014 · github.com/Balance0014/post-quantum-blockchains",
            "h1": "哪些区块链的主网今天提供<em>抗量子签名</em>？",
-           "cap": "CoinGecko 前 %2$d 里需要升级的 %1$d 条，按 0 到 5 档",
+           "cap": "CoinGecko 前 %2$d 里需要升级的 %1$d 条，按阶段 0 到 5",
            "stages": ["无公开进展", "研究阶段", "已有提案", "仅限测试网", "主网可选用", "默认抗量子签名"],
            "k_lead": "条已在主网提供", "k_all": "条原生抗量子链", "k_date": "数据截至"},
 }

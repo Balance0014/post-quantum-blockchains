@@ -384,27 +384,27 @@ TEXT = {
            'of_title_t': 'Government deadlines · Post-Quantum Blockchains'},
     'zh': {'brand': '抗量子区块链进度表', 'title_tail': ' · 抗量子区块链进度表', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'check': '查一个币', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
            'home_title': '抗量子区块链进度表：哪些链主网已有抗量子签名',
-           'home_desc': '比特币能抗量子吗？逐条核对出处的抗量子进度表，覆盖需要升级的链（含 CoinGecko 前 200 里的）和原生抗量子链，收录 {n} 条，每条评 0 到 5 档；网络数据每周巡查，出处每月重核。',
+           'home_desc': '比特币能抗量子吗？逐条核对出处的抗量子进度表，覆盖需要升级的链（含 CoinGecko 前 200 里的）和原生抗量子链，收录 {n} 条，每条评定阶段 0 到 5；网络数据每周巡查，出处每月重核。',
            'chain_title': '{name}{sp}能抗量子吗？抗量子进展、出处和核对日期',
-           'chain_q': '{name}{sp}能抗量子吗？', 'og_alt_card': '{name}：{s} 档 · {sn}。出处核对于 {d} · 抗量子区块链进度表，作者 @balance0014', 'og_alt': '抗量子区块链进度表：{n} 条链按 0 到 5 档评定，每条都对照出处核对。',
-           'method_title': '评档方法 · 抗量子区块链进度表',
+           'chain_q': '{name}{sp}能抗量子吗？', 'og_alt_card': '{name}：阶段 {s} · {sn}。出处核对于 {d} · 抗量子区块链进度表，作者 @balance0014', 'og_alt': '抗量子区块链进度表：{n} 条链按阶段 0 到 5 评定，每条都对照出处核对。',
+           'method_title': '阶段判定方法 · 抗量子区块链进度表',
            'data_title': '数据、接口和嵌入 · 抗量子区块链进度表',
            'arch_title': '数据版本 {v}：发布时的原版图',
            'vf_title': '核对图或截图的编号',
            'data_desc': '下载数据、按 JSON 接口读取、给任意一条链嵌入实时更新的徽章或卡片，以及授权说明。CC BY 4.0：注明出处即可转载。',
            'changes_title': '本周抗量子进展 · 抗量子区块链进度表',
            'feed_title': '本周抗量子进展',
-           'feed_item': lambda a, b, n, m: f"{a} 至 {b}：本期 {n} 条变化，{'没有链调整档位' if m == 0 else f'{m} 条链调整了档位'}",
-           'changes_desc': '每周巡查发现的变化：新发布版本、提案状态、网络状态和档位调整，每条都附出处；以及我们更正过的事实，按链列出。',
+           'feed_item': lambda a, b, n, m: f"{a} 至 {b}：本期 {n} 条变化，{'没有链调整阶段' if m == 0 else f'{m} 条链调整了阶段'}",
+           'changes_desc': '每周巡查发现的变化：新发布版本、提案状态、网络状态和阶段调整，每条都附出处；以及我们更正过的事实，按链列出。',
            'att_title': '量子热度：X 上提到量子和加密关键词的帖子，按周 · 抗量子区块链进度表',
            'att_desc': 'X 上提到量子和加密关键词的帖子，2018 年起逐日统计，来自 X 官方计数，标出高峰和同期发生的事。CC BY 4.0：注明出处即可转载。',
            'x_title': '各条链在 X 上怎么谈抗量子 · 抗量子区块链进度表',
            'nf_title': '页面不存在 · 抗量子区块链进度表', 'nf_h': '这个页面不存在。', 'nf_p': '链接可能已经过时，或者这条链用的是另一个名字。可以在表格里搜索，或者从总览开始。',
-           'nf_search': '搜索链、签名方案或代码', 'nf_go': '搜索', 'nf_all': '全部链', 'nf_method': '评档方法',
+           'nf_search': '搜索链、签名方案或代码', 'nf_go': '搜索', 'nf_all': '全部链', 'nf_method': '阶段判定方法',
            'nf_none': '没有找到「{q}」。', 'nf_dym': '你是不是要找：', 'nf_native': '看原生抗量子链', 'nf_hint': '试试英文名、代号（如 BTC、ETH），或中文名的拼音（如狗狗币打 gougoubi 或 ggb）。',
            'nf_tok': ['发在别的链上的代币（ERC-20、SPL、BEP-20）跟着所在的链走：看', '以太坊', '、', 'Solana', ' 或 ', 'BNB Chain', '。'],
            'about_title': '关于我们 · 抗量子区块链进度表',
-           'about_desc': '谁在做、谁在复核这份进度表，怎么评档，资金从哪来，作者的利益披露，以及怎么联系我们。',
+           'about_desc': '谁在做、谁在复核这份进度表，阶段判定方法，资金从哪来，作者的利益披露，以及怎么联系我们。',
            'disc_title': '免责声明 · 抗量子区块链进度表',
            'disc_desc': '这份进度表是什么、不是什么：只记录已经上线的内容，并对照出处核对；不是投资建议，不是对链的整体评级，也不做预测。',
            'ms_title_t': '抗量子签名哪天上了主网：里程碑时间线 · 抗量子区块链进度表',
@@ -1823,7 +1823,7 @@ def main():
         at = sorted((v for v in views if v['stage'] == s), key=lambda v: (v['rank'] or 999, v['name']))
         examples.append({k: at[0][k] for k in ('id', 'name', 'zh_name')} if at else None)
     answer = {'en': lambda v, nm: f"{nm} is at stage {v['stage']} of 5: {STAGE_NAMES['en'][v['stage']]} (sources checked {v['reviewed']}). {v['basis']['en']}",
-              'zh': lambda v, nm: f"{nm}{' ' if nm[-1].isascii() else ''}处于第 {v['stage']} 档（最高 5 档）：{STAGE_NAMES['zh'][v['stage']]}（出处核对于 {v['reviewed']}）。{v['basis']['zh']}"}
+              'zh': lambda v, nm: f"{nm}{' ' if nm[-1].isascii() else ''}处于阶段 {v['stage']}（最高阶段 5）：{STAGE_NAMES['zh'][v['stage']]}（出处核对于 {v['reviewed']}）。{v['basis']['zh']}"}
     cited = {'en': lambda v: f" {'Where we looked' if v['stage'] == 0 else 'Source'}: {v['basis_src']}" if v['basis_src'] else '',
              'zh': lambda v: f"{'查过的地方' if v['stage'] == 0 else '出处'}：{v['basis_src']}" if v['basis_src'] else ''}
     names = {v['id']: {'en': v['name'], 'zh': v['zh_name'], 'icon': v['icon']} for v in views}

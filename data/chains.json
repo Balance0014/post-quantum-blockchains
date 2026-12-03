@@ -40,7 +40,7 @@
    "stage_label": "Proposal",
    "stage_basis": {
     "en": "BIP-360 and BIP-361 are merged into the BIPs repository as Draft, but neither adds a post-quantum signature, so stage 3 needs one on a test network.",
-    "zh": "BIP-360 和 BIP-361 已以草案状态合并进 BIPs 库，但两者都不含抗量子签名，要到 3 档，得先有抗量子签名进入测试网。"
+    "zh": "BIP-360 和 BIP-361 已以草案状态合并进 BIPs 库，但两者都不含抗量子签名，要到阶段 3，得先有抗量子签名进入测试网。"
    },
    "algo": {
     "en": "None yet. BIP-360 hides keys but adds no signature",
@@ -59,7 +59,7 @@
    },
    "note": {
     "en": "Stage 3 needs a post-quantum signature on a test network.",
-    "zh": "要到 3 档，需要抗量子签名进入测试网。"
+    "zh": "要到阶段 3，需要抗量子签名进入测试网。"
    },
    "four": {
     "today": {
@@ -76,7 +76,7 @@
     },
     "next": {
      "en": "A post-quantum signature proposal getting a BIP number, or BIP-360 code reaching Bitcoin Inquisition's signet. Either is the next step toward stage 3.",
-     "zh": "抗量子签名提案获得 BIP 编号，或 BIP-360 的代码进入 Bitcoin Inquisition 的 signet 测试网。任何一项实现，都是迈向 3 档的下一步。"
+     "zh": "抗量子签名提案获得 BIP 编号，或 BIP-360 的代码进入 Bitcoin Inquisition 的 signet 测试网。任何一项实现，都是迈向阶段 3 的下一步。"
     }
    },
    "latest_step": {
@@ -403,20 +403,20 @@
    },
    "note": {
     "en": "About ten client teams build post-quantum consensus clients from the EF's leanSpec (pq.ethereum.org). That work covers validator signatures, not holder accounts, so it does not count toward stage 3.",
-    "zh": "约十个客户端团队正依据基金会的 leanSpec（pq.ethereum.org）开发抗量子共识客户端。这项工作针对验证者签名，不涉及持币人账户，因此不计入 3 档。"
+    "zh": "约十个客户端团队正依据基金会的 leanSpec（pq.ethereum.org）开发抗量子共识客户端。这项工作针对验证者签名，不涉及持币人账户，因此不计入阶段 3。"
    },
    "four": {
     "today": {
      "en": "Ethereum accounts still sign with secp256k1 on mainnet. Its stage 2 comes from Draft EIPs for ML-DSA and Falcon verification.",
-     "zh": "以太坊主网账户仍使用 secp256k1 签名。评为 2 档，依据是 ML-DSA 和 Falcon 验签的 EIP 草案。"
+     "zh": "以太坊主网账户仍使用 secp256k1 签名。评为阶段 2，依据是 ML-DSA 和 Falcon 验签的 EIP 草案。"
     },
     "watch": {
      "en": "Post-quantum work on consensus clients covers validator signatures, not your account. The Foundation's December 2029 target is a plan and is not rated.",
-     "zh": "共识客户端上的抗量子工作针对的是验证者签名，与你的账户无关。基金会 2029 年 12 月的目标只是计划，不参与评档。"
+     "zh": "共识客户端上的抗量子工作针对的是验证者签名，与你的账户无关。基金会 2029 年 12 月的目标只是计划，不计入阶段判定。"
     },
     "can": {
      "en": "There is nothing to switch on at the protocol level yet. Post-quantum wallets offered today are third-party code and are not counted here.",
-     "zh": "协议层目前没有可以启用的功能。市面上的抗量子钱包都是第三方代码，不计入档位。"
+     "zh": "协议层目前没有可以启用的功能。市面上的抗量子钱包都是第三方代码，不计入阶段。"
     },
     "next": {
      "en": "An activation date for the Hegotá upgrade, which lists EIP-8141 (Frame Transaction) as Scheduled for Inclusion, and whether EIP-8051 or EIP-8052 is scheduled too.",
@@ -490,7 +490,7 @@
      "zh": "基金会协议组目标：2029 年 12 月前让 L1 三个层面全部抗量子，2027 年 1 月重新评估",
      "status": {
       "en": "Target (not rated)",
-      "zh": "目标（不参与评档）"
+      "zh": "目标（不计入阶段判定）"
      },
      "source_url": "https://blog.ethereum.org/2026/09/07/protocol-priorities",
      "verified": true,
@@ -515,7 +515,7 @@
      "type": "research",
      "grade": "official",
      "name": "About ten client teams build post-quantum consensus clients from the EF's leanSpec. This covers validator signatures, not holder accounts, so it does not count toward stage 3.",
-     "zh": "约十个客户端团队正依据基金会的 leanSpec 开发抗量子共识客户端。这项工作针对验证者签名，不涉及持币人账户，因此不计入 3 档。",
+     "zh": "约十个客户端团队正依据基金会的 leanSpec 开发抗量子共识客户端。这项工作针对验证者签名，不涉及持币人账户，因此不计入阶段 3。",
      "status": {
       "en": "In development",
       "zh": "开发中"
@@ -1020,7 +1020,7 @@
      "zh": "Ripple 的四阶段抗量子路线图；第 4 阶段（通过新修正案引入原生抗量子签名）目标为 2028 年",
      "status": {
       "en": "Roadmap from Ripple (a company), target not rated",
-      "zh": "Ripple 公司的路线图，目标不参与评档"
+      "zh": "Ripple 公司的路线图，目标不计入阶段判定"
      },
      "source_url": "https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/",
      "verified": true,
@@ -1135,7 +1135,7 @@
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level. Third-party open-source vault code that locks SOL behind hash-based one-time signatures exists (blueshift-gg/solana-winternitz-vault); it is not a Solana feature and is not counted.",
-    "zh": "协议层暂无。有第三方开源的保险库代码，用基于哈希的一次性签名锁定 SOL，但这不是 Solana 的官方功能，不计入档位。"
+    "zh": "协议层暂无。有第三方开源的保险库代码，用基于哈希的一次性签名锁定 SOL，但这不是 Solana 的官方功能，不计入阶段。"
    },
    "note": {
     "en": "Project Eleven's post-quantum testnet could not be confirmed as a public Solana testnet.",
@@ -1576,7 +1576,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -1671,7 +1671,7 @@
    "stage_label": "Proposal",
    "stage_basis": {
     "en": "ZIP 2005 is final and new shielded funds now land in the recoverable Ironwood pool, yet no post-quantum recovery protocol is specified, and recoverability alone tops out at stage 2.",
-    "zh": "ZIP 2005 已定稿，新的隐私资金现在落入可恢复的 Ironwood 池，但还没有抗量子恢复协议的规范；「资金可恢复」最高只评 2 档。"
+    "zh": "ZIP 2005 已定稿，新的隐私资金现在落入可恢复的 Ironwood 池，但还没有抗量子恢复协议的规范；「资金可恢复」最高只评定阶段 2。"
    },
    "algo": {
     "en": "Recovery protocol, not yet specified",
@@ -1690,7 +1690,7 @@
    },
    "note": {
     "en": "Zcash's quantum-related consensus change is live on mainnet, but it is capped at stage 2 because recoverability is not a post-quantum way to spend. The 2026-07-28 activation date is the timestamp of block 3,428,143 on a public block explorer.",
-    "zh": "Zcash 的量子相关共识改动已在主网上线，但由于「可恢复」并不是抗量子的转账方式，最高只评 2 档。2026-07-28 这个激活日期，取自公开区块浏览器上第 3,428,143 号区块的时间戳。"
+    "zh": "Zcash 的量子相关共识改动已在主网上线，但由于「可恢复」并不是抗量子的转账方式，最高只评定阶段 2。2026-07-28 这个激活日期，取自公开区块浏览器上第 3,428,143 号区块的时间戳。"
    },
    "latest_step": {
     "date": "2026-07-28",
@@ -1910,7 +1910,7 @@
    },
    "note": {
     "en": "The draft states it 'can be adapted to a DIP process if/when a formal DIP track is preferred'. Until it enters the dogecoin/dips track, it counts as a draft (stage 1), not a merged proposal.",
-    "zh": "草案称，如果日后更倾向于走正式的 DIP 流程，它「可以改写为 DIP」。在进入 dogecoin/dips 之前，它只算草案（1 档），不算已合并的提案。"
+    "zh": "草案称，如果日后更倾向于走正式的 DIP 流程，它「可以改写为 DIP」。在进入 dogecoin/dips 之前，它只算草案（阶段 1），不算已合并的提案。"
    },
    "latest_step": {
     "date": "2026-05-21",
@@ -1966,7 +1966,7 @@
      },
      "reason": {
       "en": "We did not retrieve the Foundation's own announcement. Either way, the draft describes such transactions as consensus-neutral, so they would not change the stage.",
-      "zh": "没有拿到基金会的原始公告。无论是否属实，草案都把这类交易定为不改变共识，不影响档位。"
+      "zh": "没有拿到基金会的原始公告。无论是否属实，草案都把这类交易定为不改变共识，不影响阶段。"
      },
      "url": "https://www.dlnews.com/articles/defi/dogecoin-developers-prepare-for-quantum-threat/"
     }
@@ -2030,7 +2030,7 @@
    },
    "note": {
     "en": "Carrot's quantum-related property concerns privacy (who paid whom), not protection of funds from theft, so it does not count toward the stage.",
-    "zh": "Carrot 与量子相关的特性关乎隐私（谁付钱给谁），不涉及防止资金被盗，因此不计入档位。"
+    "zh": "Carrot 与量子相关的特性关乎隐私（谁付钱给谁），不涉及防止资金被盗，因此不计入阶段。"
    },
    "latest_step": {
     "date": "2026-05-21",
@@ -2306,7 +2306,7 @@
    "stage_label": "Mainnet opt-in",
    "stage_basis": {
     "en": "Three Falcon-512 account classes declared on mainnet, two by OpenZeppelin and one by an individual developer, none with a published audit, count because every Starknet account is a contract.",
-    "zh": "主网已声明 3 个 Falcon-512 账户类（OpenZeppelin 两个、个人开发者一个，都没有公开审计）；Starknet 的每个账户都是合约，所以计入档位。"
+    "zh": "主网已声明 3 个 Falcon-512 账户类（OpenZeppelin 两个、个人开发者一个，都没有公开审计）；Starknet 的每个账户都是合约，所以计入阶段。"
    },
    "algo": {
     "en": "Falcon-512 account classes; STARK proofs",
@@ -5056,7 +5056,7 @@
    "stage_label": "Proposal",
    "stage_basis": {
     "en": "Official documentation says XLINK pairs ML-DSA-65 with secp256k1 on the public testnet, but no code or checked transaction confirms it, so the stage is capped at 2.",
-    "zh": "官方文档说测试网上 XLINK 把 ML-DSA-65 和 secp256k1 配对使用，但没有代码或核对过的交易能证实，所以最高记 2 档。"
+    "zh": "官方文档说测试网上 XLINK 把 ML-DSA-65 和 secp256k1 配对使用，但没有代码或核对过的交易能证实，所以最高记阶段 2。"
    },
    "algo": {
     "en": "ML-DSA-65 paired with secp256k1",
@@ -5204,7 +5204,7 @@
     },
     "next": {
      "en": "Whether node teams take CHIP-2026-06 into a network upgrade. Activation on chipnet, BCH's upgrade test network, would mean stage 3.",
-     "zh": "节点团队是否把 CHIP-2026-06 纳入网络升级。若在 BCH 的升级测试网 chipnet 上激活，即到 3 档。"
+     "zh": "节点团队是否把 CHIP-2026-06 纳入网络升级。若在 BCH 的升级测试网 chipnet 上激活，即到阶段 3。"
     }
    },
    "latest_step": {
@@ -5277,7 +5277,7 @@
      },
      "reason": {
       "en": "Community press release with no wallet versions and no audit; not checked against wallet release notes. Third-party wallets would not raise the stage anyway.",
-      "zh": "社区新闻稿，没有给出钱包版本或审计信息，未与钱包发布说明核对；第三方钱包本来也不计入档位。"
+      "zh": "社区新闻稿，没有给出钱包版本或审计信息，未与钱包发布说明核对；第三方钱包本来也不计入阶段。"
      },
      "url": "https://thequantuminsider.com/2026/05/26/bitcoin-quantumroot-vaults-go-live-on-cashvm-upgrade-unlocks-turing-complete-defi-on-l1-with-cashtokens/"
     }
@@ -5405,7 +5405,7 @@
      "zh": "LIP-0003（MWEB，草案）提到 MimbleWimble 将带 ElGamal 切换承诺，量子计算机构成威胁时由矿工信号激活，并说明具体实现还要讨论。它保护的是金额承诺，不是持币人密钥。",
      "status": {
       "en": "Mention only; does not count",
-      "zh": "仅提及，不计入档位"
+      "zh": "仅提及，不计入阶段"
      },
      "source_url": "https://github.com/litecoin-project/lips/blob/73cb2a6cea05b3891e7986ca215e7ccf4a49cb41/lip-0003.mediawiki#L219-L227",
      "verified": true,
@@ -5510,7 +5510,7 @@
    },
    "holder_can_use_today": {
     "en": "Nothing at the protocol level. A third-party, unaudited demo contract (skinnyCAT by Classix) lets holders lock ETC to a leanSPHINCS key on mainnet; it is not part of ETC and does not change the stage.",
-    "zh": "协议层没有。第三方、未审计的演示合约 skinnyCAT（Classix 团队）允许持币人在主网把 ETC 锁到 leanSPHINCS 密钥下；它不属于 ETC 协议，不改变档位。"
+    "zh": "协议层没有。第三方、未审计的演示合约 skinnyCAT（Classix 团队）允许持币人在主网把 ETC 锁到 leanSPHINCS 密钥下；它不属于 ETC 协议，不改变阶段。"
    },
    "note": {
     "en": "Even if the draft precompile were adopted, it would let contracts verify ML-DSA signatures; ordinary accounts would still be controlled by their existing keys. skinnyCAT still needs an ordinary ECDSA account to pay gas.",
@@ -5519,7 +5519,7 @@
    "four": {
     "today": {
      "en": "Nothing at the protocol level. A third-party, unaudited demo contract (skinnyCAT by Classix) lets holders lock ETC to a leanSPHINCS key on mainnet; it is not part of ETC and does not change the stage.",
-     "zh": "协议层没有。第三方、未审计的演示合约 skinnyCAT（Classix 团队）允许持币人在主网把 ETC 锁到 leanSPHINCS 密钥下；它不属于 ETC 协议，不改变档位。"
+     "zh": "协议层没有。第三方、未审计的演示合约 skinnyCAT（Classix 团队）允许持币人在主网把 ETC 锁到 leanSPHINCS 密钥下；它不属于 ETC 协议，不改变阶段。"
     },
     "watch": {
      "en": "Even if the draft precompile were adopted, it would let contracts verify ML-DSA signatures; ordinary accounts would still be controlled by their existing keys. skinnyCAT still needs an ordinary ECDSA account to pay gas.",
@@ -5531,7 +5531,7 @@
     },
     "next": {
      "en": "Whether ECIP pull request #557 (ML-DSA precompile) is merged as a Draft ECIP, which would mean stage 2.",
-     "zh": "ECIP 拉取请求 #557（ML-DSA 预编译）是否以草案状态合并，合并即到 2 档。"
+     "zh": "ECIP 拉取请求 #557（ML-DSA 预编译）是否以草案状态合并，合并即到阶段 2。"
     }
    },
    "latest_step": {
@@ -5824,7 +5824,7 @@
     },
     "next": {
      "en": "KIP-22 (#48) being merged (stage 2 at most, since it only hides keys), or a KIP that adds a post-quantum signature.",
-     "zh": "KIP-22（#48）合并（它只隐藏公钥，最多 2 档），或出现加入抗量子签名的 KIP。"
+     "zh": "KIP-22（#48）合并（它只隐藏公钥，最多阶段 2），或出现加入抗量子签名的 KIP。"
     }
    },
    "latest_step": {
@@ -5841,7 +5841,7 @@
      "zh": "社区 KIP 草案「P2PKH-Blake2b-256-via-P2SH Shor's Algorithm Resistant Addresses」（bitcoinsSG）：钱包层地址，把公钥藏到花费时；不改共识。",
      "status": {
       "en": "Outside the KIP repo; hides keys only; not counted",
-      "zh": "不在 KIP 库内；只隐藏公钥；不计入档位"
+      "zh": "不在 KIP 库内；只隐藏公钥；不计入阶段"
      },
      "source_url": "https://github.com/bitcoinsSG/Kaspas-Phase-I-Towards-Quantum-Resiliency",
      "verified": true,
@@ -6161,7 +6161,7 @@
     },
     "next": {
      "en": "CIP-0206 (ML-DSA and SLH-DSA builtins, in 'Last Check') or CIP-0197 being merged would mean stage 2.",
-     "zh": "CIP-0206（ML-DSA 和 SLH-DSA 内置函数，处于「Last Check」阶段）或 CIP-0197 合并，即到 2 档。"
+     "zh": "CIP-0206（ML-DSA 和 SLH-DSA 内置函数，处于「Last Check」阶段）或 CIP-0197 合并，即到阶段 2。"
     }
    },
    "latest_step": {
@@ -6418,7 +6418,7 @@
     },
     "next": {
      "en": "Stage 5 would need new accounts to use post-quantum keys by default. NEP-645 lists validator keys and on-chain verification host functions as follow-ups.",
-     "zh": "要到 5 档，需要新账户默认使用抗量子密钥。NEP-645 把验证人密钥和链上验证主机函数列为后续工作。"
+     "zh": "要到阶段 5，需要新账户默认使用抗量子密钥。NEP-645 把验证人密钥和链上验证主机函数列为后续工作。"
     }
    },
    "latest_step": {
@@ -6681,7 +6681,7 @@
     },
     "next": {
      "en": "A post-quantum ACP in avalanche-foundation/ACPs; once merged as a proposal, that would mean stage 2.",
-     "zh": "avalanche-foundation/ACPs 出现抗量子 ACP；作为提案合并即到 2 档。"
+     "zh": "avalanche-foundation/ACPs 出现抗量子 ACP；作为提案合并即到阶段 2。"
     }
    },
    "latest_step": {
@@ -7384,7 +7384,7 @@
    },
    "stage_basis": {
     "en": "Since Protocol 30 implemented CAP-0087, mainnet smart contracts can verify ML-DSA signatures, but accounts still sign with Ed25519, and a contract account written by someone else does not count.",
-    "zh": "协议版本 30 实施 CAP-0087 后，主网合约可以验证 ML-DSA 签名；但账户仍用 Ed25519 签名，他人编写的合约账户不计入档位。"
+    "zh": "协议版本 30 实施 CAP-0087 后，主网合约可以验证 ML-DSA 签名；但账户仍用 Ed25519 签名，他人编写的合约账户不计入阶段。"
    },
    "latest_step": {
     "date": "2026-11-23",
@@ -7454,7 +7454,7 @@
      "zh": "Protocol 30 自第 65633432 号账本起在主网生效（StellarExpert 显示从这个账本起为协议版本 30，前一个账本为 29）：Soroban 合约可以验证 ML-DSA-44/65/87 签名。经典账户和交易签名不变。",
      "status": {
       "en": "Live on mainnet, contract level only (does not raise the stage)",
-      "zh": "主网已上线，仅限合约层（不提升档位）"
+      "zh": "主网已上线，仅限合约层（不提升阶段）"
      },
      "source_url": "https://stellar.expert/explorer/public/ledger/65633432",
      "verified": true
@@ -11534,7 +11534,7 @@
     },
     "next": {
      "en": "Making ML-DSA accounts the default (stage 5), AIP-22 stage E (removing the remaining ECDSA from consensus messages) and a third-party audit.",
-     "zh": "把 ML-DSA 账户设为默认（第 5 档）、AIP-22 E 阶段（去掉共识消息中剩余的 ECDSA）以及第三方审计。"
+     "zh": "把 ML-DSA 账户设为默认（阶段 5）、AIP-22 E 阶段（去掉共识消息中剩余的 ECDSA）以及第三方审计。"
     }
    },
    "stage_basis": {
@@ -12075,7 +12075,7 @@
    },
    "stage_basis": {
     "en": "The core developer's whitepaper, backed by node code, requires Dilithium3 for every signature, but no holder transfer could be confirmed on any network, so it stays at stage 2.",
-    "zh": "核心开发者的白皮书规定所有签名都用 Dilithium3，节点代码也印证了这一点，但在任何网络上都无法确认持币人能转账，所以停在第 2 档。"
+    "zh": "核心开发者的白皮书规定所有签名都用 Dilithium3，节点代码也印证了这一点，但在任何网络上都无法确认持币人能转账，所以停在阶段 2。"
    },
    "latest_step": {
     "date": "2026-11-23",
@@ -12142,7 +12142,7 @@
      },
      "reason": {
       "en": "Whitepaper §10.2; no switch for it was found in the node code. It does not count toward the stage.",
-      "zh": "出自白皮书 10.2 节；节点代码里没有找到对应的开关。不计入档位。"
+      "zh": "出自白皮书 10.2 节；节点代码里没有找到对应的开关。不计入阶段。"
      },
      "url": "https://github.com/Quantaureum/qau/blob/b8734aaddda799edbef11955f4f5759ebb959b8f/docs/WHITEPAPER.md#L233-L240"
     }
@@ -12222,7 +12222,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -12340,7 +12340,7 @@
     },
     "next": {
      "en": "A Flare improvement proposal for a post-quantum signature being merged would mean stage 2.",
-     "zh": "Flare 改进提案库合并一份抗量子签名提案，即到 2 档。"
+     "zh": "Flare 改进提案库合并一份抗量子签名提案，即到阶段 2。"
     }
    },
    "latest_step": {
@@ -12457,7 +12457,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -12569,7 +12569,7 @@
    },
    "note": {
     "en": "The code is released, and the on-chain switch decides when it works. Stage 3 needs it enabled on a public testnet.",
-    "zh": "代码已随版本发布，何时可用取决于链上开关；开到公开测试网才算 3 档。"
+    "zh": "代码已随版本发布，何时可用取决于链上开关；开到公开测试网才算阶段 3。"
    },
    "four": {
     "today": {
@@ -12586,7 +12586,7 @@
     },
     "next": {
      "en": "Feature 107 switched on in the testnet feature set would mean stage 3.",
-     "zh": "测试网功能集打开功能 107，即到 3 档。"
+     "zh": "测试网功能集打开功能 107，即到阶段 3。"
     }
    },
    "latest_step": {
@@ -12785,7 +12785,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -12902,7 +12902,7 @@
     },
     "next": {
      "en": "A Celestia improvement proposal (CIP) for post-quantum signatures being merged would mean stage 2.",
-     "zh": "Celestia 改进提案（CIP）库合并一份抗量子签名提案，即到 2 档。"
+     "zh": "Celestia 改进提案（CIP）库合并一份抗量子签名提案，即到阶段 2。"
     }
    },
    "latest_step": {
@@ -13017,7 +13017,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -13126,7 +13126,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -13234,7 +13234,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -13337,7 +13337,7 @@
     },
     "next": {
      "en": "Governance passes a protocol proposal that turns tz5_account_enable on for mainnet (stage 4).",
-     "zh": "治理通过在主网打开 tz5_account_enable 的协议提案（到 4 档）。"
+     "zh": "治理通过在主网打开 tz5_account_enable 的协议提案（到阶段 4）。"
     }
    },
    "latest_step": {
@@ -13611,7 +13611,7 @@
     },
     "next": {
      "en": "ML-DSA-44 account authorization running on the Sei public testnet would mean stage 3.",
-     "zh": "ML-DSA-44 账户授权在 Sei 公开测试网上跑起来，即到 3 档。"
+     "zh": "ML-DSA-44 账户授权在 Sei 公开测试网上跑起来，即到阶段 3。"
     }
    },
    "latest_step": {
@@ -13758,7 +13758,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -13863,7 +13863,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -13965,7 +13965,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": "2026-10-23",
@@ -14133,7 +14133,7 @@
     },
     "next": {
      "en": "A published specification or code for post-quantum account signatures would mean stage 2 or higher.",
-     "zh": "公开抗量子账户签名的规范或代码，即到 2 档或更高。"
+     "zh": "公开抗量子账户签名的规范或代码，即到阶段 2 或更高。"
     }
    },
    "latest_step": {
@@ -14237,7 +14237,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -14343,7 +14343,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -14548,7 +14548,7 @@
     },
     "next": {
      "en": "A post-quantum signature proposal merged into decred/dcps would mean stage 2.",
-     "zh": "若有抗量子签名提案合并进 decred/dcps，即到 2 档。"
+     "zh": "若有抗量子签名提案合并进 decred/dcps，即到阶段 2。"
     }
    },
    "checks": [
@@ -14609,7 +14609,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -14625,7 +14625,7 @@
      },
      "reason": {
       "en": "Press coverage of a vendor deal. No launch date, code or release from Kaia; a third-party layer would not change the stage.",
-      "zh": "只有媒体报道的厂商合作；Kaia 没有给出上线日期、代码或发布；第三方保护层也不改变档位。"
+      "zh": "只有媒体报道的厂商合作；Kaia 没有给出上线日期、代码或发布；第三方保护层也不改变阶段。"
      },
      "url": "https://quantumzeitgeist.com/btq-technologies-protect-line-next/"
     }
@@ -14727,7 +14727,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -14826,7 +14826,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -15030,7 +15030,7 @@
     },
     "next": {
      "en": "A post-quantum account authenticator published and deployed on mainnet would mean stage 4; a formal protocol specification would mean stage 2.",
-     "zh": "若有抗量子账户验证器在主网上线，可到 4 档；若发布正式的协议规范，可到 2 档。"
+     "zh": "若有抗量子账户验证器在主网上线，可到阶段 4；若发布正式的协议规范，可到阶段 2。"
     }
    },
    "checks": [
@@ -15097,7 +15097,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -15207,7 +15207,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -15308,7 +15308,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -15776,7 +15776,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "four": {
     "today": {
@@ -15793,7 +15793,7 @@
     },
     "next": {
      "en": "An official post-quantum research post, roadmap or proposal from the core team would mean stage 1.",
-     "zh": "核心团队发布官方抗量子研究、路线图或提案，即到 1 档。"
+     "zh": "核心团队发布官方抗量子研究、路线图或提案，即到阶段 1。"
     }
    },
    "latest_step": {
@@ -15902,7 +15902,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "four": {
     "today": {
@@ -15919,7 +15919,7 @@
     },
     "next": {
      "en": "An official post-quantum research post, roadmap or proposal from the core team would mean stage 1.",
-     "zh": "核心团队发布官方抗量子研究、路线图或提案，即到 1 档。"
+     "zh": "核心团队发布官方抗量子研究、路线图或提案，即到阶段 1。"
     }
    },
    "latest_step": {
@@ -16022,7 +16022,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "four": {
     "today": {
@@ -16039,7 +16039,7 @@
     },
     "next": {
      "en": "An official post-quantum research post, roadmap or proposal from the core team would mean stage 1.",
-     "zh": "核心团队发布官方抗量子研究、路线图或提案，即到 1 档。"
+     "zh": "核心团队发布官方抗量子研究、路线图或提案，即到阶段 1。"
     }
    },
    "latest_step": {
@@ -16540,7 +16540,7 @@
    "stage_label": "Proposal",
    "stage_basis": {
     "en": "Project documents name ML-DSA-65 as the only signature, but the node code is not public and testnet transactions do not show the signature, so the stage is capped at 2.",
-    "zh": "项目文档称 ML-DSA-65 是唯一的签名方案，但节点代码没有公开，测试网交易里也看不到签名，所以最高记 2 档。"
+    "zh": "项目文档称 ML-DSA-65 是唯一的签名方案，但节点代码没有公开，测试网交易里也看不到签名，所以最高记阶段 2。"
    },
    "algo": {
     "en": "ML-DSA-65 (Dilithium3), per the project documentation",
@@ -16737,13 +16737,13 @@
    "stage_label": "Proposal",
    "stage_basis": {
     "en": "The official whitepaper and public SDK use only ML-DSA-44, but the node code is not public and no testnet signature was checked, so the stage is capped at 2.",
-    "zh": "官方白皮书和公开 SDK 都以 ML-DSA-44 为唯一签名，但节点代码不公开，测试网交易的签名也没核对，所以最高记 2 档。"
+    "zh": "官方白皮书和公开 SDK 都以 ML-DSA-44 为唯一签名，但节点代码不公开，测试网交易的签名也没核对，所以最高记阶段 2。"
    },
    "stage_basis_more": {
     "anchor": "stage-evidence",
     "label": {
      "en": "What each stage needs",
-     "zh": "每一档要交什么证据"
+     "zh": "每个阶段要交什么证据"
     }
    },
    "algo": {
@@ -16913,7 +16913,7 @@
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
-    "zh": "0 档只反映公开信息，不代表对团队内部计划的判断。"
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
     "date": null,
@@ -17041,7 +17041,7 @@
     },
     "next": {
      "en": "Post-quantum addresses as the wallet default (stage 5) and an independent audit.",
-     "zh": "把抗量子地址设为钱包默认（第 5 档），以及独立审计。"
+     "zh": "把抗量子地址设为钱包默认（阶段 5），以及独立审计。"
     }
    },
    "latest_step": {
@@ -17315,7 +17315,7 @@
    },
    "note": {
     "en": "Verona was formerly called XION. The rating covers account (holder) signatures. Validator consensus keys on mainnet are still ed25519. We did not check whether any mainnet account already uses an ML-DSA-65 key, or which wallets can create one.",
-    "zh": "Verona 原名 XION。评档针对账户（持币人）签名。主网验证者的共识密钥仍是 ed25519。我们没有核实主网上是否已有账户在用 ML-DSA-65 密钥，也没有核实哪些钱包能创建这种账户。"
+    "zh": "Verona 原名 XION。阶段判定针对账户（持币人）签名。主网验证者的共识密钥仍是 ed25519。我们没有核实主网上是否已有账户在用 ML-DSA-65 密钥，也没有核实哪些钱包能创建这种账户。"
    },
    "latest_step": {
     "date": "2026-10-28",

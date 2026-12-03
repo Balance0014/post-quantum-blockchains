@@ -329,7 +329,7 @@
   },
   "signal": {
    "en": "It is already at stage 5; watch for node releases that change consensus (the latest, v31.99.1, did not).",
-   "zh": "已是 5 档；可留意改动共识的节点版本（最新的 v31.99.1 没有改共识）。"
+   "zh": "已是阶段 5；可留意改动共识的节点版本（最新的 v31.99.1 没有改共识）。"
   },
   "action": {
    "en": "New keys use ML-DSA-65 by default, and since mainnet began in September 2026 there are no classical-key coins to move.",
@@ -343,7 +343,7 @@
   },
   "signal": {
    "en": "It is already at stage 5; watch for releases that change mainnet consensus (the latest, v0.2.5, did not).",
-   "zh": "已是 5 档；可留意改动主网共识的版本（最新的 v0.2.5 没有改共识）。"
+   "zh": "已是阶段 5；可留意改动主网共识的版本（最新的 v0.2.5 没有改共识）。"
   },
   "action": {
    "en": "New keys use ML-DSA-44 by default, and since the October 2026 v2 genesis there are no classical-key coins to move.",
@@ -357,7 +357,7 @@
   },
   "signal": {
    "en": "It is already at stage 5; the latest release, v2.6.1, brings a chain-ID rule from block 67,000, not a signature change.",
-   "zh": "已是 5 档；最新的 v2.6.1 只涉及第 67,000 号区块起的链 ID 规则，不改签名。"
+   "zh": "已是阶段 5；最新的 v2.6.1 只涉及第 67,000 号区块起的链 ID 规则，不改签名。"
   },
   "action": {
    "en": "New keys use ML-DSA-44 by default, and ECDSA has been out of transaction authorization since block 0, so there are no classical-key coins to move.",
@@ -381,11 +381,11 @@
  "bitcoin-cash": {
   "today": {
    "en": "There is no protocol-level post-quantum signature; third-party Quantumroot vault contracts add an LM-OTS path but are unaudited and not counted in the stage.",
-   "zh": "协议层没有抗量子签名；第三方 Quantumroot 金库合约多一条 LM-OTS 路径，但未经审计，不计入档位。"
+   "zh": "协议层没有抗量子签名；第三方 Quantumroot 金库合约多一条 LM-OTS 路径，但未经审计，不计入阶段。"
   },
   "signal": {
    "en": "Whether node teams take CHIP-2026-06 into a network upgrade; activation on chipnet would mean stage 3.",
-   "zh": "节点团队是否把 CHIP-2026-06 纳入网络升级；若在 chipnet 上激活，即到 3 档。"
+   "zh": "节点团队是否把 CHIP-2026-06 纳入网络升级；若在 chipnet 上激活，即到阶段 3。"
   },
   "action": {
    "en": "There is no protocol-level step to take now; Quantumroot's author advised in December 2025 against putting real funds in it before an audited wallet exists.",
@@ -409,11 +409,11 @@
  "ethereum-classic": {
   "today": {
    "en": "Nothing at the protocol level; the third-party, unaudited skinnyCAT contract can lock ETC to a leanSPHINCS key but does not change the stage.",
-   "zh": "协议层没有；第三方、未审计的 skinnyCAT 合约可把 ETC 锁到 leanSPHINCS 密钥下，但不改变档位。"
+   "zh": "协议层没有；第三方、未审计的 skinnyCAT 合约可把 ETC 锁到 leanSPHINCS 密钥下，但不改变阶段。"
   },
   "signal": {
    "en": "Whether ECIP pull request #557 (ML-DSA precompile) is merged as a Draft ECIP, which would mean stage 2.",
-   "zh": "ECIP 拉取请求 #557（ML-DSA 预编译）是否以草案状态合并，合并即到 2 档。"
+   "zh": "ECIP 拉取请求 #557（ML-DSA 预编译）是否以草案状态合并，合并即到阶段 2。"
   },
   "action": {
    "en": "There is no protocol-level post-quantum step to take now; even the draft precompile would leave ordinary accounts controlled by their existing keys.",
@@ -441,7 +441,7 @@
   },
   "signal": {
    "en": "KIP-22 (#48) being merged, which would mean stage 2 at most, or a KIP that adds a post-quantum signature.",
-   "zh": "KIP-22（#48）合并（最多到 2 档），或出现加入抗量子签名的 KIP。"
+   "zh": "KIP-22（#48）合并（最多到阶段 2），或出现加入抗量子签名的 KIP。"
   },
   "action": {
    "en": "There is no post-quantum step to take now; a standard Kaspa address carries the Schnorr public key itself, so the key is public wherever the address is.",
@@ -469,7 +469,7 @@
   },
   "signal": {
    "en": "CIP-0206 (ML-DSA and SLH-DSA builtins, in Last Check) or CIP-0197 being merged, which would mean stage 2.",
-   "zh": "CIP-0206（ML-DSA 和 SLH-DSA 内置函数，处于 Last Check 阶段）或 CIP-0197 合并，即到 2 档。"
+   "zh": "CIP-0206（ML-DSA 和 SLH-DSA 内置函数，处于 Last Check 阶段）或 CIP-0197 合并，即到阶段 2。"
   },
   "action": {
    "en": "There is no post-quantum step to take now; the work so far is research and problem statements, and IOG gives no dates.",
@@ -483,7 +483,7 @@
   },
   "signal": {
    "en": "New accounts using post-quantum keys by default would mean stage 5; NEP-645 lists validator keys and on-chain verification host functions as follow-ups.",
-   "zh": "新账户默认使用抗量子密钥即到 5 档；NEP-645 把验证人密钥和链上验证主机函数列为后续工作。"
+   "zh": "新账户默认使用抗量子密钥即到阶段 5；NEP-645 把验证人密钥和链上验证主机函数列为后续工作。"
   },
   "action": {
    "en": "A holder can add an ML-DSA-65 key with near-cli-rs; classical keys stay the default and keep working until deleted, since an Ed25519 or secp256k1 full-access key can still move the funds.",
@@ -497,7 +497,7 @@
   },
   "signal": {
    "en": "A post-quantum ACP appearing in avalanche-foundation/ACPs; once merged as a proposal, that would mean stage 2.",
-   "zh": "avalanche-foundation/ACPs 出现抗量子 ACP；作为提案合并即到 2 档。"
+   "zh": "avalanche-foundation/ACPs 出现抗量子 ACP；作为提案合并即到阶段 2。"
   },
   "action": {
    "en": "There is no post-quantum step to take now, as no option exists on Avalanche today.",
@@ -637,7 +637,7 @@
   },
   "signal": {
    "en": "Whether the post-quantum account types become the default in btcli and the SDK, which would mean stage 5.",
-   "zh": "btcli 和 SDK 是否把抗量子账户设为默认，若是即到 5 档。"
+   "zh": "btcli 和 SDK 是否把抗量子账户设为默认，若是即到阶段 5。"
   },
   "action": {
    "en": "A holder can create an ML-DSA-65 or Falcon wallet with btcli and transfer TAO into it; existing Sr25519 and Ed25519 accounts are not converted and stay classical until moved.",

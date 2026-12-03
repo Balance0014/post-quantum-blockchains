@@ -47,7 +47,7 @@ def text_width(s, size=11):
 
 
 def stage_words(stage, names, lang):
-    return f'第 {stage} 档 · {names[stage]}' if lang == 'zh' else f'Stage {stage} · {names[stage]}'
+    return f'阶段 {stage} · {names[stage]}' if lang == 'zh' else f'Stage {stage} · {names[stage]}'
 
 
 def badge_label(v, names, lang):
@@ -59,9 +59,9 @@ def badge_label(v, names, lang):
 
 
 def short_svg(v, names, lang):
-    """The short badge: one stage-coloured piece reading "PQ stage 2/5" (抗量子 2/5 档), with the same credit line in its title."""
+    """The short badge: one stage-coloured piece reading "PQ stage 2/5" (抗量子阶段 2/5), with the same credit line in its title."""
     s = v['stage']
-    text = f'抗量子 {s}/5 档' if lang == 'zh' else f'PQ stage {s}/5'
+    text = f'抗量子 阶段 {s}/5' if lang == 'zh' else f'PQ stage {s}/5'
     W = round(text_width(text) + 16)
     label = badge_label(v, names, lang)
     tw = text_width(text)
@@ -93,7 +93,7 @@ def card_svg(v, names, lang, checked):
     zh = lang == 'zh'
     nm = v['zh_name'] if zh and v.get('zh_name') else v['name']
     s = v['stage']
-    stage_line = f'第 {s} 档（最高 5 档）：{names[s]}' if zh else f'Stage {s} of 5: {names[s]}'
+    stage_line = f'阶段 {s}（最高阶段 5）：{names[s]}' if zh else f'Stage {s} of 5: {names[s]}'
     # the chain's own sources-checked date, the same one its page and share card give (not the site-wide data date)
     date_line = f'出处核对于 {v["reviewed"]}' if zh else f'Sources checked {v["reviewed"]}'
     brand = SITE_ZH if zh else SITE_EN
@@ -137,7 +137,7 @@ def snippets(v, lang):
     page = f"{SITE_URL}{'zh/' if zh else ''}chains/{v['id']}/"
     badge = f"{SITE_URL}badges/{'zh/' if zh else ''}{v['id']}.svg"
     short = f"{SITE_URL}badges/short/{'zh/' if zh else ''}{v['id']}.svg"
-    alt = (f"{nm}：抗量子第 {v['stage']} 档（{SITE_ZH}，作者 {HANDLE}）" if zh
+    alt = (f"{nm}：抗量子阶段 {v['stage']}（{SITE_ZH}，作者 {HANDLE}）" if zh
            else f"{nm}: post-quantum stage {v['stage']} of 5 ({SITE_EN} by {HANDLE})")
     return {'page': page, 'md': f'[![{alt}]({badge})]({page})',
             'html': f'<a href="{page}"><img src="{badge}" alt="{alt}" height="20"></a>',

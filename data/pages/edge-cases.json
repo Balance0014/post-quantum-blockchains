@@ -21,7 +21,7 @@
    "id": "kaspa",
    "h": {
     "en": "Kaspa: a core developer's proposal, not merged yet → stage 1",
-    "zh": "Kaspa：核心开发者提了提案，还没合并 → 1 档"
+    "zh": "Kaspa：核心开发者提了提案，还没合并 →阶段 1"
    },
    "body": [
     {
@@ -41,7 +41,7 @@
      },
      "p": {
       "en": "Stage 2 needs a proposal merged into the official repository, and an open pull request is not merged, so the core developer's public proposal counts as stage 1, research. The outside contributor's #37 appears on the timeline but sets no stage. KIP-22 also only hides public keys until coins are spent and adds no post-quantum signature, so under rule 2 it could reach stage 2 at most, even once merged.",
-      "zh": "2 档要求提案合并进提案库；打开的拉取请求还不算合并，所以核心开发者的公开提案只记 1 档（研究）。外部贡献者的 #37 只放进时间线，不定档。另外，KIP-22 只是把公钥藏到花费时，不带抗量子签名；按规则第 2 条，就算合并了也最多到 2 档。"
+      "zh": "阶段 2 要求提案合并进提案库；打开的拉取请求还不算合并，所以核心开发者的公开提案只记阶段 1（研究）。外部贡献者的 #37 只放进时间线，不判定阶段。另外，KIP-22 只是把公钥藏到花费时，不带抗量子签名；按规则第 2 条，就算合并了也最多到阶段 2。"
      }
     }
    ]
@@ -50,7 +50,7 @@
    "id": "cardano",
    "h": {
     "en": "Cardano: what was merged is a problem statement, not a proposal → stage 1",
-    "zh": "Cardano：合并的是问题陈述，不是提案 → 1 档"
+    "zh": "Cardano：合并的是问题陈述，不是提案 →阶段 1"
    },
    "body": [
     {
@@ -70,7 +70,7 @@
      },
      "p": {
       "en": "Not everything merged into that repository is a proposal. A problem statement describes a problem and specifies no protocol change, so it does not reach stage 2. Cardano moves to stage 2 once a CIP that changes the protocol, such as CIP-0206 or CIP-0197, is merged.",
-      "zh": "合并进同一个库的，不一定都是提案。问题陈述只描述问题，不提出协议改动，所以不算 2 档。CIP-0206 或 CIP-0197 这样带协议改动的 CIP 合并后，Cardano 才升到 2 档。"
+      "zh": "合并进同一个库的，不一定都是提案。问题陈述只描述问题，不提出协议改动，所以不算阶段 2。CIP-0206 或 CIP-0197 这样带协议改动的 CIP 合并后，Cardano 才升到阶段 2。"
      }
     }
    ]
@@ -79,7 +79,7 @@
    "id": "bitcoin",
    "h": {
     "en": "Bitcoin: proposals merged, but they only hide keys → capped at stage 2",
-    "zh": "Bitcoin：提案合并了，但只藏公钥 → 2 档封顶，到不了 3 档"
+    "zh": "Bitcoin：提案合并了，但只藏公钥 →阶段 2 封顶，到不了阶段 3"
    },
    "body": [
     {
@@ -99,7 +99,7 @@
      },
      "p": {
       "en": "A merged formal proposal gives stage 2. Stage 3 needs holders to be able to authorize a transfer with a post-quantum signature on the official testnet. Hiding keys reduces exposure but is not a post-quantum signature, so Bitcoin moves up only when a post-quantum scheme runs on a test network.",
-      "zh": "有合并的正式提案，所以是 2 档。3 档要求持币人能在官方测试网上用抗量子签名授权转账；藏公钥只能减少暴露，不是抗量子签名，所以要等某个抗量子签名方案进入测试网才能升 3 档。"
+      "zh": "有合并的正式提案，所以是阶段 2。阶段 3 要求持币人能在官方测试网上用抗量子签名授权转账；藏公钥只能减少暴露，不是抗量子签名，所以要等某个抗量子签名方案进入测试网才能升阶段 3。"
      }
     }
    ]
@@ -108,7 +108,7 @@
    "id": "validators",
    "h": {
     "en": "Cronos and XDC: only validator signatures change → holders' keys unchanged, stage 1",
-    "zh": "Cronos、XDC：只改验证者签名 → 不算持币人的保护，1 档"
+    "zh": "Cronos、XDC：只改验证者签名 → 不算持币人的保护，阶段 1"
    },
    "body": [
     {
@@ -128,7 +128,7 @@
      },
      "p": {
       "en": "A stage answers whether holders can protect their own coins with a post-quantum signature. Validator signatures protect block production and consensus, not holders' accounts, so this work counts as research (stage 1) and is left out of post-quantum progress.",
-      "zh": "档位回答的是「持币人能不能用抗量子签名保护自己的币」。验证者签名只保护出块和共识，不保护持币人的账户，所以这类工作记为研究（1 档），也不计入「抗量子进展」。"
+      "zh": "阶段回答的是「持币人能不能用抗量子签名保护自己的币」。验证者签名只保护出块和共识，不保护持币人的账户，所以这类工作记为研究（阶段 1），也不计入「抗量子进展」。"
      }
     }
    ]
@@ -137,7 +137,7 @@
    "id": "starknet",
    "h": {
     "en": "Starknet (stage 4) and Stellar (stage 2): when an account contract counts",
-    "zh": "Starknet（4 档）和 Stellar（2 档）：账户合约什么时候算数"
+    "zh": "Starknet（阶段 4）和 Stellar（阶段 2）：账户合约什么时候算数"
    },
    "body": [
     {
@@ -157,7 +157,7 @@
      },
      "p": {
       "en": "Rule 3 says third-party wallets, vaults and contracts never change a stage. Starknet is the one exception, because its protocol leaves signing to the account contract. A post-quantum account class that is declared on mainnet and that holders can use directly therefore counts as mainnet opt-in, stage 4. The chain page names each author, says whether it is audited, and carries a \"no audit found\" tag. Tags never lower a stage; they show where the evidence stops.",
-      "zh": "规则第 3 条，第三方钱包、金库和合约不改档。唯一的例外就是 Starknet 这类链：协议本来就把「怎么签名」交给账户合约，所以主网上已经声明、持币人能直接用的抗量子账户类，算「主网可自选」，4 档。链页同时写明作者是谁、有没有审计，并挂「未找到审计」标签。标签不降档，只说明证据到哪为止。"
+      "zh": "规则第 3 条，第三方钱包、金库和合约不调整阶段。唯一的例外就是 Starknet 这类链：协议本来就把「怎么签名」交给账户合约，所以主网上已经声明、持币人能直接用的抗量子账户类，算「主网可自选」，阶段 4。链页同时写明作者是谁、有没有审计，并挂「未找到审计」标签。标签不下调阶段，只说明证据到哪为止。"
      }
     },
     {
@@ -167,7 +167,7 @@
      },
      "p": {
       "en": "Both chains let a mainnet contract check a post-quantum signature, so they can look alike. The difference is what an account is. On Starknet every account is a contract and the protocol has no signature of its own, so the account class a holder deploys is the account. On Stellar, accounts are built into the protocol and sign with Ed25519; since Protocol 30 a Soroban contract can verify ML-DSA, but a holder gets that only by moving funds into a contract account someone else wrote, which rule 3 does not count. Stellar stays at stage 2 until post-quantum signers can be added to ordinary G… accounts, which the Stellar Development Foundation plans for 2027 (a plan, so not rated).",
-      "zh": "两条链的主网上都有合约能验证抗量子签名，看起来很像。区别在于账户是什么。Starknet 上每个账户本身就是合约，协议没有自带的签名，持币人部署的账户类就是账户。Stellar 的账户是协议自带的，用 Ed25519 签名；Protocol 30 之后，Soroban 合约能验证 ML-DSA，但持币人要把资金转进别人写的合约账户才用得上，按规则 3 不算数。等普通的 G… 账户能加上抗量子签名者（Stellar 发展基金会计划在 2027 年做到，计划不参与评档），Stellar 才会往上走。"
+      "zh": "两条链的主网上都有合约能验证抗量子签名，看起来很像。区别在于账户是什么。Starknet 上每个账户本身就是合约，协议没有自带的签名，持币人部署的账户类就是账户。Stellar 的账户是协议自带的，用 Ed25519 签名；Protocol 30 之后，Soroban 合约能验证 ML-DSA，但持币人要把资金转进别人写的合约账户才用得上，按规则 3 不算数。等普通的 G… 账户能加上抗量子签名者（Stellar 发展基金会计划在 2027 年做到，计划不计入阶段判定），Stellar 才会往上走。"
      }
     }
    ]
@@ -193,7 +193,7 @@
       },
       {
        "en": "Where both kinds of signature exist, the default for new wallets decides: classical by default with a post-quantum option is a chain that needs upgrading, at stage 4.",
-       "zh": "两种签名并存：看新钱包默认用哪种。默认传统、可选抗量子的，算需要升级的链（4 档）。"
+       "zh": "两种签名并存：看新钱包默认用哪种。默认传统、可选抗量子的，算需要升级的链（阶段 4）。"
       },
       {
        "en": "A pre-mainnet project becomes post-quantum native on the day of its mainnet genesis, with a primary source, recorded in the stage history.",
@@ -243,7 +243,7 @@
      },
      "p": {
       "en": "Stages look only at the signature holders use to spend; quantum mining, encrypted data or \"quantum\" in the name do not count.",
-      "zh": "档位只看持币人转账用的签名，挖矿方式、加密数据或名字里有「量子」都不算。"
+      "zh": "阶段只看持币人转账用的签名，挖矿方式、加密数据或名字里有「量子」都不算。"
      }
     },
     {
@@ -389,7 +389,7 @@
     {
      "p": {
       "en": "Who reviews the ratings, and how a correction is handled, is on the About page.",
-      "zh": "谁来复核档位、纠错怎么处理，写在关于页。"
+      "zh": "谁来复核阶段、纠错怎么处理，写在关于页。"
      }
     },
     {

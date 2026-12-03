@@ -190,8 +190,8 @@ def approved_reply(chain_id, lang='en'):
     if lang == 'zh':
         name = v.get('zh_name') or v['name']
         sp = ' ' if name[-1].isascii() else ''
-        return (f"{name}{sp}已收录，现在是第 {v['stage']} 档：{s['page']}\n\n"
-                f"档位依据和出处都写在页面上；以后有新进展，附上原始出处提一个纠错就行。\n\n"
+        return (f"{name}{sp}已收录，现在是阶段 {v['stage']}：{s['page']}\n\n"
+                f"阶段依据和出处都写在页面上；以后有新进展，附上原始出处提一个纠错就行。\n\n"
                 f"想在 README 或官网上展示，可以用下面的徽章。它会随数据自动更新，并自带署名：\n\n"
                 f"```markdown\n{s['md']}\n```\n\n网页用：\n\n```html\n{s['html']}\n```\n\n"
                 f"更多样式（卡片、英文版）见数据页：{SITE_URL}zh/data/#embed\n\n谢谢提交！")
