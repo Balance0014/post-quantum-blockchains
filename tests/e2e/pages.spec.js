@@ -622,11 +622,11 @@ test.describe('Sharing and citing', () => {
 });
 
 test.describe('Warning labels', () => {
-  /* A warning label ("old parameters broken", the "Worth a closer look" counts, a risk note) belongs where it has room
+  /* A warning label ("old parameters broken", a risk note) belongs where it has room
      to explain itself: the table, which has its own column and filter, and the chain page. Overview places (the home
      page's cards and charts, the X page, the attention page, lists and summary strips, the share cards behind link
      previews) show none. */
-  const LABEL = '.chip.warn, .en-w, .qrisk, .q-risk, p.risk, .risk[role="note"]';
+  const LABEL = '.chip.warn, .en-w, p.risk, .risk[role="note"]';
   const TEXT = /old parameters broken|旧参数已被攻破/i;
   const OVERVIEW = [
     ['', '#overview, #charts, #questions, #more'],

@@ -299,7 +299,9 @@ const UI = {
     more_filters: "More filters", more_bg: "",
     view: { use: "On mainnet (stage 4–5)", close: "On a public testnet", move: "Milestone in 90 days", quiet: "No milestone in 12 months", broken: "Old parameters broken", custom: "Own construction", claim: "Project's own statement" },
     sort_prog: "Latest progress", sort_n90: "Most progress, 90 days", sort_by: "Sort",
-    q5_h: "Four questions for holders", q5_note: "",
+    q5_h: "Five questions for holders", q5_note: "",
+    q_risk_h: "Caveats in the evidence", q_risk_r: "",
+    risk: { custom: (n) => `${n} ${n === 1 ? "chain uses its" : "chains use their"} own construction, or a variant whose version no outside body has reviewed`, claim: (n) => `${n} ${n === 1 ? "chain rests" : "chains rest"} a key date or its stage on the project's own statement` },
     q_use_h: "On mainnet today", q_use_r: "Stage 4–5: mainnet opt-in or default",
     t_default: "Used by default", t_optin: "Can be chosen",
     q_close_h: "On a public testnet", q_close_r: "Stage 3, with the next step",
@@ -592,7 +594,9 @@ const UI = {
     more_filters: "更多筛选", more_bg: "",
     view: { use: "主网上已有（4–5 档）", close: "仅在公共测试网", move: "近 90 天有进展", quiet: "12 个月无进展", broken: "旧参数已被攻破", custom: "项目自研", claim: "只有项目方说法" },
     sort_prog: "最近进展", sort_n90: "近 90 天进展最多", sort_by: "排序",
-    q5_h: "持币人关心的四个问题", q5_note: "",
+    q5_h: "持币人关心的五个问题", q5_note: "",
+    q_risk_h: "证据里的注意事项", q_risk_r: "",
+    risk: { custom: (n) => `${n} 条链使用项目自研方案，或版本未经外部评估的变体`, claim: (n) => `${n} 条链的关键日期或档位只以项目方说法为依据` },
     q_use_h: "主网上已有", q_use_r: "第 4–5 档：主网可选用或默认",
     t_default: "已默认使用", t_optin: "可选使用",
     q_close_h: "仅在公共测试网", q_close_r: "第 3 档，附下一步",
@@ -840,7 +844,7 @@ const DEFS = {
     np: "Shown for context, not counted as post-quantum progress: an ordinary release, a comment, a target date, a check that found nothing new, an outside contributor's proposal, or a change that touches only validators.",
     bg_rank: "Background, not a post-quantum measure: CoinGecko market-cap rank.",
     bg_dot: "Background: is the chain still producing blocks? Details on the chain's page.",
-    view: "A preset view. Four of them also open from the questions above the table.",
+    view: "A preset from the five questions above the table.",
     reviewed: "When the claims on this page were last checked against their sources.",
   },
   zh: {
@@ -941,7 +945,7 @@ const DEFS = {
     np: "列出来供参考，不计入抗量子进展：普通版本发布、评论表态、目标日期、没有新发现的核查、外部贡献者的提案，或只涉及验证者的改动。",
     bg_rank: "背景信息，不是抗量子指标：CoinGecko 市值排名。",
     bg_dot: "背景信息：这条链是否还在出块。详情见链的页面。",
-    view: "预设筛选；其中四个也可从表格上方的问题直接打开。",
+    view: "表格上方五个问题之一的预设筛选。",
     reviewed: "本页说法最近一次对照出处核对的日期。",
   },
 };
@@ -1710,7 +1714,7 @@ function algoMapHTML() {
   return fig({ id: "fig-algo", h: "h3", title: L("am_title"), sub: esc(L("am_note")(cs.length)) + info(L("map_multi"), L("am_title")), src: `${SRC_CHAINS} · <a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener">NIST ↗</a>`,
     body: `<div class="amap" id="amap">${rows}</div><button type="button" class="btn am-more" aria-expanded="false" aria-controls="amap" data-n="${cs.length}">${esc(L("am_open")(cs.length))}</button><div class="keys">${keys}<span><i class="amd" aria-hidden="true"></i>${esc(L("cov").default)}</span></div><p class="fine-note">${esc(L("nist_next"))}</p>` });
 }
-/* layer 2: the four questions a holder asks; each card states its rule and opens the matching table */
+/* layer 2: the five questions a holder asks; each card states its rule and opens the matching table */
 function q5HTML() {
   const by = (v) => D.chains.filter(VIEW[v]);
   const show = (v, n) => `<button type="button" class="btn qcta" data-view="${v}"${n ? "" : " disabled"}>${esc(L("q_show")(n))} <span aria-hidden="true">→</span></button>`;
@@ -1723,12 +1727,15 @@ function q5HTML() {
   const close = by("close").sort((a, b) => (a.rank || 999) - (b.rank || 999));
   const move = by("move").sort((a, b) => progKey(b).localeCompare(progKey(a)) || defaultOrder(a, b));
   const quiet = by("quiet").sort((a, b) => a.rank - b.rank);
+  /* caveats as full sentences with the count in body colour; "old parameters broken" is shown only in the table and on the chain page */
+  const risk = ["custom", "claim"].map((v) => { const n = by(v).length; return `<li><button type="button" class="qrisk" data-view="${v}"${n ? "" : " disabled"}><span>${esc(L("risk")[v](n))}</span><span class="go-a" aria-hidden="true">→</span></button></li>`; }).join("");
   const M = 5; /* each card shows its first five; the rest fold open in place, and the button opens them all in the table */
   const cards = [
     card("q-use", L("q_use_h"), L("q_use_r"), use.length, `<ul class="ql tags">${items(use, M, (c) => link(c))}${more(use.length, M)}</ul>`, "use"),
     card("q-close", L("q_close_h"), L("q_close_r"), close.length, close.length ? `<ul class="ql">${items(close, M, (c) => link(c, c.next ? `<span class="qx" title="${esc(T(c.next))}">${esc(T(c.next))}</span>` : ""))}${more(close.length, M)}</ul>` : `<p class="qr">${esc(L("q_none"))}</p>`, "close"),
     card("q-move", L("q_move_h"), L("q_move_r")(fmtDate(D.checked)), move.length, `<ul class="ql">${items(move, M, (c) => link(c, `<span class="qd mono">${esc(fmtDate(c.prog.latest.date))}</span>`))}${more(move.length, M)}</ul>`, "move"),
     card("q-quiet", L("q_quiet_h"), L("q_quiet_r")(fmtDate(D.checked)), quiet.length, `<ul class="qnames">${items(quiet, M * 2, (c) => `<li><a href="${chainURL(c.id)}">${esc(name(c))}</a></li>`)}${more(quiet.length, M * 2)}</ul>`, "quiet"),
+    card("q-risk", L("q_risk_h"), L("q_risk_r"), "", `<ul class="qrl">${risk}</ul>`, ""),
   ].join("");
   return `<section id="questions" class="layer" aria-labelledby="questions-h">${secH("questions", "", L("q5_h"), "")}<div class="q5">${cards}</div></section>`;
 }
