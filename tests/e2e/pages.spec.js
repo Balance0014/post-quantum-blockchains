@@ -668,3 +668,40 @@ test.describe('Warning labels', () => {
     expect(text.match(TEXT)).toBeNull();
   });
 });
+
+test.describe('Side-by-side blocks', () => {
+  /* Blocks laid out next to each other in one row must look like a pair: neither may be far taller than its
+     neighbour, or the shorter one sits on a large empty area. Each block is measured at its natural height (not
+     stretched to the row). Fails when, in one row, the taller is more than 1.5 times and more than 200 px taller than
+     the shorter. A sidebar (the contents list beside a long page) is meant to be short and is left out. */
+  const PAGES = ['', 'milestones/', 'attention/', 'x/', 'method/', 'data/', 'about/', 'official/', 'designers/', 'notes/', 'verify/', 'changes/', 'chains/bitcoin/', 'chains/quantus/', 'chains/raqcoin/'];
+  for (const p of PAGES) {
+    test(`/${p}: blocks in one row are of similar height`, async ({ page, u, isMobile }) => {
+      test.skip(isMobile, 'phones stack every block in one column');
+      await page.goto(u(p));
+      await page.waitForLoadState('networkidle');
+      const bad = await page.evaluate(() => {
+        document.querySelectorAll('main *').forEach((s) => { if (getComputedStyle(s).contentVisibility === 'auto') s.style.contentVisibility = 'visible'; });
+        const out = [];
+        const vis = (e) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.position !== 'absolute' && cs.position !== 'fixed'; };
+        const name = (e) => `${e.tagName.toLowerCase()}${e.id ? '#' + e.id : ''}${e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : ''}`;
+        const natural = (k) => { const a = k.style.alignSelf, h = k.style.height; k.style.alignSelf = 'start'; k.style.height = 'auto'; const v = k.getBoundingClientRect().height; k.style.alignSelf = a; k.style.height = h; return v; };
+        for (const box of document.querySelectorAll('main *')) {
+          if (!/grid|flex/.test(getComputedStyle(box).display) || !vis(box)) continue;
+          const kids = [...box.children].filter((k) => vis(k) && !/^(NAV|ASIDE)$/.test(k.tagName) && getComputedStyle(k).position !== 'sticky' && k.getBoundingClientRect().width >= 220 && k.getBoundingClientRect().height >= 120);
+          if (kids.length < 2) continue;
+          const rows = [];
+          for (const k of kids) { const t = k.getBoundingClientRect().top; const row = rows.find((r) => Math.abs(r.t - t) < 4); if (row) row.k.push(k); else rows.push({ t, k: [k] }); }
+          for (const r of rows) {
+            if (r.k.length < 2) continue;
+            const m = r.k.map((k) => ({ k, h: natural(k) }));
+            const hi = Math.max(...m.map((x) => x.h)), lo = Math.min(...m.map((x) => x.h));
+            if (hi > lo * 1.5 && hi - lo > 200) out.push(`${name(box)}: ${m.map((x) => `${name(x.k)} ${Math.round(x.h)}px`).join(' vs ')}`);
+          }
+        }
+        return [...new Set(out)];
+      });
+      expect(bad, 'unbalanced side-by-side blocks').toEqual([]);
+    });
+  }
+});

@@ -262,7 +262,7 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .sec-h h2{font-size:clamp(var(--t-2xl),2.6vw,var(--t-3xl))}
 .sec-h p{color:var(--ink-2)}
 .more-link{justify-self:start}
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-4)}
+.figs{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-4)}
 
 /* ---------- home: overview ---------- */
 .hero{display:grid;gap:var(--sp-3)}
@@ -488,21 +488,25 @@ table.ledger{width:100%;border-collapse:separate;border-spacing:0;font-size:var(
 
 /* ---------- home: timeline, method, data, contact ---------- */
 /* by-year index: one row per year, the chains of that year flow along it */
-.rail{display:grid;gap:var(--sp-3)}
-.yr{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--sp-3);align-items:start}
-.yh{position:relative;display:grid;gap:2px;align-content:start;padding:0 0 0 var(--sp-4);border-left:2px solid var(--line-2)}
-.yh::before{content:"";position:absolute;left:-6px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--surface)}
-.yr.gap .yh::before{background:var(--line-2)}
-.yh b{font:600 var(--t-base)/1.2 var(--f-mono)}
-.yr.gap .yh b{color:var(--ink-3);font-weight:500;font-size:var(--t-sm)}
-.yh span{font-size:var(--t-xs);color:var(--ink-3)}
 .yl{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;align-content:flex-start}
+/* by-year chart: the bar's count above it, the year and the running total under it; each year's chains fold below */
+.yc .yv{flex:none;font:600 11px/1.5 var(--f-mono);color:var(--ink-2);text-align:center}
+.yx span{flex-direction:column;align-items:center;gap:2px}
+.yx b{font-weight:500;color:var(--ink-2)}
+.yx small{font-size:10px;color:var(--ink-3)}
+.yds{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin-top:var(--sp-3);align-items:start}
+.yd{border:1px solid var(--line);border-radius:var(--r-md);padding:0 var(--sp-3)}
+.yd > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:var(--sp-3);min-height:40px}
+.yd > summary::-webkit-details-marker{display:none}
+.yd > summary b{font:600 var(--t-sm)/1.2 var(--f-mono)}
+.yd > summary span{font-size:var(--t-xs);color:var(--ink-3)}
+.yd[open]{grid-column:1/-1}
+.yd[open] > summary .chev{transform:rotate(180deg)}
+.yd .yl{padding-bottom:var(--sp-3)}
 .rc{display:inline-flex;align-items:center;gap:var(--sp-2);max-width:100%;padding:3px 10px 3px 3px;border-radius:var(--r-full);background:var(--sc);color:var(--si);text-decoration:none;font-size:var(--t-sm);font-weight:600;line-height:1.25;transition:box-shadow var(--ease)}
 .rc b{display:grid;place-items:center;min-width:20px;height:20px;border-radius:var(--r-full);background:color-mix(in srgb,var(--si) 16%,transparent);font:600 11.5px var(--f-mono)}
 .rc .m{font:500 11.5px var(--f-mono);opacity:.85}
 .rc:hover,.rc:focus-visible{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink);outline:none}
-.und{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:var(--sp-4);padding-top:14px;border-top:1px dashed var(--line-2)}
-.und .lab{font-size:var(--t-xs);color:var(--ink-3);margin-right:var(--sp-1)}
 .stages6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3)}
 .stages6 .st{padding:14px var(--sp-4);display:grid;gap:10px;align-content:start;justify-items:start}
 .stages6 .st p{font-size:var(--t-sm);color:var(--ink-2);line-height:1.5}
@@ -527,7 +531,6 @@ code.cite{display:block;padding:10px var(--sp-3);border-radius:var(--r-md);backg
   .groups,.contacts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tri{grid-template-columns:minmax(0,1fr)}
   .stages6{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .duo{grid-template-columns:minmax(0,1fr)}
 }
 
 /* ---------- chain page ---------- */
@@ -727,8 +730,6 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
   .search kbd{display:none}
   .keybar{padding:10px var(--sp-3)}
   .stages6,.contacts{grid-template-columns:minmax(0,1fr)}
-  .yr{grid-template-columns:64px minmax(0,1fr)}
-  .yh{padding-left:var(--sp-3)}
   .scale6 .lv .nm{display:none}
   .scale6 .lv.cur .nm{display:block;position:absolute;visibility:hidden}
   .four{grid-template-columns:minmax(0,1fr)}
@@ -968,7 +969,7 @@ tbody.enter tr{animation:rowin 250ms ease both}
    the sizes are placeholders, and "auto" keeps each section's real size once it has been drawn */
 /* a section drawn lazily keeps a placeholder of about its own height until it is drawn (measured at 375 px; the
    wide-screen sizes follow), so the scroll bar, jumps to a section and page-length checks see the real page */
-.layer + .layer,.duo,#fig-algo,footer.site{content-visibility:auto;contain-intrinsic-size:auto 450px}
+.layer + .layer,.figs,#fig-algo,footer.site{content-visibility:auto;contain-intrinsic-size:auto 450px}
 #questions{contain-intrinsic-size:auto 460px}
 #how{contain-intrinsic-size:auto 435px}
 #chains{contain-intrinsic-size:auto 1280px}
@@ -977,7 +978,7 @@ tbody.enter tr{animation:rowin 250ms ease both}
 #charts{contain-intrinsic-size:auto 290px}
 #fig-algo{contain-intrinsic-size:auto 60px}
 #contact{contain-intrinsic-size:auto 510px}
-.duo{contain-intrinsic-size:auto 180px}
+.figs{contain-intrinsic-size:auto 900px}
 footer.site{contain-intrinsic-size:auto 540px}
 @media (min-width:900px){
   .layer + .layer,#fig-algo{contain-intrinsic-size:auto 700px}
@@ -985,7 +986,7 @@ footer.site{contain-intrinsic-size:auto 540px}
   #chains{contain-intrinsic-size:auto 3600px}
   #timeline{contain-intrinsic-size:auto 1700px}
   #data,#contact,#charts,#how{contain-intrinsic-size:auto 700px}
-  .duo{contain-intrinsic-size:auto 560px}
+  .figs{contain-intrinsic-size:auto 900px}
   footer.site{contain-intrinsic-size:auto 260px}
 }
 
@@ -1286,7 +1287,7 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
   .gov{font-size:13px;line-height:1.4}
   .en-go{margin-block:-6px}
   .hero{gap:8px}.hero .mission{line-height:1.4}.entries{gap:8px}.entry{gap:6px}.en-l{row-gap:4px}
-  .duo,.q5{gap:8px}
+  .figs,.q5{gap:8px}
   .sub-go{gap:4px 8px}.gh{font-size:12px}
   .check{display:grid;gap:6px}
   .check .search{flex:none}
@@ -1758,4 +1759,4 @@ footer.site .fcredit{font-size:var(--t-xs);color:var(--ink-3);margin:0}
 .term.i::after{content:"";position:absolute;inset:-4px}
 @media (max-width:640px){footer.site .fmain a,footer.site .fmore>summary{min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}}
 /* an open Share menu sits above the blocks that follow its own and is not clipped by its section (a later chart showed through it) */
-:is(.fig,.card,.answer,.duo,.layer,section,main section):has(.share-b[aria-expanded="true"]){position:relative;z-index:56;content-visibility:visible} /* content-visibility:auto clips what overflows it */
+:is(.fig,.card,.answer,.figs,.layer,section,main section):has(.share-b[aria-expanded="true"]){position:relative;z-index:56;content-visibility:visible} /* content-visibility:auto clips what overflows it */

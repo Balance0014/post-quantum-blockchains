@@ -250,6 +250,7 @@ const UI = {
     since_title: "Post-quantum signatures on mainnet, by year",
     since_note: (n) => `${n} chains at stage 4 or 5.`, since_def: (d, k) => `Native chains count from their genesis block, the others from the day the upgrade went live. ${d} have a sourced date${k ? `; ${k} do not yet` : ""}.`,
     since_year: (a, t) => `+${a} · ${t} in total`, since_undated: "No sourced date yet",
+    since_bar: (y, n, t) => `${y}: ${n} added, ${t} in total`, since_read: "Each bar counts the chains whose post-quantum signatures reached mainnet that year; the number under the year is the total so far. Open a year below to see its chains.",
     since_tip: (nm, d, b) => `${nm} · since ${d}, ${b}`,
     tl_changes: "Every change, week by week",
     how_more: "Read the full method", st_tap: "Tap a stage to read what it means.",
@@ -545,6 +546,7 @@ const UI = {
     since_title: "抗量子签名上主网的年份",
     since_note: (n) => `第 4、5 档的 ${n} 条链。`, since_def: (d, k) => `原生链从创世区块算起，其他链从升级生效当天算起。${d} 条有带出处的日期${k ? `，${k} 条还没有` : ""}。`,
     since_year: (a, t) => `新增 ${a} · 累计 ${t}`, since_undated: "尚无带出处的日期",
+    since_bar: (y, n, t) => `${y} 年：新增 ${n} 条，累计 ${t} 条`, since_read: "柱子是当年抗量子签名上主网的链数，年份下的数字是累计数。点开下面的年份看是哪些链。",
     since_tip: (nm, d, b) => `${nm} · ${d} 起，${b}`,
     tl_changes: "每周变化记录",
     how_more: "阅读完整的评档方法", st_tap: "点一个档位，看它的定义。",
@@ -1635,7 +1637,8 @@ function monthsHTML() {
   return fig({ id: "fig-months", h: "h3", scope: L("sc_all")(D.chain_count), title: L("mo_title2"), sub: esc(L("mo_note2")(D.chain_count)) + info(L("mo_fine"), L("mo_title2")), csv: "chart-milestones-month.csv", src: SRC_CHAINS, tools: seg,
     body: `<div id="mbody">${monthsBody(mrange)}</div><div class="keys">${keys}</div>` });
 }
-/* the same dates by year, with every chain named; empty years collapse into one span */
+/* the same dates by year: one bar per year for the chains added that year (native and upgraded stacked), the running
+   total under each year, and below the chart each year's chains in a list that opens on demand */
 function sinceHTML() {
   const live = D.chains.filter((c) => c.stage >= 4);
   const dated = live.filter((c) => c.since).sort((a, b) => a.since.date.localeCompare(b.since.date) || a.name.localeCompare(b.name));
@@ -1645,23 +1648,25 @@ function sinceHTML() {
     const mo = withMonth ? `<span class="m">${esc(lang === "zh" ? +c.since.date.slice(5, 7) + " 月" : MON[+c.since.date.slice(5, 7) - 1])}</span>` : "";
     return `<a class="rc ${catCls(c)}" href="${chainURL(c.id)}" data-tip="${esc(tip)}" aria-label="${esc(tip)}"><b>${c.stage}</b>${esc(name(c))}${mo}</a>`;
   };
-  let cols = "";
+  const fold = (head, sub, body) => `<details class="yd"><summary><b>${head}</b><span>${esc(sub)}</span>${ICON_CHEV}</summary><div class="yl">${body}</div></details>`;
+  let chart = "", lists = "";
   if (dated.length) {
-    const y0 = +dated[0].since.date.slice(0, 4), y1 = +D.checked.slice(0, 4);
-    let total = 0, gap = null;
-    const flush = (end) => { if (gap != null) { cols += `<div class="yr gap"><div class="yh"><b>${gap === end ? gap : `${gap}–${String(end).slice(2)}`}</b></div></div>`; gap = null; } };
-    for (let y = y0; y <= y1; y++) {
-      const inY = dated.filter((c) => +c.since.date.slice(0, 4) === y);
-      if (!inY.length) { if (gap == null) gap = y; continue; }
-      flush(y - 1);
-      total += inY.length;
-      cols += `<div class="yr"><div class="yh"><b>${y}</b><span>${esc(L("since_year")(inY.length, total))}</span></div><div class="yl">${inY.map((c) => chip(c, true)).join("")}</div></div>`;
-    }
-    flush(y1);
+    const y0 = +dated[0].since.date.slice(0, 4), y1 = +D.checked.slice(0, 4), years = [];
+    let total = 0;
+    for (let y = y0; y <= y1; y++) { const inY = dated.filter((c) => +c.since.date.slice(0, 4) === y); total += inY.length; years.push({ y, inY, total }); }
+    const max = Math.max(1, ...years.map((r) => r.inY.length)), top = max < 4 ? 4 : Math.ceil((max + 1) / 2) * 2;
+    const cols = years.map((r) => {
+      const nat = r.inY.filter((c) => c.category === "native").length, tip = L("since_bar")(r.y, r.inY.length, r.total);
+      const segs = [[nat, "s5"], [r.inY.length - nat, "s4"]].map(([n, k]) => n ? `<i class="${k}" style="height:${(n / top) * 100}%"></i>` : "").join("");
+      return `<div class="mc yc" tabindex="0" data-tip="${esc(tip)}" aria-label="${esc(tip)}" role="img">${segs}${r.inY.length ? `<span class="yv">+${r.inY.length}</span>` : ""}</div>`;
+    }).join("");
+    const xl = years.map((r) => `<span><b>${r.y}</b><small>${r.total}</small></span>`).join("");
+    chart = `<div class="mchart ychart"><div class="yax" aria-hidden="true"><span>${top}</span><span>${top / 2}</span><span>0</span></div><div class="mplot"><div class="mbars grow-y" style="--cols:${years.length}">${cols}</div><div class="mx yx" aria-hidden="true" style="--cols:${years.length}">${xl}</div></div></div>`;
+    lists = years.filter((r) => r.inY.length).map((r) => fold(r.y, L("since_year")(r.inY.length, r.total), r.inY.map((c) => chip(c, true)).join(""))).join("");
   }
-  const und = undated.length ? `<div class="und"><span class="lab">${esc(L("since_undated"))}</span>${undated.map((c) => chip(c, false)).join("")}</div>` : "";
+  const und = undated.length ? fold(esc(L("since_undated")), String(undated.length), undated.map((c) => chip(c, false)).join("")) : "";
   return fig({ id: "fig-years", h: "h3", title: L("since_title"), sub: esc(L("since_note")(live.length)) + info(L("since_def")(dated.length, undated.length), L("since_title")), csv: "chart-mainnet-since.csv", src: SRC_CHAINS,
-    body: `<div class="rail">${cols}</div>${und}${catKeys(live)}` });
+    body: `${chart}${catKeys(live)}<p class="fine-note">${esc(L("since_read"))}</p><div class="yds">${lists}${und}</div>` });
 }
 /* how long post-quantum signatures have run on each mainnet: one bar per chain, from its start date to the check date */
 function runHTML() {
@@ -1988,7 +1993,7 @@ function renderHome() {
     </section>
     <section id="charts" class="layer" aria-labelledby="charts-h">
       ${secH("charts", "", L("charts_h"), "")}
-      <div class="duo">${stackHTML(top)}${sinceHTML()}</div>
+      <div class="figs">${stackHTML(top)}${sinceHTML()}</div>
       ${algoMapHTML()}
     </section>
     ${q5HTML()}

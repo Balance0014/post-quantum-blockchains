@@ -599,7 +599,7 @@ test.describe('Phone first', () => {
       /* first as a reader meets it, with sections not yet drawn holding their placeholders (the scroll bar and the
          jumps to a section use these), then with every section drawn */
       const before = document.documentElement.scrollHeight / innerHeight;
-      document.querySelectorAll('main section, .duo, #fig-algo, footer.site').forEach((s) => { s.style.contentVisibility = 'visible'; });
+      document.querySelectorAll('main section, .figs, #fig-algo, footer.site').forEach((s) => { s.style.contentVisibility = 'visible'; });
       await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
       return { before, h: document.documentElement.scrollHeight / innerHeight, wide: document.documentElement.scrollWidth > innerWidth };
     });
@@ -610,7 +610,7 @@ test.describe('Phone first', () => {
 
   test('Every control a finger can tap is at least 44 pixels tall (words inside a sentence aside)', async ({ page }) => {
     const small = await page.evaluate(async () => {
-      document.querySelectorAll('main section, .duo, #fig-algo, footer.site').forEach((s) => { s.style.contentVisibility = 'visible'; });
+      document.querySelectorAll('main section, .figs, #fig-algo, footer.site').forEach((s) => { s.style.contentVisibility = 'visible'; });
       document.querySelectorAll('.mf-b').forEach((b) => b.click()); // open every fold so its contents are measured too
       await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
       const out = [];
