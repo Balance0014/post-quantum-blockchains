@@ -97,6 +97,9 @@ def https(url,where):
 # `nothing_public`, and a stage 4 chain whose holders get "Yes, if you opt in" names its official wallet or tool in `pq_tool`.
 CHECK_TEXT=re.compile(r'checked \d|network check|chain data check',re.I)
 # a row whose status opens like this is a standalone negative statement, a check that found nothing, or a closed item
+# a timeline row that is only a version release ("Release v2.1.0.", "Qbit Core v1.0.1."): ordinary releases are not
+# timeline events (method page, 0.7.3)
+VERSION_ONLY=re.compile(r'^(?!.*\b(?:test|main|dev)net)\s*(?:release\s+)?(?:[A-Za-z][\w.-]*\s+){0,3}(?:release\s+)?v?\d+(?:\.\d+){1,3}(?:[-+][\w.]+)?\s*(?:release(?:d)?)?\.?\s*$',re.I)
 NEGATIVE_STATUS=re.compile(r'^\s*(closed\b|not on\b|not in\b|not released|nothing\b|no public progress|no post-quantum content|no pq proposal)',re.I)
 YES_EN=re.compile(r'^\s*yes\b',re.I)
 YES_ZH=re.compile(r'^\s*(可以|能)[，,：:]')
@@ -124,6 +127,8 @@ def timeline_errors(c):
     for i,m in enumerate(ms):
         w=f'{cid}.milestones[{i}]'
         status=(m.get('status') or {}).get('en') or ''
+        if VERSION_ONLY.match(m.get('name') or ''):
+            out.append(f'{w}: {m.get("name")!r} is only a version release; ordinary releases are not timeline events')
         if m.get('checked') is True:
             out.append(f'{w}: our own check is not a milestone; move it to checks')
         for t in (m.get('name') or '',m.get('zh') or '',status):

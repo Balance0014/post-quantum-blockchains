@@ -37,6 +37,19 @@ def check(date, nothing=True):
             'source_url': 'https://example.org/c', 'nothing_found': nothing}
 
 
+class VersionOnly(unittest.TestCase):
+    """0.7.3: a row that is only a version release is not a timeline event."""
+    def test_release_rows_fail(self):
+        for name in ('Release v2.1.0.', 'Qbit Core v1.0.1.', 'v0.9'):
+            errs = V.timeline_errors(chain([ms('2026-07-01', name)], '2026-07-01'))
+            self.assertTrue(any('only a version release' in e for e in errs), (name, errs))
+
+    def test_events_with_a_version_pass(self):
+        for name in ('Public testnet4 release v0.1.0-testnet4.', 'Fusaka upgrade (v1.16) activates ML-DSA.', 'EIP-8051 merged.'):
+            errs = V.timeline_errors(chain([ms('2026-07-01', name)], '2026-07-01'))
+            self.assertFalse(any('only a version release' in e for e in errs), (name, errs))
+
+
 class Order(unittest.TestCase):
     def test_sorted_passes(self):
         self.assertEqual(V.timeline_errors(chain([ms('2025-03'), ms('2025-Q2'), ms('2025-06-01'), ms(None)], '2025-06-01')), [])
