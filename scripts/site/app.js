@@ -12,10 +12,11 @@ let VIEW_NOW = "";
 const put = (id, html) => { if (HYD) return; let h = oneDateStyle(typeof html === "function" ? html() : html);
   if (id === "app" && VIEW_NOW in PG_SHARE && (VIEW_NOW !== "home" || D.page === "home")) h = h.replace("</h1>", `</h1>${pgShare(VIEW_NOW)}`); if (PRE) OUT[id] = h; else document.getElementById(id).innerHTML = h; };
 /* rule H: one date style per page. English pages write a day as "27 Nov 2026" everywhere a reader sees it, including dates inside
-   data text; tags, attributes, code and quoted samples keep the machine form. Chinese pages write a day as 2026-11-27 (a month alone stays 2026 年 11 月). */
+   data text; tags, attributes, code and quoted samples keep the machine form. Chinese pages write a day as 2026-11-27 (a month alone stays 2026 年 11 月);
+   a space stays before a following word, digit or time ("2025-11-28 00:00", not "2025-11-2800:00"), none before full-width punctuation. */
 const oneDateStyle = (h) => h.split(/(<(script|style|code|pre|textarea|blockquote)\b[\s\S]*?<\/\2>|<[^>]*>)/).map((x, i) => (i % 3 === 1 ? x : i % 3 === 2 ? ""
   : window.PQ.lang === "en" ? x.replace(/(?<![\w/.-])(\d{4})-(\d{2})-(\d{2})(?![\w/]|-\w)/g, (d) => fmtDate(d)) /* never a date that is part of an address or path (example.org/2025-05-15-upgrade) */
-  : x.replace(/(\d{4}) ?年 ?(\d{1,2}) ?月 ?(\d{1,2}) ?日 ?(?=([\u4e00-\u9fff])?)/g, (_, y, m, d, cjk) => `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}${cjk ? " " : ""}`))).join("");
+  : x.replace(/(\d{4}) ?年 ?(\d{1,2}) ?月 ?(\d{1,2}) ?日 ?(?=([\u4e00-\u9fff0-9A-Za-z])?)/g, (_, y, m, d, nx) => `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}${nx ? " " : ""}`))).join("");
 const D = window.PQ;
 const lang = D.lang;
 /* the space before an inline link or a following sentence: none after Chinese full-width punctuation */
@@ -1307,6 +1308,8 @@ function ssChips(c, full) {
 }
 /* below stage 4 the hero's algorithm row says what the scheme is so far (rule D4): "Proposed: ML-DSA, Falcon (not deployed)" */
 const algoPre = (c) => {
+  /* a chain whose deployment does not fit the stage's wording states it in data/chains.json algo_label (stellar: live for contracts, not accounts) */
+  if (c.alab) return `<span class="algo-pre">${esc(T(c.alab))}</span>`;
   const real = c.schemes.filter(([k]) => k !== "none");
   if (c.stage >= 4 || !real.length) return "";
   const names = [...new Set(real.map(([k]) => c.slab && c.slab[k] ? slabShort(T(c.slab[k])) : schemeName(k)))].join(lang === "zh" ? "、" : ", ");

@@ -985,4 +985,11 @@ test.describe('Each thing said once', () => {
     }
     expect(bad).toEqual([]);
   });
+  // 12-03: a Chinese date followed by a time kept its space ("2025-11-28 00:00 UTC", never "2025-11-2800:00")
+  test('A date followed by a time keeps the space between them', async ({ page, u, lang }) => {
+    await page.goto(u('chains/neptune-privacy/'));
+    const t = await page.locator('#app').innerText();
+    expect(t).not.toMatch(/\d{4}-\d{2}-\d{2}\d{2}:\d{2}/);
+    expect(t).toContain(lang === 'zh' ? '2025-11-28 00:00 UTC' : '28 Nov 2025');
+  });
 });

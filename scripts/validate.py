@@ -296,6 +296,8 @@ def validate_chains():
             bilingual(c[f],f'{cid}.{f}')
         if c.get('note'):
             bilingual(c['note'],f'{cid}.note')
+        if c.get('algo_label'):  # replaces the stage's algorithm wording on the chain page (12-03, stellar)
+            bilingual(c['algo_label'],f'{cid}.algo_label')
         # an optional link from the stage text to a section of the method page
         if c.get('stage_basis_more'):
             require(re.fullmatch(r'[a-z0-9-]+',c['stage_basis_more'].get('anchor') or ''),f'stage_basis_more.anchor is a lowercase heading id: {cid}')
