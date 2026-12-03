@@ -456,7 +456,7 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     await q.press('Enter');
     await expect(page.locator('.dz-hits li.card').first()).toContainText(name);
     /* one wrong letter from four letters on, two from eight; ü as u or ue */
-    for (const [typed, found] of [['dukas', 'Léo Ducas'], ['Bernstien', 'Bernstein'], ['lyubashevski', 'Lyubashevsky'], ['huelsing', 'Hülsing'], ['hulsing', 'Hülsing']]) {
+    for (const [typed, found] of [['dukas', 'Léo Ducas'], ['Bernstien', 'Bernstein'], ['lyubashevski', 'Lyubashevsky'], ['huelsing', 'Hülsing'], ['hulsing', 'Hülsing'], ['杜卡斯', 'Léo Ducas'], ['dukasi', 'Léo Ducas']]) {
       await q.fill(typed);
       await q.press('Enter');
       await expect(page.locator('.dz-hits'), typed).toContainText(found);

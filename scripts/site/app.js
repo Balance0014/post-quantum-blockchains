@@ -3131,7 +3131,7 @@ function renderDesigners() {
   if (PRE) return;
   document.getElementById("app").addEventListener("click", (e) => { const fd = e.target.closest("[data-fold]"); if (fd) foldList(fd); });
   const byId = new Map(algos.map((a) => [a.id, a]));
-  const keys = P.people.map((p) => [p.n, ...p.v].map((n) => nameKey(n).split(" ")));
+  const keys = P.people.map((p) => [p.n, ...p.v, ...(p.s || [])].map((n) => nameKey(n).split(" ")));
   const res = document.getElementById("dz-res"), inp = document.getElementById("dzq-i");
   const openTo = (id) => { const el = document.getElementById("a-" + id); if (!el) return; const d = el.closest("details"); if (d) d.open = true; };
   res.addEventListener("click", (e) => {

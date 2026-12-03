@@ -1460,6 +1460,10 @@ def people_view(P, lab):
     The totals follow NIST's own counting: round 1 of the original call (20 signature schemes per NIST IR 8240; the
     encryption submissions with a signature included are listed but not counted) plus round 1 of the additional call."""
     people = P['people']
+    zf = ROOT / 'data' / 'nist-signature-people-zh.json'
+    zh_names = json.loads(zf.read_text(encoding='utf-8'))['names'] if zf.exists() else {}
+    if set(zh_names) - {x['name'] for x in people}:
+        sys.exit(f"data/nist-signature-people-zh.json: names not in nist-signature-people.json: {sorted(set(zh_names) - {x['name'] for x in people})[:5]}")
     affil = {}  # (person, scheme) -> affiliations the scheme's submission documents state
     for x in people:
         for a in x.get('affiliation_sources', []):
@@ -1493,7 +1497,9 @@ def people_view(P, lab):
     add = sum(1 for a in P['algorithms'] if a['call'] == 'additional' and 1 in a['rounds_listed'])
     return {'counts': {'orig': orig, 'add': add, 'authors': len(people), 'std': len(lab['standards'])},
             'algos': algos, 'checked': P['checked_at'],
-            'people': [{'n': x['name'], 'v': x.get('name_variants_in_nist_listing', []), 'a': x['affiliations'], 'g': x['algorithms']} for x in people]}
+            # O6: Chinese names and their pinyin from data/nist-signature-people-zh.json, for search only (not shown)
+            'people': [{'n': x['name'], 'v': x.get('name_variants_in_nist_listing', []), 'a': x['affiliations'], 'g': x['algorithms'],
+                        's': [zh_names[x['name']][k] for k in ('zh', 'pinyin')] if x['name'] in zh_names else []} for x in people]}
 
 
 OF_CAT = {'standard': 'standard', 'deadline': 'deadline', 'risk-warning': 'risk'}
