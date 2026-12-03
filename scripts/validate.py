@@ -92,6 +92,92 @@ def https(url,where):
     u=urlsplit(url or '')
     require(u.scheme=='https' and u.hostname and not u.username and not u.password,f'Invalid URL: {where}')
 
+# The timeline lists the chain's key events, dated by the day each happened (docs: 0.7.3 rule B). Our own checks live in
+# `checks`, closed-without-merge items in `closed_unmerged`, a chain whose only rows were checks that found nothing has
+# `nothing_public`, and a stage 4 chain whose holders get "Yes, if you opt in" names its official wallet or tool in `pq_tool`.
+CHECK_TEXT=re.compile(r'checked \d|network check|chain data check',re.I)
+# a row whose status opens like this is a standalone negative statement, a check that found nothing, or a closed item
+NEGATIVE_STATUS=re.compile(r'^\s*(closed\b|not on\b|not in\b|not released|nothing\b|no public progress|no post-quantum content|no pq proposal)',re.I)
+YES_EN=re.compile(r'^\s*yes\b',re.I)
+YES_ZH=re.compile(r'^\s*(可以|能)[，,：:]')
+
+def sort_day(d):
+    """A sortable day for a milestone date: a month counts as its 15th, a quarter as the 15th of its middle month
+    (the convention of build_site.day_of and sortKey in app.js)."""
+    if re.fullmatch(r'\d{4}-Q[1-4]',d):
+        return f'{d[:4]}-{(int(d[-1])-1)*3+2:02d}-15'
+    return d if re.fullmatch(r'\d{4}-\d{2}-\d{2}',d) else (d+'-15' if re.fullmatch(r'\d{4}-\d{2}',d) else d+'-07-01')
+
+def timeline_errors(c):
+    """Rule B and rule E for one chain entry: a list of messages, empty when the entry passes."""
+    cid=c.get('id','?'); out=[]
+    ms=c.get('milestones') or []
+    dates=[m.get('date') for m in ms]
+    # oldest to newest; rows without a date only at the end
+    first_none=next((i for i,x in enumerate(dates) if not x),len(dates))
+    if any(dates[first_none:]):
+        out.append(f'{cid}: a milestone without a date must come after every dated one')
+    days=[sort_day(x) for x in dates[:first_none]]
+    for i in range(1,len(days)):
+        if days[i]<days[i-1]:
+            out.append(f'{cid}: milestones out of order ({dates[i-1]} before {dates[i]}); keep them oldest to newest')
+    for i,m in enumerate(ms):
+        w=f'{cid}.milestones[{i}]'
+        status=(m.get('status') or {}).get('en') or ''
+        if m.get('checked') is True:
+            out.append(f'{w}: our own check is not a milestone; move it to checks')
+        for t in (m.get('name') or '',m.get('zh') or '',status):
+            if CHECK_TEXT.search(t):
+                out.append(f'{w}: text reads like our own check ({CHECK_TEXT.search(t).group(0)!r}); move it to checks')
+        if NEGATIVE_STATUS.match(status):
+            out.append(f'{w}: status {status!r} marks a negative statement or a closed-without-merge item: delete the row, fold it into its proposal row, or use closed_unmerged')
+    # latest_step is the newest dated milestone; without one it has no date, or it is the date of our last check
+    ls=c.get('latest_step') or {}
+    dated=[m for m in ms if m.get('date')]
+    if dated:
+        top=max(sort_day(m['date']) for m in dated)
+        if ls.get('date') not in {m['date'] for m in dated if sort_day(m['date'])==top}:
+            out.append(f'{cid}: latest_step date {ls.get("date")} is not the newest milestone date {[m["date"] for m in dated if sort_day(m["date"])==top][0]}')
+        if ls.get('is_check_date'):
+            out.append(f'{cid}: latest_step is a milestone, not a check date')
+    elif ls.get('date'):
+        last=max([k.get('date') or '' for k in c.get('checks') or []] or [''])
+        if not (ls.get('is_check_date') is True and ls['date']==last):
+            out.append(f'{cid}: with no dated milestone, latest_step has no date or is the date of the last check (is_check_date true)')
+    for i,k in enumerate(c.get('checks') or []):
+        w=f'{cid}.checks[{i}]'
+        if not (re.fullmatch(r'\d{4}-\d{2}-\d{2}',k.get('date') or '') and k.get('type') in MILESTONE_TYPES and k.get('grade') in {'primary','official'}
+                and (k.get('name') or '').strip() and (k.get('zh') or '').strip() and isinstance(k.get('nothing_found'),bool)
+                and urlsplit(k.get('source_url') or '').scheme=='https'):
+            out.append(f'{w}: needs date (YYYY-MM-DD), type, grade, name, zh, https source_url and nothing_found true or false')
+    np_=c.get('nothing_public')
+    if np_ is not None:
+        nf=[k for k in c.get('checks') or [] if k.get('nothing_found')]
+        if ms or not nf:
+            out.append(f'{cid}: nothing_public is only for a chain with no milestones whose checks found nothing')
+        elif np_.get('checked')!=max(k['date'] for k in nf):
+            out.append(f'{cid}: nothing_public.checked must be the date of the last check that found nothing')
+        if 'url' in np_ and urlsplit(np_['url'] or '').scheme!='https':
+            out.append(f'{cid}: nothing_public.url must be https')
+    elif not ms and (c.get('checks') or []) and all(k.get('nothing_found') for k in c['checks']):
+        out.append(f'{cid}: no milestones and every check found nothing: add nothing_public')
+    for i,x in enumerate(c.get('closed_unmerged') or []):
+        if not ((x.get('name') or '').strip() and (x.get('zh') or '').strip() and re.fullmatch(r'\d{4}-\d{2}-\d{2}',x.get('date') or '')
+                and urlsplit(x.get('url') or '').scheme=='https'):
+            out.append(f'{cid}.closed_unmerged[{i}]: needs name, zh, date (YYYY-MM-DD, the day it was closed) and an https url')
+    # rule E: "Yes, if you opt in" only with an official wallet or tool that a source shows
+    t=c.get('pq_tool')
+    if t is not None:
+        if c.get('stage')!=4:
+            out.append(f'{cid}: pq_tool is recorded for stage 4 chains only')
+        if not ((t.get('name') or '').strip() and urlsplit(t.get('url') or '').scheme=='https'):
+            out.append(f'{cid}: pq_tool needs a name and the https url of the source that shows it')
+    elif c.get('stage')==4:
+        for where,txt in (('holder_can_use_today',c.get('holder_can_use_today')),('four.today',(c.get('four') or {}).get('today'))):
+            if txt and (YES_EN.match(txt.get('en') or '') or YES_ZH.match(txt.get('zh') or '')):
+                out.append(f'{cid}.{where}: opens with "Yes" but no official wallet or tool is recorded (pq_tool)')
+    return out
+
 X_TYPES={'plan','proposal','release','research','statement'}
 # who is speaking (optional; a post without one shows no label): the labels are in scripts/site/app.js (x_role)
 X_ROLES={'official','founder_core','proposal_author','researcher','kol','community'}
@@ -138,6 +224,7 @@ def validate_chains():
         require(re.fullmatch(r'[A-Za-z0-9-]+',i.get('github') or '') and (idir/f'{cid}.png').read_bytes()[:8]==b'\x89PNG\r\n\x1a\n',f'icon {cid}: a GitHub organization and a PNG file')
         require(bool(re.fullmatch(r'https://\S+',i.get('src') or '')),f'icon {cid}: src is the https address of the file the icon was copied from')
     source_type={s['id']:s['source_type'] for s in read('sources.json')['sources']}
+    holders=read('holders.json')
     gecko=[c['coingecko_id'] for c in chains if c.get('coingecko_id')]
     require(len(gecko)==len(set(gecko)),'Duplicate coingecko_id in chains.json')
     for c in chains:
@@ -173,6 +260,11 @@ def validate_chains():
                 bilingual(m['status'],f'{w}.status')
             https(m.get('source_url'),w)
             require(isinstance(m.get('progress',True),bool),f'progress is true or false: {w}')
+        errs=timeline_errors(c)
+        require(not errs,'Timeline rules (0.7.3 rule B and E):\n  '+'\n  '.join(errs))
+        if c['stage']==4 and not c.get('pq_tool'):
+            today=(holders.get(cid) or {}).get('today') or {}
+            require(not (YES_EN.match(today.get('en') or '') or YES_ZH.match(today.get('zh') or '')),f'data/holders.json {cid}.today opens with "Yes" but chains.json records no official wallet or tool (pq_tool)')
         # The day post-quantum signatures became usable on the current mainnet: genesis for native chains, the
         # upgrade's activation (or first deployment) for the rest. Only stage 4 and 5 chains have one.
         since=c.get('pq_mainnet_since')
@@ -189,9 +281,11 @@ def validate_chains():
             https(u['url'],f'{cid}.unverified[{i}]')
         # Every chain cites at least one primary source; a stage of 2 or more rests on one.
         proj=projects_by_id.get(c.get('projects_id'))
-        primary_ms=[m for m in c['milestones'] if m['grade']=='primary']
+        # our own checks (moved out of the timeline in 0.7.3) still count as the evidence they always were
+        primary_ms=[m for m in c['milestones']+(c.get('checks') or []) if m['grade']=='primary']
         primary_src=[s for s in (proj or {}).get('sources',[]) if source_type[s] in PRIMARY_TYPES]
-        require(primary_ms or primary_src,f'Needs at least one primary source: {cid}')
+        # a closed-without-merge pull request is cited from the repository's own record: a primary source too
+        require(primary_ms or primary_src or c.get('closed_unmerged'),f'Needs at least one primary source: {cid}')
         # Stage 3 and up: a post-quantum signature can spend coins on a public testnet or mainnet, shown by
         # a primary testnet/mainnet milestone, or by a listed project on that network with a primary source (code,
         # release, chain data) behind it.

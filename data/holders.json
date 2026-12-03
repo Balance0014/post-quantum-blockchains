@@ -198,8 +198,8 @@
  },
  "raqcoin": {
   "today": {
-   "en": "Every Raqcoin address signs with Rainbow or UOV keys.",
-   "zh": "Raqcoin 每个地址都用 Rainbow 或 UOV 密钥签名。"
+   "en": "Every address signs with Rainbow or UOV keys. New keys default to configuration 274, which has no public analysis.",
+   "zh": "每个地址都用 Rainbow 或 UOV 密钥签名。新密钥默认用配置 274，这组配置没有公开分析。"
   },
   "signal": {
    "en": "Watch for any public analysis of configuration 274; none found as of 2026-11-27.",
@@ -258,8 +258,8 @@
    "zh": "Abelian 主网每笔转账都用自研的格密码方案 PQRingCT 或 PQRingCTX，不是 ML-DSA。"
   },
   "signal": {
-   "en": "Watch Abelian's releases for changes to signing; the January 2026 Aconcagua upgrade left signing unchanged.",
-   "zh": "关注 Abelian 的版本更新是否改动签名；2026 年 1 月的 Aconcagua 升级没有改变签名方案。"
+   "en": "Watch Abelian's releases for changes to signing.",
+   "zh": "关注 Abelian 的版本更新是否改动签名。"
   },
   "action": {
    "en": "Nothing to move: Abelian has used these schemes for every transfer since the April 2022 genesis.",
