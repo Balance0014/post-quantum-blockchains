@@ -1357,9 +1357,9 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
   .ledger tr.row .c-algo .etag[data-k=burn]{display:none}
   .ledger tr.row .c-algo .etag > span{padding:0 5px;border:1px dashed var(--line-2);border-radius:var(--r-sm);line-height:15px}
   .ledger tr.row .c-algo .etag:hover > span,.ledger tr.row .c-algo .etag:focus-visible > span{border-style:solid;border-color:var(--ink-3)}
-  /* F12: chain page contents in one line that swipes sideways, pinned under the header (one line covers little) */
-  .dtoc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .dtoc::-webkit-scrollbar{display:none}
+  /* F12: chain page contents in one line that swipes sideways, pinned under the header (one line covers little); a thin
+     scrollbar stays, so a mouse can scroll it and the reader sees there is more */
+  .dtoc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding-bottom:6px}
   .dtoc a{white-space:nowrap;flex:none}
   .ledger tr.ml{display:none}
   .grp .gs{font-size:var(--t-xs)}
@@ -1815,3 +1815,4 @@ main:focus{outline:none}
 .scalebox6 .cap .young{font-size:var(--t-xs);color:var(--ink-3);white-space:nowrap}
 .chips > *{min-width:0;max-width:100%} /* a chip inside its hover wrapper may shrink to the line and end in an ellipsis */
 .fig-h > *,.fig-t > *{min-width:0} /* a long range control scrolls inside the caption instead of widening the page */
+.term:has(> .chip){min-width:0;max-width:100%} /* any chip in its hover wrapper, in any flex row (hero facts too), may shrink to the line */
