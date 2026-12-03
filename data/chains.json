@@ -2351,7 +2351,7 @@
      "zh": "在一次不具约束力的 Snapshot 投票中，93.52% 的 STRK 投票权支持研究转为独立的抗量子 L1；真要转，还需另一次有约束力的投票。",
      "status": {
       "en": "Poll closed; research only. No white paper yet (quantum.starkware.co, 3 Dec 2026).",
-      "zh": "投票已结束，只批准研究；白皮书尚未发布（quantum.starkware.co，2026-12-03）。"
+      "zh": "投票已结束，只批准研究；白皮书尚未发布（quantum.starkware.co，2026-12-03）"
      },
      "source_url": "https://governance.starknet.io/#/s:starknet.eth/proposal/0x31dffc8b6f24c580540cc967fdede3d8e9d513c105d3f699a14ae65bd0dc5d74",
      "extra_sources": [

@@ -1129,7 +1129,8 @@ def x_stats(views, checked):
     stats = {'days': X_DAYS, 'chains': len(talk), 'posts': len(posts), 'accounts': len({t['who'] for t in posts}),
              'posts30': sum(1 for t in posts if t['date'] >= since30), 'usable': sum(1 for v in talk if v['stage'] >= 4),
              'rest_by_stage': [sum(1 for v in talk if v['stage'] == s) for s in range(4)],
-             'top': len(top), 'top_talk': len(top_talk), 'top_usable': sum(1 for v in top_talk if v['stage'] >= 4)}
+             'top': len(top), 'top_talk': len(top_talk), 'top_usable': sum(1 for v in top_talk if v['stage'] >= 4),
+             'usable_native': sum(1 for v in talk if v['stage'] >= 4 and v['category'] == 'native')}
     return stats, posts
 
 

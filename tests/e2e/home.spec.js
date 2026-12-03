@@ -26,7 +26,9 @@ test.describe('Home', () => {
     const hs = await page.locator('.entries .entry').evaluateAll((es) => es.map((e) => Math.round(e.getBoundingClientRect().height)));
     if (page.viewportSize().width > 640) expect(new Set(hs).size).toBe(1); // side by side they are one height; on a phone they stack
     await expect(page.locator('.entries .en-nat .hot-c')).toHaveCount(8);
-    await expect(page.locator('.hero .v-tags .v-lead')).toHaveText(/^(On mainnet today:|今天已在主网：)$/);
+    // the label counts the chains it names ("These 4:"), so it never reads as the whole mainnet count further down (12-03)
+    const n = await page.locator('.hero .v-tags .v-tag').count();
+    await expect(page.locator('.hero .v-tags .v-lead')).toHaveText(new RegExp(`^(These ${n}:|这 ${n} 条：)$`));
     // one card: the 7-day count and its change, linking to the attention page and to the posts on X
     await expect(page.locator('.kpis .kpi')).toHaveCount(1);
     await expect(page.locator('.kpis .kpi .term.i')).toHaveCount(1);
