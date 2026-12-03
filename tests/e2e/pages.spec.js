@@ -352,10 +352,28 @@ test.describe('Discussion on X', () => {
     expect(links.length).toBe(w.every.length);
     for (const h of links) expect(h).toMatch(/^https:\/\/(x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+/);
     expect(await page.locator('#xlist a[href*="/chains/"]').count(), 'each post links its chain').toBe(w.every.length);
-    // one heading per month with posts, and a link to each month
+    // one heading per month with posts; months are a filter (one menu, newest first, "2026-12 (15)"), not a tiled row
     const months = [...new Set(w.every.map((t) => t.date.slice(0, 7)))];
     await expect(page.locator('#xlist .xmon')).toHaveCount(months.length);
-    if (months.length > 1) await expect(page.locator('.xjump a[href^="#x-"]')).toHaveCount(months.length);
+    await expect(page.locator('.xjump, .xbar a[href^="#x-"]')).toHaveCount(0);
+    if (months.length > 1) {
+      const sel = page.locator('.xbar select#xm');
+      await expect(sel.locator('option')).toHaveCount(months.length + 1);
+      const vals = await sel.locator('option').evaluateAll((os) => os.map((o) => o.value).slice(1));
+      expect(vals, 'newest first').toEqual([...months].sort().reverse());
+      const m = months[months.length - 1], k = w.every.filter((t) => t.date.startsWith(m)).length;
+      await expect(sel.locator(`option[value="${m}"]`)).toHaveText(new RegExp(`^${m}\\s?[(（]${k}[)）]$`));
+      await sel.selectOption(m);
+      await expect(page).toHaveURL(new RegExp(`#m-${m}$`));
+      await expect(page.locator('#xlist .xmon:visible')).toHaveCount(1);
+      await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(k);
+      // the address opens the same view
+      await page.goto(u(`x/#m-${m}`));
+      await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(k);
+      await expect(sel).toHaveValue(m);
+      await sel.selectOption('');
+      await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(w.every.length);
+    }
     const btns = page.locator('.xbar [data-xt]');
     const n = await btns.count();
     expect(n).toBeGreaterThan(2);

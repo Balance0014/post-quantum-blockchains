@@ -799,3 +799,29 @@ test.describe('All pages', () => {
     await expect(html).toHaveAttribute('data-theme', before);
   });
 });
+
+// Rule L (boss 12-03): token economics are visible in the table, not only as a filter
+test.describe('Consensus in the table', () => {
+  for (const w of [375, 1440]) {
+    test(`At ${w}px the Bitcoin row shows PoW next to its ticker, with its definition; the consensus menu sits with the first filters`, async ({ page, u, isMobile, browserName }) => {
+      test.skip(isMobile || browserName !== 'chromium', 'the width is set by the test');
+      await page.setViewportSize({ width: w, height: 900 });
+      await page.goto(u(''));
+      const sub = page.locator('tr.row[data-id="bitcoin"] .sub');
+      await expect(sub).toBeVisible();
+      await expect(sub).toContainText(/BTC · PoW · /);
+      await expect(sub.locator('.term', { hasText: 'PoW' })).toHaveAttribute('data-def', /.+/);
+      // the menu is in the first filter rows, not under "More filters"
+      const sel = page.locator('.filters select.fsel[data-k="cons"]');
+      await expect(sel).toHaveCount(1);
+      expect(await sel.evaluate((s) => !!s.closest('.moref'))).toBe(false);
+      if (w >= 1000) {
+        const n = await page.locator('tr.row').count();
+        await sel.selectOption('PoW');
+        await expect(page).toHaveURL(/cons=PoW|PoW/);
+        expect(await page.locator('tr.row').count()).toBeLessThanOrEqual(n);
+        await expect(page.locator('tr.row[data-id="bitcoin"]')).toBeVisible();
+      }
+    });
+  }
+});

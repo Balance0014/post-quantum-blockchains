@@ -649,7 +649,7 @@ Object.assign(UI.en, {
   x_stage_short: ["nothing public", "research", "proposal", "testnet"],
   x_roles_h: (n) => `Who wrote the ${n} posts recorded here`, x_s_sub: (a, c, m) => `from ${a} accounts on ${c} chains; ${m} of them in the last 30 days.`,
   x_all: "All", x_count: (n) => `${n} ${n === 1 ? "post" : "posts"}`, x_filter: "Type of post",
-  x_list_h: (d) => `Every post since ${d}, newest first`, x_jump: "Jump to month", x_month: (y, m) => `${MONTHS_EN[m - 1]} ${y}`, x_month_s: (y, m) => `${MON[m - 1]} ${y}`, x_month_o: (y, m, n) => `${MON[m - 1]} ${y} (${n})`,
+  x_list_h: (d) => `Every post since ${d}, newest first`, x_jump: "Jump to month", x_mlab: "Month", x_mall: "All months", x_mo: (m, n) => `${m} (${n})`, x_month: (y, m) => `${MONTHS_EN[m - 1]} ${y}`, x_month_s: (y, m) => `${MON[m - 1]} ${y}`, x_month_o: (y, m, n) => `${MON[m - 1]} ${y} (${n})`,
   /* who is speaking: a post whose speaker has not been sorted yet shows no label */
   x_role: { official: "Official", founder_core: "Founder or core developer", proposal_author: "Proposal author", researcher: "Researcher", kol: "Commentator", community: "Community contributor" },
   /* a project with no company or foundation and no named developer on X */
@@ -671,7 +671,7 @@ Object.assign(UI.zh, {
   x_stage_short: ["无公开进展", "研究阶段", "已有提案", "仅限测试网"],
   x_roles_h: (n) => `已收录的 ${n} 条帖子是谁发的`, x_s_sub: (a, c, m) => `来自 ${c} 条链的 ${a} 个账号，其中近 30 天 ${m} 条。`,
   x_all: "全部", x_count: (n) => `${n} 条`, x_filter: "帖子类型",
-  x_list_h: (d) => `${d} 以来的全部帖子，新的在上`, x_jump: "按月跳转", x_month: (y, m) => `${y} 年 ${m} 月`, x_month_s: (y, m) => `${y} 年 ${m} 月`, x_month_o: (y, m, n) => `${y} 年 ${m} 月（${n}）`,
+  x_list_h: (d) => `${d} 以来的全部帖子，新的在上`, x_jump: "按月跳转", x_mlab: "月份", x_mall: "全部月份", x_mo: (m, n) => `${m}（${n}）`, x_month: (y, m) => `${y} 年 ${m} 月`, x_month_s: (y, m) => `${y} 年 ${m} 月`, x_month_o: (y, m, n) => `${y} 年 ${m} 月（${n}）`,
   x_role: { official: "官方", founder_core: "创始人或核心开发者", proposal_author: "提案作者", researcher: "研究者", kol: "KOL", community: "社区贡献者" },
   no_team_tag: "去中心化 · 无项目方",
   x_rule: "只收官方号，以及有公开身份、和这条链关系明确的人。普通用户不写名字，持币人的追问不上网站。",
@@ -1178,8 +1178,8 @@ const VIEW = {
   broken: (c) => c.chips.includes("broken"), custom: (c) => hasSS(c, "custom") || hasSS(c, "var"), claim: (c) => c.claim,
 };
 /* "scope" (the top N) has no filter row: the stage chart sets it, and its chip removes it */
-const MAIN_F = ["cat", "stage"], MORE_F = ["ss", "cov", "fam", "mig", "audit", "netw", "net", "cons", "issue"];
-const KEYS = [...MAIN_F, ...MORE_F, "scope", "burn", "view"];
+const MAIN_F = ["cat", "stage"], MORE_F = ["ss", "cov", "fam", "mig", "audit", "netw", "net", "issue"]; /* consensus: a menu in the first rows (rule L) */
+const KEYS = [...MAIN_F, ...MORE_F, "cons", "scope", "burn", "view"];
 const DEFAULT = Object.assign(Object.fromEntries(KEYS.map((k) => [k, null])), { q: "", sort: "default" });
 const state = Object.assign({}, DEFAULT);
 const defaultOrder = (a, b) => CAT_ORDER[a.category] - CAT_ORDER[b.category] || (a.rank || 999) - (b.rank || 999) || b.stage - a.stage || a.name.localeCompare(b.name);
@@ -1311,7 +1311,9 @@ function progCell(c) {
 const FIRST = 20, FIRST_M = 8; /* phones show eight before "Show all", so the home page stays under eight screens */
 let expanded = false, openY = 0; /* openY: where the "Show all" button sat on screen when the list was opened */
 function rowHTML(c, later) { /* later: past the first rows a phone shows before "Show all" */
-  const sub = [esc(c.ticker), c.rank ? termRef(esc(L("rank")(c.rank)), "bg_rank", L("k_mcap")) : ""].filter(Boolean).join(" · ");
+  /* rule L: the ticker line names the consensus in its common short form (PoW, PoS…), its definition on hover or tap; none when not verified */
+  const cv = consOf(c), cons = /^(PoW|PoS|DPoS|PoA|BFT)$/.test(cv || "") ? term(esc(cv), evDef("consensus", cv) || evLab("consensus", cv), evLab("consensus", cv), "plain") : "";
+  const sub = [esc(c.ticker), cons, c.rank ? termRef(esc(L("rank")(c.rank)), "bg_rank", L("k_mcap")) : ""].filter(Boolean).join(" · ");
   return `<tr class="row${later ? " ml" : ""}" data-id="${c.id}">
     <td class="c-chain"><div class="chain"><span class="nmr">${chainIcon(c)}<a class="nm" href="${chainURL(c.id)}"${c.econ ? ` title="${esc([["consensus", c.econ.cons], ["issuance", c.econ.issue]].map(([g, x]) => evLab(g, x.v)).concat(c.econ.burn.v === "true" ? [evLab("burn", "true")] : []).join(" · "))}"` : ""}>${esc(name(c))}</a>${newTag(c)}${dotHTML(c)}</span><span class="sub">${sub}</span>${noTeam(c)}</div></td>
     <td class="c-stage"><div class="stagecell">${badge(c.stage)}${dagger(c.basis_grade)}</div>${c.stage >= 4 && c.since ? `<span class="since-s mono">${esc(L("since_s")(fmtDate(c.since.date)))}</span>` : ""}</td>
@@ -1356,10 +1358,16 @@ function frow(k) {
 const nOn = () => KEYS.filter((k) => state[k] != null).length; /* filters set, shown on the phone's "Filter" button */
 const ICON_FILTER = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M4.5 8h7M6.5 12h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 const HAS_ECON = () => D.chains.some((c) => c.econ);
+/* rule L (boss 12-03): the consensus filter sits with the first filters, as one menu; each option names how many chains it keeps */
+const NPAR = (n) => (lang === "zh" ? `（${n}）` : ` (${n})`);
+function consSel() {
+  const f = F.cons, all = f.vals.map((v) => `${f.lab(v)}${CO()}${f.def(v)}`).join("\n");
+  return `<div class="frow" role="group" aria-label="${esc(L(LAB.cons))}"><span class="lab">${esc(L(LAB.cons))}${info(all, L(LAB.cons))}</span><div class="fopts"><select class="fsel" data-k="cons" aria-label="${esc(L(LAB.cons))}"><option value="">${esc(L("any"))}</option>${f.vals.map((v) => `<option value="${esc(v)}"${state.cons === v ? " selected" : ""}>${esc(f.lab(v))}${NPAR(countWith("cons", v))}</option>`).join("")}</select></div></div>`;
+}
 function filtersHTML() {
   const nMore = MORE_F.filter((k) => state[k] != null).length;
   const more = MORE_F.filter((k) => HAS_ECON() || (k !== "cons" && k !== "issue"));
-  return `<div class="filters">${MAIN_F.map(frow).join("")}
+  return `<div class="filters">${MAIN_F.map(frow).join("")}${HAS_ECON() ? consSel() : ""}
     <details class="moref"${nMore ? " open" : ""}><summary><span>${esc(L("more_filters"))}</span>${ICON_CHEV}</summary><div class="filters">${more.map(frow).join("")}</div></details></div>`;
 }
 function activeHTML() {
@@ -1778,6 +1786,8 @@ function renderTable(write) {
     b.setAttribute("aria-pressed", String(on));
     b.disabled = !on && n === 0;
   });
+  document.querySelectorAll(".fsel[data-k]").forEach((sl) => { const k = sl.dataset.k; sl.value = state[k] == null ? "" : state[k];
+    sl.querySelectorAll("option[value]:not([value=''])").forEach((o) => { const n = countWith(k, o.value); o.textContent = `${F[k].lab(o.value)}${NPAR(n)}`; o.disabled = state[k] !== o.value && !n; }); });
   document.querySelectorAll(".stack button").forEach((b) => b.setAttribute("aria-pressed", String(state.stage === +b.dataset.stage && state.scope === "top")));
   syncSort(); clampCheck();
   if (write) writeHash();
@@ -2052,6 +2062,7 @@ function renderHome() {
     const a = hit && hit.querySelector('a[href*="/chains/"]');
     if (t && a) { e.preventDefault(); location.href = a.href; }
   });
+  app.addEventListener("change", (e) => { const sl = e.target.closest(".fsel[data-k]"); if (sl) { state[sl.dataset.k] = sl.value || null; renderTable(true); } });
   app.addEventListener("click", (e) => {
     const f = e.target.closest(".fbtn[data-k], .etag[data-k]");
     if (f) { const k = f.dataset.k, v = f.dataset.v === "" ? null : (k === "stage" ? +f.dataset.v : f.dataset.v); state[k] = state[k] === v ? null : v; renderTable(true); return; }
@@ -2388,8 +2399,9 @@ function renderX() {
   const who = (t) => nameOf(t.chain) ? `<a class="xc" href="${chainURL(t.chain)}">${chainIcon({ id: t.chain, icon: D.names[t.chain].icon, name: D.names[t.chain].en })}${esc(nameOf(t.chain))}</a> · ` : "";
   const mon = (m) => { const ts = X.filter((t) => t.date.slice(0, 7) === m), xl = xList(ts, who); return `<section class="xmon" id="x-${m}" data-m="${m}"><h3 class="xmh">${esc(L("x_month")(...ym(m)))}<span class="n mono">${ts.length}</span></h3>${xl.head}<ol class="xl">${xl.items.map((h, i) => h.replace(/^<li/, `<li data-t="${ts[i].type}"`)).join("")}</ol></section>`; };
   const per = (m) => X.filter((t) => t.date.slice(0, 7) === m).length;
-  /* wide screens: a row of month links; phones: one compact menu (CSS shows one or the other) */
-  const jump = months.length > 1 ? `<nav class="xjump" aria-label="${esc(L("x_jump"))}"><span class="lab">${esc(L("x_jump"))}</span>${months.map((m) => `<a class="fbtn" href="#x-${m}" data-jm="${m}">${esc(L("x_month_s")(...ym(m)))}<span class="n">${per(m)}</span></a>`).join("")}<select class="xjsel" aria-label="${esc(L("x_jump"))}"><option value="">${esc(L("x_jump"))}</option>${months.map((m) => `<option value="${m}">${esc(L("x_month_o")(...ym(m), per(m)))}</option>`).join("")}</select></nav>` : "";
+  /* F6 (boss 12-03 "a filter, not a tiled row"): one Month menu next to the type filter, newest first, "2026-12 (15)";
+     a chosen month shows only that month and goes into the address as #m-2026-12, so the view can be shared */
+  const msel = months.length > 1 ? `<label class="xmsel"><span class="lab">${esc(L("x_mlab"))}</span><select id="xm">${[`<option value="">${esc(L("x_mall"))}</option>`, ...months.map((m) => `<option value="${m}">${esc(L("x_mo")(m, per(m)))}</option>`)].join("")}</select></label>` : "";
   /* the list holds every recorded post, so its heading names where it starts; the figures above count the last s.days days */
   const listH = L("x_list_h")(fmtDate(X.reduce((a, t) => (t.date < a ? t.date : a), X.length ? X[0].date : D.checked)));
   /* who is posting: the six roles, one per line, with how many of the posts below each one wrote */
@@ -2401,34 +2413,35 @@ function renderX() {
     <div class="stat xs one"><div class="card"><b data-x="posts">${s.posts}</b><span>${esc(L("x_s")[2])}</span></div><p class="xs-sub">${L("x_s_sub")(`<b data-x="accounts">${s.accounts}</b>`, `<b data-x="chains">${s.chains}</b>`, `<b data-x="posts30">${s.posts30}</b>`)}</p></div>
     <p class="xfact">${esc(L("x_fact")(s.chains, s.usable, s.chains - s.usable, br, s.top, s.top_talk, s.top_usable))}</p>
     <h2 class="xsh">${esc(listH)}</h2>
-    ${jump}
-    <div class="xbar"><div class="fgroup" role="group" aria-label="${esc(L("x_filter"))}">${fb("", L("x_all"), X.length)}${types.map((k) => fb(k, L("xt_type")[k], X.filter((t) => t.type === k).length)).join("")}</div><span class="count" id="xcount" role="status">${esc(L("x_count")(X.length))}</span></div>
+    <div class="xbar"><div class="fgroup" role="group" aria-label="${esc(L("x_filter"))}">${fb("", L("x_all"), X.length)}${types.map((k) => fb(k, L("xt_type")[k], X.filter((t) => t.type === k).length)).join("")}</div>${msel}<span class="count" id="xcount" role="status">${esc(L("x_count")(X.length))}</span></div>
     <section class="xtalk xall" aria-label="${esc(listH)}"><div id="xlist">${months.map(mon).join("")}</div></section>
     <p class="note-small xrule">${esc(L("x_rule"))}${SEP(L("x_rule"))}<a href="${href("method/")}#xtalk">${esc(L("x_rule_link"))} <span aria-hidden="true">→</span></a></p>
   </div>`);
   if (PRE) return;
-  const bar = document.querySelector(".xbar");
-  bar.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-xt]");
-    if (!b) return;
-    const v = b.dataset.xt;
-    bar.querySelectorAll("[data-xt]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  const bar = document.querySelector(".xbar"), sel = document.getElementById("xm");
+  const st = { t: "", m: "" };
+  /* one pass applies both filters: a post shows when its type matches; a month shows when it is the chosen one (or all) and
+     still has a post; the month menu's counts follow the type filter, and a month with none of that type is disabled */
+  const apply = () => {
     let n = 0;
-    /* a month with nothing of this type hides, and so does its link in "Jump to month"; the month counts follow the filter */
+    bar.querySelectorAll("[data-xt]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.xt === st.t)));
     document.querySelectorAll("#xlist .xmon").forEach((sec) => {
       let k = 0;
-      sec.querySelectorAll("li[data-t]").forEach((li) => { const on = !v || li.dataset.t === v; li.hidden = !on; k += on; });
-      sec.hidden = !k; n += k;
+      sec.querySelectorAll("li[data-t]").forEach((li) => { const on = !st.t || li.dataset.t === st.t; li.hidden = !on; k += on; });
       sec.querySelector(".xmh .n").textContent = k;
-      const a = document.querySelector(`.xjump [data-jm="${sec.dataset.m}"]`);
-      if (a) { a.hidden = !k; a.querySelector(".n").textContent = k; }
-      const o = document.querySelector(`.xjsel option[value="${sec.dataset.m}"]`);
-      if (o) { o.disabled = !k; o.textContent = L("x_month_o")(...ym(sec.dataset.m), k); }
+      const o = sel && sel.querySelector(`option[value="${sec.dataset.m}"]`);
+      if (o) { o.disabled = !k; o.textContent = L("x_mo")(sec.dataset.m, k); }
+      const show = k > 0 && (!st.m || sec.dataset.m === st.m);
+      sec.hidden = !show; if (show) n += k;
     });
     document.getElementById("xcount").textContent = L("x_count")(n);
-  });
-  const sel = document.querySelector(".xjsel");
-  if (sel) sel.addEventListener("change", () => { if (sel.value) { location.hash = `x-${sel.value}`; sel.value = ""; } });
+    if (sel) sel.value = st.m;
+  };
+  const fromHash = () => { const h = location.hash.match(/^#(?:m|x)-(\d{4}-\d{2})$/); st.m = h && months.includes(h[1]) ? h[1] : ""; apply(); };
+  bar.addEventListener("click", (e) => { const b = e.target.closest("[data-xt]"); if (!b) return; st.t = b.dataset.xt; apply(); });
+  if (sel) sel.addEventListener("change", () => { st.m = sel.value; history.replaceState(null, "", st.m ? `#m-${st.m}` : location.pathname + location.search); apply(); });
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
 }
 function renderChanges() {
   chrome("changes");

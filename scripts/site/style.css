@@ -1060,11 +1060,9 @@ footer.site{contain-intrinsic-size:auto 540px}
 .xrule{max-width:860px}
 /* the counts are for the last 90 days; the list below is every post, by month, with links to each month */
 .xsh{font-size:var(--t-lg);margin:var(--sp-2) 0 0;max-width:860px}
-.xjump{display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:860px}
-.xjump .lab{font-size:var(--t-sm);color:var(--ink-3);margin-right:var(--sp-1)}
-.xjump .fbtn{text-decoration:none}
-.xjsel{display:none;font:inherit;font-size:var(--t-sm);min-height:44px;max-width:100%;padding:6px 10px;border-radius:var(--r-md);border:1px solid var(--line-2);background:var(--surface);color:var(--ink)}
-@media (max-width:640px){.xjump .fbtn,.xjump .lab{display:none}.xjsel{display:block;width:100%}}
+.xmsel{display:inline-flex;align-items:center;gap:var(--sp-2)}
+.xmsel .lab{font-size:var(--t-sm);color:var(--ink-3)}
+.fsel,.xmsel select{font:inherit;font-size:var(--t-sm);min-height:44px;max-width:100%;padding:6px 10px;border-radius:var(--r-md);border:1px solid var(--line-2);background:var(--surface);color:var(--ink)}
 .xall{gap:var(--sp-4)}
 .xmon{display:grid;gap:var(--sp-3)}
 .xmon + .xmon{border-top:1px solid var(--line);padding-top:var(--sp-4)}
