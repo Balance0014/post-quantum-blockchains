@@ -8,6 +8,19 @@ async function contents(page) {
   const links = page.locator('nav.toc a[href^="#"]');
   const n = await links.count();
   expect(n).toBeGreaterThan(1);
+  /* a long contents list is one "On this page" menu on a phone: every entry is there, and each lands on its section */
+  const sel = page.locator('nav.toc .tocsel');
+  if (await sel.isVisible()) {
+    const ids = await links.evaluateAll((as) => as.map((a) => a.getAttribute('href').slice(1)));
+    expect(await sel.locator('option[value]:not([value=""])').evaluateAll((os) => os.map((o) => o.value)), 'the menu lists every section').toEqual(ids);
+    for (const id of ids) {
+      await sel.scrollIntoViewIfNeeded();
+      await sel.selectOption(id);
+      await expect(page.locator(`[id="${id}"]`)).toBeInViewport();
+      expect(new URL(page.url()).hash).toBe(`#${id}`);
+    }
+    return;
+  }
   for (let i = 0; i < n; i++) {
     const a = links.nth(i);
     const id = (await a.getAttribute('href')).slice(1);

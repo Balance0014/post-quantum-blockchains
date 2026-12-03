@@ -337,6 +337,11 @@ def validate_chains():
     # each X post is listed under the UTC day it was made, read from its status ID (never from x.com)
     bad=x_date_errors(chains)
     require(not bad,'X post date differs from the UTC date in its status ID:\n'+'\n'.join(f'  {cid}: {url} stored {stored}, status ID says {derived}' for cid,url,stored,derived in bad))
+    # milestones citing a GitHub release or a line of code: the offline part of scripts/release_dates.py (the patrol
+    # compares the dates with GitHub and the parameter lines with the mainnet class every day)
+    from release_dates import offline_problems
+    bad=offline_problems(chains)
+    require(not bad,'Milestone sources:\n'+'\n'.join('  '+x for x in bad))
     # an alias or pinyin must not point at two chains
     owner={}
     for c in chains:

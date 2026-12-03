@@ -768,7 +768,9 @@
    "sources": [
     "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8081.md",
     "https://eips.ethereum.org/EIPS/eip-8051",
-    "https://blog.ethereum.org/2026/09/07/protocol-priorities"
+    "https://blog.ethereum.org/2026/09/07/protocol-priorities",
+    "https://eips.ethereum.org/EIPS/eip-8052",
+    "https://eips.ethereum.org/EIPS/eip-8141"
    ],
    "network": {
     "probe": {
@@ -1653,8 +1655,8 @@
     "zh": "权益证明（HyperBFT）"
    },
    "holder_can_use_today": {
-    "en": "Accounts are EVM wallets and actions are signed with EIP-712.",
-    "zh": "账户是以太坊式钱包，操作用 EIP-712 签名。"
+    "en": "Accounts are EVM wallets.",
+    "zh": "账户是以太坊式钱包。"
    },
    "note": {
     "en": "A stage 0 rating reflects only what is public. It is not a judgement of the team's internal plans.",
@@ -5511,7 +5513,8 @@
    "sources": [
     "https://github.com/litecoin-project/lips/blob/master/lip-0003.mediawiki",
     "https://github.com/litecoin-project/litecoin/issues/1104",
-    "https://github.com/litecoin-project/lips"
+    "https://github.com/litecoin-project/lips",
+    "https://github.com/litecoin-project/lips/blob/master/lip-0004.mediawiki"
    ],
    "network": {
     "probe": {
@@ -6519,8 +6522,8 @@
      "date": "2026-05-25",
      "type": "code",
      "grade": "primary",
-     "name": "nearcore PR #15731 merged: FIPS 204 ML-DSA-65 added as a third signature scheme; public keys are stored on-trie as a 32-byte SHA3-256 hash.",
-     "zh": "nearcore PR #15731 合并：加入 FIPS 204 ML-DSA-65，作为第三种签名方案；公钥在状态树中以 32 字节 SHA3-256 哈希存储。",
+     "name": "nearcore PR #15731 merged: FIPS 204 ML-DSA-65 added as a third signature scheme; public keys are stored on-trie as a hash.",
+     "zh": "nearcore PR #15731 合并：加入 FIPS 204 ML-DSA-65，作为第三种签名方案；公钥在状态树中以哈希形式存储。",
      "status": {
       "en": "Merged",
       "zh": "已合并"
@@ -15998,8 +16001,8 @@
    },
    "latest_step": {
     "date": null,
-    "text": "No public post-quantum research or proposal. The full English documentation (about 2.5 MB of text) never mentions quantum, and the stablelabs GitHub organization has no related issues or code.",
-    "zh": "没有公开的抗量子研究或提案。英文官方文档全文（约 2.5 MB 文本）没有出现「量子」，stablelabs GitHub 组织中也没有相关议题或代码。"
+    "text": "No public post-quantum research or proposal. The full English documentation never mentions quantum, and the stablelabs GitHub organization has no related issues or code.",
+    "zh": "没有公开的抗量子研究或提案。英文官方文档全文没有出现「量子」，stablelabs GitHub 组织中也没有相关议题或代码。"
    },
    "milestones": [
     {
@@ -16244,8 +16247,8 @@
    },
    "latest_step": {
     "date": null,
-    "text": "No public post-quantum research or proposal. The documentation (245 KB of text) has no post-quantum text, and the gokite-ai GitHub organization has no related issues or code (its one 'quantum' hit is a remark about session keys in the developer docs).",
-    "zh": "没有公开的抗量子研究或提案。官方文档（约 245 KB 文本）没有抗量子内容，gokite-ai GitHub 组织中也没有相关议题或代码（唯一的「quantum」命中是开发者文档里关于会话密钥的一句话）。"
+    "text": "No public post-quantum research or proposal. The documentation has no post-quantum text, and the gokite-ai GitHub organization has no related issues or code (its one 'quantum' hit is a remark about session keys in the developer docs).",
+    "zh": "没有公开的抗量子研究或提案。官方文档没有抗量子内容，gokite-ai GitHub 组织中也没有相关议题或代码（唯一的「quantum」命中是开发者文档里关于会话密钥的一句话）。"
    },
    "milestones": [
     {
@@ -17365,7 +17368,7 @@
       "en": "Live",
       "zh": "运行中"
      },
-     "source_url": "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/kernel/chainparams.cpp#L278",
+     "source_url": "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/kernel/chainparams.cpp#L141",
      "verified": true
     },
     {
@@ -17415,7 +17418,7 @@
    "sources": [
     "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/wallet/wallet.cpp#L3108-L3111",
     "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/validation.cpp#L807-L810",
-    "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/kernel/chainparams.cpp#L278",
+    "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/kernel/chainparams.cpp#L141",
     "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/script/interpreter.cpp#L1750-L1756",
     "https://github.com/pqch-core/pqch/releases/tag/v1.0.0"
    ],
@@ -17519,7 +17522,7 @@
      "verified": true
     },
     {
-     "date": "2026-10-28",
+     "date": "2026-10-23",
      "type": "mainnet",
      "grade": "official",
      "name": "Release v32.0.0 adds ML-DSA-65 (NIST FIPS 204) signatures for native account keys.",

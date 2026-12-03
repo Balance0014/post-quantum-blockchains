@@ -166,7 +166,7 @@
  },
  "en /chains/ethereum/": {
   "long": 8,
-  "phrases": 4,
+  "phrases": 5,
   "repeated": 2
  },
  "en /chains/fetch-ai/": {
@@ -776,7 +776,7 @@
  },
  "zh /chains/ethereum/": {
   "long": 10,
-  "phrases": 21,
+  "phrases": 20,
   "repeated": 3
  },
  "zh /chains/fetch-ai/": {
@@ -860,8 +860,8 @@
   "repeated": 2
  },
  "zh /chains/litecoin/": {
-  "long": 8,
-  "phrases": 12,
+  "long": 9,
+  "phrases": 13,
   "repeated": 0
  },
  "zh /chains/mantle/": {

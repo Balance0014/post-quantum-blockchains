@@ -145,6 +145,56 @@ test.describe('Fits the screen', () => {
     expect(wide, 'pages wider than the screen with 10% larger text').toEqual([]);
   });
 
+  /* a page can fit the screen while a row inside it is cut: a menu of section pills or a pair of toggle buttons that runs off
+     the edge of its own box, or a site name ending in "…". At phone widths every link, button and menu must be whole and in
+     view, or sit in a box the reader can see is scrollable (a visible scrollbar); a box that scrolls with its scrollbar
+     hidden counts as cut, since a mouse cannot scroll it and nothing tells a reader it moves. The stat cards are the one
+     carousel: the next card shows at the edge and dots mark the position */
+  for (const width of [375, 400]) {
+    test(`At ${width} px no link, button, menu or site name is cut off inside its box`, async ({ page, u, phone }) => {
+      test.skip(!phone, 'phone runs only');
+      test.setTimeout(180000);
+      await page.setViewportSize({ width, height: 812 });
+      const cut = [];
+      for (const p of ['', '#filters', 'chains/bitcoin/', 'chains/quantus/', 'attention/', 'method/', 'data/', 'about/', 'x/', 'milestones/', 'official/', 'designers/',
+        'notes/', 'notes/lattice-papers-2026-11-30/', 'verify/', 'changes/', 'disclaimer/']) {
+        await page.goto(u(p === '#filters' ? '' : p));
+        if (p === '#filters') { await page.locator('#fopen').click(); await page.waitForTimeout(400); }
+        const found = await page.evaluate(() => {
+          const out = [], W = document.documentElement.clientWidth;
+          const shown = (e) => { const s = getComputedStyle(e); return s.display !== 'none' && s.visibility !== 'hidden' && e.getClientRects().length > 0 && !e.closest('[hidden], [inert], dialog:not([open]), details:not([open]) > :not(summary)'); };
+          const name = (e) => `${e.tagName.toLowerCase()}${e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\s+/).join('.') : ''} "${(e.textContent || e.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 30)}"`;
+          const hiddenBar = (e) => getComputedStyle(e).scrollbarWidth === 'none' && !e.matches('.kpis');
+          // boxes that scroll sideways with no scrollbar: whatever does not fit is out of sight
+          for (const e of document.querySelectorAll('body *')) {
+            if (!shown(e) || !/(auto|scroll)/.test(getComputedStyle(e).overflowX)) continue;
+            if (hiddenBar(e) && e.scrollWidth > e.clientWidth + 1) out.push(`${name(e)} scrolls ${e.scrollWidth - e.clientWidth} px with its scrollbar hidden`);
+          }
+          for (const e of document.querySelectorAll('header a, header button, nav a, nav button, nav select, a.btn, button, select, summary, [role="tab"], .brand .bn')) {
+            if (!shown(e) || e.closest('.sr, .visually-hidden')) continue;
+            const s = getComputedStyle(e), r = e.getBoundingClientRect();
+            if (r.width < 2 || r.height < 2) continue;
+            if (s.overflowX !== 'visible' && e.scrollWidth > e.clientWidth + 1 && e.tagName !== 'SELECT') { out.push(`${name(e)} has its own text cut (${e.scrollWidth} > ${e.clientWidth})`); continue; }
+            let a = e.parentElement, inside = true;
+            while (a && a !== document.body) {
+              const as = getComputedStyle(a);
+              if (as.overflowX !== 'visible') {
+                const scroller = /(auto|scroll)/.test(as.overflowX) && !hiddenBar(a) || a.matches('.kpis');
+                if (!scroller) { const ar = a.getBoundingClientRect(); if (r.left < ar.left - 1 || r.right > ar.right + 1) { inside = false; out.push(`${name(e)} runs past the edge of ${name(a).split(' "')[0]}`); } }
+                break;
+              }
+              a = a.parentElement;
+            }
+            if (inside && !e.closest('.kpis, .tscroll, .of-scroll, .twrap, .tbl, table') && (r.left < -1 || r.right > W + 1)) out.push(`${name(e)} is off the screen (${Math.round(r.left)} to ${Math.round(r.right)})`);
+          }
+          return out;
+        });
+        for (const f of found) cut.push(`/${p}: ${f}`);
+      }
+      expect(cut, 'cut off at a phone width').toEqual([]);
+    });
+  }
+
   for (const width of [1280, 1440]) {
     test(`At ${width} px every header link sits on one line, the site name is whole and a heading never splits a defined term`, async ({ page, u, phone }) => {
       test.skip(phone, 'desktop runs only');

@@ -8,7 +8,9 @@ name: Weekly patrol
 # re-check issue for the monthly review of every row.
 # Every day at 02:30 UTC a separate job (pr-status) compares the state of each GitHub pull request linked from a chain
 # milestone (open, draft, merged, closed) with the status text on the site (scripts/pr_drift.py) and opens, or updates,
-# one issue listing the pull requests whose text is out of date. It changes no data.
+# one issue listing the pull requests whose text is out of date. The same job compares each milestone that cites a GitHub
+# release with the UTC day the release was published, and each mainnet milestone that cites a line of chainparams.cpp
+# with the mainnet class (scripts/release_dates.py), in a second issue. It changes no data.
 on:
   schedule:
     - cron: '0 1 * * 1'
@@ -131,4 +133,29 @@ jobs:
             gh issue edit "$n" --body-file "$RUNNER_TEMP/drift-issue.md"
           else
             gh issue create --title "$title" --body-file "$RUNNER_TEMP/drift-issue.md"
+          fi
+      - name: Compare release milestones with the publish day, and parameter lines with the mainnet class
+        id: dates
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # exit 1 is a difference (handled by the next step); exit 2 is a failed lookup with no difference, and fails the job
+        run: |
+          set +e
+          python3 -B scripts/release_dates.py --report "$RUNNER_TEMP/dates.md"
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [ "$code" -le 1 ]
+      - name: Open or update the milestone source issue
+        if: always() && steps.dates.outputs.code == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          title="Milestone dates and code lines differ from their sources"
+          { echo "Checked $(date -u +%F)."; echo ""; cat "$RUNNER_TEMP/dates.md"; } > "$RUNNER_TEMP/dates-issue.md"
+          n="$(gh issue list --state open --search "in:title \"$title\"" --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -n 1)"
+          if [ -n "$n" ]; then
+            gh issue edit "$n" --body-file "$RUNNER_TEMP/dates-issue.md"
+          else
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/dates-issue.md"
           fi

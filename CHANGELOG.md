@@ -2,6 +2,23 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.1 — December 3, 2026
+
+**In short**
+- On a phone, nothing is cut off any more: the site name wraps onto two lines, a chain page's section links and the attention chart's Linear and Log buttons wrap instead of running off the edge, and the method page's long contents list is one "On this page" menu.
+- "Check a coin" with a name that several chains share (such as QTC) now always scrolls to the matching rows, even when the page above is still loading.
+- Each page's search and share description is now the introduction the page shows, word for word.
+- Corrections against sources: Hyperliquid's signing claim and the hash size on NEAR's ML-DSA milestone are removed because the cited pages do not say them; two document sizes are dropped; Ethereum and Litecoin list the documents their sentences rest on; PQCH's genesis milestone points at the mainnet parameters, and Verona's v32.0.0 release is dated 23 October 2026, the day it was published.
+
+**Details**
+- Hyperliquid: "actions are signed with EIP-712" is removed; the cited signing page does not mention EIP-712. NEAR: the ML-DSA milestone now says public keys are stored on-trie "as a hash"; pull request #15731 does not give the size or the hash function. Stable and Kite AI: the sizes of their documentation are removed. Ethereum lists EIP-8052 and EIP-8141, and Litecoin lists LIP-0004, the document its sentence on Schnorr signatures cites. PQCH: the mainnet genesis milestone cited line 278 of `chainparams.cpp`, which is in the testnet class; it now cites line 141 in `CMainParams`. Verona: the v32.0.0 release milestone moves from 2026-10-28 to 2026-10-23 (published 2026-10-23T18:14:43Z); the mainnet upgrade at height 24,718,000 stays on 2026-10-28.
+- "Show in the table" and "Check a coin": the scroll to the table is checked again 0.9 s and 1.8 s later, until the first matching row is on screen. Only the reader's own input (touch, click, wheel, key) cancels the check; in 0.7.0 any scroll away from the table cancelled it, including the page moving down as content above it loaded.
+- Rows that scrolled sideways with their scrollbar hidden now wrap: the chain-page contents, the contents of the About, Data and note pages, and the attention chart's controls. A contents list of more than 8 entries becomes a menu on phones.
+- Descriptions: pages with an introduction (marked `data-desc` in `scripts/site/app.js`) use it as their meta, Open Graph and JSON-LD description; the separate descriptions for those pages are removed from `scripts/build_site.py`, and the build fails if a page ends up with none. The notes page description no longer says notes are written "only when something big happens".
+- Daily patrol: `scripts/release_dates.py` compares every milestone that cites a GitHub release with the UTC day the release was published, and every mainnet milestone that cites a line of `chainparams.cpp` with the mainnet class, and opens one issue when they differ. Two milestones that cite a release for an event its notes date (QTC's mainnet start, NEAR's protocol vote) are listed in the script with the reason. `scripts/validate.py` checks offline that such milestones have a date, that every code line is pinned to a commit and that no listed exception is stale.
+- Checks: at 375 and 400 px on 16 pages, no link, button, menu or site name may be cut off inside its box or sit in a row that scrolls with its scrollbar hidden; "Check a coin" must leave the matching rows on screen at 375 px, 400 px and on a desktop, with the page above growing during the scroll.
+- Archive: `archive/v/0.7.1/` holds this version's six charts and 106 share cards, with IDs such as v0.7.1-C03; the drawings match 0.7.0, and `/v/0.7/` stays as published.
+
 ## 0.7.0 — December 3, 2026
 
 **In short**

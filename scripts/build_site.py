@@ -360,10 +360,9 @@ TEXT = {
            'chain_title': 'Is {name}{sp}quantum-resistant? Post-quantum status, sources and date',
            'chain_q': 'Is {name} quantum-resistant?', 'og_alt_card': '{name}: stage {s} · {sn}. Sources checked {d} · Post-Quantum Blockchains by @balance0014', 'og_alt': 'Post-Quantum Blockchains: {n} chains rated from stage 0 to 5, each checked against primary sources.',
            'method_title': 'How we rate post-quantum readiness · Post-Quantum Blockchains',
-           'method_desc': 'The six stages, the rating rules, the network checks with their thresholds, the algorithm labels, the evidence grades and every data field with its source and script.',
            'data_title': 'Data, API and embeds · Post-Quantum Blockchains',
-           'arch_title': 'Data version {v}: the charts as published', 'arch_desc': 'The charts and chain share images published with data version {v} on {d}, unchanged, with the data files of that version.',
-           'vf_title': 'Check a chart or screenshot ID', 'vf_desc': 'Enter the ID printed on one of our charts, share cards or chain-page blocks to open the original we published and compare.',
+           'arch_title': 'Data version {v}: the charts as published',
+           'vf_title': 'Check a chart or screenshot ID',
            'data_desc': 'Download the data, read it as a JSON API, embed a live badge or card for any chain, and see the license. CC BY 4.0: free to republish with credit.',
            'changes_title': 'This week in post-quantum blockchains · Post-Quantum Blockchains',
            'feed_title': 'This week in post-quantum blockchains',
@@ -372,9 +371,8 @@ TEXT = {
            'notes_title': 'Notes: what the big news means for post-quantum chains · Post-Quantum Blockchains',
            'att_title': 'Quantum attention: posts on X mentioning quantum and crypto keywords, week by week · Post-Quantum Blockchains',
            'att_desc': 'Posts on X mentioning quantum and crypto keywords, counted every day since 2018 from X’s official counts, with the peaks and what happened at the same time. CC BY 4.0: free to republish with credit.',
-           'notes_desc': 'Written only when something big happens. Each note answers the question people are asking, from our data and primary sources.',
+           'notes_desc': 'What the big news means for post-quantum chains: each note answers the question people are asking, from our data and primary sources.',
            'x_title': 'What blockchains say about their quantum plans on X · Post-Quantum Blockchains',
-           'x_desc': 'Every post on X we have recorded, newest first, by official accounts and people with a public identity around each chain, about its post-quantum plans. Every original post opened and checked; claims only, they never change a stage.',
            'nf_title': 'Page not found · Post-Quantum Blockchains', 'nf_h': 'This page does not exist.', 'nf_p': 'The link may be old, or the chain may be listed under another name. Search the table or start from the overview.',
            'nf_search': 'Search chains, schemes or tickers', 'nf_go': 'Search', 'nf_all': 'All chains', 'nf_method': 'How we rate',
            'nf_none': 'No chain matches “{q}”.', 'nf_dym': 'Did you mean: ', 'nf_native': 'See the post-quantum native chains', 'nf_hint': 'Try the English name or the ticker (such as BTC or ETH).',
@@ -384,21 +382,17 @@ TEXT = {
            'disc_title': 'Disclaimer · Post-Quantum Blockchains',
            'disc_desc': 'What the tracker is and is not: a record of what is live, checked against primary sources. Not investment advice, not a security rating and not a forecast.',
            'ms_title_t': 'When post-quantum signatures reached mainnet: milestone timeline · Post-Quantum Blockchains',
-           'ms_desc': 'Which blockchains have post-quantum signatures on mainnet and since when, how long each has run, and every proposal, testnet and mainnet milestone by month, from primary sources.',
            'dz_title_t': 'Who designed the post-quantum signature schemes · Post-Quantum Blockchains',
-           'dz_desc': 'Look up a name in NIST\'s public record of post-quantum signature submissions: the standards and their author teams, and every other submission by how far it got.',
-           'of_title_t': 'Government post-quantum deadlines · Post-Quantum Blockchains',
-           'of_desc': 'NIST\'s final transition plan (IR 8547) disallows ECDSA-type signatures in US federal systems after 2035. Each country\'s deadlines, with the original sentence and a link.'},
+           'of_title_t': 'Government post-quantum deadlines · Post-Quantum Blockchains'},
     'zh': {'brand': '抗量子区块链进度表', 'title_tail': ' · 抗量子区块链进度表', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'gh': '数据在 GitHub', 'check': '查一个币', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
            'home_title': '抗量子区块链进度表：哪些链主网已有抗量子签名',
            'home_desc': '比特币能抗量子吗？逐条核对出处的抗量子进度表，覆盖需要升级的链（含 CoinGecko 前 200 里的）和原生抗量子链，收录 {n} 条，每条评 0 到 5 档；网络数据每周巡查，出处每月重核。',
            'chain_title': '{name}{sp}能抗量子吗？抗量子进展、出处和核对日期',
            'chain_q': '{name}{sp}能抗量子吗？', 'og_alt_card': '{name}：{s} 档 · {sn}。出处核对于 {d} · 抗量子区块链进度表，作者 @balance0014', 'og_alt': '抗量子区块链进度表：{n} 条链按 0 到 5 档评定，每条都对照出处核对。',
            'method_title': '评档方法 · 抗量子区块链进度表',
-           'method_desc': '六个档位、评档规则、网络核查及其时限、算法标签、证据分级，以及每个数据字段的来源和脚本。',
            'data_title': '数据、接口和嵌入 · 抗量子区块链进度表',
-           'arch_title': '数据版本 {v}：发布时的原版图', 'arch_desc': '{d} 随数据版本 {v} 发布的图表和各链分享图，原样保存，附当时的数据文件。',
-           'vf_title': '核对图或截图的编号', 'vf_desc': '输入我们的图、分享卡或链页档位块上印的编号，打开发布的原件，对照有没有被改过。',
+           'arch_title': '数据版本 {v}：发布时的原版图',
+           'vf_title': '核对图或截图的编号',
            'data_desc': '下载数据、按 JSON 接口读取、给任意一条链嵌入实时更新的徽章或卡片，以及授权说明。CC BY 4.0：注明出处即可转载。',
            'changes_title': '本周抗量子进展 · 抗量子区块链进度表',
            'feed_title': '本周抗量子进展',
@@ -407,9 +401,8 @@ TEXT = {
            'notes_title': '事件解读：大事对抗量子链意味着什么 · 抗量子区块链进度表',
            'att_title': '量子热度：X 上提到量子和加密关键词的帖子，按周 · 抗量子区块链进度表',
            'att_desc': 'X 上提到量子和加密关键词的帖子，2018 年起逐日统计，来自 X 官方计数，标出高峰和同期发生的事。CC BY 4.0：注明出处即可转载。',
-           'notes_desc': '只在出了大事时写。每篇回答大家正在问的那个问题，用我们的数据和出处作答。',
+           'notes_desc': '大事对抗量子链意味着什么：每篇回答大家正在问的那个问题，用我们的数据和出处作答。',
            'x_title': '各条链在 X 上怎么谈抗量子 · 抗量子区块链进度表',
-           'x_desc': '各条链的官方号和有公开身份的人在 X 上谈抗量子计划的帖子，收录以来全部列出、新的在上，每条都打开原帖核对；只算说法，不改变档位。',
            'nf_title': '页面不存在 · 抗量子区块链进度表', 'nf_h': '这个页面不存在。', 'nf_p': '链接可能已经过时，或者这条链用的是另一个名字。可以在表格里搜索，或者从总览开始。',
            'nf_search': '搜索链、签名方案或代码', 'nf_go': '搜索', 'nf_all': '全部链', 'nf_method': '评档方法',
            'nf_none': '没有找到「{q}」。', 'nf_dym': '你是不是要找：', 'nf_native': '看原生抗量子链', 'nf_hint': '试试英文名、代号（如 BTC、ETH），或中文名的拼音（如狗狗币打 gougoubi 或 ggb）。',
@@ -419,11 +412,8 @@ TEXT = {
            'disc_title': '免责声明 · 抗量子区块链进度表',
            'disc_desc': '这份进度表是什么、不是什么：只记录已经上线的内容，并对照出处核对；不是投资建议，不是对链的整体评级，也不做预测。',
            'ms_title_t': '抗量子签名哪天上了主网：里程碑时间线 · 抗量子区块链进度表',
-           'ms_desc': '哪些区块链的抗量子签名已在主网、从哪天起，各自跑了多久，以及按月的提案、测试网、主网里程碑，全部来自出处。',
            'dz_title_t': '抗量子签名算法是谁设计的 · 抗量子区块链进度表',
-           'dz_desc': '在 NIST 后量子签名提交的公开记录里查一个名字：已成标准的算法和作者团队，以及其他每一份提交走到了哪一步。',
-           'of_title_t': '各国政府抗量子期限 · 抗量子区块链进度表',
-           'of_desc': 'NIST 定稿的迁移计划（IR 8547）规定：2035 年后美国联邦系统禁用 ECDSA 这类签名。各国的迁移期限，每条附原文一句话和链接。'},
+           'of_title_t': '各国政府抗量子期限 · 抗量子区块链进度表'},
 }
 
 
@@ -799,6 +789,16 @@ def critical_css(css, first_html):
                     out.append(f'{",".join(keep)}{{{body}}}')
         return ''.join(out)
     return walk(css)
+
+
+def page_lead(app_html):
+    """The intro paragraph a page shows under its heading (marked data-desc in app.js), as plain text, or '' when the page
+    has none. The page's meta, Open Graph and JSON-LD descriptions are cut from it, so they always say what the page says."""
+    m = re.search(r'<p\b[^>]*\bdata-desc\b[^>]*>(.*?)</p>', app_html, re.S)
+    if not m:
+        return ''
+    body = re.sub(r'<span class="term i"[^>]*>.*?</span>', '', m.group(1), flags=re.S)  # the (i) note buttons
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', body))).strip()
 
 
 def meta_desc(text, lang):
@@ -1845,7 +1845,7 @@ def main():
             page_u, badge_u, card_u, short_u = embed_urls(v, base)
             pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], nav=nav, embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u}),
                           t['chain_title'].format(name=nm, sp=sp), desc, ld))
-        pages.append((lang, 'method/', dict(common, page='method', chains=[], left_out=left_out, head=head, methods=method_versions), t['method_title'], t['method_desc'], None))
+        pages.append((lang, 'method/', dict(common, page='method', chains=[], left_out=left_out, head=head, methods=method_versions), t['method_title'], '', None))
         pages.append((lang, 'about/', dict(common, page='about', chains=[]), t['about_title'], t['about_desc'], None))
         pages.append((lang, 'disclaimer/', dict(common, page='disclaimer', chains=[]), t['disc_title'], t['disc_desc'], None))
         for doc in tpages:
@@ -1879,7 +1879,7 @@ def main():
                       'author': {'@type': 'Person', 'name': embeds.HANDLE, 'url': embeds.AUTHOR_URL},
                       'isPartOf': {'@type': 'WebSite', 'name': t['brand'], 'url': ORIGIN + path_for(lang, '')}}
                 pages.append((lang, f"notes/{n['slug']}/", dict(common, page='prose', chains=[], doc=d, note=True), d['title'] + t['title_tail'], d['desc'], ld))
-        pages.append((lang, 'milestones/', dict(common, page='milestones', chains=home['chains'], months=months, events=events), t['ms_title_t'], t['ms_desc'], None))
+        pages.append((lang, 'milestones/', dict(common, page='milestones', chains=home['chains'], months=months, events=events), t['ms_title_t'], '', None))
         if people:
             uses = {}  # NIST submission id -> the chains whose algo_chips name that scheme (biggest first, as in the table)
             for v in sorted(views, key=lambda v: (v['rank'] is None, v['rank'] or 0, v['name'])):
@@ -1887,16 +1887,16 @@ def main():
                     aid = CHIP_SUBMISSION.get(k)
                     if aid and not any(u['id'] == v['id'] for u in uses.setdefault(aid, [])):
                         uses[aid].append({'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name']})
-            pages.append((lang, 'designers/', dict(common, page='designers', chains=[], people=people, uses=uses), t['dz_title_t'], t['dz_desc'], None))
+            pages.append((lang, 'designers/', dict(common, page='designers', chains=[], people=people, uses=uses), t['dz_title_t'], '', None))
         if tl:
-            pages.append((lang, 'official/', dict(common, page='official', chains=[], tl=tl), t['of_title_t'], t['of_desc'], None))
+            pages.append((lang, 'official/', dict(common, page='official', chains=[], tl=tl), t['of_title_t'], '', None))
         for a in archs:
             pages.append((lang, f"v/{a['version']}/", dict(common, page='archive', chains=[], arch=a, latest=release['data_version'],
                                                          names=names, figs={n: f for f, n in CHART_IDS.items()}),
-                          t['arch_title'].format(v='v' + a['version']) + t['title_tail'], t['arch_desc'].format(v='v' + a['version'], d=a['date']), None))
+                          t['arch_title'].format(v='v' + a['version']) + t['title_tail'], '', None))
         if archs:
             pages.append((lang, 'verify/', dict(common, page='verify', chains=[], archs=[dict(x, files=a['files']) for x, a in zip(arch_list, archs)]),
-                          t['vf_title'] + t['title_tail'], t['vf_desc'], None))
+                          t['vf_title'] + t['title_tail'], '', None))
         pick = [{'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name'], 'ticker': v['ticker'], 'stage': v['stage'], 'rank': v['rank']} for v in views]
         ld = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': t['brand'], 'description': t['data_desc'], 'url': ORIGIN + path_for(lang, 'data/'),
               'inLanguage': 'zh-Hans' if lang == 'zh' else 'en', 'isAccessibleForFree': True, 'license': embeds.DATA_LICENSE['url'],
@@ -1907,7 +1907,7 @@ def main():
         pages.append((lang, 'data/', dict(common, page='data', chains=[], pick=pick, origin=ORIGIN), t['data_title'], t['data_desc'], ld))
         pages.append((lang, 'x/', dict(common, page='x', chains=[], names=names, xs=xs,
                                        xposts=[dict(t, summary=one_lang(t['summary'], lang), relation=one_lang(t['relation'], lang)) for t in xposts]),
-                      t['x_title'], t['x_desc'], None))
+                      t['x_title'], '', None))
         # the weekly page always exists (with its RSS feed); before the first issue it says so
         since = changes[0]['range']['from'] if changes else None
         xnew = sorted(({**t, 'chain': v['id']} for v in views for t in v['x_talk'] if t['date'] >= since), key=lambda t: t['date'], reverse=True) if since else []
@@ -2004,8 +2004,17 @@ def main():
         t = TEXT[lang]
         other = 'zh' if lang == 'en' else 'en'
         fill_img = share_image(d, lang)
+        lead = page_lead(r['app'])
+        if lead:  # one source: the page's own intro, word for word (intros are short; search engines trim what they show)
+            desc = lead
+        elif d['page'] == 'chain':
+            desc = meta_desc(desc, lang)
+        if not desc:
+            sys.exit(f'/{path_for(lang, rel)}: no description; mark the intro paragraph under its heading with data-desc in app.js')
+        if ld and 'description' in ld:
+            ld = dict(ld, description=desc)
         fill = {
-            'html_lang': 'zh-Hans' if lang == 'zh' else 'en', 'title': esc(title), 'description': esc(meta_desc(desc, lang) if d['page'] == 'chain' else desc),
+            'html_lang': 'zh-Hans' if lang == 'zh' else 'en', 'title': esc(title), 'description': esc(desc),
             'canonical': ORIGIN + path_for(lang, rel), 'url_en': ORIGIN + path_for('en', rel), 'url_zh': ORIGIN + path_for('zh', rel),
             'brand': esc(t['brand']), 'og_locale': t['og_locale'], 'base': base, 'v': version, 'home': path_for(lang, ''),
             'alt': d['alt'], 'alt_lang': 'zh-Hans' if other == 'zh' else 'en', 'other_lang': t['other_lang'],

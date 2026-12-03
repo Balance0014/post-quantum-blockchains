@@ -1537,6 +1537,11 @@ function tokHint() {
   return `<span class="tok">${L("nf_tok").map((w, i) => i % 2 ? `<a href="${chainURL(TOK_CHAINS[(i - 1) / 2])}">${esc(w)}</a>` : esc(w)).join("")}</span>`;
 }
 const anchorBtn = (id, title) => `<button type="button" class="anchor" data-anchor="${id}" aria-label="${esc(L("copy_link"))}${CO()}${esc(title)}">${ICON_LINK}</button>`;
+/* a page's contents: pills that wrap so every entry is in view; a long list (more than 8) is one "On this page" menu on
+   phones instead, so it does not fill the first screen */
+const tocNav = (items, cls = "") => { const long = items.length > 8;
+  return `<nav class="toc${cls ? " " + cls : ""}${long ? " long" : ""}" aria-label="${esc(L("toc"))}">${items.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join("")}${long ? `<select class="tocsel" aria-label="${esc(L("toc"))}"><option value="">${esc(L("toc"))}</option>${items.map(([id, t]) => `<option value="${esc(id)}">${esc(t)}</option>`).join("")}</select>` : ""}</nav>`; };
+if (typeof document !== "undefined") document.addEventListener("change", (e) => { const t = e.target; if (t.classList && t.classList.contains("tocsel") && t.value) { location.hash = t.value; t.value = ""; } });
 const secH = (id, eyebrow, title, lede) => `<div class="sec-h">${eyebrow ? `<span class="eyebrow">${esc(eyebrow)}</span>` : ""}<div class="h2row"><h2 id="${id}-h">${esc(title)}</h2>${anchorBtn(id, title)}</div>${lede ? `<p>${lede}</p>` : ""}</div>`;
 /* chart 1: the largest chains as one bar stacked by stage */
 function stackHTML(top) {
@@ -2005,16 +2010,19 @@ function renderHome() {
   const toTable = () => {
     const el = document.getElementById("chains");
     el.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
-    const fix = () => { const r = el.getBoundingClientRect(); if (r.top > window.innerHeight * 0.5 || r.bottom < 0) el.scrollIntoView({ block: "start" }); };
-    /* the check 0.9 s later corrects a smooth scroll that stopped short; once the reader scrolls away from the table
-       themselves, it is dropped, so the page never jumps back under their finger */
+    /* the result the reader asked for: the first row left, or the count line when no row is left */
+    const seen = () => { const x = document.querySelector("#tbody tr.row") || document.getElementById("count"); if (!x) return true;
+      const r = x.getBoundingClientRect(); return r.top >= 0 && r.top < window.innerHeight - 40; };
+    const fix = () => { if (!seen()) el.scrollIntoView({ block: "start" }); };
+    /* checks 0.9 s and 1.8 s later correct a smooth scroll that stopped short (the page above can still grow while fonts and
+       images load, or a phone keyboard closes); they are dropped once the reader touches, clicks, scrolls with a wheel or
+       presses a key, so the page never jumps back under their finger. Only input counts: a scroll the browser makes on its
+       own must not cancel the correction */
     const INPUT = ["wheel", "touchstart", "keydown", "pointerdown"];
-    let last = Math.abs(el.getBoundingClientRect().top), t = 0;
-    const stop = () => { clearTimeout(t); window.removeEventListener("scroll", away); INPUT.forEach((k) => window.removeEventListener(k, stop, true)); };
-    const away = () => { const d = Math.abs(el.getBoundingClientRect().top); if (d > last + 4) stop(); else last = d; };
-    window.addEventListener("scroll", away, { passive: true });
+    const ts = [];
+    const stop = () => { ts.forEach(clearTimeout); INPUT.forEach((k) => window.removeEventListener(k, stop, true)); };
     setTimeout(() => INPUT.forEach((k) => window.addEventListener(k, stop, { capture: true, passive: true })), 0); /* after the click that called it */
-    t = setTimeout(() => { stop(); fix(); }, 900);
+    ts.push(setTimeout(fix, 900), setTimeout(() => { stop(); fix(); }, 1800));
   };
   const reset = (keep) => { Object.assign(state, DEFAULT, { sort: state.sort }, keep || {}); q.value = state.q; };
   initSort((v) => { state.sort = v; renderTable(true); });
@@ -2275,7 +2283,7 @@ function renderChain() {
       ${holder}
       <div class="appeal"><a class="btn" href="${fixURL(c)}" target="_blank" rel="noopener" title="${esc(L("appeal_def"))}">${esc(L("appeal"))} ↗</a></div></section>
     ${c.stale_days > 90 ? `<p class="stale" role="note">${esc(L("stale")(c.reviewed, c.stale_days))}</p>` : ""}
-    <nav class="toc dtoc" aria-label="${esc(L("toc"))}">${toc.map(([id, k]) => `<a href="#${id}">${esc(L(k))}</a>`).join("")}</nav>
+    ${tocNav(toc.map(([id, k]) => [id, L(k)]), "dtoc")}
     <div class="dmain">
       ${dsec("d-algo", L("d_algo_h"), algo)}
       ${dsec("d-cov", L("d_cov_h"), cov)}
@@ -2354,7 +2362,7 @@ function renderX() {
   /* who is posting: the six roles, one per line, with how many of the posts below each one wrote */
   const roles = `<ul class="xroles">${Object.entries(L("x_role")).map(([k, v]) => `<li><span class="xrole">${esc(v)}</span><span class="n">${esc(L("x_count")(X.filter((t) => t.role === k).length))}</span></li>`).join("")}</ul>`;
   put("app", () => `<div class="page">
-    <section class="issue"><span class="eyebrow">${esc(L("x_eyebrow")(fmtDate(D.checked)))}</span><h1>${esc(L("x_title"))}</h1><p>${esc(L("x_lede"))}</p>${roles}</section>
+    <section class="issue"><span class="eyebrow">${esc(L("x_eyebrow")(fmtDate(D.checked)))}</span><h1>${esc(L("x_title"))}</h1><p data-desc>${esc(L("x_lede"))}</p>${roles}</section>
     <h2 class="xsh">${esc(L("x_s_h")(s.days))}</h2>
     <div class="stat xs">${[s.chains, s.accounts, s.posts, s.posts30].map((n, i) => `<div class="card"><b data-x="${["chains", "accounts", "posts", "posts30"][i]}">${n}</b><span>${esc(L("x_s")[i])}</span></div>`).join("")}</div>
     <p class="xfact">${esc(L("x_fact")(s.chains, s.usable, s.chains - s.usable, br, s.top, s.top_talk, s.top_usable))}</p>
@@ -2472,7 +2480,7 @@ function renderData() {
   const H = (id, t) => `<h2 id="${id}">${esc(t)}</h2>`;
   put("app", () => `<div class="page"><article class="prose dpage">
     <span class="eyebrow">${esc(L("dp_eyebrow"))}</span><h1>${esc(L("dp_h"))}</h1>
-    <nav class="toc" aria-label="${esc(L("toc"))}">${L("dp_toc").map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join("")}</nav>
+    ${tocNav(L("dp_toc"))}
     ${H("files", L("data_dl_h"))}<div class="files">${Object.entries(L("data_files")).map(([n, sub]) => file(n, sub)).join("")}${file("llms.txt", L("data_llms"))}</div><p class="fine-note">${esc(L("data_lic"))}${SEP(L("data_lic"))}<a href="#license">${esc(L("lic_h"))}</a></p>
     ${H("api", L("api_h"))}<p>${esc(L("api_p"))}</p>${rows(L("api_cols"), L("api_rows").map(([a, b]) => [`${o}${a}`, b]), true)}
     <div class="snip"><div class="snip-h"><span>${esc(L("api_ex"))}</span><button type="button" class="btn sm" data-copy="sn-ex">${esc(L("copy"))}</button></div><pre class="mono" id="sn-ex">${esc(ex)}</pre></div>
@@ -2704,8 +2712,8 @@ function howHTML() {
   const dims = M.dims.map(([f, what, src, how, lim, scripts]) => `<tr><td>${esc(f)}</td><td>${esc(what)}</td><td>${esc(src)}</td><td>${esc(how)}</td><td>${esc(lim)}</td><td>${scripts.map((p) => `<a href="${blob(p)}" target="_blank" rel="noopener" class="mono">${esc(p)}</a>`).join("<br>")}</td></tr>`).join("");
   return `<section class="how" id="how"><article class="prose">
     <span class="eyebrow">${esc(L("nav_method"))} · ${esc(L("mv_now")(D.method))}</span><h1>${esc(M.title)}</h1>
-    <p class="lede">${esc(M.lede)}</p>
-    <nav class="toc" aria-label="${esc(L("toc"))}">${toc.map(([id, k]) => `<a href="#${id}">${esc(M[k] || L(k))}</a>`).join("")}</nav>
+    <p class="lede" data-desc>${esc(M.lede)}</p>
+    ${tocNav(toc.map(([id, k]) => [id, M[k] || L(k)]))}
     ${H("stages", "scale_h")}${table(M.cols, stages)}
     ${H("rules", "rules_h")}${ul(M.rules)}
     ${H("stage-evidence", "ev_h")}<p>${esc(M.ev_p)}</p>${table(M.ev_cols, M.ev_rows.map((r, i) => `<tr><td>${badge(i + 1)}</td>${r.map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join(""))}<p>${esc(M.ev_note)}</p>
@@ -2762,7 +2770,7 @@ function renderAbout() {
   const toc = [["who", "ab_who_h"], ["rating", "ab_how_h"], ["review", "ab_review_h"], ["funding", "ab_money_h"], ["disclosure", "ab_disc_h"], ["contact", "ab_contact_h"]];
   put("app", () => `<div class="page"><section class="how"><article class="prose">
     <span class="eyebrow">${esc(L("nav_about"))}</span><h1>${esc(L("ab_title"))}</h1>
-    <nav class="toc" aria-label="${esc(L("toc"))}">${toc.map(([id, k]) => `<a href="#${id}">${esc(L(k))}</a>`).join("")}</nav>
+    ${tocNav(toc.map(([id, k]) => [id, L(k)]))}
     ${sec("who", L("ab_who_h"), `<p>${esc(L("about_who"))}</p><p class="about-l"><span>${esc(L("about_links"))}${CO()}</span><a href="https://github.com/Balance0014" target="_blank" rel="noopener">GitHub · Balance0014 ↗</a> · <a href="${URL_X}" target="_blank" rel="noopener">X · @balance0014 ↗</a></p>`)}
     ${sec("rating", L("ab_how_h"), `<p>${esc(L("ab_how")(D.method))}${SEP(L("ab_how")(D.method))}<a href="${href("method/")}">${esc(L("nav_method"))} →</a></p>`)}
     ${sec("review", L("ab_review_h"), `<p>${esc(L("ab_review"))}${SEP(L("ab_review"))}<a href="${URL_LOG}" target="_blank" rel="noopener">${esc(L("ct_log"))} ↗</a></p>`)}
@@ -2793,9 +2801,9 @@ function renderProse() {
   const block = (b) => b.p ? `<p>${b.label ? `<b>${esc(b.label)}</b>${SEP(b.label)}` : ""}${esc(b.p)}</p>` : b.list ? `<ul>${b.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`
     : b.links ? `<p class="row-btns">${b.label ? `<b class="rb-l">${esc(b.label)}</b>` : ""}${b.links.map((a) => { const own = siteLink(a.href); return own ? `<a class="btn" href="${esc(own)}">${esc(a.text)} →</a>` : `<a class="btn" href="${esc(a.href)}" target="_blank" rel="noopener">${esc(a.text)} ↗</a>`; }).join("")}</p>` : `<p class="note-small">${esc(b.note)}</p>`;
   const heads = d.sections.filter((x) => x.h);
-  const toc = heads.length > 2 ? `<nav class="toc" aria-label="${esc(L("toc"))}">${heads.map((x) => `<a href="#${x.id}">${esc(x.h)}</a>`).join("")}</nav>` : "";
+  const toc = heads.length > 2 ? tocNav(heads.map((x) => [x.id, x.h])) : "";
   put("app", () => `<div class="page"><section class="how"><article class="prose">
-    <span class="eyebrow">${D.note ? `<a href="${href("notes/")}">${esc(L("nav_notes"))}</a>` : esc(L("ng")[d.group])}</span><h1>${esc(d.title)}</h1>${d.lede ? `<p class="lede">${esc(d.lede)}</p>` : ""}
+    <span class="eyebrow">${D.note ? `<a href="${href("notes/")}">${esc(L("nav_notes"))}</a>` : esc(L("ng")[d.group])}</span><h1>${esc(d.title)}</h1>${d.lede ? `<p class="lede" data-desc>${esc(d.lede)}</p>` : ""}
     ${D.note ? `<p class="note-small mono">${esc(L("nt_pub")(fmtDate(d.date)))}${d.updated ? ` · ${esc(L("tp_updated")(fmtDate(d.updated)))}` : ""}</p>` : d.updated ? `<p class="note-small mono">${esc(L("tp_updated")(fmtDate(d.updated)))}</p>` : ""}${toc}
     ${d.sections.map((x) => `${x.h ? `<h2 id="${x.id}">${esc(x.h)}</h2>` : `<div id="${x.id}"></div>`}${x.body.map(block).join("")}`).join("")}
     <p class="note-small"><a href="${href("about/")}">${esc(L("nav_about"))} →</a> · <a href="${href("method/")}">${esc(L("nav_method"))} →</a></p>
@@ -2885,7 +2893,7 @@ function renderAttention() {
     <section class="issue"><span class="eyebrow">${esc(L("nav_att"))}${pulse()}</span><h1>${esc(L("at_h")(N0(S.all), up, pc))}</h1><p class="att-risk">${esc(L("at_risk"))}${M.spot_check ? info(M.spot_check, L("at_sc_h")) : ""}</p></section>
     <div class="stat att-stats">${stat(N0(S.all), L("at_s1"), L("at_cmp")(fmtDate(S.from), fmtDate(S.to)))}${stat(`<span class="chg ${up ? "up" : "down"}">${up ? "+" : "−"}${pc}%</span>`, L("at_s2"), L("at_s2s")(N0(S.prev7)))}${stat(`${x52}×`, L("at_s3"), L("at_s3s")(N0(S.avg52)))}${rk ? `<div class="card"><b>#${rk}</b><span>${esc(rkLine)}${info(L("at_rank_def"), rkLine)}</span></div>` : ""}</div>
     <section class="card att-fig" aria-labelledby="att-ch"><div class="att-fig-h"><h2 id="att-ch">${esc(L("at_ch"))}</h2>
-      <div class="att-ctl" role="group" aria-label="${esc(L("at_ctl"))}">${btn("range", "2y", L("at_r2"))}${btn("range", "5y", L("at_r5"))}${btn("range", "all", L("at_rall"))}<span class="att-sep"></span>${btn("log", "false", L("at_lin"))}${btn("log", "true", L("at_log"))}</div></div>
+      <div class="att-ctl" role="group" aria-label="${esc(L("at_ctl"))}"><span class="att-g">${btn("range", "2y", L("at_r2"))}${btn("range", "5y", L("at_r5"))}${btn("range", "all", L("at_rall"))}</span><span class="att-sep"></span><span class="att-g">${btn("log", "false", L("at_lin"))}${btn("log", "true", L("at_log"))}</span></div></div>
       <p class="att-key">${[["en", "at_en"], ["zh", "at_zh"], ["other", "at_other"]].map(([k, t]) => `<span><i style="background:${ATT_C[k]}"></i>${esc(L(t))}</span>`).join("")}<span><i class="att-k-flag"></i>${esc(L("at_k_flag"))}${info(L("at_ch_note")(R.peak_ratio, N0(R.peak_min)), L("at_k_flag"))}</span><span><i class="att-k-dot"></i>${esc(L("at_mark"))}</span>${A.days_in_last < 7 ? `<span><i class="att-k-run"></i>${esc(L("at_run")(A.days_in_last))}</span>` : ""}</p>
       <div class="att-chart" id="att-chart">${attChart(pick(), eps, false)}<div class="att-tip" id="att-tip" hidden></div></div>
       <div class="fig-f att-f"><span class="row-btns"><button type="button" class="btn sm" data-att-dl="svg">${ICON_DL}SVG</button><button type="button" class="btn sm" data-att-dl="png">${ICON_DL}PNG</button></span>${WM()}</div></section>
@@ -2973,7 +2981,7 @@ function initErrors() {
 function renderMilestones() {
   chrome("milestones");
   put("app", () => `<div class="page ms">
-    <section class="issue"><span class="eyebrow">${esc(L("ng_timeline"))}</span><h1>${esc(L("tl_h"))}</h1><p class="lede">${esc(L("ms_lede"))}</p></section>
+    <section class="issue"><span class="eyebrow">${esc(L("ng_timeline"))}</span><h1>${esc(L("tl_h"))}</h1><p class="lede" data-desc>${esc(L("ms_lede"))}</p></section>
     ${cumHTML()}${runHTML()}${monthsHTML()}${sinceHTML()}
     <p><a href="${href("")}#chains">${esc(L("of_tbl"))} →</a></p></div>`);
   if (PRE) return;
@@ -3006,7 +3014,7 @@ function renderDesigners() {
   const groups = [];
   for (const a of rest) { const g = groups[groups.length - 1]; if (g && g.k === a.step) g.a.push(a); else groups.push({ k: a.step, a: [a] }); }
   put("app", () => `<div class="page"><section class="how dz"><article class="prose wide">
-    <span class="eyebrow">${esc(L("nav_designers"))}</span><h1>${esc(L("dz_title"))}</h1><p class="lede">${esc(L("dz_lede"))}</p>
+    <span class="eyebrow">${esc(L("nav_designers"))}</span><h1>${esc(L("dz_title"))}</h1><p class="lede" data-desc>${esc(L("dz_lede"))}</p>
     <form class="dzq" id="dzq" role="search"><label for="dzq-i">${esc(L("dz_q_l"))}</label><span class="search">${ICON_SEARCH}<input id="dzq-i" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(L("dz_q_ph"))}"></span><button type="submit" class="btn primary">${esc(L("dz_q_go"))}</button></form>
     <div class="dz-res" id="dz-res" role="status" aria-live="polite"></div>
     <p class="dz-counts"><b>${esc(L("dz_counts")(P.counts))}</b>${lang === "zh" ? "" : " "}${info(L("dz_note"), L("dz_title"))}</p>
@@ -3102,7 +3110,7 @@ function renderOfficial() {
   const tm = termer();
   /* 1. the one-line conclusion: NIST's 2030 and 2035 dates, quoted */
   const NI = TL.nist;
-  const hero = `<section class="card of-hero" aria-labelledby="of-h1"><p class="of-big" id="of-hero">${esc(L("of_hero"))}</p>
+  const hero = `<section class="card of-hero" aria-labelledby="of-h1"><p class="of-big" id="of-hero" data-desc>${esc(L("of_hero"))}</p>
     ${NI ? `<p class="of-src"><a href="${esc(NI.url)}" target="_blank" rel="noopener">${esc(L("of_hero_src")(fmtDate(NI.date)))} ↗</a></p>
     <blockquote class="of-q" lang="en"><span class="note-small" lang="${lang}">${esc(L("of_quote"))}</span>“${esc(NI.quote)}”</blockquote>` : ""}</section>`;
   /* 2. the deadline ladder: one row per country or region on 2024-2035 (rows and nodes come ready from build_site.py) */
@@ -3329,7 +3337,7 @@ function renderArchive() {
   const cards = a.files.filter((n) => n.startsWith("cards/"));
   const nm = (id) => { const x = D.names[id]; return x ? (lang === "zh" && x.zh ? x.zh : x.en) : id; };
   put("app", () => `<div class="page"><article class="prose arch">
-    <span class="eyebrow mono">v${esc(v)}</span><h1>${esc(L("arch_h")("v" + v))}</h1><p class="lede">${esc(L("arch_lede")(fmtDate(a.date)))}</p>
+    <span class="eyebrow mono">v${esc(v)}</span><h1>${esc(L("arch_h")("v" + v))}</h1><p class="lede" data-desc>${esc(L("arch_lede")(fmtDate(a.date)))}</p>
     <h2>${esc(L("arch_charts"))}</h2>
     ${charts.map((n) => `<section class="arch-i" id="${n}"><h3 class="mono">v${esc(v)}-${esc(n)}</h3>${orig(href(FIG_PAGE[D.figs[n]] || "") + "#" + D.figs[n])}
       <img src="${dir}${n}${sfx}.png"${dim(n)} alt="v${esc(v)}-${esc(n)}" loading="lazy"><p class="dli">${ICON_DL}${dl(n)}</p></section>`).join("")}
@@ -3343,7 +3351,7 @@ function renderArchive() {
 function renderVerify() {
   chrome("verify");
   put("app", () => `<div class="page"><article class="prose vf">
-    <h1>${esc(L("vf_title"))}</h1><p class="lede">${esc(L("vf_p"))}</p>
+    <h1>${esc(L("vf_title"))}</h1><p class="lede" data-desc>${esc(L("vf_p"))}</p>
     <form class="vf-f" id="vf-f" novalidate><label for="vf-q">${esc(L("vf_label"))}</label><div class="vf-r"><input id="vf-q" class="mono" type="text" autocomplete="off" spellcheck="false" placeholder="v${esc(D.release.data_version)}-C03">
       <button class="btn primary" type="submit">${esc(L("vf_go"))}</button></div><p class="vf-m" id="vf-m" role="alert" hidden></p></form>
     <h2>${esc(L("vf_list"))}</h2><ul>${D.archs.slice().reverse().map((x) => `<li><a class="mono" href="${href(`v/${x.v}/`)}">v${esc(x.v)}</a> · ${esc(fmtDate(x.date))}</li>`).join("")}</ul>
