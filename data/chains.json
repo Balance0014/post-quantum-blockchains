@@ -4188,8 +4188,8 @@
    "network": {
     "probe": null,
     "no_probe_reason": {
-     "en": "No public block API found; scan.cellframe.net timed out on 2026-11-27.",
-     "zh": "没有找到公开的出块接口；2026-11-27 访问 scan.cellframe.net 超时。"
+     "en": "No block API is read automatically yet.",
+     "zh": "暂未自动读取出块数据。"
     },
     "block_interval_s": null,
     "block_interval_source": null
