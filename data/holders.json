@@ -426,11 +426,11 @@
    "zh": "Core 链和 Dash Platform 在协议层都还没有抗量子选项。"
   },
   "signal": {
-   "en": "Pull request #6354 being merged and protocol version 16 reaching the Dash Platform testnet; the Core chain would need a separate DIP.",
-   "zh": "拉取请求 #6354 合并、协议版本 16 上到 Dash Platform 测试网；Core 链还需要另提 DIP。"
+   "en": "Pull request #6354, merged into v5.2-dev on 2026-12-02, reaching the Dash Platform testnet with protocol version 16; the Core chain would need a separate DIP.",
+   "zh": "拉取请求 #6354 已于 2026-12-02 合并进 v5.2-dev，下一步是随协议版本 16 上到 Dash Platform 测试网；Core 链还需要另提 DIP。"
   },
   "action": {
-   "en": "There is no post-quantum step to take now; the open pull request covers Dash Platform identities only, not DASH in Core-chain addresses.",
+   "en": "There is no post-quantum step to take now; the merged pull request covers Dash Platform identities only, not DASH in Core-chain addresses.",
    "zh": "现在没有需要采取的抗量子步骤；该拉取请求只涉及 Platform 身份，Core 链地址里的 DASH 不在范围内。"
   }
  },
