@@ -20,7 +20,8 @@ test.describe('Share this page', () => {
     test(`/${p}: one "Share this page" button by the title; platforms first, then the canonical link`, async ({ page, u, lang }) => {
       await page.goto(u(p));
       const canon = await page.locator('link[rel="canonical"]').getAttribute('href');
-      const b = page.locator(p.startsWith('chains/') ? '.dhead .share-b' : 'h1 + .pg-share .share-b');
+      // the home head (12-03) is question, coin search, answer, then Share, all in .hero; other pages put Share right under the h1
+      const b = page.locator(p.startsWith('chains/') ? '.dhead .share-b' : p === '' ? '.hero > .pg-share .share-b' : 'h1 + .pg-share .share-b');
       await expect(b).toHaveCount(1);
       await expect(b).toHaveText(lang === 'zh' ? '分享这一页' : 'Share this page');
       await b.click();
