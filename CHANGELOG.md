@@ -2,6 +2,21 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.3 — December 3, 2026
+
+**In short**
+- Share menus hold the link, the citation, the data and the embed code; the share card preview and image downloads are gone. Links pasted into X still show the chain's card.
+- Warning labels such as "old parameters broken" appear only in the table and on chain pages, never on overview cards, lists or share cards. The home page's native-chain card shows its eight chains two per row again.
+- The home page's two charts each take a full row, and the by-year chart is now one bar per year with the running total, its chains listed under the chart by year.
+- Raqcoin's timeline follows its own upgrade: the mainnet fork at block 267120 on 1 February 2023 is a milestone, the 2022 attack on its older parameters is part of that entry, and its note tells holders what to do with coins on addresses made before the fork.
+
+**Details**
+- Share menu: "Share card", "Download image" and "Other formats" are removed from every chart and chain page. The images stay in `archive/v/<version>/` for `/verify/` and for link previews (`og:image`); the attention chart's own downloads are unchanged.
+- Warning labels: the home page drops the label on Raqcoin in the native-chain card and the "Worth a closer look" card; its three views (old parameters broken, own construction, project's own statement) stay in the table's View filter, and the questions section now has four cards. A test fails if an overview place on the home, X, attention, milestones, notes or changes page, or a share card, shows a warning label.
+- Charts: a test fails if, at desktop width, blocks side by side in one row differ in natural height by more than 1.5 times and 200 px.
+- Raqcoin: the fork milestone is dated by block 267120's timestamp on the RAQ-ABC explorer (2023-02-01 07:09:23 UTC) and cites the abcmint v0.0.1.9 readme that names the fork height. The 2022 Kannwischer and Panny milestone and the 2026-01-22 code snapshot are no longer separate entries; their sources are listed with the chain. The latest step is the fork, not the last commit to a repository.
+- Archive: `archive/v/0.7.3/` holds this version's charts and share cards; earlier versions stay as published.
+
 ## 0.7.2 — December 3, 2026
 
 **In short**

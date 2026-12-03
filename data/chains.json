@@ -3036,13 +3036,13 @@
     "zh": "每个地址都用 Rainbow 或 UOV 密钥签名。"
    },
    "note": {
-    "en": "Keys made before fork height 267120 use the legacy parameter set Rainbow(16,32,32,32), broken in 2022 by Beullens' attack, which runs on classical computers, not quantum ones; Kannwischer and Panny used it to recover the private key of a legacy ABCMint address. The public node code still verifies signatures from those keys. NIST's UOV candidate parameters are not the parameters Raqcoin deploys.",
-    "zh": "分叉高度 267120 之前生成的密钥用旧参数组 Rainbow（16,32,32,32）。这组参数 2022 年被 Beullens 的攻击攻破，该攻击在经典计算机上运行，不是量子攻击；Kannwischer 与 Panny 用它恢复出一个旧版 ABCMint 地址的私钥。公开的节点代码仍验证这些旧密钥的签名。NIST 的 UOV 候选参数并非 Raqcoin 的实际部署参数。"
+    "en": "Keys made before the fork at block 267120 (1 February 2023) use the older parameter set Rainbow(16,32,32,32), which was broken in 2022. If your coins are on an address made before the fork, move them to an address with a new key: the node still verifies signatures from the older keys, so the coins can be moved. NIST's UOV candidate parameters are not the parameters Raqcoin deploys.",
+    "zh": "分叉高度 267120（2023 年 2 月 1 日）之前生成的密钥用旧参数组 Rainbow（16,32,32,32），这组参数 2022 年已被攻破。币如果在分叉前生成的地址上，建议转到用新密钥生成的地址：节点仍能验证旧密钥的签名，所以这些币转得出来。NIST 的 UOV 候选参数并非 Raqcoin 的实际部署参数。"
    },
    "latest_step": {
-    "date": "2026-01-22",
-    "text": "Last commit to the community client repository. The original repository last changed 2025-10-13.",
-    "zh": "社区客户端代码库的最后一次提交。原始代码库最后一次改动在 2025-10-13。"
+    "date": "2023-02-01",
+    "text": "Mainnet forked at block 267120 and enabled a new parameter set; new keys default to configuration 274.",
+    "zh": "主网在高度 267120 分叉，启用新参数组，新密钥默认用配置 274。"
    },
    "milestones": [
     {
@@ -3055,28 +3055,13 @@
      "verified": true
     },
     {
-     "date": "2022-07-07",
-     "type": "thirdparty",
+     "date": "2023-02-01",
+     "type": "mainnet",
      "grade": "primary",
-     "name": "Kannwischer and Panny forge a signature for a legacy ABCMint address by recovering its Rainbow(16,32,32,32) private key with Beullens' attack.",
-     "zh": "Kannwischer 与 Panny 用 Beullens 的攻击方法恢复出一个旧版 ABCMint 地址的 Rainbow（16,32,32,32） 私钥，并伪造了签名。",
-     "source_url": "https://github.com/mkannwischer/breaking-abc/blob/9bab731ed77727ff1c0b5663b0f89269df25460b/README.md",
-     "verified": true,
-     "progress": false
-    },
-    {
-     "date": "2026-01-22",
-     "type": "code",
-     "grade": "primary",
-     "name": "The public node code (RAQ-coin/Raqcoin main at 160790d5): from fork height 267120 the newer configurations are allowed, and new keys default to configuration 274. Signatures from keys made with the legacy configuration 0, Rainbow(16,32,32,32), are still verified at any block height, so coins on those older keys can move.",
-     "zh": "公开的节点代码（RAQ-coin/Raqcoin main 分支 160790d5）：从分叉高度 267120 起放行新配置，新密钥默认用配置 274。用旧配置 0，即 Rainbow（16,32,32,32）生成的旧密钥，其签名在任何区块高度都仍能验证，旧密钥上的币才转得出来。",
-     "status": {
-      "en": "Old-key signatures still verified",
-      "zh": "旧密钥签名仍可验证"
-     },
-     "source_url": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/key.cpp#L110-L133",
-     "verified": true,
-     "progress": false
+     "name": "Mainnet forks at block 267120 and enables a new parameter set; new keys default to configuration 274 (RAINBOW16_72_8_48). The older set, Rainbow(16,32,32,32), had been broken in 2022, when Kannwischer and Panny recovered the private key of a legacy ABCMint address.",
+     "zh": "主网在高度 267120 分叉，启用新参数组，新密钥默认用配置 274（RAINBOW16_72_8_48）。旧参数组 Rainbow（16,32,32,32）已在 2022 年被攻破：Kannwischer 与 Panny 恢复出一个旧版 ABCMint 地址的私钥。",
+     "source_url": "https://github.com/abcmint/abcmint/blob/10a7c34e766bdca411525d5d44025e846379a2d5/release/v0.0.1.9/readme.txt",
+     "verified": true
     }
    ],
    "unverified": [],
@@ -3103,7 +3088,7 @@
      "abcmint/abcmint"
     ]
    },
-   "last_reviewed": "2026-11-27",
+   "last_reviewed": "2026-12-03",
    "migration": {
     "value": "native",
     "en": "No classical-key coins: addresses have signed with Rainbow since the 2018 genesis.",
@@ -3149,7 +3134,21 @@
      "en": "Old parameters broken",
      "zh": "旧参数已被攻破"
     }
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "Block 267120 on the RAQ-ABC explorer (mined 2023-02-01 07:09:23 UTC)",
+     "url": "https://api.abcscan.io/api/abc/v1/web/blockinfo?blocknum=267120"
+    },
+    {
+     "label": "key.cpp at 160790d5: newer configurations from block 267120, configuration 274 by default, legacy keys still verified",
+     "url": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/key.cpp#L110-L133"
+    },
+    {
+     "label": "Kannwischer and Panny, breaking-abc (2022)",
+     "url": "https://github.com/mkannwischer/breaking-abc/blob/9bab731ed77727ff1c0b5663b0f89269df25460b/README.md"
+    }
+   ]
   },
   {
    "id": "mochimo",
