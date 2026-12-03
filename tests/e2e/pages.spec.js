@@ -703,3 +703,132 @@ test.describe('Side-by-side blocks', () => {
     });
   }
 });
+
+// Rule B: a chain's timeline is its key events, oldest first, by the day each happened; our own checks are not rows
+test.describe('Chain timelines', () => {
+  const IDS = ['bitcoin', 'ethereum', 'solana', 'raqcoin', 'near', 'qrl', 'monero', 'kaspa', 'tron', 'dash'];
+  const day = (s) => { const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(s || ''); return m ? `${m[1]}-${m[2]}-${m[3] || '15'}` : null; };
+  test('Rows run oldest to newest, dateless rows sit in their own list at the end, and no row is one of our checks', async ({ page, u, request }) => {
+    const all = await (await request.get('data/chains.json')).json();
+    for (const id of IDS) {
+      const ms = ((all.chains || all).find((c) => c.id === id) || {}).milestones || [];
+      await page.goto(u(`chains/${id}/`));
+      const rows = page.locator('#d-prog .tlbox > ol.timeline > li.tl');
+      const texts = await rows.locator('.txt').allTextContents();
+      for (const t of texts) expect(t, `${id}: a check is not an event`).not.toMatch(/\bchecked \d|network check|chain data check|核对于 \d/i);
+      const dates = ms.filter((m) => m.verified !== false && m.date).map((m) => day(m.date));
+      expect(dates, `${id}: dates in the data run oldest to newest`).toEqual([...dates].sort());
+      // dated rows are all in the main list, in data order; a dateless row is never above a dated one
+      expect(await rows.count(), id).toBe(dates.length);
+      await expect(page.locator('#d-prog .tlbox > ol.timeline .when.nd'), id).toHaveCount(0);
+      const nd = ms.filter((m) => m.verified !== false && !m.date).length;
+      await expect(page.locator('#d-prog .tl-nd li.tl'), id).toHaveCount(nd);
+      await expect(page.locator('#d-prog .tl', { hasText: /Closed without merge|未合并即关闭/ }), id).toHaveCount(0);
+    }
+  });
+
+  test('At most six rows show at first; the rest open with one button and fold again', async ({ page, u }) => {
+    await page.goto(u('chains/bitcoin/'));
+    const rows = page.locator('#d-prog .tlbox > ol.timeline > li.tl');
+    const n = await rows.count();
+    test.skip(n <= 6, 'needs a chain with more than six rows');
+    await expect(page.locator('#d-prog .tlbox > ol.timeline > li.tl:visible')).toHaveCount(6);
+    const b = page.locator('#d-prog .tl-more button');
+    await b.click();
+    await expect(page.locator('#d-prog .tlbox > ol.timeline > li.tl:visible')).toHaveCount(n);
+    await b.click();
+    await expect(page.locator('#d-prog .tlbox > ol.timeline > li.tl:visible')).toHaveCount(6);
+  });
+
+  test('The latest event is named by the timeline title; no 90-day block; posts on X come after the timeline', async ({ page, u }) => {
+    for (const id of ['bitcoin', 'raqcoin', 'ethereum']) {
+      await page.goto(u(`chains/${id}/`));
+      await expect(page.locator('#d-prog .section-h .note-small'), id).toHaveText(/^(Latest: |最近：)/);
+      await expect(page.locator('#d-prog'), id).not.toContainText(/in the last 90 days|近 90 天已录入/);
+      const order = await page.locator('#d-prog').evaluate((s) => { const t = s.querySelector('.tlbox, .tl-nothing'), x = s.querySelector('.xtalk');
+        return !t || !x || !!(t.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING); });
+      expect(order, `${id}: X block after the timeline`).toBe(true);
+    }
+  });
+
+  test('A row has one type label; a status that repeats it is not written', async ({ page, u }) => {
+    for (const id of ['bitcoin', 'ethereum', 'raqcoin']) {
+      await page.goto(u(`chains/${id}/`));
+      const bad = await page.locator('#d-prog li.tl').evaluateAll((ls) => ls.filter((li) => li.querySelectorAll('.ttag').length !== 1
+        || /^(Status|状态)[:：]\s*(Merged|Released|Live|Running|Testnet|Published|Live on mainnet|Live on testnet|Public)\s*(·|$)/i.test((li.querySelector('.l2') || {}).textContent || '')).map((li) => li.textContent.slice(0, 80)));
+      expect(bad, id).toEqual([]);
+    }
+  });
+});
+
+// Rule H: one date style a page; one "Last checked" on a chain page
+test.describe('Dates', () => {
+  const PAGES = ['', 'chains/bitcoin/', 'chains/raqcoin/', 'chains/cardano/', 'method/', 'official/', 'designers/', 'x/', 'edge-cases/', 'notes/', 'use/', 'attention/', 'milestones/', 'changes/', 'about/'];
+  test('English pages write days as "27 Nov 2026"; Chinese pages as 2026-11-27, never as 年月日', async ({ page, u, lang }) => {
+    for (const p of PAGES) {
+      const r = await page.goto(u(p));
+      if (r.status() !== 200) continue;
+      const text = await page.locator('main').evaluate((m) => { const c = m.cloneNode(true);
+        c.querySelectorAll('code, pre, blockquote, textarea, script, style, [hidden]').forEach((e) => e.remove()); return c.textContent; });
+      const re = lang === 'zh' ? /\d{4} ?年 ?\d{1,2} ?月 ?\d{1,2} ?日/ : /\b\d{4}-\d{2}-\d{2}\b/;
+      expect(text.match(re), `${p || 'home'}: ${(text.match(new RegExp(`.{0,40}${re.source}.{0,20}`)) || [''])[0]}`).toBeNull();
+    }
+  });
+  test('A chain page shows one "Last checked", whose ⓘ lists each part\'s own date', async ({ page, u }) => {
+    await page.goto(u('chains/bitcoin/'));
+    await expect(page.locator('main')).not.toContainText(/Network data checked|网络数据核对于|Sources checked|出处核对于/);
+    await expect(page.locator('.dhead .meta').getByText(/^(Last checked|最近核对)$/)).toHaveCount(1);
+  });
+});
+
+// Rule I: a skip link, and text contrast on the chain-page timeline and the home table
+test.describe('Accessibility', () => {
+  test('The first Tab shows "Skip to content", which moves focus to the content', async ({ page, u, phone }) => {
+    test.skip(phone, 'keyboard');
+    await page.goto(u('chains/bitcoin/'));
+    await page.keyboard.press('Tab');
+    const s = page.locator('a.skip');
+    await expect(s).toBeFocused();
+    await expect(s).toBeInViewport();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('main#main')).toBeFocused();
+  });
+
+  const settle = (page) => page.evaluate(() => Promise.race([Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))), new Promise((r) => setTimeout(r, 3000))]));
+  const contrast = (sel) => (els) => {
+    /* computed colours come as rgb()/rgba() (0–255) or, from color-mix(), as color(srgb r g b / a) (0–1) */
+    const rgb = (c) => { const k = c.startsWith('color(') ? 255 : 1, m = c.replace(/^color\(srgb/, '').match(/[\d.]+/g).map(Number);
+      return { r: m[0] * k, g: m[1] * k, b: m[2] * k, a: m.length > 3 ? m[3] : 1 }; };
+    const lum = ({ r, g, b }) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+    const bgOf = (e) => { for (let n = e; n; n = n.parentElement) { const c = rgb(getComputedStyle(n).backgroundColor); if (c.a > 0.5) return c; } return rgb(getComputedStyle(document.body).backgroundColor); };
+    const out = [];
+    for (const e of els) {
+      if (!e.textContent.trim() || !e.getClientRects().length) continue;
+      const cs = getComputedStyle(e); let op = 1; for (let n = e; n; n = n.parentElement) op *= +getComputedStyle(n).opacity;
+      const fg = rgb(cs.color), bg = bgOf(e), a = fg.a * op;
+      const mix = { r: fg.r * a + bg.r * (1 - a), g: fg.g * a + bg.g * (1 - a), b: fg.b * a + bg.b * (1 - a) };
+      const [L1, L2] = [lum(mix), lum(bg)].sort((x, y) => y - x), ratio = (L1 + 0.05) / (L2 + 0.05);
+      const size = parseFloat(cs.fontSize), large = size >= 24 || (size >= 18.66 && +cs.fontWeight >= 700);
+      if (ratio < (large ? 3 : 4.5)) out.push(`${e.className || e.tagName} "${e.textContent.trim().slice(0, 30)}" ${ratio.toFixed(2)}`);
+    }
+    return out;
+  };
+  for (const theme of ['dark', 'light']) {
+    test(`Text on the chain-page timeline and in the home table reaches 4.5:1 (${theme})`, async ({ page, u, phone }) => {
+      for (const p of ['chains/bitcoin/', 'chains/raqcoin/', 'chains/near/']) {
+        await page.goto(u(p));
+        await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
+        await settle(page);
+        if (await page.locator('#d-prog .tl-more button').count()) await page.locator('#d-prog .tl-more button').click();
+        const bad = await page.locator('#d-prog li.tl .ttag, #d-prog li.tl .nptag, #d-prog li.tl .txt, #d-prog li.tl .when, #d-prog li.tl .l2, #d-prog .section-h .note-small').evaluateAll(contrast());
+        expect(bad, p).toEqual([]);
+      }
+      await page.goto(u(''));
+      await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
+      await page.locator('#tbody').scrollIntoViewIfNeeded();
+      await settle(page);
+      const bad = await page.locator('#tbody tr:nth-child(-n+40) td :is(span, a, b, small, button, div):not(svg *), #tbody tr:nth-child(-n+40) td').evaluateAll(contrast());
+      expect(bad, 'home table').toEqual([]);
+    });
+  }
+});

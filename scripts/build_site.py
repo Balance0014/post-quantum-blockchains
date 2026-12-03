@@ -354,7 +354,7 @@ KIND_ZH = {
 }
 
 TEXT = {
-    'en': {'brand': 'Post-Quantum Blockchains', 'title_tail': ' · Post-Quantum Blockchains', 'other_lang': '中文', 'other_lang_label': '切换到中文', 'gh': 'Data on GitHub', 'check': 'Check a coin', 'menu': 'Menu', 'theme': 'Switch to light mode', 'og_locale': 'en_US',
+    'en': {'brand': 'Post-Quantum Blockchains', 'title_tail': ' · Post-Quantum Blockchains', 'other_lang': '中文', 'other_lang_label': '切换到中文', 'skip': 'Skip to content', 'gh': 'Data on GitHub', 'check': 'Check a coin', 'menu': 'Menu', 'theme': 'Switch to light mode', 'og_locale': 'en_US',
            'home_title': 'Post-Quantum Blockchains: which chains are quantum-resistant today',
            'home_desc': 'Is Bitcoin quantum-resistant? A source-checked tracker of post-quantum signatures on the chains that need upgrading, including those in the CoinGecko top 200, and on chains built post-quantum: {n} chains listed, each rated 0 to 5, with network data checked every week.',
            'chain_title': 'Is {name}{sp}quantum-resistant? Post-quantum status, sources and date',
@@ -384,7 +384,7 @@ TEXT = {
            'ms_title_t': 'When post-quantum signatures reached mainnet: milestone timeline · Post-Quantum Blockchains',
            'dz_title_t': 'Who designed the post-quantum signature schemes · Post-Quantum Blockchains',
            'of_title_t': 'Government post-quantum deadlines · Post-Quantum Blockchains'},
-    'zh': {'brand': '抗量子区块链进度表', 'title_tail': ' · 抗量子区块链进度表', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'gh': '数据在 GitHub', 'check': '查一个币', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
+    'zh': {'brand': '抗量子区块链进度表', 'title_tail': ' · 抗量子区块链进度表', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'check': '查一个币', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
            'home_title': '抗量子区块链进度表：哪些链主网已有抗量子签名',
            'home_desc': '比特币能抗量子吗？逐条核对出处的抗量子进度表，覆盖需要升级的链（含 CoinGecko 前 200 里的）和原生抗量子链，收录 {n} 条，每条评 0 到 5 档；网络数据每周巡查，出处每月重核。',
            'chain_title': '{name}{sp}能抗量子吗？抗量子进展、出处和核对日期',
@@ -677,6 +677,8 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'timeline': [{'date': m.get('date'), 'type': m['type'], 'grade': m.get('grade', 'primary'), 'en': m['name'], 'zh': m.get('zh'),
                       'status': m.get('status'), 'url': m.get('source_url'), 'checked': bool(m.get('checked')), 'np': m.get('progress') is False}
                      for m in c.get('milestones', []) if m.get('verified', True)],
+        'closed': [{'date': x.get('date'), 'en': x['name'], 'zh': x.get('zh'), 'url': x.get('url')} for x in c.get('closed_unmerged') or []],
+        'nothing': c.get('nothing_public'), 'tool': c.get('pq_tool'),
         'unverified': c.get('unverified', []),
         'sources': srcs,
         'flags': evidence_flags(c, schemes(c), block, xchk, rank),
@@ -2018,7 +2020,7 @@ def main():
             'canonical': ORIGIN + path_for(lang, rel), 'url_en': ORIGIN + path_for('en', rel), 'url_zh': ORIGIN + path_for('zh', rel),
             'brand': esc(t['brand']), 'og_locale': t['og_locale'], 'base': base, 'v': version, 'home': path_for(lang, ''),
             'alt': d['alt'], 'alt_lang': 'zh-Hans' if other == 'zh' else 'en', 'other_lang': t['other_lang'],
-            'other_lang_label': t['other_lang_label'], 'repo': REPO, 'gh': esc(t['gh']), 'check': esc(t['check']), 'menu': esc(t['menu']),
+            'other_lang_label': t['other_lang_label'], 'skip': esc(t['skip']), 'repo': REPO, 'gh': esc(t['gh']), 'check': esc(t['check']), 'menu': esc(t['menu']),
             'logo': LOGO_SVG, 'theme_label': esc(t['theme']),
             'feed': ORIGIN + path_for(lang, 'changes/') + 'feed.xml', 'feed_title': esc(t['feed_title']),
             'nav': r['nav'], 'mnav': r['mnav'], 'app': r['app'], 'foot': r['foot'], 'asof': r['asof'], 'data': script_json(d),
@@ -2031,7 +2033,7 @@ def main():
         # the first screen's rules are inlined; the full stylesheet loads without blocking the first paint
         fill['css'] = '\x00css\x00'
         page = re.sub(r'\{\{(\w+)\}\}', lambda m: str(fill[m.group(1)]), page_tpl)
-        crit = critical_css(css_text, page[page.index('<body>'):page.index('<main>') + 6] + r['app'][:CRITICAL_CHARS])
+        crit = critical_css(css_text, page[page.index('<body>'):page.index('<main id="main" tabindex="-1">') + 30] + r['app'][:CRITICAL_CHARS])
         sheet = f'{base}assets/style.css?v={version}'
         css = (f'<style>{crit}</style><link rel="preload" href="{sheet}" as="style" onload="this.onload=null;this.rel=\'stylesheet\'">'
                f'<noscript><link rel="stylesheet" href="{sheet}"></noscript>')

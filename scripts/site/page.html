@@ -39,6 +39,7 @@
 {{jsonld}}
 </head>
 <body>
+<a class="skip" href="#main">{{skip}}</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="{{home}}">{{logo}}<span class="bn">{{brand}}</span></a>
   <nav class="main" id="nav" aria-label="{{menu}}">{{nav}}</nav>
@@ -51,7 +52,7 @@
       <div class="menu-pop"><nav id="mnav" aria-label="{{menu}}">{{mnav}}</nav><a href="{{repo}}" target="_blank" rel="noopener">{{gh}} ↗</a></div></details>
   </div>
 </div></header>
-<main><div class="wrap" id="app">{{app}}</div></main>
+<main id="main" tabindex="-1"><div class="wrap" id="app">{{app}}</div></main>
 <footer class="site"><div class="wrap" id="foot">{{foot}}</div></footer>
 <div id="pop" role="tooltip" hidden></div>
 <script>window.PQ={{data}};</script>
