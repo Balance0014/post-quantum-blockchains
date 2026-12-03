@@ -522,14 +522,17 @@ table.ledger{width:100%;border-collapse:separate;border-spacing:0;font-size:var(
 .box{padding:var(--sp-5);display:grid;gap:var(--sp-3);align-content:start}
 .box h3{font-size:var(--t-base)}
 .box p{font-size:var(--t-md);color:var(--ink-2)}
-.files{display:grid;gap:6px}
+/* F8: the download list in two columns on wide screens */
+.files{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){.files{grid-template-columns:minmax(0,1fr)}}
 .file{display:grid;gap:2px;padding:var(--sp-2) var(--sp-3);border:1px solid var(--line);border-radius:var(--r-md);text-decoration:none;color:var(--ink);transition:border-color var(--ease),background var(--ease)}
 .file:hover{border-color:var(--ink-3);background:var(--sunk)}
 .file .fn{font-size:var(--t-sm);font-weight:600;color:var(--accent-ink)}
 .file .fs{font-size:var(--t-xs);color:var(--ink-3)}
 code.cite{display:block;padding:10px var(--sp-3);border-radius:var(--r-md);background:var(--sunk);border:1px solid var(--line);font:var(--t-xs)/1.6 var(--f-mono);white-space:normal;overflow-wrap:anywhere}
 .box .row{display:flex;gap:var(--sp-3);align-items:center;flex-wrap:wrap;font-size:var(--t-md)}
-.contacts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--sp-3)}
+/* F7: the contact cards keep to the text column (684 px), three to a row */
+.contacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);max-width:684px}
 .ct{display:grid;gap:var(--sp-1);padding:var(--sp-4) var(--sp-5);text-decoration:none;color:var(--ink);transition:border-color var(--ease),box-shadow var(--ease)}
 .ct:hover{border-color:var(--line-2);box-shadow:var(--sh-2)}
 .ct b{font-size:var(--t-base)}
@@ -884,21 +887,23 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 .am:hover,.am:focus-visible{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ssc);outline:none;transform:translateY(-1px)}
 @media (max-width:640px){.am-r{grid-template-columns:minmax(0,1fr);gap:6px}}
 /* cumulative step labels */
-.cum .sl{position:absolute;transform:translate(calc(-100% - 8px),50%);font-size:11px;line-height:1.2;color:var(--ink-2);white-space:nowrap;pointer-events:none;background:color-mix(in srgb,var(--surface) 80%,transparent);padding:0 2px;border-radius:3px}
+/* F4: a step's label sits left of its dot with its baseline at the dot, clear of the lower step line */
+.cum .sl{position:absolute;transform:translate(calc(-100% - 8px),-1px);font-size:11px;line-height:1.2;color:var(--ink-2);white-space:nowrap;pointer-events:none;background:color-mix(in srgb,var(--surface) 80%,transparent);padding:0 2px;border-radius:3px}
 @media (max-width:640px){.cum .sl{font-size:10px}}
 /* how long on mainnet */
 .run{display:grid;gap:3px}
-.rr{display:grid;grid-template-columns:150px minmax(0,1fr);gap:var(--sp-3);align-items:center;text-decoration:none;color:var(--ink);border-radius:var(--r-sm);padding:2px 0;transition:background var(--ease)}
+.rr{display:grid;grid-template-columns:150px 76px minmax(0,1fr);gap:var(--sp-3);align-items:center;text-decoration:none;color:var(--ink);border-radius:var(--r-sm);padding:2px 0;transition:background var(--ease)}
 .rr:not(.ax):hover,.rr:focus-visible{background:var(--sunk);outline:none}
 .rn{font-size:var(--t-sm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
 .rt{position:relative;height:16px}
 .rb{position:absolute;top:3px;bottom:3px;right:0;border-radius:3px;background:var(--sc);transform-origin:right center}
 .rb.s4{box-shadow:inset 0 0 0 1px var(--s5)}
-.rl{position:absolute;top:50%;transform:translate(calc(-100% - 6px),-50%);font:11px/1 var(--f-mono);color:var(--ink-3);white-space:nowrap}
-.rl.in{transform:translate(6px,-50%);color:var(--surface)}
+.rl{font:11px/1 var(--f-mono);color:var(--ink-3);white-space:nowrap;text-align:right}
+.run:not(.all) .rr.x{display:none}
+.run-more{margin-top:var(--sp-2)}
 .rr.ax .rt{height:18px;font:11px/1 var(--f-mono);color:var(--ink-3)}
 .rr.ax .xax span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap}
-@media (max-width:640px){.rr{grid-template-columns:96px minmax(0,1fr)}.rr.ax .xax span.d2{display:none}}
+@media (max-width:640px){.rr{grid-template-columns:96px 64px minmax(0,1fr)}.rr.ax .xax span.d2{display:none}}
 /* figure header tools (range switch) */
 .fig-t{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2) var(--sp-4);flex-wrap:wrap}
 .mo-note{margin-top:var(--sp-2)}
@@ -1092,7 +1097,7 @@ footer.site{contain-intrinsic-size:auto 540px}
 .kpi{position:relative}
 .kpi > .term.i{position:absolute;top:var(--sp-3);right:var(--sp-3);margin:0}
 /* step labels near the left edge: one name per line, narrow enough to stay inside the card */
-.cum .sl.r{transform:translate(calc(-100% - 6px),50%);white-space:pre;text-align:right}
+.cum .sl.r{transform:translate(calc(-100% - 6px),-1px);white-space:pre;text-align:right}
 /* chain page: the embed code behind one button at the foot */
 .embx > summary{list-style:none;display:inline-flex;align-items:center;gap:var(--sp-2);cursor:pointer;white-space:normal;text-align:left;height:auto;min-height:38px}
 .embx > summary::-webkit-details-marker{display:none}
@@ -1820,3 +1825,9 @@ main:focus{outline:none}
 .fig-h > *,.fig-t > *{min-width:0} /* a long range control scrolls inside the caption instead of widening the page */
 .term:has(> .chip){min-width:0;max-width:100%} /* any chip in its hover wrapper, in any flex row (hero facts too), may shrink to the line */
 .arch-fold>summary{cursor:pointer;margin-block:var(--sp-5) var(--sp-4)}.arch-fold>summary h2{display:inline;margin:0}
+/* F9: each of the first two filter rows fits one line at 1440 (no "5 · Default" alone on a second line); the consensus
+   menu matches the pills' height on wide screens (phones keep 44 px targets) */
+@media (min-width:761px){
+  .frow .fbtn{padding:5px 9px;gap:6px}
+  .frow .fsel{min-height:32px;padding:4px 10px;border-radius:var(--r-full)}
+}

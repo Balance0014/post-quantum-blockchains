@@ -409,6 +409,30 @@ test.describe('Weekly changes page', () => {
 });
 
 test.describe('Reference pages (built once their data file is in data/)', () => {
+  test('Signature designers (F5): each standard lists four names, then Show all opens the rest; every other submission starts folded', async ({ page, u, request }) => {
+    test.skip((await request.get(u('designers/'))).status() !== 200, 'designers page not built');
+    await page.goto(u('designers/'));
+    for (const card of await page.locator('.dz-card').all()) {
+      const n = await card.locator('.authors li:not(.more-n)').count();
+      await expect(card.locator('.authors li:not(.more-n):visible')).toHaveCount(Math.min(n, 4));
+      if (n > 4) { await card.locator('[data-fold]').click(); await expect(card.locator('.authors li:not(.more-n):visible')).toHaveCount(n); }
+    }
+    await expect(page.locator('details.dz-g[open]')).toHaveCount(0);
+    expect(await page.locator('.dz-std').innerText()).not.toContain('404');
+  });
+
+  test('Milestones (F4): the run chart shows its twelve longest first with the length in its own column; Show all opens the rest', async ({ page, u }) => {
+    await page.goto(u('milestones/'));
+    await expect(page.locator('#fig-years')).toHaveCount(0);
+    const fold = page.locator('#fig-run .mf-b[aria-expanded="false"]'); if (await fold.count() && await fold.isVisible()) await fold.click(); // phones show the chart folded
+    const rows = page.locator('#run-rows .rr:not(.ax)');
+    const n = await rows.count();
+    await expect(page.locator('#run-rows .rr:not(.ax):visible')).toHaveCount(Math.min(n, 12));
+    const xs = await page.locator('#run-rows .rr:not(.ax):visible .rl').evaluateAll((ls) => ls.map((l) => Math.round(l.getBoundingClientRect().right)));
+    expect(new Set(xs).size, 'the lengths line up in one column').toBe(1);
+    if (n > 12) { await page.locator('[data-run]').click(); await expect(page.locator('#run-rows .rr:not(.ax):visible')).toHaveCount(n); }
+  });
+
   test('Signature designers: each scheme card lists the chains that use it, each linking to its chain page', async ({ page, u, request }) => {
     const r = await request.get(u('designers/'));
     test.skip(r.status() === 404, 'data/nist-signature-people.json not published yet, so the page is not built');
@@ -416,7 +440,9 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     const use = page.locator('#a-crystals-dilithium .dz-use');
     await expect(use.locator('a').first()).toHaveAttribute('href', /chains\/[a-z0-9-]+\/$/);
     await expect(page.locator('.dz-card .dz-use')).toHaveCount(3);
-    await expect(page.locator('.authors .org').first()).toBeVisible();
+    // affiliations show under the names (the first card's first one is behind Show all since F5)
+    await page.locator('#a-crystals-dilithium [data-fold]').click();
+    await expect(page.locator('#a-crystals-dilithium .authors .org').first()).toBeVisible();
   });
 
   test('Signature designers: a name in the record is found, a name outside it gets the neutral answer', async ({ page, u, request }) => {
@@ -560,8 +586,8 @@ test.describe('Sharing and citing', () => {
 
   test('Every chart (home and milestones) has one Share menu in its head; the menu holds the link, the citation and the data, and no image to download', async ({ page, u, lang, browserName }) => {
     test.skip(browserName === 'webkit', 'WebKit does not let a page read the clipboard back; the popover and its copy button are tested in Chromium and Firefox');
-    // three charts on the home page and four on the milestones page (the by-year chart is on both)
-    for (const [p, n] of [['milestones/', 4], ['', 3]]) {
+    // three charts on the home page and three on the milestones page (the by-year chart is on the home page only since 12-03)
+    for (const [p, n] of [['milestones/', 3], ['', 3]]) {
       await page.goto(u(p));
       // Share is a small button in the card head; the credit line is printed on the archived images, not on the page
       await expect(page.locator('figure.fig .fig-h .share-b')).toHaveCount(n);

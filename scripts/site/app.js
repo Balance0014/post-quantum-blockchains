@@ -185,7 +185,7 @@ const UI = {
     econ_src: (h, d) => `Source: ${h}${d ? ` · checked ${d}` : ""}`,
     dz_title: "Who designed the post-quantum signature schemes",
     dz_lede: "Who designed each post-quantum signature scheme submitted to NIST.",
-    dz_q_l: "Look up a name", dz_q_ph: "A name; accents optional", dz_q_go: "Look up",
+    dz_all: (n) => `Show all ${n}`, dz_q_l: "Look up a name", dz_q_ph: "A name; accents optional", dz_q_go: "Look up",
     dz_found: (n) => n === 1 ? "Found in NIST's signature submissions:" : `${n} people in NIST's signature submissions match:`,
     dz_asked: (q) => `You looked up “${q}”.`,
     dz_none: "Not in NIST's signature submissions.",
@@ -478,7 +478,7 @@ const UI = {
     econ_src: (h, d) => `出处：${h}${d ? ` · 核对于 ${d}` : ""}`,
     dz_title: "抗量子签名算法是谁设计的",
     dz_lede: "向 NIST 提交的每个抗量子签名方案由谁设计。",
-    dz_q_l: "查一个名字", dz_q_ph: "输入名字，可不带重音符号", dz_q_go: "查询",
+    dz_all: (n) => `显示全部 ${n} 位`, dz_q_l: "查一个名字", dz_q_ph: "输入名字，可不带重音符号", dz_q_go: "查询",
     dz_found: (n) => n === 1 ? "在 NIST 的签名算法提交记录里找到：" : `在 NIST 的签名算法提交记录里有 ${n} 人匹配：`,
     dz_asked: (q) => `你查的是：「${q}」`,
     dz_none: "不在 NIST 的签名提交记录里。",
@@ -1695,15 +1695,17 @@ function runHTML() {
   const y0 = +dated[0].since.date.slice(0, 4), yc = +D.checked.slice(0, 4);
   const T0 = Date.UTC(y0, 0, 1), T1 = msUTC(D.checked);
   const X = (d) => (((msUTC(d) - T0) / (T1 - T0)) * 100).toFixed(2);
-  /* a bar that starts within 14% of the left edge carries its length inside, so it never runs into the name */
-  const rows = dated.map((c) => {
+  /* F4: the length sits in its own column after the name; the twelve longest-running show first, the rest behind "Show all" */
+  const RUN_N = 12;
+  const rows = dated.map((c, i) => {
     const days = Math.round((T1 - msUTC(c.since.date)) / 864e5);
     const tip = `${L("since_tip")(name(c), fmtDate(c.since.date), L("since_basis")[c.since.basis])} · ${L("run_len")(days)}${c.since.grade === "official" ? " · " + L("since_dagger") : ""}`;
-    return `<a class="rr" href="${chainURL(c.id)}" data-tip="${esc(tip)}" aria-label="${esc(tip)}"><span class="rn">${esc(name(c))}${dagger(c.since.grade)}</span><span class="rt"><i class="rb ${catCls(c)}" style="left:${X(c.since.date)}%"></i><span class="rl${+X(c.since.date) < 14 ? " in" : ""}" style="left:${X(c.since.date)}%">${esc(L("run_len")(days))}</span></span></a>`;
+    return `<a class="rr${i >= RUN_N ? " x" : ""}" href="${chainURL(c.id)}" data-tip="${esc(tip)}" aria-label="${esc(tip)}"><span class="rn">${esc(name(c))}${dagger(c.since.grade)}</span><span class="rl">${esc(L("run_len")(days))}</span><span class="rt"><i class="rb ${catCls(c)}" style="left:${X(c.since.date)}%"></i></span></a>`;
   }).join("");
+  const runMore = dated.length > RUN_N ? `<button type="button" class="link-btn run-more" data-run aria-expanded="false">${esc(L("show_all")(dated.length))}</button>` : "";
   const xl = []; for (let y = y0; y <= yc; y++) xl.push(`<span${(yc - y) % 2 ? ' class="d2"' : ""} style="left:${X(`${y}-01-01`)}%">${y}</span>`);
   return fig({ id: "fig-run", since: 1, h: "h3", scope: L("sc_live")(D.chains.filter((c) => c.stage >= 4).length), title: L("run_title"), sub: esc(L("run_note")(fmtDate(D.checked))), csv: "chart-mainnet-since.csv", src: SRC_CHAINS,
-    body: `<div class="run grow-x">${rows}<div class="rr ax" aria-hidden="true"><span></span><span class="rt xax">${xl.join("")}</span></div></div>${catKeys(dated)}` });
+    body: `<div class="run grow-x" id="run-rows">${rows}<div class="rr ax" aria-hidden="true"><span></span><span></span><span class="rt xax">${xl.join("")}</span></div></div>${runMore}${catKeys(dated)}` });
 }
 /* algorithm map: chains at stage 2 or higher, one row per NIST mathematical family (lattice, hash-based, multivariate …),
    each scheme colored by its NIST status. A chain naming two schemes appears twice; a dashed outline marks a variant or
@@ -3066,10 +3068,12 @@ function renderMilestones() {
   chrome("milestones");
   put("app", () => `<div class="page ms">
     <section class="issue"><span class="eyebrow">${esc(L("ng_timeline"))}</span><h1>${esc(L("tl_h"))}</h1><p class="lede" data-desc>${esc(L("ms_lede"))}</p></section>
-    ${cumHTML()}${runHTML()}${monthsHTML()}${sinceHTML()}
+    ${cumHTML()}${runHTML()}${monthsHTML()}
     <p><a href="${href("")}#chains">${esc(L("of_tbl"))} →</a></p></div>`);
   if (PRE) return;
   document.getElementById("app").addEventListener("click", (e) => {
+    const rm = e.target.closest("[data-run]");
+    if (rm) { const box = document.getElementById("run-rows"), open = !box.classList.contains("all"); box.classList.toggle("all", open); rm.setAttribute("aria-expanded", String(open)); rm.textContent = open ? L("show_less") : L("show_all")(box.querySelectorAll(".rr:not(.ax)").length); }
     const rg = e.target.closest("[data-rng]");
     if (rg) { mrange = rg.dataset.rng; document.getElementById("mbody").innerHTML = monthsBody(mrange); document.querySelectorAll("[data-rng]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.rng === mrange))); }
   });
@@ -3087,7 +3091,9 @@ function renderDesigners() {
   const src = (a) => `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(L("dz_src"))} ↗</a>`;
   const chips = (a) => (a.kem ? `<span class="chip">${esc(L("dz_kem"))}</span>` : "") + (a.wd ? `<span class="chip">${esc(L("dz_wd")[a.wd])}</span>` : "");
   const note = (a) => a.note ? `<p class="dz-st">${esc(T(a.note))}</p>` : "";
-  const team = (a) => `<ul class="authors">${a.team.map((p) => `<li><b ${NO}>${esc(p.n)}</b>${p.a.length ? `<span class="org" lang="en" title="${esc(L("dz_affil"))}">${esc(p.a.join(" · "))}</span>` : ""}</li>`).join("")}</ul>`;
+  /* F5: each standard's card lists four names, then "Show all 18", so the three cards stand level */
+  const DZN = 4;
+  const team = (a) => `<ul class="authors">${a.team.map((p, i) => `<li${i >= DZN ? " hidden data-x" : ""}><b ${NO}>${esc(p.n)}</b>${p.a.length ? `<span class="org" lang="en" title="${esc(L("dz_affil"))}">${esc(p.a.join(" · "))}</span>` : ""}</li>`).join("")}${a.team.length > DZN ? `<li class="more-n"><button type="button" class="link-btn" data-fold data-more="dz_all" aria-expanded="false" data-n="${a.team.length}">${esc(L("dz_all")(a.team.length))}</button></li>` : ""}</ul>`;
   /* the chains whose algo_chips name this scheme (worked out in build_site.py from data/chains.json), each linking to its page */
   const usedBy = (a, always) => { const u = (D.uses || {})[a.id] || []; if (!u.length && !always) return "";
     const sep = " ", link = (c) => `<a href="${chainURL(c.id)}" ${NO}>${esc(lang === "zh" ? c.zh_name || c.name : c.name)}</a>`;
@@ -3106,11 +3112,12 @@ function renderDesigners() {
     <div class="dz-std">${std.map((a) => `<div class="card dz-card" id="a-${esc(a.id)}"><div class="dz-h"><h3 ${NO}>${esc(a.std.name)}</h3><span class="chip std" ${NO}>${esc(a.std.fips)}</span></div>
       <p class="reach">${esc(a.std.published ? L("dz_pub") : L("dz_drafting"))} · ${esc(L("dz_from")(a.name))} · ${esc(L("dz_team")(a.team.length))}</p>${team(a)}${note(a)}${usedBy(a, true)}<p class="note-small">${src(a)}</p></div>`).join("")}</div>
     <h2 id="others">${esc(L("dz_other_h"))}</h2>
-    ${groups.map((g, i) => `<details class="dz-g" id="g-${g.k}"${i === 0 ? " open" : ""}><summary><b>${esc(L("dz_step")[g.k])}</b><span class="n">${g.a.length}</span>${ICON_CHEV}</summary><div class="dz-list">${g.a.map((a) => `<div class="dz-row" id="a-${esc(a.id)}"><div class="dz-h"><b ${NO}>${esc(a.name)}</b><span class="dz-c">${chips(a)}${src(a)}</span></div>${note(a)}<p class="dz-names" ${NO}>${a.team.map((p) => esc(p.n)).join(", ")}</p>${usedBy(a)}</div>`).join("")}</div></details>`).join("")}
+    ${groups.map((g) => `<details class="dz-g" id="g-${g.k}"><summary><b>${esc(L("dz_step")[g.k])}</b><span class="n">${g.a.length}</span>${ICON_CHEV}</summary><div class="dz-list">${g.a.map((a) => `<div class="dz-row" id="a-${esc(a.id)}"><div class="dz-h"><b ${NO}>${esc(a.name)}</b><span class="dz-c">${chips(a)}${src(a)}</span></div>${note(a)}<p class="dz-names" ${NO}>${a.team.map((p) => esc(p.n)).join(", ")}</p>${usedBy(a)}</div>`).join("")}</div></details>`).join("")}
     <p class="note-small">${esc(L("dz_checked")(fmtDate(P.checked)))}</p>
     <p><a href="${D.base}data/nist-signature-people.json">${ICON_DL} ${esc(L("dz_dl"))}</a></p>
   </article></section></div>`);
   if (PRE) return;
+  document.getElementById("app").addEventListener("click", (e) => { const fd = e.target.closest("[data-fold]"); if (fd) foldList(fd); });
   const byId = new Map(algos.map((a) => [a.id, a]));
   const keys = P.people.map((p) => [p.n, ...p.v].map((n) => nameKey(n).split(" ")));
   const res = document.getElementById("dz-res"), inp = document.getElementById("dzq-i");
