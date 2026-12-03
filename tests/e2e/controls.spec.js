@@ -83,3 +83,26 @@ test.describe('Chart watermark', () => {
     });
   }
 });
+
+// O5 (12-03, acceptance E9): on a 375px phone every tap target on /official/ and /designers/ is at least 44px tall and 24px
+// wide. A target's area includes a transparent ::after hit area (the timeline markers keep their 28px look). Links inside
+// running text and glossary terms are exempt, as WCAG 2.5.8 exempts inline targets.
+test.describe('Tap targets on a phone', () => {
+  test.skip(({ isMobile, browserName }) => isMobile || browserName !== 'chromium', 'the width is set by the test itself');
+  for (const p of ['official/', 'designers/']) {
+    test(`/${p}: every tap target is at least 44px tall at 375px`, async ({ page, u }) => {
+      await page.setViewportSize({ width: 375, height: 812 });
+      await page.goto(u(p));
+      await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+      const small = await page.evaluate(() => [...document.querySelectorAll('a[href], button, summary, input, select')].filter((e) => e.offsetParent).map((e) => {
+        const q = e.getBoundingClientRect(); if (!q.width) return null;
+        const par = e.parentElement;
+        if (e.tagName === 'A' && getComputedStyle(e).display === 'inline' && /^(P|LI|DD|TD|SPAN)$/.test(par.tagName) && par.textContent.trim().length > e.textContent.trim().length + 2) return null;
+        const a = getComputedStyle(e, '::after'); let h = q.height, w = q.width;
+        if (a.content !== 'none' && a.position === 'absolute') { const t = parseFloat(a.top) || 0, b = parseFloat(a.bottom) || 0, l = parseFloat(a.left) || 0, r = parseFloat(a.right) || 0; h = Math.max(h, q.height - t - b); w = Math.max(w, q.width - l - r); }
+        return h < 43.5 || w < 24 ? `${e.tagName.toLowerCase()}.${[...e.classList].join('.')} "${e.textContent.trim().slice(0, 30)}" ${Math.round(w)}x${Math.round(h)}` : null;
+      }).filter(Boolean));
+      expect(small).toEqual([]);
+    });
+  }
+});

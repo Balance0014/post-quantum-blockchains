@@ -1861,3 +1861,14 @@ main:focus{outline:none}
 .looked th{text-align:left;font-weight:600;color:var(--ink-3);font-size:12px;padding:4px 8px 4px 0;border-bottom:1px solid var(--line)}
 .looked td{padding:6px 8px 6px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
 .looked td.mono{color:var(--ink-3);font-size:12px;white-space:nowrap}
+/* O5 (12-03): on a phone every tap target on /official/ and /designers/ is at least 44px tall; the axis markers keep their
+   28px look and get a transparent 44px hit area */
+@media (max-width:760px){
+  .of-axis .of-n::after{content:"";position:absolute;inset:-8px}
+  .of-dy{min-height:44px;display:inline-flex;align-items:center}
+  .of-d a,.of-src a,.of-mean-a a,.dz-c a,.dz-use a,p > a[href$=".json"]:first-child{display:inline-flex;align-items:center;min-height:44px}
+  .dz-use a,.dz-more a{min-width:44px}
+  .dz-more summary,.dz-more a{min-height:44px;display:flex;align-items:center}
+  .dz-more a{display:inline-flex}
+  .dzq .search input{min-height:44px;height:44px}
+}
