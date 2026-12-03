@@ -80,7 +80,7 @@ class NotMilestones(unittest.TestCase):
             self.assertTrue(any('our own check' in e for e in errs), (name, errs))
 
     def test_negative_and_closed_status(self):
-        for st in ('Not on mainnet', 'Closed without merge', 'Closed, not merged', 'Nothing public', 'No public progress',
+        for st in ('Not on mainnet', 'Closed without merge', 'Closed, not merged', 'Nothing public', 'No public work', 'No public progress',
                    'Not in Bitcoin Inquisition 29.4', 'No post-quantum content'):
             errs = V.timeline_errors(chain([ms('2026-01-01', status=st)], '2026-01-01'))
             self.assertTrue(any('negative statement' in e for e in errs), (st, errs))

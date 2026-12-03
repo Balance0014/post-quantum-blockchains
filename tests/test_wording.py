@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""scripts/validate.py keeps the 0.7.3 wording (data/retired-terms.json): the Chinese word 档 is written 阶段, and a retired
+interface or data word does not come back. This runs both checks on small fixtures, offline, and on the real repository.
+
+  python3 -B tests/test_wording.py
+"""
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'scripts'))
+import validate as V  # noqa: E402
+
+TERMS = [{'term': 'Coverage', 'match': 'exact', 'now': 'Availability'},
+         {'term': '评档方法', 'match': 'contains', 'now': '方法说明'},
+         {'term': '覆盖', 'match': 'exact', 'now': '可用范围'}]
+
+
+class DangRule(unittest.TestCase):
+    """档 on its own is an error; 文档, 存档, 归档 and 档案 are other words."""
+    def test_stage_words_fail(self):
+        for text in ('第 3 档', '档位', '评档方法', '升档', '共六档', '最高一档'):
+            self.assertTrue(V.dang_errors(text, 'x.json'), text)
+
+    def test_other_words_pass(self):
+        for text in ('官方文档写了什么', '存档页面', '归档的旧版本', '档案馆', '阶段 3 · 测试网'):
+            self.assertEqual(V.dang_errors(text, 'x.json'), [], text)
+
+    def test_error_names_the_file_and_line(self):
+        errs = V.dang_errors('阶段 2\n第 3 档\n', 'data/chains.json')
+        self.assertEqual(len(errs), 1)
+        self.assertTrue(errs[0].startswith('data/chains.json:2:'), errs)
+
+
+class RetiredTerms(unittest.TestCase):
+    def test_exact_matches_a_whole_string_only(self):
+        self.assertTrue(V.retired_hits(['Coverage'], TERMS, 'app.js'))
+        self.assertEqual(V.retired_hits(['Coverage of the weekly patrol', 'temporalCoverage', '覆盖全部 12 个参数集'], TERMS, 'app.js'), [])
+        self.assertTrue(V.retired_hits(['覆盖'], TERMS, 'app.js'))
+
+    def test_contains_matches_inside_a_string(self):
+        self.assertTrue(V.retired_hits(['见评档方法'], TERMS, 'app.js'))
+
+    def test_new_words_pass(self):
+        self.assertEqual(V.retired_hits(['Availability', '可用范围', '方法说明'], TERMS, 'app.js'), [])
+
+    def test_hit_names_the_new_word(self):
+        self.assertIn('Availability', V.retired_hits(['Coverage'], TERMS, 'app.js')[0])
+
+
+class Repository(unittest.TestCase):
+    """The checks over a small repository on disk, archive/ left out; then the real one."""
+    def make(self, files):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        base = {'data/retired-terms.json': json.dumps({'terms': TERMS}), 'data/chains.json': '{}', 'scripts/site/app.js': ''}
+        for rel, text in {**base, **files}.items():
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (root / rel).write_text(text, encoding='utf-8')
+        return root
+
+    def test_clean_repository_passes(self):
+        self.assertEqual(V.wording_errors(self.make({'scripts/site/app.js': 'const a = { th_cov: "Availability", d: "第一阶段" };'})), [])
+
+    def test_a_retired_interface_word_fails(self):
+        errs = V.wording_errors(self.make({'scripts/site/app.js': 'const a = { th_cov: "Coverage" };'}))
+        self.assertTrue(any('Coverage' in e and 'app.js' in e for e in errs), errs)
+
+    def test_a_retired_data_word_fails(self):
+        errs = V.wording_errors(self.make({'data/chains.json': json.dumps({'chains': [{'x': {'en': 'Coverage', 'zh': '覆盖'}}]})}))
+        self.assertTrue(any('data/chains.json' in e and '覆盖' in e for e in errs), errs)
+
+    def test_dang_in_the_data_fails_and_in_archive_does_not(self):
+        errs = V.wording_errors(self.make({'data/chains.json': json.dumps({'zh': '第 3 档'}, ensure_ascii=False),
+                                           'archive/v/0.7.3/data/chains.json': json.dumps({'zh': '第 3 档'}, ensure_ascii=False)}))
+        self.assertEqual(len([e for e in errs if '档' in e]), 1, errs)
+        self.assertTrue(any(e.startswith('data/chains.json') for e in errs), errs)
+
+    def test_the_retired_list_itself_may_name_old_words(self):
+        self.assertEqual(V.wording_errors(self.make({})), [])
+
+    def test_the_real_repository_is_clean(self):
+        self.assertEqual(V.wording_errors(ROOT), [])
+
+    def test_the_real_list_has_no_stale_new_word(self):
+        # a word that is both retired and the new word of another entry would fail the site itself
+        terms = json.loads((ROOT / 'data/retired-terms.json').read_text(encoding='utf-8'))['terms']
+        retired = {t['term'] for t in terms}
+        for t in terms:
+            self.assertNotIn(t['now'], retired, t)
+
+
+if __name__ == '__main__':
+    unittest.main()

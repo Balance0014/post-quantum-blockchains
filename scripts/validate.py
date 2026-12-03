@@ -48,7 +48,7 @@ def validate_research():
     require((topic/'capacity.json').read_text(encoding='utf-8') == capacity_output(), 'Stale capacity calculation')
     print('OK: 16 unchanged original image files, provenance, dimensions and capacity arithmetic')
 
-STAGE_LABELS=['Nothing public','Research','Proposal','Testnet','Mainnet opt-in','Default']
+STAGE_LABELS=['No public work','Research','Proposal','Testnet','Mainnet opt-in','Mainnet default']
 MILESTONE_TYPES={'research','proposal','code','testnet','mainnet','wallet','thirdparty'}
 DATE_RE=re.compile(r'^\d{4}(-Q[1-4]|-\d{2}(-\d{2})?)?$')
 CJK=re.compile(r'[\u4e00-\u9fff]')
@@ -100,7 +100,7 @@ CHECK_TEXT=re.compile(r'checked \d|network check|chain data check',re.I)
 # a timeline row that is only a version release ("Release v2.1.0.", "Qbit Core v1.0.1."): ordinary releases are not
 # timeline events (method page, 0.7.3)
 VERSION_ONLY=re.compile(r'^(?!.*\b(?:test|main|dev)net)\s*(?:release\s+)?(?:[A-Za-z][\w.-]*\s+){0,3}(?:release\s+)?v?\d+(?:\.\d+){1,3}(?:[-+][\w.]+)?\s*(?:release(?:d)?)?\.?\s*$',re.I)
-NEGATIVE_STATUS=re.compile(r'^\s*(closed\b|not on\b|not in\b|not released|nothing\b|no public progress|no post-quantum content|no pq proposal)',re.I)
+NEGATIVE_STATUS=re.compile(r'^\s*(closed\b|not on\b|not in\b|not released|nothing\b|no public work|no public progress|no post-quantum content|no pq proposal)',re.I)
 YES_EN=re.compile(r'^\s*yes\b',re.I)
 YES_ZH=re.compile(r'^\s*(可以|能)[，,：:]')
 
@@ -540,6 +540,60 @@ def notes_errors(root=ROOT, site=None):
             out.append('sitemap.xml lists a /notes/ address; the redirect pages stay out of it')
     return out
 
+# 0.7.3 wording: one word per idea (the word list in data/retired-terms.json), and the Chinese "档" is gone for "阶段".
+DANG=re.compile(r'(?<![文存归])档(?!案)')
+STRING_LITERAL=re.compile(r'"((?:[^"\\\n]|\\.)*)"|\'((?:[^\'\\\n]|\\.)*)\'|`((?:[^`\\]|\\.)*)`')
+UI_FILES=('scripts/site/app.js','scripts/build_site.py','scripts/og_image.py','scripts/embeds.py','scripts/export.py','scripts/patrol.py','scripts/triage.py')
+
+def dang_errors(text,where):
+    """Lines of a text where the Chinese word 档 appears on its own: 文档, 存档, 归档 and 档案 are other words and pass."""
+    out=[]
+    for n,line in enumerate(text.splitlines(),1):
+        m=DANG.search(line)
+        if m:
+            out.append(f'{where}:{n}: write "阶段" (stage) instead of "档": …{line[max(0,m.start()-10):m.end()+10].strip()}…')
+    return out
+
+def retired_hits(strings,terms,where):
+    """Retired words in a list of strings: "exact" matches a whole string, "contains" any part of one."""
+    out=[]
+    for s in strings:
+        for t in terms:
+            if (s==t['term']) if t['match']=='exact' else (t['term'] in s):
+                out.append(f"{where}: retired wording \"{t['term']}\"; now \"{t['now']}\" (data/retired-terms.json)")
+    return out
+
+def json_strings(x):
+    if isinstance(x,str):
+        yield x
+    elif isinstance(x,dict):
+        for v in x.values():
+            yield from json_strings(v)
+    elif isinstance(x,list):
+        for v in x:
+            yield from json_strings(v)
+
+def wording_errors(root=ROOT):
+    """Two checks, archive/ left out: no "档" in the Chinese text (README.zh-CN.md, the data, docs and the site scripts),
+    and none of the retired words (data/retired-terms.json) in an interface string or a data text."""
+    root=Path(root)
+    out=[]
+    files=[p for p in sorted((root/'data').rglob('*.json'))]+[p for p in sorted((root/'docs').glob('*.md'))]
+    files+=[root/'README.zh-CN.md']+[p for p in sorted((root/'scripts').rglob('*')) if p.suffix in ('.py','.js','.html','.css') and p.name!='validate.py']
+    for p in files:
+        if p.is_file() and p.name!='retired-terms.json' and 'archive' not in p.relative_to(root).parts:
+            out+=dang_errors(p.read_text(encoding='utf-8'),p.relative_to(root).as_posix())
+    terms=json.loads((root/'data/retired-terms.json').read_text(encoding='utf-8'))['terms']
+    for rel in UI_FILES:
+        f=root/rel
+        if f.is_file():
+            strings=[next(g for g in m.groups() if g is not None) for m in STRING_LITERAL.finditer(f.read_text(encoding='utf-8'))]
+            out+=retired_hits(strings,terms,rel)
+    for p in sorted((root/'data').rglob('*.json')):
+        if p.name!='retired-terms.json':
+            out+=retired_hits(json_strings(json.loads(p.read_text(encoding='utf-8'))),terms,p.relative_to(root).as_posix())
+    return sorted(set(out))
+
 def validate():
     projects=read('projects.json')['projects']
     parameters=read('signature-sizes.json')['parameters']
@@ -595,6 +649,8 @@ def validate():
     validate_chains()
     errs=corrections_errors(read('chains.json')['chains'])
     require(not errs,'Corrections out of date:\n  '+'\n  '.join(errs))
+    bad=wording_errors()
+    require(not bad,'Wording (0.7.3):\n'+'\n'.join('  '+x for x in bad[:60]))
     bad=notes_errors()
     require(not bad,'/notes/ is withdrawn:\n'+'\n'.join('  '+x for x in bad))
     print(f"OK: {len(projects)} projects, {len(parameters)} size references, {len(sources)} sources, generated charts, tables and README summaries")

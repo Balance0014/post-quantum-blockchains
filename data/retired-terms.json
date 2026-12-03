@@ -1,0 +1,615 @@
+{
+ "about": "Interface and data wording replaced in 0.7.3 (the 0.7.3 word list). scripts/validate.py fails when one of these comes back in an interface string (scripts/site/app.js and the other scripts) or in a data text. \"exact\" matches a whole string only, for short words that also occur inside ordinary sentences; \"contains\" matches anywhere in a string. Words that are still in use (Stage, Research, Proposal, Testnet, Network, Default and the like) are not listed.",
+ "terms": [
+  {
+   "term": "Nothing public",
+   "match": "exact",
+   "now": "No public work"
+  },
+  {
+   "term": "Decentralized · no company",
+   "match": "contains",
+   "now": "No identified team"
+  },
+  {
+   "term": "Single source for network data",
+   "match": "contains",
+   "now": "Single-source block data"
+  },
+  {
+   "term": "Variant not reviewed",
+   "match": "contains",
+   "now": "Variant · no outside review"
+  },
+  {
+   "term": "Variant, version not reviewed",
+   "match": "contains",
+   "now": "Variant · no outside review"
+  },
+  {
+   "term": "variant, version not reviewed",
+   "match": "contains",
+   "now": "variant · no outside review"
+  },
+  {
+   "term": "variant or version not reviewed by NIST",
+   "match": "contains",
+   "now": "variant · not evaluated by NIST"
+  },
+  {
+   "term": "Own construction",
+   "match": "exact",
+   "now": "Custom scheme"
+  },
+  {
+   "term": "own construction",
+   "match": "exact",
+   "now": "custom scheme"
+  },
+  {
+   "term": "Custom construction",
+   "match": "contains",
+   "now": "Custom scheme"
+  },
+  {
+   "term": "Custom or other",
+   "match": "contains",
+   "now": "Custom / other"
+  },
+  {
+   "term": "Not a NIST standard",
+   "match": "exact",
+   "now": "Not a NIST or IETF standard"
+  },
+  {
+   "term": "not a NIST standard",
+   "match": "exact",
+   "now": "not a NIST or IETF standard"
+  },
+  {
+   "term": "pre-standard version or parameters not reviewed",
+   "match": "contains",
+   "now": "pre-standard version or parameters, no outside review"
+  },
+  {
+   "term": "Worth a closer look",
+   "match": "contains",
+   "now": "Caveats"
+  },
+  {
+   "term": "Coverage",
+   "match": "exact",
+   "now": "Availability"
+  },
+  {
+   "term": "Migration",
+   "match": "exact",
+   "now": "Migration path"
+  },
+  {
+   "term": "No classical keys",
+   "match": "exact",
+   "now": "Not needed (native)"
+  },
+  {
+   "term": "Migration: unknown",
+   "match": "exact",
+   "now": "Migration: unclear"
+  },
+  {
+   "term": "Security level",
+   "match": "exact",
+   "now": "NIST security category"
+  },
+  {
+   "term": "Not yet",
+   "match": "exact",
+   "now": "Not yet added"
+  },
+  {
+   "term": "Upgrade complete",
+   "match": "exact",
+   "now": "Upgraded"
+  },
+  {
+   "term": "Early · testnet only",
+   "match": "contains",
+   "now": "Pre-mainnet"
+  },
+  {
+   "term": "Blocks flowing, code quiet",
+   "match": "contains",
+   "now": "Running · no commits in 90 days"
+  },
+  {
+   "term": "Blocks stopped",
+   "match": "exact",
+   "now": "No recent blocks"
+  },
+  {
+   "term": "Could not check",
+   "match": "exact",
+   "now": "Check unavailable"
+  },
+  {
+   "term": "Block status",
+   "match": "exact",
+   "now": "Network status"
+  },
+  {
+   "term": "On mainnet since",
+   "match": "contains",
+   "now": "Post-quantum since"
+  },
+  {
+   "term": "Post-quantum on mainnet since",
+   "match": "exact",
+   "now": "Post-quantum signatures live on mainnet since"
+  },
+  {
+   "term": "Not yet sourced",
+   "match": "exact",
+   "now": "Date not yet sourced"
+  },
+  {
+   "term": "No sourced date yet",
+   "match": "contains",
+   "now": "Date not yet sourced"
+  },
+  {
+   "term": "Latest post-quantum progress",
+   "match": "contains",
+   "now": "Latest milestone"
+  },
+  {
+   "term": "Latest change",
+   "match": "exact",
+   "now": "Latest milestone"
+  },
+  {
+   "term": "Latest progress",
+   "match": "exact",
+   "now": "Latest milestone"
+  },
+  {
+   "term": "None recorded here",
+   "match": "exact",
+   "now": "None recorded"
+  },
+  {
+   "term": "Not counted",
+   "match": "exact",
+   "now": "Not counted as progress"
+  },
+  {
+   "term": "Project's own statement",
+   "match": "exact",
+   "now": "Project statement"
+  },
+  {
+   "term": "Project's own claim",
+   "match": "exact",
+   "now": "Project statement"
+  },
+  {
+   "term": "This week",
+   "match": "exact",
+   "now": "Weekly changes"
+  },
+  {
+   "term": "What the colors mean",
+   "match": "exact",
+   "now": "Legend"
+  },
+  {
+   "term": "Stages are never paid for",
+   "match": "exact",
+   "now": "Stages cannot be paid for"
+  },
+  {
+   "term": "No prices, no predictions",
+   "match": "exact",
+   "now": "No prices or forecasts"
+  },
+  {
+   "term": "No longer recommended",
+   "match": "exact",
+   "now": "Deprecated"
+  },
+  {
+   "term": "Complete by",
+   "match": "exact",
+   "now": "Transition complete by"
+  },
+  {
+   "term": "Supply cap",
+   "match": "exact",
+   "now": "Max supply"
+  },
+  {
+   "term": "No cap",
+   "match": "exact",
+   "now": "No maximum"
+  },
+  {
+   "term": "Sources differ",
+   "match": "exact",
+   "now": "Sources disagree"
+  },
+  {
+   "term": "How we rate",
+   "match": "exact",
+   "now": "How stages are assigned"
+  },
+  {
+   "term": "How chains are rated",
+   "match": "exact",
+   "now": "How stages are assigned"
+  },
+  {
+   "term": "无公开进展",
+   "match": "exact",
+   "now": "暂无公开进展"
+  },
+  {
+   "term": "研究阶段",
+   "match": "exact",
+   "now": "研究"
+  },
+  {
+   "term": "已有提案",
+   "match": "exact",
+   "now": "提案"
+  },
+  {
+   "term": "仅限测试网",
+   "match": "exact",
+   "now": "测试网 / 仅测试网"
+  },
+  {
+   "term": "主网可选用",
+   "match": "contains",
+   "now": "主网可选 / 主网可选启用"
+  },
+  {
+   "term": "主网可自选",
+   "match": "contains",
+   "now": "主网可选"
+  },
+  {
+   "term": "默认抗量子签名",
+   "match": "exact",
+   "now": "主网默认"
+  },
+  {
+   "term": "评档方法",
+   "match": "contains",
+   "now": "方法说明 / 阶段判定方法"
+  },
+  {
+   "term": "去中心化 · 无项目方",
+   "match": "contains",
+   "now": "团队未公开"
+  },
+  {
+   "term": "出块数据只有一个来源",
+   "match": "contains",
+   "now": "区块数据仅单一来源"
+  },
+  {
+   "term": "未找到审计",
+   "match": "exact",
+   "now": "未找到审计报告"
+  },
+  {
+   "term": "变体未审",
+   "match": "contains",
+   "now": "变体 · 未经外部评估"
+  },
+  {
+   "term": "变体，版本未审",
+   "match": "contains",
+   "now": "变体 · 未经外部评估"
+  },
+  {
+   "term": "变体·版本未审",
+   "match": "contains",
+   "now": "变体 · 未经外部评估"
+  },
+  {
+   "term": "变体，或 NIST 没有审查过的版本",
+   "match": "contains",
+   "now": "变体 · 未经 NIST 评估"
+  },
+  {
+   "term": "项目自研",
+   "match": "exact",
+   "now": "自研方案"
+  },
+  {
+   "term": "自研",
+   "match": "exact",
+   "now": "自研方案"
+  },
+  {
+   "term": "自研或其他",
+   "match": "contains",
+   "now": "自研 / 其他"
+  },
+  {
+   "term": "非 NIST 标准",
+   "match": "exact",
+   "now": "非 NIST/IETF 标准"
+  },
+  {
+   "term": "不是 NIST 或 IETF 标准",
+   "match": "exact",
+   "now": "非 NIST/IETF 标准"
+  },
+  {
+   "term": "标准前版本或参数未核",
+   "match": "contains",
+   "now": "标准前版本或参数，未经外部评估"
+  },
+  {
+   "term": "值得多看一眼",
+   "match": "contains",
+   "now": "需留意"
+  },
+  {
+   "term": "覆盖",
+   "match": "exact",
+   "now": "可用范围"
+  },
+  {
+   "term": "无传统密钥",
+   "match": "exact",
+   "now": "无需迁移（原生）"
+  },
+  {
+   "term": "迁移：尚无公开办法",
+   "match": "exact",
+   "now": "迁移：暂无公开方案"
+  },
+  {
+   "term": "迁移：不明",
+   "match": "exact",
+   "now": "迁移：尚不明确"
+  },
+  {
+   "term": "NIST 选定、未定稿",
+   "match": "contains",
+   "now": "NIST 已选定，尚非正式标准"
+  },
+  {
+   "term": "强度等级",
+   "match": "contains",
+   "now": "NIST 强度类别"
+  },
+  {
+   "term": "后来加上",
+   "match": "exact",
+   "now": "后续加入"
+  },
+  {
+   "term": "还没有",
+   "match": "exact",
+   "now": "尚未加入"
+  },
+  {
+   "term": "已完成升级",
+   "match": "exact",
+   "now": "已升级"
+  },
+  {
+   "term": "还没上主网",
+   "match": "contains",
+   "now": "主网未上线"
+  },
+  {
+   "term": "早期 · 只有测试网",
+   "match": "contains",
+   "now": "主网未上线"
+  },
+  {
+   "term": "在出块，代码 90 天无提交",
+   "match": "contains",
+   "now": "运行中 · 代码 90 天无提交"
+  },
+  {
+   "term": "出块停了",
+   "match": "contains",
+   "now": "近期无新区块"
+  },
+  {
+   "term": "无法核实",
+   "match": "exact",
+   "now": "暂时无法检查"
+  },
+  {
+   "term": "出块状态",
+   "match": "exact",
+   "now": "网络状态"
+  },
+  {
+   "term": "抗量子主网起始",
+   "match": "contains",
+   "now": "抗量子启用时间"
+  },
+  {
+   "term": "抗量子签名上主网的日期",
+   "match": "contains",
+   "now": "主网抗量子签名启用日期"
+  },
+  {
+   "term": "尚未找到出处",
+   "match": "exact",
+   "now": "日期暂无出处"
+  },
+  {
+   "term": "尚无带出处的日期",
+   "match": "contains",
+   "now": "日期暂无出处"
+  },
+  {
+   "term": "没找到上线日期的出处",
+   "match": "contains",
+   "now": "日期暂无出处"
+  },
+  {
+   "term": "最近一次抗量子进展",
+   "match": "contains",
+   "now": "最新里程碑"
+  },
+  {
+   "term": "最近一次变化",
+   "match": "exact",
+   "now": "最新里程碑"
+  },
+  {
+   "term": "最近一次进展",
+   "match": "exact",
+   "now": "最新里程碑"
+  },
+  {
+   "term": "未收录",
+   "match": "exact",
+   "now": "暂无记录"
+  },
+  {
+   "term": "近 90 天有进展",
+   "match": "exact",
+   "now": "近 90 天有里程碑"
+  },
+  {
+   "term": "12 个月无进展",
+   "match": "exact",
+   "now": "12 个月无里程碑"
+  },
+  {
+   "term": "主网上已有",
+   "match": "exact",
+   "now": "主网已可用"
+  },
+  {
+   "term": "仅在公共测试网",
+   "match": "exact",
+   "now": "仅公共测试网"
+  },
+  {
+   "term": "只有项目方说法",
+   "match": "contains",
+   "now": "仅有项目自述"
+  },
+  {
+   "term": "项目方说法",
+   "match": "exact",
+   "now": "项目自述"
+  },
+  {
+   "term": "本周变化",
+   "match": "exact",
+   "now": "每周变化"
+  },
+  {
+   "term": "量子热度",
+   "match": "contains",
+   "now": "量子关注度"
+  },
+  {
+   "term": "颜色说明",
+   "match": "exact",
+   "now": "图例"
+  },
+  {
+   "term": "只认原始出处",
+   "match": "exact",
+   "now": "仅采用原始出处"
+  },
+  {
+   "term": "数据全部公开",
+   "match": "exact",
+   "now": "数据开放"
+  },
+  {
+   "term": "不谈价格、不做预测",
+   "match": "exact",
+   "now": "不含价格与预测"
+  },
+  {
+   "term": "报错",
+   "match": "exact",
+   "now": "提交纠错"
+  },
+  {
+   "term": "KOL",
+   "match": "exact",
+   "now": "评论者"
+  },
+  {
+   "term": "上线",
+   "match": "exact",
+   "now": "发布"
+  },
+  {
+   "term": "不再推荐",
+   "match": "exact",
+   "now": "弃用"
+  },
+  {
+   "term": "必须完成",
+   "match": "exact",
+   "now": "迁移完成期限"
+  },
+  {
+   "term": "正在看",
+   "match": "exact",
+   "now": "当前显示"
+  },
+  {
+   "term": "总量上限",
+   "match": "exact",
+   "now": "最大供应量"
+  },
+  {
+   "term": "没有上限",
+   "match": "exact",
+   "now": "无上限"
+  },
+  {
+   "term": "出处说法不一",
+   "match": "exact",
+   "now": "出处不一致"
+  },
+  {
+   "term": "来源",
+   "match": "exact",
+   "now": "出处"
+  },
+  {
+   "term": "数据来源",
+   "match": "exact",
+   "now": "出处"
+  },
+  {
+   "term": "核对于",
+   "match": "exact",
+   "now": "最近核对"
+  },
+  {
+   "term": "网络数据核对于",
+   "match": "exact",
+   "now": "网络数据截至"
+  },
+  {
+   "term": "项目自研方案",
+   "match": "contains",
+   "now": "自研方案"
+  },
+  {
+   "term": "项目自研构造",
+   "match": "contains",
+   "now": "自研方案"
+  }
+ ]
+}
