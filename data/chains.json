@@ -1560,7 +1560,7 @@
     },
     "block_interval_s": 3,
     "block_interval_source": "https://github.com/tronprotocol/java-tron/blob/b33eed89a6a424c498d4fb1b03ca2c86eddf4840/common/src/main/java/org/tron/core/config/Parameter.java#L70",
-    "view_url": "https://tronscan.org/#/blockchain/blocks"
+    "view_url": null
    },
    "code": {
     "repo": "tronprotocol/java-tron"
@@ -6159,7 +6159,7 @@
     "block_interval_s": 0.1,
     "block_interval_source": "https://github.com/kaspanet/kips/blob/master/kip-0014.md",
     "probe_note": "Kaspa is a DAG with no single block height; the probe reports the DAA score of a current tip block.",
-    "view_url": "https://explorer.kaspa.org/"
+    "view_url": null
    },
    "code": {
     "repo": "kaspanet/rusty-kaspa"
@@ -6549,7 +6549,7 @@
     "block_interval_s": 20,
     "block_interval_source": "https://book.play.dev.cardano.org/environments/mainnet/shelley-genesis.json",
     "block_interval_note": "Average, not fixed: slotLength 1 s divided by activeSlotsCoeff 0.05.",
-    "view_url": "https://cexplorer.io/"
+    "view_url": null
    },
    "code": {
     "repo": "IntersectMBO/cardano-node",
@@ -9162,7 +9162,7 @@
     },
     "block_interval_s": 2,
     "block_interval_source": "https://rpc.mantle.xyz",
-    "view_url": "https://explorer.mantle.xyz/"
+    "view_url": "https://mantlescan.xyz/"
    },
    "code": {
     "repo": "mantle-xyz/mantle-v2",
@@ -10366,7 +10366,7 @@
     },
     "block_interval_s": 1,
     "block_interval_source": "https://web3.okx.com/xlayer/docs/developer/build-on-xlayer/about-xlayer",
-    "view_url": "https://www.okx.com/web3/explorer/xlayer"
+    "view_url": null
    },
    "code": {
     "repo": "okx/xlayer-reth",
@@ -14129,7 +14129,7 @@
     "block_interval_s": null,
     "block_interval_source": null,
     "probe_source": "Plasma's own domain (plasma.to); the endpoint answered eth_blockNumber on 2026-12-02. The official docs page that lists it could not be fetched",
-    "view_url": "https://plasmascan.to/"
+    "view_url": null
    },
    "code": {
     "note": {

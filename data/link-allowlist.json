@@ -52,6 +52,34 @@
   {
    "host": "voyager.online",
    "reason": "Voyager, the Starknet block explorer, answers automated requests with a Cloudflare check (403); the class pages open in a browser. A class can also be checked with the Starknet RPC method starknet_getClass."
+  },
+  {
+   "host": "etherscan.io",
+   "reason": "Etherscan answers 403 to automated requests (bot protection); the block explorer page opened in a browser on 2026-12-03."
+  },
+  {
+   "host": "bscscan.com",
+   "reason": "BscScan answers 403 to automated requests (bot protection); the block explorer page opened in a browser on 2026-12-03."
+  },
+  {
+   "host": "polygonscan.com",
+   "reason": "PolygonScan answers 403 to automated requests (bot protection); the block explorer page opened in a browser on 2026-12-03."
+  },
+  {
+   "host": "mantlescan.xyz",
+   "reason": "MantleScan answers 403 to automated requests (bot protection); the block explorer page opened in a browser on 2026-12-03."
+  },
+  {
+   "host": "monadscan.com",
+   "reason": "MonadScan answers 403 to automated requests (bot protection); the block explorer page opened in a browser on 2026-12-03."
+  },
+  {
+   "host": "bttcscan.com",
+   "reason": "BttcScan answers 403 to automated requests (bot protection); the block explorer page opened in a browser on 2026-12-03."
+  },
+  {
+   "host": "xdcscan.com",
+   "reason": "XDCScan answers 403 to automated requests (bot protection); the block explorer page opened in a browser on 2026-12-03."
   }
  ]
 }
