@@ -452,7 +452,11 @@ def main():
         prev = old['checked_at_utc'][:10]
         issue = {'date': today, 'range': {'from': prev, 'to': today}, 'source': 'patrol', 'items': items}
         (ROOT / 'data/changes').mkdir(exist_ok=True)
-        (ROOT / f'data/changes/{today}.json').write_text(json.dumps(issue, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+        out = ROOT / f'data/changes/{today}.json'
+        # never overwrite a hand-written corrections issue of the same day (12-03: a patrol run replaced the release's corrections)
+        if out.exists() and json.loads(out.read_text(encoding='utf-8')).get('kind') == 'corrections':
+            out = ROOT / f'data/changes/{today}-patrol.json'
+        out.write_text(json.dumps(issue, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     if args.report:
         Path(args.report).write_text(report(chains, result, items, failures), encoding='utf-8')
     print(f'{len(result["chains"])} chains, {len(items)} changes, {failures} failed lookups')
