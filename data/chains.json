@@ -4179,8 +4179,8 @@
       "zh": "Cellframe 主网今天仍在出块"
      },
      "reason": {
-      "en": "scan.cellframe.net opened on 2026-12-03; the explorer API (api.explorer.cellframe.net) answers, but its newest block timestamp is from 2026-12-02, so we have not confirmed recent blocks.",
-      "zh": "2026-12-03 可以打开 scan.cellframe.net；浏览器的 API（api.explorer.cellframe.net）也能访问，但它给出的最新区块时间停在 2026-12-02，所以没有确认近期区块。"
+      "en": "The explorer API (api.explorer.cellframe.net) answers, but its newest block timestamp is from 2026-12-02, so we have not confirmed recent blocks.",
+      "zh": "浏览器的 API（api.explorer.cellframe.net）能访问，但它给出的最新区块时间停在 2026-12-02，所以没有确认近期区块。"
      },
      "url": "https://github.com/demlabs-cellframe/cellframe-node"
     }
@@ -4264,7 +4264,11 @@
    ],
    "basis_cite": {
     "url": "https://github.com/demlabs-cellframe/cellframe-sdk/blob/efec97eb18b84b4f2705ffe253f35ccb7ac9a015/modules/net/dap_chain_node_cli_cmd.c#L2396-L2401",
-    "supports": "wallet new: when no signature type is given, the node uses SIG_TYPE_DILITHIUM."
+    "supports": "wallet new: when no signature type is given, the node uses SIG_TYPE_DILITHIUM.",
+    "label": {
+     "en": "cellframe-sdk wallet code (Dilithium by default)",
+     "zh": "cellframe-sdk 钱包代码（默认 Dilithium）"
+    }
    }
   },
   {

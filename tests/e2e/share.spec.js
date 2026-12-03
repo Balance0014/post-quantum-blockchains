@@ -35,7 +35,9 @@ test.describe('Share this page', () => {
         const href = await pop.locator(`a[data-net="${k}"]`).getAttribute('href');
         expect(href.startsWith(base), `${k} uses its official share address`).toBe(true);
         expect(new URL(href).searchParams.get('url'), `${k} carries the canonical URL`).toBe(canon);
-        if (k !== 'linkedin') expect(new URL(href).searchParams.get(k === 'reddit' ? 'title' : 'text'), `${k} carries the page title`).toBe(og);
+        // a chain page adds the coin's $ code after its name (12-03, boss); every other page sends its title as it is
+        const want = p.startsWith('chains/bitcoin') ? og.replace(lang === 'zh' ? '比特币' : 'Bitcoin', lang === 'zh' ? '比特币（$BTC）' : 'Bitcoin ($BTC)') : og;
+        if (k !== 'linkedin') expect(new URL(href).searchParams.get(k === 'reddit' ? 'title' : 'text'), `${k} carries the page title`).toBe(want);
       }
       await expect(pop.locator('[data-shu]')).toHaveAttribute('data-shu', canon);
     });

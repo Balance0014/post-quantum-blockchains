@@ -218,6 +218,9 @@ def basis_cite_errors(c, projects=None, sources=None):
     out = []
     if not isinstance(b.get('url'), str) or not b['url'].startswith('https://'):
         out.append(f"{c['id']}.basis_cite.url must be an https address")
+    lb = b.get('label')  # optional: the link's words when the page cites the same site twice (12-03)
+    if lb is not None and not (isinstance(lb, dict) and all(isinstance(lb.get(k), str) and lb[k].strip() for k in ('en', 'zh'))):
+        out.append(f"{c['id']}.basis_cite.label needs English and Chinese text")
     if len((b.get('supports') or '').split()) < 4:
         out.append(f"{c['id']}.basis_cite.supports must say in a few words what in the source backs the stage sentence")
     if b.get('url') not in cited_urls(c, projects, sources):

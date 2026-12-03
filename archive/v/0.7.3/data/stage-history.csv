@@ -16,6 +16,7 @@ bittensor,Bittensor,2026-11-27,,4,first_rating,First published stage (version 0.
 bittorrent-chain,BitTorrent Chain,2026-12-02,,0,first_rating,First published stage (version 0.6.0),
 bitway,Bitway,2026-11-27,,0,first_rating,First published stage (version 0.5.0),
 bnb-chain,BNB Chain,2026-11-27,,1,first_rating,First published stage (version 0.5.0),
+bnb-chain,BNB Chain,2026-12-03,1,2,change,BEP-736 merged into the BEPs repository as a Draft.,https://github.com/bnb-chain/BEPs/blob/49c3369326be966d988cdd63801e858f45c3bacb/BEPs/BEP-736.md
 canton-network,Canton Network,2026-11-27,,1,first_rating,First published stage (version 0.5.0),
 cardano,Cardano,2026-11-27,,1,first_rating,First published stage (version 0.5.0),
 celestia,Celestia,2026-12-02,,1,first_rating,First published stage (version 0.6.0),

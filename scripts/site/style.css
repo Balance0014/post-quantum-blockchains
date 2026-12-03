@@ -1695,6 +1695,7 @@ body:has(.fsheet.open) .totop{display:none}
 .kpis,.dmain,.cnav,.att-sec,.att-cmp,.att-sub,.issue,.stat,.clist,.watch,.howc,.xfact,.xbar,.xall,.xrule,.xsh,.xjump,.rss,.fixrow{max-width:none}
 .prose,.about{max-width:none}
 .prose > p,.prose > ul,.prose > ol,.about > p,.prose li,.dmain p{max-width:76ch}
+.prose > p.dz-counts{max-width:none} /* 12-03: the count line's rules run the full column */
 /* chain pages on a wide screen: the sections in one column, their contents list held in a right rail */
 @media (min-width:1100px){
   .page:has(> .dmain){grid-template-columns:minmax(0,1fr) 220px;column-gap:var(--sp-8);grid-auto-flow:row dense}

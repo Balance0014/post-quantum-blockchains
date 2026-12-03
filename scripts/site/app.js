@@ -2408,8 +2408,8 @@ function renderChain() {
   const meta = [`<span class="mono">${esc(c.ticker)}</span>`, c.rank ? `<span>${termRef(esc(L("rank")(c.rank)), "bg_rank", L("k_mcap"))}</span>` : "", `<span class="catm">${termRef(esc(L("cat")[c.category]), "cat." + c.category, L("cat_label"))}${c.category === "needs_upgrade" && c.stage === 5 ? ` · ${esc(L("cat_done"))}` : ""}</span>`,
     `<span>${term(esc(L("e_reviewed")), L("checked_each")(fmtDate(c.reviewed), fmtDate(c.checked), fmtDate(D.mcap_date), (c.x_talk || []).reduce((a, t) => (t.checked > a ? t.checked : a), "") && fmtDate((c.x_talk || []).reduce((a, t) => (t.checked > a ? t.checked : a), "")), c.econ && c.econ.checked && fmtDate(c.econ.checked)), L("e_reviewed"))} <span class="mono">${esc(fmtDate(c.reviewed))}</span></span>`].filter(Boolean).join('<span aria-hidden="true">·</span>');
   /* no post-quantum scheme yet: the hero already says so, and the algorithm and coverage cards are one (rule C4) */
-  const noScheme = !c.schemes.some(([k]) => k !== "none");
-  const toc = [["d-algo", "d_algo_h"], ...(noScheme ? [] : [["d-cov", "d_cov_h"]]), ["d-prog", "d_prog_h"], ...(hist.length > 1 ? [["d-hist", "hist_h"]] : []), ["d-ev", "d_ev_h"], ["d-bg", "d_bg_h"]];
+  const noScheme = !c.schemes.some(([k]) => k !== "none"); /* 12-03: a chain still at research (stage 0 or 1) keeps availability inside the Algorithm section too, so "Availability" is said once */ const foldCov = noScheme || c.stage <= 1;
+  const toc = [["d-algo", "d_algo_h"], ...(foldCov ? [] : [["d-cov", "d_cov_h"]]), ["d-prog", "d_prog_h"], ...(hist.length > 1 ? [["d-hist", "hist_h"]] : []), ["d-ev", "d_ev_h"], ["d-bg", "d_bg_h"]];
   put("app", () => `<div class="page">
     <div class="crumb"><a href="${href("")}">← ${esc(L("d_back"))}</a></div>
     <header class="dhead"><h1>${chainIcon(c, 40)}${esc(name(c))}${lang === "zh" && c.zh_name ? ` <span class="alt">${esc(c.name)}</span>` : ""}${c.formerly ? ` <span class="alt">${esc(L("formerly")(c.formerly))}</span>` : ""}${c.no_team ? " " + noTeam(c) : ""}${newTag(c)}</h1><div class="meta">${meta}</div><div class="pg-share">${shareMenu({ id: "chain", label: L("sh_page"), url: `${D.site_url}chains/${c.id}/`, date: c.reviewed, embed: embedBody(c, D.embed, lang, true) + `<p class="note-small"><a href="${href("data/")}#embed">${esc(L("emb_more"))} →</a></p>`, foot: crdLine(c) })}</div></header>
@@ -2419,7 +2419,7 @@ function renderChain() {
       <div class="scalebox6"><div class="cap">${badgeTerm(c.stage)}<span>${esc(L("d_scale"))}</span>${youngNet(c)}</div>${scale6(c.stage)}</div>
       <details class="why"><summary>${esc(L("why")(c.stage))}${ICON_CHEV}</summary>
       <p class="basis">${esc(T(c.basis))}${c.basis_more ? `${SEP(T(c.basis))}<a href="${href("method/")}#${c.basis_more.anchor}">${esc(T(c.basis_more.label))} →</a>` : ""}</p>
-      ${c.basis_src ? `<span class="cite-src">${esc(L("answer_src")(c.stage))}${CO()}${srcLink(c.basis_src)}${dagger(c.basis_grade)}</span>` : ""}${sinceLine(c)}</details>
+      ${c.basis_src ? `<span class="cite-src">${esc(L("answer_src")(c.stage))}${CO()}${srcLink(c.basis_src, c.basis_lbl && T(c.basis_lbl))}${dagger(c.basis_grade)}</span>` : ""}${sinceLine(c)}</details>
       ${holder}
       <div class="appeal"><a class="btn" href="${fixURL(c)}" target="_blank" rel="noopener" title="${esc(L("appeal_def"))}">${esc(L("appeal"))} ↗</a></div>
       <p class="sc-mark mono" aria-hidden="true">${esc(WM_U)} · ${esc(WM_H)}</p></section>
@@ -2427,7 +2427,7 @@ function renderChain() {
     ${D.corr ? `<p class="note-small corr-line"><a href="${href(`changes/${D.corr.date}/`)}#${esc(c.id)}">${esc(L("cr_line")(fmtDate(D.corr.date), T(D.corr.short)))} →</a></p>` : ""}
     ${tocNav(toc.map(([id, k]) => [id, L(k)]), "dtoc")}
     <div class="dmain">
-      ${noScheme ? dsec("d-algo", L("d_algo_h"), algo.replace(/<\/div>$/, "") + cov.replace(/^<div class="card dcard kvgrid">/, "")) : dsec("d-algo", L("d_algo_h"), algo) + dsec("d-cov", L("d_cov_h"), cov)}
+      ${foldCov ? dsec("d-algo", L("d_algo_h"), algo.replace(/<\/div>$/, "") + cov.replace(/^<div class="card dcard kvgrid">/, "")) : dsec("d-algo", L("d_algo_h"), algo) + dsec("d-cov", L("d_cov_h"), cov)}
       ${dsec("d-prog", L("d_prog_h"), prog, progNote)}
       ${hist.length > 1 ? dsec("d-hist", L("hist_h"), histHTML) : ""}
       ${dsec("d-ev", L("d_ev_h"), evidence)}
@@ -2481,7 +2481,7 @@ const limHTML = (c) => { if (c.stage < 4) return "";
 const expoFact = (c) => { if (!c.expo || !c.expo.figure) return "";
   const en = c.expo.figure.match(/^([\d.]+) million (\w+) \(([\d.]+%)/), zh = (c.expo.figure_zh || "").match(/^([\d.]+) ?万枚 ?(\w+)（[^）]*?([\d.]+%)/);
   if (!en || !zh) return ""; /* only a figure with a short form; the full sentence stays in its section */
-  const v = lang === "zh" ? `${zh[1]} 万 ${zh[2]} · ${zh[3]}` : `${en[1]}M ${en[2]} · ${en[3]}`, sec = c.schemes.some(([k]) => k !== "none") ? "d-cov" : "d-algo";
+  const v = lang === "zh" ? `${zh[1]} 万 ${zh[2]} · ${zh[3]}` : `${en[1]}M ${en[2]} · ${en[3]}`, sec = c.schemes.some(([k]) => k !== "none") && c.stage > 1 ? "d-cov" : "d-algo";
   return `<div><dt>${esc(L("k_expo"))}</dt><dd><a href="#${sec}">${esc(v)}</a></dd></div>`; };
 const noTeam = (c) => c.no_team ? `<span class="nteam">${esc(L("no_team_tag"))}</span>` : "";
 function xtalkHTML(c) {
