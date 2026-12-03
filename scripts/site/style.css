@@ -1855,3 +1855,9 @@ main:focus{outline:none}
 .am-cl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:var(--t-sm)}
 .am-cl a{display:inline-flex;align-items:center;gap:6px;color:var(--ink);min-height:32px}
 @media (max-width:640px){.amx .hn{display:none}.amx th,.amx td{padding:8px 6px}.am-n{min-width:44px;min-height:44px}.am-cl a{min-height:44px}}
+.looked{margin-block:var(--sp-4)} /* J3: where we looked and found nothing, folded */
+.looked>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.looked table{width:100%;border-collapse:collapse;font-size:var(--t-md)}
+.looked th{text-align:left;font-weight:600;color:var(--ink-3);font-size:12px;padding:4px 8px 4px 0;border-bottom:1px solid var(--line)}
+.looked td{padding:6px 8px 6px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.looked td.mono{color:var(--ink-3);font-size:12px;white-space:nowrap}

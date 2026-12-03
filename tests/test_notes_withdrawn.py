@@ -35,7 +35,7 @@ class NotesWithdrawn(unittest.TestCase):
         self.site = Path(self.tmp.name) / 'site'
         for rel in V.NOTES_REDIRECT_PAGES:
             f = self.site / rel / 'index.html'
-            f.parent.mkdir(parents=True)
+            f.parent.mkdir(parents=True, exist_ok=True)
             f.write_text(redirect('zh' if rel.startswith('zh/') else 'en'), encoding='utf-8')
         (self.site / 'sitemap.xml').write_text(f'<urlset><url><loc>{O}edge-cases/</loc></url></urlset>\n', encoding='utf-8')
 

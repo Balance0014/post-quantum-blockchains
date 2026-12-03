@@ -495,6 +495,20 @@ def validate_chains():
 # to the edge case that replaced them, not in the sitemap); no note data and no other page may come back under /notes/.
 NOTES_REDIRECT_PAGES={'notes/','notes/lattice-papers-2026-11-30/','zh/notes/','zh/notes/lattice-papers-2026-11-30/'}
 
+def corrections_errors(chains,root=ROOT):
+    """A corrections issue's "Now <date>" row must match the chain's latest milestone, so a later data change cannot leave it stale."""
+    out=[]; latest={c['id']:(c.get('latest_step') or {}).get('date') for c in chains}
+    for f in sorted((root/'data'/'changes').glob('*.json')):
+        c=json.loads(f.read_text())
+        if c.get('kind')!='corrections': continue
+        for g in c.get('chains',[]):
+            for x in g.get('items',[]):
+                m=re.fullmatch(r'现为 (\S+)。',x.get('zh','')) if x.get('field')=='latest' else None
+                if m and m.group(1)!=latest.get(g['chain']):
+                    out.append(f"{f.name}: {g['chain']} says the latest milestone is now {m.group(1)}; data/chains.json has {latest.get(g['chain'])}")
+    return out
+
+
 def notes_errors(root=ROOT, site=None):
     """What breaks the /notes/ withdrawal: note files in data/notes/ or a text page using the slug, in the source; and, in a
     built site (when given), any page under notes/ or zh/notes/ that is not one of the four redirect pages, a redirect page
@@ -579,6 +593,8 @@ def validate():
     require('L2' in by_name['Starknet']['consensus'],'Starknet snapshot must retain L2 scope')
     validate_research()
     validate_chains()
+    errs=corrections_errors(read('chains.json')['chains'])
+    require(not errs,'Corrections out of date:\n  '+'\n  '.join(errs))
     bad=notes_errors()
     require(not bad,'/notes/ is withdrawn:\n'+'\n'.join('  '+x for x in bad))
     print(f"OK: {len(projects)} projects, {len(parameters)} size references, {len(sources)} sources, generated charts, tables and README summaries")

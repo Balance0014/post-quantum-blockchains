@@ -510,9 +510,14 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     const cap = page.locator('.kv:has(.v .mono)').filter({ hasText: '21,000,000 BTC' });
     test.skip(!(await cap.count()), 'data/token-economics.json not published yet');
     await expect(cap.locator('a[href^="https://"]')).toHaveCount(1);
-    // a row with no value ('not verified') is not shown at all
+    // a row with no value ('not verified') is not shown (G4), except the supply cap, which always has its row (O3, 12-03)
     await page.goto(u('chains/hyperliquid/'));
-    await expect(page.locator('.kv .v').filter({ hasText: /^(Not verified|未核实)$/ })).toHaveCount(0);
+    const unv = page.locator('.kv').filter({ has: page.locator('.v', { hasText: /^(Not verified|未核实)$/ }) });
+    await expect(unv).toHaveCount(1);
+    await expect(unv.locator('.k')).toHaveText(/Supply cap|总量上限|Max supply|最大供应量/);
+    // a chain with no token-economics record still shows the supply cap as not verified
+    await page.goto(u('chains/verona/'));
+    await expect(page.locator('.kv').filter({ has: page.locator('.v', { hasText: /^(Not verified|未核实)$/ }) })).toHaveCount(1);
   });
 });
 

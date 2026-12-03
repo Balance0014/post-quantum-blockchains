@@ -97,19 +97,19 @@
   {
    "chain": "cellframe",
    "short": {
-    "en": "mainnet launch added, source changed",
-    "zh": "补上主网上线，换了出处"
+    "en": "mainnet date and source corrected",
+    "zh": "主网日期和出处更正"
    },
    "items": [
     {
      "field": "timeline",
-     "en": "Added the 12 Jul 2023 row on the mainnet launch on the new node software.",
-     "zh": "补上 2023-07-12 一行，主网在新节点软件上启动。"
+     "en": "Added the 13 Jul 2023 row: the official channel announces that the Backbone mainnet is live on new node software.",
+     "zh": "补上 2023-07-13 一行：官方频道宣布 Backbone 主网换用新节点软件上线。"
     },
     {
      "field": "since",
-     "en": "The source is now the project's blog, not a Telegram post.",
-     "zh": "出处由 Telegram 帖子改为项目博客。"
+     "en": "The post-quantum mainnet date is now 13 Jul 2023 (was 12 Jul 2023), sourced to the official channel's \"Mainnet is live!\" post that day.",
+     "zh": "抗量子主网日期改为 2023-07-13（原为 2023-07-12），出处为官方频道当天的「Mainnet is live!」帖子。"
     },
     {
      "field": "timeline",
@@ -117,9 +117,14 @@
      "zh": "2026-11-26 关于钱包命令默认设置的一行是代码核对，移出时间线。"
     },
     {
+     "field": "note",
+     "en": "The note no longer dates the Shipovnik verifier flaw that Fireblocks published; that date could not be confirmed.",
+     "zh": "备注不再写 Fireblocks 公布 Shipovnik 验证缺陷的日期；该日期未能核实。"
+    },
+    {
      "field": "latest",
-     "en": "Now 12 Jul 2023.",
-     "zh": "现为 2023-07-12。"
+     "en": "Now 13 Jul 2023.",
+     "zh": "现为 2023-07-13。"
     }
    ]
   },
@@ -193,8 +198,8 @@
   {
    "chain": "ethereum",
    "short": {
-    "en": "EIP-8141 rows merged, two rows removed",
-    "zh": "EIP-8141 两行合一，删去两行"
+    "en": "proposal dates corrected, EIP-8141 rows merged",
+    "zh": "提案日期更正，EIP-8141 两行合一"
    },
    "items": [
     {
@@ -213,9 +218,19 @@
      "zh": "删去 2026-06-27 关于以太坊基金会路线图页面的一行；它按页面改动日记日，不是事件。"
     },
     {
+     "field": "timeline",
+     "en": "Proposals are now dated by their first merge into the EIPs repository: EIP-8052 20 Nov 2025 (was 17 Oct 2025), EIP-8051 17 Dec 2025 (was 15 Oct 2025), EIP-8288 9 Sep 2026 (was 3 Jun 2026).",
+     "zh": "提案改按第一次合并进 EIPs 仓库的日子记：EIP-8052 为 2025-11-20（原为 2025-10-17），EIP-8051 为 2025-12-17（原为 2025-10-15），EIP-8288 为 2026-09-09（原为 2026-06-03）。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 1 Sep 2026 row on EIP-8355, ML-DSA verification precompiles proposed as an alternative to EIP-8051.",
+     "zh": "补上 2026-09-01 一行：EIP-8355，作为 EIP-8051 替代方案提出的 ML-DSA 验签预编译。"
+    },
+    {
      "field": "latest",
-     "en": "Now 7 Sep 2026.",
-     "zh": "现为 2026-09-07。"
+     "en": "Now 9 Sep 2026.",
+     "zh": "现为 2026-09-09。"
     }
    ]
   },
@@ -234,16 +249,54 @@
    ]
   },
   {
+   "chain": "kvanta5",
+   "short": {
+    "en": "classical signatures in P2SH noted",
+    "zh": "写明 P2SH 里仍可能用传统签名"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The note now says that consensus lets new outputs be only native P2QR or P2SH, and that a P2SH output whose redeem script is not P2QR follows ordinary script rules, so classical signatures remain possible there.",
+     "zh": "备注写明：共识只允许新输出为原生 P2QR 或 P2SH；赎回脚本不是 P2QR 的 P2SH 输出按普通脚本规则校验，因此那里仍可能使用传统签名。"
+    }
+   ]
+  },
+  {
+   "chain": "litecoin",
+   "short": {
+    "en": "LIP-0003 date corrected",
+    "zh": "LIP-0003 日期更正"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "LIP-0003 is now dated 21 Oct 2019 (was 20 Oct 2019), the day it was first merged.",
+     "zh": "LIP-0003 改记为 2019-10-21（原为 2019-10-20），即第一次合并的日子。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 21 Oct 2019.",
+     "zh": "现为 2019-10-21。"
+    }
+   ]
+  },
+  {
    "chain": "monero",
    "short": {
-    "en": "a check row removed",
-    "zh": "删去一条核对记录"
+    "en": "who opened the discussion, a check row removed",
+    "zh": "讨论发起人更正，删去一条核对记录"
    },
    "items": [
     {
      "field": "timeline",
      "en": "Removed the 17 Oct 2026 row on the FCMP++/Carrot hard-fork table; it recorded a check, not an event.",
      "zh": "删去 2026-10-17 关于 FCMP++/Carrot 硬分叉表的一行；那是核对记录，不是事件。"
+    },
+    {
+     "field": "latest",
+     "en": "The 21 May 2026 discussion on post-quantum spend signatures was opened by an outside contributor in the Monero Research Lab repository, not by the Lab.",
+     "zh": "2026-05-21 关于抗量子花费签名的讨论，是外部贡献者在 Monero Research Lab 仓库里发起的，不是该实验室发起的。"
     }
    ]
   },
@@ -326,6 +379,30 @@
      "field": "latest",
      "en": "Now 12 Nov 2019.",
      "zh": "现为 2019-11-12。"
+    }
+   ]
+  },
+  {
+   "chain": "qorechain",
+   "short": {
+    "en": "hybrid signatures required from genesis",
+    "zh": "创世起即要求混合签名"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "The genesis file already requires hybrid signatures that include ML-DSA-87, with classical fallback off; this was marked as not checked before.",
+     "zh": "创世文件已要求包含 ML-DSA-87 的混合签名，并关闭经典签名回退；此前标为未核实。"
+    },
+    {
+     "field": "timeline",
+     "en": "Removed the 24 Nov 2026 row on release v3.2.8; ordinary releases are not timeline events.",
+     "zh": "删去 2026-11-24 关于 v3.2.8 版本发布的一行；普通版本发布不算时间线事件。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 29 Jun 2026.",
+     "zh": "现为 2026-06-29。"
     }
    ]
   },
@@ -499,6 +576,20 @@
      "field": "latest",
      "en": "Now 28 Jun 2025.",
      "zh": "现为 2025-06-28。"
+    }
+   ]
+  },
+  {
+   "chain": "zcash",
+   "short": {
+    "en": "proposal dates corrected",
+    "zh": "提案日期更正"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Proposals are now dated by their first merge into the ZIPs repository: ZIP 2005 17 Oct 2025 (was 31 Mar 2025), ZIP 318 21 Jul 2026 (was 16 Jun 2026).",
+     "zh": "提案改按第一次合并进 ZIP 仓库的日子记：ZIP 2005 为 2025-10-17（原为 2025-03-31），ZIP 318 为 2026-07-21（原为 2026-06-16）。"
     }
    ]
   }
