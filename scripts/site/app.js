@@ -132,7 +132,7 @@ const UI = {
     source: "Source", undated: "Undated", status: "Status",
     c_eyebrow: "Weekly changes", c_title: (n, s) => `${n} change${n === 1 ? "" : "s"} logged, ${s === 0 ? "no stage changes" : s + " stage change" + (s === 1 ? "" : "s")}.`,
     c_sub: "Changes since last week, reviewed by a person.",
-    cr_sub: "Facts corrected in this release, one row per change, by chain.", rel_h: (v) => `What changed for holders in ${v}`, rel_none: (p) => `No chain changed stage and no chain was added since version ${p}.`, rel_add: "New chain", cr_all: (n) => `Corrections (${n})`, cr_n: (n) => `${n} correction${n === 1 ? "" : "s"}`,
+    cr_sub: "Facts corrected in this release, one row per change, by chain.", rel_h: () => "For holders: stage changes and new chains", rel_none: (p) => `No chain changed stage and no chain was added since version ${p}.`, rel_add: "New chain", cr_all: (n) => `Corrections (${n})`, cr_n: (n) => `${n} correction${n === 1 ? "" : "s"}`,
     cr_line: (d, w) => `Corrected ${d}: ${w}`, cr_f: { timeline: "Timeline", latest: "Latest milestone", since: "Post-quantum since", note: "Note" },
     c_empty_h: "Changes, week by week", c_empty_p: "No issues yet.", c_rss: "Follow by RSS",
     c_s1: "stage changes", c_s2: "changes logged", c_s3: "chains checked", c_stage: "Stage", c_older: "Earlier issues",
@@ -426,7 +426,7 @@ const UI = {
     source: "出处", undated: "日期不详", status: "状态",
     c_eyebrow: "每周变化", c_title: (n, s) => `本期记录 ${n} 条变化，${s === 0 ? "没有链调整阶段" : `${s} 条链调整了阶段`}。`,
     c_sub: "上周以来的变化，经人工核对。",
-    cr_sub: "这一版更正过的事实，一处一行，按链分组。", rel_h: (v) => `${v} 版对持币人的变化`, rel_none: (p) => `与 ${p} 版相比，没有链的阶段变化，也没有新增链。`, rel_add: "新增链", cr_all: (n) => `更正（${n} 处）`, cr_n: (n) => `${n} 处更正`,
+    cr_sub: "这一版更正过的事实，一处一行，按链分组。", rel_h: () => "对持币人：阶段变化和新增链", rel_none: (p) => `与 ${p} 版相比，没有链的阶段变化，也没有新增链。`, rel_add: "新增链", cr_all: (n) => `更正（${n} 处）`, cr_n: (n) => `${n} 处更正`,
     cr_line: (d, w) => `${d} 更正：${w}`, cr_f: { timeline: "时间线", latest: "最新里程碑", since: "抗量子启用时间", note: "备注" },
     c_empty_h: "每周变化记录", c_empty_p: "还没有发布过一期。", c_rss: "用 RSS 订阅",
     c_s1: "次阶段调整", c_s2: "条变化", c_s3: "条链已核对", c_stage: "阶段", c_older: "往期",
@@ -2497,7 +2497,7 @@ function renderChanges() {
   const olderHTML = older.length ? `<section class="watch"><h2 style="font-size:19px">${esc(L("c_older"))}</h2><ul>${older.map((o) => o.kind === "corrections"
     ? `<li><a href="${href(`changes/${o.date}/`)}">${esc(T(o.title))}</a> · ${esc(fmtDate(o.date))} · ${esc(L("cr_n")(nOf(o)))}</li>`
     : `<li><a href="${href(`changes/${o.date}/`)}">${esc(fmtDate(o.range.from))} – ${esc(fmtDate(o.range.to))}</a> · ${esc(L("c_title")(o.items.length, o.items.filter((i) => i.stage && i.stage[0] !== i.stage[1]).length))}</li>`).join("")}</ul></section>` : "";
-  const fixBox = `<section class="card fix" style="max-width:860px"><p>${esc(L("foot_fix"))}</p><a class="btn primary" href="${URL_FIX}" target="_blank" rel="noopener">${esc(L("foot_btn_fix"))} ↗</a></section>`;
+  const fixBox = `<section class="card fix"><p>${esc(L("foot_fix"))}</p><a class="btn primary" href="${URL_FIX}" target="_blank" rel="noopener">${esc(L("foot_btn_fix"))} ↗</a></section>`;
   if (C.kind === "corrections") {
     /* a corrections issue: one group per chain (its anchor is the chain id, which the chain page's "Corrected" line links to) */
     const groups = C.chains.map((g) => `<section class="cr-g" id="${esc(g.chain)}" aria-labelledby="cr-${esc(g.chain)}"><h2 id="cr-${esc(g.chain)}"><a href="${chainURL(g.chain)}">${esc(nameOf(g.chain) || g.chain)}</a></h2><table class="cr-t"><tbody>${g.items.map((x) => `<tr><th scope="row">${esc(L("cr_f")[x.field])}</th><td>${esc(T(x))}</td></tr>`).join("")}</tbody></table></section>`).join("");

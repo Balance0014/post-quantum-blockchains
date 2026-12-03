@@ -4,8 +4,8 @@
  "version": "0.7.3",
  "about": "Facts corrected in data version 0.7.3, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date). Written by hand, not by the patrol.",
  "title": {
-  "en": "0.7.3 corrections",
-  "zh": "0.7.3 更正"
+  "en": "What changed in 0.7.3",
+  "zh": "0.7.3 有什么变化"
  },
  "chains": [
   {

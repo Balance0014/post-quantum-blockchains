@@ -1917,3 +1917,28 @@ main:focus{outline:none}
 @media (max-width:640px){.xks{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.xk{padding:var(--sp-2) 10px}.xk b{font-size:var(--t-xl)}.xk small{display:none}.xsels{width:100%}.xsels .xmsel{flex:1 1 140px;min-width:0}.xsels select{max-width:none;width:100%}}
 .xmsel .lab{white-space:nowrap}
 .card.rel{padding:var(--sp-4) var(--sp-5)}
+/* 12-03 third pass */
+.xks{max-width:none}
+.rel,.cr-all,.card.fix{max-width:none}
+@media (min-width:761px){ /* quantum talk on X: number and a wider sparkline on the left, the words and links on the right */
+  .kpi.talk{grid-template-columns:auto minmax(0,1fr);column-gap:48px;row-gap:6px;align-items:center}
+  .kpi.talk > .talk-h{grid-column:1;grid-row:1}
+  .kpi.talk > .v{grid-column:1;grid-row:2 / span 2}
+  .kpi.talk > .l{grid-column:2;grid-row:1}
+  .kpi.talk > .xk-n{grid-column:2;grid-row:2}
+  .kpi.talk > .talk-go{grid-column:2;grid-row:3}
+  .kpi.talk .v svg{width:clamp(140px,16vw,220px);height:auto}.kpi.talk .v svg polyline{vector-effect:non-scaling-stroke}
+}
+@media (max-width:640px){
+  /* a chart head on a phone: the title (with its fold button) has the first line; scope, Share and other chips go below */
+  figure .fig-h .fig-t > h2,figure .fig-h .fig-t > h3{flex:1 1 calc(100% - 60px);margin-right:0}
+  figure .fig-h .fig-t > .mf-b{order:1}
+  figure .fig-h .fig-t > :not(h2):not(h3):not(.mf-b):not(.term){order:2}
+  figure .fig-h .fig-t > .term{order:0}figure .fig-h .fig-t:has(> .term) > :is(h2,h3){flex-basis:calc(100% - 100px)} /* the ⓘ stays beside the title */
+  figure .fig-h .fig-t > h2 + .scope-l,figure .fig-h .fig-t > h3 + .scope-l{margin-left:0}
+  /* the watermark keeps only "@balance0014", a little smaller, so the address line does not cross data labels */
+  .wm-c span,.wm-c-svg text:nth-child(2){display:none}
+  .wm-c b{font-size:20px}
+  /* native-chain names wrap to two lines instead of being cut; cards in a row keep one height */
+  .en-nat .en-l .hot-c > b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2}
+}
