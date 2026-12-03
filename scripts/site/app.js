@@ -84,7 +84,7 @@ const UI = {
     mo_fine: "Entries marked \"checked\" record our own checks, not project events, so they are not counted. The current month runs to the check date.",
     mo_types: ["Proposal", "Testnet", "Mainnet"],
     mo_tip: (m, a) => `${m}: ${plural(a[0], "proposal", "proposals")}, ${a[1]} testnet, ${a[2]} mainnet`,
-    list_h: (n) => `All ${n} chains listed`,
+    list_h: (n) => `${n} chains tracked`,
     none: "None", and: " and ",
     search: "Search chains, schemes or tickers", f_all: "All", f_top: `Top ${D.top_n}`, f_optin: "Mainnet opt-in", f_native: "Post-quantum native", f_early: "Not on mainnet yet",
     f_label: "Filter by group", sort_label: "Sort",
@@ -171,7 +171,7 @@ const UI = {
     at_m5h: "Peaks and rank",
     at_m5: (r, m) => `A peak is a complete week with at least ${r} times the median of the 8 normal weeks before it (complete and not flagged) and at least ${m} posts; peaks no more than two weeks apart count as one. “Back to the usual level” is the first later normal week under 1.5 times the median before the peak. Rank orders complete weeks by post count, flagged weeks left out (1 is the busiest).`,
     at_m6h: "Limits", at_m7h: "The query",
-    attk_l: "X posts mentioning quantum and crypto keywords, last 7 days", attk_sp: (a, b) => `Weekly posts, ${a} to ${b}`, attk_t: "Quantum attention", attk_go: "See quantum attention", attk_n: (p) => `${p} on the 7 days before`,
+    attk_l: "X posts mentioning quantum and crypto keywords, last 7 days", attk_sp: (a, b) => `Weekly posts, ${a} to ${b}`, attk_t: "Quantum attention", talk_h: "Quantum talk on X", v_lead: "On mainnet today:", attk_go: "See quantum attention", attk_n: (p) => `${p} on the 7 days before`,
     attk_sc: (a, b) => `${a} to ${b}`,
     attk_def: (d) => `Posts on X in the 7 days to ${d} that match our public query of quantum and crypto keywords, from X’s official counts, reposts left out. The attention page gives a hand check of how many are on topic. This measures attention, not risk.`,
     nav_overview: "Overview", nav_timeline: "Timeline", nav_data: "Data", nav_contact: "Contact",
@@ -290,7 +290,7 @@ const UI = {
     scheme_other: "Own construction",
     level: (a, open) => a === "unassessed" ? "Not assessed" : a === "not_stated" ? "Parameter set not stated" : `NIST level ${a.join(" / ")}` + (open && open.length ? ` · ${open.join(", ")} set not stated` : ""),
     hybrid: "Hybrid",
-    cov: { default: "Default for new accounts", optin: "Opt-in on mainnet", testnet: "Testnet only", none: "No post-quantum option on mainnet" },
+    cov: { default: "Default for new accounts", optin: "Opt-in on mainnet", testnet: "Testnet only", none: "No post-quantum option on mainnet" }, cov_s: { default: "Default", optin: "Opt-in", testnet: "Testnet only" }, since_s: (d) => `since ${d}`, net_key: "Network live",
     mig: { native: "No classical keys", available: "Migration: available", testnet: "Migration: testnet only", planned: "Migration: proposed", none: "Migration: none published", unknown: "Migration: unknown" },
     mig_s: { native: "Native", available: "Available", testnet: "Testnet only", planned: "Planned", none: "None", unknown: "Unknown" },
     audit: { audited: "Audited", partial: "Partly audited", none_found: "No audit found", unknown: "Audit unknown" },
@@ -382,7 +382,7 @@ const UI = {
     mo_fine: "标为「核对于」的条目是我们自己的核查记录，不是项目进展，不计入。本月数据截至核对日。",
     mo_types: ["提案", "测试网", "主网"],
     mo_tip: (m, a) => `${m}：提案 ${a[0]} · 测试网 ${a[1]} · 主网 ${a[2]}`,
-    list_h: (n) => `收录的 ${n} 条链`,
+    list_h: (n) => `收录 ${n} 条链`,
     none: "暂无", and: "、",
     search: "搜索链名、算法或币种代码", f_all: "全部", f_top: `市值前 ${D.top_n} 名`, f_optin: "主网可选用", f_native: "原生抗量子", f_early: "还没上主网",
     f_label: "按分组筛选", sort_label: "排序",
@@ -467,7 +467,7 @@ const UI = {
     at_m5h: "高峰和排名",
     at_m5: (r, m) => `高峰指一个完整的周，帖子数至少是前 8 个正常周（完整且未标记）中位数的 ${r} 倍，且不少于 ${m} 条；相隔不超过两周的高峰算一次。「回到平时水平」指高峰之后第一个低于高峰前中位数 1.5 倍的正常周。排名按完整周的帖子数从高到低排，不算标记周（第 1 是最高）。`,
     at_m6h: "局限", at_m7h: "查询条件",
-    attk_l: "近 7 天 X 上提到量子和加密关键词的帖子", attk_sp: (a, b) => `每周帖子数，${a} 至 ${b}`, attk_t: "量子热度", attk_go: "看量子热度", attk_n: (p) => `比前 7 天${p}`,
+    attk_l: "近 7 天 X 上提到量子和加密关键词的帖子", attk_sp: (a, b) => `每周帖子数，${a} 至 ${b}`, attk_t: "量子热度", talk_h: "X 上的量子讨论", v_lead: "今天已在主网：", attk_go: "看量子热度", attk_n: (p) => `比前 7 天${p}`,
     attk_sc: (a, b) => `${a} 至 ${b}`,
     attk_def: (d) => `截至 ${d} 的 7 天里，X 上命中我们公开的量子和加密关键词查询的帖子数，来自 X 官方计数，不含转帖。有多少切题，量子热度页附人工抽检。它衡量的是关注度，不是风险。`,
     nav_overview: "总览", nav_timeline: "时间线", nav_data: "数据", nav_contact: "联系",
@@ -586,7 +586,7 @@ const UI = {
     scheme_other: "项目自研方案",
     level: (a, open) => a === "unassessed" ? "未评估" : a === "not_stated" ? "未写明参数集" : `NIST 强度等级 ${a.join(" / ")}` + (open && open.length ? ` · ${open.join("、")} 未写明参数集` : ""),
     hybrid: "混合签名",
-    cov: { default: "新账户默认", optin: "主网可选用", testnet: "仅限测试网", none: "主网上没有抗量子选项" },
+    cov: { default: "新账户默认", optin: "主网可选用", testnet: "仅限测试网", none: "主网上没有抗量子选项" }, cov_s: { default: "默认", optin: "可选用", testnet: "仅测试网" }, since_s: (d) => `${d} 起`, net_key: "网络在跑",
     mig: { native: "无传统密钥", available: "迁移：可用", testnet: "迁移：仅测试网", planned: "迁移：已提案", none: "迁移：尚无公开办法", unknown: "迁移：不明" },
     mig_s: { native: "原生", available: "可迁移", testnet: "仅测试网", planned: "计划中", none: "没有", unknown: "不明" },
     audit: { audited: "已审计", partial: "部分审计", none_found: "未找到审计", unknown: "审计情况不明" },
@@ -1260,7 +1260,7 @@ function writeHash() {
   if (qs) history.replaceState(null, "", "#chains?" + qs);
   else if (location.hash.startsWith("#chains?")) history.replaceState(null, "", "#chains");
 }
-const dagger = (g) => g === "official" ? `<span class="dg" aria-label="${esc(L("grades").official)}">†</span>` : "";
+const dagger = (g) => g === "official" ? `<span class="dg" title="${esc(L("grades").official)}" aria-label="${esc(L("grades").official)}">†</span>` : "";
 /* background: a small status dot beside the name; its tooltip says what it counts */
 function dotHTML(c) {
   const n = c.net, b = n.block, code = n.code;
@@ -1293,15 +1293,14 @@ function sinceCell(c) {
 /* a native chain whose early keys use broken parameters: the "No classical keys" label would mislead, so the data text stands alone */
 const natBroken = (c) => !!c.mig && c.mig.value === "native" && c.chips.includes("broken");
 function covCell(c) {
-  const m = c.mig && !natBroken(c) ? `<span class="mg">${termRef(esc(L("mig")[c.mig.value]), "mig." + c.mig.value, L("mig_label"))}</span>` : "";
-  return `<div class="cov"><span class="cv ${c.cov}">${termRef(esc(L("cov")[c.cov]), "cov." + c.cov, L("cov_label"))}</span>${m}</div>`;
+  if (c.cov === "none") return `<span class="na" aria-label="${esc(L("cov").none)}">—</span>`;
+  return `<div class="cov"><span class="cv ${c.cov}">${termRef(esc(L("cov_s")[c.cov]), "cov." + c.cov, L("cov_label"))}</span></div>`;
 }
 function progCell(c) {
   const p = c.prog, l = p.latest;
-  const n = `<span class="n9${p.n90 ? " on" : ""}">${esc(L("prog_n90")(p.n90))}</span>`;
-  if (!l) return `<div class="latest"><span class="x na">${esc(L("prog_none"))}</span>${n}</div>`;
+  if (!l) return `<div class="latest"><span class="x na">${esc(L("prog_none"))}</span></div>`;
   const x = T(l);
-  return `<div class="latest"><span class="d">${esc(fmtDate(l.date))}${dagger(l.grade)}</span><span class="x">${esc(x)}</span><button type="button" class="more" hidden aria-expanded="false">${esc(L("more"))}</button>${n}</div>`;
+  return `<div class="latest"><span class="d">${esc(fmtDate(l.date))}${dagger(l.grade)}</span><span class="x" title="${esc(x)}">${esc(x)}</span></div>`;
 }
 /* the list shows the first rows, then a "show all" button (no-JS pages list everything) */
 const FIRST = 20, FIRST_M = 8; /* phones show eight before "Show all", so the home page stays under eight screens */
@@ -1310,10 +1309,9 @@ function rowHTML(c, later) { /* later: past the first rows a phone shows before 
   const sub = [esc(c.ticker), c.rank ? termRef(esc(L("rank")(c.rank)), "bg_rank", L("k_mcap")) : ""].filter(Boolean).join(" · ");
   return `<tr class="row${later ? " ml" : ""}" data-id="${c.id}">
     <td class="c-chain"><div class="chain"><span class="nmr">${chainIcon(c)}<a class="nm" href="${chainURL(c.id)}"${c.econ ? ` title="${esc([["consensus", c.econ.cons], ["issuance", c.econ.issue]].map(([g, x]) => evLab(g, x.v)).concat(c.econ.burn.v === "true" ? [evLab("burn", "true")] : []).join(" · "))}"` : ""}>${esc(name(c))}</a>${newTag(c)}${dotHTML(c)}</span><span class="sub">${sub}</span>${noTeam(c)}</div></td>
-    <td class="c-stage">${stageCell(c.stage)}${dagger(c.basis_grade)}${flagsHTML(c)}</td>
-    <td class="c-algo"><div class="algo"><span class="a">${esc(T(c.algo))}</span><span class="chips">${c.schemes.some(([k]) => k !== "none") ? ssChips(c) : ""}${proposedChip(c)}${c.hybrid ? termRef(`<span class="chip">${esc(L("hybrid"))}</span>`, "hybrid", L("hybrid"), "plain") : ""}${c.chips.includes("broken") ? termRef(`<span class="chip ${D.chips.broken.tone}">${esc(T((c.flab && c.flab.broken) || D.chips.broken))}</span>`, "chips.broken", T(D.chips.broken), "plain") : ""}</span>${c.level != null && c.stage >= 3 ? `<span class="lvl">${levelText(c.level, c.level_open)}</span>` : ""}</div></td>
+    <td class="c-stage"><div class="stagecell">${badge(c.stage)}${dagger(c.basis_grade)}</div>${c.stage >= 4 && c.since ? `<span class="since-s mono">${esc(L("since_s")(fmtDate(c.since.date)))}</span>` : ""}</td>
+    <td class="c-algo"><div class="algo"><span class="a">${esc(T(c.algo))}</span><span class="chips">${c.schemes.some(([k]) => k !== "none") ? ssChips(c) : ""}${proposedChip(c)}${c.hybrid ? termRef(`<span class="chip">${esc(L("hybrid"))}</span>`, "hybrid", L("hybrid"), "plain") : ""}</span>${c.level != null && c.stage >= 3 ? `<span class="lvl">${levelText(c.level, c.level_open)}</span>` : ""}</div></td>
     <td class="c-cov">${covCell(c)}</td>
-    <td class="c-since${c.stage >= 4 ? "" : " none"}">${sinceCell(c)}</td>
     <td class="c-latest">${progCell(c)}</td>
     <td class="c-go">${ICON_GO}</td></tr>`;
 }
@@ -1387,8 +1385,7 @@ function fig(o) {
   const f = FOLD_M.has(o.id);
   const share = shareMenu({ id: o.id, url: `${D.site_url}${FIG_PAGE[o.id] || ""}#${o.id}`, date: D.asof, csv: o.csv,
     src: `${esc(L("fig_src"))}${CO()}${o.src} · ${esc(L("fig_asof")(fmtDate(D.asof)))}` });
-  return `<figure class="fig${f ? " mf" : ""}" id="${o.id}" aria-labelledby="${o.id}-h"><div class="fig-h${f ? " mf-h" : ""}"><div class="fig-t"><${o.h} id="${o.id}-h">${esc(o.title)}</${o.h}>${o.scope ? scopeL(o.scope, "span") : ""}${o.tools || ""}${f ? mfB(o.title) : ""}</div>${o.sub ? `<p>${o.sub}</p>` : ""}</div><div class="fig-b">${o.body}</div>
-    <figcaption class="fig-f">${share}${WM()}</figcaption></figure>`;
+  return `<figure class="fig${f ? " mf" : ""}" id="${o.id}" aria-labelledby="${o.id}-h"><div class="fig-h${f ? " mf-h" : ""}"><div class="fig-t"><${o.h} id="${o.id}-h">${esc(o.title)}</${o.h}>${o.scope ? scopeL(o.scope, "span") : ""}${o.tools || ""}<span class="fig-sh">${share}</span>${f ? mfB(o.title) : ""}</div>${o.sub ? `<p>${o.sub}</p>` : ""}</div><div class="fig-b">${o.body}</div></figure>`;
 }
 /* the chains on mainnet with post-quantum signatures that a "since when" chart cannot place: no sourced start date; named from the data */
 const undatedNote = () => { const u = D.chains.filter((c) => c.stage >= 4 && !c.since); return u.length ? `<p class="note-small fig-nd">${esc(L("nd_note")(u.map(name).join(lang === "zh" ? "、" : ", ")))}</p>` : ""; };
@@ -1739,7 +1736,7 @@ function q5HTML() {
     card("q-use", L("q_use_h"), L("q_use_r"), use.length, `<ul class="ql tags">${items(use, M, (c) => link(c))}${more(use.length, M)}</ul>`, "use"),
     card("q-close", L("q_close_h"), L("q_close_r"), close.length, close.length ? `<ul class="ql">${items(close, M, (c) => link(c, c.next ? `<span class="qx" title="${esc(T(c.next))}">${esc(T(c.next))}</span>` : ""))}${more(close.length, M)}</ul>` : `<p class="qr">${esc(L("q_none"))}</p>`, "close"),
     card("q-move", L("q_move_h"), L("q_move_r")(fmtDate(D.checked)), move.length, `<ul class="ql">${items(move, M, (c) => link(c, `<span class="qd mono">${esc(fmtDate(c.prog.latest.date))}</span>`))}${more(move.length, M)}</ul>`, "move"),
-    card("q-quiet", L("q_quiet_h"), L("q_quiet_r")(fmtDate(D.checked)), quiet.length, `<ul class="qnames">${items(quiet, M * 2, (c) => `<li><a href="${chainURL(c.id)}">${esc(name(c))}</a></li>`)}${more(quiet.length, M * 2)}</ul>`, "quiet"),
+    card("q-quiet", L("q_quiet_h"), L("q_quiet_r")(fmtDate(D.checked)), quiet.length, "", "quiet"),
     card("q-risk", L("q_risk_h"), L("q_risk_r"), "", `<ul class="qrl">${risk}</ul>`, ""),
   ].join("");
   return `<section id="questions" class="layer" aria-labelledby="questions-h">${secH("questions", "", L("q5_h"), "")}<div class="q5">${cards}</div></section>`;
@@ -1840,6 +1837,13 @@ function attCard() {
   if (!S) return "";
   const p = `${S.vs_prev7_pct >= 0 ? "+" : "−"}${N0(Math.abs(S.vs_prev7_pct))}%`;
   return `<div class="card kpi xk attk">${infoRef("attk", L("attk_t"), L("attk_sc")(fmtDate(S.from), fmtDate(S.to)))}<span class="v"><span data-n="${S.all}">${N0(S.all)}</span>${sparkSVG(S.spark)}</span><span class="l">${esc(L("attk_l"))}</span><a class="xk-go" href="${href("attention/")}">${esc(L("attk_go"))} <span aria-hidden="true">→</span></a><span class="xk-n">${L("attk_n")(`<span class="chg ${S.vs_prev7_pct >= 0 ? "up" : "down"}">${p}</span>`)}</span></div>`;
+}
+/* one home card for quantum talk on X: the 7-day count and its change, linking to the attention page and to the posts */
+function talkCard() {
+  const S = D.att7;
+  if (!S) return xCard();
+  const p = `${S.vs_prev7_pct >= 0 ? "+" : "−"}${N0(Math.abs(S.vs_prev7_pct))}%`;
+  return `<div class="card kpi xk attk talk"><span class="talk-h">${esc(L("talk_h"))}${infoRef("attk", L("talk_h"), L("attk_sc")(fmtDate(S.from), fmtDate(S.to)))}</span><span class="v"><span data-n="${S.all}">${N0(S.all)}</span>${sparkSVG(S.spark)}</span><span class="l">${esc(L("attk_l"))}</span><span class="xk-n">${L("attk_n")(`<span class="chg ${S.vs_prev7_pct >= 0 ? "up" : "down"}">${p}</span>`)}</span><span class="talk-go"><a class="xk-go" href="${href("attention/")}">${esc(L("attk_go"))} <span aria-hidden="true">→</span></a><a class="xk-go" href="${href("x/")}">${esc(L("kpi_x_go"))} <span aria-hidden="true">→</span></a></span></div>`;
 }
 /* the definitions behind the three home figures' ⓘ, with the numbers of this build */
 function kpiDefs(H) {
@@ -1959,7 +1963,7 @@ function renderHome() {
     <p class="check-x" id="check-x" role="status" hidden></p></form>`;
   const kLink = (k) => k ? `<a class="v-k" href="#chains?cat=needs_upgrade&amp;scope=top&amp;view=use" title="${esc(L("verdict_go")(k))}" aria-label="${esc(L("verdict_go")(k))}">${k}</a>` : String(k);
   const verdict = L("verdict")(usable.length, top.length, D.head.cats.native, kLink).replace(/<em>(.*?)<\/em>/, (m, t) => `<em>${term(t, DF.pqsig, t)}</em>`).replace(/<u>(.*?)<\/u>/, (m, t) => term(t, L("major_def")(D.top_n), t));
-  const vtags = usable.length ? `<p class="v-tags">${usable.slice().sort((a, b) => a.rank - b.rank).map((c) => `<a class="v-tag" href="${chainURL(c.id)}">${chainIcon(c, 14)}${esc(name(c))}</a>`).join("")}</p>` : "";
+  const vtags = usable.length ? `<p class="v-tags"><span class="v-lead">${esc(L("v_lead"))}</span>${usable.slice().sort((a, b) => a.rank - b.rank).map((c) => `<a class="v-tag" href="${chainURL(c.id)}">${chainIcon(c, 14)}${esc(name(c))}</a>`).join("")}</p>` : "";
   put("app", () => `<div class="page">
     <section id="overview" class="layer" aria-label="${esc(L("nav_overview"))}">
       <div class="hero"><p class="mission">${esc(L("mission"))}</p><h1>${verdict}</h1>${vtags}${check}</div>
@@ -1967,9 +1971,8 @@ function renderHome() {
       ${D.extra && D.extra.official ? `<p class="gov">${esc(L("gov_l"))}${SEP(L("gov_l"))}<a href="${href("official/")}">${esc(L("gov_go"))} →</a></p>` : ""}
       ${valuesHTML()}
       <div class="kpis">
-        ${xCard()}${attCard()}
+        ${talkCard()}
       </div>
-      <div class="kpi-dots" aria-hidden="true"><i class="on"></i><i></i></div>
     </section>
     <section id="chains" class="layer" aria-labelledby="chains-h">
       ${secH("chains", L("nav_chains"), L("list_h")(D.chains.length), "")}
@@ -1986,10 +1989,10 @@ function renderHome() {
       <div class="fs-bg" id="fsbg" hidden></div>
       <div class="list-h"><div class="active-f" id="active">${activeHTML()}</div><span class="count" id="count" role="status">${esc(tb.count)}</span></div>
       <div class="tablebox"><table class="ledger">
-        <thead><tr>${th("th_chain", "name", "c-chain")}${th("th_stage", "stage", "c-stage")}${th("th_algo", null, "c-algo")}${th("th_cov", null, "c-cov")}${th("th_since", "since", "c-since")}${th("th_prog", "prog", "c-latest")}<th scope="col" class="c-go"><span class="sr">${esc(L("th_open"))}</span></th></tr></thead>
+        <thead><tr>${th("th_chain", "name", "c-chain").replace("</th>", `<span class="net-key"><span class="sdot ok" aria-hidden="true"></span>${esc(L("net_key"))}</span></th>`)}${th("th_stage", "stage", "c-stage")}${th("th_algo", null, "c-algo")}${th("th_cov", null, "c-cov")}${th("th_prog", "prog", "c-latest")}<th scope="col" class="c-go"><span class="sr">${esc(L("th_open"))}</span></th></tr></thead>
         <tbody id="tbody">${tb.html}</tbody></table></div>
       <div class="showall" id="showall"${tb.total > FIRST ? "" : " hidden"}><button type="button" class="btn" aria-expanded="false" aria-controls="tbody">${esc(L("show_all")(tb.total))}</button><noscript><a class="btn" href="${D.base}data/chains.csv">chains.csv</a></noscript></div>
-      ${submitBox()}
+      <p class="sub-l"><a href="${URL_SUBMIT}" target="_blank" rel="noopener">${esc(L("sub_h"))} ${esc(L("foot_btn_submit"))} ↗</a></p>
     </section>
     <section id="charts" class="layer" aria-labelledby="charts-h">
       ${secH("charts", "", L("charts_h"), "")}

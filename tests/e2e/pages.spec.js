@@ -328,18 +328,10 @@ async function xWindow(request) {
 }
 
 test.describe('Discussion on X', () => {
-  test('Home: the X card counts what the data holds and opens the X page', async ({ page, u, request }) => {
+  test('Home: the quantum-talk card opens the X page, which lists what the data holds', async ({ page, u, request }) => {
     const w = await xWindow(request);
     await page.goto(u(''));
-    const card = page.locator('.kpis .kpi.xk:not(.attk)'); // the attention card shares the card style
-    // the figure is the number of posts; the line under it names how many chains they come from, and the scope (every
-    // chain) is stated in the card's ⓘ, not as a line of its own
-    await expect(card.locator('.v [data-n]')).toHaveText(String(w.posts.length));
-    await expect(card.locator('.l')).toContainText(String(w.chains));
-    await expect(card.locator('.scope-l')).toHaveCount(0);
-    expect(await card.locator('.term').getAttribute('data-scope')).toContain(String(w.total));
-    await expect(card.locator('.term')).toHaveCount(1);
-    await card.locator('a.xk-go').click();
+    await page.locator('.kpis .kpi.talk a[href$="/x/"]').click();
     await page.waitForURL(`**/${u('x/')}`);
     await expect(page.locator('#xlist li[data-t]')).toHaveCount(w.every.length);
   });
@@ -548,15 +540,14 @@ test.describe('Chain page top card says each thing once', () => {
 test.describe('Sharing and citing', () => {
   const local = (h) => h.replace(/^https:\/\/balance0014\.github\.io/, '').replace(/^\/post-quantum-blockchains\//, '');
 
-  test('Every chart (home and milestones) ends with one Share menu and our credit; the menu holds the link, the citation and the data, and no image to download', async ({ page, u, lang, browserName }) => {
+  test('Every chart (home and milestones) has one Share menu in its head; the menu holds the link, the citation and the data, and no image to download', async ({ page, u, lang, browserName }) => {
     test.skip(browserName === 'webkit', 'WebKit does not let a page read the clipboard back; the popover and its copy button are tested in Chromium and Firefox');
     // three charts on the home page and four on the milestones page (the by-year chart is on both)
     for (const [p, n] of [['milestones/', 4], ['', 3]]) {
       await page.goto(u(p));
-      await expect(page.locator('figure.fig .fig-f .share-b')).toHaveCount(n);
-      await expect(page.locator('figure.fig .fig-f .wm')).toHaveCount(n);
-      await expect(page.locator('figure.fig .fig-f .wm').first()).toHaveText('balance0014.github.io/post-quantum-blockchains · @balance0014');
-      await expect(page.locator('figure.fig .fig-f > :not(.share):not(.wm)')).toHaveCount(0);
+      // Share is a small button in the card head; the credit line is printed on the archived images, not on the page
+      await expect(page.locator('figure.fig .fig-h .share-b')).toHaveCount(n);
+      await expect(page.locator('figure.fig .wm, figure.fig .fig-f')).toHaveCount(0);
       // no share card, image download or "other formats" in any share menu: link previews (og:image) still use the images
       await expect(page.locator('.share-pop img, .share-pop .sp-card, .share-pop .sp-more')).toHaveCount(0);
       await expect(page.locator('.share-pop a[href$=".png"], .share-pop a[href$=".svg"]')).toHaveCount(0);
@@ -650,6 +641,13 @@ test.describe('Warning labels', () => {
     await page.goto(u('#chains?view=broken'));
     await expect(page.locator('#tbody tr.row')).toHaveCount(1);
     await expect(page.locator('#tbody tr.row')).toContainText('Raqcoin');
+  });
+  test('The table rows carry no warning, audit or recoverability label', async ({ page, u }) => {
+    await page.goto(u('#chains'));
+    await page.locator('#showall button').click().catch(() => {});
+    await expect(page.locator('#tbody tr.row').first()).toBeAttached();
+    expect(await page.locator('#tbody').locator('.chip.warn, .fls, .fl, .mg, .bar6').count()).toBe(0);
+    expect(((await page.locator('#tbody').allInnerTexts()).join('\n')).match(/old parameters broken|旧参数已被攻破|no audit found|未找到审计/i)).toBeNull();
   });
   test('The native-chain card on the home page shows every chain it names, two per row', async ({ page, u }) => {
     await page.goto(u(''));

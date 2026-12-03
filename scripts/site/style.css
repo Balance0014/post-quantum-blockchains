@@ -435,7 +435,7 @@ table.ledger{width:100%;border-collapse:separate;border-spacing:0;font-size:var(
 .ledger tr.grp td{background:var(--bg);padding:var(--sp-4) var(--sp-3) 10px}
 .grp .gt{font-family:var(--f-display);font-weight:600;font-size:var(--t-base);color:var(--ink)}
 .grp .gs{font-size:var(--t-sm);color:var(--ink-3);margin-left:10px}
-.ledger .c-chain{width:16%}.ledger .c-stage{width:14%}.ledger .c-algo{width:21%}.ledger .c-cov{width:15%}.ledger .c-since{width:11%}.ledger .c-go{width:36px;padding-left:0;padding-right:var(--sp-3);text-align:right}
+.ledger .c-chain{width:16%}.ledger .c-stage{width:14%}.ledger .c-algo{width:21%}.ledger .c-cov{width:12%}.ledger .c-go{width:36px;padding-left:0;padding-right:var(--sp-3);text-align:right}
 .chain{display:grid;gap:3px;min-width:0}
 .chain .nm{font-weight:600;font-size:var(--t-base);color:var(--ink);text-decoration:none}
 .chain .nm:hover{text-decoration:underline}
@@ -496,7 +496,7 @@ table.ledger{width:100%;border-collapse:separate;border-spacing:0;font-size:var(
 .yx small{font-size:10px;color:var(--ink-3)}
 .yds{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin-top:var(--sp-3);align-items:start}
 .yd{border:1px solid var(--line);border-radius:var(--r-md);padding:0 var(--sp-3)}
-.yd > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:var(--sp-3);min-height:40px}
+.yd > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:var(--sp-3);min-height:44px}
 .yd > summary::-webkit-details-marker{display:none}
 .yd > summary b{font:600 var(--t-sm)/1.2 var(--f-mono)}
 .yd > summary span{font-size:var(--t-xs);color:var(--ink-3)}
@@ -1760,3 +1760,19 @@ footer.site .fcredit{font-size:var(--t-xs);color:var(--ink-3);margin:0}
 @media (max-width:640px){footer.site .fmain a,footer.site .fmore>summary{min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}}
 /* an open Share menu sits above the blocks that follow its own and is not clipped by its section (a later chart showed through it) */
 :is(.fig,.card,.answer,.figs,.layer,section,main section):has(.share-b[aria-expanded="true"]){position:relative;z-index:56;content-visibility:visible} /* content-visibility:auto clips what overflows it */
+/* home: one card for quantum talk on X (0.7.3), and the lead-in before the chains on mainnet today */
+.kpis:has(> .talk){display:block;max-width:620px;margin-inline:0;padding:0;overflow:visible}
+.kpi.talk{display:grid;gap:6px}
+.talk-h{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:var(--t-sm)}
+.talk-go{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5)}
+.kpi.talk .xk-n{display:block}
+.v-lead{align-self:center;font-size:var(--t-xs);color:var(--ink-2);margin-right:2px}
+/* table (0.7.3): stage 4-5 say since when under the badge; the network dot has a legend; the submit link is one line */
+.since-s{display:block;margin-top:4px;font-size:var(--t-xs);color:var(--ink-3);white-space:nowrap}
+.net-key{display:inline-flex;align-items:center;gap:5px;margin-left:var(--sp-2);font-size:var(--t-xs);font-weight:400;color:var(--ink-3);text-transform:none;letter-spacing:0}
+.dg{font-size:.8em;color:var(--ink-3);cursor:help;margin-left:2px}
+.sub-l{margin:var(--sp-2) 0 0;text-align:center;font-size:var(--t-sm)}
+.sub-l a{color:var(--ink-2)}
+/* chart cards (0.7.3): Share is a small button in the card head; the credit line is printed only on the archived images */
+.fig-sh{margin-left:auto;display:inline-flex}
+.fig-sh .share-b{padding:4px 10px;font-size:var(--t-xs)}

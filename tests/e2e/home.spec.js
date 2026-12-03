@@ -15,7 +15,7 @@ const unfold = async (page, phone, scope) => {
 test.describe('Home', () => {
   test.beforeEach(async ({ page, u }) => { await page.goto(u('')); });
 
-  test('First screen: title with the usable chains named under it, search, two equal cards, and the X and attention figures', async ({ page }) => {
+  test('First screen: title with the usable chains named under it, search, two equal cards, and one card for quantum talk on X', async ({ page }) => {
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.locator('h1 .term')).toHaveCount(2); // "major chains" and "post-quantum signatures" carry their definitions
     const k = Number(await page.locator('h1 .v-k').textContent());
@@ -26,20 +26,23 @@ test.describe('Home', () => {
     const hs = await page.locator('.entries .entry').evaluateAll((es) => es.map((e) => Math.round(e.getBoundingClientRect().height)));
     if (page.viewportSize().width > 640) expect(new Set(hs).size).toBe(1); // side by side they are one height; on a phone they stack
     await expect(page.locator('.entries .en-nat .hot-c')).toHaveCount(8);
-    await expect(page.locator('.kpis .kpi')).toHaveCount(2);
-    await expect(page.locator('.kpis .kpi .term.i')).toHaveCount(2);
-    await expect(page.locator('.kpis .kpi.attk a[href$="/attention/"]').first()).toBeAttached();
+    await expect(page.locator('.hero .v-tags .v-lead')).toHaveText(/^(On mainnet today:|今天已在主网：)$/);
+    // one card: the 7-day count and its change, linking to the attention page and to the posts on X
+    await expect(page.locator('.kpis .kpi')).toHaveCount(1);
+    await expect(page.locator('.kpis .kpi .term.i')).toHaveCount(1);
+    await expect(page.locator('.kpis .kpi.talk a[href$="/attention/"]')).toHaveCount(1);
+    await expect(page.locator('.kpis .kpi.talk a[href$="/x/"]')).toHaveCount(1);
     await expect(page.locator('.kpis .kpi.attk svg.spark')).toHaveCount(1);
   });
 
-  test('A figure\'s ⓘ shows its definition and links to how the home figures are counted', async ({ page }) => {
+  test('The quantum-talk card\'s ⓘ shows its definition', async ({ page }) => {
     const t = page.locator('.kpis .kpi .term.i').first();
     // the figures sit below the first screen; let the scroll finish first, as a scroll closes an open tooltip
     await t.scrollIntoViewIfNeeded();
     await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
     await t.click();
     await expect(page.locator('#pop')).toBeVisible();
-    await expect(page.locator('#pop a[href*="method/#numbers"]')).toHaveCount(1);
+    await expect(page.locator('#pop')).toContainText(/X|量子/);
   });
 
   test('The table header stays visible just below the site header while the table scrolls (desktop); phones show cards', async ({ page, phone }) => {
@@ -382,16 +385,14 @@ test.describe('Home', () => {
     });
   }
 
-  test('"More" on a row expands the latest step and folds it', async ({ page, phone }) => {
+  test('The latest step in a row is a date and a summary of two lines at most, with the full text on hover', async ({ page, phone }) => {
     test.skip(phone, 'the phone list shows one line per chain; the chain page has the latest step');
     await page.locator('#tbody').scrollIntoViewIfNeeded();
-    const more = page.locator('#tbody .more:visible').first();
-    await expect(more).toBeVisible();
-    await more.click();
-    await expect(more).toHaveAttribute('aria-expanded', 'true');
-    await expect(more.locator('xpath=ancestor::*[contains(@class,"latest")][1]')).toHaveClass(/open/);
-    await more.click();
-    await expect(more).toHaveAttribute('aria-expanded', 'false');
+    const x = page.locator('#tbody .latest .x:not(.na)').first();
+    await expect(x).toHaveAttribute('title', /\S/);
+    const lines = await x.evaluate((e) => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)));
+    expect(lines).toBeLessThanOrEqual(2);
+    await expect(page.locator('#tbody .more')).toHaveCount(0);
   });
 
   test('A table row opens its chain', async ({ page }) => {
@@ -474,7 +475,7 @@ test.describe('Home', () => {
   });
 
   test('"Submit a project" opens the form in a new tab', async ({ page }) => {
-    const a = page.locator('.subbox a');
+    const a = page.locator('.sub-l a');
     await expect(a).toHaveAttribute('href', /new-project/);
     const [tab] = await Promise.all([page.context().waitForEvent('page'), a.click()]);
     await tab.waitForURL(/^https?:/);
@@ -545,12 +546,12 @@ test.describe('Phone first', () => {
     await expect(page.locator('#tbody tr.row .c-latest').first()).toBeHidden();
   });
 
-  test('The figures are one row that swipes', async ({ page }) => {
-    const box = await page.locator('.kpis').evaluate((k) => ({ sw: k.scrollWidth, cw: k.clientWidth, ox: getComputedStyle(k).overflowX }));
-    expect(box.ox).toBe('auto');
-    expect(box.sw).toBeGreaterThan(box.cw);
-    const ys = await page.locator('.kpis .kpi').evaluateAll((ks) => ks.map((k) => Math.round(k.getBoundingClientRect().top)));
-    expect(new Set(ys).size).toBe(1);
+  test('The quantum-talk card fits the screen, with nothing cut in half', async ({ page }) => {
+    const box = await page.locator('.kpis').evaluate((k) => ({ sw: k.scrollWidth, cw: k.clientWidth }));
+    expect(box.sw).toBeLessThanOrEqual(box.cw + 1);
+    const r = await page.locator('.kpis .kpi').boundingBox();
+    expect(r.x).toBeGreaterThanOrEqual(0);
+    expect(r.x + r.width).toBeLessThanOrEqual(page.viewportSize().width + 1);
   });
 
   test('Filters open in a bottom sheet with counts; stage buttons carry their names; "Show N" and Escape close it', async ({ page, lang }) => {
