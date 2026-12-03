@@ -822,8 +822,8 @@ PAGE_FOOT = ('', 'about', 'data', 'cite')  # footer column: the menu group's own
 
 
 # Images with our credit printed on them (charts and chain share cards), rendered once per data version by
-# scripts/archive.py and kept for good in archive/v/<version>/: the site links its downloads and chain share cards to the
-# current version's files, and /v/<version>/ shows every version as it was published.
+# scripts/archive.py and kept for good in archive/v/<version>/: the site uses the current version's chain cards as link
+# previews (og:image), and /v/<version>/ shows every version as it was published.
 ARCHIVE = ROOT / 'archive' / 'v'
 CHART_IDS = {'fig-stages': 'C01', 'fig-since': 'C02', 'fig-months': 'C03', 'fig-years': 'C04', 'fig-run': 'C05', 'fig-algo': 'C06'}
 
