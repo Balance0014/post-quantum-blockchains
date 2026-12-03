@@ -1834,5 +1834,7 @@ main:focus{outline:none}
   .frow .fsel{min-height:32px;padding:4px 10px;border-radius:var(--r-full)}
 }
 /* F2: the native card's years use the stage pill's shape, so both cards read alike; phones keep the year */
-.hot-c .en-y{padding-left:var(--sp-3)}
+.hot-c .en-y{padding-left:var(--sp-3);color:var(--si)}
 .hot-c .en-y .hn{display:inline;color:var(--si);font-weight:600}
+.of-cd{margin:var(--sp-2) 0 0;color:var(--ink-2);font-size:var(--t-sm)}.of-cd b{font-size:var(--t-lg);color:var(--ink)} /* O4: neutral, not an alarm */
+.sc-crd{margin:var(--sp-2) 0 0;font:500 11px/1.4 var(--f-mono);color:var(--ink-3);opacity:.8} /* O8: a screenshot of the stage card keeps where it came from */

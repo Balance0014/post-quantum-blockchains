@@ -175,17 +175,18 @@ test.describe('Fits the screen', () => {
             const s = getComputedStyle(e), r = e.getBoundingClientRect();
             if (r.width < 2 || r.height < 2) continue;
             if (s.overflowX !== 'visible' && e.scrollWidth > e.clientWidth + 1 && e.tagName !== 'SELECT') { out.push(`${name(e)} has its own text cut (${e.scrollWidth} > ${e.clientWidth})`); continue; }
-            let a = e.parentElement, inside = true;
+            let a = e.parentElement, inside = true, inScroller = false;
             while (a && a !== document.body) {
               const as = getComputedStyle(a);
               if (as.overflowX !== 'visible') {
                 const scroller = /(auto|scroll)/.test(as.overflowX) && !hiddenBar(a) || a.matches('.kpis');
+                inScroller = scroller; // a row that scrolls with its scrollbar showing: an item past the screen edge is one swipe away
                 if (!scroller) { const ar = a.getBoundingClientRect(); if (r.left < ar.left - 1 || r.right > ar.right + 1) { inside = false; out.push(`${name(e)} runs past the edge of ${name(a).split(' "')[0]}`); } }
                 break;
               }
               a = a.parentElement;
             }
-            if (inside && !e.closest('.kpis, .tscroll, .of-scroll, .twrap, .tbl, table') && (r.left < -1 || r.right > W + 1)) out.push(`${name(e)} is off the screen (${Math.round(r.left)} to ${Math.round(r.right)})`);
+            if (inside && !inScroller && !e.closest('.kpis, .tscroll, .of-scroll, .twrap, .tbl, table') && (r.left < -1 || r.right > W + 1)) out.push(`${name(e)} is off the screen (${Math.round(r.left)} to ${Math.round(r.right)})`);
           }
           return out;
         });
