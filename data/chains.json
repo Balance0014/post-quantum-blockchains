@@ -1593,7 +1593,7 @@
     "Nile public node, read 2026-12-02: POST https://nile.trongrid.io/wallet/getproposalbyid {\"id\":20628} returns state APPROVED, parameters [{key: 1000, value: 1}], 28 approvals, created 2026-07-02 03:36 UTC; POST https://nile.trongrid.io/wallet/getchainparameters returns getAllowFnDsa512 = 1 and no value for getAllowMlDsa44"
    ],
    "basis_cite": {
-    "url": "https://github.com/tronprotocol/tips/issues/899",
+    "url": "https://github.com/tron-nile-testnet/nile-testnet/blob/bc7752b638d9aa4da413c78645dcff1a1aa8e40a/actuator/src/main/java/org/tron/core/utils/ProposalUtil.java#L1095-L1096",
     "supports": "Nile code: parameter 1000 (ALLOW_FN_DSA_512), which committee proposal 20628 set to 1, switching Falcon-512 on in the Nile testnet."
    }
   },
@@ -2605,7 +2605,7 @@
     "grade": "primary"
    },
    "basis_cite": {
-    "url": "https://github.com/OpenZeppelin/cairo-contracts/releases/tag/v4.1.0-rc.0",
+    "url": "https://voyager.online/class/0x37c7626b50ba517835c9556b53bce57cb6633704bb702f8c2f13a44cf151d5",
     "supports": "Voyager page of a Falcon-512 account class declared on Starknet mainnet."
    }
   },
@@ -2888,7 +2888,7 @@
     "url": "https://github.com/algorand/go-algorand/releases/tag/v5.0.0-stable"
    },
    "basis_cite": {
-    "url": "https://github.com/algorand/go-algorand/blob/da5946a14568c0cbaa2c9daf4241882de12f3c16/config/consensus.go#L1542",
+    "url": "https://lora.algokit.io/mainnet/block/64318659",
     "supports": "Mainnet block 64,318,659, where mainnet moves to consensus version 42, which enables Falcon-1024 accounts."
    }
   },
@@ -8205,7 +8205,7 @@
     }
    ],
    "basis_cite": {
-    "url": "https://github.com/MystenLabs/sui/pull/28530",
+    "url": "https://github.com/MystenLabs/sui/releases/tag/testnet-v1.85.1",
     "supports": "Release testnet-v1.85.1 (protocol 144): ML-DSA-65 account signatures on for every network except mainnet."
    }
   },
@@ -13890,7 +13890,7 @@
     }
    ],
    "basis_cite": {
-    "url": "https://research-development.nomadic-labs.com/ushuaia-announcement.html",
+    "url": "https://spotlight.tezos.com/introducing-quantumnet/",
     "supports": "Tezos Commons announcement of Quantumnet, the test network where tz5 (ML-DSA-44) accounts are enabled."
    }
   },
@@ -16711,7 +16711,7 @@
     "zh": "源自 Bitcoin Core 的开源节点；P2QR 输出的验签代码在 src/consensus/kvanta5p2qr.cpp。传统 ECDSA 描述符只能读取，不能用来生成新地址（1.0.3 版）。"
    },
    "basis_cite": {
-    "url": "https://github.com/Kvanta-Organization/Kvanta5-Core/releases/tag/1.0.0",
+    "url": "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/consensus/kvanta5p2qr.cpp#L192",
     "supports": "Consensus code that verifies ML-DSA-87 signatures for P2QR outputs."
    }
   },

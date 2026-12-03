@@ -35,7 +35,7 @@
   },
   "signal": {
    "en": "Watch for BEP-736 being scheduled into a BSC hard fork, and for BEP-713 being merged.",
-   "zh": "关注 BEP-736 是否排进 BSC 的硬分叉，以及 BEP-713 是否合并。"
+   "zh": "关注 BEP-736 是否排进 BSC 硬分叉、BEP-713 是否合并。"
   },
   "action": {
    "en": "There is no post-quantum step to take now; no post-quantum feature is on BSC testnet or mainnet.",
