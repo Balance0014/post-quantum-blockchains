@@ -109,7 +109,7 @@ const UI = {
     threshold: (m) => `Counts as running while the newest block is under ${m} min old.`,
     queried: "queried",
     st_ok: "Running", st_quiet: "Running · no commits in 90 days", st_stalled: "No recent blocks", st_unknown: "Check unavailable",
-    checked_tag: "Site check", np_tag: "Not counted as progress", tl_nodate: "date not found", tl_earlier: (n) => `Show ${n} earlier`, tl_nd_h: "No date found", tl_closed: "Closed without merge", tl_nothing: (d) => `Site check ${d}: nothing public.`, tl_latest: (d, t) => `Latest: ${d} · ${t}`, k_supply: "Supply", k_algo_note: "Signing details",
+    checked_tag: "Site check", np_tag: "No effect on the stage", tl_nodate: "date not found", tl_earlier: (n) => `Show ${n} earlier`, tl_nd_h: "No date found", tl_closed: "Closed without merge", tl_nothing: (d) => `Site check ${d}: nothing public.`, tl_latest: (d, t) => `Latest: ${d} · ${t}`, k_supply: "Supply", k_algo_note: "Signing details",
     /* a chain whose pre-upgrade keys use broken parameters never gets a bare "Yes" */
     today_lead: (s, tool) => s === 5 ? "Yes, by default." : s === 4 ? (tool ? "Yes, if you opt in." : "Possible on mainnet; no wallet support confirmed yet.") : s === 3 ? "Only on a testnet." : "No.",
     net_view: "Check it on a block explorer", net_src: "Read from", xchk_ok: (h, a) => `Independent explorer: block #${h}, ${a} min old.`, xchk_no: "The independent explorer did not answer.", xchk_none: "Only this source shows an old block, and no independent explorer confirms it, so the network is marked “could not check”.",
@@ -135,7 +135,7 @@ const UI = {
     source: "Source", undated: "Undated", status: "Status",
     c_eyebrow: "Updates", c_title: (n, s) => `${n} change${n === 1 ? "" : "s"} logged, ${s === 0 ? "no stage changes" : s + " stage change" + (s === 1 ? "" : "s")}.`,
     c_sub: "Changes since last week, reviewed by a person.",
-    cr_sub: "Facts corrected in this release, one row per change, by chain.", rel_h: () => "For holders: stage changes and new chains", lp_h: "Latest milestones", lp_sub: (n, d) => `Timeline events from every chain page, ${n} days to ${d}, newest first.`, lp_none: "No timeline event in these days.", lp_cols: ["Date", "Chain", "Type", "What happened", "Source"], rel_none: (p) => `No chain changed stage and no chain was added since version ${p}.`, rel_add: "New chain", cr_all: (n) => `Site corrections (${n})`, cr_n: (n) => `${n} correction${n === 1 ? "" : "s"}`,
+    cr_sub: "Facts corrected in this release, one row per change, by chain.", rel_h: () => "For holders: stage changes and new chains", lp_h: "Latest milestones", lp_sub: (n, d) => `Timeline events from every chain page, ${n} days to ${d}, newest first.`, lp_none: "No timeline event in these days.", lp_cols: ["Date", "Chain", "Type", "What happened", "Source"], rel_none: (p) => `No chain changed stage and no chain was added since version ${p}.`, rel_add: "New chain", s90_h: "Stage changes in the last 90 days", s90_none: "No chain changed stage in the last 90 days.", cr_all: (n) => `Site corrections (${n})`, cr_n: (n) => `${n} correction${n === 1 ? "" : "s"}`,
     cr_line: (d, w) => `Corrected ${d}: ${w}`, cr_f: { timeline: "Timeline", latest: "Latest milestone", since: "Post-quantum since", note: "Note" },
     c_empty_h: "Changes, week by week", c_empty_p: "No issues yet.", c_rss: "Follow by RSS",
     c_s1: "stage changes", c_s2: "changes logged", c_s3: "chains checked", c_stage: "Stage", c_older: "Earlier issues",
@@ -234,7 +234,7 @@ const UI = {
     hot_l: "Largest coins", hot_more: "All chains",
     hold_today: "Can holders use post-quantum signatures today?", hold_signal: "The signal to watch", hold_action: "",
     hist_h: "Rating history", hist_cols: ["Date", "Stage", "Why", "Source"], hist_first: (v) => `First published stage (version ${v})`, hist_note: "", hist_dl: "All chains' rating history (CSV)",
-    mv_h: "Method versions", mv_cols: ["Version", "In effect from", "What changed", "Chains re-rated"], mv_none: "None", mv_dl: "Method versions (CSV)", mv_now: (v) => `Method v${v}`,
+    mv_h: "Method versions", mv_cols: ["Version", "In effect from", "What changed", "Chains re-rated"], mv_none: "None", mv_dl: "Method versions (CSV)", mv_now: (v) => `Method v${v}`, mv_cur: (v) => `In use now: method v${v}.`,
     dates_h: "Dates on this site", dates: (a, n) => [`Data as of ${a}: the newest date behind anything on the site (a network check, a source review or a post on X we opened). Chart source lines and citations carry it.`, `Network data as of ${n}: when the weekly patrol last read each chain's newest block and code activity.`, "Data checked: on each chain page, the day its claims were last checked against their primary sources; its ⓘ lists the network and market-cap dates too.", "X post checked: on each post on X, the day we opened the original post.", "Corrected: the day a fact on the page was corrected; the corrections page lists each one.", "Site check: a row on a chain's timeline recording our own check, not a project event.", "Milestone dates are the day the event happened, in UTC, not the day we read about it.", "A proposal is dated by the day it was first merged into the chain's proposal repository; one never merged, by the day its pull request was opened. Later acceptance or finalisation goes in its status with that date; one closed without merging is listed apart, under the timeline.", "Latest milestone is the newest row on the chain's timeline. Ordinary version releases and code pushes are not timeline events; our own checks are listed separately."],
     ab_title: "About this tracker",
     ab_who_h: "Who builds it", ab_how_h: "How stages are assigned", ab_how: (v) => `Every chain gets a stage from 0 to 5 under published rules (method v${v}). Only primary sources set a stage: running code, releases, chain data and proposal repositories. Plans and announcements are shown, never rated. We make no forecasts.`,
@@ -405,7 +405,7 @@ const UI = {
     threshold: (m) => `最新区块在 ${m} 分钟以内，算正常出块。`,
     queried: "查询时间",
     st_ok: "运行中", st_quiet: "运行中 · 代码 90 天无提交", st_stalled: "近期无新区块", st_unknown: "暂时无法检查",
-    checked_tag: "本站核查", np_tag: "不计入进展", tl_nodate: "未找到日期", tl_earlier: (n) => `显示更早的 ${n} 条`, tl_nd_h: "未找到日期", tl_closed: "未合并即关闭", tl_nothing: (d) => `本站核查 ${d}：没有公开进展。`, tl_latest: (d, t) => `最近：${d} · ${t}`, k_supply: "供应说明", k_algo_note: "签名细节",
+    checked_tag: "本站核查", np_tag: "不影响阶段", tl_nodate: "未找到日期", tl_earlier: (n) => `显示更早的 ${n} 条`, tl_nd_h: "未找到日期", tl_closed: "未合并即关闭", tl_nothing: (d) => `本站核查 ${d}：没有公开进展。`, tl_latest: (d, t) => `最近：${d} · ${t}`, k_supply: "供应说明", k_algo_note: "签名细节",
     today_lead: (s, tool) => s === 5 ? "能，默认就是。" : s === 4 ? (tool ? "能，需要自己选用。" : "主网上可行，还没核实到钱包支持。") : s === 3 ? "只在测试网上。" : "不能。",
     net_view: "去区块浏览器核对", net_src: "读取自", xchk_ok: (h, a) => `独立区块浏览器：第 ${h} 号区块，${a} 分钟前。`, xchk_no: "独立区块浏览器没有响应。", xchk_none: "只有这一个来源显示区块过旧，没有独立的区块浏览器可以印证，所以网络状态记为「暂时无法检查」。",
     own_src: { project: "数据来自项目自己的节点或浏览器，不是独立来源。", community: "数据来自社区运营的区块浏览器。" },
@@ -429,7 +429,7 @@ const UI = {
     source: "出处", undated: "日期不详", status: "状态",
     c_eyebrow: "动态", c_title: (n, s) => `本期记录 ${n} 条变化，${s === 0 ? "没有链调整阶段" : `${s} 条链调整了阶段`}。`,
     c_sub: "上周以来的变化，经人工核对。",
-    cr_sub: "这一版更正过的事实，一处一行，按链分组。", rel_h: () => "对持币人：阶段变化和新增链", lp_h: "最新进展", lp_sub: (n, d) => `截至 ${d} 的 ${n} 天，各链时间线上的事件，新的在上。`, lp_none: "这段时间没有时间线事件。", lp_cols: ["日期", "链", "类型", "事件", "出处"], rel_none: (p) => `与 ${p} 版相比，没有链的阶段变化，也没有新增链。`, rel_add: "新增链", cr_all: (n) => `本站更正（${n} 处）`, cr_n: (n) => `${n} 处更正`,
+    cr_sub: "这一版更正过的事实，一处一行，按链分组。", rel_h: () => "对持币人：阶段变化和新增链", lp_h: "最新进展", lp_sub: (n, d) => `截至 ${d} 的 ${n} 天，各链时间线上的事件，新的在上。`, lp_none: "这段时间没有时间线事件。", lp_cols: ["日期", "链", "类型", "事件", "出处"], rel_none: (p) => `与 ${p} 版相比，没有链的阶段变化，也没有新增链。`, rel_add: "新增链", s90_h: "近 90 天阶段变化", s90_none: "近 90 天没有链的阶段变化。", cr_all: (n) => `本站更正（${n} 处）`, cr_n: (n) => `${n} 处更正`,
     cr_line: (d, w) => `${d} 更正：${w}`, cr_f: { timeline: "时间线", latest: "最新里程碑", since: "抗量子启用时间", note: "备注" },
     c_empty_h: "每周变化记录", c_empty_p: "还没有发布过一期。", c_rss: "用 RSS 订阅",
     c_s1: "次阶段调整", c_s2: "条变化", c_s3: "条链已核对", c_stage: "阶段", c_older: "往期",
@@ -528,7 +528,7 @@ const UI = {
     hot_l: "市值最大的币", hot_more: "全部链",
     hold_today: "今天能不能用上抗量子签名？", hold_signal: "关注信号", hold_action: "",
     hist_h: "评级历史", hist_cols: ["日期", "阶段", "原因", "出处"], hist_first: (v) => `首次公开评级（版本 ${v}）`, hist_note: "", hist_dl: "全部链的评级历史（CSV）",
-    mv_h: "方法版本", mv_cols: ["版本", "生效日期", "改了什么", "因此重评的链"], mv_none: "无", mv_dl: "方法版本（CSV）", mv_now: (v) => `方法 v${v}`,
+    mv_h: "方法版本", mv_cols: ["版本", "生效日期", "改了什么", "因此重评的链"], mv_none: "无", mv_dl: "方法版本（CSV）", mv_now: (v) => `方法 v${v}`, mv_cur: (v) => `现行方法：v${v}。`,
     dates_h: "本站的日期", dates: (a, n) => [`数据截至 ${a}：全站所有内容背后最新的日期（网络核查、出处核对或打开 X 原帖的日子），图表出处行和引用里都写着它。`, `网络数据截至 ${n}：每周巡查最近一次读取各条链最新区块和代码活跃度的日子。`, "数据核对：链页上，说法最近一次对照出处核对的日子；ⓘ 里另列其他日期。", "X 帖核对：每条 X 帖子上，我们打开原帖核对的日子。", "更正：页面上某条事实被更正的日子，更正页逐条列出。", "本站核查：链时间线上记录我们自己核查的一行，不是项目进展。", "里程碑日期是事件发生的日子（UTC），不是我们读到的日子。", "提案的日期取它第一次合并进这条链提案仓库的日子；没合并的，取拉取请求打开的日子。之后的接受、定稿写进状态并带日期；关闭未合并的单列在时间线下方。", "「最新里程碑」取这条链时间线上最新的一行。普通版本发布和代码推送不算时间线事件；我们自己的核对另列。"],
     ab_title: "关于这份进度表",
     ab_who_h: "谁在做", ab_how_h: "阶段判定方法", ab_how: (v) => `每条链按公开规则（方法 v${v}）评定阶段 0 到 5。只有原始出处能判定阶段：在跑的代码、发布版本、链上数据和提案库。计划和公告只展示，不计入阶段判定。我们不做预测。`,
@@ -641,7 +641,7 @@ Object.assign(UI.en, {
   kpi_x: (c, d) => [`posts on X from project accounts and core figures, last ${d} days, `, "about their chain's quantum plans", `; ${c} chains`],
   kpi_x_go: "See the posts on X", kpi_x_note: "",
   kpi_date_line: (d) => `Last checked ${d} · network data weekly, sources monthly`,
-  x_eyebrow: (d) => `Discussion on X · checked to ${d}`, x_title: "What blockchains say about their quantum plans on X",
+  x_eyebrow: () => "Discussion on X", x_title: "What blockchains say about their quantum plans on X",
   x_lede: "What project accounts and core figures say on X about their chain's quantum plans, each original post opened and checked. Claims only: they never set or change a stage.",
   x_s: ["chains", "accounts", "original posts", "in the last 30 days"], x_s_h: (n) => `In the last ${n} days`,
   x_fact: (c, u, r, br, top, tt, tu, nat) => `Of the ${c} chains with posts in these 90 days, ${u} (${nat} of them post-quantum native) offer post-quantum signatures on mainnet and ${r} do not yet (${br}). Of the ${top} chains in the CoinGecko top ${D.top_n} that need upgrading, ${tt} are discussed on X, and ${tu} of those offer post-quantum signatures on mainnet.`,
@@ -663,7 +663,7 @@ Object.assign(UI.zh, {
   kpi_x: (c, d) => [`条 X 帖子：近 ${d} 天项目方账号和核心人物`, "谈抗量子计划", `，${c} 条链`],
   kpi_x_go: "看 X 上的讨论", kpi_x_note: "",
   kpi_date_line: (d) => `最近核对 ${d} · 网络数据每周查，出处每月重核`,
-  x_eyebrow: (d) => `X 上的讨论 · 核对至 ${d}`, x_title: "各条链在 X 上怎么谈抗量子",
+  x_eyebrow: () => "X 上的讨论", x_title: "各条链在 X 上怎么谈抗量子",
   x_lede: "各链项目方账号和核心人物在 X 上怎么说自家的抗量子计划，每条都打开原帖核对。只算说法，不决定也不改变阶段。",
   x_s: ["条链", "个账号", "条原帖", "近 30 天"], x_s_h: (n) => `近 ${n} 天`,
   x_fact: (c, u, r, br, top, tt, tu, nat) => `近 90 天有帖子的 ${c} 条链里，主网已有抗量子签名的 ${u} 条（其中原生抗量子链 ${nat} 条），还没有的 ${r} 条（${br}）；CoinGecko 前 ${D.top_n} 里需要升级的 ${top} 条里有 ${tt} 条在 X 上谈，其中主网已有的 ${tu} 条。`,
@@ -849,7 +849,7 @@ const DEFS = {
     xtalk: "Posts on X about a chain's post-quantum work, by its official accounts or by people with a public identity and a stated role around it: founders, foundations, core developers, proposal authors, researchers, wallets and exchanges. We open every original post and record the date. Claims only: they never set or change a stage.",
     prog: "Post-quantum events with a primary source, one rule for every chain. Counted: the core team opens or merges a post-quantum proposal in the chain's proposal process; the main client merges post-quantum code; a testnet or mainnet turns on or changes a post-quantum scheme; a client release whose notes include a post-quantum change; an audit report of the post-quantum code; the mainnet launch of a post-quantum native chain. Not counted: ordinary releases, comments, target dates and roadmaps, checks that found nothing new, proposals by outside contributors, and changes that touch only validators, not holders' signatures.",
     supply: "A neutral note on a premine, treasury or developer share, with its source. Background only; it never changes a stage.",
-    np: "Shown for context, not counted as post-quantum progress: an ordinary release, a comment, a target date, a check that found nothing new, an outside contributor's proposal, or a change that touches only validators.",
+    np: "Shown for context; it has no effect on the stage: an ordinary release, a comment, a target date, a check that found nothing new, an outside contributor's proposal, or a change that touches only validators.",
     bg_rank: "Background, not a post-quantum measure: CoinGecko market-cap rank.",
     bg_dot: "Background: is the chain still producing blocks? Details on the chain's page.",
     view: "A preset from the five questions above the table.",
@@ -950,7 +950,7 @@ const DEFS = {
     xtalk: "这条链的官方号，或有公开身份、和这条链关系明确的人（创始人、基金会、核心开发者、提案作者、研究者、钱包、交易所）在 X 上谈这条链抗量子进展的原帖，每条都打开核对，并记下日期。只算说法，不决定也不改变阶段。",
     prog: "带原始出处的抗量子事件，所有链用同一条规则。计入：核心团队在该链的提案流程里开出或合并抗量子提案；主要客户端合并抗量子代码；测试网或主网启用或调整抗量子方案；发布说明含抗量子改动的客户端版本；抗量子实现的审计报告发布；原生抗量子链主网上线。不计：普通版本发布、评论表态、目标日期和路线图、没有新发现的核查、外部贡献者的提案、只涉及验证者而不涉及持币人签名的改动。",
     supply: "关于预铸、金库或开发者分成的中性说明，附出处。只是背景信息，不影响阶段。",
-    np: "列出来供参考，不计入抗量子进展：普通版本发布、评论表态、目标日期、没有新发现的核查、外部贡献者的提案，或只涉及验证者的改动。",
+    np: "列出来供参考，不影响阶段：普通版本发布、评论表态、目标日期、没有新发现的核查、外部贡献者的提案，或只涉及验证者的改动。",
     bg_rank: "背景信息，不是抗量子指标：CoinGecko 市值排名。",
     bg_dot: "背景信息：这条链是否还在出块。详情见链的页面。",
     view: "表格上方五个问题之一的预设筛选。",
@@ -2604,7 +2604,10 @@ function renderChanges() {
     const RC = D.recent, lpDays = 90;
     const lpC = L("lp_cols");
     const lpHTML = RC ? `<section class="lp">${RC.length ? `<div class="lp-w"><table class="lp-tab"><colgroup><col class="c-d"><col class="c-c"><col class="c-k"><col><col class="c-s"></colgroup><thead><tr>${lpC.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${RC.map((e) => `<tr class="lp-i${e.np ? " np" : ""}" data-d="${e.date}"><td class="when mono">${esc(fmtDate(e.date))}</td><th scope="row" class="lp-c">${nmL(e.id)}</th><td class="lp-k"><span class="ttag s${TYPE_STAGE[e.type] ?? 0}">${esc(L("types")[e.type] || e.type)}</span></td><td class="lp-t" title="${esc(T(e))}">${e.np ? `<span class="nptag">${esc(L("np_tag"))}</span> ` : ""}${esc(T(e))}</td><td class="lp-s">${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(host(e.url))} ↗</a>` : ""}</td></tr>`).join("")}</tbody></table></div>` : `<p>${esc(L("lp_none"))}</p>`}</section>` : "";
-    const relTop = R && RC ? (R.stage.length || R.added.length ? relHTML.replace('class="card rel"', 'class="card rel hl"') : `<p class="note-small rel-none">${esc(L("rel_none")(R.prev))}</p>`) : relHTML;
+    /* the top line is the last 90 days of the stage history (12-03), not a comparison with the previous release */
+    const S9 = D.stage90, added = R ? R.added : [];
+    const relTop = S9 && RC ? (S9.length || added.length ? `<section class="card rel hl" aria-labelledby="rel-h"><h2 id="rel-h">${esc(L("s90_h"))}</h2><ul>${S9.map((s) => `<li>${nmL(s.id)} · ${esc(L("c_stage"))} <span class="mono">${s.from} → ${s.to}</span> · ${esc(fmtDate(s.date))}${s.url ? ` · <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(host(s.url))} ↗</a>` : ""}</li>`).join("")}${added.map((id) => `<li>${nmL(id)} · ${esc(L("rel_add"))}</li>`).join("")}</ul></section>`
+      : `<p class="note-small rel-none">${esc(L("s90_none"))}</p>`) : relHTML;
     put("app", () => `<div class="page">
     <section class="issue"><span class="eyebrow">${esc(L("c_eyebrow"))}</span><h1>${esc(RC ? L("lp_h") : T(C.title))}</h1>${RC ? `<p data-desc>${esc(L("lp_sub")(lpDays, fmtDate((D.rel && D.rel.date) || D.checked)))}</p>` : ""}</section>
     ${relTop}${lpHTML}
@@ -2928,7 +2931,7 @@ function howHTML() {
   const grades = `<div class="grades">${M.grades.map(([h, g], i) => `<div class="card"><span class="grade ${g} grade-ic" aria-hidden="true">${["●", "◐", "○"][i]}</span><b>${esc(h)}</b><p>${esc(DF.grades[g])}</p></div>`).join("")}</div>`;
   const dims = M.dims.map(([f, what, src, how, lim, scripts]) => `<tr><td>${esc(f)}</td><td>${esc(what)}</td><td>${esc(src)}</td><td>${esc(how)}</td><td>${esc(lim)}</td><td>${scripts.map((p) => `<a href="${blob(p)}" target="_blank" rel="noopener" class="mono">${esc(p)}</a>`).join("<br>")}</td></tr>`).join("");
   return `<section class="how" id="how"><article class="prose">
-    <span class="eyebrow">${esc(L("nav_method"))} · ${esc(L("mv_now")(D.method))}</span><h1>${esc(M.title)}</h1>
+    <span class="eyebrow">${esc(L("nav_method"))}</span><h1>${esc(M.title)}</h1>
     <p class="lede" data-desc>${esc(M.lede)}</p>
     ${tocNav(toc.map(([id, k]) => [id, M[k] || L(k)]))}
     ${H("stages", "scale_h")}${table(M.cols, stages)}
@@ -2949,7 +2952,7 @@ function howHTML() {
     ${D.left_out && D.left_out.length ? `<details class="left"><summary>${esc(M.left_h(D.left_out.length))}</summary>${table(M.left_cols, D.left_out.map((x) => `<tr><td class="mono">#${x.rank}</td><td>${esc(T(x.name))} <span class="mono" style="color:var(--ink-3)">${esc(T(x.symbol))}</span></td><td>${esc(T(x.reason))}${x.note ? PAR(esc(T(x.note))) : ""}</td></tr>`).join(""))}</details>` : ""}
     ${H("updates", "cad_h")}${ul(M.cad)}
     ${H("limits", "open_h")}${ul(M.open)}
-    <h2 id="versions">${esc(L("mv_h"))}</h2>${table(L("mv_cols"), (D.methods || []).slice().reverse().map((m) => `<tr><td class="mono">v${esc(m.version)}</td><td class="mono">${esc(fmtDate(m.date))}</td><td>${esc(T(m))}</td><td>${m.rerated.length ? m.rerated.map((id) => `<a href="${chainURL(id)}">${esc(id)}</a>`).join(", ") : esc(L("mv_none"))}</td></tr>`).join(""))}
+    <h2 id="versions">${esc(L("mv_h"))}</h2><p>${esc(L("mv_cur")(D.method))}</p>${table(L("mv_cols"), (D.methods || []).slice().reverse().map((m) => `<tr><td class="mono">v${esc(m.version)}</td><td class="mono">${esc(fmtDate(m.date))}</td><td>${esc(T(m))}</td><td>${m.rerated.length ? m.rerated.map((id) => `<a href="${chainURL(id)}">${esc(id)}</a>`).join(", ") : esc(L("mv_none"))}</td></tr>`).join(""))}
     <p><a href="${D.base}data/method-versions.csv">${esc(L("mv_dl"))}</a> · <a href="${D.base}data/stage-history.csv">${esc(L("hist_dl"))}</a></p>
     <h2 id="dates">${esc(L("dates_h"))}</h2>${ul(L("dates")(fmtDate(D.asof), fmtDate(D.checked)))}
     ${cite}

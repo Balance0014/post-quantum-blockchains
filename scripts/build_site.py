@@ -1936,6 +1936,10 @@ def main():
     method_versions = hist['method']
     rel = release_diff(views, release, hist)
     recent = recent_events(views, release['date'])
+    # /changes/ top line (12-03): the stage changes of the last 90 days, from the stage history, newest first (no release numbers)
+    lo90 = (date.fromisoformat(release['date']) - timedelta(days=90)).isoformat()
+    stage90 = sorted(({'id': v['id'], 'from': h['from'], 'to': h['to'], 'date': h['date'], 'url': h.get('url')} for v in views
+                      for h in v['history'] if h.get('from') is not None and lo90 < h['date'] <= release['date']), key=lambda x: (x['date'], x['id']), reverse=True)
     asof = data_as_of(views, checked)
     # One example chain per stage for the stage table: the highest-ranked coin at that stage, else the first listed.
     examples = []
@@ -2053,7 +2057,7 @@ def main():
         # the weekly page always exists (with its RSS feed); before the first issue it says so
         since = changes[0]['range']['from'] if changes and 'range' in changes[0] else None
         xnew = sorted(({**t, 'chain': v['id']} for v in views for t in v['x_talk'] if t['date'] >= since), key=lambda t: t['date'], reverse=True) if since else []
-        pages.append((lang, 'changes/', dict(common, page='changes', chains=[], changes=changes, names=names, xnew=xnew, origin=ORIGIN, rel=rel, recent=recent,
+        pages.append((lang, 'changes/', dict(common, page='changes', chains=[], changes=changes, names=names, xnew=xnew, origin=ORIGIN, rel=rel, recent=recent, stage90=stage90,
                                              feed=path_for(lang, 'changes/') + 'feed.xml'),
                       t['changes_title'], t['changes_desc'], None))
         # every issue also has its own address (/changes/YYYY-MM-DD/), so an old issue stays findable; the feed links there
