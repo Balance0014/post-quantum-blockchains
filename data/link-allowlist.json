@@ -48,6 +48,10 @@
   {
    "host": "quantumzeitgeist.com",
    "reason": "Answers 403 to requests from GitHub Actions runners (bot protection); the cited article opened with plain curl when checked by hand on 2026-12-02 (UTC). Cited only as an unverified lead."
+  },
+  {
+   "host": "voyager.online",
+   "reason": "Voyager, the Starknet block explorer, puts automated requests behind a Cloudflare check (403 to GitHub Actions runners and to headless browsers, seen on 2026-12-03 (UTC)). The cited pages are its public contract-class pages."
   }
  ]
 }

@@ -515,9 +515,11 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     const unv = page.locator('.kv').filter({ has: page.locator('.v', { hasText: /^(Not verified|未核实)$/ }) });
     await expect(unv).toHaveCount(1);
     await expect(unv.locator('.k')).toHaveText(/Supply cap|总量上限|Max supply|最大供应量/);
-    // a chain with no token-economics record still shows the supply cap as not verified
+    // every chain has a record since 0.7.3 (12-03); a recorded cap of none reads "No maximum" with its source
     await page.goto(u('chains/verona/'));
-    await expect(page.locator('.kv').filter({ has: page.locator('.v', { hasText: /^(Not verified|未核实)$/ }) })).toHaveCount(1);
+    const none = page.locator('.kv').filter({ has: page.locator('.v', { hasText: /^(No maximum|无上限)/ }) });
+    await expect(none).toHaveCount(1);
+    await expect(none.locator('a[href^="https://"]')).toHaveCount(1);
   });
 });
 
