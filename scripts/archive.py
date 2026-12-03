@@ -2,8 +2,8 @@
 """Render and keep the images of one data version: every home chart and every chain's share card, in English and Chinese,
 as PNG and SVG with our credit lines, chart ID and logo printed on them, plus the data files of that version and a
 SHA256SUMS of all of them.
-They go to archive/v/<version>/ and are never changed afterwards: the site serves them at /v/<version>/, links its
-"Download image" buttons and chain share cards to the current version's files, and /verify/ opens an ID such as v0.5-C03.
+They go to archive/v/<version>/ and are never changed afterwards: the site serves them at /v/<version>/, uses the
+current version's chain cards as link previews (og:image), and /verify/ opens an ID such as v0.5-C03.
 
 Usage:
   python3 scripts/archive.py           render archive/v/<data version>/ (needs Chrome and Node 22+; refuses if it exists)
