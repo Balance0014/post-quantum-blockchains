@@ -1,0 +1,99 @@
+// The reader's place: the language switch, Back and the theme switch keep the reader where they were on the page.
+const { test, expect, pathOf } = require('./helpers');
+
+const other = (lang, path) => (lang === 'zh' ? path.replace('/zh/', '/') : path.replace('/post-quantum-blockchains/', '/post-quantum-blockchains/zh/'));
+const HEADS = 'main h2, main h3';
+// the page puts the place back in steps while it settles (fonts, lazily drawn sections) for up to 1.6 s
+const settled = (page) => page.waitForTimeout(1800);
+
+// scrolls to the middle of the page (a few times: sections drawn lazily change the page's height as they come near), then
+// brings the heading nearest the middle of the screen to 40% of the screen, and returns its position among the page's
+// headings. The heading is more than a screen down the page, so a page that opened at the top would not show it.
+async function middle(page) {
+  for (let i = 0; i < 3; i++) {
+    await page.evaluate(() => window.scrollTo(0, (document.documentElement.scrollHeight - innerHeight) / 2));
+    await page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))));
+  }
+  const i = await page.evaluate((sel) => {
+    const hs = [...document.querySelectorAll(sel)];
+    /* (a page under three screens long, such as the milestones page on a phone with its charts folded, has no such heading) */
+    const low = document.documentElement.scrollHeight > 3 * innerHeight ? 1.3 * innerHeight : 0;
+    let i = -1, best = Infinity;
+    hs.forEach((h, j) => { const t = h.getBoundingClientRect().top; if (h.getClientRects().length && t + scrollY > low && Math.abs(t - innerHeight / 2) < best) { best = Math.abs(t - innerHeight / 2); i = j; } });
+    if (i >= 0) window.scrollBy(0, hs[i].getBoundingClientRect().top - 0.4 * innerHeight);
+    return i;
+  }, HEADS);
+  expect(i, 'a heading near the middle of the page').toBeGreaterThanOrEqual(0);
+  await page.waitForTimeout(300);
+  await expect(page.locator(HEADS).nth(i)).toBeInViewport();
+  return i;
+}
+
+test.describe('The reader keeps their place', () => {
+  for (const path of ['', 'chains/bitcoin/', 'x/', 'milestones/', 'method/']) {
+    test(`The language switch keeps the place: /${path}`, async ({ page, u, lang }) => {
+      await page.goto(u(path));
+      const i = await middle(page);
+      const text = await page.locator(HEADS).nth(i).innerText();
+      const from = pathOf(page);
+      await page.locator('#lang').click();
+      await page.waitForURL((url) => url.pathname === other(lang, from));
+      await settled(page);
+      await expect(page.locator(HEADS).nth(i), `"${text}" is still on screen in the other language`).toBeInViewport();
+    });
+  }
+
+  test('Back from a chain page lands on the same row, with the filter still on', async ({ page, u, phone }) => {
+    await page.goto(u(''));
+    if (phone) await page.locator('#fopen').click(); // on a phone the filters live in a sheet
+    await page.locator('.fbtn[data-k="cat"][data-v="needs_upgrade"]').click();
+    if (phone) await page.locator('#fsheet .fs-done').click();
+    const row = page.locator('#tbody tr.row').nth(5);
+    const id = await row.getAttribute('data-id');
+    await row.evaluate((r) => window.scrollBy(0, r.getBoundingClientRect().top - innerHeight / 2));
+    await page.waitForTimeout(300);
+    const at = page.locator(`#tbody tr.row[data-id="${id}"]`);
+    const y = (await at.boundingBox()).y;
+    await at.locator('a[href*="/chains/"]').first().click();
+    await page.waitForURL(`**/chains/${id}/`);
+    await page.goBack();
+    await expect(page.locator('.fbtn[data-k="cat"][data-v="needs_upgrade"]')).toHaveAttribute('aria-pressed', 'true');
+    expect(decodeURIComponent(new URL(page.url()).hash)).toContain('cat=needs_upgrade');
+    await settled(page);
+    await expect(at, 'the row the reader was at is on screen').toBeInViewport();
+    expect(Math.abs((await at.boundingBox()).y - y), 'at the same place on screen').toBeLessThan(40);
+  });
+
+  test('Back to a chain page from another page lands at the same place', async ({ page, u }) => {
+    await page.goto(u('chains/bitcoin/'));
+    const i = await middle(page);
+    const y = (await page.locator(HEADS).nth(i).boundingBox()).y;
+    await page.goto(u('method/'));
+    await page.goBack();
+    await page.waitForURL('**/chains/bitcoin/');
+    await settled(page);
+    expect(Math.abs((await page.locator(HEADS).nth(i).boundingBox()).y - y), 'the heading is where it was').toBeLessThan(40);
+  });
+
+  test('A link inside the page still jumps to its section, and the skip link still works', async ({ page, u }) => {
+    await page.goto(u('chains/bitcoin/#d-embed'));
+    await expect(page.locator('#d-embed')).toHaveAttribute('open', '');
+    await page.goto(u('method/'));
+    await page.locator('a.skip').focus(); // (WebKit does not move to links with Tab by default)
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#main')).toBeFocused();
+    await page.goto(u('method/#versions'));
+    await expect(page.locator('#versions')).toBeInViewport();
+  });
+
+  test('The theme switch does not move the page', async ({ page, u }) => {
+    await page.goto(u('method/'));
+    const i = await middle(page);
+    const y = await page.evaluate(() => window.scrollY);
+    const top = (await page.locator(HEADS).nth(i).boundingBox()).y;
+    await page.locator('#theme').click();
+    await page.waitForTimeout(300);
+    expect(Math.abs((await page.evaluate(() => window.scrollY)) - y)).toBeLessThan(2);
+    expect(Math.abs((await page.locator(HEADS).nth(i).boundingBox()).y - top)).toBeLessThan(2);
+  });
+});

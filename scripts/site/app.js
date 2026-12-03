@@ -2161,27 +2161,16 @@ function renderHome() {
   window.addEventListener("scroll", () => { if (!spy) spy = requestAnimationFrame(mark); }, { passive: true });
   mark();
   TIP.pos = () => { const qs = stateQS(); return qs ? "#chains?" + qs : (cur !== "overview" && window.scrollY > 40 ? "#" + cur : location.hash); };
-  /* coming back (the browser's Back or Forward) puts the reader where they left: same filters from the address,
-     same "show all" state and the same scroll position, saved when they left the page */
-  const nav = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
-  const back = nav && nav.type === "back_forward" && history.state && typeof history.state.y === "number" ? history.state : null;
-  /* the anchor is the first table row on screen, else the section at the top of the screen, with its distance from
-     the top: sections off screen are drawn lazily at an estimated height, so a bare scroll number lands elsewhere */
-  const anchorNow = () => {
-    for (const r of document.querySelectorAll("#tbody tr.row")) { const t = r.getBoundingClientRect(); if (t.bottom > 0 && t.top < window.innerHeight) return { row: r.dataset.id, off: t.top }; }
-    let s = secs[0]; for (const x of secs) if (x.getBoundingClientRect().top <= 1) s = x;
-    return { sec: s.id, off: s.getBoundingClientRect().top };
-  };
-  window.addEventListener("pagehide", () => { try { history.replaceState(Object.assign({ y: window.scrollY, exp: expanded }, anchorNow()), ""); } catch (e) { /* not allowed in some frames */ } });
+  /* coming back (Back, Forward or a reload) or arriving from the language switch puts the reader where they were: same
+     filters from the address, same "show all" state, and the same row or section at the same place on screen (PLACE,
+     run once the page has been drawn) */
+  const back = PLACE.pending;
+  PLACE.extra = () => ({ exp: expanded });
   if (back && back.exp) expanded = true;
   if (fromHash || back) { renderTable(false); mark(); }
   /* "#timeline", "#chains?…" and other section links: land on the section again once fonts, charts and the sections above
      (drawn lazily with content-visibility, so their height is a guess until then) have settled, unless the reader has scrolled */
-  const backTo = () => {
-    const el = back.row ? document.querySelector(`#tbody tr.row[data-id="${CSS.escape(back.row)}"]`) : back.sec && document.getElementById(back.sec);
-    if (el) window.scrollBy(0, el.getBoundingClientRect().top - back.off); else window.scrollTo(0, back.y);
-  };
-  const sec = back ? { scrollIntoView: backTo } : fromHash ? document.getElementById("chains") : /^#[a-z]+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+  const sec = back ? null : fromHash ? document.getElementById("chains") : /^#[a-z]+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
   if (sec) {
     let moved = false;
     const stop = () => { moved = true; };
@@ -3404,9 +3393,9 @@ const syncTheme = () => { const lab = L(isDark() ? "theme_to_light" : "theme_to_
 themeBtn.addEventListener("click", () => { const next = isDark() ? "light" : "dark"; document.documentElement.setAttribute("data-theme", next); try { localStorage.setItem("pq-theme", next); } catch (e) { /* storage blocked: the choice lasts for this page only */ } syncTheme(); });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncTheme);
 syncTheme();
-/* the language switch opens the same page at the same section, with the same filters */
+/* the language switch opens the same page at the same place on screen (PLACE), with the same filters */
 const langA = document.getElementById("lang");
-langA.addEventListener("click", () => { langA.href = langA.getAttribute("href").split("#")[0] + TIP.pos(); });
+langA.addEventListener("click", () => { langA.href = langA.getAttribute("href").split("#")[0] + TIP.pos(); PLACE.handOver(new URL(langA.href, location.href).pathname); });
 }
 
 /* ---------- /v/{version}/: the images and data files of one data version, as published; #C03 or #bitcoin opens one ---------- */
@@ -3485,9 +3474,101 @@ function glossify(root) {
   }
 }
 
+/* ---------- the reader's place: kept on Back and Forward, on reload and across the language switch ---------- */
+/* The browser's own scroll restoration is switched off: it puts back a bare scroll number before the page is drawn, and
+   sections off screen are drawn lazily at an estimated height, so it lands elsewhere. Instead the place is saved per address
+   (path and hash) in sessionStorage as anchors: the elements with an id (or the table row) at the top of the screen, each
+   with its distance from the top, and put back once the page has been drawn. The language switch hands the same anchors
+   to the other language's page, which has the same ids. */
+const PLACE = (() => {
+  const P = { pending: null, extra: () => ({}), restore: () => {} };
+  if (PRE) return P;
+  const KEY = "pq-place", LKEY = "pq-place-lang", MAX = 40;
+  const here = () => location.pathname + location.hash;
+  const get = (k) => { try { return JSON.parse(sessionStorage.getItem(k) || "null"); } catch (e) { return null; } };
+  const set = (k, v) => { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked or full: the place is not kept */ } };
+  const del = (k) => { try { sessionStorage.removeItem(k); } catch (e) { /* storage blocked */ } };
+  try { history.scrollRestoration = "manual"; } catch (e) { /* not supported: the browser restores as before */ }
+  /* fixed and sticky boxes sit at the same place on screen wherever the page is, so they cannot anchor it */
+  const pinned = (el) => { for (let x = el; x && x.id !== "app"; x = x.parentElement) { const p = getComputedStyle(x).position; if (p === "fixed" || p === "sticky") return true; } return false; };
+  const ref = (el) => (el.id ? { id: el.id } : { row: el.dataset.id });
+  const find = (a) => (a.row ? document.querySelector(`#tbody tr.row[data-id="${CSS.escape(a.row)}"]`) : a.id && document.getElementById(a.id));
+  const now = () => {
+    const vh = window.innerHeight, a = [];
+    let box = null, boxH = Infinity;
+    const els = [...document.querySelectorAll("#app [id], #tbody tr.row[data-id]")].filter((e) => e instanceof HTMLElement && !/^(INPUT|SELECT|TEXTAREA|BUTTON|OPTION)$/.test(e.tagName));
+    const vis = [];
+    for (const el of els) {
+      if (!el.getClientRects().length) continue;
+      const r = el.getBoundingClientRect();
+      if (r.top >= 0 && r.top < vh) vis.push([r.top, el]);
+      else if (r.top < 0 && r.bottom > 0 && r.height < boxH && !pinned(el)) { box = [r, el]; boxH = r.height; } /* the smallest box across the top edge */
+    }
+    vis.sort((x, y) => x[0] - y[0]);
+    for (const [t, el] of vis) { if (a.length >= 3) break; if (!pinned(el)) a.push(Object.assign(ref(el), { off: Math.round(t) })); }
+    if (box) a.push(Object.assign(ref(box[1]), { off: Math.round(box[0].top), frac: -box[0].top / box[0].height }));
+    const max = document.documentElement.scrollHeight - vh;
+    return Object.assign({ y: Math.round(window.scrollY), f: max > 0 ? window.scrollY / max : 0, a }, P.extra());
+  };
+  const save = (k) => {
+    const all = get(KEY) || {};
+    delete all[k]; all[k] = now(); /* the newest last; the oldest addresses are dropped past MAX */
+    const ks = Object.keys(all); ks.slice(0, Math.max(0, ks.length - MAX)).forEach((x) => delete all[x]);
+    set(KEY, all); last = k;
+  };
+  /* rec.x: from the other language, whose text has other heights: a box across the top edge keeps its fraction, not its pixels */
+  const apply = (rec) => {
+    for (const a of rec.a || []) {
+      const el = find(a);
+      if (!el || !el.getClientRects().length) continue;
+      const r = el.getBoundingClientRect();
+      window.scrollBy(0, r.top - (rec.x && a.frac != null ? -a.frac * r.height : a.off));
+      return;
+    }
+    window.scrollTo(0, rec.x ? rec.f * (document.documentElement.scrollHeight - window.innerHeight) : rec.y);
+  };
+  /* put it back now, after the next frames, once fonts and images have loaded and a little later (lazily drawn sections
+     settle their height as they come near), unless the reader has started to scroll, touch or type */
+  P.restore = (rec) => {
+    const INPUT = ["wheel", "touchstart", "keydown", "pointerdown"];
+    let done = false;
+    const stop = () => { done = true; INPUT.forEach((k) => window.removeEventListener(k, stop, true)); };
+    INPUT.forEach((k) => window.addEventListener(k, stop, { capture: true, passive: true }));
+    const go = () => { if (!done) apply(rec); };
+    go(); requestAnimationFrame(() => { go(); requestAnimationFrame(go); });
+    if (document.fonts) document.fonts.ready.then(() => requestAnimationFrame(go));
+    if (document.readyState !== "complete") window.addEventListener("load", go, { once: true });
+    [300, 800].forEach((t) => setTimeout(go, t));
+    setTimeout(() => { go(); stop(); }, 1600);
+  };
+  /* where this page should open: the language switch's hand-over (used once, within a minute), else the saved place when
+     the reader comes back with Back or Forward or reloads */
+  const nav = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+  const h = get(LKEY);
+  if (h) del(LKEY);
+  if (h && h.to === location.pathname && Date.now() - h.at < 60000 && (!nav || nav.type === "navigate")) P.pending = Object.assign(h.rec, { x: 1 });
+  else if (nav && (nav.type === "back_forward" || nav.type === "reload")) P.pending = (get(KEY) || {})[here()] || null;
+  /* saved as the reader scrolls (a pause of 0.2 s), when they follow a link and when the page is left */
+  let last = here(), st = 0;
+  window.addEventListener("scroll", () => { const k = here(); clearTimeout(st); st = setTimeout(() => { if (here() === k) save(k); }, 200); }, { passive: true });
+  document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("a[href]")) { clearTimeout(st); save(here()); } }, true);
+  window.addEventListener("pagehide", () => { clearTimeout(st); save(here()); });
+  /* the language switch: the other page reads the anchors once it has been drawn */
+  P.handOver = (to) => set(LKEY, { to, at: Date.now(), rec: now() });
+  /* Back or Forward inside the page (between #… addresses): the browser no longer scrolls, so the saved place is put back;
+     the place being left is saved first (the browser has not moved yet) */
+  window.addEventListener("hashchange", () => { last = here(); });
+  window.addEventListener("popstate", () => {
+    if (last !== here()) { clearTimeout(st); const k = here(); save(last); last = k; }
+    const rec = (get(KEY) || {})[here()];
+    if (rec) P.restore(rec);
+  });
+  return P;
+})();
+
 /* ---------- start ---------- */
 ({ home: renderHome, chain: renderChain, changes: renderChanges, x: renderX, method: renderMethod, data: renderData, about: renderAbout, disclaimer: renderDisclaimer, prose: renderProse, notes: renderNotes, attention: renderAttention, designers: renderDesigners, milestones: renderMilestones, official: renderOfficial, archive: renderArchive, verify: renderVerify })[D.page]();
 if (PRE) globalThis.OUT = OUT;
 else if ((D.page === "home" || D.page === "milestones") && /[?&]shot=1\b/.test(location.search)) buildShots();
-else { glossify(document.getElementById("app")); initCite(); initShare(); }
+else { glossify(document.getElementById("app")); initCite(); initShare(); if (PLACE.pending) PLACE.restore(PLACE.pending); }
 if (!PRE) initErrors();
