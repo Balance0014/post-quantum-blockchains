@@ -590,7 +590,7 @@ test.describe('Phone first', () => {
     await expect(list.first()).toHaveAttribute('href', /chains\/[a-z0-9-]+\/$/);
     await b.click();
     await expect(fig.locator('#am-list')).toBeHidden();
-    expect(await fig.locator('tbody th').allInnerTexts()).not.toContainEqual(expect.stringMatching(/, own construction|自研方案$/));
+    expect(await fig.locator('tbody th').allInnerTexts()).not.toContainEqual(expect.stringMatching(/, custom scheme|自研方案$/));
   });
 
   test('Folded blocks open with one tap on their header row', async ({ page }) => {

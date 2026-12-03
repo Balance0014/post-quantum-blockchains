@@ -819,6 +819,8 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 .latest .n9{font-size:var(--t-xs);color:var(--ink-3);font-family:var(--f-mono)}
 .latest .n9.on{color:var(--accent-ink)}
 .latest .x.na{color:var(--ink-3)}
+.latest.np .d,.latest.np .x{color:var(--ink-3)}
+.latest.np .nptag{margin-left:6px;vertical-align:1px}
 .dg{color:var(--warn);font-weight:600;margin-left:2px}
 .keybar .kd{color:var(--ink-3)}
 /* sort dropdown */

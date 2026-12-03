@@ -554,9 +554,9 @@ test.describe('404 page', () => {
 
 test.describe('Lists of X posts say each thing once', () => {
   for (const path of ['chains/bitcoin/', 'chains/ethereum/', 'x/']) {
-    test(`/${path}: "original post checked" at most once per list, and a person's role once per run of their posts`, async ({ page, u, lang }) => {
+    test(`/${path}: "original post last checked" at most once per list, and a person's role once per run of their posts`, async ({ page, u, lang }) => {
       await page.goto(u(path));
-      const word = lang === 'zh' ? '原帖核对于' : 'original post checked';
+      const word = lang === 'zh' ? '原帖最近核对' : 'original post last checked';
       const r = await page.evaluate((word) => [...document.querySelectorAll('ol.xl')].map((ol) => {
         const box = ol.parentElement, n = (box.textContent.match(new RegExp(word, 'g')) || []).length;
         const li = [...ol.children].filter((x) => x.querySelector('.xh'));
@@ -616,8 +616,8 @@ test.describe('Sharing and citing', () => {
     await pop.locator('.sp-cite > summary').click();
     await expect(pop.locator('.sp-cite pre')).toHaveCount(3);
     await expect(pop.locator('.sp-cite pre').nth(0)).toHaveText(lang === 'zh'
-      ? /^数据来源：抗量子区块链进度表（balance0014\.github\.io\/post-quantum-blockchains\/zh\/#fig-stages） · github\.com\/Balance0014\/post-quantum-blockchains · 作者 @balance0014（x\.com\/balance0014），核对于 \S+，数据版本 v[\d.]+。$/
-      : /^Data: Post-Quantum Blockchains \(balance0014\.github\.io\/post-quantum-blockchains\/#fig-stages\) · github\.com\/Balance0014\/post-quantum-blockchains · by @balance0014 \(x\.com\/balance0014\), checked .+, data version v[\d.]+\.$/);
+      ? /^数据来源：抗量子区块链进度表（balance0014\.github\.io\/post-quantum-blockchains\/zh\/#fig-stages） · github\.com\/Balance0014\/post-quantum-blockchains · 作者 @balance0014（x\.com\/balance0014），最近核对 \S+，数据版本 v[\d.]+。$/
+      : /^Data: Post-Quantum Blockchains \(balance0014\.github\.io\/post-quantum-blockchains\/#fig-stages\) · github\.com\/Balance0014\/post-quantum-blockchains · by @balance0014 \(x\.com\/balance0014\), last checked .+, data version v[\d.]+\.$/);
     await expect(pop.locator('.sp-cite pre').nth(1)).toHaveText(/^Zhao, B\. \(\d{4}\)\. Post-Quantum Blockchains \(data version v[\d.]+\) \[Data set\]\. Retrieved .+, from https:\/\//);
     await pop.locator('.sp-cite [data-shc]').nth(2).click();
     expect(await clip(page)).toMatch(/^@misc\{pqblockchains\d{4},\n  author = \{Zhao, Balance\},\n  title = \{Post-Quantum Blockchains\},/);

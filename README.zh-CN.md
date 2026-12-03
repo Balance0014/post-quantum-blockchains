@@ -2,7 +2,7 @@
 
 一张持续维护、逐条核对出处的全景图，记录抗量子密码在区块链里的应用：哪些网络在用、用在哪里、有什么限制。项目方可以自己提交，每一条都标着最后核对的日期。
 
-**[打开网站](https://balance0014.github.io/post-quantum-blockchains/zh/)**：需要升级的链（含 CoinGecko 前 200 里的）、原生抗量子链和还没上主网的抗量子项目，每条评定阶段 0 到 5，每周巡查一次（[阶段判定规则](docs/stages.md)，英文）。
+**[打开网站](https://balance0014.github.io/post-quantum-blockchains/zh/)**：需要升级的链（含 CoinGecko 前 200 里的）、原生抗量子链和主网未上线的抗量子项目，每条评定阶段 0 到 5，每周巡查一次（[阶段判定规则](docs/stages.md)，英文）。
 
 **[提交项目](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=new-project.yml)** · [项目对比](docs/projects.md) · [资源列表](docs/resources.md) · [签名尺寸](docs/signature-sizes.md) · [下载 CSV](data/projects.csv) · [纠错](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=correction.yml) · [English](README.md)
 
@@ -10,7 +10,7 @@
 数据截至 2026 年 12 月 2 日：
 
 - CoinGecko 前 200 里需要升级的 73 条（都有自己的网络）里，今天有 **4** 条能让持币人在主网用上抗量子签名：NEAR Protocol、Bittensor、Algorand、Starknet；另有 **24** 条原生抗量子链，从创世起就默认使用抗量子签名。
-- 收录的 **106** 条链里，**33** 条已在主网可选用或默认使用抗量子签名（默认 24 条、可选 9 条）。
+- 收录的 **106** 条链里，**33** 条已在主网可选或默认使用抗量子签名（默认 24 条、可选 9 条）。
 - 近 90 天有 **114** 条 X 原帖是官方号或核心人物在谈抗量子，来自 106 条里的 45 条链，逐条核对：[看 X 上的讨论](https://balance0014.github.io/post-quantum-blockchains/zh/x/)。
 <!-- /summary -->
 
@@ -29,7 +29,7 @@
 
 - **25 个里有 20 个**，日常交易默认就走抗量子方案。
 - **4 个**只把它做成可选账户、可选锁或演示：Nexus、Starknet、Algorand、Nervos CKB。
-- **1 个**还没上主网：QANplatform（测试网）。
+- **1 个**主网未上线：QANplatform（测试网）。
 <!-- /projects-summary -->
 
 **收录门槛**：每条说法都要有公开的一手出处，比如发布说明、规格文档、治理记录，或固定到具体提交的代码；还要写清状态：主网默认开启、可选、测试网、演示还是计划中。完整标准见[方法说明](docs/methodology.md)（英文）和下文[提交项目](#提交项目)。
@@ -46,7 +46,7 @@
 
 ### 部署时间线
 
-每张卡片上的年份是卡片写明的那个节点：主网上线、后来的密码学升级，或者公开测试网，不代表卡片上的功能当年都已经有了。卡片左侧的竖条表示抗量子方案是默认开启、可选或演示，还是还没上主网。
+每张卡片上的年份是卡片写明的那个节点：主网上线、后来的密码学升级，或者公开测试网，不代表卡片上的功能当年都已经有了。卡片左侧的竖条表示抗量子方案是默认开启、可选或演示，还是主网未上线。
 
 ![各项目抗量子部署时间线，含共识机制、抗量子方案、算法可替换性和限制](charts/deployment-timeline.svg)
 

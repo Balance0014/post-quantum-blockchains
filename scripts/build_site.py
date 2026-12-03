@@ -72,11 +72,11 @@ CHIPS = {
     'fips205': {'tone': 'std', 'en': 'SLH-DSA · NIST FIPS 205', 'zh': 'SLH-DSA · NIST 标准 FIPS 205'},
     'falcon': {'tone': 'std', 'en': 'Falcon · NIST-selected (FIPS 206 in development)', 'zh': 'Falcon · NIST 选定（FIPS 206 制定中）'},
     'xmss': {'tone': 'std', 'en': 'XMSS · IETF RFC 8391, NIST SP 800-208', 'zh': 'XMSS · IETF 标准 RFC 8391、NIST SP 800-208'},
-    'family': {'tone': 'fam', 'en': 'NIST family · pre-standard version or parameters not reviewed', 'zh': 'NIST 同族 · 标准前版本或参数未核'},
+    'family': {'tone': 'fam', 'en': 'NIST family · pre-standard version or parameters, no outside review', 'zh': 'NIST 同族 · 标准前版本或参数，未经外部评估'},
     'sphincs': {'tone': 'fam', 'en': 'SPHINCS+ · basis of SLH-DSA', 'zh': 'SPHINCS+ · SLH-DSA 的前身'},
     'wots': {'tone': 'warn', 'en': 'Hash-based · not a standard on its own', 'zh': '哈希签名 · 单独使用无对应标准'},
-    'nonstd': {'tone': 'warn', 'en': 'Not a NIST standard', 'zh': '非 NIST 标准'},
-    'custom': {'tone': 'warn', 'en': 'Custom construction', 'zh': '项目自研构造'},
+    'nonstd': {'tone': 'warn', 'en': 'Not a NIST or IETF standard', 'zh': '非 NIST/IETF 标准'},
+    'custom': {'tone': 'warn', 'en': 'Custom scheme', 'zh': '自研方案'},
     'broken': {'tone': 'warn', 'en': 'Old parameters broken', 'zh': '旧参数已被攻破'},
     'none': {'tone': 'fam', 'en': 'No post-quantum scheme yet', 'zh': '尚无抗量子方案'},
 }
@@ -261,7 +261,7 @@ PARAMS = ((r'ML-DSA-44', 'ML-DSA-44', 2, 'mldsa44'), (r'ML-DSA-65|Dilithium3', '
 
 
 def algo_params(c, sizes):
-    """Security level and reference sizes of the parameter sets the chain's algorithm text names.
+    """NIST security category and reference sizes of the parameter sets the chain's algorithm text names.
     A project's own construction or variant is 'unassessed': we do not rate a scheme no outside body has reviewed."""
     st = standard_status(c)
     if st in ('custom', 'var', 'nonstd'):
@@ -322,7 +322,13 @@ def progress(c, checked):
     last = max(ev, key=lambda m: day_of(m['date']), default=None)
     latest = {'date': last['date'], 'en': last['name'], 'zh': last.get('zh'), 'grade': last.get('grade', 'primary'),
               'url': last.get('source_url'), 'type': last['type']} if last else None
-    return {'n90': n90, 'y1': y1, 'latest': latest}
+    # the "Latest milestone" column: the newest dated timeline row, our own checks excepted; a row that is not counted as
+    # progress (progress: false) still shows there, marked as not counted
+    rows = [m for m in c.get('milestones', []) if m.get('verified', True) and not m.get('checked') and DATED.match(m.get('date') or '')]
+    row = max(rows, key=lambda m: day_of(m['date']), default=None)
+    last = {'date': row['date'], 'en': row['name'], 'zh': row.get('zh'), 'grade': row.get('grade', 'primary'),
+            'url': row.get('source_url'), 'type': row['type'], 'np': row.get('progress') is False} if row else None
+    return {'n90': n90, 'y1': y1, 'latest': latest, 'last': last}
 
 
 def field(c, key):
@@ -339,8 +345,8 @@ LOGO_BARS = ''.join(f'<rect x="{6 + i * 3.4:.1f}" y="{25 - (i + 1) * 3}" width="
 LOGO_SVG = f'<svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#1c1630"/>{LOGO_BARS}</svg>'
 
 
-STAGE_NAMES = {'en': ['Nothing public', 'Research', 'Proposal', 'Testnet', 'Mainnet opt-in', 'Default'],
-               'zh': ['无公开进展', '研究阶段', '已有提案', '仅限测试网', '主网可选用', '默认抗量子签名']}
+STAGE_NAMES = {'en': ['No public work', 'Research', 'Proposal', 'Testnet', 'Mainnet opt-in', 'Mainnet default'],
+               'zh': ['暂无公开进展', '研究', '提案', '测试网', '主网可选', '主网默认']}
 
 KIND_ZH = {
     'algorithm specification or reference implementation': '算法规范或参考实现', 'attack reproduction': '攻击复现',
@@ -358,21 +364,21 @@ TEXT = {
            'home_title': 'Post-Quantum Blockchains: which chains are quantum-resistant today',
            'home_desc': 'Is Bitcoin quantum-resistant? A source-checked tracker of post-quantum signatures on the chains that need upgrading, including those in the CoinGecko top 200, and on chains built post-quantum: {n} chains listed, each rated 0 to 5, with network data checked every week.',
            'chain_title': 'Is {name}{sp}quantum-resistant? Post-quantum status, sources and date',
-           'chain_q': 'Is {name} quantum-resistant?', 'og_alt_card': '{name}: stage {s} · {sn}. Sources checked {d} · Post-Quantum Blockchains by @balance0014', 'og_alt': 'Post-Quantum Blockchains: {n} chains rated from stage 0 to 5, each checked against primary sources.',
-           'method_title': 'How we rate post-quantum readiness · Post-Quantum Blockchains',
+           'chain_q': 'Is {name} quantum-resistant?', 'og_alt_card': '{name}: stage {s} · {sn}. Last checked {d} · Post-Quantum Blockchains by @balance0014', 'og_alt': 'Post-Quantum Blockchains: {n} chains rated from stage 0 to 5, each checked against primary sources.',
+           'method_title': 'Method: how stages are assigned · Post-Quantum Blockchains',
            'data_title': 'Data, API and embeds · Post-Quantum Blockchains',
            'arch_title': 'Data version {v}: the charts as published',
            'vf_title': 'Check a chart or screenshot ID',
            'data_desc': 'Download the data, read it as a JSON API, embed a live badge or card for any chain, and see the license. CC BY 4.0: free to republish with credit.',
-           'changes_title': 'This week in post-quantum blockchains · Post-Quantum Blockchains',
-           'feed_title': 'This week in post-quantum blockchains',
+           'changes_title': 'Weekly changes in post-quantum blockchains · Post-Quantum Blockchains',
+           'feed_title': 'Weekly changes in post-quantum blockchains',
            'feed_item': lambda a, b, n, m: f"{a} to {b}: {n} change{'' if n == 1 else 's'}, {'no stage changes' if m == 0 else str(m) + ' stage change' + ('' if m == 1 else 's')}",
            'changes_desc': 'What the weekly patrol found: new releases, proposal status changes, network status changes and stage changes, each with its source; and the facts we corrected, by chain.',
            'att_title': 'Quantum attention: posts on X mentioning quantum and crypto keywords, week by week · Post-Quantum Blockchains',
            'att_desc': 'Posts on X mentioning quantum and crypto keywords, counted every day since 2018 from X’s official counts, with the peaks and what happened at the same time. CC BY 4.0: free to republish with credit.',
            'x_title': 'What blockchains say about their quantum plans on X · Post-Quantum Blockchains',
            'nf_title': 'Page not found · Post-Quantum Blockchains', 'nf_h': 'This page does not exist.', 'nf_p': 'The link may be old, or the chain may be listed under another name. Search the table or start from the overview.',
-           'nf_search': 'Search chains, schemes or tickers', 'nf_go': 'Search', 'nf_all': 'All chains', 'nf_method': 'How we rate',
+           'nf_search': 'Search chains, schemes or tickers', 'nf_go': 'Search', 'nf_all': 'All chains', 'nf_method': 'Method',
            'nf_none': 'No chain matches “{q}”.', 'nf_dym': 'Did you mean: ', 'nf_native': 'See the post-quantum native chains', 'nf_hint': 'Try the English name or the ticker (such as BTC or ETH).',
            'nf_tok': ['Tokens issued on another chain (ERC-20, SPL, BEP-20) follow that chain: see ', 'Ethereum', ', ', 'Solana', ' or ', 'BNB Chain', '.'],
            'about_title': 'About · Post-Quantum Blockchains',
@@ -386,21 +392,21 @@ TEXT = {
            'home_title': '抗量子区块链进度表：哪些链主网已有抗量子签名',
            'home_desc': '比特币能抗量子吗？逐条核对出处的抗量子进度表，覆盖需要升级的链（含 CoinGecko 前 200 里的）和原生抗量子链，收录 {n} 条，每条评定阶段 0 到 5；网络数据每周巡查，出处每月重核。',
            'chain_title': '{name}{sp}能抗量子吗？抗量子进展、出处和核对日期',
-           'chain_q': '{name}{sp}能抗量子吗？', 'og_alt_card': '{name}：阶段 {s} · {sn}。出处核对于 {d} · 抗量子区块链进度表，作者 @balance0014', 'og_alt': '抗量子区块链进度表：{n} 条链按阶段 0 到 5 评定，每条都对照出处核对。',
-           'method_title': '阶段判定方法 · 抗量子区块链进度表',
+           'chain_q': '{name}{sp}能抗量子吗？', 'og_alt_card': '{name}：阶段 {s} · {sn}。最近核对 {d} · 抗量子区块链进度表，作者 @balance0014', 'og_alt': '抗量子区块链进度表：{n} 条链按阶段 0 到 5 评定，每条都对照出处核对。',
+           'method_title': '方法说明 · 抗量子区块链进度表',
            'data_title': '数据、接口和嵌入 · 抗量子区块链进度表',
            'arch_title': '数据版本 {v}：发布时的原版图',
            'vf_title': '核对图或截图的编号',
            'data_desc': '下载数据、按 JSON 接口读取、给任意一条链嵌入实时更新的徽章或卡片，以及授权说明。CC BY 4.0：注明出处即可转载。',
-           'changes_title': '本周抗量子进展 · 抗量子区块链进度表',
-           'feed_title': '本周抗量子进展',
+           'changes_title': '每周变化 · 抗量子区块链进度表',
+           'feed_title': '每周变化',
            'feed_item': lambda a, b, n, m: f"{a} 至 {b}：本期 {n} 条变化，{'没有链调整阶段' if m == 0 else f'{m} 条链调整了阶段'}",
            'changes_desc': '每周巡查发现的变化：新发布版本、提案状态、网络状态和阶段调整，每条都附出处；以及我们更正过的事实，按链列出。',
-           'att_title': '量子热度：X 上提到量子和加密关键词的帖子，按周 · 抗量子区块链进度表',
+           'att_title': '量子关注度：X 上提到量子和加密关键词的帖子，按周 · 抗量子区块链进度表',
            'att_desc': 'X 上提到量子和加密关键词的帖子，2018 年起逐日统计，来自 X 官方计数，标出高峰和同期发生的事。CC BY 4.0：注明出处即可转载。',
            'x_title': '各条链在 X 上怎么谈抗量子 · 抗量子区块链进度表',
            'nf_title': '页面不存在 · 抗量子区块链进度表', 'nf_h': '这个页面不存在。', 'nf_p': '链接可能已经过时，或者这条链用的是另一个名字。可以在表格里搜索，或者从总览开始。',
-           'nf_search': '搜索链、签名方案或代码', 'nf_go': '搜索', 'nf_all': '全部链', 'nf_method': '阶段判定方法',
+           'nf_search': '搜索链、签名方案或代码', 'nf_go': '搜索', 'nf_all': '全部链', 'nf_method': '方法说明',
            'nf_none': '没有找到「{q}」。', 'nf_dym': '你是不是要找：', 'nf_native': '看原生抗量子链', 'nf_hint': '试试英文名、代号（如 BTC、ETH），或中文名的拼音（如狗狗币打 gougoubi 或 ggb）。',
            'nf_tok': ['发在别的链上的代币（ERC-20、SPL、BEP-20）跟着所在的链走：看', '以太坊', '、', 'Solana', ' 或 ', 'BNB Chain', '。'],
            'about_title': '关于我们 · 抗量子区块链进度表',
@@ -1015,11 +1021,11 @@ ATT_SVG_TEXT = {
            'alt': lambda l: f"Quantum attention: posts on X per week mentioning quantum and crypto keywords since 2018; last 7 days to {l['to']}: {l['all']:,} posts (Post-Quantum Blockchains by @balance0014)",
            'foot': lambda a, b: f'Source: X official post counts per day, one public query, reposts left out, {a} to {b}',
            'credit': embeds.CREDIT_EN},
-    'zh': {'title': '量子热度：X 上提到量子和加密关键词的帖子，每周',
+    'zh': {'title': '量子关注度：X 上提到量子和加密关键词的帖子，每周',
            'sub': lambda l: f"最近 7 天（{l['from']}–{l['to']}）：{l['all']:,} 条，是过去 52 周平均的 {l['vs_52w_avg_x']} 倍",
            'mark': '近 7 天（已结束）',
            'key': ('英文', '中文', '其他语言', '标记周（垃圾信息或原因未明）', '本周进行中（第 {k}/7 天）'),
-           'alt': lambda l: f"量子热度：2018 年起 X 上每周提到量子和加密关键词的帖子；截至 {l['to']} 的最近 7 天 {l['all']:,} 条（抗量子区块链进度表，作者 @balance0014）",
+           'alt': lambda l: f"量子关注度：2018 年起 X 上每周提到量子和加密关键词的帖子；截至 {l['to']} 的最近 7 天 {l['all']:,} 条（抗量子区块链进度表，作者 @balance0014）",
            'foot': lambda a, b: f'来源：X 官方逐日帖子计数，查询条件公开，不含转帖，{a} 至 {b}',
            'credit': embeds.CREDIT_ZH},
 }
@@ -1154,6 +1160,8 @@ def home_view(v, lang):
     h['next'] = one_lang((v['four'] or {}).get('next'), lang) if v['stage'] == 3 else None
     if h['prog'].get('latest'):
         h['prog'] = dict(h['prog'], latest=one_lang(h['prog']['latest'], lang))
+    if h['prog'].get('last'):
+        h['prog'] = dict(h['prog'], last=one_lang(h['prog']['last'], lang))
     h['since'] = {k: v['since'][k] for k in ('date', 'basis', 'grade')} if v['since'] else None
     h['net'] = {'status': n['status'], 'block': {'ok': bool(b.get('ok')), 'age': b.get('age'), 'url': bool(b.get('url'))},
                 'code': {'repo': bool(code.get('repo')), 'c90': code.get('c90')} if code else None}
@@ -1250,7 +1258,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
     lines = [f'# {TEXT["en"]["brand"]}', '',
              f'> An open, source-checked tracker of post-quantum signatures on blockchains. {len(views)} chains, each rated on '
              f'a 0 to 5 scale from primary sources (0 nothing public, 1 research, 2 proposal, 3 testnet, 4 mainnet opt-in, '
-             f'5 post-quantum by default). Network data checked {checked}; version {release["version"]}. It rates only what is '
+             f'5 post-quantum by default). Network data as of {checked}; version {release["version"]}. It rates only what is '
              f'already live, does not predict when current cryptography might be broken and says nothing about prices.', '',
              'Three categories, from two facts (is there a mainnet; did it start with post-quantum signatures by default): '
              f'chains that need upgrading ({sum(1 for v in views if v["category"] == "needs_upgrade")}: mainnet launched with classical signatures, stage 0 to 4, or 5 once post-quantum becomes the default), '
@@ -1265,7 +1273,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
              f'- [Method]({ORIGIN + base}method/): how stages are rated, evidence grades, network checks, coverage and limits']
     lines.append(f'- [On X]({ORIGIN + base}x/): every post on X we have recorded, newest first (headline numbers cover the last {X_DAYS} days), by official accounts '
                  f'and people with a public identity around each chain, about its post-quantum plans; each original post checked; claims only, they never change a stage')
-    lines.append(f'- [This week]({ORIGIN + base}changes/): changes found by the weekly patrol, and the facts corrected in a release, one page per issue (changes/YYYY-MM-DD/), '
+    lines.append(f'- [Weekly changes]({ORIGIN + base}changes/): changes found by the weekly patrol, and the facts corrected in a release, one page per issue (changes/YYYY-MM-DD/), '
                  f'also as RSS ({ORIGIN + base}changes/feed.xml)')
     if att:
         l7 = att['last7']
@@ -1822,8 +1830,8 @@ def main():
     for s in range(6):
         at = sorted((v for v in views if v['stage'] == s), key=lambda v: (v['rank'] or 999, v['name']))
         examples.append({k: at[0][k] for k in ('id', 'name', 'zh_name')} if at else None)
-    answer = {'en': lambda v, nm: f"{nm} is at stage {v['stage']} of 5: {STAGE_NAMES['en'][v['stage']]} (sources checked {v['reviewed']}). {v['basis']['en']}",
-              'zh': lambda v, nm: f"{nm}{' ' if nm[-1].isascii() else ''}处于阶段 {v['stage']}（最高阶段 5）：{STAGE_NAMES['zh'][v['stage']]}（出处核对于 {v['reviewed']}）。{v['basis']['zh']}"}
+    answer = {'en': lambda v, nm: f"{nm} is at stage {v['stage']} of 5: {STAGE_NAMES['en'][v['stage']]} (last checked {v['reviewed']}). {v['basis']['en']}",
+              'zh': lambda v, nm: f"{nm}{' ' if nm[-1].isascii() else ''}处于阶段 {v['stage']}（最高阶段 5）：{STAGE_NAMES['zh'][v['stage']]}（最近核对 {v['reviewed']}）。{v['basis']['zh']}"}
     cited = {'en': lambda v: f" {'Where we looked' if v['stage'] == 0 else 'Source'}: {v['basis_src']}" if v['basis_src'] else '',
              'zh': lambda v: f"{'查过的地方' if v['stage'] == 0 else '出处'}：{v['basis_src']}" if v['basis_src'] else ''}
     names = {v['id']: {'en': v['name'], 'zh': v['zh_name'], 'icon': v['icon']} for v in views}

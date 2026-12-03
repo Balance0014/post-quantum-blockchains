@@ -157,7 +157,7 @@
      },
      "p": {
       "en": "Rule 3 says third-party wallets, vaults and contracts never change a stage. Starknet is the one exception, because its protocol leaves signing to the account contract. A post-quantum account class that is declared on mainnet and that holders can use directly therefore counts as mainnet opt-in, stage 4. The chain page names each author, says whether it is audited, and carries a \"no audit found\" tag. Tags never lower a stage; they show where the evidence stops.",
-      "zh": "规则第 3 条，第三方钱包、金库和合约不调整阶段。唯一的例外就是 Starknet 这类链：协议本来就把「怎么签名」交给账户合约，所以主网上已经声明、持币人能直接用的抗量子账户类，算「主网可自选」，阶段 4。链页同时写明作者是谁、有没有审计，并挂「未找到审计」标签。标签不下调阶段，只说明证据到哪为止。"
+      "zh": "规则第 3 条，第三方钱包、金库和合约不调整阶段。唯一的例外就是 Starknet 这类链：协议本来就把「怎么签名」交给账户合约，所以主网上已经声明、持币人能直接用的抗量子账户类，算「主网可选」，阶段 4。链页同时写明作者是谁、有没有审计，并挂「未找到审计」标签。标签不下调阶段，只说明证据到哪为止。"
      }
     },
     {
@@ -182,7 +182,7 @@
     {
      "p": {
       "en": "Every chain is in one of three categories: chains that need upgrading, post-quantum native chains, and pre-mainnet projects. Two facts decide it: is there a mainnet, and did that mainnet start with post-quantum signatures as the default for new wallets. These are the cases where that needs a rule:",
-      "zh": "每条链归入三类之一：需要升级的链、原生抗量子链、还没上主网的项目。只看两个事实：主网上线了没有，以及这条主网起步时新钱包默认用的是不是抗量子签名。下面几种情况需要专门的规则："
+      "zh": "每条链归入三类之一：需要升级的链、原生抗量子链、主网未上线的项目。只看两个事实：主网上线了没有，以及这条主网起步时新钱包默认用的是不是抗量子签名。下面几种情况需要专门的规则："
      }
     },
     {
@@ -197,11 +197,11 @@
       },
       {
        "en": "A pre-mainnet project becomes post-quantum native on the day of its mainnet genesis, with a primary source, recorded in the stage history.",
-       "zh": "还没上主网的项目转为原生抗量子链：以主网创世那天为准，要一手出处，记进评级历史。"
+       "zh": "主网未上线的项目转为原生抗量子链：以主网创世那天为准，要一手出处，记进评级历史。"
       },
       {
        "en": "A mainnet that stops producing blocks keeps its category; its network status shows that blocks have stopped.",
-       "zh": "主网停了出块：类别不变，网络状态显示「出块停了」。"
+       "zh": "主网停了出块：类别不变，网络状态显示「近期无新区块」。"
       },
       {
        "en": "Layer 2s and sidechains are judged by the signatures on their own chain, not by the layer 1 under them.",
@@ -209,7 +209,7 @@
       },
       {
        "en": "Chains with classical signatures that have only a testnet are not listed; only pre-mainnet projects built post-quantum are.",
-       "zh": "只有测试网的传统签名链不收录；只收按抗量子设计、还没上主网的项目。"
+       "zh": "只有测试网的传统签名链不收录；只收按抗量子设计、主网未上线的项目。"
       },
       {
        "en": "The category ignores the market cap and the project's own claims. The market cap decides only which chains that need upgrading are listed (the CoinGecko top {top_n}).",

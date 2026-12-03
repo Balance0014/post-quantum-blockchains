@@ -192,11 +192,11 @@ def share_errors(rel, lang, sh, site):
         out.append(f'{rel}: share image {img} is not in the site')
     if sh.get('og:locale') != SHARE_LOCALE[lang]:
         out.append(f'{rel}: og:locale {sh.get("og:locale")} on a {lang} page')
-    # a chain page's card carries the chain's own date, the one its first sentence gives ("sources checked" / 出处核对于);
+    # a chain page's card carries the chain's own date, the one its first sentence gives ("last checked" / 最近核对);
     # until the version's cards are rendered the page shares the site card, which has no chain date
     if '/chains/' in '/' + rel and '/cards/' in img:
-        said = re.search(r'(?:sources checked|出处核对于) (\d{4}-\d{2}-\d{2})', sh.get('description', ''))
-        alt = re.search(r'(?:Sources checked|出处核对于) (\d{4}-\d{2}-\d{2})', sh.get('og:image:alt', ''))
+        said = re.search(r'(?:last checked|最近核对) (\d{4}-\d{2}-\d{2})', sh.get('description', ''))
+        alt = re.search(r'(?:Last checked|最近核对) (\d{4}-\d{2}-\d{2})', sh.get('og:image:alt', ''))
         if not said or not alt or said.group(1) != alt.group(1):
             out.append(f'{rel}: og:image:alt date {alt and alt.group(1)} is not the page\'s sources-checked date {said and said.group(1)}')
     return out

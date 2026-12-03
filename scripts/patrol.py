@@ -327,9 +327,9 @@ def zh_state(s):
 
 STATUS_TEXT = {
     'ok': ('running', '运行中'),
-    'quiet': ('producing blocks, no code commits in 90 days', '在出块，代码 90 天无提交'),
-    'stalled': ('no recent block', '出块停了'),
-    'unknown': ('could not be checked', '无法核实'),
+    'quiet': ('running · no commits in 90 days', '运行中 · 代码 90 天无提交'),
+    'stalled': ('no recent block', '近期无新区块'),
+    'unknown': ('could not be checked', '暂时无法检查'),
 }
 
 

@@ -4,20 +4,20 @@
  "vocab": {
   "consensus": {
    "PoW": {
-    "zh": "工作量证明",
-    "en": "Proof of work",
+    "zh": "工作量证明（PoW）",
+    "en": "Proof of Work (PoW)",
     "def_zh": "靠挖矿出块：矿机比拼算力，谁先算出难题谁记账。",
     "def_en": "Blocks come from mining: machines compete to solve a puzzle, and the winner adds the block."
    },
    "PoS": {
-    "zh": "权益证明",
-    "en": "Proof of stake",
+    "zh": "权益证明（PoS）",
+    "en": "Proof of Stake (PoS)",
     "def_zh": "按质押的币多少选出验证者来出块。",
     "def_en": "Validators are chosen by how many coins they stake."
    },
    "DPoS": {
-    "zh": "委托权益证明",
-    "en": "Delegated proof of stake",
+    "zh": "委托权益证明（DPoS）",
+    "en": "Delegated Proof of Stake (DPoS)",
     "def_zh": "持币人投票选出一小组固定的出块者。",
     "def_en": "Holders vote in a small, fixed set of block producers."
    },
