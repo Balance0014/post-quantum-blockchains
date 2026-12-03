@@ -567,7 +567,7 @@ def link_label(u):
             return gh(f)
     # a block explorer's transaction or block page: what it is and its short id; the explorer goes in the tooltip (12-03)
     if len(parts) == 2 and parts[0] in ('tx', 'transaction') and len(parts[1]) > 16:
-        return {'en': f'Transaction {parts[1][:8]}…', 'zh': f'交易 {parts[1][:8]}…', 'title': hst}
+        return {'en': f'Transaction {parts[1][:6]}…', 'zh': f'交易{parts[1][:6]}…', 'title': f'{hst} · {parts[1]}'}
     if len(parts) == 2 and parts[0] in ('block', 'blocks'):
         n = f'{int(parts[1]):,}' if parts[1].isdigit() else parts[1][:8] + '…'
         return {'en': f'Block {n}', 'zh': f'区块 {n}', 'title': hst}
