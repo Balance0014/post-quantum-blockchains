@@ -1,0 +1,244 @@
+{
+ "date": "2026-12-04",
+ "range": {
+  "from": "2026-12-03",
+  "to": "2026-12-04"
+ },
+ "source": "patrol",
+ "items": [
+  {
+   "date": "2026-12-04",
+   "chain": "bitcoin",
+   "type": "proposal",
+   "stage": null,
+   "en": "Bitcoin: 5 new comments on BIP-362 PR.",
+   "zh": "Bitcoin：BIP-362 PR 新增 5 条评论。",
+   "url": "https://github.com/bitcoin/bips/pull/2294"
+  },
+  {
+   "date": "2026-12-03",
+   "chain": "ethereum",
+   "type": "code",
+   "stage": null,
+   "en": "Ethereum: ethereum/go-ethereum published v1.17.11.",
+   "zh": "Ethereum：ethereum/go-ethereum 发布 v1.17.11。",
+   "url": "https://github.com/ethereum/go-ethereum/releases"
+  },
+  {
+   "date": "2026-12-03",
+   "chain": "bnb-chain",
+   "type": "code",
+   "stage": null,
+   "en": "BNB Chain: bnb-chain/bsc published v1.8.2-hotfix.",
+   "zh": "BNB Chain：bnb-chain/bsc 发布 v1.8.2-hotfix。",
+   "url": "https://github.com/bnb-chain/bsc/releases"
+  },
+  {
+   "date": "2026-12-04",
+   "chain": "bnb-chain",
+   "type": "proposal",
+   "stage": null,
+   "en": "BNB Chain: 2 new comments on BEP-713 PR.",
+   "zh": "BNB Chain：BEP-713 PR 新增 2 条评论。",
+   "url": "https://github.com/bnb-chain/BEPs/pull/713"
+  },
+  {
+   "date": "2026-12-04",
+   "chain": "monero",
+   "type": "proposal",
+   "stage": null,
+   "en": "Monero: 2 new comments on MRL #159.",
+   "zh": "Monero：MRL #159 新增 2 条评论。",
+   "url": "https://github.com/monero-project/research-lab/issues/159"
+  },
+  {
+   "date": "2026-12-04",
+   "chain": "nexus",
+   "type": "network",
+   "stage": null,
+   "en": "Nexus: network status changed from “running” to “running · no commits in 90 days”.",
+   "zh": "Nexus：网络状态由「运行中」变为「运行中 · 代码 90 天无提交」。",
+   "url": null
+  },
+  {
+   "date": "2026-12-04",
+   "chain": "qrl",
+   "type": "network",
+   "stage": null,
+   "en": "QRL: network status changed from “running” to “could not be checked”.",
+   "zh": "QRL：网络状态由「运行中」变为「暂时无法检查」。",
+   "url": null
+  },
+  {
+   "date": "2026-12-02",
+   "chain": "cellframe",
+   "type": "code",
+   "stage": null,
+   "en": "Cellframe: demlabs-cellframe/cellframe-node published v5.8.",
+   "zh": "Cellframe：demlabs-cellframe/cellframe-node 发布 v5.8。",
+   "url": "https://github.com/demlabs-cellframe/cellframe-node/releases"
+  },
+  {
+   "date": "2026-12-04",
+   "chain": "ethereum-classic",
+   "type": "network",
+   "stage": null,
+   "en": "Ethereum Classic: network status changed from “running” to “could not be checked”.",
+   "zh": "Ethereum Classic：网络状态由「运行中」变为「暂时无法检查」。",
+   "url": null
+  },
+  {
+   "date": "2026-12-04",
+   "chain": "dash",
+   "type": "code",
+   "stage": null,
+   "en": "Dash: dashpay/dash published v24.0.5.",
+   "zh": "Dash：dashpay/dash 发布 v24.0.5。",
+   "url": "https://github.com/dashpay/dash/releases"
+  },
+  {
+   "date": "2026-12-04",
+   "chain": "cardano",
+   "type": "proposal",
+   "stage": null,
+   "en": "Cardano: 2 new comments on CIP-0197 PR.",
+   "zh": "Cardano：CIP-0197 PR 新增 2 条评论。",
+   "url": "https://github.com/cardano-foundation/CIPs/pull/1242"
+  },
+  {
+   "date": "2026-12-03",
+   "chain": "internet-computer",
+   "type": "code",
+   "stage": null,
+   "en": "Internet Computer: dfinity/ic published release-2026-12-03_11-52-base.",
+   "zh": "Internet Computer：dfinity/ic 发布 release-2026-12-03_11-52-base。",
+   "url": "https://github.com/dfinity/ic/releases"
+  },
+  {
+   "date": "2026-12-02",
+   "chain": "sui",
+   "type": "code",
+   "stage": null,
+   "en": "Sui: MystenLabs/sui published mainnet-v1.85.2.",
+   "zh": "Sui：MystenLabs/sui 发布 mainnet-v1.85.2。",
+   "url": "https://github.com/MystenLabs/sui/releases"
+  },
+  {
+   "date": "2026-12-03",
+   "chain": "canton-network",
+   "type": "code",
+   "stage": null,
+   "en": "Canton Network: digital-asset/canton published v3.8.0.",
+   "zh": "Canton Network：digital-asset/canton 发布 v3.8.0。",
+   "url": "https://github.com/digital-asset/canton/releases"
+  },
+  {
+   "date": "2026-12-02",
+   "chain": "bittensor",
+   "type": "code",
+   "stage": null,
+   "en": "Bittensor: RaoFoundation/subtensor published v498.",
+   "zh": "Bittensor：RaoFoundation/subtensor 发布 v498。",
+   "url": "https://github.com/RaoFoundation/subtensor/releases"
+  },
+  {
+   "date": "2026-12-03",
+   "chain": "kcc",
+   "type": "code",
+   "stage": null,
+   "en": "KuCoin Community Chain: kcc-community/kcc published v1.4.9-stable (pre-release).",
+   "zh": "KuCoin Community Chain：kcc-community/kcc 发布 v1.4.9-stable（预发布）。",
+   "url": "https://github.com/kcc-community/kcc/releases"
+  },
+  {
+   "date": "2026-12-04",
+   "chain": "kcc",
+   "type": "network",
+   "stage": null,
+   "en": "KuCoin Community Chain: network status changed from “running · no commits in 90 days” to “running”.",
+   "zh": "KuCoin Community Chain：网络状态由「运行中 · 代码 90 天无提交」变为「运行中」。",
+   "url": null
+  },
+  {
+   "date": "2026-12-03",
+   "chain": "polygon",
+   "type": "code",
+   "stage": null,
+   "en": "Polygon PoS: 0xPolygon/bor published v2.13.0-beta5 (pre-release).",
+   "zh": "Polygon PoS：0xPolygon/bor 发布 v2.13.0-beta5（预发布）。",
+   "url": "https://github.com/0xPolygon/bor/releases"
+  },
+  {
+   "date": "2026-12-04",
+   "chain": "splendor-quantum",
+   "type": "code",
+   "stage": null,
+   "en": "Splendor Quantum: Splendor-Protocol/splendor-quantum-blockchain published v1.5.0.",
+   "zh": "Splendor Quantum：Splendor-Protocol/splendor-quantum-blockchain 发布 v1.5.0。",
+   "url": "https://github.com/Splendor-Protocol/splendor-quantum-blockchain/releases"
+  },
+  {
+   "date": "2026-12-04",
+   "chain": "parano1d",
+   "type": "network",
+   "stage": null,
+   "en": "Parano1d: network status changed from “running” to “could not be checked”.",
+   "zh": "Parano1d：网络状态由「运行中」变为「暂时无法检查」。",
+   "url": null
+  },
+  {
+   "date": "2026-12-03",
+   "chain": "celestia",
+   "type": "code",
+   "stage": null,
+   "en": "Celestia: celestiaorg/celestia-app published v11.0.2-corto (pre-release).",
+   "zh": "Celestia：celestiaorg/celestia-app 发布 v11.0.2-corto（预发布）。",
+   "url": "https://github.com/celestiaorg/celestia-app/releases"
+  },
+  {
+   "date": "2026-12-04",
+   "chain": "monad",
+   "type": "network",
+   "stage": null,
+   "en": "Monad: network status changed from “could not be checked” to “running”.",
+   "zh": "Monad：网络状态由「暂时无法检查」变为「运行中」。",
+   "url": null
+  },
+  {
+   "date": "2026-12-02",
+   "chain": "arweave",
+   "type": "code",
+   "stage": null,
+   "en": "Arweave: ArweaveTeam/arweave published N.2.9.9-alpha1.",
+   "zh": "Arweave：ArweaveTeam/arweave 发布 N.2.9.9-alpha1。",
+   "url": "https://github.com/ArweaveTeam/arweave/releases"
+  },
+  {
+   "date": "2026-12-03",
+   "chain": "genoryn",
+   "type": "code",
+   "stage": null,
+   "en": "Genoryn Krypton: genoryn/genoryn published v1.0.66.",
+   "zh": "Genoryn Krypton：genoryn/genoryn 发布 v1.0.66。",
+   "url": "https://github.com/genoryn/genoryn/releases"
+  },
+  {
+   "date": "2026-12-04",
+   "chain": "kvanta5",
+   "type": "network",
+   "stage": null,
+   "en": "KVANTA5: network status changed from “running · no commits in 90 days” to “could not be checked”.",
+   "zh": "KVANTA5：网络状态由「运行中 · 代码 90 天无提交」变为「暂时无法检查」。",
+   "url": null
+  },
+  {
+   "date": "2026-12-04",
+   "chain": "mercatura",
+   "type": "code",
+   "stage": null,
+   "en": "Mercatura: Mercatura-Core/Mercatura-Core published v1.0.3.",
+   "zh": "Mercatura：Mercatura-Core/Mercatura-Core 发布 v1.0.3。",
+   "url": "https://github.com/Mercatura-Core/Mercatura-Core/releases"
+  }
+ ]
+}
