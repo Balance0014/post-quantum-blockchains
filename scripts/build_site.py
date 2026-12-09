@@ -384,7 +384,7 @@ TEXT = {
            'disc_title': 'Disclaimer · Post-Quantum Blockchains',
            'disc_desc': 'What the tracker is and is not: a record of what is live, checked against primary sources. Not investment advice, not a security rating and not a forecast.',
            'ms_title_t': 'When post-quantum signatures reached mainnet: milestone timeline · Post-Quantum Blockchains',
-           'dz_title_t': 'Signature standards and the chains using them · Post-Quantum Blockchains',
+           'dz_title_t': 'Post-quantum signatures: which are standards, which chains use them · Post-Quantum Blockchains',
            'of_title_t': 'Government deadlines · Post-Quantum Blockchains'},
     'zh': {'brand': '抗量子区块链进度表', 'title_tail': ' · 抗量子区块链进度表', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'check': '查一个币', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
            'home_title': '抗量子区块链进度表：哪些链主网已有抗量子签名',
@@ -412,7 +412,7 @@ TEXT = {
            'disc_title': '免责声明 · 抗量子区块链进度表',
            'disc_desc': '这份进度表是什么、不是什么：只记录已经上线的内容，并对照出处核对；不是投资建议，不是对链的整体评级，也不做预测。',
            'ms_title_t': '抗量子签名哪天上了主网：里程碑时间线 · 抗量子区块链进度表',
-           'dz_title_t': '抗量子签名标准与在用的链 · 抗量子区块链进度表',
+           'dz_title_t': '抗量子签名算法：哪些已定为标准、哪些链在用 · 抗量子区块链进度表',
            'of_title_t': '政府期限 · 抗量子区块链进度表'},
 }
 
@@ -1346,6 +1346,8 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
     d.mkdir()
     for name in ('network.json', 'projects.json', 'sources.json'):
         shutil.copyfile(ROOT / 'data' / name, d / name)
+    if (ROOT / 'data' / 'source-archive.json').exists():  # §6.6: the web-archive copies of the sources, published as found
+        shutil.copyfile(ROOT / 'data' / 'source-archive.json', d / 'source-archive.json')
     # chains.json as we maintain it, stamped with the data version and check date like the API files
     full = load('data/chains.json')
     # data_checked is the site's one "data checked" date (data_as_of), the date the pages and citations show (0.7.4, B15)
@@ -2374,6 +2376,20 @@ def main():
         sys.exit(f'{len(link_errors)} broken internal link(s):\n' + '\n'.join(sorted(set(link_errors))[:50]))
     if zh_errors:
         sys.exit(f'{len(zh_errors)} problem(s) in the built pages (half-width punctuation in Chinese, or banned words):\n' + '\n'.join(sorted(set(zh_errors))))
+    # every page's link preview (og:image and twitter:image) names a file that is in the built site (12-09): a chain whose
+    # card is not archived for this data version falls back to the site card, never to nothing
+    no_img = []
+    for f in out.rglob('index.html'):
+        h = f.read_text(encoding='utf-8')
+        if 'http-equiv="refresh"' in h[:600]:  # a moved page's redirect stub: the page it forwards to carries the preview
+            continue
+        for prop in ('property="og:image"', 'name="twitter:image"'):
+            m = re.search(r'<meta ' + prop + r' content="([^"]*)"', h)
+            rel_img = m and m.group(1).startswith(ORIGIN + base) and m.group(1)[len(ORIGIN + base):]
+            if not rel_img or not (out / rel_img).is_file():
+                no_img.append(f'{f.relative_to(out)} {prop.split(chr(34))[1]}: {m.group(1) if m else "missing"}')
+    if no_img:
+        sys.exit('link preview image missing or not in the site:\n  ' + '\n  '.join(no_img[:10]))
     print(f'{len(pages)} pages, {len(views)} chains, written to {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}')
 
 

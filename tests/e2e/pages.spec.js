@@ -176,8 +176,11 @@ test.describe('Chain pages', () => {
     await expect(page.locator('.dhead h1 .nteam')).toHaveCount(1);
     await expect(page.locator('.xtalk.xnone')).toContainText(c.no_team_note[lang]);
     await expect(page.locator('.xtalk li')).toHaveCount(0);
-    // the 7-day community count stays in the data but is not shown: a lone count says nothing about progress
-    await expect(page.locator('.xtalk.xnone .note-small')).toHaveCount(0);
+    // 0.7.3 改单 O9 (12-03, replaces the 12-02 choice to hide it): the 7-day community count shows as one line, counted
+    // only; no post is listed
+    const n = c.x_community_7d;
+    if (n) await expect(page.locator('.xtalk.xnone .note-small')).toContainText(new RegExp(`\\b${n}\\b`));
+    else await expect(page.locator('.xtalk.xnone .note-small')).toHaveCount(0);
   });
 
   test('"X discussion" shows the three newest posts, and "Show more" opens and closes the rest', async ({ page, u, request }) => {
@@ -777,6 +780,32 @@ test.describe('Sharing and citing', () => {
     await page.locator('#vf-q').fill(id);
     await page.locator('#vf-f button[type=submit]').click();
     await expect(page).toHaveURL(/\/v\/[\d.]+\/#bitcoin$/);
+  });
+
+  test('Every page has a link preview image that exists (a chain without an archived card falls back to the site card)', async ({ page, u, request }) => {
+    for (const p of ['', 'chains/bitcoin/', 'chains/raqcoin/', 'chains/cardano/', 'designers/', 'attention/', 'questions/', 'changes/', 'method/']) {
+      await page.goto(u(p));
+      for (const sel of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
+        const img = await page.locator(sel).getAttribute('content');
+        expect(img, `${p} ${sel}`).toMatch(/\.png$/);
+        expect((await request.get(local(img))).status(), `${p} ${sel} ${img}`).toBe(200);
+      }
+    }
+  });
+
+  test('A source with a web-archive copy shows "Archived" with the snapshot date on hover; x.com sources never do', async ({ page, u, request }) => {
+    const arc = (await (await request.get('data/source-archive.json')).json()).snapshots;
+    const chains = (await (await request.get('data/chains.json')).json()).chains;
+    const c = chains.find((x) => (x.milestones || []).some((m) => arc[m.source_url]));
+    test.skip(!c, 'no snapshot recorded yet');
+    await page.goto(u(`chains/${c.id}/`));
+    const fold = page.locator('#d-prog [data-fold][aria-expanded="false"]'); if (await fold.count()) await fold.first().click();
+    const a = page.locator('#d-prog a.arc').first();
+    await expect(a).toHaveText(/^(Archived|存档) ↗$/);
+    await expect(a).toHaveAttribute('href', /^https:\/\/web\.archive\.org\/web\/\d{14}\//);
+    await expect(a).toHaveAttribute('title', /\d{4}-\d\d-\d\d|\d{1,2} [A-Z][a-z]{2} \d{4}/);
+    await expect(a).toHaveAttribute('aria-label', /\d{4}-\d\d-\d\d|\d{1,2} [A-Z][a-z]{2} \d{4}/);
+    expect(Object.keys(arc).filter((x) => /^https?:\/\/([a-z0-9-]+\.)*(x|twitter)\.com\//.test(x))).toEqual([]);
   });
 
   test('A chart ID opens the original in its version\'s archive; an unknown ID says so', async ({ page, u }) => {

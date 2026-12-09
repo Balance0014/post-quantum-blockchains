@@ -2060,3 +2060,7 @@ table.scale.mvt th{white-space:nowrap}
 .dz-who[open] summary{margin-bottom:var(--sp-2)}
 .dz-who summary{list-style:none;gap:6px}.dz-who summary::-webkit-details-marker{display:none}
 .dz-who summary .chev{transition:transform var(--ease)}.dz-who[open] summary .chev{transform:rotate(180deg)}
+/* §6.6 (12-09): the archived copy beside a source; in the sources list it sits on the same line as the source */
+a.arc{font-size:var(--t-sm);color:var(--ink-3);white-space:nowrap}
+ul.src li:has(.arc-c){display:flex;flex-wrap:wrap;align-items:baseline;column-gap:var(--sp-2)}
+.arc-c{display:inline}
