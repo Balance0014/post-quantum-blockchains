@@ -249,8 +249,23 @@ test.describe('Method page', () => {
     await expect(page.locator('#xtalk')).toBeAttached();
   });
 
+  // 欠账总表 §6.3 (12-09): each section reads as one line with its detail folded; a link to an anchor inside a fold opens it
+  test('Each section leads with one line; a link into a fold opens it', async ({ page, u }) => {
+    const folds = page.locator('.how details.m-more');
+    expect(await folds.count()).toBeGreaterThan(10);
+    expect(await page.locator('.how details.m-more[open]').count()).toBe(0);
+    for (const id of ['rules', 'stage-evidence', 'categories', 'updates']) await expect(page.locator(`#${id} + p.m-tl`)).toBeVisible();
+    await expect(page.locator('#stages ~ .scalebox').first()).toBeVisible();
+    await page.goto(u('method/#rule-3'));
+    await expect(page.locator('#rule-3')).toBeVisible();
+  });
+
   test('The left-out list opens and closes', async ({ page }) => {
     const d = page.locator('details.left');
+    // 欠账总表 §6.3: the list sits in the folded detail of "Coverage"; that fold opens first
+    const outer = page.locator('details.m-more', { has: d });
+    await outer.locator('> summary').click();
+    await expect(outer).toHaveAttribute('open', '');
     await d.locator('summary').scrollIntoViewIfNeeded();
     await d.locator('summary').click();
     await expect(d).toHaveAttribute('open', '');

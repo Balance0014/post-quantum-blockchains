@@ -150,7 +150,7 @@ const UI = {
     at_sub: "",
     at_s1: "posts in the last 7 days (complete)", at_s2: "against the 7 days before", at_s2s: (n) => `${n} in the 7 days before`, at_s3: "against the 52-week average", at_s3s: (n) => `average ${n} a week`,
     at_rank: (k, n, w) => `${k === 1 ? "Highest" : ordinal(k) + " highest"} of ${n} complete weeks since 2018 (week of ${w})`, at_rank_def: "Only complete Monday–Sunday weeks are ranked; the week in progress is not. Flagged weeks are left out.", at_mark: "rolling 7-day total", at_run: (k) => `This week so far (day ${k} of 7)`,
-    at_ch: "Posts per week, by language", at_ch_m: "Posts per month, by language", at_gw: "By week", at_gm: "By month", at_month: (y, m) => `${MONTHS_EN[m - 1]} ${y}`, at_run_n: (k, n) => `This week (${k}/7 days): ${n}`, at_run_m: (k, d) => `This month, in progress (day ${k} of ${d})`, at_ctl: "Chart range and scale", at_r2: "2 years", at_r5: "5 years", at_rall: "Since 2018", at_lin: "Linear", at_log: "Log",
+    at_ch: "Posts per week, by language", m_more: "Details", m_tl: { "rules": "Rated at the highest stage the sources prove; hidden keys or claims alone stop at 2.", "stage-evidence": "Stages 3 to 5 need node code, a release or chain data; an SDK or docs are not enough.", "categories": "Three categories from two facts: is the mainnet live, and was it post-quantum at launch.", "network": "Each chain's newest block is read every day; a chain with no recent block is marked.", "algorithms": "What each algorithm tag means, and how far each scheme is at NIST.", "evidence": "Only primary sources set a stage; a project's own claims count as plans.", "xtalk": "Only quantum posts by people with a public role in the chain, each opened and checked.", "charts": "Every chart is drawn from the same data file; no number is typed by hand.", "coverage": "Top-200 coins with their own network, plus post-quantum chains and projects.", "updates": "A patrol runs every day; only a person changes a stage; rows are re-checked monthly.", "limits": "Rates what each protocol offers; wallets, exchanges and bridges are not rated." }, at_ch_m: "Posts per month, by language", at_gw: "By week", at_gm: "By month", at_month: (y, m) => `${MONTHS_EN[m - 1]} ${y}`, at_run_n: (k, n) => `This week (${k}/7 days): ${n}`, at_run_m: (k, d) => `This month, in progress (day ${k} of ${d})`, at_ctl: "Chart range and scale", at_r2: "2 years", at_r5: "5 years", at_rall: "Since 2018", at_lin: "Linear", at_log: "Log",
     at_posts: "Posts", at_en: "English", at_zh: "Chinese", at_other: "Other languages", at_k_flag: "Flagged week",
     at_chart_alt: (a, b) => `Posts on X per week mentioning quantum and crypto keywords, ${a} to ${b}, stacked by language, with numbered flags on the peaks`,
     at_flag: (n, d) => `Peak ${n}, ${d}: see what happened at the time`,
@@ -443,7 +443,7 @@ const UI = {
     at_sub: "",
     at_s1: "最近 7 天的帖子（已结束）", at_s2: "比前 7 天", at_s2s: (n) => `前 7 天 ${n} 条`, at_s3: "比过去 52 周平均", at_s3s: (n) => `平均每周 ${n} 条`,
     at_rank: (k, n, w) => `在 2018 年以来 ${n} 个完整周中排第 ${k}（${w} 当周）`, at_rank_def: "只给完整的周（周一到周日）排名，进行中的周不排；标记周不计。", at_mark: "滚动 7 天合计", at_run: (k) => `本周至今（第 ${k}/7 天）`,
-    at_ch: "每周帖子数，按语言分", at_ch_m: "每月帖子数，按语言分", at_gw: "按周", at_gm: "按月", at_month: (y, m) => `${y} 年 ${m} 月`, at_run_n: (k, n) => `本周第 ${k}/7 天：${n} 条，未画`, at_run_m: (k, d) => `本月进行中（第 ${k}/${d} 天）`, at_ctl: "图表范围和刻度", at_r2: "近 2 年", at_r5: "近 5 年", at_rall: "2018 年起", at_lin: "线性", at_log: "对数",
+    at_ch: "每周帖子数，按语言分", m_more: "细节", m_tl: { "rules": "按出处能证明的最高阶段评；只藏公钥、只有自述的，最高阶段 2。", "stage-evidence": "阶段 3 到 5 要节点代码、发布版本或链上数据，SDK 和文档不够。", "categories": "三类只看两件事：主网上线没有，上线时是不是默认抗量子。", "network": "每天查一次各链的最新区块，近期没有新块的会标出来。", "algorithms": "每个算法标签的意思，和各方案在 NIST 走到哪一步。", "evidence": "只有原始出处能定阶段；项目自述只记为计划。", "xtalk": "只收和这条链有公开关系的人谈量子的帖子，每条都打开核对。", "charts": "所有图表都从同一份数据画出，没有手写数字。", "coverage": "前 200 名里自带网络的币，加上抗量子链和项目。", "updates": "每天自动巡查；阶段只由人改；每月按出处逐行复核。", "limits": "只看协议层，不评钱包、交易所和跨链桥。" }, at_ch_m: "每月帖子数，按语言分", at_gw: "按周", at_gm: "按月", at_month: (y, m) => `${y} 年 ${m} 月`, at_run_n: (k, n) => `本周第 ${k}/7 天：${n} 条，未画`, at_run_m: (k, d) => `本月进行中（第 ${k}/${d} 天）`, at_ctl: "图表范围和刻度", at_r2: "近 2 年", at_r5: "近 5 年", at_rall: "2018 年起", at_lin: "线性", at_log: "对数",
     at_posts: "帖子", at_en: "英文", at_zh: "中文", at_other: "其他语言", at_k_flag: "标记周", 
     at_chart_alt: (a, b) => `X 上每周提到量子和加密关键词的帖子数，${a} 至 ${b}，按语言叠放，高峰处有编号小旗`,
     at_flag: (n, d) => `高峰 ${n}，${d}：看同期发生的事`,
@@ -2915,7 +2915,7 @@ const METHOD = {
       "New projects can submit themselves through GitHub with primary sources. Listing is free.",
     ],
     cad_h: "How it stays current",
-    cad: ["Every week, an automated patrol reads each chain's newest block, latest release and commit count, and the watched proposals, and opens a pull request with what changed. A person reviews it before anything is published or a stage changes.", "Every month, every row is re-checked from its sources and the market-cap list is refreshed. Each row shows the date it was last checked."],
+    cad: ["Every day, an automated patrol reads each chain's newest block, latest release and commit count, the watched proposals and the market-cap ranks. Once the data checks pass, these figures are published; anything that needs judgment (a proposal's state, a new release, a coin entering the top 200, a broken link) goes into one issue for a person. Only a person changes a stage.", "Every month, every row is re-checked from its sources. Each row shows the date it was last checked."],
     left_h: (n) => `Top-${D.top_n} coins left out (${n})`, left_cols: ["Rank", "Coin", "Why it is left out"],
     rules_link: "The full rulebook, with every threshold and data file:",
     open_h: "Independence and limits",
@@ -2994,7 +2994,7 @@ const METHOD = {
       "新项目可以在 GitHub 上附原始出处自行提交。收录免费。",
     ],
     cad_h: "如何保持更新",
-    cad: ["每周自动巡查一次：读取每条链的最新区块、最新发布版本、提交次数和跟踪的提案，把变化整理成一个拉取请求。人工核对后才会发布，阶段也只由人修改。", "每月按出处把每一行重新核对一遍，并刷新市值名单。每行都显示最近核对日期。"],
+    cad: ["每天自动巡查一次：读取每条链的最新区块、最新发布版本、提交次数、跟踪的提案和市值排名。数据检查通过后，这些数字直接发布；要判断的事（提案状态、新版本、新进前 200 的币、打不开的链接）汇总成一个议题，由人核对。阶段只由人修改。", "每月按出处把每一行重新核对一遍。每行都显示最近核对日期。"],
     left_h: (n) => `市值前 ${D.top_n} 中未收录的币（${n} 个）`, left_cols: ["排名", "币", "未收录原因"],
     rules_link: "完整规则（含全部阈值和数据文件）：",
     open_h: "独立性与局限",
@@ -3030,6 +3030,15 @@ Object.assign(METHOD.zh, {
   x_h: "X 上的讨论",
   x_list: ["链的详情页可以列出 X 上关于这条链抗量子进展的说法。只收有公开身份、和这条链关系明确的人和账号，例如创始人、基金会、核心开发者、提案作者、研究者、钱包、交易所和官方号。帖子本身要谈量子或抗量子才收：项目的普通更新，例如发版、分叉、钱包上架、审计排期，不收，原生抗量子链也一样。", "每一条我们都打开原帖核对，并记下核对日期。每行写明日期、谁发的及其身份、帖子类型（计划或时间表、提案、上线、研究、表态）、我们的一句话转述和原帖链接。每条帖子旁有一个小标签，说明发言人的身份：官方、创始人或核心开发者、提案作者、研究者、KOL、社区贡献者；还没归类的帖子不加标签。详情页显示最新的 3 条，其余点「展开」查看。「X 上的讨论」页按月列出收录以来的全部帖子，新的在上；页顶的统计数字只算近 90 天。", "这些都只是说法，不决定也不改变阶段。没有列出帖子的链不会因此扣分：去中心化的链可能本来就没有统一的发言人。没有项目方、也没有公开身份的开发者在 X 上发言的项目，链名旁标「团队未公开」，详情页写明这一点、不列帖子，进展以代码仓库和链上数据为准。普通用户不写名字。"],
 });
+/* 欠账总表 §6.3 (12-09): the method page reads as one line per section; the detail of each section is folded under it
+   (the stage table stays open). A link to an anchor inside a fold opens it (renderMethod). */
+function foldMethod(html) {
+  const tl = L("m_tl");
+  /* a section wrapped in its own element (the numbers block) has its heading lifted out first, so each fold closes inside it */
+  html = html.replace(/(<section class="[\w -]+">)\s*(<h2 id="[\w-]+">[\s\S]*?<\/h2>)/g, "$2$1");
+  return html.replace(/(<h2 id="([\w-]+)">[\s\S]*?<\/h2>)([\s\S]*?)(?=<h2 id="|$)/g, (m, h, id, body) => id === "stages" || !body.trim() ? m
+    : `${h}${tl[id] ? `<p class="m-tl">${esc(tl[id])}</p>` : ""}<details class="m-more"><summary>${esc(L("m_more"))}${ICON_CHEV}</summary>${body}</details>`);
+}
 function howHTML() {
   const M = METHOD[lang];
   const ul = (a, id) => `<ul>${a.map((x, i) => `<li${id ? ` id="${id}-${i + 1}"` : ""}>${esc(x)}</li>`).join("")}</ul>`;
@@ -3057,7 +3066,7 @@ function howHTML() {
     <span class="eyebrow">${esc(L("nav_method"))}</span><h1>${esc(M.title)}</h1>
     <p class="lede" data-desc>${esc(M.lede)}</p>
     ${tocNav(toc.map(([id, k]) => [id, M[k] || L(k)]))}
-    ${H("stages", "scale_h")}${table(M.cols, stages)}
+    ${foldMethod(`${H("stages", "scale_h")}${table(M.cols, stages)}
     ${H("rules", "rules_h")}${ul(M.rules, "rule")}
     ${H("stage-evidence", "ev_h")}<p>${esc(M.ev_p)}</p>${table(M.ev_cols, M.ev_rows.map((r, i) => `<tr><td>${badge(i + 1)}</td>${r.map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join(""))}<p>${esc(M.ev_note)}</p>
     ${H("categories", "cat_h")}<p>${esc(M.cat_p)}</p>${table(M.cat_cols, CATS.map((k) => `<tr><td>${esc(L("cat")[k])}</td><td>${esc(DF.cat[k])}</td><td class="mono">${k === "needs_upgrade" ? "0–5" : k === "native" ? "5" : "0–3"}</td><td class="mono">${D.head ? D.head.cats[k] : ""}</td></tr>`).join(""))}
@@ -3079,7 +3088,7 @@ function howHTML() {
     <p><a href="${D.base}data/method-versions.csv">${esc(L("mv_dl"))}</a> · <a href="${D.base}data/stage-history.csv">${esc(L("hist_dl"))}</a></p>
     <h2 id="dates">${esc(L("dates_h"))}</h2>${ul(L("dates")(fmtDate(D.asof), fmtDate(D.checked)))}
     ${cite}
-    <p>${esc(M.rules_link)}${SEP(M.rules_link)}<a href="${blob("docs/stages.md")}" target="_blank" rel="noopener" class="mono">docs/stages.md</a></p>
+    <p>${esc(M.rules_link)}${SEP(M.rules_link)}<a href="${blob("docs/stages.md")}" target="_blank" rel="noopener" class="mono">docs/stages.md</a></p>`)}
   </article></section>`;
 }
 /* the counting behind the home page's three figures, moved off the home page; numbers from headline() in build_site.py */
@@ -3103,6 +3112,9 @@ function renderMethod() {
     <div class="tscroll"><table class="scale gl-t"><thead><tr><th scope="col">${esc(L("gl_cols")[0])}</th><th scope="col">${esc(L("gl_cols")[1])}</th></tr></thead><tbody>${D.gloss.map((g) => `<tr><th scope="row">${esc(g.t)}</th><td>${esc(g.d)}</td></tr>`).join("")}</tbody></table></div></section>` : "";
   put("app", () => `<div class="page">${howHTML()}${ec ? `<p class="note-small ec-link"><a href="${href("edge-cases/")}">${esc(ec.nav)}${CO()}${esc(L("ec_more"))} →</a></p>` : ""}${gl}
     <div class="fixrow">${submitBox()}<section class="card fix"><p>${esc(L("foot_fix"))}</p><a class="btn" href="${URL_FIX}" target="_blank" rel="noopener">${esc(L("foot_btn_fix"))} ↗</a></section></div></div>`);
+  if (PRE) return;
+  const openTo = () => { const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); const d = t && t.closest("details.m-more"); if (d && !d.open) { d.open = true; t.scrollIntoView(); } };
+  openTo(); addEventListener("hashchange", openTo);
 }
 
 /* ---------- about and disclaimer ---------- */

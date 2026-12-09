@@ -2049,3 +2049,9 @@ html.pq-cv :is(.layer + .layer,.figs,#fig-algo,footer.site){content-visibility:v
 .basis.bparts .bp-src{font-size:var(--t-md);white-space:nowrap;margin-inline-end:.25em}
 /* 0.7.4 (B15): the method-versions table keeps its short headings on one line (zh "因此重评的链" wrapped to three) */
 table.scale.mvt th{white-space:nowrap}
+/* 欠账总表 §6.3: method page, one line per section with the detail folded under it */
+.how .m-tl{font-weight:600;color:var(--ink);margin:0 0 var(--sp-2)}
+.how details.m-more{border-top:1px solid var(--line);margin:0 0 var(--sp-5)}
+.how details.m-more>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;padding:8px 0;min-height:44px;color:var(--accent-ink,var(--ink-2));font-weight:600}
+.how details.m-more>summary::-webkit-details-marker{display:none}
+.how details.m-more[open]>summary .chev{transform:rotate(180deg)}
