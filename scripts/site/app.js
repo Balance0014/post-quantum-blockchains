@@ -52,7 +52,7 @@ const UI = {
       native: () => "Post-quantum by default since genesis.",
       pre_mainnet: () => "No mainnet yet; built post-quantum." },
     scope_l: (t) => `Scope: ${t}`, sc_top: (n) => `chains in the CoinGecko top ${n} that need upgrading`, sc_all: (n) => `all ${n} chains listed`, sc_live: (n) => `the ${n} chains at stage 4 or 5`,
-    en_up_h: "Chains that need upgrading", en_up_p: () => "major chains offer post-quantum signatures on mainnet", en_up_all: (K, N) => `All listed chains that need upgrading, major or not: ${K} of ${N} at stage 4 or 5 (mainnet opt-in or default).`, en_nat_l: "by default since genesis", en_up_cav: (names, none) => `Starknet counts through opt-in Falcon-512 contract accounts.${none ? ` No independent audit of the post-quantum account code was found for ${names}.` : ""}`, nat_ord: "Sorted by latest activity", nat_live: "Producing blocks", act_k: { tl: "new milestone", x: "post on X", rel: "code release", commit: "code commit" }, ago: (n) => n === 0 ? "today" : n === 1 ? "yesterday" : n < 60 ? `${n} days ago` : `${Math.round(n / 30)} months ago`, en_up_go: "See all",
+    en_up_h: "Chains that need upgrading", en_up_p: () => "major chains offer post-quantum signatures on mainnet", en_up_all: (K, N) => `All listed chains that need upgrading, major or not: ${K} of ${N} at stage 4 or 5 (mainnet opt-in or default).`, en_nat_l: "by default since genesis", en_up_cav: (n, none) => `Starknet counts via opt-in Falcon-512 accounts.${none ? ` For all ${n}, no independent audit of the post-quantum code was found.` : ""}`, nat_ord: "Sorted by latest activity", nat_live: "Producing blocks", act_k: { tl: "new milestone", x: "post on X", rel: "code release", commit: "code commit" }, ago: (n) => n === 0 ? "today" : n === 1 ? "yesterday" : n < 60 ? `${n} days ago` : `${Math.round(n / 30)} months ago`, en_up_go: "See all",
     gov_l: "NIST: ECDSA-type signatures deprecated after 2030, disallowed under its standards after 2035.", gov_go: "Government deadlines", totop: "Back to top", verdict_go: (k) => `Show the ${k} in the table`,
     nf_tok: ["Tokens issued on another chain (ERC-20, SPL, BEP-20) follow that chain: see ", "Ethereum", ", ", "Solana", " or ", "BNB Chain", "."], sub_gh: "Needs a GitHub account; include a primary source",
     en_nat_h: "Post-quantum native chains", en_nat_p: (m) => `${m} chains. Earliest:`, en_nat_go: "See all",
@@ -347,7 +347,7 @@ const UI = {
       native: () => "创世起默认抗量子签名。",
       pre_mainnet: () => "还没有主网，按抗量子设计。" },
     scope_l: (t) => `范围：${t}`, sc_top: (n) => `CoinGecko 前 ${n} 里需要升级的链`, sc_all: (n) => `收录的 ${n} 条`, sc_live: (n) => `阶段 4、5 的 ${n} 条`,
-    en_up_h: "需要升级的链", en_up_p: () => "条主流链主网提供抗量子签名", en_up_all: (K, N) => `收录的全部需要升级的链（不限主流）：${N} 条里 ${K} 条在阶段 4 或 5（主网可选或默认）。`, en_nat_l: "从创世起默认使用", en_up_cav: (names, none) => `Starknet 靠可选的 Falcon-512 合约账户计入。${none ? `${names}的抗量子账户代码都没有找到独立审计。` : ""}`, nat_ord: "按最近动态排序", nat_live: "正在出块", act_k: { tl: "新进展", x: "X 发帖", rel: "代码发布", commit: "代码提交" }, ago: (n) => n === 0 ? "今天" : n === 1 ? "昨天" : n < 60 ? `${n} 天前` : `${Math.round(n / 30)} 个月前`, en_up_go: "看全部",
+    en_up_h: "需要升级的链", en_up_p: () => "条主流链主网提供抗量子签名", en_up_all: (K, N) => `收录的全部需要升级的链（不限主流）：${N} 条里 ${K} 条在阶段 4 或 5（主网可选或默认）。`, en_nat_l: "从创世起默认使用", en_up_cav: (n, none) => `Starknet 靠可选的 Falcon-512 合约账户计入。${none ? `这 ${n} 条链的抗量子账户代码都没有找到独立审计。` : ""}`, nat_ord: "按最近动态排序", nat_live: "正在出块", act_k: { tl: "新进展", x: "X 发帖", rel: "代码发布", commit: "代码提交" }, ago: (n) => n === 0 ? "今天" : n === 1 ? "昨天" : n < 60 ? `${n} 天前` : `${Math.round(n / 30)} 个月前`, en_up_go: "看全部",
     gov_l: "NIST：ECDSA 类签名 2030 年后弃用，2035 年后在其标准和指南中禁用。", gov_go: "政府期限", totop: "回到顶部", verdict_go: (k) => `在表格里看这 ${k} 条`,
     nf_tok: ["发在别的链上的代币（ERC-20、SPL、BEP-20）跟着所在的链走：看", "以太坊", "、", "Solana", " 或 ", "BNB Chain", "。"], sub_gh: "需要 GitHub 账号，附出处",
     en_nat_h: "原生抗量子链", en_nat_p: (m) => `共 ${m} 条，最早的几条：`, en_nat_go: "看全部",
@@ -2009,9 +2009,10 @@ function entryHTML(top) {
   const upLine = `${esc(L("en_up_p")(usable(top), top.length))}${term("?", L("en_up_all")(usable(cat), cat.length), L("en_up_h"), "i")}`;
   /* 12-03: a counted chain whose post-quantum option is only third-party contract accounts says so under the number (Starknet;
      the wording follows its chain page: opt-in Falcon-512 account classes, none with a published audit) */
-  /* 0.7.4 (B15): the audit half names the chains it is about, and is said only when none of them has an independent audit */
+  /* 0.7.4 (B15): the audit half says which chains it is about (all of the counted ones, the number above), and is said only
+     when none of them has an independent audit; two lines on a phone, so the coin list stays within two screens */
   const up = top.filter((c) => c.stage >= 4);
-  const caveat = up.some((c) => c.id === "starknet") ? `<p class="en-cav">${esc(L("en_up_cav")(list(up.map(name)), up.every((c) => c.audit === "none_found")))}</p>` : "";
+  const caveat = up.some((c) => c.id === "starknet") ? `<p class="en-cav">${esc(L("en_up_cav")(up.length, up.every((c) => c.audit === "none_found")))}</p>` : "";
   return `<div class="entries">${card("en-up", L("en_up_h"), `${usable(top)}<small>/${top.length}</small>`, upLine, caveat + bar + coins, "needs_upgrade", L("en_up_go"))}${card("en-nat", L("en_nat_h"), H.cats.native, esc(L("en_nat_l")), nat, "native", L("en_nat_go"))}</div>`;
 }
 /* the four values, each linked to where it is shown */
