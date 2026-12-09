@@ -8592,8 +8592,8 @@
      "date": "2026-12-09",
      "type": "mainnet",
      "grade": "primary",
-     "name": "From epoch 1336, mainnet runs protocol 145, which turns on ML-DSA-65 account signatures, alone and as multisig members (mainnet GraphQL read on 9 Dec 2026: protocol 145, mldsa65_auth true; epoch 1335 ran 144 with it off).",
-     "zh": "主网第 1336 纪元起运行协议版本 145，开启 ML-DSA-65 账户签名（单签和多签成员）（2026-12-09 读主网 GraphQL：协议 145，mldsa65_auth 为 true；第 1335 纪元为协议 144、未开启）。",
+     "name": "Mainnet turns on ML-DSA-65 account signatures: from epoch 1336, protocol 145 allows them alone and as multisig members (mainnet GraphQL read on 9 Dec 2026: protocol 145, mldsa65_auth true; epoch 1335 ran 144 with it off).",
+     "zh": "主网开启 ML-DSA-65 账户签名：第 1336 纪元起的协议版本 145 允许单签和多签成员使用（2026-12-09 读主网 GraphQL：协议 145，mldsa65_auth 为 true；第 1335 纪元为协议 144、未开启）。",
      "status": {
       "en": "Live on mainnet; opt-in",
       "zh": "主网已上线，可选"

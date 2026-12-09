@@ -2,6 +2,28 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.4 — December 9, 2026
+
+**In short**
+- Three stage changes, each from a primary source: Sui 3 → 4 (mainnet protocol 145 turns on ML-DSA-65 account signatures), Pearl 1 → 4 (the node enforces XMSS signatures and a P2MR XMSS spend is confirmed on mainnet), Cardano 1 → 2 (CIP-0206 merged into the CIPs repository as Proposed).
+- The daily patrol publishes blocks, releases, commits and market-cap ranks straight to the site; network status says when it was checked. Each chain page shows its next re-check.
+- New page /questions/: the questions holders ask most, each answered in short lines with a link to the full rule; the glossary moved there.
+- The signature page leads with NIST's standards and their status as NIST states it: FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA) final since 13 Aug 2024, SP 800-208 (LMS/HSS, XMSS/XMSS^MT) final since 29 Oct 2020, FIPS 206 (Falcon) in development with no draft published. The chains using each come from the data; the designers sit in a fold.
+- The method page reads as one line per section, with the detail folded.
+- The attention page switches between weeks and months and adds monthly Wikipedia page views of the article on post-quantum cryptography.
+- Sources with a copy on the Internet Archive's Wayback Machine show "Archived" (the snapshot date on hover). Milestones that do not count are tagged "Not counted as progress" everywhere.
+- The home charts follow the table's filters; the milestones page zooms in on this year.
+
+**Details**
+- Cardano: four lines still read as stage 1 after the change; they now follow the sources, and validate fails when a "would mean stage N" line or an edge-case heading names a stage the chain has passed.
+- Method page: the update cadence says a daily patrol (it said weekly).
+- Raqcoin: the X block adds the 7-day community post count (127, 25 Nov to 2 Dec 2026), counted only.
+- Bitcoin: "Design for a Bitcoin cryptography upgrade" (7 Dec 2026) is on the timeline.
+- Search: one matcher for every search box; Enter opens only a clear match; Chinese names match.
+- Phones and desktops show the same content in the same order.
+- Checks: a repeated phrase made only of a date no longer counts in the density check; the chain cards have their own fingerprint (name, ticker, stage, check date, logo), so the daily patrol never takes a chain page's card away; the share image re-renders when the data date moves; every page's link preview image must exist; every unit test runs in CI; browser tests run one job per engine (Chromium, WebKit, Firefox).
+- Data files: `data/attention/wiki_monthly.json` and `data/source-archive.json` are new and published.
+
 ## 0.7.3 — December 3, 2026
 
 **In short**
