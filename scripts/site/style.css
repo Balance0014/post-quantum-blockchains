@@ -1913,6 +1913,8 @@ main:focus{outline:none}
 @media (max-width:760px){.kpis .kpi:only-child{flex-basis:100%}}
 .answer .facts .chip.ss{white-space:normal;overflow:visible;text-overflow:clip;border-radius:var(--r-md);text-align:left} /* a status that is a phrase wraps instead of being cut */
 .rel{max-width:860px;display:grid;gap:var(--sp-2)}.rel h2{font-size:19px;margin:0}.rel ul{margin:0;padding-left:1.2em;display:grid;gap:6px}.rel p{margin:0}
+/* one stage change per line under its day (a day with three changes ran past one line on a phone) */
+.rel .rel-ch{margin:2px 0 0;padding-left:1.1em;gap:2px;list-style:disc}
 .cr-all{max-width:860px}.cr-all > summary{cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;list-style:none}.cr-all > summary::-webkit-details-marker{display:none}
 .cr-all > summary .chev{width:16px;height:16px;transition:transform var(--ease)}.cr-all[open] > summary .chev{transform:rotate(180deg)}
 /* 12-03 visual review, second part */

@@ -256,6 +256,11 @@
    "q": "gb",
    "go": null,
    "lang": "zh"
+  },
+  {
+   "q": "艾达币",
+   "go": "cardano",
+   "note": "a retired Chinese name stays a search term (zh_aliases, 12-10)"
   }
  ]
 }

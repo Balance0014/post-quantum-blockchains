@@ -20,7 +20,9 @@ Locks from the bilingual review of 12-10 (双语审稿 §4), each red on the 0.7
   - English pages: no machine date (2026-12-09) in visible text, a hover title or a label read aloud (E1);
   - no raw "same" marker from the data where a source title belongs (P5/Z21);
   - no label said twice in one control, a hidden copy beside its visible copy ("排序排序", Z16);
-  - no bracket or quote left open in a block of text, the sign of a cut in the wrong place (Z15).
+  - no bracket or quote left open in a block of text, the sign of a cut in the wrong place (Z15);
+  - no retired Chinese chain name on a Chinese page: a chain whose Chinese page shows its English name keeps the old
+    name only as a search term (zh_aliases in data/chains.json), never in the text (§4, the 12-10 renames).
 
 Not checked, because they are not running text: scripts, styles, code samples (pre, code, kbd), elements marked
 with another language (the language switch), link text that is a URL or a repository path, and metadata other than
@@ -291,6 +293,17 @@ def _open_mark(t):
     return st[0] if st else None
 
 
+_RETIRED_ZH = None
+def retired_zh():
+    """Chinese names a chain no longer shows: its zh_aliases, unless some chain still uses the name for display."""
+    global _RETIRED_ZH
+    if _RETIRED_ZH is None:
+        cs = json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']
+        shown = {c.get('zh_name') for c in cs}
+        _RETIRED_ZH = sorted({a for c in cs for a in c.get('zh_aliases') or [] if a not in shown}, key=len, reverse=True)
+    return _RETIRED_ZH
+
+
 def review_locks(rel, zh, page):
     """The 12-10 bilingual review's page locks (see the module notes)."""
     t = Tree()
@@ -341,6 +354,10 @@ def review_locks(rel, zh, page):
         ch = b and _open_mark(b)
         if ch:
             out.append(f'{rel}: "{ch}" left unmatched in {b[:100]!r} (a text cut inside a bracket or quote?)')
+        if zh:
+            for nm in retired_zh():
+                if nm in b:
+                    out.append(f'{rel}: retired Chinese name {nm!r} in the text (the page shows the English name; the old one is a search term only): {b[:80]!r}')
     return list(dict.fromkeys(out))
 
 

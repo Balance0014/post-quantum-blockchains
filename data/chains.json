@@ -6717,11 +6717,14 @@
   {
    "id": "cardano",
    "name": "Cardano",
-   "zh_name": "艾达币",
+   "zh_name": null,
    "aliases": [
     "卡尔达诺",
     "艾达",
     "卡尔达诺链"
+   ],
+   "zh_aliases": [
+    "艾达币"
    ],
    "pinyin": [
     "aidabi",
