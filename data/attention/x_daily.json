@@ -2,7 +2,7 @@
  "about": "Posts on X per day that match data/attention/query.txt, reposts left out. all: every language; en: lang:en; zh: lang:zh; other = all - en - zh. Cleaned: see flags.json (cleaning).",
  "source": "X API v2 full-archive counts (tweets/counts/all), then recent counts every two days",
  "start": "2018-01-01",
- "end": "2026-12-01",
+ "end": "2026-12-08",
  "days": [
   {
    "date": "2018-01-01",
@@ -22777,31 +22777,80 @@
   },
   {
    "date": "2026-11-28",
-   "all": 5200,
-   "en": 4647,
-   "zh": 336,
-   "other": 217
+   "all": 5201,
+   "en": 4651,
+   "zh": 330,
+   "other": 220
   },
   {
    "date": "2026-11-29",
-   "all": 6041,
-   "en": 5206,
-   "zh": 451,
-   "other": 384
+   "all": 6062,
+   "en": 5228,
+   "zh": 449,
+   "other": 385
   },
   {
    "date": "2026-11-30",
-   "all": 12998,
-   "en": 10376,
-   "zh": 1092,
-   "other": 1530
+   "all": 13014,
+   "en": 10406,
+   "zh": 1079,
+   "other": 1529
   },
   {
    "date": "2026-12-01",
-   "all": 14120,
-   "en": 10477,
-   "zh": 1895,
-   "other": 1748
+   "all": 14093,
+   "en": 10462,
+   "zh": 1892,
+   "other": 1739
+  },
+  {
+   "date": "2026-12-02",
+   "all": 10132,
+   "en": 8547,
+   "zh": 734,
+   "other": 851
+  },
+  {
+   "date": "2026-12-03",
+   "all": 91748,
+   "en": 69913,
+   "zh": 10854,
+   "other": 10981
+  },
+  {
+   "date": "2026-12-04",
+   "all": 66798,
+   "en": 51062,
+   "zh": 8685,
+   "other": 7051
+  },
+  {
+   "date": "2026-12-05",
+   "all": 70384,
+   "en": 54324,
+   "zh": 9882,
+   "other": 6178
+  },
+  {
+   "date": "2026-12-06",
+   "all": 52573,
+   "en": 38650,
+   "zh": 8599,
+   "other": 5324
+  },
+  {
+   "date": "2026-12-07",
+   "all": 44332,
+   "en": 34539,
+   "zh": 5640,
+   "other": 4153
+  },
+  {
+   "date": "2026-12-08",
+   "all": 42592,
+   "en": 34867,
+   "zh": 4129,
+   "other": 3596
   }
  ]
 }
