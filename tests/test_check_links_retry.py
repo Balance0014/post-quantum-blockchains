@@ -1,4 +1,4 @@
-"""check_links asks a link that timed out once more at the end of the run, and only then judges it (12-10: two PRs went red
+"""check_links asks a link that timed out, or whose connection was refused or reset, once more at the end of the run, and only then judges it (12-10: two PRs went red
 on one-off timeouts at web.archive.org and xmrchain.net). Other failures are judged at once; two timeouts are still broken."""
 import os
 import sys
@@ -26,6 +26,19 @@ class RecheckTimeouts(unittest.TestCase):
         results, again, _ = self.run_with({'https://a.example/': TIMEOUT}, {'https://a.example/': (200, '')})
         self.assertEqual(again, ['https://a.example/'])
         self.assertEqual(results['https://a.example/'][0], 200)
+
+    def test_a_refused_or_reset_connection_is_asked_again(self):
+        first = {'https://web.archive.org/web/1/https://a.example/': (0, 'URLError: <urlopen error [Errno 111] Connection refused>'),
+                 'https://b.example/': (0, 'ConnectionResetError: [Errno 104] Connection reset by peer')}
+        results, again, _ = self.run_with(first, {u: (200, '') for u in first})
+        self.assertEqual(sorted(again), sorted(first))
+        self.assertTrue(all(s == 200 for s, _ in results.values()))
+
+    def test_two_refusals_stay_a_failure(self):
+        u = 'https://b.example/'
+        results, _, _ = self.run_with({u: (0, 'URLError: <urlopen error [Errno 111] Connection refused>')},
+                                      {u: (0, 'URLError: <urlopen error [Errno 111] Connection refused>')})
+        self.assertEqual(results[u][0], 0)
 
     def test_two_timeouts_stay_a_failure(self):
         results, _, _ = self.run_with({'https://a.example/': TIMEOUT}, {'https://a.example/': TIMEOUT})

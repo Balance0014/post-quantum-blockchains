@@ -120,6 +120,10 @@
   {
    "host": "minimaglobal.substack.com",
    "reason": "Substack answers 403 to requests from GitHub Actions runners (bot protection); the cited post loads with 200 outside CI (checked 2026-12-09)."
+  },
+  {
+   "host": "web.archive.org",
+   "reason": "The Internet Archive intermittently refuses connections from GitHub Actions runners (12-10: two CI runs each hit a different archived link with \"Connection refused\"); the same links open with a plain request from elsewhere (checked 12-10, 200). An archived snapshot does not change once taken."
   }
  ]
 }
