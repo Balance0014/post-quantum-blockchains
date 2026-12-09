@@ -186,6 +186,26 @@ def fetch(url):
     return last
 
 
+# a site that did not answer in time is asked once more at the end of the run, after a pause: a short network outage on
+# the other side (12-10: web.archive.org, xmrchain.net) is not a broken link. Only timeouts get the second round; a 404, a
+# certificate or DNS error is judged at once, and a link that times out both times is still broken.
+RECHECK_WAIT = 45
+
+
+def is_timeout(status, note):
+    return status == 0 and ('timed out' in note.lower() or note.startswith(('TimeoutError', 'timeout')))
+
+
+def recheck_timeouts(results, fetch_one=None, wait=RECHECK_WAIT):
+    """Ask the links whose first round ended in a timeout once more, after wait seconds; returns the URLs asked again."""
+    again = [u for u, (s, n) in results.items() if is_timeout(s, n)]
+    if again:
+        time.sleep(wait)
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            results.update(zip(again, pool.map(fetch_one or fetch, again)))
+    return again
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--report')
@@ -196,6 +216,9 @@ def main():
     allowed = allowlist()
     with ThreadPoolExecutor(max_workers=16) as pool:
         results = dict(zip(links, pool.map(fetch, links)))
+    again = recheck_timeouts(results)
+    if again:
+        print(f'{len(again)} links timed out and were asked again after {RECHECK_WAIT} s')
     broken, excused, limited = [], [], []
     for url, (status, note) in sorted(results.items()):
         if 200 <= status < 400 or status == 405:
