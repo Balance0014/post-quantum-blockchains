@@ -31,7 +31,7 @@
      },
      "p": {
       "en": "On 2026-10-19 a Kaspa core developer (the author of KIP-17) opened KIP-22, \"Pay-to-Public-Key-Hash via P2SH\", as a draft pull request (#48) in the official repository, kaspanet/kips. It was not merged on the check date. A different proposal by an outside contributor, also titled \"KIP22\" (#37), is not merged either.",
-      "zh": "2026-10-19，Kaspa 核心开发者（KIP-17 的作者）在提案库 kaspanet/kips 提交 KIP-22「Pay-to-Public-Key-Hash via P2SH」草案（拉取请求 #48），到核对日还没合并。另有一位外部贡献者提交的同名、内容不同的「KIP22」（#37），也没合并。"
+      "zh": "2026-10-19，Kaspa 核心开发者（KIP-17 的作者）在提案库 kaspanet/kips 提交 KIP-22「Pay-to-Public-Key-Hash via P2SH」草案（PR #48），到核对日还没合并。另有一位外部贡献者提交的同名、内容不同的「KIP22」（#37），也没合并。"
      }
     },
     {
@@ -41,7 +41,7 @@
      },
      "p": {
       "en": "Stage 2 needs a proposal merged into the official repository, and an open pull request is not merged, so the core developer's public proposal counts as stage 1, research. The outside contributor's #37 appears on the timeline but sets no stage. KIP-22 also only hides public keys until coins are spent and adds no post-quantum signature, so under rule 2 it could reach stage 2 at most, even once merged.",
-      "zh": "阶段 2 要求提案合并进提案库；打开的拉取请求还不算合并，所以核心开发者的公开提案只记阶段 1（研究）。外部贡献者的 #37 只放进时间线，不判定阶段。另外，KIP-22 只是把公钥藏到花费时，不带抗量子签名；按规则第 2 条，就算合并了也最多到阶段 2。"
+      "zh": "阶段 2 要求提案合并进提案库；打开的 PR 还不算合并，所以核心开发者的公开提案只记阶段 1（研究）。外部贡献者的 #37 只放进时间线，不判定阶段。另外，KIP-22 只是把公钥藏到花费时，不带抗量子签名；按规则第 2 条，就算合并了也最多到阶段 2。"
      }
     }
    ]
@@ -60,7 +60,7 @@
      },
      "p": {
       "en": "Cardano's official repository, cardano-foundation/CIPs, merged two problem statements, CPS-0027 (2026-05-12) and CPS-0030 (2026-08-19). On 2026-12-08 it merged CIP-0206, which adds ML-DSA and SLH-DSA verification builtins (pull request #1300). CIP-0206 was written by an outside team, Quantova Inc; its status is Proposed and it lists no implementation yet.",
-      "zh": "Cardano 的提案库 cardano-foundation/CIPs 先合并了两份「问题陈述」：CPS-0027（2026-05-12）和 CPS-0030（2026-08-19）。2026-12-08 又合并了 CIP-0206（ML-DSA 和 SLH-DSA 验签内置函数，拉取请求 #1300），作者是外部团队 Quantova Inc，状态为 Proposed，还没有列出实现。"
+      "zh": "Cardano 的提案库 cardano-foundation/CIPs 先合并了两份「问题陈述」：CPS-0027（2026-05-12）和 CPS-0030（2026-08-19）。2026-12-08 又合并了 CIP-0206（ML-DSA 和 SLH-DSA 验签内置函数，PR #1300），作者是外部团队 Quantova Inc，状态为 Proposed，还没有列出实现。"
      }
     },
     {
@@ -118,7 +118,7 @@
      },
      "p": {
       "en": "Cronos plans to add ML-DSA-65 validator consensus keys in v1.9. So far there is only an open, unmerged draft pull request (#2263), with no release and no testnet. XDC's Falcon prototype sits on an unmerged branch and signs blocks and votes.",
-      "zh": "Cronos 计划在 v1.9 给验证者共识密钥加 ML-DSA-65，目前只有一个未合并的草案拉取请求（#2263），没有发布版也没有测试网。XDC 的 Falcon 原型在一个未合并的分支里，签的是区块和投票。"
+      "zh": "Cronos 计划在 v1.9 给验证者共识密钥加 ML-DSA-65，目前只有一个未合并的草案 PR（#2263），没有发布版也没有测试网。XDC 的 Falcon 原型在一个未合并的分支里，签的是区块和投票。"
      }
     },
     {
