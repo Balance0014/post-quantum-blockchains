@@ -2,7 +2,7 @@
  "openapi": "3.1.0",
  "info": {
   "title": "Post-Quantum Blockchains API",
-  "version": "0.7.4",
+  "version": "0.7.5",
   "summary": "Read-only JSON, CSV and SVG files on the post-quantum signature stage (0 to 5) of each blockchain.",
   "description": "Static files on GitHub Pages, rebuilt from the data on every update. No key and no sign-up; every response allows cross-origin requests (Access-Control-Allow-Origin: *), so a web page can call it from the browser. Only GET. Rate limits are GitHub Pages' own. Not investment advice and not a security rating; it does not predict when current cryptography might be broken.\n\nStart with /data/chains/index.json for the list of IDs, then /data/chains/{id}.json for one chain. Within schema version 1 fields are only added, never removed or renamed.\n\nVerify a download: every file under /data/ is listed with its SHA-256 in /data/SHA256SUMS (run sha256sum -c SHA256SUMS in a folder holding the files).\n\nStuck? Open an integration help issue: https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=integration.yml (reply within 2 days).",
   "license": {

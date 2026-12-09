@@ -46,7 +46,7 @@
  "flag_text": {
   "jp_promo": {
    "zh": "日语投资推广垃圾信息，不计入基线和排名",
-   "en": "Japanese-language investment promotion spam; excluded from the baseline and the rank"
+   "en": "Japanese-language investment-promotion spam; excluded from the baseline and the rank"
   },
   "unexplained": {
    "zh": "原因未查明：没找到对应的新闻；不计入基线和排名",

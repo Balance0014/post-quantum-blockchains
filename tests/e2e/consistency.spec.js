@@ -55,9 +55,18 @@ test.describe('Phone and desktop: same content, order and filters', () => {
       else if (ar === br && a.stage < b.stage) bad.push(`${a.id} (stage ${a.stage}) before ${b.id} (stage ${b.stage}), neither ranked`);
     }
     expect(bad, bad.join('\n')).toEqual([]);
-    // NEAR (#23) before Bittensor (#41) in the stage 4–5 card, as everywhere
-    const use = await page.locator('.q-use .ql a').evaluateAll((as) => as.map((a) => a.getAttribute('href').split('/').filter(Boolean).pop()));
-    if (use.includes('near') && use.includes('bittensor')) expect(use.indexOf('near')).toBeLessThan(use.indexOf('bittensor'));
+    // the stage 4–5 card lists its chains in the same order, by today's ranks in the page data (the daily patrol moves
+    // them, so no chain is named here)
+    const use = await page.evaluate(() => {
+      const by = Object.fromEntries(window.PQ.chains.map((c) => [c.id, c]));
+      return [...document.querySelectorAll('.q-use .ql a')].map((a) => by[a.getAttribute('href').split('/').filter(Boolean).pop()]).filter(Boolean).map((c) => ({ id: c.id, cat: c.category, rank: c.rank }));
+    });
+    const badUse = [];
+    for (let i = 1; i < use.length; i++) {
+      const a = use[i - 1], b = use[i];
+      if (a.cat === b.cat && (a.rank || 9999) > (b.rank || 9999)) badUse.push(`${a.id} (#${a.rank}) before ${b.id} (#${b.rank}) in the stage 4–5 card`);
+    }
+    expect(badUse, badUse.join('\n')).toEqual([]);
   });
 
   // 改单 0.7.4 手机电脑 6: the key numbers show their final value from the first frame (no count-up)

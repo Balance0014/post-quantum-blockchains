@@ -121,38 +121,64 @@ test.describe('Chains table: sorting', () => {
   });
 });
 
-test.describe('Chains table: filters', () => {
-  test('Every filter option alone and with one other: chip counts, the shown count and the rows agree with the data', async ({ page, u, browserName }) => {
-    test.setTimeout(240_000);
-    await go(page, u);
-    if (await page.locator('#fopen').isVisible()) await page.locator('#fopen').click(); // phones: the filters open in a sheet
-    await page.locator('#fsheet details.moref').evaluate((d) => { d.open = true; });
-    const chips = await page.locator('#fsheet .fbtn[data-k]').evaluateAll((b) => b.filter((x) => x.dataset.v !== '').map((x) => [x.dataset.k, x.dataset.v]));
-    expect(chips.length).toBeGreaterThan(20);
-    // the time grows with the options (more chains bring more of them); a filter click itself takes about 10 ms in every engine,
-    // the rest is the test driving the browser, slowest in WebKit on the CI machine (欠账总表 §5.3: 4.1 min against 4 min)
-    test.setTimeout(60_000 + chips.length * (browserName === 'webkit' ? 8_000 : 4_000));
-    const bad = [];
-    const chip = (k, v) => page.locator(`#fsheet .fbtn[data-k="${k}"][data-v="${v}"]`);
-    for (const [k, v] of chips) {
-      const n = +(await chip(k, v).locator('.n').textContent());
-      if (await chip(k, v).getAttribute('aria-disabled') === 'true') { if (n !== 0) bad.push(`${k}=${v} greyed with ${n}`); continue; }
-      await chip(k, v).click();
-      if (await shown(page) !== n) bad.push(`${k}=${v}: chip says ${n}, table shows ${await shown(page)}`);
-      if (PRED[k]) { const want = await matchIds(page, { [k]: v }); if (want.length !== n) bad.push(`${k}=${v}: data has ${want.length}, chip says ${n}`); }
-      if (k === 'stage' && RAW.filter((c) => c.stage === +v).length !== n) bad.push(`stage=${v}: data/chains.json has ${RAW.filter((c) => c.stage === +v).length}, chip says ${n}`);
-      // one other filter: the first option of another group that still has chains
-      const other = await page.locator(`#fsheet .fbtn[data-k]:not([data-k="${k}"]):not([data-v=""]):not([aria-disabled="true"])`).evaluateAll((b) => b.map((x) => [x.dataset.k, x.dataset.v, +x.querySelector('.n').textContent]).find((x) => x[2] > 0));
-      if (other) {
-        await chip(other[0], other[1]).click();
-        if (await shown(page) !== other[2]) bad.push(`${k}=${v} + ${other[0]}=${other[1]}: chip said ${other[2]}, table shows ${await shown(page)}`);
-        if (PRED[k] && PRED[other[0]]) { const want = await matchIds(page, { [k]: v, [other[0]]: other[1] }); if (want.length !== other[2]) bad.push(`${k}=${v} + ${other[0]}=${other[1]}: data has ${want.length}`); }
-        await chip(other[0], other[1]).click();
-      }
-      await chip(k, v).click(); // off again
-      if (await shown(page) !== TOTAL) bad.push(`${k}=${v}: switching it off left ${await shown(page)}`);
+// the filter groups in the sheet, each checked in its own test so they run in parallel and each stays far from the time
+// limit (12-10: one test for all 55 options took 8.4 min in WebKit on the CI machine). The first test fails if the page has a
+// group this list lacks, so no option goes unchecked.
+const FILTER_GROUPS = ['cat', 'stage', 'cons', 'ss', 'cov', 'fam', 'mig', 'audit', 'netw', 'net', 'issue'];
+async function openFilters(page, u) {
+  await go(page, u);
+  if (await page.locator('#fopen').isVisible()) await page.locator('#fopen').click(); // phones: the filters open in a sheet
+  await page.locator('#fsheet details.moref').evaluate((d) => { d.open = true; });
+}
+// every option of one group alone and with one other: chip counts, the shown count and the rows agree with the data
+async function checkGroup(page, group, bad) {
+  const chips = await page.locator(`#fsheet .fbtn[data-k="${group}"]`).evaluateAll((b) => b.filter((x) => x.dataset.v !== '').map((x) => [x.dataset.k, x.dataset.v]));
+  const chip = (k, v) => page.locator(`#fsheet .fbtn[data-k="${k}"][data-v="${v}"]`);
+  for (const [k, v] of chips) {
+    const n = +(await chip(k, v).locator('.n').textContent());
+    if (await chip(k, v).getAttribute('aria-disabled') === 'true') { if (n !== 0) bad.push(`${k}=${v} greyed with ${n}`); continue; }
+    await chip(k, v).click();
+    if (await shown(page) !== n) bad.push(`${k}=${v}: chip says ${n}, table shows ${await shown(page)}`);
+    if (PRED[k]) { const want = await matchIds(page, { [k]: v }); if (want.length !== n) bad.push(`${k}=${v}: data has ${want.length}, chip says ${n}`); }
+    if (k === 'stage' && RAW.filter((c) => c.stage === +v).length !== n) bad.push(`stage=${v}: data/chains.json has ${RAW.filter((c) => c.stage === +v).length}, chip says ${n}`);
+    // one other filter: the first option of another group that still has chains
+    const other = await page.locator(`#fsheet .fbtn[data-k]:not([data-k="${k}"]):not([data-v=""]):not([aria-disabled="true"])`).evaluateAll((b) => b.map((x) => [x.dataset.k, x.dataset.v, +x.querySelector('.n').textContent]).find((x) => x[2] > 0));
+    if (other) {
+      await chip(other[0], other[1]).click();
+      if (await shown(page) !== other[2]) bad.push(`${k}=${v} + ${other[0]}=${other[1]}: chip said ${other[2]}, table shows ${await shown(page)}`);
+      if (PRED[k] && PRED[other[0]]) { const want = await matchIds(page, { [k]: v, [other[0]]: other[1] }); if (want.length !== other[2]) bad.push(`${k}=${v} + ${other[0]}=${other[1]}: data has ${want.length}`); }
+      await chip(other[0], other[1]).click();
     }
-    // the menus (consensus and any other select)
+    await chip(k, v).click(); // off again
+    if (await shown(page) !== TOTAL) bad.push(`${k}=${v}: switching it off left ${await shown(page)}`);
+  }
+  return chips.length;
+}
+
+test.describe('Chains table: filters', () => {
+  test('The filter sheet has exactly the groups checked below, each with options', async ({ page, u }) => {
+    await openFilters(page, u);
+    const ks = await page.locator('#fsheet .fbtn[data-k]').evaluateAll((b) => [...new Set(b.filter((x) => x.dataset.v !== '').map((x) => x.dataset.k))]);
+    expect(ks.sort()).toEqual([...FILTER_GROUPS].sort());
+    expect(await page.locator('#fsheet .fbtn[data-k]:not([data-v=""])').count()).toBeGreaterThan(20);
+  });
+
+  for (const group of FILTER_GROUPS) {
+    test(`Filter "${group}": every option alone and with one other: chip counts, the shown count and the rows agree with the data`, async ({ page, u, browserName }) => {
+      await openFilters(page, u);
+      const n = await page.locator(`#fsheet .fbtn[data-k="${group}"]:not([data-v=""])`).count();
+      expect(n, `options in "${group}"`).toBeGreaterThan(0);
+      // a filter click takes about 10 ms in every engine; the rest is the test driving the browser, slowest in WebKit on CI
+      test.setTimeout(60_000 + n * (browserName === 'webkit' ? 8_000 : 4_000)); // the same rate as the one test had; at most 116 s (7 options)
+      const bad = [];
+      await checkGroup(page, group, bad);
+      expect(bad).toEqual([]);
+    });
+  }
+
+  test('The menus in the filter sheet (consensus and any other): the count beside each value is the rows shown', async ({ page, u }) => {
+    await openFilters(page, u);
+    const bad = [];
     for (const sel of await page.locator('#fsheet .fsel[data-k]').all()) {
       const k = await sel.getAttribute('data-k');
       const vals = await sel.locator('option:not([value=""]):not([disabled])').evaluateAll((o) => o.map((x) => [x.value, +(x.textContent.match(/(\d+)\D*$/) || [0, -1])[1]]));

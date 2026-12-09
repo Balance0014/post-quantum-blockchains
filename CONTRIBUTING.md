@@ -61,6 +61,8 @@ python3 scripts/validate.py
 
 Include the regenerated CSVs, tables, charts and README summaries in the same pull request; CI fails if they don't match the data. A new project's `id` must match its heading anchor in `docs/projects.md` (the name in lowercase, spaces as hyphens), because the table and the badge link to it. Keep `last_reviewed` tied to the claims you actually checked. A source lookup or code change is not a mainnet activation record.
 
+Tests must not hard-code values the daily patrol changes: market-cap ranks, the default order and each chain's neighbours in it, or the number of chains, ranked chains or chains in a group. Read them from the page or from `data/chains.json` instead. Chains opened by name (a search for "bitcoin") may be named. `tests/test_no_daily_values.py` checks this in CI.
+
 Maintainers review evidence before merging. Promotional copy, price targets and unsupported whole-chain security labels will not be added. Source disagreement is useful information; describe it rather than hiding it.
 
 Contributions to data, charts and prose are published under the repository's license for them (CC BY 4.0 from version 0.6.0, see [LICENSE](LICENSE)); script contributions follow MIT, as described in [LICENSE](LICENSE). Submit only work you have the right to contribute. Linked third-party material keeps its own license.

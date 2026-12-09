@@ -63,6 +63,14 @@
    ],
    "description": "Chinese name where one is in common use; null otherwise."
   },
+  "zh_aliases": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "description": "Chinese names readers may search for that are not the chain's display name, such as a token nickname or a former name (added in 0.7.5; optional). Search terms only; never shown as the chain's name."
+  },
   "ticker": {
    "type": "string",
    "minLength": 1

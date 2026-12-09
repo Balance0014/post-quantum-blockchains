@@ -229,7 +229,7 @@
    "url": "https://www.federalreserve.gov/econres/feds/harvest-now-decrypt-later-examining-post-quantum-cryptography-and-the-data-privacy-risks-for-distributed-ledger-networks.htm",
    "quote": "we highlight a present, active, and in some circumstances unavoidable data privacy risk posed by future-state quantum computers",
    "summary_en": "Fed staff paper says harvest-now-decrypt-later is a present data-privacy risk for distributed ledger networks such as Bitcoin.",
-   "summary_zh": "美联储工作人员论文称，「先收集后解密」是分布式账本网络（以比特币为例）当下就存在的数据隐私风险。",
+   "summary_zh": "美联储工作人员论文称，「先收集、后解密」是分布式账本网络（以比特币为例）当下就存在的数据隐私风险。",
    "category": "risk-warning",
    "deadline_years": [],
    "note": "Official page and PDF give only 'September 2025' (no day). Staff working paper: the paper states the views are the authors' own, not the Board's. PDF: https://www.federalreserve.gov/econres/feds/files/2025093pap.pdf",
@@ -323,7 +323,7 @@
    "url": "https://www.nsa.gov/Cybersecurity/Post-Quantum-Cryptography-Resource-Hub/Article-Display/Article/4616296/post-quantum-cryptography-a-digital-armor/",
    "quote": "The HNDL approach is a strategy where adversaries intercept encrypted data today and store it for future decryption at scale when quantum capabilities are available.",
    "summary_en": "NSA defines harvest-now-decrypt-later: adversaries collect encrypted data today to decrypt once quantum capability exists.",
-   "summary_zh": "NSA 解释「先收集后解密」：对手今天截获加密数据，等有量子能力后再解密。",
+   "summary_zh": "NSA 解释「先收集、后解密」：对手今天截获加密数据，等有量子能力后再解密。",
    "category": "risk-warning",
    "deadline_years": [
     2027,
