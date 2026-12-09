@@ -945,6 +945,24 @@ test.describe('Dates', () => {
       expect(text.match(re), `${p || 'home'}: ${(text.match(new RegExp(`.{0,40}${re.source}.{0,20}`)) || [''])[0]}`).toBeNull();
     }
   });
+  // 0.7.4 §6.6 (12-09): next to the check date, the next monthly re-check: the first Monday of a month after it, or
+  // "under way this month" once that Monday has passed
+  test('A chain page shows its next re-check: a first Monday after the check date, or under way', async ({ page, u, lang }) => {
+    for (const id of ['bitcoin', 'raqcoin']) {
+      await page.goto(u(`chains/${id}/`));
+      const c = await page.evaluate((id) => window.PQ.chain || (window.PQ.chains || []).find((x) => x.id === id), id);
+      const meta = await page.locator('.dhead .meta').innerText();
+      const m = meta.match(lang === 'zh' ? /下次复核\s*(\d{4}-\d{2}-\d{2}|本月进行中)/ : /Next re-check\s*(\d{1,2} \w{3} \d{4}|under way this month)/);
+      expect(m, `${id}: ${meta}`).not.toBeNull();
+      if (/\d{4}/.test(m[1])) {
+        const d = new Date(m[1] + (lang === 'zh' ? 'T00:00:00Z' : ' UTC'));
+        expect(d.getUTCDay(), 'a Monday').toBe(1);
+        expect(d.getUTCDate(), 'in the first week').toBeLessThanOrEqual(7);
+        if (c && c.reviewed) expect(d.toISOString().slice(0, 10) > c.reviewed).toBe(true);
+      }
+    }
+  });
+
   test('A chain page shows one "Data checked", whose ⓘ lists each part\'s own date', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));
     await expect(page.locator('main')).not.toContainText(/Network data checked|网络数据核对于|Sources checked|出处核对于/);
