@@ -680,6 +680,11 @@
    "term": "date not found",
    "match": "exact",
    "now": "(nothing: the rows sit under the heading No date found)"
+  },
+  {
+   "term": "Rating history",
+   "match": "contains",
+   "now": "Stage history"
   }
  ]
 }

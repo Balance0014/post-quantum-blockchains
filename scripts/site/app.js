@@ -249,17 +249,17 @@ const UI = {
     new_b: "New", new_t: (d) => `Added to the tracker on ${d}`,
     upd: (d) => `Updated ${d}`, err_t: "Part of this page did not work as it should.", err_l: "Report a problem", err_x: "Dismiss",
     asof: (a) => `Data as of ${a}`, asof_net: (n) => `network data as of ${n}`, asof_src: "each chain page shows when its sources were checked", asof_more: "About the dates",
-    f_h: ["About", "Data", "Corrections", "Cite and license"], f_contact: "Contact", f_api: "Data", f_csv: "All chains (CSV)", f_hist: "Rating history (CSV)",
+    f_h: ["About", "Data", "Corrections", "Cite and license"], f_contact: "Contact", f_api: "Data", f_csv: "All chains (CSV)", f_hist: "Stage history (CSV)",
     f_mv: (v) => `Method v${v}`, f_fixlog: "Correction log", f_repo: "Source on GitHub", f_lic: "License", f_terms: "CC BY 4.0: free to republish with credit", f_lic_l: "Data license", f_main: "Main links", f_more: "More", f_nofc: "Not a forecast; stages are never paid for", f_use: "How to use our data", f_integrate: "Integration help",
     fig_asof: (d) => `data as of ${d}`,
     hot_l: "Largest coins", hot_more: "All chains",
     hold_today: "Can holders use post-quantum signatures today?", hold_signal: "What to watch next", blk_l: "Latest block", hold_action: "",
-    hist_h: "Rating history", hist_cols: ["Date", "Stage", "Why", "Source"], hist_first: (v) => `First published stage (version ${v})`, hist_note: "", hist_dl: "All chains' rating history (CSV)",
+    hist_h: "Stage history", hist_cols: ["Date", "Stage", "Why", "Source"], hist_first: (v) => `First published stage (version ${v})`, hist_note: "", hist_dl: "All chains' stage history (CSV)",
     mv_h: "Method versions", mv_cols: ["Version", "In effect from", "What changed", "Chains re-rated"], mv_none: "None", mv_dl: "Method versions (CSV)", mv_now: (v) => `Method v${v}`, mv_cur: (v) => `In use now: method v${v}.`,
     dates_h: "Dates on this site", dates: (a, n) => [`Data as of ${a}: the newest date behind anything on the site (a network check, a source review or a post on X we opened). Chart source lines and citations carry it.`, `Network data as of ${n}: when the daily patrol last read each chain's newest block and code activity.`, "Data checked: on each chain page, the day its claims were last checked against their primary sources; its ⓘ lists the network and market-cap dates too.", "X post checked: on each post on X, the day we opened the original post.", "Corrected: the day a fact on the page was corrected; the corrections page lists each one.", "Site check: a row on a chain's timeline recording our own check, not a project event.", "Milestone dates are the day the event happened, in UTC, not the day we read about it.", "A proposal is dated by the day it was first merged into the chain's proposal repository; one never merged, by the day its pull request was opened. Later acceptance or finalisation goes in its status with that date; one closed without merging is listed apart, under the timeline.", "Latest milestone is the newest row on the chain's timeline. Ordinary version releases and code pushes are not timeline events; our own checks are listed separately."],
     ab_title: "About this tracker",
     ab_who_h: "Who builds it", ab_how_h: "How stages are assigned", ab_how: (v) => `Every chain gets a stage from 0 to 5 under published rules (method v${v}). Only primary sources set a stage: running code, releases, chain data and proposal repositories. Plans and announcements are shown, never rated. We make no forecasts.`,
-    ab_review_h: "Who checks the work", ab_review: "The maintainer sets every stage. Before a stage changes, its primary sources are checked again in a separate pass, with AI tools helping to read them. Every change is a public commit, and each chain page lists its rating history with the reason and the source. Each stage links its sources, or where we looked.",
+    ab_review_h: "Who checks the work", ab_review: "The maintainer sets every stage. Before a stage changes, its primary sources are checked again in a separate pass, with AI tools helping to read them. Every change is a public commit, and each chain page lists its stage history with the reason and the source. Each stage links its sources, or where we looked.",
     ab_fix_h: "Corrections", ab_fix: ["We correct facts, dates and stages.", "We answer ", "GitHub Issues", " within 2 days.", "When a fact changes, we record it on ", "Changes", ".", "That chain's page notes it as “Corrected <date>: <what changed>”."],
     ab_money_h: "Funding", ab_disc_h: "Disclosure", ab_disc: "The author invests in post-quantum projects and holds tokens of some networks listed here. Stages are set only from public code, on-chain parameters and proposals under the published rules; holdings never change a stage.",
     ab_contact_h: "Contact", ab_public: "Corrections, listing requests and questions go through GitHub Issues, using the issue forms, so every answer stays on the record.", ab_private: "To report a security problem with the site or the data pipeline privately, use GitHub's private vulnerability reporting; only the maintainers see the report.", ab_private_l: "Report a vulnerability privately",
@@ -586,17 +586,17 @@ const UI = {
     new_b: "新收录", new_t: (d) => `${d} 收录`,
     upd: (d) => `更新于 ${d}`, err_t: "本页有部分功能没能正常运行。", err_l: "报告问题", err_x: "关闭",
     asof: (a) => `数据截至 ${a}`, asof_net: (n) => `网络数据截至 ${n}`, asof_src: "各链出处的核对日期见各自页面", asof_more: "日期说明",
-    f_h: ["关于", "数据", "纠错", "引用和许可"], f_contact: "联系我们", f_api: "数据", f_csv: "全部链（CSV）", f_hist: "评级历史（CSV）",
+    f_h: ["关于", "数据", "纠错", "引用和许可"], f_contact: "联系我们", f_api: "数据", f_csv: "全部链（CSV）", f_hist: "阶段历史（CSV）",
     f_mv: (v) => `方法 v${v}`, f_fixlog: "纠错记录", f_repo: "GitHub 代码库", f_lic: "许可", f_terms: "CC BY 4.0：注明出处即可转载", f_lic_l: "数据许可", f_main: "主要链接", f_more: "更多", f_nofc: "不做预测，阶段不收钱", f_use: "怎么使用我们的数据", f_integrate: "接入求助",
     fig_asof: (d) => `数据截至 ${d}`,
     hot_l: "市值最大的币", hot_more: "全部链",
     hold_today: "今天能不能用上抗量子签名？", hold_signal: "接下来看什么", blk_l: "最新区块", hold_action: "",
-    hist_h: "评级历史", hist_cols: ["日期", "阶段", "原因", "出处"], hist_first: (v) => `首次公开评级（版本 ${v}）`, hist_note: "", hist_dl: "全部链的评级历史（CSV）",
+    hist_h: "阶段历史", hist_cols: ["日期", "阶段", "原因", "出处"], hist_first: (v) => `首次公开评级（版本 ${v}）`, hist_note: "", hist_dl: "全部链的阶段历史（CSV）",
     mv_h: "方法版本", mv_cols: ["版本", "生效日期", "改了什么", "因此重评的链"], mv_none: "无", mv_dl: "方法版本（CSV）", mv_now: (v) => `方法 v${v}`, mv_cur: (v) => `现行方法：v${v}。`,
     dates_h: "本站的日期", dates: (a, n) => [`数据截至 ${a}：全站所有内容背后最新的日期（网络核查、出处核对或打开 X 原帖的日子），图表出处行和引用里都写着它。`, `网络数据截至 ${n}：每日巡查最近一次读取各条链最新区块和代码活跃度的日子。`, "数据核对：链页上，说法最近一次对照出处核对的日子；ⓘ 里另列其他日期。", "X 帖核对：每条 X 帖子上，我们打开原帖核对的日子。", "更正：页面上某条事实被更正的日子，更正页逐条列出。", "本站核查：链时间线上记录我们自己核查的一行，不是项目进展。", "里程碑日期是事件发生的日子（UTC），不是我们读到的日子。", "提案的日期取它第一次合并进这条链提案仓库的日子；没合并的，取拉取请求打开的日子。之后的接受、定稿写进状态并带日期；关闭未合并的单列在时间线下方。", "「最新里程碑」取这条链时间线上最新的一行。普通版本发布和代码推送不算时间线事件；我们自己的核对另列。"],
     ab_title: "关于这份进度表",
     ab_who_h: "谁在做", ab_how_h: "阶段判定方法", ab_how: (v) => `每条链按公开规则（方法 v${v}）评定阶段 0 到 5。只有原始出处能判定阶段：在跑的代码、发布版本、链上数据和提案库。计划和公告只展示，不计入阶段判定。我们不做预测。`,
-    ab_review_h: "谁在复核", ab_review: "每个阶段由作者评定。调整阶段之前，会另做一轮出处核对，用 AI 工具辅助阅读。每次改动都是公开提交，每个链页都列出评级历史，附原因和出处。每个阶段都附出处；没有出处的写查过哪里。",
+    ab_review_h: "谁在复核", ab_review: "每个阶段由作者评定。调整阶段之前，会另做一轮出处核对，用 AI 工具辅助阅读。每次改动都是公开提交，每个链页都列出阶段历史，附原因和出处。每个阶段都附出处；没有出处的写查过哪里。",
     ab_fix_h: "纠错", ab_fix: ["我们纠正事实、日期和阶段。", "我们 2 天内回复 ", "GitHub 上的问题", "。", "事实有更正时，记入", "变化记录", "。", "该链页面注明「已更正〈日期〉：〈改了什么〉」。"],
     ab_money_h: "资金来源", ab_disc_h: "利益披露", ab_disc: "作者投资抗量子方向，持有表中部分项目的代币。阶段只按公开代码、链上参数和提案依公开规则评定，持仓不影响任何阶段。",
     ab_contact_h: "联系我们", ab_public: "纠错、申请收录和提问都走 GitHub Issues，用现成的表单提交，每条回复都留有记录。", ab_private: "网站或数据流程的漏洞，通过 GitHub 的私密漏洞报告提交，报告只有维护者能看到。", ab_private_l: "私密报告漏洞",
@@ -2663,7 +2663,7 @@ function renderChain() {
       : `<span>${L("e_next_now_l") ? `${term(esc(L("e_next_now_l")), L("e_next_def"), L("e_next_now_l"))} ${esc(L("e_next_now"))}` : term(esc(L("e_next_now")), L("e_next_def"), L("e_next_now"))}</span>`)(nextRecheck(c.reviewed))].filter(Boolean).join('<span aria-hidden="true">·</span>');
   /* no post-quantum scheme yet: the hero already says so, and the algorithm and coverage cards are one (rule C4) */
   const noScheme = !c.schemes.some(([k]) => k !== "none"); /* 12-03: a chain still at research (stage 0 or 1) keeps availability inside the Algorithm section too, so "Availability" is said once */ const foldCov = noScheme || c.stage <= 1;
-  const toc = [["d-algo", "d_algo_h"], ...(foldCov ? [] : [["d-cov", "d_cov_h"]]), ["d-prog", "d_prog_h"], ...(hist.length > 1 ? [["d-hist", "hist_h"]] : []), ["d-ev", "d_ev_h"], ["d-bg", "d_bg_h"]];
+  const toc = [["d-algo", "d_algo_h"], ...(foldCov ? [] : [["d-cov", "d_cov_h"]]), ["d-prog", "d_prog_h"], ...(hist.length > 1 ? [["d-hist", "hist_h"]] : []), ["d-ev", "d_ev_h"], ["d-bg", "d_bg_h"], ...(D.embed ? [["d-team", "team_h"]] : [])];
   put("app", () => `<div class="page">
     <div class="crumb"><a href="${href("")}">← ${esc(L("d_back"))}</a></div>
     <header class="dhead"><h1>${chainIcon(c, 40)}${esc(name(c))}${lang === "zh" && c.zh_name ? ` <span class="alt">${esc(c.name)}</span>` : ""}${c.formerly ? ` <span class="alt">${esc(L("formerly")(c.formerly))}</span>` : ""}${c.no_team ? " " + noTeam(c) : ""}${newTag(c)}</h1><div class="meta">${meta}</div><div class="pg-share">${shareMenu({ id: "chain", label: L("sh_page"), url: `${D.site_url}chains/${c.id}/`, date: c.reviewed, embed: embedBody(c, D.embed, lang, true) + `<p class="note-small"><a href="${href("data/")}#embed">${esc(L("emb_more"))} →</a></p>`, foot: crdLine(c) })}${btnMake(`k=chain&c=${c.id}`, L("mk_open_chain"))}</div></header>
@@ -3021,7 +3021,7 @@ const METHOD = {
   en: {
     title: "Method", lede: "How each stage is decided. The question: can a holder sign with a post-quantum key today?",
     scale_h: "The six stages", cols: ["Stage", "What it means", "Example"],
-    rules_h: "Rating rules",
+    rules_h: "Stage rules",
     rules: [
       "A chain gets the highest stage that primary sources support on the check date.",
       "Stages 3 to 5 need a post-quantum way to authorize spending. Hiding public keys or making funds recoverable later is recorded, but caps a chain at stage 2.",
