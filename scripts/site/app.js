@@ -150,7 +150,7 @@ const UI = {
     at_sub: "",
     at_s1: "posts in the last 7 days (complete)", at_s2: "against the 7 days before", at_s2s: (n) => `${n} in the 7 days before`, at_s3: "against the 52-week average", at_s3s: (n) => `average ${n} a week`,
     at_rank: (k, n, w) => `${k === 1 ? "Highest" : ordinal(k) + " highest"} of ${n} complete weeks since 2018 (week of ${w})`, at_rank_def: "Only complete Monday–Sunday weeks are ranked; the week in progress is not. Flagged weeks are left out.", at_mark: "rolling 7-day total", at_run: (k) => `This week so far (day ${k} of 7)`,
-    at_ch: "Posts per week, by language", at_ctl: "Chart range and scale", at_r2: "2 years", at_r5: "5 years", at_rall: "Since 2018", at_lin: "Linear", at_log: "Log",
+    at_ch: "Posts per week, by language", at_ch_m: "Posts per month, by language", at_gw: "By week", at_gm: "By month", at_month: (y, m) => `${MONTHS_EN[m - 1]} ${y}`, at_run_n: (k, n) => `This week (${k}/7 days): ${n}`, at_run_m: (k, d) => `This month, in progress (day ${k} of ${d})`, at_ctl: "Chart range and scale", at_r2: "2 years", at_r5: "5 years", at_rall: "Since 2018", at_lin: "Linear", at_log: "Log",
     at_posts: "Posts", at_en: "English", at_zh: "Chinese", at_other: "Other languages", at_k_flag: "Flagged week",
     at_chart_alt: (a, b) => `Posts on X per week mentioning quantum and crypto keywords, ${a} to ${b}, stacked by language, with numbered flags on the peaks`,
     at_flag: (n, d) => `Peak ${n}, ${d}: see what happened at the time`,
@@ -443,7 +443,7 @@ const UI = {
     at_sub: "",
     at_s1: "最近 7 天的帖子（已结束）", at_s2: "比前 7 天", at_s2s: (n) => `前 7 天 ${n} 条`, at_s3: "比过去 52 周平均", at_s3s: (n) => `平均每周 ${n} 条`,
     at_rank: (k, n, w) => `在 2018 年以来 ${n} 个完整周中排第 ${k}（${w} 当周）`, at_rank_def: "只给完整的周（周一到周日）排名，进行中的周不排；标记周不计。", at_mark: "滚动 7 天合计", at_run: (k) => `本周至今（第 ${k}/7 天）`,
-    at_ch: "每周帖子数，按语言分", at_ctl: "图表范围和刻度", at_r2: "近 2 年", at_r5: "近 5 年", at_rall: "2018 年起", at_lin: "线性", at_log: "对数",
+    at_ch: "每周帖子数，按语言分", at_ch_m: "每月帖子数，按语言分", at_gw: "按周", at_gm: "按月", at_month: (y, m) => `${y} 年 ${m} 月`, at_run_n: (k, n) => `本周第 ${k}/7 天：${n} 条，未画`, at_run_m: (k, d) => `本月进行中（第 ${k}/${d} 天）`, at_ctl: "图表范围和刻度", at_r2: "近 2 年", at_r5: "近 5 年", at_rall: "2018 年起", at_lin: "线性", at_log: "对数",
     at_posts: "帖子", at_en: "英文", at_zh: "中文", at_other: "其他语言", at_k_flag: "标记周", 
     at_chart_alt: (a, b) => `X 上每周提到量子和加密关键词的帖子数，${a} 至 ${b}，按语言叠放，高峰处有编号小旗`,
     at_flag: (n, d) => `高峰 ${n}，${d}：看同期发生的事`,
@@ -3171,9 +3171,10 @@ const ATT_HATCH = `<pattern id="att-hatch" width="6" height="6" patternUnits="us
    flags on the peaks (each links to its row in the table), flagged weeks striped, the week still running outlined with
    dashes, and the credit in the corner so a saved copy keeps it. rows: [week, en, zh, other, ratio, complete, flagged] */
 const ATT_G = (Wd) => ({ Wd, Ht: 300, ml: Wd < 500 ? 38 : 48, mr: Wd < 500 ? 8 : 14, mt: 44, mb: 26 });
-function attChart(rows, eps, log, Wd = 720) {
+function attChart(rows, eps, log, Wd = 720, gran = "w") {
   const { Ht, ml, mr, mt, mb } = ATT_G(Wd), iw = Wd - ml - mr, ih = Ht - mt - mb;
-  const L7 = D.att && D.att.last7, tot = rows.map((r) => r[1] + r[2] + r[3]), mx = Math.max(...tot, L7 ? L7.all : 0, 1);
+  /* the rolling 7 days is a week-sized number: drawn on the weekly chart only */
+  const L7 = gran === "w" && D.att && D.att.last7, tot = rows.map((r) => r[1] + r[2] + r[3]), mx = Math.max(...tot, L7 ? L7.all : 0, 1);
   /* linear: a round step (1, 2 or 5 times a power of ten) giving four or five gridlines; log: powers of ten */
   const step = (() => { const raw = mx / 4, p = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 5, 10].map((m) => m * p).find((s) => s >= raw); })();
   const lo = 10, top = log ? Math.pow(10, Math.ceil(Math.log10(mx))) : Math.ceil(mx / step) * step;
@@ -3191,9 +3192,9 @@ function attChart(rows, eps, log, Wd = 720) {
   const L1 = rows.length - 1;
   const run = rows.length && !rows[L1][5] ? `<polygon class="att-run" points="${col(L1)}" style="fill:var(--surface);fill-opacity:.5;stroke:var(--ink-2);stroke-width:1.2;stroke-dasharray:4 3"/>` : "";
   const yr = rows.map((r, i) => [r[0].slice(0, 4), i]).filter(([y4, i]) => i === 0 || rows[i - 1][0].slice(0, 4) !== y4);
-  const idx = Object.fromEntries(rows.map((r, i) => [r[0], i]));
+  const idx = Object.fromEntries(rows.map((r, i) => [r[0], i])), ek = (e) => gran === "m" ? (e.day || e.week).slice(0, 7) : e.week; /* a peak sits in the month of its peak day */
   /* flags closer than a flag's width are spread sideways, each with a leader to its week, so every one stays readable and tappable */
-  const fl = eps.filter((e) => e.week in idx).map((e) => ({ e, i: idx[e.week], X: x(idx[e.week]) }));
+  const fl = eps.filter((e) => ek(e) in idx).map((e) => ({ e, i: idx[ek(e)], X: x(idx[ek(e)]) }));
   fl.forEach((f, k) => { f.cx = Math.max(f.X, k ? fl[k - 1].cx + 23 : ml + 12); }); /* the first flag stays clear of the y-axis labels */
   for (let k = fl.length - 1; k >= 0; k--) fl[k].cx = Math.min(fl[k].cx, k < fl.length - 1 ? fl[k + 1].cx - 23 : Wd - mr - 11);
   fl.forEach((f, k) => { f.lv = k && f.cx - fl[k - 1].cx < 24 && !fl[k - 1].lv ? 1 : 0; });
@@ -3228,9 +3229,15 @@ function renderAttention() {
   const A = D.att, S = A.last7, wk = (w) => L("at_week")(fmtDate(w));
   const all = A.weeks, eps = A.episodes, up = S.vs_prev7_pct >= 0, pc = N0(Math.abs(S.vs_prev7_pct)), x52 = S.vs_52w_avg_x.toFixed(2);
   const stat = (v, l, s) => `<div class="card"><b>${v}</b><span>${esc(l)}</span>${s ? `<span class="note-small">${esc(s)}</span>` : ""}</div>`;
-  const st = { range: "2y", log: false };
-  const pick = () => st.range === "all" ? all : all.slice(-(st.range === "2y" ? 104 : 260));
-  const btn = (k, v, t) => `<button type="button" class="btn sm" data-${k}="${v}" aria-pressed="${String(st[k === "range" ? "range" : "log"]) === String(v)}">${esc(t)}</button>`;
+  const st = { range: "2y", log: false, gran: "w" };
+  /* 欠账总表 §6.8: by week or by calendar month. The week still running is not drawn on the weekly chart (it sat on top of
+     the rolling 7 days, and a part-week next to whole weeks read as a fall): the key gives its count so far. The month still
+     running is drawn with a dashed outline, as the running week used to be */
+  const pick = () => { const src = st.gran === "m" ? A.months : all.filter((r) => r[5]), per = st.gran === "m" ? 12 : 52;
+    return st.range === "all" ? src : src.slice(-(st.range === "2y" ? 2 : 5) * per); };
+  const btn = (k, v, t) => `<button type="button" class="btn sm" data-${k}="${v}" aria-pressed="${String(st[k]) === String(v)}">${esc(t)}</button>`;
+  const lastW = all[all.length - 1], lastM = A.months[A.months.length - 1], sum3 = (r) => r[1] + r[2] + r[3];
+  const runTxt = () => st.gran === "m" ? (lastM[5] ? "" : L("at_run_m")(lastM[7], lastM[8])) : (lastW[5] ? "" : L("at_run_n")(A.days_in_last, N0(sum3(lastW))));
   /* an event: what happened, its primary source and the quoted line */
   const evHTML = (x) => `<p>${esc(x.what)}${SEP(x.what)}<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(host(x.url))} ↗</a></p>${x.quote ? `<blockquote class="att-quote" lang="en">${lang === "zh" ? `<span class="q-src" lang="zh">原文</span>` : ""}“${esc(x.quote)}”</blockquote>` : ""}`;
   const row = (id, n, d, body, q) => `<li${id ? ` id="${id}"` : ""} class="att-ev"><span class="att-n mono${typeof n === "number" ? "" : /^<i/.test(n) ? " fl" : " now"}">${n}</span><div class="att-ev-b"><span class="note-small mono">${esc(fmtDate(d))}</span>${body}${q ? `<p class="note-small">${esc(q)}</p>` : ""}</div></li>`;
@@ -3260,8 +3267,8 @@ function renderAttention() {
     <section class="issue"><span class="eyebrow">${esc(L("nav_att"))}${pulse()}</span><h1>${esc(L("at_h")(N0(S.all), up, pc))}</h1><p class="att-risk">${esc(L("at_risk"))}${M.spot_check ? info(M.spot_check, L("at_sc_h")) : ""}</p></section>
     <div class="stat att-stats">${stat(N0(S.all), L("at_s1"), L("at_cmp")(fmtDate(S.from), fmtDate(S.to)))}${stat(`<span class="chg ${up ? "up" : "down"}">${up ? "+" : "−"}${pc}%</span>`, L("at_s2"), L("at_s2s")(N0(S.prev7)))}${stat(`${x52}×`, L("at_s3"), L("at_s3s")(N0(S.avg52)))}${rk ? `<div class="card"><b>#${rk}</b><span>${esc(rkLine)}${info(L("at_rank_def"), rkLine)}</span></div>` : ""}</div>
     <section class="card att-fig" aria-labelledby="att-ch"><div class="att-fig-h"><h2 id="att-ch">${esc(L("at_ch"))}</h2>
-      <div class="att-ctl" role="group" aria-label="${esc(L("at_ctl"))}"><span class="att-g">${btn("range", "2y", L("at_r2"))}${btn("range", "5y", L("at_r5"))}${btn("range", "all", L("at_rall"))}</span><span class="att-sep"></span><span class="att-g">${btn("log", "false", L("at_lin"))}${btn("log", "true", L("at_log"))}</span></div></div>
-      <p class="att-key">${[["en", "at_en"], ["zh", "at_zh"], ["other", "at_other"]].map(([k, t]) => `<span><i style="background:${ATT_C[k]}"></i>${esc(L(t))}</span>`).join("")}<span><i class="att-k-flag"></i>${esc(L("at_k_flag"))}${info(L("at_ch_note")(R.peak_ratio, N0(R.peak_min)), L("at_k_flag"))}</span><span><i class="att-k-dot"></i>${esc(L("at_mark"))}</span>${A.days_in_last < 7 ? `<span><i class="att-k-run"></i>${esc(L("at_run")(A.days_in_last))}</span>` : ""}</p>
+      <div class="att-ctl" role="group" aria-label="${esc(L("at_ctl"))}"><span class="att-g">${btn("range", "2y", L("at_r2"))}${btn("range", "5y", L("at_r5"))}${btn("range", "all", L("at_rall"))}</span><span class="att-sep"></span><span class="att-g">${btn("gran", "w", L("at_gw"))}${btn("gran", "m", L("at_gm"))}</span><span class="att-sep"></span><span class="att-g">${btn("log", "false", L("at_lin"))}${btn("log", "true", L("at_log"))}</span></div></div>
+      <p class="att-key">${[["en", "at_en"], ["zh", "at_zh"], ["other", "at_other"]].map(([k, t]) => `<span><i style="background:${ATT_C[k]}"></i>${esc(L(t))}</span>`).join("")}<span><i class="att-k-flag"></i>${esc(L("at_k_flag"))}${info(L("at_ch_note")(R.peak_ratio, N0(R.peak_min)), L("at_k_flag"))}</span><span class="att-k-l7"><i class="att-k-dot"></i>${esc(L("at_mark"))}</span><span class="att-k-runl"><i class="att-k-run" hidden></i><span>${esc(runTxt())}</span></span></p>
       <div class="att-chart" id="att-chart">${attChart(pick(), eps, false)}<div class="att-tip" id="att-tip" hidden></div></div>
       <div class="fig-f att-f"><span class="row-btns"><button type="button" class="btn sm" data-att-dl="svg">${ICON_DL}SVG</button><button type="button" class="btn sm" data-att-dl="png">${ICON_DL}PNG</button></span></div></section>
     <section class="att-sec" aria-labelledby="att-ev-h"><h2 id="att-ev-h">${esc(L("at_ev_h"))}</h2><p class="note-small">${esc(L("at_ev_p"))}</p><ol class="att-evs">${rows}</ol>${noCause.length ? `<p class="note-small">${esc(L("at_ev_none_n"))}</p>` : ""}</section>
@@ -3285,31 +3292,34 @@ function renderAttention() {
   initCopy();
   const box = document.getElementById("att-chart"), tip = document.getElementById("att-tip");
   const width = () => box.clientWidth < 520 ? 380 : 720;
-  const draw = () => { const rs = pick(); box.querySelector("svg").outerHTML = attChart(rs, eps, st.log, width()); box.dataset.n = rs.length;
+  const draw = () => { const rs = pick(); box.querySelector("svg").outerHTML = attChart(rs, eps, st.log, width(), st.gran); box.dataset.n = rs.length; box.dataset.gran = st.gran;
+    document.getElementById("att-ch").textContent = L(st.gran === "m" ? "at_ch_m" : "at_ch");
+    document.querySelector(".att-k-l7").hidden = st.gran === "m"; document.querySelector(".att-k-runl > span").textContent = runTxt(); document.querySelector(".att-k-run").hidden = st.gran !== "m";
+    document.querySelectorAll(".att-ctl [data-gran]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.gran === st.gran)));
     document.querySelectorAll(".att-ctl [data-range]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.range === st.range)));
     document.querySelectorAll(".att-ctl [data-log]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.log === String(st.log)))); };
   document.querySelector(".att-ctl").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.range) st.range = b.dataset.range; if (b.dataset.log) st.log = b.dataset.log === "true"; draw(); });
+    if (b.dataset.range) st.range = b.dataset.range; if (b.dataset.log) st.log = b.dataset.log === "true"; if (b.dataset.gran) st.gran = b.dataset.gran; draw(); });
   const move = (e) => { if (e.target.closest("a")) return; const svg = box.querySelector("svg"), r = svg.getBoundingClientRect(), rs = pick(), g = ATT_G(width()), iw = g.Wd - g.ml - g.mr;
     const fx = (e.clientX - r.left) / r.width * g.Wd; if (fx < g.ml || fx > g.Wd - g.mr) { tip.hidden = true; return; }
     const i = Math.round((fx - g.ml) / iw * (rs.length - 1)), w = rs[i], t = w[1] + w[2] + w[3];
     const ln = svg.querySelector(".att-cur"), X = g.ml + i / Math.max(rs.length - 1, 1) * iw; ln.setAttribute("x1", X); ln.setAttribute("x2", X); ln.style.opacity = .5;
-    const extra = w[6] ? A.flags[w[0]] : !w[5] ? L("at_run")(A.days_in_last) : w[4] ? L("at_tip_r")(w[4].toFixed(1)) : "";
-    tip.innerHTML = `<b>${esc(wk(w[0]))}</b><span>${esc(L("at_tip_all")(N0(t)))}</span><span>${esc(L("at_en"))}${CO()}${N0(w[1])} · ${esc(L("at_zh"))}${CO()}${N0(w[2])} · ${esc(L("at_other"))}${CO()}${N0(w[3])}</span>${extra ? `<span${w[6] || !w[5] ? ' class="att-tip-x"' : ""}>${esc(extra)}</span>` : ""}`;
+    const extra = w[6] ? A.flags[w[6]] : w[4] ? L("at_tip_r")(w[4].toFixed(1)) : "";
+    tip.innerHTML = `<b>${esc(st.gran === "m" ? L("at_month")(+w[0].slice(0, 4), +w[0].slice(5, 7)) : wk(w[0]))}</b><span>${esc(L("at_tip_all")(N0(t)))}</span><span>${esc(L("at_en"))}${CO()}${N0(w[1])} · ${esc(L("at_zh"))}${CO()}${N0(w[2])} · ${esc(L("at_other"))}${CO()}${N0(w[3])}</span>${extra ? `<span${w[6] || !w[5] ? ' class="att-tip-x"' : ""}>${esc(extra)}</span>` : ""}`;
     tip.hidden = false; const bx = box.getBoundingClientRect(), left = e.clientX - bx.left;
     tip.style.left = Math.min(Math.max(left - tip.offsetWidth / 2, 0), bx.width - tip.offsetWidth) + "px"; };
   box.addEventListener("pointermove", move); box.addEventListener("pointerdown", move);
   box.addEventListener("pointerleave", () => { tip.hidden = true; const ln = box.querySelector(".att-cur"); if (ln) ln.style.opacity = 0; });
   if (width() !== 720) draw(); /* phones get a narrower drawing, so its text stays readable */
-  document.querySelectorAll("[data-att-dl]").forEach((b) => b.addEventListener("click", () => attSave(b.dataset.attDl, pick(), st.log)));
+  document.querySelectorAll("[data-att-dl]").forEach((b) => b.addEventListener("click", () => attSave(b.dataset.attDl, pick(), st.log, st.gran)));
 }
 /* a saved chart: the colors resolved (a file has no page styles), a background, and a bottom line with source and date */
-function attSave(kind, rows, log) {
+function attSave(kind, rows, log, gran = "w") {
   const cs = getComputedStyle(document.documentElement), res = (s) => s.replace(/var\((--[a-z0-9-]+)\)/g, (_, v) => (cs.getPropertyValue(v).trim() || "#888").replace(/"/g, "'"));
-  const foot = `<text x="48" y="318" style="font:500 11px sans-serif;fill:${cs.getPropertyValue("--ink-3").trim()}">${esc(L("at_save_foot")(fmtDate(D.att.end)))}${D.att.days_in_last < 7 ? esc(` · ${L("at_run")(D.att.days_in_last)}`) : ""}</text>`;
-  const s = res(attChart(rows, D.att.episodes, log, 720)).replace(/viewBox="0 0 720 300"/, 'viewBox="0 0 720 330" width="1440" height="660" xmlns="http://www.w3.org/2000/svg"')
+  const foot = `<text x="48" y="318" style="font:500 11px sans-serif;fill:${cs.getPropertyValue("--ink-3").trim()}">${esc(L("at_save_foot")(fmtDate(D.att.end)))}</text>`;
+  const s = res(attChart(rows, D.att.episodes, log, 720, gran)).replace(/viewBox="0 0 720 300"/, 'viewBox="0 0 720 330" width="1440" height="660" xmlns="http://www.w3.org/2000/svg"')
     .replace(/(<svg[^>]*>)/, `$1<rect width="720" height="330" fill="${cs.getPropertyValue("--surface").trim()}"/>`).replace(/<\/svg>$/, `${foot}</svg>`).replace(/<a [^>]*>|<\/a>/g, "");
-  const name = `quantum-attention-${D.att.end}${lang === "zh" ? "-zh" : ""}`;
+  const name = `quantum-attention-${gran === "m" ? "monthly-" : ""}${D.att.end}${lang === "zh" ? "-zh" : ""}`;
   const save = (blob, ext) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${name}.${ext}`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); };
   const blob = new Blob([s], { type: "image/svg+xml" });
   if (kind === "svg") return save(blob, "svg");

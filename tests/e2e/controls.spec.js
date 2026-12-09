@@ -49,11 +49,36 @@ test.describe('Controls and chart labels', () => {
       const bad = [];
       for (const p of ['', 'milestones/']) { await page.goto(u(p)); bad.push(...(await page.evaluate(overlaps)).map((x) => `/${p} ${x}`)); }
       await page.goto(u('attention/'));
-      for (const r of ['2y', '5y', 'all']) for (const lg of ['false', 'true']) {
+      for (const g of ['w', 'm']) for (const r of ['2y', '5y', 'all']) for (const lg of ['false', 'true']) {
+        await page.locator(`.att-ctl [data-gran="${g}"]`).click();
         await page.locator(`.att-ctl [data-range="${r}"]`).click(); await page.locator(`.att-ctl [data-log="${lg}"]`).click();
-        bad.push(...(await page.evaluate(overlaps)).map((x) => `/attention/ ${r} log=${lg} ${x}`));
+        bad.push(...(await page.evaluate(overlaps)).map((x) => `/attention/ ${g} ${r} log=${lg} ${x}`));
       }
       expect(bad).toEqual([]);
+    });
+
+    // 欠账总表 §6.8 (12-09): the attention chart reads by week or by month; the weekly chart leaves the week in progress off
+    // (the key gives its count), so the rolling 7 days is the only thing at its right edge; months add up to the days
+    test(`At ${w}px the attention chart switches between weeks and months`, async ({ page, u }) => {
+      await page.setViewportSize({ width: w, height: 900 });
+      await page.goto(u('attention/'));
+      const A = await page.evaluate(() => window.PQ.att);
+      const box = page.locator('#att-chart');
+      await page.locator('.att-ctl [data-gran="m"]').click();
+      await expect(box).toHaveAttribute('data-gran', 'm');
+      await expect(box).toHaveAttribute('data-n', '24');
+      await expect(box.locator('.att-l7')).toHaveCount(0);
+      await expect(page.locator('.att-k-l7')).toBeHidden();
+      const days = await (await page.request.get(u('data/attention/x_daily.json'))).json();
+      const sum = days.days.filter((d) => d.date.startsWith(A.months[A.months.length - 2][0])).reduce((n, d) => n + d.all, 0);
+      const m = A.months[A.months.length - 2];
+      expect(m[1] + m[2] + m[3], 'a month is the sum of its days').toBe(sum);
+      await page.locator('.att-ctl [data-gran="w"]').click();
+      await expect(box).toHaveAttribute('data-n', '104');
+      await expect(box.locator('.att-l7')).toHaveCount(1);
+      await expect(box.locator('.att-run')).toHaveCount(0);
+      const lastW = A.weeks[A.weeks.length - 1];
+      if (!lastW[5]) await expect(page.locator('.att-k-runl')).toContainText(new Intl.NumberFormat('en-US').format(lastW[1] + lastW[2] + lastW[3]));
     });
   }
 });

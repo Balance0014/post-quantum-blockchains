@@ -1063,7 +1063,22 @@ def attention_view(views):
     other = [dict(x, week_complete=wk[x['week']]['complete'] if x['week'] in wk else None) for x in evs if x['week'] not in attached]
     top = [v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade']
     meth = load('data/attention/method.json', None) or {}
+    # 欠账总表 §6.8: the same counts per calendar month, summed from the days (a flagged week marks the month its Monday is in)
+    import calendar
+    mon = {}
+    for x in daily['days']:
+        m = mon.setdefault(x['date'][:7], [x['date'][:7], 0, 0, 0, None, 0, 0, 0])
+        m[1] += x['en']; m[2] += x['zh']; m[3] += x['other']; m[7] += 1
+    for w in weeks:
+        if w['flag'] and w['week'][:7] in mon and not mon[w['week'][:7]][6]:
+            mon[w['week'][:7]][6] = w['week']
+    months = []
+    for k in sorted(mon):
+        m = mon[k]
+        m[5] = int(m[7] == calendar.monthrange(int(k[:4]), int(k[5:]))[1])
+        months.append(m[:7] + ([m[7], calendar.monthrange(int(k[:4]), int(k[5:]))[1]] if not m[5] else []))
     return {'weeks': [[w['week'], w['en'], w['zh'], w['other'], w['ratio'], int(w['complete']), w['flag'] and w['week']] for w in weeks],
+            'months': months,
             'spark': [[w['week'], w['all']] for w in weeks if w['complete']][-12:],  # the home card's 12-week line
             'last7': {**AT.last7(daily['days'], weeks), **summ['last7']}, 'days_in_last': sum(1 for x in daily['days'] if AT.monday(x['date']) == weeks[-1]['week']),
             'growth': round(last52 / y2023, 1) if y2023 else None, 'last52': last52, 'y2023': y2023,
