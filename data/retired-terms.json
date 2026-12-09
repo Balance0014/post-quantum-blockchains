@@ -785,6 +785,11 @@
    "term": "报错时",
    "match": "contains",
    "now": "提交纠错时"
+  },
+  {
+   "term": "拉取请求",
+   "match": "contains",
+   "now": "PR"
   }
  ]
 }

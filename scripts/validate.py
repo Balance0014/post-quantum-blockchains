@@ -646,7 +646,7 @@ def review_data_errors(chains,history,texts=()):
     return out
 
 def restage_errors(chains,history):
-    """Two more §4 data locks, switched on in the commit after the data fix for pearl, cronos and pi-network lands:
+    """Two more §4 data locks (on since the data fix for pearl, cronos and pi-network, #44):
     a stage-0 chain's "nothing found" line is the dated template, and a chain's newest check is not older than its last
     stage change (the root cause of 双语审稿 #4: a stage moved and the chain's other fields did not)."""
     out=[]
@@ -838,6 +838,8 @@ def validate():
     require(not bad,'Text naming a stage is out of step with the stage (0.7.4):\n'+'\n'.join('  '+x for x in bad))
     bad=review_data_errors(read('chains.json')['chains'],read('stage-history.json'),[('holders.json',read('holders.json'))])
     require(not bad,'Data text (双语审稿 §4):\n'+'\n'.join('  '+x for x in bad[:60]))
+    bad=restage_errors(read('chains.json')['chains'],read('stage-history.json'))
+    require(not bad,'Data after a stage change (双语审稿 §4):\n'+'\n'.join('  '+x for x in bad))
     print(f"OK: {len(projects)} projects, {len(parameters)} size references, {len(sources)} sources, generated charts, tables and README summaries")
 
 DESC_META=re.compile(r'<meta (?:name|property)="(?:description|og:description|twitter:description)" content="([^"]*)"')

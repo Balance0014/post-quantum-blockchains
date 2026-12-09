@@ -9676,6 +9676,15 @@
    "last_reviewed": "2026-11-28",
    "checks": [
     {
+     "date": "2026-11-28",
+     "type": "code",
+     "grade": "primary",
+     "nothing_found": false,
+     "name": "Official repository, PR #2263 (a draft, open, not merged): upgrades to Cosmos SDK v0.55.1 and CometBFT v0.40 and tests ML-DSA-65 validator key rotation; it keeps ML-DSA-65 out of the allowed validator key types for now. No v1.9 release or testnet.",
+     "zh": "官方代码库的 PR #2263（草案，未合并）：升级到 Cosmos SDK v0.55.1 和 CometBFT v0.40，并测试了 ML-DSA-65 验证者密钥轮换；暂时没有把 ML-DSA-65 列入允许的验证者密钥类型。没有 v1.9 发布版，也没有测试网。",
+     "source_url": "https://github.com/crypto-org-chain/cronos/pull/2263"
+    },
+    {
      "date": "2026-11-27",
      "type": "research",
      "grade": "primary",
@@ -10425,8 +10434,8 @@
    },
    "latest_step": {
     "date": "2026-11-27",
-    "text": "As of 2026-11-27, no official post-quantum work found.",
-    "zh": "截至 2026-11-27 未找到官方的抗量子工作。",
+    "text": "As of 2026-11-27, no public post-quantum work found.",
+    "zh": "截至 2026-11-27 未找到公开的抗量子工作。",
     "is_check_date": true
    },
    "milestones": [],
@@ -11339,6 +11348,24 @@
     }
    },
    "checks": [
+    {
+     "date": "2026-12-09",
+     "type": "mainnet",
+     "grade": "primary",
+     "nothing_found": false,
+     "name": "Read on the explorer: the transaction in block 56,313 (2026-05-19 15:52:22 UTC), a P2MR-to-P2MR spend with an XMSS signature, is confirmed.",
+     "zh": "在区块浏览器核对：第 56,313 个区块（2026-05-19 15:52:22 UTC）里一笔 P2MR 到 P2MR 的 XMSS 签名花费，已确认。",
+     "source_url": "https://blockbook.pearlresearch.ai/tx/1fc2168472af90dfbcd9cd6392b914c40150ce5eedaefa5d0bd60a02fbaa2b53"
+    },
+    {
+     "date": "2026-12-09",
+     "type": "code",
+     "grade": "primary",
+     "nothing_found": false,
+     "name": "Read the node code: OP_CHECKXMSSSIG (0xde) verifies the XMSS signature in tapscript and P2MR, and the transaction is invalid if it fails; consensus (validate.go) accepts only P2TR, P2MR (BIP 360) and OP_RETURN outputs.",
+     "zh": "读节点代码：OP_CHECKXMSSSIG（0xde）在 tapscript 和 P2MR 里验证 XMSS 签名，验不过整笔交易无效；共识层（validate.go）只接受 P2TR、P2MR（BIP 360）和 OP_RETURN 三种输出。",
+     "source_url": "https://github.com/pearl-research-labs/pearl/blob/c205b5e5737f4ba5a82b37464a9b46d1860519a9/node/txscript/opcode.go#L2021-L2101"
+    },
     {
      "date": "2026-11-27",
      "type": "research",
