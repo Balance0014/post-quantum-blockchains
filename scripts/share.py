@@ -10,6 +10,7 @@
 
 Neutral by rule (专页 12-09): our 0-5 stages and their names only.
 """
+import re
 from datetime import date, timedelta
 
 
@@ -25,8 +26,12 @@ def _first_sentence(text, lang):
     if lang == 'zh':
         i = text.find('。')
         return text[:i + 1] if i >= 0 else text
-    i = text.find('. ')
-    return text[:i + 1] if i >= 0 else text
+    # a full stop before a space and a capital, not after an abbreviation ("Babbush et al. (arXiv …" is one sentence)
+    for m in re.finditer(r'[.!?](?=\s+[^\sa-z])', text):
+        if m.group() == '.' and re.search(r'(^|\s)(al|e\.g|i\.e|etc|vs|cf|approx|ca|no|nos|fig|sec|vol|mr|ms|dr|st|jr|sr|inc|ltd|co|corp|[a-z])$', text[:m.start()], re.I):
+            continue
+        return text[:m.end()]
+    return text
 
 
 def up30(v, asof):
@@ -130,7 +135,8 @@ WORDS = {
         'dz_hook': 'Which standard does your chain use?',
         'x': lambda p: f'{p} posts on post-quantum plans from named teams, founders and researchers', 'x_l': 'posts, each linked to the original',
         'x_hook': 'What did your chain\'s team say?',
-        'att': lambda a, m: f'{a} posts on X mentioned quantum and crypto in the last 7 days, {m}× the weekly average of the past year',
+        # the count is the card's big number beside the title, so the title gives the comparison
+        'att': lambda a, m: f'Posts on X about quantum and crypto in the last 7 days: {m}× the weekly average of the past year',
         'att_l': 'posts in 7 days', 'att_hook': 'When did attention peak before, and why?',
         'data': 'Every table as CSV and JSON, free to reuse with credit', 'data_l': 'chains, under CC BY 4.0', 'data_hook': 'Cite it, embed it, build on it',
         'vf': 'Check any chart or screenshot against the original we published', 'vf_l': 'data versions kept unchanged', 'vf_hook': 'Is that screenshot real? Enter its ID',

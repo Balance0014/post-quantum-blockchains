@@ -13,6 +13,31 @@ const canvas = (page) => page.evaluate(() => { const c = document.getElementById
 const drawn = (page) => expect(page.locator('#mk-dl')).toBeEnabled({ timeout: 20000 });
 
 test.describe('Sharing: the image maker, view and compare pages', () => {
+  test('No image cuts a sentence: every chain, number, view, comparison of the top 20, the timeline and every news item draw whole', async ({ page, u }) => {
+    // 专页 12-10: a shared image never ends text in "…"; cards.js keeps whole sentences and records in PQCards.cuts what it
+    // could not fit, and scripts/site/og_cards.js fails the deploy on any (the link-preview cards); this covers the maker's images
+    test.setTimeout(240000);
+    await page.goto(u('make/'));
+    await drawn(page);
+    const cuts = await page.evaluate(async () => {
+      const P = window.PQCards, out = [], t20 = P.top20().map((c) => c.id);
+      const jobs = [];
+      for (const z of ['x', 'tg']) {
+        for (const c of D.chains) jobs.push({ kind: 'chain', size: z, id: c.id });
+        for (const n of NUMS()) jobs.push({ kind: 'number', size: z, n: n.id });
+        for (const s of ['top20', 'native']) for (const g of ['stage', 'fam', 'use', 'cat']) jobs.push({ kind: 'overview', size: z, scope: s, group: g });
+        jobs.push({ kind: 'gov', size: z });
+        for (const f of D.flash || []) jobs.push({ kind: 'flash', size: z, e: f.slug });
+        for (let i = 0; i + 4 <= t20.length; i++) jobs.push({ kind: 'compare', size: z, scope: 'pick', ids: t20.slice(i, i + 4) });
+        for (let i = 1; i < t20.length; i++) jobs.push({ kind: 'compare', size: z, scope: 'pick', ids: [t20[0], t20[i]] });
+      }
+      for (const j of jobs) { await P.draw(j); for (const t of P.cuts) out.push(`${JSON.stringify(j)}: ${t}`); }
+      return { n: jobs.length, out };
+    });
+    expect(cuts.n).toBeGreaterThan(300);
+    expect(cuts.out).toEqual([]);
+  });
+
   test('/make/ draws each of the six styles in both sizes with legible text, and the address reopens the same image', async ({ page, u }) => {
     await page.goto(u('make/'));
     await drawn(page);

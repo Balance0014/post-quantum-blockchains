@@ -17,6 +17,7 @@ const { jobs } = JSON.parse(fs.readFileSync(process.env.OG_JOBS || path.join(sit
 const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
 (async () => {
+  const cuts = [];
   const srv = await serve(site, base);
   const origin = `http://127.0.0.1:${srv.address().port}`;
   const br = await chrome();
@@ -40,6 +41,8 @@ const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
       const mine = jobs.filter((j) => j.lang === lang);
       for (const j of mine) {
         const url = await ev(`PQCards.png(${JSON.stringify(j.job)})`);
+        /* a shared image never cuts a sentence: cards.js records any text it could not fit whole */
+        for (const t of await ev("PQCards.cuts")) cuts.push(`${j.file}: ${t}`);
         const dest = path.resolve(site, j.file);
         fs.mkdirSync(path.dirname(dest), { recursive: true });
         fs.writeFileSync(dest, Buffer.from(url.slice(url.indexOf(",") + 1), "base64"));
@@ -49,4 +52,5 @@ const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
   } finally {
     await stop(c, srv, br);
   }
+  if (cuts.length) { console.error(`${cuts.length} text(s) that did not fit whole on an image:\n  ${cuts.join("\n  ")}`); process.exit(1); }
 })().catch((e) => { console.error(e.stack || String(e)); process.exit(1); });

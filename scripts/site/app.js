@@ -285,7 +285,7 @@ const UI = {
     data_dl_h: "Download", data_files: { "chains.csv": "One row per chain, for spreadsheets", "chains.json": "Every chain with its stage, evidence and milestones", "network.json": "The latest daily network check", "sources.json": "Pinned primary sources" },
     data_ai_h: "For AI assistants", data_ai_p: "llms.txt: every page and data file in plain text.",
     /* 0.7.5 sharing */
-    sf_none: "No post-quantum scheme yet", sf_rule: "stage rule", sf_dl: "US government systems (NIST IR 8547): quantum-vulnerable signatures (ECDSA, EdDSA, RSA) deprecated after 2030, disallowed after 2035",
+    sf_none: "No post-quantum scheme yet", sf_main_none: "None on mainnet", sf_rule: "stage rule", sf_dl: "US government systems (NIST IR 8547): quantum-vulnerable signatures (ECDSA, EdDSA, RSA) deprecated after 2030, disallowed after 2035",
     sf_exp: ["Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys; post-quantum keys run only on a testnet", "Accounts that have not switched to post-quantum keys", ""],
     mk_open: "Make an image", mk_open_view: "Make an image of this list", mk_open_chain: "Make an image of this chain", mk_mine: "Make one for your coin",
     mk_eyebrow: "Share", mk_title: "Make an image", mk_lede: "Pick a style, the chains and a size. Add your name if you like; our source, the address and the date go on by themselves, and the link opens the same view.",
@@ -622,7 +622,7 @@ const UI = {
     data_dl_h: "下载", data_files: { "chains.csv": "每条链一行，可用表格软件打开", "chains.json": "每条链的阶段、依据和里程碑", "network.json": "最近一次每日网络巡查", "sources.json": "固定版本的原始出处" },
     data_ai_h: "给 AI 助手", data_ai_p: "llms.txt：全站页面和数据文件的纯文本清单。",
     /* 0.7.5 分享 */
-    sf_none: "暂无抗量子签名方案", sf_rule: "阶段规则", sf_dl: "美国政府系统（NIST IR 8547）：易受量子攻击的签名（ECDSA、EdDSA、RSA）2030 年后弃用，2035 年后禁用",
+    sf_none: "暂无抗量子签名方案", sf_main_none: "主网暂无", sf_rule: "阶段规则", sf_dl: "美国政府系统（NIST IR 8547）：易受量子攻击的签名（ECDSA、EdDSA、RSA）2030 年后弃用，2035 年后禁用",
     sf_exp: ["主网所有账户仍用传统签名", "主网所有账户仍用传统签名", "主网所有账户仍用传统签名", "主网所有账户仍用传统签名；抗量子密钥只在测试网上跑", "没有换成抗量子密钥的账户", ""],
     mk_open: "做一张图", mk_open_view: "把这份清单做成图", mk_open_chain: "给这条链做一张图", mk_mine: "给你的币也做一张",
     mk_eyebrow: "分享", mk_title: "做一张图", mk_lede: "选样式、选链、选尺寸。可以署上你的名字；我们的出处、网址和日期会自动印上，图上的链接打开就是同一个视图。",
@@ -4138,11 +4138,20 @@ const PLACE = (() => {
 const FACT = {
   lead: (c) => L("today_lead")(c.stage, !!(c.card && c.card.tool), /wallet|钱包/i.test(T(c.card && c.card.today) || "")),
   today: (c) => T(c.card && c.card.today),
-  scheme: (c) => { const real = (c.schemes || []).filter(([k]) => k !== "none"); return real.length ? real.map(([k, st]) => ssText(c, k, st, true)).join(lang === "zh" ? "；" : "; ") : L("sf_none"); },
-  /* what is still exposed: the chain's own "watch" sentence, or the published figure, or what its stage means (the rule) */
+  /* below stage 4 nothing post-quantum runs on mainnet: the schemes are said as researched, proposed or on testnet, as the
+     chain page's algorithm line says them (专页 12-10: "ML-DSA · NIST standard" read as in use); a chain that states its own
+     deployment (algo_label) is said its way */
+  scheme: (c) => { const real = (c.schemes || []).filter(([k]) => k !== "none");
+    if (c.alab) return T(c.alab);
+    if (!real.length) return L("sf_none");
+    if (c.stage < 4) return `${L("sf_main_none")} · ${L("algo_pre")[Math.min(Math.max(c.stage, 1), 3)]}${CO()}${[...new Set(real.map(([k]) => c.slab && c.slab[k] ? slabShort(T(c.slab[k])) : schemeName(k)))].join(lang === "zh" ? "、" : ", ")}`;
+    /* schemes with the same status share it: "ML-DSA, Falcon, SLH-DSA · Variant · no outside review" */
+    const g = new Map(); for (const p of real.map(([k, st]) => ssText(c, k, st, true))) { const i = p.indexOf(" · "), r = i > 0 ? p.slice(i) : "", h = i > 0 ? p.slice(0, i) : p; g.set(r, [...(g.get(r) || []), h]); }
+    return [...g].map(([r, hs]) => [...new Set(hs)].join(lang === "zh" ? "、" : ", ") + r).join(lang === "zh" ? "；" : "; "); },
+  /* what is still exposed: the published figure, or what the stage means (the rule); never another field such as the chain's
+     "keep in mind" sentence (专页 12-10: Pearl showed its XMSS caveat here) */
   exposed: (c) => { const k = c.card || {};
     if (k.expo) return { big: T(k.expo.fig), text: T(k.expo.what), src: k.expo.url, srcL: k.expo.pub };
-    if (T(k.watch)) return { text: T(k.watch) };
     if (c.category === "native") return { text: L("expo_native") };
     return { text: c.stage === 5 ? L("cov")[c.cov] || "" : L("sf_exp")[c.stage], src: href("method/") + "#stages", srcL: L("sf_rule") }; },
   next: (c) => T(c.card && c.card.next),
@@ -4167,7 +4176,7 @@ function NUMS() {
   /* a published exposure figure (Bitcoin's share of coins with exposed keys, …), credited to its publisher */
   for (const c of D.chains.slice().sort((a, b) => (a.rank || 999) - (b.rank || 999))) {
     const e = c.card && c.card.expo; if (!e || !T(e.fig)) continue;
-    out.push({ id: "expo-" + c.id, big: T(e.fig), what: T(e.what), line: `${name(c)}${lang === "zh" ? "：" : ": "}${T(e.what).replace(/[。.]$/, "")}`, src: `${lang === "zh" ? "出处：" : "Source: "}${T(e.pub)}`, land: `chains/${c.id}/`, ids: [c.id] });
+    out.push({ id: "expo-" + c.id, big: T(e.fig), what: T(e.what), line: T(e.what).startsWith(name(c)) ? T(e.what).replace(/[。.]$/, "") : `${name(c)}${lang === "zh" ? "：" : ": "}${T(e.what).replace(/[。.]$/, "")}`, src: `${lang === "zh" ? "出处：" : "Source: "}${T(e.pub)}`, land: `chains/${c.id}/`, ids: [c.id] });
   }
   return out;
 }

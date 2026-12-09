@@ -110,26 +110,68 @@
     if (cur.trim()) lines.push(cur.trimEnd());
     return lines;
   }
-  /* at most n lines; the last one ends in "…" when the text is longer (the page has it whole) */
-  function clamp(x, text, maxW, n) {
+  /* at most n lines, and never a cut sentence (专页 12-10: a shared image never ends text in "…"): what does not fit keeps
+     its first whole sentences, or its first parts between " · "; when not even the first one fits, nothing is drawn and the
+     text is recorded in CUTS, which scripts/site/og_cards.js and the browser tests require to stay empty */
+  let CUTS = [];
+  /* the text whole in n lines; else (trim) its first whole sentences, or the summary before a lead colon ("Nothing
+     post-quantum at the protocol level: …"), which the authors write as the claim itself; never part of a sentence, never a
+     clause after a semicolon (it is often the caveat); null when neither fits */
+  const ABBR = /(^|\s)(al|e\.g|i\.e|etc|vs|cf|approx|ca|no|nos|fig|sec|vol|mr|ms|dr|st|jr|sr|inc|ltd|co|corp|[a-z])$/i;
+  function whole(x, text, maxW, n, trim = true) {
     const ls = wrap(x, text, maxW);
     if (ls.length <= n) return ls;
-    if (n <= 0) return [];
-    const out = ls.slice(0, n), orig = out[n - 1]; let last = orig;
-    while (last && x.measureText(last + "…").width > maxW) last = last.slice(0, -1);
-    if (last.length < orig.length && /\w/.test(last.slice(-1)) && /\w/.test(orig[last.length])) { const sp = last.lastIndexOf(" "); if (sp > last.length * 0.4) last = last.slice(0, sp); }
-    out[n - 1] = last.replace(/[\s,;，；、]+$/, "") + "…";
-    return out;
+    if (!trim) return null;
+    const t0 = String(text), ends = [];
+    for (const m of t0.matchAll(/[.!?](?=\s+[^\sa-z])|[。！？](?=.)|[:：](?=.)/g)) {
+      const before = t0.slice(0, m.index);
+      /* a lead colon only before a whole clause ("…level: Ethereum accounts still sign with …"), never a label before a list
+         ("None on mainnet · Researched: ML-DSA") */
+      if (/[:：]/.test(m[0])) { const after = t0.slice(m.index + 1);
+        if (!/ · /.test(before) && (/\S+\s+\S+/.test(before) || /[\u3400-\u9fff].{3}/.test(before)) && (after.trim().split(/\s+/).length >= 6 || (after.match(/[\u3400-\u9fff]/g) || []).length >= 10)) ends.push([m.index, true]);
+        continue; }
+      if (m[0] === "." && ABBR.test(before)) continue;
+      ends.push([m.index + 1, false]); }
+    for (const [e, colon] of ends.reverse()) {
+      let t = t0.slice(0, e).trim();
+      if (colon) t += /[\u3400-\u9fff]/.test(t) ? "。" : ".";
+      const l2 = wrap(x, t, maxW); if (l2.length <= n) return l2; }
+    return null;
+  }
+  function clamp(x, text, maxW, n) {
+    const ls = whole(x, text, maxW, n);
+    if (ls) return ls;
+    CUTS.push(String(text).slice(0, 120));
+    return [];
   }
   /* the largest of the sizes at which the text fits in n lines (the smallest size clamps); sets the font */
-  function fit(x, text, maxW, n, sizes, wt, fam) {
+  function fit(x, text, maxW, n, sizes, wt, fam, record = true) {
     for (const px of sizes) { const f = fnt(x, wt, px, fam); const ls = wrap(x, text, maxW); if (ls.length <= n) return { ls, px: f }; }
-    const px = fnt(x, wt, sizes[sizes.length - 1], fam); return { ls: clamp(x, text, maxW, n), px };
+    if (!record) return { ls: [], px: fnt(x, wt, sizes[sizes.length - 1], fam) };
+    /* a heading is never shortened: it fits whole at one of its sizes, or the image records a cut */
+    const px = fnt(x, wt, sizes[sizes.length - 1], fam), ls = whole(x, text, maxW, n, false);
+    if (!ls) CUTS.push(String(text).slice(0, 120)); return { ls: ls || [], px };
+  }
+  /* a published figure in the accent face: one line at the largest size that holds it, else two lines (never cut) */
+  function bigFig(x, t, maxW, sizes = [38, 34, 30, 26, 24, 22]) {
+    for (const px of sizes) { const f = fnt(x, 600, px, MONO), ls = whole(x, t, maxW, 1, false); if (ls) return { ls, px: f, lh: Math.round(f * 1.2) }; }
+    const f = fnt(x, 600, sizes[sizes.length - 1], MONO), ls = whole(x, t, maxW, 2, false) || clamp(x, t, maxW, 2); return { ls, px: f, lh: Math.round(f * 1.2) };
   }
   function lines(x, ls, X, Y, lh) { ls.forEach((l, i) => x.fillText(l, X, Y + i * lh)); return Y + ls.length * lh; }
   /* a paragraph from its first baseline Y, in the current fill colour: as many lines as fit with the last baseline above
      `limit` (at most n); returns the y just under it */
   function para(x, text, X, Y, maxW, px, lh, n, limit, wt = 500, fam = SANS) {
+    /* whole at its size, else a step or two smaller (never under the image's floor), else clamp records it */
+    let last = 0;
+    for (const d of [0, 2, 3]) {
+      /* at the image's floor a smaller step is the same size: it only gains the extra line */
+      const f = fnt(x, wt, Math.max(px - d, 18), fam), lh2 = Math.max(Math.round(lh * f / Math.max(px, f)), Math.round(f * 1.25));
+      if (f === last && d !== 2) continue; last = f;
+      const k = Y > limit ? 0 : Math.min(n + (d ? 1 : 0), Math.floor((limit - Y) / lh2) + 1);
+      if (!k) return Y - f;
+      const ls = whole(x, text, maxW, k);
+      if (ls) return lines(x, ls, X, Y, lh2) - lh2 + Math.round(f * 0.45);
+    }
     const f = fnt(x, wt, px, fam); lh = Math.max(lh, Math.round(f * 1.25));
     const k = Y > limit ? 0 : Math.min(n, Math.floor((limit - Y) / lh) + 1);
     return k ? lines(x, clamp(x, text, maxW, k), X, Y, lh) - lh + Math.round(f * 0.45) : Y - f;
@@ -215,8 +257,8 @@
   /* the name row of one chain: its mark, name and ticker; returns the y under it */
   async function nameRow(x, c, X, Y, ms, px, maxW) {
     await mark(x, c, X, Y, ms);
-    fit(x, name(c), maxW - ms - 18, 1, [px, px - 4, px - 8], 600, HEAD); x.fillStyle = C.ink;
-    const nm = clamp(x, name(c), maxW - ms - 18, 1)[0]; x.fillText(nm, X + ms + 16, Y + ms * 0.72);
+    const nf = fit(x, name(c), maxW - ms - 18, 1, [px, px - 4, px - 8, px - 12, px - 16], 600, HEAD); x.fillStyle = C.ink;
+    const nm = nf.ls[0] || ""; x.fillText(nm, X + ms + 16, Y + ms * 0.72);
     const nw = x.measureText(nm).width;
     let tx = X + ms + 16 + nw + 16;
     /* first listed in the last 14 days (the site's "New" tag): an outlined tag right after the name, before the ticker */
@@ -266,7 +308,11 @@
     const numW = j.num ? 300 : 0;
     const t = fit(x, j.title, W2 - pad * 2 - numW - 40, 3, [52, 48, 44, 40], 600, HEAD); x.fillStyle = C.ink;
     y = lines(x, t.ls, pad, y + t.px * 1.2, Math.round(t.px * (zh() ? 1.24 : 1.18)));
-    if (j.sub) { fnt(x, 500, 22, SANS); x.fillStyle = C.ink2; y = lines(x, clamp(x, j.sub, W2 - pad * 2 - numW - 40, 2), pad, y + 6, 31); }
+    /* a definition under the title: whole, or its first whole sentences */
+    if (j.sub) { const sw = W2 - pad * 2 - numW - 40; let sb = null, sp = 20;
+      for (const px of [22, 21, 20]) { sp = fnt(x, 500, px, SANS); sb = whole(x, j.sub, sw, 3, false); if (sb) break; }
+      if (!sb) sb = clamp(x, j.sub, sw, 3);
+      x.fillStyle = C.ink2; y = lines(x, sb, pad, y + 6, Math.round(sp * 1.4)); }
     if (j.num) {
       fnt(x, 600, j.num.length > 4 ? 76 : 96, MONO); x.fillStyle = C.acc; x.textAlign = "right";
       x.fillText(j.num, W2 - pad, 230); fnt(x, 500, 20, SANS); x.fillStyle = C.ink2;
@@ -297,26 +343,42 @@
     const ex = exposed(c), dl = deadline(c), nx = nextStep(c);
     const lab = (t, X, Y) => { fnt(x, 600, land ? 21 : 22, SANS); x.fillStyle = C.ink3; x.fillText(t, X, Y); };
     if (land) {
-      /* left: name, the top line, the scale and stage, today's sentence; right: scheme, still exposed, next */
+      /* left: name, the top line, the scale and stage, the scheme; right (the wider column, for the longest text): what a
+         holder can do today, still exposed, next */
       const L0 = pad, LW = 452, R0 = pad + LW + 44, RW = W2 - R0 - pad;
       let ly = await nameRow(x, c, L0, y + 6, 54, 40, LW) + 12;
-      const t = fit(x, hold(c, true), LW, 2, [32, 30, 28, 26], 600, HEAD); x.fillStyle = useCol(c);
+      const t0 = fit(x, hold(c, true), LW, 2, [32, 30, 28, 26, 24], 600, HEAD, false), t = t0.ls.length ? t0 : fit(x, hold(c, true), LW, 3, [26, 24], 600, HEAD); x.fillStyle = useCol(c);
       ly = lines(x, t.ls, L0, ly + t.px, Math.round(t.px * 1.2)) - Math.round(t.px * 0.2) + 14;
       scale(x, c.stage, L0, ly, LW, 38); ly += 38 + 32;
       fnt(x, 600, 24, SANS); x.fillStyle = C.ink; x.fillText(clamp(x, `${L("stage_word")} ${c.stage} · ${stageName(c.stage)}`, LW, 1)[0], L0, ly);
-      x.fillStyle = C.ink2; para(x, FACT.today(c), L0, ly + 36, LW, 21, 29, 4, bottom - 4);
+      /* the scheme under the stage when it fits there whole, else first in the right column */
+      ly += 34; const sch = scheme(c), sf = fnt(x, 500, 22, SANS), kL = Math.floor((bottom - 4 - (ly + 40)) / Math.max(29, Math.round(sf * 1.25))) + 1;
+      const schL = kL >= 1 && whole(x, sch, LW, Math.min(3, kL));
+      if (schL) { lab(w("s03"), L0, ly + 8); x.fillStyle = C.ink; para(x, sch, L0, ly + 40, LW, 22, 29, 3, bottom - 4); }
       let ry = y + 24;
-      const block = (label, text, n, src, big) => {
-        if (ry + 60 > bottom) return;
+      /* each part shows whole or not at all (its label too): a figure in the accent face, its text, its source */
+      const fitsR = (text, n, top, lim) => { const f = fnt(x, 500, 23, SANS), lh = Math.max(30, Math.round(f * 1.25)), k = Math.min(n, Math.floor((lim - top) / lh) + 1);
+        return k >= 1 ? whole(x, text, RW, k) : null; };
+      const srcH = (src) => { if (!src) return 0; const sf = fnt(x, 500, 19, SANS); return 24 + (whole(x, w("src_l") + src, RW, 1, false) ? 1 : 2) * Math.round(sf * 1.25); };
+      const figH = (big) => { if (!big) return 0; const b = bigFig(x, big, RW); return 42 + (b.ls.length - 1) * b.lh; };
+      const block = (label, text, n, src, big, lim = bottom, opt = false) => {
+        if (ry + 60 > bottom) { if (!opt) CUTS.push(String(text || big).slice(0, 120)); return; }
+        const bh = figH(big), sh = srcH(src), tl = text ? fitsR(text, n, ry + 34 + bh, lim - sh) : null;
+        if (!tl && text && !opt) CUTS.push(String(text).slice(0, 120));
+        if (!tl && !big) return;
         lab(label, R0, ry); ry += 34;
-        if (big) { fit(x, big, RW, 1, [38, 34, 30, 26, 24, 22], 600, MONO); x.fillStyle = C.acc; x.fillText(big, R0, ry + 6); ry += 42; }
-        x.fillStyle = C.ink; ry = para(x, text, R0, ry, RW, 23, 30, n, bottom - (src ? 30 : 0));
-        if (src && ry + 24 <= bottom) { fnt(x, 500, 19, SANS); x.fillStyle = C.ink3; x.fillText(clamp(x, w("src_l") + src, RW, 1)[0], R0, ry + 24); ry += 26; }
+        if (big) { const b = bigFig(x, big, RW); x.fillStyle = C.acc; b.ls.forEach((l, i) => x.fillText(l, R0, ry + 6 + i * b.lh)); ry += bh; }
+        if (tl) { x.fillStyle = C.ink; ry = para(x, text, R0, ry, RW, 23, 30, tl.length, bottom); } else ry -= 16;
+        if (src && ry + 24 <= bottom) { const sf = fnt(x, 500, 19, SANS), sl = Math.round(sf * 1.25); x.fillStyle = C.ink3; ry = lines(x, clamp(x, w("src_l") + src, RW, 2), R0, ry + 24, sl) - sl + 2; }
         ry += 40;
       };
-      block(w("s03"), scheme(c), 1, "");
-      block(w("s04"), ex.text, ex.big ? 1 : 2, ex.src, ex.big);
-      if (nx) block(w("s05"), nx, 3, "");
+      if (!schL) block(w("s03"), sch, 3, "");
+      /* what is still exposed keeps room for its figure and source; today's text takes the rest (its lead claim when that is
+         all that fits), and the figure's own sentence shows when it still fits whole */
+      const exMin = ex.big ? 34 + figH(ex.big) + srcH(ex.src) + 40 : 34 + 30 + srcH(ex.src) + 40;
+      block(w("s02"), FACT.today(c), 6, "", null, bottom - exMin);
+      block(w("s04"), ex.text, 4, ex.src, ex.big, bottom, !!ex.big);
+      if (nx) { fnt(x, 500, 23, SANS); if (whole(x, nx, RW, Math.min(3, Math.floor((bottom - ry - 34) / 30) + 1))) block(w("s05"), nx, 3, ""); }
       return;
     }
     /* square: down the page, each part only while it fits */
@@ -332,7 +394,7 @@
     sec(w("s04"), (Y) => { let yy = Y; if (ex.big) { fit(x, ex.big, full, 1, [44, 40, 36, 32], 600, MONO); x.fillStyle = C.acc; x.fillText(ex.big, pad, yy + 8); yy += 50; }
       x.fillStyle = C.ink; yy = para(x, ex.text, pad, yy, full, 25, 33, ex.big ? 1 : 2, bottom - (ex.src ? 32 : 0));
       if (ex.src && yy + 30 <= bottom) { fnt(x, 500, 22, SANS); x.fillStyle = C.ink3; x.fillText(clamp(x, w("src_l") + ex.src, full, 1)[0], pad, yy + 28); yy += 32; } return yy; });
-    if (nx) sec(w("s05"), (Y) => { x.fillStyle = C.ink; return para(x, nx, pad, Y, full, 25, 33, 2, bottom); });
+    if (nx && y + 72 + 2 * 33 <= bottom + 33) { fnt(x, 500, 25, SANS); if (whole(x, nx, full, Math.min(2, Math.floor((bottom - y - 72) / 33) + 1))) sec(w("s05"), (Y) => { x.fillStyle = C.ink; return para(x, nx, pad, Y, full, 25, 33, 2, bottom); }); }
     /* a fact about government systems, labelled as such; never this chain's deadline (专页 12-10) */
     if (dl && y + 70 <= bottom) { fnt(x, 500, 22, SANS); x.fillStyle = C.ink3; lines(x, clamp(x, `${w("s06")}${CO()}${dl.text}`, full, 2), pad, y + 44, 30); }
   }
@@ -368,17 +430,21 @@
     const land = W2 > H, pad = land ? 48 : 60, full = W2 - pad * 2;
     let y = await head(x, W2, pad, fmtDate(D.asof));
     const bottom = foot(x, W2, H, pad, { hook: m.hook, addr: m.addr, by: j.by, fix: SZ !== "og" });
-    const t = fit(x, n.line, full, 2, land ? [38, 34, 32, 30] : [46, 42, 38, 34], 600, HEAD); x.fillStyle = C.ink;
+    const t0 = fit(x, n.line, full, 2, land ? [38, 34, 32, 30] : [46, 42, 38, 34], 600, HEAD, false), t = t0.ls.length ? t0 : fit(x, n.line, full, 3, land ? [30, 28, 26] : [38, 34], 600, HEAD); x.fillStyle = C.ink;
     y = lines(x, t.ls, pad, y + Math.round(t.px * 1.1), Math.round(t.px * 1.2)) + (land ? 4 : 20);
     /* the number large, what it counts beside it (landscape) or under it (square) */
-    const big = fit(x, n.big, land ? 470 : full, 1, land ? [170, 150, 130, 110, 96] : [250, 220, 190, 160], 600, MONO);
-    const bw = x.measureText(n.big).width, base = y + Math.round(big.px * 0.8); x.fillStyle = C.acc; x.fillText(n.big, pad, base);
+    /* a published figure is a phrase ("6.04 million BTC (30.2% of issued supply)"): its number goes large and the whole
+       phrase is the text beside it (the title already says what is counted) */
+    const core = (String(n.big).match(/[\d][\d.,]*\s*(?:million|billion|万|亿)?\s*枚?\s*[A-Z]{2,6}\b/) || [])[0];
+    const bigT = core && core.length < n.big.length ? core.trim() : n.big, what = bigT === n.big ? n.what : n.big;
+    const big = fit(x, bigT, land ? 560 : full, 1, land ? [170, 150, 130, 110, 96, 84, 72, 64, 56] : [250, 220, 190, 160, 130, 110, 96], 600, MONO);
+    const bw = x.measureText(bigT).width, base = y + Math.round(big.px * 0.8); x.fillStyle = C.acc; x.fillText(bigT, pad, base);
     const cs = (n.ids || []).map(chainOf).filter(Boolean).sort(byCap);
-    if (land) { const X2 = pad + bw + 40; x.fillStyle = C.ink2; para(x, n.what, X2, y + Math.round(big.px * 0.32), W2 - pad - X2, 26, 34, 4, base); y = base + 26; }
-    else { x.fillStyle = C.ink2; y = para(x, n.what, pad, base + 52, full, 30, 40, 3, bottom - 70) + 22; }
+    if (land) { const X2 = pad + bw + 40; x.fillStyle = C.ink2; para(x, what, X2, y + Math.round(big.px * 0.32), W2 - pad - X2, 26, 34, 4, base); y = base + 26; }
+    else { x.fillStyle = C.ink2; y = para(x, what, pad, base + 52, full, 30, 40, 3, bottom - 70) + 22; }
     const srcY = (yy) => Math.min(yy + 32, bottom);
     if (cs.length && !n.id.startsWith("expo-") && y + (land ? 40 : 50) <= bottom - 34) y = await chips(x, cs, pad, y, full, land ? 30 : 38, land ? 23 : 25, land ? 2 : 3);
-    fnt(x, 500, land ? 20 : 22, SANS); x.fillStyle = C.ink3; x.fillText(clamp(x, n.src, full, 1)[0], pad, srcY(y));
+    fnt(x, 500, land ? 20 : 22, SANS); x.fillStyle = C.ink3; lines(x, clamp(x, n.src, full, 2), pad, srcY(y), Math.round(Math.max(land ? 20 : 22, FLOOR) * 1.25));
   }
 
   /* the governments' own dates for their own systems (verified quotes only): one row per country or region on a year axis */
@@ -442,8 +508,8 @@
     let y = await head(x, W2, pad, fmtDate(D.asof));
     const bottom = foot(x, W2, H, pad, { hook: m.hook, addr: m.addr, by: j.by, fix: SZ !== "og" });
     /* the top line on one line when it fits at a legible size (more room for the rows), else two */
-    let t = fit(x, m.line, W2 - pad * 2, 1, land ? [36, 32, 30, 28] : [48, 44, 40], 600, HEAD);
-    if (t.ls.length === 1 && /…$/.test(t.ls[0])) t = fit(x, m.line, W2 - pad * 2, 2, land ? [34, 30, 28] : [48, 44, 40, 36], 600, HEAD);
+    const one = land ? [36, 32, 30, 28] : [48, 44, 40]; fnt(x, 600, one[one.length - 1], HEAD);
+    const t = wrap(x, m.line, W2 - pad * 2).length <= 1 ? fit(x, m.line, W2 - pad * 2, 1, one, 600, HEAD) : fit(x, m.line, W2 - pad * 2, 2, land ? [34, 30, 28] : [48, 44, 40, 36], 600, HEAD);
     x.fillStyle = C.ink;
     y = lines(x, t.ls, pad, y + Math.round(t.px * 1.08), Math.round(t.px * 1.2)) - Math.round(t.px * 0.2);
     const g = j.group || "stage", u = cs.filter(upRecent).length, z = cs.filter((c) => c.stage === 0).length;
@@ -461,7 +527,9 @@
       const last = s0 <= 0.56;
       const ic = Math.round(34 * s0), fs = Math.round(24 * s0), gap = Math.round(12 * s0), rowP = Math.round(9 * s0), k = Math.min(Math.max(s0, 0.8), 1.2);
       const nP = Math.max(Math.round(30 * k), FLOOR), lP = Math.max(Math.round(19 * k), FLOOR);
-      const tabL = (r) => { fnt(x, 600, lP, SANS); return clamp(x, r.big ? r.label : `${r.label} · ${r.r.length}`, tab - 28 - (r.big ? Math.round(nP * 0.8) + 12 : 0), land ? 1 : 2); };
+      const tabL = (r) => { const t = r.big ? r.label : `${r.label} · ${r.r.length}`, tw = tab - 28 - (r.big ? Math.round(nP * 0.8) + 12 : 0);
+        for (const n of land ? [1, 2] : [2, 3]) for (const d of [0, 2, 4]) { fnt(x, 600, lP - d, SANS); const l = whole(x, t, tw, n, false); if (l) return Object.assign(l, { px: lP - d }); }
+        fnt(x, 600, lP, SANS); return clamp(x, r.label, tw, 2); };
       const lay = rows.map((r) => { fnt(x, 500, fs, SANS); let X = 0, ln = 1; const pos = r.r.map((c) => { const wd = ic + 8 + x.measureText(name(c) + (upRecent(c) ? " ▲" : "")).width + gap * 2;
         if (X + wd > RW && X > 0) { X = 0; ln++; } const p = [X, ln - 1]; X += wd; return p; });
         return Object.assign({}, r, { pos, ln, cap: ln, tl: tabL(r) }); });
@@ -480,8 +548,8 @@
         x.fillStyle = row.bg; rr(x, pad, Y, tab, h, 12); x.fill();
         let tx = pad + 14;
         if (row.big) { x.fillStyle = row.fg; fnt(x, 600, nP, MONO); x.fillText(row.big, tx, Y + h / 2 + nP * 0.36); tx += Math.round(nP * 0.8) + 12; }
-        const ty = Y + h / 2 - (row.tl.length - 1) * lP * 0.625 + lP * 0.36; x.fillStyle = row.fg; fnt(x, 600, lP, SANS);
-        row.tl.forEach((l, i) => x.fillText(l, tx, ty + i * lP * 1.25));
+        const tp = row.tl.px || lP, ty = Y + h / 2 - (row.tl.length - 1) * tp * 0.625 + tp * 0.36; x.fillStyle = row.fg; fnt(x, 600, tp, SANS);
+        row.tl.forEach((l, i) => x.fillText(l, tx, ty + i * tp * 1.25));
         x.fillStyle = "#1a1924"; rr(x, X0 - 6, Y, RW + 16, h, 12); x.fill();
         if (!row.r.length) { fnt(x, 500, fs, SANS); x.fillStyle = C.ink3; x.fillText(w("none_row"), X0 + 8, Y + h / 2 + fsE * 0.35); }
         fnt(x, 500, fs, SANS);
@@ -518,18 +586,30 @@
     const labW = land ? 196 : 0, gap = 18, cw = (W2 - pad * 2 - labW - gap * (cs.length - 1)) / cs.length;
     const X = (i) => pad + labW + i * (cw + gap);
     const ms = land ? 32 : 44;
-    for (let i = 0; i < cs.length; i++) { await mark(x, cs[i], X(i), y, ms); fnt(x, 600, land ? 24 : 28, HEAD); x.fillStyle = C.ink; x.fillText(clamp(x, name(cs[i]), cw - ms - 10, 1)[0], X(i) + ms + 10, y + ms * 0.76); }
-    y += ms + (land ? 16 : 22);
+    /* a long name ("Canton Network" in four columns) takes two lines beside its mark, never an ellipsis */
+    const nfs = fnt(x, 600, land ? 24 : 28, HEAD), nlh = Math.round(nfs * 1.12);
+    const nms = cs.map((c) => whole(x, name(c), cw - ms - 10, 1) || whole(x, name(c), cw - ms - 10, 2) || clamp(x, name(c), cw - ms - 10, 2));
+    const two = nms.some((l) => l.length > 1), headH = two ? Math.max(ms, nlh * 2) : ms;
+    for (let i = 0; i < cs.length; i++) { await mark(x, cs[i], X(i), y + (headH - ms) / 2, ms); fnt(x, 600, land ? 24 : 28, HEAD); x.fillStyle = C.ink;
+      lines(x, nms[i], X(i) + ms + 10, two && nms[i].length > 1 ? y + nfs * 0.92 : y + headH / 2 + nfs * 0.36, nlh); }
+    y += headH + (land ? 16 : 22);
     const rowsDef = [["c_stage", () => null], ["c_use", (c) => lead(c)], ["c_scheme", scheme], ["c_exp", (c) => exposed(c).big || exposed(c).text], ["c_next", nextStep]];
-    const fs = 22, fsE = Math.max(fs, FLOOR), lh = Math.round(fsE * 1.25), labH = land ? 0 : 34, stageH = land ? 46 : 56, gapR = land ? 10 : 18;
-    /* each row as tall as its longest cell, trimmed from the longest rows down until all fit */
-    fnt(x, 500, fs, SANS);
-    const need = rowsDef.map(([k, f]) => k === "c_stage" ? 0 : Math.max(...cs.map((c) => wrap(x, f(c) || "—", cw).length)));
-    const caps = need.map((n) => Math.min(n, land ? 2 : 4));
+    const fs = 22, fsE = Math.max(fs, FLOOR), lh = Math.round(fsE * 1.25), labH = land ? 0 : 34, gapR = land ? 10 : 18;
+    /* the stage pill, and the stage's name beside it when the pill holds only the number: on two lines when it needs them */
+    const ph = land ? 34 : 38, stageL = cs.map((c) => { fnt(x, 600, Math.round(ph * 0.5), SANS); const full2 = x.measureText(`${c.stage} · ${stageName(c.stage)}`).width + ph * 0.8 <= cw;
+      if (full2) return null; fnt(x, 500, 22, SANS); const pw0 = ph; return whole(x, stageName(c.stage), cw - pw0 - 10, 1) || whole(x, stageName(c.stage), cw - pw0 - 10, 2) || clamp(x, stageName(c.stage), cw - pw0 - 10, 2); });
+    const stageH = (land ? 46 : 56) + (stageL.some((l) => l && l.length > 1) ? lh : 0);
+    /* every cell whole (its first whole sentences at most): up to 3 lines on the landscape image, 5 on the square; a row shows
+       only when every chain's cell fits, and when the rows do not all fit, whole rows go: next step, then still exposed,
+       then scheme (专页 12-10: a shared image never cuts a sentence) */
+    const rowMax = land ? 5 : 7, cells = [], caps = [0];
+    let left = bottom - y - stageH;
+    rowsDef.forEach(([k, f], r) => { if (!r) return;
+      const n = Math.min(rowMax, Math.floor((left - labH - gapR) / lh));
+      const ls = n < 1 ? null : cs.map((c) => { fnt(x, k === "c_use" ? 600 : 500, fs, SANS); return whole(x, f(c) || "—", cw, n); });
+      cells[r] = ls || []; caps[r] = ls && ls.every(Boolean) ? Math.max(...ls.map((l) => l.length)) : 0;
+      if (caps[r]) left -= labH + caps[r] * lh + gapR; });
     const height = () => rowsDef.reduce((a, [k], r) => a + (k === "c_stage" ? stageH : caps[r] ? labH + caps[r] * lh + gapR : 0), 0);
-    /* what to give up first when it does not fit: lines of "next", then of the others, then the "next" row itself */
-    while (height() > bottom - y) { /* give up, in this order: lines of "next", the "next" row, then lines of use, scheme, exposed */
-      if (caps[4] > 1) caps[4]--; else if (caps[4] > 0) caps[4] = 0; else { const r = [1, 2, 3].find((i) => caps[i] > 1); if (r == null) break; caps[r]--; } }
     const extra = Math.max(0, Math.min(land ? 10 : 24, Math.floor((bottom - y - height()) / rowsDef.length)));
     rowsDef.forEach(([k, f], r) => {
       if (k !== "c_stage" && !caps[r]) return;
@@ -537,13 +617,13 @@
       if (y + h > bottom + extra + 2) return;
       x.strokeStyle = C.line; x.lineWidth = 1; x.beginPath(); x.moveTo(pad, y - 6); x.lineTo(W2 - pad, y - 6); x.stroke();
       if (land) { fnt(x, 600, 21, SANS); x.fillStyle = C.ink3; x.fillText(clamp(x, w(k), labW - 14, 1)[0], pad, y + (k === "c_stage" ? 28 : fsE + 2)); }
-      if (k === "c_stage") { const ph = land ? 34 : 38; cs.forEach((c, i) => { fnt(x, 600, Math.round(ph * 0.5), SANS); const full2 = x.measureText(`${c.stage} · ${stageName(c.stage)}`).width + ph * 0.8 <= cw;
+      if (k === "c_stage") { cs.forEach((c, i) => { const full2 = !stageL[i];
         const pw = pill(x, c.stage, X(i), y + 2, ph, full2);
-        if (!full2) { fnt(x, 500, 22, SANS); x.fillStyle = C.ink2; x.fillText(clamp(x, stageName(c.stage), cw - pw - 10, 1)[0], X(i) + pw + 10, y + 2 + ph * 0.7); } }); y += h; return; }
+        if (!full2) { fnt(x, 500, 22, SANS); x.fillStyle = C.ink2; lines(x, stageL[i], X(i) + pw + 10, y + 2 + ph * 0.7, lh); } }); y += h; return; }
       if (!land) { fnt(x, 600, 22, SANS); x.fillStyle = C.ink3; x.fillText(w(k), pad, y + 22); }
       cs.forEach((c, i) => {
         fnt(x, k === "c_use" ? 600 : 500, fs, SANS); x.fillStyle = k === "c_use" ? useCol(c) : C.ink;
-        lines(x, clamp(x, f(c) || "—", cw, caps[r]), X(i), y + labH + fsE + 2, lh);
+        lines(x, cells[r][i], X(i), y + labH + fsE + 2, lh);
       });
       y += h;
     });
@@ -565,19 +645,21 @@
   }
   /* draw one image: job {kind, size: og|x|tg, ...}; returns the canvas */
   async function draw(job, canvas) {
-    await fonts();
+    /* the icons are fetched together, before drawing: drawn one by one they were fetched one by one (20 chains took 4 s) */
+    const ids = new Set([job.id, ...(job.ids || []), ...scopeIds(job), ...top20().map((c) => c.id)]);
+    await Promise.all([fonts(), ...[...ids].map(chainOf).filter((c) => c && iconSrc(c)).map((c) => img(iconSrc(c)))]);
     SZ = SIZES[job.size] ? job.size : "og";
     const [W2, H] = SIZES[SZ];
-    FLOOR = SZ === "og" ? 0 : Math.round(W2 * 22 / 1080); MIN = Infinity;
+    FLOOR = SZ === "og" ? 0 : Math.round(W2 * 22 / 1080); MIN = Infinity; CUTS = [];
     const cv = canvas || document.createElement("canvas");
     cv.width = W2; cv.height = H;
     const x = cv.getContext("2d");
     x.textBaseline = "alphabetic"; x.textAlign = "left";
     await KINDS[job.kind](x, W2, H, job);
-    api.minFont = MIN;
+    api.minFont = MIN; api.cuts = CUTS;
     return cv;
   }
-  const api = window.PQCards = { minFont: 0, draw, meta, SIZES, scopeIds, titleFor, top20, chainOf, lead, scheme, exposed, nextStep, deadline, canUse, hookOf, upRecent, w,
+  const api = window.PQCards = { minFont: 0, cuts: [], draw, meta, SIZES, scopeIds, titleFor, top20, chainOf, lead, scheme, exposed, nextStep, deadline, canUse, hookOf, upRecent, w,
     /* for scripts/og_cards.py: one job in, a PNG data URL out */
     png: async (job) => (await draw(job)).toDataURL("image/png") };
 })();
