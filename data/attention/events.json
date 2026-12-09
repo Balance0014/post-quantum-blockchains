@@ -90,8 +90,8 @@
    "peak_day": "2026-03-31",
    "date": "2026-03-31",
    "what": {
-    "en": "Google Quantum AI reported a roughly 20-fold cut in the physical qubits needed to break 256-bit elliptic-curve cryptography.",
-    "zh": "谷歌量子 AI 发文称，破解 256 位椭圆曲线所需的物理量子比特约减少到原来的 1/20。"
+    "en": "Google Quantum AI reported a roughly 20-fold cut in the physical qubits needed to solve the 256-bit elliptic-curve discrete logarithm problem.",
+    "zh": "谷歌量子 AI 发文称，求解 256 位椭圆曲线离散对数问题所需的物理量子比特约减到原来的 1/20。"
    },
    "url": "https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/",
    "quote": "approximately 20-fold reduction in the number of physical qubits required to solve ECDLP-256",
@@ -114,8 +114,8 @@
    "peak_day": "2026-12-03",
    "date": "2026-12-02",
    "what": {
-    "en": "A White House cyber office, NSA and CISA joint statement: US AI companies disclosed discoveries affecting some cryptography in use, judged not an immediate, widespread threat.",
-    "zh": "美国白宫网络总监办公室、NSA 和 CISA 联合声明：美国 AI 公司披露了影响部分现用密码的发现，判断不构成即时、广泛的威胁。"
+    "en": "The Office of the National Cyber Director (ONCD), NSA and CISA joint statement: US AI companies disclosed discoveries affecting some cryptography in use, judged not an immediate, widespread threat.",
+    "zh": "美国国家网络总监办公室（ONCD）、NSA 和 CISA 联合声明：美国 AI 公司披露了影响部分现用密码的发现，判断不构成即时、广泛的威胁。"
    },
    "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/",
    "kind": "government"
@@ -126,21 +126,21 @@
    "week": "2020-08-31",
    "reason": {
     "zh": "日语投资推广垃圾信息，不计入基线和排名",
-    "en": "Japanese-language investment promotion spam; excluded from the baseline and the rank"
+    "en": "Japanese-language investment-promotion spam; excluded from the baseline and the rank"
    }
   },
   {
    "week": "2020-09-07",
    "reason": {
     "zh": "日语投资推广垃圾信息，不计入基线和排名",
-    "en": "Japanese-language investment promotion spam; excluded from the baseline and the rank"
+    "en": "Japanese-language investment-promotion spam; excluded from the baseline and the rank"
    }
   },
   {
    "week": "2020-11-23",
    "reason": {
     "zh": "日语投资推广垃圾信息，不计入基线和排名",
-    "en": "Japanese-language investment promotion spam; excluded from the baseline and the rank"
+    "en": "Japanese-language investment-promotion spam; excluded from the baseline and the rank"
    }
   },
   {

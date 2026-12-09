@@ -178,7 +178,7 @@
     "from": 0,
     "to": 1,
     "en": "A Kaspa core developer opened KIP-22 as a Draft pull request; it hides keys only and is not merged.",
-    "zh": "Kaspa 核心开发者提交 KIP-22 草案拉取请求；只做公钥隐藏，尚未合并。",
+    "zh": "Kaspa 核心开发者提交 KIP-22 的草稿 PR；只做公钥隐藏，尚未合并。",
     "source_url": "https://github.com/kaspanet/kips/pull/48"
    }
   ],
@@ -188,7 +188,7 @@
     "from": 0,
     "to": 1,
     "en": "An open draft pull request in the Cronos repository tests ML-DSA-65 validator keys; it is not merged or released.",
-    "zh": "Cronos 官方代码库里一个未合并的草案拉取请求测试了 ML-DSA-65 验证者密钥；尚未合并，也没有发布。",
+    "zh": "Cronos 官方代码库里一个未合并的草稿 PR 测试了 ML-DSA-65 验证者密钥；尚未合并，也没有发布。",
     "source_url": "https://github.com/crypto-org-chain/cronos/pull/2263"
    }
   ],

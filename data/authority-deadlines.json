@@ -51,7 +51,7 @@
    "name_en": "United States (NSA, national security systems)",
    "name_zh": "美国（NSA，国家安全系统）",
    "scope_note_en": "CNSA 2.0 binds US national security systems (NSS), their owners, operators and vendors; not the public.",
-   "scope_note_zh": "CNSA 2.0 约束美国国家安全系统（NSS）及其所有者、运营方和供应商，不约束公众；时间表是 NSA「预期」的。",
+   "scope_note_zh": "「商用国家安全算法套件 2.0」（CNSA 2.0）约束美国国家安全系统（NSS）及其所有者、运营方和供应商，不约束公众；时间表是美国国家安全局（NSA）「预期」的。",
    "milestones": [
     {
      "year": 2030,
@@ -70,7 +70,7 @@
      "date_if_exact": null,
      "kind": "complete",
      "what_en": "NSA expects the whole transition to quantum-resistant algorithms for US national security systems to be complete by 2035 (in line with NSM-10).",
-     "what_zh": "NSA 预期美国国家安全系统整体迁移到抗量子算法在 2035 年前完成（对齐 NSM-10）。",
+     "what_zh": "NSA 预计美国国家安全系统在 2035 年前完成向抗量子算法的整体迁移（对齐 NSM-10）。",
      "body": "NSA",
      "doc_title": "NSA Cybersecurity Advisory: Commercial National Security Algorithm Suite 2.0 (PP-22-1338; page header reads Ver. 1.0, Sep 2022), section 'Other requirements for NSS', section 'Timing'",
      "url": "https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF",
@@ -125,7 +125,7 @@
   {
    "id": "uk",
    "name_en": "United Kingdom (NCSC)",
-   "name_zh": "英国（NCSC）",
+   "name_zh": "英国（国家网络安全中心 NCSC）",
    "milestones": [
     {
      "year": 2028,
@@ -210,8 +210,8 @@
   },
   {
    "id": "germany",
-   "name_en": "Germany + 17 EU states (BSI statement)",
-   "name_zh": "德国 + 17 个欧盟成员国（BSI 声明）",
+   "name_en": "Germany + 17 other EU states (BSI statement)",
+   "name_zh": "德国和另外 17 个欧盟成员国（BSI 声明）",
    "note": "Oct 2026 German national migration guideline reported by secondary media only; not fetched from primary.",
    "milestones": [
     {
@@ -233,7 +233,7 @@
    "name_en": "Australia (ASD / ISM)",
    "name_zh": "澳大利亚（ASD / ISM）",
    "scope_note_en": "Planning page is ASD recommendation; ISM governs Australian government systems.",
-   "scope_note_zh": "规划页是 ASD 的建议；ISM 管辖澳大利亚政府系统。",
+   "scope_note_zh": "澳大利亚信号局（ASD）的规划页是建议；「信息安全手册」（ISM）管政府系统。",
    "milestones": [
     {
      "year": 2026,

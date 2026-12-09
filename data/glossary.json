@@ -121,8 +121,8 @@
     "zh": "Falcon · FN-DSA"
    },
    "def": {
-    "en": "A lattice-based signature selected by NIST, with shorter signatures than ML-DSA; its standard, FIPS 206, is in development (NIST talks call it FN-DSA).",
-    "zh": "NIST 选定的格密码签名，签名比 ML-DSA 短；正式标准 FIPS 206 还在制定中（NIST 演讲里称 FN-DSA）。"
+    "en": "A lattice-based signature selected by NIST, with shorter signatures than ML-DSA; its standard, FIPS 206, is in development (NIST calls it FN-DSA).",
+    "zh": "NIST 选定的格密码签名，签名比 ML-DSA 短；正式标准 FIPS 206 还在制定中（NIST 定名 FN-DSA）。"
    },
    "match": {
     "en": [
@@ -300,7 +300,7 @@
     "zh": "P2MR（BIP-360）"
    },
    "def": {
-    "en": "A new Bitcoin output type from BIP-360 (pay to Merkle root) that keeps the public key hidden while coins sit; it adds no post-quantum signature.",
+    "en": "A new Bitcoin output type from BIP-360, Pay-to-Merkle-Root (P2MR), that keeps the public key hidden while coins sit; it adds no post-quantum signature.",
     "zh": "比特币提案 BIP-360 里的新输出类型（付款给默克尔根），币存着时不暴露公钥；它本身不带抗量子签名。"
    },
    "match": {
@@ -342,7 +342,7 @@
    },
    "def": {
     "en": "The NSA's 2022 algorithm requirements: US national security systems are to complete the move to quantum-resistant algorithms by 2035.",
-    "zh": "美国国家安全局 2022 年发布的算法要求：美国国家安全系统要在 2035 年前完成向抗量子算法的迁移。"
+    "zh": "美国国家安全局（NSA）2022 年发布的「商用国家安全算法套件 2.0」（CNSA 2.0）：美国国家安全系统要在 2035 年前完成向抗量子算法的迁移。"
    },
    "match": {
     "en": [
@@ -436,6 +436,26 @@
      "CIP",
      "KIP",
      "ZIP"
+    ]
+   }
+  },
+  {
+   "term": {
+    "en": "pull request (PR)",
+    "zh": "PR"
+   },
+   "def": {
+    "en": "A proposed change to a project's code on GitHub. Maintainers review it, then merge it into the code or close it; a draft pull request is one its author has marked as not ready for review.",
+    "zh": "在 GitHub 上提出的代码改动，维护者审阅后合并进代码或关闭；作者标明尚未完成、暂不请人审阅的，叫「草稿 PR」。"
+   },
+   "match": {
+    "en": [
+     "pull requests",
+     "pull request"
+    ],
+    "zh": [
+     "草稿 PR",
+     "PR"
     ]
    }
   },

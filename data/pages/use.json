@@ -38,7 +38,7 @@
      },
      "p": {
       "en": "Show the credit and its links where the data is shown, as far as the medium allows, not only in a footer or an about page; the official badge or card carries it for you. We also ask, without making it a condition, that you show the check date and keep your copy up to date. If you like, tell us about your use in a \"Used by\" issue on GitHub; it is optional.",
-      "zh": "在用到数据的地方显示上面的出处和链接，按媒介的条件尽量做到，不要只放在页脚或「关于」页；直接用官方徽章、卡片就自带署名。另外请标出核对日期，并及时同步更新，这是请求，不是条件。愿意的话，可以在 GitHub 开一个「Used by」告诉我们，自愿。"
+      "zh": "在用到数据的地方显示上面的出处和链接，按媒介的条件尽量做到，不要只放在页脚或「关于」页；直接用官方徽章、卡片就自带署名。另外请标出核对日期，并及时同步更新，这是请求，不是条件。愿意的话，可以在 GitHub 开一个「Used by」议题（issue）告诉我们，自愿。"
      }
     },
     {
@@ -48,7 +48,7 @@
      },
      "p": {
       "en": "passing the data on without the credit, presenting our stages as your own rating, or implying that we endorse any project.",
-      "zh": "去掉出处转发；把我们的阶段说成你自己的评级；暗示我们为任何项目背书。"
+      "zh": "删去出处后转发；把我们的阶段说成你自己的评级；暗示我们为任何项目背书。"
      }
     },
     {
@@ -68,8 +68,8 @@
    "body": [
     {
      "p": {
-      "en": "Every file is served with cross-origin requests allowed and needs no key. data/openapi.json describes every address, and data/schema/chain-v1.json defines a chain file.",
-      "zh": "所有文件都允许跨域读取，不用密钥。data/openapi.json 描述了每个地址，data/schema/chain-v1.json 定义了单条链的文件。"
+      "en": "Every file is served with CORS enabled and needs no key. data/openapi.json describes every endpoint, and data/schema/chain-v1.json defines a chain file.",
+      "zh": "所有文件都允许跨域读取，不用密钥。data/openapi.json 描述了每个接口，data/schema/chain-v1.json 定义了单条链的文件。"
      }
     },
     {
@@ -89,7 +89,7 @@
      },
      "p": {
       "en": "Open an integration help issue: we reply within 2 days and debug it with you there.",
-      "zh": "开一个「接入求助」issue：我们 2 天内回复，会在 issue 里配合你调试。"
+      "zh": "开一个「数据接入求助」议题：我们 2 天内回复，会在议题里配合你调试。"
      }
     },
     {
@@ -98,7 +98,7 @@
        "href": "https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=integration.yml",
        "text": {
         "en": "Integration help",
-        "zh": "接入求助"
+        "zh": "数据接入求助"
        }
       },
       {

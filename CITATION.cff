@@ -7,8 +7,8 @@ authors:
     given-names: Balance
     alias: "@balance0014"
     website: "https://x.com/balance0014"
-version: 0.7.4
-date-released: 2026-12-09
+version: 0.7.5
+date-released: 2026-12-10
 url: "https://balance0014.github.io/post-quantum-blockchains/"
 repository-code: "https://github.com/Balance0014/post-quantum-blockchains"
 license: CC-BY-4.0
@@ -21,7 +21,7 @@ preferred-citation:
       given-names: Balance
       alias: "@balance0014"
       website: "https://x.com/balance0014"
-  version: "v0.7.4"
+  version: "v0.7.5"
   year: 2026
   url: "https://balance0014.github.io/post-quantum-blockchains/"
   notes: "Data version v0.7.3. Cite the date you checked the data, and the page address for one chain or chart."
