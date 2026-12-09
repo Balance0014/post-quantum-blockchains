@@ -60,7 +60,12 @@
 <div id="pq-end" hidden></div>
 <div id="pop" role="tooltip" hidden></div>
 <script>window.PQ={{data}};</script>
-<script src="{{base}}assets/app.js?v={{v}}" defer></script>
+<!-- app.js is asked for after the first paint (or after 1 s, for a tab opened in the background, which does not paint).
+     Every page is already written out in the HTML, so the reader sees it at once; on a slow phone network the 170 KB script
+     no longer shares the first bytes with the page and its stylesheet (Lighthouse, zh home: 93-96 with a defer tag, 100 this
+     way; 12-09). Until it runs, <html data-app="wait">: a search form sent with Enter stays on the page instead of
+     reloading, and app.js reads what was typed (the end of app.js). data-app="failed" if the file does not load. -->
+<script>(function(){var d=document.documentElement,n=0,go=function(){if(n)return;n=1;var s=document.createElement("script");s.src="{{base}}assets/app.js?v={{v}}";s.onerror=function(){d.setAttribute("data-app","failed")};document.body.appendChild(s)};d.setAttribute("data-app","wait");document.addEventListener("submit",function(e){if(d.getAttribute("data-app")==="wait")e.preventDefault()},true);requestAnimationFrame(function(){setTimeout(go,0)});setTimeout(go,1000)})()</script>
 {{analytics}}
 </body>
 </html>

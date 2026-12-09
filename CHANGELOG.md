@@ -23,6 +23,11 @@ Each release opens with a short summary; the details follow.
 - Phones and desktops show the same content in the same order.
 - Checks: a repeated phrase made only of a date no longer counts in the density check; the chain cards have their own fingerprint (name, ticker, stage, check date, logo), so the daily patrol never takes a chain page's card away; the share image re-renders when the data date moves; every page's link preview image must exist; every unit test runs in CI; browser tests run one job per engine (Chromium, WebKit, Firefox).
 - Data files: `data/attention/wiki_monthly.json` and `data/source-archive.json` are new and published.
+- Pages request the site script after their first paint (everything is already in the HTML), so they show sooner on a slow phone connection; text typed before the script arrives is kept.
+- /designers/: FIPS 204, 205 and 206 in one row; SP 800-208 below at full width.
+- Phone home: each card's number sits beside its sentence; the table count says how many rows are shown ("106 chains · showing 20").
+- /questions/ and the glossary state facts only (who can use post-quantum signatures today, what a STARK relies on); search for an exact name or ticker no longer lists chains matched only by algorithm or label.
+- The daily patrol runs every offline check a pull request runs (`scripts/main_checks.sh`) before it publishes; if one fails, nothing reaches main and an issue says why. A unit test keeps the script and the pull-request workflow in step.
 
 ## 0.7.3 — December 3, 2026
 

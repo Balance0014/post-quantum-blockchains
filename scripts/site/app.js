@@ -98,7 +98,7 @@ const UI = {
     f_label: "Filter by group", sort_label: "Sort",
     stage_chip: (s, nm) => `Stage ${s} · ${nm}`, stage_clear: "Clear the stage filter",
     sort_default: "Biggest chains first", sort_stage_d: "Highest stage first", sort_stage_a: "Lowest stage first", sort_since_d: "Newest post-quantum launch first", sort_prog_a: "Oldest milestone first", sort_name_d: "Name Z–A", sort_nd: "Chains without a post-quantum launch date come last, after every dated chain.", sort_latest: "Latest milestone", sort_name: "Name A–Z",
-    shown: (n, t) => `${n} of ${t} chains`, empty: "No chains match.",
+    shown: (n, t, s) => `${n < t ? `${n} of ${t}` : t} chains${s != null && s < n ? ` · showing ${s}` : ""}`, empty: "No chains match.",
     th_chain: "Chain", th_stage: "Stage", th_algo: "Algorithm and standard", th_net: "Network status", th_latest: "Latest milestone", th_open: "Open",
     k_upgrading: "Classical signatures", k_native: "Native", k_early: "Native · testnet",
     rank: (r) => `#${r} by market cap`,
@@ -393,7 +393,7 @@ const UI = {
     f_label: "按分组筛选", sort_label: "排序",
     stage_chip: (s, nm) => `阶段 ${s} · ${nm}`, stage_clear: "清除阶段筛选",
     sort_default: "大链在前", sort_stage_d: "阶段高的在前", sort_stage_a: "阶段低的在前", sort_since_d: "抗量子启用：新的在前", sort_prog_a: "最早里程碑在前", sort_name_d: "名称 Z–A", sort_nd: "没有抗量子启用日期的链排在所有有日期的链之后。", sort_latest: "最新里程碑", sort_name: "名称 A–Z",
-    shown: (n, t) => `显示 ${n} / ${t} 条`, empty: "没有符合条件的链。",
+    shown: (n, t, s) => `${n < t ? `${n} / ${t}` : `共 ${t}`} 条${s != null && s < n ? ` · 显示 ${s} 条` : ""}`, empty: "没有符合条件的链。",
     th_chain: "链", th_stage: "阶段", th_algo: "算法与标准", th_net: "网络状态", th_latest: "最新里程碑", th_open: "打开",
     k_upgrading: "传统签名", k_native: "原生", k_early: "原生 · 测试网",
     rank: (r) => `市值第 ${r}`,
@@ -1412,7 +1412,8 @@ function tableBody() {
     const body = state.q.trim() ? notFound(state.q, dym) : `<b>${esc(L("empty_h"))}</b>${dym}<span>${esc(L("empty_p"))}</span>`;
     html = `<tr class="none"><td colspan="7" class="empty"><div class="ei">${body}<button type="button" class="btn" data-clear>${esc(L("clear_filters"))}</button></div></td></tr>`;
   }
-  return { html, count: L("shown")(rows.length, D.chains.length), total: rows.length };
+  /* the count says how many match and, while the list is cut, how many rows are on screen (renderTable counts them: phones show fewer) */
+  return { html, count: L("shown")(rows.length, D.chains.length, cut ? FIRST : null), total: rows.length };
 }
 /* filter rows; each button shows how many chains it would list, and its definition on hover */
 const LAB = { cat: "cat_label", cons: "cons_label", issue: "issue_label", burn: "burn_label", scope: "scope_label", stage: "stage_label", design: "design_label", ss: "ss_label", cov: "cov_label", fam: "fam_label", mig: "mig_label", audit: "audit_label", netw: "netw_label", net: "net_label2", view: "view_label", q: "search_label" };
@@ -1912,12 +1913,22 @@ function syncCharts() {
   glossify(box);
   line.innerHTML = on ? `${esc(L("chf")(list.length, D.chains.length))} <button type="button" class="link-btn" data-clear>${esc(L("chf_all"))}</button>` : "";
 }
+/* the rows on screen right now (a phone hides the rows past FIRST_M until "Show all") */
+function showCount(n) {
+  const el = document.getElementById("count"), tb = document.getElementById("tbody");
+  if (!el || !tb) return;
+  const s = [...tb.querySelectorAll("tr.row")].filter((r) => r.getClientRects().length).length;
+  el.textContent = L("shown")(n, D.chains.length, s < n ? s : null);
+}
+let countT = 0;
+if (!PRE) window.addEventListener("resize", () => { clearTimeout(countT); countT = setTimeout(() => { const tb = document.getElementById("tbody"); if (tb) showCount(+tb.dataset.n || tb.querySelectorAll("tr.row").length); }, 150); });
 function renderTable(write) {
   const t = tableBody();
   const tb = document.getElementById("tbody");
   tb.innerHTML = t.html;
   if (!reduced()) { tb.classList.remove("enter"); void tb.offsetWidth; tb.classList.add("enter"); }
   document.getElementById("count").textContent = t.count;
+  tb.dataset.n = t.total; showCount(t.total);
   const more = document.getElementById("showall"); more.hidden = t.total <= FIRST; more.firstElementChild.textContent = expanded ? L("show_less") : L("show_all")(t.total); more.firstElementChild.setAttribute("aria-expanded", String(expanded));
   document.getElementById("active").innerHTML = activeHTML();
   document.getElementById("fon").textContent = nOn() || "";
@@ -2010,7 +2021,7 @@ function talkCard() {
   const S = D.att7;
   if (!S) return xCard();
   const p = `${S.vs_prev7_pct >= 0 ? "+" : "−"}${N0(Math.abs(S.vs_prev7_pct))}%`;
-  return `<div class="card kpi xk attk talk"><span class="talk-h">${esc(L("talk_h"))}${infoRef("attk", L("talk_h"), L("attk_sc")(fmtDate(S.from), fmtDate(S.to)))}</span><span class="v"><span data-n="${S.all}">${N0(S.all)}</span>${sparkSVG(S.spark)}</span><span class="l">${esc(L("attk_l"))}</span><span class="xk-n">${L("attk_n")(`<span class="chg ${S.vs_prev7_pct >= 0 ? "up" : "down"}">${p}</span>`)}</span><span class="talk-go"><a class="xk-go" href="${href("attention/")}">${esc(L("attk_go"))} <span aria-hidden="true">→</span></a><a class="xk-go" href="${href("x/")}">${esc(L("kpi_x_go"))} <span aria-hidden="true">→</span></a></span></div>`;
+  return `<div class="card kpi xk attk talk"><span class="talk-h">${esc(L("talk_h"))}${infoRef("attk", L("talk_h"), L("attk_sc")(fmtDate(S.from), fmtDate(S.to)))}</span><span class="v"><span data-n="${S.all}">${N0(S.all)}</span>${sparkSVG(S.spark)}</span><span class="l">${esc(L("attk_l"))} <span class="xk-n">${L("attk_n")(`<span class="chg ${S.vs_prev7_pct >= 0 ? "up" : "down"}">${p}</span>`)}</span></span><span class="talk-go"><a class="xk-go" href="${href("attention/")}">${esc(L("attk_go"))} <span aria-hidden="true">→</span></a><a class="xk-go" href="${href("x/")}">${esc(L("kpi_x_go"))} <span aria-hidden="true">→</span></a></span></div>`;
 }
 /* the definitions behind the three home figures' ⓘ, with the numbers of this build */
 function kpiDefs(H) {
@@ -2048,7 +2059,9 @@ function entryHTML(top) {
     return `<li><a class="nat-a" href="${chainURL(c.id)}">${chainIcon(D.chains.find((x) => x.id === c.id) || { id: c.id, name: c.en }, 16)}<span class="nat-t"><span class="nat-n"><b>${esc(nm)}</b>${((x) => x && x.net ? ["ok", "quiet"].includes(x.net.status) : c.live)(D.chains.find((x) => x.id === c.id)) ? `<span class="sdot ok" role="img" aria-label="${esc(L("nat_live"))}" data-tip="${esc(L("nat_live"))}"></span>` : ""}</span><span class="nat-w" data-ago="${c.date}" data-k="${c.kind}">${esc(line)}</span></span></a></li>`; }).join("")}</ul>`;
   /* F2: the line "Bitcoin, Ethereum and Solana: none on mainnet yet" is gone: their pills above already say it (rule C) */
   const card = (cls, h, num, line, body, cat, go) => `<div class="card entry ${cls}"><h2 class="en-h">${esc(h)}</h2><p class="en-n"><b>${num}</b><span>${line}</span></p>${body}<button type="button" class="link-btn en-go" data-cat="${cat}">${esc(go)} <span aria-hidden="true">→</span></button></div>`;
-  const upLine = `${esc(L("en_up_p")(usable(top), top.length))}${term("?", L("en_up_all")(usable(cat), cat.length), L("en_up_h"), "i")}`;
+  /* the ⓘ stays with the last word (on a phone it wrapped onto a line of its own) */
+  const upText = L("en_up_p")(usable(top), top.length), upCut = lang === "zh" ? upText.length - 2 : upText.lastIndexOf(" ") + 1;
+  const upLine = `${esc(upText.slice(0, upCut))}<span class="nw">${esc(upText.slice(upCut))}${term("?", L("en_up_all")(usable(cat), cat.length), L("en_up_h"), "i")}</span>`;
   /* 12-03: a counted chain whose post-quantum option is only third-party contract accounts says so under the number (Starknet;
      the wording follows its chain page: opt-in Falcon-512 account classes, none with a published audit) */
   /* 0.7.4 (B15): the audit half says which chains it is about (all of the counted ones, the number above), and is said only
@@ -2079,7 +2092,9 @@ function initCheckList() {
   const show = (dym) => {
     const n = norm(inp.value);
     if (!n) return close();
-    const r = find(inp.value), all = r.hits.map((h) => h.c);
+    /* a name or ticker matched exactly ("eth"): the chains matched only by algorithm or label are left out (12-09 review) */
+    const r0 = find(inp.value), named = r0.hits.filter((h) => h.tier < 6);
+    const r = r0.exact > 0 && named.length ? Object.assign({}, r0, { hits: named }) : r0, all = r.hits.map((h) => h.c);
     hits = all.slice(0, CL_MAX);
     more = all.length >= 2 ? all.length : 0; /* two or more: the last row opens them all in the table */
     if (!hits.length) {
@@ -3441,10 +3456,12 @@ function renderDesigners() {
     /* the first ten show; the rest sit behind "+n", so a scheme many chains use does not stretch its card */
     const more = u.length > 10 ? `<details class="dz-more"><summary>+${u.length - 10}</summary>${u.slice(10).map(link).join(sep)}</details>` : "";
     return `<p class="dz-use"><span class="k">${esc(L("dz_use"))}</span>${u.length ? u.slice(0, 10).map(link).join(sep) + more : `<span class="none">${esc(L("dz_use0"))}</span>`}</p>`; };
-  /* final standards first (oldest publication first), then the ones NIST is still writing */
+  /* the three NIST signature standards of the post-quantum project in one row: final ones first (oldest publication first),
+     then the one NIST is still writing; the older standard for stateful hash-based signatures (SP 800-208) runs the full
+     width below, its few lines side by side, so no card in the row is half empty (12-09) */
   const stdCard = (a) => `<div class="card dz-card" id="a-${esc(a.id)}"><div class="dz-h"><h3 ${NO}>${esc(a.std.name)}</h3><span class="chip std" ${NO}>${esc(a.std.fips)}</span>${stChip(a.std)}</div>
       ${stLine(a.std, !!a.note)}${usedBy(a, true)}${note(a)}<details class="dz-who"><summary>${esc(L("dz_team")(a.team.length))}${ICON_CHEV}</summary>${teamAll(a)}</details><p class="note-small"><a href="${esc(a.std.url)}" target="_blank" rel="noopener"${a.std.status === "final" ? ` ${NO}>${esc(a.std.fips)}` : `>${esc(L("dz_proj"))}`} ↗</a> · ${src(a)}</p></div>`;
-  const moreCard = (o) => `<div class="card dz-card" id="a-${esc(o.id)}"><div class="dz-h"><h3 ${NO}>${esc(o.name)}</h3><span class="chip std" ${NO}>${esc(o.doc)}</span>${stChip(o)}</div>
+  const moreCard = (o) => `<div class="card dz-card dz-wide" id="a-${esc(o.id)}"><div class="dz-h"><h3 ${NO}>${esc(o.name)}</h3><span class="chip std" ${NO}>${esc(o.doc)}</span>${stChip(o)}</div>
       ${stLine(o)}${usedBy(o, true)}<p class="note-small"><a href="${esc(o.url)}" target="_blank" rel="noopener" title="${esc(o.title)}" ${NO}>${esc(o.doc)} ↗</a></p></div>`;
   const std = algos.filter((a) => a.step === "standard").sort((x, y) => (x.std.status === "final" ? 0 : 1) - (y.std.status === "final" ? 0 : 1) || (x.std.date || "").localeCompare(y.std.date || "") || x.std.fips.localeCompare(y.std.fips)), rest = algos.filter((a) => a.step !== "standard");
   /* each group carries the day NIST announced that round (round 1 of the original call: the day the call closed; NIST's page
@@ -3460,7 +3477,7 @@ function renderDesigners() {
   put("app", () => `<div class="page"><section class="how dz"><article class="prose wide">
     <span class="eyebrow">${esc(L("nav_designers"))}</span><h1>${esc(L("dz_title"))}</h1><p class="lede" data-desc>${esc(L("dz_lede"))}</p>
     <h2 id="standards">${esc(L("dz_std_h"))}</h2>
-    <div class="dz-std">${std.filter((a) => a.std.status === "final").map(stdCard).join("")}${(P.more_std || []).map(moreCard).join("")}${std.filter((a) => a.std.status !== "final").map(stdCard).join("")}</div>
+    <div class="dz-std">${std.map(stdCard).join("")}${(P.more_std || []).map(moreCard).join("")}</div>
     <h2 id="who">${esc(L("dz_who_h"))}</h2>
     <form class="dzq" id="dzq" role="search"><label for="dzq-i">${esc(L("dz_q_l"))}</label><span class="search">${ICON_SEARCH}<input id="dzq-i" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(L("dz_q_ph"))}"></span><button type="submit" class="btn primary">${esc(L("dz_q_go"))}</button></form>
     <div class="dz-res" id="dz-res" role="status" aria-live="polite"></div>
@@ -3977,3 +3994,6 @@ if (PRE) globalThis.OUT = OUT;
 else if ((D.page === "home" || D.page === "milestones") && /[?&]shot=1\b/.test(location.search)) buildShots();
 else { document.querySelectorAll("[data-ago]").forEach((e) => { e.textContent = actLine(e.dataset.ago, e.dataset.k); }); glossify(document.getElementById("app")); initCite(); initShare(); initMotion(); if (PLACE.pending) PLACE.restore(PLACE.pending); }
 if (!PRE) initErrors();
+/* page.html asks for this script after the first paint: text typed into a search box before it arrived is read now, as if
+   just typed (every box is autocomplete="off", so the browser never refills one on Back), and the page says it is ready (data-app, which the browser tests wait for) */
+if (!PRE) { document.querySelectorAll('input:not([type]), input[type="search"], input[type="text"]').forEach((i) => { if (i.value) i.dispatchEvent(new Event("input", { bubbles: true })); }); document.documentElement.setAttribute("data-app", "ready"); }

@@ -1144,7 +1144,9 @@ footer.site{contain-intrinsic-size:auto 540px}
 .dz-hits > li{padding:var(--sp-3) var(--sp-4);display:grid;gap:4px}
 .dz-hits ul{padding-left:var(--sp-4)}
 .dz-counts{font-size:var(--t-md);padding:var(--sp-3) 0;border-block:1px solid var(--line);width:100%;max-width:none;box-sizing:border-box} /* 12-03: the rules above and below run the full width */
-.dz-std{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--sp-3)}
+.dz-std{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3)} /* FIPS 204, 205, 206 in one row; SP 800-208 below at full width */
+.dz-std .dz-wide{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;grid-auto-flow:column;column-gap:var(--sp-5)}
+@media (max-width:900px){.dz-std{grid-template-columns:minmax(0,1fr)}.dz-std .dz-wide{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}}
 .dz-card{padding:var(--sp-4);display:grid;gap:var(--sp-2);align-content:start}
 .dz-h{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:baseline;justify-content:space-between}
 .dz-h h3{font-size:var(--t-lg);margin:0}
@@ -1797,7 +1799,10 @@ footer.site .fcredit > span{display:block;overflow-wrap:anywhere}
 .kpi.talk{display:grid;gap:6px}
 .talk-h{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:var(--t-sm)}
 .talk-go{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5)}
-.kpi.talk .xk-n{display:block}
+.kpi.talk .xk-n{display:block;margin-top:6px} /* inside the description; on a phone it runs on after it (below) */
+.en-n .nw{white-space:nowrap}
+@media (max-width:640px){.en-n{flex-wrap:nowrap}.en-n > span{min-width:0}} /* phones: the sentence wraps beside its number, not on a line below it */
+@media (max-width:640px){.kpi.talk .xk-n{display:inline;margin:0 0 0 4px}}
 /* table (0.7.3): stage 4-5 say since when under the badge; the network dot has a legend; the submit link is one line */
 .since-s{display:block;margin-top:4px;font-size:var(--t-xs);color:var(--ink-3);white-space:nowrap}
 .net-key{display:inline-flex;align-items:center;gap:5px;margin-left:var(--sp-2);font-size:var(--t-xs);font-weight:400;color:var(--ink-3);text-transform:none;letter-spacing:0}

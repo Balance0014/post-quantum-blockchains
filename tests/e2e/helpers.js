@@ -30,6 +30,15 @@ const test = base.test.extend({
       const t = r.request().resourceType();
       if (r.url().startsWith(ORIGIN) && r.status() >= 400 && t !== 'document') errors.push(`${r.status()} ${t} ${r.url()}`);
     });
+    // app.js is asked for after the first paint (page.html); here the fonts answer at once, so "load" can come before it has
+    // run. Every navigation waits until the page says it is ready (data-app is no longer "wait"; up to 5 s, then the test goes
+    // on and its own checks decide). page.noReadyWait = true keeps a test on the page before app.js arrives.
+    // (a locator, not waitForFunction: that evaluates a string in the page, which the site's script policy rightly refuses)
+    const ready = () => (page.noReadyWait ? null : page.locator('html:not([data-app="wait"])').waitFor({ state: 'attached', timeout: 5000 }).catch(() => {}));
+    for (const m of ['goto', 'reload', 'goBack', 'goForward', 'waitForURL', 'waitForLoadState']) {
+      const f = page[m].bind(page);
+      page[m] = async (...a) => { const r = await f(...a); await ready(); return r; };
+    }
     await use(page);
     base.expect(errors, `no errors on ${info.title}`).toEqual([]);
   },

@@ -29,8 +29,8 @@
    "body": [
     {
      "p": {
-      "en": "Only if its chain is at stage 4 or 5: then a holder can sign with a post-quantum key.",
-      "zh": "只有链到了阶段 4 或 5，持币人才能用抗量子密钥签名。"
+      "en": "Holders can use post-quantum signatures today only on chains at stage 4 or 5; at stage 4 the holder has to opt in.",
+      "zh": "只有阶段 4、5 的链，持币人今天能用上抗量子签名；阶段 4 要持币人自己选用。"
      }
     },
     {
@@ -46,6 +46,13 @@
        "text": {
         "en": "Look up a coin",
         "zh": "查一个币"
+       }
+      },
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/method/#stages",
+       "text": {
+        "en": "What each stage means",
+        "zh": "各阶段的定义"
        }
       }
      ]
@@ -115,8 +122,8 @@
    "body": [
     {
      "p": {
-      "en": "Most large chains offer no post-quantum step yet.",
-      "zh": "大多数大市值链目前还没有可做的抗量子步骤。"
+      "en": "Only chains at stage 4 or 5 offer a post-quantum step today; the home table shows each chain's stage.",
+      "zh": "只有阶段 4、5 的链今天有可做的抗量子步骤；首页表格列出每条链的阶段。"
      }
     },
     {

@@ -140,6 +140,20 @@ test.describe('When data or scripts are missing', () => {
     await expect(page.locator('#check-l [role=option]').first()).toBeVisible();
   });
 
+  test('text typed before the script has arrived is kept: the suggestions open once it runs', async ({ page, u }) => {
+    // app.js is asked for after the first paint (page.html); on a slow network a reader can type first
+    await page.route('**/assets/app.js*', async (route) => { await new Promise((r) => setTimeout(r, 1500)); await route.continue(); });
+    page.noReadyWait = true;
+    await page.goto(u(''));
+    expect(await page.evaluate(() => document.documentElement.getAttribute('data-app')), 'typed before app.js ran').toBe('wait');
+    await page.locator('#check-q').fill('ethereum');
+    await page.locator('#check-q').press('Enter');
+    expect(new URL(page.url()).search, 'Enter before the script does not reload the page').toBe('');
+    await expect(page.locator('html')).toHaveAttribute('data-app', 'ready', { timeout: 10000 });
+    await expect(page.locator('#check-l [role=option]').first()).toBeVisible();
+    await expect(page.locator('#check-q')).toHaveValue('ethereum');
+  });
+
   test('the script file fails to load: the page is not white, it shows the table (written ahead of time) and the data links', async ({ page, u }) => {
     await page.route('**/assets/app.js*', (route) => route.abort());
     await page.goto(u(''));
