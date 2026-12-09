@@ -84,6 +84,34 @@
   {
    "host": "hyperevmscan.io",
    "reason": "HyperEVMScan answers 403 to automated requests (bot protection); the block explorer page opened in a browser on 2026-12-03."
+  },
+  {
+   "host": "cardanoscan.io",
+   "reason": "Cardanoscan answers automated requests with a Cloudflare check (403); the block explorer page opened in a browser on 2026-12-09."
+  },
+  {
+   "host": "explorer.kaspa.org",
+   "reason": "The Kaspa Explorer answers automated requests with a Cloudflare check (403); the block explorer page opened in a browser on 2026-12-09."
+  },
+  {
+   "host": "memecorescan.io",
+   "reason": "MemeCoreScan answers automated requests with a Cloudflare check (403); the block explorer page opened in a browser on 2026-12-09."
+  },
+  {
+   "host": "plasmascan.to",
+   "reason": "PlasmaScan answers automated requests with a Cloudflare check (403); the block explorer page opened in a browser on 2026-12-09."
+  },
+  {
+   "host": "stablescan.xyz",
+   "reason": "StableScan answers automated requests with a Cloudflare check (403); the block explorer page opened in a browser on 2026-12-09."
+  },
+  {
+   "host": "tronscan.org",
+   "reason": "Tronscan answers automated requests with a Cloudflare check (403); the block explorer page opened in a browser on 2026-12-09."
+  },
+  {
+   "host": "www.oklink.com",
+   "reason": "OKLink answers automated requests with a Cloudflare check (403); the block explorer page opened in a browser on 2026-12-09."
   }
  ]
 }
