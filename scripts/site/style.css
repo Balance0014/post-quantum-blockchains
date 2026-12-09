@@ -145,8 +145,11 @@ kbd{font:500 11px/1 var(--f-mono);border:1px solid var(--line-2);border-bottom-w
 .fig-b{padding:var(--sp-5);min-width:0;position:relative;isolation:isolate}
 .ld-grid{isolation:isolate}
 .wm-c{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;pointer-events:none;user-select:none;color:var(--ink);opacity:.07;text-align:center;overflow:hidden} /* 12-03 15:14: above the data so no fill or line covers it; faint enough that the data reads through */
-.wm-c b{font:700 clamp(22px,3.2vw,34px)/1.1 var(--f-body);letter-spacing:-.01em}
-.wm-c span{font:500 12px/1.3 var(--f-mono)}
+.wm-s{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:currentColor;--wf:clamp(22px,3.2vw,34px)}
+.wm-s text{text-anchor:middle;dominant-baseline:central}
+/* the two lines sit as the old two-line block did: name 8.8 px above the middle, address below it */
+.wm-h{font:700 var(--wf)/1.1 var(--f-body);letter-spacing:-.01em;transform:translateY(-8.8px)}
+.wm-u{font:500 12px/1.3 var(--f-mono);transform:translateY(calc(var(--wf) * .55 + 1px))}
 .fig-f{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-2) var(--sp-4);padding:var(--sp-3) var(--sp-5);border-top:1px solid var(--line);font-size:var(--t-xs);color:var(--ink-3)}
 .fig-f .acts{display:flex;gap:var(--sp-4)}
 .fig-f a{color:var(--ink-2);text-decoration:none;font-weight:500;display:inline-flex;gap:var(--sp-1);align-items:center}
@@ -262,10 +265,10 @@ nav a[aria-current="page"],nav a[aria-current="location"]{color:var(--accent-ink
 main{padding-block:var(--sp-8) var(--sp-16)}
 .page{display:grid;gap:var(--sp-8);grid-template-columns:minmax(0,1fr)}
 .page > *{min-width:0}
-.layer{display:grid;gap:var(--sp-4);grid-template-columns:minmax(0,1fr)}
+.layer{display:grid;gap:var(--sp-4);grid-template-columns:minmax(0,1fr);align-content:start} /* rows never stretch, so a section at its placeholder height keeps its heading tight */
 .layer > *{min-width:0}
 .layer + .layer{padding-top:var(--sp-8);border-top:1px solid var(--line)}
-.sec-h{display:grid;gap:6px;max-width:760px}
+.sec-h{display:grid;gap:6px;max-width:760px;align-content:start}
 .sec-h h2{font-size:clamp(var(--t-2xl),2.6vw,var(--t-3xl))}
 .sec-h p{color:var(--ink-2)}
 .more-link{justify-self:start}
@@ -455,6 +458,7 @@ table.ledger{width:100%;border-collapse:separate;border-spacing:0;font-size:var(
 .chain .nm{font-weight:600;font-size:var(--t-base);color:var(--ink);text-decoration:none}
 .chain .nm:hover{text-decoration:underline}
 .chain .sub{font-size:var(--t-xs);color:var(--ink-3)}
+.chain .sub .rk{white-space:nowrap} /* "· #10 by market cap" never splits */
 .go{color:var(--ink-3);transition:transform var(--ease),color var(--ease);display:inline-block;margin-top:2px}
 .ledger tr.row:hover .go{color:var(--accent-ink);transform:translateX(2px)}
 .c-since .sd{display:block;font-size:var(--t-sm);white-space:nowrap}
@@ -674,8 +678,8 @@ ul.src{margin:0;padding-left:var(--sp-5);display:grid;gap:6px;font-size:var(--t-
 /* URLs on the data page: break only after a slash, never inside a hyphenated segment; the text copied is the plain URL */
 .urlbox{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 8px}
 .urlbox .verb{font-size:var(--t-xs);font-weight:600;color:var(--ink-3);padding:3px 0}
-.urlbox code.url{flex:1 1 220px;min-width:0;overflow-wrap:normal;word-break:normal;white-space:normal;padding:3px 8px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--sunk);user-select:all}
-.urlbox .useg{white-space:nowrap}
+.urlbox code.url{flex:1 1 220px;overflow-wrap:normal;word-break:normal;white-space:normal;padding:3px 8px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--sunk);user-select:all}
+.urlbox .useg{white-space:nowrap} /* the address box is never narrower than its longest piece (12-09: on an iPhone the first piece ran under the Copy button); the button moves to the next line instead */
 table.scale{width:100%;border-collapse:collapse;font-size:var(--t-md)}
 .scale th,.scale td{text-align:left;padding:var(--sp-3) 14px;border-bottom:1px solid var(--line);vertical-align:top}
 .scale tbody tr:last-child td{border-bottom:0}
@@ -795,9 +799,9 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 .cw{min-width:0}
 .cum .ann{font-size:var(--t-xs)}
 .sortl{display:contents}
-.list-h.nf{justify-content:flex-end}
+.list-h.no-filters{justify-content:flex-end}
 /* phones, no filter on: "104 of 104 chains" only repeats the heading, so it stays for screen readers but takes no room */
-@media (max-width:640px){.list-h.nf{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media (max-width:640px){.list-h.no-filters{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 @media (max-width:640px){.cum .xax span.d2{display:none}}
 .who{display:grid;gap:var(--sp-2);margin-top:var(--sp-4);padding-top:var(--sp-4);border-top:1px solid var(--line)}
 .who-r{display:grid;grid-template-columns:150px minmax(0,1fr);gap:var(--sp-3);align-items:baseline;font-size:var(--t-sm)}
@@ -1300,7 +1304,7 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
   .about-l a{display:inline-flex;align-items:center;min-height:44px}
   /* the credit line wraps with a link on each line: lines 30px apart, so each 44px target stops short of the next line's link */
   footer.site .fcredit{line-height:30px}footer.site .fcredit a{margin-block:-7px}
-  tr.row a.nm{display:inline-flex;align-items:center;min-height:44px;margin-block:-11px}
+  tr.row a.nm{display:inline-flex;align-items:center} /* its 44 px target is the ::after above; no negative margins, so a name on two lines pushes the ticker line down */
   .eyebrow a{display:inline-flex;align-items:center;min-height:44px;margin-block:-14px}
   .toc a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}
   .values a{min-height:44px;margin-block:-12px} /* 44px tap height, rows 24px apart (WCAG 2.5.8 spacing) */
@@ -1385,6 +1389,7 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
   /* 0.7.4 (12-09): the card has what the desktop row has: availability when there is some, and the latest milestone
      (date and one line, the same text as the desktop column) */
   .ledger tr.row td.c-cov:has(> .na){display:none}
+  .ledger tr.row td.c-latest:has(> .latest > .x.na){display:none} /* "None recorded" under "None": one empty value said once */
   .ledger tr.row td.c-latest .latest{display:flex;align-items:baseline;gap:6px;min-width:0}
   .ledger tr.row td.c-latest .d{flex:none}
   .ledger tr.row td.c-latest .x{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--t-xs)}
@@ -1774,13 +1779,14 @@ footer.site .fmore[open]>summary{justify-self:end}
 footer.site .fcredit{font-size:var(--t-xs);color:var(--ink-3);margin:0;display:grid;gap:2px}
 footer.site .fcredit > span{display:block;overflow-wrap:anywhere}
 @media (max-width:640px){footer.site .fmain{margin-left:0;flex-basis:100%}}
-/* data page field table: field names never break mid-word */
-@media (min-width:641px){.page.dp td[data-l]:first-child,.scalebox td:first-child code{white-space:nowrap}.scalebox td:first-child{min-width:220px}}
+/* data page field table: field names never break mid-word; a request address wraps at its slashes (12-09: it was held on one
+   line and ran under its Copy button in Firefox and Safari) */
+@media (min-width:641px){.page.dp td[data-l]:first-child,.scalebox td:first-child code:not(.url){white-space:nowrap}.scalebox td:first-child{min-width:220px}}
 /* long text pages (method, data, about): the contents list is a sticky left column on wide screens, one scrolling row on phones */
 @media (min-width:1100px){
   :is(.page,.prose):has(> nav.toc:not(.dtoc)){display:grid;grid-template-columns:210px minmax(0,1fr);column-gap:var(--sp-8);align-items:start;max-width:none}
   :is(.page,.prose):has(> nav.toc:not(.dtoc)) > *{grid-column:2}
-  :is(.page,.prose) > nav.toc:not(.dtoc){grid-column:1;grid-row:1 / span 99;position:sticky;top:calc(var(--hh) + var(--sp-4));flex-direction:column;flex-wrap:nowrap;gap:0;max-height:calc(100vh - var(--hh) - 2 * var(--sp-4));overflow:auto;border-left:1px solid var(--line);padding-left:var(--sp-2)}
+  :is(.page,.prose) > nav.toc:not(.dtoc){grid-column:1;grid-row:1 / span var(--toc-rows,99);position:sticky;top:calc(var(--hh) + var(--sp-4));flex-direction:column;flex-wrap:nowrap;gap:0;max-height:calc(100vh - var(--hh) - 2 * var(--sp-4));overflow:auto;border-left:1px solid var(--line);padding-left:var(--sp-2)}
   :is(.page,.prose) > nav.toc:not(.dtoc) a{border:0;background:none;border-radius:var(--r-sm);padding:5px 8px;font-size:var(--t-sm)}
   :is(.page,.prose) > nav.toc:not(.dtoc) a:hover{background:var(--sunk)}
 }
@@ -1854,7 +1860,9 @@ main:focus{outline:none}
 /* F9: each of the first two filter rows fits one line at 1440 (no "5 · Default" alone on a second line); the consensus
    menu matches the pills' height on wide screens (phones keep 44 px targets) */
 @media (min-width:761px){
-  .frow .fbtn{padding:5px 9px;gap:6px}
+  .frow .fbtn{padding:5px 7px;gap:6px}
+  .frow .fopts{gap:5px}
+  .frow .fbtn .n{padding:0 5px} /* 12-09: the six stage chips fit one line on a desktop in English */
   .frow .fsel{min-height:32px;padding:4px 10px;border-radius:var(--r-full)}
 }
 /* F2: the native card's years use the stage pill's shape, so both cards read alike; phones keep the year */
@@ -1959,8 +1967,8 @@ main:focus{outline:none}
   figure .fig-h .fig-t > .term{order:0}figure .fig-h .fig-t:has(> .term) > :is(h2,h3){flex-basis:calc(100% - 100px)} /* the ⓘ stays beside the title */
   figure .fig-h .fig-t > h2 + .scope-l,figure .fig-h .fig-t > h3 + .scope-l{margin-left:0}
   /* the watermark keeps only "@balance0014", a little smaller, so the address line does not cross data labels */
-  .wm-c span,.wm-c-svg text:nth-child(2){display:none}
-  .wm-c b{font-size:20px}
+  .wm-u,.wm-c-svg text:nth-child(2){display:none}
+  .wm-s{--wf:20px}.wm-h{transform:none}
   /* native-chain names wrap to two lines instead of being cut; cards in a row keep one height */
   .en-nat .en-l .hot-c > b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2}
 }
@@ -1979,7 +1987,7 @@ main:focus{outline:none}
 .lp-tab .lp-c a{color:var(--ink)}
 .lp-tab .lp-k{white-space:nowrap;overflow:hidden}
 .lp-tab .lp-t .nptag{margin-right:6px}
-.lp-tab .lp-t{color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lp-tab .lp-t{color:var(--ink-2)} /* 12-09: titles wrap, never cut */
 .lp-tab .lp-s{font-size:var(--t-xs);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:0}
 .lp-tab tr.np .lp-t{color:var(--ink-3)}
 @media (max-width:760px){
@@ -1988,7 +1996,7 @@ main:focus{outline:none}
   .lp-tab th,.lp-tab td{border:0;padding:0}
   .lp-tab .when{grid-column:1}.lp-tab .lp-c{grid-column:2}
   .lp-tab .lp-k{grid-column:1/-1;white-space:normal;display:flex;flex-wrap:wrap;gap:4px}
-  .lp-tab .lp-t{grid-column:1/-1;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+  .lp-tab .lp-t{grid-column:1/-1}
   .lp-tab .lp-s{grid-column:1/-1}
 }
 /* 12-03: the /designers/ search is one clean field like the home search (no darker inner box, one border) */
