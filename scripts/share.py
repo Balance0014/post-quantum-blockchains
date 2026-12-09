@@ -53,34 +53,26 @@ def card_of(v, lang, asof):
     }
 
 
-def flash_items(views, upto, recent, days=90, fresh_days=7):
-    """The news moment (requirement §8): stage changes of the last `days` days (the image maker offers them all), and the
-    chains' new milestones of the last `fresh_days`. An item dated within `fresh_days` of the data date is "fresh": the
-    deploy draws its ready images (og_cards.py) and /changes/ and the chain page show them; only a chain's newest item is
-    fresh. One item per chain and day: a stage change wins over a milestone of the same day. Newest first."""
+def flash_items(views, upto, recent=(), days=7):
+    """The news moment (requirement §8; 专页 12-10): only stage changes, only of the last `days` days to the data date,
+    newest first, one per chain (its newest). A milestone is not a stage change and is not offered (`recent` is kept for
+    the caller's signature). Every item is fresh: the deploy draws its ready images (og_cards.py), and /changes/, the
+    chain page and the image maker offer it."""
     lo = (date.fromisoformat(upto) - timedelta(days=days)).isoformat()
-    lo7 = (date.fromisoformat(upto) - timedelta(days=fresh_days)).isoformat()
-    out, seen = [], set()
+    out = []
     for v in views:
         for h in v.get('history') or []:
-            if h.get('from') is not None and lo < h['date'] <= upto:
+            if h.get('from') is not None and h.get('to') != h.get('from') and lo < h['date'] <= upto:
                 out.append({'id': v['id'], 'date': h['date'], 'kind': 'stage', 'from': h['from'], 'to': h['to'],
                             'en': h.get('en'), 'zh': h.get('zh'), 'url': h.get('url')})
-                seen.add((v['id'], h['date']))
-    for e in recent:
-        if not e.get('np') and lo7 < e['date'] <= upto and (e['id'], e['date']) not in seen:
-            out.append({'id': e['id'], 'date': e['date'], 'kind': 'event', 'type': e['type'], 'en': e['en'], 'zh': e.get('zh'), 'url': e.get('url')})
-            seen.add((e['id'], e['date']))
-    out.sort(key=lambda x: (x['date'], x['kind'] == 'stage', x['id']), reverse=True)
-    first = set()
+    out.sort(key=lambda x: (x['date'], x['id']), reverse=True)
+    first, keep = set(), []
     for x in out:
-        x['slug'] = f"{x['id']}-{x['date']}"
-        # one fresh item per chain, its newest: two posts in a week about one chain are usually the same news (Cardano's
-        # CIP merged on 8 Dec, its stage moved on 9 Dec)
-        x['fresh'] = lo7 < x['date'] <= upto and x['id'] not in first
-        first.add(x['id']) if x['fresh'] else None
-    # a milestone is offered only as fresh news; a stage change stays in the image maker for the whole period
-    return [x for x in out if x['fresh'] or x['kind'] == 'stage']
+        if x['id'] in first:
+            continue
+        first.add(x['id'])
+        keep.append(dict(x, slug=f"{x['id']}-{x['date']}", fresh=True))
+    return keep
 
 
 # short names for the government timeline image (one line each at legible size); the page keeps the full names
@@ -143,7 +135,7 @@ WORDS = {
         'arch': lambda v: f'Data version {v}: every chart and card as published', 'arch_l': 'chains in this version', 'arch_hook': 'Compare it with today\'s data',
         'make': 'Make an image of any chain\'s post-quantum stage, with your name on it', 'make_l': 'chains to choose from',
         'make_hook': 'Pick your coin: the source, address and date go on by themselves',
-        'cmp': 'Compare any 2 to 4 chains on post-quantum signatures, side by side', 'cmp_l': 'chains to compare', 'cmp_hook': 'Whose next step is closest?',
+        'cmp': 'Compare any 2 to 4 chains on post-quantum signatures, side by side', 'cmp_l': 'chains to compare', 'cmp_hook': 'What each chain still needs, with a source for every cell',
         'view': 'Every chain, by stage, with the source behind each one', 'view_l': 'chains tracked', 'view_hook': 'Filter by stage, scheme or network',
         'fix': 'Missing or misplaced? Send the source and we check it against the rules', 'fix_l': 'days to a reply; a decision usually within 3',
         'fix_hook': 'No stage is ever paid for',
@@ -172,7 +164,7 @@ WORDS = {
         'vf': '任何一张图或截图，都能和我们发布的原版核对', 'vf_l': '个数据版本，原样保存', 'vf_hook': '那张截图是真的吗？输入编号查',
         'arch': lambda v: f'数据版本 {v}：发布时的每一张图和卡片', 'arch_l': '条链在这个版本里', 'arch_hook': '和今天的数据比一比',
         'make': '给任何一条链的抗量子进度做一张图，署上你的名字', 'make_l': '条链可以选', 'make_hook': '挑你的币：出处、网址和日期自动印上',
-        'cmp': '任选 2 到 4 条链，并排看抗量子签名进度', 'cmp_l': '条链可以对比', 'cmp_hook': '谁的下一步最近？',
+        'cmp': '任选 2 到 4 条链，并排看抗量子签名进度', 'cmp_l': '条链可以对比', 'cmp_hook': '每条链还差什么，每一格都有出处',
         'view': '全部链按阶段排列，每个阶段都有出处', 'view_l': '条链', 'view_hook': '按阶段、方案或网络筛选',
         'fix': '漏了或放错了？带上出处，我们按规则核对', 'fix_l': '天内回复，一般 3 天内出结果', 'fix_hook': '评定阶段从不收钱',
         'prose': {'questions': ('个问题，每个都有出处', '量子计算机能拿走我的币吗？'),

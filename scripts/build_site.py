@@ -2140,7 +2140,11 @@ def prerender(datas):
 # engines: noindex, and left out of the sitemap. The general /view/ page repeats the home table
 NOINDEX = re.compile(r'^(view/|compare/[a-z0-9-]+-vs-[a-z0-9-]+/$)')
 # 0.7.5: the marker pages the owner counts in Cloudflare Web Analytics (requirement §5): images made, arrivals from X and Telegram
-MARKERS = ('made', 'from/x', 'from/tg')
+# 专页 12-10: every way a thing leaves the site counts, by what it is (a maker style, a ready news image, or a page shared from
+# its menu) and how it left: /_/made/<style>/<kind>/
+MADE_STYLES = ('chain', 'number', 'flash', 'compare', 'gov', 'overview', 'page')
+MADE_KINDS = ('download', 'image', 'text', 'share', 'x', 'tg', 'reddit', 'linkedin', 'link', 'cite', 'embed')
+MARKERS = ('from/x', 'from/tg') + tuple(f'made/{s}/{k}' for s in MADE_STYLES for k in MADE_KINDS)
 
 
 def main():
@@ -2198,8 +2202,8 @@ def main():
     stage90 = sorted(({'id': v['id'], 'from': h['from'], 'to': h['to'], 'date': h['date'], 'url': h.get('url')} for v in views
                       for h in v['history'] if h.get('from') is not None and lo90 < h['date'] <= release['date']), key=lambda x: (x['date'], x['id']), reverse=True)
     asof = data_as_of(views, checked)
-    # 0.7.5 news moment (requirement §8): stage changes of the last 90 days and new milestones of the last 7, for the image
-    # maker; the ones of the last 7 days ("fresh") get ready images at deploy and an entry on /changes/ and the chain page
+    # 0.7.5 news moment (requirement §8; 专页 12-10): the stage changes of the last 7 days, each with ready images at deploy
+    # and an entry on /changes/, the chain page and the image maker
     flash = S.flash_items(views, release['date'], recent)
     gov = S.gov_rows(load(DEADLINES, None))
     # One example chain per stage for the stage table: the highest-ranked coin at that stage, else the first listed.

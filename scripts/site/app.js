@@ -298,8 +298,9 @@ const UI = {
     mk_by: "Your name or @handle (optional)", mk_wait: "Drawing…", mk_dl: "Download PNG", mk_copy: "Copy image", mk_share: "Share image…", mk_copied: "Image copied",
     mk_text: "Text to post with it", mk_copy_t: "Copy text", mk_post_x: "Post on X", mk_post_tg: "Send on Telegram", mk_link: "The link opens",
     mk_note: "Images and text are free to reuse under CC BY 4.0; the credit is printed on them.",
-    mk_t_stage: (s, sn) => `Stage ${s} of 0 to 5: ${sn}.`,
-    mk_t_cmp: (list) => `Post-quantum stage, 0 to 5: ${list}.`, mk_t_hook: (n) => `All ${n} chains, each stage with its source`, mk_t_src: "Source: Post-Quantum Blockchains (@balance0014)",
+    mk_t_stage: (s, sn) => `Stage ${s} of 0 to 5: ${sn}.`, mk_t_moved: (a, b, d) => `Moved from stage ${a} to stage ${b} on ${d}.`,
+    mk_t_cmp: (list) => `Stages, 0 to 5: ${list}.`, mk_t_hook: (n) => `All ${n} chains, each stage with its source`, mk_t_src: "Data: @balance0014",
+    mk_t_now: (n, s, sn) => `${n} is now at stage ${s}: ${sn}.`, mk_t_expo: (n, f) => `${n}, coins with exposed public keys: ${f}.`,
     /* the top line of an image and its text: what it means for holders, from the stage (the chain page's "Can holders use it today?") */
     hold_line: (n, s, tool, wal) => { const t = s === 5 ? "holders use post-quantum signatures by default" : s === 4 ? (tool ? "holders can switch to post-quantum signatures today, if they opt in" : wal ? "post-quantum signatures work on mainnet today" : "post-quantum signatures work on mainnet; no wallet support confirmed yet") : s === 3 ? "post-quantum signatures run only on a testnet so far" : "holders cannot use post-quantum signatures yet";
       return n ? `${n}: ${t}` : t.charAt(0).toUpperCase() + t.slice(1); },
@@ -322,7 +323,7 @@ const UI = {
     cmp_add: "Add a chain (up to 4)", cmp_rm: (n) => `Remove ${n}`, cmp_need: "Pick 2 to 4 chains to compare.", cmp_change: "Change the chains", cmp_row: "Row", cmp_basis: "stage basis",
     cmp_note: "Each cell is the chain page's own line; the page links every one to its source.",
     c_stage: "Stage", c_use: "Use today", c_scheme: "Scheme · standard", c_exp: "Still exposed", c_next: "Next to watch", c_dl: "Government timeline",
-    fx_eyebrow: "Corrections and listings", fx_title: "Missing or misplaced?", fx_page: "Page", fx_now: "Listed now",
+    fx_eyebrow: "Corrections and listings", fx_title: "Missing or misplaced?", fx_page: "Page", fx_now: "Listed now", fx_on: "About",
     fx_lede: "Tell us with a source. We check every request against the published stage rules, reply within 2 days and usually decide within 3. No stage is ever paid for.",
     fx_add: "A chain is missing", fx_add_d: "Name it and link its code, its network and the post-quantum work it has shipped.", fx_add_b: "Request a listing",
     fx_fix: "A stage or a fact is wrong", fx_fix_d: "Say what should change and link the primary source: code at a fixed version, a release, on-chain data or the proposal itself.", fx_fix_b: "Report a correction",
@@ -635,8 +636,8 @@ const UI = {
     mk_by: "你的名字或 @账号（选填）", mk_wait: "正在画图…", mk_dl: "下载 PNG", mk_copy: "复制图片", mk_share: "分享图片…", mk_copied: "图片已复制",
     mk_text: "配图文字", mk_copy_t: "复制文字", mk_post_x: "发到 X", mk_post_tg: "发到电报", mk_link: "链接打开的是",
     mk_note: "图和文字按 CC BY 4.0 免费使用，署名已印在图上。",
-    mk_t_stage: (s, sn) => `阶段 ${s}（共 0–5）：${sn}。`,
-    mk_t_cmp: (list) => `抗量子进度（阶段 0–5）：${list}。`, mk_t_hook: (n) => `${n} 条链，每个阶段都有出处`, mk_t_src: "数据：抗量子区块链进度表 @balance0014",
+    mk_t_stage: (s, sn) => `阶段 ${s}（共 0–5）：${sn}。`, mk_t_moved: (a, b, d) => `${d} 从阶段 ${a} 升到阶段 ${b}。`,
+    mk_t_cmp: (list) => `阶段（0–5）：${list}。`, mk_t_now: (n, s, sn) => `${n} 现在在阶段 ${s}：${sn}。`, mk_t_expo: (n, f) => `${n}公钥已暴露的币：${f}。`, mk_t_hook: (n) => `${n} 条链，每个阶段都有出处`, mk_t_src: "数据：@balance0014",
     hold_line: (n, s, tool, wal) => { const t = s === 5 ? "持币人默认就在用抗量子签名" : s === 4 ? (tool ? "持币人今天就能选用抗量子签名" : wal ? "主网今天就能用抗量子签名" : "主网能用抗量子签名，还没核实到钱包支持") : s === 3 ? "抗量子签名目前只在测试网上" : "持币人还不能用抗量子签名";
       return n ? `${n}：${t}` : t; },
     fl_now: (s, sn) => `现在在阶段 ${s}：${sn}`, fl_moved: (n, a, b, d) => `${n} ${d} 从阶段 ${a} 升到阶段 ${b}。`, fl_event: (n, t, d) => `${n}，${d}：${t}。`,
@@ -657,7 +658,7 @@ const UI = {
     cmp_add: "加一条链（最多 4 条）", cmp_rm: (n) => `移除${n}`, cmp_need: "选 2 到 4 条链来对比。", cmp_change: "换几条链", cmp_row: "项目", cmp_basis: "阶段依据",
     cmp_note: "每一格都是链页上的原句；链页上每一句都链到出处。",
     c_stage: "阶段", c_use: "今天能用", c_scheme: "方案 · 标准", c_exp: "还暴露什么", c_next: "下一步看什么", c_dl: "政府时间表",
-    fx_eyebrow: "纠错和收录", fx_title: "漏了或放错了？", fx_page: "页面", fx_now: "现在的阶段",
+    fx_eyebrow: "纠错和收录", fx_title: "漏了或放错了？", fx_page: "页面", fx_now: "现在的阶段", fx_on: "关于",
     fx_lede: "带上出处告诉我们。每一条都按公开的阶段规则核对，2 天内回复，一般 3 天内出结果。评定阶段从不收钱。",
     fx_add: "漏了一条链", fx_add_d: "写上名字，附上它的代码、网络和已经上线的抗量子功能。", fx_add_b: "申请收录",
     fx_fix: "阶段或事实写错了", fx_fix_d: "写清哪里该改，附上一手出处：固定版本的代码、版本发布、链上数据或提案原文。", fx_fix_b: "提交纠错",
@@ -1682,13 +1683,13 @@ function initShare() {
     const b = e.target.closest(".share-b");
     if (b) { if (b.getAttribute("aria-expanded") === "true") shareClose(); else shareOpen(b); return; }
     const nt = e.target.closest("a[data-net]");
-    if (nt) { nt.href = shareURL(nt.dataset.net, nt.dataset.u, nt.dataset.t || ogTitle()); return; } /* the page's own title, read when clicked */
+    if (nt) { nt.href = shareURL(nt.dataset.net, nt.dataset.u, nt.dataset.t || ogTitle()); made("page", nt.dataset.net === "telegram" ? "tg" : nt.dataset.net); return; } /* the page's own title, read when clicked */
     const ss = e.target.closest("[data-shs]");
-    if (ss) { navigator.share({ title: ss.dataset.t || ogTitle(), url: ss.dataset.shs }).catch(() => {}); return; }
+    if (ss) { navigator.share({ title: ss.dataset.t || ogTitle(), url: ss.dataset.shs }).then(() => made("page", "share")).catch(() => {}); return; }
     const u = e.target.closest("[data-shu]");
-    if (u) { TIP.copy(u, u.dataset.shu, L("copied"), u.previousElementSibling); return; }
+    if (u) { TIP.copy(u, u.dataset.shu, L("copied"), u.previousElementSibling); made("page", "link"); return; }
     const c = e.target.closest("[data-shc]");
-    if (c) { const pre = c.closest(".cp-r").querySelector("pre"); TIP.copy(c, pre.textContent, L("copied"), pre); return; }
+    if (c) { const pre = c.closest(".cp-r").querySelector("pre"); TIP.copy(c, pre.textContent, L("copied"), pre); made("page", "cite"); return; }
     if (!e.target.closest(".share")) shareClose();
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.querySelector(".share-b[aria-expanded='true']")) shareClose(true); });
@@ -2675,7 +2676,7 @@ function renderChain() {
       ${(c.basis_parts || []).length ? basisParts(c) : `<p class="basis">${esc(T(c.basis))}${c.basis_more ? `${SEP(T(c.basis))}<a href="${href("method/")}#${c.basis_more.anchor}">${esc(T(c.basis_more.label))} →</a>` : ""}</p>`}
       ${c.basis_src && !(c.basis_parts || []).length ? `<span class="cite-src">${esc(L("answer_src")(c.stage))}${CO()}${srcLink(c.basis_src, c.basis_lbl && T(c.basis_lbl))}${dagger(c.basis_grade)}</span>` : ""}${sinceLine(c)}</details>
       ${holder}
-      <div class="appeal"><a class="btn" href="${fixURL(c)}" target="_blank" rel="noopener" title="${esc(L("appeal_def"))}">${esc(L("appeal"))} ↗</a></div>
+      <div class="appeal"><a class="btn" href="${fixURL(c)}" target="_blank" rel="noopener" title="${esc(L("appeal_def"))}">${esc(L("appeal"))} ↗</a> <a class="fx-chain" href="${href("fix/")}?c=${c.id}">${esc(L("fx_title"))} →</a></div>
       <p class="sc-mark mono" aria-hidden="true">${esc(WM_U)} · ${esc(WM_H)}</p></section>
     ${c.stale_days > 90 ? `<p class="stale" role="note">${esc(L("stale")(c.reviewed, c.stale_days))}</p>` : ""}
     ${D.flash ? flashCard([D.flash], false) : ""}
@@ -2971,7 +2972,7 @@ function embedBody(c, e, l, withPreview) {
 }
 const embURLs = (id) => { const o = D.origin + D.base; return { w: D.bw[D.pick.find((c) => c.id === id).stage], page: { en: `${o}chains/${id}/`, zh: `${o}zh/chains/${id}/` }, badge: { en: `${o}badges/${id}.svg`, zh: `${o}badges/zh/${id}.svg` }, card: { en: `${o}badges/card/${id}.svg`, zh: `${o}badges/card/zh/${id}.svg` }, short: { en: `${o}badges/short/${id}.svg`, zh: `${o}badges/short/zh/${id}.svg` } }; };
 function initCopy() {
-  document.getElementById("app").addEventListener("click", (ev) => { const b = ev.target.closest("[data-copy]"); if (b) { const el = document.getElementById(b.dataset.copy); TIP.copy(b, el.textContent, L("copied"), el); } });
+  document.getElementById("app").addEventListener("click", (ev) => { const b = ev.target.closest("[data-copy]"); if (b) { const el = document.getElementById(b.dataset.copy); TIP.copy(b, el.textContent, L("copied"), el); made("page", "embed"); } });
 }
 function renderData() {
   chrome("data");
@@ -4176,7 +4177,7 @@ function NUMS() {
   /* a published exposure figure (Bitcoin's share of coins with exposed keys, …), credited to its publisher */
   for (const c of D.chains.slice().sort((a, b) => (a.rank || 999) - (b.rank || 999))) {
     const e = c.card && c.card.expo; if (!e || !T(e.fig)) continue;
-    out.push({ id: "expo-" + c.id, big: T(e.fig), what: T(e.what), line: T(e.what).startsWith(name(c)) ? T(e.what).replace(/[。.]$/, "") : `${name(c)}${lang === "zh" ? "：" : ": "}${T(e.what).replace(/[。.]$/, "")}`, src: `${lang === "zh" ? "出处：" : "Source: "}${T(e.pub)}`, land: `chains/${c.id}/`, ids: [c.id] });
+    out.push({ id: "expo-" + c.id, big: T(e.fig), what: T(e.what), line: `${name(c)}${lang === "zh" ? "：" : ": "}${lang === "zh" ? L("k_expo") : L("k_expo").toLowerCase()}`, src: `${lang === "zh" ? "出处：" : "Source: "}${T(e.pub)}`, land: `chains/${c.id}/`, ids: [c.id] });
   }
   return out;
 }
@@ -4202,6 +4203,10 @@ function tableShareURL() {
    per arrival from X or Telegram. The marker pages carry only the analytics beacon; nothing about the reader is sent */
 function hit(p) { if (PRE) return; const f = document.createElement("iframe"); f.hidden = true; f.setAttribute("aria-hidden", "true"); f.tabIndex = -1; f.title = "";
   f.src = `${D.base}_/${p}/`; document.body.appendChild(f); setTimeout(() => f.remove(), 15000); }
+/* one thing leaving the site (专页 12-10): what it is (a maker style, "flash" for a ready news image, "page" for a page's share
+   menu) and how it left (download, image, text, share, x, tg, reddit, linkedin, link, cite, embed): /_/made/<style>/<kind>/, the
+   marker pages scripts/build_site.py writes (MADE_STYLES × MADE_KINDS) */
+const made = (style, kind) => hit(`made/${style}/${kind}`);
 function arrivals() {
   if (PRE) return;
   const q = new URLSearchParams(location.search), s = q.get("via"); /* "via", not "s": the image maker's scope is s= */
@@ -4232,7 +4237,7 @@ function flashCard(items, withNames) {
     <td class="row-btns acts"><a class="btn sm fl-dl" href="${flashImg(f, "x")}" download="post-quantum-${f.slug}-x.png">${ICON_DL}<span>${esc(L("fl_x"))}</span></a><a class="btn sm fl-dl" href="${flashImg(f, "tg")}" download="post-quantum-${f.slug}-tg.png">${ICON_DL}<span>${esc(L("fl_tg"))}</span></a><a class="btn sm quiet" href="${esc(makeURL(`k=flash&e=${f.slug}`))}">${esc(L("fl_more"))} →</a></td></tr>`).join("")}</tbody></table></section>`;
 }
 /* a ready image taken from /changes/ or a chain page counts as an image made (requirement §5) */
-const initFlash = () => document.querySelectorAll(".fl-dl").forEach((a) => a.addEventListener("click", () => hit("made")));
+const initFlash = () => document.querySelectorAll(".fl-dl").forEach((a) => a.addEventListener("click", () => made("flash", "download")));
 /* the project team's block on every chain page (requirement §8, after L2BEAT): the existing badge and its embed code, and the
    chain's latest card in the image maker. Stage names only: never "certified", "secure" or "rated" */
 function teamHTML(c) {
@@ -4326,11 +4331,14 @@ function renderCompare() {
 /* /fix/: the address printed on every image. Two ways in, both the existing issue forms */
 function renderFix() {
   chrome("fix");
+  /* /fix/?c=<id> (the address on a one-chain image, and the chain page's link): that chain picked, its correction form filled */
+  const q = PRE ? null : new URLSearchParams(location.search), cid = q && (q.get("c") || q.get("chain")), c = cid ? D.chains.find((x) => x.id === cid) : null;
   put("app", () => `<div class="page"><section class="how"><article class="prose">
     <span class="eyebrow">${esc(L("fx_eyebrow"))}</span><h1>${esc(L("fx_title"))}</h1>
     <p data-desc>${esc(L("fx_lede"))}</p>
-    <div class="fx-two"><div class="card"><h2>${esc(L("fx_add"))}</h2><p>${esc(L("fx_add_d"))}</p><a class="btn primary" href="${URL_SUBMIT}" target="_blank" rel="noopener">${esc(L("fx_add_b"))} ↗</a></div>
-    <div class="card"><h2>${esc(L("fx_fix"))}</h2><p>${esc(L("fx_fix_d"))}</p><a class="btn primary" href="${URL_FIX}" target="_blank" rel="noopener">${esc(L("fx_fix_b"))} ↗</a></div></div>
+    ${c ? `<p class="fx-on" id="fx-on">${esc(L("fx_on"))}${CO()}<a href="${chainURL(c.id)}">${esc(name(c))}</a> · ${esc(L("stage_word"))} ${c.stage} · ${esc(stageName(c.stage))}</p>` : ""}
+    <div class="fx-two">${c ? "" : `<div class="card"><h2>${esc(L("fx_add"))}</h2><p>${esc(L("fx_add_d"))}</p><a class="btn primary" href="${URL_SUBMIT}" target="_blank" rel="noopener">${esc(L("fx_add_b"))} ↗</a></div>`}
+    <div class="card"><h2>${esc(L("fx_fix"))}</h2><p>${esc(L("fx_fix_d"))}</p><a class="btn primary" id="fx-fix" href="${c ? fixURL(c) : URL_FIX}" target="_blank" rel="noopener">${esc(L("fx_fix_b"))} ↗</a></div>${c ? `<div class="card"><h2>${esc(L("fx_add"))}</h2><p>${esc(L("fx_add_d"))}</p><a class="btn" href="${URL_SUBMIT}" target="_blank" rel="noopener">${esc(L("fx_add_b"))} ↗</a></div>` : ""}</div>
     <h2>${esc(L("fx_rules"))}</h2><ul>${L("fx_rules_l").map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
     <p class="note-small"><a href="${href("method/")}">${esc(L("nav_method"))} →</a> · <a href="${href("")}#chains">${esc(L("vw_back"))} →</a></p>
   </article></section></div>`);
@@ -4342,12 +4350,18 @@ const MK = { kinds: ["chain", "number", "flash", "compare", "gov", "overview"], 
   max: { overview: 40, compare: 4, chain: 1 }, min: { overview: 1, compare: 2, chain: 1 },
   old: { tier: "overview", list: "overview", card: "chain" } }; /* addresses made before the six styles open the same image */
 const mkPicks = (k) => k === "chain" || k === "compare"; /* styles that always use the reader's own chains */
+/* a chain in a custom overview's address (printed on the image, 专页 12-10): its ticker in lower case where no other chain
+   has it, else its id; the maker reads either */
+const mkShort = (() => { const n = {}; D.chains.forEach((c) => { const t = (c.ticker || "").toLowerCase(); if (t) n[t] = (n[t] || 0) + 1; });
+  const ok = (c) => { const t = (c.ticker || "").toLowerCase(); return t && n[t] === 1 && !D.chains.some((o) => o.id === t && o !== c) ? t : ""; };
+  const by = {}; D.chains.forEach((c) => { const t = ok(c); if (t) by[t] = c.id; });
+  return { of: (id) => { const c = D.chains.find((x) => x.id === id); return (c && ok(c)) || id; }, id: (t) => D.chains.some((c) => c.id === t) ? t : by[t.toLowerCase()] }; })();
 const mkFlash = () => D.flash || [];
-function mkState() {
-  const q = PRE ? new URLSearchParams("") : new URLSearchParams(location.search), k0 = MK.old[q.get("k")] || q.get("k");
+function mkState(qs) {
+  const q = new URLSearchParams(qs !== undefined ? qs : PRE ? "" : location.search), k0 = MK.old[q.get("k")] || q.get("k");
   const st = { k: MK.kinds.includes(k0) ? k0 : "overview", s: MK.scopes.includes(q.get("s")) ? q.get("s") : "top20", g: MK.groups.includes(q.get("g")) ? q.get("g") : "stage",
     n: q.get("n") || "top20", e: q.get("e") || "", z: MK.sizes.includes(q.get("z")) ? q.get("z") : "x",
-    by: (q.get("by") || "").replace(/https?:\/\/\S+|[\r\n<>]/g, "").slice(0, 32), c: [...new Set((q.get("c") || "").split(",").filter((id) => D.chains.some((c) => c.id === id)))] };
+    by: (q.get("by") || "").replace(/https?:\/\/\S+|[\r\n<>]/g, "").slice(0, 32), c: [...new Set((q.get("c") || "").split(",").map((t) => mkShort.id(t.trim())).filter(Boolean))] };
   if (mkPicks(st.k)) st.s = "pick";
   if (st.k === "chain" && !st.c.length) st.c = [top20()[0].id];
   if (!NUMS().some((x) => x.id === st.n)) st.n = "top20";
@@ -4358,7 +4372,8 @@ function mkState() {
 /* the address keeps only the choices the style uses */
 const mkQS = (st) => { const p = new URLSearchParams(); p.set("k", st.k);
   if (st.k === "overview") { p.set("s", st.s); if (st.g !== "stage") p.set("g", st.g); }
-  if ((st.k === "overview" && st.s === "pick") || mkPicks(st.k)) { if (st.c.length) p.set("c", st.c.join(",")); }
+  if (st.k === "overview" && st.s === "pick") { if (st.c.length) p.set("c", st.c.map(mkShort.of).join(",")); }
+  else if (mkPicks(st.k)) { if (st.c.length) p.set("c", st.c.join(",")); }
   if (st.k === "number") p.set("n", st.n);
   if (st.k === "flash" && st.e) p.set("e", st.e);
   if (st.z !== "x") p.set("z", st.z); if (st.by) p.set("by", st.by); return p.toString().replace(/%2C/g, ","); };
@@ -4375,9 +4390,9 @@ function mkLanding(st) {
 }
 function mkJob(st) { return { kind: st.k, size: st.z, scope: st.s, group: st.g, ids: st.s === "pick" ? st.c : undefined, id: st.c[0], n: st.n, e: st.e, by: st.by, addr: mkLanding(st).replace(/^https?:\/\//, "") }; }
 /* the text to post with the image (requirement §2): the image's own top line, one more fact, the hook and the link that opens
-   the same view, and our source. At most 120 characters in Chinese and 240 in English, the link not counted (X counts any
-   link as 23); none of 「」『』【】, ——, …… or →, and no hashtags. What does not fit is left out whole, last part first */
-const MK_CAP = { en: 240, zh: 120 };
+   the same view, and our credit. At most 120 characters in Chinese and 240 in English, the link counted as 23 as X counts
+   it (专页 12-10); none of 「」『』【】, ——, …… or →, and no hashtags. What does not fit is left out whole */
+const MK_CAP = { en: 240, zh: 120 }, MK_URL = 23;
 function mkClean(t) {
   const zh = lang === "zh";
   return String(t || "").replace(/[「『]/g, "“").replace(/[」』]/g, "”").replace(/[【】]/g, "").replace(/——/g, zh ? "，" : ", ").replace(/……/g, "")
@@ -4387,17 +4402,23 @@ function mkText(st, url) {
   const P = window.PQCards, m = P.meta(mkJob(st)), zh = lang === "zh", end = (t) => t && !/[。.！？!?]$/.test(t) ? t + (zh ? "。" : ".") : t;
   let more = "";
   if (st.k === "chain") { const c = P.chainOf(st.c[0]); more = L("mk_t_stage")(c.stage, stageName(c.stage)); }
-  else if (st.k === "flash" && m.f) more = m.f.kind === "stage" ? `${L("fl_moved")(name(m.c), m.f.from, m.f.to, fmtDate(m.f.date))} ${end(FACT.hold(m.c, true))}` : end(`${FACT.hold(m.c)}`);
+  else if (st.k === "flash" && m.f) more = m.f.kind === "stage" ? `${L("mk_t_moved")(m.f.from, m.f.to, fmtDate(m.f.date))}${zh ? "" : " "}${end(FACT.hold(m.c, true))}` : end(`${FACT.hold(m.c)}`);
   else if (st.k === "compare") more = L("mk_t_cmp")(m.cs.map((c) => `${name(c)} ${c.stage}`).join(zh ? "、" : ", "));
   else if (st.k === "gov") more = `${m.sub}${zh ? "" : " "}${m.sub2}`;
   else if (st.k === "number" && m.n.id.startsWith("expo-")) more = m.n.src;
-  const head = st.k === "flash" && m.f ? `${name(m.c)}${zh ? "：" : ": "}${m.line}` : m.line;
+  const ex = st.k === "number" && m.n.id.startsWith("expo-") ? P.chainOf(m.n.id.slice(5)) : null;
+  const head = st.k === "flash" && m.f ? (m.f.kind === "stage" ? L("mk_t_now")(name(m.c), m.f.to, stageName(m.f.to)) : `${name(m.c)}${zh ? "：" : ": "}${m.line}`)
+    : ex ? L("mk_t_expo")(name(ex), m.n.big.replace(/[。.]$/, "")) : m.line;
   let parts = { head: mkClean(end(head)), more: mkClean(more), hook: mkClean(m.hook), src: L("mk_t_src") };
-  const build = () => [parts.head + (parts.more ? (zh ? "" : " ") + parts.more : ""), `${parts.hook ? parts.hook + (zh ? "：" : ": ") : ""}${url}`, parts.src].filter(Boolean).join("\n\n");
-  const size = () => [...build().replace(url, "")].length;
-  for (const k of ["more", "hook", "src"]) if (size() > MK_CAP[lang]) parts[k] = "";
+  /* a hook that asks a question is followed by the link alone: "…your stage? https://…", never "?:" */
+  const build = () => [parts.head + (parts.more ? (zh ? "" : " ") + parts.more : ""), `${parts.hook ? parts.hook + (/[?？]$/.test(parts.hook) ? " " : zh ? "：" : ": ") : ""}${url}`, parts.src].filter(Boolean).join("\n\n");
+  const size = () => [...build().replace(url, "")].length + MK_URL;
+  /* over the limit: the credit line goes first (the image carries it), then the extra fact, then the hook */
+  for (const k of ["src", "more", "hook"]) if (size() > MK_CAP[lang]) parts[k] = "";
   return build();
 }
+/* for the tests: the ready text and link of any maker address ("k=compare&c=bitcoin,ethereum") */
+window.PQMK = { text: (qs) => { const st = mkState(qs), land = mkLanding(st); return { text: mkText(st, land), land, cap: MK_CAP[lang], url: MK_URL }; } };
 function renderMake() {
   chrome("make");
   const st = mkState();
@@ -4469,7 +4490,7 @@ function renderMake() {
     const file = new File([blob], `post-quantum-${job.kind}-${st2.z}.png`, { type: "image/png" });
     $("mk-copy").hidden = !(navigator.clipboard && window.ClipboardItem); $("mk-copy").disabled = false;
     $("mk-share").hidden = !(navigator.canShare && navigator.canShare({ files: [file] })); $("mk-share").disabled = false;
-    $("mk-share").onclick = () => navigator.share({ files: [file], text }).then(() => hit("made")).catch(() => {});
+    $("mk-share").onclick = () => navigator.share({ files: [file], text }).then(() => made(st2.k, "share")).catch(() => {});
   };
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-mk]");
@@ -4486,9 +4507,11 @@ function renderMake() {
   $("mk-q").addEventListener("change", (e) => { const v = norm(e.target.value); const c = D.chains.find((x) => norm(name(x)) === v || norm(x.name) === v || norm(x.ticker) === v);
     e.target.value = ""; if (c && !st2.c.includes(c.id)) { st2.c = (st2.k === "chain" ? [c.id] : [...st2.c, c.id]).slice(0, MK.max[st2.k] || 40); draw(); } });
   let byT = 0; $("mk-by").addEventListener("input", (e) => { clearTimeout(byT); byT = setTimeout(() => { st2.by = e.target.value.replace(/https?:\/\/\S+|[\r\n<>]/g, "").slice(0, 32); draw(); }, 350); });
-  $("mk-dl").addEventListener("click", () => { if (!blob) return; const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `post-quantum-${mkJob(st2).kind}-${st2.z}.png`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); hit("made"); });
-  $("mk-copy").addEventListener("click", (e) => { if (!blob) return; const b = e.currentTarget; navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]).then(() => { b.textContent = L("mk_copied"); setTimeout(() => { b.textContent = L("mk_copy"); }, 1600); hit("made"); }).catch(() => {}); });
-  $("mk-copy-t").addEventListener("click", (e) => TIP.copy(e.currentTarget, $("mk-text").value, L("copied"), $("mk-text")));
+  $("mk-dl").addEventListener("click", () => { if (!blob) return; const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `post-quantum-${mkJob(st2).kind}-${st2.z}.png`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); made(st2.k, "download"); });
+  $("mk-copy").addEventListener("click", (e) => { if (!blob) return; const b = e.currentTarget; navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]).then(() => { b.textContent = L("mk_copied"); setTimeout(() => { b.textContent = L("mk_copy"); }, 1600); made(st2.k, "image"); }).catch(() => {}); });
+  $("mk-copy-t").addEventListener("click", (e) => { TIP.copy(e.currentTarget, $("mk-text").value, L("copied"), $("mk-text")); made(st2.k, "text"); });
+  $("mk-x").addEventListener("click", () => made(st2.k, "x"));
+  $("mk-tg").addEventListener("click", () => made(st2.k, "tg"));
   /* scripts/og_cards.py opens /make/?render=1 and calls PQCards.png(job) for every link-preview card and ready image */
   if (/[?&]render=1\b/.test(location.search)) { const s = document.createElement("script"); s.src = (document.querySelector('script[src*="assets/app.js"]') || {}).src.replace("app.js", "cards.js"); s.onload = () => { document.documentElement.setAttribute("data-cards", "ready"); }; document.body.appendChild(s); return; }
   draw();

@@ -76,6 +76,31 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     await expect(page.locator('#mk-by')).toHaveValue('@alice');
   });
 
+  test('Every ready text keeps to the length and punctuation rules: every chain, number, news item, view and comparison', async ({ page, u, lang }) => {
+    // 专页 12-10: the link counts as 23 characters, as X counts it; the rest keeps to 120 (zh) and 240 (en)
+    await page.goto(u('make/'));
+    await drawn(page);
+    const bad = await page.evaluate(() => {
+      const t20 = window.PQCards.top20().map((c) => c.id), qs = ['k=gov'];
+      for (const c of D.chains) qs.push(`k=chain&c=${c.id}`);
+      for (const n of NUMS()) qs.push(`k=number&n=${n.id}`);
+      for (const f of D.flash || []) qs.push(`k=flash&e=${f.slug}`);
+      for (const s of ['top20', 'native']) for (const g of ['stage', 'fam', 'use', 'cat']) qs.push(`k=overview&s=${s}&g=${g}`);
+      qs.push(`k=overview&s=pick&c=${t20.slice(0, 12).join(',')}`);
+      for (let i = 0; i + 4 <= t20.length; i++) qs.push(`k=compare&c=${t20.slice(i, i + 4).join(',')}`, `k=compare&c=${t20.slice(i, i + 3).join(',')}`);
+      const out = [];
+      for (const q of qs) {
+        const { text, land, cap, url } = window.PQMK.text(q), n = [...text.replace(land, '')].length + url;
+        if (!text.includes(land)) out.push(`${q}: the link is missing`);
+        if (n > cap) out.push(`${q}: ${n} > ${cap}: ${text}`);
+        if (/[「」『』【】→#]|——|……/.test(text)) out.push(`${q}: banned punctuation: ${text}`);
+        if (/[?？][:：]/.test(text)) out.push(`${q}: "?:" in ${text}`);
+      }
+      return out;
+    });
+    expect(bad).toEqual([]);
+  });
+
   test('/make/: the ready text keeps to the length and punctuation rules in every style', async ({ page, u, lang }) => {
     for (const q of ['k=overview&s=top20', 'k=overview&s=top20&g=fam', 'k=number&n=top20', 'k=number&n=expo-bitcoin', 'k=flash', 'k=gov', 'k=compare&c=bitcoin,ethereum,qrl,pearl', 'k=chain&c=pearl']) {
       await page.goto(u(`make/?${q}`));
@@ -83,8 +108,8 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
       const text = await page.locator('#mk-text').inputValue();
       const link = await page.locator('#mk-land').getAttribute('href');
       expect(text, `${q}: the link is in the text`).toContain(link);
-      // at most 120 characters in Chinese and 240 in English, the link not counted (X counts any link as 23)
-      expect([...text.replace(link, '')].length, `${q}: length`).toBeLessThanOrEqual(lang === 'zh' ? 120 : 240);
+      // at most 120 characters in Chinese and 240 in English, the link counted as 23 as X counts it
+      expect([...text.replace(link, '')].length + 23, `${q}: length`).toBeLessThanOrEqual(lang === 'zh' ? 120 : 240);
       expect(text, `${q}: no 「」『』【】, ——, …… or →, no hashtags`).not.toMatch(/[「」『』【】→#]|——|……/);
       // the link opens the page in the same language
       expect(link.includes('/post-quantum-blockchains/zh/'), `${q}: language of the link`).toBe(lang === 'zh');
@@ -128,7 +153,14 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     const dl = page.waitForEvent('download');
     await page.locator('#mk-dl').click();
     expect((await dl).suggestedFilename()).toMatch(/\.png$/);
-    await expect(page.locator('iframe[src$="/_/made/"]')).toHaveCount(1);
+    // 专页 12-10: every way out counts, by style and by how it left (/_/made/<style>/<kind>/), and each marker page exists
+    await expect(page.locator('iframe[src$="/_/made/chain/download/"]')).toHaveCount(1);
+    await page.locator('#mk-copy-t').click();
+    await expect(page.locator('iframe[src$="/_/made/chain/text/"]')).toHaveCount(1);
+    await page.evaluate(() => { const a = document.getElementById('mk-x'); a.removeAttribute('target'); a.addEventListener('click', (e) => e.preventDefault(), { once: true }); });
+    await page.locator('#mk-x').click();
+    await expect(page.locator('iframe[src$="/_/made/chain/x/"]')).toHaveCount(1);
+    for (const m of ['chain/download', 'chain/text', 'chain/x', 'page/link', 'flash/download']) expect((await page.request.get(`_/made/${m}/`)).status(), m).toBe(200);
   });
 
   test('A filter view has a page of its own at a real path, out of search engines, listing exactly its chains', async ({ page, u }) => {
