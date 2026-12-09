@@ -22,7 +22,7 @@ const wrapped = (sel) => [...document.querySelectorAll(sel)].filter((e) => e.off
 
 const overlaps = () => [...document.querySelectorAll('figure svg, .att-chart svg')].flatMap((svg) => {
   const id = svg.closest('[id]')?.id || '?';
-  const boxes = [...svg.querySelectorAll('text, circle[r="11"]')].filter((t) => !t.closest('.wm-c-svg') && !(t.tagName === 'text' && t.closest('a') && t.closest('a').querySelector('circle')))
+  const boxes = [...svg.querySelectorAll('text, circle[r="11"]')].filter((t) => !t.closest('.wm-c-svg, .wm-c') && !(t.tagName === 'text' && t.closest('a') && t.closest('a').querySelector('circle')))
     .map((t) => ({ t, r: t.getBoundingClientRect(), s: (t.textContent || '').trim() || 'flag' })).filter((b) => b.r.width > 0);
   const out = [];
   for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
@@ -97,7 +97,8 @@ test.describe('Chart watermark', () => {
         return { id: c.closest('[id]')?.id || c.className, ok: true, text: w.textContent, op: +cs.opacity, pe: cs.pointerEvents,
           above: w.tagName === 'g' ? (() => { const k = [...w.parentNode.children], i = k.indexOf(w); return k.slice(i + 1).every((x) => !x.querySelector?.('path') && x.tagName !== 'path') && k.some((x) => x.tagName === 'path'); })() : +cs.zIndex > 0,
           box: w.tagName === 'g' ? !!w.querySelector('rect') : cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || [...w.children].some((x) => getComputedStyle(x).backgroundColor !== 'rgba(0, 0, 0, 0)'),
-          mid: b.width === 0 || Math.abs((r.left + r.right) / 2 - (b.left + b.right) / 2) < b.width * 0.1 };
+          mid: b.width === 0 || Math.abs((r.left + r.right) / 2 - (b.left + b.right) / 2) < b.width * 0.1,
+          svg: [...w.querySelectorAll('*')].every((x) => !x.childElementCount ? x.closest('svg') || !x.textContent.trim() : true) && !!w.querySelector('text') };
       }));
       expect(charts.length, 'charts found').toBeGreaterThan(0);
       for (const c of charts) {
@@ -108,6 +109,8 @@ test.describe('Chart watermark', () => {
         expect(c.box, `${c.id} watermark has no fill box`).toBe(false);
         expect(c.pe, `${c.id} watermark takes no clicks`).toBe('none');
         expect(c.above, `${c.id} watermark is above the data`).toBe(true);
+        // decoration at 7% would fail the text contrast audit whenever nothing covers it (Lighthouse, 12-10): its words are SVG text
+        expect(c.svg, `${c.id} watermark words are SVG text, not HTML text`).toBe(true);
         expect(c.mid, `${c.id} watermark sits in the middle`).toBe(true);
       }
       await expect(page.locator('.wm, .svg-wm, .fig-f .crd')).toHaveCount(0);

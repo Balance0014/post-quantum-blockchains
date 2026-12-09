@@ -1536,7 +1536,9 @@ const shotURL = (n, ext) => `${D.base}v/${SH.v}/${n}${lang === "zh" ? "-zh" : ""
    (boss 11-29: "my X account's watermark", in the chart's empty middle). The same block is in the archived images, which are
    screenshots of these charts, and in the saved /attention/ chart. */
 const WM_H = "@balance0014", WM_U = "balance0014.github.io/post-quantum-blockchains";
-const WMC = () => `<div class="wm-c" aria-hidden="true"><b>${WM_H}</b><span>${WM_U}</span></div>`;
+// The watermark is drawn as SVG text, like the in-chart watermarks: it is decoration, so it stays out of the text contrast
+// audit (as HTML text at 7% it was only skipped while data happened to cover it, and failed Lighthouse when nothing did).
+const WMC = () => `<div class="wm-c" aria-hidden="true"><svg class="wm-s" focusable="false"><text class="wm-h" x="50%" y="50%">${WM_H}</text><text class="wm-u" x="50%" y="50%">${WM_U}</text></svg></div>`;
 /* the footer line of a chain-page block that people screenshot: page, author, data version, date checked and the ID that
    /verify/ opens (the chain's share card in this version's archive) */
 const crdLine = (c) => `<p class="crd mono">${esc(`${D.site_url.replace(/^https?:\/\//, "")}chains/${c.id}/`)} · @balance0014 · ${esc(L("crd_v")(D.release.data_version))} · ${esc(L("crd_chk")(c.reviewed))}${hasShot(`cards/${c.id}`) ? ` · ${esc(L("crd_id"))} <a href="${href("verify/")}">v${esc(SH.v)}-${esc(c.id)}</a>` : ""}</p>`;
