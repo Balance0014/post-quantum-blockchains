@@ -1,5 +1,5 @@
 {
- "about": "Rating history. 'method' lists every version of the rating rules (docs/stages.md) with the day it took effect and the chains it re-rated. 'first' is the day each chain got its first published stage (the default is the first version of the website, below); 'changes' lists every stage change since, with its reason and primary source. scripts/build_site.py checks that each chain's last change ends at its current stage, shows the table on each chain page and writes data/stage-history.csv.",
+ "about": "Stage history. 'method' lists every version of the stage rules (docs/stages.md) with the day it took effect and the chains it re-staged. 'first' is the day each chain got its first published stage (the default is the first version of the website, below); 'changes' lists every stage change since, with its reason and primary source. scripts/build_site.py checks that each chain's last change ends at its current stage, shows the table on each chain page and writes data/stage-history.csv.",
  "first_default": {
   "date": "2026-11-27",
   "version": "0.5.0"
