@@ -288,7 +288,7 @@ const UI = {
     cum_note: (n, k, y) => `${k} of the ${n} dated chains arrived in ${y}.`,
     cum_total: "chains", nd_note: (n) => `Not shown: no source for the start date (${n}).`,
     tap_open: "Tap again to open", copy_link: "Copy a link to this section", link_copied: "Link copied",
-    grp_more: (n) => `+${n} more`, show_all: (n) => `Show all ${n} chains`, show_less: "Show fewer", fs_open: "Filter", fs_h: "Filter the list", fs_done: (n) => `Show ${n} ${n === 1 ? "chain" : "chains"}`, fs_close: "Close filters", am_open: (n) => `Show all ${n} chains`, am_close: "Show the summary only", sub_h: "Chain missing?", sub_p: "Submit it with a primary source.", src_site: "This site's data (each entry links its primary source)", howc: "How the numbers are counted", theme_to_light: "Switch to light mode", theme_to_dark: "Switch to dark mode", cl_algo: "Matched by algorithm or label", cl_all: (n) => `Show all ${n} in the table`, dym: "Did you mean: ", ln_up: "upgrading", ln_nat: "native", see_native: "See the post-quantum native chains", list_more: (n) => `Show ${n} more`, list_less: "Show fewer",
+    grp_more: (n) => `+${n} more`, f_zero: "No chain is in this group yet.", f_zero_f: "No chain is left in this group with the other filters chosen.", show_all: (n) => `Show all ${n} chains`, show_less: "Show fewer", fs_open: "Filter", fs_h: "Filter the list", fs_done: (n) => `Show ${n} ${n === 1 ? "chain" : "chains"}`, fs_close: "Close filters", am_open: (n) => `Show all ${n} chains`, am_close: "Show the summary only", sub_h: "Chain missing?", sub_p: "Submit it with a primary source.", src_site: "This site's data (each entry links its primary source)", howc: "How the numbers are counted", theme_to_light: "Switch to light mode", theme_to_dark: "Switch to dark mode", cl_algo: "Matched by algorithm or label", cl_all: (n) => `Show all ${n} in the table`, dym: "Did you mean: ", ln_up: "upgrading", ln_nat: "native", see_native: "See the post-quantum native chains", list_more: (n) => `Show ${n} more`, list_less: "Show fewer",
     th_cov: "Availability", th_prog: "Latest milestone",
     prog_n90: (n) => `${n} recorded ${n === 1 ? "milestone" : "milestones"} in the last 90 days`, prog_none: "None recorded",
     ss: { std: "NIST standard", sel: "NIST-selected, not final", var: "Variant · no outside review", hash: "Stateful hash-based", nonstd: "Not a NIST or IETF standard", custom: "Custom scheme", none: "No post-quantum scheme" },
@@ -581,7 +581,7 @@ const UI = {
     cum_note: (n, k, y) => `有日期的 ${n} 条中，${k} 条是 ${y} 年上线的。`,
     cum_total: "条", nd_note: (n) => `未显示：日期暂无出处（${n}）。`,
     tap_open: "再点一次打开", copy_link: "复制本节链接", link_copied: "链接已复制",
-    grp_more: (n) => `另有 ${n} 条`, show_all: (n) => `显示全部 ${n} 条`, show_less: "收起", fs_open: "筛选", fs_h: "筛选列表", fs_done: (n) => `看这 ${n} 条`, fs_close: "关闭筛选", am_open: (n) => `展开全部 ${n} 条链`, am_close: "只看汇总", sub_h: "漏了哪条链？", sub_p: "附出处提交。", src_site: "本站数据（每条附原始出处）", howc: "数字怎么算的", theme_to_light: "切换到浅色模式", theme_to_dark: "切换到深色模式", cl_algo: "按算法或标签匹配到的链", cl_all: (n) => `在表格里看全部 ${n} 条`, dym: "你要找的是不是：", ln_up: "升级中", ln_nat: "原生", see_native: "看原生抗量子链", list_more: (n) => `展开其余 ${n} 条`, list_less: "收起",
+    grp_more: (n) => `另有 ${n} 条`, f_zero: "目前没有链属于这一项。", f_zero_f: "在已选的其他筛选条件下，这一项没有链。", show_all: (n) => `显示全部 ${n} 条`, show_less: "收起", fs_open: "筛选", fs_h: "筛选列表", fs_done: (n) => `看这 ${n} 条`, fs_close: "关闭筛选", am_open: (n) => `展开全部 ${n} 条链`, am_close: "只看汇总", sub_h: "漏了哪条链？", sub_p: "附出处提交。", src_site: "本站数据（每条附原始出处）", howc: "数字怎么算的", theme_to_light: "切换到浅色模式", theme_to_dark: "切换到深色模式", cl_algo: "按算法或标签匹配到的链", cl_all: (n) => `在表格里看全部 ${n} 条`, dym: "你要找的是不是：", ln_up: "升级中", ln_nat: "原生", see_native: "看原生抗量子链", list_more: (n) => `展开其余 ${n} 条`, list_less: "收起",
     th_cov: "可用范围", th_prog: "最新里程碑",
     prog_n90: (n) => `近 90 天已录入的里程碑 ${n} 条`, prog_none: "暂无抗量子里程碑记录。",
     ss: { std: "NIST 标准", sel: "NIST 已选定，尚非正式标准", var: "变体 · 未经外部评估", hash: "有状态哈希签名", nonstd: "非 NIST/IETF 标准", custom: "自研方案", none: "尚无抗量子方案" },
@@ -1415,9 +1415,11 @@ function tableBody() {
 /* filter rows; each button shows how many chains it would list, and its definition on hover */
 const LAB = { cat: "cat_label", cons: "cons_label", issue: "issue_label", burn: "burn_label", scope: "scope_label", stage: "stage_label", design: "design_label", ss: "ss_label", cov: "cov_label", fam: "fam_label", mig: "mig_label", audit: "audit_label", netw: "netw_label", net: "net_label2", view: "view_label", q: "search_label" };
 const fLabel = (k, v) => k === "q" ? `“${v}”` : F[k].lab(v);
+/* 欠账总表 §6.8: an option with no chain keeps its definition and says why it is empty */
+const zTip = (tip, zero) => [tip, zero ? L(nOn() ? "f_zero_f" : "f_zero") : ""].filter(Boolean).join("\n");
 function fbtn(k, v, inner, tip) {
   const n = countWith(k, v), on = state[k] === v;
-  return `<button type="button" class="fbtn" data-k="${k}" data-v="${v == null ? "" : v}" aria-pressed="${on}"${!on && !n ? " disabled" : ""}${tip ? ` data-tip="${esc(tip)}"` : ""}>${inner}<span class="n">${n}</span></button>`;
+  return `<button type="button" class="fbtn" data-k="${k}" data-v="${v == null ? "" : v}" aria-pressed="${on}"${!on && !n ? ' aria-disabled="true"' : ""}${tip ? ` data-tip0="${esc(tip)}"` : ""}${tip || (!on && !n) ? ` data-tip="${esc(zTip(tip, !on && !n))}"` : ""}>${inner}<span class="n">${n}</span></button>`;
 }
 function frow(k) {
   const f = F[k];
@@ -1884,7 +1886,9 @@ function renderTable(write) {
     const n = countWith(k, v), on = state[k] === v;
     b.querySelector(".n").textContent = n;
     b.setAttribute("aria-pressed", String(on));
-    b.disabled = !on && n === 0;
+    /* 欠账总表 §6.8: an option with no chain stays tappable (greyed); a tap says why instead of doing nothing */
+    b.setAttribute("aria-disabled", String(!on && n === 0));
+    const t = zTip(b.dataset.tip0 || "", !on && n === 0); if (t) b.dataset.tip = t; else delete b.dataset.tip;
   });
   document.querySelectorAll(".fsel[data-k]").forEach((sl) => { const k = sl.dataset.k; sl.value = state[k] == null ? "" : state[k];
     sl.querySelectorAll("option[value]:not([value=''])").forEach((o) => { const n = countWith(k, o.value); o.textContent = `${F[k].lab(o.value)}${NPAR(n)}`; o.disabled = state[k] !== o.value && !n; }); });
@@ -2197,6 +2201,7 @@ function renderHome() {
   app.addEventListener("change", (e) => { const sl = e.target.closest(".fsel[data-k]"); if (sl) { state[sl.dataset.k] = sl.value || null; renderTable(true); } });
   app.addEventListener("click", (e) => {
     const f = e.target.closest(".fbtn[data-k], .etag[data-k]");
+    if (f && f.getAttribute("aria-disabled") === "true") { pin(f, true); return; }
     if (f) { const k = f.dataset.k, v = f.dataset.v === "" ? null : (k === "stage" ? +f.dataset.v : f.dataset.v); state[k] = state[k] === v ? null : v; renderTable(true); return; }
     const u = e.target.closest("[data-unset]");
     if (u) { const k = u.dataset.unset; if (k === "q") { state.q = ""; q.value = ""; } else state[k] = null; renderTable(true); q.focus(); return; }

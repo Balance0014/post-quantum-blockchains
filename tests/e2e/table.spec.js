@@ -136,13 +136,13 @@ test.describe('Chains table: filters', () => {
     const chip = (k, v) => page.locator(`#fsheet .fbtn[data-k="${k}"][data-v="${v}"]`);
     for (const [k, v] of chips) {
       const n = +(await chip(k, v).locator('.n').textContent());
-      if (await chip(k, v).isDisabled()) { if (n !== 0) bad.push(`${k}=${v} disabled with ${n}`); continue; }
+      if (await chip(k, v).getAttribute('aria-disabled') === 'true') { if (n !== 0) bad.push(`${k}=${v} greyed with ${n}`); continue; }
       await chip(k, v).click();
       if (await shown(page) !== n) bad.push(`${k}=${v}: chip says ${n}, table shows ${await shown(page)}`);
       if (PRED[k]) { const want = await matchIds(page, { [k]: v }); if (want.length !== n) bad.push(`${k}=${v}: data has ${want.length}, chip says ${n}`); }
       if (k === 'stage' && RAW.filter((c) => c.stage === +v).length !== n) bad.push(`stage=${v}: data/chains.json has ${RAW.filter((c) => c.stage === +v).length}, chip says ${n}`);
       // one other filter: the first option of another group that still has chains
-      const other = await page.locator(`#fsheet .fbtn[data-k]:not([data-k="${k}"]):not([data-v=""]):not([disabled])`).evaluateAll((b) => b.map((x) => [x.dataset.k, x.dataset.v, +x.querySelector('.n').textContent]).find((x) => x[2] > 0));
+      const other = await page.locator(`#fsheet .fbtn[data-k]:not([data-k="${k}"]):not([data-v=""]):not([aria-disabled="true"])`).evaluateAll((b) => b.map((x) => [x.dataset.k, x.dataset.v, +x.querySelector('.n').textContent]).find((x) => x[2] > 0));
       if (other) {
         await chip(other[0], other[1]).click();
         if (await shown(page) !== other[2]) bad.push(`${k}=${v} + ${other[0]}=${other[1]}: chip said ${other[2]}, table shows ${await shown(page)}`);
@@ -163,6 +163,22 @@ test.describe('Chains table: filters', () => {
       }
     }
     expect(bad).toEqual([]);
+  });
+
+  // 欠账总表 §6.8: an option with no chain is greyed but still answers a tap: the table stays as it is and a note says why
+  test('An option with no chain says so when tapped, and changes nothing', async ({ page, u, lang }) => {
+    await go(page, u);
+    if (await page.locator('#fopen').isVisible()) { await page.locator('#fopen').click(); await expect(page.locator('#fsheet')).toHaveClass(/open/); await page.waitForTimeout(400); } // the sheet slides in
+    await page.locator('#fsheet details.moref').evaluate((d) => { d.open = true; });
+    const z = page.locator('#fsheet .fbtn[aria-disabled="true"]').first();
+    test.skip(!(await z.count()), 'every option has chains today');
+    await expect(z.locator('.n')).toHaveText('0');
+    await z.evaluate((b) => b.scrollIntoView({ block: 'center' }));
+    await z.click({ force: true }); // Playwright waits on aria-disabled; a reader can tap it
+    await expect(page.locator('#pop')).toBeVisible();
+    await expect(page.locator('#pop')).toContainText(lang === 'zh' ? '目前没有链属于这一项' : 'No chain is in this group yet');
+    expect(await shown(page)).toBe(TOTAL);
+    await expect(z).toHaveAttribute('aria-pressed', 'false');
   });
 
   // 12-03: consensus is a row of options like Category and Stage — All, the common kinds by count, then Other (the rarer kinds,

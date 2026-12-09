@@ -129,8 +129,8 @@ kbd{font:500 11px/1 var(--f-mono);border:1px solid var(--line-2);border-bottom-w
 .fbtn .n,.am-f b{font:500 11px/1.5 var(--f-mono);color:var(--ink-3);background:var(--sunk);border-radius:var(--r-full);padding:0 6px;min-width:20px;text-align:center}
 .fbtn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
 .fbtn[aria-pressed="true"] .n{color:var(--accent-ink);background:var(--surface)}
-.fbtn[disabled]{opacity:.45;cursor:not-allowed}
-.fbtn[disabled]:hover{border-color:var(--line-2);color:var(--ink-2)}
+.fbtn[disabled],.fbtn[aria-disabled=true]{opacity:.45;cursor:help}
+.fbtn[disabled]:hover,.fbtn[aria-disabled=true]:hover{border-color:var(--line-2);color:var(--ink-2)}
 /* card */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-1)}
 .card-h{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-2) var(--sp-4);flex-wrap:wrap;padding:var(--sp-4) var(--sp-5) 0}
