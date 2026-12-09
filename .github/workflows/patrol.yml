@@ -2,12 +2,14 @@ name: Daily patrol
 # Every day 04:30 UTC (done before 06:00 UTC, boss 12-03). Two kinds of output (0.7.4, 12-09):
 # - Mechanical data goes straight to main and the site is rebuilt, with no one waiting: each chain's newest block (height,
 #   block time, when it was read), latest release (the one GitHub marks "Latest"; names with pre / alpha / beta / rc never
-#   count), commits in 90 days (scripts/patrol.py), and the market-cap ranks (scripts/rank.py, every day). scripts/validate.py
+#   count), commits in 90 days (scripts/patrol.py), and the market-cap ranks (scripts/rank.py, every day; a coin new to the
+#   top 200 is listed for a person and may stay unclassified for 7 days before validate.py fails). scripts/validate.py
 #   runs first; if it fails nothing is committed and an issue says why.
 # - Anything a person must judge goes into ONE issue for the day, never onto the site: a watched proposal that changed, a new
 #   release, a network status change, a chain entering or leaving the market-cap top 200 or a new coin to classify, a
 #   broken source link (scripts/check_links.py; links to X are never requested), and candidates for the official timeline
-#   (scripts/official_watch.py). The patrol never changes a stage or the timeline.
+#   (scripts/official_watch.py). The patrol never changes a stage or the timeline. Only the newest of these issues stays
+#   open: opening one closes the earlier ones with a pointer to it.
 # On the first Monday of a month it also opens the re-check issue for the monthly review of every row.
 # Every day at 02:30 UTC a separate job (pr-status) compares the state of each GitHub pull request linked from a chain
 # milestone (open, draft, merged, closed) with the status text on the site (scripts/pr_drift.py) and opens, or updates,
@@ -39,7 +41,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 -B scripts/patrol.py --no-changes-file --report "$RUNNER_TEMP/report.md"
-      - name: Refresh the market-cap ranks (kept as they were if a new top-200 coin needs a person to classify it)
+      - name: Refresh the market-cap ranks (every day; a new top-200 coin waits up to 7 days for a person to classify it)
         continue-on-error: true
         run: python3 -B scripts/rank.py --daily "$RUNNER_TEMP/rank.md"
       - name: Look for new official post-quantum documents (candidates for review only; the website does not read them)
@@ -118,7 +120,17 @@ jobs:
           # the list of chains not marked running repeats every day, so on its own it opens no issue
           if [ "$judge" = 0 ]; then echo "Nothing to check today."; exit 0; fi
           { echo ""; echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; } >> "$body"
-          gh issue create --title "Patrol $(date -u +%F): for a person to check" --body-file "$body"
+          # keep one of these open: the new issue replaces the earlier ones, which are closed with a pointer to it
+          old="$(gh issue list --state open --search 'in:title "for a person to check"' --json number,title --jq '.[] | select(.title | test("^Patrol [0-9-]+: for a person to check$")) | .number')"
+          if [ -n "$old" ]; then
+            { echo ""; echo "Replaces $(for n in $old; do printf '#%s ' "$n"; done)(closed). Problems that are still there, such as a broken link or an unclassified coin, are listed again above; a one-day change listed only in an earlier issue is not, so read those before acting on this one."; } >> "$body"
+          fi
+          url="$(gh issue create --title "Patrol $(date -u +%F): for a person to check" --body-file "$body")"
+          new="${url##*/}"
+          for n in $old; do
+            [ "$n" = "$new" ] && continue
+            gh issue close "$n" --comment "Superseded by #$new." || true
+          done
       - name: Open the monthly re-check issue
         if: github.event_name == 'schedule'
         env:

@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 from export import outputs
 from bitcoin_capacity import serialized as capacity_output
 import patrol
-from rank import TOP_N
+from rank import TOP_N, PENDING_DAYS, overdue
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -563,8 +563,10 @@ def validate_chains():
     # is either tracked or left out with a reason
     market=json.loads((ROOT/'data/market_cap.json').read_text(encoding='utf-8'))
     require(market.get('top')==TOP_N and len(market['coins'])==TOP_N,f'data/market_cap.json must list the top {TOP_N} (TOP_N in scripts/rank.py); run scripts/rank.py')
-    loose=[f"#{x['rank']} {x['id']}" for x in market['coins'] if x['id'] not in set(gecko)|set(left)]
-    require(not loose,f'top-{TOP_N} coins neither tracked nor in not_listed: {", ".join(loose)}')
+    # a coin new to the top N may wait PENDING_DAYS for a person to classify it (rank.py records the day in "pending")
+    loose=[x for x in market['coins'] if x['id'] not in set(gecko)|set(left)]
+    late=[f"#{x['rank']} {x['id']}" for x in overdue(market,loose,datetime.now(timezone.utc).strftime('%Y-%m-%d'))]
+    require(not late,f'top-{TOP_N} coins neither tracked nor in not_listed for more than {PENDING_DAYS} days: {", ".join(late)}')
     net_path=ROOT/'data/network.json'
     if net_path.exists():
         net=json.loads(net_path.read_text(encoding='utf-8'))
