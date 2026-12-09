@@ -6746,8 +6746,8 @@
     "zh": "外部团队写的 CIP-0206 已并入提案库（Proposed），尚无实现。"
    },
    "algo": {
-    "en": "ML-DSA, SLH-DSA (open proposal CIP-0206; not merged)",
-    "zh": "ML-DSA、SLH-DSA（CIP-0206 提案未合并）"
+    "en": "ML-DSA, SLH-DSA (CIP-0206, merged as Proposed; no implementation yet)",
+    "zh": "ML-DSA、SLH-DSA（CIP-0206 已合并，状态 Proposed，尚无实现）"
    },
    "algo_chips": [
     "fips204",
@@ -6762,8 +6762,8 @@
     "zh": "协议层没有：交易签名用的是 Ed25519。"
    },
    "note": {
-    "en": "Post-quantum work so far is research and problem statements; IOG gives no dates and says its timelines are not final.",
-    "zh": "目前的抗量子工作还停留在研究和问题陈述阶段，IOG 没有给出日期，并说明时间表未定。"
+    "en": "Whether CIP-0206 gets an implementation; IOG gives no dates and says its timelines are not final.",
+    "zh": "CIP-0206 有没有人实现；IOG 没有给出日期，并说明时间表未定。"
    },
    "four": {
     "today": {
@@ -6771,16 +6771,16 @@
      "zh": "协议层没有：交易签名用的是 Ed25519。"
     },
     "watch": {
-     "en": "Post-quantum work so far is research and problem statements; IOG gives no dates and says its timelines are not final.",
-     "zh": "目前的抗量子工作还停留在研究和问题陈述阶段，IOG 没有给出日期，并说明时间表未定。"
+     "en": "Whether CIP-0206 gets an implementation; IOG gives no dates and says its timelines are not final.",
+     "zh": "CIP-0206 有没有人实现；IOG 没有给出日期，并说明时间表未定。"
     },
     "can": {
      "en": "No post-quantum option exists on Cardano today.",
      "zh": "目前 Cardano 上没有抗量子选项。"
     },
     "next": {
-     "en": "CIP-0206 (ML-DSA and SLH-DSA builtins, in 'Last Check') or CIP-0197 being merged would mean stage 2.",
-     "zh": "CIP-0206（ML-DSA 和 SLH-DSA 内置函数，处于「Last Check」阶段）或 CIP-0197 合并，即到阶段 2。"
+     "en": "CIP-0206 running on a public testnet would mean stage 3.",
+     "zh": "CIP-0206 在公开测试网上运行，即到阶段 3。"
     }
    },
    "latest_step": {

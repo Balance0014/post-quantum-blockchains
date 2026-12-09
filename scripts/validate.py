@@ -611,6 +611,33 @@ def corrections_errors(chains,root=ROOT):
     return out
 
 
+# 0.7.4 (12-09): Cardano moved to stage 2 while its "next step", its holder signal and the edge-cases heading still said
+# "would mean stage 2" and "-> stage 1". A stage change must carry the text that names a stage with it.
+NEXT_STAGE=re.compile(r'(?:would mean|means|to reach|reaches) stage (\d)|即到阶段 ?(\d)|才(?:能)?(?:升到|到)阶段 ?(\d)|升到阶段 ?(\d)')
+HEAD_STAGE=re.compile(r'(?:→|->)\s*(?:stage|阶段) ?(\d)')
+def stage_text_errors(chains,holders,edge):
+    """Text that names a stage still to come must name one above the chain's stage now, and an edge case about a chain
+    (section id = chain id) must show the chain's stage now in its heading."""
+    out=[]; st={c['id']:c['stage'] for c in chains}
+    def ahead(cid,where,obj):
+        for t in json_strings(obj):
+            for m in NEXT_STAGE.finditer(t):
+                n=int(next(g for g in m.groups() if g))
+                if n<=st[cid]:
+                    out.append(f"{where}: says \"{m.group(0)}\" but {cid} is at stage {st[cid]} now: {t[:90]}")
+    for c in chains:
+        ahead(c['id'],f"chains.json {c['id']} four.next",(c.get('four') or {}).get('next'))
+    for cid,h in holders.items():
+        if cid in st: ahead(cid,f"holders.json {cid} signal",(h or {}).get('signal'))
+    for sec in edge.get('sections',[]):
+        if sec.get('id') in st:
+            for t in json_strings(sec.get('h')):
+                for m in HEAD_STAGE.finditer(t):
+                    if int(m.group(1))!=st[sec['id']]:
+                        out.append(f"pages/edge-cases.json {sec['id']}: heading says stage {m.group(1)}; the chain is at stage {st[sec['id']]}: {t}")
+    return out
+
+
 def notes_errors(root=ROOT, site=None):
     """What breaks the /notes/ withdrawal: note files in data/notes/ or a text page using the slug, in the source; and, in a
     built site (when given), any page under notes/ or zh/notes/ that is not one of the four redirect pages, a redirect page
@@ -757,6 +784,8 @@ def validate():
     require(not bad,'Wording (0.7.3):\n'+'\n'.join('  '+x for x in bad[:60]))
     bad=notes_errors()
     require(not bad,'/notes/ is withdrawn:\n'+'\n'.join('  '+x for x in bad))
+    bad=stage_text_errors(read('chains.json')['chains'],read('holders.json'),read('pages/edge-cases.json'))
+    require(not bad,'Text naming a stage is out of step with the stage (0.7.4):\n'+'\n'.join('  '+x for x in bad))
     print(f"OK: {len(projects)} projects, {len(parameters)} size references, {len(sources)} sources, generated charts, tables and README summaries")
 
 DESC_META=re.compile(r'<meta (?:name|property)="(?:description|og:description|twitter:description)" content="([^"]*)"')

@@ -482,12 +482,12 @@
    "zh": "协议层没有：Cardano 交易签名用的是 Ed25519。"
   },
   "signal": {
-   "en": "CIP-0206 (ML-DSA and SLH-DSA builtins, in Last Check) or CIP-0197 being merged, which would mean stage 2.",
-   "zh": "CIP-0206（ML-DSA 和 SLH-DSA 内置函数，处于 Last Check 阶段）或 CIP-0197 合并，即到阶段 2。"
+   "en": "CIP-0206 running on a public testnet would mean stage 3.",
+   "zh": "CIP-0206 在公开测试网上运行，即到阶段 3。"
   },
   "action": {
-   "en": "There is no post-quantum step to take now; the work so far is research and problem statements, and IOG gives no dates.",
-   "zh": "现在没有需要采取的抗量子步骤；目前的工作还是研究和问题陈述，IOG 没有给出日期。"
+   "en": "There is no post-quantum step to take now: CIP-0206 is merged but has no implementation yet, and IOG gives no dates.",
+   "zh": "现在没有需要采取的抗量子步骤：CIP-0206 已合并但尚无实现，IOG 没有给出日期。"
   }
  },
  "near": {
