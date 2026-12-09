@@ -1280,7 +1280,7 @@
    "zh": "钱包默认用 RSA 签名，也支持 ECDSA（secp256k1）密钥。"
   },
   "signal": {
-   "en": "Watch for a Arweave proposal or release that mentions post-quantum signatures.",
+   "en": "Watch for an Arweave proposal or release that mentions post-quantum signatures.",
    "zh": "关注 Arweave 提到抗量子签名的提案或新版本。"
   },
   "action": {
@@ -1294,7 +1294,7 @@
    "zh": "Cosmos 式账户，用传统的 secp256k1 签名。"
   },
   "signal": {
-   "en": "Watch for a Akash Network proposal or release that mentions post-quantum signatures.",
+   "en": "Watch for an Akash Network proposal or release that mentions post-quantum signatures.",
    "zh": "关注 Akash Network 提到抗量子签名的提案或新版本。"
   },
   "action": {

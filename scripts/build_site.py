@@ -491,8 +491,10 @@ class Links(HTMLParser):
                 self.links.append(a[k])
 
 
-def broken_internal_links(out, base):
-    """Every link inside the site (pages, assets, anchors, language switch) must reach a file and, with #, an id."""
+def broken_internal_links(out, base, pending=frozenset()):
+    """Every link inside the site (pages, assets, anchors, language switch) must reach a file and, with #, an id.
+    `pending`: images scripts/og_cards.py draws after the build (link-preview cards, the news moment's ready images); it
+    checks that each one is then there."""
     pages = {}
     for f in out.rglob('*.html'):
         p = Links()
@@ -516,7 +518,7 @@ def broken_internal_links(out, base):
             else:
                 errors.append(f'{f.relative_to(out)}: link outside the site base: {link}')
                 continue
-            if not dest.exists():
+            if not dest.exists() and str(dest.relative_to(out)) not in pending:
                 errors.append(f'{f.relative_to(out)}: broken link {link}')
             elif frag and dest.suffix == '.html' and frag not in pages[dest].ids:
                 errors.append(f'{f.relative_to(out)}: missing anchor {link}')
@@ -2185,6 +2187,10 @@ def main():
     stage90 = sorted(({'id': v['id'], 'from': h['from'], 'to': h['to'], 'date': h['date'], 'url': h.get('url')} for v in views
                       for h in v['history'] if h.get('from') is not None and lo90 < h['date'] <= release['date']), key=lambda x: (x['date'], x['id']), reverse=True)
     asof = data_as_of(views, checked)
+    # 0.7.5 news moment (requirement §8): stage changes of the last 90 days and new milestones of the last 7, for the image
+    # maker; the ones of the last 7 days ("fresh") get ready images at deploy and an entry on /changes/ and the chain page
+    flash = S.flash_items(views, release['date'], recent)
+    gov = S.gov_rows(load(DEADLINES, None))
     # One example chain per stage for the stage table: the highest-ranked coin at that stage, else the first listed.
     examples = []
     for s in range(6):
@@ -2237,10 +2243,10 @@ def main():
         # 0.7.5 sharing: the image maker, comparisons, filtered views and the corrections page. Their titles are their own
         # headings, read from the rendered page (below); each has its own link-preview card (og_jobs)
         hv = {v['id']: home_view(v, lang) for v in views}
-        cv = {v['id']: dict(hv[v['id']], card=S.card_of(v, lang, asof)) for v in views}
+        cv = {v['id']: dict(hv[v['id']], card=S.card_of(v, lang, asof), listed=v.get('listed')) for v in views}  # listed: the image's "Newly listed" tag
         if vindex is None:  # which filter values have chains: app.js's own filters decide (viewIndex), run once
             vindex = prerender([dict(home, page='views')])[0]['views']
-        pages.append((lang, 'make/', dict(common, page='make', chains=list(cv.values())), '', '', None))
+        pages.append((lang, 'make/', dict(common, page='make', chains=list(cv.values()), flash=flash, gov=gov), '', '', None))
         pages.append((lang, 'compare/', dict(common, page='compare', chains=list(cv.values())), '', '', None))
         for a, b in itertools.combinations([v['id'] for v in S.top20(views)], 2):
             pages.append((lang, f'compare/{a}-vs-{b}/', dict(common, page='compare', chains=[cv[a], cv[b]], pick=[a, b]), '', '', None))
@@ -2254,7 +2260,7 @@ def main():
             sp = ' ' if nm[-1].isascii() else ''
             page_u, badge_u, card_u, short_u = embed_urls(v, base)
             # the description and the structured data are cut from the rendered page (chain_card), after prerendering
-            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], nav=nav, corr=corr.get(v['id']), embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u, 'w': embed_widths(v['stage'])}),
+            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], nav=nav, corr=corr.get(v['id']), flash=next((f for f in flash if f['id'] == v['id'] and f['fresh']), None), embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u, 'w': embed_widths(v['stage'])}),
                           t['chain_title'].format(name=nm, sp=sp), '', None))
         pages.append((lang, 'method/', dict(common, page='method', chains=[], left_out=left_out, head=head, methods=method_versions), t['method_title'], '', None))
         pages.append((lang, 'about/', dict(common, page='about', chains=[]), t['about_title'], t['about_desc'], None))
@@ -2312,7 +2318,7 @@ def main():
                       t['x_title'], '', None))
         # /changes/ always exists (with its RSS feed) and is always "Latest milestones" (12-03); each issue, a patrol's or a
         # release's corrections, is listed below with its own page, so a new patrol issue never replaces the milestones
-        pages.append((lang, 'changes/', dict(common, page='changes', chains=[], changes=changes, names=names, origin=ORIGIN, rel=rel, recent=recent, stage90=stage90,
+        pages.append((lang, 'changes/', dict(common, page='changes', chains=[], changes=changes, names=names, origin=ORIGIN, rel=rel, recent=recent, stage90=stage90, flash=[f for f in flash if f['fresh']],
                                              feed=path_for(lang, 'changes/') + 'feed.xml'),
                       t['changes_title'], t['changes_desc'], None))
         # every issue also has its own address (/changes/<file name>/), so an old issue stays findable; the feed links there.
@@ -2427,6 +2433,10 @@ def main():
                            + json.dumps([p[2]['chains'] for p in pages if p[2]['page'] == 'make'], ensure_ascii=False, sort_keys=True).encode('utf-8')).hexdigest()[:10]
     for j in og_jobs:
         j['file'] = f"og/{og_fp}/{j['lang']}/{S.og_rel(j['rel'])}"
+    # the news moment's ready images (requirement §8): each fresh stage change or milestone, both languages, X and Telegram
+    # sizes, at a fixed address (flash/<lang>/<chain>-<date>-<size>.png) that /changes/ and the chain page link to
+    og_jobs += [{'lang': lang, 'rel': f"flash/{f['slug']}-{z}/", 'job': {'kind': 'flash', 'e': f['slug'], 'size': z},
+                 'file': f"flash/{lang}/{f['slug']}-{z}.png"} for f in flash if f['fresh'] for lang in ('en', 'zh') for z in ('x', 'tg')]
     og_files = {j['file'] for j in og_jobs}
     (out / 'og').mkdir(exist_ok=True)
     (out / 'og' / 'jobs.json').write_text(json.dumps({'fp': og_fp, 'jobs': og_jobs}, ensure_ascii=False), encoding='utf-8')
@@ -2557,7 +2567,7 @@ def main():
         dest.write_text('<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>.</title></head><body>'
                         + (CF_BEACON if args.analytics else '') + '</body></html>\n', encoding='utf-8')
     write_checksums(out)
-    link_errors = broken_internal_links(out, base)
+    link_errors = broken_internal_links(out, base, og_files)
     if link_errors:
         sys.exit(f'{len(link_errors)} broken internal link(s):\n' + '\n'.join(sorted(set(link_errors))[:50]))
     if zh_errors:

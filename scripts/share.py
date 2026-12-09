@@ -48,6 +48,53 @@ def card_of(v, lang, asof):
     }
 
 
+def flash_items(views, upto, recent, days=90, fresh_days=7):
+    """The news moment (requirement §8): stage changes of the last `days` days (the image maker offers them all), and the
+    chains' new milestones of the last `fresh_days`. An item dated within `fresh_days` of the data date is "fresh": the
+    deploy draws its ready images (og_cards.py) and /changes/ and the chain page show them; only a chain's newest item is
+    fresh. One item per chain and day: a stage change wins over a milestone of the same day. Newest first."""
+    lo = (date.fromisoformat(upto) - timedelta(days=days)).isoformat()
+    lo7 = (date.fromisoformat(upto) - timedelta(days=fresh_days)).isoformat()
+    out, seen = [], set()
+    for v in views:
+        for h in v.get('history') or []:
+            if h.get('from') is not None and lo < h['date'] <= upto:
+                out.append({'id': v['id'], 'date': h['date'], 'kind': 'stage', 'from': h['from'], 'to': h['to'],
+                            'en': h.get('en'), 'zh': h.get('zh'), 'url': h.get('url')})
+                seen.add((v['id'], h['date']))
+    for e in recent:
+        if not e.get('np') and lo7 < e['date'] <= upto and (e['id'], e['date']) not in seen:
+            out.append({'id': e['id'], 'date': e['date'], 'kind': 'event', 'type': e['type'], 'en': e['en'], 'zh': e.get('zh'), 'url': e.get('url')})
+            seen.add((e['id'], e['date']))
+    out.sort(key=lambda x: (x['date'], x['kind'] == 'stage', x['id']), reverse=True)
+    first = set()
+    for x in out:
+        x['slug'] = f"{x['id']}-{x['date']}"
+        # one fresh item per chain, its newest: two posts in a week about one chain are usually the same news (Cardano's
+        # CIP merged on 8 Dec, its stage moved on 9 Dec)
+        x['fresh'] = lo7 < x['date'] <= upto and x['id'] not in first
+        first.add(x['id']) if x['fresh'] else None
+    # a milestone is offered only as fresh news; a stage change stays in the image maker for the whole period
+    return [x for x in out if x['fresh'] or x['kind'] == 'stage']
+
+
+# short names for the government timeline image (one line each at legible size); the page keeps the full names
+GOV_SHORT = {'us-nist': ('US · NIST', '美国 · NIST'), 'us-nsa': ('US · NSA', '美国 · NSA'), 'eu': ('EU', '欧盟'), 'uk': ('UK', '英国'),
+             'canada': ('Canada', '加拿大'), 'germany': ('Germany + 17 EU', '德国 + 17 国'), 'australia': ('Australia', '澳大利亚')}
+
+
+def gov_rows(F):
+    """The government timeline image (requirement §2, style 5): each country or region's own dated steps for its own systems,
+    only the quotes checked word for word (verified). Facts about government systems, never deadlines for chains."""
+    rows = []
+    for j in (F or {}).get('jurisdictions', []):
+        ms = [{'year': m['year'], 'kind': m['kind'], 'body': m['body']} for m in j['milestones'] if m.get('verified')]
+        if ms:
+            en, zh = GOV_SHORT.get(j['id'], (j['name_en'], j['name_zh']))
+            rows.append({'id': j['id'], 'name': {'en': en, 'zh': zh}, 'ms': sorted(ms, key=lambda m: m['year'])})
+    return rows
+
+
 def top20(views):
     return sorted((v for v in views if v['rank'] is not None), key=lambda v: v['rank'])[:20]
 

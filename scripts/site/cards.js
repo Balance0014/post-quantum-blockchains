@@ -1,15 +1,20 @@
 /* Post-Quantum Blockchains · the image maker (0.7.5). Draws every share image on a canvas from the page's own data:
    the link-preview card of each page, chain, filtered view and comparison (1200 x 630, drawn once per deploy by
-   scripts/og_cards.py in headless Chrome), and the images a reader makes on /make/ (X portrait 1080 x 1350, Telegram
-   square 1080 x 1080). One drawer for both, so a preview card and a made image always say what the site says.
+   scripts/og_cards.py in headless Chrome), the news moment's ready images, and the images a reader makes on /make/
+   (X landscape 1200 x 675, Telegram square 1080 x 1080). One drawer for all, so an image always says what the site says.
+
+   Six styles (requirement 0.7.5 §2, 专页 12-10), each a template over the same data: chain (one chain), number (one
+   counted or published figure), flash (a stage change or new milestone), compare (2-4 chains), gov (the governments'
+   dates for their own systems) and overview (chains grouped by stage, signature family, use today or native/upgrading).
+   meta(job) gives each image's top line, hook and address, which the text to post with it reuses word for word.
 
    Loaded only on /make/ (app.js adds it when the page opens), never on other pages. It uses app.js's own words and
-   helpers (L, T, name, stageName, ssText, fmtDate, host), so a line on an image is the line on the page.
+   helpers (L, T, name, stageName, FACT, NUMS, fmtDate, host), so a line on an image is the line on the page.
    Neutral by rule: only our stages 0-5 and their names; inside a stage, chains go by market cap (stated on the image);
-   no scores, stars, "best" or advice. */
+   no scores, stars, "best" or advice. Government dates are facts about government systems, never deadlines for chains. */
 "use strict";
 (function () {
-  const SIZES = { og: [1200, 630], x: [1080, 1350], tg: [1080, 1080] };
+  const SIZES = { og: [1200, 630], x: [1200, 675], tg: [1080, 1080] };
   const C = { bg: "#0f0e18", panel: "#17161f", line: "#292934", ink: "#eeeef5", ink2: "#bdbccc", ink3: "#9796a6", acc: "#b0a8fc", acc2: "#c3bdff",
     yes: "#7fd6a4", no: "#f0a58c", mid: "#e6c87a" };
   const SBG = ["#3d4045", "#535075", "#6b61a9", "#8f84dd", "#b4adf4", "#dcd9fe"], SFG = ["#eeecf6", "#eeecf6", "#eeecf6", "#0f0e18", "#0f0e18", "#0f0e18"];
@@ -20,65 +25,79 @@
   /* the words that are the image's own (labels, hooks); every fact comes from the chain's record as the page shows it */
   const W = {
     en: {
-      brand: "POST-QUANTUM BLOCKCHAINS", checked: (d) => `Checked ${d}`, ver: (v) => `data v${v}`, by: (n) => `made by ${n}`, lic: "CC BY 4.0",
-      src: "Source: Post-Quantum Blockchains", fix: "Missing or misplaced? Send the source:", order: "Inside a stage: by market cap",
-      every: "Every line links to its source on the chain page", page: "Chain page",
-      s01: "Stage", s02: "Can holders use it today?", s03: "Signature scheme and standard", s04: "Still exposed", s05: "Next to watch", s06: "Government deadline",
-      up: "moved up a stage in the last 30 days", none_row: "none",
-      top20: (k, names, me) => `Among the 20 largest chains by market cap, ${k} can use post-quantum signatures today${names ? ` (${names})` : ""}${me}`,
-      top20_me: (n, yes) => ` · ${n}: ${yes ? "yes" : "no"}`,
+      new_b: "Newly listed", brand: "POST-QUANTUM BLOCKCHAINS", checked: (d) => `Checked ${d}`, ver: (v) => `data v${v}`, by: (n) => `made by ${n}`, lic: "CC BY 4.0",
+      src: "Source: Post-Quantum Blockchains", fix: "Missing or misplaced?", order: "Inside a row: by market cap", src_l: "Source: ",
+      s01: "Stage", s02: "Can holders use it today?", s03: "Signature scheme and standard", s04: "Still exposed", s05: "Next to watch", s06: "Government timeline",
+      none_row: "none", more: (n) => `+${n} more`,
       hook_low: (n) => `What would move ${n} up a stage?`, hook_4: "Who can switch today, and how?", hook_5: "See where its evidence stops, line by line",
       hook_expo: "Which address types are exposed? Check yours",
       t_use: (k, n) => k === 0 ? `None of these ${n} chains lets holders use post-quantum signatures today` : `${k} of these ${n} chains ${k === 1 ? "lets" : "let"} holders use post-quantum signatures today`,
       t_top: (k) => k === 0 ? "None of the 20 largest chains lets holders use post-quantum signatures today" : `Only ${k} of the 20 largest chains ${k === 1 ? "lets" : "let"} holders use post-quantum signatures today`,
       t_native: (n) => `${n} chains were built post-quantum from the first block`,
       sub: (u, z, n) => [u ? `${u} moved up a stage in the last 30 days ▲` : "", z ? `${z} of ${n} show no public work` : ""].filter(Boolean).join(" · "),
+      grp: { fam: "By signature family; a chain with two families is in both rows", use: "By whether holders can use it today", cat: "By built post-quantum or upgrading" },
+      use_rows: { yes: "Usable today", no: "Not yet" },
       hook_list: (n) => `Your coin not here? All ${n} chains, each stage with its source`,
-      cmp_t: (names) => `${names}: where each stands on post-quantum signatures`, cmp_hook: "Whose next step is closest? Sources for every cell",
-      c_stage: "Stage", c_use: "Use today", c_scheme: "Scheme · standard", c_exp: "Still exposed", c_next: "Next to watch", c_dl: "Deadline",
-      since: (d) => `since ${d}`, num_top: "of the 20 largest chains: post-quantum signatures on mainnet today", num_view: (n) => `of ${n} chains tracked`, hook_view: "Which ones, and the source behind each stage",
+      cmp_hook: "Whose next step is closest? Sources for every cell",
+      c_stage: "Stage", c_use: "Use today", c_scheme: "Scheme", c_exp: "Still exposed", c_next: "Next to watch",
+      num_top: "of the 20 largest chains: post-quantum signatures on mainnet today", num_view: (n) => `of ${n} chains tracked`, hook_view: "Which ones, and the source behind each stage",
+      e_stage: "STAGE CHANGE", e_event: "NEW MILESTONE", e_gov: "GOVERNMENT TIMELINE", moved: (a, b) => `stage ${a} → ${b}`,
+      hook_flash: "What changed, with its source", hook_num: "Which chains? Each stage with its source", hook_num_expo: "How it is measured, and by whom",
+      gov_t: "Governments plan to retire today's signatures in their own systems by 2030 to 2035",
+      gov_s1: "These dates are for government systems, not for blockchains.",
+      gov_s2: (k, n) => `${k} of the ${n} upgrading chains we track still sign with classical keys by default.`,
+      gov_kind: { start: "start", complete: "complete", deprecated: "deprecated", disallow: "disallowed" }, hook_gov: "Each date with the government's own words",
     },
     zh: {
-      brand: "抗量子区块链进度表", checked: (d) => `核对于 ${d}`, ver: (v) => `数据版本 v${v}`, by: (n) => `制图 ${n}`, lic: "CC BY 4.0",
-      src: "数据来源：抗量子区块链进度表", fix: "漏了或放错了？带出处告诉我们：", order: "同一阶段内按市值排序",
-      every: "每一行在链页上都链到出处", page: "链页",
-      s01: "阶段", s02: "持币人今天能用吗？", s03: "签名方案和标准", s04: "还暴露什么", s05: "下一步看什么", s06: "政府期限",
-      up: "近 30 天升了一个阶段", none_row: "暂无",
-      top20: (k, names, me) => `市值最大的 20 条链里，今天能用抗量子签名的有 ${k} 条${names ? `（${names}）` : ""}${me}`,
-      top20_me: (n, yes) => ` · ${n}：${yes ? "能" : "不能"}`,
+      new_b: "新收录", brand: "抗量子区块链进度表", checked: (d) => `核对于 ${d}`, ver: (v) => `数据版本 v${v}`, by: (n) => `制图 ${n}`, lic: "CC BY 4.0",
+      src: "数据来源：抗量子区块链进度表", fix: "漏了或放错了？", order: "同一行内按市值排序", src_l: "出处：",
+      s01: "阶段", s02: "持币人今天能用吗？", s03: "签名方案和标准", s04: "还暴露什么", s05: "下一步看什么", s06: "政府时间表",
+      none_row: "暂无", more: (n) => `还有 ${n} 条`,
       hook_low: (n) => `${n} 要怎样才能升一个阶段？`, hook_4: "今天谁能换、怎么换？", hook_5: "证据到哪一步为止，逐条看",
       hook_expo: "哪些地址类型已经暴露？查你的",
       t_use: (k, n) => k === 0 ? `这 ${n} 条链里，今天还没有一条能用抗量子签名` : `这 ${n} 条链里，今天能用抗量子签名的有 ${k} 条`,
       t_top: (k) => k === 0 ? "市值最大的 20 条链，今天还没有一条能用抗量子签名" : `市值最大的 20 条链里，只有 ${k} 条今天能用抗量子签名`,
       t_native: (n) => `${n} 条链从第一个区块起就是抗量子的`,
       sub: (u, z, n) => [u ? `近 30 天 ${u} 条升了阶段 ▲` : "", z ? `${n} 条里 ${z} 条暂无公开进展` : ""].filter(Boolean).join(" · "),
+      grp: { fam: "按签名家族分；用两个家族的链两行都有", use: "按持币人今天能不能用分", cat: "按原生抗量子还是升级中分" },
+      use_rows: { yes: "今天能用", no: "还不能" },
       hook_list: (n) => `你的币不在图上？${n} 条链，每个阶段都有出处`,
-      cmp_t: (names) => `${names}：抗量子签名各走到哪一步`, cmp_hook: "谁的下一步最近？每一格都有出处",
-      c_stage: "阶段", c_use: "今天能用", c_scheme: "方案 · 标准", c_exp: "还暴露什么", c_next: "下一步看什么", c_dl: "期限",
-      since: (d) => `${d} 起`, num_top: "市值最大的 20 条链里，主网今天能用抗量子签名的", num_view: (n) => `收录的 ${n} 条链里`, hook_view: "是哪几条？每个阶段背后的出处",
+      cmp_hook: "谁的下一步最近？每一格都有出处",
+      c_stage: "阶段", c_use: "今天能用", c_scheme: "方案", c_exp: "还暴露什么", c_next: "下一步看什么",
+      num_top: "市值最大的 20 条链里，主网今天能用抗量子签名的", num_view: (n) => `收录的 ${n} 条链里`, hook_view: "是哪几条？每个阶段背后的出处",
+      e_stage: "阶段变化", e_event: "新进展", e_gov: "政府时间表", moved: (a, b) => `阶段 ${a} → ${b}`,
+      hook_flash: "改了什么，出处在这", hook_num: "是哪几条？每个阶段都有出处", hook_num_expo: "怎么算的、谁算的",
+      gov_t: "各国政府计划在 2030 到 2035 年间，让自己的系统停用现有签名",
+      gov_s1: "这些日期管的是政府系统，不是区块链。",
+      gov_s2: (k, n) => `收录的 ${n} 条需要升级的链里，${k} 条默认仍用传统签名。`,
+      gov_kind: { start: "开始", complete: "完成", deprecated: "弃用", disallow: "禁用" }, hook_gov: "每个日期都附政府原文",
     },
   };
   const w = (k) => W[zh() ? "zh" : "en"][k];
   const SITE = () => D.public_root.replace(/^https?:\/\//, "") + (zh() ? "zh/" : "");
   const pageAddr = (p) => SITE() + p;
+  const CO = () => zh() ? "：" : ": ";
 
   /* ---------- facts per chain, the way its page says them ---------- */
   const byId = () => { if (!byId.m) byId.m = new Map(D.chains.map((c) => [c.id, c])); return byId.m; };
   const chainOf = (id) => byId().get(id);
   const canUse = (c) => c.stage >= 4;
   /* the facts come from app.js (FACT), the same lines the comparison page and the chain page show */
-  const lead = FACT.lead, scheme = FACT.scheme, nextStep = FACT.next, deadline = FACT.deadline;
+  const lead = FACT.lead, scheme = FACT.scheme, nextStep = FACT.next, deadline = FACT.deadline, hold = FACT.hold;
   const exposed = (c) => { const e = FACT.exposed(c); return { big: e.big, text: e.text, src: e.srcL || "" }; };
+  const useCol = (c) => canUse(c) ? C.yes : c.stage === 3 ? C.mid : C.no;
   const byCap = (a, b) => (a.rank == null) - (b.rank == null) || (a.rank || 0) - (b.rank || 0) || name(a).localeCompare(name(b));
   const upRecent = (c) => !!(c.card && c.card.up30);
   const hookOf = (c) => c.card && c.card.expo ? w("hook_expo") : c.stage <= 3 ? w("hook_low")(name(c)) : c.stage === 4 ? w("hook_4") : w("hook_5");
+  const flashOf = (slug) => (D.flash || []).find((f) => f.slug === slug) || (D.flash || [])[0];
+  const numOf = (id) => { const ns = NUMS(); return ns.find((n) => n.id === id) || ns[0]; };
 
   /* ---------- drawing helpers ---------- */
-  /* images to post (1080 wide) never use text under 22 px, so it stays legible in a phone feed (requirement 0.7.5);
-     draw() sets the floor and keeps the smallest size used, which the browser tests read (PQCards.minFont) */
-  let FLOOR = 0, MIN = Infinity;
-  const fnt = (x, wt, px, fam) => { px = Math.max(px, FLOOR); MIN = Math.min(MIN, px); x.font = `${wt} ${px}px ${fam}`; };
-  const CJK = /[　-鿿＀-￯]/;
+  /* images to post never use text under 2% of their width (22 px on the 1080 square, 24 on the 1200 landscape), so they
+     stay legible in a phone feed (requirement 0.7.5); draw() sets the floor and keeps the smallest size used, which the
+     browser tests read (PQCards.minFont) */
+  let FLOOR = 0, MIN = Infinity, SZ = "og";
+  const fnt = (x, wt, px, fam) => { px = Math.max(px, FLOOR); MIN = Math.min(MIN, px); x.font = `${wt} ${px}px ${fam}`; return px; };
   /* lines of text that fit maxW: words for Latin text, characters for Chinese; never a lone closing mark at a line start */
   function wrap(x, text, maxW) {
     const toks = String(text || "").match(/[　-鿿＀-￯][，。、；：？！）」』》]?|[^\s　-鿿＀-￯]+\s*|\s+/g) || [];
@@ -95,17 +114,26 @@
   function clamp(x, text, maxW, n) {
     const ls = wrap(x, text, maxW);
     if (ls.length <= n) return ls;
-    const out = ls.slice(0, n); let last = out[n - 1];
+    if (n <= 0) return [];
+    const out = ls.slice(0, n), orig = out[n - 1]; let last = orig;
     while (last && x.measureText(last + "…").width > maxW) last = last.slice(0, -1);
+    if (last.length < orig.length && /\w/.test(last.slice(-1)) && /\w/.test(orig[last.length])) { const sp = last.lastIndexOf(" "); if (sp > last.length * 0.4) last = last.slice(0, sp); }
     out[n - 1] = last.replace(/[\s,;，；、]+$/, "") + "…";
     return out;
   }
   /* the largest of the sizes at which the text fits in n lines (the smallest size clamps); sets the font */
   function fit(x, text, maxW, n, sizes, wt, fam) {
-    for (const px of sizes) { fnt(x, wt, px, fam); const ls = wrap(x, text, maxW); if (ls.length <= n) return { ls, px }; }
-    const px = sizes[sizes.length - 1]; fnt(x, wt, px, fam); return { ls: clamp(x, text, maxW, n), px };
+    for (const px of sizes) { const f = fnt(x, wt, px, fam); const ls = wrap(x, text, maxW); if (ls.length <= n) return { ls, px: f }; }
+    const px = fnt(x, wt, sizes[sizes.length - 1], fam); return { ls: clamp(x, text, maxW, n), px };
   }
   function lines(x, ls, X, Y, lh) { ls.forEach((l, i) => x.fillText(l, X, Y + i * lh)); return Y + ls.length * lh; }
+  /* a paragraph from its first baseline Y, in the current fill colour: as many lines as fit with the last baseline above
+     `limit` (at most n); returns the y just under it */
+  function para(x, text, X, Y, maxW, px, lh, n, limit, wt = 500, fam = SANS) {
+    const f = fnt(x, wt, px, fam); lh = Math.max(lh, Math.round(f * 1.25));
+    const k = Y > limit ? 0 : Math.min(n, Math.floor((limit - Y) / lh) + 1);
+    return k ? lines(x, clamp(x, text, maxW, k), X, Y, lh) - lh + Math.round(f * 0.45) : Y - f;
+  }
   function rr(x, X, Y, w2, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w2, Y, X + w2, Y + h, r); x.arcTo(X + w2, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w2, Y, r); x.closePath(); }
   const IMG = new Map();
   function img(src) {
@@ -114,12 +142,12 @@
   }
   const iconSrc = (c) => c.icon ? `${D.base}assets/icons/${c.id}.png` : null;
   const logoSrc = () => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(D.logo_svg.replace(' class="logo"', ' xmlns="http://www.w3.org/2000/svg"'));
-  /* a chain's mark: its icon, else its initial on the stage colour */
+  /* a chain's mark: its icon, else its initial on the stage colour (a letter, not text to read: outside the size floor) */
   async function mark(x, c, X, Y, s) {
     const i = iconSrc(c) && await img(iconSrc(c));
     if (i) { x.save(); rr(x, X, Y, s, s, s * 0.22); x.clip(); x.drawImage(i, X, Y, s, s); x.restore(); return; }
     x.fillStyle = SBG[c.stage]; rr(x, X, Y, s, s, s * 0.22); x.fill();
-    x.fillStyle = SFG[c.stage]; fnt(x, 600, Math.round(s * 0.5), HEAD); x.textAlign = "center"; x.textBaseline = "middle";
+    x.fillStyle = SFG[c.stage]; x.font = `600 ${Math.round(s * 0.5)}px ${HEAD}`; x.textAlign = "center"; x.textBaseline = "middle";
     x.fillText((c.ticker || c.name).slice(0, 1).toUpperCase(), X + s / 2, Y + s / 2 + 1); x.textAlign = "left"; x.textBaseline = "alphabetic";
   }
   function pill(x, s, X, Y, h, withName) {
@@ -130,11 +158,12 @@
     x.fillStyle = SFG[s]; x.textBaseline = "middle"; x.fillText(t, X + h * 0.4, Y + h / 2 + 1); x.textBaseline = "alphabetic";
     return tw;
   }
-  /* the six-step scale, the current step lit */
-  function scale(x, s, X, Y, wd, h) {
+  /* the six-step scale, the current step lit; `from` (a stage change) is drawn as a dashed outline */
+  function scale(x, s, X, Y, wd, h, from) {
     const g = 6, cw = (wd - g * 5) / 6;
     for (let i = 0; i < 6; i++) {
       x.fillStyle = i === s ? SBG[i] : i < s ? SBG[i] + "88" : "#23222c"; rr(x, X + i * (cw + g), Y, cw, h, 6); x.fill();
+      if (i === from) { x.strokeStyle = C.acc2; x.lineWidth = 3; x.setLineDash([7, 5]); rr(x, X + i * (cw + g) + 1.5, Y + 1.5, cw - 3, h - 3, 6); x.stroke(); x.setLineDash([]); }
       fnt(x, 600, Math.round(h * 0.42), MONO); x.fillStyle = i === s ? SFG[i] : C.ink3; x.textAlign = "center"; x.textBaseline = "middle";
       x.fillText(String(i), X + i * (cw + g) + cw / 2, Y + h / 2 + 1);
     }
@@ -145,42 +174,87 @@
     x.fillStyle = C.bg; x.fillRect(0, 0, W2, H);
     x.fillStyle = C.acc; x.fillRect(0, 0, W2, 6);
   }
-  /* the head: our mark and name, the date on the right */
+  /* the head: our mark and name (and the image's kind), the date on the right */
   async function head(x, W2, pad, date, eyebrow) {
     const l = await img(logoSrc()), s = Math.round(pad * 0.62);
     if (l) x.drawImage(l, pad, pad - 4, s, s);
-    fnt(x, 600, Math.round(s * 0.52), MONO); x.fillStyle = C.acc2; x.fillText(w("brand") + (eyebrow ? `  ·  ${eyebrow}` : ""), pad + s + 14, pad - 4 + s * 0.68);
+    fnt(x, 600, Math.round(s * 0.52), MONO); x.fillStyle = C.acc2;
+    const dw = date ? x.measureText(date).width + 24 : 0;
+    x.fillText(clamp(x, w("brand") + (eyebrow ? `  ·  ${eyebrow}` : ""), W2 - pad * 2 - s - 14 - dw, 1)[0], pad + s + 14, pad - 4 + s * 0.68);
     if (date) { x.textAlign = "right"; x.fillStyle = C.ink3; x.fillText(date, W2 - pad, pad - 4 + s * 0.68); x.textAlign = "left"; }
     return pad + s + 10;
   }
-  /* the foot every image carries: the hook and the address it lands on, then our source, date and version (always), the maker's
-     name (when given) and where to report a missing or misplaced chain */
+  /* the foot every image carries, in small type under the content: the hook and the address it lands on, where to report a
+     missing or misplaced chain (images to post), then our source, date, version and licence (always) and the maker's name */
   function foot(x, W2, H, pad, o) {
-    const fs = W2 === 1200 ? 24 : 30, small = W2 === 1200 ? 17 : 22;
-    /* stacked from the bottom up, one baseline per line */
-    let y = H - pad * 0.8;
+    const [fs, fa, small] = { og: [24, 19, 17], x: [26, 24, 24], tg: [30, 24, 22] }[SZ] || [24, 19, 17];
+    let y = H - Math.round(pad * 0.8);
     fnt(x, 500, small, SANS); x.fillStyle = C.ink3;
-    const credit = [w("src"), w("checked")(fmtDate(D.asof)), w("ver")(D.release.data_version), w("lic")].join(" · ");
+    const credit = clamp(x, [w("src"), w("checked")(fmtDate(D.asof)), w("ver")(D.release.data_version), w("lic")].join(" · "), W2 - pad * 2, 1)[0];
     x.fillText(credit, pad, y);
     if (o.by) { /* the maker's name on the credit line, or on its own line above when both do not fit */
-      const cw = x.measureText(credit).width; fnt(x, 600, small, SANS); const by = w("by")(o.by);
-      if (pad + cw + 24 + x.measureText(by).width > W2 - pad) y -= small * 1.6;
+      const cw = x.measureText(credit).width; fnt(x, 600, small, SANS); const by = clamp(x, w("by")(o.by), W2 - pad * 2, 1)[0];
+      if (pad + cw + 24 + x.measureText(by).width > W2 - pad) y -= Math.round(Math.max(small, FLOOR) * 1.5);
       x.textAlign = "right"; x.fillStyle = C.ink2; x.fillText(by, W2 - pad, y); x.textAlign = "left"; }
-    y -= small * 1.75;
-    if (o.fix !== false) { fnt(x, 500, small, SANS); x.fillStyle = C.ink3; const f = `${w("fix")} `, fw = x.measureText(f).width; fnt(x, 500, small, MONO); const fa = pageAddr("fix/"), one = fw + x.measureText(fa).width <= W2 - pad * 2;
-      x.fillStyle = C.ink2; x.fillText(fa, one ? pad + fw : pad, y); if (!one) y -= small * 1.5;
-      fnt(x, 500, small, SANS); x.fillStyle = C.ink3; x.fillText(f, pad, y); y -= small * 1.75; }
-    fnt(x, 500, Math.round(fs * 0.78), MONO); x.fillStyle = C.ink2;
+    y -= Math.round(Math.max(small, FLOOR) * 1.55);
+    if (o.fix !== false) { fnt(x, 500, small, SANS); const f = `${w("fix")} `, fw = x.measureText(f).width; fnt(x, 500, small, MONO); const fa2 = pageAddr("fix/"), one = fw + x.measureText(fa2).width <= W2 - pad * 2;
+      x.fillStyle = C.ink2; x.fillText(fa2, one ? pad + fw : pad, y); if (!one) y -= Math.round(Math.max(small, FLOOR) * 1.4);
+      fnt(x, 500, small, SANS); x.fillStyle = C.ink3; x.fillText(f, pad, y); y -= Math.round(Math.max(small, FLOOR) * 1.55); }
+    fnt(x, 500, fa, MONO); x.fillStyle = C.ink2;
     let a1 = o.addr, a2 = "";
     if (x.measureText(a1).width > W2 - pad * 2) { let i = a1.length; while (i > 1 && (x.measureText(a1.slice(0, i)).width > W2 - pad * 2 || !/[\/?,]/.test(a1[i - 1]))) i--; a2 = a1.slice(i); a1 = a1.slice(0, i); }
-    if (a2) { x.fillText(clamp(x, a2, W2 - pad * 2, 1)[0], pad, y); y -= fs * 1.05; }
+    if (a2) { x.fillText(clamp(x, a2, W2 - pad * 2, 1)[0], pad, y); y -= Math.round(Math.max(fa, FLOOR) * 1.3); }
     x.fillText(a1, pad, y);
-    y -= fs * 1.4;
+    y -= Math.round(Math.max(fa, FLOOR) * 1.45);
     fnt(x, 600, fs, SANS); x.fillStyle = C.acc;
     x.fillText(clamp(x, o.hook + " →", W2 - pad * 2, 1)[0], pad, y);
-    y -= fs * 1.3;
+    y -= Math.round(fs * 1.25);
     x.strokeStyle = C.line; x.lineWidth = 2; x.beginPath(); x.moveTo(pad, y); x.lineTo(W2 - pad, y); x.stroke();
-    return y - 16; /* the lowest y the body may use */
+    return y - 14; /* the lowest y the body may use */
+  }
+  /* the name row of one chain: its mark, name and ticker; returns the y under it */
+  async function nameRow(x, c, X, Y, ms, px, maxW) {
+    await mark(x, c, X, Y, ms);
+    fit(x, name(c), maxW - ms - 18, 1, [px, px - 4, px - 8], 600, HEAD); x.fillStyle = C.ink;
+    const nm = clamp(x, name(c), maxW - ms - 18, 1)[0]; x.fillText(nm, X + ms + 16, Y + ms * 0.72);
+    const nw = x.measureText(nm).width;
+    let tx = X + ms + 16 + nw + 16;
+    /* first listed in the last 14 days (the site's "New" tag): an outlined tag right after the name, before the ticker */
+    if (c.listed && Date.parse(D.asof) - Date.parse(c.listed) <= 14 * 864e5) {
+      const fs = fnt(x, 600, Math.round(px * 0.42), SANS), t = w("new_b"), tw = x.measureText(t).width + fs, th = Math.round(fs * 1.6);
+      if (tx + tw <= X + maxW) { x.strokeStyle = C.acc; x.lineWidth = 2; rr(x, tx, Y + ms * 0.72 - fs * 1.15, tw, th, th / 2); x.stroke(); x.fillStyle = C.acc; x.fillText(t, tx + fs / 2, Y + ms * 0.72 - fs * 0.05); tx += tw + 16; }
+    }
+    if (c.ticker) { fnt(x, 500, Math.round(px * 0.55), MONO); x.fillStyle = C.ink3; if (tx + x.measureText(c.ticker).width <= X + maxW) x.fillText(c.ticker, tx, Y + ms * 0.72); }
+    return Y + ms;
+  }
+  /* chains as icon + name, wrapping; at most n lines, the rest as "+N more"; returns the y under them */
+  async function chips(x, cs, X, Y, maxW, ic, fs, n) {
+    const gap = Math.round(ic * 0.5), lh = ic + Math.round(ic * 0.3);
+    fnt(x, 500, fs, SANS);
+    const wd = (c) => ic + 8 + x.measureText(name(c)).width + gap;
+    let px = 0, ln = 0; const pos = [];
+    for (const c of cs) { if (px + wd(c) > maxW && px > 0) { px = 0; ln++; } if (ln >= n) break; pos.push([c, px, ln]); px += wd(c); }
+    let rest = cs.length - pos.length;
+    while (rest && pos.length) { const [c, lx, ll] = pos[pos.length - 1]; if (ll < n - 1 || lx + wd(c) + x.measureText(w("more")(rest)).width <= maxW) break; pos.pop(); rest++; }
+    for (const [c, cx, cl] of pos) { await mark(x, c, X + cx, Y + cl * lh, ic); fnt(x, 500, fs, SANS); x.fillStyle = C.ink; x.fillText(name(c), X + cx + ic + 8, Y + cl * lh + ic * 0.72); }
+    const last = pos[pos.length - 1];
+    if (rest) { fnt(x, 500, fs, SANS); x.fillStyle = C.ink3; x.fillText(w("more")(rest), X + (last ? last[1] + wd(last[0]) : 0), Y + (last ? last[2] : 0) * lh + ic * 0.72); }
+    return Y + ((last ? last[2] : 0) + 1) * lh;
+  }
+
+  /* ---------- meta: each image's top line (what it means for holders), the hook and the address it lands on ----------
+     /make/ posts the same top line and hook as the text under the image (app.js, mkText) */
+  function meta(j) {
+    if (j.kind === "chain" || j.kind === "card") { const c = chainOf(j.id); return { line: hold(c), hook: hookOf(c), addr: pageAddr(`chains/${c.id}/`) }; }
+    if (j.kind === "flash") { const f = flashOf(j.e); if (!f) return { line: "", hook: w("hook_flash"), addr: pageAddr("changes/") }; const c = chainOf(f.id);
+      return { line: f.kind === "stage" ? L("fl_now")(f.to, stageName(f.to)) : `${L("types")[f.type] || f.type} · ${fmtDate(f.date)}`, sub: hold(c, true), hook: w("hook_flash"), addr: pageAddr(`chains/${c.id}/`), f, c }; }
+    if (j.kind === "number") { const n = numOf(j.n); return { line: n.line, hook: n.id.startsWith("expo-") ? w("hook_num_expo") : w("hook_num"), addr: pageAddr(n.land), n }; }
+    if (j.kind === "compare") { const cs = (j.ids || []).map(chainOf).filter(Boolean).slice(0, 4);
+      return { line: w("t_use")(cs.filter(canUse).length, cs.length), hook: w("cmp_hook"), addr: j.addr || pageAddr(cs.length === 2 && cs.every((c) => top20().includes(c)) ? `compare/${cs.map((c) => c.id).join("-vs-")}/` : `compare/?c=${cs.map((c) => c.id).join(",")}`), cs }; }
+    if (j.kind === "gov") { const up = D.chains.filter((c) => c.category === "needs_upgrade");
+      return { line: w("gov_t"), sub: w("gov_s1"), sub2: w("gov_s2")(up.filter((c) => c.stage < 5).length, up.length), hook: w("hook_gov"), addr: pageAddr("official/") }; }
+    const ids = scopeIds(j);
+    return { line: titleFor(j, ids), hook: w("hook_list")(D.chain_count), addr: j.addr || (j.scope === "top20" ? pageAddr("view/top-20/") : j.scope === "native" ? pageAddr("view/cat-native/") : pageAddr("make/")), ids };
   }
 
   /* ---------- the kinds ---------- */
@@ -214,64 +288,135 @@
       hook: w("hook_view"), path: `view/${j.slug}/`, icons: cs.map((c) => c.id) });
   }
 
-  /* one chain: OCT-style sections, each fact as the chain page has it */
+  /* one chain: the top line for holders, then the stage, use today, scheme, what is still exposed and what to watch next */
   async function drawChain(x, W2, H, j) {
-    const c = chainOf(j.id); bg(x, W2, H);
-    const og = W2 === 1200, pad = og ? 52 : 64;
+    const c = chainOf(j.id), m = meta(j); bg(x, W2, H);
+    const land = W2 > H, pad = land ? 48 : 60;
     let y = await head(x, W2, pad, fmtDate(c.reviewed));
-    const addr = pageAddr(`chains/${c.id}/`);
-    const bottom = foot(x, W2, H, pad, { hook: hookOf(c), addr, by: j.by, fix: !og });
+    const bottom = foot(x, W2, H, pad, { hook: m.hook, addr: m.addr, by: j.by, fix: SZ !== "og" });
     const ex = exposed(c), dl = deadline(c), nx = nextStep(c);
-    const lab = (t, X, Y) => { fnt(x, 600, og ? 15 : 19, MONO); x.fillStyle = C.ink3; x.fillText(t.toUpperCase(), X, Y); };
-    const src = (t, X, Y) => { if (!t) return; fnt(x, 500, og ? 14 : 18, SANS); x.fillStyle = C.ink3; x.fillText((zh() ? "出处：" : "Source: ") + t, X, Y); };
-    const ms = og ? 56 : 72;
-    await mark(x, c, pad, y + 14, ms);
-    fnt(x, 600, og ? 46 : 60, HEAD); x.fillStyle = C.ink;
-    const nm = name(c) + (c.ticker ? "" : "");
-    x.fillText(clamp(x, nm, W2 / (og ? 2.4 : 1.6), 1)[0], pad + ms + 18, y + 14 + ms * 0.62);
-    fnt(x, 500, og ? 20 : 26, MONO); x.fillStyle = C.ink3; x.fillText(c.ticker || "", pad + ms + 20, y + 14 + ms * 0.62 + (og ? 30 : 38));
-    if (og) {
-      /* left: stage, scale, can-use; right: scheme, exposed, next, deadline */
-      const L0 = pad, LW = 430, R0 = pad + LW + 40, RW = W2 - R0 - pad;
-      let ly = y + 14 + ms + 46;
-      lab(w("s01"), L0, ly); scale(x, c.stage, L0, ly + 12, LW, 40);
-      fnt(x, 600, 24, SANS); x.fillStyle = C.ink; x.fillText(`${L("stage_word")} ${c.stage} · ${stageName(c.stage)}`, L0, ly + 88);
-      ly += 128; lab(w("s02"), L0, ly);
-      fnt(x, 600, 30, HEAD); x.fillStyle = canUse(c) ? C.yes : c.stage === 3 ? C.mid : C.no; ly = lines(x, clamp(x, lead(c), LW, 2), L0, ly + 40, 36);
-      fnt(x, 500, 18, SANS); x.fillStyle = C.ink2; lines(x, clamp(x, FACT.today(c), LW, Math.max(1, Math.floor((bottom - ly - 4) / 25))), L0, ly + 4, 25);
-      let ry = y + 30;
-      const block = (label, text, n, s2, big) => {
-        lab(label, R0, ry); ry += 30;
-        if (big) { fit(x, big, RW, 1, [34, 30, 26, 22], 600, MONO); x.fillStyle = C.acc; x.fillText(big, R0, ry + 6); ry += 40; }
-        fnt(x, 500, 21, SANS); x.fillStyle = C.ink; ry = lines(x, clamp(x, text, RW, n), R0, ry, 28);
-        if (s2) { src(s2, R0, ry + 2); ry += 22; }
-        ry += 16;
+    const lab = (t, X, Y) => { fnt(x, 600, land ? 21 : 22, SANS); x.fillStyle = C.ink3; x.fillText(t, X, Y); };
+    if (land) {
+      /* left: name, the top line, the scale and stage, today's sentence; right: scheme, still exposed, next */
+      const L0 = pad, LW = 452, R0 = pad + LW + 44, RW = W2 - R0 - pad;
+      let ly = await nameRow(x, c, L0, y + 6, 54, 40, LW) + 12;
+      const t = fit(x, hold(c, true), LW, 2, [32, 30, 28, 26], 600, HEAD); x.fillStyle = useCol(c);
+      ly = lines(x, t.ls, L0, ly + t.px, Math.round(t.px * 1.2)) - Math.round(t.px * 0.2) + 14;
+      scale(x, c.stage, L0, ly, LW, 38); ly += 38 + 32;
+      fnt(x, 600, 24, SANS); x.fillStyle = C.ink; x.fillText(clamp(x, `${L("stage_word")} ${c.stage} · ${stageName(c.stage)}`, LW, 1)[0], L0, ly);
+      x.fillStyle = C.ink2; para(x, FACT.today(c), L0, ly + 36, LW, 21, 29, 4, bottom - 4);
+      let ry = y + 24;
+      const block = (label, text, n, src, big) => {
+        if (ry + 60 > bottom) return;
+        lab(label, R0, ry); ry += 34;
+        if (big) { fit(x, big, RW, 1, [38, 34, 30, 26, 24, 22], 600, MONO); x.fillStyle = C.acc; x.fillText(big, R0, ry + 6); ry += 42; }
+        x.fillStyle = C.ink; ry = para(x, text, R0, ry, RW, 23, 30, n, bottom - (src ? 30 : 0));
+        if (src && ry + 24 <= bottom) { fnt(x, 500, 19, SANS); x.fillStyle = C.ink3; x.fillText(clamp(x, w("src_l") + src, RW, 1)[0], R0, ry + 24); ry += 26; }
+        ry += 40;
       };
       block(w("s03"), scheme(c), 1, "");
       block(w("s04"), ex.text, ex.big ? 1 : 2, ex.src, ex.big);
-      if (nx) block(w("s05"), nx, 2, "");
-      if (ry < bottom - 60) block(w("s06"), dl.text, 2, dl.src);
+      if (nx) block(w("s05"), nx, 3, "");
       return;
     }
-    /* portrait and square: numbered sections down the page */
-    y += 14 + ms + (W2 === H ? 30 : 46);
-    const full = W2 - pad * 2, tight = H === W2;
-    const sec = (no, label, draw) => { fnt(x, 600, 19, MONO); x.fillStyle = C.acc2; x.fillText(`0${no}`, pad, y); lab(label, pad + 46, y); y += tight ? 14 : 20; y = draw(y); y += tight ? 26 : 38; };
-    sec(1, w("s01"), (Y) => { scale(x, c.stage, pad, Y, full, tight ? 44 : 54); fnt(x, 600, 28, SANS); x.fillStyle = C.ink; x.fillText(`${L("stage_word")} ${c.stage} · ${stageName(c.stage)}`, pad, Y + (tight ? 84 : 98)); return Y + (tight ? 84 : 98); });
-    sec(2, w("s02"), (Y) => { fnt(x, 600, 36, HEAD); x.fillStyle = canUse(c) ? C.yes : c.stage === 3 ? C.mid : C.no; let yy = lines(x, clamp(x, lead(c), full, 1), pad, Y + 34, 44);
-      fnt(x, 500, 24, SANS); x.fillStyle = C.ink2; return lines(x, clamp(x, FACT.today(c), full, tight ? 1 : 2), pad, yy + 2, 33) - 24; });
-    sec(3, w("s03"), (Y) => { fnt(x, 500, 26, SANS); x.fillStyle = C.ink; return lines(x, clamp(x, scheme(c), full, tight ? 1 : 2), pad, Y + 28, 35) - 26; });
-    sec(4, w("s04"), (Y) => { let yy = Y + 28; if (ex.big) { fit(x, ex.big, full, 1, [44, 40, 36, 32, 28], 600, MONO); x.fillStyle = C.acc; x.fillText(ex.big, pad, yy + 14); yy += 54; }
-      fnt(x, 500, 26, SANS); x.fillStyle = C.ink; yy = lines(x, clamp(x, ex.text, full, tight ? 1 : 2), pad, yy, 35); src(ex.src, pad, yy + 2); return ex.src ? yy + 6 : yy - 6; });
-    if (!tight || y < bottom - 200) sec(5, w("s05"), (Y) => { fnt(x, 500, 26, SANS); x.fillStyle = C.ink; let yy = lines(x, clamp(x, nx, full, tight ? 1 : 2), pad, Y + 28, 35);
-      fnt(x, 500, 22, SANS); x.fillStyle = C.ink2; yy = lines(x, clamp(x, `${w("s06")}${zh() ? "：" : ": "}${dl.text}`, full, tight ? 1 : 2), pad, yy + 8, 30); return yy - 22; });
-    if (!tight && y < bottom - 60) {
-      const t = top20(), yes = t.filter(canUse), me = c.rank != null && t.includes(c) ? w("top20_me")(name(c), canUse(c)) : "";
-      fnt(x, 500, 22, SANS); x.fillStyle = C.ink2; lines(x, clamp(x, w("top20")(yes.length, yes.map(name).join(zh() ? "、" : ", "), me), full, 2), pad, Math.min(y + 6, bottom - 40), 30);
+    /* square: down the page, each part only while it fits */
+    const full = W2 - pad * 2;
+    y = await nameRow(x, c, pad, y + 10, 64, 52, full) + 14;
+    const t = fit(x, hold(c, true), full, 2, [38, 34, 32, 30], 600, HEAD); x.fillStyle = useCol(c);
+    y = lines(x, t.ls, pad, y + t.px, Math.round(t.px * 1.22)) - Math.round(t.px * 0.22) + 22;
+    scale(x, c.stage, pad, y, full, 46); y += 46 + 38;
+    fnt(x, 600, 27, SANS); x.fillStyle = C.ink; x.fillText(`${L("stage_word")} ${c.stage} · ${stageName(c.stage)}`, pad, y); y += 8;
+    const sec = (label, draw) => { if (y + 80 > bottom) return; y += 38; lab(label, pad, y); y += 34; y = draw(y); };
+    sec(w("s02"), (Y) => { x.fillStyle = C.ink2; return para(x, FACT.today(c), pad, Y, full, 24, 32, 2, bottom); });
+    sec(w("s03"), (Y) => { x.fillStyle = C.ink; return para(x, scheme(c), pad, Y, full, 25, 33, 2, bottom); });
+    sec(w("s04"), (Y) => { let yy = Y; if (ex.big) { fit(x, ex.big, full, 1, [44, 40, 36, 32], 600, MONO); x.fillStyle = C.acc; x.fillText(ex.big, pad, yy + 8); yy += 50; }
+      x.fillStyle = C.ink; yy = para(x, ex.text, pad, yy, full, 25, 33, ex.big ? 1 : 2, bottom - (ex.src ? 32 : 0));
+      if (ex.src && yy + 30 <= bottom) { fnt(x, 500, 22, SANS); x.fillStyle = C.ink3; x.fillText(clamp(x, w("src_l") + ex.src, full, 1)[0], pad, yy + 28); yy += 32; } return yy; });
+    if (nx) sec(w("s05"), (Y) => { x.fillStyle = C.ink; return para(x, nx, pad, Y, full, 25, 33, 2, bottom); });
+    /* a fact about government systems, labelled as such; never this chain's deadline (专页 12-10) */
+    if (dl && y + 70 <= bottom) { fnt(x, 500, 22, SANS); x.fillStyle = C.ink3; lines(x, clamp(x, `${w("s06")}${CO()}${dl.text}`, full, 2), pad, y + 44, 30); }
+  }
+
+  /* a stage change or a new milestone (the news moment, requirement §8): what changed, what it means for holders, the reason and its source */
+  async function drawFlash(x, W2, H, j) {
+    const m = meta(j); bg(x, W2, H);
+    const land = W2 > H, pad = land ? 48 : 60, full = W2 - pad * 2;
+    if (!m.f) { await head(x, W2, pad, fmtDate(D.asof)); foot(x, W2, H, pad, { hook: m.hook, addr: m.addr, by: j.by, fix: SZ !== "og" }); return; }
+    const { f, c } = m;
+    let y = await head(x, W2, pad, fmtDate(f.date), f.kind === "stage" ? w("e_stage") : w("e_event"));
+    const bottom = foot(x, W2, H, pad, { hook: m.hook, addr: m.addr, by: j.by, fix: SZ !== "og" });
+    y = await nameRow(x, c, pad, y + 8, land ? 54 : 64, land ? 40 : 50, full) + (land ? 10 : 18);
+    /* the top line: "Now at stage N: name" (a stage change) or the milestone's kind and date, then what it means for holders */
+    const t = fit(x, m.line, full, 1, land ? [40, 36, 32, 28] : [46, 42, 38, 34], 600, HEAD); x.fillStyle = C.acc;
+    y = lines(x, t.ls, pad, y + t.px, t.px) - Math.round(t.px * 0.7);
+    const h2 = fit(x, m.sub, full, 1, land ? [28, 26, 24] : [32, 30, 28], 600, HEAD); x.fillStyle = useCol(c);
+    y = lines(x, h2.ls, pad, y + Math.round(h2.px * 1.5), h2.px) - Math.round(h2.px * 0.7) + (land ? 22 : 30);
+    const sw = land ? 520 : full, sh = land ? 38 : 46;
+    scale(x, f.kind === "stage" ? f.to : c.stage, pad, y, sw, sh, f.kind === "stage" ? f.from : undefined);
+    if (f.kind === "stage") { fnt(x, 600, land ? 28 : 30, MONO); x.fillStyle = C.acc2; const mv = w("moved")(f.from, f.to);
+      if (land) x.fillText(mv, pad + sw + 28, y + sh * 0.72); else { x.fillText(mv, pad, y + sh + 42); y += 52; } }
+    y += sh;
+    /* the reason, as the stage history (or the chain's timeline) says it, and its source */
+    const src = f.url ? `${w("src_l")}${host(f.url)}` : "";
+    x.fillStyle = C.ink; y = para(x, T(f), pad, y + (land ? 38 : 46), full, land ? 23 : 25, land ? 30 : 34, land ? 3 : 6, bottom - (src ? 34 : 0));
+    if (src && y + 28 <= bottom) { fnt(x, 500, land ? 20 : 22, SANS); x.fillStyle = C.ink3; x.fillText(clamp(x, src, full, 1)[0], pad, y + 30); }
+  }
+
+  /* one number counted from the data (or a published figure, credited), with what it counts and the chains it counts */
+  async function drawNumber(x, W2, H, j) {
+    const m = meta(j), n = m.n; bg(x, W2, H);
+    const land = W2 > H, pad = land ? 48 : 60, full = W2 - pad * 2;
+    let y = await head(x, W2, pad, fmtDate(D.asof));
+    const bottom = foot(x, W2, H, pad, { hook: m.hook, addr: m.addr, by: j.by, fix: SZ !== "og" });
+    const t = fit(x, n.line, full, 2, land ? [38, 34, 32, 30] : [46, 42, 38, 34], 600, HEAD); x.fillStyle = C.ink;
+    y = lines(x, t.ls, pad, y + Math.round(t.px * 1.1), Math.round(t.px * 1.2)) + (land ? 4 : 20);
+    /* the number large, what it counts beside it (landscape) or under it (square) */
+    const big = fit(x, n.big, land ? 470 : full, 1, land ? [170, 150, 130, 110, 96] : [250, 220, 190, 160], 600, MONO);
+    const bw = x.measureText(n.big).width, base = y + Math.round(big.px * 0.8); x.fillStyle = C.acc; x.fillText(n.big, pad, base);
+    const cs = (n.ids || []).map(chainOf).filter(Boolean).sort(byCap);
+    if (land) { const X2 = pad + bw + 40; x.fillStyle = C.ink2; para(x, n.what, X2, y + Math.round(big.px * 0.32), W2 - pad - X2, 26, 34, 4, base); y = base + 26; }
+    else { x.fillStyle = C.ink2; y = para(x, n.what, pad, base + 52, full, 30, 40, 3, bottom - 70) + 22; }
+    const srcY = (yy) => Math.min(yy + 32, bottom);
+    if (cs.length && !n.id.startsWith("expo-") && y + (land ? 40 : 50) <= bottom - 34) y = await chips(x, cs, pad, y, full, land ? 30 : 38, land ? 23 : 25, land ? 2 : 3);
+    fnt(x, 500, land ? 20 : 22, SANS); x.fillStyle = C.ink3; x.fillText(clamp(x, n.src, full, 1)[0], pad, srcY(y));
+  }
+
+  /* the governments' own dates for their own systems (verified quotes only): one row per country or region on a year axis */
+  async function drawGov(x, W2, H, j) {
+    const m = meta(j), R = D.gov || []; bg(x, W2, H);
+    const land = W2 > H, pad = land ? 48 : 60, full = W2 - pad * 2;
+    let y = await head(x, W2, pad, fmtDate(D.asof), w("e_gov"));
+    const bottom = foot(x, W2, H, pad, { hook: m.hook, addr: m.addr, by: j.by, fix: SZ !== "og" });
+    const t = fit(x, m.line, full, 2, land ? [34, 32, 30, 28] : [44, 40, 36, 32], 600, HEAD); x.fillStyle = C.ink;
+    y = lines(x, t.ls, pad, y + Math.round(t.px * 1.1), Math.round(t.px * 1.2)) - Math.round(t.px * 1.2); /* y: the title's last baseline */
+    const years = R.flatMap((r) => r.ms.map((q) => q.year)), y0 = Math.min(...years, 2026), y1 = Math.max(...years, 2035);
+    const kinds = ["start", "complete", "deprecated", "disallow"], KC = { start: C.ink2, complete: C.acc, deprecated: C.mid, disallow: C.no };
+    const rowMin = land ? 26 : 44, step = land ? 32 : 44;
+    /* the subtitle: that these are dates for government systems (always), then the count when there is room for every row */
+    fnt(x, 500, land ? 22 : 26, SANS); x.fillStyle = C.ink2;
+    const s1 = wrap(x, m.sub, full), s2 = wrap(x, m.sub2, full), need = (n) => y + (s1.length + n) * step + step + step + 10 + R.length * rowMin;
+    y = lines(x, s1, pad, y + step, step) - step;
+    if (need(s2.length) <= bottom) y = lines(x, s2, pad, y + step, step) - step;
+    /* the key: one dot per kind of step */
+    y += step + 2; let lx = pad; fnt(x, 500, 22, SANS);
+    for (const k of kinds) { x.fillStyle = KC[k]; x.beginPath(); x.arc(lx + 9, y - 8, 9, 0, Math.PI * 2); x.fill(); x.fillStyle = C.ink2; x.fillText(w("gov_kind")[k], lx + 26, y); lx += 26 + x.measureText(w("gov_kind")[k]).width + 32; }
+    /* the axis: years across, one row per country or region */
+    const labW = land ? 236 : 262, X0 = pad + labW + 12, X1 = W2 - pad - 14, xs = (yr) => X0 + (yr - y0) / Math.max(1, y1 - y0) * (X1 - X0);
+    y += step; fnt(x, 500, 20, MONO); x.fillStyle = C.ink3; x.textAlign = "center";
+    for (let yr = y0; yr <= y1; yr++) if (!land || (yr - y0) % 2 === 0 || yr === y1) x.fillText(String(yr), xs(yr), y);
+    x.textAlign = "left"; y += 8;
+    const rh = Math.max(rowMin, Math.min(land ? 42 : 66, Math.floor((bottom - y) / Math.max(1, R.length))));
+    for (const r of R) {
+      if (y + rh > bottom + 6) break;
+      const cy = y + rh / 2;
+      fnt(x, 500, 22, SANS); x.fillStyle = C.ink; x.fillText(clamp(x, T(r.name), labW, 1)[0], pad, cy + 8);
+      x.strokeStyle = C.line; x.lineWidth = 2; x.beginPath(); x.moveTo(X0, cy); x.lineTo(X1, cy); x.stroke();
+      for (const q of r.ms) { x.fillStyle = KC[q.kind] || C.ink2; x.beginPath(); x.arc(xs(q.year), cy, land ? 9 : 11, 0, Math.PI * 2); x.fill(); }
+      y += rh;
     }
   }
 
-  /* many chains on one image: rows by stage (tier) or grouped lines with scheme and source (list) */
+  /* many chains on one image: rows by stage, signature family, use today or native/upgrading (requirement §2, style 6) */
   function titleFor(j, ids) {
     const cs = ids.map(chainOf), k = cs.filter(canUse).length;
     if (j.scope === "top20") return w("t_top")(k);
@@ -283,119 +428,128 @@
     if (j.scope === "native") return D.chains.filter((c) => c.category === "native").sort(byCap).map((c) => c.id);
     return (j.ids || []).filter(chainOf);
   }
+  function groups(j, cs) {
+    const g = j.group || "stage", by = (f) => cs.filter(f).sort(byCap);
+    if (g === "use") return [{ big: "", label: w("use_rows").yes, bg: C.yes, fg: C.bg, r: by(canUse) }, { big: "", label: w("use_rows").no, bg: SBG[0], fg: SFG[0], r: by((c) => !canUse(c)) }].filter((r) => r.r.length);
+    if (g === "cat") return [["native", 5], ["needs_upgrade", 2], ["pre_mainnet", 0]].map(([v, s]) => ({ big: "", label: L("cat")[v], bg: SBG[s], fg: SFG[s], r: by((c) => c.category === v) })).filter((r) => r.r.length);
+    if (g === "fam") return ["mldsa", "falcon", "slhdsa", "hash", "other", "none"].map((v) => ({ big: "", label: L("fam")[v], bg: "#2c2a3e", fg: C.ink, r: by((c) => (c.fam || []).includes(v)) })).filter((r) => r.r.length);
+    return [5, 4, 3, 2, 1, 0].map((s) => ({ big: String(s), label: stageName(s), bg: SBG[s], fg: SFG[s], r: by((c) => c.stage === s) })).filter((r) => r.r.length || j.scope === "top20");
+  }
   async function drawMany(x, W2, H, j) {
-    const ids = scopeIds(j), cs = ids.map(chainOf); bg(x, W2, H);
-    const pad = W2 === 1200 ? 52 : 60;
+    j = Object.assign({}, j, { group: j.kind === "tier" || j.kind === "list" ? "stage" : j.group }); /* the two old styles open as the overview */
+    const m = meta(j), ids = m.ids, cs = ids.map(chainOf); bg(x, W2, H);
+    const land = W2 > H, pad = land ? 48 : 60;
     let y = await head(x, W2, pad, fmtDate(D.asof));
-    const landing = j.addr || (j.scope === "top20" ? pageAddr("view/top-20/") : j.scope === "native" ? pageAddr("view/cat-native/") : pageAddr("make/"));
-    const bottom = foot(x, W2, H, pad, { hook: w("hook_list")(D.chain_count), addr: landing, by: j.by, fix: W2 !== 1200 });
-    const t = fit(x, titleFor(j, ids), W2 - pad * 2, 2, W2 === 1200 ? [40, 36, 32] : [50, 46, 42, 38], 600, HEAD); x.fillStyle = C.ink;
-    y = lines(x, t.ls, pad, y + Math.round(t.px * 1.08), Math.round(t.px * 1.2));
-    const u = cs.filter(upRecent).length, z = cs.filter((c) => c.stage === 0).length;
-    fnt(x, 500, W2 === 1200 ? 19 : 24, SANS); x.fillStyle = C.ink2; const sb = w("sub")(u, z, cs.length);
-    if (sb) { x.fillText(clamp(x, sb, W2 - pad * 2, 1)[0], pad, y + 4); y += 34; }
-    fnt(x, 500, W2 === 1200 ? 15 : 18, SANS); x.fillStyle = C.ink3; x.fillText(w("order"), pad, y + 6); y += 26;
-    const rows = [5, 4, 3, 2, 1, 0].map((s) => [s, cs.filter((c) => c.stage === s).sort(byCap)]).filter(([s, r]) => r.length || j.kind === "tier");
-    if (j.kind === "list") return list(x, W2, pad, y, bottom, rows);
-    /* tier rows: the stage tab on the left, chains as icon + name, shrinking until every chain fits */
-    const tab = W2 === 1200 ? 190 : 250, X0 = pad + tab + 14, RW = W2 - pad - X0;
-    /* the largest size at which every chain fits, then the space left is shared out between the rows */
-    const s1 = W2 === 1200 ? 1 : 1.5;
-    for (let st = 0; ; st++) {
-      const s0 = s1 - st * 0.05, last = s0 <= 0.5;
-      const ic = Math.round(40 * s0), fs = Math.round(24 * s0), gap = Math.round(10 * s0), rowP = Math.round(12 * s0);
-      const k = Math.min(Math.max(s0, 0.7), 1.2), nP = Math.round(34 * k), lP = Math.max(Math.round(17 * k), FLOOR), nW = Math.round(nP * 0.75) + 14, tabL = (s) => { fnt(x, 600, lP, SANS); return clamp(x, stageName(s), tab - 30 - nW, 2); },
-        tabH = (s) => Math.round(Math.max(nP, tabL(s).length * lP * 1.25) + 26);
-      const lay = rows.map(([s, r]) => { fnt(x, 500, fs, SANS); let X = 0, ln = 1; const pos = r.map((c) => { const wd = ic + 8 + x.measureText(name(c) + (upRecent(c) ? " ▲" : "")).width + gap * 2;
+    const bottom = foot(x, W2, H, pad, { hook: m.hook, addr: m.addr, by: j.by, fix: SZ !== "og" });
+    /* the top line on one line when it fits at a legible size (more room for the rows), else two */
+    let t = fit(x, m.line, W2 - pad * 2, 1, land ? [36, 32, 30, 28] : [48, 44, 40], 600, HEAD);
+    if (t.ls.length === 1 && /…$/.test(t.ls[0])) t = fit(x, m.line, W2 - pad * 2, 2, land ? [34, 30, 28] : [48, 44, 40, 36], 600, HEAD);
+    x.fillStyle = C.ink;
+    y = lines(x, t.ls, pad, y + Math.round(t.px * 1.08), Math.round(t.px * 1.2)) - Math.round(t.px * 0.2);
+    const g = j.group || "stage", u = cs.filter(upRecent).length, z = cs.filter((c) => c.stage === 0).length;
+    /* the line under it: the longest of these that fits whole */
+    fnt(x, 500, land ? 21 : 24, SANS); x.fillStyle = C.ink2;
+    const subs = g === "stage" ? [[w("sub")(u, z, cs.length), w("order")], [w("sub")(u, 0, cs.length), w("order")], [w("order")]] : [[w("grp")[g], w("order")], [w("grp")[g]]];
+    const sb = subs.map((p) => p.filter(Boolean).join(" · ")).find((t2) => x.measureText(t2).width <= W2 - pad * 2) || w("order");
+    x.fillText(sb, pad, y + 30); y += land ? 46 : 54;
+    let rows = groups(j, cs);
+    /* rows: a tab on the left (the stage number and name, or the group's name and count), chains as icon + name; the
+       largest size at which every chain fits, then the space left is shared out; when even the smallest does not fit, the
+       longest rows end in "+N more" (the address on the image lists them all) */
+    const tab = land ? 252 : 262, X0 = pad + tab + 12, RW = W2 - pad - X0 - 10;
+    for (let s0 = land ? 1 : 1.3; ; s0 -= 0.05) {
+      const last = s0 <= 0.56;
+      const ic = Math.round(34 * s0), fs = Math.round(24 * s0), gap = Math.round(12 * s0), rowP = Math.round(9 * s0), k = Math.min(Math.max(s0, 0.8), 1.2);
+      const nP = Math.max(Math.round(30 * k), FLOOR), lP = Math.max(Math.round(19 * k), FLOOR);
+      const tabL = (r) => { fnt(x, 600, lP, SANS); return clamp(x, r.big ? r.label : `${r.label} · ${r.r.length}`, tab - 28 - (r.big ? Math.round(nP * 0.8) + 12 : 0), land ? 1 : 2); };
+      const lay = rows.map((r) => { fnt(x, 500, fs, SANS); let X = 0, ln = 1; const pos = r.r.map((c) => { const wd = ic + 8 + x.measureText(name(c) + (upRecent(c) ? " ▲" : "")).width + gap * 2;
         if (X + wd > RW && X > 0) { X = 0; ln++; } const p = [X, ln - 1]; X += wd; return p; });
-        const inner = Math.max(1, ln) * (ic + rowP) + rowP; return { s, r, pos, inner, h: Math.max(inner, tabH(s)) }; });
-      const tot = lay.reduce((a, b) => a + b.h + 8, 0);
-      if (y + tot > bottom && !last) continue;
-      const extra = Math.max(0, Math.min(Math.floor((bottom - y - tot) / lay.length), Math.round(60 * s0)));
+        return Object.assign({}, r, { pos, ln, cap: ln, tl: tabL(r) }); });
+      const fsE = Math.max(fs, FLOOR), lineH = Math.max(ic, Math.round(fsE * 1.2)) + rowP;
+      const rowH = (row) => Math.max(row.cap * lineH + rowP, Math.round(row.tl.length * lP * 1.25 + (land ? 12 : 18)));
+      const tot = () => lay.reduce((a, row) => a + rowH(row) + 6, 0);
+      if (y + tot() > bottom && !last) continue;
+      /* still too tall at the smallest size: first leave out the empty rows ("none"), then shorten the longest rows */
+      if (y + tot() > bottom && lay.some((row) => !row.r.length)) { rows = rows.filter((r) => r.r.length); s0 = (land ? 1 : 1.3) + 0.05; continue; }
+      while (y + tot() > bottom && lay.some((row) => row.cap > 1)) { const mx = Math.max(...lay.map((row) => row.cap)); lay.find((row) => row.cap === mx).cap--; }
+      const extra = Math.max(0, Math.min(Math.floor((bottom - y - tot()) / Math.max(1, lay.length)), Math.round(40 * s0)));
       let Y = y;
       for (const row of lay) {
-        row.h += extra; const off = Math.round((row.h - row.inner) / 2);
-        x.fillStyle = SBG[row.s]; rr(x, pad, Y, tab, row.h, 12); x.fill();
-        x.fillStyle = SFG[row.s]; fnt(x, 600, nP, MONO); x.fillText(String(row.s), pad + 16, Y + row.h / 2 + nP * 0.36);
-        const tl = tabL(row.s), ty = Y + row.h / 2 - (tl.length - 1) * lP * 0.625 + lP * 0.36; x.fillStyle = SFG[row.s];
-        tl.forEach((l, i) => x.fillText(l, pad + 16 + nW, ty + i * lP * 1.25));
-        x.fillStyle = "#1a1924"; rr(x, X0 - 6, Y, RW + 6, row.h, 12); x.fill();
-        if (!row.r.length) { fnt(x, 500, fs, SANS); x.fillStyle = C.ink3; x.fillText(w("none_row"), X0 + 8, Y + row.h / 2 + fs * 0.35); }
-        for (let i = 0; i < row.r.length; i++) {
-          const c = row.r[i], [px, ln] = row.pos[i], X = X0 + px + gap / 2, YY = Y + off + rowP + ln * (ic + rowP);
-          await mark(x, c, X, YY, ic);
-          fnt(x, 500, fs, SANS); x.fillStyle = C.ink; x.fillText(name(c), X + ic + 8, YY + ic * 0.68);
-          if (upRecent(c)) { const nw = x.measureText(name(c)).width; x.fillStyle = C.yes; x.fillText(" ▲", X + ic + 8 + nw, YY + ic * 0.68); }
+        const h = rowH(row) + extra, inner = row.cap * lineH + rowP, off = Math.round((h - inner) / 2);
+        if (Y + Math.min(h, 34) > bottom + 2) break;
+        x.fillStyle = row.bg; rr(x, pad, Y, tab, h, 12); x.fill();
+        let tx = pad + 14;
+        if (row.big) { x.fillStyle = row.fg; fnt(x, 600, nP, MONO); x.fillText(row.big, tx, Y + h / 2 + nP * 0.36); tx += Math.round(nP * 0.8) + 12; }
+        const ty = Y + h / 2 - (row.tl.length - 1) * lP * 0.625 + lP * 0.36; x.fillStyle = row.fg; fnt(x, 600, lP, SANS);
+        row.tl.forEach((l, i) => x.fillText(l, tx, ty + i * lP * 1.25));
+        x.fillStyle = "#1a1924"; rr(x, X0 - 6, Y, RW + 16, h, 12); x.fill();
+        if (!row.r.length) { fnt(x, 500, fs, SANS); x.fillStyle = C.ink3; x.fillText(w("none_row"), X0 + 8, Y + h / 2 + fsE * 0.35); }
+        fnt(x, 500, fs, SANS);
+        const nmW = (c) => ic + 8 + x.measureText(name(c) + (upRecent(c) ? " ▲" : "")).width + gap * 2;
+        let shown = row.r.length;
+        if (row.cap < row.ln) { /* the rest of the row as "+N more", in the last line's room */
+          shown = row.pos.filter(([, ln]) => ln < row.cap).length;
+          while (shown > 0 && row.pos[shown - 1][1] === row.cap - 1 && row.pos[shown - 1][0] + nmW(row.r[shown - 1]) + x.measureText(w("more")(row.r.length - shown)).width > RW) shown--;
         }
-        Y += row.h + 8;
-      }
-      return;
-    }
-  }
-  function list(x, W2, pad, y, bottom, rows) {
-    const items = []; rows.forEach(([s, r]) => { items.push({ s, n: r.length }); r.forEach((c) => items.push({ c })); });
-    for (let s0 = 1; s0 >= 0.5; s0 -= 0.05) {
-      const fs = Math.round(22 * s0), lh = Math.round(fs * 1.5), hh = Math.round(fs * 1.9);
-      const h = items.reduce((a, it) => a + (it.c ? lh : hh), 0);
-      const cols = y + h <= bottom ? 1 : y + h / 2 + hh <= bottom ? 2 : 0;
-      if (!cols && s0 > 0.51) continue;
-      const nc = cols || 2, cw = (W2 - pad * 2 - (nc - 1) * 24) / nc;
-      let col = 0, Y = y; const lim = h / nc;
-      let used = 0;
-      for (const it of items) {
-        const step = it.c ? lh : hh;
-        if (nc > 1 && col === 0 && used >= lim && !it.c) { col = 1; Y = y; }
-        const X = pad + col * (cw + 24);
-        if (!it.c) { const pw = pill(x, it.s, X, Y + 6, Math.round(fs * 1.3), true); fnt(x, 500, Math.round(fs * 0.85), SANS); x.fillStyle = C.ink3; x.fillText(`× ${it.n}`, X + pw + 10, Y + 6 + fs); }
-        else { const c = it.c; fnt(x, 600, fs, SANS); x.fillStyle = C.ink; const nm = name(c) + (upRecent(c) ? " ▲" : ""); x.fillText(nm, X, Y + fs);
-          const nw = x.measureText(nm).width + 12; fnt(x, 500, Math.round(fs * 0.82), SANS); x.fillStyle = C.ink2;
-          const tail = [scheme(c), c.since ? w("since")(fmtDate(c.since.date)) : "", c.card && c.card.src ? host(c.card.src) : ""].filter(Boolean).join(" · ");
-          x.fillText(clamp(x, tail, cw - nw, 1)[0] || "", X + nw, Y + fs); }
-        Y += step; used += step;
-        if (nc > 1 && col === 0 && Y > bottom - lh) { col = 1; Y = y; }
+        const ty0 = Y + off + rowP, cy = (ln) => ty0 + ln * lineH, ty2 = (ln) => cy(ln) + Math.round((lineH - rowP) / 2 + fsE * 0.36);
+        for (let i = 0; i < shown; i++) {
+          const c = row.r[i], [px, ln] = row.pos[i], X = X0 + px + gap / 2;
+          await mark(x, c, X, cy(ln) + Math.round((lineH - rowP - ic) / 2), ic);
+          fnt(x, 500, fs, SANS); x.fillStyle = C.ink; x.fillText(name(c), X + ic + 8, ty2(ln));
+          if (upRecent(c)) { const nw = x.measureText(name(c)).width; x.fillStyle = C.yes; x.fillText(" ▲", X + ic + 8 + nw, ty2(ln)); }
+        }
+        if (shown < row.r.length) { const lp = shown ? row.pos[shown - 1] : [0, 0]; fnt(x, 500, fs, SANS);
+          const lx = shown ? lp[0] + nmW(row.r[shown - 1]) : 0;
+          x.fillStyle = C.ink3; x.fillText(w("more")(row.r.length - shown), X0 + lx + gap / 2, ty2(shown ? lp[1] : 0)); }
+        Y += h + 6;
       }
       return;
     }
   }
 
-  /* 2-4 chains side by side, row by row */
+  /* 2-4 chains side by side, row by row (no government row: it is the same for every chain, a fact about government systems) */
   async function drawCompare(x, W2, H, j) {
-    const cs = (j.ids || []).map(chainOf).filter(Boolean).slice(0, 4); bg(x, W2, H);
-    const og = W2 === 1200, pad = og ? 48 : 56;
+    const m = meta(j), cs = m.cs; bg(x, W2, H);
+    const land = W2 > H, pad = land ? 48 : 56;
     let y = await head(x, W2, pad, fmtDate(D.asof));
-    const addr = j.addr || pageAddr(cs.length === 2 && cs.every((c) => c.rank != null) ? `compare/${cs.map((c) => c.id).join("-vs-")}/` : `compare/?c=${cs.map((c) => c.id).join(",")}`);
-    const bottom = foot(x, W2, H, pad, { hook: w("cmp_hook"), addr, by: j.by, fix: !og });
-    fnt(x, 600, og ? 34 : 44, HEAD); x.fillStyle = C.ink;
-    y = lines(x, clamp(x, w("cmp_t")(cs.map(name).join(zh() ? "、" : ", ")), W2 - pad * 2, og ? 1 : 2), pad, y + (og ? 46 : 54), og ? 42 : 54) + (og ? 4 : 14);
-    const labW = og ? 170 : 0, gap = 18, cw = (W2 - pad * 2 - labW - gap * (cs.length - 1)) / cs.length;
+    const bottom = foot(x, W2, H, pad, { hook: m.hook, addr: m.addr, by: j.by, fix: SZ !== "og" });
+    const t = fit(x, m.line, W2 - pad * 2, land ? 1 : 2, land ? [32, 30, 28, 26] : [42, 38, 34], 600, HEAD); x.fillStyle = C.ink;
+    y = lines(x, t.ls, pad, y + t.px + 6, Math.round(t.px * 1.2)) + (land ? 4 : 14);
+    const labW = land ? 196 : 0, gap = 18, cw = (W2 - pad * 2 - labW - gap * (cs.length - 1)) / cs.length;
     const X = (i) => pad + labW + i * (cw + gap);
-    for (let i = 0; i < cs.length; i++) { const ms = og ? 34 : 44; await mark(x, cs[i], X(i), y, ms); fnt(x, 600, og ? 22 : 28, HEAD); x.fillStyle = C.ink; x.fillText(clamp(x, name(cs[i]), cw - ms - 10, 1)[0], X(i) + ms + 10, y + ms * 0.7); }
-    y += (og ? 34 : 44) + 14;
-    const rowsDef = [["c_stage", (c) => null], ["c_use", (c) => lead(c)], ["c_scheme", scheme], ["c_exp", (c) => exposed(c).big || exposed(c).text], ["c_next", nextStep], ["c_dl", (c) => deadline(c).text]];
-    const fs = og ? 16 : 22, lh = Math.round(fs * 1.32), labH = og ? 0 : 34, stageH = og ? 40 : 52, gapR = og ? 12 : 20;
-    /* each row as tall as its longest cell, trimmed from the longest rows down until all six fit */
+    const ms = land ? 32 : 44;
+    for (let i = 0; i < cs.length; i++) { await mark(x, cs[i], X(i), y, ms); fnt(x, 600, land ? 24 : 28, HEAD); x.fillStyle = C.ink; x.fillText(clamp(x, name(cs[i]), cw - ms - 10, 1)[0], X(i) + ms + 10, y + ms * 0.76); }
+    y += ms + (land ? 16 : 22);
+    const rowsDef = [["c_stage", () => null], ["c_use", (c) => lead(c)], ["c_scheme", scheme], ["c_exp", (c) => exposed(c).big || exposed(c).text], ["c_next", nextStep]];
+    const fs = 22, fsE = Math.max(fs, FLOOR), lh = Math.round(fsE * 1.25), labH = land ? 0 : 34, stageH = land ? 46 : 56, gapR = land ? 10 : 18;
+    /* each row as tall as its longest cell, trimmed from the longest rows down until all fit */
     fnt(x, 500, fs, SANS);
     const need = rowsDef.map(([k, f]) => k === "c_stage" ? 0 : Math.max(...cs.map((c) => wrap(x, f(c) || "—", cw).length)));
-    const caps = need.map((n) => Math.min(n, og ? 2 : 4));
-    const height = () => rowsDef.reduce((a, [k], r) => a + (k === "c_stage" ? stageH : labH + caps[r] * lh + gapR), 0);
-    while (height() > bottom - y && caps.some((n) => n > 1)) { const m = Math.max(...caps); caps[caps.lastIndexOf(m)]--; }
-    const extra = Math.max(0, Math.min(og ? 8 : 24, Math.floor((bottom - y - height()) / rowsDef.length)));
+    const caps = need.map((n) => Math.min(n, land ? 2 : 4));
+    const height = () => rowsDef.reduce((a, [k], r) => a + (k === "c_stage" ? stageH : caps[r] ? labH + caps[r] * lh + gapR : 0), 0);
+    /* what to give up first when it does not fit: lines of "next", then of the others, then the "next" row itself */
+    while (height() > bottom - y) { /* give up, in this order: lines of "next", the "next" row, then lines of use, scheme, exposed */
+      if (caps[4] > 1) caps[4]--; else if (caps[4] > 0) caps[4] = 0; else { const r = [1, 2, 3].find((i) => caps[i] > 1); if (r == null) break; caps[r]--; } }
+    const extra = Math.max(0, Math.min(land ? 10 : 24, Math.floor((bottom - y - height()) / rowsDef.length)));
     rowsDef.forEach(([k, f], r) => {
+      if (k !== "c_stage" && !caps[r]) return;
       const h = (k === "c_stage" ? stageH : labH + caps[r] * lh + gapR) + extra;
-      if (y + h > bottom + extra) return;
+      if (y + h > bottom + extra + 2) return;
       x.strokeStyle = C.line; x.lineWidth = 1; x.beginPath(); x.moveTo(pad, y - 6); x.lineTo(W2 - pad, y - 6); x.stroke();
-      if (k === "c_stage") { cs.forEach((c, i) => pill(x, c.stage, X(i), y + 2, og ? 28 : 36, true)); y += h; return; }
-      if (og) { fnt(x, 600, 13, MONO); x.fillStyle = C.ink3; clamp(x, w(k).toUpperCase(), labW - 14, 2).forEach((l, i) => x.fillText(l, pad, y + 14 + i * 17)); }
-      else { fnt(x, 600, 22, MONO); x.fillStyle = C.ink3; x.fillText(w(k).toUpperCase(), pad, y + 22); }
+      if (land) { fnt(x, 600, 21, SANS); x.fillStyle = C.ink3; x.fillText(clamp(x, w(k), labW - 14, 1)[0], pad, y + (k === "c_stage" ? 28 : fsE + 2)); }
+      if (k === "c_stage") { const ph = land ? 34 : 38; cs.forEach((c, i) => { fnt(x, 600, Math.round(ph * 0.5), SANS); const full2 = x.measureText(`${c.stage} · ${stageName(c.stage)}`).width + ph * 0.8 <= cw;
+        const pw = pill(x, c.stage, X(i), y + 2, ph, full2);
+        if (!full2) { fnt(x, 500, 22, SANS); x.fillStyle = C.ink2; x.fillText(clamp(x, stageName(c.stage), cw - pw - 10, 1)[0], X(i) + pw + 10, y + 2 + ph * 0.7); } }); y += h; return; }
+      if (!land) { fnt(x, 600, 22, SANS); x.fillStyle = C.ink3; x.fillText(w(k), pad, y + 22); }
       cs.forEach((c, i) => {
-        fnt(x, k === "c_use" ? 600 : 500, fs, SANS); x.fillStyle = k === "c_use" ? (canUse(c) ? C.yes : c.stage === 3 ? C.mid : C.no) : C.ink;
-        lines(x, clamp(x, f(c) || "—", cw, caps[r]), X(i), y + labH + fs + 2, lh);
+        fnt(x, k === "c_use" ? 600 : 500, fs, SANS); x.fillStyle = k === "c_use" ? useCol(c) : C.ink;
+        lines(x, clamp(x, f(c) || "—", cw, caps[r]), X(i), y + labH + fsE + 2, lh);
       });
       y += h;
     });
   }
 
-  const KINDS = { view: drawView, page: drawPage, chain: drawChain, tier: drawMany, list: drawMany, compare: drawCompare };
+  const KINDS = { view: drawView, page: drawPage, chain: drawChain, card: drawChain, flash: drawFlash, number: drawNumber, gov: drawGov, overview: drawMany, tier: drawMany, list: drawMany, compare: drawCompare };
   let fontsP = null;
   /* the fonts the images use, loaded once (Chinese glyphs from Noto Sans SC, so every machine draws the same image) */
   function fonts() {
@@ -403,7 +557,7 @@
     const l = document.createElement("link"); l.rel = "stylesheet";
     l.href = "https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600&family=Noto+Sans+SC:wght@500;600&display=block";
     document.head.appendChild(l);
-    const sample = zh() ? "抗量子区块链进度表阶段持币人今天能用吗主网测试网提案研究暂无公开进展默认可选" : "Post-Quantum 0123456789";
+    const sample = zh() ? "抗量子区块链进度表阶段持币人今天能用吗主网测试网提案研究暂无公开进展默认可选政府时间表" : "Post-Quantum 0123456789";
     fontsP = new Promise((ok) => { l.onload = ok; l.onerror = ok; setTimeout(ok, 6000); })
       .then(() => Promise.all(["500 20px Inter", "600 20px Inter", "500 20px 'JetBrains Mono'", "600 20px 'JetBrains Mono'", "600 20px 'Space Grotesk'", "500 20px 'Noto Sans SC'", "600 20px 'Noto Sans SC'"]
         .map((f) => document.fonts.load(f, sample).catch(() => null))));
@@ -412,8 +566,9 @@
   /* draw one image: job {kind, size: og|x|tg, ...}; returns the canvas */
   async function draw(job, canvas) {
     await fonts();
-    const [W2, H] = SIZES[job.size] || SIZES.og;
-    FLOOR = W2 === 1200 ? 0 : 22; MIN = Infinity;
+    SZ = SIZES[job.size] ? job.size : "og";
+    const [W2, H] = SIZES[SZ];
+    FLOOR = SZ === "og" ? 0 : Math.round(W2 * 22 / 1080); MIN = Infinity;
     const cv = canvas || document.createElement("canvas");
     cv.width = W2; cv.height = H;
     const x = cv.getContext("2d");
@@ -422,7 +577,7 @@
     api.minFont = MIN;
     return cv;
   }
-  const api = window.PQCards = { minFont: 0, draw, SIZES, scopeIds, titleFor, top20, chainOf, lead, scheme, exposed, nextStep, deadline, canUse, hookOf, upRecent,
+  const api = window.PQCards = { minFont: 0, draw, meta, SIZES, scopeIds, titleFor, top20, chainOf, lead, scheme, exposed, nextStep, deadline, canUse, hookOf, upRecent, w,
     /* for scripts/og_cards.py: one job in, a PNG data URL out */
     png: async (job) => (await draw(job)).toDataURL("image/png") };
 })();

@@ -2129,3 +2129,13 @@ table.cmp tbody th{width:10rem;font-size:var(--t-xs);letter-spacing:.06em;text-t
   table.cmp td{display:block;padding:var(--sp-1) 0;border:0}
   table.cmp td::before{content:attr(data-l);display:block;font-weight:600;color:var(--ink);font-size:var(--t-xs)}
 }
+/* 0.7.5 news moment and project team (requirement §8) */
+.card.flash{margin:16px 0;padding:16px 18px}
+.card.flash h2{font-size:17px;margin:0 0 4px}
+.fl-t{width:100%;margin:10px 0 0;border-collapse:collapse}
+.fl-t tr{display:block;border-top:1px solid var(--line);padding:10px 0 0;margin-bottom:10px}
+.fl-t th{display:block;text-align:left;font-weight:500;margin:0 0 6px}
+.fl-t td.row-btns{display:flex;flex-wrap:wrap;gap:8px;padding:0}
+.team-c .emb-prev{margin-bottom:10px}
+.team-c .snips{display:grid;gap:10px}
+.mk-sel{width:100%;max-width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;border-color:var(--line-2)}

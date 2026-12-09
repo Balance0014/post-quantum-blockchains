@@ -263,28 +263,43 @@ const UI = {
     data_dl_h: "Download", data_files: { "chains.csv": "One row per chain, for spreadsheets", "chains.json": "Every chain with its stage, evidence and milestones", "network.json": "The latest daily network check", "sources.json": "Pinned primary sources" },
     data_ai_h: "For AI assistants", data_ai_p: "llms.txt: every page and data file in plain text.",
     /* 0.7.5 sharing */
-    sf_none: "No post-quantum scheme yet", sf_rule: "stage rule", sf_dl: "NIST: quantum-vulnerable signatures (ECDSA, EdDSA, RSA) deprecated after 2030, disallowed after 2035", sf_dl_na: "Not needed: it signs with post-quantum keys already",
+    sf_none: "No post-quantum scheme yet", sf_rule: "stage rule", sf_dl: "US government systems (NIST IR 8547): quantum-vulnerable signatures (ECDSA, EdDSA, RSA) deprecated after 2030, disallowed after 2035",
     sf_exp: ["Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys; post-quantum keys run only on a testnet", "Accounts that have not switched to post-quantum keys", ""],
     mk_open: "Make an image", mk_open_view: "Make an image of this list", mk_open_chain: "Make an image of this chain", mk_mine: "Make one for your coin",
     mk_eyebrow: "Share", mk_title: "Make an image", mk_lede: "Pick a style, the chains and a size. Add your name if you like; our source, the address and the date go on by themselves, and the link opens the same view.",
-    mk_kind: "Style", mk_kinds: { tier: "Stage rows", list: "Grouped list", compare: "Compare 2–4", card: "One chain" },
+    mk_kind: "Style", mk_kinds: { chain: "One chain", number: "Big number", flash: "Stage change", compare: "Compare 2–4", gov: "Government timeline", overview: "Overview" },
+    mk_group: "Group by", mk_groups: { stage: "Stage", fam: "Signature family", use: "Usable today", cat: "Native or upgrading" },
+    mk_num: "Number", mk_flash: "Which change", mk_flash_none: "No stage change in the last 90 days and no new milestone in the last 7.",
     mk_scope: "Chains", mk_scopes: { top20: "20 largest by market cap", native: "Post-quantum native", pick: "Pick your own" },
-    mk_size: "Size", mk_sizes: { x: "X · portrait", tg: "Telegram · square" },
+    mk_size: "Size", mk_sizes: { x: "X · landscape 16:9", tg: "Telegram · square" },
     mk_pick: "Add a chain", mk_picked: (n, m) => `${n} picked, up to ${m}`, mk_need: (n) => `Pick at least ${n} chain${n === 1 ? "" : "s"}`,
     mk_by: "Your name or @handle (optional)", mk_wait: "Drawing…", mk_dl: "Download PNG", mk_copy: "Copy image", mk_share: "Share image…", mk_copied: "Image copied",
     mk_text: "Text to post with it", mk_copy_t: "Copy text", mk_post_x: "Post on X", mk_post_tg: "Send on Telegram", mk_link: "The link opens",
     mk_note: "Images and text are free to reuse under CC BY 4.0; the credit is printed on them.",
-    mk_t_card: (n, s, sn, lead) => `${n}: stage ${s} on the 0–5 scale (${sn}). Can holders use post-quantum signatures today? ${lead}`,
-    mk_t_cmp: (list) => `Post-quantum stage, 0 to 5: ${list}.`, mk_t_hook: (n) => `All ${n} chains, each stage with its source`, mk_t_src: "Source: Post-Quantum Blockchains by @balance0014",
+    mk_t_stage: (s, sn) => `Stage ${s} of 0 to 5: ${sn}.`,
+    mk_t_cmp: (list) => `Post-quantum stage, 0 to 5: ${list}.`, mk_t_hook: (n) => `All ${n} chains, each stage with its source`, mk_t_src: "Source: Post-Quantum Blockchains (@balance0014)",
+    /* the top line of an image and its text: what it means for holders, from the stage (the chain page's "Can holders use it today?") */
+    hold_line: (n, s, tool, wal) => { const t = s === 5 ? "holders use post-quantum signatures by default" : s === 4 ? (tool ? "holders can switch to post-quantum signatures today, if they opt in" : wal ? "post-quantum signatures work on mainnet today" : "post-quantum signatures work on mainnet; no wallet support confirmed yet") : s === 3 ? "post-quantum signatures run only on a testnet so far" : "holders cannot use post-quantum signatures yet";
+      return n ? `${n}: ${t}` : t.charAt(0).toUpperCase() + t.slice(1); },
+    fl_now: (s, sn) => `Now at stage ${s}: ${sn}`, fl_moved: (n, a, b, d) => `${n} moved from stage ${a} to stage ${b} on ${d}.`, fl_event: (n, t, d) => `${n}, ${d}: ${t}.`,
+    fl_h: "Ready to post", fl_d: "Stage changes and milestones of the last 7 days, with ready images, under CC BY 4.0.",
+    fl_x: "Image for X", fl_tg: "Image for Telegram", fl_more: "Text, size and your name", fl_new: (a, b, d) => `Stage ${a} to ${b} on ${d}`, fl_ev: (t, d) => `${t}, ${d}`,
+    team_h: "For the project team", team_d: "The stage as a badge for your site or README. It updates itself and links here.", team_card: "Latest card for this chain",
+    num_src: (d) => `Counted from our stages on ${d}; each stage cites its primary source on the chain page.`, t_native_l: (n) => `${n} chains were built post-quantum from the first block`,
+    /* beside the big number: what it is counted out of (the sentence above it says what it means) */
+    nums: { top20: "of the 20 largest chains by market cap", use: (n) => `of the ${n} chains we track, on mainnet today`,
+      native: (n) => `of the ${n} chains we track: post-quantum from the first block`, zero: (n) => `of the ${n} chains we track: no public post-quantum work`, up30: "chains, in the last 30 days" },
+    num_line: { use: (k, n) => `${k} of the ${n} chains we track let holders use post-quantum signatures on mainnet today`, zero: (k, n) => `${k} of the ${n} chains we track show no public post-quantum work yet`,
+      up30: (k) => `${k} ${k === 1 ? "chain" : "chains"} moved up a stage in the last 30 days` },
     vw_eyebrow: "Filtered view", vw_back: "All chains", vw_h: (n, N, lab) => `${n} of ${N} chains: ${lab}`, vw_all_h: (n) => `All ${n} chains`,
     vw_top: (k) => k === 0 ? "None of the 20 largest chains lets holders use post-quantum signatures today" : `Only ${k} of the 20 largest chains ${k === 1 ? "lets" : "let"} holders use post-quantum signatures today`,
     vw_top_d: "The 20 largest chains we track, by market cap, with each one's stage and the source behind it.",
     vw_d: (N) => `This view of the ${N} chains we track, with each stage's source on the chain's page.`, vw_none: "No chain matches this view today.", vw_all: "Open in the full table with more filters",
     cmp_eyebrow: "Compare", cmp_title: "Compare chains", cmp_t: (names) => `${names}: where each stands on post-quantum signatures`,
-    cmp_lede: "Up to four chains side by side: stage, whether holders can use post-quantum signatures today, the scheme, what is still exposed, what to watch next and the deadline.",
+    cmp_lede: "Up to four chains side by side: stage, whether holders can use post-quantum signatures today, the scheme, what is still exposed and what to watch next.",
     cmp_add: "Add a chain (up to 4)", cmp_rm: (n) => `Remove ${n}`, cmp_need: "Pick 2 to 4 chains to compare.", cmp_change: "Change the chains", cmp_row: "Row", cmp_basis: "stage basis",
     cmp_note: "Each cell is the chain page's own line; the page links every one to its source.",
-    c_stage: "Stage", c_use: "Use today", c_scheme: "Scheme · standard", c_exp: "Still exposed", c_next: "Next to watch", c_dl: "Deadline",
+    c_stage: "Stage", c_use: "Use today", c_scheme: "Scheme · standard", c_exp: "Still exposed", c_next: "Next to watch", c_dl: "Government timeline",
     fx_eyebrow: "Corrections and listings", fx_title: "Missing or misplaced?", fx_page: "Page", fx_now: "Listed now",
     fx_lede: "Tell us with a source. We check every request against the published stage rules, reply within 2 days and usually decide within 3. No stage is ever paid for.",
     fx_add: "A chain is missing", fx_add_d: "Name it and link its code, its network and the post-quantum work it has shipped.", fx_add_b: "Request a listing",
@@ -585,28 +600,41 @@ const UI = {
     data_dl_h: "下载", data_files: { "chains.csv": "每条链一行，可用表格软件打开", "chains.json": "每条链的阶段、依据和里程碑", "network.json": "最近一次每日网络巡查", "sources.json": "固定版本的原始出处" },
     data_ai_h: "给 AI 助手", data_ai_p: "llms.txt：全站页面和数据文件的纯文本清单。",
     /* 0.7.5 分享 */
-    sf_none: "暂无抗量子签名方案", sf_rule: "阶段规则", sf_dl: "NIST：易受量子攻击的签名（ECDSA、EdDSA、RSA）2030 年后弃用，2035 年后禁用", sf_dl_na: "不涉及：已经在用抗量子签名",
+    sf_none: "暂无抗量子签名方案", sf_rule: "阶段规则", sf_dl: "美国政府系统（NIST IR 8547）：易受量子攻击的签名（ECDSA、EdDSA、RSA）2030 年后弃用，2035 年后禁用",
     sf_exp: ["主网所有账户仍用传统签名", "主网所有账户仍用传统签名", "主网所有账户仍用传统签名", "主网所有账户仍用传统签名；抗量子密钥只在测试网上跑", "没有换成抗量子密钥的账户", ""],
     mk_open: "做一张图", mk_open_view: "把这份清单做成图", mk_open_chain: "给这条链做一张图", mk_mine: "给你的币也做一张",
     mk_eyebrow: "分享", mk_title: "做一张图", mk_lede: "选样式、选链、选尺寸。可以署上你的名字；我们的出处、网址和日期会自动印上，图上的链接打开就是同一个视图。",
-    mk_kind: "样式", mk_kinds: { tier: "按阶段分行", list: "分组清单", compare: "对比 2–4 条", card: "单条链" },
+    mk_kind: "样式", mk_kinds: { chain: "单条链", number: "大数字", flash: "阶段变化快讯", compare: "对比 2–4 条", gov: "政府时间表", overview: "总览" },
+    mk_group: "分组", mk_groups: { stage: "阶段", fam: "签名家族", use: "今天能不能用", cat: "原生还是升级中" },
+    mk_num: "数字", mk_flash: "哪一次变化", mk_flash_none: "近 90 天没有阶段变化，近 7 天没有新进展。",
     mk_scope: "选哪些链", mk_scopes: { top20: "市值最大的 20 条", native: "原生抗量子链", pick: "自己挑" },
-    mk_size: "尺寸", mk_sizes: { x: "X · 竖版", tg: "电报 · 方版" },
+    mk_size: "尺寸", mk_sizes: { x: "X · 横版 16:9", tg: "电报 · 方版" },
     mk_pick: "加一条链", mk_picked: (n, m) => `已选 ${n} 条，最多 ${m} 条`, mk_need: (n) => `至少选 ${n} 条`,
     mk_by: "你的名字或 @账号（选填）", mk_wait: "正在画图…", mk_dl: "下载 PNG", mk_copy: "复制图片", mk_share: "分享图片…", mk_copied: "图片已复制",
     mk_text: "配图文字", mk_copy_t: "复制文字", mk_post_x: "发到 X", mk_post_tg: "发到电报", mk_link: "链接打开的是",
     mk_note: "图和文字按 CC BY 4.0 免费使用，署名已印在图上。",
-    mk_t_card: (n, s, sn, lead) => `${n}：抗量子进度阶段 ${s}（共 0–5，${sn}）。持币人今天能用抗量子签名吗？${lead}`,
-    mk_t_cmp: (list) => `抗量子进度（阶段 0–5）：${list}。`, mk_t_hook: (n) => `${n} 条链，每个阶段都有出处`, mk_t_src: "数据来源：抗量子区块链进度表 @balance0014",
+    mk_t_stage: (s, sn) => `阶段 ${s}（共 0–5）：${sn}。`,
+    mk_t_cmp: (list) => `抗量子进度（阶段 0–5）：${list}。`, mk_t_hook: (n) => `${n} 条链，每个阶段都有出处`, mk_t_src: "数据：抗量子区块链进度表 @balance0014",
+    hold_line: (n, s, tool, wal) => { const t = s === 5 ? "持币人默认就在用抗量子签名" : s === 4 ? (tool ? "持币人今天就能选用抗量子签名" : wal ? "主网今天就能用抗量子签名" : "主网能用抗量子签名，还没核实到钱包支持") : s === 3 ? "抗量子签名目前只在测试网上" : "持币人还不能用抗量子签名";
+      return n ? `${n}：${t}` : t; },
+    fl_now: (s, sn) => `现在在阶段 ${s}：${sn}`, fl_moved: (n, a, b, d) => `${n} ${d} 从阶段 ${a} 升到阶段 ${b}。`, fl_event: (n, t, d) => `${n}，${d}：${t}。`,
+    fl_h: "现成的图和文字", fl_d: "近 7 天的阶段变化和新进展，图已做好，按 CC BY 4.0 使用。",
+    fl_x: "X 用图", fl_tg: "电报用图", fl_more: "文字、尺寸和署名", fl_new: (a, b, d) => `${d} 阶段 ${a} 到 ${b}`, fl_ev: (t, d) => `${d} ${t}`,
+    team_h: "给项目方", team_d: "阶段徽章放到网站或 README 上，自动更新并链回本页。", team_card: "这条链最新的卡片",
+    num_src: (d) => `按 ${d} 的阶段计数；每个阶段的一手出处都在链页上。`, t_native_l: (n) => `${n} 条链从第一个区块起就是抗量子的`,
+    nums: { top20: "市值最大的 20 条链里", use: (n) => `收录的 ${n} 条链里，主网今天能用的`,
+      native: (n) => `收录的 ${n} 条链里，从第一个区块起就抗量子的`, zero: (n) => `收录的 ${n} 条链里，暂无公开进展的`, up30: "条链，近 30 天" },
+    num_line: { use: (k, n) => `收录的 ${n} 条链里，主网今天能用抗量子签名的有 ${k} 条`, zero: (k, n) => `收录的 ${n} 条链里，${k} 条还没有公开的抗量子进展`,
+      up30: (k) => `近 30 天有 ${k} 条链升了阶段` },
     vw_eyebrow: "筛选视图", vw_back: "全部链", vw_h: (n, N, lab) => `${N} 条链里 ${n} 条：${lab}`, vw_all_h: (n) => `全部 ${n} 条链`,
     vw_top: (k) => k === 0 ? "市值最大的 20 条链，今天还没有一条能用抗量子签名" : `市值最大的 20 条链里，只有 ${k} 条今天能用抗量子签名`,
     vw_top_d: "我们收录的链里按市值最大的 20 条，每条的阶段和背后的出处。",
     vw_d: (N) => `收录的 ${N} 条链里的这一部分；每个阶段的出处在各链页上。`, vw_none: "今天没有符合这个视图的链。", vw_all: "到完整表格里加更多筛选",
     cmp_eyebrow: "对比", cmp_title: "对比几条链", cmp_t: (names) => `${names}：抗量子签名各走到哪一步`,
-    cmp_lede: "最多四条链并排：阶段、持币人今天能不能用抗量子签名、签名方案、还暴露什么、下一步看什么、期限。",
+    cmp_lede: "最多四条链并排：阶段、持币人今天能不能用抗量子签名、签名方案、还暴露什么、下一步看什么。",
     cmp_add: "加一条链（最多 4 条）", cmp_rm: (n) => `移除${n}`, cmp_need: "选 2 到 4 条链来对比。", cmp_change: "换几条链", cmp_row: "项目", cmp_basis: "阶段依据",
     cmp_note: "每一格都是链页上的原句；链页上每一句都链到出处。",
-    c_stage: "阶段", c_use: "今天能用", c_scheme: "方案 · 标准", c_exp: "还暴露什么", c_next: "下一步看什么", c_dl: "期限",
+    c_stage: "阶段", c_use: "今天能用", c_scheme: "方案 · 标准", c_exp: "还暴露什么", c_next: "下一步看什么", c_dl: "政府时间表",
     fx_eyebrow: "纠错和收录", fx_title: "漏了或放错了？", fx_page: "页面", fx_now: "现在的阶段",
     fx_lede: "带上出处告诉我们。每一条都按公开的阶段规则核对，2 天内回复，一般 3 天内出结果。评定阶段从不收钱。",
     fx_add: "漏了一条链", fx_add_d: "写上名字，附上它的代码、网络和已经上线的抗量子功能。", fx_add_b: "申请收录",
@@ -1590,7 +1618,7 @@ const shareURL = (k, u, t) => { const mk = { x: "x", telegram: "tg" }[k]; if (mk
 const ogTitle = () => (document.querySelector('meta[property="og:title"]') || {}).content || document.title;
 /* the main pages share themselves from a button by the title; the address is the page's canonical one */
 const PG_SHARE = { home: "", x: "x/", attention: "attention/", milestones: "milestones/", official: "official/", designers: "designers/", changes: "changes/" };
-const pgShare = (view) => `<div class="pg-share">${shareMenu({ id: "page", label: L("sh_page"), date: D.asof, url: D.site_url + (view === "changes" && D.issue ? `changes/${D.issue}/` : PG_SHARE[view]) })}${view === "home" ? btnMake("k=tier&s=top20") : ""}</div>`;
+const pgShare = (view) => `<div class="pg-share">${shareMenu({ id: "page", label: L("sh_page"), date: D.asof, url: D.site_url + (view === "changes" && D.issue ? `changes/${D.issue}/` : PG_SHARE[view]) })}${view === "home" ? btnMake("k=overview&s=top20") : ""}</div>`;
 function shareMenu(o) {
   const pop = `sh-${o.id}`;
   const rows = [
@@ -2018,7 +2046,7 @@ function renderTable(write) {
   /* the toolbar's share and make links follow the filters: a real address for this view, and an image of its chains */
   const tsh = document.getElementById("tb-share"), tmk = document.getElementById("tb-make");
   if (tsh) tsh.href = tableShareURL().replace(/^https?:\/\/[^/]+/, "");
-  if (tmk) { const rows = filtered(); tmk.href = isDefault() ? makeURL("k=tier&s=top20") : makeURL(`k=tier&s=pick&c=${rows.slice(0, 40).map((c) => c.id).join(",")}`); }
+  if (tmk) { const rows = filtered(); tmk.href = isDefault() ? makeURL("k=overview&s=top20") : makeURL(`k=overview&s=pick&c=${rows.slice(0, 40).map((c) => c.id).join(",")}`); }
   if (write) writeHash();
 }
 function syncSort() {
@@ -2264,7 +2292,7 @@ function renderHome() {
         <label class="search">${ICON_SEARCH}<span class="sr">${esc(L("search"))}</span><input id="q" type="search" autocomplete="off" placeholder="${esc(L("search"))}" value="${esc(state.q)}"><kbd aria-hidden="true">/</kbd></label>
         ${sortHTML()}
         <button type="button" class="btn fopen" id="fopen" aria-haspopup="dialog" aria-controls="fsheet" aria-expanded="false">${ICON_FILTER}${esc(L("fs_open"))}<span class="fon" id="fon">${nOn() || ""}</span></button>
-        <a class="btn tb-share" id="tb-share" href="${esc(tableShareURL())}">${ICON_SHARE}<span>${esc(L("tb_share"))}</span></a>${btnMake("k=tier&s=top20").replace('class="btn sm mk-b"', 'class="btn mk-b" id="tb-make"')}
+        <a class="btn tb-share" id="tb-share" href="${esc(tableShareURL())}">${ICON_SHARE}<span>${esc(L("tb_share"))}</span></a>${btnMake("k=overview&s=top20").replace('class="btn sm mk-b"', 'class="btn mk-b" id="tb-make"')}
       </div>
       <div class="fsheet" id="fsheet" aria-labelledby="fsheet-h">
         <div class="fs-h"><b id="fsheet-h">${esc(L("fs_h"))}</b><button type="button" class="btn icon fs-x" aria-label="${esc(L("fs_close"))}">×</button></div>
@@ -2601,7 +2629,7 @@ function renderChain() {
   const toc = [["d-algo", "d_algo_h"], ...(foldCov ? [] : [["d-cov", "d_cov_h"]]), ["d-prog", "d_prog_h"], ...(hist.length > 1 ? [["d-hist", "hist_h"]] : []), ["d-ev", "d_ev_h"], ["d-bg", "d_bg_h"]];
   put("app", () => `<div class="page">
     <div class="crumb"><a href="${href("")}">← ${esc(L("d_back"))}</a></div>
-    <header class="dhead"><h1>${chainIcon(c, 40)}${esc(name(c))}${lang === "zh" && c.zh_name ? ` <span class="alt">${esc(c.name)}</span>` : ""}${c.formerly ? ` <span class="alt">${esc(L("formerly")(c.formerly))}</span>` : ""}${c.no_team ? " " + noTeam(c) : ""}${newTag(c)}</h1><div class="meta">${meta}</div><div class="pg-share">${shareMenu({ id: "chain", label: L("sh_page"), url: `${D.site_url}chains/${c.id}/`, date: c.reviewed, embed: embedBody(c, D.embed, lang, true) + `<p class="note-small"><a href="${href("data/")}#embed">${esc(L("emb_more"))} →</a></p>`, foot: crdLine(c) })}${btnMake(`k=card&s=pick&c=${c.id}`, L("mk_open_chain"))}</div></header>
+    <header class="dhead"><h1>${chainIcon(c, 40)}${esc(name(c))}${lang === "zh" && c.zh_name ? ` <span class="alt">${esc(c.name)}</span>` : ""}${c.formerly ? ` <span class="alt">${esc(L("formerly")(c.formerly))}</span>` : ""}${c.no_team ? " " + noTeam(c) : ""}${newTag(c)}</h1><div class="meta">${meta}</div><div class="pg-share">${shareMenu({ id: "chain", label: L("sh_page"), url: `${D.site_url}chains/${c.id}/`, date: c.reviewed, embed: embedBody(c, D.embed, lang, true) + `<p class="note-small"><a href="${href("data/")}#embed">${esc(L("emb_more"))} →</a></p>`, foot: crdLine(c) })}${btnMake(`k=chain&c=${c.id}`, L("mk_open_chain"))}</div></header>
     <section class="card answer s${c.stage}" aria-label="${esc(L("q")(name(c)))}"><span class="eyebrow">${esc(L("q")(name(c)))}</span>
       <p class="claim">${esc(L("answer")(c.reviewed, name(c), c.stage, stageName(c.stage)))}</p>${limHTML(c)}
       <dl class="facts"><div><dt>${esc(L("d_algo_h"))}</dt><dd>${algoPre(c) || ssChips(c) || "—"}</dd></div><div><dt>${esc(L("d_cov_h"))}</dt><dd>${esc(L("cov")[c.cov])}</dd></div>${expoFact(c)}<div><dt>${esc(L("f_net"))}</dt><dd>${((w) => `<span class="nw">${dotHTML(c)} ${esc(w[0])}</span>${w.length > 1 ? " " + esc(w.slice(1).join(" ")) : ""}`)(stLab(c).split(" "))}</dd></div></dl>${cardSrc(c)}${c.chips.includes("broken") && c.flab && c.flab.broken ? `<p class="note-small facts-note">${esc(T(c.flab.broken))}</p>` : ""}
@@ -2613,6 +2641,7 @@ function renderChain() {
       <div class="appeal"><a class="btn" href="${fixURL(c)}" target="_blank" rel="noopener" title="${esc(L("appeal_def"))}">${esc(L("appeal"))} ↗</a></div>
       <p class="sc-mark mono" aria-hidden="true">${esc(WM_U)} · ${esc(WM_H)}</p></section>
     ${c.stale_days > 90 ? `<p class="stale" role="note">${esc(L("stale")(c.reviewed, c.stale_days))}</p>` : ""}
+    ${D.flash ? flashCard([D.flash], false) : ""}
     ${D.corr ? `<p class="note-small corr-line"><a href="${href(`changes/${D.corr.slug || D.corr.date}/`)}#${esc(c.id)}">${esc(L("cr_line")(D.corr.date === c.reviewed ? "" : fmtDate(D.corr.date), T(D.corr.short)))} →</a></p>` : ""}
     ${tocNav(toc.map(([id, k]) => [id, L(k)]), "dtoc")}
     <div class="dmain">
@@ -2621,9 +2650,10 @@ function renderChain() {
       ${hist.length > 1 ? dsec("d-hist", L("hist_h"), histHTML) : ""}
       ${dsec("d-ev", L("d_ev_h"), evidence)}
       ${dsec("d-bg", L("d_bg_h"), bg)}
+      ${teamHTML(c)}
     </div>${chainNav()}</div>`);
   if (!PRE) {
-    initCopy(); document.getElementById("app").addEventListener("click", (e) => { const fd = e.target.closest("[data-fold]"); if (fd) foldList(fd); });
+    initCopy(); initFlash(); document.getElementById("app").addEventListener("click", (e) => { const fd = e.target.closest("[data-fold]"); if (fd) foldList(fd); });
   }
 }
 
@@ -2831,14 +2861,14 @@ function renderChanges() {
       : `<p class="note-small rel-none">${esc(L("s90_none"))}</p>`) : relHTML;
     put("app", () => `<div class="page">
     <section class="issue"><span class="eyebrow">${esc(L("c_eyebrow"))}</span><h1>${esc(RC ? L("lp_h") : T(C.title))}</h1>${RC ? `<p data-desc>${esc(L("lp_sub")(lpDays, fmtDate((D.rel && D.rel.date) || D.checked)))}</p>` : ""}</section>
-    ${relTop}${lpHTML}
+    ${IDX && D.flash && D.flash.length ? flashCard(D.flash, true) : ""}${relTop}${lpHTML}
     ${CR ? `<details class="cr-all"><summary>${esc(L("cr_all")(nOf(CR)))}${ICON_CHEV}</summary><p data-desc class="note-small">${esc(L("cr_sub"))}</p><div class="cr-list">${groups}</div></details>` : ""}
     ${olderHTML}
     ${rss}
     ${fixBox}
   </div>`);
     if (!PRE) {
-      initFeedCopy();
+      initFeedCopy(); initFlash();
       /* a chain page's "Corrected" link points to its group: open the fold so the rows show */
       const openTo = () => { const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); const d = t && t.closest("details"); if (d && !d.open) { d.open = true; t.scrollIntoView(); } };
       openTo(); window.addEventListener("hashchange", openTo);
@@ -4079,8 +4109,31 @@ const FACT = {
     if (c.category === "native") return { text: L("expo_native") };
     return { text: c.stage === 5 ? L("cov")[c.cov] || "" : L("sf_exp")[c.stage], src: href("method/") + "#stages", srcL: L("sf_rule") }; },
   next: (c) => T(c.card && c.card.next),
-  deadline: (c) => c.category === "native" || c.stage === 5 ? { text: L("sf_dl_na") } : { text: L("sf_dl"), src: NIST_8547, srcL: "NIST IR 8547" },
+  /* the US government's own timeline for its systems (NIST IR 8547), shown as a fact about government systems, never as a
+     deadline for the chain (专页 12-10); none for a chain that already signs post-quantum by default */
+  deadline: (c) => c.category === "native" || c.stage === 5 ? null : { text: L("sf_dl"), src: NIST_8547, srcL: "NIST IR 8547" },
+  /* the top line of an image: what the stage means for holders, in one plain sentence */
+  hold: (c, bare) => L("hold_line")(bare ? "" : name(c), c.stage, !!(c.card && c.card.tool), /wallet|钱包/i.test(T(c.card && c.card.today) || "")),
 };
+/* the big numbers a reader can put on an image (requirement §2, style 2): each counted from data fields that have sources,
+   with the page that lists what it counts */
+function NUMS() {
+  const t = top20(), n = D.chain_count, cnt = (f) => D.chains.filter(f).length, use = cnt((c) => c.stage >= 4), d = fmtDate(D.asof);
+  const nat = D.chains.filter((c) => c.category === "native"), zero = cnt((c) => c.stage === 0), up = D.chains.filter((c) => c.card && c.card.up30);
+  const out = [
+    { id: "top20", big: `${t.filter((c) => c.stage >= 4).length}/20`, what: L("nums").top20, line: L("vw_top")(t.filter((c) => c.stage >= 4).length), src: L("num_src")(d), land: "view/top-20/", ids: t.filter((c) => c.stage >= 4).map((c) => c.id) },
+    { id: "use", big: String(use), what: L("nums").use(n), line: L("num_line").use(use, n), src: L("num_src")(d), land: "view/view-use/", ids: D.chains.filter((c) => c.stage >= 4).map((c) => c.id) },
+    { id: "native", big: String(nat.length), what: L("nums").native(n), line: L("t_native_l")(nat.length), src: L("num_src")(d), land: "view/cat-native/", ids: nat.map((c) => c.id) },
+    { id: "zero", big: String(zero), what: L("nums").zero(n), line: L("num_line").zero(zero, n), src: L("num_src")(d), land: "view/stage-0/", ids: [] },
+  ];
+  if (up.length) out.push({ id: "up30", big: String(up.length), what: L("nums").up30, line: L("num_line").up30(up.length), src: L("num_src")(d), land: "changes/", ids: up.map((c) => c.id) });
+  /* a published exposure figure (Bitcoin's share of coins with exposed keys, …), credited to its publisher */
+  for (const c of D.chains.slice().sort((a, b) => (a.rank || 999) - (b.rank || 999))) {
+    const e = c.card && c.card.expo; if (!e || !T(e.fig)) continue;
+    out.push({ id: "expo-" + c.id, big: T(e.fig), what: T(e.what), line: `${name(c)}${lang === "zh" ? "：" : ": "}${T(e.what).replace(/[。.]$/, "")}`, src: `${lang === "zh" ? "出处：" : "Source: "}${T(e.pub)}`, land: `chains/${c.id}/`, ids: [c.id] });
+  }
+  return out;
+}
 const NIST_8547 = "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf";
 /* the 20 largest chains we track, by market cap: the scope "20 largest" on images and /view/top-20/ */
 const top20 = () => D.chains.filter((c) => c.rank != null).sort((a, b) => a.rank - b.rank).slice(0, 20);
@@ -4120,6 +4173,30 @@ const ICON_IMG = `<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="t
 /* a small list of chains, as the home table draws them (the same rows) */
 const ledger = (cs) => `<div class="tablebox"><table class="ledger"><thead><tr><th scope="col" class="c-chain">${esc(L("th_chain"))}</th><th scope="col" class="c-stage">${esc(L("th_stage"))}</th><th scope="col" class="c-algo">${esc(L("th_algo"))}</th><th scope="col" class="c-cov">${esc(L("th_cov"))}</th><th scope="col" class="c-latest">${esc(L("th_prog"))}</th><th scope="col" class="c-go"><span class="sr">${esc(L("th_open"))}</span></th></tr></thead><tbody>${cs.map((c) => rowHTML(c)).join("")}</tbody></table></div>`;
 
+/* the news moment (requirement §8): a stage change or new milestone of the last 7 days, with its ready images (drawn at deploy
+   by scripts/og_cards.py at flash/<lang>/<chain>-<date>-x.png and -tg.png) and the image maker for the text, sizes and a
+   name. On /changes/ (every fresh item, with the chain's name) and on the chain's own page */
+const flashImg = (f, z) => `${D.base}flash/${lang}/${f.slug}-${z}.png`;
+const flashWhat = (f, nm) => f.kind === "stage" ? L("fl_moved")(nm, f.from, f.to, fmtDate(f.date)) : L("fl_event")(nm, T(f), fmtDate(f.date));
+function flashCard(items, withNames) {
+  const nmOf = (id) => { const c = (D.chains || []).find((x) => x.id === id); if (c) return name(c); const n = D.names && D.names[id]; return n ? (lang === "zh" && n.zh ? n.zh : n.en) : id; };
+  /* a table: the rows are one template (chain, what moved, date, images), read across like the feed below it */
+  return `<section class="card flash" aria-labelledby="fl-h"><h2 id="fl-h">${esc(L("fl_h"))}</h2><p class="note-small">${esc(L("fl_d"))}</p><table class="fl-t"><tbody>${items.map((f) => `<tr>
+    <th scope="row">${withNames ? `<a href="${chainURL(f.id)}">${esc(nmOf(f.id))}</a>${CO()}` : ""}${esc(f.kind === "stage" ? L("fl_new")(f.from, f.to, fmtDate(f.date)) : L("fl_ev")(L("types")[f.type] || f.type, fmtDate(f.date)))}</th>
+    <td class="row-btns acts"><a class="btn sm fl-dl" href="${flashImg(f, "x")}" download="post-quantum-${f.slug}-x.png">${ICON_DL}<span>${esc(L("fl_x"))}</span></a><a class="btn sm fl-dl" href="${flashImg(f, "tg")}" download="post-quantum-${f.slug}-tg.png">${ICON_DL}<span>${esc(L("fl_tg"))}</span></a><a class="btn sm quiet" href="${esc(makeURL(`k=flash&e=${f.slug}`))}">${esc(L("fl_more"))} →</a></td></tr>`).join("")}</tbody></table></section>`;
+}
+/* a ready image taken from /changes/ or a chain page counts as an image made (requirement §5) */
+const initFlash = () => document.querySelectorAll(".fl-dl").forEach((a) => a.addEventListener("click", () => hit("made")));
+/* the project team's block on every chain page (requirement §8, after L2BEAT): the existing badge and its embed code, and the
+   chain's latest card in the image maker. Stage names only: never "certified", "secure" or "rated" */
+function teamHTML(c) {
+  if (!D.embed) return "";
+  const s = snippets(c, D.embed, lang), q = D.flash ? `k=flash&e=${D.flash.slug}` : `k=chain&c=${c.id}`;
+  return `<section class="dsec team" id="d-team" aria-labelledby="d-team-h"><div class="section-h"><h2 id="d-team-h">${esc(L("team_h"))}</h2><p class="note-small">${esc(L("team_d"))}</p></div>
+    <div class="card team-c"><div class="emb-prev"><figure><figcaption>${esc(L("emb_badge"))}</figcaption><img src="${local(D.embed.badge[lang])}" alt="" width="${D.embed.w[lang][1]}" height="20" loading="lazy"></figure></div>
+    <div class="snips">${snipBox("tm-md", L("emb_md"), s.md)}${snipBox("tm-html", L("emb_html"), s.html)}</div>
+    <p class="row-btns"><a class="btn sm" href="${esc(makeURL(q))}">${ICON_IMG}<span>${esc(L("team_card"))}</span></a></p></div></section>`;
+}
 /* the chain page says where each line of its share card comes from (requirement §3): stage, exposure, deadline */
 /* the sources of the image's two facts the page does not otherwise cite: what is still exposed, and the government deadline
    (the stage's own source is under "Why stage N") */
@@ -4148,7 +4225,7 @@ function renderView() {
   else { const on = KEYS.filter((kk) => state[kk] != null).map((kk) => F[kk].lab(state[kk])).concat(state.q ? [`“${state.q}”`] : []);
     title = on.length ? L("vw_h")(n, D.chain_count, on.join(" · ")) : L("vw_all_h")(n); def = ""; }
   const full = V ? (k === "top" ? `${href("")}#chains?scope=top&sort=stage_d` : `${href("")}#chains?${k}=${encodeURIComponent(v)}`) : `${href("")}#chains${stateQS() ? "?" + stateQS() : ""}`;
-  const mk = V && k === "top" ? "k=tier&s=top20" : V && k === "cat" && v === "native" ? "k=tier&s=native" : `k=tier&s=pick&c=${cs.slice(0, 40).map((c) => c.id).join(",")}`;
+  const mk = V && k === "top" ? "k=overview&s=top20" : V && k === "cat" && v === "native" ? "k=overview&s=native" : `k=overview&s=pick&c=${cs.slice(0, 40).map((c) => c.id).join(",")}`;
   const url = V ? D.site_url + viewPath(k, v) : D.site_url + "view/" + (PRE ? "" : location.search);
   put("app", () => `<div class="page vw">
     <div class="crumb"><a href="${href("")}#chains">← ${esc(L("vw_back"))}</a></div>
@@ -4174,7 +4251,6 @@ function renderCompare() {
     ["c_scheme", (c) => cell(FACT.scheme(c))],
     ["c_exp", (c) => { const e = FACT.exposed(c); return `${e.big ? `<b>${esc(e.big)}</b><br>` : ""}${cell(e.text, e.src, e.srcL)}`; }],
     ["c_next", (c) => cell(FACT.next(c))],
-    ["c_dl", (c) => { const d = FACT.deadline(c); return cell(d.text, d.src, d.srcL); }],
   ];
   const table = cs.length >= 2 ? `<div class="tablebox"><table class="cmp"><thead><tr><th scope="col"><span class="sr">${esc(L("cmp_row"))}</span></th>${cs.map((c) => `<th scope="col"><a href="${chainURL(c.id)}">${chainIcon(c, 24)}${esc(name(c))}</a></th>`).join("")}</tr></thead>
     <tbody>${rows.map(([kk, f]) => `<tr><th scope="row">${esc(L(kk))}</th>${cs.map((c) => `<td data-l="${esc(name(c))}">${f(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : `<p class="vw-none">${esc(L("cmp_need"))}</p>`;
@@ -4210,47 +4286,82 @@ function renderFix() {
   </article></section></div>`);
 }
 
-/* /make/: the image maker. The page is plain HTML until it opens; then app.js loads cards.js (and its fonts) and draws */
-const MK = { kinds: ["tier", "list", "compare", "card"], scopes: ["top20", "native", "pick"], sizes: ["x", "tg"], max: { tier: 40, list: 40, compare: 4, card: 1 }, min: { tier: 1, list: 1, compare: 2, card: 1 } };
+/* /make/: the image maker (requirement §2: six styles over one drawer, 专页 12-10). The page is plain HTML until it opens;
+   then app.js loads cards.js (and its fonts) and draws */
+const MK = { kinds: ["chain", "number", "flash", "compare", "gov", "overview"], scopes: ["top20", "native", "pick"], groups: ["stage", "fam", "use", "cat"], sizes: ["x", "tg"],
+  max: { overview: 40, compare: 4, chain: 1 }, min: { overview: 1, compare: 2, chain: 1 },
+  old: { tier: "overview", list: "overview", card: "chain" } }; /* addresses made before the six styles open the same image */
+const mkPicks = (k) => k === "chain" || k === "compare"; /* styles that always use the reader's own chains */
+const mkFlash = () => D.flash || [];
 function mkState() {
-  const q = PRE ? new URLSearchParams("") : new URLSearchParams(location.search);
-  const st = { k: MK.kinds.includes(q.get("k")) ? q.get("k") : "tier", s: MK.scopes.includes(q.get("s")) ? q.get("s") : "top20", z: MK.sizes.includes(q.get("z")) ? q.get("z") : "x",
+  const q = PRE ? new URLSearchParams("") : new URLSearchParams(location.search), k0 = MK.old[q.get("k")] || q.get("k");
+  const st = { k: MK.kinds.includes(k0) ? k0 : "overview", s: MK.scopes.includes(q.get("s")) ? q.get("s") : "top20", g: MK.groups.includes(q.get("g")) ? q.get("g") : "stage",
+    n: q.get("n") || "top20", e: q.get("e") || "", z: MK.sizes.includes(q.get("z")) ? q.get("z") : "x",
     by: (q.get("by") || "").replace(/https?:\/\/\S+|[\r\n<>]/g, "").slice(0, 32), c: [...new Set((q.get("c") || "").split(",").filter((id) => D.chains.some((c) => c.id === id)))] };
-  if (st.k === "compare" || st.k === "card") st.s = "pick";
-  st.c = st.c.slice(0, MK.max[st.k]);
+  if (mkPicks(st.k)) st.s = "pick";
+  if (st.k === "chain" && !st.c.length) st.c = [top20()[0].id];
+  if (!NUMS().some((x) => x.id === st.n)) st.n = "top20";
+  if (!mkFlash().some((f) => f.slug === st.e)) st.e = (mkFlash()[0] || {}).slug || "";
+  st.c = st.c.slice(0, MK.max[st.k] || 40);
   return st;
 }
-const mkQS = (st) => { const p = new URLSearchParams(); p.set("k", st.k); p.set("s", st.s); if (st.s === "pick" && st.c.length) p.set("c", st.c.join(",")); if (st.z !== "x") p.set("z", st.z); if (st.by) p.set("by", st.by); return p.toString().replace(/%2C/g, ","); };
+/* the address keeps only the choices the style uses */
+const mkQS = (st) => { const p = new URLSearchParams(); p.set("k", st.k);
+  if (st.k === "overview") { p.set("s", st.s); if (st.g !== "stage") p.set("g", st.g); }
+  if ((st.k === "overview" && st.s === "pick") || mkPicks(st.k)) { if (st.c.length) p.set("c", st.c.join(",")); }
+  if (st.k === "number") p.set("n", st.n);
+  if (st.k === "flash" && st.e) p.set("e", st.e);
+  if (st.z !== "x") p.set("z", st.z); if (st.by) p.set("by", st.by); return p.toString().replace(/%2C/g, ","); };
 /* the address an image's link opens: the same view as a page of its own (requirement §2) */
 function mkLanding(st) {
-  if (st.k === "card") return `${D.site_url}chains/${st.c[0]}/`;
+  if (st.k === "chain") return `${D.site_url}chains/${st.c[0]}/`;
+  if (st.k === "flash") { const f = mkFlash().find((x) => x.slug === st.e); return f ? `${D.site_url}chains/${f.id}/` : `${D.site_url}changes/`; }
+  if (st.k === "number") return D.site_url + (NUMS().find((x) => x.id === st.n) || NUMS()[0]).land;
+  if (st.k === "gov") return `${D.site_url}official/`;
   if (st.k === "compare") { const t = new Set(top20().map((c) => c.id)); return st.c.length === 2 && st.c.every((id) => t.has(id)) ? `${D.site_url}compare/${st.c.join("-vs-")}/` : `${D.site_url}compare/?c=${st.c.join(",")}`; }
   if (st.s === "top20") return D.site_url + "view/top-20/";
   if (st.s === "native") return D.site_url + "view/cat-native/";
   return `${D.site_url}make/?${mkQS({ ...st, by: "" })}`;
 }
-function mkJob(st) { const kind = st.k === "card" ? "chain" : st.k; return { kind, size: st.z, scope: st.s, ids: st.s === "pick" ? st.c : undefined, id: st.c[0], by: st.by, addr: mkLanding(st).replace(/^https?:\/\//, "") }; }
-/* the paragraph to post with the image: the conclusion, the hook and the link that opens the same view */
+function mkJob(st) { return { kind: st.k, size: st.z, scope: st.s, group: st.g, ids: st.s === "pick" ? st.c : undefined, id: st.c[0], n: st.n, e: st.e, by: st.by, addr: mkLanding(st).replace(/^https?:\/\//, "") }; }
+/* the text to post with the image (requirement §2): the image's own top line, one more fact, the hook and the link that opens
+   the same view, and our source. At most 120 characters in Chinese and 240 in English, the link not counted (X counts any
+   link as 23); none of 「」『』【】, ——, …… or →, and no hashtags. What does not fit is left out whole, last part first */
+const MK_CAP = { en: 240, zh: 120 };
+function mkClean(t) {
+  const zh = lang === "zh";
+  return String(t || "").replace(/[「『]/g, "“").replace(/[」』]/g, "”").replace(/[【】]/g, "").replace(/——/g, zh ? "，" : ", ").replace(/……/g, "")
+    .replace(/\s*→\s*/g, zh ? "到" : " to ").replace(/#/g, "").replace(/\s{2,}/g, " ").trim();
+}
 function mkText(st, url) {
-  const P = window.PQCards, ids = st.k === "card" || st.k === "compare" ? st.c : P.scopeIds({ scope: st.s, ids: st.c });
-  const cs = ids.map((id) => D.chains.find((c) => c.id === id)).filter(Boolean);
-  let head;
-  if (st.k === "card") { const c = cs[0]; head = L("mk_t_card")(name(c), c.stage, stageName(c.stage), FACT.lead(c)); }
-  else if (st.k === "compare") head = L("mk_t_cmp")(cs.map((c) => `${name(c)} ${c.stage}`).join(lang === "zh" ? "、" : ", "));
-  else head = P.titleFor({ scope: st.s }, ids) + (lang === "zh" ? "。" : ".");
-  const hook = st.k === "card" ? P.hookOf(cs[0]) : L("mk_t_hook")(D.chain_count);
-  return `${head}\n\n${hook}${lang === "zh" ? "：" : ": "}${url}\n\n${L("mk_t_src")}`;
+  const P = window.PQCards, m = P.meta(mkJob(st)), zh = lang === "zh", end = (t) => t && !/[。.！？!?]$/.test(t) ? t + (zh ? "。" : ".") : t;
+  let more = "";
+  if (st.k === "chain") { const c = P.chainOf(st.c[0]); more = L("mk_t_stage")(c.stage, stageName(c.stage)); }
+  else if (st.k === "flash" && m.f) more = m.f.kind === "stage" ? `${L("fl_moved")(name(m.c), m.f.from, m.f.to, fmtDate(m.f.date))} ${end(FACT.hold(m.c, true))}` : end(`${FACT.hold(m.c)}`);
+  else if (st.k === "compare") more = L("mk_t_cmp")(m.cs.map((c) => `${name(c)} ${c.stage}`).join(zh ? "、" : ", "));
+  else if (st.k === "gov") more = `${m.sub}${zh ? "" : " "}${m.sub2}`;
+  else if (st.k === "number" && m.n.id.startsWith("expo-")) more = m.n.src;
+  const head = st.k === "flash" && m.f ? `${name(m.c)}${zh ? "：" : ": "}${m.line}` : m.line;
+  let parts = { head: mkClean(end(head)), more: mkClean(more), hook: mkClean(m.hook), src: L("mk_t_src") };
+  const build = () => [parts.head + (parts.more ? (zh ? "" : " ") + parts.more : ""), `${parts.hook ? parts.hook + (zh ? "：" : ": ") : ""}${url}`, parts.src].filter(Boolean).join("\n\n");
+  const size = () => [...build().replace(url, "")].length;
+  for (const k of ["more", "hook", "src"]) if (size() > MK_CAP[lang]) parts[k] = "";
+  return build();
 }
 function renderMake() {
   chrome("make");
   const st = mkState();
   const seg = (key, vals, labs, cur) => `<div class="mk-seg" role="radiogroup" aria-label="${esc(L("mk_" + key))}">${vals.map((v) => `<button type="button" role="radio" aria-checked="${v === cur}" data-mk="${key}" data-v="${v}">${esc(labs[v])}</button>`).join("")}</div>`;
+  const nums = NUMS(), fl = mkFlash();
   put("app", () => `<div class="page mkp">
     <header class="dhead"><span class="eyebrow">${esc(L("mk_eyebrow"))}</span><h1>${esc(L("mk_title"))}</h1><p class="vw-d" data-desc>${esc(L("mk_lede"))}</p></header>
     <div class="mk">
       <form class="mk-f" id="mk-f">
         <fieldset><legend>${esc(L("mk_kind"))}</legend>${seg("kind", MK.kinds, L("mk_kinds"), st.k)}</fieldset>
-        <fieldset id="mk-scope"><legend>${esc(L("mk_scope"))}</legend>${seg("scope", MK.scopes, L("mk_scopes"), st.s)}
+        <fieldset id="mk-num-f"><legend>${esc(L("mk_num"))}</legend><select id="mk-num" class="mk-sel">${nums.map((x) => `<option value="${esc(x.id)}"${x.id === st.n ? " selected" : ""}>${esc(`${x.big} · ${x.line}`)}</option>`).join("")}</select></fieldset>
+        <fieldset id="mk-fl-f"><legend>${esc(L("mk_flash"))}</legend>${fl.length ? `<select id="mk-fl" class="mk-sel">${fl.map((f) => `<option value="${esc(f.slug)}"${f.slug === st.e ? " selected" : ""}>${esc(`${(D.chains.find((c) => c.id === f.id) || {}).name ? name(D.chains.find((c) => c.id === f.id)) : f.id} · ${f.kind === "stage" ? L("fl_new")(f.from, f.to, fmtDate(f.date)) : L("fl_ev")(L("types")[f.type] || f.type, fmtDate(f.date))}`)}</option>`).join("")}</select>` : `<p class="note-small">${esc(L("mk_flash_none"))}</p>`}</fieldset>
+        <fieldset id="mk-g-f"><legend>${esc(L("mk_group"))}</legend>${seg("group", MK.groups, L("mk_groups"), st.g)}</fieldset>
+        <fieldset id="mk-scope"><legend>${esc(L("mk_scope"))}</legend><div id="mk-scope-seg">${seg("scope", MK.scopes, L("mk_scopes"), st.s)}</div>
           <div class="mk-pick" id="mk-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("mk_pick"))}</span><input id="mk-q" type="search" autocomplete="off" placeholder="${esc(L("mk_pick"))}" list="mk-list"></label>
           <datalist id="mk-list">${D.chains.slice().sort((a, b) => name(a).localeCompare(name(b))).map((c) => `<option value="${esc(name(c))}">${esc(c.ticker)}</option>`).join("")}</datalist>
           <div class="cmp-on" id="mk-on"></div><p class="note-small" id="mk-n" role="status"></p></div></fieldset>
@@ -4258,7 +4369,7 @@ function renderMake() {
         <label class="mk-by"><span>${esc(L("mk_by"))}</span><input id="mk-by" type="text" maxlength="32" autocomplete="off" placeholder="@yourname" value="${esc(st.by)}"></label>
       </form>
       <div class="mk-out">
-        <div class="mk-cv" id="mk-cv-box"><canvas id="mk-cv" width="1080" height="1350" role="img" aria-label="${esc(L("mk_title"))}"></canvas><p class="mk-wait" id="mk-wait">${esc(L("mk_wait"))}</p></div>
+        <div class="mk-cv" id="mk-cv-box"><canvas id="mk-cv" width="1200" height="675" role="img" aria-label="${esc(L("mk_title"))}"></canvas><p class="mk-wait" id="mk-wait">${esc(L("mk_wait"))}</p></div>
         <div class="row-btns mk-act"><button type="button" class="btn primary" id="mk-dl" disabled>${ICON_DL}<span>${esc(L("mk_dl"))}</span></button><button type="button" class="btn" id="mk-copy" disabled hidden>${esc(L("mk_copy"))}</button><button type="button" class="btn" id="mk-share" disabled hidden>${esc(L("mk_share"))}</button></div>
         <label class="mk-t"><span>${esc(L("mk_text"))}</span><textarea id="mk-text" rows="6" readonly></textarea></label>
         <div class="row-btns"><button type="button" class="btn" id="mk-copy-t">${esc(L("mk_copy_t"))}</button><a class="btn" id="mk-x" target="_blank" rel="noopener" href="#">${esc(L("mk_post_x"))} ↗</a><a class="btn" id="mk-tg" target="_blank" rel="noopener" href="#">${esc(L("mk_post_tg"))} ↗</a></div>
@@ -4274,19 +4385,22 @@ function renderMake() {
   const $ = (id) => document.getElementById(id);
   const cv = $("mk-cv");
   const sync = () => {
-    document.querySelectorAll("[data-mk]").forEach((b) => { const cur = { kind: st2.k, scope: st2.s, size: st2.z }[b.dataset.mk]; b.setAttribute("aria-checked", String(b.dataset.v === cur));
-      if (b.dataset.mk === "scope") b.disabled = (st2.k === "compare" || st2.k === "card") && b.dataset.v !== "pick"; });
-    $("mk-pick").hidden = st2.s !== "pick";
+    document.querySelectorAll("[data-mk]").forEach((b) => { const cur = { kind: st2.k, scope: st2.s, size: st2.z, group: st2.g }[b.dataset.mk]; b.setAttribute("aria-checked", String(b.dataset.v === cur)); });
+    const picks = mkPicks(st2.k) || (st2.k === "overview" && st2.s === "pick");
+    $("mk-scope").hidden = !(mkPicks(st2.k) || st2.k === "overview"); $("mk-scope-seg").hidden = st2.k !== "overview";
+    $("mk-g-f").hidden = st2.k !== "overview"; $("mk-num-f").hidden = st2.k !== "number"; $("mk-fl-f").hidden = st2.k !== "flash";
+    if ($("mk-num")) $("mk-num").value = st2.n; if ($("mk-fl")) $("mk-fl").value = st2.e;
+    $("mk-pick").hidden = !picks;
     $("mk-on").innerHTML = st2.c.map((id) => { const c = D.chains.find((x) => x.id === id); return `<button type="button" class="chip-x" data-rm="${id}" aria-label="${esc(L("cmp_rm")(name(c)))}">${esc(name(c))} ×</button>`; }).join("");
-    const need = st2.s === "pick" && st2.c.length < MK.min[st2.k];
-    $("mk-n").textContent = st2.s === "pick" ? (need ? L("mk_need")(MK.min[st2.k]) : L("mk_picked")(st2.c.length, MK.max[st2.k])) : "";
+    const need = picks && st2.c.length < MK.min[st2.k];
+    $("mk-n").textContent = picks ? (need ? L("mk_need")(MK.min[st2.k]) : L("mk_picked")(st2.c.length, MK.max[st2.k])) : "";
     history.replaceState(null, "", location.pathname + "?" + mkQS(st2));
-    return !need;
+    return !need && !(st2.k === "flash" && !st2.e);
   };
   const draw = async () => {
     const ok = sync(); const me = ++drawing;
     ["mk-dl", "mk-copy", "mk-share"].forEach((id) => { $(id).disabled = true; });
-    if (!ok) { $("mk-wait").hidden = false; $("mk-wait").textContent = L("mk_need")(MK.min[st2.k]); return; }
+    if (!ok) { $("mk-wait").hidden = false; $("mk-wait").textContent = st2.k === "flash" ? L("mk_flash_none") : L("mk_need")(MK.min[st2.k]); return; }
     $("mk-wait").hidden = false; $("mk-wait").textContent = L("mk_wait");
     if (!window.PQCards) await new Promise((res) => { const s = document.createElement("script"); s.src = (document.querySelector('script[src*="assets/app.js"]') || {}).src.replace("app.js", "cards.js"); s.onload = res; s.onerror = res; document.body.appendChild(s); });
     if (!window.PQCards || me !== drawing) return;
@@ -4309,20 +4423,23 @@ function renderMake() {
   };
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-mk]");
-    if (b && !b.disabled) { const k = { kind: "k", scope: "s", size: "z" }[b.dataset.mk]; st2[k] = b.dataset.v;
-      if (k === "k" && (st2.k === "compare" || st2.k === "card")) st2.s = "pick";
-      if (st2.s === "pick" && !st2.c.length && (st2.k === "card" || st2.k === "compare")) st2.c = top20().slice(0, st2.k === "card" ? 1 : 3).map((c) => c.id);
-      st2.c = st2.c.slice(0, MK.max[st2.k]); draw(); return; }
+    if (b && !b.disabled) { const k = { kind: "k", scope: "s", size: "z", group: "g" }[b.dataset.mk]; st2[k] = b.dataset.v;
+      if (k === "k" && mkPicks(st2.k)) st2.s = "pick";
+      if (k === "k" && st2.k === "overview" && !st2.c.length) st2.s = "top20";
+      if (mkPicks(st2.k) && st2.c.length < MK.min[st2.k]) st2.c = [...new Set([...st2.c, ...top20().map((c) => c.id)])].slice(0, st2.k === "chain" ? 1 : 3);
+      st2.c = st2.c.slice(0, MK.max[st2.k] || 40); draw(); return; }
     const rm = e.target.closest("#mk-on [data-rm]");
     if (rm) { st2.c = st2.c.filter((x) => x !== rm.dataset.rm); draw(); return; }
   });
+  $("mk-num").addEventListener("change", (e) => { st2.n = e.target.value; draw(); });
+  if ($("mk-fl")) $("mk-fl").addEventListener("change", (e) => { st2.e = e.target.value; draw(); });
   $("mk-q").addEventListener("change", (e) => { const v = norm(e.target.value); const c = D.chains.find((x) => norm(name(x)) === v || norm(x.name) === v || norm(x.ticker) === v);
-    e.target.value = ""; if (c && !st2.c.includes(c.id)) { st2.c = (st2.k === "card" ? [c.id] : [...st2.c, c.id]).slice(0, MK.max[st2.k]); draw(); } });
+    e.target.value = ""; if (c && !st2.c.includes(c.id)) { st2.c = (st2.k === "chain" ? [c.id] : [...st2.c, c.id]).slice(0, MK.max[st2.k] || 40); draw(); } });
   let byT = 0; $("mk-by").addEventListener("input", (e) => { clearTimeout(byT); byT = setTimeout(() => { st2.by = e.target.value.replace(/https?:\/\/\S+|[\r\n<>]/g, "").slice(0, 32); draw(); }, 350); });
   $("mk-dl").addEventListener("click", () => { if (!blob) return; const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `post-quantum-${mkJob(st2).kind}-${st2.z}.png`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); hit("made"); });
   $("mk-copy").addEventListener("click", (e) => { if (!blob) return; const b = e.currentTarget; navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]).then(() => { b.textContent = L("mk_copied"); setTimeout(() => { b.textContent = L("mk_copy"); }, 1600); hit("made"); }).catch(() => {}); });
   $("mk-copy-t").addEventListener("click", (e) => TIP.copy(e.currentTarget, $("mk-text").value, L("copied"), $("mk-text")));
-  /* scripts/og_cards.py opens /make/?render=1 and calls PQCards.png(job) for every link-preview card */
+  /* scripts/og_cards.py opens /make/?render=1 and calls PQCards.png(job) for every link-preview card and ready image */
   if (/[?&]render=1\b/.test(location.search)) { const s = document.createElement("script"); s.src = (document.querySelector('script[src*="assets/app.js"]') || {}).src.replace("app.js", "cards.js"); s.onload = () => { document.documentElement.setAttribute("data-cards", "ready"); }; document.body.appendChild(s); return; }
   draw();
 }

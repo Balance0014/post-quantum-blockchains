@@ -1,5 +1,6 @@
 // 0.7.5 sharing, checked in both languages (requirement: 需求_0.7.5_分享传播.md):
-//  - /make/ draws the image in the page: four styles, two sizes, an optional name; text on a posted image is never under 22 px;
+//  - /make/ draws the image in the page: six styles, X landscape and Telegram square, an optional name; text on a posted image is
+//    never under 2% of its width; the ready text keeps to its length and punctuation rules;
 //    the address keeps every choice, so the link reopens the same image; the ready text carries the landing link.
 //  - Each single filter and every top-20 pair has a page at a real path (/view/stage-4/, /compare/bitcoin-vs-ethereum/), kept
 //    out of search engines; the general pages (/view/?…, /compare/?c=…) show any other combination.
@@ -12,26 +13,35 @@ const canvas = (page) => page.evaluate(() => { const c = document.getElementById
 const drawn = (page) => expect(page.locator('#mk-dl')).toBeEnabled({ timeout: 20000 });
 
 test.describe('Sharing: the image maker, view and compare pages', () => {
-  test('/make/ draws each style in both sizes with legible text, and the address reopens the same image', async ({ page, u }) => {
+  test('/make/ draws each of the six styles in both sizes with legible text, and the address reopens the same image', async ({ page, u }) => {
     await page.goto(u('make/'));
     await drawn(page);
-    expect(await canvas(page)).toEqual([1080, 1350]);
-    for (const [k, extra] of [['tier', ''], ['list', ''], ['compare', '&s=pick&c=bitcoin,ethereum,solana'], ['card', '&s=pick&c=bitcoin']]) {
+    expect(await canvas(page)).toEqual([1200, 675]);
+    const styles = [['overview', ''], ['overview', '&g=fam'], ['overview', '&s=native&g=use'], ['number', '&n=use'], ['flash', ''], ['gov', ''], ['compare', '&c=bitcoin,ethereum,solana'], ['chain', '&c=bitcoin']];
+    for (const [k, extra] of styles) {
       for (const z of ['x', 'tg']) {
         await page.goto(u(`make/?k=${k}${extra}&z=${z}`));
         await drawn(page);
-        expect(await canvas(page), `${k} ${z}`).toEqual(z === 'x' ? [1080, 1350] : [1080, 1080]);
-        expect(await page.evaluate(() => window.PQCards.minFont), `${k} ${z}: smallest text`).toBeGreaterThanOrEqual(22);
+        // X: landscape 16:9; Telegram: square (专页 12-10)
+        expect(await canvas(page), `${k}${extra} ${z}`).toEqual(z === 'x' ? [1200, 675] : [1080, 1080]);
+        // never under 2% of the width: 24 px on the 1200 landscape, 22 on the 1080 square
+        expect(await page.evaluate(() => window.PQCards.minFont), `${k}${extra} ${z}: smallest text`).toBeGreaterThanOrEqual(z === 'x' ? 24 : 22);
         const q = new URL(page.url()).searchParams;
         expect(q.get('k'), 'the style stays in the address').toBe(k);
-        if (extra) expect(q.get('c'), 'the chains stay in the address').toBe(extra.split('c=')[1]);
+        if (extra.includes('c=')) expect(q.get('c'), 'the chains stay in the address').toBe(extra.split('c=')[1]);
       }
     }
+    // an address made before the six styles opens the same image under its new name
+    await page.goto(u('make/?k=tier&s=top20'));
+    await drawn(page);
+    await expect(page).toHaveURL(/[?&]k=overview\b/);
     // a choice made on the page goes into the address; reloading shows the same choice
     await page.goto(u('make/'));
     await drawn(page);
     await page.locator('[data-mk="size"][data-v="tg"]').click();
     await expect(page).toHaveURL(/[?&]z=tg\b/);
+    await page.locator('[data-mk="group"][data-v="cat"]').click();
+    await expect(page).toHaveURL(/[?&]g=cat\b/);
     await page.locator('#mk-by').fill('@alice');
     await page.locator('#mk-by').blur();
     await expect(page).toHaveURL(/[?&]by=%40alice\b/);
@@ -41,8 +51,44 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     await expect(page.locator('#mk-by')).toHaveValue('@alice');
   });
 
+  test('/make/: the ready text keeps to the length and punctuation rules in every style', async ({ page, u, lang }) => {
+    for (const q of ['k=overview&s=top20', 'k=overview&s=top20&g=fam', 'k=number&n=top20', 'k=number&n=expo-bitcoin', 'k=flash', 'k=gov', 'k=compare&c=bitcoin,ethereum,qrl,pearl', 'k=chain&c=pearl']) {
+      await page.goto(u(`make/?${q}`));
+      await drawn(page);
+      const text = await page.locator('#mk-text').inputValue();
+      const link = await page.locator('#mk-land').getAttribute('href');
+      expect(text, `${q}: the link is in the text`).toContain(link);
+      // at most 120 characters in Chinese and 240 in English, the link not counted (X counts any link as 23)
+      expect([...text.replace(link, '')].length, `${q}: length`).toBeLessThanOrEqual(lang === 'zh' ? 120 : 240);
+      expect(text, `${q}: no 「」『』【】, ——, …… or →, no hashtags`).not.toMatch(/[「」『』【】→#]|——|……/);
+      // the link opens the page in the same language
+      expect(link.includes('/post-quantum-blockchains/zh/'), `${q}: language of the link`).toBe(lang === 'zh');
+    }
+  });
+
+  test('The news moment and the project team: ready images on /changes/ and the chain page, the badge code on every chain page', async ({ page, u, request }) => {
+    await page.goto(u('chains/bitcoin/'));
+    const team = page.locator('#d-team');
+    await expect(team).toBeVisible();
+    await expect(team.locator('pre#tm-md')).toContainText('/badges/');
+    await expect(team.locator('pre#tm-html')).toContainText('<img');
+    await expect(team.locator('a[href*="make/?k="]')).toHaveCount(1);
+    expect(await team.innerText(), 'stage names only').not.toMatch(/certif|secure|rated|认证|安全|评级/i);
+    await page.goto(u('changes/'));
+    const fl = page.locator('.card.flash');
+    if (!(await fl.count())) return; // no stage change or milestone in the last 7 days of the data
+    const img = await fl.locator('a.fl-dl').first().getAttribute('href');
+    const r = await request.get(new URL(img, page.url()).href);
+    expect(r.status(), img).toBe(200);
+    expect(r.headers()['content-type']).toContain('image/png');
+    // the same item on its chain's page
+    const chain = await fl.locator('th a[href*="/chains/"]').first().getAttribute('href');
+    await page.goto(new URL(chain, page.url()).href);
+    await expect(page.locator('.card.flash a.fl-dl')).toHaveCount(2);
+  });
+
   test('/make/: the ready text links to the page the image shows, the download is a PNG and counts one image made', async ({ page, u, lang }) => {
-    await page.goto(u('make/?k=card&s=pick&c=bitcoin'));
+    await page.goto(u('make/?k=chain&c=bitcoin'));
     await drawn(page);
     const site = `https://balance0014.github.io/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}`;
     await expect(page.locator('#mk-text')).toHaveValue(new RegExp(`${site.replace(/\./g, '\\.')}chains/bitcoin/`));
