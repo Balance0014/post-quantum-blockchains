@@ -9,8 +9,26 @@ const OUT = {};
    so the first paint stays and the main thread is free. A page without prerendered markup is rendered here. */
 let HYD = !PRE && !!document.querySelector("#app > *");
 let VIEW_NOW = "";
-const put = (id, html) => { if (HYD) return; let h = oneDateStyle(typeof html === "function" ? html() : html);
+const put = (id, html) => { if (HYD) return; let h = tocRows(oneDateStyle(typeof html === "function" ? html() : html));
   if (id === "app" && VIEW_NOW in PG_SHARE && (VIEW_NOW !== "home" || D.page === "home")) h = h.includes("<!--pg-share-->") ? h.replace("<!--pg-share-->", pgShare(VIEW_NOW)) : h.replace("</h1>", `</h1>${pgShare(VIEW_NOW)}`); if (PRE) OUT[id] = h; else document.getElementById(id).innerHTML = h; };
+/* 12-09 hotfix: a text page's contents list (the left column on a wide screen) spans exactly the rows of the blocks beside
+   it. It spanned 99 rows; the empty ones each added a row gap, a blank screen below the text of /data/, /about/, /questions/.
+   The rows are counted in the page's own markup: the elements directly inside the list's parent, the list left out. */
+const VOID = /^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i;
+function tocRows(h) {
+  const at = h.search(/<nav class="toc(?![^"]*\bdtoc\b)/); if (at < 0) return h;
+  const stack = [], tag = /<!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\1>|<(\/?)([a-zA-Z][\w-]*)\b[^>]*?(\/?)>/g; let m, parent = null, rows = 0;
+  while ((m = tag.exec(h))) {
+    const kid = () => { if (stack.length) stack[stack.length - 1].n++; };
+    if (m[0].startsWith("<!--")) continue;
+    if (m[1]) { kid(); continue; } // a script or style element: one element, contents skipped
+    if (m[2]) { const top = stack.pop(); if (top === parent) { rows = top.n - 1; break; } continue; }
+    kid();
+    if (m.index === at) parent = stack[stack.length - 1];
+    if (!m[4] && !VOID.test(m[3])) stack.push({ n: 0 });
+  }
+  return rows > 0 ? h.slice(0, at) + `<nav style="--toc-rows:${rows}"` + h.slice(at + 4) : h;
+}
 /* rule H: one date style per page. English pages write a day as "27 Nov 2026" everywhere a reader sees it, including dates inside
    data text; tags, attributes, code and quoted samples keep the machine form. Chinese pages write a day as 2026-11-27 (a month alone stays 2026 年 11 月);
    a space stays before a following word, digit or time ("2025-11-28 00:00", not "2025-11-2800:00"), none before full-width punctuation. */
@@ -1355,7 +1373,8 @@ const algoPre = (c) => {
   return `<span class="algo-pre">${esc(pre + CO() + names + (c.stage < 3 ? PAR(L("algo_nd")) : ""))}</span>`;
 };
 /* "Proposed, not deployed" below stage 3, unless the chain states what is deployed (data/chains.json status_note, shown even without a scheme) */
-const proposedChip = (c) => c.stage < 3 && (c.snote || c.schemes.some(([k]) => k !== "none")) ? (c.snote ? `<span class="chip">${esc(T(c.snote))}</span>` : term(`<span class="chip">${esc(L("proposed"))}</span>`, DF.proposed, L("proposed"), "plain")) : "";
+/* a status phrase stays one line in a table row and may be cut on a desktop: its whole wording is its tooltip (12-09) */
+const proposedChip = (c) => c.stage < 3 && (c.snote || c.schemes.some(([k]) => k !== "none")) ? (c.snote ? `<span class="chip" title="${esc(T(c.snote))}">${esc(T(c.snote))}</span>` : term(`<span class="chip">${esc(L("proposed"))}</span>`, DF.proposed, L("proposed"), "plain")) : "";
 const levelText = (lv, open) => lv == null ? "" : termRef(esc(L("level")(lv, open)), "level", L("k_level"));
 /* the stage cell: the badge, and for stage 4–5 the post-quantum launch date under it; a † stays on the line of what it
    qualifies (never alone on a line): after the date when the date or the stage rests on the project's own statement, else after the badge */
@@ -1390,7 +1409,8 @@ let expanded = false, openY = 0; /* openY: where the "Show all" button sat on sc
 function rowHTML(c, later) { /* later: past the first rows a phone shows before "Show all" */
   /* rule L: the ticker line names the consensus in its common short form (PoW, PoS…), its definition on hover or tap; none when not verified */
   const cv = consOf(c), cons = /^(PoW|PoS|DPoS|PoA|BFT)$/.test(cv || "") ? term(esc(cv), evDef("consensus", cv) || evLab("consensus", cv), evLab("consensus", cv), "plain") : "";
-  const sub = [esc(c.ticker), cons, c.rank ? termRef(esc(L("rank")(c.rank)), "bg_rank", L("k_mcap")) : ""].filter(Boolean).join(" · ");
+  /* the rank and the dot before it never split (12-09: "#10 by / market cap", then "HYPE · PoS ·" left hanging) */
+  const sub = [esc(c.ticker), cons].filter(Boolean).join(" · ") + (c.rank ? ` <span class="rk">· ${termRef(esc(L("rank")(c.rank)), "bg_rank", L("k_mcap"))}</span>` : "");
   return `<tr class="row${later ? " ml" : ""}" data-id="${c.id}">
     <td class="c-chain"><div class="chain"><span class="nmr">${chainIcon(c)}<a class="nm" href="${chainURL(c.id)}"${c.econ ? ` title="${esc([["consensus", c.econ.cons], ["issuance", c.econ.issue]].map(([g, x]) => evLab(g, x.v)).concat(c.econ.burn.v === "true" ? [evLab("burn", "true")] : []).join(" · "))}"` : ""}>${esc(name(c))}</a>${newTag(c)}${dotHTML(c)}</span><span class="sub">${sub}</span>${noTeam(c)}</div></td>
     <td class="c-stage">${stageTd(c)}</td>
@@ -2050,7 +2070,11 @@ const agoDays = (d) => { const ref = PRE ? Date.parse(D.checked) : Date.parse(ne
 const actLine = (d, k) => `${L("ago")(agoDays(d))} · ${L("act_k")[k]}`;
 /* 12-03: the three newest timeline events across all chains (the first rows of /changes/ that count as progress), one line each */
 /* the strip shows each event's lead clause (up to the first colon or semicolon); the whole sentence is in its tooltip and on /changes/ */
-const lpHead = (s) => s.split(/[:;：；]\s*/)[0].replace(/[，,。.]\s*$/, "");
+const lpHead = (s) => { let h = s.split(/[:;：；]\s*/)[0];
+  /* a clause cut inside brackets drops the bracket ("CIP-0206 merged", never "CIP-0206 merged (by Quantova Inc, an outside team") */
+  const open = Math.max(h.lastIndexOf("("), h.lastIndexOf("（"));
+  if (open > 0 && !/[)）]/.test(h.slice(open))) h = h.slice(0, open);
+  return h.trim().replace(/[，,。.]\s*$/, ""); };
 const lpStrip = () => D.recent3 && D.recent3.length ? `<section class="lp-strip" aria-labelledby="lps-h"><h2 id="lps-h"><a href="${href("changes/")}">${esc(L("lp_h"))} <span aria-hidden="true">→</span></a></h2><ol>${D.recent3.map((e) => {
   const c = D.chains.find((x) => x.id === e.id); return `<li><span class="when mono">${esc(lang === "zh" ? `${+e.date.slice(5, 7)}月${+e.date.slice(8, 10)}日` : fmtDate(e.date).replace(/ \d{4}$/, ""))}</span><a class="lps-c" href="${chainURL(e.id)}">${esc(c ? name(c) : e.id)}</a><span class="lps-t" title="${esc(T(e))}">${esc(lpHead(T(e)))}</span></li>`; }).join("")}</ol></section>` : "";
 function entryHTML(top) {
