@@ -820,13 +820,17 @@ test.describe('All pages', () => {
         const lum = (c) => { const [r, g, b] = rgb(c).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
         const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
         // the surface badges sit on: the first card with a background of its own (some cards are transparent)
-        const page = [...document.querySelectorAll('.card')].map((c) => getComputedStyle(c).backgroundColor).find((c) => !/rgba\(.*, 0\)|transparent/.test(c)), out = [];
+        const card = [...document.querySelectorAll('.card')].find((c) => !/rgba\(.*, 0\)|transparent/.test(getComputedStyle(c).backgroundColor));
+        const page = getComputedStyle(card).backgroundColor, out = [];
         for (let s = 0; s <= 5; s++) {
-          const b = document.querySelector(`.badge.s${s}`); if (!b) continue;
+          // a fresh badge of each stage on that card: WebKit keeps the first colour it computed for a hidden element (the sort
+          // key in the table head) after the theme changes, which read as 1.90:1 though no reader sees it (欠账总表 §5.1)
+          const b = document.createElement('span'); b.className = `badge s${s}`; b.textContent = String(s); card.appendChild(b);
           const cs = getComputedStyle(b);
           if (ratio(cs.color, cs.backgroundColor) < 4.5) out.push(`stage ${s} text ${ratio(cs.color, cs.backgroundColor).toFixed(2)}`);
           const shape = Math.max(ratio(cs.backgroundColor, page), cs.outlineStyle === 'solid' && !/rgba\(.*, 0\)/.test(cs.outlineColor) ? ratio(cs.outlineColor, page) : 0);
           if (shape < 3) out.push(`stage ${s} shape ${shape.toFixed(2)}`);
+          b.remove();
         }
         return out;
       });
