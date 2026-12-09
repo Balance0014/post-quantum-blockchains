@@ -2073,3 +2073,59 @@ ul.src li:has(.arc-c){display:flex;flex-wrap:wrap;align-items:baseline;column-ga
    the table; on phones the label is hidden, so the ring around the disc goes too (12-09: the circles read too big) */
 .hot-c .badge b{min-width:18px;height:18px;font-size:11px}
 @media (max-width:600px){.hot-c .badge{min-height:0;padding:0;background:none}.hot-c .badge b{background:var(--sc)}}
+
+/* ---------- sharing (0.7.5): the image maker, view and compare pages, corrections ---------- */
+.mk-b svg,.tb-share svg{flex:none}
+.vw-d{color:var(--ink-2);max-width:68ch;margin:var(--sp-2) 0 0}
+.vw-none{color:var(--ink-3);padding:var(--sp-5) 0}
+.mk{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:var(--sp-6);align-items:start;margin-top:var(--sp-5)}
+.mk-f{display:flex;flex-direction:column;gap:var(--sp-5)}
+.mk-f fieldset{border:0;padding:0;margin:0;min-width:0}
+.mk-f legend,.mk-by>span,.mk-t>span{display:block;font-size:var(--t-xs);letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--ink-3);margin-bottom:var(--sp-2);padding:0}
+.mk-seg{display:flex;flex-wrap:wrap;gap:var(--sp-1);padding:3px;border-radius:10px;background:var(--sunk);border:1px solid var(--line)}
+.mk-seg button{font:inherit;font-size:var(--t-sm);border:0;background:none;color:var(--ink-2);padding:8px var(--sp-3);border-radius:7px;cursor:pointer;flex:1 1 auto;min-height:40px;transition:background var(--ease),color var(--ease)}
+.mk-seg button:hover{color:var(--ink)}
+.mk-seg button[aria-checked="true"]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:var(--sh-1)}
+.mk-seg button:disabled{opacity:.4;cursor:not-allowed}
+.mk-seg button:focus-visible,.chip-x:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.mk-pick{margin-top:var(--sp-3)}
+.mk-pick .search,.cmp-pick .search{display:block}
+.mk-by{display:flex;flex-direction:column}
+.mk-by input,.mk-t textarea{font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--ink);width:100%}
+.mk-t textarea{font-size:var(--t-sm);line-height:1.55;resize:vertical}
+.mk-out{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.mk-cv{position:relative;background:var(--sunk);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-3);display:flex;justify-content:center}
+.mk-cv canvas{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;border-radius:var(--r-sm);box-shadow:var(--sh-2)}
+.mk-wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;color:var(--ink-3);font-size:var(--t-sm)}
+.mk-wait[hidden]{display:none}
+.mk-act .btn,.mk-out .row-btns .btn{min-height:40px}
+.mk-t{display:flex;flex-direction:column;margin-top:var(--sp-2)}
+.cmp-on{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-2)}
+.chip-x{font:inherit;font-size:var(--t-sm);padding:5px 12px;min-height:34px;border-radius:var(--r-full);border:1px solid var(--line-2);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip-x:hover{border-color:var(--bad);color:var(--bad)}
+.cmp-pick{display:flex;flex-direction:column;gap:var(--sp-2);margin:var(--sp-5) 0 var(--sp-4);max-width:520px}
+table.cmp{width:100%;border-collapse:collapse;font-size:var(--t-sm);line-height:1.5}
+table.cmp th,table.cmp td{text-align:left;vertical-align:top;padding:var(--sp-3);border-bottom:1px solid var(--line)}
+table.cmp thead th{font-size:var(--t-md);white-space:nowrap}
+table.cmp thead th a{display:inline-flex;gap:8px;align-items:center;color:var(--ink);text-decoration:none}
+table.cmp tbody th{width:10rem;font-size:var(--t-xs);letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--ink-3)}
+.cmp-s{display:block;margin-top:4px;font-size:var(--t-xs);color:var(--ink-3)}
+.cmp-use.uy{color:var(--ok)}.cmp-use.um{color:var(--warn)}.cmp-use.un{color:var(--bad)}
+.fx-two{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4);margin-top:var(--sp-5)}
+.fx-two .card{padding:var(--sp-5);display:flex;flex-direction:column;gap:var(--sp-3);align-items:flex-start}
+.fx-two .card h2{margin:0;font-size:var(--t-lg)}.fx-two .card p{margin:0;color:var(--ink-2)}
+.card-src{font-size:var(--t-xs);color:var(--ink-3);margin:var(--sp-2) 0 0}
+@media (max-width:860px){
+  .mk{grid-template-columns:1fr;gap:var(--sp-5)}
+  .mk-out{order:-1} /* phones: the image first, the choices under it */
+  .mk-cv canvas{max-height:60vh}
+  .fx-two{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  /* the comparison as one card per row: each value names its chain */
+  table.cmp thead{display:none}
+  table.cmp tr{display:block;border-bottom:1px solid var(--line);padding:var(--sp-2) 0}
+  table.cmp tbody th{display:block;width:auto;padding:var(--sp-2) 0 0;border:0}
+  table.cmp td{display:block;padding:var(--sp-1) 0;border:0}
+  table.cmp td::before{content:attr(data-l);display:block;font-weight:600;color:var(--ink);font-size:var(--t-xs)}
+}

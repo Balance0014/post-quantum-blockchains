@@ -770,7 +770,8 @@ test.describe('Sharing and citing', () => {
   test('A chain page keeps its own card as the link preview (chain, stage, date) but offers no image to download; the share panel ends with our address, version, date and ID, once (not in the hero)', async ({ page, u, request, lang }) => {
     await page.goto(u('chains/bitcoin/'));
     const og = await page.locator('meta[property="og:image"]').getAttribute('content');
-    expect(og).toMatch(new RegExp(`/v/[\\d.]+/cards/bitcoin${lang === 'zh' ? '-zh' : ''}\\.png$`));
+    // 0.7.5: the card is drawn at deploy time, in a folder named by what it shows (og/<fingerprint>/<lang>/chains/<id>.png)
+    expect(og).toMatch(new RegExp(`/og/[0-9a-f]{10}/${lang}/chains/bitcoin\\.png$`));
     expect((await request.get(local(og))).status()).toBe(200);
     await expect(page.locator('.share-b')).toHaveCount(1);
     await page.locator('.dhead .share-b').click();
@@ -791,7 +792,7 @@ test.describe('Sharing and citing', () => {
   });
 
   test('Every page has a link preview image that exists (a chain without an archived card falls back to the site card)', async ({ page, u, request }) => {
-    for (const p of ['', 'chains/bitcoin/', 'chains/raqcoin/', 'chains/cardano/', 'designers/', 'attention/', 'questions/', 'changes/', 'method/']) {
+    for (const p of ['', 'chains/bitcoin/', 'chains/raqcoin/', 'chains/cardano/', 'designers/', 'attention/', 'questions/', 'changes/', 'method/', 'view/top-20/', 'view/stage-4/', 'compare/bitcoin-vs-ethereum/', 'make/', 'fix/']) {
       await page.goto(u(p));
       for (const sel of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
         const img = await page.locator(sel).getAttribute('content');

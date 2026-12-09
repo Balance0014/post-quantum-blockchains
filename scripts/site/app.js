@@ -1584,7 +1584,7 @@ const citeFmt = (x) => esc(x).split("/").map((t) => t.replace(/[^\s(){}<>]*-[^\s
 /* 12-03: one share menu everywhere: each network's official share address with the page address and title, then Copy link;
    on a touch screen the system share sheet too, where the browser has one */
 const SHARE_NETS = [["x", "X"], ["telegram", "Telegram"], ["reddit", "Reddit"], ["linkedin", "LinkedIn"]];
-const shareURL = (k, u, t) => { const mk = { x: "x", telegram: "tg" }[k]; if (mk) u = u.replace(/^([^#]*?)(\?[^#]*)?(#.*)?$/, (m, a, q, h) => `${a}${q ? q + "&" : "?"}s=${mk}${h || ""}`); const U = encodeURIComponent(u), Tt = encodeURIComponent(t);
+const shareURL = (k, u, t) => { const mk = { x: "x", telegram: "tg" }[k]; if (mk) u = u.replace(/^([^#]*?)(\?[^#]*)?(#.*)?$/, (m, a, q, h) => `${a}${q ? q + "&" : "?"}via=${mk}${h || ""}`); const U = encodeURIComponent(u), Tt = encodeURIComponent(t);
   return { x: `https://x.com/intent/tweet?text=${Tt}&url=${U}`, telegram: `https://t.me/share/url?url=${U}&text=${Tt}`,
     reddit: `https://www.reddit.com/submit?url=${U}&title=${Tt}`, linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${U}` }[k]; };
 const ogTitle = () => (document.querySelector('meta[property="og:title"]') || {}).content || document.title;
@@ -4105,11 +4105,11 @@ function hit(p) { if (PRE) return; const f = document.createElement("iframe"); f
   f.src = `${D.base}_/${p}/`; document.body.appendChild(f); setTimeout(() => f.remove(), 15000); }
 function arrivals() {
   if (PRE) return;
-  const q = new URLSearchParams(location.search), s = q.get("s");
+  const q = new URLSearchParams(location.search), s = q.get("via"); /* "via", not "s": the image maker's scope is s= */
   let r = ""; try { r = new URL(document.referrer).hostname; } catch (e) { r = ""; }
   const from = s === "x" || s === "tg" ? s : /(^|\.)(t\.co|x\.com|twitter\.com)$/.test(r) ? "x" : /(^|\.)(t\.me|telegram\.org|telegram\.me)$/.test(r) ? "tg" : "";
   if (from) hit(`from/${from}`);
-  if (s) { q.delete("s"); const qs = q.toString(); history.replaceState(history.state, "", location.pathname + (qs ? "?" + qs : "") + location.hash); }
+  if (s) { q.delete("via"); const qs = q.toString(); history.replaceState(history.state, "", location.pathname + (qs ? "?" + qs : "") + location.hash); }
 }
 /* the issue forms, filled in for one chain (the existing templates: correction.yml and new-project.yml, 专页 12-09) */
 /* the correction form, prefilled: which project, and in the claim the page and the stage it is listed at now (scripts/triage.py reads "(id: …)") */
@@ -4247,7 +4247,7 @@ function renderMake() {
   put("app", () => `<div class="page mkp">
     <header class="dhead"><span class="eyebrow">${esc(L("mk_eyebrow"))}</span><h1>${esc(L("mk_title"))}</h1><p class="vw-d" data-desc>${esc(L("mk_lede"))}</p></header>
     <div class="mk">
-      <form class="mk-f" id="mk-f" onsubmit="return false">
+      <form class="mk-f" id="mk-f">
         <fieldset><legend>${esc(L("mk_kind"))}</legend>${seg("kind", MK.kinds, L("mk_kinds"), st.k)}</fieldset>
         <fieldset id="mk-scope"><legend>${esc(L("mk_scope"))}</legend>${seg("scope", MK.scopes, L("mk_scopes"), st.s)}
           <div class="mk-pick" id="mk-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("mk_pick"))}</span><input id="mk-q" type="search" autocomplete="off" placeholder="${esc(L("mk_pick"))}" list="mk-list"></label>
@@ -4268,6 +4268,8 @@ function renderMake() {
   </div>`);
   if (PRE) return;
   const st2 = mkState(); let blob = null, drawing = 0;
+  document.getElementById("mk-f").addEventListener("submit", (e) => e.preventDefault()); /* nothing to send: the choices only redraw */
+  document.getElementById("mk-by").value = st2.by; /* the page was written ahead of time without the address's choices */
   const $ = (id) => document.getElementById(id);
   const cv = $("mk-cv");
   const sync = () => {
@@ -4295,7 +4297,7 @@ function renderMake() {
     blob = await new Promise((r) => tmp.toBlob(r, "image/png"));
     const land = mkLanding(st2), text = mkText(st2, land);
     $("mk-text").value = text; $("mk-land").href = land; $("mk-land").textContent = land.replace(/^https?:\/\//, "");
-    const mark = (u, s) => u + (u.includes("?") ? "&" : "?") + "s=" + s;
+    const mark = (u, s) => u + (u.includes("?") ? "&" : "?") + "via=" + s;
     $("mk-x").href = `https://x.com/intent/tweet?text=${encodeURIComponent(text.replace(land, mark(land, "x")))}`;
     $("mk-tg").href = `https://t.me/share/url?url=${encodeURIComponent(mark(land, "tg"))}&text=${encodeURIComponent(text.replace(land, "").replace(/\n{3,}/g, "\n\n"))}`;
     $("mk-dl").disabled = false;
