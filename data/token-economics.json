@@ -1418,7 +1418,7 @@
   },
   "sui": {
    "consensus": "DPoS",
-   "consensus_detail": "Delegated proof-of-stake",
+   "consensus_detail": "Delegated proof of stake; the Mysticeti consensus protocol",
    "supply_cap": 10000000000,
    "issuance": "capped-emission",
    "burn": true,
@@ -1426,8 +1426,13 @@
    "evidence": [
     {
      "field": "consensus",
-     "url": "https://docs.sui.io/concepts/tokenomics",
-     "quote": "SUI holders delegate their stake to validators"
+     "url": "https://docs.sui.io/develop/sui-architecture/consensus",
+     "quote": "Sui uses delegated proof-of-stake ( DPoS ) to determine which validators operate the network and their voting power."
+    },
+    {
+     "field": "consensus_detail",
+     "url": "https://docs.sui.io/develop/sui-architecture/consensus",
+     "quote": "Sui uses a consensus protocol called Mysticeti"
     },
     {
      "field": "supply_cap",
@@ -1446,7 +1451,7 @@
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-09",
    "total_supply_coingecko": 10000000000.0,
    "name": "Sui"
   },
@@ -1460,13 +1465,13 @@
    "evidence": [
     {
      "field": "consensus",
-     "url": "https://docs.hedera.com/hedera/core-concepts/staking",
+     "url": "https://docs.hedera.com/learn/core-concepts/staking",
      "quote": "The Hedera public ledger uses a proof-of-stake consensus mechanism"
     },
     {
-     "field": "consensus",
-     "url": "https://docs.hedera.com/hedera/core-concepts/hashgraph-consensus-algorithms",
-     "quote": "The hashgraph consensus algorithm is asynchronous Byzantine Fault Tolerant."
+     "field": "consensus_detail",
+     "url": "https://docs.hedera.com/learn/core-concepts/hashgraph",
+     "quote": "Hashgraph is a distributed consensus algorithm and data structure that is fast, fair, and secure."
     },
     {
      "field": "supply_cap",
@@ -1480,7 +1485,7 @@
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-09",
    "total_supply_coingecko": 50000000000.0,
    "name": "Hedera"
   },
@@ -1771,7 +1776,7 @@
   },
   "injective": {
    "consensus": "PoS",
-   "consensus_detail": "Tendermint-based Proof-of-Stake",
+   "consensus_detail": "Proof of stake on a custom Tendermint (CometBFT) engine",
    "supply_cap": null,
    "issuance": "inflationary",
    "burn": true,
@@ -1779,8 +1784,13 @@
    "evidence": [
     {
      "field": "consensus",
-     "url": "https://docs.injective.network/defi/tokens/inj-coin",
-     "quote": "Tendermint Proof-of-Stake (PoS) consensus framework"
+     "url": "https://docs.injective.network/defi/staking",
+     "quote": "Injective follows a proof-of-stake mechanism"
+    },
+    {
+     "field": "consensus_detail",
+     "url": "https://docs.injective.network/about",
+     "quote": "Instant, via custom Tendermint (CometBFT)"
     },
     {
      "field": "supply_cap",
@@ -1799,7 +1809,7 @@
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-09",
    "total_supply_coingecko": 100000000.0,
    "name": "Injective"
   },
@@ -1901,8 +1911,8 @@
    "name": "Whitechain"
   },
   "memecore": {
-   "consensus": "PoS",
-   "consensus_detail": "Proof of Meme (PoM): epoch-based validator set chosen from stake delegated via the governance delegation contract (max 100 validators), producing blocks with a Clique-like PoA algorithm within each epoch",
+   "consensus": "PoA",
+   "consensus_detail": "The docs title its consensus architecture \"PoM\": validators chosen each epoch from stake delegated through the governance contract produce blocks with a PoA algorithm similar to Clique",
    "supply_cap": 10000000000,
    "issuance": "capped-emission",
    "burn": true,
@@ -1911,12 +1921,12 @@
     {
      "field": "consensus",
      "url": "https://docs.memecore.com/guides/consensus.md",
-     "quote": "a new set of validators will be selected from the governance delegation contract"
+     "quote": "the selected validators produce blocks with a PoA consensus algorithm, which is similar to Clique"
     },
     {
-     "field": "consensus",
-     "url": "https://docs.memecore.com/memecore/token/usdm.md",
-     "quote": "The more $M staked, the higher the chance of becoming a block proposer within a given epoch."
+     "field": "consensus_detail",
+     "url": "https://docs.memecore.com/guides/consensus.md",
+     "quote": "Consensus Architecture (PoM)"
     },
     {
      "field": "supply_cap",
@@ -1935,7 +1945,7 @@
     }
    ],
    "basis": "fetched",
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-09",
    "total_supply_coingecko": 5443117324.7886305,
    "name": "MemeCore"
   },
@@ -2328,7 +2338,7 @@
   "aptos": {
    "consensus": "PoS",
    "consensus_detail": "AptosBFT with vote weight proportional to staked APT",
-   "supply_cap": null,
+   "supply_cap": "unverified",
    "issuance": "inflationary",
    "burn": true,
    "issuance_detail": "Validators earn staking rewards each epoch that are added to their stake, at an on-chain rate that falls over time to a floor; part of each transaction's gas is burned.",
@@ -2532,7 +2542,7 @@
   "sei": {
    "consensus": "DPoS",
    "consensus_detail": "Delegated proof of stake on Tendermint-based Twin Turbo consensus; 40 validators",
-   "supply_cap": null,
+   "supply_cap": "unverified",
    "issuance": "other",
    "burn": false,
    "issuance_detail": "The mint module releases a fixed schedule of 1.5 billion SEI over ten yearly steps (2023-08 to 2033-08); no maximum supply or post-2033 rule is stated. The EVM base fee is not burned.",
@@ -2669,21 +2679,26 @@
   "beam": {
    "consensus": "PoS",
    "consensus_detail": "Avalanche L1; validators stake at least 20,000 BEAM and 1 Node Token",
-   "supply_cap": "unverified",
+   "supply_cap": 57485935307,
    "issuance": "unverified",
    "burn": "unverified",
-   "issuance_detail": "No official source stating consensus, supply, issuance or burning was found; only the network details page (native token BEAM, 18 decimals) was read.",
+   "issuance_detail": "The distribution page gives a fixed maximum supply of 57,485,935,307 BEAM; no official source on issuance or burning was found.",
    "evidence": [
     {
      "field": "consensus",
-     "url": "https://docs.onbeam.com/nodes/requirements",
-     "quote": "Stake at least 1 Node Token (ERC-721)"
+     "url": "https://docs.onbeam.com/",
+     "quote": "through a proof-of-stake consensus mechanism following the Horizon upgrade"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://docs.onbeam.com/token/distribution",
+     "quote": "The max supply is fixed."
     }
    ],
    "sources": [
     "https://docs.avax.network/explorer/mainnet/beam/details"
    ],
-   "checked_at": "2026-12-03",
+   "checked_at": "2026-12-09",
    "basis": "fetched",
    "name": "Beam"
   },
@@ -2701,9 +2716,19 @@
      "quote": "Validators (nodes) must bond RUNE to participate in consensus."
     },
     {
+     "field": "consensus_detail",
+     "url": "https://docs.thorchain.org/technical-documentation/technology/cosmos-sdk",
+     "quote": "Currently, CometBFT is production-ready"
+    },
+    {
      "field": "supply_cap",
-     "url": "https://docs.thorchain.org/technical-documentation/technical-deep-dive/economic-model.md",
-     "quote": "There are a maximum of ~360M RUNE (reduced from 500M per ADR-023)."
+     "url": "https://docs.thorchain.org/tokenomics-rune-tcy",
+     "quote": "Maximum supply: ~360M RUNE ( ADR-023 )"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://docs.thorchain.org/technical-documentation/technical-deep-dive/economic-model",
+     "quote": "All supply was created at genesis and originally distributed as follows"
     },
     {
      "field": "issuance",
@@ -2720,9 +2745,10 @@
     "https://docs.thorchain.org/tokenomics-rune-tcy.md",
     "https://docs.thorchain.org/technical-documentation/technical-deep-dive/economic-model.md"
    ],
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-09",
    "basis": "fetched",
-   "name": "THORChain"
+   "name": "THORChain",
+   "supply_cap_approx": true
   },
   "decred": {
    "consensus": "Hybrid",
@@ -2761,8 +2787,13 @@
    "evidence": [
     {
      "field": "consensus",
-     "url": "https://docs.kaia.io/learn/token-economics/token-economy/",
-     "quote": "must stake at least 5 million KAIA"
+     "url": "https://docs.kaia.io/learn/",
+     "quote": "Voting rights are proportional to the amount of KAIA tokens staked."
+    },
+    {
+     "field": "consensus_detail",
+     "url": "https://docs.kaia.io/learn/consensus-mechanism/",
+     "quote": "Kaia is using an optimized version of Istanbul BFT"
     },
     {
      "field": "issuance",
@@ -2780,7 +2811,7 @@
     "https://docs.kaia.io/learn/consensus-mechanism/",
     "https://github.com/kaiachain/kips/blob/main/KIPs/kip-82.md"
    ],
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-09",
    "basis": "fetched",
    "name": "Kaia"
   },
@@ -2871,7 +2902,7 @@
   },
   "arweave": {
    "consensus": "StorageProof",
-   "consensus_detail": "Proof of Access: miners prove access to stored data chunks and meet a hash difficulty",
+   "consensus_detail": "Succinct Proofs of Random Access (SPoRA): miners prove access to stored data, with a verifiable delay function",
    "supply_cap": 66000016,
    "issuance": "capped-emission",
    "burn": "unverified",
@@ -2879,8 +2910,8 @@
    "evidence": [
     {
      "field": "consensus",
-     "url": "https://github.com/ArweaveTeam/arweave/blob/933a8a99a12f4c1dfaab4a33ad02d002e2be1a0c/apps/arweave/src/ar_poa.erl#L1-L2",
-     "quote": "implements all mechanisms required to validate a proof of access"
+     "url": "https://docs.arweave.org/developers/development/overview",
+     "quote": "This system is known as Succinct Proofs of Random Access (SPoRA)."
     },
     {
      "field": "supply_cap",
@@ -2896,13 +2927,13 @@
    "sources": [
     "https://github.com/ArweaveTeam/arweave/blob/master/apps/arweave_lib/include/arweave_lib_constants_pricing.hrl"
    ],
-   "checked_at": "2026-12-03",
+   "checked_at": "2026-12-09",
    "basis": "fetched",
    "name": "Arweave"
   },
   "akash": {
    "consensus": "PoS",
-   "consensus_detail": "Cosmos SDK chain; AKT stakers secure the blockchain",
+   "consensus_detail": "Proof of stake; Cosmos SDK nodes running CometBFT",
    "supply_cap": "unverified",
    "issuance": "unverified",
    "burn": true,
@@ -2910,8 +2941,13 @@
    "evidence": [
     {
      "field": "consensus",
-     "url": "https://github.com/akash-network/AEP/blob/main/spec/aep-76/README.md",
-     "quote": "distributed to AKT stakers, rewarding them for their role in securing the blockchain"
+     "url": "https://akash.network/docs/node-operators/validators/",
+     "quote": "Secure the network through Proof-of-Stake consensus"
+    },
+    {
+     "field": "consensus_detail",
+     "url": "https://akash.network/docs/node-operators/architecture/",
+     "quote": "Akash nodes are built on the Cosmos SDK and use CometBFT (formerly Tendermint) for consensus."
     },
     {
      "field": "burn",
@@ -2922,7 +2958,7 @@
    "sources": [
     "https://github.com/akash-network/AEP/blob/main/spec/aep-76/README.md"
    ],
-   "checked_at": "2026-12-02",
+   "checked_at": "2026-12-09",
    "basis": "fetched",
    "name": "Akash Network"
   },

@@ -34,8 +34,8 @@
    "zh": "币安链主网上没有抗量子选项。为智能合约增加 ML-DSA-44 和 SLH-DSA 验签预编译的 BEP-736 已于 2026-12-03 以草案状态合并；BEP-713 仍是未合并的拉取请求。"
   },
   "signal": {
-   "en": "Watch for BEP-736 being scheduled into a BSC hard fork, and for BEP-713 being merged.",
-   "zh": "关注 BEP-736 是否排进 BSC 硬分叉、BEP-713 是否合并。"
+   "en": "Watch for the testnet that BNB Chain targets in 4–8 weeks, around January 2027 (its blog, 2026-12-03; no mainnet activation date announced), for BEP-736 being scheduled into a BSC hard fork, and for BEP-713 being merged.",
+   "zh": "关注 BNB Chain 计划 4–8 周后、约 2027 年 1 月上线的测试网（官方博客 2026-12-03；主网启用日期未公布），以及 BEP-736 是否排进 BSC 硬分叉、BEP-713 是否合并。"
   },
   "action": {
    "en": "There is no post-quantum step to take now; no post-quantum feature is on BSC testnet or mainnet.",
@@ -244,8 +244,8 @@
    "zh": "Tidecoin 主网每笔转账都用 Falcon-512 签名。"
   },
   "signal": {
-   "en": "Watch for the Tidecoin 1.0.0 final release; release candidate 4 is out, and ML-DSA in the upgrade code is not active.",
-   "zh": "关注 Tidecoin 1.0.0 正式版发布；第四个候选版本已出，升级代码中的 ML-DSA 尚未启用。"
+   "en": "The 1.0.0 final release is out, and ML-DSA in its upgrade code is still not active; watch for an activation.",
+   "zh": "1.0.0 正式版已发布，升级代码里的 ML-DSA 仍未启用；关注是否启用。"
   },
   "action": {
    "en": "Nothing to move: Tidecoin has signed with Falcon-512 since its 2020 genesis, so there are no classical-key coins.",
@@ -814,16 +814,16 @@
  },
  "pearl": {
   "today": {
-   "en": "A holder cannot create a post-quantum address today; partial wallet support was removed on 2026-10-26 pending a full P2MR wallet.",
-   "zh": "目前持币人无法创建抗量子地址；钱包的部分支持已在 2026-10-26 移除，等待完整的 P2MR 钱包。"
+   "en": "The protocol already accepts a post-quantum address type (P2MR with XMSS spends), but the official wallet removed its partial support on 2026-10-26 and a full wallet is still in progress (issue #113): today it takes your own signing tools, and each key can sign only 32 times.",
+   "zh": "协议已经接受抗量子地址（P2MR 加 XMSS 花费），但官方钱包 2026-10-26 撤掉了部分支持，完整钱包还在做（议题 #113）：现在要自己用工具签名，每个密钥只能签 32 次。"
   },
   "signal": {
-   "en": "Watch for a PIP covering P2MR/XMSS, or a merged post-quantum wallet.",
-   "zh": "关注涵盖 P2MR/XMSS 的 PIP，或合并后的抗量子钱包。"
+   "en": "Watch for the full P2MR wallet tracked in issue #113.",
+   "zh": "关注议题 #113 里完整的 P2MR 钱包。"
   },
   "action": {
-   "en": "There is no post-quantum step to take now; whether OP_CHECKXMSSSIG is active in mainnet consensus was not verified.",
-   "zh": "目前没有可做的抗量子操作；OP_CHECKXMSSSIG 是否已在主网共识中生效，尚未核实。"
+   "en": "Opting in today means moving coins to a P2MR address and signing XMSS spends with your own tools; the official wallet does not support it yet, and each key can sign only 32 times.",
+   "zh": "现在选用，要把币转进 P2MR 地址，并自己用工具签 XMSS 花费；官方钱包还不支持，每个密钥只能签 32 次。"
   }
  },
  "splendor-quantum": {

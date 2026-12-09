@@ -2026,3 +2026,8 @@ html.pq-cv :is(.layer + .layer,.figs,#fig-algo,footer.site){content-visibility:v
 .xmsel select:focus,.tocsel:focus,.emb-ctl select:focus,.fsel:focus{outline:none;box-shadow:none}
 .xmsel select:focus-visible,.tocsel:focus-visible,.emb-ctl select:focus-visible,.fsel:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:760px){.xmsel select,.tocsel,.emb-ctl select,.fsel{min-height:44px}}
+
+/* 0.7.4: each part of a stage sentence followed by its own source */
+.basis.bparts .bp-src{font-size:var(--t-md);white-space:nowrap;margin-inline-end:.25em}
+/* 0.7.4 (B15): the method-versions table keeps its short headings on one line (zh "因此重评的链" wrapped to three) */
+table.scale.mvt th{white-space:nowrap}

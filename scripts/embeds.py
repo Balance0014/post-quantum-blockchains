@@ -55,13 +55,13 @@ def badge_label(v, names, lang):
     nm = v['zh_name'] if lang == 'zh' and v.get('zh_name') else v['name']
     right = stage_words(v['stage'], names, lang)
     return (f'{nm}{" " if nm[-1].isascii() else ""}{right}。{SITE_ZH}，作者 {HANDLE}（{REPO_SHORT}）' if lang == 'zh'
-            else f'{nm} is at stage {v["stage"]} of 5, {names[v["stage"]]}. {SITE_EN} by {HANDLE} ({REPO_SHORT})')
+            else f'{nm} is at stage {v["stage"]} on the 0–5 scale, {names[v["stage"]]}. {SITE_EN} by {HANDLE} ({REPO_SHORT})')
 
 
 def short_svg(v, names, lang):
-    """The short badge: one stage-coloured piece reading "PQ stage 2/5" (抗量子阶段 2/5), with the same credit line in its title."""
+    """The short badge: one stage-coloured piece reading "PQ stage 2 (0–5)" (抗量子 阶段 2（0–5）), with the same credit line in its title."""
     s = v['stage']
-    text = f'抗量子 阶段 {s}/5' if lang == 'zh' else f'PQ stage {s}/5'
+    text = f'抗量子 阶段 {s}（0–5）' if lang == 'zh' else f'PQ stage {s} (0–5)'
     W = round(text_width(text) + 16)
     label = badge_label(v, names, lang)
     tw = text_width(text)
@@ -93,7 +93,7 @@ def card_svg(v, names, lang, checked):
     zh = lang == 'zh'
     nm = v['zh_name'] if zh and v.get('zh_name') else v['name']
     s = v['stage']
-    stage_line = f'阶段 {s}（最高阶段 5）：{names[s]}' if zh else f'Stage {s} of 5: {names[s]}'
+    stage_line = f'阶段 {s}（0–5 共六个阶段）：{names[s]}' if zh else f'Stage {s} on the 0–5 scale: {names[s]}'
     # the chain's own sources-checked date, the same one its page and share card give (not the site-wide data date)
     date_line = f'最近核对 {v["reviewed"]}' if zh else f'Last checked {v["reviewed"]}'
     brand = SITE_ZH if zh else SITE_EN
@@ -138,7 +138,7 @@ def snippets(v, lang):
     badge = f"{SITE_URL}badges/{'zh/' if zh else ''}{v['id']}.svg"
     short = f"{SITE_URL}badges/short/{'zh/' if zh else ''}{v['id']}.svg"
     alt = (f"{nm}：抗量子阶段 {v['stage']}（{SITE_ZH}，作者 {HANDLE}）" if zh
-           else f"{nm}: post-quantum stage {v['stage']} of 5 ({SITE_EN} by {HANDLE})")
+           else f"{nm}: post-quantum stage {v['stage']} on the 0–5 scale ({SITE_EN} by {HANDLE})")
     return {'page': page, 'md': f'[![{alt}]({badge})]({page})',
             'html': f'<a href="{page}"><img src="{badge}" alt="{alt}" height="20"></a>',
             'short_md': f'[![{alt}]({short})]({page})',

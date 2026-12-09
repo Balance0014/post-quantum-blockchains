@@ -730,6 +730,8 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'x_talk': sorted(c.get('x_talk') or [], key=lambda t: t['date'], reverse=True),
         # no company or foundation and no named developer on X: the X block shows this note (and the 7-day community count, when there is one)
         'no_team': bool(c.get('no_team')), 'no_team_note': c.get('no_team_note'),
+        # 0.7.4 (12-09): a stage sentence may be cut into parts, each with the source that backs it (basis_parts)
+        'basis_parts': [{'en': x['en'], 'zh': x['zh'], 'url': x['url'], 'label': x['label']} for x in c.get('basis_parts') or []],
         'basis_src': bsrc, 'basis_lbl': (c.get('basis_cite') or {}).get('label'), 'basis_grade': bgrade, 'basis_more': c.get('stage_basis_more'),
         'since': since,
         'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'alab': c.get('algo_label'), 'flab': c.get('flag_label') or {}, 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': bool(HYBRID.search(c['algo']['en'])),
@@ -1286,7 +1288,7 @@ def level_csv(ap):
     return ' / '.join(str(x) for x in lv) + ''.join(f'; {f} set not stated' for f in ap.get('open') or [])
 
 
-def write_data_files(out, views, checked, release, base, has_changes, tpages=(), att=None):
+def write_data_files(out, views, checked, release, base, has_changes, tpages=(), att=None, asof=None):
     """Data downloads and llms.txt, served next to the pages so people and AI assistants can read the tracker without
     the website. They are written fresh from data/ on every build, so they always match the pages."""
     d = out / 'data'
@@ -1295,7 +1297,9 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
         shutil.copyfile(ROOT / 'data' / name, d / name)
     # chains.json as we maintain it, stamped with the data version and check date like the API files
     full = load('data/chains.json')
-    full = {k: full[k] for k in ('schema_version',)} | {'version': release['version'], 'data_checked': checked} | \
+    # data_checked is the site's one "data checked" date (data_as_of), the date the pages and citations show (0.7.4, B15)
+    asof = asof or checked
+    full = {k: full[k] for k in ('schema_version',)} | {'version': release['version'], 'data_checked': asof} | \
         {k: v for k, v in full.items() if k != 'schema_version'}
     (d / 'chains.json').write_text(json.dumps(full, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     page = lambda v: ORIGIN + base + f"chains/{v['id']}/"
@@ -1311,7 +1315,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
                     aud.get('value', ''), aud.get('source_url', ''), prog['n90'], (prog['latest'] or {}).get('date', ''),
                     v['net']['status'], s.get('date', ''), s.get('basis', ''), s.get('source_url', ''),
                     v['basis']['en'], v['basis_src'] or '', v['reviewed'], page(v), v['category'], embeds.CREDIT_EN,  # the credit travels with every row
-                    release['version'], checked])
+                    release['version'], asof])
     (d / 'chains.csv').write_text(buf.getvalue(), encoding='utf-8')
     top = [v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade']
     by_stage = lambda vs: ', '.join(f'stage {s}: {sum(1 for v in vs if v["stage"] == s)}' for s in range(6))
@@ -1406,6 +1410,7 @@ def check_ranks(out):
 
 
 def write_embeds(out, views, checked, release, base):
+    asof = data_as_of(views, checked)
     """The API (data/chains/index.json and one file per chain) and the badge and card of every chain."""
     api = out / 'data' / 'chains'
     for sub in ('badges', 'badges/zh', 'badges/card', 'badges/card/zh', 'badges/short', 'badges/short/zh'):
@@ -1433,7 +1438,7 @@ def write_embeds(out, views, checked, release, base):
         (api / f"{v['id']}.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
         index.append({k: doc[k] for k in ('id', 'name', 'zh_name', 'ticker', 'stage', 'category', 'group', 'market_cap_rank', 'last_reviewed')}
                      | {'json': f"{ORIGIN + base}data/chains/{v['id']}.json", 'page': page['en']})
-    meta = {'schema': 'post-quantum-blockchains/index@1', 'version': release['version'], 'data_checked': checked,
+    meta = {'schema': 'post-quantum-blockchains/index@1', 'version': release['version'], 'data_checked': asof,
             'license': 'CC BY 4.0: ' + embeds.LICENSE_URL,
             'attribution': embeds.CREDIT_EN, 'repo': embeds.REPO_URL, 'author': embeds.AUTHOR_URL, 'chains': index}
     (api / 'index.json').write_text(json.dumps(meta, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
@@ -1694,10 +1699,15 @@ def econ_views(E, ids, notes):
                 if x['field'] in fields:
                     return x['url']
             return (srcs or [x['url'] for x in ev] or [None])[0]
+        # 0.7.4 (B5): the consensus line can carry two sources, one for the group name and one for the engine name, so each
+        # half of "Proof of Stake (PoS) · CometBFT" links to a page that says it
+        det = next((x['url'] for x in ev if x['field'] == 'consensus_detail'), None)
         v = {'cons': {'v': e['consensus'], 'src': src('consensus', 'consensus_detail')},
              'issue': {'v': e['issuance'], 'src': src('issuance', 'issuance_detail')},
              'burn': {'v': burn, 'src': src('burn')},
-             'cap': {'v': cap, 'src': src('supply_cap')}, 'checked': e['checked_at'], 'note': None}
+             'cap': {'v': cap, 'src': src('supply_cap'), 'approx': bool(e.get('supply_cap_approx'))}, 'checked': e['checked_at'], 'note': None}
+        if det and det != v['cons']['src']:
+            v['cons']['src2'] = det
         if any(x['src'] is None for x in (v['cons'], v['issue'], v['burn'], v['cap'])):
             sys.exit(f'{w}: needs at least one https source that is not CoinGecko')
         if e.get('disagreement'):
@@ -1734,7 +1744,8 @@ def site_views():
 
 # what a corrected fact is, as the corrections table labels its rows
 CORR_FIELDS = {'timeline': {'en': 'Timeline', 'zh': '时间线'}, 'latest': {'en': 'Latest milestone', 'zh': '最新里程碑'},
-               'since': {'en': 'Post-quantum since', 'zh': '抗量子启用时间'}, 'note': {'en': 'Note', 'zh': '备注'}}
+               'since': {'en': 'Post-quantum since', 'zh': '抗量子启用时间'}, 'note': {'en': 'Note', 'zh': '备注'},
+               'stage': {'en': 'Stage', 'zh': '阶段'}, 'source': {'en': 'Source', 'zh': '出处'}, 'data': {'en': 'Data', 'zh': '数据'}}
 
 
 def corrections(changes, ids):
@@ -1953,8 +1964,8 @@ def main():
     for s in range(6):
         at = sorted((v for v in views if v['stage'] == s), key=lambda v: (v['rank'] or 999, v['name']))
         examples.append({k: at[0][k] for k in ('id', 'name', 'zh_name')} if at else None)
-    answer = {'en': lambda v, nm: f"{nm} is at stage {v['stage']} of 5: {STAGE_NAMES['en'][v['stage']]} (last checked {v['reviewed']}). {v['basis']['en']}",
-              'zh': lambda v, nm: f"{nm}{' ' if nm[-1].isascii() else ''}处于阶段 {v['stage']}（最高阶段 5）：{STAGE_NAMES['zh'][v['stage']]}（最近核对 {v['reviewed']}）。{v['basis']['zh']}"}
+    answer = {'en': lambda v, nm: f"{nm} is at stage {v['stage']} on the 0–5 scale: {STAGE_NAMES['en'][v['stage']]} (last checked {v['reviewed']}). {v['basis']['en']}",
+              'zh': lambda v, nm: f"{nm}{' ' if nm[-1].isascii() else ''}处于阶段 {v['stage']}（0–5 共六个阶段）：{STAGE_NAMES['zh'][v['stage']]}（最近核对 {v['reviewed']}）。{v['basis']['zh']}"}
     cited = {'en': lambda v: f" {'Where we looked' if v['stage'] == 0 else 'Source'}: {v['basis_src']}" if v['basis_src'] else '',
              'zh': lambda v: f"{'查过的地方' if v['stage'] == 0 else '出处'}：{v['basis_src']}" if v['basis_src'] else ''}
     names = {v['id']: {'en': v['name'], 'zh': v['zh_name'], 'icon': v['icon']} for v in views}
@@ -2119,7 +2130,7 @@ def main():
     key = (SITE_SRC / 'indexnow-key.txt').read_text(encoding='utf-8').strip()
     (out / f'{key}.txt').write_text(key + '\n', encoding='utf-8')
     esc = lambda s: html.escape(s or '', quote=True)
-    write_data_files(out, views, checked, release, base, bool(changes), tpages, att)
+    write_data_files(out, views, checked, release, base, bool(changes), tpages, att, asof=data_as_of(views, checked))
     if att:
         write_attention_files(out, att)
     for k, name in (('people', 'nist-signature-people.json'), ('timeline', 'authority-timeline.json'), ('econ', 'token-economics.json')):

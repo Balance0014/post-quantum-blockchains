@@ -665,7 +665,7 @@ test.describe('Chain page top card says each thing once', () => {
       await expect(page.locator('.answer > .sc-mark')).toHaveText(/balance0014\.github\.io\/post-quantum-blockchains.*@balance0014/);
       const claim = (await page.locator('.answer .claim').innerText()).trim();
       const stage = Number(await page.locator('.answer').evaluate((el) => [...el.classList].find((k) => /^s\d$/.test(k)).slice(1)));
-      /* stages 3 to 5: the sentence is the stage, with "(stage N of 5)"; it is one sentence and never names the stage twice */
+      /* stages 3 to 5: the sentence is the stage, with "(stage N on the 0–5 scale)"; it is one sentence and never names the stage twice */
       if (stage >= 3) expect(claim.split(/[.。](?=\s|$)/).filter((x) => x.trim()).length, claim).toBe(1);
       const facts = await page.locator('.answer .facts').innerText();
       expect(facts, 'top card algorithm row is short').not.toMatch(/NIST round 3|第三轮/);
