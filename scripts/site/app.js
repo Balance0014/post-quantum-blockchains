@@ -274,7 +274,7 @@ const UI = {
     mk_by: "Your name or @handle (optional)", mk_wait: "Drawing…", mk_dl: "Download PNG", mk_copy: "Copy image", mk_share: "Share image…", mk_copied: "Image copied",
     mk_text: "Text to post with it", mk_copy_t: "Copy text", mk_post_x: "Post on X", mk_post_tg: "Send on Telegram", mk_link: "The link opens",
     mk_note: "Images and text are free to reuse under CC BY 4.0; the credit is printed on them.",
-    mk_t_card: (n, s, sn, lead) => `${n}: stage ${s} of 5 (${sn}). Can holders use post-quantum signatures today? ${lead}`,
+    mk_t_card: (n, s, sn, lead) => `${n}: stage ${s} on the 0–5 scale (${sn}). Can holders use post-quantum signatures today? ${lead}`,
     mk_t_cmp: (list) => `Post-quantum stage, 0 to 5: ${list}.`, mk_t_hook: (n) => `All ${n} chains, each stage with its source`, mk_t_src: "Source: Post-Quantum Blockchains by @balance0014",
     vw_eyebrow: "Filtered view", vw_back: "All chains", vw_h: (n, N, lab) => `${n} of ${N} chains: ${lab}`, vw_all_h: (n) => `All ${n} chains`,
     vw_top: (k) => k === 0 ? "None of the 20 largest chains lets holders use post-quantum signatures today" : `Only ${k} of the 20 largest chains ${k === 1 ? "lets" : "let"} holders use post-quantum signatures today`,
@@ -585,7 +585,7 @@ const UI = {
     data_dl_h: "下载", data_files: { "chains.csv": "每条链一行，可用表格软件打开", "chains.json": "每条链的阶段、依据和里程碑", "network.json": "最近一次每日网络巡查", "sources.json": "固定版本的原始出处" },
     data_ai_h: "给 AI 助手", data_ai_p: "llms.txt：全站页面和数据文件的纯文本清单。",
     /* 0.7.5 分享 */
-    sf_none: "暂无抗量子签名方案", sf_rule: "档位规则", sf_dl: "NIST：易受量子攻击的签名（ECDSA、EdDSA、RSA）2030 年后弃用，2035 年后禁用", sf_dl_na: "不涉及：已经在用抗量子签名",
+    sf_none: "暂无抗量子签名方案", sf_rule: "阶段规则", sf_dl: "NIST：易受量子攻击的签名（ECDSA、EdDSA、RSA）2030 年后弃用，2035 年后禁用", sf_dl_na: "不涉及：已经在用抗量子签名",
     sf_exp: ["主网所有账户仍用传统签名", "主网所有账户仍用传统签名", "主网所有账户仍用传统签名", "主网所有账户仍用传统签名；抗量子密钥只在测试网上跑", "没有换成抗量子密钥的账户", ""],
     mk_open: "做一张图", mk_open_view: "把这份清单做成图", mk_open_chain: "给这条链做一张图", mk_mine: "给你的币也做一张",
     mk_eyebrow: "分享", mk_title: "做一张图", mk_lede: "选样式、选链、选尺寸。可以署上你的名字；我们的出处、网址和日期会自动印上，图上的链接打开就是同一个视图。",
@@ -596,22 +596,22 @@ const UI = {
     mk_by: "你的名字或 @账号（选填）", mk_wait: "正在画图…", mk_dl: "下载 PNG", mk_copy: "复制图片", mk_share: "分享图片…", mk_copied: "图片已复制",
     mk_text: "配图文字", mk_copy_t: "复制文字", mk_post_x: "发到 X", mk_post_tg: "发到电报", mk_link: "链接打开的是",
     mk_note: "图和文字按 CC BY 4.0 免费使用，署名已印在图上。",
-    mk_t_card: (n, s, sn, lead) => `${n}：抗量子进度第 ${s} 档（共 0–5 档，${sn}）。持币人今天能用抗量子签名吗？${lead}`,
-    mk_t_cmp: (list) => `抗量子进度（0–5 档）：${list}。`, mk_t_hook: (n) => `${n} 条链，每一档都有出处`, mk_t_src: "数据来源：抗量子区块链进度表 @balance0014",
+    mk_t_card: (n, s, sn, lead) => `${n}：抗量子进度阶段 ${s}（共 0–5，${sn}）。持币人今天能用抗量子签名吗？${lead}`,
+    mk_t_cmp: (list) => `抗量子进度（阶段 0–5）：${list}。`, mk_t_hook: (n) => `${n} 条链，每个阶段都有出处`, mk_t_src: "数据来源：抗量子区块链进度表 @balance0014",
     vw_eyebrow: "筛选视图", vw_back: "全部链", vw_h: (n, N, lab) => `${N} 条链里 ${n} 条：${lab}`, vw_all_h: (n) => `全部 ${n} 条链`,
     vw_top: (k) => k === 0 ? "市值最大的 20 条链，今天还没有一条能用抗量子签名" : `市值最大的 20 条链里，只有 ${k} 条今天能用抗量子签名`,
     vw_top_d: "我们收录的链里按市值最大的 20 条，每条的阶段和背后的出处。",
-    vw_d: (N) => `收录的 ${N} 条链里的这一部分；每一档的出处在各链页上。`, vw_none: "今天没有符合这个视图的链。", vw_all: "到完整表格里加更多筛选",
+    vw_d: (N) => `收录的 ${N} 条链里的这一部分；每个阶段的出处在各链页上。`, vw_none: "今天没有符合这个视图的链。", vw_all: "到完整表格里加更多筛选",
     cmp_eyebrow: "对比", cmp_title: "对比几条链", cmp_t: (names) => `${names}：抗量子签名各走到哪一步`,
     cmp_lede: "最多四条链并排：阶段、持币人今天能不能用抗量子签名、签名方案、还暴露什么、下一步看什么、期限。",
-    cmp_add: "加一条链（最多 4 条）", cmp_rm: (n) => `移除${n}`, cmp_need: "选 2 到 4 条链来对比。", cmp_change: "换几条链", cmp_row: "项目", cmp_basis: "定档依据",
+    cmp_add: "加一条链（最多 4 条）", cmp_rm: (n) => `移除${n}`, cmp_need: "选 2 到 4 条链来对比。", cmp_change: "换几条链", cmp_row: "项目", cmp_basis: "阶段依据",
     cmp_note: "每一格都是链页上的原句；链页上每一句都链到出处。",
     c_stage: "阶段", c_use: "今天能用", c_scheme: "方案 · 标准", c_exp: "还暴露什么", c_next: "下一步看什么", c_dl: "期限",
-    fx_eyebrow: "纠错和收录", fx_title: "漏了或放错了？", fx_page: "页面", fx_now: "现在的档位",
-    fx_lede: "带上出处告诉我们。每一条都按公开的定档规则核对，2 天内回复，一般 3 天内出结果。档位永远不收钱。",
+    fx_eyebrow: "纠错和收录", fx_title: "漏了或放错了？", fx_page: "页面", fx_now: "现在的阶段",
+    fx_lede: "带上出处告诉我们。每一条都按公开的阶段规则核对，2 天内回复，一般 3 天内出结果。评定阶段从不收钱。",
     fx_add: "漏了一条链", fx_add_d: "写上名字，附上它的代码、网络和已经上线的抗量子功能。", fx_add_b: "申请收录",
-    fx_fix: "档位或事实写错了", fx_fix_d: "写清哪里该改，附上一手出处：固定版本的代码、版本发布、链上数据或提案原文。", fx_fix_b: "提交纠错",
-    fx_rules: "什么算证据", fx_rules_l: ["在跑的代码、链上参数、项目自己提案流程里的提案，才能定档。", "只有项目方自己的说法，最多到 2 档。", "媒体文章和帖子只当线索，不当证据。", "改档时，改动和出处都写在链页上，并记进更新记录。"],
+    fx_fix: "阶段或事实写错了", fx_fix_d: "写清哪里该改，附上一手出处：固定版本的代码、版本发布、链上数据或提案原文。", fx_fix_b: "提交纠错",
+    fx_rules: "什么算证据", fx_rules_l: ["在跑的代码、链上参数、项目自己提案流程里的提案，才能评定阶段。", "只有项目方自己的说法，最多到阶段 2。", "媒体文章和帖子只当线索，不当证据。", "调整阶段时，改动和出处都写在链页上，并记进更新记录。"],
     tb_share: "分享这个视图",
     share: "分享", sh_page: "分享这一页", sh_to: "分享到", sh_more: "更多…", sh_link: "链接", sh_data: "数据", crd_v: (v) => `数据版本 v${v}`, crd_id: "编号", cite_b: "复制引用", cite_one: "一句话", cite_pop: "复制引用",
     cite_line: (u, d, v) => `出处：抗量子区块链进度表（${u}） · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014），数据核对 ${d}，数据版本 ${v}。`,
@@ -4121,10 +4121,11 @@ const ICON_IMG = `<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="t
 const ledger = (cs) => `<div class="tablebox"><table class="ledger"><thead><tr><th scope="col" class="c-chain">${esc(L("th_chain"))}</th><th scope="col" class="c-stage">${esc(L("th_stage"))}</th><th scope="col" class="c-algo">${esc(L("th_algo"))}</th><th scope="col" class="c-cov">${esc(L("th_cov"))}</th><th scope="col" class="c-latest">${esc(L("th_prog"))}</th><th scope="col" class="c-go"><span class="sr">${esc(L("th_open"))}</span></th></tr></thead><tbody>${cs.map((c) => rowHTML(c)).join("")}</tbody></table></div>`;
 
 /* the chain page says where each line of its share card comes from (requirement §3): stage, exposure, deadline */
-const cardSrc = (c) => { const parts = [c.basis_src && `${esc(L("c_stage"))}${CO()}${srcLink(c.basis_src, c.basis_lbl ? T(c.basis_lbl) : "")}`,
-  c.expo ? `${esc(L("c_exp"))}${CO()}${srcLink(c.expo.source_url, (lang === "zh" && c.expo.publisher_zh) || c.expo.publisher)}` : c.category !== "native" && c.stage < 5 ? `${esc(L("c_exp"))}${CO()}<a href="${href("method/")}#stages">${esc(L("sf_rule"))}</a>` : "",
+/* the sources of the image's two facts the page does not otherwise cite: what is still exposed, and the government deadline
+   (the stage's own source is under "Why stage N") */
+const cardSrc = (c) => { const parts = [c.expo ? `${esc(L("c_exp"))}${CO()}${srcLink(c.expo.source_url, (lang === "zh" && c.expo.publisher_zh) || c.expo.publisher)}` : c.category !== "native" && c.stage < 5 ? `${esc(L("c_exp"))}${CO()}<a href="${href("method/")}#stages">${esc(L("sf_rule"))}</a>` : "",
   c.category !== "native" && c.stage < 5 ? `${esc(L("c_dl"))}${CO()}${srcLink(NIST_8547, "NIST IR 8547")}` : ""].filter(Boolean);
-  return parts.length ? `<p class="note-small card-src">${parts.join(" · ")}</p>` : ""; };
+  return parts.length ? `<ul class="note-small card-src">${parts.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""; };
 /* /view/<filter>-<value>/ and /view/?…: one filtered view of the table on a page of its own, so the link a reader shares is a
    real address with its own preview card, and whoever opens it sees exactly that view */
 function renderView() {
@@ -4155,7 +4156,7 @@ function renderView() {
       <p class="vw-d" data-desc>${esc(def || L("vw_d")(D.chain_count))}</p>
       <div class="pg-share">${shareMenu({ id: "view", label: L("sh_page"), url, date: D.asof, title })}${n ? btnMake(mk, L("mk_open_view")) : ""}</div></header>
     ${n ? ledger(cs) : `<p class="vw-none">${esc(L("vw_none"))}</p>`}
-    <p class="row-btns"><a class="btn" href="${full}">${esc(L("vw_all"))} →</a><a class="btn quiet" href="${href("fix/")}">${esc(L("fx_title"))} →</a></p>
+    <p class="row-btns"><a class="btn" href="${full}">${esc(L("vw_all"))} →</a><a class="btn quiet" href="${href("fix/")}">${esc(L("fx_title"))}${SEP(L("fx_title"))}→</a></p>
   </div>`);
 }
 
@@ -4187,7 +4188,7 @@ function renderCompare() {
     <header class="dhead"><span class="eyebrow">${esc(L("cmp_eyebrow"))}</span><h1>${esc(title)}</h1><p class="vw-d" data-desc>${esc(L("cmp_lede"))}</p>
       <div class="pg-share">${shareMenu({ id: "cmp", label: L("sh_page"), url, date: D.asof, title })}${cs.length >= 2 ? btnMake(`k=compare&s=pick&c=${ids.join(",")}`) : ""}</div></header>
     ${picker}${table}
-    <p class="note-small">${esc(L("cmp_note"))} <a href="${href("fix/")}">${esc(L("fx_title"))} →</a></p>
+    <p class="note-small">${esc(L("cmp_note"))}${SEP(L("cmp_note"))}<a href="${href("fix/")}">${esc(L("fx_title"))}${SEP(L("fx_title"))}→</a></p>
   </div>`);
   if (PRE || D.pick) return;
   const go = (next) => { const u = next.length ? "?c=" + next.join(",") : ""; history.replaceState(null, "", location.pathname + u); HYD = false; renderCompare(); initShare(); };
@@ -4262,7 +4263,7 @@ function renderMake() {
         <label class="mk-t"><span>${esc(L("mk_text"))}</span><textarea id="mk-text" rows="6" readonly></textarea></label>
         <div class="row-btns"><button type="button" class="btn" id="mk-copy-t">${esc(L("mk_copy_t"))}</button><a class="btn" id="mk-x" target="_blank" rel="noopener" href="#">${esc(L("mk_post_x"))} ↗</a><a class="btn" id="mk-tg" target="_blank" rel="noopener" href="#">${esc(L("mk_post_tg"))} ↗</a></div>
         <p class="note-small">${esc(L("mk_link"))}${CO()}<a id="mk-land" href="#"></a></p>
-        <p class="note-small">${esc(L("mk_note"))} <a href="${href("fix/")}">${esc(L("fx_title"))} →</a></p>
+        <p class="note-small">${esc(L("mk_note"))}${SEP(L("mk_note"))}<a href="${href("fix/")}">${esc(L("fx_title"))}${SEP(L("fx_title"))}→</a></p>
       </div>
     </div>
   </div>`);

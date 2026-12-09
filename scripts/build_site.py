@@ -2444,7 +2444,8 @@ def main():
         other = 'zh' if lang == 'en' else 'en'
         fill_img = share_image(d, lang, rel)
         if not title:  # 0.7.5 pages: the page's own heading
-            title = shown_text(re.search(r'<h1[^>]*>(.*?)</h1>', r['app'], re.S).group(1)).strip() + t['title_tail']
+            h1 = shown_text(re.search(r'<h1[^>]*>(.*?)</h1>', r['app'], re.S).group(1)).strip()
+            title = h1 + (t['title_tail'].lstrip() if h1[-1:] in '。，：；！？、' else t['title_tail'])  # no space after full-width punctuation
         lead = page_lead(r['app'])
         if d['page'] == 'chain':  # a chain page's description and structured data say what its answer card says
             card = chain_card(r['app'], path_for(lang, rel))

@@ -57,7 +57,10 @@ TEXT_ATTRS = ('data-def', 'data-title', 'data-tip', 'aria-label', 'placeholder',
 META_TEXT = {'description', 'og:title', 'og:description', 'og:image:alt', 'twitter:title', 'twitter:description', 'twitter:image:alt'}
 # what a shared link shows: the card image and locale must be the page's language too (an English post once showed the
 # English card under a Chinese title, because both languages used one image and nothing checked it)
-SHARE_IMAGE = {'en': re.compile(r'/og\.png$|/[^/]+(?<!-zh)\.png$'), 'zh': re.compile(r'-zh\.png$')}
+# 0.7.5: each page's own card is drawn at deploy time in a folder per language (og/<fingerprint>/<lang>/<page>.png);
+# the site card and the archived chain cards keep their -zh suffix
+SHARE_IMAGE = {'en': re.compile(r'^(?!.*/og/[0-9a-f]{10}/zh/).*(?:/og\.png|/[^/]+(?<!-zh)\.png)$'),
+               'zh': re.compile(r'/og/[0-9a-f]{10}/zh/.+\.png$|-zh\.png$')}
 SHARE_LOCALE = {'en': 'en_US', 'zh': 'zh_CN'}
 # Chinese punctuation is full width and carries its own space: a half-width space after it shows as a gap.
 ZH_PUNCT = '。，：；！？、'
@@ -177,6 +180,17 @@ def data_names():
     return names | (zh_words & en_words)
 
 
+_OG = {}
+
+
+def og_jobs(site):
+    """The cards the build named and scripts/og_cards.py has still to draw (og/jobs.json, removed once they are drawn)."""
+    if site not in _OG:
+        f = site / 'og' / 'jobs.json'
+        _OG[site] = {j['file'] for j in json.loads(f.read_text(encoding='utf-8'))['jobs']} if f.is_file() else set()
+    return _OG[site]
+
+
 def share_errors(rel, lang, sh, site):
     """A page's share card: an image of its own language that exists in the site, the same image for X, its locale."""
     if not any(k in sh for k in ('og:title', 'og:image', 'twitter:image')):
@@ -192,7 +206,7 @@ def share_errors(rel, lang, sh, site):
     if not SHARE_IMAGE[lang].search(img):
         out.append(f'{rel}: share image {img} is not the {lang} card')
     m = re.search(r'/post-quantum-blockchains/(.+)$', img)
-    if not m or not (site / m.group(1)).exists():
+    if not m or not ((site / m.group(1)).exists() or m.group(1) in og_jobs(site)):  # cards are drawn after the build (og_cards.py)
         out.append(f'{rel}: share image {img} is not in the site')
     if sh.get('og:locale') != SHARE_LOCALE[lang]:
         out.append(f'{rel}: og:locale {sh.get("og:locale")} on a {lang} page')
