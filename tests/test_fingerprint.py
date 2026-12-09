@@ -44,6 +44,21 @@ class Fingerprint(unittest.TestCase):
         v['stage'] = (v['stage'] + 1) % 6
         self.assertNotEqual(B.card_fingerprint(vs), cfp)
 
+    def test_top_membership_is_left_out_of_the_stable_fingerprint(self):
+        """A patrol can move a coin out of the top: the full chart fingerprint notices, the stable one (what archive.py
+        --check fails on) does not; a stage change moves both."""
+        months = B.milestone_months(self.views, self.checked)
+        full, stable = B.shot_fingerprint(self.views, months), B.shot_fingerprint(self.views, months, with_top=False)
+        vs = copy.deepcopy(self.views)
+        out = next(v for v in vs if v['rank'] is not None)
+        out['rank'] = None
+        self.assertNotEqual(B.shot_fingerprint(vs, months), full)
+        self.assertEqual(B.shot_fingerprint(vs, months, with_top=False), stable)
+        vs = copy.deepcopy(self.views)
+        v = next(v for v in vs if v['stage'] >= 2 and v['nist'])
+        v['stage'] = 5 if v['stage'] != 5 else 4
+        self.assertNotEqual(B.shot_fingerprint(vs, B.milestone_months(vs, self.checked), with_top=False), stable)
+
     def test_cards_and_charts_match_separately(self):
         cur = {'version': '9.9', 'date': '2099-01-01', 'fingerprint': 'a', 'cards_fingerprint': 'b', 'files': ['C01', 'cards/bitcoin']}
         self.assertEqual(B.matching_shots(cur, 'x', 'b')['files'], ['cards/bitcoin'])
