@@ -576,16 +576,16 @@
  },
  "sui": {
   "today": {
-   "en": "Mainnet has no post-quantum option yet; on testnet, accounts can sign with ML-DSA-65, alone or in a multisig with an Ed25519 key.",
-   "zh": "主网暂无抗量子选项；在测试网上，账户可以用 ML-DSA-65 签名，可单独用，也可与 Ed25519 密钥组成多签。"
+   "en": "Yes, with the official TypeScript SDK or the command line, which can create ML-DSA-65 addresses; wallet support has not been verified.",
+   "zh": "可以：官方 TypeScript SDK 或命令行能创建 ML-DSA-65 地址；钱包是否支持本站未核实。"
   },
   "signal": {
-   "en": "mldsa65_auth being switched on in a mainnet protocol version.",
-   "zh": "主网协议版本打开 mldsa65_auth。"
+   "en": "Wallets adding ML-DSA-65 addresses.",
+   "zh": "钱包支持 ML-DSA-65 地址。"
   },
   "action": {
-   "en": "There is no post-quantum step to take on mainnet now; mainnet SUI stays on classical keys, and ML-DSA-65 addresses work only on testnet.",
-   "zh": "主网上现在没有需要采取的抗量子步骤；主网 SUI 仍用传统密钥，ML-DSA-65 地址只在测试网可用。"
+   "en": "To use it now, create an ML-DSA-65 address with the official SDK or command line and move SUI to it; check that your tools can sign for it first.",
+   "zh": "现在要用，就用官方 SDK 或命令行创建 ML-DSA-65 地址，再把 SUI 转进去；先确认你的工具能为它签名。"
   }
  },
  "hedera": {

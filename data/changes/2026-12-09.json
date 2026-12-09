@@ -102,8 +102,8 @@
   {
    "chain": "cardano",
    "short": {
-    "en": "CIP pull request #1341 added",
-    "zh": "补上 CIP 拉取请求 #1341"
+    "en": "stage 1 → 2, CIP-0206 merged",
+    "zh": "阶段 1 → 2，CIP-0206 已合并"
    },
    "items": [
     {
@@ -113,8 +113,13 @@
     },
     {
      "field": "latest",
-     "en": "Now 28 Nov 2026.",
-     "zh": "现为 2026-11-28。"
+     "en": "Now 8 Dec 2026.",
+     "zh": "现为 2026-12-08。"
+    },
+    {
+     "field": "stage",
+     "en": "Stage 2 (proposal), was 1: CIP-0206, Plutus builtins that verify ML-DSA and SLH-DSA signatures, is merged as Proposed; its author is an outside team and no implementation is listed.",
+     "zh": "阶段 2（提案），原为 1：CIP-0206（验证 ML-DSA 和 SLH-DSA 签名的 Plutus 内置函数）已以 Proposed 状态合并；作者是外部团队，尚未列出实现方。"
     }
    ]
   },
@@ -541,6 +546,25 @@
      "field": "source",
      "en": "The v5.0.0 row now cites the release page, and the 22 Aug 2026 row adds the block data that shows the switch to version 42; mainnet now runs version 43 (checked 9 Dec 2026).",
      "zh": "v5.0.0 一行改引发布页；2026-08-22 一行补上显示切换到版本 42 的区块数据；主网现在运行版本 43（2026-12-09 核对）。"
+    }
+   ]
+  },
+  {
+   "chain": "sui",
+   "short": {
+    "en": "stage 3 → 4, ML-DSA-65 on mainnet",
+    "zh": "阶段 3 → 4，主网开启 ML-DSA-65"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 4 (mainnet opt-in), was 3: mainnet protocol 145, from epoch 1336 on 9 Dec 2026, turns on ML-DSA-65 account signatures. The page no longer says the latest mainnet version is 142.",
+     "zh": "阶段 4（主网可选），原为 3：主网自 2026-12-09 第 1336 纪元起的协议版本 145 开启 ML-DSA-65 账户签名。页面不再写「最新主网版本 142」。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 9 Dec 2026.",
+     "zh": "现为 2026-12-09。"
     }
    ]
   }

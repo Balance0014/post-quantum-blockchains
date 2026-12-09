@@ -6688,11 +6688,11 @@
    "layer": "L1",
    "coingecko_id": "cardano",
    "mcap_rank": 18,
-   "stage": 1,
-   "stage_label": "Research",
+   "stage": 2,
+   "stage_label": "Proposal",
    "stage_basis": {
-    "en": "Input Output runs a post-quantum research program, and two problem statements (CPS-0027 and CPS-0030) are merged, but no CIP with a protocol change is.",
-    "zh": "Input Output 在做抗量子研究，两份问题陈述（CPS-0027 和 CPS-0030）已合并，但还没有包含协议改动的 CIP 合并。"
+    "en": "CIP-0206, Plutus builtins that verify ML-DSA and SLH-DSA signatures, is merged as Proposed; its author is Quantova Inc, not Input Output, and no implementation is listed yet.",
+    "zh": "CIP-0206（验证 ML-DSA 和 SLH-DSA 签名的 Plutus 内置函数）已以 Proposed 状态合并；作者是 Quantova Inc，不是 Input Output，目前也没有列出实现方。"
    },
    "algo": {
     "en": "ML-DSA, SLH-DSA (open proposal CIP-0206; not merged)",
@@ -6733,9 +6733,9 @@
     }
    },
    "latest_step": {
-    "date": "2026-11-28",
-    "text": "CIP pull request #1341, 'ML-DSA-44 KES Leaf for Post Quantum Consensus', opened; it is not merged.",
-    "zh": "CIP 拉取请求 #1341「ML-DSA-44 KES Leaf for Post Quantum Consensus」提交，尚未合并。"
+    "date": "2026-12-08",
+    "text": "CIP-0206 (ML-DSA and SLH-DSA verification builtins, by an outside team) merged as Proposed.",
+    "zh": "CIP-0206（ML-DSA 和 SLH-DSA 验签内置函数，外部团队提出）以 Proposed 状态合并。"
    },
    "milestones": [
     {
@@ -6835,6 +6835,22 @@
      "source_url": "https://github.com/cardano-foundation/CIPs/pull/1341",
      "verified": true,
      "progress": false
+    },
+    {
+     "date": "2026-12-08",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "CIP-0206 'ML-DSA and SLH-DSA Signature Verification Builtins' merged into the CIPs repository (status Proposed, Plutus category), by Quantova Inc, an outside team; no implementation is listed yet.",
+     "zh": "CIP-0206「ML-DSA 和 SLH-DSA 验签内置函数」合并进 CIPs 库（状态 Proposed，Plutus 类），作者 Quantova Inc（外部团队）；目前没有列出实现方。",
+     "status": {
+      "en": "Merged (Proposed)",
+      "zh": "已合并（Proposed）"
+     },
+     "source_url": "https://github.com/cardano-foundation/CIPs/blob/09adeffd14c0d57c9fd6ce0944e9f24be421e634/CIP-0206/README.md",
+     "extra_sources": [
+      "https://github.com/cardano-foundation/CIPs/pull/1300"
+     ],
+     "verified": true
     }
    ],
    "unverified": [],
@@ -6886,7 +6902,8 @@
     "https://github.com/cardano-foundation/CIPs/tree/master/CPS-0030",
     "https://github.com/cardano-foundation/CIPs/pull/1300",
     "https://github.com/cardano-foundation/CIPs/pull/1320",
-    "https://github.com/cardano-foundation/CIPs/pull/1341"
+    "https://github.com/cardano-foundation/CIPs/pull/1341",
+    "https://github.com/cardano-foundation/CIPs/blob/09adeffd14c0d57c9fd6ce0944e9f24be421e634/CIP-0206/README.md"
    ],
    "network": {
     "probe": {
@@ -6936,7 +6953,7 @@
      "label": "CIP PR #1341"
     }
    ],
-   "last_reviewed": "2026-11-27",
+   "last_reviewed": "2026-12-09",
    "closed_unmerged": [
     {
      "name": "CIP #441",
@@ -6944,7 +6961,45 @@
      "date": "2024-09-24",
      "url": "https://github.com/cardano-foundation/CIPs/pull/441"
     }
-   ]
+   ],
+   "basis_parts": [
+    {
+     "en": "CIP-0206, Plutus builtins that verify ML-DSA and SLH-DSA signatures, is merged as Proposed;",
+     "zh": "CIP-0206（验证 ML-DSA 和 SLH-DSA 签名的 Plutus 内置函数）已以 Proposed 状态合并；",
+     "url": "https://github.com/cardano-foundation/CIPs/blob/09adeffd14c0d57c9fd6ce0944e9f24be421e634/CIP-0206/README.md",
+     "label": {
+      "en": "CIP-0206 text",
+      "zh": "CIP-0206 正文"
+     },
+     "supports": "CIP-0206 header: \"Category: Plutus\", \"Status: Proposed\", merged in commit 09adeff."
+    },
+    {
+     "en": "its author is Quantova Inc, not Input Output, and no implementation is listed yet.",
+     "zh": "作者是 Quantova Inc，不是 Input Output，目前也没有列出实现方。",
+     "url": "https://github.com/cardano-foundation/CIPs/blob/09adeffd14c0d57c9fd6ce0944e9f24be421e634/CIP-0206/README.md",
+     "label": {
+      "en": "CIP-0206 header",
+      "zh": "CIP-0206 文件头"
+     },
+     "supports": "CIP-0206 header: \"Authors: Quantova Inc\", \"Implementors: []\"."
+    }
+   ],
+   "basis_cite": {
+    "url": "https://github.com/cardano-foundation/CIPs/blob/09adeffd14c0d57c9fd6ce0944e9f24be421e634/CIP-0206/README.md",
+    "label": {
+     "en": "CIP-0206 text",
+     "zh": "CIP-0206 正文"
+    },
+    "supports": "CIP-0206 header: \"Category: Plutus\", \"Status: Proposed\", merged in commit 09adeff."
+   },
+   "migration": {
+    "value": "unknown",
+    "en": "No migration plan for holder keys is published; CIP-0206 only lets Plutus scripts verify ML-DSA and SLH-DSA signatures.",
+    "zh": "没有公布持币人密钥的迁移方案；CIP-0206 只是让 Plutus 脚本能验证 ML-DSA 和 SLH-DSA 签名。",
+    "source_url": "https://github.com/cardano-foundation/CIPs/blob/09adeffd14c0d57c9fd6ce0944e9f24be421e634/CIP-0206/README.md",
+    "grade": "primary",
+    "date": "2026-12-08"
+   }
   },
   {
    "id": "near",
@@ -8348,8 +8403,8 @@
    "layer": "L1",
    "coingecko_id": "sui",
    "mcap_rank": 31,
-   "stage": 3,
-   "stage_label": "Testnet",
+   "stage": 4,
+   "stage_label": "Mainnet opt-in",
    "algo": {
     "en": "ML-DSA-65 (FIPS 204)",
     "zh": "ML-DSA-65（FIPS 204）"
@@ -8362,39 +8417,40 @@
     "zh": "委托权益证明（DPoS）· Mysticeti"
    },
    "holder_can_use_today": {
-    "en": "On Sui testnet, accounts can sign transactions with ML-DSA-65, on their own or as a multisig member alongside an Ed25519 key.",
-    "zh": "在 Sui 测试网上，账户可以用 ML-DSA-65 签名交易，可以单独使用，也可以和 Ed25519 密钥一起组成多签。"
+    "en": "Yes, with the official TypeScript SDK or the command line, which can create ML-DSA-65 addresses; wallet support has not been verified.",
+    "zh": "可以：官方 TypeScript SDK 或命令行能创建 ML-DSA-65 地址；钱包是否支持本站未核实。"
    },
    "note": {
-    "en": "Testnet only: mainnet still has mldsa65_auth switched off, and the Sui Foundation calls its Q1 2027 mainnet date a target, not a commitment.",
-    "zh": "仅限测试网：主网的 mldsa65_auth 仍是关闭状态，Sui 基金会给出的 2027 年第一季度主网时间只是目标，不是承诺。"
+    "en": "ML-DSA-65 is opt-in: existing addresses stay on classical keys until their owners move funds to an ML-DSA-65 address.",
+    "zh": "ML-DSA-65 是可选的：现有地址仍用传统密钥，持币人要把资金转到 ML-DSA-65 地址才用得上。"
    },
    "four": {
     "today": {
-     "en": "On Sui testnet, accounts can sign transactions with ML-DSA-65, on their own or as a multisig member alongside an Ed25519 key.",
-     "zh": "在 Sui 测试网上，账户可以用 ML-DSA-65 签名交易，可以单独使用，也可以和 Ed25519 密钥一起组成多签。"
+     "en": "Yes, with the official TypeScript SDK or the command line, which can create ML-DSA-65 addresses; wallet support has not been verified.",
+     "zh": "可以：官方 TypeScript SDK 或命令行能创建 ML-DSA-65 地址；钱包是否支持本站未核实。"
     },
     "watch": {
-     "en": "Testnet only: mainnet still has mldsa65_auth switched off, and the Sui Foundation calls its Q1 2027 mainnet date a target, not a commitment.",
-     "zh": "仅限测试网：主网的 mldsa65_auth 仍是关闭状态，Sui 基金会给出的 2027 年第一季度主网时间只是目标，不是承诺。"
+     "en": "Which wallets add ML-DSA-65 addresses; in-place address aliases remain a Q1 2027 target.",
+     "zh": "哪些钱包支持 ML-DSA-65 地址；原地启用地址别名仍是 2027 年第一季度的目标。"
     },
     "can": {
-     "en": "Developers can create ML-DSA-65 addresses and send test transactions on Sui testnet. Mainnet SUI stays on classical keys for now.",
-     "zh": "开发者可以在 Sui 测试网创建 ML-DSA-65 地址并发送测试交易。主网 SUI 目前仍用传统密钥。"
+     "en": "Create an ML-DSA-65 address with the official TypeScript SDK or the sui keytool, then move SUI to it.",
+     "zh": "用官方 TypeScript SDK 或 sui 命令行工具创建 ML-DSA-65 地址，再把 SUI 转进去。"
     },
     "next": {
-     "en": "ML-DSA-65 account signatures switched on in a mainnet protocol version (Sui Foundation target: Q1 2027).",
-     "zh": "主网协议版本打开 ML-DSA-65 账户签名（Sui 基金会目标：2027 年第一季度）。"
+     "en": "Wallet support for ML-DSA-65 addresses.",
+     "zh": "钱包支持 ML-DSA-65 地址。"
     }
    },
    "stage_basis": {
-    "en": "ML-DSA-65 account signatures are on from protocol 143 on every network except mainnet; the public testnet runs protocol 144, and the latest mainnet release, at 142, has them off.",
-    "zh": "从协议版本 143 起，ML-DSA-65 账户签名在主网以外的所有网络开启；公开测试网运行协议版本 144，最新主网版本（协议版本 142）仍未开启。"
+    "en": "Since epoch 1336 (9 Dec 2026) mainnet runs protocol 145, which turns on ML-DSA-65 account signatures, a signature scheme holders can choose for their addresses, alone or in a multisig.",
+    "zh": "主网自第 1336 纪元（2026-12-09）起运行协议版本 145，开启了 ML-DSA-65 账户签名，持币人可以为地址选用这种签名方案，单独用或放进多签。"
    },
    "latest_step": {
-    "date": "2026-11-24",
-    "text": "Sui testnet release testnet-v1.85.1 (protocol version 144) carries ML-DSA-65 account signatures, which the protocol config switches on for testnet from protocol 143.",
-    "zh": "Sui 测试网版本 testnet-v1.85.1（协议版本 144）带有 ML-DSA-65 账户签名；协议配置从协议版本 143 起在测试网打开它。"
+    "date": "2026-12-09",
+    "text": "Mainnet protocol 145 (epoch 1336) turns on ML-DSA-65 account signatures.",
+    "zh": "主网协议版本 145（第 1336 纪元）开启 ML-DSA-65 账户签名。",
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -8476,6 +8532,23 @@
      },
      "source_url": "https://github.com/MystenLabs/sui/releases/tag/testnet-v1.85.1",
      "verified": true
+    },
+    {
+     "date": "2026-12-09",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "From epoch 1336, mainnet runs protocol 145, which turns on ML-DSA-65 account signatures, alone and as multisig members (mainnet GraphQL read on 9 Dec 2026: protocol 145, mldsa65_auth true; epoch 1335 ran 144 with it off).",
+     "zh": "主网第 1336 纪元起运行协议版本 145，开启 ML-DSA-65 账户签名（单签和多签成员）（2026-12-09 读主网 GraphQL：协议 145，mldsa65_auth 为 true；第 1335 纪元为协议 144、未开启）。",
+     "status": {
+      "en": "Live on mainnet; opt-in",
+      "zh": "主网已上线，可选"
+     },
+     "source_url": "https://github.com/MystenLabs/sui/blob/835949e722e1b478caad84e38974cbd5c70d0cb5/crates/sui-protocol-config/src/lib.rs#L5216-L5218",
+     "extra_sources": [
+      "https://github.com/MystenLabs/sui/blob/835949e722e1b478caad84e38974cbd5c70d0cb5/crates/sui-protocol-config/src/lib.rs#L872-L880"
+     ],
+     "verified": true,
+     "checked": false
     }
    ],
    "unverified": [],
@@ -8535,7 +8608,8 @@
     "MystenLabs/fastcrypto issues/PRs: 'quantum' — PR #1001 merged",
     "Sui GraphQL (testnet and mainnet): protocolConfigs.featureFlag(key: \"mldsa65_auth\") and epochs — testnet true at protocol 144 from epoch 1296 (2026-11-26T21:24Z); mainnet false at protocol 142",
     "eprint.iacr.org/2025/1368 (Mysten Labs researchers); sui.io blog 'Making Sui Quantum Ready' (2026-08-06)",
-    "Note: public fullnodes no longer serve JSON-RPC (sui_getLatestCheckpointSequenceNumber returns -32601), so the 'sui' preset would fail; the probe below uses GraphQL"
+    "Note: public fullnodes no longer serve JSON-RPC (sui_getLatestCheckpointSequenceNumber returns -32601), so the 'sui' preset would fail; the probe below uses GraphQL",
+    "2026-12-09: graphql.mainnet.sui.io epoch 1336 (from 2026-12-09T00:05:46Z) protocol 145 mldsa65_auth=true; epoch 1335 protocol 144 false; sui-protocol-config lib.rs @835949e; ts-sdks keypairs/mldsa65 @9aaaf7e"
    ],
    "sources": [
     "https://eprint.iacr.org/2025/1368",
@@ -8544,7 +8618,10 @@
     "https://github.com/MystenLabs/sui/pull/27810",
     "https://github.com/MystenLabs/sui/pull/28530",
     "https://github.com/MystenLabs/sui/releases/tag/testnet-v1.85.1",
-    "https://github.com/MystenLabs/sui/releases/tag/mainnet-v1.84.2"
+    "https://github.com/MystenLabs/sui/releases/tag/mainnet-v1.84.2",
+    "https://github.com/MystenLabs/sui/blob/835949e722e1b478caad84e38974cbd5c70d0cb5/crates/sui-protocol-config/src/lib.rs#L872-L880",
+    "https://github.com/MystenLabs/sui/blob/835949e722e1b478caad84e38974cbd5c70d0cb5/crates/sui-protocol-config/src/lib.rs#L5216-L5218",
+    "https://github.com/MystenLabs/ts-sdks/tree/9aaaf7e1801b4160bf1231f127785de495895851/packages/sui/src/keypairs/mldsa65"
    ],
    "network": {
     "probe": {
@@ -8576,14 +8653,14 @@
      "sui-foundation/sips"
     ]
    },
-   "last_reviewed": "2026-11-27",
+   "last_reviewed": "2026-12-09",
    "migration": {
-    "value": "testnet",
-    "en": "On Sui testnet an account can sign with ML-DSA-65, so test coins can be sent to a post-quantum address; mainnet still has it off, and in-place address aliases are a Q1 2027 target.",
-    "zh": "在 Sui 测试网上，账户可以用 ML-DSA-65 签名，测试币可以转到抗量子地址；主网仍未开启，原地启用地址别名的目标是 2027 年第一季度。",
-    "source_url": "https://github.com/MystenLabs/sui/releases/tag/testnet-v1.85.1",
+    "value": "available",
+    "en": "A Sui holder can create an ML-DSA-65 address with the official SDK or command line and move funds to it; wallet support has not been verified.",
+    "zh": "Sui 持币人可以用官方 SDK 或命令行创建 ML-DSA-65 地址并把资金转进去；钱包支持未核实。",
+    "source_url": "https://github.com/MystenLabs/ts-sdks/tree/9aaaf7e1801b4160bf1231f127785de495895851/packages/sui/src/keypairs/mldsa65",
     "grade": "primary",
-    "date": "2026-11-24"
+    "date": "2026-12-09"
    },
    "audit": {
     "value": "none_found",
@@ -8604,12 +8681,49 @@
     }
    ],
    "basis_cite": {
-    "url": "https://github.com/MystenLabs/sui/releases/tag/testnet-v1.85.1",
+    "url": "https://github.com/MystenLabs/sui/blob/835949e722e1b478caad84e38974cbd5c70d0cb5/crates/sui-protocol-config/src/lib.rs#L5216-L5218",
     "label": {
-     "en": "Sui release testnet-v1.85.1",
-     "zh": "Sui 版本 testnet-v1.85.1"
+     "en": "Protocol config: version 145",
+     "zh": "协议配置：版本 145"
     },
-    "supports": "Release testnet-v1.85.1 (protocol 144): ML-DSA-65 account signatures on for every network except mainnet."
+    "supports": "Protocol 145 sets mldsa65_auth = true (mainnet GraphQL on 2026-12-09 reports protocol 145 for epoch 1336)."
+   },
+   "basis_parts": [
+    {
+     "en": "Since epoch 1336 (9 Dec 2026) mainnet runs protocol 145, which turns on ML-DSA-65 account signatures,",
+     "zh": "主网自第 1336 纪元（2026-12-09）起运行协议版本 145，开启了 ML-DSA-65 账户签名，",
+     "url": "https://github.com/MystenLabs/sui/blob/835949e722e1b478caad84e38974cbd5c70d0cb5/crates/sui-protocol-config/src/lib.rs#L5216-L5218",
+     "label": {
+      "en": "Protocol config: version 145",
+      "zh": "协议配置：版本 145"
+     },
+     "supports": "Protocol 145 sets mldsa65_auth = true (mainnet GraphQL on 2026-12-09 reports protocol 145 for epoch 1336)."
+    },
+    {
+     "en": "a signature scheme holders can choose for their addresses, alone or in a multisig.",
+     "zh": "持币人可以为地址选用这种签名方案，单独用或放进多签。",
+     "url": "https://github.com/MystenLabs/sui/blob/835949e722e1b478caad84e38974cbd5c70d0cb5/crates/sui-protocol-config/src/lib.rs#L872-L880",
+     "label": {
+      "en": "Protocol config: mldsa65_auth",
+      "zh": "协议配置：mldsa65_auth"
+     },
+     "supports": "\"Enable ML-DSA-65 (FIPS 204) account signatures, standalone and as multisig members\"."
+    }
+   ],
+   "pq_mainnet_since": {
+    "date": "2026-12-09",
+    "basis": "activation",
+    "event": {
+     "en": "Mainnet protocol 145, from epoch 1336, turns on ML-DSA-65 account signatures.",
+     "zh": "主网自第 1336 纪元起的协议版本 145 开启 ML-DSA-65 账户签名。"
+    },
+    "source_url": "https://github.com/MystenLabs/sui/blob/835949e722e1b478caad84e38974cbd5c70d0cb5/crates/sui-protocol-config/src/lib.rs#L5216-L5218",
+    "grade": "primary"
+   },
+   "pq_tool": {
+    "name": "Sui TypeScript SDK: ML-DSA-65 keypair (keypairs/mldsa65)",
+    "zh": "Sui TypeScript SDK：ML-DSA-65 密钥对（keypairs/mldsa65）",
+    "url": "https://github.com/MystenLabs/ts-sdks/tree/9aaaf7e1801b4160bf1231f127785de495895851/packages/sui/src/keypairs/mldsa65"
    }
   },
   {
