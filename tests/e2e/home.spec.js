@@ -117,9 +117,16 @@ test.describe('Home', () => {
     });
   }
 
-  test('Check a coin: a ticker two chains share (QTC) opens the table with both, not just the first', async ({ page }) => {
+  test('Check a coin: a ticker two chains share (QTC) opens neither: both are listed under "Did you mean", and the last row opens both in the table', async ({ page }) => {
+    const here = page.url();
     await page.fill('#check-q', 'QTC');
     await page.press('#check-q', 'Enter');
+    await page.waitForTimeout(300);
+    expect(page.url().split('#')[0]).toBe(here.split('#')[0]);
+    const list = page.locator('#check-l');
+    await expect(list.locator('li.cl-dym')).toBeVisible();
+    for (const id of ['quantus', 'qtcchain']) await expect(list.locator(`[role=option][data-id="${id}"]`)).toHaveCount(1);
+    await list.locator('li[data-all]').click();
     await expect(page).toHaveURL(/#chains\?q=QTC/);
     for (const id of ['quantus', 'qtcchain']) await expect(page.locator(`#tbody tr.row a[href$="/chains/${id}/"]`).first()).toBeAttached();
   });
@@ -410,12 +417,12 @@ test.describe('Home', () => {
      up in view, at 375 and 400 px on a phone and on a desktop. The page above the table can still grow while the smooth
      scroll runs (fonts, images, a phone keyboard closing); that growth is simulated, and must not stop the correction */
   for (const width of [375, 400, 0]) {
-    test(`Check a coin: after "Check" the matching rows are in view${width ? ` at ${width} px` : ''}`, async ({ page, phone, u }) => {
+    test(`Check a coin: after "Show all in the table" the matching rows are in view${width ? ` at ${width} px` : ''}`, async ({ page, phone, u }) => {
       test.skip(!!width !== !!phone, width ? 'phone runs only' : 'desktop runs only');
       if (width) await page.setViewportSize({ width, height: 760 });
       await page.goto(u(''));
       await page.locator('#check-q').fill('QTC');
-      await page.locator('#check .check-go, #check button[type=submit]').locator('visible=true').last().click();
+      await page.locator('#check-l li[data-all]').click();
       await page.waitForTimeout(120);
       await page.evaluate(() => { const d = document.createElement('div'); d.style.height = '500px'; document.querySelector('main').prepend(d); });
       await expect(page.locator('#tbody tr.row')).toHaveCount(2);
@@ -553,12 +560,18 @@ test.describe('Categories', () => {
 });
 
 test.describe('Back to top', () => {
-  test('A button appears once the reader is a screen down, and takes them back to the top', async ({ page, u }) => {
+  // on a phone it shows only while the reader scrolls back up, so it never covers the text being read (改单 0.7.4 手机电脑 3)
+  test('A button appears once the reader is a screen down (on a phone, when scrolling back up), and takes them back to the top', async ({ page, u, phone }) => {
     for (const path of ['', 'chains/bitcoin/']) {
       await page.goto(u(path));
       const b = page.locator('.totop');
       await expect(b).toBeHidden();
       await page.evaluate(() => scrollTo(0, innerHeight * 1.5));
+      if (phone) {
+        await page.waitForTimeout(150);
+        await expect(b, 'hidden while reading down').toBeHidden();
+        await page.evaluate(() => scrollTo(0, innerHeight * 1.2));
+      }
       await expect(b).toBeVisible();
       await b.click();
       await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(5);
@@ -577,13 +590,17 @@ test.describe('Phone first', () => {
     await expect(page.locator('#check-l [role=option]').first()).toBeVisible();
   });
 
-  test('The coin list starts within two screens, one line per chain, eight before "Show all"', async ({ page, browserName }) => {
+  test('The coin list starts within two screens, eight before "Show all", each card with its latest milestone as on a desktop', async ({ page, browserName }) => {
     test.skip(browserName === 'webkit', "WebKit's text metrics put the list 1 px past two screens (1689 against 1688 on the iPhone project); to be looked at with the layout, not hidden by a looser limit");
     const vh = page.viewportSize().height;
     const top = await page.locator('#tbody tr.row').first().evaluate((r) => r.getBoundingClientRect().top + scrollY);
     expect(top).toBeLessThan(2 * vh);
     await expect(page.locator('#tbody tr.row:visible')).toHaveCount(8);
-    await expect(page.locator('#tbody tr.row .c-latest').first()).toBeHidden();
+    // 改单 0.7.4 手机电脑 2: the card shows the latest milestone, one line, the same text as the desktop column
+    const latest = page.locator('#tbody tr.row .c-latest').first();
+    await expect(latest).toBeVisible();
+    await expect(latest.locator('.d')).not.toHaveText('');
+    expect((await latest.boundingBox()).height, 'one line').toBeLessThan(30);
   });
 
   test('The quantum-talk card fits the screen, with nothing cut in half', async ({ page }) => {
@@ -803,13 +820,17 @@ test.describe('All pages', () => {
         const lum = (c) => { const [r, g, b] = rgb(c).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
         const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
         // the surface badges sit on: the first card with a background of its own (some cards are transparent)
-        const page = [...document.querySelectorAll('.card')].map((c) => getComputedStyle(c).backgroundColor).find((c) => !/rgba\(.*, 0\)|transparent/.test(c)), out = [];
+        const card = [...document.querySelectorAll('.card')].find((c) => !/rgba\(.*, 0\)|transparent/.test(getComputedStyle(c).backgroundColor));
+        const page = getComputedStyle(card).backgroundColor, out = [];
         for (let s = 0; s <= 5; s++) {
-          const b = document.querySelector(`.badge.s${s}`); if (!b) continue;
+          // a fresh badge of each stage on that card: WebKit keeps the first colour it computed for a hidden element (the sort
+          // key in the table head) after the theme changes, which read as 1.90:1 though no reader sees it (欠账总表 §5.1)
+          const b = document.createElement('span'); b.className = `badge s${s}`; b.textContent = String(s); card.appendChild(b);
           const cs = getComputedStyle(b);
           if (ratio(cs.color, cs.backgroundColor) < 4.5) out.push(`stage ${s} text ${ratio(cs.color, cs.backgroundColor).toFixed(2)}`);
           const shape = Math.max(ratio(cs.backgroundColor, page), cs.outlineStyle === 'solid' && !/rgba\(.*, 0\)/.test(cs.outlineColor) ? ratio(cs.outlineColor, page) : 0);
           if (shape < 3) out.push(`stage ${s} shape ${shape.toFixed(2)}`);
+          b.remove();
         }
         return out;
       });

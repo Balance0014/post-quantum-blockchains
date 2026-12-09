@@ -30,13 +30,13 @@
    "source": {"repo": "stellar/stellar-protocol", "ref": "cd1b371e51182cb56ccdcf1ba7e5772aef496100", "path": "core/cap-0087.md", "lines": [10, 13], "contains": ["Status: Implemented", "Protocol version: 30"]}
   },
   {
-   "id": "sui-testnet-mldsa65",
-   "fact": "Sui turns on mldsa65_auth (ML-DSA-65 account signatures) for every chain except mainnet at protocol version 143; mainnet stays off.",
+   "id": "sui-mainnet-mldsa65",
+   "fact": "Sui mainnet protocol 145 turns on mldsa65_auth (ML-DSA-65 account signatures); mainnet has run it since epoch 1336 (9 Dec 2026).",
    "data": [
-    {"chain": "sui", "field": "stage", "equals": 3},
-    {"chain": "sui", "field": "milestones", "contains": ["mldsa65_auth", "protocol 143"]}
+    {"chain": "sui", "field": "stage", "equals": 4},
+    {"chain": "sui", "field": "milestones", "contains": ["ML-DSA-65", "protocol 145"]}
    ],
-   "source": {"repo": "MystenLabs/sui", "ref": "cca5091475331f668eb6410cd79eeeb24d49ce9a", "path": "crates/sui-protocol-config/src/lib.rs", "lines": [5040, 5051], "contains": ["143 =>", "if chain != Chain::Mainnet", "mldsa65_auth = true"]}
+   "source": {"repo": "MystenLabs/sui", "ref": "835949e722e1b478caad84e38974cbd5c70d0cb5", "path": "crates/sui-protocol-config/src/lib.rs", "lines": [5216, 5218], "contains": ["145 =>", "mldsa65_auth = true"]}
   },
   {
    "id": "tron-nile-pq",

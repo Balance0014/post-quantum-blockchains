@@ -1,0 +1,48 @@
+name: 提交纠错（中文）
+description: 报告一处错误或过时的内容，附出处。
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        维护者 2 天内回复，一般 3 天内给出结果：要么改正，要么回复理由和出处。中英文都可以填。
+  - type: input
+    id: project
+    attributes:
+      label: 项目或算法
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: 哪里要改？
+      description: 引用原来那句说法，说明应该怎么改。
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: 一手出处
+      description: 链到相关的规范、发布、部署记录或钉到某次提交的代码。
+    validations:
+      required: true
+  - type: input
+    id: scope
+    attributes:
+      label: 网络、版本和日期
+      description: 写明是主网、测试网、演示、可选功能还是计划中的升级。
+    validations:
+      required: true
+  - type: dropdown
+    id: affiliation
+    attributes:
+      label: 你和这个项目的关系
+      description: 可多选。
+      multiple: true
+      options:
+        - 我为这个项目工作
+        - 我持有它的代币或有其他经济利益
+        - 没有关系
+    validations:
+      required: true

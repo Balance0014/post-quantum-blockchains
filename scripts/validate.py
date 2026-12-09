@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 from export import outputs
 from bitcoin_capacity import serialized as capacity_output
 import patrol
-from rank import TOP_N
+from rank import TOP_N, PENDING_DAYS, overdue
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -218,13 +218,42 @@ def basis_cite_errors(c, projects=None, sources=None):
     out = []
     if not isinstance(b.get('url'), str) or not b['url'].startswith('https://'):
         out.append(f"{c['id']}.basis_cite.url must be an https address")
-    lb = b.get('label')  # optional: the link's words when the page cites the same site twice (12-03)
-    if lb is not None and not (isinstance(lb, dict) and all(isinstance(lb.get(k), str) and lb[k].strip() for k in ('en', 'zh'))):
+    lb = b.get('label')  # the link's words (0.7.4: required, so the page never shows a bare "github.com ↗")
+    if lb is None:
+        out.append(f"{c['id']}.basis_cite.label is missing: name the source in words (en and zh), e.g. \"BIP-360 text\"")
+    elif not (isinstance(lb, dict) and all(isinstance(lb.get(k), str) and lb[k].strip() for k in ('en', 'zh'))):
         out.append(f"{c['id']}.basis_cite.label needs English and Chinese text")
     if len((b.get('supports') or '').split()) < 4:
         out.append(f"{c['id']}.basis_cite.supports must say in a few words what in the source backs the stage sentence")
     if b.get('url') not in cited_urls(c, projects, sources):
         out.append(f"{c['id']}.basis_cite.url is not among the chain's sources, milestones or extra sources: {b.get('url')}")
+    return out
+
+
+def basis_parts_errors(c, projects=None, sources=None):
+    """0.7.4 (12-09): a stage sentence that makes several claims is cut into basis_parts, each half with the source that
+    backs it (a reader opens the link beside the words it supports). The parts, joined, are the stage sentence itself
+    (English with spaces, Chinese without), each names its source in words (label) and says what in it backs the words
+    (supports), and every source is one the page already lists as evidence."""
+    parts = c.get('basis_parts')
+    if parts is None:
+        return []
+    out = []
+    if not isinstance(parts, list) or len(parts) < 2:
+        return [f"{c['id']}.basis_parts needs two or more parts (one claim with one source is basis_cite alone)"]
+    if ' '.join(x.get('en', '') for x in parts) != c['stage_basis']['en'] or ''.join(x.get('zh', '') for x in parts) != c['stage_basis']['zh']:
+        out.append(f"{c['id']}.basis_parts joined must be exactly stage_basis (en with spaces, zh without)")
+    cited = cited_urls(c, projects, sources)
+    for i, x in enumerate(parts):
+        lb = x.get('label') or {}
+        if not all(isinstance(lb.get(k), str) and lb[k].strip() for k in ('en', 'zh')):
+            out.append(f"{c['id']}.basis_parts[{i}].label needs English and Chinese words naming the source")
+        if len((x.get('supports') or '').split()) < 4:
+            out.append(f"{c['id']}.basis_parts[{i}].supports must say what in the source backs this part")
+        if x.get('url') not in cited:
+            out.append(f"{c['id']}.basis_parts[{i}].url is not among the chain's sources, milestones or extra sources: {x.get('url')}")
+    if c.get('basis_cite') and c['basis_cite'].get('url') != parts[0].get('url'):
+        out.append(f"{c['id']}.basis_cite.url must be the first part's source (the CSV and llms.txt cite it)")
     return out
 
 
@@ -328,6 +357,8 @@ def validate_chains():
         require(not errs,'Stage sentence (0.7.3 rule D):\n  '+'\n  '.join(errs))
         errs=basis_cite_errors(c,projects_by_id,{s["id"]:s for s in read("sources.json")["sources"]})
         require(not errs,'Stage sentence source (12-03):\n  '+'\n  '.join(errs))
+        errs=basis_parts_errors(c,projects_by_id,{s["id"]:s for s in read("sources.json")["sources"]})
+        require(not errs,'Stage sentence parts (0.7.4):\n  '+'\n  '.join(errs))
         errs=timeline_errors(c)
         require(not errs,'Timeline rules (0.7.3 rule B and E):\n  '+'\n  '.join(errs))
         if c['stage']==4 and not c.get('pq_tool'):
@@ -532,8 +563,10 @@ def validate_chains():
     # is either tracked or left out with a reason
     market=json.loads((ROOT/'data/market_cap.json').read_text(encoding='utf-8'))
     require(market.get('top')==TOP_N and len(market['coins'])==TOP_N,f'data/market_cap.json must list the top {TOP_N} (TOP_N in scripts/rank.py); run scripts/rank.py')
-    loose=[f"#{x['rank']} {x['id']}" for x in market['coins'] if x['id'] not in set(gecko)|set(left)]
-    require(not loose,f'top-{TOP_N} coins neither tracked nor in not_listed: {", ".join(loose)}')
+    # a coin new to the top N may wait PENDING_DAYS for a person to classify it (rank.py records the day in "pending")
+    loose=[x for x in market['coins'] if x['id'] not in set(gecko)|set(left)]
+    late=[f"#{x['rank']} {x['id']}" for x in overdue(market,loose,datetime.now(timezone.utc).strftime('%Y-%m-%d'))]
+    require(not late,f'top-{TOP_N} coins neither tracked nor in not_listed for more than {PENDING_DAYS} days: {", ".join(late)}')
     net_path=ROOT/'data/network.json'
     if net_path.exists():
         net=json.loads(net_path.read_text(encoding='utf-8'))
@@ -560,16 +593,48 @@ def consensus_errors(chains,econ):
 
 
 def corrections_errors(chains,root=ROOT):
-    """A corrections issue's "Now <date>" row must match the chain's latest milestone, so a later data change cannot leave it stale."""
-    out=[]; latest={c['id']:(c.get('latest_step') or {}).get('date') for c in chains}
+    """A chain's newest "Now <date>" row (in the newest corrections issue that has one for it) must match the chain's latest
+    milestone, so a later data change cannot leave it stale. An older issue's row is the record of that release (0.7.4,
+    12-09: a new timeline row makes the newer issue carry the chain's "Now" row; the older one is not rewritten)."""
+    out=[]; latest={c['id']:(c.get('latest_step') or {}).get('date') for c in chains}; now={}
     for f in sorted((root/'data'/'changes').glob('*.json')):
         c=json.loads(f.read_text())
         if c.get('kind')!='corrections': continue
         for g in c.get('chains',[]):
             for x in g.get('items',[]):
                 m=re.fullmatch(r'现为 (\S+)。',x.get('zh','')) if x.get('field')=='latest' else None
-                if m and m.group(1)!=latest.get(g['chain']):
-                    out.append(f"{f.name}: {g['chain']} says the latest milestone is now {m.group(1)}; data/chains.json has {latest.get(g['chain'])}")
+                if m:
+                    now[g['chain']]=(f.name,m.group(1))
+    for cid,(name,d) in sorted(now.items()):
+        if d!=latest.get(cid):
+            out.append(f"{name}: {cid} says the latest milestone is now {d}; data/chains.json has {latest.get(cid)} (add a newer corrections row)")
+    return out
+
+
+# 0.7.4 (12-09): Cardano moved to stage 2 while its "next step", its holder signal and the edge-cases heading still said
+# "would mean stage 2" and "-> stage 1". A stage change must carry the text that names a stage with it.
+NEXT_STAGE=re.compile(r'(?:would mean|means|to reach|reaches) stage (\d)|即到阶段 ?(\d)|才(?:能)?(?:升到|到)阶段 ?(\d)|升到阶段 ?(\d)')
+HEAD_STAGE=re.compile(r'(?:→|->)\s*(?:stage|阶段) ?(\d)')
+def stage_text_errors(chains,holders,edge):
+    """Text that names a stage still to come must name one above the chain's stage now, and an edge case about a chain
+    (section id = chain id) must show the chain's stage now in its heading."""
+    out=[]; st={c['id']:c['stage'] for c in chains}
+    def ahead(cid,where,obj):
+        for t in json_strings(obj):
+            for m in NEXT_STAGE.finditer(t):
+                n=int(next(g for g in m.groups() if g))
+                if n<=st[cid]:
+                    out.append(f"{where}: says \"{m.group(0)}\" but {cid} is at stage {st[cid]} now: {t[:90]}")
+    for c in chains:
+        ahead(c['id'],f"chains.json {c['id']} four.next",(c.get('four') or {}).get('next'))
+    for cid,h in holders.items():
+        if cid in st: ahead(cid,f"holders.json {cid} signal",(h or {}).get('signal'))
+    for sec in edge.get('sections',[]):
+        if sec.get('id') in st:
+            for t in json_strings(sec.get('h')):
+                for m in HEAD_STAGE.finditer(t):
+                    if int(m.group(1))!=st[sec['id']]:
+                        out.append(f"pages/edge-cases.json {sec['id']}: heading says stage {m.group(1)}; the chain is at stage {st[sec['id']]}: {t}")
     return out
 
 
@@ -607,7 +672,7 @@ def notes_errors(root=ROOT, site=None):
 # 0.7.3 wording: one word per idea (the word list in data/retired-terms.json), and the Chinese "档" is gone for "阶段".
 DANG=re.compile(r'(?<![文存归])档(?!案)')
 STRING_LITERAL=re.compile(r'"((?:[^"\\\n]|\\.)*)"|\'((?:[^\'\\\n]|\\.)*)\'|`((?:[^`\\]|\\.)*)`')
-UI_FILES=('scripts/site/app.js','scripts/build_site.py','scripts/og_image.py','scripts/embeds.py','scripts/export.py','scripts/patrol.py','scripts/triage.py')
+UI_FILES=('scripts/site/app.js','scripts/site/search.js','scripts/build_site.py','scripts/og_image.py','scripts/embeds.py','scripts/export.py','scripts/patrol.py','scripts/triage.py')
 
 def dang_errors(text,where):
     """Lines of a text where the Chinese word 档 appears on its own: 文档, 存档, 归档 and 档案 are other words and pass."""
@@ -719,7 +784,31 @@ def validate():
     require(not bad,'Wording (0.7.3):\n'+'\n'.join('  '+x for x in bad[:60]))
     bad=notes_errors()
     require(not bad,'/notes/ is withdrawn:\n'+'\n'.join('  '+x for x in bad))
+    bad=stage_text_errors(read('chains.json')['chains'],read('holders.json'),read('pages/edge-cases.json'))
+    require(not bad,'Text naming a stage is out of step with the stage (0.7.4):\n'+'\n'.join('  '+x for x in bad))
     print(f"OK: {len(projects)} projects, {len(parameters)} size references, {len(sources)} sources, generated charts, tables and README summaries")
+
+DESC_META=re.compile(r'<meta (?:name|property)="(?:description|og:description|twitter:description)" content="([^"]*)"')
+SVG_TEXT=re.compile(r'<svg\b[^>]*?aria-label="([^"]+)"|<title>([^<]+)</title>')
+
+def description_errors(site):
+    """0.7.4 (12-09): a page's description (meta, og: and twitter:) is the one written for it, never text picked up from a
+    chart: the three are the same and not empty, and none contains a chart's label (an svg aria-label or title on the page,
+    such as the home sparkline's "posts per week, <dates>"), which search results and link previews would show."""
+    out=[]
+    site=Path(site)
+    for f in sorted(site.rglob('index.html')):
+        h=f.read_text(encoding='utf-8')
+        rel=f.relative_to(site).as_posix()
+        ds=DESC_META.findall(h)
+        if not ds:
+            continue
+        if len(set(ds))!=1 or not ds[0].strip():
+            out.append(f'{rel}: description, og:description and twitter:description must be the same, non-empty text')
+        head_end=h.find('</head>')
+        charts={(a or b).strip() for a,b in SVG_TEXT.findall(h[head_end:])}
+        out+=[f'{rel}: the description contains the chart label "{c}"' for c in sorted(charts) if len(c)>=8 and c in ds[0]]
+    return out
 
 if __name__=='__main__':
     import argparse
@@ -730,5 +819,8 @@ if __name__=='__main__':
         bad=notes_errors(site=args.site)
         require(not bad,'/notes/ is withdrawn:\n'+'\n'.join('  '+x for x in bad))
         print(f'OK: {args.site} publishes nothing under /notes/ but the {len(NOTES_REDIRECT_PAGES)} redirect pages')
+        bad=description_errors(args.site)
+        require(not bad,'Page descriptions (0.7.4):\n'+'\n'.join('  '+x for x in bad[:40]))
+        print(f'OK: every page description in {args.site} is its own text, with no chart label in it')
     else:
         validate()

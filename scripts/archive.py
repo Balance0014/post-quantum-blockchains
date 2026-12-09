@@ -37,7 +37,9 @@ def current():
     data, mc, mcap_date, checked, views = B.site_views()
     release = json.loads((ROOT / 'data' / 'release.json').read_text(encoding='utf-8'))
     return {'version': B.data_version(release['version']), 'release': release['version'],
-            'fingerprint': B.shot_fingerprint(views, B.milestone_months(views, checked)), 'date': B.data_as_of(views, checked)}
+            'fingerprint': B.shot_fingerprint(views, B.milestone_months(views, checked)), 'cards_fingerprint': B.card_fingerprint(views),
+            'stable_fingerprint': B.shot_fingerprint(views, B.milestone_months(views, checked), with_top=False),
+            'date': B.data_as_of(views, checked)}
 
 
 def sha(p):
@@ -58,9 +60,19 @@ def check():
     elif (gone := sorted(set(B.CHART_IDS.values()) - set(json.loads(m.read_text(encoding='utf-8'))['files']))):
         errors.append(f'archive/v/{cur["version"]}/ has no image for chart {", ".join(gone)}; every chart ID needs one. '
                       'Delete the folder and run: python3 scripts/archive.py')
-    elif json.loads(m.read_text(encoding='utf-8'))['fingerprint'] != cur['fingerprint']:
-        errors.append(f'the chart data changed since data version {cur["version"]} was archived. Raise the version in '
-                      'data/release.json and CITATION.cff, then run: python3 scripts/archive.py')
+    else:
+        # 0.7.4 (12-09): what a person changes (stages, dates, categories, the cards) fails the check; a patrol run that only
+        # moved a coin into or out of the top leaves the archive in place: a note, and the build drops the C01 download
+        man = json.loads(m.read_text(encoding='utf-8'))
+        cards_moved = 'cards_fingerprint' in man and man['cards_fingerprint'] != cur['cards_fingerprint']
+        charts_moved = man['fingerprint'] != cur['fingerprint']
+        only_top = charts_moved and man.get('stable_fingerprint') == cur['stable_fingerprint']
+        if cards_moved or (charts_moved and not only_top):
+            errors.append(f'the {"chain cards" if cards_moved else "chart data"} changed since data version {cur["version"]} was archived. '
+                          'Raise the version in data/release.json and CITATION.cff, then run: python3 scripts/archive.py')
+        elif only_top:
+            print(f'note: the daily ranks moved a coin into or out of the top since {cur["version"]} was archived; the C01 '
+                  'download is left out until the next version')
     cff = (ROOT / 'CITATION.cff').read_text(encoding='utf-8')
     if f'version: "v{cur["version"]}"' not in cff or f'version: {cur["release"]}' not in cff:
         errors.append(f'CITATION.cff should say version: {cur["release"]} and, under preferred-citation, version: "v{cur["version"]}"')
@@ -162,7 +174,7 @@ def render():
         (out / 'SHA256SUMS').write_text(''.join(f'{sha(out / f)}  {f}\n' for f in files), encoding='utf-8')
         files = sorted(files + ['SHA256SUMS'])
         manifest = {'version': cur['version'], 'release': cur['release'], 'date': cur['date'], 'fingerprint': cur['fingerprint'],
-                    'files': sorted(shots['files'], key=lambda n: (n.startswith('cards/'), n)), 'dims': shots['dims'],
+                    'cards_fingerprint': cur['cards_fingerprint'], 'stable_fingerprint': cur['stable_fingerprint'], 'files': sorted(shots['files'], key=lambda n: (n.startswith('cards/'), n)), 'dims': shots['dims'],
                     'data': list(DATA_FILES), 'sha256': {f: sha(out / f) for f in files}}
         (out / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
         B.ARCHIVE.mkdir(parents=True, exist_ok=True)

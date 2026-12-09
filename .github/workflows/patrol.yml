@@ -2,12 +2,15 @@ name: Daily patrol
 # Every day 04:30 UTC (done before 06:00 UTC, boss 12-03). Two kinds of output (0.7.4, 12-09):
 # - Mechanical data goes straight to main and the site is rebuilt, with no one waiting: each chain's newest block (height,
 #   block time, when it was read), latest release (the one GitHub marks "Latest"; names with pre / alpha / beta / rc never
-#   count), commits in 90 days (scripts/patrol.py), and the market-cap ranks (scripts/rank.py, every day). scripts/validate.py
-#   runs first; if it fails nothing is committed and an issue says why.
+#   count), commits in 90 days (scripts/patrol.py), and the market-cap ranks (scripts/rank.py, every day; a coin new to the
+#   top 200 is listed for a person and may stay unclassified for 7 days before validate.py fails). Before publishing it
+#   regenerates what is made from the data and runs every offline check a pull request runs (scripts/main_checks.sh);
+#   if one fails nothing is committed, main stays green, and an issue says why.
 # - Anything a person must judge goes into ONE issue for the day, never onto the site: a watched proposal that changed, a new
 #   release, a network status change, a chain entering or leaving the market-cap top 200 or a new coin to classify, a
 #   broken source link (scripts/check_links.py; links to X are never requested), and candidates for the official timeline
-#   (scripts/official_watch.py). The patrol never changes a stage or the timeline.
+#   (scripts/official_watch.py). The patrol never changes a stage or the timeline. Only the newest of these issues stays
+#   open: opening one closes the earlier ones with a pointer to it.
 # On the first Monday of a month it also opens the re-check issue for the monthly review of every row.
 # Every day at 02:30 UTC a separate job (pr-status) compares the state of each GitHub pull request linked from a chain
 # milestone (open, draft, merged, closed) with the status text on the site (scripts/pr_drift.py) and opens, or updates,
@@ -39,7 +42,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 -B scripts/patrol.py --no-changes-file --report "$RUNNER_TEMP/report.md"
-      - name: Refresh the market-cap ranks (kept as they were if a new top-200 coin needs a person to classify it)
+      - name: Read the monthly Wikipedia page views (attention page; no key)
+        continue-on-error: true
+        run: python3 -B scripts/wiki_views.py
+      - name: Look up web-archive copies of the sources (capped; never x.com; a failure is logged, never red)
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python3 -B scripts/source_archive.py
+      - name: Refresh the market-cap ranks (every day; a new top-200 coin waits up to 7 days for a person to classify it)
         continue-on-error: true
         run: python3 -B scripts/rank.py --daily "$RUNNER_TEMP/rank.md"
       - name: Look for new official post-quantum documents (candidates for review only; the website does not read them)
@@ -51,22 +61,28 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 -B scripts/check_links.py --report "$RUNNER_TEMP/links.md"
-      - name: Validate the data
+      - name: Regenerate what is made from the data (README figures, tables, charts; the share image when its numbers or date moved)
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          python3 -B scripts/export.py > /dev/null
+          if python3 -B scripts/og_image.py --check; then exit 0; fi
+          sudo apt-get install -y -qq fonts-noto-cjk fonts-inter > /dev/null
+          CHROME="$(command -v google-chrome || command -v chromium)" python3 -B scripts/og_image.py
+      - name: Run every offline check a pull request runs (scripts/main_checks.sh); main gets the data only if all pass
         id: valid
         run: |
-          # the README's figures are counted from the data (scripts/export.py); keep them in step
-          python3 -B scripts/export.py > /dev/null
           set +e
-          python3 -B scripts/validate.py > "$RUNNER_TEMP/validate.txt" 2>&1
+          bash scripts/main_checks.sh > "$RUNNER_TEMP/validate.txt" 2>&1
           code=$?
-          cat "$RUNNER_TEMP/validate.txt"
+          tail -n 60 "$RUNNER_TEMP/validate.txt"
           echo "ok=$([ "$code" = 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       - name: Publish the mechanical data to main and rebuild the site
         if: steps.valid.outputs.ok == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git add data/network.json data/market_cap.json data/chains.json data/authority-candidates.json README.md README.zh-CN.md
+          git add data/network.json data/market_cap.json data/chains.json data/authority-candidates.json data/attention/wiki_monthly.json data/source-archive.json README.md README.zh-CN.md data/projects.csv data/signature-sizes.csv docs/projects.md docs/signature-sizes.md charts/deployment-timeline.svg charts/algorithm-map.svg scripts/site/og.png scripts/site/og-zh.png scripts/site/og.json
           if git diff --cached --quiet; then echo "No data changed."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -78,19 +94,19 @@ jobs:
           done
           # a push made with GITHUB_TOKEN starts no workflow, so start the site build by hand
           gh workflow run pages.yml --ref main
-      - name: Open an issue when the data fails validation
+      - name: Open an issue when the data fails the checks (nothing is published)
         if: steps.valid.outputs.ok != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           {
-            echo "Today's patrol data failed scripts/validate.py, so nothing was published and the site keeps yesterday's data. Fix the cause in a pull request; the next patrol publishes again."
+            echo "Today's patrol data failed the pull-request checks (scripts/main_checks.sh), so nothing was published and main and the site keep yesterday's data. Fix the cause in a pull request; the next patrol publishes again."
             echo ""
             echo '```'
-            tail -n 40 "$RUNNER_TEMP/validate.txt"
+            tail -n 60 "$RUNNER_TEMP/validate.txt"
             echo '```'
           } > "$RUNNER_TEMP/invalid.md"
-          gh issue create --title "Patrol data failed validation $(date -u +%F)" --body-file "$RUNNER_TEMP/invalid.md"
+          gh issue create --title "Patrol data failed the checks $(date -u +%F)" --body-file "$RUNNER_TEMP/invalid.md"
       - name: Open one issue with what a person must check today
         if: always()
         env:
@@ -118,7 +134,17 @@ jobs:
           # the list of chains not marked running repeats every day, so on its own it opens no issue
           if [ "$judge" = 0 ]; then echo "Nothing to check today."; exit 0; fi
           { echo ""; echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; } >> "$body"
-          gh issue create --title "Patrol $(date -u +%F): for a person to check" --body-file "$body"
+          # keep one of these open: the new issue replaces the earlier ones, which are closed with a pointer to it
+          old="$(gh issue list --state open --search 'in:title "for a person to check"' --json number,title --jq '.[] | select(.title | test("^Patrol [0-9-]+: for a person to check$")) | .number')"
+          if [ -n "$old" ]; then
+            { echo ""; echo "Replaces $(for n in $old; do printf '#%s ' "$n"; done)(closed). Problems that are still there, such as a broken link or an unclassified coin, are listed again above; a one-day change listed only in an earlier issue is not, so read those before acting on this one."; } >> "$body"
+          fi
+          url="$(gh issue create --title "Patrol $(date -u +%F): for a person to check" --body-file "$body")"
+          new="${url##*/}"
+          for n in $old; do
+            [ "$n" = "$new" ] && continue
+            gh issue close "$n" --comment "Superseded by #$new." || true
+          done
       - name: Open the monthly re-check issue
         if: github.event_name == 'schedule'
         env:

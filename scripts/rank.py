@@ -13,7 +13,9 @@ Usage:
   python3 scripts/rank.py            fetch, write data/market_cap.json, copy the ranks into chains.json, report unclassified coins
   python3 scripts/rank.py --sync     copy the ranks of the current market_cap.json into chains.json (no network)
   python3 scripts/rank.py --check    only check the current data/market_cap.json and the ranks in chains.json (no network)
-Exit code 1 when a top-N coin is neither tracked nor listed as left out, so a person decides.
+Exit code 1 when a top-N coin is neither tracked nor listed as left out, so a person decides, except that a coin new to the
+top N may wait up to PENDING_DAYS for that: --daily records the day it first appeared in market_cap.json "pending", keeps
+copying the ranks of the tracked chains every day, and lists it in the daily issue (0.7.4).
 """
 import argparse
 import json
@@ -26,6 +28,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+PENDING_DAYS = 7  # how long a coin new to the top N may wait for a person to classify it before the data checks fail
 TOP_N = 200  # how many of the largest coins by market cap are checked (CoinGecko returns up to 250 in one page)
 URL = 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page={n}&page=1&sparkline=false'
 CTX = ssl.create_default_context(cafile='/etc/ssl/cert.pem') if os.path.exists('/etc/ssl/cert.pem') else ssl.create_default_context()
@@ -47,6 +50,20 @@ def unclassified(market, chains):
     tracked = {c.get('coingecko_id') for c in chains['chains']}
     left_out = {x['coingecko_id'] for x in chains.get('not_listed', [])}
     return [c for c in market['coins'] if c['id'] not in tracked and c['id'] not in left_out]
+
+
+def pending_since(old, loose, today):
+    """{coin id: first day it was seen unclassified}: the day carried over from the old list, today for a new one."""
+    was = {x['id']: x['since'] for x in old.get('pending', [])}
+    return [{'id': c['id'], 'since': was.get(c['id'], today)} for c in loose]
+
+
+def overdue(market, loose, today):
+    """Unclassified coins that have waited longer than PENDING_DAYS (or were never recorded as pending)."""
+    since = {x['id']: x['since'] for x in market.get('pending', [])}
+    d = datetime.strptime(today, '%Y-%m-%d').date()
+    return [c for c in loose if c['id'] not in since
+            or (d - datetime.strptime(since[c['id']], '%Y-%m-%d').date()).days > PENDING_DAYS]
 
 
 def rank_drift(market, chains):
@@ -87,8 +104,10 @@ def daily_report(old, market, chains, loose):
         lines += ['', f"## Market-cap top {market['top']}", '']
         lines += [f'- {name} entered the top {market["top"]} at #{r}.' for r, name in came]
         lines += [f'- {name} left the top {market["top"]}.' for name in went]
+        since = {x['id']: x['since'] for x in market.get('pending', [])}
         lines += [f"- New coin to classify (add it to chains.json, or to not_listed with a reason): #{c['rank']} {c['name']} "
-                  f"({c['symbol']}, {c['id']}). Until then the market-cap list on the site stays as it was." for c in loose]
+                  f"({c['symbol']}, {c['id']}), unclassified since {since.get(c['id'], '?')}. The ranks of the tracked chains "
+                  f"still update; after {PENDING_DAYS} days the data checks fail until it is classified." for c in loose]
     return '\n'.join(lines) + '\n' if lines else ''
 
 
@@ -97,8 +116,8 @@ def main():
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--sync', action='store_true')
     ap.add_argument('--daily', metavar='REPORT',
-                    help='daily patrol: fetch and write the ranks only if every top-N coin is classified (otherwise keep the old '
-                         'list), and write the coins that entered or left the top N to REPORT for a person to check')
+                    help='daily patrol: fetch and write the ranks; record coins new to the top N as pending (they may wait '
+                         f'{PENDING_DAYS} days), and write the coins that entered or left the top N to REPORT for a person to check')
     args = ap.parse_args()
     out = ROOT / 'data/market_cap.json'
     old = json.loads(out.read_text(encoding='utf-8')) if out.exists() else {}
@@ -117,13 +136,14 @@ def main():
             'coins': [{'rank': c['market_cap_rank'], 'id': c['id'], 'symbol': c['symbol'].upper(), 'name': c['name']}
                       for c in sorted(rows, key=lambda c: c['market_cap_rank'] or 999)],
         }
+        chains = json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))
+        new_loose = unclassified(market, chains)
+        if new_loose:
+            market['pending'] = pending_since(old, new_loose, market['queried_at_utc'][:10])
         if args.daily:
-            chains = json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))
-            new_loose = unclassified(market, chains)
             Path(args.daily).write_text(daily_report(old, market, chains, new_loose), encoding='utf-8')
             if new_loose:
-                print(f'{len(new_loose)} new top-{n} coin(s) to classify; the market-cap list stays as it was until a person adds them')
-                return 0
+                print(f'{len(new_loose)} new top-{n} coin(s) to classify within {PENDING_DAYS} days; the tracked ranks still update')
         out.write_text(json.dumps(market, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     if not args.check:
         sync_ranks(market)
@@ -140,9 +160,14 @@ def main():
         for i, have, want in drift[:20]:
             print(f'  {i}: {have} in chains.json, {want} in market_cap.json')
         return 1
+    late = overdue(market, missing, datetime.now(timezone.utc).strftime('%Y-%m-%d'))
+    if missing and not late:
+        print(f'{len(missing)} top-{top} coin(s) new to the list wait to be classified (under {PENDING_DAYS} days): '
+              + ', '.join(c['id'] for c in missing))
+        return 0
     if missing:
-        print(f'{len(missing)} top-{top} coin(s) are neither tracked in chains.json nor listed in not_listed:')
-        for c in missing:
+        print(f'{len(late)} top-{top} coin(s) are neither tracked in chains.json nor listed in not_listed, past {PENDING_DAYS} days:')
+        for c in late:
             print(f"  #{c['rank']} {c['name']} ({c['symbol']}, {c['id']})")
         return 1
     print(f'every top-{top} coin is tracked or listed as left out with a reason')

@@ -67,7 +67,8 @@ class Shown(HTMLParser):
 
 def shown(page):
     p = Shown()
-    p.feed(page)
+    # a basis in parts (0.7.4) puts a ↗ source icon after each part; an icon is not a word of the sentence (as in chain_card)
+    p.feed(re.sub(r'<a class="bp-src"[^>]*>.*?</a>', '', page, flags=re.S))
     return re.sub(r'\s+', ' ', ''.join(p.out))
 
 
@@ -83,7 +84,8 @@ def blocks(page):
 def header_date(page, lang):
     """The "Data checked" date in a chain page's header, as YYYY-MM-DD."""
     head = re.search(r'<header class="dhead">.*?<div class="meta">(.*?)</div>', page, re.S).group(1)
-    d = re.findall(r'<span class="mono">([^<]+)</span>', head)[-1]
+    # the date right after the term titled "Data checked" (0.7.4 put a "Next re-check" date after it)
+    d = re.search(r'data-title="(?:Data checked|数据核对)">[^<]*</span>\s*<span class="mono">([^<]+)</span>', head).group(1)
     return d if lang == 'zh' else datetime.strptime(d, '%d %b %Y').strftime('%Y-%m-%d')
 
 
@@ -259,7 +261,7 @@ class BuiltSite(unittest.TestCase):
         for c in self.chains:
             with self.subTest(chain=c['id']):
                 e = next(x for x in entries if f'- Page: {O}chains/{c["id"]}/ ' in x)
-                self.assertIn(f"- Stage {c['stage']} of 5: {B.STAGE_NAMES['en'][c['stage']]}\n", e)
+                self.assertIn(f"- Stage {c['stage']} on the 0–5 scale: {B.STAGE_NAMES['en'][c['stage']]}\n", e)
                 self.assertIn(f"- Basis: {' '.join(c['stage_basis']['en'].split())}\n", e)
                 self.assertIn(f"- Last checked: {c['last_reviewed']}\n", e)
 

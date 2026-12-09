@@ -76,6 +76,7 @@ p{margin:0}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .eyebrow{font-size:var(--t-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
 .note-small{font-size:var(--t-sm);color:var(--ink-3)}
+.chf:empty{display:none}.chf{margin:0 0 var(--sp-3)}
 .fine-note{font-size:var(--t-xs);color:var(--ink-3)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 kbd{font:500 11px/1 var(--f-mono);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:var(--r-xs);padding:2px 5px;color:var(--ink-3);background:var(--surface)}
@@ -129,8 +130,8 @@ kbd{font:500 11px/1 var(--f-mono);border:1px solid var(--line-2);border-bottom-w
 .fbtn .n,.am-f b{font:500 11px/1.5 var(--f-mono);color:var(--ink-3);background:var(--sunk);border-radius:var(--r-full);padding:0 6px;min-width:20px;text-align:center}
 .fbtn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
 .fbtn[aria-pressed="true"] .n{color:var(--accent-ink);background:var(--surface)}
-.fbtn[disabled]{opacity:.45;cursor:not-allowed}
-.fbtn[disabled]:hover{border-color:var(--line-2);color:var(--ink-2)}
+.fbtn[disabled],.fbtn[aria-disabled=true]{opacity:.45;cursor:help}
+.fbtn[disabled]:hover,.fbtn[aria-disabled=true]:hover{border-color:var(--line-2);color:var(--ink-2)}
 /* card */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-1)}
 .card-h{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-2) var(--sp-4);flex-wrap:wrap;padding:var(--sp-4) var(--sp-5) 0}
@@ -279,7 +280,7 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .hero .hero-lede{margin:0;font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:var(--ink-2);max-width:62ch;text-wrap:pretty}
 .hero .hero-lede em{font-style:normal;color:var(--accent-ink)}
 .hero .hero-lede:lang(zh){word-break:keep-all;overflow-wrap:anywhere} /* Chinese breaks only at spaces and punctuation, so no word (提供) is split; Safari keeps a whole clause together under keep-all, so a clause wider than the screen may still break, or the page would scroll sideways */
-.hero .hero-lede .term,.hero .hero-lede .nw{white-space:nowrap} /* a defined term never breaks across lines, so a tap on it lands on it */
+.hero .hero-lede .term,.hero .hero-lede .nw,.hero h1 .nw{white-space:nowrap} /* a defined term never breaks across lines, so a tap on it lands on it */
 .hero .hero-lede .v-k{position:relative;z-index:1} /* the number's tap area wins over a term's on the next line */
 .hero p{color:var(--ink-2);font-size:var(--t-lg);max-width:68ch}
 /* the two kinds of chain, side by side under the answer (stacked on a phone) */
@@ -355,6 +356,7 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .cum .ann b{font-family:var(--f-mono);color:var(--ink)}
 .cum .xax{position:relative;height:18px;margin-top:6px;font:11px/1 var(--f-mono);color:var(--ink-3)}
 .cum .xax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.cum .xax small{font-size:10px;color:var(--ink-3)}.cum .xax span.mt{font-size:10px;opacity:.75}
 .keys{display:flex;flex-wrap:wrap;gap:6px var(--sp-4);font-size:var(--t-xs);color:var(--ink-2);margin-top:var(--sp-3)}
 .keys span{display:inline-flex;align-items:center;gap:6px}
 .keys i{width:12px;height:12px;border-radius:3px;background:var(--sc)}
@@ -503,7 +505,8 @@ table.ledger{width:100%;border-collapse:separate;border-spacing:0;font-size:var(
 /* by-year index: one row per year, the chains of that year flow along it */
 .yl{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;align-content:flex-start}
 /* by-year chart: the bar's count above it, the year and the running total under it; each year's chains fold below */
-.yc .yv{flex:none;font:600 11px/1.5 var(--f-mono);color:var(--ink-2);text-align:center}
+.mc .yv{flex:none;font:600 11px/1.5 var(--f-mono);color:var(--ink-2);text-align:center;white-space:nowrap}
+@media (max-width:640px){.mc .yv{font-size:9px;letter-spacing:-.02em}}
 .yx span{flex-direction:column;align-items:center;gap:2px}
 .yx b{font-weight:500;color:var(--ink-2)}
 .yx small{font-size:10px;color:var(--ink-3)}
@@ -792,9 +795,9 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 .cw{min-width:0}
 .cum .ann{font-size:var(--t-xs)}
 .sortl{display:contents}
-.list-h:has(.active-f:empty){justify-content:flex-end}
+.list-h.nf{justify-content:flex-end}
 /* phones, no filter on: "104 of 104 chains" only repeats the heading, so it stays for screen readers but takes no room */
-@media (max-width:640px){.list-h:has(.active-f:empty){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media (max-width:640px){.list-h.nf{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 @media (max-width:640px){.cum .xax span.d2{display:none}}
 .who{display:grid;gap:var(--sp-2);margin-top:var(--sp-4);padding-top:var(--sp-4);border-top:1px solid var(--line)}
 .who-r{display:grid;grid-template-columns:150px minmax(0,1fr);gap:var(--sp-3);align-items:baseline;font-size:var(--t-sm)}
@@ -976,6 +979,7 @@ tbody.enter tr{animation:rowin 250ms ease both}
 @media (max-width:600px){.holder dl div{grid-template-columns:minmax(0,1fr);gap:2px}}
 .holder dt{font-weight:600;font-size:var(--t-sm);color:var(--ink-3)}
 .holder dd{margin:0;color:var(--ink-2)}
+.holder .hold-list{margin:0;padding-left:1.1em}.holder .hold-list li{margin:.15em 0}
 @media (max-width:640px){.holder dl div{grid-template-columns:minmax(0,1fr);gap:2px}}
 .appeal{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3)}
 /* contact: listing rules and the about card */
@@ -1079,7 +1083,10 @@ footer.site{contain-intrinsic-size:auto 540px}
 .stat.xs{grid-template-columns:repeat(4,minmax(0,1fr))}
 .xfact{max-width:860px;margin:0;color:var(--ink-2)}
 .xbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-4);max-width:860px}
-.xbar [role=group]{display:flex;flex-wrap:wrap;gap:6px}
+/* 0.7.4: the X page filters are the home filters' rows (type, chain, month); the sheet spans the bar, the count under it */
+.xbar .fsheet{flex:1 1 100%;min-width:0}
+.xbar .frow .fopts{flex:1 1 auto}
+.xbar .xrmore{align-self:center;white-space:nowrap}
 .xall{max-width:860px;margin:0}
 .xrule{max-width:860px}
 /* the counts are for the last 90 days; the list below is every post, by month, with links to each month */
@@ -1137,7 +1144,9 @@ footer.site{contain-intrinsic-size:auto 540px}
 .dz-hits > li{padding:var(--sp-3) var(--sp-4);display:grid;gap:4px}
 .dz-hits ul{padding-left:var(--sp-4)}
 .dz-counts{font-size:var(--t-md);padding:var(--sp-3) 0;border-block:1px solid var(--line);width:100%;max-width:none;box-sizing:border-box} /* 12-03: the rules above and below run the full width */
-.dz-std{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--sp-3)}
+.dz-std{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3)} /* FIPS 204, 205, 206 in one row; SP 800-208 below at full width */
+.dz-std .dz-wide{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;grid-auto-flow:column;column-gap:var(--sp-5)}
+@media (max-width:900px){.dz-std{grid-template-columns:minmax(0,1fr)}.dz-std .dz-wide{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}}
 .dz-card{padding:var(--sp-4);display:grid;gap:var(--sp-2);align-content:start}
 .dz-h{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:baseline;justify-content:space-between}
 .dz-h h3{font-size:var(--t-lg);margin:0}
@@ -1256,6 +1265,11 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
 .check-l li.cl-none a{display:inline-flex;align-items:center;min-height:44px}
 .check-l li.cl-h{cursor:default;padding:var(--sp-2) var(--sp-2) 2px;font-size:var(--t-xs);font-weight:600;letter-spacing:.04em;color:var(--ink-3)}
 .check-l li.cl-h:hover{background:none}
+.check-l li.cl-dym{color:var(--ink-2);font-size:var(--t-sm);letter-spacing:0}
+/* native or upgrading, beside each name (改单 0.7.4: both lines in one list) */
+.check-l .ln{margin-left:auto;font-size:var(--t-xs);color:var(--ink-3);white-space:nowrap}
+.check-l .ln+.gs{margin-left:0}
+.dymrow td{padding:var(--sp-2) var(--sp-3);background:var(--sunk)}
 .check-l li.cl-all{color:var(--accent-ink);font-weight:600;border-top:1px solid var(--line);margin-top:4px}
 .check-l .gs{margin-left:auto;display:grid;place-items:center;width:18px;height:18px;border-radius:5px;background:var(--sc);color:var(--si);font:600 11px/1 var(--f-mono);flex:none}
 
@@ -1367,7 +1381,13 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
   /* one row per chain: name and stage, ticker and rank, the signature on one line; the chain page has the rest */
   .ledger tbody{gap:var(--sp-2)}
   .ledger tr.row{padding:10px 14px;gap:4px var(--sp-3);min-height:44px}
-  .ledger tr.row .c-chain .etags,.ledger tr.row td.c-cov,.ledger tr.row td.c-since:not(.none),.ledger tr.row td.c-latest,.ledger tr.row .c-algo .chips,.ledger tr.row .c-algo .lvl,.ledger tr.row .fls,.ledger tr.row .stagecell .bar6{display:none}
+  .ledger tr.row .c-chain .etags,.ledger tr.row td.c-since:not(.none),.ledger tr.row .c-algo .chips,.ledger tr.row .c-algo .lvl,.ledger tr.row .fls,.ledger tr.row .stagecell .bar6{display:none}
+  /* 0.7.4 (12-09): the card has what the desktop row has: availability when there is some, and the latest milestone
+     (date and one line, the same text as the desktop column) */
+  .ledger tr.row td.c-cov:has(> .na){display:none}
+  .ledger tr.row td.c-latest .latest{display:flex;align-items:baseline;gap:6px;min-width:0}
+  .ledger tr.row td.c-latest .d{flex:none}
+  .ledger tr.row td.c-latest .x{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--t-xs)}
   .ledger tr.row td.c-algo .a{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--t-sm);color:var(--ink-2)}
   .ledger tr.row td.c-stage{align-self:start}
   /* the consensus and issuance tags, as on wide screens: one line under the signature (the burn tag stays on the chain page);
@@ -1779,7 +1799,10 @@ footer.site .fcredit > span{display:block;overflow-wrap:anywhere}
 .kpi.talk{display:grid;gap:6px}
 .talk-h{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:var(--t-sm)}
 .talk-go{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5)}
-.kpi.talk .xk-n{display:block}
+.kpi.talk .xk-n{display:block;margin-top:6px} /* inside the description; on a phone it runs on after it (below) */
+.en-n .nw{white-space:nowrap}
+@media (max-width:640px){.en-n{flex-wrap:nowrap}.en-n > span{min-width:0}} /* phones: the sentence wraps beside its number, not on a line below it */
+@media (max-width:640px){.kpi.talk .xk-n{display:inline;margin:0 0 0 4px}}
 /* table (0.7.3): stage 4-5 say since when under the badge; the network dot has a legend; the submit link is one line */
 .since-s{display:block;margin-top:4px;font-size:var(--t-xs);color:var(--ink-3);white-space:nowrap}
 .net-key{display:inline-flex;align-items:center;gap:5px;margin-left:var(--sp-2);font-size:var(--t-xs);font-weight:400;color:var(--ink-3);text-transform:none;letter-spacing:0}
@@ -2026,3 +2049,27 @@ html.pq-cv :is(.layer + .layer,.figs,#fig-algo,footer.site){content-visibility:v
 .xmsel select:focus,.tocsel:focus,.emb-ctl select:focus,.fsel:focus{outline:none;box-shadow:none}
 .xmsel select:focus-visible,.tocsel:focus-visible,.emb-ctl select:focus-visible,.fsel:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:760px){.xmsel select,.tocsel,.emb-ctl select,.fsel{min-height:44px}}
+
+/* 0.7.4: each part of a stage sentence followed by its own source */
+.basis.bparts .bp-src{font-size:var(--t-md);white-space:nowrap;margin-inline-end:.25em}
+/* 0.7.4 (B15): the method-versions table keeps its short headings on one line (zh "因此重评的链" wrapped to three) */
+table.scale.mvt th{white-space:nowrap}
+/* 欠账总表 §6.3: method page, one line per section with the detail folded under it */
+.how .m-tl{font-weight:600;color:var(--ink);margin:0 0 var(--sp-2)}
+.how details.m-more{border-top:1px solid var(--line);margin:0 0 var(--sp-5)}
+.how details.m-more>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;padding:8px 0;min-height:44px;color:var(--accent-ink,var(--ink-2));font-weight:600}
+.how details.m-more>summary::-webkit-details-marker{display:none}
+.how details.m-more[open]>summary .chev{transform:rotate(180deg)}
+/* §6.2 (12-09): the designers of a standard, folded under its card */
+.dz-who summary{cursor:pointer;font-size:var(--t-sm);color:var(--ink-2);min-height:44px;display:flex;align-items:center}
+.dz-who[open] summary{margin-bottom:var(--sp-2)}
+.dz-who summary{list-style:none;gap:6px}.dz-who summary::-webkit-details-marker{display:none}
+.dz-who summary .chev{transition:transform var(--ease)}.dz-who[open] summary .chev{transform:rotate(180deg)}
+/* §6.6 (12-09): the archived copy beside a source; in the sources list it sits on the same line as the source */
+a.arc{font-size:var(--t-sm);color:var(--ink-3);white-space:nowrap}
+ul.src li:has(.arc-c){display:flex;flex-wrap:wrap;align-items:baseline;column-gap:var(--sp-2)}
+.arc-c{display:inline}
+/* coin chips: the stage number sized to the 13px ticker beside it (an 18px disc, 11px figure), not the 26px two-ring badge of
+   the table; on phones the label is hidden, so the ring around the disc goes too (12-09: the circles read too big) */
+.hot-c .badge b{min-width:18px;height:18px;font-size:11px}
+@media (max-width:600px){.hot-c .badge{min-height:0;padding:0;background:none}.hot-c .badge b{background:var(--sc)}}

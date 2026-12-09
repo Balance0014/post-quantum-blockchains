@@ -1,0 +1,71 @@
+// Phones and desktops get the same product (改单 0.7.4 手机电脑, 12-09): the same sections in the same order, the same
+// default order of the lists (first 20 entries) and the same filter options; only the layout differs (a table on a desktop,
+// cards on a phone, the filters in a "Filter" sheet on a phone). Each page is read at 390 px and at 1280 px, English and
+// Chinese (the en-desktop and zh-desktop projects), and the two readings must match.
+const { test, expect } = require('./helpers');
+
+const PAGES = ['', 'chains/bitcoin/', 'milestones/', 'x/', 'attention/', 'method/'];
+
+// what a reader gets on a page, layout aside
+const read = (page) => page.evaluate(() => {
+  const shown = (e) => !!e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden';
+  // a section counts when its heading is on the page (a folded block still shows its heading); the sticky contents menu,
+  // the filter sheet and the header are layout
+  const heads = [...document.querySelectorAll('main h2, main h3.xmh')].filter((h) => !h.closest('.fsheet, .dtoc, .toc, header, .menu') && shown(h)).map((h) => h.textContent.replace(/\s+/g, ' ').trim());
+  const rows = [...document.querySelectorAll('#tbody tr.row[data-id]')].slice(0, 20).map((r) => r.dataset.id);
+  const posts = [...document.querySelectorAll('#xlist li[data-t]')].slice(0, 20).map((l) => `${l.dataset.c}:${l.dataset.t}`);
+  const filters = [...document.querySelectorAll('.fbtn')].map((b) => Object.entries(b.dataset).filter(([k]) => /^(k|v|xt|xc|xm)$/.test(k)).map(([k, v]) => `${k}=${v}`).join('&')).filter(Boolean);
+  return { heads, rows, posts, filters };
+});
+
+test.describe('Phone and desktop: same content, order and filters', () => {
+  for (const p of PAGES) {
+    test(`/${p}: sections, default order (first 20) and filter options are the same at 390 px and 1280 px`, async ({ page, u, phone, browserName }) => {
+      test.skip(phone || browserName !== 'chromium', 'one run per language: the test sets both widths itself');
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.goto(u(p));
+      const desk = await read(page);
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(u(p));
+      const ph = await read(page);
+      expect(desk.heads.length, 'the page has sections').toBeGreaterThan(0);
+      expect(ph.heads, 'sections, in order').toEqual(desk.heads);
+      expect(ph.rows, 'the table\'s default order, first 20').toEqual(desk.rows);
+      expect(ph.posts, 'the post list\'s order, first 20').toEqual(desk.posts);
+      expect(ph.filters, 'filter options').toEqual(desk.filters);
+    });
+  }
+
+  // the one default order (改单 0.7.4 手机电脑 1): big chains first by market-cap rank; chains with no rank after them, by
+  // stage, then the newest milestone; in every group, on both widths
+  test('Home table: the default order is market-cap rank, then stage and newest milestone for chains without a rank', async ({ page, u, browserName }) => {
+    test.skip(browserName !== 'chromium', 'the order comes from the data, the same in every engine');
+    await page.goto(u(''));
+    const rows = await page.evaluate(() => {
+      const by = Object.fromEntries(window.PQ.chains.map((c) => [c.id, c]));
+      return [...document.querySelectorAll('#tbody tr.row[data-id]')].map((r) => by[r.dataset.id]).map((c) => ({ id: c.id, cat: c.category, rank: c.rank, stage: c.stage, last: c.prog.last ? c.prog.last.date : '' }));
+    });
+    expect(rows.length).toBeGreaterThan(0);
+    const bad = [];
+    for (let i = 1; i < rows.length; i++) {
+      const a = rows[i - 1], b = rows[i];
+      if (a.cat !== b.cat) continue;
+      const ar = a.rank || 9999, br = b.rank || 9999;
+      if (ar > br) bad.push(`${a.id} (#${a.rank}) before ${b.id} (#${b.rank})`);
+      else if (ar === br && a.stage < b.stage) bad.push(`${a.id} (stage ${a.stage}) before ${b.id} (stage ${b.stage}), neither ranked`);
+    }
+    expect(bad, bad.join('\n')).toEqual([]);
+    // NEAR (#23) before Bittensor (#41) in the stage 4–5 card, as everywhere
+    const use = await page.locator('.q-use .ql a').evaluateAll((as) => as.map((a) => a.getAttribute('href').split('/').filter(Boolean).pop()));
+    if (use.includes('near') && use.includes('bittensor')) expect(use.indexOf('near')).toBeLessThan(use.indexOf('bittensor'));
+  });
+
+  // 改单 0.7.4 手机电脑 6: the key numbers show their final value from the first frame (no count-up)
+  test('Home: the key numbers show their final value at once', async ({ page, u }) => {
+    await page.goto(u(''));
+    const first = await page.locator('.en-n > b').first().textContent();
+    await page.waitForTimeout(1200);
+    expect(await page.locator('.en-n > b').first().textContent()).toBe(first);
+    await expect(page.locator('.cu')).toHaveCount(0);
+  });
+});

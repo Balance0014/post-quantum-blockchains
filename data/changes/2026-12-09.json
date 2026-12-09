@@ -1,0 +1,572 @@
+{
+ "date": "2026-12-09",
+ "kind": "corrections",
+ "version": "0.7.4",
+ "about": "Facts corrected in data version 0.7.4, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Written by hand, not by the patrol.",
+ "title": {
+  "en": "What changed in 0.7.4",
+  "zh": "0.7.4 有什么变化"
+ },
+ "chains": [
+  {
+   "chain": "pearl",
+   "short": {
+    "en": "stage 1 → 4, mainnet use confirmed",
+    "zh": "阶段 1 → 4，主网可用已核实"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 4 (mainnet opt-in), was 1: consensus verifies XMSS signatures and accepts the P2MR output type, and a P2MR-to-P2MR XMSS spend was confirmed on mainnet on 19 May 2026. The page no longer says mainnet activation was not verified.",
+     "zh": "阶段 4（主网可选），原为 1：共识层验证 XMSS 签名并接受 P2MR 输出类型，2026-05-19 主网已确认一笔 P2MR 到 P2MR 的 XMSS 花费。页面不再写「主网启用未核实」。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 19 May 2026 row: the first P2MR-to-P2MR XMSS spend confirmed on mainnet (block 56,313).",
+     "zh": "补上 2026-05-19 一行：主网确认第一笔 P2MR 到 P2MR 的 XMSS 花费（第 56,313 号区块）。"
+    },
+    {
+     "field": "since",
+     "en": "Now 19 May 2026; there was no date before.",
+     "zh": "定为 2026-05-19，此前没有日期。"
+    },
+    {
+     "field": "data",
+     "en": "Audit row added: no independent audit of the XMSS library or the OP_CHECKXMSSSIG opcode was found.",
+     "zh": "补上审计一项：没有找到对 XMSS 库或 OP_CHECKXMSSSIG 操作码的独立审计。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin",
+   "short": {
+    "en": "developers' joint statement added",
+    "zh": "补上开发者联合声明"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 3 Dec 2026 row: nine developers' joint statement on Delving Bitcoin to draft post-quantum proposals by the end of January 2027.",
+     "zh": "补上 2026-12-03 一行：9 位开发者在 Delving Bitcoin 发表联合声明，计划 2027 年 1 月底前起草抗量子提案。"
+    },
+    {
+     "field": "source",
+     "en": "Each half of the stage sentence now links to the source that backs it; a half no source backs was removed.",
+     "zh": "阶段说明的每半句都附上能撑住它的出处；没有出处撑住的半句已删去。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 7 Dec 2026.",
+     "zh": "现为 2026-12-07。"
+    }
+   ]
+  },
+  {
+   "chain": "solana",
+   "short": {
+    "en": "Anza prototype cluster added",
+    "zh": "补上 Anza 原型集群"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 3 Dec 2026 row: Anza's private post-quantum prototype cluster (Falcon-512) and its plan for phase 1 by 31 Mar 2027.",
+     "zh": "补上 2026-12-03 一行：Anza 的私有抗量子原型集群（Falcon-512）和 2027-03-31 前上线第一阶段的计划。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 3 Dec 2026.",
+     "zh": "现为 2026-12-03。"
+    },
+    {
+     "field": "source",
+     "en": "Each half of the stage sentence now links to the source that backs it; a half no source backs was removed.",
+     "zh": "阶段说明的每半句都附上能撑住它的出处；没有出处撑住的半句已删去。"
+    }
+   ]
+  },
+  {
+   "chain": "bnb-chain",
+   "short": {
+    "en": "testnet target added",
+    "zh": "补上测试网时间"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "What to watch now includes the testnet BNB Chain targets in 4–8 weeks, around January 2027, from its 3 Dec 2026 blog; no mainnet date is announced.",
+     "zh": "「接下来看什么」补上 BNB Chain 2026-12-03 官方博客写的测试网时间：4–8 周后、约 2027 年 1 月；主网日期未公布。"
+    }
+   ]
+  },
+  {
+   "chain": "cardano",
+   "short": {
+    "en": "stage 1 → 2, CIP-0206 merged",
+    "zh": "阶段 1 → 2，CIP-0206 已合并"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 28 Nov 2026 row: CIP pull request #1341 (ML-DSA-44 KES leaf), open; the patrol now watches it.",
+     "zh": "补上 2026-11-28 一行：CIP 拉取请求 #1341（ML-DSA-44 KES 叶子），未合并；巡检开始盯它。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 8 Dec 2026.",
+     "zh": "现为 2026-12-08。"
+    },
+    {
+     "field": "stage",
+     "en": "Stage 2 (proposal), was 1: CIP-0206, Plutus builtins that verify ML-DSA and SLH-DSA signatures, is merged as Proposed; its author is an outside team and no implementation is listed.",
+     "zh": "阶段 2（提案），原为 1：CIP-0206（验证 ML-DSA 和 SLH-DSA 签名的 Plutus 内置函数）已以 Proposed 状态合并；作者是外部团队，尚未列出实现方。"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum-classic",
+   "short": {
+    "en": "second ECIP proposal added",
+    "zh": "补上第二份 ECIP 提案"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 3 Dec 2026 row: ECIPs pull request #592, open. The stage sentence no longer says #557 is the only proposal; both are watched.",
+     "zh": "补上 2026-12-03 一行：ECIPs 拉取请求 #592，未合并。阶段说明不再写 #557 是唯一提案；两份都在巡检观察中。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 3 Dec 2026.",
+     "zh": "现为 2026-12-03。"
+    }
+   ]
+  },
+  {
+   "chain": "tidecoin",
+   "short": {
+    "en": "v1.0.0 added",
+    "zh": "补上 v1.0.0"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added one row for the stable release 1.0.0, with the rc2–rc4 pre-releases before it.",
+     "zh": "补上正式版 1.0.0 一行（含此前 rc2–rc4 预发布）。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 8 Dec 2026.",
+     "zh": "现为 2026-12-08。"
+    }
+   ]
+  },
+  {
+   "chain": "dilithion",
+   "short": {
+    "en": "mainnet date note fixed",
+    "zh": "主网日期说明更正"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The \"not verified\" box no longer says the mainnet date is unverified: the genesis header timestamp and the code comment disagree, and the date shown is the first block's time, 28 Jan 2026.",
+     "zh": "「尚未核实」不再写主网日期未核实：创世区块头时间戳和代码注释不一致，本站以第一个区块的时间 2026-01-28 为准。"
+    }
+   ]
+  },
+  {
+   "chain": "aptos",
+   "short": {
+    "en": "maximum supply now \"not verified\"",
+    "zh": "最大供应量改为「未核实」"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Maximum supply now reads \"not verified\" (was \"no maximum\"): the Aptos pages we read state no maximum either way.",
+     "zh": "最大供应量改为「未核实」（原为「无上限」）：我们读到的 Aptos 页面没有写有没有上限。"
+    }
+   ]
+  },
+  {
+   "chain": "sei",
+   "short": {
+    "en": "maximum supply now \"not verified\"",
+    "zh": "最大供应量改为「未核实」"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Maximum supply now reads \"not verified\" (was \"no maximum\"): the source is the mint schedule for 2023–2033, which states no maximum.",
+     "zh": "最大供应量改为「未核实」（原为「无上限」）：出处只是 2023–2033 年的释放计划，没有写上限。"
+    }
+   ]
+  },
+  {
+   "chain": "provenance",
+   "short": {
+    "en": "grants page wording fixed",
+    "zh": "资助页说法更正"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The page now says the grants topic gives an effort estimate (about 2 days a month, two reports a year) and no bounty amount; it said no effort was set.",
+     "zh": "页面改为：资助题目写了工作量（每月约 2 天、一年两份报告），没写奖励金额；原来写没有设定工作量。"
+    }
+   ]
+  },
+  {
+   "chain": "filecoin",
+   "short": {
+    "en": "\"protocol level\" added",
+    "zh": "补上「协议层」"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The stage sentence now says \"protocol-level\": the GitHub organization has two outside grant applications, which are not protocol proposals.",
+     "zh": "阶段说明补上「协议层」：GitHub 组织里有两份外部团队的资助申请，不是协议提案。"
+    }
+   ]
+  },
+  {
+   "chain": "memecore",
+   "short": {
+    "en": "consensus label corrected",
+    "zh": "共识标签已更正"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Consensus now reads Proof of Authority (PoA) · Proof of Meme (PoM), was Proof of Stake: the docs title the consensus architecture PoM, and blocks are produced with a PoA algorithm similar to Clique.",
+     "zh": "共识改为「权威证明（PoA）· Proof of Meme（PoM）」，原为权益证明：文档把共识架构称作 PoM，出块用一种 PoA 算法。"
+    }
+   ]
+  },
+  {
+   "chain": "arweave",
+   "short": {
+    "en": "consensus named SPoRA",
+    "zh": "共识名称改为 SPoRA"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Consensus now reads Proof of Storage · SPoRA, the name the Arweave docs use (Succinct Proofs of Random Access).",
+     "zh": "共识改为「存储证明 · SPoRA」，与 Arweave 文档的名称一致。"
+    }
+   ]
+  },
+  {
+   "chain": "beam",
+   "short": {
+    "en": "maximum supply added",
+    "zh": "补上最大供应量"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Maximum supply now 57,485,935,307 BEAM (fixed), from the token distribution page; it read \"not verified\".",
+     "zh": "最大供应量改为 57,485,935,307 BEAM（固定），出自代币分配页；原为「未核实」。"
+    }
+   ]
+  },
+  {
+   "chain": "thorchain",
+   "short": {
+    "en": "maximum supply marked approximate",
+    "zh": "最大供应量标为约数"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Maximum supply now reads \"about 360,000,000 RUNE\": the docs give ~360M (ADR-023), all created at genesis.",
+     "zh": "最大供应量改为「约 360,000,000 RUNE」：文档写约 3.6 亿（ADR-023），创世时全部发行。"
+    }
+   ]
+  },
+  {
+   "chain": "qorechain",
+   "short": {
+    "en": "audit status corrected",
+    "zh": "审计情况更正"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Audit now says no audit is published yet and an independent third-party audit is ongoing, citing QoreChain's security page; the old source did not mention audits.",
+     "zh": "审计改为：还没有公开的审计报告，独立第三方审计正在进行，出处为 QoreChain 官网；原出处没有提审计。"
+    }
+   ]
+  },
+  {
+   "chain": "qbit",
+   "short": {
+    "en": "audit source replaced",
+    "zh": "审计出处更换"
+   },
+   "items": [
+    {
+     "field": "source",
+     "en": "The audit row now cites the library README that describes its own review scope; the old source did not back the sentence.",
+     "zh": "审计一项改引库的 README（写了项目自己的审查范围）；原出处撑不住这句话。"
+    }
+   ]
+  },
+  {
+   "chain": "minima",
+   "short": {
+    "en": "stage sources split",
+    "zh": "阶段出处逐句标注"
+   },
+   "items": [
+    {
+     "field": "source",
+     "en": "The stage sentence now cites a source for each half (signature code, the Minima blog, the explorer); the unsupported \"no ECDSA code\" half is removed.",
+     "zh": "阶段说明改为每半句各附出处（签名代码、Minima 博客、区块浏览器）；删去没有出处的「不含 ECDSA 代码」半句。"
+    }
+   ]
+  },
+  {
+   "chain": "discrete",
+   "short": {
+    "en": "height and review wording fixed",
+    "zh": "高度和审查说法更正"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The stage sentence no longer quotes a block height its source did not show (the network row shows the live one); the audit row quotes the site's current wording.",
+     "zh": "阶段说明不再引用出处里没有的区块高度（网络一行有实时高度）；审计一项改引官网现在的说法。"
+    }
+   ]
+  },
+  {
+   "chain": "internet-computer",
+   "short": {
+    "en": "motion date fixed",
+    "zh": "动议日期更正"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Motion 35660 now dated 21 Dec 2021, the day it was adopted and executed; 20 Dec was the day it was submitted.",
+     "zh": "动议 35660 改为 2021-12-21（通过并执行之日）；12-20 是提交日。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 21 Dec 2021.",
+     "zh": "现为 2021-12-21。"
+    }
+   ]
+  },
+  {
+   "chain": "cosmos",
+   "short": {
+    "en": "v0.55.0 source is the release",
+    "zh": "v0.55.0 出处改为发布页"
+   },
+   "items": [
+    {
+     "field": "source",
+     "en": "The v0.55.0 row now cites the GitHub release (published 28 Jul 2026).",
+     "zh": "v0.55.0 一行改引 GitHub 发布页（2026-07-28 发布）。"
+    }
+   ]
+  },
+  {
+   "chain": "quantaureum",
+   "short": {
+    "en": "whitepaper date fixed",
+    "zh": "白皮书日期更正"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The whitepaper row is now dated Sep 2026, the date on the whitepaper (version 2.0).",
+     "zh": "白皮书一行改为 2026-09，即白皮书 2.0 版上写的日期。"
+    }
+   ]
+  },
+  {
+   "chain": "retium",
+   "short": {
+    "en": "SDK date fixed",
+    "zh": "SDK 日期更正"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The SDK row is now dated 23 Sep 2026 and cites the first commit, which already uses ML-DSA-44 only.",
+     "zh": "SDK 一行改为 2026-09-23，改引首次提交（那时已只用 ML-DSA-44）。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 23 Sep 2026.",
+     "zh": "现为 2026-09-23。"
+    }
+   ]
+  },
+  {
+   "chain": "bittensor",
+   "short": {
+    "en": "RPC links replaced",
+    "zh": "节点接口链接更换"
+   },
+   "items": [
+    {
+     "field": "source",
+     "en": "Links to the node's RPC address now go to pages a person can open: taostats and the Polkadot.js chain-state page.",
+     "zh": "原来指向节点接口地址的链接，改为能直接打开的页面：第三方区块浏览器和 Polkadot.js 链上状态页。"
+    }
+   ]
+  },
+  {
+   "chain": "qanplatform",
+   "short": {
+    "en": "explorer link fixed",
+    "zh": "浏览器链接更正"
+   },
+   "items": [
+    {
+     "field": "source",
+     "en": "\"Check it on a block explorer\" now opens QANscan (testnet); it pointed to a node RPC address.",
+     "zh": "「去区块浏览器核对」改为打开 QANscan（测试网）；原来指向节点接口地址。"
+    }
+   ]
+  },
+  {
+   "chain": "splendor-quantum",
+   "short": {
+    "en": "explorer link fixed",
+    "zh": "浏览器链接更正"
+   },
+   "items": [
+    {
+     "field": "source",
+     "en": "The explorer link now opens the Splendor Quantum explorer named in its README.",
+     "zh": "区块浏览器链接改为 README 里写明的 Splendor Quantum 浏览器。"
+    }
+   ]
+  },
+  {
+   "chain": "kcc",
+   "short": {
+    "en": "explorer link removed",
+    "zh": "浏览器链接撤下"
+   },
+   "items": [
+    {
+     "field": "source",
+     "en": "The explorer link is removed: scan.kcc.io answered 503 on 9 Dec 2026 and no other official explorer loads.",
+     "zh": "撤下区块浏览器链接：scan.kcc.io 在 2026-12-09 返回 503，也没有别的官方浏览器能打开。"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum",
+   "short": {
+    "en": "stage sources per half-sentence",
+    "zh": "阶段出处逐句标注"
+   },
+   "items": [
+    {
+     "field": "source",
+     "en": "Each half of the stage sentence now links to the source that backs it; a half no source backs was removed.",
+     "zh": "阶段说明的每半句都附上能撑住它的出处；没有出处撑住的半句已删去。"
+    }
+   ]
+  },
+  {
+   "chain": "xrp-ledger",
+   "short": {
+    "en": "stage sources per half-sentence",
+    "zh": "阶段出处逐句标注"
+   },
+   "items": [
+    {
+     "field": "source",
+     "en": "Each half of the stage sentence now links to the source that backs it; a half no source backs was removed.",
+     "zh": "阶段说明的每半句都附上能撑住它的出处；没有出处撑住的半句已删去。"
+    }
+   ]
+  },
+  {
+   "chain": "dogecoin",
+   "short": {
+    "en": "stage sources per half-sentence",
+    "zh": "阶段出处逐句标注"
+   },
+   "items": [
+    {
+     "field": "source",
+     "en": "Each half of the stage sentence now links to the source that backs it; a half no source backs was removed.",
+     "zh": "阶段说明的每半句都附上能撑住它的出处；没有出处撑住的半句已删去。"
+    }
+   ]
+  },
+  {
+   "chain": "litecoin",
+   "short": {
+    "en": "stage sources per half-sentence",
+    "zh": "阶段出处逐句标注"
+   },
+   "items": [
+    {
+     "field": "source",
+     "en": "Each half of the stage sentence now links to the source that backs it; a half no source backs was removed.",
+     "zh": "阶段说明的每半句都附上能撑住它的出处；没有出处撑住的半句已删去。"
+    }
+   ]
+  },
+  {
+   "chain": "stellar",
+   "short": {
+    "en": "stage sources per half-sentence",
+    "zh": "阶段出处逐句标注"
+   },
+   "items": [
+    {
+     "field": "source",
+     "en": "Each half of the stage sentence now links to the source that backs it; a half no source backs was removed.",
+     "zh": "阶段说明的每半句都附上能撑住它的出处；没有出处撑住的半句已删去。"
+    }
+   ]
+  },
+  {
+   "chain": "algorand",
+   "short": {
+    "en": "two rows re-sourced",
+    "zh": "两行改出处"
+   },
+   "items": [
+    {
+     "field": "source",
+     "en": "The v5.0.0 row now cites the release page, and the 22 Aug 2026 row adds the block data that shows the switch to version 42; mainnet now runs version 43 (checked 9 Dec 2026).",
+     "zh": "v5.0.0 一行改引发布页；2026-08-22 一行补上显示切换到版本 42 的区块数据；主网现在运行版本 43（2026-12-09 核对）。"
+    }
+   ]
+  },
+  {
+   "chain": "sui",
+   "short": {
+    "en": "stage 3 → 4, ML-DSA-65 on mainnet",
+    "zh": "阶段 3 → 4，主网开启 ML-DSA-65"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 4 (mainnet opt-in), was 3: mainnet protocol 145, from epoch 1336 on 9 Dec 2026, turns on ML-DSA-65 account signatures. The page no longer says the latest mainnet version is 142.",
+     "zh": "阶段 4（主网可选），原为 3：主网自 2026-12-09 第 1336 纪元起的协议版本 145 开启 ML-DSA-65 账户签名。页面不再写「最新主网版本 142」。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 9 Dec 2026.",
+     "zh": "现为 2026-12-09。"
+    }
+   ]
+  }
+ ]
+}

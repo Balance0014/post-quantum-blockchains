@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# The offline checks every pull request runs (.github/workflows/data-checks.yml, job "validate"), in one place, so the
+# daily patrol runs exactly the same before it publishes its data to main: what passes here passes on main the next
+# day. tests/test_main_checks.py fails when a check is added to the pull-request workflow and not here.
+# Before this runs the patrol regenerates what is made from the data (scripts/export.py, the share image); this then
+# checks it. Exit status: 0 when every check passes.
+#
+#   bash scripts/main_checks.sh
+set -euo pipefail
+cd "$(dirname "$0")/.."
+set -x
+python3 -B scripts/validate.py
+python3 -B tests/test_x_dates.py
+python3 -B scripts/golden.py
+python3 -B -m py_compile scripts/triage.py scripts/patrol.py scripts/rank.py scripts/check_links.py scripts/og_image.py scripts/indexnow.py scripts/golden.py scripts/pr_drift.py scripts/release_dates.py
+python3 -B scripts/rank.py --check
+rm -rf _site
+python3 -B scripts/build_site.py --out _site
+python3 -B scripts/validate.py --site _site
+python3 -B tests/test_notes_withdrawn.py
+python3 -B scripts/density.py --site _site --all --baseline tests/density_baseline.json
+python3 -B tests/test_density.py
+for t in tests/test_*.py; do python3 -B "$t" > /dev/null 2>&1 || { python3 -B "$t"; exit 1; }; done
+python3 -B tests/test_release_dates.py
+python3 -B tests/test_timeline_rules.py
+python3 -B tests/test_changes_page.py
+python3 -B tests/test_attention_merge.py
+python3 -B tests/test_seo_head.py
+python3 -B scripts/lang_purity.py --site _site
+python3 -B scripts/credit_check.py --site _site
+python3 -B scripts/attention.py --check
+python3 -B scripts/og_image.py --check
+python3 -B scripts/archive.py --check
+# the generated files match the data: running scripts/export.py again changes none of them
+python3 -B - <<'PY'
+import subprocess, sys
+from pathlib import Path
+sys.path.insert(0, 'scripts')
+import export
+def read():
+    return {p: Path(p).read_bytes() if Path(p).exists() else None for p in export.outputs()}
+before = read()
+subprocess.run([sys.executable, '-B', 'scripts/export.py'], check=True, stdout=subprocess.DEVNULL)
+stale = [p for p, b in read().items() if b != before[p]]
+if stale:
+    sys.exit('out of date (run scripts/export.py and commit them): ' + ', '.join(stale))
+PY
+rm -rf _site
