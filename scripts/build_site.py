@@ -384,7 +384,7 @@ TEXT = {
            'disc_title': 'Disclaimer · Post-Quantum Blockchains',
            'disc_desc': 'What the tracker is and is not: a record of what is live, checked against primary sources. Not investment advice, not a security rating and not a forecast.',
            'ms_title_t': 'When post-quantum signatures reached mainnet: milestone timeline · Post-Quantum Blockchains',
-           'dz_title_t': 'Who designed the post-quantum signature schemes · Post-Quantum Blockchains',
+           'dz_title_t': 'Signature standards and the chains using them · Post-Quantum Blockchains',
            'of_title_t': 'Government deadlines · Post-Quantum Blockchains'},
     'zh': {'brand': '抗量子区块链进度表', 'title_tail': ' · 抗量子区块链进度表', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'check': '查一个币', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
            'home_title': '抗量子区块链进度表：哪些链主网已有抗量子签名',
@@ -412,7 +412,7 @@ TEXT = {
            'disc_title': '免责声明 · 抗量子区块链进度表',
            'disc_desc': '这份进度表是什么、不是什么：只记录已经上线的内容，并对照出处核对；不是投资建议，不是对链的整体评级，也不做预测。',
            'ms_title_t': '抗量子签名哪天上了主网：里程碑时间线 · 抗量子区块链进度表',
-           'dz_title_t': '抗量子签名算法是谁设计的 · 抗量子区块链进度表',
+           'dz_title_t': '抗量子签名标准与在用的链 · 抗量子区块链进度表',
            'of_title_t': '政府期限 · 抗量子区块链进度表'},
 }
 
@@ -1614,8 +1614,18 @@ def people_view(P, lab):
     algos.sort(key=lambda a: (order.index(a['step']), a['name'].lower()))
     orig = sum(1 for a in P['algorithms'] if a['call'] == 'original' and 1 in a['rounds_listed'] and a['id'] not in lab['kem_with_signature'])
     add = sum(1 for a in P['algorithms'] if a['call'] == 'additional' and 1 in a['rounds_listed'])
+    for a in algos:  # §6.2 (12-09): each standard's status and date as NIST states them
+        if a['std'] and (a['std'].get('status') not in ('final', 'in_development') or not (a['std'].get('date') or a['std'].get('checked'))
+                         or not a['std'].get('url', '').startswith('https://csrc.nist.gov/')):
+            sys.exit(f"nist-signature-labels.json standards.{a['id']}: needs status final or in_development, a date or checked day, and a csrc.nist.gov url")
+        if a['std'] and a['std']['status'] == 'final' and a['note'] and (f"{date.fromisoformat(a['std']['date']):%B} {date.fromisoformat(a['std']['date']).day}, {a['std']['date'][:4]}" not in a['note']['en'] or '{0.year} 年 {0.month} 月 {0.day} 日'.format(date.fromisoformat(a['std']['date'])) not in a['note']['zh']):
+            sys.exit(f"nist-signature-people.json {a['id']}: the card shows the date of a final standard through its NIST note, which must give {a['std']['date']}")
+    more = lab.get('other_standards', [])
+    for o in more:
+        if o.get('status') != 'final' or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', o.get('date', '')) or not o.get('url', '').startswith('https://csrc.nist.gov/'):
+            sys.exit(f"nist-signature-labels.json other_standards {o.get('id')}: needs status final, a date and a csrc.nist.gov url")
     return {'counts': {'orig': orig, 'add': add, 'authors': len(people), 'std': len(lab['standards'])},
-            'algos': algos, 'checked': P['checked_at'],
+            'algos': algos, 'more_std': more, 'checked': P['checked_at'],
             # O6: Chinese names and their pinyin from data/nist-signature-people-zh.json, for search only (not shown)
             'people': [{'n': x['name'], 'v': x.get('name_variants_in_nist_listing', []), 'a': x['affiliations'], 'g': x['algorithms'],
                         's': [zh_names[x['name']][k] for k in ('zh', 'pinyin')] if x['name'] in zh_names else []} for x in people]}
@@ -2102,7 +2112,7 @@ def main():
             uses = {}  # NIST submission id -> the chains whose algo_chips name that scheme (biggest first, as in the table)
             for v in sorted(views, key=lambda v: (v['rank'] is None, v['rank'] or 0, v['name'])):
                 for k in v['chips']:
-                    aid = CHIP_SUBMISSION.get(k)
+                    aid = CHIP_SUBMISSION.get(k) or next((o['id'] for o in people['more_std'] if k in o['chips']), None)
                     if aid and not any(u['id'] == v['id'] for u in uses.setdefault(aid, [])):
                         uses[aid].append({'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name']})
             pages.append((lang, 'designers/', dict(common, page='designers', chains=[], people=people, uses=uses), t['dz_title_t'], '', None))
@@ -2194,7 +2204,7 @@ def main():
         shutil.copyfile(ROOT / DEADLINES, out / 'data' / 'authority-deadlines.json')
     llms = out / 'llms.txt'
     add = [f'- [{a}]({ORIGIN + base}{rel}): {b}' for ok, a, rel, b in (
-        (people, 'Signature designers', 'designers/', 'look up a name in NIST\'s public record of post-quantum signature submissions; data/nist-signature-people.json'),
+        (people, 'Signature standards', 'designers/', 'NIST\'s post-quantum signature standards with their status and date, the chains here that use each, and a name lookup in NIST\'s public record of signature submissions; data/nist-signature-people.json'),
         (tl, 'Government deadlines', 'official/', 'standards, deadlines and risk warnings from government documents to 2035; data/authority-timeline.json')) if ok]
     if add:
         llms.write_text(llms.read_text(encoding='utf-8').replace('\n## Data', '\n'.join(add) + '\n\n## Data', 1), encoding='utf-8')

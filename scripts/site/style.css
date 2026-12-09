@@ -2055,3 +2055,8 @@ table.scale.mvt th{white-space:nowrap}
 .how details.m-more>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;padding:8px 0;min-height:44px;color:var(--accent-ink,var(--ink-2));font-weight:600}
 .how details.m-more>summary::-webkit-details-marker{display:none}
 .how details.m-more[open]>summary .chev{transform:rotate(180deg)}
+/* §6.2 (12-09): the designers of a standard, folded under its card */
+.dz-who summary{cursor:pointer;font-size:var(--t-sm);color:var(--ink-2);min-height:44px;display:flex;align-items:center}
+.dz-who[open] summary{margin-bottom:var(--sp-2)}
+.dz-who summary{list-style:none;gap:6px}.dz-who summary::-webkit-details-marker{display:none}
+.dz-who summary .chev{transition:transform var(--ease)}.dz-who[open] summary .chev{transform:rotate(180deg)}

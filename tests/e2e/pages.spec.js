@@ -515,13 +515,31 @@ test.describe('Changes: a patrol issue on the same day as a corrections issue', 
 });
 
 test.describe('Reference pages (built once their data file is in data/)', () => {
-  test('Signature designers (F5): each standard lists four names, then Show all opens the rest; every other submission starts folded', async ({ page, u, request }) => {
+  test('Signature standards (§6.2): each standard leads with its NIST status and the chains using it; its designers sit in a fold; every other submission starts folded', async ({ page, u, request }) => {
     test.skip((await request.get(u('designers/'))).status() !== 200, 'designers page not built');
     await page.goto(u('designers/'));
-    for (const card of await page.locator('.dz-card').all()) {
-      const n = await card.locator('.authors li:not(.more-n)').count();
-      await expect(card.locator('.authors li:not(.more-n):visible')).toHaveCount(Math.min(n, 4));
-      if (n > 4) { await card.locator('[data-fold]').click(); await expect(card.locator('.authors li:not(.more-n):visible')).toHaveCount(n); }
+    // the standards come before the designer lookup
+    const top = async (sel) => (await page.locator(sel).first().boundingBox()).y;
+    expect(await top('.dz-std')).toBeLessThan(await top('#dzq'));
+    // FIPS 204 and 205 final on 13 Aug 2024, FIPS 206 in development, SP 800-208 final on 29 Oct 2020 (NIST's pages)
+    const card = (id) => page.locator(`#a-${id}`);
+    for (const id of ['crystals-dilithium', 'sphincs-plus']) {
+      await expect(card(id).locator('.dz-h')).toContainText(/Final standard|正式标准/);
+      await expect(card(id).locator('.dz-st')).toContainText(/August 13, 2024|2024 年 8 月 13 日|2024-08-13/); // the date in NIST's note
+    }
+    await expect(card('falcon').locator('.dz-h')).toContainText(/In development|制定中/);
+    await expect(card('falcon').locator('.reach')).toContainText(/no draft yet|尚无草案/);
+    await expect(card('sp800-208').locator('.dz-h')).toContainText(/Final standard|正式标准/);
+    await expect(card('sp800-208').locator('.reach')).toContainText(/2020-10-29|29 Oct 2020|2020 年 10 月 29 日/);
+    const data = await (await request.get('data/chains.json')).json();
+    const xmss = data.chains.filter((c) => (c.algo_chips || []).includes('xmss')).map((c) => c.id);
+    for (const id of xmss) await expect(page.locator(`#a-sp800-208 .dz-use a[href$="chains/${id}/"]`)).toHaveCount(1);
+    for (const card of await page.locator('.dz-card:has(.dz-who)').all()) {
+      const n = await card.locator('.authors li').count();
+      expect(n).toBeGreaterThan(0);
+      await expect(card.locator('.authors li:visible')).toHaveCount(0);
+      await card.locator('.dz-who summary').click();
+      await expect(card.locator('.authors li:visible')).toHaveCount(n);
     }
     await expect(page.locator('details.dz-g[open]')).toHaveCount(0);
     expect(await page.locator('.dz-std').innerText()).not.toContain('404');
@@ -545,9 +563,9 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     await page.goto(u('designers/'));
     const use = page.locator('#a-crystals-dilithium .dz-use');
     await expect(use.locator('a').first()).toHaveAttribute('href', /chains\/[a-z0-9-]+\/$/);
-    await expect(page.locator('.dz-card .dz-use')).toHaveCount(3);
-    // affiliations show under the names (the first card's first one is behind Show all since F5)
-    await page.locator('#a-crystals-dilithium [data-fold]').click();
+    await expect(page.locator('.dz-card .dz-use')).toHaveCount(4);
+    // affiliations show under the names, once the designers' fold is open (§6.2)
+    await page.locator('#a-crystals-dilithium .dz-who summary').click();
     await expect(page.locator('#a-crystals-dilithium .authors .org').first()).toBeVisible();
   });
 
