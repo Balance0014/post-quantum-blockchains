@@ -56,7 +56,7 @@
 </div></header>
 <main id="main" tabindex="-1"><div class="wrap" id="app">{{app}}</div></main>
 <footer class="site"><div class="wrap" id="foot">{{foot}}</div></footer>
-<script>(function(){var r=window.PQ_PLACE,d=document.documentElement;if(!r)return;var f=function(a){return a.row?document.querySelector('#tbody tr.row[data-id="'+a.row+'"]'):a.id&&document.getElementById(a.id)},ok=(r.a||[]).some(function(a){var e=f(a);if(!e||!e.getClientRects().length)return false;var b=e.getBoundingClientRect();window.scrollBy(0,b.top-(r.x&&a.frac!=null?-a.frac*b.height:a.off));return true});if(!ok)window.scrollTo(0,r.x?r.f*(d.scrollHeight-innerHeight):r.y);if(!/[?=]/.test(location.hash)&&!r.exp&&!r.xs)d.classList.remove("pq-hold")})()</script>
+<script>(function(){var r=window.PQ_PLACE,d=document.documentElement;if(!r)return;for(var k in r.mf||{}){var m=document.getElementById(k),b=m&&m.querySelector(".mf-b");if(m&&/\bmf\b/.test(m.className)){m.classList.toggle("open",!!r.mf[k]);if(b)b.setAttribute("aria-expanded",String(!!r.mf[k]))}}var f=function(a){return a.row?document.querySelector('#tbody tr.row[data-id="'+a.row+'"]'):a.id&&document.getElementById(a.id)},ok=(r.a||[]).some(function(a){var e=f(a);if(!e||!e.getClientRects().length)return false;var b=e.getBoundingClientRect();window.scrollBy(0,b.top-(r.x&&a.frac!=null?-a.frac*b.height:a.off));return true});if(!ok)window.scrollTo(0,r.x?r.f*(d.scrollHeight-innerHeight):r.y);if(!/[?=]/.test(location.hash)&&!r.exp&&!r.xs)d.classList.remove("pq-hold")})()</script>
 <div id="pq-end" hidden></div>
 <div id="pop" role="tooltip" hidden></div>
 <script>window.PQ={{data}};</script>

@@ -24,14 +24,22 @@ const CASES = [
   { p: 'chains/ethereum/', at: '.timeline' },
   { p: 'x/', at: '#xlist .xmon:nth-of-type(2)', pick: true },
   { p: 'attention/', frac: 0.5 },
-  { p: 'milestones/', frac: 0.7 },
+  // on a phone the charts start folded and the page is short: the reader opens them all first, and the open charts come back too
+  { p: 'milestones/', frac: 0.7, unfold: true },
 ];
 
 // the reader is back: the anchor is on screen (or, for a place given as a share of the page, well below the top)
 const back = async (page, c) => { if (c.at) await expect(page.locator(c.at).first()).toBeInViewport(); else expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(300); };
 async function goMid(page, u, c) {
   await page.goto(u(c.p + (c.q || '')));
-  if (c.pick) { const o = await page.locator('#xc option:not([value=""])').nth(1).getAttribute('value'); await page.selectOption('#xc', o); c.picked = o; }
+  if (c.unfold) { for (const b of await page.locator('.mf:not(.open) .mf-b').all()) if (await b.isVisible()) await b.click(); c.opened = await page.locator('.mf.open').count(); }
+  if (c.pick) {
+    const o = await page.locator('.xbar [data-xc]:not([data-xc=""])').nth(1).getAttribute('data-xc'), phone = await page.locator('#fopen').isVisible();
+    if (phone) await page.locator('#fopen').click();
+    await page.locator(`.xbar [data-xc="${o}"]`).click();
+    if (phone) await page.locator('#xdone').click();
+    c.picked = o;
+  }
   if (c.frac) await page.evaluate((f) => window.scrollTo(0, (document.documentElement.scrollHeight - innerHeight) * f), c.frac);
   else { await page.locator(c.at).first().scrollIntoViewIfNeeded(); await page.evaluate((s) => { const e = document.querySelector(s); window.scrollBy(0, e.getBoundingClientRect().top - 120); }, c.at); }
   await page.waitForTimeout(400); // the place is saved after a 0.2 s pause in scrolling
@@ -56,14 +64,16 @@ test.describe('The reader\'s place never flashes', () => {
       expect(fr.length, 'frames sampled').toBeGreaterThan(0);
       expect(fr.filter((f) => f.y < 300), 'frames that showed the top after the language switch').toEqual([]);
       await back(page, c);
-      if (c.pick) await expect(page.locator('#xc')).toHaveValue(c.picked);
+      if (c.pick) await expect(page.locator(`.xbar [data-xc="${c.picked}"]`)).toHaveAttribute('aria-pressed', 'true');
+      if (c.unfold) await expect(page.locator('.mf.open'), 'the charts the reader opened are open again').toHaveCount(c.opened);
       if (c.q) expect(decodeURIComponent(new URL(page.url()).hash)).toContain('stage=5');
       // 2. Back to the first language
       await page.goBack();
       fr = await shownFrames(page);
       expect(fr.filter((f) => f.y < 300), 'frames that showed the top after Back').toEqual([]);
       await back(page, c);
-      if (c.pick) await expect(page.locator('#xc')).toHaveValue(c.picked);
+      if (c.pick) await expect(page.locator(`.xbar [data-xc="${c.picked}"]`)).toHaveAttribute('aria-pressed', 'true');
+      if (c.unfold) await expect(page.locator('.mf.open'), 'the charts the reader opened are open again').toHaveCount(c.opened);
       // 3. a reload
       await page.reload();
       fr = await shownFrames(page);

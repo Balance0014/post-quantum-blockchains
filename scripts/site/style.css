@@ -279,7 +279,7 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .hero .hero-lede{margin:0;font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:var(--ink-2);max-width:62ch;text-wrap:pretty}
 .hero .hero-lede em{font-style:normal;color:var(--accent-ink)}
 .hero .hero-lede:lang(zh){word-break:keep-all;overflow-wrap:anywhere} /* Chinese breaks only at spaces and punctuation, so no word (提供) is split; Safari keeps a whole clause together under keep-all, so a clause wider than the screen may still break, or the page would scroll sideways */
-.hero .hero-lede .term,.hero .hero-lede .nw{white-space:nowrap} /* a defined term never breaks across lines, so a tap on it lands on it */
+.hero .hero-lede .term,.hero .hero-lede .nw,.hero h1 .nw{white-space:nowrap} /* a defined term never breaks across lines, so a tap on it lands on it */
 .hero .hero-lede .v-k{position:relative;z-index:1} /* the number's tap area wins over a term's on the next line */
 .hero p{color:var(--ink-2);font-size:var(--t-lg);max-width:68ch}
 /* the two kinds of chain, side by side under the answer (stacked on a phone) */
@@ -1080,7 +1080,10 @@ footer.site{contain-intrinsic-size:auto 540px}
 .stat.xs{grid-template-columns:repeat(4,minmax(0,1fr))}
 .xfact{max-width:860px;margin:0;color:var(--ink-2)}
 .xbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-4);max-width:860px}
-.xbar [role=group]{display:flex;flex-wrap:wrap;gap:6px}
+/* 0.7.4: the X page filters are the home filters' rows (type, chain, month); the sheet spans the bar, the count under it */
+.xbar .fsheet{flex:1 1 100%;min-width:0}
+.xbar .frow .fopts{flex:1 1 auto}
+.xbar .xrmore{align-self:center;white-space:nowrap}
 .xall{max-width:860px;margin:0}
 .xrule{max-width:860px}
 /* the counts are for the last 90 days; the list below is every post, by month, with links to each month */
@@ -1373,7 +1376,13 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
   /* one row per chain: name and stage, ticker and rank, the signature on one line; the chain page has the rest */
   .ledger tbody{gap:var(--sp-2)}
   .ledger tr.row{padding:10px 14px;gap:4px var(--sp-3);min-height:44px}
-  .ledger tr.row .c-chain .etags,.ledger tr.row td.c-cov,.ledger tr.row td.c-since:not(.none),.ledger tr.row td.c-latest,.ledger tr.row .c-algo .chips,.ledger tr.row .c-algo .lvl,.ledger tr.row .fls,.ledger tr.row .stagecell .bar6{display:none}
+  .ledger tr.row .c-chain .etags,.ledger tr.row td.c-since:not(.none),.ledger tr.row .c-algo .chips,.ledger tr.row .c-algo .lvl,.ledger tr.row .fls,.ledger tr.row .stagecell .bar6{display:none}
+  /* 0.7.4 (12-09): the card has what the desktop row has: availability when there is some, and the latest milestone
+     (date and one line, the same text as the desktop column) */
+  .ledger tr.row td.c-cov:has(> .na){display:none}
+  .ledger tr.row td.c-latest .latest{display:flex;align-items:baseline;gap:6px;min-width:0}
+  .ledger tr.row td.c-latest .d{flex:none}
+  .ledger tr.row td.c-latest .x{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--t-xs)}
   .ledger tr.row td.c-algo .a{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--t-sm);color:var(--ink-2)}
   .ledger tr.row td.c-stage{align-self:start}
   /* the consensus and issuance tags, as on wide screens: one line under the signature (the burn tag stays on the chain page);

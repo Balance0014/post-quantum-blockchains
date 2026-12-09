@@ -1,5 +1,13 @@
 // The chain pages, the method page, the data page, the weekly changes page and the 404 page.
 const { test, expect, ORIGIN, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks } = require('./helpers');
+// the X page's filters: on a phone they are in the "Filter" sheet, opened for the pick and closed with "Show N posts"
+async function xPick(page, sel) {
+  const open = page.locator('#fopen');
+  const phone = await open.isVisible();
+  if (phone) await open.click();
+  await page.locator(`.xbar ${sel}`).click();
+  if (phone) await page.locator('#xdone').click();
+}
 
 const clip = (page) => page.evaluate(() => navigator.clipboard.readText());
 
@@ -375,26 +383,27 @@ test.describe('Discussion on X', () => {
     expect(links.length).toBe(w.every.length);
     for (const h of links) expect(h).toMatch(/^https:\/\/(x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+/);
     expect(await page.locator('#xlist a[href*="/chains/"]').count(), 'each post links its chain').toBe(w.every.length);
-    // one heading per month with posts; months are a filter (one menu, newest first, "2026-12 (15)"), not a tiled row
+    // one heading per month with posts; months are a row of options like the home filters (改单 0.7.4 手机电脑 8), newest
+    // first, each with its count; on a phone the rows are in the "Filter" sheet
     const months = [...new Set(w.every.map((t) => t.date.slice(0, 7)))];
     await expect(page.locator('#xlist .xmon')).toHaveCount(months.length);
-    await expect(page.locator('.xjump, .xbar a[href^="#x-"]')).toHaveCount(0);
+    await expect(page.locator('.xjump, .xbar a[href^="#x-"], .xbar select')).toHaveCount(0);
     if (months.length > 1) {
-      const sel = page.locator('.xbar select#xm');
-      await expect(sel.locator('option')).toHaveCount(months.length + 1);
-      const vals = await sel.locator('option').evaluateAll((os) => os.map((o) => o.value).slice(1));
+      const opts = page.locator('.xbar [data-xm]');
+      await expect(opts).toHaveCount(months.length + 1);
+      const vals = await opts.evaluateAll((os) => os.map((o) => o.dataset.xm).slice(1));
       expect(vals, 'newest first').toEqual([...months].sort().reverse());
       const m = months[months.length - 1], k = w.every.filter((t) => t.date.startsWith(m)).length;
-      await expect(sel.locator(`option[value="${m}"]`)).toHaveText(new RegExp(`^${m}\\s?[(（]${k}[)）]$`));
-      await sel.selectOption(m);
+      await expect(page.locator(`.xbar [data-xm="${m}"] .n`)).toHaveText(String(k));
+      await xPick(page, `[data-xm="${m}"]`);
       await expect(page).toHaveURL(new RegExp(`#m-${m}$`));
       await expect(page.locator('#xlist .xmon:visible')).toHaveCount(1);
       await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(k);
       // the address opens the same view
       await page.goto(u(`x/#m-${m}`));
       await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(k);
-      await expect(sel).toHaveValue(m);
-      await sel.selectOption('');
+      await expect(page.locator(`.xbar [data-xm="${m}"]`)).toHaveAttribute('aria-pressed', 'true');
+      await xPick(page, '[data-xm=""]');
       await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(Math.min(LIM, w.every.length));
     }
     const btns = page.locator('.xbar [data-xt]');
@@ -402,12 +411,12 @@ test.describe('Discussion on X', () => {
     expect(n).toBeGreaterThan(2);
     for (let i = 1; i < n; i++) {
       const b = btns.nth(i), type = await b.getAttribute('data-xt'), want = w.every.filter((t) => t.type === type).length;
-      await b.click();
+      await xPick(page, `[data-xt="${type}"]`);
       await expect(b).toHaveAttribute('aria-pressed', 'true');
       await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(Math.min(LIM, want));
       await expect(page.locator('#xcount')).toContainText(String(want));
     }
-    await btns.first().click();
+    await xPick(page, '[data-xt=""]');
     await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(Math.min(LIM, w.every.length));
     // "Show more (N)" opens the rest
     if (w.every.length > LIM) {
@@ -418,7 +427,7 @@ test.describe('Discussion on X', () => {
     }
   });
 
-  test('X page: three figures, the role chips in one row, and a chain menu that works with the type filter', async ({ page, u, request, phone }) => {
+  test('X page: three figures, the role chips in one row, and a chain filter that works with the type filter', async ({ page, u, request, phone }) => {
     const w = await xWindow(request);
     await page.goto(u('x/'));
     await expect(page.locator('.xks .xk')).toHaveCount(3);
@@ -429,12 +438,13 @@ test.describe('Discussion on X', () => {
     // the chain with the most posts, then one of its types
     const by = {}; for (const t of w.every) by[t.chain] = (by[t.chain] || 0) + 1;
     const [id, n] = Object.entries(by).sort((a, b) => b[1] - a[1])[0];
-    await page.locator('select#xc').selectOption(id);
+    await xPick(page, `[data-xc="${id}"]`); // past "+N more" or not, the chain with the most posts is among the first options
+    await expect(page.locator(`.xbar [data-xc]`).nth(1)).toHaveAttribute('data-xc', id);
     await expect(page.locator('#xcount')).toContainText(String(n));
     await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(Math.min(LIM, n));
     expect(await page.locator('#xlist li[data-t]:visible').evaluateAll((ls) => ls.every((l) => l.dataset.c === ls[0].dataset.c))).toBe(true);
     const type = w.every.find((t) => t.chain === id).type, k = w.every.filter((t) => t.chain === id && t.type === type).length;
-    await page.locator(`.xbar [data-xt="${type}"]`).click();
+    await xPick(page, `[data-xt="${type}"]`);
     await expect(page.locator('#xcount')).toContainText(String(k));
     await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(Math.min(LIM, k));
   });

@@ -560,12 +560,18 @@ test.describe('Categories', () => {
 });
 
 test.describe('Back to top', () => {
-  test('A button appears once the reader is a screen down, and takes them back to the top', async ({ page, u }) => {
+  // on a phone it shows only while the reader scrolls back up, so it never covers the text being read (改单 0.7.4 手机电脑 3)
+  test('A button appears once the reader is a screen down (on a phone, when scrolling back up), and takes them back to the top', async ({ page, u, phone }) => {
     for (const path of ['', 'chains/bitcoin/']) {
       await page.goto(u(path));
       const b = page.locator('.totop');
       await expect(b).toBeHidden();
       await page.evaluate(() => scrollTo(0, innerHeight * 1.5));
+      if (phone) {
+        await page.waitForTimeout(150);
+        await expect(b, 'hidden while reading down').toBeHidden();
+        await page.evaluate(() => scrollTo(0, innerHeight * 1.2));
+      }
       await expect(b).toBeVisible();
       await b.click();
       await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(5);
@@ -584,13 +590,17 @@ test.describe('Phone first', () => {
     await expect(page.locator('#check-l [role=option]').first()).toBeVisible();
   });
 
-  test('The coin list starts within two screens, one line per chain, eight before "Show all"', async ({ page, browserName }) => {
+  test('The coin list starts within two screens, eight before "Show all", each card with its latest milestone as on a desktop', async ({ page, browserName }) => {
     test.skip(browserName === 'webkit', "WebKit's text metrics put the list 1 px past two screens (1689 against 1688 on the iPhone project); to be looked at with the layout, not hidden by a looser limit");
     const vh = page.viewportSize().height;
     const top = await page.locator('#tbody tr.row').first().evaluate((r) => r.getBoundingClientRect().top + scrollY);
     expect(top).toBeLessThan(2 * vh);
     await expect(page.locator('#tbody tr.row:visible')).toHaveCount(8);
-    await expect(page.locator('#tbody tr.row .c-latest').first()).toBeHidden();
+    // 改单 0.7.4 手机电脑 2: the card shows the latest milestone, one line, the same text as the desktop column
+    const latest = page.locator('#tbody tr.row .c-latest').first();
+    await expect(latest).toBeVisible();
+    await expect(latest.locator('.d')).not.toHaveText('');
+    expect((await latest.boundingBox()).height, 'one line').toBeLessThan(30);
   });
 
   test('The quantum-talk card fits the screen, with nothing cut in half', async ({ page }) => {

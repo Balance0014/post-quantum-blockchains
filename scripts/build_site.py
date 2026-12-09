@@ -1506,6 +1506,14 @@ def two(x, where):
 CAT_ORDER = {'needs_upgrade': 0, 'native': 1, 'pre_mainnet': 2}  # as CAT_ORDER in app.js
 
 
+def default_key(v):
+    """The one default order, as defaultOrder in app.js: by group, big chains first (market-cap rank), then chains with no
+    rank by stage (highest first) and the newest milestone first, then the name."""
+    last = v['prog']['last']
+    newest = day_of(last['date']) if last else '0000'
+    return (CAT_ORDER[v['category']], v['rank'] or 9999, -v['stage'], ''.join(chr(0x10FFFF - ord(ch)) for ch in newest), v['name'])
+
+
 def chain_nav(v, order, n_related=6):
     """The links at the foot of a chain page: the chain before and after it in the home table's order (biggest first), and
     up to six related chains: those with a signature scheme family in common first (ML-DSA, Falcon, SLH-DSA, hash-based;
@@ -1997,7 +2005,7 @@ def main():
     def path_for(lang, p):
         return base + ('zh/' if lang == 'zh' else '') + p
 
-    order = sorted(views, key=lambda v: (CAT_ORDER[v['category']], v['rank'] or 999, -v['stage'], v['name']))  # the home table's default order
+    order = sorted(views, key=default_key)  # the home table's default order
     pages = []  # (lang, rel path, page kind, title, description, window.PQ data, json-ld)
     for lang in ('en', 'zh'):
         t = TEXT[lang]
