@@ -61,6 +61,23 @@ class Phrases(unittest.TestCase):
         self.assertFalse(density.is_template_row('Post ↗ · this post checked 9 Dec 2026 · Source ↗', 'en'))
         self.assertFalse(density.is_template_row('原帖 ↗ · 本帖核对 2026-11-28，另见', 'zh'))
 
+    # 0.7.4 (12-09): a repeated phrase that is only a date (or the front of one) is not counted; text with a date is
+    def test_date_only_repeat_is_not_counted(self):
+        blocks = ['网络数据截至 2026-12-09', '数据核对 2026-12-09', '最近一次在 2026-12-07 上线']
+        self.assertEqual(density.repeated_phrases(blocks, 10), [])
+
+    def test_text_with_a_date_repeated_is_reported(self):
+        blocks = ['甲：主网于 2026-12-09 启用新签名', '乙：主网于 2026-12-09 启用新签名']
+        found = density.repeated_phrases(blocks, 10)
+        self.assertTrue(found and any('启用新签名' in p and '2026-12-09' in p for p in found), found)
+
+    def test_same_sentence_twice_is_reported(self):
+        s = 'Post-quantum signatures are optional on mainnet for every new account'
+        found = density.repeated_phrases([s, 'Note. ' + s], 30)
+        self.assertTrue(found, found)
+        zh = '主网上的新账户都可以选用抗量子签名'
+        self.assertTrue(density.repeated_phrases([zh, '另外，' + zh], 10))
+
     def test_baseline_fails_a_denser_page(self):
         with tempfile.TemporaryDirectory() as d:
             site = Path(d)

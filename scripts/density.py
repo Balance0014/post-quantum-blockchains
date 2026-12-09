@@ -112,6 +112,12 @@ def sentences(text, lang):
     return [p.strip() for p in parts if p and p.strip()]
 
 
+# 0.7.4 (12-09): the daily patrol writes today's date as the network date, so a page whose review date is also today
+# repeats a bare date and turned main red overnight. A repeated phrase that is, whole, only a date (YYYY-MM-DD) or a
+# piece cut from the front of one ("2026-12-0") is not counted; numbers in general and sentences with a date still are.
+DATE_ONLY = re.compile(r'\d{4}-\d{2}-\d{0,2}')
+
+
 def repeated_phrases(blocks, n):
     """Phrases of n or more characters that appear in two or more different blocks of the page (the same fact written
     in several places). Each phrase is grown to its longest shared form, and a phrase inside a longer one is not counted."""
@@ -133,7 +139,7 @@ def repeated_phrases(blocks, n):
                 k = e + n
             else:
                 k += 1
-    return sorted(p for p in found if not any(p != q and p in q for q in found))
+    return sorted(p for p in found if not any(p != q and p in q for q in found) and not DATE_ONLY.fullmatch(p.strip()))
 
 
 def check_page(path, lang):
