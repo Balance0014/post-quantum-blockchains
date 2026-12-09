@@ -53,10 +53,10 @@ async function goMid(page, u, c) {
 test.describe('The reader\'s place never flashes', () => {
   test.beforeEach(async ({ page }) => { await page.addInitScript(sample); });
 
-  // Known CI environment issue (12-09, not a page fault): on the Firefox CI machine /#chains?stage=5&sort=since_d can show
-  // the top for a frame after the language switch or Back. The page is held hidden until app.js puts the reader back, with a
-  // 3 s safety timer; that slow machine sometimes reaches 3 s first. The timer stays at 3 s on purpose (a blank page for longer
-  // on a slow phone is worse than a glimpse of the top); locally the case passes 20/20 in Firefox, en and zh.
+  // 12-10, a page fault, not the CI machine: on the slower Firefox CI runner the first frame after the language switch showed
+  // the top (y 0, body visible). The rule that holds the page hidden (html.pq-hold body) was only in the full stylesheet, not
+  // in the inline style, and Firefox lays out and paints before that sheet arrives. pq-hold and pq-cv are now in
+  // RUNTIME_CLASSES, so the inline style carries them; tests/test_early_classes.py keeps it so.
   for (const c0 of CASES) {
     test(`/${c0.p}${c0.q || ''}${c0.frac ? ' (half way down)' : ''}${c0.pick ? ' (a chain picked)' : ''}: the language switch, Back and a reload never show the top`, async ({ page, u, lang, browserName }) => {
       const c = { ...c0 };
