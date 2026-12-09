@@ -1,0 +1,45 @@
+"""The daily patrol publishes to main after scripts/main_checks.sh passes, so that script must hold every offline check a
+pull request runs (.github/workflows/data-checks.yml, job "validate"). Before 0.7.4 the patrol ran validate.py only, and the
+density, share-image and archive checks turned main red the next day (12-09). This fails when the two lists differ.
+
+  python3 -B tests/test_main_checks.py
+"""
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def pr_commands():
+    """Each command the "validate" job runs, one per line (git lines left out: the script checks the same with git status)."""
+    y = (ROOT / '.github' / 'workflows' / 'data-checks.yml').read_text(encoding='utf-8')
+    job = y.split('\n  validate:\n', 1)[1].split('\n  links:\n', 1)[0]
+    out = []
+    for line in job.splitlines():
+        s = re.sub(r'^\s*(- )?(run: )?', '', line).strip()
+        if s.startswith(('python3 ', 'for t in ')):
+            out.append(s)
+    return out
+
+
+class SameChecks(unittest.TestCase):
+    def test_every_pr_check_is_in_main_checks(self):
+        script = (ROOT / 'scripts' / 'main_checks.sh').read_text(encoding='utf-8')
+        cmds = pr_commands()
+        self.assertGreater(len(cmds), 15)
+        missing = [c for c in cmds if c not in script and not c.startswith('python3 -B scripts/export.py')]
+        self.assertEqual(missing, [], 'in data-checks.yml but not in scripts/main_checks.sh: ' + '; '.join(missing))
+        # the generated files: export.py is run again and must change none of them
+        self.assertIn("'scripts/export.py'], check=True", script)
+
+    def test_patrol_publishes_only_after_main_checks(self):
+        y = (ROOT / '.github' / 'workflows' / 'patrol.yml').read_text(encoding='utf-8')
+        checks, publish = y.find('bash scripts/main_checks.sh'), y.find('git push -q origin HEAD:main')
+        self.assertGreater(checks, 0, 'patrol.yml does not run scripts/main_checks.sh')
+        self.assertLess(checks, publish, 'patrol.yml must run scripts/main_checks.sh before it pushes to main')
+        self.assertIn("if: steps.valid.outputs.ok == 'true'", y[y.rfind('- name:', 0, publish):publish])
+
+
+if __name__ == '__main__':
+    unittest.main()

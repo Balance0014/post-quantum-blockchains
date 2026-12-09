@@ -6,8 +6,8 @@
    "zh": "主网、Bitcoin Inquisition 29.4 和已合并的 BIP 里都没有抗量子签名。"
   },
   "signal": {
-   "en": "Watch for a post-quantum signature proposal getting a BIP number, or BIP-360 code reaching Bitcoin Inquisition's signet.",
-   "zh": "关注抗量子签名提案获得 BIP 编号，或 BIP-360 的代码进入 Bitcoin Inquisition 的 signet 测试网。"
+   "en": "Watch for BIP drafts and code from the ten developers' upgrade design, and for a post-quantum signature proposal getting a BIP number.",
+   "zh": "关注 十位开发者那套升级设计的 BIP 草案和代码，以及抗量子签名提案获得 BIP 编号。"
   },
   "action": {
    "en": "There is no post-quantum signature to move to yet. The coins exposed first are those whose public key is already on chain: P2PK outputs, reused addresses and Taproot (bc1p) addresses. An address that has never spent keeps its public key hidden until it spends. This is not a forecast of when keys could be broken.",
@@ -34,13 +34,27 @@
    "zh": "币安链主网上没有抗量子选项。为智能合约增加 ML-DSA-44 和 SLH-DSA 验签预编译的 BEP-736 已于 2026-12-03 以草案状态合并；BEP-713 仍是未合并的拉取请求。"
   },
   "signal": {
-   "en": "Watch for BEP-736 being scheduled into a BSC hard fork, and for BEP-713 being merged.",
-   "zh": "关注 BEP-736 是否排进 BSC 硬分叉、BEP-713 是否合并。"
+   "en": "Testnet in 4–8 weeks; BEP-736 in a hard fork; BEP-713 merged.",
+   "zh": "4–8 周后的测试网；BEP-736 排进硬分叉；BEP-713 合并。"
   },
   "action": {
    "en": "There is no post-quantum step to take now; no post-quantum feature is on BSC testnet or mainnet.",
    "zh": "目前没有需要采取的抗量子步骤；BSC 的测试网和主网上都没有抗量子功能。"
-  }
+  },
+  "signal_items": [
+   {
+    "en": "Testnet in 4–8 weeks, around January 2027 (blog, 3 Dec 2026; no mainnet date).",
+    "zh": "BNB Chain 计划 4–8 周后、约 2027 年 1 月上线的测试网（官方博客 2026-12-03；主网日期未公布）。"
+   },
+   {
+    "en": "BEP-736 being scheduled into a BSC hard fork.",
+    "zh": "BEP-736 是否排进 BSC 硬分叉。"
+   },
+   {
+    "en": "BEP-713 being merged.",
+    "zh": "BEP-713 是否合并。"
+   }
+  ]
  },
  "xrp-ledger": {
   "today": {
@@ -244,8 +258,8 @@
    "zh": "Tidecoin 主网每笔转账都用 Falcon-512 签名。"
   },
   "signal": {
-   "en": "Watch for the Tidecoin 1.0.0 final release; release candidate 4 is out, and ML-DSA in the upgrade code is not active.",
-   "zh": "关注 Tidecoin 1.0.0 正式版发布；第四个候选版本已出，升级代码中的 ML-DSA 尚未启用。"
+   "en": "The 1.0.0 final release is out, and ML-DSA in its upgrade code is still not active; watch for an activation.",
+   "zh": "1.0.0 正式版已发布，升级代码里的 ML-DSA 仍未启用；关注是否启用。"
   },
   "action": {
    "en": "Nothing to move: Tidecoin has signed with Falcon-512 since its 2020 genesis, so there are no classical-key coins.",
@@ -412,8 +426,8 @@
    "zh": "协议层没有；第三方、未审计的 skinnyCAT 合约可把 ETC 锁到 leanSPHINCS 密钥下，但不改变阶段。"
   },
   "signal": {
-   "en": "Whether ECIP pull request #557 (ML-DSA precompile) is merged as a Draft ECIP, which would mean stage 2.",
-   "zh": "ECIP 拉取请求 #557（ML-DSA 预编译）是否以草案状态合并，合并即到阶段 2。"
+   "en": "All 3 ECIP proposals are still unmerged; watch whether one is merged.",
+   "zh": "3 份 ECIP 提案都还没合并，看有没有合并。"
   },
   "action": {
    "en": "There is no protocol-level post-quantum step to take now; even the draft precompile would leave ordinary accounts controlled by their existing keys.",
@@ -468,12 +482,12 @@
    "zh": "协议层没有：Cardano 交易签名用的是 Ed25519。"
   },
   "signal": {
-   "en": "CIP-0206 (ML-DSA and SLH-DSA builtins, in Last Check) or CIP-0197 being merged, which would mean stage 2.",
-   "zh": "CIP-0206（ML-DSA 和 SLH-DSA 内置函数，处于 Last Check 阶段）或 CIP-0197 合并，即到阶段 2。"
+   "en": "CIP-0206 running on a public testnet would mean stage 3.",
+   "zh": "CIP-0206 在公开测试网上运行，即到阶段 3。"
   },
   "action": {
-   "en": "There is no post-quantum step to take now; the work so far is research and problem statements, and IOG gives no dates.",
-   "zh": "现在没有需要采取的抗量子步骤；目前的工作还是研究和问题陈述，IOG 没有给出日期。"
+   "en": "There is no post-quantum step to take now: CIP-0206 is merged but has no implementation yet, and IOG gives no dates.",
+   "zh": "现在没有需要采取的抗量子步骤：CIP-0206 已合并但尚无实现，IOG 没有给出日期。"
   }
  },
  "near": {
@@ -576,16 +590,16 @@
  },
  "sui": {
   "today": {
-   "en": "Mainnet has no post-quantum option yet; on testnet, accounts can sign with ML-DSA-65, alone or in a multisig with an Ed25519 key.",
-   "zh": "主网暂无抗量子选项；在测试网上，账户可以用 ML-DSA-65 签名，可单独用，也可与 Ed25519 密钥组成多签。"
+   "en": "Yes, with the official TypeScript SDK or the command line, which can create ML-DSA-65 addresses; wallet support has not been verified.",
+   "zh": "可以：官方 TypeScript SDK 或命令行能创建 ML-DSA-65 地址；钱包是否支持本站未核实。"
   },
   "signal": {
-   "en": "mldsa65_auth being switched on in a mainnet protocol version.",
-   "zh": "主网协议版本打开 mldsa65_auth。"
+   "en": "Wallets adding ML-DSA-65 addresses.",
+   "zh": "钱包支持 ML-DSA-65 地址。"
   },
   "action": {
-   "en": "There is no post-quantum step to take on mainnet now; mainnet SUI stays on classical keys, and ML-DSA-65 addresses work only on testnet.",
-   "zh": "主网上现在没有需要采取的抗量子步骤；主网 SUI 仍用传统密钥，ML-DSA-65 地址只在测试网可用。"
+   "en": "To use it now, create an ML-DSA-65 address with the official SDK or command line and move SUI to it; check that your tools can sign for it first.",
+   "zh": "现在要用，就用官方 SDK 或命令行创建 ML-DSA-65 地址，再把 SUI 转进去；先确认你的工具能为它签名。"
   }
  },
  "hedera": {
@@ -814,16 +828,16 @@
  },
  "pearl": {
   "today": {
-   "en": "A holder cannot create a post-quantum address today; partial wallet support was removed on 2026-10-26 pending a full P2MR wallet.",
-   "zh": "目前持币人无法创建抗量子地址；钱包的部分支持已在 2026-10-26 移除，等待完整的 P2MR 钱包。"
+   "en": "The official wallet does not support it yet (issue #113); a holder signs with their own tools.",
+   "zh": "官方钱包还不支持（议题 #113），持币人要自己用工具签名。"
   },
   "signal": {
-   "en": "Watch for a PIP covering P2MR/XMSS, or a merged post-quantum wallet.",
-   "zh": "关注涵盖 P2MR/XMSS 的 PIP，或合并后的抗量子钱包。"
+   "en": "Watch for the full P2MR wallet tracked in issue #113.",
+   "zh": "关注议题 #113 里完整的 P2MR 钱包。"
   },
   "action": {
-   "en": "There is no post-quantum step to take now; whether OP_CHECKXMSSSIG is active in mainnet consensus was not verified.",
-   "zh": "目前没有可做的抗量子操作；OP_CHECKXMSSSIG 是否已在主网共识中生效，尚未核实。"
+   "en": "Opting in today means moving coins to a P2MR address and signing XMSS spends with your own tools.",
+   "zh": "现在选用，要把币转进 P2MR 地址，并自己用工具签 XMSS 花费。"
   }
  },
  "splendor-quantum": {

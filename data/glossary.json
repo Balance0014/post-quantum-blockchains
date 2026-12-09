@@ -200,8 +200,8 @@
     "zh": "哈希签名"
    },
    "def": {
-    "en": "Signatures whose security rests only on hash functions, such as SLH-DSA and XMSS; usually seen as the most conservative choice.",
-    "zh": "只依赖哈希函数的一类签名，SLH-DSA 和 XMSS 属于这一类，一般被看作最保守的选择。"
+    "en": "Signatures whose security rests only on hash functions, such as SLH-DSA and XMSS.",
+    "zh": "只依赖哈希函数的一类签名，SLH-DSA 和 XMSS 属于这一类。"
    },
    "match": {
     "en": [
@@ -465,8 +465,8 @@
     "zh": "STARK"
    },
    "def": {
-    "en": "A zero-knowledge proof that relies only on hash functions and is generally considered quantum-resistant.",
-    "zh": "一种只依赖哈希函数的零知识证明，一般认为能抵御量子计算机。"
+    "en": "A zero-knowledge proof that relies only on hash functions, with no elliptic curves or pairings.",
+    "zh": "一种只依赖哈希函数、不用椭圆曲线或配对的零知识证明。"
    },
    "match": {
     "en": [

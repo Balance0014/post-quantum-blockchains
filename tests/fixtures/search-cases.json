@@ -1,0 +1,261 @@
+{
+ "_about": "The search acceptance list (改单 0.7.4 搜索, 12-09). go: the chain Enter opens (null: Enter opens nothing). first: the first row. has: rows that must be listed; first_two: the first two rows in any order; absent: rows that must not be listed; both_lines: native and upgrading chains both listed; none: nothing found. Without lang a case runs on English and Chinese pages and must give the same result. tests/test_search.py runs it on PQSearch.find; tests/e2e/search.spec.js runs it in every search box, English and Chinese, phone and desktop.",
+ "cases": [
+  {
+   "q": "BTC",
+   "go": "bitcoin"
+  },
+  {
+   "q": "btc",
+   "go": "bitcoin"
+  },
+  {
+   "q": "Bitcoin",
+   "go": "bitcoin"
+  },
+  {
+   "q": "比特币",
+   "go": "bitcoin"
+  },
+  {
+   "q": "大饼",
+   "go": "bitcoin"
+  },
+  {
+   "q": "bitebi",
+   "go": "bitcoin"
+  },
+  {
+   "q": "Bitcoim",
+   "go": "bitcoin"
+  },
+  {
+   "q": "比特市",
+   "go": "bitcoin"
+  },
+  {
+   "q": "BTD",
+   "go": null,
+   "first": "bitcoin"
+  },
+  {
+   "q": "Bitcoin Cash",
+   "go": "bitcoin-cash"
+  },
+  {
+   "q": "BCH",
+   "go": "bitcoin-cash"
+  },
+  {
+   "q": "BSV",
+   "go": "bitcoin-sv"
+  },
+  {
+   "q": "ETH",
+   "go": "ethereum",
+   "first": "ethereum"
+  },
+  {
+   "q": "Etherium",
+   "go": "ethereum"
+  },
+  {
+   "q": "ETC",
+   "go": "ethereum-classic"
+  },
+  {
+   "q": "以太经典",
+   "go": "ethereum-classic"
+  },
+  {
+   "q": "RAQ",
+   "go": "raqcoin"
+  },
+  {
+   "q": "RA Q",
+   "go": "raqcoin"
+  },
+  {
+   "q": "r a q",
+   "go": "raqcoin"
+  },
+  {
+   "q": "raqcoin",
+   "go": "raqcoin"
+  },
+  {
+   "q": "Sei",
+   "go": "sei"
+  },
+  {
+   "q": "Sei Network",
+   "go": "sei"
+  },
+  {
+   "q": "Sei Netwrok",
+   "go": "sei"
+  },
+  {
+   "q": "Sai",
+   "go": null,
+   "first": "sei"
+  },
+  {
+   "q": "Pi Network",
+   "go": "pi-network"
+  },
+  {
+   "q": "派币",
+   "go": "pi-network"
+  },
+  {
+   "q": "TON",
+   "go": "ton"
+  },
+  {
+   "q": "Toncoin",
+   "go": "ton"
+  },
+  {
+   "q": "GRAM",
+   "go": "ton"
+  },
+  {
+   "q": "AR",
+   "go": "arweave"
+  },
+  {
+   "q": "Arweave",
+   "go": "arweave"
+  },
+  {
+   "q": "Kite",
+   "go": "kite-2",
+   "absent": [
+    "bitcoin"
+   ]
+  },
+  {
+   "q": "Gate Layer",
+   "go": "gate-layer"
+  },
+  {
+   "q": "GateChain",
+   "go": "gate-layer"
+  },
+  {
+   "q": "Gate/Layer",
+   "go": "gate-layer"
+  },
+  {
+   "q": "Gate Layr",
+   "go": "gate-layer"
+  },
+  {
+   "q": "Q-BitX",
+   "go": "q-bitx"
+  },
+  {
+   "q": "QBX",
+   "go": "q-bitx"
+  },
+  {
+   "q": "qbitx",
+   "go": "q-bitx"
+  },
+  {
+   "q": "QTC",
+   "go": null,
+   "has": [
+    "quantus",
+    "qtcchain"
+   ],
+   "first_two": [
+    "quantus",
+    "qtcchain"
+   ]
+  },
+  {
+   "q": "XRP",
+   "go": "xrp-ledger"
+  },
+  {
+   "q": "Ripple",
+   "go": "xrp-ledger"
+  },
+  {
+   "q": "瑞波",
+   "go": "xrp-ledger"
+  },
+  {
+   "q": "BNB",
+   "go": "bnb-chain"
+  },
+  {
+   "q": "BSC",
+   "go": "bnb-chain"
+  },
+  {
+   "q": "Polkadot",
+   "go": "polkadot"
+  },
+  {
+   "q": "波卡",
+   "go": "polkadot"
+  },
+  {
+   "q": "ICP",
+   "go": "internet-computer"
+  },
+  {
+   "q": "互联网计算机",
+   "go": "internet-computer"
+  },
+  {
+   "q": "Solano",
+   "go": "solana"
+  },
+  {
+   "q": "Moneroo",
+   "go": "monero"
+  },
+  {
+   "q": "门罗市",
+   "go": "monero"
+  },
+  {
+   "q": "Cardno",
+   "go": "cardano"
+  },
+  {
+   "q": "Quantum",
+   "go": null,
+   "has": [
+    "quantumcoin",
+    "quantus",
+    "splendor-quantum",
+    "quantaureum",
+    "qrl"
+   ],
+   "both_lines": true
+  },
+  {
+   "q": "xyzxyz",
+   "go": null,
+   "none": true
+  },
+  {
+   "q": "Gb",
+   "go": null,
+   "lang": "en",
+   "absent": [
+    "dogecoin"
+   ]
+  },
+  {
+   "q": "gb",
+   "go": null,
+   "lang": "zh"
+  }
+ ]
+}

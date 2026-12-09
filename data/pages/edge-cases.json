@@ -2,7 +2,7 @@
  "slug": "edge-cases",
  "group": "research",
  "foot": "about",
- "updated": "2026-12-03",
+ "updated": "2026-12-09",
  "nav": {
   "en": "Edge cases",
   "zh": "边界案例"
@@ -49,8 +49,8 @@
   {
    "id": "cardano",
    "h": {
-    "en": "Cardano: what was merged is a problem statement, not a proposal → stage 1",
-    "zh": "Cardano：合并的是问题陈述，不是提案 →阶段 1"
+    "en": "Cardano: the problem statements did not count; the merged CIP-0206 does → stage 2",
+    "zh": "Cardano：问题陈述不算，合并的 CIP-0206 才算 →阶段 2"
    },
    "body": [
     {
@@ -59,8 +59,8 @@
       "zh": "事实："
      },
      "p": {
-      "en": "Cardano's official repository, cardano-foundation/CIPs, has merged two problem statements: CPS-0027 (2026-05-12) and CPS-0030 (2026-08-19). The proposals that would change the protocol are not merged. CIP-0206, which adds ML-DSA and SLH-DSA verification builtins (pull request #1300), is in its last check, and CIP-0197 (#1242) is waiting for its author.",
-      "zh": "Cardano 的提案库 cardano-foundation/CIPs 里，已合并两份「问题陈述」：CPS-0027（2026-05-12）和 CPS-0030（2026-08-19）。带协议改动的提案 CIP-0206（ML-DSA 和 SLH-DSA 验签内置函数，拉取请求 #1300）处于最后审查阶段，CIP-0197（#1242）在等作者修改，都还没合并。"
+      "en": "Cardano's official repository, cardano-foundation/CIPs, merged two problem statements, CPS-0027 (2026-05-12) and CPS-0030 (2026-08-19). On 2026-12-08 it merged CIP-0206, which adds ML-DSA and SLH-DSA verification builtins (pull request #1300). CIP-0206 was written by an outside team, Quantova Inc; its status is Proposed and it lists no implementation yet.",
+      "zh": "Cardano 的提案库 cardano-foundation/CIPs 先合并了两份「问题陈述」：CPS-0027（2026-05-12）和 CPS-0030（2026-08-19）。2026-12-08 又合并了 CIP-0206（ML-DSA 和 SLH-DSA 验签内置函数，拉取请求 #1300），作者是外部团队 Quantova Inc，状态为 Proposed，还没有列出实现。"
      }
     },
     {
@@ -69,8 +69,8 @@
       "zh": "怎么判："
      },
      "p": {
-      "en": "Not everything merged into that repository is a proposal. A problem statement describes a problem and specifies no protocol change, so it does not reach stage 2. Cardano moves to stage 2 once a CIP that changes the protocol, such as CIP-0206 or CIP-0197, is merged.",
-      "zh": "合并进同一个库的，不一定都是提案。问题陈述只描述问题，不提出协议改动，所以不算阶段 2。CIP-0206 或 CIP-0197 这样带协议改动的 CIP 合并后，Cardano 才升到阶段 2。"
+      "en": "A problem statement describes a problem and specifies no protocol change, so the two statements left Cardano at stage 1. CIP-0206 specifies a protocol change and is merged into Cardano's repository, so Cardano is at stage 2; that an outside team wrote it does not change this. Stage 3 needs it running on a public testnet.",
+      "zh": "问题陈述只描述问题、不提协议改动，所以那两份没有让 Cardano 升级。CIP-0206 带协议改动，而且已经合并，所以是阶段 2；作者是外部团队不影响判定。到阶段 3 要等它在公开测试网上运行。"
      }
     }
    ]

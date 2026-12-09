@@ -1,5 +1,13 @@
 // The chain pages, the method page, the data page, the weekly changes page and the 404 page.
 const { test, expect, ORIGIN, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks } = require('./helpers');
+// the X page's filters: on a phone they are in the "Filter" sheet, opened for the pick and closed with "Show N posts"
+async function xPick(page, sel) {
+  const open = page.locator('#fopen');
+  const phone = await open.isVisible();
+  if (phone) await open.click();
+  await page.locator(`.xbar ${sel}`).click();
+  if (phone) await page.locator('#xdone').click();
+}
 
 const clip = (page) => page.evaluate(() => navigator.clipboard.readText());
 
@@ -66,17 +74,25 @@ async function embedLinks(page, request) {
   return urls;
 }
 
+// Tests that visit every chain page go in batches of 15, one test each: all of them in one test took Firefox past the 90 s
+// limit on a slow CI machine (12-09). The ids come from the data file; the first test checks the site lists the same chains.
+const CHAIN_IDS = require('../../data/chains.json').chains.map((c) => c.id);
+const BATCHES = Array.from({ length: Math.ceil(CHAIN_IDS.length / 15) }, (_, i) => CHAIN_IDS.slice(i * 15, i * 15 + 15));
+
 test.describe('Chain pages', () => {
-  test('Every chain page loads, with its answer and a way back', async ({ page, u, request }) => {
+  test('The site lists every chain of the data file (the batches below cover them all)', async ({ request }) => {
     const ids = (await (await request.get('data/chains/index.json')).json()).chains.map((c) => c.id);
     expect(ids.length).toBeGreaterThan(60);
-    for (const id of ids) {
+    expect([...ids].sort()).toEqual([...CHAIN_IDS].sort());
+  });
+  BATCHES.forEach((batch, i) => test(`Every chain page loads, with its answer and a way back (${i + 1}/${BATCHES.length})`, async ({ page, u }) => {
+    for (const id of batch) {
       const r = await page.goto(u(`chains/${id}/`));
       expect(r.status(), id).toBe(200);
       await expect(page.locator('h1'), id).toBeVisible();
       await expect(page.locator('.crumb a'), id).toBeVisible();
     }
-  });
+  }));
 
   // 0.7.4 (12-09): the network row gives the block's own time (UTC) and the day it was checked, never "N min ago";
   // a check more than 36 hours old shows no status at all ("Running" included), on every chain page alike
@@ -168,8 +184,11 @@ test.describe('Chain pages', () => {
     await expect(page.locator('.dhead h1 .nteam')).toHaveCount(1);
     await expect(page.locator('.xtalk.xnone')).toContainText(c.no_team_note[lang]);
     await expect(page.locator('.xtalk li')).toHaveCount(0);
-    // the 7-day community count stays in the data but is not shown: a lone count says nothing about progress
-    await expect(page.locator('.xtalk.xnone .note-small')).toHaveCount(0);
+    // 0.7.3 改单 O9 (12-03, replaces the 12-02 choice to hide it): the 7-day community count shows as one line, counted
+    // only; no post is listed
+    const n = c.x_community_7d;
+    if (n) await expect(page.locator('.xtalk.xnone .note-small')).toContainText(new RegExp(`\\b${n}\\b`));
+    else await expect(page.locator('.xtalk.xnone .note-small')).toHaveCount(0);
   });
 
   test('"X discussion" shows the three newest posts, and "Show more" opens and closes the rest', async ({ page, u, request }) => {
@@ -241,8 +260,23 @@ test.describe('Method page', () => {
     await expect(page.locator('#xtalk')).toBeAttached();
   });
 
+  // 欠账总表 §6.3 (12-09): each section reads as one line with its detail folded; a link to an anchor inside a fold opens it
+  test('Each section leads with one line; a link into a fold opens it', async ({ page, u }) => {
+    const folds = page.locator('.how details.m-more');
+    expect(await folds.count()).toBeGreaterThan(10);
+    expect(await page.locator('.how details.m-more[open]').count()).toBe(0);
+    for (const id of ['rules', 'stage-evidence', 'categories', 'updates']) await expect(page.locator(`#${id} + p.m-tl`)).toBeVisible();
+    await expect(page.locator('#stages ~ .scalebox').first()).toBeVisible();
+    await page.goto(u('method/#rule-3'));
+    await expect(page.locator('#rule-3')).toBeVisible();
+  });
+
   test('The left-out list opens and closes', async ({ page }) => {
     const d = page.locator('details.left');
+    // 欠账总表 §6.3: the list sits in the folded detail of "Coverage"; that fold opens first
+    const outer = page.locator('details.m-more', { has: d });
+    await outer.locator('> summary').click();
+    await expect(outer).toHaveAttribute('open', '');
     await d.locator('summary').scrollIntoViewIfNeeded();
     await d.locator('summary').click();
     await expect(d).toHaveAttribute('open', '');
@@ -375,26 +409,27 @@ test.describe('Discussion on X', () => {
     expect(links.length).toBe(w.every.length);
     for (const h of links) expect(h).toMatch(/^https:\/\/(x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+/);
     expect(await page.locator('#xlist a[href*="/chains/"]').count(), 'each post links its chain').toBe(w.every.length);
-    // one heading per month with posts; months are a filter (one menu, newest first, "2026-12 (15)"), not a tiled row
+    // one heading per month with posts; months are a row of options like the home filters (改单 0.7.4 手机电脑 8), newest
+    // first, each with its count; on a phone the rows are in the "Filter" sheet
     const months = [...new Set(w.every.map((t) => t.date.slice(0, 7)))];
     await expect(page.locator('#xlist .xmon')).toHaveCount(months.length);
-    await expect(page.locator('.xjump, .xbar a[href^="#x-"]')).toHaveCount(0);
+    await expect(page.locator('.xjump, .xbar a[href^="#x-"], .xbar select')).toHaveCount(0);
     if (months.length > 1) {
-      const sel = page.locator('.xbar select#xm');
-      await expect(sel.locator('option')).toHaveCount(months.length + 1);
-      const vals = await sel.locator('option').evaluateAll((os) => os.map((o) => o.value).slice(1));
+      const opts = page.locator('.xbar [data-xm]');
+      await expect(opts).toHaveCount(months.length + 1);
+      const vals = await opts.evaluateAll((os) => os.map((o) => o.dataset.xm).slice(1));
       expect(vals, 'newest first').toEqual([...months].sort().reverse());
       const m = months[months.length - 1], k = w.every.filter((t) => t.date.startsWith(m)).length;
-      await expect(sel.locator(`option[value="${m}"]`)).toHaveText(new RegExp(`^${m}\\s?[(（]${k}[)）]$`));
-      await sel.selectOption(m);
+      await expect(page.locator(`.xbar [data-xm="${m}"] .n`)).toHaveText(String(k));
+      await xPick(page, `[data-xm="${m}"]`);
       await expect(page).toHaveURL(new RegExp(`#m-${m}$`));
       await expect(page.locator('#xlist .xmon:visible')).toHaveCount(1);
       await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(k);
       // the address opens the same view
       await page.goto(u(`x/#m-${m}`));
       await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(k);
-      await expect(sel).toHaveValue(m);
-      await sel.selectOption('');
+      await expect(page.locator(`.xbar [data-xm="${m}"]`)).toHaveAttribute('aria-pressed', 'true');
+      await xPick(page, '[data-xm=""]');
       await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(Math.min(LIM, w.every.length));
     }
     const btns = page.locator('.xbar [data-xt]');
@@ -402,12 +437,12 @@ test.describe('Discussion on X', () => {
     expect(n).toBeGreaterThan(2);
     for (let i = 1; i < n; i++) {
       const b = btns.nth(i), type = await b.getAttribute('data-xt'), want = w.every.filter((t) => t.type === type).length;
-      await b.click();
+      await xPick(page, `[data-xt="${type}"]`);
       await expect(b).toHaveAttribute('aria-pressed', 'true');
       await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(Math.min(LIM, want));
       await expect(page.locator('#xcount')).toContainText(String(want));
     }
-    await btns.first().click();
+    await xPick(page, '[data-xt=""]');
     await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(Math.min(LIM, w.every.length));
     // "Show more (N)" opens the rest
     if (w.every.length > LIM) {
@@ -418,7 +453,7 @@ test.describe('Discussion on X', () => {
     }
   });
 
-  test('X page: three figures, the role chips in one row, and a chain menu that works with the type filter', async ({ page, u, request, phone }) => {
+  test('X page: three figures, the role chips in one row, and a chain filter that works with the type filter', async ({ page, u, request, phone }) => {
     const w = await xWindow(request);
     await page.goto(u('x/'));
     await expect(page.locator('.xks .xk')).toHaveCount(3);
@@ -429,12 +464,13 @@ test.describe('Discussion on X', () => {
     // the chain with the most posts, then one of its types
     const by = {}; for (const t of w.every) by[t.chain] = (by[t.chain] || 0) + 1;
     const [id, n] = Object.entries(by).sort((a, b) => b[1] - a[1])[0];
-    await page.locator('select#xc').selectOption(id);
+    await xPick(page, `[data-xc="${id}"]`); // past "+N more" or not, the chain with the most posts is among the first options
+    await expect(page.locator(`.xbar [data-xc]`).nth(1)).toHaveAttribute('data-xc', id);
     await expect(page.locator('#xcount')).toContainText(String(n));
     await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(Math.min(LIM, n));
     expect(await page.locator('#xlist li[data-t]:visible').evaluateAll((ls) => ls.every((l) => l.dataset.c === ls[0].dataset.c))).toBe(true);
     const type = w.every.find((t) => t.chain === id).type, k = w.every.filter((t) => t.chain === id && t.type === type).length;
-    await page.locator(`.xbar [data-xt="${type}"]`).click();
+    await xPick(page, `[data-xt="${type}"]`);
     await expect(page.locator('#xcount')).toContainText(String(k));
     await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(Math.min(LIM, k));
   });
@@ -490,13 +526,31 @@ test.describe('Changes: a patrol issue on the same day as a corrections issue', 
 });
 
 test.describe('Reference pages (built once their data file is in data/)', () => {
-  test('Signature designers (F5): each standard lists four names, then Show all opens the rest; every other submission starts folded', async ({ page, u, request }) => {
+  test('Signature standards (§6.2): each standard leads with its NIST status and the chains using it; its designers sit in a fold; every other submission starts folded', async ({ page, u, request }) => {
     test.skip((await request.get(u('designers/'))).status() !== 200, 'designers page not built');
     await page.goto(u('designers/'));
-    for (const card of await page.locator('.dz-card').all()) {
-      const n = await card.locator('.authors li:not(.more-n)').count();
-      await expect(card.locator('.authors li:not(.more-n):visible')).toHaveCount(Math.min(n, 4));
-      if (n > 4) { await card.locator('[data-fold]').click(); await expect(card.locator('.authors li:not(.more-n):visible')).toHaveCount(n); }
+    // the standards come before the designer lookup
+    const top = async (sel) => (await page.locator(sel).first().boundingBox()).y;
+    expect(await top('.dz-std')).toBeLessThan(await top('#dzq'));
+    // FIPS 204 and 205 final on 13 Aug 2024, FIPS 206 in development, SP 800-208 final on 29 Oct 2020 (NIST's pages)
+    const card = (id) => page.locator(`#a-${id}`);
+    for (const id of ['crystals-dilithium', 'sphincs-plus']) {
+      await expect(card(id).locator('.dz-h')).toContainText(/Final standard|正式标准/);
+      await expect(card(id).locator('.dz-st')).toContainText(/August 13, 2024|2024 年 8 月 13 日|2024-08-13/); // the date in NIST's note
+    }
+    await expect(card('falcon').locator('.dz-h')).toContainText(/In development|制定中/);
+    await expect(card('falcon').locator('.reach')).toContainText(/no draft yet|尚无草案/);
+    await expect(card('sp800-208').locator('.dz-h')).toContainText(/Final standard|正式标准/);
+    await expect(card('sp800-208').locator('.reach')).toContainText(/2020-10-29|29 Oct 2020|2020 年 10 月 29 日/);
+    const data = await (await request.get('data/chains.json')).json();
+    const xmss = data.chains.filter((c) => (c.algo_chips || []).includes('xmss')).map((c) => c.id);
+    for (const id of xmss) await expect(page.locator(`#a-sp800-208 .dz-use a[href$="chains/${id}/"]`)).toHaveCount(1);
+    for (const card of await page.locator('.dz-card:has(.dz-who)').all()) {
+      const n = await card.locator('.authors li').count();
+      expect(n).toBeGreaterThan(0);
+      await expect(card.locator('.authors li:visible')).toHaveCount(0);
+      await card.locator('.dz-who summary').click();
+      await expect(card.locator('.authors li:visible')).toHaveCount(n);
     }
     await expect(page.locator('details.dz-g[open]')).toHaveCount(0);
     expect(await page.locator('.dz-std').innerText()).not.toContain('404');
@@ -520,9 +574,9 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     await page.goto(u('designers/'));
     const use = page.locator('#a-crystals-dilithium .dz-use');
     await expect(use.locator('a').first()).toHaveAttribute('href', /chains\/[a-z0-9-]+\/$/);
-    await expect(page.locator('.dz-card .dz-use')).toHaveCount(3);
-    // affiliations show under the names (the first card's first one is behind Show all since F5)
-    await page.locator('#a-crystals-dilithium [data-fold]').click();
+    await expect(page.locator('.dz-card .dz-use')).toHaveCount(4);
+    // affiliations show under the names, once the designers' fold is open (§6.2)
+    await page.locator('#a-crystals-dilithium .dz-who summary').click();
     await expect(page.locator('#a-crystals-dilithium .authors .org').first()).toBeVisible();
   });
 
@@ -665,7 +719,7 @@ test.describe('Chain page top card says each thing once', () => {
       await expect(page.locator('.answer > .sc-mark')).toHaveText(/balance0014\.github\.io\/post-quantum-blockchains.*@balance0014/);
       const claim = (await page.locator('.answer .claim').innerText()).trim();
       const stage = Number(await page.locator('.answer').evaluate((el) => [...el.classList].find((k) => /^s\d$/.test(k)).slice(1)));
-      /* stages 3 to 5: the sentence is the stage, with "(stage N of 5)"; it is one sentence and never names the stage twice */
+      /* stages 3 to 5: the sentence is the stage, with "(stage N on the 0–5 scale)"; it is one sentence and never names the stage twice */
       if (stage >= 3) expect(claim.split(/[.。](?=\s|$)/).filter((x) => x.trim()).length, claim).toBe(1);
       const facts = await page.locator('.answer .facts').innerText();
       expect(facts, 'top card algorithm row is short').not.toMatch(/NIST round 3|第三轮/);
@@ -734,6 +788,32 @@ test.describe('Sharing and citing', () => {
     await page.locator('#vf-q').fill(id);
     await page.locator('#vf-f button[type=submit]').click();
     await expect(page).toHaveURL(/\/v\/[\d.]+\/#bitcoin$/);
+  });
+
+  test('Every page has a link preview image that exists (a chain without an archived card falls back to the site card)', async ({ page, u, request }) => {
+    for (const p of ['', 'chains/bitcoin/', 'chains/raqcoin/', 'chains/cardano/', 'designers/', 'attention/', 'questions/', 'changes/', 'method/']) {
+      await page.goto(u(p));
+      for (const sel of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
+        const img = await page.locator(sel).getAttribute('content');
+        expect(img, `${p} ${sel}`).toMatch(/\.png$/);
+        expect((await request.get(local(img))).status(), `${p} ${sel} ${img}`).toBe(200);
+      }
+    }
+  });
+
+  test('A source with a web-archive copy shows "Archived" with the snapshot date on hover; x.com sources never do', async ({ page, u, request }) => {
+    const arc = (await (await request.get('data/source-archive.json')).json()).snapshots;
+    const chains = (await (await request.get('data/chains.json')).json()).chains;
+    const c = chains.find((x) => (x.milestones || []).some((m) => arc[m.source_url]));
+    test.skip(!c, 'no snapshot recorded yet');
+    await page.goto(u(`chains/${c.id}/`));
+    const fold = page.locator('#d-prog [data-fold][aria-expanded="false"]'); if (await fold.count()) await fold.first().click();
+    const a = page.locator('#d-prog a.arc').first();
+    await expect(a).toHaveText(/^(Archived|存档) ↗$/);
+    await expect(a).toHaveAttribute('href', /^https:\/\/web\.archive\.org\/web\/\d{14}\//);
+    await expect(a).toHaveAttribute('title', /\d{4}-\d\d-\d\d|\d{1,2} [A-Z][a-z]{2} \d{4}/);
+    await expect(a).toHaveAttribute('aria-label', /\d{4}-\d\d-\d\d|\d{1,2} [A-Z][a-z]{2} \d{4}/);
+    expect(Object.keys(arc).filter((x) => /^https?:\/\/([a-z0-9-]+\.)*(x|twitter)\.com\//.test(x))).toEqual([]);
   });
 
   test('A chart ID opens the original in its version\'s archive; an unknown ID says so', async ({ page, u }) => {
@@ -812,7 +892,7 @@ test.describe('Side-by-side blocks', () => {
      neighbour, or the shorter one sits on a large empty area. Each block is measured at its natural height (not
      stretched to the row). Fails when, in one row, the taller is more than 1.5 times and more than 200 px taller than
      the shorter. A sidebar (the contents list beside a long page) is meant to be short and is left out. */
-  const PAGES = ['', 'milestones/', 'attention/', 'x/', 'method/', 'data/', 'about/', 'official/', 'designers/', 'verify/', 'changes/', 'chains/bitcoin/', 'chains/quantus/', 'chains/raqcoin/'];
+  const PAGES = ['', 'questions/', 'milestones/', 'attention/', 'x/', 'method/', 'data/', 'about/', 'official/', 'designers/', 'verify/', 'changes/', 'chains/bitcoin/', 'chains/quantus/', 'chains/raqcoin/'];
   for (const p of PAGES) {
     test(`/${p}: blocks in one row are of similar height`, async ({ page, u, isMobile }) => {
       test.skip(isMobile, 'phones stack every block in one column');
@@ -909,7 +989,7 @@ test.describe('Chain timelines', () => {
 
 // Rule H: one date style a page; one "Last checked" on a chain page
 test.describe('Dates', () => {
-  const PAGES = ['', 'chains/bitcoin/', 'chains/raqcoin/', 'chains/cardano/', 'method/', 'official/', 'designers/', 'x/', 'edge-cases/', 'use/', 'attention/', 'milestones/', 'changes/', 'about/'];
+  const PAGES = ['', 'questions/', 'chains/bitcoin/', 'chains/raqcoin/', 'chains/cardano/', 'method/', 'official/', 'designers/', 'x/', 'edge-cases/', 'use/', 'attention/', 'milestones/', 'changes/', 'about/'];
   test('English pages write days as "27 Nov 2026"; Chinese pages as 2026-11-27, never as 年月日', async ({ page, u, lang }) => {
     for (const p of PAGES) {
       const r = await page.goto(u(p));
@@ -920,10 +1000,29 @@ test.describe('Dates', () => {
       expect(text.match(re), `${p || 'home'}: ${(text.match(new RegExp(`.{0,40}${re.source}.{0,20}`)) || [''])[0]}`).toBeNull();
     }
   });
+  // 0.7.4 §6.6 (12-09): next to the check date, the next monthly re-check: the first Monday of a month after it, or
+  // "under way this month" once that Monday has passed
+  test('A chain page shows its next re-check: a first Monday after the check date, or under way', async ({ page, u, lang }) => {
+    for (const id of ['bitcoin', 'raqcoin']) {
+      await page.goto(u(`chains/${id}/`));
+      const c = await page.evaluate((id) => window.PQ.chain || (window.PQ.chains || []).find((x) => x.id === id), id);
+      const meta = await page.locator('.dhead .meta').innerText();
+      const m = meta.match(lang === 'zh' ? /下次复核\s*(\d{4}-\d{2}-\d{2}|本月进行中)/ : /Next re-check\s*(\d{1,2} \w{3} \d{4}|under way this month)/);
+      expect(m, `${id}: ${meta}`).not.toBeNull();
+      if (/\d{4}/.test(m[1])) {
+        const d = new Date(m[1] + (lang === 'zh' ? 'T00:00:00Z' : ' UTC'));
+        expect(d.getUTCDay(), 'a Monday').toBe(1);
+        expect(d.getUTCDate(), 'in the first week').toBeLessThanOrEqual(7);
+        if (c && c.reviewed) expect(d.toISOString().slice(0, 10) > c.reviewed).toBe(true);
+      }
+    }
+  });
+
   test('A chain page shows one "Data checked", whose ⓘ lists each part\'s own date', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));
     await expect(page.locator('main')).not.toContainText(/Network data checked|网络数据核对于|Sources checked|出处核对于/);
-    await expect(page.locator('.dhead .meta').getByText(/^(Data checked|数据核对)$/)).toHaveCount(1);
+    // on the day a chain is corrected the one label reads "Checked and corrected on" (same date, said once; 0.7.4 B)
+    await expect(page.locator('.dhead .meta').getByText(/^(Data checked|数据核对|Checked and corrected on|数据核对并更正于)$/)).toHaveCount(1);
   });
   // 12-03 (boss, review 11): every date on a chain page is named for what it is (data checked, corrected, X post checked, site
   // check, supply data checked), and one name never carries two different dates on the same page
@@ -1000,7 +1099,7 @@ test.describe('Accessibility', () => {
 // text may not appear twice. Per-item labels are not running text: table cells, list-row headers, source and date lines
 // (small print), the posts in an X list, chart captions, navigation, footer and the disclaimer.
 test.describe('Each thing said once', () => {
-  const PAGES = ['', 'method/', 'about/', 'edge-cases/', 'official/', 'designers/', 'milestones/', 'attention/', 'x/', 'use/', 'changes/', 'data/'];
+  const PAGES = ['', 'questions/', 'method/', 'about/', 'edge-cases/', 'official/', 'designers/', 'milestones/', 'attention/', 'x/', 'use/', 'changes/', 'data/'];
   const repeated = (main) => {
     /* per-item fields: a designer card's NIST status and names, a flagged week's reason on the attention page */
     const SKIP = 'table, summary, .note-small, small, figure, figcaption, .xl, nav, footer, [hidden], .disclaimer, button, .chip, .ttag, .l2, .of-meta, .kv .k, .dz-st, .dz-names, .att-ev';
@@ -1025,17 +1124,16 @@ test.describe('Each thing said once', () => {
       expect(await page.locator('main').evaluate(repeated), p || 'home').toEqual([]);
     }
   });
-  test('Running text on every chain page has no sentence twice', async ({ page, u, request, phone }) => {
+  BATCHES.forEach((batch, i) => test(`Running text on every chain page has no sentence twice (${i + 1}/${BATCHES.length})`, async ({ page, u, phone }) => {
     test.skip(phone, 'the text is the same at every width');
-    const ids = (await (await request.get('data/chains/index.json')).json()).chains.map((c) => c.id);
     const bad = [];
-    for (const id of ids) {
+    for (const id of batch) {
       await page.goto(u(`chains/${id}/`));
       const r = await page.locator('main').evaluate(repeated);
       if (r.length) bad.push(`${id}: ${r.join(' | ')}`);
     }
     expect(bad).toEqual([]);
-  });
+  }));
   // 12-03: a Chinese date followed by a time kept its space ("2025-11-28 00:00 UTC", never "2025-11-2800:00")
   test('A date followed by a time keeps the space between them', async ({ page, u, lang }) => {
     await page.goto(u('chains/neptune-privacy/'));

@@ -37,6 +37,26 @@ SKIP_TAGS = {'script', 'style', 'svg', 'noscript', 'template', 'table', 'nav', '
 SKIP_CLASS = {'sr', 'chips', 'chip', 'term', 'toc', 'kpis', 'embed', 'snip', 'fig-b', 'fig-f', 'acts', 'cite', 'dli'}
 WM_CLASS = {'crd', 'wm', 'svg-wm'}  # the credit/watermark line under a figure or card: left out of the phrase check
 MIN_PHRASE = {'zh': 10, 'en': 30}
+# A timeline row's fixed status line, "Status: <status> · Source ↗" (app.js tlItem), is the same template on every row, so
+# two unmerged proposals are not "one fact written twice". Such a block, whole, is left out of the phrase and sentence
+# checks (0.7.4, 12-09): only this exact prefix and suffix, with a short status between them and no other separator.
+TEMPLATE_ROWS = {'en': ('Status: ', ' · Source ↗'), 'zh': ('状态：', ' · 出处 ↗')}
+
+
+# An X post's fixed check line, "Post ↗ · this post checked <date>" (app.js), is the same template under every post: the
+# same check day under two posts is not a fact written twice. Only this exact prefix followed by a date in the page's own
+# format (zh 2026-12-09, en 9 Dec 2026), nothing else (0.7.4, 12-09).
+POST_CHECKED = {'en': 'Post ↗ · this post checked ', 'zh': '原帖 ↗ · 本帖核对 '}
+POST_DATE = {'en': re.compile(r'\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}'), 'zh': re.compile(r'\d{4}-\d{2}-\d{2}')}
+
+
+def is_template_row(text, lang):
+    pre, suf = TEMPLATE_ROWS[lang]
+    mid = text[len(pre):-len(suf)] if text.startswith(pre) and text.endswith(suf) else None
+    if mid is not None and 0 < len(mid) <= 40 and ' · ' not in mid:
+        return True
+    pre = POST_CHECKED[lang]
+    return text.startswith(pre) and bool(POST_DATE[lang].fullmatch(text[len(pre):]))
 VOID = {'br', 'img', 'input', 'meta', 'link', 'hr', 'source', 'wbr', 'col', 'area', 'base', 'track'}
 
 
@@ -92,6 +112,12 @@ def sentences(text, lang):
     return [p.strip() for p in parts if p and p.strip()]
 
 
+# 0.7.4 (12-09): the daily patrol writes today's date as the network date, so a page whose review date is also today
+# repeats a bare date and turned main red overnight. A repeated phrase that is, whole, only a date (YYYY-MM-DD) or a
+# piece cut from the front of one ("2026-12-0") is not counted; numbers in general and sentences with a date still are.
+DATE_ONLY = re.compile(r'\d{4}-\d{2}-\d{0,2}')
+
+
 def repeated_phrases(blocks, n):
     """Phrases of n or more characters that appear in two or more different blocks of the page (the same fact written
     in several places). Each phrase is grown to its longest shared form, and a phrase inside a longer one is not counted."""
@@ -113,16 +139,16 @@ def repeated_phrases(blocks, n):
                 k = e + n
             else:
                 k += 1
-    return sorted(p for p in found if not any(p != q and p in q for q in found))
+    return sorted(p for p in found if not any(p != q and p in q for q in found) and not DATE_ONLY.fullmatch(p.strip()))
 
 
 def check_page(path, lang):
     p = Page()
     p.feed(path.read_text(encoding='utf-8', errors='ignore'))
     p.flush()
-    blocks = [t for _, t, _ in p.out]
+    blocks = [t for _, t, _ in p.out if not is_template_row(t, lang)]
     explain = [t for tag, t, _ in p.out if tag in EXPLAIN]
-    phrases = repeated_phrases([t for _, t, wm in p.out if not wm], MIN_PHRASE[lang])
+    phrases = repeated_phrases([t for _, t, wm in p.out if not wm and not is_template_row(t, lang)], MIN_PHRASE[lang])
     sents = collections.Counter(s for t in blocks for s in sentences(t, lang) if len(s) >= MIN_REPEAT)
     repeated = [(s, n) for s, n in sents.items() if n > 1]
     long = sorted((t for t in explain if len(t) > LIMIT[lang]), key=len, reverse=True)

@@ -1,0 +1,103 @@
+name: 申请收录（中文）
+description: 把一个项目加进抗量子区块链进度表。每条说法都要附公开的一手出处。
+title: "Project: "
+labels: ["project submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢提交。提交后会马上收到一条自动回复（检查链接、查重），维护者 2 天内回复，一般 3 天内给出审核结果。每条说法都会先对照出处核实再收录，条目上会写明核对日期。收录免费，不收钱。收录标准见[这里](https://github.com/Balance0014/post-quantum-blockchains#submit-a-project)。中英文都可以填。
+  - type: input
+    id: name
+    attributes:
+      label: 项目名称和代码
+      placeholder: "Example Chain (EXC)"
+    validations:
+      required: true
+  - type: input
+    id: links
+    attributes:
+      label: 官网和代码仓库
+      placeholder: "https://… · https://github.com/…"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 这是什么？
+      description: 必选。默认不选任何一项，由你自己选。
+      options:
+        - 一层公链
+        - 二层或 rollup
+        - 侧链、应用链或其他网络
+        - 钱包
+        - 代码库或 SDK
+        - 标准、提案或研究
+        - 其他
+    validations:
+      required: false
+  - type: dropdown
+    id: status
+    attributes:
+      label: 抗量子功能部署到哪一步
+      description: 必选。默认不选任何一项，由你自己选。
+      options:
+        - 主网默认启用
+        - 主网可选（用户自己选的账户、锁定脚本等）
+        - 测试网或开发网
+        - 演示或原型
+        - 计划中或提案中
+    validations:
+      required: false
+  - type: input
+    id: scheme
+    attributes:
+      label: 算法和参数
+      description: 用在哪里（交易签名、密钥交换、证明）。还没选定算法的提案或标准，写「暂无」。
+      placeholder: "ML-DSA-65，用于交易签名"
+    validations:
+      required: false
+  - type: textarea
+    id: facts
+    attributes:
+      label: 已经部署了什么？
+      description: 网络、共识、里程碑和日期，以及抗量子算法保护的是什么。
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: 一手出处
+      description: 发布说明、规范、治理记录，或钉到某次提交的代码。一行一个链接，每个链接写明它支持哪条说法。
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: 局限和仍依赖传统密码的部分
+      description: 还在用传统密码的部分（旧账户、共识密钥、跨链桥、回退方案），或这个功能的使用条件。
+    validations:
+      required: true
+  - type: dropdown
+    id: affiliation
+    attributes:
+      label: 你和这个项目的关系
+      description: 可多选。
+      multiple: true
+      options:
+        - 我为这个项目工作
+        - 我持有它的代币或有其他经济利益
+        - 没有关系
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 提交前请确认
+      options:
+        - label: 上面每条说法都链到公开出处，而不只是公告或媒体报道。
+          required: true
+        - label: 我没有填写助记词、私钥、内部基础设施细节或个人联系方式。
+          required: true
+        - label: 我写的内容可以按本仓库的许可（CC BY 4.0，见 LICENSE）公开。
+          required: true

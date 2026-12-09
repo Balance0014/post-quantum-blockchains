@@ -122,24 +122,27 @@ test.describe('Chains table: sorting', () => {
 });
 
 test.describe('Chains table: filters', () => {
-  test('Every filter option alone and with one other: chip counts, the shown count and the rows agree with the data', async ({ page, u }) => {
+  test('Every filter option alone and with one other: chip counts, the shown count and the rows agree with the data', async ({ page, u, browserName }) => {
     test.setTimeout(240_000);
     await go(page, u);
     if (await page.locator('#fopen').isVisible()) await page.locator('#fopen').click(); // phones: the filters open in a sheet
     await page.locator('#fsheet details.moref').evaluate((d) => { d.open = true; });
     const chips = await page.locator('#fsheet .fbtn[data-k]').evaluateAll((b) => b.filter((x) => x.dataset.v !== '').map((x) => [x.dataset.k, x.dataset.v]));
     expect(chips.length).toBeGreaterThan(20);
+    // the time grows with the options (more chains bring more of them); a filter click itself takes about 10 ms in every engine,
+    // the rest is the test driving the browser, slowest in WebKit on the CI machine (欠账总表 §5.3: 4.1 min against 4 min)
+    test.setTimeout(60_000 + chips.length * (browserName === 'webkit' ? 8_000 : 4_000));
     const bad = [];
     const chip = (k, v) => page.locator(`#fsheet .fbtn[data-k="${k}"][data-v="${v}"]`);
     for (const [k, v] of chips) {
       const n = +(await chip(k, v).locator('.n').textContent());
-      if (await chip(k, v).isDisabled()) { if (n !== 0) bad.push(`${k}=${v} disabled with ${n}`); continue; }
+      if (await chip(k, v).getAttribute('aria-disabled') === 'true') { if (n !== 0) bad.push(`${k}=${v} greyed with ${n}`); continue; }
       await chip(k, v).click();
       if (await shown(page) !== n) bad.push(`${k}=${v}: chip says ${n}, table shows ${await shown(page)}`);
       if (PRED[k]) { const want = await matchIds(page, { [k]: v }); if (want.length !== n) bad.push(`${k}=${v}: data has ${want.length}, chip says ${n}`); }
       if (k === 'stage' && RAW.filter((c) => c.stage === +v).length !== n) bad.push(`stage=${v}: data/chains.json has ${RAW.filter((c) => c.stage === +v).length}, chip says ${n}`);
       // one other filter: the first option of another group that still has chains
-      const other = await page.locator(`#fsheet .fbtn[data-k]:not([data-k="${k}"]):not([data-v=""]):not([disabled])`).evaluateAll((b) => b.map((x) => [x.dataset.k, x.dataset.v, +x.querySelector('.n').textContent]).find((x) => x[2] > 0));
+      const other = await page.locator(`#fsheet .fbtn[data-k]:not([data-k="${k}"]):not([data-v=""]):not([aria-disabled="true"])`).evaluateAll((b) => b.map((x) => [x.dataset.k, x.dataset.v, +x.querySelector('.n').textContent]).find((x) => x[2] > 0));
       if (other) {
         await chip(other[0], other[1]).click();
         if (await shown(page) !== other[2]) bad.push(`${k}=${v} + ${other[0]}=${other[1]}: chip said ${other[2]}, table shows ${await shown(page)}`);
@@ -162,6 +165,53 @@ test.describe('Chains table: filters', () => {
     expect(bad).toEqual([]);
   });
 
+  // 欠账总表 §6.8: the charts below the table follow its filters (PoW, say), say so above them, and come back with one tap
+  test('The charts follow the filters: PoW leaves only PoW chains in every chart, and "Show all chains" brings them back', async ({ page, u }) => {
+    await go(page, u);
+    const stackN = () => page.locator('#chartsb .stack button[data-stage]').evaluateAll((bs) => bs.reduce((a, b) => a + (+getComputedStyle(b).getPropertyValue('--n') || 0), 0));
+    const all = await stackN();
+    await expect(page.locator('#chf')).toBeHidden();
+    if (await page.locator('#fopen').isVisible()) await page.locator('#fopen').click();
+    await page.locator('#fsheet .fbtn[data-k="cons"][data-v="PoW"]').click();
+    if (await page.locator('.fs-done').isVisible()) await page.locator('.fs-done').click();
+    await expect(page.locator('#chf')).toBeVisible();
+    await expect(page.locator('#chf')).toContainText(String(await shown(page)));
+    const n = await stackN();
+    expect(n, 'the stage chart counts only PoW chains').toBeLessThan(all);
+    // the redrawn year chart draws its bars (no entrance animation left waiting)
+    const fy = page.locator('#fig-years');
+    const fold = fy.locator('.mf-b');
+    if (await fold.isVisible() && await fold.getAttribute('aria-expanded') !== 'true') await fold.click(); // folded on a phone
+    const bars = page.locator('#fig-years .mbars i');
+    if (await bars.count()) await expect.poll(() => bars.first().evaluate((i) => i.getBoundingClientRect().height)).toBeGreaterThan(0);
+    expect(n).toBeGreaterThan(0);
+    // the same count from the page's data: ranked chains that need upgrading and pass the filter
+    const want = await page.evaluate(() => window.PQ.chains.filter((c) => c.rank != null && c.category === 'needs_upgrade').map((c) => c.id));
+    await allRows(page);
+    const rows = await page.locator('#tbody tr.row[data-id]').evaluateAll((rs) => rs.map((r) => r.dataset.id));
+    expect(n).toBe(want.filter((id) => rows.includes(id)).length);
+    await page.locator('#chf [data-clear]').click();
+    await expect(page.locator('#chf')).toBeHidden();
+    expect(await stackN()).toBe(all);
+  });
+
+  // 欠账总表 §6.8: an option with no chain is greyed but still answers a tap: the table stays as it is and a note says why
+  test('An option with no chain says so when tapped, and changes nothing', async ({ page, u, lang }) => {
+    await go(page, u);
+    if (await page.locator('#fopen').isVisible()) { await page.locator('#fopen').click(); await expect(page.locator('#fsheet')).toHaveClass(/open/); await page.waitForTimeout(400); } // the sheet slides in
+    await page.locator('#fsheet details.moref').evaluate((d) => { d.open = true; });
+    const z = page.locator('#fsheet .fbtn[aria-disabled="true"]').first();
+    test.skip(!(await z.count()), 'every option has chains today');
+    await expect(z.locator('.n')).toHaveText('0');
+    await z.evaluate((b) => b.scrollIntoView({ block: 'center' }));
+    await page.waitForTimeout(400); // a scroll closes any note, so let it end before the tap
+    await z.click({ force: true }); // Playwright waits on aria-disabled; a reader can tap it
+    await expect(page.locator('#pop')).toBeVisible();
+    await expect(page.locator('#pop')).toContainText(lang === 'zh' ? '目前没有链属于这一项' : 'No chain is in this group yet');
+    expect(await shown(page)).toBe(TOTAL);
+    await expect(z).toHaveAttribute('aria-pressed', 'false');
+  });
+
   // 12-03: consensus is a row of options like Category and Stage — All, the common kinds by count, then Other (the rarer kinds,
   // each named with its meaning in the row's ?); every option, clicked once, shows as many rows as its number says
   test('Consensus: one row of options, most chains first, each showing as many rows as its number', async ({ page, u, lang }) => {
@@ -174,7 +224,8 @@ test.describe('Chains table: filters', () => {
     expect(opts[opts.length - 1][0], 'Other last').toBe('other');
     expect(opts[opts.length - 1][1]).toBe(lang === 'zh' ? '其他' : 'Other');
     const main = opts.slice(1, -1);
-    expect(main.map((o) => o[0])).toEqual(['PoS', 'PoW', 'BFT', 'DPoS', 'Rollup', 'PoA']);
+    // most chains first, a tie in name order (consMain() in app.js); since 0.7.4 BFT, DPoS, PoA and Rollup have 6 each
+    expect(main.map((o) => o[0])).toEqual(['PoS', 'PoW', 'BFT', 'DPoS', 'PoA', 'Rollup']);
     expect(main.map((o) => o[2]), 'most chains first').toEqual([...main.map((o) => o[2])].sort((a, b) => b - a));
     expect(opts.slice(1).reduce((a, o) => a + o[2], 0), 'the options add up to All').toBe(TOTAL);
     // the row's ? names what Other holds, and the Other chip's own tip lists each kind with its meaning

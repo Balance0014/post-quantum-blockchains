@@ -201,6 +201,36 @@
     "zh": "BEP-736 已以草案状态合并进 BEPs 库。",
     "source_url": "https://github.com/bnb-chain/BEPs/blob/49c3369326be966d988cdd63801e858f45c3bacb/BEPs/BEP-736.md"
    }
+  ],
+  "pearl": [
+   {
+    "date": "2026-12-09",
+    "from": 1,
+    "to": 4,
+    "en": "The node code enforces XMSS signatures (OP_CHECKXMSSSIG) and accepts the P2MR output type in consensus, and a P2MR-to-P2MR XMSS spend is confirmed on mainnet; the earlier stage 1 had marked mainnet activation as not verified.",
+    "zh": "节点代码共识强制验证 XMSS 签名（OP_CHECKXMSSSIG）并接受 P2MR 输出类型，主网也已确认一笔 P2MR 到 P2MR 的 XMSS 花费；之前的阶段 1 把主网启用记为未核实。",
+    "source_url": "https://blockbook.pearlresearch.ai/tx/1fc2168472af90dfbcd9cd6392b914c40150ce5eedaefa5d0bd60a02fbaa2b53"
+   }
+  ],
+  "sui": [
+   {
+    "date": "2026-12-09",
+    "from": 3,
+    "to": 4,
+    "en": "Mainnet protocol 145, from epoch 1336, turns on ML-DSA-65 account signatures, which holders can choose for their addresses.",
+    "zh": "主网自第 1336 纪元起的协议版本 145 开启 ML-DSA-65 账户签名，持币人可以为地址选用。",
+    "source_url": "https://github.com/MystenLabs/sui/blob/835949e722e1b478caad84e38974cbd5c70d0cb5/crates/sui-protocol-config/src/lib.rs#L5216-L5218"
+   }
+  ],
+  "cardano": [
+   {
+    "date": "2026-12-09",
+    "from": 1,
+    "to": 2,
+    "en": "CIP-0206 (ML-DSA and SLH-DSA verification builtins) is merged into the CIPs repository as Proposed; its author is an outside team and no implementation is listed.",
+    "zh": "CIP-0206（ML-DSA 和 SLH-DSA 验签内置函数）以 Proposed 状态并入提案库；作者是外部团队，尚未列出实现方。",
+    "source_url": "https://github.com/cardano-foundation/CIPs/blob/09adeffd14c0d57c9fd6ce0944e9f24be421e634/CIP-0206/README.md"
+   }
   ]
  }
 }

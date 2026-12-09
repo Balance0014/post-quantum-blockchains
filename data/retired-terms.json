@@ -1,5 +1,5 @@
 {
- "about": "Interface and data wording replaced in 0.7.3 (the 0.7.3 word list). scripts/validate.py fails when one of these comes back in an interface string (scripts/site/app.js and the other scripts) or in a data text. \"exact\" matches a whole string only, for short words that also occur inside ordinary sentences; \"contains\" matches anywhere in a string. Words that are still in use (Stage, Research, Proposal, Testnet, Network, Default and the like) are not listed.",
+ "about": "Interface and data wording replaced in 0.7.3 and later (the word list). scripts/validate.py fails when one of these comes back in an interface string (scripts/site/app.js and the other scripts) or in a data text. \"exact\" matches a whole string only, for short words that also occur inside ordinary sentences; \"contains\" matches anywhere in a string. Words that are still in use (Stage, Research, Proposal, Testnet, Network, Default and the like) are not listed.",
  "terms": [
   {
    "term": "Nothing public",
@@ -615,6 +615,51 @@
    "term": "No public progress",
    "match": "exact",
    "now": "No public work"
+  },
+  {
+   "term": " of 5 (",
+   "match": "contains",
+   "now": "on the 0–5 scale"
+  },
+  {
+   "term": " of 5:",
+   "match": "contains",
+   "now": "on the 0–5 scale"
+  },
+  {
+   "term": " of 5,",
+   "match": "contains",
+   "now": "on the 0–5 scale"
+  },
+  {
+   "term": " of 5)",
+   "match": "contains",
+   "now": "on the 0–5 scale"
+  },
+  {
+   "term": " of 5.",
+   "match": "contains",
+   "now": "on the 0–5 scale"
+  },
+  {
+   "term": "/5)",
+   "match": "contains",
+   "now": "(0–5)"
+  },
+  {
+   "term": "}/5'",
+   "match": "contains",
+   "now": "}（0–5）"
+  },
+  {
+   "term": "共 5 个阶段",
+   "match": "contains",
+   "now": "0–5 共六个阶段"
+  },
+  {
+   "term": "最高阶段 5",
+   "match": "contains",
+   "now": "0–5 共六个阶段"
   }
  ]
 }

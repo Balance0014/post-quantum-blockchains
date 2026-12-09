@@ -1,20 +1,30 @@
 {
- "about": "Labels the designers page needs beside data/nist-signature-people.json (which stays as researched): the standard each selected scheme became, the round 1 entries that are encryption submissions with a signature included (not counted among NIST's 20 signature schemes), who withdrew a withdrawn entry, and the Chinese text of each NIST status note. scripts/build_site.py stops if a scheme with a status note has no Chinese text here.",
+ "about": "Labels the designers page needs beside data/nist-signature-people.json (which stays as researched): the standard each selected scheme became, the round 1 entries that are encryption submissions with a signature included (not counted among NIST's 20 signature schemes), who withdrew a withdrawn entry, and the Chinese text of each NIST status note. scripts/build_site.py stops if a scheme with a status note has no Chinese text here. Each standard also carries its NIST status and date as NIST states them (status: final or in_development; date: the publication date of a final standard; checked: the day the status was last read on NIST's pages); other_standards lists NIST-approved signature standards that did not come from the competition (SP 800-208), with the algo_chips of data/chains.json that name them.",
  "standards": {
   "crystals-dilithium": {
    "name": "ML-DSA",
    "fips": "FIPS 204",
-   "published": true
+   "published": true,
+   "status": "final",
+   "date": "2024-08-13",
+   "url": "https://csrc.nist.gov/pubs/fips/204/final"
   },
   "sphincs-plus": {
    "name": "SLH-DSA",
    "fips": "FIPS 205",
-   "published": true
+   "published": true,
+   "status": "final",
+   "date": "2024-08-13",
+   "url": "https://csrc.nist.gov/pubs/fips/205/final"
   },
   "falcon": {
    "name": "Falcon",
    "fips": "FIPS 206",
-   "published": false
+   "published": false,
+   "status": "in_development",
+   "checked": "2026-12-09",
+   "url": "https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization",
+   "quote": "FALCON was also selected and will be published in FIPS 206 (in development)."
   }
  },
  "kem_with_signature": [
@@ -53,5 +63,20 @@
   "snova": "第 3 轮候选方案（NIST IR 8610）。NIST：SNOVA 第 1 轮遭到的攻击影响了部分提交的参数组；第 2 轮一种楔形攻击的变体攻破了大部分提议的参数组，差距往往很大；最初提议的参数组中有一些没有被攻破；团队提出了奇特征的修改；NIST 说 SNOVA 还没有定型。NIST 没有说整个方案被攻破。",
   "sqisign": "第 3 轮候选方案（NIST IR 8610）。IR 8528：攻破 SIKE 的那些攻击对 SQIsign 不起作用，因为 SQIsign 不公开 SIKE 那种额外的同源信息。",
   "uov": "第 3 轮候选方案（NIST IR 8610）。NIST：第 2 轮的楔形攻击及后续工作影响了 4 组提议参数中的 3 组（uov-Ip、uov-III、uov-V），使它们低于目标强度；NIST 说这些结果主要用于选参数，并没有推翻 UOV 的结构。"
- }
+ },
+ "other_standards": [
+  {
+   "id": "sp800-208",
+   "name": "LMS / HSS · XMSS / XMSS^MT",
+   "doc": "SP 800-208",
+   "title": "Recommendation for Stateful Hash-Based Signature Schemes",
+   "status": "final",
+   "date": "2020-10-29",
+   "url": "https://csrc.nist.gov/pubs/sp/800/208/final",
+   "chips": [
+    "xmss",
+    "lms"
+   ]
+  }
+ ]
 }
