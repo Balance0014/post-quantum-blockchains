@@ -69,7 +69,7 @@ test.describe('Controls and chart labels', () => {
       await expect(box).toHaveAttribute('data-n', '24');
       await expect(box.locator('.att-l7')).toHaveCount(0);
       await expect(page.locator('.att-k-l7')).toBeHidden();
-      const days = await (await page.request.get(u('data/attention/x_daily.json'))).json();
+      const days = await (await page.request.get('data/attention/x_daily.json')).json();
       const sum = days.days.filter((d) => d.date.startsWith(A.months[A.months.length - 2][0])).reduce((n, d) => n + d.all, 0);
       const m = A.months[A.months.length - 2];
       expect(m[1] + m[2] + m[3], 'a month is the sum of its days').toBe(sum);
