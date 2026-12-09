@@ -1,0 +1,357 @@
+{
+ "slug": "questions",
+ "group": "about",
+ "faq": true,
+ "updated": "2026-12-09",
+ "nav": {
+  "en": "Questions and glossary",
+  "zh": "常见问题和术语表"
+ },
+ "title": {
+  "en": "Questions and glossary",
+  "zh": "常见问题和术语表"
+ },
+ "desc": {
+  "en": "Short answers to what holders ask most: is my coin ready, what the stages mean, what to do now · With a glossary",
+  "zh": "持币人最常问的问题：我的币准备好了没、阶段什么意思、现在要做什么 · 附术语表"
+ },
+ "lede": {
+  "en": "Short answers, each with a link to the full rule; a glossary at the end.",
+  "zh": "每个问题简短回答，附完整规则的链接；最后是术语表。"
+ },
+ "sections": [
+  {
+   "id": "my-coin",
+   "h": {
+    "en": "Can my coin withstand a quantum attack today?",
+    "zh": "我的币今天扛得住量子攻击吗？"
+   },
+   "body": [
+    {
+     "p": {
+      "en": "Only if its chain is at stage 4 or 5: then a holder can sign with a post-quantum key.",
+      "zh": "只有链到了阶段 4 或 5，持币人才能用抗量子密钥签名。"
+     }
+    },
+    {
+     "p": {
+      "en": "Look the coin up: its page shows its stage and what a holder can do today.",
+      "zh": "查一下这个币：页面写着阶段和持币人今天能做什么。"
+     }
+    },
+    {
+     "links": [
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/",
+       "text": {
+        "en": "Look up a coin",
+        "zh": "查一个币"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stages",
+   "h": {
+    "en": "What do stages 0 to 5 mean?",
+    "zh": "阶段 0 到 5 是什么意思？"
+   },
+   "body": [
+    {
+     "list": [
+      {
+       "en": "0: No public work",
+       "zh": "0：暂无公开进展"
+      },
+      {
+       "en": "1: Research",
+       "zh": "1：研究"
+      },
+      {
+       "en": "2: Proposal",
+       "zh": "2：提案"
+      },
+      {
+       "en": "3: Testnet",
+       "zh": "3：测试网"
+      },
+      {
+       "en": "4: Mainnet opt-in",
+       "zh": "4：主网可选"
+      },
+      {
+       "en": "5: Mainnet default",
+       "zh": "5：主网默认"
+      }
+     ]
+    },
+    {
+     "p": {
+      "en": "Only primary sources count: code, releases, chain data or a merged proposal.",
+      "zh": "只算原始出处：代码、发布版本、链上数据或已合并的提案。"
+     }
+    },
+    {
+     "links": [
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/method/#stages",
+       "text": {
+        "en": "The stages in full",
+        "zh": "阶段的完整定义"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "what-to-do",
+   "h": {
+    "en": "Do I need to do anything now?",
+    "zh": "我现在需要做什么吗？"
+   },
+   "body": [
+    {
+     "p": {
+      "en": "Most large chains offer no post-quantum step yet.",
+      "zh": "大多数大市值链目前还没有可做的抗量子步骤。"
+     }
+    },
+    {
+     "p": {
+      "en": "Where one exists (stage 4 or 5), the chain page says how to use it.",
+      "zh": "有的话（阶段 4、5），链页面会写怎么用。"
+     }
+    },
+    {
+     "p": {
+      "en": "Each chain page also says what to watch next.",
+      "zh": "链页面也写着接下来看什么。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "when",
+   "h": {
+    "en": "When will quantum computers break Bitcoin?",
+    "zh": "量子计算机哪年能破解比特币？"
+   },
+   "body": [
+    {
+     "p": {
+      "en": "We do not forecast that. We list dated deadlines with sources.",
+      "zh": "本站不做这种预测，只列有出处、有日期的期限。"
+     }
+    },
+    {
+     "label": {
+      "en": "NIST, for ECDSA-type signatures:",
+      "zh": "NIST 对 ECDSA 类签名："
+     },
+     "list": [
+      {
+       "en": "deprecated after 2030",
+       "zh": "2030 年后弃用"
+      },
+      {
+       "en": "disallowed under its standards after 2035",
+       "zh": "2035 年后在其标准和指南中禁用"
+      }
+     ]
+    },
+    {
+     "links": [
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/official/",
+       "text": {
+        "en": "Government deadlines",
+        "zh": "政府期限"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "paid",
+   "h": {
+    "en": "Can a project pay for a higher stage?",
+    "zh": "项目方能付费提高阶段吗？"
+   },
+   "body": [
+    {
+     "p": {
+      "en": "No. Stages are never paid for.",
+      "zh": "不能，阶段不接受付费。"
+     }
+    },
+    {
+     "p": {
+      "en": "A stage changes only on a primary source, after a person has checked it.",
+      "zh": "阶段只按原始出处、经人核对后修改。"
+     }
+    },
+    {
+     "links": [
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/about/#review",
+       "text": {
+        "en": "Who checks the work",
+        "zh": "谁在复核"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "updates",
+   "h": {
+    "en": "How often is the data updated?",
+    "zh": "数据多久更新一次？"
+   },
+   "body": [
+    {
+     "p": {
+      "en": "Every day, an automated patrol reads blocks, releases and market-cap ranks.",
+      "zh": "每天自动巡查区块、发布版本和市值排名。"
+     }
+    },
+    {
+     "p": {
+      "en": "Every month, every row is re-checked from its sources.",
+      "zh": "每月按出处逐行复核。"
+     }
+    },
+    {
+     "p": {
+      "en": "Each chain page shows when its claims were checked.",
+      "zh": "每条链的页面都写着核对日期。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "missing",
+   "h": {
+    "en": "Why is a coin not listed?",
+    "zh": "为什么某个币没收录？"
+   },
+   "body": [
+    {
+     "label": {
+      "en": "We list:",
+      "zh": "收录这三类："
+     },
+     "list": [
+      {
+       "en": "coins in the CoinGecko top {top_n} that run their own network",
+       "zh": "CoinGecko 市值前 {top_n} 里有自己网络的币"
+      },
+      {
+       "en": "smaller chains that already offer post-quantum signatures on mainnet",
+       "zh": "主网已能选用抗量子签名的小链"
+      },
+      {
+       "en": "post-quantum chains and projects",
+       "zh": "抗量子链和项目"
+      }
+     ]
+    },
+    {
+     "p": {
+      "en": "Left out: stablecoins, wrapped coins, staking tokens, tokens without their own chain.",
+      "zh": "不收：稳定币、包装币、质押凭证、没有自己链的代币。"
+     }
+    },
+    {
+     "p": {
+      "en": "Each coin left out is listed with its reason.",
+      "zh": "每个未收录的币都写了原因。"
+     }
+    },
+    {
+     "links": [
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/method/#coverage",
+       "text": {
+        "en": "What is listed",
+        "zh": "收录范围"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mistake",
+   "h": {
+    "en": "I found a mistake. How do I report it?",
+    "zh": "发现错误怎么报？"
+   },
+   "body": [
+    {
+     "p": {
+      "en": "Open a correction on GitHub with the primary source.",
+      "zh": "在 GitHub 上提交纠错，附上原始出处。"
+     }
+    },
+    {
+     "p": {
+      "en": "We check it, reply on the issue and list the change on the corrections page.",
+      "zh": "我们核对后在议题里回复，并在更正页列出改动。"
+     }
+    },
+    {
+     "links": [
+      {
+       "href": {
+        "en": "https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=correction.yml",
+        "zh": "https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=correction-zh.yml"
+       },
+       "text": {
+        "en": "Report a correction",
+        "zh": "提交纠错"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reuse",
+   "h": {
+    "en": "Can I quote or republish the data?",
+    "zh": "可以引用或转载这些数据吗？"
+   },
+   "body": [
+    {
+     "p": {
+      "en": "Yes, commercial use included, with a credit.",
+      "zh": "可以，商用也可以，注明出处就行。"
+     }
+    },
+    {
+     "p": {
+      "en": "The figures, charts and data are under CC BY 4.0.",
+      "zh": "数字、图表和数据采用 CC BY 4.0。"
+     }
+    },
+    {
+     "links": [
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/use/",
+       "text": {
+        "en": "How to use our data",
+        "zh": "怎么使用我们的数据"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
