@@ -54,7 +54,7 @@ test.describe('The reader\'s place never flashes', () => {
   test.beforeEach(async ({ page }) => { await page.addInitScript(sample); });
 
   for (const c0 of CASES) {
-    test(`/${c0.p}${c0.q || ''}${c0.frac ? ' (half way down)' : ''}${c0.pick ? ' (a chain picked)' : ''}: the language switch, Back and a reload never show the top`, async ({ page, u, lang }) => {
+    test(`/${c0.p}${c0.q || ''}${c0.frac ? ' (half way down)' : ''}${c0.pick ? ' (a chain picked)' : ''}: the language switch, Back and a reload never show the top`, async ({ page, u, lang, browserName }) => {
       const c = { ...c0 };
       await goMid(page, u, c);
       // 1. the language switch
@@ -74,7 +74,9 @@ test.describe('The reader\'s place never flashes', () => {
       await back(page, c);
       if (c.pick) await expect(page.locator(`.xbar [data-xc="${c.picked}"]`)).toHaveAttribute('aria-pressed', 'true');
       if (c.unfold) await expect(page.locator('.mf.open'), 'the charts the reader opened are open again').toHaveCount(c.opened);
-      // 3. a reload
+      // 3. a reload. Playwright's Firefox reports page.reload() and location.reload() as a "navigate", not a "reload"
+      // (Chromium and WebKit report "reload", as Firefox itself does), so a reload cannot be told apart there (欠账总表 §5.2)
+      if (browserName === 'firefox') return;
       await page.reload();
       fr = await shownFrames(page);
       expect(fr.filter((f) => f.y < 300), 'frames that showed the top after a reload').toEqual([]);
