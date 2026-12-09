@@ -165,6 +165,36 @@ test.describe('Chains table: filters', () => {
     expect(bad).toEqual([]);
   });
 
+  // 欠账总表 §6.8: the charts below the table follow its filters (PoW, say), say so above them, and come back with one tap
+  test('The charts follow the filters: PoW leaves only PoW chains in every chart, and "Show all chains" brings them back', async ({ page, u }) => {
+    await go(page, u);
+    const stackN = () => page.locator('#chartsb .stack button[data-stage]').evaluateAll((bs) => bs.reduce((a, b) => a + (+getComputedStyle(b).getPropertyValue('--n') || 0), 0));
+    const all = await stackN();
+    await expect(page.locator('#chf')).toBeHidden();
+    if (await page.locator('#fopen').isVisible()) await page.locator('#fopen').click();
+    await page.locator('#fsheet .fbtn[data-k="cons"][data-v="PoW"]').click();
+    if (await page.locator('.fs-done').isVisible()) await page.locator('.fs-done').click();
+    await expect(page.locator('#chf')).toBeVisible();
+    await expect(page.locator('#chf')).toContainText(String(await shown(page)));
+    const n = await stackN();
+    expect(n, 'the stage chart counts only PoW chains').toBeLessThan(all);
+    // the redrawn year chart draws its bars (no entrance animation left waiting)
+    const fy = page.locator('#fig-years');
+    const fold = fy.locator('.mf-b');
+    if (await fold.isVisible() && await fold.getAttribute('aria-expanded') !== 'true') await fold.click(); // folded on a phone
+    const bars = page.locator('#fig-years .mbars i');
+    if (await bars.count()) await expect.poll(() => bars.first().evaluate((i) => i.getBoundingClientRect().height)).toBeGreaterThan(0);
+    expect(n).toBeGreaterThan(0);
+    // the same count from the page's data: ranked chains that need upgrading and pass the filter
+    const want = await page.evaluate(() => window.PQ.chains.filter((c) => c.rank != null && c.category === 'needs_upgrade').map((c) => c.id));
+    await allRows(page);
+    const rows = await page.locator('#tbody tr.row[data-id]').evaluateAll((rs) => rs.map((r) => r.dataset.id));
+    expect(n).toBe(want.filter((id) => rows.includes(id)).length);
+    await page.locator('#chf [data-clear]').click();
+    await expect(page.locator('#chf')).toBeHidden();
+    expect(await stackN()).toBe(all);
+  });
+
   // 欠账总表 §6.8: an option with no chain is greyed but still answers a tap: the table stays as it is and a note says why
   test('An option with no chain says so when tapped, and changes nothing', async ({ page, u, lang }) => {
     await go(page, u);
@@ -174,6 +204,7 @@ test.describe('Chains table: filters', () => {
     test.skip(!(await z.count()), 'every option has chains today');
     await expect(z.locator('.n')).toHaveText('0');
     await z.evaluate((b) => b.scrollIntoView({ block: 'center' }));
+    await page.waitForTimeout(400); // a scroll closes any note, so let it end before the tap
     await z.click({ force: true }); // Playwright waits on aria-disabled; a reader can tap it
     await expect(page.locator('#pop')).toBeVisible();
     await expect(page.locator('#pop')).toContainText(lang === 'zh' ? '目前没有链属于这一项' : 'No chain is in this group yet');

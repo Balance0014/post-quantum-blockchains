@@ -76,6 +76,7 @@ p{margin:0}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .eyebrow{font-size:var(--t-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
 .note-small{font-size:var(--t-sm);color:var(--ink-3)}
+.chf:empty{display:none}.chf{margin:0 0 var(--sp-3)}
 .fine-note{font-size:var(--t-xs);color:var(--ink-3)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 kbd{font:500 11px/1 var(--f-mono);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:var(--r-xs);padding:2px 5px;color:var(--ink-3);background:var(--surface)}
