@@ -70,12 +70,20 @@ jobs:
           code=$?
           cat "$RUNNER_TEMP/validate.txt"
           echo "ok=$([ "$code" = 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - name: Re-render the share image when the daily data moved its numbers or date (else og_image.py --check turns main red)
+        if: steps.valid.outputs.ok == 'true'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          if python3 -B scripts/og_image.py --check; then exit 0; fi
+          sudo apt-get install -y -qq fonts-noto-cjk fonts-inter > /dev/null
+          CHROME="$(command -v google-chrome || command -v chromium)" python3 -B scripts/og_image.py
       - name: Publish the mechanical data to main and rebuild the site
         if: steps.valid.outputs.ok == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git add data/network.json data/market_cap.json data/chains.json data/authority-candidates.json data/attention/wiki_monthly.json data/source-archive.json README.md README.zh-CN.md
+          git add data/network.json data/market_cap.json data/chains.json data/authority-candidates.json data/attention/wiki_monthly.json data/source-archive.json README.md README.zh-CN.md scripts/site/og.png scripts/site/og-zh.png scripts/site/og.json
           if git diff --cached --quiet; then echo "No data changed."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
