@@ -25,6 +25,7 @@ python3 -B tests/test_release_dates.py
 python3 -B tests/test_timeline_rules.py
 python3 -B tests/test_changes_page.py
 python3 -B tests/test_attention_merge.py
+python3 -B tests/test_seo_head.py
 python3 -B scripts/lang_purity.py --site _site
 python3 -B scripts/credit_check.py --site _site
 python3 -B scripts/attention.py --check

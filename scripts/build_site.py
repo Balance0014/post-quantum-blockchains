@@ -360,9 +360,9 @@ KIND_ZH = {
 TEXT = {
     'en': {'brand': 'Post-Quantum Blockchains', 'title_tail': ' · Post-Quantum Blockchains', 'other_lang': '中文', 'other_lang_label': '切换到中文', 'skip': 'Skip to content', 'gh': 'Data on GitHub', 'check': 'Check a coin', 'menu': 'Menu', 'theme': 'Switch to light mode', 'og_locale': 'en_US',
            'home_title': 'Post-Quantum Blockchains: which chains are quantum-resistant today',
-           'home_desc': 'Is Bitcoin quantum-resistant? A source-checked tracker of post-quantum signatures on the chains that need upgrading, including those in the CoinGecko top 200, and on chains built post-quantum: {n} chains listed, each rated 0 to 5; network and X data updated daily, sources re-checked monthly.',
+           'home_desc': 'A free, source-checked tracker of how far {n} blockchains are on post-quantum signatures, each rated from stage 0 (no public work) to 5 (mainnet default).',
            'chain_title': 'Is {name}{sp}quantum-resistant? Post-quantum status, sources and date',
-           'chain_q': 'Is {name} quantum-resistant?', 'og_alt_card': '{name}: stage {s} · {sn}. Last checked {d} · Post-Quantum Blockchains by @balance0014', 'og_alt': 'Post-Quantum Blockchains: {n} chains rated from stage 0 to 5, each checked against primary sources.',
+           'og_alt_card': '{name}: stage {s} · {sn}. Last checked {d} · Post-Quantum Blockchains by @balance0014', 'og_alt': 'Post-Quantum Blockchains: {n} chains rated from stage 0 to 5, each checked against primary sources.',
            'method_title': 'Method: how stages are assigned · Post-Quantum Blockchains',
            'data_title': 'Data, API and embeds · Post-Quantum Blockchains',
            'arch_title': 'Data version {v}: the charts as published',
@@ -388,9 +388,9 @@ TEXT = {
            'of_title_t': 'Government deadlines · Post-Quantum Blockchains'},
     'zh': {'brand': '抗量子区块链进度表', 'title_tail': ' · 抗量子区块链进度表', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'check': '查一个币', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
            'home_title': '抗量子区块链进度表：哪些链主网已有抗量子签名',
-           'home_desc': '比特币能抗量子吗？逐条核对出处的抗量子进度表，覆盖需要升级的链（含 CoinGecko 前 200 里的）和原生抗量子链，收录 {n} 条，每条评定阶段 0 到 5；网络和 X 数据每天更新，出处每月重核。',
+           'home_desc': '免费、逐条核对出处的抗量子进度表，记录 {n} 条区块链的抗量子签名进展，每条按阶段 0（暂无公开进展）到 5（主网默认）评定。',
            'chain_title': '{name}{sp}能抗量子吗？抗量子进展、出处和核对日期',
-           'chain_q': '{name}{sp}能抗量子吗？', 'og_alt_card': '{name}：阶段 {s} · {sn}。最近核对 {d} · 抗量子区块链进度表，作者 @balance0014', 'og_alt': '抗量子区块链进度表：{n} 条链按阶段 0 到 5 评定，每条都对照出处核对。',
+           'og_alt_card': '{name}：阶段 {s} · {sn}。最近核对 {d} · 抗量子区块链进度表，作者 @balance0014', 'og_alt': '抗量子区块链进度表：{n} 条链按阶段 0 到 5 评定，每条都对照出处核对。',
            'method_title': '方法说明 · 抗量子区块链进度表',
            'data_title': '数据、接口和嵌入 · 抗量子区块链进度表',
            'arch_title': '数据版本 {v}：发布时的原版图',
@@ -865,28 +865,119 @@ def critical_css(css, first_html):
     return walk(css)
 
 
+def shown_text(fragment):
+    """A piece of a rendered page as the reader sees it: tags dropped (an inline tag adds no space: "<b>No.</b> There"),
+    the (i) note buttons left out, entities decoded and runs of whitespace made one space."""
+    body = re.sub(r'<span class="term i"[^>]*>.*?</span>', '', fragment, flags=re.S)  # the (i) note buttons
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', body))).strip()
+
+
 def page_lead(app_html):
     """The intro paragraph a page shows under its heading (marked data-desc in app.js), as plain text, or '' when the page
     has none. The page's meta, Open Graph and JSON-LD descriptions are cut from it, so they always say what the page says."""
     m = re.search(r'<p\b[^>]*\bdata-desc\b[^>]*>(.*?)</p>', app_html, re.S)
-    if not m:
-        return ''
-    body = re.sub(r'<span class="term i"[^>]*>.*?</span>', '', m.group(1), flags=re.S)  # the (i) note buttons
-    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', body))).strip()
+    return shown_text(m.group(1)) if m else ''
 
 
-def meta_desc(text, lang):
-    """A search-result description: whole sentences, up to about 155 characters (90 in Chinese, whose characters are
-    wider); the first sentence always stays, so it never ends mid-sentence."""
-    limit = 90 if lang == 'zh' else 155
-    parts = re.split(r'(?<=[。！？])' if lang == 'zh' else r'(?<=[.!?])\s+(?=[A-Z0-9"“(])', text.strip())
-    out = parts[0]
-    for p in parts[1:]:
-        nxt = out + ('' if lang == 'zh' else ' ') + p
-        if len(nxt) > limit:
+DESC_MAX = {'en': 160, 'zh': 90}  # what a search result shows of a description, about; Chinese characters are wider
+# A cut sentence never ends on a word that leads into what was cut off (DANGLE), and what is cut off never starts with a word
+# that qualifies what came before (QUALIFY: "a hybrid of Ed25519 | and ML-DSA", "hide the key | until it is spent"), so the
+# part kept does not say more than the whole sentence does.
+QUALIFY = {'en': set('and or nor but plus with without until unless except only not no than if while although though yet since because'.split()),
+           'zh': ('加', '和', '与', '及', '或', '但', '而', '并', '且', '只', '仅', '除', '不', '没', '未', '直到', '才', '都', '也', '还')}
+DANGLE = {'en': QUALIFY['en'] | set('a an as at by for from in into of on the to is are was were can its their that which who whose via'.split()),
+          'zh': set('的在把被用以将对从向由是为给到于') | {w for w in QUALIFY['zh'] if len(w) == 1}}
+NUMBER = re.compile(r'[(（]?\d[\d.,:-]*[)）%]?')  # 42, 3,428,143, 29.4, 2026-10-26
+BRACKETS = (('(', ')'), ('（', '）'), ('“', '”'), ('「', '」'))
+
+
+def fit_text(text, room, lang):
+    """As much of text as fits in room characters without cutting a word or saying more than the text does: whole sentences
+    while they fit; else the first sentence cut at a clause mark (when that keeps at least half of the room) or a space (in
+    Chinese, the space beside a Latin-script name), never beside a number ("26 Oct 2026", "version 42" stay whole), inside a
+    bracket or quote, after a word in DANGLE or before one in QUALIFY, ending in "…". A semicolon, colon or dash is preferred
+    when it keeps half of the room, a comma or bracket when it keeps four fifths. '' when too little would be left."""
+    text = re.sub(r'\s+', ' ', text).strip()
+    if len(text) <= room:
+        return text
+    zh = lang == 'zh'
+    parts = re.split(r'(?<=[。！？])' if zh else r'(?<=[.!?])\s+(?=[A-Z0-9"“(])', text)
+    out = ''
+    for p in parts:
+        nxt = out + ('' if zh or not out else ' ') + p
+        if len(nxt) > room:
             break
         out = nxt
-    return out
+    if out:
+        return out
+    first, room = parts[0], room - 1  # one character for the "…"
+
+    def ok(i):
+        kept, rest = first[:i].rstrip(' ,;:—，；：、'), first[i:].lstrip(' ,;:—，；：、')
+        last = kept[-1:] if zh else (kept.split(' ')[-1].lower() if kept else '')
+        nxt = rest if zh else (re.split(r'[\s,;:]', rest)[0].lower() if rest else '')
+        return (len(kept) >= (5 if zh else 20) and all(kept.count(o) == kept.count(c) for o, c in BRACKETS)
+                and last not in DANGLE[lang] and not (nxt.startswith(QUALIFY['zh']) if zh else nxt in QUALIFY['en']))
+    at = lambda rx: [m.start() for m in re.finditer(rx, first) if m.start() <= room and ok(m.start())]
+    strong, weak = at(r'[；：—]' if zh else r'[;:](?= )| —'), at(r'[，、（]' if zh else r',(?= )| \(')
+    space = [i for i in at(' ') if not NUMBER.fullmatch(first[:i].split(' ')[-1]) and not NUMBER.fullmatch(first[i + 1:].split(' ')[0])]
+    pos = max([i for i in strong if i >= room / 2] + [i for i in weak if i >= room * 0.8] or strong + weak + space, default=0)
+    return first[:pos].rstrip(' ,;:—，；：、') + '…' if pos else ''
+
+
+def chain_date(v):
+    """The one date a chain page is dated by: "Data checked" in its header, the day a person last checked its claims against
+    their sources (last_reviewed in data/chains.json). Its search description, its structured data (dateModified), its
+    sitemap entry and its share card all give this date."""
+    return v['reviewed']
+
+
+def chain_desc(v, nm, lang, today):
+    """A chain page's search description: its stage and check date (scripts/lang_purity.py matches this "last checked" date
+    with the share card's), then as much of the page's own answer to "Can holders use post-quantum signatures today?"
+    (today, as rendered) as fits in DESC_MAX."""
+    s, d = v['stage'], chain_date(v)
+    if lang == 'zh':
+        head = f"{nm}{' ' if nm[-1].isascii() else ''}处于阶段 {s}（0–5 共六个阶段）：{STAGE_NAMES['zh'][s]}（最近核对 {d}）。"
+    else:
+        head = f"{nm} is at stage {s} on the 0–5 scale: {STAGE_NAMES['en'][s]} (last checked {d})."
+    gap = '' if lang == 'zh' else ' '
+    rest = fit_text(today, DESC_MAX[lang] - len(head) - len(gap), lang)
+    return head + gap + rest if rest else head
+
+
+def chain_card(app_html, where):
+    """What a rendered chain page's answer card says, as the reader sees it: the question it answers, the stage sentence,
+    the basis sentence (without the link after it) and each row of "For holders" as (label, text, text after its bold
+    lead). The page's description and FAQ structured data are cut from these, so they say only what the page shows."""
+    sec = re.search(r'<section class="card answer\b.*?</section>', app_html, re.S)
+    part = lambda rx: (lambda m: m.group(1) if m else '')(re.search(rx, sec.group(0), re.S)) if sec else ''
+    q, claim, basis = part(r'<span class="eyebrow">(.*?)</span>'), part(r'<p class="claim">(.*?)</p>'), part(r'<p class="basis(?: bparts)?">(.*?)</p>')
+    if not (q and claim and basis):
+        sys.exit(f'/{where}: the rendered page has no answer card with its question, stage sentence and basis sentence (eyebrow, claim '
+                 'and basis in renderChain, scripts/site/app.js); the page description and structured data are cut from them')
+    # a basis in parts (0.7.4, basis_parts) has a ↗ source link after each part: the sentences are the text, the links are not
+    basis = re.sub(r'<a class="bp-src"[^>]*>.*?</a>', '', basis, flags=re.S)
+    basis = re.sub(r'(?:\s*<a\b[^>]*>.*?</a>)+\s*$', '', basis, flags=re.S)  # a link after the sentence ("What each stage needs →")
+    rows = [(shown_text(dt), shown_text(dd), shown_text(re.sub(r'^\s*<b>.*?</b>', '', dd, flags=re.S)))
+            for dt, dd in re.findall(r'<dt>(.*?)</dt>\s*<dd>(.*?)</dd>', part(r'<div class="holder"[^>]*>(.*?)</dl>'), re.S)]
+    return {'q': shown_text(q), 'claim': shown_text(claim), 'basis': shown_text(basis), 'rows': rows}
+
+
+def chain_ld(v, nm, lang, card, url, home):
+    """A chain page's structured data: its place under the home page (BreadcrumbList), and the questions its answer card
+    answers (FAQPage), each answer word for word as the page shows it: is the chain quantum-resistant (the stage sentence and
+    its basis, citing the basis source), can holders use post-quantum signatures today, and what to watch next."""
+    crumbs = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': TEXT[lang]['brand'], 'item': home},
+        {'@type': 'ListItem', 'position': 2, 'name': nm, 'item': url}]}
+    first = card['claim'] + ('' if re.search(r'[。，：；！？、]$', card['claim']) else ' ') + card['basis']  # as SEP in app.js
+    qa = [(card['q'], first, v['basis_src'])] + [(dt, dd, None) for dt, dd, _ in card['rows']]
+    faq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'zh-Hans' if lang == 'zh' else 'en',
+           'dateModified': chain_date(v), 'url': url,
+           'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': dict({'@type': 'Answer', 'text': a}, **({'citation': c} if c else {}))}
+                          for q, a, c in qa]}
+    return [crumbs, faq]
 
 
 OG_IMAGE = {'en': 'og.png', 'zh': 'og-zh.png'}  # scripts/og_image.py renders both
@@ -1342,7 +1433,9 @@ def level_csv(ap):
 
 def write_data_files(out, views, checked, release, base, has_changes, tpages=(), att=None, asof=None):
     """Data downloads and llms.txt, served next to the pages so people and AI assistants can read the tracker without
-    the website. They are written fresh from data/ on every build, so they always match the pages."""
+    the website. They are written fresh from data/ on every build, so they always match the pages. llms.txt is dated by
+    asof, the data date the home page shows (the network check date when not given)."""
+    asof = asof or checked
     d = out / 'data'
     d.mkdir()
     for name in ('network.json', 'projects.json', 'sources.json'):
@@ -1352,7 +1445,6 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
     # chains.json as we maintain it, stamped with the data version and check date like the API files
     full = load('data/chains.json')
     # data_checked is the site's one "data checked" date (data_as_of), the date the pages and citations show (0.7.4, B15)
-    asof = asof or checked
     full = {k: full[k] for k in ('schema_version',)} | {'version': release['version'], 'data_checked': asof} | \
         {k: v for k, v in full.items() if k != 'schema_version'}
     (d / 'chains.json').write_text(json.dumps(full, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
@@ -1375,8 +1467,8 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
     by_stage = lambda vs: ', '.join(f'stage {s}: {sum(1 for v in vs if v["stage"] == s)}' for s in range(6))
     lines = [f'# {TEXT["en"]["brand"]}', '',
              f'> An open, source-checked tracker of post-quantum signatures on blockchains. {len(views)} chains, each rated on '
-             f'a 0 to 5 scale from primary sources (0 nothing public, 1 research, 2 proposal, 3 testnet, 4 mainnet opt-in, '
-             f'5 post-quantum by default). Network data as of {checked}; version {release["version"]}. It rates only what is '
+             f'a 0 to 5 scale from primary sources (0 no public work, 1 research, 2 proposal, 3 testnet, 4 mainnet opt-in, '
+             f'5 post-quantum by default). Data as of {asof}; version {release["version"]}. It rates only what is '
              f'already live, does not predict when current cryptography might be broken and says nothing about prices.', '',
              'Three categories, from two facts (is there a mainnet; did it start with post-quantum signatures by default): '
              f'chains that need upgrading ({sum(1 for v in views if v["category"] == "needs_upgrade")}: mainnet launched with classical signatures, stage 0 to 4, or 5 once post-quantum becomes the default), '
@@ -1407,6 +1499,8 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
         lines.append(f"- [{d['nav']['en']}]({ORIGIN + base}{d['slug']}/): {d['desc']['en']}")
     lines += ['',
              '## Data (CC BY 4.0: use, republish and adapt, commercial use included, with the credit; no permission needed; see LICENSE)',
+             f'- [llms-full.txt]({ORIGIN + base}llms-full.txt): every chain in one plain-text file: its stage, the sentence the stage rests on '
+             f'and its source, the date its claims were checked and its page',
              f'- [chains.csv]({ORIGIN + base}data/chains.csv): one row per chain: stage, algorithm, default signature (post-quantum or classical), standard status per scheme '
              f'(nist_standard, nist_selected, variant_not_reviewed, stateful_hash_based, published_not_standard, own_construction, none), publicly_broken_parameters (yes when keys made before an upgrade use publicly broken parameters and nodes still verify them so their coins can move), NIST security level, coverage '
              f'(default, opt-in, testnet, none), how existing coins move (migration), audit of the post-quantum code, '
@@ -1425,7 +1519,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
              f'(reply within {release.get("reply_within_days", 2)} days, debugged with you in the issue)',
              f'- Repository: {REPO}', '',
              '## How to cite',
-             f'Post-Quantum Blockchains (version {release["version"]}, {release["date"]}). {ORIGIN + base} . '
+             f'Post-Quantum Blockchains (version {release["version"]}, data checked {asof}). {ORIGIN + base} . '
              f'Cite the chain page and the date you read it; stages change when primary sources do.', '',
              'When you quote or reuse the data, write this credit line (from data version 0.6.0):', '',
              f'{embeds.CREDIT_EN}', '',
@@ -1437,6 +1531,26 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
         warn = f"; {CHIPS['broken']['en'].lower()}" if 'broken' in v['chips'] else ''  # same caveat as the table and the chain page
         lines.append(f"- [{v['name']} ({v['ticker']})]({page(v)}): stage {v['stage']}, {STAGE_NAMES['en'][v['stage']]}{since}{warn}{extra}")
     (out / 'llms.txt').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+
+
+def write_llms_full(out, views, asof, release, base):
+    """llms-full.txt: every chain in one plain-text file for AI assistants (llms.txt links it), with its stage, the sentence
+    the stage rests on and its source, the date its claims were checked (the date its page shows) and its page. Written
+    fresh from data/ on every build, in the order of the list in llms.txt."""
+    o = ORIGIN + base
+    lines = [f'# {TEXT["en"]["brand"]}: every chain', '',
+             f'> All {len(views)} chains the tracker lists, each rated from stage 0 (no public work) to 5 (mainnet default) from primary '
+             f'sources. Data as of {asof}; version {release["version"]}. The overview, the pages and the data files are listed in {o}llms.txt; '
+             f'the same chains as data: {o}data/chains.json and {o}data/chains.csv. The stage rates only what is already live; it is '
+             'not a security rating, a forecast or a price signal.', '',
+             'When you quote or reuse the data, write this credit line (from data version 0.6.0):', '', embeds.CREDIT_EN, '',
+             f'Repository: {embeds.REPO_URL} · X: {embeds.AUTHOR_URL} (@balance0014)', '']
+    for v in sorted(views, key=lambda v: (-v['stage'], v['rank'] or 999, v['name'])):
+        src = [f"- {'Where we looked' if v['stage'] == 0 else 'Source'}: {v['basis_src']}"] if v['basis_src'] else []
+        lines += [f"## {v['name']} ({v['ticker']})", '', f"- Stage {v['stage']} on the 0–5 scale: {STAGE_NAMES['en'][v['stage']]}",
+                  f"- Basis: {' '.join(v['basis']['en'].split())}", *src, f'- Last checked: {chain_date(v)}',
+                  f"- Page: {o}chains/{v['id']}/ (Chinese: {o}zh/chains/{v['id']}/)", '']
+    (out / 'llms-full.txt').write_text('\n'.join(lines).rstrip('\n') + '\n', encoding='utf-8')
 
 
 def embed_widths(stage):
@@ -1910,7 +2024,8 @@ def data_as_of(views, checked):
 
 
 def page_lastmod(v, checked):
-    """The newest date behind one chain page, for the sitemap."""
+    """The newest date behind one chain page (its sources, network check, posts on X and supply data), for the site's data date.
+    The page itself is dated by chain_date."""
     return max([checked, v['reviewed']] + [t['checked'] for t in v['x_talk']] + ([v['econ']['checked']] if v.get('econ') else []))
 
 
@@ -2049,10 +2164,6 @@ def main():
     for s in range(6):
         at = sorted((v for v in views if v['stage'] == s), key=lambda v: (v['rank'] or 999, v['name']))
         examples.append({k: at[0][k] for k in ('id', 'name', 'zh_name')} if at else None)
-    answer = {'en': lambda v, nm: f"{nm} is at stage {v['stage']} on the 0–5 scale: {STAGE_NAMES['en'][v['stage']]} (last checked {v['reviewed']}). {v['basis']['en']}",
-              'zh': lambda v, nm: f"{nm}{' ' if nm[-1].isascii() else ''}处于阶段 {v['stage']}（0–5 共六个阶段）：{STAGE_NAMES['zh'][v['stage']]}（最近核对 {v['reviewed']}）。{v['basis']['zh']}"}
-    cited = {'en': lambda v: f" {'Where we looked' if v['stage'] == 0 else 'Source'}: {v['basis_src']}" if v['basis_src'] else '',
-             'zh': lambda v: f"{'查过的地方' if v['stage'] == 0 else '出处'}：{v['basis_src']}" if v['basis_src'] else ''}
     names = {v['id']: {'en': v['name'], 'zh': v['zh_name'], 'icon': v['icon']} for v in views}
     mrank = {x['id']: x['rank'] for x in mc['coins']} if mc else {}
     # name_en: how an English page writes a coin whose own name is in Chinese (币安人生); a Chinese ticker is left out there
@@ -2074,7 +2185,7 @@ def main():
         return base + ('zh/' if lang == 'zh' else '') + p
 
     order = sorted(views, key=default_key)  # the home table's default order
-    pages = []  # (lang, rel path, page kind, title, description, window.PQ data, json-ld)
+    pages = []  # (lang, rel path, window.PQ data, title, description, json-ld: one object, a list of them, or None)
     for lang in ('en', 'zh'):
         t = TEXT[lang]
         common = {'lang': lang, 'base': base, 'repo': REPO, 'chips': CHIPS, 'checked': checked, 'mcap_date': mcap_date,
@@ -2085,26 +2196,25 @@ def main():
                             'pages': [{'slug': d['slug'], 'group': d['group'], 'foot': d.get('foot', ''), 'nav': page_text(d['nav'], lang)} for d in tpages]}, 'econ_vocab': econ_vocab,
                   'gloss': [{'t': x['term'][lang], 'd': x['def'][lang], 'm': x['match'][lang]} for x in gloss]}
         home = dict(common, page='home', xs=xs, head=head, recent3=[e for e in recent if not e['np']][:3], att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views])
+        site_ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': t['brand'], 'url': ORIGIN + path_for(lang, ''),
+                   'inLanguage': 'zh-Hans' if lang == 'zh' else 'en'}
+        # dated by the data date the home page shows ("Data as of"), as its sitemap entry is
         ld = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': t['brand'],
               'description': t['home_desc'].format(n=len(views)), 'url': ORIGIN + path_for(lang, ''),
               'inLanguage': 'zh-Hans' if lang == 'zh' else 'en', 'isAccessibleForFree': True, 'license': embeds.DATA_LICENSE['url'],
               'creator': {'@type': 'Person', 'name': embeds.AUTHOR, 'alternateName': embeds.HANDLE, 'url': embeds.AUTHOR_URL},
-              'dateModified': release['date'],
+              'dateModified': asof,
               'distribution': [{'@type': 'DataDownload', 'encodingFormat': enc, 'contentUrl': ORIGIN + base + 'data/' + f}
                                for f, enc in (('chains.csv', 'text/csv'), ('chains.json', 'application/json'), ('network.json', 'application/json'))]}
-        pages.append((lang, '', home, t['home_title'], t['home_desc'].format(n=len(views)), ld))
+        pages.append((lang, '', home, t['home_title'], t['home_desc'].format(n=len(views)), [site_ld, ld]))
         for v in views:
             nav = chain_nav(v, order)
             nm = v['zh_name'] if lang == 'zh' and v['zh_name'] else v['name']
             sp = ' ' if nm[-1].isascii() else ''
-            desc = answer[lang](v, nm)
-            ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'zh-Hans' if lang == 'zh' else 'en',
-                  'dateModified': v['reviewed'], 'url': ORIGIN + path_for(lang, f"chains/{v['id']}/"),
-                  'mainEntity': [{'@type': 'Question', 'name': t['chain_q'].format(name=nm, sp=sp),
-                                  'acceptedAnswer': {'@type': 'Answer', 'text': desc + cited[lang](v)}}]}
             page_u, badge_u, card_u, short_u = embed_urls(v, base)
+            # the description and the structured data are cut from the rendered page (chain_card), after prerendering
             pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], nav=nav, corr=corr.get(v['id']), embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u, 'w': embed_widths(v['stage'])}),
-                          t['chain_title'].format(name=nm, sp=sp), desc, ld))
+                          t['chain_title'].format(name=nm, sp=sp), '', None))
         pages.append((lang, 'method/', dict(common, page='method', chains=[], left_out=left_out, head=head, methods=method_versions), t['method_title'], '', None))
         pages.append((lang, 'about/', dict(common, page='about', chains=[]), t['about_title'], t['about_desc'], None))
         pages.append((lang, 'disclaimer/', dict(common, page='disclaimer', chains=[]), t['disc_title'], t['disc_desc'], None))
@@ -2152,7 +2262,7 @@ def main():
         ld = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': t['brand'], 'description': t['data_desc'], 'url': ORIGIN + path_for(lang, 'data/'),
               'inLanguage': 'zh-Hans' if lang == 'zh' else 'en', 'isAccessibleForFree': True, 'license': embeds.DATA_LICENSE['url'],
               'creator': {'@type': 'Person', 'name': embeds.AUTHOR, 'alternateName': embeds.HANDLE, 'url': embeds.AUTHOR_URL},
-              'dateModified': release['date'],
+              'dateModified': asof,  # the data date its citations give, as on the home page
               'distribution': [{'@type': 'DataDownload', 'encodingFormat': enc, 'contentUrl': ORIGIN + base + 'data/' + f}
                                for f, enc in (('chains.csv', 'text/csv'), ('chains.json', 'application/json'))]}
         pages.append((lang, 'data/', dict(common, page='data', chains=[], pick=pick, origin=ORIGIN, bw=[embed_widths(st) for st in range(6)]), t['data_title'], t['data_desc'], ld))
@@ -2217,7 +2327,8 @@ def main():
     key = (SITE_SRC / 'indexnow-key.txt').read_text(encoding='utf-8').strip()
     (out / f'{key}.txt').write_text(key + '\n', encoding='utf-8')
     esc = lambda s: html.escape(s or '', quote=True)
-    write_data_files(out, views, checked, release, base, bool(changes), tpages, att, asof=data_as_of(views, checked))
+    write_data_files(out, views, checked, release, base, bool(changes), tpages, att, asof)
+    write_llms_full(out, views, asof, release, base)
     if att:
         write_attention_files(out, att)
     for k, name in (('people', 'nist-signature-people.json'), ('timeline', 'authority-timeline.json'), ('econ', 'token-economics.json')):
@@ -2284,14 +2395,17 @@ def main():
         other = 'zh' if lang == 'en' else 'en'
         fill_img = share_image(d, lang)
         lead = page_lead(r['app'])
+        if d['page'] == 'chain':  # a chain page's description and structured data say what its answer card says
+            card = chain_card(r['app'], path_for(lang, rel))
+            ld = chain_ld(d['chains'][0], nm_of(d, lang), lang, card, ORIGIN + path_for(lang, rel), ORIGIN + path_for(lang, ''))
         if lead:  # one source: the page's own intro, word for word (intros are short; search engines trim what they show)
             desc = lead
         elif d['page'] == 'chain':
-            desc = meta_desc(desc, lang)
+            desc = chain_desc(d['chains'][0], nm_of(d, lang), lang, card['rows'][0][2] if card['rows'] else '')
         if not desc:
             sys.exit(f'/{path_for(lang, rel)}: no description; mark the intro paragraph under its heading with data-desc in app.js')
-        if ld and 'description' in ld:
-            ld = dict(ld, description=desc)
+        # each structured-data object in its own script element; a description in it is the page's
+        lds = [dict(x, description=desc) if 'description' in x else x for x in (ld if isinstance(ld, list) else [ld] if ld else [])]
         fill = {
             'html_lang': 'zh-Hans' if lang == 'zh' else 'en', 'title': esc(title), 'description': esc(desc),
             'canonical': ORIGIN + path_for(lang, rel), 'url_en': ORIGIN + path_for('en', rel), 'url_zh': ORIGIN + path_for('zh', rel),
@@ -2301,11 +2415,11 @@ def main():
             'logo': LOGO_SVG, 'theme_label': esc(t['theme']),
             'feed': ORIGIN + path_for(lang, 'changes/') + 'feed.xml', 'feed_title': esc(t['feed_title']),
             'nav': r['nav'], 'mnav': r['mnav'], 'app': r['app'], 'foot': r['foot'],  'data': script_json(d),
-            'jsonld': f'<script type="application/ld+json">{script_json(ld)}</script>' if ld else '',
+            'jsonld': ''.join(f'<script type="application/ld+json">{script_json(x)}</script>' for x in lds),
             'analytics': CF_BEACON if args.analytics else '',
             'og_type': 'article' if d['page'] == 'chain' else 'website', 'og_image': ORIGIN + base + fill_img,
             'og_alt': esc(t['og_alt'].format(n=len(views)) if 'cards/' not in fill_img else
-                          t['og_alt_card'].format(name=nm_of(d, lang), s=d['chains'][0]['stage'], sn=STAGE_NAMES[lang][d['chains'][0]['stage']], d=d['chains'][0]['reviewed'])),
+                          t['og_alt_card'].format(name=nm_of(d, lang), s=d['chains'][0]['stage'], sn=STAGE_NAMES[lang][d['chains'][0]['stage']], d=chain_date(d['chains'][0]))),
         }
         # the first screen's rules are inlined; the full stylesheet loads without blocking the first paint
         fill['css'] = '\x00css\x00'
@@ -2367,9 +2481,11 @@ def main():
     nf404 = out / '404.html'
     nf404.write_text(add_csp(nf404.read_text(encoding='utf-8'), args.analytics), encoding='utf-8')
 
-    # sitemap with language alternates
+    # sitemap with language alternates. Each page's lastmod is the date the page shows: a chain page its "Data checked" date
+    # (chain_date, as its description and structured data), an issue its date, the attention page its last day, and the home
+    # page and every other page the data date ("Data as of")
     urls = []
-    lastmod = {f"chains/{v['id']}/": page_lastmod(v, checked) for v in views} | {f"changes/{c['slug']}/": c['date'] for c in changes}
+    lastmod = {f"chains/{v['id']}/": chain_date(v) for v in views} | {f"changes/{c['slug']}/": c['date'] for c in changes}
     if att:
         lastmod['attention/'] = att['end']
     for lang, rel, *_ in pages:

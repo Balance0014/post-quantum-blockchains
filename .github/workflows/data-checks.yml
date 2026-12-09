@@ -51,6 +51,8 @@ jobs:
         run: python3 -B tests/test_changes_page.py
       - name: 'The attention merge (a Grok reply: complete UTC days only, ai_only taken off, days replaced and listed) on a fixture (tests/test_attention_merge.py)'
         run: python3 -B tests/test_attention_merge.py
+      - name: 'What search engines and AI assistants read: chain-page descriptions within the limits and quoting the page, one date per chain page (description, FAQPage, sitemap, header), WebSite, BreadcrumbList and three FAQ answers written on the page, llms-full.txt (tests/test_seo_head.py)'
+        run: python3 -B tests/test_seo_head.py
       - name: English pages have no Chinese; Chinese pages use Latin script only for names; every share card (og/twitter image, alt, locale) is in the page language (scripts/lang_purity.py says which)
         run: python3 -B scripts/lang_purity.py --site _site
       - name: Every outlet (license, READMEs, citation, llms.txt, each chains.csv row, each API file, badges, cards, page footers, this version's archived images) names the repository and @balance0014 (scripts/credit_check.py says which)
