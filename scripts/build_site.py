@@ -733,6 +733,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'x_talk': sorted(c.get('x_talk') or [], key=lambda t: t['date'], reverse=True),
         # no company or foundation and no named developer on X: the X block shows this note (and the 7-day community count, when there is one)
         'no_team': bool(c.get('no_team')), 'no_team_note': c.get('no_team_note'),
+        'x_count': c.get('x_community_7d') and {'n': c['x_community_7d'], 'from': c['x_community_7d_window']['start'][:10], 'to': c['x_community_7d_window']['end'][:10]},
         # 0.7.4 (12-09): a stage sentence may be cut into parts, each with the source that backs it (basis_parts)
         'basis_parts': [{'en': x['en'], 'zh': x['zh'], 'url': x['url'], 'label': x['label']} for x in c.get('basis_parts') or []],
         'basis_src': bsrc, 'basis_lbl': (c.get('basis_cite') or {}).get('label'), 'basis_grade': bgrade, 'basis_more': c.get('stage_basis_more'),
