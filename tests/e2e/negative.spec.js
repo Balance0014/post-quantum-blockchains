@@ -155,6 +155,19 @@ test.describe('When data or scripts are missing', () => {
     await expect(page.locator('#check-q')).toHaveValue('ethereum');
   });
 
+  test('a link with filters, the script arriving after the first paint: the filter chips, their × and the count show', async ({ page, u }) => {
+    // 12-09: on phones the bar was hidden by .list-h:has(.active-f:empty); painted empty before app.js ran, WebKit (iPhone)
+    // kept it hidden after the chips were filled in, so the × could not be tapped
+    await page.route('**/assets/app.js*', async (route) => { await new Promise((r) => setTimeout(r, 1500)); await route.continue(); });
+    await page.goto(u('#chains?stage=5&cat=native'));
+    await expect(page.locator('#tbody tr.row').first()).toBeAttached();
+    const x = page.locator('#active [data-unset="stage"]');
+    await expect(x).toBeVisible();
+    await expect(page.locator('#count')).toBeVisible();
+    await x.click({ timeout: 10000 });
+    await expect(page.locator('#active [data-unset]')).toHaveCount(1);
+  });
+
   test('the script file fails to load: the page is not white, it shows the table (written ahead of time) and the data links', async ({ page, u }) => {
     await page.route('**/assets/app.js*', (route) => route.abort());
     await page.goto(u(''));

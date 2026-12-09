@@ -74,17 +74,25 @@ async function embedLinks(page, request) {
   return urls;
 }
 
+// Tests that visit every chain page go in batches of 15, one test each: all of them in one test took Firefox past the 90 s
+// limit on a slow CI machine (12-09). The ids come from the data file; the first test checks the site lists the same chains.
+const CHAIN_IDS = require('../../data/chains.json').chains.map((c) => c.id);
+const BATCHES = Array.from({ length: Math.ceil(CHAIN_IDS.length / 15) }, (_, i) => CHAIN_IDS.slice(i * 15, i * 15 + 15));
+
 test.describe('Chain pages', () => {
-  test('Every chain page loads, with its answer and a way back', async ({ page, u, request }) => {
+  test('The site lists every chain of the data file (the batches below cover them all)', async ({ request }) => {
     const ids = (await (await request.get('data/chains/index.json')).json()).chains.map((c) => c.id);
     expect(ids.length).toBeGreaterThan(60);
-    for (const id of ids) {
+    expect([...ids].sort()).toEqual([...CHAIN_IDS].sort());
+  });
+  BATCHES.forEach((batch, i) => test(`Every chain page loads, with its answer and a way back (${i + 1}/${BATCHES.length})`, async ({ page, u }) => {
+    for (const id of batch) {
       const r = await page.goto(u(`chains/${id}/`));
       expect(r.status(), id).toBe(200);
       await expect(page.locator('h1'), id).toBeVisible();
       await expect(page.locator('.crumb a'), id).toBeVisible();
     }
-  });
+  }));
 
   // 0.7.4 (12-09): the network row gives the block's own time (UTC) and the day it was checked, never "N min ago";
   // a check more than 36 hours old shows no status at all ("Running" included), on every chain page alike
@@ -1116,17 +1124,16 @@ test.describe('Each thing said once', () => {
       expect(await page.locator('main').evaluate(repeated), p || 'home').toEqual([]);
     }
   });
-  test('Running text on every chain page has no sentence twice', async ({ page, u, request, phone }) => {
+  BATCHES.forEach((batch, i) => test(`Running text on every chain page has no sentence twice (${i + 1}/${BATCHES.length})`, async ({ page, u, phone }) => {
     test.skip(phone, 'the text is the same at every width');
-    const ids = (await (await request.get('data/chains/index.json')).json()).chains.map((c) => c.id);
     const bad = [];
-    for (const id of ids) {
+    for (const id of batch) {
       await page.goto(u(`chains/${id}/`));
       const r = await page.locator('main').evaluate(repeated);
       if (r.length) bad.push(`${id}: ${r.join(' | ')}`);
     }
     expect(bad).toEqual([]);
-  });
+  }));
   // 12-03: a Chinese date followed by a time kept its space ("2025-11-28 00:00 UTC", never "2025-11-2800:00")
   test('A date followed by a time keeps the space between them', async ({ page, u, lang }) => {
     await page.goto(u('chains/neptune-privacy/'));

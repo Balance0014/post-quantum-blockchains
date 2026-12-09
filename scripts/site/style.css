@@ -795,9 +795,9 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 .cw{min-width:0}
 .cum .ann{font-size:var(--t-xs)}
 .sortl{display:contents}
-.list-h:has(.active-f:empty){justify-content:flex-end}
+.list-h.nf{justify-content:flex-end}
 /* phones, no filter on: "104 of 104 chains" only repeats the heading, so it stays for screen readers but takes no room */
-@media (max-width:640px){.list-h:has(.active-f:empty){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media (max-width:640px){.list-h.nf{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 @media (max-width:640px){.cum .xax span.d2{display:none}}
 .who{display:grid;gap:var(--sp-2);margin-top:var(--sp-4);padding-top:var(--sp-4);border-top:1px solid var(--line)}
 .who-r{display:grid;grid-template-columns:150px minmax(0,1fr);gap:var(--sp-3);align-items:baseline;font-size:var(--t-sm)}
