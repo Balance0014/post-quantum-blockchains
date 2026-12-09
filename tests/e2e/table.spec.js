@@ -122,13 +122,16 @@ test.describe('Chains table: sorting', () => {
 });
 
 test.describe('Chains table: filters', () => {
-  test('Every filter option alone and with one other: chip counts, the shown count and the rows agree with the data', async ({ page, u }) => {
+  test('Every filter option alone and with one other: chip counts, the shown count and the rows agree with the data', async ({ page, u, browserName }) => {
     test.setTimeout(240_000);
     await go(page, u);
     if (await page.locator('#fopen').isVisible()) await page.locator('#fopen').click(); // phones: the filters open in a sheet
     await page.locator('#fsheet details.moref').evaluate((d) => { d.open = true; });
     const chips = await page.locator('#fsheet .fbtn[data-k]').evaluateAll((b) => b.filter((x) => x.dataset.v !== '').map((x) => [x.dataset.k, x.dataset.v]));
     expect(chips.length).toBeGreaterThan(20);
+    // the time grows with the options (more chains bring more of them); a filter click itself takes about 10 ms in every engine,
+    // the rest is the test driving the browser, slowest in WebKit on the CI machine (欠账总表 §5.3: 4.1 min against 4 min)
+    test.setTimeout(60_000 + chips.length * (browserName === 'webkit' ? 8_000 : 4_000));
     const bad = [];
     const chip = (k, v) => page.locator(`#fsheet .fbtn[data-k="${k}"][data-v="${v}"]`);
     for (const [k, v] of chips) {
