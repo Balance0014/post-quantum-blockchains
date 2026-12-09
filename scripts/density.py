@@ -43,10 +43,20 @@ MIN_PHRASE = {'zh': 10, 'en': 30}
 TEMPLATE_ROWS = {'en': ('Status: ', ' · Source ↗'), 'zh': ('状态：', ' · 出处 ↗')}
 
 
+# An X post's fixed check line, "Post ↗ · this post checked <date>" (app.js), is the same template under every post: the
+# same check day under two posts is not a fact written twice. Only this exact prefix followed by a date in the page's own
+# format (zh 2026-12-09, en 9 Dec 2026), nothing else (0.7.4, 12-09).
+POST_CHECKED = {'en': 'Post ↗ · this post checked ', 'zh': '原帖 ↗ · 本帖核对 '}
+POST_DATE = {'en': re.compile(r'\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}'), 'zh': re.compile(r'\d{4}-\d{2}-\d{2}')}
+
+
 def is_template_row(text, lang):
     pre, suf = TEMPLATE_ROWS[lang]
     mid = text[len(pre):-len(suf)] if text.startswith(pre) and text.endswith(suf) else None
-    return mid is not None and 0 < len(mid) <= 40 and ' · ' not in mid
+    if mid is not None and 0 < len(mid) <= 40 and ' · ' not in mid:
+        return True
+    pre = POST_CHECKED[lang]
+    return text.startswith(pre) and bool(POST_DATE[lang].fullmatch(text[len(pre):]))
 VOID = {'br', 'img', 'input', 'meta', 'link', 'hr', 'source', 'wbr', 'col', 'area', 'base', 'track'}
 
 

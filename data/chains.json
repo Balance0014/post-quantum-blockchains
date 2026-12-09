@@ -6184,7 +6184,7 @@
       "en": "Wrote up what they describe, as far as they can find, as the first payment on Ethereum Classic with a post-quantum signature: a leanSPHINCS signature checked by their skinnyCAT contract, an unaudited educational demo."
      },
      "url": "https://x.com/classix_dev/status/2125445041321885889",
-     "checked": "2026-11-28"
+     "checked": "2026-12-09"
     },
     {
      "date": "2026-11-25",
@@ -11289,12 +11289,12 @@
     "value": "available",
     "en": "A holder can move coins to a P2MR address and spend them with an XMSS signature.",
     "zh": "持币人可以把币转进 P2MR 地址，再用 XMSS 签名花出。",
-    "source_url": "https://github.com/pearl-research-labs/pearl/issues/113",
+    "source_url": "https://blockbook.pearlresearch.ai/tx/1fc2168472af90dfbcd9cd6392b914c40150ce5eedaefa5d0bd60a02fbaa2b53",
     "grade": "primary",
-    "date": "2026-05-20",
+    "date": "2026-05-19",
     "source_label": {
-     "en": "GitHub · pearl-research-labs/pearl · issue #113",
-     "zh": "GitHub · pearl-research-labs/pearl · 议题 #113"
+     "en": "Mainnet transaction 1fc216…",
+     "zh": "主网交易 1fc216…"
     }
    },
    "checks": [

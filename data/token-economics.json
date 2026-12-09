@@ -2038,7 +2038,11 @@
     {
      "field": "consensus",
      "url": "https://raw.githubusercontent.com/pearl-research-labs/pearl/master/node/chaincfg/params.go",
-     "quote": "These variables are the chain proof-of-work limit parameters for each default"
+     "quote": "These variables are the chain proof-of-work limit parameters for each default",
+     "label": {
+      "en": "Node code: chaincfg/params.go",
+      "zh": "节点代码：chaincfg/params.go"
+     }
     },
     {
      "field": "supply_cap",
