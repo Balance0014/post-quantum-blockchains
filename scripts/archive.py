@@ -37,7 +37,8 @@ def current():
     data, mc, mcap_date, checked, views = B.site_views()
     release = json.loads((ROOT / 'data' / 'release.json').read_text(encoding='utf-8'))
     return {'version': B.data_version(release['version']), 'release': release['version'],
-            'fingerprint': B.shot_fingerprint(views, B.milestone_months(views, checked)), 'date': B.data_as_of(views, checked)}
+            'fingerprint': B.shot_fingerprint(views, B.milestone_months(views, checked)), 'cards_fingerprint': B.card_fingerprint(views),
+            'date': B.data_as_of(views, checked)}
 
 
 def sha(p):
@@ -58,7 +59,8 @@ def check():
     elif (gone := sorted(set(B.CHART_IDS.values()) - set(json.loads(m.read_text(encoding='utf-8'))['files']))):
         errors.append(f'archive/v/{cur["version"]}/ has no image for chart {", ".join(gone)}; every chart ID needs one. '
                       'Delete the folder and run: python3 scripts/archive.py')
-    elif json.loads(m.read_text(encoding='utf-8'))['fingerprint'] != cur['fingerprint']:
+    elif (json.loads(m.read_text(encoding='utf-8'))['fingerprint'] != cur['fingerprint']
+          or json.loads(m.read_text(encoding='utf-8')).get('cards_fingerprint', cur['cards_fingerprint']) != cur['cards_fingerprint']):
         errors.append(f'the chart data changed since data version {cur["version"]} was archived. Raise the version in '
                       'data/release.json and CITATION.cff, then run: python3 scripts/archive.py')
     cff = (ROOT / 'CITATION.cff').read_text(encoding='utf-8')
@@ -162,7 +164,7 @@ def render():
         (out / 'SHA256SUMS').write_text(''.join(f'{sha(out / f)}  {f}\n' for f in files), encoding='utf-8')
         files = sorted(files + ['SHA256SUMS'])
         manifest = {'version': cur['version'], 'release': cur['release'], 'date': cur['date'], 'fingerprint': cur['fingerprint'],
-                    'files': sorted(shots['files'], key=lambda n: (n.startswith('cards/'), n)), 'dims': shots['dims'],
+                    'cards_fingerprint': cur['cards_fingerprint'], 'files': sorted(shots['files'], key=lambda n: (n.startswith('cards/'), n)), 'dims': shots['dims'],
                     'data': list(DATA_FILES), 'sha256': {f: sha(out / f) for f in files}}
         (out / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
         B.ARCHIVE.mkdir(parents=True, exist_ok=True)

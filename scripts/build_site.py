@@ -908,16 +908,34 @@ def data_version(version):
 
 
 def shot_fingerprint(views, months):
-    """Everything the archived images draw, so the build can tell whether they still match the data."""
-    top = sorted((v for v in views if v['rank'] is not None), key=lambda v: v['rank'])
+    """Everything the archived charts draw, so the build can tell whether they still match the data. The daily patrol's
+    fields (rank order, blocks, releases, commits) are not in it: C01 draws which chains are in the top and their stages,
+    not their order. The chain cards have their own fingerprint (card_fingerprint)."""
+    top = [v for v in views if v['rank'] is not None]
     since = sorted((v for v in views if v['stage'] >= 4 and v['since']), key=lambda v: (v['since']['date'], v['name']))
-    doc = {'top': [(v['id'], v['stage']) for v in top],
+    doc = {'top': sorted((v['id'], v['stage']) for v in top),
            'since': [(v['since']['date'], v['id'], v['stage'], v['since']['grade'], v['category']) for v in since],
            'undated': sorted(v['id'] for v in views if v['stage'] >= 4 and not v['since']),
            'months': months['months'],
-           'algo': [(v['id'], v['stage'], v['nist']) for v in views if v['stage'] >= 2 and v['nist']],
-           'cards': [(v['id'], v['name'], v['zh_name'], v['stage'], v['reviewed'], bool(v['icon'])) for v in views]}
+           'algo': [(v['id'], v['stage'], v['nist']) for v in views if v['stage'] >= 2 and v['nist']]}
     return hashlib.sha256(json.dumps(doc, sort_keys=True, ensure_ascii=False, default=str).encode('utf-8')).hexdigest()[:16]
+
+
+def card_fingerprint(views):
+    """Only what a chain card shows (name, ticker, stage, check date, logo), so the daily patrol (ranks, blocks,
+    releases, commits) never takes a chain page's own card away; a new stage or review date does (0.7.4, 12-09)."""
+    doc = sorted((v['id'], v['name'], v['zh_name'], v.get('ticker'), v['stage'], v['reviewed'], bool(v['icon'])) for v in views)
+    return hashlib.sha256(json.dumps(doc, ensure_ascii=False, default=str).encode('utf-8')).hexdigest()[:16]
+
+
+def matching_shots(cur, fp, cfp):
+    """The archived images of the current data version that still match the data. Charts and chain cards match
+    separately: a chart change leaves the cards in place, and the other way round."""
+    if not cur:
+        return None
+    ok = {False: cur['fingerprint'] == fp, True: cur.get('cards_fingerprint') == cfp}
+    files = [f for f in cur['files'] if ok[f.startswith('cards/')]]
+    return {'v': cur['version'], 'date': cur['date'], 'files': files} if files else None
 
 
 def archives():
@@ -1960,9 +1978,9 @@ def main():
     release = {'version': release['version'], 'date': release['published_on'],
                'data_version': data_version(release['version'])}
     archs = archives()
-    fp = shot_fingerprint(views, months)
+    fp, cfp = shot_fingerprint(views, months), card_fingerprint(views)
     cur = next((a for a in archs if a['version'] == release['data_version']), None)
-    shots = {'v': cur['version'], 'date': cur['date'], 'files': cur['files']} if cur and cur['fingerprint'] == fp else None
+    shots = matching_shots(cur, fp, cfp)
     if not shots:
         print(f"note: no images for data version {release['data_version']} match the data yet (python3 scripts/archive.py renders them); "
               'chart downloads and chain share cards are left out', file=sys.stderr)
