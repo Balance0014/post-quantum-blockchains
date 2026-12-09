@@ -113,7 +113,7 @@
   /* at most n lines, and never a cut sentence (专页 12-10: a shared image never ends text in "…"): what does not fit keeps
      its first whole sentences, or its first parts between " · "; when not even the first one fits, nothing is drawn and the
      text is recorded in CUTS, which scripts/site/og_cards.js and the browser tests require to stay empty */
-  let CUTS = [];
+  let CUTS = [], HEADY = 0;
   /* the text whole in n lines; else (trim) its first whole sentences, or the summary before a lead colon ("Nothing
      post-quantum at the protocol level: …"), which the authors write as the claim itself; never part of a sentence, never a
      clause after a semicolon (it is often the caveat); null when neither fits */
@@ -212,6 +212,27 @@
     x.textAlign = "left"; x.textBaseline = "alphabetic";
   }
   /* flat colour, no gradient: a link card stays near 100 KB instead of 600 (every pixel of a gradient is its own colour) */
+  /* the tallest empty band between the first and the last thing drawn, as a share of the height (专页 12-10: a square news
+     image had ~500 px of nothing in the middle; the browser tests keep it under a limit for every image) */
+  function band(x, W2, H) {
+    const d = x.getImageData(0, 0, W2, H).data, b = [parseInt(C.bg.slice(1, 3), 16), parseInt(C.bg.slice(3, 5), 16), parseInt(C.bg.slice(5, 7), 16)];
+    let first = -1, run = 0, max = 0, start = 0;
+    for (let r = 8; r < H; r++) {
+      let empty = true;
+      for (let c = 0, i = r * W2 * 4; c < W2; c += 2, i += 8) if (Math.abs(d[i] - b[0]) + Math.abs(d[i + 1] - b[1]) + Math.abs(d[i + 2] - b[2]) > 24) { empty = false; break; }
+      if (empty) { if (first >= 0) run++; } else { if (first < 0) first = r; else if (run > max) { max = run; start = r - run; } run = 0; }
+    }
+    return { max, start };
+  }
+  /* content that ends high leaves its room under it: move it down by half the gap, so it sits between the head and the foot */
+  function settle(x, W2, H) {
+    let b = band(x, W2, H);
+    if (b.max / H > 0.15 && b.start > HEADY + 4) {
+      const sh = Math.floor(b.max / 2), im = x.getImageData(0, HEADY, W2, b.start - HEADY);
+      x.fillStyle = C.bg; x.fillRect(0, HEADY, W2, b.start - HEADY + sh); x.putImageData(im, 0, HEADY + sh); b = band(x, W2, H);
+    }
+    return Math.round(b.max / H * 1000) / 1000;
+  }
   function bg(x, W2, H) {
     x.fillStyle = C.bg; x.fillRect(0, 0, W2, H);
     x.fillStyle = C.acc; x.fillRect(0, 0, W2, 6);
@@ -224,7 +245,7 @@
     const dw = date ? x.measureText(date).width + 24 : 0;
     x.fillText(clamp(x, w("brand") + (eyebrow ? `  ·  ${eyebrow}` : ""), W2 - pad * 2 - s - 14 - dw, 1)[0], pad + s + 14, pad - 4 + s * 0.68);
     if (date) { x.textAlign = "right"; x.fillStyle = C.ink3; x.fillText(date, W2 - pad, pad - 4 + s * 0.68); x.textAlign = "left"; }
-    return pad + s + 10;
+    HEADY = pad + s + 10; return HEADY;
   }
   /* the foot every image carries, in small type under the content: the hook and the address it lands on, where to report a
      missing or misplaced chain (images to post), then our source, date, version and licence (always) and the maker's name */
@@ -425,7 +446,13 @@
     /* the reason, as the stage history (or the chain's timeline) says it, and its source */
     const src = f.url ? `${w("src_l")}${host(f.url)}` : "";
     x.fillStyle = C.ink; y = para(x, T(f), pad, y + (land ? 38 : 46), full, land ? 23 : 25, land ? 30 : 34, land ? 3 : 6, bottom - (src ? 34 : 0));
-    if (src && y + 28 <= bottom) { fnt(x, 500, land ? 20 : 22, SANS); x.fillStyle = C.ink3; x.fillText(clamp(x, src, full, 1)[0], pad, y + 30); }
+    if (src && y + 28 <= bottom) { fnt(x, 500, land ? 20 : 22, SANS); x.fillStyle = C.ink3; x.fillText(clamp(x, src, full, 1)[0], pad, y + 30); y += 30; }
+    /* the square has room: what it means for holders today, and what to watch next, each only whole */
+    if (!land) for (const [label, text] of [[w("s02"), FACT.today(c)], [w("s05"), nextStep(c)]]) {
+      if (!text) continue; fnt(x, 500, 25, SANS); const top = y + 50 + 36, k = Math.floor((bottom - top) / 34) + 1;
+      if (k < 1 || !whole(x, text, full, Math.min(4, k))) continue;
+      y += 50; fnt(x, 600, 22, SANS); x.fillStyle = C.ink3; x.fillText(label, pad, y); x.fillStyle = C.ink; y = para(x, text, pad, y + 36, full, 25, 34, 4, bottom);
+    }
   }
 
   /* one number counted from the data (or a published figure, credited), with what it counts and the chains it counts */
@@ -448,6 +475,10 @@
     else { x.fillStyle = C.ink2; y = para(x, what, pad, base + 52, full, 30, 40, 3, bottom - 70) + 22; }
     const srcY = (yy) => Math.min(yy + 32, bottom);
     if (cs.length && !n.id.startsWith("expo-") && y + (land ? 40 : 50) <= bottom - 34) y = await chips(x, cs, pad, y, full, land ? 30 : 38, land ? 23 : 25, land ? 2 : 3);
+    /* a published figure is about one chain: where that chain stands, on the scale */
+    if (n.id.startsWith("expo-") && cs[0] && y + (land ? 96 : 130) <= bottom - 40) { const c0 = cs[0], sh = land ? 34 : 44;
+      y += land ? 30 : 44; fnt(x, 600, land ? 24 : 28, SANS); x.fillStyle = C.ink; x.fillText(`${name(c0)} · ${L("stage_word")} ${c0.stage} · ${stageName(c0.stage)}`, pad, y);
+      y += land ? 14 : 18; scale(x, c0.stage, pad, y, land ? 560 : full, sh); y += sh; }
     fnt(x, 500, land ? 20 : 22, SANS); x.fillStyle = C.ink3; lines(x, clamp(x, n.src, full, 2), pad, srcY(y), Math.round(Math.max(land ? 20 : 22, FLOOR) * 1.25));
   }
 
@@ -655,16 +686,16 @@
     await Promise.all([fonts(), ...[...ids].map(chainOf).filter((c) => c && iconSrc(c)).map((c) => img(iconSrc(c)))]);
     SZ = SIZES[job.size] ? job.size : "og";
     const [W2, H] = SIZES[SZ];
-    FLOOR = SZ === "og" ? 0 : Math.round(W2 * 22 / 1080); MIN = Infinity; CUTS = [];
+    FLOOR = SZ === "og" ? 0 : Math.round(W2 * 22 / 1080); MIN = Infinity; CUTS = []; HEADY = 0;
     const cv = canvas || document.createElement("canvas");
     cv.width = W2; cv.height = H;
     const x = cv.getContext("2d");
     x.textBaseline = "alphabetic"; x.textAlign = "left";
     await KINDS[job.kind](x, W2, H, job);
-    api.minFont = MIN; api.cuts = CUTS;
+    api.minFont = MIN; api.cuts = CUTS; api.band = settle(x, W2, H);
     return cv;
   }
-  const api = window.PQCards = { minFont: 0, cuts: [], draw, meta, SIZES, scopeIds, titleFor, top20, chainOf, lead, scheme, exposed, nextStep, deadline, canUse, hookOf, upRecent, w,
+  const api = window.PQCards = { minFont: 0, cuts: [], band: 0, draw, meta, SIZES, scopeIds, titleFor, top20, chainOf, lead, scheme, exposed, nextStep, deadline, canUse, hookOf, upRecent, w,
     /* for scripts/og_cards.py: one job in, a PNG data URL out */
     png: async (job) => (await draw(job)).toDataURL("image/png") };
 })();
