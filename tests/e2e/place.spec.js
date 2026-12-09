@@ -9,7 +9,7 @@ const sample = () => {
   const fr = []; window.__fr = fr;
   const tick = () => {
     const b = document.body, de = document.documentElement;
-    fr.push({ y: Math.round(window.scrollY), vis: !!b && !!document.getElementById('app') && getComputedStyle(b).visibility !== 'hidden', theme: de.getAttribute('data-theme') });
+    fr.push({ y: Math.round(window.scrollY), vis: !!b && !!document.getElementById('app') && getComputedStyle(b).visibility !== 'hidden', theme: de ? de.getAttribute('data-theme') : null }); // Firefox runs this before the root element exists
     if (fr.length < 90) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);

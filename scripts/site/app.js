@@ -3830,15 +3830,18 @@ const PLACE = (() => {
     set(KEY, all); last = k;
   };
   /* rec.x: from the other language, whose text has other heights: a box across the top edge keeps its fraction, not its pixels */
+  /* true once the place is reached (the page may still be too short to scroll there: fonts and lazy sections pending) */
   const apply = (rec) => {
     for (const a of rec.a || []) {
       const el = find(a);
       if (!el || !el.getClientRects().length) continue;
-      const r = el.getBoundingClientRect();
-      window.scrollBy(0, r.top - (rec.x && a.frac != null ? -a.frac * r.height : a.off));
-      return;
+      const r = el.getBoundingClientRect(), want = rec.x && a.frac != null ? -a.frac * r.height : a.off;
+      window.scrollBy(0, r.top - want);
+      return Math.abs(el.getBoundingClientRect().top - want) < 40;
     }
-    window.scrollTo(0, rec.x ? rec.f * (document.documentElement.scrollHeight - window.innerHeight) : rec.y);
+    const y = rec.x ? rec.f * (document.documentElement.scrollHeight - window.innerHeight) : rec.y;
+    window.scrollTo(0, y);
+    return Math.abs(window.scrollY - y) < 40;
   };
   /* put it back now, after the next frames, once fonts and images have loaded and a little later (lazily drawn sections
      settle their height as they come near), unless the reader has started to scroll, touch or type */
@@ -3853,13 +3856,15 @@ const PLACE = (() => {
     INPUT.forEach((k) => window.addEventListener(k, stop, { capture: true, passive: true }));
     const root = document.documentElement;
     /* the page was held hidden only while its state (filters in the address) was not drawn yet: show it once it is in place */
-    const go = () => { if (!done) apply(rec); root.classList.remove("pq-hold"); };
+    /* 欠账总表 §5.2: Firefox paints before the place is put back (no render-blocking), so the page stays hidden until the
+       place is reached, or at the last try */
+    const go = (last) => { if ((done || apply(rec)) || last === true) root.classList.remove("pq-hold"); };
     go(); requestAnimationFrame(() => { go(); requestAnimationFrame(go); });
     if (document.fonts) document.fonts.ready.then(() => requestAnimationFrame(go));
     if (document.readyState !== "complete") window.addEventListener("load", go, { once: true });
     [300, 800].forEach((t) => setTimeout(go, t));
     /* the early script took a plain #section off the address so the browser would not jump to it; it goes back now */
-    setTimeout(() => { go(); stop(); root.classList.remove("pq-cv"); if (window.PQ_HASH && !location.hash) history.replaceState(history.state, "", window.PQ_HASH); }, 1600);
+    setTimeout(() => { go(true); stop(); root.classList.remove("pq-cv"); if (window.PQ_HASH && !location.hash) history.replaceState(history.state, "", window.PQ_HASH); }, 1600);
   };
   /* where this page should open: the language switch's hand-over (used once, within a minute), else the saved place when
      the reader comes back with Back or Forward or reloads */
