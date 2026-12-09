@@ -27,6 +27,23 @@ class Phrases(unittest.TestCase):
             r = density.check_page(f, 'en')
         self.assertEqual(r['phrases'], ['the legacy parameter set, broken in 2022'])
 
+    def test_status_rows_are_a_template_but_real_repeats_still_count(self):
+        page = """<html><body><main>
+<div>状态：未合并 · 出处 ↗</div><div>状态：未合并 · 出处 ↗</div><div>状态：未合并 · 出处 ↗</div>
+<p>第三方合约把币锁到抗量子密钥下，但不改变阶段。</p>
+<p>另一处又写：第三方合约把币锁到抗量子密钥下，但不改变阶段。</p>
+<div>状态：未合并 · 第三方合约把币锁到抗量子密钥下 · 出处 ↗</div>
+</main></body></html>"""
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / 'index.html'
+            f.write_text(page, encoding='utf-8')
+            r = density.check_page(f, 'zh')
+        self.assertNotIn('状态：未合并 · 出处 ↗', ' | '.join(r['phrases']))
+        self.assertFalse([s for s, n in r['repeated'] if '出处 ↗' in s and '第三方' not in s])
+        self.assertTrue(any('第三方合约把币锁到抗量子密钥下' in x for x in r['phrases']))
+        self.assertTrue(density.is_template_row('Status: Open · Source ↗', 'en'))
+        self.assertFalse(density.is_template_row('Status: Open · github.com · Source ↗', 'en'))
+
     def test_baseline_fails_a_denser_page(self):
         with tempfile.TemporaryDirectory() as d:
             site = Path(d)

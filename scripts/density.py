@@ -37,6 +37,16 @@ SKIP_TAGS = {'script', 'style', 'svg', 'noscript', 'template', 'table', 'nav', '
 SKIP_CLASS = {'sr', 'chips', 'chip', 'term', 'toc', 'kpis', 'embed', 'snip', 'fig-b', 'fig-f', 'acts', 'cite', 'dli'}
 WM_CLASS = {'crd', 'wm', 'svg-wm'}  # the credit/watermark line under a figure or card: left out of the phrase check
 MIN_PHRASE = {'zh': 10, 'en': 30}
+# A timeline row's fixed status line, "Status: <status> · Source ↗" (app.js tlItem), is the same template on every row, so
+# two unmerged proposals are not "one fact written twice". Such a block, whole, is left out of the phrase and sentence
+# checks (0.7.4, 12-09): only this exact prefix and suffix, with a short status between them and no other separator.
+TEMPLATE_ROWS = {'en': ('Status: ', ' · Source ↗'), 'zh': ('状态：', ' · 出处 ↗')}
+
+
+def is_template_row(text, lang):
+    pre, suf = TEMPLATE_ROWS[lang]
+    mid = text[len(pre):-len(suf)] if text.startswith(pre) and text.endswith(suf) else None
+    return mid is not None and 0 < len(mid) <= 40 and ' · ' not in mid
 VOID = {'br', 'img', 'input', 'meta', 'link', 'hr', 'source', 'wbr', 'col', 'area', 'base', 'track'}
 
 
@@ -120,9 +130,9 @@ def check_page(path, lang):
     p = Page()
     p.feed(path.read_text(encoding='utf-8', errors='ignore'))
     p.flush()
-    blocks = [t for _, t, _ in p.out]
+    blocks = [t for _, t, _ in p.out if not is_template_row(t, lang)]
     explain = [t for tag, t, _ in p.out if tag in EXPLAIN]
-    phrases = repeated_phrases([t for _, t, wm in p.out if not wm], MIN_PHRASE[lang])
+    phrases = repeated_phrases([t for _, t, wm in p.out if not wm and not is_template_row(t, lang)], MIN_PHRASE[lang])
     sents = collections.Counter(s for t in blocks for s in sentences(t, lang) if len(s) >= MIN_REPEAT)
     repeated = [(s, n) for s, n in sents.items() if n > 1]
     long = sorted((t for t in explain if len(t) > LIMIT[lang]), key=len, reverse=True)

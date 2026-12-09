@@ -976,6 +976,7 @@ tbody.enter tr{animation:rowin 250ms ease both}
 @media (max-width:600px){.holder dl div{grid-template-columns:minmax(0,1fr);gap:2px}}
 .holder dt{font-weight:600;font-size:var(--t-sm);color:var(--ink-3)}
 .holder dd{margin:0;color:var(--ink-2)}
+.holder .hold-list{margin:0;padding-left:1.1em}.holder .hold-list li{margin:.15em 0}
 @media (max-width:640px){.holder dl div{grid-template-columns:minmax(0,1fr);gap:2px}}
 .appeal{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3)}
 /* contact: listing rules and the about card */

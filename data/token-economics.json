@@ -729,12 +729,20 @@
     {
      "field": "consensus",
      "url": "https://github.com/demlabs-cellframe/cellframe-sdk/blob/efec97eb18b84b4f2705ffe253f35ccb7ac9a015/modules/consensus/esbocs/dap_chain_cs_esbocs.c#L1026",
-     "quote": "dap_chain_net_srv_stake_get_validators(a_chain->net_id, false, NULL)"
+     "quote": "dap_chain_net_srv_stake_get_validators(a_chain->net_id, false, NULL)",
+     "label": {
+      "en": "ESBOCS code: dap_chain_cs_esbocs.c",
+      "zh": "ESBOCS 代码：dap_chain_cs_esbocs.c"
+     }
     },
     {
      "field": "consensus_detail",
      "url": "https://raw.githubusercontent.com/demlabs-cellframe/cellframe-node/master/dist/etc/network/Backbone/main.cfg",
-     "quote": "consensus=esbocs"
+     "quote": "consensus=esbocs",
+     "label": {
+      "en": "Node config: Backbone/main.cfg",
+      "zh": "节点配置：Backbone/main.cfg"
+     }
     },
     {
      "field": "consensus_detail",
@@ -2035,12 +2043,20 @@
     {
      "field": "supply_cap",
      "url": "https://raw.githubusercontent.com/pearl-research-labs/pearl/master/node/blockchain/validate.go",
-     "quote": "totalSupply is the maximum supply of tokens 2 billion and 100 million."
+     "quote": "totalSupply is the maximum supply of tokens 2 billion and 100 million.",
+     "label": {
+      "en": "Node code: total supply and emission",
+      "zh": "节点代码：总量和发行公式"
+     }
     },
     {
      "field": "issuance",
      "url": "https://raw.githubusercontent.com/pearl-research-labs/pearl/master/node/blockchain/validate.go",
-     "quote": "Emission follows the formula: height / (height + emissionConstant) for cumulative supply."
+     "quote": "Emission follows the formula: height / (height + emissionConstant) for cumulative supply.",
+     "label": {
+      "en": "Node code: total supply and emission",
+      "zh": "节点代码：总量和发行公式"
+     }
     }
    ],
    "basis": "fetched",
@@ -2687,12 +2703,20 @@
     {
      "field": "consensus",
      "url": "https://docs.onbeam.com/",
-     "quote": "through a proof-of-stake consensus mechanism following the Horizon upgrade"
+     "quote": "through a proof-of-stake consensus mechanism following the Horizon upgrade",
+     "label": {
+      "en": "docs.onbeam.com",
+      "zh": "Beam 文档首页"
+     }
     },
     {
      "field": "supply_cap",
      "url": "https://docs.onbeam.com/token/distribution",
-     "quote": "The max supply is fixed."
+     "quote": "The max supply is fixed.",
+     "label": {
+      "en": "docs.onbeam.com · distribution",
+      "zh": "代币分配页（Beam 文档）"
+     }
     }
    ],
    "sources": [
@@ -2713,17 +2737,29 @@
     {
      "field": "consensus",
      "url": "https://docs.thorchain.org/tokenomics-rune-tcy.md",
-     "quote": "Validators (nodes) must bond RUNE to participate in consensus."
+     "quote": "Validators (nodes) must bond RUNE to participate in consensus.",
+     "label": {
+      "en": "Tokenomics · consensus",
+      "zh": "代币经济页（共识）"
+     }
     },
     {
      "field": "consensus_detail",
      "url": "https://docs.thorchain.org/technical-documentation/technology/cosmos-sdk",
-     "quote": "Currently, CometBFT is production-ready"
+     "quote": "Currently, CometBFT is production-ready",
+     "label": {
+      "en": "Docs · Cosmos SDK",
+      "zh": "技术文档：Cosmos SDK"
+     }
     },
     {
      "field": "supply_cap",
      "url": "https://docs.thorchain.org/tokenomics-rune-tcy",
-     "quote": "Maximum supply: ~360M RUNE ( ADR-023 )"
+     "quote": "Maximum supply: ~360M RUNE ( ADR-023 )",
+     "label": {
+      "en": "Tokenomics · supply",
+      "zh": "代币经济页（供应量）"
+     }
     },
     {
      "field": "supply_cap",
@@ -2733,7 +2769,11 @@
     {
      "field": "issuance",
      "url": "https://docs.thorchain.org/technical-documentation/technical-deep-dive/economic-model.md",
-     "quote": "All supply was created at genesis and originally distributed as follows:"
+     "quote": "All supply was created at genesis and originally distributed as follows:",
+     "label": {
+      "en": "Economic model",
+      "zh": "经济模型"
+     }
     },
     {
      "field": "burn",

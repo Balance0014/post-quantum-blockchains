@@ -228,7 +228,7 @@
     "from": 1,
     "to": 2,
     "en": "CIP-0206 (ML-DSA and SLH-DSA verification builtins) is merged into the CIPs repository as Proposed; its author is an outside team and no implementation is listed.",
-    "zh": "CIP-0206（ML-DSA 和 SLH-DSA 验签内置函数）以 Proposed 状态合并进 CIPs 库；作者是外部团队，尚未列出实现方。",
+    "zh": "CIP-0206（ML-DSA 和 SLH-DSA 验签内置函数）以 Proposed 状态并入提案库；作者是外部团队，尚未列出实现方。",
     "source_url": "https://github.com/cardano-foundation/CIPs/blob/09adeffd14c0d57c9fd6ce0944e9f24be421e634/CIP-0206/README.md"
    }
   ]

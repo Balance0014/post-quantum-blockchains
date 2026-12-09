@@ -34,13 +34,27 @@
    "zh": "币安链主网上没有抗量子选项。为智能合约增加 ML-DSA-44 和 SLH-DSA 验签预编译的 BEP-736 已于 2026-12-03 以草案状态合并；BEP-713 仍是未合并的拉取请求。"
   },
   "signal": {
-   "en": "Watch for the testnet that BNB Chain targets in 4–8 weeks, around January 2027 (its blog, 2026-12-03; no mainnet activation date announced), for BEP-736 being scheduled into a BSC hard fork, and for BEP-713 being merged.",
-   "zh": "关注 BNB Chain 计划 4–8 周后、约 2027 年 1 月上线的测试网（官方博客 2026-12-03；主网启用日期未公布），以及 BEP-736 是否排进 BSC 硬分叉、BEP-713 是否合并。"
+   "en": "Testnet in 4–8 weeks; BEP-736 in a hard fork; BEP-713 merged.",
+   "zh": "4–8 周后的测试网；BEP-736 排进硬分叉；BEP-713 合并。"
   },
   "action": {
    "en": "There is no post-quantum step to take now; no post-quantum feature is on BSC testnet or mainnet.",
    "zh": "目前没有需要采取的抗量子步骤；BSC 的测试网和主网上都没有抗量子功能。"
-  }
+  },
+  "signal_items": [
+   {
+    "en": "Testnet in 4–8 weeks, around January 2027 (blog, 3 Dec 2026; no mainnet date).",
+    "zh": "BNB Chain 计划 4–8 周后、约 2027 年 1 月上线的测试网（官方博客 2026-12-03；主网日期未公布）。"
+   },
+   {
+    "en": "BEP-736 being scheduled into a BSC hard fork.",
+    "zh": "BEP-736 是否排进 BSC 硬分叉。"
+   },
+   {
+    "en": "BEP-713 being merged.",
+    "zh": "BEP-713 是否合并。"
+   }
+  ]
  },
  "xrp-ledger": {
   "today": {
@@ -412,8 +426,8 @@
    "zh": "协议层没有；第三方、未审计的 skinnyCAT 合约可把 ETC 锁到 leanSPHINCS 密钥下，但不改变阶段。"
   },
   "signal": {
-   "en": "Whether ECIP pull request #557 (ML-DSA precompile) is merged as a Draft ECIP, which would mean stage 2.",
-   "zh": "ECIP 拉取请求 #557（ML-DSA 预编译）是否以草案状态合并，合并即到阶段 2。"
+   "en": "All 3 ECIP proposals are still unmerged; watch whether one is merged.",
+   "zh": "3 份 ECIP 提案都还没合并，看有没有合并。"
   },
   "action": {
    "en": "There is no protocol-level post-quantum step to take now; even the draft precompile would leave ordinary accounts controlled by their existing keys.",

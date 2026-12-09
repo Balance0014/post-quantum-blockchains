@@ -1059,6 +1059,20 @@
     {
      "label": "BEP-736 pull request #736 (merged 2026-12-03 08:15:30 UTC, merge commit 49c3369)",
      "url": "https://github.com/bnb-chain/BEPs/pull/736"
+    },
+    {
+     "url": "https://www.bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report",
+     "label": {
+      "en": "BNB Chain blog: migration report",
+      "zh": "币安链博客：BSC 抗量子密码迁移报告"
+     }
+    },
+    {
+     "url": "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+     "label": {
+      "en": "BNB Chain blog: next steps",
+      "zh": "币安链博客：BNB Chain 抗量子的下一步"
+     }
     }
    ],
    "basis_cite": {
@@ -2792,8 +2806,8 @@
    "basis_cite": {
     "url": "https://voyager.online/class/0x37c7626b50ba517835c9556b53bce57cb6633704bb702f8c2f13a44cf151d5",
     "label": {
-     "en": "Voyager: Falcon-512 account class",
-     "zh": "Voyager：Falcon-512 账户合约"
+     "en": "Voyager: class 0x37c7…51d5",
+     "zh": "Voyager：账户类 0x37c7…51d5"
     },
     "supports": "Voyager page of a Falcon-512 account class declared on Starknet mainnet."
    }
@@ -4146,14 +4160,22 @@
     "zh": "自 2020 年创世起，Tidecoin 主网每笔转账都用 Falcon-512 签名，没有传统密钥下的币需要迁移。",
     "source_url": "https://github.com/tidecoin/tidecoin/blob/78aca4a6b656f43a1efe4b43cf884214219b6c09/README.md#L3",
     "grade": "primary",
-    "date": "2020-12-27"
+    "date": "2020-12-27",
+    "source_label": {
+     "en": "GitHub · tidecoin/tidecoin · README.md",
+     "zh": "GitHub · tidecoin/tidecoin · README.md"
+    }
    },
    "audit": {
     "value": "none_found",
     "en": "No independent audit of the Falcon-512 code was found; the repository has a reporting policy and its own design notes only.",
     "zh": "没有找到对 Falcon-512 代码的独立审计；仓库里只有漏洞报告政策和项目自己的设计文档。",
     "source_url": "https://github.com/tidecoin/tidecoin/blob/78aca4a6b656f43a1efe4b43cf884214219b6c09/SECURITY.md",
-    "grade": "primary"
+    "grade": "primary",
+    "source_label": {
+     "en": "GitHub · tidecoin/tidecoin · SECURITY.md",
+     "zh": "GitHub · tidecoin/tidecoin · SECURITY.md"
+    }
    },
    "algo_note": {
     "en": "Falcon-512 active; Falcon-1024 and ML-DSA exist in upgrade code. Multiple schemes are implemented behind an activation gate.",
@@ -4168,7 +4190,6 @@
     "supports": "README table: \"Signatures (active since genesis) | Falcon-512\"."
    },
    "sources": [
-    "https://github.com/tidecoin/tidecoin/releases/tag/v1.0.0rc4",
     "https://github.com/tidecoin/tidecoin/releases/tag/v1.0.0"
    ]
   },
@@ -6064,8 +6085,8 @@
      "zh": "目前 Ethereum Classic 上没有抗量子选项。"
     },
     "next": {
-     "en": "Whether ECIP pull request #557 (ML-DSA precompile) or #592 (a post-quantum path for ETC) is merged as a Draft ECIP, which would mean stage 2.",
-     "zh": "ECIP 拉取请求 #557（ML-DSA 预编译）或 #592（ETC 的抗量子路径）是否以草案状态合并，合并即到阶段 2。"
+     "en": "All 3 ECIP proposals are still unmerged; watch whether one is merged (as a Draft, that would mean stage 2).",
+     "zh": "3 份 ECIP 提案都还没合并，看有没有合并（以草案状态合并即到阶段 2）。"
     }
    },
    "latest_step": {
@@ -6691,8 +6712,8 @@
    "stage": 2,
    "stage_label": "Proposal",
    "stage_basis": {
-    "en": "CIP-0206, Plutus builtins that verify ML-DSA and SLH-DSA signatures, is merged as Proposed; its author is Quantova Inc, not Input Output, and no implementation is listed yet.",
-    "zh": "CIP-0206（验证 ML-DSA 和 SLH-DSA 签名的 Plutus 内置函数）已以 Proposed 状态合并；作者是 Quantova Inc，不是 Input Output，目前也没有列出实现方。"
+    "en": "CIP-0206, submitted by an outside team, is merged with status Proposed; no implementation exists yet.",
+    "zh": "外部团队写的 CIP-0206 已并入提案库（Proposed），尚无实现。"
    },
    "algo": {
     "en": "ML-DSA, SLH-DSA (open proposal CIP-0206; not merged)",
@@ -6840,8 +6861,8 @@
      "date": "2026-12-08",
      "type": "proposal",
      "grade": "primary",
-     "name": "CIP-0206 'ML-DSA and SLH-DSA Signature Verification Builtins' merged into the CIPs repository (status Proposed, Plutus category), by Quantova Inc, an outside team; no implementation is listed yet.",
-     "zh": "CIP-0206「ML-DSA 和 SLH-DSA 验签内置函数」合并进 CIPs 库（状态 Proposed，Plutus 类），作者 Quantova Inc（外部团队）；目前没有列出实现方。",
+     "name": "CIP-0206 merged (by Quantova Inc, an outside team; status Proposed).",
+     "zh": "CIP-0206 合并（作者 Quantova Inc，外部团队；状态 Proposed）",
      "status": {
       "en": "Merged (Proposed)",
       "zh": "已合并（Proposed）"
@@ -6964,8 +6985,8 @@
    ],
    "basis_parts": [
     {
-     "en": "CIP-0206, Plutus builtins that verify ML-DSA and SLH-DSA signatures, is merged as Proposed;",
-     "zh": "CIP-0206（验证 ML-DSA 和 SLH-DSA 签名的 Plutus 内置函数）已以 Proposed 状态合并；",
+     "en": "CIP-0206, submitted by an outside team, is merged with status Proposed;",
+     "zh": "外部团队写的 CIP-0206 已并入提案库（Proposed），",
      "url": "https://github.com/cardano-foundation/CIPs/blob/09adeffd14c0d57c9fd6ce0944e9f24be421e634/CIP-0206/README.md",
      "label": {
       "en": "CIP-0206 text",
@@ -6974,14 +6995,14 @@
      "supports": "CIP-0206 header: \"Category: Plutus\", \"Status: Proposed\", merged in commit 09adeff."
     },
     {
-     "en": "its author is Quantova Inc, not Input Output, and no implementation is listed yet.",
-     "zh": "作者是 Quantova Inc，不是 Input Output，目前也没有列出实现方。",
+     "en": "no implementation exists yet.",
+     "zh": "尚无实现。",
      "url": "https://github.com/cardano-foundation/CIPs/blob/09adeffd14c0d57c9fd6ce0944e9f24be421e634/CIP-0206/README.md",
      "label": {
-      "en": "CIP-0206 header",
-      "zh": "CIP-0206 文件头"
+      "en": "CIP-0206 header: Implementors",
+      "zh": "CIP-0206 文件头：实现方"
      },
-     "supports": "CIP-0206 header: \"Authors: Quantova Inc\", \"Implementors: []\"."
+     "supports": "CIP-0206 header: \"Implementors: []\" (authors: Quantova Inc)."
     }
    ],
    "basis_cite": {
@@ -6998,7 +7019,11 @@
     "zh": "没有公布持币人密钥的迁移方案；CIP-0206 只涉及 Plutus 脚本验签。",
     "source_url": "https://github.com/cardano-foundation/CIPs/blob/09adeffd14c0d57c9fd6ce0944e9f24be421e634/CIP-0206/README.md",
     "grade": "primary",
-    "date": "2026-12-08"
+    "date": "2026-12-08",
+    "source_label": {
+     "en": "GitHub · cardano-foundation/CIPs · CIP-0206/README.md",
+     "zh": "GitHub · cardano-foundation/CIPs · CIP-0206/README.md"
+    }
    }
   },
   {
@@ -11125,8 +11150,8 @@
      "date": "2026-05-19",
      "type": "mainnet",
      "grade": "primary",
-     "name": "First P2MR-to-P2MR spend with an XMSS signature confirmed on mainnet (block 56,313, 15:52:22 UTC); issue #113 calls it on-chain proof that it works on mainnet.",
-     "zh": "主网确认第一笔 P2MR 到 P2MR 的 XMSS 签名花费（第 56,313 号区块，15:52:22 UTC）；议题 #113 称这是主网上可行的链上证明。",
+     "name": "First P2MR-to-P2MR spend with an XMSS signature confirmed on mainnet (block 56,313, 15:52:22 UTC); issue #113 calls it on-chain proof that it works on mainnet. PR #111 records the same transaction and is not merged.",
+     "zh": "主网确认第一笔 P2MR 到 P2MR 的 XMSS 签名花费（第 56,313 号区块，15:52:22 UTC）；议题 #113 称这是主网上可行的链上证明。PR #111 记录了同一笔交易，未合并。",
      "status": {
       "en": "Confirmed",
       "zh": "已确认"
@@ -11137,22 +11162,9 @@
       {
        "label": "Issue #113",
        "url": "https://github.com/pearl-research-labs/pearl/issues/113"
-      }
+      },
+      "https://github.com/pearl-research-labs/pearl/pull/111"
      ]
-    },
-    {
-     "date": "2026-05-19",
-     "type": "code",
-     "grade": "primary",
-     "name": "PR #111: add P2MR post-quantum transaction proof (open)",
-     "zh": "PR #111：增加 P2MR 抗量子交易证明（未合并）",
-     "status": {
-      "en": "Open",
-      "zh": "未合并"
-     },
-     "source_url": "https://github.com/pearl-research-labs/pearl/pull/111",
-     "verified": true,
-     "progress": false
     },
     {
      "date": "2026-05-20",
@@ -11249,7 +11261,11 @@
     "zh": "持币人可以把币转进 P2MR 地址，再用 XMSS 签名花出。",
     "source_url": "https://github.com/pearl-research-labs/pearl/issues/113",
     "grade": "primary",
-    "date": "2026-05-20"
+    "date": "2026-05-20",
+    "source_label": {
+     "en": "GitHub · pearl-research-labs/pearl · issue #113",
+     "zh": "GitHub · pearl-research-labs/pearl · 议题 #113"
+    }
    },
    "checks": [
     {
@@ -11321,7 +11337,11 @@
     "en": "No independent audit of the XMSS library or the OP_CHECKXMSSSIG opcode was found; the only audit reports in the repository cover the bundled Plonky2 proof library.",
     "zh": "没有找到对 XMSS 库或 OP_CHECKXMSSSIG 操作码的独立审计；代码库里仅有的审计报告针对的是其中的 Plonky2 证明库。",
     "source_url": "https://github.com/pearl-research-labs/pearl/tree/c205b5e5737f4ba5a82b37464a9b46d1860519a9/xmss",
-    "grade": "primary"
+    "grade": "primary",
+    "source_label": {
+     "en": "GitHub · pearl-research-labs/pearl · xmss",
+     "zh": "GitHub · pearl-research-labs/pearl · xmss"
+    }
    }
   },
   {

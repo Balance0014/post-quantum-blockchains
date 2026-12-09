@@ -337,7 +337,7 @@ def field(c, key):
     x = c.get(key)
     if not x:
         return None
-    return {k: x.get(k) for k in ('value', 'en', 'zh', 'source_url', 'grade', 'date', 'auditor', 'figure', 'figure_zh', 'publisher', 'publisher_zh', 'explain') if x.get(k) is not None}
+    return {k: x.get(k) for k in ('value', 'en', 'zh', 'source_url', 'source_label', 'grade', 'date', 'auditor', 'figure', 'figure_zh', 'publisher', 'publisher_zh', 'explain') if x.get(k) is not None}
 
 
 # The site mark: a staircase of six steps, one per stage, on a dark tile. Inline in the header; also the favicon.
@@ -671,7 +671,10 @@ def holder_lines(c, holders):
     missing = [f'{k}.{l}' for k in HOLDER_KEYS for l in ('en', 'zh') if not ((h or {}).get(k) or {}).get(l)]
     if missing:
         sys.exit(f"data/holders.json: {c['id']} is missing {', '.join(missing)}")
-    return {k: h[k] for k in HOLDER_KEYS}
+    out = {k: h[k] for k in HOLDER_KEYS}
+    if h.get('signal_items'):
+        out['signal_items'] = h['signal_items']
+    return out
 
 
 def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, holders=None):
@@ -698,9 +701,12 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
     if rank is not None and rank > TOP_N:
         rank = None
     srcs = []
+    # an extra source may carry its own words in both languages ("label": {en, zh}, e.g. an article's title), used wherever
+    # that address is listed; an older plain-text label is a note for reviewers and is not shown
+    named = {s['url']: s['label'] for s in c.get('extra_sources') or [] if isinstance(s.get('label'), dict)}
     for s in c.get('sources') or []:
         u = s if isinstance(s, str) else s['url']
-        srcs.append({'url': u, 'label': link_label(u)})
+        srcs.append({'url': u, 'label': named.get(u) or link_label(u)})
     if c.get('projects_id'):
         p = projects.get(c['projects_id'])
         for sid in (p or {}).get('sources', []):
@@ -708,7 +714,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
             srcs.append({'url': s['url'], 'label': link_label(s['url']),
                          'kind': {'en': s['source_type'], 'zh': KIND_ZH[s['source_type']]}})
     for s in c.get('extra_sources') or []:
-        srcs.append({'url': s['url'], 'label': link_label(s['url'])})
+        srcs.append({'url': s['url'], 'label': named.get(s['url']) or link_label(s['url'])})
     # a source listed twice (a row moved into the evidence that was already cited) is shown once, with the label it had first
     seen_u = set()
     srcs = [s for s in srcs if not (s['url'] in seen_u or seen_u.add(s['url']))]
@@ -1708,6 +1714,12 @@ def econ_views(E, ids, notes):
              'cap': {'v': cap, 'src': src('supply_cap'), 'approx': bool(e.get('supply_cap_approx'))}, 'checked': e['checked_at'], 'note': None}
         if det and det != v['cons']['src']:
             v['cons']['src2'] = det
+        # an evidence row may name its source ("label", both languages) where two sources on one page would read the same
+        names = {x['url']: x['label'] for x in ev if x.get('label')}
+        for x in (v['cons'], v['issue'], v['burn'], v['cap']):
+            for k in ('src', 'src2'):
+                if x.get(k) in names:
+                    x[k + 'l'] = names[x[k]]
         if any(x['src'] is None for x in (v['cons'], v['issue'], v['burn'], v['cap'])):
             sys.exit(f'{w}: needs at least one https source that is not CoinGecko')
         if e.get('disagreement'):
