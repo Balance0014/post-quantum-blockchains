@@ -1,0 +1,36 @@
+{
+ "about": "The newest Wayback Machine snapshot of each source page linked from data/chains.json (scripts/source_archive.py). x.com, twitter.com and t.co links are never looked up or submitted. tried: the last day a source was looked up without a snapshot (it is tried again after 30 days).",
+ "snapshots": {
+  "https://aere.network/docs/network/forks": {
+   "snapshot": "https://web.archive.org/web/20261207022851/https://aere.network/docs/network/forks",
+   "date": "2026-12-07"
+  },
+  "https://aere.network/press-release-post-quantum-identity.html": {
+   "snapshot": "https://web.archive.org/web/20261204115538/https://aere.network/press-release-post-quantum-identity.html",
+   "date": "2026-12-04"
+  },
+  "https://arxiv.org/abs/2610.32803": {
+   "snapshot": "https://web.archive.org/web/20261204114935/https://arxiv.org/abs/2610.32803",
+   "date": "2026-12-04"
+  },
+  "https://bitcoincashresearch.org/t/quantum-resistant-bitcoin-cash-a-challenge-based-transition-protocol/1804": {
+   "snapshot": "https://web.archive.org/web/20260519171627/https://bitcoincashresearch.org/t/quantum-resistant-bitcoin-cash-a-challenge-based-transition-protocol/1804",
+   "date": "2026-05-19"
+  },
+  "https://blog.bitjson.com/quantumroot-on-chipnet/": {
+   "snapshot": "https://web.archive.org/web/20261204181135/https://blog.bitjson.com/quantumroot-on-chipnet/",
+   "date": "2026-12-04"
+  },
+  "https://blog.ethereum.org/2026/09/07/protocol-priorities": {
+   "snapshot": "https://web.archive.org/web/20261207054950/https://blog.ethereum.org/2026/09/07/protocol-priorities",
+   "date": "2026-12-07"
+  },
+  "https://cellframe.net/blog/ama-with-ceo-dmitry-gerasimov-july-13-2023/": {
+   "snapshot": "https://web.archive.org/web/20260520103253/https://cellframe.net/blog/ama-with-ceo-dmitry-gerasimov-july-13-2023/",
+   "date": "2026-05-20"
+  }
+ },
+ "tried": {
+  "https://blockbook.pearlresearch.ai/tx/1fc2168472af90dfbcd9cd6392b914c40150ce5eedaefa5d0bd60a02fbaa2b53": "2026-12-09"
+ }
+}

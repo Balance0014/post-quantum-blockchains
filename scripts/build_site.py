@@ -714,7 +714,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         srcs.append({'url': s['url'], 'label': named.get(s['url']) or link_label(s['url'])})
     # a source listed twice (a row moved into the evidence that was already cited) is shown once, with the label it had first
     seen_u = set()
-    srcs = [s for s in srcs if not (s['url'] in seen_u or seen_u.add(s['url']))]
+    srcs = [dict(s, arc=archived(s['url'])) for s in srcs if not (s['url'] in seen_u or seen_u.add(s['url']))]
     ls = c['latest_step']
     bsrc = basis_source(c, projects, sources)
     bgrade = next((m.get('grade', 'primary') for m in c.get('milestones', []) if m.get('source_url') == bsrc), 'primary')
@@ -747,7 +747,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'net': {'status': n.get('status', 'unknown'), 'q': (b.get('queried_at_utc') or net.get('checked_at_utc')), 'threshold': n.get('threshold_min'), 'block': block, 'code': code,
                 'reason': c['network'].get('no_probe_reason'), 'own': c['network'].get('source_kind'), 'check': xchk},
         'timeline': [{'date': m.get('date'), 'type': m['type'], 'grade': m.get('grade', 'primary'), 'en': m['name'], 'zh': m.get('zh'),
-                      'status': m.get('status'), 'url': m.get('source_url'), 'checked': bool(m.get('checked')), 'np': m.get('progress') is False}
+                      'status': m.get('status'), 'url': m.get('source_url'), 'arc': archived(m.get('source_url')), 'checked': bool(m.get('checked')), 'np': m.get('progress') is False}
                      for m in c.get('milestones', []) if m.get('verified', True)],
         'closed': [{'date': x.get('date'), 'en': x['name'], 'zh': x.get('zh'), 'url': x.get('url')} for x in c.get('closed_unmerged') or []],
         'nothing': c.get('nothing_public'), 'tool': c.get('pq_tool'),
@@ -927,6 +927,19 @@ def card_fingerprint(views):
     releases, commits) never takes a chain page's own card away; a new stage or review date does (0.7.4, 12-09)."""
     doc = sorted((v['id'], v['name'], v['zh_name'], v.get('ticker'), v['stage'], v['reviewed'], bool(v['icon'])) for v in views)
     return hashlib.sha256(json.dumps(doc, ensure_ascii=False, default=str).encode('utf-8')).hexdigest()[:16]
+
+
+_ARC = None
+
+
+def archived(url):
+    """The Wayback Machine snapshot of a source page recorded in data/source-archive.json (scripts/source_archive.py), as
+    {u, d}, or None: a chain page shows "Archived" beside a source only when there is one (§6.6, 12-09)."""
+    global _ARC
+    if _ARC is None:
+        _ARC = (load('data/source-archive.json', None) or {}).get('snapshots', {})
+    s = _ARC.get(url) if url else None
+    return {'u': s['snapshot'], 'd': s['date']} if s and s['snapshot'].startswith('https://web.archive.org/web/') else None
 
 
 def matching_shots(cur, fp, cfp):
