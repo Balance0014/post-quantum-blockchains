@@ -59,7 +59,7 @@ class EmbedPreviewsKeepTheirPlace(unittest.TestCase):
 class NoHasEmpty(unittest.TestCase):
     """No CSS rule may depend on :has(... :empty): WebKit (Safari, iPhone) keeps such a rule matched after the script fills
     the box in once the page has painted, and the page is painted before app.js runs. 12-09: on phones the filter bar of a
-    link with filters stayed hidden, with no × to tap. A class set by the script (.list-h.nf) does the job instead."""
+    link with filters stayed hidden, with no × to tap. A class set by the script (.list-h.no-filters) does the job instead."""
     def test_no_has_empty_in_the_stylesheet(self):
         css = (SITE / 'style.css').read_text(encoding='utf-8')
         self.assertEqual(re.findall(r':has\([^{]*?:empty', css), [])

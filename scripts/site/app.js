@@ -1940,9 +1940,10 @@ function renderTable(write) {
   const more = document.getElementById("showall"); more.hidden = t.total <= FIRST; more.firstElementChild.textContent = expanded ? L("show_less") : L("show_all")(t.total); more.firstElementChild.setAttribute("aria-expanded", String(expanded));
   const act = activeHTML(), af = document.getElementById("active");
   af.innerHTML = act;
-  /* nf (no filters) is set here rather than read by CSS from :has(.active-f:empty): WebKit kept that rule matched after the
-     chips were filled in (the page is painted before app.js runs), so on an iPhone a link with filters showed no × (12-09) */
-  af.parentElement.classList.toggle("nf", !act);
+  /* no-filters is set here rather than read by CSS from :has(.active-f:empty): WebKit kept that rule matched after the
+     chips were filled in (the page is painted before app.js runs), so on an iPhone a link with filters showed no × (12-09).
+     Not "nf": that is the 404 block's class, whose padding opened a 112 px band above the table (12-09 hotfix) */
+  af.parentElement.classList.toggle("no-filters", !act);
   document.getElementById("fon").textContent = nOn() || "";
   document.querySelector(".fs-done").textContent = L("fs_done")(t.total);
   document.querySelectorAll(".fbtn[data-k]").forEach((b) => {
@@ -2210,7 +2211,7 @@ function renderHome() {
         <div class="fs-f"><button type="button" class="btn" data-clear>${esc(L("clear_all"))}</button><button type="button" class="btn primary fs-done">${esc(L("fs_done")(tb.total))}</button></div>
       </div>
       <div class="fs-bg" id="fsbg" hidden></div>
-      <div class="list-h${activeHTML() ? "" : " nf"}"><div class="active-f" id="active">${activeHTML()}</div><span class="count" id="count" role="status">${esc(tb.count)}</span></div>
+      <div class="list-h${activeHTML() ? "" : " no-filters"}"><div class="active-f" id="active">${activeHTML()}</div><span class="count" id="count" role="status">${esc(tb.count)}</span></div>
       <div class="tablebox"><table class="ledger">
         <thead><tr>${th("th_chain", "name", "c-chain").replace("</th>", `<span class="net-key"><span class="sdot ok" aria-hidden="true"></span>${esc(L("net_key"))}</span></th>`)}${th("th_stage", "stage", "c-stage")}${th("th_algo", null, "c-algo")}${th("th_cov", null, "c-cov")}${th("th_prog", "prog", "c-latest")}<th scope="col" class="c-go"><span class="sr">${esc(L("th_open"))}</span></th></tr></thead>
         <tbody id="tbody">${tb.html}</tbody></table></div>
