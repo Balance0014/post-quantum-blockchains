@@ -356,6 +356,7 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .cum .ann b{font-family:var(--f-mono);color:var(--ink)}
 .cum .xax{position:relative;height:18px;margin-top:6px;font:11px/1 var(--f-mono);color:var(--ink-3)}
 .cum .xax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.cum .xax small{font-size:10px;color:var(--ink-3)}.cum .xax span.mt{font-size:10px;opacity:.75}
 .keys{display:flex;flex-wrap:wrap;gap:6px var(--sp-4);font-size:var(--t-xs);color:var(--ink-2);margin-top:var(--sp-3)}
 .keys span{display:inline-flex;align-items:center;gap:6px}
 .keys i{width:12px;height:12px;border-radius:3px;background:var(--sc)}
@@ -504,7 +505,8 @@ table.ledger{width:100%;border-collapse:separate;border-spacing:0;font-size:var(
 /* by-year index: one row per year, the chains of that year flow along it */
 .yl{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;align-content:flex-start}
 /* by-year chart: the bar's count above it, the year and the running total under it; each year's chains fold below */
-.yc .yv{flex:none;font:600 11px/1.5 var(--f-mono);color:var(--ink-2);text-align:center}
+.mc .yv{flex:none;font:600 11px/1.5 var(--f-mono);color:var(--ink-2);text-align:center;white-space:nowrap}
+@media (max-width:640px){.mc .yv{font-size:9px;letter-spacing:-.02em}}
 .yx span{flex-direction:column;align-items:center;gap:2px}
 .yx b{font-weight:500;color:var(--ink-2)}
 .yx small{font-size:10px;color:var(--ink-3)}
