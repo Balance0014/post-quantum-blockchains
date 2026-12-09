@@ -910,13 +910,14 @@ def data_version(version):
     return '.'.join(parts[:2]) if len(parts) < 3 or parts[2] == '0' else version
 
 
-def shot_fingerprint(views, months):
+def shot_fingerprint(views, months, with_top=True):
     """Everything the archived charts draw, so the build can tell whether they still match the data. The daily patrol's
     fields (rank order, blocks, releases, commits) are not in it: C01 draws which chains are in the top and their stages,
-    not their order. The chain cards have their own fingerprint (card_fingerprint)."""
+    not their order. The chain cards have their own fingerprint (card_fingerprint). with_top=False leaves out which chains
+    are in the top (a patrol run can move a coin out of it): archive.py --check fails only when that one changes."""
     top = [v for v in views if v['rank'] is not None]
     since = sorted((v for v in views if v['stage'] >= 4 and v['since']), key=lambda v: (v['since']['date'], v['name']))
-    doc = {'top': sorted((v['id'], v['stage']) for v in top),
+    doc = {'top': sorted((v['id'], v['stage']) for v in top) if with_top else None,
            'since': [(v['since']['date'], v['id'], v['stage'], v['since']['grade'], v['category']) for v in since],
            'undated': sorted(v['id'] for v in views if v['stage'] >= 4 and not v['since']),
            'months': months['months'],

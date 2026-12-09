@@ -112,6 +112,14 @@
   {
    "host": "www.oklink.com",
    "reason": "OKLink answers automated requests with a Cloudflare check (403); the block explorer page opened in a browser on 2026-12-09."
+  },
+  {
+   "host": "csrc.nist.gov",
+   "reason": "NIST CSRC answers 503 to scripted requests from CI runners and plain clients (bot protection); the cited pages load in a browser (checked 2026-12-09)."
+  },
+  {
+   "host": "minimaglobal.substack.com",
+   "reason": "Substack answers 403 to requests from GitHub Actions runners (bot protection); the cited post loads with 200 outside CI (checked 2026-12-09)."
   }
  ]
 }
