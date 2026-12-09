@@ -1439,6 +1439,13 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
     (out / 'llms.txt').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
+def embed_widths(stage):
+    """Pixel widths of the short badge and the badge for a stage, per language (they depend only on the stage words). The
+    previews on the chain and data pages carry them, so the copy buttons below do not move when the images arrive."""
+    v, w = {'stage': stage, 'name': 'x', 'zh_name': 'x'}, (lambda svg: int(re.search(r'width="(\d+)"', svg).group(1)))
+    return {l: [w(embeds.short_svg(v, STAGE_NAMES[l], l)), w(embeds.badge_svg(v, STAGE_NAMES[l], l))] for l in ('en', 'zh')}
+
+
 def embed_urls(v, base):
     """Where a chain's page, badge and card live, in both languages."""
     o = ORIGIN + base
@@ -2096,7 +2103,7 @@ def main():
                   'mainEntity': [{'@type': 'Question', 'name': t['chain_q'].format(name=nm, sp=sp),
                                   'acceptedAnswer': {'@type': 'Answer', 'text': desc + cited[lang](v)}}]}
             page_u, badge_u, card_u, short_u = embed_urls(v, base)
-            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], nav=nav, corr=corr.get(v['id']), embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u}),
+            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], nav=nav, corr=corr.get(v['id']), embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u, 'w': embed_widths(v['stage'])}),
                           t['chain_title'].format(name=nm, sp=sp), desc, ld))
         pages.append((lang, 'method/', dict(common, page='method', chains=[], left_out=left_out, head=head, methods=method_versions), t['method_title'], '', None))
         pages.append((lang, 'about/', dict(common, page='about', chains=[]), t['about_title'], t['about_desc'], None))
@@ -2148,7 +2155,7 @@ def main():
               'dateModified': release['date'],
               'distribution': [{'@type': 'DataDownload', 'encodingFormat': enc, 'contentUrl': ORIGIN + base + 'data/' + f}
                                for f, enc in (('chains.csv', 'text/csv'), ('chains.json', 'application/json'))]}
-        pages.append((lang, 'data/', dict(common, page='data', chains=[], pick=pick, origin=ORIGIN), t['data_title'], t['data_desc'], ld))
+        pages.append((lang, 'data/', dict(common, page='data', chains=[], pick=pick, origin=ORIGIN, bw=[embed_widths(st) for st in range(6)]), t['data_title'], t['data_desc'], ld))
         pages.append((lang, 'x/', dict(common, page='x', chains=[], names=names, xs=xs,
                                        xposts=[dict(t, summary=one_lang(t['summary'], lang), relation=one_lang(t['relation'], lang)) for t in xposts]),
                       t['x_title'], '', None))

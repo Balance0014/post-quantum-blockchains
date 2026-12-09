@@ -5,6 +5,7 @@ one silently replaces the earlier. That is how a count-up of the home numbers ou
   python3 -B tests/test_app_js.py
 """
 import re
+import sys
 import unittest
 from collections import Counter
 from pathlib import Path
@@ -33,6 +34,26 @@ class LoadedAfterFirstPaint(unittest.TestCase):
         a = (SITE / 'app.js').read_text(encoding='utf-8')
         self.assertIn('setAttribute("data-app", "ready")', a)
 
+
+
+class EmbedPreviewsKeepTheirPlace(unittest.TestCase):
+    """The badge previews above the embed code carry their real width and height, so the Copy buttons do not jump when the
+    images arrive (an iPhone moved the first one 80 px and a tap landed on the next row, 12-09)."""
+    def test_previews_have_width_and_height(self):
+        js = (SITE / 'app.js').read_text(encoding='utf-8')
+        for img in re.findall(r'<img src="\$\{local\(e\.(?:short|badge|card)\[l\]\)\}"[^>]*>', js):
+            self.assertIn('width="', img, img)
+            self.assertIn('height="', img, img)
+
+    def test_widths_match_the_badge_files(self):
+        sys.path.insert(0, str(SITE.parent))
+        import build_site, embeds
+        for st in range(6):
+            v = {'stage': st, 'name': 'Bitcoin', 'zh_name': '比特币'}
+            for l in ('en', 'zh'):
+                w = build_site.embed_widths(st)[l]
+                self.assertEqual(w[0], int(re.search(r'width="(\d+)"', embeds.short_svg(v, build_site.STAGE_NAMES[l], l)).group(1)))
+                self.assertEqual(w[1], int(re.search(r'width="(\d+)"', embeds.badge_svg(v, build_site.STAGE_NAMES[l], l)).group(1)))
 
 if __name__ == '__main__':
     unittest.main()

@@ -2069,3 +2069,7 @@ table.scale.mvt th{white-space:nowrap}
 a.arc{font-size:var(--t-sm);color:var(--ink-3);white-space:nowrap}
 ul.src li:has(.arc-c){display:flex;flex-wrap:wrap;align-items:baseline;column-gap:var(--sp-2)}
 .arc-c{display:inline}
+/* coin chips: the stage number sized to the 13px ticker beside it (an 18px disc, 11px figure), not the 26px two-ring badge of
+   the table; on phones the label is hidden, so the ring around the disc goes too (12-09: the circles read too big) */
+.hot-c .badge b{min-width:18px;height:18px;font-size:11px}
+@media (max-width:600px){.hot-c .badge{min-height:0;padding:0;background:none}.hot-c .badge b{background:var(--sc)}}

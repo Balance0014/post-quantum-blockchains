@@ -2820,14 +2820,16 @@ function snippets(c, e, l) {
   };
 }
 const snipBox = (id, label, code) => `<div class="snip"><div class="snip-h"><span>${esc(label)}</span><button type="button" class="btn sm" data-copy="${id}">${esc(L("copy"))}</button></div><pre class="mono" id="${id}">${esc(code)}</pre></div>`;
+/* each preview carries its real size (e.w, from the build), so the copy buttons below stay put while the images load: a tap
+   meant for Copy never lands on the next row (an iPhone moved them 80 px, 12-09) */
 /* the previews load from this site itself (so they also work before launch and in a local preview); the copied code keeps the full address */
 const local = (u) => u.replace(/^https?:\/\/[^/]+/, "");
 function embedBody(c, e, l, withPreview) {
   const s = snippets(c, e, l);
-  const prev = withPreview ? `<div class="emb-prev"><figure><figcaption>${esc(L("emb_short"))}</figcaption><img src="${local(e.short[l])}" alt="" height="20" loading="lazy"></figure><figure><figcaption>${esc(L("emb_badge"))}</figcaption><img src="${local(e.badge[l])}" alt="" height="20" loading="lazy"></figure><figure><figcaption>${esc(L("emb_card"))}</figcaption><img src="${local(e.card[l])}" alt="" width="360" height="112" loading="lazy"></figure></div>` : "";
+  const prev = withPreview ? `<div class="emb-prev"><figure><figcaption>${esc(L("emb_short"))}</figcaption><img src="${local(e.short[l])}" alt="" width="${e.w[l][0]}" height="20" loading="lazy"></figure><figure><figcaption>${esc(L("emb_badge"))}</figcaption><img src="${local(e.badge[l])}" alt="" width="${e.w[l][1]}" height="20" loading="lazy"></figure><figure><figcaption>${esc(L("emb_card"))}</figcaption><img src="${local(e.card[l])}" alt="" width="360" height="112" loading="lazy"></figure></div>` : "";
   return `${prev}<div class="snips">${snipBox("sn-short-md", L("emb_short_md"), s.short_md)}${snipBox("sn-short-html", L("emb_short_html"), s.short_html)}${snipBox("sn-md", L("emb_md"), s.md)}${snipBox("sn-html", L("emb_html"), s.html)}${snipBox("sn-card", L("emb_cardc"), s.card)}</div>`;
 }
-const embURLs = (id) => { const o = D.origin + D.base; return { page: { en: `${o}chains/${id}/`, zh: `${o}zh/chains/${id}/` }, badge: { en: `${o}badges/${id}.svg`, zh: `${o}badges/zh/${id}.svg` }, card: { en: `${o}badges/card/${id}.svg`, zh: `${o}badges/card/zh/${id}.svg` }, short: { en: `${o}badges/short/${id}.svg`, zh: `${o}badges/short/zh/${id}.svg` } }; };
+const embURLs = (id) => { const o = D.origin + D.base; return { w: D.bw[D.pick.find((c) => c.id === id).stage], page: { en: `${o}chains/${id}/`, zh: `${o}zh/chains/${id}/` }, badge: { en: `${o}badges/${id}.svg`, zh: `${o}badges/zh/${id}.svg` }, card: { en: `${o}badges/card/${id}.svg`, zh: `${o}badges/card/zh/${id}.svg` }, short: { en: `${o}badges/short/${id}.svg`, zh: `${o}badges/short/zh/${id}.svg` } }; };
 function initCopy() {
   document.getElementById("app").addEventListener("click", (ev) => { const b = ev.target.closest("[data-copy]"); if (b) { const el = document.getElementById(b.dataset.copy); TIP.copy(b, el.textContent, L("copied"), el); } });
 }
