@@ -28,9 +28,72 @@
   "https://cellframe.net/blog/ama-with-ceo-dmitry-gerasimov-july-13-2023/": {
    "snapshot": "https://web.archive.org/web/20260520103253/https://cellframe.net/blog/ama-with-ceo-dmitry-gerasimov-july-13-2023/",
    "date": "2026-05-20"
+  },
+  "https://dashboard.internetcomputer.org/proposal/35660": {
+   "snapshot": "https://web.archive.org/web/20261204114911/https://dashboard.internetcomputer.org/proposal/35660",
+   "date": "2026-12-04"
+  },
+  "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338": {
+   "snapshot": "https://web.archive.org/web/20261208195249/https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338",
+   "date": "2026-12-08"
+  },
+  "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166": {
+   "snapshot": "https://web.archive.org/web/20261208105317/https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166",
+   "date": "2026-12-08"
+  },
+  "https://docs.arweave.org/developers/llms.txt": {
+   "snapshot": "https://web.archive.org/web/20261204115613/https://docs.arweave.org/developers/llms.txt",
+   "date": "2026-12-04"
+  },
+  "https://docs.avax.network/explorer/mainnet/beam/details": {
+   "snapshot": "https://web.archive.org/web/20260809095030/https://docs.avax.network/explorer/mainnet/beam/details",
+   "date": "2026-08-09"
+  },
+  "https://docs.gokite.ai/about/tokenomics": {
+   "snapshot": "https://web.archive.org/web/20261203154156/https://docs.gokite.ai/about/tokenomics",
+   "date": "2026-12-03"
+  },
+  "https://docs.gokite.ai/kite-chain/1-getting-started/add-kite-tokens-external-wallet": {
+   "snapshot": "https://web.archive.org/web/20261206220217/https://docs.gokite.ai/kite-chain/1-getting-started/add-kite-tokens-external-wallet",
+   "date": "2026-12-06"
+  },
+  "https://docs.gokite.ai/kite-chain/7-kite-node/mainnet-network-information": {
+   "snapshot": "https://web.archive.org/web/20261206220217/https://docs.gokite.ai/kite-chain/7-kite-node/mainnet-network-information",
+   "date": "2026-12-06"
+  },
+  "https://docs.memecore.com/llms.txt": {
+   "snapshot": "https://web.archive.org/web/20261204115432/https://docs.memecore.com/llms.txt",
+   "date": "2026-12-04"
+  },
+  "https://docs.plasma.to/docs/get-started/xpl/tokenomics": {
+   "snapshot": "https://web.archive.org/web/20251107094656/https://docs.plasma.to/docs/get-started/xpl/tokenomics",
+   "date": "2025-11-07"
+  },
+  "https://docs.retium.org/whitepaper": {
+   "snapshot": "https://web.archive.org/web/20261204115009/https://docs.retium.org/whitepaper",
+   "date": "2026-12-04"
+  },
+  "https://docs.ritualfoundation.org": {
+   "snapshot": "https://web.archive.org/web/20261204115654/https://docs.ritualfoundation.org",
+   "date": "2026-12-04"
+  },
+  "https://docs.soo.network/llms.txt": {
+   "snapshot": "https://web.archive.org/web/20261204115613/https://docs.soo.network/llms.txt",
+   "date": "2026-12-04"
+  },
+  "https://docs.stable.xyz/en/explanation/tech-overview": {
+   "snapshot": "https://web.archive.org/web/20260519125048/https://docs.stable.xyz/en/explanation/tech-overview",
+   "date": "2026-05-19"
   }
  },
  "tried": {
-  "https://blockbook.pearlresearch.ai/tx/1fc2168472af90dfbcd9cd6392b914c40150ce5eedaefa5d0bd60a02fbaa2b53": "2026-12-09"
+  "https://blockbook.pearlresearch.ai/tx/1fc2168472af90dfbcd9cd6392b914c40150ce5eedaefa5d0bd60a02fbaa2b53": "2026-12-09",
+  "https://delvingbitcoin.org/t/2158": "2026-12-09",
+  "https://discrete.cash/": "2026-12-09",
+  "https://docs.kaia.io/llms.txt": "2026-12-09",
+  "https://docs.monad.xyz": "2026-12-09",
+  "https://docs.stable.xyz/en/reference/mainnet-information": "2026-12-09",
+  "https://docs.stable.xyz/en/reference/tokenomics": "2026-12-09",
+  "https://docs.thetatoken.org/llms.txt": "2026-12-09"
  }
 }
