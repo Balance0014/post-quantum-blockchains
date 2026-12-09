@@ -2327,7 +2327,7 @@ function renderHome() {
         <label class="search">${ICON_SEARCH}<span class="sr">${esc(L("search"))}</span><input id="q" type="search" autocomplete="off" placeholder="${esc(L("search"))}" value="${esc(state.q)}"><kbd aria-hidden="true">/</kbd></label>
         ${sortHTML()}
         <button type="button" class="btn fopen" id="fopen" aria-haspopup="dialog" aria-controls="fsheet" aria-expanded="false">${ICON_FILTER}${esc(L("fs_open"))}<span class="fon" id="fon">${nOn() || ""}</span></button>
-        <a class="btn tb-share" id="tb-share" href="${esc(tableShareURL().replace(/^https?:\/\/[^/]+/, ""))}">${ICON_SHARE}<span>${esc(L("tb_share"))}</span></a>${btnMake("k=overview&s=top20").replace('class="btn sm mk-b"', 'class="btn mk-b" id="tb-make"')}
+        <div class="tb-acts"><a class="btn tb-share" id="tb-share" href="${esc(tableShareURL().replace(/^https?:\/\/[^/]+/, ""))}">${ICON_SHARE}<span>${esc(L("tb_share"))}</span></a>${btnMake("k=overview&s=top20").replace('class="btn sm mk-b"', 'class="btn mk-b" id="tb-make"')}</div>
       </div>
       <div class="fsheet" id="fsheet" aria-labelledby="fsheet-h">
         <div class="fs-h"><b id="fsheet-h">${esc(L("fs_h"))}</b><button type="button" class="btn icon fs-x" aria-label="${esc(L("fs_close"))}">×</button></div>
