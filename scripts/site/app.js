@@ -1310,7 +1310,8 @@ function readHash() {
 }
 function writeHash() {
   const qs = stateQS();
-  if (qs) history.replaceState(null, "", "#chains?" + qs);
+  /* only when the address changes (Firefox refuses History calls past 200 in 10 s) */
+  if (qs) { if (location.hash !== "#chains?" + qs) history.replaceState(null, "", "#chains?" + qs); }
   else if (location.hash.startsWith("#chains?")) history.replaceState(null, "", "#chains");
 }
 /* † marks a project's own statement; its explanation shows on hover and on tap (data-tip), and screen readers read it */
@@ -3891,7 +3892,8 @@ const PLACE = (() => {
   const get = (k) => { try { return JSON.parse(sessionStorage.getItem(k) || "null"); } catch (e) { return null; } };
   const set = (k, v) => { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked or full: the place is not kept */ } };
   const del = (k) => { try { sessionStorage.removeItem(k); } catch (e) { /* storage blocked */ } };
-  try { history.scrollRestoration = "manual"; } catch (e) { /* not supported: the browser restores as before */ }
+  /* set once (the page head usually has): Firefox counts every History call and refuses past 200 in 10 s */
+  try { if (history.scrollRestoration !== "manual") history.scrollRestoration = "manual"; } catch (e) { /* not supported: the browser restores as before */ }
   /* fixed and sticky boxes sit at the same place on screen wherever the page is, so they cannot anchor it */
   const pinned = (el) => { for (let x = el; x && x.id !== "app"; x = x.parentElement) { const p = getComputedStyle(x).position; if (p === "fixed" || p === "sticky") return true; } return false; };
   const ref = (el) => (el.id ? { id: el.id } : { row: el.dataset.id });

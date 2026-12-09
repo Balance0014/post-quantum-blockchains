@@ -142,9 +142,10 @@ test.describe('When data or scripts are missing', () => {
 
   test('text typed before the script has arrived is kept: the suggestions open once it runs', async ({ page, u }) => {
     // app.js is asked for after the first paint (page.html); on a slow network a reader can type first
-    await page.route('**/assets/app.js*', async (route) => { await new Promise((r) => setTimeout(r, 1500)); await route.continue(); });
+    await page.route('**/assets/app.js*', async (route) => { await new Promise((r) => setTimeout(r, 3000)); await route.continue(); });
     page.noReadyWait = true;
-    await page.goto(u(''));
+    // not "load": the page asks for app.js after its first paint, and "load" then waits for the script
+    await page.goto(u(''), { waitUntil: 'domcontentloaded' });
     expect(await page.evaluate(() => document.documentElement.getAttribute('data-app')), 'typed before app.js ran').toBe('wait');
     await page.locator('#check-q').fill('ethereum');
     await page.locator('#check-q').press('Enter');
