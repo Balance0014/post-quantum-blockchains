@@ -13,6 +13,7 @@ Usage: python3 scripts/build_site.py [--out _site] [--base /post-quantum-blockch
 import argparse
 import base64
 import embeds
+import share as S
 import schema_check
 from rank import TOP_N
 import csv
@@ -21,6 +22,7 @@ import hashlib
 import html
 from html.parser import HTMLParser
 import collections
+import itertools
 import json
 import re
 import shutil
@@ -59,7 +61,7 @@ def csp_meta(page, analytics):
                'https://static.cloudflareinsights.com' if analytics else '']
     rules = [("default-src", "'none'"), ("script-src", ' '.join(x for x in scripts if x)),
              ("style-src", "'self' 'unsafe-inline' https://fonts.googleapis.com"), ("font-src", "https://fonts.gstatic.com"),
-             ("img-src", "'self' data: blob:"), ("connect-src", "'self' https://cloudflareinsights.com" if analytics else "'self'"),
+             ("img-src", "'self' data: blob:"), ("frame-src", "'self'"), ("connect-src", "'self' https://cloudflareinsights.com" if analytics else "'self'"),
              ("manifest-src", "'self'"), ("base-uri", "'self'"), ("form-action", "'self'"), ("object-src", "'none'")]
     return '<meta http-equiv="Content-Security-Policy" content="' + '; '.join(f'{k} {v}' for k, v in rules) + '">'
 
@@ -2104,6 +2106,30 @@ def release_diff(views, release, hist):
     return {'version': cur, 'date': release['date'], 'prev': prev[-1], 'stage': stage, 'added': [v['id'] for v in views if v['id'] not in old]}
 
 
+def prerender(datas):
+    """Run app.js once per page in Node (scripts/site/prerender.js) and return what each would put on its page."""
+    with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as f:
+        json.dump(datas, f, ensure_ascii=False)
+        jobs = f.name
+    try:
+        run = subprocess.run(['node', str(SITE_SRC / 'prerender.js'), jobs], capture_output=True, text=True)
+        if run.returncode < 0:  # node was killed by a signal (seen under memory pressure, with no error of its own): try once more
+            print(f'prerender was stopped by signal {-run.returncode}; running it again', file=sys.stderr)
+            run = subprocess.run(['node', str(SITE_SRC / 'prerender.js'), jobs], capture_output=True, text=True)
+        if run.returncode:
+            sys.exit(f'prerender failed (exit code {run.returncode}):\n' + run.stderr[-3000:])
+        return json.loads(run.stdout)
+    finally:
+        Path(jobs).unlink()
+
+
+# 0.7.5: pages that are many near-copies (one per filter value, one per pair of chains) are for sharing, not for search
+# engines: noindex, and left out of the sitemap. The general /view/ page repeats the home table
+NOINDEX = re.compile(r'^(view/|compare/[a-z0-9-]+-vs-[a-z0-9-]+/$)')
+# 0.7.5: the marker pages the owner counts in Cloudflare Web Analytics (requirement §5): images made, arrivals from X and Telegram
+MARKERS = ('made', 'from/x', 'from/tg')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default='_site')
@@ -2173,7 +2199,7 @@ def main():
                         'reason': data['not_listed_reasons'][x['reason']], 'note': x.get('note')}
                        for x in data.get('not_listed', []) if mrank.get(x['coingecko_id'])), key=lambda x: x['rank'])
 
-    asset_src = {name: (SITE_SRC / name).read_bytes() for name in ('app.js', 'style.css')}
+    asset_src = {name: (SITE_SRC / name).read_bytes() for name in ('app.js', 'style.css', 'cards.js')}
     # the one chain search (search.js, PQSearch) goes in front of app.js, which calls it; the 404 page inlines it
     asset_src['app.js'] = SEARCH_JS.encode('utf-8') + b'\n' + asset_src['app.js']
     asset_src['style.css'] = min_css(asset_src['style.css'].decode('utf-8')).encode('utf-8')
@@ -2185,6 +2211,7 @@ def main():
         return base + ('zh/' if lang == 'zh' else '') + p
 
     order = sorted(views, key=default_key)  # the home table's default order
+    vindex = None
     pages = []  # (lang, rel path, window.PQ data, title, description, json-ld: one object, a list of them, or None)
     for lang in ('en', 'zh'):
         t = TEXT[lang]
@@ -2207,6 +2234,20 @@ def main():
               'distribution': [{'@type': 'DataDownload', 'encodingFormat': enc, 'contentUrl': ORIGIN + base + 'data/' + f}
                                for f, enc in (('chains.csv', 'text/csv'), ('chains.json', 'application/json'), ('network.json', 'application/json'))]}
         pages.append((lang, '', home, t['home_title'], t['home_desc'].format(n=len(views)), [site_ld, ld]))
+        # 0.7.5 sharing: the image maker, comparisons, filtered views and the corrections page. Their titles are their own
+        # headings, read from the rendered page (below); each has its own link-preview card (og_jobs)
+        hv = {v['id']: home_view(v, lang) for v in views}
+        cv = {v['id']: dict(hv[v['id']], card=S.card_of(v, lang, asof)) for v in views}
+        if vindex is None:  # which filter values have chains: app.js's own filters decide (viewIndex), run once
+            vindex = prerender([dict(home, page='views')])[0]['views']
+        pages.append((lang, 'make/', dict(common, page='make', chains=list(cv.values())), '', '', None))
+        pages.append((lang, 'compare/', dict(common, page='compare', chains=list(cv.values())), '', '', None))
+        for a, b in itertools.combinations([v['id'] for v in S.top20(views)], 2):
+            pages.append((lang, f'compare/{a}-vs-{b}/', dict(common, page='compare', chains=[cv[a], cv[b]], pick=[a, b]), '', '', None))
+        pages.append((lang, 'view/', dict(common, page='view', chains=list(hv.values())), '', '', None))
+        for x in vindex:
+            pages.append((lang, f"view/{x['slug']}/", dict(common, page='view', chains=[hv[i] for i in x['ids']], view={'k': x['k'], 'v': x['v'], 'slug': x['slug']}), '', '', None))
+        pages.append((lang, 'fix/', dict(common, page='fix', chains=[]), '', '', None))
         for v in views:
             nav = chain_nav(v, order)
             nm = v['zh_name'] if lang == 'zh' and v['zh_name'] else v['name']
@@ -2296,19 +2337,7 @@ def main():
                 st = st.replace(nm, f'{nm} ${tk.upper()} ' if lang == 'zh' else f'{nm} ${tk.upper()}', 1)  # X makes a $ code a link only after a space
         d['share_t'] = st
 
-    with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as f:
-        json.dump([p[2] for p in pages], f, ensure_ascii=False)
-        jobs = f.name
-    try:
-        run = subprocess.run(['node', str(SITE_SRC / 'prerender.js'), jobs], capture_output=True, text=True)
-        if run.returncode < 0:  # node was killed by a signal (seen under memory pressure, with no error of its own): try once more
-            print(f'prerender was stopped by signal {-run.returncode}; running it again', file=sys.stderr)
-            run = subprocess.run(['node', str(SITE_SRC / 'prerender.js'), jobs], capture_output=True, text=True)
-        if run.returncode:
-            sys.exit(f'prerender failed (exit code {run.returncode}):\n' + run.stderr[-3000:])
-        rendered = json.loads(run.stdout)
-    finally:
-        Path(jobs).unlink()
+    rendered = prerender([p[2] for p in pages])
 
     if out.exists():
         shutil.rmtree(out)
@@ -2378,12 +2407,32 @@ def main():
     (out / 'assets' / 'logo.svg').write_text(LOGO_SVG.replace(' class="logo"', ' xmlns="http://www.w3.org/2000/svg" width="32" height="32"')
                                              .replace(' aria-hidden="true" focusable="false"', '') + '\n', encoding='utf-8')
     shutil.copyfile(SITE_SRC / 'apple-touch-icon.png', out / 'assets' / 'apple-touch-icon.png')
-    def share_image(d, lang):
-        """A chain page shares its own card (chain, stage, date) when this data version's cards are archived; others the site card."""
-        n = d['page'] == 'chain' and f"cards/{d['chains'][0]['id']}"
-        if n and shots and n in shots['files']:
-            return f"v/{shots['v']}/{n}{'-zh' if lang == 'zh' else ''}.png"
-        return 'assets/' + OG_IMAGE[lang]
+    # 0.7.5: every page has its own link-preview card, drawn at deploy time by scripts/og_cards.py with the same drawer as
+    # /make/ (scripts/site/cards.js): a chain its share card, a filtered view and a pair its own, any other page a card with
+    # its conclusion, key number and hook (share.page_card). The folder name is a fingerprint of everything drawn, so a
+    # changed card has a new address and X and Telegram fetch it again instead of showing an old copy
+    ctx = {'views': views, 'asof': asof, 'stage90': stage90, 'att': att, 'issue_title': issue_title,
+           'jurisdictions': len((load(DEADLINES, None) or {}).get('jurisdictions', []))}
+
+    def og_job(lang, rel, d):
+        if d['page'] == 'chain':
+            return {'kind': 'chain', 'id': d['chains'][0]['id'], 'size': 'og'}
+        if d['page'] == 'view' and d.get('view'):
+            return dict(d['view'], kind='view', size='og')
+        if d['page'] == 'compare' and d.get('pick'):
+            return {'kind': 'compare', 'ids': d['pick'], 'size': 'og', 'addr': (ORIGIN + path_for(lang, rel)).replace('https://', '')}
+        return S.page_card(lang, rel, d, ctx) or {'kind': 'page', 'size': 'og', 'path': rel, 'title': TEXT[lang]['brand'], 'hook': TEXT[lang]['check']}
+    og_jobs = [{'lang': lang, 'rel': rel, 'job': og_job(lang, rel, d)} for lang, rel, d, *_ in pages]
+    og_fp = hashlib.sha256(json.dumps(og_jobs, ensure_ascii=False, sort_keys=True).encode('utf-8') + asset_src['cards.js'] + asset_src['app.js']
+                           + json.dumps([p[2]['chains'] for p in pages if p[2]['page'] == 'make'], ensure_ascii=False, sort_keys=True).encode('utf-8')).hexdigest()[:10]
+    for j in og_jobs:
+        j['file'] = f"og/{og_fp}/{j['lang']}/{S.og_rel(j['rel'])}"
+    og_files = {j['file'] for j in og_jobs}
+    (out / 'og').mkdir(exist_ok=True)
+    (out / 'og' / 'jobs.json').write_text(json.dumps({'fp': og_fp, 'jobs': og_jobs}, ensure_ascii=False), encoding='utf-8')
+
+    def share_image(d, lang, rel):
+        return f"og/{og_fp}/{lang}/{S.og_rel(rel)}"
 
     def nm_of(d, lang):
         c = d['chains'][0]
@@ -2393,7 +2442,9 @@ def main():
     for (lang, rel, d, title, desc, ld), r in zip(pages, rendered):
         t = TEXT[lang]
         other = 'zh' if lang == 'en' else 'en'
-        fill_img = share_image(d, lang)
+        fill_img = share_image(d, lang, rel)
+        if not title:  # 0.7.5 pages: the page's own heading
+            title = shown_text(re.search(r'<h1[^>]*>(.*?)</h1>', r['app'], re.S).group(1)).strip() + t['title_tail']
         lead = page_lead(r['app'])
         if d['page'] == 'chain':  # a chain page's description and structured data say what its answer card says
             card = chain_card(r['app'], path_for(lang, rel))
@@ -2418,8 +2469,8 @@ def main():
             'jsonld': ''.join(f'<script type="application/ld+json">{script_json(x)}</script>' for x in lds),
             'analytics': CF_BEACON if args.analytics else '',
             'og_type': 'article' if d['page'] == 'chain' else 'website', 'og_image': ORIGIN + base + fill_img,
-            'og_alt': esc(t['og_alt'].format(n=len(views)) if 'cards/' not in fill_img else
-                          t['og_alt_card'].format(name=nm_of(d, lang), s=d['chains'][0]['stage'], sn=STAGE_NAMES[lang][d['chains'][0]['stage']], d=chain_date(d['chains'][0]))),
+            'og_alt': esc(t['og_alt_card'].format(name=nm_of(d, lang), s=d['chains'][0]['stage'], sn=STAGE_NAMES[lang][d['chains'][0]['stage']], d=chain_date(d['chains'][0]))
+                          if d['page'] == 'chain' else title),
         }
         # the first screen's rules are inlined; the full stylesheet loads without blocking the first paint
         fill['css'] = '\x00css\x00'
@@ -2429,6 +2480,8 @@ def main():
         css = (f'<style>{crit}</style><link rel="preload" href="{sheet}" as="style" onload="this.onload=null;this.rel=\'stylesheet\'">'
                f'<noscript><link rel="stylesheet" href="{sheet}"></noscript>')
         page = page.replace('\x00css\x00', css)
+        if NOINDEX.match(rel):
+            page = page.replace('<meta name="description"', '<meta name="robots" content="noindex, follow"><meta name="description"', 1)
         page = add_csp(page, args.analytics)
         dest = out / ('zh' if lang == 'zh' else '') / rel / 'index.html'
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -2489,11 +2542,19 @@ def main():
     if att:
         lastmod['attention/'] = att['end']
     for lang, rel, *_ in pages:
+        if NOINDEX.match(rel):
+            continue
         alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{ORIGIN + path_for(l, rel)}"/>'
                        for l, h in (('en', 'en'), ('zh', 'zh-Hans')))
         urls.append(f'<url><loc>{ORIGIN + path_for(lang, rel)}</loc><lastmod>{lastmod.get(rel, asof)}</lastmod>{alts}</url>')
     (out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                                      'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(urls) + '\n</urlset>\n', encoding='utf-8')
+    # the marker pages (requirement §5): nothing but the analytics beacon, never indexed, never linked
+    for mk in MARKERS:
+        dest = out / '_' / mk / 'index.html'
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text('<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>.</title></head><body>'
+                        + (CF_BEACON if args.analytics else '') + '</body></html>\n', encoding='utf-8')
     write_checksums(out)
     link_errors = broken_internal_links(out, base)
     if link_errors:
@@ -2507,10 +2568,12 @@ def main():
         h = f.read_text(encoding='utf-8')
         if 'http-equiv="refresh"' in h[:600]:  # a moved page's redirect stub: the page it forwards to carries the preview
             continue
+        if f.relative_to(out).parts[0] == '_':  # a counting marker (_/made/ …): never linked or shared, nothing to preview
+            continue
         for prop in ('property="og:image"', 'name="twitter:image"'):
             m = re.search(r'<meta ' + prop + r' content="([^"]*)"', h)
             rel_img = m and m.group(1).startswith(ORIGIN + base) and m.group(1)[len(ORIGIN + base):]
-            if not rel_img or not (out / rel_img).is_file():
+            if not rel_img or not ((out / rel_img).is_file() or rel_img in og_files):
                 no_img.append(f'{f.relative_to(out)} {prop.split(chr(34))[1]}: {m.group(1) if m else "missing"}')
     if no_img:
         sys.exit('link preview image missing or not in the site:\n  ' + '\n  '.join(no_img[:10]))
