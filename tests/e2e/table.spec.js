@@ -174,7 +174,8 @@ test.describe('Chains table: filters', () => {
     expect(opts[opts.length - 1][0], 'Other last').toBe('other');
     expect(opts[opts.length - 1][1]).toBe(lang === 'zh' ? '其他' : 'Other');
     const main = opts.slice(1, -1);
-    expect(main.map((o) => o[0])).toEqual(['PoS', 'PoW', 'BFT', 'DPoS', 'Rollup', 'PoA']);
+    // most chains first, a tie in name order (consMain() in app.js); since 0.7.4 BFT, DPoS, PoA and Rollup have 6 each
+    expect(main.map((o) => o[0])).toEqual(['PoS', 'PoW', 'BFT', 'DPoS', 'PoA', 'Rollup']);
     expect(main.map((o) => o[2]), 'most chains first').toEqual([...main.map((o) => o[2])].sort((a, b) => b - a));
     expect(opts.slice(1).reduce((a, o) => a + o[2], 0), 'the options add up to All').toBe(TOTAL);
     // the row's ? names what Other holds, and the Other chip's own tip lists each kind with its meaning
