@@ -923,7 +923,8 @@ test.describe('Dates', () => {
   test('A chain page shows one "Data checked", whose ⓘ lists each part\'s own date', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));
     await expect(page.locator('main')).not.toContainText(/Network data checked|网络数据核对于|Sources checked|出处核对于/);
-    await expect(page.locator('.dhead .meta').getByText(/^(Data checked|数据核对)$/)).toHaveCount(1);
+    // on the day a chain is corrected the one label reads "Checked and corrected on" (same date, said once; 0.7.4 B)
+    await expect(page.locator('.dhead .meta').getByText(/^(Data checked|数据核对|Checked and corrected on|数据核对并更正于)$/)).toHaveCount(1);
   });
   // 12-03 (boss, review 11): every date on a chain page is named for what it is (data checked, corrected, X post checked, site
   // check, supply data checked), and one name never carries two different dates on the same page
