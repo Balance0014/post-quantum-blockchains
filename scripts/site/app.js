@@ -254,7 +254,7 @@ const UI = {
     since_own: "Project statement",
     tl_h: "When post-quantum signatures reached mainnet",
     since_title: "Post-quantum signatures on mainnet, by year",
-    since_note: (n) => `${n} chains at stage 4 or 5.`, since_def: (d, k) => `Native chains count from their genesis block, the others from the day the upgrade went live. ${d} have a sourced date${k ? `; ${k} do not yet` : ""}.`,
+    since_note: (n, d) => `${n} chains at stage 4 or 5${d < n ? `; ${d} dated, drawn` : ""}.`, since_def: (d, k) => `Native chains count from their genesis block, the others from the day the upgrade went live. ${d} have a sourced date and are drawn${k ? `; ${k} ${k === 1 ? "does" : "do"} not yet and ${k === 1 ? "is" : "are"} listed under the chart` : ""}.`,
     since_year: (a, t) => `+${a} · ${t} in total`, since_undated: "Date not yet sourced",
     since_bar: (y, n, t) => `${y}: ${n} added, ${t} in total`, since_read: "Each bar counts the chains whose post-quantum signatures reached mainnet that year; the number under the year is the total so far. Open a year below to see its chains.",
     since_tip: (nm, d, b) => `${nm} · since ${d}, ${b}`,
@@ -547,7 +547,7 @@ const UI = {
     since_own: "项目自述",
     tl_h: "抗量子签名哪天上了主网",
     since_title: "抗量子签名上主网的年份",
-    since_note: (n) => `阶段 4、5 的 ${n} 条链。`, since_def: (d, k) => `原生链从创世区块算起，其他链从升级生效当天算起。${d} 条有带出处的日期${k ? `，${k} 条还没有` : ""}。`,
+    since_note: (n, d) => `阶段 4、5 的 ${n} 条链${d < n ? `，图上画有日期的 ${d} 条` : ""}。`, since_def: (d, k) => `原生链从创世区块算起，其他链从升级生效当天算起。${d} 条有带出处的日期，画在图上${k ? `；${k} 条还没有，列在图下方` : ""}。`,
     since_year: (a, t) => `新增 ${a} · 累计 ${t}`, since_undated: "日期暂无出处",
     since_bar: (y, n, t) => `${y} 年：新增 ${n} 条，累计 ${t} 条`, since_read: "柱子是当年抗量子签名上主网的链数，年份下的数字是累计数。点开下面的年份看是哪些链。",
     since_tip: (nm, d, b) => `${nm} · ${d} 起，${b}`,
@@ -1782,7 +1782,7 @@ function sinceHTML() {
     lists = years.filter((r) => r.inY.length).map((r) => fold(r.y, L("since_year")(r.inY.length, r.total), r.inY.map((c) => chip(c, true)).join(""))).join("");
   }
   const und = undated.length ? fold(esc(L("since_undated")), String(undated.length), undated.map((c) => chip(c, false)).join("")) : "";
-  return fig({ id: "fig-years", h: "h3", title: L("since_title"), sub: esc(L("since_note")(live.length)) + info(L("since_def")(dated.length, undated.length), L("since_title")), csv: "chart-mainnet-since.csv", src: SRC_CHAINS,
+  return fig({ id: "fig-years", h: "h3", title: L("since_title"), sub: esc(L("since_note")(live.length, dated.length)) + info(L("since_def")(dated.length, undated.length), L("since_title")), csv: "chart-mainnet-since.csv", src: SRC_CHAINS,
     body: `${chart}${catKeys(live)}<p class="fine-note">${esc(L("since_read"))}</p><div class="yds">${lists}${und}</div>` });
 }
 /* how long post-quantum signatures have run on each mainnet: one bar per chain, from its start date to the check date */
