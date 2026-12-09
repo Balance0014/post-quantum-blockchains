@@ -98,8 +98,8 @@
       "zh": "怎么判："
      },
      "p": {
-      "en": "A merged formal proposal gives stage 2. Stage 3 needs holders to be able to authorize a transfer with a post-quantum signature on the official testnet. Hiding keys reduces exposure but is not a post-quantum signature, so Bitcoin moves up only when a post-quantum scheme runs on a test network.",
-      "zh": "有合并的正式提案，所以是阶段 2。阶段 3 要求持币人能在官方测试网上用抗量子签名授权转账；藏公钥只能减少暴露，不是抗量子签名，所以要等某个抗量子签名方案进入测试网才能升阶段 3。"
+      "en": "A merged proposal (still a draft) gives stage 2. Stage 3 needs holders to be able to authorize a transfer with a post-quantum signature on the public testnet. Hiding keys reduces exposure but is not a post-quantum signature, so Bitcoin moves up only when a post-quantum scheme runs on a test network.",
+      "zh": "有已合并的提案（仍是草案），所以是阶段 2。阶段 3 要求持币人能在公共测试网上用抗量子签名授权转账；隐藏公钥只能减少暴露，不是抗量子签名，所以要等某个抗量子签名方案进入测试网才能升阶段 3。"
      }
     }
    ]
@@ -166,8 +166,8 @@
       "zh": "和 Stellar 比："
      },
      "p": {
-      "en": "Both chains let a mainnet contract check a post-quantum signature, so they can look alike. The difference is what an account is. On Starknet every account is a contract and the protocol has no signature of its own, so the account class a holder deploys is the account. On Stellar, accounts are built into the protocol and sign with Ed25519; since Protocol 30 a Soroban contract can verify ML-DSA, but a holder gets that only by moving funds into a contract account someone else wrote, which rule 3 does not count. Stellar stays at stage 2 until post-quantum signers can be added to ordinary G… accounts, which the Stellar Development Foundation plans for 2027 (a plan, so not rated).",
-      "zh": "两条链的主网上都有合约能验证抗量子签名，看起来很像。区别在于账户是什么。Starknet 上每个账户本身就是合约，协议没有自带的签名，持币人部署的账户类就是账户。Stellar 的账户是协议自带的，用 Ed25519 签名；Protocol 30 之后，Soroban 合约能验证 ML-DSA，但持币人要把资金转进别人写的合约账户才用得上，按规则 3 不算数。等普通的 G… 账户能加上抗量子签名者（Stellar 发展基金会计划在 2027 年做到，计划不计入阶段判定），Stellar 才会往上走。"
+      "en": "Both chains let a mainnet contract check a post-quantum signature, so they can look alike. The difference is what an account is. On Starknet every account is a contract and the protocol has no signature of its own, so the account class a holder deploys is the account. On Stellar, accounts are built into the protocol and sign with Ed25519; since Protocol 30 a Soroban contract can verify ML-DSA, but a holder gets that only by moving funds into a contract account someone else wrote, which rule 3 does not count. Stellar stays at stage 2 until post-quantum signers can be added to ordinary accounts (addresses starting with G), which the Stellar Development Foundation plans for 2027 (a plan, so not rated).",
+      "zh": "两条链的主网上都有合约能验证抗量子签名，看起来很像。区别在于账户是什么。Starknet 上每个账户本身就是合约，协议没有自带的签名，持币人部署的账户类就是账户。Stellar 的账户是协议自带的，用 Ed25519 签名；Protocol 30 之后，Soroban 合约能验证 ML-DSA，但持币人要把资金转进别人写的合约账户才用得上，按规则 3 不算数。等普通账户（地址以 G 开头）能加上抗量子签名者（Stellar 发展基金会计划在 2027 年做到，计划不计入阶段判定），Stellar 才会往上走。"
      }
     }
    ]
@@ -197,7 +197,7 @@
       },
       {
        "en": "A pre-mainnet project becomes post-quantum native on the day of its mainnet genesis, with a primary source, recorded in the stage history.",
-       "zh": "主网未上线的项目转为原生抗量子链：以主网创世那天为准，要一手出处，记进评级历史。"
+       "zh": "主网未上线的项目转为原生抗量子链：以主网创世那天为准，要一手出处，记进阶段历史。"
       },
       {
        "en": "A mainnet that stops producing blocks keeps its category; its network status shows that blocks have stopped.",
@@ -285,7 +285,7 @@
       {
        "text": {
         "en": "Paper 1 gives quasi-polynomial-time quantum algorithms for lattice problems, including random search Module-LWE instances under the conditions in its abstract.",
-        "zh": "论文 1 给出格问题的准多项式时间量子算法，包括摘要所列条件下的随机 search Module-LWE 实例。"
+        "zh": "论文 1 给出格问题的准多项式时间量子算法，包括摘要所列条件下的随机的搜索型 Module-LWE 实例。"
        },
        "src": [
         {

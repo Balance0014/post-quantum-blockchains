@@ -11,6 +11,10 @@
 module.exports.layoutIssues = () => {
   const root = document.documentElement, had = root.classList.contains('pq-cv');
   root.classList.add('pq-cv');
+  // measured from the top of the page: scrolled, a sticky table head with its own background lies over the rows it hides,
+  // which a reader never sees as text on text (12-10, after "Show all"); the place is put back afterwards
+  const sx = window.scrollX, sy = window.scrollY;
+  window.scrollTo({ left: 0, top: 0, behavior: 'instant' });
   const main = document.querySelector('main');
   const paints = (c) => c && c !== 'transparent' && parseFloat(c.split(',')[3] || '1') > 0;
   const edge = (cs) => ['Top', 'Bottom'].some((s) => parseFloat(cs[`border${s}Width`]) > 0 && cs[`border${s}Style`] !== 'none' && paints(cs[`border${s}Color`]));
@@ -74,5 +78,6 @@ module.exports.layoutIssues = () => {
     }
   }
   if (!had) root.classList.remove('pq-cv');
+  window.scrollTo({ left: sx, top: sy, behavior: 'instant' });
   return { pad, tail, overlaps };
 };

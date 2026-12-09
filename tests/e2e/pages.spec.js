@@ -226,9 +226,25 @@ test.describe('Chain pages', () => {
     const rel = nav.locator('.cn-rel a.cn-c');
     expect(await rel.count()).toBeGreaterThan(0);
     expect(await rel.count()).toBeLessThanOrEqual(6);
-    await nav.locator('a.cn-s.next').click();
+    // before and after = the rows around NEAR in the home table's default order today (the daily patrol moves the ranks,
+    // so the neighbours come from the table, never a fixed id)
+    const prevHref = await nav.locator('a.cn-s.prev').getAttribute('href');
+    const nextHref = await nav.locator('a.cn-s.next').getAttribute('href');
+    const tail = (h) => h.split('/').filter(Boolean).pop();
+    await page.goto(u('') + '#chains');
+    await expect(page.locator('#tbody tr.row').first()).toBeAttached();
+    const all = page.locator('#showall button');
+    if (await all.isVisible() && (await all.getAttribute('aria-expanded')) === 'false') await all.click();
+    const order = await page.locator('#tbody tr.row[data-id]').evaluateAll((rs) => rs.map((r) => r.dataset.id));
+    const at = order.indexOf('near');
+    expect(at, 'NEAR is in the home table').toBeGreaterThan(0);
+    expect(at, 'NEAR is not the last row').toBeLessThan(order.length - 1);
+    expect(tail(prevHref)).toBe(order[at - 1]);
+    expect(tail(nextHref)).toBe(order[at + 1]);
+    await page.goto(u('chains/near/'));
+    await page.locator('nav.cnav a.cn-s.next').click();
     await expect(page.locator('nav.cnav')).toBeAttached();
-    expect(pathOf(page)).toMatch(/chains\/litecoin\/$/);
+    expect(pathOf(page)).toMatch(new RegExp(`chains/${order[at + 1]}/$`));
     // the scheme names in the Algorithm block go to the designers page, when it is built
     await page.goto(u('chains/near/'));
     const dz = page.locator('.dz-lk a').first();

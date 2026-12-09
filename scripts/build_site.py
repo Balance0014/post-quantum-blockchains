@@ -826,8 +826,10 @@ def split_top(sel):
 # how much of a page's HTML counts as its first screen (on the home page: the answer, the figures and the first two charts)
 CRITICAL_CHARS = 26000
 
-# classes the script adds before or right after the first paint
-RUNTIME_CLASSES = {'anim', 'in', 'enter', 'open', 'act', 'pinned', 'later'}
+# classes the script adds before or right after the first paint; pq-hold and pq-cv are set on <html> by the early script in
+# the page head, so their rules (the page held hidden until the reader's place is back) must be in the inline style: Firefox
+# can lay out and paint before the full stylesheet arrives, and then showed the top for a frame (12-10, CI Firefox)
+RUNTIME_CLASSES = {'anim', 'in', 'enter', 'open', 'act', 'pinned', 'later', 'pq-hold', 'pq-cv'}
 
 
 def sel_needs(sel):

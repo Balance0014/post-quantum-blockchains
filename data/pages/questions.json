@@ -143,8 +143,8 @@
   {
    "id": "when",
    "h": {
-    "en": "When will quantum computers break Bitcoin?",
-    "zh": "量子计算机哪年能破解比特币？"
+    "en": "When will quantum computers break Bitcoin's signatures?",
+    "zh": "量子计算机哪年能破解比特币的签名？"
    },
    "body": [
     {

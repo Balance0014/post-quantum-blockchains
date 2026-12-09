@@ -1,5 +1,5 @@
 {
- "about": "Rating history. 'method' lists every version of the rating rules (docs/stages.md) with the day it took effect and the chains it re-rated. 'first' is the day each chain got its first published stage (the default is the first version of the website, below); 'changes' lists every stage change since, with its reason and primary source. scripts/build_site.py checks that each chain's last change ends at its current stage, shows the table on each chain page and writes data/stage-history.csv.",
+ "about": "Stage history. 'method' lists every version of the stage rules (docs/stages.md) with the day it took effect and the chains it re-staged. 'first' is the day each chain got its first published stage (the default is the first version of the website, below); 'changes' lists every stage change since, with its reason and primary source. scripts/build_site.py checks that each chain's last change ends at its current stage, shows the table on each chain page and writes data/stage-history.csv.",
  "first_default": {
   "date": "2026-11-27",
   "version": "0.5.0"
@@ -178,7 +178,7 @@
     "from": 0,
     "to": 1,
     "en": "A Kaspa core developer opened KIP-22 as a Draft pull request; it hides keys only and is not merged.",
-    "zh": "Kaspa 核心开发者提交 KIP-22 草案拉取请求；只做公钥隐藏，尚未合并。",
+    "zh": "Kaspa 核心开发者提交 KIP-22 的草稿 PR；只做公钥隐藏，尚未合并。",
     "source_url": "https://github.com/kaspanet/kips/pull/48"
    }
   ],
@@ -188,7 +188,7 @@
     "from": 0,
     "to": 1,
     "en": "An open draft pull request in the Cronos repository tests ML-DSA-65 validator keys; it is not merged or released.",
-    "zh": "Cronos 官方代码库里一个未合并的草案拉取请求测试了 ML-DSA-65 验证者密钥；尚未合并，也没有发布。",
+    "zh": "Cronos 官方代码库里一个未合并的草稿 PR 测试了 ML-DSA-65 验证者密钥；尚未合并，也没有发布。",
     "source_url": "https://github.com/crypto-org-chain/cronos/pull/2263"
    }
   ],

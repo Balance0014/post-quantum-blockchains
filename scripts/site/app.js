@@ -256,7 +256,7 @@ const UI = {
     hold_today: "Can holders use post-quantum signatures today?", hold_signal: "What to watch next", blk_l: "Latest block", hold_action: "",
     hist_h: "Stage history", hist_cols: ["Date", "Stage", "Why", "Source"], hist_first: (v) => `First published stage (version ${v})`, hist_note: "", hist_dl: "All chains' stage history (CSV)",
     mv_h: "Method versions", mv_cols: ["Version", "In effect from", "What changed", "Chains re-rated"], mv_none: "None", mv_dl: "Method versions (CSV)", mv_now: (v) => `Method v${v}`, mv_cur: (v) => `In use now: method v${v}.`,
-    dates_h: "Dates on this site", dates: (a, n) => [`Data as of ${a}: the newest date behind anything on the site (a network check, a source review or a post on X we opened). Chart source lines and citations carry it.`, `Network data as of ${n}: when the daily patrol last read each chain's newest block and code activity.`, "Data checked: on each chain page, the day its claims were last checked against their primary sources; its ⓘ lists the network and market-cap dates too.", "X post checked: on each post on X, the day we opened the original post.", "Corrected: the day a fact on the page was corrected; the corrections page lists each one.", "Site check: a row on a chain's timeline recording our own check, not a project event.", "Milestone dates are the day the event happened, in UTC, not the day we read about it.", "A proposal is dated by the day it was first merged into the chain's proposal repository; one never merged, by the day its pull request was opened. Later acceptance or finalisation goes in its status with that date; one closed without merging is listed apart, under the timeline.", "Latest milestone is the newest row on the chain's timeline. Ordinary version releases and code pushes are not timeline events; our own checks are listed separately."],
+    dates_h: "Dates on this site", dates: (a, n) => [`Data as of ${a}: the newest date behind anything on the site (a network check, a source review or a post on X we opened). Chart source lines and citations carry it.`, `Network data as of ${n}: when the daily patrol last read each chain's newest block and code activity.`, "Data checked: on each chain page, the day its claims were last checked against their primary sources; its ⓘ lists the network and market-cap dates too.", "X post checked: on each post on X, the day we opened the original post.", "Corrected: the day a fact on the page was corrected; the corrections page lists each one.", "Site check: a row on a chain's timeline recording our own check, not a project event.", "Milestone dates are the day the event happened, in UTC, not the day we read about it.", "A proposal is dated by the day it was first merged into the chain's proposal repository; one never merged, by the day its pull request was opened. Later acceptance or finalization goes in its status with that date; one closed without merging is listed apart, under the timeline.", "Latest milestone is the newest row on the chain's timeline. Ordinary version releases and code pushes are not timeline events; our own checks are listed separately."],
     ab_title: "About this tracker",
     ab_who_h: "Who builds it", ab_how_h: "How stages are assigned", ab_how: (v) => `Every chain gets a stage from 0 to 5 under published rules (method v${v}). Only primary sources set a stage: running code, releases, chain data and proposal repositories. Plans and announcements are shown, never rated. We make no forecasts.`,
     ab_review_h: "Who checks the work", ab_review: "The maintainer sets every stage. Before a stage changes, its primary sources are checked again in a separate pass, with AI tools helping to read them. Every change is a public commit, and each chain page lists its stage history with the reason and the source. Each stage links its sources, or where we looked.",
@@ -593,7 +593,7 @@ const UI = {
     hold_today: "今天能不能用上抗量子签名？", hold_signal: "接下来看什么", blk_l: "最新区块", hold_action: "",
     hist_h: "阶段历史", hist_cols: ["日期", "阶段", "原因", "出处"], hist_first: (v) => `首次公开评级（版本 ${v}）`, hist_note: "", hist_dl: "全部链的阶段历史（CSV）",
     mv_h: "方法版本", mv_cols: ["版本", "生效日期", "改了什么", "因此重评的链"], mv_none: "无", mv_dl: "方法版本（CSV）", mv_now: (v) => `方法 v${v}`, mv_cur: (v) => `现行方法：v${v}。`,
-    dates_h: "本站的日期", dates: (a, n) => [`数据截至 ${a}：全站所有内容背后最新的日期（网络核查、出处核对或打开 X 原帖的日子），图表出处行和引用里都写着它。`, `网络数据截至 ${n}：每日巡查最近一次读取各条链最新区块和代码活跃度的日子。`, "数据核对：链页上，说法最近一次对照出处核对的日子；ⓘ 里另列其他日期。", "X 帖核对：每条 X 帖子上，我们打开原帖核对的日子。", "更正：页面上某条事实被更正的日子，更正页逐条列出。", "本站核查：链时间线上记录我们自己核查的一行，不是项目进展。", "里程碑日期是事件发生的日子（UTC），不是我们读到的日子。", "提案的日期取它第一次合并进这条链提案仓库的日子；没合并的，取拉取请求打开的日子。之后的接受、定稿写进状态并带日期；关闭未合并的单列在时间线下方。", "「最新里程碑」取这条链时间线上最新的一行。普通版本发布和代码推送不算时间线事件；我们自己的核对另列。"],
+    dates_h: "本站的日期", dates: (a, n) => [`数据截至 ${a}：全站所有内容背后最新的日期（网络核查、出处核对或打开 X 原帖的日子），图表出处行和引用里都写着它。`, `网络数据截至 ${n}：每日巡查最近一次读取各条链最新区块和代码活跃度的日子。`, "数据核对：链页上，说法最近一次对照出处核对的日子；ⓘ 里另列其他日期。", "X 帖核对：每条 X 帖子上，我们打开原帖核对的日子。", "更正：页面上某条事实被更正的日子，更正页逐条列出。", "本站核查：链时间线上记录我们自己核查的一行，不是项目进展。", "里程碑日期是事件发生的日子（UTC），不是我们读到的日子。", "提案的日期取它第一次合并进这条链提案仓库的日子；没合并的，取 PR 打开的日子。之后的接受、定稿写进状态并带日期；关闭未合并的单列在时间线下方。", "「最新里程碑」取这条链时间线上最新的一行。普通版本发布和代码推送不算时间线事件；我们自己的核对另列。"],
     ab_title: "关于这份进度表",
     ab_who_h: "谁在做", ab_how_h: "阶段判定方法", ab_how: (v) => `每条链按公开规则（方法 v${v}）评定阶段 0 到 5。只有原始出处能判定阶段：在跑的代码、发布版本、链上数据和提案库。计划和公告只展示，不计入阶段判定。我们不做预测。`,
     ab_review_h: "谁在复核", ab_review: "每个阶段由作者判定。调整阶段之前，会另做一轮出处核对，用 AI 工具辅助阅读。每次改动都是公开提交，每个链页都列出阶段历史，附原因和出处。每个阶段都附出处；没有出处的写查过哪里。",
@@ -778,7 +778,7 @@ Object.assign(UI.zh, {
   x_all: "全部", x_count: (n) => `${n} 条`, x_filter: "帖子类型",
   x_list_h: (d) => `${d} 以来的全部帖子，新的在上`, x_jump: "按月跳转", x_mlab: "月份", x_more_n: (n) => `另有 ${n} 个`, x_less: "收起", x_fs_done: (n) => `看这 ${n} 条`, x_mall: "全部月份", x_mo: (m, n) => `${m}（${n}）`, x_month: (y, m) => `${y} 年 ${m} 月`, x_month_s: (y, m) => `${y} 年 ${m} 月`, x_month_o: (y, m, n) => `${y} 年 ${m} 月（${n}）`,
   x_role: { official: "官方", founder_core: "创始人或核心开发者", proposal_author: "提案作者", researcher: "研究者", kol: "评论者", community: "社区贡献者" },
-  no_team_tag: "团队未公开", cons_other: "其他", lim_h: "限制", lim_broken: "仍接受的一组早期参数已被经典计算攻破", lim_quiet: "近 90 天无代码提交", lim_stalled: "近期无新区块", lim_team: "未找到公开团队",
+  no_team_tag: "团队未公开", cons_other: "其他", lim_h: "限制", lim_broken: "仍接受的一组早期参数已被经典计算攻破", lim_quiet: "近 90 天无代码提交", lim_stalled: "近期无新区块", lim_team: "团队未公开",
   x_rule: "只收官方号，以及有公开身份、和这条链关系明确的人。普通用户不写名字，持币人的追问不上网站。",
   x_rule_link: "X 上的讨论怎么收录",
   xt_new_h: "X 上的新动态", xt_new_p: "有公开身份的人谈某条链量子计划的帖子，都已打开原帖核对。只算说法，不改变阶段。",
@@ -832,17 +832,17 @@ Object.assign(UI.en, {
 });
 Object.assign(UI.zh, {
   dp_eyebrow: "数据与 AI", dp_h: "数据、接口和嵌入",
-  dp_toc: [["files", "下载"], ["api", "接口"], ["fields", "字段"], ["csv", "CSV 列"], ["embed", "嵌入"], ["license", "授权"], ["cite", "引用"]],
+  dp_toc: [["files", "下载"], ["api", "接口"], ["fields", "字段"], ["csv", "CSV 列"], ["embed", "嵌入"], ["license", "许可"], ["cite", "引用"]],
   api_h: "接口", api_p: "放在 GitHub Pages 上的纯 JSON 文件：不用密钥，除 GitHub 自身的限制外不限频，任何网站都能直接读取（允许跨域）。每次更新都按数据重新生成。",
   api_cols: ["请求", "返回内容"],
   api_help: "接口、字段、徽章或卡片接不上？开一个「接入求助」issue。",
-  api_rows: [["data/chains/index.json", "全部链的简表：`id`、`name`、`zh_name`、`ticker`、`stage`、`category`、`group`、`market_cap_rank`、`last_reviewed`，以及单条文件和页面的链接"], ["data/chains/{id}.json", "单条链：阶段、算法和每个方案的标准状态、可用范围、迁移、审计、抗量子启用日期、阶段依据和出处、页面、徽章和卡片链接、署名和授权"], ["data/chains.json", "我们维护的完整数据集，含里程碑和出处"], ["data/chains.csv", "每条链一行，可用表格软件打开"], ["data/network.json", "最近一次每日网络巡查"], ["llms.txt", "给 AI 助手的纯文本摘要"], ["data/openapi.json", "上面所有地址的 OpenAPI 3.1 描述，供代码生成工具和 AI 智能体读取"], ["data/schema/chain-v1.json", "`data/chains/{id}.json` 的 JSON Schema，每次生成都按它校验"], ["data/SHA256SUMS", "`data/` 下每个文件的 SHA-256，用来核对下载的文件"]],
+  api_rows: [["data/chains/index.json", "全部链的简表：`id`、`name`、`zh_name`、`ticker`、`stage`、`category`、`group`、`market_cap_rank`、`last_reviewed`，以及单条文件和页面的链接"], ["data/chains/{id}.json", "单条链：阶段、算法和每个方案的标准状态、可用范围、迁移、审计、抗量子启用日期、阶段依据和出处、页面、徽章和卡片链接、署名和许可"], ["data/chains.json", "我们维护的完整数据集，含里程碑和出处"], ["data/chains.csv", "每条链一行，可用表格软件打开"], ["data/network.json", "最近一次每日网络巡查"], ["llms.txt", "给 AI 助手的纯文本摘要"], ["data/openapi.json", "上面所有地址的 OpenAPI 3.1 描述，供代码生成工具和 AI 智能体读取"], ["data/schema/chain-v1.json", "`data/chains/{id}.json` 的 JSON Schema，每次生成都按它校验"], ["data/SHA256SUMS", "`data/` 下每个文件的 SHA-256，用来核对下载的文件"]],
   api_ex: "示例", api_freq: (v) => `更新频率：网络和 X 数据每天更新，出处每月重核，合并纠错时随时更新。\`chains.json\`、\`chains.csv\` 和每个接口文件都带数据版本号（现在是 ${v}）和数据核对日期。在第 1 版结构内，字段只增加，不改名、不删除。`,
   fields_h: "data/chains/{id}.json 的字段", fields_cols: ["字段", "含义"],
   proj_old: "（旧快照，2026-10-23，留给旧工具读）",
   csv_h: "data/chains.csv 的列", csv_p: "每条链一行，按市值排名排序。列只在末尾增加，不改名、不挪位置。`chains.json` 用 `kind` 和 `mcap_rank` 表示与 `kind`、`market_cap_rank` 两列相同的内容。",
   csv_rows: [["id、name、ticker", "链的编号（与页面地址和接口一致）、名称和代币符号"], ["group", "旧分组，为已有用户保留：`top`、`optin`、`native` 或 `early`；应改用 `category`"], ["kind", "`upgrading`（上线时用传统签名）或 `native`（按抗量子设计），即 `chains.json` 里的记录"], ["market_cap_rank", "CoinGecko 市值排名，前 200 名以内才有，否则为空"], ["stage、stage_name", "阶段 0 到 5 和英文阶段名，见方法说明"], ["algorithm", "抗量子签名方案的白话说明，没有则为 `None yet`"], ["default_signature", "阶段 5 的链为 `post-quantum`，其余为 `classical`"], ["standard_status", "每个方案及其状态，写成 `方案=状态`，用 `; ` 分隔：`nist_standard`、`nist_selected`、`variant_not_reviewed`、`stateful_hash_based`、`published_not_standard`、`own_construction`；没有方案时为 `none`"], ["security_level", "所用参数的 NIST 强度类别 1 到 5（多组写成 `1 / 3 / 5`），或 `not_stated`、`unassessed`；阶段 3 以下为 `not_applicable`"], ["publicly_broken_parameters", "用过的某组参数已有公开的实际攻破时为 `yes`，否则为空"], ["coverage", "`default`、`optin`、`testnet` 或 `none`：今天谁能用上抗量子签名"], ["migration、migration_source", "已有的币怎样迁移（`native`、`available`、`planned`、`testnet`、`unknown` 或空）及出处"], ["audit、audit_source", "抗量子代码的外部审计：`partial`、`none_found`，不适用时为空，及出处"], ["pq_progress_90d、latest_pq_progress", "近 90 天内已录入的抗量子里程碑条数，以及最近一条的日期"], ["network_status", "每日网络巡查的结果：`ok`、`quiet`（超过预期时间没有新区块）或 `unknown`"], ["pq_mainnet_since、pq_mainnet_since_basis、pq_mainnet_since_source", "抗量子签名在现行主网可用的日期、这个日期的含义（`genesis`、`activation`、`relaunch`、`deployment`）及出处；还没有则为空"], ["stage_basis、stage_source", "阶段依据的那句话及其原始出处"], ["last_reviewed", "人工最近一次复核这条链的日期"], ["page", "这条链在本站的页面"], ["category", "`needs_upgrade`、`native` 或 `pre_mainnet`，见上面的字段说明"], ["credit", "转用这一行时要显示的署名"], ["data_version、data_checked", "数据版本号和数据核对日期"]],
-  fields_rows: [["stage、stage_name", "阶段 0 到 5，见方法说明；中英文阶段名"], ["category", "`needs_upgrade`（主网上线时默认用传统签名）、`native`（从创世起默认抗量子）或 `pre_mainnet`（只有测试网或开发网），见方法说明"], ["group", "旧字段，为已有用户保留，应改用 `category`。取值 `top`、`optin`、`native` 或 `early`"], ["market_cap_rank", "CoinGecko 市值排名，在前 200 名以内才有，否则为 `null`。同一个数在 `chains.json` 里叫 `mcap_rank`，在 `chains.csv` 里叫 `market_cap_rank`；三处来自同一份名单，不一致时生成会直接失败"], ["schemes", "每个签名方案及其状态：`std`（NIST 标准）、`sel`（NIST 已选定，尚非正式标准）、`var`（变体 · 未经外部评估）、`hash`（有状态哈希签名，NIST SP 800-208）、`nonstd`（不是 NIST 或 IETF 标准）、`custom`（自研方案）、`none`（尚无）"], ["coverage", "`default`、`optin`、`testnet` 或 `none`：今天谁能用上抗量子签名"], ["migration、audit", "已有的币怎样迁移；抗量子代码有没有外部审计"], ["post_quantum_mainnet_since", "抗量子签名在现行主网上可用的日期，没有则为 `null`"], ["basis、basis_source", "阶段依据的那句话及其原始出处"], ["last_reviewed、data_checked", "人工最近一次复核这条链的日期；读取网络数据的日期"], ["page、badge、card", "中英文页面、徽章和卡片的链接"], ["attribution、license", "要显示的署名和授权条款"]],
+  fields_rows: [["stage、stage_name", "阶段 0 到 5，见方法说明；中英文阶段名"], ["category", "`needs_upgrade`（主网上线时默认用传统签名）、`native`（从创世起默认抗量子）或 `pre_mainnet`（只有测试网或开发网），见方法说明"], ["group", "旧字段，为已有用户保留，应改用 `category`。取值 `top`、`optin`、`native` 或 `early`"], ["market_cap_rank", "CoinGecko 市值排名，在前 200 名以内才有，否则为 `null`。同一个数在 `chains.json` 里叫 `mcap_rank`，在 `chains.csv` 里叫 `market_cap_rank`；三处来自同一份名单，不一致时生成会直接失败"], ["schemes", "每个签名方案及其状态：`std`（NIST 标准）、`sel`（NIST 已选定，尚非正式标准）、`var`（变体 · 未经外部评估）、`hash`（有状态哈希签名，NIST SP 800-208）、`nonstd`（不是 NIST 或 IETF 标准）、`custom`（自研方案）、`none`（尚无）"], ["coverage", "`default`、`optin`、`testnet` 或 `none`：今天谁能用上抗量子签名"], ["migration、audit", "已有的币怎样迁移；抗量子代码有没有外部审计"], ["post_quantum_mainnet_since", "抗量子签名在现行主网上可用的日期，没有则为 `null`"], ["basis、basis_source", "阶段依据的那句话及其原始出处"], ["last_reviewed、data_checked", "人工最近一次复核这条链的日期；读取网络数据的日期"], ["page、badge、card", "中英文页面、徽章和卡片的链接"], ["attribution、license", "要显示的署名和许可"]],
   emb_h: "嵌入实时徽章或卡片", emb_p: "选一条链。短徽章、徽章和卡片是本站提供的图片，阶段和核对日期总是最新的；三者都自带署名，单用就满足授权要求。",
   emb_chain: "链", emb_lang: "语言", emb_short: "短徽章", emb_short_md: "Markdown 短徽章（README 用）", emb_short_html: "HTML 短徽章", emb_badge: "徽章", emb_card: "卡片", emb_md: "Markdown 徽章（README 用）", emb_html: "HTML 徽章", emb_cardc: "带署名的 HTML 卡片",
   emb_btn: "嵌入这个阶段",
@@ -856,7 +856,7 @@ Object.assign(UI.zh, {
   emb_page_h: "嵌入这条链", emb_page_p: "", emb_more: "更多嵌入方式和授权说明",
   lic_h: "授权", lic_p: "从 0.6.0 版起，数据、图表和文字采用 CC BY 4.0，脚本采用 MIT。引用、转载、改编、商用都可以，不用申请，注明出处即可。署名要带上代码库和 X 账号。我们希望你这样署名：",
   lic_list: ["在用到数据的地方显示下面这条署名，并带上代码库和 X 账号的链接，按媒介的条件尽量做到；或者直接用官方徽章或卡片。请不要只放在页脚或「关于」页。", "另外请标出核对日期，并及时同步更新。这是请求，不是条件。", "自愿：开一个「Used by」issue 告诉我们你在用，我们会列在 README 里。"],
-  lic_ask: "在 GitHub issue 里联系", lic_credit: "要显示的署名", lic_other: "有问题在 GitHub issue 里联系。0.5.x 版是 CC BY-NC 4.0 加两项额外许可，0.5.x 的副本仍按当时的条款；0.5.0 及更早的副本可以沿用当时的署名。0.4.0 及更早的版本是 CC BY 4.0。", lic_reg: "告诉我们你在用", lic_full: "完整授权条款",
+  lic_ask: "在 GitHub issue 里联系", lic_credit: "要显示的署名", lic_other: "有问题在 GitHub issue 里联系。0.5.x 版是 CC BY-NC 4.0 加两项额外许可，0.5.x 的副本仍按当时的条款；0.5.0 及更早的副本可以沿用当时的署名。0.4.0 及更早的版本是 CC BY 4.0。", lic_reg: "告诉我们你在用", lic_full: "完整许可条款",
   credit: "出处：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014）",
 });
 const DEFS = {
@@ -1128,7 +1128,7 @@ const srcAuto = (u) => {
     if (h === "github.com" && seg.length >= 4) {
       const [own, rp, kind, id] = seg, rest = seg.slice(4), repo = zh ? `${own}/${rp}` : rp;
       if (kind === "releases" && id === "tag" && rest[0]) return zh ? `${repo} 发布页 ${rest[0]}` : `${repo} release ${rest[0]}`;
-      if (kind === "pull") return zh ? `${repo} 拉取请求 #${id}` : `${repo} pull request #${id}`;
+      if (kind === "pull") return zh ? `${repo} PR #${id}` : `${repo} pull request #${id}`;
       if (kind === "issues") return zh ? `${repo} 议题 #${id}` : `${repo} issue #${id}`;
       if (kind === "discussions") return zh ? `${repo} 讨论 #${id}` : `${repo} discussion #${id}`;
       if (kind === "commit") return zh ? `${repo} 提交 ${id.slice(0, 7)}` : `${repo} commit ${id.slice(0, 7)}`;
@@ -3191,8 +3191,8 @@ Object.assign(METHOD.zh, {
   ev_h: "每个阶段要交什么证据",
   ev_p: "「节点代码」指在网络上验证区块和交易的软件：全节点、验证者客户端或运行时。SDK、钱包库、区块浏览器和文档只说明怎么签名，说明不了网络认什么，所以单靠它们证实不了阶段 3 到 5 的功能。",
   ev_cols: ["阶段", "要证明什么", "什么算证据", "单独不够"],
-  ev_rows: [["核心开发者、基金会或主要客户端团队的抗量子研究、路线图、公开提案或原型代码", "链接，加上作者的身份", "外部贡献者的工作"], ["和量子相关的协议改动已合并进提案库（草案状态及以上）；没有提案流程的链，看核心团队发布的协议规范", "钉到具体提交的合并文件", "尚未合并的拉取请求；别的提案里顺带的一句话"], ["公共测试网上，持币人能用抗量子签名授权转账", "含该功能的节点代码或官方发布版，加上证明测试网已开启它的数据（从链上读到的协议参数或已生效的提案，或区块浏览器里一笔抗量子签名的交易）", "博客文章、SDK 或演示"], ["主网上同样可用，并且持币人能在协议层选择：地址类型、密钥类型，或在「每个账户都是合约」的链上选择账户类", "节点代码或发布版，加上主网上的开启位置（高度、协议版本或链上参数），或一笔主网上的抗量子签名交易", "只在测试网上可用；第三方的钱包、金库或合约（规则 3）"], ["满足阶段 4，并且：转账必须用抗量子签名，或官方钱包给新钱包默认生成抗量子地址", "共识规则，或官方钱包的代码", "README 或官网写着「默认」"]],
-  ev_note: "「默认」看协议或官方钱包对新钱包怎么做，不看有多少人已经换过去。钱包不特意选择就仍生成传统地址、另有抗量子选项的，算阶段 4（Q-BitX）。想申请上调阶段，报错时附上上面这些链接。",
+  ev_rows: [["核心开发者、基金会或主要客户端团队的抗量子研究、路线图、公开提案或原型代码", "链接，加上作者的身份", "外部贡献者的工作"], ["和量子相关的协议改动已合并进提案库（草案状态及以上）；没有提案流程的链，看核心团队发布的协议规范", "钉到具体提交的合并文件", "尚未合并的 PR；别的提案里顺带的一句话"], ["公共测试网上，持币人能用抗量子签名授权转账", "含该功能的节点代码或官方发布版，加上证明测试网已开启它的数据（从链上读到的协议参数或已生效的提案，或区块浏览器里一笔抗量子签名的交易）", "博客文章、SDK 或演示"], ["主网上同样可用，并且持币人能在协议层选择：地址类型、密钥类型，或在「每个账户都是合约」的链上选择账户类", "节点代码或发布版，加上主网上的开启位置（高度、协议版本或链上参数），或一笔主网上的抗量子签名交易", "只在测试网上可用；第三方的钱包、金库或合约（规则 3）"], ["满足阶段 4，并且：转账必须用抗量子签名，或官方钱包给新钱包默认生成抗量子地址", "共识规则，或官方钱包的代码", "README 或官网写着「默认」"]],
+  ev_note: "「默认」看协议或官方钱包对新钱包怎么做，不看有多少人已经换过去。钱包不特意选择就仍生成传统地址、另有抗量子选项的，算阶段 4（Q-BitX）。想申请上调阶段，提交纠错时附上上面这些链接。",
   nums_h: "首页数字怎么算",
   x_h: "X 上的讨论",
   x_list: ["链的详情页可以列出 X 上关于这条链抗量子进展的说法。只收有公开身份、和这条链关系明确的人和账号，例如创始人、基金会、核心开发者、提案作者、研究者、钱包、交易所和官方号。帖子本身要谈量子或抗量子才收：项目的普通更新，例如发版、分叉、钱包上架、审计排期，不收，原生抗量子链也一样。", "每一条我们都打开原帖核对，并记下核对日期。每行写明日期、谁发的及其身份、帖子类型（计划或时间表、提案、上线、研究、表态）、我们的一句话转述和原帖链接。每条帖子旁有一个小标签，说明发言人的身份：官方、创始人或核心开发者、提案作者、研究者、KOL、社区贡献者；还没归类的帖子不加标签。详情页显示最新的 3 条，其余点「展开」查看。「X 上的讨论」页按月列出收录以来的全部帖子，新的在上；页顶的统计数字只算近 90 天。", "这些都只是说法，不决定也不改变阶段。没有列出帖子的链不会因此扣分：去中心化的链可能本来就没有统一的发言人。没有项目方、也没有公开身份的开发者在 X 上发言的项目，链名旁标「团队未公开」，详情页写明这一点、不列帖子，进展以代码仓库和链上数据为准。普通用户不写名字。"],
@@ -4396,7 +4396,7 @@ function renderMake() {
   const nums = NUMS(), fl = mkFlash();
   put("app", () => `<div class="page mkp">
     <header class="dhead"><span class="eyebrow">${esc(L("mk_eyebrow"))}</span><h1>${esc(L("mk_title"))}</h1><p class="vw-d" data-desc>${esc(L("mk_lede"))}</p></header>
-    <div class="mk">
+    <div class="mk-wrap">
       <form class="mk-f" id="mk-f">
         <fieldset><legend>${esc(L("mk_kind"))}</legend>${seg("kind", MK.kinds, L("mk_kinds"), st.k)}</fieldset>
         <fieldset id="mk-num-f"><legend>${esc(L("mk_num"))}</legend><select id="mk-num" class="mk-sel">${nums.map((x) => `<option value="${esc(x.id)}"${x.id === st.n ? " selected" : ""}>${esc(`${x.big} · ${x.line}`)}</option>`).join("")}</select></fieldset>

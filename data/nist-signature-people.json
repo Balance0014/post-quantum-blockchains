@@ -2975,7 +2975,7 @@
    ]
   },
   {
-   "name": "Phillipe Gaborit",
+   "name": "Philippe Gaborit",
    "affiliations": [],
    "algorithms": [
     "ranksign"
@@ -3219,7 +3219,7 @@
    ]
   },
   {
-   "name": "Adrien Hautevillle",
+   "name": "Adrien Hauteville",
    "affiliations": [],
    "algorithms": [
     "ranksign"
@@ -3841,7 +3841,7 @@
    ]
   },
   {
-   "name": "Stefan Kolbl",
+   "name": "Stefan Kölbl",
    "affiliations": [],
    "algorithms": [
     "sphincs-plus"
@@ -3853,7 +3853,7 @@
    ]
   },
   {
-   "name": "Vladmir Kolesnikov",
+   "name": "Vladimir Kolesnikov",
    "affiliations": [],
    "algorithms": [
     "picnic"
@@ -4118,7 +4118,7 @@
    ]
   },
   {
-   "name": "Tancrede Lepoint",
+   "name": "Tancrède Lepoint",
    "affiliations": [],
    "algorithms": [
     "crystals-dilithium"

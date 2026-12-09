@@ -615,6 +615,56 @@ def corrections_errors(chains,root=ROOT):
 # "would mean stage 2" and "-> stage 1". A stage change must carry the text that names a stage with it.
 NEXT_STAGE=re.compile(r'(?:would mean|means|to reach|reaches) stage (\d)|即到阶段 ?(\d)|才(?:能)?(?:升到|到)阶段 ?(\d)|升到阶段 ?(\d)')
 HEAD_STAGE=re.compile(r'(?:→|->)\s*(?:stage|阶段) ?(\d)')
+REL_TIME_ZH=re.compile(r'下周[一二三四五六日]?|今天|明天|昨天|本周|上周|下个月|上个月')
+# English "today" stays: in this data it means "currently" (as of the check date shown with it), the twin of 目前
+REL_TIME_EN=re.compile(r'\b(tomorrow|yesterday|tonight|next (week|month|Monday|Tuesday|Wednesday|Thursday|Friday)|this week|last week|this month)\b',re.I)
+def review_data_errors(chains,history,texts=()):
+    """The data locks of the 12-10 bilingual review (双语审稿 §4), each red on the 0.7.4 data and green after:
+    no relative time words in data text (a page is read on other days); an X summary that claims first or only
+    (首个/唯一) reports who says so (称/says/claims). restage_errors holds the other two."""
+    out=[]
+    def strings(o,path):
+        if isinstance(o,str): yield path,o
+        elif isinstance(o,dict):
+            for k,v in o.items():
+                if k not in ('url','source_url','id','coingecko_id','pinyin','date'): yield from strings(v,f'{path}.{k}')
+        elif isinstance(o,list):
+            for i,v in enumerate(o): yield from strings(v,f'{path}[{i}]')
+    for where,obj in [('chains.json',chains),*texts]:
+        for path,t in strings(obj,where):
+            m=REL_TIME_ZH.search(t) or REL_TIME_EN.search(t)
+            if m: out.append(f'{path}: relative time word "{m.group(0)}" in data text (write the date)')
+    for c in chains:
+        cid=c['id']
+        for x in c.get('x_talk') or []:
+            sm=x.get('summary') or {}
+            # a claim to be first or only (首个、唯一、第一个…; not 第一天 or 第一作者) names who makes it
+            if re.search(r'首个|首家|唯一|第一个|第一家|第一条|第一笔|全球首',sm.get('zh') or '') and not re.search(r'称|表示|宣称|说|宣布|介绍',sm['zh']):
+                out.append(f'{cid}.x_talk {x.get("date")}: 「第一/首个/唯一」 without 称 (who says so): {sm["zh"][:60]}')
+            if re.search(r"\b(the|its|world's) (first|only)\b|\bfirst[- ]ever\b",sm.get('en') or '',re.I) and not re.search(r'\b(say|says|said|claims?|claimed|calls|calling|called|according to|bills|billed)\b',sm['en'],re.I):
+                out.append(f'{cid}.x_talk {x.get("date")}: "first/only" without says/claims: {sm["en"][:70]}')
+    return out
+
+def restage_errors(chains,history):
+    """Two more §4 data locks, switched on in the commit after the data fix for pearl, cronos and pi-network lands:
+    a stage-0 chain's "nothing found" line is the dated template, and a chain's newest check is not older than its last
+    stage change (the root cause of 双语审稿 #4: a stage moved and the chain's other fields did not)."""
+    out=[]
+    last={cid:max(x['date'] for x in ch) for cid,ch in (history.get('changes') or {}).items() if ch}
+    for c in chains:
+        cid=c['id']
+        ls=c.get('latest_step') or {}
+        # a line saying nothing was found is the one dated template (and 未见 is retired)
+        none_found=re.search(r'未找到|未见|没有找到',ls.get('zh') or '') or re.search(r'\bno (public|official)\b|\bnothing\b',ls.get('text') or '',re.I)
+        if c.get('stage')==0 and none_found:
+            if not re.match(r'截至 \d{4}-\d{2}-\d{2} 未找到公开的抗量子工作',ls.get('zh') or '') or not re.match(r'As of \d{4}-\d{2}-\d{2}, no public post-quantum work found',ls.get('text') or ''):
+                out.append(f'{cid}: a stage-0 latest step is the dated "As of …, no public post-quantum work found" / 「截至 … 未找到公开的抗量子工作」 line')
+        if c.get('checks') and cid in last:
+            newest=max(x['date'] for x in c['checks'] if x.get('date'))
+            if newest<last[cid]:
+                out.append(f'{cid}: newest check {newest} is older than the last stage change {last[cid]} (re-check the other fields)')
+    return out
+
 def stage_text_errors(chains,holders,edge):
     """Text that names a stage still to come must name one above the chain's stage now, and an edge case about a chain
     (section id = chain id) must show the chain's stage now in its heading."""
@@ -786,6 +836,8 @@ def validate():
     require(not bad,'/notes/ is withdrawn:\n'+'\n'.join('  '+x for x in bad))
     bad=stage_text_errors(read('chains.json')['chains'],read('holders.json'),read('pages/edge-cases.json'))
     require(not bad,'Text naming a stage is out of step with the stage (0.7.4):\n'+'\n'.join('  '+x for x in bad))
+    bad=review_data_errors(read('chains.json')['chains'],read('stage-history.json'),[('holders.json',read('holders.json'))])
+    require(not bad,'Data text (双语审稿 §4):\n'+'\n'.join('  '+x for x in bad[:60]))
     print(f"OK: {len(projects)} projects, {len(parameters)} size references, {len(sources)} sources, generated charts, tables and README summaries")
 
 DESC_META=re.compile(r'<meta (?:name|property)="(?:description|og:description|twitter:description)" content="([^"]*)"')

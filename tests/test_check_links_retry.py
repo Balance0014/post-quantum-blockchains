@@ -1,0 +1,62 @@
+"""check_links asks a link that timed out, or whose connection was refused or reset, once more at the end of the run, and only then judges it (12-10: two PRs went red
+on one-off timeouts at web.archive.org and xmrchain.net). Other failures are judged at once; two timeouts are still broken."""
+import os
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(os.environ.get('PQ_ROOT') or Path(__file__).resolve().parents[1])
+sys.path.insert(0, str(ROOT / 'scripts'))
+import check_links as C  # noqa: E402
+
+TIMEOUT = (0, 'URLError: <urlopen error _ssl.c:999: The handshake operation timed out>')
+
+
+class RecheckTimeouts(unittest.TestCase):
+    def run_with(self, first, second):
+        asked = []
+        def fetch(u):
+            asked.append(u)
+            return second[u]
+        results = dict(first)
+        again = C.recheck_timeouts(results, fetch_one=fetch, wait=0)
+        return results, again, asked
+
+    def test_a_timeout_that_answers_the_second_time_is_open(self):
+        results, again, _ = self.run_with({'https://a.example/': TIMEOUT}, {'https://a.example/': (200, '')})
+        self.assertEqual(again, ['https://a.example/'])
+        self.assertEqual(results['https://a.example/'][0], 200)
+
+    def test_a_refused_or_reset_connection_is_asked_again(self):
+        first = {'https://web.archive.org/web/1/https://a.example/': (0, 'URLError: <urlopen error [Errno 111] Connection refused>'),
+                 'https://b.example/': (0, 'ConnectionResetError: [Errno 104] Connection reset by peer')}
+        results, again, _ = self.run_with(first, {u: (200, '') for u in first})
+        self.assertEqual(sorted(again), sorted(first))
+        self.assertTrue(all(s == 200 for s, _ in results.values()))
+
+    def test_two_refusals_stay_a_failure(self):
+        u = 'https://b.example/'
+        results, _, _ = self.run_with({u: (0, 'URLError: <urlopen error [Errno 111] Connection refused>')},
+                                      {u: (0, 'URLError: <urlopen error [Errno 111] Connection refused>')})
+        self.assertEqual(results[u][0], 0)
+
+    def test_two_timeouts_stay_a_failure(self):
+        results, _, _ = self.run_with({'https://a.example/': TIMEOUT}, {'https://a.example/': TIMEOUT})
+        self.assertEqual(results['https://a.example/'][0], 0)
+
+    def test_a_404_or_a_certificate_error_is_not_asked_again(self):
+        first = {'https://gone.example/': (404, 'Not Found'),
+                 'https://cert.example/': (0, 'URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed>'),
+                 'https://dns.example/': (0, 'URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>')}
+        results, again, asked = self.run_with(first, {})
+        self.assertEqual((again, asked), ([], []))
+        self.assertEqual(results, first)
+
+    def test_main_runs_the_second_round(self):
+        src = (ROOT / 'scripts/check_links.py').read_text(encoding='utf-8')
+        body = src[src.index('def main():'):]
+        self.assertIn('recheck_timeouts(results)', body)
+
+
+if __name__ == '__main__':
+    sys.exit(unittest.main(verbosity=2))

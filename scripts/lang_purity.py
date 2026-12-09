@@ -21,6 +21,9 @@ Locks from the bilingual review of 12-10 (双语审稿 §4), each red on the 0.7
   - no raw "same" marker from the data where a source title belongs (P5/Z21);
   - no label said twice in one control, a hidden copy beside its visible copy ("排序排序", Z16);
   - no bracket or quote left open in a block of text, the sign of a cut in the wrong place (Z15);
+  - English text: American spelling (no judgement, finalise, optimise, rumour, labelled), key names as Ed25519, Sr25519,
+    secp256k1 and secp256r1, and no bare "PQ" before a word (post-quantum is spelled out; names such as PQ-WSH stay);
+  - Chinese text: 破解比特币 is always followed by 的签名 (what a quantum computer would break is the signatures);
   - no retired Chinese chain name on a Chinese page: a chain whose Chinese page shows its English name keeps the old
     name only as a search term (zh_aliases in data/chains.json), never in the text (§4, the 12-10 renames).
 
@@ -293,6 +296,14 @@ def _open_mark(t):
     return st[0] if st else None
 
 
+EN_TEXT_LOCKS = [
+    (re.compile(r'\b(judgements?|finalis(e|ed|es|ing|ation)|optimis(e|ed|es|ing|ation)|rumour\w*|labelled)\b', re.I), 'British spelling'),
+    (re.compile(r'(?<![\w/.-])(ed25519|sr25519)(?![\w/-])'), 'key name in lower case (Ed25519, Sr25519)'),
+    (re.compile(r'(?<![\w/.-])Secp256[kr]1(?![\w/-])'), 'key name with a capital (secp256k1, secp256r1)'),
+    (re.compile(r'(?<![\w-])PQ (?=[a-z])'), 'the abbreviation "PQ" in running text (post-quantum)'),
+]
+ZH_TEXT_LOCKS = [(re.compile(r'破解比特币(?!的签名)'), '破解比特币 without 的签名')]
+
 _RETIRED_ZH = None
 def retired_zh():
     """Chinese names a chain no longer shows: its zh_aliases, unless some chain still uses the name for display."""
@@ -316,6 +327,10 @@ def review_locks(rel, zh, page):
                     cur.append(k)
                     if k.strip() == 'same':
                         out.append(f'{rel}: the data marker "same" shows as text; the page says "Same source as above" / "同上"')
+                    for rx, what in (ZH_TEXT_LOCKS if zh else EN_TEXT_LOCKS):
+                        m = rx.search(k)
+                        if m:
+                            out.append(f'{rel}: {what}: {k.strip()[max(0, m.start() - 30):m.end() + 30]!r}')
                     if not zh and ISO_DAY.search(k):
                         out.append(f'{rel}: machine date on an English page: {k.strip()[:80]!r}')
                 continue

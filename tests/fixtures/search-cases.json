@@ -261,6 +261,11 @@
    "q": "艾达币",
    "go": "cardano",
    "note": "a retired Chinese name stays a search term (zh_aliases, 12-10)"
+  },
+  {
+   "q": "瑞波币",
+   "go": "xrp-ledger",
+   "note": "a retired Chinese name stays a search term (zh_aliases, 12-10)"
   }
  ]
 }

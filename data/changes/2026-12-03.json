@@ -80,12 +80,12 @@
     {
      "field": "timeline",
      "en": "The closed Bitcoin Core pull request #33163 is now part of the BIP-360 row's status.",
-     "zh": "已关闭的 Bitcoin Core 拉取请求 #33163 并入 BIP-360 一行的状态。"
+     "zh": "已关闭的 Bitcoin Core PR #33163 并入 BIP-360 一行的状态。"
     },
     {
      "field": "timeline",
      "en": "Removed the separate 18 Aug 2025 row on pull request #33163.",
-     "zh": "删去 2025-08-18 关于拉取请求 #33163 的单独一行。"
+     "zh": "删去 2025-08-18 关于 PR #33163 的单独一行。"
     },
     {
      "field": "timeline",
@@ -157,7 +157,7 @@
     {
      "field": "timeline",
      "en": "The pull request #6354 row is dated 2 Dec 2026, the day it was merged.",
-     "zh": "拉取请求 #6354 一行按合并日 2026-12-02 记。"
+     "zh": "PR #6354 一行按合并日 2026-12-02 记。"
     },
     {
      "field": "latest",

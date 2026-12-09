@@ -66,8 +66,8 @@
    "zh": "销毁记为未核实：同一份 OKX 公告既说转到销毁地址的 OKB 会被销毁，又说销毁功能已移除；也没有找到关于二层手续费销毁的说法。"
   },
   "bitway": {
-   "en": "CoinGecko shows 10 billion BTW; the chain's genesis holds about 1.04 billion and a live node reported about 1.12 billion, with no cap on inflation. The official BTW page describes BTW as a BEP20/ERC20 token, so how it relates to the native coin is unclear.",
-   "zh": "CoinGecko 显示 100 亿 BTW；链的创世数据约 10.4 亿，运行中的节点报告约 11.2 亿，通胀没有上限。官方 BTW 页面把它写成 BEP20/ERC20 代币，它和原生币的关系不清楚。"
+   "en": "CoinGecko shows 10 billion BTW; the chain's genesis holds about 1.04 billion and a live node reported about 1.12 billion, with no cap on inflation. The official BTW page describes BTW as a BEP-20/ERC-20 token, so how it relates to the native coin is unclear.",
+   "zh": "CoinGecko 显示 100 亿 BTW；链的创世数据约 10.4 亿，运行中的节点报告约 11.2 亿，通胀没有上限。官方 BTW 页面把它写成 BEP-20/ERC-20 代币，它和原生币的关系不清楚。"
   },
   "qorechain": {
    "en": "CoinGecko shows 5.01 billion; the project's README states there is no maximum supply, and this page follows the README.",
@@ -86,7 +86,7 @@
    "zh": "vechain/docs 仓库最后更新于 2022 年，仍把共识称为权威证明；thor 节点代码和文档描述的是较新的、基于质押的验证者集合。Hayabusa 之后的手续费分配没有重新核实。"
   },
   "aptos": {
-   "en": "No maximum supply is stated on the Aptos pages we read, so supply_cap is left empty rather than confirmed as none.",
+   "en": "The Aptos pages we read do not state a cap, so the maximum supply is left blank rather than confirmed as none.",
    "zh": "我们读到的 Aptos 页面没有写最大供应量，所以供应上限留空，不代表确认没有上限。"
   },
   "terra-classic": {

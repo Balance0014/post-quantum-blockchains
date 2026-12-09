@@ -52,7 +52,7 @@
     {
      "field": "source",
      "en": "Each half of the stage sentence now links to the source that backs it; a half no source backs was removed.",
-     "zh": "阶段说明的每半句都附上能撑住它的出处；没有出处撑住的半句已删去。"
+     "zh": "阶段说明的每半句都附有支持它的出处；没有出处支持的半句已删去。"
     },
     {
      "field": "latest",
@@ -81,7 +81,7 @@
     {
      "field": "source",
      "en": "Each half of the stage sentence now links to the source that backs it; a half no source backs was removed.",
-     "zh": "阶段说明的每半句都附上能撑住它的出处；没有出处撑住的半句已删去。"
+     "zh": "阶段说明的每半句都附有支持它的出处；没有出处支持的半句已删去。"
     }
    ]
   },
@@ -109,7 +109,7 @@
     {
      "field": "timeline",
      "en": "Added the 28 Nov 2026 row: CIP pull request #1341 (ML-DSA-44 KES leaf), open; the patrol now watches it.",
-     "zh": "补上 2026-11-28 一行：CIP 拉取请求 #1341（ML-DSA-44 KES 叶子），未合并；巡检开始盯它。"
+     "zh": "补上 2026-11-28 一行：CIP PR #1341（ML-DSA-44 KES 叶子），未合并；巡查开始跟踪它。"
     },
     {
      "field": "latest",
@@ -133,7 +133,7 @@
     {
      "field": "timeline",
      "en": "Added the 3 Dec 2026 row: ECIPs pull request #592, open. The stage sentence no longer says #557 is the only proposal; both are watched.",
-     "zh": "补上 2026-12-03 一行：ECIPs 拉取请求 #592，未合并。阶段说明不再写 #557 是唯一提案；两份都在巡检观察中。"
+     "zh": "补上 2026-12-03 一行：ECIPs PR #592，未合并。阶段说明不再写 #557 是唯一提案；两份都在巡查跟踪中。"
     },
     {
      "field": "latest",
@@ -297,7 +297,7 @@
     {
      "field": "data",
      "en": "Audit now says no audit is published yet and an independent third-party audit is ongoing, citing QoreChain's security page; the old source did not mention audits.",
-     "zh": "审计改为：还没有公开的审计报告，独立第三方审计正在进行，出处为 QoreChain 官网；原出处没有提审计。"
+     "zh": "审计改为：尚无公开的审计报告，独立第三方审计正在进行，出处为 QoreChain 官网；原出处没有提审计。"
     }
    ]
   },
@@ -418,7 +418,7 @@
    "items": [
     {
      "field": "source",
-     "en": "Links to the node's RPC address now go to pages a person can open: taostats and the Polkadot.js chain-state page.",
+     "en": "Links to the node's RPC endpoint now go to pages a person can open: taostats and the Polkadot.js chain-state page.",
      "zh": "原来指向节点接口地址的链接，改为能直接打开的页面：第三方区块浏览器和 Polkadot.js 链上状态页。"
     }
    ]
@@ -432,7 +432,7 @@
    "items": [
     {
      "field": "source",
-     "en": "\"Check it on a block explorer\" now opens QANscan (testnet); it pointed to a node RPC address.",
+     "en": "\"Check it on a block explorer\" now opens QANscan (testnet); it pointed to the node's RPC endpoint.",
      "zh": "「去区块浏览器核对」改为打开 QANscan（测试网）；原来指向节点接口地址。"
     }
    ]
@@ -475,7 +475,7 @@
     {
      "field": "source",
      "en": "Each half of the stage sentence now links to the source that backs it; a half no source backs was removed.",
-     "zh": "阶段说明的每半句都附上能撑住它的出处；没有出处撑住的半句已删去。"
+     "zh": "阶段说明的每半句都附有支持它的出处；没有出处支持的半句已删去。"
     }
    ]
   },
@@ -489,7 +489,7 @@
     {
      "field": "source",
      "en": "Each half of the stage sentence now links to the source that backs it; a half no source backs was removed.",
-     "zh": "阶段说明的每半句都附上能撑住它的出处；没有出处撑住的半句已删去。"
+     "zh": "阶段说明的每半句都附有支持它的出处；没有出处支持的半句已删去。"
     }
    ]
   },
@@ -503,7 +503,7 @@
     {
      "field": "source",
      "en": "Each half of the stage sentence now links to the source that backs it; a half no source backs was removed.",
-     "zh": "阶段说明的每半句都附上能撑住它的出处；没有出处撑住的半句已删去。"
+     "zh": "阶段说明的每半句都附有支持它的出处；没有出处支持的半句已删去。"
     }
    ]
   },
@@ -517,7 +517,7 @@
     {
      "field": "source",
      "en": "Each half of the stage sentence now links to the source that backs it; a half no source backs was removed.",
-     "zh": "阶段说明的每半句都附上能撑住它的出处；没有出处撑住的半句已删去。"
+     "zh": "阶段说明的每半句都附有支持它的出处；没有出处支持的半句已删去。"
     }
    ]
   },
@@ -531,7 +531,7 @@
     {
      "field": "source",
      "en": "Each half of the stage sentence now links to the source that backs it; a half no source backs was removed.",
-     "zh": "阶段说明的每半句都附上能撑住它的出处；没有出处撑住的半句已删去。"
+     "zh": "阶段说明的每半句都附有支持它的出处；没有出处支持的半句已删去。"
     }
    ]
   },

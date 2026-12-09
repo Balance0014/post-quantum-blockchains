@@ -2,7 +2,7 @@
  "about": "Labels the official timeline page needs beside data/authority-timeline.json (which stays as researched): the page's headline and scope note, the Chinese name of each agency, short labels for the documents named on the line, the Chinese text of the CNSA 2.0 schedule, two summaries reworded where the site's word check needs it, and of each announced milestone. scripts/build_site.py stops if an agency, schedule row or milestone has no Chinese text here.",
  "headline": {
   "en": "Official deadlines that name signatures: US national security systems sign software and firmware only with the new algorithms by 2030 (CNSA 2.0); US federal high-value and high-impact systems move to post-quantum signatures by 31 December 2031 (Executive Order 14412); under NIST standards, quantum-vulnerable signatures are no longer allowed after 2035 (NIST IR 8547).",
-  "zh": "写明了签名的官方期限：美国国家安全系统的软件和固件签名到 2030 年只用新算法（CNSA 2.0）；美国联邦高价值和高影响系统 2031 年 12 月 31 日前换成抗量子签名（第 14412 号行政令）；NIST 的标准 2035 年后不再允许易受量子攻击的签名（NIST IR 8547）。"
+  "zh": "写明了签名的官方期限：美国国家安全系统的软件和固件签名到 2030 年只用新算法（「商用国家安全算法套件 2.0」，即 CNSA 2.0）；美国联邦高价值和高影响系统 2031 年 12 月 31 日前换成抗量子签名（第 14412 号行政令）；NIST 的标准 2035 年后不再允许易受量子攻击的签名（NIST IR 8547）。"
  },
  "scope": {
   "en": "CNSA 2.0 and the US federal deadlines bind government systems, not blockchains. They are shown here as the clearest official signal of how fast signatures are expected to move.",
@@ -10,17 +10,17 @@
  },
  "bodies": {
   "The White House": "白宫",
-  "National Security Agency (NSA)": "美国国家安全局",
-  "Office of Management and Budget (OMB)": "美国行政管理和预算局",
+  "National Security Agency (NSA)": "美国国家安全局（NSA）",
+  "Office of Management and Budget (OMB)": "美国管理和预算办公室（OMB）",
   "U.S. Congress": "美国国会",
   "NIST (U.S. Department of Commerce)": "美国国家标准与技术研究院（美国商务部）",
-  "UK National Cyber Security Centre (NCSC)": "英国国家网络安全中心",
-  "European Commission (for the Member States' NIS Cooperation Group)": "欧盟委员会（代表成员国的网络与信息系统合作组）",
+  "UK National Cyber Security Centre (NCSC)": "英国国家网络安全中心（NCSC）",
+  "European Commission (for the Member States' NIS Cooperation Group)": "欧盟委员会（代表成员国的 NIS 合作小组）",
   "Federal Reserve Board (staff working paper, with the Federal Reserve Bank of Chicago)": "美联储理事会（工作人员论文，与芝加哥联储合作）",
-  "Cybersecurity and Infrastructure Security Agency (CISA)": "美国网络安全与基础设施安全局",
+  "Cybersecurity and Infrastructure Security Agency (CISA)": "美国网络安全与基础设施安全局（CISA）",
   "The White House (Executive Order 14412; published in the Federal Register 2026-06-25)": "白宫（第 14412 号行政令，2026-06-25 刊登于联邦公报）",
-  "Australian Signals Directorate (ACSC)": "澳大利亚信号局（澳大利亚网络安全中心）",
-  "EU PQC Workstream (NIS Cooperation Group)": "欧盟抗量子工作组（网络与信息系统合作组）"
+  "Australian Signals Directorate (ACSC)": "澳大利亚信号局（ASD）",
+  "EU PQC Workstream (NIS Cooperation Group)": "欧盟抗量子工作组（NIS 合作小组）"
  },
  "labels": {
   "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2022/05/04/national-security-memorandum-on-promoting-united-states-leadership-in-quantum-computing-while-mitigating-risks-to-vulnerable-cryptographic-systems/": {
