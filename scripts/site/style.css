@@ -1257,6 +1257,11 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
 .check-l li.cl-none a{display:inline-flex;align-items:center;min-height:44px}
 .check-l li.cl-h{cursor:default;padding:var(--sp-2) var(--sp-2) 2px;font-size:var(--t-xs);font-weight:600;letter-spacing:.04em;color:var(--ink-3)}
 .check-l li.cl-h:hover{background:none}
+.check-l li.cl-dym{color:var(--ink-2);font-size:var(--t-sm);letter-spacing:0}
+/* native or upgrading, beside each name (改单 0.7.4: both lines in one list) */
+.check-l .ln{margin-left:auto;font-size:var(--t-xs);color:var(--ink-3);white-space:nowrap}
+.check-l .ln+.gs{margin-left:0}
+.dymrow td{padding:var(--sp-2) var(--sp-3);background:var(--sunk)}
 .check-l li.cl-all{color:var(--accent-ink);font-weight:600;border-top:1px solid var(--line);margin-top:4px}
 .check-l .gs{margin-left:auto;display:grid;place-items:center;width:18px;height:18px;border-radius:5px;background:var(--sc);color:var(--si);font:600 11px/1 var(--f-mono);flex:none}
 

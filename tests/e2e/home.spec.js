@@ -117,9 +117,16 @@ test.describe('Home', () => {
     });
   }
 
-  test('Check a coin: a ticker two chains share (QTC) opens the table with both, not just the first', async ({ page }) => {
+  test('Check a coin: a ticker two chains share (QTC) opens neither: both are listed under "Did you mean", and the last row opens both in the table', async ({ page }) => {
+    const here = page.url();
     await page.fill('#check-q', 'QTC');
     await page.press('#check-q', 'Enter');
+    await page.waitForTimeout(300);
+    expect(page.url().split('#')[0]).toBe(here.split('#')[0]);
+    const list = page.locator('#check-l');
+    await expect(list.locator('li.cl-dym')).toBeVisible();
+    for (const id of ['quantus', 'qtcchain']) await expect(list.locator(`[role=option][data-id="${id}"]`)).toHaveCount(1);
+    await list.locator('li[data-all]').click();
     await expect(page).toHaveURL(/#chains\?q=QTC/);
     for (const id of ['quantus', 'qtcchain']) await expect(page.locator(`#tbody tr.row a[href$="/chains/${id}/"]`).first()).toBeAttached();
   });
@@ -410,12 +417,12 @@ test.describe('Home', () => {
      up in view, at 375 and 400 px on a phone and on a desktop. The page above the table can still grow while the smooth
      scroll runs (fonts, images, a phone keyboard closing); that growth is simulated, and must not stop the correction */
   for (const width of [375, 400, 0]) {
-    test(`Check a coin: after "Check" the matching rows are in view${width ? ` at ${width} px` : ''}`, async ({ page, phone, u }) => {
+    test(`Check a coin: after "Show all in the table" the matching rows are in view${width ? ` at ${width} px` : ''}`, async ({ page, phone, u }) => {
       test.skip(!!width !== !!phone, width ? 'phone runs only' : 'desktop runs only');
       if (width) await page.setViewportSize({ width, height: 760 });
       await page.goto(u(''));
       await page.locator('#check-q').fill('QTC');
-      await page.locator('#check .check-go, #check button[type=submit]').locator('visible=true').last().click();
+      await page.locator('#check-l li[data-all]').click();
       await page.waitForTimeout(120);
       await page.evaluate(() => { const d = document.createElement('div'); d.style.height = '500px'; document.querySelector('main').prepend(d); });
       await expect(page.locator('#tbody tr.row')).toHaveCount(2);

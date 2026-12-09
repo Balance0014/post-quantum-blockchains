@@ -89,35 +89,32 @@ FAMILIES = ('mldsa', 'falcon', 'slhdsa', 'hash', 'other', 'none')
 # Search words per algorithm family, the same as FAM_WORDS in scripts/site/app.js (older names: Dilithium, SPHINCS+, FN-DSA).
 FAM_WORDS = {'mldsa': 'ml-dsa dilithium', 'falcon': 'falcon fn-dsa', 'slhdsa': 'slh-dsa sphincs', 'hash': 'hash xmss wots winternitz', 'other': '', 'none': ''}
 
-# The 404 page's search, without app.js: norm, editDist, nameDist, hitQ, suggest and PQ_WORDS as in scripts/site/app.js.
-# C: the chains (u id, n/z names, t ticker, r rank, k names to match, h algorithm text); X: texts by language; B: the base path.
+# The one chain search for every box (scripts/site/search.js): in front of app.js, and inlined in the 404 page.
+SEARCH_JS = (Path(__file__).resolve().parent / 'site' / 'search.js').read_text(encoding='utf-8')
+
+# The 404 page's search, without app.js: PQSearch.find as on every page, plus suggest and PQ_WORDS as in scripts/site/app.js.
+# C: the chains (as PQSearch reads them, h the algorithm text); X: texts by language; B: the base path.
 NF_JS = r"""
 var zh=location.pathname.indexOf(B+"zh/")===0,T=X[zh?"zh":"en"],home=B+(zh?"zh/":"");
-var norm=function(s){return String(s||"").normalize("NFKC").toLowerCase().replace(/[\s\-_.·'’()（）]/g,"")};
-function ed(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;var p2=null,p=[],i,j;for(j=0;j<=b.length;j++)p.push(j);
-for(i=1;i<=a.length;i++){var c=[i];for(j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));
-if(p2&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])c[j]=Math.min(c[j],p2[j-2]+1)}p2=p;p=c}return p[b.length]}
-var tol=function(q){return /^[a-z0-9]+$/.test(q)?(q.length>=8?2:q.length>=4?1:0):0};
-C.forEach(function(c){c.k=c.k.map(norm);c.h=norm(c.h)});
-function dist(c,q){var t=tol(q),best=Infinity;for(var i=0;i<c.k.length;i++){var k=c.k[i];if(k.indexOf(q)>=0)return 0;if(!t)continue;
-best=Math.min(best,ed(q,k,t),k.length>q.length?ed(q,k.slice(0,q.length),t):Infinity)}return best<=t?best:Infinity}
+var norm=PQSearch.norm,ed=PQSearch.ed,find=function(q){return PQSearch.find(C,q,{lang:zh?"zh":"en",hay:function(c){return c.h}})};
+C.forEach(function(c){c.k=[c.name,c.zh_name,c.ticker,c.id].concat(c.aliases,c.pinyin).filter(Boolean).map(norm)});
 function suggest(n){if(n.length<2)return[];var lim=Math.min(3,Math.max(1,Math.floor(n.length/3)));
 return C.map(function(c){return[c,Math.min.apply(null,c.k.map(function(k){return Math.min(ed(n,k,3),k.length>n.length?ed(n,k.slice(0,n.length),3):9)}))]})
-.filter(function(x){return x[1]<=lim}).sort(function(a,b){return a[1]-b[1]||a[0].r-b[0].r}).slice(0,3).map(function(x){return x[0]})}
+.filter(function(x){return x[1]<=lim}).sort(function(a,b){return a[1]-b[1]||(a[0].rank||999)-(b[0].rank||999)}).slice(0,3).map(function(x){return x[0]})}
 var PQ=/抗量子|量子|原生|quantum|post[- ]?quantum|^\s*pq\s*$|pqc|native/i;
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function dym(r,list){if(!list.length)return;var s=el("span","dym",T.nf_dym);list.forEach(function(c,i){if(i)s.appendChild(document.createTextNode(zh?"、":", "));
-var a=el("a",null,(zh?c.z:c.n)+" ");a.href=home+"chains/"+c.u+"/";a.appendChild(el("span","mono",c.t));s.appendChild(a)});r.appendChild(s)}
+var a=el("a",null,(zh?c.zh_name||c.name:c.name)+" ");a.href=home+"chains/"+c.id+"/";a.appendChild(el("span","mono",c.ticker));s.appendChild(a)});r.appendChild(s)}
 document.querySelectorAll(".nf-q").forEach(function(f){var i=f.querySelector("input"),r=f.parentNode.querySelector(".nf-r");
 var w=decodeURIComponent(location.pathname).split("/").filter(Boolean).pop()||"";w=w.replace(/\.html?$/,"").replace(/[-_]+/g," ").slice(0,40);
-if(w&&!/^(chains|zh|method|\d+)$/.test(w)){i.value=w;var n=norm(w);
+if(w&&!/^(chains|zh|method|\d+)$/.test(w)){i.value=w;
 /* a mistyped chain address: offer the closest chains straight away */
-var near=C.map(function(c){return[c,dist(c,n)]}).filter(function(x){return x[1]!==Infinity}).sort(function(a,b){return a[1]-b[1]||a[0].r-b[0].r}).slice(0,3).map(function(x){return x[0]});
-dym(r,near.length?near:suggest(n))}
+var near=find(w).hits.slice(0,3).map(function(h){return h.c});
+dym(r,near.length?near:suggest(norm(w)))}
 f.addEventListener("submit",function(e){e.preventDefault();var q=i.value.trim(),n=norm(q);r.textContent="";
 if(!n){location.href=home+"#chains";return}
-var exact=C.filter(function(c){return c.k.indexOf(n)>=0})[0];if(exact){location.href=home+"chains/"+exact.u+"/";return}
-if(C.some(function(c){return dist(c,n)!==Infinity||c.h.indexOf(n)>=0})){location.href=home+"#chains?q="+encodeURIComponent(q.slice(0,80));return}
+var res=find(q);if(res.go){location.href=home+"chains/"+res.go.id+"/";return}
+if(res.hits.length){location.href=home+"#chains?q="+encodeURIComponent(q.slice(0,80));return}
 r.appendChild(el("b",null,T.nf_none.replace("{q}",q.slice(0,40))));r.appendChild(document.createTextNode(" "));
 if(PQ.test(q)){var s=el("span","dym"),a=el("a",null,T.nf_native+" →");a.href=home+"#chains?cat=native";s.appendChild(a);r.appendChild(s)}else dym(r,suggest(n));
 r.appendChild(document.createTextNode(" "+T.nf_hint));
@@ -380,7 +377,7 @@ TEXT = {
            'x_title': 'What blockchains say about their quantum plans on X · Post-Quantum Blockchains',
            'nf_title': 'Page not found · Post-Quantum Blockchains', 'nf_h': 'This page does not exist.', 'nf_p': 'The link may be old, or the chain may be listed under another name. Search the table or start from the overview.',
            'nf_search': 'Search chains, schemes or tickers', 'nf_go': 'Search', 'nf_all': 'All chains', 'nf_method': 'Method',
-           'nf_none': 'No chain matches “{q}”.', 'nf_dym': 'Did you mean: ', 'nf_native': 'See the post-quantum native chains', 'nf_hint': 'Try the English name or the ticker (such as BTC or ETH).',
+           'nf_none': 'No chain found for “{q}”.', 'nf_dym': 'Did you mean: ', 'nf_native': 'See the post-quantum native chains', 'nf_hint': 'Try the English name or the ticker (such as BTC or ETH).',
            'nf_tok': ['Tokens issued on another chain (ERC-20, SPL, BEP-20) follow that chain: see ', 'Ethereum', ', ', 'Solana', ' or ', 'BNB Chain', '.'],
            'about_title': 'About · Post-Quantum Blockchains',
            'about_desc': 'Who builds and reviews the tracker, how chains are rated, how it is funded, what the author discloses and how to reach us.',
@@ -408,7 +405,7 @@ TEXT = {
            'x_title': '各条链在 X 上怎么谈抗量子 · 抗量子区块链进度表',
            'nf_title': '页面不存在 · 抗量子区块链进度表', 'nf_h': '这个页面不存在。', 'nf_p': '链接可能已经过时，或者这条链用的是另一个名字。可以在表格里搜索，或者从总览开始。',
            'nf_search': '搜索链、签名方案或代码', 'nf_go': '搜索', 'nf_all': '全部链', 'nf_method': '方法说明',
-           'nf_none': '没有找到「{q}」。', 'nf_dym': '你是不是要找：', 'nf_native': '看原生抗量子链', 'nf_hint': '试试英文名、代号（如 BTC、ETH），或中文名的拼音（如狗狗币打 gougoubi 或 ggb）。',
+           'nf_none': '没找到这条链：「{q}」。', 'nf_dym': '你要找的是不是：', 'nf_native': '看原生抗量子链', 'nf_hint': '试试英文名、代号（如 BTC、ETH），或中文名的拼音（如狗狗币打 gougoubi 或 ggb）。',
            'nf_tok': ['发在别的链上的代币（ERC-20、SPL、BEP-20）跟着所在的链走：看', '以太坊', '、', 'Solana', ' 或 ', 'BNB Chain', '。'],
            'about_title': '关于我们 · 抗量子区块链进度表',
            'about_desc': '谁在做、谁在复核这份进度表，阶段判定方法，资金从哪来，作者的利益披露，以及怎么联系我们。',
@@ -1990,6 +1987,8 @@ def main():
                        for x in data.get('not_listed', []) if mrank.get(x['coingecko_id'])), key=lambda x: x['rank'])
 
     asset_src = {name: (SITE_SRC / name).read_bytes() for name in ('app.js', 'style.css')}
+    # the one chain search (search.js, PQSearch) goes in front of app.js, which calls it; the 404 page inlines it
+    asset_src['app.js'] = SEARCH_JS.encode('utf-8') + b'\n' + asset_src['app.js']
     asset_src['style.css'] = min_css(asset_src['style.css'].decode('utf-8')).encode('utf-8')
     css_text = asset_src['style.css'].decode('utf-8')
     version = hashlib.sha256(b''.join(asset_src.values())).hexdigest()[:10]
@@ -2263,9 +2262,7 @@ def main():
                 f'<div class="row"><a class="btn" href="{home}#chains">{esc(t["nf_all"])}</a>'
                 f'<a class="btn quiet" href="{path_for(l, "method/")}">{esc(t["nf_method"])}</a></div></section>')
     # the chains for the 404 search: the names it matches (as keysOf in app.js) and the text of hay() in app.js
-    nf_data = json.dumps([{'u': v['id'], 'n': v['name'], 'z': v['zh_name'] or v['name'], 't': v['ticker'], 'r': v['rank'] or 999,
-                           'k': [x for x in [v['name'], v['zh_name'], v['ticker'], v['id'], f"{v['name']} {v['ticker']}",
-                                             f"{v['zh_name']} {v['ticker']}" if v['zh_name'] else None, *v['aliases'], *v['pinyin']] if x],
+    nf_data = json.dumps([{**{k: v[k] for k in ('id', 'name', 'zh_name', 'ticker', 'aliases', 'pinyin', 'rank', 'stage', 'category')},
                            'h': '|'.join([v['algo'].get('en', ''), v['algo'].get('zh', ''), *[f"{CHIPS[k]['en']} {CHIPS[k]['zh']}" for k in v['chips']],
                                           *[FAM_WORDS.get(f, '') for f in v['fam']]])} for v in views], ensure_ascii=False).replace('</', '<\\/')
     nf_text = json.dumps({l: {k: TEXT[l][k] for k in ('nf_none', 'nf_dym', 'nf_native', 'nf_hint', 'nf_tok')} for l in ('en', 'zh')}, ensure_ascii=False)
@@ -2288,6 +2285,7 @@ def main():
         # The table reads its filters from the address hash; prefill the search with the missing path's last word. The search
         # matches as the table does (names, tickers, aliases, near misses, algorithms and labels): an exact name opens the
         # chain, any match opens the table filtered by it, and no match says so here with the closest names, as the home page does
+        + '<script>' + SEARCH_JS.replace('</', '<\\/') + '</script>'
         + '<script>(function(){var C=' + nf_data + ',X=' + nf_text + ',B=' + json.dumps(base) + ';' + NF_JS + '})()</script>'
         + (CF_BEACON if args.analytics else '') + '</body></html>\n', encoding='utf-8')
     nf404 = out / '404.html'

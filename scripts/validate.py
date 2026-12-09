@@ -645,7 +645,7 @@ def notes_errors(root=ROOT, site=None):
 # 0.7.3 wording: one word per idea (the word list in data/retired-terms.json), and the Chinese "档" is gone for "阶段".
 DANG=re.compile(r'(?<![文存归])档(?!案)')
 STRING_LITERAL=re.compile(r'"((?:[^"\\\n]|\\.)*)"|\'((?:[^\'\\\n]|\\.)*)\'|`((?:[^`\\]|\\.)*)`')
-UI_FILES=('scripts/site/app.js','scripts/build_site.py','scripts/og_image.py','scripts/embeds.py','scripts/export.py','scripts/patrol.py','scripts/triage.py')
+UI_FILES=('scripts/site/app.js','scripts/site/search.js','scripts/build_site.py','scripts/og_image.py','scripts/embeds.py','scripts/export.py','scripts/patrol.py','scripts/triage.py')
 
 def dang_errors(text,where):
     """Lines of a text where the Chinese word 档 appears on its own: 文档, 存档, 归档 and 档案 are other words and pass."""

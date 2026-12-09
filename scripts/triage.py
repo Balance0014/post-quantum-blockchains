@@ -30,10 +30,18 @@ INTEGRATION_TITLE = 'Integration help:'
 URL_RE = re.compile(r'https?://[^\s<>()\[\]"\'`]+')
 
 
+# the Chinese forms (new-project-zh.yml, correction-zh.yml) ask the same questions under Chinese headings
+ZH_HEADINGS = {'Project name and ticker': '项目名称和代码', 'What is it?': '这是什么？',
+               'Deployment status of the post-quantum feature': '抗量子功能部署到哪一步'}
+
+
 def section(body, heading):
-    """Text under a '### heading' block of an issue-form body."""
-    m = re.search(r'^###\s+' + re.escape(heading) + r'\s*$(.*?)(?=^###\s|\Z)', body, re.M | re.S)
-    return m.group(1).strip() if m else ''
+    """Text under a '### heading' block of an issue-form body (the English or the Chinese form)."""
+    for h in (heading, ZH_HEADINGS.get(heading)):
+        m = h and re.search(r'^###\s+' + re.escape(h) + r'\s*$(.*?)(?=^###\s|\Z)', body, re.M | re.S)
+        if m:
+            return m.group(1).strip()
+    return ''
 
 
 def links(body):

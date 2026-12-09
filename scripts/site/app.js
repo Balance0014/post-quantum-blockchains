@@ -22,8 +22,9 @@ const lang = D.lang;
 /* the space before an inline link or a following sentence: none after Chinese full-width punctuation */
 const SEP = (s) => (/[。，：；！？、]$/.test(s) ? "" : " ");
 const REPO = D.repo;
-const URL_FIX = REPO + "/issues/new?template=correction.yml";
-const URL_SUBMIT = REPO + "/issues/new?template=new-project.yml";
+/* Chinese pages open the Chinese forms (same fields; scripts/triage.py reads both) */
+const URL_FIX = REPO + `/issues/new?template=correction${lang === "zh" ? "-zh" : ""}.yml`;
+const URL_SUBMIT = REPO + `/issues/new?template=new-project${lang === "zh" ? "-zh" : ""}.yml`;
 const fixURL = (c) => c ? `${URL_FIX}&title=${encodeURIComponent("Correction: " + c.name)}&project=${encodeURIComponent(`${c.name} (id: ${c.id})`)}` : URL_FIX;
 const href = (p) => D.base + (lang === "zh" ? "zh/" : "") + p;
 const chainURL = (id) => href(`chains/${id}/`);
@@ -280,14 +281,14 @@ const UI = {
     fam: { mldsa: "ML-DSA", falcon: "Falcon", slhdsa: "SLH-DSA", hash: "Other hash-based", other: "Custom / other", none: "None yet" },
     remove: (x) => `Remove filter: ${x}`, clear_all: "Clear all", clear_filters: "Clear all filters",
     empty_h: "No chains match these filters.", empty_p: "Remove a filter or try a different search.",
-    nf_q: (q) => `No chain matches “${q}”.`, nf_hint: "Try the English name or the ticker (such as BTC or ETH).",
+    nf_q: (q) => `No chain found for “${q}”.`, nf_hint: "Try the English name or the ticker (such as BTC or ETH).",
     keys_h: "Legend",
     fig_src: "Source", fig_checked: (d) => `last checked ${d}`, crd_chk: (d) => `data checked ${d}`, fig_dl: "Download data (CSV)", mcap_src: (d) => `CoinGecko market cap, ${d}`, mcap_same: "CoinGecko market cap, read in the same check",
     cum_title: "Post-quantum mainnet launches over time",
     cum_note: (n, k, y) => `${k} of the ${n} dated chains arrived in ${y}.`,
     cum_total: "chains", nd_note: (n) => `Not shown: no source for the start date (${n}).`,
     tap_open: "Tap again to open", copy_link: "Copy a link to this section", link_copied: "Link copied",
-    grp_more: (n) => `+${n} more`, show_all: (n) => `Show all ${n} chains`, show_less: "Show fewer", fs_open: "Filter", fs_h: "Filter the list", fs_done: (n) => `Show ${n} ${n === 1 ? "chain" : "chains"}`, fs_close: "Close filters", am_open: (n) => `Show all ${n} chains`, am_close: "Show the summary only", sub_h: "Chain missing?", sub_p: "Submit it with a primary source.", src_site: "This site's data (each entry links its primary source)", howc: "How the numbers are counted", theme_to_light: "Switch to light mode", theme_to_dark: "Switch to dark mode", cl_algo: "Matched by algorithm or label", cl_all: (n) => `Show all ${n} in the table`, dym: "Did you mean: ", see_native: "See the post-quantum native chains", list_more: (n) => `Show ${n} more`, list_less: "Show fewer",
+    grp_more: (n) => `+${n} more`, show_all: (n) => `Show all ${n} chains`, show_less: "Show fewer", fs_open: "Filter", fs_h: "Filter the list", fs_done: (n) => `Show ${n} ${n === 1 ? "chain" : "chains"}`, fs_close: "Close filters", am_open: (n) => `Show all ${n} chains`, am_close: "Show the summary only", sub_h: "Chain missing?", sub_p: "Submit it with a primary source.", src_site: "This site's data (each entry links its primary source)", howc: "How the numbers are counted", theme_to_light: "Switch to light mode", theme_to_dark: "Switch to dark mode", cl_algo: "Matched by algorithm or label", cl_all: (n) => `Show all ${n} in the table`, dym: "Did you mean: ", ln_up: "upgrading", ln_nat: "native", see_native: "See the post-quantum native chains", list_more: (n) => `Show ${n} more`, list_less: "Show fewer",
     th_cov: "Availability", th_prog: "Latest milestone",
     prog_n90: (n) => `${n} recorded ${n === 1 ? "milestone" : "milestones"} in the last 90 days`, prog_none: "None recorded",
     ss: { std: "NIST standard", sel: "NIST-selected, not final", var: "Variant · no outside review", hash: "Stateful hash-based", nonstd: "Not a NIST or IETF standard", custom: "Custom scheme", none: "No post-quantum scheme" },
@@ -573,14 +574,14 @@ const UI = {
     fam: { mldsa: "ML-DSA", falcon: "Falcon", slhdsa: "SLH-DSA", hash: "其他哈希签名", other: "自研 / 其他", none: "尚无" },
     remove: (x) => `移除筛选：${x}`, clear_all: "全部清除", clear_filters: "清除全部筛选",
     empty_h: "没有符合这些条件的链。", empty_p: "去掉一个筛选条件，或换个搜索词试试。",
-    nf_q: (q) => `没有找到「${q}」。`, nf_hint: "试试英文名、代号（如 BTC、ETH），或中文名的拼音（如狗狗币打 gougoubi 或 ggb）。",
+    nf_q: (q) => `没找到这条链：「${q}」。`, nf_hint: "试试英文名、代号（如 BTC、ETH），或中文名的拼音（如狗狗币打 gougoubi 或 ggb）。",
     keys_h: "图例",
     fig_src: "出处", fig_checked: (d) => `最近核对 ${d}`, crd_chk: (d) => `数据核对 ${d}`, fig_dl: "下载数据（CSV）", mcap_src: (d) => `CoinGecko 市值，${d}`, mcap_same: "CoinGecko 市值，同一次查询读取",
     cum_title: "抗量子主网上线时间线",
     cum_note: (n, k, y) => `有日期的 ${n} 条中，${k} 条是 ${y} 年上线的。`,
     cum_total: "条", nd_note: (n) => `未显示：日期暂无出处（${n}）。`,
     tap_open: "再点一次打开", copy_link: "复制本节链接", link_copied: "链接已复制",
-    grp_more: (n) => `另有 ${n} 条`, show_all: (n) => `显示全部 ${n} 条`, show_less: "收起", fs_open: "筛选", fs_h: "筛选列表", fs_done: (n) => `看这 ${n} 条`, fs_close: "关闭筛选", am_open: (n) => `展开全部 ${n} 条链`, am_close: "只看汇总", sub_h: "漏了哪条链？", sub_p: "附出处提交。", src_site: "本站数据（每条附原始出处）", howc: "数字怎么算的", theme_to_light: "切换到浅色模式", theme_to_dark: "切换到深色模式", cl_algo: "按算法或标签匹配到的链", cl_all: (n) => `在表格里看全部 ${n} 条`, dym: "你是不是要找：", see_native: "看原生抗量子链", list_more: (n) => `展开其余 ${n} 条`, list_less: "收起",
+    grp_more: (n) => `另有 ${n} 条`, show_all: (n) => `显示全部 ${n} 条`, show_less: "收起", fs_open: "筛选", fs_h: "筛选列表", fs_done: (n) => `看这 ${n} 条`, fs_close: "关闭筛选", am_open: (n) => `展开全部 ${n} 条链`, am_close: "只看汇总", sub_h: "漏了哪条链？", sub_p: "附出处提交。", src_site: "本站数据（每条附原始出处）", howc: "数字怎么算的", theme_to_light: "切换到浅色模式", theme_to_dark: "切换到深色模式", cl_algo: "按算法或标签匹配到的链", cl_all: (n) => `在表格里看全部 ${n} 条`, dym: "你要找的是不是：", ln_up: "升级中", ln_nat: "原生", see_native: "看原生抗量子链", list_more: (n) => `展开其余 ${n} 条`, list_less: "收起",
     th_cov: "可用范围", th_prog: "最新里程碑",
     prog_n90: (n) => `近 90 天已录入的里程碑 ${n} 条`, prog_none: "暂无抗量子里程碑记录。",
     ss: { std: "NIST 标准", sel: "NIST 已选定，尚非正式标准", var: "变体 · 未经外部评估", hash: "有状态哈希签名", nonstd: "非 NIST/IETF 标准", custom: "自研方案", none: "尚无抗量子方案" },
@@ -1230,37 +1231,22 @@ const state = Object.assign({}, DEFAULT);
 const defaultOrder = (a, b) => CAT_ORDER[a.category] - CAT_ORDER[b.category] || (a.rank || 999) - (b.rank || 999) || b.stage - a.stage || a.name.localeCompare(b.name);
 /* search text: names, ticker, algorithm and labels, plus the older names of each family (Dilithium, SPHINCS+, FN-DSA) */
 const FAM_WORDS = { mldsa: "ml-dsa dilithium", falcon: "falcon fn-dsa", slhdsa: "slh-dsa sphincs", hash: "hash xmss wots winternitz", other: "", none: "" };
-/* search ignores case, spaces, hyphens and dots; names also match their aliases (BSC, MATIC, 瑞波), the pinyin
-   full pinyin or initials of Chinese names (gougoubi or ggb → 狗狗币) and, from four letters on, a name with one letter wrong (two from eight letters) */
-const norm = (s) => String(s || "").normalize("NFKC").toLowerCase().replace(/[\s\-_.·'’()（）]/g, "");
-const hay = (c) => c._hay || (c._hay = norm([c.algo.en, c.algo.zh, ...c.chips.map((k) => `${D.chips[k].en} ${D.chips[k].zh}`), ...c.fam.map((f) => FAM_WORDS[f])].join("|")));
-const keysOf = (c) => c._keys || (c._keys = [c.name, c.zh_name, c.ticker, c.id, `${name(c)} ${c.ticker}`, ...(c.aliases || []), ...(c.pinyin || [])].filter(Boolean).map(norm));
-function editDist(a, b, max) {
-  if (Math.abs(a.length - b.length) > max) return max + 1;
-  let prev2 = null, prev = Array.from({ length: b.length + 1 }, (_, j) => j);
-  for (let i = 1; i <= a.length; i++) {
-    const cur = [i];
-    for (let j = 1; j <= b.length; j++) {
-      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-      if (prev2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) cur[j] = Math.min(cur[j], prev2[j - 2] + 1); /* swapped letters */
-    }
-    prev2 = prev; prev = cur;
-  }
-  return prev[b.length];
+/* search: every box (the home "Check a coin" box, the table filter, the 404 page) uses PQSearch.find in search.js, which
+   build_site.py puts in front of this file: the same words give the same chains in the same order on every page */
+const norm = PQSearch.norm, editDist = PQSearch.ed;
+const hayText = (c) => c._hayT || (c._hayT = [c.algo.en, c.algo.zh, ...c.chips.map((k) => `${D.chips[k].en} ${D.chips[k].zh}`), ...c.fam.map((f) => FAM_WORDS[f])].join(" | "));
+const FOUND = new Map();
+/* {hits: [{c, tier}], go, exact, guess} for a query, kept for the few queries in use (the table's and the box's) */
+function find(q) {
+  const k = String(q || "").slice(0, 80);
+  if (!FOUND.has(k)) { if (FOUND.size > 16) FOUND.clear(); const r = PQSearch.find(D.chains, k, { lang, hay: hayText }); r.pos = new Map(r.hits.map((h, i) => [h.c.id, i])); FOUND.set(k, r); }
+  return FOUND.get(k);
 }
-const tol = (q) => (/^[a-z0-9]+$/.test(q) ? (q.length >= 8 ? 2 : q.length >= 4 ? 1 : 0) : 0);
-/* how far a query is from a chain's names: 0 for a hit, 1 or 2 for a near miss, Infinity for none */
-function nameDist(c, q) {
-  const t = tol(q);
-  let best = Infinity;
-  for (const k of keysOf(c)) {
-    if (k.includes(q)) return 0;
-    if (!t) continue;
-    best = Math.min(best, editDist(q, k, t), k.length > q.length ? editDist(q, k.slice(0, q.length), t) : Infinity);
-  }
-  return best <= t ? best : Infinity;
-}
-const hitQ = (c, q) => { const n = norm(q); return !n || nameDist(c, n) !== Infinity || hay(c).includes(n); };
+const hitQ = (c, q) => !norm(q) || find(q).pos.has(c.id);
+/* the keys a chain is known by, for "did you mean" when nothing matched */
+const keysOf = (c) => c._keys || (c._keys = [c.name, c.zh_name, c.ticker, c.id, ...(c.aliases || []), ...(c.pinyin || [])].filter(Boolean).map(norm));
+/* a chain's line: native (post-quantum from the start, launched or not) or upgrading */
+const lineTag = (c) => `<span class="ln ${c.category === "needs_upgrade" ? "up" : "nat"}">${esc(L(c.category === "needs_upgrade" ? "ln_up" : "ln_nat"))}</span>`;
 /* "did you mean": the names closest to a query that matched nothing */
 function suggest(q) {
   const n = norm(q);
@@ -1282,7 +1268,9 @@ function filtered() {
      chains without a sourced date first, then the rest), never mixed in */
   const und = (c) => (c.since ? 0 : c.stage >= 4 ? 1 : 2), sd = (a, b) => (a.since && b.since ? a.since.date.localeCompare(b.since.date) : 0);
   const pk = (c) => (c.prog.last ? 0 : 1);
-  if (s === "default") rows.sort(state.view === "move" ? (a, b) => progKey(b).localeCompare(progKey(a)) || defaultOrder(a, b) : defaultOrder);
+  /* a search puts its best matches first, as the box lists them (改单 0.7.4: the first row is the chain the box opens) */
+  if (s === "default" && norm(state.q)) { const pos = find(state.q).pos; rows.sort((a, b) => pos.get(a.id) - pos.get(b.id)); }
+  else if (s === "default") rows.sort(state.view === "move" ? (a, b) => progKey(b).localeCompare(progKey(a)) || defaultOrder(a, b) : defaultOrder);
   /* stage, then within a stage the launch date (newest first under ↓, oldest first under ↑), undated last */
   else if (s === "stage_d") rows.sort((a, b) => b.stage - a.stage || und(a) - und(b) || sd(b, a) || defaultOrder(a, b));
   else if (s === "stage_a") rows.sort((a, b) => a.stage - b.stage || und(a) - und(b) || sd(a, b) || defaultOrder(a, b));
@@ -1406,6 +1394,11 @@ function tableBody() {
     if (!expanded && i >= FIRST) { i++; continue; } /* rows after the first ones are built only when the reader asks for them */
     if (grouped && c.category !== last) { last = c.category; html += `<tr class="grp"><td colspan="7"><span class="gt">${term(esc(L("cat")[c.category]), DF.cat[c.category], L("cat")[c.category])}</span><span class="gs">${esc(L("cat_s")[c.category](D.top_n))}</span></td></tr>`; }
     html += rowHTML(c, cut && i >= FIRST_M); i++;
+  }
+  /* a search Enter could not open (several exact matches, or only guesses): "Did you mean" and the first three, on top */
+  if (rows.length && norm(state.q)) {
+    const r = find(state.q);
+    if (state.dym || (!r.exact && !r.go && r.hits[0].tier === 5)) html = `<tr class="dymrow"><td colspan="7">${dymHTML(rows.slice(0, 3))}</td></tr>` + html;
   }
   if (!rows.length) {
     const sug = state.q.trim() ? suggest(state.q) : [];
@@ -2027,25 +2020,30 @@ function initCheckList() {
   const opts = () => hits.length + (more ? 1 : 0);
   const close = () => { ul.hidden = true; inp.setAttribute("aria-expanded", "false"); inp.removeAttribute("aria-activedescendant"); act = -1; };
   const mark = (i) => { act = i; ul.querySelectorAll("[role=option]").forEach((li, k) => li.setAttribute("aria-selected", String(k === i))); if (i >= 0) inp.setAttribute("aria-activedescendant", `cl-${i}`); };
-  const all = () => { close(); const f = document.getElementById("check"); if (f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event("submit", { cancelable: true })); };
-  inp.addEventListener("input", () => {
+  /* the last row: every match, in the table */
+  const all = () => { close(); inp.dataset.all = "1"; const f = document.getElementById("check"); if (f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event("submit", { cancelable: true })); };
+  /* the list as PQSearch.find ranks it: names first, then chains matched by algorithm or label; "Did you mean" on top
+     when nothing matched exactly (guesses only), set by a search that Enter could not open */
+  const show = (dym) => {
     const n = norm(inp.value);
-    const named = n ? D.chains.map((c) => [c, nameDist(c, n)]).filter(([, d]) => d !== Infinity).sort((a, b) => a[1] - b[1] || (a[0].rank || 999) - (b[0].rank || 999)).map(([c]) => c) : [];
-    const byAlgo = n ? D.chains.filter((c) => !named.includes(c) && hay(c).includes(n)).sort(defaultOrder) : [];
-    hits = [...named, ...byAlgo].slice(0, CL_MAX);
-    more = named.length + byAlgo.length > hits.length ? named.length + byAlgo.length : 0;
+    if (!n) return close();
+    const r = find(inp.value), all = r.hits.map((h) => h.c);
+    hits = all.slice(0, CL_MAX);
+    more = all.length >= 2 ? all.length : 0; /* two or more: the last row opens them all in the table */
     if (!hits.length) {
       /* nothing matched: say so in the list, with the closest names and the way to request a listing (as the table does) */
-      if (!n) return close();
       ul.innerHTML = `<li class="cl-none" role="presentation">${notFound(inp.value, dymHTML(suggest(inp.value)))}</li>`;
       ul.hidden = false; inp.setAttribute("aria-expanded", "true"); act = -1;
       return;
     }
-    const nNamed = Math.min(named.length, hits.length);
-    ul.innerHTML = hits.map((c, i) => `${i === nNamed ? `<li class="cl-h" role="presentation">${esc(L("cl_algo"))}</li>` : ""}<li id="cl-${i}" role="option" aria-selected="false" data-id="${c.id}">${chainIcon(c)}<span class="cn">${esc(name(c))}</span><span class="mono ct">${esc(c.ticker)}</span><b class="gs s${c.stage}" aria-label="${esc(stageTitle(c.stage))}">${c.stage}</b></li>`).join("")
+    const nNamed = r.hits.slice(0, hits.length).filter((h) => h.tier < 6).length;
+    const head = dym || (r.exact === 0 && !r.go && r.hits[0].tier === 5) ? `<li class="cl-h cl-dym" role="presentation">${esc(L("dym").replace(/[:：]\s*$/, ""))}</li>` : "";
+    ul.innerHTML = head + hits.map((c, i) => `${i === nNamed && nNamed ? `<li class="cl-h" role="presentation">${esc(L("cl_algo"))}</li>` : ""}<li id="cl-${i}" role="option" aria-selected="false" data-id="${c.id}">${chainIcon(c)}<span class="cn">${esc(name(c))}</span><span class="mono ct">${esc(c.ticker)}</span>${lineTag(c)}<b class="gs s${c.stage}" aria-label="${esc(stageTitle(c.stage))}">${c.stage}</b></li>`).join("")
       + (more ? `<li id="cl-${hits.length}" role="option" aria-selected="false" class="cl-all" data-all>${esc(L("cl_all")(more))} <span aria-hidden="true">→</span></li>` : "");
     ul.hidden = false; inp.setAttribute("aria-expanded", "true"); act = -1;
-  });
+  };
+  inp.addEventListener("input", () => show(false));
+  inp._showDym = () => show(true);
   inp.addEventListener("keydown", (e) => {
     if (ul.hidden || !hits.length) { if (e.key === "Escape") close(); return; }
     const n = opts();
@@ -2179,14 +2177,15 @@ function renderHome() {
   const reset = (keep) => { Object.assign(state, DEFAULT, { sort: state.sort }, keep || {}); q.value = state.q; };
   initSort((v) => { state.sort = v; renderTable(true); });
   initSheet();
-  q.addEventListener("input", () => { state.q = q.value; renderTable(true); });
-  /* Enter on a chain's name opens it: when one row is left, or a row's name or ticker is exactly what was typed */
+  q.addEventListener("input", () => { state.q = q.value; state.dym = false; renderTable(true); });
+  /* Enter opens the chain the search names, as the home box does (and the table, already in the search's order, stays put
+     otherwise, with "Did you mean" above it) */
   q.addEventListener("keydown", (e) => {
-    if (e.key !== "Enter" || e.isComposing) return;
-    const t = q.value.trim().toLowerCase(), rs = [...document.querySelectorAll("#tbody tr.row")];
-    const hit = rs.length === 1 ? rs[0] : rs.find((r) => { const c = D.chains.find((x) => x.id === r.dataset.id); return c && [c.name, c.zh_name, c.ticker].some((n) => n && n.toLowerCase() === t); });
-    const a = hit && hit.querySelector('a[href*="/chains/"]');
-    if (t && a) { e.preventDefault(); location.href = a.href; }
+    if (e.key !== "Enter" || e.isComposing || !norm(q.value)) return;
+    e.preventDefault();
+    const r = find(q.value);
+    if (r.go) { location.href = chainURL(r.go.id); return; }
+    state.dym = r.hits.length > 0; renderTable(true);
   });
   app.addEventListener("change", (e) => { const sl = e.target.closest(".fsel[data-k]"); if (sl) { state[sl.dataset.k] = sl.value || null; renderTable(true); } });
   app.addEventListener("click", (e) => {
@@ -2243,15 +2242,14 @@ function renderHome() {
     e.preventDefault();
     const v = document.getElementById("check-q").value.trim(), n = norm(v), x = document.getElementById("check-x");
     if (!n) return;
-    /* an exact name, ticker or alias opens the chain; one close match opens it too; several open the filtered table;
-       none offers the nearest names instead of an empty table */
-    /* a name, ticker or alias shared by several chains (QTC: Quantus and qtcchain) opens the table with all of them */
-    const exact = D.chains.filter((c) => keysOf(c).includes(n));
-    const hits = D.chains.filter((c) => hitQ(c, v));
-    if (exact.length === 1 || (!exact.length && hits.length === 1)) { location.href = chainURL((exact[0] || hits[0]).id); return; }
-    if (!hits.length) { x.hidden = false; x.innerHTML = `<span class="ei">${notFound(v, dymHTML(suggest(v)))}</span>`; return; }
+    /* Enter opens a chain only when PQSearch.find names one (an exact match, or one clear near miss); otherwise the list
+       stays open headed "Did you mean", and nothing found says so with the way to request a listing */
+    const r = find(v), ci = document.getElementById("check-q");
+    if (ci.dataset.all) { delete ci.dataset.all; x.hidden = true; reset({ q: v.slice(0, 80) }); q.value = state.q; renderTable(true); toTable(); return; }
+    if (r.go) { location.href = chainURL(r.go.id); return; }
+    if (!r.hits.length) { x.hidden = false; x.innerHTML = `<span class="ei">${notFound(v, dymHTML(suggest(v)))}</span>`; return; }
     x.hidden = true;
-    reset({ q: v.slice(0, 80) }); q.value = state.q; renderTable(true); toTable();
+    if (ci._showDym) ci._showDym();
   });
   /* "/" jumps to the search box */
   document.addEventListener("keydown", (e) => {
