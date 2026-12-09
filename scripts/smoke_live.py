@@ -7,6 +7,7 @@ BASE_URL defaults to the published site (https://balance0014.github.io/post-quan
   - the home page, a chain page (Bitcoin), /attention/ and data/chains.json answer 200;
   - the same four in Chinese under /zh/ (HTML pages only);
   - the home page carries the data version that data/chains.json states (they come from one build);
+  - data/network.json was checked in the last 36 hours (0.7.4: the daily patrol publishes it by itself; older means it stopped);
   - with --version, that version is the one being served (use it after a roll back or a deploy);
   - every page in sitemap.xml names an og:image that answers 200 with an image type (12-03: the link preview a post shows;
     a data version's share cards must be published with it). --no-og skips this part.
@@ -20,6 +21,7 @@ import re
 import sys
 import urllib.error
 import urllib.request
+from datetime import datetime, timezone
 
 DEFAULT = 'https://balance0014.github.io/post-quantum-blockchains/'
 
@@ -72,6 +74,9 @@ def og_image_problems(base):
     return bad
 
 
+NET_MAX_HOURS = 36  # the same limit the pages use before they stop showing a network status
+
+
 def data_version(version):
     """0.6.0 -> 0.6 (as the pages show it); a patch release keeps its third number, as build_site.data_version does."""
     parts = version.split('.')
@@ -110,6 +115,17 @@ def main():
         print(f'live data version: {served} (pages show v{shown})')
     else:
         problems.append('could not read the live data version')
+    # 0.7.4 (12-09): the daily patrol publishes the network data by itself; a check older than 36 hours means it stopped
+    code, body = get(base + 'data/network.json')
+    try:
+        at = datetime.strptime(json.loads(body)['checked_at_utc'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc)
+        hours = (datetime.now(timezone.utc) - at).total_seconds() / 3600
+        print(f"{'ok  ' if hours <= NET_MAX_HOURS else 'FAIL'} network data checked {at:%Y-%m-%d %H:%M} UTC ({hours:.0f} h ago)")
+        if hours > NET_MAX_HOURS:
+            problems.append(f'data/network.json was last checked {hours:.0f} hours ago (limit {NET_MAX_HOURS}): the daily patrol has not published; '
+                            'see the Daily patrol runs and any "Patrol data failed validation" issue')
+    except (ValueError, KeyError, TypeError):
+        problems.append(f'data/network.json answered {code} without a readable checked_at_utc')
     if args.version:
         if served != args.version:
             problems.append(f'expected data version {args.version}, the site serves {served}')

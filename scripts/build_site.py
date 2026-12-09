@@ -683,7 +683,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
     if b.get('ok'):
         block.update(h=b['height'], t=b['time_utc'], age=b['age_minutes'], reads=b.get('reads'))
     x = n.get('check')
-    xchk = {'ok': bool(x.get('ok')), 'url': x.get('source'), 'view': (cn.get('check') or {}).get('view_url'), 'h': x.get('height'), 'age': x.get('age_minutes')} if x else None
+    xchk = {'ok': bool(x.get('ok')), 'url': x.get('source'), 'view': (cn.get('check') or {}).get('view_url'), 'h': x.get('height'), 't': x.get('time_utc'), 'age': x.get('age_minutes')} if x else None
     spec = c.get('code') or {}
     code = None
     if spec:
@@ -737,7 +737,8 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'prog': progress(c, checked), 'scope': 'top' if rank is not None else 'other',
         'design': 'native' if c['kind'] == 'native' else ('upgraded' if c['stage'] >= 3 else 'notyet'), 'netw': 'mainnet' if c['network_status'] == 'mainnet' else 'testnet',
         'claim': bgrade == 'official' or bool(since and since.get('grade') == 'official'),
-        'net': {'status': n.get('status', 'unknown'), 'threshold': n.get('threshold_min'), 'block': block, 'code': code,
+        # q: when the patrol read this chain (its block lookup, else the run); the page hides the status once it is 36 h old
+        'net': {'status': n.get('status', 'unknown'), 'q': (b.get('queried_at_utc') or net.get('checked_at_utc')), 'threshold': n.get('threshold_min'), 'block': block, 'code': code,
                 'reason': c['network'].get('no_probe_reason'), 'own': c['network'].get('source_kind'), 'check': xchk},
         'timeline': [{'date': m.get('date'), 'type': m['type'], 'grade': m.get('grade', 'primary'), 'en': m['name'], 'zh': m.get('zh'),
                       'status': m.get('status'), 'url': m.get('source_url'), 'checked': bool(m.get('checked')), 'np': m.get('progress') is False}
@@ -1222,7 +1223,7 @@ def home_view(v, lang):
     if h['prog'].get('last'):
         h['prog'] = dict(h['prog'], last=one_lang(h['prog']['last'], lang))
     h['since'] = {k: v['since'][k] for k in ('date', 'basis', 'grade')} if v['since'] else None
-    h['net'] = {'status': n['status'], 'block': {'ok': bool(b.get('ok')), 'age': b.get('age'), 'url': bool(b.get('url'))},
+    h['net'] = {'status': n['status'], 'q': n.get('q'), 'block': {'ok': bool(b.get('ok')), 't': b.get('t'), 'url': bool(b.get('url'))},
                 'code': {'repo': bool(code.get('repo')), 'c90': code.get('c90')} if code else None}
     return h
 
