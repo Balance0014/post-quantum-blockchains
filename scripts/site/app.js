@@ -136,7 +136,7 @@ const UI = {
     c_eyebrow: "Updates", c_title: (n, s) => `${n} change${n === 1 ? "" : "s"} logged, ${s === 0 ? "no stage changes" : s + " stage change" + (s === 1 ? "" : "s")}.`,
     c_sub: "Changes since last week, reviewed by a person.",
     cr_sub: "Facts corrected in this release, one row per change, by chain.", rel_h: () => "For holders: stage changes and new chains", lp_h: "Latest milestones", lp_sub: (n, d) => `Timeline events from every chain page, ${n} days to ${d}, newest first.`, lp_none: "No timeline event in these days.", lp_cols: ["Date", "Chain", "Type", "What happened", "Source"], rel_none: (p) => `No chain changed stage and no chain was added since version ${p}.`, rel_add: "New chain", s90_h: "Stage changes in the last 90 days", s90_none: "No chain changed stage in the last 90 days.", cr_all: (n) => `Site corrections (${n})`, cr_n: (n) => `${n} correction${n === 1 ? "" : "s"}`,
-    cr_line: (d, w) => d ? `Corrected ${d}: ${w}` : `Corrected: ${w}`, e_rev_corr: "Checked and corrected on", e_next: "Next re-check", xt_count: (n, a, b) => `About ${n} community posts on X from ${a} to ${b}, counted only, not read.`, e_next_now: "under way this month", e_next_def: "Every row is re-checked against its sources once a month; the re-check starts on the first Monday of the month.", cr_f: { timeline: "Timeline", latest: "Latest milestone", since: "Post-quantum since", note: "Note", stage: "Stage", source: "Source", data: "Data" },
+    cr_line: (d, w) => d ? `Corrected ${d}: ${w}` : `Corrected: ${w}`, e_rev_corr: "Checked and corrected on", e_next: "Next re-check", at_wk_h: "Wikipedia page views per month", at_wk_p: (n, m) => `English article “Post-quantum cryptography”: ${n} views in ${m}, people only.`, at_wk_zh: (n) => `The Chinese article, same month: ${n}.`, at_wk_src: "the article on Wikipedia", at_wk_alt: (a, n) => `Monthly views of the English Wikipedia article Post-quantum cryptography since ${a}; latest month ${n}`, xt_count: (n, a, b) => `About ${n} community posts on X from ${a} to ${b}, counted only, not read.`, e_next_now: "under way this month", e_next_def: "Every row is re-checked against its sources once a month; the re-check starts on the first Monday of the month.", cr_f: { timeline: "Timeline", latest: "Latest milestone", since: "Post-quantum since", note: "Note", stage: "Stage", source: "Source", data: "Data" },
     c_empty_h: "Changes, week by week", c_empty_p: "No issues yet.", c_rss: "Follow by RSS",
     c_s1: "stage changes", c_s2: "changes logged", c_s3: "chains checked", c_stage: "Stage", c_older: "Earlier issues", c_all: "Patrol and correction issues",
     tracker: "Tracker",
@@ -429,7 +429,7 @@ const UI = {
     c_eyebrow: "动态", c_title: (n, s) => `本期记录 ${n} 条变化，${s === 0 ? "没有链调整阶段" : `${s} 条链调整了阶段`}。`,
     c_sub: "上周以来的变化，经人工核对。",
     cr_sub: "这一版更正过的事实，一处一行，按链分组。", rel_h: () => "对持币人：阶段变化和新增链", lp_h: "最新进展", lp_sub: (n, d) => `截至 ${d} 的 ${n} 天，各链时间线上的事件，新的在上。`, lp_none: "这段时间没有时间线事件。", lp_cols: ["日期", "链", "类型", "事件", "出处"], rel_none: (p) => `与 ${p} 版相比，没有链的阶段变化，也没有新增链。`, rel_add: "新增链", s90_h: "近 90 天阶段变化", s90_none: "近 90 天没有链的阶段变化。", cr_all: (n) => `本站更正（${n} 处）`, cr_n: (n) => `${n} 处更正`,
-    cr_line: (d, w) => d ? `${d} 更正：${w}` : `更正：${w}`, e_rev_corr: "数据核对并更正于", e_next: "下次复核", xt_count: (n, a, b) => `${a} 至 ${b}，X 上约 ${n} 条社区讨论（只计数，未逐条阅读）。`, e_next_now: "本月进行中", e_next_def: "每月按出处把每一行复核一次，复核从每月第一个周一开始。", cr_f: { timeline: "时间线", latest: "最新里程碑", since: "抗量子启用时间", note: "备注", stage: "阶段", source: "出处", data: "数据" },
+    cr_line: (d, w) => d ? `${d} 更正：${w}` : `更正：${w}`, e_rev_corr: "数据核对并更正于", e_next: "下次复核", at_wk_h: "维基百科词条每月浏览量", at_wk_p: (n, m) => `英文词条 ${m} 浏览 ${n} 次，只算真人。`, at_wk_zh: (n) => `中文词条「后量子密码学」同月 ${n} 次。`, at_wk_src: "维基百科上的词条", at_wk_alt: (a, n) => `英文维基百科「Post-quantum cryptography」词条自 ${a} 起的每月浏览量，最近一个月 ${n} 次`, xt_count: (n, a, b) => `${a} 至 ${b}，X 上约 ${n} 条社区讨论（只计数，未逐条阅读）。`, e_next_now: "本月进行中", e_next_def: "每月按出处把每一行复核一次，复核从每月第一个周一开始。", cr_f: { timeline: "时间线", latest: "最新里程碑", since: "抗量子启用时间", note: "备注", stage: "阶段", source: "出处", data: "数据" },
     c_empty_h: "变化记录", c_empty_p: "还没有发布过一期。", c_rss: "用 RSS 订阅",
     c_s1: "次阶段调整", c_s2: "条变化", c_s3: "条链已核对", c_stage: "阶段", c_older: "往期", c_all: "巡查和更正记录",
     tracker: "本站",
@@ -3247,6 +3247,33 @@ function attChart(rows, eps, log, Wd = 720, gran = "w") {
     <g class="wm-c-svg" aria-hidden="true" style="pointer-events:none;opacity:.07;fill:var(--ink)"><text x="${(ml + iw / 2).toFixed(1)}" y="${(mt + ih / 2).toFixed(1)}" text-anchor="middle" style="font:700 ${Wd < 500 ? 22 : 32}px var(--f-body)">${WM_H}</text><text x="${(ml + iw / 2).toFixed(1)}" y="${(mt + ih / 2 + (Wd < 500 ? 16 : 22)).toFixed(1)}" text-anchor="middle" style="font:500 ${Wd < 500 ? 9 : 12}px var(--f-mono)">${WM_U}</text></g>
   </svg>`;
 }
+/* 欠账总表 §6.6 (12-09): monthly Wikipedia page views of the article on post-quantum cryptography (data/attention/wiki_monthly.json,
+   scripts/wiki_views.py): how much the general public looks the subject up, next to the posts on X */
+function wikiChart(W = 720) {
+  const w = D.att && D.att.wiki, en = w && w.articles.find((a) => a.lang === "en");
+  if (!en || !en.months.length) return "";
+  const H = 190, ml = 48, mr = 12, mt = 14, mb = 26, iw = W - ml - mr, ih = H - mt - mb, rs = en.months, n = rs.length;
+  const mx = Math.max(...rs.map((r) => r[1]), 1), p = Math.pow(10, Math.floor(Math.log10(mx / 4))), step = [1, 2, 5, 10].map((m) => m * p).find((v) => v >= mx / 4), top = Math.ceil(mx / step) * step;
+  const x = (i) => ml + (n < 2 ? iw / 2 : (i / (n - 1)) * iw), y = (v) => mt + ih - (v / top) * ih;
+  const ticks = Array.from({ length: Math.round(top / step) + 1 }, (_, k) => k * step);
+  const line = rs.map((r, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(r[1]).toFixed(1)}`).join("");
+  const yrs = rs.map((r, i) => [r[0], i]).filter(([m]) => m.endsWith("-01") && +m.slice(0, 4) % 2 === 0);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(L("at_wk_alt")(fmtDate(rs[0][0] + "-01").slice(0, lang === "zh" ? 7 : 99), N0(rs[n - 1][1])))}" style="font-family:var(--f-body)">
+    ${ticks.map((v) => `<line x1="${ml}" x2="${W - mr}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" style="stroke:var(--line)"/><text x="${ml - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" style="font:500 11px var(--f-mono);fill:var(--ink-3)">${v >= 1000 ? N0(v / 1000) + "k" : N0(v)}</text>`).join("")}
+    <path d="${line}" style="fill:none;stroke:${ATT_C.en};stroke-width:2"/>
+    ${yrs.map(([m, i]) => `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" style="font:500 11px var(--f-mono);fill:var(--ink-3)">${m.slice(0, 4)}</text>`).join("")}
+    <g class="wm-c-svg" aria-hidden="true" style="pointer-events:none;opacity:.07;fill:var(--ink)"><text x="${(ml + iw / 2).toFixed(1)}" y="${(mt + ih / 2 + 8).toFixed(1)}" text-anchor="middle" style="font:700 ${W < 500 ? 20 : 28}px var(--f-body)">${WM_H}</text></g>
+  </svg>`;
+}
+function wikiHTML() {
+  const w = D.att && D.att.wiki; if (!w) return "";
+  const en = w.articles.find((a) => a.lang === "en"), zh = w.articles.find((a) => a.lang === "zh"), last = (a) => a && a.months[a.months.length - 1];
+  const mon = (m) => lang === "zh" ? L("at_month")(+m.slice(0, 4), +m.slice(5, 7)) : L("at_month")(+m.slice(0, 4), +m.slice(5, 7));
+  return `<section class="card att-fig att-wiki" aria-labelledby="att-wk-h"><div class="att-fig-h"><h2 id="att-wk-h">${esc(L("at_wk_h"))}</h2></div>
+    <p class="note-small">${esc(L("at_wk_p")(N0(last(en)[1]), mon(last(en)[0])))}</p>${zh ? `<p class="note-small">${esc(L("at_wk_zh")(N0(last(zh)[1])))}</p>` : ""}
+    <div class="att-wiki-c" id="att-wiki">${wikiChart()}</div>
+    <p class="note-small">${esc(L("source"))}${CO()}<a href="${esc(en.url)}" target="_blank" rel="noopener">${esc(L("at_wk_src"))} ↗</a> · <a href="${D.base}data/attention/wiki_monthly.json">wiki_monthly.json</a></p></section>`;
+}
 function renderAttention() {
   chrome("attention");
   const A = D.att, S = A.last7, wk = (w) => L("at_week")(fmtDate(w));
@@ -3294,6 +3321,7 @@ function renderAttention() {
       <p class="att-key">${[["en", "at_en"], ["zh", "at_zh"], ["other", "at_other"]].map(([k, t]) => `<span><i style="background:${ATT_C[k]}"></i>${esc(L(t))}</span>`).join("")}<span><i class="att-k-flag"></i>${esc(L("at_k_flag"))}${info(L("at_ch_note")(R.peak_ratio, N0(R.peak_min)), L("at_k_flag"))}</span><span class="att-k-l7"><i class="att-k-dot"></i>${esc(L("at_mark"))}</span><span class="att-k-runl"><i class="att-k-run" hidden></i><span>${esc(runTxt())}</span></span></p>
       <div class="att-chart" id="att-chart">${attChart(pick(), eps, false)}<div class="att-tip" id="att-tip" hidden></div></div>
       <div class="fig-f att-f"><span class="row-btns"><button type="button" class="btn sm" data-att-dl="svg">${ICON_DL}SVG</button><button type="button" class="btn sm" data-att-dl="png">${ICON_DL}PNG</button></span></div></section>
+    ${wikiHTML()}
     <section class="att-sec" aria-labelledby="att-ev-h"><h2 id="att-ev-h">${esc(L("at_ev_h"))}</h2><p class="note-small">${esc(L("at_ev_p"))}</p><ol class="att-evs">${rows}</ol>${noCause.length ? `<p class="note-small">${esc(L("at_ev_none_n"))}</p>` : ""}</section>
     <section class="att-sec" aria-labelledby="att-dl-h"><h2 id="att-dl-h">${esc(L("at_dl_h"))}</h2>
       <p class="row-btns">${dl("x_weekly.csv", L("at_dl_w"))}${dl("x_daily.csv", L("at_dl_d"))}${dl("x_weekly.json", L("at_dl_wj"))}${dl("x_daily.json", L("at_dl_dj"))}</p>
@@ -3333,7 +3361,7 @@ function renderAttention() {
     tip.style.left = Math.min(Math.max(left - tip.offsetWidth / 2, 0), bx.width - tip.offsetWidth) + "px"; };
   box.addEventListener("pointermove", move); box.addEventListener("pointerdown", move);
   box.addEventListener("pointerleave", () => { tip.hidden = true; const ln = box.querySelector(".att-cur"); if (ln) ln.style.opacity = 0; });
-  if (width() !== 720) draw(); /* phones get a narrower drawing, so its text stays readable */
+  if (width() !== 720) { draw(); const wk = document.getElementById("att-wiki"); if (wk) wk.innerHTML = wikiChart(380); } /* phones get a narrower drawing, so its text stays readable */
   document.querySelectorAll("[data-att-dl]").forEach((b) => b.addEventListener("click", () => attSave(b.dataset.attDl, pick(), st.log, st.gran)));
 }
 /* a saved chart: the colors resolved (a file has no page styles), a background, and a bottom line with source and date */

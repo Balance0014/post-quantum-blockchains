@@ -1089,6 +1089,7 @@ def attention_view(views):
             'query_note': summ.get('query_note'),
             'ready': sum(1 for v in top if v['stage'] >= 4), 'top': len(top), 'start': daily['start'], 'end': daily['end'],
             'query': (ATT_DIR / 'query.txt').read_text(encoding='utf-8').strip(), 'method': meth,
+            'wiki': load('data/attention/wiki_monthly.json', None),
             'rules': {'peak_ratio': AT.PEAK_RATIO, 'peak_min': AT.PEAK_MIN}}
 
 
@@ -1181,7 +1182,7 @@ def write_attention_files(out, att):
     """The attention data next to the pages: both JSON files and the query as they are, plus CSVs with the credit on each row."""
     d = out / 'data' / 'attention'
     d.mkdir(parents=True)
-    for name in ('x_weekly.json', 'x_daily.json', 'query.txt', 'events.json', 'flags.json', 'summary.json'):
+    for name in ('x_weekly.json', 'x_daily.json', 'query.txt', 'events.json', 'flags.json', 'summary.json', 'wiki_monthly.json'):
         if (ATT_DIR / name).exists():
             shutil.copyfile(ATT_DIR / name, d / name)
     for lang in ('en', 'zh'):

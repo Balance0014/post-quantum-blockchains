@@ -41,6 +41,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 -B scripts/patrol.py --no-changes-file --report "$RUNNER_TEMP/report.md"
+      - name: Read the monthly Wikipedia page views (attention page; no key)
+        continue-on-error: true
+        run: python3 -B scripts/wiki_views.py
       - name: Refresh the market-cap ranks (every day; a new top-200 coin waits up to 7 days for a person to classify it)
         continue-on-error: true
         run: python3 -B scripts/rank.py --daily "$RUNNER_TEMP/rank.md"
@@ -68,7 +71,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git add data/network.json data/market_cap.json data/chains.json data/authority-candidates.json README.md README.zh-CN.md
+          git add data/network.json data/market_cap.json data/chains.json data/authority-candidates.json data/attention/wiki_monthly.json README.md README.zh-CN.md
           if git diff --cached --quiet; then echo "No data changed."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
