@@ -6,8 +6,8 @@
    "zh": "主网、Bitcoin Inquisition 29.4 和已合并的 BIP 里都没有抗量子签名。"
   },
   "signal": {
-   "en": "Watch for a post-quantum signature proposal getting a BIP number, or BIP-360 code reaching Bitcoin Inquisition's signet.",
-   "zh": "关注抗量子签名提案获得 BIP 编号，或 BIP-360 的代码进入 Bitcoin Inquisition 的 signet 测试网。"
+   "en": "Watch for BIP drafts and code from the ten developers' upgrade design, and for a post-quantum signature proposal getting a BIP number.",
+   "zh": "关注 十位开发者那套升级设计的 BIP 草案和代码，以及抗量子签名提案获得 BIP 编号。"
   },
   "action": {
    "en": "There is no post-quantum signature to move to yet. The coins exposed first are those whose public key is already on chain: P2PK outputs, reused addresses and Taproot (bc1p) addresses. An address that has never spent keeps its public key hidden until it spends. This is not a forecast of when keys could be broken.",

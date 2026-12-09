@@ -75,14 +75,14 @@
      "zh": "存放在 P2PKH、P2SH、P2WPKH 或 P2WSH 地址、且从未转出过的币，公钥不在链上。不重复使用地址，就能保持这种状态。"
     },
     "next": {
-     "en": "A post-quantum signature proposal getting a BIP number, or BIP-360 code reaching Bitcoin Inquisition's signet. Either is the next step toward stage 3.",
-     "zh": "抗量子签名提案获得 BIP 编号，或 BIP-360 的代码进入 Bitcoin Inquisition 的 signet 测试网。任何一项实现，都是迈向阶段 3 的下一步。"
+     "en": "BIP drafts and code for the ten developers' upgrade design (SHRINCS output type, P-521 option); a BIP number for a post-quantum signature proposal would be the next step toward stage 3.",
+     "zh": "十位开发者那套升级设计（SHRINCS 新输出类型、P-521 选项）的 BIP 草案和代码；抗量子签名提案拿到 BIP 编号，是迈向阶段 3 的下一步。"
     }
    },
    "latest_step": {
-    "date": "2026-12-03",
-    "text": "Nine Bitcoin developers posted a joint statement making post-quantum signatures their top priority, with a set of proposals to be drafted by the end of January 2027.",
-    "zh": "9 位比特币开发者发表联合声明，把抗量子签名列为首要任务，计划 2027 年 1 月底前起草一套提案。"
+    "date": "2026-12-07",
+    "text": "Ten Bitcoin developers posted a design for a cryptography upgrade (a new output type with SHRINCS signatures, plus a P-521 option) and plan BIP drafts with code.",
+    "zh": "十位比特币开发者发布密码学升级设计（新输出类型用 SHRINCS 签名，另留 P-521 选项），计划出带代码的 BIP 草案。"
    },
    "milestones": [
     {
@@ -151,10 +151,39 @@
      "source_url": "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166",
      "verified": true,
      "progress": false
+    },
+    {
+     "date": "2026-12-07",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "\"Design for a Bitcoin cryptography upgrade\": ten developers propose a new output type (a Merkle tree of scripts, like P2MR) with the hash-based SHRINCS signature, plus a P-521 elliptic-curve option, and plan BIP drafts with code.",
+     "zh": "「比特币密码学升级设计」：十位开发者提出新输出类型（类似 P2MR 的脚本默克尔树），用哈希签名 SHRINCS，另留 P-521 椭圆曲线选项，计划出带代码的 BIP 草案。",
+     "status": {
+      "en": "Design posted; no BIP draft yet",
+      "zh": "已发设计，尚无 BIP 草案"
+     },
+     "source_url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338",
+     "verified": true
     }
    ],
    "unverified": [],
    "x_talk": [
+    {
+     "date": "2026-12-07",
+     "who": "Michael Ford (fanquake)",
+     "relation": {
+      "zh": "Bitcoin Core 维护者",
+      "en": "Bitcoin Core maintainer"
+     },
+     "role": "founder_core",
+     "type": "proposal",
+     "summary": {
+      "zh": "代十位开发者发布比特币升级设计：新输出类型用抗量子哈希签名 SHRINCS。",
+      "en": "Posted ten developers' design: a Bitcoin output type with post-quantum SHRINCS signatures."
+     },
+     "url": "https://x.com/fanquake/status/2130074012592099826",
+     "checked": "2026-12-09"
+    },
     {
      "date": "2026-12-01",
      "who": "Adam Back",
@@ -306,7 +335,8 @@
     "https://github.com/bitcoin/bips/pull/2294",
     "https://github.com/bitcoin/bitcoin/pull/33163",
     "https://delvingbitcoin.org/t/2158",
-    "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166"
+    "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166",
+    "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338"
    ],
    "network": {
     "probe": {

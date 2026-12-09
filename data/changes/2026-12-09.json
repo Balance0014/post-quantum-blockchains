@@ -50,14 +50,14 @@
      "zh": "补上 2026-12-03 一行：9 位开发者在 Delving Bitcoin 发表联合声明，计划 2027 年 1 月底前起草抗量子提案。"
     },
     {
-     "field": "latest",
-     "en": "Now 3 Dec 2026.",
-     "zh": "现为 2026-12-03。"
-    },
-    {
      "field": "source",
      "en": "Each half of the stage sentence now links to the source that backs it; a half no source backs was removed.",
      "zh": "阶段说明的每半句都附上能撑住它的出处；没有出处撑住的半句已删去。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 7 Dec 2026.",
+     "zh": "现为 2026-12-07。"
     }
    ]
   },
