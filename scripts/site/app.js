@@ -1308,11 +1308,18 @@ function readHash() {
   if (SORTS_ALL.includes(p.get("sort"))) state.sort = p.get("sort");
   return true;
 }
+/* the address follows the filters with replaceState. Browsers refuse it past a rate (WebKit 100 calls in 10 s, Firefox 200),
+   which a quick run of clicks can reach: then the newest address is written a second later instead of the page failing */
+let urlT = 0;
+function setURL(u) {
+  clearTimeout(urlT);
+  try { history.replaceState(null, "", u); } catch (e) { urlT = setTimeout(() => setURL(u), 1000); }
+}
 function writeHash() {
   const qs = stateQS();
   /* only when the address changes (Firefox refuses History calls past 200 in 10 s) */
-  if (qs) { if (location.hash !== "#chains?" + qs) history.replaceState(null, "", "#chains?" + qs); }
-  else if (location.hash.startsWith("#chains?")) history.replaceState(null, "", "#chains");
+  if (qs) { if (location.hash !== "#chains?" + qs) setURL("#chains?" + qs); }
+  else if (location.hash.startsWith("#chains?")) setURL("#chains");
 }
 /* † marks a project's own statement; its explanation shows on hover and on tap (data-tip), and screen readers read it */
 const dagger = (g, tip) => g === "official" ? `<span class="dg" role="img" aria-label="${esc(tip || L("dagger_key").replace(/^† /, ""))}" data-tip="${esc(tip || L("dagger_key").replace(/^† /, ""))}">†</span>` : "";
@@ -2702,7 +2709,7 @@ function renderX() {
     const on = [st.t, st.c, st.m].filter(Boolean).length; document.getElementById("fon").textContent = on || "";
   };
   const fromHash = () => { const h = location.hash.match(/^#(?:m|x)-(\d{4}-\d{2})$/); st.m = h && months.includes(h[1]) ? h[1] : ""; apply(); };
-  const setM = (m) => { st.m = m; history.replaceState(null, "", st.m ? `#m-${st.m}` : location.pathname + location.search); };
+  const setM = (m) => { st.m = m; setURL(st.m ? `#m-${st.m}` : location.pathname + location.search); };
   bar.addEventListener("click", (e) => {
     const b = e.target.closest("[data-xt], [data-xc], [data-xm]");
     if (b) { if ("xt" in b.dataset) st.t = b.dataset.xt; else if ("xc" in b.dataset) st.c = b.dataset.xc; else setM(b.dataset.xm); st.all = false; apply(); return; }
