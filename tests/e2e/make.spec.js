@@ -70,10 +70,16 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     await page.goto(u('chains/bitcoin/'));
     const team = page.locator('#d-team');
     await expect(team).toBeVisible();
-    await expect(team.locator('pre#tm-md')).toContainText('/badges/');
-    await expect(team.locator('pre#tm-html')).toContainText('<img');
+    await expect(team.locator('img[src*="/badges/"]')).toBeVisible();
     await expect(team.locator('a[href*="make/?k="]')).toHaveCount(1);
-    expect(await team.innerText(), 'stage names only').not.toMatch(/certif|secure|rated|认证|安全|评级/i);
+    expect(await team.innerText(), 'stage names only').not.toMatch(/certif|secure|rat(ed|ing)|认证|安全|评级/i);
+    // the badge code has one home, the Share menu's embed section: the team's button opens it with the HTML and Markdown
+    await team.locator('a.tm-code').click();
+    await expect(page.locator('#d-embed')).toHaveAttribute('open', '');
+    await expect(page.locator('#d-embed pre').first()).toBeVisible();
+    const code = (await page.locator('#d-embed pre').allTextContents()).join('\n');
+    expect(code, 'HTML').toContain('<img');
+    expect(code, 'Markdown').toContain('](https://');
     await page.goto(u('changes/'));
     const fl = page.locator('.card.flash');
     if (!(await fl.count())) return; // no stage change or milestone in the last 7 days of the data

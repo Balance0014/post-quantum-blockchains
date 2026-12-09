@@ -61,6 +61,16 @@ test.describe('Home', () => {
     for (const t of await page.locator('.lp-strip .lps-t').all()) expect((await t.getAttribute('title')).startsWith((await t.textContent()).trim())).toBe(true);
   });
 
+  // 双语审稿 P19 (12-10): the card says "newest first", and its rows were sorted by another date than the one they show
+  test('The "milestone in the last 90 days" card lists its chains newest first, by the date each row shows', async ({ page }) => {
+    const MON = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
+    const day = (t) => { const m = t.trim().match(/^(\d{4})-(\d\d)-(\d\d)$/) || t.trim().match(/^(\d{1,2}) ([A-Z][a-z]{2}) (\d{4})$/);
+      return m[0].includes('-') ? `${m[1]}${m[2]}${m[3]}` : `${m[3]}${String(MON[m[2]]).padStart(2, '0')}${m[1].padStart(2, '0')}`; };
+    const ds = (await page.locator('.qcard.q-move .qd').allTextContents()).map(day); // the folded rows too
+    expect(ds.length).toBeGreaterThan(2);
+    expect(ds).toEqual([...ds].sort().reverse());
+  });
+
   // 12-03: the sparkline was cut in two after its draw-in (a dash pattern measured against pathLength); once drawn, and with
   // motion off, the line carries no dash pattern, so it is whole
   test('The quantum-talk sparkline is whole once drawn, and with motion off', async ({ page, browser }) => {

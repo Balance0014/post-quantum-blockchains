@@ -16,6 +16,12 @@ inline tags ("<b>不能。</b> 暂无"), since the punctuation already carries i
 Both languages also fail on a date written into a web address or path: the page script writes "2025-05-15" as
 "15 May 2025" on English pages, and must never do so inside a link label like "example.org/2025-05-15-upgrade".
 
+Locks from the bilingual review of 12-10 (双语审稿 §4), each red on the 0.7.4 pages and green after the fix:
+  - English pages: no machine date (2026-12-09) in visible text, a hover title or a label read aloud (E1);
+  - no raw "same" marker from the data where a source title belongs (P5/Z21);
+  - no label said twice in one control, a hidden copy beside its visible copy ("排序排序", Z16);
+  - no bracket or quote left open in a block of text, the sign of a cut in the wrong place (Z15).
+
 Not checked, because they are not running text: scripts, styles, code samples (pre, code, kbd), elements marked
 with another language (the language switch), link text that is a URL or a repository path, and metadata other than
 the page title and description.
@@ -233,6 +239,111 @@ def glued_dates(rel, page):
             for m in GLUED.finditer(text)]
 
 
+ISO_DAY = re.compile(r'(?<![\w/.-])\d{4}-\d{2}-\d{2}(?![\w/]|-\w)')
+OPEN, CLOSE = '(（[「『“', ')）]」』”'
+REVIEW_SKIP = {'script', 'style', 'pre', 'code', 'kbd', 'samp', 'svg', 'template', 'noscript', 'textarea'}
+REVIEW_BLOCK = BLOCK | {'button', 'label', 'option', 'select'}
+
+
+class Tree(HTMLParser):
+    """The page as a tree (tag, attributes, children), for the checks that look at more than one piece of text."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.root = self.cur = {'tag': '', 'a': {}, 'kids': [], 'up': None}
+    def handle_starttag(self, tag, attrs):
+        n = {'tag': tag, 'a': dict(attrs), 'kids': [], 'up': self.cur}
+        self.cur['kids'].append(n)
+        if tag not in VOID:
+            self.cur = n
+    def handle_endtag(self, tag):
+        x = self.cur
+        while x['up'] is not None and x['tag'] != tag:
+            x = x['up']
+        if x['up'] is not None:
+            self.cur = x['up']
+    def handle_data(self, data):
+        self.cur['kids'].append(data)
+
+
+def _text(n):
+    out = []
+    def rec(x):
+        for k in x['kids']:
+            if isinstance(k, str):
+                out.append(k)
+            elif k['tag'] not in REVIEW_SKIP:
+                rec(k)
+    rec(n)
+    return re.sub(r'\s+', ' ', ''.join(out)).strip()
+
+
+def _open_mark(t):
+    """The first bracket or quote of a text left open or closed without opening, or None."""
+    st = []
+    for ch in t:
+        if ch in OPEN:
+            st.append(ch)
+        elif ch in CLOSE:
+            if st and OPEN.index(st[-1]) == CLOSE.index(ch):
+                st.pop()
+            else:
+                return ch
+    return st[0] if st else None
+
+
+def review_locks(rel, zh, page):
+    """The 12-10 bilingual review's page locks (see the module notes)."""
+    t = Tree()
+    t.feed(page)
+    out, blocks, cur = [], [], []
+    def walk(n, skip):
+        for k in n['kids']:
+            if isinstance(k, str):
+                if not skip:
+                    cur.append(k)
+                    if k.strip() == 'same':
+                        out.append(f'{rel}: the data marker "same" shows as text; the page says "Same source as above" / "同上"')
+                    if not zh and ISO_DAY.search(k):
+                        out.append(f'{rel}: machine date on an English page: {k.strip()[:80]!r}')
+                continue
+            sk = skip or k['tag'] in REVIEW_SKIP
+            if not sk and not zh:
+                for at in ('title', 'aria-label'):
+                    v = k['a'].get(at) or ''
+                    if ISO_DAY.search(v):
+                        out.append(f'{rel}: machine date in {at} on an English page: {v[:80]!r}')
+            # a hidden copy and a visible copy of one label side by side (read as "Sort Sort", "排序排序")
+            if not sk:
+                sr, hid = set(), set()
+                def near(x, depth):
+                    for y in x['kids']:
+                        if isinstance(y, str):
+                            continue
+                        if 'sr' in (y['a'].get('class') or '').split():
+                            sr.add(_text(y))
+                        elif y['a'].get('aria-hidden') == 'true':
+                            hid.add(_text(y))
+                        elif depth < 3:
+                            near(y, depth + 1)
+                near(k, 0)
+                for lab in sorted((sr & hid) - {''}):
+                    out.append(f'{rel}: the label "{lab}" is said twice in one control (a hidden copy beside the visible one)')
+            block = k['tag'] in REVIEW_BLOCK
+            if block:
+                blocks.append(''.join(cur)); cur.clear()
+            walk(k, sk)
+            if block:
+                blocks.append(''.join(cur)); cur.clear()
+    walk(t.root, False)
+    blocks.append(''.join(cur))
+    for b in blocks:
+        b = re.sub(r'\s+', ' ', b).strip()
+        ch = b and _open_mark(b)
+        if ch:
+            out.append(f'{rel}: "{ch}" left unmatched in {b[:100]!r} (a text cut inside a bracket or quote?)')
+    return list(dict.fromkeys(out))
+
+
 def check(site):
     allowed = ALLOWED | data_names()
     errors = []
@@ -243,6 +354,7 @@ def check(site):
         page = p.read_text(encoding='utf-8')
         r.feed(page)
         errors += glued_dates(rel, page)
+        errors += review_locks(rel, zh, page)
         seen = set()
         errors += share_errors(rel, 'zh' if zh else 'en', r.share, site)
         if zh:

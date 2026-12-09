@@ -1008,7 +1008,8 @@ test.describe('Dates', () => {
       await page.goto(u(`chains/${id}/`));
       const c = await page.evaluate((id) => window.PQ.chain || (window.PQ.chains || []).find((x) => x.id === id), id);
       const meta = await page.locator('.dhead .meta').innerText();
-      const m = meta.match(lang === 'zh' ? /下次复核\s*(\d{4}-\d{2}-\d{2}|本月进行中)/ : /Next re-check\s*(\d{1,2} \w{3} \d{4}|under way this month)/);
+      // English says "Re-check under way" when it is due (双语审稿 E3); Chinese keeps 下次复核 本月进行中
+      const m = meta.match(lang === 'zh' ? /下次复核\s*(\d{4}-\d{2}-\d{2}|本月进行中)/ : /Next re-check\s*(\d{1,2} \w{3} \d{4})|Re-check (under way)/);
       expect(m, `${id}: ${meta}`).not.toBeNull();
       if (/\d{4}/.test(m[1])) {
         const d = new Date(m[1] + (lang === 'zh' ? 'T00:00:00Z' : ' UTC'));

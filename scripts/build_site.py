@@ -726,7 +726,8 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
     return {
         'id': c['id'], 'name': c['name'], 'zh_name': c.get('zh_name'), 'ticker': c['ticker'], 'kind': c['kind'],
         'icon': (ICONS / f"{c['id']}.png").exists(),
-        'aliases': c.get('aliases') or [], 'pinyin': c.get('pinyin') or [], 'formerly': c.get('formerly'),
+        # zh_aliases (双语审稿 12-10): Chinese names no longer shown (瑞波币, 艾达币) still find the chain in every search box
+        'aliases': (c.get('aliases') or []) + [a for a in c.get('zh_aliases') or [] if a not in (c.get('aliases') or [])], 'pinyin': c.get('pinyin') or [], 'formerly': c.get('formerly'),
         # J3: for stages 0 and 1, where we looked and found nothing (our dated, sourced checks marked nothing_found)
         'looked': [{'date': x.get('date'), 'en': x.get('name'), 'zh': x.get('zh'), 'url': x.get('source_url')} for x in c.get('checks', []) if x.get('nothing_found')] if c['stage'] <= 1 else [],
         'group': group_of(c, rank), 'category': category_of(c), 'rank': rank, 'stage': c['stage'], 'algo': c['algo'], 'chips': c['algo_chips'], 'fam': families(c),
@@ -1820,6 +1821,14 @@ LADDER_FIRST = ('us', 'uk', 'eu')  # rows in this order (by the id's first part)
 LADDER_YEARS = (2024, 2035)
 
 
+
+def same_doc(m):
+    """A milestone's document title; "same" in the data marks the document of the row above, said in words on the page
+    (双语审稿 P5/Z21: the raw marker showed as "same · Read the original")."""
+    if (m.get('doc_title') or '').strip().lower() == 'same':
+        return {'en': 'Same source as above', 'zh': '同上'}
+    return {'en': m.get('doc_title', ''), 'zh': m.get('doc_title_zh') or m.get('doc_title', '')}
+
 def deadline_ladder(F):
     """The deadline ladder on /official/: one row per country or region, each node a dated step with its verbatim quote.
 
@@ -1851,7 +1860,7 @@ def deadline_ladder(F):
             if d and (not re.fullmatch(r'\d{4}-\d{2}-\d{2}', d) or int(d[:4]) != m['year']):
                 sys.exit(f'{w} {m["year"]}: date_if_exact must be YYYY-MM-DD in that year')
             nodes.append({'year': m['year'], 'date': d, 'kind': m['kind'], 'what': {'en': m['what_en'], 'zh': m['what_zh']},
-                          'body': m.get('body', ''), 'doc': {'en': m.get('doc_title', ''), 'zh': m.get('doc_title_zh') or m.get('doc_title', '')}, 'quote': m['quote'], 'url': m['url']})
+                          'body': m.get('body', ''), 'doc': same_doc(m), 'quote': m['quote'], 'url': m['url']})
         if not nodes:
             continue
         nodes.sort(key=lambda n: (n['year'], LADDER_KINDS.index(n['kind'])))
