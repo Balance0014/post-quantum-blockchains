@@ -6150,8 +6150,8 @@
      "role": "founder_core",
      "type": "release",
      "summary": {
-      "zh": "发文介绍以太经典上第一笔用抗量子签名的付款：他们写的合约 skinnyCAT 用 leanSPHINCS 签名。",
-      "en": "Wrote up the first payment on Ethereum Classic using a post-quantum signature, made through their skinnyCAT contract with leanSPHINCS."
+      "zh": "发文称据他们所知，这是以太经典上第一笔用抗量子签名的付款：skinnyCAT 合约验证 leanSPHINCS 签名，是未经审计的教学演示。",
+      "en": "Wrote up what they describe, as far as they can find, as the first payment on Ethereum Classic with a post-quantum signature: a leanSPHINCS signature checked by their skinnyCAT contract, an unaudited educational demo."
      },
      "url": "https://x.com/classix_dev/status/2125445041321885889",
      "checked": "2026-11-28"
