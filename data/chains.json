@@ -6029,7 +6029,7 @@
    "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum ECIP is merged; the two proposals, pull requests #557 and #592, are still open.",
-    "zh": "没有合并的抗量子 ECIP；两份提案（拉取请求 #557 和 #592）都还未合并。"
+    "zh": "抗量子 ECIP 一份也没合并；#557 和 #592 两份提案都还开着。"
    },
    "algo": {
     "en": "None",
@@ -6994,8 +6994,8 @@
    },
    "migration": {
     "value": "unknown",
-    "en": "No migration plan for holder keys is published; CIP-0206 only lets Plutus scripts verify ML-DSA and SLH-DSA signatures.",
-    "zh": "没有公布持币人密钥的迁移方案；CIP-0206 只是让 Plutus 脚本能验证 ML-DSA 和 SLH-DSA 签名。",
+    "en": "No migration plan for holder keys is published; CIP-0206 only covers signature checks inside Plutus scripts.",
+    "zh": "没有公布持币人密钥的迁移方案；CIP-0206 只涉及 Plutus 脚本验签。",
     "source_url": "https://github.com/cardano-foundation/CIPs/blob/09adeffd14c0d57c9fd6ce0944e9f24be421e634/CIP-0206/README.md",
     "grade": "primary",
     "date": "2026-12-08"
@@ -11073,8 +11073,8 @@
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
-    "en": "The protocol already accepts a post-quantum address type (P2MR with XMSS spends), but the official wallet removed its partial support on 2026-10-26 and a full wallet is still in progress (issue #113). Today a holder has to sign with their own tools, and each key can sign only 32 times.",
-    "zh": "协议已经接受抗量子地址（P2MR 加 XMSS 花费），但官方钱包 2026-10-26 撤掉了部分支持，完整钱包还在做（议题 #113）。现在持币人要自己用工具签名，每个密钥只能签 32 次。"
+    "en": "The official wallet does not support it yet (issue #113); a holder signs with their own tools.",
+    "zh": "官方钱包还不支持（议题 #113），持币人要自己用工具签名。"
    },
    "note": {
     "en": "The XMSS library is stateful: reusing a message uid breaks it. Its proof of work is what the project calls proof of useful work: mining performs matrix multiplications.",
@@ -11082,16 +11082,16 @@
    },
    "four": {
     "today": {
-     "en": "The protocol already accepts a post-quantum address type (P2MR with XMSS spends), but the official wallet removed its partial support on 2026-10-26 and a full wallet is still in progress (issue #113). Today a holder has to sign with their own tools, and each key can sign only 32 times.",
-     "zh": "协议已经接受抗量子地址（P2MR 加 XMSS 花费），但官方钱包 2026-10-26 撤掉了部分支持，完整钱包还在做（议题 #113）。现在持币人要自己用工具签名，每个密钥只能签 32 次。"
+     "en": "The official wallet does not support it yet (issue #113); a holder signs with their own tools.",
+     "zh": "官方钱包还不支持（议题 #113），持币人要自己用工具签名。"
     },
     "watch": {
      "en": "The XMSS library is stateful: reusing a message uid breaks it, and each key can sign only 32 times.",
      "zh": "XMSS 库是有状态的：重复使用消息编号会使其失效，每个密钥只能签 32 次。"
     },
     "can": {
-     "en": "Send coins to a P2MR address and spend them with an XMSS signature, signed with your own tools. The first such spend on mainnet was confirmed on 2026-05-19.",
-     "zh": "把币转进 P2MR 地址，再用 XMSS 签名花出，需要自己用工具签名。主网上第一笔这样的花费在 2026-05-19 确认。"
+     "en": "Send coins to a P2MR address and spend them with an XMSS signature, using your own signing tools.",
+     "zh": "把币转进 P2MR 地址，再用自己的工具签 XMSS 花出。"
     },
     "next": {
      "en": "A full P2MR wallet (issue #113).",
@@ -11099,8 +11099,8 @@
     }
    },
    "stage_basis": {
-    "en": "Consensus verifies XMSS signatures (OP_CHECKXMSSSIG) and allows only P2TR, P2MR and OP_RETURN outputs, so holders can choose P2MR; a P2MR XMSS spend is confirmed on mainnet.",
-    "zh": "节点代码在共识层验证 XMSS 签名（OP_CHECKXMSSSIG），只接受 P2TR、P2MR 和 OP_RETURN 三种输出，持币人可以自选 P2MR 抗量子地址；主网已确认一笔 P2MR 的 XMSS 签名花费。"
+    "en": "Consensus verifies XMSS signatures (OP_CHECKXMSSSIG) and allows only P2TR, P2MR and OP_RETURN outputs, so holders can choose P2MR; and such a spend is confirmed on mainnet.",
+    "zh": "节点代码在共识层验证 XMSS 签名（OP_CHECKXMSSSIG），只接受 P2TR、P2MR 和 OP_RETURN 三种输出，持币人可以自选 P2MR 抗量子地址；主网上已确认这样的花费。"
    },
    "latest_step": {
     "date": "2026-10-26",
@@ -11245,11 +11245,11 @@
    "last_reviewed": "2026-12-09",
    "migration": {
     "value": "available",
-    "en": "A Pearl holder can move coins to a P2MR address and spend them with an XMSS signature, but the official wallet does not support it yet (issue #113): it takes their own signing tools, and each key signs only 32 times.",
-    "zh": "Pearl 持币人可以把币转进 P2MR 地址、再用 XMSS 签名花出，但官方钱包还不支持（议题 #113）：要自己用工具签名，每个密钥只能签 32 次。",
-    "source_url": "https://blockbook.pearlresearch.ai/tx/1fc2168472af90dfbcd9cd6392b914c40150ce5eedaefa5d0bd60a02fbaa2b53",
+    "en": "A holder can move coins to a P2MR address and spend them with an XMSS signature.",
+    "zh": "持币人可以把币转进 P2MR 地址，再用 XMSS 签名花出。",
+    "source_url": "https://github.com/pearl-research-labs/pearl/issues/113",
     "grade": "primary",
-    "date": "2026-05-19"
+    "date": "2026-05-20"
    },
    "checks": [
     {
@@ -11288,8 +11288,8 @@
      "supports": "CheckTransactionSanity rejects any output that is not P2TR, P2MR or OP_RETURN at the consensus level"
     },
     {
-     "en": "a P2MR XMSS spend is confirmed on mainnet.",
-     "zh": "主网已确认一笔 P2MR 的 XMSS 签名花费。",
+     "en": "and such a spend is confirmed on mainnet.",
+     "zh": "主网上已确认这样的花费。",
      "url": "https://blockbook.pearlresearch.ai/tx/1fc2168472af90dfbcd9cd6392b914c40150ce5eedaefa5d0bd60a02fbaa2b53",
      "label": {
       "en": "Mainnet transaction, block 56,313",
@@ -11310,8 +11310,8 @@
     "date": "2026-05-19",
     "basis": "deployment",
     "event": {
-     "en": "The first P2MR-to-P2MR spend with an XMSS signature was confirmed on mainnet in block 56,313; OP_CHECKXMSSSIG was in the node code from the initial implementation.",
-     "zh": "主网第 56,313 号区块确认第一笔 P2MR 到 P2MR 的 XMSS 签名花费；OP_CHECKXMSSSIG 从初始实现起就在节点代码里。"
+     "en": "First XMSS spend on mainnet.",
+     "zh": "主网首笔 XMSS 花费。"
     },
     "source_url": "https://blockbook.pearlresearch.ai/tx/1fc2168472af90dfbcd9cd6392b914c40150ce5eedaefa5d0bd60a02fbaa2b53",
     "grade": "primary"

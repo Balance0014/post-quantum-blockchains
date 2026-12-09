@@ -1010,6 +1010,32 @@ const srcName = (u) => {
     return lang === "en" && last && last.length <= 48 ? `${host(u)} · ${last}` : host(u);
   } catch (e) { return u; }
 };
+/* a source link with no label of its own gets a plain name from its address, never the bare site name, so two sources
+   on one site read differently (0.7.4 B12): a release, pull request, issue, commit or file on GitHub; a transaction or
+   block on an explorer; otherwise the site and the page */
+const srcAuto = (u) => {
+  const zh = lang === "zh";
+  try {
+    const x = new URL(u), seg = x.pathname.split("/").filter(Boolean).map(decodeURIComponent), h = host(u);
+    if (h === "github.com" && seg.length >= 4) {
+      const [own, rp, kind, id] = seg, rest = seg.slice(4), repo = zh ? `${own}/${rp}` : rp;
+      if (kind === "releases" && id === "tag" && rest[0]) return zh ? `${repo} 发布页 ${rest[0]}` : `${repo} release ${rest[0]}`;
+      if (kind === "pull") return zh ? `${repo} 拉取请求 #${id}` : `${repo} pull request #${id}`;
+      if (kind === "issues") return zh ? `${repo} 议题 #${id}` : `${repo} issue #${id}`;
+      if (kind === "discussions") return zh ? `${repo} 讨论 #${id}` : `${repo} discussion #${id}`;
+      if (kind === "commit") return zh ? `${repo} 提交 ${id.slice(0, 7)}` : `${repo} commit ${id.slice(0, 7)}`;
+      if ((kind === "blob" || kind === "tree") && rest.length) return zh ? `${repo} 代码 ${rest[rest.length - 1]}` : `${repo} code: ${rest[rest.length - 1]}`;
+    }
+    if (h === "github.com" && seg.length >= 2) return zh ? `${seg[0]}/${seg[1]} 代码库` : `${seg[1]} repository`;
+    const i = seg.findIndex((s) => /^(tx|transaction|txs|block|blocks)$/i.test(s));
+    if (i >= 0 && seg[i + 1]) {
+      const id = seg[i + 1].length > 14 ? seg[i + 1].slice(0, 10) + "…" : seg[i + 1];
+      return /^b/i.test(seg[i]) ? (zh ? `${h} 区块 ${id}` : `${h} block ${id}`) : (zh ? `${h} 交易 ${id}` : `${h} transaction ${id}`);
+    }
+    const last = seg.length ? seg[seg.length - 1].replace(/\.(html?|md|php|pdf)$/, "") : "";
+    return last && last.length <= 40 ? (zh ? `${h}/${last}` : `${h} · ${last}`) : h;
+  } catch (e) { return u; }
+};
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 function fmtDate(d) {
   if (!d) return L("undated");
@@ -2305,6 +2331,8 @@ function codeHTML(code) {
 /* a status that only repeats the type label ("Code" and "Merged", "Mainnet" and "Live") is not written again */
 const SAME_AS_TYPE = /^(code:(merged|released|public)|mainnet:(live|live on mainnet|released)|testnet:(testnet|live on testnet|running)|proposal:published|wallet:released)$/i;
 const TL_SHOW = 6; // timeline rows shown before "Show N earlier"
+/* in a timeline row the row already says what the source is: the link reads "Source", its full name on hover and read out */
+const srcRow = (u) => `<a href="${esc(u)}" target="_blank" rel="noopener" title="${esc(srcAuto(u))}" aria-label="${esc(L("source") + CO() + srcAuto(u))}">${esc(L("source"))} ↗</a>`;
 const srcLink = (u, label) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(label || host(u))} ↗</a>` : "";
 function tlItem(m) {
   /* two lines: type and what happened; then status and source. A milestone that does not count toward the stage is the
@@ -2313,8 +2341,8 @@ function tlItem(m) {
   const np = m.np ? ` title="${esc(L("np_tag") + CO() + DF.np)}"` : "";
   const st = m.status && !SAME_AS_TYPE.test(`${m.type}:${(m.status.en || m.status).trim()}`) ? m.status : null;
   /* with a status, the second line is "Status · source"; without one, the source link ends the first line */
-  const l2 = st ? [`${esc(L("status"))}${CO()}${esc(T(st))}`, m.url ? srcLink(m.url) : ""].filter(Boolean).join(" · ") : "";
-  const inl = !st && m.url ? `${SEP(T(m))}<span class="tl-src">${srcLink(m.url)}</span>` : "";
+  const l2 = st ? [`${esc(L("status"))}${CO()}${esc(T(st))}`, m.url ? srcRow(m.url) : ""].filter(Boolean).join(" · ") : "";
+  const inl = !st && m.url ? `${SEP(T(m))}<span class="tl-src">${srcRow(m.url)}</span>` : "";
   return `<li class="tl s${ts}${grade === "official" ? " off" : ""}${m.np ? " np" : ""}"${np}><span class="when${m.date ? "" : " nd"}">${esc(m.date ? fmtDate(m.date) : L("tl_nodate"))}</span><span class="pin" aria-hidden="true"></span>
     <div class="body"><div class="l1">${term(`<span class="ttag s${ts}">${esc(L("types")[m.type])}</span>`, DF.types[m.type], L("types")[m.type], "plain")}${m.np ? `<span class="nptag">${esc(L("np_tag"))}</span>` : ""}<span class="txt">${esc(T(m))}${grade === "official" ? `<sup class="dg" title="${esc(L("grades").official)}">†</sup><span class="sr">${esc(L("grades").official)}</span>` : ""}${inl}</span></div>
     ${l2 ? `<div class="l2">${l2}</div>` : ""}</div></li>`;

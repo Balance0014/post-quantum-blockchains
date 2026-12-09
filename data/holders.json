@@ -814,16 +814,16 @@
  },
  "pearl": {
   "today": {
-   "en": "The protocol already accepts a post-quantum address type (P2MR with XMSS spends), but the official wallet removed its partial support on 2026-10-26 and a full wallet is still in progress (issue #113): today it takes your own signing tools, and each key can sign only 32 times.",
-   "zh": "协议已经接受抗量子地址（P2MR 加 XMSS 花费），但官方钱包 2026-10-26 撤掉了部分支持，完整钱包还在做（议题 #113）：现在要自己用工具签名，每个密钥只能签 32 次。"
+   "en": "The official wallet does not support it yet (issue #113); a holder signs with their own tools.",
+   "zh": "官方钱包还不支持（议题 #113），持币人要自己用工具签名。"
   },
   "signal": {
    "en": "Watch for the full P2MR wallet tracked in issue #113.",
    "zh": "关注议题 #113 里完整的 P2MR 钱包。"
   },
   "action": {
-   "en": "Opting in today means moving coins to a P2MR address and signing XMSS spends with your own tools; the official wallet does not support it yet, and each key can sign only 32 times.",
-   "zh": "现在选用，要把币转进 P2MR 地址，并自己用工具签 XMSS 花费；官方钱包还不支持，每个密钥只能签 32 次。"
+   "en": "Opting in today means moving coins to a P2MR address and signing XMSS spends with your own tools.",
+   "zh": "现在选用，要把币转进 P2MR 地址，并自己用工具签 XMSS 花费。"
   }
  },
  "splendor-quantum": {
