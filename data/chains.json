@@ -10477,8 +10477,8 @@
       "zh": "bitway-1 今天仍在出块"
      },
      "reason": {
-      "en": "The only public node that answered (bitway.rpc.kjnodes.com) reports a latest block of 2026-08-16T09:39Z; the other nine RPC endpoints listed in the Cosmos chain registry did not answer on 2026-11-27. The chain may be halted, or that node may be stuck.",
-      "zh": "唯一响应的公共节点（bitway.rpc.kjnodes.com）显示最新区块为 2026-08-16T09:39Z；Cosmos chain registry 列出的其余 9 个 RPC 节点在 2026-11-27 均无响应。主网可能已停，也可能只是该节点卡住。"
+      "en": "The only public node that answered (bitway.rpc.kjnodes.com) shows no new block since August 2026; the other nine RPC endpoints listed in the Cosmos chain registry did not answer on 2026-11-27. The chain may be halted, or that node may be stuck.",
+      "zh": "唯一响应的公共节点（bitway.rpc.kjnodes.com）2026 年 8 月以来没有新区块；Cosmos chain registry 列出的其余 9 个 RPC 节点在 2026-11-27 均无响应。主网可能已停，也可能只是该节点卡住。"
      },
      "url": "https://github.com/cosmos/chain-registry/blob/master/bitway/chain.json"
     }

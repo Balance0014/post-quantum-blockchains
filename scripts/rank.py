@@ -75,10 +75,30 @@ def sync_ranks(market):
     print(f'chains.json: {n} rank(s) copied from market_cap.json')
 
 
+def daily_report(old, market, chains, loose):
+    """Markdown for the daily issue: tracked chains that entered or left the top N, and new coins nobody has classified."""
+    names = {c.get('coingecko_id'): c['name'] for c in chains['chains']}
+    before = {c['id'] for c in old.get('coins', [])}
+    now = {c['id']: c['rank'] for c in market['coins']}
+    came = sorted((now[i], names[i]) for i in names if i in now and old.get('coins') and i not in before)
+    went = sorted(names[i] for i in names if i in before and i not in now)
+    lines = []
+    if came or went or loose:
+        lines += ['', f"## Market-cap top {market['top']}", '']
+        lines += [f'- {name} entered the top {market["top"]} at #{r}.' for r, name in came]
+        lines += [f'- {name} left the top {market["top"]}.' for name in went]
+        lines += [f"- New coin to classify (add it to chains.json, or to not_listed with a reason): #{c['rank']} {c['name']} "
+                  f"({c['symbol']}, {c['id']}). Until then the market-cap list on the site stays as it was." for c in loose]
+    return '\n'.join(lines) + '\n' if lines else ''
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--sync', action='store_true')
+    ap.add_argument('--daily', metavar='REPORT',
+                    help='daily patrol: fetch and write the ranks only if every top-N coin is classified (otherwise keep the old '
+                         'list), and write the coins that entered or left the top N to REPORT for a person to check')
     args = ap.parse_args()
     out = ROOT / 'data/market_cap.json'
     old = json.loads(out.read_text(encoding='utf-8')) if out.exists() else {}
@@ -97,6 +117,13 @@ def main():
             'coins': [{'rank': c['market_cap_rank'], 'id': c['id'], 'symbol': c['symbol'].upper(), 'name': c['name']}
                       for c in sorted(rows, key=lambda c: c['market_cap_rank'] or 999)],
         }
+        if args.daily:
+            chains = json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))
+            new_loose = unclassified(market, chains)
+            Path(args.daily).write_text(daily_report(old, market, chains, new_loose), encoding='utf-8')
+            if new_loose:
+                print(f'{len(new_loose)} new top-{n} coin(s) to classify; the market-cap list stays as it was until a person adds them')
+                return 0
         out.write_text(json.dumps(market, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     if not args.check:
         sync_ranks(market)

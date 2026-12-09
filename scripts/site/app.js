@@ -7,7 +7,7 @@ const PRE = typeof document === "undefined";
 const OUT = {};
 /* the build prerenders every page; in the browser the same markup is kept (hydrated) instead of being built again,
    so the first paint stays and the main thread is free. A page without prerendered markup is rendered here. */
-const HYD = !PRE && !!document.querySelector("#app > *");
+let HYD = !PRE && !!document.querySelector("#app > *");
 let VIEW_NOW = "";
 const put = (id, html) => { if (HYD) return; let h = oneDateStyle(typeof html === "function" ? html() : html);
   if (id === "app" && VIEW_NOW in PG_SHARE && (VIEW_NOW !== "home" || D.page === "home")) h = h.includes("<!--pg-share-->") ? h.replace("<!--pg-share-->", pgShare(VIEW_NOW)) : h.replace("</h1>", `</h1>${pgShare(VIEW_NOW)}`); if (PRE) OUT[id] = h; else document.getElementById(id).innerHTML = h; };
@@ -102,16 +102,16 @@ const UI = {
     k_upgrading: "Classical signatures", k_native: "Native", k_early: "Native · testnet",
     rank: (r) => `#${r} by market cap`,
     more: "More", less: "Less",
-    blocks_ago: (m) => m < 1 ? "under 1 min old" : `${Math.round(m)} min old`,
-    blocks_short: (m) => m < 1 ? "Latest block · under 1 min ago" : `Latest block · ${Math.round(m)} min ago`,
+    blk_t: (t) => `block time ${t}`, checked_on: (d) => `checked on ${d}`,
+    blocks_short: (t) => `Latest block · ${t}`,
     no_block: "Endpoint did not respond", no_probe: "No public block endpoint", commits: (n) => `${n.toLocaleString("en-US")} commit${n === 1 ? "" : "s"} in 90 days`, no_repo: "No public node repo found",
-    threshold: (m) => `Counts as running while the newest block is under ${m} min old.`,
+    threshold: (m) => `Counted as running when, at the check, the newest block was under ${m} min old. With no check in the last 36 hours, no status is shown.`,
     queried: "queried",
-    st_ok: "Running", st_quiet: "Running · no commits in 90 days", st_stalled: "No recent blocks", st_unknown: "Check unavailable",
+    st_ok: "Running", st_quiet: "Running · no commits in 90 days", st_stalled: "No recent blocks", st_unknown: "Check unavailable", st_old: "Not checked in the last 36 hours",
     checked_tag: "Site check", np_tag: "No effect on the stage", tl_nodate: "date not found", tl_earlier: (n) => `Show ${n} earlier`, tl_nd_h: "No date found", tl_closed: "Closed without merge", tl_nothing: (d) => `Site check ${d}: nothing public.`, tl_latest: (d, t) => `Latest: ${d} · ${t}`, k_supply: "Supply", k_algo_note: "Signing details",
     /* a chain whose pre-upgrade keys use broken parameters never gets a bare "Yes" */
     today_lead: (s, tool) => s === 5 ? "Yes, by default." : s === 4 ? (tool ? "Yes, if you opt in." : "Possible on mainnet; no wallet support confirmed yet.") : s === 3 ? "Only on a testnet." : "No.",
-    net_view: "Check it on a block explorer", net_src: "Read from", xchk_ok: (h, a) => `Independent explorer: block #${h}, ${a} min old.`, xchk_no: "The independent explorer did not answer.", xchk_none: "Only this source shows an old block, and no independent explorer confirms it, so the network is marked “could not check”.",
+    net_view: "Check it on a block explorer", net_src: "Read from", xchk_ok: (h, t) => `Independent explorer: block #${h}, block time ${t}.`, xchk_no: "The independent explorer did not answer.", xchk_none: "Only this source shows an old block, and no independent explorer confirms it, so the network is marked “could not check”.",
     own_src: { project: "Read from the project's own node or explorer, not an independent one.", community: "Read from a community-run explorer." },
     e_src: "Sources", e_consensus: "Consensus", e_release: "Latest release", e_code: "Code activity", e_reviewed: "Data checked", checked_each: (r, n, m, x, e) => `Each part of this page has its own check date.\nSources and claims, by a person: ${r}\nNetwork and code data: ${n}\nMarket-cap rank: ${m}${x ? `\nPosts on X, originals opened: ${x}` : ""}${e ? `\nSupply and fees: ${e}` : ""}`,
     archived: (k) => `${k} (archived copy)`, pre: " (pre-release)", tag_only: " (tag only)", also: "Also", also_n: (r, n) => ` (${r}: ${n.toLocaleString("en-US")})`,
@@ -282,7 +282,7 @@ const UI = {
     empty_h: "No chains match these filters.", empty_p: "Remove a filter or try a different search.",
     nf_q: (q) => `No chain matches “${q}”.`, nf_hint: "Try the English name or the ticker (such as BTC or ETH).",
     keys_h: "Legend",
-    fig_src: "Source", fig_checked: (d) => `last checked ${d}`, crd_chk: (d) => `data checked ${d}`, fig_dl: "Download data (CSV)", mcap_src: (d) => `CoinGecko market cap, ${d}`,
+    fig_src: "Source", fig_checked: (d) => `last checked ${d}`, crd_chk: (d) => `data checked ${d}`, fig_dl: "Download data (CSV)", mcap_src: (d) => `CoinGecko market cap, ${d}`, mcap_same: "CoinGecko market cap, read in the same check",
     cum_title: "Post-quantum mainnet launches over time",
     cum_note: (n, k, y) => `${k} of the ${n} dated chains arrived in ${y}.`,
     cum_total: "chains", nd_note: (n) => `Not shown: no source for the start date (${n}).`,
@@ -397,15 +397,15 @@ const UI = {
     k_upgrading: "传统签名", k_native: "原生", k_early: "原生 · 测试网",
     rank: (r) => `市值第 ${r}`,
     more: "展开", less: "收起",
-    blocks_ago: (m) => m < 1 ? "不到 1 分钟前" : `${Math.round(m)} 分钟前`,
-    blocks_short: (m) => m < 1 ? "最新区块 · 不到 1 分钟前" : `最新区块 · ${Math.round(m)} 分钟前`,
+    blk_t: (t) => `区块时间 ${t}`, checked_on: (d) => `查询于 ${d}`,
+    blocks_short: (t) => `最新区块 · ${t}`,
     no_block: "接口没有响应", no_probe: "没有公开的出块接口", commits: (n) => `90 天内 ${n.toLocaleString("en-US")} 次提交`, no_repo: "未找到公开的节点代码库",
-    threshold: (m) => `最新区块在 ${m} 分钟以内，算正常出块。`,
+    threshold: (m) => `查询时最新区块在 ${m} 分钟以内，算正常出块。36 小时内没有查询，就不显示状态。`,
     queried: "查询时间",
-    st_ok: "运行中", st_quiet: "运行中 · 代码 90 天无提交", st_stalled: "近期无新区块", st_unknown: "暂时无法检查",
+    st_ok: "运行中", st_quiet: "运行中 · 代码 90 天无提交", st_stalled: "近期无新区块", st_unknown: "暂时无法检查", st_old: "超过 36 小时未查询",
     checked_tag: "本站核查", np_tag: "不影响阶段", tl_nodate: "未找到日期", tl_earlier: (n) => `显示更早的 ${n} 条`, tl_nd_h: "未找到日期", tl_closed: "未合并即关闭", tl_nothing: (d) => `本站核查 ${d}：没有公开进展。`, tl_latest: (d, t) => `最近：${d} · ${t}`, k_supply: "供应说明", k_algo_note: "签名细节",
     today_lead: (s, tool) => s === 5 ? "能，默认就是。" : s === 4 ? (tool ? "能，需要自己选用。" : "主网上可行，还没核实到钱包支持。") : s === 3 ? "只在测试网上。" : "不能。",
-    net_view: "去区块浏览器核对", net_src: "读取自", xchk_ok: (h, a) => `独立区块浏览器：第 ${h} 号区块，${a} 分钟前。`, xchk_no: "独立区块浏览器没有响应。", xchk_none: "只有这一个来源显示区块过旧，没有独立的区块浏览器可以印证，所以网络状态记为「暂时无法检查」。",
+    net_view: "去区块浏览器核对", net_src: "读取自", xchk_ok: (h, t) => `独立区块浏览器：第 ${h} 号区块，区块时间 ${t}。`, xchk_no: "独立区块浏览器没有响应。", xchk_none: "只有这一个来源显示区块过旧，没有独立的区块浏览器可以印证，所以网络状态记为「暂时无法检查」。",
     own_src: { project: "数据来自项目自己的节点或浏览器，不是独立来源。", community: "数据来自社区运营的区块浏览器。" },
     e_src: "出处", e_consensus: "共识机制", e_release: "最新版本", e_code: "代码活跃度", e_reviewed: "数据核对", checked_each: (r, n, m, x, e) => `本页各部分各有核对日期。\n出处和说法（人工）：${r}\n网络和代码数据：${n}\n市值排名：${m}${x ? `\nX 帖子（打开原帖）：${x}` : ""}${e ? `\n供应和手续费：${e}` : ""}`,
     archived: (k) => `${k}（存档）`, pre: "（预发布）", tag_only: "（仅有标签，未发正式版本）", also: "另看", also_n: (r, n) => `（${r}：${n.toLocaleString("en-US")} 次）`,
@@ -575,7 +575,7 @@ const UI = {
     empty_h: "没有符合这些条件的链。", empty_p: "去掉一个筛选条件，或换个搜索词试试。",
     nf_q: (q) => `没有找到「${q}」。`, nf_hint: "试试英文名、代号（如 BTC、ETH），或中文名的拼音（如狗狗币打 gougoubi 或 ggb）。",
     keys_h: "图例",
-    fig_src: "出处", fig_checked: (d) => `最近核对 ${d}`, crd_chk: (d) => `数据核对 ${d}`, fig_dl: "下载数据（CSV）", mcap_src: (d) => `CoinGecko 市值，${d}`,
+    fig_src: "出处", fig_checked: (d) => `最近核对 ${d}`, crd_chk: (d) => `数据核对 ${d}`, fig_dl: "下载数据（CSV）", mcap_src: (d) => `CoinGecko 市值，${d}`, mcap_same: "CoinGecko 市值，同一次查询读取",
     cum_title: "抗量子主网上线时间线",
     cum_note: (n, k, y) => `有日期的 ${n} 条中，${k} 条是 ${y} 年上线的。`,
     cum_total: "条", nd_note: (n) => `未显示：日期暂无出处（${n}）。`,
@@ -774,6 +774,7 @@ const DEFS = {
     st_quiet: "The newest block is recent, but the main public repository had no commits in the last 90 days.",
     st_stalled: "The chain's endpoint and an independent explorer both show a newest block older than the limit: 10 minutes, or six target block times for chains whose target block time is over 100 seconds.",
     st_unknown: "The block endpoint did not answer, the chain has no public endpoint, or the endpoint shows an old block and no independent explorer confirms it. We record that instead of guessing.",
+    st_old: "The last check of this chain is more than 36 hours old, so no status is shown: only the day it was checked and the time of the block it read. Every chain follows the same rule.",
     chips: {
       fips204: "ML-DSA as published in NIST FIPS 204 (August 2024).",
       fips205: "SLH-DSA as published in NIST FIPS 205 (August 2024).",
@@ -875,6 +876,7 @@ const DEFS = {
     st_quiet: "最新区块在时限以内，但主代码库最近 90 天没有提交。",
     st_stalled: "链自己的接口和一个独立的区块浏览器都显示最新区块已超出时限：一般为 10 分钟；目标出块间隔超过 100 秒的链，时限为 6 倍目标出块间隔。",
     st_unknown: "出块接口没有响应，或这条链没有公开接口，或接口显示的区块过旧、又没有独立的区块浏览器可以印证。我们如实记录，不做推测。",
+    st_old: "这条链最近一次查询已超过 36 小时，所以不显示状态，只写查询日和当时读到的区块时间。所有链同一规则。",
     chips: {
       fips204: "ML-DSA，即 NIST 于 2024 年 8 月发布的 FIPS 204 标准。",
       fips205: "SLH-DSA，即 NIST 于 2024 年 8 月发布的 FIPS 205 标准。",
@@ -1113,7 +1115,15 @@ function chrome(view) {
 /* ---------- home ---------- */
 const CATS = ["needs_upgrade", "native", "pre_mainnet"];
 const CAT_ORDER = { needs_upgrade: 0, native: 1, pre_mainnet: 2 };
-const NETS = ["ok", "quiet", "stalled", "unknown"];
+const NETS = ["ok", "quiet", "stalled", "unknown", "old"];
+/* 0.7.4 (12-09): a status is only as good as its check. Once a chain's last check is more than 36 hours old, it shows no
+   status ("Running" or otherwise), only the day it was checked; counted from now, in the browser and when prerendering */
+const NET_MAX_H = 36;
+const blkT = (t) => t ? t.slice(0, 16).replace("T", " ") + " UTC" : "";
+for (const c of D.chains || []) if (c.net && c.net.q && Date.now() - Date.parse(c.net.q) > NET_MAX_H * 36e5) c.net.status = "old";
+/* the prerendered markup was drawn with the build's clock: when the visitor's clock puts the check on the other side of 36
+   hours (the site was not rebuilt since), draw the page again instead of keeping a status that no longer holds */
+if (HYD && document.querySelector("#app .sdot") && D.chains.some((c) => c.net && c.net.status === "old") !== !!document.querySelector("#app .sdot.old")) HYD = false;
 const FAMS = ["mldsa", "falcon", "slhdsa", "hash", "other", "none"];
 const STATUSES = ["std", "sel", "var", "hash", "nonstd", "custom", "none"];
 const SCHEME = { mldsa: "ML-DSA", falcon: "Falcon", slhdsa: "SLH-DSA", xmss: "XMSS", wots: "WOTS+" };
@@ -1286,7 +1296,7 @@ const dagger = (g, tip) => g === "official" ? `<span class="dg" role="img" aria-
 /* background: a small status dot beside the name; its tooltip says what it counts */
 function dotHTML(c) {
   const n = c.net, b = n.block, code = n.code;
-  const parts = [L("st_" + n.status), b.ok ? L("blocks_short")(b.age) : (b.url ? L("no_block") : L("no_probe"))];
+  const parts = [L("st_" + n.status), b.ok ? L("blocks_short")(blkT(b.t)) : (b.url ? L("no_block") : L("no_probe")), L("checked_on")((n.q || "").slice(0, 10))];
   if (code && code.c90 != null) parts.push(L("commits2")(code.c90));
   return `<span class="sdot ${n.status}" tabindex="0" role="img" aria-label="${esc(parts.join(" · "))}" data-tip="${esc(parts.join(" · ") + " — " + DF.bg_dot)}"></span>`;
 }
@@ -1965,7 +1975,7 @@ function entryHTML(top) {
      network is producing blocks carries the live dot */
   const nat = `<p class="en-ord">${esc(L("nat_ord"))}</p><ul class="en-l nat-l chips">${(H.native_act || []).map((c) => {
     const nm = c[lang] || c.en, line = actLine(c.date, c.kind);
-    return `<li><a class="nat-a" href="${chainURL(c.id)}">${chainIcon(D.chains.find((x) => x.id === c.id) || { id: c.id, name: c.en }, 16)}<span class="nat-t"><span class="nat-n"><b>${esc(nm)}</b>${c.live ? `<span class="sdot ok" role="img" aria-label="${esc(L("nat_live"))}" data-tip="${esc(L("nat_live"))}"></span>` : ""}</span><span class="nat-w" data-ago="${c.date}" data-k="${c.kind}">${esc(line)}</span></span></a></li>`; }).join("")}</ul>`;
+    return `<li><a class="nat-a" href="${chainURL(c.id)}">${chainIcon(D.chains.find((x) => x.id === c.id) || { id: c.id, name: c.en }, 16)}<span class="nat-t"><span class="nat-n"><b>${esc(nm)}</b>${((x) => x && x.net ? ["ok", "quiet"].includes(x.net.status) : c.live)(D.chains.find((x) => x.id === c.id)) ? `<span class="sdot ok" role="img" aria-label="${esc(L("nat_live"))}" data-tip="${esc(L("nat_live"))}"></span>` : ""}</span><span class="nat-w" data-ago="${c.date}" data-k="${c.kind}">${esc(line)}</span></span></a></li>`; }).join("")}</ul>`;
   /* F2: the line "Bitcoin, Ethereum and Solana: none on mainnet yet" is gone: their pills above already say it (rule C) */
   const card = (cls, h, num, line, body, cat, go) => `<div class="card entry ${cls}"><h2 class="en-h">${esc(h)}</h2><p class="en-n"><b>${num}</b><span>${line}</span></p>${body}<button type="button" class="link-btn en-go" data-cat="${cat}">${esc(go)} <span aria-hidden="true">→</span></button></div>`;
   const upLine = `${esc(L("en_up_p")(usable(top), top.length))}${term("?", L("en_up_all")(usable(cat), cat.length), L("en_up_h"), "i")}`;
@@ -2270,12 +2280,12 @@ function renderHome() {
 const netLink = (r) => r.view ? `<a href="${esc(r.view)}" target="_blank" rel="noopener" title="${esc(host(r.view))}">${esc(L("net_view"))} ↗</a>` : `<span class="note-small">${esc(L("net_src"))}${CO()}${esc(host(r.url))}</span>`;
 function xchkHTML(c) {
   const x = c.net.check;
-  if (x) return `<br><span class="note-small">${((t) => esc(t) + SEP(t))(x.ok ? L("xchk_ok")(x.h.toLocaleString("en-US"), x.age) : L("xchk_no"))}${netLink(x)}</span>`;
+  if (x) return `<br><span class="note-small">${((t) => esc(t) + SEP(t))(x.ok ? L("xchk_ok")(x.h.toLocaleString("en-US"), blkT(x.t)) : L("xchk_no"))}${netLink(x)}</span>`;
   return c.net.status === "unknown" && c.net.block.ok ? `<br><span class="note-small">${esc(L("xchk_none"))}</span>` : "";
 }
 function blockHTML(c) {
   const b = c.net.block;
-  if (b.ok) return `${esc(L("blk_l"))} <span class="mono">#${b.h.toLocaleString("en-US")}</span> · ${esc(L("blocks_ago")(b.age))}${info(`${b.t.replace("T", " ").replace("Z", " UTC")}\n${L("threshold")(c.net.threshold)}`, L("d_net"))}<br>${netLink(b)}${c.net.own ? `<br><span class="note-small">${esc(L("own_src")[c.net.own])}</span>` : ""}${xchkHTML(c)}`;
+  if (b.ok) return `${esc(L("blk_l"))} <span class="mono">#${b.h.toLocaleString("en-US")}</span> · ${esc(L("blk_t")((b.t || "").slice(0, 10) === (c.net.q || "").slice(0, 10) ? blkT(b.t).slice(11) : blkT(b.t)))}${" · " + esc(L("checked_on")((c.net.q || b.q || "").slice(0, 10)))}${info(L("threshold")(c.net.threshold), L("d_net"))}<br>${netLink(b)}${c.net.own ? `<br><span class="note-small">${esc(L("own_src")[c.net.own])}</span>` : ""}${xchkHTML(c)}`;
   if (!b.url) return `${esc(L("no_probe"))}${c.net.reason ? `<br><span class="note-small">${esc(T(c.net.reason))}</span>` : ""}`;
   return `${esc(L("no_block"))}<span class="note-small">${b.q ? PAR(L("queried") + " " + esc(b.q.slice(0, 16).replace("T", " ")) + " UTC") : ""}</span><br>${netLink(b)}`;
 }
@@ -2393,7 +2403,7 @@ function renderChain() {
   const bg = `<div class="card dcard kvgrid">
     ${kv(L("d_net"), `<span class="dot ${b.status}" style="margin-right:7px"></span>${statusTerm(b.status)}<br>${blockHTML(c)}`, DF.th_net)}
     ${b.code ? kv(L("e_code"), codeHTML(b.code)) : ""}
-    ${kv(L("k_mcap"), c.rank ? esc(L("rank")(c.rank)) + `<br><span class="note-small">${esc(L("mcap_src")(fmtDate(D.mcap_date)))}</span>` : "", DF.bg_rank)}
+    ${kv(L("k_mcap"), c.rank ? esc(L("rank")(c.rank)) + `<br><span class="note-small">${esc((D.mcap_date || "").slice(0, 10) === (c.net.q || "").slice(0, 10) ? L("mcap_same") : L("mcap_src")(fmtDate(D.mcap_date)))}</span>` : "", DF.bg_rank)}
     ${c.econ ? (c.econ.cons.v === "unverified" ? "" : kv(L("cons_label"), `<b>${esc(evLab("consensus", c.econ.cons.v))}</b>${consName(c) ? ` · ${esc(consName(c))}` : ""}${eSrc(c.econ.cons)}`, evDef("consensus", c.econ.cons.v)))
       + (c.econ.issue.v === "unverified" ? "" : kv(L("issue_label"), `<b>${esc(evLab("issuance", c.econ.issue.v))}</b>${eSrc(c.econ.issue)}`, evDef("issuance", c.econ.issue.v)))
       + (c.econ.burn.v === "unverified" ? "" : kv(L("burn_label"), `${esc(evLab("burn", c.econ.burn.v))}${eSrc(c.econ.burn)}`, evDef("burn", c.econ.burn.v)))
@@ -2929,7 +2939,7 @@ function howHTML() {
     <p>${esc(M.cite_meta)}${SEP(M.cite_meta)}<a href="${blob("CITATION.cff")}" target="_blank" rel="noopener" class="mono">CITATION.cff</a> · <a href="${blob("CHANGELOG.md")}" target="_blank" rel="noopener" class="mono">CHANGELOG.md</a></p>`;
   /* O2: consensus and issuance are filters too (rule L), so they are explained here with the rest */
   const groups = ["netw", "ss", "cov", "mig", "audit", "cons", "issue"].map((k) => F[k].vals.map((v, i) => `<tr><td>${i ? "" : esc(L(LAB[k]))}</td><td>${esc(F[k].lab(v))}</td><td>${esc(F[k].def(v))}</td></tr>`).join("")).join("");
-  const net = ["ok", "quiet", "stalled", "unknown"].map((s) => `<tr><td><span class="dot ${s}" style="margin-right:7px"></span>${esc(L("st_" + s))}</td><td>${esc(DF["st_" + s])}</td></tr>`).join("");
+  const net = NETS.map((s) => `<tr><td><span class="dot ${s}" style="margin-right:7px"></span>${esc(L("st_" + s))}</td><td>${esc(DF["st_" + s])}</td></tr>`).join("");
   const algo = Object.keys(D.chips).map((k) => `<tr><td><span class="chip ${D.chips[k].tone}">${esc(T(D.chips[k]))}</span></td><td>${esc(DF.chips[k])}</td></tr>`).join("")
     + `<tr id="hybrid"><td><span class="chip">${esc(L("hybrid"))}</span></td><td>${esc(DF.hybrid)}</td></tr>`;
   const grades = `<div class="grades">${M.grades.map(([h, g], i) => `<div class="card"><span class="grade ${g} grade-ic" aria-hidden="true">${["●", "◐", "○"][i]}</span><b>${esc(h)}</b><p>${esc(DF.grades[g])}</p></div>`).join("")}</div>`;

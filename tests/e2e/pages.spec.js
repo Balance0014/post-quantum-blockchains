@@ -78,6 +78,27 @@ test.describe('Chain pages', () => {
     }
   });
 
+  // 0.7.4 (12-09): the network row gives the block's own time (UTC) and the day it was checked, never "N min ago";
+  // a check more than 36 hours old shows no status at all ("Running" included), on every chain page alike
+  test('Network status: block time and check day, and no status once the check is 36 hours old', async ({ page, u, request }) => {
+    const net = await (await request.get('data/network.json')).json();
+    const b = net.chains.bitcoin.block, q = Date.parse(b.queried_at_utc || net.checked_at_utc);
+    const fact = page.locator('.facts > div', { has: page.locator('dt', { hasText: /^(Network|网络)$/ }) }).locator('dd');
+    for (const [hours, old] of [[1, false], [37, true]]) {
+      await page.clock.setFixedTime(new Date(q + hours * 36e5));
+      await page.goto(u('chains/bitcoin/'));
+      // the prerendered page is drawn again in the browser, with the visitor's clock
+      if (old) await expect(fact, `${hours} h after the check`).toHaveText(/^\s*(Not checked in the last 36 hours|超过 36 小时未查询)\s*$/);
+      else await expect(fact, `${hours} h after the check`).toHaveText(/^\s*(Running|运行中|No recent blocks|近期无新区块|Check unavailable|暂时无法检查)/);
+      const body = await page.locator('main').innerText();
+      expect(body, 'no "minutes ago" for a block').not.toMatch(/\d+ min (old|ago)|\d+ 分钟前/);
+      expect(body).toContain(b.time_utc.slice(11, 16) + ' UTC');
+      const d = (b.queried_at_utc || net.checked_at_utc).slice(0, 10), [y, m, dd] = d.split('-');
+      const en = `${+dd} ${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[m - 1]} ${y}`; // rule H: English pages write "2 Dec 2026"
+      expect(body).toMatch(new RegExp(`checked on ${en}|查询于 ${d}`));
+    }
+  });
+
   for (const id of ['bitcoin', 'algorand', 'raqcoin']) {
     test(`${id}: contents links land on each section`, async ({ page, u }) => {
       await page.goto(u(`chains/${id}/`));

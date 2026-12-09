@@ -4,7 +4,7 @@ name: Scheduled run alert
 # Add a workflow's name to the list below to watch it too.
 on:
   workflow_run:
-    workflows: ['Weekly patrol', 'Live site check']
+    workflows: ['Daily patrol', 'Live site check', 'Website']
     types: [completed]
 permissions:
   issues: write

@@ -133,7 +133,7 @@ def main():
              'original and adds it to data/authority-timeline.json.', '']
     lines += [f'- {name}: {s}' for name, s in status.items()] + ['']
     lines += [f'- {c.get("date") or "no date"} · {c["agency"]} · [{c["title"]}]({c["url"]}) ({c["source"]})' for c in new] or ['No new documents this week.']
-    if args.report:
+    if args.report and new:  # only new candidates go into the daily issue; source status is in the run log
         with open(args.report, 'a', encoding='utf-8') as f:
             f.write('\n' + '\n'.join(lines) + '\n')
     print('\n'.join(lines))

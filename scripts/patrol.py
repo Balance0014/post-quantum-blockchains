@@ -263,13 +263,24 @@ def count_commits(repo, since):
     return people, bots
 
 
+UNSTABLE = re.compile(r'(?i)(^|[^a-z])(pre|alpha|beta|rc)([^a-z]|\d|$)')
+
+
 def code_activity(repo, since):
     out = {'repo': repo}
-    rels, _ = gh(f'repos/{repo}/releases?per_page=10')
-    rels = [r for r in rels if not r.get('draft')]
+    # the latest release is the one GitHub marks "Latest" (12-09: the newest by date picked BNB's pre-alpha and an old Bitcoin
+    # maintenance line); a name with pre / alpha / beta / rc never counts, then the newest stable release by date stands in
+    rels, _ = gh(f'repos/{repo}/releases?per_page=20')
+    rels = [r for r in rels if not r.get('draft') and not r.get('prerelease') and not UNSTABLE.search(f"{r.get('tag_name') or ''} {r.get('name') or ''}")]
+    try:
+        lat, _ = gh(f'repos/{repo}/releases/latest')
+    except Exception:
+        lat = None
+    if lat and lat.get('tag_name') and not UNSTABLE.search(f"{lat.get('tag_name') or ''} {lat.get('name') or ''}"):
+        rels = [lat]
     if rels:
-        r = max(rels, key=lambda r: r.get('published_at') or r.get('created_at') or '')
-        out.update(release=r['tag_name'], release_date=(r.get('published_at') or r['created_at'])[:10], prerelease=bool(r.get('prerelease')))
+        r = rels[0] if len(rels) == 1 else max(rels, key=lambda r: r.get('published_at') or r.get('created_at') or '')
+        out.update(release=r['tag_name'], release_date=(r.get('published_at') or r['created_at'])[:10], prerelease=False)
     else:
         tags, _ = gh(f'repos/{repo}/tags?per_page=1')
         if tags:
@@ -373,7 +384,9 @@ def main():
     ap.add_argument('--only', help='comma-separated chain ids')
     ap.add_argument('--no-code', action='store_true', help='skip GitHub calls')
     ap.add_argument('--dry-run', action='store_true', help='print, write nothing')
-    ap.add_argument('--report', help='also write a Markdown summary for the pull request to this path')
+    ap.add_argument('--report', help='also write a Markdown summary (the daily issue for a person) to this path')
+    ap.add_argument('--no-changes-file', action='store_true',
+                    help='do not write data/changes/<day>.json: the daily run lists changes in its issue for a person to check')
     args = ap.parse_args()
     TOKEN = gh_token()
     chains = json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']
@@ -448,7 +461,7 @@ def main():
         print(json.dumps(items, ensure_ascii=False, indent=1))
         return
     out_path.write_text(json.dumps(result, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    if items:
+    if items and not args.no_changes_file:
         prev = old['checked_at_utc'][:10]
         issue = {'date': today, 'range': {'from': prev, 'to': today}, 'source': 'patrol', 'items': items}
         (ROOT / 'data/changes').mkdir(exist_ok=True)
@@ -465,7 +478,8 @@ def main():
 def report(chains, result, items, failures):
     """Pull-request text: what changed, which chains are not running normally, and what a person must decide."""
     names = {c['id']: c['name'] for c in chains}
-    lines = [f"Patrol run {result['checked_at_utc']}. Commit window starts {result['window_start']}.", '']
+    lines = [f"Patrol run {result['checked_at_utc']}. Commit window starts {result['window_start']}. "
+             "Blocks, releases and commit counts are already on the site; the items below are for a person to check.", '']
     lines += ['## Changes since the last patrol', '']
     lines += [f"- {it['en']}" + (f" ([source]({it['url']}))" if it.get('url') else '') for it in items] or ['- None.']
     odd = [(cid, e) for cid, e in result['chains'].items() if e['status'] != 'ok']
@@ -484,8 +498,8 @@ def report(chains, result, items, failures):
     if not odd:
         lines.append('- None.')
     lines += ['', f'{failures} lookup(s) failed.' if failures else 'Every lookup answered.', '',
-              'Stages are not changed by the patrol. Before merging, check each change against its source and, '
-              'if a stage should move, edit data/chains.json with a primary-source milestone.']
+              'Stages are never changed by the patrol. Check each change against its source and, if the timeline or a stage '
+              'should change, edit data/chains.json with a primary-source milestone in a pull request.']
     return '\n'.join(lines) + '\n'
 
 
