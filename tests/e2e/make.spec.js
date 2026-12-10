@@ -51,6 +51,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
         // ends in "·" with its count on the next line; a figure is not printed again in the line under it
         for (const s of P.shown.filter((t) => t.startsWith('src:'))) if (/^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(s.slice(4).trim())) out.push(`${JSON.stringify(j)}: source is a bare domain: ${s.slice(4)}`);
         if (P.shown.includes('up-mark') && !P.shown.includes('up-key')) out.push(`${JSON.stringify(j)}: ▲ without its key`);
+        for (const s of P.shown.filter((t) => t.startsWith('addr:'))) if (s.includes('/make/')) out.push(`${JSON.stringify(j)}: the image links to the maker: ${s.slice(5)}`);
         for (const s of P.shown.filter((t) => t.startsWith('tab:'))) if (/(^\s*·|·\s*$)/.test(s.slice(4))) out.push(`${JSON.stringify(j)}: row label split at "·": ${s.slice(4)}`);
         const big = (P.shown.find((t) => t.startsWith('big:')) || '').slice(4), wt = (P.shown.find((t) => t.startsWith('what:')) || '').slice(5);
         if (big && String(j.n || '').startsWith('expo-') && wt.includes(big)) out.push(`${JSON.stringify(j)}: the figure ${big} is printed again under it`);
@@ -119,6 +120,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
         if (n > cap) out.push(`${q}: ${n} > ${cap}: ${text}`);
         if (/[「」『』【】→#]|——|……/.test(text)) out.push(`${q}: banned punctuation: ${text}`);
         if (/[?？][:：]/.test(text)) out.push(`${q}: "?:" in ${text}`);
+        if (/\/make\//.test(land) || /\/make\//.test(text)) out.push(`${q}: sends the viewer to the maker, not the answer: ${land}`);
       }
       return out;
     });
@@ -198,6 +200,20 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
       return { tag, x, t, after: window.PQCards.shown.includes('new:bitcoin') }; });
     expect(r.tag).toContain('class="newb"');
     expect([r.x, r.t, r.after]).toEqual([true, true, false]);
+  });
+
+  test('A picked overview links to its own result, /view/?c=, on one line; that page shows exactly those chains (专页 12-10)', async ({ page, u, lang }) => {
+    await page.goto(u('make/?k=overview&s=pick&c=btc,eth,sol,qrl,ada'));
+    await drawn(page);
+    for (const z of ['x', 'tg']) {
+      const r = await page.evaluate(async (z) => { await window.PQCards.draw({ kind: 'overview', size: z, scope: 'pick', group: 'stage', ids: ['bitcoin', 'ethereum', 'solana', 'qrl', 'cardano'], addr: window.PQMK.text('k=overview&s=pick&c=bitcoin,ethereum,solana,qrl,cardano').land.replace(/^https?:\/\//, '') });
+        return window.PQCards.shown.filter((s) => s.startsWith('addr')); }, z);
+      expect(r).toContain('addr-lines:1');
+      expect(r.find((s) => s.startsWith('addr:'))).toMatch(/\/view\/\?c=btc,eth,sol,qrl,ada$/);
+    }
+    await page.goto(u('view/?c=btc,eth,sol,qrl,ada'));
+    await expect(page.locator('h1')).toContainText(lang === 'zh' ? '比特币' : 'Bitcoin');
+    await expect(page.locator('h1')).toContainText('QRL');
   });
 
   test('Lines break only between Chinese words and never between a number and its unit (专页 12-10)', async ({ page, u }) => {

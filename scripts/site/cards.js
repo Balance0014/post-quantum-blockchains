@@ -26,7 +26,7 @@
   const W = {
     en: {
       new_b: "Newly listed", brand: "POST-QUANTUM BLOCKCHAINS", checked: (d) => `Checked ${d}`, ver: (v) => `data v${v}`, by: (n) => `made by ${n}`, lic: "CC BY 4.0",
-      src: "Source: Post-Quantum Blockchains", fix: "Missing or misplaced?", order: "Inside a row: by market cap", src_l: "Source: ",
+      src: "Source: Post-Quantum Blockchains", fix: "Missing or misplaced?", order: "Inside a row: by market cap", src_l: "Source: ", basis_l: "Basis: ",
       s01: "Stage", s02: "Can holders use it today?", s03: "Signature scheme and standard", s04: "Still exposed", s05: "Next to watch", s06: "Government timeline",
       none_row: "none", more: (n) => `+${n} more`, n_ch: (n) => `${n} chain${n === 1 ? "" : "s"}`,
       hook_low: (n) => `What would move ${n} up a stage?`, hook_4: "Who can switch today, and how?", hook_5: "See where its evidence stops, line by line",
@@ -38,7 +38,7 @@
       grp: { fam: "By signature family; a chain with two families is in both rows", use: "By whether holders can use it today", cat: "By built post-quantum or upgrading" },
       use_rows: { yes: "Usable today", no: "Not yet" },
       hook_list: (n) => `Your coin not here? All ${n} chains, each stage with its source`,
-      cmp_hook: "What each chain still needs, with a source for every cell",
+      cmp_hook: "What each chain still needs, side by side",
       c_next_s: "Next stage",
       exp_s: { all: "All mainnet accounts", unswitched: "Accounts not yet switched", native: "None: post-quantum from the start" },
       use_s: { 5: "Yes, default", opt: "Yes, opt-in", wal: "Possible", nowal: "Possible", note: "No wallet support confirmed yet", 3: "Testnet only", no: "No" },
@@ -53,7 +53,7 @@
     },
     zh: {
       new_b: "新收录", brand: "抗量子区块链进度表", checked: (d) => `核对于 ${d}`, ver: (v) => `数据版本 v${v}`, by: (n) => `制图 ${n}`, lic: "CC BY 4.0",
-      src: "数据来源：抗量子区块链进度表", fix: "漏了或放错了？", order: "同一行内按市值排序", src_l: "出处：",
+      src: "数据来源：抗量子区块链进度表", fix: "漏了或放错了？", order: "同一行内按市值排序", src_l: "出处：", basis_l: "依据：",
       s01: "阶段", s02: "持币人今天能用吗？", s03: "签名方案和标准", s04: "还暴露什么", s05: "下一步看什么", s06: "政府时间表",
       none_row: "暂无", more: (n) => `还有 ${n} 条`, n_ch: (n) => `${n} 条`,
       hook_low: (n) => `${n} 要怎样才能升一个阶段？`, hook_4: "今天谁能换、怎么换？", hook_5: "证据到哪一步为止，逐条看",
@@ -65,7 +65,7 @@
       grp: { fam: "按签名家族分；用两个家族的链两行都有", use: "按持币人今天能不能用分", cat: "按原生抗量子还是升级中分" },
       use_rows: { yes: "今天能用", no: "还不能" },
       hook_list: (n) => `你的币不在图上？${n} 条链，每个阶段都有出处`,
-      cmp_hook: "每条链还差什么，每一格都有出处",
+      cmp_hook: "每条链还差什么，并排对比",
       c_next_s: "下一阶段",
       exp_s: { all: "主网所有账户", unswitched: "还没换密钥的账户", native: "无：创世起就用抗量子签名" },
       use_s: { 5: "能，默认", opt: "能，可选", wal: "可行", nowal: "可行", note: "还没核实到钱包支持", 3: "仅测试网", no: "不能" },
@@ -90,7 +90,9 @@
   const canUse = (c) => c.stage >= 4;
   /* the facts come from app.js (FACT), the same lines the comparison page and the chain page show */
   const lead = FACT.lead, scheme = FACT.scheme, nextStep = FACT.next, deadline = FACT.deadline, hold = FACT.hold;
-  const exposed = (c) => { const e = FACT.exposed(c); return { big: e.big, text: e.text, src: e.srcL || "" }; };
+  /* "Source:" only for a named publisher; an exposure that follows from the stage gives its basis (专页 12-10) */
+  const exposed = (c) => { const e = FACT.exposed(c); return { big: e.big, text: e.text, src: e.basis ? w("basis_l") + e.srcL : e.srcL || "" }; };
+  const srcLine = (s) => s.startsWith(w("basis_l")) ? s : w("src_l") + srcOf(s);
   /* short forms written for the comparison image (专页 12-10: every row on every size): the scheme's status and names (never
      "in use" below stage 4), the published figure or the stage rule's own words, the next stage, and the answer to "can
      holders use it today" with its caveat apart */
@@ -328,10 +330,15 @@
       x.fillStyle = C.ink2; const lhF = Math.round(Math.max(small, FLOOR) * 1.4);
       if (one) { x.fillText(fa2, pad + fw, y); if ("letterSpacing" in x) x.letterSpacing = "0px"; } else { const [f1, f2] = split(fa2); if (f2) { x.fillText(f2, pad, y); y -= lhF; } x.fillText(f1, pad, y); y -= lhF; }
       fnt(x, 500, small, SANS); x.fillStyle = C.ink3; x.fillText(f, pad, y); y -= Math.round(Math.max(small, FLOOR) * 1.45); }
-    fnt(x, 500, fa, MONO); x.fillStyle = C.ink2;
-    const [a1, a2] = split(o.addr);
+    /* the address on one line (专页 12-10): at its size, its letters 1 px closer, then the image's floor size; else two */
+    let a1 = null, a2 = "";
+    for (const [px, ls] of [[fa, 0], [fa, -1], [Math.max(FLOOR, fa - 2), 0], [Math.max(FLOOR, fa - 2), -1]]) {
+      fnt(x, 500, px, MONO); if ("letterSpacing" in x) x.letterSpacing = `${ls}px`; else if (ls) continue;
+      if (x.measureText(o.addr).width <= W2 - pad * 2) { a1 = o.addr; break; } }
+    if (a1 == null) { fnt(x, 500, fa, MONO); if ("letterSpacing" in x) x.letterSpacing = "0px"; [a1, a2] = split(o.addr); }
+    x.fillStyle = C.ink2; SHOWN.add(`addr:${o.addr}`); SHOWN.add(`addr-lines:${a2 ? 2 : 1}`);
     if (a2) { x.fillText(a2, pad, y); y -= Math.round(Math.max(fa, FLOOR) * 1.3); }
-    x.fillText(a1, pad, y);
+    x.fillText(a1, pad, y); if ("letterSpacing" in x) x.letterSpacing = "0px";
     y -= Math.round(Math.max(fa, FLOOR) * 1.38);
     /* the hook (the question that points back to the site) is a key line: at least 9 px on a 360-px screen (专页 12-10),
        on two lines rather than cut */
@@ -452,7 +459,7 @@
       /* each part shows whole or not at all (its label too): a figure in the accent face, its text, its source */
       const fitsR = (text, n, top, lim) => { const f = fnt(x, 500, 23, SANS), lh = Math.max(30, Math.round(f * 1.25)), k = Math.min(n, Math.floor((lim - top) / lh) + 1);
         return k >= 1 ? whole(x, text, RW, k) : null; };
-      const srcH = (src) => { if (!src) return 0; const sf = fnt(x, 500, 19, SANS); return 24 + (whole(x, w("src_l") + src, RW, 1, false) ? 1 : 2) * Math.round(sf * 1.25); };
+      const srcH = (src) => { if (!src) return 0; const sf = fnt(x, 500, 19, SANS); return 24 + (whole(x, srcLine(src), RW, 1, false) ? 1 : 2) * Math.round(sf * 1.25); };
       const figH = (big) => { if (!big) return 0; const b = bigFig(x, big, RW); return 42 + (b.ls.length - 1) * b.lh; };
       const block = (label, text, n, src, big, lim = bottom, opt = false) => {
         if (ry + 60 > bottom) { if (!opt) CUTS.push(String(text || big).slice(0, 120)); return; }
@@ -462,7 +469,7 @@
         lab(label, R0, ry); ry += 34;
         if (big) { const b = bigFig(x, big, RW); x.fillStyle = C.acc; b.ls.forEach((l, i) => x.fillText(l, R0, ry + 6 + i * b.lh)); ry += bh; }
         if (tl) { x.fillStyle = C.ink; ry = para(x, text, R0, ry, RW, 23, 30, tl.length, bottom); } else ry -= 16;
-        if (src && ry + 24 <= bottom) { const sf = fnt(x, 500, 19, SANS), sl = Math.round(sf * 1.25); x.fillStyle = C.ink3; ry = lines(x, clamp(x, w("src_l") + srcOf(src), RW, 2), R0, ry + 24, sl) - sl + 2; SHOWN.add(`expo-src:${c.id}`); }
+        if (src && ry + 24 <= bottom) { const sf = fnt(x, 500, 19, SANS), sl = Math.round(sf * 1.25); x.fillStyle = C.ink3; ry = lines(x, clamp(x, srcLine(src), RW, 2), R0, ry + 24, sl) - sl + 2; SHOWN.add(`expo-src:${c.id}`); }
         ry += 40;
       };
       if (!schL) block(w("s03"), sch, 3, "");
@@ -487,7 +494,7 @@
     sec(w("s03"), (Y) => { x.fillStyle = C.ink; return para(x, scheme(c), pad, Y, full, 25, 33, 2, bottom); });
     sec(w("s04"), (Y) => { let yy = Y; if (ex.big) { role("key", fit(x, ex.big, full, 1, [44, 40, 36, 32], 600, MONO).px); x.fillStyle = C.acc; x.fillText(ex.big, pad, yy + 8); yy += 50; }
       x.fillStyle = C.ink; yy = para(x, ex.text, pad, yy, full, 25, 33, ex.big ? 1 : 2, bottom - (ex.src ? 32 : 0));
-      if (ex.src && yy + 30 <= bottom) { fnt(x, 500, 22, SANS); x.fillStyle = C.ink3; x.fillText(clamp(x, w("src_l") + srcOf(ex.src), full, 1)[0], pad, yy + 28); yy += 32; SHOWN.add(`expo-src:${c.id}`); } return yy; });
+      if (ex.src && yy + 30 <= bottom) { fnt(x, 500, 22, SANS); x.fillStyle = C.ink3; x.fillText(clamp(x, srcLine(ex.src), full, 1)[0], pad, yy + 28); yy += 32; SHOWN.add(`expo-src:${c.id}`); } return yy; });
     if (nx && y + 72 + 2 * 33 <= bottom + 33) { fnt(x, 500, 25, SANS); if (whole(x, nx, full, Math.min(2, Math.floor((bottom - y - 72) / 33) + 1))) sec(w("s05"), (Y) => { x.fillStyle = C.ink; return para(x, nx, pad, Y, full, 25, 33, 2, bottom); }); }
     /* a fact about government systems, labelled as such; never this chain's deadline (专页 12-10) */
     if (dl && y + 70 <= bottom) { fnt(x, 500, 22, SANS); x.fillStyle = C.ink3; lines(x, clamp(x, `${w("s06")}${CO()}${dl.text}`, full, 2), pad, y + 44, 30); }

@@ -285,7 +285,7 @@ const UI = {
     data_dl_h: "Download", data_files: { "chains.csv": "One row per chain, for spreadsheets", "chains.json": "Every chain with its stage, evidence and milestones", "network.json": "The latest daily network check", "sources.json": "Pinned primary sources" },
     data_ai_h: "For AI assistants", data_ai_p: "llms.txt: every page and data file in plain text.",
     /* 0.7.5 sharing */
-    sf_none: "No post-quantum scheme yet", sf_main_none: "None on mainnet", sf_rule: "stage rule", sf_dl: "US government systems (NIST IR 8547): quantum-vulnerable signatures (ECDSA, EdDSA, RSA) deprecated after 2030, disallowed after 2035",
+    sf_none: "No post-quantum scheme yet", sf_main_none: "None on mainnet", sf_rule: "stage rule", sf_basis: (s) => s === 3 ? "post-quantum keys run only on a testnet (stage 3)" : s === 4 ? "post-quantum keys are opt-in (stage 4)" : s === 5 ? "post-quantum by default (stage 5)" : `no post-quantum signature on mainnet (stage ${s})`, sf_dl: "US government systems (NIST IR 8547): quantum-vulnerable signatures (ECDSA, EdDSA, RSA) deprecated after 2030, disallowed after 2035",
     sf_exp: ["Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys; post-quantum keys run only on a testnet", "Accounts that have not switched to post-quantum keys", ""],
     mk_open: "Make an image", mk_open_view: "Make an image of this list", mk_open_chain: "Make an image of this chain", mk_mine: "Make one for your coin",
     mk_eyebrow: "Share", mk_title: "Make an image", mk_lede: "Pick a style, the chains and a size. Add your name if you like; our source, the address and the date go on by themselves, and the link opens the same view.",
@@ -623,7 +623,7 @@ const UI = {
     data_dl_h: "下载", data_files: { "chains.csv": "每条链一行，可用表格软件打开", "chains.json": "每条链的阶段、依据和里程碑", "network.json": "最近一次每日网络巡查", "sources.json": "固定版本的原始出处" },
     data_ai_h: "给 AI 助手", data_ai_p: "llms.txt：全站页面和数据文件的纯文本清单。",
     /* 0.7.5 分享 */
-    sf_none: "暂无抗量子签名方案", sf_main_none: "主网暂无", sf_rule: "阶段规则", sf_dl: "美国政府系统（NIST IR 8547）：易受量子攻击的签名（ECDSA、EdDSA、RSA）2030 年后弃用，2035 年后禁用",
+    sf_none: "暂无抗量子签名方案", sf_main_none: "主网暂无", sf_rule: "阶段规则", sf_basis: (s) => s === 3 ? "抗量子密钥只在测试网上跑（阶段 3）" : s === 4 ? "抗量子密钥是可选的（阶段 4）" : s === 5 ? "默认抗量子（阶段 5）" : `主网没有抗量子签名（阶段 ${s}）`, sf_dl: "美国政府系统（NIST IR 8547）：易受量子攻击的签名（ECDSA、EdDSA、RSA）2030 年后弃用，2035 年后禁用",
     sf_exp: ["主网所有账户仍用传统签名", "主网所有账户仍用传统签名", "主网所有账户仍用传统签名", "主网所有账户仍用传统签名；抗量子密钥只在测试网上跑", "没有换成抗量子密钥的账户", ""],
     mk_open: "做一张图", mk_open_view: "把这份清单做成图", mk_open_chain: "给这条链做一张图", mk_mine: "给你的币也做一张",
     mk_eyebrow: "分享", mk_title: "做一张图", mk_lede: "选样式、选链、选尺寸。可以署上你的名字；我们的出处、网址和日期会自动印上，图上的链接打开就是同一个视图。",
@@ -4154,7 +4154,7 @@ const FACT = {
   exposed: (c) => { const k = c.card || {};
     if (k.expo) return { big: T(k.expo.fig), text: T(k.expo.what), src: k.expo.url, srcL: k.expo.pub };
     if (c.category === "native") return { text: L("expo_native") };
-    return { text: c.stage === 5 ? L("cov")[c.cov] || "" : L("sf_exp")[c.stage], src: href("method/") + "#stages", srcL: L("sf_rule") }; },
+    return { text: c.stage === 5 ? L("cov")[c.cov] || "" : L("sf_exp")[c.stage], src: href("method/") + "#stages", srcL: L("sf_basis")(c.stage), basis: true }; },
   next: (c) => T(c.card && c.card.next),
   /* the US government's own timeline for its systems (NIST IR 8547), shown as a fact about government systems, never as a
      deadline for the chain (专页 12-10); none for a chain that already signs post-quantum by default */
@@ -4263,7 +4263,7 @@ const cardSrc = (c) => { const parts = [c.expo ? `${esc(L("c_exp"))}${CO()}${src
 function renderView() {
   chrome("view");
   const V = D.view;
-  let cs, title, def, k = V && V.k, v = V && V.v;
+  let cs, title, def, k = V && V.k, v = V && V.v, pk = [];
   if (V) { cs = D.chains; }
   else { /* the general page: the filters are in the query (?stage=4&cat=native), read as the table reads #chains?… */
     const p = PRE ? new URLSearchParams("") : new URLSearchParams(location.search);
@@ -4271,12 +4271,15 @@ function renderView() {
     for (const kk of KEYS) { const raw = p.get(kk); if (raw == null) continue; const vv = kk === "stage" ? +raw : raw; if (F[kk].vals.includes(vv)) state[kk] = vv; }
     if (p.get("q")) state.q = p.get("q").slice(0, 80);
     if (!PRE && [...p.keys()].length) HYD = false;
-    cs = D.chains.filter((c) => matches(c));
+    /* ?c=btc,eth,… (ids or the short ids an image prints): exactly those chains, the page a picked overview image links to */
+    pk = [...new Set((p.get("c") || "").split(",").map((s) => s.trim() && (mkShort.id(s.trim()) || "")).filter(Boolean))];
+    cs = pk.length ? D.chains.filter((c) => pk.includes(c.id)) : D.chains.filter((c) => matches(c));
   }
   cs = cs.slice().sort(defaultOrder);
   const n = cs.length, use = cs.filter((c) => c.stage >= 4).length;
   if (V && k === "top") { title = L("vw_top")(use); def = L("vw_top_d"); }
   else if (V) { title = L("vw_h")(n, D.chain_count, F[k].lab(v)); def = F[k].def(v) || ""; }
+  else if (pk.length) { title = L("vw_h")(n, D.chain_count, cs.map(name).join(" · ")); def = ""; }
   else { const on = KEYS.filter((kk) => state[kk] != null).map((kk) => F[kk].lab(state[kk])).concat(state.q ? [`“${state.q}”`] : []);
     title = on.length ? L("vw_h")(n, D.chain_count, on.join(" · ")) : L("vw_all_h")(n); def = ""; }
   const full = V ? (k === "top" ? `${href("")}#chains?scope=top&sort=stage_d` : `${href("")}#chains?${k}=${encodeURIComponent(v)}`) : `${href("")}#chains${stateQS() ? "?" + stateQS() : ""}`;
@@ -4388,7 +4391,8 @@ function mkLanding(st) {
   if (st.k === "compare") { const t = new Set(top20().map((c) => c.id)); return st.c.length === 2 && st.c.every((id) => t.has(id)) ? `${D.site_url}compare/${st.c.join("-vs-")}/` : `${D.site_url}compare/?c=${st.c.map(mkShort.of).join(",")}`; }
   if (st.s === "top20") return D.site_url + "view/top-20/";
   if (st.s === "native") return D.site_url + "view/cat-native/";
-  return `${D.site_url}make/?${mkQS({ ...st, by: "" })}`;
+  /* the picked chains' own overview, at its shortest address (专页 12-10: a card never sends the viewer to the maker) */
+  return `${D.site_url}view/?c=${st.c.map(mkShort.of).join(",")}`;
 }
 function mkJob(st) { return { kind: st.k, size: st.z, scope: st.s, group: st.g, ids: st.s === "pick" ? st.c : undefined, id: st.c[0], n: st.n, e: st.e, by: st.by, addr: mkLanding(st).replace(/^https?:\/\//, "") }; }
 /* the text to post with the image (requirement §2): the image's own top line, one more fact, the hook and the link that opens
