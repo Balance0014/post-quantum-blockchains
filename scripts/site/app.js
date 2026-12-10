@@ -344,7 +344,7 @@ const UI = {
     vw_d: (N) => `This view of the ${N} chains we track, with each stage's source on the chain's page.`, vw_none: "No chain matches this view today.", vw_all: "Open in the full table with more filters",
     cmp_eyebrow: "Compare", cmp_title: "Compare chains", cmp_t: (names) => `${names}: where each stands on post-quantum signatures`,
     cmp_lede: "Up to four chains side by side: stage, whether holders can use post-quantum signatures today, the scheme, what is still exposed and what to watch next.",
-    cmp_add: "Add a chain (up to 4)", cmp_rm: (n) => `Remove ${n}`, cmp_need: "Pick 2 to 4 chains to compare.", cmp_change: "Change the chains", cmp_row: "Row", cmp_basis: "stage basis",
+    cmp_add: "Add a chain (up to 4)", cmp_rm: (n) => `Remove ${n}`, cmp_need: "Pick 2 to 4 chains to compare.", cmp_try: "For example:", cmp_change: "Change the chains", cmp_row: "Row", cmp_basis: "stage basis",
     cmp_note: "Each cell is the chain page's own line; the page links every one to its source.",
     c_stage: "Stage", c_use: "Use today", c_scheme: "Scheme · standard", c_exp: "Still exposed", c_next: "Next to watch", c_dl: "Government timeline",
     fx_eyebrow: "Corrections and listings", fx_title: "Missing or misplaced?", fx_page: "Page", fx_now: "Listed now", fx_on: "About",
@@ -680,7 +680,7 @@ const UI = {
     vw_d: (N) => `收录的 ${N} 条链里的这一部分；每个阶段的出处在各链页上。`, vw_none: "今天没有符合这个视图的链。", vw_all: "到完整表格里加更多筛选",
     cmp_eyebrow: "对比", cmp_title: "对比几条链", cmp_t: (names) => `${names}：抗量子签名各走到哪一步`,
     cmp_lede: "最多四条链并排：阶段、持币人今天能不能用抗量子签名、签名方案、还暴露什么、下一步看什么。",
-    cmp_add: "加一条链（最多 4 条）", cmp_rm: (n) => `移除${n}`, cmp_need: "选 2 到 4 条链来对比。", cmp_change: "换几条链", cmp_row: "项目", cmp_basis: "阶段依据",
+    cmp_add: "加一条链（最多 4 条）", cmp_rm: (n) => `移除${n}`, cmp_need: "选 2 到 4 条链来对比。", cmp_try: "例如：", cmp_change: "换几条链", cmp_row: "项目", cmp_basis: "阶段依据",
     cmp_note: "每一格都是链页上的原句；链页上每一句都链到出处。",
     c_stage: "阶段", c_use: "今天能用", c_scheme: "方案 · 标准", c_exp: "还暴露什么", c_next: "下一步看什么", c_dl: "政府时间表",
     fx_eyebrow: "纠错和收录", fx_title: "漏了或放错了？", fx_page: "页面", fx_now: "现在的阶段", fx_on: "关于",
@@ -4489,6 +4489,13 @@ function renderView() {
 }
 
 /* /compare/ (any 2–4 chains, in the query: ?c=bitcoin,ethereum) and /compare/<a>-vs-<b>/ (every pair of the 20 largest) */
+/* 0.7.8 §五.7 (专页 12-10): with fewer than two chains picked, two ready comparisons from the data: the two largest chains, and
+   the largest against the largest that holders can already use post-quantum signatures on */
+function cmpTry() {
+  const r = D.chains.filter((c) => c.rank != null).sort((a, b) => a.rank - b.rank), u = r.find((c) => c.stage >= 4);
+  const ex = [[r[0], r[1]], [r[0], u]].filter(([a, b]) => a && b && a !== b);
+  return ex.length ? `<p class="cmp-ex">${esc(L("cmp_try"))} ${ex.map((p) => `<a href="${href("compare/")}?c=${p.map((c) => c.id).join(",")}">${esc(p.map(name).join(lang === "zh" ? " 对比 " : " vs "))}</a>`).join(" · ")}</p>` : "";
+}
 function renderCompare() {
   chrome("compare");
   const pick = () => { if (D.pick) return D.pick; if (PRE) return []; const q = new URLSearchParams(location.search).get("c") || ""; return [...new Set(q.split(",").map((s) => mkShort.id(s.trim())).filter(Boolean))].slice(0, 4); /* ids or short ids */ };
@@ -4504,7 +4511,7 @@ function renderCompare() {
     ["c_next", (c) => cell(FACT.next(c))],
   ];
   const table = cs.length >= 2 ? `<div class="tablebox"><table class="cmp"><thead><tr><th scope="col"><span class="sr">${esc(L("cmp_row"))}</span></th>${cs.map((c) => `<th scope="col"><a href="${chainURL(c.id)}">${chainIcon(c, 24)}${esc(name(c))}</a></th>`).join("")}</tr></thead>
-    <tbody>${rows.map(([kk, f]) => `<tr><th scope="row">${esc(L(kk))}</th>${cs.map((c) => `<td data-l="${esc(name(c))}">${f(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : `<p class="vw-none">${esc(L("cmp_need"))}</p>`;
+    <tbody>${rows.map(([kk, f]) => `<tr><th scope="row">${esc(L(kk))}</th>${cs.map((c) => `<td data-l="${esc(name(c))}">${f(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : `<p class="vw-none">${esc(L("cmp_need"))}</p>${cmpTry()}`;
   const picker = D.pick ? `<p class="row-btns"><a class="btn" href="${href("compare/")}?c=${ids.join(",")}">${esc(L("cmp_change"))} →</a></p>`
     : `<div class="cmp-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("cmp_add"))}</span><input id="cmp-q" type="search" autocomplete="off" placeholder="${esc(L("cmp_add"))}" list="cmp-list"></label><datalist id="cmp-list">${D.chains.slice().sort((a, b) => name(a).localeCompare(name(b))).map((c) => `<option value="${esc(name(c))}">`).join("")}</datalist>
       <div class="cmp-on">${cs.map((c) => `<button type="button" class="chip-x" data-rm="${c.id}" aria-label="${esc(L("cmp_rm")(name(c)))}">${esc(name(c))} ×</button>`).join("")}</div></div>`;

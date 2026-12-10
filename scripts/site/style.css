@@ -545,6 +545,8 @@ code.cite{display:block;padding:10px var(--sp-3);border-radius:var(--r-md);backg
 .dhead h1 .alt{font-size:.5em;color:var(--ink-3);font-weight:500}
 .dhead .meta{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:var(--t-md);color:var(--ink-2)}
 .dhead .meta span{display:inline-flex;align-items:center;gap:6px}
+/* 0.7.8 §五.7: where the line wraps (narrow screens), a "·" ended a line on its own; there the gap alone separates the items */
+@media (max-width:900px){.dhead .meta{column-gap:18px}.dhead .meta>span[aria-hidden="true"]{display:none}}
 .scalebox6{padding:var(--sp-5);display:grid;gap:14px}
 .scalebox6 .cap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:var(--t-md);color:var(--ink-2)}
 .scale6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--sp-1)}
@@ -2126,7 +2128,7 @@ ul.src li:has(.arc-c){display:flex;flex-wrap:wrap;align-items:baseline;column-ga
 .mk-seg button:disabled{opacity:.4;cursor:not-allowed}
 .mk-seg button:focus-visible,.chip-x:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 .mk-pick{margin-top:var(--sp-3)}
-.mk-pick .search,.cmp-pick .search{display:block}
+.mk-pick .search,.cmp-pick .search{display:block;flex:none} /* 0.7.8 §五.7: in a column, .search's 280px basis made the box 280px tall, its icon halfway down */
 .mk-by{display:flex;flex-direction:column}
 .mk-by input,.mk-t textarea{font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--ink);width:100%}
 .mk-t textarea{font-size:var(--t-sm);line-height:1.55;resize:vertical}
@@ -2176,3 +2178,11 @@ table.cmp tbody th{width:10rem;font-size:var(--t-xs);letter-spacing:.06em;text-t
 .team-c .emb-prev{margin-bottom:10px}
 .team-c .snips{display:grid;gap:10px}
 .mk-sel{width:100%;max-width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;border-color:var(--line-2)}
+/* 0.7.8 §五.7 (专页 12-10): the header and the contents bar are see-through only where the browser blurs what passes under
+   them; elsewhere (no backdrop-filter, or no color-mix) they are solid, so text and the logo never show through */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.top{background:var(--surface)}.dtoc{background:var(--bg)}}
+@supports not (background:color-mix(in srgb,red 50%,blue)){.top{background:var(--surface)}.dtoc{background:var(--bg)}}
+/* 0.7.8 §五.7: with nothing picked, the compare page says what to do right under the box, with two ready comparisons */
+.cmp-on:empty{display:none}
+.cmpp .vw-none{margin:var(--sp-2) 0 0;padding:0}
+.cmp-ex{margin:var(--sp-2) 0 var(--sp-5);line-height:1.7}

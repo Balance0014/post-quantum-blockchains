@@ -1161,3 +1161,27 @@ test('No silent controls (§5.6): a filter that is on shows ×, a greyed option 
   await page.locator('#dzq button[type="submit"], #dzq button').first().click();
   await expect(page.locator('#dz-res')).toContainText(/Bernstein/);
 });
+
+// 0.7.8 §五.7 (专页 12-10): phone layout
+test('Phone layout (§5.7): compare with nothing picked, a chain page\'s info line, a header nothing shows through', async ({ page, u }) => {
+  // the compare page with nothing picked: the magnifier sits in the box, and two ready comparisons are offered
+  await page.goto(u('compare/'));
+  const [ib, sb] = await page.locator('.cmp-pick .search').evaluate((l) => [l.querySelector('input').getBoundingClientRect(), l.querySelector('svg').getBoundingClientRect()].map((r) => ({ t: r.top, b: r.bottom })));
+  expect(sb.t, 'the icon is inside the box').toBeGreaterThanOrEqual(ib.t);
+  expect(sb.b, 'the icon is inside the box').toBeLessThanOrEqual(ib.b);
+  await expect(page.locator('.cmp-ex a')).toHaveCount(2);
+  // a chain page's info line: no "·" ends a line on its own
+  await page.goto(u('chains/bitcoin/'));
+  const dangling = await page.locator('.dhead .meta').evaluate((m) => {
+    const kids = [...m.children].filter((k) => k.getClientRects().length);
+    return kids.filter((k, i) => k.getAttribute('aria-hidden') === 'true' && (!kids[i + 1] || kids[i + 1].getBoundingClientRect().top > k.getBoundingClientRect().top + 4)).length;
+  });
+  expect(dangling).toBe(0);
+  // the header: see-through only where the browser blurs what is under it
+  const solid = await page.locator('header.top, .top').first().evaluate((h) => {
+    const blur = CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)');
+    const m = getComputedStyle(h).backgroundColor.match(/[\d.]+/g) || [];
+    return blur || (m.length < 4 || +m[3] === 1);
+  });
+  expect(solid).toBe(true);
+});
