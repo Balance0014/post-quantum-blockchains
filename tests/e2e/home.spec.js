@@ -18,15 +18,18 @@ test.describe('Home', () => {
   test('First screen: the question, the coin search under it, the answer as a lede, Share; two equal cards, and one card for quantum talk on X', async ({ page, lang, phone }) => {
     // the head (12-03): h1 (a question) → the search → the lede with the answer → Share, nothing else
     await expect(page.locator('h1')).toHaveText(lang === 'zh' ? '你的币，今天扛得住量子攻击吗？' : 'Can your coin withstand a quantum attack today?');
-    expect(await page.locator('.hero > *').evaluateAll((es) => es.map((e) => e.matches('h1') ? 'h1' : e.matches('form.check') ? 'form' : e.matches('.hero-lede') ? 'lede' : e.matches('.pg-share') ? 'share' : e.className)))
-      .toEqual(['h1', 'form', 'lede', 'share']);
+    expect(await page.locator('.hero > *').evaluateAll((es) => es.map((e) => e.matches('h1') ? 'h1' : e.matches('form.check') ? 'form' : e.matches('.hero-lede') ? 'lede' : e.matches('.pg-share') ? 'share' : e.matches('.v-six') ? 'six' : e.matches('.v-scope') ? 'scope' : e.className)))
+      .toEqual(['h1', 'form', 'lede', 'six', 'scope', 'share']); // 0.7.8 §五.4: the answer's chains (folded) and one line on what the numbers count
     await expect(page.locator('#check-q')).toBeVisible();
     await expect(page.locator('#check-q')).toHaveAccessibleName(lang === 'zh' ? '查一个币' : 'Check a coin'); // the label is there for screen readers, hidden on screen
     const lede = page.locator('.hero .hero-lede');
     expect((await lede.textContent()).match(/\d+/g), 'the lede gives the three figures').toHaveLength(3);
     await expect(lede.locator('.term:not(.gl)')).toHaveCount(2); // "major chains" and "post-quantum signatures" carry their definitions (the glossary adds its own)
-    await expect(lede.locator('a.v-k')).toHaveCount(1);
-    const k = Number(await lede.locator('a.v-k').textContent());
+    await expect(lede.locator('button.v-k')).toHaveCount(1);
+    const k = Number(await lede.locator('button.v-k').textContent());
+    // 0.7.8 §五.4: the line under the answer says what "major" means and how the table's total splits, from the data
+    await expect(page.locator('.hero .v-scope')).toBeVisible();
+    expect(await page.locator('.hero .v-scope').evaluate((p) => p.getBoundingClientRect().bottom), 'in the first screen').toBeLessThan(page.viewportSize().height);
     // the two cards: same structure, same height; each fact (4 of 73, 23 native) is shown once on the page
     await expect(page.locator('.entries .entry .en-n b')).toHaveCount(2);
     const hs = await page.locator('.entries .entry').evaluateAll((es) => es.map((e) => Math.round(e.getBoundingClientRect().height)));
@@ -36,8 +39,14 @@ test.describe('Home', () => {
     const act = await page.locator('.entries .en-nat .nat-w').evaluateAll((ws) => ws.map((w) => w.dataset.ago));
     expect(act, 'most recently active first').toEqual([...act].sort().reverse());
     for (const w of await page.locator('.entries .en-nat .nat-w').allTextContents()) expect(w).toMatch(/ · /);
-    // the lede's number opens the table on exactly those chains
-    await lede.locator('a.v-k').click();
+    // the lede's number lists those chains in place, in the first screen (0.7.8 §五.4); its link opens the table on exactly them
+    const y0 = await page.evaluate(() => scrollY);
+    await lede.locator('button.v-k').click();
+    await expect(page.locator('#v-six')).toBeVisible();
+    await expect(page.locator('#v-six .sr-cl a')).toHaveCount(k);
+    expect(await page.evaluate(() => scrollY)).toBe(y0);
+    expect(await page.locator('#v-six').evaluate((p) => p.getBoundingClientRect().bottom), 'the names show in the first screen').toBeLessThan(page.viewportSize().height);
+    await page.locator('#v-six a.sr-go').click();
     await expect(page.locator('#tbody tr.row:visible')).toHaveCount(k);
     await page.goto(page.url().split('#')[0]);
     // one card: the 7-day count and its change, linking to the attention page and to the posts on X
@@ -1031,7 +1040,8 @@ for (const start of ['', '#chains?scope=top', '#chains?cat=needs_upgrade&scope=t
 test('Home "6" then Back (§5.2): the table matches the address again', async ({ page, u }) => {
   await page.goto(u(''));
   const all = +(await page.locator('#count').textContent()).match(/\d+/)[0];
-  await page.locator('.hero-lede a.v-k').first().click();
+  await page.locator('.hero-lede button.v-k').first().click();
+  await page.locator('#v-six a.sr-go').click();
   await expect.poll(() => new URL(page.url()).hash).toContain('view=use');
   await expect.poll(async () => +(await page.locator('#count').textContent()).match(/\d+/)[0]).toBeLessThan(all);
   await page.goBack();

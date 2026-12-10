@@ -283,6 +283,13 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .hero .hero-lede p{margin:0;font:inherit;color:inherit;max-width:none}
 .hero .hero-lede{margin:0;font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:var(--ink-2);max-width:62ch;text-wrap:pretty}
 .hero .hero-lede em{font-style:normal;color:var(--accent-ink)}
+/* 0.7.8 §五.4: the "6" opens its chains in place; it looks like what it does (a number you can press) */
+.hero .v-k{all:unset;cursor:pointer;color:var(--accent-ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;border-radius:4px;padding:0 2px}
+.hero .v-k:hover{background:var(--accent-soft)}.hero .v-k:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero .v-k[aria-expanded="true"]{background:var(--accent-soft)}
+.v-six{margin-top:var(--sp-2);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-md);background:var(--surface-2,var(--accent-soft));display:grid;gap:var(--sp-1)}
+.v-six .sr-cl{margin:0}
+.hero .v-scope{margin:var(--sp-2) 0 0;max-width:62ch}.hero .v-scope p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-3);max-width:none}
 .hero .hero-lede:lang(zh){word-break:keep-all;overflow-wrap:anywhere} /* Chinese breaks only at spaces and punctuation, so no word (提供) is split; Safari keeps a whole clause together under keep-all, so a clause wider than the screen may still break, or the page would scroll sideways */
 .hero .hero-lede .term,.hero .hero-lede .nw,.hero h1 .nw{white-space:nowrap} /* a defined term never breaks across lines, so a tap on it lands on it */
 .hero .hero-lede .v-k{position:relative;z-index:1} /* the number's tap area wins over a term's on the next line */
