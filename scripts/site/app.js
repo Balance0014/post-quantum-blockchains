@@ -4070,7 +4070,11 @@ const PLACE = (() => {
     const max = document.documentElement.scrollHeight - vh;
     /* mf: which folding blocks (the milestones charts, 12-09) are open, put back before the place so the heights match */
     const mf = Object.fromEntries([...document.querySelectorAll(".mf[id]")].map((e) => [e.id, e.classList.contains("open") ? 1 : 0]));
-    return Object.assign({ y: Math.round(window.scrollY), f: max > 0 ? window.scrollY / max : 0, a, mf }, P.extra());
+    /* 0.7.6 (专页 12-10): the milestones page's other view states, "Show all" under the running-time chart and the months
+       chart's range, come back too */
+    const rb = document.getElementById("run-rows"), rg = document.querySelector('#app [data-rng][aria-pressed="true"]');
+    const vs = { run: rb ? (rb.classList.contains("all") ? 1 : 0) : undefined, rng: rg ? rg.dataset.rng : undefined };
+    return Object.assign({ y: Math.round(window.scrollY), f: max > 0 ? window.scrollY / max : 0, a, mf, vs }, P.extra());
   };
   const save = (k) => {
     const all = get(KEY) || {};
@@ -4099,6 +4103,10 @@ const PLACE = (() => {
       const el = document.getElementById(id), b = el && el.querySelector(".mf-b");
       if (el && el.classList.contains("mf")) { el.classList.toggle("open", !!open); if (b) b.setAttribute("aria-expanded", String(!!open)); }
     }
+    const vs = rec.vs || {}, rb = document.getElementById("run-rows"), rm = document.querySelector("#app [data-run]");
+    if (rb && rm && vs.run != null && rb.classList.contains("all") !== !!vs.run) rm.click();
+    const rg = vs.rng && [...document.querySelectorAll("#app [data-rng]")].find((b) => b.dataset.rng === vs.rng);
+    if (rg && rg.getAttribute("aria-pressed") !== "true") rg.click();
     const INPUT = ["wheel", "touchstart", "keydown", "pointerdown"];
     let done = false;
     const stop = () => { done = true; INPUT.forEach((k) => window.removeEventListener(k, stop, true)); };
