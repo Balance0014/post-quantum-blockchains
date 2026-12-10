@@ -123,17 +123,21 @@
   const fnt = (x, wt, px, fam) => { px = Math.max(px, FLOOR); MIN = Math.min(MIN, px); x.font = `${wt} ${px}px ${fam}`; return px; };
   /* lines of text that fit maxW: words for Latin text, characters for Chinese; never a lone closing mark at a line start */
   /* where a line may break (专页 12-10): Chinese only between words, by the browser's word segmenter (never 「方/案」),
-     and never between a number and its unit (「2,050 万枚」, "20.5 million") */
+     never between a number and its unit (「2,050 万枚」, "20.5 million"), never between a label and its number ("stage 2",
+     「阶段 2」, "BIP 360"; "#113", "BIP-360", "ML-DSA-65" and "v0.7.5" have no space and stay one word anyway), and never
+     after an opening bracket (「（」 never ends a line) */
   const SEG = typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter("zh", { granularity: "word" }) : null, segC = new Map();
   const wordStarts = (s) => { let b = segC.get(s); if (!b) { b = new Set(); for (const g of SEG.segment(s)) b.add(g.index); segC.set(s, b); } return b; };
   const UNIT = /^[万亿千百枚个条项年月日天倍%％]/, UNIT_EN = /^(million|billion|thousand|trillion)\b/i;
+  const LBL = /(?:^|[^A-Za-z])(?:[Ss]tage|[Ss]tep|[Pp]hase|[Vv]ersion|[Ll]evel|[Rr]ound|[Cc]ategory|No\.|[A-Z]{2,6})\s+$/, LBL_ZH = /(?:阶段|第|版本|级别|等级)\s*$/, NUM_START = /^(?:[#№]?\d|v\d)/;
   function toksOf(s) {
     const raw = s.match(/[　-鿿＀-￯][，。、；：？！）」』》]?|[^\s　-鿿＀-￯]+[，。、；：？！）」』》]?\s*|\s+/g) || [];
     const b = SEG && /[一-鿿]/.test(s) ? wordStarts(s) : null, out = []; let off = 0;
     for (const t of raw) {
       const prev = out[out.length - 1];
       const glue = prev != null && ((b && /^[一-鿿]/.test(t) && /[一-鿿]$/.test(prev) && !b.has(off))
-        || (/\d\s*$/.test(prev) && (UNIT.test(t) || UNIT_EN.test(t))) || (UNIT.test(t) && /[万亿千百]$/.test(prev)));
+        || (/\d\s*$/.test(prev) && (UNIT.test(t) || UNIT_EN.test(t))) || (UNIT.test(t) && /[万亿千百]$/.test(prev))
+        || (/^\s+$/.test(t) && LBL_ZH.test(prev)) || ((LBL.test(prev) || LBL_ZH.test(prev)) && NUM_START.test(t)) || /[（「『《【(\[]$/.test(prev));
       if (glue) out[out.length - 1] = prev + t; else out.push(t);
       off += t.length;
     }

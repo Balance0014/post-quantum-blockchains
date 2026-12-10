@@ -216,18 +216,23 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     await expect(page.locator('h1')).toContainText('QRL');
   });
 
-  test('Lines break only between Chinese words and never between a number and its unit (专页 12-10)', async ({ page, u }) => {
+  test('Lines break only between Chinese words, never between a number and its unit or a label and its number (专页 12-10)', async ({ page, u }) => {
     await page.goto(u('make/'));
     await drawn(page);
     const bad = await page.evaluate(() => {
       const seg = new Intl.Segmenter('zh', { granularity: 'word' }), out = [];
-      for (const t of ['暂无抗量子签名方案', '余额最大的 1,000 个账户里有 2,050 万枚 ETH', '604 万枚 BTC（占已发行量的 30.2%）', '20.5 million ETH in the 1,000 largest accounts', '6.04 million BTC (30.2% of issued supply)']) {
+      for (const t of ['暂无抗量子签名方案', '余额最大的 1,000 个账户里有 2,050 万枚 ETH', '604 万枚 BTC（占已发行量的 30.2%）', '20.5 million ETH in the 1,000 largest accounts', '6.04 million BTC (30.2% of issued supply)',
+        'Basis: no post-quantum signature on mainnet (stage 2)', '依据：主网没有抗量子签名（阶段 2）', 'Bitcoin · Stage 2 · Proposal',
+        'CIP-0206 runs on a public testnet; see #113, BIP-360, BIP 360 and ML-DSA-65 in data v0.7.5', 'CIP-0206 在公开测试网上运行，见 #113、BIP-360 和 ML-DSA-65，数据版本 v0.7.5']) {
         const starts = new Set([...seg.segment(t)].map((g) => g.index));
         for (let wd = 40; wd <= 600; wd += 6) { const ls = window.PQCards.wrapAt(t, wd); let off = 0;
           for (let i = 0; i < ls.length - 1; i++) { off = t.indexOf(ls[i + 1], off + ls[i].length - 1); const a = t.slice(0, off).trimEnd(), b = t.slice(off);
             if (/[一-鿿]$/.test(a) && /^[一-鿿]/.test(b) && !starts.has(off)) out.push(`${t} @${wd}: inside a word: ${ls[i]} | ${ls[i + 1]}`);
             if (/\d$/.test(a) && /^([万亿千百枚个条项年月日天倍%％]|million|billion)/.test(b)) out.push(`${t} @${wd}: number and unit apart: ${ls[i]} | ${ls[i + 1]}`);
-            if (/[万亿千百]$/.test(a) && /^[枚个条]/.test(b)) out.push(`${t} @${wd}: unit split: ${ls[i]} | ${ls[i + 1]}`); } } }
+            if (/[万亿千百]$/.test(a) && /^[枚个条]/.test(b)) out.push(`${t} @${wd}: unit split: ${ls[i]} | ${ls[i + 1]}`);
+            if (/(?:[Ss]tage|阶段|BIP)$/.test(a) && /^[#v]?\d/.test(b)) out.push(`${t} @${wd}: label and number apart: ${ls[i]} | ${ls[i + 1]}`);
+            if (/[（「(]$/.test(a)) out.push(`${t} @${wd}: a line ends in an opening bracket: ${ls[i]} | ${ls[i + 1]}`); }
+          for (const id of ['#113', 'BIP-360', 'CIP-0206', 'ML-DSA-65', 'v0.7.5', '(stage 2)', '（阶段 2）']) if (t.includes(id) && !ls.some((l) => l.includes(id))) out.push(`${t} @${wd}: "${id}" split: ${ls.join(' | ')}`); } }
       return out; });
     expect(bad).toEqual([]);
   });
