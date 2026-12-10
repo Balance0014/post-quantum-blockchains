@@ -265,8 +265,11 @@ test.describe('Chains table: filters', () => {
     expect(opts[opts.length - 1][0], 'Other last').toBe('other');
     expect(opts[opts.length - 1][1]).toBe(lang === 'zh' ? '其他' : 'Other');
     const main = opts.slice(1, -1);
-    // most chains first, a tie in name order (consMain() in app.js); since 0.7.4 BFT, DPoS, PoA and Rollup have 6 each
-    expect(main.map((o) => o[0])).toEqual(['PoS', 'PoW', 'BFT', 'DPoS', 'PoA', 'Rollup']);
+    // the kinds with 5 or more chains get their own option (consMain() in app.js): most chains first, a tie in key order. The
+    // counts move with the data (0.7.7: Kaia to PoA, MemeCore to DPoS made DPoS 7 and BFT, PoA, Rollup 6 each), so the test
+    // checks the rule, not one day's order
+    expect([...main.map((o) => o[0])].sort()).toEqual(['BFT', 'DPoS', 'PoA', 'PoS', 'PoW', 'Rollup']);
+    expect(main.map((o) => o[0]), 'a tie in key order').toEqual([...main].sort((a, b) => b[2] - a[2] || a[0].localeCompare(b[0])).map((o) => o[0]));
     expect(main.map((o) => o[2]), 'most chains first').toEqual([...main.map((o) => o[2])].sort((a, b) => b - a));
     expect(opts.slice(1).reduce((a, o) => a + o[2], 0), 'the options add up to All').toBe(TOTAL);
     // the row's ? names what Other holds, and the Other chip's own tip lists each kind with its meaning
