@@ -2404,7 +2404,7 @@ def main():
         shutil.copyfile(ROOT / DEADLINES, out / 'data' / 'authority-deadlines.json')
     llms = out / 'llms.txt'
     add = [f'- [{a}]({ORIGIN + base}{rel}): {b}' for ok, a, rel, b in (
-        (people, 'Signature standards', 'designers/', 'NIST\'s post-quantum signature standards with their status and date, the chains here that use each, and a name lookup in NIST\'s public record of signature submissions; data/nist-signature-people.json'),
+        (people, 'Signature standards and designers', 'designers/', 'NIST\'s post-quantum signature standards with their status and date, the chains here that use each, and a name lookup in NIST\'s public record of signature submissions; data/nist-signature-people.json'),
         (tl, 'Government deadlines', 'official/', 'standards, deadlines and risk warnings from government documents to 2035; data/authority-timeline.json')) if ok]
     if add:
         llms.write_text(llms.read_text(encoding='utf-8').replace('\n## Data', '\n'.join(add) + '\n\n## Data', 1), encoding='utf-8')

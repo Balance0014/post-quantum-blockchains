@@ -1862,7 +1862,8 @@ main:focus{outline:none}
 /* 0.7.8 (专页 12-10): the home charts. A line under the title says what can be tapped; the stage chart is one row per
    stage (its badge, a bar, its count, a chevron) that opens its chains in place; the year chart's bars open theirs the
    same way; the watermark is a faint line of its own under the chart, over nothing */
-.fig-hint{display:flex;align-items:center;gap:6px;margin:0 0 var(--sp-3);font-size:var(--t-xs);color:var(--ink-3)}
+.fig-top{display:flex;align-items:center;gap:var(--sp-3);margin:0 0 var(--sp-3);min-height:18px}
+.fig-hint{display:flex;align-items:center;gap:6px;margin:0;font-size:var(--t-xs);color:var(--ink-3);flex:none}
 .fig-hint::before{content:"";width:6px;height:6px;border-radius:var(--r-full);background:var(--accent);flex:none}
 .srows{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto 14px;column-gap:var(--sp-3);row-gap:2px}
 .srow{display:contents} /* the rows share one grid, so every bar starts at the same place */
@@ -1886,12 +1887,11 @@ main:focus{outline:none}
 .ychart button.mc[aria-expanded="true"]{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .ychart button.mc:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .yr-list .yl{margin-top:2px}
-.fig-wm{display:block;width:calc(100% - 2 * var(--sp-5));height:18px;margin:0 var(--sp-5) var(--sp-3);overflow:visible;fill:var(--ink);opacity:.3;pointer-events:none;user-select:none}
+.fig-wm{display:block;flex:1 1 0;min-width:0;height:18px;overflow:hidden;fill:var(--ink);opacity:.3;pointer-events:none;user-select:none}
 .fig-wm text{text-anchor:end;dominant-baseline:central;font:500 11px var(--f-mono)}
 @media (max-width:640px){
   .srows{column-gap:var(--sp-2);grid-template-columns:auto minmax(2.5em,1fr) auto 12px}
   .sr-b{padding:4px 2px}
-  .fig-wm{width:calc(100% - 2 * var(--sp-4));margin:0 var(--sp-4) var(--sp-3)}
   .fig-wm .wm-u2{display:none}
 }
 .am-list{margin-top:var(--sp-3);padding:var(--sp-3) var(--sp-4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--sunk)}

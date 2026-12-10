@@ -284,26 +284,98 @@ test.describe('Home', () => {
     if (await clear.count()) { await clear.click(); expect(hash(page)).not.toContain('cat='); }
   });
 
-  test('Stage bars filter the table, a second press clears it', async ({ page, phone }) => {
+  // 0.7.8 T1: a phone reader, without tapping, reads from the stage chart's title how many major chains can already use
+  // post-quantum signatures on mainnet; one tap on that row lists them in place (the page stays put, the address too)
+  test('Stage chart (T1): the title gives the answer; a row opens its chains in place and closes again', async ({ page, phone, lang }) => {
+    const want = await page.evaluate(() => { const t = window.PQ.chains.filter((c) => c.rank != null && c.category === 'needs_upgrade'); return { k: t.filter((c) => c.stage >= 4).length, n: t.length, ids: t.filter((c) => c.stage === 4).map((c) => c.id) }; });
+    const title = (await page.locator('#fig-stages-h').textContent()).trim();
+    expect(title).toBe(lang === 'zh' ? `${want.n} 条主流链里，${want.k} 条已能在主网用抗量子签名` : `${want.k} of ${want.n} major chains can already use post-quantum signatures on mainnet`);
     await unfold(page, phone, '#fig-stages');
-    const bar = page.locator('.stack button[data-stage="1"]');
-    await bar.click();
-    expect(hash(page)).toContain('stage=1');
-    await expect(bar).toHaveAttribute('aria-pressed', 'true');
-    await bar.click();
-    expect(hash(page)).not.toContain('stage=1');
+    // each stage once: a badge, a bar and its count; no legend and no second list repeating them
+    await expect(page.locator('#fig-stages .legend6, #fig-stages .who, #fig-stages .stack')).toHaveCount(0);
+    const counts = await page.locator('#fig-stages .sr-n').allTextContents();
+    expect(counts.map(Number).reduce((a, b) => a + b, 0)).toBe(want.n);
+    const row = page.locator('#fig-stages .srow.s4 .sr-b');
+    await expect(row).toHaveAttribute('aria-expanded', 'false');
+    await row.scrollIntoViewIfNeeded();
+    const y = await page.evaluate(() => scrollY), url = page.url();
+    await row.click();
+    await expect(row).toHaveAttribute('aria-expanded', 'true');
+    const panel = page.locator('#sr-p4');
+    await expect(panel).toBeVisible();
+    await expect(panel.locator('.sr-cl a')).toHaveCount(want.ids.length);
+    expect(Math.abs((await page.evaluate(() => scrollY)) - y), 'the page does not move').toBeLessThan(2);
+    expect(page.url(), 'opening a row is not a step in history').toBe(url);
+    await expect(panel.locator('a.sr-go')).toHaveAttribute('href', '#chains?scope=top&stage=4');
+    await row.click();
+    await expect(panel).toBeHidden();
   });
 
-  test('Stage legend buttons filter the table', async ({ page, phone }) => {
-    const n = await page.locator('.legend6 button[data-stage]').count();
-    for (let i = 0; i < n; i++) {
-      await unfold(page, phone, '#fig-stages');
-      const b = page.locator('.legend6 button[data-stage]').nth(i);
-      if (await b.isDisabled()) continue; // a stage no chain has reached yet: nothing to filter
-      const st = await b.getAttribute('data-stage');
-      await b.click();
-      expect(hash(page)).toContain(`stage=${st}`);
-    }
+  // 0.7.8 T2: from another page to the home page, then a filter, a sort and a chart's link to the table: each Back undoes
+  // exactly one of them and returns to the place it was made; once all are undone, Back leaves for the page before
+  test('Back (T2): filter, sort and a chart link each undo one at a time, back to where they were made; then Back leaves', async ({ page, phone, u }) => {
+    await page.goto(u('method/'));
+    await page.goto(u(''));
+    await expect(page.locator('#tbody tr.row').first()).toBeVisible();
+    const pos = () => page.evaluate(() => Math.round(scrollY));
+    // 1. a filter (PoW)
+    await page.locator('#chains').scrollIntoViewIfNeeded();
+    await openFilters(page, phone);
+    await page.locator('#fsheet .fbtn[data-k="cons"][data-v="PoW"]').click();
+    await closeFilters(page, phone);
+    await expect.poll(() => hash(page)).toContain('cons=PoW');
+    const h1 = hash(page);
+    // 2. a sort (stage), from the table's head
+    await page.locator('.ledger th button[data-sort="stage"]').click();
+    await expect.poll(() => hash(page)).toContain('sort=');
+    const h2 = hash(page);
+    // 3. the stage chart's link to the table, from the chart
+    await unfold(page, phone, '#fig-stages');
+    const row = page.locator('#fig-stages .srow.s4 .sr-b');
+    await row.scrollIntoViewIfNeeded();
+    await row.click();
+    await page.waitForTimeout(400); /* the place is saved after a 0.2 s pause in scrolling */
+    const yChart = await pos();
+    await page.locator('#sr-p4 a.sr-go').click();
+    await expect.poll(() => hash(page)).toBe('#chains?scope=top&stage=4');
+    // Back: the sort and the filter again, at the chart
+    await page.goBack();
+    await expect.poll(() => hash(page)).toBe(h2);
+    await expect.poll(async () => Math.abs((await pos()) - yChart), { message: 'Back returns to the chart' }).toBeLessThan(120);
+    await expect(page.locator('#fsheet .fbtn[data-k="cons"][data-v="PoW"]')).toHaveAttribute('aria-pressed', 'true');
+    // Back: the sort undone, the filter kept
+    await page.goBack();
+    await expect.poll(() => hash(page)).toBe(h1);
+    await expect(page.locator('#fsheet .fbtn[data-k="cons"][data-v="PoW"]')).toHaveAttribute('aria-pressed', 'true');
+    // Back: the filter undone, still on the home page
+    await page.goBack();
+    await expect.poll(() => hash(page)).not.toContain('cons=');
+    await expect(page.locator('#fsheet .fbtn[data-k="cons"][data-v="PoW"]')).toHaveAttribute('aria-pressed', 'false');
+    expect(new URL(page.url()).pathname).toBe(new URL(u(''), page.url()).pathname);
+    // Back: the method page
+    await page.goBack();
+    await expect.poll(() => new URL(page.url()).pathname).toMatch(/\/method\/$/);
+  });
+
+  // 0.7.8 T6: on a phone, from the home page, the designers page is two taps away (the menu, then its entry) and its name
+  // lookup is in the first screen; a name shows its results in place
+  test('Designers (T6): two taps from the home page; the name lookup is in the first screen and answers in place', async ({ page, phone, lang }) => {
+    test.skip(!phone, 'the phone path');
+    const menu = page.locator('details.menu');
+    await menu.locator('summary').click();
+    const entry = menu.locator('#mnav a[href$="designers/"]');
+    await expect(entry).toHaveText(lang === 'zh' ? '签名算法和设计者' : 'Signature standards and designers');
+    await entry.click();
+    await expect(page).toHaveURL(/\/designers\/$/);
+    await expect(page.locator('h1')).toContainText(lang === 'zh' ? '设计者' : 'designers');
+    const box = await page.locator('#dzq-i').boundingBox();
+    expect(box.y + box.height, 'the lookup is in the first screen').toBeLessThanOrEqual(page.viewportSize().height);
+    const url = page.url();
+    await page.locator('#dzq-i').fill('Bernstein');
+    await page.locator('#dzq-i').press('Enter');
+    await expect(page.locator('#dz-res')).toContainText('Bernstein');
+    await expect(page.locator('#dz-res')).toBeInViewport();
+    expect(page.url()).toBe(url);
   });
 
   test('Question cards: each list folds open and closed, in place', async ({ page, phone }) => {
