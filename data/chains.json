@@ -18730,8 +18730,8 @@
     "zh": "账户可以选用 ML-DSA-44 密钥；ECDSA 账户也可以把控制权交给一个 ML-DSA-44 密钥（「量子锁」），之后它的 ECDSA 密钥会被拒绝。默认仍是 secp256k1。"
    },
    "note": {
-    "en": "Mainnet has one validator, run by the project, and no external audit. Validator consensus keys are Ed25519; validators that register a vote key also sign their votes with ML-DSA-44. The node code is a patch to cosmos/evm v0.7.3 in the project's setup script, under the Business Source License 1.1. We did not check the bridges to BNB Chain and Base.",
-    "zh": "主网只有 1 个验证者，由项目方运营，没有外部审计。验证者共识密钥是 Ed25519；登记了投票密钥的验证者，投票时另加 ML-DSA-44 签名。节点代码是项目安装脚本里对 cosmos/evm v0.7.3 的补丁，许可是 Business Source License 1.1。我们没有核实通往 BNB Chain 和 Base 的跨链桥。"
+    "en": "Mainnet has one validator, run by the project, and no external audit. Validator consensus keys are Ed25519; validators that register a vote key also sign their votes with ML-DSA-44. The node code is a patch to cosmos/evm v0.7.3 in the project's setup script, under the Business Source License 1.1. We did not check the bridges to BNB Chain and Base. Chain data can be read only from the project's own node and explorer (the Cosmos chain registry also lists only the project's); we found no third-party explorer. The first post-quantum-signed transaction sends 0.01 ZTPHY from an account to itself. We cannot confirm that the running node was built from this code: the setup script also accepts a prebuilt program.",
+    "zh": "主网只有 1 个验证者，由项目方运营，没有外部审计。验证者共识密钥是 Ed25519；登记了投票密钥的验证者，投票时另加 ML-DSA-44 签名。节点代码是项目安装脚本里对 cosmos/evm v0.7.3 的补丁，许可是 Business Source License 1.1。我们没有核实通往 BNB Chain 和 Base 的跨链桥。链上数据只能从项目方自己运行的节点和浏览器读到（Cosmos chain-registry 里登记的也是项目方的），没有找到第三方浏览器。第一笔抗量子签名的交易是同一账户转给自己 0.01 ZTPHY。无法确认正在运行的节点程序就是用这份代码编译的：安装脚本也接受预编译的程序。"
    },
    "four": {
     "today": {
@@ -18739,8 +18739,8 @@
      "zh": "账户可以选用 ML-DSA-44 密钥；ECDSA 账户也可以把控制权交给一个 ML-DSA-44 密钥（「量子锁」），之后它的 ECDSA 密钥会被拒绝。默认仍是 secp256k1。"
     },
     "watch": {
-     "en": "Mainnet has one validator, run by the project, and no external audit. Validator consensus keys are Ed25519; validators that register a vote key also sign their votes with ML-DSA-44. The node code is a patch to cosmos/evm v0.7.3 in the project's setup script, under the Business Source License 1.1. We did not check the bridges to BNB Chain and Base.",
-     "zh": "主网只有 1 个验证者，由项目方运营，没有外部审计。验证者共识密钥是 Ed25519；登记了投票密钥的验证者，投票时另加 ML-DSA-44 签名。节点代码是项目安装脚本里对 cosmos/evm v0.7.3 的补丁，许可是 Business Source License 1.1。我们没有核实通往 BNB Chain 和 Base 的跨链桥。"
+     "en": "Mainnet has one validator, run by the project, and no external audit. Validator consensus keys are Ed25519; validators that register a vote key also sign their votes with ML-DSA-44. The node code is a patch to cosmos/evm v0.7.3 in the project's setup script, under the Business Source License 1.1. We did not check the bridges to BNB Chain and Base. Chain data can be read only from the project's own node and explorer (the Cosmos chain registry also lists only the project's); we found no third-party explorer. The first post-quantum-signed transaction sends 0.01 ZTPHY from an account to itself. We cannot confirm that the running node was built from this code: the setup script also accepts a prebuilt program.",
+     "zh": "主网只有 1 个验证者，由项目方运营，没有外部审计。验证者共识密钥是 Ed25519；登记了投票密钥的验证者，投票时另加 ML-DSA-44 签名。节点代码是项目安装脚本里对 cosmos/evm v0.7.3 的补丁，许可是 Business Source License 1.1。我们没有核实通往 BNB Chain 和 Base 的跨链桥。链上数据只能从项目方自己运行的节点和浏览器读到（Cosmos chain-registry 里登记的也是项目方的），没有找到第三方浏览器。第一笔抗量子签名的交易是同一账户转给自己 0.01 ZTPHY。无法确认正在运行的节点程序就是用这份代码编译的：安装脚本也接受预编译的程序。"
     },
     "can": {
      "en": "A holder can set up an account with an ML-DSA-44 key and move coins to it, or quantum-lock an existing ECDSA account to an ML-DSA-44 key.",
@@ -18845,7 +18845,9 @@
     "block_interval_s": 5.0,
     "block_interval_source": "https://129-221-199-191.sslip.io/rest",
     "block_interval_note": "No published target; measured on the project's public REST node: blocks 454,670 to 455,670 took 5,026 s on 2026-12-10.",
-    "view_url": null
+    "view_url": "https://explorer.sawasdeecoin.com/?network=mainnet",
+    "source_kind": "project",
+    "probe_source": "The project's own public REST node; the Cosmos chain registry lists the same node (rpc.sawasdeecoin.com) and the project's explorer, and no third-party explorer was found (2026-12-10)."
    },
    "code": {
     "repo": "pospos191-alt/zetaphy"
