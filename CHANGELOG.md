@@ -15,6 +15,8 @@ Each release opens with a short summary; the details follow.
 - The home page says what its numbers count: major chains are the CoinGecko top 200, and the table's 107 are 70 major, 24 native, 9 smaller and 4 not yet on mainnet. The "6" in the answer lists the six chains in place.
 - No control stays silent: a filter that is on shows "×", a greyed option says why when pressed, and an empty search says what to type.
 - On phones: the comparison page's box and its empty state, a chain page's info line and the header are laid out cleanly.
+- Switching language keeps the view: the chains being compared, the image maker's choices, a looked-up designer, a correction's chain, and every filter, range or month in the address go along to the same page in the other language.
+- Quantum attention names the last day in the data ("the 7 days to 8 Dec 2026") instead of "last 7 days", on the page, in the citation and on the share images. The multiple now compares those 7 days with the 52 complete weeks that end before they begin, so the two never overlap; it reads 14.1 times rather than 11.7. The method note says how the counts were gathered: X's full-archive counts up to 27 Nov 2026, X's recent counts from 28 Nov, the same query, reposts left out and replies counted.
 
 **Details**
 - Every address change on the site, and whether it leaves a step: see the 0.7.8 pull request.

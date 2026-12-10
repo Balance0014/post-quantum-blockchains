@@ -1212,3 +1212,13 @@ for (const k of KEEP) {
     await k.shown(page);
   });
 }
+
+// 0.7.8 第 12 条 (专页 12-10): the attention page names the last day in the data, not "last 7 days" or the day it was read
+test('Attention dates follow the data (第 12 条)', async ({ page, u }) => {
+  await page.goto(u('attention/'));
+  const h1 = await page.locator('h1').innerText();
+  expect(h1).not.toMatch(/last 7 days|最近 7 天|近 7 天/);
+  expect(h1).toMatch(/7 days to|截至/);
+  const text = await page.locator('main').innerText();
+  expect(text).not.toMatch(/accessed|取用于|every day|每天并入/);
+});

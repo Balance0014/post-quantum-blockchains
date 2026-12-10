@@ -12,6 +12,7 @@ Neutral by rule (专页 12-09): our 0-5 stages and their names only.
 """
 import re
 from datetime import date, timedelta
+_MON = ('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')  # 0.7.8 第 12 条: the card names the last day in the data
 
 
 def _one(o, lang):
@@ -128,7 +129,7 @@ WORDS = {
         'x': lambda p: f'{p} posts on post-quantum plans from named teams, founders and researchers', 'x_l': 'posts, each linked to the original',
         'x_hook': 'What did your chain\'s team say?',
         # the count is the card's big number beside the title, so the title gives the comparison
-        'att': lambda a, m: f'Posts on X about quantum and crypto in the last 7 days: {m}× the weekly average of the past year',
+        'att': lambda a, m, d: f'Posts on X about quantum and crypto in the 7 days to {int(d[8:])} {_MON[int(d[5:7]) - 1]}: {m}× the weekly average of the 52 weeks before',
         'att_l': 'posts in 7 days', 'att_hook': 'When did attention peak before, and why?',
         'data': 'Every table as CSV and JSON, free to reuse with credit', 'data_l': 'chains, under CC BY 4.0', 'data_hook': 'Cite it, embed it, build on it',
         'vf': 'Check any chart or screenshot against the original we published', 'vf_l': 'data versions kept unchanged', 'vf_hook': 'Is that screenshot real? Enter its ID',
@@ -158,7 +159,7 @@ WORDS = {
         'of': 'NIST：易受量子攻击的签名 2030 年后弃用、2035 年后禁用', 'of_l': '个政府和机构给了日期', 'of_hook': '各条链离期限还差几步？',
         'dz': lambda s: f'收录的链里有 {s} 条用了 NIST 标准的抗量子签名', 'dz_l': '条链用 NIST 标准', 'dz_hook': '你的链用的是哪一个标准？',
         'x': lambda p: f'{p} 条来自项目方、创始人和研究者的抗量子帖子', 'x_l': '条帖子，每条都链到原帖', 'x_hook': '你的链的团队说了什么？',
-        'att': lambda a, m: f'近 7 天 X 上有 {a} 条帖子提到量子和加密，是过去一年周均的 {m} 倍', 'att_l': '条帖子（7 天）',
+        'att': lambda a, m, d: f'截至 {int(d[5:7])} 月 {int(d[8:])} 日的 7 天，X 上有 {a} 条帖子提到量子和加密，是此前 52 周周均的 {m} 倍', 'att_l': '条帖子（7 天）',
         'att_hook': '以前什么时候到过高峰，当时发生了什么？',
         'data': '每张表都有 CSV 和 JSON，注明出处即可转载', 'data_l': '条链，CC BY 4.0', 'data_hook': '引用、嵌入、拿去用',
         'vf': '任何一张图或截图，都能和我们发布的原版核对', 'vf_l': '个数据版本，原样保存', 'vf_hook': '那张截图是真的吗？输入编号查',
@@ -218,7 +219,7 @@ def page_card(lang, rel, d, ctx):
         return dict(card, title=w['x'](p), num=str(p), num_l=w['x_l'], hook=w['x_hook'])
     if page == 'attention':
         a = ctx['att']['last7']
-        return dict(card, title=w['att'](_n(a['all'], lang), f"{a['vs_52w_avg_x']:.1f}"), num=_n(a['all'], lang), num_l=w['att_l'], hook=w['att_hook'], date=a['to'])
+        return dict(card, title=w['att'](_n(a['all'], lang), f"{a['vs_52w_avg_x']:.1f}", a['to']), num=_n(a['all'], lang), num_l=w['att_l'], hook=w['att_hook'], date=a['to'])
     if page == 'data':
         return dict(card, title=w['data'], num=str(n), num_l=w['data_l'], hook=w['data_hook'])
     if page == 'verify':
