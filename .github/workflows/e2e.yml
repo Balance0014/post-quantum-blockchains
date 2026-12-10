@@ -13,21 +13,31 @@ concurrency:  # a newer push cancels the older run of the same branch
 permissions:
   contents: read
 jobs:
-  # one job per engine, side by side: the whole run had reached the 60-minute limit as chains were added (12-03 one run was
-  # stopped); each job installs only its own browser (欠账总表 §5.4)
+  # one job per engine and shard, side by side; each job installs only its own browser (欠账总表 §5.4). The release method
+  # puts the whole browser run within 20 minutes; with one job per engine it took 42 min (WebKit), 35 (Chromium) and 21
+  # (Firefox) on 0.7.7 (#48), so each engine's tests are split into shards (Playwright --shard, test by test): Chromium and
+  # WebKit in 4, Firefox in 2. Every test still runs, once. A public repository's runners cost nothing.
   e2e:
-    name: e2e (${{ matrix.engine }})
+    name: e2e (${{ matrix.engine }} ${{ matrix.shard }}/${{ matrix.of }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
+        engine: [chromium, webkit, firefox]
+        shard: [1, 2, 3, 4]
+        exclude:
+          - { engine: firefox, shard: 3 }
+          - { engine: firefox, shard: 4 }
         include:
           - engine: chromium
+            of: 4
             projects: --project=en-desktop --project=zh-desktop --project=en-phone --project=zh-phone
           - engine: webkit
+            of: 4
             projects: --project=webkit-en-iphone --project=webkit-zh-iphone
           - engine: firefox
+            of: 2
             projects: --project=firefox-en-desktop --project=firefox-zh-desktop
     steps:
       - uses: actions/checkout@v4
@@ -56,9 +66,9 @@ jobs:
         working-directory: tests/e2e
         env:
           SERVE_DIR: ${{ runner.temp }}/serve
-        run: npx playwright test --grep-invert "Speed:" ${{ matrix.projects }}
+        run: npx playwright test --grep-invert "Speed:" --shard=${{ matrix.shard }}/${{ matrix.of }} ${{ matrix.projects }}
       - name: 'Speed budget, alone (one worker, no CPU slowdown: the test machine is slow enough; each filter click within 300 ms)'
-        if: always() && matrix.engine == 'chromium'
+        if: always() && matrix.engine == 'chromium' && matrix.shard == 1
         working-directory: tests/e2e
         env:
           SERVE_DIR: ${{ runner.temp }}/serve
@@ -67,7 +77,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: browser-test-report-${{ matrix.engine }}
+          name: browser-test-report-${{ matrix.engine }}-${{ matrix.shard }}
           path: |
             tests/e2e/report
             tests/e2e/test-results

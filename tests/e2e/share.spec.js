@@ -79,7 +79,7 @@ test.describe('Latest milestones (/changes/)', () => {
     expect(pos.every((x) => x >= 0)).toBe(true);
     expect(pos, 'stage changes, then events, then corrections').toEqual([...pos].sort((a, b) => a - b));
     await expect(page.locator('details.cr-all')).not.toHaveAttribute('open', '');
-    await expect(page.locator('details.cr-all > summary')).toHaveText(lang === 'zh' ? /^本站更正（\d+ 处）$/ : /^Site corrections \(\d+\)$/);
+    await expect(page.locator('details.cr-all > summary')).toHaveText(lang === 'zh' ? /^本站更正（\d+\s处）$/ : /^Site corrections \(\d+\)$/);
     // the menus call it by the new name too
     const nav = await page.evaluate(() => [...document.querySelectorAll('a[href]')].filter((a) => /\/changes\/$/.test(a.href)).map((a) => a.textContent.trim()));
     expect(nav).toContain(lang === 'zh' ? '最新进展' : 'Latest milestones');

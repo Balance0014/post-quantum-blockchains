@@ -11,7 +11,7 @@ let HYD = !PRE && !!document.querySelector("#app > *");
 let VIEW_NOW = "";
 /* one placement rule (专页 12-10): "Share this page" sits after the page's lede when one follows the title, else right after the title */
 const LEDE_AFTER_H1 = /<\/h1>(\s*<p\b[^>]*(?:class="(?:lede|vw-d)\b[^"]*"|data-desc)[^>]*>[\s\S]*?<\/p>)?/;
-const put = (id, html) => { if (HYD) return; let h = oneDateStyle(typeof html === "function" ? html() : html);
+const put = (id, html) => { if (HYD) return; let h = zhKeep(oneDateStyle(typeof html === "function" ? html() : html));
   if (id === "app" && pgPath(VIEW_NOW) != null && (VIEW_NOW !== "home" || D.page === "home")) h = h.includes("<!--pg-share-->") ? h.replace("<!--pg-share-->", () => pgShare(VIEW_NOW)) : h.replace(LEDE_AFTER_H1, (m, lede) => `</h1>${lede || ""}${pgShare(VIEW_NOW)}`);
   h = tocRows(h); /* after the share button goes in: on a text page it is one more block beside the contents list */
   if (PRE) OUT[id] = h; else document.getElementById(id).innerHTML = h; };
@@ -40,6 +40,24 @@ const ISO_DAY = /(?<![\w/.-])(\d{4})-(\d{2})-(\d{2})(?![\w/]|-\w)/g; /* never a 
 /* English pages: the hover title and the label read aloud are text a reader meets too (双语审稿 E1) */
 const tagDates = (x) => window.PQ.lang !== "en" || /^<(script|style|code|pre|textarea|blockquote)\b/.test(x) ? x
   : x.replace(/\b(title|aria-label)="([^"]*)"/g, (_, k, v) => `${k}="${v.replace(ISO_DAY, (d) => fmtDate(d))}"`);
+/* 0.7.8 (专页 12-10): on a narrow phone (360-390 px) a Chinese line never starts with closing punctuation or a "·" separator,
+   and a number never sits on one line with its word on the next (7 / 天, 第 / 3). Three rules on the page's markup, outside
+   code and charts: a space between a number and a Chinese character, either way round, is a no-break space; so is the
+   space before a "·" separator, which keeps the dot at the end of its line; and a short link, term or tag followed by closing
+   punctuation is held together with it (.zh-keep), because Chrome breaks at the end of such an element even before 、 or 」. */
+const ZH_KEEP_SKIP = /(<(script|style|code|pre|textarea|svg)\b[\s\S]*?<\/\2>)/;
+const ZH_CJK = "\u3400-\u9fff";
+const zhKeep = (h) => window.PQ.lang !== "zh" ? h : h.split(ZH_KEEP_SKIP).map((x, i) => i % 3 === 1 ? x : i % 3 === 2 ? "" : x
+  .replace(/([「『（《“‘]?)(<(a|span|b|strong|em|i)\b[^>]*>[^<]{1,14}<\/\3>)([、，。；：？！）」』】》”’…%]+)/g, '<span class="zh-keep">$1$2$4</span>')
+  .split(/(<[^>]*>)/).map((t, j) => j % 2 ? t : t
+    /* a web address written out in the text may break after any "/" (<wbr>): left whole, it is broken wherever it overflows,
+       even right before the 「；」 after it */
+    .replace(/\b(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s<（）；，。、]+)+/gi, (u) => u.replace(/\/(?=.)/g, "/<wbr>"))
+    .replace(new RegExp(`([\\d%]) (?=[${ZH_CJK}])`, "g"), "$1\u00a0").replace(new RegExp(`([${ZH_CJK}]) (?=\\d)`, "g"), "$1\u00a0").replace(/ ·(?= )/g, "\u00a0·")).join("")
+  .replace(new RegExp(`([\\d%])(</(?:a|b|strong|span|em)>) (?=[${ZH_CJK}])`, "g"), "$1$2\u00a0")
+  .replace(new RegExp(`([${ZH_CJK}]) (<(?:a|b|strong|span|em)\\b[^>]*>\\d)`, "g"), "$1\u00a0$2")).join("")
+  /* the same at the edge of a code element (its inside is left as it is): 写成 <code>1 / 3 / 5</code> */
+  .replace(new RegExp(`([${ZH_CJK}]) (<code\\b[^>]*>\\d)`, "g"), "$1\u00a0$2").replace(new RegExp(`(\\d</code>) (?=[${ZH_CJK}])`, "g"), "$1\u00a0");
 const oneDateStyle = (h) => h.split(/(<(script|style|code|pre|textarea|blockquote)\b[\s\S]*?<\/\2>|<[^>]*>)/).map((x, i) => (i % 3 === 1 ? tagDates(x) : i % 3 === 2 ? ""
   : window.PQ.lang === "en" ? x.replace(ISO_DAY, (d) => fmtDate(d))
   : x.replace(/(\d{4}) ?年 ?(\d{1,2}) ?月 ?(\d{1,2}) ?日 ?(?=([\u4e00-\u9fff0-9A-Za-z])?)/g, (_, y, m, d, nx) => `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}${nx ? " " : ""}`))).join("");
@@ -179,7 +197,7 @@ const UI = {
     at_sub: "",
     at_s1: "posts in the last 7 days (complete)", at_s2: "against the 7 days before", at_s2s: (n) => `${n} in the 7 days before`, at_s3: "against the 52-week average", at_s3s: (n) => `average ${n} a week`,
     at_rank: (k, n, w) => `${k === 1 ? "Highest" : ordinal(k) + " highest"} of ${n} complete weeks since 2018 (week of ${w})`, at_rank_def: "Only complete Monday–Sunday weeks are ranked; the week in progress is not. Flagged weeks are left out.", at_mark: "rolling 7-day total", at_run: (k) => `This week so far (day ${k} of 7)`,
-    at_ch: "Posts per week, by language", m_more: "Details", m_tl: { "rules": "Rated at the highest stage the sources prove; hidden keys or claims alone stop at 2.", "stage-evidence": "Stages 3 to 5 need node code, a release or chain data; an SDK or docs are not enough.", "categories": "Three categories from two facts: is the mainnet live, and was it post-quantum at launch.", "network": "Each chain's newest block is read every day; a chain with no recent block is marked.", "algorithms": "What each algorithm tag means, and how far each scheme is at NIST.", "evidence": "Only primary sources set a stage; a project's own claims count as plans.", "xtalk": "Only quantum posts by people with a public role in the chain, each opened and checked.", "charts": "Every chart is drawn from the same data file; no number is typed by hand.", "coverage": "Top-200 coins with their own network, plus post-quantum chains and projects.", "updates": "A patrol runs every day; only a person changes a stage; rows are re-checked monthly.", "limits": "Rates what each protocol offers; wallets, exchanges and bridges are not rated.", "groups": "What this covers: each filter, and what each of its options means.", "numbers": "What this covers: how each number on the home page is counted.", "data": "What this covers: what each metric counts, its source, how often it updates, its limits.", "versions": "What this covers: each version of the method, the day it took effect and what changed.", "dates": "What this covers: what each kind of date on this site means.", "cite": "What this covers: how to cite this data, in one line, in APA and in BibTeX." }, at_ch_m: "Posts per month, by language", at_gw: "By week", at_gm: "By month", at_month: (y, m) => `${MONTHS_EN[m - 1]} ${y}`, at_run_n: (k, n) => `This week (${k}/7 days): ${n}`, at_run_m: (k, d) => `This month, in progress (day ${k} of ${d})`, at_ctl: "Chart range and scale", at_r2: "2 years", at_r5: "5 years", at_rall: "Since 2018", at_lin: "Linear", at_log: "Log",
+    at_ch: "Posts per week, by language", m_more: "Details", m_tl: { "rules": "Rated at the highest stage the sources prove; hidden keys or claims alone stop at 2.", "stage-evidence": "Stages 3 to 5 need node code, a release or chain data; an SDK or docs are not enough.", "categories": "Three categories from two facts: is the mainnet live, and was it post-quantum at launch.", "network": "Each chain's newest block is read every day; a chain with no recent block is marked.", "algorithms": "What each algorithm tag means, and how far each scheme is at NIST.", "evidence": "Only primary sources set a stage; a project's own claims count as plans.", "xtalk": "Only quantum posts by people with a public role in the chain, each opened and checked.", "charts": "Every chart is drawn from the same data file; no number is typed by hand.", "coverage": "Top-200 coins with their own network, plus post-quantum chains and projects.", "updates": "A patrol runs every day; only a person changes a stage; rows are re-checked monthly.", "limits": "Rates what each protocol offers; wallets, exchanges and bridges are not rated." }, at_ch_m: "Posts per month, by language", at_gw: "By week", at_gm: "By month", at_month: (y, m) => `${MONTHS_EN[m - 1]} ${y}`, at_run_n: (k, n) => `This week (${k}/7 days): ${n}`, at_run_m: (k, d) => `This month, in progress (day ${k} of ${d})`, at_ctl: "Chart range and scale", at_r2: "2 years", at_r5: "5 years", at_rall: "Since 2018", at_lin: "Linear", at_log: "Log",
     at_posts: "Posts", at_en: "English", at_zh: "Chinese", at_other: "Other languages", at_k_flag: "Flagged week",
     at_chart_alt: (a, b) => `Posts on X per week mentioning quantum and crypto keywords, ${a} to ${b}, stacked by language, with numbered flags on the peaks`,
     at_flag: (n, d) => `Peak ${n}, ${d}: see what happened at the time`,
@@ -517,7 +535,7 @@ const UI = {
     at_sub: "",
     at_s1: "最近 7 天的帖子（已结束）", at_s2: "比前 7 天", at_s2s: (n) => `前 7 天 ${n} 条`, at_s3: "比过去 52 周平均", at_s3s: (n) => `平均每周 ${n} 条`,
     at_rank: (k, n, w) => `在 2018 年以来 ${n} 个完整周中排第 ${k}（${w} 当周）`, at_rank_def: "只给完整的周（周一到周日）排名，进行中的周不排；标记周不计。", at_mark: "滚动 7 天合计", at_run: (k) => `本周至今（第 ${k}/7 天）`,
-    at_ch: "每周帖子数，按语言分", m_more: "细节", m_tl: { "rules": "按出处能证明的最高阶段评；只藏公钥、只有自述的，最高阶段 2。", "stage-evidence": "阶段 3 到 5 要节点代码、发布版本或链上数据，SDK 和文档不够。", "categories": "三类只看两件事：主网上线没有，上线时是不是默认抗量子。", "network": "每天查一次各链的最新区块，近期没有新块的会标出来。", "algorithms": "每个算法标签的意思，和各方案在 NIST 走到哪一步。", "evidence": "只有原始出处能定阶段；项目自述只记为计划。", "xtalk": "只收和这条链有公开关系的人谈量子的帖子，每条都打开核对。", "charts": "所有图表都从同一份数据画出，没有手写数字。", "coverage": "前 200 名里自带网络的币，加上抗量子链和项目。", "updates": "每天自动巡查；阶段只由人改；每月按出处逐行复核。", "limits": "只看协议层，不评钱包、交易所和跨链桥。", "groups": "本节内容：每个筛选项，以及每个选项的含义。", "numbers": "本节内容：首页上每个数字是怎么算的。", "data": "本节内容：每个指标统计什么、出处、更新频率和局限。", "versions": "本节内容：方法的每个版本、生效日期和改了什么。", "dates": "本节内容：本站每种日期各指什么。", "cite": "本节内容：引用这份数据的格式：一句话出处、APA 和 BibTeX。" }, at_ch_m: "每月帖子数，按语言分", at_gw: "按周", at_gm: "按月", at_month: (y, m) => `${y} 年 ${m} 月`, at_run_n: (k, n) => `本周第 ${k}/7 天：${n} 条，未画`, at_run_m: (k, d) => `本月进行中（第 ${k}/${d} 天）`, at_ctl: "图表范围和刻度", at_r2: "近 2 年", at_r5: "近 5 年", at_rall: "2018 年起", at_lin: "线性", at_log: "对数",
+    at_ch: "每周帖子数，按语言分", m_more: "细节", m_tl: { "rules": "按出处能证明的最高阶段评；只藏公钥、只有自述的，最高阶段 2。", "stage-evidence": "阶段 3 到 5 要节点代码、发布版本或链上数据，SDK 和文档不够。", "categories": "三类只看两件事：主网上线没有，上线时是不是默认抗量子。", "network": "每天查一次各链的最新区块，近期没有新块的会标出来。", "algorithms": "每个算法标签的意思，和各方案在 NIST 走到哪一步。", "evidence": "只有原始出处能定阶段；项目自述只记为计划。", "xtalk": "只收和这条链有公开关系的人谈量子的帖子，每条都打开核对。", "charts": "所有图表都从同一份数据画出，没有手写数字。", "coverage": "前 200 名里自带网络的币，加上抗量子链和项目。", "updates": "每天自动巡查；阶段只由人改；每月按出处逐行复核。", "limits": "只看协议层，不评钱包、交易所和跨链桥。" }, at_ch_m: "每月帖子数，按语言分", at_gw: "按周", at_gm: "按月", at_month: (y, m) => `${y} 年 ${m} 月`, at_run_n: (k, n) => `本周第 ${k}/7 天：${n} 条，未画`, at_run_m: (k, d) => `本月进行中（第 ${k}/${d} 天）`, at_ctl: "图表范围和刻度", at_r2: "近 2 年", at_r5: "近 5 年", at_rall: "2018 年起", at_lin: "线性", at_log: "对数",
     at_posts: "帖子", at_en: "英文", at_zh: "中文", at_other: "其他语言", at_k_flag: "标记周", 
     at_chart_alt: (a, b) => `X 上每周提到量子和加密关键词的帖子数，${a} 至 ${b}，按语言叠放，高峰处有编号小旗`,
     at_flag: (n, d) => `高峰 ${n}，${d}：看同期发生的事`,
@@ -3046,7 +3064,12 @@ function snippets(c, e, l) {
     card: `<div><a href="${page}"><img src="${e.card[l]}" alt="${alt}" width="360" height="112"></a>\n<p style="margin:4px 0 0;font:12px/1.4 sans-serif;color:#5b5873">${credit}</p></div>`,
   };
 }
-const snipBox = (id, label, code) => `<div class="snip"><div class="snip-h"><span>${esc(label)}</span><button type="button" class="btn sm" data-copy="${id}">${esc(L("copy"))}</button></div><pre class="mono" id="${id}">${esc(code)}</pre></div>`;
+const snipBox = (id, label, code) => `<div class="snip"><div class="snip-h"><span>${esc(label)}</span><button type="button" class="btn sm" data-copy="${id}">${esc(L("copy"))}</button></div><pre class="mono" id="${id}">${zhKeepPre(esc(code))}</pre></div>`;
+/* a copy box (a citation, code) keeps its characters as they are, since they are what gets copied: in Chinese a number and the
+   Chinese characters beside it, and a "·" with the word before it, are held together by nowrap spans instead of no-break spaces */
+const zhKeepPre = (t) => lang !== "zh" ? t : t
+  .replace(new RegExp(`(?:[${ZH_CJK}] )?\\d+(?:[,.]\\d+)*%?(?: [${ZH_CJK}] \\d+(?:[,.]\\d+)*%?)*(?: [${ZH_CJK}])?`, "g"), (m) => / /.test(m) ? `<span class="zh-keep">${m}</span>` : m)
+  .replace(/([^\s>]) ·(?= )/g, '<span class="zh-keep">$1 ·</span>');
 /* each preview carries its real size (e.w, from the build), so the copy buttons below stay put while the images load: a tap
    meant for Copy never lands on the next row (an iPhone moved them 80 px, 12-09) */
 /* the previews load from this site itself (so they also work before launch and in a local preview); the copied code keeps the full address */
@@ -4103,6 +4126,15 @@ function glossify(root) {
       span.className = "term gl"; span.tabIndex = 0;
       span.dataset.title = g.t; span.dataset.def = g.d;
       mid.replaceWith(span); span.appendChild(mid);
+      /* a term is nowrap, and Chrome breaks at its end even before 、 or 」: the term and the punctuation around it stay together */
+      /* so is a character joined to the term by a no-break space (a number and its word, zhKeep): Chrome breaks there too */
+      const cl = /^(?:[、，。；：？！）」』】》”’…%,.;:?!)]+|\u00a0[^\s])/.exec(rest.nodeValue), op = /(?:[「『（《“‘(]|[^\s]\u00a0)$/.exec(node.nodeValue);
+      if ((cl || op) && m[0].length <= 14) {
+        const kp = document.createElement("span"); kp.className = "zh-keep"; span.before(kp);
+        if (op) kp.append(node.splitText(node.nodeValue.length - op[0].length));
+        kp.append(span);
+        if (cl) { const after = rest.splitText(cl[0].length); kp.append(rest); seen.add(g.t); node = after; continue; }
+      }
       seen.add(g.t); node = rest;
     }
   }

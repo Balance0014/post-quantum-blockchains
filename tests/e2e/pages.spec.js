@@ -104,14 +104,14 @@ test.describe('Chain pages', () => {
       await page.clock.setFixedTime(new Date(q + hours * 36e5));
       await page.goto(u('chains/bitcoin/'));
       // the prerendered page is drawn again in the browser, with the visitor's clock
-      if (old) await expect(fact, `${hours} h after the check`).toHaveText(/^\s*(Not checked in the last 36 hours|超过 36 小时未查询)\s*$/);
+      if (old) await expect(fact, `${hours} h after the check`).toHaveText(/^\s*(Not checked in the last 36 hours|超过\s36\s小时未查询)\s*$/);
       else await expect(fact, `${hours} h after the check`).toHaveText(/^\s*(Running|运行中|No recent blocks|近期无新区块|Check unavailable|暂时无法检查)/);
       const body = await page.locator('main').innerText();
-      expect(body, 'no "minutes ago" for a block').not.toMatch(/\d+ min (old|ago)|\d+ 分钟前/);
+      expect(body, 'no "minutes ago" for a block').not.toMatch(/\d+ min (old|ago)|\d+\s分钟前/);
       expect(body).toContain(b.time_utc.slice(11, 16) + ' UTC');
       const d = (b.queried_at_utc || net.checked_at_utc).slice(0, 10), [y, m, dd] = d.split('-');
       const en = `${+dd} ${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[m - 1]} ${y}`; // rule H: English pages write "2 Dec 2026"
-      expect(body).toMatch(new RegExp(`checked on ${en}|查询于 ${d}`));
+      expect(body).toMatch(new RegExp(`checked on ${en}|查询于\\s${d}`));
     }
   });
 
@@ -128,7 +128,7 @@ test.describe('Chain pages', () => {
     for (const v of ['ok', 'quiet', 'stalled', 'unknown']) expect(await n(v), v).toBe(0);
     await page.goto(u(`chains/${unread}/`));
     const fact = page.locator('.facts > div', { has: page.locator('dt', { hasText: /^(Network|网络)$/ }) }).locator('dd');
-    await expect(fact).toHaveText(/^\s*(Not checked in the last 36 hours|超过 36 小时未查询)\s*$/);
+    await expect(fact).toHaveText(/^\s*(Not checked in the last 36 hours|超过\s36\s小时未查询)\s*$/);
   });
 
   for (const id of ['bitcoin', 'algorand', 'raqcoin']) {
@@ -828,7 +828,7 @@ test.describe('Sharing and citing', () => {
     await expect(page.locator('.answer > .crd, .answer .crd-row > .crd')).toHaveCount(0);
     const crd = page.locator('.dhead .share-pop .crd');
     await expect(crd).toHaveCount(1);
-    await expect(crd).toHaveText(new RegExp(`^balance0014\\.github\\.io/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}chains/bitcoin/ · @balance0014 · .*v[\\d.]+ · .*(\\d{4}-\\d\\d-\\d\\d|\\d{1,2} [A-Z][a-z]{2} \\d{4}) · .*v[\\d.]+-bitcoin$`));
+    await expect(crd).toHaveText(new RegExp(`^balance0014\\.github\\.io/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}chains/bitcoin/\\s·\\s@balance0014\\s·\\s.*v[\\d.]+\\s·\\s.*(\\d{4}-\\d\\d-\\d\\d|\\d{1,2} [A-Z][a-z]{2} \\d{4})\\s·\\s.*v[\\d.]+-bitcoin$`));
     // the ID opens the original on /verify/
     const id = (await crd.first().locator('a').textContent()).trim();
     await page.goto(u('verify/'));
@@ -985,7 +985,7 @@ test.describe('Chain timelines', () => {
       await page.goto(u(`chains/${id}/`));
       const rows = page.locator('#d-prog .tlbox > ol.timeline > li.tl');
       const texts = await rows.locator('.txt').allTextContents();
-      for (const t of texts) expect(t, `${id}: a check is not an event`).not.toMatch(/\bchecked \d|network check|chain data check|核对于 \d/i);
+      for (const t of texts) expect(t, `${id}: a check is not an event`).not.toMatch(/\bchecked \d|network check|chain data check|核对于\s\d/i);
       const dates = ms.filter((m) => m.verified !== false && m.date).map((m) => day(m.date));
       expect(dates, `${id}: dates in the data run oldest to newest`).toEqual([...dates].sort());
       // dated rows are all in the main list, newest first (the data keeps them oldest first); a dateless row is never above a dated one
@@ -1017,7 +1017,7 @@ test.describe('Chain timelines', () => {
     for (const id of ['bitcoin', 'raqcoin', 'ethereum']) {
       await page.goto(u(`chains/${id}/`));
       await expect(page.locator('#d-prog .section-h .note-small'), id).toHaveText(/^(Latest: |最近：)/);
-      await expect(page.locator('#d-prog'), id).not.toContainText(/in the last 90 days|近 90 天已录入/);
+      await expect(page.locator('#d-prog'), id).not.toContainText(/in the last 90 days|近\s90\s天已录入/);
       const order = await page.locator('#d-prog').evaluate((s) => { const t = s.querySelector('.tlbox, .tl-nothing'), x = s.querySelector('.xtalk');
         return !t || !x || !!(t.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING); });
       expect(order, `${id}: X block after the timeline`).toBe(true);
@@ -1224,24 +1224,30 @@ for (const p of ['method/', 'edge-cases/', 'chains/bitcoin/', 'x/']) {
   });
 }
 
-// 0.7.6 (专页 12-10): each section of the method and edge-cases pages opens with one line: its rule restated, or "What this
-// covers:" where it has no single rule. Exceptions, each with its reason:
-const OPENS_WITHOUT_LINE = {
-  'method/': { stages: 'the six-stage table is the content itself and stays open', '': 'the glossary block (no heading id)' },
-  'edge-cases/': { review: 'one sentence pointing to the About page' },
-};
+// 0.7.7 patch (专页 12-10): a section's one-line opening states its rule; it never restates the heading. A section with no
+// single rule has no opening line (its heading already says what it covers), so no "What this covers:" lines.
+// Near-copy: the share of the line's content words (zh: characters) that the heading already has; above 0.6 fails.
+const STOP_EN = new Set('a an the and or of to in on at by for from with its it is are be what each how this that these those all every any as into than then their there which who whom your our we can do does not no only'.split(' '));
+const STOP_ZH = new Set([...'的和与及以每个一了是在有不也或而就都其这那各什么怎么如何']);
+const words = (t, zh) => new Set(zh ? [...t].filter((c) => /[\u4e00-\u9fff]/.test(c) && !STOP_ZH.has(c)).concat((t.match(/[A-Za-z0-9]+/g) || []).map((w) => w.toLowerCase()))
+  : (t.toLowerCase().match(/[a-z0-9]+/g) || []).filter((w) => !STOP_EN.has(w)).map((w) => w.replace(/(ies|es|s)$/, '')));
+const overlap = (line, head, zh) => { const L = words(line, zh), H = words(head, zh); return L.size ? [...L].filter((w) => H.has(w)).length / L.size : 0; };
+test('The near-copy measure trips on lines that restate their heading (the two that were removed)', () => {
+  expect(overlap('each filter, and what each of its options means.', 'Filters and what each option means', false)).toBeGreaterThan(0.6);
+  expect(overlap('首页上每个数字是怎么算的。', '首页数字怎么算', true)).toBeGreaterThan(0.6);
+});
 for (const p of ['method/', 'edge-cases/']) {
-  test(`Every section of /${p} opens with a one-line conclusion or "What this covers:"`, async ({ page, u, lang }) => {
+  test(`/${p}: each section's opening line states its rule, never restates the heading`, async ({ page, u, lang }) => {
     await page.goto(u(p));
     const secs = await page.evaluate(() => [...document.querySelectorAll('#app h2')].map((h) => {
       const n = h.nextElementSibling;
-      return { id: h.id, head: h.textContent.trim(), first: n && n.matches('p.m-tl') ? n.textContent.trim() : null };
-    }));
-    expect(secs.length).toBeGreaterThan(5);
-    const bad = secs.filter((s) => !(s.id in OPENS_WITHOUT_LINE[p]) && !s.first
-      // an edge case whose heading already gives the verdict ("… → stage 1") opens with it
-      && !(p === 'edge-cases/' && s.head.includes('→')));
-    expect(bad.map((s) => `${s.id}: ${s.head}`)).toEqual([]);
-    for (const s of secs.filter((x) => x.first)) expect(s.first.length, `${s.id}: one line`).toBeLessThan(lang === 'zh' ? 70 : 160);
+      return { id: h.id, head: h.textContent.trim(), line: n && n.matches('p.m-tl') ? n.textContent.trim() : null };
+    }).filter((s) => s.line));
+    expect(secs.length, 'the pages keep their rule lines').toBeGreaterThan(p === 'method/' ? 8 : 1);
+    for (const s of secs) {
+      expect(s.line, `${s.id}: no "What this covers:" line`).not.toMatch(/^(What this covers|本节内容)/);
+      expect(overlap(s.line, s.head, lang === 'zh'), `${s.id}: "${s.line}" restates "${s.head}"`).toBeLessThanOrEqual(0.6);
+      expect(s.line.length, `${s.id}: one line`).toBeLessThan(lang === 'zh' ? 70 : 160);
+    }
   });
 }
