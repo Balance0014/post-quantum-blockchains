@@ -18,14 +18,14 @@
    "DPoS": {
     "zh": "委托权益证明（DPoS）",
     "en": "Delegated Proof of Stake (DPoS)",
-    "def_zh": "持币人把币委托给验证者，每个验证者背后的委托量决定谁出块、投票分量多大。",
-    "def_en": "Holders delegate coins to validators, and the stake behind each validator decides who produces blocks and how much its vote counts."
+    "def_zh": "持币人投票选出一小组固定的出块者。",
+    "def_en": "Holders vote in a small, fixed set of block producers."
    },
    "PoA": {
     "zh": "权威证明（PoA）",
     "en": "Proof of Authority (PoA)",
-    "def_zh": "出块节点来自一份批准名单，由项目方、基金会或治理合约决定。",
-    "def_en": "Block producers come from an approved list, decided by the project, a foundation or a governance contract."
+    "def_zh": "出块的节点由项目方或基金会指定或批准。",
+    "def_en": "Block producers are picked or approved by the project or a foundation."
    },
    "BFT": {
     "zh": "节点名单共识",
@@ -1919,8 +1919,8 @@
    "name": "Whitechain"
   },
   "memecore": {
-   "consensus": "PoA",
-   "consensus_detail": "Validators chosen each epoch from stake delegated through the governance contract produce blocks with a PoA algorithm similar to Clique; the project describes Proof of Meme (PoM) as a framework for meme coin projects, not a consensus model",
+   "consensus": "DPoS",
+   "consensus_detail": "Holders stake $M on the validator delegating contract; each epoch a new set of up to 100 validators is selected from it and produces blocks with a PoA algorithm similar to Clique. The project describes Proof of Meme (PoM) as a framework for meme coin projects, not a consensus model",
    "supply_cap": 10000000000,
    "issuance": "capped-emission",
    "burn": true,
@@ -1929,12 +1929,22 @@
     {
      "field": "consensus",
      "url": "https://docs.memecore.com/guides/consensus.md",
-     "quote": "the selected validators produce blocks with a PoA consensus algorithm, which is similar to Clique"
+     "quote": "Both EOA and contract addresses can stake $M on the Validator Delegating Contract by calling the `stakeM` method and specifying the staked amount in the transaction."
     },
     {
      "field": "consensus_detail",
      "url": "https://docs.memecore.com/guides/consensus.md",
      "quote": "After the end of each epoch, a new set of validators will be selected from the governance delegation contract."
+    },
+    {
+     "field": "consensus_detail",
+     "url": "https://docs.memecore.com/guides/consensus.md",
+     "quote": "The validator list has a maximum limit, initially set to 100 validators."
+    },
+    {
+     "field": "consensus_detail",
+     "url": "https://docs.memecore.com/guides/consensus.md",
+     "quote": "the selected validators produce blocks with a PoA consensus algorithm, which is similar to Clique"
     },
     {
      "field": "supply_cap",

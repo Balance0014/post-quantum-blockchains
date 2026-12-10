@@ -45,8 +45,8 @@
    "items": [
     {
      "field": "data",
-     "en": "Consensus now reads Proof of Authority (PoA) · similar to Clique, was Proof of Authority (PoA) · Proof of Meme (PoM): the project's docs describe PoM as a framework for meme coin projects, not a consensus model.",
-     "zh": "共识改为「权威证明（PoA）· 类似 Clique」，原为「权威证明（PoA）· Proof of Meme（PoM）」：项目文档说 PoM 是给 meme 币项目的框架，不是共识模型。"
+     "en": "Consensus now reads Delegated Proof of Stake (DPoS) · PoA similar to Clique, was Proof of Authority (PoA) · Proof of Meme (PoM): holders stake $M on a validator delegating contract that picks up to 100 validators each epoch, and the docs say those validators produce blocks with a PoA algorithm similar to Clique. The docs describe PoM as a framework for meme coin projects, not a consensus model.",
+     "zh": "共识改为「委托权益证明（DPoS）· 类似 Clique 的 PoA」，原为「权威证明（PoA）· Proof of Meme（PoM）」：持币人把 $M 质押到验证者委托合约，每个周期从中选出最多 100 个验证者；文档说这些验证者用类似 Clique 的 PoA 算法出块。文档说 PoM 是给 meme 币项目的框架，不是共识模型。"
     }
    ]
   },

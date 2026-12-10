@@ -10840,15 +10840,15 @@
     "none"
    ],
    "consensus": {
-    "en": "Proof of Authority (PoA) · similar to Clique",
-    "zh": "权威证明（PoA）· 类似 Clique"
+    "en": "Delegated Proof of Stake (DPoS) · PoA similar to Clique",
+    "zh": "委托权益证明（DPoS）· 类似 Clique 的 PoA"
    },
    "holder_can_use_today": {
     "en": "Holders use the classical signatures of the chain's EVM-style accounts; no post-quantum option is public.",
     "zh": "持币人使用该链 EVM 类账户的传统签名；没有公开的抗量子选项。"
    },
    "note": {
-    "en": "A stage 0 rating reflects only what is public. It is not a judgment of the team's internal plans. MemeCore's validators are chosen each epoch by staking and delegation and produce blocks with a Proof of Authority algorithm; its docs describe Proof of Meme (PoM) as a framework for meme coin projects, not a consensus model.",
+    "en": "A stage 0 rating reflects only what is public. It is not a judgment of the team's internal plans. MemeCore's validators are chosen each epoch from stake delegated by holders and produce blocks with a Proof of Authority algorithm; its docs describe Proof of Meme (PoM) as a framework for meme coin projects, not a consensus model.",
     "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。MemeCore 的验证者每个周期按质押和委托选出，用权威证明（PoA）算法出块；它的文档说 Proof of Meme（PoM）是给 meme 币项目的框架，不是共识模型。"
    },
    "four": {
