@@ -1173,3 +1173,23 @@ test('The method versions table shows version, date and what changed, and no re-
   await expect(page.locator('table.mvt thead th')).toHaveText(lang === 'zh' ? ['版本', '生效日期', '改了什么'] : ['Version', 'In effect from', 'What changed']);
   await expect(page.locator('table.mvt tbody tr').first().locator('td')).toHaveCount(3);
 });
+
+// 0.7.6 (专页 12-10 audit: "a back-to-top button on long pages"): it is on every page since 0.7.4. On a computer it shows
+// past the first screen; on a phone only while the reader scrolls back up, so it never sits on the text being read.
+for (const p of ['method/', 'edge-cases/', 'chains/bitcoin/', 'x/']) {
+  test(`Back to top on a long page (${p}): shows when wanted, 44 px, returns to the top and to the title`, async ({ page, u, isMobile }) => {
+    await page.goto(u(p));
+    const b = page.locator('.totop'), vh = page.viewportSize().height;
+    await page.evaluate((y) => window.scrollTo(0, y), vh * 2.5); await page.waitForTimeout(250);
+    if (isMobile) {
+      await expect(b, 'hidden while reading down a phone screen').toBeHidden();
+      await page.evaluate((y) => window.scrollTo(0, y), vh * 2.2); await page.waitForTimeout(250);
+    }
+    await expect(b).toBeVisible();
+    const box = await b.boundingBox(); expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+    await expect(b).toHaveAttribute('aria-label', /.+/);
+    await b.click();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
+    await expect(page.locator('main h1, main').first()).toBeFocused();
+  });
+}
