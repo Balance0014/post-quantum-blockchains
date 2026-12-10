@@ -16,6 +16,17 @@ inline tags ("<b>不能。</b> 暂无"), since the punctuation already carries i
 Both languages also fail on a date written into a web address or path: the page script writes "2025-05-15" as
 "15 May 2025" on English pages, and must never do so inside a link label like "example.org/2025-05-15-upgrade".
 
+Locks from the bilingual review of 12-10 (双语审稿 §4), each red on the 0.7.4 pages and green after the fix:
+  - English pages: no machine date (2026-12-09) in visible text, a hover title or a label read aloud (E1);
+  - no raw "same" marker from the data where a source title belongs (P5/Z21);
+  - no label said twice in one control, a hidden copy beside its visible copy ("排序排序", Z16);
+  - no bracket or quote left open in a block of text, the sign of a cut in the wrong place (Z15);
+  - English text: American spelling (no judgement, finalise, optimise, rumour, labelled), key names as Ed25519, Sr25519,
+    secp256k1 and secp256r1, and no bare "PQ" before a word (post-quantum is spelled out; names such as PQ-WSH stay);
+  - Chinese text: 破解比特币 is always followed by 的签名 (what a quantum computer would break is the signatures);
+  - no retired Chinese chain name on a Chinese page: a chain whose Chinese page shows its English name keeps the old
+    name only as a search term (zh_aliases in data/chains.json), never in the text (§4, the 12-10 renames).
+
 Not checked, because they are not running text: scripts, styles, code samples (pre, code, kbd), elements marked
 with another language (the language switch), link text that is a URL or a repository path, and metadata other than
 the page title and description.
@@ -57,7 +68,10 @@ TEXT_ATTRS = ('data-def', 'data-title', 'data-tip', 'aria-label', 'placeholder',
 META_TEXT = {'description', 'og:title', 'og:description', 'og:image:alt', 'twitter:title', 'twitter:description', 'twitter:image:alt'}
 # what a shared link shows: the card image and locale must be the page's language too (an English post once showed the
 # English card under a Chinese title, because both languages used one image and nothing checked it)
-SHARE_IMAGE = {'en': re.compile(r'/og\.png$|/[^/]+(?<!-zh)\.png$'), 'zh': re.compile(r'-zh\.png$')}
+# 0.7.5: each page's own card is drawn at deploy time in a folder per language (og/<fingerprint>/<lang>/<page>.png);
+# the site card and the archived chain cards keep their -zh suffix
+SHARE_IMAGE = {'en': re.compile(r'^(?!.*/og/[0-9a-f]{10}/zh/).*(?:/og\.png|/[^/]+(?<!-zh)\.png)$'),
+               'zh': re.compile(r'/og/[0-9a-f]{10}/zh/.+\.png$|-zh\.png$')}
 SHARE_LOCALE = {'en': 'en_US', 'zh': 'zh_CN'}
 # Chinese punctuation is full width and carries its own space: a half-width space after it shows as a gap.
 ZH_PUNCT = '。，：；！？、'
@@ -177,6 +191,17 @@ def data_names():
     return names | (zh_words & en_words)
 
 
+_OG = {}
+
+
+def og_jobs(site):
+    """The cards the build named and scripts/og_cards.py has still to draw (og/jobs.json, removed once they are drawn)."""
+    if site not in _OG:
+        f = site / 'og' / 'jobs.json'
+        _OG[site] = {j['file'] for j in json.loads(f.read_text(encoding='utf-8'))['jobs']} if f.is_file() else set()
+    return _OG[site]
+
+
 def share_errors(rel, lang, sh, site):
     """A page's share card: an image of its own language that exists in the site, the same image for X, its locale."""
     if not any(k in sh for k in ('og:title', 'og:image', 'twitter:image')):
@@ -192,7 +217,7 @@ def share_errors(rel, lang, sh, site):
     if not SHARE_IMAGE[lang].search(img):
         out.append(f'{rel}: share image {img} is not the {lang} card')
     m = re.search(r'/post-quantum-blockchains/(.+)$', img)
-    if not m or not (site / m.group(1)).exists():
+    if not m or not ((site / m.group(1)).exists() or m.group(1) in og_jobs(site)):  # cards are drawn after the build (og_cards.py)
         out.append(f'{rel}: share image {img} is not in the site')
     if sh.get('og:locale') != SHARE_LOCALE[lang]:
         out.append(f'{rel}: og:locale {sh.get("og:locale")} on a {lang} page')
@@ -219,6 +244,138 @@ def glued_dates(rel, page):
             for m in GLUED.finditer(text)]
 
 
+ISO_DAY = re.compile(r'(?<![\w/.-])\d{4}-\d{2}-\d{2}(?![\w/]|-\w)')
+OPEN, CLOSE = '(（[「『“', ')）]」』”'
+REVIEW_SKIP = {'script', 'style', 'pre', 'code', 'kbd', 'samp', 'svg', 'template', 'noscript', 'textarea'}
+REVIEW_BLOCK = BLOCK | {'button', 'label', 'option', 'select'}
+
+
+class Tree(HTMLParser):
+    """The page as a tree (tag, attributes, children), for the checks that look at more than one piece of text."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.root = self.cur = {'tag': '', 'a': {}, 'kids': [], 'up': None}
+    def handle_starttag(self, tag, attrs):
+        n = {'tag': tag, 'a': dict(attrs), 'kids': [], 'up': self.cur}
+        self.cur['kids'].append(n)
+        if tag not in VOID:
+            self.cur = n
+    def handle_endtag(self, tag):
+        x = self.cur
+        while x['up'] is not None and x['tag'] != tag:
+            x = x['up']
+        if x['up'] is not None:
+            self.cur = x['up']
+    def handle_data(self, data):
+        self.cur['kids'].append(data)
+
+
+def _text(n):
+    out = []
+    def rec(x):
+        for k in x['kids']:
+            if isinstance(k, str):
+                out.append(k)
+            elif k['tag'] not in REVIEW_SKIP:
+                rec(k)
+    rec(n)
+    return re.sub(r'\s+', ' ', ''.join(out)).strip()
+
+
+def _open_mark(t):
+    """The first bracket or quote of a text left open or closed without opening, or None."""
+    st = []
+    for ch in t:
+        if ch in OPEN:
+            st.append(ch)
+        elif ch in CLOSE:
+            if st and OPEN.index(st[-1]) == CLOSE.index(ch):
+                st.pop()
+            else:
+                return ch
+    return st[0] if st else None
+
+
+EN_TEXT_LOCKS = [
+    (re.compile(r'\b(judgements?|finalis(e|ed|es|ing|ation)|optimis(e|ed|es|ing|ation)|rumour\w*|labelled)\b', re.I), 'British spelling'),
+    (re.compile(r'(?<![\w/.-])(ed25519|sr25519)(?![\w/-])'), 'key name in lower case (Ed25519, Sr25519)'),
+    (re.compile(r'(?<![\w/.-])Secp256[kr]1(?![\w/-])'), 'key name with a capital (secp256k1, secp256r1)'),
+    (re.compile(r'(?<![\w-])PQ (?=[a-z])'), 'the abbreviation "PQ" in running text (post-quantum)'),
+]
+ZH_TEXT_LOCKS = [(re.compile(r'破解比特币(?!的签名)'), '破解比特币 without 的签名')]
+
+_RETIRED_ZH = None
+def retired_zh():
+    """Chinese names a chain no longer shows: its zh_aliases, unless some chain still uses the name for display."""
+    global _RETIRED_ZH
+    if _RETIRED_ZH is None:
+        cs = json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']
+        shown = {c.get('zh_name') for c in cs}
+        _RETIRED_ZH = sorted({a for c in cs for a in c.get('zh_aliases') or [] if a not in shown}, key=len, reverse=True)
+    return _RETIRED_ZH
+
+
+def review_locks(rel, zh, page):
+    """The 12-10 bilingual review's page locks (see the module notes)."""
+    t = Tree()
+    t.feed(page)
+    out, blocks, cur = [], [], []
+    def walk(n, skip):
+        for k in n['kids']:
+            if isinstance(k, str):
+                if not skip:
+                    cur.append(k)
+                    if k.strip() == 'same':
+                        out.append(f'{rel}: the data marker "same" shows as text; the page says "Same source as above" / "同上"')
+                    for rx, what in (ZH_TEXT_LOCKS if zh else EN_TEXT_LOCKS):
+                        m = rx.search(k)
+                        if m:
+                            out.append(f'{rel}: {what}: {k.strip()[max(0, m.start() - 30):m.end() + 30]!r}')
+                    if not zh and ISO_DAY.search(k):
+                        out.append(f'{rel}: machine date on an English page: {k.strip()[:80]!r}')
+                continue
+            sk = skip or k['tag'] in REVIEW_SKIP
+            if not sk and not zh:
+                for at in ('title', 'aria-label'):
+                    v = k['a'].get(at) or ''
+                    if ISO_DAY.search(v):
+                        out.append(f'{rel}: machine date in {at} on an English page: {v[:80]!r}')
+            # a hidden copy and a visible copy of one label side by side (read as "Sort Sort", "排序排序")
+            if not sk:
+                sr, hid = set(), set()
+                def near(x, depth):
+                    for y in x['kids']:
+                        if isinstance(y, str):
+                            continue
+                        if 'sr' in (y['a'].get('class') or '').split():
+                            sr.add(_text(y))
+                        elif y['a'].get('aria-hidden') == 'true':
+                            hid.add(_text(y))
+                        elif depth < 3:
+                            near(y, depth + 1)
+                near(k, 0)
+                for lab in sorted((sr & hid) - {''}):
+                    out.append(f'{rel}: the label "{lab}" is said twice in one control (a hidden copy beside the visible one)')
+            block = k['tag'] in REVIEW_BLOCK
+            if block:
+                blocks.append(''.join(cur)); cur.clear()
+            walk(k, sk)
+            if block:
+                blocks.append(''.join(cur)); cur.clear()
+    walk(t.root, False)
+    blocks.append(''.join(cur))
+    for b in blocks:
+        b = re.sub(r'\s+', ' ', b).strip()
+        ch = b and _open_mark(b)
+        if ch:
+            out.append(f'{rel}: "{ch}" left unmatched in {b[:100]!r} (a text cut inside a bracket or quote?)')
+        if zh:
+            for nm in retired_zh():
+                if nm in b:
+                    out.append(f'{rel}: retired Chinese name {nm!r} in the text (the page shows the English name; the old one is a search term only): {b[:80]!r}')
+    return list(dict.fromkeys(out))
+
+
 def check(site):
     allowed = ALLOWED | data_names()
     errors = []
@@ -229,6 +386,7 @@ def check(site):
         page = p.read_text(encoding='utf-8')
         r.feed(page)
         errors += glued_dates(rel, page)
+        errors += review_locks(rel, zh, page)
         seen = set()
         errors += share_errors(rel, 'zh' if zh else 'en', r.share, site)
         if zh:
