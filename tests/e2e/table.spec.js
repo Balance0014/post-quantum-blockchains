@@ -191,49 +191,27 @@ test.describe('Chains table: filters', () => {
     expect(bad).toEqual([]);
   });
 
-  // 欠账总表 §6.8: the charts below the table follow its filters (PoW, say), say so above them, and come back with one tap
-  test('The charts follow the filters: PoW leaves only PoW chains in every chart, and "Show all chains" brings them back', async ({ page, u }) => {
+  // 0.7.8 T3 (专页 12-10): the charts under the table always count every chain: a filter or a search changes the table, never
+  // a chart (a chart that followed the filters lost whole rows, such as the algorithm map's multivariate row, and said why
+  // only in a line the reader had to find)
+  test('The charts count every chain (T3): a filter and a search leave every chart as it was', async ({ page, u }) => {
     await go(page, u);
-    const stackN = () => page.locator('#chartsb .stack button[data-stage]').evaluateAll((bs) => bs.reduce((a, b) => a + (+getComputedStyle(b).getPropertyValue('--n') || 0), 0));
-    const all = await stackN();
-    await expect(page.locator('#chf')).toBeHidden();
+    const look = () => page.evaluate(() => ({
+      stages: [...document.querySelectorAll('#fig-stages .sr-n')].map((e) => e.textContent),
+      years: [...document.querySelectorAll('#fig-years .yv')].map((e) => e.textContent),
+      algo: [...document.querySelectorAll('#fig-algo .amx tbody tr')].map((r) => r.textContent),
+    }));
+    const all = await look();
+    const top = await page.evaluate(() => window.PQ.chains.filter((c) => c.rank != null && c.category === 'needs_upgrade').length);
+    expect(all.stages.map(Number).reduce((a, b) => a + b, 0)).toBe(top);
+    await expect(page.locator('#chf')).toHaveCount(0); // no "the charts follow the filters" line
     if (await page.locator('#fopen').isVisible()) await page.locator('#fopen').click();
     await page.locator('#fsheet .fbtn[data-k="cons"][data-v="PoW"]').click();
     if (await page.locator('.fs-done').isVisible()) await page.locator('.fs-done').click();
-    await expect(page.locator('#chf')).toBeVisible();
-    await expect(page.locator('#chf')).toContainText(String(await shown(page)));
-    const n = await stackN();
-    expect(n, 'the stage chart counts only PoW chains').toBeLessThan(all);
-    // the redrawn year chart draws its bars (no entrance animation left waiting)
-    const fy = page.locator('#fig-years');
-    const fold = fy.locator('.mf-b');
-    if (await fold.isVisible() && await fold.getAttribute('aria-expanded') !== 'true') await fold.click(); // folded on a phone
-    const bars = page.locator('#fig-years .mbars i');
-    if (await bars.count()) await expect.poll(() => bars.first().evaluate((i) => i.getBoundingClientRect().height)).toBeGreaterThan(0);
-    expect(n).toBeGreaterThan(0);
-    // the same count from the page's data: ranked chains that need upgrading and pass the filter
-    const want = await page.evaluate(() => window.PQ.chains.filter((c) => c.rank != null && c.category === 'needs_upgrade').map((c) => c.id));
-    await allRows(page);
-    const rows = await page.locator('#tbody tr.row[data-id]').evaluateAll((rs) => rs.map((r) => r.dataset.id));
-    expect(n).toBe(want.filter((id) => rows.includes(id)).length);
-    await page.locator('#chf [data-clear]').click();
-    await expect(page.locator('#chf')).toBeHidden();
-    expect(await stackN()).toBe(all);
-  });
-
-  // 专页 12-10: the charts follow the filters, never the search box; with a search term, matching or not, the line says so
-  test('With a search term, matching or not, the line above the charts says the search box does not change them', async ({ page, u, lang }) => {
-    await go(page, u);
-    const all = await page.evaluate(() => window.PQ.chains.length);
-    const says = lang === 'zh' ? '搜索框' : 'search box';
-    await page.locator('#q').fill('zzqqxx');
-    await expect(page.locator('#chf')).toBeVisible();
-    await expect(page.locator('#chf')).toContainText(says);
-    await expect(page.locator('#chf')).toContainText(String(all));
+    expect(await shown(page)).toBeLessThan(await page.evaluate(() => window.PQ.chains.length));
+    expect(await look(), 'a filter leaves the charts as they were').toEqual(all);
     await page.locator('#q').fill('bitcoin');
-    await expect(page.locator('#chf')).toContainText(says);
-    await page.locator('#q').fill('');
-    await expect(page.locator('#chf')).toBeHidden();
+    expect(await look(), 'a search leaves the charts as they were').toEqual(all);
   });
 
   // 欠账总表 §6.8: an option with no chain is greyed but still answers a tap: the table stays as it is and a note says why

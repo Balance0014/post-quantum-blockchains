@@ -561,9 +561,9 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
   test('Signature standards (§6.2): each standard leads with its NIST status and the chains using it; its designers sit in a fold; every other submission starts folded', async ({ page, u, request }) => {
     test.skip((await request.get(u('designers/'))).status() !== 200, 'designers page not built');
     await page.goto(u('designers/'));
-    // the standards come before the designer lookup
+    // 0.7.8 (专页 12-10): the designer lookup comes first, right under the lede, then the standards
     const top = async (sel) => (await page.locator(sel).first().boundingBox()).y;
-    expect(await top('.dz-std')).toBeLessThan(await top('#dzq'));
+    expect(await top('#dzq')).toBeLessThan(await top('.dz-std'));
     // FIPS 204 and 205 final on 13 Aug 2024, FIPS 206 in development, SP 800-208 final on 29 Oct 2020 (NIST's pages)
     const card = (id) => page.locator(`#a-${id}`);
     for (const id of ['crystals-dilithium', 'sphincs-plus']) {

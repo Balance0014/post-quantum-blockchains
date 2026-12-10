@@ -1,0 +1,9 @@
+family,stage,chains,chain_ids
+lattice,2,9,asentum bnb-chain cardano ethereum qanplatform quantaureum retium sei stellar
+lattice,3,2,tezos tron
+lattice,4,10,aere-network algorand bittensor near nexus q-bitx starknet sui verona zetaphy
+lattice,5,16,abelian cellframe dilithion discrete kvanta5 mercatura neptune-privacy pqch qorechain qtcchain quantumcoin quantus soqucoin splendor-quantum tidecoin xcoin
+hash,2,3,aptos bnb-chain cardano
+hash,4,2,nervos-ckb pearl
+hash,5,12,cellframe genoryn minima mochimo neptune-cash parano1d pqch qbit qrl qtcchain quantumcoin xcoin
+multivariate,5,1,raqcoin
