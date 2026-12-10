@@ -18758,6 +18758,208 @@
     },
     "supports": "Release v32.0.0, which adds ML-DSA-65 (FIPS 204) signatures for native account keys."
    }
+  },
+  {
+   "id": "zetaphy",
+   "name": "ZETAPHY",
+   "zh_name": null,
+   "aliases": [],
+   "pinyin": [],
+   "ticker": "ZTPHY",
+   "kind": "upgrading",
+   "network_status": "mainnet",
+   "layer": "L1",
+   "coingecko_id": null,
+   "mcap_rank": null,
+   "stage": 4,
+   "stage_label": "Mainnet opt-in",
+   "algo": {
+    "en": "Opt-in ML-DSA-44 (FIPS 204) account keys",
+    "zh": "可选用的 ML-DSA-44（FIPS 204）账户密钥"
+   },
+   "algo_chips": [
+    "fips204"
+   ],
+   "consensus": {
+    "en": "Proof of Stake (PoS) · CometBFT",
+    "zh": "权益证明（PoS）· CometBFT"
+   },
+   "holder_can_use_today": {
+    "en": "An account can use an ML-DSA-44 key as an option, and an ECDSA account can hand control to an ML-DSA-44 key (a \"quantum lock\"), after which its ECDSA key is refused. secp256k1 stays the default.",
+    "zh": "账户可以选用 ML-DSA-44 密钥；ECDSA 账户也可以把控制权交给一个 ML-DSA-44 密钥（「量子锁」），之后它的 ECDSA 密钥会被拒绝。默认仍是 secp256k1。"
+   },
+   "note": {
+    "en": "Mainnet has one validator, run by the project, and no external audit. Validator consensus keys are Ed25519; validators that register a vote key also sign their votes with ML-DSA-44. The node code is a patch to cosmos/evm v0.7.3 in the project's setup script, under the Business Source License 1.1. We did not check the bridges to BNB Chain and Base. Chain data can be read only from the project's own node and explorer (the Cosmos chain registry also lists only the project's); we found no third-party explorer. The first post-quantum-signed transaction sends 0.01 ZTPHY from an account to itself. We cannot confirm that the running node was built from this code: the setup script also accepts a prebuilt program.",
+    "zh": "主网只有 1 个验证者，由项目方运营，没有外部审计。验证者共识密钥是 Ed25519；登记了投票密钥的验证者，投票时另加 ML-DSA-44 签名。节点代码是项目安装脚本里对 cosmos/evm v0.7.3 的补丁，许可是 Business Source License 1.1。我们没有核实通往 BNB Chain 和 Base 的跨链桥。链上数据只能从项目方自己运行的节点和浏览器读到（Cosmos chain-registry 里登记的也是项目方的），没有找到第三方浏览器。第一笔抗量子签名的交易是同一账户转给自己 0.01 ZTPHY。无法确认正在运行的节点程序就是用这份代码编译的：安装脚本也接受预编译的程序。"
+   },
+   "four": {
+    "today": {
+     "en": "An account can use an ML-DSA-44 key as an option, and an ECDSA account can hand control to an ML-DSA-44 key (a \"quantum lock\"), after which its ECDSA key is refused. secp256k1 stays the default.",
+     "zh": "账户可以选用 ML-DSA-44 密钥；ECDSA 账户也可以把控制权交给一个 ML-DSA-44 密钥（「量子锁」），之后它的 ECDSA 密钥会被拒绝。默认仍是 secp256k1。"
+    },
+    "watch": {
+     "en": "Mainnet has one validator, run by the project, and no external audit. Validator consensus keys are Ed25519; validators that register a vote key also sign their votes with ML-DSA-44. The node code is a patch to cosmos/evm v0.7.3 in the project's setup script, under the Business Source License 1.1. We did not check the bridges to BNB Chain and Base. Chain data can be read only from the project's own node and explorer (the Cosmos chain registry also lists only the project's); we found no third-party explorer. The first post-quantum-signed transaction sends 0.01 ZTPHY from an account to itself. We cannot confirm that the running node was built from this code: the setup script also accepts a prebuilt program.",
+     "zh": "主网只有 1 个验证者，由项目方运营，没有外部审计。验证者共识密钥是 Ed25519；登记了投票密钥的验证者，投票时另加 ML-DSA-44 签名。节点代码是项目安装脚本里对 cosmos/evm v0.7.3 的补丁，许可是 Business Source License 1.1。我们没有核实通往 BNB Chain 和 Base 的跨链桥。链上数据只能从项目方自己运行的节点和浏览器读到（Cosmos chain-registry 里登记的也是项目方的），没有找到第三方浏览器。第一笔抗量子签名的交易是同一账户转给自己 0.01 ZTPHY。无法确认正在运行的节点程序就是用这份代码编译的：安装脚本也接受预编译的程序。"
+    },
+    "can": {
+     "en": "A holder can set up an account with an ML-DSA-44 key and move coins to it, or quantum-lock an existing ECDSA account to an ML-DSA-44 key.",
+     "zh": "持币人可以建一个用 ML-DSA-44 密钥的账户并把币转过去，也可以给现有的 ECDSA 账户加量子锁，交给 ML-DSA-44 密钥控制。"
+    },
+    "next": {
+     "en": "Making ML-DSA-44 keys the default for new accounts (stage 5 on this site), more validators and an external audit.",
+     "zh": "把 ML-DSA-44 密钥设为新账户的默认（本站阶段 5）、增加验证者以及外部审计。"
+    }
+   },
+   "stage_basis": {
+    "en": "Mainnet accepts ML-DSA-44 account keys, checked by the node's signature verification, and an ML-DSA-44-signed transfer is confirmed in block 274,826; secp256k1 stays the default, so holders opt in.",
+    "zh": "主网接受 ML-DSA-44 账户密钥，由节点的签名验证检查，第 274,826 个区块里已确认一笔 ML-DSA-44 签名的转账；默认仍是 secp256k1，持币人可自选。"
+   },
+   "pq_mainnet_since": {
+    "date": "2026-11-29",
+    "basis": "deployment",
+    "event": {
+     "en": "First ML-DSA-44-signed transfer confirmed on mainnet (block 274,826, 14:15:31 UTC).",
+     "zh": "主网确认第一笔 ML-DSA-44 签名的转账（第 274,826 个区块，14:15:31 UTC）。"
+    },
+    "source_url": "https://129-221-199-191.sslip.io/rest/cosmos/tx/v1beta1/txs/C69DB036A01214F6859D8B926F7D687540A0A0F8680DC507F2ED9D496B4F7A04",
+    "grade": "primary"
+   },
+   "latest_step": {
+    "date": "2026-12-03",
+    "text": "The project's validator operator account was quantum-locked to an ML-DSA-44 key (block 341,040).",
+    "zh": "项目方的验证者运营账户加了量子锁，交给 ML-DSA-44 密钥控制（第 341,040 个区块）。"
+   },
+   "milestones": [
+    {
+     "date": "2026-11-13",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "Mainnet zetaphy_3659-1 (EVM chain id 3659) block 1.",
+     "zh": "主网 zetaphy_3659-1（EVM 链 ID 3659）第 1 个区块。",
+     "status": {
+      "en": "Live",
+      "zh": "运行中"
+     },
+     "source_url": "https://129-221-199-191.sslip.io/rest/cosmos/base/tendermint/v1beta1/blocks/1",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-11-29",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "First ML-DSA-44-signed transfer confirmed on mainnet (block 274,826).",
+     "zh": "主网确认第一笔 ML-DSA-44 签名的转账（第 274,826 个区块）。",
+     "status": {
+      "en": "Live, opt-in",
+      "zh": "已上线，可选用"
+     },
+     "source_url": "https://129-221-199-191.sslip.io/rest/cosmos/tx/v1beta1/txs/C69DB036A01214F6859D8B926F7D687540A0A0F8680DC507F2ED9D496B4F7A04",
+     "verified": true
+    },
+    {
+     "date": "2026-12-03",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "The project's validator operator account was quantum-locked to an ML-DSA-44 key (block 341,040).",
+     "zh": "项目方的验证者运营账户加了量子锁，交给 ML-DSA-44 密钥控制（第 341,040 个区块）。",
+     "status": {
+      "en": "Confirmed",
+      "zh": "已确认"
+     },
+     "source_url": "https://129-221-199-191.sslip.io/rest/cosmos/tx/v1beta1/txs/B81864953E55AC0509392AE78D1D3291D4292F90DC42765B0673030B2D0B2891",
+     "verified": true,
+     "progress": false
+    }
+   ],
+   "unverified": [
+    {
+     "claim": {
+      "en": "Two contracts (ZetaphyPQCheques and ZetaphyPQOfflineOrders) verify ML-DSA-44 signatures through a precompile.",
+      "zh": "两个合约（ZetaphyPQCheques 和 ZetaphyPQOfflineOrders）通过预编译合约验证 ML-DSA-44 签名。"
+     },
+     "reason": {
+      "en": "Stated by the project; we did not check the contracts.",
+      "zh": "项目方的说法；我们没有核实这两个合约。"
+     },
+     "url": "https://github.com/pospos191-alt/zetaphy/blob/main/docs/QUANTUM-READINESS.md"
+    }
+   ],
+   "searched": [
+    "pospos191-alt/zetaphy: README (license), zetaphy-chain/setup-node.sh at commit 372a5e6 (ML-DSA-44 key type, signature check, quantum lock), releases",
+    "Public REST node: latest block, block 1, transactions in blocks 274,826 and 341,040, bonded validators (one), mint and staking parameters, read on 2026-12-10",
+    "Submission issue #29 (the submitter works on the project)"
+   ],
+   "sources": [
+    "https://github.com/pospos191-alt/zetaphy/blob/372a5e6ab8d488d1496aee4b3c7c28457f5ba4a9/zetaphy-chain/setup-node.sh#L1240-L1278",
+    "https://github.com/pospos191-alt/zetaphy/blob/372a5e6ab8d488d1496aee4b3c7c28457f5ba4a9/zetaphy-chain/setup-node.sh#L1465-L1540",
+    "https://github.com/pospos191-alt/zetaphy/blob/372a5e6ab8d488d1496aee4b3c7c28457f5ba4a9/zetaphy-chain/setup-node.sh#L10119-L10320",
+    "https://129-221-199-191.sslip.io/rest/cosmos/tx/v1beta1/txs/C69DB036A01214F6859D8B926F7D687540A0A0F8680DC507F2ED9D496B4F7A04"
+   ],
+   "network": {
+    "probe": {
+     "preset": "cosmos-rest",
+     "url": "https://129-221-199-191.sslip.io/rest"
+    },
+    "block_interval_s": 5.0,
+    "block_interval_source": "https://129-221-199-191.sslip.io/rest",
+    "block_interval_note": "No published target; measured on the project's public REST node: blocks 454,670 to 455,670 took 5,026 s on 2026-12-10.",
+    "view_url": "https://explorer.sawasdeecoin.com/?network=mainnet",
+    "source_kind": "project",
+    "probe_source": "The project's own public REST node; the Cosmos chain registry lists the same node (rpc.sawasdeecoin.com) and the project's explorer, and no third-party explorer was found (2026-12-10)."
+   },
+   "code": {
+    "repo": "pospos191-alt/zetaphy"
+   },
+   "last_reviewed": "2026-12-10",
+   "migration": {
+    "value": "available",
+    "en": "A ZETAPHY holder can move coins to an account with an ML-DSA-44 key, or quantum-lock an ECDSA account to an ML-DSA-44 key; secp256k1 accounts keep working, so moving is the holder's choice.",
+    "zh": "ZETAPHY 持币人可以把币转到用 ML-DSA-44 密钥的账户，或给 ECDSA 账户加量子锁交给 ML-DSA-44 密钥；secp256k1 账户照常可用，转不转由持币人决定。",
+    "source_url": "https://github.com/pospos191-alt/zetaphy/blob/372a5e6ab8d488d1496aee4b3c7c28457f5ba4a9/zetaphy-chain/setup-node.sh#L10119-L10320",
+    "grade": "primary",
+    "date": "2026-11-29"
+   },
+   "audit": {
+    "value": "none_found",
+    "en": "The project says there is no external audit (its submission to this tracker).",
+    "zh": "项目方说明没有外部审计（向本站提交时所写）。",
+    "source_url": "https://github.com/Balance0014/post-quantum-blockchains/issues/29",
+    "grade": "official"
+   },
+   "extra_sources": [
+    {
+     "label": "Node code: ML-DSA-44 key type, Cloudflare CIRCL v1.6.3 (pinned commit)",
+     "url": "https://github.com/pospos191-alt/zetaphy/blob/372a5e6ab8d488d1496aee4b3c7c28457f5ba4a9/zetaphy-chain/setup-node.sh#L1465-L1540"
+    },
+    {
+     "label": "Node code: quantum lock, ECDSA refused after the lock (pinned commit)",
+     "url": "https://github.com/pospos191-alt/zetaphy/blob/372a5e6ab8d488d1496aee4b3c7c28457f5ba4a9/zetaphy-chain/setup-node.sh#L10119-L10320"
+    }
+   ],
+   "checks": [
+    {
+     "date": "2026-12-10",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "Chain data check: the transfer in block 274,826 is signed with a /zetaphy.crypto.mldsa44.PubKey key and succeeded (code 0); one validator is bonded.",
+     "zh": "链上数据核查：第 274,826 个区块里的转账用 /zetaphy.crypto.mldsa44.PubKey 密钥签名，执行成功（code 0）；只有 1 个验证者在质押。",
+     "status": {
+      "en": "Checked",
+      "zh": "已核查"
+     },
+     "source_url": "https://129-221-199-191.sslip.io/rest/cosmos/tx/v1beta1/txs/C69DB036A01214F6859D8B926F7D687540A0A0F8680DC507F2ED9D496B4F7A04",
+     "nothing_found": false
+    }
+   ],
+   "basis_cite": {
+    "url": "https://github.com/pospos191-alt/zetaphy/blob/372a5e6ab8d488d1496aee4b3c7c28457f5ba4a9/zetaphy-chain/setup-node.sh#L1240-L1278",
+    "label": {
+     "en": "Node code: ML-DSA-44 signature check",
+     "zh": "节点代码：ML-DSA-44 签名检查"
+    },
+    "supports": "The ante signature check accepts ML-DSA-44 public keys next to secp256k1 (patch to cosmos/evm v0.7.3, pinned commit)."
+   }
   }
  ],
  "not_listed_reasons": {

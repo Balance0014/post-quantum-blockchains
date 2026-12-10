@@ -3509,6 +3509,34 @@
     "last_commit": "2026-12-01"
    },
    "status": "ok"
+  },
+  "zetaphy": {
+   "threshold_min": 10,
+   "block": {
+    "ok": true,
+    "height": 455696,
+    "time_utc": "2026-12-10T02:49:16Z",
+    "queried_at_utc": "2026-12-10T02:49:21Z",
+    "age_minutes": 0.1,
+    "source": "https://129-221-199-191.sslip.io/rest",
+    "reads": 3,
+    "heights_seen": [
+     455695,
+     455696
+    ]
+   },
+   "code": {
+    "repo": "pospos191-alt/zetaphy",
+    "release": "zetaphyd-d9844796c709",
+    "release_date": "2026-11-14",
+    "prerelease": false,
+    "branch": "main",
+    "commits_90d": 356,
+    "bot_commits_90d": 7,
+    "queried_at_utc": "2026-12-10T02:49:38Z",
+    "last_commit": "2026-12-09"
+   },
+   "status": "ok"
   }
  }
 }
