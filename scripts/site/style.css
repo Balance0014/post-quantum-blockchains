@@ -2142,8 +2142,11 @@ table.cmp tbody th{width:10rem;font-size:var(--t-xs);letter-spacing:.06em;text-t
 .card-src{font-size:var(--t-xs);color:var(--ink-3);margin:var(--sp-2) 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:2px var(--sp-4)}
 @media (max-width:860px){
   .mk-wrap{grid-template-columns:1fr;gap:var(--sp-5)}
-  .mk-out{order:-1} /* phones: the image first, the choices under it */
-  .mk-cv canvas{max-height:60vh}
+  .mk-out{order:-1;container-type:inline-size} /* phones: the image first, the choices under it */
+  /* the image box keeps one height whatever the size or style (that of the square, the tallest): a choice under it never
+     moves the page or the button under the finger (12-10 audit: "Telegram square" moved the page in Chrome, the button in Safari) */
+  .mk-cv{height:min(100cqw,60vh);align-items:center}
+  .mk-cv canvas{max-height:100%}
   .fx-two{grid-template-columns:1fr}
 }
 @media (max-width:640px){
