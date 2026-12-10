@@ -102,6 +102,51 @@ test.describe('The reader\'s place never flashes', () => {
   });
 });
 
+// 0.7.8 (专页 12-10): the theme's first frame, on its own. A visitor who never chose a theme sees the dark page from the very
+// first frame the browser paints, also when the system is set to light (where a page that followed the system would flash
+// light). Each frame is sampled from the start of the document (requestAnimationFrame runs before each paint), and the colour
+// the frame paints behind the page is worked out as the browser does: the root's background, else the body's (which the
+// canvas takes), else the canvas colour of the page's colour scheme. Firefox runs the first callback before the root element
+// exists; that frame holds none of the page and is not counted, but the next one must already be dark.
+const paint = () => {
+  const fr = []; window.__paint = fr;
+  const clear = (c) => !c || c === 'transparent' || /^rgba\(.*,\s*0\)$/.test(c);
+  const tick = () => {
+    const de = document.documentElement, b = document.body;
+    if (!de) fr.push(null);
+    else {
+      const h = getComputedStyle(de), bb = b && getComputedStyle(b).backgroundColor;
+      fr.push(!clear(h.backgroundColor) ? h.backgroundColor : !clear(bb) ? bb : /^(only )?dark$/.test(h.colorScheme.trim()) ? 'canvas-dark' : 'canvas-light');
+    }
+    if (fr.length < 30) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+};
+const lum = (c) => c === 'canvas-dark' ? 0 : c === 'canvas-light' ? 1 : ((m) => (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255)(c.match(/[\d.]+/g).map(Number));
+const painted = async (page) => { await expect.poll(() => page.evaluate(() => window.__paint.length)).toBeGreaterThanOrEqual(5); return (await page.evaluate(() => window.__paint)).filter(Boolean); };
+
+test.describe('The first frame is dark for a visitor who never chose a theme, also with the system set to light', () => {
+  test.use({ colorScheme: 'light' });
+  test.beforeEach(async ({ page }) => { await page.addInitScript(paint); });
+  test('Home, a chain page, method, milestones and attention paint dark from their first frame', async ({ page, u }) => {
+    for (const p of ['', 'chains/bitcoin/', 'method/', 'milestones/', 'attention/']) {
+      await page.goto(u(p));
+      const fr = await painted(page);
+      expect(fr.length, `/${p}: frames sampled`).toBeGreaterThan(0);
+      expect(fr.filter((c) => lum(c) > 0.2), `/${p}: frames painted light`).toEqual([]);
+      expect(await page.evaluate(() => [localStorage.getItem('pq-theme'), document.documentElement.getAttribute('data-theme'), document.querySelector('meta[name="theme-color"]').content]), `/${p}`)
+        .toEqual([null, 'dark', '#0d0c13']);
+    }
+  });
+  test('The measure sees a light frame: a reader who chose light gets light from the first frame', async ({ page, u }) => {
+    await page.addInitScript(() => { try { localStorage.setItem('pq-theme', 'light'); } catch (e) {} });
+    await page.goto(u('chains/bitcoin/'));
+    const fr = await painted(page);
+    expect(fr.length).toBeGreaterThan(0);
+    expect(fr.filter((c) => lum(c) <= 0.2), 'frames painted dark').toEqual([]);
+  });
+});
+
 // 0.7.6 (专页 12-10): after Back the milestones page shows every view state as the reader left it: each chart open or
 // folded, "Show all" under the running-time chart, and the months chart's range
 test('Milestones: every chart fold, "Show all" and the months range come back after leaving the page and pressing Back', async ({ page, u }) => {
