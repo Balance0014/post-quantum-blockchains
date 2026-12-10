@@ -133,3 +133,24 @@ test.describe('No meta labels in the chrome', () => {
     expect(t2).not.toContain('$');
   });
 });
+
+// 专页 12-10: every page in the sitemap has "Share this page", except the pages listed here, each with its reason
+const NO_SHARE = {
+  'make/': 'the image maker: what it makes is shared as the image and its ready text, which carry their own links',
+  'fix/': 'the correction form: a form to fill in, not a page to pass on',
+};
+test('Every page in the sitemap has "Share this page", except the maker and the correction form (专页 12-10)', async ({ page, request, lang, browserName, isMobile }) => {
+  test.skip(browserName !== 'chromium' || isMobile, 'one pass per language: the menu is the same markup on every engine and size, tested there by the other share tests');
+  test.setTimeout(240000);
+  const xml = await (await request.get('sitemap.xml')).text();
+  const paths = [...xml.matchAll(/<loc>[^<]*?\/post-quantum-blockchains\/([^<]*)<\/loc>/g)].map((m) => m[1])
+    .filter((p) => (lang === 'zh') === p.startsWith('zh/') || (lang === 'zh' && p === 'zh/'));
+  expect(paths.length).toBeGreaterThan(100);
+  const missing = [];
+  for (const p of paths) {
+    if (p.replace(/^zh\//, '') in NO_SHARE) continue;
+    await page.goto(p);
+    if (!(await page.locator('.share-b[aria-controls]').count())) missing.push(`${p}: no "Share this page"`);
+  }
+  expect(missing).toEqual([]);
+});

@@ -8,6 +8,23 @@ const base = require('@playwright/test');
 const ORIGIN = process.env.BASE_URL ? new URL(process.env.BASE_URL).origin : `http://127.0.0.1:${+process.env.E2E_PORT || 8090}`;
 const SITE = `${ORIGIN}/post-quantum-blockchains/`;
 
+// Off CI the web fonts are answered with DejaVu (tests/e2e/fonts, Latin subset, its license beside it), the font that Firefox
+// and WebKit on Linux, the CI machines, fall back to when Google Fonts are blocked. A run on a Mac then lays text out as wide
+// as CI does: in 0.7.5 the 16:9 comparisons fit with the Mac's fallback (Helvetica) and not with CI's, which only CI found.
+// In CI (CI=true) the web fonts are blocked and each engine falls back on its own, as before; FALLBACK_FONTS=<folder> picks
+// another folder of the same four files, FALLBACK_FONTS= (empty) turns the stand-in off.
+const FB = process.env.FALLBACK_FONTS ?? (process.env.CI ? '' : require('path').join(__dirname, 'fonts')), FB_HOST = 'fonts.gstatic.com', FB_DIR = '/pq-fallback/'; // the host the site's font-src allows
+const FB_CSS = [['Inter', 'DejaVuSans'], ['Space Grotesk', 'DejaVuSans'], ['JetBrains Mono', 'DejaVuSansMono']].map(([fam, f]) =>
+  `@font-face{font-family:'${fam}';font-weight:100 550;src:url(https://${FB_HOST}${FB_DIR}${f}.ttf)}@font-face{font-family:'${fam}';font-weight:551 900;src:url(https://${FB_HOST}${FB_DIR}${f}-Bold.ttf)}`).join('');
+const outside = (route) => {
+  const url = new URL(route.request().url());
+  if (FB && url.hostname === 'fonts.googleapis.com') return route.fulfill({ status: 200, contentType: 'text/css', body: FB_CSS });
+  if (FB && url.hostname === FB_HOST && url.pathname.startsWith(FB_DIR)) return route.fulfill({ status: 200, contentType: 'font/ttf', path: require('path').join(FB, url.pathname.slice(FB_DIR.length)) });
+  return route.request().resourceType() === 'document'
+    ? route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>outside</title>' })
+    : route.fulfill({ status: 200, contentType: { stylesheet: 'text/css', script: 'text/javascript', font: 'font/woff2' }[route.request().resourceType()] || 'text/plain', body: '' });
+};
+
 const test = base.test.extend({
   lang: async ({}, use, info) => use(info.project.metadata.lang),
   // a site path in the test's language: u('method/') is /zh/method/ in a Chinese run
@@ -20,12 +37,11 @@ const test = base.test.extend({
     if (browserName === 'webkit') await page.addInitScript(() => { document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = '*{content-visibility:visible !important}'; document.head.appendChild(s); }); });
     // Firefox and WebKit have no clipboard permission to grant; their copy buttons are tested without reading it back
     try { await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: ORIGIN }); } catch (e) { /* not supported by this engine */ }
-    await context.route((url) => url.origin !== ORIGIN, (route) => (route.request().resourceType() === 'document'
-      ? route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>outside</title>' })
-      : route.fulfill({ status: 200, contentType: { stylesheet: 'text/css', script: 'text/javascript', font: 'font/woff2' }[route.request().resourceType()] || 'text/plain', body: '' })));
+    await context.route((url) => url.origin !== ORIGIN, outside);
     // (an empty 200 with the right type, not a 204: WebKit logs an error for a stylesheet that is not text/css)
     page.on('pageerror', (e) => errors.push(`script error: ${e.message}`));
-    page.on('console', (m) => { if (m.type() === 'error' && !/status of 404|Failed to load resource/.test(m.text())) errors.push(`console: ${m.text()}`); });
+    // (Firefox reports a stand-in font download it abandons when a test moves on: the test's own fonts, not the site's)
+    page.on('console', (m) => { if (m.type() === 'error' && !/status of 404|Failed to load resource/.test(m.text()) && !(FB && m.text().includes(`${FB_HOST}${FB_DIR}`))) errors.push(`console: ${m.text()}`); });
     page.on('response', (r) => {
       const t = r.request().resourceType();
       if (r.url().startsWith(ORIGIN) && r.status() >= 400 && t !== 'document') errors.push(`${r.status()} ${t} ${r.url()}`);

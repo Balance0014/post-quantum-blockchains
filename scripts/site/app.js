@@ -9,8 +9,10 @@ const OUT = {};
    so the first paint stays and the main thread is free. A page without prerendered markup is rendered here. */
 let HYD = !PRE && !!document.querySelector("#app > *");
 let VIEW_NOW = "";
-const put = (id, html) => { if (HYD) return; let h = tocRows(oneDateStyle(typeof html === "function" ? html() : html));
-  if (id === "app" && VIEW_NOW in PG_SHARE && (VIEW_NOW !== "home" || D.page === "home")) h = h.includes("<!--pg-share-->") ? h.replace("<!--pg-share-->", pgShare(VIEW_NOW)) : h.replace("</h1>", `</h1>${pgShare(VIEW_NOW)}`); if (PRE) OUT[id] = h; else document.getElementById(id).innerHTML = h; };
+const put = (id, html) => { if (HYD) return; let h = oneDateStyle(typeof html === "function" ? html() : html);
+  if (id === "app" && pgPath(VIEW_NOW) != null && (VIEW_NOW !== "home" || D.page === "home")) h = h.includes("<!--pg-share-->") ? h.replace("<!--pg-share-->", pgShare(VIEW_NOW)) : h.replace("</h1>", `</h1>${pgShare(VIEW_NOW)}`);
+  h = tocRows(h); /* after the share button goes in: on a text page it is one more block beside the contents list */
+  if (PRE) OUT[id] = h; else document.getElementById(id).innerHTML = h; };
 /* 12-09 hotfix: a text page's contents list (the left column on a wide screen) spans exactly the rows of the blocks beside
    it. It spanned 99 rows; the empty ones each added a row gap, a blank screen below the text of /data/, /about/, /questions/.
    The rows are counted in the page's own markup: the elements directly inside the list's parent, the list left out. */
@@ -354,7 +356,7 @@ const UI = {
     cum_note: (n, k, y) => `${k} of the ${n} dated chains arrived in ${y}.`,
     cum_total: "chains", nd_note: (n) => `Not shown: no source for the start date (${n}).`,
     tap_open: "Tap again to open", copy_link: "Copy a link to this section", link_copied: "Link copied",
-    grp_more: (n) => `+${n} more`, cum_zoom: "(zoomed in)", cat_split: (t, r, st) => `${t} are in the CoinGecko top 200 by market cap, the ones the home cards count${r ? `; ${r} are not${st != null ? ` (all at stage ${st})` : ""}` : ""}.`, chf: (n, t) => `The charts follow the filters: ${n} of ${t} chains.`, chf_all: "Show all chains", f_zero: "No chain is in this group yet.", f_zero_f: "No chain is left in this group with the other filters chosen.", show_all: (n) => `Show all ${n} chains`, show_less: "Show fewer", fs_open: "Filter", fs_h: "Filter the list", fs_done: (n) => `Show ${n} ${n === 1 ? "chain" : "chains"}`, fs_close: "Close filters", am_open: (n) => `Show all ${n} chains`, am_close: "Show the summary only", sub_h: "Chain missing?", sub_p: "Submit it with a primary source.", src_site: "This site's data (each entry links its primary source)", howc: "How the numbers are counted", theme_to_light: "Switch to light mode", theme_to_dark: "Switch to dark mode", cl_algo: "Matched by algorithm or label", cl_all: (n) => `Show all ${n} in the table`, dym: "Did you mean: ", ln_up: "upgrading", ln_nat: "native", see_native: "See the post-quantum native chains", list_more: (n) => `Show ${n} more`, list_less: "Show fewer",
+    grp_more: (n) => `+${n} more`, cum_zoom: "(zoomed in)", cat_split: (t, r, st) => `${t} are in the CoinGecko top 200 by market cap, the ones the home cards count${r ? `; ${r} are not${st != null ? ` (all at stage ${st})` : ""}` : ""}.`, chf: (n, t) => `The charts follow the filters: ${n} of ${t} chains.`, chf_q: "The search box does not change them.", chf_q_all: (t) => `The charts show all ${t} chains; the search box does not change them.`, chf_all: "Show all chains", f_zero: "No chain is in this group yet.", f_zero_f: "No chain is left in this group with the other filters chosen.", show_all: (n) => `Show all ${n} chains`, show_less: "Show fewer", fs_open: "Filter", fs_h: "Filter the list", fs_done: (n) => `Show ${n} ${n === 1 ? "chain" : "chains"}`, fs_close: "Close filters", am_open: (n) => `Show all ${n} chains`, am_close: "Show the summary only", sub_h: "Chain missing?", sub_p: "Submit it with a primary source.", src_site: "This site's data (each entry links its primary source)", howc: "How the numbers are counted", theme_to_light: "Switch to light mode", theme_to_dark: "Switch to dark mode", cl_algo: "Matched by algorithm or label", cl_all: (n) => `Show all ${n} in the table`, dym: "Did you mean: ", ln_up: "upgrading", ln_nat: "native", see_native: "See the post-quantum native chains", list_more: (n) => `Show ${n} more`, list_less: "Show fewer",
     th_cov: "Availability", th_prog: "Latest milestone",
     prog_n90: (n) => `${n} recorded ${n === 1 ? "milestone" : "milestones"} in the last 90 days`, prog_none: "None recorded",
     ss: { std: "NIST standard", sel: "NIST-selected, not final", var: "Variant · no outside review", hash: "Stateful hash-based", nonstd: "Not a NIST or IETF standard", custom: "Custom scheme", none: "No post-quantum scheme" },
@@ -689,7 +691,7 @@ const UI = {
     cum_note: (n, k, y) => `有日期的 ${n} 条中，${k} 条是 ${y} 年上线的。`,
     cum_total: "条", nd_note: (n) => `未显示：日期暂无出处（${n}）。`,
     tap_open: "再点一次打开", copy_link: "复制本节链接", link_copied: "链接已复制",
-    grp_more: (n) => `另有 ${n} 条`, cum_zoom: "（放大）", cat_split: (t, r, st) => `其中 ${t} 条在 CoinGecko 市值前 200，首页卡片算的就是这些${r ? `；另 ${r} 条不在前 200${st != null ? `（都在阶段 ${st}）` : ""}` : ""}。`, chf: (n, t) => `图表跟随筛选：${t} 条链中的 ${n} 条。`, chf_all: "看全部链", f_zero: "目前没有链属于这一项。", f_zero_f: "在已选的其他筛选条件下，这一项没有链。", show_all: (n) => `显示全部 ${n} 条`, show_less: "收起", fs_open: "筛选", fs_h: "筛选列表", fs_done: (n) => `看这 ${n} 条`, fs_close: "关闭筛选", am_open: (n) => `展开全部 ${n} 条链`, am_close: "只看汇总", sub_h: "漏了哪条链？", sub_p: "附出处提交。", src_site: "本站数据（每条附原始出处）", howc: "数字怎么算的", theme_to_light: "切换到浅色模式", theme_to_dark: "切换到深色模式", cl_algo: "按算法或标签匹配到的链", cl_all: (n) => `在表格里看全部 ${n} 条`, dym: "你要找的是不是：", ln_up: "升级中", ln_nat: "原生", see_native: "看原生抗量子链", list_more: (n) => `展开其余 ${n} 条`, list_less: "收起",
+    grp_more: (n) => `另有 ${n} 条`, cum_zoom: "（放大）", cat_split: (t, r, st) => `其中 ${t} 条在 CoinGecko 市值前 200，首页卡片算的就是这些${r ? `；另 ${r} 条不在前 200${st != null ? `（都在阶段 ${st}）` : ""}` : ""}。`, chf: (n, t) => `图表跟随筛选：${t} 条链中的 ${n} 条。`, chf_q: "搜索框不影响图表。", chf_q_all: (t) => `图表显示全部 ${t} 条链，不受搜索框影响。`, chf_all: "看全部链", f_zero: "目前没有链属于这一项。", f_zero_f: "在已选的其他筛选条件下，这一项没有链。", show_all: (n) => `显示全部 ${n} 条`, show_less: "收起", fs_open: "筛选", fs_h: "筛选列表", fs_done: (n) => `看这 ${n} 条`, fs_close: "关闭筛选", am_open: (n) => `展开全部 ${n} 条链`, am_close: "只看汇总", sub_h: "漏了哪条链？", sub_p: "附出处提交。", src_site: "本站数据（每条附原始出处）", howc: "数字怎么算的", theme_to_light: "切换到浅色模式", theme_to_dark: "切换到深色模式", cl_algo: "按算法或标签匹配到的链", cl_all: (n) => `在表格里看全部 ${n} 条`, dym: "你要找的是不是：", ln_up: "升级中", ln_nat: "原生", see_native: "看原生抗量子链", list_more: (n) => `展开其余 ${n} 条`, list_less: "收起",
     th_cov: "可用范围", th_prog: "最新里程碑",
     prog_n90: (n) => `近 90 天已录入的里程碑 ${n} 条`, prog_none: "暂无抗量子里程碑记录。",
     ss: { std: "NIST 标准", sel: "NIST 已选定，尚非正式标准", var: "变体 · 未经外部评估", hash: "有状态哈希签名", nonstd: "非 NIST/IETF 标准", custom: "自研方案", none: "尚无抗量子方案" },
@@ -1645,8 +1647,13 @@ const shareURL = (k, u, t) => { const mk = { x: "x", telegram: "tg" }[k]; if (mk
     reddit: `https://www.reddit.com/submit?url=${U}&title=${Tt}`, linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${U}` }[k]; };
 const ogTitle = () => (document.querySelector('meta[property="og:title"]') || {}).content || document.title;
 /* the main pages share themselves from a button by the title; the address is the page's canonical one */
-const PG_SHARE = { home: "", x: "x/", attention: "attention/", milestones: "milestones/", official: "official/", designers: "designers/", changes: "changes/" };
-const pgShare = (view) => `<div class="pg-share">${shareMenu({ id: "page", label: L("sh_page"), date: D.asof, url: D.site_url + (view === "changes" && D.issue ? `changes/${D.issue}/` : PG_SHARE[view]) })}${view === "home" ? btnMake("k=overview&s=top20") : ""}</div>`;
+const PG_SHARE = { home: "", x: "x/", attention: "attention/", milestones: "milestones/", official: "official/", designers: "designers/", changes: "changes/",
+  method: "method/", data: "data/", about: "about/", disclaimer: "disclaimer/", verify: "verify/" };
+/* the page a "Share this page" button shares: a listed view, a text page (use, edge-cases, questions: its own slug) or a
+   version archive (v/0.6/); null for a page without the button (专页 12-10: every page in the sitemap has it, the maker and
+   the correction form aside, tests/e2e/share.spec.js) */
+const pgPath = (view) => view in PG_SHARE ? PG_SHARE[view] : view === "archive" && D.arch ? `v/${D.arch.version}/` : D.doc && view === D.doc.slug ? `${view}/` : null;
+const pgShare = (view) => `<div class="pg-share">${shareMenu({ id: "page", label: L("sh_page"), date: D.asof, url: D.site_url + (view === "changes" && D.issue ? `changes/${D.issue}/` : pgPath(view)) })}${view === "home" ? btnMake("k=overview&s=top20") : ""}</div>`;
 function shareMenu(o) {
   const pop = `sh-${o.id}`;
   const rows = [
@@ -2018,12 +2025,16 @@ function chartsHTML(stackFrom = D.chains) {
 let chartsKey = "";
 function syncCharts() {
   const box = document.getElementById("chartsb"), line = document.getElementById("chf");
-  const key = KEYS.map((k) => String(state[k])).join("|");
-  if (!box || !line || key === chartsKey) return;
-  const first = !chartsKey; chartsKey = key;
-  const on = KEYS.some((k) => state[k] != null);
-  if (first && !on) return; /* the page as built already shows every chain */
+  if (!box || !line) return;
+  const key = KEYS.map((k) => String(state[k])).join("|"), on = KEYS.some((k) => state[k] != null), q = !!(state.q || "").trim();
   const list = D.chains.filter((c) => matches(c, { q: "" }));
+  /* the charts follow the filters, never the search box (a search finds one coin; a chart of one chain or none says
+     nothing): with a search term the line says so, matches or not (专页 12-10) */
+  line.innerHTML = on ? `${esc(L("chf")(list.length, D.chains.length))}${q ? " " + esc(L("chf_q")) : ""} <button type="button" class="link-btn" data-clear>${esc(L("chf_all"))}</button>`
+    : q ? esc(L("chf_q_all")(D.chains.length)) : "";
+  if (key === chartsKey) return;
+  const first = !chartsKey; chartsKey = key;
+  if (first && !on) return; /* the page as built already shows every chain */
   /* the stage chart picks a stage itself: it leaves out the stage and group filters, so every stage stays there to pick,
      the chosen one marked */
   const stackFrom = D.chains.filter((c) => matches(c, { q: "", stage: null, scope: null }));
@@ -2034,7 +2045,6 @@ function syncCharts() {
   box.querySelectorAll(".mf").forEach((e) => { const o = open.has(e.id); e.classList.toggle("open", o); const b = e.querySelector(".mf-b"); if (b) b.setAttribute("aria-expanded", String(o)); });
   box.querySelectorAll(".fig").forEach((f) => f.classList.add("in")); /* a redraw is an update: no entrance animation to wait for */
   glossify(box);
-  line.innerHTML = on ? `${esc(L("chf")(list.length, D.chains.length))} <button type="button" class="link-btn" data-clear>${esc(L("chf_all"))}</button>` : "";
 }
 /* the rows on screen right now (a phone hides the rows past FIRST_M until "Show all") */
 function showCount(n) {

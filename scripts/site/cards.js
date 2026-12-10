@@ -137,7 +137,9 @@
       const prev = out[out.length - 1];
       const glue = prev != null && ((b && /^[一-鿿]/.test(t) && /[一-鿿]$/.test(prev) && !b.has(off))
         || (/\d\s*$/.test(prev) && (UNIT.test(t) || UNIT_EN.test(t))) || (UNIT.test(t) && /[万亿千百]$/.test(prev))
-        || (/^\s+$/.test(t) && LBL_ZH.test(prev)) || ((LBL.test(prev) || LBL_ZH.test(prev)) && NUM_START.test(t)) || /[（「『《【(\[]$/.test(prev));
+        || (/^\s+$/.test(t) && LBL_ZH.test(prev)) || ((LBL.test(prev) || LBL_ZH.test(prev)) && NUM_START.test(t)) || /[（「『《【(\[]$/.test(prev)
+        /* a stage number and its name ("2 · Proposal", 「2 · 提案」): never a line ending in "·" */
+        || (/^·/.test(t) && /\d\s*$/.test(prev)) || (/\d\s*·\s*$/.test(prev) && /^\S/.test(t)));
       if (glue) out[out.length - 1] = prev + t; else out.push(t);
       off += t.length;
     }
@@ -451,7 +453,7 @@
          holder can do today, still exposed, next */
       const L0 = pad, LW = 452, R0 = pad + LW + 44, RW = W2 - R0 - pad;
       let ly = await nameRow(x, c, L0, y + 6, 54, 40, LW) + 12;
-      const t0 = fit(x, hold(c, true), LW, 2, [34, 32, 30], 600, HEAD, false), t = t0.ls.length ? t0 : fit(x, hold(c, true), LW, 3, [32, 30], 600, HEAD); role("key", t.px); x.fillStyle = useCol(c);
+      const t0 = fit(x, hold(c, true), LW, 2, [34, 32, 30], 600, HEAD, false), t1 = t0.ls.length ? t0 : fit(x, hold(c, true), LW, 3, [32, 30], 600, HEAD, false), t = t1.ls.length ? t1 : fit(x, hold(c, true), LW, 4, [30], 600, HEAD); role("key", t.px); x.fillStyle = useCol(c);
       ly = lines(x, t.ls, L0, ly + t.px, Math.round(t.px * 1.2)) - Math.round(t.px * 0.2) + 14;
       scale(x, c.stage, L0, ly, LW, 38); ly += 38 + 32;
       role("key", fnt(x, 600, 30, SANS)); x.fillStyle = C.ink; x.fillText(clamp(x, `${L("stage_word")} ${c.stage} · ${stageName(c.stage)}`, LW, 1)[0], L0, ly);
@@ -516,8 +518,8 @@
     /* the top line: "Now at stage N: name" (a stage change) or the milestone's kind and date, then what it means for holders */
     const t = fit(x, m.line, full, 1, land ? [40, 36, 32, 30] : [46, 42, 38, 34], 600, HEAD); role("key", t.px); x.fillStyle = C.acc;
     y = lines(x, t.ls, pad, y + t.px, t.px) - Math.round(t.px * 0.7);
-    const h2 = fit(x, m.sub, full, 1, land ? [28, 26, 24] : [32, 30, 28], 600, HEAD); x.fillStyle = useCol(c);
-    y = lines(x, h2.ls, pad, y + Math.round(h2.px * 1.5), h2.px) - Math.round(h2.px * 0.7) + (land ? 22 : 30);
+    const h2s = land ? [28, 26, 24] : [32, 30, 28], h21 = fit(x, m.sub, full, 1, h2s, 600, HEAD, false), h2 = h21.ls.length ? h21 : fit(x, m.sub, full, 2, h2s, 600, HEAD), h2l = h2.ls.length > 1 ? Math.round(h2.px * 1.2) : h2.px; x.fillStyle = useCol(c);
+    y = lines(x, h2.ls, pad, y + Math.round(h2.px * 1.5), h2l) - Math.round(h2.px * 0.7) + (land ? 22 : 30);
     const sw = land ? 520 : full, sh = land ? 38 : 46;
     scale(x, f.kind === "stage" ? f.to : c.stage, pad, y, sw, sh, f.kind === "stage" ? f.from : undefined);
     if (f.kind === "stage") { role("key", fnt(x, 600, 30, MONO)); x.fillStyle = C.acc2; const mv = w("moved")(f.from, f.to);
@@ -717,7 +719,7 @@
      can use it today at the readable size; the scheme, what is still exposed and the next stage in short forms written for
      images (the scheme's status and names; the published figure or the stage rule's own words; the next stage's name) */
   async function cmpLand(x, W2, cs, y, bottom, pad) {
-    const K = role("key", SZ === "tg" ? 27 : 30), klh = Math.round(K * 1.15), blh = 27, g = 14, full = W2 - pad * 2, ms = Math.round(K * 1.1), ph = K + 14;
+    const K = role("key", SZ === "tg" ? 27 : 30), klh = Math.round(K * 1.15), blh = 27, full = W2 - pad * 2, ms = Math.round(K * 1.1), ph = K + 14;
     /* the lines a text takes at a width (9 when it cannot fit, as a word wider than the width), remembered */
     const memo = new Map(), nL = (t, wd, wt, px, fam, max = 4) => { const key = `${wt}|${px}|${fam}|${wd}|${max}|${t}`; if (memo.has(key)) return memo.get(key);
       fnt(x, wt, px, fam); const l = whole(x, t || "—", wd, max), v = l ? l.length : 9; memo.set(key, v); return v; };
@@ -740,15 +742,24 @@
       nL(d.use[0], wd[2], 600, K, SANS, 2) * klh + (d.use[1] ? nL(d.use[1], wd[2], 500, 22, SANS, 3) * blh : 0),
       nL(d.t[0], wd[3], 500, 22, SANS) * blh, nL(d.t[1], wd[4], 500, 22, SANS) * blh, nL(d.t[2], wd[5], 500, 22, SANS) * blh);
     const headH = (wd) => Math.max(...heads.map((h, i) => h ? nL(h, wd[i], 600, 21, SANS, 2) : 1)) * 22 + 8;
-    let best = null;
-    for (const a0 of nameC) for (const a1 of stageC) for (const useW of useC) {
-      const rest = full - a0 - a1 - useW - g * 5;
-      for (let a = 100; a <= rest - 200; a += 10) for (let b2 = 100; b2 <= rest - a - 100; b2 += 10) {
-        const wd = [a0, a1, useW, a, b2, rest - a - b2], h = headH(wd) + data.reduce((s2, d) => s2 + rowH(d, wd), 0);
-        if (!best || h < best.h) best = { h, wd };
+    const opt = (g) => { let best = null;
+      for (const a0 of nameC) for (const a1 of stageC) for (const useW of useC) {
+        const rest = full - a0 - a1 - useW - g * 5;
+        for (let a = 100; a <= rest - 200; a += 10) for (let b2 = 100; b2 <= rest - a - 100; b2 += 10) {
+          const wd = [a0, a1, useW, a, b2, rest - a - b2], h = headH(wd) + data.reduce((s2, d) => s2 + rowH(d, wd), 0);
+          if (!best || h < best.h) best = { h, wd, g };
+        }
       }
-    }
-    const wd = best.wd, X = []; let xx = pad; for (const v of wd) { X.push(Math.round(xx)); xx += v + g; }
+      return best; };
+    /* the published figures' sources, in one note under the table: "Source: Glassnode (Bitcoin) · …" */
+    const srcs = data.filter((d) => d.es).map((d) => zh() ? `${srcOf(SF.pub(d.c))}（${d.nm}）` : `${srcOf(SF.pub(d.c))} (${d.nm})`);
+    fnt(x, 500, 22, SANS); const fnL = srcs.length ? whole(x, w("src_l") + srcs.join(" · "), full, 2) || clamp(x, w("src_l") + srcs.join(" · "), full, 2) : [];
+    const fnH = fnL.length ? fnL.length * blh + 6 : 0;
+    /* columns 14 px apart; 10 px only where that is what lets the table fit (a wide fallback font, CI 12-10) */
+    let best = opt(14); if (best.h + fnH + data.length * 4 > bottom - y) { const b10 = opt(10); if (b10.h < best.h) best = b10; }
+    /* and the table up to 16 px closer under the title, only by what it lacks */
+    y -= Math.min(16, Math.max(0, best.h + fnH + data.length * 4 - (bottom - y)));
+    const g = best.g, wd = best.wd, X = []; let xx = pad; for (const v of wd) { X.push(Math.round(xx)); xx += v + g; }
     const rows = data.map((d) => {
       fnt(x, 600, K, HEAD); const nm = whole(x, d.nm, wd[0] - ms - 10, 1) || whole(x, d.nm, wd[0] - ms - 10, 2) || clamp(x, d.nm, wd[0] - ms - 10, 2);
       fnt(x, 500, 22, SANS); const sn = whole(x, d.st, wd[1] - d.pw - 10, 2) || clamp(x, d.st, wd[1] - d.pw - 10, 2);
@@ -756,10 +767,6 @@
       fnt(x, 500, 22, SANS); const note = d.use[1] ? whole(x, d.use[1], wd[2], 3) || clamp(x, d.use[1], wd[2], 3) : [];
       const body = d.t.map((t, i) => { fnt(x, 500, 22, SANS); return whole(x, t || "—", wd[3 + i], 4) || clamp(x, t || "—", wd[3 + i], 4); });
       return Object.assign({}, d, { nm, sn, use, note, body, h: rowH(d, wd) }); });
-    /* the published figures' sources, in one note under the table: "Source: Glassnode (Bitcoin) · …" */
-    const srcs = data.filter((d) => d.es).map((d) => zh() ? `${srcOf(SF.pub(d.c))}（${d.nm}）` : `${srcOf(SF.pub(d.c))} (${d.nm})`);
-    fnt(x, 500, 22, SANS); const fnL = srcs.length ? whole(x, w("src_l") + srcs.join(" · "), full, 2) || clamp(x, w("src_l") + srcs.join(" · "), full, 2) : [];
-    const fnH = fnL.length ? fnL.length * blh + 6 : 0;
     fnt(x, 600, 21, SANS); const hl = heads.map((h, i) => h ? (whole(x, h, wd[i], 1) || whole(x, h, wd[i], 2) || clamp(x, h, wd[i], 2)) : []);
     const hh = headH(wd);
     let gapR = 26; const total = () => hh + fnH + rows.reduce((t2, r) => t2 + r.h + gapR, 0);
@@ -787,8 +794,12 @@
     const land = W2 > H, pad = land ? 48 : 56;
     let y = await head(x, W2, pad, fmtDate(D.asof));
     const bottom = foot(x, W2, H, pad, { hook: m.hook, addr: m.addr, by: j.by, fix: SZ !== "og", fixId: m.fixId });
-    let t = fit(x, m.line, W2 - pad * 2, land ? 1 : 2, land ? [34] : [42, 38, 34], 600, HEAD);
-    const ttl = () => { role("head", t.px); fnt(x, 600, t.px, HEAD); x.fillStyle = C.ink; y = lines(x, t.ls, pad, y + t.px + 6, Math.round(t.px * 1.2)) + (land ? 4 : 14); };
+    let t = land ? fit(x, m.line, W2 - pad * 2, 1, [34], 600, HEAD, false) : fit(x, m.line, W2 - pad * 2, 2, [42, 38, 34], 600, HEAD);
+    /* a wide fallback font (Linux without the web fonts, CI 12-10) takes the 16:9 title 15 px past one line: its letters 1 px
+       closer first, a second line only after that */
+    let tr = 0; if (land && !t.ls.length && "letterSpacing" in x) { x.letterSpacing = "-1px"; const t2 = fit(x, m.line, W2 - pad * 2, 1, [34], 600, HEAD, false); x.letterSpacing = "0px"; if (t2.ls.length) { t = t2; tr = -1; } }
+    if (land && !t.ls.length) t = fit(x, m.line, W2 - pad * 2, 2, [34], 600, HEAD);
+    const ttl = () => { role("head", t.px); fnt(x, 600, t.px, HEAD); x.fillStyle = C.ink; if (tr) x.letterSpacing = `${tr}px`; y = lines(x, t.ls, pad, y + t.px + 6, Math.round(t.px * 1.2)) + (land ? 4 : 14); if (tr) x.letterSpacing = "0px"; };
     if (land) { ttl(); await cmpLand(x, W2, cs, y, bottom, pad); return; }
     /* the square is measured first and drawn after: when the rows still need room with every cell in its short form, the
        headline gives up its second line (one line at 34 to 30 px, the square's headline minimum) */
@@ -801,13 +812,14 @@
        "KuCoin Community Chain" in four columns) takes a second or third line, then the marks get smaller; never a smaller
        name and never an ellipsis */
     const nameFit = (m2) => cs.map((c) => { for (const n of [1, 2, 3]) for (const px of [28, 27]) { fnt(x, 600, px, HEAD); const l = whole(x, name(c), cw - m2 - 10, n); if (l) return { px, l }; } return null; });
-    let ms = 44, nmF = nameFit(ms); if (nmF.some((o) => !o)) { ms = 32; nmF = nameFit(ms); }
+    let ms = 44, nmF = nameFit(ms), stack = false; if (nmF.some((o) => !o)) { ms = 32; nmF = nameFit(ms); }
+    if (nmF.some((o) => !o)) { const st = nameFit(-10); if (st.every(Boolean)) { stack = true; nmF = st; } }
     nmF = nmF.map((o, i) => o || (fnt(x, 600, 27, HEAD), { px: 27, l: clamp(x, name(cs[i]), cw - ms - 10, 3) }));
     nmF.forEach((o) => role("key", o.px));
     const nms = nmF.map((o) => o.l), nlh = (i) => Math.round(nmF[i].px * 1.12);
-    const headH = Math.max(ms, ...nmF.map((o, i) => o.l.length > 1 ? nlh(i) * o.l.length : 0));
+    const headH = stack ? ms + 10 + Math.max(...nmF.map((o, i) => nlh(i) * o.l.length)) : Math.max(ms, ...nmF.map((o, i) => o.l.length > 1 ? nlh(i) * o.l.length : 0));
     const avail = () => bottom - (y + tH() + headH + 22);
-    const fs = 22, lh = Math.round(Math.max(fs, FLOOR) * 1.25), labH = 34, ph = K + 14; let gapR = 18;
+    const fs = 22, lh = Math.round(Math.max(fs, FLOOR) * 1.25), ph = K + 14; let gapR = 18, labH = 34;
     const pws = cs.map((c) => { fnt(x, 600, K, MONO); return x.measureText(String(c.stage)).width + ph * 0.8; });
     const stL = cs.map((c, i) => { fnt(x, 500, fs, SANS); const m2 = cw - pws[i] - 10; return whole(x, stageName(c.stage), m2, 1) || whole(x, stageName(c.stage), m2, 2) || clamp(x, stageName(c.stage), m2, 2); });
     const stageH = Math.max(ph, ...stL.map((l) => l.length * lh));
@@ -830,10 +842,15 @@
       short[sw] = true; fill(sw, 7); stuck = new Set();
     } };
     shrink();
-    if (height() > avail() && t.ls.length > 1) { const t1 = fit(x, m.line, W2 - pad * 2, 1, [34, 32, 30], 600, HEAD, false); if (t1.ls.length === 1) { t = t1; shrink(); } }
+    if (height() > avail() && t.ls.length > 1) { const t1 = fit(x, m.line, W2 - pad * 2, 1, [34, 32, 30], 600, HEAD, false); if (t1.ls.length === 1) { t = t1; shrink(); }
+      else if ("letterSpacing" in x) { x.letterSpacing = "-1px"; const t2 = fit(x, m.line, W2 - pad * 2, 1, [34, 32, 30], 600, HEAD, false); x.letterSpacing = "0px"; if (t2.ls.length === 1) { t = t2; tr = -1; shrink(); } } }
+    /* last, only by what is still missing (a wide fallback font, CI 12-10): rows 6 px apart, then each label 6 px closer to its row */
+    while (height() > avail() && !caps.includes(99) && gapR > 6) gapR -= 2;
+    while (height() > avail() && !caps.includes(99) && labH > 28) labH -= 2;
     if (height() > avail() || caps.includes(99)) CUTS.push(`compare rows: ${cs.map((c) => c.id).join(",")} need ${height()} of ${avail()} px`);
     ttl();
-    for (let i = 0; i < cs.length; i++) { await mark(x, cs[i], X(i), y + (headH - ms) / 2, ms); const px = fnt(x, 600, nmF[i].px, HEAD); x.fillStyle = C.ink;
+    for (let i = 0; i < cs.length; i++) { await mark(x, cs[i], X(i), stack ? y : y + (headH - ms) / 2, ms); const px = fnt(x, 600, nmF[i].px, HEAD); x.fillStyle = C.ink;
+      if (stack) { lines(x, nms[i], X(i), y + ms + 10 + px * 0.92, nlh(i)); continue; }
       lines(x, nms[i], X(i) + ms + 10, nms[i].length > 1 ? y + (headH - nlh(i) * nms[i].length) / 2 + px * 0.92 : y + headH / 2 + px * 0.36, nlh(i)); }
     y += headH + 22;
     const extra = Math.max(0, Math.min(24, Math.floor((bottom - y - height()) / 5)));

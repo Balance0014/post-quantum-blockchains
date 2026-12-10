@@ -1368,8 +1368,12 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
   .kpis .kpi .l{font-size:12.5px;line-height:1.38}
   .kpi.xk .xk-n{display:none} /* "claims only" is in the figure's definition (ⓘ) */
   /* the list: search, sort and a "Filter" button on one line; filters and legend live in the sheet */
-  .toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-2)}
-  .toolbar .search,.toolbar .tb-acts{grid-column:1 / -1}
+  .toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"q acts" "sort f";gap:var(--sp-2)}
+  /* the list's share and image links as two icons beside the search, not a row of their own (CI 12-10: that row put the
+     first coin past two screens); their names stay for screen readers */
+  .toolbar .search{grid-area:q}.toolbar .tb-acts{grid-area:acts;flex-wrap:nowrap}.toolbar #sortdd{grid-area:sort}.toolbar .fopen{grid-area:f}
+  .tb-acts .btn{min-width:44px;min-height:44px;padding:0;justify-content:center}
+  .tb-acts .btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .toolbar .search input{min-height:44px;font-size:16px}
   .fopen{display:inline-flex;min-height:44px}
   .fsheet{position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:86dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:0;background:var(--surface);border-radius:var(--r-xl,18px) var(--r-xl,18px) 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.25);transform:translateY(105%);visibility:hidden;transition:transform 220ms ease,visibility 0s linear 220ms}

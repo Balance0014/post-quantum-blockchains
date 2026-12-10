@@ -221,6 +221,21 @@ test.describe('Chains table: filters', () => {
     expect(await stackN()).toBe(all);
   });
 
+  // 专页 12-10: the charts follow the filters, never the search box; with a search term, matching or not, the line says so
+  test('With a search term, matching or not, the line above the charts says the search box does not change them', async ({ page, u, lang }) => {
+    await go(page, u);
+    const all = await page.evaluate(() => window.PQ.chains.length);
+    const says = lang === 'zh' ? '搜索框' : 'search box';
+    await page.locator('#q').fill('zzqqxx');
+    await expect(page.locator('#chf')).toBeVisible();
+    await expect(page.locator('#chf')).toContainText(says);
+    await expect(page.locator('#chf')).toContainText(String(all));
+    await page.locator('#q').fill('bitcoin');
+    await expect(page.locator('#chf')).toContainText(says);
+    await page.locator('#q').fill('');
+    await expect(page.locator('#chf')).toBeHidden();
+  });
+
   // 欠账总表 §6.8: an option with no chain is greyed but still answers a tap: the table stays as it is and a note says why
   test('An option with no chain says so when tapped, and changes nothing', async ({ page, u, lang }) => {
     await go(page, u);
