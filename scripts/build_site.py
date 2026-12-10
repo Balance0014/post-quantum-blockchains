@@ -537,7 +537,7 @@ def link_label(u):
     code file is its name with the lines, a release its tag. Other addresses keep their short form."""
     m = re.match(r'https?://(?:www\.)?([^/]+)(/[^?#]*)?(?:\?[^#]*)?(?:#(.*))?$', u)
     if not m:
-        return short_url(u)
+        return None
     hst, path, frag = m.group(1).lower(), m.group(2) or '', m.group(3) or ''
     parts = [x for x in path.split('/') if x]
     both = lambda en, zh=None: {'en': en, 'zh': zh or en}
@@ -556,7 +556,7 @@ def link_label(u):
         if len(rest) >= 3 and rest[:2] == ['releases', 'tag']:
             return gh(f'Release {rest[2]}', f'发布版 {rest[2]}')
         if len(rest) >= 3 and rest[0] == 'tree':
-            return both(f'github.com/{r}/{"/".join(rest[2:])}')
+            return gh(rest[-1])
         if len(rest) >= 3 and rest[0] == 'blob':
             f = rest[-1]
             p = prop(f)
@@ -576,12 +576,9 @@ def link_label(u):
     if hst == 'eips.ethereum.org' and parts and prop(parts[-1]):
         p = prop(parts[-1])
         return both(f'EIP-{p.group(2)}')
-    return short_url(u)
-
-
-def short_url(u, n=72):
-    s = re.sub(r'^https?://(www\.)?', '', u).rstrip('/')
-    return s if len(s) <= n else s[:n // 2 - 1] + '…' + s[-(n // 2 - 1):]
+    # anything else gets no words here: the page names it with srcShort() in scripts/site/app.js, the one rule for a link
+    # without its own words (12-10: raw addresses such as "delvingbitcoin.org/t/…" were link text on 95 chain pages)
+    return None
 
 
 # The three categories the whole site uses, from two facts and nothing else (not the stage, not the market cap):

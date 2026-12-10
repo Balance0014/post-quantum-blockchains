@@ -383,7 +383,8 @@ def check(site):
         rel = p.relative_to(site).as_posix()
         zh = rel.startswith('zh/')
         r = Reader('zh' if zh else 'en')
-        page = p.read_text(encoding='utf-8')
+        # a <wbr> (a place a long web address may break, 0.7.8) is no character: the text reads on across it, as on screen
+        page = re.sub(r'<wbr\s*/?>', '', p.read_text(encoding='utf-8'))
         r.feed(page)
         errors += glued_dates(rel, page)
         errors += review_locks(rel, zh, page)

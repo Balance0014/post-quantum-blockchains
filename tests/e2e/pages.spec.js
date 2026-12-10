@@ -104,14 +104,14 @@ test.describe('Chain pages', () => {
       await page.clock.setFixedTime(new Date(q + hours * 36e5));
       await page.goto(u('chains/bitcoin/'));
       // the prerendered page is drawn again in the browser, with the visitor's clock
-      if (old) await expect(fact, `${hours} h after the check`).toHaveText(/^\s*(Not checked in the last 36 hours|超过 36 小时未查询)\s*$/);
+      if (old) await expect(fact, `${hours} h after the check`).toHaveText(/^\s*(Not checked in the last 36 hours|超过\s36\s小时未查询)\s*$/);
       else await expect(fact, `${hours} h after the check`).toHaveText(/^\s*(Running|运行中|No recent blocks|近期无新区块|Check unavailable|暂时无法检查)/);
       const body = await page.locator('main').innerText();
-      expect(body, 'no "minutes ago" for a block').not.toMatch(/\d+ min (old|ago)|\d+ 分钟前/);
+      expect(body, 'no "minutes ago" for a block').not.toMatch(/\d+ min (old|ago)|\d+\s分钟前/);
       expect(body).toContain(b.time_utc.slice(11, 16) + ' UTC');
       const d = (b.queried_at_utc || net.checked_at_utc).slice(0, 10), [y, m, dd] = d.split('-');
       const en = `${+dd} ${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[m - 1]} ${y}`; // rule H: English pages write "2 Dec 2026"
-      expect(body).toMatch(new RegExp(`checked on ${en}|查询于 ${d}`));
+      expect(body).toMatch(new RegExp(`checked on ${en}|查询于\\s${d}`));
     }
   });
 
@@ -128,7 +128,7 @@ test.describe('Chain pages', () => {
     for (const v of ['ok', 'quiet', 'stalled', 'unknown']) expect(await n(v), v).toBe(0);
     await page.goto(u(`chains/${unread}/`));
     const fact = page.locator('.facts > div', { has: page.locator('dt', { hasText: /^(Network|网络)$/ }) }).locator('dd');
-    await expect(fact).toHaveText(/^\s*(Not checked in the last 36 hours|超过 36 小时未查询)\s*$/);
+    await expect(fact).toHaveText(/^\s*(Not checked in the last 36 hours|超过\s36\s小时未查询)\s*$/);
   });
 
   for (const id of ['bitcoin', 'algorand', 'raqcoin']) {
@@ -828,7 +828,7 @@ test.describe('Sharing and citing', () => {
     await expect(page.locator('.answer > .crd, .answer .crd-row > .crd')).toHaveCount(0);
     const crd = page.locator('.dhead .share-pop .crd');
     await expect(crd).toHaveCount(1);
-    await expect(crd).toHaveText(new RegExp(`^balance0014\\.github\\.io/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}chains/bitcoin/ · @balance0014 · .*v[\\d.]+ · .*(\\d{4}-\\d\\d-\\d\\d|\\d{1,2} [A-Z][a-z]{2} \\d{4}) · .*v[\\d.]+-bitcoin$`));
+    await expect(crd).toHaveText(new RegExp(`^balance0014\\.github\\.io/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}chains/bitcoin/\\s·\\s@balance0014\\s·\\s.*v[\\d.]+\\s·\\s.*(\\d{4}-\\d\\d-\\d\\d|\\d{1,2} [A-Z][a-z]{2} \\d{4})\\s·\\s.*v[\\d.]+-bitcoin$`));
     // the ID opens the original on /verify/
     const id = (await crd.first().locator('a').textContent()).trim();
     await page.goto(u('verify/'));
@@ -985,7 +985,7 @@ test.describe('Chain timelines', () => {
       await page.goto(u(`chains/${id}/`));
       const rows = page.locator('#d-prog .tlbox > ol.timeline > li.tl');
       const texts = await rows.locator('.txt').allTextContents();
-      for (const t of texts) expect(t, `${id}: a check is not an event`).not.toMatch(/\bchecked \d|network check|chain data check|核对于 \d/i);
+      for (const t of texts) expect(t, `${id}: a check is not an event`).not.toMatch(/\bchecked \d|network check|chain data check|核对于\s\d/i);
       const dates = ms.filter((m) => m.verified !== false && m.date).map((m) => day(m.date));
       expect(dates, `${id}: dates in the data run oldest to newest`).toEqual([...dates].sort());
       // dated rows are all in the main list, newest first (the data keeps them oldest first); a dateless row is never above a dated one
@@ -1017,7 +1017,7 @@ test.describe('Chain timelines', () => {
     for (const id of ['bitcoin', 'raqcoin', 'ethereum']) {
       await page.goto(u(`chains/${id}/`));
       await expect(page.locator('#d-prog .section-h .note-small'), id).toHaveText(/^(Latest: |最近：)/);
-      await expect(page.locator('#d-prog'), id).not.toContainText(/in the last 90 days|近 90 天已录入/);
+      await expect(page.locator('#d-prog'), id).not.toContainText(/in the last 90 days|近\s90\s天已录入/);
       const order = await page.locator('#d-prog').evaluate((s) => { const t = s.querySelector('.tlbox, .tl-nothing'), x = s.querySelector('.xtalk');
         return !t || !x || !!(t.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING); });
       expect(order, `${id}: X block after the timeline`).toBe(true);
