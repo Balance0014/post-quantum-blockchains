@@ -165,7 +165,7 @@ The map groups each scheme a chain uses by NIST's mathematical family and colors
 | [`data/projects.json`](../data/projects.json) | People, through pull requests | The projects that already use post-quantum cryptography; the tracker links these entries with `projects_id` |
 | `data/chains/<id>.json`, `badges/` on the website | [`scripts/build_site.py`](../scripts/build_site.py), on every build | The JSON API (one file per chain and `data/chains/index.json`), and each chain's badge and card in English and Chinese |
 
-[`scripts/build_site.py`](../scripts/build_site.py) builds the website from these files, and [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) publishes it whenever `main` changes.
+[`scripts/build_site.py`](../scripts/build_site.py) builds the website from these files, and [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) publishes each release when its version tag is pushed (`.github/workflows/release.yml`) and the daily patrol's data.
 
 `chains.json`, `sources.json` and `network.json` start with a `license` block: CC BY 4.0 from version 0.6.0, with the credit line to show; see [LICENSE](../LICENSE).
 
