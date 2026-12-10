@@ -1063,7 +1063,7 @@ def archives():
 def text_pages():
     """Load data/pages/*.json. Each file: slug, group (menu group), nav/title/desc/lede as {en, zh}, optional updated (YYYY-MM-DD),
     optional faq: true (FAQPage structured data, one question per headed section; a section with faq: false is left out),
-    and sections: [{id, h: {en, zh} (optional), body: [{p: {en, zh}, label: {en, zh} (optional, a bold run-in lead)} |
+    and sections: [{id, h: {en, zh} (optional), tl: {en, zh} (optional, a one-line opening under the heading), body: [{p: {en, zh}, label: {en, zh} (optional, a bold run-in lead)} |
     {list: [{en, zh} | {text: {en, zh}, src: [{href, text: {en, zh}}, ...]}, ...], label: {en, zh} (optional)} (src: the sources of that
     one statement, as links after it) | {note: {en, zh}} | {links: [{href: https URL, text: {en, zh}}, ...], label: {en, zh} (optional)}
     (a row of buttons)]}]. A block with faq: true is the section's answer in the FAQPage data, without its label (else the whole body is). lede is optional. "{asof}" in any text becomes the data date, "{top_n}" the market-cap cut (TOP_N)."""
@@ -1093,6 +1093,8 @@ def check_text_doc(doc, where, keys=('nav', 'title', 'desc', 'lede')):
     for i, sec in enumerate(doc.get('sections') or []):
         if not re.fullmatch(r'[a-z0-9-]+', sec.get('id', '')) or ('h' in sec and not (sec['h'].get('en') and sec['h'].get('zh'))) or not sec.get('body'):
             sys.exit(f'{where}: section {i + 1} needs an id (lowercase, hyphens), a body, and a heading in en and zh if it has one')
+        if 'tl' in sec and not (isinstance(sec['tl'], dict) and set(sec['tl']) == {'en', 'zh'} and sec['tl']['en'] and sec['tl']['zh']):
+            sys.exit(f'{where}: section {sec["id"]}: tl (the one-line opening under the heading) needs en and zh')
         for b in sec['body']:
             kinds = set(b) - {'label', 'faq'}
             if len(kinds) != 1 or not kinds <= {'p', 'list', 'note', 'links'} or ('label' in b and not kinds & {'p', 'links', 'list'}) or b.get('faq', True) is not True:
@@ -1358,6 +1360,10 @@ def home_view(v, lang):
     keep = ('id', 'icon', 'name', 'zh_name', 'aliases', 'pinyin', 'ticker', 'kind', 'category', 'rank', 'stage', 'algo', 'chips', 'fam', 'status', 'schemes', 'nist', 'hybrid',
             'cov', 'prog', 'scope', 'design', 'netw', 'claim', 'basis_grade', 'flags', 'econ', 'no_team')
     h = {k: v[k] for k in keep}
+    # token economics: the table, filters and tooltips read only the values; each value's source, the note and the check date
+    # are shown on the chain's own page (0.7.6, 专页 12-10: the home page was 445 KB)
+    if h['econ']:
+        h['econ'] = {k: {f: x for f, x in h['econ'][k].items() if f != 'src'} for k in ('cons', 'issue', 'burn', 'cap') if k in h['econ']}
     # a chain's own scheme names and deployed-status line, only where it has them (the table shows the same text as the chain page)
     if v['slab']:
         h['slab'] = v['slab']
@@ -1646,6 +1652,9 @@ def write_csv(path, header, rows):
     path.write_text(buf.getvalue(), encoding='utf-8')
 
 
+ALGO_MAP_FAMS = ('lattice', 'hash', 'multivariate', 'code', 'isogeny', 'mpcith', 'symmetric', 'other')  # the order of NFAMS in app.js
+
+
 def write_chart_files(out, views, months):
     """One CSV per home page chart, holding exactly the numbers the chart draws ("Download data" under each chart)."""
     d = out / 'data'
@@ -1658,6 +1667,13 @@ def write_chart_files(out, views, months):
               [(v['since']['date'], v['id'], v['name'], v['stage'], v['since']['basis'], v['since']['grade'], i + 1, v['since']['source_url'], v['category'])
                for i, v in enumerate(dated)])
     write_csv(d / 'chart-milestones-month.csv', ('month',) + tuple(months['types']), months['months'])
+    # the algorithm map (0.7.6, 专页 12-10: every chart offers PNG, SVG and CSV): chains at stage 2 or higher by signature
+    # family and stage, as the chart counts them (a chain using two families counts in both rows)
+    am = [v for v in views if v['stage'] >= 2 and v['nist']]
+    fams = [f for f in ALGO_MAP_FAMS if any(n['fam'] == f for v in am for n in v['nist'])]
+    write_csv(d / 'chart-algorithm-map.csv', ('family', 'stage', 'chains', 'chain_ids'),
+              [(f, s, len(ids), ' '.join(ids)) for f in fams for s in range(2, 6)
+               for ids in [sorted({v['id'] for v in am if v['stage'] == s and any(n['fam'] == f for n in v['nist'])})] if ids])
 
 
 def write_history_file(out, views, methods):

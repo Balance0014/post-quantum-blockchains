@@ -23,8 +23,9 @@ test.describe('Share this page', () => {
     test(`/${p}: one "Share this page" button by the title; platforms first, then the canonical link`, async ({ page, u, lang }) => {
       await page.goto(u(p));
       const canon = await page.locator('link[rel="canonical"]').getAttribute('href');
-      // the home head (12-03) is question, coin search, answer, then Share, all in .hero; other pages put Share right under the h1
-      const b = page.locator(p.startsWith('chains/') ? '.dhead .share-b' : p === '' ? '.hero > .pg-share .share-b' : 'h1 + .pg-share .share-b');
+      // the home head (12-03) is question, coin search, answer, then Share, all in .hero; other pages put Share under the h1, or
+      // under the lede where one follows the h1 (0.7.6, 专页 12-10: one placement rule; the sitemap test checks every page)
+      const b = page.locator(p.startsWith('chains/') ? '.dhead .share-b' : p === '' ? '.hero > .pg-share .share-b' : 'h1 + .pg-share .share-b, h1 + :is(p.lede, p.vw-d, p[data-desc]) + .pg-share .share-b');
       await expect(b).toHaveCount(1);
       await expect(b).toHaveText(lang === 'zh' ? '分享这一页' : 'Share this page');
       await b.click();
@@ -139,18 +140,60 @@ const NO_SHARE = {
   'make/': 'the image maker: what it makes is shared as the image and its ready text, which carry their own links',
   'fix/': 'the correction form: a form to fill in, not a page to pass on',
 };
-test('Every page in the sitemap has "Share this page", except the maker and the correction form (专页 12-10)', async ({ page, request, lang, browserName, isMobile }) => {
+test('Every page in the sitemap has "Share this page" after its title and lede, in one button style, except the maker and the correction form (专页 12-10)', async ({ page, request, lang, browserName, isMobile }) => {
   test.skip(browserName !== 'chromium' || isMobile, 'one pass per language: the menu is the same markup on every engine and size, tested there by the other share tests');
   test.setTimeout(240000);
   const xml = await (await request.get('sitemap.xml')).text();
   const paths = [...xml.matchAll(/<loc>[^<]*?\/post-quantum-blockchains\/([^<]*)<\/loc>/g)].map((m) => m[1])
     .filter((p) => (lang === 'zh') === p.startsWith('zh/') || (lang === 'zh' && p === 'zh/'));
   expect(paths.length).toBeGreaterThan(100);
+  paths.push(`${lang === 'zh' ? 'zh/' : ''}view/?c=btc,eth,sol`); // a picked overview is not in the sitemap; its buttons were the ones that differed
   const missing = [];
   for (const p of paths) {
     if (p.replace(/^zh\//, '') in NO_SHARE) continue;
     await page.goto(p);
-    if (!(await page.locator('.share-b[aria-controls]').count())) missing.push(`${p}: no "Share this page"`);
+    if (!(await page.locator('.share-b[aria-controls]').count())) { missing.push(`${p}: no "Share this page"`); continue; }
+    // 0.7.6 (专页 12-10): one placement rule (after the title, and after the lede where one follows it; before the first
+    // section heading) and one button style (the buttons beside it have its height, corners and type size)
+    const bad = await page.evaluate(() => {
+      const b = document.querySelector('#app .share-b[aria-controls]'), sh = b.closest('.pg-share') || b.closest('.share');
+      const h1 = document.querySelector('#app h1'), out = [], r = (e) => e.getBoundingClientRect();
+      if (!h1) return ['no h1'];
+      const nx = h1.nextElementSibling, lede = document.querySelector('#app .hero-lede') || (nx && nx.matches('p.lede, p.vw-d, p[data-desc]') ? nx : null);
+      if (r(sh).top < r(h1).bottom - 1) out.push('share above the end of the title');
+      if (lede && r(sh).top < r(lede).bottom - 1) out.push('share above the end of the lede');
+      const h2 = document.querySelector('#app h2');
+      if (h2 && (h2.compareDocumentPosition(sh) & Node.DOCUMENT_POSITION_FOLLOWING)) out.push('share after the first section heading');
+      const bs = [...sh.querySelectorAll('.share-b, .mk-b')].filter((e) => e.closest('.pg-share, .share') && !e.closest('[role="menu"], .pop')).map((e) => { const c = getComputedStyle(e); return `${Math.round(r(e).height)}px/${c.borderTopLeftRadius}/${c.fontSize}`; });
+      if (new Set(bs).size > 1) out.push(`buttons differ: ${bs.join(' vs ')}`);
+      return out;
+    });
+    if (bad.length) missing.push(`${p}: ${bad.join('; ')}`);
   }
   expect(missing).toEqual([]);
 });
+
+// 0.7.6 (专页 12-10): every chart on the home and milestones pages offers itself as an image, PNG and SVG: the archived
+// original of the current data version, in the page's language, with our credit and its chart ID printed on it
+for (const p of ['', 'milestones/']) {
+  test(`Every chart on ${p || 'the home page'} downloads as PNG and SVG in the page's language, and its data as CSV`, async ({ page, u, request, lang }) => {
+    await page.goto(u(p));
+    const figs = await page.locator('figure.fig').evaluateAll((fs) => fs.map((f) => ({ id: f.id, links: [...f.querySelectorAll('.sp-dl a[download]')].map((a) => a.href) })));
+    expect(figs.length).toBeGreaterThanOrEqual(3);
+    for (const f of figs) {
+      expect(f.links.map((h) => h.split('.').pop()), `${f.id}: PNG, SVG, then CSV`).toEqual(['png', 'svg', 'csv']);
+      for (const h of f.links) {
+        const r = await request.get(h); expect(r.ok(), h).toBe(true);
+        const body = await r.body();
+        if (h.endsWith('.csv')) { expect(body.toString().split('\n')[0].split(',').length, `${h} has a header line`).toBeGreaterThan(1); continue; }
+        expect(h.includes('-zh.'), `${f.id}: the page's language`).toBe(lang === 'zh');
+        expect(body.length, h).toBeGreaterThan(2000);
+        if (h.endsWith('.png')) expect(body.subarray(1, 4).toString(), h).toBe('PNG');
+        else {
+          const ok = await page.evaluate((t) => { const d = new DOMParser().parseFromString(t, 'image/svg+xml'); return !d.querySelector('parsererror') && d.documentElement.nodeName === 'svg'; }, body.toString());
+          expect(ok, `${h} parses as SVG`).toBe(true);
+        }
+      }
+    }
+  });
+}

@@ -139,6 +139,10 @@
     "en": "Starknet (stage 4) and Stellar (stage 2): when an account contract counts",
     "zh": "Starknet（阶段 4）和 Stellar（阶段 2）：账户合约什么时候算数"
    },
+   "tl": {
+    "en": "Rule 3's one exception: on Starknet, the account contract does the signing.",
+    "zh": "规则第 3 条的唯一例外：Starknet 由账户合约负责签名。"
+   },
    "body": [
     {
      "label": {
@@ -177,6 +181,10 @@
    "h": {
     "en": "Which category a chain is in: the boundary cases",
     "zh": "一条链归哪一类：边界情况"
+   },
+   "tl": {
+    "en": "What this covers: the cases where deciding a chain's category needs a rule.",
+    "zh": "本节内容：判定一条链归哪一类时，需要专门规则的几种情况。"
    },
    "body": [
     {
@@ -259,6 +267,10 @@
    "h": {
     "en": "Do the 30 November 2026 lattice papers break ML-DSA chains?",
     "zh": "2026-11-30 的格密码论文，会不会让 ML-DSA 链失效？"
+   },
+   "tl": {
+    "en": "The papers change no stage and no NIST status.",
+    "zh": "这些论文不改变任何阶段，也不改变 NIST 状态。"
    },
    "body": [
     {

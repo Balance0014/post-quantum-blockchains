@@ -762,7 +762,7 @@ test.describe('Chain page top card says each thing once', () => {
 test.describe('Sharing and citing', () => {
   const local = (h) => h.replace(/^https:\/\/balance0014\.github\.io/, '').replace(/^\/post-quantum-blockchains\//, '');
 
-  test('Every chart (home and milestones) has one Share menu in its head; the menu holds the link, the citation and the data, and no image to download', async ({ page, u, lang, browserName }) => {
+  test('Every chart (home and milestones) has one Share menu in its head; the menu holds the link, the citation, the chart as PNG and SVG, and the data', async ({ page, u, lang, browserName }) => {
     test.skip(browserName === 'webkit', 'WebKit does not let a page read the clipboard back; the popover and its copy button are tested in Chromium and Firefox');
     // three charts on the home page and three on the milestones page (the by-year chart is on the home page only since 12-03)
     for (const [p, n] of [['milestones/', 3], ['', 3]]) {
@@ -770,10 +770,24 @@ test.describe('Sharing and citing', () => {
       // Share is a small button in the card head; the credit line is printed on the archived images, not on the page
       await expect(page.locator('figure.fig .fig-h .share-b')).toHaveCount(n);
       await expect(page.locator('figure.fig .wm, figure.fig .fig-f')).toHaveCount(0);
-      // no share card, image download or "other formats" in any share menu: link previews (og:image) still use the images
+      // no share card or "other formats" in any share menu (0.7.3); since 0.7.6 (专页 12-10) each chart's menu offers the chart
+      // itself as PNG and SVG, one row, and nothing else as an image
       await expect(page.locator('.share-pop img, .share-pop .sp-card, .share-pop .sp-more')).toHaveCount(0);
-      await expect(page.locator('.share-pop a[href$=".png"], .share-pop a[href$=".svg"]')).toHaveCount(0);
+      await expect(page.locator('figure.fig .share-pop .sp-dl a[href$=".png"]')).toHaveCount(n);
+      await expect(page.locator('figure.fig .share-pop .sp-dl a[href$=".svg"]')).toHaveCount(n);
+      await expect(page.locator('.share-pop :not(.sp-dl) > a[href$=".png"], .share-pop :not(.sp-dl) > a[href$=".svg"]')).toHaveCount(0);
+      // one menu, one order on every chart (专页 12-10): share targets, the link, a divider, one Download group (PNG, SVG, CSV),
+      // then Cite
+      const orders = await page.locator('figure.fig .share-pop').evaluateAll((ps) => ps.map((pop) => [...pop.children].map((e) =>
+        e.matches('.sp-net') ? 'targets' : e.querySelector('.sp-l') ? 'link' : e.matches('hr.sp-div') ? 'divider'
+          : e.matches('.sp-dlg') ? `download:${[...e.querySelectorAll('.sp-dl a')].map((a) => a.textContent.trim()).join(',')}` : e.matches('.sp-cite') ? 'cite' : 'other')
+        .filter((k) => k !== 'other').join(' > ')));
+      expect(orders).toEqual(Array(n).fill('targets > link > divider > download:PNG,SVG,CSV > cite'));
     }
+    // the attention chart offers its image in the same order
+    await page.goto(u('attention/'));
+    await expect(page.locator('[data-att-dl]')).toHaveText(['PNG', 'SVG']);
+    await page.goto(u(''));
     const fold = page.locator('#fig-stages .mf-b[aria-expanded="false"]'); // phones show the chart folded at first
     if (await fold.isVisible()) await fold.click();
     const b = page.locator('#fig-stages .share-b');
@@ -1182,3 +1196,52 @@ test.describe('Each thing said once', () => {
     expect(w).toBeGreaterThan(pw * 0.97);
   });
 });
+
+// 0.7.6 (专页 12-10): the method versions table has no "Chains re-rated" column (the CSV keeps it)
+test('The method versions table shows version, date and what changed, and no re-rated chains column', async ({ page, u, lang }) => {
+  await page.goto(u('method/'));
+  await expect(page.locator('table.mvt thead th')).toHaveText(lang === 'zh' ? ['版本', '生效日期', '改了什么'] : ['Version', 'In effect from', 'What changed']);
+  await expect(page.locator('table.mvt tbody tr').first().locator('td')).toHaveCount(3);
+});
+
+// 0.7.6 (专页 12-10 audit: "a back-to-top button on long pages"): it is on every page since 0.7.4. On a computer it shows
+// past the first screen; on a phone only while the reader scrolls back up, so it never sits on the text being read.
+for (const p of ['method/', 'edge-cases/', 'chains/bitcoin/', 'x/']) {
+  test(`Back to top on a long page (${p}): shows when wanted, 44 px, returns to the top and to the title`, async ({ page, u, isMobile }) => {
+    await page.goto(u(p));
+    const b = page.locator('.totop'), vh = page.viewportSize().height;
+    await page.evaluate((y) => window.scrollTo(0, y), vh * 2.5); await page.waitForTimeout(250);
+    if (isMobile) {
+      await expect(b, 'hidden while reading down a phone screen').toBeHidden();
+      await page.evaluate((y) => window.scrollTo(0, y), vh * 2.2); await page.waitForTimeout(250);
+    }
+    await expect(b).toBeVisible();
+    const box = await b.boundingBox(); expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+    await expect(b).toHaveAttribute('aria-label', /.+/);
+    await b.click();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
+    await expect(page.locator('main h1, main').first()).toBeFocused();
+  });
+}
+
+// 0.7.6 (专页 12-10): each section of the method and edge-cases pages opens with one line: its rule restated, or "What this
+// covers:" where it has no single rule. Exceptions, each with its reason:
+const OPENS_WITHOUT_LINE = {
+  'method/': { stages: 'the six-stage table is the content itself and stays open', '': 'the glossary block (no heading id)' },
+  'edge-cases/': { review: 'one sentence pointing to the About page' },
+};
+for (const p of ['method/', 'edge-cases/']) {
+  test(`Every section of /${p} opens with a one-line conclusion or "What this covers:"`, async ({ page, u, lang }) => {
+    await page.goto(u(p));
+    const secs = await page.evaluate(() => [...document.querySelectorAll('#app h2')].map((h) => {
+      const n = h.nextElementSibling;
+      return { id: h.id, head: h.textContent.trim(), first: n && n.matches('p.m-tl') ? n.textContent.trim() : null };
+    }));
+    expect(secs.length).toBeGreaterThan(5);
+    const bad = secs.filter((s) => !(s.id in OPENS_WITHOUT_LINE[p]) && !s.first
+      // an edge case whose heading already gives the verdict ("… → stage 1") opens with it
+      && !(p === 'edge-cases/' && s.head.includes('→')));
+    expect(bad.map((s) => `${s.id}: ${s.head}`)).toEqual([]);
+    for (const s of secs.filter((x) => x.first)) expect(s.first.length, `${s.id}: one line`).toBeLessThan(lang === 'zh' ? 70 : 160);
+  });
+}

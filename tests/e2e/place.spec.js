@@ -101,3 +101,27 @@ test.describe('The reader\'s place never flashes', () => {
     expect([...new Set(fr.map((f) => f.theme))]).toEqual(['light']);
   });
 });
+
+// 0.7.6 (专页 12-10): after Back the milestones page shows every view state as the reader left it: each chart open or
+// folded, "Show all" under the running-time chart, and the months chart's range
+test('Milestones: every chart fold, "Show all" and the months range come back after leaving the page and pressing Back', async ({ page, u }) => {
+  await page.goto(u('milestones/'));
+  const state = () => page.evaluate(() => ({
+    mf: [...document.querySelectorAll('.mf[id]')].map((e) => `${e.id}:${e.classList.contains('open') ? 'open' : 'shut'}`),
+    run: document.getElementById('run-rows').classList.contains('all'),
+    rng: (document.querySelector('[data-rng][aria-pressed="true"]') || {}).dataset?.rng || null,
+  }));
+  const before = await state();
+  for (const b of await page.locator('.mf[id] .mf-b').all()) if (await b.isVisible()) await b.click();
+  const fr = page.locator('#fig-run .mf-b'); // "Show all" sits in this chart (charts fold only on phones)
+  if (await fr.isVisible() && !(await page.locator('#fig-run.open').count())) await fr.click();
+  await page.locator('[data-run]').click();
+  const other = page.locator('[data-rng]:not([aria-pressed="true"])').first();
+  if (await other.count()) { const fm = page.locator('#fig-months .mf-b'); if (!(await other.isVisible()) && await fm.isVisible()) await fm.click(); await other.click(); }
+  const set = await state();
+  expect(set, 'the test changed every state').not.toEqual(before);
+  await page.waitForTimeout(400); // the place and states are saved after a 0.2 s pause
+  await page.goto(u('method/'));
+  await page.goBack();
+  await expect.poll(state).toEqual(set);
+});
