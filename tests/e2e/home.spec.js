@@ -1125,3 +1125,39 @@ for (const s of STEPS) {
     expect(new URL(page.url()).pathname).toMatch(new RegExp(s.path.replace(/\//g, '\\/') + '$'));
   });
 }
+
+// 0.7.8 §五.6 (专页 12-10): nothing a reader presses stays silent
+test('No silent controls (§5.6): a filter that is on shows ×, a greyed option says why, an empty search says what to type, hints sit above', async ({ page, u, phone }) => {
+  await page.goto(u('') + '#chains?stage=4');
+  // a filter that is on shows it can be taken off
+  const on = page.locator('.fbtn[data-k="stage"][data-v="4"]');
+  await expect(on).toHaveAttribute('aria-pressed', 'true');
+  expect(await on.evaluate((b) => getComputedStyle(b, '::after').content)).toContain('×');
+  // a greyed option (no chain left with the filters on) says why when pressed
+  await openFilters(page, phone);
+  const off = page.locator('.fbtn[data-k="cat"][aria-disabled="true"]').first(); /* at stage 4: no post-quantum native chain */
+  await expect(off).toHaveCount(1);
+  await off.scrollIntoViewIfNeeded();
+  await off.click({ force: true }); /* aria-disabled only greys it: a reader can still press it, and should learn why */
+  await expect(page.locator('#pop')).toBeVisible();
+  expect((await page.locator('#pop').textContent()).trim().length).toBeGreaterThan(5);
+  // the coin check pressed with nothing typed
+  await page.goto(u(''));
+  if (phone) await page.locator('#check .check-go').click(); /* phones have the arrow; wide screens press Enter */
+  else { await page.locator('#check-q').focus(); await page.keyboard.press('Enter'); }
+  await expect(page.locator('#check-x')).toBeVisible();
+  expect((await page.locator('#check-x').textContent()).trim().length).toBeGreaterThan(5);
+  // each chart's "tap" hint sits above what it explains
+  for (const id of ['fig-stages', 'fig-since', 'fig-algo']) {
+    const f = page.locator('#' + id);
+    if (!(await f.count()) || !(await f.locator('.fig-hint').count())) continue;
+    /* phones fold some charts: open the fold first, as a reader would */
+    await f.evaluate((x) => { const m = x.closest('.mf:not(.open)') || x.querySelector('.mf:not(.open)'); if (m) m.querySelector('.mf-b').click(); });
+    const [h, b] = await f.evaluate((x) => [x.querySelector('.fig-hint').getBoundingClientRect().top, x.querySelector('.fig-b > :not(.fig-top)').getBoundingClientRect().top]);
+    expect(h, `${id}: the hint is above the chart`).toBeLessThan(b);
+  }
+  // the designer lookup pressed with nothing typed
+  await page.goto(u('designers/'));
+  await page.locator('#dzq button[type="submit"], #dzq button').first().click();
+  await expect(page.locator('#dz-res')).toContainText(/Bernstein/);
+});

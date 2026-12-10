@@ -130,6 +130,8 @@ kbd{font:500 11px/1 var(--f-mono);border:1px solid var(--line-2);border-bottom-w
 .fbtn .n,.am-f b{font:500 11px/1.5 var(--f-mono);color:var(--ink-3);background:var(--sunk);border-radius:var(--r-full);padding:0 6px;min-width:20px;text-align:center}
 .fbtn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
 .fbtn[aria-pressed="true"] .n{color:var(--accent-ink);background:var(--surface)}
+/* 0.7.8 §五.6: a filter that is on shows it can be taken off by pressing it again ("Any" is the resting choice, no ×) */
+.fbtn[aria-pressed="true"]:not([data-v=""])::after{content:"×";margin-left:2px;font-weight:600;opacity:.8}
 .fbtn[disabled],.fbtn[aria-disabled=true]{opacity:.45;cursor:help}
 .fbtn[disabled]:hover,.fbtn[aria-disabled=true]:hover{border-color:var(--line-2);color:var(--ink-2)}
 /* card */
