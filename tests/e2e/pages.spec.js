@@ -1193,3 +1193,25 @@ for (const p of ['method/', 'edge-cases/', 'chains/bitcoin/', 'x/']) {
     await expect(page.locator('main h1, main').first()).toBeFocused();
   });
 }
+
+// 0.7.6 (专页 12-10): each section of the method and edge-cases pages opens with one line: its rule restated, or "What this
+// covers:" where it has no single rule. Exceptions, each with its reason:
+const OPENS_WITHOUT_LINE = {
+  'method/': { stages: 'the six-stage table is the content itself and stays open', '': 'the glossary block (no heading id)' },
+  'edge-cases/': { review: 'one sentence pointing to the About page' },
+};
+for (const p of ['method/', 'edge-cases/']) {
+  test(`Every section of /${p} opens with a one-line conclusion or "What this covers:"`, async ({ page, u, lang }) => {
+    await page.goto(u(p));
+    const secs = await page.evaluate(() => [...document.querySelectorAll('#app h2')].map((h) => {
+      const n = h.nextElementSibling;
+      return { id: h.id, head: h.textContent.trim(), first: n && n.matches('p.m-tl') ? n.textContent.trim() : null };
+    }));
+    expect(secs.length).toBeGreaterThan(5);
+    const bad = secs.filter((s) => !(s.id in OPENS_WITHOUT_LINE[p]) && !s.first
+      // an edge case whose heading already gives the verdict ("… → stage 1") opens with it
+      && !(p === 'edge-cases/' && s.head.includes('→')));
+    expect(bad.map((s) => `${s.id}: ${s.head}`)).toEqual([]);
+    for (const s of secs.filter((x) => x.first)) expect(s.first.length, `${s.id}: one line`).toBeLessThan(lang === 'zh' ? 70 : 160);
+  });
+}
