@@ -2676,7 +2676,7 @@ function renderChain() {
       ${(c.basis_parts || []).length ? basisParts(c) : `<p class="basis">${esc(T(c.basis))}${c.basis_more ? `${SEP(T(c.basis))}<a href="${href("method/")}#${c.basis_more.anchor}">${esc(T(c.basis_more.label))} →</a>` : ""}</p>`}
       ${c.basis_src && !(c.basis_parts || []).length ? `<span class="cite-src">${esc(L("answer_src")(c.stage))}${CO()}${srcLink(c.basis_src, c.basis_lbl && T(c.basis_lbl))}${dagger(c.basis_grade)}</span>` : ""}${sinceLine(c)}</details>
       ${holder}
-      <div class="appeal"><a class="btn" href="${fixURL(c)}" target="_blank" rel="noopener" title="${esc(L("appeal_def"))}">${esc(L("appeal"))} ↗</a> <a class="fx-chain" href="${href("fix/")}?c=${c.id}">${esc(L("fx_title"))} →</a></div>
+      <div class="appeal"><a class="btn" href="${fixURL(c)}" target="_blank" rel="noopener" title="${esc(L("appeal_def"))}">${esc(L("appeal"))} ↗</a> <a class="fx-chain" href="${href("fix/")}?c=${c.id}">${esc(L("fx_title"))}${lang === "zh" ? "" : " "}→</a></div>
       <p class="sc-mark mono" aria-hidden="true">${esc(WM_U)} · ${esc(WM_H)}</p></section>
     ${c.stale_days > 90 ? `<p class="stale" role="note">${esc(L("stale")(c.reviewed, c.stale_days))}</p>` : ""}
     ${D.flash ? flashCard([D.flash], false) : ""}
@@ -4332,7 +4332,8 @@ function renderCompare() {
 function renderFix() {
   chrome("fix");
   /* /fix/?c=<id> (the address on a one-chain image, and the chain page's link): that chain picked, its correction form filled */
-  const q = PRE ? null : new URLSearchParams(location.search), cid = q && (q.get("c") || q.get("chain")), c = cid ? D.chains.find((x) => x.id === cid) : null;
+  const q = PRE ? null : new URLSearchParams(location.search), cid = q && (q.get("c") || q.get("chain")), c = cid ? D.chains.find((x) => x.id === (mkShort.id(cid) || cid)) : null; /* an id or its short id */
+  if (c) HYD = false; /* the prerendered page has no chain picked: draw it again with this one */
   put("app", () => `<div class="page"><section class="how"><article class="prose">
     <span class="eyebrow">${esc(L("fx_eyebrow"))}</span><h1>${esc(L("fx_title"))}</h1>
     <p data-desc>${esc(L("fx_lede"))}</p>

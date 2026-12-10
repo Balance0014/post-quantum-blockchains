@@ -2268,7 +2268,9 @@ def main():
         pages.append((lang, 'view/', dict(common, page='view', chains=list(hv.values())), '', '', None))
         for x in vindex:
             pages.append((lang, f"view/{x['slug']}/", dict(common, page='view', chains=[hv[i] for i in x['ids']], view={'k': x['k'], 'v': x['v'], 'slug': x['slug']}), '', '', None))
-        pages.append((lang, 'fix/', dict(common, page='fix', chains=[]), '', '', None))
+        # /fix/?c=<id or short id> names the chain and fills its correction form (专页 12-10): every chain, only the fields it
+        # needs (the short ids are worked out over all chains, as on the maker and comparison pages)
+        pages.append((lang, 'fix/', dict(common, page='fix', chains=[{k: v[k] for k in ('id', 'name', 'zh_name', 'ticker', 'stage') if k in v} for v in cv.values()]), '', '', None))
         for v in views:
             nav = chain_nav(v, order)
             nm = v['zh_name'] if lang == 'zh' and v['zh_name'] else v['name']

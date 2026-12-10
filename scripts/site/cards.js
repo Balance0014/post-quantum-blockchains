@@ -39,6 +39,7 @@
       use_rows: { yes: "Usable today", no: "Not yet" },
       hook_list: (n) => `Your coin not here? All ${n} chains, each stage with its source`,
       cmp_hook: "What each chain still needs, with a source for every cell",
+      c_next_s: "Next stage",
       exp_s: { all: "All mainnet accounts", unswitched: "Accounts not yet switched", native: "None: post-quantum from the start" },
       use_s: { 5: "Yes, default", opt: "Yes, opt-in", wal: "Possible", nowal: "Possible", note: "No wallet support confirmed yet", 3: "Testnet only", no: "No" },
       c_stage: "Stage", c_use: "Use today", c_scheme: "Scheme", c_exp: "Still exposed", c_next: "Next to watch",
@@ -65,6 +66,7 @@
       use_rows: { yes: "今天能用", no: "还不能" },
       hook_list: (n) => `你的币不在图上？${n} 条链，每个阶段都有出处`,
       cmp_hook: "每条链还差什么，每一格都有出处",
+      c_next_s: "下一阶段",
       exp_s: { all: "主网所有账户", unswitched: "还没换密钥的账户", native: "无：创世起就用抗量子签名" },
       use_s: { 5: "能，默认", opt: "能，可选", wal: "可行", nowal: "可行", note: "还没核实到钱包支持", 3: "仅测试网", no: "不能" },
       c_stage: "阶段", c_use: "今天能用", c_scheme: "方案", c_exp: "还暴露什么", c_next: "下一步看什么",
@@ -95,9 +97,12 @@
   const SF = {
     scheme: (c) => { const real = (c.schemes || []).filter(([q]) => q !== "none"); if (c.alab || !real.length || c.stage >= 4) return scheme(c);
       return `${L("algo_pre")[Math.min(Math.max(c.stage, 1), 3)]}${CO()}${[...new Set(real.map(([q]) => schemeName(q)))].join(zh() ? "、" : ", ")}`; },
-    exp: (c) => { const e = exposed(c); if (e.big) return e.big; if (c.category === "native") return w("exp_s").native;
+    exp: (c) => { const e = exposed(c); if (e.big) return zh() ? e.big : e.big.replace(/(\d) million\b/g, "$1M").replace(/(\d) billion\b/g, "$1B"); if (c.category === "native") return w("exp_s").native;
       return c.stage <= 3 ? w("exp_s").all : c.stage === 4 ? w("exp_s").unswitched : e.text; },
     next: (c) => c.stage < 5 ? `${c.stage + 1} · ${stageName(c.stage + 1)}` : "—",
+    /* the publisher, without the citation's detail (the chain's page has the full citation) */
+    pub: (c) => { const e = exposed(c); return e.big && e.src ? e.src.split(/ \(|（|, |，/)[0] : ""; },
+    expSrc: (c) => SF.pub(c) ? `${w("src_l")}${SF.pub(c)}` : "",
     use: (c) => { const u = w("use_s"), tool = !!(c.card && c.card.tool), wal = /wallet|钱包/i.test(T(c.card && c.card.today) || "");
       return c.stage === 5 ? [u[5]] : c.stage === 4 ? (tool ? [u.opt] : wal ? [u.wal] : [u.nowal, u.note]) : c.stage === 3 ? [u[3]] : [u.no]; },
   };
@@ -129,7 +134,7 @@
   /* at most n lines, and never a cut sentence (专页 12-10: a shared image never ends text in "…"): what does not fit keeps
      its first whole sentences, or its first parts between " · "; when not even the first one fits, nothing is drawn and the
      text is recorded in CUTS, which scripts/site/og_cards.js and the browser tests require to stay empty */
-  let CUTS = [], HEADY = 0, ROWS = 0, ROLE = {};
+  let CUTS = [], HEADY = 0, FOOTY = 0, ROWS = 0, ROLE = {}, SHOWN = new Set(); /* SHOWN: "expo-src:<id>" once a chain's exposure source is drawn */
   /* the smallest size drawn for the image's headline and for its key values (专页 12-10: they stay readable when a 16:9
      or square image shows 360 px wide on a phone); the browser tests hold each to its minimum */
   const role = (r, px) => { ROLE[r] = Math.min(ROLE[r] == null ? Infinity : ROLE[r], px); return px; };
@@ -138,8 +143,10 @@
      clause after a semicolon (it is often the caveat); null when neither fits */
   const ABBR = /(^|\s)(al|e\.g|i\.e|etc|vs|cf|approx|ca|no|nos|fig|sec|vol|mr|ms|dr|st|jr|sr|inc|ltd|co|corp|[a-z])$/i;
   function whole(x, text, maxW, n, trim = true) {
+    /* a word wider than the width (it cannot break) never fits: the caller picks a wider place or leaves it out */
+    const fits = (l2) => l2.length <= n && l2.every((l) => x.measureText(l).width <= maxW + 0.5);
     const ls = wrap(x, text, maxW);
-    if (ls.length <= n) return ls;
+    if (fits(ls)) return ls;
     if (!trim) return null;
     const t0 = String(text), ends = [];
     for (const m of t0.matchAll(/[.!?](?=\s+[^\sa-z])|[。！？](?=.)|[:：](?=.)/g)) {
@@ -154,7 +161,7 @@
     for (const [e, colon] of ends.reverse()) {
       let t = t0.slice(0, e).trim();
       if (colon) t += /[\u3400-\u9fff]/.test(t) ? "。" : ".";
-      const l2 = wrap(x, t, maxW); if (l2.length <= n) return l2; }
+      const l2 = wrap(x, t, maxW); if (fits(l2)) return l2; }
     return null;
   }
   function clamp(x, text, maxW, n) {
@@ -172,9 +179,9 @@
     if (!ls) CUTS.push(String(text).slice(0, 120)); return { ls: ls || [], px };
   }
   /* a published figure in the accent face: one line at the largest size that holds it, else two lines (never cut) */
-  function bigFig(x, t, maxW, sizes = [38, 34, 30, 26, 24, 22]) {
-    for (const px of sizes) { const f = fnt(x, 600, px, MONO), ls = whole(x, t, maxW, 1, false); if (ls) return { ls, px: f, lh: Math.round(f * 1.2) }; }
-    const f = fnt(x, 600, sizes[sizes.length - 1], MONO), ls = whole(x, t, maxW, 2, false) || clamp(x, t, maxW, 2); return { ls, px: f, lh: Math.round(f * 1.2) };
+  function bigFig(x, t, maxW, sizes = [38, 34, 30]) {
+    for (const px of sizes) { const f = fnt(x, 600, px, MONO), ls = whole(x, t, maxW, 1, false); if (ls) return { ls, px: role("key", f), lh: Math.round(f * 1.2) }; }
+    const f = fnt(x, 600, sizes[sizes.length - 1], MONO), ls = whole(x, t, maxW, 2, false) || whole(x, t, maxW, 3, false) || clamp(x, t, maxW, 3); return { ls, px: role("key", f), lh: Math.round(f * 1.2) };
   }
   function lines(x, ls, X, Y, lh) { ls.forEach((l, i) => x.fillText(l, X, Y + i * lh)); return Y + ls.length * lh; }
   /* a paragraph from its first baseline Y, in the current fill colour: as many lines as fit with the last baseline above
@@ -246,7 +253,7 @@
   /* content that ends high leaves its room under it: move it down by half the gap, so it sits between the head and the foot */
   function settle(x, W2, H) {
     let b = band(x, W2, H);
-    if (b.max / H > 0.15 && b.start > HEADY + 4) {
+    if (b.max / H > 0.15 && b.start > HEADY + 4 && b.start + b.max >= FOOTY - 24) {
       const sh = Math.floor(b.max / 2), im = x.getImageData(0, HEADY, W2, b.start - HEADY);
       x.fillStyle = C.bg; x.fillRect(0, HEADY, W2, b.start - HEADY + sh); x.putImageData(im, 0, HEADY + sh); b = band(x, W2, H);
     }
@@ -283,9 +290,12 @@
     const split = (a) => { const mw = W2 - pad * 2; if (x.measureText(a).width <= mw) return [a, ""];
       let i = a.length; while (i > 1 && (x.measureText(a.slice(0, i)).width > mw || !/[\/?,&]/.test(a[i - 1]))) i--;
       const b = a.slice(i); if (x.measureText(b).width > mw) CUTS.push(a.slice(0, 120)); return [a.slice(0, i), b]; };
-    if (o.fix !== false) { fnt(x, 500, small, SANS); const f = `${w("fix")} `, fw = x.measureText(f).width; fnt(x, 500, small, MONO); const fa2 = pageAddr(o.fixId ? `fix/?c=${o.fixId}` : "fix/"), one = fw + x.measureText(fa2).width <= W2 - pad * 2;
+    if (o.fix !== false) { fnt(x, 500, small, SANS); const f = `${w("fix")} `, fw = x.measureText(f).width; fnt(x, 500, small, MONO); const fa2 = pageAddr(o.fixId ? `fix/?c=${window.PQShort ? window.PQShort.of(o.fixId) : o.fixId}` : "fix/");
+      /* the address beside its label on one line, its letters 1 px closer when that is what it takes */
+      let one = fw + x.measureText(fa2).width <= W2 - pad * 2;
+      if (!one && "letterSpacing" in x) { x.letterSpacing = "-1px"; one = fw + x.measureText(fa2).width <= W2 - pad * 2; if (!one) x.letterSpacing = "0px"; }
       x.fillStyle = C.ink2; const lhF = Math.round(Math.max(small, FLOOR) * 1.4);
-      if (one) x.fillText(fa2, pad + fw, y); else { const [f1, f2] = split(fa2); if (f2) { x.fillText(f2, pad, y); y -= lhF; } x.fillText(f1, pad, y); y -= lhF; }
+      if (one) { x.fillText(fa2, pad + fw, y); if ("letterSpacing" in x) x.letterSpacing = "0px"; } else { const [f1, f2] = split(fa2); if (f2) { x.fillText(f2, pad, y); y -= lhF; } x.fillText(f1, pad, y); y -= lhF; }
       fnt(x, 500, small, SANS); x.fillStyle = C.ink3; x.fillText(f, pad, y); y -= Math.round(Math.max(small, FLOOR) * 1.45); }
     fnt(x, 500, fa, MONO); x.fillStyle = C.ink2;
     const [a1, a2] = split(o.addr);
@@ -296,19 +306,24 @@
     x.fillText(clamp(x, o.hook + " →", W2 - pad * 2, 1)[0], pad, y);
     y -= Math.round(fs * 1.25);
     x.strokeStyle = C.line; x.lineWidth = 2; x.beginPath(); x.moveTo(pad, y); x.lineTo(W2 - pad, y); x.stroke();
-    return y - 14; /* the lowest y the body may use */
+    FOOTY = y; return y - 14; /* the lowest y the body may use */
   }
   /* the name row of one chain: its mark, name and ticker; returns the y under it */
   async function nameRow(x, c, X, Y, ms, px, maxW) {
     await mark(x, c, X, Y, ms);
-    const nf = fit(x, name(c), maxW - ms - 18, 1, [px, px - 4, px - 8, px - 12, px - 16], 600, HEAD); x.fillStyle = C.ink;
+    const minH = { x: 34, tg: 30 }[SZ] || 0, sz = [px, px - 4, px - 8, px - 12, px - 16].filter((v) => v >= Math.min(px, minH));
+    const nf = fit(x, name(c), maxW - ms - 18, 1, sz, 600, HEAD, false);
+    if (!nf.ls.length) { /* a long name: two lines at the smallest headline size, no tag or ticker beside it */
+      const n2 = fit(x, name(c), maxW - ms - 18, 2, [sz[sz.length - 1]], 600, HEAD); role("head", n2.px); x.fillStyle = C.ink;
+      const lh = Math.round(n2.px * 1.12); lines(x, n2.ls, X + ms + 16, Y + n2.px * 0.85, lh); return Math.max(Y + ms, Y + n2.px * 0.85 + lh + Math.round(n2.px * 0.3)); }
+    role("head", nf.px); x.fillStyle = C.ink;
     const nm = nf.ls[0] || ""; x.fillText(nm, X + ms + 16, Y + ms * 0.72);
     const nw = x.measureText(nm).width;
     let tx = X + ms + 16 + nw + 16;
     /* first listed in the last 14 days (the site's "New" tag): an outlined tag right after the name, before the ticker */
     if (c.listed && Date.parse(D.asof) - Date.parse(c.listed) <= 14 * 864e5) {
       const fs = fnt(x, 600, Math.round(px * 0.42), SANS), t = w("new_b"), tw = x.measureText(t).width + fs, th = Math.round(fs * 1.6);
-      if (tx + tw <= X + maxW) { x.strokeStyle = C.acc; x.lineWidth = 2; rr(x, tx, Y + ms * 0.72 - fs * 1.15, tw, th, th / 2); x.stroke(); x.fillStyle = C.acc; x.fillText(t, tx + fs / 2, Y + ms * 0.72 - fs * 0.05); tx += tw + 16; }
+      if (tx + tw <= X + maxW) { SHOWN.add(`new:${c.id}`); x.strokeStyle = C.acc; x.lineWidth = 2; rr(x, tx, Y + ms * 0.72 - fs * 1.15, tw, th, th / 2); x.stroke(); x.fillStyle = C.acc; x.fillText(t, tx + fs / 2, Y + ms * 0.72 - fs * 0.05); tx += tw + 16; }
     }
     if (c.ticker) { fnt(x, 500, Math.round(px * 0.55), MONO); x.fillStyle = C.ink3; if (tx + x.measureText(c.ticker).width <= X + maxW) x.fillText(c.ticker, tx, Y + ms * 0.72); }
     return Y + ms;
@@ -391,10 +406,10 @@
          holder can do today, still exposed, next */
       const L0 = pad, LW = 452, R0 = pad + LW + 44, RW = W2 - R0 - pad;
       let ly = await nameRow(x, c, L0, y + 6, 54, 40, LW) + 12;
-      const t0 = fit(x, hold(c, true), LW, 2, [32, 30, 28, 26, 24], 600, HEAD, false), t = t0.ls.length ? t0 : fit(x, hold(c, true), LW, 3, [26, 24], 600, HEAD); x.fillStyle = useCol(c);
+      const t0 = fit(x, hold(c, true), LW, 2, [34, 32, 30], 600, HEAD, false), t = t0.ls.length ? t0 : fit(x, hold(c, true), LW, 3, [32, 30], 600, HEAD); role("key", t.px); x.fillStyle = useCol(c);
       ly = lines(x, t.ls, L0, ly + t.px, Math.round(t.px * 1.2)) - Math.round(t.px * 0.2) + 14;
       scale(x, c.stage, L0, ly, LW, 38); ly += 38 + 32;
-      fnt(x, 600, 24, SANS); x.fillStyle = C.ink; x.fillText(clamp(x, `${L("stage_word")} ${c.stage} · ${stageName(c.stage)}`, LW, 1)[0], L0, ly);
+      role("key", fnt(x, 600, 30, SANS)); x.fillStyle = C.ink; x.fillText(clamp(x, `${L("stage_word")} ${c.stage} · ${stageName(c.stage)}`, LW, 1)[0], L0, ly);
       /* the scheme under the stage when it fits there whole, else first in the right column */
       ly += 34; const sch = scheme(c), sf = fnt(x, 500, 22, SANS), kL = Math.floor((bottom - 4 - (ly + 40)) / Math.max(29, Math.round(sf * 1.25))) + 1;
       const schL = kL >= 1 && whole(x, sch, LW, Math.min(3, kL));
@@ -413,14 +428,15 @@
         lab(label, R0, ry); ry += 34;
         if (big) { const b = bigFig(x, big, RW); x.fillStyle = C.acc; b.ls.forEach((l, i) => x.fillText(l, R0, ry + 6 + i * b.lh)); ry += bh; }
         if (tl) { x.fillStyle = C.ink; ry = para(x, text, R0, ry, RW, 23, 30, tl.length, bottom); } else ry -= 16;
-        if (src && ry + 24 <= bottom) { const sf = fnt(x, 500, 19, SANS), sl = Math.round(sf * 1.25); x.fillStyle = C.ink3; ry = lines(x, clamp(x, w("src_l") + src, RW, 2), R0, ry + 24, sl) - sl + 2; }
+        if (src && ry + 24 <= bottom) { const sf = fnt(x, 500, 19, SANS), sl = Math.round(sf * 1.25); x.fillStyle = C.ink3; ry = lines(x, clamp(x, w("src_l") + src, RW, 2), R0, ry + 24, sl) - sl + 2; SHOWN.add(`expo-src:${c.id}`); }
         ry += 40;
       };
       if (!schL) block(w("s03"), sch, 3, "");
       /* what is still exposed keeps room for its figure and source; today's text takes the rest (its lead claim when that is
          all that fits), and the figure's own sentence shows when it still fits whole */
-      const exMin = ex.big ? 34 + figH(ex.big) + srcH(ex.src) + 40 : 34 + 30 + srcH(ex.src) + 40;
-      block(w("s02"), FACT.today(c), 6, "", null, bottom - exMin);
+      const exL = (() => { if (!ex.text || ex.big) return ex.big ? 0 : 1; fnt(x, 500, 23, SANS); const l = whole(x, ex.text, RW, 4); return l ? l.length : 4; })();
+      const exMin = 34 + figH(ex.big) + exL * 30 + srcH(ex.src) + 40;
+      block(w("s02"), FACT.today(c), 6, "", null, bottom - exMin, true);
       block(w("s04"), ex.text, 4, ex.src, ex.big, bottom, !!ex.big);
       if (nx) { fnt(x, 500, 23, SANS); if (whole(x, nx, RW, Math.min(3, Math.floor((bottom - ry - 34) / 30) + 1))) block(w("s05"), nx, 3, ""); }
       return;
@@ -428,16 +444,16 @@
     /* square: down the page, each part only while it fits */
     const full = W2 - pad * 2;
     y = await nameRow(x, c, pad, y + 10, 64, 52, full) + 14;
-    const t = fit(x, hold(c, true), full, 2, [38, 34, 32, 30], 600, HEAD); x.fillStyle = useCol(c);
+    const t = fit(x, hold(c, true), full, 2, [38, 34, 32, 30], 600, HEAD); role("key", t.px); x.fillStyle = useCol(c);
     y = lines(x, t.ls, pad, y + t.px, Math.round(t.px * 1.22)) - Math.round(t.px * 0.22) + 22;
     scale(x, c.stage, pad, y, full, 46); y += 46 + 38;
-    fnt(x, 600, 27, SANS); x.fillStyle = C.ink; x.fillText(`${L("stage_word")} ${c.stage} · ${stageName(c.stage)}`, pad, y); y += 8;
+    role("key", fnt(x, 600, 28, SANS)); x.fillStyle = C.ink; x.fillText(`${L("stage_word")} ${c.stage} · ${stageName(c.stage)}`, pad, y); y += 8;
     const sec = (label, draw) => { if (y + 80 > bottom) return; y += 38; lab(label, pad, y); y += 34; y = draw(y); };
     sec(w("s02"), (Y) => { x.fillStyle = C.ink2; return para(x, FACT.today(c), pad, Y, full, 24, 32, 2, bottom); });
     sec(w("s03"), (Y) => { x.fillStyle = C.ink; return para(x, scheme(c), pad, Y, full, 25, 33, 2, bottom); });
-    sec(w("s04"), (Y) => { let yy = Y; if (ex.big) { fit(x, ex.big, full, 1, [44, 40, 36, 32], 600, MONO); x.fillStyle = C.acc; x.fillText(ex.big, pad, yy + 8); yy += 50; }
+    sec(w("s04"), (Y) => { let yy = Y; if (ex.big) { role("key", fit(x, ex.big, full, 1, [44, 40, 36, 32], 600, MONO).px); x.fillStyle = C.acc; x.fillText(ex.big, pad, yy + 8); yy += 50; }
       x.fillStyle = C.ink; yy = para(x, ex.text, pad, yy, full, 25, 33, ex.big ? 1 : 2, bottom - (ex.src ? 32 : 0));
-      if (ex.src && yy + 30 <= bottom) { fnt(x, 500, 22, SANS); x.fillStyle = C.ink3; x.fillText(clamp(x, w("src_l") + ex.src, full, 1)[0], pad, yy + 28); yy += 32; } return yy; });
+      if (ex.src && yy + 30 <= bottom) { fnt(x, 500, 22, SANS); x.fillStyle = C.ink3; x.fillText(clamp(x, w("src_l") + ex.src, full, 1)[0], pad, yy + 28); yy += 32; SHOWN.add(`expo-src:${c.id}`); } return yy; });
     if (nx && y + 72 + 2 * 33 <= bottom + 33) { fnt(x, 500, 25, SANS); if (whole(x, nx, full, Math.min(2, Math.floor((bottom - y - 72) / 33) + 1))) sec(w("s05"), (Y) => { x.fillStyle = C.ink; return para(x, nx, pad, Y, full, 25, 33, 2, bottom); }); }
     /* a fact about government systems, labelled as such; never this chain's deadline (专页 12-10) */
     if (dl && y + 70 <= bottom) { fnt(x, 500, 22, SANS); x.fillStyle = C.ink3; lines(x, clamp(x, `${w("s06")}${CO()}${dl.text}`, full, 2), pad, y + 44, 30); }
@@ -453,13 +469,13 @@
     const bottom = foot(x, W2, H, pad, { hook: m.hook, addr: m.addr, by: j.by, fix: SZ !== "og", fixId: m.fixId });
     y = await nameRow(x, c, pad, y + 8, land ? 54 : 64, land ? 40 : 50, full) + (land ? 10 : 18);
     /* the top line: "Now at stage N: name" (a stage change) or the milestone's kind and date, then what it means for holders */
-    const t = fit(x, m.line, full, 1, land ? [40, 36, 32, 28] : [46, 42, 38, 34], 600, HEAD); x.fillStyle = C.acc;
+    const t = fit(x, m.line, full, 1, land ? [40, 36, 32, 30] : [46, 42, 38, 34], 600, HEAD); role("key", t.px); x.fillStyle = C.acc;
     y = lines(x, t.ls, pad, y + t.px, t.px) - Math.round(t.px * 0.7);
     const h2 = fit(x, m.sub, full, 1, land ? [28, 26, 24] : [32, 30, 28], 600, HEAD); x.fillStyle = useCol(c);
     y = lines(x, h2.ls, pad, y + Math.round(h2.px * 1.5), h2.px) - Math.round(h2.px * 0.7) + (land ? 22 : 30);
     const sw = land ? 520 : full, sh = land ? 38 : 46;
     scale(x, f.kind === "stage" ? f.to : c.stage, pad, y, sw, sh, f.kind === "stage" ? f.from : undefined);
-    if (f.kind === "stage") { fnt(x, 600, land ? 28 : 30, MONO); x.fillStyle = C.acc2; const mv = w("moved")(f.from, f.to);
+    if (f.kind === "stage") { role("key", fnt(x, 600, 30, MONO)); x.fillStyle = C.acc2; const mv = w("moved")(f.from, f.to);
       if (land) x.fillText(mv, pad + sw + 28, y + sh * 0.72); else { x.fillText(mv, pad, y + sh + 42); y += 52; } }
     y += sh;
     /* the reason, as the stage history (or the chain's timeline) says it, and its source */
@@ -480,17 +496,20 @@
     const land = W2 > H, pad = land ? 48 : 60, full = W2 - pad * 2;
     let y = await head(x, W2, pad, fmtDate(D.asof));
     const bottom = foot(x, W2, H, pad, { hook: m.hook, addr: m.addr, by: j.by, fix: SZ !== "og", fixId: m.fixId });
-    const t0 = fit(x, n.line, full, 2, land ? [38, 34, 32, 30] : [46, 42, 38, 34], 600, HEAD, false), t = t0.ls.length ? t0 : fit(x, n.line, full, 3, land ? [30, 28, 26] : [38, 34], 600, HEAD); x.fillStyle = C.ink;
+    const t0 = fit(x, n.line, full, 2, land ? [38, 36, 34] : [46, 42, 38, 34], 600, HEAD, false), t = t0.ls.length ? t0 : fit(x, n.line, full, 3, land ? [34] : [34, 32], 600, HEAD); role("head", t.px); x.fillStyle = C.ink;
     y = lines(x, t.ls, pad, y + Math.round(t.px * 1.1), Math.round(t.px * 1.2)) + (land ? 4 : 20);
     /* the number large, what it counts beside it (landscape) or under it (square) */
     /* a published figure is a phrase ("6.04 million BTC (30.2% of issued supply)"): its number goes large, and the whole
        phrase, then what was counted, is the text beside it */
     const core = (String(n.big).match(/[\d][\d.,]*\s*(?:million|billion|万|亿)?\s*枚?\s*[A-Z]{2,6}\b/) || [])[0];
     const bigT = core && core.length < n.big.length ? core.trim() : n.big, what = bigT === n.big ? n.what : `${n.big}${zh() ? "。" : ". "}${n.what}`;
-    const big = fit(x, bigT, land ? 560 : full, 1, land ? [170, 150, 130, 110, 96, 84, 72, 64, 56] : [250, 220, 190, 160, 130, 110, 96], 600, MONO);
+    const big = fit(x, bigT, land ? 560 : full, 1, land ? [170, 150, 130, 110, 96, 84, 72, 64, 56] : [250, 220, 190, 160, 130, 110, 96], 600, MONO); role("key", big.px);
     const bw = x.measureText(bigT).width, base = y + Math.round(big.px * 0.8); x.fillStyle = C.acc; x.fillText(bigT, pad, base);
     const cs = (n.ids || []).map(chainOf).filter(Boolean).sort(byCap);
-    if (land) { const X2 = pad + bw + 40; x.fillStyle = C.ink2; para(x, what, X2, y + Math.round(big.px * 0.32), W2 - pad - X2, 26, 34, 4, base); y = base + 26; }
+    /* 16:9: what was counted beside the figure when it fits there whole, else under it */
+    if (land) { const X2 = pad + bw + 40, top = y + Math.round(big.px * 0.32); fnt(x, 500, 26, SANS);
+      if (W2 - pad - X2 >= 240 && whole(x, what, W2 - pad - X2, Math.min(4, Math.floor((base - top) / 34) + 1))) { x.fillStyle = C.ink2; para(x, what, X2, top, W2 - pad - X2, 26, 34, 4, base); y = base + 26; }
+      else { x.fillStyle = C.ink2; y = para(x, what, pad, base + 44, full, 24, 32, 3, bottom - 40) + 4; } }
     else { x.fillStyle = C.ink2; y = para(x, what, pad, base + 52, full, 30, 40, 3, bottom - 70) + 22; }
     const srcY = (yy) => Math.min(yy + 32, bottom);
     if (cs.length && !n.id.startsWith("expo-") && y + (land ? 40 : 50) <= bottom - 34) y = await chips(x, cs, pad, y, full, land ? 30 : 38, land ? 23 : 25, land ? 2 : 3);
@@ -507,7 +526,7 @@
     const land = W2 > H, pad = land ? 48 : 60, full = W2 - pad * 2;
     let y = await head(x, W2, pad, fmtDate(D.asof), w("e_gov"));
     const bottom = foot(x, W2, H, pad, { hook: m.hook, addr: m.addr, by: j.by, fix: SZ !== "og", fixId: m.fixId });
-    const t = fit(x, m.line, full, 2, land ? [34, 32, 30, 28] : [44, 40, 36, 32], 600, HEAD); x.fillStyle = C.ink;
+    const t = fit(x, m.line, full, 2, land ? [36, 34] : [44, 40, 36, 32], 600, HEAD); role("head", t.px); x.fillStyle = C.ink;
     y = lines(x, t.ls, pad, y + Math.round(t.px * 1.1), Math.round(t.px * 1.2)) - Math.round(t.px * 1.2); /* y: the title's last baseline */
     const years = R.flatMap((r) => r.ms.map((q) => q.year)), y0 = Math.min(...years, 2026), y1 = Math.max(...years, 2035);
     const kinds = ["start", "complete", "deprecated", "disallow"], KC = { start: C.ink2, complete: C.acc, deprecated: C.mid, disallow: C.no };
@@ -563,8 +582,8 @@
     let y = await head(x, W2, pad, fmtDate(D.asof));
     const bottom = foot(x, W2, H, pad, { hook: m.hook, addr: m.addr, by: j.by, fix: SZ !== "og", fixId: m.fixId });
     /* the top line on one line when it fits at a legible size (more room for the rows), else two */
-    const one = land ? [36, 32, 30, 28] : [48, 44, 40]; fnt(x, 600, one[one.length - 1], HEAD);
-    const t = wrap(x, m.line, W2 - pad * 2).length <= 1 ? fit(x, m.line, W2 - pad * 2, 1, one, 600, HEAD) : fit(x, m.line, W2 - pad * 2, 2, land ? [34, 30, 28] : [48, 44, 40, 36], 600, HEAD);
+    const one = land ? [36, 34] : [48, 44, 40]; fnt(x, 600, one[one.length - 1], HEAD);
+    const t = wrap(x, m.line, W2 - pad * 2).length <= 1 ? fit(x, m.line, W2 - pad * 2, 1, one, 600, HEAD) : fit(x, m.line, W2 - pad * 2, 2, land ? [36, 34] : [48, 44, 40, 36], 600, HEAD); role("head", t.px);
     x.fillStyle = C.ink;
     y = lines(x, t.ls, pad, y + Math.round(t.px * 1.08), Math.round(t.px * 1.2)) - Math.round(t.px * 0.2);
     const g = j.group || "stage", u = cs.filter(upRecent).length, z = cs.filter((c) => c.stage === 0).length;
@@ -581,9 +600,10 @@
     for (let s0 = land ? 1 : 1.3; ; s0 -= 0.05) {
       const last = s0 <= 0.56;
       const ic = Math.round(34 * s0), fs = Math.round(24 * s0), gap = Math.round(12 * s0), rowP = Math.round(9 * s0), k = Math.min(Math.max(s0, 0.8), 1.2);
-      const nP = Math.max(Math.round(30 * k), FLOOR), lP = Math.max(Math.round(19 * k), FLOOR);
+      /* the stage's number, and the answer when the rows are "can holders use it today", are key values (专页 12-10) */
+      const KEY = { x: 30, tg: 27 }[SZ] || 0, nP = Math.max(Math.round(30 * k), FLOOR, KEY), lP = Math.max(Math.round(19 * k), FLOOR, g === "use" ? KEY : 0);
       const tabL = (r) => { const t = r.big ? r.label : `${r.label} · ${r.r.length}`, tw = tab - 28 - (r.big ? Math.round(nP * 0.8) + 12 : 0);
-        for (const n of land ? [1, 2] : [2, 3]) for (const d of [0, 2, 4]) { fnt(x, 600, lP - d, SANS); const l = whole(x, t, tw, n, false); if (l) return Object.assign(l, { px: lP - d }); }
+        for (const n of land ? [1, 2] : [2, 3]) for (const d of g === "use" ? [0] : [0, 2, 4]) { fnt(x, 600, lP - d, SANS); const l = whole(x, t, tw, n, false); if (l) return Object.assign(l, { px: lP - d }); }
         fnt(x, 600, lP, SANS); return clamp(x, r.label, tw, 2); };
       const lay = rows.map((r) => { fnt(x, 500, fs, SANS); let X = 0, ln = 1; const pos = r.r.map((c) => { const wd = ic + 8 + x.measureText(name(c) + (upRecent(c) ? " ▲" : "")).width + gap * 2;
         if (X + wd > RW && X > 0) { X = 0; ln++; } const p = [X, ln - 1]; X += wd; return p; });
@@ -602,8 +622,8 @@
         if (Y + Math.min(h, 34) > bottom + 2) break;
         x.fillStyle = row.bg; rr(x, pad, Y, tab, h, 12); x.fill();
         let tx = pad + 14;
-        if (row.big) { x.fillStyle = row.fg; fnt(x, 600, nP, MONO); x.fillText(row.big, tx, Y + h / 2 + nP * 0.36); tx += Math.round(nP * 0.8) + 12; }
-        const tp = row.tl.px || lP, ty = Y + h / 2 - (row.tl.length - 1) * tp * 0.625 + tp * 0.36; x.fillStyle = row.fg; fnt(x, 600, tp, SANS);
+        if (row.big) { x.fillStyle = row.fg; role("key", fnt(x, 600, nP, MONO)); x.fillText(row.big, tx, Y + h / 2 + nP * 0.36); tx += Math.round(nP * 0.8) + 12; }
+        const tp = row.tl.px || lP, ty = Y + h / 2 - (row.tl.length - 1) * tp * 0.625 + tp * 0.36; x.fillStyle = row.fg; fnt(x, 600, tp, SANS); if (g === "use") role("key", tp);
         row.tl.forEach((l, i) => x.fillText(l, tx, ty + i * tp * 1.25));
         x.fillStyle = "#1a1924"; rr(x, X0 - 6, Y, RW + 16, h, 12); x.fill();
         if (!row.r.length) { fnt(x, 500, fs, SANS); x.fillStyle = C.ink3; x.fillText(w("none_row"), X0 + 8, Y + h / 2 + fsE * 0.35); }
@@ -635,44 +655,55 @@
      can use it today at the readable size; the scheme, what is still exposed and the next stage in short forms written for
      images (the scheme's status and names; the published figure or the stage rule's own words; the next stage's name) */
   async function cmpLand(x, W2, cs, y, bottom, pad) {
-    const K = role("key", SZ === "tg" ? 27 : 30), klh = Math.round(K * 1.15), blh = 27, g = 14, full = W2 - pad * 2;
-    const cols = [["", 0], ["c_stage", 0], ["c_use", 0], ["c_scheme", 0], ["c_exp", 0], ["c_next", 0]];
-    /* the chain, stage and use columns take what their contents need; the three text columns share the rest in the split
-       that makes the rows shortest */
-    const ms0 = Math.round(K * 1.1), ph0 = K + 14, wOf = (t, wt, px, fam) => { fnt(x, wt, px, fam); return x.measureText(t).width; };
-    const hdW = (q) => wOf(w(q), 600, 21, SANS);
-    const w0 = Math.min(240, Math.max(...cs.map((c) => wOf(name(c), 600, K, HEAD))) + ms0 + 10);
-    const pw0 = Math.max(...cs.map((c) => wOf(String(c.stage), 600, K, MONO))) + ph0 * 0.8;
-    const w1 = Math.max(hdW("c_stage"), pw0 + 10 + Math.min(130, Math.max(...cs.map((c) => wOf(stageName(c.stage), 500, 22, SANS)))));
-    const w2 = Math.max(hdW("c_use"), Math.min(180, Math.max(...cs.map((c) => wOf(SF.use(c)[0], 600, K, SANS)))));
-    const texts = cs.map((c) => [SF.scheme(c), SF.exp(c), SF.next(c)]), rest = full - w0 - w1 - w2 - g * 5;
-    const memo = new Map(), nLines = (t, wd, hd) => { const key = `${hd ? 1 : 0}|${wd}|${t}`; if (memo.has(key)) return memo.get(key);
-      fnt(x, hd ? 600 : 500, hd ? 21 : 22, SANS); const l = whole(x, t || "—", wd, 4), v = l ? l.length : 9; memo.set(key, v); return v; };
-    const hd0 = Math.max(...[["c_stage", w1], ["c_use", w2]].map(([q, v]) => nLines(w(q), Math.floor(v), true)));
+    const K = role("key", SZ === "tg" ? 27 : 30), klh = Math.round(K * 1.15), blh = 27, g = 14, full = W2 - pad * 2, ms = Math.round(K * 1.1), ph = K + 14;
+    /* the lines a text takes at a width (9 when it cannot fit, as a word wider than the width), remembered */
+    const memo = new Map(), nL = (t, wd, wt, px, fam, max = 4) => { const key = `${wt}|${px}|${fam}|${wd}|${max}|${t}`; if (memo.has(key)) return memo.get(key);
+      fnt(x, wt, px, fam); const l = whole(x, t || "—", wd, max), v = l ? l.length : 9; memo.set(key, v); return v; };
+    const wOf = (t, wt, px, fam) => { fnt(x, wt, px, fam); return x.measureText(t).width; };
+    const heads = ["", "c_stage", "c_use", "c_scheme", "c_exp", "c_next_s"].map((q) => q ? w(q) : "");
+    const data = cs.map((c) => ({ c, nm: name(c), st: stageName(c.stage), use: SF.use(c), t: [SF.scheme(c), SF.exp(c), SF.next(c)], es: SF.expSrc(c), pw: wOf(String(c.stage), 600, K, MONO) + ph * 0.8 }));
+    /* the widths tried: the name on one line or two, the stage's name beside its number on one line or two, the use column
+       as wide as its answer, and every split of the rest among the three text columns; the shortest table wins */
+    const nmW1 = Math.ceil(Math.max(...data.map((d) => wOf(d.nm, 600, K, HEAD)))) + ms + 12;
+    const nmWord = Math.ceil(Math.max(...data.flatMap((d) => d.nm.split(/\s+/).map((t) => wOf(t, 600, K, HEAD))))) + ms + 12;
+    const nameC = [...new Set([Math.min(nmW1, 260), Math.max(nmWord, Math.ceil(nmW1 * 0.75)), nmWord])].filter((v) => v <= 260 || v === nmWord);
+    const pwMax = Math.ceil(Math.max(...data.map((d) => d.pw))), stW1 = Math.ceil(Math.max(...data.map((d) => wOf(d.st, 500, 22, SANS))));
+    const hW = (i) => Math.ceil(wOf(heads[i], 600, 21, SANS)) + 2;
+    const stageC = [...new Set([pwMax + 10 + Math.min(stW1, 140), pwMax + 10 + Math.min(stW1, 96)].map((v) => Math.max(v, hW(1))))];
+    const ansW = Math.ceil(Math.max(...data.map((d) => Math.min(180, wOf(d.use[0], 600, K, SANS))))) + 2;
+    const ansWord = Math.ceil(Math.max(...data.flatMap((d) => d.use[0].split(/\s+/).map((t) => wOf(t, 600, K, SANS))))) + 2;
+    const hdWord = Math.max(...heads[2].split(/\s+/).map((t) => Math.ceil(wOf(t, 600, 21, SANS)) + 2));
+    const useC = [...new Set([Math.max(hW(2), ansW), Math.max(ansW, hdWord), Math.max(ansWord, hdWord)])]; /* its label and answer on one line or two */
+    const rowH = (d, wd) => Math.max(nL(d.nm, wd[0] - ms - 10, 600, K, HEAD, 2) * klh, ph, nL(d.st, wd[1] - d.pw - 10, 500, 22, SANS, 2) * blh,
+      nL(d.use[0], wd[2], 600, K, SANS, 2) * klh + (d.use[1] ? nL(d.use[1], wd[2], 500, 22, SANS, 3) * blh : 0),
+      nL(d.t[0], wd[3], 500, 22, SANS) * blh, nL(d.t[1], wd[4], 500, 22, SANS) * blh, nL(d.t[2], wd[5], 500, 22, SANS) * blh);
+    const headH = (wd) => Math.max(...heads.map((h, i) => h ? nL(h, wd[i], 600, 21, SANS, 2) : 1)) * 22 + 8;
     let best = null;
-    for (let a = 130; a <= rest - 260; a += 10) for (let b = 130; b <= rest - a - 130; b += 10) {
-      const c3 = rest - a - b, hd = Math.max(hd0, nLines(w("c_scheme"), a, true), nLines(w("c_exp"), b, true), nLines(w("c_next"), c3, true));
-      const h = hd * 24 / 27 + texts.reduce((s2, t) => s2 + Math.max(nLines(t[0], a), nLines(t[1], b), nLines(t[2], c3)), 0);
-      if (!best || h < best.h) best = { h, wd: [a, b, c3] };
+    for (const a0 of nameC) for (const a1 of stageC) for (const useW of useC) {
+      const rest = full - a0 - a1 - useW - g * 5;
+      for (let a = 100; a <= rest - 200; a += 10) for (let b2 = 100; b2 <= rest - a - 100; b2 += 10) {
+        const wd = [a0, a1, useW, a, b2, rest - a - b2], h = headH(wd) + data.reduce((s2, d) => s2 + rowH(d, wd), 0);
+        if (!best || h < best.h) best = { h, wd };
+      }
     }
-    const wd = [w0, w1, w2, ...best.wd].map(Math.floor), X = []; let xx = pad; for (const v of wd) { X.push(Math.round(xx)); xx += v + g; }
-    const ms = Math.round(K * 1.1), ph = K + 14;
-    const rows = cs.map((c) => {
-      fnt(x, 600, K, HEAD); const nm = whole(x, name(c), wd[0] - ms - 10, 1) || whole(x, name(c), wd[0] - ms - 10, 2) || clamp(x, name(c), wd[0] - ms - 10, 2);
-      fnt(x, 600, K, MONO); const pw = x.measureText(String(c.stage)).width + ph * 0.8;
-      fnt(x, 500, 22, SANS); const sn = whole(x, stageName(c.stage), wd[1] - pw - 10, 2) || clamp(x, stageName(c.stage), wd[1] - pw - 10, 2);
-      const us = SF.use(c); fnt(x, 600, K, SANS); const use = whole(x, us[0], wd[2], 2) || clamp(x, us[0], wd[2], 2);
-      fnt(x, 500, 22, SANS); const note = us[1] ? whole(x, us[1], wd[2], 3) || clamp(x, us[1], wd[2], 3) : [];
-      const body = [SF.scheme(c), SF.exp(c), SF.next(c)].map((t, i) => { fnt(x, 500, 22, SANS); return whole(x, t || "—", wd[3 + i], 3) || clamp(x, t || "—", wd[3 + i], 3); });
-      const h = Math.max(nm.length * klh, ph, sn.length * blh, use.length * klh + note.length * blh, ...body.map((b) => b.length * blh));
-      return { c, nm, pw, sn, use, note, body, h };
-    });
-    fnt(x, 600, 21, SANS); const heads = cols.map(([q], i) => q ? (whole(x, w(q), wd[i], 1) || whole(x, w(q), wd[i], 2) || clamp(x, w(q), wd[i], 2)) : []);
-    const hh = Math.max(...heads.map((l) => l.length)) * 24 + 8;
-    let gapR = 26; const total = () => hh + rows.reduce((a, r) => a + r.h + gapR, 0);
-    while (total() > bottom - y && gapR > 8) gapR -= 2;
+    const wd = best.wd, X = []; let xx = pad; for (const v of wd) { X.push(Math.round(xx)); xx += v + g; }
+    const rows = data.map((d) => {
+      fnt(x, 600, K, HEAD); const nm = whole(x, d.nm, wd[0] - ms - 10, 1) || whole(x, d.nm, wd[0] - ms - 10, 2) || clamp(x, d.nm, wd[0] - ms - 10, 2);
+      fnt(x, 500, 22, SANS); const sn = whole(x, d.st, wd[1] - d.pw - 10, 2) || clamp(x, d.st, wd[1] - d.pw - 10, 2);
+      fnt(x, 600, K, SANS); const use = whole(x, d.use[0], wd[2], 2) || clamp(x, d.use[0], wd[2], 2);
+      fnt(x, 500, 22, SANS); const note = d.use[1] ? whole(x, d.use[1], wd[2], 3) || clamp(x, d.use[1], wd[2], 3) : [];
+      const body = d.t.map((t, i) => { fnt(x, 500, 22, SANS); return whole(x, t || "—", wd[3 + i], 4) || clamp(x, t || "—", wd[3 + i], 4); });
+      return Object.assign({}, d, { nm, sn, use, note, body, h: rowH(d, wd) }); });
+    /* the published figures' sources, in one note under the table: "Source: Glassnode (Bitcoin) · …" */
+    const srcs = data.filter((d) => d.es).map((d) => zh() ? `${SF.pub(d.c)}（${d.nm}）` : `${SF.pub(d.c)} (${d.nm})`);
+    fnt(x, 500, 22, SANS); const fnL = srcs.length ? whole(x, w("src_l") + srcs.join(" · "), full, 2) || clamp(x, w("src_l") + srcs.join(" · "), full, 2) : [];
+    const fnH = fnL.length ? fnL.length * blh + 6 : 0;
+    fnt(x, 600, 21, SANS); const hl = heads.map((h, i) => h ? (whole(x, h, wd[i], 1) || whole(x, h, wd[i], 2) || clamp(x, h, wd[i], 2)) : []);
+    const hh = headH(wd);
+    let gapR = 26; const total = () => hh + fnH + rows.reduce((t2, r) => t2 + r.h + gapR, 0);
+    while (total() > bottom - y && gapR > 6) gapR -= 2;
     if (total() > bottom - y) CUTS.push(`compare rows: ${cs.map((c) => c.id).join(",")} need ${total()} of ${bottom - y} px`);
-    x.fillStyle = C.ink3; heads.forEach((l, i) => { fnt(x, 600, 21, SANS); lines(x, l, X[i], y + 20, 24); }); y += hh;
+    x.fillStyle = C.ink3; hl.forEach((l, i) => { fnt(x, 600, 21, SANS); lines(x, l, X[i], y + 20, 22); }); y += hh;
     ROWS = 5;
     for (const r of rows) {
       x.strokeStyle = C.line; x.lineWidth = 1; x.beginPath(); x.moveTo(pad, y); x.lineTo(W2 - pad, y); x.stroke();
@@ -683,9 +714,11 @@
       fnt(x, 500, 22, SANS); x.fillStyle = C.ink2; lines(x, r.sn, X[1] + r.pw + 10, top + (r.sn.length > 1 ? 18 : ph / 2 + 4), blh);
       fnt(x, 600, K, SANS); x.fillStyle = useCol(r.c); const uy = lines(x, r.use, X[2], top + K * 0.92, klh);
       if (r.note.length) { fnt(x, 500, 22, SANS); x.fillStyle = C.ink2; lines(x, r.note, X[2], uy - klh + blh, blh); }
-      r.body.forEach((b, i) => { fnt(x, 500, 22, SANS); x.fillStyle = C.ink; lines(x, b, X[3 + i], top + 22, blh); });
+      r.body.forEach((b2, i) => { fnt(x, 500, 22, SANS); x.fillStyle = C.ink; lines(x, b2, X[3 + i], top + 22, blh); });
       y += r.h + gapR;
     }
+    if (fnL.length) { x.strokeStyle = C.line; x.lineWidth = 1; x.beginPath(); x.moveTo(pad, y); x.lineTo(W2 - pad, y); x.stroke();
+      fnt(x, 500, 22, SANS); x.fillStyle = C.ink3; lines(x, fnL, pad, y + 26, blh); data.filter((d) => d.es).forEach((d) => SHOWN.add(`expo-src:${d.c.id}`)); }
   }
   async function drawCompare(x, W2, H, j) {
     const m = meta(j), cs = m.cs; bg(x, W2, H);
@@ -716,13 +749,14 @@
     const body = [["c_scheme", scheme, SF.scheme], ["c_exp", (c) => exposed(c).big || exposed(c).text, SF.exp], ["c_next", nextStep, SF.next]];
     const short = [false, false, false], cells = [], caps = [];
     const cellsOf = (b2, n) => cs.map((c) => { const t = (short[b2] ? body[b2][2] : body[b2][1])(c) || "—"; fnt(x, 500, fs, SANS); return whole(x, t, cw, n); });
-    const fill = (b2, n) => { const ls = cellsOf(b2, n); cells[b2] = ls; caps[b2] = ls.every(Boolean) ? Math.max(...ls.map((l) => l.length)) : 99; };
+    const esL = cs.map((c) => { const es = SF.expSrc(c); if (!es) return []; fnt(x, 500, fs, SANS); return whole(x, es, cw, 3) || clamp(x, es, cw, 3); });
+    const fill = (b2, n) => { const ls = cellsOf(b2, n); cells[b2] = ls; caps[b2] = ls.every(Boolean) ? Math.max(...ls.map((l, i) => l.length + (b2 === 1 ? esL[i].length : 0))) : 99; };
     for (let b2 = 0; b2 < 3; b2++) fill(b2, 7);
     const height = () => stageH + gapR + labH + useH + gapR + caps.reduce((t, k2) => t + labH + k2 * lh + gapR, 0);
     for (let stuck = new Set(), guard = 0; height() > bottom - y && guard < 60; guard++) {
       const over = caps.findIndex((k2) => k2 === 99);
       let r = -1; if (over < 0) for (let i = 0; i < 3; i++) if (caps[i] > 1 && !stuck.has(i) && (r < 0 || caps[i] > caps[r])) r = i;
-      if (r >= 0) { const ls = cellsOf(r, caps[r] - 1); if (ls.every(Boolean)) { cells[r] = ls; caps[r] = Math.max(...ls.map((l) => l.length)); } else stuck.add(r); continue; }
+      if (r >= 0) { const ls = cellsOf(r, caps[r] - 1 - (r === 1 ? Math.max(...esL.map((l) => l.length)) : 0)); if (ls.every(Boolean) && ls.length) { const nc = Math.max(...ls.map((l, i) => l.length + (r === 1 ? esL[i].length : 0))); if (nc < caps[r]) { cells[r] = ls; caps[r] = nc; } else stuck.add(r); } else stuck.add(r); continue; }
       const sw = over >= 0 && !short[over] ? over : [2, 1, 0].find((i) => !short[i]); if (sw == null) break;
       short[sw] = true; fill(sw, 7); stuck = new Set();
     }
@@ -737,7 +771,8 @@
     sep(); lab("c_use"); cs.forEach((c, i) => { fnt(x, 600, K, SANS); x.fillStyle = useCol(c); const uy = lines(x, useC[i].a, X(i), y + labH + K * 0.92, klh);
       if (useC[i].n.length) { fnt(x, 500, fs, SANS); x.fillStyle = C.ink2; lines(x, useC[i].n, X(i), uy - klh + lh, lh); } });
     y += labH + useH + gapR + extra;
-    body.forEach(([k2], b2) => { sep(); lab(k2); cs.forEach((c, i) => { fnt(x, 500, fs, SANS); x.fillStyle = C.ink; lines(x, cells[b2][i], X(i), y + labH + fs + 2, lh); });
+    body.forEach(([k2], b2) => { sep(); lab(k2); cs.forEach((c, i) => { fnt(x, 500, fs, SANS); x.fillStyle = C.ink; const by = lines(x, cells[b2][i], X(i), y + labH + fs + 2, lh);
+        if (b2 === 1 && esL[i].length) { x.fillStyle = C.ink3; lines(x, esL[i], X(i), by, lh); SHOWN.add(`expo-src:${c.id}`); } });
       y += labH + caps[b2] * lh + gapR + extra; });
   }
 
@@ -762,13 +797,13 @@
     await Promise.all([fonts(), ...[...ids].map(chainOf).filter((c) => c && iconSrc(c)).map((c) => img(iconSrc(c)))]);
     SZ = SIZES[job.size] ? job.size : "og";
     const [W2, H] = SIZES[SZ];
-    FLOOR = SZ === "og" ? 0 : Math.round(W2 * 22 / 1080); MIN = Infinity; CUTS = []; HEADY = 0; ROLE = {};
+    FLOOR = SZ === "og" ? 0 : Math.round(W2 * 22 / 1080); MIN = Infinity; CUTS = []; HEADY = 0; FOOTY = 1e9; ROLE = {}; SHOWN = new Set();
     const cv = canvas || document.createElement("canvas");
     cv.width = W2; cv.height = H;
     const x = cv.getContext("2d");
     x.textBaseline = "alphabetic"; x.textAlign = "left";
     await KINDS[job.kind](x, W2, H, job);
-    api.minFont = MIN; api.cuts = CUTS; api.band = settle(x, W2, H); api.rows = job.kind === "compare" ? ROWS : 0; api.roles = ROLE;
+    api.minFont = MIN; api.cuts = CUTS; api.band = settle(x, W2, H); api.rows = job.kind === "compare" ? ROWS : 0; api.roles = ROLE; api.shown = [...SHOWN];
     return cv;
   }
   const api = window.PQCards = { minFont: 0, cuts: [], band: 0, draw, meta, SIZES, scopeIds, titleFor, top20, chainOf, lead, scheme, exposed, nextStep, deadline, canUse, hookOf, upRecent, w,

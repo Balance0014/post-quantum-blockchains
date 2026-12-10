@@ -986,6 +986,9 @@ tbody.enter tr{animation:rowin 250ms ease both}
 .holder .hold-list{margin:0;padding-left:1.1em}.holder .hold-list li{margin:.15em 0}
 @media (max-width:640px){.holder dl div{grid-template-columns:minmax(0,1fr);gap:2px}}
 .appeal{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3)}
+/* 0.7.5: "Missing or misplaced?" for this chain, beside "Report an error"; on /fix/, which chain the forms are about */
+.fx-chain{font-weight:600}
+.fx-on{margin:0 0 var(--sp-3);padding:var(--sp-2) var(--sp-3);border-left:3px solid var(--accent);background:var(--surface)}
 /* contact: listing rules and the about card */
 .ct-list{max-width:75ch;color:var(--ink-2);font-size:var(--t-sm)}
 .about{padding:var(--sp-4) var(--sp-5);display:grid;gap:var(--sp-2);max-width:820px}

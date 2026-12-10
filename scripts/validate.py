@@ -840,7 +840,26 @@ def validate():
     require(not bad,'Data text (双语审稿 §4):\n'+'\n'.join('  '+x for x in bad[:60]))
     bad=restage_errors(read('chains.json')['chains'],read('stage-history.json'))
     require(not bad,'Data after a stage change (双语审稿 §4):\n'+'\n'.join('  '+x for x in bad))
+    bad=listed_errors(read('chains.json')['chains'],read('stage-history.json'),first_release_ids())
+    require(not bad,'A chain added after the first release needs its first listing in stage-history.json (the "New" tag):\n'+'\n'.join('  '+x for x in bad))
     print(f"OK: {len(projects)} projects, {len(parameters)} size references, {len(sources)} sources, generated charts, tables and README summaries")
+
+def first_release_ids():
+    """The chains of the first release (0.5), as its archive keeps them: the only chains without a first entry in
+    data/stage-history.json."""
+    a=json.loads((ROOT/'archive'/'v'/'0.5'/'data'/'chains.json').read_text(encoding='utf-8'))
+    return {c['id'] for c in (a if isinstance(a,list) else a['chains'])}
+
+
+def listed_errors(chains,hist,first_ids):
+    """A chain added after the first release has hist['first'][id] (date and version): the page's and the images' "New"
+    tag reads it for 14 days (专页 12-10). Without it the chain would silently count as one of the first release's."""
+    first=hist.get('first',{})
+    out=[f"{c['id']}: no first entry in stage-history.json (add {{\"date\": \"<the day it is listed>\", \"version\": \"<release>\"}})"
+         for c in chains if c['id'] not in first and c['id'] not in first_ids]
+    out+=[f"{k}: first entry without a date" for k,v in first.items() if not re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(v.get('date','')))]
+    return out
+
 
 DESC_META=re.compile(r'<meta (?:name|property)="(?:description|og:description|twitter:description)" content="([^"]*)"')
 SVG_TEXT=re.compile(r'<svg\b[^>]*?aria-label="([^"]+)"|<title>([^<]+)</title>')

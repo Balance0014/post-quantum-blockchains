@@ -13,7 +13,7 @@ const canvas = (page) => page.evaluate(() => { const c = document.getElementById
 const drawn = (page) => expect(page.locator('#mk-dl')).toBeEnabled({ timeout: 20000 });
 
 test.describe('Sharing: the image maker, view and compare pages', () => {
-  test('No image cuts a sentence or leaves an empty band: every chain, number, view, comparison of the top 20, the timeline and every news item', async ({ page, u }) => {
+  test('No image cuts a sentence, leaves an empty band or draws its headline or key values too small: every chain, number, view, comparison of the top 20, the timeline and every news item', async ({ page, u }) => {
     // 专页 12-10: a shared image never ends text in "…"; cards.js keeps whole sentences and records in PQCards.cuts what it
     // could not fit, and scripts/site/og_cards.js fails the deploy on any (the link-preview cards); this covers the maker's images
     test.setTimeout(240000);
@@ -34,7 +34,16 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
       }
       // and no empty band taller than 22% of the image between the first and last thing drawn (the blank-band lesson, 12-10)
       for (const j of jobs) { await P.draw(j); for (const t of P.cuts) out.push(`${JSON.stringify(j)}: ${t}`); if (P.band > 0.22) out.push(`${JSON.stringify(j)}: empty band ${P.band}`);
-        if (j.kind === 'compare' && P.rows !== 5) out.push(`${JSON.stringify(j)}: ${P.rows} of 5 rows`); }
+        if (j.kind === 'compare' && P.rows !== 5) out.push(`${JSON.stringify(j)}: ${P.rows} of 5 rows`);
+        // readable at 360 px wide (专页 12-10): the headline at least 10 px and the key values (stage, "can holders use it",
+        // the figure, chain names on a comparison) at least 9 px there; the government timeline, and overviews by family or
+        // category, have no key value of these kinds
+        const MIN = { x: { head: 34, key: 30 }, tg: { head: 30, key: 27 } }[j.size], noKey = j.kind === 'gov' || (j.kind === 'overview' && !['stage', 'use'].includes(j.group));
+        // every published exposure figure (and, on a chain's image, its stage rule) names its source on the image (专页 12-10)
+        for (const id of j.kind === 'chain' ? [j.id] : j.kind === 'compare' ? j.ids : []) { const e = FACT.exposed(P.chainOf(id));
+          if (e.srcL && (j.kind === 'chain' || e.big) && !P.shown.includes(`expo-src:${id}`)) out.push(`${JSON.stringify(j)}: no source for what ${id} still exposes`); }
+        for (const k of ['head', 'key']) { const v = P.roles[k];
+          if (v == null) { if (k === 'head' || !noKey) out.push(`${JSON.stringify(j)}: no ${k} recorded`); } else if (v < MIN[k]) out.push(`${JSON.stringify(j)}: ${k} ${v} px, under ${MIN[k]}`); } }
       return { n: jobs.length, out };
     });
     expect(cuts.n).toBeGreaterThan(300);
@@ -166,6 +175,19 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     for (const m of ['chain/download', 'chain/text', 'chain/x', 'page/link', 'flash/download']) expect((await page.request.get(`_/made/${m}/`)).status(), m).toBe(200);
   });
 
+  test('A chain listed in the last 14 days carries the "New" tag on its page and on its image (a fixture: listed today)', async ({ page, u }) => {
+    // no chain of the 20 largest is new, and the real dates age out: the fixture marks Bitcoin as listed on the data's date
+    await page.goto(u('make/'));
+    await drawn(page);
+    const r = await page.evaluate(async () => { const c = window.PQCards.chainOf('bitcoin'), was = c.listed; c.listed = D.asof;
+      const tag = newTag(c); await window.PQCards.draw({ kind: 'chain', size: 'x', id: 'bitcoin' }); const x = window.PQCards.shown.includes('new:bitcoin');
+      await window.PQCards.draw({ kind: 'chain', size: 'tg', id: 'bitcoin' }); const t = window.PQCards.shown.includes('new:bitcoin');
+      c.listed = was; await window.PQCards.draw({ kind: 'chain', size: 'x', id: 'bitcoin' });
+      return { tag, x, t, after: window.PQCards.shown.includes('new:bitcoin') }; });
+    expect(r.tag).toContain('class="newb"');
+    expect([r.x, r.t, r.after]).toEqual([true, true, false]);
+  });
+
   test('A comparison of 4 chains takes the square: 16:9 holds 3 with every row (专页 12-10)', async ({ page, u }) => {
     await page.goto(u('make/?k=compare&c=bitcoin,ethereum,solana'));
     await expect(page.locator('[data-mk="size"][data-v="x"]')).toHaveAttribute('aria-checked', 'true');
@@ -201,11 +223,17 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
 
   test('"Report an error" opens the correction form with the chain, the page and its stage filled in', async ({ page, u, lang }) => {
     await page.goto(u('chains/bitcoin/'));
-    const href = await page.locator('.appeal a').getAttribute('href');
+    const href = await page.locator('.appeal a:not(.fx-chain)').getAttribute('href');
     const q = new URL(href).searchParams;
     expect(q.get('template')).toBe(lang === 'zh' ? 'correction-zh.yml' : 'correction.yml');
     expect(q.get('project')).toBe('Bitcoin (id: bitcoin)');
     expect(q.get('claim')).toContain(`/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}chains/bitcoin/`);
+    // 专页 12-10: the chain page also opens "Missing or misplaced?" with the chain picked; /fix/?c= takes an id or the short
+    // id an image prints, names the chain and fills its correction form
+    await expect(page.locator('.appeal a.fx-chain')).toHaveAttribute('href', /\/fix\/\?c=bitcoin$/);
+    await page.goto(u('fix/?c=btc'));
+    await expect(page.locator('#fx-on')).toContainText(lang === 'zh' ? '比特币' : 'Bitcoin');
+    expect(new URL(await page.locator('#fx-fix').getAttribute('href')).searchParams.get('project')).toBe('Bitcoin (id: bitcoin)');
     await page.goto(u('fix/'));
     await expect(page.locator('.fx-two a[href*="template=new-project"]')).toHaveCount(1);
     await expect(page.locator('.fx-two a[href*="template=correction"]')).toHaveCount(1);
