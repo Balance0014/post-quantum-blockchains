@@ -162,8 +162,13 @@ def data_names():
     # signature schemes submitted to NIST, by name
     p = ROOT / 'data/nist-signature-people.json'
     if p.exists():
-        for a in json.loads(p.read_text(encoding='utf-8'))['algorithms']:
+        doc = json.loads(p.read_text(encoding='utf-8'))
+        for a in doc['algorithms']:
             names.update(LATIN.findall(a['name']))
+        # and the people on them, as NIST spells them (0.7.8: a designer's own page names them in its Chinese title and summary)
+        for x in doc['people']:
+            for n in [x['name'], *x.get('name_variants_in_nist_listing', [])]:
+                names.update(LATIN.findall(n))
 
     def walk(o, key=''):
         if isinstance(o, dict):

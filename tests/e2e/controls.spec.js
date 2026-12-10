@@ -118,12 +118,12 @@ test.describe('Chart watermark', () => {
   }
 });
 
-// O5 (12-03, acceptance E9): on a 375px phone every tap target on /official/ and /designers/ is at least 44px tall and 24px
+// O5 (12-03, acceptance E9): on a 375px phone every tap target on /official/, /designers/ and a designer's page (0.7.8) is at least 44px tall and 24px
 // wide. A target's area includes a transparent ::after hit area (the timeline markers keep their 28px look). Links inside
 // running text and glossary terms are exempt, as WCAG 2.5.8 exempts inline targets.
 test.describe('Tap targets on a phone', () => {
   test.skip(({ isMobile, browserName }) => isMobile || browserName !== 'chromium', 'the width is set by the test itself');
-  for (const p of ['official/', 'designers/']) {
+  for (const p of ['official/', 'designers/', 'designers/jintai-ding/']) {
     test(`/${p}: every tap target is at least 44px tall at 375px`, async ({ page, u }) => {
       await page.setViewportSize({ width: 375, height: 812 });
       await page.goto(u(p));

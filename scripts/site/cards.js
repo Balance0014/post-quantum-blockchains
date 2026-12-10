@@ -44,6 +44,9 @@
       use_s: { 5: "Yes, default", opt: "Yes, opt-in", wal: "Possible", nowal: "Possible", note: "No wallet support confirmed yet", 3: "Testnet only", no: "No" },
       c_stage: "Stage", c_use: "Use today", c_scheme: "Scheme", c_exp: "Still exposed", c_next: "Next to watch",
       num_top: "of the 20 largest chains: post-quantum signatures on mainnet today", num_view: (n) => `of ${n} chains tracked`, hook_view: "Which ones, and the source behind each stage",
+      dz_eye: "SIGNATURE DESIGNER", dz_at: "At submission", dz_subs: (n) => `Named on ${n} NIST signature submission${n === 1 ? "" : "s"}`,
+      dz_n: "tracked chains use these schemes", dz_n1: "tracked chain uses these schemes", dz_none: "No tracked chain uses these schemes yet.",
+      dz_more: (n) => `and ${n} more`, dz_team: (k) => (k === 1 ? "sole submitter" : `${k} submitters`), hook_dz: "Where do these schemes run? Every source on the page",
       e_stage: "STAGE CHANGE", e_event: "NEW MILESTONE", e_gov: "GOVERNMENT TIMELINE", moved: (a, b) => `stage ${a} → ${b}`,
       hook_flash: "What changed, with its source", hook_num: "Which chains? Each stage with its source", hook_num_expo: "How it is measured, and by whom",
       gov_t: "Governments plan to retire today's signatures in their own systems by 2030 to 2035",
@@ -71,6 +74,9 @@
       use_s: { 5: "能，默认", opt: "能，可选", wal: "可行", nowal: "可行", note: "还没核实到钱包支持", 3: "仅测试网", no: "不能" },
       c_stage: "阶段", c_use: "今天能用", c_scheme: "方案", c_exp: "还暴露什么", c_next: "下一步看什么",
       num_top: "市值最大的 20 条链里，主网今天能用抗量子签名的", num_view: (n) => `收录的 ${n} 条链里`, hook_view: "是哪几条？每个阶段背后的出处",
+      dz_eye: "签名算法设计者", dz_at: "提交时所在机构", dz_subs: (n) => `署名 NIST 签名方案提交 ${n} 项`,
+      dz_n: "条本站收录的链在用这些方案", dz_n1: "条本站收录的链在用这些方案", dz_none: "本站收录的链暂未使用这些方案。",
+      dz_more: (n) => `另有 ${n} 项`, dz_team: (k) => (k === 1 ? "独立提交" : `${k} 人合署`), hook_dz: "这些方案在哪些链上跑？逐条看出处",
       e_stage: "阶段变化", e_event: "新进展", e_gov: "政府时间表", moved: (a, b) => `阶段 ${a} → ${b}`,
       hook_flash: "改了什么，出处在这", hook_num: "是哪几条？每个阶段都有出处", hook_num_expo: "怎么算的、谁算的",
       gov_t: "各国政府计划在 2030 到 2035 年间，让自己的系统停用现有签名",
@@ -399,6 +405,8 @@
     if (j.kind === "number") { const n = numOf(j.n); return { line: n.line, hook: n.id.startsWith("expo-") ? w("hook_num_expo") : w("hook_num"), addr: pageAddr(n.land), n, fixId: n.id.startsWith("expo-") ? n.id.slice(5) : undefined }; }
     if (j.kind === "compare") { const cs = (j.ids || []).map(chainOf).filter(Boolean).slice(0, 4);
       return { line: w("t_use")(cs.filter(canUse).length, cs.length), hook: w("cmp_hook"), addr: j.addr || pageAddr(cs.length === 2 && cs.every((c) => top20().includes(c)) ? `compare/${cs.map((c) => c.id).join("-vs-")}/` : `compare/?c=${cs.map((c) => window.PQShort ? window.PQShort.of(c.id) : c.id).join(",")}`), cs }; }
+    if (j.kind === "designer") { const cs = (j.ids || []).map(chainOf).filter(Boolean);
+      return { line: L("dzp_lede")(j.n, (j.g || []).length, cs.length), hook: w("hook_dz"), addr: pageAddr(`designers/${j.slug}/`), cs }; }
     if (j.kind === "gov") { const up = D.chains.filter((c) => c.category === "needs_upgrade");
       return { line: w("gov_t"), sub: w("gov_s1"), sub2: w("gov_s2")(up.filter((c) => c.stage < 5).length, up.length), hook: w("hook_gov"), addr: pageAddr("official/") }; }
     const ids = scopeIds(j);
@@ -428,6 +436,62 @@
     if (ids.length) { const s = 40, room = Math.floor((W2 - pad * 2) / (s + 10)); let X = pad; const iy = Math.min(bottom - s - 6, y + 22);
       for (const c of ids.slice(0, room)) { await mark(x, c, X, iy, s); X += s + 10; }
       if (ids.length > room) { fnt(x, 600, 20, MONO); x.fillStyle = C.ink3; x.fillText(`+${ids.length - room + 1}`, X - s - 4, iy + 27); } }
+  }
+
+  /* a signature designer (0.7.8 §6): the name and the affiliation at submission, the NIST signature submissions with the
+     round each reached (NIST's record, as the designers page states it), and the tracked chains using those schemes with
+     their stages (this site's data). j: {n, a, g: [[scheme, step, fips, published]], ids, slug}; no judgement, only the record */
+  async function drawDesigner(x, W2, H, j) {
+    bg(x, W2, H); const land = W2 > H, pad = land ? 52 : 60, CW = W2 - pad * 2;
+    let y = await head(x, W2, pad, fmtDate(D.asof), w("dz_eye"));
+    const bottom = foot(x, W2, H, pad, { hook: w("hook_dz"), addr: pageAddr(`designers/${j.slug}/`), by: j.by, fix: false });
+    const t = fit(x, j.n, CW, 1, [56, 52, 48, 44, 40], 600, HEAD); role("key", t.px); x.fillStyle = C.ink;
+    y = lines(x, t.ls, pad, y + t.px * 1.15, Math.round(t.px * 1.2));
+    /* the affiliation at submission, whole: on one line, else two (three on the square); the longest in NIST's record is 197 characters */
+    if (j.a) { const s = `${w("dz_at")}${zh() ? "：" : ": "}${j.a}`; let ls = null, px = 20;
+      for (const n of land ? [1, 2] : [1, 2, 3]) { for (const q of [22, 20]) { px = fnt(x, 500, q, SANS); ls = whole(x, s, CW, n, false); if (ls) break; } if (ls) break; }
+      if (!ls) ls = clamp(x, s, CW, land ? 2 : 3);
+      x.fillStyle = C.ink2; y = lines(x, ls, pad, y + 2, Math.round(px * 1.35)); }
+    const st = (g) => (g[1] === "standard" ? `${g[2]} · ${L(g[3] ? "dz_pub" : "dz_drafting")}` : L("dz_step")[g[1]]);
+    const cs = (j.ids || []).map(chainOf).filter(Boolean);
+    const lab = (s, X, Y, mw) => { fnt(x, 600, land ? 20 : 22, SANS); x.fillStyle = C.ink3; x.fillText(clamp(x, s, mw, 1)[0], X, Y); };
+    /* each submission on its own lines: the name, then the round it reached and how many signed it (one line, else two);
+       the ones that do not fit are counted ("and 2 more"), never cut. Y is the first name's baseline */
+    const subs = (X, Y, mw, lim) => {
+      const p1 = fnt(x, 600, land ? 24 : 26, SANS), l1 = Math.round(p1 * 1.3), p2 = fnt(x, 500, land ? 20 : 22, SANS), l2 = Math.round(p2 * 1.35), gap = 12;
+      const rows = j.g.map((g) => { fnt(x, 500, p2, SANS); const d = `${st(g)} · ${w("dz_team")(g[4])}`; return [g[0], whole(x, d, mw, 1, false) || whole(x, d, mw, 2, false) || clamp(x, d, mw, 2)]; });
+      const ends = []; let yy = Y; for (const r of rows) { ends.push(yy + l1 + (r[1].length - 1) * l2 + Math.round(p2 * 0.3)); yy += l1 + r[1].length * l2 + gap; }
+      let n = ends.filter((e) => e <= lim).length;
+      if (n < rows.length) while (n > 1 && ends[n - 1] + l2 > lim) n--;
+      yy = Y;
+      for (const [name, ls] of rows.slice(0, n)) { fnt(x, 600, p1, SANS); x.fillStyle = C.ink; x.fillText(clamp(x, name, mw, 1)[0], X, yy);
+        fnt(x, 500, p2, SANS); x.fillStyle = C.ink2; lines(x, ls, X, yy + l1, l2); yy += l1 + ls.length * l2 + gap; }
+      if (n < rows.length) { fnt(x, 500, p2, SANS); x.fillStyle = C.ink3; x.fillText(w("dz_more")(rows.length - n), X, yy - gap + Math.round(p2 * 0.4)); }
+      return yy;
+    };
+    /* the tracked chains using these schemes: how many, then each with its stage (highest first); the rest counted. Y is the top */
+    const chains = (X, Y, mw, lim) => {
+      const num = String(cs.length), np = fnt(x, 600, 60, MONO); x.fillStyle = C.acc; x.fillText(num, X, Y + np * 0.85);
+      const nw = x.measureText(num).width + 14, lp = fnt(x, 500, land ? 20 : 22, SANS), lt = w(cs.length === 1 ? "dz_n1" : "dz_n");
+      x.fillStyle = C.ink2; lines(x, whole(x, lt, mw - nw, 2, false) || clamp(x, lt, mw - nw, 2), X + nw, Y + np * 0.4, Math.round(lp * 1.3));
+      let yy = Y + np + 36; const px = fnt(x, 500, land ? 22 : 24, SANS), lh = Math.round(px * 1.5);
+      if (!cs.length) { x.fillStyle = C.ink3; para(x, w("dz_none"), X, yy, mw, px, Math.round(px * 1.4), 2, lim); return; }
+      let n = Math.min(cs.length, Math.max(1, Math.floor((lim - yy) / lh) + 1)); if (n < cs.length) n = Math.max(1, n - 1);
+      cs.slice(0, n).forEach((c, i) => { const nm = zh() && c.zh_name ? c.zh_name : c.name, sg = `${L("stage_word")} ${c.stage}`;
+        fnt(x, 500, px, SANS); const sw = x.measureText(sg).width; x.fillStyle = C.ink2; x.textAlign = "right"; x.fillText(sg, X + mw, yy + i * lh); x.textAlign = "left";
+        fnt(x, 600, px, SANS); x.fillStyle = C.ink; x.fillText(clamp(x, nm, mw - sw - 16, 1)[0], X, yy + i * lh); });
+      if (n < cs.length) { fnt(x, 500, px, SANS); x.fillStyle = C.ink3; x.fillText(w("dz_more")(cs.length - n), X, yy + n * lh); }
+    };
+    const top = y + 26;
+    if (land) {
+      const LW = Math.round(CW * 0.6), R0 = pad + LW + 40, RW = W2 - R0 - pad;
+      lab(w("dz_subs")(j.g.length), pad, top + 18, LW); subs(pad, top + 58, LW, bottom - 14);
+      chains(R0, top, RW, bottom - 14);
+    } else {
+      lab(w("dz_subs")(j.g.length), pad, top + 18, CW);
+      const mid = subs(pad, top + 58, CW, top + 58 + Math.round((bottom - top) * 0.5));
+      chains(pad, mid + 14, CW, bottom - 14);
+    }
   }
 
   /* a filtered view's preview: the view page's own heading, the count, its definition and the chains' marks */
@@ -868,7 +932,7 @@
       y += labH + caps[b2] * lh + gapR + extra; });
   }
 
-  const KINDS = { view: drawView, page: drawPage, chain: drawChain, card: drawChain, flash: drawFlash, number: drawNumber, gov: drawGov, overview: drawMany, tier: drawMany, list: drawMany, compare: drawCompare };
+  const KINDS = { designer: drawDesigner, view: drawView, page: drawPage, chain: drawChain, card: drawChain, flash: drawFlash, number: drawNumber, gov: drawGov, overview: drawMany, tier: drawMany, list: drawMany, compare: drawCompare };
   let fontsP = null;
   /* the fonts the images use, loaded once (Chinese glyphs from Noto Sans SC, so every machine draws the same image) */
   function fonts() {

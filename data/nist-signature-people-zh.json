@@ -1,6 +1,11 @@
 {
- "about": "Chinese search aliases for names in data/nist-signature-people.json, used only to make the designers page searchable in Chinese; not displayed. Western names are transliterated by the Xinhua conventions; names of Chinese origin are left to their pinyin spelling.",
+ "about": "Chinese search aliases for names in data/nist-signature-people.json, used only to make the designers page searchable in Chinese; not displayed. Western names are transliterated by the Xinhua conventions; names of Chinese origin are left to their pinyin spelling, unless their Chinese characters are added for search (with other spellings readers type under also).",
  "names": {
+  "Jintai Ding": {
+   "zh": "丁津泰",
+   "pinyin": "ding jintai",
+   "also": ["丁金泰"]
+  },
   "Iris Anshel": {
    "zh": "艾丽丝·安谢尔",
    "pinyin": "ailisi anxieer"
