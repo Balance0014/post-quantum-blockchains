@@ -182,10 +182,6 @@
     "en": "Which category a chain is in: the boundary cases",
     "zh": "一条链归哪一类：边界情况"
    },
-   "tl": {
-    "en": "What this covers: the cases where deciding a chain's category needs a rule.",
-    "zh": "本节内容：判定一条链归哪一类时，需要专门规则的几种情况。"
-   },
    "body": [
     {
      "p": {
