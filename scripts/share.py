@@ -129,7 +129,7 @@ WORDS = {
         'x': lambda p: f'{p} posts on post-quantum plans from named teams, founders and researchers', 'x_l': 'posts, each linked to the original',
         'x_hook': 'What did your chain\'s team say?',
         # the count is the card's big number beside the title, so the title gives the comparison
-        'att': lambda a, m, d: f'Posts on X about quantum and crypto in the 7 days to {int(d[8:])} {_MON[int(d[5:7]) - 1]}: {m}× the weekly average of the 52 weeks before',
+        'att': lambda a, m, d: f'Posts on X about quantum and crypto, 7 days to {int(d[8:])} {_MON[int(d[5:7]) - 1]}: {m}× the prior year’s weekly average',
         'att_l': 'posts in 7 days', 'att_hook': 'When did attention peak before, and why?',
         'data': 'Every table as CSV and JSON, free to reuse with credit', 'data_l': 'chains, under CC BY 4.0', 'data_hook': 'Cite it, embed it, build on it',
         'vf': 'Check any chart or screenshot against the original we published', 'vf_l': 'data versions kept unchanged', 'vf_hook': 'Is that screenshot real? Enter its ID',
