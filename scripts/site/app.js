@@ -1135,7 +1135,7 @@ const srcAuto = (u) => {
       if (kind === "issues") return zh ? `${repo} 议题 #${id}` : `${repo} issue #${id}`;
       if (kind === "discussions") return zh ? `${repo} 讨论 #${id}` : `${repo} discussion #${id}`;
       if (kind === "commit") return zh ? `${repo} 提交 ${id.slice(0, 7)}` : `${repo} commit ${id.slice(0, 7)}`;
-      if ((kind === "blob" || kind === "tree") && rest.length) return zh ? `${repo} 代码 ${rest[rest.length - 1]}` : `${repo} code: ${rest[rest.length - 1]}`;
+      if ((kind === "blob" || kind === "tree") && rest.length) return zh ? `${repo} 代码「${rest[rest.length - 1]}」` : `${repo} code: ${rest[rest.length - 1]}`;
     }
     if (h === "github.com" && seg.length >= 2) return zh ? `${seg[0]}/${seg[1]} 代码库` : `${seg[1]} repository`;
     const i = seg.findIndex((s) => /^(tx|transaction|txs|block|blocks)$/i.test(s));
@@ -1144,7 +1144,8 @@ const srcAuto = (u) => {
       return /^b/i.test(seg[i]) ? (zh ? `${h} 区块 ${id}` : `${h} block ${id}`) : (zh ? `${h} 交易 ${id}` : `${h} transaction ${id}`);
     }
     const last = seg.length ? seg[seg.length - 1].replace(/\.(html?|md|php|pdf)$/, "") : "";
-    return last && last.length <= 40 ? (zh ? `${h}/${last}` : `${h} · ${last}`) : h;
+    if (last && last.length <= 40) return zh ? `${h}/${last}` : `${h} · ${last}`;
+    return seg.length ? (zh ? `${h} 网页` : `${h} page`) : (zh ? `${h} 首页` : `${h} home page`);
   } catch (e) { return u; }
 };
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -1259,7 +1260,9 @@ const NETS = ["ok", "quiet", "stalled", "unknown", "old"];
    status ("Running" or otherwise), only the day it was checked; counted from now, in the browser and when prerendering */
 const NET_MAX_H = 36;
 const blkT = (t) => t ? t.slice(0, 16).replace("T", " ") + " UTC" : "";
-for (const c of D.chains || []) if (c.net && c.net.q && Date.now() - Date.parse(c.net.q) > NET_MAX_H * 36e5) c.net.status = "old";
+/* 12-10: counted from the start of the patrol run (net.run), the same moment for every chain, so the home filter's counts
+   and every chain page change together; a chain's own check time (q) differs by up to half an hour within one run */
+for (const c of D.chains || []) if (c.net && (c.net.run || c.net.q) && Date.now() - Date.parse(c.net.run || c.net.q) > NET_MAX_H * 36e5) c.net.status = "old";
 /* the prerendered markup was drawn with the build's clock: when the visitor's clock puts the check on the other side of 36
    hours (the site was not rebuilt since), draw the page again instead of keeping a status that no longer holds */
 if (HYD && document.querySelector("#app .sdot") && D.chains.some((c) => c.net && c.net.status === "old") !== !!document.querySelector("#app .sdot.old")) HYD = false;
@@ -2521,7 +2524,9 @@ function renderHome() {
 /* ---------- chain page ---------- */
 /* the independent explorer read when the chain's own endpoint shows an old block; one source alone never says "stopped" */
 /* the readable page behind a reading (an explorer, not the API); with none, only the source's name */
-const netLink = (r) => r.view ? `<a href="${esc(r.view)}" target="_blank" rel="noopener" title="${esc(host(r.view))}">${esc(L("net_view"))} ↗</a>` : `<span class="note-small">${esc(L("net_src"))}${CO()}${esc(host(r.url))}</span>`;
+/* no explorer link: the source read, and (12-10) why there is no link, from the data (view_none) */
+const noView = (r) => r.noview ? `<span class="note-small">${esc(T(r.noview))}</span>` : "";
+const netLink = (r) => r.view ? `<a href="${esc(r.view)}" target="_blank" rel="noopener" title="${esc(host(r.view))}">${esc(L("net_view"))} ↗</a>` : `<span class="note-small">${esc(L("net_src"))}${CO()}${esc(host(r.url))}</span>${r.noview ? "<br>" + noView(r) : ""}`;
 function xchkHTML(c) {
   const x = c.net.check;
   if (x) return `<br><span class="note-small">${((t) => esc(t) + SEP(t))(x.ok ? L("xchk_ok")(x.h.toLocaleString("en-US"), blkT(x.t)) : L("xchk_no"))}${netLink(x)}</span>`;
@@ -2530,7 +2535,7 @@ function xchkHTML(c) {
 function blockHTML(c) {
   const b = c.net.block;
   if (b.ok) return `${esc(L("blk_l"))} <span class="mono">#${b.h.toLocaleString("en-US")}</span> · ${esc(L("blk_t")((b.t || "").slice(0, 10) === (c.net.q || "").slice(0, 10) ? blkT(b.t).slice(11) : blkT(b.t)))}${" · " + esc(L("checked_on")((c.net.q || b.q || "").slice(0, 10)))}${info(L("threshold")(c.net.threshold), L("d_net"))}<br>${netLink(b)}${c.net.own ? `<br><span class="note-small">${esc(L("own_src")[c.net.own])}</span>` : ""}${xchkHTML(c)}`;
-  if (!b.url) return `${esc(L("no_probe"))}${c.net.reason ? `<br><span class="note-small">${esc(T(c.net.reason))}</span>` : ""}`;
+  if (!b.url) return `${esc(L("no_probe"))}${c.net.reason ? `<br><span class="note-small">${esc(T(c.net.reason))}</span>` : ""}${b.view ? `<br><a href="${esc(b.view)}" target="_blank" rel="noopener" title="${esc(host(b.view))}">${esc(L("net_view"))} ↗</a>` : b.noview ? "<br>" + noView(b) : ""}`;
   return `${esc(L("no_block"))}<span class="note-small">${b.q ? PAR(L("queried") + " " + esc(b.q.slice(0, 16).replace("T", " ")) + " UTC") : ""}</span><br>${netLink(b)}`;
 }
 function codeHTML(code) {
@@ -2550,7 +2555,33 @@ const srcRow = (u) => `<a href="${esc(u)}" target="_blank" rel="noopener" title=
 /* §6.6 (12-09): a Wayback Machine copy of a source, shown only when data/source-archive.json records one; the page says
    "Archived", the snapshot date is in the hover text and the label read out */
 const arcLink = (a) => (a ? ` <a class="arc" href="${esc(a.u)}" target="_blank" rel="noopener" title="${esc(L("arc_t")(fmtDate(a.d)))}" aria-label="${esc(L("arc_t")(fmtDate(a.d)))}">${esc(L("arc"))} ↗</a>` : "");
-const srcLink = (u, label) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(label || host(u))} ↗</a>` : "";
+/* a source link without its own label: a short name from the address, as build_site.py link_label() names sources (12-03:
+   the item, the repository in the tooltip), never the bare site name (12-10: 39 chain pages showed "github.com") */
+const srcShort = (u) => {
+  const zh = lang === "zh";
+  try {
+    const x = new URL(u), seg = x.pathname.split("/").filter(Boolean).map(decodeURIComponent);
+    if (host(u) === "github.com" && seg.length >= 2) {
+      const [own, rp, kind, id] = seg, rest = seg.slice(4);
+      if (kind === "pull" && id) return `PR #${id}`;
+      if (kind === "issues" && id) return zh ? `议题 #${id}` : `Issue #${id}`;
+      if (kind === "commit" && id) return zh ? `提交 ${id.slice(0, 7)}` : `Commit ${id.slice(0, 7)}`;
+      if (kind === "releases" && id === "tag" && rest[0]) return zh ? `发布版 ${rest[0]}` : `Release ${rest[0]}`;
+      if (kind === "releases") return zh ? `${rp} 发布页` : `${rp} releases`;
+      if ((kind === "blob" || kind === "tree") && rest.length) return rest[rest.length - 1];
+      return zh ? "代码库" : "Repository"; /* the code block names the repository; its full name is in the tooltip */
+    }
+    /* elsewhere: a transaction or block by its short id, otherwise the site and what the link is (the page's own path is in
+       the tooltip), so the same source cited in two places does not repeat a long address */
+    const h = host(u), i = seg.findIndex((p) => /^(tx|transaction|txs|block|blocks)$/i.test(p));
+    if (i >= 0 && seg[i + 1]) {
+      const id = seg[i + 1].length > 14 ? seg[i + 1].slice(0, 10) + "…" : seg[i + 1];
+      return /^b/i.test(seg[i]) ? (zh ? `区块 ${id}` : `Block ${id}`) : (zh ? `交易 ${id}` : `Transaction ${id}`);
+    }
+    return seg.length ? (zh ? `${h} 网页` : `${h} page`) : (zh ? `${h} 首页` : `${h} home page`);
+  } catch (e) { return u; }
+};
+const srcLink = (u, label) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener"${label ? "" : ` title="${esc(srcAuto(u))}"`}>${esc(label || srcShort(u))} ↗</a>` : "";
 function tlItem(m) {
   /* two lines: type and what happened; then status and source. A milestone that does not count toward the stage is the
      same row in grey (its reason is on hover and read out), and only an official claim carries a grade mark */

@@ -88,6 +88,8 @@ def sync_ranks(market):
                 c.update(items[:at] + [('mcap_rank', want)] + items[at:])
             c['mcap_rank'] = want
             n += 1
+    # the header says when these ranks were read: copy it with them, or chains.json shows an old date (12-10)
+    chains['market_cap'] = {**chains.get('market_cap', {}), **{k: market[k] for k in ('source', 'url', 'queried_at_utc')}}
     path.write_text(json.dumps(chains, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'chains.json: {n} rank(s) copied from market_cap.json')
 
