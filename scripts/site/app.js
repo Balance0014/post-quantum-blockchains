@@ -44,11 +44,11 @@ const tagDates = (x) => window.PQ.lang !== "en" || /^<(script|style|code|pre|tex
    and a number never sits on one line with its word on the next (7 / 天, 第 / 3). Three rules on the page's markup, outside
    code and charts: a space between a number and a Chinese character, either way round, is a no-break space; so is the
    space before a "·" separator, which keeps the dot at the end of its line; and a short link, term or tag followed by closing
-   punctuation is held together with it (.kp), because Chrome breaks at the end of such an element even before 、 or 」. */
+   punctuation is held together with it (.zh-keep), because Chrome breaks at the end of such an element even before 、 or 」. */
 const ZH_KEEP_SKIP = /(<(script|style|code|pre|textarea|svg)\b[\s\S]*?<\/\2>)/;
 const ZH_CJK = "\u3400-\u9fff";
 const zhKeep = (h) => window.PQ.lang !== "zh" ? h : h.split(ZH_KEEP_SKIP).map((x, i) => i % 3 === 1 ? x : i % 3 === 2 ? "" : x
-  .replace(/([「『（《“‘]?)(<(a|span|b|strong|em|i)\b[^>]*>[^<]{1,14}<\/\3>)([、，。；：？！）」』】》”’…%]+)/g, '<span class="kp">$1$2$4</span>')
+  .replace(/([「『（《“‘]?)(<(a|span|b|strong|em|i)\b[^>]*>[^<]{1,14}<\/\3>)([、，。；：？！）」』】》”’…%]+)/g, '<span class="zh-keep">$1$2$4</span>')
   .split(/(<[^>]*>)/).map((t, j) => j % 2 ? t : t
     /* a web address written out in the text may break after any "/" (<wbr>): left whole, it is broken wherever it overflows,
        even right before the 「；」 after it */
@@ -3029,8 +3029,8 @@ const snipBox = (id, label, code) => `<div class="snip"><div class="snip-h"><spa
 /* a copy box (a citation, code) keeps its characters as they are, since they are what gets copied: in Chinese a number and the
    Chinese characters beside it, and a "·" with the word before it, are held together by nowrap spans instead of no-break spaces */
 const zhKeepPre = (t) => lang !== "zh" ? t : t
-  .replace(new RegExp(`(?:[${ZH_CJK}] )?\\d+(?:[,.]\\d+)*%?(?: [${ZH_CJK}] \\d+(?:[,.]\\d+)*%?)*(?: [${ZH_CJK}])?`, "g"), (m) => / /.test(m) ? `<span class="kp">${m}</span>` : m)
-  .replace(/([^\s>]) ·(?= )/g, '<span class="kp">$1 ·</span>');
+  .replace(new RegExp(`(?:[${ZH_CJK}] )?\\d+(?:[,.]\\d+)*%?(?: [${ZH_CJK}] \\d+(?:[,.]\\d+)*%?)*(?: [${ZH_CJK}])?`, "g"), (m) => / /.test(m) ? `<span class="zh-keep">${m}</span>` : m)
+  .replace(/([^\s>]) ·(?= )/g, '<span class="zh-keep">$1 ·</span>');
 /* each preview carries its real size (e.w, from the build), so the copy buttons below stay put while the images load: a tap
    meant for Copy never lands on the next row (an iPhone moved them 80 px, 12-09) */
 /* the previews load from this site itself (so they also work before launch and in a local preview); the copied code keeps the full address */
@@ -4090,7 +4090,7 @@ function glossify(root) {
       /* so is a character joined to the term by a no-break space (a number and its word, zhKeep): Chrome breaks there too */
       const cl = /^(?:[、，。；：？！）」』】》”’…%,.;:?!)]+|\u00a0[^\s])/.exec(rest.nodeValue), op = /(?:[「『（《“‘(]|[^\s]\u00a0)$/.exec(node.nodeValue);
       if ((cl || op) && m[0].length <= 14) {
-        const kp = document.createElement("span"); kp.className = "kp"; span.before(kp);
+        const kp = document.createElement("span"); kp.className = "zh-keep"; span.before(kp);
         if (op) kp.append(node.splitText(node.nodeValue.length - op[0].length));
         kp.append(span);
         if (cl) { const after = rest.splitText(cl[0].length); kp.append(rest); seen.add(g.t); node = after; continue; }
