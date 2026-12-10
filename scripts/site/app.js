@@ -322,7 +322,7 @@ const UI = {
     mk_dz: "Designer", mk_dz_pick: "Type a name, then pick it", mk_dz_on: (n, a) => `Chosen: ${n}${a ? ` · ${a}` : ""}`, mk_dz_none: "No designer by that name: pick one from the list",
     mk_t_dz: (s) => `Chains using them: ${s}.`,
     mk_group: "Group by", mk_groups: { stage: "Stage", fam: "Signature family", use: "Usable today", cat: "Native or upgrading" },
-    mk_num: "Number", mk_flash: "Which item", mk_flash_none: "No stage change in the last 30 days and no new progress in the last 7.", mk_fl_g: { stage: "Stage change", event: "New progress" }, mk_t_from: (p) => `Source: ${p}.`,
+    mk_num: "Number", mk_flash: "Which item", mk_flash_none: "No stage change in the last 30 days and no new progress in the last 7.", mk_fl_g: { stage: "Stage change", event: "New progress" }, mk_t_from: (p) => `Source: ${p}.`, mk_t_ev: (n, d, t) => `${n}, ${d}: new progress (${t}).`,
     mk_fl_other: (nm) => `${nm} has no stage change in the last 30 days and no new progress in the last 7, so this shows the newest item on the site.`,
     mk_scope: "Chains", mk_scopes: { top20: "20 largest by market cap", native: "Post-quantum native", pick: "Pick your own" },
     mk_size: "Size", mk_sizes: { x: "X · landscape 16:9", tg: "Telegram · square" },
@@ -337,7 +337,7 @@ const UI = {
     hold_line: (n, s, tool, wal) => { const t = s === 5 ? "holders use post-quantum signatures by default" : s === 4 ? (tool ? "holders can switch to post-quantum signatures today, if they opt in" : wal ? "post-quantum signatures work on mainnet today" : "post-quantum signatures work on mainnet; no wallet support confirmed yet") : s === 3 ? "post-quantum signatures run only on a testnet so far" : "holders cannot use post-quantum signatures yet";
       return n ? `${n}: ${t}` : t.charAt(0).toUpperCase() + t.slice(1); },
     fl_now: (s, sn) => `Now at stage ${s}: ${sn}`, fl_moved: (n, a, b, d) => `${n} moved from stage ${a} to stage ${b} on ${d}.`, fl_event: (n, t, d) => `${n}, ${d}: ${t}.`,
-    fl_h: "Ready to post", fl_d: "Stage changes of the last 30 days and new progress of the last 7, with ready images, under CC BY 4.0.",
+    fl_h: "Ready to post", fl_d: "Stage changes of the last 30 days and new progress of the last 7, with images. CC BY 4.0.",
     fl_x: "Image for X", fl_tg: "Image for Telegram", fl_more: "Text, size and your name", fl_new: (a, b, d) => `Stage ${a} to ${b} on ${d}`, fl_ev: (t, d) => `${t}, ${d}`,
     team_h: "For the project team", team_d: "The stage as a badge for your site or README. It updates itself and links here.", team_card: "Latest card for this chain", team_code: "Badge code: HTML and Markdown",
     num_src: (d) => `Counted from our stages on ${d}; each stage cites its primary source on the chain page.`, t_native_l: (n) => `${n} chains were built post-quantum from the first block`,
@@ -669,7 +669,7 @@ const UI = {
     mk_dz: "设计者", mk_dz_pick: "输入名字，再从列表里选", mk_dz_on: (n, a) => `已选：${n}${a ? ` · ${a}` : ""}`, mk_dz_none: "没有这个名字的设计者，请从列表里选",
     mk_t_dz: (s) => `在用的链：${s}。`,
     mk_group: "分组", mk_groups: { stage: "阶段", fam: "签名家族", use: "今天能不能用", cat: "原生还是升级中" },
-    mk_num: "数字", mk_flash: "哪一条", mk_flash_none: "近 30 天没有阶段变化，近 7 天也没有新进展。", mk_fl_g: { stage: "阶段变化", event: "新进展" }, mk_t_from: (p) => `出处：${p}。`,
+    mk_num: "数字", mk_flash: "哪一条", mk_flash_none: "近 30 天没有阶段变化，近 7 天也没有新进展。", mk_fl_g: { stage: "阶段变化", event: "新进展" }, mk_t_from: (p) => `出处：${p}。`, mk_t_ev: (n, d, t) => `${n} ${d} 新进展（${t}）。`,
     mk_fl_other: (nm) => `${nm}${/[\x00-\x7f]$/.test(nm) ? " " : ""}近 30 天没有阶段变化，近 7 天也没有新进展，所以这里显示全站最新的一条。`,
     mk_scope: "选哪些链", mk_scopes: { top20: "市值最大的 20 条", native: "原生抗量子链", pick: "自己挑" },
     mk_size: "尺寸", mk_sizes: { x: "X · 横版 16:9", tg: "电报 · 方版" },
@@ -682,7 +682,7 @@ const UI = {
     hold_line: (n, s, tool, wal) => { const t = s === 5 ? "持币人默认就在用抗量子签名" : s === 4 ? (tool ? "持币人今天就能选用抗量子签名" : wal ? "主网今天就能用抗量子签名" : "主网能用抗量子签名，还没核实到钱包支持") : s === 3 ? "抗量子签名目前只在测试网上" : "持币人还不能用抗量子签名";
       return n ? `${n}：${t}` : t; },
     fl_now: (s, sn) => `现在在阶段 ${s}：${sn}`, fl_moved: (n, a, b, d) => `${n} ${d} 从阶段 ${a} 升到阶段 ${b}。`, fl_event: (n, t, d) => `${n}，${d}：${t}。`,
-    fl_h: "现成的图和文字", fl_d: "近 30 天的阶段变化和近 7 天的新进展，图已做好，按 CC BY 4.0 使用。",
+    fl_h: "现成的图和文字", fl_d: "近 30 天的阶段变化、近 7 天的新进展，图已做好，CC BY 4.0。",
     fl_x: "X 用图", fl_tg: "电报用图", fl_more: "文字、尺寸和署名", fl_new: (a, b, d) => `${d} 阶段 ${a} 到 ${b}`, fl_ev: (t, d) => `${d} ${t}`,
     team_h: "给项目方", team_d: "阶段徽章放到网站或 README 上，自动更新并链回本页。", team_card: "这条链最新的卡片", team_code: "徽章代码：HTML 和 Markdown",
     num_src: (d) => `按 ${d} 的阶段计数；每个阶段的一手出处都在链页上。`, t_native_l: (n) => `${n} 条链从第一个区块起就是抗量子的`,
@@ -4685,7 +4685,7 @@ function mkText(st, url) {
   const P = window.PQCards, m = P.meta(mkJob(st)), zh = lang === "zh", end = (t) => t && !/[。.！？!?]$/.test(t) ? t + (zh ? "。" : ".") : t;
   let more = "";
   if (st.k === "chain") { const c = P.chainOf(st.c[0]); more = L("mk_t_stage")(c.stage, stageName(c.stage)); }
-  else if (st.k === "flash" && m.f) more = m.f.kind === "stage" ? `${L("mk_t_moved")(m.f.from, m.f.to, fmtDate(m.f.date))}${zh ? "" : " "}${end(FACT.hold(m.c, true))}` : `${m.src ? L("mk_t_from")(m.src) + (zh ? "" : " ") : ""}${end(FACT.hold(m.c))}`;
+  else if (st.k === "flash" && m.f) more = m.f.kind === "stage" ? `${L("mk_t_moved")(m.f.from, m.f.to, fmtDate(m.f.date))}${zh ? "" : " "}${end(FACT.hold(m.c, true))}` : m.src ? L("mk_t_from")(m.src) : "";
   else if (st.k === "compare") more = L("mk_t_cmp")(m.cs.map((c) => `${name(c)} ${c.stage}`).join(zh ? "、" : ", "));
   else if (st.k === "gov") more = `${m.sub}${zh ? "" : " "}${m.sub2}`;
   else if (st.k === "designer" && m.cs.length) more = L("mk_t_dz")(m.cs.map((c) => (zh ? `${name(c)}（${L("stage_word")} ${c.stage}）` : `${name(c)} (stage ${c.stage})`)).join(zh ? "、" : ", "));
@@ -4698,7 +4698,14 @@ function mkText(st, url) {
   const build = () => [parts.head + (parts.more ? (zh ? "" : " ") + parts.more : ""), `${parts.hook ? parts.hook + (/[?？]$/.test(parts.hook) ? " " : zh ? "：" : ": ") : ""}${url}`, parts.src].filter(Boolean).join("\n\n");
   const size = () => [...build().replace(url, "")].length + MK_URL;
   /* over the limit: the credit line goes first (the image carries it), then the extra fact, then the hook */
-  for (const k of ["src", "more", "hook"]) if (size() > MK_CAP[lang]) parts[k] = "";
+  /* over the limit, a progress item keeps its source longest (the hook goes before it) */
+  const ev = st.k === "flash" && m.f && m.f.kind !== "stage";
+  for (const k of ev ? ["src", "hook", "more"] : ["src", "more", "hook"]) if (size() > MK_CAP[lang]) parts[k] = "";
+  /* a progress line too long for the post (the image carries it whole): its chain, date and kind, then its source */
+  if (size() > MK_CAP[lang] && ev) {
+    parts = { head: mkClean(L("mk_t_ev")(name(m.c), fmtDate(m.f.date), L("types")[m.f.type] || m.f.type)), more: mkClean(more), hook: mkClean(m.hook), src: L("mk_t_src") };
+    for (const k of ["src", "hook", "more"]) if (size() > MK_CAP[lang]) parts[k] = "";
+  }
   return build();
 }
 /* for the tests: the ready text and link of any maker address ("k=compare&c=bitcoin,ethereum") */

@@ -606,7 +606,7 @@
   /* new progress (0.7.8 item 13): the progress line is the headline, whole, at the largest size that holds it; then its
      date and who published it; then the chain's stage today, with no arrow (no stage moved) */
   function drawProgress(x, W2, H, m, land, pad, full, y, bottom) {
-    const { f, c } = m, sizes = land ? [38, 36, 34, 32, 30, 28, 26] : [44, 42, 40, 38, 36, 34, 32, 30];
+    const { f, c } = m, sizes = land ? [38, 36, 34] : [44, 42, 40, 38, 36, 34, 32, 30];
     let t = null;
     for (const n of land ? [2, 3, 4, 5] : [3, 4, 5, 6, 7]) { const r = fit(x, m.line, full, n, sizes, 600, HEAD, false); if (r.ls.length) { t = r; break; } }
     if (!t) t = fit(x, m.line, full, land ? 5 : 7, sizes, 600, HEAD); /* longer still: fit records the cut and og_cards.py stops */
@@ -614,13 +614,14 @@
     y = lines(x, t.ls, pad, y + t.px, Math.round(t.px * 1.22)) - Math.round(t.px * 0.22);
     fnt(x, 500, land ? 22 : 24, SANS); x.fillStyle = C.ink3;
     y += land ? 36 : 44; x.fillText(clamp(x, `${fmtDate(f.date)}${m.src ? ` · ${w("src_l")}${srcOf(m.src)}` : ""}`, full, 1)[0], pad, y);
-    const sw = land ? 520 : full, sh = land ? 34 : 42, now = L("fl_now")(c.stage, stageName(c.stage));
-    y += land ? 34 : 44;
-    if (y + sh + (land ? 0 : 50) > bottom) return;
-    scale(x, c.stage, pad, y, sw, sh);
-    fnt(x, 600, land ? 24 : 26, SANS); x.fillStyle = C.acc;
-    if (land) { const l = whole(x, now, full - sw - 28, 2, false); if (l) lines(x, l, pad + sw + 28, y + (l.length > 1 ? 14 : sh * 0.68), 30); y += sh; }
-    else { const l = whole(x, now, full, 2, false); y += sh; if (l) y = lines(x, l, pad, y + 40, 32) - 32 + 6; }
+    /* the key: the chain's stage today, beside the scale (landscape) or under it; the scale only where it has room */
+    const sw = land ? 520 : full, sh = land ? 34 : 42, kpx = land ? 30 : 28, now = L("fl_now")(c.stage, stageName(c.stage));
+    y += land ? 30 : 40;
+    fnt(x, 600, kpx, SANS); const one = land ? whole(x, now, full - sw - 28, 1, false) : null;
+    if (one && y + sh <= bottom) { scale(x, c.stage, pad, y, sw, sh); fnt(x, 600, kpx, SANS); role("key", kpx); x.fillStyle = C.acc; x.fillText(one[0], pad + sw + 28, y + sh * 0.74); y += sh; }
+    else { if (y + sh + 12 + kpx <= bottom) { scale(x, c.stage, pad, y, sw, sh); y += sh + 12; }
+      fnt(x, 600, kpx, SANS); role("key", kpx); x.fillStyle = C.acc; const l = whole(x, now, full, 2, false) || clamp(x, now, full, 2);
+      y = lines(x, l, pad, y + kpx, Math.round(kpx * 1.2)) - Math.round(kpx * 1.2) + 6; }
     /* the square has room: what it means for holders today, and what to watch next, each only whole */
     if (!land) for (const [label, text] of [[w("s02"), FACT.today(c)], [w("s05"), nextStep(c)]]) {
       if (!text) continue; fnt(x, 500, 25, SANS); const top = y + 50 + 36, k = Math.floor((bottom - top) / 34) + 1;

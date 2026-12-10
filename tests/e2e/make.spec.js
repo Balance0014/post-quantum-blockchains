@@ -216,7 +216,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     await drawn(page);
     const slugs = await page.locator('#mk-fl option').evaluateAll((os) => os.map((o) => o.value));
     test.skip(!slugs.length, 'no stage change in the data');
-    const idOf = (s) => s.replace(/-\d{4}-\d\d-\d\d$/, ''), has = new Set(slugs.map(idOf));
+    const idOf = (s) => s.replace(/-\d{4}-\d\d-\d\d(-p[0-9a-f]{6})?$/, ''), has = new Set(slugs.map(idOf)); // a progress item: <chain>-<date>-p<hex> (0.7.8 item 13)
     const a = idOf(slugs[slugs.length - 1]);
     const b = ['bitcoin', 'ethereum', 'tron', 'dogecoin', 'monero'].find((c) => !has.has(c));
     await page.goto(u(`make/?k=chain&c=${a}`));
@@ -368,5 +368,100 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     await expect(page.locator('iframe[src$="/_/from/x/"]')).toHaveCount(1);
     await page.goto(u('chains/bitcoin/'));
     await expect(page.locator('iframe[src*="/_/from/"]')).toHaveCount(0);
+  });
+});
+
+// 0.7.8 item 13 (专页 12-10): News gives something to post every day; Back undoes one choice at a time; the other language
+// keeps every choice
+test.describe('/make/: News, Back and the other language (0.7.8 item 13)', () => {
+  test('News: stage changes of the last 30 days and new progress of the last 7, in two groups; a progress item opens with its own line and source', async ({ page, u, lang }) => {
+    await page.goto(u('make/?k=flash'));
+    await drawn(page);
+    const D = await page.evaluate(() => window.PQ), zh = lang === 'zh';
+    const ago = (d) => (Date.parse(`${D.release.date}T00:00:00Z`) - Date.parse(`${d}T00:00:00Z`)) / 864e5;
+    const stage = D.flash.filter((f) => f.kind === 'stage'), news = D.flash.filter((f) => f.kind === 'event');
+    for (const f of stage) expect(ago(f.date), f.slug).toBeLessThan(30);
+    for (const f of news) {
+      expect(ago(f.date), f.slug).toBeLessThan(7);
+      expect(f.url, `${f.slug}: a progress item has its source`).toMatch(/^https?:\/\//);
+      expect(f.slug, 'a fixed address: <chain>-<date>-p<6 hex>').toBe(`${f.id}-${f.date}-p${f.slug.slice(-6)}`);
+      expect(stage.some((s) => s.id === f.id && s.date === f.date), `${f.slug} is not a stage change listed twice`).toBe(false);
+    }
+    expect(await page.locator('[data-mk="kind"][data-v="flash"]').textContent()).toBe(zh ? '快讯' : 'News');
+    const groups = await page.locator('#mk-fl optgroup').evaluateAll((gs) => gs.map((g) => [g.label, g.querySelectorAll('option').length]));
+    expect(groups).toEqual([[zh ? '阶段变化' : 'Stage change', stage.length], [zh ? '新进展' : 'New progress', news.length]].filter(([, n]) => n));
+    test.skip(!news.length, 'no new progress in the last 7 days of the data');
+    for (const f of news) {
+      await page.locator('#mk-fl').selectOption(f.slug);
+      await drawn(page);
+      await expect(page).toHaveURL(new RegExp(`[?&]e=${f.slug}(&|$)`));
+      const text = await page.locator('#mk-text').inputValue();
+      const nm = await page.evaluate((id) => { const c = window.PQ.chains.find((x) => x.id === id); return document.documentElement.lang.startsWith('zh') && c.zh_name ? c.zh_name : c.name; }, f.id);
+      // it opens with the chain and the date, then the progress line itself (or, when that is too long for a post, its kind:
+      // the image carries the line whole), and it names the source
+      expect(text.startsWith(`${nm}${zh ? '，' : ', '}`) || text.startsWith(`${nm} `), text.slice(0, 80)).toBe(true);
+      expect(text.includes((zh && f.zh) || f.en) || /new progress \(|新进展（/.test(text), f.slug).toBe(true);
+      // it names the source, unless the post's length limit (120 characters in Chinese) only holds the whole line: the image
+      // and the page the link opens both carry the source
+      if (!(zh ? /出处：/ : /Source: /).test(text)) expect(text.includes((zh && f.zh) || f.en), `${f.slug}: the source gave way only to the whole line`).toBe(true);
+      expect(text, `${f.slug}: no stage moved`).not.toMatch(/Moved from stage|升到阶段/);
+      expect(await page.evaluate(() => window.PQCards.cuts.length), f.slug).toBe(0);
+      // its ready images are drawn at deploy at their fixed address
+      for (const z of ['x', 'tg']) expect((await page.request.get(new URL(`${D.base}flash/${lang}/${f.slug}-${z}.png`, page.url()).href)).status(), `${f.slug} ${z}`).toBe(200);
+    }
+  });
+
+  test('Back undoes one choice at a time, puts it back in the controls and the image, and past the first leaves /make/', async ({ page, u }) => {
+    await page.goto(u(''));
+    await page.goto(u('make/?k=overview'));
+    await drawn(page);
+    const start = new URL(page.url()).search;
+    const qs = () => new URL(page.url()).searchParams;
+    await page.locator('[data-mk="kind"][data-v="number"]').click();
+    await expect.poll(() => qs().get('k')).toBe('number');
+    await page.locator('[data-mk="size"][data-v="tg"]').click();
+    await expect.poll(() => qs().get('z')).toBe('tg');
+    await drawn(page);
+    const n0 = qs().get('n') || 'top20', n1 = await page.locator('#mk-num option').evaluateAll((os, n) => os.map((o) => o.value).find((v) => v !== n), n0);
+    await page.locator('#mk-num').selectOption(n1);
+    await expect.poll(() => qs().get('n')).toBe(n1);
+    // a name typed slowly, one key at a time: still one step
+    await page.locator('#mk-by').pressSequentially('@abc', { delay: 450 });
+    await expect.poll(() => qs().get('by')).toBe('@abc');
+    await drawn(page);
+    await page.goBack();
+    await expect.poll(() => qs().get('by')).toBe(null);
+    await expect(page.locator('#mk-by')).toHaveValue('');
+    await page.goBack();
+    await expect.poll(() => qs().get('n') || 'top20').toBe(n0);
+    await expect(page.locator('#mk-num')).toHaveValue(n0);
+    await page.goBack();
+    await expect.poll(() => qs().get('z')).toBe(null);
+    await expect(page.locator('[data-mk="size"][data-v="x"]')).toHaveAttribute('aria-checked', 'true');
+    await drawn(page);
+    expect(await page.locator('#mk-cv').evaluate((c) => [c.width, c.height]), 'the image is back at 16:9').toEqual([1200, 675]);
+    await page.goBack();
+    await expect.poll(() => new URL(page.url()).search).toBe(start);
+    await expect(page.locator('[data-mk="kind"][data-v="overview"]')).toHaveAttribute('aria-checked', 'true');
+    await page.goBack();
+    await expect(page).not.toHaveURL(/\/make\//);
+  });
+
+  test('The other language keeps every choice of every style', async ({ page, u, lang }) => {
+    await page.goto(u('make/?k=flash'));
+    await drawn(page);
+    const e = await page.evaluate(() => (window.PQ.flash[0] || {}).slug || '');
+    for (const q of ['k=overview&s=pick&g=fam&c=btc,eth,qrl', 'k=overview&s=native&g=use', 'k=number&n=use', ...(e ? [`k=flash&e=${e}`] : []), 'k=chain&c=qrl',
+      'k=compare&c=bitcoin,ethereum,qrl', 'k=gov', 'k=designer&p=jintai-ding']) {
+      await page.goto(u(`make/?${q}&z=tg&by=%40me`));
+      await drawn(page);
+      const before = new URL(page.url()).searchParams;
+      await page.locator('#lang').click();
+      await expect(page).toHaveURL(new RegExp(`/${lang === 'zh' ? '' : 'zh/'}make/\\?`));
+      await drawn(page);
+      const after = new URL(page.url()).searchParams;
+      expect([...after].sort().join('&'), q).toBe([...before].sort().join('&'));
+      for (const [k, v] of before) expect(after.get(k), `${q}: ${k}`).toBe(v);
+    }
   });
 });
