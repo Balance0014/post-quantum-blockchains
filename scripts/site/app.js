@@ -294,7 +294,7 @@ const UI = {
     mk_num: "Number", mk_flash: "Which change", mk_flash_none: "No stage change in the last 90 days and no new milestone in the last 7.",
     mk_scope: "Chains", mk_scopes: { top20: "20 largest by market cap", native: "Post-quantum native", pick: "Pick your own" },
     mk_size: "Size", mk_sizes: { x: "X · landscape 16:9", tg: "Telegram · square" },
-    mk_pick: "Add a chain", mk_picked: (n, m) => `${n} picked, up to ${m}`, mk_need: (n) => `Pick at least ${n} chain${n === 1 ? "" : "s"}`,
+    mk_pick: "Add a chain", mk_picked: (n, m) => `${n} picked, up to ${m}`, mk_x3: "16:9 holds up to 3 chains, so 4 use the square", mk_need: (n) => `Pick at least ${n} chain${n === 1 ? "" : "s"}`,
     mk_by: "Your name or @handle (optional)", mk_wait: "Drawing…", mk_dl: "Download PNG", mk_copy: "Copy image", mk_share: "Share image…", mk_copied: "Image copied",
     mk_text: "Text to post with it", mk_copy_t: "Copy text", mk_post_x: "Post on X", mk_post_tg: "Send on Telegram", mk_link: "The link opens",
     mk_note: "Images and text are free to reuse under CC BY 4.0; the credit is printed on them.",
@@ -632,7 +632,7 @@ const UI = {
     mk_num: "数字", mk_flash: "哪一次变化", mk_flash_none: "近 90 天没有阶段变化，近 7 天没有新进展。",
     mk_scope: "选哪些链", mk_scopes: { top20: "市值最大的 20 条", native: "原生抗量子链", pick: "自己挑" },
     mk_size: "尺寸", mk_sizes: { x: "X · 横版 16:9", tg: "电报 · 方版" },
-    mk_pick: "加一条链", mk_picked: (n, m) => `已选 ${n} 条，最多 ${m} 条`, mk_need: (n) => `至少选 ${n} 条`,
+    mk_pick: "加一条链", mk_picked: (n, m) => `已选 ${n} 条，最多 ${m} 条`, mk_x3: "16:9 最多放 3 条链，4 条用方版", mk_need: (n) => `至少选 ${n} 条`,
     mk_by: "你的名字或 @账号（选填）", mk_wait: "正在画图…", mk_dl: "下载 PNG", mk_copy: "复制图片", mk_share: "分享图片…", mk_copied: "图片已复制",
     mk_text: "配图文字", mk_copy_t: "复制文字", mk_post_x: "发到 X", mk_post_tg: "发到电报", mk_link: "链接打开的是",
     mk_note: "图和文字按 CC BY 4.0 免费使用，署名已印在图上。",
@@ -4295,7 +4295,7 @@ function renderView() {
 /* /compare/ (any 2–4 chains, in the query: ?c=bitcoin,ethereum) and /compare/<a>-vs-<b>/ (every pair of the 20 largest) */
 function renderCompare() {
   chrome("compare");
-  const pick = () => { if (D.pick) return D.pick; if (PRE) return []; const q = new URLSearchParams(location.search).get("c") || ""; return [...new Set(q.split(",").map((s) => s.trim()).filter((id) => D.chains.some((c) => c.id === id)))].slice(0, 4); };
+  const pick = () => { if (D.pick) return D.pick; if (PRE) return []; const q = new URLSearchParams(location.search).get("c") || ""; return [...new Set(q.split(",").map((s) => mkShort.id(s.trim())).filter(Boolean))].slice(0, 4); /* ids or short ids */ };
   const ids = pick();
   if (!PRE && !D.pick && ids.length) HYD = false;
   const cs = ids.map((id) => D.chains.find((c) => c.id === id));
@@ -4356,6 +4356,7 @@ const mkShort = (() => { const n = {}; D.chains.forEach((c) => { const t = (c.ti
   const ok = (c) => { const t = (c.ticker || "").toLowerCase(); return t && n[t] === 1 && !D.chains.some((o) => o.id === t && o !== c) ? t : ""; };
   const by = {}; D.chains.forEach((c) => { const t = ok(c); if (t) by[t] = c.id; });
   return { of: (id) => { const c = D.chains.find((x) => x.id === id); return (c && ok(c)) || id; }, id: (t) => D.chains.some((c) => c.id === t) ? t : by[t.toLowerCase()] }; })();
+window.PQShort = mkShort; /* cards.js prints the same short addresses */
 const mkFlash = () => D.flash || [];
 function mkState(qs) {
   const q = new URLSearchParams(qs !== undefined ? qs : PRE ? "" : location.search), k0 = MK.old[q.get("k")] || q.get("k");
@@ -4383,7 +4384,7 @@ function mkLanding(st) {
   if (st.k === "flash") { const f = mkFlash().find((x) => x.slug === st.e); return f ? `${D.site_url}chains/${f.id}/` : `${D.site_url}changes/`; }
   if (st.k === "number") return D.site_url + (NUMS().find((x) => x.id === st.n) || NUMS()[0]).land;
   if (st.k === "gov") return `${D.site_url}official/`;
-  if (st.k === "compare") { const t = new Set(top20().map((c) => c.id)); return st.c.length === 2 && st.c.every((id) => t.has(id)) ? `${D.site_url}compare/${st.c.join("-vs-")}/` : `${D.site_url}compare/?c=${st.c.join(",")}`; }
+  if (st.k === "compare") { const t = new Set(top20().map((c) => c.id)); return st.c.length === 2 && st.c.every((id) => t.has(id)) ? `${D.site_url}compare/${st.c.join("-vs-")}/` : `${D.site_url}compare/?c=${st.c.map(mkShort.of).join(",")}`; }
   if (st.s === "top20") return D.site_url + "view/top-20/";
   if (st.s === "native") return D.site_url + "view/cat-native/";
   return `${D.site_url}make/?${mkQS({ ...st, by: "" })}`;
@@ -4456,7 +4457,10 @@ function renderMake() {
   const $ = (id) => document.getElementById(id);
   const cv = $("mk-cv");
   const sync = () => {
-    document.querySelectorAll("[data-mk]").forEach((b) => { const cur = { kind: st2.k, scope: st2.s, size: st2.z, group: st2.g }[b.dataset.mk]; b.setAttribute("aria-checked", String(b.dataset.v === cur)); });
+    /* a 16:9 comparison holds 3 chains with every row at a readable size (专页 12-10); 4 chains take the square */
+    const x4 = st2.k === "compare" && st2.c.length > 3; if (x4 && st2.z === "x") st2.z = "tg";
+    document.querySelectorAll("[data-mk]").forEach((b) => { const cur = { kind: st2.k, scope: st2.s, size: st2.z, group: st2.g }[b.dataset.mk]; b.setAttribute("aria-checked", String(b.dataset.v === cur));
+      if (b.dataset.mk === "size" && b.dataset.v === "x") b.disabled = x4; });
     const picks = mkPicks(st2.k) || (st2.k === "overview" && st2.s === "pick");
     $("mk-scope").hidden = !(mkPicks(st2.k) || st2.k === "overview"); $("mk-scope-seg").hidden = st2.k !== "overview";
     $("mk-g-f").hidden = st2.k !== "overview"; $("mk-num-f").hidden = st2.k !== "number"; $("mk-fl-f").hidden = st2.k !== "flash";
@@ -4464,7 +4468,7 @@ function renderMake() {
     $("mk-pick").hidden = !picks;
     $("mk-on").innerHTML = st2.c.map((id) => { const c = D.chains.find((x) => x.id === id); return `<button type="button" class="chip-x" data-rm="${id}" aria-label="${esc(L("cmp_rm")(name(c)))}">${esc(name(c))} ×</button>`; }).join("");
     const need = picks && st2.c.length < MK.min[st2.k];
-    $("mk-n").textContent = picks ? (need ? L("mk_need")(MK.min[st2.k]) : L("mk_picked")(st2.c.length, MK.max[st2.k])) : "";
+    $("mk-n").textContent = picks ? (need ? L("mk_need")(MK.min[st2.k]) : L("mk_picked")(st2.c.length, MK.max[st2.k]) + (x4 ? ` · ${L("mk_x3")}` : "")) : "";
     history.replaceState(null, "", location.pathname + "?" + mkQS(st2));
     return !need && !(st2.k === "flash" && !st2.e);
   };

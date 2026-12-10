@@ -13,7 +13,7 @@ const canvas = (page) => page.evaluate(() => { const c = document.getElementById
 const drawn = (page) => expect(page.locator('#mk-dl')).toBeEnabled({ timeout: 20000 });
 
 test.describe('Sharing: the image maker, view and compare pages', () => {
-  test('No image cuts a sentence: every chain, number, view, comparison of the top 20, the timeline and every news item draw whole', async ({ page, u }) => {
+  test('No image cuts a sentence or leaves an empty band: every chain, number, view, comparison of the top 20, the timeline and every news item', async ({ page, u }) => {
     // 专页 12-10: a shared image never ends text in "…"; cards.js keeps whole sentences and records in PQCards.cuts what it
     // could not fit, and scripts/site/og_cards.js fails the deploy on any (the link-preview cards); this covers the maker's images
     test.setTimeout(240000);
@@ -28,10 +28,13 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
         for (const s of ['top20', 'native']) for (const g of ['stage', 'fam', 'use', 'cat']) jobs.push({ kind: 'overview', size: z, scope: s, group: g });
         jobs.push({ kind: 'gov', size: z });
         for (const f of D.flash || []) jobs.push({ kind: 'flash', size: z, e: f.slug });
-        for (let i = 0; i + 4 <= t20.length; i++) jobs.push({ kind: 'compare', size: z, scope: 'pick', ids: t20.slice(i, i + 4) });
+        // a 16:9 comparison holds 3 chains (4 take the square: the maker switches them)
+        for (let i = 0; i + 4 <= t20.length; i++) jobs.push({ kind: 'compare', size: z, scope: 'pick', ids: t20.slice(i, i + (z === 'x' ? 3 : 4)) });
         for (let i = 1; i < t20.length; i++) jobs.push({ kind: 'compare', size: z, scope: 'pick', ids: [t20[0], t20[i]] });
       }
-      for (const j of jobs) { await P.draw(j); for (const t of P.cuts) out.push(`${JSON.stringify(j)}: ${t}`); }
+      // and no empty band taller than 22% of the image between the first and last thing drawn (the blank-band lesson, 12-10)
+      for (const j of jobs) { await P.draw(j); for (const t of P.cuts) out.push(`${JSON.stringify(j)}: ${t}`); if (P.band > 0.22) out.push(`${JSON.stringify(j)}: empty band ${P.band}`);
+        if (j.kind === 'compare' && P.rows !== 5) out.push(`${JSON.stringify(j)}: ${P.rows} of 5 rows`); }
       return { n: jobs.length, out };
     });
     expect(cuts.n).toBeGreaterThan(300);
@@ -161,6 +164,15 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     await page.locator('#mk-x').click();
     await expect(page.locator('iframe[src$="/_/made/chain/x/"]')).toHaveCount(1);
     for (const m of ['chain/download', 'chain/text', 'chain/x', 'page/link', 'flash/download']) expect((await page.request.get(`_/made/${m}/`)).status(), m).toBe(200);
+  });
+
+  test('A comparison of 4 chains takes the square: 16:9 holds 3 with every row (专页 12-10)', async ({ page, u }) => {
+    await page.goto(u('make/?k=compare&c=bitcoin,ethereum,solana'));
+    await expect(page.locator('[data-mk="size"][data-v="x"]')).toHaveAttribute('aria-checked', 'true');
+    await page.goto(u('make/?k=compare&c=bitcoin,ethereum,solana,xrp-ledger'));
+    await expect(page.locator('[data-mk="size"][data-v="x"]')).toBeDisabled();
+    await expect(page.locator('[data-mk="size"][data-v="tg"]')).toHaveAttribute('aria-checked', 'true');
+    await expect(page.locator('#mk-n')).toContainText('16:9');
   });
 
   test('A filter view has a page of its own at a real path, out of search engines, listing exactly its chains', async ({ page, u }) => {
