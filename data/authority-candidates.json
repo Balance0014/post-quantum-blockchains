@@ -1,6 +1,6 @@
 {
  "about": "New official documents the weekly watch (scripts/official_watch.py) found, waiting for a person to review. Nothing here is on the website. After checking a candidate against the original, add it to data/authority-timeline.json (and its Chinese labels to data/authority-timeline-labels.json) or move its url to dismissed, then delete it from candidates.",
- "checked_at": "2026-12-09",
+ "checked_at": "2026-12-10",
  "sources": {
   "Federal Register API": "read 36 items",
   "CSRC publication search": "could not read: HTTPError: HTTP Error 503: Service Unavailable",
