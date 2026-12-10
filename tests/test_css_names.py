@@ -34,7 +34,7 @@ SHARED = {
 # Component classes of two characters or fewer in use on 12-10. Do not add to this list: give a new class a longer,
 # prefixed name. Remove a name here when its class goes.
 SHORT = set('am ci ct cu cw dd dg ev fl gh go kv mc mf mg mx nf ng nk q5 qd qh ql qn qr qt qx rb rc rl rn rr rt '
-            's0 s1 s2 s3 s4 s5 sr sw tl vh wm xb xc xh xk xl xr yd yl yx'.split())
+            's0 s1 s2 s3 s4 s5 sr sw tl vh wm xb xc xh xk xl xr yl yx'.split())
 
 PSEUDO = re.compile(r':{1,2}[\w-]+(\((?:[^()]|\([^()]*\))*\))?')
 

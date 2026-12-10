@@ -307,14 +307,23 @@ test.describe('Home', () => {
     expect(counts.map(Number).reduce((a, b) => a + b, 0)).toBe(want.n);
     const row = page.locator('#fig-stages .srow.s4 .sr-b');
     await expect(row).toHaveAttribute('aria-expanded', 'false');
+    // every section drawn (the site's own pq-cv switch): Firefox otherwise gives the lazily drawn sections above their real
+    // height a moment after a jump down the page, which is not what this test is about
+    await page.evaluate(() => document.documentElement.classList.add('pq-cv'));
     await row.scrollIntoViewIfNeeded();
-    const y = await page.evaluate(() => scrollY), url = page.url();
+    // where the row sits on the screen (what the reader sees); scrollY alone also moves when the browser keeps the view
+    // steady while something above finishes loading
+    const at = () => row.evaluate((b) => b.getBoundingClientRect().top), url = page.url();
+    // after a jump down the page, Firefox draws the lazily drawn sections above at their real height first; wait until the
+    // row has settled, so what is measured is the tap alone
+    await expect.poll(async () => { const a = await at(); await page.waitForTimeout(150); return Math.abs((await at()) - a); }).toBeLessThan(1);
+    const y = await at();
     await row.click();
     await expect(row).toHaveAttribute('aria-expanded', 'true');
     const panel = page.locator('#sr-p4');
     await expect(panel).toBeVisible();
     await expect(panel.locator('.sr-cl a')).toHaveCount(want.ids.length);
-    expect(Math.abs((await page.evaluate(() => scrollY)) - y), 'the page does not move').toBeLessThan(2);
+    expect(Math.abs((await at()) - y), 'the row stays where it was tapped').toBeLessThan(2);
     expect(page.url(), 'opening a row is not a step in history').toBe(url);
     await expect(panel.locator('a.sr-go')).toHaveAttribute('href', '#chains?scope=top&stage=4');
     await row.click();

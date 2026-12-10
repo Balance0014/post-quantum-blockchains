@@ -98,7 +98,7 @@ const UI = {
     scope_l: (t) => `Scope: ${t}`, sc_top: (n) => `chains in the CoinGecko top ${n} that need upgrading`, sc_all: (n) => `all ${n} chains listed`, sc_live: (n) => `the ${n} chains at stage 4 or 5`,
     en_up_h: "Chains that need upgrading", en_up_p: () => "major chains offer post-quantum signatures on mainnet", en_up_all: (K, N) => `All listed chains that need upgrading, major or not: ${K} of ${N} at stage 4 or 5 (mainnet opt-in or default).`, en_nat_l: "by default since genesis", en_up_cav: (n, none) => `Starknet counts via opt-in Falcon-512 accounts.${none ? ` For all ${n}, no independent audit of the post-quantum code was found.` : ""}`, nat_ord: "Sorted by latest activity", nat_live: "Producing blocks", act_k: { tl: "new milestone", x: "post on X", rel: "code release", commit: "code commit" }, ago: (n) => n === 0 ? "today" : n === 1 ? "yesterday" : n < 60 ? `${n} days ago` : `${Math.round(n / 30)} months ago`, en_up_go: "See all",
     gov_l: "NIST: ECDSA-type signatures deprecated after 2030, disallowed under its standards after 2035.", gov_go: "Government deadlines", totop: "Back to top", verdict_go: (k) => `Show the ${k} in the table`, v_six_l: (k) => `Which ${k}? Show them`, q_empty_c: "Type a coin's name or ticker first, e.g. BTC.", q_empty_d: "Type a name first, e.g. Bernstein.",
-    v_scope: (n, all, top, nat, small, pre) => [`Major chains: the CoinGecko top ${n}.`, `All ${all} in the table: ${top} major, ${nat} native, ${small} smaller, ${pre} pre-mainnet.`],
+    v_scope: (n, all, top, nat, small, pre) => [`Major chains: the CoinGecko top ${n}.`, `All ${all}: ${top} major, ${nat} native, ${small} smaller, ${pre} pre-mainnet.`],
     nf_tok: ["Tokens issued on another chain (ERC-20, SPL, BEP-20) follow that chain: see ", "Ethereum", ", ", "Solana", " or ", "BNB Chain", "."], sub_gh: "Needs a GitHub account; include a primary source",
     en_nat_h: "Post-quantum native chains", en_nat_p: (m) => `${m} chains. Earliest:`, en_nat_go: "See all",
     kpi_nat: "post-quantum native chains, post-quantum by default since genesis",
@@ -1130,7 +1130,8 @@ Object.assign(DEFS.zh, {
 const DF = DEFS[lang];
 const CO = () => (lang === "zh" ? "：" : ": ");
 const PAR = (s) => (lang === "zh" ? `（${s}）` : ` (${s})`);
-const T = (o) => o == null ? "" : (typeof o === "string" ? o : (o[lang] || o.en || ""));
+/* a "·" right after a closing bracket in Chinese text stays on that line (a word joiner), so no line starts with it */
+const T = (o) => { const t = o == null ? "" : (typeof o === "string" ? o : (o[lang] || o.en || "")); return lang === "zh" ? t.replace(/([）」』】》)\]])·/g, "$1\u2060·") : t; };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return u; } };
 /* a source link with no label of its own gets a plain name from its address, never the bare site name, so two sources
@@ -1456,6 +1457,8 @@ let typing = false;
    (#v?rng=m3&run=1) and each one a reader makes is a step, so Back undoes exactly one. A choice back at its default leaves
    the address. Back, Forward or a link with #v?… puts each control as the address says by pressing it from code: a click
    from code (not trusted) writes nothing, so a page's own first choice (the next deadline, say) is not a step */
+/* a # part that is not valid percent-encoding (a typed "%") is read as written instead of throwing */
+const decHash = (h) => { try { return decodeURIComponent(h); } catch { return h; } };
 const VSTEP = {
   q: () => new URLSearchParams(location.hash.startsWith("#v?") ? location.hash.slice(3) : ""),
   get: (k) => VSTEP.q().get(k),
@@ -1720,9 +1723,9 @@ const HOPEN = [];
 const hashOpened = (el, close) => { if (!HOPEN.some((h) => h.el === el)) HOPEN.push({ el, close }); };
 /* the browser opens a closed fold around a link's #target by itself (Chromium): the folds closed at the tap are noted then */
 if (!PRE) document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || a.hash.length < 2) return;
-  const t = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  const t = document.getElementById(decHash(a.hash.slice(1)));
   for (let d = t && t.closest("details:not([open])"); d; d = d.parentElement && d.parentElement.closest("details:not([open])")) { const x = d; hashOpened(x, () => { x.open = false; }); } }, true);
-if (!PRE) addEventListener("hashchange", () => { const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+if (!PRE) addEventListener("hashchange", () => { const t = location.hash && document.getElementById(decHash(location.hash.slice(1)));
   for (let i = HOPEN.length - 1; i >= 0; i--) if (!t || !HOPEN[i].el.contains(t)) { const h = HOPEN.splice(i, 1)[0]; h.close(); } });
 function shareClose(focus) {
   document.querySelectorAll(".share-b[aria-expanded='true']").forEach((b) => { b.setAttribute("aria-expanded", "false"); document.getElementById(b.getAttribute("aria-controls")).hidden = true; if (focus) b.focus(); });
@@ -3065,7 +3068,7 @@ function renderChanges() {
     if (!PRE) {
       initFeedCopy(); initFlash();
       /* a chain page's "Corrected" link points to its group: open the fold so the rows show */
-      const openTo = () => { const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); const d = t && t.closest("details"); if (d && !d.open) { d.open = true; t.scrollIntoView(); hashOpened(d, () => { d.open = false; }); } };
+      const openTo = () => { const t = location.hash && document.getElementById(decHash(location.hash.slice(1))); const d = t && t.closest("details"); if (d && !d.open) { d.open = true; t.scrollIntoView(); hashOpened(d, () => { d.open = false; }); } };
       openTo(); window.addEventListener("hashchange", openTo);
     }
     return;
@@ -3447,7 +3450,7 @@ function renderMethod() {
   put("app", () => `<div class="page">${howHTML()}${ec ? `<p class="note-small ec-link"><a href="${href("edge-cases/")}">${esc(ec.nav)}${CO()}${esc(L("ec_more"))} →</a></p>` : ""}${gl}
     <div class="fixrow">${submitBox()}<section class="card fix"><p>${esc(L("foot_fix"))}</p><a class="btn" href="${URL_FIX}" target="_blank" rel="noopener">${esc(L("foot_btn_fix"))} ↗</a></section></div></div>`);
   if (PRE) return;
-  const openTo = () => { const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); const d = t && t.closest("details.m-more"); if (d && !d.open) { d.open = true; t.scrollIntoView(); hashOpened(d, () => { d.open = false; }); } };
+  const openTo = () => { const t = location.hash && document.getElementById(decHash(location.hash.slice(1))); const d = t && t.closest("details.m-more"); if (d && !d.open) { d.open = true; t.scrollIntoView(); hashOpened(d, () => { d.open = false; }); } };
   openTo(); addEventListener("hashchange", openTo);
 }
 

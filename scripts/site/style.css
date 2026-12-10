@@ -2186,3 +2186,7 @@ table.cmp tbody th{width:10rem;font-size:var(--t-xs);letter-spacing:.06em;text-t
 .cmp-on:empty{display:none}
 .cmpp .vw-none{margin:var(--sp-2) 0 0;padding:0}
 .cmp-ex{margin:var(--sp-2) 0 var(--sp-5);line-height:1.7}
+
+/* 0.7.8 §五.4: on phones, what the numbers count is a caption under the lede, and the hero sits a little tighter, so the
+   coin list still starts within two screens */
+@media (max-width:640px){.hero{gap:5px}.hero .v-scope{margin:-4px 0 0}.hero .v-scope p{font-size:12px;line-height:1.35}}
