@@ -1919,8 +1919,8 @@
    "name": "Whitechain"
   },
   "memecore": {
-   "consensus": "PoA",
-   "consensus_detail": "The docs title its consensus architecture \"PoM\": validators chosen each epoch from stake delegated through the governance contract produce blocks with a PoA algorithm similar to Clique",
+   "consensus": "DPoS",
+   "consensus_detail": "Holders stake $M on the validator delegating contract; each epoch a new set of up to 100 validators is selected from it and produces blocks with a PoA algorithm similar to Clique. The project describes Proof of Meme (PoM) as a framework for meme coin projects, not a consensus model",
    "supply_cap": 10000000000,
    "issuance": "capped-emission",
    "burn": true,
@@ -1929,12 +1929,22 @@
     {
      "field": "consensus",
      "url": "https://docs.memecore.com/guides/consensus.md",
-     "quote": "the selected validators produce blocks with a PoA consensus algorithm, which is similar to Clique"
+     "quote": "Both EOA and contract addresses can stake $M on the Validator Delegating Contract by calling the `stakeM` method and specifying the staked amount in the transaction."
     },
     {
      "field": "consensus_detail",
      "url": "https://docs.memecore.com/guides/consensus.md",
-     "quote": "Consensus Architecture (PoM)"
+     "quote": "After the end of each epoch, a new set of validators will be selected from the governance delegation contract."
+    },
+    {
+     "field": "consensus_detail",
+     "url": "https://docs.memecore.com/guides/consensus.md",
+     "quote": "The validator list has a maximum limit, initially set to 100 validators."
+    },
+    {
+     "field": "consensus_detail",
+     "url": "https://docs.memecore.com/guides/consensus.md",
+     "quote": "the selected validators produce blocks with a PoA consensus algorithm, which is similar to Clique"
     },
     {
      "field": "supply_cap",
@@ -1950,6 +1960,11 @@
      "field": "burn",
      "url": "https://docs.memecore.com/memecore/transaction-fees-and-burn.md",
      "quote": "burned per tx = gasUsed × baseFeePerGas"
+    },
+    {
+     "field": "note",
+     "url": "https://docs.memecore.com/memecore/proof-of-meme-pom.md",
+     "quote": "Unlike traditional consensus models or single reward systems, PoM is an evolution framework built around the full lifecycle of a meme coin."
     }
    ],
    "basis": "fetched",
@@ -2709,7 +2724,7 @@
      "url": "https://docs.onbeam.com/",
      "quote": "through a proof-of-stake consensus mechanism following the Horizon upgrade",
      "label": {
-      "en": "docs.onbeam.com",
+      "en": "Beam docs home page",
       "zh": "Beam 文档首页"
      }
     },
@@ -2740,11 +2755,11 @@
    "evidence": [
     {
      "field": "consensus",
-     "url": "https://docs.thorchain.org/tokenomics-rune-tcy.md",
-     "quote": "Validators (nodes) must bond RUNE to participate in consensus.",
+     "url": "https://docs.thorchain.org/network-security-governance.md",
+     "quote": "Each validator (node) must lock a significant amount of RUNE (currently over 300,000 RUNE) as a bond in order to become an active validator",
      "label": {
-      "en": "Tokenomics · consensus",
-      "zh": "代币经济页（共识）"
+      "en": "Docs · Network security and governance",
+      "zh": "技术文档：网络防护与治理"
      }
     },
     {
@@ -2822,8 +2837,8 @@
    "name": "Decred"
   },
   "kaia": {
-   "consensus": "PoS",
-   "consensus_detail": "Istanbul BFT consensus nodes that stake KAIA",
+   "consensus": "PoA",
+   "consensus_detail": "Istanbul BFT; each block's committee is picked at random (VRF) from the Council of consensus nodes run by Governance Council members, who join by invitation and onboarding",
    "supply_cap": "unverified",
    "issuance": "inflationary",
    "burn": true,
@@ -2831,13 +2846,13 @@
    "evidence": [
     {
      "field": "consensus",
-     "url": "https://docs.kaia.io/learn/",
-     "quote": "Voting rights are proportional to the amount of KAIA tokens staked."
+     "url": "https://docs.kaia.io/learn/governance/",
+     "quote": "Candidates express interest in joining to GC via the Governance Forum and request an invitation to the Kaia communication platform."
     },
     {
      "field": "consensus_detail",
      "url": "https://docs.kaia.io/learn/consensus-mechanism/",
-     "quote": "Kaia is using an optimized version of Istanbul BFT"
+     "quote": "CNs collectively form a Council and on each block generation, part of them are selected as a member of Committee using a VRF"
     },
     {
      "field": "issuance",
@@ -2954,6 +2969,11 @@
    "evidence": [
     {
      "field": "consensus",
+     "url": "https://docs.arweave.org/developers/development/overview",
+     "quote": "To mine a block, a node must prove it has access to historical data."
+    },
+    {
+     "field": "consensus_detail",
      "url": "https://docs.arweave.org/developers/development/overview",
      "quote": "This system is known as Succinct Proofs of Random Access (SPoRA)."
     },

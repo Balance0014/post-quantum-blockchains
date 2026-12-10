@@ -4448,8 +4448,8 @@
    "stage": 5,
    "stage_label": "Mainnet default",
    "stage_basis": {
-    "en": "The node creates Dilithium wallets by default, so native transfers use a post-quantum signature unless the holder picks another type; whether the mainnet is running could not be checked independently.",
-    "zh": "节点默认创建 Dilithium 钱包，所以原生转账默认用抗量子签名，除非持币人另选签名类型；主网是否在运行未能独立核实。"
+    "en": "The node creates Dilithium wallets by default, so native transfers use a post-quantum signature unless the holder picks another type.",
+    "zh": "节点默认创建 Dilithium 钱包，所以原生转账默认用抗量子签名，除非持币人另选签名类型。"
    },
    "algo": {
     "en": "Dilithium (the project's own variant, not ML-DSA; version not reviewed), Falcon, SPHINCS+ (wallet choice)",
@@ -4486,19 +4486,7 @@
      "verified": true
     }
    ],
-   "unverified": [
-    {
-     "claim": {
-      "en": "Cellframe mainnet is still producing blocks",
-      "zh": "Cellframe 主网仍在出块"
-     },
-     "reason": {
-      "en": "The explorer API (api.explorer.cellframe.net) answers, but its newest block timestamp is from 2026-12-02, so we have not confirmed recent blocks.",
-      "zh": "区块浏览器的 API（api.explorer.cellframe.net）能访问，但它给出的最新区块时间停在 2026-12-02，所以没有确认近期区块。"
-     },
-     "url": "https://github.com/demlabs-cellframe/cellframe-node"
-    }
-   ],
+   "unverified": [],
    "network": {
     "probe": {
      "url": "https://rpc.cellframe.net/connect",
@@ -4534,7 +4522,8 @@
     "block_interval_source": "https://rpc.cellframe.net/connect",
     "probe_source": "Cellframe's public JSON-RPC node (rpc.cellframe.net, listed in the official developer wiki), newest Backbone main-chain block. The explorer API (api.explorer.cellframe.net) stopped at block 634,791 (2026-12-08 09:14 UTC) while the node reported block 636,610 on 2026-12-10, so the node is read instead.",
     "view_url": "https://scan.cellframe.net/",
-    "block_interval_note": "No published target found; measured on the public node: blocks 636,411 to 636,610 took 3 h 28 min on 2026-12-09/10 (median gap 34 s, longest 6 min)."
+    "block_interval_note": "No published target found; measured on the public node: blocks 636,411 to 636,610 took 3 h 28 min on 2026-12-09/10 (median gap 34 s, longest 6 min).",
+    "source_kind": "project"
    },
    "code": {
     "repo": "demlabs-cellframe/cellframe-node",
@@ -10851,16 +10840,16 @@
     "none"
    ],
    "consensus": {
-    "en": "Proof of Authority (PoA) · Proof of Meme (PoM)",
-    "zh": "权威证明（PoA）· Proof of Meme（PoM）"
+    "en": "Delegated Proof of Stake (DPoS) · PoA similar to Clique",
+    "zh": "委托权益证明（DPoS）· 类似 Clique 的 PoA"
    },
    "holder_can_use_today": {
     "en": "Holders use the classical signatures of the chain's EVM-style accounts; no post-quantum option is public.",
     "zh": "持币人使用该链 EVM 类账户的传统签名；没有公开的抗量子选项。"
    },
    "note": {
-    "en": "A stage 0 rating reflects only what is public. It is not a judgment of the team's internal plans. MemeCore calls its consensus Proof of Meme: validators are chosen by staking and delegation.",
-    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。MemeCore 把它的共识称为 Proof of Meme：验证者按质押和委托选出。"
+    "en": "A stage 0 rating reflects only what is public. It is not a judgment of the team's internal plans. MemeCore's validators are chosen each epoch from stake delegated by holders and produce blocks with a Proof of Authority algorithm; its docs describe Proof of Meme (PoM) as a framework for meme coin projects, not a consensus model.",
+    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。MemeCore 的验证者每个周期按质押和委托选出，用权威证明（PoA）算法出块；它的文档说 Proof of Meme（PoM）是给 meme 币项目的框架，不是共识模型。"
    },
    "four": {
     "today": {
@@ -15828,8 +15817,8 @@
     "none"
    ],
    "consensus": {
-    "en": "Proof of Stake (PoS) · Istanbul BFT",
-    "zh": "权益证明（PoS）· Istanbul BFT"
+    "en": "Proof of Authority (PoA) · Istanbul BFT",
+    "zh": "权威证明（PoA）· Istanbul BFT"
    },
    "holder_can_use_today": {
     "en": "Classical ECDSA signatures on EVM-style accounts.",

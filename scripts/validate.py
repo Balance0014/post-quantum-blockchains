@@ -904,6 +904,26 @@ def description_errors(site):
         out+=[f'{rel}: the description contains the chart label "{c}"' for c in sorted(charts) if len(c)>=8 and c in ds[0]]
     return out
 
+def link_text_errors(site):
+    """12-10: no link on a built page shows a raw address as its words ("github.com", "delvingbitcoin.org/t/…"): links are
+    named by srcShort() in scripts/site/app.js or by their own label. Allowed: a file named by its own file name, and the
+    site's own repository address in the page footer (a credit meant to be read and typed)."""
+    import html as H
+    from urllib.parse import urlsplit
+    raw = re.compile(r'(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}(/\S*)?')
+    credit = 'github.com/Balance0014/post-quantum-blockchains'
+    out = []
+    for f in sorted(Path(site).rglob('*.html')):
+        s = f.read_text(encoding='utf-8')
+        for href, words in re.findall(r'<a [^>]*?href="(https?://[^"]+)"[^>]*>(.*?)</a>', s, re.S):
+            t = H.unescape(re.sub(r'<[^>]+>', '', words)).replace('\u2197', '').strip()
+            t = re.sub(r'^(lead|线索)\s*[:：]\s*', '', t)
+            if not raw.fullmatch(t) or t == credit or t == urlsplit(href).path.rstrip('/').split('/')[-1]:
+                continue
+            out.append(f'{f.relative_to(site)}: "{t}" ({href})')
+    return out
+
+
 if __name__=='__main__':
     import argparse
     ap=argparse.ArgumentParser(description=__doc__)
@@ -916,5 +936,8 @@ if __name__=='__main__':
         bad=description_errors(args.site)
         require(not bad,'Page descriptions (0.7.4):\n'+'\n'.join('  '+x for x in bad[:40]))
         print(f'OK: every page description in {args.site} is its own text, with no chart label in it')
+        bad=link_text_errors(args.site)
+        require(not bad,f'Links named by their raw address ({len(bad)}; name them with srcShort() in scripts/site/app.js):\n'+'\n'.join('  '+x for x in bad[:40]))
+        print(f'OK: no link in {args.site} shows a raw address as its words')
     else:
         validate()
