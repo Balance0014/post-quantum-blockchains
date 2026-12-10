@@ -1357,6 +1357,10 @@ def home_view(v, lang):
     keep = ('id', 'icon', 'name', 'zh_name', 'aliases', 'pinyin', 'ticker', 'kind', 'category', 'rank', 'stage', 'algo', 'chips', 'fam', 'status', 'schemes', 'nist', 'hybrid',
             'cov', 'prog', 'scope', 'design', 'netw', 'claim', 'basis_grade', 'flags', 'econ', 'no_team')
     h = {k: v[k] for k in keep}
+    # token economics: the table, filters and tooltips read only the values; each value's source, the note and the check date
+    # are shown on the chain's own page (0.7.6, 专页 12-10: the home page was 445 KB)
+    if h['econ']:
+        h['econ'] = {k: {f: x for f, x in h['econ'][k].items() if f != 'src'} for k in ('cons', 'issue', 'burn', 'cap') if k in h['econ']}
     # a chain's own scheme names and deployed-status line, only where it has them (the table shows the same text as the chain page)
     if v['slab']:
         h['slab'] = v['slab']
