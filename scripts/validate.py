@@ -431,6 +431,12 @@ def validate_chains():
                 require(pr.get('time_fmt','s') in patrol.TIME_FMTS and pr.get('height_fmt','int') in ('int','hex'),f'{cid}.network.probe time_fmt or height_fmt')
         else:
             bilingual(n.get('no_probe_reason'),f'{cid}.network.no_probe_reason')
+        # 12-10: a chain page with no explorer to open says why (no official explorer found, or the official ones are down)
+        if not n.get('view_url'):
+            vn=n.get('view_none') or {}
+            require((vn.get('en') or '').strip() and (vn.get('zh') or '').strip(),f'{cid}.network: no view_url, so view_none {{en, zh}} must say why (e.g. no official block explorer found, checked on a date)')
+        elif n.get('view_none'):
+            require(False,f'{cid}.network: view_none is only for a chain without view_url')
         # An independent explorer that confirms or overrules the chain's own endpoint before a chain is called stopped.
         if n.get('probe'):  # 12-03: the page links to a page a person can read, never to an API root or JSON
             require('view_url' in n,f'{cid}.network.view_url: name the explorer page a reader can open (or null to show the source name only)')
@@ -563,6 +569,8 @@ def validate_chains():
     # is either tracked or left out with a reason
     market=json.loads((ROOT/'data/market_cap.json').read_text(encoding='utf-8'))
     require(market.get('top')==TOP_N and len(market['coins'])==TOP_N,f'data/market_cap.json must list the top {TOP_N} (TOP_N in scripts/rank.py); run scripts/rank.py')
+    have=read('chains.json').get('market_cap',{}).get('queried_at_utc')
+    require(have==market['queried_at_utc'],f"chains.json market_cap.queried_at_utc {have} is not the date of data/market_cap.json ({market['queried_at_utc']}); run python3 scripts/rank.py --sync")
     # a coin new to the top N may wait PENDING_DAYS for a person to classify it (rank.py records the day in "pending")
     loose=[x for x in market['coins'] if x['id'] not in set(gecko)|set(left)]
     late=[f"#{x['rank']} {x['id']}" for x in overdue(market,loose,datetime.now(timezone.utc).strftime('%Y-%m-%d'))]
@@ -576,6 +584,17 @@ def validate_chains():
 # /notes/ was withdrawn in 0.7.3. Its four old addresses stay only as redirect pages (noindex, a meta refresh, a canonical link
 # to the edge case that replaced them, not in the sitemap); no note data and no other page may come back under /notes/.
 NOTES_REDIRECT_PAGES={'notes/','notes/lattice-papers-2026-11-30/','zh/notes/','zh/notes/lattice-papers-2026-11-30/'}
+
+def issuance_errors(te):
+    """12-10: a note that says all coins were created at genesis or launch cannot sit under a category that issues new
+    coins (THORChain read "Capped, issued over time" on its page while its note said all supply was created at genesis)."""
+    out=[]
+    for cid,c in te['chains'].items():
+        d=c.get('issuance_detail') or ''
+        if re.search(r'\b(all|entire|full|whole) (the )?(supply|coins|tokens) (was|were) (created|minted) at (genesis|launch)',d,re.I) and c.get('issuance') in ('capped-emission','inflationary'):
+            out.append(f"{cid}: issuance {c['issuance']!r}, but the note says all supply was created at genesis or launch (use fixed-supply, or other with the reason)")
+    return out
+
 
 def consensus_errors(chains,econ):
     """N (0.7.3): a chain's consensus as shown starts with the standard name of its category in data/token-economics.json,
@@ -779,6 +798,8 @@ def validate():
     errs=corrections_errors(read('chains.json')['chains'])
     require(not errs,'Corrections out of date:\n  '+'\n  '.join(errs))
     errs=consensus_errors(read('chains.json')['chains'],read('token-economics.json'))
+    bad=issuance_errors(read('token-economics.json'))
+    require(not bad,'Issuance category contradicts the note:\n'+'\n'.join('  '+x for x in bad))
     require(not errs,'Consensus names (0.7.3 N):\n  '+'\n  '.join(errs))
     bad=wording_errors()
     require(not bad,'Wording (0.7.3):\n'+'\n'.join('  '+x for x in bad[:60]))

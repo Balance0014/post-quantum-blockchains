@@ -679,7 +679,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
     b = n.get('block', {})
     cn = c.get('network') or {}
     # the page links to a page a person can read (network.view_url), never to the API the patrol reads; None = name only
-    block = {'ok': bool(b.get('ok')), 'url': b.get('source'), 'view': cn.get('view_url'), 'q': b.get('queried_at_utc')}
+    block = {'ok': bool(b.get('ok')), 'url': b.get('source'), 'view': cn.get('view_url'), 'q': b.get('queried_at_utc'), 'noview': cn.get('view_none')}
     if b.get('ok'):
         block.update(h=b['height'], t=b['time_utc'], age=b['age_minutes'], reads=b.get('reads'))
     x = n.get('check')

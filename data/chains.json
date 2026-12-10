@@ -11,7 +11,7 @@
  "market_cap": {
   "source": "CoinGecko /coins/markets, top 200 by market cap (rank, id, symbol and name only)",
   "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=200&page=1&sparkline=false",
-  "queried_at_utc": "2026-12-02T06:07:31Z"
+  "queried_at_utc": "2026-12-09T18:53:33Z"
  },
  "chains": [
   {
@@ -399,6 +399,13 @@
     {
      "label": "Bitcoin Core pull request #33163 (BIP-360 implementation), closed without merge",
      "url": "https://github.com/bitcoin/bitcoin/pull/33163"
+    },
+    {
+     "label": {
+      "en": "Delving Bitcoin: SHRINCS, 324-byte stateful post-quantum signatures",
+      "zh": "Delving Bitcoin 论坛：SHRINCS，324 字节的有状态抗量子签名"
+     },
+     "url": "https://delvingbitcoin.org/t/2158"
     }
    ],
    "basis_cite": {
@@ -4493,26 +4500,40 @@
    ],
    "network": {
     "probe": {
-     "url": "https://api.explorer.cellframe.net/atoms/Backbone/main/?limit=1&offset=0&reverse=true",
+     "url": "https://rpc.cellframe.net/connect",
      "steps": [
       {
-       "url": "https://api.explorer.cellframe.net/atoms/Backbone/main/?limit=1&offset=0&reverse=true",
+       "url": "https://rpc.cellframe.net/connect",
+       "method": "POST",
+       "body": {
+        "method": "block",
+        "subcommand": [
+         "list"
+        ],
+        "arguments": {
+         "net": "Backbone",
+         "chain": "main",
+         "limit": "1"
+        },
+        "id": "1"
+       },
        "extract": {
-        "height": "blocks_or_event.0.number",
-        "time": "blocks_or_event.0.created"
+        "height": "result.0.0.block number",
+        "time": "result.0.0.ts_create"
        }
       }
      ],
-     "time_fmt": "iso"
+     "time_fmt": "rfc2822"
     },
     "no_probe_reason": {
-     "en": "The explorer API is read by the daily patrol.",
-     "zh": "每天巡查读取区块浏览器接口。"
+     "en": "The project's public node is read by the daily patrol.",
+     "zh": "每天巡查读取项目方的公开节点。"
     },
-    "block_interval_s": null,
-    "block_interval_source": null,
-    "probe_source": "The Cellframe explorer's own API (api.explorer.cellframe.net), newest Backbone main-chain block; it gives the block time without a time zone, read as UTC. It answered on 2026-12-09.",
-    "view_url": "https://scan.cellframe.net/"
+    "block_interval_s": 63,
+    "block_interval_source": "https://rpc.cellframe.net/connect",
+    "probe_source": "Cellframe's public JSON-RPC node (rpc.cellframe.net, listed in the official developer wiki), newest Backbone main-chain block. The explorer API (api.explorer.cellframe.net) stopped at block 634,791 (2026-12-08 09:14 UTC) while the node reported block 636,610 on 2026-12-10, so the node is read instead.",
+    "view_url": "https://scan.cellframe.net/",
+    "block_interval_note": "No published target found; measured on the public node: blocks 636,411 to 636,610 took 3 h 28 min on 2026-12-09/10 (median gap 34 s, longest 6 min)."
    },
    "code": {
     "repo": "demlabs-cellframe/cellframe-node",
@@ -4880,7 +4901,12 @@
      "zh": "没有找到公开的出块接口；2026-12-02 访问 explorer.neptune.cash 返回 502 错误。"
     },
     "block_interval_s": 588,
-    "block_interval_source": "https://github.com/Neptune-Crypto/neptune-core/blob/master/neptune-primitives/src/network.rs#L107-L112"
+    "block_interval_source": "https://github.com/Neptune-Crypto/neptune-core/blob/master/neptune-primitives/src/network.rs#L107-L112",
+    "view_url": null,
+    "view_none": {
+     "en": "No official block explorer found (checked 2026-12-10).",
+     "zh": "未找到官方区块浏览器（2026-12-10 核对）。"
+    }
    },
    "code": {
     "repo": "Neptune-Crypto/neptune-core"
@@ -9235,6 +9261,11 @@
     "no_probe_reason": {
      "en": "No free public endpoint returns the latest block: the Global Synchronizer's Scan APIs answered 403 without credentials on 2026-11-27, and the explorer APIs need paid keys. Canton orders transactions on a sequencer rather than in a public chain of blocks.",
      "zh": "没有免费的公开接口能读到最新区块：2026-11-27 未登录访问 Global Synchronizer 的 Scan 接口返回 403，区块浏览器的接口需要付费密钥。Canton 由排序器给交易排序，没有公开的区块链。"
+    },
+    "view_url": null,
+    "view_none": {
+     "en": "No official block explorer found (checked 2026-12-10).",
+     "zh": "未找到官方区块浏览器（2026-12-10 核对）。"
     }
    },
    "code": {
@@ -9909,7 +9940,11 @@
     },
     "block_interval_s": 3,
     "block_interval_source": "https://rpc-mainnet.kcc.network",
-    "view_url": null
+    "view_url": null,
+    "view_none": {
+     "en": "The two block explorers in KCC's official docs (scan.kcc.io and explorer.kcc.io) did not load on 2026-12-10.",
+     "zh": "KCC 官方文档列出的两个区块浏览器（scan.kcc.io 和 explorer.kcc.io）2026-12-10 都打不开。"
+    }
    },
    "code": {
     "repo": "kcc-community/kcc",
@@ -11120,7 +11155,11 @@
     "block_interval_s": 22,
     "block_interval_source": "https://bitway.api.kjnodes.com",
     "block_interval_note": "No published target found; average of the last 100 blocks before the latest one returned by https://bitway.api.kjnodes.com = 22.3 s",
-    "view_url": null
+    "view_url": null,
+    "view_none": {
+     "en": "No official block explorer found (checked 2026-12-10).",
+     "zh": "未找到官方区块浏览器（2026-12-10 核对）。"
+    }
    },
    "code": {
     "repo": "bitwaylabs/bitway",
@@ -15332,7 +15371,7 @@
     "block_interval_s": null,
     "block_interval_source": null,
     "probe_source": "node1.ozonechain.io on the project's own domain; the endpoint answered eth_blockNumber on 2026-12-02. No official page listing it was found",
-    "view_url": null
+    "view_url": "https://ozonescan.io/"
    },
    "code": {
     "repo": "Ozone-chain/Ozonechain",
@@ -16883,7 +16922,12 @@
      "zh": "没有找到机器可读的出块接口：neptunescan.io 的路径返回 HTML，也没有公开的节点 RPC 文档。"
     },
     "block_interval_s": 300,
-    "block_interval_source": "https://github.com/neptuneprivacy/xnt-core/blob/626a221196cd3bced1361041780d12cac3b04dc2/xnt-core/src/application/config/network.rs#L124-L130"
+    "block_interval_source": "https://github.com/neptuneprivacy/xnt-core/blob/626a221196cd3bced1361041780d12cac3b04dc2/xnt-core/src/application/config/network.rs#L124-L130",
+    "view_url": null,
+    "view_none": {
+     "en": "No official block explorer found (checked 2026-12-10).",
+     "zh": "未找到官方区块浏览器（2026-12-10 核对）。"
+    }
    },
    "code": {
     "repo": "neptuneprivacy/xnt-core"
@@ -17680,7 +17724,8 @@
      "zh": "没有找到机器可读的出块接口：官方区块浏览器 explorer.mercaturacore.com 只以网页显示区块，唯一的数据接口只给出算力和难度。"
     },
     "block_interval_s": 150,
-    "block_interval_source": "https://github.com/Mercatura-Core/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/doc/mainnet-v1.0.0.md#L34"
+    "block_interval_source": "https://github.com/Mercatura-Core/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/doc/mainnet-v1.0.0.md#L34",
+    "view_url": "https://explorer.mercaturacore.com/"
    },
    "code": {
     "repo": "Mercatura-Core/Mercatura-Core"
