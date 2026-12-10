@@ -2256,8 +2256,8 @@ def main():
     stage90 = sorted(({'id': v['id'], 'from': h['from'], 'to': h['to'], 'date': h['date'], 'url': h.get('url')} for v in views
                       for h in v['history'] if h.get('from') is not None and lo90 < h['date'] <= release['date']), key=lambda x: (x['date'], x['id']), reverse=True)
     asof = data_as_of(views, checked)
-    # 0.7.5 news moment (requirement §8; 专页 12-10): the stage changes of the last 7 days, each with ready images at deploy
-    # and an entry on /changes/, the chain page and the image maker
+    # the news style (requirement §8; 0.7.8 item 13): the stage changes of the last 30 days and the new progress of the last 7,
+    # each with ready images at deploy and an entry on /changes/, the chain page and the image maker
     flash = S.flash_items(views, release['date'], recent)
     gov = S.gov_rows(load(DEADLINES, None))
     # One example chain per stage for the stage table: the highest-ranked coin at that stage, else the first listed.
@@ -2528,7 +2528,7 @@ def main():
     og_jobs = [{'lang': lang, 'rel': rel, 'job': og_job(lang, rel, d)} for lang, rel, d, *_ in pages]
     for j in og_jobs:
         j['file'] = f"og/{j['lang']}/{S.og_rel(j['rel'])}"
-    # the news moment's ready images (requirement §8): each fresh stage change or milestone, both languages, X and Telegram
+    # the news style's ready images (requirement §8): each fresh stage change or progress item, both languages, X and Telegram
     # sizes, at a fixed address (flash/<lang>/<chain>-<date>-<size>.png) that /changes/ and the chain page link to
     og_jobs += [{'lang': lang, 'rel': f"flash/{f['slug']}-{z}/", 'job': {'kind': 'flash', 'e': f['slug'], 'size': z},
                  'file': f"flash/{lang}/{f['slug']}-{z}.png"} for f in flash if f['fresh'] for lang in ('en', 'zh') for z in ('x', 'tg')]

@@ -47,7 +47,7 @@
       dz_eye: "SIGNATURE DESIGNER", dz_at: "At submission", dz_subs: (n) => `Named on ${n} NIST signature submission${n === 1 ? "" : "s"}`,
       dz_n: "tracked chains use these schemes", dz_n1: "tracked chain uses these schemes", dz_none: "No tracked chain uses these schemes yet.",
       dz_more: (n) => `and ${n} more`, dz_team: (k) => (k === 1 ? "sole submitter" : `${k} submitters`), hook_dz: "Where do these schemes run? Every source on the page",
-      e_stage: "STAGE CHANGE", e_event: "NEW MILESTONE", e_gov: "GOVERNMENT TIMELINE", moved: (a, b) => `stage ${a} → ${b}`,
+      e_stage: "STAGE CHANGE", e_event: "NEW PROGRESS", e_gov: "GOVERNMENT TIMELINE", moved: (a, b) => `stage ${a} → ${b}`,
       hook_flash: "What changed, with its source", hook_num: "Which chains? Each stage with its source", hook_num_expo: "How it is measured, and by whom",
       gov_t: "Governments plan to retire today's signatures in their own systems by 2030 to 2035",
       gov_s1: "These dates are for government systems, not for blockchains.",
@@ -401,7 +401,8 @@
   function meta(j) {
     if (j.kind === "chain" || j.kind === "card") { const c = chainOf(j.id); return { line: hold(c), hook: hookOf(c), addr: pageAddr(`chains/${c.id}/`), fixId: c.id }; }
     if (j.kind === "flash") { const f = flashOf(j.e); if (!f) return { line: "", hook: w("hook_flash"), addr: pageAddr("changes/") }; const c = chainOf(f.id);
-      return { line: f.kind === "stage" ? L("fl_now")(f.to, stageName(f.to)) : `${L("types")[f.type] || f.type} · ${fmtDate(f.date)}`, sub: hold(c, true), hook: w("hook_flash"), addr: pageAddr(`chains/${c.id}/`), f, c, fixId: c.id }; }
+      /* new progress (0.7.8 item 13): the progress line itself is the headline; src is who published it */
+      return { line: f.kind === "stage" ? L("fl_now")(f.to, stageName(f.to)) : T(f), sub: hold(c, true), src: f.kind === "stage" || !f.url ? "" : pubOf(f.url, c), hook: w("hook_flash"), addr: pageAddr(`chains/${c.id}/`), f, c, fixId: c.id }; }
     if (j.kind === "number") { const n = numOf(j.n); return { line: n.line, hook: n.id.startsWith("expo-") ? w("hook_num_expo") : w("hook_num"), addr: pageAddr(n.land), n, fixId: n.id.startsWith("expo-") ? n.id.slice(5) : undefined }; }
     if (j.kind === "compare") { const cs = (j.ids || []).map(chainOf).filter(Boolean).slice(0, 4);
       return { line: w("t_use")(cs.filter(canUse).length, cs.length), hook: w("cmp_hook"), addr: j.addr || pageAddr(cs.length === 2 && cs.every((c) => top20().includes(c)) ? `compare/${cs.map((c) => c.id).join("-vs-")}/` : `compare/?c=${cs.map((c) => window.PQShort ? window.PQShort.of(c.id) : c.id).join(",")}`), cs }; }
@@ -579,7 +580,8 @@
     let y = await head(x, W2, pad, fmtDate(f.date), f.kind === "stage" ? w("e_stage") : w("e_event"));
     const bottom = foot(x, W2, H, pad, { hook: m.hook, addr: m.addr, by: j.by, fix: SZ !== "og", fixId: m.fixId });
     y = await nameRow(x, c, pad, y + 8, land ? 54 : 64, land ? 40 : 50, full) + (land ? 10 : 18);
-    /* the top line: "Now at stage N: name" (a stage change) or the milestone's kind and date, then what it means for holders */
+    if (f.kind !== "stage") return drawProgress(x, W2, H, m, land, pad, full, y, bottom);
+    /* the top line: "Now at stage N: name", then what it means for holders */
     const t = fit(x, m.line, full, 1, land ? [40, 36, 32, 30] : [46, 42, 38, 34], 600, HEAD); role("key", t.px); x.fillStyle = C.acc;
     y = lines(x, t.ls, pad, y + t.px, t.px) - Math.round(t.px * 0.7);
     const h2s = land ? [28, 26, 24] : [32, 30, 28], h21 = fit(x, m.sub, full, 1, h2s, 600, HEAD, false), h2 = h21.ls.length ? h21 : fit(x, m.sub, full, 2, h2s, 600, HEAD), h2l = h2.ls.length > 1 ? Math.round(h2.px * 1.2) : h2.px; x.fillStyle = useCol(c);
@@ -593,6 +595,32 @@
     const src = f.url ? `${w("src_l")}${srcOf(pubOf(f.url, chainOf(f.id)))}` : "";
     x.fillStyle = C.ink; y = para(x, T(f), pad, y + (land ? 38 : 46), full, land ? 23 : 25, land ? 30 : 34, land ? 3 : 6, bottom - (src ? 34 : 0));
     if (src && y + 28 <= bottom) { fnt(x, 500, land ? 20 : 22, SANS); x.fillStyle = C.ink3; x.fillText(clamp(x, src, full, 1)[0], pad, y + 30); y += 30; }
+    /* the square has room: what it means for holders today, and what to watch next, each only whole */
+    if (!land) for (const [label, text] of [[w("s02"), FACT.today(c)], [w("s05"), nextStep(c)]]) {
+      if (!text) continue; fnt(x, 500, 25, SANS); const top = y + 50 + 36, k = Math.floor((bottom - top) / 34) + 1;
+      if (k < 1 || !whole(x, text, full, Math.min(4, k))) continue;
+      y += 50; fnt(x, 600, 22, SANS); x.fillStyle = C.ink3; x.fillText(label, pad, y); x.fillStyle = C.ink; y = para(x, text, pad, y + 36, full, 25, 34, 4, bottom);
+    }
+  }
+
+  /* new progress (0.7.8 item 13): the progress line is the headline, whole, at the largest size that holds it; then its
+     date and who published it; then the chain's stage today, with no arrow (no stage moved) */
+  function drawProgress(x, W2, H, m, land, pad, full, y, bottom) {
+    const { f, c } = m, sizes = land ? [38, 36, 34, 32, 30, 28, 26] : [44, 42, 40, 38, 36, 34, 32, 30];
+    let t = null;
+    for (const n of land ? [2, 3, 4, 5] : [3, 4, 5, 6, 7]) { const r = fit(x, m.line, full, n, sizes, 600, HEAD, false); if (r.ls.length) { t = r; break; } }
+    if (!t) t = fit(x, m.line, full, land ? 5 : 7, sizes, 600, HEAD); /* longer still: fit records the cut and og_cards.py stops */
+    role("head", t.px); x.fillStyle = C.ink;
+    y = lines(x, t.ls, pad, y + t.px, Math.round(t.px * 1.22)) - Math.round(t.px * 0.22);
+    fnt(x, 500, land ? 22 : 24, SANS); x.fillStyle = C.ink3;
+    y += land ? 36 : 44; x.fillText(clamp(x, `${fmtDate(f.date)}${m.src ? ` · ${w("src_l")}${srcOf(m.src)}` : ""}`, full, 1)[0], pad, y);
+    const sw = land ? 520 : full, sh = land ? 34 : 42, now = L("fl_now")(c.stage, stageName(c.stage));
+    y += land ? 34 : 44;
+    if (y + sh + (land ? 0 : 50) > bottom) return;
+    scale(x, c.stage, pad, y, sw, sh);
+    fnt(x, 600, land ? 24 : 26, SANS); x.fillStyle = C.acc;
+    if (land) { const l = whole(x, now, full - sw - 28, 2, false); if (l) lines(x, l, pad + sw + 28, y + (l.length > 1 ? 14 : sh * 0.68), 30); y += sh; }
+    else { const l = whole(x, now, full, 2, false); y += sh; if (l) y = lines(x, l, pad, y + 40, 32) - 32 + 6; }
     /* the square has room: what it means for holders today, and what to watch next, each only whole */
     if (!land) for (const [label, text] of [[w("s02"), FACT.today(c)], [w("s05"), nextStep(c)]]) {
       if (!text) continue; fnt(x, 500, 25, SANS); const top = y + 50 + 36, k = Math.floor((bottom - top) / 34) + 1;

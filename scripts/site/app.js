@@ -316,12 +316,12 @@ const UI = {
     sf_exp: ["Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys; post-quantum keys run only on a testnet", "Accounts that have not switched to post-quantum keys", ""],
     mk_open: "Make an image", mk_open_view: "Make an image of this list", mk_open_chain: "Make an image of this chain", mk_mine: "Make one for your coin",
     mk_eyebrow: "Share", mk_title: "Make an image", mk_lede: "Pick a style, the chains and a size. Add your name if you like; our source, the address and the date go on by themselves, and the link opens the same view.",
-    mk_kind: "Style", mk_kinds: { chain: "One chain", number: "Big number", flash: "Stage change", compare: "Compare 2–4", gov: "Government timeline", designer: "Designer", overview: "Overview" },
+    mk_kind: "Style", mk_kinds: { chain: "One chain", number: "Big number", flash: "News", compare: "Compare 2–4", gov: "Government timeline", designer: "Designer", overview: "Overview" },
     mk_dz: "Designer", mk_dz_pick: "Type a name, then pick it", mk_dz_on: (n, a) => `Chosen: ${n}${a ? ` · ${a}` : ""}`, mk_dz_none: "No designer by that name: pick one from the list",
     mk_t_dz: (s) => `Chains using them: ${s}.`,
     mk_group: "Group by", mk_groups: { stage: "Stage", fam: "Signature family", use: "Usable today", cat: "Native or upgrading" },
-    mk_num: "Number", mk_flash: "Which change", mk_flash_none: "No stage change in the last 90 days and no new milestone in the last 7.",
-    mk_fl_other: (nm) => `${nm} has no stage change in the last 90 days and no new milestone in the last 7, so this shows the newest change on the site.`,
+    mk_num: "Number", mk_flash: "Which item", mk_flash_none: "No stage change in the last 30 days and no new progress in the last 7.", mk_fl_g: { stage: "Stage change", event: "New progress" }, mk_t_from: (p) => `Source: ${p}.`,
+    mk_fl_other: (nm) => `${nm} has no stage change in the last 30 days and no new progress in the last 7, so this shows the newest item on the site.`,
     mk_scope: "Chains", mk_scopes: { top20: "20 largest by market cap", native: "Post-quantum native", pick: "Pick your own" },
     mk_size: "Size", mk_sizes: { x: "X · landscape 16:9", tg: "Telegram · square" },
     mk_pick: "Add a chain", mk_picked: (n, m) => `${n} picked, up to ${m}`, mk_x3: "16:9 holds up to 3 chains, so 4 use the square", mk_xlong: "these chains need more room than 16:9 gives, so they use the square", mk_need: (n) => `Pick at least ${n} chain${n === 1 ? "" : "s"}`,
@@ -335,7 +335,7 @@ const UI = {
     hold_line: (n, s, tool, wal) => { const t = s === 5 ? "holders use post-quantum signatures by default" : s === 4 ? (tool ? "holders can switch to post-quantum signatures today, if they opt in" : wal ? "post-quantum signatures work on mainnet today" : "post-quantum signatures work on mainnet; no wallet support confirmed yet") : s === 3 ? "post-quantum signatures run only on a testnet so far" : "holders cannot use post-quantum signatures yet";
       return n ? `${n}: ${t}` : t.charAt(0).toUpperCase() + t.slice(1); },
     fl_now: (s, sn) => `Now at stage ${s}: ${sn}`, fl_moved: (n, a, b, d) => `${n} moved from stage ${a} to stage ${b} on ${d}.`, fl_event: (n, t, d) => `${n}, ${d}: ${t}.`,
-    fl_h: "Ready to post", fl_d: "Stage changes and milestones of the last 7 days, with ready images, under CC BY 4.0.",
+    fl_h: "Ready to post", fl_d: "Stage changes of the last 30 days and new progress of the last 7, with ready images, under CC BY 4.0.",
     fl_x: "Image for X", fl_tg: "Image for Telegram", fl_more: "Text, size and your name", fl_new: (a, b, d) => `Stage ${a} to ${b} on ${d}`, fl_ev: (t, d) => `${t}, ${d}`,
     team_h: "For the project team", team_d: "The stage as a badge for your site or README. It updates itself and links here.", team_card: "Latest card for this chain", team_code: "Badge code: HTML and Markdown",
     num_src: (d) => `Counted from our stages on ${d}; each stage cites its primary source on the chain page.`, t_native_l: (n) => `${n} chains were built post-quantum from the first block`,
@@ -662,12 +662,12 @@ const UI = {
     sf_exp: ["主网所有账户仍用传统签名", "主网所有账户仍用传统签名", "主网所有账户仍用传统签名", "主网所有账户仍用传统签名；抗量子密钥只在测试网上跑", "没有换成抗量子密钥的账户", ""],
     mk_open: "做一张图", mk_open_view: "把这份清单做成图", mk_open_chain: "给这条链做一张图", mk_mine: "给你的币也做一张",
     mk_eyebrow: "分享", mk_title: "做一张图", mk_lede: "选样式、选链、选尺寸。可以署上你的名字；我们的出处、网址和日期会自动印上，图上的链接打开就是同一个视图。",
-    mk_kind: "样式", mk_kinds: { chain: "单条链", number: "大数字", flash: "阶段变化快讯", compare: "对比 2–4 条", gov: "政府时间表", designer: "设计者", overview: "总览" },
+    mk_kind: "样式", mk_kinds: { chain: "单条链", number: "大数字", flash: "快讯", compare: "对比 2–4 条", gov: "政府时间表", designer: "设计者", overview: "总览" },
     mk_dz: "设计者", mk_dz_pick: "输入名字，再从列表里选", mk_dz_on: (n, a) => `已选：${n}${a ? ` · ${a}` : ""}`, mk_dz_none: "没有这个名字的设计者，请从列表里选",
     mk_t_dz: (s) => `在用的链：${s}。`,
     mk_group: "分组", mk_groups: { stage: "阶段", fam: "签名家族", use: "今天能不能用", cat: "原生还是升级中" },
-    mk_num: "数字", mk_flash: "哪一次变化", mk_flash_none: "近 90 天没有阶段变化，近 7 天没有新进展。",
-    mk_fl_other: (nm) => `${nm}${/[\x00-\x7f]$/.test(nm) ? " " : ""}近 90 天没有阶段变化，近 7 天也没有新进展，所以这里显示全站最新的一次变化。`,
+    mk_num: "数字", mk_flash: "哪一条", mk_flash_none: "近 30 天没有阶段变化，近 7 天也没有新进展。", mk_fl_g: { stage: "阶段变化", event: "新进展" }, mk_t_from: (p) => `出处：${p}。`,
+    mk_fl_other: (nm) => `${nm}${/[\x00-\x7f]$/.test(nm) ? " " : ""}近 30 天没有阶段变化，近 7 天也没有新进展，所以这里显示全站最新的一条。`,
     mk_scope: "选哪些链", mk_scopes: { top20: "市值最大的 20 条", native: "原生抗量子链", pick: "自己挑" },
     mk_size: "尺寸", mk_sizes: { x: "X · 横版 16:9", tg: "电报 · 方版" },
     mk_pick: "加一条链", mk_picked: (n, m) => `已选 ${n} 条，最多 ${m} 条`, mk_x3: "16:9 最多放 3 条链，4 条用方版", mk_xlong: "这几条链 16:9 放不下，用方版", mk_need: (n) => `至少选 ${n} 条`,
@@ -679,7 +679,7 @@ const UI = {
     hold_line: (n, s, tool, wal) => { const t = s === 5 ? "持币人默认就在用抗量子签名" : s === 4 ? (tool ? "持币人今天就能选用抗量子签名" : wal ? "主网今天就能用抗量子签名" : "主网能用抗量子签名，还没核实到钱包支持") : s === 3 ? "抗量子签名目前只在测试网上" : "持币人还不能用抗量子签名";
       return n ? `${n}：${t}` : t; },
     fl_now: (s, sn) => `现在在阶段 ${s}：${sn}`, fl_moved: (n, a, b, d) => `${n} ${d} 从阶段 ${a} 升到阶段 ${b}。`, fl_event: (n, t, d) => `${n}，${d}：${t}。`,
-    fl_h: "现成的图和文字", fl_d: "近 7 天的阶段变化和新进展，图已做好，按 CC BY 4.0 使用。",
+    fl_h: "现成的图和文字", fl_d: "近 30 天的阶段变化和近 7 天的新进展，图已做好，按 CC BY 4.0 使用。",
     fl_x: "X 用图", fl_tg: "电报用图", fl_more: "文字、尺寸和署名", fl_new: (a, b, d) => `${d} 阶段 ${a} 到 ${b}`, fl_ev: (t, d) => `${d} ${t}`,
     team_h: "给项目方", team_d: "阶段徽章放到网站或 README 上，自动更新并链回本页。", team_card: "这条链最新的卡片", team_code: "徽章代码：HTML 和 Markdown",
     num_src: (d) => `按 ${d} 的阶段计数；每个阶段的一手出处都在链页上。`, t_native_l: (n) => `${n} 条链从第一个区块起就是抗量子的`,
@@ -4389,7 +4389,7 @@ const ICON_IMG = `<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="t
 /* a small list of chains, as the home table draws them (the same rows) */
 const ledger = (cs) => `<div class="tablebox"><table class="ledger"><thead><tr><th scope="col" class="c-chain">${esc(L("th_chain"))}</th><th scope="col" class="c-stage">${esc(L("th_stage"))}</th><th scope="col" class="c-algo">${esc(L("th_algo"))}</th><th scope="col" class="c-cov">${esc(L("th_cov"))}</th><th scope="col" class="c-latest">${esc(L("th_prog"))}</th><th scope="col" class="c-go"><span class="sr">${esc(L("th_open"))}</span></th></tr></thead><tbody>${cs.map((c) => rowHTML(c)).join("")}</tbody></table></div>`;
 
-/* the news moment (requirement §8): a stage change or new milestone of the last 7 days, with its ready images (drawn at deploy
+/* the news style (requirement §8; 0.7.8 item 13): a stage change of the last 30 days or new progress of the last 7, with its ready images (drawn at deploy
    by scripts/og_cards.py at flash/<lang>/<chain>-<date>-x.png and -tg.png) and the image maker for the text, sizes and a
    name. On /changes/ (every fresh item, with the chain's name) and on the chain's own page */
 const flashImg = (f, z) => `${D.base}flash/${lang}/${f.slug}-${z}.png`;
@@ -4582,13 +4582,13 @@ function mkText(st, url) {
   const P = window.PQCards, m = P.meta(mkJob(st)), zh = lang === "zh", end = (t) => t && !/[。.！？!?]$/.test(t) ? t + (zh ? "。" : ".") : t;
   let more = "";
   if (st.k === "chain") { const c = P.chainOf(st.c[0]); more = L("mk_t_stage")(c.stage, stageName(c.stage)); }
-  else if (st.k === "flash" && m.f) more = m.f.kind === "stage" ? `${L("mk_t_moved")(m.f.from, m.f.to, fmtDate(m.f.date))}${zh ? "" : " "}${end(FACT.hold(m.c, true))}` : end(`${FACT.hold(m.c)}`);
+  else if (st.k === "flash" && m.f) more = m.f.kind === "stage" ? `${L("mk_t_moved")(m.f.from, m.f.to, fmtDate(m.f.date))}${zh ? "" : " "}${end(FACT.hold(m.c, true))}` : `${m.src ? L("mk_t_from")(m.src) + (zh ? "" : " ") : ""}${end(FACT.hold(m.c))}`;
   else if (st.k === "compare") more = L("mk_t_cmp")(m.cs.map((c) => `${name(c)} ${c.stage}`).join(zh ? "、" : ", "));
   else if (st.k === "gov") more = `${m.sub}${zh ? "" : " "}${m.sub2}`;
   else if (st.k === "designer" && m.cs.length) more = L("mk_t_dz")(m.cs.map((c) => (zh ? `${name(c)}（${L("stage_word")} ${c.stage}）` : `${name(c)} (stage ${c.stage})`)).join(zh ? "、" : ", "));
   else if (st.k === "number" && m.n.id.startsWith("expo-")) more = m.n.src;
   const ex = st.k === "number" && m.n.id.startsWith("expo-") ? P.chainOf(m.n.id.slice(5)) : null;
-  const head = st.k === "flash" && m.f ? (m.f.kind === "stage" ? L("mk_t_now")(name(m.c), m.f.to, stageName(m.f.to)) : `${name(m.c)}${zh ? "：" : ": "}${m.line}`)
+  const head = st.k === "flash" && m.f ? (m.f.kind === "stage" ? L("mk_t_now")(name(m.c), m.f.to, stageName(m.f.to)) : `${name(m.c)}${zh ? "，" : ", "}${fmtDate(m.f.date)}${zh ? "：" : ": "}${m.line}`)
     : ex ? L("mk_t_expo")(name(ex), m.n.big.replace(/[。.]$/, "")) : m.line;
   let parts = { head: mkClean(end(head)), more: mkClean(more), hook: mkClean(m.hook), src: L("mk_t_src") };
   /* a hook that asks a question is followed by the link alone: "…your stage? https://…", never "?:" */
@@ -4611,7 +4611,8 @@ function renderMake() {
       <form class="mk-f" id="mk-f">
         <fieldset><legend>${esc(L("mk_kind"))}</legend>${seg("kind", MK.kinds, L("mk_kinds"), st.k)}</fieldset>
         <fieldset id="mk-num-f"><legend>${esc(L("mk_num"))}</legend><select id="mk-num" class="mk-sel">${nums.map((x) => `<option value="${esc(x.id)}"${x.id === st.n ? " selected" : ""}>${esc(`${x.big} · ${x.line}`)}</option>`).join("")}</select></fieldset>
-        <fieldset id="mk-fl-f"><legend>${esc(L("mk_flash"))}</legend>${fl.length ? `<select id="mk-fl" class="mk-sel">${fl.map((f) => `<option value="${esc(f.slug)}"${f.slug === st.e ? " selected" : ""}>${esc(`${(D.chains.find((c) => c.id === f.id) || {}).name ? name(D.chains.find((c) => c.id === f.id)) : f.id} · ${f.kind === "stage" ? L("fl_new")(f.from, f.to, fmtDate(f.date)) : L("fl_ev")(L("types")[f.type] || f.type, fmtDate(f.date))}`)}</option>`).join("")}</select>` : `<p class="note-small">${esc(L("mk_flash_none"))}</p>`}<p class="note-small" id="mk-fl-n" role="status" hidden></p></fieldset>
+        <fieldset id="mk-fl-f"><legend>${esc(L("mk_flash"))}</legend>${fl.length ? `<select id="mk-fl" class="mk-sel">${["stage", "event"].map((g) => { const fs = fl.filter((f) => f.kind === g); return fs.length ? `<optgroup label="${esc(L("mk_fl_g")[g])}">${fs.map((f) => { const c = D.chains.find((x) => x.id === f.id), nm = c ? name(c) : f.id, t = T(f);
+          return `<option value="${esc(f.slug)}"${f.slug === st.e ? " selected" : ""}>${esc(`${nm} · ${f.kind === "stage" ? L("fl_new")(f.from, f.to, fmtDate(f.date)) : `${fmtDate(f.date)} · ${[...t].length > 70 ? [...t].slice(0, 68).join("") + "…" : t}`}`)}</option>`; }).join("")}</optgroup>` : ""; }).join("")}</select>` : `<p class="note-small">${esc(L("mk_flash_none"))}</p>`}<p class="note-small" id="mk-fl-n" role="status" hidden></p></fieldset>
         <fieldset id="mk-dz-f"><legend>${esc(L("mk_dz"))}</legend><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("mk_dz_pick"))}</span><input id="mk-dz" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(L("mk_dz_pick"))}" list="mk-dz-list"></label>
           <datalist id="mk-dz-list" lang="en">${mkDz().map((d) => `<option value="${esc(d[0])}">${esc(d[1])}</option>`).join("")}</datalist><p class="note-small" id="mk-dz-n" role="status"></p></fieldset>
         <fieldset id="mk-g-f"><legend>${esc(L("mk_group"))}</legend>${seg("group", MK.groups, L("mk_groups"), st.g)}</fieldset>
@@ -4634,6 +4635,15 @@ function renderMake() {
   </div>`);
   if (PRE) return;
   const st2 = mkState(); let blob = null, drawing = 0, flFrom = "";
+  /* Back (0.7.8 item 13): each choice is one step in the browser's history, and Back puts the previous choice back in the
+     controls and the image; a name typed is one step however many keys; loading the page only tidies its address, so
+     Back past the first choice leaves /make/ */
+  let step = false, typing = false;
+  const choose = () => { step = true; typing = false; };
+  const mkAddr = () => { const u = location.pathname + "?" + mkQS(st2), push = step; step = false;
+    if (u === location.pathname + location.search) return;
+    if (push) history.pushState(null, "", u); else history.replaceState(history.state, "", u); };
+  window.addEventListener("popstate", () => { Object.assign(st2, mkState(location.search)); $("mk-by").value = st2.by; step = typing = false; flFrom = ""; draw(); });
   const noX = new Set(); /* comparisons whose rows did not fit 16:9 at a readable size: they take the square */
   document.getElementById("mk-f").addEventListener("submit", (e) => e.preventDefault()); /* nothing to send: the choices only redraw */
   document.getElementById("mk-by").value = st2.by; /* the page was written ahead of time without the address's choices */
@@ -4657,7 +4667,7 @@ function renderMake() {
     $("mk-on").innerHTML = st2.c.map((id) => { const c = D.chains.find((x) => x.id === id); return `<button type="button" class="chip-x" data-rm="${id}" aria-label="${esc(L("cmp_rm")(name(c)))}">${esc(name(c))} ×</button>`; }).join("");
     const need = picks && st2.c.length < MK.min[st2.k];
     $("mk-n").textContent = picks ? (need ? L("mk_need")(MK.min[st2.k]) : L("mk_picked")(st2.c.length, MK.max[st2.k]) + (x4 ? ` · ${L(st2.c.length > 3 ? "mk_x3" : "mk_xlong")}` : "")) : "";
-    history.replaceState(null, "", location.pathname + "?" + mkQS(st2));
+    mkAddr();
     return !need && !(st2.k === "flash" && !st2.e);
   };
   const draw = async () => {
@@ -4687,7 +4697,7 @@ function renderMake() {
   };
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-mk]");
-    if (b && !b.disabled) { const k = { kind: "k", scope: "s", size: "z", group: "g" }[b.dataset.mk]; st2[k] = b.dataset.v;
+    if (b && !b.disabled) { const k = { kind: "k", scope: "s", size: "z", group: "g" }[b.dataset.mk]; if (st2[k] === b.dataset.v) return; st2[k] = b.dataset.v; choose();
       /* Stage change keeps the chain already chosen when it has a change to show; else it says why it shows another (12-10 audit) */
       if (k === "k" && st2.k === "flash" && st2.c.length === 1) { const f = mkFlash().find((x) => x.id === st2.c[0]); if (f) st2.e = f.slug; flFrom = f ? "" : st2.c[0]; }
       if (k === "k" && mkPicks(st2.k)) st2.s = "pick";
@@ -4695,20 +4705,21 @@ function renderMake() {
       if (mkPicks(st2.k) && st2.c.length < MK.min[st2.k]) st2.c = [...new Set([...st2.c, ...top20().map((c) => c.id)])].slice(0, st2.k === "chain" ? 1 : 3);
       st2.c = st2.c.slice(0, MK.max[st2.k] || 40); draw(); return; }
     const rm = e.target.closest("#mk-on [data-rm]");
-    if (rm) { st2.c = st2.c.filter((x) => x !== rm.dataset.rm); draw(); return; }
+    if (rm) { st2.c = st2.c.filter((x) => x !== rm.dataset.rm); choose(); draw(); return; }
   });
-  $("mk-num").addEventListener("change", (e) => { st2.n = e.target.value; draw(); });
-  if ($("mk-fl")) $("mk-fl").addEventListener("change", (e) => { st2.e = e.target.value; flFrom = ""; draw(); });
+  $("mk-num").addEventListener("change", (e) => { st2.n = e.target.value; choose(); draw(); });
+  if ($("mk-fl")) $("mk-fl").addEventListener("change", (e) => { st2.e = e.target.value; flFrom = ""; choose(); draw(); });
   /* a designer: the name or any spelling the designers page searches (accents optional, 丁金泰 or Ding); else the one
      person whose name has every word typed */
   $("mk-dz").addEventListener("change", (e) => { const v = nameKey(e.target.value); if (!v) return;
     const ws = v.split(" "), all = mkDz().map((d) => [d, [d[0], ...(d[5] || [])].map(nameKey)]);
     const hit = all.filter(([, ks]) => ks.includes(v)), part = all.filter(([, ks]) => ks.some((k) => ws.every((w) => k.split(" ").some((t) => t.startsWith(w)))));
     const d = (hit.length === 1 ? hit : part.length === 1 ? part : [])[0];
-    if (d) { st2.p = d[0][2]; e.target.value = ""; draw(); } else $("mk-dz-n").textContent = L("mk_dz_none"); });
+    if (d) { st2.p = d[0][2]; e.target.value = ""; choose(); draw(); } else $("mk-dz-n").textContent = L("mk_dz_none"); });
   $("mk-q").addEventListener("change", (e) => { const v = norm(e.target.value); const c = D.chains.find((x) => norm(name(x)) === v || norm(x.name) === v || norm(x.ticker) === v);
-    e.target.value = ""; if (c && !st2.c.includes(c.id)) { st2.c = (st2.k === "chain" ? [c.id] : [...st2.c, c.id]).slice(0, MK.max[st2.k] || 40); draw(); } });
-  let byT = 0; $("mk-by").addEventListener("input", (e) => { clearTimeout(byT); byT = setTimeout(() => { st2.by = e.target.value.replace(/https?:\/\/\S+|[\r\n<>]/g, "").slice(0, 32); draw(); }, 350); });
+    e.target.value = ""; if (c && !st2.c.includes(c.id)) { st2.c = (st2.k === "chain" ? [c.id] : [...st2.c, c.id]).slice(0, MK.max[st2.k] || 40); choose(); draw(); } });
+  let byT = 0; $("mk-by").addEventListener("input", (e) => { clearTimeout(byT); byT = setTimeout(() => { st2.by = e.target.value.replace(/https?:\/\/\S+|[\r\n<>]/g, "").slice(0, 32); if (!typing) { step = typing = true; } draw(); }, 350); });
+  $("mk-by").addEventListener("change", () => { typing = false; }); /* leaving the box ends the step: typing again is a new one */
   $("mk-dl").addEventListener("click", () => { if (!blob) return; const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `post-quantum-${mkJob(st2).kind}-${st2.z}.png`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); made(st2.k, "download"); });
   $("mk-copy").addEventListener("click", (e) => { if (!blob) return; const b = e.currentTarget; navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]).then(() => { b.textContent = L("mk_copied"); setTimeout(() => { b.textContent = L("mk_copy"); }, 1600); made(st2.k, "image"); }).catch(() => { b.textContent = L("mk_copy_no"); setTimeout(() => { b.textContent = L("mk_copy"); }, 4000); }); });
   $("mk-copy-t").addEventListener("click", (e) => { TIP.copy(e.currentTarget, $("mk-text").value, L("copied"), $("mk-text")); made(st2.k, "text"); });
