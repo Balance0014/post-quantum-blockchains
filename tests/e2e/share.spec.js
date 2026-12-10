@@ -8,6 +8,9 @@
 //  - /designers/: the other submissions are grouped by round with the day NIST announced it, newest first.
 //  - No "Updated" pill in the header and no data/method version label in the footer.
 const { test, expect } = require('./helpers');
+// 0.7.5: links shared to X and Telegram carry ?via=x / ?via=tg, so the landing page can count the visit back
+// (requirement §5); the page then removes it from the address bar. Reddit and LinkedIn get the plain canonical URL.
+const via = (u, k) => { const m = { x: 'x', telegram: 'tg' }[k]; if (!m) return u; const [a, h] = u.split('#'); return `${a}${a.includes('?') ? '&' : '?'}via=${m}${h !== undefined ? '#' + h : ''}`; };
 
 const NETS = [['x', 'https://x.com/intent/tweet?'], ['telegram', 'https://t.me/share/url?'], ['reddit', 'https://www.reddit.com/submit?'], ['linkedin', 'https://www.linkedin.com/sharing/share-offsite/?']];
 const MAIN = ['', 'x/', 'attention/', 'milestones/', 'official/', 'designers/', 'changes/', 'chains/bitcoin/'];
@@ -35,7 +38,7 @@ test.describe('Share this page', () => {
       for (const [k, base] of NETS) {
         const href = await pop.locator(`a[data-net="${k}"]`).getAttribute('href');
         expect(href.startsWith(base), `${k} uses its official share address`).toBe(true);
-        expect(new URL(href).searchParams.get('url'), `${k} carries the canonical URL`).toBe(canon);
+        expect(new URL(href).searchParams.get('url'), `${k} carries the canonical URL`).toBe(via(canon, k));
         // a chain page adds the coin's $ code after its name (12-03, boss); every other page sends its title as it is
         const want = p.startsWith('chains/bitcoin') ? og.replace(lang === 'zh' ? '比特币' : 'Bitcoin', lang === 'zh' ? '比特币 $BTC ' : 'Bitcoin $BTC') : og;
         if (k !== 'linkedin') expect(new URL(href).searchParams.get(k === 'reddit' ? 'title' : 'text'), `${k} carries the page title`).toBe(want);
@@ -56,7 +59,7 @@ test.describe('Share this page', () => {
     expect(order.slice(0, 2)).toEqual(['net', 'link']);
     const url = await pop.locator('[data-shu]').getAttribute('data-shu');
     expect(url).toMatch(new RegExp(`/post-quantum-blockchains/(zh/)?#${id}$`));
-    expect(new URL(await pop.locator('a[data-net="x"]').getAttribute('href')).searchParams.get('url')).toBe(url);
+    expect(new URL(await pop.locator('a[data-net="x"]').getAttribute('href')).searchParams.get('url')).toBe(via(url, 'x'));
   });
 });
 
@@ -129,4 +132,25 @@ test.describe('No meta labels in the chrome', () => {
     const t2 = await page.locator('a[data-net="x"]').first().getAttribute('data-t');
     expect(t2).not.toContain('$');
   });
+});
+
+// 专页 12-10: every page in the sitemap has "Share this page", except the pages listed here, each with its reason
+const NO_SHARE = {
+  'make/': 'the image maker: what it makes is shared as the image and its ready text, which carry their own links',
+  'fix/': 'the correction form: a form to fill in, not a page to pass on',
+};
+test('Every page in the sitemap has "Share this page", except the maker and the correction form (专页 12-10)', async ({ page, request, lang, browserName, isMobile }) => {
+  test.skip(browserName !== 'chromium' || isMobile, 'one pass per language: the menu is the same markup on every engine and size, tested there by the other share tests');
+  test.setTimeout(240000);
+  const xml = await (await request.get('sitemap.xml')).text();
+  const paths = [...xml.matchAll(/<loc>[^<]*?\/post-quantum-blockchains\/([^<]*)<\/loc>/g)].map((m) => m[1])
+    .filter((p) => (lang === 'zh') === p.startsWith('zh/') || (lang === 'zh' && p === 'zh/'));
+  expect(paths.length).toBeGreaterThan(100);
+  const missing = [];
+  for (const p of paths) {
+    if (p.replace(/^zh\//, '') in NO_SHARE) continue;
+    await page.goto(p);
+    if (!(await page.locator('.share-b[aria-controls]').count())) missing.push(`${p}: no "Share this page"`);
+  }
+  expect(missing).toEqual([]);
 });

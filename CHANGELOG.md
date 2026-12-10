@@ -2,6 +2,21 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.5 — December 10, 2026
+
+**In short**
+- Every page has its own link preview in English and in Chinese: a one-line finding, a key number, a question the page answers and the page's address. The previews are drawn at each deploy, so X and Telegram show the current data.
+- /make/ draws a share image in six styles: one chain, one number, a stage change, a comparison of two to four chains, the government timeline, and an overview grouped by stage, signature family, use today, or native and upgrading. X gets a 16:9 landscape image, Telegram a square; no text is smaller than 2% of the image's width. Each image prints its source, date and address; a creator's handle can go on it as "made by".
+- The ready text for X and Telegram stays within 240 characters in English and 120 in Chinese (the link not counted), links to the page in the same language, and has no hashtags.
+- A stage change or new milestone of the last 7 days comes with ready images for X and Telegram, on /changes/ and on the chain's page.
+- Every chain page has a section for the project team: the stage badge with its HTML and Markdown code, and a link to the chain's latest card. The badge and the card name the stage only.
+- Each single filter and each pair of the 20 largest chains has a page of its own (/view/…, /compare/<a>-vs-<b>/), kept out of search engines. "Report an error" on a chain page opens the correction form with the chain and the page filled in.
+
+**Details**
+- The government timeline (NIST IR 8547 and the other official plans) is stated as a fact about government systems, never as a deadline for a chain: the comparison table no longer has a deadline row, and the chain image shows it only as a labelled line.
+- Shares are counted with the site's cookieless analytics only: a visit from a link marked ?via=x or ?via=tg, and each image made, counts once as a view of /_/from/x/, /_/from/tg/ or /_/made/.
+- Checks: every link-preview and ready image must exist after the deploy draws it; browser tests check each style's size and smallest text, the ready text's length and punctuation, the ready images and the project-team section.
+
 ## 0.7.4 — December 9, 2026
 
 **In short**

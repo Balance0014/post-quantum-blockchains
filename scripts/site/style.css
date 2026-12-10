@@ -986,6 +986,9 @@ tbody.enter tr{animation:rowin 250ms ease both}
 .holder .hold-list{margin:0;padding-left:1.1em}.holder .hold-list li{margin:.15em 0}
 @media (max-width:640px){.holder dl div{grid-template-columns:minmax(0,1fr);gap:2px}}
 .appeal{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3)}
+/* 0.7.5: "Missing or misplaced?" for this chain, beside "Report an error"; on /fix/, which chain the forms are about */
+.fx-chain{font-weight:600}
+.fx-on{margin:0 0 var(--sp-3);padding:var(--sp-2) var(--sp-3);border-left:3px solid var(--accent);background:var(--surface)}
 /* contact: listing rules and the about card */
 .ct-list{max-width:75ch;color:var(--ink-2);font-size:var(--t-sm)}
 .about{padding:var(--sp-4) var(--sp-5);display:grid;gap:var(--sp-2);max-width:820px}
@@ -1365,8 +1368,12 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
   .kpis .kpi .l{font-size:12.5px;line-height:1.38}
   .kpi.xk .xk-n{display:none} /* "claims only" is in the figure's definition (ⓘ) */
   /* the list: search, sort and a "Filter" button on one line; filters and legend live in the sheet */
-  .toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-2)}
-  .toolbar .search{grid-column:1 / -1}
+  .toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"q acts" "sort f";gap:var(--sp-2)}
+  /* the list's share and image links as two icons beside the search, not a row of their own (CI 12-10: that row put the
+     first coin past two screens); their names stay for screen readers */
+  .toolbar .search{grid-area:q}.toolbar .tb-acts{grid-area:acts;flex-wrap:nowrap}.toolbar #sortdd{grid-area:sort}.toolbar .fopen{grid-area:f}
+  .tb-acts .btn{min-width:44px;min-height:44px;padding:0;justify-content:center}
+  .tb-acts .btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .toolbar .search input{min-height:44px;font-size:16px}
   .fopen{display:inline-flex;min-height:44px}
   .fsheet{position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:86dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:0;background:var(--surface);border-radius:var(--r-xl,18px) var(--r-xl,18px) 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.25);transform:translateY(105%);visibility:hidden;transition:transform 220ms ease,visibility 0s linear 220ms}
@@ -1913,6 +1920,8 @@ main:focus{outline:none}
 @media (max-width:760px){.kpis .kpi:only-child{flex-basis:100%}}
 .answer .facts .chip.ss{white-space:normal;overflow:visible;text-overflow:clip;border-radius:var(--r-md);text-align:left} /* a status that is a phrase wraps instead of being cut */
 .rel{max-width:860px;display:grid;gap:var(--sp-2)}.rel h2{font-size:19px;margin:0}.rel ul{margin:0;padding-left:1.2em;display:grid;gap:6px}.rel p{margin:0}
+/* one stage change per line under its day (a day with three changes ran past one line on a phone) */
+.rel .rel-ch{margin:2px 0 0;padding-left:1.1em;gap:2px;list-style:disc}
 .cr-all{max-width:860px}.cr-all > summary{cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;list-style:none}.cr-all > summary::-webkit-details-marker{display:none}
 .cr-all > summary .chev{width:16px;height:16px;transition:transform var(--ease)}.cr-all[open] > summary .chev{transform:rotate(180deg)}
 /* 12-03 visual review, second part */
@@ -1973,7 +1982,10 @@ main:focus{outline:none}
   .en-nat .en-l .hot-c > b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2}
 }
 /* 12-03 share menu, page share, latest progress */
-.pg-share{display:flex}
+.pg-share{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+/* the table's Share and Make sit together: on a phone they take a row of their own, so the sort menu keeps its width (375 px) */
+.tb-acts{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.share-b,.mk-b,.tb-share{white-space:nowrap}
 .sp-net .sp-n{display:flex;flex-wrap:wrap;gap:6px}
 .sp-net .sp-n .btn{text-decoration:none}
 .rel.hl{border-color:color-mix(in srgb,var(--accent) 55%,transparent);background:var(--accent-soft)}
@@ -2081,3 +2093,69 @@ ul.src li:has(.arc-c){display:flex;flex-wrap:wrap;align-items:baseline;column-ga
    the table; on phones the label is hidden, so the ring around the disc goes too (12-09: the circles read too big) */
 .hot-c .badge b{min-width:18px;height:18px;font-size:11px}
 @media (max-width:600px){.hot-c .badge{min-height:0;padding:0;background:none}.hot-c .badge b{background:var(--sc)}}
+
+/* ---------- sharing (0.7.5): the image maker, view and compare pages, corrections ---------- */
+.mk-b svg,.tb-share svg{flex:none}
+.vw-d{color:var(--ink-2);max-width:68ch;margin:var(--sp-2) 0 0}
+.vw-none{color:var(--ink-3);padding:var(--sp-5) 0}
+.mk-wrap{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:var(--sp-6);align-items:start;margin-top:var(--sp-5)}
+.mk-f{display:flex;flex-direction:column;gap:var(--sp-5)}
+.mk-f fieldset{border:0;padding:0;margin:0;min-width:0}
+.mk-f legend,.mk-by>span,.mk-t>span{display:block;font-size:var(--t-xs);letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--ink-3);margin-bottom:var(--sp-2);padding:0}
+.mk-seg{display:flex;flex-wrap:wrap;gap:var(--sp-1);padding:3px;border-radius:10px;background:var(--sunk);border:1px solid var(--line)}
+.mk-seg button{font:inherit;font-size:var(--t-sm);border:0;background:none;color:var(--ink-2);padding:8px var(--sp-3);border-radius:7px;cursor:pointer;flex:1 1 auto;min-height:40px;transition:background var(--ease),color var(--ease)}
+.mk-seg button:hover{color:var(--ink)}
+.mk-seg button[aria-checked="true"]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:var(--sh-1)}
+.mk-seg button:disabled{opacity:.4;cursor:not-allowed}
+.mk-seg button:focus-visible,.chip-x:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.mk-pick{margin-top:var(--sp-3)}
+.mk-pick .search,.cmp-pick .search{display:block}
+.mk-by{display:flex;flex-direction:column}
+.mk-by input,.mk-t textarea{font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--ink);width:100%}
+.mk-t textarea{font-size:var(--t-sm);line-height:1.55;resize:vertical}
+.mk-out{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.mk-cv{position:relative;background:var(--sunk);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-3);display:flex;justify-content:center}
+.mk-cv canvas{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;border-radius:var(--r-sm);box-shadow:var(--sh-2)}
+.mk-wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;color:var(--ink-3);font-size:var(--t-sm)}
+.mk-wait[hidden]{display:none}
+.mk-act .btn,.mk-out .row-btns .btn{min-height:40px}
+.mk-t{display:flex;flex-direction:column;margin-top:var(--sp-2)}
+.cmp-on{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-2)}
+.chip-x{font:inherit;font-size:var(--t-sm);padding:5px 12px;min-height:34px;border-radius:var(--r-full);border:1px solid var(--line-2);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip-x:hover{border-color:var(--bad);color:var(--bad)}
+.cmp-pick{display:flex;flex-direction:column;gap:var(--sp-2);margin:var(--sp-5) 0 var(--sp-4);max-width:520px}
+table.cmp{width:100%;border-collapse:collapse;font-size:var(--t-sm);line-height:1.5}
+table.cmp th,table.cmp td{text-align:left;vertical-align:top;padding:var(--sp-3);border-bottom:1px solid var(--line)}
+table.cmp thead th{font-size:var(--t-md);white-space:nowrap}
+table.cmp thead th a{display:inline-flex;gap:8px;align-items:center;color:var(--ink);text-decoration:none}
+table.cmp tbody th{width:10rem;font-size:var(--t-xs);letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--ink-3)}
+.cmp-s{display:block;margin-top:4px;font-size:var(--t-xs);color:var(--ink-3)}
+.cmp-use.uy{color:var(--ok)}.cmp-use.um{color:var(--warn)}.cmp-use.un{color:var(--bad)}
+.fx-two{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4);margin-top:var(--sp-5)}
+.fx-two .card{padding:var(--sp-5);display:flex;flex-direction:column;gap:var(--sp-3);align-items:flex-start}
+.fx-two .card h2{margin:0;font-size:var(--t-lg)}.fx-two .card p{margin:0;color:var(--ink-2)}
+.card-src{font-size:var(--t-xs);color:var(--ink-3);margin:var(--sp-2) 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:2px var(--sp-4)}
+@media (max-width:860px){
+  .mk-wrap{grid-template-columns:1fr;gap:var(--sp-5)}
+  .mk-out{order:-1} /* phones: the image first, the choices under it */
+  .mk-cv canvas{max-height:60vh}
+  .fx-two{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  /* the comparison as one card per row: each value names its chain */
+  table.cmp thead{display:none}
+  table.cmp tr{display:block;border-bottom:1px solid var(--line);padding:var(--sp-2) 0}
+  table.cmp tbody th{display:block;width:auto;padding:var(--sp-2) 0 0;border:0}
+  table.cmp td{display:block;padding:var(--sp-1) 0;border:0}
+  table.cmp td::before{content:attr(data-l);display:block;font-weight:600;color:var(--ink);font-size:var(--t-xs)}
+}
+/* 0.7.5 news moment and project team (requirement §8) */
+.card.flash{margin:16px 0;padding:16px 18px}
+.card.flash h2{font-size:17px;margin:0 0 4px}
+.fl-t{width:100%;margin:10px 0 0;border-collapse:collapse}
+.fl-t tr{display:block;border-top:1px solid var(--line);padding:10px 0 0;margin-bottom:10px}
+.fl-t th{display:block;text-align:left;font-weight:500;margin:0 0 6px}
+.fl-t td.row-btns{display:flex;flex-wrap:wrap;gap:8px;padding:0}
+.team-c .emb-prev{margin-bottom:10px}
+.team-c .snips{display:grid;gap:10px}
+.mk-sel{width:100%;max-width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;border-color:var(--line-2)}
