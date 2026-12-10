@@ -288,7 +288,8 @@ test.describe('Home', () => {
   // post-quantum signatures on mainnet; one tap on that row lists them in place (the page stays put, the address too)
   test('Stage chart (T1): the title gives the answer; a row opens its chains in place and closes again', async ({ page, phone, lang }) => {
     const want = await page.evaluate(() => { const t = window.PQ.chains.filter((c) => c.rank != null && c.category === 'needs_upgrade'); return { k: t.filter((c) => c.stage >= 4).length, n: t.length, ids: t.filter((c) => c.stage === 4).map((c) => c.id) }; });
-    const title = (await page.locator('#fig-stages-h').textContent()).trim();
+    /* the Chinese page keeps a number and its measure word together with a no-break space */
+    const title = (await page.locator('#fig-stages-h').textContent()).replace(/\s+/g, ' ').trim();
     expect(title).toBe(lang === 'zh' ? `${want.n} 条主流链里，${want.k} 条已能在主网用抗量子签名` : `${want.k} of ${want.n} major chains can already use post-quantum signatures on mainnet`);
     await unfold(page, phone, '#fig-stages');
     // each stage once: a badge, a bar and its count; no legend and no second list repeating them
@@ -1037,4 +1038,41 @@ test('Home "6" then Back (§5.2): the table matches the address again', async ({
   await expect.poll(() => new URL(page.url()).hash).toBe('');
   await expect.poll(async () => +(await page.locator('#count').textContent()).match(/\d+/)[0]).toBe(all);
   await expect(page.locator('.fbtn[aria-pressed="true"]:not([data-v=""])')).toHaveCount(0);
+});
+
+// 0.7.8 §五.3 (专页 12-10): a link to a #section of the same page is one step; Back returns to where it was tapped (WebKit
+// used to stay at the section) and closes what the link opened (the rule's fold, the Share menu's embed section)
+test('In-page links then Back (§5.3): back to the place, and what they opened closes', async ({ page, u }) => {
+  const y = () => page.evaluate(() => scrollY);
+  // the about page's contents: a section further down
+  await page.goto(u('about/'));
+  const toc = page.locator('a[href="#review"]').first();
+  await toc.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(400);
+  const y0 = await y();
+  await toc.click();
+  await expect.poll(() => new URL(page.url()).hash).toBe('#review');
+  await expect.poll(y).not.toBe(y0);
+  await page.goBack();
+  await expect.poll(() => new URL(page.url()).hash).toBe('');
+  await expect.poll(async () => Math.abs((await y()) - y0), 'Back returns to where the link was tapped').toBeLessThan(80);
+  // the method page's "see rule 3" opens the rules' fold; Back closes it
+  await page.goto(u('method/'));
+  const r3 = page.locator('a[href="#rule-3"]').first();
+  await r3.scrollIntoViewIfNeeded();
+  const open0 = await page.locator('#rule-3').evaluate((li) => !!li.closest('details') && li.closest('details').open);
+  await r3.click();
+  await expect.poll(() => new URL(page.url()).hash).toBe('#rule-3');
+  await expect(page.locator('#rule-3')).toBeVisible();
+  await page.goBack();
+  await expect.poll(() => page.locator('#rule-3').evaluate((li) => !!li.closest('details') && li.closest('details').open)).toBe(open0);
+  // a chain page's "badge code" opens the Share menu's embed section; Back closes it
+  await page.goto(u('chains/bitcoin/'));
+  const tm = page.locator('a.tm-code').first();
+  await tm.scrollIntoViewIfNeeded();
+  await tm.click();
+  await expect.poll(() => page.locator('#d-embed').evaluate((d) => d.open)).toBe(true);
+  await page.goBack();
+  await expect.poll(() => new URL(page.url()).hash).toBe('');
+  await expect.poll(() => page.locator('#d-embed').evaluate((d) => d.open)).toBe(false);
 });

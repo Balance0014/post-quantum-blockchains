@@ -1691,6 +1691,16 @@ function shareMenu(o) {
   ].join("");
   return `<div class="share"><button type="button" class="share-b" aria-expanded="false" aria-controls="${pop}">${ICON_SHARE}<span>${esc(o.label || L("share"))}</span></button><div class="share-pop" id="${pop}" role="group" aria-label="${esc(L("share"))}" hidden>${rows}</div></div>`;
 }
+/* 0.7.8 §五.3 (专页 12-10): what a #link opened (a fold, the Share menu's embed section) closes again when the address
+   leaves that #section, so Back undoes the opening as well as the jump */
+const HOPEN = [];
+const hashOpened = (el, close) => { if (!HOPEN.some((h) => h.el === el)) HOPEN.push({ el, close }); };
+/* the browser opens a closed fold around a link's #target by itself (Chromium): the folds closed at the tap are noted then */
+if (!PRE) document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || a.hash.length < 2) return;
+  const t = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  for (let d = t && t.closest("details:not([open])"); d; d = d.parentElement && d.parentElement.closest("details:not([open])")) { const x = d; hashOpened(x, () => { x.open = false; }); } }, true);
+if (!PRE) addEventListener("hashchange", () => { const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  for (let i = HOPEN.length - 1; i >= 0; i--) if (!t || !HOPEN[i].el.contains(t)) { const h = HOPEN.splice(i, 1)[0]; h.close(); } });
 function shareClose(focus) {
   document.querySelectorAll(".share-b[aria-expanded='true']").forEach((b) => { b.setAttribute("aria-expanded", "false"); document.getElementById(b.getAttribute("aria-controls")).hidden = true; if (focus) b.focus(); });
 }
@@ -1727,7 +1737,7 @@ function initShare() {
   /* a control cut short with an ellipsis (one line only, rule 12-03) shows its full words on hover */
   document.addEventListener("pointerover", (e) => { const c = e.target.closest && e.target.closest(".chip,.btn,.ttag,.nptag,.att-n"); if (c && !c.title && c.scrollWidth > c.clientWidth + 1) c.title = c.textContent.trim(); });
   /* a link to #d-embed opens the menu and its embed section */
-  const emb = () => { const d = location.hash === "#d-embed" && document.getElementById("d-embed"); if (d) { const sh = d.closest(".share"); shareOpen(sh.querySelector(".share-b")); d.open = true; sh.scrollIntoView({ block: "center" }); } };
+  const emb = () => { const d = location.hash === "#d-embed" && document.getElementById("d-embed"); if (d) { const sh = d.closest(".share"); shareOpen(sh.querySelector(".share-b")); d.open = true; sh.scrollIntoView({ block: "center" }); hashOpened(d, () => { d.open = false; shareClose(); }); } };
   emb(); addEventListener("hashchange", emb);
 }
 const MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -3020,7 +3030,7 @@ function renderChanges() {
     if (!PRE) {
       initFeedCopy(); initFlash();
       /* a chain page's "Corrected" link points to its group: open the fold so the rows show */
-      const openTo = () => { const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); const d = t && t.closest("details"); if (d && !d.open) { d.open = true; t.scrollIntoView(); } };
+      const openTo = () => { const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); const d = t && t.closest("details"); if (d && !d.open) { d.open = true; t.scrollIntoView(); hashOpened(d, () => { d.open = false; }); } };
       openTo(); window.addEventListener("hashchange", openTo);
     }
     return;
@@ -3402,7 +3412,7 @@ function renderMethod() {
   put("app", () => `<div class="page">${howHTML()}${ec ? `<p class="note-small ec-link"><a href="${href("edge-cases/")}">${esc(ec.nav)}${CO()}${esc(L("ec_more"))} →</a></p>` : ""}${gl}
     <div class="fixrow">${submitBox()}<section class="card fix"><p>${esc(L("foot_fix"))}</p><a class="btn" href="${URL_FIX}" target="_blank" rel="noopener">${esc(L("foot_btn_fix"))} ↗</a></section></div></div>`);
   if (PRE) return;
-  const openTo = () => { const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); const d = t && t.closest("details.m-more"); if (d && !d.open) { d.open = true; t.scrollIntoView(); } };
+  const openTo = () => { const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); const d = t && t.closest("details.m-more"); if (d && !d.open) { d.open = true; t.scrollIntoView(); hashOpened(d, () => { d.open = false; }); } };
   openTo(); addEventListener("hashchange", openTo);
 }
 
@@ -4248,9 +4258,12 @@ const PLACE = (() => {
   else if (h && h.to === location.pathname && Date.now() - h.at < 60000 && (!nav || nav.type === "navigate")) P.pending = Object.assign(h.rec, { x: 1 });
   else if (nav && (nav.type === "back_forward" || nav.type === "reload")) P.pending = (get(KEY) || {})[here()] || null;
   /* saved as the reader scrolls (a pause of 0.2 s), when they follow a link and when the page is left */
-  let last = here(), st = 0;
-  window.addEventListener("scroll", () => { const k = here(); clearTimeout(st); st = setTimeout(() => { if (here() === k) save(k); }, 200); }, { passive: true });
-  document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("a[href]")) { clearTimeout(st); save(here()); } }, true);
+  let last = here(), st = 0, left = null, leftT = 0;
+  /* 0.7.8 §五.3 (专页 12-10): WebKit also fires popstate when a #section link is followed, after it has jumped, so the jump
+     was saved as the place of the address being left and Back "put back" the section. The place saved at the click stays */
+  window.addEventListener("scroll", () => { const k = here(); clearTimeout(st); st = setTimeout(() => { if (here() === k && k !== left) save(k); }, 200); }, { passive: true });
+  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[href]"); if (a) { clearTimeout(st); save(here());
+    if (a.hash && a.pathname === location.pathname) { left = here(); clearTimeout(leftT); leftT = setTimeout(() => { left = null; }, 1500); } } }, true);
   window.addEventListener("pagehide", () => { clearTimeout(st); save(here()); });
   /* the language switch: the other page reads the anchors once it has been drawn */
   P.handOver = (to) => set(LKEY, { to, at: Date.now(), rec: now() });
@@ -4258,9 +4271,11 @@ const PLACE = (() => {
   P.push = (u) => { clearTimeout(st); save(here()); history.pushState(null, "", u); last = here(); };
   /* Back or Forward inside the page (between #… addresses): the browser no longer scrolls, so the saved place is put back;
      the place being left is saved first (the browser has not moved yet) */
-  window.addEventListener("hashchange", () => { last = here(); });
+  window.addEventListener("hashchange", () => { last = here(); left = null; });
   window.addEventListener("popstate", () => {
-    if (last !== here()) { clearTimeout(st); const k = here(); save(last); last = k; }
+    const jump = left !== null && last === left; /* WebKit's popstate for a #section link just followed: the browser has jumped */
+    if (last !== here()) { clearTimeout(st); const k = here(); if (!jump) save(last); last = k; left = null; }
+    if (jump) return;
     const rec = (get(KEY) || {})[here()];
     if (rec) P.restore(rec);
   });
