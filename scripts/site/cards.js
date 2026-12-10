@@ -889,13 +889,23 @@
     await Promise.all([fonts(), ...[...ids].map(chainOf).filter((c) => c && iconSrc(c)).map((c) => img(iconSrc(c)))]);
     SZ = SIZES[job.size] ? job.size : "og";
     const [W2, H] = SIZES[SZ];
-    FLOOR = SZ === "og" ? 0 : Math.round(W2 * 22 / 1080); MIN = Infinity; CUTS = []; HEADY = 0; FOOTY = 1e9; ROLE = {}; SHOWN = new Set();
     const cv = canvas || document.createElement("canvas");
-    cv.width = W2; cv.height = H;
-    const x = cv.getContext("2d");
-    x.textBaseline = "alphabetic"; x.textAlign = "left";
-    await KINDS[job.kind](x, W2, H, job);
-    api.minFont = MIN; api.cuts = CUTS; api.band = settle(x, W2, H); api.rows = job.kind === "compare" ? ROWS : 0; api.roles = ROLE; api.shown = [...SHOWN];
+    /* the web fonts come in slices by character range (Noto Sans SC in about a hundred), and a slice loads only when a
+       character from it is first drawn: until then the canvas draws that character in a fallback font (12-10: 14 of 788
+       link-preview cards came out different between two identical builds, a rarer character such as 椭 in another font).
+       So when drawing started a font load, wait for it and draw again: the same card is then the same pixels every time */
+    const loaded = () => [...document.fonts].filter((f) => f.status === "loaded").length;
+    for (let pass = 0; pass < 3; pass++) {
+      const had = loaded();
+      FLOOR = SZ === "og" ? 0 : Math.round(W2 * 22 / 1080); MIN = Infinity; CUTS = []; HEADY = 0; FOOTY = 1e9; ROLE = {}; SHOWN = new Set();
+      cv.width = W2; cv.height = H;
+      const x = cv.getContext("2d");
+      x.textBaseline = "alphabetic"; x.textAlign = "left";
+      await KINDS[job.kind](x, W2, H, job);
+      await document.fonts.ready;
+      if (loaded() === had || pass === 2) { api.band = settle(x, W2, H); break; }
+    }
+    api.minFont = MIN; api.cuts = CUTS; api.rows = job.kind === "compare" ? ROWS : 0; api.roles = ROLE; api.shown = [...SHOWN];
     return cv;
   }
   const api = window.PQCards = { minFont: 0, cuts: [], band: 0, wrapAt: (text, maxW, px = 22) => { const c = document.createElement("canvas").getContext("2d"); c.font = `500 ${px}px ${SANS}`; return wrap(c, text, maxW); }, draw, meta, SIZES, scopeIds, titleFor, top20, chainOf, lead, scheme, exposed, nextStep, deadline, canUse, hookOf, upRecent, w,

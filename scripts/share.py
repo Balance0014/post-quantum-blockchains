@@ -6,7 +6,7 @@
 - page_card(...): the link-preview card of a page that is not a chain, a filtered view or a comparison: one conclusion, one key
   number and a hook, computed from the data the page shows. Only counts and stages: no scores, no advice, nothing we did not
   publish (the "only carry, never author" rule).
-- og_rel(rel): where a page's preview card sits under og/<fingerprint>/<lang>/.
+- og_rel(rel): where a page's preview card sits under og/<lang>/.
 
 Neutral by rule (专页 12-09): our 0-5 stages and their names only.
 """
