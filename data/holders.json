@@ -1497,5 +1497,19 @@
    "en": "Opting in means setting up an account with an ML-DSA-65 key and moving coins to it; coins under secp256k1 accounts stay exposed until moved.",
    "zh": "选用方式是建一个用 ML-DSA-65 密钥的账户并把币转过去；secp256k1 账户里的币在转移前仍暴露。"
   }
+ },
+ "zetaphy": {
+  "today": {
+   "en": "Post-quantum signing is opt-in on mainnet: an account can use an ML-DSA-44 key or be quantum-locked to one, while secp256k1 stays the default.",
+   "zh": "主网上抗量子签名需自行选择开启：账户可以用 ML-DSA-44 密钥，或加量子锁交给 ML-DSA-44 密钥控制；默认仍是 secp256k1。"
+  },
+  "signal": {
+   "en": "Watch for more validators than the project's one, an external audit and any change to the default key type.",
+   "zh": "关注验证者是否多于项目方自己的 1 个、外部审计，以及默认密钥类型是否变化。"
+  },
+  "action": {
+   "en": "Opting in means moving coins to an ML-DSA-44 account or quantum-locking the account; coins under unlocked secp256k1 accounts stay exposed.",
+   "zh": "选用方式是把币转到 ML-DSA-44 账户，或给账户加量子锁；没加锁的 secp256k1 账户里的币仍暴露。"
+  }
  }
 }

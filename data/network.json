@@ -1209,10 +1209,18 @@
   "polkadot": {
    "threshold_min": 10,
    "block": {
-    "ok": false,
-    "queried_at_utc": "2026-12-09T18:27:57Z",
-    "source": "https://polkadot-public-sidecar.parity-chains.parity.io",
-    "error": "URLError: <urlopen error [Errno -2] Name or service not known>"
+    "ok": true,
+    "height": 34241986,
+    "time_utc": "2026-12-10T03:36:04Z",
+    "queried_at_utc": "2026-12-10T03:38:06Z",
+    "age_minutes": 2.0,
+    "source": "https://rpc.polkadot.io",
+    "reads": 2,
+    "heights_seen": [
+     34241965,
+     34241986
+    ],
+    "height_only": true
    },
    "code": {
     "repo": "paritytech/polkadot-sdk",
@@ -1220,9 +1228,9 @@
     "release_date": "2026-11-26",
     "prerelease": false,
     "branch": "master",
-    "commits_90d": 389,
+    "commits_90d": 385,
     "bot_commits_90d": 9,
-    "queried_at_utc": "2026-12-09T18:28:37Z",
+    "queried_at_utc": "2026-12-10T03:38:20Z",
     "last_commit": "2026-12-09"
    },
    "code_also": [
@@ -1234,19 +1242,19 @@
      "branch": "main",
      "commits_90d": 49,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-09T18:28:39Z",
-     "last_commit": "2026-12-08"
+     "queried_at_utc": "2026-12-10T03:38:28Z",
+     "last_commit": "2026-12-09"
     },
     {
      "repo": "polkadot-fellows/RFCs",
      "branch": "main",
      "commits_90d": 2,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-09T18:28:51Z",
+     "queried_at_utc": "2026-12-10T03:38:45Z",
      "last_commit": "2026-11-18"
     }
    ],
-   "status": "unknown"
+   "status": "ok"
   },
   "cosmos": {
    "threshold_min": 10,
@@ -3499,6 +3507,34 @@
     "bot_commits_90d": 4,
     "queried_at_utc": "2026-12-09T18:46:52Z",
     "last_commit": "2026-12-01"
+   },
+   "status": "ok"
+  },
+  "zetaphy": {
+   "threshold_min": 10,
+   "block": {
+    "ok": true,
+    "height": 455696,
+    "time_utc": "2026-12-10T02:49:16Z",
+    "queried_at_utc": "2026-12-10T02:49:21Z",
+    "age_minutes": 0.1,
+    "source": "https://129-221-199-191.sslip.io/rest",
+    "reads": 3,
+    "heights_seen": [
+     455695,
+     455696
+    ]
+   },
+   "code": {
+    "repo": "pospos191-alt/zetaphy",
+    "release": "zetaphyd-d9844796c709",
+    "release_date": "2026-11-14",
+    "prerelease": false,
+    "branch": "main",
+    "commits_90d": 356,
+    "bot_commits_90d": 7,
+    "queried_at_utc": "2026-12-10T02:49:38Z",
+    "last_commit": "2026-12-09"
    },
    "status": "ok"
   }
