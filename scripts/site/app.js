@@ -255,7 +255,7 @@ const UI = {
     of_list_h: "Every document", of_next_h: "Coming next", of_next_note: "Milestones the agencies have announced themselves, with the source. Where no date is announced, we say so and do not guess one.",
     of_quote: "In the document's words", of_sched: "CNSA 2.0, year by year (from the advisory)", of_sched_cols: ["Systems", "As stated"],
     of_open: "Read the original", of_dl: "Download the timeline (JSON)",
-    of_hero: "NIST's final transition plan (IR 8547, October 2026): NIST will deprecate quantum-vulnerable signatures such as ECDSA, the kind Bitcoin and Ethereum use, after 2030 and disallow them under its standards and guidelines after 2035.",
+    of_hero: "NIST's final transition plan (IR 8547, October 2026): quantum-vulnerable signatures such as ECDSA, used by Bitcoin and Ethereum, are deprecated after 2030 and disallowed in NIST standards after 2035.",
     of_hero_src: (d) => `Source: NIST IR 8547, final version, ${d}`,
     of_lad_h: "Deadlines by country",
     of_kind: { start: "Start migrating", deprecated: "Deprecated", complete: "Transition complete by", disallow: "Disallowed" }, of_this_year: "this year",
@@ -314,10 +314,11 @@ const UI = {
     mk_kind: "Style", mk_kinds: { chain: "One chain", number: "Big number", flash: "Stage change", compare: "Compare 2–4", gov: "Government timeline", overview: "Overview" },
     mk_group: "Group by", mk_groups: { stage: "Stage", fam: "Signature family", use: "Usable today", cat: "Native or upgrading" },
     mk_num: "Number", mk_flash: "Which change", mk_flash_none: "No stage change in the last 90 days and no new milestone in the last 7.",
+    mk_fl_other: (nm) => `${nm} has no stage change in the last 90 days and no new milestone in the last 7, so this shows the newest change on the site.`,
     mk_scope: "Chains", mk_scopes: { top20: "20 largest by market cap", native: "Post-quantum native", pick: "Pick your own" },
     mk_size: "Size", mk_sizes: { x: "X · landscape 16:9", tg: "Telegram · square" },
     mk_pick: "Add a chain", mk_picked: (n, m) => `${n} picked, up to ${m}`, mk_x3: "16:9 holds up to 3 chains, so 4 use the square", mk_xlong: "these chains need more room than 16:9 gives, so they use the square", mk_need: (n) => `Pick at least ${n} chain${n === 1 ? "" : "s"}`,
-    mk_by: "Your name or @handle (optional)", mk_wait: "Drawing…", mk_dl: "Download PNG", mk_copy: "Copy image", mk_share: "Share image…", mk_copied: "Image copied",
+    mk_by: "Your name or @handle (optional)", mk_wait: "Drawing…", mk_dl: "Download PNG", mk_copy: "Copy image", mk_share: "Share image…", mk_copied: "Image copied", mk_copy_no: "This browser would not copy it: use Download",
     mk_text: "Text to post with it", mk_copy_t: "Copy text", mk_post_x: "Post on X", mk_post_tg: "Send on Telegram", mk_link: "The link opens",
     mk_note: "Images and text are free to reuse under CC BY 4.0; the credit is printed on them.",
     mk_t_stage: (s, sn) => `Stage ${s} of 0 to 5: ${sn}.`, mk_t_moved: (a, b, d) => `Moved from stage ${a} to stage ${b} on ${d}.`,
@@ -652,10 +653,11 @@ const UI = {
     mk_kind: "样式", mk_kinds: { chain: "单条链", number: "大数字", flash: "阶段变化快讯", compare: "对比 2–4 条", gov: "政府时间表", overview: "总览" },
     mk_group: "分组", mk_groups: { stage: "阶段", fam: "签名家族", use: "今天能不能用", cat: "原生还是升级中" },
     mk_num: "数字", mk_flash: "哪一次变化", mk_flash_none: "近 90 天没有阶段变化，近 7 天没有新进展。",
+    mk_fl_other: (nm) => `${nm}${/[\x00-\x7f]$/.test(nm) ? " " : ""}近 90 天没有阶段变化，近 7 天也没有新进展，所以这里显示全站最新的一次变化。`,
     mk_scope: "选哪些链", mk_scopes: { top20: "市值最大的 20 条", native: "原生抗量子链", pick: "自己挑" },
     mk_size: "尺寸", mk_sizes: { x: "X · 横版 16:9", tg: "电报 · 方版" },
     mk_pick: "加一条链", mk_picked: (n, m) => `已选 ${n} 条，最多 ${m} 条`, mk_x3: "16:9 最多放 3 条链，4 条用方版", mk_xlong: "这几条链 16:9 放不下，用方版", mk_need: (n) => `至少选 ${n} 条`,
-    mk_by: "你的名字或 @账号（选填）", mk_wait: "正在画图…", mk_dl: "下载 PNG", mk_copy: "复制图片", mk_share: "分享图片…", mk_copied: "图片已复制",
+    mk_by: "你的名字或 @账号（选填）", mk_wait: "正在画图…", mk_dl: "下载 PNG", mk_copy: "复制图片", mk_share: "分享图片…", mk_copied: "图片已复制", mk_copy_no: "这个浏览器复制不了，请用下载",
     mk_text: "配图文字", mk_copy_t: "复制文字", mk_post_x: "发到 X", mk_post_tg: "发到电报", mk_link: "链接打开的是",
     mk_note: "图和文字按 CC BY 4.0 免费使用，署名已印在图上。",
     mk_t_stage: (s, sn) => `阶段 ${s}（共 0–5）：${sn}。`, mk_t_moved: (a, b, d) => `${d} 从阶段 ${a} 升到阶段 ${b}。`,
@@ -4545,7 +4547,7 @@ function renderMake() {
       <form class="mk-f" id="mk-f">
         <fieldset><legend>${esc(L("mk_kind"))}</legend>${seg("kind", MK.kinds, L("mk_kinds"), st.k)}</fieldset>
         <fieldset id="mk-num-f"><legend>${esc(L("mk_num"))}</legend><select id="mk-num" class="mk-sel">${nums.map((x) => `<option value="${esc(x.id)}"${x.id === st.n ? " selected" : ""}>${esc(`${x.big} · ${x.line}`)}</option>`).join("")}</select></fieldset>
-        <fieldset id="mk-fl-f"><legend>${esc(L("mk_flash"))}</legend>${fl.length ? `<select id="mk-fl" class="mk-sel">${fl.map((f) => `<option value="${esc(f.slug)}"${f.slug === st.e ? " selected" : ""}>${esc(`${(D.chains.find((c) => c.id === f.id) || {}).name ? name(D.chains.find((c) => c.id === f.id)) : f.id} · ${f.kind === "stage" ? L("fl_new")(f.from, f.to, fmtDate(f.date)) : L("fl_ev")(L("types")[f.type] || f.type, fmtDate(f.date))}`)}</option>`).join("")}</select>` : `<p class="note-small">${esc(L("mk_flash_none"))}</p>`}</fieldset>
+        <fieldset id="mk-fl-f"><legend>${esc(L("mk_flash"))}</legend>${fl.length ? `<select id="mk-fl" class="mk-sel">${fl.map((f) => `<option value="${esc(f.slug)}"${f.slug === st.e ? " selected" : ""}>${esc(`${(D.chains.find((c) => c.id === f.id) || {}).name ? name(D.chains.find((c) => c.id === f.id)) : f.id} · ${f.kind === "stage" ? L("fl_new")(f.from, f.to, fmtDate(f.date)) : L("fl_ev")(L("types")[f.type] || f.type, fmtDate(f.date))}`)}</option>`).join("")}</select>` : `<p class="note-small">${esc(L("mk_flash_none"))}</p>`}<p class="note-small" id="mk-fl-n" role="status" hidden></p></fieldset>
         <fieldset id="mk-g-f"><legend>${esc(L("mk_group"))}</legend>${seg("group", MK.groups, L("mk_groups"), st.g)}</fieldset>
         <fieldset id="mk-scope"><legend>${esc(L("mk_scope"))}</legend><div id="mk-scope-seg">${seg("scope", MK.scopes, L("mk_scopes"), st.s)}</div>
           <div class="mk-pick" id="mk-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("mk_pick"))}</span><input id="mk-q" type="search" autocomplete="off" placeholder="${esc(L("mk_pick"))}" list="mk-list"></label>
@@ -4565,7 +4567,7 @@ function renderMake() {
     </div>
   </div>`);
   if (PRE) return;
-  const st2 = mkState(); let blob = null, drawing = 0;
+  const st2 = mkState(); let blob = null, drawing = 0, flFrom = "";
   const noX = new Set(); /* comparisons whose rows did not fit 16:9 at a readable size: they take the square */
   document.getElementById("mk-f").addEventListener("submit", (e) => e.preventDefault()); /* nothing to send: the choices only redraw */
   document.getElementById("mk-by").value = st2.by; /* the page was written ahead of time without the address's choices */
@@ -4580,6 +4582,8 @@ function renderMake() {
     const picks = mkPicks(st2.k) || (st2.k === "overview" && st2.s === "pick");
     $("mk-scope").hidden = !(mkPicks(st2.k) || st2.k === "overview"); $("mk-scope-seg").hidden = st2.k !== "overview";
     $("mk-g-f").hidden = st2.k !== "overview"; $("mk-num-f").hidden = st2.k !== "number"; $("mk-fl-f").hidden = st2.k !== "flash";
+    const flC = st2.k === "flash" && flFrom && mkFlash().length ? D.chains.find((x) => x.id === flFrom) : null;
+    $("mk-fl-n").hidden = !flC; $("mk-fl-n").textContent = flC ? L("mk_fl_other")(name(flC)) : "";
     if ($("mk-num")) $("mk-num").value = st2.n; if ($("mk-fl")) $("mk-fl").value = st2.e;
     $("mk-pick").hidden = !picks;
     $("mk-on").innerHTML = st2.c.map((id) => { const c = D.chains.find((x) => x.id === id); return `<button type="button" class="chip-x" data-rm="${id}" aria-label="${esc(L("cmp_rm")(name(c)))}">${esc(name(c))} ×</button>`; }).join("");
@@ -4616,6 +4620,8 @@ function renderMake() {
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-mk]");
     if (b && !b.disabled) { const k = { kind: "k", scope: "s", size: "z", group: "g" }[b.dataset.mk]; st2[k] = b.dataset.v;
+      /* Stage change keeps the chain already chosen when it has a change to show; else it says why it shows another (12-10 audit) */
+      if (k === "k" && st2.k === "flash" && st2.c.length === 1) { const f = mkFlash().find((x) => x.id === st2.c[0]); if (f) st2.e = f.slug; flFrom = f ? "" : st2.c[0]; }
       if (k === "k" && mkPicks(st2.k)) st2.s = "pick";
       if (k === "k" && st2.k === "overview" && !st2.c.length) st2.s = "top20";
       if (mkPicks(st2.k) && st2.c.length < MK.min[st2.k]) st2.c = [...new Set([...st2.c, ...top20().map((c) => c.id)])].slice(0, st2.k === "chain" ? 1 : 3);
@@ -4624,12 +4630,12 @@ function renderMake() {
     if (rm) { st2.c = st2.c.filter((x) => x !== rm.dataset.rm); draw(); return; }
   });
   $("mk-num").addEventListener("change", (e) => { st2.n = e.target.value; draw(); });
-  if ($("mk-fl")) $("mk-fl").addEventListener("change", (e) => { st2.e = e.target.value; draw(); });
+  if ($("mk-fl")) $("mk-fl").addEventListener("change", (e) => { st2.e = e.target.value; flFrom = ""; draw(); });
   $("mk-q").addEventListener("change", (e) => { const v = norm(e.target.value); const c = D.chains.find((x) => norm(name(x)) === v || norm(x.name) === v || norm(x.ticker) === v);
     e.target.value = ""; if (c && !st2.c.includes(c.id)) { st2.c = (st2.k === "chain" ? [c.id] : [...st2.c, c.id]).slice(0, MK.max[st2.k] || 40); draw(); } });
   let byT = 0; $("mk-by").addEventListener("input", (e) => { clearTimeout(byT); byT = setTimeout(() => { st2.by = e.target.value.replace(/https?:\/\/\S+|[\r\n<>]/g, "").slice(0, 32); draw(); }, 350); });
   $("mk-dl").addEventListener("click", () => { if (!blob) return; const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `post-quantum-${mkJob(st2).kind}-${st2.z}.png`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); made(st2.k, "download"); });
-  $("mk-copy").addEventListener("click", (e) => { if (!blob) return; const b = e.currentTarget; navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]).then(() => { b.textContent = L("mk_copied"); setTimeout(() => { b.textContent = L("mk_copy"); }, 1600); made(st2.k, "image"); }).catch(() => {}); });
+  $("mk-copy").addEventListener("click", (e) => { if (!blob) return; const b = e.currentTarget; navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]).then(() => { b.textContent = L("mk_copied"); setTimeout(() => { b.textContent = L("mk_copy"); }, 1600); made(st2.k, "image"); }).catch(() => { b.textContent = L("mk_copy_no"); setTimeout(() => { b.textContent = L("mk_copy"); }, 4000); }); });
   $("mk-copy-t").addEventListener("click", (e) => { TIP.copy(e.currentTarget, $("mk-text").value, L("copied"), $("mk-text")); made(st2.k, "text"); });
   $("mk-x").addEventListener("click", () => made(st2.k, "x"));
   $("mk-tg").addEventListener("click", () => made(st2.k, "tg"));

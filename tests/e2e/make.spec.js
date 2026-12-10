@@ -189,6 +189,71 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     for (const m of ['chain/download', 'chain/text', 'chain/x', 'page/link', 'flash/download']) expect((await page.request.get(`_/made/${m}/`)).status(), m).toBe(200);
   });
 
+  test('/make/: Download saves the PNG shown and Copy puts the ready text (and, where the browser can, the image) on the clipboard (12-10 audit)', async ({ page, u, browserName, context }) => {
+    if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto(u('make/?k=chain&c=bitcoin'));
+    await drawn(page);
+    const dl = page.waitForEvent('download');
+    await page.locator('#mk-dl').click();
+    const d = await dl;
+    expect(d.suggestedFilename()).toBe('post-quantum-chain-x.png');
+    const b = require('fs').readFileSync(await d.path());
+    expect(b.subarray(0, 8).toString('hex'), 'a PNG').toBe('89504e470d0a1a0a');
+    expect([b.readUInt32BE(16), b.readUInt32BE(20)], 'the size shown').toEqual(await canvas(page));
+    await page.locator('#mk-copy-t').click();
+    if (browserName === 'chromium') {
+      expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await page.locator('#mk-text').inputValue());
+      await expect(page.locator('#mk-copy')).toBeVisible();
+      await page.locator('#mk-copy').click();
+      /* the copy finishes when the button says so: canvas to PNG and the clipboard write are asynchronous */
+      await expect(page.locator('#mk-copy')).toHaveText(/Image copied|图片已复制/);
+      expect(await page.evaluate(async () => { const [it] = await navigator.clipboard.read(); return it.types.includes('image/png') ? (await it.getType('image/png')).size : 0; })).toBeGreaterThan(10000);
+    }
+  });
+
+  test('/make/: "Stage change" keeps the chain already chosen when it has one, else says why it shows another (12-10 audit)', async ({ page, u }) => {
+    await page.goto(u('make/?k=flash'));
+    await drawn(page);
+    const slugs = await page.locator('#mk-fl option').evaluateAll((os) => os.map((o) => o.value));
+    test.skip(!slugs.length, 'no stage change in the data');
+    const idOf = (s) => s.replace(/-\d{4}-\d\d-\d\d$/, ''), has = new Set(slugs.map(idOf));
+    const a = idOf(slugs[slugs.length - 1]);
+    const b = ['bitcoin', 'ethereum', 'tron', 'dogecoin', 'monero'].find((c) => !has.has(c));
+    await page.goto(u(`make/?k=chain&c=${a}`));
+    await drawn(page);
+    await page.locator('[data-mk="kind"][data-v="flash"]').click();
+    await drawn(page);
+    expect(idOf(await page.locator('#mk-fl').inputValue()), 'the same chain').toBe(a);
+    await expect(page.locator('#mk-fl-n')).toBeHidden();
+    await page.goto(u(`make/?k=chain&c=${b}`));
+    await drawn(page);
+    const nm = (await page.locator('#mk-on .chip-x').first().textContent()).replace(/\s*×$/, '').trim();
+    await page.locator('[data-mk="kind"][data-v="flash"]').click();
+    await drawn(page);
+    await expect(page.locator('#mk-fl')).toHaveValue(slugs[0]);
+    await expect(page.locator('#mk-fl-n')).toBeVisible();
+    await expect(page.locator('#mk-fl-n')).toContainText(nm);
+    await page.locator('#mk-fl').selectOption(slugs[0]);
+    await expect(page.locator('#mk-fl-n')).toBeHidden();
+  });
+
+  test('/make/ on a phone: changing the size moves neither the page nor the button under the finger (12-10 audit)', async ({ page, u, isMobile }) => {
+    test.skip(!isMobile, 'phones: the image sits above the choices');
+    await page.goto(u('make/?k=chain&c=bitcoin'));
+    await drawn(page);
+    for (const z of ['tg', 'x', 'tg']) {
+      const btn = page.locator(`[data-mk="size"][data-v="${z}"]`);
+      await btn.scrollIntoViewIfNeeded();
+      const y0 = await page.evaluate(() => scrollY), t0 = (await btn.boundingBox()).y, h0 = (await page.locator('#mk-cv-box').boundingBox()).height;
+      await btn.click();
+      await expect.poll(() => canvas(page)).toEqual(z === 'tg' ? [1080, 1080] : [1200, 675]);
+      await drawn(page);
+      expect(Math.abs((await page.evaluate(() => scrollY)) - y0), `${z}: the page scrolled`).toBeLessThanOrEqual(1);
+      expect(Math.abs((await btn.boundingBox()).y - t0), `${z}: the button moved`).toBeLessThanOrEqual(1);
+      expect(Math.abs((await page.locator('#mk-cv-box').boundingBox()).height - h0), `${z}: the image box changed height`).toBeLessThanOrEqual(1);
+    }
+  });
+
   test('A chain listed in the last 14 days carries the "New" tag on its page and on its image (a fixture: listed today)', async ({ page, u }) => {
     // no chain of the 20 largest is new, and the real dates age out: the fixture marks Bitcoin as listed on the data's date
     await page.goto(u('make/'));

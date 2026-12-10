@@ -816,8 +816,8 @@ test.describe('Sharing and citing', () => {
   test('A chain page keeps its own card as the link preview (chain, stage, date) but offers no image to download; the share panel ends with our address, version, date and ID, once (not in the hero)', async ({ page, u, request, lang }) => {
     await page.goto(u('chains/bitcoin/'));
     const og = await page.locator('meta[property="og:image"]').getAttribute('content');
-    // 0.7.5: the card is drawn at deploy time, in a folder named by what it shows (og/<fingerprint>/<lang>/chains/<id>.png)
-    expect(og).toMatch(new RegExp(`/og/[0-9a-f]{10}/${lang}/chains/bitcoin\\.png$`));
+    // the card is drawn at deploy time (0.7.5) at og/<lang>/chains/<id>.png
+    expect(og).toMatch(new RegExp(`/og/${lang}/chains/bitcoin\\.png\\?v=[0-9a-f]{10}$`)); // one address for good, ?v moves with its pixels (12-10)
     expect((await request.get(local(og))).status()).toBe(200);
     await expect(page.locator('.share-b')).toHaveCount(1);
     await page.locator('.dhead .share-b').click();
@@ -842,8 +842,14 @@ test.describe('Sharing and citing', () => {
       await page.goto(u(p));
       for (const sel of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
         const img = await page.locator(sel).getAttribute('content');
-        expect(img, `${p} ${sel}`).toMatch(/\.png$/);
-        expect((await request.get(local(img))).status(), `${p} ${sel} ${img}`).toBe(200);
+        // 12-10: each card sits at og/<lang>/<page>.png?v=<the first 10 hex of the SHA-256 of the file's bytes>
+        // (scripts/og_cards.py). The file must be served, and a v that no longer matches its bytes fails: a redrawn card
+        // gets a new v, so X and Telegram fetch it again instead of showing their cached copy.
+        expect(img, `${p} ${sel}`).toMatch(/\/og\/(en|zh)\/[a-z0-9/._-]+\.png\?v=[0-9a-f]{10}$/);
+        const res = await request.get(local(img));
+        expect(res.status(), `${p} ${sel} ${img}`).toBe(200);
+        const v = img.split('?v=')[1];
+        expect(require('crypto').createHash('sha256').update(await res.body()).digest('hex').slice(0, 10), `${p} ${sel}: ?v is the hash of ${img}`).toBe(v);
       }
     }
   });

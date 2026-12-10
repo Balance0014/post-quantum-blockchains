@@ -68,10 +68,10 @@ TEXT_ATTRS = ('data-def', 'data-title', 'data-tip', 'aria-label', 'placeholder',
 META_TEXT = {'description', 'og:title', 'og:description', 'og:image:alt', 'twitter:title', 'twitter:description', 'twitter:image:alt'}
 # what a shared link shows: the card image and locale must be the page's language too (an English post once showed the
 # English card under a Chinese title, because both languages used one image and nothing checked it)
-# 0.7.5: each page's own card is drawn at deploy time in a folder per language (og/<fingerprint>/<lang>/<page>.png);
+# 0.7.5: each page's own card is drawn at deploy time in a folder per language (12-10: og/<lang>/<page>.png?v=<hash>);
 # the site card and the archived chain cards keep their -zh suffix
-SHARE_IMAGE = {'en': re.compile(r'^(?!.*/og/[0-9a-f]{10}/zh/).*(?:/og\.png|/[^/]+(?<!-zh)\.png)$'),
-               'zh': re.compile(r'/og/[0-9a-f]{10}/zh/.+\.png$|-zh\.png$')}
+SHARE_IMAGE = {'en': re.compile(r'^(?!.*/og/zh/).*(?:/og\.png|/[^/]+(?<!-zh)\.png)(?:\?v=[0-9a-f]{10})?$'),
+               'zh': re.compile(r'/og/zh/.+\.png(?:\?v=[0-9a-f]{10})?$|-zh\.png$')}
 SHARE_LOCALE = {'en': 'en_US', 'zh': 'zh_CN'}
 # Chinese punctuation is full width and carries its own space: a half-width space after it shows as a gap.
 ZH_PUNCT = '。，：；！？、'

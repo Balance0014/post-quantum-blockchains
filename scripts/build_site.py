@@ -14,6 +14,7 @@ import argparse
 import base64
 import embeds
 import share as S
+import og_published as OGP
 import schema_check
 from rank import TOP_N
 import csv
@@ -884,6 +885,7 @@ def page_lead(app_html):
     return shown_text(m.group(1)) if m else ''
 
 
+OG_DESC_MAX = 200  # X cuts og:description and twitter:description after 200 characters
 DESC_MAX = {'en': 160, 'zh': 90}  # what a search result shows of a description, about; Chinese characters are wider
 # A cut sentence never ends on a word that leads into what was cut off (DANGLE), and what is cut off never starts with a word
 # that qualifies what came before (QUALIFY: "a hybrid of Ed25519 | and ML-DSA", "hide the key | until it is spent"), so the
@@ -2446,8 +2448,14 @@ def main():
     shutil.copyfile(SITE_SRC / 'apple-touch-icon.png', out / 'assets' / 'apple-touch-icon.png')
     # 0.7.5: every page has its own link-preview card, drawn at deploy time by scripts/og_cards.py with the same drawer as
     # /make/ (scripts/site/cards.js): a chain its share card, a filtered view and a pair its own, any other page a card with
-    # its conclusion, key number and hook (share.page_card). The folder name is a fingerprint of everything drawn, so a
-    # changed card has a new address and X and Telegram fetch it again instead of showing an old copy
+    # its conclusion, key number and hook (share.page_card).
+    # 12-10: each card sits at one fixed address for good (og/<lang>/<page>.png). scripts/og_cards.py adds ?v=<hash of the
+    # drawn PNG> to og:image once it has drawn it, so a card's address changes only when its own pixels do (X and Telegram
+    # then fetch it again), and GitHub Pages ignores the query, so every address ever shared keeps answering. Until 12-10 the
+    # folder was a fingerprint of all cards and the code (og/<fp>/...): each deploy moved every card and the old addresses,
+    # already cached by X, Telegram and LinkedIn, answered 404. data/og-published.json lists every card address published;
+    # og_cards.py serves each one (a removed page's address gets its language's home card, a 12-10 og/<fp>/ address the
+    # current card) and scripts/og_published.py checks it.
     ctx = {'views': views, 'asof': asof, 'stage90': stage90, 'att': att, 'issue_title': issue_title,
            'jurisdictions': len((load(DEADLINES, None) or {}).get('jurisdictions', []))}
 
@@ -2460,20 +2468,20 @@ def main():
             return {'kind': 'compare', 'ids': d['pick'], 'size': 'og', 'addr': (ORIGIN + path_for(lang, rel)).replace('https://', '')}
         return S.page_card(lang, rel, d, ctx) or {'kind': 'page', 'size': 'og', 'path': rel, 'title': TEXT[lang]['brand'], 'hook': TEXT[lang]['check']}
     og_jobs = [{'lang': lang, 'rel': rel, 'job': og_job(lang, rel, d)} for lang, rel, d, *_ in pages]
-    og_fp = hashlib.sha256(json.dumps(og_jobs, ensure_ascii=False, sort_keys=True).encode('utf-8') + asset_src['cards.js'] + asset_src['app.js']
-                           + json.dumps([p[2]['chains'] for p in pages if p[2]['page'] == 'make'], ensure_ascii=False, sort_keys=True).encode('utf-8')).hexdigest()[:10]
     for j in og_jobs:
-        j['file'] = f"og/{og_fp}/{j['lang']}/{S.og_rel(j['rel'])}"
+        j['file'] = f"og/{j['lang']}/{S.og_rel(j['rel'])}"
     # the news moment's ready images (requirement §8): each fresh stage change or milestone, both languages, X and Telegram
     # sizes, at a fixed address (flash/<lang>/<chain>-<date>-<size>.png) that /changes/ and the chain page link to
     og_jobs += [{'lang': lang, 'rel': f"flash/{f['slug']}-{z}/", 'job': {'kind': 'flash', 'e': f['slug'], 'size': z},
                  'file': f"flash/{lang}/{f['slug']}-{z}.png"} for f in flash if f['fresh'] for lang in ('en', 'zh') for z in ('x', 'tg')]
     og_files = {j['file'] for j in og_jobs}
+    og_copies = OGP.copies(OGP.load(), {f for f in og_files if not f.startswith('flash/')})
+    og_files |= {dst for dst, _ in og_copies}
     (out / 'og').mkdir(exist_ok=True)
-    (out / 'og' / 'jobs.json').write_text(json.dumps({'fp': og_fp, 'jobs': og_jobs}, ensure_ascii=False), encoding='utf-8')
+    (out / 'og' / 'jobs.json').write_text(json.dumps({'jobs': og_jobs, 'copies': og_copies}, ensure_ascii=False), encoding='utf-8')
 
     def share_image(d, lang, rel):
-        return f"og/{og_fp}/{lang}/{S.og_rel(rel)}"
+        return f"og/{lang}/{S.og_rel(rel)}"
 
     def nm_of(d, lang):
         c = d['chains'][0]
@@ -2495,6 +2503,9 @@ def main():
             desc = lead
         elif d['page'] == 'chain':
             desc = chain_desc(d['chains'][0], nm_of(d, lang), lang, card['rows'][0][2] if card['rows'] else '')
+        # 12-10: X shows at most 200 characters of og:description and cuts the rest mid-word, so a longer intro gives its
+        # whole sentences that fit (fit_text: a long first sentence is cut at a clause, never saying more than the intro)
+        desc = fit_text(desc, OG_DESC_MAX, lang) if desc else ''
         if not desc:
             sys.exit(f'/{path_for(lang, rel)}: no description; mark the intro paragraph under its heading with data-desc in app.js')
         # each structured-data object in its own script element; a description in it is the page's
