@@ -842,9 +842,14 @@ test.describe('Sharing and citing', () => {
       await page.goto(u(p));
       for (const sel of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
         const img = await page.locator(sel).getAttribute('content');
-        // 12-10: each card sits at og/<lang>/<page>.png with ?v=<its pixels' hash> (scripts/og_cards.py)
-        expect(img, `${p} ${sel}`).toMatch(/\/og\/(en|zh)\/.+\.png\?v=[0-9a-f]{10}$/);
-        expect((await request.get(local(img))).status(), `${p} ${sel} ${img}`).toBe(200);
+        // 12-10: each card sits at og/<lang>/<page>.png?v=<the first 10 hex of the SHA-256 of the file's bytes>
+        // (scripts/og_cards.py). The file must be served, and a v that no longer matches its bytes fails: a redrawn card
+        // gets a new v, so X and Telegram fetch it again instead of showing their cached copy.
+        expect(img, `${p} ${sel}`).toMatch(/\/og\/(en|zh)\/[a-z0-9/._-]+\.png\?v=[0-9a-f]{10}$/);
+        const res = await request.get(local(img));
+        expect(res.status(), `${p} ${sel} ${img}`).toBe(200);
+        const v = img.split('?v=')[1];
+        expect(require('crypto').createHash('sha256').update(await res.body()).digest('hex').slice(0, 10), `${p} ${sel}: ?v is the hash of ${img}`).toBe(v);
       }
     }
   });
