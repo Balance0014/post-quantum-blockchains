@@ -10,7 +10,7 @@ const vm = require("vm");
 const script = new vm.Script(fs.readFileSync(path.join(__dirname, "search.js"), "utf8") + "\n" + fs.readFileSync(path.join(__dirname, "app.js"), "utf8"), { filename: "app.js" });
 const jobs = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
 const out = jobs.map((data) => {
-  const ctx = vm.createContext({ window: { PQ: data }, URL });
+  const ctx = vm.createContext({ window: { PQ: data }, URL, URLSearchParams });
   script.runInContext(ctx);
   return ctx.OUT;
 });

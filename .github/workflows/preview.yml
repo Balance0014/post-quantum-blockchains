@@ -31,6 +31,10 @@ jobs:
           node-version: '22'
       - name: Build the website under its published path
         run: python3 -B scripts/build_site.py --out _preview/post-quantum-blockchains
+      - name: Draw every page's link-preview card (headless Chrome, the image maker's drawing code)
+        run: |
+          sudo apt-get install -y --no-install-recommends pngquant
+          python3 -B scripts/og_cards.py _preview/post-quantum-blockchains
       - name: Keep the preview out of search engines
         run: |
           printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > _preview/_headers

@@ -654,14 +654,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 634791,
-    "time_utc": "2026-12-08T09:14:43Z",
-    "queried_at_utc": "2026-12-09T18:22:59Z",
-    "age_minutes": 1988.3,
-    "source": "https://api.explorer.cellframe.net/atoms/Backbone/main/?limit=1&offset=0&reverse=true",
+    "height": 636616,
+    "time_utc": "2026-12-10T03:13:28Z",
+    "queried_at_utc": "2026-12-10T03:15:26Z",
+    "age_minutes": 2.0,
+    "source": "https://rpc.cellframe.net/connect",
     "reads": 2,
     "heights_seen": [
-     634791
+     636616
     ]
    },
    "code": {
@@ -672,10 +672,10 @@
     "branch": "master",
     "commits_90d": 73,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-09T18:23:15Z",
+    "queried_at_utc": "2026-12-10T03:15:49Z",
     "last_commit": "2026-12-09"
    },
-   "status": "unknown"
+   "status": "ok"
   },
   "quantumcoin": {
    "threshold_min": 10,
@@ -1209,10 +1209,18 @@
   "polkadot": {
    "threshold_min": 10,
    "block": {
-    "ok": false,
-    "queried_at_utc": "2026-12-09T18:27:57Z",
-    "source": "https://polkadot-public-sidecar.parity-chains.parity.io",
-    "error": "URLError: <urlopen error [Errno -2] Name or service not known>"
+    "ok": true,
+    "height": 34241986,
+    "time_utc": "2026-12-10T03:36:04Z",
+    "queried_at_utc": "2026-12-10T03:38:06Z",
+    "age_minutes": 2.0,
+    "source": "https://rpc.polkadot.io",
+    "reads": 2,
+    "heights_seen": [
+     34241965,
+     34241986
+    ],
+    "height_only": true
    },
    "code": {
     "repo": "paritytech/polkadot-sdk",
@@ -1220,9 +1228,9 @@
     "release_date": "2026-11-26",
     "prerelease": false,
     "branch": "master",
-    "commits_90d": 389,
+    "commits_90d": 385,
     "bot_commits_90d": 9,
-    "queried_at_utc": "2026-12-09T18:28:37Z",
+    "queried_at_utc": "2026-12-10T03:38:20Z",
     "last_commit": "2026-12-09"
    },
    "code_also": [
@@ -1234,19 +1242,19 @@
      "branch": "main",
      "commits_90d": 49,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-09T18:28:39Z",
-     "last_commit": "2026-12-08"
+     "queried_at_utc": "2026-12-10T03:38:28Z",
+     "last_commit": "2026-12-09"
     },
     {
      "repo": "polkadot-fellows/RFCs",
      "branch": "main",
      "commits_90d": 2,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-09T18:28:51Z",
+     "queried_at_utc": "2026-12-10T03:38:45Z",
      "last_commit": "2026-11-18"
     }
    ],
-   "status": "unknown"
+   "status": "ok"
   },
   "cosmos": {
    "threshold_min": 10,

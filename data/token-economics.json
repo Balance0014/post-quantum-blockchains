@@ -2734,9 +2734,9 @@
    "consensus": "PoS",
    "consensus_detail": "Proof of Bond: nodes bond RUNE and run CometBFT consensus (Cosmos SDK)",
    "supply_cap": 360000000,
-   "issuance": "capped-emission",
+   "issuance": "fixed-supply",
    "burn": true,
-   "issuance_detail": "All supply was created at genesis; block rewards come from the Reserve at a very low emission rate. Maximum supply was reduced from 500M to about 360M by ADR-023. A portion of fees is burned.",
+   "issuance_detail": "All supply was created at genesis; block rewards are paid from the Protocol Reserve set aside then, not newly minted. ADR-023 burned most of the Reserve and capped maximum supply at about 360M. A portion of fees is burned.",
    "evidence": [
     {
      "field": "consensus",

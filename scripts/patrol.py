@@ -135,7 +135,7 @@ def fill(template, values):
     return template
 
 
-TIME_FMTS = ('iso', 'iso_space', 's', 'ms', 'us', 'ns', 'hex_s', 'hex_ms', 'ripple')
+TIME_FMTS = ('iso', 'iso_space', 'rfc2822', 's', 'ms', 'us', 'ns', 'hex_s', 'hex_ms', 'ripple')
 
 
 def parse_time(v, fmt):
@@ -144,6 +144,9 @@ def parse_time(v, fmt):
         s = re.sub(r'(\.\d{6})\d+', r'\1', s)  # nanosecond timestamps
         dt = datetime.fromisoformat(s)
         return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    if fmt == 'rfc2822':  # "Thu, 10 Dec 2026 03:08:29 +0000" (Cellframe node)
+        from email.utils import parsedate_to_datetime
+        return parsedate_to_datetime(str(v)).astimezone(timezone.utc)
     if fmt == 'iso_space':  # "2026-11-27 11:40:12", UTC
         return datetime.strptime(str(v), '%Y-%m-%d %H:%M:%S').replace(tzinfo=timezone.utc)
     n = {'s': lambda x: float(x), 'ms': lambda x: float(x) / 1e3, 'us': lambda x: float(x) / 1e6, 'ns': lambda x: float(x) / 1e9,
