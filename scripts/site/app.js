@@ -2942,24 +2942,32 @@ function renderX() {
     document.getElementById("xdone").textContent = L("x_fs_done")(n);
     const on = [st.t, st.c, st.m].filter(Boolean).length; document.getElementById("fon").textContent = on || "";
   };
-  const fromHash = () => { const h = location.hash.match(/^#(?:m|x)-(\d{4}-\d{2})$/); st.m = h && months.includes(h[1]) ? h[1] : ""; apply(); };
-  const setM = (m) => { st.m = m; setURL(st.m ? `#m-${st.m}` : location.pathname + location.search, true); }; /* a month picked is a step: Back returns to the one before (fromHash) */
+  /* 0.7.8 (专页 12-10): the type, the chain and the month picked are in the address (#m-2026-11 for a month alone, else
+     #x?t=…&c=…&m=…), and each pick is a step in history, so Back undoes exactly one (fromHash reads the address back) */
+  const hashOf = () => { if (!st.t && !st.c) return st.m ? `#m-${st.m}` : ""; const p = new URLSearchParams(); if (st.t) p.set("t", st.t); if (st.c) p.set("c", st.c); if (st.m) p.set("m", st.m); return "#x?" + p.toString(); };
+  const write = () => { const h = hashOf(); if (h !== location.hash) setURL(h || location.pathname + location.search, true); };
+  const fromHash = () => {
+    const h = location.hash;
+    if (h.startsWith("#x?")) { const p = new URLSearchParams(h.slice(3)), t = p.get("t") || "", c = p.get("c") || "", m = p.get("m") || "";
+      st.t = t && bar.querySelector(`[data-xt="${CSS.escape(t)}"]`) ? t : ""; st.c = chs.includes(c) ? c : ""; st.m = months.includes(m) ? m : ""; }
+    else { const mm = h.match(/^#(?:m|x)-(\d{4}-\d{2})$/); st.m = mm && months.includes(mm[1]) ? mm[1] : ""; st.t = ""; st.c = ""; }
+    apply(); };
   bar.addEventListener("click", (e) => {
     const b = e.target.closest("[data-xt], [data-xc], [data-xm]");
-    if (b) { if ("xt" in b.dataset) st.t = b.dataset.xt; else if ("xc" in b.dataset) st.c = b.dataset.xc; else setM(b.dataset.xm); st.all = false; apply(); return; }
+    if (b) { if ("xt" in b.dataset) st.t = b.dataset.xt; else if ("xc" in b.dataset) st.c = b.dataset.xc; else st.m = b.dataset.xm; st.all = false; write(); apply(); return; }
     const m = e.target.closest(".xrmore");
     if (m) { const open = m.getAttribute("aria-expanded") !== "true"; m.setAttribute("aria-expanded", String(open)); m.textContent = open ? L("x_less") : m.dataset.more;
       m.parentElement.querySelectorAll("[data-x]").forEach((x) => { x.hidden = !open && x.getAttribute("aria-pressed") !== "true"; }); return; }
-    if (e.target.closest("[data-xclear]")) { st.t = ""; st.c = ""; setM(""); st.all = false; apply(); }
+    if (e.target.closest("[data-xclear]")) { st.t = ""; st.c = ""; st.m = ""; st.all = false; write(); apply(); }
   });
   more.addEventListener("click", () => { st.all = true; apply(); });
   initSheet();
-  window.addEventListener("hashchange", fromHash);
+  window.addEventListener("hashchange", fromHash); window.addEventListener("popstate", fromHash);
   fromHash();
-  /* the type and chain picked travel with the reader's place: across the language switch, Back and a reload */
+  /* the type and chain picked also travel with the reader's place across the language switch (an address without them) */
   PLACE.extra = () => ({ xs: { t: st.t, c: st.c, all: st.all } });
   const bk = PLACE.pending;
-  if (bk && bk.xs) { st.t = bk.xs.t || ""; st.c = chs.includes(bk.xs.c) ? bk.xs.c : ""; st.all = !!bk.xs.all; apply(); }
+  if (bk && bk.xs && !location.hash.startsWith("#x?")) { st.t = bk.xs.t || ""; st.c = chs.includes(bk.xs.c) ? bk.xs.c : ""; st.all = !!bk.xs.all; apply(); }
 }
 function renderChanges() {
   chrome("changes");

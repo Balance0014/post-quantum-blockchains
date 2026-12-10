@@ -5,7 +5,7 @@ Each release opens with a short summary; the details follow.
 ## 0.7.8 — December 10, 2026
 
 **In short**
-- Back undoes one click at a time. A filter, a sort, "Clear all", a chart's link to the table, a month on /x/ and a chain added to or removed from a comparison each leave one step in the browser's history; Back returns to the view before and to the place on the page where the click was made. A search is one step however many letters are typed.
+- Back undoes one click at a time. A filter, a sort, "Clear all", a chart's link to the table, a type, a chain or a month on /x/ and a chain added to or removed from a comparison each leave one step in the browser's history; Back returns to the view before and to the place on the page where the click was made. A search is one step however many letters are typed.
 - The home charts always count every chain; filters and the search box change the table only.
 - Each home chart answers one question in its title, worked out from the data: how many major chains can already use post-quantum signatures on mainnet, since when chains have used them, and which family of algorithms most chains use. Each number appears once: no legend repeating the bars, no list repeating the counts.
 - A stage row or a year bar lists its chains in place; the link to the same chains in the table says so ("See these 6 in the table").

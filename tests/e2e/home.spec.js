@@ -978,3 +978,33 @@ test.describe('Consensus in the table', () => {
     });
   }
 });
+
+// 0.7.8 T2 on /x/ (专页 12-10: one rule site-wide): a type, a chain and a month picked each go into the address and leave
+// one step; Back undoes them one at a time, then leaves for the page before
+test('Back on /x/ (T2): type, chain and month picks undo one at a time; then Back leaves', async ({ page, u }) => {
+  await page.goto(u('method/'));
+  await page.goto(u('x/'));
+  const h = () => decodeURIComponent(new URL(page.url()).hash);
+  /* the picks are dispatched as clicks on the filter bar (on a phone it sits in a sheet) */
+  const pick = (sel) => page.locator(sel).first().dispatchEvent('click');
+  await expect(page.locator('[data-xt]').first()).toBeAttached();
+  await pick('[data-xt]:not([data-xt=""])');
+  await expect.poll(h).toMatch(/^#x\?t=/);
+  const h1 = h();
+  await pick('[data-xc]:not([data-xc=""])');
+  await expect.poll(h).toContain('c=');
+  const h2 = h();
+  await pick('[data-xm]:not([data-xm=""]):not([disabled])');
+  await expect.poll(h).toContain('m=');
+  await page.goBack();
+  await expect.poll(h).toBe(h2);
+  await expect(page.locator('[data-xm][aria-pressed="true"]:not([data-xm=""])')).toHaveCount(0);
+  await page.goBack();
+  await expect.poll(h).toBe(h1);
+  await expect(page.locator('[data-xc][aria-pressed="true"]:not([data-xc=""])')).toHaveCount(0);
+  await page.goBack();
+  await expect.poll(h).toBe('');
+  await expect(page.locator('[data-xt][aria-pressed="true"]:not([data-xt=""])')).toHaveCount(0);
+  await page.goBack();
+  await expect.poll(() => new URL(page.url()).pathname).toMatch(/\/method\/$/);
+});
