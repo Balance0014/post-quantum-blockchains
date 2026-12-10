@@ -205,6 +205,8 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
       expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await page.locator('#mk-text').inputValue());
       await expect(page.locator('#mk-copy')).toBeVisible();
       await page.locator('#mk-copy').click();
+      /* the copy finishes when the button says so: canvas to PNG and the clipboard write are asynchronous */
+      await expect(page.locator('#mk-copy')).toHaveText(/Image copied|图片已复制/);
       expect(await page.evaluate(async () => { const [it] = await navigator.clipboard.read(); return it.types.includes('image/png') ? (await it.getType('image/png')).size : 0; })).toBeGreaterThan(10000);
     }
   });

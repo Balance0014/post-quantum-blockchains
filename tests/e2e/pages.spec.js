@@ -842,7 +842,8 @@ test.describe('Sharing and citing', () => {
       await page.goto(u(p));
       for (const sel of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
         const img = await page.locator(sel).getAttribute('content');
-        expect(img, `${p} ${sel}`).toMatch(/\.png$/);
+        // 12-10: each card sits at og/<lang>/<page>.png with ?v=<its pixels' hash> (scripts/og_cards.py)
+        expect(img, `${p} ${sel}`).toMatch(/\/og\/(en|zh)\/.+\.png\?v=[0-9a-f]{10}$/);
         expect((await request.get(local(img))).status(), `${p} ${sel} ${img}`).toBe(200);
       }
     }
