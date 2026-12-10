@@ -28,7 +28,7 @@
       new_b: "Newly listed", brand: "POST-QUANTUM BLOCKCHAINS", checked: (d) => `Checked ${d}`, ver: (v) => `data v${v}`, by: (n) => `made by ${n}`, lic: "CC BY 4.0",
       src: "Source: Post-Quantum Blockchains", fix: "Missing or misplaced?", order: "Inside a row: by market cap", src_l: "Source: ",
       s01: "Stage", s02: "Can holders use it today?", s03: "Signature scheme and standard", s04: "Still exposed", s05: "Next to watch", s06: "Government timeline",
-      none_row: "none", more: (n) => `+${n} more`,
+      none_row: "none", more: (n) => `+${n} more`, n_ch: (n) => `${n} chain${n === 1 ? "" : "s"}`,
       hook_low: (n) => `What would move ${n} up a stage?`, hook_4: "Who can switch today, and how?", hook_5: "See where its evidence stops, line by line",
       hook_expo: "Which address types are exposed? Check yours",
       t_use: (k, n) => `Holders can use post-quantum signatures on ${k} of ${n} chains`,
@@ -55,7 +55,7 @@
       new_b: "新收录", brand: "抗量子区块链进度表", checked: (d) => `核对于 ${d}`, ver: (v) => `数据版本 v${v}`, by: (n) => `制图 ${n}`, lic: "CC BY 4.0",
       src: "数据来源：抗量子区块链进度表", fix: "漏了或放错了？", order: "同一行内按市值排序", src_l: "出处：",
       s01: "阶段", s02: "持币人今天能用吗？", s03: "签名方案和标准", s04: "还暴露什么", s05: "下一步看什么", s06: "政府时间表",
-      none_row: "暂无", more: (n) => `还有 ${n} 条`,
+      none_row: "暂无", more: (n) => `还有 ${n} 条`, n_ch: (n) => `${n} 条`,
       hook_low: (n) => `${n} 要怎样才能升一个阶段？`, hook_4: "今天谁能换、怎么换？", hook_5: "证据到哪一步为止，逐条看",
       hook_expo: "哪些地址类型已经暴露？查你的",
       t_use: (k, n) => k === 0 ? `这 ${n} 条链里，今天还没有一条能用抗量子签名` : `这 ${n} 条链里，今天能用抗量子签名的有 ${k} 条`,
@@ -102,7 +102,7 @@
     next: (c) => c.stage < 5 ? `${c.stage + 1} · ${stageName(c.stage + 1)}` : "—",
     /* the publisher, without the citation's detail (the chain's page has the full citation) */
     pub: (c) => { const e = exposed(c); return e.big && e.src ? e.src.split(/ \(|（|, |，/)[0] : ""; },
-    expSrc: (c) => SF.pub(c) ? `${w("src_l")}${SF.pub(c)}` : "",
+    expSrc: (c) => SF.pub(c) ? `${w("src_l")}${srcOf(SF.pub(c))}` : "",
     use: (c) => { const u = w("use_s"), tool = !!(c.card && c.card.tool), wal = /wallet|钱包/i.test(T(c.card && c.card.today) || "");
       return c.stage === 5 ? [u[5]] : c.stage === 4 ? (tool ? [u.opt] : wal ? [u.wal] : [u.nowal, u.note]) : c.stage === 3 ? [u[3]] : [u.no]; },
   };
@@ -120,8 +120,25 @@
   let FLOOR = 0, MIN = Infinity, SZ = "og";
   const fnt = (x, wt, px, fam) => { px = Math.max(px, FLOOR); MIN = Math.min(MIN, px); x.font = `${wt} ${px}px ${fam}`; return px; };
   /* lines of text that fit maxW: words for Latin text, characters for Chinese; never a lone closing mark at a line start */
+  /* where a line may break (专页 12-10): Chinese only between words, by the browser's word segmenter (never 「方/案」),
+     and never between a number and its unit (「2,050 万枚」, "20.5 million") */
+  const SEG = typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter("zh", { granularity: "word" }) : null, segC = new Map();
+  const wordStarts = (s) => { let b = segC.get(s); if (!b) { b = new Set(); for (const g of SEG.segment(s)) b.add(g.index); segC.set(s, b); } return b; };
+  const UNIT = /^[万亿千百枚个条项年月日天倍%％]/, UNIT_EN = /^(million|billion|thousand|trillion)\b/i;
+  function toksOf(s) {
+    const raw = s.match(/[　-鿿＀-￯][，。、；：？！）」』》]?|[^\s　-鿿＀-￯]+[，。、；：？！）」』》]?\s*|\s+/g) || [];
+    const b = SEG && /[一-鿿]/.test(s) ? wordStarts(s) : null, out = []; let off = 0;
+    for (const t of raw) {
+      const prev = out[out.length - 1];
+      const glue = prev != null && ((b && /^[一-鿿]/.test(t) && /[一-鿿]$/.test(prev) && !b.has(off))
+        || (/\d\s*$/.test(prev) && (UNIT.test(t) || UNIT_EN.test(t))) || (UNIT.test(t) && /[万亿千百]$/.test(prev)));
+      if (glue) out[out.length - 1] = prev + t; else out.push(t);
+      off += t.length;
+    }
+    return out;
+  }
   function wrap(x, text, maxW) {
-    const toks = String(text || "").match(/[　-鿿＀-￯][，。、；：？！）」』》]?|[^\s　-鿿＀-￯]+[，。、；：？！）」』》]?\s*|\s+/g) || [];
+    const toks = toksOf(String(text || ""));
     const lines = []; let cur = "";
     for (const t of toks) {
       const nx = cur + t;
@@ -134,7 +151,21 @@
   /* at most n lines, and never a cut sentence (专页 12-10: a shared image never ends text in "…"): what does not fit keeps
      its first whole sentences, or its first parts between " · "; when not even the first one fits, nothing is drawn and the
      text is recorded in CUTS, which scripts/site/og_cards.js and the browser tests require to stay empty */
-  let CUTS = [], HEADY = 0, FOOTY = 0, ROWS = 0, ROLE = {}, SHOWN = new Set(); /* SHOWN: "expo-src:<id>" once a chain's exposure source is drawn */
+  let CUTS = [], HEADY = 0, FOOTY = 0, ROWS = 0, ROLE = {}, SHOWN = new Set();
+  /* who published a source, from its address (专页 12-10: a domain is not a source): the repository on GitHub or GitLab,
+     the arXiv paper, the chain's block explorer, else the site and its page */
+  function pubOf(u, c) {
+    try {
+      const p = new URL(u), h = p.hostname.replace(/^www\./, ""), seg = p.pathname.split("/").filter(Boolean), par = (t) => zh() ? `（${t}）` : ` (${t})`;
+      if ((h === "github.com" || h === "gitlab.com" || h === "raw.githubusercontent.com") && seg.length >= 2) return `${seg[0]}/${seg[1]}${par(h === "gitlab.com" ? "GitLab" : "GitHub")}`;
+      if (h === "arxiv.org" && seg[1]) return `arXiv ${seg[1].replace(/v\d+$/, "")}`;
+      if (c && seg.some((t) => /^(tx|transaction|txs|block|blocks)$/i.test(t))) return zh() ? `${name(c)} 区块浏览器` : `${name(c)} block explorer`;
+      const last = (seg[seg.length - 1] || "").replace(/\.(html?|md|php|pdf)$/, "");
+      return last ? `${h}/${last}` : h;
+    } catch (e) { return String(u); }
+  }
+  /* every source an image prints is recorded, so the browser tests can hold it to that rule */
+  const srcOf = (t) => { if (t) SHOWN.add(`src:${t}`); return t; }; /* SHOWN: "expo-src:<id>" once a chain's exposure source is drawn */
   /* the smallest size drawn for the image's headline and for its key values (专页 12-10: they stay readable when a 16:9
      or square image shows 360 px wide on a phone); the browser tests hold each to its minimum */
   const role = (r, px) => { ROLE[r] = Math.min(ROLE[r] == null ? Infinity : ROLE[r], px); return px; };
@@ -431,7 +462,7 @@
         lab(label, R0, ry); ry += 34;
         if (big) { const b = bigFig(x, big, RW); x.fillStyle = C.acc; b.ls.forEach((l, i) => x.fillText(l, R0, ry + 6 + i * b.lh)); ry += bh; }
         if (tl) { x.fillStyle = C.ink; ry = para(x, text, R0, ry, RW, 23, 30, tl.length, bottom); } else ry -= 16;
-        if (src && ry + 24 <= bottom) { const sf = fnt(x, 500, 19, SANS), sl = Math.round(sf * 1.25); x.fillStyle = C.ink3; ry = lines(x, clamp(x, w("src_l") + src, RW, 2), R0, ry + 24, sl) - sl + 2; SHOWN.add(`expo-src:${c.id}`); }
+        if (src && ry + 24 <= bottom) { const sf = fnt(x, 500, 19, SANS), sl = Math.round(sf * 1.25); x.fillStyle = C.ink3; ry = lines(x, clamp(x, w("src_l") + srcOf(src), RW, 2), R0, ry + 24, sl) - sl + 2; SHOWN.add(`expo-src:${c.id}`); }
         ry += 40;
       };
       if (!schL) block(w("s03"), sch, 3, "");
@@ -456,7 +487,7 @@
     sec(w("s03"), (Y) => { x.fillStyle = C.ink; return para(x, scheme(c), pad, Y, full, 25, 33, 2, bottom); });
     sec(w("s04"), (Y) => { let yy = Y; if (ex.big) { role("key", fit(x, ex.big, full, 1, [44, 40, 36, 32], 600, MONO).px); x.fillStyle = C.acc; x.fillText(ex.big, pad, yy + 8); yy += 50; }
       x.fillStyle = C.ink; yy = para(x, ex.text, pad, yy, full, 25, 33, ex.big ? 1 : 2, bottom - (ex.src ? 32 : 0));
-      if (ex.src && yy + 30 <= bottom) { fnt(x, 500, 22, SANS); x.fillStyle = C.ink3; x.fillText(clamp(x, w("src_l") + ex.src, full, 1)[0], pad, yy + 28); yy += 32; SHOWN.add(`expo-src:${c.id}`); } return yy; });
+      if (ex.src && yy + 30 <= bottom) { fnt(x, 500, 22, SANS); x.fillStyle = C.ink3; x.fillText(clamp(x, w("src_l") + srcOf(ex.src), full, 1)[0], pad, yy + 28); yy += 32; SHOWN.add(`expo-src:${c.id}`); } return yy; });
     if (nx && y + 72 + 2 * 33 <= bottom + 33) { fnt(x, 500, 25, SANS); if (whole(x, nx, full, Math.min(2, Math.floor((bottom - y - 72) / 33) + 1))) sec(w("s05"), (Y) => { x.fillStyle = C.ink; return para(x, nx, pad, Y, full, 25, 33, 2, bottom); }); }
     /* a fact about government systems, labelled as such; never this chain's deadline (专页 12-10) */
     if (dl && y + 70 <= bottom) { fnt(x, 500, 22, SANS); x.fillStyle = C.ink3; lines(x, clamp(x, `${w("s06")}${CO()}${dl.text}`, full, 2), pad, y + 44, 30); }
@@ -482,7 +513,7 @@
       if (land) x.fillText(mv, pad + sw + 28, y + sh * 0.72); else { x.fillText(mv, pad, y + sh + 42); y += 52; } }
     y += sh;
     /* the reason, as the stage history (or the chain's timeline) says it, and its source */
-    const src = f.url ? `${w("src_l")}${host(f.url)}` : "";
+    const src = f.url ? `${w("src_l")}${srcOf(pubOf(f.url, chainOf(f.id)))}` : "";
     x.fillStyle = C.ink; y = para(x, T(f), pad, y + (land ? 38 : 46), full, land ? 23 : 25, land ? 30 : 34, land ? 3 : 6, bottom - (src ? 34 : 0));
     if (src && y + 28 <= bottom) { fnt(x, 500, land ? 20 : 22, SANS); x.fillStyle = C.ink3; x.fillText(clamp(x, src, full, 1)[0], pad, y + 30); y += 30; }
     /* the square has room: what it means for holders today, and what to watch next, each only whole */
@@ -505,22 +536,32 @@
     /* a published figure is a phrase ("6.04 million BTC (30.2% of issued supply)"): its number goes large, and the whole
        phrase, then what was counted, is the text beside it */
     const core = (String(n.big).match(/[\d][\d.,]*\s*(?:million|billion|万|亿)?\s*枚?\s*[A-Z]{2,6}\b/) || [])[0];
-    const bigT = core && core.length < n.big.length ? core.trim() : n.big, what = bigT === n.big ? n.what : `${n.big}${zh() ? "。" : ". "}${n.what}`;
+    const bigT = core && core.length < n.big.length ? core.trim() : n.big;
+    /* under the figure only what it adds (专页 12-10): the rest of the published figure when it brings a number the
+       definition does not already give ("30.2% of issued supply"), then the definition; never the figure again */
+    let rest = bigT === n.big ? "" : n.big.replace(core, "").trim().replace(/^[（(]\s*|\s*[）)]$/g, "").trim();
+    if (rest && (rest.match(/\d[\d.,]*/g) || []).every((d) => String(n.what).includes(d))) rest = "";
+    const what = rest ? `${zh() ? rest : rest[0].toUpperCase() + rest.slice(1)}${zh() ? "。" : ". "}${n.what}` : n.what;
+    SHOWN.add(`big:${bigT}`); SHOWN.add(`what:${what}`);
+    /* what was counted is drawn in full, never its first sentence alone: where even para's smallest step cannot hold it all,
+       the image records a cut (para itself keeps whole sentences and would drop the definition) */
+    const allIn = (px, lh, n, Y, limit) => { const f = fnt(x, 500, Math.max(px - 3, 18), SANS), lh2 = Math.max(Math.round(lh * f / Math.max(px, f)), Math.round(f * 1.25));
+      const k = Math.min(n + 1, Math.floor((limit - Y) / lh2) + 1); if (!(k > 0 && whole(x, what, full, k, false))) CUTS.push(`number text: ${String(what).slice(0, 100)}`); };
     const big = fit(x, bigT, land ? 560 : full, 1, land ? [170, 150, 130, 110, 96, 84, 72, 64, 56] : [250, 220, 190, 160, 130, 110, 96], 600, MONO); role("key", big.px);
     const bw = x.measureText(bigT).width, base = y + Math.round(big.px * 0.8); x.fillStyle = C.acc; x.fillText(bigT, pad, base);
     const cs = (n.ids || []).map(chainOf).filter(Boolean).sort(byCap);
     /* 16:9: what was counted beside the figure when it fits there whole, else under it */
     if (land) { const X2 = pad + bw + 40, top = y + Math.round(big.px * 0.32); fnt(x, 500, 26, SANS);
-      if (W2 - pad - X2 >= 240 && whole(x, what, W2 - pad - X2, Math.min(4, Math.floor((base - top) / 34) + 1))) { x.fillStyle = C.ink2; para(x, what, X2, top, W2 - pad - X2, 26, 34, 4, base); y = base + 26; }
-      else { x.fillStyle = C.ink2; y = para(x, what, pad, base + 44, full, 24, 32, 3, bottom - 40) + 4; } }
-    else { x.fillStyle = C.ink2; y = para(x, what, pad, base + 52, full, 30, 40, 3, bottom - 70) + 22; }
+      if (W2 - pad - X2 >= 240 && whole(x, what, W2 - pad - X2, Math.min(4, Math.floor((base - top) / 34) + 1), false)) { x.fillStyle = C.ink2; para(x, what, X2, top, W2 - pad - X2, 26, 34, 4, base); y = base + 26; }
+      else { allIn(24, 32, 3, base + 44, bottom - 40); x.fillStyle = C.ink2; y = para(x, what, pad, base + 44, full, 24, 32, 3, bottom - 40) + 4; } }
+    else { allIn(30, 40, 3, base + 52, bottom - 70); x.fillStyle = C.ink2; y = para(x, what, pad, base + 52, full, 30, 40, 3, bottom - 70) + 22; }
     const srcY = (yy) => Math.min(yy + 32, bottom);
     if (cs.length && !n.id.startsWith("expo-") && y + (land ? 40 : 50) <= bottom - 34) y = await chips(x, cs, pad, y, full, land ? 30 : 38, land ? 23 : 25, land ? 2 : 3);
     /* a published figure is about one chain: where that chain stands, on the scale */
     if (n.id.startsWith("expo-") && cs[0] && y + (land ? 96 : 130) <= bottom - 40) { const c0 = cs[0], sh = land ? 34 : 44;
       y += land ? 30 : 44; fnt(x, 600, land ? 24 : 28, SANS); x.fillStyle = C.ink; x.fillText(`${name(c0)} · ${L("stage_word")} ${c0.stage} · ${stageName(c0.stage)}`, pad, y);
       y += land ? 14 : 18; scale(x, c0.stage, pad, y, land ? 560 : full, sh); y += sh; }
-    fnt(x, 500, land ? 20 : 22, SANS); x.fillStyle = C.ink3; lines(x, clamp(x, n.src, full, 2), pad, srcY(y), Math.round(Math.max(land ? 20 : 22, FLOOR) * 1.25));
+    srcOf(String(n.src).replace(w("src_l"), "")); fnt(x, 500, land ? 20 : 22, SANS); x.fillStyle = C.ink3; lines(x, clamp(x, n.src, full, 2), pad, srcY(y), Math.round(Math.max(land ? 20 : 22, FLOOR) * 1.25));
   }
 
   /* the governments' own dates for their own systems (verified quotes only): one row per country or region on a year axis */
@@ -592,8 +633,11 @@
     const g = j.group || "stage", u = cs.filter(upRecent).length, z = cs.filter((c) => c.stage === 0).length;
     /* the line under it: the longest of these that fits whole */
     fnt(x, 500, land ? 21 : 24, SANS); x.fillStyle = C.ink2;
-    const subs = g === "stage" ? [[w("sub")(u, z, cs.length), w("order")], [w("sub")(u, 0, cs.length), w("order")], [w("order")]] : [[w("grp")[g], w("order")], [w("grp")[g]]];
-    const sb = subs.map((p) => p.filter(Boolean).join(" · ")).find((t2) => x.measureText(t2).width <= W2 - pad * 2) || w("order");
+    /* a ▲ beside a chain (moved up a stage in the last 30 days) always has its key on this line, in every grouping */
+    const upK = u ? w("sub")(u, 0, cs.length) : "";
+    const subs = g === "stage" ? [[w("sub")(u, z, cs.length), w("order")], [upK, w("order")], [upK]] : [[w("grp")[g], upK, w("order")], [w("grp")[g], upK], [upK, w("order")], [upK || w("grp")[g]]];
+    const sb = subs.map((p) => p.filter(Boolean).join(" · ")).find((t2) => x.measureText(t2).width <= W2 - pad * 2) || upK || w("order");
+    if (sb.includes("▲")) SHOWN.add("up-key");
     x.fillText(sb, pad, y + 30); y += land ? 46 : 54;
     let rows = groups(j, cs);
     /* rows: a tab on the left (the stage number and name, or the group's name and count), chains as icon + name; the
@@ -605,8 +649,12 @@
       const ic = Math.round(34 * s0), fs = Math.round(24 * s0), gap = Math.round(12 * s0), rowP = Math.round(9 * s0), k = Math.min(Math.max(s0, 0.8), 1.2);
       /* the stage's number, and the answer when the rows are "can holders use it today", are key values (专页 12-10) */
       const KEY = { x: 30, tg: 27 }[SZ] || 0, nP = Math.max(Math.round(30 * k), FLOOR, KEY), lP = Math.max(Math.round(19 * k), FLOOR, g === "use" ? KEY : 0);
+      /* a row's label and its count on one line ("Usable today · 2"), else the count on a line of its own ("2 chains"),
+         never "·" at a line's end (专页 12-10) */
       const tabL = (r) => { const t = r.big ? r.label : `${r.label} · ${r.r.length}`, tw = tab - 28 - (r.big ? Math.round(nP * 0.8) + 12 : 0);
-        for (const n of land ? [1, 2] : [2, 3]) for (const d of g === "use" ? [0] : [0, 2, 4]) { fnt(x, 600, lP - d, SANS); const l = whole(x, t, tw, n, false); if (l) return Object.assign(l, { px: lP - d }); }
+        for (const n of land ? [1, 2] : [2, 3]) for (const d of g === "use" ? [0] : [0, 2, 4]) { fnt(x, 600, lP - d, SANS);
+          const one = whole(x, t, tw, 1, false), lab = !one && !r.big && n > 1 ? whole(x, r.label, tw, n - 1, false) : null;
+          const l = r.big ? whole(x, t, tw, n, false) : one || (lab && [...lab, w("n_ch")(r.r.length)]); if (l) return Object.assign(l, { px: lP - d }); }
         fnt(x, 600, lP, SANS); return clamp(x, r.label, tw, 2); };
       const lay = rows.map((r) => { fnt(x, 500, fs, SANS); let X = 0, ln = 1; const pos = r.r.map((c) => { const wd = ic + 8 + x.measureText(name(c) + (upRecent(c) ? " ▲" : "")).width + gap * 2;
         if (X + wd > RW && X > 0) { X = 0; ln++; } const p = [X, ln - 1]; X += wd; return p; });
@@ -627,7 +675,7 @@
         let tx = pad + 14;
         if (row.big) { x.fillStyle = row.fg; role("key", fnt(x, 600, nP, MONO)); x.fillText(row.big, tx, Y + h / 2 + nP * 0.36); tx += Math.round(nP * 0.8) + 12; }
         const tp = row.tl.px || lP, ty = Y + h / 2 - (row.tl.length - 1) * tp * 0.625 + tp * 0.36; x.fillStyle = row.fg; fnt(x, 600, tp, SANS); if (g === "use") role("key", tp);
-        row.tl.forEach((l, i) => x.fillText(l, tx, ty + i * tp * 1.25));
+        row.tl.forEach((l, i) => { x.fillText(l, tx, ty + i * tp * 1.25); SHOWN.add(`tab:${l}`); });
         x.fillStyle = "#1a1924"; rr(x, X0 - 6, Y, RW + 16, h, 12); x.fill();
         if (!row.r.length) { fnt(x, 500, fs, SANS); x.fillStyle = C.ink3; x.fillText(w("none_row"), X0 + 8, Y + h / 2 + fsE * 0.35); }
         fnt(x, 500, fs, SANS);
@@ -642,7 +690,7 @@
           const c = row.r[i], [px, ln] = row.pos[i], X = X0 + px + gap / 2;
           await mark(x, c, X, cy(ln) + Math.round((lineH - rowP - ic) / 2), ic);
           fnt(x, 500, fs, SANS); x.fillStyle = C.ink; x.fillText(name(c), X + ic + 8, ty2(ln));
-          if (upRecent(c)) { const nw = x.measureText(name(c)).width; x.fillStyle = C.yes; x.fillText(" ▲", X + ic + 8 + nw, ty2(ln)); }
+          if (upRecent(c)) { const nw = x.measureText(name(c)).width; x.fillStyle = C.yes; x.fillText(" ▲", X + ic + 8 + nw, ty2(ln)); SHOWN.add("up-mark"); }
         }
         if (shown < row.r.length) { const lp = shown ? row.pos[shown - 1] : [0, 0]; fnt(x, 500, fs, SANS);
           const lx = shown ? lp[0] + nmW(row.r[shown - 1]) : 0;
@@ -698,7 +746,7 @@
       const body = d.t.map((t, i) => { fnt(x, 500, 22, SANS); return whole(x, t || "—", wd[3 + i], 4) || clamp(x, t || "—", wd[3 + i], 4); });
       return Object.assign({}, d, { nm, sn, use, note, body, h: rowH(d, wd) }); });
     /* the published figures' sources, in one note under the table: "Source: Glassnode (Bitcoin) · …" */
-    const srcs = data.filter((d) => d.es).map((d) => zh() ? `${SF.pub(d.c)}（${d.nm}）` : `${SF.pub(d.c)} (${d.nm})`);
+    const srcs = data.filter((d) => d.es).map((d) => zh() ? `${srcOf(SF.pub(d.c))}（${d.nm}）` : `${srcOf(SF.pub(d.c))} (${d.nm})`);
     fnt(x, 500, 22, SANS); const fnL = srcs.length ? whole(x, w("src_l") + srcs.join(" · "), full, 2) || clamp(x, w("src_l") + srcs.join(" · "), full, 2) : [];
     const fnH = fnL.length ? fnL.length * blh + 6 : 0;
     fnt(x, 600, 21, SANS); const hl = heads.map((h, i) => h ? (whole(x, h, wd[i], 1) || whole(x, h, wd[i], 2) || clamp(x, h, wd[i], 2)) : []);
@@ -822,7 +870,7 @@
     api.minFont = MIN; api.cuts = CUTS; api.band = settle(x, W2, H); api.rows = job.kind === "compare" ? ROWS : 0; api.roles = ROLE; api.shown = [...SHOWN];
     return cv;
   }
-  const api = window.PQCards = { minFont: 0, cuts: [], band: 0, draw, meta, SIZES, scopeIds, titleFor, top20, chainOf, lead, scheme, exposed, nextStep, deadline, canUse, hookOf, upRecent, w,
+  const api = window.PQCards = { minFont: 0, cuts: [], band: 0, wrapAt: (text, maxW, px = 22) => { const c = document.createElement("canvas").getContext("2d"); c.font = `500 ${px}px ${SANS}`; return wrap(c, text, maxW); }, draw, meta, SIZES, scopeIds, titleFor, top20, chainOf, lead, scheme, exposed, nextStep, deadline, canUse, hookOf, upRecent, w,
     /* for scripts/og_cards.py: one job in, a PNG data URL out */
     png: async (job) => (await draw(job)).toDataURL("image/png") };
 })();

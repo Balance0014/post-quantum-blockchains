@@ -47,6 +47,13 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
         // every published exposure figure (and, on a chain's image, its stage rule) names its source on the image (专页 12-10)
         for (const id of j.kind === 'chain' ? [j.id] : j.kind === 'compare' ? j.ids : []) { const e = FACT.exposed(P.chainOf(id));
           if (e.srcL && (j.kind === 'chain' || e.big) && !P.shown.includes(`expo-src:${id}`)) out.push(`${JSON.stringify(j)}: no source for what ${id} still exposes`); }
+        // 专页 12-10: a source names its publisher, never a bare domain; a ▲ has its key on the image; a row's label never
+        // ends in "·" with its count on the next line; a figure is not printed again in the line under it
+        for (const s of P.shown.filter((t) => t.startsWith('src:'))) if (/^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(s.slice(4).trim())) out.push(`${JSON.stringify(j)}: source is a bare domain: ${s.slice(4)}`);
+        if (P.shown.includes('up-mark') && !P.shown.includes('up-key')) out.push(`${JSON.stringify(j)}: ▲ without its key`);
+        for (const s of P.shown.filter((t) => t.startsWith('tab:'))) if (/(^\s*·|·\s*$)/.test(s.slice(4))) out.push(`${JSON.stringify(j)}: row label split at "·": ${s.slice(4)}`);
+        const big = (P.shown.find((t) => t.startsWith('big:')) || '').slice(4), wt = (P.shown.find((t) => t.startsWith('what:')) || '').slice(5);
+        if (big && String(j.n || '').startsWith('expo-') && wt.includes(big)) out.push(`${JSON.stringify(j)}: the figure ${big} is printed again under it`);
         for (const k of ['head', 'key', 'hook']) { const v = P.roles[k];
           if (v == null) { if (k !== 'key' || !noKey) out.push(`${JSON.stringify(j)}: no ${k} recorded`); } else if (v < MIN[k]) out.push(`${JSON.stringify(j)}: ${k} ${v} px, under ${MIN[k]}`); } }
       return { n: jobs.length, out };
@@ -191,6 +198,22 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
       return { tag, x, t, after: window.PQCards.shown.includes('new:bitcoin') }; });
     expect(r.tag).toContain('class="newb"');
     expect([r.x, r.t, r.after]).toEqual([true, true, false]);
+  });
+
+  test('Lines break only between Chinese words and never between a number and its unit (专页 12-10)', async ({ page, u }) => {
+    await page.goto(u('make/'));
+    await drawn(page);
+    const bad = await page.evaluate(() => {
+      const seg = new Intl.Segmenter('zh', { granularity: 'word' }), out = [];
+      for (const t of ['暂无抗量子签名方案', '余额最大的 1,000 个账户里有 2,050 万枚 ETH', '604 万枚 BTC（占已发行量的 30.2%）', '20.5 million ETH in the 1,000 largest accounts', '6.04 million BTC (30.2% of issued supply)']) {
+        const starts = new Set([...seg.segment(t)].map((g) => g.index));
+        for (let wd = 40; wd <= 600; wd += 6) { const ls = window.PQCards.wrapAt(t, wd); let off = 0;
+          for (let i = 0; i < ls.length - 1; i++) { off = t.indexOf(ls[i + 1], off + ls[i].length - 1); const a = t.slice(0, off).trimEnd(), b = t.slice(off);
+            if (/[一-鿿]$/.test(a) && /^[一-鿿]/.test(b) && !starts.has(off)) out.push(`${t} @${wd}: inside a word: ${ls[i]} | ${ls[i + 1]}`);
+            if (/\d$/.test(a) && /^([万亿千百枚个条项年月日天倍%％]|million|billion)/.test(b)) out.push(`${t} @${wd}: number and unit apart: ${ls[i]} | ${ls[i + 1]}`);
+            if (/[万亿千百]$/.test(a) && /^[枚个条]/.test(b)) out.push(`${t} @${wd}: unit split: ${ls[i]} | ${ls[i + 1]}`); } } }
+      return out; });
+    expect(bad).toEqual([]);
   });
 
   test('A 16:9 comparison whose rows need more room (long names and notes) takes the square, and says why', async ({ page, u, lang }) => {
