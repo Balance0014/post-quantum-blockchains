@@ -159,6 +159,7 @@ kbd{font:500 11px/1 var(--f-mono);border:1px solid var(--line-2);border-bottom-w
 .callout.warn,.stale{background:var(--warn-bg);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
 .stale{margin:0;padding:var(--sp-3) var(--sp-4);border-radius:var(--r-md);font-size:var(--t-md);border:1px solid}
 /* definitions: every label explains itself on hover, focus or tap */
+.kp{white-space:nowrap}
 .term{border-bottom:1px dotted color-mix(in srgb,currentColor 55%,transparent);cursor:help}
 :is(h1,h2,h3) .term.nb,.answer .facts .nw{white-space:nowrap} /* a short defined term in a heading, and the network dot with its first word, never split */
 @media (max-width:640px){:is(h1,h2,h3) .term.nb{white-space:normal}.answer .facts dd{overflow-wrap:anywhere}} /* phones: wrap rather than widen the page */

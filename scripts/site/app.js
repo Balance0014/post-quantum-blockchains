@@ -11,7 +11,7 @@ let HYD = !PRE && !!document.querySelector("#app > *");
 let VIEW_NOW = "";
 /* one placement rule (专页 12-10): "Share this page" sits after the page's lede when one follows the title, else right after the title */
 const LEDE_AFTER_H1 = /<\/h1>(\s*<p\b[^>]*(?:class="(?:lede|vw-d)\b[^"]*"|data-desc)[^>]*>[\s\S]*?<\/p>)?/;
-const put = (id, html) => { if (HYD) return; let h = oneDateStyle(typeof html === "function" ? html() : html);
+const put = (id, html) => { if (HYD) return; let h = zhKeep(oneDateStyle(typeof html === "function" ? html() : html));
   if (id === "app" && pgPath(VIEW_NOW) != null && (VIEW_NOW !== "home" || D.page === "home")) h = h.includes("<!--pg-share-->") ? h.replace("<!--pg-share-->", () => pgShare(VIEW_NOW)) : h.replace(LEDE_AFTER_H1, (m, lede) => `</h1>${lede || ""}${pgShare(VIEW_NOW)}`);
   h = tocRows(h); /* after the share button goes in: on a text page it is one more block beside the contents list */
   if (PRE) OUT[id] = h; else document.getElementById(id).innerHTML = h; };
@@ -40,6 +40,24 @@ const ISO_DAY = /(?<![\w/.-])(\d{4})-(\d{2})-(\d{2})(?![\w/]|-\w)/g; /* never a 
 /* English pages: the hover title and the label read aloud are text a reader meets too (双语审稿 E1) */
 const tagDates = (x) => window.PQ.lang !== "en" || /^<(script|style|code|pre|textarea|blockquote)\b/.test(x) ? x
   : x.replace(/\b(title|aria-label)="([^"]*)"/g, (_, k, v) => `${k}="${v.replace(ISO_DAY, (d) => fmtDate(d))}"`);
+/* 0.7.8 (专页 12-10): on a narrow phone (360-390 px) a Chinese line never starts with closing punctuation or a "·" separator,
+   and a number never sits on one line with its word on the next (7 / 天, 第 / 3). Three rules on the page's markup, outside
+   code and charts: a space between a number and a Chinese character, either way round, is a no-break space; so is the
+   space before a "·" separator, which keeps the dot at the end of its line; and a short link, term or tag followed by closing
+   punctuation is held together with it (.kp), because Chrome breaks at the end of such an element even before 、 or 」. */
+const ZH_KEEP_SKIP = /(<(script|style|code|pre|textarea|svg)\b[\s\S]*?<\/\2>)/;
+const ZH_CJK = "\u3400-\u9fff";
+const zhKeep = (h) => window.PQ.lang !== "zh" ? h : h.split(ZH_KEEP_SKIP).map((x, i) => i % 3 === 1 ? x : i % 3 === 2 ? "" : x
+  .replace(/([「『（《“‘]?)(<(a|span|b|strong|em|i)\b[^>]*>[^<]{1,14}<\/\3>)([、，。；：？！）」』】》”’…%]+)/g, '<span class="kp">$1$2$4</span>')
+  .split(/(<[^>]*>)/).map((t, j) => j % 2 ? t : t
+    /* a web address written out in the text may break after any "/" (<wbr>): left whole, it is broken wherever it overflows,
+       even right before the 「；」 after it */
+    .replace(/\b(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s<（）；，。、]+)+/gi, (u) => u.replace(/\/(?=.)/g, "/<wbr>"))
+    .replace(new RegExp(`([\\d%]) (?=[${ZH_CJK}])`, "g"), "$1\u00a0").replace(new RegExp(`([${ZH_CJK}]) (?=\\d)`, "g"), "$1\u00a0").replace(/ ·(?= )/g, "\u00a0·")).join("")
+  .replace(new RegExp(`([\\d%])(</(?:a|b|strong|span|em)>) (?=[${ZH_CJK}])`, "g"), "$1$2\u00a0")
+  .replace(new RegExp(`([${ZH_CJK}]) (<(?:a|b|strong|span|em)\\b[^>]*>\\d)`, "g"), "$1\u00a0$2")).join("")
+  /* the same at the edge of a code element (its inside is left as it is): 写成 <code>1 / 3 / 5</code> */
+  .replace(new RegExp(`([${ZH_CJK}]) (<code\\b[^>]*>\\d)`, "g"), "$1\u00a0$2").replace(new RegExp(`(\\d</code>) (?=[${ZH_CJK}])`, "g"), "$1\u00a0");
 const oneDateStyle = (h) => h.split(/(<(script|style|code|pre|textarea|blockquote)\b[\s\S]*?<\/\2>|<[^>]*>)/).map((x, i) => (i % 3 === 1 ? tagDates(x) : i % 3 === 2 ? ""
   : window.PQ.lang === "en" ? x.replace(ISO_DAY, (d) => fmtDate(d))
   : x.replace(/(\d{4}) ?年 ?(\d{1,2}) ?月 ?(\d{1,2}) ?日 ?(?=([\u4e00-\u9fff0-9A-Za-z])?)/g, (_, y, m, d, nx) => `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}${nx ? " " : ""}`))).join("");
@@ -3007,7 +3025,12 @@ function snippets(c, e, l) {
     card: `<div><a href="${page}"><img src="${e.card[l]}" alt="${alt}" width="360" height="112"></a>\n<p style="margin:4px 0 0;font:12px/1.4 sans-serif;color:#5b5873">${credit}</p></div>`,
   };
 }
-const snipBox = (id, label, code) => `<div class="snip"><div class="snip-h"><span>${esc(label)}</span><button type="button" class="btn sm" data-copy="${id}">${esc(L("copy"))}</button></div><pre class="mono" id="${id}">${esc(code)}</pre></div>`;
+const snipBox = (id, label, code) => `<div class="snip"><div class="snip-h"><span>${esc(label)}</span><button type="button" class="btn sm" data-copy="${id}">${esc(L("copy"))}</button></div><pre class="mono" id="${id}">${zhKeepPre(esc(code))}</pre></div>`;
+/* a copy box (a citation, code) keeps its characters as they are, since they are what gets copied: in Chinese a number and the
+   Chinese characters beside it, and a "·" with the word before it, are held together by nowrap spans instead of no-break spaces */
+const zhKeepPre = (t) => lang !== "zh" ? t : t
+  .replace(new RegExp(`(?:[${ZH_CJK}] )?\\d+(?:[,.]\\d+)*%?(?: [${ZH_CJK}] \\d+(?:[,.]\\d+)*%?)*(?: [${ZH_CJK}])?`, "g"), (m) => / /.test(m) ? `<span class="kp">${m}</span>` : m)
+  .replace(/([^\s>]) ·(?= )/g, '<span class="kp">$1 ·</span>');
 /* each preview carries its real size (e.w, from the build), so the copy buttons below stay put while the images load: a tap
    meant for Copy never lands on the next row (an iPhone moved them 80 px, 12-09) */
 /* the previews load from this site itself (so they also work before launch and in a local preview); the copied code keeps the full address */
@@ -4063,6 +4086,15 @@ function glossify(root) {
       span.className = "term gl"; span.tabIndex = 0;
       span.dataset.title = g.t; span.dataset.def = g.d;
       mid.replaceWith(span); span.appendChild(mid);
+      /* a term is nowrap, and Chrome breaks at its end even before 、 or 」: the term and the punctuation around it stay together */
+      /* so is a character joined to the term by a no-break space (a number and its word, zhKeep): Chrome breaks there too */
+      const cl = /^(?:[、，。；：？！）」』】》”’…%,.;:?!)]+|\u00a0[^\s])/.exec(rest.nodeValue), op = /(?:[「『（《“‘(]|[^\s]\u00a0)$/.exec(node.nodeValue);
+      if ((cl || op) && m[0].length <= 14) {
+        const kp = document.createElement("span"); kp.className = "kp"; span.before(kp);
+        if (op) kp.append(node.splitText(node.nodeValue.length - op[0].length));
+        kp.append(span);
+        if (cl) { const after = rest.splitText(cl[0].length); kp.append(rest); seen.add(g.t); node = after; continue; }
+      }
       seen.add(g.t); node = rest;
     }
   }
