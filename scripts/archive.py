@@ -30,7 +30,7 @@ import build_site as B  # noqa: E402
 import embeds as E  # noqa: E402
 
 ROOT = B.ROOT
-DATA_FILES = ('chains.csv', 'chains.json', 'chart-top-stages.csv', 'chart-mainnet-since.csv', 'chart-milestones-month.csv', 'stage-history.csv')
+DATA_FILES = ('chains.csv', 'chains.json', 'chart-top-stages.csv', 'chart-mainnet-since.csv', 'chart-milestones-month.csv', 'chart-algorithm-map.csv', 'stage-history.csv')
 
 
 def current():

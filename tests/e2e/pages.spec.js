@@ -776,7 +776,18 @@ test.describe('Sharing and citing', () => {
       await expect(page.locator('figure.fig .share-pop .sp-dl a[href$=".png"]')).toHaveCount(n);
       await expect(page.locator('figure.fig .share-pop .sp-dl a[href$=".svg"]')).toHaveCount(n);
       await expect(page.locator('.share-pop :not(.sp-dl) > a[href$=".png"], .share-pop :not(.sp-dl) > a[href$=".svg"]')).toHaveCount(0);
+      // one menu, one order on every chart (专页 12-10): share targets, the link, a divider, one Download group (PNG, SVG, CSV),
+      // then Cite
+      const orders = await page.locator('figure.fig .share-pop').evaluateAll((ps) => ps.map((pop) => [...pop.children].map((e) =>
+        e.matches('.sp-net') ? 'targets' : e.querySelector('.sp-l') ? 'link' : e.matches('hr.sp-div') ? 'divider'
+          : e.matches('.sp-dlg') ? `download:${[...e.querySelectorAll('.sp-dl a')].map((a) => a.textContent.trim()).join(',')}` : e.matches('.sp-cite') ? 'cite' : 'other')
+        .filter((k) => k !== 'other').join(' > ')));
+      expect(orders).toEqual(Array(n).fill('targets > link > divider > download:PNG,SVG,CSV > cite'));
     }
+    // the attention chart offers its image in the same order
+    await page.goto(u('attention/'));
+    await expect(page.locator('[data-att-dl]')).toHaveText(['PNG', 'SVG']);
+    await page.goto(u(''));
     const fold = page.locator('#fig-stages .mf-b[aria-expanded="false"]'); // phones show the chart folded at first
     if (await fold.isVisible()) await fold.click();
     const b = page.locator('#fig-stages .share-b');

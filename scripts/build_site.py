@@ -1652,6 +1652,9 @@ def write_csv(path, header, rows):
     path.write_text(buf.getvalue(), encoding='utf-8')
 
 
+ALGO_MAP_FAMS = ('lattice', 'hash', 'multivariate', 'code', 'isogeny', 'mpcith', 'symmetric', 'other')  # the order of NFAMS in app.js
+
+
 def write_chart_files(out, views, months):
     """One CSV per home page chart, holding exactly the numbers the chart draws ("Download data" under each chart)."""
     d = out / 'data'
@@ -1664,6 +1667,13 @@ def write_chart_files(out, views, months):
               [(v['since']['date'], v['id'], v['name'], v['stage'], v['since']['basis'], v['since']['grade'], i + 1, v['since']['source_url'], v['category'])
                for i, v in enumerate(dated)])
     write_csv(d / 'chart-milestones-month.csv', ('month',) + tuple(months['types']), months['months'])
+    # the algorithm map (0.7.6, 专页 12-10: every chart offers PNG, SVG and CSV): chains at stage 2 or higher by signature
+    # family and stage, as the chart counts them (a chain using two families counts in both rows)
+    am = [v for v in views if v['stage'] >= 2 and v['nist']]
+    fams = [f for f in ALGO_MAP_FAMS if any(n['fam'] == f for v in am for n in v['nist'])]
+    write_csv(d / 'chart-algorithm-map.csv', ('family', 'stage', 'chains', 'chain_ids'),
+              [(f, s, len(ids), ' '.join(ids)) for f in fams for s in range(2, 6)
+               for ids in [sorted({v['id'] for v in am if v['stage'] == s and any(n['fam'] == f for n in v['nist'])})] if ids])
 
 
 def write_history_file(out, views, methods):

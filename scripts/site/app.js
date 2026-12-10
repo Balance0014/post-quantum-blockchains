@@ -333,7 +333,7 @@ const UI = {
     fx_fix: "A stage or a fact is wrong", fx_fix_d: "Say what should change and link the primary source: code at a fixed version, a release, on-chain data or the proposal itself.", fx_fix_b: "Report a correction",
     fx_rules: "What counts as evidence", fx_rules_l: ["Running code, on-chain parameters and proposals in a project's own proposal process set a stage.", "A project's own statement alone reaches stage 2 at most.", "Media articles and posts are leads, not evidence.", "When we change a stage, the change and its source go on the chain's page and into the change log."],
     tb_share: "Share this view",
-    share: "Share", sh_page: "Share this page", sh_to: "Share to", sh_more: "More…", sh_link: "Link", sh_data: "Data", sh_img: "Image", crd_v: (v) => `data v${v}`, crd_id: "ID", cite_b: "Copy citation", cite_one: "One line", cite_pop: "Copy a citation",
+    share: "Share", sh_page: "Share this page", sh_to: "Share to", sh_more: "More…", sh_link: "Link", sh_dl: "Download", crd_v: (v) => `data v${v}`, crd_id: "ID", cite_b: "Copy citation", cite_one: "One line", cite_pop: "Copy a citation",
     cite_line: (u, d, v) => `Data: Post-Quantum Blockchains (${u}) · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014), data checked ${d}, data version ${v}.`,
     shot_l1: "Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · @balance0014", shot_l2: (d, v, id) => `Data as of ${d} · data version ${v} · chart ${id} · Free to quote with a credit`,
     card_l1: (nm, s, sn) => [nm, `: stage ${s} · ${sn}`], card_l2: (d) => `Data checked ${d} · github.com/Balance0014/post-quantum-blockchains`, card_id: "Chart",
@@ -668,7 +668,7 @@ const UI = {
     fx_fix: "阶段或事实写错了", fx_fix_d: "写清哪里该改，附上一手出处：固定版本的代码、版本发布、链上数据或提案原文。", fx_fix_b: "提交纠错",
     fx_rules: "什么算证据", fx_rules_l: ["在跑的代码、链上参数、项目自己提案流程里的提案，才能评定阶段。", "只有项目方自己的说法，最多到阶段 2。", "媒体文章和帖子只当线索，不当证据。", "调整阶段时，改动和出处都写在链页上，并记进更新记录。"],
     tb_share: "分享这个视图",
-    share: "分享", sh_page: "分享这一页", sh_to: "分享到", sh_more: "更多…", sh_link: "链接", sh_data: "数据", sh_img: "图片", crd_v: (v) => `数据版本 v${v}`, crd_id: "编号", cite_b: "复制引用", cite_one: "一句话", cite_pop: "复制引用",
+    share: "分享", sh_page: "分享这一页", sh_to: "分享到", sh_more: "更多…", sh_link: "链接", sh_dl: "下载", crd_v: (v) => `数据版本 v${v}`, crd_id: "编号", cite_b: "复制引用", cite_one: "一句话", cite_pop: "复制引用",
     cite_line: (u, d, v) => `出处：抗量子区块链进度表（${u}） · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014），数据核对 ${d}，数据版本 ${v}。`,
     shot_l1: "抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · @balance0014", shot_l2: (d, v, id) => `数据截至 ${d} · 数据版本 ${v} · 图号 ${id} · 引用注明出处即可`,
     card_l1: (nm, s, sn) => [nm, `：阶段 ${s} · ${sn}`], card_l2: (d) => `数据核对 ${d} · github.com/Balance0014/post-quantum-blockchains`, card_id: "图号",
@@ -1664,11 +1664,12 @@ function shareMenu(o) {
   const rows = [
     `<div class="sp-r sp-net"><b>${esc(L("sh_to"))}</b><div class="sp-n">${SHARE_NETS.map(([k, n]) => `<a class="btn sm" data-net="${k}" data-u="${esc(o.url)}" data-t="${esc(o.title || D.share_t || L("brand_name"))}" href="${esc(shareURL(k, o.url, o.title || D.share_t || L("brand_name")))}" target="_blank" rel="noopener">${n}</a>`).join("")}<button type="button" class="btn sm sp-sys" data-shs="${esc(o.url)}" data-t="${esc(o.title || D.share_t || L("brand_name"))}" hidden>${esc(L("sh_more"))}</button></div></div>`,
     `<div class="sp-r"><b>${esc(L("sh_link"))}</b><div class="sp-l"><code class="mono">${citeFmt(o.url)}</code><button type="button" class="btn sm" data-shu="${esc(o.url)}">${esc(L("copy"))}</button></div></div>`,
+    /* 0.7.6 (专页 12-10): one menu on every chart, in one order: share targets and the link, a divider, one Download group
+       (the chart as PNG and SVG, then its data as CSV), then Cite. The images are the archived originals of this data version,
+       with our credit and the chart ID printed on them; none while the archive does not match the data (hasShot). */
+    `<hr class="sp-div">`,
+    (o.img && hasShot(o.img)) || o.csv ? `<div class="sp-r sp-dlg"><b>${esc(L("sh_dl"))}</b><span class="sp-dl">${o.img && hasShot(o.img) ? ["png", "svg"].map((x) => `<a href="${shotURL(o.img, x)}" download="post-quantum-blockchains-v${SH.v}-${o.img}${lang === "zh" ? "-zh" : ""}.${x}">${ICON_DL}<span>${x.toUpperCase()}</span></a>`).join("") : ""}${o.csv ? `<a href="${D.base}data/${o.csv}" download>${ICON_DL}<span>CSV</span></a>` : ""}</span></div>` : "",
     `<details class="sp-r sp-cite"><summary>${ICON_QUOTE}<b>${esc(L("cite_b"))}</b>${ICON_CHEV}</summary>${citeSet(o.url, o.date).map(([h], i) => `<div class="cp-r"><div class="cp-h"><b>${esc(h)}</b><button type="button" class="btn sm" data-shc>${esc(L("copy"))}</button></div>${citeCode(i, o.url, o.date, `${pop}-c${i}`, "pre")}</div>`).join("")}</details>`,
-    /* 0.7.6 (专页 12-10): the chart as an image, PNG and SVG, the archived original of this data version with our credit and
-       its chart ID printed on it; none while the archive does not match the data (hasShot) */
-    o.img && hasShot(o.img) ? `<div class="sp-r"><b>${esc(L("sh_img"))}</b><span class="sp-dl">${["png", "svg"].map((x) => `<a href="${shotURL(o.img, x)}" download="post-quantum-blockchains-v${SH.v}-${o.img}${lang === "zh" ? "-zh" : ""}.${x}">${ICON_DL}<span>${x.toUpperCase()}</span></a>`).join("")}</span></div>` : "",
-    o.csv ? `<div class="sp-r"><b>${esc(L("sh_data"))}</b><a href="${D.base}data/${o.csv}" download>${ICON_DL}<span>${esc(L("fig_dl"))}</span></a></div>` : "",
     o.embed ? `<details class="sp-r embx" id="d-embed"><summary>${esc(L("emb_btn"))}${ICON_CHEV}</summary><div class="embx-b">${o.embed}</div></details>` : "",
     o.foot || "",
     o.src ? `<p class="sp-src note-small">${o.src}</p>` : "",
@@ -1986,7 +1987,7 @@ function algoMapHTML() {
   /* 12-03: when a chain counts in two rows, the line beside the total says so (not a note under the table) */
   const rowSum = fams.reduce((a, f) => a + new Set(ST.flatMap((s) => cell(f, s).map((c) => c.id))).size, 0);
   const lists = fams.flatMap((f) => ST.map((s) => { const l = cell(f, s); return l.length ? `<div data-for="${f}-${s}" hidden><p class="am-lh">${esc(L("nfam")[f])} · ${esc(stageTitle(s))}</p><ul class="am-cl">${l.map((c) => `<li><a href="${chainURL(c.id)}">${chainIcon(c, 16)}${esc(name(c))}</a></li>`).join("")}</ul></div>` : ""; })).join("");
-  return fig({ id: "fig-algo", h: "h3", title: L("am_title"), sub: esc(L("am_note2")(cs.length, rowSum > cs.length)), src: `${SRC_CHAINS} · <a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener">NIST ↗</a>`,
+  return fig({ id: "fig-algo", h: "h3", csv: "chart-algorithm-map.csv", title: L("am_title"), sub: esc(L("am_note2")(cs.length, rowSum > cs.length)), src: `${SRC_CHAINS} · <a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener">NIST ↗</a>`,
     body: `<div class="amx-w"><table class="amx" id="amap"><thead>${head}</thead><tbody>${body}</tbody></table></div><div class="am-list" id="am-list" hidden>${lists}</div><p class="fine-note">${esc(L("am_key"))}</p>` });
 }
 /* layer 2: the five questions a holder asks; each card states its rule and opens the matching table */
@@ -3528,7 +3529,7 @@ function renderAttention() {
       <div class="att-ctl" role="group" aria-label="${esc(L("at_ctl"))}"><span class="att-g">${btn("range", "2y", L("at_r2"))}${btn("range", "5y", L("at_r5"))}${btn("range", "all", L("at_rall"))}</span><span class="att-sep"></span><span class="att-g">${btn("gran", "w", L("at_gw"))}${btn("gran", "m", L("at_gm"))}</span><span class="att-sep"></span><span class="att-g">${btn("log", "false", L("at_lin"))}${btn("log", "true", L("at_log"))}</span></div></div>
       <p class="att-key">${[["en", "at_en"], ["zh", "at_zh"], ["other", "at_other"]].map(([k, t]) => `<span><i style="background:${ATT_C[k]}"></i>${esc(L(t))}</span>`).join("")}<span><i class="att-k-flag"></i>${esc(L("at_k_flag"))}${info(L("at_ch_note")(R.peak_ratio, N0(R.peak_min)), L("at_k_flag"))}</span><span class="att-k-l7"><i class="att-k-dot"></i>${esc(L("at_mark"))}</span><span class="att-k-runl"><i class="att-k-run" hidden></i><span>${esc(runTxt())}</span></span></p>
       <div class="att-chart" id="att-chart">${attChart(pick(), eps, false)}<div class="att-tip" id="att-tip" hidden></div></div>
-      <div class="fig-f att-f"><span class="row-btns"><button type="button" class="btn sm" data-att-dl="svg">${ICON_DL}SVG</button><button type="button" class="btn sm" data-att-dl="png">${ICON_DL}PNG</button></span></div></section>
+      <div class="fig-f att-f"><span class="row-btns"><button type="button" class="btn sm" data-att-dl="png">${ICON_DL}PNG</button><button type="button" class="btn sm" data-att-dl="svg">${ICON_DL}SVG</button></span></div></section>
     ${wikiHTML()}
     <section class="att-sec" aria-labelledby="att-ev-h"><h2 id="att-ev-h">${esc(L("at_ev_h"))}</h2><p class="note-small">${esc(L("at_ev_p"))}</p><ol class="att-evs">${rows}</ol>${noCause.length ? `<p class="note-small">${esc(L("at_ev_none_n"))}</p>` : ""}</section>
     <section class="att-sec" aria-labelledby="att-dl-h"><h2 id="att-dl-h">${esc(L("at_dl_h"))}</h2>

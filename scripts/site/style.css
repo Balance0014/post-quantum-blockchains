@@ -1650,7 +1650,7 @@ body:has(.fsheet.open) .totop{display:none}
 .sp-l code{flex:1;min-width:0;font-size:12px;color:var(--ink-2);background:var(--bg);padding:6px 8px;border-radius:6px;overflow-wrap:break-word}
 .sp-l code .nw,.share-pop pre .nw{white-space:nowrap}
 .sp-r > a{display:inline-flex;align-items:center;gap:6px}
-.sp-dl{display:flex;flex-wrap:wrap;gap:var(--sp-4)}.sp-dl > a{display:inline-flex;align-items:center;gap:6px}
+.sp-dl{display:flex;flex-wrap:wrap;gap:var(--sp-4)}.sp-div{border:0;border-top:1px solid var(--line);margin:0;width:100%}.sp-dl > a{display:inline-flex;align-items:center;gap:6px}
 .sp-cite > summary,.share-pop .embx > summary{cursor:pointer;color:var(--ink-2);font-size:var(--t-xs);list-style:none;display:inline-flex;align-items:center;gap:6px}
 .sp-cite > summary::-webkit-details-marker{display:none}
 .sp-cite[open] > summary .chev{transform:rotate(180deg)}
