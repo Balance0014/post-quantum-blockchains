@@ -1882,6 +1882,7 @@ main:focus{outline:none}
 .sr-cl a{color:var(--ink)}
 .sr-go{font-weight:500;color:var(--accent-ink)}
 .ychart{grid-template-columns:minmax(0,1fr)}
+.ychart,.cum{padding-top:20px} /* room for the tallest bar's count and the step line's total, clear of the row above */
 .ychart .mbars{background:none} /* no y axis: each bar carries its own count, so grid lines would point at nothing */
 .ychart button.mc{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;width:100%;cursor:pointer}
 .ychart button.mc[aria-expanded="true"]{background:color-mix(in srgb,var(--accent) 12%,transparent)}

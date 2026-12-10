@@ -1936,7 +1936,7 @@ function sinceHTML() {
       return n ? `<button type="button" class="mc yc" data-yr="${r.y}" aria-expanded="false" aria-controls="yr-list" aria-label="${esc(L("yr_bar")(r.y, n))}">${segs}<span class="yv">${n}</span></button>` : `<span class="mc yc" aria-hidden="true"></span>`;
     }).join("");
     const xl = years.map((r) => `<span><b>${r.y}</b></span>`).join("");
-    chart = `<div class="mchart ychart"><div class="mplot"><div class="mbars grow-y" style="--cols:${years.length}">${cols}</div><div class="mx yx" aria-hidden="true" style="--cols:${years.length}">${xl}</div></div></div>`;
+    chart = `<div class="mchart ychart"><div class="mplot"><div class="mbars" style="--cols:${years.length}">${cols}</div><div class="mx yx" aria-hidden="true" style="--cols:${years.length}">${xl}</div></div></div>`;
     lists = years.filter((r) => r.inY.length).map((r) => `<div data-for="${r.y}" hidden><p class="am-lh">${r.y}</p><div class="yl">${r.inY.map(chip).join("")}</div></div>`).join("");
   }
   const sub = esc(L("yr_scope")(live.length)), und = undated.length ? `<p class="note-small">${esc(L("yr_undated")(undated.map(name).join(lang === "zh" ? "、" : ", ")))}</p>` : "";
@@ -2365,6 +2365,7 @@ function renderHome() {
   const q = document.getElementById("q");
   q.value = state.q; /* a link such as #chains?q=near fills the search box as well as the table */
   /* the list may change height while it is off screen (it is drawn lazily), which can stop a smooth scroll short; check where it ended */
+  let stopFix = () => {};
   const toTable = () => {
     const el = document.getElementById("chains");
     el.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
@@ -2379,6 +2380,7 @@ function renderHome() {
     const INPUT = ["wheel", "touchstart", "keydown", "pointerdown"];
     const ts = [];
     const stop = () => { ts.forEach(clearTimeout); INPUT.forEach((k) => window.removeEventListener(k, stop, true)); };
+    stopFix(); stopFix = stop; /* Back within those 1.8 s cancels them (popstate below): the reader is going back to where they were */
     setTimeout(() => INPUT.forEach((k) => window.addEventListener(k, stop, { capture: true, passive: true })), 0); /* after the click that called it */
     ts.push(setTimeout(fix, 900), setTimeout(() => { stop(); fix(); }, 1800));
   };
@@ -2477,7 +2479,7 @@ function renderHome() {
      follows a step between two #chains addresses is not a new link, so it neither scrolls nor rewrites the address */
   let popped = null;
   window.addEventListener("popstate", () => {
-    popped = location.hash; typing = false;
+    popped = location.hash; typing = false; stopFix();
     if (location.hash.startsWith("#chains?")) readHash();
     else if (!location.hash || location.hash === "#chains") Object.assign(state, DEFAULT);
     else return; /* another section's anchor (#charts, #questions): the table keeps what it shows */

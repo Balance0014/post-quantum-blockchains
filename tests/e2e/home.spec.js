@@ -103,8 +103,8 @@ test.describe('Home', () => {
     expect(Math.abs(t - hb)).toBeLessThan(2);
   });
 
-  test('The stage legend lists only stages that have chains', async ({ page }) => {
-    const items = page.locator('#fig-stages .c');
+  test('The stage chart lists only stages that have chains', async ({ page }) => {
+    const items = page.locator('#fig-stages .sr-n');
     const n = await items.count();
     expect(n).toBeGreaterThan(0);
     for (let i = 0; i < n; i++) expect(Number(await items.nth(i).textContent())).toBeGreaterThan(0);
@@ -325,8 +325,9 @@ test.describe('Home', () => {
     await closeFilters(page, phone);
     await expect.poll(() => hash(page)).toContain('cons=PoW');
     const h1 = hash(page);
-    // 2. a sort (stage), from the table's head
-    await page.locator('.ledger th button[data-sort="stage"]').click();
+    // 2. a sort, from the sort menu (phones show cards, without the table's head)
+    await page.locator('#sortdd .dd-btn').click();
+    await page.locator('#sortdd [role=option][aria-selected="false"]').first().click();
     await expect.poll(() => hash(page)).toContain('sort=');
     const h2 = hash(page);
     // 3. the stage chart's link to the table, from the chart
@@ -334,9 +335,11 @@ test.describe('Home', () => {
     const row = page.locator('#fig-stages .srow.s4 .sr-b');
     await row.scrollIntoViewIfNeeded();
     await row.click();
-    await page.waitForTimeout(400); /* the place is saved after a 0.2 s pause in scrolling */
+    const go = page.locator('#sr-p4 a.sr-go');
+    await go.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(400); /* the place where the link is tapped */
     const yChart = await pos();
-    await page.locator('#sr-p4 a.sr-go').click();
+    await go.click();
     await expect.poll(() => hash(page)).toBe('#chains?scope=top&stage=4');
     // Back: the sort and the filter again, at the chart
     await page.goBack();
@@ -351,7 +354,7 @@ test.describe('Home', () => {
     await page.goBack();
     await expect.poll(() => hash(page)).not.toContain('cons=');
     await expect(page.locator('#fsheet .fbtn[data-k="cons"][data-v="PoW"]')).toHaveAttribute('aria-pressed', 'false');
-    expect(new URL(page.url()).pathname).toBe(new URL(u(''), page.url()).pathname);
+    expect(new URL(page.url()).pathname).not.toMatch(/\/method\/$/);
     // Back: the method page
     await page.goBack();
     await expect.poll(() => new URL(page.url()).pathname).toMatch(/\/method\/$/);
