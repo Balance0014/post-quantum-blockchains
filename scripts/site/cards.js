@@ -701,7 +701,7 @@
     fnt(x, 600, 21, SANS); const hl = heads.map((h, i) => h ? (whole(x, h, wd[i], 1) || whole(x, h, wd[i], 2) || clamp(x, h, wd[i], 2)) : []);
     const hh = headH(wd);
     let gapR = 26; const total = () => hh + fnH + rows.reduce((t2, r) => t2 + r.h + gapR, 0);
-    while (total() > bottom - y && gapR > 6) gapR -= 2;
+    while (total() > bottom - y && gapR > 4) gapR -= 2;
     if (total() > bottom - y) CUTS.push(`compare rows: ${cs.map((c) => c.id).join(",")} need ${total()} of ${bottom - y} px`);
     x.fillStyle = C.ink3; hl.forEach((l, i) => { fnt(x, 600, 21, SANS); lines(x, l, X[i], y + 20, 22); }); y += hh;
     ROWS = 5;
@@ -725,21 +725,25 @@
     const land = W2 > H, pad = land ? 48 : 56;
     let y = await head(x, W2, pad, fmtDate(D.asof));
     const bottom = foot(x, W2, H, pad, { hook: m.hook, addr: m.addr, by: j.by, fix: SZ !== "og", fixId: m.fixId });
-    const t = fit(x, m.line, W2 - pad * 2, land ? 1 : 2, land ? [34] : [42, 38, 34], 600, HEAD); role("head", t.px); x.fillStyle = C.ink;
-    y = lines(x, t.ls, pad, y + t.px + 6, Math.round(t.px * 1.2)) + (land ? 4 : 14);
-    if (land) { await cmpLand(x, W2, cs, y, bottom, pad); return; }
+    let t = fit(x, m.line, W2 - pad * 2, land ? 1 : 2, land ? [34] : [42, 38, 34], 600, HEAD);
+    const ttl = () => { role("head", t.px); fnt(x, 600, t.px, HEAD); x.fillStyle = C.ink; y = lines(x, t.ls, pad, y + t.px + 6, Math.round(t.px * 1.2)) + (land ? 4 : 14); };
+    if (land) { ttl(); await cmpLand(x, W2, cs, y, bottom, pad); return; }
+    /* the square is measured first and drawn after: when the rows still need room with every cell in its short form, the
+       headline gives up its second line (one line at 34 to 30 px, the square's headline minimum) */
+    const tH = () => t.px + 6 + t.ls.length * Math.round(t.px * 1.2) + 14;
     /* the square: a column per chain; every row, each cell the full sentence where the rows fit, else the short form (next,
        then still exposed, then scheme); a row is never dropped (专页 12-10) */
     const gap = 18, cw = (W2 - pad * 2 - gap * (cs.length - 1)) / cs.length, X = (i) => pad + i * (cw + gap);
     const K = role("key", 27), klh = Math.round(K * 1.18), ms = 44;
-    /* a long name ("Canton Network" in four columns) takes two lines beside its mark, never an ellipsis */
-    const nfs = fnt(x, 600, 28, HEAD), nlh = Math.round(nfs * 1.12);
-    const nms = cs.map((c) => whole(x, name(c), cw - ms - 10, 1) || whole(x, name(c), cw - ms - 10, 2) || clamp(x, name(c), cw - ms - 10, 2));
-    const two = nms.some((l) => l.length > 1), headH = two ? Math.max(ms, nlh * 2) : ms;
-    for (let i = 0; i < cs.length; i++) { await mark(x, cs[i], X(i), y + (headH - ms) / 2, ms); fnt(x, 600, 28, HEAD); x.fillStyle = C.ink;
-      lines(x, nms[i], X(i) + ms + 10, two && nms[i].length > 1 ? y + nfs * 0.92 : y + headH / 2 + nfs * 0.36, nlh); }
-    y += headH + 22;
-    const fs = 22, lh = Math.round(Math.max(fs, FLOOR) * 1.25), labH = 34, gapR = 18, ph = K + 14;
+    /* a name too wide for its column ("QuantumCoin", "KuCoin Community Chain" in four columns) steps down in size, then
+       takes a third line, before anything is cut */
+    const nmW = cw - ms - 10, nmF = cs.map((c) => {
+      for (const n of [2, 3]) for (const px of n === 2 ? [28, 26, 24, 22] : [26, 24, 22]) { fnt(x, 600, px, HEAD); const l = (n === 2 && whole(x, name(c), nmW, 1)) || whole(x, name(c), nmW, n); if (l) return { px, l }; }
+      fnt(x, 600, 22, HEAD); return { px: 22, l: clamp(x, name(c), nmW, 3) }; });
+    const nms = nmF.map((o) => o.l), nlh = (i) => Math.round(nmF[i].px * 1.12);
+    const headH = Math.max(ms, ...nmF.map((o, i) => o.l.length > 1 ? nlh(i) * o.l.length : 0));
+    const avail = () => bottom - (y + tH() + headH + 22);
+    const fs = 22, lh = Math.round(Math.max(fs, FLOOR) * 1.25), labH = 34, ph = K + 14; let gapR = 18;
     const pws = cs.map((c) => { fnt(x, 600, K, MONO); return x.measureText(String(c.stage)).width + ph * 0.8; });
     const stL = cs.map((c, i) => { fnt(x, 500, fs, SANS); const m2 = cw - pws[i] - 10; return whole(x, stageName(c.stage), m2, 1) || whole(x, stageName(c.stage), m2, 2) || clamp(x, stageName(c.stage), m2, 2); });
     const stageH = Math.max(ph, ...stL.map((l) => l.length * lh));
@@ -753,14 +757,21 @@
     const fill = (b2, n) => { const ls = cellsOf(b2, n); cells[b2] = ls; caps[b2] = ls.every(Boolean) ? Math.max(...ls.map((l, i) => l.length + (b2 === 1 ? esL[i].length : 0))) : 99; };
     for (let b2 = 0; b2 < 3; b2++) fill(b2, 7);
     const height = () => stageH + gapR + labH + useH + gapR + caps.reduce((t, k2) => t + labH + k2 * lh + gapR, 0);
-    for (let stuck = new Set(), guard = 0; height() > bottom - y && guard < 60; guard++) {
+    const shrink = () => { for (let stuck = new Set(), guard = 0; height() > avail() && guard < 60; guard++) {
       const over = caps.findIndex((k2) => k2 === 99);
       let r = -1; if (over < 0) for (let i = 0; i < 3; i++) if (caps[i] > 1 && !stuck.has(i) && (r < 0 || caps[i] > caps[r])) r = i;
       if (r >= 0) { const ls = cellsOf(r, caps[r] - 1 - (r === 1 ? Math.max(...esL.map((l) => l.length)) : 0)); if (ls.every(Boolean) && ls.length) { const nc = Math.max(...ls.map((l, i) => l.length + (r === 1 ? esL[i].length : 0))); if (nc < caps[r]) { cells[r] = ls; caps[r] = nc; } else stuck.add(r); } else stuck.add(r); continue; }
+      if (over < 0 && gapR > 10) { gapR -= 2; continue; } /* tighter rows before any short form */
       const sw = over >= 0 && !short[over] ? over : [2, 1, 0].find((i) => !short[i]); if (sw == null) break;
       short[sw] = true; fill(sw, 7); stuck = new Set();
-    }
-    if (height() > bottom - y || caps.includes(99)) CUTS.push(`compare rows: ${cs.map((c) => c.id).join(",")} need ${height()} of ${bottom - y} px`);
+    } };
+    shrink();
+    if (height() > avail() && t.ls.length > 1) { const t1 = fit(x, m.line, W2 - pad * 2, 1, [34, 32, 30], 600, HEAD, false); if (t1.ls.length === 1) { t = t1; shrink(); } }
+    if (height() > avail() || caps.includes(99)) CUTS.push(`compare rows: ${cs.map((c) => c.id).join(",")} need ${height()} of ${avail()} px`);
+    ttl();
+    for (let i = 0; i < cs.length; i++) { await mark(x, cs[i], X(i), y + (headH - ms) / 2, ms); const px = fnt(x, 600, nmF[i].px, HEAD); x.fillStyle = C.ink;
+      lines(x, nms[i], X(i) + ms + 10, nms[i].length > 1 ? y + (headH - nlh(i) * nms[i].length) / 2 + px * 0.92 : y + headH / 2 + px * 0.36, nlh(i)); }
+    y += headH + 22;
     const extra = Math.max(0, Math.min(24, Math.floor((bottom - y - height()) / 5)));
     const sep = () => { x.strokeStyle = C.line; x.lineWidth = 1; x.beginPath(); x.moveTo(pad, y - 6); x.lineTo(W2 - pad, y - 6); x.stroke(); };
     const lab = (k2) => { fnt(x, 600, 22, SANS); x.fillStyle = C.ink3; x.fillText(w(k2), pad, y + 22); };

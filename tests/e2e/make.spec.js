@@ -32,6 +32,10 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
         for (let i = 0; i + 4 <= t20.length; i++) jobs.push({ kind: 'compare', size: z, scope: 'pick', ids: t20.slice(i, i + (z === 'x' ? 3 : 4)) });
         for (let i = 1; i < t20.length; i++) jobs.push({ kind: 'compare', size: z, scope: 'pick', ids: [t20[0], t20[i]] });
       }
+      // a reader can compare any chains: the square fits every pick (120 picks of 2 to 4 from all chains, a fixed seed);
+      // a 16:9 pick that does not fit takes the square in the maker (tested below), so 16:9 is held to the top 20 above
+      const all = D.chains.map((c) => c.id); let seed = 7; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+      for (let k = 0; k < 120; k++) { const pick = new Set(); while (pick.size < 2 + (k % 3)) pick.add(all[Math.floor(rnd() * all.length)]); jobs.push({ kind: 'compare', size: 'tg', scope: 'pick', ids: [...pick] }); }
       // and no empty band taller than 22% of the image between the first and last thing drawn (the blank-band lesson, 12-10)
       for (const j of jobs) { await P.draw(j); for (const t of P.cuts) out.push(`${JSON.stringify(j)}: ${t}`); if (P.band > 0.22) out.push(`${JSON.stringify(j)}: empty band ${P.band}`);
         if (j.kind === 'compare' && P.rows !== 5) out.push(`${JSON.stringify(j)}: ${P.rows} of 5 rows`);
@@ -186,6 +190,15 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
       return { tag, x, t, after: window.PQCards.shown.includes('new:bitcoin') }; });
     expect(r.tag).toContain('class="newb"');
     expect([r.x, r.t, r.after]).toEqual([true, true, false]);
+  });
+
+  test('A 16:9 comparison whose rows need more room (long names and notes) takes the square, and says why', async ({ page, u, lang }) => {
+    await page.goto(u('make/?k=compare&c=dash,xcoin,kcc&z=x'));
+    await drawn(page);
+    await expect(page.locator('[data-mk="size"][data-v="tg"]')).toHaveAttribute('aria-checked', 'true');
+    await expect(page.locator('[data-mk="size"][data-v="x"]')).toBeDisabled();
+    await expect(page.locator('#mk-n')).toContainText(lang === 'zh' ? '16:9 放不下' : 'more room than 16:9');
+    expect(await page.evaluate(() => window.PQCards.cuts)).toEqual([]);
   });
 
   test('A comparison of 4 chains takes the square: 16:9 holds 3 with every row (专页 12-10)', async ({ page, u }) => {
