@@ -1166,3 +1166,10 @@ test.describe('Each thing said once', () => {
     expect(w).toBeGreaterThan(pw * 0.97);
   });
 });
+
+// 0.7.6 (专页 12-10): the method versions table has no "Chains re-rated" column (the CSV keeps it)
+test('The method versions table shows version, date and what changed, and no re-rated chains column', async ({ page, u, lang }) => {
+  await page.goto(u('method/'));
+  await expect(page.locator('table.mvt thead th')).toHaveText(lang === 'zh' ? ['版本', '生效日期', '改了什么'] : ['Version', 'In effect from', 'What changed']);
+  await expect(page.locator('table.mvt tbody tr').first().locator('td')).toHaveCount(3);
+});
