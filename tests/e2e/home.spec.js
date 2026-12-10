@@ -388,7 +388,8 @@ test.describe('Home', () => {
     await page.locator('#dzq-i').press('Enter');
     await expect(page.locator('#dz-res')).toContainText('Bernstein');
     await expect(page.locator('#dz-res')).toBeInViewport();
-    expect(page.url()).toBe(url);
+    expect(new URL(page.url()).pathname, 'the results show in place, on the same page').toBe(new URL(url).pathname);
+    expect(new URL(page.url()).searchParams.get('q'), 'the name looked up is in the address (0.7.8 第 11 条)').toBe('Bernstein');
   });
 
   test('Question cards: each list folds open and closed, in place', async ({ page, phone }) => {
@@ -1185,3 +1186,29 @@ test('Phone layout (§5.7): compare with nothing picked, a chain page\'s info li
   });
   expect(solid).toBe(true);
 });
+
+// 0.7.8 第 11 条 (专页 12-10): switching language keeps the view: the address's query and # part go to the same page in the
+// other language, and the page shows the same choices there. Both directions (each project starts in its own language)
+const KEEP = [
+  { p: 'compare/?c=bitcoin,qrl', shown: (page) => expect(page.locator('.cmp-on .chip-x')).toHaveCount(2) },
+  { p: 'make/?k=chain&c=raqcoin', shown: async (page) => expect(new URL(page.url()).searchParams.get('c')).toBe('raqcoin') },
+  { p: 'designers/?q=ding', shown: async (page) => { await expect(page.locator('#dzq-i')).toHaveValue('ding'); await expect(page.locator('#dz-res')).not.toBeEmpty(); } },
+  { p: 'fix/?c=raqcoin', shown: async (page) => expect(new URL(page.url()).searchParams.get('c')).toBe('raqcoin') },
+  { p: 'x/#x?t=release', shown: (page) => expect(page.locator('[data-xt="release"][aria-pressed="true"]').first()).toBeAttached() },
+  { p: 'attention/#v?range=5y', shown: (page) => expect(page.locator('.att-ctl [data-range="5y"]')).toHaveAttribute('aria-pressed', 'true') },
+  { p: 'milestones/#v?rng=m3', shown: (page) => expect(page.locator('#app [data-rng="m3"]')).toHaveAttribute('aria-pressed', 'true') },
+  { p: '#chains?stage=4', shown: (page) => expect(page.locator('.fbtn[data-k="stage"][data-v="4"]').first()).toHaveAttribute('aria-pressed', 'true') },
+];
+for (const k of KEEP) {
+  test(`Language switch keeps the view (第 11 条): ${k.p}`, async ({ page, u }) => {
+    await page.goto(u(k.p));
+    await k.shown(page);
+    const before = new URL(page.url());
+    await page.locator('#lang').click();
+    await expect.poll(() => new URL(page.url()).pathname, 'the other language').not.toBe(before.pathname);
+    const after = new URL(page.url());
+    expect(after.search, 'the query goes along').toBe(before.search);
+    expect(decodeURIComponent(after.hash), 'the # part goes along').toBe(decodeURIComponent(before.hash));
+    await k.shown(page);
+  });
+}

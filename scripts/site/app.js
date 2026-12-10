@@ -3809,9 +3809,14 @@ function renderDesigners() {
     const a = e.target.closest("a[data-to]"); if (a) openTo(a.dataset.to);
     const b = e.target.closest("[data-dz]"); if (b) { inp.value = b.dataset.dz; document.getElementById("dzq").requestSubmit(); }
   });
+  /* 0.7.8 第 11 条 (专页 12-10): the name looked up is in the address (?q=), a step, read back on load, on Back and in the other
+     language */
+  let dzAddr = false;
   document.getElementById("dzq").addEventListener("submit", (e) => {
     e.preventDefault();
     const q = inp.value.trim().slice(0, 80), words = nameKey(q).split(" ").filter(Boolean);
+    if (!dzAddr) { const u = location.pathname + (q ? "?q=" + encodeURIComponent(q) : "") + location.hash; if (u !== location.pathname + location.search + location.hash) setURL(u, true); }
+    dzAddr = false;
     if (!words.length) { res.innerHTML = `<p class="note-small">${esc(L("q_empty_d"))}</p>`; inp.focus(); return; } /* 0.7.8 §五.6 */
     /* every word typed must start a word of the name, or of one of its other spellings on NIST's pages; as in the
        table, from four letters on one letter may be wrong (two from eight), and ü/ue, ö/oe, ä/ae, ß/ss all match */
@@ -3835,6 +3840,9 @@ function renderDesigners() {
     }
     res.innerHTML = asked + `<p>${esc(L("dz_found")(hits.length))}</p><ul class="dz-hits">${hits.slice(0, 10).map((p) => `<li class="card"><b ${NO}>${esc(p.n)}</b>${p.a.length ? `<span class="note-small">${esc(L("dz_affil"))}${CO()}<span lang="en">${esc(p.a.join(" · "))}</span></span>` : ""}${p.v.filter((v) => v !== p.n).length ? `<span class="note-small" ${NO}>${esc(L("dz_also")(p.v.filter((v) => v !== p.n).join(", ")))}</span>` : ""}<ul>${p.g.map((id) => byId.get(id)).filter(Boolean).map((a) => `<li><a href="#a-${esc(a.id)}" data-to="${esc(a.id)}" ${NO}>${esc(a.std ? (lang === "zh" ? `${a.std.name}（${a.name}）` : `${a.std.name} (${a.name})`) : a.name)}</a> · ${esc(a.step === "standard" ? `${a.std.fips} · ${a.std.published ? L("dz_pub") : L("dz_drafting")}` : stepL(a))}${a.wd ? ` · ${esc(L("dz_wd")[a.wd])}` : ""} · ${src(a)}</li>`).join("")}</ul></li>`).join("")}</ul>${hits.length > 10 ? `<p class="note-small">${esc(L("dz_more")(hits.length - 10))}</p>` : ""}`;
   });
+  const dzFromAddr = () => { const v = (new URLSearchParams(location.search).get("q") || "").slice(0, 80); if (v === inp.value.trim()) return;
+    inp.value = v; if (v) { dzAddr = true; document.getElementById("dzq").requestSubmit(); } else res.innerHTML = ""; };
+  addEventListener("popstate", dzFromAddr); dzFromAddr();
 }
 
 /* ---------- official timeline ---------- */
@@ -4110,7 +4118,11 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncTheme)
 syncTheme();
 /* the language switch opens the same page at the same place on screen (PLACE), with the same filters */
 const langA = document.getElementById("lang");
-langA.addEventListener("click", () => { langA.href = langA.getAttribute("href").split("#")[0] + TIP.pos(); PLACE.handOver(new URL(langA.href, location.href).pathname); });
+/* 0.7.8 第 11 条 (专页 12-10): the other language opens the same view: the address's query (a comparison's chains, /make/'s
+   choices, a looked-up name, a correction's chain) and its # part (filters, a month, a range) go along; ?via= (a share's
+   count) does not */
+langA.addEventListener("click", () => { const qs = location.search.replace(/([?&])via=[^&]*&?/, "$1").replace(/[?&]$/, ""); /* as written (a comma stays a comma) */
+  langA.href = langA.getAttribute("href").split(/[?#]/)[0] + qs + TIP.pos(); PLACE.handOver(new URL(langA.href, location.href).pathname); });
 }
 
 /* ---------- /v/{version}/: the images and data files of one data version, as published; #C03 or #bitcoin opens one ---------- */
