@@ -1222,7 +1222,7 @@ def attention_view(views):
             'flagged': [{'week': w['week'], 'all': w['all'], 'reason': flags.get(w['week'])} for w in weeks if w['flag']],
             'cleaning': {k: v for k, v in (summ.get('cleaning') or {}).items() if k in ('en', 'zh')} or None,
             'query_note': summ.get('query_note'),
-            'ready': sum(1 for v in top if v['stage'] >= 4), 'top': len(top), 'start': daily['start'], 'end': daily['end'],
+            'ready': sum(1 for v in top if v['stage'] >= 4), 'top': len(top), 'start': daily['start'], 'recent_from': AT.RECENT_FROM, 'archive_to': (AT.dt.date.fromisoformat(AT.RECENT_FROM) - AT.dt.timedelta(days=1)).isoformat(), 'overlap': [AT.OVERLAP_DAYS, AT.OVERLAP_PCT], 'end': daily['end'],
             'query': (ATT_DIR / 'query.txt').read_text(encoding='utf-8').strip(), 'method': meth,
             'wiki': load('data/attention/wiki_monthly.json', None),
             'rules': {'peak_ratio': AT.PEAK_RATIO, 'peak_min': AT.PEAK_MIN}}
@@ -1231,17 +1231,17 @@ def attention_view(views):
 ATT_COL = {'en': '#2459c9', 'zh': '#0e7468', 'other': '#aea7ed', 'surface': '#ffffff', 'ink': '#14131f', 'ink2': '#4b495c', 'ink3': '#686779', 'line': '#e4e4eb'}
 ATT_SVG_TEXT = {
     'en': {'title': 'Quantum attention: posts on X mentioning quantum and crypto keywords, per week',
-           'sub': lambda l: f"Last 7 days ({l['from']}–{l['to']}): {l['all']:,} posts, {l['vs_52w_avg_x']} times the 52-week average",
-           'mark': 'last 7 days (complete)',
+           'sub': lambda l: f"The 7 days to {l['to']}: {l['all']:,} posts, {l['vs_52w_avg_x']} times the weekly average of the 52 weeks before",
+           'mark': lambda l: f"7 days to {l['to']}",
            'key': ('English', 'Chinese', 'Other languages', 'Flagged week (spam or unexplained)', 'This week, in progress (day {k} of 7)'),
-           'alt': lambda l: f"Quantum attention: posts on X per week mentioning quantum and crypto keywords since 2018; last 7 days to {l['to']}: {l['all']:,} posts (Post-Quantum Blockchains by @balance0014)",
+           'alt': lambda l: f"Quantum attention: posts on X per week mentioning quantum and crypto keywords since 2018; the 7 days to {l['to']}: {l['all']:,} posts (Post-Quantum Blockchains by @balance0014)",
            'foot': lambda a, b: f'Source: X official post counts per day, one public query, reposts left out, {a} to {b}',
            'credit': embeds.CREDIT_EN},
     'zh': {'title': '量子关注度：X 上提到量子和加密关键词的帖子，每周',
-           'sub': lambda l: f"最近 7 天（{l['from']}–{l['to']}）：{l['all']:,} 条，是过去 52 周平均的 {l['vs_52w_avg_x']} 倍",
-           'mark': '近 7 天（已结束）',
+           'sub': lambda l: f"截至 {l['to']} 的 7 天：{l['all']:,} 条，是此前 52 周周均的 {l['vs_52w_avg_x']} 倍",
+           'mark': lambda l: f"截至 {l['to']} 的 7 天",
            'key': ('英文', '中文', '其他语言', '标记周（垃圾信息或原因未明）', '本周进行中（第 {k}/7 天）'),
-           'alt': lambda l: f"量子关注度：2018 年起 X 上每周提到量子和加密关键词的帖子；截至 {l['to']} 的最近 7 天 {l['all']:,} 条（抗量子区块链进度表，作者 @balance0014）",
+           'alt': lambda l: f"量子关注度：2018 年起 X 上每周提到量子和加密关键词的帖子；截至 {l['to']} 的 7 天 {l['all']:,} 条（抗量子区块链进度表，作者 @balance0014）",
            'foot': lambda a, b: f'来源：X 官方逐日帖子计数，查询条件公开，不含转帖，{a} 至 {b}',
            'credit': embeds.CREDIT_ZH},
 }
@@ -1302,7 +1302,7 @@ def attention_svg(att, lang):
     lx, ly = x(len(rows) - 1), y(l7['all'])
     out.append(f'<circle cx="{f(lx)}" cy="{f(ly)}" r="4.5" fill="{C["ink"]}" stroke="{C["surface"]}" stroke-width="1.5"/>'
                f'<text x="{f(lx - 9)}" y="{f(ly - 3)}" text-anchor="end" font-size="12" font-weight="700" fill="{C["ink"]}">{l7["all"]:,}</text>'
-               f'<text x="{f(lx - 9)}" y="{f(ly + 11)}" text-anchor="end" font-size="10.5" fill="{C["ink2"]}">{esc(T["mark"])}</text>')
+               f'<text x="{f(lx - 9)}" y="{f(ly + 11)}" text-anchor="end" font-size="10.5" fill="{C["ink2"]}">{esc(T["mark"](l7))}</text>')
     years = [(r[0][:4], i) for i, r in enumerate(rows) if i == 0 or rows[i - 1][0][:4] != r[0][:4]]
     for y4, i in years:
         out.append(f'<text x="{f(x(i))}" y="{mt + ih + 18}" text-anchor="{"start" if i == 0 else "middle"}" font-size="11" fill="{C["ink3"]}">{y4}</text>')
@@ -1504,8 +1504,8 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
     if att:
         l7 = att['last7']
         lines.append(f'- [Quantum attention]({ORIGIN + base}attention/): posts on X per week mentioning quantum and crypto keywords and about post-quantum '
-                     f"cryptography, every day since 2018 (X official counts; query in data/attention/query.txt), with the peaks. Last 7 days "
-                     f"({l7['from']} to {l7['to']}): {l7['all']:,} posts, {l7['vs_52w_avg_x']} times the 52-week average; the latest complete week "
+                     f"cryptography, every day since 2018 (X official counts; query in data/attention/query.txt), with the peaks. The 7 days to "
+                     f"{l7['to']}, the last day in the data: {l7['all']:,} posts, {l7['vs_52w_avg_x']} times the weekly average of the 52 weeks before; the latest complete week "
                      f"(from {l7['rank_week']}) ranks #{l7['rank_among_weeks']} of {l7['weeks_ranked']} complete weeks. Data: "
                      f'{ORIGIN + base}data/attention/x_weekly.csv, x_daily.csv, x_weekly.json, x_daily.json, flags.json (weeks left out of '
                      f'the baseline and rank), events.json, summary.json (the headline figures, cleaning and query notes); chart to embed: chart.svg (chart-zh.svg)')
@@ -2462,7 +2462,7 @@ def main():
         shutil.copyfile(ROOT / DEADLINES, out / 'data' / 'authority-deadlines.json')
     llms = out / 'llms.txt'
     add = [f'- [{a}]({ORIGIN + base}{rel}): {b}' for ok, a, rel, b in (
-        (people, 'Signature standards', 'designers/', 'NIST\'s post-quantum signature standards with their status and date, the chains here that use each, and a name lookup in NIST\'s public record of signature submissions; data/nist-signature-people.json'),
+        (people, 'Signature standards and designers', 'designers/', 'NIST\'s post-quantum signature standards with their status and date, the chains here that use each, and a name lookup in NIST\'s public record of signature submissions; data/nist-signature-people.json'),
         (tl, 'Government deadlines', 'official/', 'standards, deadlines and risk warnings from government documents to 2035; data/authority-timeline.json')) if ok]
     if add:
         llms.write_text(llms.read_text(encoding='utf-8').replace('\n## Data', '\n'.join(add) + '\n\n## Data', 1), encoding='utf-8')
