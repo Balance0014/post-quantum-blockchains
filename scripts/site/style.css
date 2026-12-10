@@ -1983,6 +1983,9 @@ main:focus{outline:none}
 }
 /* 12-03 share menu, page share, latest progress */
 .pg-share{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+/* one button style (专页 12-10): "Make an image" beside "Share this page" takes the share button's pill */
+.pg-share .btn.mk-b{min-height:32px;padding:4px 12px;gap:6px;border:1px solid var(--line-2);border-radius:var(--r-full);background:none;color:var(--ink-2);font:500 var(--t-xs)/1 var(--f-sans)}
+@media (max-width:640px){.pg-share .btn.mk-b{min-height:44px;padding-inline:14px}}
 /* the table's Share and Make sit together: on a phone they take a row of their own, so the sort menu keeps its width (375 px) */
 .tb-acts{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
 .share-b,.mk-b,.tb-share{white-space:nowrap}
