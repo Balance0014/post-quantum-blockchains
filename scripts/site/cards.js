@@ -276,7 +276,7 @@
   /* the foot every image carries, in small type under the content: the hook and the address it lands on, where to report a
      missing or misplaced chain (images to post), then our source, date, version and licence (always) and the maker's name */
   function foot(x, W2, H, pad, o) {
-    const [fs, fa, small] = { og: [24, 19, 17], x: [26, 24, 24], tg: [30, 24, 22] }[SZ] || [24, 19, 17];
+    const [fs, fa, small] = { og: [24, 19, 17], x: [30, 24, 24], tg: [30, 24, 22] }[SZ] || [24, 19, 17];
     let y = H - Math.round(pad * 0.8);
     fnt(x, 500, small, SANS); x.fillStyle = C.ink3;
     const credit = clamp(x, [w("src"), w("checked")(fmtDate(D.asof)), w("ver")(D.release.data_version), w("lic")].join(" · "), W2 - pad * 2, 1)[0];
@@ -302,9 +302,12 @@
     if (a2) { x.fillText(a2, pad, y); y -= Math.round(Math.max(fa, FLOOR) * 1.3); }
     x.fillText(a1, pad, y);
     y -= Math.round(Math.max(fa, FLOOR) * 1.38);
-    fnt(x, 600, fs, SANS); x.fillStyle = C.acc;
-    x.fillText(clamp(x, o.hook + " →", W2 - pad * 2, 1)[0], pad, y);
-    y -= Math.round(fs * 1.25);
+    /* the hook (the question that points back to the site) is a key line: at least 9 px on a 360-px screen (专页 12-10),
+       on two lines rather than cut */
+    const hpx = role("hook", fnt(x, 600, fs, SANS)), hk = o.hook + " →", hlh = Math.round(hpx * 1.2); x.fillStyle = C.acc;
+    const hL = whole(x, hk, W2 - pad * 2, 1) || whole(x, hk, W2 - pad * 2, 2) || clamp(x, hk, W2 - pad * 2, 2);
+    for (let i = hL.length - 1; i >= 0; i--) { x.fillText(hL[i], pad, y); if (i) y -= hlh; }
+    y -= Math.round(hpx * 1.1);
     x.strokeStyle = C.line; x.lineWidth = 2; x.beginPath(); x.moveTo(pad, y); x.lineTo(W2 - pad, y); x.stroke();
     FOOTY = y; return y - 14; /* the lowest y the body may use */
   }
@@ -734,12 +737,14 @@
     /* the square: a column per chain; every row, each cell the full sentence where the rows fit, else the short form (next,
        then still exposed, then scheme); a row is never dropped (专页 12-10) */
     const gap = 18, cw = (W2 - pad * 2 - gap * (cs.length - 1)) / cs.length, X = (i) => pad + i * (cw + gap);
-    const K = role("key", 27), klh = Math.round(K * 1.18), ms = 44;
-    /* a name too wide for its column ("QuantumCoin", "KuCoin Community Chain" in four columns) steps down in size, then
-       takes a third line, before anything is cut */
-    const nmW = cw - ms - 10, nmF = cs.map((c) => {
-      for (const n of [2, 3]) for (const px of n === 2 ? [28, 26, 24, 22] : [26, 24, 22]) { fnt(x, 600, px, HEAD); const l = (n === 2 && whole(x, name(c), nmW, 1)) || whole(x, name(c), nmW, n); if (l) return { px, l }; }
-      fnt(x, 600, 22, HEAD); return { px: 22, l: clamp(x, name(c), nmW, 3) }; });
+    const K = role("key", 27), klh = Math.round(K * 1.18);
+    /* chain names are key values, at least 27 px on the square (专页 12-10): a name too wide for its column ("QuantumCoin",
+       "KuCoin Community Chain" in four columns) takes a second or third line, then the marks get smaller; never a smaller
+       name and never an ellipsis */
+    const nameFit = (m2) => cs.map((c) => { for (const n of [1, 2, 3]) for (const px of [28, 27]) { fnt(x, 600, px, HEAD); const l = whole(x, name(c), cw - m2 - 10, n); if (l) return { px, l }; } return null; });
+    let ms = 44, nmF = nameFit(ms); if (nmF.some((o) => !o)) { ms = 32; nmF = nameFit(ms); }
+    nmF = nmF.map((o, i) => o || (fnt(x, 600, 27, HEAD), { px: 27, l: clamp(x, name(cs[i]), cw - ms - 10, 3) }));
+    nmF.forEach((o) => role("key", o.px));
     const nms = nmF.map((o) => o.l), nlh = (i) => Math.round(nmF[i].px * 1.12);
     const headH = Math.max(ms, ...nmF.map((o, i) => o.l.length > 1 ? nlh(i) * o.l.length : 0));
     const avail = () => bottom - (y + tH() + headH + 22);

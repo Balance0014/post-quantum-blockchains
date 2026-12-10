@@ -39,15 +39,16 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
       // and no empty band taller than 22% of the image between the first and last thing drawn (the blank-band lesson, 12-10)
       for (const j of jobs) { await P.draw(j); for (const t of P.cuts) out.push(`${JSON.stringify(j)}: ${t}`); if (P.band > 0.22) out.push(`${JSON.stringify(j)}: empty band ${P.band}`);
         if (j.kind === 'compare' && P.rows !== 5) out.push(`${JSON.stringify(j)}: ${P.rows} of 5 rows`);
-        // readable at 360 px wide (专页 12-10): the headline at least 10 px and the key values (stage, "can holders use it",
-        // the figure, chain names on a comparison) at least 9 px there; the government timeline, and overviews by family or
-        // category, have no key value of these kinds
-        const MIN = { x: { head: 34, key: 30 }, tg: { head: 30, key: 27 } }[j.size], noKey = j.kind === 'gov' || (j.kind === 'overview' && !['stage', 'use'].includes(j.group));
+        // readable at 360 px wide (专页 12-10, option A): on 16:9 the headline at least 34 px and the key values (the stage,
+        // "can holders use it", the big figure, chain names on a comparison) at least 30; on the square 30 and 27. The hook
+        // (the question pointing back to the site) counts as key. Body text keeps the 24 / 22 floor; only the footer fine
+        // print is exempt. The government timeline, and overviews by family or category, have no key value of these kinds
+        const MIN = { x: { head: 34, key: 30, hook: 30 }, tg: { head: 30, key: 27, hook: 27 } }[j.size], noKey = j.kind === 'gov' || (j.kind === 'overview' && !['stage', 'use'].includes(j.group));
         // every published exposure figure (and, on a chain's image, its stage rule) names its source on the image (专页 12-10)
         for (const id of j.kind === 'chain' ? [j.id] : j.kind === 'compare' ? j.ids : []) { const e = FACT.exposed(P.chainOf(id));
           if (e.srcL && (j.kind === 'chain' || e.big) && !P.shown.includes(`expo-src:${id}`)) out.push(`${JSON.stringify(j)}: no source for what ${id} still exposes`); }
-        for (const k of ['head', 'key']) { const v = P.roles[k];
-          if (v == null) { if (k === 'head' || !noKey) out.push(`${JSON.stringify(j)}: no ${k} recorded`); } else if (v < MIN[k]) out.push(`${JSON.stringify(j)}: ${k} ${v} px, under ${MIN[k]}`); } }
+        for (const k of ['head', 'key', 'hook']) { const v = P.roles[k];
+          if (v == null) { if (k !== 'key' || !noKey) out.push(`${JSON.stringify(j)}: no ${k} recorded`); } else if (v < MIN[k]) out.push(`${JSON.stringify(j)}: ${k} ${v} px, under ${MIN[k]}`); } }
       return { n: jobs.length, out };
     });
     expect(cuts.n).toBeGreaterThan(300);
