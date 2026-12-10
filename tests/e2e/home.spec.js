@@ -1076,3 +1076,42 @@ test('In-page links then Back (§5.3): back to the place, and what they opened c
   await expect.poll(() => new URL(page.url()).hash).toBe('');
   await expect.poll(() => page.locator('#d-embed').evaluate((d) => d.open)).toBe(false);
 });
+
+// 0.7.8 §五.1 (专页 12-10): every control that changes what a page shows is one step; Back undoes it and the control is as
+// it was. One row per kind the site-wide check found leaving no step
+const STEPS = [
+  { path: 'milestones/', name: 'range', sel: '#app [data-rng]:not([aria-pressed="true"])', on: (b) => b.getAttribute('aria-pressed') === 'true' },
+  { path: 'milestones/', name: 'show all', sel: '#app [data-run]', on: (b) => b.getAttribute('aria-expanded') === 'true' },
+  { path: 'attention/', name: 'range', sel: '.att-ctl [data-range]:not([aria-pressed="true"])', on: (b) => b.getAttribute('aria-pressed') === 'true' },
+  { path: 'attention/', name: 'weeks or months', sel: '.att-ctl [data-gran]:not([aria-pressed="true"])', on: (b) => b.getAttribute('aria-pressed') === 'true' },
+  { path: 'official/', name: 'country', sel: '.ld-filter [data-ldg]:not([aria-pressed="true"])', on: (b) => b.getAttribute('aria-pressed') === 'true' },
+  { path: 'official/', name: 'kind', sel: '.of-filter [data-ofc]:not([aria-pressed="true"])', on: (b) => b.getAttribute('aria-pressed') === 'true' },
+  { path: 'chains/bitcoin/', name: 'show more', sel: '#app [data-fold]', on: (b) => b.getAttribute('aria-expanded') === 'true' },
+  { path: '', name: 'show all chains', sel: '#showall button', on: (b) => b.getAttribute('aria-expanded') === 'true' },
+  { path: 'x/', name: 'show more posts', sel: '#xmore', on: (b) => b.hidden },
+];
+for (const s of STEPS) {
+  test(`One step each (§5.1): /${s.path} ${s.name}, then Back`, async ({ page, u }) => {
+    await page.goto(u(s.path));
+    const first = page.locator(s.sel).first();
+    test.skip(!(await first.count()), `no ${s.name} control here`);
+    /* this very control (its selector picks an unpressed one, which another becomes once it is pressed) */
+    await first.evaluate((el) => el.setAttribute('data-t51', ''));
+    const b = page.locator('[data-t51]');
+    /* a reader opens the fold it sits in first (phones fold sections; the official page folds its lists) */
+    await b.evaluate((el) => { for (let d = el.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+      const m = el.closest('.mf'); if (m && !m.classList.contains('open')) m.querySelector('.mf-b').click(); });
+    /* the official page's country buttons belong to its phone list (wide screens show the grid) */
+    test.skip(!(await b.isVisible()), `the ${s.name} control is not shown at this width`);
+    await b.scrollIntoViewIfNeeded();
+    const h0 = new URL(page.url()).hash;
+    const before = await b.evaluate(s.on);
+    await b.click();
+    await expect.poll(() => new URL(page.url()).hash, 'the choice is in the address').not.toBe(h0);
+    await expect.poll(() => b.evaluate(s.on)).toBe(!before);
+    await page.goBack();
+    await expect.poll(() => new URL(page.url()).hash).toBe(h0);
+    await expect.poll(() => b.evaluate(s.on), 'Back puts the control back').toBe(before);
+    expect(new URL(page.url()).pathname).toMatch(new RegExp(s.path.replace(/\//g, '\\/') + '$'));
+  });
+}

@@ -1417,12 +1417,14 @@ function stateQS() {
   for (const k of KEYS) if (state[k] != null) p.set(k, String(state[k]));
   if (state.q.trim()) p.set("q", state.q.trim());
   if (state.sort !== "default") p.set("sort", state.sort);
+  if (expanded) p.set("all", "1"); /* 0.7.8 §五.1: "Show all" is a step too */
   return p.toString();
 }
 function readHash() {
-  Object.assign(state, DEFAULT);
+  Object.assign(state, DEFAULT); expanded = false;
   if (!location.hash.startsWith("#chains?")) return false;
   const p = new URLSearchParams(location.hash.slice(8));
+  expanded = p.get("all") === "1";
   if (p.get("group") === "top") state.scope = "top"; /* links made before the scope filter */
   for (const k of KEYS) { const raw = p.get(k); if (raw == null) continue; const v = k === "stage" ? +raw : raw; if (F[k].vals.includes(v)) state[k] = v; }
   if (p.get("q")) state.q = p.get("q").slice(0, 80);
@@ -1448,6 +1450,25 @@ function writeHash(step) {
 }
 /* a search is one step, however many letters are typed: the first keystroke adds it, the rest replace it */
 let typing = false;
+/* 0.7.8 §五.1 (专页 12-10): a page's view choices (a range, weeks or months, a country, "show all") are in the address
+   (#v?rng=m3&run=1) and each one a reader makes is a step, so Back undoes exactly one. A choice back at its default leaves
+   the address. Back, Forward or a link with #v?… puts each control as the address says by pressing it from code: a click
+   from code (not trusted) writes nothing, so a page's own first choice (the next deadline, say) is not a step */
+const VSTEP = {
+  q: () => new URLSearchParams(location.hash.startsWith("#v?") ? location.hash.slice(3) : ""),
+  get: (k) => VSTEP.q().get(k),
+  set(k, v, def, e) {
+    if (e && !e.isTrusted) return;
+    const p = VSTEP.q();
+    if (v == null || String(v) === String(def)) p.delete(k); else p.set(k, String(v));
+    const h = p.toString() ? "#v?" + p.toString() : "";
+    if (h !== (location.hash.startsWith("#v?") ? location.hash : "")) setURL(h || location.pathname + location.search, true);
+  },
+  keys: [],
+  bind(k, def, press) { VSTEP.keys.push([k, def, press]); if (location.hash.startsWith("#v?")) press(VSTEP.get(k) ?? def); },
+};
+if (!PRE) { const sync = () => { if (location.hash && !location.hash.startsWith("#v?")) return; for (const [k, def, press] of VSTEP.keys) press(VSTEP.get(k) ?? def); };
+  addEventListener("popstate", sync); addEventListener("hashchange", sync); }
 /* † marks a project's own statement; its explanation shows on hover and on tap (data-tip), and screen readers read it */
 const dagger = (g, tip) => g === "official" ? `<span class="dg" role="img" aria-label="${esc(tip || L("dagger_key").replace(/^† /, ""))}" data-tip="${esc(tip || L("dagger_key").replace(/^† /, ""))}">†</span>` : "";
 /* background: a small status dot beside the name; its tooltip says what it counts */
@@ -2458,8 +2479,8 @@ function renderHome() {
     if (a) { const id = a.dataset.anchor, qs = id === "chains" ? stateQS() : ""; const hash = "#" + id + (qs ? "?" + qs : ""); history.replaceState(null, "", hash); TIP.copy(a, location.origin + location.pathname + hash, L("link_copied")); return; }
     /* "Show all" expands in place; "Show fewer" folds the list and returns the reader to where they opened it */
     if (e.target.closest("#showall button")) {
-      if (!expanded) { expanded = true; openY = document.querySelector("#showall button").getBoundingClientRect().top; renderTable(false); const r = document.querySelectorAll(".ledger tr.row")[matchMedia("(max-width:640px)").matches ? FIRST_M : FIRST]; if (r) r.querySelector("a").focus({ preventScroll: true }); }
-      else { expanded = false; renderTable(false); const b = document.querySelector("#showall button"); window.scrollBy(0, b.getBoundingClientRect().top - openY); b.focus({ preventScroll: true }); }
+      if (!expanded) { expanded = true; openY = document.querySelector("#showall button").getBoundingClientRect().top; renderTable(true); const r = document.querySelectorAll(".ledger tr.row")[matchMedia("(max-width:640px)").matches ? FIRST_M : FIRST]; if (r) r.querySelector("a").focus({ preventScroll: true }); }
+      else { expanded = false; renderTable(true); const b = document.querySelector("#showall button"); window.scrollBy(0, b.getBoundingClientRect().top - openY); b.focus({ preventScroll: true }); }
       return;
     }
     const fd = e.target.closest("[data-fold]");
@@ -2509,7 +2530,7 @@ function renderHome() {
   window.addEventListener("popstate", () => {
     popped = location.hash; typing = false; stopFix();
     if (location.hash.startsWith("#chains?")) readHash();
-    else if (!location.hash || location.hash === "#chains") Object.assign(state, DEFAULT);
+    else if (!location.hash || location.hash === "#chains") { Object.assign(state, DEFAULT); expanded = false; }
     else return; /* another section's anchor (#charts, #questions): the table keeps what it shows */
     q.value = state.q; renderTable(false);
   });
@@ -2805,7 +2826,11 @@ function renderChain() {
       ${teamHTML(c)}
     </div>${chainNav()}</div>`);
   if (!PRE) {
-    initCopy(); initFlash(); initTeam(); document.getElementById("app").addEventListener("click", (e) => { const fd = e.target.closest("[data-fold]"); if (fd) foldList(fd); });
+    /* 0.7.8 §五.1: "Show N more" and "Show N earlier" are steps: the lists open are in the address (#v?o=0,2) */
+    const folds = () => [...document.querySelectorAll("#app [data-fold]")];
+    const openIx = () => folds().map((b, i) => b.getAttribute("aria-expanded") === "true" ? i : -1).filter((i) => i >= 0).join(",");
+    initCopy(); initFlash(); initTeam(); document.getElementById("app").addEventListener("click", (e) => { const fd = e.target.closest("[data-fold]"); if (fd) { foldList(fd); VSTEP.set("o", openIx(), "", e); } });
+    VSTEP.bind("o", "", (v) => { const on = v ? v.split(",") : []; folds().forEach((b, i) => { if ((b.getAttribute("aria-expanded") === "true") !== on.includes(String(i))) b.click(); }); });
   }
 }
 
@@ -2954,13 +2979,13 @@ function renderX() {
   };
   /* 0.7.8 (专页 12-10): the type, the chain and the month picked are in the address (#m-2026-11 for a month alone, else
      #x?t=…&c=…&m=…), and each pick is a step in history, so Back undoes exactly one (fromHash reads the address back) */
-  const hashOf = () => { if (!st.t && !st.c) return st.m ? `#m-${st.m}` : ""; const p = new URLSearchParams(); if (st.t) p.set("t", st.t); if (st.c) p.set("c", st.c); if (st.m) p.set("m", st.m); return "#x?" + p.toString(); };
+  const hashOf = () => { if (!st.t && !st.c && !st.all) return st.m ? `#m-${st.m}` : ""; const p = new URLSearchParams(); if (st.t) p.set("t", st.t); if (st.c) p.set("c", st.c); if (st.m) p.set("m", st.m); if (st.all) p.set("all", "1"); return "#x?" + p.toString(); };
   const write = () => { const h = hashOf(); if (h !== location.hash) setURL(h || location.pathname + location.search, true); };
   const fromHash = () => {
     const h = location.hash;
     if (h.startsWith("#x?")) { const p = new URLSearchParams(h.slice(3)), t = p.get("t") || "", c = p.get("c") || "", m = p.get("m") || "";
-      st.t = t && bar.querySelector(`[data-xt="${CSS.escape(t)}"]`) ? t : ""; st.c = chs.includes(c) ? c : ""; st.m = months.includes(m) ? m : ""; }
-    else { const mm = h.match(/^#(?:m|x)-(\d{4}-\d{2})$/); st.m = mm && months.includes(mm[1]) ? mm[1] : ""; st.t = ""; st.c = ""; }
+      st.t = t && bar.querySelector(`[data-xt="${CSS.escape(t)}"]`) ? t : ""; st.c = chs.includes(c) ? c : ""; st.m = months.includes(m) ? m : ""; st.all = p.get("all") === "1"; }
+    else { const mm = h.match(/^#(?:m|x)-(\d{4}-\d{2})$/); st.m = mm && months.includes(mm[1]) ? mm[1] : ""; st.t = ""; st.c = ""; st.all = false; }
     apply(); };
   bar.addEventListener("click", (e) => {
     const b = e.target.closest("[data-xt], [data-xc], [data-xm]");
@@ -2970,7 +2995,7 @@ function renderX() {
       m.parentElement.querySelectorAll("[data-x]").forEach((x) => { x.hidden = !open && x.getAttribute("aria-pressed") !== "true"; }); return; }
     if (e.target.closest("[data-xclear]")) { st.t = ""; st.c = ""; st.m = ""; st.all = false; write(); apply(); }
   });
-  more.addEventListener("click", () => { st.all = true; apply(); });
+  more.addEventListener("click", () => { st.all = true; write(); apply(); });
   initSheet();
   window.addEventListener("hashchange", fromHash); window.addEventListener("popstate", fromHash);
   fromHash();
@@ -3568,7 +3593,7 @@ function renderAttention() {
   const A = D.att, S = A.last7, wk = (w) => L("at_week")(fmtDate(w));
   const all = A.weeks, eps = A.episodes, up = S.vs_prev7_pct >= 0, pc = N0(Math.abs(S.vs_prev7_pct)), x52 = S.vs_52w_avg_x.toFixed(2);
   const stat = (v, l, s) => `<div class="card"><b>${v}</b><span>${esc(l)}</span>${s ? `<span class="note-small">${esc(s)}</span>` : ""}</div>`;
-  const st = { range: "2y", log: false, gran: "w" };
+  const st = { range: "2y", log: false, gran: "w" }, st0 = { ...st };
   /* 欠账总表 §6.8: by week or by calendar month. The week still running is not drawn on the weekly chart (it sat on top of
      the rolling 7 days, and a part-week next to whole weeks read as a fall): the key gives its count so far. The month still
      running is drawn with a dashed outline, as the running week used to be */
@@ -3639,7 +3664,9 @@ function renderAttention() {
     document.querySelectorAll(".att-ctl [data-range]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.range === st.range)));
     document.querySelectorAll(".att-ctl [data-log]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.log === String(st.log)))); };
   document.querySelector(".att-ctl").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.range) st.range = b.dataset.range; if (b.dataset.log) st.log = b.dataset.log === "true"; if (b.dataset.gran) st.gran = b.dataset.gran; draw(); });
+    if (b.dataset.range) st.range = b.dataset.range; if (b.dataset.log) st.log = b.dataset.log === "true"; if (b.dataset.gran) st.gran = b.dataset.gran; draw();
+    const k = ["range", "log", "gran"].find((x) => b.dataset[x] != null); if (k) VSTEP.set(k, st[k], st0[k], e); });
+  for (const [k, a] of [["range", "range"], ["gran", "gran"], ["log", "log"]]) VSTEP.bind(k, String(st0[k]), (v) => { const b = document.querySelector(`.att-ctl [data-${a}="${CSS.escape(v)}"]`); if (b && b.getAttribute("aria-pressed") !== "true") b.click(); });
   const move = (e) => { if (e.target.closest("a")) return; const svg = box.querySelector("svg"), r = svg.getBoundingClientRect(), rs = pick(), g = ATT_G(width()), iw = g.Wd - g.ml - g.mr;
     const fx = (e.clientX - r.left) / r.width * g.Wd; if (fx < g.ml || fx > g.Wd - g.mr) { tip.hidden = true; return; }
     const i = Math.round((fx - g.ml) / iw * (rs.length - 1)), w = rs[i], t = w[1] + w[2] + w[3];
@@ -3695,10 +3722,12 @@ function renderMilestones() {
   if (PRE) return;
   document.getElementById("app").addEventListener("click", (e) => {
     const rm = e.target.closest("[data-run]");
-    if (rm) { const box = document.getElementById("run-rows"), open = !box.classList.contains("all"); box.classList.toggle("all", open); rm.setAttribute("aria-expanded", String(open)); rm.textContent = open ? L("show_less") : L("show_all")(box.querySelectorAll(".rr:not(.ax)").length); }
+    if (rm) { const box = document.getElementById("run-rows"), open = !box.classList.contains("all"); box.classList.toggle("all", open); rm.setAttribute("aria-expanded", String(open)); rm.textContent = open ? L("show_less") : L("show_all")(box.querySelectorAll(".rr:not(.ax)").length); VSTEP.set("run", open ? 1 : 0, 0, e); }
     const rg = e.target.closest("[data-rng]");
-    if (rg) { mrange = rg.dataset.rng; document.getElementById("mbody").innerHTML = monthsBody(mrange); document.querySelectorAll("[data-rng]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.rng === mrange))); }
+    if (rg) { mrange = rg.dataset.rng; document.getElementById("mbody").innerHTML = monthsBody(mrange); document.querySelectorAll("[data-rng]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.rng === mrange))); VSTEP.set("rng", mrange, "y2", e); }
   });
+  VSTEP.bind("run", "0", (v) => { const rm = document.querySelector("#app [data-run]"), box = document.getElementById("run-rows"); if (rm && box && box.classList.contains("all") !== (v === "1")) rm.click(); });
+  VSTEP.bind("rng", "y2", (v) => { const b = document.querySelector(`#app [data-rng="${CSS.escape(v)}"]`); if (b && b.getAttribute("aria-pressed") !== "true") b.click(); });
 }
 /* ---------- signature designers (NIST's public record) ---------- */
 /* a name's search form: no accents or case, ß as ss, and ue/oe/ae folded to u/o/a so Hülsing, Huelsing and Hulsing meet */
@@ -3925,11 +3954,12 @@ function renderOfficial() {
       lp.innerHTML = `<p class="of-meta"><span class="mono">${esc(n.date ? fmtDate(n.date) : String(n.year))}</span> · <b>${esc(T(n.row.name))}</b> · ${esc(KD[n.kind])}</p>${quoteHTML(n)}`;
     });
     document.querySelector(".ld-filter").addEventListener("click", (e) => {
-      const b = e.target.closest("[data-ldg]"); if (!b) return; const g = b.dataset.ldg;
+      const b = e.target.closest("[data-ldg]"); if (!b) return; const g = b.dataset.ldg; VSTEP.set("g", g, "", e);
       document.querySelectorAll("[data-ldg]").forEach((z) => z.setAttribute("aria-pressed", String(z === b)));
       document.querySelectorAll(".ld-it").forEach((it) => { it.hidden = !!g && it.dataset.g !== g; });
       document.querySelectorAll(".ld-yg").forEach((s) => { s.hidden = !s.querySelector(".ld-it:not([hidden])"); });
     });
+    VSTEP.bind("g", "", (v) => { const b = document.querySelector(`.ld-filter [data-ldg="${CSS.escape(v)}"]`); if (b && b.getAttribute("aria-pressed") !== "true") b.click(); });
   }
   /* "All sources" stays closed until asked for; a link into it (#of-3, #next, #list) opens it */
   const all = document.getElementById("all");
@@ -3957,10 +3987,11 @@ function renderOfficial() {
   const n0 = document.querySelector(`.of-axis [data-day="${nextIx(days, (x) => x.date)}"]`); if (n0) n0.click();
   const l0 = lp && document.querySelector(`.ld-grid [data-ld="${nextIx(nodes, (x) => x.date || (x.year ? x.year + "-12-31" : ""))}"]`); if (l0) l0.click();
   document.querySelector(".of-filter").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-ofc]"); if (!b) return; const k = b.dataset.ofc;
+    const b = e.target.closest("[data-ofc]"); if (!b) return; const k = b.dataset.ofc; VSTEP.set("c", k, "", e);
     document.querySelectorAll("[data-ofc]").forEach((z) => z.setAttribute("aria-pressed", String(z === b)));
     document.querySelectorAll(".of-list > li").forEach((li) => { li.hidden = !!k && li.dataset.cat !== k; });
   });
+  VSTEP.bind("c", "", (v) => { const b = document.querySelector(`.of-filter [data-ofc="${CSS.escape(v)}"]`); if (b && b.getAttribute("aria-pressed") !== "true") b.click(); });
 }
 
 /* ---------- definitions popover, chart tooltips, theme and language ---------- */
