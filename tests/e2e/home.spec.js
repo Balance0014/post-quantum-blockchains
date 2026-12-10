@@ -58,7 +58,7 @@ test.describe('Home', () => {
     expect(ev).toEqual([...ev].sort().reverse());
     await expect(page.locator('.lp-strip li .lps-c[href*="/chains/"]')).toHaveCount(3);
     await expect(page.locator('.lp-strip h2 a')).toHaveAttribute('href', /\/changes\/$/);
-    for (const t of await page.locator('.lp-strip .lps-t').all()) expect((await t.getAttribute('title')).startsWith((await t.textContent()).trim())).toBe(true);
+    for (const t of await page.locator('.lp-strip .lps-t').all()) expect((await t.getAttribute('title')).startsWith((await t.textContent()).trim().replace(/\u00a0/g, ' '))).toBe(true); // a no-break space (zhKeep) reads as a space
   });
 
   // 双语审稿 P19 (12-10): the card says "newest first", and its rows were sorted by another date than the one they show
@@ -887,7 +887,7 @@ test.describe('Consensus in the table', () => {
       await page.goto(u(''));
       const sub = page.locator('tr.row[data-id="bitcoin"] .sub');
       await expect(sub).toBeVisible();
-      await expect(sub).toContainText(/BTC · PoW · /);
+      await expect(sub).toContainText(/BTC\s·\sPoW\s·\s/);
       await expect(sub.locator('.term', { hasText: 'PoW' })).toHaveAttribute('data-def', /.+/);
       // the consensus options are in the first filter rows, not under "More filters" (a row of options since 12-03)
       const sel = page.locator('.filters .fbtn[data-k="cons"][data-v="PoW"]');

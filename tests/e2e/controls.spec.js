@@ -140,3 +140,84 @@ test.describe('Tap targets on a phone', () => {
     });
   }
 });
+
+// 0.7.8 (专页 12-10): Chinese on a narrow phone, 360 and 390 px (the commonest Android and iPhone widths), in Chromium and
+// WebKit. Every line of a page's text is read character by character (Range.getClientRects), per line box (a <br> ends a
+// line): a line never starts with closing punctuation or a "·" separator (code in a copy box may), and a number never ends
+// a line while the Chinese character next to it starts the next (7 / 天, 第 / 3). No box cuts off part of a list (its items
+// half hidden or more) unless its section has a control that opens it, and nothing runs off the side of the screen. The
+// first page also checks the checker: a sample of each fault, put on the page, must be reported.
+const ZH_PAGES = [...PAGES, 'changes/', 'questions/', 'compare/', 'make/', 'fix/', 'disclaimer/', 'view/?c=btc,eth,sol'];
+const zhLines = () => {
+  const NOSTART = /[，。、；：？！）」』】》〉”’%％·…,.;:?!)\]}]/, CJK = /[㐀-鿿]/, out = [];
+  const hid = new Map(), hidden = (e) => {
+    if (!e || e === document.documentElement) return false;
+    if (!hid.has(e)) { const s = getComputedStyle(e); hid.set(e, s.display === 'none' || s.visibility === 'hidden' || e.hidden || hidden(e.parentElement)); }
+    return hid.get(e);
+  };
+  const box = (n) => { let x = n.parentElement; while (x && /^(inline|contents)$/.test(getComputedStyle(x).display)) x = x.parentElement; return x; };
+  const main = document.querySelector('main'), groups = new Map();
+  const tw = document.createTreeWalker(main, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+  for (let n; (n = tw.nextNode());) {
+    if (n.nodeType === 1 ? n.tagName !== 'BR' : !n.data.trim() || hidden(n.parentElement)) continue;
+    const c = box(n); if (!groups.has(c)) groups.set(c, []); groups.get(c).push(n);
+  }
+  for (const [c, nodes] of groups) {
+    let prev = null, sp = false;
+    for (const n of nodes) {
+      if (n.nodeType === 1) { prev = null; continue; }
+      for (let i = 0; i < n.data.length; i++) {
+        if (/\s/.test(n.data[i])) { sp = true; continue; }
+        const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1);
+        const q = [...r.getClientRects()].find((x) => x.width > 0.5); if (!q) continue;
+        if (prev && q.top > prev.top + prev.h * 0.6) {
+          const at = `"${prev.c}${sp ? ' ' : ''}⏎${n.data[i]}" in "${c.textContent.replace(/\s+/g, ' ').trim().slice(0, 40)}"`;
+          if (NOSTART.test(n.data[i]) && !n.parentElement.closest('pre, code')) out.push(`a line starts with punctuation: ${at}`);
+          if ((/[\d%％]/.test(prev.c) && CJK.test(n.data[i])) || (CJK.test(prev.c) && /\d/.test(n.data[i]))) out.push(`a number is split from its word: ${at}`);
+        }
+        prev = { c: n.data[i], top: q.top, h: q.height }; sp = false;
+      }
+    }
+  }
+  for (const e of main.querySelectorAll('*')) {
+    const s = getComputedStyle(e);
+    if (!/hidden|clip/.test(s.overflowX + s.overflowY) || hidden(e) || e.clientWidth < 2 || e.clientHeight < 2) continue;
+    const r = e.getBoundingClientRect();
+    const inScroller = (x) => { for (let y = x.parentElement; y && y !== e; y = y.parentElement) if (/auto|scroll/.test(getComputedStyle(y).overflowX + getComputedStyle(y).overflowY)) return true; return false; };
+    const items = [...e.querySelectorAll('li, tr, a, button, .chip, .ttag')].filter((x) => !hidden(x) && x.getClientRects().length && !inScroller(x));
+    const cut = items.filter((x) => { const q = x.getBoundingClientRect(), a = q.width * q.height;
+      return a > 0 && Math.max(0, Math.min(q.right, r.right) - Math.max(q.left, r.left)) * Math.max(0, Math.min(q.bottom, r.bottom) - Math.max(q.top, r.top)) < a / 2; });
+    if (!cut.length) continue;
+    const sec = e.closest('section, figure, details, .card, [id]') || e.parentElement;
+    if (sec.querySelector('[aria-expanded], summary, [data-more]')) continue;
+    out.push(`a list is cut off: ${e.tagName.toLowerCase()}.${[...e.classList].join('.')} hides ${cut.length} of ${items.length} items, and nothing opens it`);
+  }
+  const se = document.scrollingElement;
+  if (se.scrollWidth > innerWidth + 1) out.push(`the page is ${se.scrollWidth}px wide on a ${innerWidth}px screen`);
+  return out;
+};
+// a sample of each fault, to show the checker finds them
+const zhFaults = () => {
+  const d = document.createElement('div'); d.id = 'zh-faults'; d.lang = 'zh-Hans'; d.style.font = '16px sans-serif';
+  d.innerHTML = '<p style="line-break:anywhere;word-break:break-all;width:1em;margin:0">比特币、以太坊</p><p style="margin:0"><span>最近 7</span> 天的帖子</p>'
+    + '<ul style="overflow:hidden;height:20px;margin:0;padding:0"><li style="height:20px">一</li><li style="height:20px">二</li><li style="height:20px">三</li></ul>';
+  document.querySelector('main').append(d);
+  const p2 = d.children[1]; p2.style.width = `${p2.firstChild.getBoundingClientRect().width + 2}px`;
+};
+
+test.describe('Chinese on a narrow phone', () => {
+  test.skip(({ lang, browserName, isMobile }) => lang !== 'zh' || !(browserName === 'webkit' || (browserName === 'chromium' && !isMobile)), 'Chinese, in Chromium (Android) and WebKit (iPhone); the widths are set by the test');
+  for (const w of [360, 390]) {
+    test(`At ${w}px no Chinese line starts with closing punctuation or splits a number from its word, no list is cut off, nothing runs off the screen`, async ({ page, u }) => {
+      test.setTimeout(300_000);
+      await page.setViewportSize({ width: w, height: 800 });
+      await page.goto(u(''));
+      await page.evaluate(zhFaults);
+      const found = (await page.evaluate(zhLines)).join('\n');
+      expect(found, 'the checker reports a sample of each fault').toMatch(/punctuation: "币⏎、"[\s\S]*split from its word: "7 ⏎天"[\s\S]*list is cut off: ul\. hides 2 of 3/);
+      const bad = [];
+      for (const p of ZH_PAGES) { await page.goto(u(p)); bad.push(...(await page.evaluate(zhLines)).map((x) => `/${p} ${x}`)); }
+      expect(bad).toEqual([]);
+    });
+  }
+});
