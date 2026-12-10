@@ -10,8 +10,8 @@ ignores the query, so an older ?v keeps answering too.
 data/og-published.json is the list of addresses published:
 - "cards": every og/<lang>/<page>.png ever named by a page, with the day it was first recorded. Kept for good: when a
   page goes away, its address serves its language's home card.
-- "legacy": the og/<fingerprint>/ folders the six 12-10 deploys published (found in their Website run logs). Until their
-  "until" day each serves the current card of every recorded page.
+- "legacy": the og/<fingerprint>/ folders the six 12-10 deploys published (found in their Website run logs), and
+  "legacy_cards": the 788 cards they named. Until its "until" day each folder serves the current card of each of them.
 
 Usage:
   python3 -B scripts/og_published.py --check <site>    a built site serves (or, before og_cards.py, will serve) every
@@ -46,7 +46,7 @@ def addresses(ledger, day=None):
     """Every address that must answer today: the recorded cards and, until their day, the legacy folders."""
     day = day or today()
     cards = sorted('og/' + p for p in ledger['cards'])
-    legacy = [f'og/{fp}/{p[3:]}' for fp, e in sorted(ledger['legacy'].items()) if e['until'] >= day for p in cards]
+    legacy = [f'og/{fp}/{p}' for fp, e in sorted(ledger['legacy'].items()) if e['until'] >= day for p in ledger['legacy_cards']]
     return cards + legacy
 
 

@@ -12,7 +12,9 @@ import og_published as OGP  # noqa: E402
 
 PNG = b'\x89PNG\r\n\x1a\n' + b'\0' * 32
 LEDGER = {'about': '', 'legacy': {'a7ad5ce441': {'run': 1, 'until': '2027-01-09'}, '0123456789': {'run': 2, 'until': '2026-12-01'}},
-          'cards': {'en/home.png': '2026-12-10', 'zh/home.png': '2026-12-10', 'en/about.png': '2026-12-10', 'en/gone.png': '2026-12-10'}}
+          'legacy_cards': ['en/home.png', 'zh/home.png', 'en/about.png', 'en/gone.png'],
+          'cards': {'en/home.png': '2026-12-10', 'zh/home.png': '2026-12-10', 'en/about.png': '2026-12-10', 'en/gone.png': '2026-12-10',
+                    'en/later.png': '2026-12-11'}}
 DAY = '2026-12-11'
 fails = []
 
@@ -29,13 +31,15 @@ def page(site, rel, card):
                  f'<meta name="twitter:image" content="https://x.test/b/{card}?v=0123456789">', encoding='utf-8')
 
 
-# the addresses: 4 cards, plus the unexpired 12-10 folder (the expired one is left out)
+# the addresses: 5 cards, plus the unexpired 12-10 folder with the 4 cards it published (the expired one is left out, and
+# a card recorded later is not added to an old folder)
 need = OGP.addresses(LEDGER, DAY)
-expect(len(need) == 8 and 'og/a7ad5ce441/en/about.png' in need and not any('0123456789' in a for a in need), f'addresses: {need}')
+expect(len(need) == 9 and 'og/a7ad5ce441/en/about.png' in need and 'og/a7ad5ce441/en/later.png' not in need
+       and not any('0123456789' in a for a in need), f'addresses: {need}')
 # what is not drawn gets a copy: a gone page serves its language's home card, a legacy address the current card
 drawn = {'og/en/home.png', 'og/zh/home.png', 'og/en/about.png', 'og/en/new.png'}
 cp = dict(OGP.copies(LEDGER, drawn, DAY))
-expect(cp.get('og/en/gone.png') == 'og/en/home.png', f'a gone page: {cp.get("og/en/gone.png")}')
+expect(cp.get('og/en/gone.png') == 'og/en/home.png' and cp.get('og/en/later.png') == 'og/en/home.png', f'a gone page: {cp.get("og/en/gone.png")}')
 expect(cp.get('og/a7ad5ce441/en/about.png') == 'og/en/about.png', 'a legacy address serves the current card')
 expect(cp.get('og/a7ad5ce441/en/gone.png') == 'og/en/home.png', 'a legacy address of a gone page serves the home card')
 expect('og/en/about.png' not in cp, 'a drawn card is not copied')
@@ -78,13 +82,14 @@ with tempfile.TemporaryDirectory() as tmp:
     lp.write_text(json.dumps(LEDGER), encoding='utf-8')
     added = OGP.record(site, lp)
     after = json.loads(lp.read_text(encoding='utf-8'))
-    expect(added == ['og/en/new.png'] and set(after['cards']) == set(LEDGER['cards']) | {'en/new.png'}, f'record: {added}')
+    expect(added == ['og/en/new.png'] and set(after['cards']) == set(LEDGER['cards']) | {'en/new.png'}
+           and after['legacy_cards'] == LEDGER['legacy_cards'], f'record: {added}')
 
 # the real list: today's six 12-10 folders and every card they named
 real = OGP.load()
 expect(len(real['legacy']) == 6 and all(e['until'] >= '2027-01-09' for e in real['legacy'].values()), 'the six 12-10 folders kept 30 days')
-expect(len(real['cards']) >= 788, f'{len(real["cards"])} cards recorded')
+expect(len(real['legacy_cards']) == 788 and set(real['legacy_cards']) <= set(real['cards']), 'the 788 cards the 12-10 deploys named, all recorded')
 
 if fails:
     sys.exit('og_published: ' + '; '.join(fails))
-print('og_published: ok (8 addresses, copies, 3 planted faults caught, record, the real list)')
+print('og_published: ok (9 addresses, copies, 3 planted faults caught, record, the real list)')
