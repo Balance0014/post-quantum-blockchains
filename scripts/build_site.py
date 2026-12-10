@@ -20,6 +20,7 @@ from rank import TOP_N
 import csv
 import io
 import hashlib
+import unicodedata
 import html
 from html.parser import HTMLParser
 import collections
@@ -388,6 +389,7 @@ TEXT = {
            'disc_desc': 'What the tracker is and is not: a record of what is live, checked against primary sources. Not investment advice, not a security rating and not a forecast.',
            'ms_title_t': 'When post-quantum signatures reached mainnet: milestone timeline · Post-Quantum Blockchains',
            'dz_title_t': 'Post-quantum signatures: which are standards, which chains use them · Post-Quantum Blockchains',
+           'dzp_title_t': lambda n: f'{n}: NIST post-quantum signature submissions and the chains using them · Post-Quantum Blockchains',
            'of_title_t': 'Government deadlines · Post-Quantum Blockchains'},
     'zh': {'brand': '抗量子区块链进度表', 'title_tail': ' · 抗量子区块链进度表', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'check': '查一个币', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
            'home_title': '抗量子区块链进度表：哪些链主网已有抗量子签名',
@@ -416,6 +418,7 @@ TEXT = {
            'disc_desc': '这份进度表是什么、不是什么：只记录已经上线的内容，并对照出处核对；不是投资建议，不是对链的整体评级，也不做预测。',
            'ms_title_t': '抗量子签名哪天上了主网：里程碑时间线 · 抗量子区块链进度表',
            'dz_title_t': '抗量子签名算法：哪些已定为标准、哪些链在用 · 抗量子区块链进度表',
+           'dzp_title_t': lambda n: f'{n.replace("(", "（").replace(")", "）")}：署名的 NIST 抗量子签名方案和在用的链 · 抗量子区块链进度表',
            'of_title_t': '政府期限 · 抗量子区块链进度表'},
 }
 
@@ -1730,6 +1733,8 @@ def chain_nav(v, order, n_related=6):
 
 # the signature-scheme chips of data/chains.json and the NIST submission each one is (the designers page anchors #a-<id>)
 CHIP_SUBMISSION = {'fips204': 'crystals-dilithium', 'falcon': 'falcon', 'fips205': 'sphincs-plus', 'sphincs': 'sphincs-plus'}
+# a scheme the algorithm map (nist_map) names with no chip of its own, and its NIST submission
+MAP_SUBMISSION = {'Rainbow': 'rainbow', 'UOV': 'uov'}
 DZ_STEP = {('original', 'round 3 finalist'): 'r3f', ('original', 'round 3 alternate'): 'r3a', ('original', 'round 2'): 'r2',
            ('original', 'round 1'): 'r1', ('additional', 'round 3'): 'on3', ('additional', 'round 2'): 'on2', ('additional', 'round 1'): 'on1'}
 
@@ -1787,8 +1792,41 @@ def people_view(P, lab):
     return {'counts': {'orig': orig, 'add': add, 'authors': len(people), 'std': len(lab['standards'])},
             'algos': algos, 'more_std': more, 'checked': P['checked_at'],
             # O6: Chinese names and their pinyin from data/nist-signature-people-zh.json, for search only (not shown)
+            # 0.7.8 §6: 'slug', each person's own page (designers/<slug>/); 'also', other spellings readers type (丁金泰)
             'people': [{'n': x['name'], 'v': x.get('name_variants_in_nist_listing', []), 'a': x['affiliations'], 'g': x['algorithms'],
-                        's': [zh_names[x['name']][k] for k in ('zh', 'pinyin')] if x['name'] in zh_names else []} for x in people]}
+                        's': [zh_names[x['name']][k] for k in ('zh', 'pinyin')] + zh_names[x['name']].get('also', []) if x['name'] in zh_names else [],
+                        'slug': slug} for x, slug in zip(people, person_slugs(people))]}
+
+
+def person_slugs(people):
+    """Each designer's page address, designers/<slug>/: the name as NIST lists it without accents, lower case, words joined by
+    hyphens (Léo Ducas -> leo-ducas); a second person with the same name gets -2. Stable while NIST's spelling is."""
+    seen, out = {}, []
+    for x in people:
+        s = re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFKD', x['name'].replace('ß', 'ss')).encode('ascii', 'ignore').decode().lower()).strip('-')
+        if not s:
+            sys.exit(f"nist-signature-people.json: {x['name']!r} has no letter a-z for its page address")
+        seen[s] = seen.get(s, 0) + 1
+        out.append(s if seen[s] == 1 else f'{s}-{seen[s]}')
+    return out
+
+
+def person_algos(p, people, uses):
+    """A designer's NIST signature submissions in the order the page and the card list them: the ones a tracked chain uses
+    first, then as the designers page orders them (standards, then the furthest round reached)."""
+    return sorted((a for a in people['algos'] if a['id'] in p['g']), key=lambda a: not uses.get(a['id']))
+
+
+def designer_card(p, people, uses, stage):
+    """One designer's share card and page data (0.7.8 §6), from NIST's record and this site's data only: the name, the
+    affiliation at submission, each NIST signature submission with the round it reached, and the tracked chains whose
+    schemes are among them (highest stage first), each with its stage."""
+    mine = person_algos(p, people, uses)
+    ids = sorted({u['id'] for a in mine for u in uses.get(a['id'], [])}, key=lambda i: (-stage[i][0], stage[i][1], i))
+    # g: [shown name, round reached, FIPS number, published, how many submitters]; the page shows the same (renderDesigner)
+    return {'n': p['n'], 'a': ' · '.join(p['a']), 'slug': p['slug'],
+            'g': [[a['std']['name'] if a['std'] else a['name'], a['step'], a['std']['fips'] if a['std'] else None,
+                   bool(a['std'] and a['std'].get('published')), len(a['team'])] for a in mine], 'ids': ids}
 
 
 OF_CAT = {'standard': 'standard', 'deadline': 'deadline', 'risk-warning': 'risk'}
@@ -2218,8 +2256,8 @@ def main():
     stage90 = sorted(({'id': v['id'], 'from': h['from'], 'to': h['to'], 'date': h['date'], 'url': h.get('url')} for v in views
                       for h in v['history'] if h.get('from') is not None and lo90 < h['date'] <= release['date']), key=lambda x: (x['date'], x['id']), reverse=True)
     asof = data_as_of(views, checked)
-    # 0.7.5 news moment (requirement §8; 专页 12-10): the stage changes of the last 7 days, each with ready images at deploy
-    # and an entry on /changes/, the chain page and the image maker
+    # the news style (requirement §8; 0.7.8 item 13): the stage changes of the last 30 days and the new progress of the last 7,
+    # each with ready images at deploy and an entry on /changes/, the chain page and the image maker
     flash = S.flash_items(views, release['date'], recent)
     gov = S.gov_rows(load(DEADLINES, None))
     # One example chain per stage for the stage table: the highest-ranked coin at that stage, else the first listed.
@@ -2324,11 +2362,29 @@ def main():
         if people:
             uses = {}  # NIST submission id -> the chains whose algo_chips name that scheme (biggest first, as in the table)
             for v in sorted(views, key=lambda v: (v['rank'] is None, v['rank'] or 0, v['name'])):
-                for k in v['chips']:
-                    aid = CHIP_SUBMISSION.get(k) or next((o['id'] for o in people['more_std'] if k in o['chips']), None)
+                # the scheme chips, and (0.7.8 §6) the schemes the algorithm map names outside them: Raqcoin's Rainbow and UOV
+                # (a variant, as the map marks it, says so: Raqcoin's UOV has its own parameters, not evaluated by NIST)
+                aids = [(CHIP_SUBMISSION.get(k) or next((o['id'] for o in people['more_std'] if k in o['chips']), None), False) for k in v['chips']]
+                aids += [(MAP_SUBMISSION.get(m['scheme']), m['var']) for m in v['nist']]
+                for aid, var in aids:
                     if aid and not any(u['id'] == v['id'] for u in uses.setdefault(aid, [])):
-                        uses[aid].append({'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name']})
+                        uses[aid].append(dict({'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name']}, **({'var': True} if var else {})))
             pages.append((lang, 'designers/', dict(common, page='designers', chains=[], people=people, uses=uses), t['dz_title_t'], '', None))
+            # 0.7.8 §6: one page per designer, at designers/<slug>/, with only what that page shows (the person, the
+            # schemes and the chains using them), and its own link-preview card
+            stage = {v['id']: (v['stage'], v['rank'] if v['rank'] is not None else 999) for v in views}
+            cmap = {v['id']: {'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name'], 'stage': v['stage']} for v in views}
+            mk = next(d for lg, rl, d, *_ in pages if lg == lang and rl == 'make/')
+            slug_of = {x['n']: x['slug'] for x in people['people']}
+            mk['dz'] = []  # /make/'s Designer style: each person's card data and the spellings its picker accepts
+            for pp in people['people']:
+                card = designer_card(pp, people, uses, stage)
+                mk['dz'].append([card['n'], card['a'], card['slug'], card['g'], card['ids'], [v for v in pp['v'] + pp['s'] if v != pp['n']]])
+                mine = [dict(a, team=[m['n'] for m in a['team']]) for a in person_algos(pp, people, uses)]
+                via = {i: [a['std']['name'] if a['std'] else a['name'] for a in mine if any(u['id'] == i for u in uses.get(a['id'], []))] for i in card['ids']}
+                pages.append((lang, f"designers/{pp['slug']}/", dict(common, page='designer', chains=[], card=card, algos=mine,
+                              person={k: pp[k] for k in ('n', 'v', 'a', 'g', 'slug')}, slugs={m: slug_of[m] for a in mine for m in a['team']}, used=[dict(cmap[i], via=via[i]) for i in card['ids']],
+                              checked=people['checked']), t['dzp_title_t'](pp['n']), '', None))
         if tl:
             pages.append((lang, 'official/', dict(common, page='official', chains=[], tl=tl), t['of_title_t'], '', None))
         for a in archs:
@@ -2464,13 +2520,15 @@ def main():
             return {'kind': 'chain', 'id': d['chains'][0]['id'], 'size': 'og'}
         if d['page'] == 'view' and d.get('view'):
             return dict(d['view'], kind='view', size='og')
+        if d['page'] == 'designer':
+            return dict(d['card'], kind='designer', size='og')
         if d['page'] == 'compare' and d.get('pick'):
             return {'kind': 'compare', 'ids': d['pick'], 'size': 'og', 'addr': (ORIGIN + path_for(lang, rel)).replace('https://', '')}
         return S.page_card(lang, rel, d, ctx) or {'kind': 'page', 'size': 'og', 'path': rel, 'title': TEXT[lang]['brand'], 'hook': TEXT[lang]['check']}
     og_jobs = [{'lang': lang, 'rel': rel, 'job': og_job(lang, rel, d)} for lang, rel, d, *_ in pages]
     for j in og_jobs:
         j['file'] = f"og/{j['lang']}/{S.og_rel(j['rel'])}"
-    # the news moment's ready images (requirement §8): each fresh stage change or milestone, both languages, X and Telegram
+    # the news style's ready images (requirement §8): each fresh stage change or progress item, both languages, X and Telegram
     # sizes, at a fixed address (flash/<lang>/<chain>-<date>-<size>.png) that /changes/ and the chain page link to
     og_jobs += [{'lang': lang, 'rel': f"flash/{f['slug']}-{z}/", 'job': {'kind': 'flash', 'e': f['slug'], 'size': z},
                  'file': f"flash/{lang}/{f['slug']}-{z}.png"} for f in flash if f['fresh'] for lang in ('en', 'zh') for z in ('x', 'tg')]

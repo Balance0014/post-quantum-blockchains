@@ -111,22 +111,29 @@ test.describe('Navigation', () => {
 });
 
 test.describe('Fits the screen', () => {
-  test('Every page fits a 375 px wide phone screen', async ({ page, request, lang, phone }) => {
-    test.skip(!phone, 'phone runs only');
-    test.setTimeout(300000);
-    await page.setViewportSize({ width: 375, height: 812 });
-    const xml = await (await request.get('sitemap.xml')).text();
-    const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname.replace('/post-quantum-blockchains/', ''))
-      .filter((p) => (lang === 'zh') === p.startsWith('zh/'));
-    expect(paths.length).toBeGreaterThan(60);
-    const wide = [];
-    for (const p of [...paths, 'no-such-page/']) {
-      await page.goto(p);
-      const [sw, cw] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
-      if (sw > cw) wide.push(`/${p}: ${sw} > ${cw}`);
-    }
-    expect(wide, 'pages wider than the screen').toEqual([]);
-  });
+  /* every page in the sitemap, plus the 404 page, in six parts (0.7.8: the designers' 726 pages made one loop outrun its
+     timeout on WebKit): part i visits every sixth page from the i-th, so together the parts visit each page exactly once */
+  const PARTS = 6;
+  for (let part = 0; part < PARTS; part++) {
+    test(`Every page fits a 375 px wide phone screen (part ${part + 1} of ${PARTS})`, async ({ page, request, lang, phone }) => {
+      test.skip(!phone, 'phone runs only');
+      test.setTimeout(180000);
+      await page.setViewportSize({ width: 375, height: 812 });
+      const xml = await (await request.get('sitemap.xml')).text();
+      const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname.replace('/post-quantum-blockchains/', ''))
+        .filter((p) => (lang === 'zh') === p.startsWith('zh/'));
+      expect(paths.length).toBeGreaterThan(60);
+      const all = [...paths, 'no-such-page/'], mine = all.filter((_, i) => i % PARTS === part);
+      expect(mine.length, 'this part has pages').toBeGreaterThan(0);
+      const wide = [];
+      for (const p of mine) {
+        await page.goto(p);
+        const [sw, cw] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+        if (sw > cw) wide.push(`/${p}: ${sw} > ${cw}`);
+      }
+      expect(wide, 'pages wider than the screen').toEqual([]);
+    });
+  }
 
   /* the test machine's fonts can be wider than ours: every text 10% larger must still fit a 375 px phone */
   test('With every font 10% larger, the main pages still fit a 375 px wide phone screen', async ({ page, u, phone }) => {

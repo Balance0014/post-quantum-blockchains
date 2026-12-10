@@ -10,6 +10,7 @@
 
 Neutral by rule (专页 12-09): our 0-5 stages and their names only.
 """
+import hashlib
 import re
 from datetime import date, timedelta
 _MON = ('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')  # 0.7.8 第 12 条: the card names the last day in the data
@@ -54,12 +55,16 @@ def card_of(v, lang, asof):
     }
 
 
-def flash_items(views, upto, recent=(), days=7):
-    """The news moment (requirement §8; 专页 12-10): only stage changes, only of the last `days` days to the data date,
-    newest first, one per chain (its newest). A milestone is not a stage change and is not offered (`recent` is kept for
-    the caller's signature). Every item is fresh: the deploy draws its ready images (og_cards.py), and /changes/, the
-    chain page and the image maker offer it."""
-    lo = (date.fromisoformat(upto) - timedelta(days=days)).isoformat()
+def flash_items(views, upto, recent=(), days=30, progress_days=7):
+    """The news style (requirement §8; 专页 12-10, 0.7.8 item 13): material to post every day, newest first, in two kinds.
+    - kind "stage": the stage changes of the last `days` days to the data date (the window of the overview card's "moved up
+      a stage in the last 30 days"), one per chain (its newest);
+    - kind "event": the new progress of the last `progress_days` days, the timeline events /changes/ lists with a source
+      (`recent`), less those marked as not progress and those that are a stage change already offered (same chain, same day).
+    Every item is fresh: the deploy draws its ready images (og_cards.py) at flash/<lang>/<slug>-<size>.png. A slug never
+    changes: <chain>-<date> for a stage change, <chain>-<date>-p<6 hex of its source and text> for progress."""
+    top = date.fromisoformat(upto)
+    lo, plo = (top - timedelta(days=days)).isoformat(), (top - timedelta(days=progress_days)).isoformat()
     out = []
     for v in views:
         for h in v.get('history') or []:
@@ -73,6 +78,12 @@ def flash_items(views, upto, recent=(), days=7):
             continue
         first.add(x['id'])
         keep.append(dict(x, slug=f"{x['id']}-{x['date']}", fresh=True))
+    moved = {(x['id'], x['date']) for x in keep}
+    for e in recent:
+        if plo < e['date'] <= upto and e.get('url') and not e.get('np') and (e['id'], e['date']) not in moved:
+            h = hashlib.sha256(f"{e['url']}\n{e['en']}".encode('utf-8')).hexdigest()[:6]
+            keep.append({'id': e['id'], 'date': e['date'], 'kind': 'event', 'type': e['type'], 'en': e['en'], 'zh': e.get('zh'),
+                         'url': e['url'], 'slug': f"{e['id']}-{e['date']}-p{h}", 'fresh': True})
     return keep
 
 

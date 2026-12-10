@@ -2181,6 +2181,29 @@ table.cmp tbody th{width:10rem;font-size:var(--t-xs);letter-spacing:.06em;text-t
 .team-c .emb-prev{margin-bottom:10px}
 .team-c .snips{display:grid;gap:10px}
 .mk-sel{width:100%;max-width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;border-color:var(--line-2)}
+/* 0.7.8 §6: a search hit's name opens the person's page, with its own Share menu beside it */
+.dz-hn{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);flex-wrap:wrap}
+.dz-hn .share{flex:none}
+/* one designer's page: the submissions as cards, the chains as a plain list */
+.dzp-back{margin:0 0 var(--sp-2)}
+.dzp-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-3)}
+.dzp-list > li{padding:var(--sp-3) var(--sp-4);display:grid;gap:6px}
+.dzp-list .reach{margin:0}
+.prose ul.dzp-list,.prose ul.dzp-use{padding:0}
+.dzp-co > summary{display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer;list-style:none}
+.dzp-co > summary::-webkit-details-marker{display:none}
+.dzp-co[open] > summary .chev{transform:rotate(180deg)}
+.dzp-co .authors{margin:6px 0 0}
+.dzp-use{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dzp-use > li{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+/* a designer's name opens their page: the name's own colour, a quiet underline that takes the accent on hover */
+a.dz-pl{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px}
+a.dz-pl:hover,a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor}
+/* on a phone (or any touch screen) a designer's name is a full 44 px tap target: in the authors lists, the search results,
+   a person's chains and co-submitters (WCAG 2.5.8; tests/e2e/controls.spec.js) */
+@media (pointer:coarse), (max-width:640px){
+  a.dz-pl,.dzp-use > li > a,.dzp-back a{display:inline-flex;align-items:center;min-height:44px}
+}
 /* 0.7.8 §五.7 (专页 12-10): the header and the contents bar are see-through only where the browser blurs what passes under
    them; elsewhere (no backdrop-filter, or no color-mix) they are solid, so text and the logo never show through */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.top{background:var(--surface)}.dtoc{background:var(--bg)}}

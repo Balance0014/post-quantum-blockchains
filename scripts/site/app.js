@@ -244,6 +244,11 @@ const UI = {
     dz_more: (n) => `${n} more match; type more of the name.`,
     dz_also: (v) => `Also written on NIST's pages as: ${v}`,
     dz_affil: "Affiliation at submission",
+    dzp_eye: "Signature designer", dzp_lede: (n, k, c) => `${n} is named on ${k} NIST post-quantum signature submission${k === 1 ? "" : "s"}. ${c ? `${c} chain${c === 1 ? "" : "s"} tracked here use${c === 1 ? "s" : ""} ${k === 1 ? "it" : "at least one of them"}.` : `No chain tracked here uses ${k === 1 ? "it" : "any of them"} yet.`}`,
+    dzp_subs_h: (k) => `NIST signature submissions (${k})`, dzp_team: (k) => (k === 1 ? "Sole submitter" : `One of ${k} submitters`), dzp_co: (n) => `Co-submitters (${n})`,
+    dzp_use_h: "Tracked chains using these schemes", dzp_use0: "No chain tracked here uses these schemes yet.", dzp_via: "Scheme",
+    dzp_src: "From NIST's public record: its round pages and the submission documents (the affiliation as they state it). The chains and their stages are this site's data.",
+    dzp_search: "Look up another name", dz_open: (n) => `Open ${n}'s page`,
     dz_counts: (c) => `NIST received ${c.orig + c.add} signature submissions from ${c.authors} people; ${c.std} were chosen as standards.`,
     dz_std_h: "Standards and their status at NIST", dz_who_h: "Who designed them", dz_final: (d) => `Final, published ${d}`, dz_final_l: "Final standard", dz_proj: "NIST PQC project", dz_indev_l: "In development", dz_indev: (d) => `In development at NIST, no draft yet (checked ${d})`, dz_from: (n) => `From the ${n} submission`, dz_team: (n) => `${n} people on the team`,
     dz_pub: "Published", dz_drafting: "Standard still being drafted",
@@ -313,10 +318,12 @@ const UI = {
     sf_exp: ["Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys; post-quantum keys run only on a testnet", "Accounts that have not switched to post-quantum keys", ""],
     mk_open: "Make an image", mk_open_view: "Make an image of this list", mk_open_chain: "Make an image of this chain", mk_mine: "Make one for your coin",
     mk_eyebrow: "Share", mk_title: "Make an image", mk_lede: "Pick a style, the chains and a size. Add your name if you like; our source, the address and the date go on by themselves, and the link opens the same view.",
-    mk_kind: "Style", mk_kinds: { chain: "One chain", number: "Big number", flash: "Stage change", compare: "Compare 2–4", gov: "Government timeline", overview: "Overview" },
+    mk_kind: "Style", mk_kinds: { chain: "One chain", number: "Big number", flash: "News", compare: "Compare 2–4", gov: "Government timeline", designer: "Designer", overview: "Overview" },
+    mk_dz: "Designer", mk_dz_pick: "Type a name, then pick it", mk_dz_on: (n, a) => `Chosen: ${n}${a ? ` · ${a}` : ""}`, mk_dz_none: "No designer by that name: pick one from the list",
+    mk_t_dz: (s) => `Chains using them: ${s}.`,
     mk_group: "Group by", mk_groups: { stage: "Stage", fam: "Signature family", use: "Usable today", cat: "Native or upgrading" },
-    mk_num: "Number", mk_flash: "Which change", mk_flash_none: "No stage change in the last 90 days and no new milestone in the last 7.",
-    mk_fl_other: (nm) => `${nm} has no stage change in the last 90 days and no new milestone in the last 7, so this shows the newest change on the site.`,
+    mk_num: "Number", mk_flash: "Which item", mk_flash_none: "No stage change in the last 30 days and no new progress in the last 7.", mk_fl_g: { stage: "Stage change", event: "New progress" }, mk_t_from: (p) => `Source: ${p}.`, mk_t_ev: (n, d, t) => `${n}, ${d}: new progress (${t}).`,
+    mk_fl_other: (nm) => `${nm} has no stage change in the last 30 days and no new progress in the last 7, so this shows the newest item on the site.`,
     mk_scope: "Chains", mk_scopes: { top20: "20 largest by market cap", native: "Post-quantum native", pick: "Pick your own" },
     mk_size: "Size", mk_sizes: { x: "X · landscape 16:9", tg: "Telegram · square" },
     mk_pick: "Add a chain", mk_picked: (n, m) => `${n} picked, up to ${m}`, mk_x3: "16:9 holds up to 3 chains, so 4 use the square", mk_xlong: "these chains need more room than 16:9 gives, so they use the square", mk_need: (n) => `Pick at least ${n} chain${n === 1 ? "" : "s"}`,
@@ -330,7 +337,7 @@ const UI = {
     hold_line: (n, s, tool, wal) => { const t = s === 5 ? "holders use post-quantum signatures by default" : s === 4 ? (tool ? "holders can switch to post-quantum signatures today, if they opt in" : wal ? "post-quantum signatures work on mainnet today" : "post-quantum signatures work on mainnet; no wallet support confirmed yet") : s === 3 ? "post-quantum signatures run only on a testnet so far" : "holders cannot use post-quantum signatures yet";
       return n ? `${n}: ${t}` : t.charAt(0).toUpperCase() + t.slice(1); },
     fl_now: (s, sn) => `Now at stage ${s}: ${sn}`, fl_moved: (n, a, b, d) => `${n} moved from stage ${a} to stage ${b} on ${d}.`, fl_event: (n, t, d) => `${n}, ${d}: ${t}.`,
-    fl_h: "Ready to post", fl_d: "Stage changes and milestones of the last 7 days, with ready images, under CC BY 4.0.",
+    fl_h: "Ready to post", fl_d: "Stage changes of the last 30 days and new progress of the last 7, with images. CC BY 4.0.",
     fl_x: "Image for X", fl_tg: "Image for Telegram", fl_more: "Text, size and your name", fl_new: (a, b, d) => `Stage ${a} to ${b} on ${d}`, fl_ev: (t, d) => `${t}, ${d}`,
     team_h: "For the project team", team_d: "The stage as a badge for your site or README. It updates itself and links here.", team_card: "Latest card for this chain", team_code: "Badge code: HTML and Markdown",
     num_src: (d) => `Counted from our stages on ${d}; each stage cites its primary source on the chain page.`, t_native_l: (n) => `${n} chains were built post-quantum from the first block`,
@@ -584,6 +591,11 @@ const UI = {
     dz_more: (n) => `还有 ${n} 人匹配，名字多输几个字母可以缩小范围。`,
     dz_also: (v) => `NIST 页面上也写作：${v}`,
     dz_affil: "提交时所属机构",
+    dzp_eye: "签名算法设计者", dzp_lede: (n, k, c) => `${n} 署名 NIST 抗量子签名方案提交 ${k} 项。${c ? `本站收录的链里有 ${c} 条在用${k === 1 ? "这一项" : "其中至少一项"}。` : `本站收录的链暂未使用${k === 1 ? "这一项" : "其中任何一项"}。`}`,
+    dzp_subs_h: (k) => `NIST 签名方案提交（${k} 项）`, dzp_team: (k) => (k === 1 ? "唯一提交人" : `${k} 位提交人之一`), dzp_co: (n) => `共同提交人（${n}）`,
+    dzp_use_h: "本站收录的链里用这些方案的", dzp_use0: "本站收录的链暂未使用这些方案。", dzp_via: "方案",
+    dzp_src: "出处：NIST 公开记录（各轮页面和提交文件，机构按提交文件所写）。链和阶段是本站数据。",
+    dzp_search: "搜别的名字", dz_open: (n) => `打开 ${n} 的页面`,
     dz_counts: (c) => `NIST 共收到 ${c.orig + c.add} 份签名提交，署名作者 ${c.authors} 位；${c.std} 个被选为标准。`,
     dz_std_h: "NIST 标准及其状态", dz_who_h: "设计者", dz_final: (d) => `正式标准，${d} 发布`, dz_final_l: "正式标准", dz_proj: "NIST 抗量子项目页", dz_indev_l: "制定中", dz_indev: (d) => `NIST 仍在制定，尚无草案（${d} 核对）`, dz_from: (n) => `源自 ${n} 提交`, dz_team: (n) => `团队 ${n} 人`,
     dz_pub: "已发布", dz_drafting: "标准仍在起草",
@@ -653,10 +665,12 @@ const UI = {
     sf_exp: ["主网所有账户仍用传统签名", "主网所有账户仍用传统签名", "主网所有账户仍用传统签名", "主网所有账户仍用传统签名；抗量子密钥只在测试网上跑", "没有换成抗量子密钥的账户", ""],
     mk_open: "做一张图", mk_open_view: "把这份清单做成图", mk_open_chain: "给这条链做一张图", mk_mine: "给你的币也做一张",
     mk_eyebrow: "分享", mk_title: "做一张图", mk_lede: "选样式、选链、选尺寸。可以署上你的名字；我们的出处、网址和日期会自动印上，图上的链接打开就是同一个视图。",
-    mk_kind: "样式", mk_kinds: { chain: "单条链", number: "大数字", flash: "阶段变化快讯", compare: "对比 2–4 条", gov: "政府时间表", overview: "总览" },
+    mk_kind: "样式", mk_kinds: { chain: "单条链", number: "大数字", flash: "快讯", compare: "对比 2–4 条", gov: "政府时间表", designer: "设计者", overview: "总览" },
+    mk_dz: "设计者", mk_dz_pick: "输入名字，再从列表里选", mk_dz_on: (n, a) => `已选：${n}${a ? ` · ${a}` : ""}`, mk_dz_none: "没有这个名字的设计者，请从列表里选",
+    mk_t_dz: (s) => `在用的链：${s}。`,
     mk_group: "分组", mk_groups: { stage: "阶段", fam: "签名家族", use: "今天能不能用", cat: "原生还是升级中" },
-    mk_num: "数字", mk_flash: "哪一次变化", mk_flash_none: "近 90 天没有阶段变化，近 7 天没有新进展。",
-    mk_fl_other: (nm) => `${nm}${/[\x00-\x7f]$/.test(nm) ? " " : ""}近 90 天没有阶段变化，近 7 天也没有新进展，所以这里显示全站最新的一次变化。`,
+    mk_num: "数字", mk_flash: "哪一条", mk_flash_none: "近 30 天没有阶段变化，近 7 天也没有新进展。", mk_fl_g: { stage: "阶段变化", event: "新进展" }, mk_t_from: (p) => `出处：${p}。`, mk_t_ev: (n, d, t) => `${n} ${d} 新进展（${t}）。`,
+    mk_fl_other: (nm) => `${nm}${/[\x00-\x7f]$/.test(nm) ? " " : ""}近 30 天没有阶段变化，近 7 天也没有新进展，所以这里显示全站最新的一条。`,
     mk_scope: "选哪些链", mk_scopes: { top20: "市值最大的 20 条", native: "原生抗量子链", pick: "自己挑" },
     mk_size: "尺寸", mk_sizes: { x: "X · 横版 16:9", tg: "电报 · 方版" },
     mk_pick: "加一条链", mk_picked: (n, m) => `已选 ${n} 条，最多 ${m} 条`, mk_x3: "16:9 最多放 3 条链，4 条用方版", mk_xlong: "这几条链 16:9 放不下，用方版", mk_need: (n) => `至少选 ${n} 条`,
@@ -668,7 +682,7 @@ const UI = {
     hold_line: (n, s, tool, wal) => { const t = s === 5 ? "持币人默认就在用抗量子签名" : s === 4 ? (tool ? "持币人今天就能选用抗量子签名" : wal ? "主网今天就能用抗量子签名" : "主网能用抗量子签名，还没核实到钱包支持") : s === 3 ? "抗量子签名目前只在测试网上" : "持币人还不能用抗量子签名";
       return n ? `${n}：${t}` : t; },
     fl_now: (s, sn) => `现在在阶段 ${s}：${sn}`, fl_moved: (n, a, b, d) => `${n} ${d} 从阶段 ${a} 升到阶段 ${b}。`, fl_event: (n, t, d) => `${n}，${d}：${t}。`,
-    fl_h: "现成的图和文字", fl_d: "近 7 天的阶段变化和新进展，图已做好，按 CC BY 4.0 使用。",
+    fl_h: "现成的图和文字", fl_d: "近 30 天的阶段变化、近 7 天的新进展，图已做好，CC BY 4.0。",
     fl_x: "X 用图", fl_tg: "电报用图", fl_more: "文字、尺寸和署名", fl_new: (a, b, d) => `${d} 阶段 ${a} 到 ${b}`, fl_ev: (t, d) => `${d} ${t}`,
     team_h: "给项目方", team_d: "阶段徽章放到网站或 README 上，自动更新并链回本页。", team_card: "这条链最新的卡片", team_code: "徽章代码：HTML 和 Markdown",
     num_src: (d) => `按 ${d} 的阶段计数；每个阶段的一手出处都在链页上。`, t_native_l: (n) => `${n} 条链从第一个区块起就是抗量子的`,
@@ -1700,8 +1714,8 @@ const PG_SHARE = { home: "", x: "x/", attention: "attention/", milestones: "mile
 /* the page a "Share this page" button shares: a listed view, a text page (use, edge-cases, questions: its own slug) or a
    version archive (v/0.6/); null for a page without the button (专页 12-10: every page in the sitemap has it, the maker and
    the correction form aside, tests/e2e/share.spec.js) */
-const pgPath = (view) => view in PG_SHARE ? PG_SHARE[view] : view === "archive" && D.arch ? `v/${D.arch.version}/` : D.doc && view === D.doc.slug ? `${view}/` : null;
-const pgShare = (view) => `<div class="pg-share">${shareMenu({ id: "page", label: L("sh_page"), date: D.asof, url: D.site_url + (view === "changes" && D.issue ? `changes/${D.issue}/` : pgPath(view)) })}${view === "home" ? btnMake("k=overview&s=top20") : ""}</div>`;
+const pgPath = (view) => view in PG_SHARE ? PG_SHARE[view] : view === "designer" && D.person ? `designers/${D.person.slug}/` : view === "archive" && D.arch ? `v/${D.arch.version}/` : D.doc && view === D.doc.slug ? `${view}/` : null;
+const pgShare = (view) => `<div class="pg-share">${shareMenu({ id: "page", label: L("sh_page"), date: D.asof, url: D.site_url + (view === "changes" && D.issue ? `changes/${D.issue}/` : pgPath(view)) })}${view === "home" ? btnMake("k=overview&s=top20") : view === "designer" && D.person ? btnMake(`k=designer&p=${D.person.slug}`) : ""}</div>`;
 function shareMenu(o) {
   const pop = `sh-${o.id}`;
   const rows = [
@@ -3763,11 +3777,14 @@ function renderDesigners() {
   /* a final standard with a NIST note shows only "Final standard": the note under it gives the date in NIST's words (build_site.py checks it does) */
   const stChip = (o) => `<span class="chip">${esc(L(o.status === "final" ? "dz_final_l" : "dz_indev_l"))}</span>`;
   const stLine = (o, noted) => (o.status === "final" && noted ? "" : `<p class="reach">${esc(o.status === "final" ? L("dz_final")(fmtDate(o.date)) : L("dz_indev")(fmtDate(o.checked)))}</p>`);
-  const teamAll = (a) => `<ul class="authors">${a.team.map((p) => `<li hidden data-x><b ${NO}>${esc(p.n)}</b>${p.a.length ? `<span class="org" lang="en" title="${esc(L("dz_affil"))}">${esc(p.a.join(" · "))}</span>` : ""}</li>`).join("")}</ul>`;
-  const team = (a) => `<ul class="authors">${a.team.map((p, i) => `<li${i >= DZN ? " hidden data-x" : ""}><b ${NO}>${esc(p.n)}</b>${p.a.length ? `<span class="org" lang="en" title="${esc(L("dz_affil"))}">${esc(p.a.join(" · "))}</span>` : ""}</li>`).join("")}${a.team.length > DZN ? `<li class="more-n"><button type="button" class="link-btn" data-fold data-more="dz_all" aria-expanded="false" data-n="${a.team.length}">${esc(L("dz_all")(a.team.length))}</button></li>` : ""}</ul>`;
+  /* 0.7.8 §6: every name opens that person's page */
+  const slugOf = new Map(P.people.map((p) => [p.n, p.slug]));
+  const who = (n) => (slugOf.has(n) ? `<a class="dz-pl" href="${href(`designers/${slugOf.get(n)}/`)}" ${NO}><b>${esc(n)}</b></a>` : `<b ${NO}>${esc(n)}</b>`);
+  const teamAll = (a) => `<ul class="authors">${a.team.map((p) => `<li hidden data-x>${who(p.n)}${p.a.length ? `<span class="org" lang="en" title="${esc(L("dz_affil"))}">${esc(p.a.join(" · "))}</span>` : ""}</li>`).join("")}</ul>`;
+  const team = (a) => `<ul class="authors">${a.team.map((p, i) => `<li${i >= DZN ? " hidden data-x" : ""}>${who(p.n)}${p.a.length ? `<span class="org" lang="en" title="${esc(L("dz_affil"))}">${esc(p.a.join(" · "))}</span>` : ""}</li>`).join("")}${a.team.length > DZN ? `<li class="more-n"><button type="button" class="link-btn" data-fold data-more="dz_all" aria-expanded="false" data-n="${a.team.length}">${esc(L("dz_all")(a.team.length))}</button></li>` : ""}</ul>`;
   /* the chains whose algo_chips name this scheme (worked out in build_site.py from data/chains.json), each linking to its page */
   const usedBy = (a, always) => { const u = (D.uses || {})[a.id] || []; if (!u.length && !always) return "";
-    const sep = " ", link = (c) => `<a href="${chainURL(c.id)}" ${NO}>${esc(lang === "zh" ? c.zh_name || c.name : c.name)}</a>`;
+    const sep = " ", link = (c) => `<a href="${chainURL(c.id)}" ${NO}>${esc(lang === "zh" ? c.zh_name || c.name : c.name)}</a>${c.var ? `<span class="note-small">${lang === "zh" ? "（" : " ("}${esc(L("nist_var"))}${lang === "zh" ? "）" : ")"}</span>` : ""}`;
     /* the first ten show; the rest sit behind "+n", so a scheme many chains use does not stretch its card */
     const more = u.length > 10 ? `<details class="dz-more"><summary>+${u.length - 10}</summary>${u.slice(10).map(link).join(sep)}</details>` : "";
     return `<p class="dz-use"><span class="k">${esc(L("dz_use"))}</span>${u.length ? u.slice(0, 10).map(link).join(sep) + more : `<span class="none">${esc(L("dz_use0"))}</span>`}</p>`; };
@@ -3843,11 +3860,42 @@ function renderDesigners() {
       res.innerHTML = asked + `<p class="dz-none">${esc(L("dz_none"))}</p>` + dym;
       return;
     }
-    res.innerHTML = asked + `<p>${esc(L("dz_found")(hits.length))}</p><ul class="dz-hits">${hits.slice(0, 10).map((p) => `<li class="card"><b ${NO}>${esc(p.n)}</b>${p.a.length ? `<span class="note-small">${esc(L("dz_affil"))}${CO()}<span lang="en">${esc(p.a.join(" · "))}</span></span>` : ""}${p.v.filter((v) => v !== p.n).length ? `<span class="note-small" ${NO}>${esc(L("dz_also")(p.v.filter((v) => v !== p.n).join(", ")))}</span>` : ""}<ul>${p.g.map((id) => byId.get(id)).filter(Boolean).map((a) => `<li><a href="#a-${esc(a.id)}" data-to="${esc(a.id)}" ${NO}>${esc(a.std ? (lang === "zh" ? `${a.std.name}（${a.name}）` : `${a.std.name} (${a.name})`) : a.name)}</a> · ${esc(a.step === "standard" ? `${a.std.fips} · ${a.std.published ? L("dz_pub") : L("dz_drafting")}` : stepL(a))}${a.wd ? ` · ${esc(L("dz_wd")[a.wd])}` : ""} · ${src(a)}</li>`).join("")}</ul></li>`).join("")}</ul>${hits.length > 10 ? `<p class="note-small">${esc(L("dz_more")(hits.length - 10))}</p>` : ""}`;
+    res.innerHTML = asked + `<p>${esc(L("dz_found")(hits.length))}</p><ul class="dz-hits">${hits.slice(0, 10).map((p) => `<li class="card"><div class="dz-hn"><a class="dz-pl" href="${href(`designers/${p.slug}/`)}" title="${esc(L("dz_open")(p.n))}" ${NO}><b>${esc(p.n)}</b></a>${shareMenu({ id: `dz-${p.slug}`, url: `${D.site_url}designers/${p.slug}/`, title: p.n, date: D.asof })}</div>${p.a.length ? `<span class="note-small">${esc(L("dz_affil"))}${CO()}<span lang="en">${esc(p.a.join(" · "))}</span></span>` : ""}${p.v.filter((v) => v !== p.n).length ? `<span class="note-small" ${NO}>${esc(L("dz_also")(p.v.filter((v) => v !== p.n).join(", ")))}</span>` : ""}<ul>${p.g.map((id) => byId.get(id)).filter(Boolean).map((a) => `<li><a href="#a-${esc(a.id)}" data-to="${esc(a.id)}" ${NO}>${esc(a.std ? (lang === "zh" ? `${a.std.name}（${a.name}）` : `${a.std.name} (${a.name})`) : a.name)}</a> · ${esc(a.step === "standard" ? `${a.std.fips} · ${a.std.published ? L("dz_pub") : L("dz_drafting")}` : stepL(a))}${a.wd ? ` · ${esc(L("dz_wd")[a.wd])}` : ""} · ${src(a)}</li>`).join("")}</ul></li>`).join("")}</ul>${hits.length > 10 ? `<p class="note-small">${esc(L("dz_more")(hits.length - 10))}</p>` : ""}`;
   });
   const dzFromAddr = () => { const v = (new URLSearchParams(location.search).get("q") || "").slice(0, 80); if (v === inp.value.trim()) return;
     inp.value = v; if (v) { dzAddr = true; document.getElementById("dzq").requestSubmit(); } else res.innerHTML = ""; };
   addEventListener("popstate", dzFromAddr); dzFromAddr();
+}
+
+/* ---------- one signature designer (0.7.8 §6) ---------- */
+/* designers/<slug>/: the name and the affiliation at submission, each NIST signature submission with the round it reached,
+   and the tracked chains using those schemes with their stages; the link preview is the same facts (cards.js drawDesigner) */
+function renderDesigner() {
+  chrome("designers"); VIEW_NOW = "designer";
+  const p = D.person, NO = 'translate="no"', algos = D.algos, used = D.used;
+  const nm = (c) => (lang === "zh" && c.zh_name ? c.zh_name : c.name), pn = lang === "zh" ? p.n.replace(/\(/g, "（").replace(/\)/g, "）") : p.n;
+  const sch = (a) => (a.std ? (lang === "zh" ? `${a.std.name}（${a.name}）` : `${a.std.name} (${a.name})`) : a.name);
+  const st = (a) => (a.step === "standard" ? `${a.std.fips} · ${a.std.published ? L("dz_pub") : L("dz_drafting")}` : L("dz_step")[a.step]) + (a.wd ? ` · ${L("dz_wd")[a.wd]}` : "");
+  const co = (a) => a.team.filter((n) => n !== p.n);
+  const who = (n) => (D.slugs && D.slugs[n] ? `<a class="dz-pl" href="${href(`designers/${D.slugs[n]}/`)}" ${NO}><b>${esc(n)}</b></a>` : `<b ${NO}>${esc(n)}</b>`);
+  const row = (a) => `<li class="card dzp-s" id="a-${esc(a.id)}"><div class="dz-h"><h3 ${NO}>${esc(sch(a))}</h3></div>
+    <p class="reach">${esc(st(a))}</p>${a.note ? `<p class="dz-st">${esc(T(a.note))}</p>` : ""}
+    ${a.team.length > 1 ? `<details class="dzp-co note-small"><summary>${esc(L("dzp_team")(a.team.length))} · ${esc(L("dzp_co")(co(a).length))}${ICON_CHEV}</summary><ul class="authors">${co(a).map((n) => `<li>${who(n)}</li>`).join("")}</ul></details>` : `<p class="note-small">${esc(L("dzp_team")(1))}</p>`}
+    <p class="note-small"><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(L("dz_src"))} ↗</a></p></li>`;
+  const chainRow = (c) => `<li><a href="${chainURL(c.id)}" ${NO}>${esc(nm(c))}</a> ${badge(c.stage)} <span class="note-small">${esc(L("dzp_via"))}${CO()}<span ${NO}>${esc(c.via.join(lang === "zh" ? "、" : ", "))}</span></span></li>`;
+  put("app", () => `<div class="page"><section class="how dz dzp"><article class="prose wide">
+    <p class="dzp-back note-small"><a href="${href("designers/")}#who">← ${esc(L("nav_designers"))}</a></p>
+    <span class="eyebrow">${esc(L("dzp_eye"))}</span><h1 ${NO}>${esc(p.n)}</h1>
+    <p class="lede" data-desc>${esc(L("dzp_lede")(pn, algos.length, used.length))}</p>
+    ${p.a.length ? `<p class="note-small">${esc(L("dz_affil"))}${CO()}<span lang="en">${esc(p.a.join(" · "))}</span></p>` : ""}
+    ${p.v.filter((v) => v !== p.n).length ? `<p class="note-small" ${NO}>${esc(L("dz_also")(p.v.filter((v) => v !== p.n).join(", ")))}</p>` : ""}
+    <h2 id="subs">${esc(L("dzp_subs_h")(algos.length))}</h2>
+    <ul class="dzp-list">${algos.map(row).join("")}</ul>
+    <h2 id="chains-using">${esc(L("dzp_use_h"))}</h2>
+    ${used.length ? `<ul class="dzp-use">${used.map(chainRow).join("")}</ul>` : `<p class="none">${esc(L("dzp_use0"))}</p>`}
+    <p class="note-small">${esc(L("dzp_src"))}${lang === "zh" ? "" : " "}${esc(L("dz_checked")(fmtDate(D.checked)))}</p>
+    <p><a href="${href("designers/")}#who">${ICON_SEARCH} ${esc(L("dzp_search"))}</a> · <a href="${D.base}data/nist-signature-people.json">${ICON_DL} ${esc(L("dz_dl"))}</a></p>
+  </article></section></div>`);
 }
 
 /* ---------- official timeline ---------- */
@@ -4434,7 +4482,7 @@ const ICON_IMG = `<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="t
 /* a small list of chains, as the home table draws them (the same rows) */
 const ledger = (cs) => `<div class="tablebox"><table class="ledger"><thead><tr><th scope="col" class="c-chain">${esc(L("th_chain"))}</th><th scope="col" class="c-stage">${esc(L("th_stage"))}</th><th scope="col" class="c-algo">${esc(L("th_algo"))}</th><th scope="col" class="c-cov">${esc(L("th_cov"))}</th><th scope="col" class="c-latest">${esc(L("th_prog"))}</th><th scope="col" class="c-go"><span class="sr">${esc(L("th_open"))}</span></th></tr></thead><tbody>${cs.map((c) => rowHTML(c)).join("")}</tbody></table></div>`;
 
-/* the news moment (requirement §8): a stage change or new milestone of the last 7 days, with its ready images (drawn at deploy
+/* the news style (requirement §8; 0.7.8 item 13): a stage change of the last 30 days or new progress of the last 7, with its ready images (drawn at deploy
    by scripts/og_cards.py at flash/<lang>/<chain>-<date>-x.png and -tg.png) and the image maker for the text, sizes and a
    name. On /changes/ (every fresh item, with the chain's name) and on the chain's own page */
 const flashImg = (f, z) => `${D.base}flash/${lang}/${f.slug}-${z}.png`;
@@ -4570,7 +4618,7 @@ function renderFix() {
 
 /* /make/: the image maker (requirement §2: six styles over one drawer, 专页 12-10). The page is plain HTML until it opens;
    then app.js loads cards.js (and its fonts) and draws */
-const MK = { kinds: ["chain", "number", "flash", "compare", "gov", "overview"], scopes: ["top20", "native", "pick"], groups: ["stage", "fam", "use", "cat"], sizes: ["x", "tg"],
+const MK = { kinds: ["chain", "number", "flash", "compare", "gov", "designer", "overview"], scopes: ["top20", "native", "pick"], groups: ["stage", "fam", "use", "cat"], sizes: ["x", "tg"],
   max: { overview: 40, compare: 4, chain: 1 }, min: { overview: 1, compare: 2, chain: 1 },
   old: { tier: "overview", list: "overview", card: "chain" } }; /* addresses made before the six styles open the same image */
 const mkPicks = (k) => k === "chain" || k === "compare"; /* styles that always use the reader's own chains */
@@ -4582,6 +4630,10 @@ const mkShort = (() => { const n = {}; D.chains.forEach((c) => { const t = (c.ti
   return { of: (id) => { const c = D.chains.find((x) => x.id === id); return (c && ok(c)) || id; }, id: (t) => D.chains.some((c) => c.id === t) ? t : by[t.toLowerCase()] }; })();
 window.PQShort = mkShort; /* cards.js prints the same short addresses */
 const mkFlash = () => D.flash || [];
+/* 0.7.8 §6: the signature designers, [name, affiliation at submission, slug, [[scheme, round, FIPS, published, submitters]],
+   chain ids, other spellings]; the default is the one whose schemes the most tracked chains use */
+const mkDz = () => D.dz || [];
+const mkDzFirst = () => (mkDz().slice().sort((x, y) => y[4].length - x[4].length || y[3].length - x[3].length || x[0].localeCompare(y[0]))[0] || [])[2] || "";
 function mkState(qs) {
   const q = new URLSearchParams(qs !== undefined ? qs : PRE ? "" : location.search), k0 = MK.old[q.get("k")] || q.get("k");
   const st = { k: MK.kinds.includes(k0) ? k0 : "overview", s: MK.scopes.includes(q.get("s")) ? q.get("s") : "top20", g: MK.groups.includes(q.get("g")) ? q.get("g") : "stage",
@@ -4591,6 +4643,7 @@ function mkState(qs) {
   if (st.k === "chain" && !st.c.length) st.c = [top20()[0].id];
   if (!NUMS().some((x) => x.id === st.n)) st.n = "top20";
   if (!mkFlash().some((f) => f.slug === st.e)) st.e = (mkFlash()[0] || {}).slug || "";
+  st.p = mkDz().some((d) => d[2] === q.get("p")) ? q.get("p") : mkDzFirst();
   st.c = st.c.slice(0, MK.max[st.k] || 40);
   return st;
 }
@@ -4601,6 +4654,7 @@ const mkQS = (st) => { const p = new URLSearchParams(); p.set("k", st.k);
   else if (mkPicks(st.k)) { if (st.c.length) p.set("c", st.c.join(",")); }
   if (st.k === "number") p.set("n", st.n);
   if (st.k === "flash" && st.e) p.set("e", st.e);
+  if (st.k === "designer" && st.p) p.set("p", st.p);
   if (st.z !== "x") p.set("z", st.z); if (st.by) p.set("by", st.by); return p.toString().replace(/%2C/g, ","); };
 /* the address an image's link opens: the same view as a page of its own (requirement §2) */
 function mkLanding(st) {
@@ -4608,13 +4662,16 @@ function mkLanding(st) {
   if (st.k === "flash") { const f = mkFlash().find((x) => x.slug === st.e); return f ? `${D.site_url}chains/${f.id}/` : `${D.site_url}changes/`; }
   if (st.k === "number") return D.site_url + (NUMS().find((x) => x.id === st.n) || NUMS()[0]).land;
   if (st.k === "gov") return `${D.site_url}official/`;
+  if (st.k === "designer") return `${D.site_url}designers/${st.p}/`;
   if (st.k === "compare") { const t = new Set(top20().map((c) => c.id)); return st.c.length === 2 && st.c.every((id) => t.has(id)) ? `${D.site_url}compare/${st.c.join("-vs-")}/` : `${D.site_url}compare/?c=${st.c.map(mkShort.of).join(",")}`; }
   if (st.s === "top20") return D.site_url + "view/top-20/";
   if (st.s === "native") return D.site_url + "view/cat-native/";
   /* the picked chains' own overview, at its shortest address (专页 12-10: a card never sends the viewer to the maker) */
   return `${D.site_url}view/?c=${st.c.map(mkShort.of).join(",")}`;
 }
-function mkJob(st) { return { kind: st.k, size: st.z, scope: st.s, group: st.g, ids: st.s === "pick" ? st.c : undefined, id: st.c[0], n: st.n, e: st.e, by: st.by, addr: mkLanding(st).replace(/^https?:\/\//, "") }; }
+function mkJob(st) {
+  if (st.k === "designer") { const d = mkDz().find((x) => x[2] === st.p) || []; return { kind: "designer", size: st.z, by: st.by, n: d[0], a: d[1], slug: d[2], g: d[3] || [], ids: d[4] || [] }; }
+  return { kind: st.k, size: st.z, scope: st.s, group: st.g, ids: st.s === "pick" ? st.c : undefined, id: st.c[0], n: st.n, e: st.e, by: st.by, addr: mkLanding(st).replace(/^https?:\/\//, "") }; }
 /* the text to post with the image (requirement §2): the image's own top line, one more fact, the hook and the link that opens
    the same view, and our credit. At most 120 characters in Chinese and 240 in English, the link counted as 23 as X counts
    it (专页 12-10); none of 「」『』【】, ——, …… or →, and no hashtags. What does not fit is left out whole */
@@ -4628,19 +4685,27 @@ function mkText(st, url) {
   const P = window.PQCards, m = P.meta(mkJob(st)), zh = lang === "zh", end = (t) => t && !/[。.！？!?]$/.test(t) ? t + (zh ? "。" : ".") : t;
   let more = "";
   if (st.k === "chain") { const c = P.chainOf(st.c[0]); more = L("mk_t_stage")(c.stage, stageName(c.stage)); }
-  else if (st.k === "flash" && m.f) more = m.f.kind === "stage" ? `${L("mk_t_moved")(m.f.from, m.f.to, fmtDate(m.f.date))}${zh ? "" : " "}${end(FACT.hold(m.c, true))}` : end(`${FACT.hold(m.c)}`);
+  else if (st.k === "flash" && m.f) more = m.f.kind === "stage" ? `${L("mk_t_moved")(m.f.from, m.f.to, fmtDate(m.f.date))}${zh ? "" : " "}${end(FACT.hold(m.c, true))}` : m.src ? L("mk_t_from")(m.src) : "";
   else if (st.k === "compare") more = L("mk_t_cmp")(m.cs.map((c) => `${name(c)} ${c.stage}`).join(zh ? "、" : ", "));
   else if (st.k === "gov") more = `${m.sub}${zh ? "" : " "}${m.sub2}`;
+  else if (st.k === "designer" && m.cs.length) more = L("mk_t_dz")(m.cs.map((c) => (zh ? `${name(c)}（${L("stage_word")} ${c.stage}）` : `${name(c)} (stage ${c.stage})`)).join(zh ? "、" : ", "));
   else if (st.k === "number" && m.n.id.startsWith("expo-")) more = m.n.src;
   const ex = st.k === "number" && m.n.id.startsWith("expo-") ? P.chainOf(m.n.id.slice(5)) : null;
-  const head = st.k === "flash" && m.f ? (m.f.kind === "stage" ? L("mk_t_now")(name(m.c), m.f.to, stageName(m.f.to)) : `${name(m.c)}${zh ? "：" : ": "}${m.line}`)
+  const head = st.k === "flash" && m.f ? (m.f.kind === "stage" ? L("mk_t_now")(name(m.c), m.f.to, stageName(m.f.to)) : `${name(m.c)}${zh ? "，" : ", "}${fmtDate(m.f.date)}${zh ? "：" : ": "}${m.line}`)
     : ex ? L("mk_t_expo")(name(ex), m.n.big.replace(/[。.]$/, "")) : m.line;
   let parts = { head: mkClean(end(head)), more: mkClean(more), hook: mkClean(m.hook), src: L("mk_t_src") };
   /* a hook that asks a question is followed by the link alone: "…your stage? https://…", never "?:" */
   const build = () => [parts.head + (parts.more ? (zh ? "" : " ") + parts.more : ""), `${parts.hook ? parts.hook + (/[?？]$/.test(parts.hook) ? " " : zh ? "：" : ": ") : ""}${url}`, parts.src].filter(Boolean).join("\n\n");
   const size = () => [...build().replace(url, "")].length + MK_URL;
   /* over the limit: the credit line goes first (the image carries it), then the extra fact, then the hook */
-  for (const k of ["src", "more", "hook"]) if (size() > MK_CAP[lang]) parts[k] = "";
+  /* over the limit, a progress item keeps its source longest (the hook goes before it) */
+  const ev = st.k === "flash" && m.f && m.f.kind !== "stage";
+  for (const k of ev ? ["src", "hook", "more"] : ["src", "more", "hook"]) if (size() > MK_CAP[lang]) parts[k] = "";
+  /* a progress line too long for the post (the image carries it whole): its chain, date and kind, then its source */
+  if (size() > MK_CAP[lang] && ev) {
+    parts = { head: mkClean(L("mk_t_ev")(name(m.c), fmtDate(m.f.date), L("types")[m.f.type] || m.f.type)), more: mkClean(more), hook: mkClean(m.hook), src: L("mk_t_src") };
+    for (const k of ["src", "hook", "more"]) if (size() > MK_CAP[lang]) parts[k] = "";
+  }
   return build();
 }
 /* for the tests: the ready text and link of any maker address ("k=compare&c=bitcoin,ethereum") */
@@ -4656,7 +4721,10 @@ function renderMake() {
       <form class="mk-f" id="mk-f">
         <fieldset><legend>${esc(L("mk_kind"))}</legend>${seg("kind", MK.kinds, L("mk_kinds"), st.k)}</fieldset>
         <fieldset id="mk-num-f"><legend>${esc(L("mk_num"))}</legend><select id="mk-num" class="mk-sel">${nums.map((x) => `<option value="${esc(x.id)}"${x.id === st.n ? " selected" : ""}>${esc(`${x.big} · ${x.line}`)}</option>`).join("")}</select></fieldset>
-        <fieldset id="mk-fl-f"><legend>${esc(L("mk_flash"))}</legend>${fl.length ? `<select id="mk-fl" class="mk-sel">${fl.map((f) => `<option value="${esc(f.slug)}"${f.slug === st.e ? " selected" : ""}>${esc(`${(D.chains.find((c) => c.id === f.id) || {}).name ? name(D.chains.find((c) => c.id === f.id)) : f.id} · ${f.kind === "stage" ? L("fl_new")(f.from, f.to, fmtDate(f.date)) : L("fl_ev")(L("types")[f.type] || f.type, fmtDate(f.date))}`)}</option>`).join("")}</select>` : `<p class="note-small">${esc(L("mk_flash_none"))}</p>`}<p class="note-small" id="mk-fl-n" role="status" hidden></p></fieldset>
+        <fieldset id="mk-fl-f"><legend>${esc(L("mk_flash"))}</legend>${fl.length ? `<select id="mk-fl" class="mk-sel">${["stage", "event"].map((g) => { const fs = fl.filter((f) => f.kind === g); return fs.length ? `<optgroup label="${esc(L("mk_fl_g")[g])}">${fs.map((f) => { const c = D.chains.find((x) => x.id === f.id), nm = c ? name(c) : f.id, t = T(f);
+          return `<option value="${esc(f.slug)}"${f.slug === st.e ? " selected" : ""}>${esc(`${nm} · ${f.kind === "stage" ? L("fl_new")(f.from, f.to, fmtDate(f.date)) : `${fmtDate(f.date)} · ${[...t].length > 70 ? [...t].slice(0, 68).join("") + "…" : t}`}`)}</option>`; }).join("")}</optgroup>` : ""; }).join("")}</select>` : `<p class="note-small">${esc(L("mk_flash_none"))}</p>`}<p class="note-small" id="mk-fl-n" role="status" hidden></p></fieldset>
+        <fieldset id="mk-dz-f"><legend>${esc(L("mk_dz"))}</legend><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("mk_dz_pick"))}</span><input id="mk-dz" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(L("mk_dz_pick"))}" list="mk-dz-list"></label>
+          <datalist id="mk-dz-list" lang="en">${mkDz().map((d) => `<option value="${esc(d[0])}">${esc(d[1])}</option>`).join("")}</datalist><p class="note-small" id="mk-dz-n" role="status"></p></fieldset>
         <fieldset id="mk-g-f"><legend>${esc(L("mk_group"))}</legend>${seg("group", MK.groups, L("mk_groups"), st.g)}</fieldset>
         <fieldset id="mk-scope"><legend>${esc(L("mk_scope"))}</legend><div id="mk-scope-seg">${seg("scope", MK.scopes, L("mk_scopes"), st.s)}</div>
           <div class="mk-pick" id="mk-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("mk_pick"))}</span><input id="mk-q" type="search" autocomplete="off" placeholder="${esc(L("mk_pick"))}" list="mk-list"></label>
@@ -4677,6 +4745,15 @@ function renderMake() {
   </div>`);
   if (PRE) return;
   const st2 = mkState(); let blob = null, drawing = 0, flFrom = "";
+  /* Back (0.7.8 item 13): each choice is one step in the browser's history, and Back puts the previous choice back in the
+     controls and the image; a name typed is one step however many keys; loading the page only tidies its address, so
+     Back past the first choice leaves /make/ */
+  let step = false, typing = false;
+  const choose = () => { step = true; typing = false; };
+  const mkAddr = () => { const u = location.pathname + "?" + mkQS(st2), push = step; step = false;
+    if (u === location.pathname + location.search) return;
+    if (push) history.pushState(null, "", u); else history.replaceState(history.state, "", u); };
+  window.addEventListener("popstate", () => { Object.assign(st2, mkState(location.search)); $("mk-by").value = st2.by; step = typing = false; flFrom = ""; draw(); });
   const noX = new Set(); /* comparisons whose rows did not fit 16:9 at a readable size: they take the square */
   document.getElementById("mk-f").addEventListener("submit", (e) => e.preventDefault()); /* nothing to send: the choices only redraw */
   document.getElementById("mk-by").value = st2.by; /* the page was written ahead of time without the address's choices */
@@ -4693,12 +4770,14 @@ function renderMake() {
     $("mk-g-f").hidden = st2.k !== "overview"; $("mk-num-f").hidden = st2.k !== "number"; $("mk-fl-f").hidden = st2.k !== "flash";
     const flC = st2.k === "flash" && flFrom && mkFlash().length ? D.chains.find((x) => x.id === flFrom) : null;
     $("mk-fl-n").hidden = !flC; $("mk-fl-n").textContent = flC ? L("mk_fl_other")(name(flC)) : "";
+    const dz = st2.k === "designer" && mkDz().find((d) => d[2] === st2.p);
+    $("mk-dz-f").hidden = st2.k !== "designer"; $("mk-dz-n").textContent = dz ? L("mk_dz_on")(dz[0], dz[1]) : "";
     if ($("mk-num")) $("mk-num").value = st2.n; if ($("mk-fl")) $("mk-fl").value = st2.e;
     $("mk-pick").hidden = !picks;
     $("mk-on").innerHTML = st2.c.map((id) => { const c = D.chains.find((x) => x.id === id); return `<button type="button" class="chip-x" data-rm="${id}" aria-label="${esc(L("cmp_rm")(name(c)))}">${esc(name(c))} ×</button>`; }).join("");
     const need = picks && st2.c.length < MK.min[st2.k];
     $("mk-n").textContent = picks ? (need ? L("mk_need")(MK.min[st2.k]) : L("mk_picked")(st2.c.length, MK.max[st2.k]) + (x4 ? ` · ${L(st2.c.length > 3 ? "mk_x3" : "mk_xlong")}` : "")) : "";
-    history.replaceState(null, "", location.pathname + "?" + mkQS(st2));
+    mkAddr();
     return !need && !(st2.k === "flash" && !st2.e);
   };
   const draw = async () => {
@@ -4728,7 +4807,7 @@ function renderMake() {
   };
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-mk]");
-    if (b && !b.disabled) { const k = { kind: "k", scope: "s", size: "z", group: "g" }[b.dataset.mk]; st2[k] = b.dataset.v;
+    if (b && !b.disabled) { const k = { kind: "k", scope: "s", size: "z", group: "g" }[b.dataset.mk]; if (st2[k] === b.dataset.v) return; st2[k] = b.dataset.v; choose();
       /* Stage change keeps the chain already chosen when it has a change to show; else it says why it shows another (12-10 audit) */
       if (k === "k" && st2.k === "flash" && st2.c.length === 1) { const f = mkFlash().find((x) => x.id === st2.c[0]); if (f) st2.e = f.slug; flFrom = f ? "" : st2.c[0]; }
       if (k === "k" && mkPicks(st2.k)) st2.s = "pick";
@@ -4736,13 +4815,21 @@ function renderMake() {
       if (mkPicks(st2.k) && st2.c.length < MK.min[st2.k]) st2.c = [...new Set([...st2.c, ...top20().map((c) => c.id)])].slice(0, st2.k === "chain" ? 1 : 3);
       st2.c = st2.c.slice(0, MK.max[st2.k] || 40); draw(); return; }
     const rm = e.target.closest("#mk-on [data-rm]");
-    if (rm) { st2.c = st2.c.filter((x) => x !== rm.dataset.rm); draw(); return; }
+    if (rm) { st2.c = st2.c.filter((x) => x !== rm.dataset.rm); choose(); draw(); return; }
   });
-  $("mk-num").addEventListener("change", (e) => { st2.n = e.target.value; draw(); });
-  if ($("mk-fl")) $("mk-fl").addEventListener("change", (e) => { st2.e = e.target.value; flFrom = ""; draw(); });
+  $("mk-num").addEventListener("change", (e) => { st2.n = e.target.value; choose(); draw(); });
+  if ($("mk-fl")) $("mk-fl").addEventListener("change", (e) => { st2.e = e.target.value; flFrom = ""; choose(); draw(); });
+  /* a designer: the name or any spelling the designers page searches (accents optional, 丁金泰 or Ding); else the one
+     person whose name has every word typed */
+  $("mk-dz").addEventListener("change", (e) => { const v = nameKey(e.target.value); if (!v) return;
+    const ws = v.split(" "), all = mkDz().map((d) => [d, [d[0], ...(d[5] || [])].map(nameKey)]);
+    const hit = all.filter(([, ks]) => ks.includes(v)), part = all.filter(([, ks]) => ks.some((k) => ws.every((w) => k.split(" ").some((t) => t.startsWith(w)))));
+    const d = (hit.length === 1 ? hit : part.length === 1 ? part : [])[0];
+    if (d) { st2.p = d[0][2]; e.target.value = ""; choose(); draw(); } else $("mk-dz-n").textContent = L("mk_dz_none"); });
   $("mk-q").addEventListener("change", (e) => { const v = norm(e.target.value); const c = D.chains.find((x) => norm(name(x)) === v || norm(x.name) === v || norm(x.ticker) === v);
-    e.target.value = ""; if (c && !st2.c.includes(c.id)) { st2.c = (st2.k === "chain" ? [c.id] : [...st2.c, c.id]).slice(0, MK.max[st2.k] || 40); draw(); } });
-  let byT = 0; $("mk-by").addEventListener("input", (e) => { clearTimeout(byT); byT = setTimeout(() => { st2.by = e.target.value.replace(/https?:\/\/\S+|[\r\n<>]/g, "").slice(0, 32); draw(); }, 350); });
+    e.target.value = ""; if (c && !st2.c.includes(c.id)) { st2.c = (st2.k === "chain" ? [c.id] : [...st2.c, c.id]).slice(0, MK.max[st2.k] || 40); choose(); draw(); } });
+  let byT = 0; $("mk-by").addEventListener("input", (e) => { clearTimeout(byT); byT = setTimeout(() => { st2.by = e.target.value.replace(/https?:\/\/\S+|[\r\n<>]/g, "").slice(0, 32); if (!typing) { step = typing = true; } draw(); }, 350); });
+  $("mk-by").addEventListener("change", () => { typing = false; }); /* leaving the box ends the step: typing again is a new one */
   $("mk-dl").addEventListener("click", () => { if (!blob) return; const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `post-quantum-${mkJob(st2).kind}-${st2.z}.png`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); made(st2.k, "download"); });
   $("mk-copy").addEventListener("click", (e) => { if (!blob) return; const b = e.currentTarget; navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]).then(() => { b.textContent = L("mk_copied"); setTimeout(() => { b.textContent = L("mk_copy"); }, 1600); made(st2.k, "image"); }).catch(() => { b.textContent = L("mk_copy_no"); setTimeout(() => { b.textContent = L("mk_copy"); }, 4000); }); });
   $("mk-copy-t").addEventListener("click", (e) => { TIP.copy(e.currentTarget, $("mk-text").value, L("copied"), $("mk-text")); made(st2.k, "text"); });
@@ -4754,7 +4841,7 @@ function renderMake() {
 }
 
 /* ---------- start ---------- */
-({ views: () => { OUT.views = viewIndex(); }, view: renderView, compare: renderCompare, make: renderMake, fix: renderFix, home: renderHome, chain: renderChain, changes: renderChanges, x: renderX, method: renderMethod, data: renderData, about: renderAbout, disclaimer: renderDisclaimer, prose: renderProse, attention: renderAttention, designers: renderDesigners, milestones: renderMilestones, official: renderOfficial, archive: renderArchive, verify: renderVerify })[D.page]();
+({ views: () => { OUT.views = viewIndex(); }, view: renderView, compare: renderCompare, make: renderMake, fix: renderFix, home: renderHome, chain: renderChain, changes: renderChanges, x: renderX, method: renderMethod, data: renderData, about: renderAbout, disclaimer: renderDisclaimer, prose: renderProse, attention: renderAttention, designers: renderDesigners, designer: renderDesigner, milestones: renderMilestones, official: renderOfficial, archive: renderArchive, verify: renderVerify })[D.page]();
 if (PRE) globalThis.OUT = OUT;
 else if ((D.page === "home" || D.page === "milestones") && /[?&]shot=1\b/.test(location.search)) buildShots();
 else { document.querySelectorAll("[data-ago]").forEach((e) => { e.textContent = actLine(e.dataset.ago, e.dataset.k); }); glossify(document.getElementById("app")); initCite(); initShare(); initMotion(); if (PLACE.pending) PLACE.restore(PLACE.pending); arrivals(); }
