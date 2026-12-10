@@ -171,3 +171,26 @@ test('Every page in the sitemap has "Share this page" after its title and lede, 
   }
   expect(missing).toEqual([]);
 });
+
+// 0.7.6 (专页 12-10): every chart on the home and milestones pages offers itself as an image, PNG and SVG: the archived
+// original of the current data version, in the page's language, with our credit and its chart ID printed on it
+for (const p of ['', 'milestones/']) {
+  test(`Every chart on ${p || 'the home page'} downloads as PNG and SVG in the page's language`, async ({ page, u, request, lang }) => {
+    await page.goto(u(p));
+    const figs = await page.locator('figure.fig').evaluateAll((fs) => fs.map((f) => ({ id: f.id, links: [...f.querySelectorAll('.sp-dl a[download]')].map((a) => a.href) })));
+    expect(figs.length).toBeGreaterThanOrEqual(3);
+    for (const f of figs) {
+      expect(f.links.map((h) => h.split('.').pop()), `${f.id}: PNG and SVG`).toEqual(['png', 'svg']);
+      for (const h of f.links) {
+        expect(h.includes('-zh.'), `${f.id}: the page's language`).toBe(lang === 'zh');
+        const r = await request.get(h); expect(r.ok(), h).toBe(true);
+        const body = await r.body(); expect(body.length, h).toBeGreaterThan(2000);
+        if (h.endsWith('.png')) expect(body.subarray(1, 4).toString(), h).toBe('PNG');
+        else {
+          const ok = await page.evaluate((t) => { const d = new DOMParser().parseFromString(t, 'image/svg+xml'); return !d.querySelector('parsererror') && d.documentElement.nodeName === 'svg'; }, body.toString());
+          expect(ok, `${h} parses as SVG`).toBe(true);
+        }
+      }
+    }
+  });
+}
