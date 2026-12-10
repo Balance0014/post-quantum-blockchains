@@ -1112,17 +1112,6 @@ const PAR = (s) => (lang === "zh" ? `（${s}）` : ` (${s})`);
 const T = (o) => o == null ? "" : (typeof o === "string" ? o : (o[lang] || o.en || ""));
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return u; } };
-/* a source named so a reader knows what it is: the repository and file for code on GitHub, otherwise the site (and, on
-   English pages, the page's own name from its address) */
-const srcName = (u) => {
-  try {
-    const x = new URL(u), seg = x.pathname.split("/").filter(Boolean).map(decodeURIComponent);
-    if (x.hostname === "raw.githubusercontent.com" && seg.length > 3) return `GitHub · ${seg[0]}/${seg[1]} · ${seg.slice(3).join("/")}`;
-    if (x.hostname === "github.com" && seg.length >= 2) return `GitHub · ${seg[0]}/${seg[1]}${seg.length > 4 ? ` · ${seg.slice(4).join("/")}` : ""}`;
-    const last = seg.length ? seg[seg.length - 1].replace(/\.(html?|md|php)$/, "") : "";
-    return lang === "en" && last && last.length <= 48 ? `${host(u)} · ${last}` : host(u);
-  } catch (e) { return u; }
-};
 /* a source link with no label of its own gets a plain name from its address, never the bare site name, so two sources
    on one site read differently (0.7.4 B12): a release, pull request, issue, commit or file on GitHub; a transaction or
    block on an explorer; otherwise the site and the page */
@@ -1140,14 +1129,12 @@ const srcAuto = (u) => {
       if ((kind === "blob" || kind === "tree") && rest.length) return zh ? `${repo} 代码「${rest[rest.length - 1]}」` : `${repo} code: ${rest[rest.length - 1]}`;
     }
     if (h === "github.com" && seg.length >= 2) return zh ? `${seg[0]}/${seg[1]} 代码库` : `${seg[1]} repository`;
-    const i = seg.findIndex((s) => /^(tx|transaction|txs|block|blocks)$/i.test(s));
+    const i = txAt(seg);
     if (i >= 0 && seg[i + 1]) {
       const id = seg[i + 1].length > 14 ? seg[i + 1].slice(0, 10) + "…" : seg[i + 1];
       return /^b/i.test(seg[i]) ? (zh ? `${h} 区块 ${id}` : `${h} block ${id}`) : (zh ? `${h} 交易 ${id}` : `${h} transaction ${id}`);
     }
-    const last = seg.length ? seg[seg.length - 1].replace(/\.(html?|md|php|pdf)$/, "") : "";
-    if (last && last.length <= 40) return zh ? `${h}/${last}` : `${h} · ${last}`;
-    return seg.length ? (zh ? `${h} 网页` : `${h} page`) : (zh ? `${h} 首页` : `${h} home page`);
+    return srcShort(u);
   } catch (e) { return u; }
 };
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -1289,10 +1276,10 @@ const evLab = (g, v) => (EV(g)[v] || {})[lang] || v;
 const evDef = (g, v) => (EV(g)[v] || {})["def_" + lang] || "";
 const consOf = (c) => c.econ ? c.econ.cons.v : null;
 const issueOf = (c) => c.econ ? c.econ.issue.v : null;
-const econTip = (g, x) => [evDef(g, x.v), x.src ? L("econ_src")(srcName(x.src), "") : ""].filter(Boolean).join("\n");
+const econTip = (g, x) => [evDef(g, x.v), x.src ? L("econ_src")(srcAuto(x.src), "") : ""].filter(Boolean).join("\n");
 /* the first Monday of a month after the day given (YYYY-MM-DD): the day the monthly re-check issue opens (patrol.yml) */
 const nextRecheck = (d) => { let [y, m] = d.split("-").map(Number); for (let k = 0; k < 3; k++) { const t = new Date(Date.UTC(y, m - 1, 1)); t.setUTCDate(1 + ((8 - t.getUTCDay()) % 7)); const iso = t.toISOString().slice(0, 10); if (iso > d) return iso; m++; if (m > 12) { m = 1; y++; } } return d; };
-const econSrc = (x, d) => x && x.src ? `<br><span class="note-small">${esc(L("source"))}${CO()}${srcLink(x.src, x.srcl ? T(x.srcl) : srcName(x.src))}${x.src2 ? " · " + srcLink(x.src2, x.src2l ? T(x.src2l) : srcName(x.src2)) : ""}${d ? ` · ${esc(L("e_reviewed"))} ${esc(fmtDate(d))}` : ""}</span>` : "";
+const econSrc = (x, d) => x && x.src ? `<br><span class="note-small">${x.srcl ? esc(L("source")) + CO() + srcLink(x.src, T(x.srcl)) : srcRow(x.src)}${x.src2 ? " · " + (x.src2l ? srcLink(x.src2, T(x.src2l)) : srcRow(x.src2)) : ""}${d ? ` · ${esc(L("e_reviewed"))} ${esc(fmtDate(d))}` : ""}</span>` : "";
 /* zh also gives the round figure in 万 or 亿 */
 function bigZh(n) {
   const [u, w] = n >= 1e8 ? [1e8, "亿"] : n >= 1e4 ? [1e4, "万"] : [0, ""];
@@ -2550,8 +2537,8 @@ function codeHTML(code) {
   /* one line: this repository's commits, then any other repository the project uses, in brackets */
   const also = (code.also || []).filter((a) => a.c90 != null).map((a) => esc(L("also_n")(`github.com/${a.repo}`, a.c90))).join("");
   const c90 = code.c90 == null ? "" : term(esc(L("commits2")(code.c90)), tip, L("e_code")) + also + (code.rel && T(code.note) ? PAR(esc(T(code.note))) : "") + "<br>";
-  if (code.host) return `${esc(L("e_release"))}${CO()}—<br>${esc(L("code_off_gh")(code.host_name || code.host))}<br><a href="https://${esc(code.host)}/${esc(code.repo)}" target="_blank" rel="noopener">${esc(code.host)}/${esc(code.repo)} ↗</a>`;
-  return `${esc(L("e_release"))}${CO()}${rel}<br>${c90}${code.repo ? `<a href="https://github.com/${esc(code.repo)}" target="_blank" rel="noopener">github.com/${esc(code.repo)} ↗</a>` : ""}${(code.mirrors || []).map((u) => `<br>${esc(L("mirror"))}${CO()}<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))} ↗</a>`).join("")}`;
+  if (code.host) return `${esc(L("e_release"))}${CO()}—<br>${esc(L("code_off_gh")(code.host_name || code.host))}<br><a href="https://${esc(code.host)}/${esc(code.repo)}" target="_blank" rel="noopener" title="${esc(code.host)}/${esc(code.repo)}">${esc(lang === "zh" ? `${code.host_name || code.host} 代码库 ${code.repo}` : `${code.repo} on ${code.host_name || code.host}`)} ↗</a>`;
+  return `${esc(L("e_release"))}${CO()}${rel}<br>${c90}${code.repo ? `<a href="https://github.com/${esc(code.repo)}" target="_blank" rel="noopener" title="github.com/${esc(code.repo)}">${esc(lang === "zh" ? `GitHub 代码库 ${code.repo}` : `${code.repo} on GitHub`)} ↗</a>` : ""}${(code.mirrors || []).map((u) => `<br>${esc(L("mirror"))}${CO()}<a href="${esc(u)}" target="_blank" rel="noopener" title="${esc(u.replace(/^https?:\/\//, ""))}">${esc(srcShort(u))} ↗</a>`).join("")}`;
 }
 /* a status that only repeats the type label ("Code" and "Merged", "Mainnet" and "Live") is not written again */
 const SAME_AS_TYPE = /^(code:(merged|released|public)|mainnet:(live|live on mainnet|released)|testnet:(testnet|live on testnet|running)|proposal:published|wallet:released)$/i;
@@ -2563,7 +2550,7 @@ const srcRow = (u) => `<a href="${esc(u)}" target="_blank" rel="noopener" title=
 const arcLink = (a) => (a ? ` <a class="arc" href="${esc(a.u)}" target="_blank" rel="noopener" title="${esc(L("arc_t")(fmtDate(a.d)))}" aria-label="${esc(L("arc_t")(fmtDate(a.d)))}">${esc(L("arc"))} ↗</a>` : "");
 /* a source link without its own label: a short name from the address, as build_site.py link_label() names sources (12-03:
    the item, the repository in the tooltip), never the bare site name (12-10: 39 chain pages showed "github.com") */
-const srcShort = (u) => {
+const srcShort = (u, brief) => {
   const zh = lang === "zh";
   try {
     const x = new URL(u), seg = x.pathname.split("/").filter(Boolean).map(decodeURIComponent);
@@ -2574,20 +2561,55 @@ const srcShort = (u) => {
       if (kind === "commit" && id) return zh ? `提交 ${id.slice(0, 7)}` : `Commit ${id.slice(0, 7)}`;
       if (kind === "releases" && id === "tag" && rest[0]) return zh ? `发布版 ${rest[0]}` : `Release ${rest[0]}`;
       if (kind === "releases") return zh ? `${rp} 发布页` : `${rp} releases`;
-      if ((kind === "blob" || kind === "tree") && rest.length) return rest[rest.length - 1];
+      if ((kind === "blob" || kind === "tree") && rest.length) return zh && !/\./.test(rest[rest.length - 1]) ? `「${rest[rest.length - 1]}」` : rest[rest.length - 1];
       return zh ? "代码库" : "Repository"; /* the code block names the repository; its full name is in the tooltip */
     }
+    if (host(u) === "raw.githubusercontent.com" && seg.length > 3) return seg[seg.length - 1];
+    if (host(u) === "github.com" && seg.length === 1) return zh ? `GitHub 主页 ${seg[0]}` : `${seg[0]} on GitHub`;
     /* elsewhere: a transaction or block by its short id, otherwise the site and what the link is (the page's own path is in
        the tooltip), so the same source cited in two places does not repeat a long address */
-    const h = host(u), i = seg.findIndex((p) => /^(tx|transaction|txs|block|blocks)$/i.test(p));
+    const h = host(u), i = txAt(seg);
     if (i >= 0 && seg[i + 1]) {
       const id = seg[i + 1].length > 14 ? seg[i + 1].slice(0, 10) + "…" : seg[i + 1];
       return /^b/i.test(seg[i]) ? (zh ? `区块 ${id}` : `Block ${id}`) : (zh ? `交易 ${id}` : `Transaction ${id}`);
     }
-    return seg.length ? (zh ? `${h} 网页` : `${h} page`) : (zh ? `${h} 首页` : `${h} home page`);
+    /* code on another forge (Gitea, GitLab, Codeberg): a file by its name, a commit by its short id, a repository by its name */
+    if (/^(git\.|gitea\.|gitlab\.)|^(gitlab\.com|codeberg\.org|bitbucket\.org)$/.test(h) && seg.length >= 2) {
+      const k = seg.findIndex((p) => /^(src|blob|tree|raw|-)$/.test(p)), cm = seg.findIndex((p) => /^commits?$/.test(p));
+      if (cm >= 0 && seg[cm + 1] && (k < 0 || cm < k)) return zh ? `提交 ${seg[cm + 1].slice(0, 7)}` : `Commit ${seg[cm + 1].slice(0, 7)}`;
+      if (k >= 0 && seg.length > k + 2) return zh && !/\./.test(seg[seg.length - 1]) ? `「${seg[seg.length - 1]}」` : seg[seg.length - 1];
+      return zh ? `${h} 代码库 ${seg[0]}/${seg[1]}` : `${seg[0]}/${seg[1]} on ${h}`;
+    }
+    /* any other page: the site and the page's own name from its address ("delvingbitcoin.org: Design for a bitcoin
+       cryptography upgrade"; on Chinese pages the name in 「」), never the raw path (12-10); the address is in the tooltip */
+    const pdf = /\.pdf$/i.test(x.pathname), t = brief ? "" : slugTitle(seg); /* brief: a link inside a sentence or a fact row, where the evidence list already gives the page's name */
+    if (zh) return t ? `${h}「${t}」` : pdf ? `${h} 文件` : seg.length ? `${h} 网页` : `${h} 首页`;
+    return t ? `${h}: ${t}` : pdf ? `${h} PDF` : seg.length ? `${h} page` : `${h} home page`;
   } catch (e) { return u; }
 };
-const srcLink = (u, label) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener"${label ? "" : ` title="${esc(srcAuto(u))}"`}>${esc(label || srcShort(u))} ↗</a>` : "";
+/* a link's address as its tooltip, without the scheme (what the link opens, for a link named by srcShort()) */
+const addr = (u) => String(u).replace(/^https?:\/\//, "");
+/* the tooltip attribute for such a link; an address carrying a verdict word ("quantum-safe") gets none, since the page
+   would read as saying it */
+const addrTip = (u) => /safe|safety|guarantee|quantum-proof|unhackable|unbreakable/i.test(u) ? "" : ` title="${esc(addr(u))}"`;
+/* where a transaction or block id sits in an address: the last "tx"/"block" part followed by digits or a hash, so an API
+   path such as /cosmos/tx/v1beta1/txs/<hash> names the hash, not the version */
+const txAt = (seg) => { for (let k = seg.length - 2; k >= 0; k--) if (/^(tx|transaction|txs|block|blocks)$/i.test(seg[k]) && /^(0x)?[0-9a-f]{8,}$|^\d+$/i.test(seg[k + 1])) return k; return -1; };
+/* a page's own name from its address: the last path part that is words (not a number, a hash, "index" or a language code),
+   hyphens and underscores read as spaces, first letter capitalised, at most about 60 characters */
+const slugTitle = (seg) => {
+  for (let k = seg.length - 1; k >= Math.max(0, seg.length - 3); k--) {
+    const p = seg[k].replace(/\.(html?|md|php|aspx?|pdf)$/i, ""), w = p.split(/[-_+ ]+/).filter(Boolean);
+    if (/^(index|default|latest|main|master|en|zh|en-us|docs?|t|p|post|posts|blog|news|article)$/i.test(p)) continue;
+    if (!w.length || !w.every((x) => /^[a-z][a-z'.]*$/i.test(x) || /^\d+$/.test(x)) || w.filter((x) => /^[a-z]/i.test(x)).length < (w.length > 1 ? 2 : 1) || (w.length === 1 && (p.length < 4 || k < seg.length - 1))) continue;
+    const t = w.join(" ");
+    if (/\b(safe|safety|guarantee[sd]?|quantum[- ]proof|unhackable|unbreakable|buy|sell|price target)\b/i.test(t)) return ""; /* a headline's verdict words are not ours to repeat */
+    const c = t.charAt(0).toUpperCase() + t.slice(1);
+    return c.length > 60 ? c.slice(0, 58).replace(/\s+\S*$/, "") + "…" : c;
+  }
+  return "";
+};
+const srcLink = (u, label) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener"${label ? "" : addrTip(u)}>${esc(label || srcShort(u, true))} ↗</a>` : "";
 function tlItem(m) {
   /* two lines: type and what happened; then status and source. A milestone that does not count toward the stage is the
      same row in grey (its reason is on hover and read out), and only an official claim carries a grade mark */
@@ -2632,7 +2654,7 @@ function renderChain() {
   const tl = c.timeline.filter((m) => m.date).sort((a, b) => sortKey(b.date).localeCompare(sortKey(a.date))), nodate = c.timeline.filter((m) => !m.date);
   const four = c.four || { today: c.holder, watch: c.note };
   const box = (k, l) => T(four[k]) ? `<div class="card"><h3>${esc(L(l))}</h3><p>${esc(T(four[k]))}</p></div>` : "";
-  const unv = c.unverified && c.unverified.length ? `<section class="unv"><h3>${esc(L("d_unv"))}${info(L("d_unv_note"), L("d_unv"))}</h3>${c.unverified.map((u) => `<div class="it"><span>${esc(T(u.claim))}</span><span class="why">${esc(T(u.reason))}</span><a href="${esc(u.url)}" target="_blank" rel="noopener" style="font-size:13px">${esc(L("lead"))}${CO()}${esc(host(u.url))} ↗</a></div>`).join("")}</section>` : "";
+  const unv = c.unverified && c.unverified.length ? `<section class="unv"><h3>${esc(L("d_unv"))}${info(L("d_unv_note"), L("d_unv"))}</h3>${c.unverified.map((u) => `<div class="it"><span>${esc(T(u.claim))}</span><span class="why">${esc(T(u.reason))}</span><a href="${esc(u.url)}" target="_blank" rel="noopener"${addrTip(u.url)} style="font-size:13px">${esc(L("lead"))}${CO()}${esc(srcShort(u.url))} ↗</a></div>`).join("")}</section>` : "";
   const hid = Math.max(0, tl.length - TL_SHOW);
   const earlier = hid ? `<li class="more-n tl-more"><button type="button" class="link-btn" data-fold data-more="tl_earlier" aria-expanded="false" data-n="${hid}">${esc(L("tl_earlier")(hid))}</button></li>` : "";
   const closed = (c.closed || []).length ? `<p class="note-small tl-closed">${esc(L("tl_closed"))}${CO()}${c.closed.map((x) => `${esc(T(x))}${x.date ? esc(PAR(fmtDate(x.date))) : ""}${x.url ? (lang === "zh" ? "" : " ") + srcLink(x.url) : ""}`).join(lang === "zh" ? "；" : "; ")}</p>` : "";
@@ -2647,7 +2669,7 @@ function renderChain() {
   const archName = (s) => { const k = T(s.kind), n = L("archived")(k); if (archKinds.filter((x) => x === k).length < 2) return n;
     const m = s.url.match(/\/web\/(\d{4})(\d{2})(\d{2})/); /* two copies of the same kind: told apart by the date they were archived */
     return m ? `${n} · ${fmtDate(`${m[1]}-${m[2]}-${m[3]}`)}` : n; };
-  const srcList = srcs.length ? `<ul class="src">${srcs.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener"${s.label && s.label.title ? ` title="${esc(s.label.title)}"` : ""}>${esc(arch(s) ? archName(s) : (s.label && typeof s.label === "object" ? T(s.label) : s.label) || host(s.url))}</a>${s.kind && !arch(s) ? `<span class="sk"><span class="vh"> · </span>${esc(T(s.kind))}</span>` : ""}${s.arc ? `<div class="arc-c">${arcLink(s.arc)}</div>` : ""}</li>`).join("")}</ul>` : "";
+  const srcList = srcs.length ? `<ul class="src">${srcs.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener"${s.label && s.label.title ? ` title="${esc(s.label.title)}"` : s.label ? "" : addrTip(s.url)}>${esc(arch(s) ? archName(s) : (s.label && typeof s.label === "object" ? T(s.label) : s.label) || srcShort(s.url))}</a>${s.kind && !arch(s) ? `<span class="sk"><span class="vh"> · </span>${esc(T(s.kind))}</span>` : ""}${s.arc ? `<div class="arc-c">${arcLink(s.arc)}</div>` : ""}</li>`).join("")}</ul>` : "";
   const ap = c.ap || { params: [] };
   const sizes = ap.params.filter((p) => p.pk && p.sig).map((p) => esc(L("size_row")(p.name, p.pk, p.sig)) + (p.ref ? `<br><span class="note-small">${esc(L("size_ref")(p.ref))}</span>` : "")).join("<br>");
   const algo = `<div class="card dcard kvgrid">
@@ -2939,7 +2961,7 @@ function renderChanges() {
        of the last 90 days, newest first, one line each; the site's own corrections stay below, folded */
     const RC = D.recent, lpDays = 90;
     const lpC = L("lp_cols");
-    const lpHTML = RC ? `<section class="lp">${RC.length ? `<div class="lp-w"><table class="lp-tab"><colgroup><col class="c-d"><col class="c-c"><col class="c-k"><col><col class="c-s"></colgroup><thead><tr>${lpC.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${RC.map((e) => `<tr class="lp-i${e.np ? " np" : ""}" data-d="${e.date}"><td class="when mono">${esc(fmtDate(e.date))}</td><th scope="row" class="lp-c">${nmL(e.id)}</th><td class="lp-k"><span class="ttag s${TYPE_STAGE[e.type] ?? 0}">${esc(L("types")[e.type] || e.type)}</span></td><td class="lp-t" title="${esc(T(e))}">${e.np ? `<span class="nptag">${esc(L("np_tag"))}</span> ` : ""}${esc(T(e))}</td><td class="lp-s">${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(host(e.url))} ↗</a>` : ""}</td></tr>`).join("")}</tbody></table></div>` : `<p>${esc(L("lp_none"))}</p>`}</section>` : "";
+    const lpHTML = RC ? `<section class="lp">${RC.length ? `<div class="lp-w"><table class="lp-tab"><colgroup><col class="c-d"><col class="c-c"><col class="c-k"><col><col class="c-s"></colgroup><thead><tr>${lpC.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${RC.map((e) => `<tr class="lp-i${e.np ? " np" : ""}" data-d="${e.date}"><td class="when mono">${esc(fmtDate(e.date))}</td><th scope="row" class="lp-c">${nmL(e.id)}</th><td class="lp-k"><span class="ttag s${TYPE_STAGE[e.type] ?? 0}">${esc(L("types")[e.type] || e.type)}</span></td><td class="lp-t" title="${esc(T(e))}">${e.np ? `<span class="nptag">${esc(L("np_tag"))}</span> ` : ""}${esc(T(e))}</td><td class="lp-s">${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener"${addrTip(e.url)}>${esc(srcShort(e.url))} ↗</a>` : ""}</td></tr>`).join("")}</tbody></table></div>` : `<p>${esc(L("lp_none"))}</p>`}</section>` : "";
     /* the top line is the last 90 days of the stage history (12-03), not a comparison with the previous release */
     const S9 = D.stage90, added = R ? R.added : [];
     const relTop = S9 && RC ? (S9.length || added.length ? `<section class="card rel hl" aria-labelledby="rel-h"><h2 id="rel-h">${esc(L("s90_h"))}</h2><ul>${[...new Set(S9.map((s) => s.date))].map((d) => `<li><span class="mono">${esc(lang === "zh" ? `${+d.slice(5, 7)}月${+d.slice(8, 10)}日` : fmtDate(d).replace(/ \d{4}$/, ""))}</span><ul class="rel-ch">${S9.filter((s) => s.date === d).map((s) => `<li>${nmL(s.id)} <span class="mono">${s.from} → ${s.to}</span></li>`).join("")}</ul></li>`).join("")}${added.map((id) => `<li>${nmL(id)} · ${esc(L("rel_add"))}</li>`).join("")}</ul></section>`
@@ -2965,7 +2987,7 @@ function renderChanges() {
     const who = nm ? `<a href="${chainURL(it.chain)}">${esc(nm)}</a>` : esc(L("tracker"));
     const ts = TYPE_STAGE[it.type] ?? 0;
     const stg = it.stage ? `<span class="stg">${esc(L("c_stage"))} <span class="mono">${it.stage[0]} → ${it.stage[1]}</span> ${badge(it.stage[1])}</span>` : "";
-    return `<li class="ci"><span class="when">${esc(fmtDate(it.date))}</span><div class="body"><div class="head"><span class="who">${who}</span>${term(`<span class="ttag s${ts}">${esc(L("types")[it.type])}</span>`, DF.types[it.type], L("types")[it.type], "plain")}${stg}</div><p>${esc(T(it))}</p>${it.url ? `<span class="src">${esc(L("source"))}${CO()}<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(host(it.url))} ↗</a></span>` : ""}</div></li>`;
+    return `<li class="ci"><span class="when">${esc(fmtDate(it.date))}</span><div class="body"><div class="head"><span class="who">${who}</span>${term(`<span class="ttag s${ts}">${esc(L("types")[it.type])}</span>`, DF.types[it.type], L("types")[it.type], "plain")}${stg}</div><p>${esc(T(it))}</p>${it.url ? `<span class="src">${esc(L("source"))}${CO()}<a href="${esc(it.url)}" target="_blank" rel="noopener"${addrTip(it.url)}>${esc(srcShort(it.url))} ↗</a></span>` : ""}</div></li>`;
   }).join("");
   const changed = C.items.filter((i) => i.stage && i.stage[0] !== i.stage[1]).length;
   const range = `${fmtDate(C.range.from)} – ${fmtDate(C.range.to)}`;
@@ -3498,7 +3520,7 @@ function renderAttention() {
   const lastW = all[all.length - 1], lastM = A.months[A.months.length - 1], sum3 = (r) => r[1] + r[2] + r[3];
   const runTxt = () => st.gran === "m" ? (lastM[5] ? "" : L("at_run_m")(lastM[7], lastM[8])) : (lastW[5] ? "" : L("at_run_n")(A.days_in_last, N0(sum3(lastW))));
   /* an event: what happened, its primary source and the quoted line */
-  const evHTML = (x) => `<p>${esc(x.what)}${SEP(x.what)}<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(host(x.url))} ↗</a></p>${x.quote ? `<blockquote class="att-quote" lang="en">${lang === "zh" ? `<span class="q-src" lang="zh">原文</span>` : ""}“${esc(x.quote)}”</blockquote>` : ""}`;
+  const evHTML = (x) => `<p>${esc(x.what)}${SEP(x.what)}${srcRow(x.url)}</p>${x.quote ? `<blockquote class="att-quote" lang="en">${lang === "zh" ? `<span class="q-src" lang="zh">原文</span>` : ""}“${esc(x.quote)}”</blockquote>` : ""}`;
   const row = (id, n, d, body, q) => `<li${id ? ` id="${id}"` : ""} class="att-ev"><span class="att-n mono${typeof n === "number" ? "" : /^<i/.test(n) ? " fl" : " now"}">${n}</span><div class="att-ev-b"><span class="note-small mono">${esc(fmtDate(d))}</span>${body}${q ? `<p class="note-small">${esc(q)}</p>` : ""}</div></li>`;
   const pend = A.pending.map((x) => row("", esc(L("at_ev_now")), x.date, evHTML(x), x.week_complete === false ? L("at_ev_run")(N0(x.day_count || 0), fmtDate(x.peak_day), A.days_in_last) : L("at_ev_nopk")(N0(x.day_count || 0), fmtDate(x.peak_day))));
   /* the peaks and the flagged weeks, newest first: a flagged week shows why it is flagged instead of an event */

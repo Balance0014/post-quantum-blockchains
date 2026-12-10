@@ -1,0 +1,82 @@
+{
+ "date": "2026-12-10",
+ "kind": "corrections",
+ "version": "0.7.7",
+ "about": "Facts corrected in data version 0.7.7, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Written by hand, not by the patrol.",
+ "title": {
+  "en": "What changed in 0.7.7",
+  "zh": "0.7.7 有什么变化"
+ },
+ "chains": [
+  {
+   "chain": "cellframe",
+   "short": {
+    "en": "recent blocks confirmed",
+    "zh": "近期区块已确认"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The note that recent blocks were not confirmed is removed: the patrol reads Cellframe's public node (rpc.cellframe.net) and finds new blocks. The block data comes from the project's own node, not an independent one.",
+     "zh": "删去「近期区块未确认」的说明：巡查读取 Cellframe 的公开节点（rpc.cellframe.net），能看到新区块。区块数据来自项目方自己的节点，不是独立来源。"
+    }
+   ]
+  },
+  {
+   "chain": "kaia",
+   "short": {
+    "en": "consensus label corrected",
+    "zh": "共识标签已更正"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Consensus now reads Proof of Authority (PoA) · Istanbul BFT, was Proof of Stake: the docs say each block's committee is picked at random from the Council of consensus nodes run by Governance Council members, who join by invitation and onboarding. The sentence cited before was about governance voting.",
+     "zh": "共识改为「权威证明（PoA）· Istanbul BFT」，原为权益证明：文档说每个区块的委员会从治理委员会成员运行的共识节点中随机选出，成员经邀请和入驻流程加入。原先引用的句子讲的是治理投票。"
+    }
+   ]
+  },
+  {
+   "chain": "memecore",
+   "short": {
+    "en": "consensus label corrected",
+    "zh": "共识标签已更正"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Consensus now reads Proof of Authority (PoA) · similar to Clique, was Proof of Authority (PoA) · Proof of Meme (PoM): the project's docs describe PoM as a framework for meme coin projects, not a consensus model.",
+     "zh": "共识改为「权威证明（PoA）· 类似 Clique」，原为「权威证明（PoA）· Proof of Meme（PoM）」：项目文档说 PoM 是给 meme 币项目的框架，不是共识模型。"
+    }
+   ]
+  },
+  {
+   "chain": "thorchain",
+   "short": {
+    "en": "consensus source replaced",
+    "zh": "共识出处已替换"
+   },
+   "items": [
+    {
+     "field": "source",
+     "en": "The Proof of Stake label now cites the docs' network security page: each node must lock over 300,000 RUNE as a bond to become an active validator.",
+     "zh": "权益证明标签改引文档的网络防护页面：每个节点要锁定超过 30 万 RUNE 作为保证金，才能成为活跃验证者。"
+    }
+   ]
+  },
+  {
+   "chain": "arweave",
+   "short": {
+    "en": "consensus source sentence replaced",
+    "zh": "共识出处句子已替换"
+   },
+   "items": [
+    {
+     "field": "source",
+     "en": "The Proof of Storage label now cites the sentence that says a node must prove it has access to historical data to mine a block; the SPoRA sentence now backs the engine name.",
+     "zh": "存储证明标签改引「节点要证明能访问历史数据才能出块」这一句；SPoRA 那一句改为支撑引擎名称。"
+    }
+   ]
+  }
+ ]
+}
