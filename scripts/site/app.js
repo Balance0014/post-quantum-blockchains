@@ -1168,7 +1168,9 @@ const NETS = ["ok", "quiet", "stalled", "unknown", "old"];
    status ("Running" or otherwise), only the day it was checked; counted from now, in the browser and when prerendering */
 const NET_MAX_H = 36;
 const blkT = (t) => t ? t.slice(0, 16).replace("T", " ") + " UTC" : "";
-for (const c of D.chains || []) if (c.net && c.net.q && Date.now() - Date.parse(c.net.q) > NET_MAX_H * 36e5) c.net.status = "old";
+/* 12-10: counted from the start of the patrol run (net.run), the same moment for every chain, so the home filter's counts
+   and every chain page change together; a chain's own check time (q) differs by up to half an hour within one run */
+for (const c of D.chains || []) if (c.net && (c.net.run || c.net.q) && Date.now() - Date.parse(c.net.run || c.net.q) > NET_MAX_H * 36e5) c.net.status = "old";
 /* the prerendered markup was drawn with the build's clock: when the visitor's clock puts the check on the other side of 36
    hours (the site was not rebuilt since), draw the page again instead of keeping a status that no longer holds */
 if (HYD && document.querySelector("#app .sdot") && D.chains.some((c) => c.net && c.net.status === "old") !== !!document.querySelector("#app .sdot.old")) HYD = false;

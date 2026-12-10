@@ -115,6 +115,22 @@ test.describe('Chain pages', () => {
     }
   });
 
+  // 12-10: one clock for the 36-hour rule (the patrol run's start), so the home filter and the chain pages never disagree:
+  // just past 36 hours every chain is "not checked", a chain the patrol could not read included, and none is left elsewhere
+  test('Network status: the 36-hour rule turns every chain at once, on the home filter and on the chain pages', async ({ page, u, request }) => {
+    const net = await (await request.get('data/network.json')).json();
+    const run = Date.parse(net.checked_at_utc), ids = Object.keys(net.chains);
+    const unread = ids.find((id) => net.chains[id].status === 'unknown') || ids[0];
+    await page.clock.setFixedTime(new Date(run + 36.2 * 36e5));
+    await page.goto(u(''));
+    const n = async (v) => +(await page.locator(`.fbtn[data-k="net"][data-v="${v}"] .n`).first().textContent());
+    expect(await n('old'), 'every chain counts as not checked').toBe(ids.length);
+    for (const v of ['ok', 'quiet', 'stalled', 'unknown']) expect(await n(v), v).toBe(0);
+    await page.goto(u(`chains/${unread}/`));
+    const fact = page.locator('.facts > div', { has: page.locator('dt', { hasText: /^(Network|网络)$/ }) }).locator('dd');
+    await expect(fact).toHaveText(/^\s*(Not checked in the last 36 hours|超过 36 小时未查询)\s*$/);
+  });
+
   for (const id of ['bitcoin', 'algorand', 'raqcoin']) {
     test(`${id}: contents links land on each section`, async ({ page, u }) => {
       await page.goto(u(`chains/${id}/`));
