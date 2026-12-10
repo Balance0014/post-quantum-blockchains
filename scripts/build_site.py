@@ -13,6 +13,7 @@ Usage: python3 scripts/build_site.py [--out _site] [--base /post-quantum-blockch
 import argparse
 import base64
 import embeds
+import share as S
 import schema_check
 from rank import TOP_N
 import csv
@@ -21,6 +22,7 @@ import hashlib
 import html
 from html.parser import HTMLParser
 import collections
+import itertools
 import json
 import re
 import shutil
@@ -59,7 +61,7 @@ def csp_meta(page, analytics):
                'https://static.cloudflareinsights.com' if analytics else '']
     rules = [("default-src", "'none'"), ("script-src", ' '.join(x for x in scripts if x)),
              ("style-src", "'self' 'unsafe-inline' https://fonts.googleapis.com"), ("font-src", "https://fonts.gstatic.com"),
-             ("img-src", "'self' data: blob:"), ("connect-src", "'self' https://cloudflareinsights.com" if analytics else "'self'"),
+             ("img-src", "'self' data: blob:"), ("frame-src", "'self'"), ("connect-src", "'self' https://cloudflareinsights.com" if analytics else "'self'"),
              ("manifest-src", "'self'"), ("base-uri", "'self'"), ("form-action", "'self'"), ("object-src", "'none'")]
     return '<meta http-equiv="Content-Security-Policy" content="' + '; '.join(f'{k} {v}' for k, v in rules) + '">'
 
@@ -393,7 +395,7 @@ TEXT = {
            'og_alt_card': '{name}：阶段 {s} · {sn}。最近核对 {d} · 抗量子区块链进度表，作者 @balance0014', 'og_alt': '抗量子区块链进度表：{n} 条链按阶段 0 到 5 评定，每条都对照出处核对。',
            'method_title': '方法说明 · 抗量子区块链进度表',
            'data_title': '数据、接口和嵌入 · 抗量子区块链进度表',
-           'arch_title': '数据版本 {v}：发布时的原版图',
+           'arch_title': '数据版本 {v}：发布时的原版图表',
            'vf_title': '核对图或截图的编号',
            'data_desc': '下载数据、按 JSON 接口读取、给任意一条链嵌入实时更新的徽章或卡片，以及授权说明。CC BY 4.0：注明出处即可转载。',
            'changes_title': '最新进展 · 抗量子区块链进度表',
@@ -489,8 +491,10 @@ class Links(HTMLParser):
                 self.links.append(a[k])
 
 
-def broken_internal_links(out, base):
-    """Every link inside the site (pages, assets, anchors, language switch) must reach a file and, with #, an id."""
+def broken_internal_links(out, base, pending=frozenset()):
+    """Every link inside the site (pages, assets, anchors, language switch) must reach a file and, with #, an id.
+    `pending`: images scripts/og_cards.py draws after the build (link-preview cards, the news moment's ready images); it
+    checks that each one is then there."""
     pages = {}
     for f in out.rglob('*.html'):
         p = Links()
@@ -514,7 +518,7 @@ def broken_internal_links(out, base):
             else:
                 errors.append(f'{f.relative_to(out)}: link outside the site base: {link}')
                 continue
-            if not dest.exists():
+            if not dest.exists() and str(dest.relative_to(out)) not in pending:
                 errors.append(f'{f.relative_to(out)}: broken link {link}')
             elif frag and dest.suffix == '.html' and frag not in pages[dest].ids:
                 errors.append(f'{f.relative_to(out)}: missing anchor {link}')
@@ -722,7 +726,8 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
     return {
         'id': c['id'], 'name': c['name'], 'zh_name': c.get('zh_name'), 'ticker': c['ticker'], 'kind': c['kind'],
         'icon': (ICONS / f"{c['id']}.png").exists(),
-        'aliases': c.get('aliases') or [], 'pinyin': c.get('pinyin') or [], 'formerly': c.get('formerly'),
+        # zh_aliases (双语审稿 12-10): Chinese names no longer shown (瑞波币, 艾达币) still find the chain in every search box
+        'aliases': (c.get('aliases') or []) + [a for a in c.get('zh_aliases') or [] if a not in (c.get('aliases') or [])], 'pinyin': c.get('pinyin') or [], 'formerly': c.get('formerly'),
         # J3: for stages 0 and 1, where we looked and found nothing (our dated, sourced checks marked nothing_found)
         'looked': [{'date': x.get('date'), 'en': x.get('name'), 'zh': x.get('zh'), 'url': x.get('source_url')} for x in c.get('checks', []) if x.get('nothing_found')] if c['stage'] <= 1 else [],
         'group': group_of(c, rank), 'category': category_of(c), 'rank': rank, 'stage': c['stage'], 'algo': c['algo'], 'chips': c['algo_chips'], 'fam': families(c),
@@ -1818,6 +1823,14 @@ LADDER_FIRST = ('us', 'uk', 'eu')  # rows in this order (by the id's first part)
 LADDER_YEARS = (2024, 2035)
 
 
+
+def same_doc(m):
+    """A milestone's document title; "same" in the data marks the document of the row above, said in words on the page
+    (双语审稿 P5/Z21: the raw marker showed as "same · Read the original")."""
+    if (m.get('doc_title') or '').strip().lower() == 'same':
+        return {'en': 'Same source as above', 'zh': '同上'}
+    return {'en': m.get('doc_title', ''), 'zh': m.get('doc_title_zh') or m.get('doc_title', '')}
+
 def deadline_ladder(F):
     """The deadline ladder on /official/: one row per country or region, each node a dated step with its verbatim quote.
 
@@ -1849,7 +1862,7 @@ def deadline_ladder(F):
             if d and (not re.fullmatch(r'\d{4}-\d{2}-\d{2}', d) or int(d[:4]) != m['year']):
                 sys.exit(f'{w} {m["year"]}: date_if_exact must be YYYY-MM-DD in that year')
             nodes.append({'year': m['year'], 'date': d, 'kind': m['kind'], 'what': {'en': m['what_en'], 'zh': m['what_zh']},
-                          'body': m.get('body', ''), 'doc': {'en': m.get('doc_title', ''), 'zh': m.get('doc_title_zh') or m.get('doc_title', '')}, 'quote': m['quote'], 'url': m['url']})
+                          'body': m.get('body', ''), 'doc': same_doc(m), 'quote': m['quote'], 'url': m['url']})
         if not nodes:
             continue
         nodes.sort(key=lambda n: (n['year'], LADDER_KINDS.index(n['kind'])))
@@ -2106,6 +2119,34 @@ def release_diff(views, release, hist):
     return {'version': cur, 'date': release['date'], 'prev': prev[-1], 'stage': stage, 'added': [v['id'] for v in views if v['id'] not in old]}
 
 
+def prerender(datas):
+    """Run app.js once per page in Node (scripts/site/prerender.js) and return what each would put on its page."""
+    with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as f:
+        json.dump(datas, f, ensure_ascii=False)
+        jobs = f.name
+    try:
+        run = subprocess.run(['node', str(SITE_SRC / 'prerender.js'), jobs], capture_output=True, text=True)
+        if run.returncode < 0:  # node was killed by a signal (seen under memory pressure, with no error of its own): try once more
+            print(f'prerender was stopped by signal {-run.returncode}; running it again', file=sys.stderr)
+            run = subprocess.run(['node', str(SITE_SRC / 'prerender.js'), jobs], capture_output=True, text=True)
+        if run.returncode:
+            sys.exit(f'prerender failed (exit code {run.returncode}):\n' + run.stderr[-3000:])
+        return json.loads(run.stdout)
+    finally:
+        Path(jobs).unlink()
+
+
+# 0.7.5: pages that are many near-copies (one per filter value, one per pair of chains) are for sharing, not for search
+# engines: noindex, and left out of the sitemap. The general /view/ page repeats the home table
+NOINDEX = re.compile(r'^(view/|compare/[a-z0-9-]+-vs-[a-z0-9-]+/$)')
+# 0.7.5: the marker pages the owner counts in Cloudflare Web Analytics (requirement §5): images made, arrivals from X and Telegram
+# 专页 12-10: every way a thing leaves the site counts, by what it is (a maker style, a ready news image, or a page shared from
+# its menu) and how it left: /_/made/<style>/<kind>/
+MADE_STYLES = ('chain', 'number', 'flash', 'compare', 'gov', 'overview', 'page')
+MADE_KINDS = ('download', 'image', 'text', 'share', 'x', 'tg', 'reddit', 'linkedin', 'link', 'cite', 'embed')
+MARKERS = ('from/x', 'from/tg') + tuple(f'made/{s}/{k}' for s in MADE_STYLES for k in MADE_KINDS)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default='_site')
@@ -2161,6 +2202,10 @@ def main():
     stage90 = sorted(({'id': v['id'], 'from': h['from'], 'to': h['to'], 'date': h['date'], 'url': h.get('url')} for v in views
                       for h in v['history'] if h.get('from') is not None and lo90 < h['date'] <= release['date']), key=lambda x: (x['date'], x['id']), reverse=True)
     asof = data_as_of(views, checked)
+    # 0.7.5 news moment (requirement §8; 专页 12-10): the stage changes of the last 7 days, each with ready images at deploy
+    # and an entry on /changes/, the chain page and the image maker
+    flash = S.flash_items(views, release['date'], recent)
+    gov = S.gov_rows(load(DEADLINES, None))
     # One example chain per stage for the stage table: the highest-ranked coin at that stage, else the first listed.
     examples = []
     for s in range(6):
@@ -2175,7 +2220,7 @@ def main():
                         'reason': data['not_listed_reasons'][x['reason']], 'note': x.get('note')}
                        for x in data.get('not_listed', []) if mrank.get(x['coingecko_id'])), key=lambda x: x['rank'])
 
-    asset_src = {name: (SITE_SRC / name).read_bytes() for name in ('app.js', 'style.css')}
+    asset_src = {name: (SITE_SRC / name).read_bytes() for name in ('app.js', 'style.css', 'cards.js')}
     # the one chain search (search.js, PQSearch) goes in front of app.js, which calls it; the 404 page inlines it
     asset_src['app.js'] = SEARCH_JS.encode('utf-8') + b'\n' + asset_src['app.js']
     asset_src['style.css'] = min_css(asset_src['style.css'].decode('utf-8')).encode('utf-8')
@@ -2187,6 +2232,7 @@ def main():
         return base + ('zh/' if lang == 'zh' else '') + p
 
     order = sorted(views, key=default_key)  # the home table's default order
+    vindex = None
     pages = []  # (lang, rel path, window.PQ data, title, description, json-ld: one object, a list of them, or None)
     for lang in ('en', 'zh'):
         t = TEXT[lang]
@@ -2209,13 +2255,29 @@ def main():
               'distribution': [{'@type': 'DataDownload', 'encodingFormat': enc, 'contentUrl': ORIGIN + base + 'data/' + f}
                                for f, enc in (('chains.csv', 'text/csv'), ('chains.json', 'application/json'), ('network.json', 'application/json'))]}
         pages.append((lang, '', home, t['home_title'], t['home_desc'].format(n=len(views)), [site_ld, ld]))
+        # 0.7.5 sharing: the image maker, comparisons, filtered views and the corrections page. Their titles are their own
+        # headings, read from the rendered page (below); each has its own link-preview card (og_jobs)
+        hv = {v['id']: home_view(v, lang) for v in views}
+        cv = {v['id']: dict(hv[v['id']], card=S.card_of(v, lang, asof), listed=v.get('listed')) for v in views}  # listed: the image's "Newly listed" tag
+        if vindex is None:  # which filter values have chains: app.js's own filters decide (viewIndex), run once
+            vindex = prerender([dict(home, page='views')])[0]['views']
+        pages.append((lang, 'make/', dict(common, page='make', chains=list(cv.values()), flash=flash, gov=gov), '', '', None))
+        pages.append((lang, 'compare/', dict(common, page='compare', chains=list(cv.values())), '', '', None))
+        for a, b in itertools.combinations([v['id'] for v in S.top20(views)], 2):
+            pages.append((lang, f'compare/{a}-vs-{b}/', dict(common, page='compare', chains=[cv[a], cv[b]], pick=[a, b]), '', '', None))
+        pages.append((lang, 'view/', dict(common, page='view', chains=list(hv.values())), '', '', None))
+        for x in vindex:
+            pages.append((lang, f"view/{x['slug']}/", dict(common, page='view', chains=[hv[i] for i in x['ids']], view={'k': x['k'], 'v': x['v'], 'slug': x['slug']}), '', '', None))
+        # /fix/?c=<id or short id> names the chain and fills its correction form (专页 12-10): every chain, only the fields it
+        # needs (the short ids are worked out over all chains, as on the maker and comparison pages)
+        pages.append((lang, 'fix/', dict(common, page='fix', chains=[{k: v[k] for k in ('id', 'name', 'zh_name', 'ticker', 'stage') if k in v} for v in cv.values()]), '', '', None))
         for v in views:
             nav = chain_nav(v, order)
             nm = v['zh_name'] if lang == 'zh' and v['zh_name'] else v['name']
             sp = ' ' if nm[-1].isascii() else ''
             page_u, badge_u, card_u, short_u = embed_urls(v, base)
             # the description and the structured data are cut from the rendered page (chain_card), after prerendering
-            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], nav=nav, corr=corr.get(v['id']), embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u, 'w': embed_widths(v['stage'])}),
+            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], nav=nav, corr=corr.get(v['id']), flash=next((f for f in flash if f['id'] == v['id'] and f['fresh']), None), embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u, 'w': embed_widths(v['stage'])}),
                           t['chain_title'].format(name=nm, sp=sp), '', None))
         pages.append((lang, 'method/', dict(common, page='method', chains=[], left_out=left_out, head=head, methods=method_versions), t['method_title'], '', None))
         pages.append((lang, 'about/', dict(common, page='about', chains=[]), t['about_title'], t['about_desc'], None))
@@ -2273,7 +2335,7 @@ def main():
                       t['x_title'], '', None))
         # /changes/ always exists (with its RSS feed) and is always "Latest milestones" (12-03); each issue, a patrol's or a
         # release's corrections, is listed below with its own page, so a new patrol issue never replaces the milestones
-        pages.append((lang, 'changes/', dict(common, page='changes', chains=[], changes=changes, names=names, origin=ORIGIN, rel=rel, recent=recent, stage90=stage90,
+        pages.append((lang, 'changes/', dict(common, page='changes', chains=[], changes=changes, names=names, origin=ORIGIN, rel=rel, recent=recent, stage90=stage90, flash=[f for f in flash if f['fresh']],
                                              feed=path_for(lang, 'changes/') + 'feed.xml'),
                       t['changes_title'], t['changes_desc'], None))
         # every issue also has its own address (/changes/<file name>/), so an old issue stays findable; the feed links there.
@@ -2298,19 +2360,7 @@ def main():
                 st = st.replace(nm, f'{nm} ${tk.upper()} ' if lang == 'zh' else f'{nm} ${tk.upper()}', 1)  # X makes a $ code a link only after a space
         d['share_t'] = st
 
-    with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as f:
-        json.dump([p[2] for p in pages], f, ensure_ascii=False)
-        jobs = f.name
-    try:
-        run = subprocess.run(['node', str(SITE_SRC / 'prerender.js'), jobs], capture_output=True, text=True)
-        if run.returncode < 0:  # node was killed by a signal (seen under memory pressure, with no error of its own): try once more
-            print(f'prerender was stopped by signal {-run.returncode}; running it again', file=sys.stderr)
-            run = subprocess.run(['node', str(SITE_SRC / 'prerender.js'), jobs], capture_output=True, text=True)
-        if run.returncode:
-            sys.exit(f'prerender failed (exit code {run.returncode}):\n' + run.stderr[-3000:])
-        rendered = json.loads(run.stdout)
-    finally:
-        Path(jobs).unlink()
+    rendered = prerender([p[2] for p in pages])
 
     if out.exists():
         shutil.rmtree(out)
@@ -2380,12 +2430,36 @@ def main():
     (out / 'assets' / 'logo.svg').write_text(LOGO_SVG.replace(' class="logo"', ' xmlns="http://www.w3.org/2000/svg" width="32" height="32"')
                                              .replace(' aria-hidden="true" focusable="false"', '') + '\n', encoding='utf-8')
     shutil.copyfile(SITE_SRC / 'apple-touch-icon.png', out / 'assets' / 'apple-touch-icon.png')
-    def share_image(d, lang):
-        """A chain page shares its own card (chain, stage, date) when this data version's cards are archived; others the site card."""
-        n = d['page'] == 'chain' and f"cards/{d['chains'][0]['id']}"
-        if n and shots and n in shots['files']:
-            return f"v/{shots['v']}/{n}{'-zh' if lang == 'zh' else ''}.png"
-        return 'assets/' + OG_IMAGE[lang]
+    # 0.7.5: every page has its own link-preview card, drawn at deploy time by scripts/og_cards.py with the same drawer as
+    # /make/ (scripts/site/cards.js): a chain its share card, a filtered view and a pair its own, any other page a card with
+    # its conclusion, key number and hook (share.page_card). The folder name is a fingerprint of everything drawn, so a
+    # changed card has a new address and X and Telegram fetch it again instead of showing an old copy
+    ctx = {'views': views, 'asof': asof, 'stage90': stage90, 'att': att, 'issue_title': issue_title,
+           'jurisdictions': len((load(DEADLINES, None) or {}).get('jurisdictions', []))}
+
+    def og_job(lang, rel, d):
+        if d['page'] == 'chain':
+            return {'kind': 'chain', 'id': d['chains'][0]['id'], 'size': 'og'}
+        if d['page'] == 'view' and d.get('view'):
+            return dict(d['view'], kind='view', size='og')
+        if d['page'] == 'compare' and d.get('pick'):
+            return {'kind': 'compare', 'ids': d['pick'], 'size': 'og', 'addr': (ORIGIN + path_for(lang, rel)).replace('https://', '')}
+        return S.page_card(lang, rel, d, ctx) or {'kind': 'page', 'size': 'og', 'path': rel, 'title': TEXT[lang]['brand'], 'hook': TEXT[lang]['check']}
+    og_jobs = [{'lang': lang, 'rel': rel, 'job': og_job(lang, rel, d)} for lang, rel, d, *_ in pages]
+    og_fp = hashlib.sha256(json.dumps(og_jobs, ensure_ascii=False, sort_keys=True).encode('utf-8') + asset_src['cards.js'] + asset_src['app.js']
+                           + json.dumps([p[2]['chains'] for p in pages if p[2]['page'] == 'make'], ensure_ascii=False, sort_keys=True).encode('utf-8')).hexdigest()[:10]
+    for j in og_jobs:
+        j['file'] = f"og/{og_fp}/{j['lang']}/{S.og_rel(j['rel'])}"
+    # the news moment's ready images (requirement §8): each fresh stage change or milestone, both languages, X and Telegram
+    # sizes, at a fixed address (flash/<lang>/<chain>-<date>-<size>.png) that /changes/ and the chain page link to
+    og_jobs += [{'lang': lang, 'rel': f"flash/{f['slug']}-{z}/", 'job': {'kind': 'flash', 'e': f['slug'], 'size': z},
+                 'file': f"flash/{lang}/{f['slug']}-{z}.png"} for f in flash if f['fresh'] for lang in ('en', 'zh') for z in ('x', 'tg')]
+    og_files = {j['file'] for j in og_jobs}
+    (out / 'og').mkdir(exist_ok=True)
+    (out / 'og' / 'jobs.json').write_text(json.dumps({'fp': og_fp, 'jobs': og_jobs}, ensure_ascii=False), encoding='utf-8')
+
+    def share_image(d, lang, rel):
+        return f"og/{og_fp}/{lang}/{S.og_rel(rel)}"
 
     def nm_of(d, lang):
         c = d['chains'][0]
@@ -2395,7 +2469,10 @@ def main():
     for (lang, rel, d, title, desc, ld), r in zip(pages, rendered):
         t = TEXT[lang]
         other = 'zh' if lang == 'en' else 'en'
-        fill_img = share_image(d, lang)
+        fill_img = share_image(d, lang, rel)
+        if not title:  # 0.7.5 pages: the page's own heading
+            h1 = shown_text(re.search(r'<h1[^>]*>(.*?)</h1>', r['app'], re.S).group(1)).strip()
+            title = h1 + (t['title_tail'].lstrip() if h1[-1:] in '。，：；！？、' else t['title_tail'])  # no space after full-width punctuation
         lead = page_lead(r['app'])
         if d['page'] == 'chain':  # a chain page's description and structured data say what its answer card says
             card = chain_card(r['app'], path_for(lang, rel))
@@ -2420,8 +2497,8 @@ def main():
             'jsonld': ''.join(f'<script type="application/ld+json">{script_json(x)}</script>' for x in lds),
             'analytics': CF_BEACON if args.analytics else '',
             'og_type': 'article' if d['page'] == 'chain' else 'website', 'og_image': ORIGIN + base + fill_img,
-            'og_alt': esc(t['og_alt'].format(n=len(views)) if 'cards/' not in fill_img else
-                          t['og_alt_card'].format(name=nm_of(d, lang), s=d['chains'][0]['stage'], sn=STAGE_NAMES[lang][d['chains'][0]['stage']], d=chain_date(d['chains'][0]))),
+            'og_alt': esc(t['og_alt_card'].format(name=nm_of(d, lang), s=d['chains'][0]['stage'], sn=STAGE_NAMES[lang][d['chains'][0]['stage']], d=chain_date(d['chains'][0]))
+                          if d['page'] == 'chain' else title),
         }
         # the first screen's rules are inlined; the full stylesheet loads without blocking the first paint
         fill['css'] = '\x00css\x00'
@@ -2431,6 +2508,8 @@ def main():
         css = (f'<style>{crit}</style><link rel="preload" href="{sheet}" as="style" onload="this.onload=null;this.rel=\'stylesheet\'">'
                f'<noscript><link rel="stylesheet" href="{sheet}"></noscript>')
         page = page.replace('\x00css\x00', css)
+        if NOINDEX.match(rel):
+            page = page.replace('<meta name="description"', '<meta name="robots" content="noindex, follow"><meta name="description"', 1)
         page = add_csp(page, args.analytics)
         dest = out / ('zh' if lang == 'zh' else '') / rel / 'index.html'
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -2491,13 +2570,21 @@ def main():
     if att:
         lastmod['attention/'] = att['end']
     for lang, rel, *_ in pages:
+        if NOINDEX.match(rel):
+            continue
         alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{ORIGIN + path_for(l, rel)}"/>'
                        for l, h in (('en', 'en'), ('zh', 'zh-Hans')))
         urls.append(f'<url><loc>{ORIGIN + path_for(lang, rel)}</loc><lastmod>{lastmod.get(rel, asof)}</lastmod>{alts}</url>')
     (out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                                      'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(urls) + '\n</urlset>\n', encoding='utf-8')
+    # the marker pages (requirement §5): nothing but the analytics beacon, never indexed, never linked
+    for mk in MARKERS:
+        dest = out / '_' / mk / 'index.html'
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text('<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>.</title></head><body>'
+                        + (CF_BEACON if args.analytics else '') + '</body></html>\n', encoding='utf-8')
     write_checksums(out)
-    link_errors = broken_internal_links(out, base)
+    link_errors = broken_internal_links(out, base, og_files)
     if link_errors:
         sys.exit(f'{len(link_errors)} broken internal link(s):\n' + '\n'.join(sorted(set(link_errors))[:50]))
     if zh_errors:
@@ -2509,10 +2596,12 @@ def main():
         h = f.read_text(encoding='utf-8')
         if 'http-equiv="refresh"' in h[:600]:  # a moved page's redirect stub: the page it forwards to carries the preview
             continue
+        if f.relative_to(out).parts[0] == '_':  # a counting marker (_/made/ …): never linked or shared, nothing to preview
+            continue
         for prop in ('property="og:image"', 'name="twitter:image"'):
             m = re.search(r'<meta ' + prop + r' content="([^"]*)"', h)
             rel_img = m and m.group(1).startswith(ORIGIN + base) and m.group(1)[len(ORIGIN + base):]
-            if not rel_img or not (out / rel_img).is_file():
+            if not rel_img or not ((out / rel_img).is_file() or rel_img in og_files):
                 no_img.append(f'{f.relative_to(out)} {prop.split(chr(34))[1]}: {m.group(1) if m else "missing"}')
     if no_img:
         sys.exit('link preview image missing or not in the site:\n  ' + '\n  '.join(no_img[:10]))

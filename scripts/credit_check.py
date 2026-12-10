@@ -50,6 +50,8 @@ def main():
         html = p.read_text(encoding='utf-8')
         if 'http-equiv="refresh"' in html:
             continue  # a redirect stub (/badges/ leads to the embed section)
+        if p.relative_to(site).parts[0] == '_':
+            continue  # a counting marker (_/made/ …): an empty page under the analytics beacon, never shown or linked
         foot = re.search(r'<footer class="site">(.*?)</footer>', html, re.S)
         need(f'{p.relative_to(site)} footer', foot.group(1) if foot else '')
     need('llms.txt', (site / 'llms.txt').read_text(encoding='utf-8'))

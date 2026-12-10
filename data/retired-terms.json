@@ -660,6 +660,136 @@
    "term": "最高阶段 5",
    "match": "contains",
    "now": "0–5 共六个阶段"
+  },
+  {
+   "term": "Watch out for",
+   "match": "contains",
+   "now": "Keep in mind"
+  },
+  {
+   "term": "under way this month",
+   "match": "contains",
+   "now": "Re-check under way"
+  },
+  {
+   "term": "Embed this rating",
+   "match": "contains",
+   "now": "Embed this stage"
+  },
+  {
+   "term": "date not found",
+   "match": "exact",
+   "now": "(nothing: the rows sit under the heading No date found)"
+  },
+  {
+   "term": "judgement",
+   "match": "contains",
+   "now": "judgment"
+  },
+  {
+   "term": "optimised",
+   "match": "contains",
+   "now": "optimized"
+  },
+  {
+   "term": "rumoured",
+   "match": "contains",
+   "now": "rumored"
+  },
+  {
+   "term": "Nothing at the protocol level",
+   "match": "contains",
+   "now": "Nothing post-quantum at the protocol level"
+  },
+  {
+   "term": "Nothing protocol-level today",
+   "match": "contains",
+   "now": "Nothing post-quantum at the protocol level"
+  },
+  {
+   "term": "Nothing post-quantum at protocol level",
+   "match": "contains",
+   "now": "Nothing post-quantum at the protocol level"
+  },
+  {
+   "term": "investment promotion spam",
+   "match": "contains",
+   "now": "promotion"
+  },
+  {
+   "term": "巡检",
+   "match": "contains",
+   "now": "巡查"
+  },
+  {
+   "term": "白宫网络总监办公室",
+   "match": "contains",
+   "now": "美国国家网络总监办公室（ONCD）"
+  },
+  {
+   "term": "未见",
+   "match": "contains",
+   "now": "未找到"
+  },
+  {
+   "term": "撑住",
+   "match": "contains",
+   "now": "扛住"
+  },
+  {
+   "term": "「A 阶段」",
+   "match": "contains",
+   "now": "「A 期」"
+  },
+  {
+   "term": "「B 阶段」",
+   "match": "contains",
+   "now": "「B 期」"
+  },
+  {
+   "term": "A 阶段",
+   "match": "contains",
+   "now": "A 期"
+  },
+  {
+   "term": "B 阶段",
+   "match": "contains",
+   "now": "B 期"
+  },
+  {
+   "term": "Rating history",
+   "match": "contains",
+   "now": "Stage history"
+  },
+  {
+   "term": "能，默认就是",
+   "match": "contains",
+   "now": "能。默认即启用"
+  },
+  {
+   "term": "号峰",
+   "match": "contains",
+   "now": "第 N 号高峰"
+  },
+  {
+   "term": "授权条款",
+   "match": "contains",
+   "now": "许可"
+  },
+  {
+   "term": "未找到公开团队",
+   "match": "contains",
+   "now": "团队未公开"
+  },
+  {
+   "term": "报错时",
+   "match": "contains",
+   "now": "提交纠错时"
+  },
+  {
+   "term": "拉取请求",
+   "match": "contains",
+   "now": "PR"
   }
  ]
 }
