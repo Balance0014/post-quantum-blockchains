@@ -1008,3 +1008,33 @@ test('Back on /x/ (T2): type, chain and month picks undo one at a time; then Bac
   await page.goBack();
   await expect.poll(() => new URL(page.url()).pathname).toMatch(/\/method\/$/);
 });
+
+// 0.7.8 §五.5 (专页 12-10): the number on a filter button is the number of rows its press shows, from any starting view
+for (const start of ['', '#chains?scope=top', '#chains?cat=needs_upgrade&scope=top&view=use', '#chains?q=coin']) {
+  test(`Filter counts (§5.5): every button's number is the rows it shows, starting from "${start || 'all'}"`, async ({ page, u }) => {
+    await page.goto(u('') + start);
+    const shown = async () => +(await page.locator('#count').textContent()).match(/\d+/)[0];
+    const btns = await page.locator('.fbtn[data-k="stage"], .fbtn[data-k="cat"], .fbtn[data-k="fam"]').evaluateAll((bs) =>
+      bs.filter((b) => b.getAttribute('aria-pressed') !== 'true' && b.getAttribute('aria-disabled') !== 'true').map((b) => ({ k: b.dataset.k, v: b.dataset.v, n: +b.querySelector('.n').textContent })));
+    expect(btns.length).toBeGreaterThan(5);
+    for (const b of btns) {
+      /* the press goes through the page's own handler, so the phone's sheet need not be open */
+      await page.locator(`.fbtn[data-k="${b.k}"][data-v="${b.v}"]`).first().dispatchEvent('click');
+      await expect.poll(shown, `${b.k}=${b.v || 'any'}`).toBe(b.n);
+      await page.goBack();
+    }
+  });
+}
+
+// 0.7.8 §五.2: the big "6" in the home answer filters the table; Back shows every chain again, as the address says
+test('Home "6" then Back (§5.2): the table matches the address again', async ({ page, u }) => {
+  await page.goto(u(''));
+  const all = +(await page.locator('#count').textContent()).match(/\d+/)[0];
+  await page.locator('.hero-lede a.v-k').first().click();
+  await expect.poll(() => new URL(page.url()).hash).toContain('view=use');
+  await expect.poll(async () => +(await page.locator('#count').textContent()).match(/\d+/)[0]).toBeLessThan(all);
+  await page.goBack();
+  await expect.poll(() => new URL(page.url()).hash).toBe('');
+  await expect.poll(async () => +(await page.locator('#count').textContent()).match(/\d+/)[0]).toBe(all);
+  await expect(page.locator('.fbtn[aria-pressed="true"]:not([data-v=""])')).toHaveCount(0);
+});
