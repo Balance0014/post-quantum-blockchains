@@ -1224,24 +1224,30 @@ for (const p of ['method/', 'edge-cases/', 'chains/bitcoin/', 'x/']) {
   });
 }
 
-// 0.7.6 (专页 12-10): each section of the method and edge-cases pages opens with one line: its rule restated, or "What this
-// covers:" where it has no single rule. Exceptions, each with its reason:
-const OPENS_WITHOUT_LINE = {
-  'method/': { stages: 'the six-stage table is the content itself and stays open', '': 'the glossary block (no heading id)' },
-  'edge-cases/': { review: 'one sentence pointing to the About page' },
-};
+// 0.7.7 patch (专页 12-10): a section's one-line opening states its rule; it never restates the heading. A section with no
+// single rule has no opening line (its heading already says what it covers), so no "What this covers:" lines.
+// Near-copy: the share of the line's content words (zh: characters) that the heading already has; above 0.6 fails.
+const STOP_EN = new Set('a an the and or of to in on at by for from with its it is are be what each how this that these those all every any as into than then their there which who whom your our we can do does not no only'.split(' '));
+const STOP_ZH = new Set([...'的和与及以每个一了是在有不也或而就都其这那各什么怎么如何']);
+const words = (t, zh) => new Set(zh ? [...t].filter((c) => /[\u4e00-\u9fff]/.test(c) && !STOP_ZH.has(c)).concat((t.match(/[A-Za-z0-9]+/g) || []).map((w) => w.toLowerCase()))
+  : (t.toLowerCase().match(/[a-z0-9]+/g) || []).filter((w) => !STOP_EN.has(w)).map((w) => w.replace(/(ies|es|s)$/, '')));
+const overlap = (line, head, zh) => { const L = words(line, zh), H = words(head, zh); return L.size ? [...L].filter((w) => H.has(w)).length / L.size : 0; };
+test('The near-copy measure trips on lines that restate their heading (the two that were removed)', () => {
+  expect(overlap('each filter, and what each of its options means.', 'Filters and what each option means', false)).toBeGreaterThan(0.6);
+  expect(overlap('首页上每个数字是怎么算的。', '首页数字怎么算', true)).toBeGreaterThan(0.6);
+});
 for (const p of ['method/', 'edge-cases/']) {
-  test(`Every section of /${p} opens with a one-line conclusion or "What this covers:"`, async ({ page, u, lang }) => {
+  test(`/${p}: each section's opening line states its rule, never restates the heading`, async ({ page, u, lang }) => {
     await page.goto(u(p));
     const secs = await page.evaluate(() => [...document.querySelectorAll('#app h2')].map((h) => {
       const n = h.nextElementSibling;
-      return { id: h.id, head: h.textContent.trim(), first: n && n.matches('p.m-tl') ? n.textContent.trim() : null };
-    }));
-    expect(secs.length).toBeGreaterThan(5);
-    const bad = secs.filter((s) => !(s.id in OPENS_WITHOUT_LINE[p]) && !s.first
-      // an edge case whose heading already gives the verdict ("… → stage 1") opens with it
-      && !(p === 'edge-cases/' && s.head.includes('→')));
-    expect(bad.map((s) => `${s.id}: ${s.head}`)).toEqual([]);
-    for (const s of secs.filter((x) => x.first)) expect(s.first.length, `${s.id}: one line`).toBeLessThan(lang === 'zh' ? 70 : 160);
+      return { id: h.id, head: h.textContent.trim(), line: n && n.matches('p.m-tl') ? n.textContent.trim() : null };
+    }).filter((s) => s.line));
+    expect(secs.length, 'the pages keep their rule lines').toBeGreaterThan(p === 'method/' ? 8 : 1);
+    for (const s of secs) {
+      expect(s.line, `${s.id}: no "What this covers:" line`).not.toMatch(/^(What this covers|本节内容)/);
+      expect(overlap(s.line, s.head, lang === 'zh'), `${s.id}: "${s.line}" restates "${s.head}"`).toBeLessThanOrEqual(0.6);
+      expect(s.line.length, `${s.id}: one line`).toBeLessThan(lang === 'zh' ? 70 : 160);
+    }
   });
 }
