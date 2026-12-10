@@ -169,6 +169,10 @@
   "verona": {
    "date": "2026-12-02",
    "version": "0.6.0"
+  },
+  "zetaphy": {
+   "date": "2026-12-10",
+   "version": "0.7.6"
   }
  },
  "changes": {

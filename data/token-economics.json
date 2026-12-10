@@ -3368,6 +3368,29 @@
    ],
    "basis": "fetched",
    "checked_at": "2026-12-03"
+  },
+  "zetaphy": {
+   "name": "ZETAPHY",
+   "consensus": "PoS",
+   "consensus_detail": "Proof of stake on CometBFT (Cosmos EVM), one bonded validator, up to 100",
+   "supply_cap": null,
+   "issuance": "other",
+   "burn": "unverified",
+   "issuance_detail": "The mint module's inflation is set to 0 (inflation_min and inflation_max) and max_supply is 0, meaning no cap in code; total supply was about 1,000,000,000 ZETAPHY when read on 2026-12-10. Shown as 'other': no new coins under the current parameters, which governance can change.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://129-221-199-191.sslip.io/rest/cosmos/staking/v1beta1/params",
+     "quote": "\"max_validators\":100"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://129-221-199-191.sslip.io/rest/cosmos/mint/v1beta1/params",
+     "quote": "\"inflation_max\":\"0.000000000000000000\""
+    }
+   ],
+   "basis": "fetched",
+   "checked_at": "2026-12-10"
   }
  }
 }
