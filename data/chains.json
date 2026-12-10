@@ -3962,7 +3962,8 @@
     "block_interval_s": 60,
     "block_interval_source": "https://explorer.theqrl.org/api/status",
     "source_kind": "project",
-    "view_url": "https://explorer.theqrl.org/"
+    "view_url": "https://explorer.theqrl.org/",
+    "probe_source": "The official explorer API answers normal requests but returned HTTP 403 to the patrol's GitHub Actions runner on 2026-12-09; it answered the same request from elsewhere on 2026-12-10, so on such days the status shows as check unavailable."
    },
    "code": {
     "repo": "theQRL/QRL",
@@ -7646,23 +7647,29 @@
    ],
    "network": {
     "probe": {
-     "url": "https://polkadot-public-sidecar.parity-chains.parity.io",
+     "url": "https://rpc.polkadot.io",
+     "height_only": true,
      "steps": [
       {
-       "url": "https://polkadot-public-sidecar.parity-chains.parity.io/blocks/head?noFees=true",
-       "method": "GET",
+       "url": "https://rpc.polkadot.io",
+       "method": "POST",
+       "body": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "chain_getHeader",
+        "params": []
+       },
        "extract": {
-        "height": "number",
-        "time": "extrinsics.0.args.now"
+        "height": "result.number"
        }
       }
      ],
-     "time_fmt": "ms",
-     "height_fmt": "int"
+     "height_fmt": "hex"
     },
     "block_interval_s": 6,
     "block_interval_source": "https://github.com/polkadot-fellows/runtimes/blob/main/relay/polkadot/constants/src/lib.rs",
-    "view_url": "https://polkadot.subscan.io/"
+    "view_url": "https://polkadot.subscan.io/",
+    "probe_source": "Parity's public Polkadot RPC node (rpc.polkadot.io), chain_getHeader; it gives the block number but no time, so the patrol reads it twice, two minutes apart. The public Sidecar (polkadot-public-sidecar.parity-chains.parity.io) used before no longer resolves (2026-12-09)."
    },
    "code": {
     "repo": "paritytech/polkadot-sdk",
@@ -11159,6 +11166,7 @@
     "block_interval_source": "https://bitway.api.kjnodes.com",
     "block_interval_note": "No published target found; average of the last 100 blocks before the latest one returned by https://bitway.api.kjnodes.com = 22.3 s",
     "view_url": null,
+    "probe_source": "Checked 2026-12-10: this RPC (kjnodes) reports block 7,082,778 from 2026-08-16 and is not catching up; the other public RPCs in the Cosmos chain registry (rpc.bitway.com, publicnode, itrocket, nodestake) did not return block data, so no independent source confirms whether the chain stopped.",
     "view_none": {
      "en": "No official block explorer found (checked 2026-12-10).",
      "zh": "未找到官方区块浏览器（2026-12-10 核对）。"
@@ -12529,7 +12537,8 @@
     "block_interval_s": 30,
     "block_interval_source": "https://github.com/ignotusnemo/parano1d/blob/bf9175a2aa8a95998e8b25c8ae9ce7ac03eed1f2/README.md#L127",
     "source_kind": "community",
-    "view_url": "https://noidexplorer.org/"
+    "view_url": "https://noidexplorer.org/",
+    "probe_source": "The community explorer API answers normal requests but returned HTTP 403 to the patrol's GitHub Actions runner on 2026-12-09; it answered the same request from elsewhere on 2026-12-10, so on such days the status shows as check unavailable."
    },
    "code": {
     "repo": "ignotusnemo/parano1d",
@@ -13310,7 +13319,8 @@
     "block_interval_s": null,
     "block_interval_source": null,
     "source_kind": "project",
-    "view_url": "https://quantaureum.com/explorer/"
+    "view_url": "https://quantaureum.com/explorer/",
+    "probe_source": "Checked 2026-12-10: the project's RPC reports block 163,375 from 2026-09-30; the project's explorer page reads the same network and no independent source was found, so the chain is not called stopped."
    },
    "code": {
     "repo": "Quantaureum/qau"
@@ -15741,7 +15751,8 @@
     },
     "block_interval_s": 300,
     "block_interval_source": "https://github.com/decred/dcrd/blob/master/chaincfg/mainnetparams.go",
-    "view_url": "https://dcrdata.decred.org/"
+    "view_url": "https://dcrdata.decred.org/",
+    "probe_source": "Checked 2026-12-10: dcrdata's own node and database agree (8 peers), and over the last 1,499 blocks (5 days) the average was 288 s with 6 gaps over 30 minutes (longest 42 min), about the 1-in-400 rate the six-times-target rule allows; a status of check unavailable on such a day is the rule, not a fault."
    },
    "code": {
     "repo": "decred/dcrd",
@@ -18758,6 +18769,10 @@
    "en": "Tokenized fund, loan pool or commodity",
    "zh": "代币化基金、贷款池或大宗商品"
   },
+  "stock": {
+   "en": "Tokenized stock",
+   "zh": "代币化股票"
+  },
   "exchange": {
    "en": "Exchange token with no network of its own",
    "zh": "交易所代币，没有自己的网络"
@@ -19653,6 +19668,48 @@
     "zh": "ETHFI 是以太坊上 ether.fi 再质押协议的治理代币，没有自己的网络。"
    },
    "mcap_rank": 100
+  },
+  {
+   "coingecko_id": "o1-exchange",
+   "name": "o1.exchange",
+   "symbol": "O",
+   "reason": "app"
+  },
+  {
+   "coingecko_id": "mx-token",
+   "name": "MX",
+   "symbol": "MX",
+   "reason": "exchange"
+  },
+  {
+   "coingecko_id": "jpysc",
+   "name": "JPYSC",
+   "symbol": "JPYSC",
+   "reason": "stablecoin"
+  },
+  {
+   "coingecko_id": "circle-internet-group-bstock",
+   "name": "Circle Internet Group (bStocks Tokenized Stock)",
+   "symbol": "CRCLB",
+   "reason": "stock"
+  },
+  {
+   "coingecko_id": "quack-ai",
+   "name": "Quack AI",
+   "symbol": "Q",
+   "reason": "app"
+  },
+  {
+   "coingecko_id": "spacex-bstocks-tokenized-stock",
+   "name": "SpaceX (bStocks Tokenized Stock)",
+   "symbol": "SPCXB",
+   "reason": "stock"
+  },
+  {
+   "coingecko_id": "swissborg",
+   "name": "SwissBorg",
+   "symbol": "BORG",
+   "reason": "exchange"
   }
  ]
 }
