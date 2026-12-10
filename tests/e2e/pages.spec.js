@@ -746,7 +746,7 @@ test.describe('Chain page top card says each thing once', () => {
 test.describe('Sharing and citing', () => {
   const local = (h) => h.replace(/^https:\/\/balance0014\.github\.io/, '').replace(/^\/post-quantum-blockchains\//, '');
 
-  test('Every chart (home and milestones) has one Share menu in its head; the menu holds the link, the citation and the data, and no image to download', async ({ page, u, lang, browserName }) => {
+  test('Every chart (home and milestones) has one Share menu in its head; the menu holds the link, the citation, the chart as PNG and SVG, and the data', async ({ page, u, lang, browserName }) => {
     test.skip(browserName === 'webkit', 'WebKit does not let a page read the clipboard back; the popover and its copy button are tested in Chromium and Firefox');
     // three charts on the home page and three on the milestones page (the by-year chart is on the home page only since 12-03)
     for (const [p, n] of [['milestones/', 3], ['', 3]]) {
@@ -754,9 +754,12 @@ test.describe('Sharing and citing', () => {
       // Share is a small button in the card head; the credit line is printed on the archived images, not on the page
       await expect(page.locator('figure.fig .fig-h .share-b')).toHaveCount(n);
       await expect(page.locator('figure.fig .wm, figure.fig .fig-f')).toHaveCount(0);
-      // no share card, image download or "other formats" in any share menu: link previews (og:image) still use the images
+      // no share card or "other formats" in any share menu (0.7.3); since 0.7.6 (专页 12-10) each chart's menu offers the chart
+      // itself as PNG and SVG, one row, and nothing else as an image
       await expect(page.locator('.share-pop img, .share-pop .sp-card, .share-pop .sp-more')).toHaveCount(0);
-      await expect(page.locator('.share-pop a[href$=".png"], .share-pop a[href$=".svg"]')).toHaveCount(0);
+      await expect(page.locator('figure.fig .share-pop .sp-dl a[href$=".png"]')).toHaveCount(n);
+      await expect(page.locator('figure.fig .share-pop .sp-dl a[href$=".svg"]')).toHaveCount(n);
+      await expect(page.locator('.share-pop :not(.sp-dl) > a[href$=".png"], .share-pop :not(.sp-dl) > a[href$=".svg"]')).toHaveCount(0);
     }
     const fold = page.locator('#fig-stages .mf-b[aria-expanded="false"]'); // phones show the chart folded at first
     if (await fold.isVisible()) await fold.click();

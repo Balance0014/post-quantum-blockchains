@@ -1807,7 +1807,7 @@ footer.site .fcredit > span{display:block;overflow-wrap:anywhere}
 .term.i::after{content:"";position:absolute;inset:-4px}
 @media (max-width:640px){footer.site .fmain a,footer.site .fmore>summary{min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}}
 /* an open Share menu sits above the blocks that follow its own and is not clipped by its section (a later chart showed through it) */
-:is(.fig,.card,.answer,.figs,.layer,section,main section):has(.share-b[aria-expanded="true"]){position:relative;z-index:56;content-visibility:visible} /* content-visibility:auto clips what overflows it */
+:is(.fig,.card,.answer,.figs,.layer,section,main section,#fig-algo):has(.share-b[aria-expanded="true"]){position:relative;z-index:56;content-visibility:visible} /* content-visibility:auto clips what overflows it; #fig-algo is listed so this beats its own id rule (0.7.6: its open share menu was cut off above the card) */
 /* home: one card for quantum talk on X (0.7.3), and the lead-in before the chains on mainnet today */
 .kpis:has(> .talk){display:block;max-width:620px;margin-inline:0;padding:0;overflow:visible}
 .kpi.talk{display:grid;gap:6px}
