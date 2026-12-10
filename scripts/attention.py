@@ -30,7 +30,7 @@ weeks: base8 is the median of the 8 complete, unflagged weeks before (empty unti
 week's count over base8; rank orders the complete, unflagged weeks by count (1 is the busiest; equal counts keep date
 order). A peak is a complete, unflagged week with ratio >= 2 and at least 1,500 posts; peaks no more than two weeks apart
 are one episode (see episodes()). last7() gives the headline: the last 7 days in the data against the 7 before, the
-average of the last 52 complete unflagged weeks and every such week since 2018.
+average of the 52 complete unflagged weeks that end before those 7 days begin (no overlap), and every such week since 2018.
 """
 import argparse
 import datetime as dt
@@ -43,8 +43,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DIR = ROOT / 'data' / 'attention'
 DAILY, WEEKLY, FLAGS, SUMMARY = DIR / 'x_daily.json', DIR / 'x_weekly.json', DIR / 'flags.json', DIR / 'summary.json'
-LAST7_KEYS = ('from', 'to', 'all', 'en', 'zh', 'other', 'vs_prev7_pct', 'vs_52w_avg_x', 'vs_base8_x', 'rank_among_weeks', 'rank_week', 'weeks_ranked')
+LAST7_KEYS = ('from', 'to', 'all', 'en', 'zh', 'other', 'vs_prev7_pct', 'base_from', 'base_to', 'vs_52w_avg_x', 'vs_base8_x', 'rank_among_weeks', 'rank_week', 'weeks_ranked')
 PEAK_RATIO, PEAK_MIN = 2, 1500
+# 0.7.8 第 12 条 (专页 12-10): up to the day before this, X's full-archive counts; from this day, X's recent counts, fetched in
+# batches by our search assistant; same query terms, reposts left out, replies counted. On the 4 days both cover, they differ
+# by under 0.4%. The attention page's method note says so.
+RECENT_FROM, OVERLAP_DAYS, OVERLAP_PCT = '2026-11-28', 4, 0.4
 
 
 def monday(d):
@@ -86,6 +90,11 @@ def weekly(days, flags=None):
     return out
 
 
+def week_end(monday):
+    """The Sunday of the Monday-Sunday week that starts on monday (ISO dates)."""
+    return (dt.date.fromisoformat(monday) + dt.timedelta(days=6)).isoformat()
+
+
 def last7(days, weeks):
     """The headline numbers: the last 7 days in the data (not a calendar week) against the 7 days before, against the
     average and the median of the last 52 and 8 complete unflagged weeks. The rank is that of the latest complete unflagged
@@ -95,10 +104,14 @@ def last7(days, weeks):
     s = {k: sum(x[k] for x in cur) for k in ('all', 'en', 'zh', 'other')}
     p = sum(x['all'] for x in prev)
     full = [w for w in weeks if normal(w)]
-    avg52 = statistics.mean(w['all'] for w in full[-52:])
+    # 0.7.8 第 12 条 (专页 12-10): the base is the complete weeks that end before the 7 days begin, so the two never overlap
+    # (the 52-week average used to include the week the 7 days fall in)
+    before = [w for w in full if week_end(w['week']) < cur[0]['date']]
+    avg52 = statistics.mean(w['all'] for w in before[-52:])
     return {'from': cur[0]['date'], 'to': cur[-1]['date'], **s, 'prev7': p, 'vs_prev7_pct': round((s['all'] / p - 1) * 100, 1),
-            'avg52': round(avg52), 'vs_52w_avg_x': round(s['all'] / avg52, 2),
-            'vs_base8_x': round(s['all'] / statistics.median(w['all'] for w in full[-8:]), 2),
+            'avg52': round(avg52), 'base_from': before[-52:][0]['week'], 'base_to': week_end(before[-1]['week']),
+            'vs_52w_avg_x': round(s['all'] / avg52, 2),
+            'vs_base8_x': round(s['all'] / statistics.median(w['all'] for w in before[-8:]), 2),
             'rank_among_weeks': 1 + sum(1 for w in full if w['all'] > full[-1]['all']), 'rank_week': full[-1]['week'],
             'weeks_ranked': len(full)}
 

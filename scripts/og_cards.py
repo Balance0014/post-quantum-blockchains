@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Draws every page's link-preview card into a built site (0.7.5): scripts/build_site.py names each page's card in its
-og:image (og/<fingerprint>/<lang>/<page>.png) and lists what to draw in og/jobs.json; this script draws them in headless
+og:image (og/<lang>/<page>.png) and lists what to draw in og/jobs.json; this script draws them in headless
 Chrome with the same code as the image maker (scripts/site/og_cards.js, cards.js), makes them smaller with pngquant when
 it is installed, checks that every page's card is there and within X's and Telegram's limits, and reports time and size.
+Then (12-10) it adds ?v=<hash of the drawn card> to each page's og:image and twitter:image, so the address changes only
+when the card's own pixels do, and serves every card address published before (data/og-published.json, scripts/og_published.py).
 The same run draws the news moment's ready images (flash/<lang>/<chain>-<date>-x.png and -tg.png, requirement §8).
 
 Usage: python3 -B scripts/og_cards.py <built site folder>
 Needs Node 22 or newer and Chrome (CHROME=path, else the usual install). The cards are never committed."""
+import hashlib
 import json
 import re
 import shutil
@@ -14,6 +17,8 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+
+import og_published as OGP
 
 ROOT = Path(__file__).resolve().parent.parent
 MAX_BYTES = 5 * 1024 * 1024  # X: a summary_large_image card under 5 MB (Telegram takes the same image)
@@ -53,17 +58,32 @@ def main():
             errs.append(f'{j["file"]}: {png_size(f)}, not {" x ".join(map(str, SIZES[j["job"]["size"]]))}')
         elif f.stat().st_size > MAX_BYTES:
             errs.append(f'{j["file"]}: {f.stat().st_size} bytes, over 5 MB')
-    # every page names a card that is now in the site (build_site.py checked the names; this checks the files)
-    pat = re.compile(r'<meta property="og:image" content="[^"]*?/(og/[^"]+\.png)"')
-    for page in site.rglob('index.html'):
-        m = pat.search(page.read_text(encoding='utf-8'))
-        if m and not (site / m.group(1)).is_file():
-            errs.append(f'{page.relative_to(site)}: its card {m.group(1)} is missing')
     if errs:
         sys.exit(f'{len(errs)} link-preview card problem(s):\n  ' + '\n  '.join(errs[:20]))
+    # each page's og:image and twitter:image get ?v=<the first 10 hex of the drawn card's SHA-256>: the address X and
+    # Telegram cache changes only when this card's pixels do, and every older ?v still answers (Pages ignores the query)
+    ver = {j['file']: hashlib.sha256((site / j['file']).read_bytes()).hexdigest()[:10] for j in jobs if j['job']['size'] == 'og'}
+    pat = re.compile(r'(<meta (?:property="og:image"|name="twitter:image") content="[^"]*?/(og/(?:en|zh)/[^"?]+\.png))"')
+    for page in site.rglob('index.html'):
+        h = page.read_text(encoding='utf-8')
+        named = [m.group(2) for m in pat.finditer(h)]
+        for a in named:
+            if a not in ver:
+                errs.append(f'{page.relative_to(site)}: its card {a} was not drawn')
+        if named:
+            page.write_text(pat.sub(lambda m: f'{m.group(1)}?v={ver.get(m.group(2), "")}"', h), encoding='utf-8')
+    # every card address published before keeps answering: a gone page's address and the 12-10 og/<fingerprint>/
+    # addresses get a copy of a drawn card (build_site.py listed them; a copy, as the Pages upload stores files, not links)
+    for dst, src in json.loads(spec.read_text(encoding='utf-8')).get('copies', []):
+        (site / dst).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(site / src, site / dst)
     spec.unlink()
+    bad, _ = OGP.check(site)
+    errs += bad
+    if errs:
+        sys.exit(f'{len(errs)} link-preview card problem(s):\n  ' + '\n  '.join(errs[:20]))
     total = sum(f.stat().st_size for f in files)
-    print(f'{len(files)} images ({sum(j["job"]["size"] == "og" for j in jobs)} link-preview cards) in {time.time() - t0:.0f} s (drawing {drawn:.0f} s): '
+    print(f'{len(files)} images ({sum(j["job"]["size"] == "og" for j in jobs)} link-preview cards, {len(OGP.addresses(OGP.load()))} published card addresses served) in {time.time() - t0:.0f} s (drawing {drawn:.0f} s): '
           f'{total / 1e6:.1f} MB (largest {max(f.stat().st_size for f in files) / 1e3:.0f} KB'
           + (f', {raw / 1e6:.1f} MB before pngquant)' if total != raw else ', pngquant not installed)'))
 

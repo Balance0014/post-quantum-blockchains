@@ -104,14 +104,14 @@ test.describe('Chain pages', () => {
       await page.clock.setFixedTime(new Date(q + hours * 36e5));
       await page.goto(u('chains/bitcoin/'));
       // the prerendered page is drawn again in the browser, with the visitor's clock
-      if (old) await expect(fact, `${hours} h after the check`).toHaveText(/^\s*(Not checked in the last 36 hours|超过 36 小时未查询)\s*$/);
+      if (old) await expect(fact, `${hours} h after the check`).toHaveText(/^\s*(Not checked in the last 36 hours|超过\s36\s小时未查询)\s*$/);
       else await expect(fact, `${hours} h after the check`).toHaveText(/^\s*(Running|运行中|No recent blocks|近期无新区块|Check unavailable|暂时无法检查)/);
       const body = await page.locator('main').innerText();
-      expect(body, 'no "minutes ago" for a block').not.toMatch(/\d+ min (old|ago)|\d+ 分钟前/);
+      expect(body, 'no "minutes ago" for a block').not.toMatch(/\d+ min (old|ago)|\d+\s分钟前/);
       expect(body).toContain(b.time_utc.slice(11, 16) + ' UTC');
       const d = (b.queried_at_utc || net.checked_at_utc).slice(0, 10), [y, m, dd] = d.split('-');
       const en = `${+dd} ${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[m - 1]} ${y}`; // rule H: English pages write "2 Dec 2026"
-      expect(body).toMatch(new RegExp(`checked on ${en}|查询于 ${d}`));
+      expect(body).toMatch(new RegExp(`checked on ${en}|查询于\\s${d}`));
     }
   });
 
@@ -128,7 +128,7 @@ test.describe('Chain pages', () => {
     for (const v of ['ok', 'quiet', 'stalled', 'unknown']) expect(await n(v), v).toBe(0);
     await page.goto(u(`chains/${unread}/`));
     const fact = page.locator('.facts > div', { has: page.locator('dt', { hasText: /^(Network|网络)$/ }) }).locator('dd');
-    await expect(fact).toHaveText(/^\s*(Not checked in the last 36 hours|超过 36 小时未查询)\s*$/);
+    await expect(fact).toHaveText(/^\s*(Not checked in the last 36 hours|超过\s36\s小时未查询)\s*$/);
   });
 
   for (const id of ['bitcoin', 'algorand', 'raqcoin']) {
@@ -561,9 +561,9 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
   test('Signature standards (§6.2): each standard leads with its NIST status and the chains using it; its designers sit in a fold; every other submission starts folded', async ({ page, u, request }) => {
     test.skip((await request.get(u('designers/'))).status() !== 200, 'designers page not built');
     await page.goto(u('designers/'));
-    // the standards come before the designer lookup
+    // 0.7.8 (专页 12-10): the designer lookup comes first, right under the lede, then the standards
     const top = async (sel) => (await page.locator(sel).first().boundingBox()).y;
-    expect(await top('.dz-std')).toBeLessThan(await top('#dzq'));
+    expect(await top('#dzq')).toBeLessThan(await top('.dz-std'));
     // FIPS 204 and 205 final on 13 Aug 2024, FIPS 206 in development, SP 800-208 final on 29 Oct 2020 (NIST's pages)
     const card = (id) => page.locator(`#a-${id}`);
     for (const id of ['crystals-dilithium', 'sphincs-plus']) {
@@ -816,8 +816,8 @@ test.describe('Sharing and citing', () => {
   test('A chain page keeps its own card as the link preview (chain, stage, date) but offers no image to download; the share panel ends with our address, version, date and ID, once (not in the hero)', async ({ page, u, request, lang }) => {
     await page.goto(u('chains/bitcoin/'));
     const og = await page.locator('meta[property="og:image"]').getAttribute('content');
-    // 0.7.5: the card is drawn at deploy time, in a folder named by what it shows (og/<fingerprint>/<lang>/chains/<id>.png)
-    expect(og).toMatch(new RegExp(`/og/[0-9a-f]{10}/${lang}/chains/bitcoin\\.png$`));
+    // the card is drawn at deploy time (0.7.5) at og/<lang>/chains/<id>.png
+    expect(og).toMatch(new RegExp(`/og/${lang}/chains/bitcoin\\.png\\?v=[0-9a-f]{10}$`)); // one address for good, ?v moves with its pixels (12-10)
     expect((await request.get(local(og))).status()).toBe(200);
     await expect(page.locator('.share-b')).toHaveCount(1);
     await page.locator('.dhead .share-b').click();
@@ -828,7 +828,7 @@ test.describe('Sharing and citing', () => {
     await expect(page.locator('.answer > .crd, .answer .crd-row > .crd')).toHaveCount(0);
     const crd = page.locator('.dhead .share-pop .crd');
     await expect(crd).toHaveCount(1);
-    await expect(crd).toHaveText(new RegExp(`^balance0014\\.github\\.io/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}chains/bitcoin/ · @balance0014 · .*v[\\d.]+ · .*(\\d{4}-\\d\\d-\\d\\d|\\d{1,2} [A-Z][a-z]{2} \\d{4}) · .*v[\\d.]+-bitcoin$`));
+    await expect(crd).toHaveText(new RegExp(`^balance0014\\.github\\.io/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}chains/bitcoin/\\s·\\s@balance0014\\s·\\s.*v[\\d.]+\\s·\\s.*(\\d{4}-\\d\\d-\\d\\d|\\d{1,2} [A-Z][a-z]{2} \\d{4})\\s·\\s.*v[\\d.]+-bitcoin$`));
     // the ID opens the original on /verify/
     const id = (await crd.first().locator('a').textContent()).trim();
     await page.goto(u('verify/'));
@@ -842,8 +842,14 @@ test.describe('Sharing and citing', () => {
       await page.goto(u(p));
       for (const sel of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
         const img = await page.locator(sel).getAttribute('content');
-        expect(img, `${p} ${sel}`).toMatch(/\.png$/);
-        expect((await request.get(local(img))).status(), `${p} ${sel} ${img}`).toBe(200);
+        // 12-10: each card sits at og/<lang>/<page>.png?v=<the first 10 hex of the SHA-256 of the file's bytes>
+        // (scripts/og_cards.py). The file must be served, and a v that no longer matches its bytes fails: a redrawn card
+        // gets a new v, so X and Telegram fetch it again instead of showing their cached copy.
+        expect(img, `${p} ${sel}`).toMatch(/\/og\/(en|zh)\/[a-z0-9/._-]+\.png\?v=[0-9a-f]{10}$/);
+        const res = await request.get(local(img));
+        expect(res.status(), `${p} ${sel} ${img}`).toBe(200);
+        const v = img.split('?v=')[1];
+        expect(require('crypto').createHash('sha256').update(await res.body()).digest('hex').slice(0, 10), `${p} ${sel}: ?v is the hash of ${img}`).toBe(v);
       }
     }
   });
@@ -985,7 +991,7 @@ test.describe('Chain timelines', () => {
       await page.goto(u(`chains/${id}/`));
       const rows = page.locator('#d-prog .tlbox > ol.timeline > li.tl');
       const texts = await rows.locator('.txt').allTextContents();
-      for (const t of texts) expect(t, `${id}: a check is not an event`).not.toMatch(/\bchecked \d|network check|chain data check|核对于 \d/i);
+      for (const t of texts) expect(t, `${id}: a check is not an event`).not.toMatch(/\bchecked \d|network check|chain data check|核对于\s\d/i);
       const dates = ms.filter((m) => m.verified !== false && m.date).map((m) => day(m.date));
       expect(dates, `${id}: dates in the data run oldest to newest`).toEqual([...dates].sort());
       // dated rows are all in the main list, newest first (the data keeps them oldest first); a dateless row is never above a dated one
@@ -1017,7 +1023,7 @@ test.describe('Chain timelines', () => {
     for (const id of ['bitcoin', 'raqcoin', 'ethereum']) {
       await page.goto(u(`chains/${id}/`));
       await expect(page.locator('#d-prog .section-h .note-small'), id).toHaveText(/^(Latest: |最近：)/);
-      await expect(page.locator('#d-prog'), id).not.toContainText(/in the last 90 days|近 90 天已录入/);
+      await expect(page.locator('#d-prog'), id).not.toContainText(/in the last 90 days|近\s90\s天已录入/);
       const order = await page.locator('#d-prog').evaluate((s) => { const t = s.querySelector('.tlbox, .tl-nothing'), x = s.querySelector('.xtalk');
         return !t || !x || !!(t.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING); });
       expect(order, `${id}: X block after the timeline`).toBe(true);

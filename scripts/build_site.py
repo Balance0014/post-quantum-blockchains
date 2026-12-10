@@ -14,11 +14,13 @@ import argparse
 import base64
 import embeds
 import share as S
+import og_published as OGP
 import schema_check
 from rank import TOP_N
 import csv
 import io
 import hashlib
+import unicodedata
 import html
 from html.parser import HTMLParser
 import collections
@@ -387,6 +389,7 @@ TEXT = {
            'disc_desc': 'What the tracker is and is not: a record of what is live, checked against primary sources. Not investment advice, not a security rating and not a forecast.',
            'ms_title_t': 'When post-quantum signatures reached mainnet: milestone timeline · Post-Quantum Blockchains',
            'dz_title_t': 'Post-quantum signatures: which are standards, which chains use them · Post-Quantum Blockchains',
+           'dzp_title_t': lambda n: f'{n}: NIST post-quantum signature submissions and the chains using them · Post-Quantum Blockchains',
            'of_title_t': 'Government deadlines · Post-Quantum Blockchains'},
     'zh': {'brand': '抗量子区块链进度表', 'title_tail': ' · 抗量子区块链进度表', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'check': '查一个币', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
            'home_title': '抗量子区块链进度表：哪些链主网已有抗量子签名',
@@ -415,6 +418,7 @@ TEXT = {
            'disc_desc': '这份进度表是什么、不是什么：只记录已经上线的内容，并对照出处核对；不是投资建议，不是对链的整体评级，也不做预测。',
            'ms_title_t': '抗量子签名哪天上了主网：里程碑时间线 · 抗量子区块链进度表',
            'dz_title_t': '抗量子签名算法：哪些已定为标准、哪些链在用 · 抗量子区块链进度表',
+           'dzp_title_t': lambda n: f'{n.replace("(", "（").replace(")", "）")}：署名的 NIST 抗量子签名方案和在用的链 · 抗量子区块链进度表',
            'of_title_t': '政府期限 · 抗量子区块链进度表'},
 }
 
@@ -536,7 +540,7 @@ def link_label(u):
     code file is its name with the lines, a release its tag. Other addresses keep their short form."""
     m = re.match(r'https?://(?:www\.)?([^/]+)(/[^?#]*)?(?:\?[^#]*)?(?:#(.*))?$', u)
     if not m:
-        return short_url(u)
+        return None
     hst, path, frag = m.group(1).lower(), m.group(2) or '', m.group(3) or ''
     parts = [x for x in path.split('/') if x]
     both = lambda en, zh=None: {'en': en, 'zh': zh or en}
@@ -555,7 +559,7 @@ def link_label(u):
         if len(rest) >= 3 and rest[:2] == ['releases', 'tag']:
             return gh(f'Release {rest[2]}', f'发布版 {rest[2]}')
         if len(rest) >= 3 and rest[0] == 'tree':
-            return both(f'github.com/{r}/{"/".join(rest[2:])}')
+            return gh(rest[-1])
         if len(rest) >= 3 and rest[0] == 'blob':
             f = rest[-1]
             p = prop(f)
@@ -575,12 +579,9 @@ def link_label(u):
     if hst == 'eips.ethereum.org' and parts and prop(parts[-1]):
         p = prop(parts[-1])
         return both(f'EIP-{p.group(2)}')
-    return short_url(u)
-
-
-def short_url(u, n=72):
-    s = re.sub(r'^https?://(www\.)?', '', u).rstrip('/')
-    return s if len(s) <= n else s[:n // 2 - 1] + '…' + s[-(n // 2 - 1):]
+    # anything else gets no words here: the page names it with srcShort() in scripts/site/app.js, the one rule for a link
+    # without its own words (12-10: raw addresses such as "delvingbitcoin.org/t/…" were link text on 95 chain pages)
+    return None
 
 
 # The three categories the whole site uses, from two facts and nothing else (not the stage, not the market cap):
@@ -887,6 +888,7 @@ def page_lead(app_html):
     return shown_text(m.group(1)) if m else ''
 
 
+OG_DESC_MAX = 200  # X cuts og:description and twitter:description after 200 characters
 DESC_MAX = {'en': 160, 'zh': 90}  # what a search result shows of a description, about; Chinese characters are wider
 # A cut sentence never ends on a word that leads into what was cut off (DANGLE), and what is cut off never starts with a word
 # that qualifies what came before (QUALIFY: "a hybrid of Ed25519 | and ML-DSA", "hide the key | until it is spent"), so the
@@ -1220,7 +1222,7 @@ def attention_view(views):
             'flagged': [{'week': w['week'], 'all': w['all'], 'reason': flags.get(w['week'])} for w in weeks if w['flag']],
             'cleaning': {k: v for k, v in (summ.get('cleaning') or {}).items() if k in ('en', 'zh')} or None,
             'query_note': summ.get('query_note'),
-            'ready': sum(1 for v in top if v['stage'] >= 4), 'top': len(top), 'start': daily['start'], 'end': daily['end'],
+            'ready': sum(1 for v in top if v['stage'] >= 4), 'top': len(top), 'start': daily['start'], 'recent_from': AT.RECENT_FROM, 'archive_to': (AT.dt.date.fromisoformat(AT.RECENT_FROM) - AT.dt.timedelta(days=1)).isoformat(), 'overlap': [AT.OVERLAP_DAYS, AT.OVERLAP_PCT], 'end': daily['end'],
             'query': (ATT_DIR / 'query.txt').read_text(encoding='utf-8').strip(), 'method': meth,
             'wiki': load('data/attention/wiki_monthly.json', None),
             'rules': {'peak_ratio': AT.PEAK_RATIO, 'peak_min': AT.PEAK_MIN}}
@@ -1229,17 +1231,17 @@ def attention_view(views):
 ATT_COL = {'en': '#2459c9', 'zh': '#0e7468', 'other': '#aea7ed', 'surface': '#ffffff', 'ink': '#14131f', 'ink2': '#4b495c', 'ink3': '#686779', 'line': '#e4e4eb'}
 ATT_SVG_TEXT = {
     'en': {'title': 'Quantum attention: posts on X mentioning quantum and crypto keywords, per week',
-           'sub': lambda l: f"Last 7 days ({l['from']}–{l['to']}): {l['all']:,} posts, {l['vs_52w_avg_x']} times the 52-week average",
-           'mark': 'last 7 days (complete)',
+           'sub': lambda l: f"The 7 days to {l['to']}: {l['all']:,} posts, {l['vs_52w_avg_x']} times the weekly average of the 52 weeks before",
+           'mark': lambda l: f"7 days to {l['to']}",
            'key': ('English', 'Chinese', 'Other languages', 'Flagged week (spam or unexplained)', 'This week, in progress (day {k} of 7)'),
-           'alt': lambda l: f"Quantum attention: posts on X per week mentioning quantum and crypto keywords since 2018; last 7 days to {l['to']}: {l['all']:,} posts (Post-Quantum Blockchains by @balance0014)",
+           'alt': lambda l: f"Quantum attention: posts on X per week mentioning quantum and crypto keywords since 2018; the 7 days to {l['to']}: {l['all']:,} posts (Post-Quantum Blockchains by @balance0014)",
            'foot': lambda a, b: f'Source: X official post counts per day, one public query, reposts left out, {a} to {b}',
            'credit': embeds.CREDIT_EN},
     'zh': {'title': '量子关注度：X 上提到量子和加密关键词的帖子，每周',
-           'sub': lambda l: f"最近 7 天（{l['from']}–{l['to']}）：{l['all']:,} 条，是过去 52 周平均的 {l['vs_52w_avg_x']} 倍",
-           'mark': '近 7 天（已结束）',
+           'sub': lambda l: f"截至 {l['to']} 的 7 天：{l['all']:,} 条，是此前 52 周周均的 {l['vs_52w_avg_x']} 倍",
+           'mark': lambda l: f"截至 {l['to']} 的 7 天",
            'key': ('英文', '中文', '其他语言', '标记周（垃圾信息或原因未明）', '本周进行中（第 {k}/7 天）'),
-           'alt': lambda l: f"量子关注度：2018 年起 X 上每周提到量子和加密关键词的帖子；截至 {l['to']} 的最近 7 天 {l['all']:,} 条（抗量子区块链进度表，作者 @balance0014）",
+           'alt': lambda l: f"量子关注度：2018 年起 X 上每周提到量子和加密关键词的帖子；截至 {l['to']} 的 7 天 {l['all']:,} 条（抗量子区块链进度表，作者 @balance0014）",
            'foot': lambda a, b: f'来源：X 官方逐日帖子计数，查询条件公开，不含转帖，{a} 至 {b}',
            'credit': embeds.CREDIT_ZH},
 }
@@ -1300,7 +1302,7 @@ def attention_svg(att, lang):
     lx, ly = x(len(rows) - 1), y(l7['all'])
     out.append(f'<circle cx="{f(lx)}" cy="{f(ly)}" r="4.5" fill="{C["ink"]}" stroke="{C["surface"]}" stroke-width="1.5"/>'
                f'<text x="{f(lx - 9)}" y="{f(ly - 3)}" text-anchor="end" font-size="12" font-weight="700" fill="{C["ink"]}">{l7["all"]:,}</text>'
-               f'<text x="{f(lx - 9)}" y="{f(ly + 11)}" text-anchor="end" font-size="10.5" fill="{C["ink2"]}">{esc(T["mark"])}</text>')
+               f'<text x="{f(lx - 9)}" y="{f(ly + 11)}" text-anchor="end" font-size="10.5" fill="{C["ink2"]}">{esc(T["mark"](l7))}</text>')
     years = [(r[0][:4], i) for i, r in enumerate(rows) if i == 0 or rows[i - 1][0][:4] != r[0][:4]]
     for y4, i in years:
         out.append(f'<text x="{f(x(i))}" y="{mt + ih + 18}" text-anchor="{"start" if i == 0 else "middle"}" font-size="11" fill="{C["ink3"]}">{y4}</text>')
@@ -1502,8 +1504,8 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
     if att:
         l7 = att['last7']
         lines.append(f'- [Quantum attention]({ORIGIN + base}attention/): posts on X per week mentioning quantum and crypto keywords and about post-quantum '
-                     f"cryptography, every day since 2018 (X official counts; query in data/attention/query.txt), with the peaks. Last 7 days "
-                     f"({l7['from']} to {l7['to']}): {l7['all']:,} posts, {l7['vs_52w_avg_x']} times the 52-week average; the latest complete week "
+                     f"cryptography, every day since 2018 (X official counts; query in data/attention/query.txt), with the peaks. The 7 days to "
+                     f"{l7['to']}, the last day in the data: {l7['all']:,} posts, {l7['vs_52w_avg_x']} times the weekly average of the 52 weeks before; the latest complete week "
                      f"(from {l7['rank_week']}) ranks #{l7['rank_among_weeks']} of {l7['weeks_ranked']} complete weeks. Data: "
                      f'{ORIGIN + base}data/attention/x_weekly.csv, x_daily.csv, x_weekly.json, x_daily.json, flags.json (weeks left out of '
                      f'the baseline and rank), events.json, summary.json (the headline figures, cleaning and query notes); chart to embed: chart.svg (chart-zh.svg)')
@@ -1731,6 +1733,8 @@ def chain_nav(v, order, n_related=6):
 
 # the signature-scheme chips of data/chains.json and the NIST submission each one is (the designers page anchors #a-<id>)
 CHIP_SUBMISSION = {'fips204': 'crystals-dilithium', 'falcon': 'falcon', 'fips205': 'sphincs-plus', 'sphincs': 'sphincs-plus'}
+# a scheme the algorithm map (nist_map) names with no chip of its own, and its NIST submission
+MAP_SUBMISSION = {'Rainbow': 'rainbow', 'UOV': 'uov'}
 DZ_STEP = {('original', 'round 3 finalist'): 'r3f', ('original', 'round 3 alternate'): 'r3a', ('original', 'round 2'): 'r2',
            ('original', 'round 1'): 'r1', ('additional', 'round 3'): 'on3', ('additional', 'round 2'): 'on2', ('additional', 'round 1'): 'on1'}
 
@@ -1788,8 +1792,41 @@ def people_view(P, lab):
     return {'counts': {'orig': orig, 'add': add, 'authors': len(people), 'std': len(lab['standards'])},
             'algos': algos, 'more_std': more, 'checked': P['checked_at'],
             # O6: Chinese names and their pinyin from data/nist-signature-people-zh.json, for search only (not shown)
+            # 0.7.8 §6: 'slug', each person's own page (designers/<slug>/); 'also', other spellings readers type (丁金泰)
             'people': [{'n': x['name'], 'v': x.get('name_variants_in_nist_listing', []), 'a': x['affiliations'], 'g': x['algorithms'],
-                        's': [zh_names[x['name']][k] for k in ('zh', 'pinyin')] if x['name'] in zh_names else []} for x in people]}
+                        's': [zh_names[x['name']][k] for k in ('zh', 'pinyin')] + zh_names[x['name']].get('also', []) if x['name'] in zh_names else [],
+                        'slug': slug} for x, slug in zip(people, person_slugs(people))]}
+
+
+def person_slugs(people):
+    """Each designer's page address, designers/<slug>/: the name as NIST lists it without accents, lower case, words joined by
+    hyphens (Léo Ducas -> leo-ducas); a second person with the same name gets -2. Stable while NIST's spelling is."""
+    seen, out = {}, []
+    for x in people:
+        s = re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFKD', x['name'].replace('ß', 'ss')).encode('ascii', 'ignore').decode().lower()).strip('-')
+        if not s:
+            sys.exit(f"nist-signature-people.json: {x['name']!r} has no letter a-z for its page address")
+        seen[s] = seen.get(s, 0) + 1
+        out.append(s if seen[s] == 1 else f'{s}-{seen[s]}')
+    return out
+
+
+def person_algos(p, people, uses):
+    """A designer's NIST signature submissions in the order the page and the card list them: the ones a tracked chain uses
+    first, then as the designers page orders them (standards, then the furthest round reached)."""
+    return sorted((a for a in people['algos'] if a['id'] in p['g']), key=lambda a: not uses.get(a['id']))
+
+
+def designer_card(p, people, uses, stage):
+    """One designer's share card and page data (0.7.8 §6), from NIST's record and this site's data only: the name, the
+    affiliation at submission, each NIST signature submission with the round it reached, and the tracked chains whose
+    schemes are among them (highest stage first), each with its stage."""
+    mine = person_algos(p, people, uses)
+    ids = sorted({u['id'] for a in mine for u in uses.get(a['id'], [])}, key=lambda i: (-stage[i][0], stage[i][1], i))
+    # g: [shown name, round reached, FIPS number, published, how many submitters]; the page shows the same (renderDesigner)
+    return {'n': p['n'], 'a': ' · '.join(p['a']), 'slug': p['slug'],
+            'g': [[a['std']['name'] if a['std'] else a['name'], a['step'], a['std']['fips'] if a['std'] else None,
+                   bool(a['std'] and a['std'].get('published')), len(a['team'])] for a in mine], 'ids': ids}
 
 
 OF_CAT = {'standard': 'standard', 'deadline': 'deadline', 'risk-warning': 'risk'}
@@ -2219,8 +2256,8 @@ def main():
     stage90 = sorted(({'id': v['id'], 'from': h['from'], 'to': h['to'], 'date': h['date'], 'url': h.get('url')} for v in views
                       for h in v['history'] if h.get('from') is not None and lo90 < h['date'] <= release['date']), key=lambda x: (x['date'], x['id']), reverse=True)
     asof = data_as_of(views, checked)
-    # 0.7.5 news moment (requirement §8; 专页 12-10): the stage changes of the last 7 days, each with ready images at deploy
-    # and an entry on /changes/, the chain page and the image maker
+    # the news style (requirement §8; 0.7.8 item 13): the stage changes of the last 30 days and the new progress of the last 7,
+    # each with ready images at deploy and an entry on /changes/, the chain page and the image maker
     flash = S.flash_items(views, release['date'], recent)
     gov = S.gov_rows(load(DEADLINES, None))
     # One example chain per stage for the stage table: the highest-ranked coin at that stage, else the first listed.
@@ -2325,11 +2362,29 @@ def main():
         if people:
             uses = {}  # NIST submission id -> the chains whose algo_chips name that scheme (biggest first, as in the table)
             for v in sorted(views, key=lambda v: (v['rank'] is None, v['rank'] or 0, v['name'])):
-                for k in v['chips']:
-                    aid = CHIP_SUBMISSION.get(k) or next((o['id'] for o in people['more_std'] if k in o['chips']), None)
+                # the scheme chips, and (0.7.8 §6) the schemes the algorithm map names outside them: Raqcoin's Rainbow and UOV
+                # (a variant, as the map marks it, says so: Raqcoin's UOV has its own parameters, not evaluated by NIST)
+                aids = [(CHIP_SUBMISSION.get(k) or next((o['id'] for o in people['more_std'] if k in o['chips']), None), False) for k in v['chips']]
+                aids += [(MAP_SUBMISSION.get(m['scheme']), m['var']) for m in v['nist']]
+                for aid, var in aids:
                     if aid and not any(u['id'] == v['id'] for u in uses.setdefault(aid, [])):
-                        uses[aid].append({'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name']})
+                        uses[aid].append(dict({'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name']}, **({'var': True} if var else {})))
             pages.append((lang, 'designers/', dict(common, page='designers', chains=[], people=people, uses=uses), t['dz_title_t'], '', None))
+            # 0.7.8 §6: one page per designer, at designers/<slug>/, with only what that page shows (the person, the
+            # schemes and the chains using them), and its own link-preview card
+            stage = {v['id']: (v['stage'], v['rank'] if v['rank'] is not None else 999) for v in views}
+            cmap = {v['id']: {'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name'], 'stage': v['stage']} for v in views}
+            mk = next(d for lg, rl, d, *_ in pages if lg == lang and rl == 'make/')
+            slug_of = {x['n']: x['slug'] for x in people['people']}
+            mk['dz'] = []  # /make/'s Designer style: each person's card data and the spellings its picker accepts
+            for pp in people['people']:
+                card = designer_card(pp, people, uses, stage)
+                mk['dz'].append([card['n'], card['a'], card['slug'], card['g'], card['ids'], [v for v in pp['v'] + pp['s'] if v != pp['n']]])
+                mine = [dict(a, team=[m['n'] for m in a['team']]) for a in person_algos(pp, people, uses)]
+                via = {i: [a['std']['name'] if a['std'] else a['name'] for a in mine if any(u['id'] == i for u in uses.get(a['id'], []))] for i in card['ids']}
+                pages.append((lang, f"designers/{pp['slug']}/", dict(common, page='designer', chains=[], card=card, algos=mine,
+                              person={k: pp[k] for k in ('n', 'v', 'a', 'g', 'slug')}, slugs={m: slug_of[m] for a in mine for m in a['team']}, used=[dict(cmap[i], via=via[i]) for i in card['ids']],
+                              checked=people['checked']), t['dzp_title_t'](pp['n']), '', None))
         if tl:
             pages.append((lang, 'official/', dict(common, page='official', chains=[], tl=tl), t['of_title_t'], '', None))
         for a in archs:
@@ -2407,7 +2462,7 @@ def main():
         shutil.copyfile(ROOT / DEADLINES, out / 'data' / 'authority-deadlines.json')
     llms = out / 'llms.txt'
     add = [f'- [{a}]({ORIGIN + base}{rel}): {b}' for ok, a, rel, b in (
-        (people, 'Signature standards', 'designers/', 'NIST\'s post-quantum signature standards with their status and date, the chains here that use each, and a name lookup in NIST\'s public record of signature submissions; data/nist-signature-people.json'),
+        (people, 'Signature standards and designers', 'designers/', 'NIST\'s post-quantum signature standards with their status and date, the chains here that use each, and a name lookup in NIST\'s public record of signature submissions; data/nist-signature-people.json'),
         (tl, 'Government deadlines', 'official/', 'standards, deadlines and risk warnings from government documents to 2035; data/authority-timeline.json')) if ok]
     if add:
         llms.write_text(llms.read_text(encoding='utf-8').replace('\n## Data', '\n'.join(add) + '\n\n## Data', 1), encoding='utf-8')
@@ -2449,8 +2504,14 @@ def main():
     shutil.copyfile(SITE_SRC / 'apple-touch-icon.png', out / 'assets' / 'apple-touch-icon.png')
     # 0.7.5: every page has its own link-preview card, drawn at deploy time by scripts/og_cards.py with the same drawer as
     # /make/ (scripts/site/cards.js): a chain its share card, a filtered view and a pair its own, any other page a card with
-    # its conclusion, key number and hook (share.page_card). The folder name is a fingerprint of everything drawn, so a
-    # changed card has a new address and X and Telegram fetch it again instead of showing an old copy
+    # its conclusion, key number and hook (share.page_card).
+    # 12-10: each card sits at one fixed address for good (og/<lang>/<page>.png). scripts/og_cards.py adds ?v=<hash of the
+    # drawn PNG> to og:image once it has drawn it, so a card's address changes only when its own pixels do (X and Telegram
+    # then fetch it again), and GitHub Pages ignores the query, so every address ever shared keeps answering. Until 12-10 the
+    # folder was a fingerprint of all cards and the code (og/<fp>/...): each deploy moved every card and the old addresses,
+    # already cached by X, Telegram and LinkedIn, answered 404. data/og-published.json lists every card address published;
+    # og_cards.py serves each one (a removed page's address gets its language's home card, a 12-10 og/<fp>/ address the
+    # current card) and scripts/og_published.py checks it.
     ctx = {'views': views, 'asof': asof, 'stage90': stage90, 'att': att, 'issue_title': issue_title,
            'jurisdictions': len((load(DEADLINES, None) or {}).get('jurisdictions', []))}
 
@@ -2459,24 +2520,26 @@ def main():
             return {'kind': 'chain', 'id': d['chains'][0]['id'], 'size': 'og'}
         if d['page'] == 'view' and d.get('view'):
             return dict(d['view'], kind='view', size='og')
+        if d['page'] == 'designer':
+            return dict(d['card'], kind='designer', size='og')
         if d['page'] == 'compare' and d.get('pick'):
             return {'kind': 'compare', 'ids': d['pick'], 'size': 'og', 'addr': (ORIGIN + path_for(lang, rel)).replace('https://', '')}
         return S.page_card(lang, rel, d, ctx) or {'kind': 'page', 'size': 'og', 'path': rel, 'title': TEXT[lang]['brand'], 'hook': TEXT[lang]['check']}
     og_jobs = [{'lang': lang, 'rel': rel, 'job': og_job(lang, rel, d)} for lang, rel, d, *_ in pages]
-    og_fp = hashlib.sha256(json.dumps(og_jobs, ensure_ascii=False, sort_keys=True).encode('utf-8') + asset_src['cards.js'] + asset_src['app.js']
-                           + json.dumps([p[2]['chains'] for p in pages if p[2]['page'] == 'make'], ensure_ascii=False, sort_keys=True).encode('utf-8')).hexdigest()[:10]
     for j in og_jobs:
-        j['file'] = f"og/{og_fp}/{j['lang']}/{S.og_rel(j['rel'])}"
-    # the news moment's ready images (requirement §8): each fresh stage change or milestone, both languages, X and Telegram
+        j['file'] = f"og/{j['lang']}/{S.og_rel(j['rel'])}"
+    # the news style's ready images (requirement §8): each fresh stage change or progress item, both languages, X and Telegram
     # sizes, at a fixed address (flash/<lang>/<chain>-<date>-<size>.png) that /changes/ and the chain page link to
     og_jobs += [{'lang': lang, 'rel': f"flash/{f['slug']}-{z}/", 'job': {'kind': 'flash', 'e': f['slug'], 'size': z},
                  'file': f"flash/{lang}/{f['slug']}-{z}.png"} for f in flash if f['fresh'] for lang in ('en', 'zh') for z in ('x', 'tg')]
     og_files = {j['file'] for j in og_jobs}
+    og_copies = OGP.copies(OGP.load(), {f for f in og_files if not f.startswith('flash/')})
+    og_files |= {dst for dst, _ in og_copies}
     (out / 'og').mkdir(exist_ok=True)
-    (out / 'og' / 'jobs.json').write_text(json.dumps({'fp': og_fp, 'jobs': og_jobs}, ensure_ascii=False), encoding='utf-8')
+    (out / 'og' / 'jobs.json').write_text(json.dumps({'jobs': og_jobs, 'copies': og_copies}, ensure_ascii=False), encoding='utf-8')
 
     def share_image(d, lang, rel):
-        return f"og/{og_fp}/{lang}/{S.og_rel(rel)}"
+        return f"og/{lang}/{S.og_rel(rel)}"
 
     def nm_of(d, lang):
         c = d['chains'][0]
@@ -2498,6 +2561,9 @@ def main():
             desc = lead
         elif d['page'] == 'chain':
             desc = chain_desc(d['chains'][0], nm_of(d, lang), lang, card['rows'][0][2] if card['rows'] else '')
+        # 12-10: X shows at most 200 characters of og:description and cuts the rest mid-word, so a longer intro gives its
+        # whole sentences that fit (fit_text: a long first sentence is cut at a clause, never saying more than the intro)
+        desc = fit_text(desc, OG_DESC_MAX, lang) if desc else ''
         if not desc:
             sys.exit(f'/{path_for(lang, rel)}: no description; mark the intro paragraph under its heading with data-desc in app.js')
         # each structured-data object in its own script element; a description in it is the page's

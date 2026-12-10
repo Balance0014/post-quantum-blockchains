@@ -2,6 +2,26 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.8 — December 10, 2026
+
+**In short**
+- Back undoes one click at a time, on every page. A filter, a sort, "Clear all", "Show all", a chart's link to the table, a type, a chain or a month on /x/, a range or "weeks or months" on /milestones/ and /attention/, a country or kind on /official/, "Show more" on a chain page and a chain added to or removed from a comparison each leave one step in the browser's history; Back returns to the view before and to the place on the page where the click was made. A search is one step however many letters are typed.
+- Links to a section of the same page work with Back on iPhone too: Back returns to where the link was tapped and closes what it opened.
+- The home charts always count every chain; filters and the search box change the table only.
+- Each home chart answers one question in its title, worked out from the data: how many major chains can already use post-quantum signatures on mainnet, since when chains have used them, and which family of algorithms most chains use. Each number appears once: no legend repeating the bars, no list repeating the counts.
+- A stage row or a year bar lists its chains in place; the link to the same chains in the table says so ("See these 6 in the table").
+- The watermark sits beside the plot, clear of every word and number.
+- The signature page is "Signature standards and designers" in the menu; its name lookup is the first thing under the title.
+- The home page says what its numbers count: major chains are the CoinGecko top 200, and the table's 107 are 70 major, 24 native, 9 smaller and 4 not yet on mainnet. The "6" in the answer lists the six chains in place.
+- No control stays silent: a filter that is on shows "×", a greyed option says why when pressed, and an empty search says what to type.
+- On phones: the comparison page's box and its empty state, a chain page's info line and the header are laid out cleanly.
+- Switching language keeps the view: the chains being compared, the image maker's choices, a looked-up designer, a correction's chain, and every filter, range or month in the address go along to the same page in the other language.
+- Quantum attention names the last day in the data ("the 7 days to 8 Dec 2026") instead of "last 7 days", on the page, in the citation and on the share images. The multiple now compares those 7 days with the 52 complete weeks that end before they begin, so the two never overlap; it reads 14.1 times rather than 11.7. The method note says how the counts were gathered: X's full-archive counts up to 27 Nov 2026, X's recent counts from 28 Nov, the same query, reposts left out and replies counted.
+
+**Details**
+- Every address change on the site, and whether it leaves a step: see the 0.7.8 pull request.
+- Browser tests in Chromium, WebKit and Firefox: Back after a filter, a sort, a chart link, every other view control and an in-page link; the number on each filter button equals the rows its press shows; the charts unchanged by a filter or a search; the stage chart's answer and its rows opening in place; the designers page two taps from the home page; the home page's first screen; the controls that used to stay silent; the phone layouts above.
+
 ## 0.7.5 — December 10, 2026
 
 **In short**

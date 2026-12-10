@@ -18,15 +18,18 @@ test.describe('Home', () => {
   test('First screen: the question, the coin search under it, the answer as a lede, Share; two equal cards, and one card for quantum talk on X', async ({ page, lang, phone }) => {
     // the head (12-03): h1 (a question) → the search → the lede with the answer → Share, nothing else
     await expect(page.locator('h1')).toHaveText(lang === 'zh' ? '你的币，今天扛得住量子攻击吗？' : 'Can your coin withstand a quantum attack today?');
-    expect(await page.locator('.hero > *').evaluateAll((es) => es.map((e) => e.matches('h1') ? 'h1' : e.matches('form.check') ? 'form' : e.matches('.hero-lede') ? 'lede' : e.matches('.pg-share') ? 'share' : e.className)))
-      .toEqual(['h1', 'form', 'lede', 'share']);
+    expect(await page.locator('.hero > *').evaluateAll((es) => es.map((e) => e.matches('h1') ? 'h1' : e.matches('form.check') ? 'form' : e.matches('.hero-lede') ? 'lede' : e.matches('.pg-share') ? 'share' : e.matches('.v-six') ? 'six' : e.matches('.v-scope') ? 'scope' : e.className)))
+      .toEqual(['h1', 'form', 'lede', 'six', 'scope', 'share']); // 0.7.8 §五.4: the answer's chains (folded) and one line on what the numbers count
     await expect(page.locator('#check-q')).toBeVisible();
     await expect(page.locator('#check-q')).toHaveAccessibleName(lang === 'zh' ? '查一个币' : 'Check a coin'); // the label is there for screen readers, hidden on screen
     const lede = page.locator('.hero .hero-lede');
     expect((await lede.textContent()).match(/\d+/g), 'the lede gives the three figures').toHaveLength(3);
     await expect(lede.locator('.term:not(.gl)')).toHaveCount(2); // "major chains" and "post-quantum signatures" carry their definitions (the glossary adds its own)
-    await expect(lede.locator('a.v-k')).toHaveCount(1);
-    const k = Number(await lede.locator('a.v-k').textContent());
+    await expect(lede.locator('button.v-k')).toHaveCount(1);
+    const k = Number(await lede.locator('button.v-k').textContent());
+    // 0.7.8 §五.4: the line under the answer says what "major" means and how the table's total splits, from the data
+    await expect(page.locator('.hero .v-scope')).toBeVisible();
+    expect(await page.locator('.hero .v-scope').evaluate((p) => p.getBoundingClientRect().bottom), 'in the first screen').toBeLessThan(page.viewportSize().height);
     // the two cards: same structure, same height; each fact (4 of 73, 23 native) is shown once on the page
     await expect(page.locator('.entries .entry .en-n b')).toHaveCount(2);
     const hs = await page.locator('.entries .entry').evaluateAll((es) => es.map((e) => Math.round(e.getBoundingClientRect().height)));
@@ -36,8 +39,14 @@ test.describe('Home', () => {
     const act = await page.locator('.entries .en-nat .nat-w').evaluateAll((ws) => ws.map((w) => w.dataset.ago));
     expect(act, 'most recently active first').toEqual([...act].sort().reverse());
     for (const w of await page.locator('.entries .en-nat .nat-w').allTextContents()) expect(w).toMatch(/ · /);
-    // the lede's number opens the table on exactly those chains
-    await lede.locator('a.v-k').click();
+    // the lede's number lists those chains in place, in the first screen (0.7.8 §五.4); its link opens the table on exactly them
+    const y0 = await page.evaluate(() => scrollY);
+    await lede.locator('button.v-k').click();
+    await expect(page.locator('#v-six')).toBeVisible();
+    await expect(page.locator('#v-six .sr-cl a')).toHaveCount(k);
+    expect(await page.evaluate(() => scrollY)).toBe(y0);
+    expect(await page.locator('#v-six').evaluate((p) => p.getBoundingClientRect().bottom), 'the names show in the first screen').toBeLessThan(page.viewportSize().height);
+    await page.locator('#v-six a.sr-go').click();
     await expect(page.locator('#tbody tr.row:visible')).toHaveCount(k);
     await page.goto(page.url().split('#')[0]);
     // one card: the 7-day count and its change, linking to the attention page and to the posts on X
@@ -58,7 +67,7 @@ test.describe('Home', () => {
     expect(ev).toEqual([...ev].sort().reverse());
     await expect(page.locator('.lp-strip li .lps-c[href*="/chains/"]')).toHaveCount(3);
     await expect(page.locator('.lp-strip h2 a')).toHaveAttribute('href', /\/changes\/$/);
-    for (const t of await page.locator('.lp-strip .lps-t').all()) expect((await t.getAttribute('title')).startsWith((await t.textContent()).trim())).toBe(true);
+    for (const t of await page.locator('.lp-strip .lps-t').all()) expect((await t.getAttribute('title')).startsWith((await t.textContent()).trim().replace(/\u00a0/g, ' '))).toBe(true); // a no-break space (zhKeep) reads as a space
   });
 
   // 双语审稿 P19 (12-10): the card says "newest first", and its rows were sorted by another date than the one they show
@@ -103,8 +112,8 @@ test.describe('Home', () => {
     expect(Math.abs(t - hb)).toBeLessThan(2);
   });
 
-  test('The stage legend lists only stages that have chains', async ({ page }) => {
-    const items = page.locator('#fig-stages .c');
+  test('The stage chart lists only stages that have chains', async ({ page }) => {
+    const items = page.locator('#fig-stages .sr-n');
     const n = await items.count();
     expect(n).toBeGreaterThan(0);
     for (let i = 0; i < n; i++) expect(Number(await items.nth(i).textContent())).toBeGreaterThan(0);
@@ -284,26 +293,112 @@ test.describe('Home', () => {
     if (await clear.count()) { await clear.click(); expect(hash(page)).not.toContain('cat='); }
   });
 
-  test('Stage bars filter the table, a second press clears it', async ({ page, phone }) => {
+  // 0.7.8 T1: a phone reader, without tapping, reads from the stage chart's title how many major chains can already use
+  // post-quantum signatures on mainnet; one tap on that row lists them in place (the page stays put, the address too)
+  test('Stage chart (T1): the title gives the answer; a row opens its chains in place and closes again', async ({ page, phone, lang }) => {
+    const want = await page.evaluate(() => { const t = window.PQ.chains.filter((c) => c.rank != null && c.category === 'needs_upgrade'); return { k: t.filter((c) => c.stage >= 4).length, n: t.length, ids: t.filter((c) => c.stage === 4).map((c) => c.id) }; });
+    /* the Chinese page keeps a number and its measure word together with a no-break space */
+    const title = (await page.locator('#fig-stages-h').textContent()).replace(/\s+/g, ' ').trim();
+    expect(title).toBe(lang === 'zh' ? `${want.n} 条主流链里，${want.k} 条已能在主网用抗量子签名` : `${want.k} of ${want.n} major chains can already use post-quantum signatures on mainnet`);
     await unfold(page, phone, '#fig-stages');
-    const bar = page.locator('.stack button[data-stage="1"]');
-    await bar.click();
-    expect(hash(page)).toContain('stage=1');
-    await expect(bar).toHaveAttribute('aria-pressed', 'true');
-    await bar.click();
-    expect(hash(page)).not.toContain('stage=1');
+    // each stage once: a badge, a bar and its count; no legend and no second list repeating them
+    await expect(page.locator('#fig-stages .legend6, #fig-stages .who, #fig-stages .stack')).toHaveCount(0);
+    const counts = await page.locator('#fig-stages .sr-n').allTextContents();
+    expect(counts.map(Number).reduce((a, b) => a + b, 0)).toBe(want.n);
+    const row = page.locator('#fig-stages .srow.s4 .sr-b');
+    await expect(row).toHaveAttribute('aria-expanded', 'false');
+    // every section drawn (the site's own pq-cv switch): Firefox otherwise gives the lazily drawn sections above their real
+    // height a moment after a jump down the page, which is not what this test is about
+    await page.evaluate(() => document.documentElement.classList.add('pq-cv'));
+    await row.scrollIntoViewIfNeeded();
+    // where the row sits on the screen (what the reader sees); scrollY alone also moves when the browser keeps the view
+    // steady while something above finishes loading
+    const at = () => row.evaluate((b) => b.getBoundingClientRect().top), url = page.url();
+    // after a jump down the page, Firefox draws the lazily drawn sections above at their real height first; wait until the
+    // row has settled, so what is measured is the tap alone
+    await expect.poll(async () => { const a = await at(); await page.waitForTimeout(150); return Math.abs((await at()) - a); }).toBeLessThan(1);
+    const y = await at();
+    await row.click();
+    await expect(row).toHaveAttribute('aria-expanded', 'true');
+    const panel = page.locator('#sr-p4');
+    await expect(panel).toBeVisible();
+    await expect(panel.locator('.sr-cl a')).toHaveCount(want.ids.length);
+    expect(Math.abs((await at()) - y), 'the row stays where it was tapped').toBeLessThan(2);
+    expect(page.url(), 'opening a row is not a step in history').toBe(url);
+    await expect(panel.locator('a.sr-go')).toHaveAttribute('href', '#chains?scope=top&stage=4');
+    await row.click();
+    await expect(panel).toBeHidden();
   });
 
-  test('Stage legend buttons filter the table', async ({ page, phone }) => {
-    const n = await page.locator('.legend6 button[data-stage]').count();
-    for (let i = 0; i < n; i++) {
-      await unfold(page, phone, '#fig-stages');
-      const b = page.locator('.legend6 button[data-stage]').nth(i);
-      if (await b.isDisabled()) continue; // a stage no chain has reached yet: nothing to filter
-      const st = await b.getAttribute('data-stage');
-      await b.click();
-      expect(hash(page)).toContain(`stage=${st}`);
-    }
+  // 0.7.8 T2: from another page to the home page, then a filter, a sort and a chart's link to the table: each Back undoes
+  // exactly one of them and returns to the place it was made; once all are undone, Back leaves for the page before
+  test('Back (T2): filter, sort and a chart link each undo one at a time, back to where they were made; then Back leaves', async ({ page, phone, u }) => {
+    await page.goto(u('method/'));
+    await page.goto(u(''));
+    await expect(page.locator('#tbody tr.row').first()).toBeVisible();
+    const pos = () => page.evaluate(() => Math.round(scrollY));
+    // 1. a filter (PoW)
+    await page.locator('#chains').scrollIntoViewIfNeeded();
+    await openFilters(page, phone);
+    await page.locator('#fsheet .fbtn[data-k="cons"][data-v="PoW"]').click();
+    await closeFilters(page, phone);
+    await expect.poll(() => hash(page)).toContain('cons=PoW');
+    const h1 = hash(page);
+    // 2. a sort, from the sort menu (phones show cards, without the table's head)
+    await page.locator('#sortdd .dd-btn').click();
+    await page.locator('#sortdd [role=option][aria-selected="false"]').first().click();
+    await expect.poll(() => hash(page)).toContain('sort=');
+    const h2 = hash(page);
+    // 3. the stage chart's link to the table, from the chart
+    await unfold(page, phone, '#fig-stages');
+    const row = page.locator('#fig-stages .srow.s4 .sr-b');
+    await row.scrollIntoViewIfNeeded();
+    await row.click();
+    const go = page.locator('#sr-p4 a.sr-go');
+    await go.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(400); /* the place where the link is tapped */
+    const yChart = await pos();
+    await go.click();
+    await expect.poll(() => hash(page)).toBe('#chains?scope=top&stage=4');
+    // Back: the sort and the filter again, at the chart
+    await page.goBack();
+    await expect.poll(() => hash(page)).toBe(h2);
+    await expect.poll(async () => Math.abs((await pos()) - yChart), { message: 'Back returns to the chart' }).toBeLessThan(120);
+    await expect(page.locator('#fsheet .fbtn[data-k="cons"][data-v="PoW"]')).toHaveAttribute('aria-pressed', 'true');
+    // Back: the sort undone, the filter kept
+    await page.goBack();
+    await expect.poll(() => hash(page)).toBe(h1);
+    await expect(page.locator('#fsheet .fbtn[data-k="cons"][data-v="PoW"]')).toHaveAttribute('aria-pressed', 'true');
+    // Back: the filter undone, still on the home page
+    await page.goBack();
+    await expect.poll(() => hash(page)).not.toContain('cons=');
+    await expect(page.locator('#fsheet .fbtn[data-k="cons"][data-v="PoW"]')).toHaveAttribute('aria-pressed', 'false');
+    expect(new URL(page.url()).pathname).not.toMatch(/\/method\/$/);
+    // Back: the method page
+    await page.goBack();
+    await expect.poll(() => new URL(page.url()).pathname).toMatch(/\/method\/$/);
+  });
+
+  // 0.7.8 T6: on a phone, from the home page, the designers page is two taps away (the menu, then its entry) and its name
+  // lookup is in the first screen; a name shows its results in place
+  test('Designers (T6): two taps from the home page; the name lookup is in the first screen and answers in place', async ({ page, phone, lang }) => {
+    test.skip(!phone, 'the phone path');
+    const menu = page.locator('details.menu');
+    await menu.locator('summary').click();
+    const entry = menu.locator('#mnav a[href$="designers/"]');
+    await expect(entry).toHaveText(lang === 'zh' ? '签名算法和设计者' : 'Signature standards and designers');
+    await entry.click();
+    await expect(page).toHaveURL(/\/designers\/$/);
+    await expect(page.locator('h1')).toContainText(lang === 'zh' ? '设计者' : 'designers');
+    const box = await page.locator('#dzq-i').boundingBox();
+    expect(box.y + box.height, 'the lookup is in the first screen').toBeLessThanOrEqual(page.viewportSize().height);
+    const url = page.url();
+    await page.locator('#dzq-i').fill('Bernstein');
+    await page.locator('#dzq-i').press('Enter');
+    await expect(page.locator('#dz-res')).toContainText('Bernstein');
+    await expect(page.locator('#dz-res')).toBeInViewport();
+    expect(new URL(page.url()).pathname, 'the results show in place, on the same page').toBe(new URL(url).pathname);
+    expect(new URL(page.url()).searchParams.get('q'), 'the name looked up is in the address (0.7.8 第 11 条)').toBe('Bernstein');
   });
 
   test('Question cards: each list folds open and closed, in place', async ({ page, phone }) => {
@@ -887,7 +982,7 @@ test.describe('Consensus in the table', () => {
       await page.goto(u(''));
       const sub = page.locator('tr.row[data-id="bitcoin"] .sub');
       await expect(sub).toBeVisible();
-      await expect(sub).toContainText(/BTC · PoW · /);
+      await expect(sub).toContainText(/BTC\s·\sPoW\s·\s/);
       await expect(sub.locator('.term', { hasText: 'PoW' })).toHaveAttribute('data-def', /.+/);
       // the consensus options are in the first filter rows, not under "More filters" (a row of options since 12-03)
       const sel = page.locator('.filters .fbtn[data-k="cons"][data-v="PoW"]');
@@ -902,4 +997,237 @@ test.describe('Consensus in the table', () => {
       }
     });
   }
+});
+
+// 0.7.8 T2 on /x/ (专页 12-10: one rule site-wide): a type, a chain and a month picked each go into the address and leave
+// one step; Back undoes them one at a time, then leaves for the page before
+test('Back on /x/ (T2): type, chain and month picks undo one at a time; then Back leaves', async ({ page, u }) => {
+  await page.goto(u('method/'));
+  await page.goto(u('x/'));
+  const h = () => decodeURIComponent(new URL(page.url()).hash);
+  /* the picks are dispatched as clicks on the filter bar (on a phone it sits in a sheet) */
+  const pick = (sel) => page.locator(sel).first().dispatchEvent('click');
+  await expect(page.locator('[data-xt]').first()).toBeAttached();
+  await pick('[data-xt]:not([data-xt=""])');
+  await expect.poll(h).toMatch(/^#x\?t=/);
+  const h1 = h();
+  await pick('[data-xc]:not([data-xc=""])');
+  await expect.poll(h).toContain('c=');
+  const h2 = h();
+  await pick('[data-xm]:not([data-xm=""]):not([disabled])');
+  await expect.poll(h).toContain('m=');
+  await page.goBack();
+  await expect.poll(h).toBe(h2);
+  await expect(page.locator('[data-xm][aria-pressed="true"]:not([data-xm=""])')).toHaveCount(0);
+  await page.goBack();
+  await expect.poll(h).toBe(h1);
+  await expect(page.locator('[data-xc][aria-pressed="true"]:not([data-xc=""])')).toHaveCount(0);
+  await page.goBack();
+  await expect.poll(h).toBe('');
+  await expect(page.locator('[data-xt][aria-pressed="true"]:not([data-xt=""])')).toHaveCount(0);
+  await page.goBack();
+  await expect.poll(() => new URL(page.url()).pathname).toMatch(/\/method\/$/);
+});
+
+// 0.7.8 §五.5 (专页 12-10): the number on a filter button is the number of rows its press shows, from any starting view
+for (const start of ['', '#chains?scope=top', '#chains?cat=needs_upgrade&scope=top&view=use', '#chains?q=coin']) {
+  test(`Filter counts (§5.5): every button's number is the rows it shows, starting from "${start || 'all'}"`, async ({ page, u }) => {
+    await page.goto(u('') + start);
+    const shown = async () => +(await page.locator('#count').textContent()).match(/\d+/)[0];
+    const btns = await page.locator('.fbtn[data-k="stage"], .fbtn[data-k="cat"], .fbtn[data-k="fam"]').evaluateAll((bs) =>
+      bs.filter((b) => b.getAttribute('aria-pressed') !== 'true' && b.getAttribute('aria-disabled') !== 'true').map((b) => ({ k: b.dataset.k, v: b.dataset.v, n: +b.querySelector('.n').textContent })));
+    expect(btns.length).toBeGreaterThan(5);
+    for (const b of btns) {
+      /* the press goes through the page's own handler, so the phone's sheet need not be open */
+      await page.locator(`.fbtn[data-k="${b.k}"][data-v="${b.v}"]`).first().dispatchEvent('click');
+      await expect.poll(shown, `${b.k}=${b.v || 'any'}`).toBe(b.n);
+      await page.goBack();
+    }
+  });
+}
+
+// 0.7.8 §五.2: the big "6" in the home answer filters the table; Back shows every chain again, as the address says
+test('Home "6" then Back (§5.2): the table matches the address again', async ({ page, u }) => {
+  await page.goto(u(''));
+  const all = +(await page.locator('#count').textContent()).match(/\d+/)[0];
+  await page.locator('.hero-lede button.v-k').first().click();
+  await page.locator('#v-six a.sr-go').click();
+  await expect.poll(() => new URL(page.url()).hash).toContain('view=use');
+  await expect.poll(async () => +(await page.locator('#count').textContent()).match(/\d+/)[0]).toBeLessThan(all);
+  await page.goBack();
+  await expect.poll(() => new URL(page.url()).hash).toBe('');
+  await expect.poll(async () => +(await page.locator('#count').textContent()).match(/\d+/)[0]).toBe(all);
+  await expect(page.locator('.fbtn[aria-pressed="true"]:not([data-v=""])')).toHaveCount(0);
+});
+
+// 0.7.8 §五.3 (专页 12-10): a link to a #section of the same page is one step; Back returns to where it was tapped (WebKit
+// used to stay at the section) and closes what the link opened (the rule's fold, the Share menu's embed section)
+test('In-page links then Back (§5.3): back to the place, and what they opened closes', async ({ page, u }) => {
+  const y = () => page.evaluate(() => scrollY);
+  // the about page's contents: a section further down
+  await page.goto(u('about/'));
+  const toc = page.locator('a[href="#review"]').first();
+  await toc.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(400);
+  const y0 = await y();
+  await toc.click();
+  await expect.poll(() => new URL(page.url()).hash).toBe('#review');
+  await expect.poll(y).not.toBe(y0);
+  await page.goBack();
+  await expect.poll(() => new URL(page.url()).hash).toBe('');
+  await expect.poll(async () => Math.abs((await y()) - y0), 'Back returns to where the link was tapped').toBeLessThan(80);
+  // the method page's "see rule 3" opens the rules' fold; Back closes it
+  await page.goto(u('method/'));
+  const r3 = page.locator('a[href="#rule-3"]').first();
+  await r3.scrollIntoViewIfNeeded();
+  const open0 = await page.locator('#rule-3').evaluate((li) => !!li.closest('details') && li.closest('details').open);
+  await r3.click();
+  await expect.poll(() => new URL(page.url()).hash).toBe('#rule-3');
+  await expect(page.locator('#rule-3')).toBeVisible();
+  await page.goBack();
+  await expect.poll(() => page.locator('#rule-3').evaluate((li) => !!li.closest('details') && li.closest('details').open)).toBe(open0);
+  // a chain page's "badge code" opens the Share menu's embed section; Back closes it
+  await page.goto(u('chains/bitcoin/'));
+  const tm = page.locator('a.tm-code').first();
+  await tm.scrollIntoViewIfNeeded();
+  await tm.click();
+  await expect.poll(() => page.locator('#d-embed').evaluate((d) => d.open)).toBe(true);
+  await page.goBack();
+  await expect.poll(() => new URL(page.url()).hash).toBe('');
+  await expect.poll(() => page.locator('#d-embed').evaluate((d) => d.open)).toBe(false);
+});
+
+// 0.7.8 §五.1 (专页 12-10): every control that changes what a page shows is one step; Back undoes it and the control is as
+// it was. One row per kind the site-wide check found leaving no step
+const STEPS = [
+  { path: 'milestones/', name: 'range', sel: '#app [data-rng]:not([aria-pressed="true"])', on: (b) => b.getAttribute('aria-pressed') === 'true' },
+  { path: 'milestones/', name: 'show all', sel: '#app [data-run]', on: (b) => b.getAttribute('aria-expanded') === 'true' },
+  { path: 'attention/', name: 'range', sel: '.att-ctl [data-range]:not([aria-pressed="true"])', on: (b) => b.getAttribute('aria-pressed') === 'true' },
+  { path: 'attention/', name: 'weeks or months', sel: '.att-ctl [data-gran]:not([aria-pressed="true"])', on: (b) => b.getAttribute('aria-pressed') === 'true' },
+  { path: 'official/', name: 'country', sel: '.ld-filter [data-ldg]:not([aria-pressed="true"])', on: (b) => b.getAttribute('aria-pressed') === 'true' },
+  { path: 'official/', name: 'kind', sel: '.of-filter [data-ofc]:not([aria-pressed="true"])', on: (b) => b.getAttribute('aria-pressed') === 'true' },
+  { path: 'chains/bitcoin/', name: 'show more', sel: '#app [data-fold]', on: (b) => b.getAttribute('aria-expanded') === 'true' },
+  { path: '', name: 'show all chains', sel: '#showall button', on: (b) => b.getAttribute('aria-expanded') === 'true' },
+  { path: 'x/', name: 'show more posts', sel: '#xmore', on: (b) => b.hidden },
+];
+for (const s of STEPS) {
+  test(`One step each (§5.1): /${s.path} ${s.name}, then Back`, async ({ page, u }) => {
+    await page.goto(u(s.path));
+    const first = page.locator(s.sel).first();
+    test.skip(!(await first.count()), `no ${s.name} control here`);
+    /* this very control (its selector picks an unpressed one, which another becomes once it is pressed) */
+    await first.evaluate((el) => el.setAttribute('data-t51', ''));
+    const b = page.locator('[data-t51]');
+    /* a reader opens the fold it sits in first (phones fold sections; the official page folds its lists) */
+    await b.evaluate((el) => { for (let d = el.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+      const m = el.closest('.mf'); if (m && !m.classList.contains('open')) m.querySelector('.mf-b').click(); });
+    /* the official page's country buttons belong to its phone list (wide screens show the grid) */
+    test.skip(!(await b.isVisible()), `the ${s.name} control is not shown at this width`);
+    await b.scrollIntoViewIfNeeded();
+    const h0 = new URL(page.url()).hash;
+    const before = await b.evaluate(s.on);
+    await b.click();
+    await expect.poll(() => new URL(page.url()).hash, 'the choice is in the address').not.toBe(h0);
+    await expect.poll(() => b.evaluate(s.on)).toBe(!before);
+    await page.goBack();
+    await expect.poll(() => new URL(page.url()).hash).toBe(h0);
+    await expect.poll(() => b.evaluate(s.on), 'Back puts the control back').toBe(before);
+    expect(new URL(page.url()).pathname).toMatch(new RegExp(s.path.replace(/\//g, '\\/') + '$'));
+  });
+}
+
+// 0.7.8 §五.6 (专页 12-10): nothing a reader presses stays silent
+test('No silent controls (§5.6): a filter that is on shows ×, a greyed option says why, an empty search says what to type, hints sit above', async ({ page, u, phone }) => {
+  await page.goto(u('') + '#chains?stage=4');
+  // a filter that is on shows it can be taken off
+  const on = page.locator('.fbtn[data-k="stage"][data-v="4"]');
+  await expect(on).toHaveAttribute('aria-pressed', 'true');
+  expect(await on.evaluate((b) => getComputedStyle(b, '::after').content)).toContain('×');
+  // a greyed option (no chain left with the filters on) says why when pressed
+  await openFilters(page, phone);
+  const off = page.locator('.fbtn[data-k="cat"][aria-disabled="true"]').first(); /* at stage 4: no post-quantum native chain */
+  await expect(off).toHaveCount(1);
+  await off.scrollIntoViewIfNeeded();
+  await off.click({ force: true }); /* aria-disabled only greys it: a reader can still press it, and should learn why */
+  await expect(page.locator('#pop')).toBeVisible();
+  expect((await page.locator('#pop').textContent()).trim().length).toBeGreaterThan(5);
+  // the coin check pressed with nothing typed
+  await page.goto(u(''));
+  if (phone) await page.locator('#check .check-go').click(); /* phones have the arrow; wide screens press Enter */
+  else { await page.locator('#check-q').focus(); await page.keyboard.press('Enter'); }
+  await expect(page.locator('#check-x')).toBeVisible();
+  expect((await page.locator('#check-x').textContent()).trim().length).toBeGreaterThan(5);
+  // each chart's "tap" hint sits above what it explains
+  for (const id of ['fig-stages', 'fig-since', 'fig-algo']) {
+    const f = page.locator('#' + id);
+    if (!(await f.count()) || !(await f.locator('.fig-hint').count())) continue;
+    /* phones fold some charts: open the fold first, as a reader would */
+    await f.evaluate((x) => { const m = x.closest('.mf:not(.open)') || x.querySelector('.mf:not(.open)'); if (m) m.querySelector('.mf-b').click(); });
+    const [h, b] = await f.evaluate((x) => [x.querySelector('.fig-hint').getBoundingClientRect().top, x.querySelector('.fig-b > :not(.fig-top)').getBoundingClientRect().top]);
+    expect(h, `${id}: the hint is above the chart`).toBeLessThan(b);
+  }
+  // the designer lookup pressed with nothing typed
+  await page.goto(u('designers/'));
+  await page.locator('#dzq button[type="submit"], #dzq button').first().click();
+  await expect(page.locator('#dz-res')).toContainText(/Bernstein/);
+});
+
+// 0.7.8 §五.7 (专页 12-10): phone layout
+test('Phone layout (§5.7): compare with nothing picked, a chain page\'s info line, a header nothing shows through', async ({ page, u }) => {
+  // the compare page with nothing picked: the magnifier sits in the box, and two ready comparisons are offered
+  await page.goto(u('compare/'));
+  const [ib, sb] = await page.locator('.cmp-pick .search').evaluate((l) => [l.querySelector('input').getBoundingClientRect(), l.querySelector('svg').getBoundingClientRect()].map((r) => ({ t: r.top, b: r.bottom })));
+  expect(sb.t, 'the icon is inside the box').toBeGreaterThanOrEqual(ib.t);
+  expect(sb.b, 'the icon is inside the box').toBeLessThanOrEqual(ib.b);
+  await expect(page.locator('.cmp-ex a')).toHaveCount(2);
+  // a chain page's info line: no "·" ends a line on its own
+  await page.goto(u('chains/bitcoin/'));
+  const dangling = await page.locator('.dhead .meta').evaluate((m) => {
+    const kids = [...m.children].filter((k) => k.getClientRects().length);
+    return kids.filter((k, i) => k.getAttribute('aria-hidden') === 'true' && (!kids[i + 1] || kids[i + 1].getBoundingClientRect().top > k.getBoundingClientRect().top + 4)).length;
+  });
+  expect(dangling).toBe(0);
+  // the header: see-through only where the browser blurs what is under it
+  const solid = await page.locator('header.top, .top').first().evaluate((h) => {
+    const blur = CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)');
+    const m = getComputedStyle(h).backgroundColor.match(/[\d.]+/g) || [];
+    return blur || (m.length < 4 || +m[3] === 1);
+  });
+  expect(solid).toBe(true);
+});
+
+// 0.7.8 第 11 条 (专页 12-10): switching language keeps the view: the address's query and # part go to the same page in the
+// other language, and the page shows the same choices there. Both directions (each project starts in its own language)
+const KEEP = [
+  { p: 'compare/?c=bitcoin,qrl', shown: (page) => expect(page.locator('.cmp-on .chip-x')).toHaveCount(2) },
+  { p: 'make/?k=chain&c=raqcoin', shown: async (page) => expect(new URL(page.url()).searchParams.get('c')).toBe('raqcoin') },
+  { p: 'designers/?q=ding', shown: async (page) => { await expect(page.locator('#dzq-i')).toHaveValue('ding'); await expect(page.locator('#dz-res')).not.toBeEmpty(); } },
+  { p: 'fix/?c=raqcoin', shown: async (page) => expect(new URL(page.url()).searchParams.get('c')).toBe('raqcoin') },
+  { p: 'x/#x?t=release', shown: (page) => expect(page.locator('[data-xt="release"][aria-pressed="true"]').first()).toBeAttached() },
+  { p: 'attention/#v?range=5y', shown: (page) => expect(page.locator('.att-ctl [data-range="5y"]')).toHaveAttribute('aria-pressed', 'true') },
+  { p: 'milestones/#v?rng=m3', shown: (page) => expect(page.locator('#app [data-rng="m3"]')).toHaveAttribute('aria-pressed', 'true') },
+  { p: '#chains?stage=4', shown: (page) => expect(page.locator('.fbtn[data-k="stage"][data-v="4"]').first()).toHaveAttribute('aria-pressed', 'true') },
+];
+for (const k of KEEP) {
+  test(`Language switch keeps the view (第 11 条): ${k.p}`, async ({ page, u }) => {
+    await page.goto(u(k.p));
+    await k.shown(page);
+    const before = new URL(page.url());
+    await page.locator('#lang').click();
+    await expect.poll(() => new URL(page.url()).pathname, 'the other language').not.toBe(before.pathname);
+    const after = new URL(page.url());
+    expect(after.search, 'the query goes along').toBe(before.search);
+    expect(decodeURIComponent(after.hash), 'the # part goes along').toBe(decodeURIComponent(before.hash));
+    await k.shown(page);
+  });
+}
+
+// 0.7.8 第 12 条 (专页 12-10): the attention page names the last day in the data, not "last 7 days" or the day it was read
+test('Attention dates follow the data (第 12 条)', async ({ page, u }) => {
+  await page.goto(u('attention/'));
+  const h1 = await page.locator('h1').innerText();
+  expect(h1).not.toMatch(/last 7 days|最近 7 天|近 7 天/);
+  expect(h1).toMatch(/7 days to|截至/);
+  const text = await page.locator('main').innerText();
+  expect(text).not.toMatch(/accessed|取用于|every day|每天并入/);
 });

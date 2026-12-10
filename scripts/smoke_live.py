@@ -9,8 +9,9 @@ BASE_URL defaults to the published site (https://balance0014.github.io/post-quan
   - the home page carries the data version that data/chains.json states (they come from one build);
   - data/network.json was checked in the last 36 hours (0.7.4: the daily patrol publishes it by itself; older means it stopped);
   - with --version, that version is the one being served (use it after a roll back or a deploy);
-  - every page in sitemap.xml names an og:image that answers 200 with an image type (12-03: the link preview a post shows;
-    a data version's share cards must be published with it). --no-og skips this part.
+  - every page in sitemap.xml, fetched as Twitterbot, names an og:image and a twitter:image that answer 200 with an image
+    type (12-03: the link preview a post shows), and every card address ever published (data/og-published.json) still
+    answers as an image (12-10). --no-og skips this part.
 Exit 0 when everything passes, 1 otherwise. Needs only the standard library; asks for no x.com address.
 """
 import argparse
@@ -23,11 +24,13 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 
+import og_published as OGP
+
 DEFAULT = 'https://balance0014.github.io/post-quantum-blockchains/'
 
 
-def get(url):
-    req = urllib.request.Request(url, headers={'User-Agent': 'pq-blockchains-smoke/1.0'})
+def get(url, ua='pq-blockchains-smoke/1.0'):
+    req = urllib.request.Request(url, headers={'User-Agent': ua})
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             return r.status, r.read().decode('utf-8', 'replace')
@@ -37,9 +40,9 @@ def get(url):
         return 0, str(e)
 
 
-def head(url):
+def head(url, ua='pq-blockchains-smoke/1.0'):
     """The status and content type of an address (GET, as some hosts refuse HEAD), without reading the body."""
-    req = urllib.request.Request(url, headers={'User-Agent': 'pq-blockchains-smoke/1.0'})
+    req = urllib.request.Request(url, headers={'User-Agent': ua})
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             return r.status, r.headers.get('Content-Type', '')
@@ -49,29 +52,39 @@ def head(url):
         return 0, str(e)
 
 
+TWITTERBOT = 'Twitterbot/1.0'  # fetched the way X fetches a link preview
+
+
 def og_image_problems(base):
-    """Every sitemap page's og:image answers 200 and is an image."""
-    code, xml = get(base + 'sitemap.xml')
+    """Every sitemap page, fetched as Twitterbot, names an og:image and a twitter:image that answer 200 as images; and
+    every card address the site has ever published (data/og-published.json) still answers (12-10: until then each deploy
+    moved every card and the addresses X had cached answered 404)."""
+    code, xml = get(base + 'sitemap.xml', TWITTERBOT)
     if code != 200:
         return [f'sitemap.xml answered {code}']
     locs = [html.unescape(u) for u in re.findall(r'<loc>([^<]+)</loc>', xml)]
 
     def one(loc):
-        c, body = get(loc)
+        c, body = get(loc, TWITTERBOT)
         if c != 200:
-            return f'{loc} answered {c}'
-        m = re.search(r'<meta property="og:image" content="([^"]+)"', body)
-        if not m:
-            return f'{loc} names no og:image'
-        img = html.unescape(m.group(1))
-        c, ctype = head(img)
-        if c != 200 or not ctype.startswith('image/'):
-            return f'{loc}: og:image {img} answered {c} {ctype}'.rstrip()
-        return None
+            return [f'{loc} answered {c}']
+        out = []
+        for prop in ('property="og:image"', 'name="twitter:image"'):
+            m = re.search(r'<meta ' + prop + r' content="([^"]+)"', body)
+            if not m:
+                out.append(f'{loc} names no {prop.split(chr(34))[1]}')
+                continue
+            img = html.unescape(m.group(1))
+            c, ctype = head(img, TWITTERBOT)
+            if c != 200 or not ctype.startswith('image/'):
+                out.append(f'{loc}: {prop.split(chr(34))[1]} {img} answered {c} {ctype}'.rstrip())
+        return out
     with concurrent.futures.ThreadPoolExecutor(8) as ex:
-        bad = [x for x in ex.map(one, locs) if x]
-    print(f"{'ok  ' if not bad else 'FAIL'} og:image of {len(locs)} sitemap pages: {len(locs) - len(bad)} answer as images")
-    return bad
+        bad = [x for xs in ex.map(one, locs) for x in xs]
+    print(f"{'ok  ' if not bad else 'FAIL'} og:image and twitter:image of {len(locs)} sitemap pages (as Twitterbot): {len(bad)} problem(s)")
+    need, gone = OGP.live(base)
+    print(f"{'ok  ' if not gone else 'FAIL'} {len(need) - len(gone)} of {len(need)} card addresses ever published answer as images")
+    return bad + [f'published card address stopped answering: {g}' for g in gone]
 
 
 NET_MAX_HOURS = 36  # the same limit the pages use before they stop showing a network status

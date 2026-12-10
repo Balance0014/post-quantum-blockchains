@@ -107,5 +107,29 @@ class Merge(unittest.TestCase):
         self.assertEqual(AT.fix_zh('共 1,500 条, 见(附录): 12:30;'), '共 1,500 条， 见（附录）： 12:30；')
 
 
+
+class Last7Base(unittest.TestCase):
+    """0.7.8 第 12 条 (专页 12-10): the multiple's base is the 52 complete weeks before the 7 days begin, never a week that
+    shares a day with them; on the repo's own data and on a run of days that ends mid-week."""
+
+    def check(self, days):
+        weeks = AT.weekly(days, AT.load_flags())
+        l = AT.last7(days, weeks)
+        self.assertLess(l['base_to'], l['from'], 'the base ends before the 7 days begin')
+        base = [w for w in weeks if AT.normal(w) and l['base_from'] <= w['week'] and AT.week_end(w['week']) <= l['base_to']]
+        self.assertEqual(len(base), 52)
+        self.assertEqual(l['avg52'], round(sum(w['all'] for w in base) / 52))
+        return l
+
+    def test_repo_data(self):
+        days = AT.load_daily()['days']
+        l = self.check(days)
+        self.assertEqual(l['to'], days[-1]['date'], 'the 7 days end on the last day in the data')
+
+    def test_mid_week(self):
+        days = AT.load_daily()['days']
+        for cut in range(1, 8):
+            self.check(days[:-cut])
+
 if __name__ == '__main__':
     unittest.main()

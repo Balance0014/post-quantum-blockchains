@@ -68,10 +68,10 @@ TEXT_ATTRS = ('data-def', 'data-title', 'data-tip', 'aria-label', 'placeholder',
 META_TEXT = {'description', 'og:title', 'og:description', 'og:image:alt', 'twitter:title', 'twitter:description', 'twitter:image:alt'}
 # what a shared link shows: the card image and locale must be the page's language too (an English post once showed the
 # English card under a Chinese title, because both languages used one image and nothing checked it)
-# 0.7.5: each page's own card is drawn at deploy time in a folder per language (og/<fingerprint>/<lang>/<page>.png);
+# 0.7.5: each page's own card is drawn at deploy time in a folder per language (12-10: og/<lang>/<page>.png?v=<hash>);
 # the site card and the archived chain cards keep their -zh suffix
-SHARE_IMAGE = {'en': re.compile(r'^(?!.*/og/[0-9a-f]{10}/zh/).*(?:/og\.png|/[^/]+(?<!-zh)\.png)$'),
-               'zh': re.compile(r'/og/[0-9a-f]{10}/zh/.+\.png$|-zh\.png$')}
+SHARE_IMAGE = {'en': re.compile(r'^(?!.*/og/zh/).*(?:/og\.png|/[^/]+(?<!-zh)\.png)(?:\?v=[0-9a-f]{10})?$'),
+               'zh': re.compile(r'/og/zh/.+\.png(?:\?v=[0-9a-f]{10})?$|-zh\.png$')}
 SHARE_LOCALE = {'en': 'en_US', 'zh': 'zh_CN'}
 # Chinese punctuation is full width and carries its own space: a half-width space after it shows as a gap.
 ZH_PUNCT = '。，：；！？、'
@@ -162,8 +162,13 @@ def data_names():
     # signature schemes submitted to NIST, by name
     p = ROOT / 'data/nist-signature-people.json'
     if p.exists():
-        for a in json.loads(p.read_text(encoding='utf-8'))['algorithms']:
+        doc = json.loads(p.read_text(encoding='utf-8'))
+        for a in doc['algorithms']:
             names.update(LATIN.findall(a['name']))
+        # and the people on them, as NIST spells them (0.7.8: a designer's own page names them in its Chinese title and summary)
+        for x in doc['people']:
+            for n in [x['name'], *x.get('name_variants_in_nist_listing', [])]:
+                names.update(LATIN.findall(n))
 
     def walk(o, key=''):
         if isinstance(o, dict):
@@ -383,7 +388,8 @@ def check(site):
         rel = p.relative_to(site).as_posix()
         zh = rel.startswith('zh/')
         r = Reader('zh' if zh else 'en')
-        page = p.read_text(encoding='utf-8')
+        # a <wbr> (a place a long web address may break, 0.7.8) is no character: the text reads on across it, as on screen
+        page = re.sub(r'<wbr\s*/?>', '', p.read_text(encoding='utf-8'))
         r.feed(page)
         errors += glued_dates(rel, page)
         errors += review_locks(rel, zh, page)

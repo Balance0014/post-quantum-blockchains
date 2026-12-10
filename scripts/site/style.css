@@ -84,7 +84,7 @@ kbd{font:500 11px/1 var(--f-mono);border:1px solid var(--line-2);border-bottom-w
 .s3{--sc:var(--s3);--si:var(--s3-ink)}.s4{--sc:var(--s4);--si:var(--s4-ink)}.s5{--sc:var(--s5);--si:var(--s5-ink)}
 .s0{--se:var(--s0-edge)}.s1{--se:var(--s1-edge)}.s2{--se:var(--s2-edge)}.s3,.s4,.s5{--se:transparent}
 /* every shape filled with a stage colour: stages 0 to 2 are pale, so their edge carries the contrast (outline, so existing shadows stay) */
-:is(.badge,.bar6 i.on,.stack button,.legend6 .k i,.cum .pt,.keys i,.dots a,.mc i,.mini i,.gtop a i,.keybar .ks i,.rc,.scale6 .lv.on .blk,.legend i,.sw,.gtop .gs,.ql .gs,.am b,.rb,.check-l .gs,.gs){outline:1px solid var(--se,transparent);outline-offset:-1px}
+:is(.badge,.bar6 i.on,.cum .pt,.keys i,.dots a,.mc i,.mini i,.gtop a i,.keybar .ks i,.rc,.scale6 .lv.on .blk,.legend i,.sw,.gtop .gs,.ql .gs,.am b,.rb,.check-l .gs,.gs){outline:1px solid var(--se,transparent);outline-offset:-1px}
 
 /* ---------- 2. components ---------- */
 /* button: default, primary, quiet, icon */
@@ -130,6 +130,8 @@ kbd{font:500 11px/1 var(--f-mono);border:1px solid var(--line-2);border-bottom-w
 .fbtn .n,.am-f b{font:500 11px/1.5 var(--f-mono);color:var(--ink-3);background:var(--sunk);border-radius:var(--r-full);padding:0 6px;min-width:20px;text-align:center}
 .fbtn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
 .fbtn[aria-pressed="true"] .n{color:var(--accent-ink);background:var(--surface)}
+/* 0.7.8 §五.6: a filter that is on shows it can be taken off by pressing it again ("Any" is the resting choice, no ×) */
+.fbtn[aria-pressed="true"]:not([data-v=""])::after{content:"×";margin-left:2px;font-weight:600;opacity:.8}
 .fbtn[disabled],.fbtn[aria-disabled=true]{opacity:.45;cursor:help}
 .fbtn[disabled]:hover,.fbtn[aria-disabled=true]:hover{border-color:var(--line-2);color:var(--ink-2)}
 /* card */
@@ -159,6 +161,7 @@ kbd{font:500 11px/1 var(--f-mono);border:1px solid var(--line-2);border-bottom-w
 .callout.warn,.stale{background:var(--warn-bg);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
 .stale{margin:0;padding:var(--sp-3) var(--sp-4);border-radius:var(--r-md);font-size:var(--t-md);border:1px solid}
 /* definitions: every label explains itself on hover, focus or tap */
+.zh-keep{white-space:nowrap}
 .term{border-bottom:1px dotted color-mix(in srgb,currentColor 55%,transparent);cursor:help}
 :is(h1,h2,h3) .term.nb,.answer .facts .nw{white-space:nowrap} /* a short defined term in a heading, and the network dot with its first word, never split */
 @media (max-width:640px){:is(h1,h2,h3) .term.nb{white-space:normal}.answer .facts dd{overflow-wrap:anywhere}} /* phones: wrap rather than widen the page */
@@ -282,6 +285,13 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .hero .hero-lede p{margin:0;font:inherit;color:inherit;max-width:none}
 .hero .hero-lede{margin:0;font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:var(--ink-2);max-width:62ch;text-wrap:pretty}
 .hero .hero-lede em{font-style:normal;color:var(--accent-ink)}
+/* 0.7.8 §五.4: the "6" opens its chains in place; it looks like what it does (a number you can press) */
+.hero .v-k{all:unset;cursor:pointer;color:var(--accent-ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;border-radius:4px;padding:0 2px}
+.hero .v-k:hover{background:var(--accent-soft)}.hero .v-k:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero .v-k[aria-expanded="true"]{background:var(--accent-soft)}
+.v-six{margin-top:var(--sp-2);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-md);background:var(--surface-2,var(--accent-soft));display:grid;gap:var(--sp-1)}
+.v-six .sr-cl{margin:0}
+.hero .v-scope{margin:var(--sp-2) 0 0;max-width:62ch}.hero .v-scope p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-3);max-width:none}
 .hero .hero-lede:lang(zh){word-break:keep-all;overflow-wrap:anywhere} /* Chinese breaks only at spaces and punctuation, so no word (提供) is split; Safari keeps a whole clause together under keep-all, so a clause wider than the screen may still break, or the page would scroll sideways */
 .hero .hero-lede .term,.hero .hero-lede .nw,.hero h1 .nw{white-space:nowrap} /* a defined term never breaks across lines, so a tap on it lands on it */
 .hero .hero-lede .v-k{position:relative;z-index:1} /* the number's tap area wins over a term's on the next line */
@@ -313,7 +323,6 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 /* every module's scope, in one style: which chains it counts */
 .scope-l{margin:0 0 var(--sp-1);font-size:var(--t-xs);font-weight:600;letter-spacing:.04em;color:var(--ink-3)}
 .kpi .scope-l{margin:0;padding-right:28px}
-.ov-nat{margin-top:var(--sp-2);text-align:left}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3);max-width:920px}
 .kpi{padding:var(--sp-4) var(--sp-5);display:grid;gap:6px;align-content:start}
 .kpi .v{font-family:var(--f-mono);font-size:clamp(26px,3.2vw,36px);font-weight:600;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -326,23 +335,6 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .kpi.xk .xk-go{font-size:var(--t-sm);font-weight:600;width:fit-content}
 .kpi.xk .xk-n{font-size:var(--t-xs);color:var(--ink-3)}
 /* stage bar of the largest chains */
-.stack{display:flex;gap:3px;height:52px}
-.stack button{all:unset;box-sizing:border-box;cursor:pointer;flex:var(--n) 1 0;min-width:44px;background:var(--sc);color:var(--si);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;gap:var(--sp-2);font:600 var(--t-base) var(--f-mono);transition:filter var(--ease),box-shadow var(--ease)}
-.stack button.s0{box-shadow:inset 0 0 0 1px var(--line-2)}
-.stack button i{font-style:normal;display:grid;place-items:center;width:20px;height:20px;border-radius:var(--r-full);font-size:11.5px;background:color-mix(in srgb,var(--si) 16%,transparent)}
-.stack button:hover{filter:brightness(1.06) saturate(1.1);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--sc)}
-.stack button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.stack button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink)}
-.legend6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-1) var(--sp-2);margin-top:var(--sp-4)}
-.legend6 button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-2);padding:6px var(--sp-2);border-radius:var(--r-md);transition:background var(--ease)}
-.legend6 button:hover{background:var(--sunk)}
-.legend6 button:focus-visible{outline:2px solid var(--accent)}
-.legend6 button[disabled]{cursor:default;opacity:.55}
-.legend6 button[disabled]:hover{background:none}
-.legend6 .k{display:flex;align-items:baseline;gap:var(--sp-2);font-size:var(--t-sm);font-weight:500;color:var(--ink);line-height:1.3;min-width:0}
-.legend6 .k i{width:12px;height:12px;border-radius:3px;background:var(--sc);flex:none;transform:translateY(1px)}
-.legend6 .s0 .k i{box-shadow:inset 0 0 0 1px var(--line-2)}
-.legend6 .c{font:600 var(--t-sm) var(--f-mono);color:var(--ink)}
 /* cumulative chart: when post-quantum signatures reached mainnet */
 .cum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--sp-2)}
 .cum .yax{position:relative;height:240px;min-width:18px;font:11px/1 var(--f-mono);color:var(--ink-3)}
@@ -513,16 +505,6 @@ table.ledger{width:100%;border-collapse:separate;border-spacing:0;font-size:var(
 @media (max-width:640px){.mc .yv{font-size:9px;letter-spacing:-.02em}}
 .yx span{flex-direction:column;align-items:center;gap:2px}
 .yx b{font-weight:500;color:var(--ink-2)}
-.yx small{font-size:10px;color:var(--ink-3)}
-.yds{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin-top:var(--sp-3);align-items:start}
-.yd{border:1px solid var(--line);border-radius:var(--r-md);padding:0 var(--sp-3)}
-.yd > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:var(--sp-3);min-height:44px}
-.yd > summary::-webkit-details-marker{display:none}
-.yd > summary b{font:600 var(--t-sm)/1.2 var(--f-mono)}
-.yd > summary span{font-size:var(--t-xs);color:var(--ink-3)}
-.yd[open]{grid-column:1/-1}
-.yd[open] > summary .chev{transform:rotate(180deg)}
-.yd .yl{padding-bottom:var(--sp-3)}
 .rc{display:inline-flex;align-items:center;gap:var(--sp-2);max-width:100%;padding:3px 10px 3px 3px;border-radius:var(--r-full);background:var(--sc);color:var(--si);text-decoration:none;font-size:var(--t-sm);font-weight:600;line-height:1.25;transition:box-shadow var(--ease)}
 .rc b{display:grid;place-items:center;min-width:20px;height:20px;border-radius:var(--r-full);background:color-mix(in srgb,var(--si) 16%,transparent);font:600 11.5px var(--f-mono)}
 .rc .m{font:500 11.5px var(--f-mono);opacity:.85}
@@ -563,6 +545,8 @@ code.cite{display:block;padding:10px var(--sp-3);border-radius:var(--r-md);backg
 .dhead h1 .alt{font-size:.5em;color:var(--ink-3);font-weight:500}
 .dhead .meta{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:var(--t-md);color:var(--ink-2)}
 .dhead .meta span{display:inline-flex;align-items:center;gap:6px}
+/* 0.7.8 §五.7: where the line wraps (narrow screens), a "·" ended a line on its own; there the gap alone separates the items */
+@media (max-width:900px){.dhead .meta{column-gap:18px}.dhead .meta>span[aria-hidden="true"]{display:none}}
 .scalebox6{padding:var(--sp-5);display:grid;gap:14px}
 .scalebox6 .cap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:var(--t-md);color:var(--ink-2)}
 .scale6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--sp-1)}
@@ -741,9 +725,6 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
   .layer + .layer{padding-top:20px}
   .card-h{padding:14px var(--sp-4) 0}.card-b{padding:14px var(--sp-4) var(--sp-4)}
   .fig-h{padding:var(--sp-4) var(--sp-4) 0}.fig-b{padding:var(--sp-4)}.fig-f{padding:10px var(--sp-4)}
-  .stack{height:44px}
-  .stack button{gap:var(--sp-1);min-width:40px;font-size:var(--t-md)}
-  .stack button i{width:17px;height:17px;font-size:10.5px}
   .legend6{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cum .plot,.cum .yax{height:200px}
   .cum .pt{width:8px;height:8px;margin:0 0 -4px -4px}
@@ -1890,6 +1871,42 @@ main:focus{outline:none}
 .am-n{min-width:34px;min-height:32px;padding:0 10px;border:0;border-radius:var(--r-full);background:var(--sc);color:var(--si);font:600 var(--t-sm) var(--f-mono);cursor:pointer}
 .am-n[aria-expanded="true"]{outline:2px solid var(--accent);outline-offset:2px}
 .am-0{color:var(--ink-3)}
+/* 0.7.8 (专页 12-10): the home charts. A line under the title says what can be tapped; the stage chart is one row per
+   stage (its badge, a bar, its count, a chevron) that opens its chains in place; the year chart's bars open theirs the
+   same way; the watermark is a faint line of its own under the chart, over nothing */
+.fig-top{display:flex;align-items:center;gap:var(--sp-3);margin:0 0 var(--sp-3);min-height:18px}
+.fig-hint{display:flex;align-items:center;gap:6px;margin:0;font-size:var(--t-xs);color:var(--ink-3);flex:none}
+.fig-hint::before{content:"";width:6px;height:6px;border-radius:var(--r-full);background:var(--accent);flex:none}
+.srows{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto 14px;column-gap:var(--sp-3);row-gap:2px}
+.srow{display:contents} /* the rows share one grid, so every bar starts at the same place */
+.sr-b{all:unset;box-sizing:border-box;cursor:pointer;grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;min-height:44px;padding:4px var(--sp-2);border-radius:var(--r-md)}
+.sr-b:hover{background:var(--sunk)}
+.sr-b:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.sr-b[aria-expanded="true"]{background:var(--sunk)}
+.sr-b[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.sr-b .chev{color:var(--ink-3);transition:transform var(--ease)}
+.sr-l{min-width:0}
+.sr-bar{display:block;height:14px;border-radius:3px;background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.sr-bar i{display:block;height:100%;border-radius:3px;background:var(--sc);outline:1px solid var(--se,transparent);outline-offset:-1px}
+.sr-n{font:600 var(--t-md)/1 var(--f-mono);color:var(--ink);text-align:right}
+.sr-p{grid-column:1/-1;margin:4px 0 var(--sp-2);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-md);background:var(--sunk);font-size:var(--t-sm)}
+.sr-cl{margin:0 0 var(--sp-2);line-height:1.9}
+.sr-cl a{color:var(--ink)}
+.sr-go{font-weight:500;color:var(--accent-ink)}
+.ychart{grid-template-columns:minmax(0,1fr)}
+.ychart,.cum{padding-top:20px} /* room for the tallest bar's count and the step line's total, clear of the row above */
+.ychart .mbars{background:none} /* no y axis: each bar carries its own count, so grid lines would point at nothing */
+.ychart button.mc{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;width:100%;cursor:pointer}
+.ychart button.mc[aria-expanded="true"]{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.ychart button.mc:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.yr-list .yl{margin-top:2px}
+.fig-wm{display:block;flex:1 1 0;min-width:0;height:18px;overflow:hidden;fill:var(--ink);opacity:.3;pointer-events:none;user-select:none}
+.fig-wm text{text-anchor:end;dominant-baseline:central;font:500 11px var(--f-mono)}
+@media (max-width:640px){
+  .srows{column-gap:var(--sp-2);grid-template-columns:auto minmax(2.5em,1fr) auto 12px}
+  .sr-b{padding:4px 2px}
+  .fig-wm .wm-u2{display:none}
+}
 .am-list{margin-top:var(--sp-3);padding:var(--sp-3) var(--sp-4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--sunk)}
 .am-lh{margin:0 0 var(--sp-2);font-size:var(--t-xs);color:var(--ink-3)}
 .am-cl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:var(--t-sm)}
@@ -1943,8 +1960,6 @@ main:focus{outline:none}
   .en-nat .en-l .hot-c{flex-wrap:nowrap;min-width:0}.en-nat .en-l .hot-c > b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.en-nat .en-l .hot-c .badge{flex:none}
 }
 @media (max-width:480px){.legend6{grid-template-columns:minmax(0,1fr)}}
-.legend6 .k{white-space:nowrap}
-.ov-nat{margin:var(--sp-2) 0 0;font-size:var(--t-sm);color:var(--ink-2)}
 .att-quote .q-src{display:inline-block;margin-right:6px;padding:0 6px;border:1px solid var(--line-2);border-radius:var(--r-sm);font-size:11px;font-style:normal;color:var(--ink-3);vertical-align:1px}
 .xks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);max-width:860px}
 .xk{display:grid;gap:2px;padding:var(--sp-3) var(--sp-4)}.xk b{font:600 var(--t-2xl)/1.1 var(--f-mono);color:var(--ink)}.xk .l{font-size:var(--t-sm);color:var(--ink-2)}.xk small{font-size:var(--t-xs);color:var(--ink-3)}
@@ -2113,7 +2128,7 @@ ul.src li:has(.arc-c){display:flex;flex-wrap:wrap;align-items:baseline;column-ga
 .mk-seg button:disabled{opacity:.4;cursor:not-allowed}
 .mk-seg button:focus-visible,.chip-x:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 .mk-pick{margin-top:var(--sp-3)}
-.mk-pick .search,.cmp-pick .search{display:block}
+.mk-pick .search,.cmp-pick .search{display:block;flex:none} /* 0.7.8 §五.7: in a column, .search's 280px basis made the box 280px tall, its icon halfway down */
 .mk-by{display:flex;flex-direction:column}
 .mk-by input,.mk-t textarea{font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--ink);width:100%}
 .mk-t textarea{font-size:var(--t-sm);line-height:1.55;resize:vertical}
@@ -2141,8 +2156,11 @@ table.cmp tbody th{width:10rem;font-size:var(--t-xs);letter-spacing:.06em;text-t
 .card-src{font-size:var(--t-xs);color:var(--ink-3);margin:var(--sp-2) 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:2px var(--sp-4)}
 @media (max-width:860px){
   .mk-wrap{grid-template-columns:1fr;gap:var(--sp-5)}
-  .mk-out{order:-1} /* phones: the image first, the choices under it */
-  .mk-cv canvas{max-height:60vh}
+  .mk-out{order:-1;container-type:inline-size} /* phones: the image first, the choices under it */
+  /* the image box keeps one height whatever the size or style (that of the square, the tallest): a choice under it never
+     moves the page or the button under the finger (12-10 audit: "Telegram square" moved the page in Chrome, the button in Safari) */
+  .mk-cv{height:min(100cqw,60vh);align-items:center}
+  .mk-cv canvas{max-height:100%}
   .fx-two{grid-template-columns:1fr}
 }
 @media (max-width:640px){
@@ -2163,3 +2181,38 @@ table.cmp tbody th{width:10rem;font-size:var(--t-xs);letter-spacing:.06em;text-t
 .team-c .emb-prev{margin-bottom:10px}
 .team-c .snips{display:grid;gap:10px}
 .mk-sel{width:100%;max-width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;border-color:var(--line-2)}
+/* 0.7.8 §6: a search hit's name opens the person's page, with its own Share menu beside it */
+.dz-hn{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);flex-wrap:wrap}
+.dz-hn .share{flex:none}
+/* one designer's page: the submissions as cards, the chains as a plain list */
+.dzp-back{margin:0 0 var(--sp-2)}
+.dzp-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-3)}
+.dzp-list > li{padding:var(--sp-3) var(--sp-4);display:grid;gap:6px}
+.dzp-list .reach{margin:0}
+.prose ul.dzp-list,.prose ul.dzp-use{padding:0}
+.dzp-co > summary{display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer;list-style:none}
+.dzp-co > summary::-webkit-details-marker{display:none}
+.dzp-co[open] > summary .chev{transform:rotate(180deg)}
+.dzp-co .authors{margin:6px 0 0}
+.dzp-use{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dzp-use > li{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+/* a designer's name opens their page: the name's own colour, a quiet underline that takes the accent on hover */
+a.dz-pl{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px}
+a.dz-pl:hover,a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor}
+/* on a phone (or any touch screen) a designer's name is a full 44 px tap target: in the authors lists, the search results,
+   a person's chains and co-submitters (WCAG 2.5.8; tests/e2e/controls.spec.js) */
+@media (pointer:coarse), (max-width:640px){
+  a.dz-pl,.dzp-use > li > a,.dzp-back a{display:inline-flex;align-items:center;min-height:44px}
+}
+/* 0.7.8 §五.7 (专页 12-10): the header and the contents bar are see-through only where the browser blurs what passes under
+   them; elsewhere (no backdrop-filter, or no color-mix) they are solid, so text and the logo never show through */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.top{background:var(--surface)}.dtoc{background:var(--bg)}}
+@supports not (background:color-mix(in srgb,red 50%,blue)){.top{background:var(--surface)}.dtoc{background:var(--bg)}}
+/* 0.7.8 §五.7: with nothing picked, the compare page says what to do right under the box, with two ready comparisons */
+.cmp-on:empty{display:none}
+.cmpp .vw-none{margin:var(--sp-2) 0 0;padding:0}
+.cmp-ex{margin:var(--sp-2) 0 var(--sp-5);line-height:1.7}
+
+/* 0.7.8 §五.4: on phones, what the numbers count is a caption under the lede, and the hero sits a little tighter, so the
+   coin list still starts within two screens */
+@media (max-width:640px){.hero{gap:5px}.hero .v-scope{margin:-4px 0 0}.hero .v-scope p{font-size:12px;line-height:1.35}}
