@@ -67,6 +67,13 @@ class Fingerprint(unittest.TestCase):
         old = {k: v for k, v in cur.items() if k != 'cards_fingerprint'}  # archives before 0.7.4 have no card fingerprint
         self.assertEqual(B.matching_shots(old, 'a', 'b')['files'], ['C01'])
 
+    def test_a_top_move_drops_only_c01(self):
+        cur = {'version': '9.9', 'date': '2099-01-01', 'fingerprint': 'a', 'stable_fingerprint': 's', 'cards_fingerprint': 'b',
+               'files': ['C01', 'C02', 'C06', 'cards/bitcoin']}
+        self.assertEqual(B.matching_shots(cur, 'x', 'b', 's')['files'], ['C02', 'C06', 'cards/bitcoin'])
+        self.assertEqual(B.matching_shots(cur, 'x', 'b', 'y')['files'], ['cards/bitcoin'])
+        self.assertEqual(B.matching_shots(cur, 'a', 'b', 'y')['files'], ['C01', 'C02', 'C06', 'cards/bitcoin'])
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
