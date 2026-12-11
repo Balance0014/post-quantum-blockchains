@@ -181,7 +181,11 @@ for (const p of ['', 'milestones/']) {
     const figs = await page.locator('figure.fig').evaluateAll((fs) => fs.map((f) => ({ id: f.id, links: [...f.querySelectorAll('.sp-dl a[download]')].map((a) => a.href) })));
     expect(figs.length).toBeGreaterThanOrEqual(3);
     for (const f of figs) {
-      expect(f.links.map((h) => h.split('.').pop()), `${f.id}: PNG, SVG, then CSV`).toEqual(['png', 'svg', 'csv']);
+      // fig-stages (C01) draws which chains are in the top: after the daily ranks move a coin in or out, its archived
+      // image no longer matches and the build leaves its PNG and SVG out until the next data version (scripts/archive.py).
+      const exts = f.links.map((h) => h.split('.').pop());
+      if (f.id === 'fig-stages' && exts.length === 1) expect(exts, `${f.id}: CSV while its image waits for the next version`).toEqual(['csv']);
+      else expect(exts, `${f.id}: PNG, SVG, then CSV`).toEqual(['png', 'svg', 'csv']);
       for (const h of f.links) {
         const r = await request.get(h); expect(r.ok(), h).toBe(true);
         const body = await r.body();

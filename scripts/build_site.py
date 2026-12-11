@@ -1044,13 +1044,21 @@ def archived(url):
     return {'u': s['snapshot'], 'd': s['date']} if s and s['snapshot'].startswith('https://web.archive.org/web/') else None
 
 
-def matching_shots(cur, fp, cfp):
+def matching_shots(cur, fp, cfp, sfp=None):
     """The archived images of the current data version that still match the data. Charts and chain cards match
-    separately: a chart change leaves the cards in place, and the other way round."""
+    separately: a chart change leaves the cards in place, and the other way round. When only the daily ranks moved a
+    coin into or out of the top (sfp, the fingerprint without the top, still matches), only C01 is left out: it is the
+    one chart that draws which chains are in the top."""
     if not cur:
         return None
-    ok = {False: cur['fingerprint'] == fp, True: cur.get('cards_fingerprint') == cfp}
-    files = [f for f in cur['files'] if ok[f.startswith('cards/')]]
+    full = cur['fingerprint'] == fp
+    stable = full or (sfp is not None and cur.get('stable_fingerprint') == sfp)
+
+    def keep(f):
+        if f.startswith('cards/'):
+            return cur.get('cards_fingerprint') == cfp
+        return full or (stable and f != 'C01')
+    files = [f for f in cur['files'] if keep(f)]
     return {'v': cur['version'], 'date': cur['date'], 'files': files} if files else None
 
 
@@ -2242,7 +2250,7 @@ def main():
     archs = archives()
     fp, cfp = shot_fingerprint(views, months), card_fingerprint(views)
     cur = next((a for a in archs if a['version'] == release['data_version']), None)
-    shots = matching_shots(cur, fp, cfp)
+    shots = matching_shots(cur, fp, cfp, shot_fingerprint(views, months, with_top=False))
     if not shots:
         print(f"note: no images for data version {release['data_version']} match the data yet (python3 scripts/archive.py renders them); "
               'chart downloads and chain share cards are left out', file=sys.stderr)
