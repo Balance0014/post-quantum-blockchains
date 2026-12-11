@@ -2,7 +2,7 @@
  "source": "CoinGecko /coins/markets, top 200 by market cap (rank, id, symbol and name only)",
  "top": 200,
  "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=200&page=1&sparkline=false",
- "queried_at_utc": "2026-12-10T20:37:50Z",
+ "queried_at_utc": "2026-12-11T21:52:16Z",
  "coins": [
   {
    "rank": 1,
@@ -120,15 +120,15 @@
   },
   {
    "rank": 20,
-   "id": "dai",
-   "symbol": "DAI",
-   "name": "Dai"
-  },
-  {
-   "rank": 21,
    "id": "stellar",
    "symbol": "XLM",
    "name": "Stellar"
+  },
+  {
+   "rank": 21,
+   "id": "dai",
+   "symbol": "DAI",
+   "name": "Dai"
   },
   {
    "rank": 22,
@@ -144,75 +144,75 @@
   },
   {
    "rank": 24,
-   "id": "ripple-usd",
-   "symbol": "RLUSD",
-   "name": "Ripple USD"
+   "id": "bitway",
+   "symbol": "BTW",
+   "name": "Bitway"
   },
   {
    "rank": 25,
-   "id": "tether-gold",
-   "symbol": "XAUT",
-   "name": "Tether Gold"
-  },
-  {
-   "rank": 26,
    "id": "litecoin",
    "symbol": "LTC",
    "name": "Litecoin"
   },
   {
+   "rank": 26,
+   "id": "tether-gold",
+   "symbol": "XAUT",
+   "name": "Tether Gold"
+  },
+  {
    "rank": 27,
+   "id": "ripple-usd",
+   "symbol": "RLUSD",
+   "name": "Ripple USD"
+  },
+  {
+   "rank": 28,
    "id": "canton-network",
    "symbol": "CC",
    "name": "Canton"
   },
   {
-   "rank": 28,
+   "rank": 29,
    "id": "avalanche-2",
    "symbol": "AVAX",
    "name": "Avalanche"
   },
   {
-   "rank": 29,
-   "id": "global-dollar",
-   "symbol": "USDG",
-   "name": "Global Dollar"
-  },
-  {
    "rank": 30,
-   "id": "paypal-usd",
-   "symbol": "PYUSD",
-   "name": "PayPal USD"
-  },
-  {
-   "rank": 31,
-   "id": "sui",
-   "symbol": "SUI",
-   "name": "Sui"
-  },
-  {
-   "rank": 32,
    "id": "hashnote-usyc",
    "symbol": "USYC",
    "name": "Circle USYC"
   },
   {
+   "rank": 31,
+   "id": "global-dollar",
+   "symbol": "USDG",
+   "name": "Global Dollar"
+  },
+  {
+   "rank": 32,
+   "id": "paypal-usd",
+   "symbol": "PYUSD",
+   "name": "PayPal USD"
+  },
+  {
    "rank": 33,
+   "id": "sui",
+   "symbol": "SUI",
+   "name": "Sui"
+  },
+  {
+   "rank": 34,
    "id": "ondo-us-dollar-yield",
    "symbol": "USDY",
    "name": "Ondo US Dollar Yield"
   },
   {
-   "rank": 34,
+   "rank": 35,
    "id": "uniswap",
    "symbol": "UNI",
    "name": "Uniswap"
-  },
-  {
-   "rank": 35,
-   "id": "spiko-amundi-overnight-swap-fund-eur",
-   "symbol": "EURSAFO",
-   "name": "Spiko Amundi Overnight Swap Fund (EUR)"
   },
   {
    "rank": 36,
@@ -222,63 +222,63 @@
   },
   {
    "rank": 37,
-   "id": "usd1-wlfi",
-   "symbol": "USD1",
-   "name": "USD1"
+   "id": "spiko-amundi-overnight-swap-fund-eur",
+   "symbol": "EURSAFO",
+   "name": "Spiko Amundi Overnight Swap Fund (EUR)"
   },
   {
    "rank": 38,
-   "id": "hedera-hashgraph",
-   "symbol": "HBAR",
-   "name": "Hedera"
-  },
-  {
-   "rank": 39,
    "id": "blackrock-usd-institutional-digital-liquidity-fund",
    "symbol": "BUIDL",
    "name": "BlackRock USD Institutional Digital Liquidity Fund"
   },
   {
+   "rank": 39,
+   "id": "usd1-wlfi",
+   "symbol": "USD1",
+   "name": "USD1"
+  },
+  {
    "rank": 40,
+   "id": "hedera-hashgraph",
+   "symbol": "HBAR",
+   "name": "Hedera"
+  },
+  {
+   "rank": 41,
    "id": "shiba-inu",
    "symbol": "SHIB",
    "name": "Shiba Inu"
   },
   {
-   "rank": 41,
-   "id": "crypto-com-chain",
-   "symbol": "CRO",
-   "name": "Cronos"
-  },
-  {
    "rank": 42,
-   "id": "bitway",
-   "symbol": "BTW",
-   "name": "Bitway"
-  },
-  {
-   "rank": 43,
-   "id": "bittensor",
-   "symbol": "TAO",
-   "name": "Bittensor"
-  },
-  {
-   "rank": 44,
-   "id": "quant-network",
-   "symbol": "QNT",
-   "name": "Quant"
-  },
-  {
-   "rank": 45,
    "id": "okb",
    "symbol": "OKB",
    "name": "OKB"
   },
   {
-   "rank": 46,
+   "rank": 43,
+   "id": "crypto-com-chain",
+   "symbol": "CRO",
+   "name": "Cronos"
+  },
+  {
+   "rank": 44,
+   "id": "bittensor",
+   "symbol": "TAO",
+   "name": "Bittensor"
+  },
+  {
+   "rank": 45,
    "id": "united-stables",
    "symbol": "U",
    "name": "United Stables"
+  },
+  {
+   "rank": 46,
+   "id": "quant-network",
+   "symbol": "QNT",
+   "name": "Quant"
   },
   {
    "rank": 47,
@@ -306,9 +306,9 @@
   },
   {
    "rank": 51,
-   "id": "rain",
-   "symbol": "RAIN",
-   "name": "Rain"
+   "id": "usdd",
+   "symbol": "USDD",
+   "name": "USDD"
   },
   {
    "rank": 52,
@@ -318,39 +318,39 @@
   },
   {
    "rank": 53,
-   "id": "usdd",
-   "symbol": "USDD",
-   "name": "USDD"
-  },
-  {
-   "rank": 54,
    "id": "bfusd",
    "symbol": "BFUSD",
    "name": "BFUSD"
   },
   {
-   "rank": 55,
+   "rank": 54,
    "id": "ethena",
    "symbol": "ENA",
    "name": "Ethena"
   },
   {
-   "rank": 56,
-   "id": "memecore",
-   "symbol": "M",
-   "name": "MemeCore"
+   "rank": 55,
+   "id": "rain",
+   "symbol": "RAIN",
+   "name": "Rain"
   },
   {
-   "rank": 57,
+   "rank": 56,
    "id": "pieverse",
    "symbol": "PIEVERSE",
    "name": "Pieverse"
   },
   {
+   "rank": 57,
+   "id": "memecore",
+   "symbol": "M",
+   "name": "MemeCore"
+  },
+  {
    "rank": 58,
-   "id": "venice-token",
-   "symbol": "VVV",
-   "name": "Venice Token"
+   "id": "just",
+   "symbol": "JST",
+   "name": "JUST"
   },
   {
    "rank": 59,
@@ -360,21 +360,21 @@
   },
   {
    "rank": 60,
-   "id": "just",
-   "symbol": "JST",
-   "name": "JUST"
-  },
-  {
-   "rank": 61,
-   "id": "ondo-finance",
-   "symbol": "ONDO",
-   "name": "Ondo"
-  },
-  {
-   "rank": 62,
    "id": "usdgo",
    "symbol": "USDGO",
    "name": "USDGO"
+  },
+  {
+   "rank": 61,
+   "id": "venice-token",
+   "symbol": "VVV",
+   "name": "Venice Token"
+  },
+  {
+   "rank": 62,
+   "id": "ondo-finance",
+   "symbol": "ONDO",
+   "name": "Ondo"
   },
   {
    "rank": 63,
@@ -402,15 +402,15 @@
   },
   {
    "rank": 67,
-   "id": "bitget-token",
-   "symbol": "BGB",
-   "name": "Bitget Token"
-  },
-  {
-   "rank": 68,
    "id": "algorand",
    "symbol": "ALGO",
    "name": "Algorand"
+  },
+  {
+   "rank": 68,
+   "id": "bitget-token",
+   "symbol": "BGB",
+   "name": "Bitget Token"
   },
   {
    "rank": 69,
@@ -432,33 +432,33 @@
   },
   {
    "rank": 72,
-   "id": "superstate-short-duration-us-government-securities-fund-ustb",
-   "symbol": "USTB",
-   "name": "Invesco Short Duration US Government Securities Fund"
-  },
-  {
-   "rank": 73,
    "id": "worldcoin-wld",
    "symbol": "WLD",
    "name": "Worldcoin"
   },
   {
-   "rank": 74,
+   "rank": 73,
    "id": "gho",
    "symbol": "GHO",
    "name": "GHO"
   },
   {
-   "rank": 75,
-   "id": "gatechain-token",
-   "symbol": "GT",
-   "name": "Gate"
+   "rank": 74,
+   "id": "superstate-short-duration-us-government-securities-fund-ustb",
+   "symbol": "USTB",
+   "name": "Invesco Short Duration US Government Securities Fund"
   },
   {
-   "rank": 76,
+   "rank": 75,
    "id": "ethereum-classic",
    "symbol": "ETC",
    "name": "Ethereum Classic"
+  },
+  {
+   "rank": 76,
+   "id": "gatechain-token",
+   "symbol": "GT",
+   "name": "Gate"
   },
   {
    "rank": 77,
@@ -468,27 +468,27 @@
   },
   {
    "rank": 78,
-   "id": "midnight-3",
-   "symbol": "NIGHT",
-   "name": "Midnight"
-  },
-  {
-   "rank": 79,
-   "id": "kaspa",
-   "symbol": "KAS",
-   "name": "Kaspa"
-  },
-  {
-   "rank": 80,
    "id": "arbitrum",
    "symbol": "ARB",
    "name": "Arbitrum"
   },
   {
-   "rank": 81,
+   "rank": 79,
    "id": "polygon-ecosystem-token",
    "symbol": "POL",
    "name": "POL (ex-MATIC)"
+  },
+  {
+   "rank": 80,
+   "id": "kaspa",
+   "symbol": "KAS",
+   "name": "Kaspa"
+  },
+  {
+   "rank": 81,
+   "id": "midnight-3",
+   "symbol": "NIGHT",
+   "name": "Midnight"
   },
   {
    "rank": 82,
@@ -498,9 +498,9 @@
   },
   {
    "rank": 83,
-   "id": "kucoin-shares",
-   "symbol": "KCS",
-   "name": "KuCoin"
+   "id": "pearl-2",
+   "symbol": "PEARL",
+   "name": "Pearl"
   },
   {
    "rank": 84,
@@ -510,21 +510,21 @@
   },
   {
    "rank": 85,
-   "id": "render-token",
-   "symbol": "RENDER",
-   "name": "Render"
+   "id": "kucoin-shares",
+   "symbol": "KCS",
+   "name": "KuCoin"
   },
   {
    "rank": 86,
-   "id": "pearl-2",
-   "symbol": "PEARL",
-   "name": "Pearl"
-  },
-  {
-   "rank": 87,
    "id": "pi-network",
    "symbol": "PI",
    "name": "Pi Network"
+  },
+  {
+   "rank": 87,
+   "id": "render-token",
+   "symbol": "RENDER",
+   "name": "Render"
   },
   {
    "rank": 88,
@@ -540,15 +540,15 @@
   },
   {
    "rank": 90,
-   "id": "nexo",
-   "symbol": "NEXO",
-   "name": "NEXO"
-  },
-  {
-   "rank": 91,
    "id": "beldex",
    "symbol": "BDX",
    "name": "Beldex"
+  },
+  {
+   "rank": 91,
+   "id": "nexo",
+   "symbol": "NEXO",
+   "name": "NEXO"
   },
   {
    "rank": 92,
@@ -558,51 +558,51 @@
   },
   {
    "rank": 93,
-   "id": "injective-protocol",
-   "symbol": "INJ",
-   "name": "Injective"
-  },
-  {
-   "rank": 94,
-   "id": "bianrensheng",
-   "symbol": "币安人生",
-   "name": "币安人生 (BinanceLife)"
-  },
-  {
-   "rank": 95,
    "id": "true-usd",
    "symbol": "TUSD",
    "name": "TrueUSD"
   },
   {
-   "rank": 96,
-   "id": "lighter",
-   "symbol": "LIT",
-   "name": "Lighter"
+   "rank": 94,
+   "id": "injective-protocol",
+   "symbol": "INJ",
+   "name": "Injective"
   },
   {
-   "rank": 97,
+   "rank": 95,
    "id": "eutbl",
    "symbol": "EUTBL",
    "name": "Spiko EU T-Bills Money Market Fund"
   },
   {
-   "rank": 98,
+   "rank": 96,
+   "id": "bianrensheng",
+   "symbol": "币安人生",
+   "name": "币安人生 (BinanceLife)"
+  },
+  {
+   "rank": 97,
    "id": "xdce-crowd-sale",
    "symbol": "XDC",
    "name": "XDC Network"
   },
   {
-   "rank": 99,
-   "id": "layerzero",
-   "symbol": "ZRO",
-   "name": "LayerZero"
-  },
-  {
-   "rank": 100,
+   "rank": 98,
    "id": "pancakeswap-token",
    "symbol": "CAKE",
    "name": "PancakeSwap"
+  },
+  {
+   "rank": 99,
+   "id": "lighter",
+   "symbol": "LIT",
+   "name": "Lighter"
+  },
+  {
+   "rank": 100,
+   "id": "layerzero",
+   "symbol": "ZRO",
+   "name": "LayerZero"
   },
   {
    "rank": 101,
@@ -624,15 +624,15 @@
   },
   {
    "rank": 104,
-   "id": "flare-networks",
-   "symbol": "FLR",
-   "name": "Flare"
+   "id": "bittorrent",
+   "symbol": "BTT",
+   "name": "BitTorrent"
   },
   {
    "rank": 105,
-   "id": "vechain",
-   "symbol": "VET",
-   "name": "VeChain"
+   "id": "flare-networks",
+   "symbol": "FLR",
+   "name": "Flare"
   },
   {
    "rank": 106,
@@ -642,9 +642,9 @@
   },
   {
    "rank": 107,
-   "id": "starknet",
-   "symbol": "STRK",
-   "name": "Starknet"
+   "id": "vechain",
+   "symbol": "VET",
+   "name": "VeChain"
   },
   {
    "rank": 108,
@@ -660,27 +660,27 @@
   },
   {
    "rank": 110,
-   "id": "bittorrent",
-   "symbol": "BTT",
-   "name": "BitTorrent"
-  },
-  {
-   "rank": 111,
    "id": "kinesis-gold",
    "symbol": "KAU",
    "name": "Kinesis Gold"
   },
   {
+   "rank": 111,
+   "id": "starknet",
+   "symbol": "STRK",
+   "name": "Starknet"
+  },
+  {
    "rank": 112,
-   "id": "super-cat",
-   "symbol": "SC",
-   "name": "Super Cat"
+   "id": "ousg",
+   "symbol": "OUSG",
+   "name": "Ondo Short-Term U.S. Government Bond Fund"
   },
   {
    "rank": 113,
-   "id": "derive",
-   "symbol": "DRV",
-   "name": "Derive"
+   "id": "ape-and-pepe",
+   "symbol": "APEPE",
+   "name": "Ape and Pepe"
   },
   {
    "rank": 114,
@@ -690,9 +690,9 @@
   },
   {
    "rank": 115,
-   "id": "ape-and-pepe",
-   "symbol": "APEPE",
-   "name": "Ape and Pepe"
+   "id": "derive",
+   "symbol": "DRV",
+   "name": "Derive"
   },
   {
    "rank": 116,
@@ -702,15 +702,15 @@
   },
   {
    "rank": 117,
-   "id": "ousg",
-   "symbol": "OUSG",
-   "name": "Ondo Short-Term U.S. Government Bond Fund"
-  },
-  {
-   "rank": 118,
    "id": "bitcoin-cash-sv",
    "symbol": "BSV",
    "name": "Bitcoin SV"
+  },
+  {
+   "rank": 118,
+   "id": "safo",
+   "symbol": "SAFO",
+   "name": "Spiko Amundi Overnight Swap Fund"
   },
   {
    "rank": 119,
@@ -720,177 +720,177 @@
   },
   {
    "rank": 120,
-   "id": "kite-2",
-   "symbol": "KITE",
-   "name": "Kite"
-  },
-  {
-   "rank": 121,
-   "id": "safo",
-   "symbol": "SAFO",
-   "name": "Spiko Amundi Overnight Swap Fund"
-  },
-  {
-   "rank": 122,
-   "id": "ylds",
-   "symbol": "YLDS",
-   "name": "YLDS"
-  },
-  {
-   "rank": 123,
-   "id": "re-protocol-reusd",
-   "symbol": "REUSD",
-   "name": "Re Protocol reUSD"
-  },
-  {
-   "rank": 124,
-   "id": "apxusd",
-   "symbol": "APXUSD",
-   "name": "apxUSD"
-  },
-  {
-   "rank": 125,
-   "id": "first-digital-usd",
-   "symbol": "FDUSD",
-   "name": "First Digital USD"
-  },
-  {
-   "rank": 126,
    "id": "aero",
    "symbol": "AERO",
    "name": "Aero"
   },
   {
-   "rank": 127,
-   "id": "sun-token",
-   "symbol": "SUN",
-   "name": "Sun Token"
+   "rank": 121,
+   "id": "apxusd",
+   "symbol": "APXUSD",
+   "name": "apxUSD"
   },
   {
-   "rank": 128,
+   "rank": 122,
+   "id": "first-digital-usd",
+   "symbol": "FDUSD",
+   "name": "First Digital USD"
+  },
+  {
+   "rank": 123,
    "id": "onyc",
    "symbol": "ONYC",
    "name": "OnRe Tokenized Reinsurance"
   },
   {
-   "rank": 129,
-   "id": "celestia",
-   "symbol": "TIA",
-   "name": "Celestia"
+   "rank": 124,
+   "id": "sun-token",
+   "symbol": "SUN",
+   "name": "Sun Token"
   },
   {
-   "rank": 130,
-   "id": "midas-fasanara-global-open",
-   "symbol": "MGLO",
-   "name": "Midas Fasanara Global Open"
-  },
-  {
-   "rank": 131,
-   "id": "spx6900",
-   "symbol": "SPX",
-   "name": "SPX6900"
-  },
-  {
-   "rank": 132,
-   "id": "tradable-na-rent-financing-platform-sstn",
-   "symbol": "PC0000031",
-   "name": "Tradable NA Rent Financing Platform SSTN"
-  },
-  {
-   "rank": 133,
-   "id": "official-trump",
-   "symbol": "TRUMP",
-   "name": "Official Trump"
-  },
-  {
-   "rank": 134,
+   "rank": 125,
    "id": "grass",
    "symbol": "GRASS",
    "name": "Grass"
   },
   {
-   "rank": 135,
-   "id": "olympus",
-   "symbol": "OHM",
-   "name": "Olympus"
+   "rank": 126,
+   "id": "midas-fasanara-global-open",
+   "symbol": "MGLO",
+   "name": "Midas Fasanara Global Open"
   },
   {
-   "rank": 136,
+   "rank": 127,
+   "id": "official-trump",
+   "symbol": "TRUMP",
+   "name": "Official Trump"
+  },
+  {
+   "rank": 128,
+   "id": "celestia",
+   "symbol": "TIA",
+   "name": "Celestia"
+  },
+  {
+   "rank": 129,
+   "id": "re-protocol-reusd",
+   "symbol": "REUSD",
+   "name": "Re Protocol reUSD"
+  },
+  {
+   "rank": 130,
+   "id": "ylds",
+   "symbol": "YLDS",
+   "name": "YLDS"
+  },
+  {
+   "rank": 131,
+   "id": "tradable-na-rent-financing-platform-sstn",
+   "symbol": "PC0000031",
+   "name": "Tradable NA Rent Financing Platform SSTN"
+  },
+  {
+   "rank": 132,
+   "id": "kite-2",
+   "symbol": "KITE",
+   "name": "Kite"
+  },
+  {
+   "rank": 133,
+   "id": "spx6900",
+   "symbol": "SPX",
+   "name": "SPX6900"
+  },
+  {
+   "rank": 134,
    "id": "frax",
    "symbol": "FRAX",
    "name": "Legacy Frax Dollar"
   },
   {
-   "rank": 137,
-   "id": "usa",
-   "symbol": "USAT",
-   "name": "USAT"
-  },
-  {
-   "rank": 138,
-   "id": "tezos",
-   "symbol": "XTZ",
-   "name": "Tezos"
-  },
-  {
-   "rank": 139,
-   "id": "terra-luna",
-   "symbol": "LUNC",
-   "name": "Terra Luna Classic"
-  },
-  {
-   "rank": 140,
+   "rank": 135,
    "id": "unibase",
    "symbol": "UB",
    "name": "Unibase"
   },
   {
-   "rank": 141,
-   "id": "pudgy-penguins",
-   "symbol": "PENGU",
-   "name": "Pudgy Penguins"
+   "rank": 136,
+   "id": "olympus",
+   "symbol": "OHM",
+   "name": "Olympus"
   },
   {
-   "rank": 142,
-   "id": "fetch-ai",
-   "symbol": "FET",
-   "name": "Artificial Superintelligence Alliance"
+   "rank": 137,
+   "id": "terra-luna",
+   "symbol": "LUNC",
+   "name": "Terra Luna Classic"
   },
   {
-   "rank": 143,
+   "rank": 138,
+   "id": "usa",
+   "symbol": "USAT",
+   "name": "USAT"
+  },
+  {
+   "rank": 139,
+   "id": "tezos",
+   "symbol": "XTZ",
+   "name": "Tezos"
+  },
+  {
+   "rank": 140,
    "id": "btse-token",
    "symbol": "BTSE",
    "name": "BTSE Token"
   },
   {
-   "rank": 144,
-   "id": "curve-dao-token",
-   "symbol": "CRV",
-   "name": "Curve DAO"
-  },
-  {
-   "rank": 145,
-   "id": "ozone-chain",
-   "symbol": "OZO",
-   "name": "Ozone Chain"
-  },
-  {
-   "rank": 146,
-   "id": "sei-network",
-   "symbol": "SEI",
-   "name": "Sei"
-  },
-  {
-   "rank": 147,
+   "rank": 141,
    "id": "nvidia-bstocks",
    "symbol": "NVDAB",
    "name": "NVIDIA (bStocks Tokenized Stock)"
   },
   {
-   "rank": 148,
+   "rank": 142,
+   "id": "pudgy-penguins",
+   "symbol": "PENGU",
+   "name": "Pudgy Penguins"
+  },
+  {
+   "rank": 143,
+   "id": "curve-dao-token",
+   "symbol": "CRV",
+   "name": "Curve DAO"
+  },
+  {
+   "rank": 144,
+   "id": "ozone-chain",
+   "symbol": "OZO",
+   "name": "Ozone Chain"
+  },
+  {
+   "rank": 145,
    "id": "beam-2",
    "symbol": "BEAM",
    "name": "Beam"
+  },
+  {
+   "rank": 146,
+   "id": "fetch-ai",
+   "symbol": "FET",
+   "name": "Artificial Superintelligence Alliance"
+  },
+  {
+   "rank": 147,
+   "id": "sei-network",
+   "symbol": "SEI",
+   "name": "Sei"
+  },
+  {
+   "rank": 148,
+   "id": "cap-4",
+   "symbol": "CAP",
+   "name": "Cap"
   },
   {
    "rank": 149,
@@ -900,9 +900,9 @@
   },
   {
    "rank": 150,
-   "id": "world-liberty-financial",
-   "symbol": "WLFI",
-   "name": "World Liberty Financial"
+   "id": "sentient",
+   "symbol": "SENT",
+   "name": "Sentient"
   },
   {
    "rank": 151,
@@ -918,15 +918,15 @@
   },
   {
    "rank": 153,
-   "id": "spiko-us-t-bills-money-market-fund",
-   "symbol": "USTBL",
-   "name": "Spiko US T-Bills Money Market Fund"
+   "id": "world-liberty-financial",
+   "symbol": "WLFI",
+   "name": "World Liberty Financial"
   },
   {
    "rank": 154,
-   "id": "monad",
-   "symbol": "MON",
-   "name": "Monad"
+   "id": "spiko-us-t-bills-money-market-fund",
+   "symbol": "USTBL",
+   "name": "Spiko US T-Bills Money Market Fund"
   },
   {
    "rank": 155,
@@ -936,27 +936,27 @@
   },
   {
    "rank": 156,
-   "id": "sentient",
-   "symbol": "SENT",
-   "name": "Sentient"
+   "id": "monad",
+   "symbol": "MON",
+   "name": "Monad"
   },
   {
    "rank": 157,
-   "id": "decred",
-   "symbol": "DCR",
-   "name": "Decred"
-  },
-  {
-   "rank": 158,
    "id": "falcon-finance-ff",
    "symbol": "FF",
    "name": "Falcon Finance"
   },
   {
+   "rank": 158,
+   "id": "decred",
+   "symbol": "DCR",
+   "name": "Decred"
+  },
+  {
    "rank": 159,
-   "id": "nest-blackopal-liquidstone-ii-vault",
-   "symbol": "NOPAL",
-   "name": "Nest BlackOpal LiquidStone II Vault"
+   "id": "bonk",
+   "symbol": "BONK",
+   "name": "Bonk"
   },
   {
    "rank": 160,
@@ -966,9 +966,9 @@
   },
   {
    "rank": 161,
-   "id": "bonk",
-   "symbol": "BONK",
-   "name": "Bonk"
+   "id": "nest-blackopal-liquidstone-ii-vault",
+   "symbol": "NOPAL",
+   "name": "Nest BlackOpal LiquidStone II Vault"
   },
   {
    "rank": 162,
@@ -996,39 +996,39 @@
   },
   {
    "rank": 166,
-   "id": "lido-dao",
-   "symbol": "LDO",
-   "name": "Lido DAO"
-  },
-  {
-   "rank": 167,
-   "id": "cap-4",
-   "symbol": "CAP",
-   "name": "Cap"
-  },
-  {
-   "rank": 168,
-   "id": "backpack",
-   "symbol": "BP",
-   "name": "Backpack"
-  },
-  {
-   "rank": 169,
    "id": "bnb48-club-token",
    "symbol": "KOGE",
    "name": "KOGE"
   },
   {
-   "rank": 170,
-   "id": "kaia",
-   "symbol": "KAIA",
-   "name": "Kaia"
+   "rank": 167,
+   "id": "lido-dao",
+   "symbol": "LDO",
+   "name": "Lido DAO"
   },
   {
-   "rank": 171,
+   "rank": 168,
+   "id": "soon-2",
+   "symbol": "SOON",
+   "name": "SOON"
+  },
+  {
+   "rank": 169,
+   "id": "backpack",
+   "symbol": "BP",
+   "name": "Backpack"
+  },
+  {
+   "rank": 170,
    "id": "shuffle-2",
    "symbol": "SHFL",
    "name": "Shuffle"
+  },
+  {
+   "rank": 171,
+   "id": "kaia",
+   "symbol": "KAIA",
+   "name": "Kaia"
   },
   {
    "rank": 172,
@@ -1044,39 +1044,39 @@
   },
   {
    "rank": 174,
-   "id": "conflux-token",
-   "symbol": "CFX",
-   "name": "Conflux"
-  },
-  {
-   "rank": 175,
    "id": "thorchain",
    "symbol": "RUNE",
    "name": "THORChain"
   },
   {
-   "rank": 176,
-   "id": "soon-2",
-   "symbol": "SOON",
-   "name": "SOON"
+   "rank": 175,
+   "id": "conflux-token",
+   "symbol": "CFX",
+   "name": "Conflux"
   },
   {
-   "rank": 177,
+   "rank": 176,
    "id": "geodnet",
    "symbol": "GEOD",
    "name": "Geodnet"
   },
   {
+   "rank": 177,
+   "id": "allunity-chf",
+   "symbol": "CHFAU",
+   "name": "AllUnity CHF"
+  },
+  {
    "rank": 178,
-   "id": "optimism",
-   "symbol": "OP",
-   "name": "Optimism"
+   "id": "predict-fun",
+   "symbol": "PREDICT",
+   "name": "Predict.fun"
   },
   {
    "rank": 179,
-   "id": "jasmycoin",
-   "symbol": "JASMY",
-   "name": "JasmyCoin"
+   "id": "optimism",
+   "symbol": "OP",
+   "name": "Optimism"
   },
   {
    "rank": 180,
@@ -1086,45 +1086,45 @@
   },
   {
    "rank": 181,
+   "id": "quantum-resistant-ledger",
+   "symbol": "QRL",
+   "name": "Quantum Resistant Ledger"
+  },
+  {
+   "rank": 182,
    "id": "floki",
    "symbol": "FLOKI",
    "name": "FLOKI"
   },
   {
-   "rank": 182,
-   "id": "gmt-token",
-   "symbol": "GOMINING",
-   "name": "GoMining Token"
-  },
-  {
    "rank": 183,
-   "id": "zebec-network",
-   "symbol": "ZBCN",
-   "name": "Zebec Network"
-  },
-  {
-   "rank": 184,
    "id": "vision-3",
    "symbol": "VSN",
    "name": "Vision"
   },
   {
+   "rank": 184,
+   "id": "gmt-token",
+   "symbol": "GOMINING",
+   "name": "GoMining Token"
+  },
+  {
    "rank": 185,
+   "id": "jasmycoin",
+   "symbol": "JASMY",
+   "name": "JasmyCoin"
+  },
+  {
+   "rank": 186,
    "id": "tradable-latam-fintech-sstn",
    "symbol": "PC0000097",
    "name": "Tradable LatAm Fintech SSTN"
   },
   {
-   "rank": 186,
+   "rank": 187,
    "id": "mx-token",
    "symbol": "MX",
    "name": "MX"
-  },
-  {
-   "rank": 187,
-   "id": "arweave",
-   "symbol": "AR",
-   "name": "Arweave"
   },
   {
    "rank": 188,
@@ -1134,45 +1134,45 @@
   },
   {
    "rank": 189,
-   "id": "crvusd",
-   "symbol": "CRVUSD",
-   "name": "crvUSD"
+   "id": "zebec-network",
+   "symbol": "ZBCN",
+   "name": "Zebec Network"
   },
   {
    "rank": 190,
-   "id": "quantum-resistant-ledger",
-   "symbol": "QRL",
-   "name": "Quantum Resistant Ledger"
-  },
-  {
-   "rank": 191,
-   "id": "jpysc",
-   "symbol": "JPYSC",
-   "name": "JPYSC"
-  },
-  {
-   "rank": 192,
    "id": "nvidia-xstock",
    "symbol": "NVDAX",
    "name": "NVIDIA xStock"
   },
   {
-   "rank": 193,
-   "id": "quack-ai",
-   "symbol": "Q",
-   "name": "Quack AI"
+   "rank": 191,
+   "id": "arweave",
+   "symbol": "AR",
+   "name": "Arweave"
   },
   {
-   "rank": 194,
+   "rank": 192,
    "id": "usdai",
    "symbol": "USDAI",
    "name": "USDai"
   },
   {
+   "rank": 193,
+   "id": "crvusd",
+   "symbol": "CRVUSD",
+   "name": "crvUSD"
+  },
+  {
+   "rank": 194,
+   "id": "jpysc",
+   "symbol": "JPYSC",
+   "name": "JPYSC"
+  },
+  {
    "rank": 195,
-   "id": "plasma",
-   "symbol": "XPL",
-   "name": "Plasma"
+   "id": "quack-ai",
+   "symbol": "Q",
+   "name": "Quack AI"
   },
   {
    "rank": 196,
@@ -1182,36 +1182,40 @@
   },
   {
    "rank": 197,
-   "id": "mimblewimblecoin",
-   "symbol": "MWC",
-   "name": "MimbleWimbleCoin"
-  },
-  {
-   "rank": 198,
-   "id": "apyusd",
-   "symbol": "APYUSD",
-   "name": "apyUSD"
-  },
-  {
-   "rank": 199,
    "id": "astherus-usdf",
    "symbol": "USDF",
    "name": "Aster USDF"
   },
   {
+   "rank": 198,
+   "id": "theta-token",
+   "symbol": "THETA",
+   "name": "Theta Network"
+  },
+  {
+   "rank": 199,
+   "id": "apyusd",
+   "symbol": "APYUSD",
+   "name": "apyUSD"
+  },
+  {
    "rank": 200,
-   "id": "ethereum-name-service",
-   "symbol": "ENS",
-   "name": "Ethereum Name Service"
+   "id": "mimblewimblecoin",
+   "symbol": "MWC",
+   "name": "MimbleWimbleCoin"
   }
  ],
  "pending": [
   {
-   "id": "super-cat",
-   "since": "2026-12-10"
+   "id": "allunity-chf",
+   "since": "2026-12-11"
   },
   {
-   "id": "mimblewimblecoin",
+   "id": "predict-fun",
+   "since": "2026-12-11"
+  },
+  {
+   "id": "astherus-usdf",
    "since": "2026-12-10"
   },
   {
@@ -1219,7 +1223,7 @@
    "since": "2026-12-10"
   },
   {
-   "id": "astherus-usdf",
+   "id": "mimblewimblecoin",
    "since": "2026-12-10"
   }
  ]

@@ -104,6 +104,150 @@
   "https://eips.ethereum.org/EIPS/eip-8141": {
    "snapshot": "https://web.archive.org/web/20261208031757/https://eips.ethereum.org/EIPS/eip-8141",
    "date": "2026-12-08"
+  },
+  "https://eips.ethereum.org/EIPS/eip-8288": {
+   "snapshot": "https://web.archive.org/web/20261203151543/https://eips.ethereum.org/EIPS/eip-8288",
+   "date": "2026-12-03"
+  },
+  "https://eprint.iacr.org/2025/1368": {
+   "snapshot": "https://web.archive.org/web/20261121195333/https://eprint.iacr.org/2025/1368",
+   "date": "2026-11-21"
+  },
+  "https://explore.qore.network/block/1": {
+   "snapshot": "https://web.archive.org/web/20261204114914/https://explore.qore.network/block/1",
+   "date": "2026-12-04"
+  },
+  "https://explorer.aere.network/block/17047600": {
+   "snapshot": "https://web.archive.org/web/20261207022851/https://explorer.aere.network/block/17047600",
+   "date": "2026-12-07"
+  },
+  "https://explorer.aere.network/block/19900028": {
+   "snapshot": "https://web.archive.org/web/20261203154120/https://explorer.aere.network/block/19900028",
+   "date": "2026-12-03"
+  },
+  "https://explorer.aere.network/block/25080000": {
+   "snapshot": "https://web.archive.org/web/20261204114914/https://explorer.aere.network/block/25080000",
+   "date": "2026-12-04"
+  },
+  "https://explorer.asentum.com": {
+   "snapshot": "https://web.archive.org/web/20261206115347/https://explorer.asentum.com",
+   "date": "2026-12-06"
+  },
+  "https://explorer.minima.global": {
+   "snapshot": "https://web.archive.org/web/20260319084833/https://explorer.minima.global",
+   "date": "2026-03-19"
+  },
+  "https://explorer.minima.global/": {
+   "snapshot": "https://web.archive.org/web/20260319084833/https://explorer.minima.global/",
+   "date": "2026-03-19"
+  },
+  "https://explorer.near.org/blocks/6ozJyUy6ajdcSKtUSswL3mJU3NvyzP9ZPo8ufqTagNFt": {
+   "snapshot": "https://web.archive.org/web/20261204033319/https://explorer.near.org/blocks/6ozJyUy6ajdcSKtUSswL3mJU3NvyzP9ZPo8ufqTagNFt",
+   "date": "2026-12-04"
+  },
+  "https://explorer.nervos.org/transaction/0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a": {
+   "snapshot": "https://web.archive.org/web/20261010050112/https://explorer.nervos.org/transaction/0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a",
+   "date": "2026-10-10"
+  },
+  "https://explorer.soqu.org/block-height/1": {
+   "snapshot": "https://web.archive.org/web/20261203154020/https://explorer.soqu.org/block-height/1",
+   "date": "2026-12-03"
+  },
+  "https://forum.canton.network/t/da-position-on-post-quantum-cryptography/7877": {
+   "snapshot": "https://web.archive.org/web/20261204114911/https://forum.canton.network/t/da-position-on-post-quantum-cryptography/7877",
+   "date": "2026-12-04"
+  },
+  "https://forum.dfinity.org/t/what-is-icps-post-quantum-migration-plan-for-threshold-bls-and-bls-based-randomness/75099": {
+   "snapshot": "https://web.archive.org/web/20261207215225/https://forum.dfinity.org/t/what-is-icps-post-quantum-migration-plan-for-threshold-bls-and-bls-based-randomness/75099",
+   "date": "2026-12-07"
+  },
+  "https://forum.polkadot.network/t/post-quantum-cryptography-roadmap-for-polkadot-and-jam/13232": {
+   "snapshot": "https://web.archive.org/web/20261209005419/https://forum.polkadot.network/t/post-quantum-cryptography-roadmap-for-polkadot-and-jam/13232",
+   "date": "2026-12-09"
+  },
+  "https://forum.stacks.org/t/future-proofing-stacks-toward-post-quantum-cryptography-readiness/18185": {
+   "snapshot": "https://web.archive.org/web/20251023210918/https://forum.stacks.org/t/future-proofing-stacks-toward-post-quantum-cryptography-readiness/18185",
+   "date": "2025-10-23"
+  },
+  "https://genoryn.io/v1/info": {
+   "snapshot": "https://web.archive.org/web/20261205115808/https://genoryn.io/v1/info",
+   "date": "2026-12-05"
+  },
+  "https://git.aere.network/aere-network/aere-research/src/commit/6e0f7d6363bfde59f4703c371648aa1bbcd58949/aips/AIP-20.md": {
+   "snapshot": "https://web.archive.org/web/20261204115538/https://git.aere.network/aere-network/aere-research/src/commit/6e0f7d6363bfde59f4703c371648aa1bbcd58949/aips/AIP-20.md",
+   "date": "2026-12-04"
+  },
+  "https://github.com/0xPolygon/Polygon-Improvement-Proposals": {
+   "snapshot": "https://web.archive.org/web/20260421104825/https://github.com/0xPolygon/Polygon-Improvement-Proposals",
+   "date": "2026-04-21"
+  },
+  "https://github.com/0xPolygon/bor/pull/2516": {
+   "snapshot": "https://web.archive.org/web/20261207112737/https://github.com/0xPolygon/bor/pull/2516",
+   "date": "2026-12-07"
+  },
+  "https://github.com/ArweaveTeam/arweave": {
+   "snapshot": "https://web.archive.org/web/20260924192612/https://github.com/ArweaveTeam/arweave",
+   "date": "2026-09-24"
+  },
+  "https://github.com/Beldex-Coin": {
+   "snapshot": "https://web.archive.org/web/20261209191625/https://github.com/Beldex-Coin",
+   "date": "2026-12-09"
+  },
+  "https://github.com/BuildOnBeam": {
+   "snapshot": "https://web.archive.org/web/20261204140708/https://github.com/BuildOnBeam",
+   "date": "2026-12-04"
+  },
+  "https://github.com/Conflux-Chain/CIPs": {
+   "snapshot": "https://web.archive.org/web/20251113002643/https://github.com/Conflux-Chain/CIPs",
+   "date": "2025-11-13"
+  },
+  "https://github.com/Conflux-Chain/conflux-rust": {
+   "snapshot": "https://web.archive.org/web/20260310075008/https://github.com/Conflux-Chain/conflux-rust",
+   "date": "2026-03-10"
+  },
+  "https://github.com/InjectiveLabs/injective-chain-releases": {
+   "snapshot": "https://web.archive.org/web/20260211090549/https://github.com/InjectiveLabs/injective-chain-releases",
+   "date": "2026-02-11"
+  },
+  "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/consensus/kvanta5p2qr.cpp#L192": {
+   "snapshot": "https://web.archive.org/web/20261204115636/https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/consensus/kvanta5p2qr.cpp#L192",
+   "date": "2026-12-04"
+  },
+  "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/consensus/tx_check.cpp": {
+   "snapshot": "https://web.archive.org/web/20261204115637/https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/consensus/tx_check.cpp",
+   "date": "2026-12-04"
+  },
+  "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/kernel/chainparams.cpp#L141": {
+   "snapshot": "https://web.archive.org/web/20261204115636/https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/kernel/chainparams.cpp#L141",
+   "date": "2026-12-04"
+  },
+  "https://github.com/Kvanta-Organization/Kvanta5-Core/releases/tag/1.0.0": {
+   "snapshot": "https://web.archive.org/web/20261204115636/https://github.com/Kvanta-Organization/Kvanta5-Core/releases/tag/1.0.0",
+   "date": "2026-12-04"
+  },
+  "https://github.com/Kvanta-Organization/Kvanta5-Core/releases/tag/1.0.3": {
+   "snapshot": "https://web.archive.org/web/20261203154225/https://github.com/Kvanta-Organization/Kvanta5-Core/releases/tag/1.0.3",
+   "date": "2026-12-03"
+  },
+  "https://github.com/MemeCore-Foundation/Go-MemeCore": {
+   "snapshot": "https://web.archive.org/web/20260504101121/https://github.com/MemeCore-Foundation/Go-MemeCore",
+   "date": "2026-05-04"
+  },
+  "https://github.com/Mercatura-Core/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/doc/mainnet-v1.0.0.md#L9": {
+   "snapshot": "https://web.archive.org/web/20261204115637/https://github.com/Mercatura-Core/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/doc/mainnet-v1.0.0.md#L9",
+   "date": "2026-12-04"
+  },
+  "https://github.com/Mercatura-Core/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/src/wallet/wallet.cpp#L4029": {
+   "snapshot": "https://web.archive.org/web/20261204115637/https://github.com/Mercatura-Core/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/src/wallet/wallet.cpp#L4029",
+   "date": "2026-12-04"
+  },
+  "https://github.com/Mercatura-Core/Mercatura-Core/releases/tag/v0.1.0-testnet1": {
+   "snapshot": "https://web.archive.org/web/20261204115637/https://github.com/Mercatura-Core/Mercatura-Core/releases/tag/v0.1.0-testnet1",
+   "date": "2026-12-04"
+  },
+  "https://github.com/MystenLabs/fastcrypto/pull/1001": {
+   "snapshot": "https://web.archive.org/web/20261205154539/https://github.com/MystenLabs/fastcrypto/pull/1001",
+   "date": "2026-12-05"
   }
  },
  "tried": {
@@ -117,6 +261,10 @@
   "https://docs.monad.xyz": "2026-12-09",
   "https://docs.stable.xyz/en/reference/mainnet-information": "2026-12-09",
   "https://docs.stable.xyz/en/reference/tokenomics": "2026-12-09",
-  "https://docs.thetatoken.org/llms.txt": "2026-12-09"
+  "https://docs.thetatoken.org/llms.txt": "2026-12-09",
+  "https://etc.blockscout.com/tx/0x120ca292224e17de96101e2ff3f34966a9e601001cc2519a73219bbbf055c4ad": "2026-12-11",
+  "https://explorer.qbitx.org/block/230000": "2026-12-11",
+  "https://explorer.qbitx.org/block/238938": "2026-12-11",
+  "https://github.com/Mercatura-Core/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/src/script/interpreter.cpp#L1776-L1803": "2026-12-11"
  }
 }
