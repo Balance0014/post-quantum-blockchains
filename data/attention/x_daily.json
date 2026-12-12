@@ -2,7 +2,7 @@
  "about": "Posts on X per day that match data/attention/query.txt, reposts left out. all: every language; en: lang:en; zh: lang:zh; other = all - en - zh. Cleaned: see flags.json (cleaning).",
  "source": "X API v2 full-archive counts (tweets/counts/all), then recent counts every two days",
  "start": "2018-01-01",
- "end": "2026-12-10",
+ "end": "2026-12-11",
  "days": [
   {
    "date": "2018-01-01",
@@ -22861,10 +22861,17 @@
   },
   {
    "date": "2026-12-10",
-   "all": 28505,
-   "en": 23365,
-   "zh": 2738,
-   "other": 2402
+   "all": 28444,
+   "en": 23310,
+   "zh": 2737,
+   "other": 2397
+  },
+  {
+   "date": "2026-12-11",
+   "all": 19853,
+   "en": 16220,
+   "zh": 1971,
+   "other": 1662
   }
  ]
 }
