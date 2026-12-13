@@ -380,6 +380,46 @@
   "https://github.com/RaoFoundation/subtensor/blob/8b2a978a98c0d94300dd7c68b190b24b974b7d02/docs/design/ml-dsa-accounts-spec.md": {
    "snapshot": "https://web.archive.org/web/20261204115430/https://github.com/RaoFoundation/subtensor/blob/8b2a978a98c0d94300dd7c68b190b24b974b7d02/docs/design/ml-dsa-accounts-spec.md",
    "date": "2026-12-04"
+  },
+  "https://github.com/Retium-Org/retium-sdk/blob/df8928846415964ee2afd0dc9d792beb14385406/crates/retium-sdk/src/key.rs#L1-L23": {
+   "snapshot": "https://web.archive.org/web/20261203154225/https://github.com/Retium-Org/retium-sdk/blob/df8928846415964ee2afd0dc9d792beb14385406/crates/retium-sdk/src/key.rs#L1-L23",
+   "date": "2026-12-03"
+  },
+  "https://github.com/Splendor-Protocol/splendor-quantum-blockchain/blob/ee3e84e2b58399cd5ea2f0e3c69958f06f1d0f39/core/crypto/mldsa.go": {
+   "snapshot": "https://web.archive.org/web/20261204115503/https://github.com/Splendor-Protocol/splendor-quantum-blockchain/blob/ee3e84e2b58399cd5ea2f0e3c69958f06f1d0f39/core/crypto/mldsa.go",
+   "date": "2026-12-04"
+  },
+  "https://github.com/Splendor-Protocol/splendor-quantum-blockchain/blob/ee3e84e2b58399cd5ea2f0e3c69958f06f1d0f39/readme.md#L11-L14": {
+   "snapshot": "https://web.archive.org/web/20261203154119/https://github.com/Splendor-Protocol/splendor-quantum-blockchain/blob/ee3e84e2b58399cd5ea2f0e3c69958f06f1d0f39/readme.md#L11-L14",
+   "date": "2026-12-03"
+  },
+  "https://github.com/SystemThreat/xCoin/blob/4e81e950d73e273011594cb7a93babb601b3357b/src/consensus/tx_check.cpp#L37-L72": {
+   "snapshot": "https://web.archive.org/web/20261204115403/https://github.com/SystemThreat/xCoin/blob/4e81e950d73e273011594cb7a93babb601b3357b/src/consensus/tx_check.cpp#L37-L72",
+   "date": "2026-12-04"
+  },
+  "https://github.com/SystemThreat/xCoin/blob/4e81e950d73e273011594cb7a93babb601b3357b/src/kernel/chainparams.cpp#L257": {
+   "snapshot": "https://web.archive.org/web/20261204115403/https://github.com/SystemThreat/xCoin/blob/4e81e950d73e273011594cb7a93babb601b3357b/src/kernel/chainparams.cpp#L257",
+   "date": "2026-12-04"
+  },
+  "https://github.com/XDC-Community/XIPs.github.io": {
+   "snapshot": "https://web.archive.org/web/20220902135126/https://github.com/XDC-Community/XIPs.github.io",
+   "date": "2022-09-02"
+  },
+  "https://github.com/XRPLF/rippled/commit/97d1770e895f616bde3470318c41d0c01d0f5688": {
+   "snapshot": "https://web.archive.org/web/20261203154012/https://github.com/XRPLF/rippled/commit/97d1770e895f616bde3470318c41d0c01d0f5688",
+   "date": "2026-12-03"
+  },
+  "https://github.com/XinFinOrg/XDPoSChain/tree/poc_falcon": {
+   "snapshot": "https://web.archive.org/web/20260331173141/https://github.com/XinFinOrg/XDPoSChain/tree/poc_falcon",
+   "date": "2026-03-31"
+  },
+  "https://github.com/abcmint/abcmint/blob/50594f47b04b1f0119804eafda9fc9d58ad712cb/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L179": {
+   "snapshot": "https://web.archive.org/web/20261204115325/https://github.com/abcmint/abcmint/blob/50594f47b04b1f0119804eafda9fc9d58ad712cb/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L179",
+   "date": "2026-12-04"
+  },
+  "https://github.com/abcmint/abcmint/blob/50594f47b04b1f0119804eafda9fc9d58ad712cb/src/main.cpp#L2836": {
+   "snapshot": "https://web.archive.org/web/20261203154013/https://github.com/abcmint/abcmint/blob/50594f47b04b1f0119804eafda9fc9d58ad712cb/src/main.cpp#L2836",
+   "date": "2026-12-03"
   }
  },
  "tried": {
@@ -404,6 +444,11 @@
   "https://github.com/Nexusoft/LLL-TAO/commit/bb66d7997ca6c005060a0d15ce2102de5d892b84": "2026-12-12",
   "https://github.com/Nexusoft/LLL-TAO/commit/fca429fbf523732eb4731c1092be41b3e061b880": "2026-12-12",
   "https://github.com/PiNetwork/PiRC/issues?q=quantum": "2026-12-12",
-  "https://github.com/RaoFoundation/subtensor/pull/3220": "2026-12-12"
+  "https://github.com/RaoFoundation/subtensor/pull/3220": "2026-12-12",
+  "https://github.com/RaoFoundation/subtensor/pull/3291": "2026-12-13",
+  "https://github.com/RaoFoundation/subtensor/releases/tag/v488": "2026-12-13",
+  "https://github.com/Retium-Org/retium-sdk/blob/e7ffd7bf2a2d9b5c4ff8db12c9094627866704f1/crates/retium-sdk/src/key.rs#L1-L15": "2026-12-13",
+  "https://github.com/SystemThreat/xCoin/blob/4e81e950d73e273011594cb7a93babb601b3357b/src/script/interpreter.h#L221-L222": "2026-12-13",
+  "https://github.com/abcmint/abcmint/commit/10a7c34": "2026-12-13"
  }
 }
