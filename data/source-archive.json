@@ -420,6 +420,158 @@
   "https://github.com/abcmint/abcmint/blob/50594f47b04b1f0119804eafda9fc9d58ad712cb/src/main.cpp#L2836": {
    "snapshot": "https://web.archive.org/web/20261203154013/https://github.com/abcmint/abcmint/blob/50594f47b04b1f0119804eafda9fc9d58ad712cb/src/main.cpp#L2836",
    "date": "2026-12-03"
+  },
+  "https://github.com/akash-network/AEP": {
+   "snapshot": "https://web.archive.org/web/20250120234110/https://github.com/akash-network/AEP",
+   "date": "2025-01-20"
+  },
+  "https://github.com/akash-network/node": {
+   "snapshot": "https://web.archive.org/web/20260722021005/https://github.com/akash-network/node",
+   "date": "2026-07-22"
+  },
+  "https://github.com/algorand/go-algorand/releases/tag/v5.0.0-stable": {
+   "snapshot": "https://web.archive.org/web/20261209092004/https://github.com/algorand/go-algorand/releases/tag/v5.0.0-stable",
+   "date": "2026-12-09"
+  },
+  "https://github.com/algorand/go-algorand/releases/tag/v5.1.1-stable": {
+   "snapshot": "https://web.archive.org/web/20261207112943/https://github.com/algorand/go-algorand/releases/tag/v5.1.1-stable",
+   "date": "2026-12-07"
+  },
+  "https://github.com/anza-xyz/solana-sdk/pull/537": {
+   "snapshot": "https://web.archive.org/web/20261205135515/https://github.com/anza-xyz/solana-sdk/pull/537",
+   "date": "2026-12-05"
+  },
+  "https://github.com/aptos-foundation/AIPs/blob/d21eb9fff5d1dee3936d76ad85a59f97c7d1cc5a/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md": {
+   "snapshot": "https://web.archive.org/web/20261204115611/https://github.com/aptos-foundation/AIPs/blob/d21eb9fff5d1dee3936d76ad85a59f97c7d1cc5a/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md",
+   "date": "2026-12-04"
+  },
+  "https://github.com/aptos-foundation/AIPs/commit/6d5186529c796c724df69524aec2d3e3a94bc70f": {
+   "snapshot": "https://web.archive.org/web/20261207113626/https://github.com/aptos-foundation/AIPs/commit/6d5186529c796c724df69524aec2d3e3a94bc70f",
+   "date": "2026-12-07"
+  },
+  "https://github.com/aptos-labs/aptos-core/pull/18293": {
+   "snapshot": "https://web.archive.org/web/20261207000025/https://github.com/aptos-labs/aptos-core/pull/18293",
+   "date": "2026-12-07"
+  },
+  "https://github.com/aptos-labs/aptos-core/pull/18300": {
+   "snapshot": "https://web.archive.org/web/20261207000025/https://github.com/aptos-labs/aptos-core/pull/18300",
+   "date": "2026-12-07"
+  },
+  "https://github.com/aptos-labs/aptos-core/releases/tag/aptos-node-v1.41.5": {
+   "snapshot": "https://web.archive.org/web/20261204115007/https://github.com/aptos-labs/aptos-core/releases/tag/aptos-node-v1.41.5",
+   "date": "2026-12-04"
+  },
+  "https://github.com/asentum-network/asentum-connect/blob/915320a2327f31f5f391810c6ad1abf53fa33dee/README.md#L165": {
+   "snapshot": "https://web.archive.org/web/20261204115637/https://github.com/asentum-network/asentum-connect/blob/915320a2327f31f5f391810c6ad1abf53fa33dee/README.md#L165",
+   "date": "2026-12-04"
+  },
+  "https://github.com/asentum-network/social/blob/4c7faf0f808fcba4f7c79778fb10712e0502f4ed/README.md": {
+   "snapshot": "https://web.archive.org/web/20261204115637/https://github.com/asentum-network/social/blob/4c7faf0f808fcba4f7c79778fb10712e0502f4ed/README.md",
+   "date": "2026-12-04"
+  },
+  "https://github.com/ava-labs/avalanchego": {
+   "snapshot": "https://web.archive.org/web/20261201011324/https://github.com/ava-labs/avalanchego",
+   "date": "2026-12-01"
+  },
+  "https://github.com/avalanche-foundation/ACPs": {
+   "snapshot": "https://web.archive.org/web/20250718064434/https://github.com/avalanche-foundation/ACPs",
+   "date": "2025-07-18"
+  },
+  "https://github.com/avalanche-foundation/ACPs/pull/278": {
+   "snapshot": "https://web.archive.org/web/20261207203933/https://github.com/avalanche-foundation/ACPs/pull/278",
+   "date": "2026-12-07"
+  },
+  "https://github.com/bitcoin-sv/bitcoin-sv": {
+   "snapshot": "https://web.archive.org/web/20260520110331/https://github.com/bitcoin-sv/bitcoin-sv",
+   "date": "2026-05-20"
+  },
+  "https://github.com/bitcoin/bips/blob/e7263a4cfe500c89e4269889244606953691ca33/bip-0360.mediawiki": {
+   "snapshot": "https://web.archive.org/web/20261202231632/https://github.com/bitcoin/bips/blob/e7263a4cfe500c89e4269889244606953691ca33/bip-0360.mediawiki",
+   "date": "2026-12-02"
+  },
+  "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki": {
+   "snapshot": "https://web.archive.org/web/20261211092022/https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki",
+   "date": "2026-12-11"
+  },
+  "https://github.com/bitcoin/bips/pull/2294": {
+   "snapshot": "https://web.archive.org/web/20261204170614/https://github.com/bitcoin/bips/pull/2294",
+   "date": "2026-12-04"
+  },
+  "https://github.com/bitcoin/bitcoin/pull/33163": {
+   "snapshot": "https://web.archive.org/web/20261202231632/https://github.com/bitcoin/bitcoin/pull/33163",
+   "date": "2026-12-02"
+  },
+  "https://github.com/bitcoinsSG/Kaspas-Phase-I-Towards-Quantum-Resiliency": {
+   "snapshot": "https://web.archive.org/web/20250905215402/https://github.com/bitcoinsSG/Kaspas-Phase-I-Towards-Quantum-Resiliency",
+   "date": "2025-09-05"
+  },
+  "https://github.com/bitjson/quantumroot": {
+   "snapshot": "https://web.archive.org/web/20260428215059/https://github.com/bitjson/quantumroot",
+   "date": "2026-04-28"
+  },
+  "https://github.com/bitwaylabs/bitway": {
+   "snapshot": "https://web.archive.org/web/20250904063814/https://github.com/bitwaylabs/bitway",
+   "date": "2025-09-04"
+  },
+  "https://github.com/blueshift-gg/solana-winternitz-vault": {
+   "snapshot": "https://web.archive.org/web/20260331072424/https://github.com/blueshift-gg/solana-winternitz-vault",
+   "date": "2026-03-31"
+  },
+  "https://github.com/bnb-chain/BEPs/blob/49c3369326be966d988cdd63801e858f45c3bacb/BEPs/BEP-736.md": {
+   "snapshot": "https://web.archive.org/web/20261207103729/https://github.com/bnb-chain/BEPs/blob/49c3369326be966d988cdd63801e858f45c3bacb/BEPs/BEP-736.md",
+   "date": "2026-12-07"
+  },
+  "https://github.com/bnb-chain/BEPs/pull/713": {
+   "snapshot": "https://web.archive.org/web/20261207103521/https://github.com/bnb-chain/BEPs/pull/713",
+   "date": "2026-12-07"
+  },
+  "https://github.com/bnb-chain/BEPs/pull/736": {
+   "snapshot": "https://web.archive.org/web/20261207174357/https://github.com/bnb-chain/BEPs/pull/736",
+   "date": "2026-12-07"
+  },
+  "https://github.com/bttcprotocol/bttc": {
+   "snapshot": "https://web.archive.org/web/20240804151715/https://github.com/bttcprotocol/bttc",
+   "date": "2024-08-04"
+  },
+  "https://github.com/bttcprotocol/bttc-docs": {
+   "snapshot": "https://web.archive.org/web/20241223065954/https://github.com/bttcprotocol/bttc-docs",
+   "date": "2024-12-23"
+  },
+  "https://github.com/bttcprotocol/delivery": {
+   "snapshot": "https://web.archive.org/web/20241223065954/https://github.com/bttcprotocol/delivery",
+   "date": "2024-12-23"
+  },
+  "https://github.com/burnt-labs/xion/blob/b5ce16d26f9bd33a1d2631df36355a507a02c63b/go.mod#L43": {
+   "snapshot": "https://web.archive.org/web/20261204062933/https://github.com/burnt-labs/xion/blob/b5ce16d26f9bd33a1d2631df36355a507a02c63b/go.mod#L43",
+   "date": "2026-12-04"
+  },
+  "https://github.com/burnt-labs/xion/releases/tag/v32.0.0": {
+   "snapshot": "https://web.archive.org/web/20261204062933/https://github.com/burnt-labs/xion/releases/tag/v32.0.0",
+   "date": "2026-12-04"
+  },
+  "https://github.com/canton-foundation/cips": {
+   "snapshot": "https://web.archive.org/web/20260504212414/https://github.com/canton-foundation/cips",
+   "date": "2026-05-04"
+  },
+  "https://github.com/cardano-foundation/CIPs/pull/1242": {
+   "snapshot": "https://web.archive.org/web/20261207110125/https://github.com/cardano-foundation/CIPs/pull/1242",
+   "date": "2026-12-07"
+  },
+  "https://github.com/cardano-foundation/CIPs/pull/1300": {
+   "snapshot": "https://web.archive.org/web/20261207110036/https://github.com/cardano-foundation/CIPs/pull/1300",
+   "date": "2026-12-07"
+  },
+  "https://github.com/cardano-foundation/CIPs/pull/1320": {
+   "snapshot": "https://web.archive.org/web/20261210072556/https://github.com/cardano-foundation/CIPs/pull/1320",
+   "date": "2026-12-10"
+  },
+  "https://github.com/cardano-foundation/CIPs/pull/1341": {
+   "snapshot": "https://web.archive.org/web/20261209083750/https://github.com/cardano-foundation/CIPs/pull/1341",
+   "date": "2026-12-09"
+  },
+  "https://github.com/cardano-foundation/CIPs/pull/441": {
+   "snapshot": "https://web.archive.org/web/20261204152318/https://github.com/cardano-foundation/CIPs/pull/441",
+   "date": "2026-12-04"
   }
  },
  "tried": {
@@ -449,6 +601,8 @@
   "https://github.com/RaoFoundation/subtensor/releases/tag/v488": "2026-12-13",
   "https://github.com/Retium-Org/retium-sdk/blob/e7ffd7bf2a2d9b5c4ff8db12c9094627866704f1/crates/retium-sdk/src/key.rs#L1-L15": "2026-12-13",
   "https://github.com/SystemThreat/xCoin/blob/4e81e950d73e273011594cb7a93babb601b3357b/src/script/interpreter.h#L221-L222": "2026-12-13",
-  "https://github.com/abcmint/abcmint/commit/10a7c34": "2026-12-13"
+  "https://github.com/abcmint/abcmint/commit/10a7c34": "2026-12-13",
+  "https://github.com/cardano-foundation/CIPs/blob/09adeffd14c0d57c9fd6ce0944e9f24be421e634/CIP-0206/README.md": "2026-12-14",
+  "https://github.com/cardano-foundation/CIPs/tree/master/CPS-0027": "2026-12-14"
  }
 }
