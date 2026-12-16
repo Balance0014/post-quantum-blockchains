@@ -803,7 +803,9 @@ test.describe('Sharing and citing', () => {
     const pop = page.locator('#sh-fig-stages');
     await expect(pop).toBeVisible();
     await pop.locator('[data-shu]').click();
-    expect(await clip(page)).toBe(`https://balance0014.github.io/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}#fig-stages`);
+    const said = await clip(page), link = `https://balance0014.github.io/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}#fig-stages`;
+    expect(said.endsWith(link), said).toBe(true);
+    expect(said.slice(0, -link.length).trimEnd(), 'the chart\'s share text, then the link (12-16)').toBe(await pop.locator('[data-shu]').getAttribute('data-t'));
     await pop.locator('.sp-cite > summary').click();
     await expect(pop.locator('.sp-cite pre')).toHaveCount(3);
     await expect(pop.locator('.sp-cite pre').nth(0)).toHaveText(lang === 'zh'
@@ -819,7 +821,7 @@ test.describe('Sharing and citing', () => {
     await expect(b).toBeFocused();
   });
 
-  test('A chain page keeps its own card as the link preview (chain, stage, date) but offers no image to download; the share panel ends with our address, version, date and ID, once (not in the hero)', async ({ page, u, request, lang }) => {
+  test('A chain page keeps its own card as the link preview but offers no image to download; the share panel ends with our address, version, date and ID, once (not in the hero)', async ({ page, u, request, lang }) => {
     await page.goto(u('chains/bitcoin/'));
     const og = await page.locator('meta[property="og:image"]').getAttribute('content');
     // the card is drawn at deploy time (0.7.5) at og/<lang>/chains/<id>.png

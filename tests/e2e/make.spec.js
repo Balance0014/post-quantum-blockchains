@@ -1,6 +1,7 @@
 // 0.7.5 sharing, checked in both languages (requirement: 需求_0.7.5_分享传播.md):
-//  - /make/ draws the image in the page: six styles, X landscape and Telegram square, an optional name; text on a posted image is
-//    never under 2% of its width; the ready text keeps to its length and punctuation rules;
+//  - /make/ draws the image in the page: seven styles, X landscape and Telegram square, an optional name; text on a posted image
+//    is never under 2% of its width; image and ready text use plain words, none of our own stage names (12-16 design);
+//    the ready text starts with the conclusion and fits one post on X;
 //    the address keeps every choice, so the link reopens the same image; the ready text carries the landing link.
 //  - Each single filter and every top-20 pair has a page at a real path (/view/stage-4/, /compare/bitcoin-vs-ethereum/), kept
 //    out of search engines; the general pages (/view/?…, /compare/?c=…) show any other combination.
@@ -13,61 +14,136 @@ const canvas = (page) => page.evaluate(() => { const c = document.getElementById
 const drawn = (page) => expect(page.locator('#mk-dl')).toBeEnabled({ timeout: 20000 });
 
 test.describe('Sharing: the image maker, view and compare pages', () => {
-  test('No image cuts a sentence, leaves an empty band or draws its headline or key values too small: every chain, number, view, comparison of the top 20, the timeline and every news item', async ({ page, u }) => {
+  test('No image cuts a sentence, leaves an empty band, uses our own stage words or goes under the smallest text size; its footer is one line, the address: every chain, number, view, comparison of the top 20, the timeline and every news item, in all three sizes', async ({ page, u, lang }) => {
     // 专页 12-10: a shared image never ends text in "…"; cards.js keeps whole sentences and records in PQCards.cuts what it
     // could not fit, and scripts/site/og_cards.js fails the deploy on any (the link-preview cards); this covers the maker's images
-    test.setTimeout(240000);
+    test.setTimeout(480000);
     await page.goto(u('make/'));
     await drawn(page);
-    const cuts = await page.evaluate(async () => {
-      const P = window.PQCards, out = [], t20 = P.top20().map((c) => c.id);
-      const jobs = [];
-      for (const z of ['x', 'tg']) {
-        for (const c of D.chains) jobs.push({ kind: 'chain', size: z, id: c.id });
-        for (const n of NUMS()) jobs.push({ kind: 'number', size: z, n: n.id });
-        for (const s of ['top20', 'native']) for (const g of ['stage', 'fam', 'use', 'cat']) jobs.push({ kind: 'overview', size: z, scope: s, group: g });
-        jobs.push({ kind: 'gov', size: z });
-        for (const f of D.flash || []) jobs.push({ kind: 'flash', size: z, e: f.slug });
-        // a 16:9 comparison holds 3 chains (4 take the square: the maker switches them)
-        for (let i = 0; i + 4 <= t20.length; i++) jobs.push({ kind: 'compare', size: z, scope: 'pick', ids: t20.slice(i, i + (z === 'x' ? 3 : 4)) });
-        for (let i = 1; i < t20.length; i++) jobs.push({ kind: 'compare', size: z, scope: 'pick', ids: [t20[0], t20[i]] });
-      }
-      // a reader can compare any chains: the square fits every pick (120 picks of 2 to 4 from all chains, a fixed seed);
-      // a 16:9 pick that does not fit takes the square in the maker (tested below), so 16:9 is held to the top 20 above
+    const r = await page.evaluate(async () => {
+      const P = window.PQCards, out = [], t20 = D.chains.filter((c) => c.rank != null).sort((a, b) => a.rank - b.rank).slice(0, 20).map((c) => c.id), root = D.site_url.replace(/^https?:\/\//, '');
+      const qs = ['k=gov'];
+      for (const c of D.chains) qs.push(`k=chain&c=${c.id}`);
+      for (const n of NUMS()) qs.push(`k=number&n=${n.id}`);
+      for (const s of ['top20', 'native']) for (const g of ['stage', 'fam', 'use', 'cat']) qs.push(`k=overview&s=${s}&g=${g}`);
+      for (const f of D.flash || []) qs.push(`k=flash&e=${f.slug}`);
+      for (let i = 0; i + 4 <= t20.length; i++) qs.push(`k=compare&c=${t20.slice(i, i + 4).join(',')}`);
+      for (let i = 1; i < t20.length; i++) qs.push(`k=compare&c=${t20[0]},${t20[i]}`);
+      for (const d of mkDz().slice(0, 12)) qs.push(`k=designer&p=${d[2]}`);
+      // a reader can compare any chains: 120 picks of 2 to 4 from all chains, a fixed seed, and the longest names
       const all = D.chains.map((c) => c.id); let seed = 7; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
-      for (let k = 0; k < 120; k++) { const pick = new Set(); while (pick.size < 2 + (k % 3)) pick.add(all[Math.floor(rnd() * all.length)]); jobs.push({ kind: 'compare', size: 'tg', scope: 'pick', ids: [...pick] }); }
-      // and no empty band taller than 22% of the image between the first and last thing drawn (the blank-band lesson, 12-10)
-      for (const j of jobs) { await P.draw(j); for (const t of P.cuts) out.push(`${JSON.stringify(j)}: ${t}`); if (P.band > 0.22) out.push(`${JSON.stringify(j)}: empty band ${P.band}`);
-        if (j.kind === 'compare' && P.rows !== 5) out.push(`${JSON.stringify(j)}: ${P.rows} of 5 rows`);
-        // readable at 360 px wide (专页 12-10, option A): on 16:9 the headline at least 34 px and the key values (the stage,
-        // "can holders use it", the big figure, chain names on a comparison) at least 30; on the square 30 and 27. The hook
-        // (the question pointing back to the site) counts as key. Body text keeps the 24 / 22 floor; only the footer fine
-        // print is exempt. The government timeline, and overviews by family or category, have no key value of these kinds
-        const MIN = { x: { head: 34, key: 30, hook: 30 }, tg: { head: 30, key: 27, hook: 27 } }[j.size], noKey = j.kind === 'gov' || (j.kind === 'overview' && !['stage', 'use'].includes(j.group));
-        // every published exposure figure (and, on a chain's image, its stage rule) names its source on the image (专页 12-10)
-        for (const id of j.kind === 'chain' ? [j.id] : j.kind === 'compare' ? j.ids : []) { const e = FACT.exposed(P.chainOf(id));
-          if (e.srcL && (j.kind === 'chain' || e.big) && !P.shown.includes(`expo-src:${id}`)) out.push(`${JSON.stringify(j)}: no source for what ${id} still exposes`); }
-        // 专页 12-10: a source names its publisher, never a bare domain; a ▲ has its key on the image; a row's label never
-        // ends in "·" with its count on the next line; a figure is not printed again in the line under it
-        for (const s of P.shown.filter((t) => t.startsWith('src:'))) if (/^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(s.slice(4).trim())) out.push(`${JSON.stringify(j)}: source is a bare domain: ${s.slice(4)}`);
-        if (P.shown.includes('up-mark') && !P.shown.includes('up-key')) out.push(`${JSON.stringify(j)}: ▲ without its key`);
-        for (const s of P.shown.filter((t) => t.startsWith('addr:'))) if (s.includes('/make/')) out.push(`${JSON.stringify(j)}: the image links to the maker: ${s.slice(5)}`);
-        for (const s of P.shown.filter((t) => t.startsWith('tab:'))) if (/(^\s*·|·\s*$)/.test(s.slice(4))) out.push(`${JSON.stringify(j)}: row label split at "·": ${s.slice(4)}`);
-        const big = (P.shown.find((t) => t.startsWith('big:')) || '').slice(4), wt = (P.shown.find((t) => t.startsWith('what:')) || '').slice(5);
-        if (big && String(j.n || '').startsWith('expo-') && wt.includes(big)) out.push(`${JSON.stringify(j)}: the figure ${big} is printed again under it`);
-        for (const k of ['head', 'key', 'hook']) { const v = P.roles[k];
-          if (v == null) { if (k !== 'key' || !noKey) out.push(`${JSON.stringify(j)}: no ${k} recorded`); } else if (v < MIN[k]) out.push(`${JSON.stringify(j)}: ${k} ${v} px, under ${MIN[k]}`); } }
-      return { n: jobs.length, out };
+      for (let k = 0; k < 120; k++) { const pick = new Set(); while (pick.size < 2 + (k % 3)) pick.add(all[Math.floor(rnd() * all.length)]); qs.push(`k=compare&c=${[...pick].join(',')}`); }
+      const long = D.chains.slice().sort((a, b) => name(b).length - name(a).length).map((c) => c.id);
+      qs.push(`k=compare&c=${long[0]},${long[1]}`, `k=compare&c=${long.slice(0, 4).join(',')}`);
+      // our own words for the stages, and "safe" (requirement 12-16): on no image
+      const JARGON = /\bstages? ?\d|opt[- ]?in\b|mainnet default|\bsafe|\bsecur|阶段|主网可选|主网默认|原生抗量子|安全/i;
+      let n = 0;
+      for (const q of qs) for (const size of ['x', 'tg', 'og']) {
+        const j = { ...window.PQMK.job(q), size }, id = `${q} ${size}`, floor = size === 'tg' ? 22 : 24; n++;
+        await P.draw(j);
+        for (const t of P.cuts) out.push(`${id}: ${t}`);
+        // no empty band taller than 22% of the image between the first and last thing drawn (the blank-band lesson, 12-10)
+        if (P.band > 0.22) out.push(`${id}: empty band ${P.band}`);
+        if (P.minFont < floor) out.push(`${id}: text at ${P.minFont} px, under ${floor}`);
+        if (!P.foot || P.foot.lines !== 1 || !P.foot.text.startsWith(root)) out.push(`${id}: footer ${JSON.stringify(P.foot)} is not one line with the address`);
+        if (/\/make\//.test((P.foot || {}).text)) out.push(`${id}: the image links to the maker`);
+        // nothing but the address under the figure: no date, version, licence, source or call to action
+        for (const t of P.texts.filter((t) => t !== P.foot.text)) if (JARGON.test(t) || /…|CC BY|@balance0014|\d{4}-\d\d-\d\d|github/i.test(t)) out.push(`${id}: "${t}"`);
+        // no number is printed twice (the steps' own names, "Round 2", are labels, not facts)
+        const said = PQSay.of(j.f), nums = PQSay.plain([said.h, ...[].concat(said.sub || '')].join(' ')).match(/\d[\d.,]*\d|\d{2,}/g) || [];
+        if (new Set(nums).size !== nums.length) out.push(`${id}: a number appears twice: ${nums.join(' ')}`);
+      }
+      return { n, out };
     });
-    expect(cuts.n).toBeGreaterThan(300);
-    expect(cuts.out).toEqual([]);
+    expect(r.n).toBeGreaterThan(900);
+    expect(r.out).toEqual([]);
   });
 
-  test('/make/ draws each of the six styles in both sizes with legible text, and the address reopens the same image', async ({ page, u }) => {
+  test('A chain whose official wallet does not support its signatures says so in the headline, and the words of every image follow the data', async ({ page, u, lang }) => {
+    await page.goto(u('make/'));
+    await drawn(page);
+    const out = await page.evaluate(() => {
+      const bad = [];
+      for (const c of D.chains) {
+        const o = PQSay.of({ t: 'chain', c: mini(c) }), h = PQSay.plain(o.h), u = c.card.u;
+        if (u === 'nowallet' && !/official wallet|官方钱包/.test(h)) bad.push(`${c.id}: the headline leaves out the wallet: ${h}`);
+        if (u === 'notool' && !/official tool|官方工具/.test(h)) bad.push(`${c.id}: the headline leaves out the tool: ${h}`);
+        if (c.stage < 4 && o.tone !== 'no') bad.push(`${c.id}: not orange`);
+        if (c.stage >= 4 && o.tone !== 'yes') bad.push(`${c.id}: not green`);
+        if (o.fig.at !== c.stage) bad.push(`${c.id}: stands on step ${o.fig.at}, stage ${c.stage}`);
+      }
+      return bad;
+    });
+    expect(out).toEqual([]);
+  });
+
+  test('All text on the images meets WCAG AA on the ground it is drawn on (12-16)', async ({ page, u }) => {
+    await page.goto(u('make/'));
+    await drawn(page);
+    const low = await page.evaluate(() => {
+      const C = window.PQCards.colors, lum = (h) => { const v = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+      const cr = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+      return [['ink', C.ink], ['ink2', C.ink2], ['bold', C.bold], ['foot', C.foot], ['label', C.label], ...Object.entries(C.TONE).map(([k, v]) => [k, v[0]])].map(([k, c]) => [k, cr(c, C.bg)]).filter(([, r]) => r < 4.5);
+    });
+    expect(low).toEqual([]);
+  });
+
+  test('The card of the 20 largest chains holds whatever number is live: none, one, three, four or ten, with or without an official wallet (12-16)', async ({ page, u }) => {
+    await page.goto(u('make/'));
+    await drawn(page);
+    const bad = await page.evaluate(async () => {
+      const P = window.PQCards, out = [];
+      const live = (n, half) => [...D.chains].filter((c) => c.rank != null).sort((a, b) => a.rank - b.rank).slice(0, 20).sort((a, b) => name(b).length - name(a).length).slice(0, n).map((c, i) => ({ id: c.id, n: name(c), s: 4, u: i >= n - half ? 'nowallet' : 'switch' }));
+      for (const [n, half] of [[0, 0], [1, 0], [1, 1], [3, 0], [3, 1], [4, 0], [4, 1], [10, 2]]) for (const size of ['og', 'x', 'tg']) for (const q of ['k=number&n=top20', 'k=overview&s=top20']) {
+        const j = { ...window.PQMK.job(q), size }, id = `${n} live, ${half} without a wallet, ${q}, ${size}`; j.f = { ...j.f, can: live(n, half) };
+        await P.draw(j);
+        out.push(...P.cuts.map((t) => `${id}: ${t}`), ...PQSay.faults(PQSay.of(j.f)).map((t) => `${id}: ${t}`));
+        if (P.band > 0.22) out.push(`${id}: empty band ${P.band}`);
+        if (P.minFont < (size === 'tg' ? 22 : 24)) out.push(`${id}: text at ${P.minFont} px`);
+        if (!P.foot || P.foot.lines !== 1) out.push(`${id}: the footer is not one line`);
+      }
+      return out;
+    });
+    expect(bad).toEqual([]);
+  });
+
+  test('/make/ with "Pick my own" and no chain yet: an empty state, with no image, text, link or button left from before (12-16)', async ({ page, u, lang }) => {
+    for (const [q, n] of [['k=overview&s=pick', 1], ['k=compare&c=bitcoin', 2], ['k=chain', 1]]) {
+      await page.goto(u('make/?k=chain&c=ethereum'));
+      await drawn(page);
+      await page.goto(u(`make/?${q}`));
+      if (q === 'k=chain') { // this style opens with a chain: take it off
+        await drawn(page);
+        await page.locator('#mk-on .chip-x').first().click();
+      }
+      await expect(page.locator('#mk-none'), q).toBeVisible();
+      await expect(page.locator('#mk-none')).toContainText(lang === 'zh' ? `至少加 ${n} 条` : n === 1 ? 'Add a chain' : `at least ${n} chains`);
+      await expect(page.locator('#mk-cv')).toBeHidden();
+      await expect(page.locator('#mk-wait')).toBeHidden();
+      await expect(page.locator('#mk-land-p')).toBeHidden();
+      expect(await page.locator('#mk-text').inputValue(), q).toBe('');
+      for (const id of ['mk-dl', 'mk-copy-t']) await expect(page.locator(`#${id}`)).toBeDisabled();
+      for (const id of ['mk-x', 'mk-tg']) expect(await page.locator(`#${id}`).getAttribute('href'), `${q} ${id}`).toBe(null);
+    }
+    // the same when the reader switches to "Pick my own" on the page; adding a chain brings everything back
+    await page.goto(u('make/?k=overview'));
+    await drawn(page);
+    await page.locator('[data-mk="scope"][data-v="pick"]').click();
+    await expect(page.locator('#mk-none')).toBeVisible();
+    await page.locator('#mk-q').fill('Bitcoin');
+    await page.locator('#mk-q').dispatchEvent('change');
+    await drawn(page);
+    await expect(page.locator('#mk-none')).toBeHidden();
+    await expect(page.locator('#mk-cv')).toBeVisible();
+    await expect(page.locator('#mk-text')).toHaveValue(/post-quantum-blockchains/);
+    await expect(page.locator('#mk-x')).toHaveAttribute('href', /intent\/tweet/);
+  });
+
+  test('/make/ draws each of the seven styles in both sizes with legible text, and the address reopens the same image', async ({ page, u }) => {
     await page.goto(u('make/'));
     await drawn(page);
     expect(await canvas(page)).toEqual([1200, 675]);
-    const styles = [['overview', ''], ['overview', '&g=fam'], ['overview', '&s=native&g=use'], ['number', '&n=use'], ['flash', ''], ['gov', ''], ['compare', '&c=bitcoin,ethereum,solana'], ['chain', '&c=bitcoin']];
+    const styles = [['overview', ''], ['overview', '&g=fam'], ['overview', '&s=native&g=use'], ['number', '&n=use'], ['flash', ''], ['gov', ''], ['compare', '&c=bitcoin,ethereum,solana'], ['compare', '&c=bitcoin,ethereum,solana,xrp-ledger'], ['designer', '&p=jintai-ding'], ['chain', '&c=bitcoin']];
     for (const [k, extra] of styles) {
       for (const z of ['x', 'tg']) {
         await page.goto(u(`make/?k=${k}${extra}&z=${z}`));
@@ -101,12 +177,12 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     await expect(page.locator('#mk-by')).toHaveValue('@alice');
   });
 
-  test('Every ready text keeps to the length and punctuation rules: every chain, number, news item, view and comparison', async ({ page, u, lang }) => {
-    // 专页 12-10: the link counts as 23 characters, as X counts it; the rest keeps to 120 (zh) and 240 (en)
+  test('Every ready text starts with the conclusion, uses plain words and fits one post on X: every chain, number, news item, view and comparison', async ({ page, u, lang }) => {
+    // 12-16: at most 280 as X counts: a link is 23 characters, a Chinese character is 2
     await page.goto(u('make/'));
     await drawn(page);
     const bad = await page.evaluate(() => {
-      const t20 = window.PQCards.top20().map((c) => c.id), qs = ['k=gov'];
+      const t20 = D.chains.filter((c) => c.rank != null).sort((a, b) => a.rank - b.rank).slice(0, 20).map((c) => c.id), qs = ['k=gov'];
       for (const c of D.chains) qs.push(`k=chain&c=${c.id}`);
       for (const n of NUMS()) qs.push(`k=number&n=${n.id}`);
       for (const f of D.flash || []) qs.push(`k=flash&e=${f.slug}`);
@@ -115,7 +191,14 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
       for (let i = 0; i + 4 <= t20.length; i++) qs.push(`k=compare&c=${t20.slice(i, i + 4).join(',')}`, `k=compare&c=${t20.slice(i, i + 3).join(',')}`);
       const out = [];
       for (const q of qs) {
-        const { text, land, cap, url } = window.PQMK.text(q), n = [...text.replace(land, '')].length + url;
+        const { text, land, cap, url } = window.PQMK.text(q), bare = text.replace(land, ''), first = bare.split('\n')[0];
+        // counted here on its own, not with the site's counter (say.js)
+        const n = [...bare].reduce((k, ch) => k + (/[\u0000-\u10ff\u2000-\u200d\u2010-\u201f\u2032-\u2037]/.test(ch) ? 1 : 2), 0) + url;
+        if (cap !== 280 || url !== 23) out.push(`${q}: counts to ${cap}, a link as ${url}`);
+        if (!/[.。?？]$/.test(first)) out.push(`${q}: does not start with a whole sentence: ${first}`);
+        if (/\bstages? ?\d|opt[- ]?in\b|mainnet default|\bsafe|\bsecur|阶段|主网可选|主网默认|原生抗量子|安全/i.test(bare)) out.push(`${q}: site wording: ${text}`);
+        if (/…|\$[A-Z]/.test(text)) out.push(`${q}: cut or with a cashtag: ${text}`);
+        if (PQSay.of(window.PQMK.job(q).f).post !== bare.trimEnd()) out.push(`${q}: the text and the image are not from the same facts`);
         if (!text.includes(land)) out.push(`${q}: the link is missing`);
         if (n > cap) out.push(`${q}: ${n} > ${cap}: ${text}`);
         if (/[「」『』【】→#]|——|……/.test(text)) out.push(`${q}: banned punctuation: ${text}`);
@@ -134,8 +217,8 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
       const text = await page.locator('#mk-text').inputValue();
       const link = await page.locator('#mk-land').getAttribute('href');
       expect(text, `${q}: the link is in the text`).toContain(link);
-      // at most 120 characters in Chinese and 240 in English, the link counted as 23 as X counts it
-      expect([...text.replace(link, '')].length + 23, `${q}: length`).toBeLessThanOrEqual(lang === 'zh' ? 120 : 240);
+      // at most 280 as X counts it: a Chinese character 2, the link 23
+      expect([...text.replace(link, '')].reduce((n, ch) => n + (ch.codePointAt(0) > 0x10ff && !/[\u2010-\u201f]/.test(ch) ? 2 : 1), 0) + 23, `${q}: length`).toBeLessThanOrEqual(280);
       expect(text, `${q}: no 「」『』【】, ——, …… or →, no hashtags`).not.toMatch(/[「」『』【】→#]|——|……/);
       // the link opens the page in the same language
       expect(link.includes('/post-quantum-blockchains/zh/'), `${q}: language of the link`).toBe(lang === 'zh');
@@ -254,27 +337,21 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     }
   });
 
-  test('A chain listed in the last 14 days carries the "New" tag on its page and on its image (a fixture: listed today)', async ({ page, u }) => {
-    // no chain of the 20 largest is new, and the real dates age out: the fixture marks Bitcoin as listed on the data's date
+  test('A chain listed in the last 14 days carries the "New" tag on its page (a fixture: listed today)', async ({ page, u }) => {
+    // no chain of the 20 largest is new, and the real dates age out: the fixture marks Bitcoin as listed on the data's date.
+    // The image says one thing (12-16 design), so the tag is on the page only
     await page.goto(u('make/'));
     await drawn(page);
-    const r = await page.evaluate(async () => { const c = window.PQCards.chainOf('bitcoin'), was = c.listed; c.listed = D.asof;
-      const tag = newTag(c); await window.PQCards.draw({ kind: 'chain', size: 'x', id: 'bitcoin' }); const x = window.PQCards.shown.includes('new:bitcoin');
-      await window.PQCards.draw({ kind: 'chain', size: 'tg', id: 'bitcoin' }); const t = window.PQCards.shown.includes('new:bitcoin');
-      c.listed = was; await window.PQCards.draw({ kind: 'chain', size: 'x', id: 'bitcoin' });
-      return { tag, x, t, after: window.PQCards.shown.includes('new:bitcoin') }; });
-    expect(r.tag).toContain('class="newb"');
-    expect([r.x, r.t, r.after]).toEqual([true, true, false]);
+    expect(await page.evaluate(() => { const c = D.chains.find((x) => x.id === 'bitcoin'), was = c.listed; c.listed = D.asof; const t = newTag(c); c.listed = was; return t; })).toContain('class="newb"');
   });
 
   test('A picked overview links to its own result, /view/?c=, on one line; that page shows exactly those chains (专页 12-10)', async ({ page, u, lang }) => {
     await page.goto(u('make/?k=overview&s=pick&c=btc,eth,sol,qrl,ada'));
     await drawn(page);
     for (const z of ['x', 'tg']) {
-      const r = await page.evaluate(async (z) => { await window.PQCards.draw({ kind: 'overview', size: z, scope: 'pick', group: 'stage', ids: ['bitcoin', 'ethereum', 'solana', 'qrl', 'cardano'], addr: window.PQMK.text('k=overview&s=pick&c=bitcoin,ethereum,solana,qrl,cardano').land.replace(/^https?:\/\//, '') });
-        return window.PQCards.shown.filter((s) => s.startsWith('addr')); }, z);
-      expect(r).toContain('addr-lines:1');
-      expect(r.find((s) => s.startsWith('addr:'))).toMatch(/\/view\/\?c=btc,eth,sol,qrl,ada$/);
+      const foot = await page.evaluate(async (z) => { await window.PQCards.draw({ ...window.PQMK.job('k=overview&s=pick&c=bitcoin,ethereum,solana,qrl,cardano'), size: z }); return window.PQCards.foot; }, z);
+      expect(foot.lines).toBe(1);
+      expect(foot.text).toMatch(/\/view\/\?c=btc,eth,sol,qrl,ada$/);
     }
     await page.goto(u('view/?c=btc,eth,sol,qrl,ada'));
     await expect(page.locator('h1')).toContainText(lang === 'zh' ? '比特币' : 'Bitcoin');
@@ -302,22 +379,15 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     expect(bad).toEqual([]);
   });
 
-  test('A 16:9 comparison whose rows need more room (long names and notes) takes the square, and says why', async ({ page, u, lang }) => {
-    await page.goto(u('make/?k=compare&c=dash,xcoin,kcc&z=x'));
-    await drawn(page);
-    await expect(page.locator('[data-mk="size"][data-v="tg"]')).toHaveAttribute('aria-checked', 'true');
-    await expect(page.locator('[data-mk="size"][data-v="x"]')).toBeDisabled();
-    await expect(page.locator('#mk-n')).toContainText(lang === 'zh' ? '16:9 放不下' : 'more room than 16:9');
-    expect(await page.evaluate(() => window.PQCards.cuts)).toEqual([]);
-  });
-
-  test('A comparison of 4 chains takes the square: 16:9 holds 3 with every row (专页 12-10)', async ({ page, u }) => {
-    await page.goto(u('make/?k=compare&c=bitcoin,ethereum,solana'));
-    await expect(page.locator('[data-mk="size"][data-v="x"]')).toHaveAttribute('aria-checked', 'true');
-    await page.goto(u('make/?k=compare&c=bitcoin,ethereum,solana,xrp-ledger'));
-    await expect(page.locator('[data-mk="size"][data-v="x"]')).toBeDisabled();
-    await expect(page.locator('[data-mk="size"][data-v="tg"]')).toHaveAttribute('aria-checked', 'true');
-    await expect(page.locator('#mk-n')).toContainText('16:9');
+  test('A comparison of 2 to 4 chains, long names too, fits 16:9 as well as the square (12-16 design)', async ({ page, u }) => {
+    for (const c of ['dash,xcoin,kcc', 'bitcoin,ethereum,solana,xrp-ledger', 'kcc,gate-layer']) {
+      await page.goto(u(`make/?k=compare&c=${c}&z=x`));
+      await drawn(page);
+      await expect(page.locator('[data-mk="size"][data-v="x"]')).toBeEnabled();
+      await expect(page.locator('[data-mk="size"][data-v="x"]')).toHaveAttribute('aria-checked', 'true');
+      expect(await canvas(page)).toEqual([1200, 675]);
+      expect(await page.evaluate(() => window.PQCards.cuts), c).toEqual([]);
+    }
   });
 
   test('A filter view has a page of its own at a real path, out of search engines, listing exactly its chains', async ({ page, u }) => {
@@ -397,14 +467,11 @@ test.describe('/make/: News, Back and the other language (0.7.8 item 13)', () =>
       await expect(page).toHaveURL(new RegExp(`[?&]e=${f.slug}(&|$)`));
       const text = await page.locator('#mk-text').inputValue();
       const nm = await page.evaluate((id) => { const c = window.PQ.chains.find((x) => x.id === id); return document.documentElement.lang.startsWith('zh') && c.zh_name ? c.zh_name : c.name; }, f.id);
-      // it opens with the chain and the date, then the progress line itself (or, when that is too long for a post, its kind:
-      // the image carries the line whole), and it names the source
-      expect(text.startsWith(`${nm}${zh ? '，' : ', '}`) || text.startsWith(`${nm} `), text.slice(0, 80)).toBe(true);
-      expect(text.includes((zh && f.zh) || f.en) || /new progress \(|新进展（/.test(text), f.slug).toBe(true);
-      // it names the source, unless the post's length limit (120 characters in Chinese) only holds the whole line: the image
-      // and the page the link opens both carry the source
-      if (!(zh ? /出处：/ : /Source: /).test(text)) expect(text.includes((zh && f.zh) || f.en), `${f.slug}: the source gave way only to the whole line`).toBe(true);
-      expect(text, `${f.slug}: no stage moved`).not.toMatch(/Moved from stage|升到阶段/);
+      // it opens with the chain and, in one plain sentence, what is new and when; the link carries the item and its source
+      const short = nm.replace(/ Protocol$/, ''), first = text.split('\n')[0], [, m, d] = f.date.split('-').map(Number);
+      expect(first.startsWith(short), first).toBe(true);
+      expect(first, f.slug).toContain(zh ? `${m} 月 ${d} 日` : `${d} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1]}`);
+      expect(text, `${f.slug}: no stage moved`).not.toMatch(/took a step|往前走了一步/);
       expect(await page.evaluate(() => window.PQCards.cuts.length), f.slug).toBe(0);
       // its ready images are drawn at deploy at their fixed address
       for (const z of ['x', 'tg']) expect((await page.request.get(new URL(`${D.base}flash/${lang}/${f.slug}-${z}.png`, page.url()).href)).status(), `${f.slug} ${z}`).toBe(200);

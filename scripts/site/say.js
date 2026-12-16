@@ -1,0 +1,295 @@
+/* Post-Quantum Blockchains · what a share says (2026-12-16 design). One place for the words on every share image and in every
+   share text: PQSay.of(facts) gives the headline, the one supporting line and the figure of an image (drawn by cards.js), and
+   the text to post with it: first the conclusion with its number, then a short line that leads to the page, then the link.
+
+   The facts are small records worked out from the data: by scripts/share.py for a page (page data "sf", link-preview jobs)
+   and by cardFacts() in app.js for the image maker. No chain's stage, name or count is written here.
+
+   Words: for someone who meets the subject for the first time. No stage numbers or names of ours (JARGON below; the browser
+   tests and scripts/site/og_cards.js hold every image and text to it), and never "safe" or "secure". A chain whose signatures
+   work but whose official wallet does not support them says so in its headline.
+
+   Marks: [x] the part in the card's colour, {x} a big number, *x* bold, a line break where the line should end.
+   Loaded with app.js (scripts/build_site.py and prerender.js put search.js and this file in front of it). */
+"use strict";
+const PQSay = (() => {
+  const JARGON = /\bstages?\s*\d|\bopt(?:s|ed)?[- ]?in\b|\bmainnet default\b|safe\b|\bsecure|\bpost-quantum native\b|阶段\s*\d|主网可选|主网默认|可选启用|原生抗量子|安全/i;
+  const isZh = () => lang === "zh";
+  /* one space between Chinese and Latin letters or digits, as the site writes it (the marks above do not count) */
+  const cj = (s) => s.replace(/([㐀-鿿])([[*{]*)(?=[A-Za-z0-9])/g, "$1 $2").replace(/([A-Za-z0-9%])([\]*}]*)(?=[㐀-鿿])/g, "$1$2 ").replace(/([㐀-鿿][\]*}]*) (?=[[*{]*[㐀-鿿])/g, "$1");
+  const z = (cn, en) => isZh() ? cj(cn) : en;
+  const join = (a) => a.length < 2 ? a.join("") : a.slice(0, -1).join(isZh() ? "、" : ", ") + (isZh() ? "和" : " and ") + a[a.length - 1];
+  const nm = (c) => c.n.replace(/ Protocol$/, "");
+  const plain = (s) => s.replace(/[[\]{}*]/g, "").replace(/\n/g, isZh() ? "" : " ");
+  const is = (n) => n === 1 ? "is" : "are";
+  /* the six steps, under the staircase */
+  const STEPS = () => isZh() ? ["没计划", "研究中", "有提案", "测试网", "能用了", "全员用"] : ["No plan", "Study", "Draft", "Testnet", "Live", "Default"];
+  const ROUNDS = () => isZh() ? ["第 1 轮", "第 2 轮", "第 3 轮", "成标准"] : ["Round 1", "Round 2", "Round 3", "Chosen"];
+  /* a chain by what its holders can do (share.py use_of): can = today with an official tool or by default; half = the
+     network takes the signatures but no official wallet or tool is known */
+  const can = (c) => c.u === "default" || c.u === "switch", half = (c) => c.u === "nowallet" || c.u === "notool";
+  const stairs = (c) => ({ k: "stairs", at: c.s, id: c.id });
+  const date = (d) => isZh() ? `${+d.slice(5, 7)} 月 ${+d.slice(8, 10)} 日` : `${+d.slice(8, 10)} ${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][+d.slice(5, 7) - 1]}`;
+
+  /* ---------- one chain ---------- */
+  const CHAIN = {
+    default: (n) => ({ tone: "yes", h: z("[默认就用]\n抗量子签名", "[On by default:]\nquantum-resistant\nsignatures"), sub: z("新账户不用自己开启", "New accounts have nothing to switch on"),
+      t: z(`${n}的新账户默认就用抗量子签名，不用自己开启。`, `${n} uses quantum-resistant signatures by default: new accounts have nothing to switch on.`), q: z("用的是哪种签名、证据在哪：", "Which signature it uses, with the evidence:") }),
+    switch: (n) => ({ tone: "yes", h: z("[今天就能用]\n抗量子签名", "[You can use]\nquantum-resistant\nsignatures today"), sub: z("要自己开启，不是默认", "You turn them on yourself, they are not the default"),
+      t: z(`${n}今天就能用抗量子签名，不过要自己开启，不是默认。`, `${n} lets you use quantum-resistant signatures today, but you have to turn them on yourself.`), q: z("怎么开、还差什么：", "How to turn them on, and what is still missing:") }),
+    nowallet: (n) => ({ tone: "yes", warn: true, h: z("抗量子签名能用了\n[但官方钱包不支持]", "Quantum-resistant\nsignatures work,\n[but not in the\nofficial wallet]"), sub: z("要用别的工具自己签名", "You need other tools to sign"),
+      t: z(`${n}的网络已经支持抗量子签名，但官方钱包还不支持。`, `${n}'s network accepts quantum-resistant signatures, but its official wallet does not support them yet.`), q: z("现在还能怎么用：", "What holders can do for now:") }),
+    notool: (n) => ({ tone: "yes", warn: true, h: z("抗量子签名能用了\n[但没查到官方工具]", "Quantum-resistant\nsignatures work,\n[but we found no\nofficial tool]"), sub: z("要自己开启，不是默认", "They are not the default"),
+      t: z(`${n}的网络已经支持抗量子签名，但还没查到能用它的官方钱包或工具。`, `${n}'s network accepts quantum-resistant signatures, but we found no official wallet or tool for them yet.`), q: z("现在做到哪一步了：", "Where it stands now:") }),
+    test: (n) => ({ tone: "no", h: z("抗量子签名\n[还在测试]", "[Only in testing:]\nquantum-resistant\nsignatures"), sub: z("真币今天还用不上", "Real coins can't use them yet"),
+      t: z(`${n}的抗量子签名还只在测试网上，真币今天用不上。`, `${n} has quantum-resistant signatures on a test network only. Real coins can't use them yet.`), q: z("离上线还差什么：", "What is left before they go live:") }),
+    pre: (n) => ({ tone: "no", h: z("[主网还没上线]\n抗量子签名用不上", "[Main network\nnot launched yet]"), sub: z("现在还没有真币可用", "Nothing for real coins to use yet"),
+      t: z(`${n}的主网还没上线，它的抗量子签名今天还用不上。`, `${n} has not launched its main network, so its quantum-resistant signatures can't be used for real coins yet.`), q: z("现在做到哪一步了：", "How far it has got:") }),
+    low: (n, s) => ({ tone: "no", h: z("[还没有]\n抗量子签名", "Still [no]\nquantum-resistant\nsignatures"),
+      sub: s === 2 ? z("有升级提案，还没上线", "An upgrade is proposed, not live") : s === 1 ? z("还在早期，方案没定", "Still early, nothing agreed yet") : z("还没有公开的计划或提案", "No public plan or proposal yet"),
+      t: z(`${n}主网还没有抗量子签名。`, `${n} has no quantum-resistant signatures on its main network yet.`),
+      q: s === 2 ? z("有升级提案，还没上线。提案说了什么：", "An upgrade is proposed but not live. What it would change:") : s === 1 ? z("团队还在研究，方案没定。接下来看什么：", "Its developers are working on it, nothing is agreed yet. What to watch next:") : z("还没有公开的计划或提案。接下来看什么：", "There is no public plan or proposal yet. What to watch next:") }),
+  };
+  /* published figures of coins whose public key is already visible on chain (c.x, share.py expo_of) */
+  const expoSub = (x) => x.top ? z(`{${x.a}}公钥已公开\n只算余额最大的 ${x.top} 个账户`, `{${x.a}}\nin the ${x.top} largest accounts have exposed public keys`)
+    : z(`{${x.a}}公钥已公开\n量子计算机够强时，最先有风险`, `{${x.a}}\nalready have public keys exposed on chain`);
+  const expoT = (x) => x.top ? z(`余额最大的 ${x.top} 个账户里，${x.b}的公钥已经公开在链上。`, `${x.b} in the ${x.top} largest accounts already have public keys exposed on chain. `)
+    : z(`${x.b}的公钥已经公开在链上${x.p ? `，占已发行的 ${x.p}` : ""}。`, `${x.b} already have public keys exposed on chain${x.p ? `, ${x.p} of the supply issued` : ""}. `);
+  function chain(c) {
+    const n = nm(c), o = (CHAIN[c.u] || CHAIN.low)(n, c.s), low = !CHAIN[c.u] || c.u === "low";
+    if (low && c.x) { o.sub = expoSub(c.x); o.q = expoT(c.x) + z("升级走到哪了：", "How far the upgrade is:"); }
+    return { ...o, who: c.id, fig: stairs(c) };
+  }
+
+  /* ---------- several chains ---------- */
+  /* what each chain of a comparison has done, grouped, furthest behind first: "比特币和以太坊还在提案，Solana 还在研究" */
+  const DID = (u, s, k) => ({ default: z("默认就用", k > 1 ? "use them by default" : "uses them by default"), switch: z("已经能用了", "can use them today"), nowallet: z("能用，但官方钱包不支持", k > 1 ? "have them, but not in the official wallet" : "has them, but not in the official wallet"),
+    notool: z("能用，但没查到官方工具", k > 1 ? "have them, but we found no official tool" : "has them, but we found no official tool"), test: z("还在测试", k > 1 ? "are still testing" : "is still testing"), pre: z("主网还没上线", k > 1 ? "have not launched" : "has not launched") })[u]
+    || [z("还没有计划", k > 1 ? "have no public plan" : "has no public plan"), z("还在研究", k > 1 ? "are still studying them" : "is still studying them"), z("还在提案", k > 1 ? "are at the proposal step" : "is at the proposal step")][s];
+  function did(cs) {
+    const g = []; for (const c of cs) { const k = CHAIN[c.u] && c.u !== "low" ? c.u : "s" + c.s, e = g.find((x) => x.k === k); e ? e.cs.push(c) : g.push({ k, cs: [c] }); }
+    const p = g.map(({ cs: l }) => cj(`${join(l.map(nm))}${isZh() ? "" : " "}${DID(l[0].u, l[0].s, l.length)}`)), sep = p.some((x) => /[,，]/.test(x.replace(join(g[0].cs.map(nm)), ""))), s = isZh() ? p.join(sep ? "；" : "，") : sep ? p.join("; ") : p.length < 2 ? p[0] : `${p.slice(0, -1).join(", ")} and ${p[p.length - 1]}`;
+    return isZh() ? s + "。" : `Quantum-resistant signatures: ${s}.`;
+  }
+  const onSteps = (cs) => ({ k: "cols", cols: STEPS().map((l, i) => ({ l, ids: cs.filter((c) => c.s === i).map((c) => c.id), yes: i >= 4 })) });
+  /* what stands between the holders and a network that already takes the signatures */
+  const LACK = (c) => c.u === "nowallet" ? z(`${nm(c)}官方钱包不支持`, `not in ${nm(c)}'s official wallet`) : z(`${nm(c)}没查到官方工具`, `no official tool found on ${nm(c)}`);
+  function compare(cs) {
+    const ok = cs.filter(can), hf = cs.filter(half), no = cs.filter((c) => !can(c) && !half(c)), N = cs.length; let h;
+    if (N === 2) {
+      const [a, b] = cs.map(nm), pair = z(`${a}和${b}`, `${a} and ${b}`);
+      if (ok.length === 2) h = z(`${pair}\n[今天都能用]抗量子签名`, `${pair}: [both offer] quantum-resistant signatures`);
+      else if (no.length === 2) h = z(`${pair}\n[都还用不上]抗量子签名`, `${pair}: [neither] has quantum-resistant signatures yet`);
+      else if (ok.length && no.length) h = z(`[${nm(ok[0])}今天能用]抗量子签名\n${nm(no[0])}还不能`, `Quantum-resistant signatures: [yes on ${nm(ok[0])}], not yet on ${nm(no[0])}`);
+      else if (hf.length === 2) h = hf.every((c) => c.u === "nowallet") ? z(`${pair}\n网络支持抗量子签名\n[但官方钱包都不支持]`, `${pair}: the networks are ready, [the official wallets are not]`) : z(`${pair}\n网络支持抗量子签名\n[但没查到官方工具]`, `${pair}: the networks are ready, but [we found no official tool]`);
+      else if (ok.length) h = z(`[${nm(ok[0])}今天能用]抗量子签名\n${LACK(hf[0])}`, `Quantum-resistant signatures: [yes on ${nm(ok[0])}], ${LACK(hf[0])}`);
+      else h = z(`抗量子签名，[${LACK(hf[0])}]\n${nm(no[0])}还用不上`, `Quantum-resistant signatures: [${LACK(hf[0])}], nothing live on ${nm(no[0])}`);
+    } else h = ok.length === N ? z(`这 ${N} 条链\n[今天都能用]抗量子签名`, `[All ${N} chains] offer quantum-resistant signatures today`)
+      : ok.length ? z(`这 ${N} 条链里，[${ok.length} 条]\n今天能用抗量子签名`, `[${ok.length} of these ${N}] offer${ok.length === 1 ? "s" : ""} quantum-resistant signatures today`)
+        : hf.length ? z(`这 ${N} 条链，抗量子签名\n[都没查到官方工具能用]`, `Quantum-resistant signatures: [no official tool] found on any of these ${N}`) : z(`这 ${N} 条链\n[都还用不上]抗量子签名`, `[None of these ${N}] has quantum-resistant signatures yet`);
+    return { tone: "v", h, fig: onSteps(cs), t: did(cs), t2: `${isZh() ? h.replace(/[[\]]/g, "").replace(/([^，])\n(?=\S)/, N === 2 ? "$1，" : "$1").replace(/\n/g, "") : plain(h)}${z("。", ".")}`, q: z(N === 2 ? "两条链的抗量子进度，并排看：" : `${N} 条链的抗量子进度，并排看：`, "What each one still lacks, side by side:") };
+  }
+  /* the largest chains: how many have nothing for holders yet, and which do. One whose network takes the signatures without
+     a known official wallet or tool (half) is never said to "offer" them: the line says what it lacks */
+  function big(f) {
+    const N = f.n, k = N - f.can.length, ok = f.can.filter((c) => !half(c)), hf = f.can.filter(half), few = f.can.length <= 3, one = f.can.length === 1;
+    const lack = hf.every((c) => c.u === "nowallet") ? z("官方钱包还不支持", "official wallet support is still missing") : z("没查到官方工具", "we found no official tool");
+    const line = (b, count) => { const L = (cs) => join(cs.map((c) => b(nm(c)))), s = ok.length === 1 ? "s" : "";
+      if (!few || count) return hf.length ? z(`另外 ${f.can.length} 条网络支持，其中 ${hf.length} 条${lack}`, `The other ${one ? "one accepts" : `${f.can.length} accept`} them, but ${lack} for ${hf.length}`) : z(`另外 ${f.can.length} 条今天能用`, `The other ${one ? "one offers" : `${f.can.length} offer`} them today`);
+      if (!hf.length) return z(`能用的只有 ${L(ok)}`, `Only ${L(ok)} offer${s} them today`);
+      return (ok.length ? z(`${L(ok)} 能用，`, `${L(ok)} offer${s} them today; `) : "") + z(`${L(hf)} ${ok.length ? "" : "网络支持，但"}${lack}`, `${ok.length ? "" : "Only "}${L(hf)} accept${hf.length === 1 ? "s" : ""} them, but ${lack}`); };
+    const none = !f.can.length, tell = z("你的币在里面吗？", "Is your coin one of them?");
+    return { tone: "no",
+      h: none ? (f.fig ? z(`前 ${N} 大区块链里\n[没有一条]能用抗量子签名`, `[None of the top ${N}] blockchains has quantum-resistant signatures yet`) : z(`前 ${N} 大区块链\n[没有一条]今天\n能用抗量子签名`, `[None of the top ${N}]\nblockchains has\nquantum-resistant\nsignatures yet`))
+        : f.fig ? z(`前 ${N} 大区块链里，[${k} 条]\n今天还用不上抗量子签名`, `[${k} of the top ${N}] blockchains have no quantum-resistant signatures yet`) : z(`前 ${N} 大区块链\n[${k} 条]今天\n还用不上抗量子签名`, `[${k} of the top ${N}]\nblockchains have no\nquantum-resistant\nsignatures yet`),
+      sub: none ? tell : `${line((x) => `*${x}*`).replace(/能用，/, f.fig ? "能用，" : "能用，\n")}${isZh() && !f.fig && !hf.length ? `\n${tell}` : ""}`,
+      fig: f.fig || { k: "grid", ids: f.ids || [], on: f.can.map((c) => c.id) },
+      t: !none ? z(`前 ${N} 大区块链里，${k} 条今天还用不上抗量子签名，${line((x) => x)}。`, `${k} of the ${N} largest blockchains have no quantum-resistant signatures yet. ${line((x) => x)}.`) : z(`前 ${f.n} 大区块链里，今天还没有一条能用抗量子签名。`, `None of the ${f.n} largest blockchains has quantum-resistant signatures yet.`),
+      t2: none ? null : z(`前 ${N} 大区块链里，${k} 条今天还用不上抗量子签名，${line((x) => x, true)}。`, `${k} of the ${N} largest blockchains have no quantum-resistant signatures yet. ${line((x) => x, true)}.`), /* names too long for one post: the count alone */
+      q: f.top ? z("是哪些链、各走到哪一步：", "Which ones, and how far each has got:") : z("查查你的币走到哪一步了：", "Check how far your coin has got:") };
+  }
+
+  /* ---------- filtered views: what the chains in each have in common, after "38 条链" / "38 blockchains" ----------
+     [Chinese, English plural, English singular]; tests/test_share_words.py requires an entry for every view the site has */
+  const CONS = (cn, en) => [`用${cn}来达成共识`, `run on ${en}`, `runs on ${en}`], ALG = (cn, en) => [`在用或考虑${cn}签名`, `use or consider ${en} signatures`, `uses or considers ${en} signatures`];
+  const VIEW = {
+    "cov-default": ["[默认就用]抗量子签名", "use quantum-resistant signatures [by default]", "uses quantum-resistant signatures [by default]"],
+    "cov-none": ["主网[还没有]抗量子签名", "have [no quantum-resistant signatures] yet", "has [no quantum-resistant signatures] yet"],
+    "cov-optin": ["的抗量子签名[要自己开启]", "have quantum-resistant signatures you [turn on yourself]", "has quantum-resistant signatures you [turn on yourself]"],
+    "cov-testnet": ["抗量子签名[还在测试]", "have quantum-resistant signatures [only in testing]", "has quantum-resistant signatures [only in testing]"],
+    "stage-0": ["[还没有公开的]抗量子计划", "have [no public plan] for quantum resistance", "has [no public plan] for quantum resistance"],
+    "stage-1": ["[还在研究]抗量子签名", "are [still studying] quantum-resistant signatures", "is [still studying] quantum-resistant signatures"],
+    "stage-2": ["有抗量子方案，[还没上线]", "have a quantum-resistance plan, [not live yet]", "has a quantum-resistance plan, [not live yet]"],
+    "cat-native": ["[一上线就用]抗量子签名", "started with quantum-resistant signatures [from day one]", "started with quantum-resistant signatures [from day one]"],
+    "cat-needs-upgrade": ["上线时用的是[普通签名]", "launched with [ordinary signatures]", "launched with [ordinary signatures]"],
+    "cat-pre-mainnet": ["[主网还没上线]", "have [not launched] their main network", "has [not launched] its main network"],
+    "view-use": ["的主网[支持抗量子签名]", "support quantum-resistant signatures [on the live network]", "supports quantum-resistant signatures [on the live network]"],
+    "view-claim": ["目前[只有项目方的说法]", "have [only the project's word] so far", "has [only the project's word] so far"],
+    "view-custom": ["用[自己设计的]签名算法", "use a signature [they designed themselves]", "uses a signature [it designed itself]"],
+    "view-broken": ["用过的参数[已被攻破]", "once used settings that have [since been broken]", "once used settings that have [since been broken]"],
+    "view-quiet": ["[一年没有]抗量子新进展", "had [no new step] on quantum resistance in a year", "had [no new step] on quantum resistance in a year"],
+    "view-move": ["近三个月[有抗量子新进展]", "took [a new step] on quantum resistance in the last three months", "took [a new step] on quantum resistance in the last three months"],
+    "audit-none-found": ["的抗量子代码[没找到审计]", "have [no audit we could find] of their quantum-resistant code", "has [no audit we could find] of its quantum-resistant code"],
+    "audit-partial": ["的抗量子代码[只审计了一部分]", "have quantum-resistant code that is [only partly audited]", "has quantum-resistant code that is [only partly audited]"],
+    "audit-audited": ["的抗量子代码[有审计报告]", "have [an audit] of their quantum-resistant code", "has [an audit] of its quantum-resistant code"],
+    "burn-true": ["[会销毁]一部分币", "[burn] some of their coins", "[burns] some of its coins"],
+    "cons-bft": CONS("[指定节点名单]", "a [list of trusted nodes]"), "cons-dpos": CONS("[投票选出的节点]", "[elected] block producers"), "cons-hybrid": ["[挖矿和质押]一起用", "combine [mining and staking]", "combines [mining and staking]"],
+    "cons-other": CONS("[别的办法]", "[another kind] of consensus"), "cons-poa": CONS("[授权节点]", "[approved] block producers"), "cons-pom": CONS("[自称的“数学证明”]", "what the project calls [Proof of Math]"),
+    "cons-pos": CONS("[质押]", "[staking]"), "cons-pow": ["靠[挖矿]出块", "run on [mining]", "runs on [mining]"], "cons-pox": CONS("[转移证明]", "[proof of transfer]"),
+    "cons-rollup": ["是[二层网络]", "are [layer 2 networks]", "is [a layer 2 network]"], "cons-storageproof": CONS("[存储证明]", "[proof of storage]"), "cons-unverified": ["的出块方式[还没核实]", "have a consensus method [we have not verified]", "has a consensus method [we have not verified]"],
+    "fam-falcon": ALG("[Falcon]", "[Falcon]"), "fam-mldsa": ALG("[ML-DSA]", "[ML-DSA]"), "fam-slhdsa": ALG("[SLH-DSA]", "[SLH-DSA]"), "fam-hash": ALG("[别的哈希]", "[other hash-based]"), "fam-other": ALG("[自研或别的]", "[custom or other]"),
+    "fam-none": ["[还没选定]抗量子签名算法", "have [not picked] a quantum-resistant signature", "has [not picked] a quantum-resistant signature"],
+    "issue-capped-emission": ["[总量有上限]，慢慢发行", "have [a supply cap] and issue coins over time", "has [a supply cap] and issues coins over time"], "issue-fixed-supply": ["的币[总量固定]", "have [a fixed supply]", "has [a fixed supply]"],
+    "issue-inflationary": ["[一直在增发]", "[keep issuing] new coins", "[keeps issuing] new coins"], "issue-other": ["用[别的发行方式]", "issue coins [another way]", "issues coins [another way]"], "issue-unverified": ["的发行方式[还没核实]", "have an issuance model [we have not verified]", "has an issuance model [we have not verified]"],
+    "mig-available": ["[已经能换]成抗量子签名", "let holders [switch now] to quantum-resistant signatures", "lets holders [switch now] to quantum-resistant signatures"], "mig-native": ["[不用换]，本来就是抗量子签名", "need [no switch]: quantum-resistant from the start", "needs [no switch]: quantum-resistant from the start"],
+    "mig-planned": ["[打算换]成抗量子签名", "[plan to switch] to quantum-resistant signatures", "[plans to switch] to quantum-resistant signatures"], "mig-testnet": ["换抗量子签名[还在测试]", "are [still testing] the switch to quantum-resistant signatures", "is [still testing] the switch to quantum-resistant signatures"],
+    "mig-unknown": ["怎么换抗量子签名[还不清楚]", "have [no clear way yet] to switch to quantum-resistant signatures", "has [no clear way yet] to switch to quantum-resistant signatures"],
+    "net-ok": ["的网络[正常运行]", "are [up and running]", "is [up and running]"], "net-quiet": ["在运行，但[三个月没更新代码]", "are running, with [no code changes] in three months", "is running, with [no code changes] in three months"], "net-unknown": ["的运行状态[暂时查不到]", "could [not be checked] right now", "could [not be checked] right now"], "net-stalled": ["[没有新区块]", "have [stopped making blocks]", "has [stopped making blocks]"],
+    "netw-mainnet": ["[主网已经上线]", "have [a live main network]", "has [a live main network]"],
+    "scope-other": ["在[市值前 200 名以外]", "are [outside the top 200] by market cap", "is [outside the top 200] by market cap"], "scope-top": ["在[市值前 200 名以内]", "are [in the top 200] by market cap", "is [in the top 200] by market cap"],
+    "ss-custom": ["用的是[自研方案]", "use [a scheme of their own]", "uses [a scheme of its own]"], "ss-hash": ["用[每把钥匙次数有限]的签名", "use signatures with [a limited number of uses per key]", "uses signatures with [a limited number of uses per key]"], "ss-none": ["[还没有]抗量子方案", "have [no quantum-resistant scheme] yet", "has [no quantum-resistant scheme] yet"],
+    "ss-nonstd": ["用的签名[不是公认标准]", "use a signature that is [not a recognised standard]", "uses a signature that is [not a recognised standard]"], "ss-sel": ["选的签名[正在成为标准]", "chose a signature that is [about to be a standard]", "chose a signature that is [about to be a standard]"],
+    "ss-std": ["选了[美国标准]的抗量子签名", "chose a quantum-resistant signature that is [a US standard]", "chose a quantum-resistant signature that is [a US standard]"], "ss-var": ["用[改动过的标准签名]", "use [a modified version] of a standard signature", "uses [a modified version] of a standard signature"],
+  };
+  const SAME = { "stage-3": "cov-testnet", "stage-4": "cov-optin", "stage-5": "cov-default", "view-close": "cov-testnet", "netw-testnet": "cat-pre-mainnet" };
+  const viewOf = (slug) => VIEW[SAME[slug] || slug];
+  function view(f) {
+    const v = viewOf(f.slug), one = f.n === 1;
+    const fig = f.n === 1 && f.c ? stairs(f.c) : { k: "grid", ids: f.ids || [], all: f.n };
+    if (!v) return { tone: "v", h: z(`${f.N} 条区块链里\n[${f.n} 条]符合这个条件`, `[${f.n} of ${f.N}] blockchains match this filter`), fig, t: z(`${f.N} 条区块链里，${f.n} 条符合这个条件。`, `${f.n} of ${f.N} blockchains match this filter.`), q: z("看看是哪几条：", "See which ones:") };
+    /* the count is bold, the part that answers is coloured */
+    const en = v[one ? 2 : 1], cn = v[0].replace(/^的/, "");
+    return { tone: "v", who: one && f.c ? f.c.id : null, h: one && f.c ? z(cn.replace(/，/, "，\n"), en.replace(/^(\[?)(\w)/, (m, b, a) => b + a.toUpperCase())) : z(`${f.n} 条链${/^的/.test(v[0]) ? "的" : ""}\n${cn}`, `${f.n} blockchain${one ? "" : "s"} ${en}`),
+      fig, t: one && f.c ? z(`${f.N} 条区块链里，只有 ${nm(f.c)} ${plain(v[0])}。`, `1 of ${f.N} blockchains, ${nm(f.c)}, ${plain(en)}.`) : z(`${f.N} 条区块链里，${f.n} 条${plain(v[0])}。`, `${f.n} of ${f.N} blockchains ${plain(en)}.`),
+      q: one ? z("来龙去脉和出处：", "The story, with sources:") : z("看看是哪几条：", "See which ones:") };
+  }
+  /* a list a reader put together (/view/?…, the maker's own pick) */
+  function list(f) {
+    const { n, k } = f, no = n - k;
+    return { tone: k === n ? "yes" : "no", h: k === n ? z(`这 ${n} 条链的主网\n[都支持]抗量子签名`, `[All ${n}] support quantum-resistant signatures`) : k ? z(`这 ${n} 条链里，[${no} 条]\n还用不上抗量子签名`, `[${no} of these ${n}] blockchains have no quantum-resistant signatures yet`) : z(`这 ${n} 条链\n[都还用不上]\n抗量子签名`, `[None of these ${n}] blockchains has quantum-resistant signatures yet`),
+      fig: f.fig || { k: "grid", ids: f.ids || [], on: f.on || [] },
+      t: k === n ? z(`这 ${n} 条链的主网都支持抗量子签名。`, `All ${n} of these blockchains support quantum-resistant signatures on the live network.`) : k ? z(`这 ${n} 条区块链里，${no} 条还用不上抗量子签名。`, `${no} of these ${n} blockchains have no quantum-resistant signatures yet.`) : z(`这 ${n} 条区块链都还用不上抗量子签名。`, `None of these ${n} blockchains has quantum-resistant signatures yet.`),
+      q: z("每条链走到哪一步：", "How far each one has got:") };
+  }
+  /* the maker's overview by signature family or by how the chain started */
+  function group(f) {
+    const n = f.n, fam = f.g === "fam", k = fam ? f.none : f.nat, fig = { k: "cols", cols: f.cols, flat: true };
+    const A = f.top ? z(`前 ${n} 大区块链里`, `of the top ${n} blockchains`) : z(`这 ${n} 条链里`, `of these ${n} blockchains`), num = k === n ? "All" : k ? String(k) : "None", one = k === 1 || !k, count = k === n ? "全部" : k ? `${k} 条` : "没有一条";
+    const [h, t] = fam ? (k ? [z("还没选定抗量子签名", `${one ? "has" : "have"} not picked a quantum-resistant signature`), z("还没选定用哪种抗量子签名", `${one ? "has" : "have"} not picked a quantum-resistant signature yet`)] : [])
+      : [z("一上线就用抗量子签名", `${one ? "has" : "have"} been quantum-resistant since launch`), z("一上线就用抗量子签名", `${one ? "has" : "have"} used quantum-resistant signatures since launch`)];
+    if (!h) return { tone: "v", fig, h: z(`${A}\n[每一条]都选了抗量子签名`, `[All] ${A} have picked a quantum-resistant signature`), t: z(`${A}，每一条都选了抗量子签名。`, `All ${A} have picked a quantum-resistant signature.`), q: z("各选了哪一种：", "Which one each picked:") };
+    return { tone: "v", fig, h: z(`${A}\n[${count}]${h}`, `[${num}] ${A} ${h}`), t: z(`${A}，${count}${t}。`, `${num} ${A} ${t}.`),
+      q: fam ? z("其他链看中了哪一种：", "Which ones the others are looking at:") : k === n ? z("看看是哪几条：", "See which ones:") : z("其他链还要怎么升级：", "What the others still have to change:") };
+  }
+
+  /* ---------- people, news, pages ---------- */
+  function designer(f) {
+    const [s, step, pub] = f.top, one = f.g === 1, at = /^standard/.test(step) ? 3 : /3/.test(step) ? 2 : /2/.test(step) ? 1 : 0, r = at + 1;
+    const how = step === "standard" ? (pub ? z("已经是美国标准", "is now a US standard") : z("已被选为标准，正式文件还没发布", "was chosen as a standard, its final text is still to come")) : step === "on3" ? z("走到第 3 轮，还在评选", "reached round 3 and is still in the running")
+      : step === "wd" ? z("后来撤回了", "was later withdrawn") : z(`走到第 ${r} 轮，没有继续`, `got as far as round ${r}`);
+    const verb = f.solo ? z("设计", "Designed") : z("参与设计", "Helped design");
+    return { tone: "v", big: f.n, h: one ? z(`${verb} [${s}] 抗量子签名\n送美国标准局 NIST 评选`, `${verb} [${s}],\na quantum-resistant signature sent to the US standards body NIST`) : z(`${verb} [${f.g} 套]抗量子签名\n送美国标准局 NIST 评选`, `${verb} [${f.g} signature schemes]\nsent to the US standards body NIST`),
+      sub: one ? z(`它${how}`, `It ${how}`) : z(`其中 *${s}* ${how}`, `*${s}* ${how}`), fig: { k: "steps", labels: ROUNDS(), at },
+      t: one ? z(`${f.n} ${verb}了送 NIST 评选的抗量子签名 ${s}，它${how}。`, `${f.n} ${f.solo ? "designed" : "helped design"} ${s}, a quantum-resistant signature sent to NIST. It ${how}.`) : z(`${f.n} ${verb}了 ${f.g} 套送 NIST 评选的抗量子签名，其中 ${s} ${how}。`, `${f.n} ${f.solo ? "designed" : "helped design"} ${f.g} quantum-resistant signatures sent to NIST. ${s} ${how}.`),
+      q: f.ch ? z("哪些链在用这些方案：", "Which blockchains use them:") : z("每一套走到了哪一轮：", "How far each one got:") };
+  }
+  const NOW = (s) => [z("[还没有公开的]\n抗量子计划", "[No public plan]\nfor quantum resistance"), z("[开始研究]\n抗量子签名", "[Started studying]\nquantum-resistant\nsignatures"), z("[有了]\n抗量子升级提案", "[Has a proposal:]\nquantum-resistant\nsignatures"), z("抗量子签名\n[上了测试网]", "[Now in testing:]\nquantum-resistant\nsignatures")][s];
+  const EV = { research: ["[新研究]\n抗量子签名怎么换", "[New research]\non quantum resistance", "有新研究", "new research"], proposal: ["[新提案]\n抗量子升级怎么做", "[New proposal]\non quantum resistance", "有新提案", "a new proposal"], code: ["[新代码]\n抗量子签名有进展", "[New code]\nfor quantum resistance", "有新代码", "new code"], testnet: ["[测试网]\n抗量子有新进展", "[Test network news]\non quantum resistance", "测试网有动作", "test network news"],
+    mainnet: ["[主网]\n抗量子有新进展", "[Live network news]\non quantum resistance", "主网有动作", "live network news"], wallet: ["[钱包]\n抗量子有新进展", "[Wallet news]\non quantum resistance", "钱包有动作", "wallet news"] };
+  function news(f) {
+    const c = f.c, n = nm(c), d = date(f.d);
+    if (f.k === "stage") {
+      if (f.to >= 4) { const o = chain(c); return { ...o, sub: z(`${d}更新`, `Updated ${d}`), t: o.t, q: z(`${d}的新变化，改了什么：`, `New on ${d}. What changed:`) }; }
+      const was = DID(null, f.from, 1) || z("还在测试", "was still testing");
+      return { tone: "no", who: c.id, h: NOW(f.to), sub: z(`${d}更新，今天还用不上`, `Updated ${d}. Holders can't use it yet`), fig: stairs({ ...c, s: f.to }),
+        t: f.to > f.from ? z(`${n}的抗量子升级往前走了一步：${plain(NOW(f.to))}，之前${was}。`, `${n} took a step toward quantum resistance: ${["no public plan", "its developers are now studying it", "it now has a proposal", "it now runs on a test network"][f.to]} (updated ${d}).`) : z(`${n}的抗量子进度改了：现在是“${STEPS()[f.to]}”。`, `${n}'s progress on quantum resistance was corrected: ${["no public plan", "still being studied", "proposal only", "test network only"][f.to]}.`),
+        q: z("凭什么这么说，出处在这：", "What changed, with its source:") };
+    }
+    /* a progress line of the page is written for readers who know the subject; here it is one plain sentence by its kind,
+       and the link carries the rest */
+    const e = EV[f.type] || EV.research, no = z("今天还用不上", "Holders can't use it yet"), low = c.s < 4;
+    return { tone: "v", who: c.id, h: z(e[0], e[1]), sub: low ? z(`${d}，${no}`, `${d}. ${no}`) : d, fig: stairs(c), t: z(`${n}的抗量子升级${d}有新进展：${e[2]}${low ? `，${no}` : ""}。`, `${n} has ${e[3]} on quantum resistance, dated ${d}.${low ? ` ${no}.` : ""}`), q: z("说了什么，原文在这：", "What it says, with the original:") };
+  }
+  const logo = (g) => ({ k: "logo", g });
+  const PAGE = {
+    home: big,
+    chain: (f) => chain(f.c), cmp: (f) => compare(f.cs), view, list, group, des: designer, news,
+    att: (f) => ({ tone: "no", h: z(`X 上聊量子和加密的帖子\n一周 [${f.a} 条]`, `[${f.a} posts] on X about quantum and crypto in one week`), sub: z(`是过去一年平均的 {${f.m} 倍}`, `{${f.m} times} the average week of the past year`), fig: { k: "bars", v: f.w || [] },
+      t: z(`X 上聊量子和加密的帖子，一周 ${f.a} 条，是过去一年平均的 ${f.m} 倍。`, `${f.a} posts on X about quantum and crypto in one week, ${f.m} times the average week of the past year.`), q: z("以前哪几次也这么热：", "When else it ran this hot:") }),
+    cmp0: (f) => ({ tone: "v", h: z(`抗量子这件事\n${f.cs.length} 条大链[走到哪了]`, `Quantum resistance: [how far] ${f.cs.length} big blockchains have got`), fig: onSteps(f.cs), t: did(f.cs), q: z(`${f.cs.length} 条大链的抗量子进度放一起看：`, `${f.cs.length} big blockchains, side by side:`) }),
+    ms: (f) => ({ tone: "yes", h: z(`已有 [${f.n} 条]区块链的主网\n支持抗量子签名`, `[${f.n} blockchains] now support quantum-resistant signatures`), fig: { k: "years", v: f.years || [] },
+      t: z(`已有 ${f.n} 条区块链的主网支持抗量子签名${f.ky ? `，其中 ${f.ky} 条是今年才有的` : ""}。`, `${f.n} blockchains now support quantum-resistant signatures on the live network${f.ky ? `, ${f.ky} of them since the start of this year` : ""}.`), q: f.first ? z(`最早的是 ${f.first[1]} 年的 ${f.first[0]}，后来是谁：`, `The first was ${f.first[0]} in ${f.first[1]}. Who came next:`) : z("都有谁：", "Who they are:") }),
+    ch: (f) => ({ tone: "v", h: f.n ? z(`近${f.m ? "一" : "三"}个月，[${f.n} 条]链的\n抗量子升级往前走了`, `[${f.n} blockchain${f.n === 1 ? "" : "s"}] moved closer to quantum resistance in ${f.m ? "a month" : "three months"}`) : z("谁的抗量子升级\n[往前走了]", "Who [moved closer] to quantum resistance"), fig: f.ids && f.ids.length ? { k: "grid", ids: f.ids } : logo(),
+      t: f.n ? z(`近${f.m ? "一" : "三"}个月，${f.n} 条区块链的抗量子升级往前走了一步。`, `${f.n} blockchain${f.n === 1 ? "" : "s"} moved a step closer to quantum resistance in the last ${f.m ? "month" : "three months"}.`) : z("每条链的抗量子升级有没有往前走，按日期记在一页上。", "Every step blockchains take toward quantum resistance, listed by date."), q: z("是哪几条、走到哪了：", "Which ones, and where they are now:") }),
+    iss: (f) => ({ tone: "v", h: z(`${date(f.d)}更新：\n[${f.n} 条]链有变化`, `${date(f.d)}:\n[${f.n} blockchain${f.n === 1 ? "" : "s"}]\nchanged`), fig: f.ids && f.ids.length ? { k: "grid", ids: f.ids } : logo(),
+      t: z(`${date(f.d)}这次更新，${f.n} 条区块链的抗量子记录有变化。`, `${f.n} blockchain${f.n === 1 ? "" : "s"} changed in the ${date(f.d)} update on quantum resistance.`), q: z("改了什么、出处在哪：", "What changed, with sources:") }),
+    of: (f) => ({ tone: "no", h: z(`美国政府定了期限：\n[${f.y} 年后]停用现有签名`, `The US government\ndrops today's\nsignatures [after ${f.y}]`), sub: z("管的是政府系统，不是区块链", "The rule is for government systems, not for blockchains"), fig: { k: "steps", labels: z(`现在|${f.y0} 年后|${f.y} 年后`, `Now|After ${f.y0}|After ${f.y}`).split("|"), at: 2, small: z("在用|不推荐|停用", "In use|Not advised|Dropped").split("|") },
+      t: z(`美国政府定了期限：${f.y} 年后，自己的系统停用现有这类签名。管的是政府系统，不是区块链。`, `The US government will stop allowing today's signatures in its own systems after ${f.y}. The rule is not for blockchains.`), q: z("别的国家定在哪一年：", "Which year other governments chose:") }),
+    dzs: (f) => ({ tone: "v", h: z(`[${f.n} 人]设计了\n送 NIST 评选的\n抗量子签名`, `[${f.n} people] designed the quantum-resistant signatures sent to NIST`), sub: z("NIST 是美国定标准的机构", "NIST is the US standards body"), fig: { k: "steps", labels: ROUNDS(), at: 3 },
+      t: z(`${f.n} 人设计了送美国标准局 NIST 评选的抗量子签名，方案一共 ${f.a} 套。`, `${f.n} people designed the ${f.a} quantum-resistant signatures sent to NIST, the US standards body.`), q: z("他们是谁、设计走到了哪一轮：", "Who they are, and how far each design got:") }),
+    x: (f) => ({ tone: "v", h: z(`${f.c} 条链的团队\n[在 X 上怎么说]\n抗量子`, `What ${f.c} blockchain teams [say on X] about quantum computers`), sub: z("每条都链到原帖", "Each one links to the original post"), fig: { k: "grid", ids: f.ids || [], all: f.c },
+      t: z(`${f.n} 条帖子，看 ${f.c} 条区块链的团队和研究者怎么说抗量子。`, `${f.n} posts on X show what the teams behind ${f.c} blockchains say about quantum computers.`), q: z("你的币的团队说了什么：", "What your coin's team said:") }),
+    questions: (f) => ({ tone: "v", h: z("[我的币]扛得住\n量子计算机吗？", "Can [my coin] withstand a quantum computer?"), sub: z(`${f.n} 个常见问题，几句话说清`, `${f.n} common questions, answered in a few lines`), fig: logo("?"),
+      t: z(`你的币扛得住量子计算机吗？持币人最常问的 ${f.n} 个问题，几句话说清。`, `Can your coin withstand a quantum computer? ${f.n} questions holders ask most, answered in a few lines.`), q: z("先看第一个：", "Start with the first one:") }),
+    "edge-cases": (f) => ({ tone: "v", h: z("难判的链\n[我们怎么判]", "How we judge [the hard cases]"), sub: z("用真实的例子讲清楚", "Shown on real blockchains"), fig: logo("?"),
+      t: z("有的链很难说算不算抗量子。我们用真实的例子，写清楚每一条为什么这么判。", "Some blockchains are hard to call on quantum resistance. Here is how we judged each one, on real cases."), q: z("看看你会怎么判：", "See if you would judge them the same way:") }),
+    use: () => ({ tone: "v", h: z("这里的数据\n[拿去用]", "[Use our data]\nin your own work"), sub: z("商用也行，注明出处就好", "Free, even commercially, with credit"), fig: logo(),
+      t: z("这里的图表和数据都能免费拿去用，商用也行，注明出处就好。", "Our charts and data are free to use, even commercially, as long as you credit us."), q: z("怎么引用、怎么接入：", "How to cite them or plug them in:") }),
+    method: (f) => ({ tone: "v", h: z("抗量子做到哪了\n[分六级看]", "Quantum resistance, [in six steps]"), sub: z("只认公开证据，不收钱", "Public evidence only, nobody can pay for a step"), fig: { k: "stairs", at: null },
+      t: z(`${f.n} 条区块链的抗量子进度，按同一把尺子分成六级。只认公开证据，不收钱。`, `${f.n} blockchains, one ruler: six steps toward quantum resistance, set by public evidence only. Nobody can pay for a step.`), q: z("要有什么证据才能往上走一级：", "What it takes to move up a step:") }),
+    about: (f) => ({ tone: "v", h: z(`${f.n} 条区块链\n[每条都有出处]`, `${f.n} blockchains,\n[each with sources]`), sub: z("公开、免费，谁都能来核对", "Open, free, and anyone can check it"), fig: logo(),
+      t: z(`${f.n} 条区块链抗量子做到哪了，每一条都附原始出处，谁都能来核对。`, `How far ${f.n} blockchains have got with quantum resistance, each with its original sources, so anyone can check.`), q: z("谁在做、守哪些规矩：", "Who runs it, and by which rules:") }),
+    disclaimer: () => ({ tone: "v", h: z("[不给投资建议]\n也不预测价格", "[No investment advice],\nno price predictions"), sub: z("只说每条链做到了哪一步", "Only how far each blockchain has got"), fig: logo(),
+      t: z("这里不给投资建议，也不预测价格，只说每条区块链的抗量子升级做到了哪一步。", "No investment advice and no price predictions here: only how far each blockchain has got with quantum resistance."), q: z("这些结论说明什么、不说明什么：", "What the results mean, and what they don't:") }),
+    data: (f) => ({ tone: "v", h: z(`${f.n} 条链的数据\n[免费下载]`, `Data on ${f.n} blockchains, [free to download]`), sub: z("商用也行，注明出处就好", "Commercial use is fine, with credit"), fig: logo("↓"),
+      t: z(`${f.n} 条区块链的抗量子数据，全部免费下载，商用也行，注明出处就好。`, `Quantum-resistance data on ${f.n} blockchains, all free to download, even for commercial use with credit.`), q: z("表格和接口都在这：", "Tables and files are here:") }),
+    verify: () => ({ tone: "v", h: z("那张截图\n[是真的吗？]", "Is that screenshot [real?]"), sub: z("和我们发布的原图对一下", "Check it against the original we published"), fig: logo("?"),
+      t: z("看到一张抗量子进度图，不知道真假？和我们发布的原图对一下就知道。", "Not sure a chart of ours is real? Check it against the original we published."), q: z("输入图上的编号：", "Enter the ID printed on it:") }),
+    archive: (f) => ({ tone: "v", h: z(`[${f.v} 版]数据\n发布时的原图`, `Version [${f.v}]: the charts as published`), sub: z("发布后就不再改动", "Kept unchanged since then"), fig: logo(),
+      t: z(`抗量子数据 ${f.v} 版，发布时的原图都在这，之后没改过。`, `Version ${f.v} of our quantum-resistance data: every chart as it was published, unchanged since.`), q: z("和今天的比一比：", "Compare it with today's:") }),
+    make: () => ({ tone: "v", h: z("给你的币\n[做一张图]", "[Make an image]\nfor your coin"), sub: z("选好链，写上名字，就能下载", "Pick a chain, add your name, download"), fig: logo("+"),
+      t: z("给你的币做一张抗量子进度图：选好链，写上名字，就能下载。", "Make an image of your coin's progress on quantum resistance: pick it, add your name, download."), q: z("现在就做一张：", "Make yours:") }),
+    fix: () => ({ tone: "v", h: z("发现写错了？\n[告诉我们]", "Spotted a mistake?\n[Tell us]"), sub: z("带上出处，2 天内回复", "Bring a source, we reply within 2 days"), fig: logo("!"),
+      t: z("发现哪条链写错了？带上出处告诉我们，2 天内回复。", "Spotted a mistake about a blockchain? Send us the source and we reply within 2 days."), q: z("在这里提交：", "Report it here:") }),
+    views: (f) => ({ tone: "v", h: z(`${f.n} 条区块链\n[按进度排好]`, `${f.n} blockchains, [sorted by progress]`), sub: z("你的币在第几级？", "Where is your coin?"), fig: { k: "stairs", at: null },
+      t: z(`${f.n} 条区块链，按抗量子进度排好了。`, `${f.n} blockchains, sorted by how far they have got with quantum resistance.`), q: z("你的币在第几级：", "Find where yours stands:") }),
+    /* a published number on its own (the maker's "Number" style): coins whose public key is visible */
+    expo: (f) => { const x = f.c.x; return { tone: "no", who: f.c.id, h: z(`[${x.b}]\n公钥已经公开`, `[${x.a}]\nhave public keys\nexposed on chain`), sub: x.top ? z(`只算余额最大的 ${x.top} 个账户`, `Counting only the ${x.top} largest accounts`) : x.p ? z(`占已发行的 ${x.p}，量子计算机够强时最先有风险`, `That is ${x.p} of the supply issued`) : "", fig: stairs(f.c),
+      t: plain(expoT(x)).trim(), q: z("哪些地址已经公开：", "Which addresses are exposed:") }; },
+  };
+
+  /* ---------- the charts on the home and milestones pages ---------- */
+  const CHART = {
+    "fig-stages": (o) => ({ t: o.k ? z(`${o.n} 条主流区块链里，只有 ${o.k} 条的主网支持抗量子签名。`, `Only ${o.k} of ${o.n} major blockchains support${o.k === 1 ? "s" : ""} quantum-resistant signatures on the live network.`) : z(`${o.n} 条主流区块链里，还没有一条支持抗量子签名。`, `None of ${o.n} major blockchains supports quantum-resistant signatures yet.`), q: z("你的币在哪一级：", "Where your coin stands:") }),
+    "fig-since": (o) => ({ t: z(`${o.n} 条区块链的主网已经支持抗量子签名，其中 ${o.k} 条是 ${o.y} 年才有的。`, `${o.n} blockchains support quantum-resistant signatures on the live network, ${o.k} of them since the start of ${o.y}.`), q: z("谁最早、谁最新：", "Who was first, who is newest:") }),
+    "fig-years": (o) => ({ t: z(`${o.y0} 年第一条链用上抗量子签名，${o.y} 年最多，一年来了 ${o.k} 条。`, `The first blockchain got quantum-resistant signatures in ${o.y0}. The busiest year was ${o.y}, with ${o.k}.`), q: z("每一年都有谁：", "Who arrived each year:") }),
+    "fig-run": (o) => ({ t: z(`抗量子签名跑得最久的是 ${o.n}，主网上已经 ${o.y} 年。`, `${o.n} has run quantum-resistant signatures the longest: ${o.y} year${o.y === 1 ? "" : "s"} on the live network.`), q: z("其他链跑了多久：", "How long the others have run:") }),
+    "fig-months": (o) => ({ t: z(`${o.n} 条区块链的抗量子进展，逐月画在一张图上，一共 ${o.k} 件。`, `${o.k} steps toward quantum resistance by ${o.n} blockchains, month by month in one chart.`), q: z("哪几个月动作最多：", "Which months were the busiest:") }),
+    "fig-algo": (o) => ({ t: z(`${o.n} 条区块链有了抗量子方案，${o.k} 条选了${o.f}签名。`, `${o.k} of the ${o.n} blockchains with a quantum-resistance plan chose ${o.f.toLowerCase()} signatures.`), q: z("你的链选了哪一种：", "Which kind yours chose:") }),
+  };
+
+  /* ---------- the text to post ---------- */
+  /* X's own count (twitter-text): these code points count 1, everything else 2, a link 23 whatever its length */
+  const X_MAX = 280, X_LINK = 23;
+  const xlen = (s) => [...s].reduce((n, ch) => { const c = ch.codePointAt(0); return n + (c <= 4351 || (c >= 8192 && c <= 8205) || (c >= 8208 && c <= 8223) || (c >= 8242 && c <= 8247) ? 1 : 2); }, 0);
+  /* the post without its link; with the link after it (one space or line break) it fits one post on X. The line that leads
+     to the page is shortened first; a comparison of long names then says its headline (t2): never a cut sentence */
+  function post(o) {
+    const fits = (s) => xlen(s) + 1 + X_LINK <= X_MAX;
+    const all = [o.t, o.t2].filter(Boolean).flatMap((t) => [`${t}\n\n${o.q}`, `${t}\n\n${z("看详情：", "See more:")}`]);
+    return all.find(fits) || all[all.length - 1]; /* faults() reports one that still does not fit */
+  }
+  /* what is wrong with a share text, for the checks: over X's limit, words of ours, no conclusion in its first line, or no
+     line that leads to the page */
+  function faults(o) {
+    const p = o.post, first = p.split("\n")[0], out = [];
+    if (xlen(p) + 1 + X_LINK > X_MAX) out.push(`${xlen(p) + 1 + X_LINK} of ${X_MAX} characters`);
+    if (JARGON.test(p) || JARGON.test([o.h, ...[].concat(o.sub || "")].join(" "))) out.push(`site wording in "${p}"`);
+    if (first !== o.t && first !== o.t2) out.push(`it does not start with the conclusion: "${first}"`);
+    if (!/[.。?？]$/.test(first)) out.push(`its first line is not a whole sentence: "${first}"`);
+    if (!/[:：]$/.test(p)) out.push("no line that leads to the link");
+    return out;
+  }
+  const of = (f) => { const o = PAGE[f.t](f); return { ...o, post: post(o) }; };
+  return { of, faults, onSteps, chart: (id, o) => post(CHART[id](o)), post, xlen, X_MAX, X_LINK, JARGON, STEPS, plain, viewOf, can, half };
+})();

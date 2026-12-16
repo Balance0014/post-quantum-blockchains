@@ -149,6 +149,8 @@ def check_page(path, lang):
     blocks = [t for _, t, _ in p.out if not is_template_row(t, lang)]
     explain = [t for tag, t, _ in p.out if tag in EXPLAIN]
     phrases = repeated_phrases([t for _, t, wm in p.out if not wm and not is_template_row(t, lang)], MIN_PHRASE[lang])
+    if lang == 'zh':  # 0.7.9 (12-16): a chain's Latin name in two lists of a Chinese page ("Akash Network") is a label, not a fact written twice
+        phrases = [x for x in phrases if re.search(r'[\u4e00-\u9fff]', x)]
     sents = collections.Counter(s for t in blocks for s in sentences(t, lang) if len(s) >= MIN_REPEAT)
     repeated = [(s, n) for s, n in sents.items() if n > 1]
     long = sorted((t for t in explain if len(t) > LIMIT[lang]), key=len, reverse=True)

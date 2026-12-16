@@ -95,6 +95,8 @@ FAM_WORDS = {'mldsa': 'ml-dsa dilithium', 'falcon': 'falcon fn-dsa', 'slhdsa': '
 
 # The one chain search for every box (scripts/site/search.js): in front of app.js, and inlined in the 404 page.
 SEARCH_JS = (Path(__file__).resolve().parent / 'site' / 'search.js').read_text(encoding='utf-8')
+# The words of every share image and share text (scripts/site/say.js, PQSay): in front of app.js too.
+SAY_JS = (Path(__file__).resolve().parent / 'site' / 'say.js').read_text(encoding='utf-8')
 
 # The 404 page's search, without app.js: PQSearch.find as on every page, plus suggest and PQ_WORDS as in scripts/site/app.js.
 # C: the chains (as PQSearch reads them, h the algorithm text); X: texts by language; B: the base path.
@@ -364,9 +366,9 @@ KIND_ZH = {
 TEXT = {
     'en': {'brand': 'Post-Quantum Blockchains', 'title_tail': ' · Post-Quantum Blockchains', 'other_lang': '中文', 'other_lang_label': '切换到中文', 'skip': 'Skip to content', 'gh': 'Data on GitHub', 'check': 'Check a coin', 'menu': 'Menu', 'theme': 'Switch to light mode', 'og_locale': 'en_US',
            'home_title': 'Post-Quantum Blockchains: which chains are quantum-resistant today',
-           'home_desc': 'A free, source-checked tracker of how far {n} blockchains are on post-quantum signatures, each rated from stage 0 (no public work) to 5 (mainnet default).',
+           'home_desc': 'A free, source-checked tracker of how far {n} blockchains are on post-quantum signatures, each rated from stage 0 (no public plan) to 5 (mainnet default).',
            'chain_title': 'Is {name}{sp}quantum-resistant? Post-quantum status, sources and date',
-           'og_alt_card': '{name}: stage {s} · {sn}. Last checked {d} · Post-Quantum Blockchains by @balance0014', 'og_alt': 'Post-Quantum Blockchains: {n} chains rated from stage 0 to 5, each checked against primary sources.',
+           'og_alt': 'Post-Quantum Blockchains: {n} chains rated from stage 0 to 5, each checked against primary sources.',
            'method_title': 'Method: how stages are assigned · Post-Quantum Blockchains',
            'data_title': 'Data, API and embeds · Post-Quantum Blockchains',
            'arch_title': 'Data version {v}: the charts as published',
@@ -377,7 +379,7 @@ TEXT = {
            'feed_item': lambda a, b, n, m: f"{a} to {b}: {n} change{'' if n == 1 else 's'}, {'no stage changes' if m == 0 else str(m) + ' stage change' + ('' if m == 1 else 's')}",
            'changes_desc': 'What the daily patrol found: new releases, proposal status changes, network status changes and stage changes, each with its source; and the facts we corrected, by chain.',
            'att_title': 'Quantum attention: posts on X mentioning quantum and crypto keywords, week by week · Post-Quantum Blockchains',
-           'att_desc': 'Posts on X mentioning quantum and crypto keywords, counted every day since 2018 from X’s official counts, with the peaks and what happened at the same time. CC BY 4.0: free to republish with credit.',
+           'att_desc': 'Posts on X mentioning quantum and crypto keywords, daily counts since 2018 from X’s official counts, with the peaks and what happened at the same time. CC BY 4.0: free to republish with credit.',
            'x_title': 'What blockchains say about their quantum plans on X · Post-Quantum Blockchains',
            'nf_title': 'Page not found · Post-Quantum Blockchains', 'nf_h': 'This page does not exist.', 'nf_p': 'The link may be old, or the chain may be listed under another name. Search the table or start from the overview.',
            'nf_search': 'Search chains, schemes or tickers', 'nf_go': 'Search', 'nf_all': 'All chains', 'nf_method': 'Method',
@@ -393,9 +395,9 @@ TEXT = {
            'of_title_t': 'Government deadlines · Post-Quantum Blockchains'},
     'zh': {'brand': '抗量子区块链进度表', 'title_tail': ' · 抗量子区块链进度表', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'check': '查一个币', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
            'home_title': '抗量子区块链进度表：哪些链主网已有抗量子签名',
-           'home_desc': '免费、逐条核对出处的抗量子进度表，记录 {n} 条区块链的抗量子签名进展，每条按阶段 0（暂无公开进展）到 5（主网默认）评定。',
+           'home_desc': '免费、逐条核对出处的抗量子进度表，记录 {n} 条区块链的抗量子签名进展，每条按阶段 0（还没有公开计划）到 5（主网默认）评定。',
            'chain_title': '{name}{sp}能抗量子吗？抗量子进展、出处和核对日期',
-           'og_alt_card': '{name}：阶段 {s} · {sn}。最近核对 {d} · 抗量子区块链进度表，作者 @balance0014', 'og_alt': '抗量子区块链进度表：{n} 条链按阶段 0 到 5 评定，每条都对照出处核对。',
+           'og_alt': '抗量子区块链进度表：{n} 条链按阶段 0 到 5 评定，每条都对照出处核对。',
            'method_title': '方法说明 · 抗量子区块链进度表',
            'data_title': '数据、接口和嵌入 · 抗量子区块链进度表',
            'arch_title': '数据版本 {v}：发布时的原版图表',
@@ -942,18 +944,31 @@ def chain_date(v):
     return v['reviewed']
 
 
-def chain_desc(v, nm, lang, today):
-    """A chain page's search description: its stage and check date (scripts/lang_purity.py matches this "last checked" date
-    with the share card's), then as much of the page's own answer to "Can holders use post-quantum signatures today?"
-    (today, as rendered) as fits in DESC_MAX."""
-    s, d = v['stage'], chain_date(v)
-    if lang == 'zh':
-        head = f"{nm}{' ' if nm[-1].isascii() else ''}处于阶段 {s}（0–5 共六个阶段）：{STAGE_NAMES['zh'][s]}（最近核对 {d}）。"
-    else:
-        head = f"{nm} is at stage {s} on the 0–5 scale: {STAGE_NAMES['en'][s]} (last checked {d})."
-    gap = '' if lang == 'zh' else ' '
-    rest = fit_text(today, DESC_MAX[lang] - len(head) - len(gap), lang)
-    return head + gap + rest if rest else head
+def chain_desc(v, nm, lang, row):
+    """A chain page's search description and link-preview text, in whole sentences only (12-16: the one for Bitcoin ended in
+    the middle of one): its stage and check date (scripts/lang_purity.py reads this "last checked" date), then as many
+    sentences as fit in DESC_MAX of the page's own answer to "Can holders use post-quantum signatures today?" (row: the
+    question, the answer, the answer after its bold lead). Where not even its first sentence fits, the opening leaves out the
+    scale; where it still does not fit, the description gives the question with the answer's lead ("Yes, by default."), or
+    the lead alone when it says what it is about. An answer is never cut at a comma or colon: what follows one is often the
+    limit ("wallet support has not been verified")."""
+    s, d, zh = v['stage'], chain_date(v), lang == 'zh'
+    # a chain at stage 0 may have said it is looking into this (2026-12-16): what it lacks is a public plan
+    name = STAGE_NAMES[lang][s] if s else '还没有公开计划' if zh else 'No public plan'
+    head = (lambda scale: f"{nm}{' ' if nm[-1].isascii() else ''}处于阶段 {s}{'（0–5 共六个阶段）' if scale else ''}：{name}（最近核对 {d}）。") if zh else \
+           (lambda scale: f"{nm} is at stage {s}{' on the 0–5 scale' if scale else ''}: {name} (last checked {d}). ")
+    q, full, rest = row
+    lead = full[:len(full) - len(rest)].strip() if rest and full.endswith(rest) else ''
+    if rest[:1].islower():  # the answer runs on from its lead: the two are one sentence
+        rest, lead = full, ''
+    ask = [f"{q}{'' if zh else ' '}{lead}"] + [lead] * (len(lead) >= (9 if zh else 40)) if lead else []
+    for text in [rest, *ask]:
+        for scale in (True, False):
+            room = DESC_MAX[lang] - len(head(scale))
+            got = fit_text(text, room, lang) if text is rest else text if len(text) <= room else ''
+            if got and not got.endswith('…'):
+                return head(scale) + got
+    return head(True).strip()
 
 
 def chain_card(app_html, where):
@@ -2296,7 +2311,7 @@ def main():
 
     asset_src = {name: (SITE_SRC / name).read_bytes() for name in ('app.js', 'style.css', 'cards.js')}
     # the one chain search (search.js, PQSearch) goes in front of app.js, which calls it; the 404 page inlines it
-    asset_src['app.js'] = SEARCH_JS.encode('utf-8') + b'\n' + asset_src['app.js']
+    asset_src['app.js'] = SEARCH_JS.encode('utf-8') + b'\n' + SAY_JS.encode('utf-8') + b'\n' + asset_src['app.js']
     asset_src['style.css'] = min_css(asset_src['style.css'].decode('utf-8')).encode('utf-8')
     css_text = asset_src['style.css'].decode('utf-8')
     version = hashlib.sha256(b''.join(asset_src.values())).hexdigest()[:10]
@@ -2440,18 +2455,14 @@ def main():
             pages.append((lang, f"changes/{c['slug']}/", dict(common, page='changes', chains=[], changes=changes[i:], issue=c['slug'], names=names, rel=rel if c is cr0 else None,
                                                              xnew=xin, origin=ORIGIN, feed=path_for(lang, 'changes/') + 'feed.xml'),
                           issue_title(c, lang) + t['title_tail'], t['changes_desc'], None))
-    # the words a share sends (12-03): the page's own title; a chain page adds its coin's $ code after the name (X makes it a
-    # link), letters only and only when no other chain has the same code, the same sentence for every network
-    tk_n = collections.Counter(v.get('ticker') for v in views)
-    for lang, rel, d, title, *_ in pages:
+    # what each page's share image and share text say (2026-12-16 design): the facts (share.facts) go into the page's data
+    # ("sf"), where scripts/site/say.js words them for the share menu, and into the page's link-preview job with what only
+    # the drawing needs, so the image and the text always say the same
+    ctx = {'views': views, 'asof': asof, 'stage90': stage90, 'att': att, 'gov': gov}
+    art = {}
+    for lang, rel, d, *_ in pages:
         d['alt'] = path_for('zh' if lang == 'en' else 'en', rel)
-        st = title
-        if d.get('page') == 'chain':
-            c = d['chains'][0]
-            nm, tk = (c['zh_name'] if lang == 'zh' and c.get('zh_name') else c['name']), c.get('ticker') or ''
-            if re.fullmatch(r'[A-Za-z]{1,10}', tk) and tk_n[tk] == 1 and nm in st:
-                st = st.replace(nm, f'{nm} ${tk.upper()} ' if lang == 'zh' else f'{nm} ${tk.upper()}', 1)  # X makes a $ code a link only after a space
-        d['share_t'] = st
+        d['sf'], art[lang, rel] = S.facts(lang, rel, d, ctx)
 
     rendered = prerender([p[2] for p in pages])
 
@@ -2524,8 +2535,7 @@ def main():
                                              .replace(' aria-hidden="true" focusable="false"', '') + '\n', encoding='utf-8')
     shutil.copyfile(SITE_SRC / 'apple-touch-icon.png', out / 'assets' / 'apple-touch-icon.png')
     # 0.7.5: every page has its own link-preview card, drawn at deploy time by scripts/og_cards.py with the same drawer as
-    # /make/ (scripts/site/cards.js): a chain its share card, a filtered view and a pair its own, any other page a card with
-    # its conclusion, key number and hook (share.page_card).
+    # /make/ (scripts/site/cards.js) from the page's facts (d['sf'] above).
     # 12-10: each card sits at one fixed address for good (og/<lang>/<page>.png). scripts/og_cards.py adds ?v=<hash of the
     # drawn PNG> to og:image once it has drawn it, so a card's address changes only when its own pixels do (X and Telegram
     # then fetch it again), and GitHub Pages ignores the query, so every address ever shared keeps answering. Until 12-10 the
@@ -2533,25 +2543,13 @@ def main():
     # already cached by X, Telegram and LinkedIn, answered 404. data/og-published.json lists every card address published;
     # og_cards.py serves each one (a removed page's address gets its language's home card, a 12-10 og/<fp>/ address the
     # current card) and scripts/og_published.py checks it.
-    ctx = {'views': views, 'asof': asof, 'stage90': stage90, 'att': att, 'issue_title': issue_title,
-           'jurisdictions': len((load(DEADLINES, None) or {}).get('jurisdictions', []))}
-
-    def og_job(lang, rel, d):
-        if d['page'] == 'chain':
-            return {'kind': 'chain', 'id': d['chains'][0]['id'], 'size': 'og'}
-        if d['page'] == 'view' and d.get('view'):
-            return dict(d['view'], kind='view', size='og')
-        if d['page'] == 'designer':
-            return dict(d['card'], kind='designer', size='og')
-        if d['page'] == 'compare' and d.get('pick'):
-            return {'kind': 'compare', 'ids': d['pick'], 'size': 'og', 'addr': (ORIGIN + path_for(lang, rel)).replace('https://', '')}
-        return S.page_card(lang, rel, d, ctx) or {'kind': 'page', 'size': 'og', 'path': rel, 'title': TEXT[lang]['brand'], 'hook': TEXT[lang]['check']}
-    og_jobs = [{'lang': lang, 'rel': rel, 'job': og_job(lang, rel, d)} for lang, rel, d, *_ in pages]
+    og_jobs = [{'lang': lang, 'rel': rel, 'job': {'kind': 'page', 'size': 'og', 'path': rel, 'f': dict(d['sf'], **art[lang, rel])}} for lang, rel, d, *_ in pages]
     for j in og_jobs:
         j['file'] = f"og/{j['lang']}/{S.og_rel(j['rel'])}"
     # the news style's ready images (requirement §8): each fresh stage change or progress item, both languages, X and Telegram
     # sizes, at a fixed address (flash/<lang>/<chain>-<date>-<size>.png) that /changes/ and the chain page link to
-    og_jobs += [{'lang': lang, 'rel': f"flash/{f['slug']}-{z}/", 'job': {'kind': 'flash', 'e': f['slug'], 'size': z},
+    by_id = {v['id']: v for v in views}
+    og_jobs += [{'lang': lang, 'rel': f"flash/{f['slug']}-{z}/", 'job': {'kind': 'flash', 'size': z, 'path': f"chains/{f['id']}/", 'f': S.news_facts(f, by_id[f['id']], lang)},
                  'file': f"flash/{lang}/{f['slug']}-{z}.png"} for f in flash if f['fresh'] for lang in ('en', 'zh') for z in ('x', 'tg')]
     og_files = {j['file'] for j in og_jobs}
     og_copies = OGP.copies(OGP.load(), {f for f in og_files if not f.startswith('flash/')})
@@ -2581,7 +2579,7 @@ def main():
         if lead:  # one source: the page's own intro, word for word (intros are short; search engines trim what they show)
             desc = lead
         elif d['page'] == 'chain':
-            desc = chain_desc(d['chains'][0], nm_of(d, lang), lang, card['rows'][0][2] if card['rows'] else '')
+            desc = chain_desc(d['chains'][0], nm_of(d, lang), lang, card['rows'][0] if card['rows'] else ('', '', ''))
         # 12-10: X shows at most 200 characters of og:description and cuts the rest mid-word, so a longer intro gives its
         # whole sentences that fit (fit_text: a long first sentence is cut at a clause, never saying more than the intro)
         desc = fit_text(desc, OG_DESC_MAX, lang) if desc else ''
@@ -2601,8 +2599,7 @@ def main():
             'jsonld': ''.join(f'<script type="application/ld+json">{script_json(x)}</script>' for x in lds),
             'analytics': CF_BEACON if args.analytics else '',
             'og_type': 'article' if d['page'] == 'chain' else 'website', 'og_image': ORIGIN + base + fill_img,
-            'og_alt': esc(t['og_alt_card'].format(name=nm_of(d, lang), s=d['chains'][0]['stage'], sn=STAGE_NAMES[lang][d['chains'][0]['stage']], d=chain_date(d['chains'][0]))
-                          if d['page'] == 'chain' else title),
+            'og_alt': esc(r.get('alt') or title),  # what the page's share image says (say.js)
         }
         # the first screen's rules are inlined; the full stylesheet loads without blocking the first paint
         fill['css'] = '\x00css\x00'
