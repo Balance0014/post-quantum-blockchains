@@ -938,7 +938,7 @@ def major_errors(site):
         for k in ('major','coverage','post_quantum_mainnet_since'):
             if k not in c: out.append(f'index.json: {c["id"]} has no {k}')
     for rel in ('index.html','zh/index.html'):
-        m=re.search(r'<a class="v-k"[^>]*>(\d+)</a>\s*(?:of the\s*)?<a class="v-k"[^>]*>(\d+)</a>',(site/rel).read_text(encoding='utf-8')) or re.search(r'<a class="v-k"[^>]*>(\d+)</a> 条需要升级的主流链',(site/rel).read_text(encoding='utf-8'))
+        m=re.search(r'<a class="v-k"[^>]*>(\d+)</a>\s*(?:of the\s*)?<a class="v-k"[^>]*>(\d+)</a>',(site/rel).read_text(encoding='utf-8')) or re.search(r'<a class="v-k"[^>]*>(\d+)</a>\s条</span>需要升级的主流链',(site/rel).read_text(encoding='utf-8'))
         got=int(m.group(2) if m and m.lastindex==2 else m.group(1)) if m else None
         if got!=n: out.append(f'{rel}: the sentence says {got} major chains, index.json flags {n}')
     llms=(site/'llms.txt').read_text(encoding='utf-8')
