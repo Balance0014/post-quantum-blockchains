@@ -2,6 +2,14 @@
  "about": "Pull requests in official proposal repositories that scripts/new_proposals.py found and a person looked at without adding a row to data/chains.json, each with the reason. The script leaves these addresses out of its daily report.",
  "reviewed": {
   "https://github.com/ethereum/EIPs/pull/12937": "2026-12-16: updates EIP-8526 (SSZ Merkleization with SHAKE256/320); a hash-function change that names no signature scheme, and EIP-8526 is not in our data.",
-  "https://github.com/bitcoin/bips/pull/2423": "2026-12-16: closed within five hours by a BIPs editor because the process (mailing-list discussion first) was skipped; it names no signature scheme or output type, so it is not recorded as closed without merge."
+  "https://github.com/bitcoin/bips/pull/2423": "2026-12-16: closed within five hours by a BIPs editor because the process (mailing-list discussion first) was skipped; it names no signature scheme or output type, so it is not recorded as closed without merge.",
+  "https://github.com/zcash/zips/pull/1559": "2026-12-17: fee rule for post-quantum inputs, merged into the NU8 fixes branch; a detail of the NU8 upgrade we already list.",
+  "https://github.com/zcash/zips/pull/1562": "2026-12-17: key-origin encoding inside ZIP 374, merged into that draft's branch; names no new scheme and changes nothing for holders.",
+  "https://github.com/zcash/zips/pull/1563": "2026-12-17: wording fixes to ZIP 2005, which keep its meaning; open.",
+  "https://github.com/zcash/zips/pull/1565": "2026-12-17: wallet derivation constants for ZIP 333; a detail of a listed upgrade.",
+  "https://github.com/zcash/zips/pull/1579": "2026-12-17: encoding of key batches in the draft ZIP 48 revision, open and stacked on #1542; look again when #1542 merges.",
+  "https://github.com/ethereum/EIPs/pull/12932": "2026-12-17: open update to EIP-8141, which is listed; the verifier takes 40-byte messages, same signature family.",
+  "https://github.com/ethereum/EIPs/pull/12912": "2026-12-17: merged update to EIP-8141, which is listed; follows the current leanSPHINCS specification, same signature family.",
+  "https://github.com/ethereum/ERCs/pull/2379": "2026-12-17: a draft its author asks not to merge, stacked on #2361; look again when #2361 merges."
  }
 }
