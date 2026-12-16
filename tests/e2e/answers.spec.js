@@ -14,7 +14,7 @@ test.describe('Search answers', () => {
     await expect(block.locator('h2')).toHaveText(lang === 'zh' ? '哪些区块链抗量子？' : 'Which blockchains are quantum-resistant?');
     const faq = (await ld(page)).find((j) => j['@type'] === 'FAQPage');
     expect(faq.mainEntity).toHaveLength(1);
-    expect((await block.locator('p').innerText()).replace(/\s+/g, ' ').trim()).toBe(faq.mainEntity[0].acceptedAnswer.text);
+    expect((await block.evaluate((el, zh) => [...el.querySelectorAll(':scope > p, :scope > ul')].map((n) => (n.tagName === 'UL' ? [...n.children].map((li) => li.textContent.trim()).join(zh ? '' : ' ') : n.textContent.trim())).join(' '), /^zh/.test(test.info().project.name))).replace(/\s+/g, ' ').trim()).toBe(faq.mainEntity[0].acceptedAnswer.text);
     // the first screen is as it was: the block starts below it
     const top = await block.evaluate((el) => el.getBoundingClientRect().top);
     expect(top).toBeGreaterThan(page.viewportSize().height);
@@ -43,13 +43,13 @@ test.describe('Search answers', () => {
     await expect(page.locator('h1')).toContainText(/2026/);
     const groups = page.locator('.vw-g');
     expect(await groups.count()).toBeGreaterThanOrEqual(4);
-    const n = await page.locator('.vw-g .vl li').count();
+    const n = await page.locator('.vw-g .vw-list li').count();
     const total = (await page.evaluate(() => window.PQ.chains.length));
     expect(n).toBe(total);
     await expect(page.locator('table.ledger')).toHaveCount(0);
     expect(await noSideScroll(page)).toBe(true);
     // a link goes to the chain page
-    const first = page.locator('.vw-g .vl a').first();
+    const first = page.locator('.vw-g .vw-list a').first();
     const href = await first.getAttribute('href');
     await first.click();
     expect(pathOf(page)).toBe(href);

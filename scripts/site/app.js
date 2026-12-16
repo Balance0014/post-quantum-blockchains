@@ -2410,7 +2410,6 @@ function renderHome() {
       <div class="kpis">
         ${talkCard()}
       </div>
-      ${D.ans ? `<section class="hq-ans" aria-labelledby="hq-ans-h"><h2 id="hq-ans-h">${esc(D.ans.q)}</h2>${D.ans.a.map((x) => Array.isArray(x) ? `<ul class="hq-n">${x.map((n) => `<li>${esc(n)}</li>`).join("\n")}</ul>` : `<p>${esc(x)}</p>`).join("\n")}<a href="${href("view/")}">${esc(L("ans_go"))} →</a></section>` : ""}
     </section>
     <section id="chains" class="layer" aria-labelledby="chains-h">
       ${secH("chains", L("nav_chains"), L("list_h")(D.chains.length), "")}
@@ -2434,6 +2433,7 @@ function renderHome() {
       <div class="showall" id="showall"${tb.total > FIRST ? "" : " hidden"}><button type="button" class="btn" aria-expanded="false" aria-controls="tbody">${esc(L("show_all")(tb.total))}</button><noscript><a class="btn" href="${D.base}data/chains.csv">chains.csv</a></noscript></div>
       <p class="sub-l"><a href="${URL_SUBMIT}" target="_blank" rel="noopener">${esc(L("sub_h"))}${SEP(L("sub_h"))}${esc(L("foot_btn_submit"))} ↗</a></p>
     </section>
+    ${D.ans ? `<section class="hq-ans" aria-labelledby="hq-ans-h"><h2 id="hq-ans-h">${esc(D.ans.q)}</h2>${D.ans.a.map((x) => Array.isArray(x) ? `<ul class="hq-n">${x.map((n) => `<li>${esc(n)}</li>`).join("\n")}</ul>` : `<p>${esc(x)}</p>`).join("\n")}<a href="${href("view/")}">${esc(L("ans_go"))} →</a></section>` : ""}
     <section id="charts" class="layer" aria-labelledby="charts-h">
       ${secH("charts", "", L("charts_h"), "")}
       <div id="chartsb">${chartsHTML()}</div>
@@ -4560,7 +4560,7 @@ function renderView() {
   const LIST = !V && !pk.length && !state.q && !KEYS.some((kk) => state[kk] != null);
   const at = (s) => cs.filter((c) => c.stage === s);
   const groups = () => L("vw_g").map((h, s) => s).reverse().filter((s) => at(s).length).map((s) => `<section class="vw-g" aria-labelledby="vw-g${s}"><h2 id="vw-g${s}">${esc(L("vw_g")[s])} <span class="vw-n">${at(s).length}</span></h2><p class="note-small">${esc(stageTitle(s))}</p>
-      <ul class="vl">${at(s).sort((a, b) => a.name.localeCompare(b.name, "en")).map((c) => `<li><a href="${chainURL(c.id)}">${esc(name(c))}</a></li>`).join("")}</ul></section>`).join("");
+      <ul class="vw-list">${at(s).sort((a, b) => a.name.localeCompare(b.name, "en")).map((c) => `<li><a href="${chainURL(c.id)}">${esc(name(c))}</a></li>`).join("")}</ul></section>`).join("");
   if (LIST) { title = L("vw_use_h")(fmtDate(D.asof)); def = L("vw_use_d")(at(4).length + at(5).length, D.chain_count, at(3).length, at(2).length); }
   else if (V && k === "top") { title = L("vw_top")(use); def = L("vw_top_d"); }
   else if (V) { title = L("vw_h")(n, D.chain_count, F[k].lab(v)); def = F[k].def(v) || ""; }
@@ -4596,7 +4596,7 @@ function cmpSummary() {
   const pairs = cs.flatMap((a, i) => cs.slice(i + 1).map((b) => [a, b]));
   return `<section class="cmp-sum" aria-labelledby="cmp-sum-h"><h2 id="cmp-sum-h">${esc(L("cmp_sum_h")(cs.length))}</h2>
     <div class="tablebox"><table class="cmp"><thead><tr><th scope="col">${esc(L("th_chain"))}</th><th scope="col">${esc(L("c_stage"))}</th><th scope="col">${esc(L("c_use"))}</th></tr></thead>
-    <tbody>${cs.map((c) => `<tr><th scope="row"><a href="${chainURL(c.id)}">${chainIcon(c, 24)}${esc(name(c))}</a></th><td data-l="${esc(L("c_stage"))}">${badgeTerm(c.stage)}</td><td data-l="${esc(L("c_use"))}"><b class="cmp-use u${c.stage >= 4 ? "y" : c.stage === 3 ? "m" : "n"}">${esc(FACT.lead(c))}</b> ${esc(FACT.today(c))}</td></tr>`).join("")}</tbody></table></div>
+    <tbody>${cs.map((c) => `<tr><th scope="row"><a href="${chainURL(c.id)}">${chainIcon(c, 24)}${esc(name(c))}</a></th><td data-l="${esc(L("c_stage"))}">${badgeTerm(c.stage)}</td><td data-l="${esc(L("c_use"))}"><b class="cmp-use u${c.stage >= 4 ? "y" : c.stage === 3 ? "m" : "n"}">${esc(FACT.lead(c))}</b><br>${esc(FACT.today(c))}</td></tr>`).join("")}</tbody></table></div>
     <p class="cmp-pairs">${pairs.map(([a, b]) => `<a href="${href(`compare/${a.id}-vs-${b.id}/`)}">${esc(name(a))}${lang === "zh" ? " 对比 " : " vs "}${esc(name(b))}</a>`).join(" · ")}</p></section>`;
 }
 function renderCompare() {
