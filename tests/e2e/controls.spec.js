@@ -190,6 +190,12 @@ test.describe('Tap targets on a phone: every page type', () => {
         return h < 43.5 ? `${e.tagName.toLowerCase()}.${[...e.classList].join('.')} "${e.textContent.trim().slice(0, 30)}" ${Math.round(q.width)}x${Math.round(h)} in ${par.className.slice(0, 24)}` : null;
       }).filter(Boolean));
       expect(small).toEqual([]);
+      // the other way round: a link inside a sentence (words or punctuation follow it) keeps the line's height (made a 44px box, it pushed the "）" after it to the next line)
+      const boxed = await page.evaluate(() => [...document.querySelectorAll('main a[href]')].filter((e) => e.offsetParent && getComputedStyle(e).display === 'inline-flex' && parseFloat(getComputedStyle(e).minHeight) >= 44)
+        .filter((e) => !e.matches('.hq-n a')) // the home page's list of chain names: each name and its comma are one list item, side by side
+        .filter((e) => { const h = e.parentElement.classList.contains('zh-keep') ? e.parentElement : e; return [h.nextSibling, e.nextSibling].some((n) => n && n.nodeType === 3 && /^\s*[\p{L}\p{N}）)。.，,、；;：:!?！？]/u.test(n.data)); })
+        .map((e) => `"${e.textContent.trim().slice(0, 30)}" in "${e.parentElement.closest('p, li, td, dd, div').textContent.trim().slice(0, 60)}"`));
+      expect(boxed, 'links inside a sentence made 44px boxes').toEqual([]);
     });
   }
 });
