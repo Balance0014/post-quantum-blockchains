@@ -406,6 +406,67 @@
      "zh": "2026-12-16 已复核：v2.0.82 至 v2.0.84 改的是节点，不是签名方案；复核日期为 2026-12-16。"
     }
    ]
+  },
+  {
+   "chain": "canton-network",
+   "short": {
+    "en": "algorithm label corrected",
+    "zh": "算法标签更正"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The algorithm label no longer says \"behind an experimental flag\": the 3.7.7 release notes say ML-DSA-65 is no longer experimental and not the default.",
+     "zh": "算法标签不再写「需打开实验开关」：3.7.7 发布说明称 ML-DSA-65 不再是实验功能，也不是默认方案。"
+    }
+   ]
+  },
+  {
+   "chain": "cronos",
+   "short": {
+    "en": "source notes corrected",
+    "zh": "出处说明更正"
+   },
+   "items": [
+    {
+     "field": "source",
+     "en": "The notes on pull request #2263 no longer say open, draft or unmerged: it was merged into main on 2026-12-09 (GitHub).",
+     "zh": "关于 PR #2263 的说明不再写未合并、草案：它于 2026-12-09 合并进 main（GitHub）。"
+    }
+   ]
+  },
+  {
+   "chain": "cardano",
+   "short": {
+    "en": "source note corrected",
+    "zh": "出处说明更正"
+   },
+   "items": [
+    {
+     "field": "source",
+     "en": "The list of pull requests searched says #1300 and #1320 are merged, as GitHub does; they were marked open.",
+     "zh": "已搜索的 PR 列表现写 #1300 和 #1320 已合并，与 GitHub 一致；原先标为未合并。"
+    }
+   ]
+  },
+  {
+   "chain": "quantus",
+   "short": {
+    "en": "stage stays 5, pull request #746 merged",
+    "zh": "阶段仍为 5，PR #746 已合并"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Pull request #746 (SLH-DSA-SHA2-256s) was merged into main on 2026-12-16; the 30 Nov row no longer says it is open. No release contains it yet.",
+     "zh": "PR #746（SLH-DSA-SHA2-256s）于 2026-12-16 合并进 main；2026-11-30 一行不再写未合并。目前没有任何版本包含它。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 16 Dec 2026.",
+     "zh": "现为 2026-12-16。"
+    }
+   ]
   }
  ]
 }
