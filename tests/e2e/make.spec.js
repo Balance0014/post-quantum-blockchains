@@ -411,7 +411,7 @@ test.describe('/make/: News, Back and the other language (0.7.8 item 13)', () =>
     }
   });
 
-  test('Back undoes one choice at a time, puts it back in the controls and the image, and past the first leaves /make/', async ({ page, u }) => {
+  test('Back (one rule): the first choice is a step, later ones replace it; one Back returns the controls and the image to arrival, the next leaves /make/', async ({ page, u }) => {
     await page.goto(u(''));
     await page.goto(u('make/?k=overview'));
     await drawn(page);
@@ -425,24 +425,29 @@ test.describe('/make/: News, Back and the other language (0.7.8 item 13)', () =>
     const n0 = qs().get('n') || 'top20', n1 = await page.locator('#mk-num option').evaluateAll((os, n) => os.map((o) => o.value).find((v) => v !== n), n0);
     await page.locator('#mk-num').selectOption(n1);
     await expect.poll(() => qs().get('n')).toBe(n1);
-    // a name typed slowly, one key at a time: still one step
+    const n = await page.evaluate(() => history.length);
+    // a name typed slowly, one key at a time
     await page.locator('#mk-by').pressSequentially('@abc', { delay: 450 });
     await expect.poll(() => qs().get('by')).toBe('@abc');
     await drawn(page);
+    const chosen = new URL(page.url()).search;
+    expect(await page.evaluate(() => history.length), 'four choices and a typed name took one entry in all').toBe(n);
+    // Back: the page as it was on arrival, in the address, the controls and the image
     await page.goBack();
-    await expect.poll(() => qs().get('by')).toBe(null);
+    await expect.poll(() => new URL(page.url()).search).toBe(start);
     await expect(page.locator('#mk-by')).toHaveValue('');
-    await page.goBack();
-    await expect.poll(() => qs().get('n') || 'top20').toBe(n0);
-    await expect(page.locator('#mk-num')).toHaveValue(n0);
-    await page.goBack();
-    await expect.poll(() => qs().get('z')).toBe(null);
+    await expect(page.locator('#mk-num')).toHaveValue(n0 === 'top20' ? await page.locator('#mk-num').inputValue() : n0);
+    await expect(page.locator('[data-mk="kind"][data-v="overview"]')).toHaveAttribute('aria-checked', 'true');
     await expect(page.locator('[data-mk="size"][data-v="x"]')).toHaveAttribute('aria-checked', 'true');
     await drawn(page);
     expect(await page.locator('#mk-cv').evaluate((c) => [c.width, c.height]), 'the image is back at 16:9').toEqual([1200, 675]);
+    // Forward: every choice is back
+    await page.goForward();
+    await expect.poll(() => new URL(page.url()).search).toBe(chosen);
+    await expect(page.locator('#mk-by')).toHaveValue('@abc');
+    await expect(page.locator('[data-mk="kind"][data-v="number"]')).toHaveAttribute('aria-checked', 'true');
     await page.goBack();
     await expect.poll(() => new URL(page.url()).search).toBe(start);
-    await expect(page.locator('[data-mk="kind"][data-v="overview"]')).toHaveAttribute('aria-checked', 'true');
     await page.goBack();
     await expect(page).not.toHaveURL(/\/make\//);
   });

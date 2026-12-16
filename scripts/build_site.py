@@ -95,6 +95,14 @@ FAM_WORDS = {'mldsa': 'ml-dsa dilithium', 'falcon': 'falcon fn-dsa', 'slhdsa': '
 
 # The one chain search for every box (scripts/site/search.js): in front of app.js, and inlined in the 404 page.
 SEARCH_JS = (Path(__file__).resolve().parent / 'site' / 'search.js').read_text(encoding='utf-8')
+# A stylesheet or script that fails to load: asked again once, then one line with a reload link (scripts/site/fail.js), in every page's head
+FAIL_JS = (Path(__file__).resolve().parent / 'site' / 'fail.js').read_text(encoding='utf-8')
+FAIL_JS = re.sub(r'/\*.*?\*/\s*', '', FAIL_JS, count=1, flags=re.S)
+
+
+def fail_script(texts):
+    """The inline script that defines pqE; texts: [line, link text], or a JS expression choosing one when a page holds both languages."""
+    return '<script>window.pqT=' + texts + ';' + re.sub(r'\s*\n\s*', '', FAIL_JS) + '</script>'
 
 # The 404 page's search, without app.js: PQSearch.find as on every page, plus suggest and PQ_WORDS as in scripts/site/app.js.
 # C: the chains (as PQSearch reads them, h the algorithm text); X: texts by language; B: the base path.
@@ -379,7 +387,7 @@ TEXT = {
            'att_title': 'Quantum attention: posts on X mentioning quantum and crypto keywords, week by week · Post-Quantum Blockchains',
            'att_desc': 'Posts on X mentioning quantum and crypto keywords, counted every day since 2018 from X’s official counts, with the peaks and what happened at the same time. CC BY 4.0: free to republish with credit.',
            'x_title': 'What blockchains say about their quantum plans on X · Post-Quantum Blockchains',
-           'nf_title': 'Page not found · Post-Quantum Blockchains', 'nf_h': 'This page does not exist.', 'nf_p': 'The link may be old, or the chain may be listed under another name. Search the table or start from the overview.',
+           'fail_t': 'Part of this page did not load.', 'fail_a': 'Reload', 'nf_title': 'Page not found · Post-Quantum Blockchains', 'nf_h': 'This page does not exist.', 'nf_p': 'The link may be old, or the chain may be listed under another name. Search the table or start from the overview.',
            'nf_search': 'Search chains, schemes or tickers', 'nf_go': 'Search', 'nf_all': 'All chains', 'nf_method': 'Method',
            'nf_none': 'No chain found for “{q}”.', 'nf_dym': 'Did you mean: ', 'nf_native': 'See the post-quantum native chains', 'nf_hint': 'Try the English name or the ticker (such as BTC or ETH).',
            'nf_tok': ['Tokens issued on another chain (ERC-20, SPL, BEP-20) follow that chain: see ', 'Ethereum', ', ', 'Solana', ' or ', 'BNB Chain', '.'],
@@ -408,7 +416,7 @@ TEXT = {
            'att_title': '量子关注度：X 上提到量子和加密关键词的帖子，按周 · 抗量子区块链进度表',
            'att_desc': 'X 上提到量子和加密关键词的帖子，2018 年起逐日统计，来自 X 官方计数，标出高峰和同期发生的事。CC BY 4.0：注明出处即可转载。',
            'x_title': '各条链在 X 上怎么谈抗量子 · 抗量子区块链进度表',
-           'nf_title': '页面不存在 · 抗量子区块链进度表', 'nf_h': '这个页面不存在。', 'nf_p': '链接可能已经过时，或者这条链用的是另一个名字。可以在表格里搜索，或者从总览开始。',
+           'fail_t': '页面没有完全加载。', 'fail_a': '重新加载', 'nf_title': '页面不存在 · 抗量子区块链进度表', 'nf_h': '这个页面不存在。', 'nf_p': '链接可能已经过时，或者这条链用的是另一个名字。可以在表格里搜索，或者从总览开始。',
            'nf_search': '搜索链、签名方案或代码', 'nf_go': '搜索', 'nf_all': '全部链', 'nf_method': '方法说明',
            'nf_none': '没找到这条链：「{q}」。', 'nf_dym': '你要找的是不是：', 'nf_native': '看原生抗量子链', 'nf_hint': '试试英文名、代号（如 BTC、ETH），或中文名的拼音（如狗狗币打 gougoubi 或 ggb）。',
            'nf_tok': ['发在别的链上的代币（ERC-20、SPL、BEP-20）跟着所在的链走：看', '以太坊', '、', 'Solana', ' 或 ', 'BNB Chain', '。'],
@@ -2215,6 +2223,8 @@ def main():
     ap.add_argument('--base', default=PUBLIC_BASE)
     ap.add_argument('--analytics', action='store_true', help='add the Cloudflare Web Analytics beacon to every page (the Pages deploy only; '
                     'never local previews or test builds, so their visits stay out of the counts)')
+    ap.add_argument('--no-sw', action='store_true', help='switch the service worker off: ship scripts/site/sw-off.js as sw.js (it deletes the caches and '
+                    'unregisters itself in every browser that has the worker) and register no worker from any page')
     ap.add_argument('--changes', default='data/changes', help='folder of weekly issues (tests pass a fixture folder)')
     for k, f in EXTRA.items():
         ap.add_argument(f'--{k}', default=f, help=f'reference data file (default {f})')
@@ -2593,10 +2603,12 @@ def main():
         }
         # the first screen's rules are inlined; the full stylesheet loads without blocking the first paint
         fill['css'] = '\x00css\x00'
+        fill['sw'] = '' if args.no_sw else ('<script>if("serviceWorker"in navigator)addEventListener("load",function(){try{navigator.serviceWorker.register("' + base + 'sw.js").catch(function(){})}catch(e){}})</script>')
+        fill['fail'] = fail_script(json.dumps([t['fail_t'], t['fail_a']], ensure_ascii=False))
         page = re.sub(r'\{\{(\w+)\}\}', lambda m: str(fill[m.group(1)]), page_tpl)
         crit = critical_css(css_text, page[page.index('<body>'):page.index('<main id="main" tabindex="-1">') + 30] + r['app'][:CRITICAL_CHARS])
         sheet = f'{base}assets/style.css?v={version}'
-        css = (f'<style>{crit}</style><link rel="preload" href="{sheet}" as="style" onload="this.onload=null;this.rel=\'stylesheet\'">'
+        css = (f'<style>{crit}</style><link rel="preload" href="{sheet}" as="style" onload="this.onload=null;this.rel=\'stylesheet\'" onerror="pqE(\'css\',this.href)">'
                f'<noscript><link rel="stylesheet" href="{sheet}"></noscript>')
         page = page.replace('\x00css\x00', css)
         if NOINDEX.match(rel):
@@ -2629,16 +2641,27 @@ def main():
                                           *[FAM_WORDS.get(f, '') for f in v['fam']]])} for v in views], ensure_ascii=False).replace('</', '<\\/')
     nf_text = json.dumps({l: {k: TEXT[l][k] for k in ('nf_none', 'nf_dym', 'nf_native', 'nf_hint', 'nf_tok')} for l in ('en', 'zh')}, ensure_ascii=False)
     t = TEXT['en']
+    # The first paint never waits for an outside file (12-16: Google Fonts and style.css, both render-blocking, left a white
+    # page for as long as either took): the first screen's rules are inline, the fonts load without blocking (media="print"
+    # until loaded, as on every page) and the full stylesheet is preloaded; a stylesheet that fails is asked for again, then one line says so
+    nf_head = (f'<header class="top"><div class="wrap"><a class="brand" id="nf-brand" href="{base}">{LOGO_SVG}<span class="bn">{esc(t["brand"])}</span></a>'
+               f'<div class="tools"><a class="btn primary" id="nf-check" href="{base}#check">{esc(t["check"])}</a></div></div></header>'
+               f'<main><div class="wrap nf"><div class="code" aria-hidden="true">404</div>{nf_block("en")}{nf_block("zh")}</div></main>')
+    nf_crit = critical_css(css_text, '<html><body>' + nf_head)
+    nf_sheet = f'{base}assets/style.css?v={version}'
+    nf_fail = ('location.pathname.indexOf(' + json.dumps(base + 'zh/') + ')===0?' + json.dumps([TEXT['zh']['fail_t'], TEXT['zh']['fail_a']], ensure_ascii=False)
+               + ':' + json.dumps([TEXT['en']['fail_t'], TEXT['en']['fail_a']], ensure_ascii=False))
     (out / '404.html').write_text(
         '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
         '<meta name="color-scheme" content="light dark"><meta name="robots" content="noindex">'
         '<script>var t=null;try{t=localStorage.getItem("pq-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")</script>'
+        + fail_script(nf_fail) +
         f'<title>{esc(t["nf_title"])}</title><link rel="icon" href="{base}assets/logo.svg" type="image/svg+xml">'
-        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600&display=swap">'
-        f'<link rel="stylesheet" href="{base}assets/style.css?v={version}"></head><body>'
-        f'<header class="top"><div class="wrap"><a class="brand" id="nf-brand" href="{base}">{LOGO_SVG}<span class="bn">{esc(t["brand"])}</span></a>'
-        f'<div class="tools"><a class="btn primary" id="nf-check" href="{base}#check">{esc(t["check"])}</a></div></div></header>'
-        f'<main><div class="wrap nf"><div class="code" aria-hidden="true">404</div>{nf_block("en")}{nf_block("zh")}</div></main>'
+        '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600&display=optional" media="print" onload="this.media=\'all\'">'
+        f'<style>{nf_crit}</style><link rel="preload" href="{nf_sheet}" as="style" onload="this.onload=null;this.rel=\'stylesheet\'" onerror="pqE(\'css\',this.href)">'
+        f'<noscript><link rel="stylesheet" href="{nf_sheet}"></noscript></head><body>'
+        + nf_head +
         # under /zh/ the page switches to Chinese: the block, the title, the header and the document language
         f'<script>(function(){{if(location.pathname.indexOf({json.dumps(base + "zh/")})!==0)return;var s=document.querySelectorAll(".nf-l");'
         f's[0].hidden=true;s[1].hidden=false;document.documentElement.lang="zh-Hans";document.title={json.dumps(TEXT["zh"]["nf_title"])};'
@@ -2674,6 +2697,9 @@ def main():
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text('<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>.</title></head><body>'
                         + (CF_BEACON if args.analytics else '') + '</body></html>\n', encoding='utf-8')
+    # the service worker (scripts/site/sw.js), versioned with the build, or the one that removes it (--no-sw)
+    sw_src = (SITE_SRC / ('sw-off.js' if args.no_sw else 'sw.js')).read_text(encoding='utf-8')
+    (out / 'sw.js').write_text(sw_src.replace('__VERSION__', version), encoding='utf-8')
     write_checksums(out)
     link_errors = broken_internal_links(out, base, og_files)
     if link_errors:
