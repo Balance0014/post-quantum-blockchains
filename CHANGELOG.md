@@ -2,6 +2,23 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.9 — December 16, 2026
+
+**In short**
+- Stage changes, each from a primary source: Zcash 2 → 3 (a testnet we read ourselves runs NU8, which carries the Draft post-quantum transparent payments of ZIPs 273 and 274; mainnet activation is planned, not live), Aptos 2 → 3 (feature 107 is on in the testnet and off on mainnet), Akash 0 → 2 (AEP-97 merged as Draft), Monad 1 → 2 (MIP-24 and MIP-27 merged; they are verification precompiles for contracts, not a way for holders to sign transfers).
+- Nine chains move from 0 to 1: X Layer, Filecoin (outside correction #67), Avalanche, TON, Kaia, Hyperliquid, Conflux, Ethereum Classic and THORChain, each with the first-hand source on its timeline. The two ratings that rest on a role, Ethereum Classic (ECIP editor) and THORChain (521 merged thornode merge requests), name the evidence.
+- Rule 4 is clarified in the method (version 1.1): a roadmap or plan that the core developers, the foundation or a main client team publish on their own official channel is enough for stage 1 and never for more; "we are evaluating" is not a roadmap; a project's own statements never establish stages 3 to 5. The stage 1 definition, the evidence table and the method page now agree.
+- Litecoin and Ozone Chain move from 1 to 0 under the clarified rule 4 (rated again by method 1.1): a maintainer saying the team is "looking into it" is not a roadmap, and a claim on a project's own site with no code, algorithm or plan is not research. Internet Computer stays at 1 (an adopted governance motion). Injective stays at 0; its text now cites its X account's post of 4 Dec 2026 (a transition is being engineered) and says no roadmap document, proposal or code was found.
+- Bitcoin, Canton, Cronos, Cardano, Celestia, Tezos, Polygon, BNB Chain and Ethereum keep their stages and get the new first-hand facts on their timelines.
+
+**Details**
+- Pull request status (issue 32): Ethereum Classic #592 reads ready for review; Cardano #1300 and #1320 and Cronos #2263 read merged.
+- Release date check (issue 17): qtcchain v0.1.0 is dated by the genesis time its notes give (30 Sep 2026), not the release date (3 Oct 2026), and is listed in `EVENT_DATED` with the reason.
+- Mercatura: the repository moved to Mercatura-Official/Mercatura-Core with the same pinned commit and tags; every link was replaced and opened. The testnet milestone now cites the tagged commit, because the new repository has the tag but no GitHub Release.
+- Canton: the text no longer says ML-DSA-65 is behind an experimental flag; release 3.7.7 says it is not experimental. December activations are scheduled and not confirmed by us.
+- The IOTA documentation link in the account abstraction check now points to the page's pinned commit (the old path was moved). The home page data no longer carries each chain's newest-row link and type, and shows one row per chain in its latest-progress strip.
+- Data version 0.7.9; the archive of 0.7.9 is added. The change list of this release is data/changes/2026-12-16.json.
+
 ## 0.7.8 — December 10, 2026
 
 **In short**

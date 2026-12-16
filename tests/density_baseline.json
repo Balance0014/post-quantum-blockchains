@@ -25,7 +25,7 @@
   "repeated": 3
  },
  "en /chains/akash/": {
-  "long": 3,
+  "long": 4,
   "phrases": 1,
   "repeated": 1
  },
@@ -120,7 +120,7 @@
   "repeated": 1
  },
  "en /chains/conflux/": {
-  "long": 3,
+  "long": 4,
   "phrases": 3,
   "repeated": 1
  },
@@ -485,7 +485,7 @@
   "repeated": 1
  },
  "en /chains/thorchain/": {
-  "long": 4,
+  "long": 5,
   "phrases": 1,
   "repeated": 1
  },
@@ -520,7 +520,7 @@
   "repeated": 1
  },
  "en /chains/x-layer/": {
-  "long": 3,
+  "long": 4,
   "phrases": 1,
   "repeated": 1
  },
@@ -640,7 +640,7 @@
   "repeated": 1
  },
  "zh /chains/akash/": {
-  "long": 1,
+  "long": 5,
   "phrases": 4,
   "repeated": 0
  },
@@ -735,7 +735,7 @@
   "repeated": 0
  },
  "zh /chains/conflux/": {
-  "long": 1,
+  "long": 4,
   "phrases": 4,
   "repeated": 0
  },
@@ -840,7 +840,7 @@
   "repeated": 0
  },
  "zh /chains/kaia/": {
-  "long": 2,
+  "long": 3,
   "phrases": 3,
   "repeated": 0
  },
@@ -895,7 +895,7 @@
   "repeated": 1
  },
  "zh /chains/monad/": {
-  "long": 3,
+  "long": 5,
   "phrases": 8,
   "repeated": 1
  },
@@ -1100,7 +1100,7 @@
   "repeated": 0
  },
  "zh /chains/thorchain/": {
-  "long": 1,
+  "long": 4,
   "phrases": 4,
   "repeated": 1
  },
@@ -1135,7 +1135,7 @@
   "repeated": 0
  },
  "zh /chains/x-layer/": {
-  "long": 1,
+  "long": 3,
   "phrases": 3,
   "repeated": 0
  },
