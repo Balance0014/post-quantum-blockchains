@@ -300,7 +300,7 @@ test.describe('Method page', () => {
     const folds = page.locator('.how details.m-more');
     expect(await folds.count()).toBeGreaterThan(10);
     expect(await page.locator('.how details.m-more[open]').count()).toBe(0);
-    for (const id of ['rules', 'stage-evidence', 'categories', 'updates']) await expect(page.locator(`#${id} + p.m-tl`)).toBeVisible();
+    for (const id of ['rules', 'stage-evidence', 'categories', 'updates']) await expect(page.locator(`#${id} + details.m-more > summary .m-tl`)).toBeVisible(); // 0.7.14: the one line is the fold's toggle
     await expect(page.locator('#stages ~ .scalebox').first()).toBeVisible();
     await page.goto(u('method/#rule-3'));
     await expect(page.locator('#rule-3')).toBeVisible();
@@ -321,7 +321,7 @@ test.describe('Method page', () => {
   });
 
   test('"Submit a project" opens the form in a new tab', async ({ page }) => {
-    const a = page.locator('.subbox a');
+    const a = page.locator('.subbox a[href*="new-project"]'); // 0.7.14: the closing card holds two buttons
     await a.scrollIntoViewIfNeeded();
     const [tab] = await Promise.all([page.context().waitForEvent('page'), a.click()]);
     await tab.waitForURL(/^https?:/);
@@ -386,7 +386,7 @@ test.describe('Data page', () => {
   });
 
   test('"Submit a project" and "Used by" open GitHub in a new tab', async ({ page }) => {
-    for (const sel of ['.subbox a', 'a[href*="used-by"]']) {
+    for (const sel of ['.subbox a[href*="new-project"]', 'a[href*="used-by"]']) {
       const a = page.locator(sel).first();
       await a.scrollIntoViewIfNeeded();
       const [tab] = await Promise.all([page.context().waitForEvent('page'), a.click()]);
@@ -1253,8 +1253,8 @@ for (const p of ['method/', 'edge-cases/']) {
   test(`/${p}: each section's opening line states its rule, never restates the heading`, async ({ page, u, lang }) => {
     await page.goto(u(p));
     const secs = await page.evaluate(() => [...document.querySelectorAll('#app h2')].map((h) => {
-      const n = h.nextElementSibling;
-      return { id: h.id, head: h.textContent.trim(), line: n && n.matches('p.m-tl') ? n.textContent.trim() : null };
+      const n = h.nextElementSibling, t = n && (n.matches('p.m-tl') ? n : n.matches('details.m-more') ? n.querySelector(':scope > summary .m-tl') : null);
+      return { id: h.id, head: h.textContent.trim(), line: t ? t.textContent.trim() : null };
     }).filter((s) => s.line));
     expect(secs.length, 'the pages keep their rule lines').toBeGreaterThan(p === 'method/' ? 8 : 1);
     for (const s of secs) {

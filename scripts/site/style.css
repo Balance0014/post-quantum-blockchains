@@ -1014,6 +1014,7 @@ footer.site{contain-intrinsic-size:auto 280px}
 .en-big{color:var(--ink-3)}
 .sub-go{display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--sp-3)}.gh{font-size:var(--t-xs);color:var(--ink-3)}
 .subbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-4) var(--sp-5);margin-top:var(--sp-4);border-color:color-mix(in srgb,var(--accent) 40%,var(--line));background:linear-gradient(90deg,var(--accent-soft),var(--surface) 70%)}
+.sub-go{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
 .subbox p{margin:2px 0 0;font-size:var(--t-sm);color:var(--ink-2);max-width:62ch}
 .fixrow{display:grid;gap:var(--sp-3);max-width:820px}
 .fixrow .subbox{margin-top:0}
@@ -2110,7 +2111,8 @@ table.scale.mvt th{white-space:nowrap}
 /* 欠账总表 §6.3: method page, one line per section with the detail folded under it */
 .m-tl{font-weight:600;color:var(--ink);margin:0 0 var(--sp-2)} /* a section's one-line opening: method and text pages (0.7.6) */
 .how details.m-more{border-top:1px solid var(--line);margin:0 0 var(--sp-5)}
-.how details.m-more>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;padding:8px 0;min-height:44px;color:var(--accent-ink,var(--ink-2));font-weight:600}
+.how details.m-more>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:8px 0;min-height:44px;color:var(--accent-ink,var(--ink-2));font-weight:600}
+.how details.m-more>summary .m-tl{margin:0;color:var(--ink)}
 .how details.m-more>summary::-webkit-details-marker{display:none}
 .how details.m-more[open]>summary .chev{transform:rotate(180deg)}
 /* §6.2 (12-09): the designers of a standard, folded under its card */
@@ -2360,6 +2362,9 @@ details[open]>summary:not(:has(svg)):not(:has(.chev))::after{transform:translate
   .lp-strip h2 a::after,th>a::after,td>a::after,th .zh-keep>a::after,.m-more p>a::after,.ab-fix .zh-keep>a::after{display:none}
 }
 
+/* a view's table drops a column that says the same on every row (the filter already says it) */
+.ledger.same-stage .c-stage,.ledger.same-stage td.stage,.ledger.same-cov .c-cov{display:none}
+details.cmp-more{margin-top:var(--sp-3)}details.cmp-more > summary{cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;list-style:none}details.cmp-more > summary::-webkit-details-marker{display:none}details.cmp-more > summary .chev{width:16px;height:16px;transition:transform var(--ease)}details.cmp-more[open] > summary .chev{transform:rotate(180deg)}
 /* 0.7.14 (A11): the data page opens on three cards, one action each, then the credit line, then one embed snippet; the long reference is folded */
 .dpage .lede{margin:0}
 .dcards{align-items:start;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);margin:var(--sp-4) 0}
@@ -2381,4 +2386,5 @@ details.dref > summary h2{font-size:var(--t-md,16px)}
 .dcb{display:grid;gap:var(--sp-3);max-width:none}
 .dcb-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3)}
 .dcb-l{font-size:var(--t-xs);font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;min-width:92px}
-.dcb-row .snip{flex:1 1 320px}
+.dcb-credit{flex:1 1 320px;min-width:0;display:flex;gap:var(--sp-2);align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:var(--r-md);background:var(--sunk);padding:6px 6px 6px var(--sp-3)}
+.dcb-credit pre{margin:0;font:var(--t-xs)/1.6 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}

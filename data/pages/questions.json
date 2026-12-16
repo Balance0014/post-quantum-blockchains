@@ -15,10 +15,6 @@
   "en": "Short answers to what holders ask most: is my coin ready, what the stages mean, what to do now · With a glossary",
   "zh": "持币人最常问的问题：我的币准备好了没、阶段什么意思、现在要做什么 · 附术语表"
  },
- "lede": {
-  "en": "Short answers, each with a link to the full rule; a glossary at the end.",
-  "zh": "每个问题简短回答，附完整规则的链接；最后是术语表。"
- },
  "sections": [
   {
    "id": "my-coin",
@@ -46,13 +42,6 @@
        "text": {
         "en": "Look up a coin",
         "zh": "查一个币"
-       }
-      },
-      {
-       "href": "https://balance0014.github.io/post-quantum-blockchains/method/#stages",
-       "text": {
-        "en": "What each stage means",
-        "zh": "各阶段的定义"
        }
       }
      ]
@@ -125,18 +114,6 @@
       "en": "On a chain below stage 4 there is no post-quantum step to take yet. Only chains at stage 4 or 5 offer one today; the home table shows each chain's stage.",
       "zh": "阶段低于 4 的链，今天还没有可做的抗量子步骤；只有阶段 4、5 的链有，首页表格列出每条链的阶段。"
      }
-    },
-    {
-     "p": {
-      "en": "Where one exists (stage 4 or 5), the chain page says how to use it.",
-      "zh": "有的话（阶段 4、5），链页面会写怎么用。"
-     }
-    },
-    {
-     "p": {
-      "en": "Each chain page also says what to watch next.",
-      "zh": "链页面也写着接下来看什么。"
-     }
     }
    ]
   },
@@ -149,25 +126,9 @@
    "body": [
     {
      "p": {
-      "en": "We do not forecast that. We list dated deadlines with sources.",
-      "zh": "本站不做这种预测，只列有出处、有日期的期限。"
+      "en": "We do not forecast that. Dated government deadlines, each with a source:",
+      "zh": "本站不做这种预测，只列有出处、有日期的政府期限："
      }
-    },
-    {
-     "label": {
-      "en": "NIST, for ECDSA-type signatures:",
-      "zh": "NIST 对 ECDSA 类签名："
-     },
-     "list": [
-      {
-       "en": "deprecated after 2030",
-       "zh": "2030 年后弃用"
-      },
-      {
-       "en": "disallowed under its standards after 2035",
-       "zh": "2035 年后在其标准和指南中禁用"
-      }
-     ]
     },
     {
      "links": [

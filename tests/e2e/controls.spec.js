@@ -83,69 +83,23 @@ test.describe('Controls and chart labels', () => {
   }
 });
 
-// The watermark (boss 11-29, again 12-03; 12-03 15:14 it was covered by the data): every chart carries "@balance0014" with the
-// site address in the middle of its plot area (so it cannot be cropped off), drawn ABOVE the data so no fill or line covers
-// it, faint (5–8% opacity, no fill box) so the data reads through, and never in the way of a click; no chart or card prints a
-// credit line along its bottom.
-// 0.7.8 (专页 12-10): on the charts built by fig() (home and milestones) the watermark covered words and bars ("水印不压任何
-// 文字和数据"): it now sits at the right end of the row above the plot, beside the tap hint, in space nothing else uses.
-test.describe('Chart watermark beside the plot', () => {
-  for (const p of ['', 'milestones/']) {
-    test(`/${p}: every chart has the watermark above its plot, clear of every word and mark; none along a card's bottom`, async ({ page, u }) => {
+// 0.7.14 (A3): a chart card on the page shows no watermark (it was decoration over or beside the data). What leaves the page
+// keeps the credit: the saved attention SVG draws the watermark, and the archived PNG and SVG images carry their own credit
+// lines (scripts/site/app.js buildShots; checked by scripts/archive.py).
+test.describe('Chart watermark: off the page, on the saved picture', () => {
+  for (const p of ['', 'milestones/', 'official/', 'attention/']) {
+    test(`/${p}: no watermark is drawn in a chart card on the page`, async ({ page, u }) => {
       await page.goto(u(p));
-      await page.evaluate(() => document.querySelectorAll('.mf').forEach((f) => f.classList.add('open', 'in')));
-      const charts = await page.evaluate(() => [...document.querySelectorAll('figure.fig')].map((f) => {
-        const w = f.querySelector('.fig-b > .fig-top > svg.fig-wm'); if (!w) return { id: f.id, ok: false };
-        const t = w.querySelector('text').getBoundingClientRect(), cs = getComputedStyle(w);
-        const hit = [...f.querySelectorAll('.fig-b *')].filter((e) => !e.closest('.fig-top') && e.getClientRects().length && (e.children.length === 0 || e.matches('.mc i, .sr-bar i')))
-          .filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.height && r.left < t.right && r.right > t.left && r.top < t.bottom && r.bottom > t.top; })
-          .map((e) => e.className || e.tagName);
-        const b = f.querySelector('.fig-b').getBoundingClientRect();
-        return { id: f.id, ok: true, text: w.textContent, op: +cs.opacity, pe: cs.pointerEvents, hit, top: t.top - b.top < 60 };
-      }));
-      expect(charts.length, 'charts found').toBeGreaterThan(0);
-      for (const c of charts) {
-        expect(c.ok, `${c.id} has a watermark`).toBe(true);
-        expect(c.text, `${c.id} watermark names the X account and the site`).toMatch(/@balance0014[\s\S]*balance0014\.github\.io\/post-quantum-blockchains/);
-        expect(c.hit, `${c.id} watermark covers nothing`).toEqual([]);
-        expect(c.top, `${c.id} watermark sits above the plot`).toBe(true);
-        expect(c.op, `${c.id} watermark is faint`).toBeLessThanOrEqual(0.4);
-        expect(c.pe, `${c.id} watermark takes no clicks`).toBe('none');
-      }
-      await expect(page.locator('.wm, .svg-wm, .fig-f .crd, figure.fig .fig-b > .wm-c')).toHaveCount(0);
+      await expect(page.locator('.fig-wm, .wm-c, .wm-c-svg, .wm, .svg-wm, .fig-f .crd')).toHaveCount(0);
     });
   }
-});
-
-test.describe('Chart watermark', () => {
-  for (const p of ['official/', 'attention/']) {
-    test(`/${p}: every chart has the watermark in its middle, faint and above the data; no credit line under a card`, async ({ page, u, phone }) => {
-      await page.goto(u(p));
-      const charts = await page.evaluate(() => [...document.querySelectorAll('.ld-grid, .att-chart')].map((c) => {
-        const w = c.querySelector(':scope > .wm-c, svg .wm-c-svg'); if (!w) return { id: c.closest('[id]')?.id, ok: false };
-        const cs = getComputedStyle(w), r = w.getBoundingClientRect(), b = c.getBoundingClientRect();
-        return { id: c.closest('[id]')?.id || c.className, ok: true, text: w.textContent, op: +cs.opacity, pe: cs.pointerEvents,
-          above: w.tagName === 'g' ? (() => { const k = [...w.parentNode.children], i = k.indexOf(w); return k.slice(i + 1).every((x) => !x.querySelector?.('path') && x.tagName !== 'path') && k.some((x) => x.tagName === 'path'); })() : +cs.zIndex > 0,
-          box: w.tagName === 'g' ? !!w.querySelector('rect') : cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || [...w.children].some((x) => getComputedStyle(x).backgroundColor !== 'rgba(0, 0, 0, 0)'),
-          mid: b.width === 0 || Math.abs((r.left + r.right) / 2 - (b.left + b.right) / 2) < b.width * 0.1,
-          svg: [...w.querySelectorAll('*')].every((x) => !x.childElementCount ? x.closest('svg') || !x.textContent.trim() : true) && !!w.querySelector('text') };
-      }));
-      expect(charts.length, 'charts found').toBeGreaterThan(0);
-      for (const c of charts) {
-        expect(c.ok, `${c.id} has a watermark`).toBe(true);
-        expect(c.text, `${c.id} watermark names the X account and the site`).toMatch(/@balance0014[\s\S]*balance0014\.github\.io\/post-quantum-blockchains/);
-        expect(c.op, `${c.id} watermark is faint`).toBeLessThanOrEqual(0.08);
-        expect(c.op, `${c.id} watermark still reads`).toBeGreaterThanOrEqual(0.05);
-        expect(c.box, `${c.id} watermark has no fill box`).toBe(false);
-        expect(c.pe, `${c.id} watermark takes no clicks`).toBe('none');
-        expect(c.above, `${c.id} watermark is above the data`).toBe(true);
-        // decoration at 7% would fail the text contrast audit whenever nothing covers it (Lighthouse, 12-10): its words are SVG text
-        expect(c.svg, `${c.id} watermark words are SVG text, not HTML text`).toBe(true);
-        expect(c.mid, `${c.id} watermark sits in the middle`).toBe(true);
-      }
-      await expect(page.locator('.wm, .svg-wm, .fig-f .crd')).toHaveCount(0);
-    });
-  }
+  test('the saved attention SVG still carries the watermark', async ({ page, u }) => {
+    await page.goto(u('attention/'));
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('[data-att-dl="svg"]').click()]);
+    const text = require('fs').readFileSync(await dl.path(), 'utf8');
+    expect(text).toContain('wm-c-svg');
+    expect(text).toContain('@balance0014');
+  });
 });
 
 // O5 (12-03, acceptance E9): on a 375px phone every tap target on /official/, /designers/ and a designer's page (0.7.8) is at least 44px tall and 24px
