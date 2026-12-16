@@ -105,12 +105,13 @@ for (const pg of PAGES) {
     await page.goto(u(pg.path));
     const from = pathOf(page);
     if (pg.open) await openContent(page);
-    const entry0 = await page.evaluate(() => history.length), arrival = page.url();
+    const arrival = page.url();
     const made = (await pg.pick(page, phone)).filter(Boolean).length;
     expect(made, `choices made on /${pg.path}`).toBeGreaterThanOrEqual(pg.name === 'chain page' ? 3 : 4);
     const chosen = page.url();
-    // an open menu's own entry is taken away a moment after it closes (history.back() then the choice is written), so the count settles first
-    await expect.poll(async () => (await page.evaluate(() => history.length)) - entry0, { message: 'the choices added at most one entry', timeout: 4000 }).toBeLessThanOrEqual(1);
+    // an open menu has its own history entry, taken away a moment after it closes (history.back(), then the choice is written over the one before);
+    // history.length cannot show that (it keeps the entry ahead of the current one), so the rule is checked by pressing Back below
+    await page.waitForTimeout(600);
     // Back once: the page as it was on arrival
     await page.goBack();
     await page.waitForTimeout(200);
