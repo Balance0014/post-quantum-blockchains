@@ -1,0 +1,101 @@
+{
+ "date": "2026-12-16",
+ "kind": "corrections",
+ "version": "0.7.13",
+ "about": "Facts corrected in data version 0.7.13, one row per change, grouped by chain: later events of proposals we already list now have their own dated rows. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Written by hand, not by the patrol.",
+ "title": {
+  "en": "Dated rows for later events of listed proposals",
+  "zh": "已列提案的后续事件补上各自的日期行"
+ },
+ "chains": [
+  {
+   "chain": "bitcoin",
+   "short": {
+    "en": "stage stays 2, two number assignments added",
+    "zh": "阶段仍为 2，补上两次编号分配"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 15 Dec 2026 row (a BIPs editor assigned number 363 to pull request #2407) and the 2 Nov 2026 row (number 362 for #2294); the 10 Dec row now says the SHRINCS draft was opened, and the 18 Sep row no longer carries the number given later. Two closed draft BIPs, #2409 and #2410, are recorded as closed without merge.",
+     "zh": "补上 2026-12-15 一行（BIPs 编辑给 PR #2407 分配编号 363）和 2026-11-02 一行（#2294 获编号 362）；2026-12-10 一行现在写的是 SHRINCS 草案提出；2026-09-18 一行不再带后来才分配的编号。两份已关闭的 BIP 草案 #2409、#2410 记为关闭未合并。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 15 Dec 2026.",
+     "zh": "现为 2026-12-15。"
+    }
+   ]
+  },
+  {
+   "chain": "cardano",
+   "short": {
+    "en": "stage stays 2, a merged measurement and a provisional number",
+    "zh": "阶段仍为 2，补上已合并的测量和待定编号"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 14 Dec 2026 row: pull request #1320 merged; it adds a measurement and specifies no protocol change. Pull request #1341 is shown with the title \"CIP-0213?\" it has had since 9 Dec 2026, still with no assigned number.",
+     "zh": "补上 2026-12-14 一行：PR #1320 已合并，只增加一项测量，不规定协议改动。PR #1341 的状态写明：2026-12-09 起标题为「CIP-0213?」，仍没有分配编号。"
+    }
+   ]
+  },
+  {
+   "chain": "cronos",
+   "short": {
+    "en": "stage stays 1, status text of the opening row",
+    "zh": "阶段仍为 1，提出一行的状态文字"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The 13 Nov 2026 row now says the pull request was opened and merged on 9 Dec 2026; the merge has its own 9 Dec row.",
+     "zh": "2026-11-13 一行现在写明 PR 提出、并于 2026-12-09 合并；合并本身在 2026-12-09 有单独一行。"
+    }
+   ]
+  },
+  {
+   "chain": "hedera",
+   "short": {
+    "en": "stage stays 1, the three HIPs are ready for review",
+    "zh": "阶段仍为 1，三份 HIP 已可供审阅"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The 12 Dec 2026 row says that the three pull requests have been ready for review since 15 Dec 2026; none is merged.",
+     "zh": "2026-12-12 一行写明三份 PR 自 2026-12-15 起可供审阅；均未合并。"
+    }
+   ]
+  },
+  {
+   "chain": "polkadot",
+   "short": {
+    "en": "stage stays 1, status text of RFC #165",
+    "zh": "阶段仍为 1，RFC #165 的状态文字"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The 27 Nov 2026 row no longer says \"draft\" as if GitHub marked it so: the pull request is open, ready for review, and \"DRAFT\" is in its title.",
+     "zh": "2026-11-27 一行不再把「草案」写成 GitHub 的草稿标记：PR 未合并、已可供审阅，「DRAFT」只是标题里的字样。"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum",
+   "short": {
+    "en": "stage stays 2, one open pull request and one merged revision added",
+    "zh": "阶段仍为 2，补上一个未合并的 PR 和一次已合并的修订"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added two 10 Dec 2026 rows: EIPs pull request #12902 (an ML-DSA-44 verifier for EIP-8141, open, no EIP number) and the merged revision of EIP-8051 (ML-DSA-65 and ML-DSA-87 only).",
+     "zh": "补上两行 2026-12-10：EIPs PR #12902（EIP-8141 的 ML-DSA-44 验证器，未合并、没有 EIP 编号）和 EIP-8051 已合并的修订（只剩 ML-DSA-65 和 ML-DSA-87）。"
+    }
+   ]
+  }
+ ]
+}
