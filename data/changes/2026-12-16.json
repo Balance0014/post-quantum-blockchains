@@ -1,0 +1,574 @@
+{
+ "date": "2026-12-16",
+ "kind": "corrections",
+ "version": "0.7.9",
+ "about": "Facts corrected in data version 0.7.9, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Written by hand, not by the patrol.",
+ "title": {
+  "en": "What changed in 0.7.9",
+  "zh": "0.7.9 有什么变化"
+ },
+ "chains": [
+  {
+   "chain": "zcash",
+   "short": {
+    "en": "stage 2 → 3, NU8 on the testnet",
+    "zh": "阶段 2 → 3，NU8 已在测试网"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 3 (testnet), was 2: An independently run testnet server reports the NU8 branch, which adds post-quantum transparent payments (ZIPs 273 and 274, Draft); mainnet activation is planned for block 3,685,000 and is not live.",
+     "zh": "阶段 3（测试网），原为 2：一台独立运营的测试网服务器已报告 NU8 分支，其中加入抗量子透明支付（ZIP 273、274，均为草案）；主网激活计划在第 3,685,000 个区块，尚未上线。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 9 Dec 2026 row: ZIP 273 Post-Quantum Transparent Protocol.",
+     "zh": "补上 2026-12-09 一行：ZIP 273 抗量子透明协议。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 9 Dec 2026 row: ZIP 274 Bonsai hash-based signature scheme.",
+     "zh": "补上 2026-12-09 一行：ZIP 274 Bonsai 哈希签名方案。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 15 Dec 2026 row: Zebra v8.0.0: NU8 planned at mainnet block 3,685,000.",
+     "zh": "补上 2026-12-15 一行：Zebra v8.0.0：NU8 计划在主网第 3,685,000 个区块激活。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 15 Dec 2026.",
+     "zh": "现为 2026-12-15。"
+    }
+   ]
+  },
+  {
+   "chain": "aptos",
+   "short": {
+    "en": "stage 2 → 3, feature on in the testnet",
+    "zh": "阶段 2 → 3，功能已在测试网打开"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 3 (testnet), was 2: Feature 107, SLH-DSA-SHA2-128s accounts under AIP-137, is switched on in the Aptos testnet and off on mainnet; no governance proposal to enable it on mainnet exists yet.",
+     "zh": "阶段 3（测试网），原为 2：AIP-137 的 SLH-DSA-SHA2-128s 账户功能（功能 107）已在 Aptos 测试网打开，主网仍关闭；链上尚无在主网启用它的治理提案。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 9 Dec 2026 row: Feature 107 switched on in the testnet.",
+     "zh": "补上 2026-12-09 一行：功能 107 在测试网打开。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 9 Dec 2026.",
+     "zh": "现为 2026-12-09。"
+    }
+   ]
+  },
+  {
+   "chain": "akash",
+   "short": {
+    "en": "stage 0 → 2, AEP-97 merged as Draft",
+    "zh": "阶段 0 → 2，AEP-97 以草案合并"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 2 (proposal), was 0: AEP-97, a Draft proposal by Akash's Greg Osuri merged into the AEP repository, specifies ML-DSA-65 account keys with a 2027-03-31 target; the node code has none of it yet.",
+     "zh": "阶段 2（提案），原为 0：Akash 的 Greg Osuri 提出的 AEP-97 草案已合并进 AEP 提案库，规定 ML-DSA-65 账户密钥，目标日期 2027-03-31；节点代码里还没有这部分实现。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 3 Dec 2026 row: AEP-97 Quantum Proofing Akash.",
+     "zh": "补上 2026-12-03 一行：AEP-97 Quantum Proofing Akash。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 3 Dec 2026.",
+     "zh": "现为 2026-12-03。"
+    }
+   ]
+  },
+  {
+   "chain": "monad",
+   "short": {
+    "en": "stage 1 → 2, MIP-24 and MIP-27 merged",
+    "zh": "阶段 1 → 2，MIP-24 和 MIP-27 已合并"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 2 (proposal), was 1: Monad's MIP repository merged MIP-24 (SLH-DSA, Review) and MIP-27 (ML-DSA, Draft): precompiles that contracts call to verify signatures. Holders cannot sign transfers with them.",
+     "zh": "阶段 2（提案），原为 1：Monad 的 MIP 提案库已合并 MIP-24（SLH-DSA，审阅中）和 MIP-27（ML-DSA，草案）：合约可调用的签名验证预编译。持币人不能用它们给转账签名。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 24 Nov 2026 row: MIP-24 SLH-DSA signature verification precompile.",
+     "zh": "补上 2026-11-24 一行：MIP-24 SLH-DSA 签名验证预编译。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 14 Dec 2026 row: MIP-27 ML-DSA signature verification precompiles.",
+     "zh": "补上 2026-12-14 一行：MIP-27 ML-DSA 签名验证预编译。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 14 Dec 2026.",
+     "zh": "现为 2026-12-14。"
+    }
+   ]
+  },
+  {
+   "chain": "x-layer",
+   "short": {
+    "en": "stage 0 → 1, precompiles in the SDK README",
+    "zh": "阶段 0 → 1，预编译见于 SDK 自述文件"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 1 (research), was 0: OKX's xlayer-sdk README lists SLH-DSA and ML-DSA precompile addresses for X Layer, \"available on testnet but not yet on mainnet\"; no X Layer node release or proposal confirms them.",
+     "zh": "阶段 1（研究），原为 0：OKX 的 xlayer-sdk 自述文件列出了 X Layer 上 SLH-DSA 和 ML-DSA 预编译的地址，称「available on testnet but not yet on mainnet」；X Layer 的节点版本或提案里尚无确认。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 12 Dec 2026 row: okx/xlayer-sdk README: two precompile addresses.",
+     "zh": "补上 2026-12-12 一行：okx/xlayer-sdk 自述文件：两个预编译地址。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 12 Dec 2026.",
+     "zh": "现为 2026-12-12。"
+    }
+   ]
+  },
+  {
+   "chain": "filecoin",
+   "short": {
+    "en": "stage 0 → 1, plan and discussions found (#67)",
+    "zh": "阶段 0 → 1，找到计划和讨论帖（#67）"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 1 (research), was 0: Filecoin's own blog of 2026-12-11 sets out a post-quantum plan with a roadmap due in January 2027, and two FIPs discussions outline it; no FIP is merged.",
+     "zh": "阶段 1（研究），原为 0：Filecoin 自己的博客于 2026-12-11 发表抗量子计划，称路线图将在 2027 年 1 月公布，两个 FIP 讨论帖概述了方案；尚无 FIP 合并。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 10 Dec 2026 row: FIPs discussion #1331: Filecoin Post Quantum Computing Transition.",
+     "zh": "补上 2026-12-10 一行：FIPs 讨论帖 #1331：Filecoin 向后量子计算过渡。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 11 Dec 2026 row: Filecoin blog post on its post-quantum plan (roadmap to be shared in January 2027).",
+     "zh": "补上 2026-12-11 一行：Filecoin 博客文章：抗量子计划（路线图将于 2027 年 1 月公布）。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 14 Dec 2026 row: FIPs discussion #1333: post-quantum accounts.",
+     "zh": "补上 2026-12-14 一行：FIPs 讨论帖 #1333：抗量子账户。"
+    },
+    {
+     "field": "source",
+     "en": "Raised after outside correction #67: the 11 Dec 2026 blog post and FIPs discussions #1331 and #1333 are the sources.",
+     "zh": "依据外部纠错 #67 上调：来源是 2026-12-11 的博客文章，以及 FIPs 讨论帖 #1331 和 #1333。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 14 Dec 2026.",
+     "zh": "现为 2026-12-14。"
+    }
+   ]
+  },
+  {
+   "chain": "avalanche",
+   "short": {
+    "en": "stage 0 → 1, proof of concept published",
+    "zh": "阶段 0 → 1，已发布概念验证"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 1 (research), was 0: Ava Labs's blog of 2026-12-07 presents a working proof of concept for post-quantum signature verification and says a roadmap will follow; draft pull requests in libevm and avalanchego carry code.",
+     "zh": "阶段 1（研究），原为 0：Ava Labs 的博客于 2026-12-07 展示了抗量子签名验证的可运行概念验证，并称随后会给出路线图；libevm 和 avalanchego 中未合并的草稿 PR 带有代码。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 4 Dec 2026 row: ava-labs/avalanchego pull request #6480: \"PQC: Revive dilithium5fx from 2020\".",
+     "zh": "补上 2026-12-04 一行：ava-labs/avalanchego PR #6480：「PQC: Revive dilithium5fx from 2020」。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 5 Dec 2026 row: ava-labs/libevm pull request #329: ML-DSA verification precompile with ERC-1271 support (proof of concept).",
+     "zh": "补上 2026-12-05 一行：ava-labs/libevm PR #329：带 ERC-1271 支持的 ML-DSA 验证预编译（概念验证）。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 7 Dec 2026 row: Ava Labs blog: proof of concept for signature verification.",
+     "zh": "补上 2026-12-07 一行：Ava Labs 博客：签名验证的概念验证。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 7 Dec 2026.",
+     "zh": "现为 2026-12-07。"
+    }
+   ]
+  },
+  {
+   "chain": "ton",
+   "short": {
+    "en": "stage 0 → 1, plan on the core team's channel",
+    "zh": "阶段 0 → 1，核心团队频道公布计划"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 1 (research), was 0: The TON Core development team's channel said on 2026-12-05 that popular wallets will allow post-quantum keys within two weeks, with a contingency hard-fork plan; details are not yet published.",
+     "zh": "阶段 1（研究），原为 0：TON Core 开发团队的频道于 2026-12-05 称，常用钱包将在两周内支持抗量子密钥，并有备用的硬分叉方案；细节尚未公布。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 5 Dec 2026 row: TON Core channel: post-quantum wallet keys plan.",
+     "zh": "补上 2026-12-05 一行：TON Core 频道：抗量子钱包密钥计划。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 5 Dec 2026.",
+     "zh": "现为 2026-12-05。"
+    }
+   ]
+  },
+  {
+   "chain": "kaia",
+   "short": {
+    "en": "stage 0 → 1, post-quantum page with targets",
+    "zh": "阶段 0 → 1，抗量子页面给出目标"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 1 (research), was 0: Kaia's own post-quantum page targets a quantum-ready mainnet by the end of Q1 2027 and a consensus transition by end-2027; specification, code and testnet are marked \"Coming soon\".",
+     "zh": "阶段 1（研究），原为 0：Kaia 自己的抗量子页面把「抗量子就绪的主网」定在 2027 年第一季度末，共识层过渡定在 2027 年底；规范、代码和测试网条目都写着「Coming soon」。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 10 Dec 2026 row: Kaia post-quantum page with targets.",
+     "zh": "补上 2026-12-10 一行：Kaia 抗量子页面与目标。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 10 Dec 2026.",
+     "zh": "现为 2026-12-10。"
+    }
+   ]
+  },
+  {
+   "chain": "hyperliquid",
+   "short": {
+    "en": "stage 0 → 1, plan on the announcements channel",
+    "zh": "阶段 0 → 1，公告频道公布计划"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 1 (research), was 0: Hyperliquid's announcements channel said on 2026-12-04 that it is transitioning to post-quantum cryptography, with a technical proposal expected in Q1 2027; no proposal or code exists yet.",
+     "zh": "阶段 1（研究），原为 0：Hyperliquid 的公告频道于 2026-12-04 称正在向抗量子密码学过渡，技术提案预计 2027 年第一季度公布，之后是测试网和主网版本；目前还没有提案或代码。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 4 Dec 2026 row: Announcements channel: post-quantum transition.",
+     "zh": "补上 2026-12-04 一行：公告频道：向抗量子过渡。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 4 Dec 2026.",
+     "zh": "现为 2026-12-04。"
+    }
+   ]
+  },
+  {
+   "chain": "conflux",
+   "short": {
+    "en": "stage 0 → 1, prototype branch found",
+    "zh": "阶段 0 → 1，找到原型分支"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 1 (research), was 0: A 2026-12-07 commit by Conflux developer ChenxingLi on the pq-signatures-poc branch of conflux-rust adds ML-DSA-44, FN-DSA-512, SLH-DSA and LMS transaction signatures; it is a prototype, not released.",
+     "zh": "阶段 1（研究），原为 0：Conflux 开发者 ChenxingLi 于 2026-12-07 在 conflux-rust 的 pq-signatures-poc 分支提交，加入 ML-DSA-44、FN-DSA-512、SLH-DSA 和 LMS 交易签名；这是原型，尚未发布。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 7 Dec 2026 row: conflux-rust pq-signatures-poc branch commit.",
+     "zh": "补上 2026-12-07 一行：conflux-rust pq-signatures-poc 分支提交。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 7 Dec 2026.",
+     "zh": "现为 2026-12-07。"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum-classic",
+   "short": {
+    "en": "stage 0 → 1, editor-authored pull request; status fixed",
+    "zh": "阶段 0 → 1，编辑提交的 PR；状态已更正"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 1 (research), was 0: ECIP editor Cody Burns, listed in ECIP-1000, co-authored the open pull request #592, \"A post-quantum path for ETC\"; no post-quantum ECIP is merged.",
+     "zh": "阶段 1（研究），原为 0：ECIP-1000 列为编辑的 Cody Burns 是开放中的 PR #592「A post-quantum path for ETC」的作者之一；抗量子 ECIP 一份也没合并。"
+    },
+    {
+     "field": "data",
+     "en": "Pull request #592 now reads open and ready for review; it was shown as a draft.",
+     "zh": "PR #592 现写为开放、可供审阅；此前误写为草稿。"
+    }
+   ]
+  },
+  {
+   "chain": "thorchain",
+   "short": {
+    "en": "stage 0 → 1, open merge requests from a core developer",
+    "zh": "阶段 0 → 1，核心开发者提交了未合并的合并请求"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 1 (research), was 0: Seven open merge requests on thornode, from core developer son-of-odin (521 merged into develop since 2020), add ML-DSA-65 accounts and keys; none is merged.",
+     "zh": "阶段 1（研究），原为 0：thornode 上有七个开放的合并请求，来自核心开发者 son-of-odin（自 2020 年起已有 521 个合入 develop），加入 ML-DSA-65 账户和密钥；均未合并。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 3 Dec 2026 row: thornode merge request !5449: post-quantum accounts.",
+     "zh": "补上 2026-12-03 一行：thornode 第 5449 号合并请求：抗量子账户。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 3 Dec 2026.",
+     "zh": "现为 2026-12-03。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin",
+   "short": {
+    "en": "BIP 363 pull request added",
+    "zh": "补上 BIP 363 的 PR"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 10 Dec 2026 row: BIP 363 SHRINCS: pull request #2407.",
+     "zh": "补上 2026-12-10 一行：BIP 363 SHRINCS：PR #2407。"
+    },
+    {
+     "field": "data",
+     "en": "The 7 Dec 2026 row no longer says there is no BIP draft: BIP 363 is pull request #2407, number assigned 15 Dec 2026, not merged.",
+     "zh": "2026-12-07 一行不再写「尚无 BIP 草案」：BIP 363 即 PR #2407，编号于 2026-12-15 分配，尚未合并。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 10 Dec 2026.",
+     "zh": "现为 2026-12-10。"
+    }
+   ]
+  },
+  {
+   "chain": "canton-network",
+   "short": {
+    "en": "ML-DSA-65 no longer experimental",
+    "zh": "ML-DSA-65 不再是实验功能"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 8 Dec 2026 row: Canton 3.7.7: ML-DSA-65 no longer experimental.",
+     "zh": "补上 2026-12-08 一行：Canton 3.7.7：ML-DSA-65 不再是实验功能。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 8 Dec 2026 row: Canton Foundation: ML-DSA activation scheduled for December 2026 (DevNet 14, TestNet 15, MainNet 19 December).",
+     "zh": "补上 2026-12-08 一行：Canton 基金会：ML-DSA 计划于 2026 年 12 月激活（DevNet 14 日、TestNet 15 日、MainNet 19 日）。"
+    },
+    {
+     "field": "data",
+     "en": "Removed \"only behind an experimental flag\": the 3.7.7 release notes say ML-DSA-65 is no longer experimental. December activations are scheduled, not confirmed by us.",
+     "zh": "去掉「只在实验开关后提供」：3.7.7 发布说明称 ML-DSA-65 不再是实验功能。12 月的激活只是排期，我们尚未核实。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 8 Dec 2026.",
+     "zh": "现为 2026-12-08。"
+    }
+   ]
+  },
+  {
+   "chain": "cronos",
+   "short": {
+    "en": "pull request #2263 merged",
+    "zh": "PR #2263 已合并"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 9 Dec 2026 row: Pull request #2263 merged into main.",
+     "zh": "补上 2026-12-09 一行：PR #2263 已合并进 main。"
+    },
+    {
+     "field": "data",
+     "en": "Pull request #2263 now reads merged on 9 Dec 2026, unreleased; it was shown as open.",
+     "zh": "PR #2263 现写为 2026-12-09 已合并、尚未发布；此前写为未合并。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 9 Dec 2026.",
+     "zh": "现为 2026-12-09。"
+    }
+   ]
+  },
+  {
+   "chain": "cardano",
+   "short": {
+    "en": "pull requests #1300 and #1320 merged",
+    "zh": "PR #1300 和 #1320 已合并"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Pull requests #1300 and #1320 now read merged (8 and 14 Dec 2026), not open.",
+     "zh": "PR #1300 和 #1320 现写为已合并（2026-12-08、2026-12-14），不再写未合并。"
+    }
+   ]
+  },
+  {
+   "chain": "celestia",
+   "short": {
+    "en": "ADR-035 and SDK pull request added",
+    "zh": "补上 ADR-035 和 SDK 的 PR"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 8 Dec 2026 row: ADR-035 Post-Quantum User Accounts, merged into celestia-app by pull request #8885.",
+     "zh": "补上 2026-12-08 一行：ADR-035 抗量子用户账户，通过 PR #8885 合并进 celestia-app。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 11 Dec 2026 row: cosmos-sdk fork pull request #317: ML-DSA-65 accounts.",
+     "zh": "补上 2026-12-11 一行：cosmos-sdk 分支 PR #317：ML-DSA-65 账户。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 11 Dec 2026.",
+     "zh": "现为 2026-12-11。"
+    }
+   ]
+  },
+  {
+   "chain": "tezos",
+   "short": {
+    "en": "Nomadic Labs plan and tzip merge request added",
+    "zh": "补上 Nomadic Labs 的计划和 tzip 合并请求"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 4 Dec 2026 row: Nomadic Labs: the next protocol upgrade proposal is being prepared, with the first post-quantum migration features at its core.",
+     "zh": "补上 2026-12-04 一行：Nomadic Labs：下一个协议升级提案正在准备，首批抗量子迁移功能是其核心。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 6 Dec 2026 row: tzip merge request !228 (draft): post-quantum accounts.",
+     "zh": "补上 2026-12-06 一行：tzip 第 228 号合并请求（草稿）：抗量子账户。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 6 Dec 2026.",
+     "zh": "现为 2026-12-06。"
+    }
+   ]
+  },
+  {
+   "chain": "polygon",
+   "short": {
+    "en": "devnet statement added",
+    "zh": "补上开发网的说法"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 3 Dec 2026 row: Polygon Labs blog: verification live on a devnet.",
+     "zh": "补上 2026-12-03 一行：Polygon Labs 博客：验证已在开发网上线。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 3 Dec 2026.",
+     "zh": "现为 2026-12-03。"
+    }
+   ]
+  },
+  {
+   "chain": "bnb-chain",
+   "short": {
+    "en": "draft pull request #3917 added",
+    "zh": "补上草稿 PR #3917"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 7 Dec 2026 row: bsc pull request #3917 (draft): post-quantum precompiles.",
+     "zh": "补上 2026-12-07 一行：bsc PR #3917（草稿）：抗量子预编译。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 7 Dec 2026.",
+     "zh": "现为 2026-12-07。"
+    }
+   ]
+  },
+  {
+   "chain": "mercatura",
+   "short": {
+    "en": "repository links moved",
+    "zh": "仓库链接已迁移"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 7 Oct 2026 row: First public testnet build, tag v0.1.0-testnet1.",
+     "zh": "补上 2026-10-07 一行：第一个公开测试网版本，标签 v0.1.0-testnet1。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 1 Dec 2026 row: Mainnet genesis and release v1.0.0; the consensus code verifies ML-DSA-65 signatures for witness version 2.",
+     "zh": "补上 2026-12-01 一行：主网创世，发布 v1.0.0；共识代码对见证版本 2 验证 ML-DSA-65 签名。"
+    },
+    {
+     "field": "source",
+     "en": "The repository moved to Mercatura-Official/Mercatura-Core, with the same pinned commit and tags; every link was replaced and opened. The testnet milestone now cites the tagged commit, because the new repository has the tag but no GitHub Release.",
+     "zh": "仓库已迁到 Mercatura-Official/Mercatura-Core，固定提交和标签不变；所有链接都已替换并逐个打开。测试网一行改引打标签的提交，因为新仓库只有标签，没有 GitHub Release。"
+    }
+   ]
+  },
+  {
+   "chain": "qtcchain",
+   "short": {
+    "en": "release date check fixed (#17)",
+    "zh": "发布日期核对已修正（#17）"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The v0.1.0 milestone is dated 30 Sep 2026, the genesis time its release notes give; the release itself was published 3 Oct 2026. The date check now lists it as event-dated (#17).",
+     "zh": "v0.1.0 一行的日期是发布说明给出的创世时间 2026-09-30；该版本本身发布于 2026-10-03。日期核对现把它列为按事件定日（#17）。"
+    }
+   ]
+  }
+ ]
+}

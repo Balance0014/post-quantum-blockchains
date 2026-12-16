@@ -233,16 +233,12 @@
    "snapshot": "https://web.archive.org/web/20260504101121/https://github.com/MemeCore-Foundation/Go-MemeCore",
    "date": "2026-05-04"
   },
-  "https://github.com/Mercatura-Core/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/doc/mainnet-v1.0.0.md#L9": {
+  "https://github.com/Mercatura-Official/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/doc/mainnet-v1.0.0.md#L9": {
    "snapshot": "https://web.archive.org/web/20261204115637/https://github.com/Mercatura-Core/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/doc/mainnet-v1.0.0.md#L9",
    "date": "2026-12-04"
   },
-  "https://github.com/Mercatura-Core/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/src/wallet/wallet.cpp#L4029": {
+  "https://github.com/Mercatura-Official/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/src/wallet/wallet.cpp#L4029": {
    "snapshot": "https://web.archive.org/web/20261204115637/https://github.com/Mercatura-Core/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/src/wallet/wallet.cpp#L4029",
-   "date": "2026-12-04"
-  },
-  "https://github.com/Mercatura-Core/Mercatura-Core/releases/tag/v0.1.0-testnet1": {
-   "snapshot": "https://web.archive.org/web/20261204115637/https://github.com/Mercatura-Core/Mercatura-Core/releases/tag/v0.1.0-testnet1",
    "date": "2026-12-04"
   },
   "https://github.com/MystenLabs/fastcrypto/pull/1001": {
@@ -589,7 +585,7 @@
   "https://etc.blockscout.com/tx/0x120ca292224e17de96101e2ff3f34966a9e601001cc2519a73219bbbf055c4ad": "2026-12-11",
   "https://explorer.qbitx.org/block/230000": "2026-12-11",
   "https://explorer.qbitx.org/block/238938": "2026-12-11",
-  "https://github.com/Mercatura-Core/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/src/script/interpreter.cpp#L1776-L1803": "2026-12-11",
+  "https://github.com/Mercatura-Official/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/src/script/interpreter.cpp#L1776-L1803": "2026-12-11",
   "https://github.com/MystenLabs/sui/blob/835949e722e1b478caad84e38974cbd5c70d0cb5/crates/sui-protocol-config/src/lib.rs#L5216-L5218": "2026-12-12",
   "https://github.com/MystenLabs/ts-sdks/tree/9aaaf7e1801b4160bf1231f127785de495895851/packages/sui/src/keypairs/mldsa65": "2026-12-12",
   "https://github.com/Neptune-Crypto/neptune-core/commit/8b155690e8a1d4e29b29e073f6dc6726ed565f1e": "2026-12-12",

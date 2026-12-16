@@ -9,7 +9,7 @@ The tracker rates what is live. It doesn't forecast when quantum computers might
 | Stage | Name | Reached when |
 | --- | --- | --- |
 | 0 | No public work | No public post-quantum research, roadmap or proposal from the core developers, the foundation or the main client teams. |
-| 1 | Research | Research, a roadmap, an open proposal or prototype code from the core developers, the foundation or the main client teams exists, but nothing is merged into the proposal repository yet. Proposals by outside contributors are shown on the timeline and do not set a stage. |
+| 1 | Research | Research, a roadmap or plan published on their own official channel, an open proposal or prototype code from the core developers, the foundation or the main client teams exists, but nothing is merged into the proposal repository yet. "We are evaluating" is not a roadmap. Proposals by outside contributors are shown on the timeline and do not set a stage. |
 | 2 | Proposal | A quantum-related protocol change is merged into the proposal repository (BIP, EIP, ZIP and so on) at Draft status or later. A chain with no public proposal process counts a protocol specification published by its core team. A passing mention of a future quantum measure inside a proposal about something else does not count. |
 | 3 | Testnet | On the chain's public testnet, holders can authorize a transfer with a post-quantum signature. |
 | 4 | Mainnet opt-in | On mainnet, holders can choose post-quantum signatures for their funds (on Starknet, through account classes; see rule 3). |
@@ -20,7 +20,7 @@ Rules:
 1. A chain gets the highest stage that primary sources support on the check date.
 2. Stages 3 to 5 need a post-quantum way to authorize spending. Hiding public keys or making funds recoverable later is recorded, but tops out at stage 2.
 3. Third-party wallets, vaults and contracts are listed on the timeline but never change a chain's stage. One exception: on a chain where every account is a contract and the protocol has no built-in account signature (Starknet), a post-quantum account class declared on mainnet counts, whoever wrote it; the chain's entry names the author and whether it is audited.
-4. Plans and target dates are shown and never rated. When only the project's own documentation or announcements describe a feature, and no code, release or chain data confirms it, the stage is capped at 2 and the reason says so.
+4. Plans and target dates are shown and never rated. A roadmap or plan that the core developers, the foundation or a main client team publish on their own official channel is enough for stage 1, and never for more; "we are evaluating" or "we are scoping a roadmap" is not a roadmap. A protocol specification from the core team of a chain with no proposal process can support stage 2. A project's own statements can never establish stages 3 to 5: those need code, a release or chain data.
 5. Only a person changes a stage, and only with a primary-source milestone in `data/chains.json`. The weekly patrol never does.
 
 ## What evidence each stage needs
@@ -29,7 +29,7 @@ Node code means the software that validates blocks and transactions on the offic
 
 | Stage | What must be shown | What counts as proof | Not enough on its own |
 | --- | --- | --- | --- |
-| 1 Research | Post-quantum research, a roadmap, an open proposal or prototype code from the core developers, the foundation or the main client teams | A link to it and the author's role | Work by outside contributors |
+| 1 Research | Post-quantum research, a roadmap or plan on the team's own official channel, an open proposal or prototype code from the core developers, the foundation or the main client teams | A link to it and the author's role | Work by outside contributors; a statement that the team is evaluating or scoping a roadmap |
 | 2 Proposal | A quantum-related protocol change merged into the proposal repository at Draft or later; with no proposal process, a protocol specification from the core team | The merged file, pinned to a commit | An open pull request; a passing mention inside another proposal |
 | 3 Testnet | Holders can authorize a transfer with a post-quantum signature on the public testnet | Node code or an official release with the feature, plus testnet data showing it is switched on (a protocol setting or enacted proposal read from the chain, or a post-quantum-signed transaction in an explorer) | A blog post, an SDK or a demo |
 | 4 Mainnet opt-in | The same on mainnet, with a way for holders to choose it at the protocol level: an address type, a key type, or on a chain where every account is a contract, an account class | Node code or a release, plus the activation on mainnet (height, protocol version or chain setting), or a post-quantum-signed mainnet transaction | Testnet only; wallets, vaults or contracts by third parties (rule 3) |
@@ -41,8 +41,8 @@ Node code means the software that validates blocks and transactions on the offic
 
 | Grade | What counts | What it can do |
 | --- | --- | --- |
-| Primary source | Running code, releases, chain parameters read from the chain, the proposal repository | Can set a stage |
-| Project statement | Project websites, blogs, roadmaps | Shown on the timeline as a plan |
+| Primary source | Running code, releases, chain parameters read from the chain, the proposal repository | Can set any stage |
+| Project statement | Project websites, blogs, roadmaps | Shown on the timeline as a plan; a roadmap or plan from the core developers, the foundation or a main client team on its own official channel supports stage 1, and nothing higher |
 | Unverified | Media, third parties, social posts | Listed apart until a primary source confirms it |
 
 Every date is the day the event happened, in UTC, not the day we read about it. When an entry records our own check (for example, "no post-quantum proposal in the repository" or a block height read from an explorer), it is dated on the check day and marked **checked**, and it is left out of the monthly milestone chart. A data source run by the project itself, or by its community, is labelled as such on the chain page.
