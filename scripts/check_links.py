@@ -16,14 +16,22 @@ no API quota and answers 404 when the file is not at that commit. Other github.c
 API (with GITHUB_TOKEN when set), because github.com answers 503 to many page requests from CI machines. When the API
 quota is used up (403 or 429 with a rate-limit signal), the link is reported as rate limited, not judged.
 
+On a pull request the check is told the base commit (--base-rev): a link that the pull request adds or changes must open,
+as always, but a link that is already in the data of the base commit and is broken there is listed as a warning and does
+not fail the pull request (12-14: two pull requests of the daily X counts, which touch no link, went red for a repository
+and a server that had broken on main). Nothing is hidden: the run on main (no --base-rev) fails on every broken link, and
+the weekly patrol opens its issue for each. When the base commit cannot be read the check is strict, as without it.
+
 Usage:
   python3 scripts/check_links.py               # exit 1 on any broken link
   python3 scripts/check_links.py --report FILE # also write a Markdown report (used by the weekly patrol)
+  python3 scripts/check_links.py --base-rev SHA  # pull request: links already on SHA that are broken only warn
 """
 import argparse
 import json
 import os
 import ssl
+import subprocess
 import sys
 import threading
 import time
@@ -47,8 +55,9 @@ _host_locks = {}
 _host_guard = threading.Lock()
 
 
-def collect():
-    """Every http(s) link in the data files, with the first place it appears."""
+def collect(read=None):
+    """Every http(s) link in the data files, with the first place it appears. read(name) gives a data file's text (None when the
+    file does not exist); the default reads data/ in this checkout."""
     found = {}
 
     def walk(x, path):
@@ -62,17 +71,61 @@ def collect():
         elif isinstance(x, str) and x.startswith(('http://', 'https://')) and ' ' not in x:
             found.setdefault(x, path)
 
+    def own(name):
+        f = DATA / name
+        return f.read_text(encoding='utf-8') if f.exists() else None
+
+    read = read or own
     probes = set()
     for name in FILES:
-        f = DATA / name
-        if f.exists():
-            data = json.loads(f.read_text(encoding='utf-8'))
+        text = read(name)
+        if text is not None:
+            data = json.loads(text)
             walk(data, name)
             if name == 'chains.json':
                 for c in data['chains']:
                     probe = c['network'].get('probe') or {}
                     probes.update(u.rstrip('/') for u in [probe.get('url')] + [s.get('url') for s in probe.get('steps', [])] if u)
     return {u: w for u, w in found.items() if u.rstrip('/') not in probes}
+
+
+def base_links(rev):
+    """The links in the data files of commit rev (a pull request's base), or None when that commit cannot be read: the caller
+    then judges every link, as a run without a base does."""
+    def git(*a):
+        return subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True, timeout=60)
+    try:
+        if git('rev-parse', '--verify', '--quiet', f'{rev}^{{commit}}').returncode != 0:
+            return None
+        def read(name):
+            r = git('show', f'{rev}:data/{name}')
+            return r.stdout if r.returncode == 0 else None  # a file the base does not have: it has no links
+        return set(collect(read))
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return None
+
+
+def classify(results, links, allowed, on_base=None):
+    """Sort the answers: (broken, inherited, excused, limited). A link that did not open is broken, unless its host is
+    allowlisted (excused), the answer was 429 (limited: not judged, listed), or on_base (the links of the pull request's base
+    commit, None outside a pull request) already has it: then it is inherited, a warning that does not fail the run. A link the
+    pull request adds or changes is not in on_base, so it is judged as before."""
+    broken, inherited, excused, limited = [], [], [], []
+    for url, (status, note) in sorted(results.items()):
+        if 200 <= status < 400 or status == 405:
+            continue
+        if status == 429:  # rate limited after retries: not judged, listed, never silently passed
+            limited.append((url, links[url]))
+            continue
+        host = urlparse(url).netloc
+        row = (url, status, note, links[url])
+        if host in allowed:
+            excused.append(row)
+        elif on_base is not None and url in on_base:
+            inherited.append(row)
+        else:
+            broken.append(row)
+    return broken, inherited, excused, limited
 
 
 def allowlist():
@@ -215,6 +268,7 @@ def recheck_timeouts(results, fetch_one=None, wait=RECHECK_WAIT):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--report')
+    ap.add_argument('--base-rev', help='a pull request\'s base commit: broken links already in its data only warn')
     args = ap.parse_args()
     links = collect()
     x_links = {u: w for u, w in links.items() if urlparse(u).netloc.lower() in NO_REQUEST_HOSTS}
@@ -225,24 +279,21 @@ def main():
     again = recheck_timeouts(results)
     if again:
         print(f'{len(again)} links timed out or were refused, asked again after {RECHECK_WAIT} s')
-    broken, excused, limited = [], [], []
-    for url, (status, note) in sorted(results.items()):
-        if 200 <= status < 400 or status == 405:
-            continue
-        if status == 429:  # rate limited after retries: not judged, listed, never silently passed
-            limited.append((url, links[url]))
-            continue
-        host = urlparse(url).netloc
-        row = (url, status, note, links[url])
-        (excused if host in allowed else broken).append(row)
-    print(f'{len(links)} links: {len(links) - len(broken) - len(excused) - len(limited)} open, '
+    on_base = base_links(args.base_rev) if args.base_rev else None
+    if args.base_rev and on_base is None:
+        print(f'::warning::cannot read {args.base_rev}: every broken link fails this run')
+    broken, inherited, excused, limited = classify(results, links, allowed, on_base)
+    print(f'{len(links)} links: {len(links) - len(broken) - len(inherited) - len(excused) - len(limited)} open, '
           f'{len(excused)} on allowlisted hosts did not answer, {len(limited)} rate limited and not judged '
-          f'({100 * len(limited) / max(len(links), 1):.1f}%), {len(broken)} broken; '
+          f'({100 * len(limited) / max(len(links), 1):.1f}%), {len(inherited)} broken before this pull request (warning), {len(broken)} broken; '
           f'{len(x_links)} links to X not requested')
     for url, where in limited:
         print(f'  RATE LIMITED, not judged: {url} (in {where})')
     for url, status, note, where in excused:
         print(f'  allowlisted {status or note}: {url} ({allowed[urlparse(url).netloc]})')
+    for url, status, note, where in inherited:
+        print(f'::warning::link already broken on {args.base_rev[:10]}, not changed by this pull request: {url} ({status or note})')
+        print(f'  BROKEN BEFORE THIS PULL REQUEST (warning, does not fail it) {status or note}: {url} (in {where})')
     for url, status, note, where in broken:
         print(f'  BROKEN {status or note}: {url} (in {where})')
     if args.report:
@@ -251,6 +302,8 @@ def main():
                  'requested by scripts; their posts are checked through X\'s API when the X data is updated.', '']
         if limited:
             lines += ['Rate limited (429 after retries, or GitHub\'s API quota used up), not judged:', ''] + [f'- {u} (`{w}`)' for u, w in limited] + ['']
+        if inherited:
+            lines += ['Broken before this pull request, not changed by it (warning):', ''] + [f'- {u} ({s or n}, `{w}`)' for u, s, n, w in inherited] + ['']
         if broken:
             lines += ['| Link | Answer | Where |', '|---|---|---|']
             lines += [f'| {u} | {s or n} | `{w}` |' for u, s, n, w in broken]

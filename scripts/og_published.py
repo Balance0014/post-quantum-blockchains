@@ -18,12 +18,18 @@ Usage:
                                                          recorded address; lists pages whose card is not recorded yet
   python3 -B scripts/og_published.py --record <site>   add the built site's new card addresses to the list (the daily
                                                          patrol does this after its build)
-  python3 -B scripts/og_published.py --live <base url> every recorded address answers 200 with an image on the live site"""
+  python3 -B scripts/og_published.py --live <base url> [--seed N]
+                                                         the live site answers every address of the current version and a
+                                                         random sample of the older ones with an image (see live())"""
 import concurrent.futures
 import datetime
+import email.utils
 import json
+import random
 import re
 import sys
+import threading
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -101,41 +107,150 @@ def record(site, path=LEDGER):
     return new
 
 
-def live(base, ledger=None, day=None, workers=16):
-    """Every recorded address on the live site answers 200 with an image (as Twitterbot fetches it)."""
+# The live check (12-15). It used to ask for all 6,290 addresses at once; GitHub Pages answered 629 of them with 429 (too many
+# requests), and each 429 was reported as "address stopped answering": issues #57 and #62 were that, not a missing card. Now:
+# every address of the current version (og/<lang>/<page>.png) and a random sample of the older ones (the 12-10 folders, which
+# serve the same cards under another path; the seed is printed, so a run can be repeated), asked at a steady pace; a 429 waits
+# for Retry-After (at most RETRY_AFTER_MAX seconds, at most TRIES_429 more asks) and, if it still comes, the address is "not
+# checked", counted, never "stopped answering". A 404, another error status or an answer that is not an image still fails.
+# A run that could check fewer than MIN_CHECKED of what it picked fails and says so: a pass must mean something.
+SAMPLE_OLDER = 300  # older addresses asked per run
+MIN_INTERVAL = 0.15  # seconds between two requests, over all workers (about 7 a second)
+RETRY_AFTER_MAX = 60  # a longer Retry-After is cut to this
+TRIES_429 = 3  # more asks after a 429, so four in all
+MIN_CHECKED = 0.8  # share of the picked addresses that must have been checked
+BUDGET = 300  # seconds for the whole check; addresses not reached by then are "not checked"
+
+
+class Pacer:
+    """Spaces requests at least `interval` seconds apart across all threads, and lets a 429 hold every thread for a while."""
+
+    def __init__(self, interval=MIN_INTERVAL, clock=time.monotonic, sleep=time.sleep):
+        self.interval, self.clock, self.sleep, self.next, self.lock = interval, clock, sleep, 0.0, threading.Lock()
+
+    def wait(self):
+        with self.lock:
+            now = self.clock()
+            at = max(now, self.next)
+            self.next = at + self.interval
+        if at > now:
+            self.sleep(at - now)
+
+    def hold(self, seconds):
+        """No request starts for `seconds` (the server said it is being asked too fast)."""
+        with self.lock:
+            self.next = max(self.next, self.clock() + seconds)
+
+
+def retry_after(headers, default=10):
+    """Seconds a 429 asks to wait (Retry-After as a number or a date), at least 1, at most RETRY_AFTER_MAX."""
+    v = (headers.get('Retry-After') if headers else None) or ''
+    try:
+        wait = float(v)
+    except ValueError:
+        try:
+            wait = (email.utils.parsedate_to_datetime(v) - datetime.datetime.now(datetime.timezone.utc)).total_seconds()
+        except (TypeError, ValueError):
+            wait = default
+    return min(max(wait, 1), RETRY_AFTER_MAX)
+
+
+def probe(url, opener=urllib.request.urlopen, pacer=None, sleep=time.sleep, headers=None):
+    """Ask one address as Twitterbot. Returns ('ok', ''), ('bad', why) or ('limited', why): limited is a 429 that persisted
+    through TRIES_429 more asks, each after the Retry-After the server gave; it says nothing about the address."""
+    req = urllib.request.Request(url, headers=headers or {'User-Agent': 'Twitterbot/1.0'})
+    err, net, tries_429 = '', 0, 0
+    while True:
+        if pacer:
+            pacer.wait()
+        try:
+            with opener(req, timeout=30) as r:
+                ct = r.headers.get('Content-Type', '')
+                return ('ok', '') if r.status == 200 and ct.startswith('image/') else ('bad', f'{r.status} {ct}'.rstrip())
+        except urllib.error.HTTPError as e:
+            if e.code != 429:
+                return 'bad', str(e.code)
+            if tries_429 >= TRIES_429:
+                return 'limited', f'429 after {tries_429 + 1} asks'
+            wait = retry_after(e.headers)
+            tries_429 += 1
+            if pacer:
+                pacer.hold(wait)
+            else:
+                sleep(wait)
+        except Exception as e:  # one more ask for network trouble, then it counts
+            err = str(e)
+            net += 1
+            if net >= 2:
+                return 'bad', err
+
+
+def pick(ledger, day=None, seed=None, sample=SAMPLE_OLDER):
+    """(addresses to ask, how many older addresses exist, the seed): every address of the current version (the recorded
+    og/<lang>/<page>.png cards) and `sample` of the older ones (the 12-10 folders' copies), chosen with random.Random(seed)."""
+    seed = random.SystemRandom().randrange(1, 10 ** 9) if seed is None else seed
+    now = ['og/' + p for p in sorted(ledger['cards'])]
+    cur = set(now)
+    older = [a for a in addresses(ledger, day) if a not in cur]
+    return now + sorted(random.Random(seed).sample(older, min(sample, len(older)))), len(older), seed
+
+
+def live(base, ledger=None, day=None, workers=4, seed=None, sample=SAMPLE_OLDER, opener=urllib.request.urlopen, pacer=None,
+         sleep=time.sleep, budget=BUDGET, clock=time.monotonic):
+    """Ask the live site for the picked addresses (pick()). Returns a dict: need (the addresses picked), bad ("address: what"
+    for a 404, another error or a non-image), limited (the 429s that persisted, and any address the time budget ran out
+    before), checked, older (how many older addresses exist), seed."""
     base = base.rstrip('/') + '/'
+    need, older, seed = pick(ledger or load(), day, seed, sample)
+    pacer = pacer or Pacer()
+    end = clock() + budget
+    out = {a: None for a in need}
 
     def one(a):
-        req = urllib.request.Request(base + a, headers={'User-Agent': 'Twitterbot/1.0'})
-        for _ in range(2):
-            try:
-                with urllib.request.urlopen(req, timeout=30) as r:
-                    ct = r.headers.get('Content-Type', '')
-                    return None if r.status == 200 and ct.startswith('image/') else f'{a}: {r.status} {ct}'
-            except urllib.error.HTTPError as e:
-                return f'{a}: {e.code}'
-            except Exception as e:  # one retry for network trouble, then it counts
-                err = f'{a}: {e}'
-        return err
-    need = addresses(ledger or load(), day)
+        if clock() > end:
+            return 'limited', 'time budget used up'
+        return probe(base + a, opener, pacer, sleep)
     with concurrent.futures.ThreadPoolExecutor(workers) as ex:
-        bad = [x for x in ex.map(one, need) if x]
-    return need, bad
+        for a, r in zip(need, ex.map(one, need)):
+            out[a] = r
+    bad = [f'{a}: {why}' for a, (st, why) in out.items() if st == 'bad']
+    limited = [f'{a}: {why}' for a, (st, why) in out.items() if st == 'limited']
+    return {'need': need, 'bad': bad, 'limited': limited, 'checked': len(need) - len(limited), 'older': older, 'seed': seed}
+
+
+def judge(r, min_checked=MIN_CHECKED):
+    """(summary line, problems) for a live() result: a bad address is a problem; so is a run that checked too few."""
+    n, lim = len(r['need']), len(r['limited'])
+    problems = [f'published card address stopped answering: {b}' for b in r['bad']]
+    line = (f"{r['checked'] - len(r['bad'])} of the {n} card addresses picked answer as images; {len(r['bad'])} stopped answering; "
+            f"{lim} not checked (rate limited by the host, 429, or out of time: not judged); picked: every address of the current version "
+            f"and a random sample of the {r['older']} older ones, seed {r['seed']}")
+    if r['checked'] < min_checked * n:
+        problems.append(f"only {r['checked']} of the {n} card addresses picked could be checked ({lim} answered 429 or ran out of time): too few to say the cards still answer")
+    return line, problems
+
+
+SEED = None
 
 
 def main():
-    if len(sys.argv) != 3 or sys.argv[1] not in ('--check', '--record', '--live'):
+    global SEED
+    argv = sys.argv[1:]
+    SEED = int(argv[argv.index('--seed') + 1]) if '--seed' in argv else None
+    if '--seed' in argv:
+        del argv[argv.index('--seed'):argv.index('--seed') + 2]
+    if len(argv) != 2 or argv[0] not in ('--check', '--record', '--live'):
         sys.exit(__doc__)
-    mode, arg = sys.argv[1:]
+    mode, arg = argv
     if mode == '--record':
         new = record(arg)
         print(f'og-published: {len(new)} new card address(es) recorded' + (': ' + ', '.join(new[:5]) + (' …' if len(new) > 5 else '') if new else ''))
         return
     if mode == '--live':
-        need, bad = live(arg)
-        print(f"{'ok  ' if not bad else 'FAIL'} {len(need) - len(bad)} of {len(need)} published card addresses answer as images")
-        if bad:
-            sys.exit('  ' + '\n  '.join(bad[:30]))
+        line, problems = judge(live(arg, seed=SEED))
+        print(f"{'ok  ' if not problems else 'FAIL'} {line}")
+        if problems:
+            sys.exit('  ' + '\n  '.join(problems[:30]))
         return
     bad, new = check(arg)
     ledger = load()
