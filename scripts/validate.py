@@ -616,7 +616,8 @@ def corrections_errors(chains,root=ROOT):
     milestone, so a later data change cannot leave it stale. An older issue's row is the record of that release (0.7.4,
     12-09: a new timeline row makes the newer issue carry the chain's "Now" row; the older one is not rewritten)."""
     out=[]; latest={c['id']:(c.get('latest_step') or {}).get('date') for c in chains}; now={}
-    for f in sorted((root/'data'/'changes').glob('*.json')):
+    # oldest to newest by the issue's date, then the plain file, then -b, -c ... (a plain name sorted after its -b file: '.json' follows '-b')
+    for f in sorted((root/'data'/'changes').glob('*.json'),key=lambda f:(f.stem[:10],f.stem[10:])):
         c=json.loads(f.read_text())
         if c.get('kind')!='corrections': continue
         for g in c.get('chains',[]):

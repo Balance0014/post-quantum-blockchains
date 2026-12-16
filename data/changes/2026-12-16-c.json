@@ -1,5 +1,5 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-16",
  "kind": "corrections",
  "version": "0.7.11",
  "about": "Facts corrected in data version 0.7.11, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Written by hand, not by the patrol.",
@@ -288,8 +288,8 @@
     },
     {
      "field": "note",
-     "en": "The text no longer says only a 2022 paper exists. A social post says precompiles reach the testnet by the end of 2026; the blog page does not, and we found no code.",
-     "zh": "文字不再说只有 2022 年的论文。社交帖称预编译年底前上测试网；博客页面没有这样说，我们也没有找到代码。"
+     "en": "The text no longer says only a 2022 paper exists. A social post says precompiles reach the testnet by the end of 2026; the blog page does not, and no code was found.",
+     "zh": "文字不再说只有 2022 年的论文。社交帖称预编译年底前上测试网；博客页面没有这样说，也没有发现代码。"
     },
     {
      "field": "latest",
@@ -325,14 +325,14 @@
   {
    "chain": "mantle",
    "short": {
-    "en": "stage stays 0, text corrected",
-    "zh": "阶段仍为 0，文字更正"
+    "en": "stage stays 0, text updated",
+    "zh": "阶段仍为 0，文字更新"
    },
    "items": [
     {
      "field": "note",
-     "en": "The text no longer says there is no official statement or that Ethereum's work is not a Mantle plan. Media report a roadmap and a progress update on Mantle's X account; we have not read the posts, and no page of Mantle's own says so. The stage stays 0 until one does.",
-     "zh": "文字不再说没有官方表态、也不再说以太坊的工作不是 Mantle 的计划。媒体报道 Mantle 的 X 账号发过路线图和进展更新；我们没有读到原帖，Mantle 自己的页面也没有写；在页面出现之前阶段仍为 0。"
+     "en": "The text no longer says there is no official statement or that Ethereum's work is not a Mantle plan. It now says what Mantle's X account said on 15 Dec 2026, as a claim; no roadmap document, proposal or code was found on its own site, docs or repositories, so the stage stays 0.",
+     "zh": "文字不再说没有官方表态、也不再说以太坊的工作不是 Mantle 的计划，改为转述 Mantle 的 X 账号 2026-12-15 的说法，并作为说法标明；其官网、文档和代码库中未发现路线图文档、提案或代码，所以阶段仍为 0。"
     }
    ]
   },

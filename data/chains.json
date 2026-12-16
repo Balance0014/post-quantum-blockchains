@@ -10550,13 +10550,13 @@
     }
    },
    "stage_basis": {
-    "en": "No post-quantum work on Mantle's site, docs or code; an X roadmap is reported, unread.",
-    "zh": "Mantle 的官网、文档和代码里没有抗量子工作；媒体称其 X 号发过路线图，原帖未读。"
+    "en": "Mantle's X account said on 2026-12-15 that it is working on post-quantum protection; no roadmap document, proposal or code was found.",
+    "zh": "Mantle 的 X 账号 2026-12-15 称正在推进抗量子工作；未发现路线图文档、提案或代码。"
    },
    "latest_step": {
     "date": "2026-12-16",
-    "text": "As of 2026-12-16, no post-quantum page on Mantle's own site, docs or repositories. Media report that its X account posted a roadmap on 3 to 4 Dec and a progress update on 15 Dec; we have not read those posts.",
-    "zh": "截至 2026-12-16，Mantle 自己的官网、文档和代码库里没有抗量子页面。媒体报道其 X 账号 12 月 3 至 4 日发过路线图、12 月 15 日发过进展更新；我们尚未读到这些帖子。",
+    "text": "As of 2026-12-16, Mantle's X account has said it is working on signing for its bridge and chain infrastructure and on account abstraction toward post-quantum accounts; no roadmap document, proposal or code was found on its own site, docs or repositories.",
+    "zh": "截至 2026-12-16，Mantle 的 X 账号称正在改进桥和链基础设施的签名，并研究通向抗量子账户的账户抽象；其官网、文档和代码库中未发现路线图文档、提案或代码。",
     "is_check_date": true
    },
    "milestones": [],
@@ -10567,7 +10567,7 @@
     "mantlenetworkio/mantle-v2 redirects to mantle-xyz/mantle-v2",
     "Web search: Mantle post-quantum announcement — no official statement found; Mantle docs/blog not read page by page",
     "Mantle has no separate improvement-proposal repo found",
-    "2026-12-16: mantle-v2 at 95c43e6 and networks at 94a2acb (no post-quantum hit; \"quantum\" only in unrelated Cannon scheduler code), docs.mantle.xyz llms.txt, mantle.xyz site feed to 2 Nov; news reports of an X roadmap are leads, not sources"
+    "2026-12-16: mantle-v2 at 95c43e6 and networks at 94a2acb (no post-quantum hit; \"quantum\" only in unrelated Cannon scheduler code), docs.mantle.xyz llms.txt, mantle.xyz site feed to 2 Nov; what the X account says is a claim, not a source"
    ],
    "sources": [
     "https://github.com/mantle-xyz/mantle-v2/issues?q=quantum",
@@ -14536,8 +14536,8 @@
     "zh": "协议层没有可用的抗量子签名；Flare 的计划目标是 2027 年第二季度。"
    },
    "note": {
-    "en": "A social post of 2026-12-14 says precompiles reach testnet by end of 2026; the blog does not, and we found no code.",
-    "zh": "2026-12-14 的社交帖称预编译 2026 年底前上测试网；博客未提，也没有找到代码。"
+    "en": "A social post of 2026-12-14 says precompiles reach testnet by end of 2026; the blog does not, and no code was found.",
+    "zh": "2026-12-14 的社交帖称预编译 2026 年底前上测试网；博客未提，也没有发现代码。"
    },
    "four": {
     "today": {
@@ -14545,8 +14545,8 @@
      "zh": "协议层没有可用的抗量子签名；Flare 的计划目标是 2027 年第二季度。"
     },
     "watch": {
-     "en": "A social post of 2026-12-14 says precompiles reach testnet by end of 2026; the blog does not, and we found no code.",
-     "zh": "2026-12-14 的社交帖称预编译 2026 年底前上测试网；博客未提，也没有找到代码。"
+     "en": "A social post of 2026-12-14 says precompiles reach testnet by end of 2026; the blog does not, and no code was found.",
+     "zh": "2026-12-14 的社交帖称预编译 2026 年底前上测试网；博客未提，也没有发现代码。"
     },
     "can": {
      "en": "No post-quantum option exists on Flare today.",
