@@ -344,8 +344,8 @@ const UI = {
     vw_top: (k) => k === 0 ? "None of the 20 largest chains lets holders use post-quantum signatures today" : `Only ${k} of the 20 largest chains ${k === 1 ? "lets" : "let"} holders use post-quantum signatures today`,
     vw_top_d: "The 20 largest chains we track, by market cap, with each one's stage and the source behind it.",
     vw_list_eye: "Status list",
-    vw_use_h: (d) => `Which blockchains can use post-quantum signatures today, and which only have a proposal? As of ${d}`,
-    vw_use_d: (use, N, t3, p2) => `${use} of ${N} chains let holders use post-quantum signatures on mainnet today; ${t3} ${t3 === 1 ? "is" : "are"} on a public testnet only and ${p2} ${p2 === 1 ? "has" : "have"} a proposal. Grouped by what a holder can do, A to Z within each group; not a ranking.`,
+    vw_use_h: () => "Which blockchains can use post-quantum signatures today?",
+    vw_use_d: (use, N, t3, p2, d) => `As of ${d}, ${use} of ${N} chains let holders use post-quantum signatures on mainnet today; ${t3} ${t3 === 1 ? "is" : "are"} on a public testnet only and ${p2} ${p2 === 1 ? "has" : "have"} a proposal. Grouped by what a holder can do, A to Z within each group; not a ranking.`,
     vw_g: ["Nothing public yet", "Research only", "A proposal only, nothing live", "Public testnet only, nothing on mainnet yet", "Holders can opt in to post-quantum signatures on mainnet", "Post-quantum signatures are the default on mainnet"],
     ans_go: "Which can be used today, which only have a proposal",
     cmp_pair: (a, b) => `${a} vs ${b}: post-quantum signatures side by side`,
@@ -691,8 +691,8 @@ const UI = {
     vw_top: (k) => k === 0 ? "市值最大的 20 条链，今天还没有一条能用抗量子签名" : `市值最大的 20 条链里，只有 ${k} 条今天能用抗量子签名`,
     vw_top_d: "我们收录的链里按市值最大的 20 条，每条的阶段和背后的出处。",
     vw_list_eye: "进度清单",
-    vw_use_h: (d) => `哪些区块链今天就能用抗量子签名，哪些还只有提案？（截至 ${d}）`,
-    vw_use_d: (use, N, t3, p2) => `收录的 ${N} 条链里，${use} 条的主网上持币人今天就能用抗量子签名，${t3} 条只在公共测试网上，${p2} 条只有提案。这不是排行，没有名次和评分，只是各链走到哪一步：按持币人今天能做什么分组，组内按英文名 A 到 Z 排。`,
+    vw_use_h: () => "哪些区块链今天就能用抗量子签名？",
+    vw_use_d: (use, N, t3, p2, d) => `截至 ${d}，收录的 ${N} 条链里，${use} 条的主网上持币人今天就能用抗量子签名，${t3} 条只在公共测试网上，${p2} 条只有提案。这不是排行，只按持币人今天能做什么分组，组内按英文名 A 到 Z 排。`,
     vw_g: ["暂无公开进展", "只有研究", "只有提案，还没有上线", "只在公共测试网上，主网还没有", "主网上持币人可以选用抗量子签名", "主网默认使用抗量子签名"],
     ans_go: "哪些今天能用，哪些还只有提案",
     cmp_pair: (a, b) => `${a}${/[\x00-\x7f]$/.test(a) ? " " : ""}对比${/^[\x00-\x7f]/.test(b) ? " " : ""}${b}：抗量子签名各走到哪一步`,
@@ -4561,7 +4561,7 @@ function renderView() {
   const at = (s) => cs.filter((c) => c.stage === s);
   const groups = () => L("vw_g").map((h, s) => s).reverse().filter((s) => at(s).length).map((s) => `<section class="vw-g" aria-labelledby="vw-g${s}"><h2 id="vw-g${s}">${esc(L("vw_g")[s])} <span class="vw-n">${at(s).length}</span></h2><p class="note-small">${esc(stageTitle(s))}</p>
       <ul class="vw-list">${at(s).sort((a, b) => a.name.localeCompare(b.name, "en")).map((c) => `<li><a href="${chainURL(c.id)}">${esc(name(c))}</a></li>`).join("")}</ul></section>`).join("");
-  if (LIST) { title = L("vw_use_h")(fmtDate(D.asof)); def = L("vw_use_d")(at(4).length + at(5).length, D.chain_count, at(3).length, at(2).length); }
+  if (LIST) { title = L("vw_use_h")(); def = L("vw_use_d")(at(4).length + at(5).length, D.chain_count, at(3).length, at(2).length, fmtDate(D.asof)); }
   else if (V && k === "top") { title = L("vw_top")(use); def = L("vw_top_d"); }
   else if (V) { title = L("vw_h")(n, D.chain_count, F[k].lab(v)); def = F[k].def(v) || ""; }
   else if (pk.length) { title = L("vw_h")(n, D.chain_count, cs.map(name).join(" · ")); def = ""; }

@@ -14,7 +14,7 @@ test.describe('Search answers', () => {
     await expect(block.locator('h2')).toHaveText(lang === 'zh' ? '哪些区块链抗量子？' : 'Which blockchains are quantum-resistant?');
     const faq = (await ld(page)).find((j) => j['@type'] === 'FAQPage');
     expect(faq.mainEntity).toHaveLength(1);
-    expect((await block.evaluate((el, zh) => [...el.querySelectorAll(':scope > p, :scope > ul')].map((n) => (n.tagName === 'UL' ? [...n.children].map((li) => li.textContent.trim()).join(zh ? '' : ' ') : n.textContent.trim())).join(' '), /^zh/.test(test.info().project.name))).replace(/\s+/g, ' ').trim()).toBe(faq.mainEntity[0].acceptedAnswer.text);
+    expect((await block.evaluate((el, zh) => [...el.querySelectorAll(':scope > p, :scope > ul')].map((n) => (n.tagName === 'UL' ? [...n.children].map((li) => li.textContent.trim()).join(zh ? '' : ' ') : n.textContent.trim())).join(zh ? '' : ' '), /^zh/.test(test.info().project.name))).replace(/\s+/g, ' ').trim()).toBe(faq.mainEntity[0].acceptedAnswer.text);
     // the first screen is as it was: the block starts below it
     const top = await block.evaluate((el) => el.getBoundingClientRect().top);
     expect(top).toBeGreaterThan(page.viewportSize().height);
@@ -37,10 +37,10 @@ test.describe('Search answers', () => {
     expect(await noSideScroll(page)).toBe(true);
   });
 
-  test('Status list: every chain once, by what a holder can do, dated in the heading; filters still give the table', async ({ page, u, lang }) => {
+  test('Status list: every chain once, by what a holder can do, dated in its intro; filters still give the table', async ({ page, u, lang }) => {
     await page.goto(u('view/'));
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
-    await expect(page.locator('h1')).toContainText(/2026/);
+    await expect(page.locator('p.vw-d')).toContainText(/2026/);
     const groups = page.locator('.vw-g');
     expect(await groups.count()).toBeGreaterThanOrEqual(4);
     const n = await page.locator('.vw-g .vw-list li').count();

@@ -65,7 +65,7 @@ const PQSay = (() => {
   /* what each chain of a comparison has done, grouped, furthest behind first: "比特币和以太坊还在提案，Solana 还在研究" */
   const DID = (u, s, k) => ({ default: z("默认就用", k > 1 ? "use them by default" : "uses them by default"), switch: z("已经能用了", "can use them today"), nowallet: z("能用，但官方钱包不支持", k > 1 ? "have them, but not in the official wallet" : "has them, but not in the official wallet"),
     notool: z("能用，但没查到官方工具", k > 1 ? "have them, but we found no official tool" : "has them, but we found no official tool"), test: z("还在测试", k > 1 ? "are still testing" : "is still testing"), pre: z("主网还没上线", k > 1 ? "have not launched" : "has not launched") })[u]
-    || [z("还没有计划", k > 1 ? "have no public plan" : "has no public plan"), z("还在研究", k > 1 ? "are still studying them" : "is still studying them"), z("还在提案", k > 1 ? "are at the proposal step" : "is at the proposal step")][s];
+    || [z(k > 1 ? "都还没有计划" : "还没有计划", k > 1 ? "have no public plan" : "has no public plan"), z(k > 1 ? "都还在研究" : "还在研究", k > 1 ? "are still studying them" : "is still studying them"), z(k > 1 ? "都还在提案" : "还在提案", k > 1 ? "are at the proposal step" : "is at the proposal step")][s];
   function did(cs) {
     const g = []; for (const c of cs) { const k = CHAIN[c.u] && c.u !== "low" ? c.u : "s" + c.s, e = g.find((x) => x.k === k); e ? e.cs.push(c) : g.push({ k, cs: [c] }); }
     const p = g.map(({ cs: l }) => cj(`${join(l.map(nm))}${isZh() ? "" : " "}${DID(l[0].u, l[0].s, l.length)}`)), sep = p.some((x) => /[,，]/.test(x.replace(join(g[0].cs.map(nm)), ""))), s = isZh() ? p.join(sep ? "；" : "，") : sep ? p.join("; ") : p.length < 2 ? p[0] : `${p.slice(0, -1).join(", ")} and ${p[p.length - 1]}`;

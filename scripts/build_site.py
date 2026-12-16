@@ -476,7 +476,7 @@ BANNED_EN = re.compile(r'\b(safe|safely|safety|guarantee[sd]?|quantum[- ]proof|u
 BANNED_ZH = re.compile(r'安全(?!审计|认证|官)|防量子|买入|卖出|目标价|抄底|稳赚|官方提案库')
 # the one place the word may stand unquoted: the question a searcher types ("Is Bitcoin quantum safe?", 比特币量子安全吗？), which a
 # chain page's FAQ asks in the searcher's words and answers with facts (safe_answer); never an answer or a verdict
-QUOTED = re.compile(r'quantum safe\?|量子安全吗？|"[^"]*"|“[^”]*”|「[^」]*」|‘[^’]*’|美国国家安全局|国家安全系统|国家安全备忘录|英国国家网络安全中心|网络安全中心|美国网络安全与基础设施安全局')
+QUOTED = re.compile(r'quantum safe\?|量子安全吗？|不是安全评级|"[^"]*"|“[^”]*”|「[^」]*」|‘[^’]*’|美国国家安全局|国家安全系统|国家安全备忘录|英国国家网络安全中心|网络安全中心|美国网络安全与基础设施安全局')
 
 
 def banned_words(text):
@@ -1507,10 +1507,10 @@ def llms_answers(views, head, asof, base, lang):
         q, a = safe_answer(v, name(v), lang)
         lines.append(f'- {q}{"" if zh else " "}{flat(a, lang)} ' + (f'[{name(v)}]({o}chains/{v["id"]}/)，核对于 {v["reviewed"]}' if zh else f'[{name(v)}]({o}chains/{v["id"]}/), checked {v["reviewed"]}'))
     if zh:
-        lines.append(f'- 哪些区块链今天就能用抗量子签名，哪些还只有提案？{len(views)} 条链里，{use} 条主网上持币人今天就能用（{n[5]} 条默认使用，{n[4]} 条需要自己选用）；'
+        lines.append(f'- 哪些区块链今天就能用抗量子签名？{len(views)} 条链里，{use} 条主网上持币人今天就能用（{n[5]} 条默认使用，{n[4]} 条需要自己选用）；'
                      f'{n[3]} 条只在测试网上，{n[2]} 条只有提案，{n[1]} 条只有研究，{n[0]} 条暂无公开进展。按持币人今天能做什么分组，不是排行。[进度清单]({o}view/)')
     else:
-        lines.append(f'- Which blockchains can use post-quantum signatures today, and which only have a proposal? Of {len(views)} chains, {use} let holders use them on mainnet today '
+        lines.append(f'- Which blockchains can use post-quantum signatures today? Of {len(views)} chains, {use} let holders use them on mainnet today '
                      f'({n[5]} by default, {n[4]} as an opt-in); {n[3]} are on a public testnet only, {n[2]} have a proposal, {n[1]} are at research and {n[0]} have nothing public. '
                      f'Grouped by what a holder can do, not a ranking. [Status list]({o}view/)')
     a, b = two
@@ -2287,7 +2287,7 @@ def join_names(names, lang):
 def flat(parts, lang='en'):
     """An answer given as lines (a string each, or a list of strings: names shown as a row) as one text: the FAQPage's answer.
     The page shows each line as a block of its own, so every line stays short (the text density limits, scripts/density.py)."""
-    return ' '.join(x if isinstance(x, str) else ('' if lang == 'zh' else ' ').join(x) for x in parts)
+    return ('' if lang == 'zh' else ' ').join(x if isinstance(x, str) else ('' if lang == 'zh' else ' ').join(x) for x in parts)
 
 
 def home_answer(views, head, asof, lang):
@@ -2303,24 +2303,25 @@ def home_answer(views, head, asof, lang):
            for v in sorted((v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade'), key=lambda v: v['rank'])[:2]]
     label = lambda st: STAGE_NAMES[lang][st]
     n, k, top = len(views), len(names), head['top']
-    if len({x['stage'] for x in big}) == 1 and big[0]['stage'] <= 2:
-        st = big[0]['stage']
-        who = nm(big[0]) + ('和' if zh else ' and ') + nm(big[1]) if len(big) == 2 else join_names([nm(x) for x in big], lang)
-        tail = f'{who}都处于阶段 {st}（{label(st)}），主网上还没有抗量子签名。' if zh else f'{who} are at stage {st} ({label(st)}), with nothing post-quantum live.'
-    else:
-        tail = ('；'.join(f'{nm(x)}处于阶段 {x["stage"]}（{label(x["stage"])}）' for x in big) + '。' if zh else
-                '; '.join(f'{nm(x)} is at stage {x["stage"]} ({label(x["stage"])})' for x in big) + '.')
+    # one sentence for Bitcoin and Ethereum when they are at the same early step (nothing live), a sentence each otherwise
+    same = len(big) == 2 and big[0]['stage'] == big[1]['stage'] and big[0]['stage'] <= 2
+    st = big[0]['stage']
     if zh:
-        lines = [f'{n} 条链里有 {head["use"]} 条主网上能用抗量子签名（{asof} 的数据）。', f'{head["default"]} 条默认使用，{head["optin"]} 条需要自己选用。']
-        lines += [f'仍用传统签名的主流链共 {top} 条，其中 {k} 条主网上提供：', [f'{x}{"。" if i == k - 1 else "、"}' for i, x in enumerate(names)]] if names else \
-                 [f'仍用传统签名的主流链共 {top} 条，主网上还没有一条提供。']
-        return '哪些区块链抗量子？', lines + [tail]
+        tail = ([f'{nm(big[0])}和{nm(big[1])}都在阶段 {st}（{label(st)}），主网还没有抗量子签名。'] if same else
+                ['；'.join(f'{nm(x)}在阶段 {x["stage"]}（{label(x["stage"])}）' for x in big) + '。'])
+        lines = [f'截至 {asof}，收录的 {n} 条链里，',
+                 f'有 {head["use"]} 条的主网能用抗量子签名：{head["default"]} 条默认使用，{head["optin"]} 条要自己选用。']
+        lines += [f'还在用传统签名的 {top} 条主流链里，有 {k} 条在主网提供：', [f'{x}{"。" if i == k - 1 else "、"}' for i, x in enumerate(names)]] if names else \
+                 [f'还在用传统签名的 {top} 条主流链里，主网上还没有一条提供。']
+        return '哪些区块链抗量子？', lines + tail
+    tail = ([f'{nm(big[0])} and {nm(big[1])} are both at stage {st} ({label(st)}):', 'nothing post-quantum is live on either mainnet.'] if same else
+            ['; '.join(f'{nm(x)} is at stage {x["stage"]} ({label(x["stage"])})' for x in big) + '.'])
     lines = [f'As of {say_date(asof, lang)}, {head["use"]} of {n} chains let holders use post-quantum signatures on mainnet.',
              f'{head["default"]} do so by default and {head["optin"]} as an opt-in.']
     row = [f'{x},' for x in names[:-2]] + ([f'{names[-2]} and'] if k >= 2 else []) + ([f'{names[-1]}.'] if k else [])
     lines += [f'Among the {top} major chains still on classical signatures, {k} offer them on mainnet:', row] if names else \
              [f'None of the {top} major chains still on classical signatures offers them on mainnet.']
-    return 'Which blockchains are quantum-resistant?', lines + [tail]
+    return 'Which blockchains are quantum-resistant?', lines + tail
 
 
 LINE_MAX = {'en': 90, 'zh': 40}  # the longest visible explanation line (scripts/density.py), so every line of an answer fits it
@@ -2328,24 +2329,37 @@ LINE_MAX = {'en': 90, 'zh': 40}  # the longest visible explanation line (scripts
 
 def safe_answer(v, nm, lang):
     """The question a searcher types for a chain ("Is Bitcoin quantum safe?", 比特币量子安全吗？) and an answer made of facts
-    only, from the chain's own data: what its mainnet has, by stage, and that this is a record, not a rating (the figure for coins
-    with exposed public keys is on the page in its own row, so it is not written a second time here). Two short lines
-    (the page shows each in a block of its own, and no line is longer than LINE_MAX; a long name drops the stage's name). Never
-    says the chain is or is not safe. A name of 19 or more characters would make the question and the page's own heading share
-    a run of 30 characters (scripts/density.py), so its question is worded the other way round."""
+    only, from the chain's own data: whether a post-quantum signature is live on its mainnet, where the work stands (stage and
+    name) or, at stage 0, that no public plan has been found, and that this page is a record, not a rating. One short line per
+    sentence (the page shows each in a block of its own; none is longer than LINE_MAX, so a long name splits a Chinese
+    sentence at its comma and drops the opt-in clause of an English one). The exposed-coins figure is in its own row on the
+    page, not written a second time here. Never says the chain is or is not safe. A name of 19 or more characters would make
+    the question and the page's own heading share a run of 30 characters (scripts/density.py), so its question is worded the
+    other way round."""
     zh, s = lang == 'zh', v['stage']
     label, sp = STAGE_NAMES[lang][s], ' ' if nm[-1].isascii() else ''
     if zh:
-        a = (f'{nm}{sp}的主网默认就用抗量子签名（阶段 5）' if s >= 5 else f'{nm}{sp}主网上持币人可自行选用抗量子签名（阶段 4）' if s == 4 else
-             f'{nm}{sp}的抗量子签名目前只在公共测试网上（阶段 3）' if s == 3 else f'{nm}{sp}的主网还没有抗量子签名（阶段 {s}：{label}）')
-        a = next((x for x in (a + '。', re.sub(r'：[^）]*）', '）', a).replace('的主网', '主网', 1) + '。', a[:a.index('（')].replace('的主网', '主网', 1) + '。') if len(x) <= LINE_MAX['zh']), a + '。')
-        return f'{nm}{sp}量子安全吗？', [a, '这里记录已经上线的内容，不是评级。']
-    full = (f'On the mainnet of {nm}, post-quantum signatures are the default (stage 5).' if s >= 5 else
-            f'{nm} offers post-quantum signatures as an opt-in on mainnet (stage 4).' if s == 4 else
-            f'{nm} has post-quantum signatures on a public testnet only (stage 3).' if s == 3 else
-            f'The mainnet of {nm} has no post-quantum signature (stage {s}: {label}).')
-    a = next((x for x in (full, re.sub(r': [^)]*\)', ')', full), re.sub(r' \(stage \d[^)]*\)', '', full)) if len(x) <= LINE_MAX['en']), full)
-    return (f'Is {nm} quantum safe?' if len(nm) < 19 else f'{nm}: is it quantum safe?'), [a, 'This is a record of what is live, not a security rating.']
+        n = f'{nm}{sp}'
+        stage = f'阶段 {s}（{label}）'
+        first = (f'{n}主网还没有抗量子签名，目前没有查到公开计划。' if s == 0 else f'{n}主网还没有抗量子签名，目前处于{stage}。' if s < 3 else
+                 f'{n}的抗量子签名目前只在公共测试网上，主网还没有，处于{stage}。' if s == 3 else
+                 f'{n}主网上持币人可以自己选用抗量子签名，处于{stage}。' if s == 4 else f'{n}主网默认使用抗量子签名，处于{stage}。')
+        lines = []
+        for x in [first]:
+            while len(x) > LINE_MAX['zh'] and '，' in x[:-1]:  # a long name: split at the last comma that leaves a first line that fits
+                i = max((i for i, ch in enumerate(x) if ch == '，' and i < LINE_MAX['zh']), default=x.index('，'))
+                lines.append(x[:i] + '。'); x = x[i + 1:]
+            lines.append(x)
+        return f'{n}量子安全吗？', lines + ['这里只记录已经上线的内容，不是安全评级。']
+    ps = nm + ("'" if nm.endswith('s') else "'s")
+    first = (f'No post-quantum signature is live on {ps} mainnet yet.' if s < 3 else
+             f'Post-quantum signatures are live on {ps} public testnet, not yet on mainnet.' if s == 3 else
+             f'Holders can use post-quantum signatures on {ps} mainnet, as an opt-in.' if s == 4 else
+             f'Post-quantum signatures are the default on {ps} mainnet.')
+    if len(first) > LINE_MAX['en']:
+        first = first.replace(', as an opt-in', '').replace(' public testnet,', ' testnet,')
+    second = ('No public plan has been found.' if s == 0 else f'The work is at stage {s} ({label}).' if s < 5 and s != 4 else f'That is stage {s} ({label}).')
+    return (f'Is {nm} quantum safe?' if len(nm) < 19 else f'{nm}: is it quantum safe?'), [first, second, "This page records what is live; it isn't a security rating."]
 
 
 def home_faq_ld(q, a, asof, url, lang):
