@@ -51,7 +51,7 @@ const choose = async (page, sel) => {
 const PAGES = [
   { name: 'home table', path: '', pick: async (page, phone) => {
     // the filter buttons are pressed through the page's own handler (on a phone they sit in a sheet), the rest as a reader would
-    const f = async (k) => { await page.locator(`.fbtn[data-k="${k}"]:not([aria-pressed="true"]):not([aria-disabled="true"]):not([data-v=""])`).first().dispatchEvent('click'); await page.waitForTimeout(120); return true; };
+    const f = async (k) => { const b = page.locator(`.fbtn[data-k="${k}"]:not([aria-pressed="true"]):not([aria-disabled="true"]):not([data-v=""])`); if (!(await b.count())) return false; /* the choices before it may leave none of this group */ await b.first().dispatchEvent('click'); await page.waitForTimeout(120); return true; };
     const out = [];
     out.push(await f('cat'), await f('stage'), await f('cons'));
     await page.locator('#q').fill('co'); await page.waitForTimeout(200); out.push(true);
