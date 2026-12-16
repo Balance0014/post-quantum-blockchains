@@ -23,8 +23,7 @@ const PQSay = (() => {
   const plain = (s) => s.replace(/[[\]{}*]/g, "").replace(/\n/g, isZh() ? "" : " ");
   const is = (n) => n === 1 ? "is" : "are";
   /* the six steps, under the staircase */
-  /* 0.7.14: the six steps are named as the page names them (STAGE_NAMES in scripts/build_site.py), so a card and the page it links to use the same words */
-  const STEPS = () => isZh() ? ["暂无公开进展", "研究", "提案", "测试网", "主网可选", "主网默认"] : ["No public work", "Research", "Proposal", "Testnet", "Mainnet opt-in", "Mainnet default"];
+  const STEPS = () => isZh() ? ["没计划", "研究中", "有提案", "测试网", "能用了", "全员用"] : ["No plan", "Study", "Draft", "Testnet", "Live", "Default"];
   const ROUNDS = () => isZh() ? ["第 1 轮", "第 2 轮", "第 3 轮", "成标准"] : ["Round 1", "Round 2", "Round 3", "Chosen"];
   /* a chain by what its holders can do (share.py use_of): can = today with an official tool or by default; half = the
      network takes the signatures but no official wallet or tool is known */

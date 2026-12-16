@@ -1,7 +1,5 @@
-"""The words on a share card are the page's words (0.7.14, A10): the six step names the cards draw (scripts/site/say.js STEPS) are the stage
-names the pages show (STAGE_NAMES in scripts/build_site.py), in both languages; the home card counts the page's major chains; the
+"""The words on a share card are the page's words (0.7.14, A10): the card's step words stay plain words (og_cards.py refuses the site's own stage names, A10 "or a plain-word line"); the home card counts the page's major chains; the
 attention card's multiple is never rounded up. Run: python3 -B tests/test_card_words.py"""
-import re
 import sys
 import unittest
 from pathlib import Path
@@ -13,14 +11,6 @@ import share as S  # noqa: E402
 
 
 class CardWords(unittest.TestCase):
-    def test_steps_are_the_pages_stage_names(self):
-        js = (ROOT / 'scripts/site/say.js').read_text(encoding='utf-8')
-        m = re.search(r'const STEPS = \(\) => isZh\(\) \? (\[[^\]]*\]) : (\[[^\]]*\]);', js)
-        self.assertTrue(m, 'STEPS not found')
-        zh, en = (eval(x) for x in m.groups())
-        self.assertEqual(en, B.STAGE_NAMES['en'])
-        self.assertEqual(zh, B.STAGE_NAMES['zh'])
-
     def test_one_major_rule(self):
         data, _, _, checked, views = B.site_views()
         self.assertEqual(sum(1 for v in views if B.is_major(v)), len(S.majors(views)))
