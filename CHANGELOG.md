@@ -6,8 +6,8 @@ Each release opens with a short summary; the details follow.
 
 **In short**
 - No stage changes. Nine chains were rechecked against first-hand sources after X posts claimed news their entries lacked: Cardano, Bittensor, Monero, Tezos, Ethereum, Ethereum Classic, BNB Chain, Canton and QoreChain.
-- Added: Cardano's open CIP pull requests #1346 and #1371; Bittensor's merged same-address migration code (PR #3397), which its docs say stays off until Sudo enables it; Monero's issue #170 and the 9 Dec 2026 straw poll (384-bit classical curves, no decision); Tezos' stateful-accounts post and the full title of draft !228; Ethereum's EIP-8558 (merged as Draft on 15 Dec 2026) and the hegota-devnet-0 configuration; Ethereum Classic's Classix pathway and the three Draft ECIPs in pull request #592; BNB Chain's wallet demo, testnet target and open pull requests #743 and #3927; Canton's Silence Laboratories demonstration.
-- Claims we could not confirm from a first-hand source are listed as unverified: Input Output's roadmap items, Bittensor's 10 and 17 Dec 2026 claims, and QoreChain's quantum vault test.
+- Added: Cardano's open CIP pull requests #1346 and #1371; Bittensor's same-address key binding (PR #3397), read from mainnet: the call is in runtime v507 and no account had used it at block 9,735,000; Monero's issue #170 and the 9 Dec 2026 straw poll (384-bit classical curves, no decision); Tezos' stateful-accounts post and the full title of draft !228; Ethereum's EIP-8558 (merged as Draft on 15 Dec 2026) and the hegota-devnet-0 configuration; Ethereum Classic's Classix pathway and the three Draft ECIPs in pull request #592; BNB Chain's wallet demo, testnet target and open pull requests #743 and #3927; Canton's Silence Laboratories demonstration.
+- Claims we could not confirm from a first-hand source are listed as unverified: Input Output's roadmap items, Bittensor's 17 Dec 2026 block-key switch, and QoreChain's quantum vault test.
 - The record of the changes is data/changes/2026-12-16-d.json.
 
 ## 0.7.11 — December 16, 2026

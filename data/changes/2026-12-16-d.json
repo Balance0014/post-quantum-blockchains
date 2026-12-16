@@ -30,19 +30,19 @@
   {
    "chain": "bittensor",
    "short": {
-    "en": "stage stays 4, merged migration code that is off until Sudo enables it",
-    "zh": "阶段仍为 4，补上已合并但需 Sudo 开启的迁移代码"
+    "en": "stage stays 4, existing accounts can bind a post-quantum key on mainnet; none had yet",
+    "zh": "阶段仍为 4，主网现有账户可绑定抗量子密钥，还没有人用过"
    },
    "items": [
     {
      "field": "timeline",
-     "en": "Added the 9 Dec 2026 row: PR #3397 (same-address migration to ML-DSA-65) is merged and, per its docs, off until Sudo enables it.",
-     "zh": "补上 2026-12-09 一行：PR #3397（保持地址不变迁到 ML-DSA-65）已合并，据其文档在 Sudo 开启前处于关闭状态。"
+     "en": "Added the 9 Dec 2026 row: PR #3397 lets an existing account bind an ML-DSA-65 key and keep its address; the call is in mainnet’s runtime and no account had used it at block 9,735,000.",
+     "zh": "补上 2026-12-09 一行：PR #3397 让现有账户绑定 ML-DSA-65 密钥、地址不变；功能已在主网运行时里，到区块 9,735,000 还没有账户用过。"
     },
     {
      "field": "note",
-     "en": "The note no longer says only that existing accounts are not converted; the 10 Dec \"live\" and 17 Dec claims from X posts are listed as unverified.",
-     "zh": "说明不再只写现有账户不转换；X 帖里的 12 月 10 日「已上线」和 12 月 17 日说法列为未核实。"
+     "en": "The note no longer says only that existing accounts are not converted; the 17 Dec claim from an X post is listed as unverified.",
+     "zh": "说明不再只写现有账户不转换；X 帖里的 12 月 17 日说法列为未核实。"
     },
     {
      "field": "latest",

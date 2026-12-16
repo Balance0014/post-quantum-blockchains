@@ -1202,10 +1202,10 @@
      "name": "BNB Chain blog \"BNB Chain's Next Steps in Post-Quantum Security\": the team says it is targeting testnet availability in 4 to 8 weeks.",
      "zh": "BNB Chain 博客「BNB Chain's Next Steps in Post-Quantum Security」：团队称目标是 4 到 8 周内上线测试网。",
      "status": {
-      "en": "Plan; not met yet",
-      "zh": "计划；尚未兑现"
+      "en": "Plan; the target window ends on 28 Jan 2027",
+      "zh": "计划；目标期到 2027-01-28 为止"
      },
-     "source_url": "https://www.bnbchain.org/en/blog",
+     "source_url": "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
      "verified": true,
      "progress": false
     },
@@ -10778,8 +10778,8 @@
     "zh": "持币人可以用 btcli 创建 ML-DSA-65 或 Falcon 钱包，把 TAO 转进去；这个账户发出的交易由抗量子签名授权。"
    },
    "note": {
-    "en": "A same-address migration to ML-DSA-65 was merged on 2026-12-09 but, per its docs, is off until Sudo enables it; we have not confirmed it is on. Until then, existing Sr25519/Ed25519 accounts are not converted, and Falcon here is the original format, not FIPS 206.",
-    "zh": "2026-12-09 合并了保持地址不变、迁到 ML-DSA-65 的功能，但据其文档在 Sudo 开启前处于关闭状态，我们没有核实它是否已开启。在此之前，现有 Sr25519/Ed25519 账户不会自动转换；这里的 Falcon 是原始格式，不是 FIPS 206。"
+    "en": "Mainnet’s runtime (v507, read at block 9,735,000 on 2026-12-16) has a call that binds an ML-DSA-65 key to an existing account and keeps its address; no account had used it at that block. A second path, which proves ownership from the old seed, works only after Sudo freezes the old signatures. The project’s docs call the code an unaudited prototype. Falcon here is the original format, not FIPS 206.",
+    "zh": "主网运行时（v507，2026-12-16 在区块 9,735,000 读取）带有给现有账户绑定 ML-DSA-65 密钥、地址不变的功能；到该区块还没有账户用过。另一条用旧助记词证明归属的路，要等 Sudo 冻结旧签名后才能用。项目文档称这部分代码是未经审计的原型。这里的 Falcon 是原始格式，不是 FIPS 206。"
    },
    "four": {
     "today": {
@@ -10787,8 +10787,8 @@
      "zh": "持币人可以用 btcli 创建 ML-DSA-65 或 Falcon 钱包，把 TAO 转进去；这个账户发出的交易由抗量子签名授权。"
     },
     "watch": {
-     "en": "A same-address migration to ML-DSA-65 was merged on 2026-12-09 but, per its docs, is off until Sudo enables it; we have not confirmed it is on. Until then, existing Sr25519/Ed25519 accounts are not converted, and Falcon here is the original format, not FIPS 206.",
-     "zh": "2026-12-09 合并了保持地址不变、迁到 ML-DSA-65 的功能，但据其文档在 Sudo 开启前处于关闭状态，我们没有核实它是否已开启。在此之前，现有 Sr25519/Ed25519 账户不会自动转换；这里的 Falcon 是原始格式，不是 FIPS 206。"
+     "en": "Mainnet’s runtime (v507, read at block 9,735,000 on 2026-12-16) has a call that binds an ML-DSA-65 key to an existing account and keeps its address; no account had used it at that block. A second path, which proves ownership from the old seed, works only after Sudo freezes the old signatures. The project’s docs call the code an unaudited prototype. Falcon here is the original format, not FIPS 206.",
+     "zh": "主网运行时（v507，2026-12-16 在区块 9,735,000 读取）带有给现有账户绑定 ML-DSA-65 密钥、地址不变的功能；到该区块还没有账户用过。另一条用旧助记词证明归属的路，要等 Sudo 冻结旧签名后才能用。项目文档称这部分代码是未经审计的原型。这里的 Falcon 是原始格式，不是 FIPS 206。"
     },
     "can": {
      "en": "Per the design docs, a holder can create a fixed or rotating ML-DSA-65 / Falcon-512 / Falcon-1024 wallet and send, stake and use subnets from it. Not verified here: a live mainnet transaction signed this way.",
@@ -10815,8 +10815,8 @@
    },
    "latest_step": {
     "date": "2026-12-09",
-    "text": "PR #3397, which lets an existing account bind an ML-DSA-65 key and keep its address, was merged; per its docs it stays off until Sudo enables it.",
-    "zh": "PR #3397 已合并：现有账户可绑定 ML-DSA-65 密钥并保持地址不变；据其文档，在 Sudo 开启前处于关闭状态。"
+    "text": "PR #3397 was merged: an existing account can bind an ML-DSA-65 key and keep its address. The call is in mainnet’s runtime; no account had used it by block 9,735,000 (16 Dec 2026).",
+    "zh": "PR #3397 已合并：现有账户可绑定 ML-DSA-65 密钥并保持地址不变。这个功能已在主网运行时里；到区块 9,735,000（2026-12-16）还没有账户用过。"
    },
    "milestones": [
     {
@@ -10876,11 +10876,11 @@
      "date": "2026-12-09",
      "type": "code",
      "grade": "primary",
-     "name": "PR #3397 \"Post-quantum key migration (ML-DSA-65, same-address binding, RISC Zero proof)\" merged into release-500; its docs say the migration is rejected until Sudo enables it and the proof pipeline needs an independent audit before production.",
-     "zh": "PR #3397「Post-quantum key migration (ML-DSA-65, same-address binding, RISC Zero proof)」合并进 release-500；其文档称在 Sudo 开启之前迁移会被拒绝，证明流程投入生产前还需独立审计。",
+     "name": "PR #3397 \"Post-quantum key migration (ML-DSA-65, same-address binding, RISC Zero proof)\" merged into release-500. Read from mainnet on 2026-12-16 (runtime v507, block 9,735,000): the binding call is in the runtime and no account has used it; migration by proof from the old seed works only after Sudo freezes the old signatures. The docs call the code an unaudited prototype.",
+     "zh": "PR #3397「Post-quantum key migration (ML-DSA-65, same-address binding, RISC Zero proof)」合并进 release-500。2026-12-16 从主网读取（运行时 v507，区块 9,735,000）：绑定功能已在运行时里，还没有账户用过；用旧助记词证明的迁移要等 Sudo 冻结旧签名后才能用。文档称代码是未经审计的原型。",
      "status": {
-      "en": "Merged; switched off until Sudo enables it",
-      "zh": "已合并；Sudo 开启前处于关闭状态"
+      "en": "Merged; binding call on mainnet, not used yet",
+      "zh": "已合并；绑定功能已在主网，还没人用"
      },
      "source_url": "https://github.com/RaoFoundation/subtensor/pull/3397",
      "verified": true,
@@ -10907,12 +10907,12 @@
     },
     {
      "claim": {
-      "en": "Existing wallets can switch to post-quantum keys on mainnet since 10 Dec 2026, and the keys that produce and finalize blocks switch on 17 Dec 2026 (Opentensor Foundation X posts).",
-      "zh": "Opentensor 基金会的 X 帖称：自 2026-12-10 起主网现有钱包可换成抗量子密钥，2026-12-17 起出块和确认区块的密钥也会切换。"
+      "en": "The keys that produce and finalize blocks switch to post-quantum ones on 17 Dec 2026 (Opentensor Foundation X post).",
+      "zh": "Opentensor 基金会的 X 帖称：2026-12-17 起出块和确认区块的密钥会切换成抗量子密钥。"
      },
      "reason": {
-      "en": "The merged code is described as off until Sudo enables it; we did not read the chain state, and no repository text gives the 17 Dec date.",
-      "zh": "已合并的代码据称要 Sudo 开启才生效；我们没有读链上状态，仓库文字里也没有 12 月 17 日这个日期。"
+      "en": "No repository text we read gives that date.",
+      "zh": "我们读到的仓库文字里没有这个日期。"
      },
      "url": "https://github.com/RaoFoundation/subtensor/pull/3397"
     }
@@ -10988,7 +10988,7 @@
     "Mainnet RPC state_getRuntimeVersion (spec 497) and state_getStorage AdminUtils.HashedAccountsEnabled (0x01)",
     "Releases list: v488 (2026-11-05) notes",
     "opentensor/btcli releases (latest listed v9.23.1, 2026-06-25, predates the feature; wallet CLI version that ships it not checked)",
-    "2026-12-16: RaoFoundation/subtensor releases v498 to v507 (2 to 15 Dec; v501 on 10 Dec) and pull requests #3389, #3391 and #3397 (merged); the consensus-key switch for 17 Dec is in no repository text we read, and the claim that migration was live on 10 Dec could not be checked on chain"
+    "2026-12-16: RaoFoundation/subtensor releases v498 to v507 and pull requests #3389, #3391 and #3397 (merged); mainnet read over the public RPC at block 9,735,000: runtime node-subtensor v507, calls bind_with_commitment and bind_with_ec_signature present, EcFrozen unset, no entries in PqKeys.PqKeyOf or PqKeys.PqCommitmentOf; the consensus-key switch for 17 Dec is in no repository text we read"
    ],
    "sources": [
     "https://github.com/RaoFoundation/subtensor/pull/3220",
