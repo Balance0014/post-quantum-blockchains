@@ -1872,6 +1872,8 @@ const ogOf = (u) => `${D.base}og/${lang}/${u.slice(D.site_url.length).split(/[?#
 const SHARE_LIVE = {};
 const shData = (o, say) => ({ u: o.url, t: say, fn: o.fn || `post-quantum-${o.url.slice(D.site_url.length).split(/[?#]/)[0].replace(/\/$/, "").replace(/\//g, "-") || "home"}${lang === "zh" ? "-zh" : ""}`, ms: o.ms || "page" });
 const shAttrs = (d) => Object.entries(d).map(([k, v]) => `data-${k}="${esc(v)}"`).join(" ");
+/* the platform links of a share panel. A prebuilt page leaves them out until the panel opens: a link without an address costs the page its SEO score (12-17) */
+const shareNets = (u, say) => SHARE_NETS.map(([k, n]) => `<a class="btn sm" data-net="${k}" href="${esc(shareURL(k, u, say))}" target="_blank" rel="noopener">${n}</a>`).join("");
 function shareMenu(o) {
   const pop = `sh-${o.id}`, say = o.say || pageSay();
   return `<div class="share"><button type="button" class="share-b" aria-expanded="false" aria-controls="${pop}" aria-haspopup="dialog">${ICON_SHARE}<span>${esc(o.label || L("share"))}</span></button><div class="share-pop" id="${pop}" role="dialog" aria-label="${esc(L("share"))}" tabindex="-1" ${shAttrs(shData(o, say))} hidden>${o.live ? "" : shareRows(o, say)}</div></div>`; /* live: made as it opens (SHARE_LIVE), so the page carries no copy of it */
@@ -1883,7 +1885,7 @@ function shareRows(o, say0) {
   const shot = o.img && hasShot(o.img) ? shotURL(o.img, "png") : "", src = o.job ? "" : o.card || shot || ogOf(o.url);
   const rows = [
     src || o.job ? `<figure class="sp-img"><img alt="${esc(L("sh_img_alt"))}" width="1200" height="630" ${src ? `data-src="${esc(src)}"` : ""}>${o.job ? `<span class="sp-wait" role="status">${esc(L("sh_wait"))}</span>` : ""}</figure>` : "",
-    `<div class="sp-r sp-net"><div class="sp-n">${SHARE_NETS.map(([k, n]) => `<a class="btn sm" data-net="${k}"${PRE ? "" : ` href="${esc(shareURL(k, o.url, say))}"`} target="_blank" rel="noopener">${n}</a>`).join("")}<button type="button" class="btn sm sp-sys" data-shs hidden>${esc(L("sh_more"))}</button></div></div>`,
+    `<div class="sp-r sp-net"><div class="sp-n">${PRE ? "" : shareNets(o.url, say)}<button type="button" class="btn sm sp-sys" data-shs hidden>${esc(L("sh_more"))}</button></div></div>`,
     `<p class="sp-xnote note-small">${esc(L("sh_xnote"))}</p>`,
     `<div class="sp-r sp-act"><button type="button" class="btn sm" data-cpl>${esc(L("sh_copy_l"))}</button>${src || o.job ? `<button type="button" class="btn sm" data-sv>${esc(L("sh_save"))}</button>` : ""}${o.make ? `<a class="btn sm" data-style href="${esc(makeURL(o.make))}">${ICON_IMG}<span>${esc(L("sh_style"))}</span></a>` : ""}</div>`,
     `<p class="sp-hold note-small" role="status" hidden>${esc(L("sh_hold"))}</p>`,
@@ -1969,7 +1971,7 @@ function shareOpen(b, viaLink) {
   /* the phone sheet's title row and its close button are added as it opens: no page carries a copy of them in each panel */
   if (!p.querySelector(".sp-top")) { const t = document.createElement("div"); setHTML(t, `<div class="sp-top"><b>${esc(L("share"))}</b><button type="button" class="btn icon sm sp-x" data-shx aria-label="${esc(L("sh_close"))}">×</button></div>`); p.prepend(t.firstElementChild); }
   /* the platform addresses of a prerendered page are made as the panel opens (they are three encodings of the text on every panel) */
-  p.querySelectorAll("a[data-net]:not([href])").forEach((a) => { a.href = shareURL(a.dataset.net, p.dataset.u, p.dataset.t); });
+  if (!p.querySelector("a[data-net]")) { const t = document.createElement("div"); setHTML(t, shareNets(p.dataset.u, p.dataset.t)); p.querySelector(".sp-n").prepend(...t.children); }
   p.hidden = false; b.setAttribute("aria-expanded", "true");
   if (navigator.share && matchMedia("(pointer: coarse)").matches) p.querySelectorAll(".sp-sys").forEach((x) => { x.hidden = false; });
   if (!viaLink) OVL.open("share", () => shareClose()); /* on a desktop as on a phone, Back closes the open menu first (验收标准 G1) */
