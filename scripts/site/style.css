@@ -2283,7 +2283,7 @@ a.dz-pl:hover,a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-colo
 .holder dd p{margin:0}.holder dd p+p{margin-top:2px}
 
 /* a filter with many options: a field with a search box and a list (pickInit in app.js); the list opens under the field, on a phone inside the sheet */
-.pk{position:relative;display:inline-flex;align-items:center;gap:4px;min-width:0;max-width:100%}
+.pk-w{position:relative;display:inline-flex;align-items:center;gap:4px;min-width:0;max-width:100%}
 .pk-b{font:inherit;font-size:var(--t-sm);display:inline-flex;align-items:center;justify-content:space-between;gap:var(--sp-2);min-width:min(220px,100%);max-width:100%;min-height:36px;padding:5px 12px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);border-radius:var(--r-full);cursor:pointer}
 .pk-b:hover{border-color:var(--ink-3);color:var(--ink)}
 .pk-b .chev{flex:none;transition:transform .15s}
@@ -2312,7 +2312,7 @@ html:not([data-app="ready"]) .fpick,html[data-app="ready"] .pk-nj{display:none}
 .pk-nj .n{margin-left:4px;color:var(--ink-3);font:500 11px/1.5 var(--f-mono)}
 @media (max-width:640px){
   .fpick{display:grid}
-  .pk{display:flex;flex-wrap:wrap;width:100%}
+  .pk-w{display:flex;flex-wrap:wrap;width:100%}
   .pk-b{flex:1 1 0;min-width:0;min-height:44px}
   .pk-x{width:44px;height:44px}
   .pk-p{position:static;flex:1 1 100%;width:100%;margin-top:6px;box-shadow:none;box-sizing:border-box}
