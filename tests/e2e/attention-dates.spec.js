@@ -32,19 +32,33 @@ const clashes = (s) => {
   const out = [];
   for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) {
     const a = texts[i].r, b = texts[j].r;
-    if (a.right > b.left && b.right > a.left && a.bottom > b.top && a.top < b.bottom) out.push(`"${texts[i].t}" (${texts[i].g}) × "${texts[j].t}" (${texts[j].g})`);
+    // the two lines of the label, and of the watermark, sit at a fixed distance; Firefox gives a text the full line height of
+    // its font, so their boxes cross a little with clear space between the letters. They count when they cross by a quarter of
+    // the smaller line, the rule of gaps.js; any other pair counts as soon as it touches
+    const slack = texts[i].g === texts[j].g && texts[i].g !== 'other' ? 0.25 * Math.min(a.height, b.height) : 0;
+    if (a.right > b.left && b.right > a.left && a.bottom > b.top + slack && a.top < b.bottom - slack) out.push(`"${texts[i].t}" (${texts[i].g}) × "${texts[j].t}" (${texts[j].g})`);
   }
   return out;
 };
+
+// the label names the last day the test set, not the one in the repository's data
+const says = (end) => new RegExp(`(^|\\D)0?${+end.slice(8)}(\\D|$)`);
+// the desktop page keeps the chart drawn at build time until a control is used: press the range that is on, so it is drawn from the rewritten data
+// (again if the press came before app.js was listening)
+const redraw = (page, end) => expect(async () => {
+  await page.locator('.att-ctl [data-range][aria-pressed="true"]').click();
+  await expect(page.locator('#att-chart .att-l7 text').last()).toHaveText(says(end), { timeout: 500 });
+}).toPass({ timeout: 15_000 });
 
 test.describe('Attention chart: no text over text, for any last day of the data', () => {
   for (const end of ENDS) for (const level of LEVELS) {
     test(`in the page: data through ${end}, last 7 days at ${Math.round(level * 100)}% of the busiest week`, async ({ page, u }) => {
       await page.addInitScript(rewrite, { end, level });
       await page.goto(u('attention/'));
+      await redraw(page, end);
       const svg = page.locator('#att-chart svg').first();
       await expect(svg.locator('.att-l7')).toHaveCount(1);
-      await expect(svg.locator('.att-l7')).toContainText(end.slice(0, 4));
+      await expect(svg.locator('.att-l7 text').last()).toContainText(end.slice(0, 4));
       expect(await svg.evaluate(clashes), 'text drawn over text in the chart').toEqual([]);
     });
   }
