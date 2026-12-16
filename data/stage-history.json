@@ -11,6 +11,20 @@
    "en": "First published rules: six stages from 0 to 5 and five rules (the highest stage primary sources support; stages 3 to 5 need a post-quantum way to authorize spending, so key hiding tops out at stage 2; third-party wallets and contracts never change a stage; a feature only the project's own documents describe is capped at stage 2; only a person changes a stage), with three evidence grades.",
    "zh": "首个公开版本：0 到 5 共六个阶段，五条规则（按原始出处能支持的最高阶段评；阶段 3 到 5 要有抗量子的花费授权方式，只隐藏公钥最多阶段 2；第三方钱包和合约不调整阶段；只有项目方自己文档描述的功能最多阶段 2；只有人能调整阶段），以及三级证据分级。",
    "rerated": []
+  },
+  {
+   "version": "1.1",
+   "date": "2026-12-16",
+   "en": "Rule 4 written out in full, and the stage 1 definition and the evidence grades brought in line with it.",
+   "zh": "规则 4 写完整，阶段 1 的定义和证据分级随之改得与它一致。",
+   "rerated": [
+    "filecoin",
+    "hyperliquid",
+    "kaia",
+    "litecoin",
+    "ozone-chain",
+    "ton"
+   ]
   }
  ],
  "first": {
@@ -234,6 +248,156 @@
     "en": "CIP-0206 (ML-DSA and SLH-DSA verification builtins) is merged into the CIPs repository as Proposed; its author is an outside team and no implementation is listed.",
     "zh": "CIP-0206（ML-DSA 和 SLH-DSA 验签内置函数）以 Proposed 状态并入提案库；作者是外部团队，尚未列出实现方。",
     "source_url": "https://github.com/cardano-foundation/CIPs/blob/09adeffd14c0d57c9fd6ce0944e9f24be421e634/CIP-0206/README.md"
+   }
+  ],
+  "zcash": [
+   {
+    "date": "2026-12-16",
+    "from": 2,
+    "to": 3,
+    "en": "Raised from 2 to 3: a testnet we read ourselves runs the NU8 branch, whose notes list post-quantum transparent payments (ZIPs 273 and 274, Draft). Mainnet is planned, not live.",
+    "zh": "由 2 升为 3：我们自己读取的测试网已运行 NU8 分支，其说明列有抗量子透明支付（ZIP 273、274，均为草案）。主网为计划，尚未上线。",
+    "source_url": "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0"
+   }
+  ],
+  "aptos": [
+   {
+    "date": "2026-12-16",
+    "from": 2,
+    "to": 3,
+    "en": "Raised from 2 to 3: feature 107 (SLH-DSA accounts) is on in the Aptos testnet feature list, read on 2026-12-16; it is off on mainnet.",
+    "zh": "由 2 升为 3：2026-12-16 读取 Aptos 测试网功能列表，功能 107（SLH-DSA 账户）已打开；主网仍关闭。",
+    "source_url": "https://api.testnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features"
+   }
+  ],
+  "akash": [
+   {
+    "date": "2026-12-16",
+    "from": 0,
+    "to": 2,
+    "en": "Raised from 0 to 2: AEP-97, a Draft post-quantum specification, was merged into the AEP repository on 2026-12-03.",
+    "zh": "由 0 升为 2：2026-12-03，抗量子规范草案 AEP-97 合并进 AEP 提案库。",
+    "source_url": "https://github.com/akash-network/AEP/blob/7318454abf688503b752a4bcf19a64fbf082ac42/spec/aep-97/README.md"
+   }
+  ],
+  "monad": [
+   {
+    "date": "2026-12-16",
+    "from": 1,
+    "to": 2,
+    "en": "Raised from 1 to 2: MIP-24 (SLH-DSA) and MIP-27 (ML-DSA) verification precompiles were merged into the MIP repository. They are for contracts, not for holders' transfers.",
+    "zh": "由 1 升为 2：MIP-24（SLH-DSA）和 MIP-27（ML-DSA）验证预编译已合并进 MIP 提案库。它们面向合约，不用于持币人的转账。",
+    "source_url": "https://github.com/monad-xyz/MIPs/blob/834838f53a14df0a2a83347621b66497ca5a4ee0/MIPs/MIP-24.md"
+   }
+  ],
+  "x-layer": [
+   {
+    "date": "2026-12-16",
+    "from": 0,
+    "to": 1,
+    "en": "Raised from 0 to 1: the okx/xlayer-sdk README lists SLH-DSA and ML-DSA precompile addresses for the X Layer testnet. No node release or proposal confirms them.",
+    "zh": "由 0 升为 1：okx/xlayer-sdk 自述文件列出了 X Layer 测试网上 SLH-DSA 和 ML-DSA 预编译的地址。节点版本或提案里尚无确认。",
+    "source_url": "https://github.com/okx/xlayer-sdk/blob/82c58dda7632e152fcd47093e54093a62cacabfe/README.md"
+   }
+  ],
+  "filecoin": [
+   {
+    "date": "2026-12-16",
+    "from": 0,
+    "to": 1,
+    "en": "Raised from 0 to 1 after an outside correction (#67): Filecoin published a post-quantum plan on its own blog on 2026-12-11, and its core developers opened FIPs discussions. No FIP is merged.",
+    "zh": "由 0 升为 1，源于外部纠错（#67）：Filecoin 于 2026-12-11 在自己的博客发布抗量子计划，核心开发者也已发起 FIPs 讨论帖。尚无 FIP 合并。",
+    "source_url": "https://filecoin.io/blog/filecoins-plan-for-quantum-safety"
+   }
+  ],
+  "avalanche": [
+   {
+    "date": "2026-12-16",
+    "from": 0,
+    "to": 1,
+    "en": "Raised from 0 to 1: Ava Labs published a working proof of concept for post-quantum signature verification on 2026-12-07 and says a roadmap will follow. No ACP or release yet.",
+    "zh": "由 0 升为 1：Ava Labs 于 2026-12-07 发布抗量子签名验证的可运行概念验证，并称随后会给出路线图。目前还没有 ACP 或版本。",
+    "source_url": "https://www.avalanche.com/about/blog/avalanche-publishes-working-proof-of-concept-post-quantum-signature-verification"
+   }
+  ],
+  "ton": [
+   {
+    "date": "2026-12-16",
+    "from": 0,
+    "to": 1,
+    "en": "Raised from 0 to 1: the TON Core development team announced a post-quantum plan on its own channel on 2026-12-05. No specification, TEP or release yet.",
+    "zh": "由 0 升为 1：TON Core 开发团队于 2026-12-05 在自己的频道公布抗量子计划。目前还没有规范、TEP 或版本。",
+    "source_url": "https://t.me/toncore/139"
+   }
+  ],
+  "kaia": [
+   {
+    "date": "2026-12-16",
+    "from": 0,
+    "to": 1,
+    "en": "Raised from 0 to 1: Kaia published a post-quantum page with a Q1 2027 mainnet target and a consensus transition target for the end of 2027. No specification or code yet.",
+    "zh": "由 0 升为 1：Kaia 发布抗量子页面，主网目标为 2027 年第一季度末，共识层过渡目标为 2027 年底。目前还没有规范或代码。",
+    "source_url": "https://kaia.io/post-quantum"
+   }
+  ],
+  "ethereum-classic": [
+   {
+    "date": "2026-12-16",
+    "from": 0,
+    "to": 1,
+    "en": "Raised from 0 to 1: ECIP editor Cody Burns, listed in ECIP-1000, co-authored the open post-quantum pull request #592. No ECIP is merged.",
+    "zh": "由 0 升为 1：ECIP-1000 列为编辑的 Cody Burns 是开放中的抗量子 PR #592 的作者之一。尚无 ECIP 合并。",
+    "source_url": "https://github.com/ethereumclassic/ECIPs/blob/1a34e3df9c30cc7b451eacec12b19712f0bd570e/_specs/ecip-1000.md"
+   }
+  ],
+  "thorchain": [
+   {
+    "date": "2026-12-16",
+    "from": 0,
+    "to": 1,
+    "en": "Raised from 0 to 1: seven open thornode merge requests from core developer son-of-odin add ML-DSA-65 accounts. None is merged.",
+    "zh": "由 0 升为 1：核心开发者 son-of-odin 在 thornode 上提交了七个开放的合并请求，加入 ML-DSA-65 账户。均未合并。",
+    "source_url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5443"
+   }
+  ],
+  "hyperliquid": [
+   {
+    "date": "2026-12-16",
+    "from": 0,
+    "to": 1,
+    "en": "Raised from 0 to 1: Hyperliquid said on its own announcements channel on 2026-12-04 that it is moving to post-quantum cryptography, with a technical proposal expected in Q1 2027. No proposal or code yet.",
+    "zh": "由 0 升为 1：Hyperliquid 于 2026-12-04 在自己的公告频道称正在转向抗量子密码学，技术提案预计 2027 年第一季度公布。目前还没有提案或代码。",
+    "source_url": "https://t.me/hyperliquid_announcements/606"
+   }
+  ],
+  "conflux": [
+   {
+    "date": "2026-12-16",
+    "from": 0,
+    "to": 1,
+    "en": "Raised from 0 to 1: a 2026-12-07 commit on the pq-signatures-poc branch of conflux-rust adds post-quantum transaction signatures as a prototype. No release, CIP or testnet.",
+    "zh": "由 0 升为 1：conflux-rust 的 pq-signatures-poc 分支上 2026-12-07 的一个提交以原型形式加入抗量子交易签名。没有版本、CIP 或测试网。",
+    "source_url": "https://github.com/Conflux-Chain/conflux-rust/commit/8d264dc6795fa26c43df087deb1524df1a21d153"
+   }
+  ],
+  "litecoin": [
+   {
+    "date": "2026-12-16",
+    "from": 1,
+    "to": 0,
+    "en": "Lowered from 1 to 0 under method 1.1: a maintainer saying the team is looking into it is not a roadmap, and there is no proposal or code.",
+    "zh": "按方法 1.1 由 1 降为 0：维护者说团队在研究，不算路线图，也没有提案或代码。",
+    "source_url": "https://github.com/litecoin-project/litecoin/issues/1104"
+   }
+  ],
+  "ozone-chain": [
+   {
+    "date": "2026-12-16",
+    "from": 1,
+    "to": 0,
+    "en": "Lowered from 1 to 0 under method 1.1: a claim on the project's own site, with no public code, algorithm or plan, is not research or a roadmap.",
+    "zh": "按方法 1.1 由 1 降为 0：项目自己网站上的说法，没有公开代码、算法或计划，不算研究或路线图。",
+    "source_url": "https://ozonechain.io/ozone-chain-post-quantum-cryptography/"
    }
   ]
  }

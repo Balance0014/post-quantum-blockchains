@@ -3267,12 +3267,12 @@
    "evidence": [
     {
      "field": "consensus",
-     "url": "https://github.com/Mercatura-Core/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/README.md#L12",
+     "url": "https://github.com/Mercatura-Official/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/README.md#L12",
      "quote": "MercaHash V2 from genesis"
     },
     {
      "field": "supply_cap",
-     "url": "https://github.com/Mercatura-Core/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/src/consensus/mercatura_controller.h#L24",
+     "url": "https://github.com/Mercatura-Official/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/src/consensus/mercatura_controller.h#L24",
      "quote": "MERCATURA_PERPETUAL_SUBSIDY_FLOOR{23'782}"
     }
    ],

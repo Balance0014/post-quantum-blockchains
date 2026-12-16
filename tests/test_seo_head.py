@@ -170,14 +170,15 @@ class BuiltSite(unittest.TestCase):
                 self.assertIsNotNone(head, f'the description starts with the stage and the check date: {d}')
                 rest = d[head.end():].strip()
                 self.assertTrue(rest, f'the description carries the holders answer too: {d}')
-                self.assertTrue(rest.endswith(('.', '。', '…', '）', ')')), d)
-                # what follows the stage is the page's own answer, word for word, cut only between words
-                answer = self.faq(page)['mainEntity'][1]['acceptedAnswer']['text']
-                kept = rest[:-1] if rest.endswith('…') else rest
-                self.assertIn(kept, answer, d)
-                at = answer.index(kept) + len(kept)
-                if rest.endswith('…'):
-                    self.assertRegex(answer[at:at + 1], r'[\s,;:，；：、—（(]', f'cut inside a word: {d}')
+                # what follows the stage is the page's own question and answer, word for word, in whole sentences (12-16: it
+                # was cut in the middle of one): it ends where a sentence of the answer ends and starts where one starts
+                qa = self.faq(page)['mainEntity'][1]
+                answer = f"{qa['name']}{'' if lang == 'zh' else ' '}{qa['acceptedAnswer']['text']}"
+                self.assertRegex(rest, r'[。？！]$' if lang == 'zh' else r'[.?!]$', f'ends in the middle of a sentence: {d}')
+                self.assertIn(rest, answer, d)
+                at = answer.index(rest)
+                self.assertRegex(answer[:at], r'(^|[。？！])$' if lang == 'zh' else r'(^|[.?!] )$', f'starts in the middle of a sentence: {d}')
+                self.assertRegex(answer[at + len(rest):], r'^' if lang == 'zh' else r'^($| )', d)
                 self.assertEqual(d, meta(page, 'og:description'))
 
     def test_home_description_says_what_the_site_is(self):

@@ -1,1 +1,1 @@
-{"chains": 107, "reviewed": "2026-12-16", "by_stage": [34, 23, 12, 2, 12, 24], "top_by_stage": [30, 23, 8, 2, 6, 0], "native": 24, "top_n": 200, "langs": ["en", "zh"], "width": 1200, "height": 630}
+{"top": ["bitcoin", "ethereum", "bnb-chain", "xrp-ledger", "solana", "tron", "hyperliquid", "zcash", "dogecoin", "monero", "whitechain", "cardano", "stellar", "bitcoin-cash", "litecoin", "near", "canton-network", "avalanche", "bitway", "sui"], "can": ["near", "sui"], "half": [], "langs": ["en", "zh"], "width": 1200, "height": 630}

@@ -2,12 +2,12 @@
  "about": "Three sentences per chain for the 'For holders' block on its page: today (where a holder stands on mainnet today), signal (the next public event to watch) and action (whether a holder needs to do anything now). Facts only, taken from the chain's own record in chains.json; no advice on assets, no prices, no forecasts. scripts/build_site.py stops if a chain is missing one.",
  "bitcoin": {
   "today": {
-   "en": "There is no post-quantum signature on mainnet, in Bitcoin Inquisition 29.4 or in any merged BIP.",
-   "zh": "主网、Bitcoin Inquisition 29.4 和已合并的 BIP 里都没有抗量子签名。"
+   "en": "No post-quantum signature exists. The only lever is exposure: unused P2PKH, P2SH, P2WPKH and P2WSH addresses keep the public key off-chain until it is first revealed, while P2PK outputs, reused addresses and Taproot (bc1p) outputs already expose it (BIP-360 exposure table).",
+   "zh": "没有抗量子签名。目前唯一的办法是不让公钥上链：从未转出过的老式地址（1、3、bc1q 开头）在第一次转出前公钥不会公开；P2PK 输出、重复使用的地址和 Taproot（bc1p 开头）地址，公钥已经在链上（见 BIP-360 的暴露情况表）。"
   },
   "signal": {
-   "en": "Watch for BIP drafts and code from the ten developers' upgrade design, and for a post-quantum signature proposal getting a BIP number.",
-   "zh": "关注十位开发者那套升级设计的 BIP 草案和代码，以及抗量子签名提案获得 BIP 编号。"
+   "en": "Watch for BIP 363 (pull request #2407) being merged, and for code for the SHRINCS output type.",
+   "zh": "关注 BIP 363（PR #2407）是否合并，以及 SHRINCS 输出类型的代码。"
   },
   "action": {
    "en": "There is no post-quantum signature to move to yet. The coins exposed first are those whose public key is already on chain: P2PK outputs, reused addresses and Taproot (bc1p) addresses. An address that has never spent keeps its public key hidden until it spends. This is not a forecast of when keys could be broken.",
@@ -100,16 +100,16 @@
  },
  "hyperliquid": {
   "today": {
-   "en": "Hyperliquid has no post-quantum option: accounts are EVM wallets and actions are signed with EIP-712.",
-   "zh": "Hyperliquid 没有抗量子选项：账户是以太坊式钱包，操作用 EIP-712 签名。"
+   "en": "User and validator signatures use secp256k1 ECDSA; the post-quantum move is a plan.",
+   "zh": "用户和验证者签名都用 secp256k1 ECDSA；抗量子过渡只是计划。"
   },
   "signal": {
-   "en": "Watch for any post-quantum research, roadmap or proposal in Hyperliquid's documentation or GitHub organization; none is public today.",
-   "zh": "关注 Hyperliquid 的文档或 GitHub 组织中是否出现抗量子研究、路线图或提案；目前都没有公开。"
+   "en": "Watch for the technical proposal the channel expects in Q1 2027, and for testnet code.",
+   "zh": "关注频道所称 2027 年第一季度的技术提案，以及测试网代码。"
   },
   "action": {
-   "en": "There is nothing to switch to on mainnet, so no post-quantum step to take now.",
-   "zh": "主网上没有可切换的选项，目前没有需要采取的抗量子步骤。"
+   "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+   "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
   }
  },
  "zcash": {
@@ -422,16 +422,16 @@
  },
  "ethereum-classic": {
   "today": {
-   "en": "Nothing post-quantum at the protocol level; the third-party, unaudited skinnyCAT contract can lock ETC to a leanSPHINCS key but does not change the stage.",
-   "zh": "协议层没有；第三方、未审计的 skinnyCAT 合约可把 ETC 锁到 leanSPHINCS 密钥下，但不改变阶段。"
+   "en": "Nothing post-quantum at the protocol level. A third-party, unaudited demo contract (skinnyCAT by Classix) lets holders lock ETC to a leanSPHINCS key on mainnet; it is not part of ETC and does not change the stage.",
+   "zh": "协议层没有。第三方、未审计的演示合约 skinnyCAT（Classix 团队）允许持币人在主网把 ETC 锁到 leanSPHINCS 密钥下；它不属于 ETC 协议，不改变阶段。"
   },
   "signal": {
-   "en": "Both ECIP proposals (#557 and #592) are still unmerged; watch whether either is merged.",
-   "zh": "两份 ECIP 提案（#557、#592）仍未合并，关注其中任一份是否合并。"
+   "en": "Watch for pull request #592 or #557 being merged as a Draft ECIP.",
+   "zh": "关注 PR #592 或 #557 是否以草案 ECIP 的状态合并。"
   },
   "action": {
-   "en": "There is no protocol-level post-quantum step to take now; even the draft precompile would leave ordinary accounts controlled by their existing keys.",
-   "zh": "协议层没有现成的抗量子步骤；即使预编译草案被采纳，普通账户仍由原有密钥控制。"
+   "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+   "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
   }
  },
  "dash": {
@@ -506,16 +506,16 @@
  },
  "avalanche": {
   "today": {
-   "en": "Nothing post-quantum at the protocol level; Avalanche has no post-quantum signature option on mainnet.",
-   "zh": "协议层没有；Avalanche 主网上没有抗量子签名选项。"
+   "en": "There is nothing post-quantum on the Avalanche networks; the precompile is a proof of concept in an open draft pull request.",
+   "zh": "Avalanche 网络上还没有抗量子功能；预编译只是未合并草稿 PR 中的概念验证。"
   },
   "signal": {
-   "en": "A post-quantum ACP appearing in avalanche-foundation/ACPs; once merged as a proposal, that would mean stage 2.",
-   "zh": "avalanche-foundation/ACPs 出现抗量子 ACP；作为提案合并即到阶段 2。"
+   "en": "Watch for the roadmap the blog announces and for a post-quantum ACP.",
+   "zh": "关注博客所称的路线图，以及抗量子 ACP 的出现。"
   },
   "action": {
-   "en": "There is no post-quantum step to take now, as no option exists on Avalanche today.",
-   "zh": "现在没有需要采取的抗量子步骤，因为 Avalanche 上目前没有这样的选项。"
+   "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+   "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
   }
  },
  "polkadot": {
@@ -576,16 +576,16 @@
  },
  "ton": {
   "today": {
-   "en": "TON wallets are smart contracts that check Ed25519 signatures, and the TVM has no post-quantum signature instruction.",
-   "zh": "TON 钱包是校验 Ed25519 签名的智能合约，TVM 也没有抗量子签名指令。"
+   "en": "TON wallets still check Ed25519 signatures; the post-quantum keys in the announcement are a plan, with details to be published.",
+   "zh": "TON 钱包仍校验 Ed25519 签名；公告中的抗量子密钥只是计划，细节待公布。"
   },
   "signal": {
-   "en": "Any TEP or TVM instruction proposal for a post-quantum signature check, or a TON Core statement on quantum migration.",
-   "zh": "出现抗量子验签相关的 TEP 或 TVM 指令提案，或 TON Core 就量子迁移表态。"
+   "en": "Watch for the algorithm details and message formats the team says it will publish, and for a TEP or TVM instruction proposal.",
+   "zh": "关注团队所称将公布的算法细节和消息格式，以及相关 TEP 或 TVM 指令提案。"
   },
   "action": {
-   "en": "There is no post-quantum step to take now; even a custom wallet contract cannot use ML-DSA or Falcon until the TVM can verify them.",
-   "zh": "现在没有需要采取的抗量子步骤；在 TVM 能验证 ML-DSA 或 Falcon 之前，自写钱包合约也无法改用。"
+   "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+   "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
   }
  },
  "sui": {
@@ -632,12 +632,12 @@
  },
  "canton-network": {
   "today": {
-   "en": "Nothing on the public network: parties holding CC sign with elliptic-curve keys (Ed25519 by default), and ML-DSA-65 exists only behind an experimental flag.",
-   "zh": "公共网络上暂无：持有 CC 的参与方用椭圆曲线密钥签名（默认 Ed25519），ML-DSA-65 只在实验开关后可用。"
+   "en": "Not confirmed on the public network. Parties holding CC sign with elliptic-curve keys (Ed25519 by default); external parties can sign with ML-DSA-65 from 3.7.7.",
+   "zh": "公共网络上尚未得到确认。持有 CC 的参与方用椭圆曲线密钥签名（默认 Ed25519）；从 3.7.7 起，外部参与方可用 ML-DSA-65 签名。"
   },
   "signal": {
-   "en": "ML-DSA-65 leaving experimental status in a Canton release, and a CIP or synchronizer change that lets parties on the Global Synchronizer use ML-DSA keys.",
-   "zh": "Canton 正式版取消 ML-DSA-65 的实验标记，以及出现允许全局同步器上参与方使用 ML-DSA 密钥的 CIP 或改动。"
+   "en": "Watch for the December 2026 activations the Foundation lists, and for a CIP covering post-quantum signatures.",
+   "zh": "关注基金会所列 2026 年 12 月的激活，以及涉及抗量子签名的 CIP。"
   },
   "action": {
    "en": "There is no post-quantum step for CC holders to take now; the experimental flag is for node operators testing in their own deployments.",
@@ -660,12 +660,12 @@
  },
  "cronos": {
   "today": {
-   "en": "No post-quantum signing is available on mainnet; accounts use secp256k1 (EVM) signatures only, and v1.9 is not released.",
-   "zh": "主网上目前无法使用抗量子签名；账户只用 secp256k1（EVM）签名，v1.9 尚未发布。"
+   "en": "Nothing post-quantum at the protocol level. Accounts use secp256k1 (EVM) signatures only, and the merged code is not in a release.",
+   "zh": "协议层没有。账户只用 secp256k1（EVM）签名，已合并的代码也还没有进入任何版本。"
   },
   "signal": {
-   "en": "Watch for pull request #2263 to merge and v1.9 to release, then a governance vote adding ML-DSA-65 to the allowed validator key types.",
-   "zh": "关注 PR #2263 合并、v1.9 发布，以及把 ML-DSA-65 加入验证者密钥类型的治理投票。"
+   "en": "Watch for a Cronos release that contains the merged code, and the governance vote that would allow ML-DSA-65 validator keys.",
+   "zh": "关注包含已合并代码的 Cronos 版本，以及允许 ML-DSA-65 验证者密钥的治理投票。"
   },
   "action": {
    "en": "There is no post-quantum step to take now; v1.9 targets validator consensus keys, not user accounts.",
@@ -702,12 +702,12 @@
  },
  "polygon": {
   "today": {
-   "en": "No post-quantum signing is available on mainnet; Polygon PoS accounts use secp256k1 (EVM) signatures only.",
-   "zh": "主网上目前无法使用抗量子签名；Polygon PoS 账户只用 secp256k1（EVM）签名。"
+   "en": "Polygon PoS accounts use secp256k1 (EVM) signatures only.",
+   "zh": "Polygon PoS 账户只用 secp256k1（EVM）签名。"
   },
   "signal": {
-   "en": "Watch for bor PR #2516 to merge and be scheduled into a hard fork, or a PIP on post-quantum accounts.",
-   "zh": "关注 bor PR #2516 合并并排进硬分叉，或出现关于抗量子账户的 PIP。"
+   "en": "Watch for the Amoy testnet step the blog describes, and for PR #2516 being merged.",
+   "zh": "关注博客所说的 Amoy 测试网这一步，以及 PR #2516 是否合并。"
   },
   "action": {
    "en": "There is no post-quantum step to take now; the open PR only adds verification precompiles for contracts and does not change normal accounts.",
@@ -800,16 +800,16 @@
  },
  "x-layer": {
   "today": {
-   "en": "No post-quantum signing is available on mainnet; holders use the classical signatures of the chain's EVM-style accounts.",
-   "zh": "主网上目前无法使用抗量子签名；持币人用的是该链 EVM 式账户的传统签名。"
+   "en": "The precompiles are for contracts to verify signatures; holders cannot sign transfers with them, and mainnet has none.",
+   "zh": "这些预编译供合约验证签名，持币人不能用它们给转账签名，主网上也没有。"
   },
   "signal": {
-   "en": "Watch for an official research note, roadmap item or proposal from the core team.",
-   "zh": "关注核心团队发布的官方研究说明、路线图条目或提案。"
+   "en": "Watch for a node release or proposal that confirms the precompiles, and for a way for holders to sign transfers with them.",
+   "zh": "关注节点版本或提案是否确认这些预编译，以及是否出现让持币人用它们给转账签名的方式。"
   },
   "action": {
-   "en": "There is nothing to switch to yet, so there is no post-quantum step to take now.",
-   "zh": "目前没有可切换的抗量子方案，也没有可做的抗量子操作。"
+   "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+   "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
   }
  },
  "bitway": {
@@ -968,12 +968,12 @@
  },
  "filecoin": {
   "today": {
-   "en": "Nothing post-quantum at the protocol level: the documentation describes no post-quantum signature option.",
-   "zh": "协议层没有：官方文档没有提到任何抗量子签名选项。"
+   "en": "Accounts use classical signatures; the post-quantum address type is only proposed.",
+   "zh": "账户仍用传统签名；抗量子地址类型只是提议。"
   },
   "signal": {
-   "en": "Watch for a Filecoin proposal or release that mentions post-quantum signatures.",
-   "zh": "关注 Filecoin 提到抗量子签名的提案或新版本。"
+   "en": "Watch for the January 2027 roadmap and for a post-quantum FIP being merged.",
+   "zh": "关注 2027 年 1 月的路线图，以及抗量子 FIP 是否合并。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
@@ -1038,12 +1038,12 @@
  },
  "celestia": {
   "today": {
-   "en": "Nothing post-quantum at the protocol level: Celestia validators are Ed25519 only, and the ML-DSA-65 prototype touches counterparty verification, not holders' signatures.",
-   "zh": "协议层没有：Celestia 验证者只用 Ed25519，ML-DSA-65 原型只涉及对其他链签名的验证，不涉及持币人的签名。"
+   "en": "No. Accounts sign with ECDSA; the ADR proposes ML-DSA-65 and hybrid account types for a later app version.",
+   "zh": "不能。账户仍用 ECDSA 签名；该 ADR 提议在之后的应用版本中加入 ML-DSA-65 和混合账户类型。"
   },
   "signal": {
-   "en": "Watch for a Celestia improvement proposal (CIP) for post-quantum signatures; the ML-DSA-65 prototype pull request was closed unmerged.",
-   "zh": "关注 Celestia 改进提案（CIP）里的抗量子签名提案；ML-DSA-65 原型 PR 已关闭，未合并。"
+   "en": "Watch for a CIP on post-quantum signatures and for celestia-app implementing ADR-035.",
+   "zh": "关注抗量子签名的 CIP，以及 celestia-app 是否实现 ADR-035。"
   },
   "action": {
    "en": "There is no post-quantum step to take now; the prototype was validator-side work and would not change what holders sign with.",
@@ -1094,12 +1094,12 @@
  },
  "tezos": {
   "today": {
-   "en": "Not on mainnet: tz5 accounts (ML-DSA-44) can authorize transactions only on Quantumnet, an experimental testnet.",
-   "zh": "主网暂无：只有在实验测试网 Quantumnet 上，tz5 账户（ML-DSA-44）才能授权交易。"
+   "en": "On Quantumnet, tz5 accounts (ML-DSA-44) can authorize transactions. On mainnet the tz5_account_enable flag is off.",
+   "zh": "在 Quantumnet 上，tz5 账户（ML-DSA-44）可以授权交易；主网的 tz5_account_enable 开关是关闭的。"
   },
   "signal": {
-   "en": "Watch for a protocol proposal that turns tz5_account_enable on for mainnet, and its governance vote.",
-   "zh": "关注在主网打开 tz5_account_enable 的协议提案及其治理投票。"
+   "en": "Watch for the next protocol upgrade proposal, which Nomadic Labs says is being prepared, and for a governance vote on tz5.",
+   "zh": "关注 Nomadic Labs 所称正在准备的下一个协议升级提案，以及关于 tz5 的治理投票。"
   },
   "action": {
    "en": "There is no post-quantum step to take on mainnet now; developers can create tz5 accounts and send test transactions on Quantumnet.",
@@ -1150,12 +1150,12 @@
  },
  "monad": {
   "today": {
-   "en": "Nothing post-quantum at the protocol level: the documentation describes no post-quantum signature option.",
-   "zh": "协议层没有：官方文档没有提到任何抗量子签名选项。"
+   "en": "The proposed precompiles let a contract check an SLH-DSA or ML-DSA signature, but a holder cannot sign a transfer with them; transfers still use classical keys.",
+   "zh": "提案中的预编译只让合约验证 SLH-DSA 或 ML-DSA 签名，持币人不能用它们给转账签名；转账仍用传统密钥。"
   },
   "signal": {
-   "en": "Watch for post-quantum code in Monad's node repository or a proposal that covers holders' signatures; the Quantum Cadence paper covers validator consensus only.",
-   "zh": "关注 Monad 节点代码库里的抗量子代码，或涉及持币人签名的提案；Quantum Cadence 论文只涉及验证者共识。"
+   "en": "Watch for MIP-24 and MIP-27 moving past Review and Draft, and for a proposal that lets holders sign transfers with these schemes.",
+   "zh": "关注 MIP-24 和 MIP-27 是否通过审阅，以及是否出现让持币人用这些算法给转账签名的提案。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
@@ -1192,12 +1192,12 @@
  },
  "thorchain": {
   "today": {
-   "en": "Classical signatures only. Cross-chain vaults are signed with a threshold signature scheme (TSS) over classical elliptic curves.",
-   "zh": "只有传统签名；跨链金库用基于传统椭圆曲线的门限签名（TSS）。"
+   "en": "Accounts and vaults still use classical signatures; the ML-DSA-65 accounts exist only in open merge requests.",
+   "zh": "账户和金库仍用传统签名；ML-DSA-65 账户只存在于未合并的合并请求中。"
   },
   "signal": {
-   "en": "Watch for a THORChain proposal or release that mentions post-quantum signatures.",
-   "zh": "关注 THORChain 提到抗量子签名的提案或新版本。"
+   "en": "Watch for the post-quantum merge requests being merged, and for a specification of the migration.",
+   "zh": "关注抗量子合并请求是否合并，以及迁移方案是否有规范。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
@@ -1220,12 +1220,12 @@
  },
  "kaia": {
   "today": {
-   "en": "Classical ECDSA signatures on EVM-style accounts.",
-   "zh": "EVM 式账户，用传统的 ECDSA 签名。"
+   "en": "Accounts use classical ECDSA signatures; the page's targets are plans.",
+   "zh": "账户仍用传统的 ECDSA 签名；页面中的目标只是计划。"
   },
   "signal": {
-   "en": "Watch for a Kaia proposal or release that mentions post-quantum signatures.",
-   "zh": "关注 Kaia 提到抗量子签名的提案或新版本。"
+   "en": "Watch for the specification, GitHub repository and testnet the page lists as coming.",
+   "zh": "关注页面所列的规范、GitHub 仓库和测试网。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
@@ -1234,12 +1234,12 @@
  },
  "conflux": {
   "today": {
-   "en": "Classical ECDSA signatures on both Core Space and eSpace accounts.",
-   "zh": "核心空间和 eSpace 的账户都用传统的 ECDSA 签名。"
+   "en": "Transactions use secp256k1 signatures; the post-quantum signatures exist only on a proof-of-concept branch with no public testnet.",
+   "zh": "交易仍用 secp256k1 签名；抗量子签名只存在于概念验证分支上，没有公开测试网。"
   },
   "signal": {
-   "en": "Watch for a Conflux proposal or release that mentions post-quantum signatures.",
-   "zh": "关注树图链提到抗量子签名的提案或新版本。"
+   "en": "Watch for a CIP, a release containing the signatures, or a public testnet.",
+   "zh": "关注 CIP、含这些签名的版本，或公开测试网。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
@@ -1290,12 +1290,12 @@
  },
  "akash": {
   "today": {
-   "en": "Cosmos-style accounts with classical secp256k1 signatures.",
-   "zh": "Cosmos 式账户，用传统的 secp256k1 签名。"
+   "en": "Accounts still use classical secp256k1 signatures; ML-DSA-65 accounts are only a plan in AEP-97.",
+   "zh": "账户仍用传统的 secp256k1 签名；ML-DSA-65 账户目前只是 AEP-97 里的计划。"
   },
   "signal": {
-   "en": "Watch for an Akash Network proposal or release that mentions post-quantum signatures.",
-   "zh": "关注 Akash Network 提到抗量子签名的提案或新版本。"
+   "en": "Watch for AEP-97 leaving Draft, and for ML-DSA code in the node or SDK repositories.",
+   "zh": "关注 AEP-97 是否脱离草案，以及节点或 SDK 代码库中是否出现 ML-DSA 代码。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
