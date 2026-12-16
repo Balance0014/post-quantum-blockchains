@@ -126,7 +126,7 @@ kbd{font:500 11px/1 var(--f-mono);border:1px solid var(--line-2);border-bottom-w
 .fbtn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
 .fbtn[aria-pressed="true"] .n{color:var(--accent-ink);background:var(--surface)}
 /* 0.7.8 §五.6: a filter that is on shows it can be taken off by pressing it again ("Any" is the resting choice, no ×) */
-.fbtn[aria-pressed="true"]:not([data-v=""])::after{content:"×";margin-left:2px;font-weight:600;opacity:.8}
+.fbtn[aria-pressed="true"]:not([data-v=""]):not([data-xt=""]):not([data-xc=""]):not([data-xm=""]):not([data-ldg=""]):not([data-ofc=""])::after{content:"×";margin-left:2px;font-weight:600;opacity:.8}
 .fbtn[disabled],.fbtn[aria-disabled=true]{opacity:.45;cursor:help}@media (hover:hover){.fbtn[disabled]:hover,.fbtn[aria-disabled=true]:hover{border-color:var(--line-2);color:var(--ink-2)}}
 /* card */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-1)}
@@ -1949,7 +1949,6 @@ main:focus{outline:none}
 .answer .facts .chip.ss{white-space:normal;overflow:visible;text-overflow:clip;border-radius:var(--r-md);text-align:left} /* a status that is a phrase wraps instead of being cut */
 .rel{max-width:860px;display:grid;gap:var(--sp-2)}.rel h2{font-size:19px;margin:0}.rel ul{margin:0;padding-left:1.2em;display:grid;gap:6px}.rel p{margin:0}
 /* one stage change per line under its day (a day with three changes ran past one line on a phone) */
-.rel .rel-ch{margin:2px 0 0;padding-left:1.1em;gap:2px;list-style:disc}
 .cr-all{max-width:860px}.cr-all > summary{cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;list-style:none}.cr-all > summary::-webkit-details-marker{display:none}
 .cr-all > summary .chev{width:16px;height:16px;transition:transform var(--ease)}.cr-all[open] > summary .chev{transform:rotate(180deg)}
 /* 12-03 visual review, second part */
@@ -1973,13 +1972,16 @@ main:focus{outline:none}
 .att-quote .q-src{display:inline-block;margin-right:6px;padding:0 6px;border:1px solid var(--line-2);border-radius:var(--r-sm);font-size:11px;font-style:normal;color:var(--ink-3);vertical-align:1px}
 .xks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);max-width:860px}
 .xk{display:grid;gap:2px;padding:var(--sp-3) var(--sp-4)}.xk b{font:600 var(--t-2xl)/1.1 var(--f-mono);color:var(--ink)}.xk .l{font-size:var(--t-sm);color:var(--ink-2)}.xk small{font-size:var(--t-xs);color:var(--ink-3)}
+.xsh-row{max-width:860px;margin-top:var(--sp-2)}.xsh-row .xsh{margin:0}
+/* 0.7.14 (A4): on a desktop the three filters share one row; on a phone they stay in the Filter sheet, which wraps */
+@media (min-width:641px){.xbar .fs-b .filters{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-5)}.xbar .fs-b .frow{flex:0 1 auto}.xbar .fs-b .frow .lab{min-width:0}}
 .xroles{display:flex;flex-wrap:wrap;align-items:center;gap:6px var(--sp-3);margin:0;font-size:var(--t-sm)}
 .xroles .lab{color:var(--ink-3)}.xroles ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px var(--sp-3)}
 .xroles li{display:inline-flex;align-items:center;gap:6px}.xroles .n{color:var(--ink-3)}
 .xsels{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3)}
 .xsels select{max-width:220px}
 .xmore{margin-top:var(--sp-3)}
-@media (max-width:640px){.xks{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.xk{padding:var(--sp-2) 10px}.xk b{font-size:var(--t-xl)}.xk small{display:none}.xsels{width:100%}.xsels .xmsel{flex:1 1 140px;min-width:0}.xsels select{max-width:none;width:100%}}
+@media (max-width:640px){.xks{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.xk{padding:var(--sp-2) 10px}.xk b{font-size:var(--t-xl)}.xk small{display:block}.xsels{width:100%}.xsels .xmsel{flex:1 1 140px;min-width:0}.xsels select{max-width:none;width:100%}}
 .xmsel .lab{white-space:nowrap}
 .card.rel{padding:var(--sp-4) var(--sp-5)}
 /* 12-03 third pass */
@@ -2302,17 +2304,27 @@ html:not([data-app="ready"]) .lp-more{display:none}
   .lp-strip h2 a,.sub-l a{position:relative} /* the home page keeps its height: a transparent hit area of 44px instead of a taller line */
   .lp-strip h2 a::after,.sub-l a::after{content:"";position:absolute;left:0;right:0;top:-15px;bottom:-15px}
   .mk-act .btn,.mk-out .row-btns .btn{min-height:44px}
-  .rel li>a,.rel-ch a,.cr-g h2 a,.go-line a{display:inline-flex;align-items:center;min-height:44px}
+  .rel li>a,.cr-g h2 a,.go-line a{display:inline-flex;align-items:center;min-height:44px}
   .chip-x,.mk-seg button{min-height:44px}
   details.left>summary{display:flex;align-items:center;min-height:44px}
 }
 
 /* "Stage changes in the last 90 days": a day's chains side by side, wrapping; each still a 44px target on a phone */
-.rel .rel-ch{display:flex;flex-wrap:wrap;gap:0 var(--sp-4);list-style:none;padding-left:0;margin:2px 0 0}
+/* 0.7.14: stage changes of the last 90 days are plain rows like the table below: event day, chain, from stage to stage, the rating day quiet */
+.rel-rows h2{font-size:var(--t-md,16px)}
+.rel-rows .rel-days{list-style:none;padding:0;gap:0;border-top:1px solid var(--line)}
+.rel-rows .rel-days > li,.rel-rows .rel-ch{list-style:none;padding:0;margin:0;display:block}
+.rel-rows .rel-ch li{display:grid;grid-template-columns:5.5em minmax(7em,13em) minmax(0,26em) minmax(0,1fr);align-items:center;column-gap:var(--sp-4);min-height:36px;padding:3px 0;border-bottom:1px solid var(--line);font-size:var(--t-sm)}
+.rel-rows .rel-d{color:var(--ink-2);font-size:var(--t-xs)}
+.rel-rows .rel-c a{position:relative;font-weight:600}
+.rel-rows .rel-c a::after{content:"";position:absolute;left:-4px;right:-4px;top:-8px;bottom:-8px}
+.rel-rows .rel-s i{font-style:normal;color:var(--ink-3);margin:0 2px}
+.rel-rows .rel-r{color:var(--ink-3);font-size:var(--t-xs);white-space:nowrap}
+.rel-rows .rel-add{padding:6px 0;font-size:var(--t-sm)}
 html[data-app="ready"] .rel-days:not(.all) > .rel-d-x{display:none}
 html:not([data-app="ready"]) .rel-more{display:none}
 .rel-more{justify-self:start}
-@media (max-width:640px){ .rel .rel-ch li{display:flex;align-items:center;gap:var(--sp-2)} .rel-more,.lp-more{min-height:44px} }
+@media (max-width:640px){ .rel-rows .rel-ch li{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"d c r" "s s s";column-gap:var(--sp-3);row-gap:0;padding:5px 0} .rel-rows .rel-d{grid-area:d} .rel-rows .rel-c{grid-area:c} .rel-rows .rel-s{grid-area:s;color:var(--ink-2)} .rel-rows .rel-r{grid-area:r} .rel-more,.lp-more{min-height:44px} .rel-rows .rel-c a{display:inline-block;min-height:0;margin:0} }
 /* /x/ on a phone: its toolbar holds only the Filter button; the home page's two-column grid left an empty column and gap in front of it (the button sat 8px in from the heading) */
 @media (max-width:640px){ .xbar .toolbar{display:flex} }
 /* 0.7.14 (A1): on the home page the header's "Check a coin" waits until the search boxes have scrolled out of view */
