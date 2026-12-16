@@ -1363,6 +1363,16 @@ def x_history(views):
     return sorted(({**t, 'chain': v['id']} for v in views for t in v['x_talk']), key=lambda t: (t['date'], t['chain']), reverse=True)
 
 
+def one_per_chain(rows):
+    """The home page's "latest progress" strip shows the newest rows, one per chain, three at most (0.7.9: two same-day rows of one chain filled it)."""
+    out, seen = [], set()
+    for e in rows:
+        if e['id'] not in seen:
+            seen.add(e['id'])
+            out.append(e)
+    return out[:3]
+
+
 def home_view(v, lang):
     """The home page only needs what its table, blocks and charts show; everything else is on the chain's own page.
     Long texts carry only the page's language, to keep the page small."""
@@ -1387,10 +1397,12 @@ def home_view(v, lang):
     h['mig'] = {'value': v['mig']['value']} if v['mig'] else None
     h['audit'] = v['audit']['value'] if v['audit'] else None
     h['next'] = one_lang((v['four'] or {}).get('next'), lang) if v['stage'] == 3 else None
+    # the home table shows the newest row's day, text, grade and "not counted" flag; its link and type are on the chain's own page, and the
+    # "moved" list reads only the day of the newest counted row (0.7.9: these two rows were 39 KB of the home page)
     if h['prog'].get('latest'):
-        h['prog'] = dict(h['prog'], latest=one_lang(h['prog']['latest'], lang))
+        h['prog'] = dict(h['prog'], latest={'date': h['prog']['latest']['date']})
     if h['prog'].get('last'):
-        h['prog'] = dict(h['prog'], last=one_lang(h['prog']['last'], lang))
+        h['prog'] = dict(h['prog'], last=one_lang({k: x for k, x in h['prog']['last'].items() if k not in ('url', 'type')}, lang))
     h['since'] = {k: v['since'][k] for k in ('date', 'basis', 'grade')} if v['since'] else None
     h['net'] = {'status': n['status'], 'q': n.get('q'), 'run': n.get('run'), 'block': {'ok': bool(b.get('ok')), 't': b.get('t'), 'url': bool(b.get('url'))},
                 'code': {'repo': bool(code.get('repo')), 'c90': code.get('c90')} if code else None}
@@ -2305,7 +2317,8 @@ def main():
                   'extra': {'milestones': True, 'designers': bool(people), 'official': bool(tl), 'verify': bool(archs), 'attention': bool(att),
                             'pages': [{'slug': d['slug'], 'group': d['group'], 'foot': d.get('foot', ''), 'nav': page_text(d['nav'], lang)} for d in tpages]}, 'econ_vocab': econ_vocab,
                   'gloss': [{'t': x['term'][lang], 'd': x['def'][lang], 'm': x['match'][lang]} for x in gloss]}
-        home = dict(common, page='home', xs=xs, head=head, recent3=[e for e in recent if not e['np']][:3], att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views])
+        home = dict(common, page='home', xs=xs, head=head, recent3=[e for e in recent if not e['np']], att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views])
+        home['recent3'] = one_per_chain(home['recent3'])
         site_ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': t['brand'], 'url': ORIGIN + path_for(lang, ''),
                    'inLanguage': 'zh-Hans' if lang == 'zh' else 'en'}
         # dated by the data date the home page shows ("Data as of"), as its sitemap entry is

@@ -2089,7 +2089,7 @@
      "type": "proposal",
      "grade": "primary",
      "name": "ZIP 273 Post-Quantum Transparent Protocol",
-     "zh": "ZIP 273 抗量子透明协议",
+     "zh": "抗量子透明协议（ZIP 273）",
      "status": {
       "en": "Draft; merged by pull request #1518",
       "zh": "草案；通过 PR #1518 合并"
@@ -2102,7 +2102,7 @@
      "type": "proposal",
      "grade": "primary",
      "name": "ZIP 274 Bonsai hash-based signature scheme",
-     "zh": "ZIP 274 Bonsai 哈希签名方案",
+     "zh": "Bonsai 哈希签名方案（ZIP 274）",
      "status": {
       "en": "Draft; merged by pull request #1520",
       "zh": "草案；通过 PR #1520 合并"
@@ -6066,11 +6066,11 @@
    "layer": "L1",
    "coingecko_id": "litecoin",
    "mcap_rank": 23,
-   "stage": 1,
-   "stage_label": "Research",
+   "stage": 0,
+   "stage_label": "No public work",
    "stage_basis": {
-    "en": "A core maintainer said on 2026-09-09 the team is looking into it, and the MWEB specification (LIP-0003) mentions quantum computers only in passing.",
-    "zh": "一位核心维护者 2026-09-09 表示团队正在研究；MWEB 规范（LIP-0003）只是顺带提到量子计算机。"
+    "en": "A maintainer said on 2026-09-09 that the team is looking into it; there is no roadmap, proposal or code.",
+    "zh": "一位维护者 2026-09-09 表示团队正在研究；目前没有路线图、提案或代码。"
    },
    "algo": {
     "en": "None",
@@ -6148,7 +6148,8 @@
     "litecoin-project/litecoin issues and PRs searched for 'quantum': #1009 (user request, closed 2025-03-11), #1104 (open; maintainer reply 2026-09-09)",
     "litecoin-project/lips LIP-0004 read (MWEB stealth addresses and Schnorr input signatures)",
     "GitHub Discussions in org litecoin-project: 'quantum' — none",
-    "Web search for a Litecoin Foundation quantum statement — none found besides the X post above"
+    "Web search for a Litecoin Foundation quantum statement — none found besides the X post above",
+    "2026-12-16: issue #1104 read again (three comments; the newest, 2026-12-07, is an outside contributor's measurements); no commit to lips since 2026-02-27"
    ],
    "sources": [
     "https://github.com/litecoin-project/lips/blob/master/lip-0003.mediawiki",
@@ -6173,7 +6174,7 @@
    "code": {
     "repo": "litecoin-project/litecoin"
    },
-   "last_reviewed": "2026-12-09",
+   "last_reviewed": "2026-12-16",
    "extra_sources": [
     {
      "label": "Issue #1104 \"Quantum Security\": a core maintainer says the team is looking into it (9 Sep 2026)",
@@ -6193,12 +6194,25 @@
      },
      "source_url": "https://github.com/litecoin-project/lips",
      "nothing_found": true
+    },
+    {
+     "date": "2026-12-16",
+     "type": "research",
+     "grade": "primary",
+     "nothing_found": true,
+     "name": "litecoin-project/lips and issue #1104: still no roadmap, proposal or code; the issue's newest comment is an outside measurement",
+     "zh": "litecoin-project/lips 和议题 #1104：仍然没有路线图、提案或代码；议题最新一条评论是外部人士的测量数据",
+     "status": {
+      "en": "Still looking into it; nothing published",
+      "zh": "仍在研究；尚无公开内容"
+     },
+     "source_url": "https://github.com/litecoin-project/litecoin/issues/1104"
     }
    ],
    "basis_parts": [
     {
-     "en": "A core maintainer said on 2026-09-09 the team is looking into it,",
-     "zh": "一位核心维护者 2026-09-09 表示团队正在研究；",
+     "en": "A maintainer said on 2026-09-09 that the team is looking into it;",
+     "zh": "一位维护者 2026-09-09 表示团队正在研究；",
      "url": "https://github.com/litecoin-project/litecoin/issues/1104",
      "label": {
       "en": "Litecoin issue #1104",
@@ -6207,24 +6221,16 @@
      "supports": "Maintainer losh11 (MEMBER) replied on 2026-09-09: \"Yes. We're looking into it.\""
     },
     {
-     "en": "and the MWEB specification (LIP-0003) mentions quantum computers only in passing.",
-     "zh": "MWEB 规范（LIP-0003）只是顺带提到量子计算机。",
-     "url": "https://github.com/litecoin-project/lips/blob/73cb2a6cea05b3891e7986ca215e7ccf4a49cb41/lip-0003.mediawiki#L219-L227",
+     "en": "there is no roadmap, proposal or code.",
+     "zh": "目前没有路线图、提案或代码。",
+     "url": "https://github.com/litecoin-project/lips",
      "label": {
-      "en": "LIP-0003 text",
-      "zh": "LIP-0003 正文"
+      "en": "LIPs repository",
+      "zh": "LIP 提案库"
      },
-     "supports": "LIP-0003 lines 219–227: an ElGamal switch commitment for MimbleWimble in case of quantum computers."
+     "supports": "The LIPs repository holds no post-quantum proposal; LIP-0003 mentions quantum computers once."
     }
-   ],
-   "basis_cite": {
-    "url": "https://github.com/litecoin-project/litecoin/issues/1104",
-    "label": {
-     "en": "Litecoin issue #1104",
-     "zh": "莱特币议题 #1104"
-    },
-    "supports": "Maintainer losh11 (MEMBER) replied on 2026-09-09: \"Yes. We're looking into it.\""
-   }
+   ]
   },
   {
    "id": "ethereum-classic",
@@ -9393,25 +9399,25 @@
     "zh": "节点名单共识 · Global Synchronizer"
    },
    "holder_can_use_today": {
-    "en": "Not confirmed on the public network. Parties holding CC sign with elliptic-curve keys (Ed25519 by default); Canton 3.7.7 lets external parties sign with ML-DSA-65, and the Foundation says network activation is scheduled for December 2026.",
-    "zh": "公共网络上尚未得到确认。持有 CC 的参与方用椭圆曲线密钥签名（默认 Ed25519）；Canton 3.7.7 允许外部参与方用 ML-DSA-65 签名，基金会称各网络的激活安排在 2026 年 12 月。"
+    "en": "Not confirmed on the public network. Parties holding CC sign with elliptic-curve keys (Ed25519 by default); external parties can sign with ML-DSA-65 from 3.7.7.",
+    "zh": "公共网络上尚未得到确认。持有 CC 的参与方用椭圆曲线密钥签名（默认 Ed25519）；从 3.7.7 起，外部参与方可用 ML-DSA-65 签名。"
    },
    "note": {
-    "en": "ML-DSA-65 is not the default scheme. The Foundation lists DevNet on 14 December, TestNet on 15 December and MainNet on 19 December 2026; these are scheduled dates we have not confirmed, and they are shown, not rated.",
-    "zh": "ML-DSA-65 不是默认方案。基金会列出 DevNet 为 12 月 14 日、TestNet 为 12 月 15 日、MainNet 为 2026 年 12 月 19 日；这些是排定的日期，我们尚未核实，只展示、不评级。"
+    "en": "ML-DSA-65 is not the default scheme. The activation dates are the Foundation's schedule, not confirmed by us, and shown without a rating.",
+    "zh": "ML-DSA-65 不是默认方案。激活日期是基金会的排期，我们尚未核实，只展示、不评级。"
    },
    "four": {
     "today": {
-     "en": "Not confirmed on the public network. Parties holding CC sign with elliptic-curve keys (Ed25519 by default); Canton 3.7.7 lets external parties sign with ML-DSA-65, and the Foundation says network activation is scheduled for December 2026.",
-     "zh": "公共网络上尚未得到确认。持有 CC 的参与方用椭圆曲线密钥签名（默认 Ed25519）；Canton 3.7.7 允许外部参与方用 ML-DSA-65 签名，基金会称各网络的激活安排在 2026 年 12 月。"
+     "en": "Not confirmed on the public network. Parties holding CC sign with elliptic-curve keys (Ed25519 by default); external parties can sign with ML-DSA-65 from 3.7.7.",
+     "zh": "公共网络上尚未得到确认。持有 CC 的参与方用椭圆曲线密钥签名（默认 Ed25519）；从 3.7.7 起，外部参与方可用 ML-DSA-65 签名。"
     },
     "watch": {
-     "en": "ML-DSA-65 is not the default scheme. The Foundation lists DevNet on 14 December, TestNet on 15 December and MainNet on 19 December 2026; these are scheduled dates we have not confirmed, and they are shown, not rated.",
-     "zh": "ML-DSA-65 不是默认方案。基金会列出 DevNet 为 12 月 14 日、TestNet 为 12 月 15 日、MainNet 为 2026 年 12 月 19 日；这些是排定的日期，我们尚未核实，只展示、不评级。"
+     "en": "ML-DSA-65 is not the default scheme. The activation dates are the Foundation's schedule, not confirmed by us, and shown without a rating.",
+     "zh": "ML-DSA-65 不是默认方案。激活日期是基金会的排期，我们尚未核实，只展示、不评级。"
     },
     "can": {
-     "en": "Node operators can use ML-DSA-65 in Canton 3.7.7 deployments. CC holders have nothing to switch on until it is active on the public network.",
-     "zh": "节点运营方可在 Canton 3.7.7 部署中使用 ML-DSA-65。在公共网络激活之前，CC 持币人没有可以启用的功能。"
+     "en": "Node operators can use ML-DSA-65 in 3.7.7 deployments. CC holders have nothing to switch on until it is active on the public network.",
+     "zh": "节点运营方可在 3.7.7 部署中使用 ML-DSA-65。在公共网络激活之前，CC 持币人没有可以启用的功能。"
     },
     "next": {
      "en": "A CIP for post-quantum signatures, or ML-DSA-65 confirmed running on the public MainNet, would mean stage 2 or higher.",
@@ -9419,13 +9425,13 @@
     }
    },
    "stage_basis": {
-    "en": "Canton 3.7.7 (2026-12-08) says ML-DSA-65 is no longer experimental, and the Foundation schedules network activation for December 2026, which we have not confirmed; no CIP covers it.",
-    "zh": "Canton 3.7.7（2026-12-08）称 ML-DSA-65 不再是实验功能，基金会安排在 2026 年 12 月于各网络激活，我们尚未核实；也没有对应的 CIP。"
+    "en": "Canton 3.7.7 (2026-12-08) ships ML-DSA-65 as a supported feature; the Foundation schedules December 2026 activation, which we have not confirmed. No CIP covers it.",
+    "zh": "Canton 3.7.7（2026-12-08）起 ML-DSA-65 为受支持功能；基金会排期 12 月激活，我们尚未核实。没有对应的 CIP。"
    },
    "latest_step": {
     "date": "2026-12-08",
-    "text": "Canton 3.7.7 was released with ML-DSA-65 no longer marked experimental; the Foundation schedules DevNet, TestNet and MainNet activation for December 2026.",
-    "zh": "Canton 3.7.7 发布，ML-DSA-65 不再标为实验功能；基金会安排 DevNet、TestNet 和 MainNet 在 2026 年 12 月激活。"
+    "text": "Canton 3.7.7 was released, and the Foundation published its December activation schedule.",
+    "zh": "3.7.7 版本发布，基金会同时公布了 12 月的激活排期。"
    },
    "milestones": [
     {
@@ -9473,8 +9479,8 @@
      "date": "2026-12-08",
      "type": "code",
      "grade": "primary",
-     "name": "Canton 3.7.7: ML-DSA-65 no longer experimental",
-     "zh": "Canton 3.7.7：ML-DSA-65 不再是实验功能",
+     "name": "Canton 3.7.7 release notes",
+     "zh": "Canton 3.7.7 发布说明",
      "status": {
       "en": "Released; not the default scheme",
       "zh": "已发布；不是默认方案"
@@ -9486,8 +9492,8 @@
      "date": "2026-12-08",
      "type": "research",
      "grade": "official",
-     "name": "Canton Foundation: ML-DSA activation scheduled for December 2026 (DevNet 14, TestNet 15, MainNet 19 December)",
-     "zh": "Canton 基金会：ML-DSA 计划于 2026 年 12 月激活（DevNet 14 日、TestNet 15 日、MainNet 19 日）",
+     "name": "Canton Foundation: activation schedule for December (DevNet 14, TestNet 15, MainNet 19)",
+     "zh": "Canton 基金会：12 月激活排期（DevNet 14 日、TestNet 15 日、MainNet 19 日）",
      "status": {
       "en": "Scheduled; not confirmed by us",
       "zh": "已排期；我们尚未核实"
@@ -10594,13 +10600,13 @@
     }
    },
    "stage_basis": {
-    "en": "There is no post-quantum research, roadmap or proposal from Injective; upstream Cosmos SDK work does not count until Injective adopts it.",
-    "zh": "Injective 没有抗量子研究、路线图或提案；上游 Cosmos SDK 的相关工作在 Injective 采用之前不计入。"
+    "en": "Injective's X account said on 2026-12-04 that it is engineering a post-quantum transition; no roadmap document, proposal or code was found.",
+    "zh": "Injective 的 X 账号 2026-12-04 称正在研发抗量子过渡；未发现路线图文档、提案或代码。"
    },
    "latest_step": {
-    "date": "2026-11-27",
-    "text": "As of 2026-11-27, no public post-quantum work found.",
-    "zh": "截至 2026-11-27 未找到公开的抗量子工作。",
+    "date": "2026-12-16",
+    "text": "As of 2026-12-16, Injective's X account has said it is engineering a post-quantum transition; no roadmap document, proposal or code was found.",
+    "zh": "截至 2026-12-16，Injective 的 X 账号称正在研发抗量子过渡；未发现路线图文档、提案或代码。",
     "is_check_date": true
    },
    "milestones": [],
@@ -10630,6 +10636,22 @@
    ],
    "x_talk": [
     {
+     "date": "2026-12-04",
+     "who": "Injective",
+     "relation": {
+      "zh": "Injective 官方号",
+      "en": "Official Injective account"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "zh": "称团队正在研发向抗量子的过渡。",
+      "en": "Says the team is engineering a post-quantum transition."
+     },
+     "url": "https://x.com/injective/status/2128854796216226150",
+     "checked": "2026-12-16"
+    },
+    {
      "date": "2026-10-12",
      "who": "Injective",
      "relation": {
@@ -10650,7 +10672,8 @@
     "InjectiveLabs/injective-chain-releases 'quantum' / 'post-quantum' (0)",
     "InjectiveLabs org repo list (injective-core is not public; no proposal repo found)",
     "cosmos/cosmos-sdk 'post-quantum' (9 hits, upstream)",
-    "Web search: Injective post-quantum — no official statement found"
+    "Web search: Injective post-quantum — no official statement found",
+    "2026-12-16: InjectiveLabs/injective-chain-releases searched again for quantum (0 hits); the X post of 2026-12-04 was read through X's official API by our research tool, not by opening X"
    ],
    "sources": [
     "https://github.com/InjectiveLabs/injective-chain-releases"
@@ -10667,7 +10690,7 @@
    "code": {
     "repo": "InjectiveLabs/injective-chain-releases"
    },
-   "last_reviewed": "2026-11-27",
+   "last_reviewed": "2026-12-16",
    "checks": [
     {
      "date": "2026-11-27",
@@ -10681,10 +10704,23 @@
      },
      "source_url": "https://github.com/InjectiveLabs/injective-chain-releases",
      "nothing_found": true
+    },
+    {
+     "date": "2026-12-16",
+     "type": "research",
+     "grade": "primary",
+     "nothing_found": true,
+     "name": "InjectiveLabs/injective-chain-releases: no quantum-related issue, pull request or release note",
+     "zh": "InjectiveLabs/injective-chain-releases：没有与抗量子相关的议题、PR 或发布说明",
+     "status": {
+      "en": "No public work",
+      "zh": "暂无公开进展"
+     },
+     "source_url": "https://github.com/InjectiveLabs/injective-chain-releases"
     }
    ],
    "nothing_public": {
-    "checked": "2026-11-27",
+    "checked": "2026-12-16",
     "url": "https://github.com/InjectiveLabs/injective-chain-releases"
    }
   },
@@ -13677,7 +13713,7 @@
    "stage_label": "Research",
    "stage_basis": {
     "en": "Filecoin's own blog of 2026-12-11 sets out a post-quantum plan with a roadmap due in January 2027, and two FIPs discussions outline it; no FIP is merged.",
-    "zh": "Filecoin 自己的博客于 2026-12-11 发表抗量子计划，称路线图将在 2027 年 1 月公布，两个 FIP 讨论帖概述了方案；尚无 FIP 合并。"
+    "zh": "Filecoin 自己的博客（2026-12-11）发表抗量子计划，称路线图将在 2027 年 1 月公布，两个 FIP 讨论帖概述了方案；尚无 FIP 合并。"
    },
    "algo": {
     "en": "leanXMSS and leanSPHINCS, proposed",
@@ -13695,13 +13731,13 @@
     "zh": "账户仍用传统签名；抗量子地址类型只是提议。"
    },
    "note": {
-    "en": "The blog gives a phased plan and says the roadmap will be shared in January 2027. The discussions are GitHub Discussions, not FIPs, and dates are plans we show and do not rate.",
-    "zh": "博客给出分阶段计划，称路线图将在 2027 年 1 月公布。两个讨论帖是 GitHub Discussions，不是 FIP；其中的日期只是计划，我们只展示、不评级。"
+    "en": "The blog gives a phased plan. The two discussions are GitHub Discussions, not FIPs, and their dates are plans we show and do not rate.",
+    "zh": "博客给出分阶段计划。两个讨论帖是 GitHub Discussions，不是 FIP，其中日期只是计划，我们只展示、不评级。"
    },
    "latest_step": {
     "date": "2026-12-14",
     "text": "Filecoin core developer ZenGround0 opened FIPs discussion #1333, proposing an \"f5\" post-quantum address type, following the 2026-12-11 blog post and discussion #1331.",
-    "zh": "Filecoin 核心开发者 ZenGround0 发起 FIPs 讨论帖 #1333，提议新增「f5」抗量子地址类型，此前已有 2026-12-11 的博客和讨论帖 #1331。"
+    "zh": "Filecoin 核心开发者 ZenGround0 发起 FIPs 讨论帖 #1333，提议新增「f5」抗量子地址类型；此前已有 2026-12-11 的博客和讨论帖 #1331。"
    },
    "milestones": [
     {
@@ -15856,11 +15892,11 @@
    "layer": "L1",
    "coingecko_id": "ozone-chain",
    "mcap_rank": 137,
-   "stage": 1,
-   "stage_label": "Research",
+   "stage": 0,
+   "stage_label": "No public work",
    "stage_basis": {
-    "en": "Ozone Chain's own site says its nodes talk over a lattice-based post-quantum channel, but no code or algorithm is public, and holders' signatures are not described as post-quantum.",
-    "zh": "Ozone Chain 官网称其节点之间通过基于格的抗量子通道通信，但没有公开代码或算法，也没有说持币人的签名是抗量子的。"
+    "en": "Its site claims a post-quantum channel between nodes, with no public code, algorithm or plan.",
+    "zh": "官网称节点之间有抗量子通道，但没有公开代码、算法或计划。"
    },
    "algo": {
     "en": "Lattice-based channel between nodes (claim; algorithm not named)",
@@ -15900,9 +15936,9 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-02",
-    "text": "As of 2026-12-02, no post-quantum code found; the website claim names no algorithm.",
-    "zh": "截至 2026-12-02 未找到抗量子代码；官网的说法没有点名算法。",
+    "date": "2026-12-16",
+    "text": "As of 2026-12-16, no public post-quantum work found. The site's channel claim names no algorithm and has no code behind it.",
+    "zh": "截至 2026-12-16 未找到公开的抗量子工作。官网的通道说法没有写明算法，也没有代码佐证。",
     "is_check_date": true
    },
    "milestones": [],
@@ -15911,7 +15947,8 @@
     "Ozone-chain/Ozonechain (a Besu fork, cloned 2026-12-02): grepped quantum, ML-DSA, ML-KEM, Dilithium, Falcon, Kyber — no hits (a narrower list than the other chains)",
     "Ozone-chain/ozonechain_quantum (cloned 2026-12-02): README claims lattice-based post-quantum cryptography for the network layer; grepped dilithium, ML-DSA, falcon, kyber, lattice, signature — only the README line; the rest is run scripts",
     "Ozone-chain org issues/PRs 'quantum': none",
-    "ozonechain.io pages read: home, tokenomics, post-quantum-cryptography, Digital-Signature-Risks; the post-quantum page carries a November 2023 label; no proposal repository found (an 'orc' standards repository exists, not searched for post-quantum text beyond the grep above)"
+    "ozonechain.io pages read: home, tokenomics, post-quantum-cryptography, Digital-Signature-Risks; the post-quantum page carries a November 2023 label; no proposal repository found (an 'orc' standards repository exists, not searched for post-quantum text beyond the grep above)",
+    "2026-12-16: both Ozone-chain repositories checked again (last commits 2026-11-30); code search for quantum in Ozonechain returns nothing"
    ],
    "sources": [
     "https://ozonechain.io/ozone-chain-post-quantum-cryptography/",
@@ -15936,7 +15973,7 @@
      "Ozone-chain/ozonechain_quantum"
     ]
    },
-   "last_reviewed": "2026-12-02",
+   "last_reviewed": "2026-12-16",
    "checks": [
     {
      "date": "2026-12-02",
@@ -15963,6 +16000,19 @@
      },
      "source_url": "https://github.com/Ozone-chain/Ozonechain",
      "nothing_found": false
+    },
+    {
+     "date": "2026-12-16",
+     "type": "code",
+     "grade": "primary",
+     "nothing_found": true,
+     "name": "Ozone-chain/Ozonechain and ozonechain_quantum: last commits 2026-11-30; code search for quantum finds nothing",
+     "zh": "Ozone-chain/Ozonechain 和 ozonechain_quantum：最近提交 2026-11-30；按 quantum 搜代码无结果",
+     "status": {
+      "en": "Claim not confirmed by code",
+      "zh": "官方说法未被代码佐证"
+     },
+     "source_url": "https://github.com/Ozone-chain/Ozonechain"
     }
    ]
   },
@@ -16424,8 +16474,8 @@
      "date": "2026-12-10",
      "type": "research",
      "grade": "official",
-     "name": "Kaia post-quantum page with targets",
-     "zh": "Kaia 抗量子页面与目标",
+     "name": "Kaia page: mainnet and consensus targets",
+     "zh": "Kaia 页面：主网与共识层目标",
      "status": {
       "en": "Plan; page shows no date (site last published 2026-12-10)",
       "zh": "计划；页面未标注日期（网站最近发布 2026-12-10）"
@@ -16542,8 +16592,8 @@
     "zh": "Conflux 开发者 ChenxingLi 于 2026-12-07 在 conflux-rust 的 pq-signatures-poc 分支提交，加入 ML-DSA-44、FN-DSA-512、SLH-DSA 和 LMS 交易签名；这是原型，尚未发布。"
    },
    "algo": {
-    "en": "ML-DSA-44, FN-DSA-512, SLH-DSA, LMS (prototype)",
-    "zh": "ML-DSA-44、FN-DSA-512、SLH-DSA、LMS（原型）"
+    "en": "Four schemes (prototype)",
+    "zh": "四种方案（原型）"
    },
    "algo_chips": [
     "fips204",
@@ -16924,7 +16974,7 @@
       "en": "Capability described in docs; no published implementation",
       "zh": "文档描述的能力；没有公开实现"
      },
-     "source_url": "https://github.com/iotaledger/iota/blob/develop/docs/content/developer/move/how-tos/account-abstraction/authenticator/create-public-key-authentication.mdx",
+     "source_url": "https://github.com/iotaledger/iota/blob/aa8b355da546e3acd3ffce0cbb522ce30c0bd03e/docs/content/developer/account-abstraction/how-tos/authenticator/create-public-key-authentication.mdx",
      "nothing_found": false
     }
    ]
@@ -17070,8 +17120,8 @@
     "zh": "权益证明（PoS）· CometBFT"
    },
    "holder_can_use_today": {
-    "en": "Accounts still use classical secp256k1 signatures; AEP-97 plans ML-DSA-65 account keys on akashnet-2 by its 2027-03-31 target, which is a plan.",
-    "zh": "账户仍用传统的 secp256k1 签名；AEP-97 计划在 akashnet-2 上提供 ML-DSA-65 账户密钥，目标日期 2027-03-31，仅是计划。"
+    "en": "Accounts still use classical secp256k1 signatures; ML-DSA-65 accounts are only a plan in AEP-97.",
+    "zh": "账户仍用传统的 secp256k1 签名；ML-DSA-65 账户目前只是 AEP-97 里的计划。"
    },
    "note": {
     "en": "AEP-97 is a Draft and its dates are targets, which we show and do not rate. The proposal itself says the SDK fork holds none of the ML-DSA code yet.",

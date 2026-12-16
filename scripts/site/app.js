@@ -198,7 +198,7 @@ const UI = {
     at_sub: "",
     at_s1: "posts in those 7 days", at_s2: "against the 7 days before", at_s2s: (n) => `${n} in the 7 days before`, at_s3: "against the 52 weeks before", at_s3s: (n) => `average ${n} a week`,
     at_rank: (k, n, w) => `${k === 1 ? "Highest" : ordinal(k) + " highest"} of ${n} complete weeks since 2018 (week of ${w})`, at_rank_def: "Only complete Monday–Sunday weeks are ranked; the week in progress is not. Flagged weeks are left out.", at_mark: (d) => `7 days to ${d}`, at_run: (k) => `This week so far (day ${k} of 7)`,
-    at_ch: "Posts per week, by language", m_more: "Details", m_tl: { "rules": "Rated at the highest stage the sources prove; hidden keys stop at 2, and a project's own claims alone stop at 1.", "stage-evidence": "Stages 3 to 5 need node code, a release or chain data; an SDK or docs are not enough.", "categories": "Three categories from two facts: is the mainnet live, and was it post-quantum at launch.", "network": "Each chain's newest block is read every day; a chain with no recent block is marked.", "algorithms": "What each algorithm tag means, and how far each scheme is at NIST.", "evidence": "Only primary sources set stages 2 to 5; a project's own roadmap can support stage 1.", "xtalk": "Only quantum posts by people with a public role in the chain, each opened and checked.", "charts": "Every chart is drawn from the same data file; no number is typed by hand.", "coverage": "Top-200 coins with their own network, plus post-quantum chains and projects.", "updates": "A patrol runs every day; only a person changes a stage; rows are re-checked monthly.", "limits": "Rates what each protocol offers; wallets, exchanges and bridges are not rated." }, at_ch_m: "Posts per month, by language", at_gw: "By week", at_gm: "By month", at_month: (y, m) => `${MONTHS_EN[m - 1]} ${y}`, at_run_n: (k, n) => `This week (${k}/7 days): ${n}`, at_run_m: (k, d) => `This month, in progress (day ${k} of ${d})`, at_ctl: "Chart range and scale", at_r2: "2 years", at_r5: "5 years", at_rall: "Since 2018", at_lin: "Linear", at_log: "Log",
+    at_ch: "Posts per week, by language", m_more: "Details", m_tl: { "rules": "Highest stage the sources prove; hidden keys stop at 2, own claims at 1.", "stage-evidence": "Stages 3 to 5 need node code, a release or chain data; an SDK or docs are not enough.", "categories": "Three categories from two facts: is the mainnet live, and was it post-quantum at launch.", "network": "Each chain's newest block is read every day; a chain with no recent block is marked.", "algorithms": "What each algorithm tag means, and how far each scheme is at NIST.", "evidence": "Only primary sources set stages 2 to 5; a project's own roadmap can support stage 1.", "xtalk": "Only quantum posts by people with a public role in the chain, each opened and checked.", "charts": "Every chart is drawn from the same data file; no number is typed by hand.", "coverage": "Top-200 coins with their own network, plus post-quantum chains and projects.", "updates": "A patrol runs every day; only a person changes a stage; rows are re-checked monthly.", "limits": "Rates what each protocol offers; wallets, exchanges and bridges are not rated." }, at_ch_m: "Posts per month, by language", at_gw: "By week", at_gm: "By month", at_month: (y, m) => `${MONTHS_EN[m - 1]} ${y}`, at_run_n: (k, n) => `This week (${k}/7 days): ${n}`, at_run_m: (k, d) => `This month, in progress (day ${k} of ${d})`, at_ctl: "Chart range and scale", at_r2: "2 years", at_r5: "5 years", at_rall: "Since 2018", at_lin: "Linear", at_log: "Log",
     at_posts: "Posts", at_en: "English", at_zh: "Chinese", at_other: "Other languages", at_k_flag: "Flagged week",
     at_chart_alt: (a, b) => `Posts on X per week mentioning quantum and crypto keywords, ${a} to ${b}, stacked by language, with numbered flags on the peaks`,
     at_flag: (n, d) => `Peak ${n}, ${d}: see what happened at the time`,
@@ -911,7 +911,7 @@ const DEFS = {
     f_fam: "The post-quantum signature family a chain uses or proposes. NIST selected ML-DSA (Dilithium), Falcon and SLH-DSA (SPHINCS+). Other hash-based schemes include XMSS and WOTS+. Custom / other covers schemes without an outside standard. A chain can name a family without a confirmed scheme, so the “None yet” count here can differ from “No post-quantum scheme” under Standard.",
     stage: [
       "No public post-quantum research, roadmap or proposal from the core developers, the foundation or the main client teams.",
-      "Research, a roadmap or plan published on their own official channel, an open proposal or prototype code from the core developers, the foundation or the main client teams exists, but nothing is merged into the proposal repository yet. \"We are evaluating\" is not a roadmap. Outside contributors' proposals are shown on the timeline and do not set a stage.",
+      "Research, a roadmap or plan published on their own official channel, an open proposal or prototype code from the core developers, the foundation or the main client teams exists, but nothing is merged into the proposal repository yet. Outside contributors' proposals are shown on the timeline and do not set a stage.",
       "A quantum-related protocol change is merged into the proposal repository (BIP, EIP, ZIP and so on) at Draft status or later. A chain with no public proposal process counts a protocol specification published by its core team. A passing mention of a future quantum measure inside a proposal about something else does not count.",
       "On the chain's public testnet, holders can authorize a transfer with a post-quantum signature.",
       "On mainnet, holders can choose post-quantum signatures for their funds (on Starknet, through account classes; see rule 3 on the method page).",
@@ -940,7 +940,7 @@ const DEFS = {
     },
     grades: {
       primary: "Running code, releases, chain parameters read from the chain, or the proposal repository. These can set any stage.",
-      official: "Project websites, blogs and roadmaps. Shown on the timeline; a core-team roadmap on its own official channel supports stage 1 and nothing higher.",
+      official: "Project websites, blogs and roadmaps. Shown on the timeline; at most stage 1 (rule 4).",
       unverified: "Media and third-party claims. Listed apart until a primary source confirms them.",
     },
     types: {
@@ -1013,7 +1013,7 @@ const DEFS = {
     f_fam: "链所用或提议的抗量子签名类别。ML-DSA（Dilithium）、Falcon 和 SLH-DSA（SPHINCS+）由 NIST 选定；其他哈希签名包括 XMSS 和 WOTS+；「自研 / 其他」指没有外部标准的方案。有的链只说了属于哪一类、没有可确认的方案，所以这里「尚无」的条数可能和「标准状态」里「尚无抗量子方案」不同。",
     stage: [
       "核心开发者、基金会和主要客户端团队都没有公开的抗量子研究、路线图或提案。",
-      "核心开发者、基金会或主要客户端团队有研究、在自己官方渠道发布的路线图或计划、未合并的提案或原型代码，但还没有内容合并进提案库。「我们在评估」不算路线图。外部贡献者的提案只列在时间线上，不计入阶段判定。",
+      "核心开发者、基金会或主要客户端团队有研究、在自己官方渠道发布的路线图或计划、未合并的提案或原型代码，但还没有内容合并进提案库。外部贡献者的提案只列在时间线上，不计入阶段判定。",
       "与量子相关的协议改动已合并进提案库（如 BIP、EIP、ZIP），状态为草案或更高。没有公开提案流程的链，以核心团队发布的协议规范为准。提案本身讲别的事、只顺带提到将来的量子措施，不算。",
       "在该链的公共测试网上，持币人可以用抗量子签名授权转账。",
       "在主网上，持币人可以为资产选用抗量子签名（Starknet 通过账户类实现，见方法页规则 3）。",
@@ -1042,7 +1042,7 @@ const DEFS = {
     },
     grades: {
       primary: "运行中的代码、发布版本、从链上读取的参数，或提案库。这类证据可以判定任何阶段。",
-      official: "项目官网、博客和路线图。会列在时间线上；核心团队在自己官方渠道发布的路线图可支撑阶段 1，不能更高。",
+      official: "项目官网、博客和路线图。会列在时间线上；最高支撑阶段 1（规则 4）。",
       unverified: "媒体和第三方的说法。单独列出，待原始出处确认。",
     },
     types: {
@@ -2827,7 +2827,7 @@ function renderChain() {
       /* due now: "Re-check under way" (en, one phrase, 双语审稿 E3); zh keeps "下次复核 本月进行中" */
       : `<span>${L("e_next_now_l") ? `${term(esc(L("e_next_now_l")), L("e_next_def"), L("e_next_now_l"))} ${esc(L("e_next_now"))}` : term(esc(L("e_next_now")), L("e_next_def"), L("e_next_now"))}</span>`)(nextRecheck(c.reviewed))].filter(Boolean).join('<span aria-hidden="true">·</span>');
   /* no post-quantum scheme yet: the hero already says so, and the algorithm and coverage cards are one (rule C4) */
-  const noScheme = !c.schemes.some(([k]) => k !== "none"); /* 12-03: a chain still at research (stage 0 or 1) keeps availability inside the Algorithm section too, so "Availability" is said once */ const foldCov = noScheme || c.stage <= 1;
+  const noScheme = !c.schemes.some(([k]) => k !== "none"); /* 12-03: a chain still at research (stage 0 or 1) keeps availability inside the Algorithm section too, so "Availability" is said once */ const foldCov = noScheme || c.stage <= 1 || (c.stage === 2 && c.cov === "none") /* 0.7.9: stage 2 with no option on mainnet says it once too */;
   const toc = [["d-algo", "d_algo_h"], ...(foldCov ? [] : [["d-cov", "d_cov_h"]]), ["d-prog", "d_prog_h"], ...(hist.length > 1 ? [["d-hist", "hist_h"]] : []), ["d-ev", "d_ev_h"], ["d-bg", "d_bg_h"], ...(D.embed ? [["d-team", "team_h"]] : [])];
   put("app", () => `<div class="page">
     <div class="crumb"><a href="${href("")}">← ${esc(L("d_back"))}</a></div>
@@ -2906,7 +2906,7 @@ const limHTML = (c) => { if (c.stage < 4) return "";
 const expoFact = (c) => { if (!c.expo || !c.expo.figure) return "";
   const en = c.expo.figure.match(/^([\d.]+) million (\w+) \(([\d.]+%)/), zh = (c.expo.figure_zh || "").match(/^([\d.]+) ?万枚 ?(\w+)（[^）]*?([\d.]+%)/);
   if (!en || !zh) return ""; /* only a figure with a short form; the full sentence stays in its section */
-  const v = lang === "zh" ? `${zh[1]} 万 ${zh[2]} · ${zh[3]}` : `${en[1]}M ${en[2]} · ${en[3]}`, sec = c.schemes.some(([k]) => k !== "none") && c.stage > 1 ? "d-cov" : "d-algo";
+  const v = lang === "zh" ? `${zh[1]} 万 ${zh[2]} · ${zh[3]}` : `${en[1]}M ${en[2]} · ${en[3]}`, sec = c.schemes.some(([k]) => k !== "none") && c.stage > 1 && !(c.stage === 2 && c.cov === "none") ? "d-cov" : "d-algo";
   return `<div><dt>${esc(L("k_expo"))}</dt><dd><a href="#${sec}">${esc(v)}</a></dd></div>`; };
 const noTeam = (c) => c.no_team ? `<span class="nteam">${esc(L("no_team_tag"))}</span>` : "";
 function xtalkHTML(c) {
@@ -3208,7 +3208,7 @@ const METHOD = {
       "A chain gets the highest stage that primary sources support on the check date.",
       "Stages 3 to 5 need a post-quantum way to authorize spending. Hiding public keys or making funds recoverable later is recorded, but caps a chain at stage 2.",
       "Third-party wallets, vaults and contracts are listed but do not change a chain's stage. One exception: on a chain where every account is a contract and the protocol has no built-in account signature (Starknet), a post-quantum account class declared on mainnet counts, whoever wrote it. The chain's page names the author and whether it is audited.",
-      "Plans and target dates are shown and never rated. A roadmap or plan that the core developers, the foundation or a main client team publish on their own official channel is enough for stage 1, and never for more; \"we are evaluating\" or \"we are scoping a roadmap\" is not a roadmap. A protocol specification from the core team of a chain with no proposal process can support stage 2. A project's own statements can never establish stages 3 to 5: those need code, a release or chain data.",
+      "Plans and target dates are shown and never rated. A roadmap or plan that the core developers, the foundation or a main client team publish on their own official channel is enough for stage 1, and never for more; \"we are evaluating\" or \"we are scoping a roadmap\" is not a roadmap. A protocol specification from the core team of a chain with no proposal process can support stage 2. A project's own statements can never establish stages 3 to 5; that takes working code or data from the chain.",
     ],
     cat_h: "Categories",
     cat_p: "Every chain is in one of three categories, decided by two facts and nothing else: is there a mainnet (a mainnet genesis with blocks visible on a block explorer), and did that mainnet start with post-quantum signatures as the default for new wallets? The stage and the market cap play no part.",
@@ -3287,7 +3287,7 @@ const METHOD = {
       "按核对当日原始出处能支持的最高阶段评定。",
       "阶段 3 至 5 要求能以抗量子签名授权转账。仅隐藏公钥，或让资产将来可以恢复，会被记录，但最高只评定阶段 2。",
       "第三方钱包、保险库和合约只做记录，不影响链的阶段。唯一例外：如果一条链的每个账户都是合约、协议本身没有内置账户签名（如 Starknet），那么主网上已声明的抗量子账户类计入阶段，不论作者是谁；该链页面会写明作者和是否经过审计。",
-      "计划和目标日期会列出，但不计入阶段判定。核心开发者、基金会或主要客户端团队在自己的官方渠道发布的路线图或计划，足以评为阶段 1，不能更高；「我们在评估」或「我们在拟路线图」不算路线图。没有提案流程的链，核心团队发布的协议规范可以支撑阶段 2。项目自己的说法永远不能确立阶段 3 到 5：那需要代码、发布版本或链上数据。",
+      "计划和目标日期会列出，但不计入阶段判定。核心开发者、基金会或主要客户端团队在自己的官方渠道发布的路线图或计划，足以评为阶段 1，不能更高；「我们在评估」或「我们在拟路线图」不算路线图。没有提案流程的链，核心团队发布的协议规范可以支撑阶段 2。阶段 3 到 5 不能只凭项目自己的说法，要有代码、发布版本或链上数据。",
     ],
     cat_h: "类别",
     cat_p: "每条链都归入三类之一，只按两个事实分：主网上线了没有（有区块浏览器能看到在出块的主网创世），以及这条主网起步时新钱包默认用的是不是抗量子签名。阶段和市值都不参与。",
@@ -3363,7 +3363,7 @@ Object.assign(METHOD.en, {
   ev_h: "What evidence each stage needs",
   ev_p: "Node code means the software that validates blocks and transactions on the network: the full node, validator client or runtime. An SDK, wallet library, explorer or document shows how to sign, not what the network accepts, so on its own it cannot confirm a stage 3 to 5 feature.",
   ev_cols: ["Stage", "What must be shown", "What counts as proof", "Not enough on its own"],
-  ev_rows: [["Post-quantum research, a roadmap or plan on the team's own official channel, an open proposal or prototype code from the core developers, the foundation or the main client teams", "A link to it and the author's role", "Work by outside contributors; a statement that the team is evaluating or scoping a roadmap"], ["A quantum-related protocol change merged into the proposal repository at Draft or later; with no proposal process, a protocol specification from the core team", "The merged file, pinned to a commit", "An open pull request; a passing mention inside another proposal"], ["Holders can authorize a transfer with a post-quantum signature on the public testnet", "Node code or an official release with the feature, plus testnet data showing it is switched on (a protocol setting or enacted proposal read from the chain, or a post-quantum-signed transaction in an explorer)", "A blog post, an SDK or a demo"], ["The same on mainnet, with a way for holders to choose it at the protocol level: an address type, a key type, or on a chain where every account is a contract, an account class", "Node code or a release, plus the activation on mainnet (height, protocol version or chain setting), or a post-quantum-signed mainnet transaction", "Testnet only; wallets, vaults or contracts by third parties (rule 3)"], ["Stage 4, plus: transfers require post-quantum signatures, or the official wallet creates post-quantum addresses for new wallets by default", "The consensus rule, or the official wallet's code", "A README or website that says \"default\""]],
+  ev_rows: [["Post-quantum research, a roadmap or plan on the team's own official channel, an open proposal or prototype code from the core developers, the foundation or the main client teams", "A link to it and the author's role", "Work by outside contributors"], ["A quantum-related protocol change merged into the proposal repository at Draft or later; with no proposal process, a protocol specification from the core team", "The merged file, pinned to a commit", "An open pull request; a passing mention inside another proposal"], ["Holders can authorize a transfer with a post-quantum signature on the public testnet", "Node code or an official release with the feature, plus testnet data showing it is switched on (a protocol setting or enacted proposal read from the chain, or a post-quantum-signed transaction in an explorer)", "A blog post, an SDK or a demo"], ["The same on mainnet, with a way for holders to choose it at the protocol level: an address type, a key type, or on a chain where every account is a contract, an account class", "Node code or a release, plus the activation on mainnet (height, protocol version or chain setting), or a post-quantum-signed mainnet transaction", "Testnet only; wallets, vaults or contracts by third parties (rule 3)"], ["Stage 4, plus: transfers require post-quantum signatures, or the official wallet creates post-quantum addresses for new wallets by default", "The consensus rule, or the official wallet's code", "A README or website that says \"default\""]],
   ev_note: "\"Default\" means what the protocol or the official wallet does for a new wallet, not how many holders have moved. A chain whose wallet still makes classical addresses unless asked, with a post-quantum option, is stage 4 (Q-BitX). To ask for a higher stage, open a correction with the links above.",
   nums_h: "How the home page numbers are counted",
   x_h: "Discussion on X",
@@ -3373,7 +3373,7 @@ Object.assign(METHOD.zh, {
   ev_h: "每个阶段要交什么证据",
   ev_p: "「节点代码」指在网络上验证区块和交易的软件：全节点、验证者客户端或运行时。SDK、钱包库、区块浏览器和文档只说明怎么签名，说明不了网络认什么，所以单靠它们证实不了阶段 3 到 5 的功能。",
   ev_cols: ["阶段", "要证明什么", "什么算证据", "单独不够"],
-  ev_rows: [["核心开发者、基金会或主要客户端团队的抗量子研究、在自己官方渠道发布的路线图或计划、公开提案或原型代码", "链接，加上作者的身份", "外部贡献者的工作；只说在评估或在拟路线图"], ["和量子相关的协议改动已合并进提案库（草案状态及以上）；没有提案流程的链，看核心团队发布的协议规范", "钉到具体提交的合并文件", "尚未合并的 PR；别的提案里顺带的一句话"], ["公共测试网上，持币人能用抗量子签名授权转账", "含该功能的节点代码或官方发布版，加上证明测试网已开启它的数据（从链上读到的协议参数或已生效的提案，或区块浏览器里一笔抗量子签名的交易）", "博客文章、SDK 或演示"], ["主网上同样可用，并且持币人能在协议层选择：地址类型、密钥类型，或在「每个账户都是合约」的链上选择账户类", "节点代码或发布版，加上主网上的开启位置（高度、协议版本或链上参数），或一笔主网上的抗量子签名交易", "只在测试网上可用；第三方的钱包、金库或合约（规则 3）"], ["满足阶段 4，并且：转账必须用抗量子签名，或官方钱包给新钱包默认生成抗量子地址", "共识规则，或官方钱包的代码", "README 或官网写着「默认」"]],
+  ev_rows: [["核心开发者、基金会或主要客户端团队的抗量子研究、在自己官方渠道发布的路线图或计划、公开提案或原型代码", "链接，加上作者的身份", "外部贡献者的工作"], ["和量子相关的协议改动已合并进提案库（草案状态及以上）；没有提案流程的链，看核心团队发布的协议规范", "钉到具体提交的合并文件", "尚未合并的 PR；别的提案里顺带的一句话"], ["公共测试网上，持币人能用抗量子签名授权转账", "含该功能的节点代码或官方发布版，加上证明测试网已开启它的数据（从链上读到的协议参数或已生效的提案，或区块浏览器里一笔抗量子签名的交易）", "博客文章、SDK 或演示"], ["主网上同样可用，并且持币人能在协议层选择：地址类型、密钥类型，或在「每个账户都是合约」的链上选择账户类", "节点代码或发布版，加上主网上的开启位置（高度、协议版本或链上参数），或一笔主网上的抗量子签名交易", "只在测试网上可用；第三方的钱包、金库或合约（规则 3）"], ["满足阶段 4，并且：转账必须用抗量子签名，或官方钱包给新钱包默认生成抗量子地址", "共识规则，或官方钱包的代码", "README 或官网写着「默认」"]],
   ev_note: "「默认」看协议或官方钱包对新钱包怎么做，不看有多少人已经换过去。钱包不特意选择就仍生成传统地址、另有抗量子选项的，算阶段 4（Q-BitX）。想申请上调阶段，提交纠错时附上上面这些链接。",
   nums_h: "首页数字怎么算",
   x_h: "X 上的讨论",

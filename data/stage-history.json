@@ -15,12 +15,14 @@
   {
    "version": "1.1",
    "date": "2026-12-16",
-   "en": "Rule 4 clarified so the stage 1 definition and the evidence grades agree: a roadmap or plan that the core developers, the foundation or a main client team publish on their own official channel is enough for stage 1 and never for more; \"we are evaluating\" is not a roadmap; a core-team specification on a chain with no proposal process can support stage 2; a project's own statements never establish stages 3 to 5. Dates and targets stay shown and unrated.",
-   "zh": "澄清规则 4，让阶段 1 的定义与证据分级一致：核心开发者、基金会或主要客户端团队在自己官方渠道发布的路线图或计划，足以评为阶段 1，不能更高；「我们在评估」不算路线图；没有提案流程的链，核心团队发布的协议规范可支撑阶段 2；项目自己的说法永远不能确立阶段 3 到 5。日期和目标仍只展示、不评级。",
+   "en": "Rule 4 written out in full, and the stage 1 definition and the evidence grades brought in line with it.",
+   "zh": "规则 4 写完整，阶段 1 的定义和证据分级随之改得与它一致。",
    "rerated": [
     "filecoin",
     "hyperliquid",
     "kaia",
+    "litecoin",
+    "ozone-chain",
     "ton"
    ]
   }
@@ -376,6 +378,26 @@
     "en": "Raised from 0 to 1: a 2026-12-07 commit on the pq-signatures-poc branch of conflux-rust adds post-quantum transaction signatures as a prototype. No release, CIP or testnet.",
     "zh": "由 0 升为 1：conflux-rust 的 pq-signatures-poc 分支上 2026-12-07 的一个提交以原型形式加入抗量子交易签名。没有版本、CIP 或测试网。",
     "source_url": "https://github.com/Conflux-Chain/conflux-rust/commit/8d264dc6795fa26c43df087deb1524df1a21d153"
+   }
+  ],
+  "litecoin": [
+   {
+    "date": "2026-12-16",
+    "from": 1,
+    "to": 0,
+    "en": "Lowered from 1 to 0 under method 1.1: a maintainer saying the team is looking into it is not a roadmap, and there is no proposal or code.",
+    "zh": "按方法 1.1 由 1 降为 0：维护者说团队在研究，不算路线图，也没有提案或代码。",
+    "source_url": "https://github.com/litecoin-project/litecoin/issues/1104"
+   }
+  ],
+  "ozone-chain": [
+   {
+    "date": "2026-12-16",
+    "from": 1,
+    "to": 0,
+    "en": "Lowered from 1 to 0 under method 1.1: a claim on the project's own site, with no public code, algorithm or plan, is not research or a roadmap.",
+    "zh": "按方法 1.1 由 1 降为 0：项目自己网站上的说法，没有公开代码、算法或计划，不算研究或路线图。",
+    "source_url": "https://ozonechain.io/ozone-chain-post-quantum-cryptography/"
    }
   ]
  }

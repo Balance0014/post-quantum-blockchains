@@ -632,8 +632,8 @@
  },
  "canton-network": {
   "today": {
-   "en": "Not confirmed on the public network. Parties holding CC sign with elliptic-curve keys (Ed25519 by default); Canton 3.7.7 lets external parties sign with ML-DSA-65, and the Foundation says network activation is scheduled for December 2026.",
-   "zh": "公共网络上尚未得到确认。持有 CC 的参与方用椭圆曲线密钥签名（默认 Ed25519）；Canton 3.7.7 允许外部参与方用 ML-DSA-65 签名，基金会称各网络的激活安排在 2026 年 12 月。"
+   "en": "Not confirmed on the public network. Parties holding CC sign with elliptic-curve keys (Ed25519 by default); external parties can sign with ML-DSA-65 from 3.7.7.",
+   "zh": "公共网络上尚未得到确认。持有 CC 的参与方用椭圆曲线密钥签名（默认 Ed25519）；从 3.7.7 起，外部参与方可用 ML-DSA-65 签名。"
   },
   "signal": {
    "en": "Watch for the December 2026 activations the Foundation lists, and for a CIP covering post-quantum signatures.",
@@ -804,8 +804,8 @@
    "zh": "这些预编译供合约验证签名，持币人不能用它们给转账签名，主网上也没有。"
   },
   "signal": {
-   "en": "Watch for an X Layer node release or proposal that confirms the precompiles, and for a way for holders to sign transfers with them.",
-   "zh": "关注 X Layer 节点版本或提案是否确认这些预编译，以及是否出现让持币人用它们给转账签名的方式。"
+   "en": "Watch for a node release or proposal that confirms the precompiles, and for a way for holders to sign transfers with them.",
+   "zh": "关注节点版本或提案是否确认这些预编译，以及是否出现让持币人用它们给转账签名的方式。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
@@ -1290,8 +1290,8 @@
  },
  "akash": {
   "today": {
-   "en": "Accounts still use classical secp256k1 signatures; AEP-97 plans ML-DSA-65 account keys on akashnet-2 by its 2027-03-31 target, which is a plan.",
-   "zh": "账户仍用传统的 secp256k1 签名；AEP-97 计划在 akashnet-2 上提供 ML-DSA-65 账户密钥，目标日期 2027-03-31，仅是计划。"
+   "en": "Accounts still use classical secp256k1 signatures; ML-DSA-65 accounts are only a plan in AEP-97.",
+   "zh": "账户仍用传统的 secp256k1 签名；ML-DSA-65 账户目前只是 AEP-97 里的计划。"
   },
   "signal": {
    "en": "Watch for AEP-97 leaving Draft, and for ML-DSA code in the node or SDK repositories.",

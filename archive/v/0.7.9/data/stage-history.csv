@@ -59,6 +59,7 @@ kcc,KuCoin Community Chain,2026-11-27,,0,first_rating,First published stage (ver
 kite-2,Kite,2026-12-02,,0,first_rating,First published stage (version 0.6.0),
 kvanta5,KVANTA5,2026-12-02,,5,first_rating,First published stage (version 0.6.0),
 litecoin,Litecoin,2026-11-27,,1,first_rating,First published stage (version 0.5.0),
+litecoin,Litecoin,2026-12-16,1,0,change,"Lowered from 1 to 0 under method 1.1: a maintainer saying the team is looking into it is not a roadmap, and there is no proposal or code.",https://github.com/litecoin-project/litecoin/issues/1104
 mantle,Mantle,2026-11-27,,0,first_rating,First published stage (version 0.5.0),
 memecore,MemeCore,2026-11-27,,0,first_rating,First published stage (version 0.5.0),
 mercatura,Mercatura,2026-12-02,,5,first_rating,First published stage (version 0.6.0),
@@ -73,6 +74,7 @@ neptune-privacy,Neptune Privacy,2026-12-02,,5,first_rating,First published stage
 nervos-ckb,Nervos CKB,2026-11-27,,4,first_rating,First published stage (version 0.5.0),
 nexus,Nexus,2026-11-27,,4,first_rating,First published stage (version 0.5.0),
 ozone-chain,Ozone Chain,2026-12-02,,1,first_rating,First published stage (version 0.6.0),
+ozone-chain,Ozone Chain,2026-12-16,1,0,change,"Lowered from 1 to 0 under method 1.1: a claim on the project's own site, with no public code, algorithm or plan, is not research or a roadmap.",https://ozonechain.io/ozone-chain-post-quantum-cryptography/
 parano1d,Parano1d,2026-11-27,,5,first_rating,First published stage (version 0.5.0),
 pearl,Pearl,2026-11-27,,1,first_rating,First published stage (version 0.5.0),
 pearl,Pearl,2026-12-09,1,4,change,"The node code enforces XMSS signatures (OP_CHECKXMSSSIG) and accepts the P2MR output type in consensus, and a P2MR-to-P2MR XMSS spend is confirmed on mainnet; the earlier stage 1 had marked mainnet activation as not verified.",https://blockbook.pearlresearch.ai/tx/1fc2168472af90dfbcd9cd6392b914c40150ce5eedaefa5d0bd60a02fbaa2b53

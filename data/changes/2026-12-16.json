@@ -23,12 +23,12 @@
     {
      "field": "timeline",
      "en": "Added the 9 Dec 2026 row: ZIP 273 Post-Quantum Transparent Protocol.",
-     "zh": "补上 2026-12-09 一行：ZIP 273 抗量子透明协议。"
+     "zh": "补上 2026-12-09 一行：抗量子透明协议（ZIP 273）。"
     },
     {
      "field": "timeline",
      "en": "Added the 9 Dec 2026 row: ZIP 274 Bonsai hash-based signature scheme.",
-     "zh": "补上 2026-12-09 一行：ZIP 274 Bonsai 哈希签名方案。"
+     "zh": "补上 2026-12-09 一行：Bonsai 哈希签名方案（ZIP 274）。"
     },
     {
      "field": "timeline",
@@ -567,6 +567,63 @@
      "field": "note",
      "en": "The v0.1.0 milestone is dated 30 Sep 2026, the genesis time its release notes give; the release itself was published 3 Oct 2026. The date check now lists it as event-dated (#17).",
      "zh": "v0.1.0 一行的日期是发布说明给出的创世时间 2026-09-30；该版本本身发布于 2026-10-03。日期核对现把它列为按事件定日（#17）。"
+    }
+   ]
+  },
+  {
+   "chain": "litecoin",
+   "short": {
+    "en": "stage 1 → 0, no roadmap, proposal or code",
+    "zh": "阶段 1 → 0，没有路线图、提案或代码"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 0, was 1: A maintainer said on 2026-09-09 that the team is looking into it; there is no roadmap, proposal or code. Method 1.1 does not count that as a roadmap.",
+     "zh": "阶段 0，原为 1：一位维护者 2026-09-09 表示团队正在研究；没有路线图、提案或代码。按方法 1.1，这不算路线图。"
+    },
+    {
+     "field": "note",
+     "en": "Added the 16 Dec 2026 check: litecoin-project/lips and issue #1104 show no roadmap, proposal or code.",
+     "zh": "补上 2026-12-16 的核查：litecoin-project/lips 和议题 #1104 中没有路线图、提案或代码。"
+    }
+   ]
+  },
+  {
+   "chain": "ozone-chain",
+   "short": {
+    "en": "stage 1 → 0, site claim without code or algorithm",
+    "zh": "阶段 1 → 0，官网说法没有代码或算法佐证"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 0, was 1: The site claims a post-quantum channel between nodes, with no public code, algorithm or plan. Method 1.1 does not count a claim on the project's own site as research or a roadmap.",
+     "zh": "阶段 0，原为 1：官网称节点之间有抗量子通道，但没有公开代码、算法或计划。按方法 1.1，项目自己网站上的说法不算研究或路线图。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 16 Dec 2026.",
+     "zh": "现为 2026-12-16。"
+    }
+   ]
+  },
+  {
+   "chain": "injective",
+   "short": {
+    "en": "stage 0, X post added",
+    "zh": "阶段仍为 0，补上 X 帖子"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "Added the 4 Dec 2026 post by the Injective account, which says the team is engineering a post-quantum transition. No roadmap document, proposal or code was found, so the stage stays 0.",
+     "zh": "补上 Injective 官方号 2026-12-04 的帖子，称团队正在研发抗量子过渡。未发现路线图文档、提案或代码，阶段仍为 0。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 16 Dec 2026.",
+     "zh": "现为 2026-12-16。"
     }
    ]
   }
