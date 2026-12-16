@@ -29,7 +29,10 @@ PARAMS_URL = re.compile(r'https://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)/
 LINE_ANCHOR = re.compile(r'https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/blob/([^/]+)/\S*#L\d+')
 
 # (chain id, milestone date, source_url): milestones dated by an event the release notes give, not by the release
-EVENT_DATED = {}  # none since 12-03: the NEAR 2026-07-20 milestone now cites the explorer block that ran protocol 86
+EVENT_DATED = {
+    # genesis time 2026-09-30 23:00 UTC is stated in the release notes; the release itself was published on 2026-10-03 (issue 17)
+    ('qtcchain', '2026-09-30', 'https://github.com/qtcchain/qtc/releases/tag/v0.1.0'): 'the release notes give the genesis time, 2026-09-30 23:00 UTC; the release was published 2026-10-03',
+}
 
 
 def milestones(chains):

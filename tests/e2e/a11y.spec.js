@@ -42,7 +42,7 @@ test.describe('Keyboard only', () => {
     const url = await cb.getAttribute('data-shu');
     await page.keyboard.press('Enter');
     await expect(page.locator('#pop')).toHaveText(/^(Link copied|链接已复制|Copied|已复制)$/);
-    if (browserName === 'chromium') expect((await page.evaluate(() => navigator.clipboard.readText())).trim()).toBe(url);
+    if (browserName === 'chromium') expect((await page.evaluate(() => navigator.clipboard.readText())).trim()).toBe(`${await cb.getAttribute('data-t')}${/[：。]$/.test(await cb.getAttribute('data-t')) ? '' : ' '}${url}`); // the share text, then the link (12-16)
     // 4. the citation formats open from the keyboard too
     await tabTo(page, '#sh-chain .sp-cite > summary');
     await page.keyboard.press('Enter');

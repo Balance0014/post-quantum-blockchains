@@ -61,10 +61,13 @@ test.describe('Signature designers: one page each (0.7.8 §6)', () => {
     expect(card.g, 'submissions on the card').toBe(subs);
     expect(card.ids, 'chains and their stages on the card').toEqual(chains);
     await expect(page.locator('#mk-land')).toHaveAttribute('href', `${SITE}${u('designers/jintai-ding/')}`);
-    const lede = (await (await request.get(u('designers/jintai-ding/'))).text()).match(/<p class="lede" data-desc>([^<]+)<\/p>/)[1];
-    expect((await page.locator('#mk-text').inputValue()).replace(/\s/g, ' '), 'the ready text opens with the page\'s own summary').toContain(lede.replace(/&#39;/g, "'").replace(/\s/g, ' '));
+    /* the ready text opens with his name and the number of his designs, and is what his page's Share sends (12-16) */
+    const ready = await page.locator('#mk-text').inputValue();
+    expect(ready).toMatch(new RegExp(lang === 'zh' ? `^Jintai Ding 参与设计了 ${subs} 套` : `^Jintai Ding helped design ${subs} `));
     /* the other language keeps the person */
     await page.goto(u('designers/jintai-ding/'));
+    const sent = await page.locator('#app [data-shu]').first().getAttribute('data-t');
+    expect(ready.startsWith(sent), `${sent} / ${ready}`).toBe(true);
     await page.locator('#lang').click();
     await expect(page).toHaveURL(new RegExp(`/${lang === 'zh' ? '' : 'zh/'}designers/jintai-ding/$`));
     await expect(page.locator('h1')).toHaveText('Jintai Ding');

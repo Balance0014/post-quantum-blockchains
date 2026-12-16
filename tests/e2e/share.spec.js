@@ -3,6 +3,8 @@
 //    title; the menu offers X, Telegram, Reddit and LinkedIn first (each the platform's official share address carrying the
 //    page's canonical URL), then the link with its Copy button, then citation and data as secondary rows. A chart's menu shares
 //    the page URL plus the chart's #anchor.
+//  - What a share says (12-16 design): the conclusion with its number, then a short line that leads to the page, then the
+//    link, in the page's language, in plain words, within 280 as X counts. The same facts as the page's link-preview card.
 //  - /changes/ is "Latest milestones" (最新进展): stage changes first, then every chain's timeline events of the last 90 days,
 //    newest first, then the site's own corrections, folded.
 //  - /designers/: the other submissions are grouped by round with the day NIST announced it, newest first.
@@ -14,6 +16,18 @@ const via = (u, k) => { const m = { x: 'x', telegram: 'tg' }[k]; if (!m) return 
 
 const NETS = [['x', 'https://x.com/intent/tweet?'], ['telegram', 'https://t.me/share/url?'], ['reddit', 'https://www.reddit.com/submit?'], ['linkedin', 'https://www.linkedin.com/sharing/share-offsite/?']];
 const MAIN = ['', 'x/', 'attention/', 'milestones/', 'official/', 'designers/', 'changes/', 'chains/bitcoin/'];
+
+// the rules every share text keeps (12-16), counted here on their own, not with the site's counter (say.js)
+const JARGON = /\bstages? ?\d|opt[- ]?in\b|mainnet default|\bsafe|\bsecur|阶段|主网可选|主网默认|原生抗量子|安全/i;
+const xlen = (t) => [...t].reduce((n, ch) => n + (/[\u0000-\u10ff\u2000-\u200d\u2010-\u201f\u2032-\u2037]/.test(ch) ? 1 : 2), 0);
+const sayFaults = (t, zh) => [
+  !/^.{12,}[.。?？]$/.test(t.split('\n')[0]) && 'the first line is not a whole sentence',
+  !/\n\n.+[:：]$/.test(t) && 'no line that leads to the link',
+  xlen(t) + 1 + 23 > 280 && `${xlen(t) + 24} characters`,
+  JARGON.test(t) && 'site wording',
+  /[「」『』【】→#…]|——|\$[A-Z]|https?:/.test(t) && 'punctuation, a cashtag or a link in the text',
+  zh !== /[一-鿿]/.test(t) && 'not in the page\'s language',
+].filter(Boolean).map((m) => `${m}: ${t}`);
 
 // the menu's rows in order: platform row, then the link row, then everything else
 const rowOrder = (pop) => pop.evaluate((p) => [...p.children].map((r) => r.classList.contains('sp-net') ? 'net' : r.querySelector('[data-shu]') ? 'link' : 'other'));
@@ -35,18 +49,46 @@ test.describe('Share this page', () => {
       expect(order.slice(0, 2)).toEqual(['net', 'link']);
       const nets = pop.locator('.sp-net a[data-net]');
       expect(await nets.evaluateAll((a) => a.map((x) => x.dataset.net))).toEqual(NETS.map((n) => n[0]));
-      const og = await page.locator('meta[property="og:title"]').getAttribute('content');
+      const say = await pop.locator('[data-shu]').getAttribute('data-t');
+      expect(sayFaults(say, lang === 'zh')).toEqual([]);
       for (const [k, base] of NETS) {
         const href = await pop.locator(`a[data-net="${k}"]`).getAttribute('href');
         expect(href.startsWith(base), `${k} uses its official share address`).toBe(true);
         expect(new URL(href).searchParams.get('url'), `${k} carries the canonical URL`).toBe(via(canon, k));
-        // a chain page adds the coin's $ code after its name (12-03, boss); every other page sends its title as it is
-        const want = p.startsWith('chains/bitcoin') ? og.replace(lang === 'zh' ? '比特币' : 'Bitcoin', lang === 'zh' ? '比特币 $BTC ' : 'Bitcoin $BTC') : og;
-        if (k !== 'linkedin') expect(new URL(href).searchParams.get(k === 'reddit' ? 'title' : 'text'), `${k} carries the page title`).toBe(want);
+        // X and Telegram take the whole text, Reddit its first line as the post's title; LinkedIn's address takes only a link
+        if (k !== 'linkedin') expect(new URL(href).searchParams.get(k === 'reddit' ? 'title' : 'text'), `${k} carries the share text`).toBe(k === 'reddit' ? say.split('\n')[0] : say);
       }
       await expect(pop.locator('[data-shu]')).toHaveAttribute('data-shu', canon);
     });
   }
+
+  test('Copy gives the text and the link; LinkedIn, whose address takes no text, copies it and says to paste it (12-16)', async ({ page, u, lang, browserName, context }) => {
+    test.skip(browserName !== 'chromium', 'the clipboard can be read back in Chromium only');
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto(u('chains/sui/'));
+    await page.locator('.dhead .share-b').click();
+    const b = page.locator('.dhead .share-pop [data-shu]'), say = await b.getAttribute('data-t'), url = await b.getAttribute('data-shu');
+    await b.click();
+    const got = await page.evaluate(() => navigator.clipboard.readText());
+    expect(got.startsWith(say) && got.endsWith(url), got).toBe(true);
+    await page.evaluate(() => { navigator.clipboard.writeText(''); const a = document.querySelector('.dhead a[data-net="linkedin"]'); a.addEventListener('click', (e) => e.preventDefault()); });
+    await page.locator('.dhead a[data-net="linkedin"]').click();
+    await expect(page.locator('#pop')).toHaveText(lang === 'zh' ? /粘贴/ : /paste/);
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(got);
+  });
+
+  test('Every chart says its own conclusion (12-16)', async ({ page, u, lang }) => {
+    const seen = new Set(), bad = [];
+    for (const p of ['', 'milestones/']) {
+      await page.goto(u(p));
+      for (const [id, t] of await page.locator('figure.fig[id] .share-pop').evaluateAll((ps) => ps.map((x) => [x.closest('figure').id, x.querySelector('[data-shu]').dataset.t]))) {
+        bad.push(...sayFaults(t, lang === 'zh').map((f) => `${id}: ${f}`));
+        if (seen.has(t)) bad.push(`${id}: the same text as another chart`); seen.add(t);
+      }
+    }
+    expect(seen.size).toBeGreaterThanOrEqual(5);
+    expect(bad).toEqual([]);
+  });
 
   test('A chart menu: platforms first, then the page URL with the chart anchor; citation and data below', async ({ page, u }) => {
     await page.goto(u(''));
@@ -118,20 +160,25 @@ test.describe('No meta labels in the chrome', () => {
       expect(await page.locator('footer.site .fbar').evaluate((b) => [...b.children].filter((x) => !x.matches('.fmore')).map((x) => x.textContent).join(' '))).not.toMatch(/v\d+\.\d+/);
     });
   }
-  // 12-03 (boss): a chain page shares its own title with the coin's $ code after the name (X makes it a link), the same
-  // sentence on every network; a code two chains share is left out
-  test('A chain page shares its title with the coin\'s $ code; a shared code is left out', async ({ page, u, lang }) => {
-    await page.goto(u('chains/raqcoin/'));
-    const hrefs = await page.locator('a[data-net]').evaluateAll((as) => as.filter((a) => a.dataset.net !== 'linkedin').map((a) => a.href));
-    expect(hrefs.length).toBeGreaterThan(0);
-    for (const h of hrefs) {
-      const q = new URL(h).searchParams, t = q.get('text') || q.get('title');
-      expect(t).toContain(lang === 'zh' ? ' $RAQ ' : 'Raqcoin $RAQ ');
-      expect(t, 'X links a $ code only after a space').toMatch(/(^|\s)\$RAQ\b/);
+  // 12-16: the share text names the chain and what its holders can do today; a limit the data records stays in the sentence
+  test('A chain page shares what its holders can do today, with the limit the data records', async ({ page, u, lang }) => {
+    const zh = lang === 'zh';
+    for (const [id, want] of [['raqcoin', zh ? /^Raqcoin .*抗量子签名/ : /^Raqcoin .*quantum-resistant/]]) {
+      await page.goto(u(`chains/${id}/`));
+      for (const h of await page.locator('a[data-net]').evaluateAll((as) => as.filter((a) => a.dataset.net !== 'linkedin').map((a) => a.href))) {
+        const q = new URL(h).searchParams, t = q.get('text') || q.get('title');
+        expect(t).toMatch(want);
+        expect(t, 'no $ code: the first line is a plain sentence').not.toContain('$');
+      }
     }
-    await page.goto(u('chains/qtcchain/'));
-    const t2 = await page.locator('a[data-net="x"]').first().getAttribute('data-t');
-    expect(t2).not.toContain('$');
+    /* every chain whose signatures have no official wallet or tool: the first line says so */
+    await page.goto(u('make/'));
+    const half = await page.evaluate(() => D.chains.filter((c) => c.card.u === 'nowallet' || c.card.u === 'notool').map((c) => c.id));
+    for (const id of half) {
+      await page.goto(u(`chains/${id}/`));
+      const t = await page.locator('.dhead [data-shu]').getAttribute('data-t');
+      expect(t.split('\n')[0], id).toMatch(zh ? /但.*官方/ : /\bbut\b.*official/);
+    }
   });
 });
 
@@ -148,7 +195,7 @@ test('Every page in the sitemap has "Share this page" after its title and lede, 
     .filter((p) => (lang === 'zh') === p.startsWith('zh/') || (lang === 'zh' && p === 'zh/'));
   expect(paths.length).toBeGreaterThan(100);
   paths.push(`${lang === 'zh' ? 'zh/' : ''}view/?c=btc,eth,sol`); // a picked overview is not in the sitemap; its buttons were the ones that differed
-  const missing = [];
+  const missing = [], said = new Map();
   for (const p of paths) {
     if (p.replace(/^zh\//, '') in NO_SHARE) continue;
     await page.goto(p);
@@ -168,6 +215,10 @@ test('Every page in the sitemap has "Share this page" after its title and lede, 
       if (new Set(bs).size > 1) out.push(`buttons differ: ${bs.join(' vs ')}`);
       return out;
     });
+    /* what the button sends (12-16): the page's own conclusion, and no two pages the same */
+    const say = await page.locator('#app [data-shu]').first().getAttribute('data-t');
+    bad.push(...sayFaults(say, lang === 'zh'));
+    if (said.has(say)) bad.push(`the same share text as ${said.get(say)}: ${say}`); said.set(say, p);
     if (bad.length) missing.push(`${p}: ${bad.join('; ')}`);
   }
   expect(missing).toEqual([]);
