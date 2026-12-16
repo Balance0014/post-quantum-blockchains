@@ -200,6 +200,18 @@ test.describe('Overlays on a phone', () => {
     expect(pathOf(page)).toMatch(/\/method\/$/);
   });
 
+  test('Back that never produces a popstate: a link click still goes somewhere', async ({ page, u }) => {
+    // history.back() refused or rate-limited: no popstate comes, and the overlay's wait must not swallow the links
+    await page.addInitScript(() => { history.back = () => {}; });
+    await page.goto(u(''));
+    await page.locator('#fopen').click();
+    await expect(page.locator('#fsheet')).toHaveClass(/open/);
+    await page.locator('#fsheet .fs-x').click();
+    await expect(page.locator('#fsheet')).not.toHaveClass(/open/);
+    await page.locator('a[href*="method/"]').first().evaluate((a) => a.click());
+    await expect.poll(() => pathOf(page), { timeout: 5000 }).toMatch(/\/method\//);
+  });
+
   test('The menu closes on Back; closed another way, or by following a link in it, it leaves nothing behind', async ({ page, u }) => {
     await page.goto(u('method/'));
     await page.goto(u('about/'));

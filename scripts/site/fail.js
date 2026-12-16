@@ -20,7 +20,7 @@ window.pqE = function (k, u) {
     var m = d.createElement("p"), a = d.createElement("a");
     m.id = "pq-fail"; m.setAttribute("role", "status");
     m.style.cssText = "margin:0;padding:10px 16px;background:#2a2938;color:#fff;font:14px/1.4 system-ui,sans-serif;text-align:center";
-    a.href = location.href; a.textContent = pqT[1]; a.style.cssText = "color:#fff;text-decoration:underline;margin-left:.5em";
+    a.href = location.href.split("#")[0]; a.onclick = function (ev) { ev.preventDefault(); location.reload(); }; a.textContent = pqT[1]; a.style.cssText = "color:#fff;text-decoration:underline;margin-left:.5em";
     m.textContent = pqT[0]; m.appendChild(a); d.body.insertBefore(m, d.body.firstChild);
   };
   if (d.body) show(); else d.addEventListener("DOMContentLoaded", show);

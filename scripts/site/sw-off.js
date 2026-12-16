@@ -3,7 +3,7 @@
    --no-sw register nothing. */
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil((async () => {
-  for (const k of await caches.keys()) await caches.delete(k);
+  try { for (const k of await caches.keys()) if (k.startsWith("pq-")) await caches.delete(k); } catch (x) { /* no cache */ }
   await self.registration.unregister();
   for (const c of await self.clients.matchAll({ type: "window" })) c.navigate(c.url).catch(() => {});
 })()));

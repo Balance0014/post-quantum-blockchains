@@ -16,7 +16,8 @@ function startProxy() {
       const hit = (list) => list.find((r) => url.includes(r.match));
       const isDoc = /\/(\?[^/]*)?$/.test(url.split('#')[0]) && /text\/html/.test(req.headers.accept || '');
       // a page's HTML that the host answers badly: doc = { when: (path) => bool, status } or { when, hang: ms }
-      if (isDoc && rules.doc && rules.doc.when(url)) {
+      if (isDoc && rules.doc && rules.doc.when(url) && rules.doc.slow) await new Promise((ok) => setTimeout(ok, rules.doc.slow)); // a slow host: the answer is the real one
+      else if (isDoc && rules.doc && rules.doc.when(url)) {
         if (rules.doc.hang) { await new Promise((ok) => setTimeout(ok, rules.doc.hang)); res.destroy(); return; }
         res.writeHead(rules.doc.status, { 'content-type': 'text/plain' }); res.end(rules.doc.status === 429 ? 'Too Many Requests' : 'Service Unavailable'); return;
       }

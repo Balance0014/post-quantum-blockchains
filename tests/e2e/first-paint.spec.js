@@ -119,6 +119,18 @@ test.describe('A file that does not load', () => {
     });
   }
 
+  test('the reload link reloads from an address with a #', async ({ page, site, u }) => {
+    site.rules.fail.push({ match: 'assets/style.css', status: 503 });
+    await page.goto(site.origin + BASE + u('') + '#chains', { waitUntil: 'load' });
+    await expect(page.locator('#pq-fail')).toBeVisible({ timeout: 10000 });
+    site.rules.fail.length = 0; site.rules.seen.length = 0;
+    await page.evaluate(() => { window.__gone = 1; });
+    await page.locator('#pq-fail a').click();
+    await expect.poll(() => page.evaluate(() => window.__gone).catch(() => undefined), { timeout: 10000 }).toBeUndefined(); // a new document
+    expect(site.rules.seen.some((x) => /\/(zh\/)?$/.test(x.split('?')[0])), 'the page was asked for again').toBe(true);
+    await expect(page.locator('#pq-fail')).toHaveCount(0);
+  });
+
   test('The 404 page: style.css fails, asked once more, then the line; the text is still there', async ({ page, site, u, lang }) => {
     site.rules.fail.push({ match: 'assets/style.css', status: 503 });
     await page.goto(site.origin + BASE + u('no-such-page/'), { waitUntil: 'load' });

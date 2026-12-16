@@ -1505,11 +1505,19 @@ const OVL = {
     OVL.fix = () => { if (u) { if (o.prior) history.replaceState({ pqv: 1 }, "", u); else PLACE.push(u, o.rec); } };
     OVL.then = then || null;
     history.back();
+    /* Back refused, rate-limited or nothing to go back to: no popstate would come, and skip would swallow every link for good */
+    OVL.timer = setTimeout(() => { if (OVL.skip) OVL.done(); }, 500);
+  },
+  /* the entry of an overlay closed another way is gone (its popstate came, or 500 ms passed): run what waited for it */
+  done() {
+    clearTimeout(OVL.timer);
+    OVL.skip = false; const f = OVL.fix, t = OVL.then; OVL.fix = OVL.then = null;
+    if (f) f(); if (t) setTimeout(t, 30); /* a tick later: the browser has finished the traversal (WebKit put the scroll back over a fragment jump) */
   },
 };
 if (!PRE) addEventListener("popstate", (e) => {
   /* the entry just left was an overlay's (Back closed it; or our own history.back() after it was closed another way) */
-  if (OVL.skip) { OVL.skip = false; const f = OVL.fix, t = OVL.then; OVL.fix = OVL.then = null; e.stopImmediatePropagation(); if (f) f(); if (t) setTimeout(t, 30); return; } /* a tick later: the browser has finished the traversal (WebKit put the scroll back over a fragment jump) */
+  if (OVL.skip) { e.stopImmediatePropagation(); OVL.done(); return; }
   const o = OVL.cur;
   if (o && o.pushed && !(history.state && history.state.pqo)) { OVL.cur = null; try { o.close(); } catch (x) { /* already closed */ } if (!o.chosen) e.stopImmediatePropagation(); }
 }, true);
