@@ -2,6 +2,15 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.12 — December 16, 2026
+
+**In short**
+- No stage changes. Nine chains were rechecked against first-hand sources after X posts claimed news their entries lacked: Cardano, Bittensor, Monero, Tezos, Ethereum, Ethereum Classic, BNB Chain, Canton and QoreChain.
+- Added: Cardano's open CIP pull requests #1346 and #1371; Bittensor's same-address key binding (PR #3397), read from mainnet: the call is in runtime v507 and no account had used it at block 9,735,000; Monero's issue #170 and the 9 Dec 2026 straw poll (384-bit classical curves, no decision); Tezos' stateful-accounts post and the full title of draft !228; Ethereum's EIP-8558 (merged as Draft on 15 Dec 2026) and the hegota-devnet-0 configuration; Ethereum Classic's Classix pathway and the three Draft ECIPs in pull request #592; BNB Chain's wallet demo, testnet target and open pull requests #743 and #3927; Canton's Silence Laboratories demonstration.
+- Claims we could not confirm from a first-hand source are listed as unverified: Input Output's roadmap items, Bittensor's 17 Dec 2026 block-key switch, and QoreChain's quantum vault test.
+- Five more chains were rechecked for the December review: Cellframe, qtcchain, Bitway, VeChain and Verona. No stage changes. Verona's SDK note now reflects the v34 upgrade applied on mainnet on 1 Dec 2026 (ML-DSA-65 account keys still accepted, still opt-in) and records four open xion pull requests for validator ML-DSA-65 keys, a verify query, a classical-signature switch and smart-account authenticators; qtcchain's block interval is now 452 s; VeChain's live documentation site (196 pages) was read, with no post-quantum text; Bitway's chain is still unconfirmed, with its only answering node at block 7,082,778 (16 Aug 2026). Cellframe's wallet default (Dilithium) and its block production were rechecked and unchanged.
+- The record of the changes is data/changes/2026-12-16-d.json.
+
 ## 0.7.11 — December 16, 2026
 
 **In short**
