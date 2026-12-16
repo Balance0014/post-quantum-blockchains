@@ -3093,17 +3093,22 @@ const pickWords = (a) => a.filter(Boolean).map((w) => PQSearch.norm(String(w))).
 function pickHTML(k, lab, allLab, all, opts, urlOf) {
   const id = "pk-" + k;
   /* the list of links shows until script has made the field work (data-app="ready"); the field is hidden until then */
-  const nj = `<div class="frow pk-nj" role="group" aria-label="${esc(lab)}"><span class="lab">${esc(lab)}</span><details><summary>${esc(allLab)}<span class="n">${all}</span>${ICON_CHEV}</summary><ul>${opts.map(([v, t, n]) => `<li><a href="${esc(urlOf(v))}">${esc(t)}</a><span class="n">${n}</span></li>`).join("")}</ul></details></div>`;
+  const nj = `<div class="frow pk-nj" role="group" aria-label="${esc(lab)}"><span class="lab">${esc(lab)}</span><details><summary>${esc(allLab)}<span class="n">${all}</span>${ICON_CHEV}</summary><ul>${opts.map(([v, t, n, w, nice]) => `<li data-v="${esc(v)}" data-h="${esc(w)}"${nice ? ` data-t="${esc(nice)}"` : ""}><a href="${esc(urlOf(v))}">${esc(t)}</a><span class="n">${n}</span></li>`).join("")}</ul></details></div>`;
   return nj + `<div class="frow fpick" role="group" aria-label="${esc(lab)}" data-pk="${k}"><span class="lab" id="${id}-l">${esc(lab)}</span>
     <div class="pk"><button type="button" class="pk-b" id="${id}-b" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="${id}-l ${id}-v"><span class="pk-v" id="${id}-v" data-all="${esc(allLab)}">${esc(allLab)}</span>${ICON_CHEV}</button><button type="button" class="pk-x" aria-label="${esc(L("pk_clear")(lab))}" hidden><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
     <div class="pk-p" hidden><input type="text" class="pk-s" role="combobox" aria-expanded="true" aria-controls="${id}-o" aria-autocomplete="list" aria-activedescendant="" aria-label="${esc(lab)}" placeholder="${esc(L("pk_ph"))}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
-    <ul class="pk-o" id="${id}-o" role="listbox" aria-label="${esc(lab)}"><li role="option" id="${id}-0" data-${k}="" data-h="" aria-selected="true"><span class="pk-t">${esc(allLab)}</span><span class="n">${all}</span></li>${opts.map(([v, t, n, w], i) => `<li role="option" id="${id}-${i + 1}" data-${k}="${esc(v)}" data-h="${esc(w)}" aria-selected="false"><span class="pk-t">${esc(t)}</span><span class="n">${n}</span></li>`).join("")}</ul>
+    <ul class="pk-o" id="${id}-o" role="listbox" aria-label="${esc(lab)}" data-all="${all}"></ul>
     <p class="pk-none" role="status" hidden></p><span class="pk-sr sr" role="status" aria-live="polite"></span></div></div></div>`;
 }
 /* wires one picker; onPick(value) is told a choice (after the list has closed); the returned set(value) shows a choice made elsewhere (the address) */
 function pickInit(root, onPick) {
   const b = root.querySelector(".pk-b"), x = root.querySelector(".pk-x"), p = root.querySelector(".pk-p"), inp = root.querySelector(".pk-s"), ul = root.querySelector(".pk-o"),
-    none = root.querySelector(".pk-none"), sr = root.querySelector(".pk-sr"), v = root.querySelector(".pk-v"), os = [...ul.children];
+    none = root.querySelector(".pk-none"), sr = root.querySelector(".pk-sr"), v = root.querySelector(".pk-v");
+  /* the options are made from the list of links the page holds for a browser without script (the field's name and counts are said once in the page's text) */
+  const k = root.dataset.pk, id = "pk-" + k, row = (i, val, h, t, n) => `<li role="option" id="${id}-${i}" data-${k}="${esc(val)}" data-h="${esc(h)}" aria-selected="false"><span class="pk-t">${esc(t)}</span><span class="n">${esc(n)}</span></li>`;
+  ul.innerHTML = row(0, "", "", v.dataset.all, ul.dataset.all) + [...root.previousElementSibling.querySelectorAll("li[data-v]")].map((li, i) => row(i + 1, li.dataset.v, li.dataset.h, li.dataset.t || li.querySelector("a").textContent, li.querySelector(".n").textContent)).join(""); /* html-ok: the field's own options, no page text beyond what the page already holds */
+  ul.firstElementChild.setAttribute("aria-selected", "true");
+  const os = [...ul.children];
   let act = -1, cur = "";
   const vis = () => os.filter((o) => !o.hidden);
   const mark = (i) => { const vs = vis(); act = vs.length ? Math.max(0, Math.min(i, vs.length - 1)) : -1;
@@ -3183,7 +3188,7 @@ function renderX() {
   const moLab = (m) => L("x_month")(...ym(m));
   const chRow = chOpts.length > PICK_MAX ? pickHTML("xc", L("x_clab"), L("x_call"), X.length, chOpts.map(([v, t, n]) => [v, t, n, chWords(v)]), (v) => chainURL(v))
     : xrow("xc", L("x_clab"), L("x_call"), chOpts);
-  const moRow = months.length < 2 ? "" : months.length > PICK_MAX ? pickHTML("xm", L("x_mlab"), L("x_mall"), X.length, moOpts.map(([v, , n]) => [v, moLab(v), n, moWords(v)]), (v) => "#x-" + v)
+  const moRow = months.length < 2 ? "" : months.length > PICK_MAX ? pickHTML("xm", L("x_mlab"), L("x_mall"), X.length, moOpts.map(([v, , n]) => [v, v, n, moWords(v), moLab(v)]), (v) => "#x-" + v)
     : xrow("xm", L("x_mlab"), L("x_mall"), moOpts);
   const filters = `<div class="filters">${xrow("xt", L("x_filter"), L("x_all"), types.map((k) => [k, L("xt_type")[k], X.filter((t) => t.type === k).length]))}${chRow}${moRow}</div>`;
   put("app", () => `<div class="page">
