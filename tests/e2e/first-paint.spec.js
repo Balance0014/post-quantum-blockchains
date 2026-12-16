@@ -24,7 +24,7 @@ async function firstPaint(page, path, t0) {
     // an engine that reports no paint entry yet (WebKit, while the HTML is still arriving), or one late: the pixels decide. A blank page is a
     // few hundred bytes of PNG; a page with text and the site's colours is far more
     if (r && r.path.endsWith(path) && (r.at == null || r.at >= LIMIT) && r.text > 30 && r.vis !== 'hidden') {
-      const png = await page.screenshot({ timeout: 3000 }).catch(() => null);
+      const png = await page.screenshot({ timeout: 3000 }).catch(() => null); // short on purpose, in CI too: a screenshot waits for the fonts held back here, and a longer wait uses up this test's own limit
       if (png && png.length > 6000) return { ...r, at: Date.now() - t0, waited: Date.now() - t0, byPixels: true };
     }
     last = r;
@@ -128,9 +128,10 @@ test.describe('A file that does not load', () => {
     site.rules.fail.length = 0; site.rules.seen.length = 0;
     await page.evaluate(() => { window.__gone = 1; });
     await page.locator('#pq-fail a').click();
-    await expect.poll(() => page.evaluate(() => window.__gone).catch(() => undefined), { timeout: 10000 }).toBeUndefined(); // a new document
+    // a new document: the evaluate must answer (an evaluate that throws while the page is being replaced is not an answer) and the old marker be gone
+    await expect.poll(() => page.evaluate(() => (window.__gone ? 'old' : document.readyState)).catch(() => 'navigating'), { timeout: process.env.CI ? 30000 : 10000 }).toBe('complete');
     expect(site.rules.seen.some((x) => /\/(zh\/)?$/.test(x.split('?')[0])), 'the page was asked for again').toBe(true);
-    await expect(page.locator('#pq-fail')).toHaveCount(0);
+    await expect(page.locator('#pq-fail')).toHaveCount(0, { timeout: process.env.CI ? 20000 : 7000 });
   });
 
   test('The 404 page: style.css fails, asked once more, then the line; the text is still there', async ({ page, site, u, lang }) => {
@@ -140,4 +141,22 @@ test.describe('A file that does not load', () => {
     await expect(page.locator('.nf-l:not([hidden]) h1')).toBeVisible();
     expect(lang).toBeTruthy();
   });
+});
+
+// The theme is right from the first line of the page (12-16): the address-bar colour and the canvas colour scheme follow the chosen
+// theme before style.css or app.js has loaded, so a light page does not open with the dark bar (then flip when app.js runs) and a
+// dark page on a light system does not open on a white canvas. Neither file is let through here.
+test.describe('The chosen theme is set before any style or script arrives', () => {
+  for (const [pname, path] of [['home', ''], ['404', 'no-such-page/']]) {
+    for (const [theme, bar] of [['light', '#f8f8fb'], ['dark', '#0d0c13']]) {
+      test(`${pname} page, ${theme} chosen, system the other way`, async ({ page, site, u }) => {
+        site.rules.fail.push({ match: 'assets/style.css', status: 503 }, { match: 'assets/app.js', status: 503 });
+        await page.emulateMedia({ colorScheme: theme === 'light' ? 'dark' : 'light' });
+        await page.addInitScript((t) => { try { localStorage.setItem('pq-theme', t); } catch (e) { /* blocked */ } }, theme);
+        await page.goto(site.origin + BASE + u(path), { waitUntil: 'domcontentloaded' });
+        expect(await page.evaluate(() => [document.documentElement.getAttribute('data-theme'),
+          document.querySelector('meta[name="color-scheme"]').content, document.querySelector('meta[name="theme-color"]').content])).toEqual([theme, theme, bar]);
+      });
+    }
+  }
 });

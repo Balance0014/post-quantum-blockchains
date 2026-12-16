@@ -32,6 +32,13 @@ class Descriptions(unittest.TestCase):
         self.assertEqual(len(errs), 1)
         self.assertIn('chart label', errs[0])
 
+    def test_description_must_end_a_sentence(self):
+        self.assertTrue(self.check(page('Research, an official roadmap or plan exists, but nothing is merged into the proposal repository…', '')))
+        self.assertTrue(self.check(page('Stage 1 means a roadmap exists, but nothing is merged and', '')))
+        self.assertTrue(self.check(page('有研究，也有路线图，但还没有合并的', '')))
+        self.assertEqual(self.check(page('名字（例如 Rainbow）', '')), [])
+        self.assertEqual(self.check(page('Not a NIST standard (for example Rainbow)', '')), [])
+
     def test_descriptions_must_match(self):
         self.assertTrue(self.check(page('One text.', '', og='Another text.')))
 

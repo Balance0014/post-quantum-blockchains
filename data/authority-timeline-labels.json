@@ -20,7 +20,8 @@
   "Cybersecurity and Infrastructure Security Agency (CISA)": "美国网络安全与基础设施安全局（CISA）",
   "The White House (Executive Order 14412; published in the Federal Register 2026-06-25)": "白宫（第 14412 号行政令，2026-06-25 刊登于联邦公报）",
   "Australian Signals Directorate (ACSC)": "澳大利亚信号局（ASD）",
-  "EU PQC Workstream (NIS Cooperation Group)": "欧盟抗量子工作组（NIS 合作小组）"
+  "EU PQC Workstream (NIS Cooperation Group)": "欧盟抗量子工作组（NIS 合作小组）",
+  "Office of the National Cyber Director (ONCD), National Security Agency (NSA) and Cybersecurity and Infrastructure Security Agency (CISA)": "美国国家网络总监办公室（ONCD）、美国国家安全局（NSA）和美国网络安全与基础设施安全局（CISA）"
  },
  "labels": {
   "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2022/05/04/national-security-memorandum-on-promoting-united-states-leadership-in-quantum-computing-while-mitigating-risks-to-vulnerable-cryptographic-systems/": {
@@ -42,6 +43,10 @@
   "https://csrc.nist.gov/pubs/ir/8547/final": {
    "en": "NIST IR 8547",
    "zh": "NIST IR 8547"
+  },
+  "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities": {
+   "en": "Joint statement",
+   "zh": "联合声明"
   }
  },
  "schedule": {

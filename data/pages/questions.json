@@ -122,8 +122,8 @@
    "body": [
     {
      "p": {
-      "en": "Only chains at stage 4 or 5 offer a post-quantum step today; the home table shows each chain's stage.",
-      "zh": "只有阶段 4、5 的链今天有可做的抗量子步骤；首页表格列出每条链的阶段。"
+      "en": "On a chain below stage 4 there is no post-quantum step to take yet. Only chains at stage 4 or 5 offer one today; the home table shows each chain's stage.",
+      "zh": "阶段低于 4 的链，今天还没有可做的抗量子步骤；只有阶段 4、5 的链有，首页表格列出每条链的阶段。"
      }
     },
     {

@@ -2,6 +2,20 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.11 — December 16, 2026
+
+**In short**
+- The Blockchain Association's joint letter of 9 Dec 2026, in which 83 organizations pledge to support open research, build on NIST's post-quantum standards as applicable and publish post-quantum roadmaps, is recorded for the 15 chains whose own foundation, core developer or main company signed it: Aptos, Avalanche, Filecoin, Hedera, Injective, NEAR, Sei, Stacks, Starknet, Stellar, Sui, Theta, X Layer, XRP Ledger and Zcash. Each row says who signed and what they pledged, and is not counted as progress: a pledge to publish a roadmap is not a roadmap, so no stage changes.
+- Theta and Injective said that nothing public exists; both texts now also say that a pledge was signed and still no roadmap, proposal or code is public.
+- No stage changes. Facts added from first-hand sources: Hedera (official roadmap of 10 Dec 2026 with ML-DSA-87 account keys on testnet in Q1 2027; three draft HIP pull requests, none merged), Stacks (roadmap of 4 Dec 2026 and draft SIP pull request #287; the mainnet demo is a contract, not a protocol feature), Flare (official plan of 14 Dec 2026, no testnet named), Stellar (stage 2 moved up to Q1 2027), Solana (Foundation update of 14 Dec 2026), Algorand (roadmap and go-algorand v5.1.2, ML-DSA groundwork not enabled), QoreChain (source of v3.2.10, which mainnet has run since 9 Dec 2026).
+- Mantle stays at 0: its X account said on 15 Dec 2026 that it is working on post-quantum protection, and no roadmap document, proposal or code was found on its own site, docs or repositories. The old text that said there was no statement and that Ethereum's work is not a Mantle plan is removed.
+- Theta, Hedera, Mantle, Flare, Stacks, Stellar, Solana, Algorand, Sui, QoreChain and QuantumCoin were rechecked on 16 Dec 2026 and carry that review date.
+- The official timeline adds the joint statement of ONCD, NSA and CISA of 2 Dec 2026 (page of CISA), with its original wording.
+
+**Details**
+- The change list of this release is data/changes/2026-12-16-c.json.
+- Data version 0.7.11; the archive of 0.7.11 is added.
+
 ## 0.7.10 — December 16, 2026
 
 **In short**
