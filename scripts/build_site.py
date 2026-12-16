@@ -790,7 +790,9 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
                 'reason': c['network'].get('no_probe_reason'), 'own': c['network'].get('source_kind'), 'check': xchk},
         'timeline': [{'date': m.get('date'), 'type': m['type'], 'grade': m.get('grade', 'primary'), 'en': m['name'], 'zh': m.get('zh'),
                       'status': m.get('status'), 'url': m.get('source_url'), 'arc': archived(m.get('source_url')), 'checked': bool(m.get('checked')), 'np': m.get('progress') is False,
-                      'grp': m.get('group')}
+                      'grp': m.get('group'),
+                      # 0.7.14 (A8): a mainnet step of a chain whose mainnet has no post-quantum signatures yet is a plan, and is tagged "Planned"
+                      'plan': m['type'] == 'mainnet' and c['stage'] < 4}
                      for m in c.get('milestones', []) if m.get('verified', True)],
         'closed': [{'date': x.get('date'), 'en': x['name'], 'zh': x.get('zh'), 'url': x.get('url')} for x in c.get('closed_unmerged') or []],
         'nothing': c.get('nothing_public'), 'tool': c.get('pq_tool'),
@@ -1272,7 +1274,10 @@ def attention_view(views):
         months.append(m[:7] + ([m[7], calendar.monthrange(int(k[:4]), int(k[5:]))[1]] if not m[5] else []))
     return {'weeks': [[w['week'], w['en'], w['zh'], w['other'], w['ratio'], int(w['complete']), w['flag'] and w['week']] for w in weeks],
             'months': months,
-            'spark': [[w['week'], w['all']] for w in weeks if w['complete']][-12:],  # the home card's 12-week line
+            # the home card's line: twelve 7-day totals, each dated by its last day, the newest being the figure beside it (0.7.14: it used to
+            # end on the last complete Monday-Sunday week, a week before the figure's own window)
+            'spark': [[seg[-1]['date'], sum(x['all'] for x in seg)] for seg in
+                      (daily['days'][len(daily['days']) - 7 * (i + 1):len(daily['days']) - 7 * i] for i in range(11, -1, -1)) if len(seg) == 7],
             'last7': {**AT.last7(daily['days'], weeks), **summ['last7']}, 'days_in_last': sum(1 for x in daily['days'] if AT.monday(x['date']) == weeks[-1]['week']),
             'growth': round(last52 / y2023, 1) if y2023 else None, 'last52': last52, 'y2023': y2023,
             'episodes': eps, 'pending': other, 'flags': flags,
@@ -2428,7 +2433,7 @@ def recent_events(views, upto, days=90):
     have the same date, the same source and the same group text, when there are two or more: one line with the count and the chains
     by name, made from the data (0.7.11: the 15 chains that signed the same joint letter). Chain pages keep their own rows."""
     lo = (date.fromisoformat(upto) - timedelta(days=days)).isoformat()
-    out = [{'id': v['id'], 'date': t['date'], 'type': t['type'], 'en': t['en'], 'zh': t.get('zh'), 'url': t.get('url'), 'np': t.get('np'), 'grp': t.get('grp')}
+    out = [{'id': v['id'], 'date': t['date'], 'type': t['type'], 'en': t['en'], 'zh': t.get('zh'), 'url': t.get('url'), 'np': t.get('np'), 'grp': t.get('grp'), 'plan': t.get('plan')}
            for v in views for t in v['timeline'] if t.get('date') and len(t['date']) == 10 and lo < t['date'] <= upto]
     sets = {}
     for e in out:
@@ -2554,8 +2559,12 @@ def main():
     recent = recent_events(views, release['date'])
     # /changes/ top line (12-03): the stage changes of the last 90 days, from the stage history, newest first (no release numbers)
     lo90 = (date.fromisoformat(release['date']) - timedelta(days=90)).isoformat()
-    stage90 = sorted(({'id': v['id'], 'from': h['from'], 'to': h['to'], 'date': h['date'], 'url': h.get('url')} for v in views
-                      for h in v['history'] if h.get('from') is not None and lo90 < h['date'] <= release['date']), key=lambda x: (x['date'], x['id']), reverse=True)
+    # 0.7.14 (A8): each change carries the day of the event that triggered it ('event': the date of the chain's timeline entry with the
+    # same source address, or None) as well as the day we rated it ('date'); the page leads with the event's day
+    stage90 = sorted(({'id': v['id'], 'from': h['from'], 'to': h['to'], 'date': h['date'], 'url': h.get('url'),
+                       'event': next((t['date'] for t in v['timeline'] if h.get('url') and t.get('url') == h['url'] and t.get('date') and t['date'] <= h['date']), None)}
+                      for v in views for h in v['history'] if h.get('from') is not None and lo90 < h['date'] <= release['date']),
+                     key=lambda x: (x['event'] or x['date'], x['id']), reverse=True)
     asof = data_as_of(views, checked)
     # the news style (requirement §8; 0.7.8 item 13): the stage changes of the last 30 days and the new progress of the last 7,
     # each with ready images at deploy and an entry on /changes/, the chain page and the image maker
