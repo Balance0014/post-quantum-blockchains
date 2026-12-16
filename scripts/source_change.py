@@ -7,9 +7,14 @@ one short line per source (never a whole page, so a page that changes every day 
 
   release  a GitHub release page: when it was published, draft, pre-release, its name; "gone" when it was deleted
   issue    a GitHub issue: open or closed (and why), its title
+  pull     a GitHub pull request, cited as a source or an extra source: open, merged or closed, draft or ready for review,
+           its title (so a number assigned to a proposal shows as a new title)
   proposal a proposal file on GitHub (.md, .mediawiki, .mdx) or an eips.ethereum.org page, read from the default
            branch: its Status line (Draft, Review, Final, ...); "gone" when the file moved or was deleted
 
+A pull request or issue that was renamed, merged, closed, reopened or marked ready since the last check is reported with
+"needs its own dated entry": the event gets its own milestone, dated the day it happened and with its own primary source,
+and the earlier milestone's status text is kept accurate (a number assignment or a merge changes no stage; docs/stages.md).
 The lines are kept in data/source-state.json. The first run only records them. After that a difference is listed in the
 report; the patrol adds the report to its one issue for a person and commits the new lines. Nothing on the site changes.
 
@@ -33,6 +38,7 @@ STATE = ROOT / 'data' / 'source-state.json'
 REPO = r'([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)'
 RELEASE = re.compile(rf'https://github\.com/{REPO}/releases/tag/([^?#]+)$')
 ISSUE = re.compile(rf'https://github\.com/{REPO}/issues/(\d+)(?:[/#?].*)?$')
+PULL = re.compile(rf'https://github\.com/{REPO}/pull/(\d+)(?:[/#?].*)?$')
 FILE = re.compile(rf'https://github\.com/{REPO}/blob/[^/]+/(\S+?\.(?:md|mdx|mediawiki))(?:[?#].*)?$')
 EIP = re.compile(r'https://eips\.ethereum\.org/EIPS/(eip-\d+)/?$')
 STATUS_LINE = re.compile(r'^\s*\|?\s*(?:status)\s*[:|]\s*(.+?)\s*\|?\s*$', re.I | re.M)
@@ -45,8 +51,15 @@ def kinds(chains):
     out = {}
     for c in chains:
         for m in c.get('milestones') or []:
+            for x in m.get('extra_sources') or []:
+                # a pull request cited as an extra source is followed too; one address per pull request
+                x = x if isinstance(x, str) else (x.get('url') or '')
+                if (a := PULL.match(x)):
+                    out[f'https://github.com/{a.group(1)}/pull/{a.group(2)}'] = ('pull', (a.group(1), a.group(2)))
             u = m.get('source_url') or ''
-            if (a := RELEASE.match(u)):
+            if (a := PULL.match(u)):
+                out[f'https://github.com/{a.group(1)}/pull/{a.group(2)}'] = ('pull', (a.group(1), a.group(2)))
+            elif (a := RELEASE.match(u)):
                 out[u] = ('release', (a.group(1), urllib.parse.unquote(a.group(2))))
             elif (a := ISSUE.match(u)):
                 out[u] = ('issue', (a.group(1), a.group(2)))
@@ -73,6 +86,40 @@ def issue_line(it):
     return '|'.join([it['state'], str(it.get('state_reason')), (it.get('title') or '').strip()])
 
 
+def pull_line(pr):
+    """state (open, merged or closed), draft or ready, title"""
+    state = 'merged' if pr.get('merged_at') else pr['state']
+    return '|'.join([state, 'draft' if state == 'open' and pr.get('draft') else 'ready', (pr.get('title') or '').strip()])
+
+
+def events(kind, before, after):
+    """What happened to a pull request or issue between two lines, in words ([] for other kinds or when only text we
+    do not follow changed). A change of title is "renamed": that is how a BIP, CIP or HIP number shows up."""
+    if kind not in ('pull', 'issue'):
+        return []
+    b, a = before.split('|', 2), after.split('|', 2)
+    if len(b) < 3 or len(a) < 3:
+        return []
+    out = []
+    if kind == 'pull':
+        (bs, bd, bt), (as_, ad, at) = b, a
+        if as_ != bs:
+            out.append({'merged': 'merged', 'closed': 'closed', 'open': 'reopened'}[as_] if as_ in ('merged', 'closed', 'open') else as_)
+        elif bd != ad:
+            out.append('marked ready for review' if ad == 'ready' else 'turned back into a draft')
+    else:
+        (bs, br, bt), (as_, ar, at) = b, a
+        if as_ != bs:
+            out.append('closed' if as_ == 'closed' else 'reopened')
+    if bt != at:
+        out.append('renamed')
+    return out
+
+
+NEEDS_ENTRY = ('needs its own dated entry: add a milestone dated the day it happened, with its own primary source, and keep the '
+               'earlier milestone\'s status text accurate (docs/stages.md)')
+
+
 def is_404(e):
     return 'HTTP Error 404' in str(e)
 
@@ -88,6 +135,9 @@ def read(kind, args):
         if kind == 'issue':
             it, _ = patrol.gh(f'repos/{repo}/issues/{what}')
             return issue_line(it)
+        if kind == 'pull':
+            pr, _ = patrol.gh(f'repos/{repo}/pulls/{what}')
+            return pull_line(pr)
         raw, _ = patrol.http(f'https://raw.githubusercontent.com/{repo}/HEAD/{what}')
         return status_line(raw)
     except RuntimeError as e:
@@ -106,9 +156,11 @@ def report_text(rows, kinds_by_url, failed):
              'A source that a milestone rests on has a different status, release page or title than at the last check. '
              'Read the source, then update the milestone text in data/chains.json if it no longer says what the source says. '
              'A change here does not change a stage by itself: docs/stages.md decides.', '',
-             '| Kind | Source | Before | Now |', '|---|---|---|---|']
+             '| Kind | Source | Before | Now | What to do |', '|---|---|---|---|---|']
     for u, a, b in rows:
-        lines.append(f"| {kinds_by_url[u][0]} | {u} | {a.replace('|', '/')} | {b.replace('|', '/')} |")
+        ev = events(kinds_by_url[u][0], a, b)
+        todo = f"{', '.join(ev)}: {NEEDS_ENTRY}" if ev else 'Read the source and update the text if it differs.'
+        lines.append(f"| {kinds_by_url[u][0]} | {u} | {a.replace('|', '/')} | {b.replace('|', '/')} | {todo} |")
     if failed:
         lines += ['', 'Lookups that failed this run (their old lines are kept): ' + ', '.join(f'{u} ({e})' for u, e in failed)]
     return '\n'.join(lines) + '\n'

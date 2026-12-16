@@ -22,8 +22,12 @@ import patrol
 
 ROOT = Path(__file__).resolve().parents[1]
 PR_URL = re.compile(r'https://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)/pull/(\d+)(?:[/#?].*)?$')
-# "not merged", "unmerged", "without merge", "without merging" say a pull request is not merged
-NOT_MERGED = re.compile(r'\bnot merged\b|\bunmerged\b|\bwithout merg', re.I)
+# "not merged", "not yet merged", "unmerged", "without merge", "without merging", "none merged", "none of them is merged",
+# "no pull request merged" say a pull request is not merged
+NOT_MERGED = re.compile(r'\bnot (?:yet )?merged\b|\bunmerged\b|\bwithout merg|\bnone (?:of them )?(?:(?:is|are|was|were|has been|have been) )?(?:yet )?merged\b'
+                        r'|\bno [\w ]{0,30}?merged\b', re.I)
+# a title or a name quoted in the text ("... (DRAFT)") is not the state of the pull request
+QUOTED = re.compile(r'"[^"]*"|\u201c[^\u201d]*\u201d|\u300c[^\u300d]*\u300d')
 # a GitHub draft, as the site writes it: "Draft pull request", "as a Draft pull request", "(draft, open)", "draft, open"
 DRAFT = re.compile(r'\bdraft pull request\b|\(draft\b|\bdraft, open\b|\bpull request \(draft\b', re.I)
 
@@ -32,7 +36,7 @@ def stored_state(m):
     """(state, draft) that the milestone's English status text gives: state is merged, closed, open or None (unreadable);
     draft is True when the name or status calls it a draft pull request."""
     text = ((m.get('status') or {}).get('en') or '')
-    draft = bool(DRAFT.search(text) or DRAFT.search(m.get('name') or ''))
+    draft = bool(DRAFT.search(QUOTED.sub('', text)) or DRAFT.search(QUOTED.sub('', m.get('name') or '')))
     if re.search(r'\bmerged\b', text, re.I) and not NOT_MERGED.search(text):
         return 'merged', draft
     if re.search(r'\bclosed\b', text, re.I):
