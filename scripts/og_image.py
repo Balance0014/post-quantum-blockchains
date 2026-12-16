@@ -43,7 +43,7 @@ def load():
 PAGE = """<!doctype html><meta charset="utf-8"><style>*{margin:0}html,body{overflow:hidden;background:#0d0c15}canvas{display:block}</style>
 <canvas id="c"></canvas><script>const lang = %s, D = %s; window.PQ = D;</script>
 <script src="say.js"></script><script src="cards.js"></script>
-<script>PQCards.SIZES.gh = [1280, 640];
+<script>PQCards.fontWait = 120000; PQCards.SIZES.gh = [1280, 640];
 PQCards.draw(%s, document.getElementById("c")).then(() => { if (PQCards.cuts.length) document.body.innerHTML = ""; });</script>
 """
 
