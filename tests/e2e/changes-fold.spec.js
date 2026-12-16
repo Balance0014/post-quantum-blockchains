@@ -39,4 +39,20 @@ test.describe('/changes/: milestones first, the rest folded', () => {
     const h = await page.evaluate(() => document.documentElement.scrollHeight);
     expect(h, 'page height in px on a phone').toBeLessThan(9000);
   });
+
+  test('on a phone the progress list starts within one and a half screens; a day with many chains shows a few, the rest behind Show all', async ({ page, u, phone }) => {
+    await page.goto(u('changes/'));
+    const vh = page.viewportSize().height;
+    if (phone) expect(await page.locator('.lp-tab').evaluate((t) => t.getBoundingClientRect().top + scrollY), 'where the progress list starts').toBeLessThan(1.5 * vh);
+    const day = page.locator('.rel-ch').filter({ has: page.locator('.rel-x') }).first();
+    const total = await day.locator('li').count();
+    expect(total).toBeGreaterThan(8);
+    await expect(day.locator('li:visible')).toHaveCount(8);
+    const btn = day.locator('xpath=following-sibling::button[@data-rel]');
+    if (phone) expect((await btn.boundingBox()).height).toBeGreaterThanOrEqual(43.5);
+    await btn.click();
+    await expect(day.locator('li:visible')).toHaveCount(total);
+    await btn.click();
+    await expect(day.locator('li:visible')).toHaveCount(8);
+  });
 });

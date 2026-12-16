@@ -130,7 +130,7 @@ f.addEventListener("submit",function(e){e.preventDefault();var q=i.value.trim(),
 if(!n){location.href=home+"#chains";return}
 var res=find(q);if(res.go){location.href=home+"chains/"+res.go.id+"/";return}
 if(res.hits.length){location.href=home+"#chains?q="+encodeURIComponent(q.slice(0,80));return}
-if(res.token){var tt=res.token;r.appendChild(el("b",null,T.nf_token.replace("{n}",zh?tt[1]:tt[0]).replace("{s}",tt[2]).replace("{r}",zh?tt[4]:tt[3].toLowerCase())))}
+if(res.token){var tt=res.token;r.appendChild(el("b",null,T.nf_token.replace("{n}",zh&&tt[1]?tt[1]:tt[0]).replace("{s}",tt[2]).replace("{r}",zh?R[tt[3]][1]:R[tt[3]][0].toLowerCase())))}
 else{r.appendChild(el("b",null,T.nf_none.replace("{q}",q.slice(0,40))));r.appendChild(document.createTextNode(" "));
 if(PQ.test(q)){var s=el("span","dym"),a=el("a",null,T.nf_native+" →");a.href=home+"#chains?cat=native";s.appendChild(a);r.appendChild(s)}else dym(r,suggest(n));
 r.appendChild(document.createTextNode(" "+T.nf_hint))}
@@ -2575,11 +2575,17 @@ def main():
                        for x in data.get('not_listed', []) if mrank.get(x['coingecko_id'])), key=lambda x: x['rank'])
 
     # The best-known coins that are tokens, not chains (the data's own list of coins left out, by market rank): a search for one says so
-    # instead of offering a near miss. [name, Chinese name, symbol, reason in English, reason in Chinese]
-    TOKEN_N = 40
-    tokens = [[(x['name']['en'] if isinstance(x['name'], dict) else x['name']), (x['name']['zh'] if isinstance(x['name'], dict) else x['name']),
-               (x['symbol']['en'] if isinstance(x['symbol'], dict) else x['symbol']) or x['symbol']['zh'], x['reason']['en'], x['reason']['zh']]
-              for x in left_out[:TOKEN_N]]
+    # instead of offering a near miss. Rows: [English name, Chinese name when it differs, symbol, index into the reasons]; the reasons are
+    # [English, Chinese] pairs, each once. Only the home page (its two search boxes) and the 404 page carry them.
+    TOKEN_N = 25
+    tok_reasons, tokens = [], []
+    for x in left_out[:TOKEN_N]:
+        nm = x['name'] if isinstance(x['name'], dict) else {'en': x['name'], 'zh': x['name']}
+        sy = x['symbol']['en'] or x['symbol']['zh'] if isinstance(x['symbol'], dict) else x['symbol']
+        r = [x['reason']['en'], x['reason']['zh']]
+        if r not in tok_reasons:
+            tok_reasons.append(r)
+        tokens.append([nm['en'], nm['zh'] if nm['zh'] != nm['en'] else '', sy, tok_reasons.index(r)])
 
     asset_src = {name: (SITE_SRC / name).read_bytes() for name in ('app.js', 'style.css', 'cards.js')}
     # the one chain search (search.js, PQSearch) goes in front of app.js, which calls it; the 404 page inlines it
@@ -2597,7 +2603,7 @@ def main():
     pages = []  # (lang, rel path, window.PQ data, title, description, json-ld: one object, a list of them, or None)
     for lang in ('en', 'zh'):
         t = TEXT[lang]
-        common = {'tokens': tokens, 'lang': lang, 'base': base, 'repo': REPO, 'chips': CHIPS, 'checked': checked, 'mcap_date': mcap_date,
+        common = {'lang': lang, 'base': base, 'repo': REPO, 'chips': CHIPS, 'checked': checked, 'mcap_date': mcap_date,
                   'has_changes': bool(changes), 'data_url': REPO + '/tree/main/data', 'chain_count': len(views), 'top_n': TOP_N,
                   'release': release, 'examples': examples, 'site_url': ORIGIN + path_for(lang, ''), 'site_root': ORIGIN + path_for('en', ''), 'public_root': ORIGIN + PUBLIC_BASE,
                   'asof': asof, 'method': method_versions[-1]['version'], 'shots': shots, 'logo_svg': LOGO_SVG,
@@ -2606,7 +2612,7 @@ def main():
                   'gloss': [{'t': x['term'][lang], 'd': x['def'][lang], 'm': x['match'][lang]} for x in gloss]}
         hq, ha = home_answer(views, head, asof, lang)
         home_faq = home_faq_ld(hq, flat(ha, lang), asof, ORIGIN + path_for(lang, ''), lang)
-        home = dict(common, page='home', ans={'q': hq, 'a': ha}, xs=xs, head=head, recent3=[e for e in recent if not e['np']], att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views])
+        home = dict(common, tokens=tokens, tokr=[r[1 if lang == 'zh' else 0] for r in tok_reasons], page='home', ans={'q': hq, 'a': ha}, xs=xs, head=head, recent3=[e for e in recent if not e['np']], att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views])
         home['recent3'] = one_per_chain(home['recent3'])
         site_ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': t['brand'], 'url': ORIGIN + path_for(lang, ''),
                    'inLanguage': 'zh-Hans' if lang == 'zh' else 'en'}
@@ -2954,7 +2960,7 @@ def main():
         # matches as the table does (names, tickers, aliases, near misses, algorithms and labels): an exact name opens the
         # chain, any match opens the table filtered by it, and no match says so here with the closest names, as the home page does
         + '<script>' + SEARCH_JS.replace('</', '<\\/') + '</script>'
-        + '<script>(function(){var K=' + json.dumps(tokens, ensure_ascii=False) + ',C=' + nf_data + ',X=' + nf_text + ',B=' + json.dumps(base) + ';' + NF_JS + '})()</script>'
+        + '<script>(function(){var K=' + json.dumps(tokens, ensure_ascii=False) + ',R=' + json.dumps(tok_reasons, ensure_ascii=False) + ',C=' + nf_data + ',X=' + nf_text + ',B=' + json.dumps(base) + ';' + NF_JS + '})()</script>'
         + (CF_BEACON if args.analytics else '') + '</body></html>\n', encoding='utf-8')
     nf404 = out / '404.html'
     nf404.write_text(add_csp(nf404.read_text(encoding='utf-8'), args.analytics), encoding='utf-8')
