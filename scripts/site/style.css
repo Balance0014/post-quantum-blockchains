@@ -2359,3 +2359,26 @@ details[open]>summary:not(:has(svg)):not(:has(.chev))::after{transform:translate
   .lp-strip h2 a,th>a,td>a,th .zh-keep>a,.m-more p>a,.ab-fix .zh-keep>a{display:inline-block;padding-block:14px;margin-block:-14px;position:relative;z-index:1}
   .lp-strip h2 a::after,th>a::after,td>a::after,th .zh-keep>a::after,.m-more p>a::after,.ab-fix .zh-keep>a::after{display:none}
 }
+
+/* 0.7.14 (A11): the data page opens on three cards, one action each, then the credit line, then one embed snippet; the long reference is folded */
+.dpage .lede{margin:0}
+.dcards{align-items:start;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);margin:var(--sp-4) 0}
+@media (max-width:760px){.dcards{grid-template-columns:minmax(0,1fr)}}
+.dcard{display:grid;gap:var(--sp-2);align-content:start;padding:var(--sp-4)}
+.dcard h2{font-size:var(--t-md,16px);margin:0}
+.dcard p{margin:0;color:var(--ink-2);font-size:var(--t-sm)}
+.dcard .btn{justify-self:start}
+.dcard .more-l{font-size:var(--t-sm)}
+.dcode{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--sunk);font-size:var(--t-xs);overflow-wrap:anywhere;white-space:pre-wrap}
+.dpage .dcb-f{margin-top:var(--sp-2)}
+.citesw{display:grid;gap:var(--sp-2)}
+.citesw .seg{justify-self:start}
+details.dref{margin-top:var(--sp-5)}
+details.dref > summary h2{font-size:var(--t-md,16px)}
+.dpage .dref h3{font-size:var(--t-md,16px);margin:var(--sp-3) 0 0}
+.emb-prev:has(img){min-height:0}
+/* the chart block of /attention/: download, credit, embed and cite in three lines */
+.dcb{display:grid;gap:var(--sp-3);max-width:none}
+.dcb-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3)}
+.dcb-l{font-size:var(--t-xs);font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;min-width:92px}
+.dcb-row .snip{flex:1 1 320px}

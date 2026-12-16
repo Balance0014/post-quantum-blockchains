@@ -238,7 +238,7 @@ const UI = {
     at_ev_q: (n, r, b) => `${n} posts that week, ${r} times the usual level; ${b == null ? "not back to the usual level yet" : b > 12 ? "stayed above the earlier level for months" : b === 1 ? "back to the usual level the next week" : `back to the usual level after ${b} weeks`}.`,
     at_ev_run: (n, d, k) => `${n} posts on ${d}. This week so far (day ${k} of 7): not compared yet.`,
     at_ev_nopk: (n, d) => `${n} posts on ${d}; that week did not reach the peak rule.`, at_ev_fl: (n) => `${n} posts that week.`, at_ev_flk: "Flagged week",
-    at_dl_h: "Download, cite and embed", at_dl_w: "Weekly CSV", at_dl_d: "Daily CSV", at_dl_wj: "Weekly JSON", at_dl_dj: "Daily JSON", at_cite_h: "Cite this",
+    at_dl_h: "Download, credit and embed", at_ec: "Embed or cite this chart", at_dl_w: "Weekly CSV", at_dl_d: "Daily CSV", at_dl_wj: "Weekly JSON", at_dl_dj: "Daily JSON", at_cite_h: "Cite this",
     at_cite_acc: (v, d) => `, data version ${v}, data to ${d}.`,
     at_cite: (n, a, b, up, p, x) => `Quantum attention: ${n} posts on X mentioning quantum and crypto keywords from ${a} to ${b}, ${up ? "up" : "down"} ${p}% on the 7 days before and ${x} times the weekly average of the 52 weeks before. Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)`,
     at_lic: "",
@@ -588,7 +588,7 @@ const UI = {
     at_ev_q: (n, r, b) => `这一周 ${n} 条，是平时的 ${r} 倍；${b == null ? "还没回到平时水平" : b > 12 ? "之后几个月都高于原来水平" : `${b} 周后回到平时水平`}。`,
     at_ev_run: (n, d, k) => `${d} 当天 ${n} 条。本周至今（第 ${k}/7 天），暂不比较。`,
     at_ev_nopk: (n, d) => `${d} 当天 ${n} 条；那一周没有达到高峰标准。`, at_ev_fl: (n) => `这一周 ${n} 条。`, at_ev_flk: "标记周",
-    at_dl_h: "下载、引用和嵌入", at_dl_w: "按周 CSV", at_dl_d: "按天 CSV", at_dl_wj: "按周 JSON", at_dl_dj: "按天 JSON", at_cite_h: "引用这句",
+    at_dl_h: "下载、署名和嵌入", at_ec: "嵌入或引用这张图", at_dl_w: "按周 CSV", at_dl_d: "按天 CSV", at_dl_wj: "按周 JSON", at_dl_dj: "按天 JSON", at_cite_h: "引用这句",
     at_cite_acc: (v, d) => `，数据版本 ${v}，数据截至 ${d}。`,
     at_cite: (n, a, b, up, p, x) => `量子关注度：${a} 至 ${b} 这 7 天，X 上提到量子和加密关键词的帖子有 ${n} 条，比前 7 天${up ? "多" : "少"} ${p}%，是此前 52 周周均的 ${x} 倍。出处：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014）`,
     at_lic: "",
@@ -879,7 +879,17 @@ Object.assign(UI.zh, {
 /* data page, embeds and license: strings kept together so both languages stay in step */
 Object.assign(UI.en, {
   dp_eyebrow: "Data & AI", dp_h: "Data, API and embeds",
-  data_ai: "For AI: llms.txt", dp_toc: [["files", "Download"], ["api", "API"], ["fields", "Fields"], ["csv", "CSV columns"], ["embed", "Embed"], ["license", "License"], ["cite", "Cite"]],
+  dp_lede: "Free, commercial use included, credit required. No key.",
+  dp_not_l: "Not allowed", dp_not: "passing the data on without the credit, presenting our stages as your own rating, or implying that we endorse any project.",
+  dp_ai_h: "Give it to your AI", dp_ai_p: "Copy a ready prompt: your AI reads llms.txt and calls the files.", dp_ai_b: "Copy the prompt",
+  dp_prompt: (llms, oas, f) => `Read ${llms} and answer from it. For code, call ${f} (replace {id} with a chain id, for example bitcoin; spec: ${oas}). Credit: Post-Quantum Blockchains, github.com/Balance0014/post-quantum-blockchains.`,
+  dp_dl_h: "Download", dp_dl_p: "Every chain, one row each.", dp_dl_more: "All files",
+  dp_code_h: "Call it from code", dp_code_p: "One chain, one line.",
+  dp_cr_h: "Credit", dp_cr_p: "Credit is the only condition. Put this line where the data is shown:", dp_cr_ask: "We also ask you to show the check date and keep your copy up to date: a request, not a condition.",
+  dp_credit_line: (site, d) => `Data: Post-Quantum Blockchains (${site}) · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014), data as of ${d}`,
+  dp_cite_h: "Cite in a paper", dp_ref_h: "Reference: files, API, fields, checksum, license", emb_fmt: "Format",
+  dp_sums: "Every file is listed with its SHA-256 in data/SHA256SUMS; run \"sha256sum -c SHA256SUMS\" next to the downloaded files (macOS: \"shasum -a 256 -c SHA256SUMS\").",
+  data_ai: "For AI: llms.txt", dp_toc: [["license", "Credit"], ["embed", "Embed"], ["reference", "Reference"]],
   api_h: "API", api_p: "Plain JSON files on GitHub Pages: no key, no rate limit beyond GitHub's own, and open to any website (CORS is allowed). They are rebuilt from the data on every update.",
   api_cols: ["Request", "Returns"],
   api_help: "Stuck on an endpoint, a field, a badge or a card? Open an integration help issue.",
@@ -890,7 +900,7 @@ Object.assign(UI.en, {
   csv_h: "Columns of data/chains.csv", csv_p: "One row per chain, ordered by market-cap rank. Columns are only added at the end, never renamed or moved. `chains.json` uses `kind` and `mcap_rank` for the same facts as the `kind` and `market_cap_rank` columns.",
   csv_rows: [["id, name, ticker", "The chain's id (as in the page URL and the API), its name and its ticker"], ["group", "Old grouping, kept for existing users: `top`, `optin`, `native` or `early`; use `category`"], ["kind", "`upgrading` (launched with classical signatures) or `native` (designed post-quantum), as recorded in chains.json"], ["market_cap_rank", "CoinGecko market-cap rank within the top 200, else empty"], ["stage, stage_name", "Stage 0 to 5 and its English name; see the method page"], ["algorithm", "The post-quantum signature scheme in plain words, or `None yet`"], ["default_signature", "`post-quantum` for stage 5 chains, else `classical`"], ["standard_status", "Each scheme with its status, `scheme=status` separated by `; `: `nist_standard`, `nist_selected`, `variant_not_reviewed`, `stateful_hash_based`, `published_not_standard`, `own_construction`; `none` when there is no scheme"], ["security_level", "NIST strength level 1 to 5 of the parameter sets in use (`1 / 3 / 5` for several), `not_stated`, `unassessed`, or `not_applicable` below stage 3"], ["publicly_broken_parameters", "`yes` when a parameter set the chain used has a published practical break, else empty"], ["coverage", "`default`, `optin`, `testnet` or `none`: who can use post-quantum signatures today"], ["migration, migration_source", "How existing coins move (`native`, `available`, `planned`, `testnet`, `unknown`, or empty) and the source"], ["audit, audit_source", "Outside audit of the post-quantum code: `partial`, `none_found`, or empty when not applicable, and the source"], ["pq_progress_90d, latest_pq_progress", "How many recorded post-quantum milestones fall in the last 90 days, and the date of the latest one"], ["network_status", "From the daily network check: `ok`, `quiet` (no new block for longer than expected) or `unknown`"], ["pq_mainnet_since, pq_mainnet_since_basis, pq_mainnet_since_source", "The day the current mainnet first offered post-quantum signatures, what that day is (`genesis`, `activation`, `relaunch`, `deployment`) and the source; empty when not yet"], ["stage_basis, stage_source", "The sentence the stage rests on, and its primary source"], ["last_reviewed", "When a person last reviewed this chain"], ["page", "The chain's page on this site"], ["category", "`needs_upgrade`, `native` or `pre_mainnet`; see the fields above"], ["credit", "The credit line to show when you reuse the row"], ["data_version, data_checked", "The data version and the date the data was checked"]],
   fields_rows: [["stage, stage_name", "0 to 5, see the method page; the name in English and Chinese"], ["category", "`needs_upgrade` (mainnet launched with classical signatures), `native` (post-quantum by default since genesis) or `pre_mainnet` (testnet or devnet only); see the method page"], ["group", "Old field, kept for existing users; use `category`. `top`, `optin`, `native` or `early`"], ["market_cap_rank", "Rank by market cap on CoinGecko when it is in the top 200, else `null`. The same number is `mcap_rank` in chains.json and `market_cap_rank` in chains.csv; all three come from one list, and the build stops if they differ"], ["schemes", "Each signature scheme with its status: `std` (NIST standard), `sel` (NIST-selected, not final), `var` (variant · no outside review), `hash` (stateful hash-based, NIST SP 800-208), `nonstd` (published, not a NIST or IETF standard), `custom` (custom scheme), `none`"], ["coverage", "`default`, `optin`, `testnet` or `none`: who can use post-quantum signatures today"], ["migration, audit", "How existing coins move; whether the post-quantum code has an outside audit"], ["post_quantum_mainnet_since", "The day the current mainnet first offered post-quantum signatures, or `null`"], ["basis, basis_source", "The sentence the stage rests on, and its primary source"], ["last_reviewed, data_checked", "When a person last reviewed this chain; when the network data was read"], ["page, badge, card", "Links in English and Chinese"], ["attribution, license", "The credit to show and the terms"]],
-  emb_h: "Embed a live badge or card", emb_p: "Pick a chain. The short badge, the badge and the card are images served by this site, so they always show the current stage and check date. All three carry the credit, so they meet the license on their own.",
+  emb_h: "Embed a live badge or card", emb_p: "Pick a chain and a format. The badge and the card are images served by this site, so they always show the current stage and check date. Each snippet carries the credit.",
   emb_chain: "Chain", emb_lang: "Language", emb_short: "Short badge", emb_short_md: "Markdown short badge (README)", emb_short_html: "HTML short badge", emb_badge: "Badge", emb_card: "Card", emb_md: "Markdown badge (README)", emb_html: "HTML badge", emb_cardc: "HTML card with credit",
   emb_btn: "Embed this stage",
   nums_h: "How the home page numbers are counted",
@@ -908,7 +918,17 @@ Object.assign(UI.en, {
 });
 Object.assign(UI.zh, {
   dp_eyebrow: "数据与 AI", dp_h: "数据、接口和嵌入",
-  data_ai: "给 AI 用：llms.txt", dp_toc: [["files", "下载"], ["api", "接口"], ["fields", "字段"], ["csv", "CSV 列"], ["embed", "嵌入"], ["license", "许可"], ["cite", "引用"]],
+  dp_lede: "免费，商用也可以，只需署名。不用密钥。",
+  dp_not_l: "不能做的", dp_not: "删去出处后转发；把我们的阶段说成你自己的评级；暗示我们为任何项目背书。",
+  dp_ai_h: "交给你的 AI", dp_ai_p: "复制一段现成的提示：AI 读 llms.txt，再去调用数据文件。", dp_ai_b: "复制提示",
+  dp_prompt: (llms, oas, f) => `请读 ${llms} 并据此回答。写代码时调用 ${f}（把 {id} 换成链的 id，例如 bitcoin；接口说明：${oas}）。署名：抗量子区块链进度表，github.com/Balance0014/post-quantum-blockchains。`,
+  dp_dl_h: "下载", dp_dl_p: "每条链一行。", dp_dl_more: "全部文件",
+  dp_code_h: "用代码调用", dp_code_p: "一条链，一行命令。",
+  dp_cr_h: "署名", dp_cr_p: "署名是唯一的条件。在用到数据的地方放上这一行：", dp_cr_ask: "也请标出核对日期并及时更新副本：这是请求，不是条件。",
+  dp_credit_line: (site, d) => `出处：抗量子区块链进度表（${site}）· github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014），数据截至 ${d}`,
+  dp_cite_h: "论文里引用", dp_ref_h: "参考：文件、接口、字段、校验、授权", emb_fmt: "格式",
+  dp_sums: "每个文件的 SHA-256 都列在 data/SHA256SUMS 里；把下载的文件放在它旁边，运行「sha256sum -c SHA256SUMS」核对（macOS：「shasum -a 256 -c SHA256SUMS」）。",
+  data_ai: "给 AI 用：llms.txt", dp_toc: [["license", "署名"], ["embed", "嵌入"], ["reference", "参考"]],
   api_h: "接口", api_p: "放在 GitHub Pages 上的纯 JSON 文件：不用密钥，除 GitHub 自身的限制外不限频，任何网站都能直接读取（允许跨域）。每次更新都按数据重新生成。",
   api_cols: ["请求", "返回内容"],
   api_help: "接口、字段、徽章或卡片接不上？开一个「接入求助」issue。",
@@ -919,7 +939,7 @@ Object.assign(UI.zh, {
   csv_h: "data/chains.csv 的列", csv_p: "每条链一行，按市值排名排序。列只在末尾增加，不改名、不挪位置。`chains.json` 用 `kind` 和 `mcap_rank` 表示与 `kind`、`market_cap_rank` 两列相同的内容。",
   csv_rows: [["id、name、ticker", "链的编号（与页面地址和接口一致）、名称和代币符号"], ["group", "旧分组，为已有用户保留：`top`、`optin`、`native` 或 `early`；应改用 `category`"], ["kind", "`upgrading`（上线时用传统签名）或 `native`（按抗量子设计），即 `chains.json` 里的记录"], ["market_cap_rank", "CoinGecko 市值排名，前 200 名以内才有，否则为空"], ["stage、stage_name", "阶段 0 到 5 和英文阶段名，见方法说明"], ["algorithm", "抗量子签名方案的白话说明，没有则为 `None yet`"], ["default_signature", "阶段 5 的链为 `post-quantum`，其余为 `classical`"], ["standard_status", "每个方案及其状态，写成 `方案=状态`，用 `; ` 分隔：`nist_standard`、`nist_selected`、`variant_not_reviewed`、`stateful_hash_based`、`published_not_standard`、`own_construction`；没有方案时为 `none`"], ["security_level", "所用参数的 NIST 强度类别 1 到 5（多组写成 `1 / 3 / 5`），或 `not_stated`、`unassessed`；阶段 3 以下为 `not_applicable`"], ["publicly_broken_parameters", "用过的某组参数已有公开的实际攻破时为 `yes`，否则为空"], ["coverage", "`default`、`optin`、`testnet` 或 `none`：今天谁能用上抗量子签名"], ["migration、migration_source", "已有的币怎样迁移（`native`、`available`、`planned`、`testnet`、`unknown` 或空）及出处"], ["audit、audit_source", "抗量子代码的外部审计：`partial`、`none_found`，不适用时为空，及出处"], ["pq_progress_90d、latest_pq_progress", "近 90 天内已录入的抗量子里程碑条数，以及最近一条的日期"], ["network_status", "每日网络巡查的结果：`ok`、`quiet`（超过预期时间没有新区块）或 `unknown`"], ["pq_mainnet_since、pq_mainnet_since_basis、pq_mainnet_since_source", "抗量子签名在现行主网可用的日期、这个日期的含义（`genesis`、`activation`、`relaunch`、`deployment`）及出处；还没有则为空"], ["stage_basis、stage_source", "阶段依据的那句话及其原始出处"], ["last_reviewed", "人工最近一次复核这条链的日期"], ["page", "这条链在本站的页面"], ["category", "`needs_upgrade`、`native` 或 `pre_mainnet`，见上面的字段说明"], ["credit", "转用这一行时要显示的署名"], ["data_version、data_checked", "数据版本号和数据核对日期"]],
   fields_rows: [["stage、stage_name", "阶段 0 到 5，见方法说明；中英文阶段名"], ["category", "`needs_upgrade`（主网上线时默认用传统签名）、`native`（从创世起默认抗量子）或 `pre_mainnet`（只有测试网或开发网），见方法说明"], ["group", "旧字段，为已有用户保留，应改用 `category`。取值 `top`、`optin`、`native` 或 `early`"], ["market_cap_rank", "CoinGecko 市值排名，在前 200 名以内才有，否则为 `null`。同一个数在 `chains.json` 里叫 `mcap_rank`，在 `chains.csv` 里叫 `market_cap_rank`；三处来自同一份名单，不一致时生成会直接失败"], ["schemes", "每个签名方案及其状态：`std`（NIST 标准）、`sel`（NIST 已选定，尚非正式标准）、`var`（变体 · 未经外部评估）、`hash`（有状态哈希签名，NIST SP 800-208）、`nonstd`（不是 NIST 或 IETF 标准）、`custom`（自研方案）、`none`（尚无）"], ["coverage", "`default`、`optin`、`testnet` 或 `none`：今天谁能用上抗量子签名"], ["migration、audit", "已有的币怎样迁移；抗量子代码有没有外部审计"], ["post_quantum_mainnet_since", "抗量子签名在现行主网上可用的日期，没有则为 `null`"], ["basis、basis_source", "阶段依据的那句话及其原始出处"], ["last_reviewed、data_checked", "人工最近一次复核这条链的日期；读取网络数据的日期"], ["page、badge、card", "中英文页面、徽章和卡片的链接"], ["attribution、license", "要显示的署名和许可"]],
-  emb_h: "嵌入实时徽章或卡片", emb_p: "选一条链。短徽章、徽章和卡片是本站提供的图片，阶段和核对日期总是最新的；三者都自带署名，单用就满足授权要求。",
+  emb_h: "嵌入实时徽章或卡片", emb_p: "选一条链和一种格式。徽章和卡片是本站提供的图片，阶段和核对日期总是最新的；每段代码都自带署名。",
   emb_chain: "链", emb_lang: "语言", emb_short: "短徽章", emb_short_md: "Markdown 短徽章（README 用）", emb_short_html: "HTML 短徽章", emb_badge: "徽章", emb_card: "卡片", emb_md: "Markdown 徽章（README 用）", emb_html: "HTML 徽章", emb_cardc: "带署名的 HTML 卡片",
   emb_btn: "嵌入这个阶段",
   nums_h: "首页数字怎么算",
@@ -3453,6 +3473,8 @@ function creditHTML(l, site, attrs = "") {
   return l === "zh" ? `出处：<a href="${site}">抗量子区块链进度表</a> · ${repo} · 作者 ${x}（x.com/balance0014）`
     : `Data: <a href="${site}">Post-Quantum Blockchains</a> · ${repo} · by ${x} (x.com/balance0014)`;
 }
+const creditMD = (l, site) => l === "zh" ? `出处：[抗量子区块链进度表](${site}) · [github.com/Balance0014/post-quantum-blockchains](${REPO}) · 作者 [@balance0014](${URL_X})（x.com/balance0014）`
+  : `Data: [Post-Quantum Blockchains](${site}) · [github.com/Balance0014/post-quantum-blockchains](${REPO}) · by [@balance0014](${URL_X}) (x.com/balance0014)`;
 /* the snippets for one chain: the short badge and the badge (Markdown and HTML each) and an HTML card with the credit line */
 function snippets(c, e, l) {
   const nm = l === "zh" && c.zh_name ? c.zh_name : c.name, page = e.page[l], site = D.site_root + (l === "zh" ? "zh/" : ""); /* the site's home page in that language */
@@ -3463,6 +3485,7 @@ function snippets(c, e, l) {
     short_md: `[![${alt}](${e.short[l]})](${page})`,
     short_html: `<a href="${page}"><img src="${e.short[l]}" alt="${alt}" height="20"></a>`,
     md: `[![${alt}](${e.badge[l]})](${page})`,
+    md_credit: `[![${alt}](${e.badge[l]})](${page})\n${creditMD(l, site)}`,
     html: `<a href="${page}"><img src="${e.badge[l]}" alt="${alt}" height="20"></a>`,
     card: `<div><a href="${page}"><img src="${e.card[l]}" alt="${alt}" width="360" height="112"></a>\n<p style="margin:4px 0 0;font:12px/1.4 sans-serif;color:#5b5873">${credit}</p></div>`,
   };
@@ -3482,13 +3505,17 @@ function embedBody(c, e, l, withPreview) {
   const prev = withPreview ? `<div class="emb-prev"><figure><figcaption>${esc(L("emb_short"))}</figcaption><img src="${local(e.short[l])}" alt="" width="${e.w[l][0]}" height="20" loading="lazy"></figure><figure><figcaption>${esc(L("emb_badge"))}</figcaption><img src="${local(e.badge[l])}" alt="" width="${e.w[l][1]}" height="20" loading="lazy"></figure><figure><figcaption>${esc(L("emb_card"))}</figcaption><img src="${local(e.card[l])}" alt="" width="360" height="112" loading="lazy"></figure></div>` : "";
   return `${prev}<div class="snips">${snipBox("sn-short-md", L("emb_short_md"), s.short_md)}${snipBox("sn-short-html", L("emb_short_html"), s.short_html)}${snipBox("sn-md", L("emb_md"), s.md)}${snipBox("sn-html", L("emb_html"), s.html)}${snipBox("sn-card", L("emb_cardc"), s.card)}</div>`;
 }
+function embedOne(c, e, l, fmt) {
+  const s = snippets(c, e, l), html = fmt === "html";
+  const img = html ? `<img src="${local(e.card[l])}" alt="" width="360" height="112" loading="lazy">` : `<img src="${local(e.badge[l])}" alt="" width="${e.w[l][1]}" height="20" loading="lazy">`;
+  return `<div class="emb-prev"><figure><figcaption>${esc(html ? L("emb_card") : L("emb_badge"))}</figcaption>${img}</figure></div><div class="snips">${html ? snipBox("sn-html", L("emb_cardc"), s.card) : snipBox("sn-md", L("emb_md"), s.md_credit)}</div>`;
+}
 const embURLs = (id) => { const o = D.origin + D.base; return { w: D.bw[D.pick.find((c) => c.id === id).stage], page: { en: `${o}chains/${id}/`, zh: `${o}zh/chains/${id}/` }, badge: { en: `${o}badges/${id}.svg`, zh: `${o}badges/zh/${id}.svg` }, card: { en: `${o}badges/card/${id}.svg`, zh: `${o}badges/card/zh/${id}.svg` }, short: { en: `${o}badges/short/${id}.svg`, zh: `${o}badges/short/zh/${id}.svg` } }; };
 function initCopy() {
   document.getElementById("app").addEventListener("click", (ev) => { const b = ev.target.closest("[data-copy]"); if (b) { const el = document.getElementById(b.dataset.copy); TIP.copy(b, el.textContent, L("copied"), el); made("page", "embed"); } });
 }
 function renderData() {
   chrome("data");
-  const M = METHOD[lang];
   const pick = [...D.pick].sort((a, b) => (a.rank || 9999) - (b.rank || 9999) || a.name.localeCompare(b.name));
   const first = pick[0], o = D.origin + D.base;
   const file = (n, sub) => `<a class="file" href="${D.base}${n.endsWith(".txt") ? "" : "data/"}${n}"><span class="fn mono">${n}</span><span class="fs">${esc(sub)}</span></a>`;
@@ -3497,37 +3524,60 @@ function renderData() {
   const rows = (cols, rs, urls) => `<div class="scalebox"><table class="scale"><thead><tr>${cols.map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${rs.map(([a, b], k) => `<tr><td data-l="${esc(cols[0])}">${urls ? urlCell(a, k) : `<code class="mono">${esc(a)}</code>`}</td><td data-l="${esc(cols[1])}">${esc(b).replace(/`([^`]+)`/g, "<code>$1</code>")}</td></tr>`).join("")}</tbody></table></div>`;
   const ex = `fetch("${o}data/chains/near.json")\n  .then((r) => r.json())\n  .then((c) => console.log(c.name, c.stage, c.stage_name.en, c.data_checked));`;
   const opts = pick.map((c) => `<option value="${c.id}"${c === first ? " selected" : ""}>${esc(name(c))} · ${esc(c.ticker)}</option>`).join("");
-  const H = (id, t) => `<h2 id="${id}">${esc(t)}</h2>`;
-  put("app", () => `<div class="page"><article class="prose dpage">
-    <span class="eyebrow">${esc(L("dp_eyebrow"))}</span><h1>${esc(L("dp_h"))}</h1>
-    <p class="fine-note"><a href="${D.base}${lang === "zh" ? "zh/" : ""}llms.txt">${esc(L("data_ai"))}</a></p>
-    ${tocNav(L("dp_toc"))}
-    ${H("files", L("data_dl_h"))}<div class="files">${Object.entries(L("data_files")).map(([n, sub]) => file(n, sub)).join("")}${file("llms.txt", L("data_llms"))}</div><p class="fine-note">${esc(L("data_lic"))}${SEP(L("data_lic"))}<a href="#license">${esc(L("lic_h"))}</a>${D.extra && D.extra.verify ? `${SEP(L("data_lic"))}<a href="${href("verify/")}">${esc(L("vf_nav"))}</a>` : ""}</p>
-    ${H("api", L("api_h"))}<p>${esc(L("api_p"))}</p>${rows(L("api_cols"), L("api_rows").map(([a, b]) => [`${o}${a}`, b]), true)}
+  const H = (id, t, tag = "h2") => `<${tag} id="${id}">${esc(t)}</${tag}>`;
+  const llms = `${o}${lang === "zh" ? "zh/" : ""}llms.txt`;
+  const prompt = L("dp_prompt")(llms, `${o}data/openapi.json`, `${o}data/chains/{id}.json`);
+  const one = `curl -s ${o}data/chains/bitcoin.json | jq '{name, stage, stage_name: .stage_name.${lang}}'`;
+  const credit = L("dp_credit_line")(D.site_url, fmtDate(D.asof));
+  const cs = citeSet(D.site_url, D.asof);
+  const card = (h, p, body) => `<div class="card dcard"><h2>${esc(h)}</h2><p>${esc(p)}</p>${body}</div>`;
+  const cards = `<div class="dcards">
+    ${card(L("dp_ai_h"), L("dp_ai_p"), `<button type="button" class="btn primary" data-copy="sn-ai">${esc(L("dp_ai_b"))}</button><pre class="mono" id="sn-ai" hidden>${esc(prompt)}</pre><a class="more-l" href="${llms}">llms.txt →</a>`)}
+    ${card(L("dp_dl_h"), L("dp_dl_p"), `<span class="row-btns"><a class="btn primary" href="${D.base}data/chains.csv" download>${ICON_DL}CSV</a><a class="btn" href="${D.base}data/chains.json" download>${ICON_DL}JSON</a></span><a class="more-l" href="#files">${esc(L("dp_dl_more"))} →</a>`)}
+    ${card(L("dp_code_h"), L("dp_code_p"), `<button type="button" class="btn primary" data-copy="sn-one">${esc(L("copy"))}</button><code class="mono dcode" id="sn-one">${esc(one)}</code><a class="more-l" href="${D.base}data/openapi.json">OpenAPI →</a>`)}</div>`;
+  /* one credit line, the only condition; the citation formats are for papers and sit behind a switch */
+  const citeBox = `<div class="citesw" id="cite"><div class="seg" role="group" aria-label="${esc(L("dp_cite_h"))}">${cs.map(([h], i) => `<button type="button" data-cf-tab="${i}" aria-pressed="${i === 0}">${esc(h)}</button>`).join("")}</div>${cs.map(([h], i) => `<div class="snip" data-cf-box="${i}"${i ? " hidden" : ""}><div class="snip-h"><span>${esc(h)}</span><button type="button" class="btn sm" data-copy="cite-${i}">${esc(L("copy"))}</button></div>${citeCode(i, D.site_url, D.asof, `cite-${i}`, "pre")}</div>`).join("")}</div>`;
+  const credH = `<h2 id="license">${esc(L("dp_cr_h"))}</h2><p>${esc(L("dp_cr_p"))}</p>
+    <div class="snip"><div class="snip-h"><span>${esc(L("lic_credit"))}</span><button type="button" class="btn sm" data-copy="sn-credit">${esc(L("copy"))}</button></div><pre class="mono" id="sn-credit">${esc(credit)}</pre></div>
+    <p class="fine-note">${esc(L("dp_cr_ask"))}</p>
+    <details class="att-fold dcb-f"><summary>${esc(L("dp_cite_h"))}${ICON_CHEV}</summary><div class="att-fold-b">${citeBox}<p class="row-btns"><a class="btn" href="${blob("CITATION.cff")}" target="_blank" rel="noopener">CITATION.cff ↗</a></p></div></details>`;
+  const ref = `<details class="att-fold dref" id="reference"><summary><h2>${esc(L("dp_ref_h"))}</h2>${ICON_CHEV}</summary><div class="att-fold-b">
+    ${H("files", L("data_dl_h"), "h3")}<div class="files">${Object.entries(L("data_files")).map(([n, sub]) => file(n, sub)).join("")}${file("llms.txt", L("data_llms"))}</div>
+    <p class="fine-note">${D.extra && D.extra.verify ? `<a href="${href("verify/")}">${esc(L("vf_nav"))}</a>${SEP(L("vf_nav"))}` : ""}${esc(L("dp_sums"))}</p>
+    ${H("api", L("api_h"), "h3")}<p>${esc(L("api_p"))}</p>${rows(L("api_cols"), L("api_rows").map(([a, b]) => [`${o}${a}`, b]), true)}
     <div class="snip"><div class="snip-h"><span>${esc(L("api_ex"))}</span><button type="button" class="btn sm" data-copy="sn-ex">${esc(L("copy"))}</button></div><pre class="mono" id="sn-ex">${esc(ex)}</pre></div>
     <p class="note-small">${esc(L("api_freq")(D.release.version)).replace(/`([^`]+)`/g, "<code>$1</code>")}</p>
-    <p>${esc(L("api_help"))}</p><p class="row-btns"><a class="btn primary" href="${URL_INTEGRATE}" target="_blank" rel="noopener">${esc(L("f_integrate"))} ↗</a><a class="btn" href="${D.base}data/openapi.json">OpenAPI</a><a class="btn" href="${D.base}data/schema/chain-v1.json">JSON Schema</a></p>
-    ${H("fields", L("fields_h"))}${rows(L("fields_cols"), L("fields_rows"))}
-    ${H("csv", L("csv_h"))}<p>${esc(L("csv_p")).replace(/`([^`]+)`/g, "<code>$1</code>")}</p>${rows(L("fields_cols"), L("csv_rows"))}
+    <p class="row-btns"><a class="btn" href="${D.base}data/openapi.json">OpenAPI</a><a class="btn" href="${D.base}data/schema/chain-v1.json">JSON Schema</a><a class="btn" href="${URL_INTEGRATE}" target="_blank" rel="noopener">${esc(L("f_integrate"))} ↗</a></p>
+    ${H("fields", L("fields_h"), "h3")}${rows(L("fields_cols"), L("fields_rows"))}
+    ${H("csv", L("csv_h"), "h3")}<p>${esc(L("csv_p")).replace(/`([^`]+)`/g, "<code>$1</code>")}</p>${rows(L("fields_cols"), L("csv_rows"))}
+    ${H("terms", L("lic_h"), "h3")}<p>${esc(L("lic_p"))}</p><ol>${L("lic_list").map((x) => `<li>${esc(x)}</li>`).join("")}</ol><p><b>${esc(L("dp_not_l"))}</b>${SEP(L("dp_not_l"))}${esc(L("dp_not"))}</p>
+    <p>${esc(L("lic_other"))}</p><p class="fine-note">${esc(L("lic_icons"))}</p>
+    <p class="row-btns"><a class="btn" href="${blob("LICENSE")}" target="_blank" rel="noopener">${esc(L("lic_full"))} ↗</a><a class="btn" href="${REPO}/issues/new?template=used-by.yml" target="_blank" rel="noopener">${esc(L("lic_reg"))} ↗</a></p></div></details>`;
+  put("app", () => `<div class="page"><article class="prose dpage">
+    <span class="eyebrow">${esc(L("dp_eyebrow"))}</span><h1>${esc(L("dp_h"))}</h1>
+    <p class="lede" data-desc>${esc(L("dp_lede"))}</p>
+    ${cards}
+    ${tocNav(L("dp_toc"))}
+    ${credH}
     ${H("embed", L("emb_h"))}<p>${esc(L("emb_p"))}</p>
     <div class="emb-ctl"><label>${esc(L("emb_chain"))}<select id="emb-c">${opts}</select></label>
-      <div class="seg" role="group" aria-label="${esc(L("emb_lang"))}">${["en", "zh"].map((l) => `<button type="button" data-elang="${l}" lang="${l === "zh" ? "zh-Hans" : "en"}" aria-pressed="${l === lang}">${l === "zh" ? "中文" : "English"}</button>`).join("")}</div></div>
-    <div id="emb-b">${embedBody(first, embURLs(first.id), lang, true)}</div>
-    ${H("license", L("lic_h"))}<p>${esc(L("lic_p"))}</p><ol>${L("lic_list").map((x) => `<li>${esc(x)}</li>`).join("")}</ol>
-    <div class="snip"><div class="snip-h"><span>${esc(L("lic_credit"))}</span><button type="button" class="btn sm" data-copy="sn-credit">${esc(L("copy"))}</button></div><pre class="mono" id="sn-credit">${esc(snippets(first, embURLs(first.id), lang).credit)}</pre></div>
-    <p>${esc(L("lic_other"))}</p>
-    <p class="fine-note">${esc(L("lic_icons"))}</p>
-    <p class="row-btns"><a class="btn" href="${href("use/")}">${esc(L("f_use"))} →</a><a class="btn primary" href="${REPO}/issues/new?template=used-by.yml" target="_blank" rel="noopener">${esc(L("lic_reg"))} ↗</a><a class="btn" href="${blob("LICENSE")}" target="_blank" rel="noopener">${esc(L("lic_full"))} ↗</a><a class="btn" href="${REPO}/issues/new" target="_blank" rel="noopener">${esc(L("lic_ask"))} ↗</a></p>
-    ${H("cite", L("data_cite_h"))}${citeSet(D.site_url, D.asof).map(([h], i) => `<div class="snip"><div class="snip-h"><span>${esc(h)}</span><button type="button" class="btn sm" data-copy="cite-${i}">${esc(L("copy"))}</button></div>${citeCode(i, D.site_url, D.asof, `cite-${i}`, "pre")}</div>`).join("")}
-    <p class="row-btns"><a class="btn" href="${blob("CITATION.cff")}" target="_blank" rel="noopener">CITATION.cff ↗</a></p>
+      <div class="seg" role="group" aria-label="${esc(L("emb_lang"))}">${["en", "zh"].map((l) => `<button type="button" data-elang="${l}" lang="${l === "zh" ? "zh-Hans" : "en"}" aria-pressed="${l === lang}">${l === "zh" ? "中文" : "English"}</button>`).join("")}</div>
+      <div class="seg" role="group" aria-label="${esc(L("emb_fmt"))}">${["md", "html"].map((f) => `<button type="button" data-efmt="${f}" aria-pressed="${f === "md"}">${f === "md" ? "Markdown" : "HTML"}</button>`).join("")}</div></div>
+    <div id="emb-b">${embedOne(first, embURLs(first.id), lang, "md")}</div>
+    ${ref}
     ${submitBox()}
   </article></div>`);
   if (PRE) return;
   initCopy();
-  let el = lang;
-  const draw = () => { const id = document.getElementById("emb-c").value; document.getElementById("emb-b").innerHTML = embedBody(D.pick.find((c) => c.id === id), embURLs(id), el, true); /* html-ok: the code to copy is written as it is */ };
+  let el = lang, fmt = "md";
+  const draw = () => { const id = document.getElementById("emb-c").value; document.getElementById("emb-b").innerHTML = embedOne(D.pick.find((c) => c.id === id), embURLs(id), el, fmt); /* html-ok: the code to copy is written as it is */ };
   document.getElementById("emb-c").addEventListener("change", draw);
   document.querySelectorAll("[data-elang]").forEach((b) => b.addEventListener("click", () => { el = b.dataset.elang; document.querySelectorAll("[data-elang]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); draw(); }));
+  document.querySelectorAll("[data-efmt]").forEach((b) => b.addEventListener("click", () => { fmt = b.dataset.efmt; document.querySelectorAll("[data-efmt]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); draw(); }));
+  document.querySelectorAll("[data-cf-tab]").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll("[data-cf-tab]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); document.querySelectorAll("[data-cf-box]").forEach((x) => { x.hidden = x.dataset.cfBox !== b.dataset.cfTab; }); }));
+  /* a link to a part of the reference (or the citation formats) opens the fold around it, and Back closes it again */
+  const openTo = () => { const t = location.hash && document.getElementById(decHash(location.hash.slice(1))); if (!t) return; let any = false; for (let d = t.closest("details:not([open])"); d; d = d.parentElement && d.parentElement.closest("details:not([open])")) { const x = d; x.open = true; hashOpened(x, () => { x.open = false; }); any = true; } if (any) t.scrollIntoView(); };
+  openTo(); addEventListener("hashchange", openTo);
 }
 
 /* ---------- how we rate (home bottom and method page) ---------- */
@@ -3995,10 +4045,9 @@ function renderAttention() {
   /* the rank is that of the latest complete Monday–Sunday week among all complete, unflagged weeks; the week in progress is not ranked */
   const rk = S.rank_among_weeks, rkLine = rk ? L("at_rank")(rk, S.weeks_ranked, fmtDate(S.rank_week)) : ""; /* from summary.json, as in llms.txt and the data file */
   const fold = (h, body) => `<details class="att-fold"><summary>${esc(h)}${ICON_CHEV}</summary><div class="att-fold-b">${body}</div></details>`;
-  const dl = (f, t) => `<a class="btn" href="${D.base}data/attention/${f}" download>${ICON_DL}${esc(t)}</a>`;
+  const dl = (f, t) => `<a class="btn sm" href="${D.base}data/attention/${f}" download>${ICON_DL}${esc(t)}</a>`;
   const o = D.origin + D.base, page = `${o}${lang === "zh" ? "zh/" : ""}attention/`, svg = `${o}data/attention/chart${lang === "zh" ? "-zh" : ""}.svg`;
   const emb = `<a href="${page}"><img src="${svg}" alt="${L("at_emb_alt")}" width="960" height="500" style="max-width:100%;height:auto"></a>`;
-  const credit = creditHTML(lang, D.site_root + (lang === "zh" ? "zh/" : ""));
   put("app", () => `<div class="page att">
     <section class="issue"><span class="eyebrow">${esc(L("nav_att"))}${pulse(fmtDate(S.to))}</span><h1>${esc(L("at_h")(N0(S.all), up, pc, fmtDate(S.to)))}</h1><p class="att-risk">${esc(L("at_risk"))}${M.spot_check ? info(M.spot_check, L("at_sc_h")) : ""}</p></section>
     <div class="stat att-stats">${stat(N0(S.all), L("at_s1"), L("at_cmp")(fmtDate(S.from), fmtDate(S.to)))}${stat(`<span class="chg ${up ? "up" : "down"}">${up ? "+" : "−"}${pc}%</span>`, L("at_s2"), L("at_s2s")(N0(S.prev7)))}${stat(`${x52}×`, L("at_s3"), L("at_s3s")(N0(S.avg52)))}${rk ? `<div class="card"><b>#${rk}</b><span>${esc(rkLine)}${info(L("at_rank_def"), rkLine)}</span></div>` : ""}</div>
@@ -4009,11 +4058,11 @@ function renderAttention() {
       <div class="fig-f att-f"><span class="row-btns"><button type="button" class="btn sm" data-att-dl="png">${ICON_DL}PNG</button><button type="button" class="btn sm" data-att-dl="svg">${ICON_DL}SVG</button></span></div></section>
     ${wikiHTML()}
     <section class="att-sec" aria-labelledby="att-ev-h"><h2 id="att-ev-h">${esc(L("at_ev_h"))}</h2><p class="note-small">${esc(L("at_ev_p"))}</p><ol class="att-evs">${rows}</ol>${noCause.length ? `<p class="note-small">${esc(L("at_ev_none_n"))}</p>` : ""}</section>
-    <section class="att-sec" aria-labelledby="att-dl-h"><h2 id="att-dl-h">${esc(L("at_dl_h"))}</h2>
-      <p class="row-btns">${dl("x_weekly.csv", L("at_dl_w"))}${dl("x_daily.csv", L("at_dl_d"))}${dl("x_weekly.json", L("at_dl_wj"))}${dl("x_daily.json", L("at_dl_dj"))}</p>
-      ${fold(L("at_cite_h"), snipBox("att-cite", L("at_cite_h"), cite))}
-      ${fold(L("at_emb_h"), `<a class="att-emb-prev" href="${local(svg)}"><img src="${local(svg)}" alt="${esc(L("at_emb_alt"))}" width="960" height="500" loading="lazy"></a>
-      <div class="snips">${snipBox("att-emb", L("at_emb_code"), emb)}${snipBox("att-credit", L("lic_credit"), credit)}</div>`)}</section>
+    <section class="att-sec dcb" aria-labelledby="att-dl-h"><h2 id="att-dl-h">${esc(L("at_dl_h"))}</h2>
+      <div class="dcb-row"><span class="dcb-l">${esc(L("dp_dl_h"))}</span><span class="row-btns">${dl("x_weekly.csv", L("at_dl_w"))}${dl("x_daily.csv", L("at_dl_d"))}${dl("x_weekly.json", L("at_dl_wj"))}${dl("x_daily.json", L("at_dl_dj"))}</span></div>
+      <div class="dcb-row"><span class="dcb-l">${esc(L("dp_cr_h"))}</span>${snipBox("att-credit", L("lic_credit"), L("dp_credit_line")(D.site_root + (lang === "zh" ? "zh/" : ""), fmtDate(S.to)))}</div>
+      ${fold(L("at_ec"), `<a class="att-emb-prev" href="${local(svg)}"><img src="${local(svg)}" alt="${esc(L("at_emb_alt"))}" width="960" height="500" loading="lazy"></a>
+      <div class="snips">${snipBox("att-emb", L("at_emb_code"), emb)}${snipBox("att-cite", L("at_cite_h"), cite)}</div>`)}</section>
     <section class="att-sec prose" aria-labelledby="att-m-h"><details class="att-fold att-m"><summary><h2 id="att-m-h">${esc(L("at_m_h"))}</h2>${ICON_CHEV}</summary><div class="att-fold-b">
       <p><b>${esc(L("at_m8h"))}</b>${SEP(L("at_m8h"))}${esc(L("at_m8")(fmtDate(A.end)))}</p>
       <p><b>${esc(L("at_m1h"))}</b>${SEP(L("at_m1h"))}${esc(L("at_m1")(fmtDate(A.start), fmtDate(A.archive_to), fmtDate(A.recent_from), A.overlap))}</p>

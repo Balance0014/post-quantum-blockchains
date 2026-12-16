@@ -35,6 +35,25 @@
        "application/json": {
         "schema": {
          "$ref": "#/components/schemas/Index"
+        },
+        "example": {
+         "schema": "post-quantum-blockchains/index@1",
+         "version": "0.7.14",
+         "data_checked": "2026-12-16",
+         "chains": [
+          {
+           "id": "bitcoin",
+           "name": "Bitcoin",
+           "ticker": "BTC",
+           "stage": 2,
+           "category": "needs_upgrade",
+           "major": true,
+           "coverage": "none",
+           "post_quantum_mainnet_since": null,
+           "json": "https://balance0014.github.io/post-quantum-blockchains/data/chains/bitcoin.json",
+           "page": "https://balance0014.github.io/post-quantum-blockchains/chains/bitcoin/"
+          }
+         ]
         }
        }
       }
@@ -88,6 +107,15 @@
        "application/json": {
         "schema": {
          "type": "object"
+        },
+        "example": {
+         "chains": [
+          {
+           "id": "bitcoin",
+           "name": "Bitcoin",
+           "stage": 2
+          }
+         ]
         }
        }
       }
@@ -107,7 +135,8 @@
        "text/csv": {
         "schema": {
          "type": "string"
-        }
+        },
+        "example": "id,name,ticker,group,kind,market_cap_rank,stage,stage_name,...\nbitcoin,Bitcoin,BTC,top,upgrading,1,2,Proposal,..."
        }
       }
      }
@@ -125,6 +154,22 @@
        "application/json": {
         "schema": {
          "type": "object"
+        },
+        "example": {
+         "checked_at_utc": "2026-12-16T15:35:25Z",
+         "chains": {
+          "bitcoin": {
+           "block": {
+            "ok": true,
+            "height": 980429,
+            "age_minutes": 15.4
+           },
+           "code": {
+            "repo": "bitcoin/bitcoin",
+            "release": "v32.1"
+           }
+          }
+         }
         }
        }
       }
@@ -144,7 +189,8 @@
        "text/plain": {
         "schema": {
          "type": "string"
-        }
+        },
+        "example": "8fa4ad56506f1be9784938b40dca61d796a71c5bf54dea54d3a75f4da0c8f174  attention/chart-zh.svg"
        }
       }
      }
@@ -264,7 +310,8 @@
        "text/plain": {
         "schema": {
          "type": "string"
-        }
+        },
+        "example": "# Post-Quantum Blockchains\n\n> An open, source-checked tracker of post-quantum signatures on blockchains.\n\n## Quick start\n..."
        }
       }
      }

@@ -2829,6 +2829,16 @@ def main():
             f'<!doctype html><html lang="{"zh-Hans" if l == "zh" else "en"}"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
             f'<meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{ORIGIN + to}"><title>{esc(TEXT[l]["data_title"])}</title></head>'
             f'<body><p><a href="{to}">{esc(TEXT[l]["data_title"])}</a></p></body></html>\n', encoding='utf-8')
+    # 0.7.14: /use/ became the "Credit" section of the data page; the old address keeps working (noindex, out of the sitemap)
+    for l in ('en', 'zh'):
+        to = path_for(l, 'data/') + '#license'
+        name = TEXT[l]['data_title']
+        dest = out / ('zh' if l == 'zh' else '') / 'use' / 'index.html'
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(
+            f'<!doctype html><html lang="{"zh-Hans" if l == "zh" else "en"}"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+            f'<meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{ORIGIN + to}"><title>{esc(name)}</title></head>'
+            f'<body><p><a href="{to}">{esc(name)}</a></p></body></html>\n', encoding='utf-8')
     # the withdrawn /notes/ addresses: one redirect page each, in both languages, to the edge case that replaced them
     # (noindex, left out of the sitemap; scripts/validate.py allows nothing else under /notes/)
     ec = next((d for d in tpages if d['slug'] == 'edge-cases'), None)
