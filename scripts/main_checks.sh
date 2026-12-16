@@ -12,7 +12,7 @@ set -x
 python3 -B scripts/validate.py
 python3 -B tests/test_x_dates.py
 python3 -B scripts/golden.py
-python3 -B -m py_compile scripts/triage.py scripts/patrol.py scripts/rank.py scripts/check_links.py scripts/og_image.py scripts/indexnow.py scripts/golden.py scripts/pr_drift.py scripts/release_dates.py
+python3 -B -m py_compile scripts/triage.py scripts/patrol.py scripts/rank.py scripts/check_links.py scripts/og_image.py scripts/indexnow.py scripts/golden.py scripts/pr_drift.py scripts/release_dates.py scripts/source_change.py
 python3 -B scripts/rank.py --check
 rm -rf _site
 python3 -B scripts/build_site.py --out _site
