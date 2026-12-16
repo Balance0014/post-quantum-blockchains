@@ -1285,7 +1285,11 @@
      ],
      "verified": true,
      "checked": false,
-     "progress": false
+     "progress": false,
+     "group": {
+      "en": "Teams behind {n} chains signed the Blockchain Association's joint letter, pledging to publish post-quantum roadmaps (a pledge, not a roadmap)",
+      "zh": "{n} 条链的团队签署 Blockchain Association 联名信，承诺公布抗量子路线图（是承诺，不是路线图）"
+     }
     }
    ],
    "unverified": [
@@ -2196,7 +2200,11 @@
      ],
      "verified": true,
      "checked": false,
-     "progress": false
+     "progress": false,
+     "group": {
+      "en": "Teams behind {n} chains signed the Blockchain Association's joint letter, pledging to publish post-quantum roadmaps (a pledge, not a roadmap)",
+      "zh": "{n} 条链的团队签署 Blockchain Association 联名信，承诺公布抗量子路线图（是承诺，不是路线图）"
+     }
     },
     {
      "date": "2026-12-15",
@@ -2966,7 +2974,11 @@
      ],
      "verified": true,
      "checked": false,
-     "progress": false
+     "progress": false,
+     "group": {
+      "en": "Teams behind {n} chains signed the Blockchain Association's joint letter, pledging to publish post-quantum roadmaps (a pledge, not a roadmap)",
+      "zh": "{n} 条链的团队签署 Blockchain Association 联名信，承诺公布抗量子路线图（是承诺，不是路线图）"
+     }
     }
    ],
    "unverified": [],
@@ -5300,9 +5312,10 @@
     "zh": "主网同时接受 ML-DSA-87 和 ML-DSA-65 签名。Quantus App 的 SDK 默认创建 ML-DSA-87 账户，命令行钱包默认创建 ML-DSA-65 账户。Quantus 和 qtcchain 都使用代币符号 QTC，但是两条不同的链。"
    },
    "latest_step": {
-    "date": "2026-11-30",
-    "text": "An open pull request proposes adding SLH-DSA-SHA2-256s signatures to the Quantus chain; it is not merged, and mainnet signing is unchanged.",
-    "zh": "一个未合并的 PR 提议给 Quantus 链加入 SLH-DSA-SHA2-256s 签名；尚未合并，主网签名没有变化。"
+    "date": "2026-12-16",
+    "text": "Pull request #746, SLH-DSA-SHA2-256s signatures, was merged into main of Quantus-Network/chain; no release contains it yet.",
+    "zh": "PR #746（SLH-DSA-SHA2-256s 签名）已合并进 Quantus-Network/chain 的 main；目前没有任何版本包含它。",
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -5335,14 +5348,29 @@
      "date": "2026-11-30",
      "type": "code",
      "grade": "primary",
-     "name": "Quantus-Network/chain pull request #746, open, from a contributor: adds SLH-DSA-SHA2-256s signature support. Not merged; mainnet signatures are unchanged.",
-     "zh": "Quantus-Network/chain PR #746，未合并，由贡献者提出：加入 SLH-DSA-SHA2-256s 签名支持。尚未合并；主网签名没有变化。",
+     "name": "Quantus-Network/chain pull request #746, opened by a contributor: adds SLH-DSA-SHA2-256s signature support.",
+     "zh": "Quantus-Network/chain PR #746，由贡献者提出：加入 SLH-DSA-SHA2-256s 签名支持。",
      "status": {
-      "en": "Open pull request; not merged",
-      "zh": "PR 未合并"
+      "en": "Opened; merged on 2026-12-16",
+      "zh": "已提出；2026-12-16 合并"
      },
      "source_url": "https://github.com/Quantus-Network/chain/pull/746",
      "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-12-16",
+     "type": "code",
+     "grade": "primary",
+     "name": "Pull request #746 merged into main of Quantus-Network/chain: SLH-DSA-SHA2-256s signature support. The latest release, v1.0.10 of 2026-12-09, is older, so no release contains it.",
+     "zh": "PR #746 合并进 Quantus-Network/chain 的 main：加入 SLH-DSA-SHA2-256s 签名支持。最新版本 v1.0.10（2026-12-09）早于合并，所以没有任何版本包含它。",
+     "status": {
+      "en": "Merged to main; unreleased",
+      "zh": "已合并到 main；未发布"
+     },
+     "source_url": "https://github.com/Quantus-Network/chain/commit/948e61b72b5ed2851bdcf4e58736283602ca204f",
+     "verified": true,
+     "checked": false,
      "progress": false
     }
    ],
@@ -7425,7 +7453,7 @@
    ],
    "searched": [
     "cardano-foundation/CIPs (cloned 2026-11-27): grepped quantum, ML-DSA, Dilithium, Falcon, FN-DSA, SLH-DSA, SPHINCS, XMSS, Winternitz, lattice, Lamport — CPS-0027 and CPS-0030 (Open); CIP-0190 (a metadata standard with a hybrid post-quantum KEM for sealed records, not holder signatures); other hits incidental",
-    "cardano-foundation/CIPs issues/PRs 'quantum': #413 (closed issue), #441 (closed PR), #1144 and #1175 (merged CPS), #1242, #1300, #1320 (open), #1299 (metadata label for a third-party post-quantum evidence service)",
+    "cardano-foundation/CIPs issues/PRs 'quantum': #413 (closed issue), #441 (closed PR), #1144 and #1175 (merged CPS), #1242 (open), #1300 and #1320 (merged), #1299 (metadata label for a third-party post-quantum evidence service)",
     "IntersectMBO/cardano-node issues/PRs 'quantum' — none; GitHub Discussions org:IntersectMBO 'quantum' — none",
     "iog.io 'Cardano Vision 2026' research program page read"
    ],
@@ -7733,7 +7761,11 @@
      ],
      "verified": true,
      "checked": false,
-     "progress": false
+     "progress": false,
+     "group": {
+      "en": "Teams behind {n} chains signed the Blockchain Association's joint letter, pledging to publish post-quantum roadmaps (a pledge, not a roadmap)",
+      "zh": "{n} 条链的团队签署 Blockchain Association 联名信，承诺公布抗量子路线图（是承诺，不是路线图）"
+     }
     },
     {
      "date": "2026-12-15",
@@ -7980,7 +8012,11 @@
      ],
      "verified": true,
      "checked": false,
-     "progress": false
+     "progress": false,
+     "group": {
+      "en": "Teams behind {n} chains signed the Blockchain Association's joint letter, pledging to publish post-quantum roadmaps (a pledge, not a roadmap)",
+      "zh": "{n} 条链的团队签署 Blockchain Association 联名信，承诺公布抗量子路线图（是承诺，不是路线图）"
+     }
     }
    ],
    "unverified": [
@@ -8830,7 +8866,11 @@
      ],
      "verified": true,
      "checked": false,
-     "progress": false
+     "progress": false,
+     "group": {
+      "en": "Teams behind {n} chains signed the Blockchain Association's joint letter, pledging to publish post-quantum roadmaps (a pledge, not a roadmap)",
+      "zh": "{n} 条链的团队签署 Blockchain Association 联名信，承诺公布抗量子路线图（是承诺，不是路线图）"
+     }
     }
    ],
    "unverified": [],
@@ -9298,7 +9338,11 @@
      ],
      "verified": true,
      "checked": false,
-     "progress": false
+     "progress": false,
+     "group": {
+      "en": "Teams behind {n} chains signed the Blockchain Association's joint letter, pledging to publish post-quantum roadmaps (a pledge, not a roadmap)",
+      "zh": "{n} 条链的团队签署 Blockchain Association 联名信，承诺公布抗量子路线图（是承诺，不是路线图）"
+     }
     }
    ],
    "unverified": [],
@@ -9577,7 +9621,11 @@
      ],
      "verified": true,
      "checked": false,
-     "progress": false
+     "progress": false,
+     "group": {
+      "en": "Teams behind {n} chains signed the Blockchain Association's joint letter, pledging to publish post-quantum roadmaps (a pledge, not a roadmap)",
+      "zh": "{n} 条链的团队签署 Blockchain Association 联名信，承诺公布抗量子路线图（是承诺，不是路线图）"
+     }
     },
     {
      "date": "2026-12-10",
@@ -9882,8 +9930,8 @@
    "stage": 1,
    "stage_label": "Research",
    "algo": {
-    "en": "ML-DSA-65 (FIPS 204), behind an experimental flag",
-    "zh": "ML-DSA-65（FIPS 204），需打开实验开关"
+    "en": "ML-DSA-65 (FIPS 204), supported since Canton 3.7.7, not the default",
+    "zh": "ML-DSA-65（FIPS 204），自 Canton 3.7.7 起受支持，不是默认方案"
    },
    "algo_chips": [
     "fips204"
@@ -10445,7 +10493,7 @@
     }
    ],
    "searched": [
-    "crypto-org-chain/cronos PRs: #2263 (open, 2026-11-13) upgrades to Cosmos SDK v0.55.1 / CometBFT v0.40 and tests ML-DSA-65 validator key rotation; branch feat/sdk-v0.55 unmerged; latest release v1.8.2 (2026-11-09)",
+    "crypto-org-chain/cronos PRs: #2263 (opened 2026-11-13, merged 2026-12-09) upgrades to Cosmos SDK v0.55.1 / CometBFT v0.40 and tests ML-DSA-65 validator key rotation; latest release v1.8.2 (2026-11-09)",
     "crypto-org-chain/chain-main 'quantum' (0)",
     "crypto-org-chain/cronos-docs 'quantum' (0)",
     "Official article 'What's coming on Cronos Network: v1.9' (X, 2026-11-25), opened 2026-11-28",
@@ -10481,8 +10529,8 @@
      "type": "code",
      "grade": "primary",
      "nothing_found": false,
-     "name": "Official repository, PR #2263 (a draft, open, not merged): upgrades to Cosmos SDK v0.55.1 and CometBFT v0.40 and tests ML-DSA-65 validator key rotation; it keeps ML-DSA-65 out of the allowed validator key types for now. No v1.9 release or testnet.",
-     "zh": "官方代码库的 PR #2263（草案，未合并）：升级到 Cosmos SDK v0.55.1 和 CometBFT v0.40，并测试了 ML-DSA-65 验证者密钥轮换；暂时没有把 ML-DSA-65 列入允许的验证者密钥类型。没有 v1.9 发布版，也没有测试网。",
+     "name": "Official repository, PR #2263 (a draft and open on 2026-11-28; merged into main on 2026-12-09): upgrades to Cosmos SDK v0.55.1 and CometBFT v0.40 and tests ML-DSA-65 validator key rotation; it keeps ML-DSA-65 out of the allowed validator key types for now. No v1.9 release or testnet.",
+     "zh": "官方代码库的 PR #2263（2026-11-28 时为未合并的草案；2026-12-09 已合并进 main）：升级到 Cosmos SDK v0.55.1 和 CometBFT v0.40，并测试了 ML-DSA-65 验证者密钥轮换；暂时没有把 ML-DSA-65 列入允许的验证者密钥类型。没有 v1.9 发布版，也没有测试网。",
      "source_url": "https://github.com/crypto-org-chain/cronos/pull/2263"
     },
     {
@@ -10552,13 +10600,13 @@
     }
    },
    "stage_basis": {
-    "en": "No post-quantum work on Mantle's site, docs or code; an X roadmap is reported, unread.",
-    "zh": "Mantle 的官网、文档和代码里没有抗量子工作；媒体称其 X 号发过路线图，原帖未读。"
+    "en": "Mantle's X account said on 2026-12-15 that it is working on post-quantum protection; no roadmap document, proposal or code was found.",
+    "zh": "Mantle 的 X 账号 2026-12-15 称正在推进抗量子工作；未发现路线图文档、提案或代码。"
    },
    "latest_step": {
     "date": "2026-12-16",
-    "text": "As of 2026-12-16, no post-quantum page on Mantle's own site, docs or repositories. Media report that its X account posted a roadmap on 3 to 4 Dec and a progress update on 15 Dec; we have not read those posts.",
-    "zh": "截至 2026-12-16，Mantle 自己的官网、文档和代码库里没有抗量子页面。媒体报道其 X 账号 12 月 3 至 4 日发过路线图、12 月 15 日发过进展更新；我们尚未读到这些帖子。",
+    "text": "As of 2026-12-16, Mantle's X account has said it is working on signing for its bridge and chain infrastructure and on account abstraction toward post-quantum accounts; no roadmap document, proposal or code was found on its own site, docs or repositories.",
+    "zh": "截至 2026-12-16，Mantle 的 X 账号称正在改进桥和链基础设施的签名，并研究通向抗量子账户的账户抽象；其官网、文档和代码库中未发现路线图文档、提案或代码。",
     "is_check_date": true
    },
    "milestones": [],
@@ -10569,7 +10617,7 @@
     "mantlenetworkio/mantle-v2 redirects to mantle-xyz/mantle-v2",
     "Web search: Mantle post-quantum announcement — no official statement found; Mantle docs/blog not read page by page",
     "Mantle has no separate improvement-proposal repo found",
-    "2026-12-16: mantle-v2 at 95c43e6 and networks at 94a2acb (no post-quantum hit; \"quantum\" only in unrelated Cannon scheduler code), docs.mantle.xyz llms.txt, mantle.xyz site feed to 2 Nov; news reports of an X roadmap are leads, not sources"
+    "2026-12-16: mantle-v2 at 95c43e6 and networks at 94a2acb (no post-quantum hit; \"quantum\" only in unrelated Cannon scheduler code), docs.mantle.xyz llms.txt, mantle.xyz site feed to 2 Nov; what the X account says is a claim, not a source"
    ],
    "sources": [
     "https://github.com/mantle-xyz/mantle-v2/issues?q=quantum",
@@ -11134,7 +11182,11 @@
      ],
      "verified": true,
      "checked": false,
-     "progress": false
+     "progress": false,
+     "group": {
+      "en": "Teams behind {n} chains signed the Blockchain Association's joint letter, pledging to publish post-quantum roadmaps (a pledge, not a roadmap)",
+      "zh": "{n} 条链的团队签署 Blockchain Association 联名信，承诺公布抗量子路线图（是承诺，不是路线图）"
+     }
     }
    ],
    "unverified": [
@@ -11481,7 +11533,11 @@
      ],
      "verified": true,
      "checked": false,
-     "progress": false
+     "progress": false,
+     "group": {
+      "en": "Teams behind {n} chains signed the Blockchain Association's joint letter, pledging to publish post-quantum roadmaps (a pledge, not a roadmap)",
+      "zh": "{n} 条链的团队签署 Blockchain Association 联名信，承诺公布抗量子路线图（是承诺，不是路线图）"
+     }
     },
     {
      "date": "2026-12-12",
@@ -11916,7 +11972,11 @@
      ],
      "verified": true,
      "checked": false,
-     "progress": false
+     "progress": false,
+     "group": {
+      "en": "Teams behind {n} chains signed the Blockchain Association's joint letter, pledging to publish post-quantum roadmaps (a pledge, not a roadmap)",
+      "zh": "{n} 条链的团队签署 Blockchain Association 联名信，承诺公布抗量子路线图（是承诺，不是路线图）"
+     }
     },
     {
      "date": "2026-12-12",
@@ -14382,7 +14442,11 @@
      ],
      "verified": true,
      "checked": false,
-     "progress": false
+     "progress": false,
+     "group": {
+      "en": "Teams behind {n} chains signed the Blockchain Association's joint letter, pledging to publish post-quantum roadmaps (a pledge, not a roadmap)",
+      "zh": "{n} 条链的团队签署 Blockchain Association 联名信，承诺公布抗量子路线图（是承诺，不是路线图）"
+     }
     },
     {
      "date": "2026-12-10",
@@ -14538,8 +14602,8 @@
     "zh": "协议层没有可用的抗量子签名；Flare 的计划目标是 2027 年第二季度。"
    },
    "note": {
-    "en": "A social post of 2026-12-14 says precompiles reach testnet by end of 2026; the blog does not, and we found no code.",
-    "zh": "2026-12-14 的社交帖称预编译 2026 年底前上测试网；博客未提，也没有找到代码。"
+    "en": "A social post of 2026-12-14 says precompiles reach testnet by end of 2026; the blog does not, and no code was found.",
+    "zh": "2026-12-14 的社交帖称预编译 2026 年底前上测试网；博客未提，也没有发现代码。"
    },
    "four": {
     "today": {
@@ -14547,8 +14611,8 @@
      "zh": "协议层没有可用的抗量子签名；Flare 的计划目标是 2027 年第二季度。"
     },
     "watch": {
-     "en": "A social post of 2026-12-14 says precompiles reach testnet by end of 2026; the blog does not, and we found no code.",
-     "zh": "2026-12-14 的社交帖称预编译 2026 年底前上测试网；博客未提，也没有找到代码。"
+     "en": "A social post of 2026-12-14 says precompiles reach testnet by end of 2026; the blog does not, and no code was found.",
+     "zh": "2026-12-14 的社交帖称预编译 2026 年底前上测试网；博客未提，也没有发现代码。"
     },
     "can": {
      "en": "No post-quantum option exists on Flare today.",
@@ -14933,7 +14997,11 @@
      ],
      "verified": true,
      "checked": false,
-     "progress": false
+     "progress": false,
+     "group": {
+      "en": "Teams behind {n} chains signed the Blockchain Association's joint letter, pledging to publish post-quantum roadmaps (a pledge, not a roadmap)",
+      "zh": "{n} 条链的团队签署 Blockchain Association 联名信，承诺公布抗量子路线图（是承诺，不是路线图）"
+     }
     }
    ],
    "unverified": [],
@@ -16095,7 +16163,11 @@
      ],
      "verified": true,
      "checked": false,
-     "progress": false
+     "progress": false,
+     "group": {
+      "en": "Teams behind {n} chains signed the Blockchain Association's joint letter, pledging to publish post-quantum roadmaps (a pledge, not a roadmap)",
+      "zh": "{n} 条链的团队签署 Blockchain Association 联名信，承诺公布抗量子路线图（是承诺，不是路线图）"
+     }
     }
    ],
    "unverified": [],
@@ -18055,7 +18127,11 @@
      ],
      "verified": true,
      "checked": false,
-     "progress": false
+     "progress": false,
+     "group": {
+      "en": "Teams behind {n} chains signed the Blockchain Association's joint letter, pledging to publish post-quantum roadmaps (a pledge, not a roadmap)",
+      "zh": "{n} 条链的团队签署 Blockchain Association 联名信，承诺公布抗量子路线图（是承诺，不是路线图）"
+     }
     }
    ],
    "unverified": [],
