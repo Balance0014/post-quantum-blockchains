@@ -9,7 +9,7 @@ The tracker rates what is live. It doesn't forecast when quantum computers might
 | Stage | Name | Reached when |
 | --- | --- | --- |
 | 0 | No public work | No public post-quantum research, roadmap or proposal from the core developers, the foundation or the main client teams. |
-| 1 | Research | Research, a roadmap or plan published on their own official channel, an open proposal or prototype code from the core developers, the foundation or the main client teams exists, but nothing is merged into the proposal repository yet. Proposals by outside contributors are shown on the timeline and do not set a stage. |
+| 1 | Research | Research, an official roadmap or plan, an open proposal or prototype code from the core developers, the foundation or the main client teams exists, but nothing is merged into the proposal repository yet. Proposals by outside contributors are shown on the timeline and do not set a stage. |
 | 2 | Proposal | A quantum-related protocol change is merged into the proposal repository (BIP, EIP, ZIP and so on) at Draft status or later. A chain with no public proposal process counts a protocol specification published by its core team. A passing mention of a future quantum measure inside a proposal about something else does not count. |
 | 3 | Testnet | On the chain's public testnet, holders can authorize a transfer with a post-quantum signature. |
 | 4 | Mainnet opt-in | On mainnet, holders can choose post-quantum signatures for their funds (on Starknet, through account classes; see rule 3). |
