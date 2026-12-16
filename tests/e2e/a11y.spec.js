@@ -36,6 +36,9 @@ test.describe('Keyboard only', () => {
     await expect(pop).toHaveAttribute('aria-label', /.+/);
     await expect(b).toHaveAttribute('aria-expanded', 'true');
     // 3. Tab into the menu to the link's copy button and copy it with the keyboard
+    // the ready-made text is a small row below the buttons: open it from the keyboard first
+    await tabTo(page, '#sh-chain .sp-txt > summary');
+    await page.keyboard.press('Enter');
     const cb = pop.locator('[data-shu]');
     await tabTo(page, '#sh-chain [data-shu]');
     await expect(cb).toBeFocused();

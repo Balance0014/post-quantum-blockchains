@@ -1323,10 +1323,10 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
   /* a defined term in a section label: the dotted line stays under the word, the target is 44px */
   .scope-l .term{display:inline-flex;align-items:center;min-height:44px;margin-block:-14px;border-bottom:0;text-decoration:underline dotted color-mix(in srgb,currentColor 55%,transparent);text-underline-offset:3px}
   /* a source on its own line ("Source: github.com ↗"), in a list of sources or in a table cell: the line grows to 44px */
-  .cite-src a,.src a,.note-small > a,.kv .v > a,td > a[target]{display:inline-flex;align-items:center;min-height:44px}
+  .cite-src a,.src a,.note-small:not(.tl-closed) > a,.kv .v > a,td > a[target]{display:inline-flex;align-items:center;min-height:44px}
   /* names inside a sentence: a 44px target that does not make the line taller (the font's height varies by system) */
-  #fig-stages .fig-b a,.ct-list a,.tok a,.gov a,.v-k{position:relative}
-  #fig-stages .fig-b a::after,.ct-list a::after,.tok a::after,.gov a::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+  #fig-stages .fig-b a,.ct-list a,.tok a,.gov a,.tl-closed a,.v-k{position:relative} /* .tl-closed: "Closed without merge: A (date) link; B (date) link", links inside one sentence */
+  #fig-stages .fig-b a::after,.ct-list a::after,.tok a::after,.gov a::after,.tl-closed a::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
   .v-k::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
   .ql li > a,.qnames a,.box .row a,.am,.rc,.rr,.qrisk{min-height:44px;box-sizing:border-box}
   .ql li > a,.qnames a,.box .row a{display:inline-flex;align-items:center}
@@ -1660,18 +1660,18 @@ body:has(.fsheet.open) .totop{display:none}
 .sp-txt > summary{min-height:32px}
 .share-pop:focus{outline:none}
 .sp-r{display:grid;gap:6px}
-.sp-r > b,.sp-cite > summary b{font-size:var(--t-xs);font-weight:600;color:var(--ink-2);letter-spacing:.02em}
+.sp-r > b,:is(.sp-cite,.sp-txt) > summary b{font-size:var(--t-xs);font-weight:600;color:var(--ink-2);letter-spacing:.02em}
 .sp-src{margin:0;color:var(--ink-3)}
 .sp-l{display:flex;gap:var(--sp-2);align-items:center}
 .sp-l pre{flex:1;min-width:0}
 .share-pop pre .nw{white-space:nowrap}
 .sp-r > a{display:inline-flex;align-items:center;gap:6px}
 .sp-dl{display:flex;flex-wrap:wrap;gap:var(--sp-4)}.sp-div{border:0;border-top:1px solid var(--line);margin:0;width:100%}.sp-dl > a{display:inline-flex;align-items:center;gap:6px}
-.sp-cite > summary,.share-pop .embx > summary{cursor:pointer;color:var(--ink-2);font-size:var(--t-xs);list-style:none;display:inline-flex;align-items:center;gap:6px}
-.sp-cite > summary::-webkit-details-marker{display:none}
-.sp-cite[open] > summary .chev{transform:rotate(180deg)}
-.sp-cite .cp-r{display:grid;gap:4px;margin-top:var(--sp-2)}
-.sp-cite .cp-h{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2);font-size:var(--t-xs)}
+:is(.sp-cite,.sp-txt) > summary,.share-pop .embx > summary{cursor:pointer;color:var(--ink-2);font-size:var(--t-xs);list-style:none;display:inline-flex;align-items:center;gap:6px}
+:is(.sp-cite,.sp-txt) > summary::-webkit-details-marker{display:none}
+:is(.sp-cite,.sp-txt)[open] > summary .chev{transform:rotate(180deg)}
+:is(.sp-cite,.sp-txt) .cp-r{display:grid;gap:4px;margin-top:var(--sp-2)}
+:is(.sp-cite,.sp-txt) .cp-h{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2);font-size:var(--t-xs)}
 .share-pop pre{margin:0;padding:var(--sp-2) var(--sp-3);white-space:pre-wrap;overflow-wrap:break-word;font-size:12px;line-height:1.6;background:var(--bg);border-radius:8px;color:var(--ink-2)}
 .share-pop .embx > summary{white-space:normal;text-align:left;min-height:32px}
 /* a chain block's footer: Share, then page, author, data version, date and ID */
@@ -1683,7 +1683,7 @@ body:has(.fsheet.open) .totop{display:none}
   .share-b{min-height:44px;padding-inline:14px}
   .wm{font-size:10px}
   .share-pop{position:fixed;left:12px!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto;max-height:86dvh;overscroll-behavior:contain}
-  .sp-l .btn,.sp-cite .btn,.sp-cite > summary,.share-pop .embx > summary,.sp-r > a,.sp-dl > a{min-height:44px;display:inline-flex;align-items:center}
+  .sp-l .btn,:is(.sp-cite,.sp-txt) .btn,:is(.sp-cite,.sp-txt) > summary,.share-pop .embx > summary,.sp-r > a,.sp-dl > a{min-height:44px;display:inline-flex;align-items:center}
   /* a bottom sheet: a title row with its close button, every target 44px, the page dimmed behind it */
   .sp-top{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3)}.sp-top b{font-size:var(--t-md)}
   .sp-x{min-width:44px;min-height:44px;font-size:22px;line-height:1;justify-content:center}

@@ -1885,7 +1885,7 @@ function shareRows(o, say0) {
        group (the chart as PNG and SVG, then its data as CSV), then Cite. The chart images are the archived originals of this data
        version, with our credit and the chart ID printed on them; none while the archive does not match the data (hasShot). */
     `<hr class="sp-div">`,
-    `<details class="sp-r sp-cite sp-txt"><summary><b>${esc(L("sh_text"))}</b>${ICON_CHEV}</summary><div class="sp-l"><pre class="mono">${shown}</pre><button type="button" class="btn sm" data-shu="${esc(o.url)}" data-t="${esc(say)}">${esc(L("copy"))}</button></div></details>`,
+    `<details class="sp-r sp-txt"><summary><b>${esc(L("sh_text"))}</b>${ICON_CHEV}</summary><div class="sp-l"><pre class="mono">${shown}</pre><button type="button" class="btn sm" data-shu="${esc(o.url)}" data-t="${esc(say)}">${esc(L("copy"))}</button></div></details>`,
     (o.img && hasShot(o.img)) || o.csv ? `<div class="sp-r sp-dlg"><b>${esc(L("sh_dl"))}</b><span class="sp-dl">${o.img && hasShot(o.img) ? ["png", "svg"].map((x) => `<a href="${shotURL(o.img, x)}" download="post-quantum-blockchains-v${SH.v}-${o.img}${lang === "zh" ? "-zh" : ""}.${x}">${ICON_DL}<span>${x.toUpperCase()}</span></a>`).join("") : ""}${o.csv ? `<a href="${D.base}data/${o.csv}" download>${ICON_DL}<span>CSV</span></a>` : ""}</span></div>` : "",
     `<details class="sp-r sp-cite"><summary>${ICON_QUOTE}<b>${esc(L("cite_b"))}</b>${ICON_CHEV}</summary>${citeSet(o.url, o.date).map(([h], i) => `<div class="cp-r"><div class="cp-h"><b>${esc(h)}</b><button type="button" class="btn sm" data-shc>${esc(L("copy"))}</button></div>${citeCode(i, o.url, o.date, `${pop}-c${i}`, "pre")}</div>`).join("")}</details>`,
     o.embed ? `<details class="sp-r embx" id="d-embed"><summary>${esc(L("emb_btn"))}${ICON_CHEV}</summary><div class="embx-b">${o.embed}</div></details>` : "",
@@ -1961,7 +1961,7 @@ function shareOpen(b, viaLink) {
   const p = document.getElementById(b.getAttribute("aria-controls")), live = SHARE_LIVE[p.id];
   if (live) shareFill(p, live());
   /* the phone sheet's title row and its close button are added as it opens: no page carries a copy of them in each panel */
-  if (!p.querySelector(".sp-top")) p.insertAdjacentHTML("afterbegin", `<div class="sp-top"><b>${esc(L("share"))}</b><button type="button" class="btn icon sm sp-x" data-shx aria-label="${esc(L("sh_close"))}">×</button></div>`);
+  if (!p.querySelector(".sp-top")) { const t = document.createElement("div"); setHTML(t, `<div class="sp-top"><b>${esc(L("share"))}</b><button type="button" class="btn icon sm sp-x" data-shx aria-label="${esc(L("sh_close"))}">×</button></div>`); p.prepend(t.firstElementChild); }
   /* the platform addresses of a prerendered page are made as the panel opens (they are three encodings of the text on every panel) */
   p.querySelectorAll("a[data-net]:not([href])").forEach((a) => { a.href = shareURL(a.dataset.net, p.dataset.u, p.dataset.t); });
   p.hidden = false; b.setAttribute("aria-expanded", "true");

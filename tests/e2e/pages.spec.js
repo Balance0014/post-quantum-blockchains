@@ -775,7 +775,7 @@ test.describe('Sharing and citing', () => {
       await expect(page.locator('figure.fig .wm, figure.fig .fig-f')).toHaveCount(0);
       // no share card or "other formats" in any share menu (0.7.3); since 0.7.6 (专页 12-10) each chart's menu offers the chart
       // itself as PNG and SVG, one row, and nothing else as an image
-      await expect(page.locator('.share-pop img, .share-pop .sp-card, .share-pop .sp-more')).toHaveCount(0);
+      await expect(page.locator('.share-pop img:not(.sp-img img), .share-pop .sp-card, .share-pop .sp-more')).toHaveCount(0); // 0.7.13: the one picture is the panel's own, the image that goes out
       // fig-stages (C01) draws which chains are in the top: after the daily ranks move a coin in or out, the build leaves its
       // PNG and SVG out until the next data version (scripts/archive.py), so that one chart may offer the CSV only
       const c01wait = p === '' && (await page.locator('#fig-stages .share-pop .sp-dl a[href$=".png"]').count()) === 0;
@@ -783,14 +783,14 @@ test.describe('Sharing and citing', () => {
       await expect(page.locator('figure.fig .share-pop .sp-dl a[href$=".png"]')).toHaveCount(ni);
       await expect(page.locator('figure.fig .share-pop .sp-dl a[href$=".svg"]')).toHaveCount(ni);
       await expect(page.locator('.share-pop :not(.sp-dl) > a[href$=".png"], .share-pop :not(.sp-dl) > a[href$=".svg"]')).toHaveCount(0);
-      // one menu, one order on every chart (专页 12-10): share targets, the link, a divider, one Download group (PNG, SVG, CSV),
-      // then Cite
+      // one menu, one order on every chart (专页 12-10; 0.7.13): share targets, a divider, the ready-made text and link (a small row), one Download group
+      // (PNG, SVG, CSV), then Cite
       const orders = await page.locator('figure.fig .share-pop').evaluateAll((ps) => ps.map((pop) => [...pop.children].map((e) =>
         e.matches('.sp-net') ? 'targets' : e.querySelector('.sp-l') ? 'link' : e.matches('hr.sp-div') ? 'divider'
           : e.matches('.sp-dlg') ? `download:${[...e.querySelectorAll('.sp-dl a')].map((a) => a.textContent.trim()).join(',')}` : e.matches('.sp-cite') ? 'cite' : 'other')
         .filter((k) => k !== 'other').join(' > ')));
-      const want = Array(n).fill('targets > link > divider > download:PNG,SVG,CSV > cite');
-      if (c01wait) want[0] = 'targets > link > divider > download:CSV > cite';
+      const want = Array(n).fill('targets > divider > link > download:PNG,SVG,CSV > cite');
+      if (c01wait) want[0] = 'targets > divider > link > download:CSV > cite';
       expect(orders).toEqual(want);
     }
     // the attention chart offers its image in the same order
@@ -805,6 +805,7 @@ test.describe('Sharing and citing', () => {
     await expect(b).toHaveAttribute('aria-expanded', 'true');
     const pop = page.locator('#sh-fig-stages');
     await expect(pop).toBeVisible();
+    await pop.locator('.sp-txt > summary').click(); // 0.7.13: the ready-made text is a small row below the buttons
     await pop.locator('[data-shu]').click();
     const said = await clip(page), link = `https://balance0014.github.io/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}#fig-stages`;
     expect(said.endsWith(link), said).toBe(true);
@@ -834,7 +835,7 @@ test.describe('Sharing and citing', () => {
     await page.locator('.dhead .share-b').click();
     // no share card or image download; the embed section keeps its badge previews
     await expect(page.locator('.dhead .share-pop .sp-card, .dhead .share-pop a[href$=".png"], .dhead .share-pop a[href*="/cards/"]')).toHaveCount(0);
-    await expect(page.locator('.dhead .share-pop img:not(.embx img)')).toHaveCount(0);
+    await expect(page.locator('.dhead .share-pop img:not(.embx img):not(.sp-img img)')).toHaveCount(0);
     await expect(page.locator('.dhead .share-pop [data-shu]')).toHaveAttribute('data-shu', new RegExp('post-quantum-blockchains/' + (lang === 'zh' ? 'zh/' : '') + 'chains/bitcoin/$'));
     await expect(page.locator('.answer > .crd, .answer .crd-row > .crd')).toHaveCount(0);
     const crd = page.locator('.dhead .share-pop .crd');

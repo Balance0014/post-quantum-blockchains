@@ -338,10 +338,15 @@ const openPanel = async (page, scope = '') => {
 const pictureOf = async (pop) => {
   const fig = pop.locator('.sp-img[data-ready="1"]');
   await expect(fig).toBeVisible({ timeout: 30000 });
-  return fig.locator('img').evaluate((im) => {
-    const c = document.createElement('canvas'); c.width = 120; c.height = 63; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 120, 63);
-    const d = x.getImageData(0, 0, 120, 63).data, seen = new Set();
-    for (let i = 0; i < d.length; i += 4) seen.add(`${d[i] >> 4},${d[i + 1] >> 4},${d[i + 2] >> 4}`);
+  return fig.locator('img').evaluate(async (im) => {
+    await im.decode().catch(() => {}); // WebKit can hand a canvas a picture it has not decoded yet: wait for it, then look (up to three times)
+    let seen = new Set();
+    for (let n = 0; n < 3 && seen.size <= 1; n++) {
+      if (n) await new Promise((r) => setTimeout(r, 400));
+      const c = document.createElement('canvas'); c.width = 120; c.height = 63; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 120, 63);
+      const d = x.getImageData(0, 0, 120, 63).data; seen = new Set();
+      for (let i = 0; i < d.length; i += 4) seen.add(`${d[i] >> 4},${d[i + 1] >> 4},${d[i + 2] >> 4}`);
+    }
     return { w: im.naturalWidth, h: im.naturalHeight, colours: seen.size, src: im.currentSrc || im.src };
   });
 };
