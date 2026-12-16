@@ -541,7 +541,7 @@ const UI = {
     today_lead: (s, tool, wal) => s === 5 ? "能。默认即启用。" : s === 4 ? (tool ? "能，需要自己选用。" : wal ? "主网上可行。" : "主网上可行，还没核实到钱包支持。") : s === 3 ? "只在测试网上。" : "不能。",
     net_view: "去区块浏览器核对", net_src: "读取自", xchk_ok: (h, t) => `独立区块浏览器：第 ${h} 号区块，区块时间 ${t}。`, xchk_no: "独立区块浏览器没有响应。", xchk_none: "只有这一个来源显示区块过旧，没有独立的区块浏览器可以印证，所以网络状态记为「暂时无法检查」。",
     own_src: { project: "数据来自项目自己的节点或浏览器，不是独立来源。", community: "数据来自社区运营的区块浏览器。" },
-    e_src: "出处", e_consensus: "共识机制", e_release: "最新版本", e_code: "代码活跃度", e_reviewed: "最近核对", checked_each: (r, n, m, x, e) => `本页各部分各有核对日期。\n出处和说法（人工）：${r}\n网络和代码数据：${n}\n市值排名：${m}${x ? `\nX 帖子（打开原帖）：${x}` : ""}${e ? `\n供应和手续费：${e}` : ""}`,
+    e_src: "出处", e_consensus: "共识机制", e_release: "最新版本", e_code: "代码活跃度", e_reviewed: "数据核对", checked_each: (r, n, m, x, e) => `本页各部分各有核对日期。\n出处和说法（人工）：${r}\n网络和代码数据：${n}\n市值排名：${m}${x ? `\nX 帖子（打开原帖）：${x}` : ""}${e ? `\n供应和手续费：${e}` : ""}`,
     archived: (k) => `${k}（存档）`, pre: "（预发布）", tag_only: "（仅有标签，未发正式版本）", also: "另看", also_n: (r, n) => `（${r}：${n.toLocaleString("en-US")} 次）`,
     lead: "线索",
     stage_names: ["暂无公开进展", "研究", "提案", "测试网", "主网可选", "主网默认"],
@@ -562,7 +562,7 @@ const UI = {
     c_eyebrow: "动态", c_title: (n, s) => `本期记录 ${n} 条变化，${s === 0 ? "没有链调整阶段" : `${s} 条链调整了阶段`}。`,
     c_sub: "上周以来的变化，经人工核对。",
     cr_sub: (d, v) => `数据版本 ${v}${d ? `（${d}）` : ""}更正过的事实，一处一行，按链分组。`, rel_h: () => "对持币人：阶段变化和新增链", rated_on: (d) => `${d}评定`, lp_h: "动态", lp_sub: (n, d) => `截至 ${d} 的 ${n} 天，各链时间线上的事件，新的在上。`, lp_none: "这段时间没有时间线事件。", lp_n: (n) => `${n} 条链`, lp_cols: ["日期", "链", "类型", "事件", "出处"], rel_none: (p) => `与 ${p} 版相比，没有链的阶段变化，也没有新增链。`, rel_add: "新增链", s90_h: "近 90 天阶段变化", s90_none: "近 90 天没有链的阶段变化。", cr_all: (n) => `本站更正（${n} 处）`, cr_n: (n) => `${n} 处更正`,
-    cr_line: (d, w) => d ? `${d} 更正：${w}` : `更正：${w}`, e_rev_corr: "最近核对", e_next: "下次复核", arc: "存档", arc_t: (d) => `互联网档案馆的存档，保存于 ${d}`, at_wk_h: "维基百科词条每月浏览量", at_wk_p: (n, m) => `英文词条 ${m} 浏览 ${n} 次，只算真人。`, at_wk_zh: (n) => `中文词条「后量子密码学」同月 ${n} 次。`, at_wk_src: "维基百科上的词条", at_wk_alt: (a, n) => `英文维基百科「Post-quantum cryptography」词条自 ${a} 起的每月浏览量，最近一个月 ${n} 次`, xt_count: (n, a, b) => `${a} 至 ${b}，X 上约 ${n} 条社区讨论（只计数，未逐条阅读）。`, e_next_now: "本月进行中", e_next_now_l: "下次复核", e_next_def: "每月按出处把每一行复核一次，复核从每月第一个周一开始。", cr_f: { timeline: "时间线", latest: "最新里程碑", since: "抗量子启用时间", note: "备注", stage: "阶段", source: "出处", data: "数据" },
+    cr_line: (d, w) => d ? `${d} 更正：${w}` : `更正：${w}`, e_rev_corr: "数据核对", e_next: "下次复核", arc: "存档", arc_t: (d) => `互联网档案馆的存档，保存于 ${d}`, at_wk_h: "维基百科词条每月浏览量", at_wk_p: (n, m) => `英文词条 ${m} 浏览 ${n} 次，只算真人。`, at_wk_zh: (n) => `中文词条「后量子密码学」同月 ${n} 次。`, at_wk_src: "维基百科上的词条", at_wk_alt: (a, n) => `英文维基百科「Post-quantum cryptography」词条自 ${a} 起的每月浏览量，最近一个月 ${n} 次`, xt_count: (n, a, b) => `${a} 至 ${b}，X 上约 ${n} 条社区讨论（只计数，未逐条阅读）。`, e_next_now: "本月进行中", e_next_now_l: "下次复核", e_next_def: "每月按出处把每一行复核一次，复核从每月第一个周一开始。", cr_f: { timeline: "时间线", latest: "最新里程碑", since: "抗量子启用时间", note: "备注", stage: "阶段", source: "出处", data: "数据" },
     c_empty_h: "变化记录", c_empty_p: "还没有发布过一期。", c_rss: "用 RSS 订阅",
     c_s1: "次阶段调整", c_s2: "条变化", c_s3: "条链已核对", c_stage: "阶段", c_older: "往期", c_all: "巡查和更正记录",
     tracker: "本站",
@@ -2892,7 +2892,7 @@ const TL_SHOW = 6; // timeline rows shown before "Show N earlier"
 const srcRow = (u) => `<a href="${esc(u)}" target="_blank" rel="noopener" title="${esc(srcAuto(u))}" aria-label="${esc(L("source") + CO() + srcAuto(u))}">${esc(L("source"))} ↗</a>`;
 /* §6.6 (12-09): a Wayback Machine copy of a source, shown only when data/source-archive.json records one; the page says
    "Archived", the snapshot date is in the hover text and the label read out */
-const arcLink = (a) => (a ? ` <a class="arc" href="${esc(a.u)}" target="_blank" rel="noopener" aria-label="${esc(L("arc_t")(fmtDate(a.d)))}">${esc(L("arc"))} ${esc(fmtDate(a.d))} ↗</a>` : "");
+const arcLink = (a) => (a ? ` <a class="arc" href="${esc(a.u)}" target="_blank" rel="noopener" title="${esc(L("arc_t")(fmtDate(a.d)))}" aria-label="${esc(L("arc_t")(fmtDate(a.d)))}">${esc(L("arc"))} ↗</a>` : "");
 /* a source link without its own label: a short name from the address, as build_site.py link_label() names sources (12-03:
    the item, the repository in the tooltip), never the bare site name (12-10: 39 chain pages showed "github.com") */
 const srcShort = (u, brief) => {

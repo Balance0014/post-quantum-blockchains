@@ -2321,7 +2321,8 @@ html:not([data-app="ready"]) .rel-more{display:none}
 .flame{flex:none;margin-right:4px;vertical-align:-2px;color:var(--warn,#e8590c)}
 /* 0.7.14 (A2): one entry card (the native chains), full width: its eight chains in a grid */
 .entries{grid-template-columns:minmax(0,1fr)}
-.entries .nat-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:var(--sp-2) var(--sp-3)}
+.entries .nat-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2) var(--sp-3)}
+@media (min-width:641px){.entries .nat-l{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
 /* 0.7.14 (A4): the count sits beside its heading and reads "x of y" only while a filter is on */
 .h2row .h-n{font-size:var(--t-md,16px);font-weight:500;color:var(--ink-3);align-self:baseline;margin-left:var(--sp-1)}
 /* 0.7.14 (A7): feel. Every interactive element answers a press; the chain page's contents bar slides away on scroll down; list links
@@ -2331,8 +2332,8 @@ a[href]:active,button:not(:disabled):active,summary:active,[role=button]:active,
 .dtoc{transition:transform .2s ease}
 @media (max-width:1099px){.dtoc.away{transform:translateY(-130%)}}
 @media (pointer:coarse){
-  li>a:not(.btn):not(.hot-c),td>a,dd>a,.sr-cl a,.toc a,.fcol a,.fmain a,.mg a,.ng-pop a,.lps-c,.tok a,.gov a,.of-mean-a a,.go-line a,.sub-l a{position:relative}
-  li>a:not(.btn):not(.hot-c)::after,td>a::after,dd>a::after,.sr-cl a::after,.fcol a::after,.fmain a::after,.lps-c::after,.tok a::after,.gov a::after,.of-mean-a a::after,.go-line a::after,.sub-l a::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+  li>a:not(.btn):not(.hot-c):not(.lps-c),td>a,td .zh-keep>a,dd>a,.sr-cl a,.toc a,.fcol a,.fmain a,.mg a,.ng-pop a,.tok a,.gov a,.of-mean-a a,.go-line a,.sub-l a{position:relative}
+  li>a:not(.btn):not(.hot-c):not(.lps-c)::after,td>a::after,td .zh-keep>a::after,dd>a::after,.sr-cl a::after,.fcol a::after,.fmain a::after,.tok a::after,.gov a::after,.of-mean-a a::after,.go-line a::after,.sub-l a::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
 }
 /* 0.7.14 (A6): no clipped facts. The milestone, algorithm and strip cells wrap; nothing in them is cut with an ellipsis or a line clamp */
 .lp-tab .lp-c{white-space:normal;overflow:visible;text-overflow:clip}
@@ -2343,6 +2344,6 @@ details[open]>summary:not(:has(svg)):not(:has(.chev))::after{transform:translate
 @media (pointer:coarse){
   .nmr a,.xc,.timeline .body a,h2>a{position:relative;z-index:1}
   .nmr a::after,.xc::after,.timeline .body a::after,h2>a::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
-  .lp-strip h2 a,th>a,td>a{display:inline-block;padding-block:14px;margin-block:-14px;position:relative;z-index:1}
-  .lp-strip h2 a::after,th>a::after,td>a::after{display:none}
+  .lp-strip h2 a,th>a,td>a,th .zh-keep>a,.m-more p>a,.ab-fix .zh-keep>a{display:inline-block;padding-block:14px;margin-block:-14px;position:relative;z-index:1}
+  .lp-strip h2 a::after,th>a::after,td>a::after,th .zh-keep>a::after,.m-more p>a::after,.ab-fix .zh-keep>a::after{display:none}
 }

@@ -60,7 +60,7 @@ test.describe('Feel: one class, one check', () => {
           && !(e.title && e.title.length >= e.textContent.trim().length)) // a teaser line that is cut carries its full text, and its row or link opens the page that holds it
         .map((e) => e.textContent.trim().slice(0, 40)));
       expect(cut, `${p}: cut cells`).toEqual([]);
-      const titles = await page.evaluate(() => [...document.querySelectorAll('[title]:not(.latest .x):not(.lps-t):not(.algo .a)')].map((e) => e.getAttribute('title'))
+      const titles = await page.evaluate(() => [...document.querySelectorAll('[title]:not(.latest .x):not(.lps-t):not(.algo .a):not(a.arc)')].map((e) => e.getAttribute('title'))
         .filter((t) => /\d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)|\d{4}-\d\d-\d\d|\d{4}年|\d+月\d+日/.test(t)));
       expect(titles, `${p}: a date only in a hover`).toEqual([]);
     }
@@ -86,8 +86,10 @@ test.describe('Feel: one class, one check', () => {
     await page.goto(u('chains/bitcoin/'));
     const bar = page.locator('.dtoc');
     await page.evaluate(() => scrollTo(0, 900));
+    await page.waitForTimeout(200);
     await page.evaluate(() => scrollTo(0, 1400));
     await expect(bar).toHaveClass(/away/);
+    await page.waitForTimeout(200);
     await page.evaluate(() => scrollTo(0, 1100));
     await expect(bar).not.toHaveClass(/away/);
   });

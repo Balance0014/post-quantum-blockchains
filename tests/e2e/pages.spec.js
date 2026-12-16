@@ -1072,7 +1072,7 @@ test.describe('Dates', () => {
     for (const id of ['bitcoin', 'raqcoin']) {
       await page.goto(u(`chains/${id}/`));
       const meta = await page.locator('.dhead .meta').innerText();
-      expect(meta, `${id}: the check date`).toMatch(lang === 'zh' ? /最近核对\s*\d{4}-\d{2}-\d{2}/ : /Checked\s*\d{1,2} \w{3} \d{4}/);
+      expect(meta, `${id}: the check date`).toMatch(lang === 'zh' ? /数据核对\s*\d{4}-\d{2}-\d{2}/ : /Checked\s*\d{1,2} \w{3} \d{4}/);
       expect(meta).not.toMatch(/Next re-check|Re-check under way|下次复核/);
     }
     await page.goto(u('method/'));
