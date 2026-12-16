@@ -102,6 +102,16 @@ def gov_rows(F):
     return rows
 
 
+def is_major(v):
+    """A chain of the page's "major chains" (0.7.14): ranked in the CoinGecko top 200 and needing an upgrade. The home sentence, the stage chart,
+    llms.txt, data/chains/index.json and the home share card all count this one rule (build_site.is_major is this function)."""
+    return v['rank'] is not None and v['category'] == 'needs_upgrade'
+
+
+def majors(views):
+    return sorted((v for v in views if is_major(v)), key=lambda v: v['rank'])
+
+
 def top20(views):
     return sorted((v for v in views if v['rank'] is not None), key=lambda v: v['rank'])[:20]
 
@@ -198,8 +208,10 @@ def facts(lang, rel, d, ctx):
     by = {v['id']: v for v in views}
     n, t20 = len(views), top20(views)
     m = lambda v: mini(v, lang)
-    home = {'t': 'home', 'n': len(t20), 'can': [m(v) for v in t20 if v['stage'] >= 4]}
-    ids20 = {'ids': [v['id'] for v in t20]}
+    # 0.7.14: the home card counts the same major chains as the page it links to (6 of 69), not the 20 largest of any kind
+    maj = majors(views)
+    home = {'t': 'home', 'maj': 1, 'n': len(maj), 'can': [m(v) for v in maj if v['stage'] >= 4]}
+    ids20 = {'ids': [v['id'] for v in maj]}
     if page == 'home':
         return home, ids20
     if page == 'chain':
@@ -248,7 +260,8 @@ def facts(lang, rel, d, ctx):
         # the 52 full weeks before, then the last 7 days: the bars the headline's "times the average week" compares
         weeks = [w[1] + w[2] + w[3] for w in ctx['att']['weeks'] if w[5] and not w[6] and a['base_from'] <= w[0] <= a['base_to']][-52:]
         x = a['vs_52w_avg_x']
-        return {'t': 'att', 'a': short_n(a['all'], lang), 'm': f'{x:.0f}' if x >= 3 else f'{x:.1f}'}, {'w': weeks + [a['all']]}
+        # 0.7.14: one decimal, never rounded up to a whole number (4.51 is "4.5", not "5"); and the change on the 7 days before, as the page's headline gives it
+        return {'t': 'att', 'a': short_n(a['all'], lang), 'm': f'{x:.1f}'.rstrip('0').rstrip('.'), 'p': round(a['vs_prev7_pct'])}, {'w': weeks + [a['all']]}
     if page == 'archive':
         return {'t': 'archive', 'v': d['arch']['version']}, {}
     if page == 'prose':

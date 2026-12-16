@@ -331,8 +331,8 @@ const UI = {
     grp_mix: (a) => `Stage ${a.map(([s, n]) => `${s}: ${n}`).join(" · ")}`,
     net_label: "Network status", net_all: "Any status",
     th_since: "Post-quantum since", sort_since: "Oldest post-quantum launch first",
-    since_na: "Date not yet sourced", since_basis: { genesis: "genesis block", relaunch: "current mainnet's genesis", activation: "upgrade went live", deployment: "first deployed" },
-    d_since: "Post-quantum signatures live on mainnet since", since_missing: "Date not yet sourced.",
+    since_na: "Date not found", since_basis: { genesis: "genesis block", relaunch: "current mainnet's genesis", activation: "upgrade went live", deployment: "first deployed" },
+    d_since: "Post-quantum signatures live on mainnet since", since_missing: "Date not found in primary sources.",
     since_own: "Project statement",
     tl_h: "When post-quantum signatures reached mainnet",
     since_title: "Post-quantum signatures on mainnet, by year",
@@ -541,7 +541,7 @@ const UI = {
     today_lead: (s, tool, wal) => s === 5 ? "能。默认即启用。" : s === 4 ? (tool ? "能，需要自己选用。" : wal ? "主网上可行。" : "主网上可行，还没核实到钱包支持。") : s === 3 ? "只在测试网上。" : "不能。",
     net_view: "去区块浏览器核对", net_src: "读取自", xchk_ok: (h, t) => `独立区块浏览器：第 ${h} 号区块，区块时间 ${t}。`, xchk_no: "独立区块浏览器没有响应。", xchk_none: "只有这一个来源显示区块过旧，没有独立的区块浏览器可以印证，所以网络状态记为「暂时无法检查」。",
     own_src: { project: "数据来自项目自己的节点或浏览器，不是独立来源。", community: "数据来自社区运营的区块浏览器。" },
-    e_src: "出处", e_consensus: "共识机制", e_release: "最新版本", e_code: "代码活跃度", e_reviewed: "核对于", checked_each: (r, n, m, x, e) => `本页各部分各有核对日期。\n出处和说法（人工）：${r}\n网络和代码数据：${n}\n市值排名：${m}${x ? `\nX 帖子（打开原帖）：${x}` : ""}${e ? `\n供应和手续费：${e}` : ""}`,
+    e_src: "出处", e_consensus: "共识机制", e_release: "最新版本", e_code: "代码活跃度", e_reviewed: "最近核对", checked_each: (r, n, m, x, e) => `本页各部分各有核对日期。\n出处和说法（人工）：${r}\n网络和代码数据：${n}\n市值排名：${m}${x ? `\nX 帖子（打开原帖）：${x}` : ""}${e ? `\n供应和手续费：${e}` : ""}`,
     archived: (k) => `${k}（存档）`, pre: "（预发布）", tag_only: "（仅有标签，未发正式版本）", also: "另看", also_n: (r, n) => `（${r}：${n.toLocaleString("en-US")} 次）`,
     lead: "线索",
     stage_names: ["暂无公开进展", "研究", "提案", "测试网", "主网可选", "主网默认"],
@@ -562,7 +562,7 @@ const UI = {
     c_eyebrow: "动态", c_title: (n, s) => `本期记录 ${n} 条变化，${s === 0 ? "没有链调整阶段" : `${s} 条链调整了阶段`}。`,
     c_sub: "上周以来的变化，经人工核对。",
     cr_sub: (d, v) => `数据版本 ${v}${d ? `（${d}）` : ""}更正过的事实，一处一行，按链分组。`, rel_h: () => "对持币人：阶段变化和新增链", rated_on: (d) => `${d}评定`, lp_h: "动态", lp_sub: (n, d) => `截至 ${d} 的 ${n} 天，各链时间线上的事件，新的在上。`, lp_none: "这段时间没有时间线事件。", lp_n: (n) => `${n} 条链`, lp_cols: ["日期", "链", "类型", "事件", "出处"], rel_none: (p) => `与 ${p} 版相比，没有链的阶段变化，也没有新增链。`, rel_add: "新增链", s90_h: "近 90 天阶段变化", s90_none: "近 90 天没有链的阶段变化。", cr_all: (n) => `本站更正（${n} 处）`, cr_n: (n) => `${n} 处更正`,
-    cr_line: (d, w) => d ? `${d} 更正：${w}` : `更正：${w}`, e_rev_corr: "核对于", e_next: "下次复核", arc: "存档", arc_t: (d) => `互联网档案馆的存档，保存于 ${d}`, at_wk_h: "维基百科词条每月浏览量", at_wk_p: (n, m) => `英文词条 ${m} 浏览 ${n} 次，只算真人。`, at_wk_zh: (n) => `中文词条「后量子密码学」同月 ${n} 次。`, at_wk_src: "维基百科上的词条", at_wk_alt: (a, n) => `英文维基百科「Post-quantum cryptography」词条自 ${a} 起的每月浏览量，最近一个月 ${n} 次`, xt_count: (n, a, b) => `${a} 至 ${b}，X 上约 ${n} 条社区讨论（只计数，未逐条阅读）。`, e_next_now: "本月进行中", e_next_now_l: "下次复核", e_next_def: "每月按出处把每一行复核一次，复核从每月第一个周一开始。", cr_f: { timeline: "时间线", latest: "最新里程碑", since: "抗量子启用时间", note: "备注", stage: "阶段", source: "出处", data: "数据" },
+    cr_line: (d, w) => d ? `${d} 更正：${w}` : `更正：${w}`, e_rev_corr: "最近核对", e_next: "下次复核", arc: "存档", arc_t: (d) => `互联网档案馆的存档，保存于 ${d}`, at_wk_h: "维基百科词条每月浏览量", at_wk_p: (n, m) => `英文词条 ${m} 浏览 ${n} 次，只算真人。`, at_wk_zh: (n) => `中文词条「后量子密码学」同月 ${n} 次。`, at_wk_src: "维基百科上的词条", at_wk_alt: (a, n) => `英文维基百科「Post-quantum cryptography」词条自 ${a} 起的每月浏览量，最近一个月 ${n} 次`, xt_count: (n, a, b) => `${a} 至 ${b}，X 上约 ${n} 条社区讨论（只计数，未逐条阅读）。`, e_next_now: "本月进行中", e_next_now_l: "下次复核", e_next_def: "每月按出处把每一行复核一次，复核从每月第一个周一开始。", cr_f: { timeline: "时间线", latest: "最新里程碑", since: "抗量子启用时间", note: "备注", stage: "阶段", source: "出处", data: "数据" },
     c_empty_h: "变化记录", c_empty_p: "还没有发布过一期。", c_rss: "用 RSS 订阅",
     c_s1: "次阶段调整", c_s2: "条变化", c_s3: "条链已核对", c_stage: "阶段", c_older: "往期", c_all: "巡查和更正记录",
     tracker: "本站",
@@ -681,8 +681,8 @@ const UI = {
     grp_mix: (a) => a.map(([s, n]) => `阶段 ${s} ${n}`).join(" · "),
     net_label: "网络状态", net_all: "全部状态",
     th_since: "抗量子启用时间", sort_since: "抗量子启用：早的在前",
-    since_na: "日期暂无出处", since_basis: { genesis: "创世区块", relaunch: "现行主网的创世区块", activation: "升级生效", deployment: "首次部署" },
-    d_since: "主网抗量子签名启用日期", since_missing: "日期暂无出处。",
+    since_na: "未找到日期", since_basis: { genesis: "创世区块", relaunch: "现行主网的创世区块", activation: "升级生效", deployment: "首次部署" },
+    d_since: "主网抗量子签名启用日期", since_missing: "一手出处里未找到日期。",
     since_own: "项目自述",
     tl_h: "抗量子签名哪天上了主网",
     since_title: "抗量子签名上主网的年份",
@@ -879,7 +879,7 @@ Object.assign(UI.zh, {
 /* data page, embeds and license: strings kept together so both languages stay in step */
 Object.assign(UI.en, {
   dp_eyebrow: "Data & AI", dp_h: "Data, API and embeds",
-  dp_toc: [["files", "Download"], ["api", "API"], ["fields", "Fields"], ["csv", "CSV columns"], ["embed", "Embed"], ["license", "License"], ["cite", "Cite"]],
+  data_ai: "For AI: llms.txt", dp_toc: [["files", "Download"], ["api", "API"], ["fields", "Fields"], ["csv", "CSV columns"], ["embed", "Embed"], ["license", "License"], ["cite", "Cite"]],
   api_h: "API", api_p: "Plain JSON files on GitHub Pages: no key, no rate limit beyond GitHub's own, and open to any website (CORS is allowed). They are rebuilt from the data on every update.",
   api_cols: ["Request", "Returns"],
   api_help: "Stuck on an endpoint, a field, a badge or a card? Open an integration help issue.",
@@ -908,7 +908,7 @@ Object.assign(UI.en, {
 });
 Object.assign(UI.zh, {
   dp_eyebrow: "数据与 AI", dp_h: "数据、接口和嵌入",
-  dp_toc: [["files", "下载"], ["api", "接口"], ["fields", "字段"], ["csv", "CSV 列"], ["embed", "嵌入"], ["license", "许可"], ["cite", "引用"]],
+  data_ai: "给 AI 用：llms.txt", dp_toc: [["files", "下载"], ["api", "接口"], ["fields", "字段"], ["csv", "CSV 列"], ["embed", "嵌入"], ["license", "许可"], ["cite", "引用"]],
   api_h: "接口", api_p: "放在 GitHub Pages 上的纯 JSON 文件：不用密钥，除 GitHub 自身的限制外不限频，任何网站都能直接读取（允许跨域）。每次更新都按数据重新生成。",
   api_cols: ["请求", "返回内容"],
   api_help: "接口、字段、徽章或卡片接不上？开一个「接入求助」issue。",
@@ -1294,7 +1294,7 @@ function chrome(view) {
     : `<a href="${href(p)}"${here(p) ? ' aria-current="page"' : ""}>${esc(raw || L(k))}</a>`;
   /* quantum attention is a top-level entry: right after Tracker in the bar, first in the phone menu */
   /* 0.7.14 (A1): a flame (own line icon) beside "Attention" only while the last 7 days are at least twice the 52-week average; its label says why */
-  const HOT_X = 2, flame = D.att_x >= HOT_X ? `<svg class="flame" width="14" height="14" viewBox="0 0 16 16" role="img" aria-label="${esc(L("flame_t")(D.att_x))}"><title>${esc(L("flame_t")(D.att_x))}</title><path d="M8 14.5c-2.6 0-4.3-1.8-4.3-4.1 0-1.7.9-2.8 1.8-3.9.6-.7 1-1.5 1-2.6 1.9.9 3.2 2.7 3.3 4.4.5-.4.8-1 .9-1.7 1 1 1.6 2.2 1.6 3.7 0 2.4-1.8 4.2-4.3 4.2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>` : "";
+  const HOT_X = 2, flame = D.att_x >= HOT_X ? `<svg class="flame" width="14" height="14" viewBox="0 0 16 16" role="img" aria-label="${esc(L("flame_t")(D.att_x))}"><path d="M8 14.5c-2.6 0-4.3-1.8-4.3-4.1 0-1.7.9-2.8 1.8-3.9.6-.7 1-1.5 1-2.6 1.9.9 3.2 2.7 3.3 4.4.5-.4.8-1 .9-1.7 1 1 1.6 2.2 1.6 3.7 0 2.4-1.8 4.2-4.3 4.2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>` : "";
   const att = ex.attention ? `<a class="ng-a" href="${href("attention/")}"${here("attention/") ? ' aria-current="page"' : ""}>${flame}${esc(L("nav_att_s"))}</a>` : ""; /* the bar says "Attention" (the full name clips the site name at 1000 to 1059 px); the page itself keeps the full name */
   const navG = groups.map(([g, items]) => `<div class="ng"><button type="button" class="ng-b" aria-expanded="false" aria-controls="ng-${g}"${items.some(([p]) => here(p)) ? " data-cur" : ""}>${esc(L("ng")[g])}${ICON_CHEV}</button><div class="ng-pop" id="ng-${g}" hidden>${items.map(navA).join("")}</div></div>`);
   put("nav", navG[0] + (att ? `<div class="ng">${att}</div>` : "") + navG.slice(1).join(""));
@@ -1658,7 +1658,7 @@ const algoPre = (c) => {
 };
 /* "Proposed, not deployed" below stage 3, unless the chain states what is deployed (data/chains.json status_note, shown even without a scheme) */
 /* a status phrase stays one line in a table row and may be cut on a desktop: its whole wording is its tooltip (12-09) */
-const proposedChip = (c) => c.stage < 3 && (c.snote || c.schemes.some(([k]) => k !== "none")) ? (c.snote ? `<span class="chip" title="${esc(T(c.snote))}">${esc(T(c.snote))}</span>` : term(`<span class="chip">${esc(L("proposed"))}</span>`, DF.proposed, L("proposed"), "plain")) : "";
+const proposedChip = (c) => c.stage < 3 && (c.snote || c.schemes.some(([k]) => k !== "none")) ? (c.snote ? `<span class="chip">${esc(T(c.snote))}</span>` : term(`<span class="chip">${esc(L("proposed"))}</span>`, DF.proposed, L("proposed"), "plain")) : "";
 const levelText = (lv, open) => lv == null ? "" : termRef(esc(L("level")(lv, open)), "level", L("k_level"));
 /* the stage cell: the badge, and for stage 4–5 the post-quantum launch date under it; a † stays on the line of what it
    qualifies (never alone on a line): after the date when the date or the stage rests on the project's own statement, else after the badge */
@@ -1666,7 +1666,7 @@ function stageTd(c) {
   const sinceOn = c.stage >= 4 && c.since, gs = sinceOn && c.since.grade === "official", gb = c.basis_grade === "official";
   const tip = [gb ? L("dagger_key").replace(/^† /, "") : "", gs ? L("since_dagger") : ""].filter(Boolean).join(" · ");
   const dg = gb || gs ? dagger("official", tip) : "";
-  return `<div class="stagecell"><span class="sbw">${badge(c.stage)}${sinceOn ? "" : dg}</span></div>${sinceOn ? `<span class="since-s mono">${esc(L("since_s")(fmtDate(c.since.date)))}${dg}</span>` : ""}`;
+  return `<div class="stagecell"><span class="sbw">${badge(c.stage)}${sinceOn ? "" : dg}</span></div>${sinceOn ? `<span class="since-s mono">${esc(L("since_s")(fmtDate(c.since.date)))}${dg}</span>` : c.stage >= 4 ? `<span class="since-s na">${esc(L("since_na"))}</span>` : ""}`;
 }
 function sinceCell(c) {
   if (c.stage < 4) return `<span class="na">—</span>`;
@@ -3497,6 +3497,7 @@ function renderData() {
   const H = (id, t) => `<h2 id="${id}">${esc(t)}</h2>`;
   put("app", () => `<div class="page"><article class="prose dpage">
     <span class="eyebrow">${esc(L("dp_eyebrow"))}</span><h1>${esc(L("dp_h"))}</h1>
+    <p class="fine-note"><a href="${D.base}${lang === "zh" ? "zh/" : ""}llms.txt">${esc(L("data_ai"))}</a></p>
     ${tocNav(L("dp_toc"))}
     ${H("files", L("data_dl_h"))}<div class="files">${Object.entries(L("data_files")).map(([n, sub]) => file(n, sub)).join("")}${file("llms.txt", L("data_llms"))}</div><p class="fine-note">${esc(L("data_lic"))}${SEP(L("data_lic"))}<a href="#license">${esc(L("lic_h"))}</a>${D.extra && D.extra.verify ? `${SEP(L("data_lic"))}<a href="${href("verify/")}">${esc(L("vf_nav"))}</a>` : ""}</p>
     ${H("api", L("api_h"))}<p>${esc(L("api_p"))}</p>${rows(L("api_cols"), L("api_rows").map(([a, b]) => [`${o}${a}`, b]), true)}

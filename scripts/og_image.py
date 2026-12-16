@@ -34,7 +34,7 @@ def load():
     import build_site as B
     import share as S
     views = B.site_views()[4]
-    top = S.top20(views)
+    top = S.majors(views)
     return {"top": [v['id'] for v in top], "can": [v['id'] for v in top if v['stage'] >= 4],
             "half": [v['id'] for v in top if S.use_of(v) in ('nowallet', 'notool')],  # live, but no official wallet or tool: the card says so
             "chains": {lang: [dict(S.mini(v, lang), ticker=v.get('ticker')) for v in top] for lang in OUT_PNG}}
@@ -53,7 +53,7 @@ def html(info, lang, size):
     data = {"base": "", "public_root": "https://balance0014.github.io/post-quantum-blockchains/",
             "chains": [{"id": c["id"], "name": c["n"], "ticker": c["ticker"], "icon": os.path.exists(os.path.join(OUT_DIR, "icons", c["id"] + ".png"))} for c in chains]}
     can = [{k: v for k, v in c.items() if k != "ticker"} for c in chains if c["id"] in info["can"]]
-    job = {"size": size, "path": "", "f": {"t": "home", "n": len(chains), "can": can, "ids": info["top"]}}
+    job = {"size": size, "path": "", "f": {"t": "home", "maj": 1, "n": len(chains), "can": can, "ids": info["top"]}}
     return PAGE % tuple(json.dumps(x, ensure_ascii=False) for x in (lang, data, job))
 
 

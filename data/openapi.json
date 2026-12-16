@@ -348,7 +348,28 @@
         },
         "group": {
          "type": "string",
-         "deprecated": true
+         "deprecated": true,
+         "description": "Legacy field, kept for existing users: top, optin, native or early. Its \"top\" is wider than the major set; use major."
+        },
+        "major": {
+         "type": "boolean",
+         "description": "True for the chains the site counts as major: ranked in the CoinGecko top 200 and needing an upgrade. The number of true values is the site's \"69 major chains\"."
+        },
+        "coverage": {
+         "enum": [
+          "default",
+          "optin",
+          "testnet",
+          "none"
+         ],
+         "description": "Who can use post-quantum signatures today: default (new accounts get them), optin (by choice), testnet (testnet only), none."
+        },
+        "post_quantum_mainnet_since": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "The day post-quantum signatures reached this chain's current mainnet, from a primary source. Null when no dated primary source was found."
         },
         "market_cap_rank": {
          "type": [

@@ -15,40 +15,36 @@ const unfold = async (page, phone, scope) => {
 test.describe('Home', () => {
   test.beforeEach(async ({ page, u }) => { await page.goto(u('')); });
 
-  test('First screen: the question, the coin search under it, the answer as a lede, Share; two equal cards, and one card for quantum talk on X', async ({ page, lang, phone }) => {
-    // the head (12-03): h1 (a question) → the search → the lede with the answer → Share, nothing else
+  test('First screen: the question, the coin search under it, the answer as a lede with three linked numbers and one "?", Share; one native-chains card, and one card for quantum talk on X', async ({ page, lang, phone }) => {
+    // the head (12-03, 0.7.14): h1 (a question) → the search → the lede with the answer → Share, nothing else (no scope lines, no folded list)
     await expect(page.locator('h1')).toHaveText(lang === 'zh' ? '你的币，今天扛得住量子攻击吗？' : 'Can your coin withstand a quantum attack today?');
-    expect(await page.locator('.hero > *').evaluateAll((es) => es.map((e) => e.matches('h1') ? 'h1' : e.matches('form.check') ? 'form' : e.matches('.hero-lede') ? 'lede' : e.matches('.pg-share') ? 'share' : e.matches('.v-six') ? 'six' : e.matches('.v-scope') ? 'scope' : e.className)))
-      .toEqual(['h1', 'form', 'lede', 'six', 'scope', 'share']); // 0.7.8 §五.4: the answer's chains (folded) and one line on what the numbers count
+    expect(await page.locator('.hero > *').evaluateAll((es) => es.map((e) => e.matches('h1') ? 'h1' : e.matches('form.check') ? 'form' : e.matches('.hero-lede') ? 'lede' : e.matches('.pg-share') ? 'share' : e.className)))
+      .toEqual(['h1', 'form', 'lede', 'share']);
     await expect(page.locator('#check-q')).toBeVisible();
     await expect(page.locator('#check-q')).toHaveAccessibleName(lang === 'zh' ? '查一个币' : 'Check a coin'); // the label is there for screen readers, hidden on screen
     const lede = page.locator('.hero .hero-lede');
     expect((await lede.textContent()).match(/\d+/g), 'the lede gives the three figures').toHaveLength(3);
-    await expect(lede.locator('.term:not(.gl)')).toHaveCount(2); // "major chains" and "post-quantum signatures" carry their definitions (the glossary adds its own)
-    await expect(lede.locator('button.v-k')).toHaveCount(1);
-    const k = Number(await lede.locator('button.v-k').textContent());
-    // 0.7.8 §五.4: the line under the answer says what "major" means and how the table's total splits, from the data
-    await expect(page.locator('.hero .v-scope')).toBeVisible();
-    expect(await page.locator('.hero .v-scope').evaluate((p) => p.getBoundingClientRect().bottom), 'in the first screen').toBeLessThan(page.viewportSize().height);
-    // the two cards: same structure, same height; each fact (4 of 73, 23 native) is shown once on the page
-    await expect(page.locator('.entries .entry .en-n b')).toHaveCount(2);
-    const hs = await page.locator('.entries .entry').evaluateAll((es) => es.map((e) => Math.round(e.getBoundingClientRect().height)));
-    if (page.viewportSize().width > 640) expect(new Set(hs).size).toBe(1); // side by side they are one height; on a phone they stack
-    // the native card (12-03): the eight most recently active native chains, most recent first, each with "N days ago · kind"
+    // 0.7.14 (A2): all three numbers are links of one look; one "?" holds the definitions; no dotted words in the sentence
+    await expect(lede.locator('a.v-k')).toHaveCount(3);
+    await expect(lede.locator('.term:not(.i)')).toHaveCount(0);
+    await expect(lede.locator('.term.i')).toHaveCount(1);
+    const sets = await lede.locator('a.v-k').evaluateAll((as) => as.map((a) => [Number(a.textContent), a.getAttribute('href')]));
+    expect(new Set(sets.map((x) => x[1])).size, 'three different sets').toBe(3);
+    // each number opens the table on exactly that many chains, and the count beside the heading says the same
+    for (const [n, h] of sets) {
+      await page.goto(page.url().split('#')[0]);
+      await page.locator(`.hero a.v-k[href="${h}"]`).click();
+      await expect.poll(async () => +(await page.locator('#count').textContent()).match(/\d+/)[0]).toBe(n);
+      expect(Number((await page.locator('#count').textContent()).match(/\d+/)[0])).toBe(n);
+    }
+    await page.goto(page.url().split('#')[0]);
+    // the one entry card (the native chains): the eight most recently active native chains, most recent first, each with "N days ago · kind"
+    await expect(page.locator('.entries .entry')).toHaveCount(1);
+    await expect(page.locator('.entries .entry .en-n b')).toHaveCount(1);
     await expect(page.locator('.entries .en-nat .nat-a')).toHaveCount(8);
     const act = await page.locator('.entries .en-nat .nat-w').evaluateAll((ws) => ws.map((w) => w.dataset.ago));
     expect(act, 'most recently active first').toEqual([...act].sort().reverse());
     for (const w of await page.locator('.entries .en-nat .nat-w').allTextContents()) expect(w).toMatch(/ · /);
-    // the lede's number lists those chains in place, in the first screen (0.7.8 §五.4); its link opens the table on exactly them
-    const y0 = await page.evaluate(() => scrollY);
-    await lede.locator('button.v-k').click();
-    await expect(page.locator('#v-six')).toBeVisible();
-    await expect(page.locator('#v-six .sr-cl a')).toHaveCount(k);
-    expect(await page.evaluate(() => scrollY)).toBe(y0);
-    expect(await page.locator('#v-six').evaluate((p) => p.getBoundingClientRect().bottom), 'the names show in the first screen').toBeLessThan(page.viewportSize().height);
-    await page.locator('#v-six a.sr-go').click();
-    await expect(page.locator('#tbody tr.row:visible')).toHaveCount(k);
-    await page.goto(page.url().split('#')[0]);
     // one card: the 7-day count and its change, linking to the attention page and to the posts on X
     await expect(page.locator('.kpis .kpi')).toHaveCount(1);
     await expect(page.locator('.kpis .kpi .term.i')).toHaveCount(1);
@@ -120,14 +116,15 @@ test.describe('Home', () => {
   test('The latest-progress strip: the three newest timeline events, newest first, each naming its chain, leading to /changes/', async ({ page, phone }) => {
     const li = page.locator('.lp-strip li');
     await expect(li).toHaveCount(3);
-    // on a phone each one is a single line at least 28 px high, and the whole line opens the chain (12-03)
-    if (phone) for (const h of await li.evaluateAll((ls) => ls.map((l) => l.getBoundingClientRect().height))) { expect(h).toBeGreaterThanOrEqual(28); expect(h).toBeLessThan(40); }
+    // on a phone each one is at least 28 px high, its text whole (0.7.14: wrapped, never cut), and the whole line opens the chain (12-03)
+    if (phone) for (const h of await li.evaluateAll((ls) => ls.map((l) => l.getBoundingClientRect().height))) expect(h).toBeGreaterThanOrEqual(28);
+    for (const t of await page.locator('.lp-strip .lps-t').all()) expect(await t.evaluate((e) => e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1), 'strip text is not cut').toBe(false);
     if (phone) { const r = await li.first().boundingBox(); expect(await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y).closest('.lps-c'), [r.x + r.width - 8, r.y + r.height / 2])).toBe(true); }
     const ev = await page.evaluate(() => window.PQ.recent3.map((e) => e.date));
     expect(ev).toEqual([...ev].sort().reverse());
     await expect(page.locator('.lp-strip li .lps-c[href*="/chains/"]')).toHaveCount(3);
     await expect(page.locator('.lp-strip h2 a')).toHaveAttribute('href', /\/changes\/$/);
-    for (const t of await page.locator('.lp-strip .lps-t').all()) expect((await t.getAttribute('title')).startsWith((await t.textContent()).trim().replace(/\u00a0/g, ' '))).toBe(true); // a no-break space (zhKeep) reads as a space
+    for (const t of await page.locator('.lp-strip .lps-t').all()) await expect(t).not.toHaveAttribute('title', /.+/); // 0.7.14 (A6): the line is whole on the page, the hover holds nothing more
   });
 
   // 双语审稿 P19 (12-10): the card says "newest first", and its rows were sorted by another date than the one they show
@@ -601,13 +598,13 @@ test.describe('Home', () => {
     });
   }
 
-  test('The latest step in a row is a date and a summary of two lines at most, with the full text on hover', async ({ page, phone }) => {
+  test('The latest step in a row is a date and its full summary: nothing cut, no text only in a hover', async ({ page, phone }) => {
     test.skip(phone, 'the phone list shows one line per chain; the chain page has the latest step');
     await page.locator('#tbody').scrollIntoViewIfNeeded();
     const x = page.locator('#tbody .latest .x:not(.na)').first();
-    await expect(x).toHaveAttribute('title', /\S/);
-    const lines = await x.evaluate((e) => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)));
-    expect(lines).toBeLessThanOrEqual(2);
+    await expect(x).not.toHaveAttribute('title', /.+/); // 0.7.14 (A6): a native title holds no facts, the line itself says it all
+    const cut = await x.evaluate((e) => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1);
+    expect(cut, 'the line is not clipped').toBe(false);
     await expect(page.locator('#tbody .more')).toHaveCount(0);
   });
 
@@ -701,13 +698,13 @@ test.describe('Home', () => {
 });
 
 test.describe('Categories', () => {
-  test('Two entry cards, one per category, each count from the data; each opens the table on its category', async ({ page, u, request }) => {
+  test('One entry card (the native chains), its count from the data; it opens the table on its category', async ({ page, u, request }) => {
     const all = (await (await request.get('data/chains.json')).json()).chains;
     const native = all.filter((c) => c.kind === 'native' && c.network_status === 'mainnet').length;
     await page.goto(u(''));
-    await expect(page.locator('.entries .entry')).toHaveCount(2);
+    await expect(page.locator('.entries .entry')).toHaveCount(1);
     await expect(page.locator('.entry.en-nat .en-n b')).toContainText(String(native));
-    for (const cat of ['needs_upgrade', 'native']) {
+    for (const cat of ['native']) {
       await page.locator(`.entry .en-go[data-cat="${cat}"]`).click();
       expect(hash(page)).toContain(`cat=${cat}`);
       const ids = await rows(page).evaluateAll((rs) => rs.map((r) => r.dataset.id));
@@ -716,15 +713,6 @@ test.describe('Categories', () => {
       for (const id of ids) expect(want, `${id} belongs to ${cat}`).toContain(id);
       await page.goto(u(''));
     }
-  });
-
-  test('The four values link to the method and about pages', async ({ page, u }) => {
-    await page.goto(u(''));
-    const links = page.locator('.values a');
-    await expect(links).toHaveCount(4);
-    const hrefs = await links.evaluateAll((as) => as.map((a) => new URL(a.href).pathname));
-    expect(hrefs.filter((h) => h.endsWith('/method/')).length).toBe(2);
-    expect(hrefs.filter((h) => h.endsWith('/about/')).length).toBe(2);
   });
 });
 
@@ -1118,8 +1106,7 @@ for (const start of ['', '#chains?scope=top', '#chains?cat=needs_upgrade&scope=t
 test('Home "6" then Back (§5.2): the table matches the address again', async ({ page, u }) => {
   await page.goto(u(''));
   const all = +(await page.locator('#count').textContent()).match(/\d+/)[0];
-  await page.locator('.hero-lede button.v-k').first().click();
-  await page.locator('#v-six a.sr-go').click();
+  await page.locator('.hero-lede a.v-k[href*="view=use"]').first().click(); // 0.7.14: the number is the link
   await expect.poll(() => new URL(page.url()).hash).toContain('view=use');
   await expect.poll(async () => +(await page.locator('#count').textContent()).match(/\d+/)[0]).toBeLessThan(all);
   await page.goBack();

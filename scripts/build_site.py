@@ -1537,7 +1537,13 @@ def llms_answers(views, head, asof, base, lang):
     hq, ha = home_answer(views, head, asof, lang)
     two = sorted((v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade'), key=lambda v: v['rank'])[:2]
     name = lambda v: v['zh_name'] if zh and v['zh_name'] else v['name']
-    lines = ['## 简答' if zh else '## Short answers', '',
+    # 0.7.14 (A11): one literal command first, so a script or an AI has Bitcoin's stage before it reads anything else
+    cmd = f'curl -s {o}data/chains/bitcoin.json | jq \'{{name, stage, stage_name: .stage_name.en, coverage, last_reviewed}}\''
+    lines = ['## 快速开始' if zh else '## Quick start', '',
+             ('取比特币的阶段（无需密钥）：' if zh else "Bitcoin's stage from code (no key):"), '', '```', cmd, '```', '',
+             (f'每条链同理，换成 data/chains/{{id}}.json；全部链见 {o}data/chains/index.json。署名：见文末「如何引用」。' if zh else
+              f'Any chain the same way: data/chains/{{id}}.json. Every chain: {o}data/chains/index.json. Credit: see "How to cite" at the end.'), '',
+             '## 简答' if zh else '## Short answers', '',
              (f'数据核对于 {asof}。每个回答都在所链接的页面上，附出处。' if zh else f'Data checked {asof}. Each answer is on the linked page, with its source.'), '']
     lines.append(f'- {hq}{"" if zh else " "}{flat(ha, lang)} [{"全部链" if zh else "All chains"}]({o}) · [{"进度清单" if zh else "Status list"}]({o}view/)')
     for v in two:
@@ -1778,7 +1784,11 @@ def write_embeds(out, views, checked, release, base):
         doc = embeds.chain_api(v, STAGE_NAMES, checked, release['version'], page, badge, card)
         bad += [f"data/chains/{v['id']}.json {e[1:]}" for e in schema_check.errors(doc, schema)]
         (api / f"{v['id']}.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+        # 0.7.14 (A11): coverage, pq_mainnet_since (null = not found in primary sources) and major (a chain of the page's "69 major chains":
+        # ranked and needing an upgrade) are added; `group` stays as a legacy field (its "top" is wider than the page's major set)
         index.append({k: doc[k] for k in ('id', 'name', 'zh_name', 'ticker', 'stage', 'category', 'group', 'market_cap_rank', 'last_reviewed')}
+                     | {'major': is_major(v), 'coverage': doc['coverage'],
+                        'post_quantum_mainnet_since': doc['post_quantum_mainnet_since']}
                      | {'json': f"{ORIGIN + base}data/chains/{v['id']}.json", 'page': page['en']})
     meta = {'schema': 'post-quantum-blockchains/index@1', 'version': release['version'], 'data_checked': asof,
             'license': 'CC BY 4.0: ' + embeds.LICENSE_URL,
@@ -2285,9 +2295,15 @@ def native_activity(views, checked, n=8):
     return sorted(out, key=lambda x: (x['date'], x['id']), reverse=True)[:n]
 
 
+def is_major(v):
+    """A chain of the page's "major chains" (ranked in the CoinGecko top 200 and needing an upgrade): the home sentence, the stage chart, llms.txt and
+    the `major` field of data/chains/index.json all count this one rule."""
+    return S.is_major(v)
+
+
 def headline(views, checked):
     """The three figures on the home page, counted once: the website's cards and the README summaries both read them."""
-    top = [v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade']
+    top = [v for v in views if is_major(v)]
     usable_top = sorted((v for v in top if v['stage'] >= 4), key=lambda v: v['rank'])
     use = [v for v in views if v['stage'] >= 4]
     cats = {k: sum(1 for v in views if v['category'] == k) for k in CATEGORIES}
@@ -2900,7 +2916,7 @@ def main():
             'alt': d['alt'], 'alt_lang': 'zh-Hans' if other == 'zh' else 'en', 'other_lang': t['other_lang'],
             'other_lang_label': t['other_lang_label'], 'skip': esc(t['skip']), 'repo': REPO, 'gh': esc(t['gh']), 'check': esc(t['check']), 'gh_cls': ' gh-home' if rel == '' else '', 'menu': esc(t['menu']),
             'logo': LOGO_SVG, 'theme_label': esc(t['theme']),
-            'feed': ORIGIN + path_for(lang, 'changes/') + 'feed.xml', 'feed_title': esc(t['feed_title']),
+            'feed': ORIGIN + path_for(lang, 'changes/') + 'feed.xml', 'llms': ORIGIN + base + ('zh/' if lang == 'zh' else '') + 'llms.txt', 'feed_title': esc(t['feed_title']),
             'nav': r['nav'], 'mnav': r['mnav'], 'app': r['app'], 'foot': r['foot'],  'data': script_json(d),
             'jsonld': ''.join(f'<script type="application/ld+json">{script_json(x)}</script>' for x in lds),
             'analytics': CF_BEACON if args.analytics else '',

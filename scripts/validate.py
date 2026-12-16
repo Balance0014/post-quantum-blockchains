@@ -927,6 +927,26 @@ def link_text_errors(site):
     return out
 
 
+def major_errors(site):
+    """One truth (0.7.14, A11): the number of chains flagged `major` in data/chains/index.json is the number the home sentence and llms.txt
+    give as the major chains, in both languages; and every chain has the three added fields."""
+    import re
+    site=Path(site); out=[]
+    idx=json.loads((site/'data'/'chains'/'index.json').read_text(encoding='utf-8'))['chains']
+    n=sum(1 for c in idx if c.get('major') is True)
+    for c in idx:
+        for k in ('major','coverage','post_quantum_mainnet_since'):
+            if k not in c: out.append(f'index.json: {c["id"]} has no {k}')
+    for rel in ('index.html','zh/index.html'):
+        m=re.search(r'<a class="v-k"[^>]*>(\d+)</a>\s*(?:of the\s*)?<a class="v-k"[^>]*>(\d+)</a>',(site/rel).read_text(encoding='utf-8')) or re.search(r'<a class="v-k"[^>]*>(\d+)</a> 条需要升级的主流链',(site/rel).read_text(encoding='utf-8'))
+        got=int(m.group(2) if m and m.lastindex==2 else m.group(1)) if m else None
+        if got!=n: out.append(f'{rel}: the sentence says {got} major chains, index.json flags {n}')
+    llms=(site/'llms.txt').read_text(encoding='utf-8')
+    m=re.search(r'Of the (\d+) major chains',llms)
+    if not m or int(m.group(1))!=n: out.append(f'llms.txt: major chains {m and m.group(1)}, index.json flags {n}')
+    return out
+
+
 if __name__=='__main__':
     import argparse
     ap=argparse.ArgumentParser(description=__doc__)
@@ -942,5 +962,8 @@ if __name__=='__main__':
         bad=link_text_errors(args.site)
         require(not bad,f'Links named by their raw address ({len(bad)}; name them with srcShort() in scripts/site/app.js):\n'+'\n'.join('  '+x for x in bad[:40]))
         print(f'OK: no link in {args.site} shows a raw address as its words')
+        bad=major_errors(args.site)
+        require(not bad,'Major chains (0.7.14):\n'+'\n'.join('  '+x for x in bad[:40]))
+        print(f'OK: index.json, the home sentence and llms.txt count the same major chains')
     else:
         validate()

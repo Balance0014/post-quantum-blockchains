@@ -23,7 +23,8 @@ const PQSay = (() => {
   const plain = (s) => s.replace(/[[\]{}*]/g, "").replace(/\n/g, isZh() ? "" : " ");
   const is = (n) => n === 1 ? "is" : "are";
   /* the six steps, under the staircase */
-  const STEPS = () => isZh() ? ["没计划", "研究中", "有提案", "测试网", "能用了", "全员用"] : ["No plan", "Study", "Draft", "Testnet", "Live", "Default"];
+  /* 0.7.14: the six steps are named as the page names them (STAGE_NAMES in scripts/build_site.py), so a card and the page it links to use the same words */
+  const STEPS = () => isZh() ? ["暂无公开进展", "研究", "提案", "测试网", "主网可选", "主网默认"] : ["No public work", "Research", "Proposal", "Testnet", "Mainnet opt-in", "Mainnet default"];
   const ROUNDS = () => isZh() ? ["第 1 轮", "第 2 轮", "第 3 轮", "成标准"] : ["Round 1", "Round 2", "Round 3", "Chosen"];
   /* a chain by what its holders can do (share.py use_of): can = today with an official tool or by default; half = the
      network takes the signatures but no official wallet or tool is known */
@@ -99,14 +100,17 @@ const PQSay = (() => {
       if (!hf.length) return z(`能用的只有 ${L(ok)}`, `Only ${L(ok)} offer${s} them today`);
       return (ok.length ? z(`${L(ok)} 能用，`, `${L(ok)} offer${s} them today; `) : "") + z(`${L(hf)} ${ok.length ? "" : "网络支持，但"}${lack}`, `${ok.length ? "" : "Only "}${L(hf)} accept${hf.length === 1 ? "s" : ""} them, but ${lack}`); };
     const none = !f.can.length, tell = z("你的币在里面吗？", "Is your coin one of them?");
-    return { tone: "no",
+    /* 0.7.14: the home card counts the page's major chains (6 of 69), so it says "major", not "top N" / "N largest" (the image maker's top-20 style keeps its words) */
+    const majw = (o) => { if (!f.maj) return o; const w = (s) => typeof s !== "string" ? s : s.replace(/前 (\d+) 大区块链/g, "$1 条主流区块链").replace(/None of the top (\d+)/g, "None of the $1 major").replace(/of the top (\d+)/g, "of $1 major").replace(/None of the (\d+) largest blockchains/g, "None of the $1 major blockchains").replace(/of the (\d+) largest blockchains/g, "of $1 major blockchains");
+      return { ...o, h: w(o.h), sub: w(o.sub), t: w(o.t), t2: w(o.t2) }; };
+    return majw({ tone: "no",
       h: none ? (f.fig ? z(`前 ${N} 大区块链里\n[没有一条]能用抗量子签名`, `[None of the top ${N}] blockchains has quantum-resistant signatures yet`) : z(`前 ${N} 大区块链\n[没有一条]今天\n能用抗量子签名`, `[None of the top ${N}]\nblockchains has\nquantum-resistant\nsignatures yet`))
         : f.fig ? z(`前 ${N} 大区块链里，[${k} 条]\n今天还用不上抗量子签名`, `[${k} of the top ${N}] blockchains have no quantum-resistant signatures yet`) : z(`前 ${N} 大区块链\n[${k} 条]今天\n还用不上抗量子签名`, `[${k} of the top ${N}]\nblockchains have no\nquantum-resistant\nsignatures yet`),
       sub: none ? tell : `${line((x) => `*${x}*`).replace(/能用，/, f.fig ? "能用，" : "能用，\n")}${isZh() && !f.fig && !hf.length ? `\n${tell}` : ""}`,
       fig: f.fig || { k: "grid", ids: f.ids || [], on: f.can.map((c) => c.id) },
       t: !none ? z(`前 ${N} 大区块链里，${k} 条今天还用不上抗量子签名，${line((x) => x)}。`, `${k} of the ${N} largest blockchains have no quantum-resistant signatures yet. ${line((x) => x)}.`) : z(`前 ${f.n} 大区块链里，今天还没有一条能用抗量子签名。`, `None of the ${f.n} largest blockchains has quantum-resistant signatures yet.`),
       t2: none ? null : z(`前 ${N} 大区块链里，${k} 条今天还用不上抗量子签名，${line((x) => x, true)}。`, `${k} of the ${N} largest blockchains have no quantum-resistant signatures yet. ${line((x) => x, true)}.`), /* names too long for one post: the count alone */
-      q: f.top ? z("是哪些链、各走到哪一步：", "Which ones, and how far each has got:") : z("查查你的币走到哪一步了：", "Check how far your coin has got:") };
+      q: f.top ? z("是哪些链、各走到哪一步：", "Which ones, and how far each has got:") : z("查查你的币走到哪一步了：", "Check how far your coin has got:") });
   }
 
   /* ---------- filtered views: what the chains in each have in common, after "38 条链" / "38 blockchains" ----------
@@ -226,8 +230,8 @@ const PQSay = (() => {
   const PAGE = {
     home: big,
     chain: (f) => chain(f.c), cmp: (f) => compare(f.cs), view, list, group, des: designer, news,
-    att: (f) => ({ tone: "no", h: z(`X 上聊量子和加密的帖子\n一周 [${f.a} 条]`, `[${f.a} posts] on X about quantum and crypto in one week`), sub: z(`是过去一年平均的 {${f.m} 倍}`, `{${f.m} times} the average week of the past year`), fig: { k: "bars", v: f.w || [] },
-      t: z(`X 上聊量子和加密的帖子，一周 ${f.a} 条，是过去一年平均的 ${f.m} 倍。`, `${f.a} posts on X about quantum and crypto in one week, ${f.m} times the average week of the past year.`), q: z("以前哪几次也这么热：", "When else it ran this hot:") }),
+    att: (f) => ({ tone: "no", h: z(`X 上聊量子和加密的帖子\n一周 [${f.a} 条]`, `[${f.a} posts] on X about quantum and crypto in one week`), sub: z(`是过去一年平均的 {${f.m} 倍}${f.p == null ? "" : `；比前 7 天${f.p < 0 ? "少" : "多"} ${Math.abs(f.p)}%`}`, `{${f.m} times} the average week of the past year${f.p == null ? "" : `, ${f.p < 0 ? "down" : "up"} ${Math.abs(f.p)}% on the 7 days before`}`), fig: { k: "bars", v: f.w || [] },
+      t: z(`X 上聊量子和加密的帖子，一周 ${f.a} 条，是过去一年平均的 ${f.m} 倍${f.p == null ? "" : `，比前 7 天${f.p < 0 ? "少" : "多"} ${Math.abs(f.p)}%`}。`, `${f.a} posts on X about quantum and crypto in one week, ${f.m} times the average week of the past year${f.p == null ? "" : `, ${f.p < 0 ? "down" : "up"} ${Math.abs(f.p)}% on the 7 days before`}.`), q: z("以前哪几次也这么热：", "When else it ran this hot:") }),
     /* the attention chart as the visitor has it set (0.7.13): the busiest week or month in the range chosen, with its number; the
        figure is the chart itself (cards.js "lines"). f: r range, g interval, y0 first year, n the number, d the date or month, v the
        series, yr the year marks, at the busiest one */
@@ -285,8 +289,8 @@ const PQSay = (() => {
       t: z("给你的币做一张抗量子进度图：选好链，写上名字，就能下载。", "Make an image of your coin's progress on quantum resistance: pick it, add your name, download."), q: z("现在就做一张：", "Make yours:") }),
     fix: () => ({ tone: "v", h: z("发现写错了？\n[告诉我们]", "Spotted a mistake?\n[Tell us]"), sub: z("带上出处，2 天内回复", "Bring a source, we reply within 2 days"), fig: logo("!"),
       t: z("发现哪条链写错了？带上出处告诉我们，2 天内回复。", "Spotted a mistake about a blockchain? Send us the source and we reply within 2 days."), q: z("在这里提交：", "Report it here:") }),
-    views: (f) => ({ tone: "v", h: z(`${f.n} 条区块链\n[按进度排好]`, `${f.n} blockchains, [sorted by progress]`), sub: z("你的币在第几级？", "Where is your coin?"), fig: { k: "stairs", at: null },
-      t: z(`${f.n} 条区块链，按抗量子进度排好了。`, `${f.n} blockchains, sorted by how far they have got with quantum resistance.`), q: z("你的币在第几级：", "Find where yours stands:") }),
+    views: (f) => ({ tone: "v", h: z(`${f.n} 条区块链\n[按能用与否分组]`, `${f.n} blockchains, [grouped by what holders can do]`), sub: z("你的币在第几级？", "Where is your coin?"), fig: { k: "stairs", at: null },
+      t: z(`${f.n} 条区块链，按持币人今天能做什么分了组。`, `${f.n} blockchains, grouped by what a holder can do today.`), q: z("你的币在第几级：", "Find where yours stands:") }),
     /* a published number on its own (the maker's "Number" style): coins whose public key is visible */
     expo: (f) => { const x = f.c.x; return { tone: "no", who: f.c.id, h: z(`[${x.b}]\n公钥已经公开`, `[${x.a}]\nhave public keys\nexposed on chain`), sub: x.top ? z(`只算余额最大的 ${x.top} 个账户`, `Counting only the ${x.top} largest accounts`) : x.p ? z(`占已发行的 ${x.p}，量子计算机够强时最先有风险`, `That is ${x.p} of the supply issued`) : "", fig: stairs(f.c),
       t: plain(expoT(x)).trim(), q: z("哪些地址已经公开：", "Which addresses are exposed:") }; },

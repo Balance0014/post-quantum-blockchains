@@ -963,7 +963,7 @@ tbody.enter tr{animation:rowin 250ms ease both}
 .layer + .layer,.figs,#fig-algo,footer.site{content-visibility:auto;contain-intrinsic-size:auto 450px}
 #questions{contain-intrinsic-size:auto 460px}
 #how{contain-intrinsic-size:auto 435px}
-#chains{contain-intrinsic-size:auto 1290px}
+#chains{contain-intrinsic-size:auto 2000px}
 #timeline{contain-intrinsic-size:auto 430px}
 #data{contain-intrinsic-size:auto 312px}
 #charts{contain-intrinsic-size:auto 700px}
@@ -994,7 +994,10 @@ footer.site{contain-intrinsic-size:auto 280px}
   .layer + .layer{contain-intrinsic-size:auto 310px}
 }
 @media (min-width:1000px){
-  #chains{contain-intrinsic-size:auto 2150px}
+  #chains{contain-intrinsic-size:auto 4500px}
+}
+@media (min-width:1200px){
+  #chains{contain-intrinsic-size:auto 3200px}
 }
 }
 
@@ -2340,3 +2343,9 @@ a[href]:active,button:not(:disabled):active,summary:active,[role=button]:active,
 /* a disclosure always shows its chevron: one that has no icon of its own gets one */
 summary:not(:has(svg)):not(:has(.chev))::after{content:"";display:inline-block;width:.45em;height:.45em;margin-left:.55em;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-.12em) rotate(45deg);transition:transform .15s}
 details[open]>summary:not(:has(svg)):not(:has(.chev))::after{transform:translateY(.05em) rotate(-135deg)}
+/* more link kinds whose hit area is under 44 px on a phone (their size stays; the area around them answers the tap) */
+@media (pointer:coarse){
+  .nm,.xc,.l2 a,h2>a,.fchip,.dd-list a{position:relative}
+  .nm::after,.xc::after,.l2 a::after,h2>a::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
+  .pt::after,.of-n::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+}
