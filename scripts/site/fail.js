@@ -1,11 +1,12 @@
-/* A stylesheet or script that did not load (12-16): asked for once more after 0.6 s, then one short line at the top of the page
-   with a link that reloads it; what the page already shows stays readable. Inlined in every page's head and in the 404 page,
-   after window.pqT = [text, link text]; k is "css" or "js", u the file's address */
+/* A stylesheet or script that did not load (12-16): asked for once more after 0.6 s, at an address of its own each time (in CI,
+   WebKit on Linux failed the same address again after a reload without asking the host), then one short line at the top of the
+   page with a link that reloads it; what the page already shows stays readable. Inlined in every page's head and in the 404
+   page, after window.pqT = [text, link text]; k is "css" or "js", u the file's address */
 window.pqE = function (k, u) {
   var R = window.pqR = window.pqR || {}, d = document;
   if (!R[k]) {
     R[k] = 1;
-    var v = u + (u.indexOf("?") < 0 ? "?" : "&") + "r=1";
+    var v = u + (u.indexOf("?") < 0 ? "?" : "&") + "r=" + Date.now().toString(36);
     setTimeout(function () {
       var n;
       if (k === "css") { n = d.createElement("link"); n.rel = "preload"; n.as = "style"; n.onload = function () { n.onload = null; n.rel = "stylesheet"; }; n.href = v; n.onerror = function () { pqE(k, u); }; d.head.appendChild(n); }

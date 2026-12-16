@@ -1,0 +1,302 @@
+#!/usr/bin/env python3
+"""What people search for and AI assistants quote (12-16), on a site built from the real data, in both languages:
+
+- the home page answers "Which blockchains are quantum-resistant?" in one visible block with the counts, the names and the date,
+  and its FAQPage says exactly what that block says; every number equals the count of the data;
+- every chain page answers the question a searcher types ("Is Bitcoin quantum safe?", 比特币量子安全吗？) in its FAQ with facts,
+  word for word as the page shows it, and never calls the chain safe or secure;
+- /view/ is the status list: indexable, its intro opens with the date, every chain once in the group of what a holder can do, no ranking;
+- llms.txt and zh/llms.txt open with short answers whose numbers equal the data, and keep the licence and the citation lines;
+- the sitemap lists only pages the build has, that are indexable, whose canonical is the listed address; each with a unique title
+  and description, a lastmod day and its language alternates; the indexed comparison pages are the pairs among the largest chains
+  and each has a table; /compare/ itself carries a static summary.
+
+  python3 -B tests/test_search_answers.py
+"""
+import itertools
+import json
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from html import unescape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'scripts'))
+sys.path.insert(0, str(ROOT / 'tests'))
+import build_site as B  # noqa: E402
+import embeds as E  # noqa: E402
+from test_seo_head import blocks, meta, shown  # noqa: E402
+
+O = B.ORIGIN + B.PUBLIC_BASE
+LANGS = (('en', ''), ('zh', 'zh/'))
+
+
+def read(site, rel):
+    return (site / rel / 'index.html').read_text(encoding='utf-8')
+
+
+def shown_lines(fragment, lang, tight=False):
+    """The lines of an answer block as a reader sees them: each <p> is a line, each <ul> a row of names (joined without a
+    space in Chinese), lines joined by one space: the text the page's FAQPage must equal."""
+    out = []
+    for m in re.finditer(r'<ul[^>]*>(.*?)</ul>|<p[^>]*>(.*?)</p>', fragment, re.S):
+        if m.group(1) is not None:
+            out.append(('' if lang == 'zh' else ' ').join(re.sub(r'<[^>]+>', '', x).strip() for x in re.findall(r'<li>(.*?)</li>', m.group(1), re.S)))
+        else:
+            out.append(text_of(m.group(2)))
+    return ('' if tight and lang == 'zh' else ' ').join(out)
+
+
+def text_of(html_fragment):
+    return re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', html_fragment))).strip()
+
+
+class SearchAnswers(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.site = Path(cls.tmp.name) / 'site'
+        subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/build_site.py'), '--out', str(cls.site)], check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
+        cls.chains = json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']
+        sm = (cls.site / 'sitemap.xml').read_text(encoding='utf-8')
+        cls.sm_text = sm
+        cls.urls = re.findall(r'<loc>([^<]+)</loc>', sm)
+        cls.asof = re.search(r'Data as of (\d{4}-\d{2}-\d{2});', (cls.site / 'llms.txt').read_text(encoding='utf-8')).group(1)
+        n = {st: sum(1 for c in cls.chains if c['stage'] == st) for st in range(6)}
+        cls.n = n
+        cls.use = n[4] + n[5]
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    # --- the home page ---
+    def test_home_answer_is_visible_and_the_faq_says_the_same(self):
+        for lang, pre in LANGS:
+            with self.subTest(lang=lang):
+                page = read(self.site, pre.rstrip('/'))
+                faqs = [b for b in blocks(page) if b['@type'] == 'FAQPage']
+                self.assertEqual(len(faqs), 1)
+                (q,) = faqs[0]['mainEntity']
+                block = re.search(r'<div class="fig hq-ans">.*?</section>', page, re.S).group(0)
+                self.assertEqual(text_of(re.search(r'<h2[^>]*>(.*?)</h2>', block, re.S).group(1)), q['name'])
+                self.assertEqual(shown_lines(block.split('</h2>')[1].split('<p class="hq-go">')[0], lang, tight=True), q['acceptedAnswer']['text'])
+                self.assertEqual(faqs[0]['dateModified'], self.asof)
+                self.assertEqual(q['name'], 'Which blockchains are quantum-resistant?' if lang == 'en' else '哪些区块链抗量子？')
+                self.assertLessEqual(len(re.findall(r'class="fig hq-ans"', page)), 1, 'one compact block, no more')
+
+    def test_home_answer_numbers_equal_the_data(self):
+        views = B.site_views()[4]
+        major = sorted((v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade'), key=lambda v: v['rank'])
+        usable = [v for v in major if v['stage'] >= 4]
+        for lang, pre in LANGS:
+            a = next(b for b in blocks(read(self.site, pre.rstrip('/'))) if b['@type'] == 'FAQPage')['mainEntity'][0]['acceptedAnswer']['text']
+            nm = lambda v: v['zh_name'] if lang == 'zh' and v['zh_name'] else v['name']
+            with self.subTest(lang=lang):
+                if lang == 'en':
+                    self.assertIn(f'{self.use} of {len(self.chains)} chains let holders use post-quantum signatures on mainnet.', a)
+                    self.assertIn(f'{self.n[5]} use them by default; {self.n[4]} offer them as an opt-in.', a)
+                    self.assertIn(f'Of the {len(major)} major chains still on classical signatures, {len(usable)} offer them:', a)
+                    self.assertTrue(a.endswith(f'Data as of {B.say_date(self.asof, "en")}.'), a)
+                else:
+                    self.assertIn(f'{len(self.chains)} 条链里，{self.use} 条的主网能用抗量子签名。{self.n[5]} 条默认使用，{self.n[4]} 条要自己选用。', a)
+                    self.assertIn(f'还在用传统签名的 {len(major)} 条主流链里，有 {len(usable)} 条能用：', a)
+                    self.assertTrue(a.endswith(f'数据截至 {self.asof}。'), a)
+                for v in usable:
+                    self.assertIn(nm(v), a)
+                for v in major[:2]:
+                    self.assertIn(f'阶段 {v["stage"]}' if lang == 'zh' else f'stage {v["stage"]}', a)
+                    self.assertIn(nm(v), a)
+
+    def test_home_answer_stays_inside_the_size_limit(self):
+        subprocess.run([sys.executable, '-B', str(ROOT / 'tests/test_page_size.py'), str(self.site)], check=True, stdout=subprocess.DEVNULL)
+
+    # --- the chain pages ---
+    def test_chain_faq_answers_the_searchers_question_with_facts(self):
+        for c in self.chains:
+            for lang, pre in LANGS:
+                with self.subTest(chain=c['id'], lang=lang):
+                    page = read(self.site, f"{pre}chains/{c['id']}")
+                    qs = next(b for b in blocks(page) if b['@type'] == 'FAQPage')['mainEntity']
+                    q = qs[-1]
+                    nm = (c.get('zh_name') if lang == 'zh' and c.get('zh_name') else c['name'])
+                    sp = ' ' if nm[-1].isascii() else ''
+                    # a long English name is put first ("X: is it quantum safe?") so the question and the page heading do not share 30 characters
+                    self.assertIn(q['name'], (f'Is {nm} quantum safe?', f'{nm}: is it quantum safe?') if lang == 'en' else (f'{nm}{sp}量子安全吗？',))
+                    a = q['acceptedAnswer']['text']
+                    self.assertIn(a, shown_lines(re.search(r'<dt>' + re.escape(q['name']) + r'</dt>\s*<dd>(.*?)</dd>', page.replace('\xa0', ' '), re.S).group(1), lang))
+                    if c['stage']:  # stage 0 says that no public plan has been found instead
+                        self.assertIn(f"stage {c['stage']}" if lang == 'en' else f"阶段 {c['stage']}", a)
+                    else:
+                        self.assertIn('No public plan has been found' if lang == 'en' else '没有查到公开计划', a)
+                    # facts, never a verdict: the word is in the question only (and in the denial "not a security rating")
+                    self.assertEqual(B.banned_words(a), [], a)
+                    self.assertNotRegex(a.replace("isn't a security rating", ''), r'(?i)\b(safe|secure|insecure|unsafe)\b|安全|不安全')
+
+    def test_bitcoin_says_what_is_and_is_not_there(self):
+        en = shown(read(self.site, 'chains/bitcoin'))
+        self.assertIn("No post-quantum signature is live on Bitcoin's mainnet yet. The work is at stage 2 (Proposal). This page records what is live; it isn't a security rating.", shown_lines(re.search(r'<dt>Is Bitcoin quantum safe\?</dt>\s*<dd>(.*?)</dd>', read(self.site, 'chains/bitcoin'), re.S).group(1), 'en'))
+        self.assertIn('Coins with exposed public keys', en)
+        self.assertIn('6.04 million BTC (30.2% of issued supply)', en)
+        zh = shown(read(self.site, 'zh/chains/bitcoin'))
+        self.assertIn('比特币主网还没有抗量子签名，目前处于阶段 2（提案）。', zh)
+        self.assertIn('这里只记录已经上线的内容，不作评级。', zh)
+
+    def test_a_chain_page_still_has_one_description_and_title(self):
+        for lang, pre in LANGS:
+            page = read(self.site, f'{pre}chains/bitcoin')
+            self.assertEqual(len(re.findall(r'<title>', page)), 1)
+            self.assertEqual(len(re.findall(r'name="description"', page)), 1)
+
+    # --- the status list ---
+    def test_view_is_the_indexable_status_list(self):
+        groups_of = {}
+        for lang, pre in LANGS:
+            with self.subTest(lang=lang):
+                page = read(self.site, f'{pre}view')
+                self.assertNotIn('noindex', page)
+                self.assertIn(O + pre + 'view/', self.urls)
+                h1 = text_of(re.search(r'<h1[^>]*>(.*?)</h1>', page, re.S).group(1))
+                self.assertNotRegex(h1, r'20\d\d', 'the heading is the plain question; the date opens the intro')
+                intro = text_of(re.search(r'<p class="vw-d" data-desc>(.*?)</p>', page, re.S).group(1)) if 'vw-d' in page else ''
+                self.assertTrue(intro.startswith(f'As of {B.say_date(self.asof, "en")}, {self.use} of {len(self.chains)} chains' if lang == 'en' else f'截至 {self.asof}，收录的 {len(self.chains)} 条链里'), intro)
+                self.assertRegex(intro, r'not a ranking' if lang == 'en' else r'不是排行')
+                secs = re.findall(r'<section class="vw-g".*?</section>', page, re.S)
+                seen = []
+                for sec in secs:
+                    s = int(re.search(r'aria-labelledby="vw-g(\d)"', sec).group(1))
+                    names = [text_of(x) for x in re.findall(r'<li><a [^>]*>(.*?)</a></li>', sec)]
+                    self.assertEqual(len(names), self.n[s], f'stage {s}')
+                    self.assertEqual(int(text_of(re.search(r'<span class="vw-n">(.*?)</span>', sec).group(1))), self.n[s])
+                    seen += re.findall(r'href="[^"]*chains/([a-z0-9-]+)/"', sec)
+                    groups_of[s] = names
+                self.assertEqual(sorted(seen), sorted(c['id'] for c in self.chains), 'every chain once')
+                self.assertEqual([int(re.search(r'vw-g(\d)', x).group(1)) for x in secs], sorted({c['stage'] for c in self.chains}, reverse=True))
+                ld = next(b for b in blocks(page) if b['@type'] == 'CollectionPage')
+                self.assertEqual(ld['mainEntity']['itemListOrder'], 'https://schema.org/ItemListUnordered')
+                self.assertEqual(sorted(x['url'] for x in ld['mainEntity']['itemListElement']),
+                                 sorted(f"{O}{pre}chains/{c['id']}/" for c in self.chains))
+                self.assertEqual(ld['description'], meta(page, 'description'))
+        # no ranking, no score
+        for lang, pre in LANGS:
+            page = shown(read(self.site, f'{pre}view'))
+            self.assertNotRegex(page, r'(?i)\b(top \d+|score|best|worst)\b|评分[:：]|排名第')
+
+    def test_filtered_views_stay_out_of_search(self):
+        self.assertIn('noindex', read(self.site, 'view/stage-4'))
+        self.assertNotIn(O + 'view/stage-4/', self.urls)
+
+    # --- llms.txt ---
+    def test_llms_files_open_with_short_answers_and_keep_the_licence(self):
+        for lang, pre in LANGS:
+            with self.subTest(lang=lang):
+                f = self.site / pre / 'llms.txt'
+                self.assertTrue(f.exists())
+                text = f.read_text(encoding='utf-8')
+                head = text.split('\n## ')[1:3]
+                self.assertTrue(head[0].startswith('Short answers' if lang == 'en' else '简答'), head[0][:40])
+                answers = [x for x in head[0].split('\n') if x.startswith('- ')]
+                self.assertGreaterEqual(len(answers), 5)
+                for a in answers:
+                    self.assertIn(O + pre, a, f'each answer links its page: {a[:60]}')
+                use, n = self.use, len(self.chains)
+                if lang == 'en':
+                    self.assertIn(f'{use} of {n} chains let holders use post-quantum signatures on mainnet', head[0])
+                    self.assertIn(f"({self.n[5]} by default, {self.n[4]} as an opt-in); {self.n[3]} are on a public testnet only, {self.n[2]} have a proposal, "
+                                  f"{self.n[1]} are at research and {self.n[0]} have nothing public", head[0])
+                else:
+                    self.assertIn(f'{n} 条链里，{use} 条的主网能用抗量子签名', head[0])
+                    self.assertIn(f"{use} 条主网上持币人今天就能用（{self.n[5]} 条默认使用，{self.n[4]} 条需要自己选用）；{self.n[3]} 条只在测试网上，{self.n[2]} 条只有提案，"
+                                  f"{self.n[1]} 条只有研究，{self.n[0]} 条暂无公开进展", head[0])
+                self.assertIn(self.asof, head[0])
+                self.assertIn('CC BY 4.0', text)
+                self.assertIn(E.CREDIT_EN if lang == 'en' else E.CREDIT_ZH, text)
+                self.assertIn(E.REPO_URL, text)
+                self.assertIn('## How to cite' if lang == 'en' else '## 如何引用', text)
+                self.assertEqual(len(re.findall(r'chains/[a-z0-9-]+/\)', text.split('\n## ')[-1])), len(self.chains), 'every chain listed')
+        en = (self.site / 'llms.txt').read_text(encoding='utf-8')
+        self.assertIn(f'{O}zh/llms.txt', en)
+        self.assertIn(f'{O}llms.txt', (self.site / 'zh/llms.txt').read_text(encoding='utf-8'))
+        for c in ('bitcoin', 'ethereum'):  # the answer on a chain's page is the one in llms.txt, with the date it was checked
+            reviewed = next(x['last_reviewed'] for x in self.chains if x['id'] == c)
+            self.assertIn(f'{O}chains/{c}/), checked {reviewed}', en)
+
+    # --- the sitemap ---
+    def test_every_sitemap_address_is_a_page_of_the_build(self):
+        self.assertEqual(len(self.urls), len(set(self.urls)))
+        titles, descs = {}, {}
+        for u in self.urls:
+            self.assertTrue(u.startswith(O) and u.endswith('/'), u)
+            rel = u[len(O):]
+            f = self.site / rel / 'index.html'
+            self.assertTrue(f.exists(), f'{u} is not in the build')
+            page = f.read_text(encoding='utf-8')
+            self.assertNotIn('noindex', page, f'{u} is noindex but in the sitemap')
+            self.assertNotIn('http-equiv="refresh"', page[:600], f'{u} is a redirect')
+            self.assertEqual(re.search(r'<link rel="canonical" href="([^"]+)"', page).group(1), u)
+            title = unescape(re.search(r'<title>(.*?)</title>', page).group(1))
+            desc = unescape(re.search(r'name="description" content="([^"]*)"', page).group(1))
+            self.assertNotIn(title, titles, f'{u} and {titles.get(title)} share a title')
+            self.assertNotIn(desc, descs, f'{u} and {descs.get(desc)} share a description')
+            titles[title], descs[desc] = u, u
+            self.assertFalse(title.endswith(('…', ',', ':', ' ·')), title)
+            self.assertRegex(desc, r'[.。!！?？)）”」]$', f'{u}: the description ends in the middle of a sentence: {desc}')
+            self.assertFalse(desc.endswith('…'), u)  # an ellipsis inside a quoted address (pqc1p…) is data; one at the end is a cut
+
+    def test_sitemap_format(self):
+        self.assertTrue(self.sm_text.startswith('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'))
+        entries = re.findall(r'<url>(.*?)</url>', self.sm_text, re.S)
+        self.assertLess(len(entries), 50000)
+        self.assertLess(len(self.sm_text.encode('utf-8')), 50 * 1024 * 1024)
+        for e in entries:
+            loc = re.search(r'<loc>([^<]+)</loc>', e).group(1)
+            self.assertRegex(e, r'<lastmod>\d{4}-\d{2}-\d{2}</lastmod>', loc)
+            alts = dict(re.findall(r'hreflang="([^"]+)" href="([^"]+)"', e))
+            self.assertEqual(set(alts), {'en', 'zh-Hans', 'x-default'})
+            self.assertEqual(alts['x-default'], alts['en'])
+            self.assertTrue(all(a in self.urls for a in alts.values()), f'{loc}: an alternate is not in the sitemap')
+            self.assertIn(loc, alts.values())
+        robots = (self.site / 'robots.txt').read_text(encoding='utf-8')
+        self.assertIn(f'Sitemap: {O}sitemap.xml', robots)
+        self.assertNotRegex(robots, r'(?im)^disallow:\s*/')
+
+    def test_comparison_pages_in_the_sitemap_are_real_pages(self):
+        views = B.site_views()[4]
+        ids = [v['id'] for v in B.S.top20(views)][:B.COMPARE_INDEXED]
+        want = {f'compare/{a}-vs-{b}/' for a, b in itertools.combinations(ids, 2)}
+        for lang, pre in LANGS:
+            listed = {u[len(O + pre):] for u in self.urls if u.startswith(O + pre + 'compare/') and u != O + pre + 'compare/'}
+            self.assertEqual(listed, want, lang)
+            for rel in want:
+                page = read(self.site, pre + rel)
+                self.assertEqual(len(re.findall(r'<th scope="col"><a href="[^"]*chains/', page)), 2, rel)
+                self.assertGreaterEqual(len(re.findall(r'<tr><th scope="row">', page)), 5, f'{rel}: a table of rows')
+        # the other pairs among the 20 largest are for sharing, not for search
+        other = sorted(set(f'compare/{a}-vs-{b}/' for a, b in itertools.combinations([v['id'] for v in B.S.top20(views)], 2)) - want)
+        self.assertTrue(other)
+        self.assertIn('noindex', read(self.site, other[0]))
+
+    def test_compare_has_a_static_summary(self):
+        views = B.site_views()[4]
+        ids = [v['id'] for v in B.S.top20(views)][:B.COMPARE_INDEXED]
+        for lang, pre in LANGS:
+            page = read(self.site, pre + 'compare')
+            sec = re.search(r'<section class="cmp-sum".*?</section>', page, re.S).group(0)
+            for i in ids:
+                self.assertIn(f'chains/{i}/', sec)
+            for a, b in itertools.combinations(ids, 2):
+                self.assertIn(f'href="{B.PUBLIC_BASE}{pre}compare/{a}-vs-{b}/"', sec)
+
+    def test_titles_say_the_searchers_words(self):
+        en, zh = read(self.site, ''), read(self.site, 'zh')
+        self.assertIn('Which blockchains are quantum-resistant?', unescape(re.search(r'<title>(.*?)</title>', en).group(1)))
+        self.assertIn('哪些区块链抗量子？', unescape(re.search(r'<title>(.*?)</title>', zh).group(1)))
+        self.assertRegex(unescape(re.search(r'<title>(.*?)</title>', read(self.site, 'view')).group(1)), r'^Which blockchains can use post-quantum signatures today')
+        self.assertRegex(unescape(re.search(r'<title>(.*?)</title>', read(self.site, 'compare/bitcoin-vs-ethereum')).group(1)), r'^Bitcoin vs Ethereum')
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)

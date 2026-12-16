@@ -84,7 +84,8 @@ async function asset(e) {
   const req = e.request, c = await open(AC);
   try {
     const r = await fetch(req);
-    if (c && r.status === 200) e.waitUntil(c.put(req, r.clone()).then(() => trim(c, ASSETS)).catch(() => {}));
+    /* a retry address ("?r=...", scripts/site/fail.js) is new each time: never stored, so retries do not fill the cache */
+    if (c && r.status === 200 && !new URL(req.url).searchParams.has("r")) e.waitUntil(c.put(req, r.clone()).then(() => trim(c, ASSETS)).catch(() => {}));
     else if (bad(r)) { const old = await find(c, req); if (old) return old; }
     return r;
   } catch (x) {
@@ -97,6 +98,9 @@ async function asset(e) {
 self.addEventListener("fetch", (e) => {
   const req = e.request, u = new URL(req.url);
   if (req.method !== "GET" || u.origin !== self.location.origin || !u.pathname.startsWith(scope)) return;
+  /* llms.txt, zh/llms.txt, sitemap.xml and the data files are plain files that people and crawlers open on their own: never saved,
+     never answered with the HTML error page or a saved copy; the browser asks the host every time */
+  if (/\.(txt|xml|json|csv)$/.test(u.pathname)) return;
   if (req.mode === "navigate") e.respondWith(page(e));
   else if (u.pathname.startsWith(scope + "assets/")) e.respondWith(asset(e));
 });

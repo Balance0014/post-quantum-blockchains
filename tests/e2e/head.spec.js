@@ -3,7 +3,7 @@
 const { test, expect, pathOf } = require('./helpers');
 
 const PUBLIC = 'https://balance0014.github.io';
-const PAGES = ['', 'chains/bitcoin/', 'chains/ethereum/', 'method/', 'about/', 'disclaimer/', 'data/', 'attention/', 'changes/'];
+const PAGES = ['', 'chains/bitcoin/', 'chains/ethereum/', 'method/', 'about/', 'disclaimer/', 'data/', 'attention/', 'changes/', 'view/', 'compare/', 'compare/bitcoin-vs-ethereum/'];
 
 test.describe('Page head', () => {
   for (const p of PAGES) {
