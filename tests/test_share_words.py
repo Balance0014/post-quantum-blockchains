@@ -62,8 +62,12 @@ for lang in ('en', 'zh'):
         facts += [{'t': 'news', 'k': 'event', 'c': c, 'd': '2026-09-30', 'type': t} for t in ('research', 'proposal', 'code', 'testnet', 'mainnet', 'wallet')]
         facts += [{'t': 'news', 'k': 'stage', 'c': c, 'd': '2026-09-30', 'from': f, 'to': c['s']} for f in range(6) if f != c['s']]
     for step in ('standard', 'on3', 'r3f', 'r3a', 'on2', 'r2', 'on1', 'r1', 'wd'):
-        facts += [{'t': 'des', 'n': 'Tovohery Hajatiana Randrianarisoa', 'g': g, 'top': ['Post-quantum RSA-Signature', step, pub], 'solo': solo, 'ch': ch}
-                  for g in (1, 5) for pub in (0, 1) for solo in (0, 1) for ch in (0, 3)]
+        facts += [{'t': 'des', 'n': 'Tovohery Hajatiana Randrianarisoa', 'g': len(gs), 'gs': gs, 'solo': solo, 'ch': ch}
+                  for pub in (0, 1) for gs in ([['Post-quantum RSA-Signature', step, bool(pub)]],
+                             [['Post-quantum RSA-Signature', step, bool(pub)], ['Other', 'r1', False]] + [['Third', 'wd', False]] * 3,
+                             [['SNOVA', step, bool(pub)], ['UOV', step, bool(pub)], ['Other', 'wd', False]],                                  # a tie of two
+                             [[x, step, bool(pub)] for x in ('A', 'B', 'C', 'D')])                                                            # a tie of four
+                  for solo in (0, 1) for ch in (0, 3)]
     for can in (0, 1, 2, 3, 4, 5, 20):
         facts += [{'t': 'home', 'n': 20, 'can': [made[6]] * can, 'ids': [], **x} for x in ({}, {'top': 1}, {'fig': {'k': 'cols', 'cols': []}})]
         facts += [{'t': 'home', 'n': 20, 'can': [made[6]] * (can - h) + [made[k]] * h, 'ids': []} for k in (4, 5) for h in (1, 2) if h <= can]

@@ -162,6 +162,12 @@ class BuiltSite(unittest.TestCase):
     def faq(self, page):
         return next(b for b in blocks(page) if b['@type'] == 'FAQPage')
 
+    def test_every_link_has_an_address(self):
+        """12-17: share links whose address was filled in later took every page's Lighthouse SEO score from 100 to 92."""
+        bare = [f'{f.relative_to(self.site)}: {a}' for f in sorted(self.site.rglob('*.html')) if 'v' not in f.relative_to(self.site).parts[:2]
+                for a in re.findall(r'<a\b[^>]*>', f.read_text(encoding='utf-8')) if not re.search(r'\shref=', a)]
+        self.assertEqual(bare[:10], [])
+
     def test_chain_descriptions_stay_within_the_limits_and_quote_the_page(self):
         for (cid, lang), page in self.pages.items():
             with self.subTest(chain=cid, lang=lang):

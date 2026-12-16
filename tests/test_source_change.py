@@ -25,7 +25,8 @@ class Follow(unittest.TestCase):
         self.assertEqual(k['https://github.com/a/b/issues/7'], ('issue', ('a/b', '7')))
         self.assertEqual(k['https://github.com/a/b/blob/abc123/docs/p.mediawiki#x'], ('proposal', ('a/b', 'docs/p.mediawiki')))
         self.assertEqual(k['https://eips.ethereum.org/EIPS/eip-8288'], ('proposal', ('ethereum/EIPs', 'EIPS/eip-8288.md')))
-        self.assertEqual(len(k), 4)  # pull requests (pr_drift.py), code lines, X and other pages are not followed
+        self.assertEqual(k['https://github.com/a/b/pull/3'], ('pull', ('a/b', '3')))
+        self.assertEqual(len(k), 5)  # code lines, X and other pages are not followed
 
     def test_a_file_under_watch_is_left_to_the_patrol(self):
         w = {'type': 'file', 'repo': 'bitcoin/bips', 'path': 'bip-0360.mediawiki', 'pattern': 'x', 'label': 'BIP-360'}
@@ -104,6 +105,73 @@ class Compare(unittest.TestCase):
             self.assertEqual(code, 1)
             self.assertIn('CHANGED', out)
             self.assertIn('issues/7', (t / 'r.md').read_text())
+
+
+class PullRequests(unittest.TestCase):
+    """12-16: a state change of a pull request we cite (a number assigned, a merge, ready for review) needs its own dated row."""
+    PR = {'state': 'open', 'merged_at': None, 'draft': False, 'title': 'BIP draft: SHRINCS: a hash-based semi-stateful signature scheme'}
+
+    def test_pull_line(self):
+        self.assertEqual(S.pull_line(self.PR), 'open|ready|BIP draft: SHRINCS: a hash-based semi-stateful signature scheme')
+        self.assertEqual(S.pull_line(dict(self.PR, draft=True)).split('|')[1], 'draft')
+        self.assertEqual(S.pull_line(dict(self.PR, state='closed', merged_at='2026-12-14T10:55:32Z')).split('|')[0], 'merged')
+        self.assertEqual(S.pull_line(dict(self.PR, state='closed')).split('|')[0], 'closed')
+        self.assertEqual(S.pull_line(dict(self.PR, comments=40, title='T | x')), 'open|ready|T | x')  # comments are not followed
+
+    def test_bip_363_number_assignment_is_a_rename(self):
+        before = S.pull_line(self.PR)
+        after = S.pull_line(dict(self.PR, title='BIP 363: SHRINCS: a hash-based semi-stateful signature scheme'))
+        self.assertEqual(S.events('pull', before, after), ['renamed'])
+        text = S.report_text([('https://github.com/bitcoin/bips/pull/2407', before, after)],
+                             {'https://github.com/bitcoin/bips/pull/2407': ('pull', ('bitcoin/bips', '2407'))}, [])
+        self.assertIn('renamed: needs its own dated entry', text)
+        self.assertIn('BIP 363: SHRINCS', text)
+
+    def test_merge_close_reopen_and_ready(self):
+        o = S.pull_line(self.PR)
+        self.assertEqual(S.events('pull', o, S.pull_line(dict(self.PR, state='closed', merged_at='2026-12-16T04:55:16Z'))), ['merged'])
+        self.assertEqual(S.events('pull', o, S.pull_line(dict(self.PR, state='closed'))), ['closed'])
+        self.assertEqual(S.events('pull', S.pull_line(dict(self.PR, state='closed')), o), ['reopened'])
+        self.assertEqual(S.events('pull', S.pull_line(dict(self.PR, draft=True)), o), ['marked ready for review'])
+        self.assertEqual(S.events('pull', o, S.pull_line(dict(self.PR, draft=True))), ['turned back into a draft'])
+        self.assertEqual(S.events('pull', o, o), [])
+
+    def test_an_issue_rename_and_other_kinds(self):
+        a, b = 'open|None|CIP-???? | ML-DSA-44 KES Leaf', 'open|None|CIP-0213? | ML-DSA-44 KES Leaf'
+        self.assertEqual(S.events('issue', a, b), ['renamed'])
+        self.assertEqual(S.events('release', a, b), [])
+        self.assertEqual(S.events('proposal', 'Draft', 'Review'), [])
+        text = S.report_text([('u', 'Draft', 'Review')], {'u': ('proposal', ('a/b', 'p.md'))}, [])
+        self.assertNotIn('needs its own dated entry', text)
+
+    def test_extra_sources_and_one_address_per_pull_request(self):
+        c = {'id': 'x', 'milestones': [{'source_url': 'https://github.com/a/b/pull/1594#issuecomment-5',
+                                         'extra_sources': ['https://github.com/a/b/pull/1595', {'url': 'https://github.com/a/b/pull/1596/files'},
+                                                           'https://github.com/a/b/pull/1594']}]}
+        self.assertEqual(sorted(S.kinds([c])), ['https://github.com/a/b/pull/1594', 'https://github.com/a/b/pull/1595',
+                                                 'https://github.com/a/b/pull/1596'])
+
+    def test_a_later_run_reports_a_rename(self):
+        import subprocess
+        import tempfile
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            (t / 'chains.json').write_text(json.dumps({'chains': [chain('https://github.com/bitcoin/bips/pull/2407')]}))
+            src = ("import sys, json; sys.path.insert(0, %r); import patrol, source_change as S\n"
+                   "patrol.gh_token = lambda: None\n"
+                   "title = sys.argv[1]\n"
+                   "patrol.gh = lambda p: ({'state': 'open', 'merged_at': None, 'draft': False, 'title': title}, {})\n"
+                   "sys.argv = ['x', '--write', '--data', %r, '--state', %r, '--report', %r]\n"
+                   "sys.exit(S.main())\n") % (str(ROOT / 'scripts'), str(t / 'chains.json'), str(t / 'state.json'), str(t / 'r.md'))
+
+            def run(title):
+                p = subprocess.run([sys.executable, '-B', '-c', src, title], capture_output=True, text=True)
+                return p.returncode, p.stdout
+            self.assertEqual(run('BIP draft: SHRINCS')[0], 0)
+            code, out = run('BIP 363: SHRINCS')
+            self.assertEqual(code, 1)
+            self.assertIn('BIP 363', out)
+            self.assertIn('needs its own dated entry', (t / 'r.md').read_text())
 
 
 if __name__ == '__main__':

@@ -117,6 +117,8 @@ test.describe('The picker on /x/', () => {
 test.describe('Back closes an open overlay, on a desktop as on a phone', () => {
   const cases = [
     { name: 'the share menu', path: 'chains/bitcoin/', open: async (page) => { await page.locator('.share-b').first().click(); }, shown: (page) => page.locator('.share-pop').first() },
+    { name: 'the list\'s share panel (0.7.13)', path: '', open: async (page) => { await page.locator('.toolbar .share-b').click(); }, shown: (page) => page.locator('#sh-tb') },
+    { name: 'the attention chart\'s share panel (0.7.13)', path: 'attention/', open: async (page) => { await page.locator('.att-fig-h .share-b').click(); }, shown: (page) => page.locator('#sh-att') },
     { name: 'the sort menu', path: '', open: async (page, phone) => { if (phone) { /* the sort sits in the toolbar */ } await page.locator('#sortdd .dd-btn').click(); }, shown: (page) => page.locator('#sortdd .dd-list') },
   ];
   for (const c of cases) {

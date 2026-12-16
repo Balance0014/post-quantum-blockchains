@@ -80,7 +80,7 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "text": "BIP 363 (SHRINCS signatures, a new output type) was proposed as pull request #2407 in the BIPs repository; the number was assigned on 2026-12-15 and it is not merged.",
     "zh": "BIP 363（SHRINCS 签名，新输出类型）以 PR #2407 提交到 BIP 库；编号于 2026-12-15 分配，尚未合并。"
    },
@@ -129,14 +129,28 @@
      "date": "2026-09-18",
      "type": "proposal",
      "grade": "primary",
-     "name": "BIP-362 (public-key exposure classes, no consensus change) opened as pull request #2294, still open.",
-     "zh": "BIP-362（公钥暴露分级，不改共识）以 PR #2294 提出，仍未合并。",
+     "name": "BIP draft on public-key exposure classes (no consensus change) opened as pull request #2294, still open.",
+     "zh": "公钥暴露分级的 BIP 草案（不改共识）以 PR #2294 提出，仍未合并。",
      "status": {
       "en": "Open pull request, not merged",
       "zh": "PR 尚未合并"
      },
      "source_url": "https://github.com/bitcoin/bips/pull/2294",
      "verified": true
+    },
+    {
+     "date": "2026-11-02",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "A BIPs editor assigns number 362 to the public-key exposure draft (pull request #2294).",
+     "zh": "BIPs 编辑给 PR #2294（公钥暴露分级草案）分配编号 362。",
+     "status": {
+      "en": "Number assigned; not merged",
+      "zh": "已分配编号；未合并"
+     },
+     "source_url": "https://github.com/bitcoin/bips/pull/2294#event-34936613867",
+     "verified": true,
+     "progress": false
     },
     {
      "date": "2026-12-03",
@@ -169,16 +183,27 @@
      "date": "2026-12-10",
      "type": "proposal",
      "grade": "primary",
-     "name": "BIP 363 SHRINCS: pull request #2407",
-     "zh": "BIP 363 SHRINCS：PR #2407",
+     "name": "SHRINCS BIP draft opened as pull request #2407",
+     "zh": "SHRINCS 的 BIP 草案以 PR #2407 提交",
      "status": {
       "en": "Open pull request; not merged",
       "zh": "未合并的 PR"
      },
      "source_url": "https://github.com/bitcoin/bips/pull/2407",
-     "extra_sources": [
-      "https://github.com/bitcoin/bips/pull/2407#issuecomment-7722432012"
-     ],
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-12-15",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "A BIPs editor assigns number 363 to the SHRINCS draft (pull request #2407).",
+     "zh": "BIPs 编辑给 SHRINCS 草案（PR #2407）分配编号 363。",
+     "status": {
+      "en": "Number assigned; not merged",
+      "zh": "已分配编号；未合并"
+     },
+     "source_url": "https://github.com/bitcoin/bips/pull/2407#issuecomment-7722432012",
      "verified": true,
      "progress": false
     }
@@ -502,6 +527,20 @@
      },
      "supports": "BIP-361 header: \"Title: Post Quantum Migration and Legacy Signature Sunset\", \"Status: Draft\"."
     }
+   ],
+   "closed_unmerged": [
+    {
+     "name": "BIPs #2409 (PQDESC)",
+     "zh": "BIPs #2409（PQDESC）",
+     "date": "2026-12-15",
+     "url": "https://github.com/bitcoin/bips/pull/2409"
+    },
+    {
+     "name": "BIPs #2410 (hybrid ML-DSA-44 bind)",
+     "zh": "BIPs #2410（ML-DSA-44 混合绑定）",
+     "date": "2026-12-16",
+     "url": "https://github.com/bitcoin/bips/pull/2410"
+    }
    ]
   },
   {
@@ -655,6 +694,34 @@
       "zh": "草案"
      },
      "source_url": "https://eips.ethereum.org/EIPS/eip-8288",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-12-10",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "EIPs pull request #12902, by a contributor: an ML-DSA-44 verifier for the EIP-8141 frame transaction. The proof is the public key followed by the signature (3,732 bytes); gas is to be set after benchmarks, and there is no EIP number yet.",
+     "zh": "EIPs PR #12902，由贡献者提出：为 EIP-8141 帧交易加入 ML-DSA-44 验证器。证明是公钥加签名（3,732 字节）；gas 待基准测试后确定，还没有 EIP 编号。",
+     "status": {
+      "en": "Open pull request; not merged",
+      "zh": "未合并的 PR"
+     },
+     "source_url": "https://github.com/ethereum/EIPs/pull/12902",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-12-10",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "EIP-8051 revised (pull request #12883, merged): it now covers ML-DSA-65 and ML-DSA-87 only; ML-DSA-44 is removed, and the public key and signature use the FIPS 204 encodings.",
+     "zh": "EIP-8051 修订（PR #12883，已合并）：现在只覆盖 ML-DSA-65 和 ML-DSA-87，去掉 ML-DSA-44；公钥和签名采用 FIPS 204 编码。",
+     "status": {
+      "en": "Draft; revision merged",
+      "zh": "草案；修订已合并"
+     },
+     "source_url": "https://github.com/ethereum/EIPs/commit/bdec619add117cc7d79d21a0d6551216016b4104",
      "verified": true,
      "progress": false
     },
@@ -7822,8 +7889,8 @@
      "name": "CPS-0030 update adds the measured impact of Falcon as the key-evolving-signature leaf (pull request #1320).",
      "zh": "CPS-0030 更新：加入以 Falcon 作 KES 叶子签名的实测影响（PR #1320）。",
      "status": {
-      "en": "Merged on 2026-12-14; adds a measurement and specifies no protocol change",
-      "zh": "2026-12-14 已合并；只增加了一项测量，不规定协议改动"
+      "en": "Opened; merged on 2026-12-14; adds a measurement and specifies no protocol change",
+      "zh": "已提出；2026-12-14 已合并；只增加了一项测量，不规定协议改动"
      },
      "source_url": "https://github.com/cardano-foundation/CIPs/pull/1320",
      "verified": true,
@@ -7836,8 +7903,8 @@
      "name": "CIP pull request #1341, \"ML-DSA-44 KES Leaf for Post Quantum Consensus\", opened.",
      "zh": "CIP PR #1341「ML-DSA-44 KES Leaf for Post Quantum Consensus」提交。",
      "status": {
-      "en": "Open; no CIP number",
-      "zh": "未合并；没有 CIP 编号"
+      "en": "Open; since 2026-12-09 the title reads \"CIP-0213?\", with a question mark; no CIP number is assigned",
+      "zh": "未合并；2026-12-09 起标题为「CIP-0213?」（带问号）；尚未分配 CIP 编号"
      },
      "source_url": "https://github.com/cardano-foundation/CIPs/pull/1341",
      "verified": true,
@@ -7872,6 +7939,20 @@
       "https://github.com/cardano-foundation/CIPs/pull/1300"
      ],
      "verified": true
+    },
+    {
+     "date": "2026-12-14",
+     "type": "research",
+     "grade": "primary",
+     "name": "Pull request #1320 merged into the CIPs repository: CPS-0030 now includes the measured impact of Falcon as the key-evolving-signature leaf. It specifies no protocol change.",
+     "zh": "PR #1320 合并进 CIP 库：CPS-0030 现已包含以 Falcon 作 KES 叶子签名的实测影响；不规定协议改动。",
+     "status": {
+      "en": "Merged; a measurement only",
+      "zh": "已合并；只是一项测量"
+     },
+     "source_url": "https://github.com/cardano-foundation/CIPs/commit/712e2542c4840f54631f4728958346e36668d49c",
+     "verified": true,
+     "progress": false
     },
     {
      "date": "2026-12-16",
@@ -8769,8 +8850,8 @@
      "name": "RFC #165 retitled \"Hash-based and hybrid post-quantum accounts (DRAFT)\": SLH-DSA-SHAKE-128s accounts are proposed first, Falcon hybrid accounts only after NIST standardizes FN-DSA. Still an open pull request.",
      "zh": "RFC #165 改名为「Hash-based and hybrid post-quantum accounts (DRAFT)」：先提议 SLH-DSA-SHAKE-128s 账户，等 NIST 标准化 FN-DSA 之后才加 Falcon 混合账户。仍是未合并的 PR。",
      "status": {
-      "en": "Open draft",
-      "zh": "草案未合并"
+      "en": "Open pull request, \"DRAFT\" in its title; not merged",
+      "zh": "PR 未合并，标题带「DRAFT」"
      },
      "source_url": "https://github.com/polkadot-fellows/RFCs/pull/165",
      "verified": true,
@@ -10265,8 +10346,8 @@
      "name": "Three draft HIPs opened as pull requests by Hashgraph staff: HIP-1594 (ML-DSA-87 keys for accounts, tokens and topics), HIP-1595 (post-quantum block proofs) and HIP-1596 (post-quantum event signatures for consensus nodes).",
      "zh": "Hashgraph 员工以 PR 提出三份 HIP 草案：HIP-1594（账户、代币和主题的 ML-DSA-87 密钥）、HIP-1595（抗量子区块证明）、HIP-1596（共识节点的抗量子事件签名）。",
      "status": {
-      "en": "Open pull requests; none merged",
-      "zh": "PR 未合并"
+      "en": "Open pull requests, ready for review since 2026-12-15; none merged",
+      "zh": "PR 未合并；2026-12-15 起可供审阅"
      },
      "source_url": "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1594",
      "extra_sources": [
@@ -11167,8 +11248,8 @@
      "name": "Pull request #2263: upgrades Cronos to Cosmos SDK v0.55.1 and CometBFT v0.40, adds the v1.9 upgrade handler, and tests ML-DSA-65 validator key rotation.",
      "zh": "PR #2263：把 Cronos 升级到 Cosmos SDK v0.55.1 和 CometBFT v0.40，加入 v1.9 升级处理器，并测试 ML-DSA-65 验证者密钥轮换。",
      "status": {
-      "en": "Merged on 2026-12-09",
-      "zh": "2026-12-09 已合并"
+      "en": "Opened; merged on 2026-12-09",
+      "zh": "已提出；2026-12-09 已合并"
      },
      "source_url": "https://github.com/crypto-org-chain/cronos/pull/2263",
      "verified": true,

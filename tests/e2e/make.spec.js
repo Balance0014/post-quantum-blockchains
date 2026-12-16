@@ -1,5 +1,5 @@
 // 0.7.5 sharing, checked in both languages (requirement: 需求_0.7.5_分享传播.md):
-//  - /make/ draws the image in the page: seven styles, X landscape and Telegram square, an optional name; text on a posted image
+//  - /make/ draws the image in the page: eight styles, X landscape and Telegram square, an optional name; text on a posted image
 //    is never under 2% of its width; image and ready text use plain words, none of our own stage names (12-16 design);
 //    the ready text starts with the conclusion and fits one post on X;
 //    the address keeps every choice, so the link reopens the same image; the ready text carries the landing link.
@@ -31,6 +31,8 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
       for (let i = 0; i + 4 <= t20.length; i++) qs.push(`k=compare&c=${t20.slice(i, i + 4).join(',')}`);
       for (let i = 1; i < t20.length; i++) qs.push(`k=compare&c=${t20[0]},${t20[i]}`);
       for (const d of mkDz().slice(0, 12)) qs.push(`k=designer&p=${d[2]}`);
+      // 0.7.13: the attention chart, every range and interval
+      for (const r of ['2y', '5y', 'all']) for (const i of ['w', 'm']) qs.push(`k=attention&r=${r}&i=${i}`);
       // a reader can compare any chains: 120 picks of 2 to 4 from all chains, a fixed seed, and the longest names
       const all = D.chains.map((c) => c.id); let seed = 7; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
       for (let k = 0; k < 120; k++) { const pick = new Set(); while (pick.size < 2 + (k % 3)) pick.add(all[Math.floor(rnd() * all.length)]); qs.push(`k=compare&c=${[...pick].join(',')}`); }
@@ -51,7 +53,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
         // nothing but the address under the figure: no date, version, licence, source or call to action
         for (const t of P.texts.filter((t) => t !== P.foot.text)) if (JARGON.test(t) || /…|CC BY|@balance0014|\d{4}-\d\d-\d\d|github/i.test(t)) out.push(`${id}: "${t}"`);
         // no number is printed twice (the steps' own names, "Round 2", are labels, not facts)
-        const said = PQSay.of(j.f), nums = PQSay.plain([said.h, ...[].concat(said.sub || '')].join(' ')).match(/\d[\d.,]*\d|\d{2,}/g) || [];
+        const said = PQSay.of(j.f), nums = PQSay.plain([said.h, (Array.isArray(said.sub) ? said.sub[0] : said.sub) || ''].join(' ')).match(/\d[\d.,]*\d|\d{2,}/g) || [];
         if (new Set(nums).size !== nums.length) out.push(`${id}: a number appears twice: ${nums.join(' ')}`);
       }
       return { n, out };
@@ -137,14 +139,14 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     await expect(page.locator('#mk-none')).toBeHidden();
     await expect(page.locator('#mk-cv')).toBeVisible();
     await expect(page.locator('#mk-text')).toHaveValue(/post-quantum-blockchains/);
-    await expect(page.locator('#mk-x')).toHaveAttribute('href', /intent\/tweet/);
+    await expect(page.locator('#mk-x')).toHaveAttribute('href', /intent\/post/);
   });
 
-  test('/make/ draws each of the seven styles in both sizes with legible text, and the address reopens the same image', async ({ page, u }) => {
+  test('/make/ draws each of the eight styles in both sizes with legible text, and the address reopens the same image', async ({ page, u }) => {
     await page.goto(u('make/'));
     await drawn(page);
     expect(await canvas(page)).toEqual([1200, 675]);
-    const styles = [['overview', ''], ['overview', '&g=fam'], ['overview', '&s=native&g=use'], ['number', '&n=use'], ['flash', ''], ['gov', ''], ['compare', '&c=bitcoin,ethereum,solana'], ['compare', '&c=bitcoin,ethereum,solana,xrp-ledger'], ['designer', '&p=jintai-ding'], ['chain', '&c=bitcoin']];
+    const styles = [['overview', ''], ['overview', '&g=fam'], ['overview', '&s=native&g=use'], ['number', '&n=use'], ['flash', ''], ['gov', ''], ['compare', '&c=bitcoin,ethereum,solana'], ['compare', '&c=bitcoin,ethereum,solana,xrp-ledger'], ['designer', '&p=jintai-ding'], ['chain', '&c=bitcoin'], ['attention', '&r=5y&i=m']];
     for (const [k, extra] of styles) {
       for (const z of ['x', 'tg']) {
         await page.goto(u(`make/?k=${k}${extra}&z=${z}`));
@@ -190,6 +192,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
       for (const s of ['top20', 'native']) for (const g of ['stage', 'fam', 'use', 'cat']) qs.push(`k=overview&s=${s}&g=${g}`);
       qs.push(`k=overview&s=pick&c=${t20.slice(0, 12).join(',')}`);
       for (let i = 0; i + 4 <= t20.length; i++) qs.push(`k=compare&c=${t20.slice(i, i + 4).join(',')}`, `k=compare&c=${t20.slice(i, i + 3).join(',')}`);
+      for (const r of ['2y', '5y', 'all']) for (const i of ['w', 'm']) qs.push(`k=attention&r=${r}&i=${i}`); // the link carries the range after a #, which is not a hashtag in the text
       const out = [];
       for (const q of qs) {
         const { text, land, cap, url } = window.PQMK.text(q), bare = text.replace(land, ''), first = bare.split('\n')[0];
@@ -202,7 +205,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
         if (PQSay.of(window.PQMK.job(q).f).post !== bare.trimEnd()) out.push(`${q}: the text and the image are not from the same facts`);
         if (!text.includes(land)) out.push(`${q}: the link is missing`);
         if (n > cap) out.push(`${q}: ${n} > ${cap}: ${text}`);
-        if (/[「」『』【】→#]|——|……/.test(text)) out.push(`${q}: banned punctuation: ${text}`);
+        if (/[「」『』【】→#]|——|……/.test(bare)) out.push(`${q}: banned punctuation: ${text}`);
         if (/[?？][:：]/.test(text)) out.push(`${q}: "?:" in ${text}`);
         if (/\/make\//.test(land) || /\/make\//.test(text)) out.push(`${q}: sends the viewer to the maker, not the answer: ${land}`);
       }
@@ -212,7 +215,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
   });
 
   test('/make/: the ready text keeps to the length and punctuation rules in every style', async ({ page, u, lang }) => {
-    for (const q of ['k=overview&s=top20', 'k=overview&s=top20&g=fam', 'k=number&n=top20', 'k=number&n=expo-bitcoin', 'k=flash', 'k=gov', 'k=compare&c=bitcoin,ethereum,qrl,pearl', 'k=chain&c=pearl']) {
+    for (const q of ['k=overview&s=top20', 'k=overview&s=top20&g=fam', 'k=number&n=top20', 'k=number&n=expo-bitcoin', 'k=flash', 'k=gov', 'k=compare&c=bitcoin,ethereum,qrl,pearl', 'k=chain&c=pearl', 'k=attention&r=5y&i=m', 'k=attention&r=all']) {
       await page.goto(u(`make/?${q}`));
       await drawn(page);
       const text = await page.locator('#mk-text').inputValue();
@@ -220,7 +223,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
       expect(text, `${q}: the link is in the text`).toContain(link);
       // at most 280 as X counts it: a Chinese character 2, the link 23
       expect([...text.replace(link, '')].reduce((n, ch) => n + (ch.codePointAt(0) > 0x10ff && !/[\u2010-\u201f]/.test(ch) ? 2 : 1), 0) + 23, `${q}: length`).toBeLessThanOrEqual(280);
-      expect(text, `${q}: no 「」『』【】, ——, …… or →, no hashtags`).not.toMatch(/[「」『』【】→#]|——|……/);
+      expect(text.replace(link, ''), `${q}: no 「」『』【】, ——, …… or →, no hashtags`).not.toMatch(/[「」『』【】→#]|——|……/);
       // the link opens the page in the same language
       expect(link.includes('/post-quantum-blockchains/zh/'), `${q}: language of the link`).toBe(lang === 'zh');
     }
@@ -259,7 +262,10 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     const site = `https://balance0014.github.io/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}`;
     await expect(page.locator('#mk-text')).toHaveValue(new RegExp(`${site.replace(/\./g, '\\.')}chains/bitcoin/`));
     const x = new URL(await page.locator('#mk-x').getAttribute('href'));
-    expect(x.origin + x.pathname).toBe('https://x.com/intent/tweet');
+    expect(x.origin + x.pathname).toBe('https://x.com/intent/post');
+    expect(x.searchParams.get('text'), 'the address is not in the text').not.toMatch(/https?:|balance0014\.github\.io/);
+    expect(x.searchParams.get('url'), 'the address, once, in its own value').toMatch(new RegExp(`^${site.replace(/\./g, '\\.')}chains/bitcoin/\\?via=x$`));
+    expect(x.searchParams.get('text')).toContain('\n');
     const dl = page.waitForEvent('download');
     await page.locator('#mk-dl').click();
     expect((await dl).suggestedFilename()).toMatch(/\.png$/);
@@ -529,7 +535,7 @@ test.describe('/make/: News, Back and the other language (0.7.8 item 13)', () =>
     await drawn(page);
     const e = await page.evaluate(() => (window.PQ.flash[0] || {}).slug || '');
     for (const q of ['k=overview&s=pick&g=fam&c=btc,eth,qrl', 'k=overview&s=native&g=use', 'k=number&n=use', ...(e ? [`k=flash&e=${e}`] : []), 'k=chain&c=qrl',
-      'k=compare&c=bitcoin,ethereum,qrl', 'k=gov', 'k=designer&p=jintai-ding']) {
+      'k=compare&c=bitcoin,ethereum,qrl', 'k=gov', 'k=designer&p=jintai-ding', 'k=attention&r=5y&i=m']) {
       await page.goto(u(`make/?${q}&z=tg&by=%40me`));
       await drawn(page);
       const before = new URL(page.url()).searchParams;

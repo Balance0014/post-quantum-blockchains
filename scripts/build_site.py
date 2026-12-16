@@ -2494,7 +2494,7 @@ def indexed_pairs(views):
 # 0.7.5: the marker pages the owner counts in Cloudflare Web Analytics (requirement §5): images made, arrivals from X and Telegram
 # 专页 12-10: every way a thing leaves the site counts, by what it is (a maker style, a ready news image, or a page shared from
 # its menu) and how it left: /_/made/<style>/<kind>/
-MADE_STYLES = ('chain', 'number', 'flash', 'compare', 'gov', 'overview', 'page')
+MADE_STYLES = ('chain', 'number', 'flash', 'compare', 'gov', 'overview', 'page', 'attention')
 MADE_KINDS = ('download', 'image', 'text', 'share', 'x', 'tg', 'reddit', 'linkedin', 'link', 'cite', 'embed')
 MARKERS = ('from/x', 'from/tg') + tuple(f'made/{s}/{k}' for s in MADE_STYLES for k in MADE_KINDS)
 
@@ -2631,7 +2631,14 @@ def main():
         cv = {v['id']: dict(hv[v['id']], card=S.card_of(v, lang, asof), listed=v.get('listed')) for v in views}  # listed: the image's "Newly listed" tag
         if vindex is None:  # which filter values have chains: app.js's own filters decide (viewIndex), run once
             vindex = prerender([dict(home, page='views')])[0]['views']
-        pages.append((lang, 'make/', dict(common, page='make', chains=list(cv.values()), flash=flash, gov=gov), '', '', None))
+        # a filter that leaves one chain shares that chain's facts, as /view/<filter>/ says them (the home list has no card data of its own)
+        home['solo'] = {v['id']: S.mini(v, lang) for v in views if v['id'] in {x['ids'][0] for x in vindex if len(x['ids']) == 1}}
+        # 0.7.13: the attention chart is one of the maker's styles; it draws from the complete weeks and months (the same rows the page's chart has)
+        # the complete ones and the period still running (its last week or month, not over): a running period that is already the busiest is said so
+        attc = {'weeks': [r[:7] for r in att['weeks'] if r[5]] + [r[:7] for r in att['weeks'][-1:] if not r[5]],
+                'months': [r[:7] for r in att['months'] if r[5]] + [r[:7] for r in att['months'][-1:] if not r[5]],
+                'end': att['last7']['to']} if att else None
+        pages.append((lang, 'make/', dict(common, page='make', chains=list(cv.values()), flash=flash, gov=gov, **({'attc': attc} if attc else {})), '', '', None))
         # /compare/ lists the largest chains with a link to each pair among them (the pairs that are indexed, COMPARE_INDEXED)
         cmp_ids = [v['id'] for v in S.top20(views)][:COMPARE_INDEXED]
         pages.append((lang, 'compare/', dict(common, page='compare', chains=list(cv.values()), cmp_ids=cmp_ids), '', '', None))
