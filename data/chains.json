@@ -21311,8 +21311,8 @@
    },
    "latest_step": {
     "date": "2026-12-16",
-    "text": "Pull requests #779, #780, #782 and #786 are open in burnt-labs/xion for validator ML-DSA-65 keys, a verify query, a classical-signature switch and ML-DSA-65 smart-account authenticators; none is in a release, and mainnet is unchanged: ML-DSA-65 account keys stay opt-in.",
-    "zh": "burnt-labs/xion 里有 PR #779、#780、#782、#786 待合并，涉及验证者 ML-DSA-65 密钥、验签查询、传统签名开关和 ML-DSA-65 智能账户验证器；均未发布，主网不变：ML-DSA-65 账户密钥仍是可选。",
+    "text": "Four pull requests are open to extend ML-DSA-65 to validators and smart accounts; none is in a release. On mainnet, ML-DSA-65 account keys stay opt-in.",
+    "zh": "四个 PR 待合并，要把 ML-DSA-65 扩到验证者和智能账户，均未发布。主网上 ML-DSA-65 账户密钥仍是可选。",
     "is_check_date": false
    },
    "milestones": [
@@ -21347,8 +21347,8 @@
      "date": "2026-12-16",
      "type": "code",
      "grade": "primary",
-     "name": "Open pull requests #779, #780, #782 and #786 in burnt-labs/xion, all aimed at release/v36 and not in any release: validator consensus keys that can move to ML-DSA-65, a contract-callable ML-DSA-65 and SLH-DSA verify query, a switch that can stop the chain accepting classical signatures, and native ML-DSA-65 smart-account authenticators. Release/v35 (pull request #748) is still open and has no mainnet upgrade proposal.",
-     "zh": "burnt-labs/xion 里的未合并 PR #779、#780、#782、#786：均指向 release/v36，尚未进入任何版本。内容包括：验证者共识密钥可改用 ML-DSA-65、合约可调用的 ML-DSA-65 与 SLH-DSA 验签查询、可停止接受传统签名的开关、智能账户的原生 ML-DSA-65 验证器。release/v35（PR #748）也未合并，主网没有对应的升级提案。",
+     "name": "Four pull requests for release/v36 are open: ML-DSA-65 validator keys (#779), a signature-check query for contracts (#780), a switch to refuse classical signatures (#782) and ML-DSA-65 for smart accounts (#786).",
+     "zh": "面向 release/v36 的四个 PR 待合并：验证者密钥改用 ML-DSA-65（#779）、供合约调用的验签查询（#780）、可拒收传统签名的开关（#782）、智能账户支持 ML-DSA-65（#786）。",
      "status": {
       "en": "Open; not in a release",
       "zh": "未合并；尚未发布"

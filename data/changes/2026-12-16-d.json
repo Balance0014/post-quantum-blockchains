@@ -182,8 +182,8 @@
   {
    "chain": "verona",
    "short": {
-    "en": "stage stays 4, v34 applied on mainnet, ML-DSA-65 still accepted; four open pull requests added",
-    "zh": "阶段仍为 4，主网已应用 v34，仍接受 ML-DSA-65；补上四个未合并的 PR"
+    "en": "stage stays 4, four open pull requests added",
+    "zh": "阶段仍为 4，补上四个未合并的 PR"
    },
    "items": [
     {
