@@ -5234,7 +5234,7 @@
      "zh": "未在 GitHub 上发布版本"
     }
    },
-   "last_reviewed": "2026-11-27",
+   "last_reviewed": "2026-12-16",
    "extra_sources": [
     {
      "label": "dap-sdk: Dilithium modes 0 to 3 (dilithium_params.h)",
@@ -5289,6 +5289,19 @@
      },
      "source_url": "https://github.com/demlabs-cellframe/cellframe-sdk/blob/efec97eb18b84b4f2705ffe253f35ccb7ac9a015/modules/net/dap_chain_node_cli_cmd.c#L2396-L2401",
      "nothing_found": false
+    },
+    {
+     "date": "2026-12-16",
+     "type": "code",
+     "grade": "primary",
+     "name": "The node's wallet command still creates a Dilithium wallet (sig_dil) unless another signature type is chosen (cellframe-sdk master, 15 Dec 2026).",
+     "zh": "节点的钱包命令仍默认创建 Dilithium 钱包（sig_dil），除非另选签名类型（cellframe-sdk master，2026-12-15）。",
+     "status": {
+      "en": "Default in the current code",
+      "zh": "当前代码的默认设置"
+     },
+     "source_url": "https://github.com/demlabs-cellframe/cellframe-sdk/blob/fea2740c36e75c75e79db41b6d0124de415578d4/modules/net/dap_chain_node_cli_cmd.c#L2586-L2588",
+     "nothing_found": false
     }
    ],
    "sources": [
@@ -5302,7 +5315,13 @@
      "en": "cellframe-sdk wallet code (Dilithium by default)",
      "zh": "cellframe-sdk 钱包代码（默认 Dilithium）"
     }
-   }
+   },
+   "searched": [
+    "2026-12-16: Cellframe public node (rpc.cellframe.net) newest Backbone main-chain block: 645,098 at 2026-12-16 12:37 UTC, so the network is producing blocks",
+    "demlabs-cellframe/cellframe-sdk (master fea2740, 15 Dec 2026), cellframe-node and dap-sdk: commits since 26 Nov 2026 read; the node's wallet command still creates a Dilithium wallet when no type is given, and its listed types are sig_dil, sig_falcon, sig_sphincs and sig_multi_chained; sig_ecdsa and sig_shipovnik appear only if the build enables them, and the node's CMake files do not (ECDSA is switched on for the SDK's tests and a TPS test build)",
+    "cellframe.net blog: newest posts are from April and May 2026 (cBTC, DEX and wallet updates, an AMA); no post on a signature change",
+    "GitHub releases are still not published for any of the three repositories"
+   ]
   },
   {
    "id": "quantumcoin",
@@ -6117,15 +6136,15 @@
      ],
      "time_fmt": "iso_space"
     },
-    "block_interval_s": 670,
-    "block_interval_source": "https://qtc.events/blocks (average of the last 50 blocks, 2026-11-27)",
+    "block_interval_s": 452,
+    "block_interval_source": "https://qtc.events/blocks (average of the last 50 blocks, 2026-12-16)",
     "source_kind": "project",
     "view_url": "https://qtc.events/blocks"
    },
    "code": {
     "repo": "qtcchain/qtc"
    },
-   "last_reviewed": "2026-11-27",
+   "last_reviewed": "2026-12-16",
    "migration": {
     "value": "native",
     "en": "qtcchain v2 mainnet has signed with ML-DSA-44 by default since its October 2026 genesis, so there are no classical-key coins to move.",
@@ -6171,7 +6190,13 @@
      "zh": "QTC 签名规范"
     },
     "supports": "Signature spec: \"Active primary signature algorithm: ML-DSA-44\", with SLH-DSA reserved as the fallback."
-   }
+   },
+   "searched": [
+    "2026-12-16: qtc.events/blocks: block 11,016 at 2026-12-16 12:33 UTC, average gap 452 s over the last 50 blocks; block 0 unchanged (2026-10-05 06:00 UTC)",
+    "qtcchain/qtc: releases (newest v0.2.5, 20 Oct 2026), commits (default branch last changed 20 Oct 2026), all pull requests and issues read; open since the last review: #44 and #43 (docs on QTC-EVM and a base fee, not merged), #45 (mining report), #46 and #47 (dependency and CI fixes)",
+    "doc/qtc-pqc-spec.md and README.md re-read: ML-DSA-44 is still the active primary algorithm, Falcon-512 still reserved, total supply and treasury allocation unchanged",
+    "No independent audit or security advisory found"
+   ]
   },
   {
    "id": "soqucoin",
@@ -12880,9 +12905,9 @@
     "zh": "Bitway 的 GitHub 代码库中，没有抗量子研究、路线图或提案。"
    },
    "latest_step": {
-    "date": "2026-11-27",
-    "text": "As of 2026-11-27, no public post-quantum work found.",
-    "zh": "截至 2026-11-27 未找到公开的抗量子工作。",
+    "date": "2026-12-16",
+    "text": "As of 2026-12-16, no public post-quantum work found.",
+    "zh": "截至 2026-12-16 未找到公开的抗量子工作。",
     "is_check_date": true
    },
    "milestones": [],
@@ -12893,8 +12918,8 @@
       "zh": "bitway-1 仍在出块"
      },
      "reason": {
-      "en": "The only public node that answered (bitway.rpc.kjnodes.com) shows no new block since August 2026; the other nine RPC endpoints listed in the Cosmos chain registry did not answer on 2026-11-27. The chain may be halted, or that node may be stuck.",
-      "zh": "唯一响应的公共节点（bitway.rpc.kjnodes.com）2026 年 8 月以来没有新区块；Cosmos chain registry 列出的其余 9 个 RPC 节点在 2026-11-27 均无响应。主网可能已停，也可能只是该节点卡住。"
+      "en": "On 2026-12-16 the one public node that answers (bitway.rpc.kjnodes.com) still reports block 7,082,778 from 2026-08-16 and is not catching up; none of the other nine RPC endpoints in the Cosmos chain registry answered. The chain may be halted, or that node may be stuck.",
+      "zh": "2026-12-16 唯一响应的公共节点（bitway.rpc.kjnodes.com）仍报告 2026-08-16 的第 7,082,778 个区块，且没有追块；Cosmos chain registry 列出的其余 9 个 RPC 节点均无响应。主网可能已停，也可能只是该节点卡住。"
      },
      "url": "https://github.com/cosmos/chain-registry/blob/master/bitway/chain.json"
     }
@@ -12903,7 +12928,10 @@
     "bitwaylabs/bitway and bitwaylabs/networks: gh search issues/prs 'quantum', 'post-quantum', 'dilithium' — nothing",
     "docs.bitway.com overview: no PQ or chain-level item",
     "no public improvement-proposal repo found for Bitway",
-    "bitwaylabs org has 13 repos; none about PQ (listed via gh api)"
+    "bitwaylabs org has 13 repos; none about PQ (listed via gh api)",
+    "2026-12-16: bitwaylabs org (13 repositories, newest push 3 Jun 2026 to a fork) re-listed; bitwaylabs/bitway last commit 11 Mar 2026, latest release v2.0.1 (25 Sep 2025); gh search of issues, PRs and code for quantum, post-quantum, dilithium, ML-DSA, falcon and pqc across the org: nothing about signatures",
+    "2026-12-16: docs.bitway.com (llms.txt index, 19 pages) and bitway.com/blog: no post-quantum item",
+    "2026-12-16: bitway.rpc.kjnodes.com/status: block 7,082,778 at 2026-08-16 09:39 UTC; the other nine RPC endpoints listed in the Cosmos chain registry (status live) did not answer, and the API hosts tried returned nothing"
    ],
    "sources": [
     "https://github.com/bitwaylabs/bitway"
@@ -12917,7 +12945,7 @@
     "block_interval_source": "https://bitway.api.kjnodes.com",
     "block_interval_note": "No published target found; average of the last 100 blocks before the latest one returned by https://bitway.api.kjnodes.com = 22.3 s",
     "view_url": null,
-    "probe_source": "Checked 2026-12-10: this RPC (kjnodes) reports block 7,082,778 from 2026-08-16 and is not catching up; the other public RPCs in the Cosmos chain registry (rpc.bitway.com, publicnode, itrocket, nodestake) did not return block data, so no independent source confirms whether the chain stopped.",
+    "probe_source": "Checked 2026-12-10: this RPC (kjnodes) reports block 7,082,778 from 2026-08-16 and is not catching up; the other public RPCs in the Cosmos chain registry (rpc.bitway.com, publicnode, itrocket, nodestake) did not return block data, so no independent source confirms whether the chain stopped. Checked again on 2026-12-16 with the same result: the kjnodes RPC is still at block 7,082,778 and the registry's other nine RPCs did not answer.",
     "view_none": {
      "en": "No official block explorer found (checked 2026-12-10).",
      "zh": "未找到官方区块浏览器（2026-12-10 核对）。"
@@ -12929,7 +12957,7 @@
      "bitwaylabs/networks"
     ]
    },
-   "last_reviewed": "2026-11-27",
+   "last_reviewed": "2026-12-16",
    "checks": [
     {
      "date": "2026-11-27",
@@ -12943,10 +12971,23 @@
      },
      "source_url": "https://github.com/bitwaylabs/bitway",
      "nothing_found": true
+    },
+    {
+     "date": "2026-12-16",
+     "type": "research",
+     "grade": "primary",
+     "name": "bitwaylabs/bitway and networks re-read (last commits 11 Mar 2026 and 20 Nov 2025): no quantum-related issue, PR or file",
+     "zh": "重读 bitwaylabs/bitway 与 networks（最后提交分别在 2026-03-11 和 2025-11-20）：没有与量子相关的议题、PR 或文件",
+     "status": {
+      "en": "No public work",
+      "zh": "暂无公开进展"
+     },
+     "source_url": "https://github.com/bitwaylabs/bitway",
+     "nothing_found": true
     }
    ],
    "nothing_public": {
-    "checked": "2026-11-27",
+    "checked": "2026-12-16",
     "url": "https://github.com/bitwaylabs/bitway"
    }
   },
@@ -15623,8 +15664,8 @@
    },
    "latest_step": {
     "date": null,
-    "text": "As of 2026-12-02, no public post-quantum work found. VIP-255 adds the BLS12-381 and secp256r1 precompiles; neither is a post-quantum scheme.",
-    "zh": "截至 2026-12-02 未找到公开的抗量子工作。VIP-255 加入 BLS12-381 和 secp256r1 预编译，两者都不是抗量子方案。"
+    "text": "As of 2026-12-16, no public post-quantum work found. VIP-255 adds the BLS12-381 and secp256r1 precompiles; neither is a post-quantum scheme.",
+    "zh": "截至 2026-12-16 未找到公开的抗量子工作。VIP-255 加入 BLS12-381 和 secp256r1 预编译，两者都不是抗量子方案。"
    },
    "milestones": [],
    "unverified": [],
@@ -15632,7 +15673,11 @@
     "vechain/VIPs (cloned 2026-12-02): grepped quantum, ML-DSA, Dilithium, Falcon, FN-DSA, SLH-DSA, SPHINCS, XMSS, Winternitz, lattice, Lamport — no hits; VIP-255 read",
     "vechain/thor (cloned 2026-12-02): same terms — no hits",
     "vechain org issues/PRs 'quantum': none",
-    "vechain/docs (cloned 2026-12-02; the repository's last commit is from 2022): grepped post-quantum, quantum-resist, ML-DSA, Dilithium, SPHINCS, SLH-DSA, Falcon — no hits"
+    "vechain/docs (cloned 2026-12-02; the repository's last commit is from 2022): grepped post-quantum, quantum-resist, ML-DSA, Dilithium, SPHINCS, SLH-DSA, Falcon — no hits",
+    "2026-12-16: vechain/VIPs, vechain/thor and vechain/docs re-cloned and grepped with the same terms (adding post-quantum): no hits. VIPs: no merged VIP since 7 Aug 2026; open VIP-DRAFT #103 (on-chain agent identity) and #102 (VET buyback and burn) are not about signatures",
+    "2026-12-16: vechain/thor pull requests and issues (newest 10 Nov 2026) and org-wide gh search of issues and PRs for quantum, post-quantum and dilithium: none",
+    "2026-12-16: the live documentation site docs.vechain.org, which is separate from the old vechain/docs repository: all 196 pages listed in its llms.txt downloaded and grepped for quantum, ML-DSA, Dilithium, Falcon, SPHINCS and SLH-DSA: no hits",
+    "2026-12-16: Thor REST API (mainnet.vechain.org/blocks/best): block 26,689,202 at 2026-12-16 12:43 UTC, so the chain is producing blocks"
    ],
    "sources": [
     "https://github.com/vechain/VIPs",
@@ -15664,7 +15709,7 @@
    "code": {
     "repo": "vechain/thor"
    },
-   "last_reviewed": "2026-12-02",
+   "last_reviewed": "2026-12-16",
    "checks": [
     {
      "date": "2026-12-02",
@@ -15691,10 +15736,23 @@
      },
      "source_url": "https://github.com/vechain/thor",
      "nothing_found": true
+    },
+    {
+     "date": "2026-12-16",
+     "type": "code",
+     "grade": "primary",
+     "name": "vechain/VIPs (last commit 7 Aug 2026), vechain/thor (v2.5.1, 5 Nov 2026) and the live docs at docs.vechain.org (196 pages): no quantum or post-quantum text",
+     "zh": "vechain/VIPs（最后提交 2026-08-07）、vechain/thor（v2.5.1，2026-11-05）和在线文档 docs.vechain.org（196 页）：都没有量子或抗量子相关文字",
+     "status": {
+      "en": "No public work",
+      "zh": "暂无公开进展"
+     },
+     "source_url": "https://docs.vechain.org/",
+     "nothing_found": true
     }
    ],
    "nothing_public": {
-    "checked": "2026-12-02"
+    "checked": "2026-12-16"
    }
   },
   {
@@ -21252,9 +21310,10 @@
     "zh": "Verona 原名 XION。阶段判定针对账户（持币人）签名。主网验证者的共识密钥仍是 Ed25519。我们没有核实主网上是否已有账户在用 ML-DSA-65 密钥，也没有核实哪些钱包能创建这种账户。"
    },
    "latest_step": {
-    "date": "2026-10-28",
-    "text": "The v32 upgrade (height 24,718,000) turned on ML-DSA-65 account keys on mainnet; secp256k1 stays the default.",
-    "zh": "v32 升级（高度 24,718,000）在主网开启 ML-DSA-65 账户密钥；默认仍是 secp256k1。"
+    "date": "2026-12-16",
+    "text": "Pull requests #779, #780, #782 and #786 are open in burnt-labs/xion for validator ML-DSA-65 keys, a verify query, a classical-signature switch and ML-DSA-65 smart-account authenticators; none is in a release, and mainnet is unchanged: ML-DSA-65 account keys stay opt-in.",
+    "zh": "burnt-labs/xion 里有 PR #779、#780、#782、#786 待合并，涉及验证者 ML-DSA-65 密钥、验签查询、传统签名开关和 ML-DSA-65 智能账户验证器；均未发布，主网不变：ML-DSA-65 账户密钥仍是可选。",
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -21283,6 +21342,26 @@
      },
      "source_url": "https://rpc.xion-mainnet-1.burnt.com/block?height=24718000",
      "verified": true
+    },
+    {
+     "date": "2026-12-16",
+     "type": "code",
+     "grade": "primary",
+     "name": "Open pull requests #779, #780, #782 and #786 in burnt-labs/xion, all aimed at release/v36 and not in any release: validator consensus keys that can move to ML-DSA-65, a contract-callable ML-DSA-65 and SLH-DSA verify query, a switch that can stop the chain accepting classical signatures, and native ML-DSA-65 smart-account authenticators. Release/v35 (pull request #748) is still open and has no mainnet upgrade proposal.",
+     "zh": "burnt-labs/xion 里的未合并 PR #779、#780、#782、#786：均指向 release/v36，尚未进入任何版本。内容包括：验证者共识密钥可改用 ML-DSA-65、合约可调用的 ML-DSA-65 与 SLH-DSA 验签查询、可停止接受传统签名的开关、智能账户的原生 ML-DSA-65 验证器。release/v35（PR #748）也未合并，主网没有对应的升级提案。",
+     "status": {
+      "en": "Open; not in a release",
+      "zh": "未合并；尚未发布"
+     },
+     "source_url": "https://github.com/burnt-labs/xion/pull/786",
+     "verified": true,
+     "progress": false,
+     "extra_sources": [
+      "https://github.com/burnt-labs/xion/pull/779",
+      "https://github.com/burnt-labs/xion/pull/780",
+      "https://github.com/burnt-labs/xion/pull/782"
+     ],
+     "checked": false
     }
    ],
    "unverified": [],
@@ -21305,7 +21384,7 @@
    "code": {
     "repo": "burnt-labs/xion"
    },
-   "last_reviewed": "2026-12-02",
+   "last_reviewed": "2026-12-16",
    "migration": {
     "value": "available",
     "en": "A Verona holder can set up an account with an ML-DSA-65 key and move coins to it; secp256k1 accounts keep working, so moving is the holder's choice.",
@@ -21318,6 +21397,10 @@
     {
      "label": "Cosmos SDK v0.55.0 sigverify.go: ML-DSA-65 account signatures verified (pinned commit)",
      "url": "https://github.com/cosmos/cosmos-sdk/blob/64fd208a11fb54f7ffdca1a1290c2cfbbc254e49/x/auth/ante/sigverify.go#L593-L594"
+    },
+    {
+     "label": "burnt-labs/cosmos-sdk v0.55.2-xion.1 (the SDK of release v34.0.0) sigverify.go: ML-DSA-65 account signatures verified (pinned commit)",
+     "url": "https://github.com/burnt-labs/cosmos-sdk/blob/6fdd9b6d78ee806a1869b05a551551a7009196b2/x/auth/ante/sigverify.go#L593-L594"
     }
    ],
    "checks": [
@@ -21333,11 +21416,24 @@
      },
      "source_url": "https://api.xion-mainnet-1.burnt.com/cosmos/auth/v1beta1/params",
      "nothing_found": false
+    },
+    {
+     "date": "2026-12-16",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "Chain data check: v34 was applied at height 26,271,000 (1 Dec 2026); the auth parameters of xion-mainnet-1 still include sig_verify_cost_mldsa65 = 750, and the 25 validators' consensus keys are still Ed25519.",
+     "zh": "链上数据核查：v34 在高度 26,271,000（2026-12-01）生效；xion-mainnet-1 的 auth 参数里仍有 sig_verify_cost_mldsa65 = 750，25 个验证者的共识密钥仍是 Ed25519。",
+     "status": {
+      "en": "Checked",
+      "zh": "已核查"
+     },
+     "source_url": "https://api.xion-mainnet-1.burnt.com/cosmos/upgrade/v1beta1/applied_plan/v34",
+     "nothing_found": false
     }
    ],
    "algo_note": {
-    "en": "The node runs Cosmos SDK v0.55.0, whose signature check verifies ML-DSA-65 (x/auth/ante/sigverify.go); the chain's auth parameters include sig_verify_cost_mldsa65 = 750. The v32 upgrade applied at height 24,718,000.",
-    "zh": "节点用 Cosmos SDK v0.55.0，其签名检查验证 ML-DSA-65（x/auth/ante/sigverify.go）；链上 auth 参数里有 sig_verify_cost_mldsa65 = 750。v32 升级在高度 24,718,000 生效。"
+    "en": "Mainnet applied the v34 upgrade at height 26,271,000 (1 Dec 2026, 13:57 UTC); its node reports Cosmos SDK v0.55.2-rc1-xion.1. The public v34.0.0 release builds on burnt-labs/cosmos-sdk v0.55.2-xion.1, whose signature check (x/auth/ante/sigverify.go) still verifies ML-DSA-65, and the chain's auth parameters still include sig_verify_cost_mldsa65 = 750. The v32 upgrade, which turned ML-DSA-65 on, applied at height 24,718,000.",
+    "zh": "主网在高度 26,271,000（2026-12-01 13:57 UTC）应用 v34 升级；节点报告的 Cosmos SDK 版本为 v0.55.2-rc1-xion.1。公开的 v34.0.0 版本基于 burnt-labs/cosmos-sdk v0.55.2-xion.1，其签名检查（x/auth/ante/sigverify.go）仍验证 ML-DSA-65，链上 auth 参数里也仍有 sig_verify_cost_mldsa65 = 750。开启 ML-DSA-65 的 v32 升级在高度 24,718,000 生效。"
    },
    "basis_cite": {
     "url": "https://github.com/burnt-labs/xion/releases/tag/v32.0.0",
@@ -21346,7 +21442,14 @@
      "zh": "XION 版本 v32.0.0"
     },
     "supports": "Release v32.0.0, which adds ML-DSA-65 (FIPS 204) signatures for native account keys."
-   }
+   },
+   "searched": [
+    "2026-12-16: xion-mainnet-1 RPC (rpc.xion-mainnet-1.burnt.com): block 27,014,818 at 2026-12-16 12:43 UTC, not catching up, so the chain is producing blocks; 25 validators, consensus key types allowed: ed25519 only",
+    "2026-12-16: mainnet REST: applied upgrade plans v32 (24,718,000), v33 (24,852,000), v34 (26,271,000); no pending plan; newest governance proposals #67 (v34 upgrade) and #68 (a contract code upload); node reports v34.0.0-sec; auth parameters unchanged, sig_verify_cost_mldsa65 = 750",
+    "burnt-labs/xion: releases v33.0.1, v33.0.2, v34.0.0 (public build of the v34 upgrade, 5 Dec 2026) and v35.0.0-rc1 to rc4 read; v33 and v34 notes carry no signature change; v34.0.0 go.mod uses burnt-labs/cosmos-sdk v0.55.2-xion.1, which still verifies ML-DSA-65",
+    "burnt-labs/xion pull requests: #734 (ML-DSA-65 keys for x/jwk audiences, merged into release/v35 on 11 Dec 2026, not on mainnet) and open #779, #780, #782, #785, #786 on release/v36; most of these were opened by the project's automated account",
+    "Not checked: whether any mainnet account already uses an ML-DSA-65 key, and which wallets can create one"
+   ]
   },
   {
    "id": "zetaphy",

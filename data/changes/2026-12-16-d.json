@@ -178,6 +178,72 @@
      "zh": "X 帖里的「量子金库」测试流程列为未核实：没有代码或文档记录它；测试网运行 v3.3.0，公开仓库里没有这一版。"
     }
    ]
+  },
+  {
+   "chain": "verona",
+   "short": {
+    "en": "stage stays 4, v34 applied on mainnet, ML-DSA-65 still accepted; four open pull requests added",
+    "zh": "阶段仍为 4，主网已应用 v34，仍接受 ML-DSA-65；补上四个未合并的 PR"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The SDK note was out of date: mainnet applied v34 at height 26,271,000 (1 Dec 2026) and reports Cosmos SDK v0.55.2-rc1-xion.1, no longer v0.55.0; the public v34.0.0 SDK still verifies ML-DSA-65 and the auth parameter sig_verify_cost_mldsa65 = 750 is unchanged.",
+     "zh": "SDK 说明已过时：主网在高度 26,271,000（2026-12-01）应用 v34，报告的 Cosmos SDK 为 v0.55.2-rc1-xion.1，不再是 v0.55.0；公开的 v34.0.0 所用 SDK 仍验证 ML-DSA-65，auth 参数 sig_verify_cost_mldsa65 = 750 不变。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 16 Dec 2026 row: open pull requests #779, #780, #782 and #786 (validator ML-DSA-65 keys, a verify query, a classical-signature switch, smart-account authenticators), all on release/v36 and in no release.",
+     "zh": "补上 2026-12-16 一行：未合并的 PR #779、#780、#782、#786（验证者 ML-DSA-65 密钥、验签查询、传统签名开关、智能账户验证器），均在 release/v36，未进入任何版本。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 16 Dec 2026.",
+     "zh": "现为 2026-12-16。"
+    }
+   ]
+  },
+  {
+   "chain": "qtcchain",
+   "short": {
+    "en": "stage stays 5, block interval updated",
+    "zh": "阶段仍为 5，出块间隔更新"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Average block interval is now 452 s (last 50 blocks on 16 Dec 2026), down from 670 s on 27 Nov 2026; the chain is at block 11,016.",
+     "zh": "平均出块间隔现为 452 秒（2026-12-16 最近 50 个区块），2026-11-27 为 670 秒；链高度 11,016。"
+    }
+   ]
+  },
+  {
+   "chain": "vechain",
+   "short": {
+    "en": "stage stays 0, live documentation site now read",
+    "zh": "阶段仍为 0，补读在线文档站"
+   },
+   "items": [
+    {
+     "field": "source",
+     "en": "Added a read of the live documentation site docs.vechain.org (196 pages), separate from the old vechain/docs repository; no post-quantum text. Latest line now dated 16 Dec 2026.",
+     "zh": "补读在线文档站 docs.vechain.org（196 页），它与旧的 vechain/docs 仓库是两回事；没有抗量子相关文字。最新一行现为 2026-12-16。"
+    }
+   ]
+  },
+  {
+   "chain": "bitway",
+   "short": {
+    "en": "stage stays 0, chain still unconfirmed",
+    "zh": "阶段仍为 0，出块情况仍未能确认"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "Rechecked on 16 Dec 2026: the one public node that answers is still at block 7,082,778 (16 Aug 2026) and the other nine registry RPCs did not answer; whether the chain is halted stays unverified.",
+     "zh": "2026-12-16 复查：唯一响应的公共节点仍停在第 7,082,778 个区块（2026-08-16），其余 9 个 registry RPC 无响应；主网是否已停仍未核实。"
+    }
+   ]
   }
  ]
 }
