@@ -78,6 +78,15 @@ class Phrases(unittest.TestCase):
         zh = '主网上的新账户都可以选用抗量子签名'
         self.assertTrue(density.repeated_phrases([zh, '另外，' + zh], 10))
 
+    # 0.7.9 (12-16): on a Chinese page a repeated phrase with no Chinese character is a name; a repeated Chinese one still counts
+    def test_latin_name_on_a_chinese_page_is_not_counted(self):
+        with tempfile.TemporaryDirectory() as d:
+            page = Path(d) / 'index.html'
+            page.write_text('<main><p>Akash Network 有了提案</p><p>上月：Akash Network 没动静</p></main>', encoding='utf-8')
+            self.assertEqual(density.check_page(page, 'zh')['phrases'], [])
+            page.write_text('<main><p>Akash Network 有了抗量子升级的正式提案</p><p>上月：Akash Network 有了抗量子升级的正式提案</p></main>', encoding='utf-8')
+            self.assertEqual(len(density.check_page(page, 'zh')['phrases']), 1)
+
     def test_baseline_fails_a_denser_page(self):
         with tempfile.TemporaryDirectory() as d:
             site = Path(d)
