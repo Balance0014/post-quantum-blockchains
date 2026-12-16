@@ -76,8 +76,8 @@
    "zh": "Solana 协议层暂无抗量子选项；有第三方基于哈希的保险库代码，但不是 Solana 的功能。"
   },
   "signal": {
-   "en": "Watch for the Project Eleven testnet being confirmed as a public Solana testnet with post-quantum accounts.",
-   "zh": "关注 Project Eleven 的测试网是否被确认为支持抗量子账户的 Solana 公共测试网。"
+   "en": "Watch for SIMD-0759 (post-quantum transaction signers) to merge.",
+   "zh": "关注 SIMD-0759（抗量子交易签名者）是否合并。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet, so no post-quantum step to take now.",
@@ -608,8 +608,8 @@
    "zh": "协议层没有：Hedera 账户用 Ed25519 或 ECDSA secp256k1 密钥，Hedera 官方也说两者都不抗量子。"
   },
   "signal": {
-   "en": "A HIP that adds a post-quantum key type to the Hedera API, which the roadmap plans after NIST finalizes FIPS 206.",
-   "zh": "为 Hedera API 加入抗量子密钥类型的 HIP；路线图计划在 NIST 定稿 FIPS 206 之后推出。"
+   "en": "HIP-1594, the ML-DSA-87 key type, now an open draft; testnet is targeted for Q1 2027.",
+   "zh": "HIP-1594（ML-DSA-87 密钥类型）仍是未合并草案；目标 2027 年第一季度上测试网。"
   },
   "action": {
    "en": "There is no post-quantum step to take now; claims that Hedera is quantum-resistant refer to SHA-384 hashing, not account keys or signatures.",
@@ -678,12 +678,12 @@
    "zh": "主网上目前无法使用抗量子签名；Mantle 账户只用 secp256k1（EVM）签名。"
   },
   "signal": {
-   "en": "Watch for a post-quantum PR or proposal in mantle-xyz/mantle-v2, or an announcement from Mantle.",
-   "zh": "关注 mantle-xyz/mantle-v2 里出现抗量子的 PR 或提案，或 Mantle 的官方公告。"
+   "en": "Watch for a post-quantum PR in mantle-v2, or a roadmap on Mantle's own site or docs.",
+   "zh": "关注 mantle-v2 里的抗量子 PR，或 Mantle 官网、文档上的路线图。"
   },
   "action": {
-   "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now; Ethereum's post-quantum work is not a Mantle plan.",
-   "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作；以太坊的相关工作不是 Mantle 的计划。"
+   "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+   "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
   }
  },
  "kcc": {
@@ -762,8 +762,8 @@
    "zh": "主网协议层目前无法使用抗量子签名；账户用 secp256k1，Stacks Labs 发布的 Lamport 签名演示合约只是概念验证，不是协议功能。"
   },
   "signal": {
-   "en": "Watch for a SIP in stacksgov/sips for post-quantum signatures or a new account type.",
-   "zh": "关注 stacksgov/sips 里出现抗量子签名或新账户类型的 SIP。"
+   "en": "Watch for SIP #287 or a later post-quantum SIP to merge in stacksgov/sips.",
+   "zh": "关注 stacksgov/sips 合并 SIP #287 或后续 SIP。"
   },
   "action": {
    "en": "There is no post-quantum step to take now; the demo vault is a proof-of-concept contract, and its repository says production use needs more review.",
@@ -982,12 +982,12 @@
  },
  "flare": {
   "today": {
-   "en": "Nothing post-quantum at the protocol level: no post-quantum signature option is live; the 2022 paper is research only.",
-   "zh": "协议层没有：没有可用的抗量子签名选项；2022 年的论文只是研究。"
+   "en": "Nothing post-quantum at the protocol level; Flare's plan targets Q2 2027.",
+   "zh": "协议层没有可用的抗量子签名；Flare 的计划目标是 2027 年第二季度。"
   },
   "signal": {
-   "en": "Watch for a Flare improvement proposal for a post-quantum signature; the 2022 paper has no code or proposal behind it.",
-   "zh": "关注 Flare 改进提案库里的抗量子签名提案；2022 年的论文背后没有代码或提案。"
+   "en": "Watch for a post-quantum proposal in Flare's proposal repository or precompile code in go-flare.",
+   "zh": "关注 Flare 提案库或 go-flare 里出现抗量子提案或代码。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",

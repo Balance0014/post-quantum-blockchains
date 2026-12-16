@@ -352,6 +352,20 @@
    "quote_verified_in_fetched_source": true
   },
   {
+   "date": "2026-12-02",
+   "body": "Office of the National Cyber Director (ONCD), National Security Agency (NSA) and Cybersecurity and Infrastructure Security Agency (CISA)",
+   "title": "Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities",
+   "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+   "quote": "Our current assessment, in consultation with these technology companies, is that recent SI advances do not present an immediate and widespread threat to that cryptography.",
+   "summary_en": "The three agencies say recent advances in what they call Super Intelligence (SI) affect some cryptography in use but are not an immediate and widespread threat, and cite Executive Order 14412 as the basis for speeding up the move to post-quantum cryptography readiness.",
+   "summary_zh": "三家机构称，其所说「超级智能」（SI）的近期进展影响了部分在用的密码技术，但目前不构成迫在眉睫的普遍威胁，并引用第 14412 号行政令，作为加快迁移到抗量子密码就绪状态的依据。",
+   "category": "risk-warning",
+   "deadline_years": [],
+   "note": "Also on whitehouse.gov (https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-recent-advances-in-cryptographic-and-cybersecurity-capabilities/, PDF text read there). It sets no deadline and names post-quantum cryptography only through Executive Order 14412; 'SI' is the statement's own abbreviation. Quote checked word for word against the CISA page on 2026-12-16.",
+   "quote_words": 25,
+   "quote_verified_in_fetched_source": true
+  },
+  {
    "date": "2025-09-22",
    "body": "Australian Signals Directorate (ACSC)",
    "title": "Planning for post-quantum cryptography",

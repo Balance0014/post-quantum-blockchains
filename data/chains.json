@@ -1234,9 +1234,10 @@
     "zh": "截至核对日，XRPLF/XRPL-Standards 中没有核心开发者提出的抗量子 XLS 提案。"
    },
    "latest_step": {
-    "date": "2026-11-05",
-    "text": "An ML-DSA (Dilithium) key type was merged into the experimental \"alphanet\" branch of rippled. It is not in the main development branch, and there is no XLS standard for it.",
-    "zh": "ML-DSA（Dilithium）密钥类型已合并进 rippled 的实验分支 alphanet，未进入主开发分支，也没有对应的 XLS 标准。"
+    "date": "2026-12-09",
+    "text": "Ripple signed the Blockchain Association's joint letter of 2026-12-09, pledging to publish post-quantum roadmaps; a pledge, not a roadmap.",
+    "zh": "Ripple 签署了 Blockchain Association 2026-12-09 的联名信，承诺公开发布抗量子路线图；这是承诺，不是路线图。",
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -1265,6 +1266,24 @@
      },
      "source_url": "https://github.com/XRPLF/rippled/commit/97d1770e895f616bde3470318c41d0c01d0f5688",
      "verified": true
+    },
+    {
+     "date": "2026-12-09",
+     "type": "research",
+     "grade": "official",
+     "name": "Ripple signed the Blockchain Association's joint letter, pledging to support open research, build on NIST's post-quantum standards as applicable, and publish post-quantum roadmaps for what it operates. A pledge, not a roadmap.",
+     "zh": "Ripple 签署了 Blockchain Association 的联名信，承诺支持开放研究、按适用情况采用 NIST 抗量子标准，并公开发布所运营产品和基础设施的抗量子路线图。这是承诺，不是路线图。",
+     "status": {
+      "en": "Pledge; not a roadmap",
+      "zh": "承诺；不是路线图"
+     },
+     "source_url": "https://theblockchainassociation.org/posts/a-joint-industry-commitment-to-post-quantum-security",
+     "extra_sources": [
+      "https://theblockchainassociation.org/api/media/file/Post-Quantum-Joint-Industry-Letter"
+     ],
+     "verified": true,
+     "checked": false,
+     "progress": false
     }
    ],
    "unverified": [
@@ -1400,9 +1419,10 @@
     "zh": "无法确认 Project Eleven 的抗量子测试网是 Solana 的公共测试网。"
    },
    "latest_step": {
-    "date": "2026-12-03",
-    "text": "Anza reported a private post-quantum prototype cluster using Falcon-512 and plans its first phase, securing assets, by 31 Mar 2027.",
-    "zh": "Anza 公布用 Falcon-512 的私有抗量子原型集群，计划 2027 年 3 月 31 日前上线第一阶段「保护资产」。"
+    "date": "2026-12-14",
+    "text": "The Solana Foundation's update of 2026-12-14 repeats the 31 Mar 2027 target and lists the open SIMD-0759; Squads' Falcon-512 signing on mainnet is third-party work.",
+    "zh": "Solana 基金会 2026-12-14 的更新重申 2027-03-31 的目标，并列出仍在讨论的 SIMD-0759；Squads 在主网上的 Falcon-512 签名属于第三方工作。",
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -1445,6 +1465,24 @@
      },
      "source_url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era",
      "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-12-14",
+     "type": "research",
+     "grade": "official",
+     "name": "Solana Foundation update: Anza's post-quantum prototype cluster runs on Agave; Squads, a third party, reports Falcon-512 signing on mainnet; SIMD-0759 (post-quantum transaction signing and fee payment, proposed by Blueshift and Anza) is open. Target: post-quantum asset security on mainnet by 31 Mar 2027.",
+     "zh": "Solana 基金会更新：Anza 的抗量子原型集群在 Agave 上运行；第三方 Squads 称主网上已有 Falcon-512 签名；SIMD-0759（抗量子交易签名与手续费支付，由 Blueshift 和 Anza 提出）仍在讨论。目标：2027-03-31 前主网资产抗量子。",
+     "status": {
+      "en": "Plan and third-party work; no protocol change",
+      "zh": "计划和第三方工作；协议无改动"
+     },
+     "source_url": "https://solana.com/news/post-quantum-update-december-14",
+     "extra_sources": [
+      "https://github.com/solana-foundation/solana-improvement-documents/pull/759"
+     ],
+     "verified": true,
+     "checked": false,
      "progress": false
     }
    ],
@@ -1531,7 +1569,9 @@
     "https://github.com/solana-foundation/solana-improvement-documents/pull/461",
     "https://github.com/firedancer-io/firedancer/pull/9446",
     "https://www.anza.xyz/blog/quantumglow-will-solana%E2%80%99s-performance-survive-quantum-computing",
-    "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+    "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era",
+    "https://solana.com/news/post-quantum-update-december-14",
+    "https://github.com/solana-foundation/solana-improvement-documents/pull/759"
    ],
    "network": {
     "probe": {
@@ -1553,7 +1593,7 @@
      "label": "solana-sdk PR #537"
     }
    ],
-   "last_reviewed": "2026-12-09",
+   "last_reviewed": "2026-12-16",
    "closed_unmerged": [
     {
      "name": "SIMD-0461",
@@ -2137,6 +2177,24 @@
      },
      "source_url": "https://github.com/zcash/zips/blob/12f2f0ef2d995b878c692744e2cf7e82883a789d/zips/zip-0274.md",
      "verified": true
+    },
+    {
+     "date": "2026-12-09",
+     "type": "research",
+     "grade": "official",
+     "name": "Zcash Foundation and Zcash Open Development Lab signed the Blockchain Association's joint letter, pledging to support open research, build on NIST's post-quantum standards as applicable, and publish post-quantum roadmaps for what it operates. A pledge, not a roadmap.",
+     "zh": "Zcash Foundation and Zcash Open Development Lab 签署了 Blockchain Association 的联名信，承诺支持开放研究、按适用情况采用 NIST 抗量子标准，并公开发布所运营产品和基础设施的抗量子路线图。这是承诺，不是路线图。",
+     "status": {
+      "en": "Pledge; not a roadmap",
+      "zh": "承诺；不是路线图"
+     },
+     "source_url": "https://theblockchainassociation.org/posts/a-joint-industry-commitment-to-post-quantum-security",
+     "extra_sources": [
+      "https://theblockchainassociation.org/api/media/file/Post-Quantum-Joint-Industry-Letter"
+     ],
+     "verified": true,
+     "checked": false,
+     "progress": false
     },
     {
      "date": "2026-12-15",
@@ -2831,9 +2889,10 @@
     "zh": "这些 Falcon 账户类是预发布版或实验性的，没有公开的审计报告，手续费远高于 ECDSA 账户，现有账户要逐个迁移过去。以太坊结算和跨链桥的依赖仍在。这些账户类都不是协议或 Starknet 基金会发布的。starknet.io 一个页面宣布了一条独立的底层链，签名从上线起就基于哈希；它的代码仓写明代码未经审计，只在开发网络上运行。这不改变本阶段。"
    },
    "latest_step": {
-    "date": "2026-11-23",
-    "text": "Two OpenZeppelin Falcon-512 account classes (pre-release, not audited) were declared on mainnet.",
-    "zh": "两个 OpenZeppelin Falcon-512 账户类（预发布版，未经审计）在主网声明。"
+    "date": "2026-12-09",
+    "text": "StarkWare Industries signed the Blockchain Association's joint letter of 2026-12-09, pledging to publish post-quantum roadmaps; a pledge, not a roadmap.",
+    "zh": "StarkWare Industries 签署了 Blockchain Association 2026-12-09 的联名信，承诺公开发布抗量子路线图；这是承诺，不是路线图。",
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -2888,6 +2947,24 @@
      },
      "source_url": "https://voyager.online/class/0x014660ce3739fbde6e33d994cebd6a9fb20e800516b2e1b6c253d4d09baa9ae0",
      "verified": true
+    },
+    {
+     "date": "2026-12-09",
+     "type": "research",
+     "grade": "official",
+     "name": "StarkWare Industries signed the Blockchain Association's joint letter, pledging to support open research, build on NIST's post-quantum standards as applicable, and publish post-quantum roadmaps for what it operates. A pledge, not a roadmap.",
+     "zh": "StarkWare Industries 签署了 Blockchain Association 的联名信，承诺支持开放研究、按适用情况采用 NIST 抗量子标准，并公开发布所运营产品和基础设施的抗量子路线图。这是承诺，不是路线图。",
+     "status": {
+      "en": "Pledge; not a roadmap",
+      "zh": "承诺；不是路线图"
+     },
+     "source_url": "https://theblockchainassociation.org/posts/a-joint-industry-commitment-to-post-quantum-security",
+     "extra_sources": [
+      "https://theblockchainassociation.org/api/media/file/Post-Quantum-Joint-Industry-Letter"
+     ],
+     "verified": true,
+     "checked": false,
+     "progress": false
     }
    ],
    "unverified": [],
@@ -3100,9 +3177,10 @@
     "zh": "状态证明和账户签名是两回事。共识参与密钥仍使用传统算法；还需要钱包和应用支持。"
    },
    "latest_step": {
-    "date": "2026-11-19",
-    "text": "go-algorand v5.1.1 adds Falcon-512 next to Falcon-1024, a post-quantum account scheme for LogicSigs and infrastructure for hybrid accounts; no protocol upgrade.",
-    "zh": "go-algorand v5.1.1 在 Falcon-1024 之外加入 Falcon-512、用于 LogicSig 的抗量子账户方案以及混合账户的基础设施；没有协议升级。"
+    "date": "2026-12-14",
+    "text": "go-algorand v5.1.2 adds groundwork for ML-DSA native accounts, not yet enabled; no protocol upgrade.",
+    "zh": "go-algorand v5.1.2 加入 ML-DSA 原生账户的基础代码，尚未启用；没有协议升级。",
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -3142,6 +3220,36 @@
      "zh": "go-algorand v5.1.1 在 Falcon-1024 之外加入 Falcon-512、用于 LogicSig 的抗量子账户方案以及混合账户的基础设施；没有协议升级。",
      "source_url": "https://github.com/algorand/go-algorand/releases/tag/v5.1.1-stable",
      "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-12-10",
+     "type": "research",
+     "grade": "official",
+     "name": "Algorand newsletter \"PQ Matters\" (December): roadmap with native ML-DSA accounts in early Q1 2027, hybrid multisig later in Q1 2027, validators required to use post-quantum accounts and post-quantum signatures in consensus voting in Q2 2027.",
+     "zh": "Algorand 月度通讯「PQ Matters」（12 月）：路线图为 2027 年第一季度初推出原生 ML-DSA 账户，第一季度晚些时候推出混合多签，第二季度要求验证者使用抗量子账户并让共识投票使用抗量子签名。",
+     "status": {
+      "en": "Plan; targets may change",
+      "zh": "计划；目标可能调整"
+     },
+     "source_url": "https://algorand.co/blog/pq-matters-december-2026",
+     "verified": true,
+     "checked": false,
+     "progress": false
+    },
+    {
+     "date": "2026-12-14",
+     "type": "code",
+     "grade": "primary",
+     "name": "go-algorand v5.1.2 adds groundwork for ML-DSA native accounts, not yet enabled; no protocol upgrade.",
+     "zh": "go-algorand v5.1.2 加入 ML-DSA 原生账户的基础代码，尚未启用；没有协议升级。",
+     "status": {
+      "en": "Released; ML-DSA not enabled",
+      "zh": "已发布；ML-DSA 未启用"
+     },
+     "source_url": "https://github.com/algorand/go-algorand/releases/tag/v5.1.2-stable",
+     "verified": true,
+     "checked": false,
      "progress": false
     }
    ],
@@ -3296,6 +3404,10 @@
     {
      "label": "go-algorand v5.1.1-stable release",
      "url": "https://github.com/algorand/go-algorand/releases/tag/v5.1.1-stable"
+    },
+    {
+     "label": "go-algorand v5.1.2-stable release",
+     "url": "https://github.com/algorand/go-algorand/releases/tag/v5.1.2-stable"
     }
    ],
    "network": {
@@ -3310,7 +3422,7 @@
    "code": {
     "repo": "algorand/go-algorand"
    },
-   "last_reviewed": "2026-12-09",
+   "last_reviewed": "2026-12-16",
    "migration": {
     "value": "available",
     "en": "Since mainnet moved to consensus version 42 (block 64,318,659), the protocol authorizes transactions signed with Falcon-1024, so a holder can move ALGO to a Falcon-1024 account.",
@@ -4944,7 +5056,7 @@
    "code": {
     "repo": "quantumcoinproject/quantum-coin-go"
    },
-   "last_reviewed": "2026-11-27",
+   "last_reviewed": "2026-12-16",
    "extra_sources": [
     {
      "label": "Switch block 3,426,263 (defaults/config.go)",
@@ -7604,6 +7716,24 @@
      "progress": false
     },
     {
+     "date": "2026-12-09",
+     "type": "research",
+     "grade": "official",
+     "name": "NEAR Foundation signed the Blockchain Association's joint letter, pledging to support open research, build on NIST's post-quantum standards as applicable, and publish post-quantum roadmaps for what it operates. A pledge, not a roadmap.",
+     "zh": "NEAR Foundation 签署了 Blockchain Association 的联名信，承诺支持开放研究、按适用情况采用 NIST 抗量子标准，并公开发布所运营产品和基础设施的抗量子路线图。这是承诺，不是路线图。",
+     "status": {
+      "en": "Pledge; not a roadmap",
+      "zh": "承诺；不是路线图"
+     },
+     "source_url": "https://theblockchainassociation.org/posts/a-joint-industry-commitment-to-post-quantum-security",
+     "extra_sources": [
+      "https://theblockchainassociation.org/api/media/file/Post-Quantum-Joint-Industry-Letter"
+     ],
+     "verified": true,
+     "checked": false,
+     "progress": false
+    },
+    {
      "date": "2026-12-15",
      "type": "code",
      "grade": "primary",
@@ -7784,9 +7914,10 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-07",
-    "text": "Ava Labs published a blog post presenting a working proof of concept for post-quantum signature verification and saying it will lay out a roadmap.",
-    "zh": "Ava Labs 发表博客，展示抗量子签名验证的可运行概念验证，并称将给出路线图。"
+    "date": "2026-12-09",
+    "text": "Ava Labs signed the Blockchain Association's joint letter of 2026-12-09, pledging to publish post-quantum roadmaps; a pledge, not a roadmap.",
+    "zh": "Ava Labs 签署了 Blockchain Association 2026-12-09 的联名信，承诺公开发布抗量子路线图；这是承诺，不是路线图。",
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -7829,6 +7960,24 @@
      },
      "source_url": "https://www.avalanche.com/about/blog/avalanche-publishes-working-proof-of-concept-post-quantum-signature-verification",
      "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-12-09",
+     "type": "research",
+     "grade": "official",
+     "name": "Ava Labs signed the Blockchain Association's joint letter, pledging to support open research, build on NIST's post-quantum standards as applicable, and publish post-quantum roadmaps for what it operates. A pledge, not a roadmap.",
+     "zh": "Ava Labs 签署了 Blockchain Association 的联名信，承诺支持开放研究、按适用情况采用 NIST 抗量子标准，并公开发布所运营产品和基础设施的抗量子路线图。这是承诺，不是路线图。",
+     "status": {
+      "en": "Pledge; not a roadmap",
+      "zh": "承诺；不是路线图"
+     },
+     "source_url": "https://theblockchainassociation.org/posts/a-joint-industry-commitment-to-post-quantum-security",
+     "extra_sources": [
+      "https://theblockchainassociation.org/api/media/file/Post-Quantum-Joint-Industry-Letter"
+     ],
+     "verified": true,
+     "checked": false,
      "progress": false
     }
    ],
@@ -8566,8 +8715,8 @@
      "zh": "开发者和钱包可以编写校验 ML-DSA 签名的 Soroban 自定义账户，在主网上把 XLM 存进去。普通用户暂时没有内置选项。"
     },
     "next": {
-     "en": "The CAP that adds post-quantum signer types to classic accounts (addresses starting with G) (stage 2 of SDF's Quantum Preparedness Plan, planned for 2027), and the signature-format discussion #2057 that prepares for it.",
-     "zh": "为经典账户（以 G 开头的地址）加入抗量子签名者类型的 CAP（SDF 量子准备计划第二阶段，计划 2027 年），以及为此铺路的签名格式讨论 #2057。"
+     "en": "The CAP that adds post-quantum signer types to classic accounts (addresses starting with G) (stage 2 of SDF's Quantum Preparedness Plan, planned for Q1 2027), and the signature-format discussion #2057 that prepares for it.",
+     "zh": "为经典账户（以 G 开头的地址）加入抗量子签名者类型的 CAP（SDF 量子准备计划第二阶段，计划 2027 年第一季度），以及为此铺路的签名格式讨论 #2057。"
     }
    },
    "stage_basis": {
@@ -8575,9 +8724,10 @@
     "zh": "协议版本 30 实施 CAP-0087 后，主网合约可以验证 ML-DSA 签名；但账户仍用 Ed25519 签名。"
    },
    "latest_step": {
-    "date": "2026-11-23",
-    "text": "Protocol 30 activated on mainnet at ledger 65,633,432, putting CAP-0087's ML-DSA verification host functions live for Soroban contracts.",
-    "zh": "协议版本 30 在主网第 65,633,432 号账本激活，CAP-0087 的 ML-DSA 验证宿主函数对 Soroban 合约正式可用。"
+    "date": "2026-12-09",
+    "text": "SDF signed the Blockchain Association's joint letter of 2026-12-09, pledging to publish roadmaps (a pledge). Its own update of 2026-12-04 moves post-quantum signers for classic accounts up to Q1 2027.",
+    "zh": "SDF 签署了 Blockchain Association 2026-12-09 的联名信，承诺公开发布路线图（承诺，不是路线图）。它自己 2026-12-04 的更新把经典账户的抗量子签名者提前到 2027 年第一季度。",
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -8646,6 +8796,39 @@
      },
      "source_url": "https://stellar.expert/explorer/public/ledger/65633432",
      "verified": true
+    },
+    {
+     "date": "2026-12-04",
+     "type": "research",
+     "grade": "official",
+     "name": "SDF blog \"Stellar's quantum preparedness update\": Stage 1 (ML-DSA verification in Soroban) is live; stage 2, post-quantum signers for every classic account, moves up to Q1 2027; readiness targeted for Q2 2027. Plans may change.",
+     "zh": "SDF 博客「Stellar 的量子准备进展」：阶段 1（Soroban 中的 ML-DSA 验证）已上线；阶段 2（为每个经典账户加入抗量子签名者）提前到 2027 年第一季度；准备工作目标 2027 年第二季度。计划可能调整。",
+     "status": {
+      "en": "Plan; no CAP for classic accounts yet",
+      "zh": "计划；经典账户的 CAP 尚未提出"
+     },
+     "source_url": "https://stellar.org/blog/foundation-news/stellars-quantum-preparedness-update",
+     "verified": true,
+     "checked": false,
+     "progress": false
+    },
+    {
+     "date": "2026-12-09",
+     "type": "research",
+     "grade": "official",
+     "name": "Stellar Development Foundation signed the Blockchain Association's joint letter, pledging to support open research, build on NIST's post-quantum standards as applicable, and publish post-quantum roadmaps for what it operates. A pledge, not a roadmap.",
+     "zh": "Stellar Development Foundation 签署了 Blockchain Association 的联名信，承诺支持开放研究、按适用情况采用 NIST 抗量子标准，并公开发布所运营产品和基础设施的抗量子路线图。这是承诺，不是路线图。",
+     "status": {
+      "en": "Pledge; not a roadmap",
+      "zh": "承诺；不是路线图"
+     },
+     "source_url": "https://theblockchainassociation.org/posts/a-joint-industry-commitment-to-post-quantum-security",
+     "extra_sources": [
+      "https://theblockchainassociation.org/api/media/file/Post-Quantum-Joint-Industry-Letter"
+     ],
+     "verified": true,
+     "checked": false,
+     "progress": false
     }
    ],
    "unverified": [],
@@ -8697,7 +8880,8 @@
     "https://github.com/stellar/stellar-protocol/blob/1ae39233055a0fb94bb737650a39ede8d77d924c/core/cap-0087.md",
     "https://github.com/stellar/stellar-core/releases/tag/v30.0.0",
     "https://github.com/orgs/stellar/discussions/2057",
-    "https://stellar.expert/explorer/public/ledger/65633432"
+    "https://stellar.expert/explorer/public/ledger/65633432",
+    "https://stellar.org/blog/foundation-news/stellars-quantum-preparedness-update"
    ],
    "network": {
     "probe": {
@@ -8715,7 +8899,7 @@
      "stellar/stellar-protocol"
     ]
    },
-   "last_reviewed": "2026-12-09",
+   "last_reviewed": "2026-12-16",
    "migration": {
     "value": "planned",
     "en": "Stellar's Quantum Preparedness Plan would let classic accounts add a post-quantum signer through set_options in 2027, after which the old signer can be removed.",
@@ -9090,10 +9274,29 @@
      },
      "source_url": "https://github.com/MystenLabs/sui/blob/835949e722e1b478caad84e38974cbd5c70d0cb5/crates/sui-protocol-config/src/lib.rs#L5216-L5218",
      "extra_sources": [
-      "https://github.com/MystenLabs/sui/blob/835949e722e1b478caad84e38974cbd5c70d0cb5/crates/sui-protocol-config/src/lib.rs#L872-L880"
+      "https://github.com/MystenLabs/sui/blob/835949e722e1b478caad84e38974cbd5c70d0cb5/crates/sui-protocol-config/src/lib.rs#L872-L880",
+      "https://github.com/MystenLabs/sui/releases/tag/mainnet-v1.85.3"
      ],
      "verified": true,
      "checked": false
+    },
+    {
+     "date": "2026-12-09",
+     "type": "research",
+     "grade": "official",
+     "name": "Mysten Labs signed the Blockchain Association's joint letter, pledging to support open research, build on NIST's post-quantum standards as applicable, and publish post-quantum roadmaps for what it operates. A pledge, not a roadmap.",
+     "zh": "Mysten Labs 签署了 Blockchain Association 的联名信，承诺支持开放研究、按适用情况采用 NIST 抗量子标准，并公开发布所运营产品和基础设施的抗量子路线图。这是承诺，不是路线图。",
+     "status": {
+      "en": "Pledge; not a roadmap",
+      "zh": "承诺；不是路线图"
+     },
+     "source_url": "https://theblockchainassociation.org/posts/a-joint-industry-commitment-to-post-quantum-security",
+     "extra_sources": [
+      "https://theblockchainassociation.org/api/media/file/Post-Quantum-Joint-Industry-Letter"
+     ],
+     "verified": true,
+     "checked": false,
+     "progress": false
     }
    ],
    "unverified": [],
@@ -9198,7 +9401,7 @@
      "sui-foundation/sips"
     ]
    },
-   "last_reviewed": "2026-12-09",
+   "last_reviewed": "2026-12-16",
    "migration": {
     "value": "available",
     "en": "A Sui holder can create an ML-DSA-65 address with the official SDK or command line and move funds to it; wallet support has not been verified.",
@@ -9295,8 +9498,8 @@
    "stage": 1,
    "stage_label": "Research",
    "algo": {
-    "en": "None yet (roadmap: FN-DSA, with ML-DSA as fallback)",
-    "zh": "暂无（路线图：FN-DSA，备选 ML-DSA）"
+    "en": "None yet (roadmap: ML-DSA-87)",
+    "zh": "暂无（路线图：ML-DSA-87）"
    },
    "algo_chips": [
     "none"
@@ -9327,18 +9530,19 @@
      "zh": "目前协议层面没有可用的办法。"
     },
     "next": {
-     "en": "A HIP that adds a post-quantum key type to the Hedera API (Hedera targets 2027, after NIST finalizes FIPS 206).",
-     "zh": "为 Hedera API 加入抗量子密钥类型的 HIP（Hedera 目标 2027 年，待 NIST 定稿 FIPS 206 之后）。"
+     "en": "HIP-1594 (ML-DSA-87 keys) merged into the HIP repository; the roadmap targets testnet account keys by the end of Q1 2027.",
+     "zh": "HIP-1594（ML-DSA-87 密钥）合并进 HIP 仓库；路线图目标是 2027 年第一季度末测试网推出账户密钥。"
     }
    },
    "stage_basis": {
-    "en": "Hedera's official roadmap plans a post-quantum user key type for 2027, and no signature HIP is merged.",
-    "zh": "Hedera 官方路线图计划在 2027 年推出抗量子用户密钥类型，目前没有签名相关的 HIP 合并。"
+    "en": "Hedera's official roadmap of 2026-12-10 plans post-quantum account keys (ML-DSA-87) on testnet in Q1 2027, and three draft HIP pull requests are open; none is merged.",
+    "zh": "Hedera 官方路线图（2026-12-10）计划 2027 年第一季度在测试网推出抗量子账户密钥（ML-DSA-87）；三份 HIP 草案的 PR 已提出，均未合并。"
    },
    "latest_step": {
-    "date": "2026-04-10",
-    "text": "Hedera's blog set out its plan: hybrid Ed25519 and FN-DSA event signing, then a post-quantum user key type targeted for 2027.",
-    "zh": "Hedera 官方博客公布计划：先用 Ed25519 加 FN-DSA 的混合事件签名，再推出抗量子用户密钥类型，目标 2027 年。"
+    "date": "2026-12-12",
+    "text": "Hashgraph staff opened three draft HIPs for post-quantum account keys, block proofs and event signatures; none is merged.",
+    "zh": "Hashgraph 员工提出三份抗量子 HIP 草案，涉及账户密钥、区块证明和事件签名；均未合并。",
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -9353,6 +9557,58 @@
      },
      "source_url": "https://hedera.com/blog/post-quantum-cryptography-and-blockchain",
      "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-12-09",
+     "type": "research",
+     "grade": "official",
+     "name": "Hedera signed the Blockchain Association's joint letter, pledging to support open research, build on NIST's post-quantum standards as applicable, and publish post-quantum roadmaps for what it operates. A pledge, not a roadmap.",
+     "zh": "Hedera 签署了 Blockchain Association 的联名信，承诺支持开放研究、按适用情况采用 NIST 抗量子标准，并公开发布所运营产品和基础设施的抗量子路线图。这是承诺，不是路线图。",
+     "status": {
+      "en": "Pledge; not a roadmap",
+      "zh": "承诺；不是路线图"
+     },
+     "source_url": "https://theblockchainassociation.org/posts/a-joint-industry-commitment-to-post-quantum-security",
+     "extra_sources": [
+      "https://theblockchainassociation.org/api/media/file/Post-Quantum-Joint-Industry-Letter"
+     ],
+     "verified": true,
+     "checked": false,
+     "progress": false
+    },
+    {
+     "date": "2026-12-10",
+     "type": "research",
+     "grade": "official",
+     "name": "Hedera blog (Leemon Baird, Chief Scientist): roadmap for post-quantum cryptography. In Q1 2027, post-quantum account keys (ML-DSA-87) on testnet, mainnet to follow; consensus nodes move to post-quantum event and block signatures in 2027.",
+     "zh": "Hedera 博客（首席科学家 Leemon Baird）：抗量子路线图。2027 年第一季度在测试网推出抗量子账户密钥（ML-DSA-87），主网随后跟进；共识节点 2027 年改用抗量子的事件和区块签名。",
+     "status": {
+      "en": "Plan (testnet target Q1 2027)",
+      "zh": "计划（目标 2027 年第一季度上测试网）"
+     },
+     "source_url": "https://hedera.com/blog/roadmap-to-post-quantum-cryptography-on-hedera/",
+     "verified": true,
+     "checked": false,
+     "progress": false
+    },
+    {
+     "date": "2026-12-12",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "Three draft HIPs opened as pull requests by Hashgraph staff: HIP-1594 (ML-DSA-87 keys for accounts, tokens and topics), HIP-1595 (post-quantum block proofs) and HIP-1596 (post-quantum event signatures for consensus nodes).",
+     "zh": "Hashgraph 员工以 PR 提出三份 HIP 草案：HIP-1594（账户、代币和主题的 ML-DSA-87 密钥）、HIP-1595（抗量子区块证明）、HIP-1596（共识节点的抗量子事件签名）。",
+     "status": {
+      "en": "Open pull requests; none merged",
+      "zh": "PR 未合并"
+     },
+     "source_url": "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1594",
+     "extra_sources": [
+      "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1595",
+      "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1596"
+     ],
+     "verified": true,
+     "checked": false,
      "progress": false
     }
    ],
@@ -9395,14 +9651,17 @@
     "hiero-ledger/hiero-improvement-proposals (formerly hashgraph/hedera-improvement-proposal, 190 text files) grepped for quantum, post-quantum, PQ, ML-DSA, Dilithium, Falcon, FN-DSA, SLH-DSA, SPHINCS, XMSS, Winternitz, lattice, ML-KEM — HIP-1424 (hash choice), HIP-1334 and HIP-1535 (passing mentions); no signature HIP",
     "hiero-improvement-proposals issues/PRs: 'quantum' — PRs #1103 and #1437 (community, closed as stagnant)",
     "hiero-ledger/hiero-consensus-node (formerly hashgraph/hedera-services) issues/PRs: 'quantum' — issue #24840 and PR #25325 (PQ TLS, open); no PQ signature work",
-    "hedera.com blog: 'Post-Quantum Cryptography and Blockchain' (2026-04-10, modified 2026-04-30)"
+    "hedera.com blog: 'Post-Quantum Cryptography and Blockchain' (2026-04-10, modified 2026-04-30)",
+    "2026-12-16: hiero-improvement-proposals open pull requests #1594, #1595 and #1596 (opened 2026-12-12, none merged); hiero-consensus-node code search for ML-DSA: 0 hits; hashgraph/hedera-docs: 0 hits; hedera.com blog: roadmap post of 2026-12-10, whose 2026-04-10 predecessor now notes that FN-DSA is not final and the timeline targets ML-DSA in Q1 2027"
    ],
    "sources": [
     "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1103",
     "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1437",
     "https://github.com/hiero-ledger/hiero-consensus-node/issues/24840",
     "https://hedera.com/blog/post-quantum-cryptography-and-blockchain",
-    "https://github.com/hiero-ledger/hiero-consensus-node/pull/25325"
+    "https://github.com/hiero-ledger/hiero-consensus-node/pull/25325",
+    "https://hedera.com/blog/roadmap-to-post-quantum-cryptography-on-hedera/",
+    "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1594"
    ],
    "network": {
     "probe": {
@@ -9430,7 +9689,7 @@
      "hiero-ledger/hiero-improvement-proposals"
     ]
    },
-   "last_reviewed": "2026-11-27",
+   "last_reviewed": "2026-12-16",
    "closed_unmerged": [
     {
      "name": "HIP PR #1103",
@@ -10269,8 +10528,8 @@
     "zh": "Mantle 账户只用 secp256k1（EVM）签名。"
    },
    "note": {
-    "en": "Mantle follows Ethereum and OP Stack changes; post-quantum work on Ethereum is not a Mantle plan and does not change this stage.",
-    "zh": "Mantle 跟随以太坊和 OP Stack 的改动；以太坊上的抗量子工作不是 Mantle 的计划，不改变本阶段。"
+    "en": "Ethereum's post-quantum work alone does not change Mantle's stage.",
+    "zh": "仅凭以太坊的抗量子工作，不改变 Mantle 的阶段。"
    },
    "four": {
     "today": {
@@ -10278,26 +10537,26 @@
      "zh": "Mantle 账户只用 secp256k1（EVM）签名。"
     },
     "watch": {
-     "en": "Mantle follows Ethereum and OP Stack changes; post-quantum work on Ethereum is not a Mantle plan and does not change this stage.",
-     "zh": "Mantle 跟随以太坊和 OP Stack 的改动；以太坊上的抗量子工作不是 Mantle 的计划，不改变本阶段。"
+     "en": "Ethereum's post-quantum work alone does not change Mantle's stage.",
+     "zh": "仅凭以太坊的抗量子工作，不改变 Mantle 的阶段。"
     },
     "can": {
      "en": "Nothing post-quantum at the protocol level on the L2.",
      "zh": "在这条二层网络上，协议层面没有任何抗量子功能可用。"
     },
     "next": {
-     "en": "A post-quantum PR or proposal in mantle-xyz/mantle-v2, or a Mantle announcement.",
-     "zh": "mantle-xyz/mantle-v2 出现抗量子 PR 或提案，或 Mantle 官方发布相关公告。"
+     "en": "A post-quantum PR or proposal in mantle-xyz/mantle-v2, or a roadmap on Mantle's own site, docs or forum.",
+     "zh": "mantle-xyz/mantle-v2 出现抗量子 PR 或提案，或 Mantle 自己的官网、文档、论坛上出现路线图。"
     }
    },
    "stage_basis": {
-    "en": "No post-quantum research, roadmap or proposal appears in Mantle's node repositories.",
-    "zh": "Mantle 的节点代码库中，没有抗量子研究、路线图或提案。"
+    "en": "No post-quantum work on Mantle's site, docs or code; an X roadmap is reported, unread.",
+    "zh": "Mantle 的官网、文档和代码里没有抗量子工作；媒体称其 X 号发过路线图，原帖未读。"
    },
    "latest_step": {
-    "date": "2026-11-27",
-    "text": "As of 2026-11-27, no public post-quantum work found.",
-    "zh": "截至 2026-11-27 未找到公开的抗量子工作。",
+    "date": "2026-12-16",
+    "text": "As of 2026-12-16, no post-quantum page on Mantle's own site, docs or repositories. Media report that its X account posted a roadmap on 3 to 4 Dec and a progress update on 15 Dec; we have not read those posts.",
+    "zh": "截至 2026-12-16，Mantle 自己的官网、文档和代码库里没有抗量子页面。媒体报道其 X 账号 12 月 3 至 4 日发过路线图、12 月 15 日发过进展更新；我们尚未读到这些帖子。",
     "is_check_date": true
    },
    "milestones": [],
@@ -10307,7 +10566,8 @@
     "mantle-xyz/op-geth 'quantum' (0)",
     "mantlenetworkio/mantle-v2 redirects to mantle-xyz/mantle-v2",
     "Web search: Mantle post-quantum announcement — no official statement found; Mantle docs/blog not read page by page",
-    "Mantle has no separate improvement-proposal repo found"
+    "Mantle has no separate improvement-proposal repo found",
+    "2026-12-16: mantle-v2 at 95c43e6 and networks at 94a2acb (no post-quantum hit; \"quantum\" only in unrelated Cannon scheduler code), docs.mantle.xyz llms.txt, mantle.xyz site feed to 2 Nov; news reports of an X roadmap are leads, not sources"
    ],
    "sources": [
     "https://github.com/mantle-xyz/mantle-v2/issues?q=quantum",
@@ -10329,7 +10589,7 @@
      "mantle-xyz/op-geth"
     ]
    },
-   "last_reviewed": "2026-11-27",
+   "last_reviewed": "2026-12-16",
    "checks": [
     {
      "date": "2026-11-27",
@@ -10356,10 +10616,23 @@
      },
      "source_url": "https://github.com/mantle-xyz/op-geth",
      "nothing_found": true
+    },
+    {
+     "date": "2026-12-16",
+     "type": "research",
+     "grade": "primary",
+     "name": "mantle-xyz/mantle-v2, networks and op-geth, Mantle docs index and site feed: no post-quantum page, proposal or code",
+     "zh": "mantle-xyz/mantle-v2、networks、op-geth，以及 Mantle 文档索引和官网动态：没有抗量子页面、提案或代码",
+     "status": {
+      "en": "No public work",
+      "zh": "暂无公开进展"
+     },
+     "source_url": "https://github.com/mantle-xyz/mantle-v2/tree/95c43e684c727366988a209ff614aa7225764842",
+     "nothing_found": true
     }
    ],
    "nothing_public": {
-    "checked": "2026-11-27"
+    "checked": "2026-12-16"
    }
   },
   {
@@ -10833,16 +11106,35 @@
     }
    },
    "stage_basis": {
-    "en": "Injective's X account said on 2026-12-04 that it is engineering a post-quantum transition; no roadmap document, proposal or code was found.",
-    "zh": "Injective 的 X 账号 2026-12-04 称正在研发抗量子过渡；未发现路线图文档、提案或代码。"
+    "en": "Injective's X account said on 2026-12-04 it is engineering a post-quantum transition, and Injective Labs signed a pledge to publish a roadmap; no roadmap, proposal or code was found.",
+    "zh": "Injective 的 X 账号 2026-12-04 称正在研发抗量子过渡，Injective Labs 签署了公开路线图的承诺；未发现路线图文档、提案或代码。"
    },
    "latest_step": {
-    "date": "2026-12-16",
-    "text": "As of 2026-12-16, Injective's X account has said it is engineering a post-quantum transition; no roadmap document, proposal or code was found.",
-    "zh": "截至 2026-12-16，Injective 的 X 账号称正在研发抗量子过渡；未发现路线图文档、提案或代码。",
-    "is_check_date": true
+    "date": "2026-12-09",
+    "text": "Injective Labs signed the Blockchain Association's joint letter of 2026-12-09, pledging to publish post-quantum roadmaps. As of 2026-12-16 no roadmap document, proposal or code was found.",
+    "zh": "Injective Labs 签署了 Blockchain Association 2026-12-09 的联名信，承诺公开发布抗量子路线图。截至 2026-12-16，未发现路线图文档、提案或代码。",
+    "is_check_date": false
    },
-   "milestones": [],
+   "milestones": [
+    {
+     "date": "2026-12-09",
+     "type": "research",
+     "grade": "official",
+     "name": "Injective Labs signed the Blockchain Association's joint letter, pledging to support open research, build on NIST's post-quantum standards as applicable, and publish post-quantum roadmaps for what it operates. A pledge, not a roadmap.",
+     "zh": "Injective Labs 签署了 Blockchain Association 的联名信，承诺支持开放研究、按适用情况采用 NIST 抗量子标准，并公开发布所运营产品和基础设施的抗量子路线图。这是承诺，不是路线图。",
+     "status": {
+      "en": "Pledge; not a roadmap",
+      "zh": "承诺；不是路线图"
+     },
+     "source_url": "https://theblockchainassociation.org/posts/a-joint-industry-commitment-to-post-quantum-security",
+     "extra_sources": [
+      "https://theblockchainassociation.org/api/media/file/Post-Quantum-Joint-Industry-Letter"
+     ],
+     "verified": true,
+     "checked": false,
+     "progress": false
+    }
+   ],
    "unverified": [
     {
      "claim": {
@@ -10951,11 +11243,7 @@
      },
      "source_url": "https://github.com/InjectiveLabs/injective-chain-releases"
     }
-   ],
-   "nothing_public": {
-    "checked": "2026-12-16",
-    "url": "https://github.com/InjectiveLabs/injective-chain-releases"
-   }
+   ]
   },
   {
    "id": "pi-network",
@@ -11128,18 +11416,19 @@
      "zh": "协议层面没有任何抗量子功能；另有一个演示金库合约。"
     },
     "next": {
-     "en": "A SIP in stacksgov/sips for post-quantum signatures or a new account type.",
-     "zh": "stacksgov/sips 出现抗量子签名或新账户类型的 SIP。"
+     "en": "SIP #287 or a later post-quantum SIP merged in stacksgov/sips (stage 2); the roadmap targets April 2027 for block authorization.",
+     "zh": "stacksgov/sips 合并 SIP #287 或之后的抗量子 SIP（阶段 2）；路线图把区块授权的目标定在 2027 年 4 月。"
     }
    },
    "stage_basis": {
-    "en": "Stacks Labs published a demo contract that verified a Lamport signature on mainnet, but that is prototype code, not a protocol change, and no SIP is merged.",
-    "zh": "Stacks Labs 发布了一个演示合约，在主网上验证过一次 Lamport 签名；这属于原型代码而非协议改动，也没有 SIP 合并。"
+    "en": "Stacks Labs' roadmap of 2026-12-04 and an open draft SIP (#287) plan protocol-level signatures; only a demo contract has run on mainnet, and no SIP is merged.",
+    "zh": "Stacks Labs 2026-12-04 的路线图和一份未合并的 SIP 草案（#287）规划协议层签名；主网上只运行过一个演示合约，也没有 SIP 合并。"
    },
    "latest_step": {
-    "date": "2026-10-15",
-    "text": "Stacks Labs' Lamport-signature vault released 1,000 sats of sBTC on mainnet.",
-    "zh": "Stacks Labs 的 Lamport 签名金库在主网转出 1,000 聪 sBTC。"
+    "date": "2026-12-12",
+    "text": "Stacks Labs opened draft SIP pull request #287 for post-quantum keys on new accounts; it is not merged, and only the demo contract has run on mainnet.",
+    "zh": "Stacks Labs 提出 SIP 草案 PR #287，让新账户使用抗量子密钥；尚未合并，主网上只运行过那个演示合约。",
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -11154,6 +11443,57 @@
      },
      "source_url": "https://github.com/stx-labs/stacks-quantum",
      "verified": true,
+     "progress": false,
+     "extra_sources": [
+      "https://www.stacks.co/blog/the-first-post-quantum-sbtc-transfer-on-stacks-mainnet"
+     ]
+    },
+    {
+     "date": "2026-12-04",
+     "type": "research",
+     "grade": "official",
+     "name": "Stacks Labs blog: roadmap of five post-quantum upgrades. The sBTC transfer demo is done; Bitcoin staking-key concealment is targeted for Q1 2027, block authorization and Clarity verifiers for April 2027, native transaction signing for H2 2027. Targets may change and need SIPs and a network upgrade.",
+     "zh": "Stacks Labs 博客：五项抗量子升级的路线图。sBTC 转账演示已完成；隐藏比特币质押密钥目标 2027 年第一季度，区块授权和 Clarity 验证器目标 2027 年 4 月，原生交易签名目标 2027 年下半年。目标可能调整，且需要 SIP 和网络升级。",
+     "status": {
+      "en": "Plan; no SIP approved",
+      "zh": "计划；尚无 SIP 通过"
+     },
+     "source_url": "https://www.stacks.co/blog/next-on-the-stacks-pq-roadmap-protected-block-production-and-assets-by-april-2027",
+     "verified": true,
+     "checked": false,
+     "progress": false
+    },
+    {
+     "date": "2026-12-09",
+     "type": "research",
+     "grade": "official",
+     "name": "Stacks Labs signed the Blockchain Association's joint letter, pledging to support open research, build on NIST's post-quantum standards as applicable, and publish post-quantum roadmaps for what it operates. A pledge, not a roadmap.",
+     "zh": "Stacks Labs 签署了 Blockchain Association 的联名信，承诺支持开放研究、按适用情况采用 NIST 抗量子标准，并公开发布所运营产品和基础设施的抗量子路线图。这是承诺，不是路线图。",
+     "status": {
+      "en": "Pledge; not a roadmap",
+      "zh": "承诺；不是路线图"
+     },
+     "source_url": "https://theblockchainassociation.org/posts/a-joint-industry-commitment-to-post-quantum-security",
+     "extra_sources": [
+      "https://theblockchainassociation.org/api/media/file/Post-Quantum-Joint-Industry-Letter"
+     ],
+     "verified": true,
+     "checked": false,
+     "progress": false
+    },
+    {
+     "date": "2026-12-12",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "Draft SIP \"Post-quantum Stacks [Phase 1]\" opened as stacksgov/sips pull request #287 by a Stacks Labs engineer: ML-DSA keys for new accounts and multisig; miners and signers keep ECDSA.",
+     "zh": "Stacks Labs 工程师以 stacksgov/sips PR #287 提出 SIP 草案「Post-quantum Stacks [Phase 1]」：新账户和多签使用 ML-DSA 密钥；矿工和签名者仍用 ECDSA。",
+     "status": {
+      "en": "Open draft pull request; not merged",
+      "zh": "草案 PR 未合并"
+     },
+     "source_url": "https://github.com/stacksgov/sips/pull/287",
+     "verified": true,
+     "checked": false,
      "progress": false
     }
    ],
@@ -11197,12 +11537,14 @@
     "stacks-network/stacks-core 'quantum' (1, unrelated), 'post-quantum', 'dilithium', 'lattice' (0)",
     "org:stacks-network and org:stx-labs 'quantum' issues/PRs",
     "GitHub repo search -> stx-labs/stacks-quantum (README read, created 2026-10-08)",
-    "forum.stacks.org PQ thread; news coverage (cryptobriefing, ccn) treated as lead only"
+    "forum.stacks.org PQ thread; news coverage (cryptobriefing, ccn) treated as lead only",
+    "2026-12-16: stacksgov/sips pull request #287 (open draft, 2026-12-12); stacks-core latest release 4.1.0 (2026-11-25) and code search: no post-quantum change; stx-labs/stacks-quantum: no commit after 2026-10-16 and no newer mainnet transaction"
    ],
    "sources": [
     "https://forum.stacks.org/t/future-proofing-stacks-toward-post-quantum-cryptography-readiness/18185",
     "https://github.com/stx-labs/stacks-quantum",
-    "https://github.com/stacksgov/sips"
+    "https://github.com/stacksgov/sips",
+    "https://github.com/stacksgov/sips/pull/287"
    ],
    "network": {
     "probe": {
@@ -11231,7 +11573,7 @@
      "stx-labs/stacks-quantum"
     ]
    },
-   "last_reviewed": "2026-11-27",
+   "last_reviewed": "2026-12-16",
    "extra_sources": [
     {
      "label": "Community forum post \"Future-Proofing Stacks: Toward Post-Quantum Cryptography Readiness\" (outside contributor; not a SIP)",
@@ -11240,17 +11582,17 @@
    ],
    "checks": [
     {
-     "date": "2026-11-27",
-     "type": "research",
+     "date": "2026-12-16",
+     "type": "proposal",
      "grade": "primary",
-     "name": "stacksgov/sips (SIP repository): no quantum or post-quantum SIP (0 hits).",
-     "zh": "stacksgov/sips（SIP 仓库）：没有与量子或抗量子相关的 SIP（0 条命中）。",
+     "name": "stacksgov/sips (SIP repository): one open draft pull request on post-quantum keys (#287); no merged SIP",
+     "zh": "stacksgov/sips（SIP 仓库）：一个关于抗量子密钥的草案 PR（#287）仍未合并；没有已合并的 SIP",
      "status": {
-      "en": "No public work",
-      "zh": "暂无公开进展"
+      "en": "Open pull request; none merged",
+      "zh": "PR 未合并"
      },
-     "source_url": "https://github.com/stacksgov/sips",
-     "nothing_found": true
+     "source_url": "https://github.com/stacksgov/sips/pull/287",
+     "nothing_found": false
     }
    ]
   },
@@ -11556,6 +11898,24 @@
     "zh": "SDK 自述文件现称这两个预编译已在测试网提供，主网尚未提供。"
    },
    "milestones": [
+    {
+     "date": "2026-12-09",
+     "type": "research",
+     "grade": "official",
+     "name": "OKX signed the Blockchain Association's joint letter, pledging to support open research, build on NIST's post-quantum standards as applicable, and publish post-quantum roadmaps for what it operates. A pledge, not a roadmap.",
+     "zh": "OKX 签署了 Blockchain Association 的联名信，承诺支持开放研究、按适用情况采用 NIST 抗量子标准，并公开发布所运营产品和基础设施的抗量子路线图。这是承诺，不是路线图。",
+     "status": {
+      "en": "Pledge; not a roadmap",
+      "zh": "承诺；不是路线图"
+     },
+     "source_url": "https://theblockchainassociation.org/posts/a-joint-industry-commitment-to-post-quantum-security",
+     "extra_sources": [
+      "https://theblockchainassociation.org/api/media/file/Post-Quantum-Joint-Industry-Letter"
+     ],
+     "verified": true,
+     "checked": false,
+     "progress": false
+    },
     {
      "date": "2026-12-12",
      "type": "code",
@@ -13428,9 +13788,10 @@
     "grade": "primary"
    },
    "latest_step": {
-    "date": "2026-06-29",
-    "text": "Mainnet qorechain-vladi block 1.",
-    "zh": "主网 qorechain-vladi 第 1 个区块。"
+    "date": "2026-12-12",
+    "text": "qorechain-core published the source of v3.2.10, which mainnet has run since 2026-12-09, including the x/pqc module and the libqorepqc library.",
+    "zh": "qorechain-core 公开了 v3.2.10 的源码，主网自 2026-12-09 起运行该版本，含 x/pqc 模块和 libqorepqc 库。",
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -13445,6 +13806,21 @@
      },
      "source_url": "https://explore.qore.network/block/1",
      "verified": true
+    },
+    {
+     "date": "2026-12-12",
+     "type": "code",
+     "grade": "primary",
+     "name": "qorechain-core commit ce5fcd1 publishes the source of v3.2.10, including the x/pqc module and the libqorepqc library (ML-DSA-87, ML-KEM-1024). Mainnet has run v3.2.10 since height 4,653,500 (2026-12-09); the public build cannot join the network.",
+     "zh": "qorechain-core 提交 ce5fcd1 公开了 v3.2.10 的源码，含 x/pqc 模块和 libqorepqc 库（ML-DSA-87、ML-KEM-1024）。主网自第 4,653,500 个区块（2026-12-09）起运行 v3.2.10；公开构建无法加入该网络。",
+     "status": {
+      "en": "Source published; public build cannot join",
+      "zh": "源码已公开；公开构建无法加入网络"
+     },
+     "source_url": "https://github.com/qorechain/qorechain-core/commit/ce5fcd1ad3185ac70b75b3e85ee0950f02d69783",
+     "verified": true,
+     "checked": false,
+     "progress": false
     }
    ],
    "unverified": [
@@ -13504,7 +13880,8 @@
     "https://explore.qore.network/block/1",
     "https://github.com/qorechain/qorechain-core/releases/tag/v3.2.8",
     "https://github.com/qorechain/qorechain-core/blob/f0860795c974042c4a160933bae38c4b83549356/x/pqc/types/params.go#L22-L34",
-    "https://qorechain.io/security"
+    "https://qorechain.io/security",
+    "https://github.com/qorechain/qorechain-core/commit/ce5fcd1ad3185ac70b75b3e85ee0950f02d69783"
    ],
    "network": {
     "probe": {
@@ -13523,7 +13900,7 @@
      "qorechain/qorechain-sdk"
     ]
    },
-   "last_reviewed": "2026-12-09",
+   "last_reviewed": "2026-12-16",
    "projects_id": "qorechain",
    "migration": {
     "value": "native",
@@ -13988,6 +14365,24 @@
    },
    "milestones": [
     {
+     "date": "2026-12-09",
+     "type": "research",
+     "grade": "official",
+     "name": "Filecoin Foundation signed the Blockchain Association's joint letter, pledging to support open research, build on NIST's post-quantum standards as applicable, and publish post-quantum roadmaps for what it operates. A pledge, not a roadmap.",
+     "zh": "Filecoin Foundation 签署了 Blockchain Association 的联名信，承诺支持开放研究、按适用情况采用 NIST 抗量子标准，并公开发布所运营产品和基础设施的抗量子路线图。这是承诺，不是路线图。",
+     "status": {
+      "en": "Pledge; not a roadmap",
+      "zh": "承诺；不是路线图"
+     },
+     "source_url": "https://theblockchainassociation.org/posts/a-joint-industry-commitment-to-post-quantum-security",
+     "extra_sources": [
+      "https://theblockchainassociation.org/api/media/file/Post-Quantum-Joint-Industry-Letter"
+     ],
+     "verified": true,
+     "checked": false,
+     "progress": false
+    },
+    {
      "date": "2026-12-10",
      "type": "research",
      "grade": "primary",
@@ -14122,8 +14517,8 @@
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
-    "en": "Flare lists its own 2022 whitepaper on a hybrid ECDSA and CRYSTALS-Dilithium transaction type for the EVM, but no Flare improvement proposal, client code or testnet follows it.",
-    "zh": "Flare 在官方文档中列出自己 2022 年的白皮书，提出在 EVM 中加入 ECDSA 与 CRYSTALS-Dilithium 的混合交易类型，但此后没有 Flare 改进提案、客户端代码或测试网跟进。"
+    "en": "Flare's own blog of 2026-12-14 sets out a post-quantum plan with Q2 2027 targets; its docs list a 2022 hybrid paper, but no proposal, client code or testnet is public.",
+    "zh": "Flare 自己的博客（2026-12-14）发表抗量子计划，目标 2027 年第二季度，官方文档也列出它 2022 年的混合方案论文；但没有公开的改进提案、客户端代码或测试网。"
    },
    "algo": {
     "en": "None yet",
@@ -14137,35 +14532,36 @@
     "zh": "权益证明（PoS）· Snowman++"
    },
    "holder_can_use_today": {
-    "en": "Nothing post-quantum at the protocol level: no post-quantum signature option is live; the 2022 paper is research only.",
-    "zh": "协议层没有：没有可用的抗量子签名选项；2022 年的论文只是研究。"
+    "en": "Nothing post-quantum at the protocol level; Flare's plan targets Q2 2027.",
+    "zh": "协议层没有可用的抗量子签名；Flare 的计划目标是 2027 年第二季度。"
    },
    "note": {
-    "en": "The paper proposes a new transaction type carrying both signatures. We found no code or proposal that implements it.",
-    "zh": "论文提出一种同时带两种签名的新交易类型；我们没有找到实现它的代码或提案。"
+    "en": "A social post of 2026-12-14 says precompiles reach testnet by end of 2026; the blog does not, and we found no code.",
+    "zh": "2026-12-14 的社交帖称预编译 2026 年底前上测试网；博客未提，也没有找到代码。"
    },
    "four": {
     "today": {
-     "en": "Nothing post-quantum at the protocol level: no post-quantum signature option is live; the 2022 paper is research only.",
-     "zh": "协议层没有：没有可用的抗量子签名选项；2022 年的论文只是研究。"
+     "en": "Nothing post-quantum at the protocol level; Flare's plan targets Q2 2027.",
+     "zh": "协议层没有可用的抗量子签名；Flare 的计划目标是 2027 年第二季度。"
     },
     "watch": {
-     "en": "The paper proposes a new transaction type carrying both signatures. We found no code or proposal that implements it.",
-     "zh": "论文提出一种同时带两种签名的新交易类型；我们没有找到实现它的代码或提案。"
+     "en": "A social post of 2026-12-14 says precompiles reach testnet by end of 2026; the blog does not, and we found no code.",
+     "zh": "2026-12-14 的社交帖称预编译 2026 年底前上测试网；博客未提，也没有找到代码。"
     },
     "can": {
      "en": "No post-quantum option exists on Flare today.",
      "zh": "目前 Flare 上没有抗量子选项。"
     },
     "next": {
-     "en": "A Flare improvement proposal for a post-quantum signature being merged would mean stage 2.",
-     "zh": "Flare 改进提案库合并一份抗量子签名提案，即到阶段 2。"
+     "en": "A Flare improvement proposal for a post-quantum signature being merged would mean stage 2; so would the precompile code appearing in go-flare.",
+     "zh": "Flare 改进提案库合并一份抗量子签名提案，即到阶段 2；go-flare 中出现预编译代码也是一个信号。"
     }
    },
    "latest_step": {
-    "date": "2022-07",
-    "text": "Flare's whitepaper \"A hybrid post-quantum digital signature scheme for the EVM\" is listed on its developer hub; nothing newer was found.",
-    "zh": "Flare 开发者中心列出白皮书《EVM 的混合抗量子数字签名方案》；没有找到更新的内容。"
+    "date": "2026-12-14",
+    "text": "Flare's blog of 2026-12-14 sets out a post-quantum plan with targets in Q2 2027; the page names no testnet, and no code or proposal is public.",
+    "zh": "Flare 博客（2026-12-14）发表抗量子计划，目标 2027 年第二季度；页面没有提到测试网，也没有公开的代码或提案。",
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -14181,6 +14577,21 @@
      "source_url": "https://github.com/flare-foundation/developer-hub/blob/8df58d2f3af1c7e54459973ae75c9ee64aeb3eeb/docs/support/whitepapers.mdx",
      "verified": true,
      "progress": false
+    },
+    {
+     "date": "2026-12-14",
+     "type": "research",
+     "grade": "official",
+     "name": "Flare blog \"Flare's Path to Post-Quantum\": a plan for ML-DSA and SLH-DSA precompiles, a post-quantum Flare Systems Protocol and hybrid ECDSA plus post-quantum accounts, with targets in Q2 2027. The page describes nothing as live.",
+     "zh": "Flare 博客「Flare 的抗量子之路」：规划 ML-DSA 与 SLH-DSA 预编译、抗量子的 Flare 系统协议，以及 ECDSA 加抗量子的混合账户，目标 2027 年第二季度。页面没有把任何内容说成已上线。",
+     "status": {
+      "en": "Plan; nothing live",
+      "zh": "计划；尚无上线内容"
+     },
+     "source_url": "https://flare.network/news/flares-path-to-post-quantum",
+     "verified": true,
+     "checked": false,
+     "progress": false
     }
    ],
    "unverified": [],
@@ -14188,12 +14599,14 @@
     "flare-foundation/governance-proposals (cloned 2026-12-02): grepped quantum, ML-DSA, Dilithium, Falcon, FN-DSA, SLH-DSA, SPHINCS, XMSS, Winternitz, lattice, Lamport — no hits",
     "flare-foundation/go-flare (cloned 2026-12-02): same terms — one hit in a genesis JSON file, unrelated",
     "flare-foundation org issues/PRs 'quantum': none",
-    "flare-foundation/developer-hub (official docs, cloned 2026-12-02): one hit, the whitepapers page listing the 2022 hybrid ECDSA and CRYSTALS-Dilithium paper"
+    "flare-foundation/developer-hub (official docs, cloned 2026-12-02): one hit, the whitepapers page listing the 2022 hybrid ECDSA and CRYSTALS-Dilithium paper",
+    "2026-12-16: flare.network blog post of 2026-12-14 read in full (no testnet, date or precompile address named); go-flare at 15e870a, governance-proposals at 6114b43 and developer-hub at 4c1a008: no new hit"
    ],
    "sources": [
     "https://github.com/flare-foundation/developer-hub/blob/8df58d2f3af1c7e54459973ae75c9ee64aeb3eeb/docs/support/whitepapers.mdx",
     "https://github.com/flare-foundation/governance-proposals",
-    "https://github.com/flare-foundation/go-flare"
+    "https://github.com/flare-foundation/go-flare",
+    "https://flare.network/news/flares-path-to-post-quantum"
    ],
    "network": {
     "probe": {
@@ -14209,7 +14622,7 @@
    "code": {
     "repo": "flare-foundation/go-flare"
    },
-   "last_reviewed": "2026-12-02",
+   "last_reviewed": "2026-12-16",
    "checks": [
     {
      "date": "2026-12-02",
@@ -14235,6 +14648,19 @@
       "zh": "未找到相关内容"
      },
      "source_url": "https://github.com/flare-foundation/go-flare",
+     "nothing_found": true
+    },
+    {
+     "date": "2026-12-16",
+     "type": "code",
+     "grade": "primary",
+     "name": "go-flare, governance-proposals and developer-hub: no post-quantum code, proposal or documentation page",
+     "zh": "go-flare、governance-proposals 和 developer-hub：没有抗量子代码、提案或文档页",
+     "status": {
+      "en": "Nothing found",
+      "zh": "未找到相关内容"
+     },
+     "source_url": "https://github.com/flare-foundation/go-flare/tree/15e870a4629bd24263981d5685822bba5df3eced",
      "nothing_found": true
     }
    ]
@@ -14488,6 +14914,24 @@
       "https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features"
      ],
      "verified": true
+    },
+    {
+     "date": "2026-12-09",
+     "type": "research",
+     "grade": "official",
+     "name": "Aptos Labs signed the Blockchain Association's joint letter, pledging to support open research, build on NIST's post-quantum standards as applicable, and publish post-quantum roadmaps for what it operates. A pledge, not a roadmap.",
+     "zh": "Aptos Labs 签署了 Blockchain Association 的联名信，承诺支持开放研究、按适用情况采用 NIST 抗量子标准，并公开发布所运营产品和基础设施的抗量子路线图。这是承诺，不是路线图。",
+     "status": {
+      "en": "Pledge; not a roadmap",
+      "zh": "承诺；不是路线图"
+     },
+     "source_url": "https://theblockchainassociation.org/posts/a-joint-industry-commitment-to-post-quantum-security",
+     "extra_sources": [
+      "https://theblockchainassociation.org/api/media/file/Post-Quantum-Joint-Industry-Letter"
+     ],
+     "verified": true,
+     "checked": false,
+     "progress": false
     }
    ],
    "unverified": [],
@@ -15613,9 +16057,10 @@
     }
    },
    "latest_step": {
-    "date": "2026-07-27",
-    "text": "SIP-5 is merged into sei-protocol/sips as Draft: EVM addresses can register an ML-DSA-44 key, with a later governance-set cutoff for classical signatures.",
-    "zh": "SIP-5 以草案状态合并进 sei-protocol/sips：EVM 地址可以登记 ML-DSA-44 密钥，之后由治理设定停用传统签名的截止高度。"
+    "date": "2026-12-09",
+    "text": "Sei Labs signed the Blockchain Association's joint letter of 2026-12-09, pledging to publish post-quantum roadmaps; a pledge, not a roadmap.",
+    "zh": "Sei Labs 签署了 Blockchain Association 2026-12-09 的联名信，承诺公开发布抗量子路线图；这是承诺，不是路线图。",
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -15630,6 +16075,24 @@
      },
      "source_url": "https://github.com/sei-protocol/sips/blob/676d79f7cf8d8c7f4d72976829acbc2454004eaa/sips/sip-5.md",
      "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-12-09",
+     "type": "research",
+     "grade": "official",
+     "name": "Sei Labs signed the Blockchain Association's joint letter, pledging to support open research, build on NIST's post-quantum standards as applicable, and publish post-quantum roadmaps for what it operates. A pledge, not a roadmap.",
+     "zh": "Sei Labs 签署了 Blockchain Association 的联名信，承诺支持开放研究、按适用情况采用 NIST 抗量子标准，并公开发布所运营产品和基础设施的抗量子路线图。这是承诺，不是路线图。",
+     "status": {
+      "en": "Pledge; not a roadmap",
+      "zh": "承诺；不是路线图"
+     },
+     "source_url": "https://theblockchainassociation.org/posts/a-joint-industry-commitment-to-post-quantum-security",
+     "extra_sources": [
+      "https://theblockchainassociation.org/api/media/file/Post-Quantum-Joint-Industry-Letter"
+     ],
+     "verified": true,
+     "checked": false,
      "progress": false
     }
    ],
@@ -17545,8 +18008,8 @@
    "stage": 0,
    "stage_label": "No public work",
    "stage_basis": {
-    "en": "No post-quantum research, roadmap or proposal appears in Theta's documentation or node repository.",
-    "zh": "Theta 的官方文档和节点代码库中，都没有抗量子研究、路线图或提案。"
+    "en": "No post-quantum research, roadmap or proposal appears in Theta's documentation, node repositories or official blog; Theta Labs has only signed a pledge to publish one.",
+    "zh": "Theta 的官方文档、节点代码库和官方博客中，都没有抗量子研究、路线图或提案；Theta Labs 只签署了发布路线图的承诺。"
    },
    "algo": {
     "en": "None",
@@ -17568,16 +18031,38 @@
     "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
    },
    "latest_step": {
-    "date": null,
-    "text": "As of 2026-12-02, no public post-quantum work found. The documentation has no mention of quantum, and the node repository has no related code.",
-    "zh": "截至 2026-12-02 未找到公开的抗量子工作。官方文档未提及「量子」，节点代码库中也没有相关代码。"
+    "date": "2026-12-09",
+    "text": "Theta Labs signed the Blockchain Association's joint letter of 2026-12-09, pledging to publish a post-quantum roadmap. As of 2026-12-16 no roadmap, proposal or code is public.",
+    "zh": "Theta Labs 签署了 Blockchain Association 2026-12-09 的联名信，承诺公开发布抗量子路线图。截至 2026-12-16，没有公开的路线图、提案或代码。",
+    "is_check_date": false
    },
-   "milestones": [],
+   "milestones": [
+    {
+     "date": "2026-12-09",
+     "type": "research",
+     "grade": "official",
+     "name": "Theta Labs signed the Blockchain Association's joint letter, pledging to support open research, build on NIST's post-quantum standards as applicable, and publish post-quantum roadmaps for what it operates. A pledge, not a roadmap.",
+     "zh": "Theta Labs 签署了 Blockchain Association 的联名信，承诺支持开放研究、按适用情况采用 NIST 抗量子标准，并公开发布所运营产品和基础设施的抗量子路线图。这是承诺，不是路线图。",
+     "status": {
+      "en": "Pledge; not a roadmap",
+      "zh": "承诺；不是路线图"
+     },
+     "source_url": "https://theblockchainassociation.org/posts/a-joint-industry-commitment-to-post-quantum-security",
+     "extra_sources": [
+      "https://theblockchainassociation.org/api/media/file/Post-Quantum-Joint-Industry-Letter"
+     ],
+     "verified": true,
+     "checked": false,
+     "progress": false
+    }
+   ],
    "unverified": [],
    "searched": [
     "thetatoken/theta-protocol-ledger (shallow clone 2026-12-02): grepped quantum, ML-DSA, Dilithium, Falcon, FN-DSA, SLH-DSA, SPHINCS, XMSS, Winternitz, lattice, Lamport — 0 hits",
     "github.com/thetatoken issue/PR search 'quantum': 0; no separate proposal repository found",
-    "docs.thetatoken.org llms-full.txt (80 KB) searched for 'quantum': 0 hits"
+    "docs.thetatoken.org llms-full.txt (80 KB) searched for 'quantum': 0 hits",
+    "thetatoken GitHub organization, all repositories (code, issues and pull requests, 2026-12-16): quantum, post-quantum, PQC, ML-DSA, Dilithium, Falcon, FN-DSA, SLH-DSA, SPHINCS, ML-KEM, Kyber — 0 hits; theta-protocol-ledger latest commit 2026-09-17, latest release v4.1.3",
+    "blog.thetatoken.org (posts to 2026-12-15, 2026-12-16): the only quantum post is the CTO commentary of 2026-09-12 on the Bitcoin attack estimate; no Theta plan"
    ],
    "sources": [
     "https://docs.thetatoken.org/llms.txt",
@@ -17596,7 +18081,7 @@
    "code": {
     "repo": "thetatoken/theta-protocol-ledger"
    },
-   "last_reviewed": "2026-12-02",
+   "last_reviewed": "2026-12-16",
    "x_talk": [
     {
      "date": "2026-09-15",
@@ -17657,11 +18142,21 @@
      },
      "source_url": "https://github.com/thetatoken/theta-protocol-ledger",
      "nothing_found": true
+    },
+    {
+     "date": "2026-12-16",
+     "type": "research",
+     "grade": "official",
+     "name": "Theta documentation, official blog and every repository of the thetatoken GitHub organization: no post-quantum roadmap, proposal or code",
+     "zh": "Theta 官方文档、官方博客和 thetatoken 组织下所有代码库：没有抗量子路线图、提案或代码",
+     "status": {
+      "en": "No public work",
+      "zh": "暂无公开进展"
+     },
+     "source_url": "https://blog.thetatoken.org/",
+     "nothing_found": true
     }
-   ],
-   "nothing_public": {
-    "checked": "2026-12-02"
-   }
+   ]
   },
   {
    "id": "genoryn",
