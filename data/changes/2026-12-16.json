@@ -580,7 +580,7 @@
     {
      "field": "stage",
      "en": "Stage 0, was 1: A maintainer said on 2026-09-09 that the team is looking into it; there is no roadmap, proposal or code. Method 1.1 does not count that as a roadmap.",
-     "zh": "阶段 0，原为 1：一位维护者 2026-09-09 表示团队正在研究；没有路线图、提案或代码。按方法 1.1，这不算路线图。"
+     "zh": "阶段 0，原为 1：一位维护者 2026-09-09 表示团队在看这个问题；没有路线图、提案或代码。按方法 1.1，这不算路线图。"
     },
     {
      "field": "note",
