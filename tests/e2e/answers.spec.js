@@ -60,7 +60,7 @@ test.describe('Search answers', () => {
   });
 
   test('Compare: the largest chains side by side before anything is picked, each pair a link to a page with a table', async ({ page, u }) => {
-    await page.goto(u('compare/?c='));
+    await page.goto(u('compare/'));
     const sum = page.locator('.cmp-sum');
     await expect(sum).toBeVisible();
     expect(await sum.locator('tbody tr').count()).toBe(6);

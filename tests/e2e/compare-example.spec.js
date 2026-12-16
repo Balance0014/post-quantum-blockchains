@@ -7,9 +7,10 @@ test.describe('/compare/: an example when nothing is picked', () => {
   test('the example is shown, marked, and leaves the address alone', async ({ page, u, lang }) => {
     await page.goto(u('compare/'));
     await expect(page.locator('table.cmp thead th[scope="col"] a')).toHaveCount(3);
-    await expect(page.locator('table.cmp thead')).toContainText(lang === 'zh' ? /比特币/ : /Bitcoin/);
+    await expect(page.locator('table.cmp thead').first()).toContainText(lang === 'zh' ? /比特币/ : /Bitcoin/);
     await expect(page.locator('.cmp-eg')).toContainText(lang === 'zh' ? '示例' : 'Example');
     await expect(page.locator('[data-rm]')).toHaveCount(3);
+    await expect(page.locator('.cmp-sum'), 'the static summary of the six largest chains stays for search').toHaveCount(1);
     expect(new URL(page.url()).search).toBe('');
     // a first look takes no history step: Back leaves the page
     await page.goto(u('method/'));
