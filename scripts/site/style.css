@@ -2152,7 +2152,7 @@ table.scale.mvt th{white-space:nowrap}
 .dz-who summary .chev{transition:transform var(--ease)}.dz-who[open] summary .chev{transform:rotate(180deg)}
 /* §6.6 (12-09): the archived copy beside a source; in the sources list it sits on the same line as the source */
 a.arc{font-size:var(--t-sm);color:var(--ink-3);white-space:nowrap}
-ul.src li:has(.arc-c){display:flex;flex-wrap:wrap;align-items:baseline;column-gap:var(--sp-2)}
+ul.src li:has(.arc-c){display:list-item} /* (flex took the bullet away from every line that has an Archived link, leaving one bullet in the list) */
 .arc-c{display:inline}
 /* coin chips: the stage number sized to the 13px ticker beside it (an 18px disc, 11px figure), not the 26px two-ring badge of
    the table; on phones the label is hidden, so the ring around the disc goes too (12-09: the circles read too big) */
