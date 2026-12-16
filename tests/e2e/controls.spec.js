@@ -235,7 +235,8 @@ test.describe('Tap targets on a phone (12-16)', () => {
       const r = e.getBoundingClientRect(), a = getComputedStyle(e, '::after');
       return a.position === 'absolute' ? [Math.round(r.width - parseFloat(a.left) - parseFloat(a.right)), Math.round(r.height - parseFloat(a.top) - parseFloat(a.bottom))] : [Math.round(r.width), Math.round(r.height)];
     }), sel);
-    expect((await box('a.pt')).filter(([w, h]) => w < 24 || h < 24), 'dots with a smaller hit area').toEqual([]);
+    // polled: the chart grows into place for 600 ms, and a dot measured on the way is a pixel short
+    await expect.poll(async () => (await box('a.pt')).filter(([w, h]) => w < 24 || h < 24), { message: 'dots with a smaller hit area' }).toEqual([]);
     const hrefs = await page.evaluate(() => [...document.querySelectorAll('a.pt')].filter((e) => e.offsetParent).map((e) => e.getAttribute('href')));
     for (const h of hrefs.slice(0, 40).filter((_, i) => i % 3 === 0)) {
       await page.goto(u('milestones/'));
