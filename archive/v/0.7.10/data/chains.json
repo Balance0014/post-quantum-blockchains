@@ -2491,8 +2491,8 @@
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
-    "en": "Post-quantum signatures are an open research topic in the Monero Research Lab: outside contributors have opened design discussions (#159, #167), but no proposal is adopted and there is no code.",
-    "zh": "抗量子签名在 Monero 研究实验室仍是开放的研究议题：外部贡献者开了设计讨论（#159、#167），没有被采纳的提案，也没有代码。"
+    "en": "Post-quantum signatures are an open research topic in the Monero Research Lab (#159, and a contributor's design sketch, #167); no proposal is adopted and there is no code.",
+    "zh": "抗量子签名在 Monero 研究实验室是开放的研究议题（#159，以及研究实验室贡献者的设计草案 #167）；没有被采纳的提案，也没有代码。"
    },
    "algo": {
     "en": "None for spending",
@@ -2515,8 +2515,8 @@
    },
    "latest_step": {
     "date": "2026-12-05",
-    "text": "An outside contributor posted a design sketch for a fully post-quantum Monero (issue #167). It is a discussion only: no proposal is adopted and no code exists. The next upgrade, FCMP++ with Carrot, keeps elliptic-curve spend signatures.",
-    "zh": "外部贡献者发了一份完全抗量子门罗币的设计草案（议题 #167）。只是讨论：没有被采纳的提案，也没有代码。下一次升级 FCMP++ 加 Carrot 仍用椭圆曲线花费签名。"
+    "text": "A Research Lab contributor posted a design sketch for a fully post-quantum Monero (issue #167). It is a discussion only: no proposal is adopted and no code exists. The next upgrade, FCMP++ with Carrot, keeps elliptic-curve spend signatures.",
+    "zh": "研究实验室的贡献者发了一份完全抗量子门罗币的设计草案（议题 #167）。只是讨论：没有被采纳的提案，也没有代码。下一次升级 FCMP++ 加 Carrot 仍用椭圆曲线花费签名。"
    },
    "milestones": [
     {
@@ -2537,8 +2537,8 @@
      "date": "2026-12-05",
      "type": "research",
      "grade": "primary",
-     "name": "Monero Research Lab issue #167 \"Fully post-quantum Monero\", opened by an outside contributor: a design sketch that proves SPHINCS+ spend authorization inside a zk-STARK and migrates through a post-quantum turnstile. Discussion only; #171 and #172 follow with a key-exchange and a signature candidate.",
-     "zh": "Monero 研究实验室议题 #167「Fully post-quantum Monero」，由外部贡献者提出：设计草案，把 SPHINCS+ 花费授权放进 zk-STARK 里证明，并经抗量子转换池迁移。仅是讨论；#171 与 #172 随后给出密钥交换和签名候选方案。",
+     "name": "Monero Research Lab issue #167 \"Fully post-quantum Monero\", opened by a Research Lab contributor: a design sketch that proves SPHINCS+ spend authorization inside a zk-STARK and migrates through a post-quantum turnstile. Discussion only; #171 and #172 follow with a key-exchange and a signature candidate.",
+     "zh": "Monero 研究实验室议题 #167「Fully post-quantum Monero」，由研究实验室贡献者提出：设计草案，把 SPHINCS+ 花费授权放进 zk-STARK 里证明，并经抗量子转换池迁移。仅是讨论；#171 与 #172 随后给出密钥交换和签名候选方案。",
      "status": {
       "en": "Open issue; no code",
       "zh": "议题未关闭；没有代码"
@@ -2830,7 +2830,7 @@
    },
    "note": {
     "en": "The Falcon account classes are pre-release or experimental, have no published audit, cost far more gas than ECDSA accounts, and existing accounts must move to them one by one. Ethereum settlement and bridge dependencies remain. None is published by the protocol or the Starknet Foundation. A starknet.io page announces a separate base layer whose signatures are hash-based from launch; its repository says the code is unaudited and runs only on development networks. It does not change this stage.",
-    "zh": "这些 Falcon 账户类是预发布版或实验性的，没有公开的审计报告，手续费远高于 ECDSA 账户，现有账户要逐个迁移过去。以太坊结算和跨链桥的依赖仍在。这些账户类都不是协议或 Starknet 基金会发布的。 starknet.io 一个页面宣布了一条独立的底层链，签名从上线起就基于哈希；它的代码仓写明代码未经审计，只在开发网络上运行。这不改变本阶段。"
+    "zh": "这些 Falcon 账户类是预发布版或实验性的，没有公开的审计报告，手续费远高于 ECDSA 账户，现有账户要逐个迁移过去。以太坊结算和跨链桥的依赖仍在。这些账户类都不是协议或 Starknet 基金会发布的。starknet.io 一个页面宣布了一条独立的底层链，签名从上线起就基于哈希；它的代码仓写明代码未经审计，只在开发网络上运行。这不改变本阶段。"
    },
    "latest_step": {
     "date": "2026-11-23",
@@ -5691,7 +5691,7 @@
    },
    "note": {
     "en": "XMSS experiments are not counted as a mainnet signing path. Public blocks do not establish user adoption or independent security certification. Block 131,000 is the planned height for witness v6; it is not live.",
-    "zh": "XMSS 试验不算主网上的签名方式。公开出块不代表有用户采用，也不代表通过独立安全认证。 计划在第 131,000 个区块启用的三个 witness v6 部署尚未生效。"
+    "zh": "XMSS 试验不算主网上的签名方式。公开出块不代表有用户采用，也不代表通过独立安全认证。计划在第 131,000 个区块启用的三个 witness v6 部署尚未生效。"
    },
    "latest_step": {
     "date": "2026-12-07",
@@ -5863,7 +5863,7 @@
    },
    "note": {
     "en": "QANX trading on exchanges does not establish a live native post-quantum mainnet. The original 2024 announcement used the Dilithium name; today's parameters say nothing about what was announced then. The consensus shown is the testnet's. On 2026-12-11 the project announced ML-DSA-87; the documentation still says ML-DSA-65.",
-    "zh": "QANX 代币已在交易所交易，不代表原生抗量子主网已上线。2024 年最初的公告用的是 Dilithium 这个名字，现在的参数不能说明当时的情况。所列共识为测试网的共识。 2026-12-11 项目宣布采用 ML-DSA-87；文档仍写 ML-DSA-65。"
+    "zh": "QANX 代币已在交易所交易，不代表原生抗量子主网已上线。2024 年最初的公告用的是 Dilithium 这个名字，现在的参数不能说明当时的情况。所列共识为测试网的共识。2026-12-11 项目宣布采用 ML-DSA-87；文档仍写 ML-DSA-65。"
    },
    "latest_step": {
     "date": "2026-12-11",
@@ -12092,7 +12092,7 @@
    },
    "note": {
     "en": "Mainnet has been reset several times (current genesis minted 2026-09-21), one project-run validator certifies blocks today (quorum 1 of 1; public validator admission has not opened), and the repository states there is no third-party audit. The public RPC answered at height 4,256,348 on 2026-11-27 at 14:06 UTC. Release v1.5.0 adds an optional SLH-DSA-SHA2-128s second key behind a fork; its mainnet activation height is not published.",
-    "zh": "主网已多次重置（当前创世于 2026-09-21 生成）；目前只有项目方运行的 1 个验证者为区块出具证书（法定数 1/1，验证者公开准入尚未开放）；代码仓自己写明没有第三方审计。2026-11-27 14:06 UTC 公开 RPC 能连上，高度 4,256,348。 v1.5.0 在分叉之后加入可选的 SLH-DSA-SHA2-128s 第二密钥；主网激活高度未公布。"
+    "zh": "主网已多次重置（当前创世于 2026-09-21 生成）；目前只有项目方运行的 1 个验证者为区块出具证书（法定数 1/1，验证者公开准入尚未开放）；代码仓自己写明没有第三方审计。2026-11-27 14:06 UTC 公开 RPC 能连上，高度 4,256,348。v1.5.0 在分叉之后加入可选的 SLH-DSA-SHA2-128s 第二密钥；主网激活高度未公布。"
    },
    "four": {
     "today": {
@@ -12101,7 +12101,7 @@
     },
     "watch": {
      "en": "Mainnet has been reset several times (current genesis minted 2026-09-21), one project-run validator certifies blocks today (quorum 1 of 1; public validator admission has not opened), and the repository states there is no third-party audit. The public RPC answered at height 4,256,348 on 2026-11-27 at 14:06 UTC. Release v1.5.0 adds an optional SLH-DSA-SHA2-128s second key behind a fork; its mainnet activation height is not published.",
-     "zh": "主网已多次重置（当前创世于 2026-09-21 生成）；目前只有项目方运行的 1 个验证者为区块出具证书（法定数 1/1，验证者公开准入尚未开放）；代码仓自己写明没有第三方审计。2026-11-27 14:06 UTC 公开 RPC 能连上，高度 4,256,348。 v1.5.0 在分叉之后加入可选的 SLH-DSA-SHA2-128s 第二密钥；主网激活高度未公布。"
+     "zh": "主网已多次重置（当前创世于 2026-09-21 生成）；目前只有项目方运行的 1 个验证者为区块出具证书（法定数 1/1，验证者公开准入尚未开放）；代码仓自己写明没有第三方审计。2026-11-27 14:06 UTC 公开 RPC 能连上，高度 4,256,348。v1.5.0 在分叉之后加入可选的 SLH-DSA-SHA2-128s 第二密钥；主网激活高度未公布。"
     },
     "can": {
      "en": "Splendor Wallet (Android/iOS) and the Splendor Quantum Wallet Chrome extension hold SPLD at addresses starting with \"SQ:\" and send ML-DSA-65-signed transfers. A 0x address is not a Quantum destination.",
@@ -14634,7 +14634,7 @@
    "stage_label": "Research",
    "stage_basis": {
     "en": "Provenance published a post-quantum migration plan on 2026-12-09: ML-DSA-65 for validator and account keys, from Q1 2027. Its timelines are targets; no code or release exists.",
-    "zh": "Provenance 2026-12-09 发布迁移计划：改用 ML-DSA-65，2027 年起实施。"
+    "zh": "Provenance 2026-12-09 发布迁移计划：2027 年起改用 ML-DSA-65；时间只是目标，还没有代码。"
    },
    "algo": {
     "en": "None yet (plan: ML-DSA-65)",

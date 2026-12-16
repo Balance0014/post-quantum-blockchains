@@ -11,6 +11,9 @@ Each release opens with a short summary; the details follow.
 - KVANTA5: its block feed could not be checked and stays "Check unavailable", not stopped; the text no longer says it is producing blocks. Cellframe's block check reads the node at its new path.
 - Decred's stage sentence now cites the dcrd 2.0.0 release notes for the mixing key exchange. Two Chinese sentences (Litecoin, X Layer) now say what the sources say in Chinese.
 - 33 chains re-read on 16 Dec 2026 with their texts unchanged get a new review date.
+- Back works the same on every page: however many filters, sorts or dates you choose, one press returns the page to how it was when you arrived and the next one leaves. Menus and sheets on a phone close on Back.
+- Pages show their text even when fonts, styles or scripts are slow. If the host doesn't answer, you see the last copy your browser saved, with its time, or a short page with a "Try again" button.
+- The share text of the mainnet timeline chart counts all 36 chains, not only the 35 with a known date. Downloadable charts are always drawn in the site's own fonts.
 
 **Details**
 - The change list of this release is data/changes/2026-12-16-b.json.

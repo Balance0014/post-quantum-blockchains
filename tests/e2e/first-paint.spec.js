@@ -1,18 +1,20 @@
 // A page is never left white (12-16; acceptance G.2: at no moment an entirely blank screen, whatever is slow or does not load).
 // One thing is held back at a time, by a small proxy in front of the site: the Google Fonts stylesheet and files, style.css,
-// app.js, or the rest of the HTML (it stops 60% of the way and goes on 6 s later). On the home page, a chain page, the 404 page
-// and /make/, in English and Chinese, something readable must be painted within 1.5 s. A reader who goes Back to a page scrolled
+// app.js, or the rest of the HTML (it stops 60% of the way and goes on 15 s later). On the home page, a chain page, the 404 page
+// and /make/, in English and Chinese, something readable must be painted while that one thing is still missing:
+// within 1.5 s on an ordinary computer, and within 8 s on GitHub's shared test machines, where four browsers run at once and
+// WebKit alone takes 2 to 4 s to paint any page (12-16). Either limit is far below the 15 s hold, so a page that waits fails. A reader who goes Back to a page scrolled
 // down, or reloads it, is held from the first paint until their place is back (page.html): that hold ends within a second too.
 // Also: a stylesheet or script that fails to load is asked for once more, then one line with a reload link says so, and the
 // content stays readable.
 const { expect } = require('@playwright/test');
 const { test, BASE } = require('./proxy');
-const HOLD = 6000, LIMIT = 1500;
+const HOLD = 15000, LIMIT = process.env.CI ? 8000 : 1500;
 
 /* when the page first showed something: the first paint, in ms after it started, and whether text a reader can read is on it */
 async function firstPaint(page, path, t0) {
   let last = null;
-  for (let i = 0; i < 110; i++) {
+  while (Date.now() - t0 < LIMIT + 4000) {
     const r = await page.evaluate(() => {
       const fcp = performance.getEntriesByType('paint').find((e) => e.name === 'first-contentful-paint') || performance.getEntriesByType('paint')[0];
       const b = document.body;
@@ -41,7 +43,7 @@ const HOLDS = {
   'the rest of the HTML': (r) => { r.stall = HOLD; },
 };
 
-test.describe('Something readable is painted within 1.5 s', () => {
+test.describe('Something readable is painted, whatever is held back', () => {
   for (const [pname, path] of PAGES) {
     for (const [hname, hold] of Object.entries(HOLDS)) {
       test(`${pname} page, holding back ${hname}`, async ({ page, site, u, browserName, lang }) => {

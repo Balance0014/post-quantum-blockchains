@@ -14632,7 +14632,7 @@
    "stage_label": "Research",
    "stage_basis": {
     "en": "Provenance published a post-quantum migration plan on 2026-12-09: ML-DSA-65 for validator and account keys, from Q1 2027. Its timelines are targets; no code or release exists.",
-    "zh": "Provenance 2026-12-09 发布迁移计划：改用 ML-DSA-65，2027 年起实施。"
+    "zh": "Provenance 2026-12-09 发布迁移计划：2027 年起改用 ML-DSA-65；时间只是目标，还没有代码。"
    },
    "algo": {
     "en": "None yet (plan: ML-DSA-65)",
