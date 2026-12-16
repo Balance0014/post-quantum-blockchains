@@ -84,7 +84,8 @@ async function asset(e) {
   const req = e.request, c = await open(AC);
   try {
     const r = await fetch(req);
-    if (c && r.status === 200) e.waitUntil(c.put(req, r.clone()).then(() => trim(c, ASSETS)).catch(() => {}));
+    /* a retry address ("?r=...", scripts/site/fail.js) is new each time: never stored, so retries do not fill the cache */
+    if (c && r.status === 200 && !new URL(req.url).searchParams.has("r")) e.waitUntil(c.put(req, r.clone()).then(() => trim(c, ASSETS)).catch(() => {}));
     else if (bad(r)) { const old = await find(c, req); if (old) return old; }
     return r;
   } catch (x) {
