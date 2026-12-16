@@ -3560,6 +3560,7 @@ function attChart(rows, eps, log, Wd = 720, gran = "w") {
   fl.forEach((f, k) => { f.lv = k && f.cx - fl[k - 1].cx < 24 && !fl[k - 1].lv ? 1 : 0; });
   /* the leader runs from the peak (P) up to the flag; a flag on the second height sits 24px higher */
   const fgeo = fl.map((f) => ({ cx: f.cx, X: f.X, P: Math.max(y(tot[f.i]), mt + 10), cy: Math.max(Math.max(y(tot[f.i]), mt + 10) - 22 - f.lv * 24, 13) }));
+  let LB = null; /* the last-7-days label's box, set when it is placed (below) */
   const flags = fl.map(({ e, i, X, cx, lv }) => { const P = Math.max(y(tot[i]), mt + 10), cy = Math.max(P - 22 - lv * 24, 13), C = cx.toFixed(1);
     return `<a href="#ev-${e.n}" aria-label="${esc(L("at_flag")(e.n, fmtDate(e.day)))}"><line x1="${X.toFixed(1)}" x2="${C}" y1="${P.toFixed(1)}" y2="${(cy + 11).toFixed(1)}" style="stroke:var(--ink-3)"/><circle cx="${C}" cy="${cy.toFixed(1)}" r="11" style="fill:var(--surface);stroke:var(--ink-2)"/><text x="${C}" y="${(cy + 3.5).toFixed(1)}" text-anchor="middle" style="font:600 10px var(--f-mono);fill:var(--ink)">${e.n}</text></a>`; }).join("");
   return `<svg viewBox="0 0 ${Wd} ${Ht}" role="img" aria-label="${esc(L("at_chart_alt")(fmtDate(rows[0][0]), fmtDate(rows[L1][0])))}" style="font-family:var(--f-body)"><defs>${ATT_HATCH}</defs>
@@ -3578,10 +3579,20 @@ function attChart(rows, eps, log, Wd = 720, gran = "w") {
       const tops = [Y - fs - 1, Y - lh - 8, mt + 2, Y + 8, mt + ih - lh - 2, 2, ...Array.from({ length: Math.ceil(Ht / 4) }, (_, i) => 2 + i * 4)].map((t) => Math.min(Math.max(t, 2), Ht - mb - lh));
       const T = tops.find((t) => !over(box(t))) ?? tops.reduce((a, t) => (over(box(t)) < over(box(a)) ? t : a), tops[0]), halo = "paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round";
       const lead = Math.abs(T + lh / 2 - Y) > lh ? `<line x1="${X.toFixed(1)}" x2="${X.toFixed(1)}" y1="${(T < Y ? T + lh : T).toFixed(1)}" y2="${(T < Y ? Y - 6 : Y + 6).toFixed(1)}" style="stroke:var(--ink-3);stroke-dasharray:2 2"/>` : ""; /* a far label points to its dot */
+      LB = box(T); /* the watermark below steps aside for this box */
       return `<g class="att-l7">${lead}<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="4.5" style="fill:var(--ink);stroke:var(--surface);stroke-width:1.5"/><text x="${(X - 8).toFixed(1)}" y="${(T + fs).toFixed(1)}" text-anchor="end" style="font:700 ${fs}px var(--f-mono);fill:var(--ink);${halo}">${N0(L7.all)}</text><text x="${(X - 8).toFixed(1)}" y="${(T + fs * 2.35).toFixed(1)}" text-anchor="end" style="font:500 ${fs - 1.5}px var(--f-body);fill:var(--ink-2);${halo}">${esc(L("at_mark")(fmtDate(L7.to)))}</text></g>`; })() : ""}
     <line class="att-cur" x1="0" x2="0" y1="${mt}" y2="${mt + ih}" style="stroke:var(--ink-2);opacity:0"/>
     ${flags}
-    <g class="wm-c-svg" aria-hidden="true" style="pointer-events:none;opacity:.07;fill:var(--ink)"><text x="${(ml + iw / 2).toFixed(1)}" y="${(mt + ih / 2).toFixed(1)}" text-anchor="middle" style="font:700 ${Wd < 500 ? 22 : 32}px var(--f-body)">${WM_H}</text><text x="${(ml + iw / 2).toFixed(1)}" y="${(mt + ih / 2 + (Wd < 500 ? 16 : 22)).toFixed(1)}" text-anchor="middle" style="font:500 ${Wd < 500 ? 9 : 12}px var(--f-mono)">${WM_U}</text></g>
+    ${(() => { /* the watermark: faint, in the middle of the plot. It is decoration, so it gives way: it moves, nearest place to the middle first (6 px steps up or down, 12 px sideways), until it clears the last-7-days label and every flag; so no date of the data can put it over them */
+      const big = Wd < 500, s0 = big ? 22 : 32, s1 = big ? 16 : 22, s2 = big ? 9 : 12, hw = Math.max(WM_H.length * s0 * .66, WM_U.length * s2 * .62) / 2 + 4;
+      const wbox = (cx, c) => ({ l: cx - hw, r: cx + hw, t: c - s0, b: c + s1 + s2 * .4 }), hit = (a, o) => o.r > a.l && o.l < a.r && o.b > a.t && o.t < a.b;
+      const blocks = [...(LB ? [{ l: LB.l - 10, r: LB.r + 10, t: LB.t - 4, b: LB.b + 4, w: 100 }] : []), ...fgeo.map((f) => ({ l: Math.min(f.cx, f.X) - 13, r: Math.max(f.cx, f.X) + 13, t: f.cy - 12, b: f.P, w: 1 }))];
+      const mx0 = ml + iw / 2, my0 = mt + ih / 2, spots = [];
+      for (let dy = -ih; dy <= ih; dy += 6) for (let dx = -iw; dx <= iw; dx += 12) { const b = wbox(mx0 + dx, my0 + dy); if (b.l >= ml && b.r <= ml + iw && b.t >= mt && b.b <= mt + ih) spots.push([mx0 + dx, my0 + dy, dx * dx + dy * dy]); }
+      spots.sort((a, b) => a[2] - b[2]);
+      const score = (q) => blocks.reduce((n, o) => n + (hit(wbox(q[0], q[1]), o) ? o.w : 0), 0);
+      const q = spots.find((q) => !score(q)) ?? spots.reduce((a, q) => (score(q) < score(a) ? q : a), spots[0] || [mx0, my0]);
+      return `<g class="wm-c-svg" aria-hidden="true" style="pointer-events:none;opacity:.07;fill:var(--ink)"><text x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}" text-anchor="middle" style="font:700 ${s0}px var(--f-body)">${WM_H}</text><text x="${q[0].toFixed(1)}" y="${(q[1] + s1).toFixed(1)}" text-anchor="middle" style="font:500 ${s2}px var(--f-mono)">${WM_U}</text></g>`; })()}
   </svg>`;
 }
 /* 欠账总表 §6.6 (12-09): monthly Wikipedia page views of the article on post-quantum cryptography (data/attention/wiki_monthly.json,

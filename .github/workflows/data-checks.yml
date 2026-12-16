@@ -77,7 +77,7 @@ jobs:
           git diff --exit-code
           test -z "$(git status --porcelain)"
   links:
-    # Every source link must open (200-399); links to X are never requested (see scripts/check_links.py).
+    # Every source link must open (200-399), on a pull request those it adds or changes; links to X are never requested (see scripts/check_links.py).
     # Hosts that block automated requests are in data/link-allowlist.json
     # with the reason. The weekly patrol runs the same check and opens an issue when a link breaks.
     runs-on: ubuntu-24.04
@@ -86,9 +86,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python3 -B scripts/check_links.py
+      # On a pull request, a link the pull request adds or changes must open; a link that is already broken on the base commit
+      # is listed as a warning and does not fail it. Pushes to main and the weekly patrol have no base: every broken link fails.
+      - name: Every source link opens (a pull request is judged only on the links it adds or changes)
+        run: |
+          if [ -n "$BASE_SHA" ]; then
+            git fetch --no-tags --depth=1 origin "$BASE_SHA"
+            python3 -B scripts/check_links.py --base-rev "$BASE_SHA"
+          else
+            python3 -B scripts/check_links.py
+          fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || '' }}
       - name: The pinned source of each golden fact still shows it
         run: python3 -B scripts/golden.py --online
         env:

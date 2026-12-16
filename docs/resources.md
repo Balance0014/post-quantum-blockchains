@@ -19,9 +19,9 @@ Anything here was checked against its primary source on the date shown. Listing 
 
 None listed yet. [Submit one](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=new-project.yml).
 
-## Libraries and SDKs
+## Libraries, SDKs and tools
 
-None listed yet. [Submit one](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=new-project.yml).
+- [BTC Migration Kit](https://github.com/btcmigrationkit/btc-migration-kit) - Open-source tools (Apache-2.0) that show which outputs of a Bitcoin wallet already have their public key on the chain, following the draft [BIP 362](https://github.com/bitcoin/bips/pull/2294), and prepare transactions that move those coins to fresh addresses, signed with the owner's own signer. It adds no post-quantum signature: the new addresses still use secp256k1, and their public key becomes visible when the coins are spent. First released December 12, 2026, by one developer; we found no independent audit and haven't run it. Submitted by its author. *Checked December 16, 2026.*
 
 ## Papers and research
 

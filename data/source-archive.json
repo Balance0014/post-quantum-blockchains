@@ -572,6 +572,150 @@
   "https://github.com/cardano-foundation/CIPs/pull/441": {
    "snapshot": "https://web.archive.org/web/20261204152318/https://github.com/cardano-foundation/CIPs/pull/441",
    "date": "2026-12-04"
+  },
+  "https://github.com/category-labs/monad-bft": {
+   "snapshot": "https://web.archive.org/web/20261008033835/https://github.com/category-labs/monad-bft",
+   "date": "2026-10-08"
+  },
+  "https://github.com/celestiaorg/CIPs": {
+   "snapshot": "https://web.archive.org/web/20260312135907/https://github.com/celestiaorg/CIPs",
+   "date": "2026-03-12"
+  },
+  "https://github.com/celestiaorg/celestia-app": {
+   "snapshot": "https://web.archive.org/web/20261214080922/https://github.com/celestiaorg/celestia-app",
+   "date": "2026-12-14"
+  },
+  "https://github.com/celestiaorg/celestia-core/pull/3340": {
+   "snapshot": "https://web.archive.org/web/20261207202022/https://github.com/celestiaorg/celestia-core/pull/3340",
+   "date": "2026-12-07"
+  },
+  "https://github.com/classic-terra/core": {
+   "snapshot": "https://web.archive.org/web/20260504071341/https://github.com/classic-terra/core",
+   "date": "2026-05-04"
+  },
+  "https://github.com/cometbft/cometbft/pull/5875": {
+   "snapshot": "https://web.archive.org/web/20261207125535/https://github.com/cometbft/cometbft/pull/5875",
+   "date": "2026-12-07"
+  },
+  "https://github.com/cometbft/cometbft/pull/6028": {
+   "snapshot": "https://web.archive.org/web/20261208123553/https://github.com/cometbft/cometbft/pull/6028",
+   "date": "2026-12-08"
+  },
+  "https://github.com/cosmos/cosmos-sdk/blob/0c3dd0e3eb5413ea86fddaa9e8fbe8c16fda815b/CHANGELOG.md": {
+   "snapshot": "https://web.archive.org/web/20261203154119/https://github.com/cosmos/cosmos-sdk/blob/0c3dd0e3eb5413ea86fddaa9e8fbe8c16fda815b/CHANGELOG.md",
+   "date": "2026-12-03"
+  },
+  "https://github.com/cosmos/cosmos-sdk/blob/64fd208a11fb54f7ffdca1a1290c2cfbbc254e49/crypto/keyring/keyring.go#L213": {
+   "snapshot": "https://web.archive.org/web/20261204062933/https://github.com/cosmos/cosmos-sdk/blob/64fd208a11fb54f7ffdca1a1290c2cfbbc254e49/crypto/keyring/keyring.go#L213",
+   "date": "2026-12-04"
+  },
+  "https://github.com/cosmos/cosmos-sdk/blob/64fd208a11fb54f7ffdca1a1290c2cfbbc254e49/x/auth/ante/sigverify.go#L593-L594": {
+   "snapshot": "https://web.archive.org/web/20261204062933/https://github.com/cosmos/cosmos-sdk/blob/64fd208a11fb54f7ffdca1a1290c2cfbbc254e49/x/auth/ante/sigverify.go#L593-L594",
+   "date": "2026-12-04"
+  },
+  "https://github.com/cosmos/cosmos-sdk/pull/26472": {
+   "snapshot": "https://web.archive.org/web/20261208113421/https://github.com/cosmos/cosmos-sdk/pull/26472",
+   "date": "2026-12-08"
+  },
+  "https://github.com/cosmos/cosmos-sdk/pull/26872": {
+   "snapshot": "https://web.archive.org/web/20261208222520/https://github.com/cosmos/cosmos-sdk/pull/26872",
+   "date": "2026-12-08"
+  },
+  "https://github.com/cosmos/cosmos-sdk/releases/tag/v0.55.0": {
+   "snapshot": "https://web.archive.org/web/20261206070637/https://github.com/cosmos/cosmos-sdk/releases/tag/v0.55.0",
+   "date": "2026-12-06"
+  },
+  "https://github.com/cosmos/gaia/blob/f4e63e3abe4a4ced05533ca572d344bf774a2cad/go.mod#L25": {
+   "snapshot": "https://web.archive.org/web/20261204115406/https://github.com/cosmos/gaia/blob/f4e63e3abe4a4ced05533ca572d344bf774a2cad/go.mod#L25",
+   "date": "2026-12-04"
+  },
+  "https://github.com/cosmos/gaia/pull/4241": {
+   "snapshot": "https://web.archive.org/web/20261207221240/https://github.com/cosmos/gaia/pull/4241",
+   "date": "2026-12-07"
+  },
+  "https://github.com/crypto-org-chain/chain-main": {
+   "snapshot": "https://web.archive.org/web/20260520135325/https://github.com/crypto-org-chain/chain-main",
+   "date": "2026-05-20"
+  },
+  "https://github.com/crypto-org-chain/cronos": {
+   "snapshot": "https://web.archive.org/web/20261008154417/https://github.com/crypto-org-chain/cronos",
+   "date": "2026-10-08"
+  },
+  "https://github.com/crypto-org-chain/cronos/blob/63f2d11859c67885920df88259f56e06f274d546/docs/migrations/v1.8-to-v1.9.md": {
+   "snapshot": "https://web.archive.org/web/20261204115504/https://github.com/crypto-org-chain/cronos/blob/63f2d11859c67885920df88259f56e06f274d546/docs/migrations/v1.8-to-v1.9.md",
+   "date": "2026-12-04"
+  },
+  "https://github.com/crypto-org-chain/cronos/pull/2263": {
+   "snapshot": "https://web.archive.org/web/20261204114934/https://github.com/crypto-org-chain/cronos/pull/2263",
+   "date": "2026-12-04"
+  },
+  "https://github.com/crypto-org-chain/cronos/releases": {
+   "snapshot": "https://web.archive.org/web/20261126123144/https://github.com/crypto-org-chain/cronos/releases",
+   "date": "2026-11-26"
+  },
+  "https://github.com/dashpay/dips": {
+   "snapshot": "https://web.archive.org/web/20260120100513/https://github.com/dashpay/dips",
+   "date": "2026-01-20"
+  },
+  "https://github.com/dashpay/platform/pull/6354": {
+   "snapshot": "https://web.archive.org/web/20261204114910/https://github.com/dashpay/platform/pull/6354",
+   "date": "2026-12-04"
+  },
+  "https://github.com/decred/dcps": {
+   "snapshot": "https://web.archive.org/web/20250825041810/https://github.com/decred/dcps",
+   "date": "2025-08-25"
+  },
+  "https://github.com/decred/dcrd/releases/tag/release-v2.0.0": {
+   "snapshot": "https://web.archive.org/web/20261204115635/https://github.com/decred/dcrd/releases/tag/release-v2.0.0",
+   "date": "2026-12-04"
+  },
+  "https://github.com/decred/vspd/pull/536": {
+   "snapshot": "https://web.archive.org/web/20261204115007/https://github.com/decred/vspd/pull/536",
+   "date": "2026-12-04"
+  },
+  "https://github.com/demlabs-cellframe/cellframe-sdk/blob/efec97eb18b84b4f2705ffe253f35ccb7ac9a015/modules/net/dap_chain_node_cli_cmd.c#L2396-L2401": {
+   "snapshot": "https://web.archive.org/web/20261204115401/https://github.com/demlabs-cellframe/cellframe-sdk/blob/efec97eb18b84b4f2705ffe253f35ccb7ac9a015/modules/net/dap_chain_node_cli_cmd.c#L2396-L2401",
+   "date": "2026-12-04"
+  },
+  "https://github.com/demlabs-cellframe/dap-sdk/blob/0ba2a892e270a844d5d55db612317270896edfa4/crypto/src/sig_dilithium/dilithium_params.h#L30": {
+   "snapshot": "https://web.archive.org/web/20261204115401/https://github.com/demlabs-cellframe/dap-sdk/blob/0ba2a892e270a844d5d55db612317270896edfa4/crypto/src/sig_dilithium/dilithium_params.h#L30",
+   "date": "2026-12-04"
+  },
+  "https://github.com/dfinity/ic/issues?q=quantum": {
+   "snapshot": "https://web.archive.org/web/20261207215242/https://github.com/dfinity/ic/issues?q=quantum",
+   "date": "2026-12-07"
+  },
+  "https://github.com/digital-asset/canton/blob/main/community/app/src/test/scala/com/digitalasset/canton/integration/tests/security/PostQuantumCryptoIntegrationTest.scala": {
+   "snapshot": "https://web.archive.org/web/20261203154119/https://github.com/digital-asset/canton/blob/main/community/app/src/test/scala/com/digitalasset/canton/integration/tests/security/PostQuantumCryptoIntegrationTest.scala",
+   "date": "2026-12-03"
+  },
+  "https://github.com/digital-asset/canton/blob/v3.7.5/community/base/src/main/scala/com/digitalasset/canton/config/CryptoProvider.scala": {
+   "snapshot": "https://web.archive.org/web/20261204115430/https://github.com/digital-asset/canton/blob/v3.7.5/community/base/src/main/scala/com/digitalasset/canton/config/CryptoProvider.scala",
+   "date": "2026-12-04"
+  },
+  "https://github.com/dilithion/dilithion/blob/2afb0e96b064741fa2bfb92d5b9b8c0e61734769/README.md#L44-L46": {
+   "snapshot": "https://web.archive.org/web/20261203154119/https://github.com/dilithion/dilithion/blob/2afb0e96b064741fa2bfb92d5b9b8c0e61734769/README.md#L44-L46",
+   "date": "2026-12-03"
+  },
+  "https://github.com/dilithion/dilithion/blob/2afb0e96b064741fa2bfb92d5b9b8c0e61734769/depends/dilithium/ref/params.h": {
+   "snapshot": "https://web.archive.org/web/20261203154950/https://github.com/dilithion/dilithion/blob/2afb0e96b064741fa2bfb92d5b9b8c0e61734769/depends/dilithium/ref/params.h",
+   "date": "2026-12-03"
+  },
+  "https://github.com/dilithion/dilithion/commit/2afb0e96b064741fa2bfb92d5b9b8c0e61734769": {
+   "snapshot": "https://web.archive.org/web/20261203154950/https://github.com/dilithion/dilithion/commit/2afb0e96b064741fa2bfb92d5b9b8c0e61734769",
+   "date": "2026-12-03"
+  },
+  "https://github.com/dilithion/dilithion/releases/tag/v4.5.1": {
+   "snapshot": "https://web.archive.org/web/20261203154950/https://github.com/dilithion/dilithion/releases/tag/v4.5.1",
+   "date": "2026-12-03"
+  },
+  "https://github.com/discretecoin/discrete/releases/tag/v.0.9.10": {
+   "snapshot": "https://web.archive.org/web/20261204115537/https://github.com/discretecoin/discrete/releases/tag/v.0.9.10",
+   "date": "2026-12-04"
+  },
+  "https://github.com/dogecoinfoundation/libdogecoin/blob/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki": {
+   "snapshot": "https://web.archive.org/web/20261204112412/https://github.com/dogecoinfoundation/libdogecoin/blob/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki",
+   "date": "2026-12-04"
   }
  },
  "tried": {
@@ -603,6 +747,10 @@
   "https://github.com/SystemThreat/xCoin/blob/4e81e950d73e273011594cb7a93babb601b3357b/src/script/interpreter.h#L221-L222": "2026-12-13",
   "https://github.com/abcmint/abcmint/commit/10a7c34": "2026-12-13",
   "https://github.com/cardano-foundation/CIPs/blob/09adeffd14c0d57c9fd6ce0944e9f24be421e634/CIP-0206/README.md": "2026-12-14",
-  "https://github.com/cardano-foundation/CIPs/tree/master/CPS-0027": "2026-12-14"
+  "https://github.com/cardano-foundation/CIPs/tree/master/CPS-0027": "2026-12-14",
+  "https://github.com/cardano-foundation/CIPs/tree/master/CPS-0030": "2026-12-16",
+  "https://github.com/classix-dev/skinnyCAT": "2026-12-16",
+  "https://github.com/cosmos/cosmos-sdk/issues/26954": "2026-12-16",
+  "https://github.com/discretecoin/discrete/commit/95271fc6b72a434014c53308f2820553417527e3": "2026-12-16"
  }
 }
