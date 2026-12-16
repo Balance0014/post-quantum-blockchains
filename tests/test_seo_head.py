@@ -7,8 +7,9 @@
 - one date per chain page: the description's "last checked" date, the FAQPage dateModified, the sitemap lastmod and the
   "Data checked" date in the page header are the same; the home page, its Dataset, llms.txt and llms-full.txt give the
   data date the home page shows;
-- structured data: each object in its own script element; WebSite and Dataset on the home pages; BreadcrumbList and a
-  FAQPage of three questions on every chain page, each question and answer written on the page itself;
+- structured data: each object in its own script element; WebSite, Dataset and a one-question FAQPage on the home pages;
+  BreadcrumbList and a FAQPage of four questions on every chain page (the last is the searcher's own, "Is Bitcoin quantum
+  safe?", answered with facts: tests/test_search_answers.py), each question and answer written on the page itself;
 - llms-full.txt lists every chain with its stage, basis, check date and page, and carries the credit.
 
 Also the description trimmer (build_site.fit_text) on small cases. Runs without network (Node renders the pages):
@@ -233,7 +234,7 @@ class BuiltSite(unittest.TestCase):
             self.assertEqual(types['WebSite']['inLanguage'], 'zh-Hans' if lang == 'zh' else 'en')
             self.assertIn('Dataset', types)
 
-    def test_chain_pages_have_breadcrumbs_and_three_questions_written_on_the_page(self):
+    def test_chain_pages_have_breadcrumbs_and_four_questions_written_on_the_page(self):
         for (cid, lang), page in self.pages.items():
             with self.subTest(chain=cid, lang=lang):
                 pre = 'zh/' if lang == 'zh' else ''
@@ -242,7 +243,7 @@ class BuiltSite(unittest.TestCase):
                 self.assertEqual([x['item'] for x in crumbs], [O + pre, f'{O}{pre}chains/{cid}/'])
                 self.assertEqual([x['position'] for x in crumbs], [1, 2])
                 qs = by['FAQPage']['mainEntity']
-                self.assertEqual(len(qs), 3, [q['name'] for q in qs])
+                self.assertEqual(len(qs), 4, [q['name'] for q in qs])
                 text = shown(page)
                 for i, q in enumerate(qs):
                     self.assertIn(q['name'], text)
