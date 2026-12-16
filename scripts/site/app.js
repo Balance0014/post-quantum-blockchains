@@ -389,7 +389,7 @@ const UI = {
     fx_add: "A chain is missing", fx_add_d: "Name it and link its code, its network and the post-quantum work it has shipped.", fx_add_b: "Request a listing",
     fx_fix: "A stage or a fact is wrong", fx_fix_d: "Say what should change and link the primary source: code at a fixed version, a release, on-chain data or the proposal itself.", fx_fix_b: "Report a correction",
     fx_rules: "What counts as evidence", fx_rules_l: ["Running code, on-chain parameters and proposals in a project's own proposal process set a stage.", "A project's own statement alone reaches stage 1 at most.", "Media articles and posts are leads, not evidence.", "When we change a stage, the change and its source go on the chain's page and into the change log."],
-    share: "Share", sh_page: "Share", sh_to: "Share to", sh_more: "More…", sh_link: "Text and link", sh_img_alt: "The image that goes out with your share", sh_save: "Save image", sh_xnote: "X shows this image after you post, not in the composer", sh_copy_l: "Copy link", sh_style: "Change style", sh_text: "Ready-made text", sh_hold: "Press and hold the image to save it.", sh_close: "Close", sh_wait: "Drawing the image…", sh_saved: "Saved",  sh_paste: "Text copied: paste it into your LinkedIn post", sh_dl: "Download", crd_v: (v) => `data v${v}`, crd_id: "ID", cite_b: "Copy citation", cite_one: "One line", cite_pop: "Copy a citation",
+    share: "Share", sh_page: "Share", sh_to: "Share to", sh_more: "More…", sh_link: "Text and link", sh_img_alt: "The image that goes out with your share", sh_save: "Save image", sh_xnote: "X may not show this image until you post", sh_copy_l: "Copy link", sh_style: "Change style", sh_text: "Ready-made text", sh_hold: "Press and hold the image to save it.", sh_close: "Close", sh_wait: "Drawing the image…", sh_saved: "Saved",  sh_paste: "Text copied: paste it into your LinkedIn post", sh_dl: "Download", crd_v: (v) => `data v${v}`, crd_id: "ID", cite_b: "Copy citation", cite_one: "One line", cite_pop: "Copy a citation",
     cite_line: (u, d, v) => `Data: Post-Quantum Blockchains (${u}) · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014), data checked ${d}, data version ${v}.`,
     shot_l1: "Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · @balance0014", shot_l2: (d, v, id) => `Data as of ${d} · data version ${v} · chart ${id} · Free to quote with a credit`,
     card_l1: (nm, s, sn) => [nm, `: stage ${s} · ${sn}`], card_l2: (d) => `Data checked ${d} · github.com/Balance0014/post-quantum-blockchains`, card_id: "Chart",
@@ -737,7 +737,7 @@ const UI = {
     fx_add: "漏了一条链", fx_add_d: "写上名字，附上它的代码、网络和已经上线的抗量子功能。", fx_add_b: "申请收录",
     fx_fix: "阶段或事实写错了", fx_fix_d: "写清哪里该改，附上一手出处：固定版本的代码、版本发布、链上数据或提案原文。", fx_fix_b: "提交纠错",
     fx_rules: "什么算证据", fx_rules_l: ["在跑的代码、链上参数、项目自己提案流程里的提案，才能评定阶段。", "只有项目方自己的说法，最多到阶段 1。", "媒体文章和帖子只当线索，不当证据。", "调整阶段时，改动和出处都写在链页上，并记进更新记录。"],
-    share: "分享", sh_page: "分享", sh_to: "分享到", sh_more: "更多…", sh_link: "文字和链接", sh_img_alt: "随这次分享发出的图片", sh_save: "保存图片", sh_xnote: "X 的发帖框里看不到这张图，发出后会自动显示", sh_copy_l: "复制链接", sh_style: "改样式", sh_text: "现成的文字", sh_hold: "长按图片即可保存。", sh_close: "关闭", sh_wait: "正在画图…", sh_saved: "已保存",  sh_paste: "文字已复制，粘贴到领英帖子里", sh_dl: "下载", crd_v: (v) => `数据版本 v${v}`, crd_id: "编号", cite_b: "复制引用", cite_one: "一句话", cite_pop: "复制引用",
+    share: "分享", sh_page: "分享", sh_to: "分享到", sh_more: "更多…", sh_link: "文字和链接", sh_img_alt: "随这次分享发出的图片", sh_save: "保存图片", sh_xnote: "X 的发帖框里可能不显示这张图，发出后会自动显示", sh_copy_l: "复制链接", sh_style: "改样式", sh_text: "现成的文字", sh_hold: "长按图片即可保存。", sh_close: "关闭", sh_wait: "正在画图…", sh_saved: "已保存",  sh_paste: "文字已复制，粘贴到领英帖子里", sh_dl: "下载", crd_v: (v) => `数据版本 v${v}`, crd_id: "编号", cite_b: "复制引用", cite_one: "一句话", cite_pop: "复制引用",
     cite_line: (u, d, v) => `出处：抗量子区块链进度表（${u}） · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014），数据核对 ${d}，数据版本 ${v}。`,
     shot_l1: "抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · @balance0014", shot_l2: (d, v, id) => `数据截至 ${d} · 数据版本 ${v} · 图号 ${id} · 引用注明出处即可`,
     card_l1: (nm, s, sn) => [nm, `：阶段 ${s} · ${sn}`], card_l2: (d) => `数据核对 ${d} · github.com/Balance0014/post-quantum-blockchains`, card_id: "图号",
@@ -4072,17 +4072,21 @@ function renderAttention() {
    (#v?range=5y&gran=m, which the page reads: VSTEP). The image maker takes the same two choices (k=attention&r=5y&i=m). */
 const ATT_RANGES = ["2y", "5y", "all"], ATT_GRANS = ["w", "m"];
 const attSeries = () => D.att ? { weeks: D.att.weeks, months: D.att.months } : D.attc;
+/* the complete weeks or months in the range chosen, and the period still running (a week or month not over, with the data it has so far) */
 function attRows(range, gran) {
-  const S = attSeries(), src = (gran === "m" ? S.months : S.weeks).filter((r) => r[5]), per = gran === "m" ? 12 : 52;
-  return range === "all" ? src : src.slice(-(range === "2y" ? 2 : 5) * per);
+  const S = attSeries(), all = gran === "m" ? S.months : S.weeks, per = gran === "m" ? 12 : 52, src = all.filter((r) => r[5]);
+  return { rows: range === "all" ? src : src.slice(-(range === "2y" ? 2 : 5) * per), run: all.filter((r) => !r[5]).pop() || null };
 }
 function attFacts(range, gran) {
-  const rs = attRows(range, gran), tot = rs.map((r) => r[1] + r[2] + r[3]);
+  const { rows: done, run } = attRows(range, gran), tot = (r) => r[1] + r[2] + r[3], flagged = (r) => !!r[6];
   /* the busiest, as the page counts peaks: a flagged week (spam, no matching news) is drawn but never the answer; a month with a flagged week in it likewise */
-  const ok = rs.map((r) => !r[6]); if (!ok.some(Boolean)) ok.fill(true);
-  let pk = ok.indexOf(true); tot.forEach((v, i) => { if (ok[i] && v >= tot[pk]) pk = i; });
-  const w = rs[pk][0], day = (d) => lang === "zh" ? `${+d.slice(0, 4)} 年 ${+d.slice(5, 7)} 月 ${+d.slice(8, 10)} 日` : fmtDate(d);
-  return { t: "attc", r: range, g: gran, y0: +rs[0][0].slice(0, 4), n: N0(tot[pk]), d: gran === "m" ? L("at_month")(+w.slice(0, 4), +w.slice(5, 7)) : day(w), at: pk,
+  const best = Math.max(-1, ...done.filter((r) => !flagged(r)).map(tot));
+  /* the period still running is the busiest when it is already above every complete one: said as unfinished, with the last day of data, and drawn */
+  const running = !!run && !flagged(run) && tot(run) > best, rs = running ? [...done, run] : done, ts = rs.map(tot);
+  const ok = rs.map((r) => !flagged(r)); if (!ok.some(Boolean)) ok.fill(true);
+  let pk = ok.indexOf(true); ts.forEach((v, i) => { if (ok[i] && v >= ts[pk]) pk = i; });
+  const end = D.att ? D.att.end : D.attc.end, w = rs[pk][0], day = (d) => lang === "zh" ? `${+d.slice(0, 4)} 年 ${+d.slice(5, 7)} 月 ${+d.slice(8, 10)} 日` : fmtDate(d);
+  return { t: "attc", r: range, g: gran, y0: +rs[0][0].slice(0, 4), n: N0(ts[pk]), d: gran === "m" ? L("at_month")(+w.slice(0, 4), +w.slice(5, 7)) : day(w), at: pk, ...(running && pk === rs.length - 1 ? { run: 1, to: lang === "zh" ? `${+end.slice(8, 10)} 日` : fmtDate(end).replace(/ \d{4}$/, "") } : {}),
     v: rs.map((r) => [r[1], r[2], r[3]]), yr: rs.reduce((o, r, i) => { const y = r[0].slice(0, 4); if (!o.length || o[o.length - 1][1] !== y) o.push([i, y]); return o; }, []) };
 }
 const attLink = (range, gran) => { const q = [range !== "2y" && `range=${range}`, gran !== "w" && `gran=${gran}`].filter(Boolean); return `${D.site_url}attention/${q.length ? "#v?" + q.join("&") : ""}`; };

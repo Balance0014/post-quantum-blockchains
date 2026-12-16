@@ -3,7 +3,7 @@
  "checked_at": "2026-12-16",
  "sources": {
   "Federal Register API": "read 36 items",
-  "CSRC publication search": "could not read: HTTPError: HTTP Error 503: Service Unavailable",
+  "CSRC publication search": "read 32 items",
   "NIST news RSS": "read 1 items"
  },
  "candidates": [],

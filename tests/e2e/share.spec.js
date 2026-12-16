@@ -67,7 +67,7 @@ test.describe('Share', () => {
       await expect(pop.locator('[data-cpl]')).toBeVisible();
       // X's composer does not show the link image before posting: one short line says so (about X only), under the platform row
       await expect(pop.locator('.sp-xnote')).toHaveCount(1);
-      await expect(pop.locator('.sp-xnote')).toHaveText(lang === 'zh' ? 'X 的发帖框里看不到这张图，发出后会自动显示' : 'X shows this image after you post, not in the composer');
+      await expect(pop.locator('.sp-xnote')).toHaveText(lang === 'zh' ? 'X 的发帖框里可能不显示这张图，发出后会自动显示' : 'X may not show this image until you post');
       await expect(pop.locator('.sp-xnote')).toBeVisible();
       expect(await pop.evaluate((p) => p.querySelector('.sp-net').nextElementSibling.classList.contains('sp-xnote')), 'the line sits right under the platform row').toBe(true);
     });
@@ -358,6 +358,23 @@ const savedPNG = async (page, pop) => {
   expect(buf.subarray(1, 4).toString(), 'a PNG file').toBe('PNG');
   return [buf.readUInt32BE(16), buf.readUInt32BE(20)];
 };
+
+// 0.7.13: the busiest week or month, worked out again here from the daily counts (data/attention/x_daily.json and flags.json), the running
+// week or month included. Complete periods fill the range (2y, 5y, all); the running one counts when it is above every complete one.
+const attPeak = (range, gran) => {
+  const days = JSON.parse(fs.readFileSync(require('path').join(__dirname, '../../data/attention/x_daily.json'), 'utf8')).days;
+  const flags = new Set(JSON.parse(fs.readFileSync(require('path').join(__dirname, '../../data/attention/flags.json'), 'utf8')).flags.map((f) => f.week));
+  const mon = (d) => { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() - ((t.getUTCDay() + 6) % 7)); return t.toISOString().slice(0, 10); };
+  const last = days[days.length - 1].date, per = new Map(), n = new Map();
+  for (const x of days) { const k = gran === 'm' ? x.date.slice(0, 7) : mon(x.date); per.set(k, (per.get(k) || 0) + x.all); n.set(k, (n.get(k) || 0) + 1); }
+  const flagged = (k) => gran === 'm' ? [...flags].some((w) => w.slice(0, 7) === k) : flags.has(k);
+  const full = (k) => gran === 'm' ? n.get(k) === new Date(Date.UTC(+k.slice(0, 4), +k.slice(5, 7), 0)).getUTCDate() : n.get(k) === 7;
+  const keys = [...per.keys()].sort(), done = keys.filter(full), run = keys.filter((k) => !full(k)).pop();
+  const perN = gran === 'm' ? 12 : 52, inRange = range === 'all' ? done : done.slice(-(range === '2y' ? 2 : 5) * perN);
+  const best = Math.max(...inRange.filter((k) => !flagged(k)).map((k) => per.get(k)));
+  const running = run !== undefined && !flagged(run) && per.get(run) > best;
+  return { n: running ? per.get(run) : best, running, key: running ? run : inRange.filter((k) => !flagged(k) && per.get(k) === best)[0], last, per, inRange, flagged };
+};
 const panelSays = (pop) => pop.evaluate((p) => ({ u: p.dataset.u, t: p.dataset.t }));
 
 test.describe('One Share button and one panel (0.7.13)', () => {
@@ -456,10 +473,11 @@ test.describe('One Share button and one panel (0.7.13)', () => {
       const pic = await pictureOf(pop), { u: link, t } = await panelSays(pop);
       expect(pic.src.startsWith('blob:') && pic.w === 1200 && pic.h === 630 && pic.colours > 12, JSON.stringify(pic)).toBe(true);
       // the number in the text is the busiest week or month of the complete, unflagged data in the range, worked out here again
-      const peak = await page.evaluate(([r, g]) => { const rows = (g === 'm' ? D.att.months : D.att.weeks).filter((x) => x[5]), per = g === 'm' ? 12 : 52, rs = r === 'all' ? rows : rows.slice(-(r === '2y' ? 2 : 5) * per);
-        return Math.max(...rs.filter((x) => !x[6]).map((x) => x[1] + x[2] + x[3])); }, [range, gran]);
+      const want = attPeak(range, gran), peak = want.n;
       expect(t.split('\n')[0], 'the conclusion has the number').toContain(peak.toLocaleString('en-US'));
-      expect(t.split('\n')[0]).toMatch(lang === 'zh' ? (gran === 'm' ? /一个月/ : /一周/) : (gran === 'm' ? /in one month/ : /in one week/));
+      // a running week or month that is already above every complete one is the busiest, said as unfinished; otherwise the statement stands as before
+      if (want.running) expect(t.split('\n')[0]).toMatch(lang === 'zh' ? /已有 .* 条.*还没过完/ : /so far.*not over yet/);
+      else expect(t.split('\n')[0]).toMatch(lang === 'zh' ? (gran === 'm' ? /一个月/ : /一周/) : (gran === 'm' ? /in one month/ : /in one week/));
       expect(sayFaults(t, lang === 'zh')).toEqual([]);
       const texts = await page.evaluate(() => window.PQCards.texts);
       expect(texts.join(' '), 'the image prints the number').toContain(peak.toLocaleString('en-US'));
@@ -625,4 +643,35 @@ test('The facts behind a page\'s image and behind its text are identical on ever
     if (o.say !== said || !o.url.endsWith(`/view/${slug}/`)) bad.push(`${pre}#chains?${k}=${v}: the list's Share says ${JSON.stringify((o.say || '').split('\n')[0])} for ${o.url}, /view/${slug}/ says ${JSON.stringify(said.split('\n')[0])}`);
   }
   expect(bad, `${bad.length} disagreements (${jobs.length} chain and designer pages, ${hitsChecked} designer search hits, ${views.length} filters)`).toEqual([]);
+});
+
+// 0.7.13: no image, text or maker style says "busiest" about a period that a shorter or still-running one in the same data disproves.
+// All 12 combinations (range 2y, 5y, all; week, month; en, zh): the facts behind the image and the text carry the peak worked out again from
+// the daily counts, the running period included, and a month's peak is never below any week that lies wholly inside the range's months.
+test('Attention share image and text: the busiest period is recomputed from the daily data, the running week or month included (0.7.13)', async ({ page, browserName, isMobile, lang }) => {
+  test.skip(browserName !== 'chromium' || isMobile, 'a data rule: one pass per language');
+  await page.goto(lang === 'zh' ? 'zh/make/' : 'make/');
+  await expect(page.locator('#mk-dl')).toBeEnabled({ timeout: 20000 });
+  const out = [];
+  for (const range of ['2y', '5y', 'all']) {
+    const peaks = {};
+    for (const gran of ['w', 'm']) {
+      const want = attPeak(range, gran), got = await page.evaluate(([r, g]) => { const f = attFacts(r, g), o = PQSay.of(f); return { f, post: o.post, h: o.h, sub: [].concat(o.sub || []).join(' ') }; }, [range, gran]);
+      peaks[gran] = want.n;
+      if (got.f.n !== want.n.toLocaleString('en-US')) out.push(`${range}/${gran}: image facts say ${got.f.n}, the daily data say ${want.n.toLocaleString('en-US')}`);
+      if (!!got.f.run !== want.running) out.push(`${range}/${gran}: running period ${want.running ? 'is' : 'is not'} the busiest, the facts say ${!!got.f.run}`);
+      if (!got.post.includes(want.n.toLocaleString('en-US'))) out.push(`${range}/${gran}: the text lacks ${want.n}`);
+      if (want.running && !(lang === 'zh' ? /还没过完/ : /so far|not over/).test(got.post + got.sub)) out.push(`${range}/${gran}: the running period is not said to be unfinished`);
+      if (!want.running && /so far|还没过完/.test(got.post)) out.push(`${range}/${gran}: says unfinished about a complete period`);
+      if (want.running && got.f.v.length !== want.inRange.length + 1) out.push(`${range}/${gran}: the running period is not drawn`);
+      // the sentence's date is the period the number belongs to
+      if (gran === 'm' && want.running && !got.post.includes(lang === 'zh' ? `${+want.key.slice(0, 4)} 年 ${+want.key.slice(5)} 月` : new Date(want.key + '-15T00:00:00Z').toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }))) out.push(`${range}/${gran}: wrong month named: ${got.post}`);
+    }
+    // a month holds every week that lies wholly in it: the month peak is never below such a week
+    const wk = attPeak(range, 'w'), mo = attPeak(range, 'm'), firstMonth = (mo.inRange[0] || '0000-00'), inside = [];
+    for (const [k] of wk.per) { const end = new Date(k + 'T00:00:00Z'); end.setUTCDate(end.getUTCDate() + 6); const e = end.toISOString().slice(0, 10); if (k.slice(0, 7) === e.slice(0, 7) && k.slice(0, 7) >= firstMonth && !wk.flagged(k) && !mo.flagged(k.slice(0, 7))) inside.push([k, wk.per.get(k)]); }
+    const worst = Math.max(...inside.map((x) => x[1]), 0);
+    if (mo.n < worst) out.push(`${range}: the month peak ${mo.n} is below a week inside a month, ${worst}`);
+  }
+  expect(out).toEqual([]);
 });

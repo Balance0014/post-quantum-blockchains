@@ -14,6 +14,7 @@ BASE_URL defaults to the published site (https://balance0014.github.io/post-quan
     answers as an image (12-10): all of the current version and a random sample of the older ones (the seed is printed; --seed repeats
     it), paced, a 429 waits for Retry-After and, if it persists, counts as "not checked", never as "stopped answering"; a 404 or a
     non-image answer fails, and so does a run that could check fewer than 80% of what it picked (12-15). --no-og skips this part.
+A 5xx or no answer is asked once more after 20 seconds; failing twice fails the run, and a recovered address is listed.
 Exit 0 when everything passes, 1 otherwise. Needs only the standard library; asks for no x.com address.
 """
 import argparse
@@ -22,6 +23,7 @@ import html
 import json
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -31,6 +33,26 @@ import og_published as OGP
 DEFAULT = 'https://balance0014.github.io/post-quantum-blockchains/'
 
 
+RETRY_WAIT = 20  # seconds
+BLIPS = []  # addresses that answered only on the second try, printed at the end of the run
+
+
+def once_more(fetch):
+    """12-17: ask a second time, RETRY_WAIT seconds later, after a 5xx or no answer (3 of about 3,000 requests got a passing 503
+    from GitHub Pages). An address that fails twice is still a failure; one that recovers is listed, not hidden. A 404 is final."""
+    def run(url, *a, **k):
+        first = fetch(url, *a, **k)
+        if first[0] and first[0] < 500:
+            return first
+        time.sleep(RETRY_WAIT)
+        second = fetch(url, *a, **k)
+        if second[0] == 200:
+            BLIPS.append(f'{url} answered {first[0]}, then 200')
+        return second
+    return run
+
+
+@once_more
 def get(url, ua='pq-blockchains-smoke/1.0'):
     req = urllib.request.Request(url, headers={'User-Agent': ua})
     try:
@@ -42,6 +64,7 @@ def get(url, ua='pq-blockchains-smoke/1.0'):
         return 0, str(e)
 
 
+@once_more
 def head(url, ua='pq-blockchains-smoke/1.0'):
     """The status and content type of an address (GET, as some hosts refuse HEAD), without reading the body."""
     req = urllib.request.Request(url, headers={'User-Agent': ua})
@@ -154,6 +177,10 @@ def main():
             print(f'ok   the site serves the expected version {args.version}')
     if not args.no_og:
         problems += og_image_problems(base, args.seed)
+    if BLIPS:
+        print(f'note {len(BLIPS)} address(es) answered only on the second try:')
+        for b in BLIPS[:20]:
+            print(f'     {b}')
     if problems:
         print('\nFAILED:\n- ' + '\n- '.join(problems))
         return 1

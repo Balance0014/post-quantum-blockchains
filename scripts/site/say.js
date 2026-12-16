@@ -233,11 +233,20 @@ const PQSay = (() => {
        series, yr the year marks, at the busiest one */
     attc: (f) => {
       const mo = f.g === "m", R = z({ "2y": "近 2 年里", "5y": "近 5 年里", all: `${f.y0} 年以来` }[f.r], { "2y": "in the last 2 years", "5y": "in the last 5 years", all: `since ${f.y0}` }[f.r]);
-      const en = { w: ["week"], m: ["month"] }[f.g];
+      const en = { w: ["week"], m: ["month"] }[f.g], key = [z("英文", "English"), z("中文", "Chinese"), z("其他语言", "Other languages")];
+      const fig = { k: "lines", v: f.v, yr: f.yr, at: f.at, key };
+      if (f.run) { /* the period still running is already the busiest: said as unfinished, with the last day of data */
+        const P = mo ? f.d : z(`从 ${f.d} 起的一周`, `the week of ${f.d}`);
+        return { tone: "v", fig,
+          h: z(`X 上聊量子和加密的帖子\n${mo ? "这个月" : "这一周"}已有 [${f.n} 条]`, `Posts on X about quantum and crypto have hit [${f.n} in the ${en[0]} so far]`),
+          sub: [z(`${P}，${R}最多，还没过完（数据到 ${f.to}）`, `${P[0].toUpperCase() + P.slice(1)}, so far the busiest ${en[0]} ${R} (data to ${f.to})`), z(`${R}最多，还没过完`, `So far the busiest ${en[0]} ${R}`)],
+          t: z(`X 上聊量子和加密的帖子，${P}已有 ${f.n} 条（数据到 ${f.to}），是${R}最多的${mo ? "一个月" : "一周"}，${mo ? "这个月" : "这一周"}还没过完。`, `Posts on X about quantum and crypto have already reached ${f.n} in ${P} so far (data to ${f.to}), the most in any ${en[0]} ${R}, and the ${en[0]} is not over yet.`),
+          q: z("每次高峰背后发生了什么：", "What was behind each peak:") };
+      }
       return { tone: "v",
         h: z(`X 上聊量子和加密的帖子\n最多的一${mo ? "个月" : "周"}有 [${f.n} 条]`, `Posts on X about quantum and crypto peaked at [${f.n} in one ${en[0]}]`),
         sub: [z(`${R}，${mo ? f.d : `从 ${f.d} 起的一周`}最多`, `${mo ? f.d : `The week of ${f.d}`} was the busiest ${en[0]} ${R}`), z(`${R}最多的${mo ? "月" : "一周"}：${f.d}`, `Busiest ${en[0]} ${R}: ${f.d}`)],
-        fig: { k: "lines", v: f.v, yr: f.yr, at: f.at, key: [z("英文", "English"), z("中文", "Chinese"), z("其他语言", "Other languages")] },
+        fig,
         t: z(`X 上聊量子和加密的帖子，${R}最多的一${mo ? "个月" : "周"}有 ${f.n} 条（${mo ? f.d : `从 ${f.d} 起`}）。`, `Posts on X about quantum and crypto peaked at ${f.n} in one ${en[0]} (${mo ? f.d : `the week of ${f.d}`}), the most ${R}.`),
         q: z("每次高峰背后发生了什么：", "What was behind each peak:") };
     },

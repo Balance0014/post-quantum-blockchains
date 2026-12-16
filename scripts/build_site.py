@@ -2634,7 +2634,10 @@ def main():
         # a filter that leaves one chain shares that chain's facts, as /view/<filter>/ says them (the home list has no card data of its own)
         home['solo'] = {v['id']: S.mini(v, lang) for v in views if v['id'] in {x['ids'][0] for x in vindex if len(x['ids']) == 1}}
         # 0.7.13: the attention chart is one of the maker's styles; it draws from the complete weeks and months (the same rows the page's chart has)
-        attc = {'weeks': [r[:7] for r in att['weeks'] if r[5]], 'months': [r[:7] for r in att['months'] if r[5]]} if att else None
+        # the complete ones and the period still running (its last week or month, not over): a running period that is already the busiest is said so
+        attc = {'weeks': [r[:7] for r in att['weeks'] if r[5]] + [r[:7] for r in att['weeks'][-1:] if not r[5]],
+                'months': [r[:7] for r in att['months'] if r[5]] + [r[:7] for r in att['months'][-1:] if not r[5]],
+                'end': att['last7']['to']} if att else None
         pages.append((lang, 'make/', dict(common, page='make', chains=list(cv.values()), flash=flash, gov=gov, **({'attc': attc} if attc else {})), '', '', None))
         # /compare/ lists the largest chains with a link to each pair among them (the pairs that are indexed, COMPARE_INDEXED)
         cmp_ids = [v['id'] for v in S.top20(views)][:COMPARE_INDEXED]
