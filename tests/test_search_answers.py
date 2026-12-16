@@ -206,7 +206,7 @@ class SearchAnswers(unittest.TestCase):
                     self.assertIn(f"({self.n[5]} by default, {self.n[4]} as an opt-in); {self.n[3]} are on a public testnet only, {self.n[2]} have a proposal, "
                                   f"{self.n[1]} are at research and {self.n[0]} have nothing public", head[0])
                 else:
-                    self.assertIn(f'{n} 条链里有 {use} 条主网上能用抗量子签名', head[0])
+                    self.assertIn(f'收录的 {n} 条链里，有 {use} 条的主网能用抗量子签名', head[0])
                     self.assertIn(f"{use} 条主网上持币人今天就能用（{self.n[5]} 条默认使用，{self.n[4]} 条需要自己选用）；{self.n[3]} 条只在测试网上，{self.n[2]} 条只有提案，"
                                   f"{self.n[1]} 条只有研究，{self.n[0]} 条暂无公开进展", head[0])
                 self.assertIn(self.asof, head[0])

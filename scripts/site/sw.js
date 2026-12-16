@@ -97,6 +97,9 @@ async function asset(e) {
 self.addEventListener("fetch", (e) => {
   const req = e.request, u = new URL(req.url);
   if (req.method !== "GET" || u.origin !== self.location.origin || !u.pathname.startsWith(scope)) return;
+  /* llms.txt, zh/llms.txt, sitemap.xml and the data files are plain files that people and crawlers open on their own: never saved,
+     never answered with the HTML error page or a saved copy; the browser asks the host every time */
+  if (/\.(txt|xml|json|csv)$/.test(u.pathname)) return;
   if (req.mode === "navigate") e.respondWith(page(e));
   else if (u.pathname.startsWith(scope + "assets/")) e.respondWith(asset(e));
 });
