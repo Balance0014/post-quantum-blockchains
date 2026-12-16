@@ -48,7 +48,8 @@ jobs:
           retention-days: 1
   # One job per engine, project and shard, side by side; each job installs only its own browser (欠账总表 §5.4). Per project the
   # tests took (test-minutes on 0.7.10, a run of 4 workers): Chromium 6 to 8 each, Firefox 8 (English) and 12 (Chinese), WebKit 18 to
-  # 20 each, so WebKit runs each project in 2 shards (Playwright --shard, test by test), Firefox Chinese in 2, and the rest whole. Every
+  # 20 each; WebKit keeps its 4 shards over both projects (the way it ran on 0.7.10: its Back-navigation tests fail in WebKit when the
+  # two projects are split apart, 12-16), Firefox Chinese runs in 2 shards (Playwright --shard, test by test) and the rest whole. Every
   # test still runs once: the shards of a project add up to the project, and the projects add up to the eight.
   e2e:
     name: e2e (${{ matrix.id }})
@@ -63,10 +64,10 @@ jobs:
           - { id: chromium zh-desktop, engine: chromium, args: '--project=zh-desktop' }
           - { id: chromium en-phone, engine: chromium, args: '--project=en-phone' }
           - { id: chromium zh-phone, engine: chromium, args: '--project=zh-phone' }
-          - { id: webkit en-iphone 1/2, engine: webkit, args: '--project=webkit-en-iphone --shard=1/2' }
-          - { id: webkit en-iphone 2/2, engine: webkit, args: '--project=webkit-en-iphone --shard=2/2' }
-          - { id: webkit zh-iphone 1/2, engine: webkit, args: '--project=webkit-zh-iphone --shard=1/2' }
-          - { id: webkit zh-iphone 2/2, engine: webkit, args: '--project=webkit-zh-iphone --shard=2/2' }
+          - { id: webkit 1/4, engine: webkit, args: '--project=webkit-en-iphone --project=webkit-zh-iphone --shard=1/4' }
+          - { id: webkit 2/4, engine: webkit, args: '--project=webkit-en-iphone --project=webkit-zh-iphone --shard=2/4' }
+          - { id: webkit 3/4, engine: webkit, args: '--project=webkit-en-iphone --project=webkit-zh-iphone --shard=3/4' }
+          - { id: webkit 4/4, engine: webkit, args: '--project=webkit-en-iphone --project=webkit-zh-iphone --shard=4/4' }
           - { id: firefox en-desktop, engine: firefox, args: '--project=firefox-en-desktop' }
           - { id: firefox zh-desktop 1/2, engine: firefox, args: '--project=firefox-zh-desktop --shard=1/2' }
           - { id: firefox zh-desktop 2/2, engine: firefox, args: '--project=firefox-zh-desktop --shard=2/2' }
