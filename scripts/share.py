@@ -177,14 +177,11 @@ def _cap(views):
     return sorted(views, key=lambda v: (v['rank'] is None, v['rank'] or 0, v['name']))
 
 
-# the rounds of NIST's calls, furthest first: which of a designer's schemes the card names
-_STEPS = ('standard', 'on3', 'r3f', 'r3a', 'on2', 'r2', 'on1', 'r1', 'wd')
-
-
 def designer_facts(card):
-    """One designer's facts from their page's card (build_site.designer_card): how many schemes, and the one that went furthest."""
-    top = min(card['g'], key=lambda g: (_STEPS.index(g[1]), not g[3]))
-    return {'t': 'des', 'n': card['n'], 'g': len(card['g']), 'top': [top[0], top[1], bool(top[3])],
+    """One designer's facts from their page's card (build_site.designer_card): the list of schemes with the round each reached. Which
+    scheme or schemes the words name is decided in one place, say.js (PQSay.desFacts and dzTop), for the card and the page alike;
+    this record has the same shape and order as PQSay.desFacts makes (tests/test_share_facts.py compares them)."""
+    return {'t': 'des', 'n': card['n'], 'g': len(card['g']), 'gs': sorted([g[0], g[1], bool(g[3])] for g in card['g']),
             'solo': all(g[4] == 1 for g in card['g']), 'ch': len(card['ids'])}
 
 

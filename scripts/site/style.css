@@ -1375,11 +1375,8 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
   .kpi.xk .xk-n{display:none} /* "claims only" is in the figure's definition (ⓘ) */
   /* the list: search, sort and a "Filter" button on one line; filters and legend live in the sheet */
   .toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"q acts" "sort f";gap:var(--sp-2)}
-  /* the list's share and image links as two icons beside the search, not a row of their own (CI 12-10: that row put the
-     first coin past two screens); their names stay for screen readers */
+  /* the list's Share button beside the search, not a row of their own (CI 12-10: that row put the first coin past two screens) */
   .toolbar .search{grid-area:q}.toolbar .tb-acts{grid-area:acts;flex-wrap:nowrap}.toolbar #sortdd{grid-area:sort}.toolbar .fopen{grid-area:f}
-  .tb-acts .btn{min-width:44px;min-height:44px;padding:0;justify-content:center}
-  .tb-acts .btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .toolbar .search input{min-height:44px;font-size:16px}
   .fopen{display:inline-flex;min-height:44px}
   .fsheet{position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:86dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:0;background:var(--surface);border-radius:var(--r-xl,18px) var(--r-xl,18px) 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.25);transform:translateY(105%);visibility:hidden;transition:transform 220ms ease,visibility 0s linear 220ms}
@@ -1517,7 +1514,7 @@ section.arch-i{margin-block:var(--sp-6)}
 .att-stats .card .note-small{color:var(--ink-3)}
 .att-fig{display:grid;gap:var(--sp-3);padding:var(--sp-5);min-width:0}
 .att-fig-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--sp-3)}
-.att-fig-h h2{font-size:19px;margin:0}
+.att-fig-h h2{font-size:19px;margin:0}.att-hd{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3)}
 .att-ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 /* the range buttons and the scale buttons each stay together; on a narrow screen the scale pair moves to its own line */
 .att-g{display:inline-flex;gap:6px;align-items:center}
@@ -1649,6 +1646,19 @@ body:has(.fsheet.open) .totop{display:none}
 .share-b:hover,.share-b[aria-expanded="true"]{color:var(--ink);border-color:var(--ink-3)}
 .share-b:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .share-pop{position:absolute;left:0;bottom:calc(100% + 6px);z-index:55;width:min(420px,calc(100vw - 24px));max-height:min(72vh,640px);overflow:auto;display:grid;gap:var(--sp-3);padding:var(--sp-4);background:var(--surface);border:1px solid var(--line-2);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.35);color:var(--ink);font-size:var(--t-sm);text-align:left}
+/* 0.7.13: one Share panel: the image that goes out in a box of one fixed shape, X, Telegram, Reddit and LinkedIn, then copy link,
+   save image and change style; the older rows (ready-made text, downloads, citation, embed) stay below, small */
+.share-pop{grid-auto-rows:max-content} /* a row never shrinks under the panel's height limit: the picture box once ran over the buttons below it */
+.sp-top{display:none}
+.sp-img{margin:0;position:relative;aspect-ratio:1200/630;overflow:hidden;border-radius:8px;border:1px solid var(--line);background:var(--sunk)}
+.sp-img img{display:block;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .15s}
+.sp-img[data-ready="1"] img{opacity:1}
+.sp-wait{position:absolute;inset:0;display:grid;place-items:center;padding:var(--sp-3);text-align:center;font-size:var(--t-xs);color:var(--ink-3)}
+.sp-wait:empty,.sp-wait[hidden],.sp-img[data-ready="1"] .sp-wait{display:none}
+.sp-r.sp-act{display:flex;flex-wrap:wrap;gap:6px}.sp-act .btn{text-decoration:none}.sp-act .btn svg{flex:none}
+.sp-hold,.sp-xnote{margin:0}
+.sp-txt > summary{min-height:32px}
+.share-pop:focus{outline:none}
 .sp-r{display:grid;gap:6px}
 .sp-r > b,.sp-cite > summary b{font-size:var(--t-xs);font-weight:600;color:var(--ink-2);letter-spacing:.02em}
 .sp-src{margin:0;color:var(--ink-3)}
@@ -1672,8 +1682,15 @@ body:has(.fsheet.open) .totop{display:none}
 @media (max-width:640px){
   .share-b{min-height:44px;padding-inline:14px}
   .wm{font-size:10px}
-  .share-pop{position:fixed;left:12px!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto;max-height:76dvh}
+  .share-pop{position:fixed;left:12px!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto;max-height:86dvh;overscroll-behavior:contain}
   .sp-l .btn,.sp-cite .btn,.sp-cite > summary,.share-pop .embx > summary,.sp-r > a,.sp-dl > a{min-height:44px;display:inline-flex;align-items:center}
+  /* a bottom sheet: a title row with its close button, every target 44px, the page dimmed behind it */
+  .sp-top{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3)}.sp-top b{font-size:var(--t-md)}
+  .sp-x{min-width:44px;min-height:44px;font-size:22px;line-height:1;justify-content:center}
+  .sp-n{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}.sp-n .btn{min-height:44px;justify-content:center}
+  .sp-r.sp-act{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sp-act .btn{min-height:44px;justify-content:center;text-align:center}
+  .sp-act [data-style]{grid-column:1/-1}
+  .share:has(.share-b[aria-expanded="true"])::before{content:"";position:fixed;inset:0;z-index:54;background:rgba(0,0,0,.4)}
   .crd{text-align:left;margin-left:0}
 }
 
@@ -2037,12 +2054,8 @@ main:focus{outline:none}
 }
 /* 12-03 share menu, page share, latest progress */
 .pg-share{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
-/* one button style (专页 12-10): "Make an image" beside "Share this page" takes the share button's pill */
-.pg-share .btn.mk-b{min-height:32px;padding:4px 12px;gap:6px;border:1px solid var(--line-2);border-radius:var(--r-full);background:none;color:var(--ink-2);font:500 var(--t-xs)/1 var(--f-sans)}
-@media (max-width:640px){.pg-share .btn.mk-b{min-height:44px;padding-inline:14px}}
-/* the table's Share and Make sit together: on a phone they take a row of their own, so the sort menu keeps its width (375 px) */
 .tb-acts{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
-.share-b,.mk-b,.tb-share{white-space:nowrap}
+.share-b{white-space:nowrap}
 .sp-net .sp-n{display:flex;flex-wrap:wrap;gap:6px}
 .sp-net .sp-n .btn{text-decoration:none}
 .rel.hl{border-color:color-mix(in srgb,var(--accent) 55%,transparent);background:var(--accent-soft)}
@@ -2160,7 +2173,7 @@ ul.src li:has(.arc-c){display:list-item} /* (flex took the bullet away from ever
 @media (max-width:600px){.hot-c .badge{min-height:0;padding:0;background:none}.hot-c .badge b{background:var(--sc)}}
 
 /* ---------- sharing (0.7.5): the image maker, view and compare pages, corrections ---------- */
-.mk-b svg,.tb-share svg{flex:none}
+.share-b svg{flex:none}.mk-two{display:grid;gap:var(--sp-5)}
 .vw-d{color:var(--ink-2);max-width:68ch;margin:var(--sp-2) 0 0}
 .vw-none{color:var(--ink-3);padding:var(--sp-5) 0}
 .mk-wrap{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:var(--sp-6);align-items:start;margin-top:var(--sp-5)}

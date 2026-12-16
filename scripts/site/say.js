@@ -183,14 +183,26 @@ const PQSay = (() => {
   }
 
   /* ---------- people, news, pages ---------- */
+  /* the one place that picks which of a designer's schemes the image and the text name: the furthest round, a published standard
+     before a drafted one, and when several tie all of them are named (sorted by name, so the order the caller has them in does not matter) */
+  const DZ_STEPS = ["standard", "on3", "r3f", "r3a", "on2", "r2", "on1", "r1", "wd"];
+  const dzTop = (gs) => { const key = (g) => DZ_STEPS.indexOf(g[1]) * 2 + (g[2] ? 0 : 1), best = Math.min(...gs.map(key)); return gs.filter((g) => key(g) === best).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)); };
+  /* the facts of a designer page's image and text, from the page's list of schemes [shown name, round reached, FIPS, published, submitters];
+     the card build (share.py) and the page (app.js) both pass the same list and get the same record */
+  const desFacts = (n, g, ch) => ({ t: "des", n, g: g.length, gs: g.map((x) => [x[0], x[1], !!x[3]]).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)), solo: g.every((x) => x[4] === 1), ch });
   function designer(f) {
-    const [s, step, pub] = f.top, one = f.g === 1, at = /^standard/.test(step) ? 3 : /3/.test(step) ? 2 : /2/.test(step) ? 1 : 0, r = at + 1;
-    const how = step === "standard" ? (pub ? z("已经是美国标准", "is now a US standard") : z("已被选为标准，正式文件还没发布", "was chosen as a standard, its final text is still to come")) : step === "on3" ? z("走到第 3 轮，还在评选", "reached round 3 and is still in the running")
-      : step === "wd" ? z("后来撤回了", "was later withdrawn") : z(`走到第 ${r} 轮，没有继续`, `got as far as round ${r}`);
+    const tops = dzTop(f.gs), [s0, step, pub] = tops[0], pl = tops.length > 1, one = f.g === 1, at = /^standard/.test(step) ? 3 : /3/.test(step) ? 2 : /2/.test(step) ? 1 : 0, r = at + 1;
+    const names = pl ? (tops.length <= 3 ? tops.map((g) => g[0]) : null) : [s0];
+    const nm = () => pl ? (names ? z(names.join("、"), names.length === 2 ? names.join(" and ") : names.slice(0, -1).join(", ") + ", and " + names[names.length - 1]) : "") : s0;
+    const how = step === "standard" ? (pub ? z("已经是美国标准", pl ? "are now US standards" : "is now a US standard") : z("已被选为标准，正式文件还没发布", pl ? "were chosen as standards, their final texts are still to come" : "was chosen as a standard, its final text is still to come"))
+      : step === "on3" ? z("走到第 3 轮，还在评选", "reached round 3 and " + (pl ? "are" : "is") + " still in the running")
+      : step === "wd" ? z("后来撤回了", pl ? "were later withdrawn" : "was later withdrawn") : z(`走到第 ${r} 轮，没有继续`, `got as far as round ${r}`);
     const verb = f.solo ? z("设计", "Designed") : z("参与设计", "Helped design");
-    return { tone: "v", big: f.n, h: one ? z(`${verb} [${s}] 抗量子签名\n送美国标准局 NIST 评选`, `${verb} [${s}],\na quantum-resistant signature sent to the US standards body NIST`) : z(`${verb} [${f.g} 套]抗量子签名\n送美国标准局 NIST 评选`, `${verb} [${f.g} signature schemes]\nsent to the US standards body NIST`),
-      sub: one ? z(`它${how}`, `It ${how}`) : z(`其中 *${s}* ${how}`, `*${s}* ${how}`), fig: { k: "steps", labels: ROUNDS(), at },
-      t: one ? z(`${f.n} ${verb}了送 NIST 评选的抗量子签名 ${s}，它${how}。`, `${f.n} ${f.solo ? "designed" : "helped design"} ${s}, a quantum-resistant signature sent to NIST. It ${how}.`) : z(`${f.n} ${verb}了 ${f.g} 套送 NIST 评选的抗量子签名，其中 ${s} ${how}。`, `${f.n} ${f.solo ? "designed" : "helped design"} ${f.g} quantum-resistant signatures sent to NIST. ${s} ${how}.`),
+    const who = pl ? z(`其中 ${tops.length} 套（${nm()}）`, names ? `${tops.length} of them, ${nm()},` : `${tops.length} of them`) : null;
+    const sub = one ? z(`它${how}`, `It ${how}`) : pl ? z(`其中 ${tops.length} 套${names ? "，" + nm() + "，" : ""}${how}`, `${who} ${how}`) : z(`其中 *${s0}* ${how}`, `*${s0}* ${how}`);
+    return { tone: "v", big: f.n, h: one ? z(`${verb} [${s0}] 抗量子签名\n送美国标准局 NIST 评选`, `${verb} [${s0}],\na quantum-resistant signature sent to the US standards body NIST`) : z(`${verb} [${f.g} 套]抗量子签名\n送美国标准局 NIST 评选`, `${verb} [${f.g} signature schemes]\nsent to the US standards body NIST`),
+      sub, fig: { k: "steps", labels: ROUNDS(), at },
+      t: one ? z(`${f.n} ${verb}了送 NIST 评选的抗量子签名 ${s0}，它${how}。`, `${f.n} ${f.solo ? "designed" : "helped design"} ${s0}, a quantum-resistant signature sent to NIST. It ${how}.`) : z(`${f.n} ${verb}了 ${f.g} 套送 NIST 评选的抗量子签名，${pl ? `其中 ${tops.length} 套${names ? "（" + nm() + "）" : ""}` : "其中 " + s0}${how}。`, `${f.n} ${f.solo ? "designed" : "helped design"} ${f.g} quantum-resistant signatures sent to NIST. ${pl ? who : s0} ${how}.`),
       q: f.ch ? z("哪些链在用这些方案：", "Which blockchains use them:") : z("每一套走到了哪一轮：", "How far each one got:") };
   }
   const NOW = (s) => [z("[还没有公开的]\n抗量子计划", "[No public plan]\nfor quantum resistance"), z("[开始研究]\n抗量子签名", "[Started studying]\nquantum-resistant\nsignatures"), z("[有了]\n抗量子升级提案", "[Has a proposal:]\nquantum-resistant\nsignatures"), z("抗量子签名\n[上了测试网]", "[Now in testing:]\nquantum-resistant\nsignatures")][s];
@@ -216,6 +228,19 @@ const PQSay = (() => {
     chain: (f) => chain(f.c), cmp: (f) => compare(f.cs), view, list, group, des: designer, news,
     att: (f) => ({ tone: "no", h: z(`X 上聊量子和加密的帖子\n一周 [${f.a} 条]`, `[${f.a} posts] on X about quantum and crypto in one week`), sub: z(`是过去一年平均的 {${f.m} 倍}`, `{${f.m} times} the average week of the past year`), fig: { k: "bars", v: f.w || [] },
       t: z(`X 上聊量子和加密的帖子，一周 ${f.a} 条，是过去一年平均的 ${f.m} 倍。`, `${f.a} posts on X about quantum and crypto in one week, ${f.m} times the average week of the past year.`), q: z("以前哪几次也这么热：", "When else it ran this hot:") }),
+    /* the attention chart as the visitor has it set (0.7.13): the busiest week or month in the range chosen, with its number; the
+       figure is the chart itself (cards.js "lines"). f: r range, g interval, y0 first year, n the number, d the date or month, v the
+       series, yr the year marks, at the busiest one */
+    attc: (f) => {
+      const mo = f.g === "m", R = z({ "2y": "近 2 年里", "5y": "近 5 年里", all: `${f.y0} 年以来` }[f.r], { "2y": "in the last 2 years", "5y": "in the last 5 years", all: `since ${f.y0}` }[f.r]);
+      const en = { w: ["week"], m: ["month"] }[f.g];
+      return { tone: "v",
+        h: z(`X 上聊量子和加密的帖子\n最多的一${mo ? "个月" : "周"}有 [${f.n} 条]`, `Posts on X about quantum and crypto peaked at [${f.n} in one ${en[0]}]`),
+        sub: [z(`${R}，${mo ? f.d : `从 ${f.d} 起的一周`}最多`, `${mo ? f.d : `The week of ${f.d}`} was the busiest ${en[0]} ${R}`), z(`${R}最多的${mo ? "月" : "一周"}：${f.d}`, `Busiest ${en[0]} ${R}: ${f.d}`)],
+        fig: { k: "lines", v: f.v, yr: f.yr, at: f.at, key: [z("英文", "English"), z("中文", "Chinese"), z("其他语言", "Other languages")] },
+        t: z(`X 上聊量子和加密的帖子，${R}最多的一${mo ? "个月" : "周"}有 ${f.n} 条（${mo ? f.d : `从 ${f.d} 起`}）。`, `Posts on X about quantum and crypto peaked at ${f.n} in one ${en[0]} (${mo ? f.d : `the week of ${f.d}`}), the most ${R}.`),
+        q: z("每次高峰背后发生了什么：", "What was behind each peak:") };
+    },
     cmp0: (f) => ({ tone: "v", h: z(`抗量子这件事\n${f.cs.length} 条大链[走到哪了]`, `Quantum resistance: [how far] ${f.cs.length} big blockchains have got`), fig: onSteps(f.cs), t: did(f.cs), q: z(`${f.cs.length} 条大链的抗量子进度放一起看：`, `${f.cs.length} big blockchains, side by side:`) }),
     ms: (f) => ({ tone: "yes", h: z(`已有 [${f.n} 条]区块链的主网\n支持抗量子签名`, `[${f.n} blockchains] now support quantum-resistant signatures`), fig: { k: "years", v: f.years || [] },
       t: z(`已有 ${f.n} 条区块链的主网支持抗量子签名${f.ky ? `，其中 ${f.ky} 条是今年才有的` : ""}。`, `${f.n} blockchains now support quantum-resistant signatures on the live network${f.ky ? `, ${f.ky} of them since the start of this year` : ""}.`), q: f.first ? z(`最早的是 ${f.first[1]} 年的 ${f.first[0]}，后来是谁：`, `The first was ${f.first[0]} in ${f.first[1]}. Who came next:`) : z("都有谁：", "Who they are:") }),
@@ -291,5 +316,5 @@ const PQSay = (() => {
     return out;
   }
   const of = (f) => { const o = PAGE[f.t](f); return { ...o, post: post(o) }; };
-  return { of, faults, onSteps, chart: (id, o) => post(CHART[id](o)), post, xlen, X_MAX, X_LINK, JARGON, STEPS, plain, viewOf, can, half };
+  return { of, desFacts, dzTop, faults, onSteps, chart: (id, o) => post(CHART[id](o)), post, xlen, X_MAX, X_LINK, JARGON, STEPS, plain, viewOf, can, half };
 })();

@@ -2,6 +2,15 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.13 — December 16, 2026
+
+**In short**
+- One "Share" button wherever there were two. It opens one panel in place: the image that goes out, then X, Telegram, Reddit and LinkedIn, then Copy link, Save image and Change style. The ready-made text and the citation sit below. On phones the panel is a bottom sheet with 44 px buttons and the system share sheet.
+- The filtered chain list shares the filter that is on: the image, the text and the link (`/view/<filter>/`) all match it.
+- The attention chart has its own Share button. The image shows the chart for the range and interval selected, in the page's language, and the link reopens the page at the same range and interval. "Attention chart" is a new style in the image maker.
+- X links now use `https://x.com/intent/post` with the address once, in its own `url` value. The panel says that X shows the image after you post, not in the composer.
+- A designer who has several schemes tied at the furthest round is now described the same way on the page, in the search results and in the image maker, naming every tied scheme. No data or stage changes.
+
 ## 0.7.12 — December 16, 2026
 
 **In short**

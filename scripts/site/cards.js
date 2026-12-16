@@ -227,6 +227,32 @@
       v.forEach((k, i) => { const h = Math.max(5, k / m * B.H), X = B.X + i * (w + g), Y = B.Y + B.H - h; x.fillStyle = i === v.length - 1 ? grad(x, Y, h, TONE[tone]) : C.idle; rr(x, X, Y, w, h, Math.min(3, h / 2), 0); x.fill(); });
       return true;
     },
+    /* 0.7.13: the attention chart: posts on X per week or month, stacked by language (English, Chinese, other), with the key above
+       it, a few gridlines, the years under it and a dot on the busiest one. f.v: [[english, chinese, other], …], f.yr: [[index, year]],
+       f.at: the busiest, f.key: the three names. Text at the floor size or above, like every other figure */
+    lines(x, B, f, tone, fl) {
+      const v = f.v, n = v.length, COL = ["#8d7cf0", "#4ec9e0", "#7c78a0"], px = fl;
+      if (n < 2) return true;
+      const tot = v.map((r) => r[0] + r[1] + r[2]), mx = Math.max(...tot, 1), raw = mx / 3, p10 = Math.pow(10, Math.floor(Math.log10(raw)));
+      const stp = [1, 2, 5, 10].map((m) => m * p10).find((q) => q >= raw), top = Math.ceil(mx / stp) * stp, ticks = [];
+      for (let t = 0; t <= top + 1e-9; t += stp) ticks.push(t);
+      const lab = (t) => t >= 1000 ? `${+(t / 1000).toFixed(1)}k` : String(t);
+      fnt(x, 500, px); const ml = Math.max(...ticks.map((t) => x.measureText(lab(t)).width)) + 14;
+      /* the key, over the top left */
+      let kx = B.X; const sw = Math.round(px * 0.8);
+      f.key.forEach((k, i) => { x.fillStyle = COL[i]; rr(x, kx, B.Y + px * 0.84 - sw, sw, sw, 4); x.fill(); kx += sw + 10; fnt(x, 500, px); x.fillStyle = C.ink2; text(x, k, kx, B.Y + px * 0.84); kx += x.measureText(k).width + 30; });
+      const Y0 = B.Y + px * 1.7, Y1 = B.Y + B.H - px * 1.5, X0 = B.X + ml, X1 = B.X + B.W - 4, xs = (i) => X0 + i / (n - 1) * (X1 - X0), ys = (q) => Y1 - q / top * (Y1 - Y0);
+      x.lineWidth = 1; x.strokeStyle = "#2a2740"; fnt(x, 500, px); x.fillStyle = C.label;
+      ticks.forEach((t) => { x.beginPath(); x.moveTo(X0, ys(t)); x.lineTo(X1, ys(t)); x.stroke(); if (t > 0) { x.textAlign = "right"; text(x, lab(t), X0 - 10, ys(t) + px * 0.34); x.textAlign = "left"; } });
+      const cum = (i, j) => { let q = 0; for (let k = 0; k <= j; k++) q += v[i][k]; return q; };
+      for (let j = 0; j < 3; j++) { x.beginPath(); for (let i = 0; i < n; i++) x[i ? "lineTo" : "moveTo"](xs(i), ys(cum(i, j))); for (let i = n - 1; i >= 0; i--) x.lineTo(xs(i), ys(j ? cum(i, j - 1) : 0)); x.closePath(); x.fillStyle = COL[j]; x.fill(); }
+      const pk = f.at != null ? f.at : tot.indexOf(mx); x.beginPath(); x.arc(xs(pk), ys(tot[pk]), 7, 0, 7); x.fillStyle = C.bold; x.fill(); x.lineWidth = 3; x.strokeStyle = C.bg; x.stroke();
+      /* the years: a label that would run into the next one is left out (the later one stays) */
+      fnt(x, 500, px); x.fillStyle = C.label; let next = Infinity; const marks = [];
+      for (let k = f.yr.length - 1; k >= 0; k--) { const [i, y] = f.yr[k], w = x.measureText(y).width, at = Math.min(xs(i), B.X + B.W - w); if (at + w + 20 <= next) { marks.push([y, at]); next = at; } }
+      marks.forEach(([y, at]) => text(x, y, at, B.Y + B.H - px * 0.3));
+      return true;
+    },
     /* how many chains there were at the end of each year */
     years(x, B, f, tone, fl) {
       const v = f.v, n = v.length, gap = Math.round(B.W * 0.014), w = (B.W - gap * (n - 1)) / n, lp = 28, base = B.Y + B.H - lp * 1.75, H = base - B.Y, m = v[n - 1][1];
@@ -245,7 +271,7 @@
       return true;
     },
   };
-  const WIDE = { cols: 1, bars: 1, years: 1 };
+  const WIDE = { cols: 1, bars: 1, years: 1, lines: 1 };
 
   /* ---------- the card ---------- */
   function logoMark(x, X, Y, s) { LOGO.forEach(([c, h], i) => { x.fillStyle = c; rr(x, X + (1 + i * 5.2) / 32 * s, Y + (29 - h) / 32 * s, 4.4 / 32 * s, h / 32 * s, 1.5, 0.5); x.fill(); }); }

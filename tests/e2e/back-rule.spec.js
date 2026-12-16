@@ -240,6 +240,28 @@ test.describe('Overlays on a phone', () => {
     expect(pathOf(page)).toMatch(/\/method\/$/);
   });
 
+  // 0.7.13: the list's Share button and the attention chart's open the same panel; Back closes it first and leaves the filter or the chart's range as it was
+  test('The list\'s and the attention chart\'s share sheets close on Back and leave the filter and the range as they were', async ({ page, u }) => {
+    await page.goto(u('method/'));
+    await page.goto(u('') + '#chains?cat=native');
+    let from = page.url(), b = page.locator('.toolbar .share-b'), pop = page.locator('#sh-tb');
+    await b.scrollIntoViewIfNeeded(); await b.click(); await expect(pop).toBeVisible();
+    await page.goBack();
+    await expect(pop).toBeHidden();
+    expect(page.url()).toBe(from);
+    await expect(page.locator('#active .fchip')).toHaveCount(1);
+    await page.goto(u('method/'));
+    await page.goto(u('attention/'));
+    await page.locator('.att-ctl [data-range="5y"]').click();
+    await expect(page).toHaveURL(/#v\?range=5y/);
+    from = page.url(); b = page.locator('.att-fig-h .share-b'); pop = page.locator('#sh-att');
+    await b.scrollIntoViewIfNeeded(); await b.click(); await expect(pop).toBeVisible();
+    await page.goBack();
+    await expect(pop).toBeHidden();
+    expect(page.url(), 'the range stays').toBe(from);
+    await expect(page.locator('.att-ctl [data-range="5y"]')).toHaveAttribute('aria-pressed', 'true');
+  });
+
   test('The share sheet closes on Back; closed another way it leaves nothing behind', async ({ page, u }) => {
     await page.goto(u('method/'));
     await page.goto(u('chains/bitcoin/'));
