@@ -366,7 +366,7 @@ KIND_ZH = {
 TEXT = {
     'en': {'brand': 'Post-Quantum Blockchains', 'title_tail': ' · Post-Quantum Blockchains', 'other_lang': '中文', 'other_lang_label': '切换到中文', 'skip': 'Skip to content', 'gh': 'Data on GitHub', 'check': 'Check a coin', 'menu': 'Menu', 'theme': 'Switch to light mode', 'og_locale': 'en_US',
            'home_title': 'Post-Quantum Blockchains: which chains are quantum-resistant today',
-           'home_desc': 'A free, source-checked tracker of how far {n} blockchains are on post-quantum signatures, each rated from stage 0 (no public work) to 5 (mainnet default).',
+           'home_desc': 'A free, source-checked tracker of how far {n} blockchains are on post-quantum signatures, each rated from stage 0 (no public plan) to 5 (mainnet default).',
            'chain_title': 'Is {name}{sp}quantum-resistant? Post-quantum status, sources and date',
            'og_alt': 'Post-Quantum Blockchains: {n} chains rated from stage 0 to 5, each checked against primary sources.',
            'method_title': 'Method: how stages are assigned · Post-Quantum Blockchains',
@@ -395,7 +395,7 @@ TEXT = {
            'of_title_t': 'Government deadlines · Post-Quantum Blockchains'},
     'zh': {'brand': '抗量子区块链进度表', 'title_tail': ' · 抗量子区块链进度表', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'check': '查一个币', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
            'home_title': '抗量子区块链进度表：哪些链主网已有抗量子签名',
-           'home_desc': '免费、逐条核对出处的抗量子进度表，记录 {n} 条区块链的抗量子签名进展，每条按阶段 0（暂无公开进展）到 5（主网默认）评定。',
+           'home_desc': '免费、逐条核对出处的抗量子进度表，记录 {n} 条区块链的抗量子签名进展，每条按阶段 0（还没有公开计划）到 5（主网默认）评定。',
            'chain_title': '{name}{sp}能抗量子吗？抗量子进展、出处和核对日期',
            'og_alt': '抗量子区块链进度表：{n} 条链按阶段 0 到 5 评定，每条都对照出处核对。',
            'method_title': '方法说明 · 抗量子区块链进度表',
@@ -953,8 +953,10 @@ def chain_desc(v, nm, lang, row):
     the lead alone when it says what it is about. An answer is never cut at a comma or colon: what follows one is often the
     limit ("wallet support has not been verified")."""
     s, d, zh = v['stage'], chain_date(v), lang == 'zh'
-    head = (lambda scale: f"{nm}{' ' if nm[-1].isascii() else ''}处于阶段 {s}{'（0–5 共六个阶段）' if scale else ''}：{STAGE_NAMES['zh'][s]}（最近核对 {d}）。") if zh else \
-           (lambda scale: f"{nm} is at stage {s}{' on the 0–5 scale' if scale else ''}: {STAGE_NAMES['en'][s]} (last checked {d}). ")
+    # a chain at stage 0 may have said it is looking into this (2026-12-16): what it lacks is a public plan
+    name = STAGE_NAMES[lang][s] if s else '还没有公开计划' if zh else 'No public plan'
+    head = (lambda scale: f"{nm}{' ' if nm[-1].isascii() else ''}处于阶段 {s}{'（0–5 共六个阶段）' if scale else ''}：{name}（最近核对 {d}）。") if zh else \
+           (lambda scale: f"{nm} is at stage {s}{' on the 0–5 scale' if scale else ''}: {name} (last checked {d}). ")
     q, full, rest = row
     lead = full[:len(full) - len(rest)].strip() if rest and full.endswith(rest) else ''
     if rest[:1].islower():  # the answer runs on from its lead: the two are one sentence

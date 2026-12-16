@@ -64,8 +64,9 @@ for lang in ('en', 'zh'):
     for step in ('standard', 'on3', 'r3f', 'r3a', 'on2', 'r2', 'on1', 'r1', 'wd'):
         facts += [{'t': 'des', 'n': 'Tovohery Hajatiana Randrianarisoa', 'g': g, 'top': ['Post-quantum RSA-Signature', step, pub], 'solo': solo, 'ch': ch}
                   for g in (1, 5) for pub in (0, 1) for solo in (0, 1) for ch in (0, 3)]
-    for can in (0, 1, 2, 3, 5, 20):
-        facts.append({'t': 'home', 'n': 20, 'can': [made[6]] * can, 'ids': []})
+    for can in (0, 1, 2, 3, 4, 5, 20):
+        facts += [{'t': 'home', 'n': 20, 'can': [made[6]] * can, 'ids': [], **x} for x in ({}, {'top': 1}, {'fig': {'k': 'cols', 'cols': []}})]
+        facts += [{'t': 'home', 'n': 20, 'can': [made[6]] * (can - h) + [made[k]] * h, 'ids': []} for k in (4, 5) for h in (1, 2) if h <= can]
     for n in (0, 1, 6):
         facts.append({'t': 'ch', 'n': n, 'ids': []})
         facts.append({'t': 'iss', 'd': '2026-12-09', 'n': n, 'ids': []})
@@ -94,9 +95,33 @@ for lang in ('en', 'zh'):
             check(at == {c['id']: c['s'] for c in f['cs']}, f'{lang}: steps {at} for {f["cs"]}')
     by = {s: {'id': f'c{s}', 'n': f'Coin{s}', 's': s, 'u': 'low'} for s in (0, 1, 2)}
     t = say(lang, [{'t': 'cmp', 'cs': list(by.values())}])[0]['post']
-    for s, w in {0: 'no public work|还没动静', 1: 'studying|还在研究', 2: 'proposal|还在提案'}.items():
+    for s, w in {0: 'no public plan|还没有计划', 1: 'studying|还在研究', 2: 'proposal|还在提案'}.items():
         m = re.search(rf'Coin{s}([^,，]*)', t)
         check(m and re.search(w, m.group(1)), f'{lang}: Coin{s} at step {s} is described as "{m and m.group(1)}"')
+
+    # stages 0 and 1 (2026-12-16): a chain at 0 may have said it is looking into this, one at 1 may have an open proposal or
+    # draft code (docs/stages.md), so no text says that nothing was found, and none at 1 that there is no proposal
+    low = [c for c in minis + [dict(m, s=s) for m in made for s in (0, 1)] if c['s'] < 2 and c['u'] != 'pre']
+    said = [{'t': 'chain', 'c': c} for c in low] + [{'t': 'cmp', 'cs': [c, dict(c, id='y', s=1 - c['s'])]} for c in low if c['u'] == 'low']
+    said += [{'t': 'news', 'k': 'stage', 'c': c, 'd': '2026-09-30', 'from': 1 - c['s'], 'to': c['s']} for c in low]
+    said += [{'t': 'view', 'slug': f'stage-{s}', 'n': n, 'N': 107} for s in (0, 1) for n in (1, 30)]
+    for f, o in zip(said, say(lang, said)):
+        text = f"{o['plain']} / {re.sub(r'[*{}]', '', o.get('sub') or '')} / {o['post']}"
+        check(not re.search(r'no public (?:work|research)|found no (?!official)|nothing (?:public|found)|没动静|没查到(?!官方|能用它的官方)|没有公开的(?:研究|进展)|暂无公开', text), f'{lang}: says nothing was found: {text}')
+        text = re.sub('，之前[^。]*', '', text)  # a news item says where the chain was before
+        if f.get('slug') == 'stage-1' or f['t'] != 'view' and f.get('c', {}).get('s') == 1:
+            check(not re.search(r'no (?:\w+ )*?(?:plan|proposal)|没有[^，。]*(?:提案|计划)', text), f'{lang}: says there is no proposal at stage 1: {text}')
+    # the largest chains (2026-12-16): however many are live, the count, the names and each one's limit hold
+    A, B_, C, X = ({'id': i, 'n': i, 's': 4, 'u': u} for i, u in (('Aaa', 'switch'), ('Bbb', 'switch'), ('Ccc', 'switch'), ('Xxx', 'nowallet')))
+    tops = [[], [A, B_, C], [A, B_, X], [X], [A, B_, C, X], [A, B_, C, dict(X, u='switch')]]
+    for can, o in zip(tops, say(lang, [{'t': 'home', 'n': 20, 'can': c, 'ids': []} for c in tops])):
+        both = [o['plain'] + ' ' + o['sub'].replace('*', ''), o['post']]
+        for t in both:
+            check(str(20 - len(can)) in t if can else re.search('None of the|没有一条', t), f'{lang}: the count is missing with {len(can)} live: {t}')
+            if 0 < len(can) < 4:
+                check(all(c['n'] in t for c in can), f'{lang}: a live chain is not named: {t}')
+            if X in can:
+                check(re.search('official wallet support is still missing|官方钱包还不支持', t) and not re.search(r'(?:Only|只有) [^.，;]*Xxx[^.，;]*offer|能用的只有[^，。]*Xxx', t), f'{lang}: the limit of Xxx is missing: {t}')
 
 # every filter page's words are written (a filter without an entry would fall back to "match this filter")
 VIEW = SAY[SAY.index('const VIEW = {'):SAY.index('const viewOf')]

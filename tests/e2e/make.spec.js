@@ -29,7 +29,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
       for (const f of D.flash || []) qs.push(`k=flash&e=${f.slug}`);
       for (let i = 0; i + 4 <= t20.length; i++) qs.push(`k=compare&c=${t20.slice(i, i + 4).join(',')}`);
       for (let i = 1; i < t20.length; i++) qs.push(`k=compare&c=${t20[0]},${t20[i]}`);
-      for (const d of D.dz ? mkDz().slice(0, 12) : []) qs.push(`k=designer&p=${d[2]}`);
+      for (const d of mkDz().slice(0, 12)) qs.push(`k=designer&p=${d[2]}`);
       // a reader can compare any chains: 120 picks of 2 to 4 from all chains, a fixed seed, and the longest names
       const all = D.chains.map((c) => c.id); let seed = 7; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
       for (let k = 0; k < 120; k++) { const pick = new Set(); while (pick.size < 2 + (k % 3)) pick.add(all[Math.floor(rnd() * all.length)]); qs.push(`k=compare&c=${[...pick].join(',')}`); }
@@ -86,6 +86,25 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
       return [['ink', C.ink], ['ink2', C.ink2], ['bold', C.bold], ['foot', C.foot], ['label', C.label], ...Object.entries(C.TONE).map(([k, v]) => [k, v[0]])].map(([k, c]) => [k, cr(c, C.bg)]).filter(([, r]) => r < 4.5);
     });
     expect(low).toEqual([]);
+  });
+
+  test('The card of the 20 largest chains holds whatever number is live: none, one, three, four or ten, with or without an official wallet (12-16)', async ({ page, u }) => {
+    await page.goto(u('make/'));
+    await drawn(page);
+    const bad = await page.evaluate(async () => {
+      const P = window.PQCards, out = [];
+      const live = (n, half) => [...D.chains].filter((c) => c.rank != null).sort((a, b) => a.rank - b.rank).slice(0, 20).sort((a, b) => name(b).length - name(a).length).slice(0, n).map((c, i) => ({ id: c.id, n: name(c), s: 4, u: i >= n - half ? 'nowallet' : 'switch' }));
+      for (const [n, half] of [[0, 0], [1, 0], [1, 1], [3, 0], [3, 1], [4, 0], [4, 1], [10, 2]]) for (const size of ['og', 'x', 'tg']) for (const q of ['k=number&n=top20', 'k=overview&s=top20']) {
+        const j = { ...window.PQMK.job(q), size }, id = `${n} live, ${half} without a wallet, ${q}, ${size}`; j.f = { ...j.f, can: live(n, half) };
+        await P.draw(j);
+        out.push(...P.cuts.map((t) => `${id}: ${t}`), ...PQSay.faults(PQSay.of(j.f)).map((t) => `${id}: ${t}`));
+        if (P.band > 0.22) out.push(`${id}: empty band ${P.band}`);
+        if (P.minFont < (size === 'tg' ? 22 : 24)) out.push(`${id}: text at ${P.minFont} px`);
+        if (!P.foot || P.foot.lines !== 1) out.push(`${id}: the footer is not one line`);
+      }
+      return out;
+    });
+    expect(bad).toEqual([]);
   });
 
   test('/make/ with "Pick my own" and no chain yet: an empty state, with no image, text, link or button left from before (12-16)', async ({ page, u, lang }) => {

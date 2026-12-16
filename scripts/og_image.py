@@ -36,6 +36,7 @@ def load():
     views = B.site_views()[4]
     top = S.top20(views)
     return {"top": [v['id'] for v in top], "can": [v['id'] for v in top if v['stage'] >= 4],
+            "half": [v['id'] for v in top if S.use_of(v) in ('nowallet', 'notool')],  # live, but no official wallet or tool: the card says so
             "chains": {lang: [dict(S.mini(v, lang), ticker=v.get('ticker')) for v in top] for lang in OUT_PNG}}
 
 
@@ -64,7 +65,7 @@ def check(info):
         old = {}
     missing = [os.path.basename(p) for p in OUT_PNG.values() if not os.path.exists(p)]
     # which chains are on the card, not their order: a day's price moves do not call for a new image
-    if missing or any(sorted(old.get(k) or []) != sorted(info[k]) for k in ("top", "can")):
+    if missing or any(sorted(old.get(k) or []) != sorted(info[k]) for k in ("top", "can", "half")):
         print("og image is out of date (it shows %s, the data says %s). Run: python3 scripts/og_image.py"
               % (", ".join(old.get("can") or ["nothing"]), ", ".join(info["can"]) or "none"))
         return 1
@@ -114,7 +115,7 @@ def render(info):
     for lang, png in OUT_PNG.items():
         shoot(info, lang, png)
     with open(OUT_JSON, "w", encoding="utf-8") as f:
-        json.dump({"top": info["top"], "can": info["can"], "langs": sorted(OUT_PNG), "width": W, "height": H}, f)
+        json.dump({"top": info["top"], "can": info["can"], "half": info["half"], "langs": sorted(OUT_PNG), "width": W, "height": H}, f)
         f.write("\n")
 
 

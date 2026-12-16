@@ -34,7 +34,7 @@
   const SEG = typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter("zh", { granularity: "word" }) : null, segC = new Map();
   const wordStarts = (s) => { let b = segC.get(s); if (!b) { b = new Set(); for (const g of SEG.segment(s)) b.add(g.index); segC.set(s, b); } return b; };
   const UNIT = /^[万亿千百枚个条项套人轮级年月日天倍%％]/, UNIT_EN = /^(million|billion|thousand|trillion|times|BTC|ETH|posts|blockchains?|people)\b/i;
-  const LBL = /(?:^|[^A-Za-z])(?:[Ss]tage|[Ss]tep|[Pp]hase|[Vv]ersion|[Ll]evel|[Rr]ound|[Cc]ategory|[Tt]op|[Tt]hese|No\.|[A-Z]{2,6})\s+$/, LBL_ZH = /(?:阶段|第|版本|级别|等级|前|这|近)\s*$/, NUM_START = /^(?:[#№]?\d|v\d)/;
+  const LBL = /(?:^|[^A-Za-z])(?:[Ss]tage|[Ss]tep|[Pp]hase|[Vv]ersion|[Ll]evel|[Rr]ound|[Cc]ategory|[Tt]op|[Tt]hese|[Oo]ther|No\.|[A-Z]{2,6})\s+$/, LBL_ZH = /(?:阶段|第|版本|级别|等级|前|这|近)\s*$/, NUM_START = /^(?:[#№]?\d|v\d)/, OF = /(?:^|\s)(?:\d+|None) (?:of (?:the )?)?$/; /* "17 of the top 20", "None of these 4": one count */
   function toksOf(s) {
     const raw = s.match(/[　-鿿＀-￯][，。、；：？！）」』》”]*|[^\s　-鿿＀-￯]+[，。、；：？！）」』》”]*\s*|\s+/g) || [];
     const b = SEG && /[一-鿿]/.test(s) ? wordStarts(s) : null, out = []; let off = 0;
@@ -42,7 +42,7 @@
       const prev = out[out.length - 1];
       const glue = prev != null && ((b && /^[一-鿿]/.test(t) && /[一-鿿]$/.test(prev) && !b.has(off))
         || (/\d\s*$/.test(prev) && (UNIT.test(t) || UNIT_EN.test(t))) || (UNIT.test(t) && /[万亿千百]$/.test(prev))
-        || (/抗$/.test(prev) && /^量/.test(t)) || (/抗量子$/.test(prev) && /^[签的]/.test(t)) || (/^\s+$/.test(t) && LBL_ZH.test(prev)) || ((LBL.test(prev) || LBL_ZH.test(prev)) && NUM_START.test(t)) || /[（「『《【“(\[]$/.test(prev));
+        || (/抗$/.test(prev) && /^量/.test(t)) || (/抗量子$/.test(prev) && /^[签的]/.test(t)) || (/^\s+$/.test(t) && LBL_ZH.test(prev)) || ((LBL.test(prev) || LBL_ZH.test(prev)) && NUM_START.test(t)) || (OF.test(prev) && /^(?:of|the|top|these) $/.test(t)) || /[（「『《【“(\[]$/.test(prev));
       if (glue) out[out.length - 1] = prev + t; else out.push(t);
       off += t.length;
     }
@@ -346,7 +346,7 @@
     const l = document.createElement("link"); l.rel = "stylesheet";
     l.href = "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@500;700;900&display=block";
     document.head.appendChild(l);
-    const sample = zh() ? "抗量子签名还没有今天就能用主网前大区块链没动静研究中有提案测试网能用了全员用" : "Post-Quantum 0123456789";
+    const sample = zh() ? "抗量子签名还没有今天就能用主网前大区块链没计划研究中有提案测试网能用了全员用" : "Post-Quantum 0123456789";
     fontsP = new Promise((ok) => { l.onload = ok; l.onerror = ok; setTimeout(ok, 6000); })
       .then(() => Promise.all(["500 20px 'Space Grotesk'", "700 20px 'Space Grotesk'", "500 20px 'Noto Sans SC'", "700 20px 'Noto Sans SC'", "900 20px 'Noto Sans SC'"]
         .map((f) => document.fonts.load(f, sample).catch(() => null))));
