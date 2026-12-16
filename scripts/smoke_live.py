@@ -11,7 +11,9 @@ BASE_URL defaults to the published site (https://balance0014.github.io/post-quan
   - with --version, that version is the one being served (use it after a roll back or a deploy);
   - every page in sitemap.xml, fetched as Twitterbot, names an og:image and a twitter:image that answer 200 with an image
     type (12-03: the link preview a post shows), and every card address ever published (data/og-published.json) still
-    answers as an image (12-10). --no-og skips this part.
+    answers as an image (12-10): all of the current version and a random sample of the older ones (the seed is printed; --seed repeats
+    it), paced, a 429 waits for Retry-After and, if it persists, counts as "not checked", never as "stopped answering"; a 404 or a
+    non-image answer fails, and so does a run that could check fewer than 80% of what it picked (12-15). --no-og skips this part.
 Exit 0 when everything passes, 1 otherwise. Needs only the standard library; asks for no x.com address.
 """
 import argparse
@@ -55,7 +57,7 @@ def head(url, ua='pq-blockchains-smoke/1.0'):
 TWITTERBOT = 'Twitterbot/1.0'  # fetched the way X fetches a link preview
 
 
-def og_image_problems(base):
+def og_image_problems(base, seed=None):
     """Every sitemap page, fetched as Twitterbot, names an og:image and a twitter:image that answer 200 as images; and
     every card address the site has ever published (data/og-published.json) still answers (12-10: until then each deploy
     moved every card and the addresses X had cached answered 404)."""
@@ -82,9 +84,14 @@ def og_image_problems(base):
     with concurrent.futures.ThreadPoolExecutor(8) as ex:
         bad = [x for xs in ex.map(one, locs) for x in xs]
     print(f"{'ok  ' if not bad else 'FAIL'} og:image and twitter:image of {len(locs)} sitemap pages (as Twitterbot): {len(bad)} problem(s)")
-    need, gone = OGP.live(base)
-    print(f"{'ok  ' if not gone else 'FAIL'} {len(need) - len(gone)} of {len(need)} card addresses ever published answer as images")
-    return bad + [f'published card address stopped answering: {g}' for g in gone]
+    # 12-15: not all 6,290 at once (GitHub Pages answered 629 of them with 429, and issues #57 and #62 called that "stopped
+    # answering"): every address of the current version and a random sample of the older ones, paced; a 429 is "not checked"
+    res = OGP.live(base, seed=seed)
+    line, gone = OGP.judge(res)
+    print(f"{'ok  ' if not gone else 'FAIL'} {line}")
+    for a in res['limited'][:10]:
+        print(f'     not checked: {a}')
+    return bad + gone
 
 
 NET_MAX_HOURS = 36  # the same limit the pages use before they stop showing a network status
@@ -100,6 +107,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('base', nargs='?', default=DEFAULT, help='the site address, ending at the project path')
     ap.add_argument('--no-og', action='store_true', help='skip the og:image check of every sitemap page')
+    ap.add_argument('--seed', type=int, help='the seed of the random sample of older card addresses (printed by every run; give it to repeat a run)')
     ap.add_argument('--version', help='the data version expected to be live, as in data/chains.json (for example 0.6.0)')
     args = ap.parse_args()
     base = args.base.rstrip('/') + '/'
@@ -145,7 +153,7 @@ def main():
         else:
             print(f'ok   the site serves the expected version {args.version}')
     if not args.no_og:
-        problems += og_image_problems(base)
+        problems += og_image_problems(base, args.seed)
     if problems:
         print('\nFAILED:\n- ' + '\n- '.join(problems))
         return 1
