@@ -1935,7 +1935,7 @@ function citeSet(url, checked) {
 /* a citation printed in a page; the reader's own date replaces the build's when the page opens (initCite) */
 const citeCode = (i, url, d, id, tag = "code") => `<${tag} class="cite${tag === "pre" ? " mono" : ""}"${id ? ` id="${id}"` : ""} data-cf="${i}" data-u="${esc(url)}" data-d="${d}">${esc(citeSet(url, d)[i][1])}</${tag}>`;
 function initCite() {
-  document.querySelectorAll("[data-cf]").forEach((e) => { const x = citeSet(e.dataset.u, e.dataset.d)[+e.dataset.cf][1]; if (e.closest(".share-pop")) setHTML(e, citeFmt(x)); else e.textContent = x; });
+  document.querySelectorAll("[data-cf]").forEach((e) => { const x = citeSet(e.dataset.u, e.dataset.d)[+e.dataset.cf][1]; if (e.closest(".share-pop")) e.innerHTML = citeFmt(x); /* html-ok: a citation is copied as written; citeFmt sets its own markup, and zhKeep or a date style would change the text that is copied */ else e.textContent = x; });
 }
 /* ?shot=1 on the home page: lays out every chart and every chain's share card as it is printed in the image files, with
    the two credit lines and the logo, for scripts/site/shots.js to capture (the page itself never shows these) */
@@ -3442,7 +3442,7 @@ function renderData() {
   if (PRE) return;
   initCopy();
   let el = lang;
-  const draw = () => { const id = document.getElementById("emb-c").value; setHTML(document.getElementById("emb-b"), embedBody(D.pick.find((c) => c.id === id), embURLs(id), el, true)); };
+  const draw = () => { const id = document.getElementById("emb-c").value; document.getElementById("emb-b").innerHTML = embedBody(D.pick.find((c) => c.id === id), embURLs(id), el, true); /* html-ok: the code to copy is written as it is */ };
   document.getElementById("emb-c").addEventListener("change", draw);
   document.querySelectorAll("[data-elang]").forEach((b) => b.addEventListener("click", () => { el = b.dataset.elang; document.querySelectorAll("[data-elang]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); draw(); }));
 }
