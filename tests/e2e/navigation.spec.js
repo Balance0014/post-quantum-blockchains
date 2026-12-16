@@ -110,6 +110,25 @@ test.describe('Navigation', () => {
   }
 });
 
+test.describe('Compare', () => {
+  // 12-16: a fifth chain is not dropped without a word; the page says four is the most
+  test('Adding a fifth chain says that four is the limit and keeps the four', async ({ page, u, lang }) => {
+    await page.goto(u('compare/?c=bitcoin,ethereum,solana,algorand'));
+    await expect(page.locator('[data-rm]')).toHaveCount(4);
+    await expect(page.locator('#cmp-full')).toBeHidden();
+    await page.locator('#cmp-q').fill('Sui');
+    await page.locator('#cmp-q').press('Enter');
+    await expect(page.locator('#cmp-full')).toBeVisible();
+    await expect(page.locator('#cmp-full')).toContainText(lang === 'zh' ? '最多同时对比 4 条链' : 'Four chains is the most');
+    await expect(page.locator('[data-rm]')).toHaveCount(4);
+    expect(new URL(page.url()).search).toBe('?c=bitcoin,ethereum,solana,algorand');
+    // removing one makes room: the message goes with the redraw
+    await page.locator('[data-rm]').first().click();
+    await expect(page.locator('[data-rm]')).toHaveCount(3);
+    await expect(page.locator('#cmp-full')).toBeHidden();
+  });
+});
+
 test.describe('Fits the screen', () => {
   /* every page in the sitemap, plus the 404 page, in six parts (0.7.8: the designers' 726 pages made one loop outrun its
      timeout on WebKit): part i visits every sixth page from the i-th, so together the parts visit each page exactly once */

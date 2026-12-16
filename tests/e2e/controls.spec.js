@@ -171,6 +171,50 @@ test.describe('Tap targets on a phone', () => {
   }
 });
 
+// 12-16 audit: the timeline dots on /milestones/, the chain names on /x/ and the "Latest milestones" lines on the home page were
+// tap targets under 44px. What a finger meets is measured at the point: the centre of the control and the points 21px above and
+// below it must still be the control (its own box or its transparent ::after hit area). Where neighbours lie closer than 44px
+// (the timeline dots, the 28px lines of the latest-progress strip) the hit area itself is measured.
+test.describe('Tap targets on a phone (12-16)', () => {
+  test.skip(({ isMobile, browserName }) => isMobile || browserName !== 'chromium', 'the width is set by the test itself');
+  for (const [p, sel] of [['x/', 'main a.xc']]) {
+    test(`/${p}: ${sel} is a 44px target at 375px`, async ({ page, u }) => {
+      await page.setViewportSize({ width: 375, height: 812 });
+      await page.goto(u(p));
+      const short = await page.evaluate((s) => [...document.querySelectorAll(s)].filter((e) => e.offsetParent).map((e) => {
+        e.scrollIntoView({ block: 'center' });
+        const r = e.getBoundingClientRect(), x = r.left + Math.min(r.width / 2, 20), cy = r.top + r.height / 2;
+        let up = 0, down = 0;
+        for (let d = 1; d <= 30; d++) { const t = document.elementFromPoint(x, cy - d); if (t && e.contains(t)) up = d; else break; }
+        for (let d = 1; d <= 30; d++) { const t = document.elementFromPoint(x, cy + d); if (t && e.contains(t)) down = d; else break; }
+        return up + down + 1 < 43.5 ? `${e.textContent.trim().slice(0, 20)} ${up + down + 1}px` : null;
+      }).filter(Boolean), sel);
+      expect(short).toEqual([]);
+    });
+  }
+  test('/: a line of the latest-progress strip has a 44px hit area on its chain name', async ({ page, u }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(u(''));
+    const areas = await page.evaluate(() => [...document.querySelectorAll('.lp-strip .lps-c')].filter((e) => e.offsetParent).map((e) => {
+      const li = e.closest('li').getBoundingClientRect(), a = getComputedStyle(e, '::after');
+      return Math.round(li.height - parseFloat(a.top) - parseFloat(a.bottom));
+    }));
+    expect(areas.length).toBe(3);
+    expect(areas.filter((h) => h < 44)).toEqual([]);
+  });
+  test('/milestones/: a timeline dot has a 44px hit area', async ({ page, u }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(u('milestones/'));
+    await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('a.pt')].filter((e) => e.offsetParent).length)).toBeGreaterThan(5);
+    const dots = await page.evaluate(() => [...document.querySelectorAll('a.pt')].filter((e) => e.offsetParent).map((e) => {
+      const r = e.getBoundingClientRect(), a = getComputedStyle(e, '::after');
+      return a.position === 'absolute' ? Math.round(Math.min(r.width - parseFloat(a.left) - parseFloat(a.right), r.height - parseFloat(a.top) - parseFloat(a.bottom))) : Math.round(Math.min(r.width, r.height));
+    }));
+    expect(dots.length).toBeGreaterThan(5);
+    expect(dots.filter((d) => d < 44), 'dots with a smaller hit area').toEqual([]);
+  });
+});
+
 // 0.7.8 (专页 12-10): Chinese on a narrow phone, 360 and 390 px (the commonest Android and iPhone widths), in Chromium and
 // WebKit. Every line of a page's text is read character by character (Range.getClientRects), per line box (a <br> ends a
 // line): a line never starts with closing punctuation or a "·" separator (code in a copy box may), and a number never ends

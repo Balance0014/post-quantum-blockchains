@@ -26,6 +26,8 @@ module.exports = defineConfig({
     baseURL: BASE,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
+    // the site's service worker (host-errors.spec.js turns it on for its own tests) would answer navigations that other tests route
+    serviceWorkers: 'block',
   },
   projects: [
     { name: 'en-desktop', metadata: { lang: 'en' }, use: { viewport: { width: 1280, height: 800 }, locale: 'en-US' } },

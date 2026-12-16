@@ -346,7 +346,7 @@ const UI = {
     vw_d: (N) => `This view of the ${N} chains we track, with each stage's source on the chain's page.`, vw_none: "No chain matches this view today.", vw_all: "Open in the full table with more filters",
     cmp_eyebrow: "Compare", cmp_title: "Compare chains", cmp_t: (names) => `${names}: where each stands on post-quantum signatures`,
     cmp_lede: "Up to four chains side by side: stage, whether holders can use post-quantum signatures today, the scheme, what is still exposed and what to watch next.",
-    cmp_add: "Add a chain (up to 4)", cmp_rm: (n) => `Remove ${n}`, cmp_need: "Pick 2 to 4 chains to compare.", cmp_try: "For example:", cmp_change: "Change the chains", cmp_row: "Row", cmp_basis: "stage basis",
+    cmp_add: "Add a chain (up to 4)", cmp_full: "Four chains is the most this page compares. Remove one to add another.", cmp_rm: (n) => `Remove ${n}`, cmp_need: "Pick 2 to 4 chains to compare.", cmp_try: "For example:", cmp_change: "Change the chains", cmp_row: "Row", cmp_basis: "stage basis",
     cmp_note: "Each cell is the chain page's own line; the page links every one to its source.",
     c_stage: "Stage", c_use: "Use today", c_scheme: "Scheme · standard", c_exp: "Still exposed", c_next: "Next to watch", c_dl: "Government timeline",
     fx_eyebrow: "Corrections and listings", fx_title: "Missing or misplaced?", fx_page: "Page", fx_now: "Listed now", fx_on: "About",
@@ -685,7 +685,7 @@ const UI = {
     vw_d: (N) => `收录的 ${N} 条链里的这一部分；每个阶段的出处在各链页上。`, vw_none: "今天没有符合这个视图的链。", vw_all: "到完整表格里加更多筛选",
     cmp_eyebrow: "对比", cmp_title: "对比几条链", cmp_t: (names) => `${names}：抗量子签名各走到哪一步`,
     cmp_lede: "最多四条链并排：阶段、持币人今天能不能用抗量子签名、签名方案、还暴露什么、下一步看什么。",
-    cmp_add: "加一条链（最多 4 条）", cmp_rm: (n) => `移除${n}`, cmp_need: "选 2 到 4 条链来对比。", cmp_try: "例如：", cmp_change: "换几条链", cmp_row: "项目", cmp_basis: "阶段依据",
+    cmp_add: "加一条链（最多 4 条）", cmp_full: "最多同时对比 4 条链。先移除一条，再添加别的。", cmp_rm: (n) => `移除${n}`, cmp_need: "选 2 到 4 条链来对比。", cmp_try: "例如：", cmp_change: "换几条链", cmp_row: "项目", cmp_basis: "阶段依据",
     cmp_note: "每一格都是链页上的原句；链页上每一句都链到出处。",
     c_stage: "阶段", c_use: "今天能用", c_scheme: "方案 · 标准", c_exp: "还暴露什么", c_next: "下一步看什么", c_dl: "政府时间表",
     fx_eyebrow: "纠错和收录", fx_title: "漏了或放错了？", fx_page: "页面", fx_now: "现在的阶段", fx_on: "关于",
@@ -1188,6 +1188,13 @@ const infoRef = (ref, title, scope) => `<span class="term i" tabindex="0" role="
 /* a chain's icon: its project's own mark, served from this site (data/icons.json records each file's source); no icon, no placeholder */
 const chainIcon = (c, sz) => c.icon ? `<img class="cic" src="${D.base}assets/icons/${c.id}.png" width="${sz || 20}" height="${sz || 20}" alt="" loading="lazy" decoding="async">`
   : `<span class="cic nic" style="--sz:${sz || 20}px" data-l="${esc((c.name || "?").charAt(0).toUpperCase())}" aria-hidden="true"></span>`;
+/* a coin icon the host did not deliver (a 503 now and then, 12-16) becomes the letter the chains without an icon already show */
+if (!PRE) {
+  const letter = (i) => { if (!i.isConnected || !i.classList.contains("cic")) return; const id = (i.getAttribute("src") || "").replace(/^.*\/icons\//, "").replace(/\.png.*$/, ""), c = D.chains.find((x) => x.id === id);
+    const s = document.createElement("span"); s.className = "cic nic"; s.style.setProperty("--sz", (i.getAttribute("width") || 20) + "px"); s.dataset.l = ((c && c.name) || id || "?").charAt(0).toUpperCase(); s.setAttribute("aria-hidden", "true"); i.replaceWith(s); };
+  document.addEventListener("error", (e) => { if (e.target && e.target.tagName === "IMG") letter(e.target); }, true);
+  document.querySelectorAll("img.cic").forEach((i) => { if (i.complete && !i.naturalWidth && i.currentSrc) letter(i); });
+}
 const info = (def, title) => `<span class="term i" tabindex="0" role="button" aria-label="${esc(title)}" data-def="${esc(def)}" data-title="${esc(title)}">?</span>`;
 const stageName = (s) => L("stage_names")[s];
 const stageTitle = (s) => `${L("stage_word")} ${s} · ${stageName(s)}`;
@@ -1439,40 +1446,94 @@ function readHash() {
   if (SORTS_ALL.includes(p.get("sort"))) state.sort = p.get("sort");
   return true;
 }
-/* 0.7.8 (专页 12-10): every click that changes what the reader is looking at (a filter, a sort, "Clear all", a chart's
-   link to the table, a chain added to a comparison) leaves one step in the browser's history, so Back undoes exactly that
-   click and returns to where the reader was (PLACE.push saves the place first; PLACE puts it back on Back). An address
-   that only keeps the page's state in step without a new view (typing more of a search, the copy-link button, an image
-   maker's options) replaces the current step. Browsers refuse History calls past a rate (WebKit 100 calls in 10 s,
-   Firefox 200), which a quick run of clicks can reach: then the newest address is written a second later instead of the
-   page failing */
+/* One rule for Back, on every page (12-16, replacing 0.7.8's "one step per click", which made Back press as many times as the
+   reader had chosen, and the earlier "none", which lost every choice): the FIRST choice on a page (a filter, a sort, a range,
+   a tab, a style, a chain added or removed, "show all") adds one history entry, marked in history.state as {pqv:1}; every
+   later choice replaces that entry. So Back once returns the page to how it was on arrival (PLACE puts the scroll position
+   back) and Back again leaves: a page never takes more than two presses. Going somewhere else (another page, a link to
+   another section) is an ordinary step and returns to the same place. The address always says what is shown. Browsers
+   refuse History calls past a rate (WebKit 100 calls in 10 s, Firefox 200), which a quick run of choices can reach: then the
+   newest address is written a second later instead of the page failing */
 let urlT = 0;
-function setURL(u, step) {
+function setURL(u, choice) {
   clearTimeout(urlT);
-  try { if (step && !PRE) PLACE.push(u); else history.replaceState(history.state, "", u); } catch (e) { urlT = setTimeout(() => setURL(u, step), 1000); }
+  if (OVL.skip) { const t = OVL.then; OVL.then = () => { if (t) t(); setURL(u, choice); }; return; } /* an overlay's entry is still going: after it */
+  try {
+    const s = history.state;
+    if (OVL.cur && OVL.cur.pushed) { if (choice) OVL.cur.chosen = true; history.replaceState(s, "", u); } /* inside an open sheet: its entry carries the choice (OVL.end) */
+    else if (!choice || PRE || (s && s.pqv)) history.replaceState(s, "", u);
+    else PLACE.push(u);
+  } catch (e) { urlT = setTimeout(() => setURL(u, choice), 1000); }
 }
-function writeHash(step) {
+function writeHash(choice) {
   const qs = stateQS(), to = qs ? "#chains?" + qs : location.hash.startsWith("#chains?") ? "#chains" : null;
   /* only when the address changes (Firefox refuses History calls past 200 in 10 s) */
-  if (to && location.hash !== to) setURL(to, step);
+  if (to && location.hash !== to) setURL(to, choice);
 }
-/* a search is one step, however many letters are typed: the first keystroke adds it, the rest replace it */
-let typing = false;
+/* An open overlay (the phone's menu, the filter sheet, the share sheet) takes one history entry while it is open, so Back
+   closes it; closed any other way (×, Escape, a tap outside, a link in it) the entry is taken away again with history.back(),
+   and a link in it is followed once that has happened, so nothing is left behind. Choices made inside the filter sheet are
+   written to its entry and carried to the page's own entry when it closes */
+const OVL = {
+  cur: null, skip: false, then: null, fix: null,
+  open(id, close) {
+    if (PRE || OVL.cur) return;
+    if (OVL.skip) { const t = OVL.then; OVL.then = () => { if (t) t(); OVL.open(id, close); }; return; } /* the last one's entry is still going */
+    const s = history.state, prior = !!(s && s.pqv);
+    OVL.cur = { id, close, prior, pushed: false, chosen: false, rec: PLACE.snap() };
+    try { history.pushState({ pqo: 1, pqv: prior ? 1 : 0 }, "", location.href); OVL.cur.pushed = true; } catch (e) { /* refused: it just will not close on Back */ }
+  },
+  /* the overlay was closed another way: take its entry away */
+  end(id, then) {
+    const o = OVL.cur;
+    if (!o || o.id !== id) return;
+    OVL.cur = null;
+    if (!o.pushed) { if (then) then(); return; }
+    const u = o.chosen ? location.href : null;
+    OVL.skip = true;
+    OVL.fix = () => { if (u) { if (o.prior) history.replaceState({ pqv: 1 }, "", u); else PLACE.push(u, o.rec); } };
+    OVL.then = then || null;
+    history.back();
+    /* Back refused, rate-limited or nothing to go back to: no popstate would come, and skip would swallow every link for good */
+    OVL.timer = setTimeout(() => { if (OVL.skip) OVL.done(); }, 500);
+  },
+  /* the entry of an overlay closed another way is gone (its popstate came, or 500 ms passed): run what waited for it */
+  done() {
+    clearTimeout(OVL.timer);
+    OVL.skip = false; const f = OVL.fix, t = OVL.then; OVL.fix = OVL.then = null;
+    if (f) f(); if (t) setTimeout(t, 30); /* a tick later: the browser has finished the traversal (WebKit put the scroll back over a fragment jump) */
+  },
+};
+if (!PRE) addEventListener("popstate", (e) => {
+  /* the entry just left was an overlay's (Back closed it; or our own history.back() after it was closed another way) */
+  if (OVL.skip) { e.stopImmediatePropagation(); OVL.done(); return; }
+  const o = OVL.cur;
+  if (o && o.pushed && !(history.state && history.state.pqo)) { OVL.cur = null; try { o.close(); } catch (x) { /* already closed */ } if (!o.chosen) e.stopImmediatePropagation(); }
+}, true);
+/* a link followed from inside an open overlay waits until its entry is gone, so Back from the next page is one press, not two */
+if (!PRE) document.addEventListener("click", (e) => {
+  const o = OVL.cur, a = (o && o.pushed || OVL.skip) && e.target.closest && e.target.closest("a[href]");
+  if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+  const to = a.href;
+  e.preventDefault();
+  if (o) OVL.end(o.id, () => { location.assign(to); });
+  else { const t = OVL.then; OVL.then = () => { if (t) t(); location.assign(to); }; } /* the entry of an overlay just closed is still going */
+}, false);
 /* 0.7.8 §五.1 (专页 12-10): a page's view choices (a range, weeks or months, a country, "show all") are in the address
-   (#v?rng=m3&run=1) and each one a reader makes is a step, so Back undoes exactly one. A choice back at its default leaves
-   the address. Back, Forward or a link with #v?… puts each control as the address says by pressing it from code: a click
-   from code (not trusted) writes nothing, so a page's own first choice (the next deadline, say) is not a step */
+   (#v?rng=m3&run=1). A choice back at its default leaves the address. Back, Forward or a link with #v?… puts each control as
+   the address says by pressing it from code: a click from code (not trusted) writes nothing, so a page's own first choice (the
+   next deadline, say) is not a choice. "quiet" (a chain page's "Show N more") only keeps the address in step, no entry */
 /* a # part that is not valid percent-encoding (a typed "%") is read as written instead of throwing */
 const decHash = (h) => { try { return decodeURIComponent(h); } catch { return h; } };
 const VSTEP = {
   q: () => new URLSearchParams(location.hash.startsWith("#v?") ? location.hash.slice(3) : ""),
   get: (k) => VSTEP.q().get(k),
-  set(k, v, def, e) {
+  set(k, v, def, e, quiet) {
     if (e && !e.isTrusted) return;
     const p = VSTEP.q();
     if (v == null || String(v) === String(def)) p.delete(k); else p.set(k, String(v));
     const h = p.toString() ? "#v?" + p.toString() : "";
-    if (h !== (location.hash.startsWith("#v?") ? location.hash : "")) setURL(h || location.pathname + location.search, true);
+    if (h !== (location.hash.startsWith("#v?") ? location.hash : "")) setURL(h || location.pathname + location.search, !quiet);
   },
   keys: [],
   bind(k, def, press) { VSTEP.keys.push([k, def, press]); if (location.hash.startsWith("#v?")) press(VSTEP.get(k) ?? def); },
@@ -1738,15 +1799,16 @@ if (!PRE) addEventListener("hashchange", () => { const t = location.hash && docu
   for (let i = HOPEN.length - 1; i >= 0; i--) if (!t || !HOPEN[i].el.contains(t)) { const h = HOPEN.splice(i, 1)[0]; h.close(); } });
 function shareClose(focus) {
   document.querySelectorAll(".share-b[aria-expanded='true']").forEach((b) => { b.setAttribute("aria-expanded", "false"); document.getElementById(b.getAttribute("aria-controls")).hidden = true; if (focus) b.focus(); });
+  OVL.end("share");
 }
-function shareOpen(b) {
+function shareOpen(b, viaLink) {
   shareClose();
   const p = document.getElementById(b.getAttribute("aria-controls"));
   p.hidden = false; b.setAttribute("aria-expanded", "true");
   if (navigator.share && matchMedia("(pointer: coarse)").matches) p.querySelectorAll(".sp-sys").forEach((x) => { x.hidden = false; });
   /* keep the menu on screen: it opens to the right of its button, or to the left when there is no room */
   p.style.left = ""; p.style.right = ""; p.style.top = ""; p.style.bottom = "";
-  if (getComputedStyle(p).position === "fixed") return; /* phones: a sheet at the bottom of the screen */
+  if (getComputedStyle(p).position === "fixed") { if (!viaLink) OVL.open("share", () => shareClose()); return; } /* phones: a sheet at the bottom of the screen, which Back closes */
   if (p.getBoundingClientRect().top < 8) { p.style.bottom = "auto"; p.style.top = "calc(100% + 6px)"; } /* opens upwards unless the top would be cut off */
   const r = p.getBoundingClientRect();
   if (r.right > innerWidth - 12) { p.style.left = "auto"; p.style.right = "0"; }
@@ -1773,7 +1835,7 @@ function initShare() {
   /* a control cut short with an ellipsis (one line only, rule 12-03) shows its full words on hover */
   document.addEventListener("pointerover", (e) => { const c = e.target.closest && e.target.closest(".chip,.btn,.ttag,.nptag,.att-n"); if (c && !c.title && c.scrollWidth > c.clientWidth + 1) c.title = c.textContent.trim(); });
   /* a link to #d-embed opens the menu and its embed section */
-  const emb = () => { const d = location.hash === "#d-embed" && document.getElementById("d-embed"); if (d) { const sh = d.closest(".share"); shareOpen(sh.querySelector(".share-b")); d.open = true; sh.scrollIntoView({ block: "center" }); hashOpened(d, () => { d.open = false; shareClose(); }); } };
+  const emb = () => { const d = location.hash === "#d-embed" && document.getElementById("d-embed"); if (d) { const sh = d.closest(".share"); shareOpen(sh.querySelector(".share-b"), true); d.open = true; sh.scrollIntoView({ block: "center" }); hashOpened(d, () => { d.open = false; shareClose(); }); } };
   emb(); addEventListener("hashchange", emb);
 }
 const MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -2146,7 +2208,7 @@ function renderTable(write) {
   const tsh = document.getElementById("tb-share"), tmk = document.getElementById("tb-make");
   if (tsh) tsh.href = tableShareURL().replace(/^https?:\/\/[^/]+/, "");
   if (tmk) { const rows = filtered(); tmk.href = isDefault() ? makeURL("k=overview&s=top20") : makeURL(`k=overview&s=pick&c=${rows.slice(0, 40).map((c) => c.id).join(",")}`); }
-  if (write) { const step = write !== "type" || !typing; typing = write === "type"; writeHash(step); }
+  if (write) writeHash(true);
 }
 function syncSort() {
   document.querySelectorAll(".ledger th button").forEach((b) => {
@@ -2340,10 +2402,12 @@ function initSheet() {
     sh.classList.remove("open"); bg.hidden = true; btn.setAttribute("aria-expanded", "false");
     sh.removeAttribute("role"); sh.removeAttribute("aria-modal"); document.documentElement.classList.remove("sheet-open");
     if (refocus) btn.focus({ preventScroll: true });
+    OVL.end("sheet");
   };
   btn.addEventListener("click", () => {
     sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true");
     sh.classList.add("open"); bg.hidden = false; btn.setAttribute("aria-expanded", "true"); document.documentElement.classList.add("sheet-open");
+    OVL.open("sheet", () => close(false));
     sh.querySelector(".fs-x").focus({ preventScroll: true });
   });
   bg.addEventListener("click", () => close(true));
@@ -2456,7 +2520,7 @@ function renderHome() {
   const reset = (keep) => { Object.assign(state, DEFAULT, { sort: state.sort }, keep || {}); q.value = state.q; };
   initSort((v) => { state.sort = v; renderTable(true); });
   initSheet();
-  q.addEventListener("input", () => { state.q = q.value; state.dym = false; renderTable("type"); });
+  q.addEventListener("input", () => { state.q = q.value; state.dym = false; renderTable(true); });
   /* Enter opens the chain the search names, as the home box does (and the table, already in the search's order, stays put
      otherwise, with "Did you mean" above it) */
   q.addEventListener("keydown", (e) => {
@@ -2498,7 +2562,7 @@ function renderHome() {
       box.querySelectorAll("[data-for]").forEach((d) => { d.hidden = was || d.dataset.for !== k; });
       box.hidden = was; if (!was) yr.setAttribute("aria-expanded", "true"); return; }
     const a = e.target.closest(".anchor");
-    if (a) { const id = a.dataset.anchor, qs = id === "chains" ? stateQS() : ""; const hash = "#" + id + (qs ? "?" + qs : ""); history.replaceState(null, "", hash); TIP.copy(a, location.origin + location.pathname + hash, L("link_copied")); return; }
+    if (a) { const id = a.dataset.anchor, qs = id === "chains" ? stateQS() : ""; const hash = "#" + id + (qs ? "?" + qs : ""); history.replaceState(history.state, "", hash); TIP.copy(a, location.origin + location.pathname + hash, L("link_copied")); return; }
     /* "Show all" expands in place; "Show fewer" folds the list and returns the reader to where they opened it */
     if (e.target.closest("#showall button")) {
       if (!expanded) { expanded = true; openY = document.querySelector("#showall button").getBoundingClientRect().top; renderTable(true); const r = document.querySelectorAll(".ledger tr.row")[matchMedia("(max-width:640px)").matches ? FIRST_M : FIRST]; if (r) r.querySelector("a").focus({ preventScroll: true }); }
@@ -2551,7 +2615,7 @@ function renderHome() {
      follows a step between two #chains addresses is not a new link, so it neither scrolls nor rewrites the address */
   let popped = null;
   window.addEventListener("popstate", () => {
-    popped = location.hash; typing = false; stopFix();
+    popped = location.hash; stopFix();
     if (location.hash.startsWith("#chains?")) readHash();
     else if (!location.hash || location.hash === "#chains") { Object.assign(state, DEFAULT); expanded = false; }
     else return; /* another section's anchor (#charts, #questions): the table keeps what it shows */
@@ -2559,7 +2623,7 @@ function renderHome() {
   });
   window.addEventListener("hashchange", () => {
     if (popped === location.hash) { popped = null; return; }
-    popped = null; typing = false;
+    popped = null;
     if (location.hash.startsWith("#chains?")) { readHash(); q.value = state.q; renderTable(false); toTable(); }
     else if (location.hash === "#chains" && stateQS()) writeHash(false);
   });
@@ -2849,10 +2913,10 @@ function renderChain() {
       ${teamHTML(c)}
     </div>${chainNav()}</div>`);
   if (!PRE) {
-    /* 0.7.8 §五.1: "Show N more" and "Show N earlier" are steps: the lists open are in the address (#v?o=0,2) */
+    /* 0.7.8 §五.1: "Show N more" and "Show N earlier" keep the lists open in the address (#v?o=0,2) and leave no history entry (quiet) */
     const folds = () => [...document.querySelectorAll("#app [data-fold]")];
     const openIx = () => folds().map((b, i) => b.getAttribute("aria-expanded") === "true" ? i : -1).filter((i) => i >= 0).join(",");
-    initCopy(); initFlash(); initTeam(); document.getElementById("app").addEventListener("click", (e) => { const fd = e.target.closest("[data-fold]"); if (fd) { foldList(fd); VSTEP.set("o", openIx(), "", e); } });
+    initCopy(); initFlash(); initTeam(); document.getElementById("app").addEventListener("click", (e) => { const fd = e.target.closest("[data-fold]"); if (fd) { foldList(fd); VSTEP.set("o", openIx(), "", e, true); } });
     VSTEP.bind("o", "", (v) => { const on = v ? v.split(",") : []; folds().forEach((b, i) => { if ((b.getAttribute("aria-expanded") === "true") !== on.includes(String(i))) b.click(); }); });
   }
 }
@@ -4137,6 +4201,8 @@ document.addEventListener("keydown", (e) => {
 }, true);
 window.addEventListener("scroll", () => { if (!pop.hidden) hidePop(); }, { passive: true });
 document.addEventListener("click", (e) => { const b = e.target.closest(".mf-b"); if (b) b.setAttribute("aria-expanded", String(b.closest(".mf").classList.toggle("open"))); });
+/* the phone's menu: Back closes it */
+{ const dm = document.querySelector("details.menu"); if (dm) dm.addEventListener("toggle", () => { if (dm.open) OVL.open("menu", () => { dm.open = false; }); else OVL.end("menu"); }); }
 /* header menu groups: a button opens its list; arrows move inside it, Escape or a click elsewhere closes it */
 const ngClose = (except) => document.querySelectorAll(".ng-b[aria-expanded='true']").forEach((b) => { if (b !== except) { b.setAttribute("aria-expanded", "false"); document.getElementById(b.getAttribute("aria-controls")).hidden = true; } });
 const ngOpen = (b, focusFirst) => { ngClose(b); b.setAttribute("aria-expanded", "true"); const p = document.getElementById(b.getAttribute("aria-controls")); p.hidden = false; if (focusFirst) p.querySelector("a").focus(); };
@@ -4179,8 +4245,10 @@ const langA = document.getElementById("lang");
 /* 0.7.8 第 11 条 (专页 12-10): the other language opens the same view: the address's query (a comparison's chains, /make/'s
    choices, a looked-up name, a correction's chain) and its # part (filters, a month, a range) go along; ?via= (a share's
    count) does not */
-langA.addEventListener("click", () => { const qs = location.search.replace(/([?&])via=[^&]*&?/, "$1").replace(/[?&]$/, ""); /* as written (a comma stays a comma) */
-  langA.href = langA.getAttribute("href").split(/[?#]/)[0] + qs + TIP.pos(); PLACE.handOver(new URL(langA.href, location.href).pathname); });
+langA.addEventListener("click", (e) => { const qs = location.search.replace(/([?&])via=[^&]*&?/, "$1").replace(/[?&]$/, ""); /* as written (a comma stays a comma) */
+  langA.href = langA.getAttribute("href").split(/[?#]/)[0] + qs + TIP.pos(); PLACE.handOver(new URL(langA.href, location.href).pathname);
+  /* the switch takes the place of this history entry, it adds none (12-16): Back from the other language goes where Back went from this one */
+  if (!e.defaultPrevented && !e.button && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) { e.preventDefault(); location.replace(langA.href); } });
 }
 
 /* ---------- /v/{version}/: the images and data files of one data version, as published; #C03 or #bitcoin opens one ---------- */
@@ -4312,9 +4380,11 @@ const PLACE = (() => {
     const vs = { run: rb ? (rb.classList.contains("all") ? 1 : 0) : undefined, rng: rg ? rg.dataset.rng : undefined };
     return Object.assign({ y: Math.round(window.scrollY), f: max > 0 ? window.scrollY / max : 0, a, mf, vs }, P.extra());
   };
-  const save = (k) => {
+  const save = (k, rec) => {
     const all = get(KEY) || {};
-    delete all[k]; all[k] = now(); /* the newest last; the oldest addresses are dropped past MAX */
+    delete all[k]; all[k] = rec || now(); /* the newest last; the oldest addresses are dropped past MAX */
+    /* the # of a page just opened is put back into its address only after 1.6 s (PQ_HASH): leaving before that, Back finds the address without it */
+    if (window.PQ_HASH && !location.hash && k === location.pathname + window.PQ_HASH) { delete all[location.pathname]; all[location.pathname] = all[k]; }
     const ks = Object.keys(all); ks.slice(0, Math.max(0, ks.length - MAX)).forEach((x) => delete all[x]);
     set(KEY, all); last = k;
   };
@@ -4377,9 +4447,12 @@ const PLACE = (() => {
     if (a.hash && a.pathname === location.pathname) { left = here(); clearTimeout(leftT); leftT = setTimeout(() => { left = null; }, 1500); } } }, true);
   window.addEventListener("pagehide", () => { clearTimeout(st); save(here()); });
   /* the language switch: the other page reads the anchors once it has been drawn */
-  P.handOver = (to) => set(LKEY, { to, at: Date.now(), rec: now() });
-  /* a new step in this page's history (setURL): the place being left is saved under its address first, so Back finds it */
-  P.push = (u) => { clearTimeout(st); save(here()); history.pushState(null, "", u); last = here(); };
+  P.handOver = (to) => { set(LKEY, { to, at: Date.now(), rec: now() }); if (history.state && history.state.pqv) set("pq-view-lang", { to, at: Date.now() }); };
+  /* the page the switch opened is the same page with the same choices: it stands for that entry (a choice made on it replaces, as it did) */
+  { const v = get("pq-view-lang"); if (v) { del("pq-view-lang"); if (v.to === location.pathname && Date.now() - v.at < 60000 && !(history.state && history.state.pqv)) try { history.replaceState({ pqv: 1 }, "", location.href); } catch (e) { /* refused */ } } }
+  /* the first choice on a page, one new entry in its history (setURL): the place being left is saved under its address first, so Back finds it */
+  P.snap = () => now();
+  P.push = (u, rec) => { clearTimeout(st); save(here(), rec); history.pushState({ pqv: 1 }, "", u); last = here(); };
   /* Back or Forward inside the page (between #… addresses): the browser no longer scrolls, so the saved place is put back;
      the place being left is saved first (the browser has not moved yet) */
   window.addEventListener("hashchange", () => { last = here(); left = null; });
@@ -4580,7 +4653,8 @@ function renderCompare() {
     <tbody>${rows.map(([kk, f]) => `<tr><th scope="row">${esc(L(kk))}</th>${cs.map((c) => `<td data-l="${esc(name(c))}">${f(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : `<p class="vw-none">${esc(L("cmp_need"))}</p>${cmpTry()}`;
   const picker = D.pick ? `<p class="row-btns"><a class="btn" href="${href("compare/")}?c=${ids.join(",")}">${esc(L("cmp_change"))} →</a></p>`
     : `<div class="cmp-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("cmp_add"))}</span><input id="cmp-q" type="search" autocomplete="off" placeholder="${esc(L("cmp_add"))}" list="cmp-list"></label><datalist id="cmp-list">${D.chains.slice().sort((a, b) => name(a).localeCompare(name(b))).map((c) => `<option value="${esc(name(c))}">`).join("")}</datalist>
-      <div class="cmp-on">${cs.map((c) => `<button type="button" class="chip-x" data-rm="${c.id}" aria-label="${esc(L("cmp_rm")(name(c)))}">${esc(name(c))} ×</button>`).join("")}</div></div>`;
+      <div class="cmp-on">${cs.map((c) => `<button type="button" class="chip-x" data-rm="${c.id}" aria-label="${esc(L("cmp_rm")(name(c)))}">${esc(name(c))} ×</button>`).join("")}</div>
+      <p class="note-small" id="cmp-full" role="status" hidden>${esc(L("cmp_full"))}</p></div>`;
   const title = cs.length >= 2 ? L("cmp_t")(cs.map(name).join(lang === "zh" ? "、" : ", ")) : L("cmp_title");
   const url = D.pick ? `${D.site_url}compare/${ids.join("-vs-")}/` : `${D.site_url}compare/${ids.length ? "?c=" + ids.join(",") : ""}`;
   put("app", () => `<div class="page cmpp">
@@ -4591,11 +4665,13 @@ function renderCompare() {
     <p class="note-small">${esc(L("cmp_note"))}${SEP(L("cmp_note"))}<a href="${href("fix/")}">${esc(L("fx_title"))}${SEP(L("fx_title"))}→</a></p>
   </div>`);
   if (PRE || D.pick) return;
-  /* a chain added or removed is a step: Back puts the comparison before it back (0.7.8) */
+  /* a chain added or removed is a choice (setURL): Back puts the comparison as it was on arrival back */
   const go = (next) => { const u = next.length ? "?c=" + next.join(",") : ""; setURL(location.pathname + u, true); HYD = false; renderCompare(); initShare(); };
   if (!cmpPop) { cmpPop = true; window.addEventListener("popstate", () => { HYD = false; renderCompare(); initShare(); }); }
+  /* Enter adds too: WebKit fires no change event for Enter in a search box */
+  document.getElementById("cmp-q").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } }); /* leaving the box commits it: the change event follows */
   document.getElementById("cmp-q").addEventListener("change", (e) => { const v = norm(e.target.value); const c = D.chains.find((x) => norm(name(x)) === v || norm(x.name) === v || norm(x.ticker) === v);
-    if (c && !ids.includes(c.id) && ids.length < 4) go([...ids, c.id]); else e.target.value = ""; });
+    if (c && !ids.includes(c.id) && ids.length < 4) go([...ids, c.id]); else { if (c && !ids.includes(c.id)) document.getElementById("cmp-full").hidden = false; e.target.value = ""; } });
   document.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => go(ids.filter((x) => x !== b.dataset.rm))));
 }
 
@@ -4743,15 +4819,14 @@ function renderMake() {
   </div>`);
   if (PRE) return;
   const st2 = mkState(); let blob = null, drawing = 0, flFrom = "";
-  /* Back (0.7.8 item 13): each choice is one step in the browser's history, and Back puts the previous choice back in the
-     controls and the image; a name typed is one step however many keys; loading the page only tidies its address, so
-     Back past the first choice leaves /make/ */
-  let step = false, typing = false;
-  const choose = () => { step = true; typing = false; };
+  /* Back (setURL): the first choice is one step in the browser's history, later ones replace it, so Back returns the
+     controls and the image to how they were on arrival and the next Back leaves /make/; loading the page only tidies its address */
+  let step = false;
+  const choose = () => { step = true; };
   const mkAddr = () => { const u = location.pathname + "?" + mkQS(st2), push = step; step = false;
     if (u === location.pathname + location.search) return;
-    if (push) history.pushState(null, "", u); else history.replaceState(history.state, "", u); };
-  window.addEventListener("popstate", () => { Object.assign(st2, mkState(location.search)); $("mk-by").value = st2.by; step = typing = false; flFrom = ""; draw(); });
+    setURL(u, push); };
+  window.addEventListener("popstate", () => { Object.assign(st2, mkState(location.search)); $("mk-by").value = st2.by; step = false; flFrom = ""; draw(); });
   document.getElementById("mk-f").addEventListener("submit", (e) => e.preventDefault()); /* nothing to send: the choices only redraw */
   document.getElementById("mk-by").value = st2.by; /* the page was written ahead of time without the address's choices */
   const $ = (id) => document.getElementById(id);
@@ -4823,8 +4898,7 @@ function renderMake() {
     if (d) { st2.p = d[0][2]; e.target.value = ""; choose(); draw(); } else $("mk-dz-n").textContent = L("mk_dz_none"); });
   $("mk-q").addEventListener("change", (e) => { const v = norm(e.target.value); const c = D.chains.find((x) => norm(name(x)) === v || norm(x.name) === v || norm(x.ticker) === v);
     e.target.value = ""; if (c && !st2.c.includes(c.id)) { st2.c = (st2.k === "chain" ? [c.id] : [...st2.c, c.id]).slice(0, MK.max[st2.k] || 40); choose(); draw(); } });
-  let byT = 0; $("mk-by").addEventListener("input", (e) => { clearTimeout(byT); byT = setTimeout(() => { st2.by = e.target.value.replace(/https?:\/\/\S+|[\r\n<>]/g, "").slice(0, 32); if (!typing) { step = typing = true; } draw(); }, 350); });
-  $("mk-by").addEventListener("change", () => { typing = false; }); /* leaving the box ends the step: typing again is a new one */
+  let byT = 0; $("mk-by").addEventListener("input", (e) => { clearTimeout(byT); byT = setTimeout(() => { st2.by = e.target.value.replace(/https?:\/\/\S+|[\r\n<>]/g, "").slice(0, 32); step = true; draw(); }, 350); });
   $("mk-dl").addEventListener("click", () => { if (!blob) return; const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `post-quantum-${mkJob(st2).kind}-${st2.z}.png`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); made(st2.k, "download"); });
   $("mk-copy").addEventListener("click", (e) => { if (!blob) return; const b = e.currentTarget; navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]).then(() => { b.textContent = L("mk_copied"); setTimeout(() => { b.textContent = L("mk_copy"); }, 1600); made(st2.k, "image"); }).catch(() => { b.textContent = L("mk_copy_no"); setTimeout(() => { b.textContent = L("mk_copy"); }, 4000); }); });
   $("mk-copy-t").addEventListener("click", (e) => { TIP.copy(e.currentTarget, $("mk-text").value, L("copied"), $("mk-text")); made(st2.k, "text"); });
