@@ -1955,7 +1955,7 @@ function bins(range) {
 function monthsBody(range) {
   const rows = bins(range);
   const max = Math.max(1, ...rows.map((r) => r.a[0] + r.a[1] + r.a[2]));
-  const top = max <= 4 ? 4 : Math.ceil(max / 2) * 2;
+  const top = Math.max(4, Math.ceil(max * 1.12 / 2) * 2); /* 12% headroom: the tallest bar's own count stays inside the plot (0.7.9: it ran into the watermark row) */
   const cols = rows.map((r) => {
     const segs = r.a.map((n, j) => n ? `<i class="s${j + 2}" style="height:${(n / top) * 100}%"></i>` : "").join("");
     const tip = L("mo_tip")(r.full || r.lab, r.a);
