@@ -720,7 +720,7 @@ const UI = {
     vw_top_d: "我们收录的链里按市值最大的 20 条，每条的阶段和背后的出处。",
     vw_list_eye: "进度清单",
     vw_use_h: () => "哪些区块链今天就能用抗量子签名？",
-    vw_use_d: (use, N, t3, p2, d) => `截至 ${d}，${N} 条链中 ${use} 条主网提供抗量子签名。组内按名称 A 到 Z 排，不是排行。`,
+    vw_use_d: (use, N, t3, p2, d) => `截至 ${d}，收录的 ${N} 条链里，${use} 条主网提供抗量子签名。组内按名称 A 到 Z 排，不是排行。`,
     vw_g: ["暂无公开进展", "只有研究", "只有提案，还没有上线", "只在公共测试网上，主网还没有", "主网上持币人可以选用抗量子签名", "主网默认使用抗量子签名"],
     ans_go: "哪些今天能用，哪些还只有提案",
     cmp_pair: (a, b) => `${a}${/[\x00-\x7f]$/.test(a) ? " " : ""}对比${/^[\x00-\x7f]/.test(b) ? " " : ""}${b}：抗量子签名各走到哪一步`,
@@ -826,7 +826,7 @@ Object.assign(UI.en, {
   x_s: ["chains", "accounts", "original posts", "in the last 30 days"], x_s_h: (n) => `In the last ${n} days`,
   x_fact: (c, u, r, br, top, tt, tu, nat) => `Of the ${c} chains with posts in these 90 days, ${u} (${nat} of them post-quantum native) offer post-quantum signatures on mainnet and ${r} do not yet (${br}). Of the ${top} chains in the CoinGecko top ${D.top_n} that need upgrading, ${tt} are discussed on X, and ${tu} of those offer post-quantum signatures on mainnet.`,
   x_stage_short: ["nothing public", "research", "proposal", "testnet"],
-  x_roles_h: (n) => `Who wrote these ${n} posts`, x_k: (d) => ["posts in all", `in the last ${d} days`, "in the last 30 days"], x_k_sub: (a, ch) => `${a} accounts · ${ch} chains`, x_k_share: (p) => `${p}% of all posts`, x_clab: "Chain", x_call: "All chains", pk_ph: "Type to search", pk_none: (q) => `Nothing found for “${q}”`, pk_n: (n) => `${n} ${n === 1 ? "option" : "options"}`, pk_clear: (l) => `Clear ${l}`, x_more: (n) => `Show more (${n})`, x_s_sub: (a, c, m) => `from ${a} accounts on ${c} chains; ${m} of them in the last 30 days.`,
+  x_roles_h: (n) => `Who wrote these ${n} posts`, x_k: (d) => ["posts in all", `in the last ${d} days`, "in the last 30 days"], x_k_sub: (a, ch) => `${a} accounts · ${ch} chains`, x_k_share: (p) => `${p}% of all posts`, x_k_share2: (p, a, ch) => `${p}% of all posts · ${a} accounts · ${ch} chains`, x_clab: "Chain", x_call: "All chains", pk_ph: "Type to search", pk_none: (q) => `Nothing found for “${q}”`, pk_n: (n) => `${n} ${n === 1 ? "option" : "options"}`, pk_clear: (l) => `Clear ${l}`, x_more: (n) => `Show more (${n})`, x_s_sub: (a, c, m) => `from ${a} accounts on ${c} chains; ${m} of them in the last 30 days.`,
   x_all: "All", x_count: (n) => `${n} ${n === 1 ? "post" : "posts"}`, x_filter: "Type of post",
   x_list_h: (d) => `Every post since ${d}, newest first`, x_jump: "Jump to month", x_mlab: "Month", x_more_n: (n) => `+${n} more`, x_less: "Show fewer", x_fs_done: (n) => `Show ${n} ${n === 1 ? "post" : "posts"}`, x_mall: "All months", x_mo: (m, n) => `${m} (${n})`, x_month: (y, m) => `${MONTHS_EN[m - 1]} ${y}`, x_month_s: (y, m) => `${MON[m - 1]} ${y}`, x_month_o: (y, m, n) => `${MON[m - 1]} ${y} (${n})`,
   /* who is speaking: a post whose speaker has not been sorted yet shows no label */
@@ -848,7 +848,7 @@ Object.assign(UI.zh, {
   x_s: ["条链", "个账号", "条原帖", "近 30 天"], x_s_h: (n) => `近 ${n} 天`,
   x_fact: (c, u, r, br, top, tt, tu, nat) => `近 90 天有帖子的 ${c} 条链里，主网已有抗量子签名的 ${u} 条（其中原生抗量子链 ${nat} 条），还没有的 ${r} 条（${br}）；CoinGecko 前 ${D.top_n} 里需要升级的 ${top} 条里有 ${tt} 条在 X 上谈，其中主网已有的 ${tu} 条。`,
   x_stage_short: ["暂无公开进展", "研究", "提案", "测试网"],
-  x_roles_h: (n) => `这 ${n} 条帖子是谁发的`, x_k: (d) => ["条帖子（全部）", `条（近 ${d} 天）`, "条（近 30 天）"], x_k_sub: (a, ch) => `${a} 个账号 · ${ch} 条链`, x_k_share: (p) => `占总数 ${p}%`, x_clab: "链", x_call: "全部链", pk_ph: "输入搜索", pk_none: (q) => `没有找到“${q}”`, pk_n: (n) => `${n} 个选项`, pk_clear: (l) => `清除${l}`, x_more: (n) => `再显示 ${n} 条`, x_s_sub: (a, c, m) => `来自 ${c} 条链的 ${a} 个账号，其中近 30 天 ${m} 条。`,
+  x_roles_h: (n) => `这 ${n} 条帖子是谁发的`, x_k: (d) => ["条帖子（全部）", `条（近 ${d} 天）`, "条（近 30 天）"], x_k_sub: (a, ch) => `${a} 个账号 · ${ch} 条链`, x_k_share: (p) => `占总数 ${p}%`, x_k_share2: (p, a, ch) => `占总数 ${p}% · ${a} 个账号 · ${ch} 条链`, x_clab: "链", x_call: "全部链", pk_ph: "输入搜索", pk_none: (q) => `没有找到“${q}”`, pk_n: (n) => `${n} 个选项`, pk_clear: (l) => `清除${l}`, x_more: (n) => `再显示 ${n} 条`, x_s_sub: (a, c, m) => `来自 ${c} 条链的 ${a} 个账号，其中近 30 天 ${m} 条。`,
   x_all: "全部", x_count: (n) => `${n} 条`, x_filter: "帖子类型",
   x_list_h: (d) => `${d} 以来的全部帖子，新的在上`, x_jump: "按月跳转", x_mlab: "月份", x_more_n: (n) => `另有 ${n} 个`, x_less: "收起", x_fs_done: (n) => `看这 ${n} 条`, x_mall: "全部月份", x_mo: (m, n) => `${m}（${n}）`, x_month: (y, m) => `${y} 年 ${m} 月`, x_month_s: (y, m) => `${y} 年 ${m} 月`, x_month_o: (y, m, n) => `${y} 年 ${m} 月（${n}）`,
   x_role: { official: "官方", founder_core: "创始人或核心开发者", proposal_author: "提案作者", researcher: "研究者", kol: "评论者", community: "社区贡献者" },
@@ -877,7 +877,7 @@ Object.assign(UI.zh, {
 /* data page, embeds and license: strings kept together so both languages stay in step */
 Object.assign(UI.en, {
   dp_eyebrow: "Data & AI", dp_h: "Data, API and embeds",
-  dp_lede: "Free, commercial use included, credit required. No key.",
+  dp_lede: "Free, commercial use included, credit required. No key, no sign-up; every chain as CSV and JSON, one file per chain.",
   dp_not_l: "Not allowed", dp_not: "passing the data on without the credit, presenting our stages as your own rating, or implying that we endorse any project.",
   dp_ai_h: "Give it to your AI", dp_ai_p: "Copy a ready prompt: your AI reads llms.txt and calls the files.", dp_ai_b: "Copy the prompt",
   dp_prompt: (llms, oas, f) => `Read ${llms} and answer from it. For code, call ${f} (replace {id} with a chain id, for example bitcoin; spec: ${oas}). Credit: Post-Quantum Blockchains, github.com/Balance0014/post-quantum-blockchains.`,
@@ -916,7 +916,7 @@ Object.assign(UI.en, {
 });
 Object.assign(UI.zh, {
   dp_eyebrow: "数据与 AI", dp_h: "数据、接口和嵌入",
-  dp_lede: "免费，商用也可以，只需署名。不用密钥。",
+  dp_lede: "免费，商用也可以，只需署名。不用密钥、不用注册；全部链的 CSV 和 JSON，每条链一个文件。",
   dp_not_l: "不能做的", dp_not: "删去出处后转发；把我们的阶段说成你自己的评级；暗示我们为任何项目背书。",
   dp_ai_h: "交给你的 AI", dp_ai_p: "复制一段现成的提示：AI 读 llms.txt，再去调用数据文件。", dp_ai_b: "复制提示",
   dp_prompt: (llms, oas, f) => `请读 ${llms} 并据此回答。写代码时调用 ${f}（把 {id} 换成链的 id，例如 bitcoin；接口说明：${oas}）。署名：抗量子区块链进度表，github.com/Balance0014/post-quantum-blockchains。`,
@@ -3283,7 +3283,7 @@ function renderX() {
   const allWho = new Set(X.map((t) => t.who)).size, allCh = new Set(X.map((t) => t.chain)).size, K = L("x_k")(s.days);
   const share = (n) => Math.round(100 * n / Math.max(1, X.length));
   const kc = (b, lab, sub) => `<div class="card xk"><b>${b}</b><span class="l">${esc(lab)}</span>${sub ? `<small>${sub}</small>` : ""}</div>`;
-  const kpis = `<div class="xks">${kc(X.length, K[0], esc(L("x_k_sub")(allWho, allCh)))}${kc(`<span data-x="posts">${s.posts}</span>`, K[1], esc(L("x_k_share")(share(s.posts))))}${kc(`<span data-x="posts30">${s.posts30}</span>`, K[2], esc(L("x_k_share")(share(s.posts30))))}</div>`;
+  const kpis = `<div class="xks">${kc(X.length, K[0], esc(L("x_k_sub")(allWho, allCh)))}${kc(`<span data-x="posts">${s.posts}</span>`, K[1], L("x_k_share2")(share(s.posts), `<span data-x="accounts">${s.accounts}</span>`, `<span data-x="chains">${s.chains}</span>`))}${kc(`<span data-x="posts30">${s.posts30}</span>`, K[2], esc(L("x_k_share")(share(s.posts30))))}</div>`;
   /* a chain menu: the chains with posts, by name, each with its count; it works with the type filter and the month menu */
   const chs = [...new Set(X.map((t) => t.chain))].filter((id) => nameOf(id)).sort((a, b) => nameOf(a).localeCompare(nameOf(b)));
   const cN = (id) => X.filter((t) => t.chain === id).length;
@@ -3529,9 +3529,9 @@ function renderData() {
   const one = `curl -s ${o}data/chains/bitcoin.json | jq '{name, stage, stage_name: .stage_name.${lang}}'`;
   const credit = L("dp_credit_line")(D.site_url, fmtDate(D.asof));
   const cs = citeSet(D.site_url, D.asof);
-  const card = (h, p, body) => `<div class="card dcard"><h2>${esc(h)}</h2><p>${esc(p)}</p>${body}</div>`;
+  const card = (h, p, body) => `<div class="card dcard"><div class="dcard-t"><h2>${esc(h)}</h2><p>${esc(p)}</p></div><div class="dcard-b">${body}</div></div>`;
   const cards = `<div class="dcards">
-    ${card(L("dp_ai_h"), L("dp_ai_p"), `<button type="button" class="btn primary" data-copy="sn-ai">${esc(L("dp_ai_b"))}</button><pre class="mono" id="sn-ai" hidden>${esc(prompt)}</pre><a class="more-l" href="${llms}">llms.txt →</a>`)}
+    ${card(L("dp_ai_h"), L("dp_ai_p"), `<button type="button" class="btn primary" data-copy="sn-ai">${esc(L("dp_ai_b"))}</button><pre class="mono" id="sn-ai" hidden>${esc(prompt)}</pre><a class="more-l" href="${llms}" target="_blank" rel="noopener">llms.txt →</a>`)}
     ${card(L("dp_dl_h"), L("dp_dl_p"), `<span class="row-btns"><a class="btn primary" href="${D.base}data/chains.csv" download>${ICON_DL}CSV</a><a class="btn" href="${D.base}data/chains.json" download>${ICON_DL}JSON</a></span><a class="more-l" href="#files">${esc(L("dp_dl_more"))} →</a>`)}
     ${card(L("dp_code_h"), L("dp_code_p"), `<button type="button" class="btn primary" data-copy="sn-one">${esc(L("copy"))}</button><code class="mono dcode" id="sn-one">${esc(one)}</code><a class="more-l" href="${D.base}data/openapi.json">OpenAPI →</a>`)}</div>`;
   /* one credit line, the only condition; the citation formats are for papers and sit behind a switch */
@@ -4057,7 +4057,7 @@ function renderAttention() {
     <section class="att-sec" aria-labelledby="att-ev-h"><h2 id="att-ev-h">${esc(L("at_ev_h"))}</h2><p class="note-small">${esc(L("at_ev_p"))}</p><ol class="att-evs">${rows}</ol>${noCause.length ? `<p class="note-small att-none">${esc(L("at_ev_none")("\u0001")).replace("\u0001", noCause.map((e) => `<span id="ev-${e.n}">${e.n}</span>`).join(lang === "zh" ? "、" : ", "))}</p>` : ""}</section>
     <section class="att-sec dcb" aria-labelledby="att-dl-h"><h2 id="att-dl-h">${esc(L("at_dl_h"))}</h2>
       <div class="dcb-row"><span class="dcb-l">${esc(L("dp_dl_h"))}</span><span class="row-btns">${dl("x_weekly.csv", L("at_dl_w"))}${dl("x_daily.csv", L("at_dl_d"))}${dl("x_weekly.json", L("at_dl_wj"))}${dl("x_daily.json", L("at_dl_dj"))}</span></div>
-      <div class="dcb-row"><span class="dcb-l">${esc(L("dp_cr_h"))}</span><div class="dcb-credit"><pre class="mono" id="att-credit">${esc(L("dp_credit_line")(D.site_root + (lang === "zh" ? "zh/" : ""), fmtDate(S.to)))}</pre><button type="button" class="btn sm" data-copy="att-credit">${esc(L("copy"))}</button></div></div>
+      <div class="dcb-row"><span class="dcb-l">${esc(L("dp_cr_h"))}</span><div class="dcb-credit"><pre class="mono" id="att-credit" style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(L("dp_credit_line")(D.site_root + (lang === "zh" ? "zh/" : ""), fmtDate(S.to)))}</pre><button type="button" class="btn sm" data-copy="att-credit">${esc(L("copy"))}</button></div></div>
       ${fold(L("at_ec"), `<a class="att-emb-prev" href="${local(svg)}"><img src="${local(svg)}" alt="${esc(L("at_emb_alt"))}" width="960" height="500" loading="lazy"></a>
       <div class="snips">${snipBox("att-emb", L("at_emb_code"), emb)}${snipBox("att-cite", L("at_cite_h"), cite)}</div>`)}</section>
     <section class="att-sec prose" aria-labelledby="att-m-h"><details class="att-fold att-m"><summary><h2 id="att-m-h">${esc(L("at_m_h"))}</h2>${ICON_CHEV}</summary><div class="att-fold-b">
@@ -5042,10 +5042,10 @@ function cmpSummary(skip = []) {
   if (all.length < 2) return "";
   const pairs = all.flatMap((a, i) => all.slice(i + 1).map((b) => [a, b]));
   /* the chains already side by side in the comparator are not drawn again below it */
-  const cs = all.filter((c) => !skip.includes(c.id));
+  const cs = all; /* the page keeps every row for readers without the comparator and for search; rows of chains already compared above are hidden */
   return `<section class="cmp-sum" aria-labelledby="cmp-sum-h"><h2 id="cmp-sum-h">${esc(L("cmp_sum_h")())}</h2>
     <div class="tablebox"><table class="cmp"><thead><tr><th scope="col">${esc(L("th_chain"))}</th><th scope="col">${esc(L("c_stage"))}</th><th scope="col">${esc(L("c_use"))}</th></tr></thead>
-    <tbody>${cs.map((c) => `<tr><th scope="row"><a href="${chainURL(c.id)}">${chainIcon(c, 24)}${esc(name(c))}</a></th><td data-l="${esc(L("c_stage"))}">${badgeTerm(c.stage)}</td><td data-l="${esc(L("c_use"))}"><b class="cmp-use u${c.stage >= 4 ? "y" : c.stage === 3 ? "m" : "n"}">${esc(FACT.lead(c))}</b><br>${esc(FACT.today(c))}</td></tr>`).join("")}</tbody></table></div>
+    <tbody>${cs.map((c) => `<tr${skip.includes(c.id) ? " hidden" : ""}><th scope="row"><a href="${chainURL(c.id)}">${chainIcon(c, 24)}${esc(name(c))}</a></th><td data-l="${esc(L("c_stage"))}">${badgeTerm(c.stage)}</td><td data-l="${esc(L("c_use"))}"><b class="cmp-use u${c.stage >= 4 ? "y" : c.stage === 3 ? "m" : "n"}">${esc(FACT.lead(c))}</b><br>${esc(FACT.today(c))}</td></tr>`).join("")}</tbody></table></div>
     <details class="cmp-more"><summary>${esc(L("cmp_pairs"))}${ICON_CHEV}</summary><p class="cmp-pairs">${pairs.map(([a, b]) => `<a href="${href(`compare/${a.id}-vs-${b.id}/`)}">${esc(name(a))}${lang === "zh" ? " 对比 " : " vs "}${esc(name(b))}</a>`).join(" · ")}</p></details></section>`;
 }
 function renderCompare() {
@@ -5065,7 +5065,7 @@ function renderCompare() {
     ["c_next", (c) => cell(FACT.next(c))],
   ];
   const table = cs.length >= 2 ? `<div class="tablebox"><table class="cmp"><thead><tr><th scope="col"><span class="sr">${esc(L("cmp_row"))}</span></th>${cs.map((c) => `<th scope="col"><a href="${chainURL(c.id)}">${chainIcon(c, 24)}${esc(name(c))}</a></th>`).join("")}</tr></thead>
-    <tbody>${rows.map(([kk, f]) => `<tr><th scope="row">${esc(L(kk))}</th>${cs.map((c) => `<td data-l="${esc(name(c))}">${f(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${ex ? cmpSummary(ids) : ""}` : `<p class="vw-none">${esc(L("cmp_need"))}</p>${cmpTry()}${cmpSummary()}`;
+    <tbody>${rows.map(([kk, f]) => `<tr><th scope="row">${esc(L(kk))}</th>${cs.map((c) => `<td data-l="${esc(name(c))}">${f(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${ex ? cmpTry() + cmpSummary(ids) : ""}` : `<p class="vw-none">${esc(L("cmp_need"))}</p>${cmpTry()}${cmpSummary()}`;
   const picker = D.pick ? `<p class="row-btns"><a class="btn" href="${href("compare/")}?c=${ids.join(",")}">${esc(L("cmp_change"))} →</a></p>`
     : `<div class="cmp-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("cmp_add"))}</span><input id="cmp-q" type="search" autocomplete="off" placeholder="${esc(L("cmp_add"))}" list="cmp-list"></label><datalist id="cmp-list">${D.chains.slice().sort((a, b) => name(a).localeCompare(name(b))).map((c) => `<option value="${esc(name(c))}">`).join("")}</datalist>
       <div class="cmp-on">${cs.map((c) => `<button type="button" class="chip-x" data-rm="${c.id}" aria-label="${esc(L("cmp_rm")(name(c)))}">${esc(name(c))} ×</button>`).join("")}</div>

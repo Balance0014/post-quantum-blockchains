@@ -388,6 +388,7 @@ test.describe('Data page', () => {
   test('"Submit a project" and "Used by" open GitHub in a new tab', async ({ page }) => {
     for (const sel of ['.subbox a[href*="new-project"]', 'a[href*="used-by"]']) {
       const a = page.locator(sel).first();
+      await page.evaluate(() => document.querySelectorAll('details.dref').forEach((d) => { d.open = true; })); // the reference list is one fold
       await a.scrollIntoViewIfNeeded();
       const [tab] = await Promise.all([page.context().waitForEvent('page'), a.click()]);
       await tab.waitForURL(/^https?:/);
