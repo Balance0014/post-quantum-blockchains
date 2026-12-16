@@ -434,7 +434,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     expect(q.get('claim')).toContain(`/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}chains/bitcoin/`);
     // 专页 12-10: the chain page also opens "Missing or misplaced?" with the chain picked; /fix/?c= takes an id or the short
     // id an image prints, names the chain and fills its correction form
-    await expect(page.locator('.appeal a.fx-chain')).toHaveAttribute('href', /\/fix\/\?c=bitcoin$/);
+    await expect(page.locator('.appeal a.fx-chain'), '0.7.14: one link into the correction form, not two').toHaveCount(0);
     await page.goto(u('fix/?c=btc'));
     await expect(page.locator('#fx-on')).toContainText(lang === 'zh' ? '比特币' : 'Bitcoin');
     expect(new URL(await page.locator('#fx-fix').getAttribute('href')).searchParams.get('project')).toBe('Bitcoin (id: bitcoin)');

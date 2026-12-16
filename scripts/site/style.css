@@ -963,7 +963,7 @@ tbody.enter tr{animation:rowin 250ms ease both}
 .layer + .layer,.figs,#fig-algo,footer.site{content-visibility:auto;contain-intrinsic-size:auto 450px}
 #questions{contain-intrinsic-size:auto 460px}
 #how{contain-intrinsic-size:auto 435px}
-#chains{contain-intrinsic-size:auto 2000px}
+#chains{contain-intrinsic-size:auto 1380px}
 #timeline{contain-intrinsic-size:auto 430px}
 #data{contain-intrinsic-size:auto 312px}
 #charts{contain-intrinsic-size:auto 700px}
@@ -994,10 +994,7 @@ footer.site{contain-intrinsic-size:auto 280px}
   .layer + .layer{contain-intrinsic-size:auto 310px}
 }
 @media (min-width:1000px){
-  #chains{contain-intrinsic-size:auto 4500px}
-}
-@media (min-width:1200px){
-  #chains{contain-intrinsic-size:auto 3200px}
+  #chains{contain-intrinsic-size:auto 2550px}
 }
 }
 
@@ -1114,7 +1111,7 @@ footer.site{contain-intrinsic-size:auto 280px}
 .dzq label{flex-basis:100%;font-weight:600;font-size:var(--t-lg)}
 .dzq .search{flex:1 1 220px;display:flex;align-items:center;gap:var(--sp-2);border:1px solid var(--line-2);border-radius:var(--r-md);padding:0 var(--sp-3);background:var(--bg);min-height:44px}
 .dzq .search input{flex:1;min-width:0;border:0;background:transparent;font:inherit;color:var(--ink);outline:0;min-height:42px}
-.dzq .search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
+.dzq .search:focus-within{border-color:var(--accent);box-shadow:var(--ring)}
 .dzq .btn{min-height:44px}
 .dz-res:empty{display:none}
 .dz-res{display:grid;gap:var(--sp-2)}
@@ -2140,7 +2137,7 @@ ul.src li:has(.arc-c){display:list-item} /* (flex took the bullet away from ever
 .mk-seg button{font:inherit;font-size:var(--t-sm);border:0;background:none;color:var(--ink-2);padding:8px var(--sp-3);border-radius:7px;cursor:pointer;flex:1 1 auto;min-height:40px;transition:background var(--ease),color var(--ease)}@media (hover:hover){.mk-seg button:hover{color:var(--ink)}}
 .mk-seg button[aria-checked="true"]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:var(--sh-1)}
 .mk-seg button:disabled{opacity:.4;cursor:not-allowed}
-.mk-seg button:focus-visible,.chip-x:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.mk-seg button:focus-visible,.chip-x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .mk-pick{margin-top:var(--sp-3)}
 .mk-pick .search,.cmp-pick .search{display:block;flex:none} /* 0.7.8 §五.7: in a column, .search's 280px basis made the box 280px tall, its icon halfway down */
 .mk-by{display:flex;flex-direction:column}
@@ -2312,7 +2309,7 @@ html:not([data-app="ready"]) .lp-more{display:none}
 
 /* "Stage changes in the last 90 days": a day's chains side by side, wrapping; each still a 44px target on a phone */
 .rel .rel-ch{display:flex;flex-wrap:wrap;gap:0 var(--sp-4);list-style:none;padding-left:0;margin:2px 0 0}
-html[data-app="ready"] .rel-ch:not(.all) .rel-x{display:none}
+html[data-app="ready"] .rel-days:not(.all) > .rel-d-x{display:none}
 html:not([data-app="ready"]) .rel-more{display:none}
 .rel-more{justify-self:start}
 @media (max-width:640px){ .rel .rel-ch li{display:flex;align-items:center;gap:var(--sp-2)} .rel-more,.lp-more{min-height:44px} }
@@ -2338,14 +2335,14 @@ a[href]:active,button:not(:disabled):active,summary:active,[role=button]:active,
   li>a:not(.btn):not(.hot-c)::after,td>a::after,dd>a::after,.sr-cl a::after,.fcol a::after,.fmain a::after,.lps-c::after,.tok a::after,.gov a::after,.of-mean-a a::after,.go-line a::after,.sub-l a::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
 }
 /* 0.7.14 (A6): no clipped facts. The milestone, algorithm and strip cells wrap; nothing in them is cut with an ellipsis or a line clamp */
-#tbody tr.row .latest .x,#tbody tr.row .algo .a,.ledger tr.row td.c-latest .x,.ledger tr.row td.c-algo .a{display:block;-webkit-line-clamp:unset;white-space:normal;overflow:visible;text-overflow:clip}
-.lp-strip .lps-t,.lp-tab .lp-c{white-space:normal;overflow:visible;text-overflow:clip}
+.lp-tab .lp-c{white-space:normal;overflow:visible;text-overflow:clip}
 /* a disclosure always shows its chevron: one that has no icon of its own gets one */
 summary:not(:has(svg)):not(:has(.chev))::after{content:"";display:inline-block;width:.45em;height:.45em;margin-left:.55em;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-.12em) rotate(45deg);transition:transform .15s}
 details[open]>summary:not(:has(svg)):not(:has(.chev))::after{transform:translateY(.05em) rotate(-135deg)}
 /* more link kinds whose hit area is under 44 px on a phone (their size stays; the area around them answers the tap) */
 @media (pointer:coarse){
-  .nmr a,.xc,.timeline .body a,h2>a{position:relative}
+  .nmr a,.xc,.timeline .body a,h2>a{position:relative;z-index:1}
   .nmr a::after,.xc::after,.timeline .body a::after,h2>a::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
-  .cum .plot a::after,.of-n::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+  .lp-strip h2 a,th>a,td>a{display:inline-block;padding-block:14px;margin-block:-14px;position:relative;z-index:1}
+  .lp-strip h2 a::after,th>a::after,td>a::after{display:none}
 }

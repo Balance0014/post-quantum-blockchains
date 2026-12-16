@@ -116,15 +116,14 @@ test.describe('Home', () => {
   test('The latest-progress strip: the three newest timeline events, newest first, each naming its chain, leading to /changes/', async ({ page, phone }) => {
     const li = page.locator('.lp-strip li');
     await expect(li).toHaveCount(3);
-    // on a phone each one is at least 28 px high, its text whole (0.7.14: wrapped, never cut), and the whole line opens the chain (12-03)
-    if (phone) for (const h of await li.evaluateAll((ls) => ls.map((l) => l.getBoundingClientRect().height))) expect(h).toBeGreaterThanOrEqual(28);
-    for (const t of await page.locator('.lp-strip .lps-t').all()) expect(await t.evaluate((e) => e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1), 'strip text is not cut').toBe(false);
+    // on a phone each one is a single line at least 28 px high, and the whole line opens the chain (12-03)
+    if (phone) for (const h of await li.evaluateAll((ls) => ls.map((l) => l.getBoundingClientRect().height))) { expect(h).toBeGreaterThanOrEqual(28); expect(h).toBeLessThan(40); }
     if (phone) { const r = await li.first().boundingBox(); expect(await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y).closest('.lps-c'), [r.x + r.width - 8, r.y + r.height / 2])).toBe(true); }
     const ev = await page.evaluate(() => window.PQ.recent3.map((e) => e.date));
     expect(ev).toEqual([...ev].sort().reverse());
     await expect(page.locator('.lp-strip li .lps-c[href*="/chains/"]')).toHaveCount(3);
     await expect(page.locator('.lp-strip h2 a')).toHaveAttribute('href', /\/changes\/$/);
-    for (const t of await page.locator('.lp-strip .lps-t').all()) await expect(t).not.toHaveAttribute('title', /.+/); // 0.7.14 (A6): the line is whole on the page, the hover holds nothing more
+    for (const t of await page.locator('.lp-strip .lps-t').all()) expect((await t.getAttribute('title')).startsWith((await t.textContent()).trim().replace(/\u00a0/g, ' '))).toBe(true); // a no-break space (zhKeep) reads as a space
   });
 
   // 双语审稿 P19 (12-10): the card says "newest first", and its rows were sorted by another date than the one they show
@@ -598,13 +597,13 @@ test.describe('Home', () => {
     });
   }
 
-  test('The latest step in a row is a date and its full summary: nothing cut, no text only in a hover', async ({ page, phone }) => {
+  test('The latest step in a row is a date and a summary of two lines at most, with the full text on hover', async ({ page, phone }) => {
     test.skip(phone, 'the phone list shows one line per chain; the chain page has the latest step');
     await page.locator('#tbody').scrollIntoViewIfNeeded();
     const x = page.locator('#tbody .latest .x:not(.na)').first();
-    await expect(x).not.toHaveAttribute('title', /.+/); // 0.7.14 (A6): a native title holds no facts, the line itself says it all
-    const cut = await x.evaluate((e) => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1);
-    expect(cut, 'the line is not clipped').toBe(false);
+    await expect(x).toHaveAttribute('title', /\S/);
+    const lines = await x.evaluate((e) => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)));
+    expect(lines).toBeLessThanOrEqual(2);
     await expect(page.locator('#tbody .more')).toHaveCount(0);
   });
 

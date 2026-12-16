@@ -1685,7 +1685,7 @@ function progCell(c) {
   if (!l) return `<div class="latest"><span class="x na">${esc(L("prog_none"))}</span></div>`;
   const x = T(l);
   /* the newest timeline row (our own checks excepted); one that is not counted as progress turns the whole cell grey and says so */
-  return `<div class="latest${l.np ? " np" : ""}"><span class="d">${esc(fmtDate(l.date))}${dagger(l.grade)}</span><span class="x">${esc(x)}</span></div>`;
+  return `<div class="latest${l.np ? " np" : ""}"><span class="d">${esc(fmtDate(l.date))}${dagger(l.grade)}</span><span class="x" title="${esc(x)}">${esc(x)}</span></div>`;
 }
 /* the list shows the first rows, then a "show all" button (no-JS pages list everything) */
 const FIRST = 20, FIRST_M = 8; /* phones show eight before "Show all", so the home page stays under eight screens */
@@ -1698,7 +1698,7 @@ function rowHTML(c, later) { /* later: past the first rows a phone shows before 
   return `<tr class="row${later ? " ml" : ""}" data-id="${c.id}">
     <td class="c-chain"><div class="chain"><span class="nmr">${chainIcon(c)}<a class="nm" href="${chainURL(c.id)}"${c.econ ? ` title="${esc([["consensus", c.econ.cons], ["issuance", c.econ.issue]].map(([g, x]) => evLab(g, x.v)).concat(c.econ.burn.v === "true" ? [evLab("burn", "true")] : []).join(" · "))}"` : ""}>${esc(name(c))}</a>${newTag(c)}${dotHTML(c)}</span><span class="sub">${sub}</span>${noTeam(c)}</div></td>
     <td class="c-stage">${stageTd(c)}</td>
-    <td class="c-algo"><div class="algo"><span class="a">${esc(T(c.algo))}</span><span class="chips">${c.schemes.some(([k]) => k !== "none") ? ssChips(c) : ""}${proposedChip(c)}${c.hybrid ? termRef(`<span class="chip">${esc(L("hybrid"))}</span>`, "hybrid", L("hybrid"), "plain") : ""}</span>${c.level != null && c.stage >= 3 ? `<span class="lvl">${levelText(c.level, c.level_open)}</span>` : ""}</div></td>
+    <td class="c-algo"><div class="algo"><span class="a" title="${esc(T(c.algo))}">${esc(T(c.algo))}</span><span class="chips">${c.schemes.some(([k]) => k !== "none") ? ssChips(c) : ""}${proposedChip(c)}${c.hybrid ? termRef(`<span class="chip">${esc(L("hybrid"))}</span>`, "hybrid", L("hybrid"), "plain") : ""}</span>${c.level != null && c.stage >= 3 ? `<span class="lvl">${levelText(c.level, c.level_open)}</span>` : ""}</div></td>
     <td class="c-cov">${covCell(c)}</td>
     <td class="c-latest">${progCell(c)}</td>
     <td class="c-go">${ICON_GO}</td></tr>`;
@@ -2502,7 +2502,7 @@ const lpHead = (s) => { let d = 0, i = 0;
   for (; i < s.length; i++) { const ch = s[i]; if ("[「『“".includes(ch)) d++; else if ("]」』”".includes(ch)) d = Math.max(0, d - 1); else if (!d && ":;：；(（".includes(ch)) break; }
   return s.slice(0, i).trim().replace(/[，,。.]\s*$/, ""); };
 const lpStrip = () => D.recent3 && D.recent3.length ? `<section class="lp-strip" aria-labelledby="lps-h"><h2 id="lps-h"><a href="${href("changes/")}">${esc(L("lp_h"))} <span aria-hidden="true">→</span></a></h2><ol>${D.recent3.map((e) => {
-  const c = D.chains.find((x) => x.id === e.id); return `<li><span class="when mono">${esc(lang === "zh" ? `${+e.date.slice(5, 7)}月${+e.date.slice(8, 10)}日` : fmtDate(e.date).replace(/ \d{4}$/, ""))}</span><a class="lps-c" href="${chainURL(e.id)}">${esc(c ? name(c) : e.id)}</a><span class="lps-t">${esc(lpHead(T(e)))}</span></li>`; }).join("")}</ol></section>` : "";
+  const c = D.chains.find((x) => x.id === e.id); return `<li><span class="when mono">${esc(lang === "zh" ? `${+e.date.slice(5, 7)}月${+e.date.slice(8, 10)}日` : fmtDate(e.date).replace(/ \d{4}$/, ""))}</span><a class="lps-c" href="${chainURL(e.id)}">${esc(c ? name(c) : e.id)}</a><span class="lps-t" title="${esc(T(e))}">${esc(lpHead(T(e)))}</span></li>`; }).join("")}</ol></section>` : "";
 function entryHTML(top) {
   /* two cards with one structure: title, a big number, one line, eight named chains, "See all" at the foot.
      The upgrade card counts major chains only (the headline's denominator); all listed ones are in its ⓘ */
@@ -2891,7 +2891,7 @@ const TL_SHOW = 6; // timeline rows shown before "Show N earlier"
 const srcRow = (u) => `<a href="${esc(u)}" target="_blank" rel="noopener" title="${esc(srcAuto(u))}" aria-label="${esc(L("source") + CO() + srcAuto(u))}">${esc(L("source"))} ↗</a>`;
 /* §6.6 (12-09): a Wayback Machine copy of a source, shown only when data/source-archive.json records one; the page says
    "Archived", the snapshot date is in the hover text and the label read out */
-const arcLink = (a) => (a ? ` <a class="arc" href="${esc(a.u)}" target="_blank" rel="noopener" title="${esc(L("arc_t")(fmtDate(a.d)))}" aria-label="${esc(L("arc_t")(fmtDate(a.d)))}">${esc(L("arc"))} ↗</a>` : "");
+const arcLink = (a) => (a ? ` <a class="arc" href="${esc(a.u)}" target="_blank" rel="noopener" aria-label="${esc(L("arc_t")(fmtDate(a.d)))}">${esc(L("arc"))} ${esc(fmtDate(a.d))} ↗</a>` : "");
 /* a source link without its own label: a short name from the address, as build_site.py link_label() names sources (12-03:
    the item, the repository in the tooltip), never the bare site name (12-10: 39 chain pages showed "github.com") */
 const srcShort = (u, brief) => {
@@ -3397,8 +3397,8 @@ function renderChanges() {
     const lpHTML = RC ? `<section class="lp">${RC.length ? `<div class="lp-w"><table class="lp-tab"><colgroup><col class="c-d"><col class="c-c"><col class="c-k"><col><col class="c-s"></colgroup><thead><tr>${lpC.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${RC.map((e, i) => `<tr class="lp-i${e.np ? " np" : ""}${i >= LP_N ? " lp-x" : ""}" data-d="${e.date}"><td class="when mono">${esc(fmtDate(e.date))}</td><th scope="row" class="lp-c">${e.ids ? esc(L("lp_n")(e.ids.length)) : nmL(e.id)}</th><td class="lp-k"><span class="ttag s${TYPE_STAGE[e.type] ?? 0}">${esc(L("types")[typeKey(e)] || e.type)}</span></td><td class="lp-t">${esc(T(e))}${e.ids ? `<span class="lp-names">${e.ids.map(nmL).join(" · ")}</span>` : ""}</td><td class="lp-s">${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener"${addrTip(e.url)}>${esc(srcShort(e.url))} ↗</a>` : ""}</td></tr>`).join("")}</tbody></table></div>${RC.length > LP_N ? `<button type="button" class="link-btn lp-more" data-lp aria-expanded="false">${esc(L("lp_all")(RC.length))}</button>` : ""}` : `<p>${esc(L("lp_none"))}</p>`}</section>` : "";
     /* the top line is the last 90 days of the stage history (12-03), not a comparison with the previous release */
     const S9 = D.stage90, added = R ? R.added : [];
-    const REL_N = 8; /* chains of one day shown side by side; a day with more has the rest behind "Show all" (all stay in the page) */
-    const relTop = S9 && RC ? (S9.length || added.length ? `<section class="card rel hl" aria-labelledby="rel-h"><h2 id="rel-h">${esc(L("s90_h"))}</h2><ul>${[...new Set(S9.map((s) => s.event || s.date))].sort().reverse().map((d) => `<li><span class="mono">${esc(lang === "zh" ? `${+d.slice(5, 7)}月${+d.slice(8, 10)}日` : fmtDate(d).replace(/ \d{4}$/, ""))}</span>${((rows) => `<ul class="rel-ch">${rows.map((s, i) => `<li${i >= REL_N ? ' class="rel-x"' : ""}>${nmL(s.id)} <span class="mono">${s.from} → ${s.to}</span>${(s.event || s.date) !== s.date ? ` <${lang === "zh" ? "div" : "span"} class="note-small">${esc(L("rated_on")(lang === "zh" ? `${+s.date.slice(5, 7)}月${+s.date.slice(8, 10)}日` : fmtDate(s.date).replace(/ \d{4}$/, "")))}</${lang === "zh" ? "div" : "span"}>` : ""}</li>`).join("")}</ul>${rows.length > REL_N ? `<button type="button" class="link-btn rel-more" data-rel aria-expanded="false">${esc(L("show_all")(rows.length))}</button>` : ""}`)(S9.filter((s) => (s.event || s.date) === d))}</li>`).join("")}${added.map((id) => `<li>${nmL(id)} · ${esc(L("rel_add"))}</li>`).join("")}</ul></section>`
+    const REL_N = 8; /* stage changes shown before "Show all": whole days, newest first (all stay in the page) */
+    const relTop = S9 && RC ? (S9.length || added.length ? `<section class="card rel hl" aria-labelledby="rel-h"><h2 id="rel-h">${esc(L("s90_h"))}</h2><ul class="rel-days">${((days) => { let seen = 0; return days.map((d) => { const rows = S9.filter((s) => (s.event || s.date) === d), hide = seen >= REL_N; seen += rows.length; return `<li${hide ? ' class="rel-d-x"' : ""}><span class="mono">${esc(lang === "zh" ? `${+d.slice(5, 7)}月${+d.slice(8, 10)}日` : fmtDate(d).replace(/ \d{4}$/, ""))}</span>${`<ul class="rel-ch">${rows.map((s) => `<li>${nmL(s.id)} <span class="mono">${s.from} → ${s.to}</span>${(s.event || s.date) !== s.date ? ` <${lang === "zh" ? "div" : "span"} class="note-small">${esc(L("rated_on")(lang === "zh" ? `${+s.date.slice(5, 7)}月${+s.date.slice(8, 10)}日` : fmtDate(s.date).replace(/ \d{4}$/, "")))}</${lang === "zh" ? "div" : "span"}>` : ""}</li>`).join("")}</ul>`}</li>`; }).join(""); })([...new Set(S9.map((s) => s.event || s.date))].sort().reverse())}${added.map((id) => `<li>${nmL(id)} · ${esc(L("rel_add"))}</li>`).join("")}</ul>${S9.length > REL_N ? `<button type="button" class="link-btn rel-more" data-rel data-n="${S9.length}" aria-expanded="false">${esc(L("show_all")(S9.length))}</button>` : ""}</section>`
       : `<p class="note-small rel-none">${esc(L("s90_none"))}</p>`) : relHTML;
     put("app", () => `<div class="page">
     <section class="issue">${RC ? "" : `<span class="eyebrow">${esc(L("c_eyebrow"))}</span>`}<h1>${esc(RC ? L("lp_h") : T(C.title))}</h1>${RC ? `<p data-desc>${esc(L("lp_sub")(lpDays, fmtDate((D.rel && D.rel.date) || D.checked)))}</p>` : ""}</section>
@@ -3411,7 +3411,7 @@ function renderChanges() {
   </div>`);
     if (!PRE) {
       initFeedCopy(); initFlash();
-      document.querySelectorAll("[data-rel]").forEach((b) => b.addEventListener("click", () => { const u = b.previousElementSibling, open = !u.classList.contains("all"); u.classList.toggle("all", open); b.setAttribute("aria-expanded", String(open)); b.textContent = open ? L("show_less") : L("show_all")(u.children.length); }));
+      document.querySelectorAll("[data-rel]").forEach((b) => b.addEventListener("click", () => { const u = b.previousElementSibling, open = !u.classList.contains("all"); u.classList.toggle("all", open); b.setAttribute("aria-expanded", String(open)); b.textContent = open ? L("show_less") : L("show_all")(b.dataset.n || u.children.length); }));
       document.querySelectorAll("[data-lp]").forEach((b) => b.addEventListener("click", () => { const t = document.querySelector(".lp-tab"), open = !t.classList.contains("all"); t.classList.toggle("all", open); b.setAttribute("aria-expanded", String(open)); b.textContent = open ? L("show_less") : L("lp_all")(t.querySelectorAll("tbody tr").length); }));
       /* a chain page's "Corrected" link points to its group: open the fold so the rows show */
       const openTo = () => { const t = location.hash && document.getElementById(decHash(location.hash.slice(1))); const d = t && t.closest("details"); if (d && !d.open) { d.open = true; t.scrollIntoView(); hashOpened(d, () => { d.open = false; }); } };

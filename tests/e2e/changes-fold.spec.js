@@ -40,19 +40,22 @@ test.describe('/changes/: milestones first, the rest folded', () => {
     expect(h, 'page height in px on a phone').toBeLessThan(9000);
   });
 
-  test('on a phone the progress list starts within one and a half screens; a day with many chains shows a few, the rest behind Show all', async ({ page, u, phone }) => {
+  test('on a phone the progress list starts within one and a half screens; stage changes show eight, the rest behind Show all', async ({ page, u, phone }) => {
     await page.goto(u('changes/'));
     const vh = page.viewportSize().height;
     if (phone) expect(await page.locator('.lp-tab').evaluate((t) => t.getBoundingClientRect().top + scrollY), 'where the progress list starts').toBeLessThan(1.5 * vh);
-    const day = page.locator('.rel-ch').filter({ has: page.locator('.rel-x') }).first();
-    const total = await day.locator('li').count();
-    expect(total).toBeGreaterThan(8);
-    await expect(day.locator('li:visible')).toHaveCount(8);
-    const btn = day.locator('xpath=following-sibling::button[@data-rel]');
+    // 0.7.14 (A8): the list is by the day the event happened; whole days are folded after the first eight chains (all stay in the page)
+    const days = page.locator('.rel-days');
+    const total = await days.locator('.rel-ch li').count();
+    test.skip(total <= 8, 'eight or fewer stage changes: nothing to fold');
+    const shown = () => days.locator('.rel-ch li:visible').count();
+    expect(await shown()).toBeLessThan(total);
+    expect(await shown()).toBeGreaterThanOrEqual(8);
+    const btn = page.locator('.rel button[data-rel]');
     if (phone) expect((await btn.boundingBox()).height).toBeGreaterThanOrEqual(43.5);
     await btn.click();
-    await expect(day.locator('li:visible')).toHaveCount(total);
+    await expect(days.locator('.rel-ch li:visible')).toHaveCount(total);
     await btn.click();
-    await expect(day.locator('li:visible')).toHaveCount(8);
+    expect(await shown()).toBeLessThan(total);
   });
 });

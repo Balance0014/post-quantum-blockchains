@@ -718,7 +718,7 @@ test.describe('404 page', () => {
   test('Its links go to the table and the method page', async ({ page, request }) => {
     await page.goto('chains/no-such-chain/');
     const hrefs = await page.locator('.nf a.btn').evaluateAll((as) => as.map((a) => a.href));
-    expect(hrefs.length).toBe(4);
+    expect(hrefs.length).toBe(2); // 0.7.14: the table and the method page; the second "method" button went (one way to each)
     for (const h of hrefs) expect((await request.get(h.split('#')[0])).status(), h).toBe(200);
     expect(hrefs.every((h) => h.startsWith(ORIGIN))).toBe(true);
   });
@@ -1067,28 +1067,23 @@ test.describe('Dates', () => {
   });
   // 0.7.4 §6.6 (12-09): next to the check date, the next monthly re-check: the first Monday of a month after it, or
   // "under way this month" once that Monday has passed
-  test('A chain page shows its next re-check: a first Monday after the check date, or under way', async ({ page, u, lang }) => {
+  // 0.7.14 (A3, cuts.md row 10): the header says when the chain was checked; the schedule (a first Monday each month) is the method page's
+  test('A chain page header shows the check date and no re-check schedule (that is on the method page)', async ({ page, u, lang }) => {
     for (const id of ['bitcoin', 'raqcoin']) {
       await page.goto(u(`chains/${id}/`));
-      const c = await page.evaluate((id) => window.PQ.chain || (window.PQ.chains || []).find((x) => x.id === id), id);
       const meta = await page.locator('.dhead .meta').innerText();
-      // English says "Re-check under way" when it is due (双语审稿 E3); Chinese keeps 下次复核 本月进行中
-      const m = meta.match(lang === 'zh' ? /下次复核\s*(\d{4}-\d{2}-\d{2}|本月进行中)/ : /Next re-check\s*(\d{1,2} \w{3} \d{4})|Re-check (under way)/);
-      expect(m, `${id}: ${meta}`).not.toBeNull();
-      if (/\d{4}/.test(m[1])) {
-        const d = new Date(m[1] + (lang === 'zh' ? 'T00:00:00Z' : ' UTC'));
-        expect(d.getUTCDay(), 'a Monday').toBe(1);
-        expect(d.getUTCDate(), 'in the first week').toBeLessThanOrEqual(7);
-        if (c && c.reviewed) expect(d.toISOString().slice(0, 10) > c.reviewed).toBe(true);
-      }
+      expect(meta, `${id}: the check date`).toMatch(lang === 'zh' ? /最近核对\s*\d{4}-\d{2}-\d{2}/ : /Checked\s*\d{1,2} \w{3} \d{4}/);
+      expect(meta).not.toMatch(/Next re-check|Re-check under way|下次复核/);
     }
+    await page.goto(u('method/'));
+    await expect(page.locator('main')).toContainText(lang === 'zh' ? /每月/ : /first Monday|every month|once a month/i);
   });
 
   test('A chain page shows one "Data checked", whose ⓘ lists each part\'s own date', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));
     await expect(page.locator('main')).not.toContainText(/Network data checked|网络数据核对于|Sources checked|出处核对于/);
     // on the day a chain is corrected the one label reads "Checked and corrected on" (same date, said once; 0.7.4 B)
-    await expect(page.locator('.dhead .meta').getByText(/^(Data checked|数据核对|Checked and corrected on|数据核对并更正于)$/)).toHaveCount(1);
+    await expect(page.locator('.dhead .meta').getByText(/^(Data checked|数据核对|Checked|最近核对|Checked and corrected on|数据核对并更正于)$/)).toHaveCount(1);
   });
   // 12-03 (boss, review 11): every date on a chain page is named for what it is (data checked, corrected, X post checked, site
   // check, supply data checked), and one name never carries two different dates on the same page
