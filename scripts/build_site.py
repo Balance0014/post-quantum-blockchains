@@ -111,7 +111,7 @@ SAY_JS = (Path(__file__).resolve().parent / 'site' / 'say.js').read_text(encodin
 # C: the chains (as PQSearch reads them, h the algorithm text); X: texts by language; B: the base path.
 NF_JS = r"""
 var zh=location.pathname.indexOf(B+"zh/")===0,T=X[zh?"zh":"en"],home=B+(zh?"zh/":"");
-var norm=PQSearch.norm,ed=PQSearch.ed,find=function(q){return PQSearch.find(C,q,{lang:zh?"zh":"en",hay:function(c){return c.h}})};
+var norm=PQSearch.norm,ed=PQSearch.ed,find=function(q){return PQSearch.find(C,q,{lang:zh?"zh":"en",hay:function(c){return c.h},tokens:K})};
 C.forEach(function(c){c.k=[c.name,c.zh_name,c.ticker,c.id].concat(c.aliases,c.pinyin).filter(Boolean).map(norm)});
 function suggest(n){if(n.length<2)return[];var lim=Math.min(3,Math.max(1,Math.floor(n.length/3)));
 return C.map(function(c){return[c,Math.min.apply(null,c.k.map(function(k){return Math.min(ed(n,k,3),k.length>n.length?ed(n,k.slice(0,n.length),3):9)}))]})
@@ -130,9 +130,10 @@ f.addEventListener("submit",function(e){e.preventDefault();var q=i.value.trim(),
 if(!n){location.href=home+"#chains";return}
 var res=find(q);if(res.go){location.href=home+"chains/"+res.go.id+"/";return}
 if(res.hits.length){location.href=home+"#chains?q="+encodeURIComponent(q.slice(0,80));return}
-r.appendChild(el("b",null,T.nf_none.replace("{q}",q.slice(0,40))));r.appendChild(document.createTextNode(" "));
+if(res.token){var tt=res.token;r.appendChild(el("b",null,T.nf_token.replace("{n}",zh&&tt[1]?tt[1]:tt[0]).replace("{s}",tt[2]).replace("{r}",zh?R[tt[3]][1]:R[tt[3]][0].toLowerCase())))}
+else{r.appendChild(el("b",null,T.nf_none.replace("{q}",q.slice(0,40))));r.appendChild(document.createTextNode(" "));
 if(PQ.test(q)){var s=el("span","dym"),a=el("a",null,T.nf_native+" →");a.href=home+"#chains?cat=native";s.appendChild(a);r.appendChild(s)}else dym(r,suggest(n));
-r.appendChild(document.createTextNode(" "+T.nf_hint));
+r.appendChild(document.createTextNode(" "+T.nf_hint))}
 /* tokens on another chain follow that chain */
 var tk=el("span","tok"),U=["ethereum","solana","bnb-chain"];T.nf_tok.forEach(function(w,i){if(i%2){var a=el("a",null,w);a.href=home+"chains/"+U[(i-1)/2]+"/";tk.appendChild(a)}
 else tk.appendChild(document.createTextNode(w))});r.appendChild(tk)})})
@@ -390,9 +391,10 @@ TEXT = {
            'att_title': 'Quantum attention: posts on X mentioning quantum and crypto keywords, week by week · Post-Quantum Blockchains',
            'att_desc': 'Posts on X mentioning quantum and crypto keywords, daily counts since 2018 from X’s official counts, with the peaks and what happened at the same time. CC BY 4.0: free to republish with credit.',
            'x_title': 'What blockchains say about their quantum plans on X · Post-Quantum Blockchains',
-           'fail_t': 'Part of this page did not load.', 'fail_a': 'Reload', 'nf_title': 'Page not found · Post-Quantum Blockchains', 'nf_h': 'This page does not exist.', 'nf_p': 'The link may be old, or the chain may be listed under another name. Search the table or start from the overview.',
+           'fail_t': 'Part of this page did not load.', 'fail_a': 'Reload', 'fail_old': 'Search and filters need a newer browser.', 'nf_title': 'Page not found · Post-Quantum Blockchains', 'nf_h': 'This page does not exist.', 'nf_p': 'The link may be old, or the chain may be listed under another name. Search the table or start from the overview.',
            'nf_search': 'Search chains, schemes or tickers', 'nf_go': 'Search', 'nf_all': 'All chains', 'nf_method': 'Method',
            'nf_none': 'No chain found for “{q}”.', 'nf_dym': 'Did you mean: ', 'nf_native': 'See the post-quantum native chains', 'nf_hint': 'Try the English name or the ticker (such as BTC or ETH).',
+           'nf_token': '{n} ({s}) is a token, not a chain ({r}). What it can do about quantum attacks depends on the chain it is held on.',
            'nf_tok': ['Tokens issued on another chain (ERC-20, SPL, BEP-20) follow that chain: see ', 'Ethereum', ', ', 'Solana', ' or ', 'BNB Chain', '.'],
            'about_title': 'About · Post-Quantum Blockchains',
            'about_desc': 'Who builds and reviews the tracker, how chains are rated, how it is funded, what the author discloses and how to reach us.',
@@ -419,9 +421,10 @@ TEXT = {
            'att_title': '量子关注度：X 上提到量子和加密关键词的帖子，按周 · 抗量子区块链进度表',
            'att_desc': 'X 上提到量子和加密关键词的帖子，2018 年起逐日统计，来自 X 官方计数，标出高峰和同期发生的事。CC BY 4.0：注明出处即可转载。',
            'x_title': '各条链在 X 上怎么谈抗量子 · 抗量子区块链进度表',
-           'fail_t': '页面没有完全加载。', 'fail_a': '重新加载', 'nf_title': '页面不存在 · 抗量子区块链进度表', 'nf_h': '这个页面不存在。', 'nf_p': '链接可能已经过时，或者这条链用的是另一个名字。可以在表格里搜索，或者从总览开始。',
+           'fail_t': '页面没有完全加载。', 'fail_a': '重新加载', 'fail_old': '搜索和筛选需要更新的浏览器。', 'nf_title': '页面不存在 · 抗量子区块链进度表', 'nf_h': '这个页面不存在。', 'nf_p': '链接可能已经过时，或者这条链用的是另一个名字。可以在表格里搜索，或者从总览开始。',
            'nf_search': '搜索链、签名方案或代码', 'nf_go': '搜索', 'nf_all': '全部链', 'nf_method': '方法说明',
            'nf_none': '没找到这条链：「{q}」。', 'nf_dym': '你要找的是不是：', 'nf_native': '看原生抗量子链', 'nf_hint': '试试英文名、代号（如 BTC、ETH），或中文名的拼音（如狗狗币打 gougoubi 或 ggb）。',
+           'nf_token': '{n}（{s}）是代币，不是链（{r}）。它能不能应对量子攻击，取决于它放在哪条链上。',
            'nf_tok': ['发在别的链上的代币（ERC-20、SPL、BEP-20）跟着所在的链走：看', '以太坊', '、', 'Solana', ' 或 ', 'BNB Chain', '。'],
            'about_title': '关于我们 · 抗量子区块链进度表',
            'about_desc': '谁在做、谁在复核这份进度表，阶段判定方法，资金从哪来，作者的利益披露，以及怎么联系我们。',
@@ -2571,6 +2574,19 @@ def main():
                         'reason': data['not_listed_reasons'][x['reason']], 'note': x.get('note')}
                        for x in data.get('not_listed', []) if mrank.get(x['coingecko_id'])), key=lambda x: x['rank'])
 
+    # The best-known coins that are tokens, not chains (the data's own list of coins left out, by market rank): a search for one says so
+    # instead of offering a near miss. Rows: [English name, Chinese name when it differs, symbol, index into the reasons]; the reasons are
+    # [English, Chinese] pairs, each once. Only the home page (its two search boxes) and the 404 page carry them.
+    TOKEN_N = 25
+    tok_reasons, tokens = [], []
+    for x in left_out[:TOKEN_N]:
+        nm = x['name'] if isinstance(x['name'], dict) else {'en': x['name'], 'zh': x['name']}
+        sy = x['symbol']['en'] or x['symbol']['zh'] if isinstance(x['symbol'], dict) else x['symbol']
+        r = [x['reason']['en'], x['reason']['zh']]
+        if r not in tok_reasons:
+            tok_reasons.append(r)
+        tokens.append([nm['en'], nm['zh'] if nm['zh'] != nm['en'] else '', sy, tok_reasons.index(r)])
+
     asset_src = {name: (SITE_SRC / name).read_bytes() for name in ('app.js', 'style.css', 'cards.js')}
     # the one chain search (search.js, PQSearch) goes in front of app.js, which calls it; the 404 page inlines it
     asset_src['app.js'] = SEARCH_JS.encode('utf-8') + b'\n' + SAY_JS.encode('utf-8') + b'\n' + asset_src['app.js']
@@ -2596,7 +2612,7 @@ def main():
                   'gloss': [{'t': x['term'][lang], 'd': x['def'][lang], 'm': x['match'][lang]} for x in gloss]}
         hq, ha = home_answer(views, head, asof, lang)
         home_faq = home_faq_ld(hq, flat(ha, lang), asof, ORIGIN + path_for(lang, ''), lang)
-        home = dict(common, page='home', ans={'q': hq, 'a': ha}, xs=xs, head=head, recent3=[e for e in recent if not e['np']], att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views])
+        home = dict(common, tokens=tokens, tokr=[r[1 if lang == 'zh' else 0] for r in tok_reasons], page='home', ans={'q': hq, 'a': ha}, xs=xs, head=head, recent3=[e for e in recent if not e['np']], att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views])
         home['recent3'] = one_per_chain(home['recent3'])
         site_ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': t['brand'], 'url': ORIGIN + path_for(lang, ''),
                    'inLanguage': 'zh-Hans' if lang == 'zh' else 'en'}
@@ -2705,7 +2721,9 @@ def main():
               'distribution': [{'@type': 'DataDownload', 'encodingFormat': enc, 'contentUrl': ORIGIN + base + 'data/' + f}
                                for f, enc in (('chains.csv', 'text/csv'), ('chains.json', 'application/json'))]}
         pages.append((lang, 'data/', dict(common, page='data', chains=[], pick=pick, origin=ORIGIN, bw=[embed_widths(st) for st in range(6)]), t['data_title'], t['data_desc'], ld))
-        pages.append((lang, 'x/', dict(common, page='x', chains=[], names=names, xs=xs,
+        # the words the chain picker on /x/ searches besides the name: ticker, other spellings, pinyin (only for chains with posts)
+        xwords = {v['id']: [w for w in [v.get('ticker'), *(v.get('aliases') or []), *(v.get('pinyin') or [])] if w] for v in views if any(t['chain'] == v['id'] for t in xposts)}
+        pages.append((lang, 'x/', dict(common, page='x', chains=[], names=names, xs=xs, xwords=xwords,
                                        xposts=[dict(t, summary=one_lang(t['summary'], lang), relation=one_lang(t['relation'], lang)) for t in xposts]),
                       t['x_title'], '', None))
         # /changes/ always exists (with its RSS feed) and is always "Latest milestones" (12-03); each issue, a patrol's or a
@@ -2874,7 +2892,7 @@ def main():
         # the first screen's rules are inlined; the full stylesheet loads without blocking the first paint
         fill['css'] = '\x00css\x00'
         fill['sw'] = '' if args.no_sw else ('<script>if("serviceWorker"in navigator)addEventListener("load",function(){try{navigator.serviceWorker.register("' + base + 'sw.js").catch(function(){})}catch(e){}})</script>')
-        fill['fail'] = fail_script(json.dumps([t['fail_t'], t['fail_a']], ensure_ascii=False))
+        fill['fail'] = fail_script(json.dumps([t['fail_t'], t['fail_a'], t['fail_old']], ensure_ascii=False))
         page = re.sub(r'\{\{(\w+)\}\}', lambda m: str(fill[m.group(1)]), page_tpl)
         crit = critical_css(css_text, page[page.index('<body>'):page.index('<main id="main" tabindex="-1">') + 30] + r['app'][:CRITICAL_CHARS])
         sheet = f'{base}assets/style.css?v={version}'
@@ -2910,7 +2928,7 @@ def main():
     nf_data = json.dumps([{**{k: v[k] for k in ('id', 'name', 'zh_name', 'ticker', 'aliases', 'pinyin', 'rank', 'stage', 'category')},
                            'h': '|'.join([v['algo'].get('en', ''), v['algo'].get('zh', ''), *[f"{CHIPS[k]['en']} {CHIPS[k]['zh']}" for k in v['chips']],
                                           *[FAM_WORDS.get(f, '') for f in v['fam']]])} for v in views], ensure_ascii=False).replace('</', '<\\/')
-    nf_text = json.dumps({l: {k: TEXT[l][k] for k in ('nf_none', 'nf_dym', 'nf_native', 'nf_hint', 'nf_tok')} for l in ('en', 'zh')}, ensure_ascii=False)
+    nf_text = json.dumps({l: {k: TEXT[l][k] for k in ('nf_none', 'nf_dym', 'nf_native', 'nf_hint', 'nf_tok', 'nf_token')} for l in ('en', 'zh')}, ensure_ascii=False)
     t = TEXT['en']
     # The first paint never waits for an outside file (12-16: Google Fonts and style.css, both render-blocking, left a white
     # page for as long as either took): the first screen's rules are inline, the fonts load without blocking (media="print"
@@ -2920,8 +2938,8 @@ def main():
                f'<main><div class="wrap nf"><div class="code" aria-hidden="true">404</div>{nf_block("en")}{nf_block("zh")}</div></main>')
     nf_crit = critical_css(css_text, '<html><body>' + nf_head)
     nf_sheet = f'{base}assets/style.css?v={version}'
-    nf_fail = ('location.pathname.indexOf(' + json.dumps(base + 'zh/') + ')===0?' + json.dumps([TEXT['zh']['fail_t'], TEXT['zh']['fail_a']], ensure_ascii=False)
-               + ':' + json.dumps([TEXT['en']['fail_t'], TEXT['en']['fail_a']], ensure_ascii=False))
+    nf_fail = ('location.pathname.indexOf(' + json.dumps(base + 'zh/') + ')===0?' + json.dumps([TEXT['zh']['fail_t'], TEXT['zh']['fail_a'], TEXT['zh']['fail_old']], ensure_ascii=False)
+               + ':' + json.dumps([TEXT['en']['fail_t'], TEXT['en']['fail_a'], TEXT['en']['fail_old']], ensure_ascii=False))
     (out / '404.html').write_text(
         '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
         '<meta name="color-scheme" content="light dark"><meta name="robots" content="noindex"><meta name="theme-color" content="#0d0c13">'
@@ -2942,7 +2960,7 @@ def main():
         # matches as the table does (names, tickers, aliases, near misses, algorithms and labels): an exact name opens the
         # chain, any match opens the table filtered by it, and no match says so here with the closest names, as the home page does
         + '<script>' + SEARCH_JS.replace('</', '<\\/') + '</script>'
-        + '<script>(function(){var C=' + nf_data + ',X=' + nf_text + ',B=' + json.dumps(base) + ';' + NF_JS + '})()</script>'
+        + '<script>(function(){var K=' + json.dumps(tokens, ensure_ascii=False) + ',R=' + json.dumps(tok_reasons, ensure_ascii=False) + ',C=' + nf_data + ',X=' + nf_text + ',B=' + json.dumps(base) + ';' + NF_JS + '})()</script>'
         + (CF_BEACON if args.analytics else '') + '</body></html>\n', encoding='utf-8')
     nf404 = out / '404.html'
     nf404.write_text(add_csp(nf404.read_text(encoding='utf-8'), args.analytics), encoding='utf-8')

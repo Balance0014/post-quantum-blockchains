@@ -5,6 +5,9 @@ async function xPick(page, sel) {
   const open = page.locator('#fopen');
   const phone = await open.isVisible();
   if (phone) await open.click();
+  // the chain and month filters are pickers (a field with a search box): the list is opened, then the option pressed
+  const k = /data-(xc|xm)=/.exec(sel);
+  if (k) await page.locator(`#pk-${k[1]}-b`).click();
   await page.locator(`.xbar ${sel}`).click();
   if (phone) await page.locator('#xdone').click();
 }
@@ -445,7 +448,7 @@ test.describe('Discussion on X', () => {
     // first, each with its count; on a phone the rows are in the "Filter" sheet
     const months = [...new Set(w.every.map((t) => t.date.slice(0, 7)))];
     await expect(page.locator('#xlist .xmon')).toHaveCount(months.length);
-    await expect(page.locator('.xjump, .xbar a[href^="#x-"], .xbar select')).toHaveCount(0);
+    await expect(page.locator('.xjump, .xbar a[href^="#x-"]:visible, .xbar select')).toHaveCount(0);
     if (months.length > 1) {
       const opts = page.locator('.xbar [data-xm]');
       await expect(opts).toHaveCount(months.length + 1);
@@ -460,7 +463,7 @@ test.describe('Discussion on X', () => {
       // the address opens the same view
       await page.goto(u(`x/#m-${m}`));
       await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(k);
-      await expect(page.locator(`.xbar [data-xm="${m}"]`)).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator(`.xbar [data-xm="${m}"]`)).toHaveAttribute('aria-selected', 'true');
       await xPick(page, '[data-xm=""]');
       await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(Math.min(LIM, w.every.length));
     }

@@ -4,6 +4,7 @@
    page, after window.pqT = [text, link text]; k is "css" or "js", u the file's address */
 window.pqE = function (k, u) {
   var R = window.pqR = window.pqR || {}, d = document;
+  if (k === "old") R.old = 1; /* the script arrived but did not run (a browser too old to parse it): only the line, no retry */
   if (!R[k]) {
     R[k] = 1;
     var v = u + (u.indexOf("?") < 0 ? "?" : "&") + "r=" + Date.now().toString(36);
@@ -22,7 +23,7 @@ window.pqE = function (k, u) {
     m.id = "pq-fail"; m.setAttribute("role", "status");
     m.style.cssText = "margin:0;padding:10px 16px;background:#2a2938;color:#fff;font:14px/1.4 system-ui,sans-serif;text-align:center";
     a.href = location.href.split("#")[0]; a.onclick = function (ev) { ev.preventDefault(); location.reload(); }; a.textContent = pqT[1]; a.style.cssText = "color:#fff;text-decoration:underline;margin-left:.5em";
-    m.textContent = pqT[0]; m.appendChild(a); d.body.insertBefore(m, d.body.firstChild);
+    m.textContent = pqT[k === "old" ? 2 : 0]; if (k !== "old") m.appendChild(a); d.body.insertBefore(m, d.body.firstChild);
   };
   if (d.body) show(); else d.addEventListener("DOMContentLoaded", show);
 };

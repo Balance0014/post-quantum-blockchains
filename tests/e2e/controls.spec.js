@@ -171,6 +171,35 @@ test.describe('Tap targets on a phone', () => {
   }
 });
 
+// 12-16 second walk: on every page type a link or button that is a line of its own is at least 44px tall at 375px (the hit area of a
+// transparent ::after counts; a link inside running text is exempt, as WCAG 2.5.8 exempts inline targets). Run in both languages.
+test.describe('Tap targets on a phone: every page type', () => {
+  test.skip(({ isMobile, browserName }) => isMobile || browserName !== 'chromium', 'the width is set by the test itself');
+  for (const p of ['', 'chains/bitcoin/', 'compare/', 'compare/?c=', 'compare/bitcoin-vs-ethereum/', 'changes/', 'make/', 'method/', 'about/', 'milestones/', 'attention/', 'x/', 'questions/', 'view/', 'fix/', 'notes/', 'verify/', 'official/', 'designers/', 'edge-cases/']) {
+    test(`/${p}: no link or button that is a line of its own is under 44px tall`, async ({ page, u }) => {
+      await page.setViewportSize({ width: 375, height: 812 });
+      await page.goto(u(p));
+      await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+      const small = await page.evaluate(() => [...document.querySelectorAll('a[href], button, summary')].filter((e) => e.offsetParent).map((e) => {
+        const q = e.getBoundingClientRect(); if (!q.width) return null;
+        let par = e.parentElement; while (par.classList.contains('zh-keep')) par = par.parentElement; // (the Chinese line-break wrapper is not text of its own)
+        if (e.tagName === 'A' && getComputedStyle(e).display === 'inline' && par.textContent.trim().length > e.textContent.trim().length + 2) return null;
+        const a = getComputedStyle(e, '::after'); let h = q.height;
+        if (a.content !== 'none' && a.position === 'absolute') { const t = parseFloat(a.top) || 0, b = parseFloat(a.bottom) || 0; h = Math.max(h, q.height - t - b); }
+        const li = e.closest('li'); if (a.content !== 'none' && li && e.matches('.lps-c')) h = Math.max(h, li.getBoundingClientRect().height - (parseFloat(a.top) || 0) - (parseFloat(a.bottom) || 0));
+        return h < 43.5 ? `${e.tagName.toLowerCase()}.${[...e.classList].join('.')} "${e.textContent.trim().slice(0, 30)}" ${Math.round(q.width)}x${Math.round(h)} in ${par.className.slice(0, 24)}` : null;
+      }).filter(Boolean));
+      expect(small).toEqual([]);
+      // the other way round: a link inside a sentence (words or punctuation follow it) keeps the line's height (made a 44px box, it pushed the "）" after it to the next line)
+      const boxed = await page.evaluate(() => [...document.querySelectorAll('main a[href]')].filter((e) => e.offsetParent && getComputedStyle(e).display === 'inline-flex' && parseFloat(getComputedStyle(e).minHeight) >= 44)
+        .filter((e) => !e.matches('.hq-n a')) // the home page's list of chain names: each name and its comma are one list item, side by side
+        .filter((e) => { const h = e.parentElement.classList.contains('zh-keep') ? e.parentElement : e; return [h.nextSibling, e.nextSibling].some((n) => n && n.nodeType === 3 && /^\s*[\p{L}\p{N}）)。.，,、；;：:!?！？]/u.test(n.data)); })
+        .map((e) => `"${e.textContent.trim().slice(0, 30)}" in "${e.parentElement.closest('p, li, td, dd, div').textContent.trim().slice(0, 60)}"`));
+      expect(boxed, 'links inside a sentence made 44px boxes').toEqual([]);
+    });
+  }
+});
+
 // 12-16 audit: the timeline dots on /milestones/, the chain names on /x/ and the "Latest milestones" lines on the home page were
 // tap targets under 44px. What a finger meets is measured at the point: the centre of the control and the points 21px above and
 // below it must still be the control (its own box or its transparent ::after hit area). Where neighbours lie closer than 44px
@@ -212,7 +241,8 @@ test.describe('Tap targets on a phone (12-16)', () => {
       const r = e.getBoundingClientRect(), a = getComputedStyle(e, '::after');
       return a.position === 'absolute' ? [Math.round(r.width - parseFloat(a.left) - parseFloat(a.right)), Math.round(r.height - parseFloat(a.top) - parseFloat(a.bottom))] : [Math.round(r.width), Math.round(r.height)];
     }), sel);
-    expect((await box('a.pt')).filter(([w, h]) => w < 24 || h < 24), 'dots with a smaller hit area').toEqual([]);
+    // polled: the chart grows into place for 600 ms, and a dot measured on the way is a pixel short
+    await expect.poll(async () => (await box('a.pt')).filter(([w, h]) => w < 24 || h < 24), { message: 'dots with a smaller hit area' }).toEqual([]);
     const hrefs = await page.evaluate(() => [...document.querySelectorAll('a.pt')].filter((e) => e.offsetParent).map((e) => e.getAttribute('href')));
     for (const h of hrefs.slice(0, 40).filter((_, i) => i % 3 === 0)) {
       await page.goto(u('milestones/'));

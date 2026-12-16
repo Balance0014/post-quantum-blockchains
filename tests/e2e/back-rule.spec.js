@@ -65,7 +65,7 @@ const PAGES = [
   { name: 'x feed', path: 'x/', pick: async (page) => {
     const d = async (sel, i) => { const b = page.locator(sel); if ((await b.count()) <= i) return false; await b.nth(i).dispatchEvent('click'); await page.waitForTimeout(120); return true; };
     return [await d('[data-xt]:not([data-xt=""])', 0), await d('[data-xt]:not([data-xt=""])', 1), await d('[data-xc]:not([data-xc=""])', 0), await d('[data-xc]:not([data-xc=""])', 1),
-      await d('[data-xm]:not([data-xm=""]):not([disabled])', 0), await d('[data-xt]:not([data-xt=""])', 2)];
+      await d('[data-xm]:not([data-xm=""]):not([disabled]):not([aria-disabled="true"])', 0), await d('[data-xt]:not([data-xt=""])', 2)];
   } },
   { name: 'attention', path: 'attention/', open: true, pick: async (page) => [await choose(page, '.att-ctl [data-range]'), await choose(page, '.att-ctl [data-gran]'), await choose(page, '.att-ctl [data-log]'),
     await choose(page, '.att-ctl [data-range]'), await choose(page, '.att-ctl [data-gran]'), await choose(page, '.att-ctl [data-range]')] },
@@ -105,11 +105,13 @@ for (const pg of PAGES) {
     await page.goto(u(pg.path));
     const from = pathOf(page);
     if (pg.open) await openContent(page);
-    const entry0 = await page.evaluate(() => history.length), arrival = page.url();
+    const arrival = page.url();
     const made = (await pg.pick(page, phone)).filter(Boolean).length;
     expect(made, `choices made on /${pg.path}`).toBeGreaterThanOrEqual(pg.name === 'chain page' ? 3 : 4);
     const chosen = page.url();
-    expect(await page.evaluate(() => history.length) - entry0, 'the choices added at most one entry').toBeLessThanOrEqual(1);
+    // an open menu has its own history entry, taken away a moment after it closes (history.back(), then the choice is written over the one before);
+    // history.length cannot show that (it keeps the entry ahead of the current one), so the rule is checked by pressing Back below
+    await page.waitForTimeout(600);
     // Back once: the page as it was on arrival
     await page.goBack();
     await page.waitForTimeout(200);

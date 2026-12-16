@@ -36,6 +36,7 @@ async function goMid(page, u, c) {
   if (c.pick) {
     const o = await page.locator('.xbar [data-xc]:not([data-xc=""])').nth(1).getAttribute('data-xc'), phone = await page.locator('#fopen').isVisible();
     if (phone) await page.locator('#fopen').click();
+    await page.locator('#pk-xc-b').click();
     await page.locator(`.xbar [data-xc="${o}"]`).click();
     if (phone) await page.locator('#xdone').click();
     c.picked = o;
@@ -68,7 +69,7 @@ test.describe('The reader\'s place never flashes', () => {
       expect(fr.length, 'frames sampled').toBeGreaterThan(0);
       expect(fr.filter((f) => f.y < 300), 'frames that showed the top after the language switch').toEqual([]);
       await back(page, c);
-      if (c.pick) await expect(page.locator(`.xbar [data-xc="${c.picked}"]`)).toHaveAttribute('aria-pressed', 'true');
+      if (c.pick) await expect(page.locator(`.xbar [data-xc="${c.picked}"]`)).toHaveAttribute('aria-selected', 'true');
       if (c.unfold) await expect(page.locator('.mf.open'), 'the charts the reader opened are open again').toHaveCount(c.opened);
       if (c.q) expect(decodeURIComponent(new URL(page.url()).hash)).toContain('stage=5');
       // 2. away and Back (the language switch takes the place of its entry and adds none, 12-16, so Back from the other language
@@ -78,7 +79,7 @@ test.describe('The reader\'s place never flashes', () => {
       fr = await shownFrames(page);
       expect(fr.filter((f) => f.y < 300), 'frames that showed the top after Back').toEqual([]);
       await back(page, c);
-      if (c.pick) await expect(page.locator(`.xbar [data-xc="${c.picked}"]`)).toHaveAttribute('aria-pressed', 'true');
+      if (c.pick) await expect(page.locator(`.xbar [data-xc="${c.picked}"]`)).toHaveAttribute('aria-selected', 'true');
       if (c.unfold) await expect(page.locator('.mf.open'), 'the charts the reader opened are open again').toHaveCount(c.opened);
       // 3. a reload. Playwright's Firefox reports page.reload() and location.reload() as a "navigate", not a "reload"
       // (Chromium and WebKit report "reload", as Firefox itself does), so a reload cannot be told apart there (欠账总表 §5.2)

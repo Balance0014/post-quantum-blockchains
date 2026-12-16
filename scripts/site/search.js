@@ -90,7 +90,8 @@
     var add = function (s, kind, ini) { forms(s, false).forEach(function (f) { out.push({ k: f, kind: kind, ini: ini }); }); };
     [c.ticker, c.name, c.id].forEach(function (s) { if (s) add(s, 0); });
     [c.zh_name].concat(c.aliases || []).forEach(function (s) { if (s) add(s, 1); });
-    (c.pinyin || []).forEach(function (s) { if (s) add(s, /^[a-z]{2}$/.test(s) ? 7 : 1, s.length <= 3); });
+    /* pinyin matches whole or from the start only, never inside ("shib" is inside 达世币's dashibi, not a spelling of Dash) */
+    (c.pinyin || []).forEach(function (s) { if (s) add(s, /^[a-z]{2}$/.test(s) ? 7 : 1, true); });
     if (c.name && c.ticker) add(c.name + " " + c.ticker, 1);
     if (c.zh_name && c.ticker) add(c.zh_name + " " + c.ticker, 1);
     return (c._sk = out);
@@ -136,6 +137,17 @@
       if (best) { best.whole = whole1; res.push(best); }
     });
     var exact = res.filter(function (r) { return r.tier <= 1; });
+    /* a token that is not a chain (USDT, Tether, SHIB, Chainlink): named exactly, it is that token, not a near miss of some chain.
+       opt.tokens: [[name, Chinese name, symbol, reason]] from the data's list of coins left out */
+    var token = null;
+    if (opt.tokens && !exact.length) {
+      var qn = qs[0];
+      for (var ti = 0; ti < opt.tokens.length && !token; ti++) {
+        var tk = opt.tokens[ti];
+        if ([tk[0], tk[1], tk[2]].some(function (x) { return x && forms(x, false).indexOf(qn) >= 0; })) token = tk;
+      }
+      if (token) res = res.filter(function (r) { return r.tier <= 2; });
+    }
     /* a near miss is only a guess: once a name matches exactly, the guesses go */
     if (exact.length) res = res.filter(function (r) { return r.tier !== 5; });
     var rank = function (r) { return r.c.rank || 9999; };
@@ -152,7 +164,7 @@
       var clear = near.length > 1 && near[0].gap <= 1 && near[1].gap > near[0].gap;
       if (canGuess(q0) && (near.length === 1 || clear) && !others.length) go = near[0].c;
     }
-    return { hits: res, go: go, exact: exact.length, guess: !go && res.length > 0 };
+    return { hits: res, go: go, exact: exact.length, guess: !go && res.length > 0, token: token };
   }
 
   var api = { norm: norm, forms: forms, find: find, ed: ed };

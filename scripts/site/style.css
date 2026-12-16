@@ -2152,7 +2152,7 @@ table.scale.mvt th{white-space:nowrap}
 .dz-who summary .chev{transition:transform var(--ease)}.dz-who[open] summary .chev{transform:rotate(180deg)}
 /* §6.6 (12-09): the archived copy beside a source; in the sources list it sits on the same line as the source */
 a.arc{font-size:var(--t-sm);color:var(--ink-3);white-space:nowrap}
-ul.src li:has(.arc-c){display:flex;flex-wrap:wrap;align-items:baseline;column-gap:var(--sp-2)}
+ul.src li:has(.arc-c){display:list-item} /* (flex took the bullet away from every line that has an Archived link, leaving one bullet in the list) */
 .arc-c{display:inline}
 /* coin chips: the stage number sized to the 13px ticker beside it (an 18px disc, 11px figure), not the 26px two-ring badge of
    the table; on phones the label is hidden, so the ring around the disc goes too (12-09: the circles read too big) */
@@ -2281,3 +2281,75 @@ a.dz-pl:hover,a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-colo
 .cmp-sum th[scope=row] a{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
 .cmp-pairs{margin:var(--sp-3) 0 0;line-height:1.9;font-size:var(--t-sm)}.cmp-pairs a{white-space:nowrap}
 .holder dd p{margin:0}.holder dd p+p{margin-top:2px}
+
+/* a filter with many options: a field with a search box and a list (pickInit in app.js); the list opens under the field, on a phone inside the sheet */
+.pk-w{position:relative;display:inline-flex;align-items:center;gap:4px;min-width:0;max-width:100%}
+.pk-b{font:inherit;font-size:var(--t-sm);display:inline-flex;align-items:center;justify-content:space-between;gap:var(--sp-2);min-width:min(220px,100%);max-width:100%;min-height:36px;padding:5px 12px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);border-radius:var(--r-full);cursor:pointer}
+.pk-b:hover{border-color:var(--ink-3);color:var(--ink)}
+.pk-b .chev{flex:none;transition:transform .15s}
+.pk-b[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.fpick.on .pk-b{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.pk-v{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk-x{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);border-radius:var(--r-full);cursor:pointer}
+.pk-x[hidden]{display:none}
+.pk-x:hover{border-color:var(--ink-3);color:var(--ink)}
+.pk-p{position:absolute;top:calc(100% + 6px);left:0;z-index:40;width:min(340px,88vw);background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-lg);box-shadow:var(--sh-2,0 8px 28px rgba(0,0,0,.28));padding:8px}
+.pk-p[hidden]{display:none}
+.pk-s{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:var(--t-sm);min-height:40px;padding:6px 12px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--bg,var(--surface));color:var(--ink)}
+.pk-o{list-style:none;margin:6px 0 0;padding:0;max-height:min(320px,48vh);overflow-y:auto;overscroll-behavior:contain}
+.pk-o li{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);min-height:36px;padding:6px 10px;border-radius:var(--r-md);cursor:pointer;font-size:var(--t-sm);color:var(--ink-2)}
+.pk-o li[hidden]{display:none}
+.pk-o li.act{background:var(--sunk);color:var(--ink)}
+.pk-o li[aria-selected="true"]{color:var(--accent-ink);font-weight:600}
+.pk-o li[aria-selected="true"] .pk-t::before{content:"✓ ";font-weight:600}
+.pk-o li.dim{opacity:.45;cursor:default}
+.pk-o .n{font:500 11px/1.5 var(--f-mono);color:var(--ink-3);background:var(--sunk);border-radius:var(--r-full);padding:0 6px;min-width:20px;text-align:center}
+.pk-none{margin:8px 4px 4px;font-size:var(--t-sm);color:var(--ink-3)}
+.pk-none[hidden]{display:none}
+html:not([data-app="ready"]) .fpick,html[data-app="ready"] .pk-nj{display:none}
+.pk-nj summary{cursor:pointer;font-size:var(--t-sm)}
+.pk-nj ul{list-style:none;margin:var(--sp-2) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 12px;font-size:var(--t-sm)}
+.pk-nj .n{margin-left:4px;color:var(--ink-3);font:500 11px/1.5 var(--f-mono)}
+@media (max-width:640px){
+  .fpick{display:grid}
+  .pk-w{display:flex;flex-wrap:wrap;width:100%}
+  .pk-b{flex:1 1 0;min-width:0;min-height:44px}
+  .pk-x{width:44px;height:44px}
+  .pk-p{position:static;flex:1 1 100%;width:100%;margin-top:6px;box-shadow:none;box-sizing:border-box}
+  .pk-s{min-height:44px;font-size:16px}
+  .pk-o{max-height:40dvh}
+  .pk-o li{min-height:44px}
+}
+
+.mk-hold{margin:var(--sp-3) 0 0;display:grid;gap:var(--sp-2);justify-items:center}
+.mk-hold[hidden]{display:none}
+.mk-hold img{display:block;max-width:100%;height:auto;border-radius:var(--r-sm);box-shadow:var(--sh-2);-webkit-touch-callout:default;user-select:auto}
+.mk-hold figcaption{margin:0;color:var(--ink-2);font-size:var(--t-sm);text-align:center}
+
+html[data-app="ready"] .lp-tab:not(.all) .lp-x{display:none}
+.lp-more{margin-top:var(--sp-2)}
+html:not([data-app="ready"]) .lp-more{display:none}
+.fl-fold{margin:var(--sp-4) 0}
+.fl-fold>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:var(--sp-2);font-weight:600}
+.fl-fold>.card.flash{margin-top:var(--sp-2)}
+.fl-fold>summary{list-style:none}.fl-fold>summary::-webkit-details-marker{display:none}
+.fl-fold>summary .chev{width:16px;height:16px;transition:transform var(--ease)}.fl-fold[open]>summary .chev{transform:rotate(180deg)}
+/* phones: a link or button that is a line of its own is a 44px target (running text is exempt: a taller link in a sentence pushes the "）" after it to the next line); where several sit together the rows grow, not the hit areas overlap */
+@media (max-width:640px){
+  .facts dd a,.fx-chain,.cn-c,.cmp-s a,.cmp-ex a,.cmp-sum td a,.cmp-sum th a,.lp-c a,.lp-tab .lp-s a,.scale td a:not([href^="#"]){display:inline-flex;align-items:center;min-height:44px}
+  .lp-strip h2 a,.sub-l a{position:relative} /* the home page keeps its height: a transparent hit area of 44px instead of a taller line */
+  .lp-strip h2 a::after,.sub-l a::after{content:"";position:absolute;left:0;right:0;top:-15px;bottom:-15px}
+  .mk-act .btn,.mk-out .row-btns .btn{min-height:44px}
+  .rel li>a,.rel-ch a,.cr-g h2 a,.go-line a{display:inline-flex;align-items:center;min-height:44px}
+  .chip-x,.mk-seg button{min-height:44px}
+  details.left>summary{display:flex;align-items:center;min-height:44px}
+}
+
+/* "Stage changes in the last 90 days": a day's chains side by side, wrapping; each still a 44px target on a phone */
+.rel .rel-ch{display:flex;flex-wrap:wrap;gap:0 var(--sp-4);list-style:none;padding-left:0;margin:2px 0 0}
+html[data-app="ready"] .rel-ch:not(.all) .rel-x{display:none}
+html:not([data-app="ready"]) .rel-more{display:none}
+.rel-more{justify-self:start}
+@media (max-width:640px){ .rel .rel-ch li{display:flex;align-items:center;gap:var(--sp-2)} .rel-more,.lp-more{min-height:44px} }
+/* /x/ on a phone: its toolbar holds only the Filter button; the home page's two-column grid left an empty column and gap in front of it (the button sat 8px in from the heading) */
+@media (max-width:640px){ .xbar .toolbar{display:flex} }
