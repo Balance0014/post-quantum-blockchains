@@ -1028,8 +1028,8 @@
    "zh": "协议层没有：迁移计划已发布，但还没有可用的选项。"
   },
   "signal": {
-   "en": "Watch for the Foundation phase (Q1 2027): a release accepting ML-DSA validator keys.",
-   "zh": "关注基础阶段：接受 ML-DSA 验证者密钥的版本。"
+   "en": "Watch for a release that accepts ML-DSA validator keys.",
+   "zh": "关注接受 ML-DSA 验证者密钥的版本。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
