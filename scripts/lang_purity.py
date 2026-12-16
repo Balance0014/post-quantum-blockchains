@@ -89,6 +89,7 @@ class Reader(HTMLParser):
         self.page_lang, self.stack, self.out = page_lang, [], []
         self.prev, self.gaps = '', []  # the text just before, across inline tags; spaces after Chinese punctuation
         self.share = {}  # og:image, twitter:image, og:locale and <html lang>
+        self.fresh = False  # no tag but a span.nb-w since the last text: the text after it is the same run
 
     def skipping(self):
         return any(s[1] for s in self.stack)
@@ -104,6 +105,10 @@ class Reader(HTMLParser):
             return
         if tag == 'html':
             self.share['lang'] = a.get('lang') or ''
+        if tag == 'span' and a.get('class') == 'nb-w':  # a hyphenated name kept on one line (app.js zhKeep): the text around it is one run
+            self.stack.append(('span#nbw', False, False))
+            return
+        self.fresh = False
         lang = a.get('lang')
         other = bool(lang) and not lang.lower().startswith(self.page_lang)
         href = a.get('href') or ''
@@ -121,6 +126,11 @@ class Reader(HTMLParser):
             self.stack.append((tag, skip, path_link))
 
     def handle_endtag(self, tag):
+        nbw = tag == 'span' and bool(self.stack) and self.stack[-1][0] == 'span#nbw'
+        if nbw:
+            self.stack.pop()
+            return
+        self.fresh = False
         if tag in BLOCK:
             self.prev = ''
         for i in range(len(self.stack) - 1, -1, -1):
@@ -134,8 +144,12 @@ class Reader(HTMLParser):
             if ZH_GAP.search(joined):
                 self.gaps.append((self.prev[-20:] + data).strip())
             self.prev = data
+        if self.fresh and self.out and not self.skipping():  # text after a span.nb-w continues the run before it, spaces included
+            self.out[-1] = (self.out[-1][0], self.out[-1][1] + data)
+            return
         if data.strip() and not self.skipping():
             in_link = any(len(s) > 2 and s[2] for s in self.stack)
+            self.fresh = True
             self.out.append(('a' if in_link else (self.stack[-1][0] if self.stack else ''), data))
 
 

@@ -899,6 +899,8 @@ def description_errors(site):
             continue
         if len(set(ds))!=1 or not ds[0].strip():
             out.append(f'{rel}: description, og:description and twitter:description must be the same, non-empty text')
+        if re.search(r'(…|\.\.\.|[，、；：的和与或]|\b(and|or|but|the|an?|of|to|in|on|at|by|for|with|that|is|are|yet))$', ds[0].strip(), re.I):  # 12-16: a cut text: it ends in "…" or on a word that needs another after it
+            out.append(f'{rel}: the description stops in the middle of a sentence: ...{ds[0].strip()[-40:]}')
         head_end=h.find('</head>')
         charts={(a or b).strip() for a,b in SVG_TEXT.findall(h[head_end:])}
         out+=[f'{rel}: the description contains the chart label "{c}"' for c in sorted(charts) if len(c)>=8 and c in ds[0]]

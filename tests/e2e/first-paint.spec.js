@@ -141,3 +141,21 @@ test.describe('A file that does not load', () => {
     expect(lang).toBeTruthy();
   });
 });
+
+// The theme is right from the first line of the page (12-16): the address-bar colour and the canvas colour scheme follow the chosen
+// theme before style.css or app.js has loaded, so a light page does not open with the dark bar (then flip when app.js runs) and a
+// dark page on a light system does not open on a white canvas. Neither file is let through here.
+test.describe('The chosen theme is set before any style or script arrives', () => {
+  for (const [pname, path] of [['home', ''], ['404', 'no-such-page/']]) {
+    for (const [theme, bar] of [['light', '#f8f8fb'], ['dark', '#0d0c13']]) {
+      test(`${pname} page, ${theme} chosen, system the other way`, async ({ page, site, u }) => {
+        site.rules.fail.push({ match: 'assets/style.css', status: 503 }, { match: 'assets/app.js', status: 503 });
+        await page.emulateMedia({ colorScheme: theme === 'light' ? 'dark' : 'light' });
+        await page.addInitScript((t) => { try { localStorage.setItem('pq-theme', t); } catch (e) { /* blocked */ } }, theme);
+        await page.goto(site.origin + BASE + u(path), { waitUntil: 'domcontentloaded' });
+        expect(await page.evaluate(() => [document.documentElement.getAttribute('data-theme'),
+          document.querySelector('meta[name="color-scheme"]').content, document.querySelector('meta[name="theme-color"]').content])).toEqual([theme, theme, bar]);
+      });
+    }
+  }
+});

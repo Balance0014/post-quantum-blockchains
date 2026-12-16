@@ -435,23 +435,41 @@ TEXT = {
 
 
 class ZhText(HTMLParser):
-    """Collects the text a reader sees (text nodes, tooltips, labels), skipping scripts, styles and code samples."""
+    """Collects the text a reader sees (text nodes, tooltips, labels), skipping scripts, styles and code samples. A span.nb-w (a
+    hyphenated name kept on one line, app.js zhKeep) does not split the text around it: a quote reads as one."""
     def __init__(self):
         super().__init__()
-        self.out, self.skip = [], 0
+        self.out, self.skip, self.hy, self.buf = [], 0, 0, []
+
+    def flush(self):
+        if self.buf and ''.join(self.buf).strip():
+            self.out.append(''.join(self.buf))
+        self.buf = []
 
     def handle_starttag(self, tag, attrs):
+        if tag == 'span' and ('class', 'nb-w') in attrs:
+            self.hy += 1
+            return
+        self.flush()
         if tag in ('script', 'style', 'pre'):
             self.skip += 1
         self.out += [v for k, v in attrs if k in ('data-def', 'data-title', 'data-tip', 'aria-label', 'placeholder', 'title', 'content') and v]
 
     def handle_endtag(self, tag):
+        if tag == 'span' and self.hy:
+            self.hy -= 1
+            return
+        self.flush()
         if tag in ('script', 'style', 'pre'):
             self.skip -= 1
 
     def handle_data(self, data):
-        if not self.skip and data.strip():
-            self.out.append(data)
+        if not self.skip:
+            self.buf.append(data)
+
+    def close(self):
+        super().close()
+        self.flush()
 
 
 CJK = re.compile(r'[\u4e00-\u9fff]')
@@ -461,6 +479,7 @@ def zh_punctuation_errors(page_html):
     """Chinese text must use full-width punctuation. A comma or colon between digits (3,428 / 11:32) is fine."""
     p = ZhText()
     p.feed(page_html)
+    p.close()
     errors = []
     for s in p.out:
         if not CJK.search(s):
@@ -1792,6 +1811,9 @@ def people_view(P, lab):
     zh_names = json.loads(zf.read_text(encoding='utf-8'))['names'] if zf.exists() else {}
     if set(zh_names) - {x['name'] for x in people}:
         sys.exit(f"data/nist-signature-people-zh.json: names not in nist-signature-people.json: {sorted(set(zh_names) - {x['name'] for x in people})[:5]}")
+    for n, v in zh_names.items():  # a Chinese name is shown only with the page that prints it (12-16); every other one is for search
+        if 'source' in v and not (v['source'].startswith(('https://', 'http://')) and CJK.search(v['zh'])):
+            sys.exit(f"data/nist-signature-people-zh.json {n}: a shown name needs Chinese characters and the address of the page that prints them")
     affil = {}  # (person, scheme) -> affiliations the scheme's submission documents state
     for x in people:
         for a in x.get('affiliation_sources', []):
@@ -1838,6 +1860,8 @@ def people_view(P, lab):
             # O6: Chinese names and their pinyin from data/nist-signature-people-zh.json, for search only (not shown)
             # 0.7.8 §6: 'slug', each person's own page (designers/<slug>/); 'also', other spellings readers type (丁金泰)
             'people': [{'n': x['name'], 'v': x.get('name_variants_in_nist_listing', []), 'a': x['affiliations'], 'g': x['algorithms'],
+                        'z': zh_names.get(x['name'], {}).get('zh', '') if 'source' in zh_names.get(x['name'], {}) else '',
+                        'zu': zh_names.get(x['name'], {}).get('source', ''),
                         's': [zh_names[x['name']][k] for k in ('zh', 'pinyin')] + zh_names[x['name']].get('also', []) if x['name'] in zh_names else [],
                         'slug': slug} for x, slug in zip(people, person_slugs(people))]}
 
@@ -2430,7 +2454,7 @@ def main():
                 mine = [dict(a, team=[m['n'] for m in a['team']]) for a in person_algos(pp, people, uses)]
                 via = {i: [a['std']['name'] if a['std'] else a['name'] for a in mine if any(u['id'] == i for u in uses.get(a['id'], []))] for i in card['ids']}
                 pages.append((lang, f"designers/{pp['slug']}/", dict(common, page='designer', chains=[], card=card, algos=mine,
-                              person={k: pp[k] for k in ('n', 'v', 'a', 'g', 'slug')}, slugs={m: slug_of[m] for a in mine for m in a['team']}, used=[dict(cmap[i], via=via[i]) for i in card['ids']],
+                              person={k: pp[k] for k in ('n', 'v', 'a', 'g', 'slug', 'z', 'zu')}, slugs={m: slug_of[m] for a in mine for m in a['team']}, used=[dict(cmap[i], via=via[i]) for i in card['ids']],
                               checked=people['checked']), t['dzp_title_t'](pp['n']), '', None))
         if tl:
             pages.append((lang, 'official/', dict(common, page='official', chains=[], tl=tl), t['of_title_t'], '', None))
@@ -2632,6 +2656,7 @@ def main():
             zh_errors += [f'zh/{rel}: {e}' for e in zh_punctuation_errors(page)]
         tp = ZhText()
         tp.feed(page)
+        tp.close()
         zh_errors += [f'{lang}/{rel}: banned word "{w}"' for w in banned_words(' '.join(tp.out))]
 
     # 404 page (GitHub Pages serves /404.html for any missing path): the site header, a search that opens the table
@@ -2664,8 +2689,8 @@ def main():
                + ':' + json.dumps([TEXT['en']['fail_t'], TEXT['en']['fail_a']], ensure_ascii=False))
     (out / '404.html').write_text(
         '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
-        '<meta name="color-scheme" content="light dark"><meta name="robots" content="noindex">'
-        '<script>var t=null;try{t=localStorage.getItem("pq-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")</script>'
+        '<meta name="color-scheme" content="light dark"><meta name="robots" content="noindex"><meta name="theme-color" content="#0d0c13">'
+        '<script>var t=null;try{t=localStorage.getItem("pq-theme")}catch(e){}t=t==="light"?"light":"dark";document.documentElement.setAttribute("data-theme",t);document.querySelector(\'meta[name="color-scheme"]\').content=t;if(t==="light")document.querySelector(\'meta[name="theme-color"]\').content="#f8f8fb"</script>'
         + fail_script(nf_fail) +
         f'<title>{esc(t["nf_title"])}</title><link rel="icon" href="{base}assets/logo.svg" type="image/svg+xml">'
         '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'

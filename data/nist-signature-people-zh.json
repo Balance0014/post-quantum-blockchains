@@ -1,10 +1,42 @@
 {
- "about": "Chinese search aliases for names in data/nist-signature-people.json, used only to make the designers page searchable in Chinese; not displayed. Western names are transliterated by the Xinhua conventions; names of Chinese origin are left to their pinyin spelling, unless their Chinese characters are added for search (with other spellings readers type under also).",
+ "about": "Chinese search aliases for names in data/nist-signature-people.json, used only to make the designers page searchable in Chinese; not displayed, except where an entry has a \"source\": the address of a page (the person's own page, their university's or a published paper) that prints the Chinese characters next to the Latin name; those characters are shown on the designer's page in Chinese. Western names are transliterated by the Xinhua conventions; names of Chinese origin are left to their pinyin spelling, unless their Chinese characters are added for search (with other spellings readers type under also).",
  "names": {
   "Jintai Ding": {
    "zh": "丁津泰",
    "pinyin": "ding jintai",
-   "also": ["丁金泰"]
+   "also": ["丁金泰"],
+   "source": "https://www.tsinghua.edu.cn/info/1179/87664.htm"
+  },
+  "Bo-Yin Yang": {
+   "zh": "楊柏因",
+   "pinyin": "yang boyin",
+   "also": ["杨柏因"],
+   "source": "https://homepage.iis.sinica.edu.tw/pages/byyang/vita_zh.html"
+  },
+  "Yu Yu": {
+   "zh": "郁昱",
+   "pinyin": "yu yu",
+   "source": "http://yuyu.hk"
+  },
+  "Kaiyi Zhang": {
+   "zh": "张凯羿",
+   "pinyin": "zhang kaiyi",
+   "source": "https://www.kaiyizhang.com/"
+  },
+  "Xiaoyun Wang": {
+   "zh": "王小云",
+   "pinyin": "wang xiaoyun",
+   "source": "https://www.ias.tsinghua.edu.cn/info/1016/1217.htm"
+  },
+  "Xiao Wang": {
+   "zh": "汪骁",
+   "pinyin": "wang xiao",
+   "source": "https://wangxiao1254.github.io"
+  },
+  "Chao Sun": {
+   "zh": "孙超",
+   "pinyin": "sun chao",
+   "source": "https://sunchaopku.github.io/crypto"
   },
   "Iris Anshel": {
    "zh": "艾丽丝·安谢尔",

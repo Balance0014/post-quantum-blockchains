@@ -77,6 +77,27 @@ test.describe('Share this page', () => {
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(got);
   });
 
+  // 12-16: the box under "Text and link" showed the link alone while Copy put the text and the link on the clipboard. It shows exactly
+  // what is copied, on a chain page, a chart and a designer; and the chart menu's small print is the source and the date, one line.
+  test('The "Text and link" box shows exactly what Copy copies', async ({ page, u }) => {
+    for (const [path, scope] of [['chains/sui/', '.dhead'], ['', '#fig-years'], ['designers/jintai-ding/', '.pg-share']]) {
+      await page.goto(u(path));
+      const fold = page.locator(`${scope} .mf-b[aria-expanded="false"]`); if (await fold.count() && await fold.first().isVisible()) await fold.first().click();
+      await page.locator(`${scope} .share-b`).first().click();
+      const copy = page.locator(`${scope} .share-pop:not([hidden]) [data-shu]`), say = await copy.getAttribute('data-t'), url = await copy.getAttribute('data-shu');
+      const shown = (await page.locator(`${scope} .share-pop:not([hidden]) .sp-l pre`).innerText()).replace(/\n+$/, '');
+      const want = /\s$/.test(say) || (/[\u4e00-\u9fff]/.test(say) && /[：。]$/.test(say)) ? say + url : `${say} ${url}`;
+      expect(shown.replace(/\s+/g, ' '), path).toBe(want.replace(/\s+/g, ' '));
+      expect(shown, `${path}: the text is on the page, not the link alone`).not.toBe(url);
+    }
+    await page.goto(u(''));
+    const fold = page.locator('#fig-years .mf-b[aria-expanded="false"]'); if (await fold.count() && await fold.first().isVisible()) await fold.first().click();
+    await page.locator('#fig-years .share-b').click();
+    const small = await page.locator('#fig-years .share-pop .sp-src').innerText();
+    expect(small, 'one short line: the source and the date').not.toMatch(/\n/);
+    expect(small.length, small).toBeLessThan(100);
+  });
+
   test('Every chart says its own conclusion (12-16)', async ({ page, u, lang }) => {
     const seen = new Set(), bad = [];
     for (const p of ['', 'milestones/']) {

@@ -57,6 +57,66 @@ test.describe('Home', () => {
     await expect(page.locator('.kpis .kpi.attk svg.spark')).toHaveCount(1);
   });
 
+  // 12-16: on a phone the lattice table's last column ("Chains") was cut to one character and the table scrolled sideways. At the
+  // widths phones have, nothing scrolls sideways, every heading and number is whole, and every count can be tapped (44 px).
+  test('The scheme table (third chart) fits a phone: no sideways scrolling, no cut column', async ({ page }) => {
+    await page.goto('');
+    await page.locator('#fig-algo').scrollIntoViewIfNeeded();
+    for (const w of [360, 390, 412]) {
+      await page.setViewportSize({ width: w, height: 800 });
+      await page.waitForTimeout(150);
+      await unfold(page, true, '#fig-algo');
+      const r = await page.evaluate(() => {
+        const wrap = document.querySelector('#fig-algo .amx-w');
+        const cut = [...wrap.querySelectorAll('th, td, button')].filter((e) => e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 1).map((e) => e.textContent.trim());
+        const out = [...wrap.querySelectorAll('th, td, button')].filter((e) => { const b = e.getBoundingClientRect(), c = wrap.getBoundingClientRect(); return b.width > 2 && (b.right > c.right + 1 || b.left < c.left - 1); }).map((e) => e.textContent.trim());
+        const head = [...wrap.querySelectorAll('thead th')].filter((e) => e.getBoundingClientRect().width > 2).map((e) => e.textContent.trim());
+        const small = [...wrap.querySelectorAll('button.am-n')].filter((e) => e.getBoundingClientRect().height < 43.5).length;
+        return { scroll: wrap.scrollWidth - wrap.clientWidth, cut, out, head, small, total: wrap.querySelector('tbody tr:first-child td:last-child').textContent.trim() };
+      });
+      expect(r.scroll, `${w}px: sideways scroll`).toBeLessThanOrEqual(1);
+      expect(r.cut, `${w}px: cut text`).toEqual([]);
+      expect(r.out, `${w}px: outside the table`).toEqual([]);
+      expect(r.head.length, `${w}px: five headings`).toBe(5);
+      expect(r.small, `${w}px: counts smaller than 44px`).toBe(0);
+      expect(+r.total, `${w}px: the total is a number`).toBeGreaterThan(0);
+    }
+  });
+
+  // 12-16: "Splendor Quantum" was cut to "Splendor Qua…" in the list of native chains on a phone. No chain name there is cut at phone widths.
+  test('The native chains list shows every name whole on a phone', async ({ page }) => {
+    await page.goto('');
+    for (const w of [360, 390, 412]) {
+      await page.setViewportSize({ width: w, height: 800 });
+      await page.waitForTimeout(150);
+      const cut = await page.evaluate(() => [...document.querySelectorAll('.nat-n b')].filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent));
+      expect(cut.map((n) => `${w}px ${n}`)).toEqual([]);
+    }
+  });
+
+  // 12-16, Firefox, Back to "/": a section skipped by content-visibility takes the height it is given until the reader scrolls to it, and
+  // a height far above the real one (the table's 3600 against 2074) moved everything below it up when it was reached. Each placeholder
+  // stays within a quarter of the real height (at least 80 px of room) at every width the layout changes at. #questions is left out: its
+  // own work (the answer block and the questions) changes its height.
+  test('Placeholder heights: each lazily drawn section is given about its real height', async ({ page }) => {
+    await page.goto('');
+    const bad = [];
+    for (const w of [360, 390, 412, 560, 641, 768, 900, 901, 980, 1000, 1280, 1440]) {
+      await page.setViewportSize({ width: w, height: 800 });
+      await page.waitForTimeout(150);
+      const got = await page.evaluate(() => {
+        const sections = [...document.querySelectorAll('#app section.layer, #app .figs, #fig-algo, footer.site')].filter((e) => e.id !== 'questions');
+        const guess = sections.map((e) => [e.id || e.className.split(' ')[0], parseFloat(getComputedStyle(e).containIntrinsicBlockSize.replace('auto ', ''))]);
+        const st = document.createElement('style'); st.textContent = '*{content-visibility:visible !important}'; document.head.appendChild(st);
+        const real = sections.map((e) => e.getBoundingClientRect().height);
+        st.remove();
+        return guess.map(([id, g], i) => ({ id, g, r: Math.round(real[i]) }));
+      });
+      for (const { id, g, r } of got) if (g && Math.abs(g - r) > Math.max(80, r / 4)) bad.push(`${w}px ${id}: placeholder ${g}, real ${r}`);
+    }
+    expect(bad).toEqual([]);
+  });
+
   test('The latest-progress strip: the three newest timeline events, newest first, each naming its chain, leading to /changes/', async ({ page, phone }) => {
     const li = page.locator('.lp-strip li');
     await expect(li).toHaveCount(3);
