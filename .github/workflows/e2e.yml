@@ -88,9 +88,10 @@ jobs:
         working-directory: tests/e2e
         run: |
           npm install --no-audit --no-fund
+          # a stuck download is cut off after 5 minutes and tried again (12-16: one took 24 minutes and used up the job)
           # the system packages come from Ubuntu's and Microsoft's servers, which now and then answer 403 or time out (0.7.11): try three times
           for try in 1 2 3; do
-            npx playwright install --with-deps ${{ matrix.engine }} && break
+            timeout 300 npx playwright install --with-deps ${{ matrix.engine }} && break
             [ "$try" = 3 ] && exit 1
             sleep 20
           done
