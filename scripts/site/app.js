@@ -36,10 +36,25 @@ function tocRows(h) {
 /* rule H: one date style per page. English pages write a day as "27 Nov 2026" everywhere a reader sees it, including dates inside
    data text; tags, attributes, code and quoted samples keep the machine form. Chinese pages write a day as 2026-11-27 (a month alone stays 2026 年 11 月);
    a space stays before a following word, digit or time ("2025-11-28 00:00", not "2025-11-2800:00"), none before full-width punctuation. */
-const ISO_DAY = /(?<![\w/.-])(\d{4})-(\d{2})-(\d{2})(?![\w/]|-\w)/g; /* never a date that is part of an address or path (example.org/2025-05-15-upgrade) */
+/* @pure-start: no regular expression here (or anywhere in the site's scripts) uses a lookbehind assertion: Safari before 16.4 cannot
+   parse one, and a script that does not parse does not run at all (search, filters, sharing and menus dead). tests/test_old_browsers.py
+   checks the files for them and runs these functions on samples against the lookbehind forms they replace. */
+/* never a date that is part of an address or path (example.org/2025-05-15-upgrade): the character before is taken into the match and given back */
+const ISO_DAY = /(^|[^\w/.-])(\d{4}-\d{2}-\d{2})(?![\w/]|-\w)/g;
+const isoDates = (s, f) => s.replace(ISO_DAY, (_, pre, d) => pre + f(d));
+/* a hyphenated name or date in Latin letters or digits (ML-DSA-65, 2026-12-15), not preceded by a word character, hyphen, dot or slash */
+const HYPHENATED = /(^|[^\w\-./])([A-Za-z0-9]+(?:[-\u2013][A-Za-z0-9]+)+)(?![\w\-/]|\.\w)/g;
+const hyphenated = (s, f) => s.replace(HYPHENATED, (_, pre, w) => pre + f(w));
+/* a string cut after each mark (the mark stays at the end of its piece); no empty pieces */
+const splitAfter = (s, mark) => s.split(mark).map((x, i, a) => (i < a.length - 1 ? x + mark : x)).filter(Boolean);
+/* the verdict cut after each "；" and at a ". " before a digit (the full stop stays, the space goes) */
+const splitVerdict = (v) => v.replace(/；/g, "；\u0001").replace(/\.( )(?=\d)/g, ".\u0001").split("\u0001").filter(Boolean);
+/* the first match of a glossary pattern (flag g) in s; a term that starts with a Latin letter or digit is not one inside a longer word or name (BIP-360 stays whole) */
+const glFind = (rx, s) => { rx.lastIndex = 0; for (let m; (m = rx.exec(s)); rx.lastIndex = m.index + 1) { if (!/^[\x00-\x7f]/.test(m[0]) || m.index === 0 || !/[A-Za-z0-9-]/.test(s[m.index - 1])) return m; } return null; };
+/* @pure-end */
 /* English pages: the hover title and the label read aloud are text a reader meets too (双语审稿 E1) */
 const tagDates = (x) => window.PQ.lang !== "en" || /^<(script|style|code|pre|textarea|blockquote)\b/.test(x) ? x
-  : x.replace(/\b(title|aria-label)="([^"]*)"/g, (_, k, v) => `${k}="${v.replace(ISO_DAY, (d) => fmtDate(d))}"`);
+  : x.replace(/\b(title|aria-label)="([^"]*)"/g, (_, k, v) => `${k}="${isoDates(v, fmtDate)}"`);
 /* 0.7.8 (专页 12-10): on a narrow phone (360-390 px) a Chinese line never starts with closing punctuation or a "·" separator,
    and a number never sits on one line with its word on the next (7 / 天, 第 / 3). Three rules on the page's markup, outside
    code and charts: a space between a number and a Chinese character, either way round, is a no-break space; so is the
@@ -56,7 +71,7 @@ const zhKeep = (h) => window.PQ.lang !== "zh" ? h : h.split(ZH_KEEP_SKIP).map((x
     /* a hyphenated name or date written in Latin letters or digits (ML-DSA-65, 2026-12-15) is not broken at its hyphens: a line ended
        "ML-" and began "DSA-65" on a phone (12-16); a longer one, a repository or file name, may still break; a name or date that is the whole text of its own element is left (it is
        already set apart there) */
-    .replace(/(?<![\w\-./])[A-Za-z0-9]+(?:[-\u2013][A-Za-z0-9]+)+(?![\w\-/]|\.\w)/g, (w) => (w.length > 24 || w === t.trim() ? w : `<span class="nb-w">${w}</span>`))
+    .replace(HYPHENATED, (_, pre, w) => pre + (w.length > 24 || w === t.trim() ? w : `<span class="nb-w">${w}</span>`))
     /* a range of two such dates stays one piece: WebKit breaks after the 「至」 when the second date is a span of its own */
     .replace(/<span class="nb-w">([\d-]+)<\/span> 至 <span class="nb-w">([\d-]+)<\/span>/g, '<span class="nb-w">$1\u00a0至\u00a0$2</span>')
     .replace(new RegExp(`([\\d%]) (?=[${ZH_CJK}])`, "g"), "$1\u00a0").replace(new RegExp(`([${ZH_CJK}]) (?=\\d)`, "g"), "$1\u00a0").replace(/ ·(?= )/g, "\u00a0·")).join("")
@@ -65,7 +80,7 @@ const zhKeep = (h) => window.PQ.lang !== "zh" ? h : h.split(ZH_KEEP_SKIP).map((x
   /* the same at the edge of a code element (its inside is left as it is): 写成 <code>1 / 3 / 5</code> */
   .replace(new RegExp(`([${ZH_CJK}]) (<code\\b[^>]*>\\d)`, "g"), "$1\u00a0$2").replace(new RegExp(`(\\d</code>) (?=[${ZH_CJK}])`, "g"), "$1\u00a0");
 const oneDateStyle = (h) => h.split(/(<(script|style|code|pre|textarea|blockquote)\b[\s\S]*?<\/\2>|<[^>]*>)/).map((x, i) => (i % 3 === 1 ? tagDates(x) : i % 3 === 2 ? ""
-  : window.PQ.lang === "en" ? x.replace(ISO_DAY, (d) => fmtDate(d))
+  : window.PQ.lang === "en" ? isoDates(x, fmtDate)
   : x.replace(/(\d{4}) ?年 ?(\d{1,2}) ?月 ?(\d{1,2}) ?日 ?(?=([\u4e00-\u9fff0-9A-Za-z])?)/g, (_, y, m, d, nx) => `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}${nx ? " " : ""}`))).join("");
 const D = window.PQ;
 const lang = D.lang;
@@ -2422,7 +2437,7 @@ function entryHTML(top) {
    begins or ends with a hanging dot */
 const valuesHTML = () => `<div class="values-w"><p class="values">${L("values").map((v, i) => `<a href="${href(i < 2 ? "method/" : "about/")}">${esc(v)}</a>`).join("")}</p></div>`;
 /* the home question; in Chinese each clause stays on one line, so a phone never breaks it as 今天扛得 / 住 */
-const heroQ = () => lang === "zh" ? L("hero_q").split(/(?<=，)/).map((x) => `<span class="nw">${esc(x)}</span>`).join("") : esc(L("hero_q"));
+const heroQ = () => lang === "zh" ? splitAfter(L("hero_q"), "，").map((x) => `<span class="nw">${esc(x)}</span>`).join("") : esc(L("hero_q"));
 /* "Check a coin" suggestions: names, tickers, aliases and near misses, each with its icon and stage, then (as in the table)
    the chains whose algorithm or labels match (dilithium, sphincs, hash); arrows and Enter pick one, the last row opens them all */
 const CL_MAX = 8;
@@ -2531,7 +2546,7 @@ function renderHome() {
   put("app", () => `<div class="page">
     <section id="overview" class="layer" aria-label="${esc(L("nav_overview"))}">
       <!-- the head (12-03): one question, the coin search under it, then the answer for all chains as a lede, then Share -->
-      <div class="hero"><h1>${heroQ()}</h1>${check}<div class="hero-lede">${verdict.split(/(?<=；)|(?<=\.) (?=\d)/).map((x) => `<p>${x.replace(/(<button type="button" class="v-k"[^>]*>\d+<\/button>|\d+) 条/g, (m, n) => `<span class="nw">${n} 条</span>`)}</p>`).join("")}</div>${sixP}${scopeP}<!--pg-share--></div>
+      <div class="hero"><h1>${heroQ()}</h1>${check}<div class="hero-lede">${splitVerdict(verdict).map((x) => `<p>${x.replace(/(<button type="button" class="v-k"[^>]*>\d+<\/button>|\d+) 条/g, (m, n) => `<span class="nw">${n} 条</span>`)}</p>`).join("")}</div>${sixP}${scopeP}<!--pg-share--></div>
       ${lpStrip()}
       ${entryHTML(top)}
       ${D.extra && D.extra.official ? `<p class="gov">${esc(L("gov_l"))}${SEP(L("gov_l"))}<a href="${href("official/")}">${esc(L("gov_go"))} →</a></p>` : ""}
@@ -4460,11 +4475,11 @@ function glossify(root) {
   const G = (D.gloss || []).map((g) => ({ ...g, rx: new RegExp(g.m.map((m) => {
     const e = m.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     /* a number joined to a Latin term belongs to it: BIP-360, ML-DSA-65, Falcon-512 */
-    return /^[\x00-\x7f]/.test(m) ? `(?<![A-Za-z0-9-])${e}(?:-[0-9]+)?(?![A-Za-z0-9])` : e;
-  }).sort((a, b) => b.length - a.length).join("|")) }));
+    return /^[\x00-\x7f]/.test(m) ? `${e}(?:-[0-9]+)?(?![A-Za-z0-9])` : e;
+  }).sort((a, b) => b.length - a.length).join("|"), "g") }));
   if (!root || !G.length) return;
   /* a term the page already explains (a definition chip or ⓘ) counts as seen */
-  const seen = new Set(G.filter((g) => [...root.querySelectorAll(".term")].some((t) => g.rx.test(t.textContent))).map((g) => g.t));
+  const seen = new Set(G.filter((g) => [...root.querySelectorAll(".term")].some((t) => glFind(g.rx, t.textContent))).map((g) => g.t));
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.nodeValue.trim() && !n.parentElement.closest(GL_SKIP) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT) });
   const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
   for (let node of nodes) {
@@ -4472,7 +4487,7 @@ function glossify(root) {
       let best = null;
       for (const g of G) {
         if (seen.has(g.t)) continue;
-        const m = g.rx.exec(node.nodeValue);
+        const m = glFind(g.rx, node.nodeValue);
         if (m && (!best || m.index < best.m.index || (m.index === best.m.index && m[0].length > best.m[0].length))) best = { g, m };
       }
       if (!best) break;

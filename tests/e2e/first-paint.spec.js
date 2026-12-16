@@ -134,6 +134,17 @@ test.describe('A file that does not load', () => {
     await expect(page.locator('#pq-fail')).toHaveCount(0, { timeout: process.env.CI ? 20000 : 7000 });
   });
 
+  // a script that arrives but does not run (a browser too old to parse it): the page says that search and filters need a newer browser
+  test('app.js arrives but does not run: one line says search and filters need a newer browser; the page stays readable', async ({ page, u, lang }) => {
+    await page.route('**/assets/app.js*', (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: 'var x = (;' }));
+    await page.goto(u(''), { waitUntil: 'load' });
+    const line = page.locator('#pq-fail');
+    await expect(line).toBeVisible({ timeout: process.env.CI ? 20000 : 9000 });
+    await expect(line).toContainText(lang === 'zh' ? '需要更新的浏览器' : 'need a newer browser');
+    await expect(page.locator('#pq-fail')).toHaveCount(1);
+    expect((await page.locator('main').innerText()).trim().length, 'the page is readable').toBeGreaterThan(200);
+  });
+
   test('The 404 page: style.css fails, asked once more, then the line; the text is still there', async ({ page, site, u, lang }) => {
     site.rules.fail.push({ match: 'assets/style.css', status: 503 });
     await page.goto(site.origin + BASE + u('no-such-page/'), { waitUntil: 'load' });

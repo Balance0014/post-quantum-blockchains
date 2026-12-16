@@ -71,7 +71,7 @@
      no longer shares the first bytes with the page and its stylesheet (Lighthouse, zh home: 93-96 with a defer tag, 100 this
      way; 12-09). Until it runs, <html data-app="wait">: a search form sent with Enter stays on the page instead of
      reloading, and app.js reads what was typed (the end of app.js). data-app="failed" if the file does not load. -->
-<script>(function(){var d=document.documentElement,n=0,go=function(){if(n)return;n=1;var s=document.createElement("script");s.src="{{base}}assets/app.js?v={{v}}";s.onerror=function(){pqE("js",s.src)};document.body.appendChild(s)};d.setAttribute("data-app","wait");document.addEventListener("submit",function(e){if(d.getAttribute("data-app")==="wait")e.preventDefault()},true);requestAnimationFrame(function(){setTimeout(go,0)});setTimeout(go,1000)})()</script>
+<script>(function(){var d=document.documentElement,n=0,go=function(){if(n)return;n=1;var s=document.createElement("script");s.src="{{base}}assets/app.js?v={{v}}";s.onerror=function(){pqE("js",s.src)};s.onload=function(){setTimeout(function(){if(d.getAttribute("data-app")==="wait")pqE("old")},4000)};document.body.appendChild(s)};d.setAttribute("data-app","wait");document.addEventListener("submit",function(e){if(d.getAttribute("data-app")==="wait")e.preventDefault()},true);requestAnimationFrame(function(){setTimeout(go,0)});setTimeout(go,1000)})()</script>
 {{sw}}
 {{analytics}}
 </body>
