@@ -124,6 +124,10 @@
   {
    "host": "web.archive.org",
    "reason": "The Internet Archive intermittently refuses connections from GitHub Actions runners (12-10: two CI runs each hit a different archived link with \"Connection refused\"); the same links open with a plain request from elsewhere (checked 12-10, 200). An archived snapshot does not change once taken."
+  },
+  {
+   "host": "cryptoslate.com",
+   "reason": "CryptoSlate answers 403 to automated requests (bot protection); the article opened in a browser when checked by hand on 2026-12-16. Cited only as an unverified lead."
   }
  ]
 }
