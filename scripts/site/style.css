@@ -2366,3 +2366,7 @@ html:not([data-app="ready"]) .rel-more{display:none}
 @media (max-width:640px){ .rel .rel-ch li{display:flex;align-items:center;gap:var(--sp-2)} .rel-more,.lp-more{min-height:44px} }
 /* /x/ on a phone: its toolbar holds only the Filter button; the home page's two-column grid left an empty column and gap in front of it (the button sat 8px in from the heading) */
 @media (max-width:640px){ .xbar .toolbar{display:flex} }
+/* 0.7.14 (A1): on the home page the header's "Check a coin" waits until the search boxes have scrolled out of view */
+.tools .gh-home{display:none}.tools .gh-home.show{display:inline-flex}
+@media(max-width:440px){.tools .gh-home.show{display:none}}
+.flame{flex:none;margin-right:4px;vertical-align:-2px;color:var(--warn,#e8590c)}

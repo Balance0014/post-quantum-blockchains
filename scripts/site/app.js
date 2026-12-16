@@ -110,7 +110,7 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 const UI = {
   en: {
-    nav_chains: "Chains", nav_changes: "Latest milestones", nav_x: "On X", nav_method: "Method", gh: "Data on GitHub",
+    nav_chains: "Chains", nav_changes: "Updates", nav_x: "On X", nav_method: "Method", gh: "Data on GitHub",
     eyebrow: (d) => `Post-quantum signatures · last checked ${d}`,
     verdict: (k, n, m, K = String) => `${k === 0 ? "None" : K(k)} of the ${n} <u>major chains</u> that need upgrading ${k === 1 ? "offers" : "offer"} <em>post-quantum signatures</em> on mainnet. ${m} post-quantum native chains have used them by default since genesis.`,
     major_def: (n) => `Major chains: the CoinGecko top ${n} by market cap that run their own network.`,
@@ -121,7 +121,7 @@ const UI = {
       native: () => "Post-quantum by default since genesis.",
       pre_mainnet: () => "No mainnet yet; built post-quantum." },
     scope_l: (t) => `Scope: ${t}`, sc_top: (n) => `chains in the CoinGecko top ${n} that need upgrading`, sc_all: (n) => `all ${n} chains listed`, sc_live: (n) => `the ${n} chains at stage 4 or 5`,
-    en_up_h: "Chains that need upgrading", en_up_p: () => "major chains offer post-quantum signatures on mainnet", en_up_all: (K, N) => `All listed chains that need upgrading, major or not: ${K} of ${N} at stage 4 or 5 (mainnet opt-in or default).`, en_nat_l: "by default since genesis", en_up_cav: (n, none) => `Starknet counts via opt-in Falcon-512 accounts.${none ? ` For all ${n}, no independent audit of the post-quantum code was found.` : ""}`, nat_ord: "Sorted by latest activity", nat_live: "Producing blocks", act_k: { tl: "new milestone", x: "post on X", rel: "code release", commit: "code commit" }, ago: (n) => n === 0 ? "today" : n === 1 ? "yesterday" : n < 60 ? `${n} days ago` : `${Math.round(n / 30)} months ago`, en_up_go: "See all",
+    en_up_h: "Chains that need upgrading", en_up_p: () => "on mainnet", en_up_all: (K, N) => `All listed chains that need upgrading, major or not: ${K} of ${N} at stage 4 or 5 (mainnet opt-in or default).`, en_nat_l: "", en_up_cav: (n, none) => `Starknet counts via opt-in Falcon-512 accounts.${none ? ` For all ${n}, no independent audit of the post-quantum code was found.` : ""}`, nat_ord: "", nat_live: "Producing blocks", act_k: { tl: "new milestone", x: "post on X", rel: "code release", commit: "code commit" }, ago: (n) => n === 0 ? "today" : n === 1 ? "yesterday" : n < 60 ? `${n} days ago` : `${Math.round(n / 30)} months ago`, en_up_go: "See all",
     gov_l: "NIST: ECDSA-type signatures deprecated after 2030, disallowed under its standards after 2035.", gov_go: "Government deadlines", totop: "Back to top", verdict_go: (k) => `Show the ${k} in the table`, v_six_l: (k) => `Which ${k}? Show them`, q_empty_c: "Type a coin's name or ticker first, e.g. BTC.", q_empty_d: "Type a name first, e.g. Bernstein.",
     v_scope: (n, all, top, nat, small, pre) => [`Major chains: the CoinGecko top ${n}.`, `All ${all}: ${top} major, ${nat} native, ${small} smaller, ${pre} pre-mainnet.`],
     nf_token: (n, s, r) => `${n} (${s}) is a token, not a chain (${r.toLowerCase()}). What it can do about quantum attacks depends on the chain it is held on.`,
@@ -188,7 +188,7 @@ const UI = {
     today_lead: (s, tool, wal) => s === 5 ? "Yes, by default." : s === 4 ? (tool ? "Yes, if you opt in." : wal ? "Possible on mainnet." : "Possible on mainnet; no wallet support confirmed yet.") : s === 3 ? "Only on a testnet." : "No.",
     net_view: "Check it on a block explorer", net_src: "Read from", xchk_ok: (h, t) => `Independent explorer: block #${h}, block time ${t}.`, xchk_no: "The independent explorer did not answer.", xchk_none: "Only this source shows an old block, and no independent explorer confirms it, so the network is marked “could not check”.",
     own_src: { project: "Read from the project's own node or explorer, not an independent one.", community: "Read from a community-run explorer." },
-    e_src: "Sources", e_consensus: "Consensus", e_release: "Latest release", e_code: "Code activity", e_reviewed: "Data checked", checked_each: (r, n, m, x, e) => `Each part of this page has its own check date.\nSources and claims, by a person: ${r}\nNetwork and code data: ${n}\nMarket-cap rank: ${m}${x ? `\nPosts on X, originals opened: ${x}` : ""}${e ? `\nSupply and fees: ${e}` : ""}`,
+    e_src: "Sources", e_consensus: "Consensus", e_release: "Latest release", e_code: "Code activity", e_reviewed: "Checked", checked_each: (r, n, m, x, e) => `Each part of this page has its own check date.\nSources and claims, by a person: ${r}\nNetwork and code data: ${n}\nMarket-cap rank: ${m}${x ? `\nPosts on X, originals opened: ${x}` : ""}${e ? `\nSupply and fees: ${e}` : ""}`,
     archived: (k) => `${k} (archived copy)`, pre: " (pre-release)", tag_only: " (tag only)", also: "Also", also_n: (r, n) => ` (${r}: ${n.toLocaleString("en-US")})`,
     lead: "lead",
     stage_names: ["No public work", "Research", "Proposal", "Testnet", "Mainnet opt-in", "Mainnet default"],
@@ -201,7 +201,7 @@ const UI = {
     d_fix_btn: "Report an error", d_scale: "Where it stands on the 0 to 5 scale",
     q: (nm) => `Is ${nm} quantum-resistant?`,
     /* stages 3 to 5: the sentence is the stage name, so it carries only the number; below 3 the stage name adds what is there */
-    answer: (date, nm, n, label) => n >= 3 ? `${n >= 5 ? "Post-quantum signatures by default on mainnet" : n === 4 ? "Post-quantum signatures on mainnet, as an option" : "Post-quantum signatures on a public testnet only"} (stage ${n} on the 0–5 scale).` : `No post-quantum signature on mainnet. Stage ${n} on the 0–5 scale: ${label}.`,
+    answer: (date, nm, n, label) => n >= 3 ? `${n >= 5 ? "Post-quantum signatures by default on mainnet" : n === 4 ? "Post-quantum signatures on mainnet, as an option" : "Post-quantum signatures on a public testnet only"} (stage ${n} on the 0–5 scale).` : `No post-quantum signature on mainnet.`,
     answer_src: (stage) => (stage === 0 ? "Where we looked" : "Source"),
     stale: (date, d) => `Data checked ${date} (${d} days ago).`,
     types: { research: "Research", proposal: "Proposal", code: "Code", testnet: "Testnet", mainnet: "Mainnet", wallet: "Wallet", thirdparty: "Third party", tracker: "Tracker", network: "Network" },
@@ -209,8 +209,8 @@ const UI = {
     source: "Source", undated: "Undated", status: "Status",
     c_eyebrow: "Updates", c_title: (n, s) => `${n} change${n === 1 ? "" : "s"} logged, ${s === 0 ? "no stage changes" : s + " stage change" + (s === 1 ? "" : "s")}.`,
     c_sub: "Changes since last week, reviewed by a person.",
-    cr_sub: (d, v) => `Facts corrected in data version ${v}${d ? ` (${d})` : ""}, one row per change, by chain.`, rel_h: () => "For holders: stage changes and new chains", lp_h: "Latest milestones", lp_sub: (n, d) => `Timeline events from every chain page, ${n} days to ${d}, newest first.`, lp_none: "No timeline event in these days.", lp_n: (n) => `${n} chains`, lp_cols: ["Date", "Chain", "Type", "What happened", "Source"], rel_none: (p) => `No chain changed stage and no chain was added since version ${p}.`, rel_add: "New chain", s90_h: "Stage changes in the last 90 days", s90_none: "No chain changed stage in the last 90 days.", cr_all: (n) => `Site corrections (${n})`, cr_n: (n) => `${n} correction${n === 1 ? "" : "s"}`,
-    cr_line: (d, w) => d ? `Corrected ${d}: ${w}` : `Corrected: ${w}`, e_rev_corr: "Checked and corrected on", e_next: "Next re-check", arc: "Archived", arc_t: (d) => `Copy on the Internet Archive\u2019s Wayback Machine, saved ${d}`, at_wk_h: "Wikipedia page views per month", at_wk_p: (n, m) => `English article “Post-quantum cryptography”: ${n} views in ${m}, people only.`, at_wk_zh: (n) => `The Chinese article, same month: ${n}.`, at_wk_src: "the article on Wikipedia", at_wk_alt: (a, n) => `Monthly views of the English Wikipedia article Post-quantum cryptography since ${a}; latest month ${n}`, xt_count: (n, a, b) => `About ${n} community posts on X from ${a} to ${b}, counted only, not read.`, e_next_now: "Re-check under way", e_next_now_l: "", e_next_def: "Every row is re-checked against its sources once a month; the re-check starts on the first Monday of the month.", cr_f: { timeline: "Timeline", latest: "Latest milestone", since: "Post-quantum since", note: "Note", stage: "Stage", source: "Source", data: "Data" },
+    cr_sub: (d, v) => `Facts corrected in data version ${v}${d ? ` (${d})` : ""}, one row per change, by chain.`, rel_h: () => "For holders: stage changes and new chains", lp_h: "Updates", lp_sub: (n, d) => `Timeline events from every chain page, ${n} days to ${d}, newest first.`, lp_none: "No timeline event in these days.", lp_n: (n) => `${n} chains`, lp_cols: ["Date", "Chain", "Type", "What happened", "Source"], rel_none: (p) => `No chain changed stage and no chain was added since version ${p}.`, rel_add: "New chain", s90_h: "Stage changes in the last 90 days", s90_none: "No chain changed stage in the last 90 days.", cr_all: (n) => `Site corrections (${n})`, cr_n: (n) => `${n} correction${n === 1 ? "" : "s"}`,
+    cr_line: (d, w) => d ? `Corrected ${d}: ${w}` : `Corrected: ${w}`, e_rev_corr: "Checked", e_next: "Next re-check", arc: "Archived", arc_t: (d) => `Copy on the Internet Archive\u2019s Wayback Machine, saved ${d}`, at_wk_h: "Wikipedia page views per month", at_wk_p: (n, m) => `English article “Post-quantum cryptography”: ${n} views in ${m}, people only.`, at_wk_zh: (n) => `The Chinese article, same month: ${n}.`, at_wk_src: "the article on Wikipedia", at_wk_alt: (a, n) => `Monthly views of the English Wikipedia article Post-quantum cryptography since ${a}; latest month ${n}`, xt_count: (n, a, b) => `About ${n} community posts on X from ${a} to ${b}, counted only, not read.`, e_next_now: "Re-check under way", e_next_now_l: "", e_next_def: "Every row is re-checked against its sources once a month; the re-check starts on the first Monday of the month.", cr_f: { timeline: "Timeline", latest: "Latest milestone", since: "Post-quantum since", note: "Note", stage: "Stage", source: "Source", data: "Data" },
     c_empty_h: "Changes, week by week", c_empty_p: "No issues yet.", c_rss: "Follow by RSS",
     c_s1: "stage changes", c_s2: "changes logged", c_s3: "chains checked", c_stage: "Stage", c_older: "Earlier issues", c_all: "Patrol and correction issues",
     tracker: "Tracker",
@@ -218,7 +218,7 @@ const UI = {
     f_by: "By ", f_onx: "@balance0014 on X", foot_btn_fix: "Report an error", foot_btn_submit: "Submit a project", foot_btn_repo: "Open the repository",
     foot_cite: (v, d) => `Version ${v}, ${d}. Data CC BY 4.0, scripts MIT.`, foot_cite_link: "How to cite", foot_log: "Code changelog",
     how_h: "How stages are assigned", toc: "On this page", gl_h: "Glossary", gl_p: "", gl_cols: ["Term", "In one line"], gl_moved: "Every term the site uses, in one line each, is on the questions page", ec_more: "how we rate the hard ones", tp_updated: (d) => `Last updated ${d}`,
-    nav_att: "Quantum attention", nav_att_s: "Attention", at_week: (a) => `the week of ${a}`, at_span: (a, b) => `${a} to ${b}`,
+    nav_att: "Quantum attention", flame_t: (x) => `Posts on X about quantum: the last 7 days are ${x.toFixed(1)} times the 52-week average`, nav_att_s: "Attention", at_week: (a) => `the week of ${a}`, at_span: (a, b) => `${a} to ${b}`,
     at_h: (n, up, p, d) => `${n} posts on X mentioning quantum and crypto keywords in the 7 days to ${d}, ${up ? "up" : "down"} ${p}% on the 7 days before.`, at_sc_h: "How many are on topic",
     at_risk: "This measures attention, not risk.", at_cmp: (a, b) => `${a} to ${b}`,
     at_sub: "",
@@ -258,11 +258,11 @@ const UI = {
     nav_overview: "Overview", nav_timeline: "Timeline", nav_data: "Data", nav_contact: "Contact",
     nav_about: "About", nav_disc: "Disclaimer", brand_name: "Post-Quantum Blockchains",
     nav_designers: "Signature standards and designers", nav_official: "Government deadlines", f_h2: "Reference and data",
-    ng: { tracker: "Tracker", updates: "Updates", research: "Research", about: "About" }, ng_chains: "All chains", ng_timeline: "Milestone timeline", ng_data: "Data",
+    ng: { tracker: "Tracker", updates: "Latest", research: "Research", about: "Project" }, ng_chains: "All chains", ng_timeline: "Mainnet timeline", ng_data: "Data",
     cons_label: "Consensus", issue_label: "Issuance", cap_label: "Max supply",
     burn_label: "Burning", burn_kv: {}, cap_none: "No maximum", cap_approx: "About ", cap_unver: "Not verified", cap_about: () => "", econ_note: "Sources disagree",
     econ_src: (h, d) => `Source: ${h}${d ? ` · supply data checked ${d}` : ""}`,
-    dz_title: "Post-quantum signatures: the standards, the chains using them and their designers",
+    dz_title: "Signature standards and designers",
     dz_lede: "NIST's signature standards, the chains using them, and a name lookup of their designers.",
     dz_all: (n) => `Show all ${n}`, dz_q_l: "Look up a cryptographer", dz_q_ph: "A name; accents optional", dz_q_go: "Look up",
     dz_found: (n) => n === 1 ? "Found in NIST's signature submissions:" : `${n} people in NIST's signature submissions match:`,
@@ -297,7 +297,7 @@ const UI = {
     of_lad_h: "Deadlines by country", of_chk: (d) => `Every quote checked against its original document on ${d}.`,
     of_kind: { start: "Start migrating", deprecated: "Deprecated", complete: "Transition complete by", disallow: "Disallowed" }, of_this_year: "this year",
     of_mean_h: "What it means for your coins",
-    of_mean: ["The signatures being phased out are the classical public-key kinds: ECDSA, EdDSA and RSA.", "Most blockchains sign transactions with exactly these kinds.", "These deadlines govern government systems and do not bind blockchains directly."],
+    of_mean: ["These deadlines bind government systems, not blockchains."],
     of_mean_link: "See every chain, sorted by stage", of_all_h: "All sources", of_all_n: (n) => `${n} government documents, the full timeline and what comes next`,
     of_tbl: "Where each chain stands now: the tracker table",
     of_std: "The current standards and the people who designed them are on the designers page", of_dl2: "Download the deadlines (JSON)",
@@ -309,7 +309,7 @@ const UI = {
     upd: (d) => `Updated ${d}`, err_t: "Part of this page did not work as it should.", err_l: "Report a problem", err_x: "Dismiss",
     asof: (a) => `Data as of ${a}`, asof_net: (n) => `network data as of ${n}`, asof_src: "each chain page shows when its sources were checked", asof_more: "About the dates",
     f_h: ["About", "Data", "Corrections", "Cite and license"], f_contact: "Contact", f_api: "Data", f_csv: "All chains (CSV)", f_hist: "Stage history (CSV)",
-    f_mv: (v) => `Method v${v}`, f_fixlog: "Correction log", f_repo: "Source on GitHub", f_lic: "License", f_terms: "CC BY 4.0: free to republish with credit", f_lic_l: "Data license", f_main: "Main links", f_more: "More", f_nofc: "Not a forecast; stages are never paid for", f_use: "How to use our data", f_integrate: "Integration help",
+    f_mv: (v) => `Method v${v}`, f_fixlog: "Correction log", f_repo: "Source on GitHub", f_lic: "License", f_terms: "CC BY 4.0, credit required", f_lic_l: "Data license", f_main: "Main links", f_more: "More", f_nofc: "Not a forecast; stages are never paid for", f_use: "How to use our data", f_integrate: "Integration help",
     fig_asof: (d) => `data as of ${d}`,
     hot_l: "Largest coins", hot_more: "All chains",
     hold_today: "Can holders use post-quantum signatures today?", hold_signal: "What to watch next", blk_l: "Latest block", hold_action: "",
@@ -344,7 +344,7 @@ const UI = {
     sf_none: "No post-quantum scheme yet", sf_main_none: "None on mainnet", sf_rule: "stage rule", sf_basis: (s) => s === 3 ? "post-quantum keys run only on a testnet (stage 3)" : s === 4 ? "post-quantum keys are opt-in (stage 4)" : s === 5 ? "post-quantum by default (stage 5)" : `no post-quantum signature on mainnet (stage ${s})`, sf_dl: "US government systems (NIST IR 8547): quantum-vulnerable signatures (ECDSA, EdDSA, RSA) deprecated after 2030, disallowed after 2035",
     sf_exp: ["Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys; post-quantum keys run only on a testnet", "Accounts that have not switched to post-quantum keys", ""],
     mk_open: "Make an image", mk_open_view: "Make an image of this list", mk_open_chain: "Make an image of this chain", mk_mine: "Make one for your coin",
-    mk_eyebrow: "Share", mk_title: "Make an image", mk_lede: "Pick a style, the chains and a size. Add your name if you like; the address goes on by itself and opens the same view.",
+    mk_eyebrow: "Share", mk_title: "Make an image", mk_lede: "The page address is printed on the image.",
     mk_kind: "Style", mk_kinds: { chain: "One chain", number: "Big number", flash: "News", compare: "Compare 2–4", gov: "Government timeline", designer: "Designer", overview: "Overview", attention: "Attention chart" }, mk_range: "Range", mk_ranges: { "2y": "2 years", "5y": "5 years", all: "Since 2018" }, mk_gran: "Interval", mk_grans: { w: "By week", m: "By month" },
     mk_dz: "Designer", mk_dz_pick: "Type a name, then pick it", mk_dz_on: (n, a) => `Chosen: ${n}${a ? ` · ${a}` : ""}`, mk_dz_none: "No designer by that name: pick one from the list",
     mk_group: "Group by", mk_groups: { stage: "Stage", fam: "Signature family", use: "Usable today", cat: "Native or upgrading" },
@@ -380,12 +380,12 @@ const UI = {
     cmp_sum_h: (n) => `The ${n} largest chains side by side`,
     vw_d: (N) => `This view of the ${N} chains we track, with each stage's source on the chain's page.`, vw_none: "No chain matches this view today.", vw_all: "Open in the full table with more filters",
     cmp_eyebrow: "Compare", cmp_title: "Compare chains", cmp_t: (names) => `${names}: where each stands on post-quantum signatures`,
-    cmp_lede: "Up to four chains side by side: stage, whether holders can use post-quantum signatures today, the scheme, what is still exposed and what to watch next.",
+    cmp_lede: "Up to four chains side by side.",
     cmp_ex: "Example: Bitcoin, Ethereum and Solana. Remove a chain or add your own.", cmp_add: "Add a chain (up to 4)", cmp_full: "Four chains is the most this page compares. Remove one to add another.", cmp_rm: (n) => `Remove ${n}`, cmp_need: "Pick 2 to 4 chains to compare.", cmp_try: "For example:", cmp_change: "Change the chains", cmp_row: "Row", cmp_basis: "stage basis",
-    cmp_note: "Each cell is the chain page's own line; the page links every one to its source.",
+    cmp_note: "Each cell is the chain page's line, with its source.",
     c_stage: "Stage", c_use: "Use today", c_scheme: "Scheme · standard", c_exp: "Still exposed", c_next: "Next to watch", c_dl: "Government timeline",
     fx_eyebrow: "Corrections and listings", fx_title: "Missing or misplaced?", fx_page: "Page", fx_now: "Listed now", fx_on: "About",
-    fx_lede: "Tell us with a source. We check every request against the published stage rules, reply within 2 days and usually decide within 3. No stage is ever paid for.",
+    fx_lede: "Tell us with a source. We reply within 2 days and usually decide within 3.",
     fx_add: "A chain is missing", fx_add_d: "Name it and link its code, its network and the post-quantum work it has shipped.", fx_add_b: "Request a listing",
     fx_fix: "A stage or a fact is wrong", fx_fix_d: "Say what should change and link the primary source: code at a fixed version, a release, on-chain data or the proposal itself.", fx_fix_b: "Report a correction",
     fx_rules: "What counts as evidence", fx_rules_l: ["Running code, on-chain parameters and proposals in a project's own proposal process set a stage.", "A project's own statement alone reaches stage 1 at most.", "Media articles and posts are leads, not evidence.", "When we change a stage, the change and its source go on the chain's page and into the change log."],
@@ -443,10 +443,10 @@ const UI = {
     q_show: (n) => `Show ${plural(n, "chain", "chains")} in the table`, q_more: (n) => `+${n} more`, q_none: "None at the moment.",
     dagger_key: "† Project statement. Not used to raise a stage.",
     rng: { all: "All · by year", y2: "2 years · by month", m3: "3 months · by week" }, rng_label: "Range",
-    mo_title2: "Post-quantum milestones over time", mo_note2: (n) => `Dated proposals, testnet steps and mainnet steps across all ${n} chains. Empty periods keep their place.`,
+    mo_title2: "Post-quantum milestones over time", mo_note2: () => `Dated milestones by month.`,
     mo_sparse: () => "",
     wk: (d) => `week of ${d}`,
-    run_title: "How long post-quantum signatures have run on mainnet", run_note: (d) => `One bar per chain, from the day post-quantum signatures reached its current mainnet to ${d}.`,
+    run_title: "How long post-quantum signatures have run on mainnet", run_note: (d) => `Years on mainnet, to ${d}.`,
     run_len: (days) => days >= 365 ? `${(days / 365.25).toFixed(1)} years` : days >= 60 ? `${Math.round(days / 30.44)} months` : plural(days, "day", "days"),
     am_title: "Algorithm map", am_note2: (n, two) => two ? `${n} chains at stage 2 or higher. Some use two families, so the rows add up to more than ${n}.` : `${n} chains at stage 2 or higher, counted by signature family and stage.`, am_fam: "Family", am_all: "Chains", am_cell: (n, f, st) => `${n} ${n === 1 ? "chain" : "chains"}: ${f}, ${st}`, am_key: "Tap a number to list its chains.", am_note: (n) => `The ${n} chains at stage 2 or higher, by signature family; color shows NIST status.`,
     d_algo_h: "Algorithm", d_cov_h: "Availability", d_prog_h: "Progress", d_ev_h: "Evidence", lk_h: (n) => `Searched, nothing found (${n})`, lk_cols: ["Where we looked", "Checked"], d_bg_h: "Chain facts",
@@ -463,7 +463,7 @@ const UI = {
     since_dagger: "Date from the project's own statement",
   },
   zh: {
-    nav_chains: "链列表", nav_changes: "最新进展", nav_x: "X 上的讨论", nav_method: "方法说明", gh: "数据在 GitHub",
+    nav_chains: "链列表", nav_changes: "动态", nav_x: "X 上的讨论", nav_method: "方法说明", gh: "数据在 GitHub",
     eyebrow: (d) => `抗量子签名 · 最近核对 ${d}`,
     verdict: (k, n, m, K = String) => `${n} 条需要升级的<u>主流链</u>中，${K(k)} 条主网提供<em>抗量子签名</em>；另有 ${m} 条原生抗量子链，创世起默认使用。`,
     major_def: (n) => `主流链：CoinGecko 市值前 ${n} 名中有自己网络的链。`,
@@ -474,7 +474,7 @@ const UI = {
       native: () => "创世起默认抗量子签名。",
       pre_mainnet: () => "还没有主网，按抗量子设计。" },
     scope_l: (t) => `范围：${t}`, sc_top: (n) => `CoinGecko 前 ${n} 里需要升级的链`, sc_all: (n) => `收录的 ${n} 条`, sc_live: (n) => `阶段 4、5 的 ${n} 条`,
-    en_up_h: "需要升级的链", en_up_p: () => "条主流链主网提供抗量子签名", en_up_all: (K, N) => `收录的全部需要升级的链（不限主流）：${N} 条里 ${K} 条在阶段 4 或 5（主网可选或默认）。`, en_nat_l: "从创世起默认使用", en_up_cav: (n, none) => `Starknet 靠可选的 Falcon-512 合约账户计入。${none ? `这 ${n} 条链的抗量子账户代码都没有找到独立审计。` : ""}`, nat_ord: "按最近动态排序", nat_live: "正在出块", act_k: { tl: "新进展", x: "X 发帖", rel: "代码发布", commit: "代码提交" }, ago: (n) => n === 0 ? "今天" : n === 1 ? "昨天" : n < 60 ? `${n} 天前` : `${Math.round(n / 30)} 个月前`, en_up_go: "看全部",
+    en_up_h: "需要升级的链", en_up_p: () => "主网已提供", en_up_all: (K, N) => `收录的全部需要升级的链（不限主流）：${N} 条里 ${K} 条在阶段 4 或 5（主网可选或默认）。`, en_nat_l: "", en_up_cav: (n, none) => `Starknet 靠可选的 Falcon-512 合约账户计入。${none ? `这 ${n} 条链的抗量子账户代码都没有找到独立审计。` : ""}`, nat_ord: "", nat_live: "正在出块", act_k: { tl: "新进展", x: "X 发帖", rel: "代码发布", commit: "代码提交" }, ago: (n) => n === 0 ? "今天" : n === 1 ? "昨天" : n < 60 ? `${n} 天前` : `${Math.round(n / 30)} 个月前`, en_up_go: "看全部",
     gov_l: "NIST：ECDSA 类签名 2030 年后弃用，2035 年后在其标准和指南中禁用。", gov_go: "政府期限", totop: "回到顶部", verdict_go: (k) => `在表格里看这 ${k} 条`, v_six_l: (k) => `是哪 ${k} 条？展开`, q_empty_c: "先输入币名或代码，如 BTC。", q_empty_d: "先输入一个名字，如 Bernstein。",
     v_scope: (n, all, top, nat, small, pre) => [`主流链：CoinGecko 市值前 ${n} 名。`, `表格共 ${all} 条：主流 ${top}、原生 ${nat}、小市值 ${small}、未上线 ${pre}。`],
     nf_token: (n, s, r) => `${n}（${s}）是代币，不是链（${r}）。它能不能应对量子攻击，取决于它放在哪条链上。`,
@@ -539,7 +539,7 @@ const UI = {
     today_lead: (s, tool, wal) => s === 5 ? "能。默认即启用。" : s === 4 ? (tool ? "能，需要自己选用。" : wal ? "主网上可行。" : "主网上可行，还没核实到钱包支持。") : s === 3 ? "只在测试网上。" : "不能。",
     net_view: "去区块浏览器核对", net_src: "读取自", xchk_ok: (h, t) => `独立区块浏览器：第 ${h} 号区块，区块时间 ${t}。`, xchk_no: "独立区块浏览器没有响应。", xchk_none: "只有这一个来源显示区块过旧，没有独立的区块浏览器可以印证，所以网络状态记为「暂时无法检查」。",
     own_src: { project: "数据来自项目自己的节点或浏览器，不是独立来源。", community: "数据来自社区运营的区块浏览器。" },
-    e_src: "出处", e_consensus: "共识机制", e_release: "最新版本", e_code: "代码活跃度", e_reviewed: "数据核对", checked_each: (r, n, m, x, e) => `本页各部分各有核对日期。\n出处和说法（人工）：${r}\n网络和代码数据：${n}\n市值排名：${m}${x ? `\nX 帖子（打开原帖）：${x}` : ""}${e ? `\n供应和手续费：${e}` : ""}`,
+    e_src: "出处", e_consensus: "共识机制", e_release: "最新版本", e_code: "代码活跃度", e_reviewed: "核对于", checked_each: (r, n, m, x, e) => `本页各部分各有核对日期。\n出处和说法（人工）：${r}\n网络和代码数据：${n}\n市值排名：${m}${x ? `\nX 帖子（打开原帖）：${x}` : ""}${e ? `\n供应和手续费：${e}` : ""}`,
     archived: (k) => `${k}（存档）`, pre: "（预发布）", tag_only: "（仅有标签，未发正式版本）", also: "另看", also_n: (r, n) => `（${r}：${n.toLocaleString("en-US")} 次）`,
     lead: "线索",
     stage_names: ["暂无公开进展", "研究", "提案", "测试网", "主网可选", "主网默认"],
@@ -551,7 +551,7 @@ const UI = {
     d_fix: "本页有误或已过时？附出处提交纠错。",
     d_fix_btn: "提交纠错", d_scale: "在阶段 0 到 5 中的位置",
     q: (nm) => `${nm}${/[\x00-\x7f]$/.test(nm) ? " " : ""}能抗量子吗？`,
-    answer: (date, nm, n, label) => n >= 3 ? `${n >= 5 ? "主网默认使用抗量子签名" : n === 4 ? "主网可选启用抗量子签名" : "抗量子签名只在公共测试网上"}（阶段 ${n}，0–5 共六个阶段）。` : `主网上还没有抗量子签名。阶段 ${n}（0–5 共六个阶段）：${label}。`,
+    answer: (date, nm, n, label) => n >= 3 ? `${n >= 5 ? "主网默认使用抗量子签名" : n === 4 ? "主网可选启用抗量子签名" : "抗量子签名只在公共测试网上"}（阶段 ${n}，0–5 共六个阶段）。` : `主网上还没有抗量子签名。`,
     answer_src: (stage) => (stage === 0 ? "查过的地方" : "出处"),
     stale: (date, d) => `数据核对 ${date}（${d} 天前）。`,
     types: { research: "研究", proposal: "提案", code: "代码", testnet: "测试网", mainnet: "主网", wallet: "钱包", thirdparty: "第三方", tracker: "本站", network: "网络" },
@@ -559,8 +559,8 @@ const UI = {
     source: "出处", undated: "日期不详", status: "状态",
     c_eyebrow: "动态", c_title: (n, s) => `本期记录 ${n} 条变化，${s === 0 ? "没有链调整阶段" : `${s} 条链调整了阶段`}。`,
     c_sub: "上周以来的变化，经人工核对。",
-    cr_sub: (d, v) => `数据版本 ${v}${d ? `（${d}）` : ""}更正过的事实，一处一行，按链分组。`, rel_h: () => "对持币人：阶段变化和新增链", lp_h: "最新进展", lp_sub: (n, d) => `截至 ${d} 的 ${n} 天，各链时间线上的事件，新的在上。`, lp_none: "这段时间没有时间线事件。", lp_n: (n) => `${n} 条链`, lp_cols: ["日期", "链", "类型", "事件", "出处"], rel_none: (p) => `与 ${p} 版相比，没有链的阶段变化，也没有新增链。`, rel_add: "新增链", s90_h: "近 90 天阶段变化", s90_none: "近 90 天没有链的阶段变化。", cr_all: (n) => `本站更正（${n} 处）`, cr_n: (n) => `${n} 处更正`,
-    cr_line: (d, w) => d ? `${d} 更正：${w}` : `更正：${w}`, e_rev_corr: "数据核对并更正于", e_next: "下次复核", arc: "存档", arc_t: (d) => `互联网档案馆的存档，保存于 ${d}`, at_wk_h: "维基百科词条每月浏览量", at_wk_p: (n, m) => `英文词条 ${m} 浏览 ${n} 次，只算真人。`, at_wk_zh: (n) => `中文词条「后量子密码学」同月 ${n} 次。`, at_wk_src: "维基百科上的词条", at_wk_alt: (a, n) => `英文维基百科「Post-quantum cryptography」词条自 ${a} 起的每月浏览量，最近一个月 ${n} 次`, xt_count: (n, a, b) => `${a} 至 ${b}，X 上约 ${n} 条社区讨论（只计数，未逐条阅读）。`, e_next_now: "本月进行中", e_next_now_l: "下次复核", e_next_def: "每月按出处把每一行复核一次，复核从每月第一个周一开始。", cr_f: { timeline: "时间线", latest: "最新里程碑", since: "抗量子启用时间", note: "备注", stage: "阶段", source: "出处", data: "数据" },
+    cr_sub: (d, v) => `数据版本 ${v}${d ? `（${d}）` : ""}更正过的事实，一处一行，按链分组。`, rel_h: () => "对持币人：阶段变化和新增链", lp_h: "动态", lp_sub: (n, d) => `截至 ${d} 的 ${n} 天，各链时间线上的事件，新的在上。`, lp_none: "这段时间没有时间线事件。", lp_n: (n) => `${n} 条链`, lp_cols: ["日期", "链", "类型", "事件", "出处"], rel_none: (p) => `与 ${p} 版相比，没有链的阶段变化，也没有新增链。`, rel_add: "新增链", s90_h: "近 90 天阶段变化", s90_none: "近 90 天没有链的阶段变化。", cr_all: (n) => `本站更正（${n} 处）`, cr_n: (n) => `${n} 处更正`,
+    cr_line: (d, w) => d ? `${d} 更正：${w}` : `更正：${w}`, e_rev_corr: "核对于", e_next: "下次复核", arc: "存档", arc_t: (d) => `互联网档案馆的存档，保存于 ${d}`, at_wk_h: "维基百科词条每月浏览量", at_wk_p: (n, m) => `英文词条 ${m} 浏览 ${n} 次，只算真人。`, at_wk_zh: (n) => `中文词条「后量子密码学」同月 ${n} 次。`, at_wk_src: "维基百科上的词条", at_wk_alt: (a, n) => `英文维基百科「Post-quantum cryptography」词条自 ${a} 起的每月浏览量，最近一个月 ${n} 次`, xt_count: (n, a, b) => `${a} 至 ${b}，X 上约 ${n} 条社区讨论（只计数，未逐条阅读）。`, e_next_now: "本月进行中", e_next_now_l: "下次复核", e_next_def: "每月按出处把每一行复核一次，复核从每月第一个周一开始。", cr_f: { timeline: "时间线", latest: "最新里程碑", since: "抗量子启用时间", note: "备注", stage: "阶段", source: "出处", data: "数据" },
     c_empty_h: "变化记录", c_empty_p: "还没有发布过一期。", c_rss: "用 RSS 订阅",
     c_s1: "次阶段调整", c_s2: "条变化", c_s3: "条链已核对", c_stage: "阶段", c_older: "往期", c_all: "巡查和更正记录",
     tracker: "本站",
@@ -568,7 +568,7 @@ const UI = {
     f_by: "作者 ", f_onx: "X 上的 @balance0014", foot_btn_fix: "提交纠错", foot_btn_submit: "申请收录", foot_btn_repo: "打开代码库",
     foot_cite: (v, d) => `版本 ${v}，${d}。数据采用 CC BY 4.0 许可，脚本采用 MIT 许可。`, foot_cite_link: "如何引用", foot_log: "代码更新记录",
     how_h: "阶段判定方法", toc: "本页目录", gl_h: "术语表", gl_p: "", gl_cols: ["术语", "一句话解释"], gl_moved: "全站用到的术语，每个一句话解释，在常见问题页", ec_more: "难判的几条，我们怎么判", tp_updated: (d) => `更新于 ${d}`,
-    nav_att: "量子关注度", nav_att_s: "量子关注度", at_week: (a) => `${a} 起的一周`, at_span: (a, b) => `${a} 至 ${b}`,
+    nav_att: "量子关注度", flame_t: (x) => `X 上的量子帖子：近 7 天是过去 52 周平均的 ${x.toFixed(1)} 倍`, nav_att_s: "量子关注度", at_week: (a) => `${a} 起的一周`, at_span: (a, b) => `${a} 至 ${b}`,
     at_h: (n, up, p, d) => `截至 ${d} 的 7 天，X 上提到量子和加密关键词的帖子有 ${n} 条，比前 7 天${up ? "多" : "少"} ${p}%。`, at_sc_h: "有多少切题",
     at_risk: "它衡量的是关注度，不是风险。", at_cmp: (a, b) => `${a} 至 ${b}`,
     at_sub: "",
@@ -608,11 +608,11 @@ const UI = {
     nav_overview: "总览", nav_timeline: "时间线", nav_data: "数据", nav_contact: "联系",
     nav_about: "关于我们", nav_disc: "免责声明", brand_name: "抗量子区块链进度表",
     nav_designers: "签名算法和设计者", nav_official: "政府期限", f_h2: "资料和数据",
-    ng: { tracker: "进度表", updates: "动态", research: "研究资料", about: "关于" }, ng_chains: "全部链", ng_timeline: "里程碑时间线", ng_data: "数据",
+    ng: { tracker: "进度表", updates: "最新", research: "研究资料", about: "项目" }, ng_chains: "全部链", ng_timeline: "主网时间线", ng_data: "数据",
     cons_label: "共识机制", issue_label: "发行方式", cap_label: "最大供应量",
     burn_label: "销毁机制", burn_kv: { true: "有", false: "无" }, cap_none: "无上限", cap_approx: "约 ", cap_unver: "未核实", cap_about: (s, exact) => `（${exact ? "" : "约 "}${s}）`, econ_note: "出处不一致",
     econ_src: (h, d) => `出处：${h}${d ? ` · 供应数据核对 ${d}` : ""}`,
-    dz_title: "抗量子签名算法：标准、在用的链和设计者",
+    dz_title: "签名标准与设计者",
     dz_lede: "NIST 的签名标准、本站在用的链，以及按名字搜设计者。",
     dz_all: (n) => `显示全部 ${n} 位`, dz_q_l: "搜一位密码学家", dz_q_ph: "输入名字，可不带重音符号", dz_q_go: "查询",
     dz_found: (n) => n === 1 ? "在 NIST 的签名算法提交记录里找到：" : `在 NIST 的签名算法提交记录里有 ${n} 人匹配：`,
@@ -647,7 +647,7 @@ const UI = {
     of_lad_h: "各国的期限", of_chk: (d) => `每条引文均已对照原文核对，核对日期 ${d}。`,
     of_kind: { start: "开始迁移", deprecated: "弃用", complete: "迁移完成期限", disallow: "禁用" }, of_this_year: "今年",
     of_mean_h: "和你的币有什么关系",
-    of_mean: ["要淘汰的是传统的公钥签名：ECDSA、EdDSA、RSA 这几种。", "多数区块链的交易签名用的正是这几种。", "这些期限管的是政府系统，不直接约束区块链。"],
+    of_mean: ["这些期限约束政府系统，不直接约束区块链。"],
     of_mean_link: "按阶段看每条链走到哪一步", of_all_h: "全部原文", of_all_n: (n) => `${n} 份政府文件、完整时间线和接下来的节点`,
     of_tbl: "每条链现在到哪个阶段：看主表",
     of_std: "现行标准和它们的设计者，见设计者页", of_dl2: "下载各国期限（JSON）",
@@ -659,7 +659,7 @@ const UI = {
     upd: (d) => `更新于 ${d}`, err_t: "本页有部分功能没能正常运行。", err_l: "报告问题", err_x: "关闭",
     asof: (a) => `数据截至 ${a}`, asof_net: (n) => `网络数据截至 ${n}`, asof_src: "各链出处的核对日期见各自页面", asof_more: "日期说明",
     f_h: ["关于", "数据", "纠错", "引用和许可"], f_contact: "联系我们", f_api: "数据", f_csv: "全部链（CSV）", f_hist: "阶段历史（CSV）",
-    f_mv: (v) => `方法 v${v}`, f_fixlog: "纠错记录", f_repo: "GitHub 代码库", f_lic: "许可", f_terms: "CC BY 4.0：注明出处即可转载", f_lic_l: "数据许可", f_main: "主要链接", f_more: "更多", f_nofc: "不做预测，阶段不收钱", f_use: "怎么使用我们的数据", f_integrate: "接入求助",
+    f_mv: (v) => `方法 v${v}`, f_fixlog: "纠错记录", f_repo: "GitHub 代码库", f_lic: "许可", f_terms: "CC BY 4.0，转载请署名", f_lic_l: "数据许可", f_main: "主要链接", f_more: "更多", f_nofc: "不做预测，阶段不收钱", f_use: "怎么使用我们的数据", f_integrate: "接入求助",
     fig_asof: (d) => `数据截至 ${d}`,
     hot_l: "市值最大的币", hot_more: "全部链",
     hold_today: "今天能不能用上抗量子签名？", hold_signal: "接下来看什么", blk_l: "最新区块", hold_action: "",
@@ -694,7 +694,7 @@ const UI = {
     sf_none: "暂无抗量子签名方案", sf_main_none: "主网暂无", sf_rule: "阶段规则", sf_basis: (s) => s === 3 ? "抗量子密钥只在测试网上跑（阶段 3）" : s === 4 ? "抗量子密钥是可选的（阶段 4）" : s === 5 ? "默认抗量子（阶段 5）" : `主网没有抗量子签名（阶段 ${s}）`, sf_dl: "美国政府系统（NIST IR 8547）：易受量子攻击的签名（ECDSA、EdDSA、RSA）2030 年后弃用，2035 年后禁用",
     sf_exp: ["主网所有账户仍用传统签名", "主网所有账户仍用传统签名", "主网所有账户仍用传统签名", "主网所有账户仍用传统签名；抗量子密钥只在测试网上跑", "没有换成抗量子密钥的账户", ""],
     mk_open: "做一张图", mk_open_view: "把这份清单做成图", mk_open_chain: "给这条链做一张图", mk_mine: "给你的币也做一张",
-    mk_eyebrow: "分享", mk_title: "做一张图", mk_lede: "选样式、选链、选尺寸。可以署上你的名字；网址会自动印上，打开就是同一个视图。",
+    mk_eyebrow: "分享", mk_title: "做一张图", mk_lede: "图上会印上本页网址。",
     mk_kind: "样式", mk_kinds: { chain: "单条链", number: "大数字", flash: "快讯", compare: "对比 2–4 条", gov: "政府时间表", designer: "设计者", overview: "总览", attention: "关注度曲线" }, mk_range: "时间范围", mk_ranges: { "2y": "近 2 年", "5y": "近 5 年", all: "2018 年起" }, mk_gran: "统计单位", mk_grans: { w: "按周", m: "按月" },
     mk_dz: "设计者", mk_dz_pick: "输入名字，再从列表里选", mk_dz_on: (n, a) => `已选：${n}${a ? ` · ${a}` : ""}`, mk_dz_none: "没有这个名字的设计者，请从列表里选",
     mk_group: "分组", mk_groups: { stage: "阶段", fam: "签名家族", use: "今天能不能用", cat: "原生还是升级中" },
@@ -728,12 +728,12 @@ const UI = {
     cmp_sum_h: (n) => `市值最大的 ${n} 条链并排`,
     vw_d: (N) => `收录的 ${N} 条链里的这一部分；每个阶段的出处在各链页上。`, vw_none: "今天没有符合这个视图的链。", vw_all: "到完整表格里加更多筛选",
     cmp_eyebrow: "对比", cmp_title: "对比几条链", cmp_t: (names) => `${names}：抗量子签名各走到哪一步`,
-    cmp_lede: "最多四条链并排：阶段、持币人今天能不能用抗量子签名、签名方案、还暴露什么、下一步看什么。",
+    cmp_lede: "最多四条链并排。",
     cmp_ex: "示例：比特币、以太坊和 Solana。可以删掉其中一条，或换成你想比的链。", cmp_add: "加一条链（最多 4 条）", cmp_full: "最多同时对比 4 条链。先移除一条，再添加别的。", cmp_rm: (n) => `移除${n}`, cmp_need: "选 2 到 4 条链来对比。", cmp_try: "例如：", cmp_change: "换几条链", cmp_row: "项目", cmp_basis: "阶段依据",
-    cmp_note: "每一格都是链页上的原句；链页上每一句都链到出处。",
+    cmp_note: "每格是链页原句，附出处。",
     c_stage: "阶段", c_use: "今天能用", c_scheme: "方案 · 标准", c_exp: "还暴露什么", c_next: "下一步看什么", c_dl: "政府时间表",
     fx_eyebrow: "纠错和收录", fx_title: "漏了或放错了？", fx_page: "页面", fx_now: "现在的阶段", fx_on: "关于",
-    fx_lede: "带上出处告诉我们。每一条都按公开的阶段规则核对，2 天内回复，一般 3 天内出结果。评定阶段从不收钱。",
+    fx_lede: "带出处告诉我们。2 天内回复，一般 3 天内定。",
     fx_add: "漏了一条链", fx_add_d: "写上名字，附上它的代码、网络和已经上线的抗量子功能。", fx_add_b: "申请收录",
     fx_fix: "阶段或事实写错了", fx_fix_d: "写清哪里该改，附上一手出处：固定版本的代码、版本发布、链上数据或提案原文。", fx_fix_b: "提交纠错",
     fx_rules: "什么算证据", fx_rules_l: ["在跑的代码、链上参数、项目自己提案流程里的提案，才能评定阶段。", "只有项目方自己的说法，最多到阶段 1。", "媒体文章和帖子只当线索，不当证据。", "调整阶段时，改动和出处都写在链页上，并记进更新记录。"],
@@ -791,10 +791,10 @@ const UI = {
     q_show: (n) => `在表格中查看这 ${n} 条`, q_more: (n) => `另有 ${n} 条`, q_none: "目前没有。",
     dagger_key: "† 项目自述，不用于上调阶段。",
     rng: { all: "全部 · 按年", y2: "近 2 年 · 按月", m3: "近 3 个月 · 按周" }, rng_label: "范围",
-    mo_title2: "抗量子里程碑数量", mo_note2: (n) => `全部 ${n} 条链带日期的提案、测试网和主网进展。没有进展的时段也留着位置。`,
+    mo_title2: "抗量子里程碑数量", mo_note2: () => `按月的带日期进展。`,
     mo_sparse: () => "",
     wk: (d) => `${d} 当周`,
-    run_title: "抗量子签名在主网上运行了多久", run_note: (d) => `每条链一根条，从抗量子签名上现行主网那天起，到 ${d} 为止。`,
+    run_title: "抗量子签名在主网上运行了多久", run_note: (d) => `上线主网的年数，截至 ${d}。`,
     run_len: (days) => days >= 365 ? `${(days / 365.25).toFixed(1)} 年` : days >= 60 ? `${Math.round(days / 30.44)} 个月` : `${days} 天`,
     am_title: "算法版图", am_note2: (n, two) => two ? `阶段 2 及以上 ${n} 条链。有的链两族都用，所以各行相加多于 ${n}。` : `阶段 2 及以上的 ${n} 条链，按签名家族和阶段计数。`, am_fam: "家族", am_all: "链数", am_cell: (n, f, st) => `${n} 条链：${f}，${st}`, am_key: "点数字看是哪些链。", am_note: (n) => `阶段 2 及以上的 ${n} 条链，按签名家族分行，颜色为 NIST 状态。`,
     d_algo_h: "算法", d_cov_h: "可用范围", d_prog_h: "进展", d_ev_h: "证据", lk_h: (n) => `查过，未找到（${n} 处）`, lk_cols: ["查过的地方", "核对日期"], d_bg_h: "链的基本情况",
@@ -822,7 +822,7 @@ Object.assign(UI.en, {
   kpi_x_go: "See the posts on X", kpi_x_note: "",
   kpi_date_line: (d) => `Last checked ${d} · network and X data daily, sources monthly`,
   x_eyebrow: () => "Discussion on X", x_title: "What blockchains say about their quantum plans on X",
-  x_lede: "What project accounts and core figures say on X about their chain's quantum plans, each original post opened and checked. Claims only: they never set or change a stage.",
+  x_lede: "Posts by project accounts and core figures, each opened and checked. Claims only: they never set a stage.",
   x_s: ["chains", "accounts", "original posts", "in the last 30 days"], x_s_h: (n) => `In the last ${n} days`,
   x_fact: (c, u, r, br, top, tt, tu, nat) => `Of the ${c} chains with posts in these 90 days, ${u} (${nat} of them post-quantum native) offer post-quantum signatures on mainnet and ${r} do not yet (${br}). Of the ${top} chains in the CoinGecko top ${D.top_n} that need upgrading, ${tt} are discussed on X, and ${tu} of those offer post-quantum signatures on mainnet.`,
   x_stage_short: ["nothing public", "research", "proposal", "testnet"],
@@ -844,7 +844,7 @@ Object.assign(UI.zh, {
   kpi_x_go: "看 X 上的讨论", kpi_x_note: "",
   kpi_date_line: (d) => `最近核对 ${d} · 网络和 X 数据每天更新，出处每月重核`,
   x_eyebrow: () => "X 上的讨论", x_title: "各条链在 X 上怎么谈抗量子",
-  x_lede: "各链项目方账号和核心人物在 X 上怎么说自家的抗量子计划，每条都打开原帖核对。只算说法，不决定也不改变阶段。",
+  x_lede: "项目方账号和核心人物的帖子，逐条打开核对。只算说法，不决定阶段。",
   x_s: ["条链", "个账号", "条原帖", "近 30 天"], x_s_h: (n) => `近 ${n} 天`,
   x_fact: (c, u, r, br, top, tt, tu, nat) => `近 90 天有帖子的 ${c} 条链里，主网已有抗量子签名的 ${u} 条（其中原生抗量子链 ${nat} 条），还没有的 ${r} 条（${br}）；CoinGecko 前 ${D.top_n} 里需要升级的 ${top} 条里有 ${tt} 条在 X 上谈，其中主网已有的 ${tu} 条。`,
   x_stage_short: ["暂无公开进展", "研究", "提案", "测试网"],
@@ -988,7 +988,7 @@ const DEFS = {
     th_net: "Is the chain still producing blocks, and is its code still being worked on? Read by the daily patrol.",
     th_latest: "The most recent dated step on the chain's timeline.",
     th_cov: "Availability: whether new accounts get post-quantum signatures by default, by choice or only on a testnet, and whether coins that already exist can move to post-quantum keys.",
-    th_prog: "The newest post-quantum milestone on the chain's timeline (its event date and one line), and how many with a primary source fell in the last 90 days. † marks the project's own statement.",
+    th_prog: "The newest post-quantum milestone on the chain's timeline (its event date and one line), and how many with a primary source fell in the last 90 days. † marks the project's own statement. Grey rows are not counted as progress and do not move the stage.",
     th_since: "The day the chain's current mainnet first offered post-quantum signatures (its post-quantum launch): the genesis block for post-quantum native chains, the day holders could first use post-quantum signatures on mainnet for upgraded chains. Only chains at stage 4 or 5 have one; the chain's page links the source.",
     th_checked: "When the daily patrol last read this chain's network data.",
     ss: {
@@ -1090,7 +1090,7 @@ const DEFS = {
     th_net: "这条链是否还在出块、代码是否还有人在维护。由每日自动巡查读取。",
     th_latest: "这条链时间线上最近一个带日期的进展。",
     th_cov: "可用范围：新账户是默认、可选还是只在测试网用上抗量子签名，已有的币能不能转到抗量子密钥上。",
-    th_prog: "这条链时间线上最近一条抗量子进展（事件日期和一句话），以及近 90 天内带原始出处的条数。† 表示项目方自己的说法。",
+    th_prog: "这条链时间线上最近一条抗量子进展（事件日期和一句话），以及近 90 天内带原始出处的条数。† 表示项目方自己的说法。灰色的行不计入进展，也不影响阶段。",
     th_since: "抗量子签名在这条链现行主网上可用的日期（抗量子启用）：原生抗量子链取创世区块，升级的链取持币人在主网上首次能用抗量子签名的那天。只有阶段 4、5 的链有这个日期，出处见链的详情页。",
     th_checked: "每日自动巡查最近一次读取这条链网络数据的日期。",
     ss: {
@@ -1279,7 +1279,7 @@ function chrome(view) {
   /* the menu in four groups: dropdowns in the header bar, grouped lists behind the menu button on narrow screens */
   const ex = D.extra || {};
   const groups = [
-    ["tracker", [["#overview", "nav_overview"], ["#chains", "ng_chains"], ex.milestones && ["milestones/", "ng_timeline"]]],
+    ["tracker", [["#chains", "ng_chains"], ex.milestones && ["milestones/", "ng_timeline"]]],
     ["updates", [ex.official && ["official/", "nav_official"], ["x/", "nav_x"], D.has_changes && ["changes/", "nav_changes"]]],
     ["research", [ex.designers && ["designers/", "nav_designers"], ["method/", "nav_method"], ["data/", "ng_data"]]],
     ["about", [["about/", "nav_about"], ["disclaimer/", "nav_disc"]]],
@@ -1289,7 +1289,9 @@ function chrome(view) {
     ? `<a href="${href("")}${p}" data-sec="${p.slice(1)}">${esc(L(k))}</a>`
     : `<a href="${href(p)}"${here(p) ? ' aria-current="page"' : ""}>${esc(raw || L(k))}</a>`;
   /* quantum attention is a top-level entry: right after Tracker in the bar, first in the phone menu */
-  const att = ex.attention ? `<a class="ng-a" href="${href("attention/")}"${here("attention/") ? ' aria-current="page"' : ""}>${esc(L("nav_att_s"))}</a>` : ""; /* the bar says "Attention" (the full name clips the site name at 1000 to 1059 px); the page itself keeps the full name */
+  /* 0.7.14 (A1): a flame (own line icon) beside "Attention" only while the last 7 days are at least twice the 52-week average; its label says why */
+  const HOT_X = 2, flame = D.att_x >= HOT_X ? `<svg class="flame" width="14" height="14" viewBox="0 0 16 16" role="img" aria-label="${esc(L("flame_t")(D.att_x))}"><title>${esc(L("flame_t")(D.att_x))}</title><path d="M8 14.5c-2.6 0-4.3-1.8-4.3-4.1 0-1.7.9-2.8 1.8-3.9.6-.7 1-1.5 1-2.6 1.9.9 3.2 2.7 3.3 4.4.5-.4.8-1 .9-1.7 1 1 1.6 2.2 1.6 3.7 0 2.4-1.8 4.2-4.3 4.2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>` : "";
+  const att = ex.attention ? `<a class="ng-a" href="${href("attention/")}"${here("attention/") ? ' aria-current="page"' : ""}>${flame}${esc(L("nav_att_s"))}</a>` : ""; /* the bar says "Attention" (the full name clips the site name at 1000 to 1059 px); the page itself keeps the full name */
   const navG = groups.map(([g, items]) => `<div class="ng"><button type="button" class="ng-b" aria-expanded="false" aria-controls="ng-${g}"${items.some(([p]) => here(p)) ? " data-cur" : ""}>${esc(L("ng")[g])}${ICON_CHEV}</button><div class="ng-pop" id="ng-${g}" hidden>${items.map(navA).join("")}</div></div>`);
   put("nav", navG[0] + (att ? `<div class="ng">${att}</div>` : "") + navG.slice(1).join(""));
   put("mnav", (att ? `<div class="mg mg-top">${att.replace("ng-a", "mg-a")}</div>` : "") + groups.map(([g, items]) => `<div class="mg" role="group" aria-labelledby="mg-${g}"><span class="mg-h" id="mg-${g}">${esc(L("ng")[g])}</span>${items.map(navA).join("")}</div>`).join(""));
@@ -1315,7 +1317,7 @@ function chrome(view) {
     </div>
       </details></div>
     <p class="fine fcredit"><span>${lang === "zh" ? "出处：" : "Data: "}<a href="${href("")}">${esc(L("brand_name"))}</a> · <a href="${REPO}" target="_blank" rel="noopener">github.com/Balance0014/post-quantum-blockchains</a></span>
-      <span>${esc(L("f_by"))}<a href="${URL_X}" target="_blank" rel="noopener">${esc(L("f_onx"))}</a> · <a href="${href("data/")}#license">${esc(L("f_terms"))}</a> · <span class="f-nofc">${esc(L("f_nofc"))}</span></span></p>`); /* 12-03: a plain statement, not a link */
+      <span>${esc(L("f_by"))}<a href="${URL_X}" target="_blank" rel="noopener">${esc(L("f_onx"))}</a> · <a href="${href("data/")}#license">${esc(L("f_terms"))}</a></span></p>`); /* 12-03: a plain statement, not a link */
 }
 
 /* ---------- home ---------- */
@@ -1679,7 +1681,7 @@ function progCell(c) {
   if (!l) return `<div class="latest"><span class="x na">${esc(L("prog_none"))}</span></div>`;
   const x = T(l);
   /* the newest timeline row (our own checks excepted); one that is not counted as progress turns the whole cell grey and says so */
-  return `<div class="latest${l.np ? " np" : ""}"><span class="d">${esc(fmtDate(l.date))}${dagger(l.grade)}${l.np ? `<span class="nptag">${esc(L("np_tag"))}</span>` : ""}</span><span class="x" title="${esc(x)}">${esc(x)}</span></div>`;
+  return `<div class="latest${l.np ? " np" : ""}"><span class="d">${esc(fmtDate(l.date))}${dagger(l.grade)}</span><span class="x" title="${esc(x)}">${esc(x)}</span></div>`;
 }
 /* the list shows the first rows, then a "show all" button (no-JS pages list everything) */
 const FIRST = 20, FIRST_M = 8; /* phones show eight before "Show all", so the home page stays under eight screens */
@@ -2509,7 +2511,7 @@ function entryHTML(top) {
      12-03: the eight most recently active native chains, newest first, each with its latest activity and how long ago (counted
      at build from the timeline, official posts on X and code; the "ago" is recounted in the browser from today); a chain whose
      network is producing blocks carries the live dot */
-  const nat = `<p class="en-ord">${esc(L("nat_ord"))}</p><ul class="en-l nat-l chips">${(H.native_act || []).map((c) => {
+  const nat = `<ul class="en-l nat-l chips">${(H.native_act || []).map((c) => {
     const nm = c[lang] || c.en, line = actLine(c.date, c.kind);
     return `<li><a class="nat-a" href="${chainURL(c.id)}">${chainIcon(D.chains.find((x) => x.id === c.id) || { id: c.id, name: c.en }, 16)}<span class="nat-t"><span class="nat-n"><b>${esc(nm)}</b>${((x) => x && x.net ? ["ok", "quiet"].includes(x.net.status) : c.live)(D.chains.find((x) => x.id === c.id)) ? `<span class="sdot ok" role="img" aria-label="${esc(L("nat_live"))}" data-tip="${esc(L("nat_live"))}"></span>` : ""}</span><span class="nat-w" data-ago="${c.date}" data-k="${c.kind}">${esc(line)}</span></span></a></li>`; }).join("")}</ul>`;
   /* F2: the line "Bitcoin, Ethereum and Solana: none on mainnet yet" is gone: their pills above already say it (rule C) */
@@ -2634,16 +2636,14 @@ function renderHome() {
   const kLink = (k) => k ? `<button type="button" class="v-k" aria-expanded="false" aria-controls="v-six" aria-label="${esc(L("v_six_l")(k))}">${k}</button>` : String(k);
   const sixP = usable.length ? `<div class="v-six" id="v-six" hidden><p class="sr-cl">${usable.map((c) => `<a href="${chainURL(c.id)}">${esc(name(c))}</a>`).join(lang === "zh" ? "、" : ", ")}</p><a class="sr-go" href="#chains?cat=needs_upgrade&amp;scope=top&amp;view=use">${esc(L("st_go")(usable.length))} <span aria-hidden="true">→</span></a></div>` : "";
   const nu = D.chains.filter((c) => c.category === "needs_upgrade"), pre = D.chains.filter((c) => c.category === "pre_mainnet").length;
-  const scopeP = `<div class="v-scope">${L("v_scope")(D.top_n, D.chains.length, top.length, D.head.cats.native, nu.length - top.length, pre).map((x) => `<p>${esc(x)}</p>`).join("")}</div>`;
   const verdict = L("verdict")(usable.length, top.length, D.head.cats.native, kLink).replace(/<em>(.*?)<\/em>/, (m, t) => `<em>${term(t, DF.pqsig, t)}</em>`).replace(/<u>(.*?)<\/u>/, (m, t) => term(t, L("major_def")(D.top_n), t));
   put("app", () => `<div class="page">
     <section id="overview" class="layer" aria-label="${esc(L("nav_overview"))}">
       <!-- the head (12-03): one question, the coin search under it, then the answer for all chains as a lede, then Share -->
-      <div class="hero"><h1>${heroQ()}</h1>${check}<div class="hero-lede">${splitVerdict(verdict).map((x) => `<p>${x.replace(/(<button type="button" class="v-k"[^>]*>\d+<\/button>|\d+) 条/g, (m, n) => `<span class="nw">${n} 条</span>`)}</p>`).join("")}</div>${sixP}${scopeP}<!--pg-share--></div>
+      <div class="hero"><h1>${heroQ()}</h1>${check}<div class="hero-lede">${splitVerdict(verdict).map((x) => `<p>${x.replace(/(<button type="button" class="v-k"[^>]*>\d+<\/button>|\d+) 条/g, (m, n) => `<span class="nw">${n} 条</span>`)}</p>`).join("")}</div>${sixP}<!--pg-share--></div>
       ${lpStrip()}
       ${entryHTML(top)}
       ${D.extra && D.extra.official ? `<p class="gov">${esc(L("gov_l"))}${SEP(L("gov_l"))}<a href="${href("official/")}">${esc(L("gov_go"))} →</a></p>` : ""}
-      ${valuesHTML()}
       <div class="kpis">
         ${talkCard()}
       </div>
@@ -2686,6 +2686,15 @@ function renderHome() {
   } else { clampOn = true; clampCheck(); }
   const app = document.getElementById("app");
   const q = document.getElementById("q");
+  /* 0.7.14 (A1): the header's "Check a coin" shows only while neither search box (the hero's, the table's) is on screen */
+  const hdCheck = document.getElementById("hd-check");
+  if (hdCheck && "IntersectionObserver" in window) {
+    const on = {}, upd = () => hdCheck.classList.toggle("show", !on.hero && !on.table);
+    const io = new IntersectionObserver((es) => { es.forEach((e) => { on[e.target.dataset.box] = e.isIntersecting; }); upd(); });
+    const hb = document.getElementById("check"), tbx = q.closest(".search");
+    if (hb) { hb.dataset.box = "hero"; io.observe(hb); }
+    if (tbx) { tbx.dataset.box = "table"; io.observe(tbx); }
+  }
   q.value = state.q; /* a link such as #chains?q=near fills the search box as well as the table */
   /* the list may change height while it is off screen (it is drawn lazily), which can stop a smooth scroll short; check where it ended */
   let stopFix = () => {};
@@ -2963,7 +2972,7 @@ function tlItem(m) {
   const l2 = st ? [`${esc(L("status"))}${CO()}${esc(T(st))}`, m.url ? srcRow(m.url) + arcLink(m.arc) : ""].filter(Boolean).join(" · ") : "";
   const inl = !st && m.url ? `${SEP(T(m))}<span class="tl-src">${srcRow(m.url)}${arcLink(m.arc)}</span>` : "";
   return `<li class="tl s${ts}${grade === "official" ? " off" : ""}${m.np ? " np" : ""}"${np}><span class="when${m.date ? "" : " nd"}">${m.date ? esc(fmtDate(m.date)) : ""}</span><span class="pin" aria-hidden="true"></span>
-    <div class="body"><div class="l1">${term(`<span class="ttag s${ts}">${esc(L("types")[m.type])}</span>`, DF.types[m.type], L("types")[m.type], "plain")}${m.np ? `<span class="nptag">${esc(L("np_tag"))}</span>` : ""}<span class="txt">${esc(T(m))}${grade === "official" ? `<sup class="dg" title="${esc(L("grades").official)}">†</sup><span class="sr">${esc(L("grades").official)}</span>` : ""}${inl}</span></div>
+    <div class="body"><div class="l1">${term(`<span class="ttag s${ts}">${esc(L("types")[m.type])}</span>`, DF.types[m.type], L("types")[m.type], "plain")}<span class="txt">${esc(T(m))}${grade === "official" ? `<sup class="dg" title="${esc(L("grades").official)}">†</sup><span class="sr">${esc(L("grades").official)}</span>` : ""}${inl}</span></div>
     ${l2 ? `<div class="l2">${l2}</div>` : ""}</div></li>`;
 }
 function scale6(s) {
@@ -3071,11 +3080,7 @@ function renderChain() {
     ${c.supply ? kv(L("k_supply"), `${esc(T(c.supply))}<br><span class="note-small">${esc(L("source"))}${CO()}${srcLink(c.supply.source_url)}${dagger(c.supply.grade)}</span>`, DF.supply) : ""}
 </div>`;
   const meta = [`<span class="mono">${esc(c.ticker)}</span>`, c.rank ? `<span>${termRef(esc(L("rank")(c.rank)), "bg_rank", L("k_mcap"))}</span>` : "", `<span class="catm">${termRef(esc(L("cat")[c.category]), "cat." + c.category, L("cat_label"))}${c.category === "needs_upgrade" && c.stage === 5 ? ` · ${esc(L("cat_done"))}` : ""}</span>`,
-    `<span>${term(esc(L(D.corr && D.corr.date === c.reviewed ? "e_rev_corr" : "e_reviewed")), L("checked_each")(fmtDate(c.reviewed), fmtDate(c.checked), fmtDate(D.mcap_date), (c.x_talk || []).reduce((a, t) => (t.checked > a ? t.checked : a), "") && fmtDate((c.x_talk || []).reduce((a, t) => (t.checked > a ? t.checked : a), "")), c.econ && c.econ.checked && fmtDate(c.econ.checked)), L("e_reviewed"))} <span class="mono">${esc(fmtDate(c.reviewed))}</span></span>`,
-    /* 0.7.4 §6.6: the next re-check, as OWID shows the next expected update: the monthly re-check opens on the first Monday of each month */
-    c.reviewed && ((n) => n > D.asof ? `<span>${term(esc(L("e_next")), L("e_next_def"), L("e_next"))} <span class="mono">${esc(fmtDate(n))}</span></span>`
-      /* due now: "Re-check under way" (en, one phrase, 双语审稿 E3); zh keeps "下次复核 本月进行中" */
-      : `<span>${L("e_next_now_l") ? `${term(esc(L("e_next_now_l")), L("e_next_def"), L("e_next_now_l"))} ${esc(L("e_next_now"))}` : term(esc(L("e_next_now")), L("e_next_def"), L("e_next_now"))}</span>`)(nextRecheck(c.reviewed))].filter(Boolean).join('<span aria-hidden="true">·</span>');
+    `<span>${term(esc(L(D.corr && D.corr.date === c.reviewed ? "e_rev_corr" : "e_reviewed")), L("checked_each")(fmtDate(c.reviewed), fmtDate(c.checked), fmtDate(D.mcap_date), (c.x_talk || []).reduce((a, t) => (t.checked > a ? t.checked : a), "") && fmtDate((c.x_talk || []).reduce((a, t) => (t.checked > a ? t.checked : a), "")), c.econ && c.econ.checked && fmtDate(c.econ.checked)), L("e_reviewed"))} <span class="mono">${esc(fmtDate(c.reviewed))}</span></span>`].filter(Boolean).join('<span aria-hidden="true">·</span>');
   /* no post-quantum scheme yet: the hero already says so, and the algorithm and coverage cards are one (rule C4) */
   const noScheme = !c.schemes.some(([k]) => k !== "none"); /* 12-03: a chain still at research (stage 0 or 1) keeps availability inside the Algorithm section too, so "Availability" is said once */ const foldCov = noScheme || c.stage <= 1 || (c.stage === 2 && c.cov === "none") /* 0.7.9: stage 2 with no option on mainnet says it once too */;
   const toc = [["d-algo", "d_algo_h"], ...(foldCov ? [] : [["d-cov", "d_cov_h"]]), ["d-prog", "d_prog_h"], ...(hist.length > 1 ? [["d-hist", "hist_h"]] : []), ["d-ev", "d_ev_h"], ["d-bg", "d_bg_h"], ...(D.embed ? [["d-team", "team_h"]] : [])];
@@ -3085,12 +3090,12 @@ function renderChain() {
     <section class="card answer s${c.stage}" aria-label="${esc(L("q")(name(c)))}"><span class="eyebrow">${esc(L("q")(name(c)))}</span>
       <p class="claim">${esc(L("answer")(c.reviewed, name(c), c.stage, stageName(c.stage)))}</p>${limHTML(c)}
       <dl class="facts"><div><dt>${esc(L("d_algo_h"))}</dt><dd>${algoPre(c) || ssChips(c) || "—"}</dd></div><div><dt>${esc(L("d_cov_h"))}</dt><dd>${esc(L("cov")[c.cov])}</dd></div>${expoFact(c)}<div><dt>${esc(L("f_net"))}</dt><dd>${((w) => `<span class="nw">${dotHTML(c)} ${esc(w[0])}</span>${w.length > 1 ? " " + esc(w.slice(1).join(" ")) : ""}`)(stLab(c).split(" "))}</dd></div></dl>${cardSrc(c)}${c.chips.includes("broken") && c.flab && c.flab.broken ? `<p class="note-small facts-note">${esc(T(c.flab.broken))}</p>` : ""}
-      <div class="scalebox6"><div class="cap">${badgeTerm(c.stage)}<span>${esc(L("d_scale"))}</span>${youngNet(c)}</div>${scale6(c.stage)}</div>
+      <div class="scalebox6"><div class="cap">${badgeTerm(c.stage)}${youngNet(c)}</div>${scale6(c.stage)}</div>
       <details class="why"><summary>${esc(L("why")(c.stage))}${ICON_CHEV}</summary>
       ${(c.basis_parts || []).length ? basisParts(c) : `<p class="basis">${esc(T(c.basis))}${c.basis_more ? `${SEP(T(c.basis))}<a href="${href("method/")}#${c.basis_more.anchor}">${esc(T(c.basis_more.label))} →</a>` : ""}</p>`}
       ${c.basis_src && !(c.basis_parts || []).length ? `<span class="cite-src">${esc(L("answer_src")(c.stage))}${CO()}${srcLink(c.basis_src, c.basis_lbl && T(c.basis_lbl))}${dagger(c.basis_grade)}</span>` : ""}${sinceLine(c)}</details>
       ${holder}
-      <div class="appeal"><a class="btn" href="${fixURL(c)}" target="_blank" rel="noopener" title="${esc(L("appeal_def"))}">${esc(L("appeal"))} ↗</a> <a class="fx-chain" href="${href("fix/")}?c=${c.id}">${esc(L("fx_title"))}${lang === "zh" ? "" : " "}→</a></div>
+      <div class="appeal"><a class="btn" href="${fixURL(c)}" target="_blank" rel="noopener" title="${esc(L("appeal_def"))}">${esc(L("appeal"))} ↗</a></div>
       <p class="sc-mark mono" aria-hidden="true">${esc(WM_U)} · ${esc(WM_H)}</p></section>
     ${c.stale_days > 90 ? `<p class="stale" role="note">${esc(L("stale")(c.reviewed, c.stale_days))}</p>` : ""}
     ${D.flash ? flashCard([D.flash], false) : ""}
@@ -3281,7 +3286,7 @@ function renderX() {
     : xrow("xm", L("x_mlab"), L("x_mall"), moOpts);
   const filters = `<div class="filters">${xrow("xt", L("x_filter"), L("x_all"), types.map((k) => [k, L("xt_type")[k], X.filter((t) => t.type === k).length]))}${chRow}${moRow}</div>`;
   put("app", () => `<div class="page">
-    <section class="issue"><span class="eyebrow">${esc(L("x_eyebrow")(fmtDate(D.checked)))}</span><h1>${esc(L("x_title"))}</h1><p data-desc>${esc(L("x_lede"))}</p></section>
+    <section class="issue"><h1>${esc(L("x_title"))}</h1><p data-desc>${esc(L("x_lede"))}</p></section>
     ${kpis}${roles}
     <h2 class="xsh">${esc(listH)}</h2>
     <div class="xbar"><div class="toolbar"><button type="button" class="btn fopen" id="fopen" aria-haspopup="dialog" aria-controls="fsheet" aria-expanded="false">${ICON_FILTER}${esc(L("fs_open"))}<span class="fon" id="fon"></span></button></div>
@@ -3397,14 +3402,14 @@ function renderChanges() {
        of the last 90 days, newest first, one line each; the site's own corrections stay below, folded */
     const RC = D.recent, lpDays = 90;
     const lpC = L("lp_cols"), LP_N = 15; /* the newest 15 show; every row stays in the page (search engines, no script), the rest open with the button */
-    const lpHTML = RC ? `<section class="lp">${RC.length ? `<div class="lp-w"><table class="lp-tab"><colgroup><col class="c-d"><col class="c-c"><col class="c-k"><col><col class="c-s"></colgroup><thead><tr>${lpC.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${RC.map((e, i) => `<tr class="lp-i${e.np ? " np" : ""}${i >= LP_N ? " lp-x" : ""}" data-d="${e.date}"><td class="when mono">${esc(fmtDate(e.date))}</td><th scope="row" class="lp-c">${e.ids ? esc(L("lp_n")(e.ids.length)) : nmL(e.id)}</th><td class="lp-k"><span class="ttag s${TYPE_STAGE[e.type] ?? 0}">${esc(L("types")[e.type] || e.type)}</span></td><td class="lp-t" title="${esc(T(e))}">${e.np ? `<span class="nptag">${esc(L("np_tag"))}</span> ` : ""}${esc(T(e))}${e.ids ? `<span class="lp-names">${e.ids.map(nmL).join(" · ")}</span>` : ""}</td><td class="lp-s">${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener"${addrTip(e.url)}>${esc(srcShort(e.url))} ↗</a>` : ""}</td></tr>`).join("")}</tbody></table></div>${RC.length > LP_N ? `<button type="button" class="link-btn lp-more" data-lp aria-expanded="false">${esc(L("lp_all")(RC.length))}</button>` : ""}` : `<p>${esc(L("lp_none"))}</p>`}</section>` : "";
+    const lpHTML = RC ? `<section class="lp">${RC.length ? `<div class="lp-w"><table class="lp-tab"><colgroup><col class="c-d"><col class="c-c"><col class="c-k"><col><col class="c-s"></colgroup><thead><tr>${lpC.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${RC.map((e, i) => `<tr class="lp-i${e.np ? " np" : ""}${i >= LP_N ? " lp-x" : ""}" data-d="${e.date}"><td class="when mono">${esc(fmtDate(e.date))}</td><th scope="row" class="lp-c">${e.ids ? esc(L("lp_n")(e.ids.length)) : nmL(e.id)}</th><td class="lp-k"><span class="ttag s${TYPE_STAGE[e.type] ?? 0}">${esc(L("types")[e.type] || e.type)}</span></td><td class="lp-t" title="${esc(T(e))}">${esc(T(e))}${e.ids ? `<span class="lp-names">${e.ids.map(nmL).join(" · ")}</span>` : ""}</td><td class="lp-s">${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener"${addrTip(e.url)}>${esc(srcShort(e.url))} ↗</a>` : ""}</td></tr>`).join("")}</tbody></table></div>${RC.length > LP_N ? `<button type="button" class="link-btn lp-more" data-lp aria-expanded="false">${esc(L("lp_all")(RC.length))}</button>` : ""}` : `<p>${esc(L("lp_none"))}</p>`}</section>` : "";
     /* the top line is the last 90 days of the stage history (12-03), not a comparison with the previous release */
     const S9 = D.stage90, added = R ? R.added : [];
     const REL_N = 8; /* chains of one day shown side by side; a day with more has the rest behind "Show all" (all stay in the page) */
     const relTop = S9 && RC ? (S9.length || added.length ? `<section class="card rel hl" aria-labelledby="rel-h"><h2 id="rel-h">${esc(L("s90_h"))}</h2><ul>${[...new Set(S9.map((s) => s.date))].map((d) => `<li><span class="mono">${esc(lang === "zh" ? `${+d.slice(5, 7)}月${+d.slice(8, 10)}日` : fmtDate(d).replace(/ \d{4}$/, ""))}</span>${((rows) => `<ul class="rel-ch">${rows.map((s, i) => `<li${i >= REL_N ? ' class="rel-x"' : ""}>${nmL(s.id)} <span class="mono">${s.from} → ${s.to}</span></li>`).join("")}</ul>${rows.length > REL_N ? `<button type="button" class="link-btn rel-more" data-rel aria-expanded="false">${esc(L("show_all")(rows.length))}</button>` : ""}`)(S9.filter((s) => s.date === d))}</li>`).join("")}${added.map((id) => `<li>${nmL(id)} · ${esc(L("rel_add"))}</li>`).join("")}</ul></section>`
       : `<p class="note-small rel-none">${esc(L("s90_none"))}</p>`) : relHTML;
     put("app", () => `<div class="page">
-    <section class="issue"><span class="eyebrow">${esc(L("c_eyebrow"))}</span><h1>${esc(RC ? L("lp_h") : T(C.title))}</h1>${RC ? `<p data-desc>${esc(L("lp_sub")(lpDays, fmtDate((D.rel && D.rel.date) || D.checked)))}</p>` : ""}</section>
+    <section class="issue">${RC ? "" : `<span class="eyebrow">${esc(L("c_eyebrow"))}</span>`}<h1>${esc(RC ? L("lp_h") : T(C.title))}</h1>${RC ? `<p data-desc>${esc(L("lp_sub")(lpDays, fmtDate((D.rel && D.rel.date) || D.checked)))}</p>` : ""}</section>
     ${relTop}${lpHTML}
     ${IDX && D.flash && D.flash.length ? `<details class="fl-fold"><summary>${esc(L("fl_fold")(D.flash.length))}${ICON_CHEV}</summary>${flashCard(D.flash, true, true)}</details>` : ""}
     ${CR ? `<details class="cr-all"><summary>${esc(L("cr_all")(nOf(CR)))}${ICON_CHEV}</summary><p data-desc class="note-small">${esc(L("cr_sub")(fmtDate(CR.date), CR.version))}</p><div class="cr-list">${groups}</div></details>` : ""}
@@ -3794,7 +3799,7 @@ function renderMethod() {
   chrome("method");
   const ec = ((D.extra || {}).pages || []).find((x) => x.slug === "edge-cases");
   const qp = ((D.extra || {}).pages || []).some((x) => x.slug === "questions");
-  const gl = qp ? `<section class="layer how" id="terms"><div class="sec-h"><div class="h2row"><h2>${esc(L("gl_h"))}</h2></div></div><p class="go-line"><a href="${href("questions/")}#terms">${esc(L("gl_moved"))} →</a></p></section>` : glossHTML();
+  const gl = qp ? `<p class="go-line" id="terms"><a href="${href("questions/")}#terms">${esc(L("gl_h"))} →</a></p>` : glossHTML();
 
   put("app", () => `<div class="page">${howHTML()}${ec ? `<p class="note-small ec-link"><a href="${href("edge-cases/")}">${esc(ec.nav)}${CO()}${esc(L("ec_more"))} →</a></p>` : ""}${gl}
     <div class="fixrow">${submitBox()}<section class="card fix"><p>${esc(L("foot_fix"))}</p><a class="btn" href="${URL_FIX}" target="_blank" rel="noopener">${esc(L("foot_btn_fix"))} ↗</a></section></div></div>`);
@@ -4128,7 +4133,7 @@ function initErrors() {
 function renderMilestones() {
   chrome("milestones");
   put("app", () => `<div class="page ms">
-    <section class="issue"><span class="eyebrow">${esc(L("ng_timeline"))}</span><h1>${esc(L("tl_h"))}</h1><p class="lede" data-desc>${esc(L("ms_lede"))}</p></section>
+    <section class="issue"><h1>${esc(L("tl_h"))}</h1><p class="lede" data-desc hidden>${esc(L("ms_lede"))}</p></section>
     ${cumHTML()}${runHTML()}${monthsHTML()}
     <p class="go-line"><a href="${href("")}#chains">${esc(L("of_tbl"))} →</a></p></div>`);
   if (PRE) return;
@@ -4190,7 +4195,7 @@ function renderDesigners() {
   const groups = [...byStep].map(([k, a]) => ({ k, a, d: DZ_ROUND[k] })).sort((x, y) => (y.d ? y.d[0] : "0").localeCompare(x.d ? x.d[0] : "0"));
   const gDate = (g) => g.d ? `<span class="dz-d mono">${esc(L(g.d[2] ? "dz_closed" : "dz_ann")(fmtDate(g.d[0])))}</span>` : "";
   put("app", () => `<div class="page"><section class="how dz"><article class="prose wide">
-    <span class="eyebrow">${esc(L("nav_designers"))}</span><h1>${esc(L("dz_title"))}</h1><p class="lede" data-desc>${esc(L("dz_lede"))}</p>
+    <h1>${esc(L("dz_title"))}</h1><p class="lede" data-desc hidden>${esc(L("dz_lede"))}</p>
     <!-- 0.7.8 (专页 12-10): the name search is the page's first tool, in a phone's first screen; results show in place under it -->
     <form class="dzq" id="dzq" role="search"><label for="dzq-i">${esc(L("dz_q_l"))}</label><span class="search">${ICON_SEARCH}<input id="dzq-i" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(L("dz_q_ph"))}"></span><button type="submit" class="btn primary">${esc(L("dz_q_go"))}</button></form>
     <div class="dz-res" id="dz-res" role="status" aria-live="polite"></div>
@@ -4376,7 +4381,7 @@ function renderOfficial() {
   const mean = `<h2 id="coins">${esc(L("of_mean_h"))}</h2><ul class="of-mean">${L("of_mean").map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
     <p class="of-mean-a"><a href="${href("")}#chains?sort=stage_d">${esc(L("of_mean_link"))} →</a></p>`;
   put("app", () => `<div class="page"><section class="how of"><article class="prose wide">
-    <span class="eyebrow">${esc(L("nav_official"))}</span><h1 id="of-h1">${esc(L("nav_official"))}</h1>
+    <h1 id="of-h1">${esc(L("nav_official"))}</h1>
     ${hero}${ladder}${mean}
     <details class="of-all" id="all"><summary><span><b>${esc(L("of_all_h"))}</b><span class="note-small">${esc(L("of_all_n")(items.length))}</span></span>${ICON_CHEV}</summary><div class="of-all-b">
     <p>${esc(L("of_lede"))}</p>
@@ -5009,12 +5014,12 @@ function renderCompare() {
   const picker = D.pick ? `<p class="row-btns"><a class="btn" href="${href("compare/")}?c=${ids.join(",")}">${esc(L("cmp_change"))} →</a></p>`
     : `<div class="cmp-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("cmp_add"))}</span><input id="cmp-q" type="search" autocomplete="off" placeholder="${esc(L("cmp_add"))}" list="cmp-list"></label><datalist id="cmp-list">${D.chains.slice().sort((a, b) => name(a).localeCompare(name(b))).map((c) => `<option value="${esc(name(c))}">`).join("")}</datalist>
       <div class="cmp-on">${cs.map((c) => `<button type="button" class="chip-x" data-rm="${c.id}" aria-label="${esc(L("cmp_rm")(name(c)))}">${esc(name(c))} ×</button>`).join("")}</div>
-      <p class="note-small" id="cmp-full" role="status" hidden>${esc(L("cmp_full"))}</p>${ex && cs.length ? `<p class="note-small cmp-eg">${esc(L("cmp_ex"))}</p>` : ""}</div>`;
+      <p class="note-small" id="cmp-full" role="status" hidden>${esc(L("cmp_full"))}</p></div>`;
   const title = D.pick && cs.length === 2 ? L("cmp_pair")(name(cs[0]), name(cs[1])) : !ex && cs.length >= 2 ? L("cmp_t")(cs.map(name).join(lang === "zh" ? "、" : ", ")) : L("cmp_title");
   const url = D.pick ? `${D.site_url}compare/${ids.join("-vs-")}/` : `${D.site_url}compare/${ids.length && !ex ? "?c=" + ids.join(",") : ""}`;
   put("app", () => `<div class="page cmpp">
     <div class="crumb"><a href="${href("")}#chains">← ${esc(L("vw_back"))}</a></div>
-    <header class="dhead"><span class="eyebrow">${esc(L("cmp_eyebrow"))}</span><h1>${esc(title)}</h1><p class="vw-d" data-desc>${esc(D.pick && cs.length === 2 ? L("cmp_pair_d")(cs[0], cs[1]) : L("cmp_lede"))}</p>
+    <header class="dhead"><h1>${esc(title)}</h1><p class="vw-d" data-desc>${esc(D.pick && cs.length === 2 ? L("cmp_pair_d")(cs[0], cs[1]) : L("cmp_lede"))}</p>
       <div class="pg-share">${shareMenu({ id: "cmp", label: L("sh_page"), url, date: D.asof, make: cs.length >= 2 && !ex ? `k=compare&s=pick&c=${ids.join(",")}` : "", ...(D.pick || ex || cs.length < 2 ? { card: ogOf(D.pick ? url : D.site_url + "compare/") } : { job: { kind: "compare", size: "og", path: "compare/", f: { t: "cmp", cs: cs.map(mini) } }, fn: "post-quantum-compare" + (lang === "zh" ? "-zh" : "") }), say: D.pick || ex || cs.length < 2 ? undefined : PQSay.of({ t: "cmp", cs: cs.map(mini) }).post })}</div></header>
     ${picker}${table}
     <p class="note-small">${esc(L("cmp_note"))}${SEP(L("cmp_note"))}<a href="${href("fix/")}">${esc(L("fx_title"))}${SEP(L("fx_title"))}→</a></p>
@@ -5147,7 +5152,7 @@ function renderMake() {
   const seg = (key, vals, labs, cur) => `<div class="mk-seg" role="radiogroup" aria-label="${esc(L("mk_" + key))}">${vals.map((v) => `<button type="button" role="radio" aria-checked="${v === cur}" data-mk="${key}" data-v="${v}">${esc(labs[v])}</button>`).join("")}</div>`;
   const nums = NUMS(), fl = mkFlash();
   put("app", () => `<div class="page mkp">
-    <header class="dhead"><span class="eyebrow">${esc(L("mk_eyebrow"))}</span><h1>${esc(L("mk_title"))}</h1><p class="vw-d" data-desc>${esc(L("mk_lede"))}</p></header>
+    <header class="dhead"><h1>${esc(L("mk_title"))}</h1><p class="vw-d" data-desc>${esc(L("mk_lede"))}</p></header>
     <div class="mk-wrap">
       <form class="mk-f" id="mk-f">
         <fieldset><legend>${esc(L("mk_kind"))}</legend>${seg("kind", MK.kinds, L("mk_kinds"), st.k)}</fieldset>

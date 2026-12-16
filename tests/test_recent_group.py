@@ -1,4 +1,4 @@
-"""/changes/ "Latest milestones": rows that are not counted as progress and carry the same group text, date and source for two or more
+"""/changes/ "Updates": rows that are not counted as progress and carry the same group text, date and source for two or more
 chains are shown once, with the count and the chains made from the data (0.7.11, the 15 chains that signed one joint letter).
 A single chain, a counted row or a different source stays its own row."""
 import sys

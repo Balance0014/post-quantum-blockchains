@@ -1,4 +1,4 @@
-// /changes/ (Latest milestones): the milestones come first and show the newest 15 rows, the rest behind "Show all" with every row
+// /changes/ (Updates): the milestones come first and show the newest 15 rows, the rest behind "Show all" with every row
 // still in the page; the ready-made images are folded below them. On a phone the page is a few screens, not twenty-five.
 const { test, expect } = require('./helpers');
 

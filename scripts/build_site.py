@@ -384,15 +384,15 @@ TEXT = {
            'arch_title': 'Data version {v}: the charts as published',
            'vf_title': 'Check a chart or screenshot ID',
            'data_desc': 'Download the data, read it as a JSON API, embed a live badge or card for any chain, and see the license. CC BY 4.0: free to republish with credit.',
-           'changes_title': 'Latest milestones in post-quantum blockchains · Post-Quantum Blockchains',
+           'changes_title': 'Updates: latest post-quantum blockchain milestones · Post-Quantum Blockchains',
            'feed_title': 'Changes in post-quantum blockchains',
            'feed_item': lambda a, b, n, m: f"{a} to {b}: {n} change{'' if n == 1 else 's'}, {'no stage changes' if m == 0 else str(m) + ' stage change' + ('' if m == 1 else 's')}",
            'changes_desc': 'What the daily patrol found: new releases, proposal status changes, network status changes and stage changes, each with its source; and the facts we corrected, by chain.',
            'att_title': 'Quantum attention: posts on X mentioning quantum and crypto keywords, week by week · Post-Quantum Blockchains',
            'att_desc': 'Posts on X mentioning quantum and crypto keywords, daily counts since 2018 from X’s official counts, with the peaks and what happened at the same time. CC BY 4.0: free to republish with credit.',
            'x_title': 'What blockchains say about their quantum plans on X · Post-Quantum Blockchains',
-           'fail_t': 'Part of this page did not load.', 'fail_a': 'Reload', 'fail_old': 'Search and filters need a newer browser.', 'nf_title': 'Page not found · Post-Quantum Blockchains', 'nf_h': 'This page does not exist.', 'nf_p': 'The link may be old, or the chain may be listed under another name. Search the table or start from the overview.',
-           'nf_search': 'Search chains, schemes or tickers', 'nf_go': 'Search', 'nf_all': 'All chains', 'nf_method': 'Method',
+           'fail_t': 'Part of this page did not load.', 'fail_a': 'Reload', 'fail_old': 'Search and filters need a newer browser.', 'nf_title': 'Page not found · Post-Quantum Blockchains', 'nf_h': 'This page does not exist.', 'nf_p': 'The link may be old, or the chain is listed under another name.',
+           'nf_search': 'Search chains, schemes or tickers', 'nf_go': 'Search', 'nf_all': 'All chains',
            'nf_none': 'No chain found for “{q}”.', 'nf_dym': 'Did you mean: ', 'nf_native': 'See the post-quantum native chains', 'nf_hint': 'Try the English name or the ticker (such as BTC or ETH).',
            'nf_token': '{n} ({s}) is a token, not a chain ({r}). What it can do about quantum attacks depends on the chain it is held on.',
            'nf_tok': ['Tokens issued on another chain (ERC-20, SPL, BEP-20) follow that chain: see ', 'Ethereum', ', ', 'Solana', ' or ', 'BNB Chain', '.'],
@@ -414,15 +414,15 @@ TEXT = {
            'arch_title': '数据版本 {v}：发布时的原版图表',
            'vf_title': '核对图或截图的编号',
            'data_desc': '下载数据、按 JSON 接口读取、给任意一条链嵌入实时更新的徽章或卡片，以及授权说明。CC BY 4.0：注明出处即可转载。',
-           'changes_title': '最新进展 · 抗量子区块链进度表',
+           'changes_title': '动态：最新抗量子进展 · 抗量子区块链进度表',
            'feed_title': '变化记录',
            'feed_item': lambda a, b, n, m: f"{a} 至 {b}：本期 {n} 条变化，{'没有链调整阶段' if m == 0 else f'{m} 条链调整了阶段'}",
            'changes_desc': '每日巡查发现的变化：新发布版本、提案状态、网络状态和阶段调整，每条都附出处；以及我们更正过的事实，按链列出。',
            'att_title': '量子关注度：X 上提到量子和加密关键词的帖子，按周 · 抗量子区块链进度表',
            'att_desc': 'X 上提到量子和加密关键词的帖子，2018 年起逐日统计，来自 X 官方计数，标出高峰和同期发生的事。CC BY 4.0：注明出处即可转载。',
            'x_title': '各条链在 X 上怎么谈抗量子 · 抗量子区块链进度表',
-           'fail_t': '页面没有完全加载。', 'fail_a': '重新加载', 'fail_old': '搜索和筛选需要更新的浏览器。', 'nf_title': '页面不存在 · 抗量子区块链进度表', 'nf_h': '这个页面不存在。', 'nf_p': '链接可能已经过时，或者这条链用的是另一个名字。可以在表格里搜索，或者从总览开始。',
-           'nf_search': '搜索链、签名方案或代码', 'nf_go': '搜索', 'nf_all': '全部链', 'nf_method': '方法说明',
+           'fail_t': '页面没有完全加载。', 'fail_a': '重新加载', 'fail_old': '搜索和筛选需要更新的浏览器。', 'nf_title': '页面不存在 · 抗量子区块链进度表', 'nf_h': '这个页面不存在。', 'nf_p': '链接可能已过期，或这条链用的是另一个名字。',
+           'nf_search': '搜索链、签名方案或代码', 'nf_go': '搜索', 'nf_all': '全部链',
            'nf_none': '没找到这条链：「{q}」。', 'nf_dym': '你要找的是不是：', 'nf_native': '看原生抗量子链', 'nf_hint': '试试英文名、代号（如 BTC、ETH），或中文名的拼音（如狗狗币打 gougoubi 或 ggb）。',
            'nf_token': '{n}（{s}）是代币，不是链（{r}）。它能不能应对量子攻击，取决于它放在哪条链上。',
            'nf_tok': ['发在别的链上的代币（ERC-20、SPL、BEP-20）跟着所在的链走：看', '以太坊', '、', 'Solana', ' 或 ', 'BNB Chain', '。'],
@@ -1569,7 +1569,7 @@ def write_llms_zh(out, views, checked, release, base, asof, extra=()):
              '## 页面',
              f'- [全部链]({oz})：表格、阶段图表和时间线', f'- [进度清单]({oz}view/)：哪些链今天能用抗量子签名、哪些还只有提案，按持币人能做什么分组（不是排行）',
              f'- [对比]({oz}compare/)：市值最大的几条链并排，每两条链一页', f'- [方法说明]({oz}method/)：阶段怎么定、证据等级、网络检查、覆盖范围和局限',
-             f'- [最新进展]({oz}changes/)：每日巡查发现的变化和更正过的事实',
+             f'- [动态]({oz}changes/)：每日巡查发现的变化和更正过的事实',
              f'- [免责声明]({oz}disclaimer/)：不是投资建议，不是对链的整体评级，也不做预测',
              *[f'- [{d["nav"]["zh"]}]({oz}{d["slug"]}/)：{d["desc"]["zh"]}' for d in extra], '',
              '## 数据（CC BY 4.0：注明出处即可使用、转载和改编，商用也可以，无需申请；见 LICENSE）',
@@ -2482,8 +2482,9 @@ def prerender(datas):
 
 
 # 0.7.5: pages that are many near-copies (one per filter value, one per pair of chains) are for sharing, not for search
-# engines: noindex, and left out of the sitemap. The general /view/ page repeats the home table
-NOINDEX = re.compile(r'^(view/.|compare/[a-z0-9-]+-vs-[a-z0-9-]+/$)')  # not /view/ itself (the list page, 12-16) nor the indexed pairs: see indexed()
+# engines: noindex, and left out of the sitemap. The general /view/ page repeats the home table. 0.7.14: so are the version
+# archive pages /v/<version>/ (11,000 px each, no question a searcher asks; /verify/ is the one way to them, the addresses keep working)
+NOINDEX = re.compile(r'^(view/.|v/.|compare/[a-z0-9-]+-vs-[a-z0-9-]+/$)')  # not /view/ itself (the list page, 12-16) nor the indexed pairs: see indexed()
 
 
 def indexed_pairs(views):
@@ -2604,6 +2605,7 @@ def main():
     for lang in ('en', 'zh'):
         t = TEXT[lang]
         common = {'lang': lang, 'base': base, 'repo': REPO, 'chips': CHIPS, 'checked': checked, 'mcap_date': mcap_date,
+                  'att_x': ((att or {}).get('last7') or {}).get('vs_52w_avg_x'),
                   'has_changes': bool(changes), 'data_url': REPO + '/tree/main/data', 'chain_count': len(views), 'top_n': TOP_N,
                   'release': release, 'examples': examples, 'site_url': ORIGIN + path_for(lang, ''), 'site_root': ORIGIN + path_for('en', ''), 'public_root': ORIGIN + PUBLIC_BASE,
                   'asof': asof, 'method': method_versions[-1]['version'], 'shots': shots, 'logo_svg': LOGO_SVG,
@@ -2887,7 +2889,7 @@ def main():
             'canonical': ORIGIN + path_for(lang, rel), 'url_en': ORIGIN + path_for('en', rel), 'url_zh': ORIGIN + path_for('zh', rel),
             'brand': esc(t['brand']), 'og_locale': t['og_locale'], 'base': base, 'v': version, 'home': path_for(lang, ''),
             'alt': d['alt'], 'alt_lang': 'zh-Hans' if other == 'zh' else 'en', 'other_lang': t['other_lang'],
-            'other_lang_label': t['other_lang_label'], 'skip': esc(t['skip']), 'repo': REPO, 'gh': esc(t['gh']), 'check': esc(t['check']), 'menu': esc(t['menu']),
+            'other_lang_label': t['other_lang_label'], 'skip': esc(t['skip']), 'repo': REPO, 'gh': esc(t['gh']), 'check': esc(t['check']), 'gh_cls': ' gh-home' if rel == '' else '', 'menu': esc(t['menu']),
             'logo': LOGO_SVG, 'theme_label': esc(t['theme']),
             'feed': ORIGIN + path_for(lang, 'changes/') + 'feed.xml', 'feed_title': esc(t['feed_title']),
             'nav': r['nav'], 'mnav': r['mnav'], 'app': r['app'], 'foot': r['foot'],  'data': script_json(d),
@@ -2929,8 +2931,7 @@ def main():
                 f'<input id="nfq-{l}" name="q" type="search" placeholder="{esc(t["nf_search"])}" autocomplete="off">'
                 f'<button class="btn primary" type="submit">{esc(t["nf_go"])}</button></form>'
                 f'<p class="nf-r" role="status" aria-live="polite"></p>'
-                f'<div class="row"><a class="btn" href="{home}#chains">{esc(t["nf_all"])}</a>'
-                f'<a class="btn quiet" href="{path_for(l, "method/")}">{esc(t["nf_method"])}</a></div></section>')
+                f'<div class="row"><a class="btn" href="{home}#chains">{esc(t["nf_all"])}</a></div></section>')
     # the chains for the 404 search: the names it matches (as keysOf in app.js) and the text of hay() in app.js
     nf_data = json.dumps([{**{k: v[k] for k in ('id', 'name', 'zh_name', 'ticker', 'aliases', 'pinyin', 'rank', 'stage', 'category')},
                            'h': '|'.join([v['algo'].get('en', ''), v['algo'].get('zh', ''), *[f"{CHIPS[k]['en']} {CHIPS[k]['zh']}" for k in v['chips']],
@@ -2941,7 +2942,7 @@ def main():
     # page for as long as either took): the first screen's rules are inline, the fonts load without blocking (media="print"
     # until loaded, as on every page) and the full stylesheet is preloaded; a stylesheet that fails is asked for again, then one line says so
     nf_head = (f'<header class="top"><div class="wrap"><a class="brand" id="nf-brand" href="{base}">{LOGO_SVG}<span class="bn">{esc(t["brand"])}</span></a>'
-               f'<div class="tools"><a class="btn primary" id="nf-check" href="{base}#check">{esc(t["check"])}</a></div></div></header>'
+               f'</div></header>'
                f'<main><div class="wrap nf"><div class="code" aria-hidden="true">404</div>{nf_block("en")}{nf_block("zh")}</div></main>')
     nf_crit = critical_css(css_text, '<html><body>' + nf_head)
     nf_sheet = f'{base}assets/style.css?v={version}'
@@ -2962,7 +2963,7 @@ def main():
         f'<script>(function(){{if(location.pathname.indexOf({json.dumps(base + "zh/")})!==0)return;var s=document.querySelectorAll(".nf-l");'
         f's[0].hidden=true;s[1].hidden=false;document.documentElement.lang="zh-Hans";document.title={json.dumps(TEXT["zh"]["nf_title"])};'
         f'var b=document.getElementById("nf-brand");b.href={json.dumps(base + "zh/")};b.querySelector(".bn").textContent={json.dumps(TEXT["zh"]["brand"])};'
-        f'var c=document.getElementById("nf-check");c.href={json.dumps(base + "zh/#check")};c.textContent={json.dumps(TEXT["zh"]["check"])}}})()</script>'
+        f'}})()</script>'
         # The table reads its filters from the address hash; prefill the search with the missing path's last word. The search
         # matches as the table does (names, tickers, aliases, near misses, algorithms and labels): an exact name opens the
         # chain, any match opens the table filtered by it, and no match says so here with the closest names, as the home page does

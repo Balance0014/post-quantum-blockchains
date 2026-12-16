@@ -72,7 +72,7 @@ test.describe('Layout: no blank bands, no blank screen, no text over text', () =
     await expect(page.locator('#count')).toBeVisible();
   });
 
-  test('the home "Latest milestones" lines are never cut inside brackets', async ({ page, u }) => {
+  test('the home "Updates" lines are never cut inside brackets', async ({ page, u }) => {
     await page.goto(u(''));
     const lines = await page.locator('.lp-strip .lps-t').allTextContents();
     expect(lines.length).toBeGreaterThan(0);

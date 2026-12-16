@@ -531,16 +531,16 @@ test.describe('Weekly changes page', () => {
 });
 
 // 12-03: with the daily patrol, a patrol issue can land on a day that already has a corrections issue. same_day_build.py builds
-// that case at /pqb-same-day/ (e2e.yml runs it): /changes/ stays "Latest milestones", and each issue opens at its own address
+// that case at /pqb-same-day/ (e2e.yml runs it): /changes/ stays "Updates", and each issue opens at its own address
 test.describe('Changes: a patrol issue on the same day as a corrections issue', () => {
-  test('/changes/ stays "Latest milestones" and lists both issues; each opens at its own address', async ({ page, request, lang }) => {
+  test('/changes/ stays "Updates" and lists both issues; each opens at its own address', async ({ page, request, lang }) => {
     const B = `/pqb-same-day/${lang === 'zh' ? 'zh/' : ''}`;
     if ((await request.get(B + 'changes/')).status() !== 200) {
       expect(process.env.CI, 'CI builds the same-day site first (e2e.yml)').toBeFalsy();
       test.skip(true, 'run python3 -B tests/e2e/same_day_build.py <serve dir> first');
     }
     await page.goto(B + 'changes/');
-    await expect(page.locator('h1')).toHaveText(lang === 'zh' ? '最新进展' : 'Latest milestones');
+    await expect(page.locator('h1')).toHaveText(lang === 'zh' ? '动态' : 'Updates');
     await expect(page.locator('.lp-tab tbody tr').first()).toBeVisible();
     await expect(page.locator('#app')).not.toContainText(lang === 'zh' ? '浏览器测试用的巡查变化。' : 'Fixture patrol change for the browser test.');
     const hrefs = await page.locator('section.watch a').evaluateAll((as) => as.map((a) => new URL(a.href).pathname));
@@ -554,7 +554,7 @@ test.describe('Changes: a patrol issue on the same day as a corrections issue', 
     await expect(page.locator('.clist')).toContainText(lang === 'zh' ? '浏览器测试用的巡查变化。' : 'Fixture patrol change for the browser test.');
     // the corrections issue keeps its address and its corrections
     expect((await page.goto(corr)).status()).toBe(200);
-    await expect(page.locator('h1')).not.toHaveText(lang === 'zh' ? '最新进展' : 'Latest milestones');
+    await expect(page.locator('h1')).not.toHaveText(lang === 'zh' ? '动态' : 'Updates');
     expect(await page.locator('.cr-g').count()).toBeGreaterThan(0);
     await expect(page.locator('#app')).not.toContainText(lang === 'zh' ? '浏览器测试用的巡查变化。' : 'Fixture patrol change for the browser test.');
   });

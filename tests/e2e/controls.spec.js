@@ -200,7 +200,7 @@ test.describe('Tap targets on a phone: every page type', () => {
   }
 });
 
-// 12-16 audit: the timeline dots on /milestones/, the chain names on /x/ and the "Latest milestones" lines on the home page were
+// 12-16 audit: the timeline dots on /milestones/, the chain names on /x/ and the "Updates" lines on the home page were
 // tap targets under 44px. What a finger meets is measured at the point: the centre of the control and the points 21px above and
 // below it must still be the control (its own box or its transparent ::after hit area). Where neighbours lie closer than 44px
 // (the timeline dots, the 28px lines of the latest-progress strip) the hit area itself is measured.
