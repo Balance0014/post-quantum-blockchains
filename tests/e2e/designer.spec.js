@@ -10,6 +10,26 @@ const local = (h) => h.replace(/^https:\/\/balance0014\.github\.io\/post-quantum
 const search = async (page, q) => { await page.locator('#dzq-i').fill(q); await page.locator('#dzq-i').press('Enter'); };
 
 test.describe('Signature designers: one page each (0.7.8 §6)', () => {
+  // 12-16: a designer's Chinese name is shown only where a page of theirs (their own page, their university or a paper) prints the
+  // characters, and the page it came from is linked beside it. No guessed characters; English pages show the Latin name alone.
+  test('Chinese name beside the Latin one: only with its source, and only in Chinese', async ({ page, u, lang }) => {
+    await page.goto(u('designers/jintai-ding/'));
+    const h1 = page.locator('h1');
+    if (lang === 'zh') {
+      await expect(h1.locator('.alt')).toHaveText('丁津泰');
+      const src = page.locator('a', { hasText: '中文名出处' });
+      await expect(src).toHaveAttribute('href', /^https:\/\/www\.tsinghua\.edu\.cn\//);
+    } else {
+      await expect(h1).not.toContainText(/[\u4e00-\u9fff]/);
+      await expect(page.locator('a', { hasText: /Chinese name from/ })).toHaveCount(0);
+    }
+    // a designer with no source page shows no Chinese name in either language
+    await page.goto(u('designers/'));
+    await search(page, 'Peter Schwabe');
+    await expect(page.locator('.dz-hits li.card').first()).toBeVisible();
+    await expect(page.locator('.dz-hits li.card .alt')).toHaveCount(0);
+  });
+
   test('丁金泰 and Ding reach the same person; Share gives his page; Back returns to the results', async ({ page, u, lang }) => {
     const me = `${SITE}${u('designers/jintai-ding/')}`;
     await page.goto(u('designers/'));
@@ -29,7 +49,7 @@ test.describe('Signature designers: one page each (0.7.8 §6)', () => {
     /* the name opens his page; Back shows the same results again */
     await hit.locator('a.dz-pl').click();
     await expect(page).toHaveURL(new RegExp(`/${u('designers/jintai-ding/')}$`));
-    await expect(page.locator('h1')).toHaveText('Jintai Ding');
+    await expect(page.locator('h1')).toHaveText(lang === 'zh' ? 'Jintai Ding 丁津泰' : 'Jintai Ding');
     await page.goBack();
     await expect(page).toHaveURL(/designers\/\?q=jintai(%20|\+)ding/);
     await expect(page.locator('#dzq-i')).toHaveValue('jintai ding');
@@ -38,7 +58,7 @@ test.describe('Signature designers: one page each (0.7.8 §6)', () => {
 
   test("His page: the link preview is his own card, the numbers match, and the other language keeps him", async ({ page, u, lang, request }) => {
     await page.goto(u('designers/jintai-ding/'));
-    await expect(page.locator('h1')).toHaveText('Jintai Ding');
+    await expect(page.locator('h1')).toHaveText(lang === 'zh' ? 'Jintai Ding 丁津泰' : 'Jintai Ding');
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', `${SITE}${u('designers/jintai-ding/')}`);
     for (const sel of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
       const img = await page.locator(sel).getAttribute('content');
@@ -70,7 +90,7 @@ test.describe('Signature designers: one page each (0.7.8 §6)', () => {
     expect(ready.startsWith(sent), `${sent} / ${ready}`).toBe(true);
     await page.locator('#lang').click();
     await expect(page).toHaveURL(new RegExp(`/${lang === 'zh' ? '' : 'zh/'}designers/jintai-ding/$`));
-    await expect(page.locator('h1')).toHaveText('Jintai Ding');
+    await expect(page.locator('h1')).toHaveText(lang === 'zh' ? 'Jintai Ding' : 'Jintai Ding 丁津泰');
   });
 
   test('/make/ Designer style: pick a person by any spelling, add a name, both sizes draw', async ({ page, u, lang }) => {

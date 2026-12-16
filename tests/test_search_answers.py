@@ -51,6 +51,7 @@ def shown_lines(fragment, lang, tight=False):
 
 
 def text_of(html_fragment):
+    html_fragment = re.sub(r'<span class="nb-w">([^<]*)</span>', r'\1', html_fragment)  # a hyphenated name kept on one line (zhKeep) is part of its sentence
     return re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', html_fragment))).strip()
 
 
@@ -127,7 +128,7 @@ class SearchAnswers(unittest.TestCase):
                     # a long English name is put first ("X: is it quantum safe?") so the question and the page heading do not share 30 characters
                     self.assertIn(q['name'], (f'Is {nm} quantum safe?', f'{nm}: is it quantum safe?') if lang == 'en' else (f'{nm}{sp}量子安全吗？',))
                     a = q['acceptedAnswer']['text']
-                    self.assertIn(a, shown_lines(re.search(r'<dt>' + re.escape(q['name']) + r'</dt>\s*<dd>(.*?)</dd>', page.replace('\xa0', ' '), re.S).group(1), lang))
+                    self.assertIn(a, shown_lines(re.search(r'<dt>' + re.escape(q['name']) + r'</dt>\s*<dd>(.*?)</dd>', re.sub(r'<span class="nb-w">([^<]*)</span>', r'\1', page.replace('\xa0', ' ')), re.S).group(1), lang))
                     if c['stage']:  # stage 0 says that no public plan has been found instead
                         self.assertIn(f"stage {c['stage']}" if lang == 'en' else f"阶段 {c['stage']}", a)
                     else:

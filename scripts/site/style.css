@@ -346,6 +346,7 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .cum svg path.area{fill:color-mix(in srgb,var(--accent) 10%,transparent);stroke:none}
 .cum .pt{position:absolute;width:10px;height:10px;margin:0 0 -5px -5px;border-radius:50%;background:var(--sc);box-shadow:0 0 0 2px var(--surface);transition:transform var(--ease),box-shadow var(--ease)}
 .cum .pt.s4{box-shadow:0 0 0 2px var(--surface),inset 0 0 0 2px var(--s5)}
+.cum .pt::after{content:"";position:absolute;inset:-7px;border-radius:50%} /* the 10px dot gets a 24px target on a desktop */
 .cum .pt:hover,.cum .pt:focus-visible{transform:scale(1.35);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink);outline:none;z-index:2}
 .cum .ann{position:absolute;font-size:var(--t-xs);color:var(--ink-2);white-space:nowrap;pointer-events:none}
 .cum .ann b{font-family:var(--f-mono);color:var(--ink)}
@@ -543,6 +544,7 @@ code.cite{display:block;padding:10px var(--sp-3);border-radius:var(--r-md);backg
 .dhead{display:grid;gap:var(--sp-4)}
 .dhead h1{font-size:clamp(var(--t-3xl),4.6vw,var(--t-5xl));line-height:1.05}
 .dhead h1 .alt{font-size:.5em;color:var(--ink-3);font-weight:500}
+.dzp h1 .alt{font-size:.6em;color:var(--ink-3);font-weight:500;white-space:nowrap}.dz-hn .alt{color:var(--ink-3);font-size:var(--t-sm)}
 .dhead .meta{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:var(--t-md);color:var(--ink-2)}
 .dhead .meta span{display:inline-flex;align-items:center;gap:6px}
 /* 0.7.8 §五.7: where the line wraps (narrow screens), a "·" ended a line on its own; there the gap alone separates the items */
@@ -900,7 +902,7 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 .run-more{margin-top:var(--sp-2)}
 .rr.ax .rt{height:18px;font:11px/1 var(--f-mono);color:var(--ink-3)}
 .rr.ax .xax span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap}
-@media (max-width:640px){.rr{grid-template-columns:96px 64px minmax(0,1fr)}.rr.ax .xax span.d2{display:none}}
+@media (max-width:640px){.rr{grid-template-columns:108px 64px minmax(0,1fr)}.rr.ax .xax span.d2{display:none}}
 /* figure header tools (range switch) */
 .fig-t{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2) var(--sp-4);flex-wrap:wrap}
 .mo-note{margin-top:var(--sp-2)}
@@ -987,27 +989,48 @@ tbody.enter tr{animation:rowin 250ms ease both}
 @media (max-width:440px){.brand .bn{font-size:14px;line-height:1.15;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal;hyphens:manual}}
 /* the browser skips layout and paint for sections far below the first screen until they come near;
    the sizes are placeholders, and "auto" keeps each section's real size once it has been drawn */
-/* a section drawn lazily keeps a placeholder of about its own height until it is drawn (measured at 375 px; the
-   wide-screen sizes follow), so the scroll bar, jumps to a section and page-length checks see the real page */
+/* a section drawn lazily keeps a placeholder of about its own height until it is drawn, so the scroll bar, jumps to a section and
+   page-length checks see the real page. Measured on the home page (12-16), English and Chinese, 360 to 1440 px; home.spec.js
+   ("placeholder heights") keeps each within a quarter of the real one. The page is laid out in four bands (to 640, 641 to 900,
+   901 to 999 and from 1000 px), each with its own heights. Firefox draws only what is on screen, so a placeholder much taller than
+   the real section (the table was 3600 against 2074) moved everything below it up by the difference when the reader reached it,
+   and Back landed in the wrong place. */
 .layer + .layer,.figs,#fig-algo,footer.site{content-visibility:auto;contain-intrinsic-size:auto 450px}
 #questions{contain-intrinsic-size:auto 460px}
 #how{contain-intrinsic-size:auto 435px}
-#chains{contain-intrinsic-size:auto 1280px}
+#chains{contain-intrinsic-size:auto 1290px}
 #timeline{contain-intrinsic-size:auto 430px}
 #data{contain-intrinsic-size:auto 312px}
-#charts{contain-intrinsic-size:auto 290px}
-#fig-algo{contain-intrinsic-size:auto 60px}
+#charts{contain-intrinsic-size:auto 700px}
+#fig-algo{contain-intrinsic-size:auto 70px}
 #contact{contain-intrinsic-size:auto 510px}
-.figs{contain-intrinsic-size:auto 900px}
-footer.site{contain-intrinsic-size:auto 540px}
+.figs{contain-intrinsic-size:auto 580px}
+footer.site{contain-intrinsic-size:auto 280px}
+.layer + .layer{contain-intrinsic-size:auto 560px}
+.layer[aria-labelledby="hq-ans-h"]{contain-intrinsic-size:auto 430px} /* the home answer card: 361 to 500 px tall on a phone */
+@media (min-width:641px){
+  #chains{contain-intrinsic-size:auto 5300px}
+  #charts{contain-intrinsic-size:auto 1400px}
+  .figs{contain-intrinsic-size:auto 880px}
+  #fig-algo{contain-intrinsic-size:auto 450px}
+  .layer + .layer{contain-intrinsic-size:auto 410px}
+  footer.site{contain-intrinsic-size:auto 126px}
+}
 @media (min-width:900px){
-  .layer + .layer,#fig-algo{contain-intrinsic-size:auto 700px}
   #questions{contain-intrinsic-size:auto 900px}
-  #chains{contain-intrinsic-size:auto 3600px}
   #timeline{contain-intrinsic-size:auto 1700px}
-  #data,#contact,#charts,#how{contain-intrinsic-size:auto 700px}
-  .figs{contain-intrinsic-size:auto 900px}
-  footer.site{contain-intrinsic-size:auto 260px}
+  #data,#contact,#how{contain-intrinsic-size:auto 700px}
+}
+@media (min-width:901px){
+  #chains{contain-intrinsic-size:auto 6760px}
+  #charts{contain-intrinsic-size:auto 1250px}
+  .figs{contain-intrinsic-size:auto 800px}
+  #fig-algo{contain-intrinsic-size:auto 365px}
+  .layer + .layer{contain-intrinsic-size:auto 310px}
+}
+@media (min-width:1000px){
+  #chains{contain-intrinsic-size:auto 2150px}
+}
 }
 
 /* "How the numbers are counted": the reconciliation and the Bitcoin and Ethereum line, folded under the numbers */
@@ -1240,6 +1263,7 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
 .dhead h1 .cic{width:.85em;height:.85em}
 .xc{display:inline-flex;align-items:center;gap:6px}
 .xc .cic{width:18px;height:18px}
+.xc{position:relative}.xc::after{content:"";position:absolute;left:-2px;right:-2px;top:-3px;bottom:-3px} /* a 20px line gets a 26px target on a desktop; a phone gets 44 below */
 .hot-c .cic{width:16px;height:16px}
 /* "Check a coin" suggestions */
 .check .search{position:relative}
@@ -1629,8 +1653,8 @@ body:has(.fsheet.open) .totop{display:none}
 .sp-r > b,.sp-cite > summary b{font-size:var(--t-xs);font-weight:600;color:var(--ink-2);letter-spacing:.02em}
 .sp-src{margin:0;color:var(--ink-3)}
 .sp-l{display:flex;gap:var(--sp-2);align-items:center}
-.sp-l code{flex:1;min-width:0;font-size:12px;color:var(--ink-2);background:var(--bg);padding:6px 8px;border-radius:6px;overflow-wrap:break-word}
-.sp-l code .nw,.share-pop pre .nw{white-space:nowrap}
+.sp-l pre{flex:1;min-width:0}
+.share-pop pre .nw{white-space:nowrap}
 .sp-r > a{display:inline-flex;align-items:center;gap:6px}
 .sp-dl{display:flex;flex-wrap:wrap;gap:var(--sp-4)}.sp-div{border:0;border-top:1px solid var(--line);margin:0;width:100%}.sp-dl > a{display:inline-flex;align-items:center;gap:6px}
 .sp-cite > summary,.share-pop .embx > summary{cursor:pointer;color:var(--ink-2);font-size:var(--t-xs);list-style:none;display:inline-flex;align-items:center;gap:6px}
@@ -1913,6 +1937,19 @@ main:focus{outline:none}
 .am-cl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:var(--t-sm)}
 .am-cl a{display:inline-flex;align-items:center;gap:6px;color:var(--ink);min-height:32px}
 @media (max-width:640px){.amx .hn{display:none}.amx th,.amx td{padding:8px 6px}.am-n{min-width:44px;min-height:44px}.am-cl a{min-height:44px}}
+/* 12-16: on a phone the 44px stage buttons, the family names and the Chains column cannot share one line (the last column was cut to
+   a character, and the table scrolled sideways): each family is a row of its own, its name on top and the five numbers under the
+   five column heads. The table keeps its roles (set in the markup), since a grid row is no longer a table row to the browser */
+@media (max-width:640px){
+  .amx,.amx thead,.amx tbody{display:block}
+  .amx tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;justify-items:center}
+  .amx thead th:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;padding:0;border:0}
+  .amx thead th{align-self:stretch;display:flex;align-items:center;justify-content:center;width:100%}
+  .amx tbody tr{border-bottom:1px solid var(--line);padding-bottom:6px}
+  .amx tbody th{grid-column:1/-1;justify-self:start;border-bottom:0;padding:10px 6px 2px}
+  .amx tbody th small{display:inline;margin:0 0 0 8px}
+  .amx tbody td{border-bottom:0;padding:2px 0}
+}
 .looked{margin-block:var(--sp-4)} /* J3: where we looked and found nothing, folded */
 .looked>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
 .looked table{width:100%;border-collapse:collapse;font-size:var(--t-md)}
@@ -2021,6 +2058,8 @@ main:focus{outline:none}
 .lp-tab .lp-t .nptag{margin-right:6px}
 .lp-tab .lp-t{color:var(--ink-2)} /* 12-09: titles wrap, never cut */
 .lp-tab .lp-s{font-size:var(--t-xs);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:0}
+.lp-tab .lp-s a{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom} /* the link is inline-flex by default, where the ellipsis does not apply and the line was cut dead */
+@media (max-width:760px){.lp-tab .lp-s{white-space:normal}.lp-tab .lp-s a{display:inline;overflow-wrap:anywhere}}
 .lp-tab tr.np .lp-t{color:var(--ink-3)}
 .lp-tab .lp-names{display:block;margin-top:4px;font-size:var(--t-xs);line-height:1.7}.lp-tab .lp-names a{color:var(--ink-2)}
 @media (max-width:760px){
@@ -2065,7 +2104,12 @@ html.pq-cv :is(.layer + .layer,.figs,#fig-algo,footer.site){content-visibility:v
 .nat-a{display:flex;align-items:center;gap:var(--sp-2);min-height:44px;padding:4px var(--sp-2);border-radius:var(--r-sm);color:var(--ink);text-decoration:none;min-width:0}
 .nat-a:hover{background:var(--sunk)}
 .nat-t{display:flex;flex-direction:column;min-width:0}
+.nb-w{white-space:nowrap}
 .nat-n{display:flex;align-items:center;gap:6px;min-width:0}.nat-n b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--t-sm)}
+/* on a phone the two columns are narrow: less padding and a name in the small size, so a name such as "Splendor Quantum" stays whole on one line (below 400 px it wraps rather than being cut); below 400 px it wraps
+   */
+@media (max-width:600px){.nat-a{padding-inline:2px;gap:4px}.nat-n{gap:4px}.nat-n b{font-size:var(--t-xs)}}
+@media (max-width:400px){.nat-n b{white-space:normal;overflow-wrap:anywhere}}
 .nat-n .sdot{width:7px;height:7px}
 .nat-w{font-size:var(--t-xs);color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* phones (12-03): each milestone is one line (date, chain, what happened, cut with an ellipsis), and the whole line opens the chain */

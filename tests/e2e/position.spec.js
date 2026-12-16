@@ -48,12 +48,17 @@ test.describe('The reader keeps their place', () => {
     if (phone) await page.locator('#fopen').click(); // on a phone the filters live in a sheet
     await page.locator('.fbtn[data-k="cat"][data-v="needs_upgrade"]').click();
     if (phone) await page.locator('#fsheet .fs-done').click();
+    // the table checks its own scroll 0.9 s and 1.8 s after a filter (app.js toTable) and is only stopped by a reader's input, which a script's
+    // scrollBy is not: the test waits those checks out, as a reader who scrolls after 2 s does (traced 12-16: a jump of 489 px at +0.9 s)
+    await page.waitForTimeout(2200);
     const row = page.locator('#tbody tr.row').nth(5);
     const id = await row.getAttribute('data-id');
     await row.evaluate((r) => window.scrollBy(0, r.getBoundingClientRect().top - innerHeight / 2));
-    await page.waitForTimeout(300);
     const at = page.locator(`#tbody tr.row[data-id="${id}"]`);
-    const y = (await at.boundingBox()).y;
+    // the row's place is measured once the page has stopped moving (sections drawn lazily change the page's height as they come near);
+    // measured after a fixed 300 ms, a slow runner took it mid-way and Back was then compared with a place that was never held
+    let y = -1;
+    await expect.poll(async () => { const now = Math.round((await at.boundingBox()).y); const same = now === y; y = now; return same; }, { intervals: [400], timeout: process.env.CI ? 20000 : 8000 }).toBe(true);
     await at.locator('a[href*="/chains/"]').first().click();
     await page.waitForURL(`**/chains/${id}/`);
     await page.goBack();

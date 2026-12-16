@@ -33,8 +33,8 @@ test.describe('The host fails a page', () => {
       await page.goto(site.origin + BASE + u('chains/bitcoin/'));
       site.rules.doc = { when: (url) => url.split('?')[0] === home, ...rule };
       await logo(page);
-      await expect.poll(() => page.evaluate(() => location.pathname).catch(() => ''), { timeout: 12000 }).toBe(home);
-      await expect.poll(() => page.locator('main').innerText().then((t) => t.trim().length).catch(() => 0), { timeout: 3000 }).toBeGreaterThan(200);
+      await expect.poll(() => page.evaluate(() => location.pathname).catch(() => ''), { timeout: process.env.CI ? 30000 : 12000 }).toBe(home); // the worker waits 8 s by design; a slow CI runner needs more
+      await expect.poll(() => page.locator('main').innerText().then((t) => t.trim().length).catch(() => 0), { timeout: process.env.CI ? 15000 : 3000 }).toBeGreaterThan(200);
       await expect(page.locator('#pq-saved'), 'the copy says it is a copy').toBeVisible();
       await expect(page.locator('#pq-saved a')).toHaveAttribute('href', /post-quantum-blockchains\/(zh\/)?$/);
       await expect(page.locator('#pq-test-fresh')).toHaveCount(0);
