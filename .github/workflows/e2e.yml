@@ -15,7 +15,7 @@ permissions:
 jobs:
   # The site, its link-preview cards and the same-day build are made ONCE here and handed to every test job as one file;
   # before 0.7.11 each of the ten test jobs made them again (about 6 of its 15 minutes: build 1.4, cards 3.0, same-day build
-  # 1.3), 60 job-minutes a run. The cards and the same-day build run side by side.
+  # 1.3), 60 job-minutes a run.
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -31,13 +31,12 @@ jobs:
         run: python3 -m pip install --quiet pyyaml==6.0.2 && python3 -B scripts/workflow_check.py
       - name: Build the website under its published path
         run: python3 -B scripts/build_site.py --out "$RUNNER_TEMP/serve/post-quantum-blockchains"
-      - name: "Draw every page's link-preview card (headless Chrome, the image maker's drawing code), and meanwhile a second build at /pqb-same-day/ with a patrol issue dated the same day as the newest issue (pages.spec.js checks /changes/ with it)"
+      - name: Draw every page's link-preview card (headless Chrome, the image maker's drawing code)
         run: |
-          python3 -B tests/e2e/same_day_build.py "$RUNNER_TEMP/serve" &
-          same=$!
           sudo apt-get install -y --no-install-recommends pngquant
           python3 -B scripts/og_cards.py "$RUNNER_TEMP/serve/post-quantum-blockchains"
-          wait "$same"
+      - name: 'A second build at /pqb-same-day/ with a patrol issue dated the same day as the newest issue (pages.spec.js checks /changes/ with it)'
+        run: python3 -B tests/e2e/same_day_build.py "$RUNNER_TEMP/serve"
       - name: Pack the built site for the test jobs
         run: tar -cf "$RUNNER_TEMP/site.tar" -C "$RUNNER_TEMP" serve
       - uses: actions/upload-artifact@v4
