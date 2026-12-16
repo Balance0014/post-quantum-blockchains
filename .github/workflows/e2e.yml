@@ -13,32 +13,12 @@ concurrency:  # a newer push cancels the older run of the same branch
 permissions:
   contents: read
 jobs:
-  # one job per engine and shard, side by side; each job installs only its own browser (欠账总表 §5.4). The release method
-  # puts the whole browser run within 20 minutes; with one job per engine it took 42 min (WebKit), 35 (Chromium) and 21
-  # (Firefox) on 0.7.7 (#48), so each engine's tests are split into shards (Playwright --shard, test by test): Chromium and
-  # WebKit in 4, Firefox in 2. Every test still runs, once. A public repository's runners cost nothing.
-  e2e:
-    name: e2e (${{ matrix.engine }} ${{ matrix.shard }}/${{ matrix.of }})
+  # The site, its link-preview cards and the same-day build are made ONCE here and handed to every test job as one file;
+  # before 0.7.11 each of the ten test jobs made them again (about 6 of its 15 minutes: build 1.4, cards 3.0, same-day build
+  # 1.3), 60 job-minutes a run. The cards and the same-day build run side by side.
+  build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        engine: [chromium, webkit, firefox]
-        shard: [1, 2, 3, 4]
-        exclude:
-          - { engine: firefox, shard: 3 }
-          - { engine: firefox, shard: 4 }
-        include:
-          - engine: chromium
-            of: 4
-            projects: --project=en-desktop --project=zh-desktop --project=en-phone --project=zh-phone
-          - engine: webkit
-            of: 4
-            projects: --project=webkit-en-iphone --project=webkit-zh-iphone
-          - engine: firefox
-            of: 2
-            projects: --project=firefox-en-desktop --project=firefox-zh-desktop
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -51,12 +31,59 @@ jobs:
         run: python3 -m pip install --quiet pyyaml==6.0.2 && python3 -B scripts/workflow_check.py
       - name: Build the website under its published path
         run: python3 -B scripts/build_site.py --out "$RUNNER_TEMP/serve/post-quantum-blockchains"
-      - name: Draw every page's link-preview card (headless Chrome, the image maker's drawing code)
+      - name: "Draw every page's link-preview card (headless Chrome, the image maker's drawing code), and meanwhile a second build at /pqb-same-day/ with a patrol issue dated the same day as the newest issue (pages.spec.js checks /changes/ with it)"
         run: |
+          python3 -B tests/e2e/same_day_build.py "$RUNNER_TEMP/serve" &
+          same=$!
           sudo apt-get install -y --no-install-recommends pngquant
           python3 -B scripts/og_cards.py "$RUNNER_TEMP/serve/post-quantum-blockchains"
-      - name: 'A second build at /pqb-same-day/ with a patrol issue dated the same day as the newest issue (pages.spec.js checks /changes/ with it)'
-        run: python3 -B tests/e2e/same_day_build.py "$RUNNER_TEMP/serve"
+          wait "$same"
+      - name: Pack the built site for the test jobs
+        run: tar -cf "$RUNNER_TEMP/site.tar" -C "$RUNNER_TEMP" serve
+      - uses: actions/upload-artifact@v4
+        with:
+          name: built-site-for-browser-tests
+          path: ${{ runner.temp }}/site.tar
+          compression-level: 0
+          retention-days: 1
+  # One job per engine, project and shard, side by side; each job installs only its own browser (欠账总表 §5.4). Per project the
+  # tests took (test-minutes on 0.7.10, a run of 4 workers): Chromium 6 to 8 each, Firefox 8 (English) and 12 (Chinese), WebKit 18 to
+  # 20 each, so WebKit runs each project in 2 shards (Playwright --shard, test by test), Firefox Chinese in 2, and the rest whole. Every
+  # test still runs once: the shards of a project add up to the project, and the projects add up to the eight.
+  e2e:
+    name: e2e (${{ matrix.id }})
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { id: chromium en-desktop, engine: chromium, args: '--project=en-desktop', speed: true }
+          - { id: chromium zh-desktop, engine: chromium, args: '--project=zh-desktop' }
+          - { id: chromium en-phone, engine: chromium, args: '--project=en-phone' }
+          - { id: chromium zh-phone, engine: chromium, args: '--project=zh-phone' }
+          - { id: webkit en-iphone 1/2, engine: webkit, args: '--project=webkit-en-iphone --shard=1/2' }
+          - { id: webkit en-iphone 2/2, engine: webkit, args: '--project=webkit-en-iphone --shard=2/2' }
+          - { id: webkit zh-iphone 1/2, engine: webkit, args: '--project=webkit-zh-iphone --shard=1/2' }
+          - { id: webkit zh-iphone 2/2, engine: webkit, args: '--project=webkit-zh-iphone --shard=2/2' }
+          - { id: firefox en-desktop, engine: firefox, args: '--project=firefox-en-desktop' }
+          - { id: firefox zh-desktop 1/2, engine: firefox, args: '--project=firefox-zh-desktop --shard=1/2' }
+          - { id: firefox zh-desktop 2/2, engine: firefox, args: '--project=firefox-zh-desktop --shard=2/2' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: built-site-for-browser-tests
+          path: ${{ runner.temp }}/dl
+      - name: Unpack the built site
+        run: tar -xf "$RUNNER_TEMP/dl/site.tar" -C "$RUNNER_TEMP" && rm -rf "$RUNNER_TEMP/dl"
       - name: Install Playwright with ${{ matrix.engine }}
         working-directory: tests/e2e
         run: |
@@ -66,9 +93,9 @@ jobs:
         working-directory: tests/e2e
         env:
           SERVE_DIR: ${{ runner.temp }}/serve
-        run: npx playwright test --grep-invert "Speed:" --shard=${{ matrix.shard }}/${{ matrix.of }} ${{ matrix.projects }}
+        run: npx playwright test --grep-invert "Speed:" ${{ matrix.args }}
       - name: 'Speed budget, alone (one worker, no CPU slowdown: the test machine is slow enough; each filter click within 300 ms)'
-        if: always() && matrix.engine == 'chromium' && matrix.shard == 1
+        if: always() && matrix.speed
         working-directory: tests/e2e
         env:
           SERVE_DIR: ${{ runner.temp }}/serve
@@ -77,7 +104,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: browser-test-report-${{ matrix.engine }}-${{ matrix.shard }}
+          name: browser-test-report-${{ strategy.job-index }}
           path: |
             tests/e2e/report
             tests/e2e/test-results
