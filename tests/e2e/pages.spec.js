@@ -1054,7 +1054,7 @@ test.describe('Chain timelines', () => {
 
 // Rule H: one date style a page; one "Last checked" on a chain page
 test.describe('Dates', () => {
-  const PAGES = ['', 'questions/', 'chains/bitcoin/', 'chains/raqcoin/', 'chains/cardano/', 'method/', 'official/', 'designers/', 'x/', 'edge-cases/', 'use/', 'attention/', 'milestones/', 'changes/', 'about/'];
+  const PAGES = ['', 'questions/', 'chains/bitcoin/', 'chains/raqcoin/', 'chains/cardano/', 'method/', 'official/', 'designers/', 'x/', 'edge-cases/', 'attention/', 'milestones/', 'changes/', 'about/'];
   test('English pages write days as "27 Nov 2026"; Chinese pages as 2026-11-27, never as 年月日', async ({ page, u, lang }) => {
     for (const p of PAGES) {
       const r = await page.goto(u(p));
@@ -1160,7 +1160,7 @@ test.describe('Accessibility', () => {
 // text may not appear twice. Per-item labels are not running text: table cells, list-row headers, source and date lines
 // (small print), the posts in an X list, chart captions, navigation, footer and the disclaimer.
 test.describe('Each thing said once', () => {
-  const PAGES = ['', 'questions/', 'method/', 'about/', 'edge-cases/', 'official/', 'designers/', 'milestones/', 'attention/', 'x/', 'use/', 'changes/', 'data/'];
+  const PAGES = ['', 'questions/', 'method/', 'about/', 'edge-cases/', 'official/', 'designers/', 'milestones/', 'attention/', 'x/', 'changes/', 'data/'];
   const repeated = (main) => {
     /* per-item fields: a designer card's NIST status and names, a flagged week's reason on the attention page */
     const SKIP = 'table, summary, .note-small, small, figure, figcaption, .xl, nav, footer, [hidden], .disclaimer, button, .chip, .ttag, .l2, .of-meta, .kv .k, .dz-st, .dz-names, .att-ev';

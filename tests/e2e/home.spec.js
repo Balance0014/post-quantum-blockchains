@@ -675,6 +675,7 @@ test.describe('Home', () => {
     const cite = (await page.locator('#cite-0').textContent()).trim();
     await page.locator('[data-copy="cite-0"]').click();
     expect((await page.evaluate(() => navigator.clipboard.readText())).trim()).toBe(cite);
+    await page.locator('[data-cf-tab="2"]').click(); // the three formats sit behind one switch
     await page.locator('[data-copy="cite-2"]').click();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/^@\w+\{/);
   });

@@ -274,7 +274,7 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .hero .hero-lede{margin:0;font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:var(--ink-2);max-width:62ch;text-wrap:pretty}
 .hero .hero-lede em{font-style:normal;color:var(--accent-ink)}
 /* 0.7.8 §五.4: the "6" opens its chains in place; it looks like what it does (a number you can press) */
-.hero .v-k{all:unset;cursor:pointer;color:var(--accent-ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;border-radius:4px;padding:0 2px}@media (hover:hover){.hero .v-k:hover{background:var(--accent-soft)}}.hero .v-k:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero .v-k{all:unset;cursor:pointer;color:var(--accent-ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;border-radius:4px;padding:0}@media (hover:hover){.hero .v-k:hover{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft)}}.hero .v-k:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .v-six{margin-top:var(--sp-2);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-md);background:var(--surface-2,var(--accent-soft));display:grid;gap:var(--sp-1)}
 .v-six .sr-cl{margin:0}
 .hero .v-scope{margin:var(--sp-2) 0 0;max-width:62ch}.hero .v-scope p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-3);max-width:none}
@@ -2326,7 +2326,7 @@ html:not([data-app="ready"]) .lp-more{display:none}
 html[data-app="ready"] .rel-days:not(.all) > .rel-d-x{display:none}
 html:not([data-app="ready"]) .rel-more{display:none}
 .rel-more{justify-self:start}
-@media (max-width:640px){ .rel-rows .rel-ch li{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"d c r" "s s s";column-gap:var(--sp-3);row-gap:0;padding:5px 0} .rel-rows .rel-d{grid-area:d} .rel-rows .rel-c{grid-area:c} .rel-rows .rel-s{grid-area:s;color:var(--ink-2)} .rel-rows .rel-r{grid-area:r} .rel-more,.lp-more{min-height:44px} .rel-rows .rel-c a{display:inline-block;min-height:0;margin:0} }
+@media (max-width:640px){ .rel-rows .rel-ch li{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"d c r" "s s s";column-gap:var(--sp-3);row-gap:0;padding:0 0 6px;grid-template-rows:44px auto;min-height:0} .rel-rows .rel-c a::after{top:-12px;bottom:-12px} .rel-rows .rel-d,.rel-rows .rel-r{align-self:center} .rel-rows .rel-c{align-self:center} .rel-rows .rel-d{grid-area:d} .rel-rows .rel-c{grid-area:c} .rel-rows .rel-s{grid-area:s;color:var(--ink-2)} .rel-rows .rel-r{grid-area:r} .rel-more,.lp-more{min-height:44px} .rel-rows .rel-c a{display:inline-block;min-height:0;margin:0} }
 /* /x/ on a phone: its toolbar holds only the Filter button; the home page's two-column grid left an empty column and gap in front of it (the button sat 8px in from the heading) */
 @media (max-width:640px){ .xbar .toolbar{display:flex} }
 /* 0.7.14 (A1): on the home page the header's "Check a coin" waits until the search boxes have scrolled out of view */
@@ -2388,3 +2388,17 @@ details.dref > summary h2{font-size:var(--t-md,16px)}
 .dcb-l{font-size:var(--t-xs);font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;min-width:92px}
 .dcb-credit{flex:1 1 320px;min-width:0;display:flex;gap:var(--sp-2);align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:var(--r-md);background:var(--sunk);padding:6px 6px 6px var(--sp-3)}
 .dcb-credit pre{margin:0;font:var(--t-xs)/1.6 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+/* 0.7.14: the entry card's count sits beside its heading, not alone on a line under it */
+.entries .entry{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--sp-2);row-gap:var(--sp-2);align-items:baseline}
+.entries .entry > *{grid-column:1 / -1}
+.entries .entry > .en-h{grid-column:1;margin:0}
+.entries .entry > .en-n{grid-column:2}
+.entries .entry .en-n > b{font:500 var(--t-md,16px)/1.2 var(--f-body,inherit);color:var(--ink-3)}
+.entries .entry .en-go{justify-self:start;margin-top:0}
+@media (max-width:640px){.entries .entry .en-h{padding-right:0}.entries .entry > .en-go{position:absolute;grid-column:auto}}
+/* 0.7.14: on a phone the two columns of "At a glance" share their label row, so a label that wraps to two lines no longer lets the value beside it sit higher */
+@media (max-width:640px){.answer .facts{row-gap:var(--sp-2)}.answer .facts > div:not(:has(.chip)):not(:has(.nw)){grid-row:span 2;grid-template-rows:subgrid;row-gap:2px;gap:2px var(--sp-4)}}
+@media (max-width:640px){.answer .facts dd a{min-height:0;padding-block:13px;margin-block:-13px}}
+@media (max-width:640px){.answer .facts dd{align-items:flex-start;align-content:flex-start}}
+/* a printout shows every section at once (lazy drawing is for the screen only) */
+@media print{.layer + .layer,.figs,#fig-algo,footer.site{content-visibility:visible}}

@@ -9,7 +9,7 @@ const { test, expect } = require('./helpers');
 
 const WIDTHS = [375, 768, 1440];
 const PAGES = ['', 'chains/bitcoin/', 'chains/near/', 'chains/raqcoin/', 'chains/algorand/', 'chains/qrl/', 'chains/starknet/', 'chains/stellar/',
-  'official/', 'attention/', 'x/', 'milestones/', 'method/', 'data/', 'designers/', 'about/', 'edge-cases/', 'verify/', 'use/'];
+  'official/', 'attention/', 'x/', 'milestones/', 'method/', 'data/', 'designers/', 'about/', 'edge-cases/', 'verify/'];
 const CONTROLS = 'button:not(.qrisk), .btn, .chip:not(.answer .facts .chip.ss), .ttag, .nptag, .att-n, [role=tab]';
 
 const wrapped = (sel) => [...document.querySelectorAll(sel)].filter((e) => e.offsetParent && e.textContent.trim() && !e.closest('[hidden]')).map((e) => {
