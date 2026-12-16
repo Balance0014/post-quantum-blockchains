@@ -1078,19 +1078,19 @@ test('Back on /x/ (T2): type, chain and month picks are one step; then Back leav
   await pick('[data-xc]:not([data-xc=""])');
   await expect.poll(h).toContain('c=');
   const h2 = h();
-  await pick('[data-xm]:not([data-xm=""]):not([disabled])');
+  await pick('[data-xm]:not([data-xm=""]):not([disabled]):not([aria-disabled="true"])');
   await expect.poll(h).toContain('m=');
   expect(h1).not.toBe(h2);
   // the one Back rule: the three picks are one step, so Back shows the page as it was on arrival
   await page.goBack();
   await expect.poll(h).toBe('');
   await expect(page.locator('[data-xt][aria-pressed="true"]:not([data-xt=""])')).toHaveCount(0);
-  await expect(page.locator('[data-xc][aria-pressed="true"]:not([data-xc=""])')).toHaveCount(0);
-  await expect(page.locator('[data-xm][aria-pressed="true"]:not([data-xm=""])')).toHaveCount(0);
+  await expect(page.locator('[data-xc][aria-selected="true"]:not([data-xc=""])')).toHaveCount(0);
+  await expect(page.locator('[data-xm][aria-selected="true"]:not([data-xm=""])')).toHaveCount(0);
   // Forward brings the picks back
   await page.goForward();
   await expect.poll(h).toContain('m=');
-  await expect(page.locator('[data-xc][aria-pressed="true"]:not([data-xc=""])')).toHaveCount(1);
+  await expect(page.locator('[data-xc][aria-selected="true"]:not([data-xc=""])')).toHaveCount(1);
   await page.goBack();
   await expect.poll(h).toBe('');
   await page.goBack();

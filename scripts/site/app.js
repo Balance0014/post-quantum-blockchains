@@ -148,7 +148,7 @@ const UI = {
     mo_tip: (m, a) => `${m}: ${plural(a[0], "proposal", "proposals")}, ${a[1]} testnet, ${a[2]} mainnet`,
     list_h: (n) => `${n} chains tracked`,
     none: "None", and: " and ",
-    search: "Search chains, schemes or tickers", f_all: "All", f_top: `Top ${D.top_n}`, f_optin: "Mainnet opt-in", f_native: "Post-quantum native", f_early: "Not on mainnet yet",
+    search: "Search chains, schemes or tickers", search_ph: "Chain or ticker", f_all: "All", f_top: `Top ${D.top_n}`, f_optin: "Mainnet opt-in", f_native: "Post-quantum native", f_early: "Not on mainnet yet",
     f_label: "Filter by group", sort_label: "Sort",
     stage_chip: (s, nm) => `Stage ${s} · ${nm}`, stage_clear: "Clear the stage filter",
     sort_default: "Biggest chains first", sort_stage_d: "Highest stage first", sort_stage_a: "Lowest stage first", sort_since_d: "Newest post-quantum launch first", sort_prog_a: "Oldest milestone first", sort_name_d: "Name Z–A", sort_nd: "Chains without a post-quantum launch date come last, after every dated chain.", sort_latest: "Latest milestone", sort_name: "Name A–Z",
@@ -499,7 +499,7 @@ const UI = {
     mo_tip: (m, a) => `${m}：提案 ${a[0]} · 测试网 ${a[1]} · 主网 ${a[2]}`,
     list_h: (n) => `收录 ${n} 条链`,
     none: "暂无", and: "、",
-    search: "搜索链名、算法或币种代码", f_all: "全部", f_top: `市值前 ${D.top_n} 名`, f_optin: "主网可选", f_native: "原生抗量子", f_early: "主网未上线",
+    search: "搜索链名、算法或币种代码", search_ph: "链名或币种", f_all: "全部", f_top: `市值前 ${D.top_n} 名`, f_optin: "主网可选", f_native: "原生抗量子", f_early: "主网未上线",
     f_label: "按分组筛选", sort_label: "排序",
     stage_chip: (s, nm) => `阶段 ${s} · ${nm}`, stage_clear: "清除阶段筛选",
     sort_default: "大链在前", sort_stage_d: "阶段高的在前", sort_stage_a: "阶段低的在前", sort_since_d: "抗量子启用：新的在前", sort_prog_a: "最早里程碑在前", sort_name_d: "名称 Z–A", sort_nd: "没有抗量子启用日期的链排在所有有日期的链之后。", sort_latest: "最新里程碑", sort_name: "名称 A–Z",
@@ -805,7 +805,7 @@ Object.assign(UI.en, {
   x_s: ["chains", "accounts", "original posts", "in the last 30 days"], x_s_h: (n) => `In the last ${n} days`,
   x_fact: (c, u, r, br, top, tt, tu, nat) => `Of the ${c} chains with posts in these 90 days, ${u} (${nat} of them post-quantum native) offer post-quantum signatures on mainnet and ${r} do not yet (${br}). Of the ${top} chains in the CoinGecko top ${D.top_n} that need upgrading, ${tt} are discussed on X, and ${tu} of those offer post-quantum signatures on mainnet.`,
   x_stage_short: ["nothing public", "research", "proposal", "testnet"],
-  x_roles_h: (n) => `Who wrote these ${n} posts`, x_k: (d) => ["posts in all", `in the last ${d} days`, "in the last 30 days"], x_k_sub: (a, ch) => `${a} accounts · ${ch} chains`, x_clab: "Chain", x_call: "All chains", x_more: (n) => `Show more (${n})`, x_s_sub: (a, c, m) => `from ${a} accounts on ${c} chains; ${m} of them in the last 30 days.`,
+  x_roles_h: (n) => `Who wrote these ${n} posts`, x_k: (d) => ["posts in all", `in the last ${d} days`, "in the last 30 days"], x_k_sub: (a, ch) => `${a} accounts · ${ch} chains`, x_clab: "Chain", x_call: "All chains", pk_ph: "Type to search", pk_none: (q) => `Nothing found for “${q}”`, pk_n: (n) => `${n} ${n === 1 ? "option" : "options"}`, pk_clear: (l) => `Clear ${l}`, x_more: (n) => `Show more (${n})`, x_s_sub: (a, c, m) => `from ${a} accounts on ${c} chains; ${m} of them in the last 30 days.`,
   x_all: "All", x_count: (n) => `${n} ${n === 1 ? "post" : "posts"}`, x_filter: "Type of post",
   x_list_h: (d) => `Every post since ${d}, newest first`, x_jump: "Jump to month", x_mlab: "Month", x_more_n: (n) => `+${n} more`, x_less: "Show fewer", x_fs_done: (n) => `Show ${n} ${n === 1 ? "post" : "posts"}`, x_mall: "All months", x_mo: (m, n) => `${m} (${n})`, x_month: (y, m) => `${MONTHS_EN[m - 1]} ${y}`, x_month_s: (y, m) => `${MON[m - 1]} ${y}`, x_month_o: (y, m, n) => `${MON[m - 1]} ${y} (${n})`,
   /* who is speaking: a post whose speaker has not been sorted yet shows no label */
@@ -827,7 +827,7 @@ Object.assign(UI.zh, {
   x_s: ["条链", "个账号", "条原帖", "近 30 天"], x_s_h: (n) => `近 ${n} 天`,
   x_fact: (c, u, r, br, top, tt, tu, nat) => `近 90 天有帖子的 ${c} 条链里，主网已有抗量子签名的 ${u} 条（其中原生抗量子链 ${nat} 条），还没有的 ${r} 条（${br}）；CoinGecko 前 ${D.top_n} 里需要升级的 ${top} 条里有 ${tt} 条在 X 上谈，其中主网已有的 ${tu} 条。`,
   x_stage_short: ["暂无公开进展", "研究", "提案", "测试网"],
-  x_roles_h: (n) => `这 ${n} 条帖子是谁发的`, x_k: (d) => ["条帖子（全部）", `条（近 ${d} 天）`, "条（近 30 天）"], x_k_sub: (a, ch) => `${a} 个账号 · ${ch} 条链`, x_clab: "链", x_call: "全部链", x_more: (n) => `再显示 ${n} 条`, x_s_sub: (a, c, m) => `来自 ${c} 条链的 ${a} 个账号，其中近 30 天 ${m} 条。`,
+  x_roles_h: (n) => `这 ${n} 条帖子是谁发的`, x_k: (d) => ["条帖子（全部）", `条（近 ${d} 天）`, "条（近 30 天）"], x_k_sub: (a, ch) => `${a} 个账号 · ${ch} 条链`, x_clab: "链", x_call: "全部链", pk_ph: "输入搜索", pk_none: (q) => `没有找到“${q}”`, pk_n: (n) => `${n} 个选项`, pk_clear: (l) => `清除${l}`, x_more: (n) => `再显示 ${n} 条`, x_s_sub: (a, c, m) => `来自 ${c} 条链的 ${a} 个账号，其中近 30 天 ${m} 条。`,
   x_all: "全部", x_count: (n) => `${n} 条`, x_filter: "帖子类型",
   x_list_h: (d) => `${d} 以来的全部帖子，新的在上`, x_jump: "按月跳转", x_mlab: "月份", x_more_n: (n) => `另有 ${n} 个`, x_less: "收起", x_fs_done: (n) => `看这 ${n} 条`, x_mall: "全部月份", x_mo: (m, n) => `${m}（${n}）`, x_month: (y, m) => `${y} 年 ${m} 月`, x_month_s: (y, m) => `${y} 年 ${m} 月`, x_month_o: (y, m, n) => `${y} 年 ${m} 月（${n}）`,
   x_role: { official: "官方", founder_core: "创始人或核心开发者", proposal_author: "提案作者", researcher: "研究者", kol: "评论者", community: "社区贡献者" },
@@ -1526,6 +1526,31 @@ const OVL = {
     if (f) f(); if (t) setTimeout(t, 30); /* a tick later: the browser has finished the traversal (WebKit put the scroll back over a fragment jump) */
   },
 };
+/* A filter picker's open list (pickInit) takes one history entry of its own, so Back closes the list first and then the sheet or the page
+   as before. Closed any other way (a choice, Escape, a tap outside) the entry is taken away with history.back(), and what follows
+   (a choice is written to the address) waits until that has happened, so a choice is still one step on the page. */
+const PK = {
+  cur: null, skip: false, then: null,
+  open(close) {
+    if (PRE || PK.cur) return;
+    PK.cur = { close, pushed: false };
+    try { const s = history.state; history.pushState({ ...(s || {}), pqk: 1 }, "", location.href); PK.cur.pushed = true; } catch (e) { /* refused: it just will not close on Back */ }
+  },
+  /* close the list from code; then runs once its entry is gone */
+  shut(then) {
+    const o = PK.cur; PK.cur = null;
+    if (o) try { o.close(); } catch (x) { /* already closed */ }
+    if (!o || !o.pushed) { if (then) then(); return; }
+    PK.skip = true; PK.then = then || null;
+    PK.timer = setTimeout(() => { if (PK.skip) PK.done(); }, 500);
+    history.back();
+  },
+  done() { clearTimeout(PK.timer); PK.skip = false; const t = PK.then; PK.then = null; if (t) setTimeout(t, 0); },
+};
+if (!PRE) addEventListener("popstate", (e) => {
+  if (PK.skip) { e.stopImmediatePropagation(); PK.done(); return; }
+  if (PK.cur && PK.cur.pushed && !(history.state && history.state.pqk)) { const o = PK.cur; PK.cur = null; try { o.close(); } catch (x) { /* already closed */ } e.stopImmediatePropagation(); }
+}, true);
 if (!PRE) addEventListener("popstate", (e) => {
   /* the entry just left was an overlay's (Back closed it; or our own history.back() after it was closed another way) */
   if (OVL.skip) { e.stopImmediatePropagation(); OVL.done(); return; }
@@ -1841,7 +1866,8 @@ function shareOpen(b, viaLink) {
   if (navigator.share && matchMedia("(pointer: coarse)").matches) p.querySelectorAll(".sp-sys").forEach((x) => { x.hidden = false; });
   /* keep the menu on screen: it opens to the right of its button, or to the left when there is no room */
   p.style.left = ""; p.style.right = ""; p.style.top = ""; p.style.bottom = "";
-  if (getComputedStyle(p).position === "fixed") { if (!viaLink) OVL.open("share", () => shareClose()); return; } /* phones: a sheet at the bottom of the screen, which Back closes */
+  if (!viaLink) OVL.open("share", () => shareClose()); /* on a desktop as on a phone, Back closes the open menu first (验收标准 G1) */
+  if (getComputedStyle(p).position === "fixed") return; /* phones: a sheet at the bottom of the screen */
   if (p.getBoundingClientRect().top < 8) { p.style.bottom = "auto"; p.style.top = "calc(100% + 6px)"; } /* opens upwards unless the top would be cut off */
   const r = p.getBoundingClientRect();
   if (r.right > innerWidth - 12) { p.style.left = "auto"; p.style.right = "0"; }
@@ -2266,8 +2292,8 @@ function initSort(onPick) {
   const opts = () => [...list.querySelectorAll("[role=option]")];
   let act = 0;
   const mark = (i) => { act = (i + opts().length) % opts().length; opts().forEach((o, j) => o.classList.toggle("act", j === act)); list.setAttribute("aria-activedescendant", opts()[act].id); opts()[act].scrollIntoView({ block: "nearest" }); };
-  const open = () => { list.hidden = false; btn.setAttribute("aria-expanded", "true"); dd.classList.add("open"); mark(SORTS.indexOf(state.sort)); list.focus(); };
-  const close = (refocus) => { list.hidden = true; btn.setAttribute("aria-expanded", "false"); dd.classList.remove("open"); if (refocus) btn.focus(); };
+  const open = () => { list.hidden = false; btn.setAttribute("aria-expanded", "true"); dd.classList.add("open"); mark(SORTS.indexOf(state.sort)); list.focus(); OVL.open("sort", () => close(false)); };
+  const close = (refocus) => { list.hidden = true; btn.setAttribute("aria-expanded", "false"); dd.classList.remove("open"); if (refocus) btn.focus(); OVL.end("sort"); };
   const pick = (i) => { onPick(opts()[i].dataset.v); close(true); };
   btn.addEventListener("click", () => (list.hidden ? open() : close(false)));
   btn.addEventListener("keydown", (e) => { if (["ArrowDown", "ArrowUp"].includes(e.key)) { e.preventDefault(); open(); } });
@@ -2281,6 +2307,27 @@ function initSort(onPick) {
   list.addEventListener("mousemove", (e) => { const o = e.target.closest("[role=option]"); if (o) mark(opts().indexOf(o)); });
   /* capture phase: a click on a term's tooltip stops the click from bubbling, and must still close the menu */
   document.addEventListener("click", (e) => { if (!list.hidden && !dd.contains(e.target)) close(false); }, true);
+}
+/* The labels along a chart's axis and beside its dots are all drawn, then the ones that do not fit are left out: a label that would
+   overlap one already kept, or run past the chart's edge, is hidden (visibility), so on a phone every label left is legible. Labels are
+   taken in order of importance: the axis newest year first, then its months, then the earlier years; the dots' names from the newest back.
+   The list under the chart and the dots' tooltips still name every chain. */
+function fitLabels(root) {
+  const box = root.getBoundingClientRect(), kept = [], pad = 4;
+  const ok = (el) => { el.style.visibility = ""; const r = el.getBoundingClientRect();
+    const hit = r.left < box.left - 1 || r.right > box.right + 1 || kept.some((k) => r.left < k.right + pad && r.right > k.left - pad && r.top < k.bottom + pad && r.bottom > k.top - pad);
+    if (hit) el.style.visibility = "hidden"; else kept.push(r); };
+  const ax = [...root.querySelectorAll(".xax span")], yrs = ax.filter((x) => !x.classList.contains("mt")).reverse(), mts = ax.filter((x) => x.classList.contains("mt"));
+  if (ax.length) [yrs[0], ...mts, ...yrs.slice(1)].filter(Boolean).forEach(ok);
+  kept.length = 0; [...root.querySelectorAll(".sl")].reverse().forEach(ok);
+}
+function initFit() {
+  document.querySelectorAll(".cum").forEach((c) => {
+    if (c.dataset.fit) return; c.dataset.fit = "1";
+    const go = () => fitLabels(c);
+    go(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+    if (window.ResizeObserver) new ResizeObserver(go).observe(c); else addEventListener("resize", go);
+  });
 }
 /* motion: charts grow the first time they scroll into view (transform and opacity only) */
 function initMotion() {
@@ -2432,6 +2479,7 @@ function initSheet() {
   const phone = matchMedia("(max-width:640px)");
   const close = (refocus) => {
     if (!sh.classList.contains("open")) return;
+    if (PK.cur) { PK.shut(() => close(refocus)); return; } /* an open list first */
     sh.classList.remove("open"); bg.hidden = true; btn.setAttribute("aria-expanded", "false");
     sh.removeAttribute("role"); sh.removeAttribute("aria-modal"); document.documentElement.classList.remove("sheet-open");
     if (refocus) btn.focus({ preventScroll: true });
@@ -2495,7 +2543,7 @@ function renderHome() {
     <section id="chains" class="layer" aria-labelledby="chains-h">
       ${secH("chains", L("nav_chains"), L("list_h")(D.chains.length), "")}
       <div class="toolbar">
-        <label class="search">${ICON_SEARCH}<span class="sr">${esc(L("search"))}</span><input id="q" type="search" autocomplete="off" placeholder="${esc(L("search"))}" value="${esc(state.q)}"><kbd aria-hidden="true">/</kbd></label>
+        <label class="search">${ICON_SEARCH}<span class="sr">${esc(L("search"))}</span><input id="q" type="search" autocomplete="off" placeholder="${esc(L("search_ph"))}" value="${esc(state.q)}"><kbd aria-hidden="true">/</kbd></label>
         ${sortHTML()}
         <button type="button" class="btn fopen" id="fopen" aria-haspopup="dialog" aria-controls="fsheet" aria-expanded="false">${ICON_FILTER}${esc(L("fs_open"))}<span class="fon" id="fon">${nOn() || ""}</span></button>
         <div class="tb-acts"><a class="btn tb-share" id="tb-share" href="${esc(tableShareURL().replace(/^https?:\/\/[^/]+/, ""))}">${ICON_SHARE}<span>${esc(L("tb_share"))}</span></a>${btnMake("k=overview&s=top20").replace('class="btn sm mk-b"', 'class="btn mk-b" id="tb-make"')}</div>
@@ -2696,7 +2744,7 @@ function renderHome() {
     if (document.fonts) document.fonts.ready.then(() => requestAnimationFrame(go));
     window.addEventListener("load", go, { once: true });
   }
-  initMotion();
+  initMotion(); initFit();
   let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(clampCheck, 150); });
   if (document.fonts) document.fonts.ready.then(clampCheck);
 }
@@ -3017,6 +3065,65 @@ function xtalkHTML(c) {
   return `<section class="xtalk" aria-labelledby="xt-h"><h3 id="xt-h">${esc(L("xt_h"))}</h3><span class="note-small">${esc(L("xt_note"))}</span>${xl.head}<ol class="xl">${xl.items.map((h, i) => (i < XMAX ? h : h.replace(/^<li/, "<li hidden data-x"))).join("")}${more}</ol></section>`;
 }
 
+/* A filter with many options (more than PICK_MAX) is a field with a search box and a list, not a row of chips: a button showing the
+   choice, and on press a list with a search box on top (the WAI-ARIA 1.2 combobox with a listbox popup: focus stays in the box, the
+   highlighted option is aria-activedescendant). opts: [value, text, count, words searched]. Without script the page holds a plain
+   list of links (urlOf) in a <details>. Typing narrows by any of the words (name, ticker, other spellings, a month in each form). */
+const PICK_MAX = 15;
+const pickWords = (a) => a.filter(Boolean).map((w) => PQSearch.norm(String(w))).join(" ");
+function pickHTML(k, lab, allLab, all, opts, urlOf) {
+  const id = "pk-" + k;
+  /* the list of links shows until script has made the field work (data-app="ready"); the field is hidden until then */
+  const nj = `<div class="frow pk-nj" role="group" aria-label="${esc(lab)}"><span class="lab">${esc(lab)}</span><details><summary>${esc(allLab)}<span class="n">${all}</span>${ICON_CHEV}</summary><ul>${opts.map(([v, t, n]) => `<li><a href="${esc(urlOf(v))}">${esc(t)}</a><span class="n">${n}</span></li>`).join("")}</ul></details></div>`;
+  return nj + `<div class="frow fpick" role="group" aria-label="${esc(lab)}" data-pk="${k}"><span class="lab" id="${id}-l">${esc(lab)}</span>
+    <div class="pk"><button type="button" class="pk-b" id="${id}-b" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="${id}-l ${id}-v"><span class="pk-v" id="${id}-v" data-all="${esc(allLab)}">${esc(allLab)}</span>${ICON_CHEV}</button><button type="button" class="pk-x" aria-label="${esc(L("pk_clear")(lab))}" hidden><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <div class="pk-p" hidden><input type="text" class="pk-s" role="combobox" aria-expanded="true" aria-controls="${id}-o" aria-autocomplete="list" aria-activedescendant="" aria-label="${esc(lab)}" placeholder="${esc(L("pk_ph"))}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+    <ul class="pk-o" id="${id}-o" role="listbox" aria-label="${esc(lab)}"><li role="option" id="${id}-0" data-${k}="" data-h="" aria-selected="true"><span class="pk-t">${esc(allLab)}</span><span class="n">${all}</span></li>${opts.map(([v, t, n, w], i) => `<li role="option" id="${id}-${i + 1}" data-${k}="${esc(v)}" data-h="${esc(w)}" aria-selected="false"><span class="pk-t">${esc(t)}</span><span class="n">${n}</span></li>`).join("")}</ul>
+    <p class="pk-none" role="status" hidden></p><span class="pk-sr sr" role="status" aria-live="polite"></span></div></div></div>`;
+}
+/* wires one picker; onPick(value) is told a choice (after the list has closed); the returned set(value) shows a choice made elsewhere (the address) */
+function pickInit(root, onPick) {
+  const b = root.querySelector(".pk-b"), x = root.querySelector(".pk-x"), p = root.querySelector(".pk-p"), inp = root.querySelector(".pk-s"), ul = root.querySelector(".pk-o"),
+    none = root.querySelector(".pk-none"), sr = root.querySelector(".pk-sr"), v = root.querySelector(".pk-v"), os = [...ul.children];
+  let act = -1, cur = "";
+  const vis = () => os.filter((o) => !o.hidden);
+  const mark = (i) => { const vs = vis(); act = vs.length ? Math.max(0, Math.min(i, vs.length - 1)) : -1;
+    os.forEach((o) => o.classList.remove("act")); inp.setAttribute("aria-activedescendant", act < 0 ? "" : vs[act].id);
+    if (act >= 0) { vs[act].classList.add("act"); vs[act].scrollIntoView({ block: "nearest" }); } };
+  const narrow = () => { const q = PQSearch.norm(inp.value); let n = 0;
+    os.forEach((o) => { const on = !q || o.dataset.h.includes(q) || PQSearch.norm(o.querySelector(".pk-t").textContent).includes(q); o.hidden = !on; n += on; });
+    none.hidden = n > 0; none.textContent = n ? "" : L("pk_none")(inp.value.trim()); sr.textContent = n ? L("pk_n")(n) : "";
+    mark(0); };
+  const isOpen = () => !p.hidden;
+  const show = () => { p.hidden = false; b.setAttribute("aria-expanded", "true"); };
+  const hide = () => { p.hidden = true; b.setAttribute("aria-expanded", "false"); inp.value = ""; os.forEach((o) => { o.hidden = false; }); none.hidden = true; };
+  const open = () => { if (isOpen()) return; if (PK.skip) { setTimeout(open, 80); return; } show(); PK.open(() => hide()); narrow();
+    const sel = os.findIndex((o) => o.dataset[Object.keys(o.dataset).find((d) => d !== "h")] === cur); mark(Math.max(0, sel)); inp.focus({ preventScroll: true }); p.scrollIntoView({ block: "nearest" }); };
+  const close = (refocus, then) => { if (!isOpen()) { if (then) then(); return; } PK.shut(() => { if (refocus) b.focus({ preventScroll: true }); if (then) then(); }); };
+  const set = (val) => { cur = val || ""; let lab = v.dataset.all;
+    os.forEach((o) => { const on = (o.dataset[Object.keys(o.dataset).find((d) => d !== "h")] || "") === cur; o.setAttribute("aria-selected", String(on)); if (on) lab = o.querySelector(".pk-t").textContent; });
+    v.textContent = lab; x.hidden = !cur; root.classList.toggle("on", !!cur); };
+  const choose = (o) => { const val = o.dataset[Object.keys(o.dataset).find((d) => d !== "h")] || ""; if (o.getAttribute("aria-disabled") === "true") return; close(true, () => { set(val); onPick(val); }); };
+  b.addEventListener("click", () => (isOpen() ? close(true) : open()));
+  b.addEventListener("keydown", (e) => { if (["ArrowDown", "ArrowUp"].includes(e.key)) { e.preventDefault(); open(); } });
+  x.addEventListener("click", () => { set(""); onPick(""); b.focus({ preventScroll: true }); });
+  ul.addEventListener("click", (e) => { const o = e.target.closest("[role=option]"); if (o) choose(o); });
+  ul.addEventListener("mousedown", (e) => e.preventDefault()); /* the box keeps focus while an option is pressed */
+  inp.addEventListener("input", narrow);
+  inp.addEventListener("keydown", (e) => {
+    const vs = vis();
+    if (e.key === "ArrowDown") { e.preventDefault(); mark(act + 1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); mark(act - 1); }
+    else if (e.key === "Home") { e.preventDefault(); mark(0); }
+    else if (e.key === "End") { e.preventDefault(); mark(vs.length - 1); }
+    else if (e.key === "Enter") { e.preventDefault(); if (act >= 0) choose(vs[act]); }
+    else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(true); }
+    else if (e.key === "Tab") close(false);
+  });
+  document.addEventListener("pointerdown", (e) => { if (isOpen() && !root.contains(e.target)) close(false); });
+  return { set, close, counts(fn) { os.forEach((o) => { const k = Object.keys(o.dataset).find((d) => d !== "h"), n = fn(o.dataset[k]); o.querySelector(".n").textContent = n; o.setAttribute("aria-disabled", String(!n && o.dataset[k] !== cur)); o.classList.toggle("dim", !n && o.dataset[k] !== cur); }); } };
+}
+
 /* ---------- this week ---------- */
 function renderX() {
   chrome("x");
@@ -3049,9 +3156,17 @@ function renderX() {
   /* a chain menu: the chains with posts, by name, each with its count; it works with the type filter and the month menu */
   const chs = [...new Set(X.map((t) => t.chain))].filter((id) => nameOf(id)).sort((a, b) => nameOf(a).localeCompare(nameOf(b)));
   const cN = (id) => X.filter((t) => t.chain === id).length;
-  const filters = `<div class="filters">${xrow("xt", L("x_filter"), L("x_all"), types.map((k) => [k, L("xt_type")[k], X.filter((t) => t.type === k).length]))}`
-    + `${xrow("xc", L("x_clab"), L("x_call"), chs.slice().sort((a, b) => cN(b) - cN(a) || nameOf(a).localeCompare(nameOf(b))).map((id) => [id, nameOf(id), cN(id)]))}`
-    + `${months.length > 1 ? xrow("xm", L("x_mlab"), L("x_mall"), months.map((m) => [m, m, per(m)])) : ""}</div>`;
+  /* a filter with more than PICK_MAX options is a picker (a field with a search box), shorter ones stay chips */
+  const chOpts = chs.slice().sort((a, b) => cN(b) - cN(a) || nameOf(a).localeCompare(nameOf(b))).map((id) => [id, nameOf(id), cN(id)]);
+  const moOpts = months.map((m) => [m, m, per(m)]);
+  const chWords = (id) => pickWords([D.names[id].en, D.names[id].zh, id, ...((D.xwords || {})[id] || [])]);
+  const moWords = (m) => { const [y, n] = ym(m); return pickWords([m, `${y}${String(n).padStart(2, "0")}`, `${y}`, `${MON[n - 1]} ${y}`, `${MONTHS_EN[n - 1]} ${y}`, MONTHS_EN[n - 1], `${n}月`, `${y}年${n}月`, `${y}年`, `${y} 年 ${n} 月`]); };
+  const moLab = (m) => L("x_month")(...ym(m));
+  const chRow = chOpts.length > PICK_MAX ? pickHTML("xc", L("x_clab"), L("x_call"), X.length, chOpts.map(([v, t, n]) => [v, t, n, chWords(v)]), (v) => chainURL(v))
+    : xrow("xc", L("x_clab"), L("x_call"), chOpts);
+  const moRow = months.length < 2 ? "" : months.length > PICK_MAX ? pickHTML("xm", L("x_mlab"), L("x_mall"), X.length, moOpts.map(([v, , n]) => [v, moLab(v), n, moWords(v)]), (v) => "#x-" + v)
+    : xrow("xm", L("x_mlab"), L("x_mall"), moOpts);
+  const filters = `<div class="filters">${xrow("xt", L("x_filter"), L("x_all"), types.map((k) => [k, L("xt_type")[k], X.filter((t) => t.type === k).length]))}${chRow}${moRow}</div>`;
   put("app", () => `<div class="page">
     <section class="issue"><span class="eyebrow">${esc(L("x_eyebrow")(fmtDate(D.checked)))}</span><h1>${esc(L("x_title"))}</h1><p data-desc>${esc(L("x_lede"))}</p></section>
     ${kpis}${roles}
@@ -3074,11 +3189,13 @@ function renderX() {
   const st = { t: "", c: "", m: "", all: false }, LIM = 20;
   /* one pass applies both filters: a post shows when its type matches; a month shows when it is the chosen one (or all) and
      still has a post; the month menu's counts follow the type filter, and a month with none of that type is disabled */
+  const pk = {}, mk = {};
   const apply = () => {
     let n = 0, idx = 0;
     bar.querySelectorAll("[data-xt]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.xt === st.t)));
-    bar.querySelectorAll("[data-xc]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.xc === st.c)));
-    bar.querySelectorAll("[data-xm]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.xm === st.m)));
+    bar.querySelectorAll(".fbtn[data-xc]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.xc === st.c)));
+    bar.querySelectorAll(".fbtn[data-xm]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.xm === st.m)));
+    pk.xc && pk.xc.set(st.c); pk.xm && pk.xm.set(st.m);
     /* a chosen option past "+N more" stays in view */
     bar.querySelectorAll("[data-x][aria-pressed=true]").forEach((x) => { x.hidden = false; });
     document.querySelectorAll("#xlist .xmon").forEach((sec) => {
@@ -3092,10 +3209,12 @@ function renderX() {
       });
       sec.querySelector(".xmh .n").textContent = k;
       /* the month's count follows the type and chain chosen; a month with none of them is disabled */
-      const o = bar.querySelector(`[data-xm="${sec.dataset.m}"]`);
+      const o = bar.querySelector(`.fbtn[data-xm="${sec.dataset.m}"]`);
       if (o) { o.disabled = !k && st.m !== sec.dataset.m; o.querySelector(".n").textContent = k; }
+      mk[sec.dataset.m] = k;
       sec.hidden = !vis; if (inM) n += k;
     });
+    if (pk.xm) pk.xm.counts((v) => (v === "" ? Object.values(mk).reduce((a, b) => a + b, 0) : mk[v] || 0));
     const rest = st.m || st.all ? 0 : Math.max(0, idx - LIM);
     more.hidden = !rest; more.textContent = L("x_more")(rest);
     document.getElementById("xcount").textContent = L("x_count")(n);
@@ -3113,7 +3232,7 @@ function renderX() {
     else { const mm = h.match(/^#(?:m|x)-(\d{4}-\d{2})$/); st.m = mm && months.includes(mm[1]) ? mm[1] : ""; st.t = ""; st.c = ""; st.all = false; }
     apply(); };
   bar.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-xt], [data-xc], [data-xm]");
+    const b = e.target.closest(".fbtn[data-xt], .fbtn[data-xc], .fbtn[data-xm]");
     if (b) { if ("xt" in b.dataset) st.t = b.dataset.xt; else if ("xc" in b.dataset) st.c = b.dataset.xc; else st.m = b.dataset.xm; st.all = false; write(); apply(); return; }
     const m = e.target.closest(".xrmore");
     if (m) { const open = m.getAttribute("aria-expanded") !== "true"; m.setAttribute("aria-expanded", String(open)); m.textContent = open ? L("x_less") : m.dataset.more;
@@ -3121,6 +3240,7 @@ function renderX() {
     if (e.target.closest("[data-xclear]")) { st.t = ""; st.c = ""; st.m = ""; st.all = false; write(); apply(); }
   });
   more.addEventListener("click", () => { st.all = true; write(); apply(); });
+  bar.querySelectorAll(".fpick").forEach((r) => { const k = r.dataset.pk; pk[k] = pickInit(r, (v) => { st[k === "xc" ? "c" : "m"] = v; st.all = false; write(); apply(); }); });
   initSheet();
   window.addEventListener("hashchange", fromHash); window.addEventListener("popstate", fromHash);
   fromHash();
@@ -4973,7 +5093,7 @@ function renderMake() {
 if (PRE && D.sf) { const o = PQSay.of(D.sf), who = (o.who && (D.chains || []).find((c) => c.id === o.who)); OUT.alt = [o.big || (who && name(who)), PQSay.plain(o.h)].filter(Boolean).join(CO()) + (o.sub && !Array.isArray(o.sub) ? (lang === "zh" ? "。" : ". ") + PQSay.plain(o.sub) : ""); if (lang === "zh") OUT.alt = OUT.alt.replace(/ ?\(([^()]*)\) ?/g, "（$1）"); }
 if (PRE) globalThis.OUT = OUT;
 else if ((D.page === "home" || D.page === "milestones") && /[?&]shot=1\b/.test(location.search)) buildShots();
-else { document.querySelectorAll("[data-ago]").forEach((e) => { e.textContent = actLine(e.dataset.ago, e.dataset.k); }); glossify(document.getElementById("app")); initCite(); initShare(); initMotion(); if (PLACE.pending) PLACE.restore(PLACE.pending); arrivals(); }
+else { document.querySelectorAll("[data-ago]").forEach((e) => { e.textContent = actLine(e.dataset.ago, e.dataset.k); }); glossify(document.getElementById("app")); initCite(); initShare(); initMotion(); initFit(); if (PLACE.pending) PLACE.restore(PLACE.pending); arrivals(); }
 if (!PRE) initErrors();
 /* page.html asks for this script after the first paint: text typed into a search box before it arrived is read now, as if
    just typed (every box is autocomplete="off", so the browser never refills one on Back), and the page says it is ready (data-app, which the browser tests wait for) */
