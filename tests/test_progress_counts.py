@@ -52,7 +52,14 @@ class SameEverywhere(unittest.TestCase):
         recent = B.recent_events(self.views, self.checked)
         self.assertTrue(recent)
         by = {(v['id'], t['date'], t['en']): t.get('np') for v in self.views for t in v['timeline']}
+        rows = {v['id']: v['timeline'] for v in self.views}
         for e in recent:
+            if e.get('ids'):  # one row for several chains (tests/test_recent_group.py): each of them has its own uncounted row behind it
+                self.assertTrue(e['np'], e['en'])
+                for i in e['ids']:
+                    own = [t for t in rows[i] if t['date'] == e['date'] and t.get('url') == e.get('url') and t.get('grp')]
+                    self.assertEqual([t.get('np') for t in own], [True], i)
+                continue
             self.assertEqual(e['np'], by[(e['id'], e['date'], e['en'])])
 
 
