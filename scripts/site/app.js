@@ -3396,7 +3396,7 @@ function renderChanges() {
   const nOf = (o) => o.kind === "corrections" ? o.chains.reduce((n, g) => n + g.items.length, 0) : 0;
   const listed = IDX ? D.changes : older;
   /* one row per issue: its date, then its own page and what it holds (a table, so the dates line up in one column) */
-  const olderHTML = listed.length ? `<section class="watch">${IDX ? `<details class="att-fold"><summary>${esc(L("c_all"))} (${listed.length})${ICON_CHEV}</summary><div class="att-fold-b">` : `<h2 style="font-size:19px">${esc(L("c_older"))}</h2>`}<table class="cr-t iss-t"><tbody>${listed.map((o) => `<tr><th scope="row" class="mono">${esc(fmtDate(o.date))}</th><td>${o.kind === "corrections"
+  const olderHTML = listed.length ? `<section class="watch">${IDX ? `<details class="att-fold"><summary>${esc(L("c_all"))}${lang === "zh" ? `（${listed.length}）` : ` (${listed.length})`}${ICON_CHEV}</summary><div class="att-fold-b">` : `<h2 style="font-size:19px">${esc(L("c_older"))}</h2>`}<table class="cr-t iss-t"><tbody>${listed.map((o) => `<tr><th scope="row" class="mono">${esc(fmtDate(o.date))}</th><td>${o.kind === "corrections"
     ? `<a href="${href(`changes/${o.slug || o.date}/`)}">${esc(T(o.title))}</a> · ${esc(L("cr_n")(nOf(o)))}`
     : `<a href="${href(`changes/${o.slug || o.date}/`)}">${esc(fmtDate(o.range.from))} – ${esc(fmtDate(o.range.to))}</a> · ${esc(L("c_title")(o.items.length, o.items.filter((i) => i.stage && i.stage[0] !== i.stage[1]).length))}`}</td></tr>`).join("")}</tbody></table>${IDX ? "</div></details>" : ""}</section>` : "";
   const fixBox = submitBox();
