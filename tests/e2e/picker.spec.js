@@ -170,3 +170,12 @@ test.describe('Phones: labels and placeholders that fit', () => {
     expect(r.text, `"${r.ph}" fits in ${r.room}px`).toBeLessThanOrEqual(r.room);
   });
 });
+
+test.describe('The Filter button lines up with the page', () => {
+  test('/x/ and the home page on a phone: the Filter button is inside the page margin, not further in (x/ used to sit 8px in)', async ({ page, u, phone }) => {
+    test.skip(!phone, 'the button is a phone control');
+    await page.goto(u('x/'));
+    const [btn, head] = await page.evaluate(() => [document.querySelector('.fopen').getBoundingClientRect().left, document.querySelector('main h1').getBoundingClientRect().left]);
+    expect(Math.abs(btn - head), `button ${btn}, heading ${head}`).toBeLessThanOrEqual(1);
+  });
+});

@@ -2336,9 +2336,20 @@ html:not([data-app="ready"]) .lp-more{display:none}
 .fl-fold>summary .chev{width:16px;height:16px;transition:transform var(--ease)}.fl-fold[open]>summary .chev{transform:rotate(180deg)}
 /* phones: a link or button that is a line of its own is a 44px target (running text is exempt); where several sit together the rows grow, not the hit areas overlap */
 @media (max-width:640px){
-  .lp-strip h2 a,.sub-l a,.facts dd a,.fx-chain,.cn-c,.cmp-s a,.cmp-ex a,.cmp-sum td a,.cmp-sum th a,.lp-c a,.lp-tab .lp-s a,.scale td a,.ab-fix a{display:inline-flex;align-items:center;min-height:44px}
+  .facts dd a,.fx-chain,.cn-c,.cmp-s a,.cmp-ex a,.cmp-sum td a,.cmp-sum th a,.lp-c a,.lp-tab .lp-s a,.scale td a,.ab-fix a{display:inline-flex;align-items:center;min-height:44px}
+  .lp-strip h2 a,.sub-l a{position:relative} /* the home page keeps its height: a transparent hit area of 44px instead of a taller line */
+  .lp-strip h2 a::after,.sub-l a::after{content:"";position:absolute;left:0;right:0;top:-13px;bottom:-13px}
   .mk-act .btn,.mk-out .row-btns .btn{min-height:44px}
   .rel li>a,.rel-ch a,.cr-g h2 a,.go-line a{display:inline-flex;align-items:center;min-height:44px}
   .chip-x,.mk-seg button{min-height:44px}
   details.left>summary{display:flex;align-items:center;min-height:44px}
 }
+
+/* "Stage changes in the last 90 days": a day's chains side by side, wrapping; each still a 44px target on a phone */
+.rel .rel-ch{display:flex;flex-wrap:wrap;gap:0 var(--sp-4);list-style:none;padding-left:0;margin:2px 0 0}
+html[data-app="ready"] .rel-ch:not(.all) .rel-x{display:none}
+html:not([data-app="ready"]) .rel-more{display:none}
+.rel-more{justify-self:start}
+@media (max-width:640px){ .rel .rel-ch li{display:flex;align-items:center;gap:var(--sp-2)} .rel-more,.lp-more{min-height:44px} }
+/* /x/ on a phone: its toolbar holds only the Filter button; the home page's two-column grid left an empty column and gap in front of it (the button sat 8px in from the heading) */
+@media (max-width:640px){ .xbar .toolbar{display:flex} }
