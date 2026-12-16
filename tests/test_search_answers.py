@@ -132,7 +132,7 @@ class SearchAnswers(unittest.TestCase):
                         self.assertIn('No public plan has been found' if lang == 'en' else '没有查到公开计划', a)
                     # facts, never a verdict: the word is in the question only (and in the denial "not a security rating")
                     self.assertEqual(B.banned_words(a), [], a)
-                    self.assertNotRegex(a.replace('不是安全评级', '').replace("isn't a security rating", ''), r'(?i)\b(safe|secure|insecure|unsafe)\b|安全|不安全')
+                    self.assertNotRegex(a.replace("isn't a security rating", ''), r'(?i)\b(safe|secure|insecure|unsafe)\b|安全|不安全')
 
     def test_bitcoin_says_what_is_and_is_not_there(self):
         en = shown(read(self.site, 'chains/bitcoin'))
@@ -141,7 +141,7 @@ class SearchAnswers(unittest.TestCase):
         self.assertIn('6.04 million BTC (30.2% of issued supply)', en)
         zh = shown(read(self.site, 'zh/chains/bitcoin'))
         self.assertIn('比特币主网还没有抗量子签名，目前处于阶段 2（提案）。', zh)
-        self.assertIn('这里只记录已经上线的内容，不是安全评级。', zh)
+        self.assertIn('这里只记录已经上线的内容，不作评级。', zh)
 
     def test_a_chain_page_still_has_one_description_and_title(self):
         for lang, pre in LANGS:

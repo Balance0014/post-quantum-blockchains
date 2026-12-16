@@ -485,7 +485,7 @@ BANNED_EN = re.compile(r'\b(safe|safely|safety|guarantee[sd]?|quantum[- ]proof|u
 BANNED_ZH = re.compile(r'安全(?!审计|认证|官)|防量子|买入|卖出|目标价|抄底|稳赚|官方提案库')
 # the one place the word may stand unquoted: the question a searcher types ("Is Bitcoin quantum safe?", 比特币量子安全吗？), which a
 # chain page's FAQ asks in the searcher's words and answers with facts (safe_answer); never an answer or a verdict
-QUOTED = re.compile(r'quantum safe\?|量子安全吗？|不是安全评级|"[^"]*"|“[^”]*”|「[^」]*」|‘[^’]*’|美国国家安全局|国家安全系统|国家安全备忘录|英国国家网络安全中心|网络安全中心|美国网络安全与基础设施安全局')
+QUOTED = re.compile(r'quantum safe\?|量子安全吗？|"[^"]*"|“[^”]*”|「[^」]*」|‘[^’]*’|美国国家安全局|国家安全系统|国家安全备忘录|英国国家网络安全中心|网络安全中心|美国网络安全与基础设施安全局')
 
 
 def banned_words(text):
@@ -2359,8 +2359,8 @@ def safe_answer(v, nm, lang):
                 i = max((i for i, ch in enumerate(x) if ch == '，' and i < LINE_MAX['zh']), default=x.index('，'))
                 lines.append(x[:i] + '。'); x = x[i + 1:]
             lines.append(x)
-        return f'{n}量子安全吗？', lines + ['这里只记录已经上线的内容，不是安全评级。']
-    ps = nm + ("'" if nm.endswith('s') else "'s")
+        return f'{n}量子安全吗？', lines + ['这里只记录已经上线的内容，不作评级。']
+    ps = nm + "'s"
     first = (f'No post-quantum signature is live on {ps} mainnet yet.' if s < 3 else
              f'Post-quantum signatures are live on {ps} public testnet, not yet on mainnet.' if s == 3 else
              f'Holders can use post-quantum signatures on {ps} mainnet, as an opt-in.' if s == 4 else

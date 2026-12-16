@@ -33,7 +33,7 @@ test.describe('Search answers', () => {
     const faq = (await ld(page)).find((j) => j['@type'] === 'FAQPage');
     const item = faq.mainEntity.find((x) => x.name === q);
     expect(item.acceptedAnswer.text).toBe(dd);
-    expect(dd.replace('不是安全评级', '')).not.toMatch(/\b(is|are) (quantum[- ])?safe\b|不安全|是安全/i);
+    expect(dd).not.toMatch(/\b(is|are) (quantum[- ])?safe\b|不安全|是安全/i);
     expect(await noSideScroll(page)).toBe(true);
   });
 
