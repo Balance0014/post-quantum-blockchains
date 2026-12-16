@@ -458,7 +458,8 @@ test.describe('Home', () => {
     await expect(page.locator('#dz-res')).toContainText('Bernstein');
     await expect(page.locator('#dz-res')).toBeInViewport();
     expect(new URL(page.url()).pathname, 'the results show in place, on the same page').toBe(new URL(url).pathname);
-    expect(new URL(page.url()).searchParams.get('q'), 'the name looked up is in the address (0.7.8 第 11 条)').toBe('Bernstein');
+    // the address is written once the phone menu's own history step has finished (setURL waits for it), so it may follow the results by a moment
+    await expect.poll(() => new URL(page.url()).searchParams.get('q'), { message: 'the name looked up is in the address (0.7.8 第 11 条)' }).toBe('Bernstein');
   });
 
   test('Question cards: each list folds open and closed, in place', async ({ page, phone }) => {

@@ -2406,3 +2406,5 @@ details.dref > summary h2{font-size:var(--t-md,16px)}
 /* a printout shows every section at once (lazy drawing is for the screen only) */
 @media print{.layer + .layer,.figs,#fig-algo,footer.site{content-visibility:visible}}
 .cmp-sum tr[hidden]{display:none}
+@media (max-width:640px){.rel-rows .rel-c{position:relative;z-index:2}}
+@media (max-width:640px){.tl .l2 a{display:inline-block;padding-block:14px;margin-block:-14px;position:relative;z-index:1}.card-src li{min-height:44px;display:flex;align-items:center}}
