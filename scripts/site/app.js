@@ -2497,7 +2497,7 @@ function renderHome() {
       <div class="showall" id="showall"${tb.total > FIRST ? "" : " hidden"}><button type="button" class="btn" aria-expanded="false" aria-controls="tbody">${esc(L("show_all")(tb.total))}</button><noscript><a class="btn" href="${D.base}data/chains.csv">chains.csv</a></noscript></div>
       <p class="sub-l"><a href="${URL_SUBMIT}" target="_blank" rel="noopener">${esc(L("sub_h"))}${SEP(L("sub_h"))}${esc(L("foot_btn_submit"))} ↗</a></p>
     </section>
-    ${D.ans ? `<section class="hq-ans" aria-labelledby="hq-ans-h"><h2 id="hq-ans-h">${esc(D.ans.q)}</h2>${D.ans.a.map((x) => Array.isArray(x) ? `<ul class="hq-n">${x.map((n) => `<li>${esc(n)}</li>`).join("\n")}</ul>` : `<p>${esc(x)}</p>`).join("\n")}<a href="${href("view/")}">${esc(L("ans_go"))} →</a></section>` : ""}
+    ${D.ans ? `<section class="layer" aria-labelledby="hq-ans-h"><div class="fig hq-ans"><div class="fig-h"><h2 id="hq-ans-h">${esc(D.ans.q)}</h2></div><div class="fig-b">${D.ans.a.map((x) => Array.isArray(x) ? `<ul class="hq-n">${x.map((n) => `<li><a href="${chainURL(n.id)}">${esc(n.name)}</a>${esc(n.sep)}</li>`).join("")}</ul>` : typeof x === "string" ? `<p>${esc(x)}</p>` : `<p class="note-small">${esc(x.small)}</p>`).join("\n")}<p class="hq-go"><a href="${href("view/")}">${esc(L("ans_go"))}\u00a0→</a></p></div></div></section>` : ""}
     <section id="charts" class="layer" aria-labelledby="charts-h">
       ${secH("charts", "", L("charts_h"), "")}
       <div id="chartsb">${chartsHTML()}</div>

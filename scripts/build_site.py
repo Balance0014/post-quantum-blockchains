@@ -2294,43 +2294,47 @@ def join_names(names, lang):
 
 
 def flat(parts, lang='en'):
-    """An answer given as lines (a string each, or a list of strings: names shown as a row) as one text: the FAQPage's answer.
-    The page shows each line as a block of its own, so every line stays short (the text density limits, scripts/density.py)."""
-    return ('' if lang == 'zh' else ' ').join(x if isinstance(x, str) else ('' if lang == 'zh' else ' ').join(x) for x in parts)
+    """An answer given as lines as one text: the FAQPage's answer and llms.txt's. A line is a sentence (a string), a row of
+    linked names (a list of {'name', 'sep', 'id'}: the names with their separators) or the small date line ({'small': text}).
+    English lines are joined with a space, Chinese ones with nothing."""
+    zh = lang == 'zh'
+    one = lambda x: x if isinstance(x, str) else x['small'] if isinstance(x, dict) else ''.join(n['name'] + n['sep'] for n in x) if zh else ' '.join(n['name'] + n['sep'] for n in x)
+    return ('' if zh else ' ').join(one(x) for x in parts)
 
 
 def home_answer(views, head, asof, lang):
     """The home page's answer to the question people type, from the same counts as the page's headline (headline): how many
-    chains let holders use post-quantum signatures on mainnet today and on what terms, which major chains do, and where Bitcoin
-    and Ethereum stand. Returns (question, lines): the page shows both, each line in a block of its own (a list is a row of
-    names), and its FAQPage says the same words."""
+    chains let holders use post-quantum signatures on mainnet today and on what terms, which major chains do, where Bitcoin
+    and Ethereum stand, and the date. Returns (question, lines): one complete sentence per line, the names of the major chains
+    in a row of links of their own under the sentence that introduces them (the whole sentence would be over the text density
+    limit), the date as a small line. The page shows each line in a block of its own and its FAQPage says the same words."""
     zh = lang == 'zh'
     nm = lambda x: x['zh'] if zh else x['en']
-    names = [nm(x) for x in head['usable_top']]
-    # the two largest chains that need upgrading (Bitcoin and Ethereum today), whatever their market-cap ranks
-    big = [{'en': v['name'], 'zh': v['zh_name'] or v['name'], 'stage': v['stage']}
-           for v in sorted((v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade'), key=lambda v: v['rank'])[:2]]
+    major = sorted((v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade'), key=lambda v: v['rank'])
+    usable = [v for v in major if v['stage'] >= 4]
+    names = [{'name': v['zh_name'] or v['name'] if zh else v['name'], 'id': v['id']} for v in usable]
+    k = len(names)
+    for i, x in enumerate(names):  # the separators: "、" in Chinese, ", " and "and" in English, a full stop after the last
+        x['sep'] = ('。' if i == k - 1 else '、') if zh else ('.' if i == k - 1 else ' and' if i == k - 2 else ',')
+    big = [{'en': v['name'], 'zh': v['zh_name'] or v['name'], 'stage': v['stage']} for v in major[:2]]
     label = lambda st: STAGE_NAMES[lang][st]
-    n, k, top = len(views), len(names), head['top']
+    n, top, use, d, o = len(views), len(major), head['use'], head['default'], head['optin']
     # one sentence for Bitcoin and Ethereum when they are at the same early step (nothing live), a sentence each otherwise
     same = len(big) == 2 and big[0]['stage'] == big[1]['stage'] and big[0]['stage'] <= 2
     st = big[0]['stage']
     if zh:
-        tail = ([f'{nm(big[0])}和{nm(big[1])}都在阶段 {st}（{label(st)}），主网还没有抗量子签名。'] if same else
-                ['；'.join(f'{nm(x)}在阶段 {x["stage"]}（{label(x["stage"])}）' for x in big) + '。'])
-        lines = [f'截至 {asof}，收录的 {n} 条链里，',
-                 f'有 {head["use"]} 条的主网能用抗量子签名：{head["default"]} 条默认使用，{head["optin"]} 条要自己选用。']
-        lines += [f'还在用传统签名的 {top} 条主流链里，有 {k} 条在主网提供：', [f'{x}{"。" if i == k - 1 else "、"}' for i, x in enumerate(names)]] if names else \
-                 [f'还在用传统签名的 {top} 条主流链里，主网上还没有一条提供。']
-        return '哪些区块链抗量子？', lines + tail
-    tail = ([f'{nm(big[0])} and {nm(big[1])} are both at stage {st} ({label(st)}):', 'nothing post-quantum is live on either mainnet.'] if same else
-            ['; '.join(f'{nm(x)} is at stage {x["stage"]} ({label(x["stage"])})' for x in big) + '.'])
-    lines = [f'As of {say_date(asof, lang)}, {head["use"]} of {n} chains let holders use post-quantum signatures on mainnet.',
-             f'{head["default"]} do so by default and {head["optin"]} as an opt-in.']
-    row = [f'{x},' for x in names[:-2]] + ([f'{names[-2]} and'] if k >= 2 else []) + ([f'{names[-1]}.'] if k else [])
-    lines += [f'Among the {top} major chains still on classical signatures, {k} offer them on mainnet:', row] if names else \
-             [f'None of the {top} major chains still on classical signatures offers them on mainnet.']
-    return 'Which blockchains are quantum-resistant?', lines + tail
+        tail = (f'{nm(big[0])}和{nm(big[1])}都在阶段 {st}（{label(st)}），主网还没有。' if same else
+                '；'.join(f'{nm(x)}在阶段 {x["stage"]}（{label(x["stage"])}）' for x in big) + '。')
+        lines = [f'{n} 条链里，{use} 条的主网能用抗量子签名。', f'{d} 条默认使用，{o} 条要自己选用。']
+        lines += [f'还在用传统签名的 {top} 条主流链里，有 {k} 条能用：', names] if names else [f'还在用传统签名的 {top} 条主流链里，还没有一条能用。']
+        return '哪些区块链抗量子？', lines + [tail, {'small': f'数据截至 {asof}。'}]
+    tail = (f'{nm(big[0])} and {nm(big[1])} are both at stage {st} ({label(st)}), with nothing live on mainnet.' if same else
+            '; '.join(f'{nm(x)} is at stage {x["stage"]} ({label(x["stage"])})' for x in big) + '.')
+    lines = [f'{use} of {n} chains let holders use post-quantum signatures on mainnet.',
+             f'{d} {"uses" if d == 1 else "use"} them by default; {o} {"offers" if o == 1 else "offer"} them as an opt-in.']
+    lines += [f'Of the {top} major chains still on classical signatures, {k} {"offers" if k == 1 else "offer"} them:', names] if names else \
+             [f'None of the {top} major chains still on classical signatures offers them.']
+    return 'Which blockchains are quantum-resistant?', lines + [tail, {'small': f'Data as of {say_date(asof, lang)}.'}]
 
 
 LINE_MAX = {'en': 90, 'zh': 40}  # the longest visible explanation line (scripts/density.py), so every line of an answer fits it

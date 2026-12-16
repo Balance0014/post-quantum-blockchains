@@ -14,12 +14,12 @@ test.describe('Search answers', () => {
     await expect(block.locator('h2')).toHaveText(lang === 'zh' ? '哪些区块链抗量子？' : 'Which blockchains are quantum-resistant?');
     const faq = (await ld(page)).find((j) => j['@type'] === 'FAQPage');
     expect(faq.mainEntity).toHaveLength(1);
-    expect((await block.evaluate((el, zh) => [...el.querySelectorAll(':scope > p, :scope > ul')].map((n) => (n.tagName === 'UL' ? [...n.children].map((li) => li.textContent.trim()).join(zh ? '' : ' ') : n.textContent.trim())).join(zh ? '' : ' '), lang === 'zh')).replace(/\s+/g, ' ').trim()).toBe(faq.mainEntity[0].acceptedAnswer.text);
+    expect((await block.evaluate((el, zh) => [...el.querySelectorAll('.fig-b > p:not(.hq-go), .fig-b > ul')].map((n) => (n.tagName === 'UL' ? [...n.children].map((li) => li.textContent.trim()).join(zh ? '' : ' ') : n.textContent.trim())).join(zh ? '' : ' '), lang === 'zh')).replace(/\s+/g, ' ').trim()).toBe(faq.mainEntity[0].acceptedAnswer.text);
     // the first screen is as it was: the block starts below it
     const top = await block.evaluate((el) => el.getBoundingClientRect().top);
     expect(top).toBeGreaterThan(page.viewportSize().height);
     // it links to the status list
-    await block.locator('a').click();
+    await block.locator('.hq-go a').click();
     await expect(page).toHaveURL(/\/view\/$/);
     expect(await noSideScroll(page)).toBe(true);
   });

@@ -42,9 +42,9 @@ def shown_lines(fragment, lang, tight=False):
     """The lines of an answer block as a reader sees them: each <p> is a line, each <ul> a row of names (joined without a
     space in Chinese), lines joined by one space: the text the page's FAQPage must equal."""
     out = []
-    for m in re.finditer(r'<ul[^>]*>(.*?)</ul>|<p>(.*?)</p>', fragment, re.S):
+    for m in re.finditer(r'<ul[^>]*>(.*?)</ul>|<p[^>]*>(.*?)</p>', fragment, re.S):
         if m.group(1) is not None:
-            out.append(('' if lang == 'zh' else ' ').join(text_of(x) for x in re.findall(r'<li>(.*?)</li>', m.group(1), re.S)))
+            out.append(('' if lang == 'zh' else ' ').join(re.sub(r'<[^>]+>', '', x).strip() for x in re.findall(r'<li>(.*?)</li>', m.group(1), re.S)))
         else:
             out.append(text_of(m.group(2)))
     return ('' if tight and lang == 'zh' else ' ').join(out)
@@ -81,12 +81,12 @@ class SearchAnswers(unittest.TestCase):
                 faqs = [b for b in blocks(page) if b['@type'] == 'FAQPage']
                 self.assertEqual(len(faqs), 1)
                 (q,) = faqs[0]['mainEntity']
-                block = re.search(r'<section class="hq-ans".*?</section>', page, re.S).group(0)
+                block = re.search(r'<div class="fig hq-ans">.*?</section>', page, re.S).group(0)
                 self.assertEqual(text_of(re.search(r'<h2[^>]*>(.*?)</h2>', block, re.S).group(1)), q['name'])
-                self.assertEqual(shown_lines(block.split('</h2>')[1].split('<a ')[0], lang, tight=True), q['acceptedAnswer']['text'])
+                self.assertEqual(shown_lines(block.split('</h2>')[1].split('<p class="hq-go">')[0], lang, tight=True), q['acceptedAnswer']['text'])
                 self.assertEqual(faqs[0]['dateModified'], self.asof)
                 self.assertEqual(q['name'], 'Which blockchains are quantum-resistant?' if lang == 'en' else '哪些区块链抗量子？')
-                self.assertLessEqual(len(re.findall(r'<section class="hq-ans"', page)), 1, 'one compact block, no more')
+                self.assertLessEqual(len(re.findall(r'class="fig hq-ans"', page)), 1, 'one compact block, no more')
 
     def test_home_answer_numbers_equal_the_data(self):
         views = B.site_views()[4]
@@ -97,12 +97,14 @@ class SearchAnswers(unittest.TestCase):
             nm = lambda v: v['zh_name'] if lang == 'zh' and v['zh_name'] else v['name']
             with self.subTest(lang=lang):
                 if lang == 'en':
-                    self.assertIn(f'As of {B.say_date(self.asof, "en")}, {self.use} of {len(self.chains)} chains let holders use post-quantum', a)
-                    self.assertIn(f'{self.n[5]} do so by default and {self.n[4]} as an opt-in', a)
-                    self.assertIn(f'Among the {len(major)} major chains still on classical signatures, {len(usable)} offer them on mainnet', a)
+                    self.assertIn(f'{self.use} of {len(self.chains)} chains let holders use post-quantum signatures on mainnet.', a)
+                    self.assertIn(f'{self.n[5]} use them by default; {self.n[4]} offer them as an opt-in.', a)
+                    self.assertIn(f'Of the {len(major)} major chains still on classical signatures, {len(usable)} offer them:', a)
+                    self.assertTrue(a.endswith(f'Data as of {B.say_date(self.asof, "en")}.'), a)
                 else:
-                    self.assertIn(f'截至 {self.asof}，收录的 {len(self.chains)} 条链里，有 {self.use} 条的主网能用抗量子签名：{self.n[5]} 条默认使用，{self.n[4]} 条要自己选用。', a)
-                    self.assertIn(f'还在用传统签名的 {len(major)} 条主流链里，有 {len(usable)} 条在主网提供：', a)
+                    self.assertIn(f'{len(self.chains)} 条链里，{self.use} 条的主网能用抗量子签名。{self.n[5]} 条默认使用，{self.n[4]} 条要自己选用。', a)
+                    self.assertIn(f'还在用传统签名的 {len(major)} 条主流链里，有 {len(usable)} 条能用：', a)
+                    self.assertTrue(a.endswith(f'数据截至 {self.asof}。'), a)
                 for v in usable:
                     self.assertIn(nm(v), a)
                 for v in major[:2]:
@@ -206,7 +208,7 @@ class SearchAnswers(unittest.TestCase):
                     self.assertIn(f"({self.n[5]} by default, {self.n[4]} as an opt-in); {self.n[3]} are on a public testnet only, {self.n[2]} have a proposal, "
                                   f"{self.n[1]} are at research and {self.n[0]} have nothing public", head[0])
                 else:
-                    self.assertIn(f'收录的 {n} 条链里，有 {use} 条的主网能用抗量子签名', head[0])
+                    self.assertIn(f'{n} 条链里，{use} 条的主网能用抗量子签名', head[0])
                     self.assertIn(f"{use} 条主网上持币人今天就能用（{self.n[5]} 条默认使用，{self.n[4]} 条需要自己选用）；{self.n[3]} 条只在测试网上，{self.n[2]} 条只有提案，"
                                   f"{self.n[1]} 条只有研究，{self.n[0]} 条暂无公开进展", head[0])
                 self.assertIn(self.asof, head[0])
