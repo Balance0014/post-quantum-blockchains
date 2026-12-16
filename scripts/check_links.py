@@ -48,6 +48,10 @@ NO_REQUEST_HOSTS = {'x.com', 'www.x.com', 'mobile.x.com', 'twitter.com', 'www.tw
 SKIP_KEYS = {'probe', 'check', 'license'}  # network probes, and our own license block (not a source)
 UA = 'post-quantum-blockchains-link-check/1.0 (+https://github.com/Balance0014/post-quantum-blockchains)'
 PER_HOST = 1  # requests to one host go one at a time (some hosts rate-limit parallel requests)
+# ... except GitHub: 470 of the ~970 links are GitHub links, all answered by api.github.com or raw.githubusercontent.com, so one at a time
+# made them the long pole of the job (up to 29 minutes on 12-16). Both take parallel requests with a token (the API's limit is
+# far above 8 at once and 470 requests); every other host stays at one.
+PER_HOST_LIMIT = {'api.github.com': 8, 'raw.githubusercontent.com': 8}
 CTX = ssl.create_default_context()
 if os.path.exists('/etc/ssl/cert.pem'):  # macOS Python ships without a CA bundle
     CTX.load_verify_locations('/etc/ssl/cert.pem')
@@ -138,7 +142,7 @@ def allowlist():
 
 def host_slot(host):
     with _host_guard:
-        return _host_locks.setdefault(host, threading.BoundedSemaphore(PER_HOST))
+        return _host_locks.setdefault(host, threading.BoundedSemaphore(PER_HOST_LIMIT.get(host, PER_HOST)))
 
 
 def github_api(url):
