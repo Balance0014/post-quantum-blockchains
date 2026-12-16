@@ -850,7 +850,7 @@ Object.assign(UI.zh, {
   x_s: ["条链", "个账号", "条原帖", "近 30 天"], x_s_h: (n) => `近 ${n} 天`,
   x_fact: (c, u, r, br, top, tt, tu, nat) => `近 90 天有帖子的 ${c} 条链里，主网已有抗量子签名的 ${u} 条（其中原生抗量子链 ${nat} 条），还没有的 ${r} 条（${br}）；CoinGecko 前 ${D.top_n} 里需要升级的 ${top} 条里有 ${tt} 条在 X 上谈，其中主网已有的 ${tu} 条。`,
   x_stage_short: ["暂无公开进展", "研究", "提案", "测试网"],
-  x_roles_h: (n) => `这 ${n} 条帖子是谁发的`, x_k: (d) => ["条帖子（全部）", `条（近 ${d} 天）`, "条（近 30 天）"], x_k_sub: (a, ch) => `${a} 个账号 · ${ch} 条链`, x_k_share: (p) => `占全部帖子的 ${p}%`, x_clab: "链", x_call: "全部链", pk_ph: "输入搜索", pk_none: (q) => `没有找到“${q}”`, pk_n: (n) => `${n} 个选项`, pk_clear: (l) => `清除${l}`, x_more: (n) => `再显示 ${n} 条`, x_s_sub: (a, c, m) => `来自 ${c} 条链的 ${a} 个账号，其中近 30 天 ${m} 条。`,
+  x_roles_h: (n) => `这 ${n} 条帖子是谁发的`, x_k: (d) => ["条帖子（全部）", `条（近 ${d} 天）`, "条（近 30 天）"], x_k_sub: (a, ch) => `${a} 个账号 · ${ch} 条链`, x_k_share: (p) => `占总数 ${p}%`, x_clab: "链", x_call: "全部链", pk_ph: "输入搜索", pk_none: (q) => `没有找到“${q}”`, pk_n: (n) => `${n} 个选项`, pk_clear: (l) => `清除${l}`, x_more: (n) => `再显示 ${n} 条`, x_s_sub: (a, c, m) => `来自 ${c} 条链的 ${a} 个账号，其中近 30 天 ${m} 条。`,
   x_all: "全部", x_count: (n) => `${n} 条`, x_filter: "帖子类型",
   x_list_h: (d) => `${d} 以来的全部帖子，新的在上`, x_jump: "按月跳转", x_mlab: "月份", x_more_n: (n) => `另有 ${n} 个`, x_less: "收起", x_fs_done: (n) => `看这 ${n} 条`, x_mall: "全部月份", x_mo: (m, n) => `${m}（${n}）`, x_month: (y, m) => `${y} 年 ${m} 月`, x_month_s: (y, m) => `${y} 年 ${m} 月`, x_month_o: (y, m, n) => `${y} 年 ${m} 月（${n}）`,
   x_role: { official: "官方", founder_core: "创始人或核心开发者", proposal_author: "提案作者", researcher: "研究者", kol: "评论者", community: "社区贡献者" },
