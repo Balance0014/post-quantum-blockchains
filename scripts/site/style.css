@@ -2022,6 +2022,7 @@ main:focus{outline:none}
 .lp-tab .lp-t{color:var(--ink-2)} /* 12-09: titles wrap, never cut */
 .lp-tab .lp-s{font-size:var(--t-xs);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:0}
 .lp-tab tr.np .lp-t{color:var(--ink-3)}
+.lp-tab .lp-names{display:block;margin-top:4px;font-size:var(--t-xs);line-height:1.7}.lp-tab .lp-names a{color:var(--ink-2)}
 @media (max-width:760px){
   .lp-tab,.lp-tab tbody{display:block}.lp-tab colgroup,.lp-tab thead{display:none}
   .lp-tab tr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}

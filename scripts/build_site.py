@@ -767,7 +767,8 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'net': {'status': n.get('status', 'unknown'), 'q': (b.get('queried_at_utc') or net.get('checked_at_utc')), 'run': net.get('checked_at_utc'), 'threshold': n.get('threshold_min'), 'block': block, 'code': code,
                 'reason': c['network'].get('no_probe_reason'), 'own': c['network'].get('source_kind'), 'check': xchk},
         'timeline': [{'date': m.get('date'), 'type': m['type'], 'grade': m.get('grade', 'primary'), 'en': m['name'], 'zh': m.get('zh'),
-                      'status': m.get('status'), 'url': m.get('source_url'), 'arc': archived(m.get('source_url')), 'checked': bool(m.get('checked')), 'np': m.get('progress') is False}
+                      'status': m.get('status'), 'url': m.get('source_url'), 'arc': archived(m.get('source_url')), 'checked': bool(m.get('checked')), 'np': m.get('progress') is False,
+                      'grp': m.get('group')}
                      for m in c.get('milestones', []) if m.get('verified', True)],
         'closed': [{'date': x.get('date'), 'en': x['name'], 'zh': x.get('zh'), 'url': x.get('url')} for x in c.get('closed_unmerged') or []],
         'nothing': c.get('nothing_public'), 'tool': c.get('pq_tool'),
@@ -2395,11 +2396,28 @@ def list_ld(views, lang, asof, url, origin_path):
 
 
 def recent_events(views, upto, days=90):
-    """Latest milestones: every chain's dated timeline events in the last `days` days to `upto`, newest first (the chain pages' records)."""
+    """Latest milestones: every chain's dated timeline events in the last `days` days to `upto`, newest first (the chain pages' records).
+    A row that carries a `group` text (en and zh, with {n}) and is not counted as progress is shown once for all the chains that
+    have the same date, the same source and the same group text, when there are two or more: one line with the count and the chains
+    by name, made from the data (0.7.11: the 15 chains that signed the same joint letter). Chain pages keep their own rows."""
     lo = (date.fromisoformat(upto) - timedelta(days=days)).isoformat()
-    out = [{'id': v['id'], 'date': t['date'], 'type': t['type'], 'en': t['en'], 'zh': t.get('zh'), 'url': t.get('url'), 'np': t.get('np')}
+    out = [{'id': v['id'], 'date': t['date'], 'type': t['type'], 'en': t['en'], 'zh': t.get('zh'), 'url': t.get('url'), 'np': t.get('np'), 'grp': t.get('grp')}
            for v in views for t in v['timeline'] if t.get('date') and len(t['date']) == 10 and lo < t['date'] <= upto]
-    return sorted(out, key=lambda x: (x['date'], x['id']), reverse=True)
+    sets = {}
+    for e in out:
+        if e['np'] and e['grp']:
+            sets.setdefault((e['date'], e['url'], json.dumps(e['grp'], sort_keys=True)), []).append(e)
+    rows = []
+    for e in out:
+        g = e.pop('grp')
+        k = (e['date'], e['url'], json.dumps(g, sort_keys=True)) if g and e['np'] else None
+        if k and len(sets[k]) > 1:
+            if sets[k][0] is not e:
+                continue
+            n = len(sets[k])
+            e = {**e, 'en': g['en'].format(n=n), 'zh': g['zh'].format(n=n), 'ids': [x['id'] for x in sets[k]]}
+        rows.append(e)
+    return sorted(rows, key=lambda x: (x['date'], x['id']), reverse=True)
 
 
 def release_diff(views, release, hist):
