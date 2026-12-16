@@ -2124,7 +2124,7 @@ function stackHTML(top) {
     return `<li class="srow s${s}"><button type="button" class="sr-b" aria-expanded="false" aria-controls="sr-p${s}"><span class="sr-l">${badge(s)}</span><span class="sr-bar"><i style="width:${Math.max(2, (by[s] / max) * 100).toFixed(1)}%"></i></span><b class="sr-n">${by[s]}</b>${ICON_CHEV}</button>
       <div class="sr-p" id="sr-p${s}"${s >= 2 ? " data-shot-open" : ""} hidden><p class="sr-cl">${cs.map((c) => `<a href="${chainURL(c.id)}">${esc(name(c))}</a>`).join(lang === "zh" ? "、" : ", ")}</p><a class="sr-go" href="#chains?scope=top&amp;stage=${s}">${esc(L("st_go")(by[s]))} <span aria-hidden="true">→</span></a></div></li>`;
   }).join("");
-  return fig({ id: "fig-stages", say: { k: live, n: top.length }, h: "h2", title: L("st_title")(live, top.length), sub: esc(L("st_scope")()) + (top.some((c) => c.stage >= 4 && c.id === "starknet") ? ` ${esc(L("en_up_cav")(live, top.filter((c) => c.stage >= 4).every((c) => c.audit === "none_found")))}` : ""), csv: "chart-top-stages.csv",
+  return fig({ id: "fig-stages", say: { k: live, n: top.length }, h: "h2", title: L("st_title")(live, top.length), sub: esc(L("st_scope")()) + (top.some((c) => c.stage >= 4 && c.id === "starknet") ? `${lang === "zh" ? "" : " "}${esc(L("en_up_cav")(live, top.filter((c) => c.stage >= 4).every((c) => c.audit === "none_found")))}` : ""), csv: "chart-top-stages.csv",
     src: `${SRC_CHAINS} · ${esc(L("mcap_src")(fmtDate(D.mcap_date)))}`,
     hint: L("st_hint"), body: `<ul class="srows">${rows}</ul>` });
 }

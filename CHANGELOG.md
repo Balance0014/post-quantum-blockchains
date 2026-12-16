@@ -2,6 +2,19 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.14 — December 16, 2026
+
+**In short**
+- Redesign pass, no data change: no stage, rating rule or sourced fact moved. Repeats, dead weight and inconsistent controls came out so a first-time visitor finds things faster.
+- Home: the answer is one sentence with three linked numbers (69 major chains, 6 with post-quantum signatures on mainnet, 24 native) and one "?" for the definitions; one card for native chains instead of two; the chains table has its count beside its heading; "Check a coin" appears in the header only once the page's own search has scrolled away.
+- One name per page: "Updates" for the list that was "Latest milestones" (menu, heading, title); the version archive pages are noindex, out of the sitemap, reachable from /verify/; the 404 page has one way to each place.
+- Text cuts: eyebrows, duplicate lines and per-row "Not counted as progress" tags are gone (grey rows say it once, in the column's definition); the disclaimer is stated once, in the footer.
+- Feel: hover styles only where a device hovers, every press answers, links outside running text have a 44 px hit area on a phone, the chain page's contents bar slides away on scroll down, terms in tables are not tab stops.
+- Time: stage changes show the day the event happened, with the rating day second; a planned mainnet event is tagged "Planned", not "Mainnet"; the home sparkline ends on the day of its figure.
+- Share images: the home card counts the same 69 major chains as the page; the attention card gives the fall on the 7 days before and never rounds 4.5 up to 5; the /view/ card says "grouped by what holders can do", not "sorted by progress".
+- Images drawn in the browser wait for the web fonts at most 3 seconds, then draw in the system font; the box says "Drawing…" meanwhile, and says what to do if the drawing fails.
+- Data and use: `data/chains/index.json` gains `major` (the count equals the home number; checked on every build), `coverage` and `post_quantum_mainnet_since`; `group` is documented as legacy. llms.txt opens with a literal command for one chain's stage. Where a stage 4 or 5 chain has no date in its primary sources the table says "Date not found".
+
 ## 0.7.13 — December 16, 2026
 
 **In short**
