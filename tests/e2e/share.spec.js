@@ -90,6 +90,15 @@ test.describe('Share this page', () => {
     expect(bad).toEqual([]);
   });
 
+  test('The milestones chart shares the same number its own scope line states, in both languages (12-16)', async ({ page, u, lang }) => {
+    await page.goto(u('milestones/'));
+    const f = page.locator('figure#fig-since');
+    const t = await f.locator('.share-pop [data-shu]').first().evaluate((x) => x.dataset.t);
+    const scope = (await f.evaluate((x) => x.textContent)).match(lang === 'zh' ? /阶段\s*4、5\s*的\s*(\d+)\s*条/ : /the (\d+) chains at stage 4 or 5/);
+    expect(scope, 'the scope line').not.toBeNull();
+    expect(t.match(/\d+/)[0], t).toBe(scope[1]);
+  });
+
   test('A chart menu: platforms first, then the page URL with the chart anchor; citation and data below', async ({ page, u }) => {
     await page.goto(u(''));
     const fig = page.locator('figure.fig[id]').first();

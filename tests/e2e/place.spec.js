@@ -71,7 +71,9 @@ test.describe('The reader\'s place never flashes', () => {
       if (c.pick) await expect(page.locator(`.xbar [data-xc="${c.picked}"]`)).toHaveAttribute('aria-pressed', 'true');
       if (c.unfold) await expect(page.locator('.mf.open'), 'the charts the reader opened are open again').toHaveCount(c.opened);
       if (c.q) expect(decodeURIComponent(new URL(page.url()).hash)).toContain('stage=5');
-      // 2. Back to the first language
+      // 2. away and Back (the language switch takes the place of its entry and adds none, 12-16, so Back from the other language
+      // goes where Back went from the first; this is Back to the page the switch opened)
+      await page.goto(u('method/'));
       await page.goBack();
       fr = await shownFrames(page);
       expect(fr.filter((f) => f.y < 300), 'frames that showed the top after Back').toEqual([]);

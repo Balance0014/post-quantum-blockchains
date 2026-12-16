@@ -1,0 +1,428 @@
+{
+ "date": "2026-12-16",
+ "kind": "corrections",
+ "version": "0.7.10",
+ "about": "Facts corrected in data version 0.7.10, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Written by hand, not by the patrol.",
+ "title": {
+  "en": "What changed in 0.7.10",
+  "zh": "0.7.10 有什么变化"
+ },
+ "chains": [
+  {
+   "chain": "provenance",
+   "short": {
+    "en": "stage 0 → 1, migration plan published",
+    "zh": "阶段 0 → 1，发布了迁移计划"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 1, was 0: the migration plan of 2026-12-09 is a roadmap on the project's own channel, which is enough for stage 1 and no more; no code or release.",
+     "zh": "阶段 1，原为 0：2026-12-09 的迁移计划是项目自己渠道发布的路线图，只够到阶段 1；没有代码或版本。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 9 Dec 2026 row: Post-Quantum Migration Plan.",
+     "zh": "补上 2026-12-09 一行：抗量子迁移计划。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 9 Dec 2026.",
+     "zh": "现为 2026-12-09。"
+    }
+   ]
+  },
+  {
+   "chain": "beldex",
+   "short": {
+    "en": "stage stays 0, text updated",
+    "zh": "阶段仍为 0，文字更新"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "Added the 7 Dec 2026 Beldex article: it says SLH-DSA is being explored. Exploring is not a roadmap, so the stage stays 0; the text no longer says nothing was found.",
+     "zh": "补上 Beldex 2026-12-07 的文章：称在探索 SLH-DSA。探索不算路线图，阶段仍为 0；文字不再写「未找到」。"
+    }
+   ]
+  },
+  {
+   "chain": "tron",
+   "short": {
+    "en": "stage 3, post-quantum code merged on an unreleased branch",
+    "zh": "阶段 3，抗量子代码合入未发布分支"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 7 Dec 2026 row: Nile build GreatVoyage-Nile-v4.8.3-PQ1-build1 keeps both signature schemes.",
+     "zh": "补上 2026-12-07 一行：Nile 版本 GreatVoyage-Nile-v4.8.3-PQ1-build1 保留两种签名方案。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 8 Dec 2026 row: java-tron #7149 merged into the release_post_quantum branch.",
+     "zh": "补上 2026-12-08 一行：java-tron #7149 合并进 release_post_quantum 分支。"
+    },
+    {
+     "field": "note",
+     "en": "The note now says the code sits on an unreleased branch and names the latest mainnet release.",
+     "zh": "说明改为：代码在未发布分支上，并写明最新主网版本。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 8 Dec 2026.",
+     "zh": "现为 2026-12-08。"
+    }
+   ]
+  },
+  {
+   "chain": "monero",
+   "short": {
+    "en": "stage stays 1, open design discussions",
+    "zh": "阶段仍为 1，设计讨论仍在"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage text: open design discussions exist (#159, #167); the text no longer says there is no proposal. Nothing is adopted and there is no code, so the stage stays 1.",
+     "zh": "阶段文字：已有公开的设计讨论（#159、#167），不再写「没有提案」。没有被采纳的提案，也没有代码，阶段仍为 1。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 5 Dec 2026 row: issue #167 Fully post-quantum Monero.",
+     "zh": "补上 2026-12-05 一行：议题 #167 完全抗量子的门罗币。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 5 Dec 2026.",
+     "zh": "现为 2026-12-05。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin-cash",
+   "short": {
+    "en": "stage stays 1, CHIP narrowed to SLH-DSA",
+    "zh": "阶段仍为 1，CHIP 收窄为 SLH-DSA"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage text: the CHIP now proposes only a secp256k1 plus SLH-DSA-SHA2-128s hybrid; Falcon and SPHINCS+ are no longer named. The stage stays 1.",
+     "zh": "阶段文字：CHIP 现在只提议 secp256k1 与 SLH-DSA-SHA2-128s 的混合签名，不再写 Falcon 和 SPHINCS+。阶段仍为 1。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 15 Dec 2026 row: CHIP-2026-06 draft v0.3.",
+     "zh": "补上 2026-12-15 一行：CHIP-2026-06 草案 v0.3。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 15 Dec 2026.",
+     "zh": "现为 2026-12-15。"
+    }
+   ]
+  },
+  {
+   "chain": "near",
+   "short": {
+    "en": "stage stays 4, validator-key work merged",
+    "zh": "阶段仍为 4，验证人密钥工作已合并"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 15 Dec 2026 row: nearcore #17110 and #17123, hybrid staking-key hash behind a nightly flag.",
+     "zh": "补上 2026-12-15 一行：nearcore #17110 和 #17123，质押密钥混合哈希（nightly 开关之后）。"
+    },
+    {
+     "field": "note",
+     "en": "The note now says validator signatures are still Ed25519 and a hybrid staking-key hash is merged but not released.",
+     "zh": "说明改为：验证人签名仍是 Ed25519，质押密钥混合哈希已合并但未发布。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 15 Dec 2026.",
+     "zh": "现为 2026-12-15。"
+    }
+   ]
+  },
+  {
+   "chain": "polkadot",
+   "short": {
+    "en": "stage stays 1, RFC #165 retitled, SLH-DSA first",
+    "zh": "阶段仍为 1，RFC #165 改名，先用 SLH-DSA"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage text: RFC #165 is now titled hash-based and hybrid accounts, not \"hybrid Falcon accounts\". Still an open draft, so the stage stays 1.",
+     "zh": "阶段文字：RFC #165 现名为基于哈希的混合账户，不再是「Falcon 混合账户」。仍是未合并的草案，阶段仍为 1。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 27 Nov 2026 row: RFC #165 adds SLH-DSA-SHAKE-128s.",
+     "zh": "补上 2026-11-27 一行：RFC #165 加入 SLH-DSA-SHAKE-128s。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 27 Nov 2026.",
+     "zh": "现为 2026-11-27。"
+    }
+   ]
+  },
+  {
+   "chain": "kaspa",
+   "short": {
+    "en": "stage stays 1, open SLH-DSA opcode pull request",
+    "zh": "阶段仍为 1，SLH-DSA 操作码 PR 未合并"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage text: an open pull request on the pq branch adds an SLH-DSA-SHA2-128s opcode. Not merged or released, so the stage stays 1.",
+     "zh": "阶段文字：pq 分支上有一个未合并的 PR，加入 SLH-DSA-SHA2-128s 操作码。没有合并或发布，阶段仍为 1。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 13 Dec 2026 row: rusty-kaspa #1199, SLH-DSA opcode.",
+     "zh": "补上 2026-12-13 一行：rusty-kaspa #1199，SLH-DSA 操作码。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 13 Dec 2026.",
+     "zh": "现为 2026-12-13。"
+    }
+   ]
+  },
+  {
+   "chain": "xdc-network",
+   "short": {
+    "en": "stage stays 1, testnet contract wallet noted",
+    "zh": "阶段仍为 1，补上测试网合约钱包"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage text: a third-party contract wallet exists on the Apothem testnet; the text no longer says nothing covers holder accounts. It counts toward no stage, so the stage stays 1.",
+     "zh": "阶段文字：Apothem 测试网上有第三方合约钱包，不再写「没有涉及持币人账户的内容」。它不计入阶段，阶段仍为 1。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 14 Dec 2026 row: the xdc.dev contract wallet on Apothem.",
+     "zh": "补上 2026-12-14 一行：xdc.dev 上 Apothem 的合约钱包。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 15 Dec 2026 row: the pq-xmss-phase1 validator signer branch.",
+     "zh": "补上 2026-12-15 一行：pq-xmss-phase1 验证者签名分支。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 15 Dec 2026.",
+     "zh": "现为 2026-12-15。"
+    }
+   ]
+  },
+  {
+   "chain": "starknet",
+   "short": {
+    "en": "stage stays 4, separate L1 plan noted",
+    "zh": "阶段仍为 4，补上独立的 L1 计划"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The note now says a separate Starknet base-layer plan exists (hash-based signatures from launch; unaudited, development networks only). It does not change the stage.",
+     "zh": "说明补上：另有一条独立的 Starknet 底层链计划（签名从上线起基于哈希；未经审计，只在开发网络上运行）。不改变阶段。"
+    }
+   ]
+  },
+  {
+   "chain": "dash",
+   "short": {
+    "en": "stage stays 1, official plan covers the Core chain",
+    "zh": "阶段仍为 1，官方计划覆盖 Core 链"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage text: Dash's official plan covers the Core chain, but nothing is released or active; the text no longer says Core-chain coins are not covered. The stage stays 1.",
+     "zh": "阶段文字：Dash 官方计划涵盖 Core 链，但没有发布或激活的内容，不再写「Core 链上的币不涉及」。阶段仍为 1。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 5 Dec 2026 row: Moving Dash to PQAI cryptography.",
+     "zh": "补上 2026-12-05 一行：Dash 官方博客的抗量子迁移计划。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 6 Dec 2026 row: Dash Core #8317, pqai deployment merged as never active.",
+     "zh": "补上 2026-12-06 一行：Dash Core #8317，永不激活的 pqai 部署已合并。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 6 Dec 2026.",
+     "zh": "现为 2026-12-06。"
+    }
+   ]
+  },
+  {
+   "chain": "iota",
+   "short": {
+    "en": "stage stays 1, official 2027 roadmap post",
+    "zh": "阶段仍为 1，官方 2027 路线图博文"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 15 Dec 2026 row: IOTA looking ahead, 2027 (official blog).",
+     "zh": "补上 2026-12-15 一行：IOTA 2027 展望（官方博客）。"
+    },
+    {
+     "field": "stage",
+     "en": "Stage text now cites the 2026-12-15 official blog post; the stage stays 1.",
+     "zh": "阶段文字补上 2026-12-15 的官方博文；阶段仍为 1。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 15 Dec 2026.",
+     "zh": "现为 2026-12-15。"
+    }
+   ]
+  },
+  {
+   "chain": "quantus",
+   "short": {
+    "en": "stage stays 5, open SLH-DSA pull request",
+    "zh": "阶段仍为 5，SLH-DSA PR 未合并"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 30 Nov 2026 row: chain pull request #746, SLH-DSA-SHA2-256s (open).",
+     "zh": "补上 2026-11-30 一行：chain PR #746，SLH-DSA-SHA2-256s（未合并）。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 30 Nov 2026.",
+     "zh": "现为 2026-11-30。"
+    }
+   ]
+  },
+  {
+   "chain": "soqucoin",
+   "short": {
+    "en": "stage stays 5, planned activation height recorded",
+    "zh": "阶段仍为 5，记下计划的激活高度"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 7 Dec 2026 row: 2.7.0 release notes, witness v6 deployments planned at block 131,000.",
+     "zh": "补上 2026-12-07 一行：2.7.0 发布说明，计划在第 131,000 个区块启用 witness v6 部署。"
+    },
+    {
+     "field": "note",
+     "en": "The note now says the activation height 131,000 is planned and not live.",
+     "zh": "说明补上：第 131,000 个区块的激活是计划，尚未生效。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 7 Dec 2026.",
+     "zh": "现为 2026-12-07。"
+    }
+   ]
+  },
+  {
+   "chain": "splendor-quantum",
+   "short": {
+    "en": "stage stays 5, fork-gated second key (no mainnet height)",
+    "zh": "阶段仍为 5，分叉启用的第二把密钥（尚无主网高度）"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 4 Dec 2026 row: v1.5.0, fork-gated second key (SLH-DSA-SHA2-128s). No mainnet activation height found.",
+     "zh": "补上 2026-12-04 一行：v1.5.0，由分叉启用的第二密钥（SLH-DSA-SHA2-128s）。未找到主网激活高度。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 4 Dec 2026.",
+     "zh": "现为 2026-12-04。"
+    }
+   ]
+  },
+  {
+   "chain": "qanplatform",
+   "short": {
+    "en": "stage stays 2, ML-DSA-87 announced",
+    "zh": "阶段仍为 2，宣布升级到 ML-DSA-87"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 11 Dec 2026 row: official announcement of the move from ML-DSA-65 to ML-DSA-87.",
+     "zh": "补上 2026-12-11 一行：官方宣布从 ML-DSA-65 升级到 ML-DSA-87。"
+    },
+    {
+     "field": "note",
+     "en": "The note and algorithm line say ML-DSA-87 is announced while the documentation still says ML-DSA-65. The stage stays 2.",
+     "zh": "说明和算法一栏写明：ML-DSA-87 已宣布，文档仍写 ML-DSA-65。阶段仍为 2。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 11 Dec 2026.",
+     "zh": "现为 2026-12-11。"
+    }
+   ]
+  },
+  {
+   "chain": "kvanta5",
+   "short": {
+    "en": "stage stays 5, block check unavailable",
+    "zh": "阶段仍为 5，出块检查不可用"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Block check: on 2026-12-16 the project explorer's node still reports tip height 215,775 from 2026-12-11 and \"Verifying blocks…\"; no independent source exists, so the chain is shown as \"Check unavailable\", not stopped.",
+     "zh": "出块检查：2026-12-16 项目浏览器的节点仍停在 2026-12-11 的第 215,775 个区块并显示「Verifying blocks…」；没有独立来源，所以显示为「无法核对」，不记为停止。"
+    },
+    {
+     "field": "stage",
+     "en": "Stage text no longer says the mainnet is producing blocks. The stage stays 5.",
+     "zh": "阶段文字不再写「主网在出块」。阶段仍为 5。"
+    }
+   ]
+  },
+  {
+   "chain": "cellframe",
+   "short": {
+    "en": "block check reads the node at its new path",
+    "zh": "出块检查改读节点的新路径"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Block check now reads rpc.cellframe.net at its root path, because /connect returns 404; the node reported block 644,632 on 2026-12-16. It is the project's own node, not an independent source. The stage is unchanged.",
+     "zh": "出块检查改为读取 rpc.cellframe.net 的根路径，因为 /connect 返回 404；该节点 2026-12-16 报告第 644,632 个区块。它是项目自己的节点，不是独立来源。阶段不变。"
+    }
+   ]
+  },
+  {
+   "chain": "decred",
+   "short": {
+    "en": "stage stays 1, source for the mixing key exchange fixed",
+    "zh": "阶段仍为 1，混币密钥交换的出处改正"
+   },
+   "items": [
+    {
+     "field": "source",
+     "en": "The stage sentence now cites the dcrd 2.0.0 release notes for the post-quantum mixing key exchange; it used to point to vspd pull request #536, which covers transport encryption only.",
+     "zh": "阶段句子改引 dcrd 2.0.0 发布说明，说明混币的抗量子密钥交换；原先指向 vspd PR #536，那个 PR 只涉及传输加密。"
+    }
+   ]
+  }
+ ]
+}

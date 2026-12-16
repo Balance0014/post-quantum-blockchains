@@ -146,8 +146,8 @@
    "zh": "门罗币没有抗量子的转账选项，转账签名仍基于椭圆曲线。"
   },
   "signal": {
-   "en": "Watch for a proposal or code for post-quantum spend signatures coming out of the Monero Research Lab discussion (issue #159).",
-   "zh": "关注门罗研究实验室的讨论（议题 #159）是否产出抗量子转账签名的提案或代码。"
+   "en": "Watch for a proposal or code for post-quantum spend signatures coming out of the Monero Research Lab discussions (issues #159 and #167).",
+   "zh": "关注门罗研究实验室的讨论（议题 #159、#167）是否产出抗量子转账签名的提案或代码。"
   },
   "action": {
    "en": "There is no post-quantum step to take now; the next upgrade, FCMP++ with Carrot, adds some privacy protection but keeps elliptic-curve spend signatures.",
@@ -314,8 +314,8 @@
    "zh": "Neptune Cash 的花费由 STARK 证明中校验的哈希原像锁授权，不使用椭圆曲线签名。"
   },
   "signal": {
-   "en": "Watch for neptune-core releases that touch the proof system; v0.20.1 was a build fix only.",
-   "zh": "关注涉及证明系统的 neptune-core 新版本；v0.20.1 仅修复构建。"
+   "en": "Watch for neptune-core releases that touch the proof system; the latest, v0.21.0 (2026-12-10), has no release notes.",
+   "zh": "关注涉及证明系统的 neptune-core 新版本；最新的 v0.21.0（2026-12-10）没有发布说明。"
   },
   "action": {
    "en": "Nothing to move, as there are no classical-key coins; one address type uses an elliptic-curve key only to encrypt payment notifications, which affects privacy, not spending.",
@@ -328,8 +328,8 @@
    "zh": "Quantus 主网每笔转账都用 ML-DSA-87 或 ML-DSA-65 签名，自 2026 年 9 月 9 日上线起即为默认。"
   },
   "signal": {
-   "en": "Watch Quantus node releases; the latest is v1.0.5, a maintenance release.",
-   "zh": "关注 Quantus 的节点新版本；最新是维护版本 v1.0.5。"
+   "en": "Watch Quantus node releases; the latest, v1.0.10, includes no runtime upgrade. Pull request #746 proposes SLH-DSA but is not merged.",
+   "zh": "关注 Quantus 的节点新版本；最新的 v1.0.10 不含运行时升级。PR #746 提议加入 SLH-DSA，尚未合并。"
   },
   "action": {
    "en": "Nothing to move: ML-DSA has been the default since launch; the app SDK creates ML-DSA-87 accounts and the command-line wallet creates ML-DSA-65 accounts.",
@@ -370,8 +370,8 @@
    "zh": "Soqucoin 主网每笔转账默认用 ML-DSA-44 签名。"
   },
   "signal": {
-   "en": "It is already at stage 5; the latest release, v2.6.1, brings a chain-ID rule from block 67,000, not a signature change.",
-   "zh": "已是阶段 5；最新的 v2.6.1 只涉及第 67,000 个区块起的链 ID 规则，不改签名。"
+   "en": "It is already at stage 5; v2.6.1 is the latest release, and the 2.7.0 notes plan block 131,000, not a signature change.",
+   "zh": "已是阶段 5；最新版本是 v2.6.1，2.7.0 发布说明计划在第 131,000 个区块启用 witness v6 部署，不改签名。"
   },
   "action": {
    "en": "New keys use ML-DSA-44 by default, and ECDSA has been out of transaction authorization since block 0, so there are no classical-key coins to move.",
@@ -413,7 +413,7 @@
   },
   "signal": {
    "en": "A post-quantum LIP or code from the Litecoin core team; a maintainer said in September 2026 that they are looking into it.",
-   "zh": "莱特币核心团队拿出抗量子 LIP 或代码（维护者 2026 年 9 月表示正在研究）。"
+   "zh": "莱特币核心团队拿出抗量子 LIP 或代码（维护者 2026 年 9 月表示团队在看这个问题）。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet, so there is no post-quantum step to take now; MWEB does not change that.",
@@ -440,12 +440,12 @@
    "zh": "Core 链和 Dash Platform 在协议层都没有抗量子选项。"
   },
   "signal": {
-   "en": "Pull request #6354, merged into v5.2-dev on 2026-12-02, reaching the Dash Platform testnet with protocol version 16; the Core chain would need a separate DIP.",
-   "zh": "PR #6354 已于 2026-12-02 合并进 v5.2-dev，下一步是随协议版本 16 上到 Dash Platform 测试网；Core 链还需要另提 DIP。"
+   "en": "Dash Core 25.0, planned for January 2027, with ML-DSA masternode keys; the plan's 25.1 would add address types for everyone.",
+   "zh": "计划 2027 年 1 月发布的 Dash Core 25.0（含 ML-DSA 主节点密钥）；计划中的 25.1 才会给所有人加入新地址类型。"
   },
   "action": {
-   "en": "There is no post-quantum step to take now; the merged pull request covers Dash Platform identities only, not DASH in Core-chain addresses.",
-   "zh": "现在没有需要采取的抗量子步骤；该 PR 只涉及 Platform 身份，Core 链地址里的 DASH 不在范围内。"
+   "en": "There is no post-quantum step to take now; the plan covers DASH on the Core chain, but nothing is released.",
+   "zh": "现在没有需要采取的抗量子步骤；计划涵盖 Core 链上的 DASH，但尚无发布版本。"
   }
  },
  "kaspa": {
@@ -454,8 +454,8 @@
    "zh": "协议层没有；钱包现在就能用 P2SH 地址把公钥藏到花费时，但这不是抗量子签名。"
   },
   "signal": {
-   "en": "KIP-22 (#48) being merged, which would mean stage 2 at most, or a KIP that adds a post-quantum signature.",
-   "zh": "KIP-22（#48）合并（最多到阶段 2），或出现加入抗量子签名的 KIP。"
+   "en": "The pq-branch pull request #1199 (an SLH-DSA opcode) or KIP-22 (#48) being merged, or a KIP that adds a post-quantum signature.",
+   "zh": "pq 分支的 PR #1199（SLH-DSA 操作码）或 KIP-22（#48）合并，或出现加入抗量子签名的 KIP。"
   },
   "action": {
    "en": "There is no post-quantum step to take now; a standard Kaspa address carries the Schnorr public key itself, so the key is public wherever the address is.",
@@ -468,8 +468,8 @@
    "zh": "协议层没有；Beldex 主网上没有抗量子签名选项。"
   },
   "signal": {
-   "en": "Any published post-quantum design, code or roadmap item from the Beldex team.",
-   "zh": "Beldex 团队发布任何抗量子设计、代码或路线图条目。"
+   "en": "A Beldex roadmap, code or proposal for SLH-DSA beyond exploring.",
+   "zh": "Beldex 就 SLH-DSA 给出路线图、代码或提案。"
   },
   "action": {
    "en": "There is no post-quantum step to take now, as no option exists on Beldex today.",
@@ -1024,12 +1024,12 @@
  },
  "provenance": {
   "today": {
-   "en": "Nothing post-quantum at the protocol level: the documentation describes no post-quantum signature option.",
-   "zh": "协议层没有：官方文档没有提到任何抗量子签名选项。"
+   "en": "Nothing post-quantum at the protocol level: a migration plan is published, but no option exists yet.",
+   "zh": "协议层没有：迁移计划已发布，但还没有可用的选项。"
   },
   "signal": {
-   "en": "Watch for a Provenance Blockchain proposal or release that mentions post-quantum signatures.",
-   "zh": "关注 Provenance Blockchain 提到抗量子签名的提案或新版本。"
+   "en": "Watch for a release that accepts ML-DSA validator keys.",
+   "zh": "关注接受 ML-DSA 验证者密钥的版本。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",

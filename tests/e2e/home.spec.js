@@ -330,16 +330,22 @@ test.describe('Home', () => {
     await expect(panel).toBeHidden();
   });
 
-  // 0.7.8 T2: from another page to the home page, then a filter, a sort and a chart's link to the table: each Back undoes
-  // exactly one of them and returns to the place it was made; once all are undone, Back leaves for the page before
-  test('Back (T2): filter, sort and a chart link each undo one at a time, back to where they were made; then Back leaves', async ({ page, phone, u }) => {
+  // The one Back rule (12-16): from another page to the home page, a filter and a sort are choices on the page, so together
+  // they take one step (the first adds it, the second replaces it); a chart's link to the table is a link to another section,
+  // an ordinary step that returns to the place it was tapped. Back: the chart, with the filter and the sort as they were;
+  // Back: the page as it was on arrival, scroll position and all; Back: the page before
+  test('Back (T2): filter and sort are one step, a chart link another; Back returns to where each was made; then Back leaves', async ({ page, phone, u }) => {
     await page.goto(u('method/'));
     await page.goto(u(''));
     await expect(page.locator('#tbody tr.row').first()).toBeVisible();
     const pos = () => page.evaluate(() => Math.round(scrollY));
     // 1. a filter (PoW)
     await page.locator('#chains').scrollIntoViewIfNeeded();
+
     await openFilters(page, phone);
+    await page.locator('#fsheet .fbtn[data-k="cons"][data-v="PoW"]').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+    const y0 = await pos(); // where the first choice is made
     await page.locator('#fsheet .fbtn[data-k="cons"][data-v="PoW"]').click();
     await closeFilters(page, phone);
     await expect.poll(() => hash(page)).toContain('cons=PoW');
@@ -360,20 +366,18 @@ test.describe('Home', () => {
     const yChart = await pos();
     await go.click();
     await expect.poll(() => hash(page)).toBe('#chains?scope=top&stage=4');
-    // Back: the sort and the filter again, at the chart
+    // Back: the filter and the sort as they were, at the chart
     await page.goBack();
     await expect.poll(() => hash(page)).toBe(h2);
     await expect.poll(async () => Math.abs((await pos()) - yChart), { message: 'Back returns to the chart' }).toBeLessThan(120);
     await expect(page.locator('#fsheet .fbtn[data-k="cons"][data-v="PoW"]')).toHaveAttribute('aria-pressed', 'true');
-    // Back: the sort undone, the filter kept
-    await page.goBack();
-    await expect.poll(() => hash(page)).toBe(h1);
-    await expect(page.locator('#fsheet .fbtn[data-k="cons"][data-v="PoW"]')).toHaveAttribute('aria-pressed', 'true');
-    // Back: the filter undone, still on the home page
+    // Back: the page as it was on arrival, both choices undone at once, where the first one was made
     await page.goBack();
     await expect.poll(() => hash(page)).not.toContain('cons=');
+    expect(hash(page)).not.toContain('sort=');
     await expect(page.locator('#fsheet .fbtn[data-k="cons"][data-v="PoW"]')).toHaveAttribute('aria-pressed', 'false');
     expect(new URL(page.url()).pathname).not.toMatch(/\/method\/$/);
+    await expect.poll(async () => Math.abs((await pos()) - y0), { message: 'Back returns to where the first choice was made' }).toBeLessThan(120);
     // Back: the method page
     await page.goBack();
     await expect.poll(() => new URL(page.url()).pathname).toMatch(/\/method\/$/);
@@ -999,9 +1003,9 @@ test.describe('Consensus in the table', () => {
   }
 });
 
-// 0.7.8 T2 on /x/ (专页 12-10: one rule site-wide): a type, a chain and a month picked each go into the address and leave
-// one step; Back undoes them one at a time, then leaves for the page before
-test('Back on /x/ (T2): type, chain and month picks undo one at a time; then Back leaves', async ({ page, u }) => {
+// T2 on /x/ (12-16, the one Back rule): a type, a chain and a month picked each go into the address; together they leave one
+// step, so one Back shows the page as it was on arrival and the next leaves for the page before
+test('Back on /x/ (T2): type, chain and month picks are one step; then Back leaves', async ({ page, u }) => {
   await page.goto(u('method/'));
   await page.goto(u('x/'));
   const h = () => decodeURIComponent(new URL(page.url()).hash);
@@ -1016,15 +1020,19 @@ test('Back on /x/ (T2): type, chain and month picks undo one at a time; then Bac
   const h2 = h();
   await pick('[data-xm]:not([data-xm=""]):not([disabled])');
   await expect.poll(h).toContain('m=');
-  await page.goBack();
-  await expect.poll(h).toBe(h2);
-  await expect(page.locator('[data-xm][aria-pressed="true"]:not([data-xm=""])')).toHaveCount(0);
-  await page.goBack();
-  await expect.poll(h).toBe(h1);
-  await expect(page.locator('[data-xc][aria-pressed="true"]:not([data-xc=""])')).toHaveCount(0);
+  expect(h1).not.toBe(h2);
+  // the one Back rule: the three picks are one step, so Back shows the page as it was on arrival
   await page.goBack();
   await expect.poll(h).toBe('');
   await expect(page.locator('[data-xt][aria-pressed="true"]:not([data-xt=""])')).toHaveCount(0);
+  await expect(page.locator('[data-xc][aria-pressed="true"]:not([data-xc=""])')).toHaveCount(0);
+  await expect(page.locator('[data-xm][aria-pressed="true"]:not([data-xm=""])')).toHaveCount(0);
+  // Forward brings the picks back
+  await page.goForward();
+  await expect.poll(h).toContain('m=');
+  await expect(page.locator('[data-xc][aria-pressed="true"]:not([data-xc=""])')).toHaveCount(1);
+  await page.goBack();
+  await expect.poll(h).toBe('');
   await page.goBack();
   await expect.poll(() => new URL(page.url()).pathname).toMatch(/\/method\/$/);
 });
@@ -1097,8 +1105,8 @@ test('In-page links then Back (§5.3): back to the place, and what they opened c
   await expect.poll(() => page.locator('#d-embed').evaluate((d) => d.open)).toBe(false);
 });
 
-// 0.7.8 §五.1 (专页 12-10): every control that changes what a page shows is one step; Back undoes it and the control is as
-// it was. One row per kind the site-wide check found leaving no step
+// 0.7.8 §五.1 (专页 12-10), as the one Back rule has it since 12-16: the first choice on a page is a step; Back undoes it and
+// the control is as it was. One row per kind the site-wide check found leaving no step
 const STEPS = [
   { path: 'milestones/', name: 'range', sel: '#app [data-rng]:not([aria-pressed="true"])', on: (b) => b.getAttribute('aria-pressed') === 'true' },
   { path: 'milestones/', name: 'show all', sel: '#app [data-run]', on: (b) => b.getAttribute('aria-expanded') === 'true' },
@@ -1106,12 +1114,11 @@ const STEPS = [
   { path: 'attention/', name: 'weeks or months', sel: '.att-ctl [data-gran]:not([aria-pressed="true"])', on: (b) => b.getAttribute('aria-pressed') === 'true' },
   { path: 'official/', name: 'country', sel: '.ld-filter [data-ldg]:not([aria-pressed="true"])', on: (b) => b.getAttribute('aria-pressed') === 'true' },
   { path: 'official/', name: 'kind', sel: '.of-filter [data-ofc]:not([aria-pressed="true"])', on: (b) => b.getAttribute('aria-pressed') === 'true' },
-  { path: 'chains/bitcoin/', name: 'show more', sel: '#app [data-fold]', on: (b) => b.getAttribute('aria-expanded') === 'true' },
   { path: '', name: 'show all chains', sel: '#showall button', on: (b) => b.getAttribute('aria-expanded') === 'true' },
   { path: 'x/', name: 'show more posts', sel: '#xmore', on: (b) => b.hidden },
 ];
 for (const s of STEPS) {
-  test(`One step each (§5.1): /${s.path} ${s.name}, then Back`, async ({ page, u }) => {
+  test(`First choice is a step (§5.1): /${s.path} ${s.name}, then Back`, async ({ page, u }) => {
     await page.goto(u(s.path));
     const first = page.locator(s.sel).first();
     test.skip(!(await first.count()), `no ${s.name} control here`);
@@ -1135,6 +1142,24 @@ for (const s of STEPS) {
     expect(new URL(page.url()).pathname).toMatch(new RegExp(s.path.replace(/\//g, '\\/') + '$'));
   });
 }
+
+// 12-16: "Show N more" on a chain page is kept in the address (#v?o=0) so a shared link opens the list, but it leaves no step:
+// one Back leaves the page
+test('Show more on a chain page leaves no history step', async ({ page, u }) => {
+  await page.goto(u('method/'));
+  await page.goto(u('chains/bitcoin/'));
+  const b = page.locator('#app [data-fold]').first();
+  await b.scrollIntoViewIfNeeded();
+  await b.click();
+  await expect(b).toHaveAttribute('aria-expanded', 'true');
+  await expect.poll(() => new URL(page.url()).hash).toContain('#v?o=');
+  const n = await page.evaluate(() => history.length);
+  await b.click();
+  await expect(b).toHaveAttribute('aria-expanded', 'false');
+  expect(await page.evaluate(() => history.length), 'no entry was added').toBe(n);
+  await page.goBack();
+  await expect.poll(() => new URL(page.url()).pathname).toMatch(/\/method\/$/);
+});
 
 // 0.7.8 §五.6 (专页 12-10): nothing a reader presses stays silent
 test('No silent controls (§5.6): a filter that is on shows ×, a greyed option says why, an empty search says what to type, hints sit above', async ({ page, u, phone }) => {

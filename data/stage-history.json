@@ -386,7 +386,7 @@
     "from": 1,
     "to": 0,
     "en": "Lowered from 1 to 0 under method 1.1: a maintainer saying the team is looking into it is not a roadmap, and there is no proposal or code.",
-    "zh": "按方法 1.1 由 1 降为 0：维护者说团队在研究，不算路线图，也没有提案或代码。",
+    "zh": "按方法 1.1 由 1 降为 0：维护者说团队在看这个问题，不算路线图，也没有提案或代码。",
     "source_url": "https://github.com/litecoin-project/litecoin/issues/1104"
    }
   ],
@@ -398,6 +398,16 @@
     "en": "Lowered from 1 to 0 under method 1.1: a claim on the project's own site, with no public code, algorithm or plan, is not research or a roadmap.",
     "zh": "按方法 1.1 由 1 降为 0：项目自己网站上的说法，没有公开代码、算法或计划，不算研究或路线图。",
     "source_url": "https://ozonechain.io/ozone-chain-post-quantum-cryptography/"
+   }
+  ],
+  "provenance": [
+   {
+    "date": "2026-12-16",
+    "from": 0,
+    "to": 1,
+    "en": "Raised from 0 to 1: Provenance published a post-quantum migration plan on 2026-12-09 (ML-DSA-65, from Q1 2027). No code or release.",
+    "zh": "由 0 升为 1：Provenance 于 2026-12-09 发布抗量子迁移计划（ML-DSA-65，2027 年第一季度起）。没有代码或版本。",
+    "source_url": "https://provenance.io/Provenance-Blockchain-Post-Quantum-Migration-Plan.pdf"
    }
   ]
  }

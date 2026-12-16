@@ -1,0 +1,27 @@
+/* A stylesheet or script that did not load (12-16): asked for once more after 0.6 s, then one short line at the top of the page
+   with a link that reloads it; what the page already shows stays readable. Inlined in every page's head and in the 404 page,
+   after window.pqT = [text, link text]; k is "css" or "js", u the file's address */
+window.pqE = function (k, u) {
+  var R = window.pqR = window.pqR || {}, d = document;
+  if (!R[k]) {
+    R[k] = 1;
+    var v = u + (u.indexOf("?") < 0 ? "?" : "&") + "r=1";
+    setTimeout(function () {
+      var n;
+      if (k === "css") { n = d.createElement("link"); n.rel = "preload"; n.as = "style"; n.onload = function () { n.onload = null; n.rel = "stylesheet"; }; n.href = v; n.onerror = function () { pqE(k, u); }; d.head.appendChild(n); }
+      else { n = d.createElement("script"); n.src = v; n.onerror = function () { pqE(k, u); }; d.body.appendChild(n); }
+    }, 600);
+    return;
+  }
+  if (k === "js") d.documentElement.setAttribute("data-app", "failed");
+  if (R.shown) return;
+  R.shown = 1;
+  var show = function () {
+    var m = d.createElement("p"), a = d.createElement("a");
+    m.id = "pq-fail"; m.setAttribute("role", "status");
+    m.style.cssText = "margin:0;padding:10px 16px;background:#2a2938;color:#fff;font:14px/1.4 system-ui,sans-serif;text-align:center";
+    a.href = location.href.split("#")[0]; a.onclick = function (ev) { ev.preventDefault(); location.reload(); }; a.textContent = pqT[1]; a.style.cssText = "color:#fff;text-decoration:underline;margin-left:.5em";
+    m.textContent = pqT[0]; m.appendChild(a); d.body.insertBefore(m, d.body.firstChild);
+  };
+  if (d.body) show(); else d.addEventListener("DOMContentLoaded", show);
+};
