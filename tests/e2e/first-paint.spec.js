@@ -24,7 +24,7 @@ async function firstPaint(page, path, t0) {
     // an engine that reports no paint entry yet (WebKit, while the HTML is still arriving), or one late: the pixels decide. A blank page is a
     // few hundred bytes of PNG; a page with text and the site's colours is far more
     if (r && r.path.endsWith(path) && (r.at == null || r.at >= LIMIT) && r.text > 30 && r.vis !== 'hidden') {
-      const png = await page.screenshot({ timeout: process.env.CI ? 10000 : 3000 }).catch(() => null);
+      const png = await page.screenshot({ timeout: 3000 }).catch(() => null); // short on purpose, in CI too: a screenshot waits for the fonts held back here, and a longer wait uses up this test's own limit
       if (png && png.length > 6000) return { ...r, at: Date.now() - t0, waited: Date.now() - t0, byPixels: true };
     }
     last = r;
