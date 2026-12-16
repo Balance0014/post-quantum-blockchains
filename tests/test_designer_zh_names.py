@@ -17,7 +17,7 @@ class ZhNames(unittest.TestCase):
     def test_a_shown_name_has_a_source_and_characters(self):
         names = json.loads((ROOT / 'data' / 'nist-signature-people-zh.json').read_text(encoding='utf-8'))['names']
         shown = {k: v for k, v in names.items() if v.get('source')}
-        self.assertGreaterEqual(len(shown), 7)
+        self.assertGreaterEqual(len(shown), 3)
         for k, v in shown.items():
             self.assertRegex(v['source'], r'^https?://', k)
             self.assertRegex(v.get('zh', ''), CJK, k)

@@ -77,6 +77,16 @@ test.describe('Share this page', () => {
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(got);
   });
 
+  // 12-16: in Chinese the embedded card's credit line copied as "</a>; · <a ..." (a nowrap span began inside the escaped ">"). The code
+  // a reader copies is the same in both languages apart from its words.
+  test('The embed code has no stray ";" after a link, in either language', async ({ page, u }) => {
+    await page.goto(u('chains/bitcoin/'));
+    const code = await page.evaluate(() => [...document.querySelectorAll('#d-embed pre, .share-pop pre')].map((e) => e.textContent).join('\n'));
+    expect(code).toContain('color:#5b5873');
+    expect(code).not.toMatch(/<\/a>;|<\/a>\u00a0;|;\s·\s*<a /);
+    expect(code).toMatch(/<\/a> ·\s*<a href="https:\/\/github\.com\/Balance0014/);
+  });
+
   // 12-16: the box under "Text and link" showed the link alone while Copy put the text and the link on the clipboard. It shows exactly
   // what is copied, on a chain page, a chart and a designer; and the chart menu's small print is the source and the date, one line.
   test('The "Text and link" box shows exactly what Copy copies', async ({ page, u }) => {

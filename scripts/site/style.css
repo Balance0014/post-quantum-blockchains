@@ -346,6 +346,7 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .cum svg path.area{fill:color-mix(in srgb,var(--accent) 10%,transparent);stroke:none}
 .cum .pt{position:absolute;width:10px;height:10px;margin:0 0 -5px -5px;border-radius:50%;background:var(--sc);box-shadow:0 0 0 2px var(--surface);transition:transform var(--ease),box-shadow var(--ease)}
 .cum .pt.s4{box-shadow:0 0 0 2px var(--surface),inset 0 0 0 2px var(--s5)}
+.cum .pt::after{content:"";position:absolute;inset:-7px;border-radius:50%} /* the 10px dot gets a 24px target on a desktop */
 .cum .pt:hover,.cum .pt:focus-visible{transform:scale(1.35);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink);outline:none;z-index:2}
 .cum .ann{position:absolute;font-size:var(--t-xs);color:var(--ink-2);white-space:nowrap;pointer-events:none}
 .cum .ann b{font-family:var(--f-mono);color:var(--ink)}
@@ -1261,6 +1262,7 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
 .dhead h1 .cic{width:.85em;height:.85em}
 .xc{display:inline-flex;align-items:center;gap:6px}
 .xc .cic{width:18px;height:18px}
+.xc{position:relative}.xc::after{content:"";position:absolute;left:-2px;right:-2px;top:-3px;bottom:-3px} /* a 20px line gets a 26px target on a desktop; a phone gets 44 below */
 .hot-c .cic{width:16px;height:16px}
 /* "Check a coin" suggestions */
 .check .search{position:relative}

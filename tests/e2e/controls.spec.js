@@ -202,6 +202,28 @@ test.describe('Tap targets on a phone (12-16)', () => {
     expect(areas.length).toBe(3);
     expect(areas.filter((h) => h < 44)).toEqual([]);
   });
+  // 12-16: on a desktop the timeline dots and the chain names on /x/ have a hit area of at least 24 by 24 px (the dots keep their look);
+  // where the dots lie close, a click on a dot's centre goes to that dot, not to the one drawn over it.
+  test('/milestones/ and /x/: desktop hit areas of at least 24px; a click on a dot reaches that dot', async ({ page, u, phone }) => {
+    test.skip(phone, 'desktop sizes; the phone sizes are tested above and below');
+    await page.goto(u('milestones/'));
+    await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('a.pt')].filter((e) => e.offsetParent).length)).toBeGreaterThan(5);
+    const box = (sel) => page.evaluate((sel) => [...document.querySelectorAll(sel)].filter((e) => e.offsetParent).map((e) => {
+      const r = e.getBoundingClientRect(), a = getComputedStyle(e, '::after');
+      return a.position === 'absolute' ? [Math.round(r.width - parseFloat(a.left) - parseFloat(a.right)), Math.round(r.height - parseFloat(a.top) - parseFloat(a.bottom))] : [Math.round(r.width), Math.round(r.height)];
+    }), sel);
+    expect((await box('a.pt')).filter(([w, h]) => w < 24 || h < 24), 'dots with a smaller hit area').toEqual([]);
+    const hrefs = await page.evaluate(() => [...document.querySelectorAll('a.pt')].filter((e) => e.offsetParent).map((e) => e.getAttribute('href')));
+    for (const h of hrefs.slice(0, 40).filter((_, i) => i % 3 === 0)) {
+      await page.goto(u('milestones/'));
+      const c = await page.locator(`a.pt[href="${h}"]`).first().evaluate((e) => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+      await page.mouse.click(c[0], c[1]);
+      await expect(page, `a click on the dot for ${h}`).toHaveURL(new RegExp(`${h.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`));
+    }
+    await page.goto(u('x/'));
+    expect((await box('a.xc')).filter(([, h]) => h < 24), 'chain names with a smaller hit area').toEqual([]);
+  });
+
   test('/milestones/: a timeline dot has a 44px hit area', async ({ page, u }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto(u('milestones/'));
