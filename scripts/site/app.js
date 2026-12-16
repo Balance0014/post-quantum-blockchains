@@ -14,7 +14,11 @@ const LEDE_AFTER_H1 = /<\/h1>(\s*<p\b[^>]*(?:class="(?:lede|vw-d)\b[^"]*"|data-d
 const put = (id, html) => { if (HYD) return; let h = zhKeep(oneDateStyle(typeof html === "function" ? html() : html));
   if (id === "app" && pgPath(VIEW_NOW) != null && (VIEW_NOW !== "home" || D.page === "home")) h = h.includes("<!--pg-share-->") ? h.replace("<!--pg-share-->", () => pgShare(VIEW_NOW)) : h.replace(LEDE_AFTER_H1, (m, lede) => `</h1>${lede || ""}${pgShare(VIEW_NOW)}`);
   h = tocRows(h); /* after the share button goes in: on a text page it is one more block beside the contents list */
-  if (PRE) OUT[id] = h; else document.getElementById(id).innerHTML = h; };
+  if (PRE) OUT[id] = h; else document.getElementById(id).innerHTML = h; /* html-ok: put() itself */ };
+/* Text the page writes after it has loaded goes through here, not straight to innerHTML: Chinese line breaks (zhKeep) and one date style (oneDateStyle)
+   are applied the way put() applies them to the page, so a line cannot end on "第" with its number on the next. tests/test_html_writes.py fails on a
+   direct write. */
+const setHTML = (el, h) => { el.innerHTML = zhKeep(oneDateStyle(h)); }; /* html-ok */
 /* 12-09 hotfix: a text page's contents list (the left column on a wide screen) spans exactly the rows of the blocks beside
    it. It spanned 99 rows; the empty ones each added a row gap, a blank screen below the text of /data/, /about/, /questions/.
    The rows are counted in the page's own markup: the elements directly inside the list's parent, the list left out. */
@@ -1926,7 +1930,7 @@ function citeSet(url, checked) {
 /* a citation printed in a page; the reader's own date replaces the build's when the page opens (initCite) */
 const citeCode = (i, url, d, id, tag = "code") => `<${tag} class="cite${tag === "pre" ? " mono" : ""}"${id ? ` id="${id}"` : ""} data-cf="${i}" data-u="${esc(url)}" data-d="${d}">${esc(citeSet(url, d)[i][1])}</${tag}>`;
 function initCite() {
-  document.querySelectorAll("[data-cf]").forEach((e) => { const x = citeSet(e.dataset.u, e.dataset.d)[+e.dataset.cf][1]; if (e.closest(".share-pop")) e.innerHTML = citeFmt(x); else e.textContent = x; });
+  document.querySelectorAll("[data-cf]").forEach((e) => { const x = citeSet(e.dataset.u, e.dataset.d)[+e.dataset.cf][1]; if (e.closest(".share-pop")) setHTML(e, citeFmt(x)); else e.textContent = x; });
 }
 /* ?shot=1 on the home page: lays out every chart and every chain's share card as it is printed in the image files, with
    the two credit lines and the logo, for scripts/site/shots.js to capture (the page itself never shows these) */
@@ -1979,7 +1983,7 @@ function buildShots() {
       <div class="sc-m">${chainIcon(c, 96).replace(' loading="lazy"', "")}<h1><b>${esc(nm)}</b>${esc(rest)}</h1></div>${scale6(c.stage)}
       <div class="sc-f"><span>${esc(L("card_l2")(fmtDate(c.reviewed)))}</span><span class="sc-id">${esc(L("card_id"))} ${dv}-${c.id}${logo}</span></div></div>`;
   }).join("");
-  document.getElementById("app").innerHTML = `<div class="shots">${charts}${cards}</div>`;
+  setHTML(document.getElementById("app"), `<div class="shots">${charts}${cards}</div>`);
   document.querySelectorAll(".shots .nic").forEach((e) => { e.textContent = e.dataset.l; e.classList.add("txt"); }); /* drawn as text, so the SVG keeps it */
   document.querySelectorAll(".shots img[loading=lazy]").forEach((i) => { i.loading = "eager"; }); /* off-screen lazy images would never load */
   const imgs = [...document.querySelectorAll(".shots img")].map((i) => i.complete ? null : new Promise((ok) => { i.onload = i.onerror = ok; }));
@@ -2253,13 +2257,13 @@ if (!PRE) window.addEventListener("resize", () => { clearTimeout(countT); countT
 function renderTable(write) {
   const t = tableBody();
   const tb = document.getElementById("tbody");
-  tb.innerHTML = t.html;
+  setHTML(tb, t.html);
   if (!reduced()) { tb.classList.remove("enter"); void tb.offsetWidth; tb.classList.add("enter"); }
   document.getElementById("count").textContent = t.count;
   tb.dataset.n = t.total; showCount(t.total);
   const more = document.getElementById("showall"); more.hidden = t.total <= FIRST; more.firstElementChild.textContent = expanded ? L("show_less") : L("show_all")(t.total); more.firstElementChild.setAttribute("aria-expanded", String(expanded));
   const act = activeHTML(), af = document.getElementById("active");
-  af.innerHTML = act;
+  setHTML(af, act);
   /* no-filters is set here rather than read by CSS from :has(.active-f:empty): WebKit kept that rule matched after the
      chips were filled in (the page is painted before app.js runs), so on an iPhone a link with filters showed no × (12-09).
      Not "nf": that is the 404 block's class, whose padding opened a 112 px band above the table (12-09 hotfix) */
@@ -2461,14 +2465,14 @@ function initCheckList() {
     more = all.length >= 2 ? all.length : 0; /* two or more: the last row opens them all in the table */
     if (!hits.length) {
       /* nothing matched: say so in the list, with the closest names and the way to request a listing (as the table does) */
-      ul.innerHTML = `<li class="cl-none" role="presentation">${notFound(inp.value, dymHTML(suggest(inp.value)))}</li>`;
+      setHTML(ul, `<li class="cl-none" role="presentation">${notFound(inp.value, dymHTML(suggest(inp.value)))}</li>`);
       ul.hidden = false; inp.setAttribute("aria-expanded", "true"); act = -1;
       return;
     }
     const nNamed = r.hits.slice(0, hits.length).filter((h) => h.tier < 6).length;
     const head = dym || (r.exact === 0 && !r.go && r.hits[0].tier === 5) ? `<li class="cl-h cl-dym" role="presentation">${esc(L("dym").replace(/[:：]\s*$/, ""))}</li>` : "";
-    ul.innerHTML = head + hits.map((c, i) => `${i === nNamed && nNamed ? `<li class="cl-h" role="presentation">${esc(L("cl_algo"))}</li>` : ""}<li id="cl-${i}" role="option" aria-selected="false" data-id="${c.id}">${chainIcon(c)}<span class="cn">${esc(name(c))}</span><span class="mono ct">${esc(c.ticker)}</span>${lineTag(c)}<b class="gs s${c.stage}" aria-label="${esc(stageTitle(c.stage))}">${c.stage}</b></li>`).join("")
-      + (more ? `<li id="cl-${hits.length}" role="option" aria-selected="false" class="cl-all" data-all>${esc(L("cl_all")(more))} <span aria-hidden="true">→</span></li>` : "");
+    setHTML(ul, head + hits.map((c, i) => `${i === nNamed && nNamed ? `<li class="cl-h" role="presentation">${esc(L("cl_algo"))}</li>` : ""}<li id="cl-${i}" role="option" aria-selected="false" data-id="${c.id}">${chainIcon(c)}<span class="cn">${esc(name(c))}</span><span class="mono ct">${esc(c.ticker)}</span>${lineTag(c)}<b class="gs s${c.stage}" aria-label="${esc(stageTitle(c.stage))}">${c.stage}</b></li>`).join("")
+      + (more ? `<li id="cl-${hits.length}" role="option" aria-selected="false" class="cl-all" data-all>${esc(L("cl_all")(more))} <span aria-hidden="true">→</span></li>` : ""));
     ul.hidden = false; inp.setAttribute("aria-expanded", "true"); act = -1;
   };
   inp.addEventListener("input", () => show(false));
@@ -2647,7 +2651,7 @@ function renderHome() {
     const vw = e.target.closest("[data-view]");
     if (vw) { reset({ view: vw.dataset.view }); renderTable(true); toTable(); return; }
     const rg = e.target.closest("[data-rng]");
-    if (rg) { mrange = rg.dataset.rng; document.getElementById("mbody").innerHTML = monthsBody(mrange); document.querySelectorAll("[data-rng]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.rng === mrange))); return; }
+    if (rg) { mrange = rg.dataset.rng; setHTML(document.getElementById("mbody"), monthsBody(mrange)); document.querySelectorAll("[data-rng]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.rng === mrange))); return; }
     /* 0.7.8: a stage row of the chart opens its chains under it, in place; the page does not move */
     const sr = e.target.closest(".sr-b");
     if (sr) { const open = sr.getAttribute("aria-expanded") !== "true"; sr.setAttribute("aria-expanded", String(open)); document.getElementById(sr.getAttribute("aria-controls")).hidden = !open; return; }
@@ -2691,13 +2695,13 @@ function renderHome() {
     e.preventDefault();
     const v = document.getElementById("check-q").value.trim(), n = norm(v), x = document.getElementById("check-x");
     /* 0.7.8 §五.6: pressed with nothing typed, it says what to type instead of doing nothing */
-    if (!n) { x.hidden = false; x.innerHTML = `<span class="ei">${esc(L("q_empty_c"))}</span>`; document.getElementById("check-q").focus(); return; }
+    if (!n) { x.hidden = false; setHTML(x, `<span class="ei">${esc(L("q_empty_c"))}</span>`); document.getElementById("check-q").focus(); return; }
     /* Enter opens a chain only when PQSearch.find names one (an exact match, or one clear near miss); otherwise the list
        stays open headed "Did you mean", and nothing found says so with the way to request a listing */
     const r = find(v), ci = document.getElementById("check-q");
     if (ci.dataset.all) { delete ci.dataset.all; x.hidden = true; reset({ q: v.slice(0, 80) }); q.value = state.q; renderTable(true); toTable(); return; }
     if (r.go) { location.href = chainURL(r.go.id); return; }
-    if (!r.hits.length) { x.hidden = false; x.innerHTML = `<span class="ei">${notFound(v, dymHTML(suggest(v)))}</span>`; return; }
+    if (!r.hits.length) { x.hidden = false; setHTML(x, `<span class="ei">${notFound(v, dymHTML(suggest(v)))}</span>`); return; }
     x.hidden = true;
     if (ci._showDym) ci._showDym();
   });
@@ -3424,7 +3428,7 @@ function renderData() {
   if (PRE) return;
   initCopy();
   let el = lang;
-  const draw = () => { const id = document.getElementById("emb-c").value; document.getElementById("emb-b").innerHTML = embedBody(D.pick.find((c) => c.id === id), embURLs(id), el, true); };
+  const draw = () => { const id = document.getElementById("emb-c").value; setHTML(document.getElementById("emb-b"), embedBody(D.pick.find((c) => c.id === id), embURLs(id), el, true)); };
   document.getElementById("emb-c").addEventListener("change", draw);
   document.querySelectorAll("[data-elang]").forEach((b) => b.addEventListener("click", () => { el = b.dataset.elang; document.querySelectorAll("[data-elang]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); draw(); }));
 }
@@ -3928,7 +3932,7 @@ function renderAttention() {
   initCopy();
   const box = document.getElementById("att-chart"), tip = document.getElementById("att-tip");
   const width = () => box.clientWidth < 520 ? 380 : 720;
-  const draw = () => { const rs = pick(); box.querySelector("svg").outerHTML = attChart(rs, eps, st.log, width(), st.gran); box.dataset.n = rs.length; box.dataset.gran = st.gran;
+  const draw = () => { const rs = pick(); box.querySelector("svg").outerHTML /* html-ok: the chart is an svg, which zhKeep leaves alone */ = attChart(rs, eps, st.log, width(), st.gran); box.dataset.n = rs.length; box.dataset.gran = st.gran;
     document.getElementById("att-ch").textContent = L(st.gran === "m" ? "at_ch_m" : "at_ch");
     document.querySelector(".att-k-l7").hidden = st.gran === "m"; document.querySelector(".att-k-runl > span").textContent = runTxt(); document.querySelector(".att-k-run").hidden = st.gran !== "m";
     document.querySelectorAll(".att-ctl [data-gran]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.gran === st.gran)));
@@ -3943,12 +3947,12 @@ function renderAttention() {
     const i = Math.round((fx - g.ml) / iw * (rs.length - 1)), w = rs[i], t = w[1] + w[2] + w[3];
     const ln = svg.querySelector(".att-cur"), X = g.ml + i / Math.max(rs.length - 1, 1) * iw; ln.setAttribute("x1", X); ln.setAttribute("x2", X); ln.style.opacity = .5;
     const extra = w[6] ? A.flags[w[6]] : w[4] ? L("at_tip_r")(w[4].toFixed(1)) : "";
-    tip.innerHTML = `<b>${esc(st.gran === "m" ? L("at_month")(+w[0].slice(0, 4), +w[0].slice(5, 7)) : wk(w[0]))}</b><span>${esc(L("at_tip_all")(N0(t)))}</span><span>${esc(L("at_en"))}${CO()}${N0(w[1])} · ${esc(L("at_zh"))}${CO()}${N0(w[2])} · ${esc(L("at_other"))}${CO()}${N0(w[3])}</span>${extra ? `<span${w[6] || !w[5] ? ' class="att-tip-x"' : ""}>${esc(extra)}</span>` : ""}`;
+    setHTML(tip, `<b>${esc(st.gran === "m" ? L("at_month")(+w[0].slice(0, 4), +w[0].slice(5, 7)) : wk(w[0]))}</b><span>${esc(L("at_tip_all")(N0(t)))}</span><span>${esc(L("at_en"))}${CO()}${N0(w[1])} · ${esc(L("at_zh"))}${CO()}${N0(w[2])} · ${esc(L("at_other"))}${CO()}${N0(w[3])}</span>${extra ? `<span${w[6] || !w[5] ? ' class="att-tip-x"' : ""}>${esc(extra)}</span>` : ""}`);
     tip.hidden = false; const bx = box.getBoundingClientRect(), left = e.clientX - bx.left;
     tip.style.left = Math.min(Math.max(left - tip.offsetWidth / 2, 0), bx.width - tip.offsetWidth) + "px"; };
   box.addEventListener("pointermove", move); box.addEventListener("pointerdown", move);
   box.addEventListener("pointerleave", () => { tip.hidden = true; const ln = box.querySelector(".att-cur"); if (ln) ln.style.opacity = 0; });
-  if (width() !== 720) { draw(); const wk = document.getElementById("att-wiki"); if (wk) wk.innerHTML = wikiChart(380); } /* phones get a narrower drawing, so its text stays readable */
+  if (width() !== 720) { draw(); const wk = document.getElementById("att-wiki"); if (wk) setHTML(wk, wikiChart(380)); } /* phones get a narrower drawing, so its text stays readable */
   document.querySelectorAll("[data-att-dl]").forEach((b) => b.addEventListener("click", () => attSave(b.dataset.attDl, pick(), st.log, st.gran)));
 }
 /* a saved chart: the colors resolved (a file has no page styles), a background, and a bottom line with source and date */
@@ -3976,7 +3980,7 @@ function initErrors() {
     const u = `${URL_BUG}&page=${encodeURIComponent(location.pathname)}&error=${encodeURIComponent(m)}`;
     const bar = document.createElement("div");
     bar.className = "errbar"; bar.setAttribute("role", "status");
-    bar.innerHTML = `<span>${esc(L("err_t"))}</span><a href="${u}" target="_blank" rel="noopener">${esc(L("err_l"))} ↗</a><button type="button" class="btn icon sm" aria-label="${esc(L("err_x"))}">×</button>`;
+    setHTML(bar, `<span>${esc(L("err_t"))}</span><a href="${u}" target="_blank" rel="noopener">${esc(L("err_l"))} ↗</a><button type="button" class="btn icon sm" aria-label="${esc(L("err_x"))}">×</button>`);
     bar.querySelector("button").addEventListener("click", () => bar.remove());
     document.body.appendChild(bar);
   };
@@ -3995,7 +3999,7 @@ function renderMilestones() {
     const rm = e.target.closest("[data-run]");
     if (rm) { const box = document.getElementById("run-rows"), open = !box.classList.contains("all"); box.classList.toggle("all", open); rm.setAttribute("aria-expanded", String(open)); rm.textContent = open ? L("show_less") : L("show_all")(box.querySelectorAll(".rr:not(.ax)").length); VSTEP.set("run", open ? 1 : 0, 0, e); }
     const rg = e.target.closest("[data-rng]");
-    if (rg) { mrange = rg.dataset.rng; document.getElementById("mbody").innerHTML = monthsBody(mrange); document.querySelectorAll("[data-rng]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.rng === mrange))); VSTEP.set("rng", mrange, "y2", e); }
+    if (rg) { mrange = rg.dataset.rng; setHTML(document.getElementById("mbody"), monthsBody(mrange)); document.querySelectorAll("[data-rng]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.rng === mrange))); VSTEP.set("rng", mrange, "y2", e); }
   });
   VSTEP.bind("run", "0", (v) => { const rm = document.querySelector("#app [data-run]"), box = document.getElementById("run-rows"); if (rm && box && box.classList.contains("all") !== (v === "1")) rm.click(); });
   VSTEP.bind("rng", "y2", (v) => { const b = document.querySelector(`#app [data-rng="${CSS.escape(v)}"]`); if (b && b.getAttribute("aria-pressed") !== "true") b.click(); });
@@ -4081,7 +4085,7 @@ function renderDesigners() {
     const q = inp.value.trim().slice(0, 80), words = nameKey(q).split(" ").filter(Boolean);
     if (!dzAddr) { const u = location.pathname + (q ? "?q=" + encodeURIComponent(q) : "") + location.hash; if (u !== location.pathname + location.search + location.hash) setURL(u, true); }
     dzAddr = false;
-    if (!words.length) { res.innerHTML = `<p class="note-small">${esc(L("q_empty_d"))}</p>`; inp.focus(); return; } /* 0.7.8 §五.6 */
+    if (!words.length) { setHTML(res, `<p class="note-small">${esc(L("q_empty_d"))}</p>`); inp.focus(); return; } /* 0.7.8 §五.6 */
     /* every word typed must start a word of the name, or of one of its other spellings on NIST's pages; as in the
        table, from four letters on one letter may be wrong (two from eight), and ü/ue, ö/oe, ä/ae, ß/ss all match */
     /* how far each person's name is from the words typed (0: every word starts a word of the name); the closest ones win,
@@ -4099,13 +4103,13 @@ function renderDesigners() {
       const near = words.every((w) => w.length >= 3) ? P.people.map((p, i) => [p, score(i, (w) => Math.min(3, Math.ceil(w.length / 3)))])
         .filter(([, d]) => d !== Infinity).sort((a, b) => a[1] - b[1]).slice(0, 3).map(([p]) => p) : [];
       const dym = near.length ? `<p class="dym">${esc(L("dym"))}${near.map((p) => `<button type="button" class="link-btn" data-dz="${esc(p.n)}" ${NO}>${esc(p.n)}</button>`).join(lang === "zh" ? "、" : ", ")}</p>` : "";
-      res.innerHTML = asked + `<p class="dz-none">${esc(L("dz_none"))}</p>` + dym;
+      setHTML(res, asked + `<p class="dz-none">${esc(L("dz_none"))}</p>` + dym);
       return;
     }
-    res.innerHTML = asked + `<p>${esc(L("dz_found")(hits.length))}</p><ul class="dz-hits">${hits.slice(0, 10).map((p) => `<li class="card"><div class="dz-hn"><a class="dz-pl" href="${href(`designers/${p.slug}/`)}" title="${esc(L("dz_open")(p.n))}" ${NO}><b>${esc(p.n)}</b></a>${lang === "zh" && p.z ? ` <span class="alt" lang="zh-Hans">${esc(p.z)}</span>` : ""}${shareMenu({ id: `dz-${p.slug}`, url: `${D.site_url}designers/${p.slug}/`, say: PQSay.of(dzFacts(p.n, p.g.map((id) => byId.get(id)).filter(Boolean).map((a) => [a.std ? a.std.name : a.name, a.step, a.std && a.std.fips, !!(a.std && a.std.published), a.team.length]), p.g.some((id) => (D.uses || {})[id]))).post, date: D.asof })}</div>${p.a.length ? `<span class="note-small">${esc(L("dz_affil"))}${CO()}<span lang="en">${esc(p.a.join(" · "))}</span></span>` : ""}${p.v.filter((v) => v !== p.n).length ? `<span class="note-small" ${NO}>${esc(L("dz_also")(p.v.filter((v) => v !== p.n).join(", ")))}</span>` : ""}<ul>${p.g.map((id) => byId.get(id)).filter(Boolean).map((a) => `<li><a href="#a-${esc(a.id)}" data-to="${esc(a.id)}" ${NO}>${esc(a.std ? (lang === "zh" ? `${a.std.name}（${a.name}）` : `${a.std.name} (${a.name})`) : a.name)}</a> · ${esc(a.step === "standard" ? `${a.std.fips} · ${a.std.published ? L("dz_pub") : L("dz_drafting")}` : stepL(a))}${a.wd ? ` · ${esc(L("dz_wd")[a.wd])}` : ""} · ${src(a)}</li>`).join("")}</ul></li>`).join("")}</ul>${hits.length > 10 ? `<p class="note-small">${esc(L("dz_more")(hits.length - 10))}</p>` : ""}`;
+    setHTML(res, asked + `<p>${esc(L("dz_found")(hits.length))}</p><ul class="dz-hits">${hits.slice(0, 10).map((p) => `<li class="card"><div class="dz-hn"><a class="dz-pl" href="${href(`designers/${p.slug}/`)}" title="${esc(L("dz_open")(p.n))}" ${NO}><b>${esc(p.n)}</b></a>${lang === "zh" && p.z ? ` <span class="alt" lang="zh-Hans">${esc(p.z)}</span>` : ""}${shareMenu({ id: `dz-${p.slug}`, url: `${D.site_url}designers/${p.slug}/`, say: PQSay.of(dzFacts(p.n, p.g.map((id) => byId.get(id)).filter(Boolean).map((a) => [a.std ? a.std.name : a.name, a.step, a.std && a.std.fips, !!(a.std && a.std.published), a.team.length]), p.g.some((id) => (D.uses || {})[id]))).post, date: D.asof })}</div>${p.a.length ? `<span class="note-small">${esc(L("dz_affil"))}${CO()}<span lang="en">${esc(p.a.join(" · "))}</span></span>` : ""}${p.v.filter((v) => v !== p.n).length ? `<span class="note-small" ${NO}>${esc(L("dz_also")(p.v.filter((v) => v !== p.n).join(", ")))}</span>` : ""}<ul>${p.g.map((id) => byId.get(id)).filter(Boolean).map((a) => `<li><a href="#a-${esc(a.id)}" data-to="${esc(a.id)}" ${NO}>${esc(a.std ? (lang === "zh" ? `${a.std.name}（${a.name}）` : `${a.std.name} (${a.name})`) : a.name)}</a> · ${esc(a.step === "standard" ? `${a.std.fips} · ${a.std.published ? L("dz_pub") : L("dz_drafting")}` : stepL(a))}${a.wd ? ` · ${esc(L("dz_wd")[a.wd])}` : ""} · ${src(a)}</li>`).join("")}</ul></li>`).join("")}</ul>${hits.length > 10 ? `<p class="note-small">${esc(L("dz_more")(hits.length - 10))}</p>` : ""}`);
   });
   const dzFromAddr = () => { const v = (new URLSearchParams(location.search).get("q") || "").slice(0, 80); if (v === inp.value.trim()) return;
-    inp.value = v; if (v) { dzAddr = true; document.getElementById("dzq").requestSubmit(); } else res.innerHTML = ""; };
+    inp.value = v; if (v) { dzAddr = true; document.getElementById("dzq").requestSubmit(); } else setHTML(res, ""); };
   addEventListener("popstate", dzFromAddr); dzFromAddr();
 }
 
@@ -4266,7 +4270,7 @@ function renderOfficial() {
     document.querySelector(".ld-grid").addEventListener("click", (e) => {
       const b = e.target.closest("[data-ld]"); if (!b) return; const n = nodes[+b.dataset.ld];
       document.querySelectorAll(".ld-n").forEach((z) => z.classList.toggle("on", z === b));
-      lp.innerHTML = `<p class="of-meta"><span class="mono">${esc(n.date ? fmtDate(n.date) : String(n.year))}</span> · <b>${esc(T(n.row.name))}</b> · ${esc(KD[n.kind])}</p>${quoteHTML(n)}`;
+      setHTML(lp, `<p class="of-meta"><span class="mono">${esc(n.date ? fmtDate(n.date) : String(n.year))}</span> · <b>${esc(T(n.row.name))}</b> · ${esc(KD[n.kind])}</p>${quoteHTML(n)}`);
     });
     document.querySelector(".ld-filter").addEventListener("click", (e) => {
       const b = e.target.closest("[data-ldg]"); if (!b) return; const g = b.dataset.ldg; VSTEP.set("g", g, "", e);
@@ -4293,9 +4297,9 @@ function renderOfficial() {
   const mark = (el) => document.querySelectorAll(".of-n, .of-dy").forEach((b) => b.classList.toggle("on", b === el));
   document.querySelector(".of-axis").addEventListener("click", (e) => {
     const n = e.target.closest("[data-day]"), y = e.target.closest("[data-year]");
-    if (n) { e.preventDefault(); mark(n); panel.innerHTML = days[+n.dataset.day].ix.map((i) => detail(items[i], plain)).join(""); }
+    if (n) { e.preventDefault(); mark(n); setHTML(panel, days[+n.dataset.day].ix.map((i) => detail(items[i], plain)).join("")); }
     else if (y) { mark(y); const yy = +y.dataset.year;
-      panel.innerHTML = `<p class="of-yh"><b>${esc(L("of_year")(yy, docsFor(yy).length))}</b></p>` + docsFor(yy).map(({ it, i }) => `<div class="of-d"><p class="of-meta"><span class="mono">${esc(fmtDate(it.date))}</span> · <b>${esc(T(it.body))}</b></p><p class="of-pt">${esc(T(it.point))}</p>${it.sched.filter((r) => r.say.en.includes(String(yy))).map((r) => `<p class="note-small">${esc(T(r.cat))}${CO()}${esc(T(r.say))}</p>`).join("")}<a href="#of-${i}">${esc(L("of_list_h"))} ↓</a> · <a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(L("of_open"))} ↗</a></div>`).join(""); }
+      setHTML(panel, `<p class="of-yh"><b>${esc(L("of_year")(yy, docsFor(yy).length))}</b></p>` + docsFor(yy).map(({ it, i }) => `<div class="of-d"><p class="of-meta"><span class="mono">${esc(fmtDate(it.date))}</span> · <b>${esc(T(it.body))}</b></p><p class="of-pt">${esc(T(it.point))}</p>${it.sched.filter((r) => r.say.en.includes(String(yy))).map((r) => `<p class="note-small">${esc(T(r.cat))}${CO()}${esc(T(r.say))}</p>`).join("")}<a href="#of-${i}">${esc(L("of_list_h"))} ↓</a> · <a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(L("of_open"))} ↗</a></div>`).join("")); }
   });
   /* the panels open on the next deadline from today, so they are never empty */
   const nextIx = (arr, d) => { const i = arr.findIndex((x) => (d(x) || "") >= D.asof); return i < 0 ? arr.length - 1 : i; };
@@ -4337,8 +4341,8 @@ function undescribe() { if (described) described.removeAttribute("aria-described
 function showPop(el, tapped) {
   const def = [el.dataset.scope, el.dataset.def || (el.dataset.ref && refDef(el.dataset.ref))].filter(Boolean).join(" ");
   const more = el.dataset.ref && methodAnchor(el.dataset.ref);
-  if (def) pop.innerHTML = (el.dataset.title ? `<b>${esc(el.dataset.title)}</b>` : "") + esc(def) + (more ? `<a class="pmore" href="${href("method/")}#${more}">${esc(L("pop_more"))} →</a>` : "");
-  else pop.innerHTML = esc(el.dataset.tip) + (tapped && el.matches("a[href]") ? `<span class="hint">${esc(L("tap_open"))}</span>` : "");
+  if (def) setHTML(pop, (el.dataset.title ? `<b>${esc(el.dataset.title)}</b>` : "") + esc(def) + (more ? `<a class="pmore" href="${href("method/")}#${more}">${esc(L("pop_more"))} →</a>` : ""));
+  else setHTML(pop, esc(el.dataset.tip) + (tapped && el.matches("a[href]") ? `<span class="hint">${esc(L("tap_open"))}</span>` : ""));
   place(el);
   if (described !== el) { undescribe(); if (el.matches(".term")) { el.setAttribute("aria-describedby", "pop"); described = el; } }
 }
@@ -4396,7 +4400,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document
 /* back to top: shows once the reader is a screen down, on every page */
 const toTop = document.createElement("button");
 toTop.type = "button"; toTop.className = "totop"; toTop.hidden = true; toTop.setAttribute("aria-label", L("totop")); toTop.title = L("totop");
-toTop.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+toTop.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'; /* html-ok: an icon, no text */
 toTop.addEventListener("click", () => { scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); const h = document.querySelector("main h1, main"); if (h) { if (!h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); } });
 document.body.appendChild(toTop);
 let toTopRaf = 0;
@@ -5035,7 +5039,7 @@ function renderMake() {
     $("mk-dz-f").hidden = st2.k !== "designer"; $("mk-dz-n").textContent = dz ? L("mk_dz_on")(dz[0], dz[1]) : "";
     if ($("mk-num")) $("mk-num").value = st2.n; if ($("mk-fl")) $("mk-fl").value = st2.e;
     $("mk-pick").hidden = !picks;
-    $("mk-on").innerHTML = st2.c.map((id) => { const c = D.chains.find((x) => x.id === id); return `<button type="button" class="chip-x" data-rm="${id}" aria-label="${esc(L("cmp_rm")(name(c)))}">${esc(name(c))} ×</button>`; }).join("");
+    setHTML($("mk-on"), st2.c.map((id) => { const c = D.chains.find((x) => x.id === id); return `<button type="button" class="chip-x" data-rm="${id}" aria-label="${esc(L("cmp_rm")(name(c)))}">${esc(name(c))} ×</button>`; }).join(""));
     const need = picks && st2.c.length < MK.min[st2.k];
     $("mk-n").textContent = picks ? (need ? L("mk_need")(MK.min[st2.k]) : L("mk_picked")(st2.c.length, MK.max[st2.k])) : "";
     mkAddr();
