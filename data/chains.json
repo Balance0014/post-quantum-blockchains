@@ -2489,8 +2489,8 @@
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
-    "en": "Post-quantum signatures are an open research topic in the Monero Research Lab: outside contributors have opened design discussions (#159, #167), but no proposal is adopted and there is no code.",
-    "zh": "抗量子签名在 Monero 研究实验室仍是开放的研究议题：外部贡献者开了设计讨论（#159、#167），没有被采纳的提案，也没有代码。"
+    "en": "Post-quantum signatures are an open research topic in the Monero Research Lab (#159, and a contributor's design sketch, #167); no proposal is adopted and there is no code.",
+    "zh": "抗量子签名在 Monero 研究实验室是开放的研究议题（#159，以及研究实验室贡献者的设计草案 #167）；没有被采纳的提案，也没有代码。"
    },
    "algo": {
     "en": "None for spending",
@@ -2513,8 +2513,8 @@
    },
    "latest_step": {
     "date": "2026-12-05",
-    "text": "An outside contributor posted a design sketch for a fully post-quantum Monero (issue #167). It is a discussion only: no proposal is adopted and no code exists. The next upgrade, FCMP++ with Carrot, keeps elliptic-curve spend signatures.",
-    "zh": "外部贡献者发了一份完全抗量子门罗币的设计草案（议题 #167）。只是讨论：没有被采纳的提案，也没有代码。下一次升级 FCMP++ 加 Carrot 仍用椭圆曲线花费签名。"
+    "text": "A Research Lab contributor posted a design sketch for a fully post-quantum Monero (issue #167). It is a discussion only: no proposal is adopted and no code exists. The next upgrade, FCMP++ with Carrot, keeps elliptic-curve spend signatures.",
+    "zh": "研究实验室的贡献者发了一份完全抗量子门罗币的设计草案（议题 #167）。只是讨论：没有被采纳的提案，也没有代码。下一次升级 FCMP++ 加 Carrot 仍用椭圆曲线花费签名。"
    },
    "milestones": [
     {
@@ -2535,8 +2535,8 @@
      "date": "2026-12-05",
      "type": "research",
      "grade": "primary",
-     "name": "Monero Research Lab issue #167 \"Fully post-quantum Monero\", opened by an outside contributor: a design sketch that proves SPHINCS+ spend authorization inside a zk-STARK and migrates through a post-quantum turnstile. Discussion only; #171 and #172 follow with a key-exchange and a signature candidate.",
-     "zh": "Monero 研究实验室议题 #167「Fully post-quantum Monero」，由外部贡献者提出：设计草案，把 SPHINCS+ 花费授权放进 zk-STARK 里证明，并经抗量子转换池迁移。仅是讨论；#171 与 #172 随后给出密钥交换和签名候选方案。",
+     "name": "Monero Research Lab issue #167 \"Fully post-quantum Monero\", opened by a Research Lab contributor: a design sketch that proves SPHINCS+ spend authorization inside a zk-STARK and migrates through a post-quantum turnstile. Discussion only; #171 and #172 follow with a key-exchange and a signature candidate.",
+     "zh": "Monero 研究实验室议题 #167「Fully post-quantum Monero」，由研究实验室贡献者提出：设计草案，把 SPHINCS+ 花费授权放进 zk-STARK 里证明，并经抗量子转换池迁移。仅是讨论；#171 与 #172 随后给出密钥交换和签名候选方案。",
      "status": {
       "en": "Open issue; no code",
       "zh": "议题未关闭；没有代码"
