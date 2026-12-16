@@ -2,6 +2,23 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.10 — December 16, 2026
+
+**In short**
+- Provenance moves from 0 to 1: its migration plan of 9 Dec 2026 (ML-DSA-65, from Q1 2027, timelines called targets) is a roadmap on its own channel; no code or release exists yet.
+- Beldex stays at 0: its article of 7 Dec 2026 says it is exploring SLH-DSA, which is not a roadmap. The text no longer says nothing was found.
+- No other stage changes. New first-hand facts on the timelines: TRON (post-quantum signature code merged on an unreleased branch, Nile build of 7 Dec), Monero (open design discussions), Bitcoin Cash (CHIP-2026-06 now proposes only an SLH-DSA hybrid), NEAR (hybrid staking-key hash behind a nightly flag), Polkadot (RFC #165 retitled, SLH-DSA first), Kaspa (open SLH-DSA opcode pull request), XDC (a third-party contract wallet on its testnet), Dash (official plan, never-active deployment merged), IOTA (official 2027 post), Quantus (open SLH-DSA pull request), Soqucoin (planned activation at block 131,000), Splendor Quantum (fork-gated second key) and QANplatform (ML-DSA-87 announced).
+- KVANTA5: its block feed could not be checked and stays "Check unavailable", not stopped; the text no longer says it is producing blocks. Cellframe's block check reads the node at its new path.
+- Decred's stage sentence now cites the dcrd 2.0.0 release notes for the mixing key exchange. Two Chinese sentences (Litecoin, X Layer) now say what the sources say in Chinese.
+- 33 chains re-read on 16 Dec 2026 with their texts unchanged get a new review date.
+- Back works the same on every page: however many filters, sorts or dates you choose, one press returns the page to how it was when you arrived and the next one leaves. Menus and sheets on a phone close on Back.
+- Pages show their text even when fonts, styles or scripts are slow. If the host doesn't answer, you see the last copy your browser saved, with its time, or a short page with a "Try again" button.
+- The share text of the mainnet timeline chart counts all 36 chains, not only the 35 with a known date. Downloadable charts are always drawn in the site's own fonts.
+
+**Details**
+- The change list of this release is data/changes/2026-12-16-b.json.
+- Data version 0.7.10; the archive of 0.7.10 is added.
+
 ## 0.7.9 — December 16, 2026
 
 **In short**

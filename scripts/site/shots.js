@@ -142,6 +142,17 @@ const pngSize = (b) => [b.readUInt32BE(16), b.readUInt32BE(20)];
       let shots = null;
       for (let t = 0; t < 120 && !shots; t++) { await sleep(250); shots = await ev("window.SHOTS ? JSON.stringify(window.SHOTS) : null").catch(() => null); }
       if (!shots) throw new Error(`the ${lang} ${pg || "home"} page did not lay out its images (?shot=1)`);
+      /* the site's fonts are display=optional: on a page opened for the first time they can arrive too late and the charts are
+         laid out in a system font (12-16: C01, C04 and C06 of 0.7.9). Load them as display=block and wait; without them, stop */
+      const lost = await ev(`(async () => {
+        const l = document.createElement("link"); l.rel = "stylesheet";
+        l.href = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600&display=block";
+        await new Promise((ok) => { l.onload = l.onerror = ok; setTimeout(ok, 15000); document.head.appendChild(l); });
+        const want = ["400 13px Inter", "500 13px Inter", "600 13px Inter", "500 12px 'JetBrains Mono'", "600 12px 'JetBrains Mono'", "500 17px 'Space Grotesk'", "600 17px 'Space Grotesk'"];
+        const got = await Promise.all(want.map((f) => document.fonts.load(f, "Post-Quantum 0123456789 ·").then((x) => x.length > 0, () => false)));
+        await document.fonts.ready;
+        return want.filter((f, i) => !got[i]).join(", "); })()`);
+      if (lost) throw new Error(`the site's fonts did not load (${lost}): the images would be drawn in a system font. Try again with a connection to fonts.googleapis.com`);
       await ev(`window.__toSVG = ${toSVG.toString()}; true`);
       for (const { name, theme } of JSON.parse(shots)) {
         const card = name.startsWith("cards/");
