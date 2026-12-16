@@ -15,7 +15,7 @@ sees before any script runs). For every page, in both languages:
   4. Judgment words, listed with where they occur; they are only reported, never counted against the limits.
 --report prints everything and always exits 0. --strict exits 1 when any page has a repeated sentence or a long block over the
 limits. --baseline FILE (used in CI) exits 1 when a page has more long blocks, repeated sentences or repeated phrases than FILE records,
-so the text can only get shorter; after a pass that shortens pages, record the new counts with --write-baseline FILE.
+so the text can only get shorter (X post summaries are held to their own limit instead, see XPOST_LIMIT); after a pass that shortens pages, record the new counts with --write-baseline FILE.
 """
 import argparse
 import collections
@@ -57,6 +57,17 @@ def is_template_row(text, lang):
         return True
     pre = POST_CHECKED[lang]
     return text.startswith(pre) and bool(POST_DATE[lang].fullmatch(text[len(pre):]))
+# X posts in the list (/x/ and the chain pages), 0.7.12 (12-16): new posts arrive every day by design, so a post's summary (the
+# <p> directly inside <div class="xb">) is not counted among a page's long blocks and cannot make a page "denser" than its
+# baseline. Instead each summary has its own hard limit, just above the longest summary approved on 2026-12-16 (256 English
+# characters, 102 Chinese); an overlong summary fails the check whatever the baseline says. Six summaries already live on
+# the site are longer than that; they are reviewed and listed here by post id, and nothing else is exempt.
+XPOST_LIMIT = {'en': 260, 'zh': 105}
+XPOST_LISTED = {'2127406241932558499', '2127448554340041174', '2127887339263549790', '2127838995283431916', '2103497564310130765', '2108230669214072966'}
+# The "who" line of a post (name, role, relation, type) is a label: the same speaker's label under several posts is not one
+# fact written twice, so those lines stay out of the repeated-phrase check. A post's summary is still compared with our own
+# text: a phrase of the usual length shared by a summary and any of our own blocks counts; one shared only between posts does not.
+STATUS_HREF = re.compile(r'/status/(\d+)')
 VOID = {'br', 'img', 'input', 'meta', 'link', 'hr', 'source', 'wbr', 'col', 'area', 'base', 'track'}
 
 
@@ -64,16 +75,21 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.stack, self.out, self.cur, self.cur_tag, self.hidden, self.wm, self.cur_wm = [], [], [], None, 0, 0, False
+        self.cur_kind, self.posts, self.xb_depth = None, [], []
 
-    def start_block(self, tag):
+    def start_block(self, tag, kind=None):
         self.flush()
         self.cur_tag = tag
+        self.cur_kind = kind
 
     def flush(self):
         text = re.sub(r'\s+', ' ', ''.join(self.cur)).strip()
         self.cur, wm, self.cur_wm = [], self.cur_wm, False
         if text:
-            self.out.append((self.cur_tag, text, wm))
+            self.out.append((self.cur_tag, text, wm, self.cur_kind))
+            if self.cur_kind == 'post':
+                self.posts.append({'text': text, 'id': None})
+        self.cur_kind = None
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -84,15 +100,19 @@ class Page(HTMLParser):
         skip = (tag in SKIP_TAGS or 'hidden' in a or a.get('aria-hidden') == 'true' or a.get('role') == 'tooltip'
                 or bool(SKIP_CLASS & set((a.get('class') or '').split())))
         wm = bool(WM_CLASS & set((a.get('class') or '').split())) or tag == 'footer'
-        self.stack.append((tag, skip, wm))
+        classes = set((a.get('class') or '').split())
+        parent_xb = bool(self.stack) and self.stack[-1][0] == 'div' and 'xb' in self.stack[-1][3]
+        self.stack.append((tag, skip, wm, classes))
         self.hidden += skip
         self.wm += wm
+        if tag == 'a' and self.posts and STATUS_HREF.search(a.get('href') or '') and self.posts[-1]['id'] is None:
+            self.posts[-1]['id'] = STATUS_HREF.search(a['href']).group(1)
         if tag in BLOCK:
-            self.start_block(tag)
+            self.start_block(tag, 'post' if tag == 'p' and parent_xb else 'xh' if tag == 'div' and 'xh' in classes else None)
 
     def handle_endtag(self, tag):
         while self.stack:
-            t, skip, wm = self.stack.pop()
+            t, skip, wm, _ = self.stack.pop()
             self.hidden -= skip
             self.wm -= wm
             if t == tag:
@@ -118,15 +138,18 @@ def sentences(text, lang):
 DATE_ONLY = re.compile(r'\d{4}-\d{2}-\d{0,2}')
 
 
-def repeated_phrases(blocks, n):
+def repeated_phrases(blocks, n, kinds=None):
     """Phrases of n or more characters that appear in two or more different blocks of the page (the same fact written
     in several places). Each phrase is grown to its longest shared form, and a phrase inside a longer one is not counted."""
     norm = [re.sub(r'\s+', ' ', b) for b in blocks]
+    kinds = kinds or [None] * len(norm)
     where = collections.defaultdict(set)
     for i, b in enumerate(norm):
         for k in range(len(b) - n + 1):
             where[b[k:k + n]].add(i)
-    shared = {g for g, s in where.items() if len(s) > 1 and g.strip() and not g.strip().isdigit()}
+    # a phrase shared only by X post summaries is not counted (see the note on XPOST_LIMIT); one that reaches our own text is
+    shared = {g for g, s in where.items() if len(s) > 1 and g.strip() and not g.strip().isdigit()
+              and any(kinds[i] != 'post' for i in s)}
     found = set()
     for b in norm:
         k = 0
@@ -146,12 +169,16 @@ def check_page(path, lang):
     p = Page()
     p.feed(path.read_text(encoding='utf-8', errors='ignore'))
     p.flush()
-    blocks = [t for _, t, _ in p.out if not is_template_row(t, lang)]
-    explain = [t for tag, t, _ in p.out if tag in EXPLAIN]
-    phrases = repeated_phrases([t for _, t, wm in p.out if not wm and not is_template_row(t, lang)], MIN_PHRASE[lang])
+    blocks = [t for _, t, _, _ in p.out if not is_template_row(t, lang)]
+    explain = [t for tag, t, _, kind in p.out if tag in EXPLAIN and kind != 'post']
+    ph = [(t, kind) for _, t, wm, kind in p.out if not wm and not is_template_row(t, lang) and kind != 'xh']
+    phrases = repeated_phrases([t for t, _ in ph], MIN_PHRASE[lang], [k for _, k in ph])
+    post_over = [x for x in p.posts if len(x['text']) > XPOST_LIMIT[lang] and x['id'] not in XPOST_LISTED]
     if lang == 'zh':  # 0.7.9 (12-16): a chain's Latin name in two lists of a Chinese page ("Akash Network") is a label, not a fact written twice
         phrases = [x for x in phrases if re.search(r'[\u4e00-\u9fff]', x)]
-    sents = collections.Counter(s for t in blocks for s in sentences(t, lang) if len(s) >= MIN_REPEAT)
+    # the "who" line of a post is a label (see the note above), so it is left out here too
+    sents = collections.Counter(s for _, t, _, kind in p.out if kind != 'xh' and not is_template_row(t, lang)
+                                for s in sentences(t, lang) if len(s) >= MIN_REPEAT)
     repeated = [(s, n) for s, n in sents.items() if n > 1]
     long = sorted((t for t in explain if len(t) > LIMIT[lang]), key=len, reverse=True)
     words = JUDGE_ZH if lang == 'zh' else JUDGE_EN
@@ -162,7 +189,8 @@ def check_page(path, lang):
         found = [m.start() for m in re.finditer(pat, text, re.I if lang == 'en' else 0)]
         if found:
             judge[w] = [text[max(0, i - 14):i + len(w) + 14].replace('\n', ' ') for i in found]
-    return {'blocks': len(blocks), 'chars': sum(map(len, blocks)), 'explain': len(explain), 'long': long, 'repeated': repeated, 'phrases': phrases, 'judge': judge}
+    return {'blocks': len(blocks), 'chars': sum(map(len, blocks)), 'explain': len(explain), 'long': long, 'repeated': repeated, 'phrases': phrases, 'judge': judge,
+            'posts': len(p.posts), 'post_over': post_over}
 
 
 def main():
@@ -188,6 +216,7 @@ def main():
     else:
         rels = DEFAULT_PAGES
     over, total_long, total_rep = 0, 0, 0
+    post_bad = []
     counts, base = {}, None
     if args.baseline:
         import json
@@ -205,6 +234,7 @@ def main():
             for w, v in r['judge'].items():
                 jtotal[(lang, w)] += len(v)
             total_long += len(r['long']); total_rep += len(r['repeated'])
+            post_bad += [f'{lang} /{rel}: X post summary of {len(x["text"])} characters is over the limit {XPOST_LIMIT[lang]}: {x["text"][:80]}' for x in r['post_over']]
             over += bool(r['long'] or r['repeated'])
             counts[f'{lang} /{rel}'] = {'long': len(r['long']), 'repeated': len(r['repeated']), 'phrases': len(r['phrases'])}
             print(f'{("/" + rel):34} {lang:4} {r["blocks"]:>6} {r["chars"]:>6} {len(r["long"]):>5} {len(r["repeated"]):>6} {len(r["phrases"]):>6} {nj:>14}')
@@ -217,12 +247,17 @@ def main():
                     print(f'    phrase in 2+ blocks: {s[:90]}')
                 for w, v in r['judge'].items():
                     print(f'    word "{w}" x{len(v)}: ' + ' | '.join(v[:4]))
+    for b in post_bad:
+        print('X POST TOO LONG ' + b)
     print(f'\ntotal: {total_long} long blocks, {total_rep} repeated sentences, on {over} page(s) over the limits')
     print('judgment words across the pages checked (report only): ' + ', '.join(f'{l}:{w}={n}' for (l, w), n in sorted(jtotal.items())))
     if args.write_baseline:
         import json
         Path(args.write_baseline).write_text(json.dumps(counts, indent=1, sort_keys=True) + '\n', encoding='utf-8')
         print(f'baseline written to {args.write_baseline}')
+    if post_bad and (base is not None or args.strict):
+        print(f'FAILED: {len(post_bad)} X post summary(ies) over the hard limit (zh {XPOST_LIMIT["zh"]}, en {XPOST_LIMIT["en"]} characters); shorten them')
+        return 1
     if base is not None:
         worse = [f'{k}: {kind} {v[kind]} > {base[k][kind]}' for k, v in counts.items() if k in base
                  for kind in ('long', 'repeated', 'phrases') if v[kind] > base[k].get(kind, v[kind])]
