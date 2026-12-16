@@ -2320,3 +2320,17 @@ html:not([data-app="ready"]) .fpick,html[data-app="ready"] .pk-nj{display:none}
   .pk-o{max-height:40dvh}
   .pk-o li{min-height:44px}
 }
+
+.mk-hold{margin:var(--sp-3) 0 0;display:grid;gap:var(--sp-2);justify-items:center}
+.mk-hold[hidden]{display:none}
+.mk-hold img{display:block;max-width:100%;height:auto;border-radius:var(--r-sm);box-shadow:var(--sh-2);-webkit-touch-callout:default;user-select:auto}
+.mk-hold figcaption{margin:0;color:var(--ink-2);font-size:var(--t-sm);text-align:center}
+
+html[data-app="ready"] .lp-tab:not(.all) .lp-x{display:none}
+.lp-more{margin-top:var(--sp-2)}
+html:not([data-app="ready"]) .lp-more{display:none}
+.fl-fold{margin:var(--sp-4) 0}
+.fl-fold>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:var(--sp-2);font-weight:600}
+.fl-fold>.card.flash{margin-top:var(--sp-2)}
+.fl-fold>summary{list-style:none}.fl-fold>summary::-webkit-details-marker{display:none}
+.fl-fold>summary .chev{width:16px;height:16px;transition:transform var(--ease)}.fl-fold[open]>summary .chev{transform:rotate(180deg)}
