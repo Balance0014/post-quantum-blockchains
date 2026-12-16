@@ -365,7 +365,7 @@ KIND_ZH = {
 
 TEXT = {
     'en': {'brand': 'Post-Quantum Blockchains', 'title_tail': ' · Post-Quantum Blockchains', 'other_lang': '中文', 'other_lang_label': '切换到中文', 'skip': 'Skip to content', 'gh': 'Data on GitHub', 'check': 'Check a coin', 'menu': 'Menu', 'theme': 'Switch to light mode', 'og_locale': 'en_US',
-           'home_title': 'Post-Quantum Blockchains: which chains are quantum-resistant today',
+           'home_title': 'Which blockchains are quantum-resistant? {n} chains checked · Post-Quantum Blockchains',
            'home_desc': 'A free, source-checked tracker of how far {n} blockchains are on post-quantum signatures, each rated from stage 0 (no public plan) to 5 (mainnet default).',
            'chain_title': 'Is {name}{sp}quantum-resistant? Post-quantum status, sources and date',
            'og_alt': 'Post-Quantum Blockchains: {n} chains rated from stage 0 to 5, each checked against primary sources.',
@@ -394,7 +394,7 @@ TEXT = {
            'dzp_title_t': lambda n: f'{n}: NIST post-quantum signature submissions and the chains using them · Post-Quantum Blockchains',
            'of_title_t': 'Government deadlines · Post-Quantum Blockchains'},
     'zh': {'brand': '抗量子区块链进度表', 'title_tail': ' · 抗量子区块链进度表', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'check': '查一个币', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
-           'home_title': '抗量子区块链进度表：哪些链主网已有抗量子签名',
+           'home_title': '哪些区块链抗量子？{n} 条链的抗量子签名进度 · 抗量子区块链进度表',
            'home_desc': '免费、逐条核对出处的抗量子进度表，记录 {n} 条区块链的抗量子签名进展，每条按阶段 0（还没有公开计划）到 5（主网默认）评定。',
            'chain_title': '{name}{sp}能抗量子吗？抗量子进展、出处和核对日期',
            'og_alt': '抗量子区块链进度表：{n} 条链按阶段 0 到 5 评定，每条都对照出处核对。',
@@ -474,7 +474,9 @@ BANNED_EN = re.compile(r'\b(safe|safely|safety|guarantee[sd]?|quantum[- ]proof|u
 # 安全 as a verdict is banned; as part of a name it is not (安全审计 audit, 安全认证 certification, 安全官 officer, and
 # the agencies and systems named on the official timeline page, among them Canada's 网络安全中心, its Centre for Cyber Security)
 BANNED_ZH = re.compile(r'安全(?!审计|认证|官)|防量子|买入|卖出|目标价|抄底|稳赚|官方提案库')
-QUOTED = re.compile(r'"[^"]*"|“[^”]*”|「[^」]*」|‘[^’]*’|美国国家安全局|国家安全系统|国家安全备忘录|英国国家网络安全中心|网络安全中心|美国网络安全与基础设施安全局')
+# the one place the word may stand unquoted: the question a searcher types ("Is Bitcoin quantum safe?", 比特币量子安全吗？), which a
+# chain page's FAQ asks in the searcher's words and answers with facts (safe_answer); never an answer or a verdict
+QUOTED = re.compile(r'quantum safe\?|量子安全吗？|"[^"]*"|“[^”]*”|「[^」]*」|‘[^’]*’|美国国家安全局|国家安全系统|国家安全备忘录|英国国家网络安全中心|网络安全中心|美国网络安全与基础设施安全局')
 
 
 def banned_words(text):
@@ -1482,6 +1484,79 @@ def level_csv(ap):
     return ' / '.join(str(x) for x in lv) + ''.join(f'; {f} set not stated' for f in ap.get('open') or [])
 
 
+def list_counts(views):
+    """How many chains are at each stage, and who can use post-quantum signatures on mainnet today (stage 4 or 5)."""
+    n = {st: sum(1 for v in views if v['stage'] == st) for st in range(6)}
+    return n, n[4] + n[5]
+
+
+def llms_answers(views, head, asof, base, lang):
+    """The short questions and answers llms.txt opens with, each with its page and the date it was checked: the home page's
+    answer, the question a searcher types for the two largest chains (the same words as their pages' FAQ), the list of what can
+    be used today and what only has a proposal, the two chains side by side, and what the stages mean. Every number is counted
+    from the data, the same counts as the pages."""
+    zh, o = lang == 'zh', ORIGIN + base + ('zh/' if lang == 'zh' else '')
+    n, use = list_counts(views)
+    hq, ha = home_answer(views, head, asof, lang)
+    two = sorted((v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade'), key=lambda v: v['rank'])[:2]
+    name = lambda v: v['zh_name'] if zh and v['zh_name'] else v['name']
+    lines = ['## 简答' if zh else '## Short answers', '',
+             (f'数据核对于 {asof}。每个回答都在所链接的页面上，附出处。' if zh else f'Data checked {asof}. Each answer is on the linked page, with its source.'), '']
+    lines.append(f'- {hq}{"" if zh else " "}{flat(ha, lang)} [{"全部链" if zh else "All chains"}]({o}) · [{"进度清单" if zh else "Status list"}]({o}view/)')
+    for v in two:
+        q, a = safe_answer(v, name(v), lang)
+        lines.append(f'- {q}{"" if zh else " "}{flat(a, lang)} ' + (f'[{name(v)}]({o}chains/{v["id"]}/)，核对于 {v["reviewed"]}' if zh else f'[{name(v)}]({o}chains/{v["id"]}/), checked {v["reviewed"]}'))
+    if zh:
+        lines.append(f'- 哪些区块链今天就能用抗量子签名，哪些还只有提案？{len(views)} 条链里，{use} 条主网上持币人今天就能用（{n[5]} 条默认使用，{n[4]} 条需要自己选用）；'
+                     f'{n[3]} 条只在测试网上，{n[2]} 条只有提案，{n[1]} 条只有研究，{n[0]} 条暂无公开进展。按持币人今天能做什么分组，不是排行。[进度清单]({o}view/)')
+    else:
+        lines.append(f'- Which blockchains can use post-quantum signatures today, and which only have a proposal? Of {len(views)} chains, {use} let holders use them on mainnet today '
+                     f'({n[5]} by default, {n[4]} as an opt-in); {n[3]} are on a public testnet only, {n[2]} have a proposal, {n[1]} are at research and {n[0]} have nothing public. '
+                     f'Grouped by what a holder can do, not a ranking. [Status list]({o}view/)')
+    a, b = two
+    lines.append(f'- ' + (f'{name(a)}和{name(b)}对比？{name(a)}处于阶段 {a["stage"]}（{STAGE_NAMES["zh"][a["stage"]]}），{name(b)}处于阶段 {b["stage"]}（{STAGE_NAMES["zh"][b["stage"]]}）。[{name(a)} 对比 {name(b)}]({o}compare/{a["id"]}-vs-{b["id"]}/)'
+                 if zh else f'How do {name(a)} and {name(b)} compare? {name(a)} is at stage {a["stage"]} ({STAGE_NAMES["en"][a["stage"]]}) and {name(b)} at stage {b["stage"]} ({STAGE_NAMES["en"][b["stage"]]}). '
+                            f'[{name(a)} vs {name(b)}]({o}compare/{a["id"]}-vs-{b["id"]}/)'))
+    lines.append('- ' + ('阶段怎么定？0 暂无公开进展，1 研究，2 提案，3 仅限测试网，4 主网可选，5 主网默认使用抗量子签名；只看已经上线的内容。'
+                         f'[方法说明]({o}method/)' if zh else
+                         'What do the stages mean? 0 no public work, 1 research, 2 proposal, 3 testnet, 4 mainnet opt-in, 5 mainnet default; only what is already live counts. '
+                         f'[Method]({o}method/)'))
+    return lines + ['']
+
+
+def write_llms_zh(out, views, checked, release, base, asof, extra=()):
+    """zh/llms.txt: the Chinese counterpart of llms.txt (same facts, same data files, the Chinese pages), with the short answers
+    first, the data licence and the citation lines."""
+    o, oz = ORIGIN + base, ORIGIN + base + 'zh/'
+    head = headline(views, checked)
+    t = TEXT['zh']
+    lines = [f'# {t["brand"]}', '',
+             f'> 开放、逐条核对出处的区块链抗量子签名进度表。{len(views)} 条链，每条按 0 到 5 分阶段评定，依据一手出处（0 暂无公开进展，1 研究，2 提案，3 仅限测试网，4 主网可选，5 主网默认使用抗量子签名）。'
+             f'数据截至 {asof}，版本 {release["version"]}。只评已经上线的内容，不预测现有密码学何时被破解，也不涉及价格。英文版：{o}llms.txt', '',
+             *llms_answers(views, head, asof, base, 'zh'),
+             '## 页面',
+             f'- [全部链]({oz})：表格、阶段图表和时间线', f'- [进度清单]({oz}view/)：哪些链今天能用抗量子签名、哪些还只有提案，按持币人能做什么分组（不是排行）',
+             f'- [对比]({oz}compare/)：市值最大的几条链并排，每两条链一页', f'- [方法说明]({oz}method/)：阶段怎么定、证据等级、网络检查、覆盖范围和局限',
+             f'- [最新进展]({oz}changes/)：每日巡查发现的变化和更正过的事实',
+             f'- [免责声明]({oz}disclaimer/)：不是投资建议，不是对链的整体评级，也不做预测',
+             *[f'- [{d["nav"]["zh"]}]({oz}{d["slug"]}/)：{d["desc"]["zh"]}' for d in extra], '',
+             '## 数据（CC BY 4.0：注明出处即可使用、转载和改编，商用也可以，无需申请；见 LICENSE）',
+             f'- [llms-full.txt]({o}llms-full.txt)：每条链一段（英文）：阶段、阶段依据的原句和出处、核对日期和页面',
+             f'- [chains.csv]({o}data/chains.csv)：每条链一行：阶段、算法、标准状态、覆盖范围、迁移方式、审计、网络状态、出处和应显示的署名',
+             f'- [chains.json]({o}data/chains.json)：每条链的阶段、证据、里程碑和出处', f'- [network.json]({o}data/network.json)：最近一次每日网络检查',
+             f'- 接口：[data/chains/index.json]({o}data/chains/index.json) 列出所有链，data/chains/{{id}}.json 是单条链；[OpenAPI 3.1 描述]({o}data/openapi.json)',
+             f'- 代码仓库：{REPO}', '',
+             '## 如何引用',
+             f'{t["brand"]}（版本 {release["version"]}，数据核对于 {asof}）。{oz} 。请引用链页面和你读到它的日期；出处变了，阶段就会变。', '',
+             '转载或使用数据时，请写这一行署名：', '', embeds.CREDIT_ZH, '',
+             f'代码仓库：{embeds.REPO_URL} · X：{embeds.AUTHOR_URL}（@balance0014）', '', '## 收录的链']
+    for v in sorted(views, key=lambda v: (-v['stage'], v['rank'] or 999, v['name'])):
+        since = f"；主网使用抗量子签名始于 {v['since']['date']}" if v['since'] else ''
+        lines.append(f"- [{v['zh_name'] or v['name']}（{v['ticker']}）]({oz}chains/{v['id']}/)：阶段 {v['stage']}，{STAGE_NAMES['zh'][v['stage']]}{since}；核对于 {chain_date(v)}")
+    (out / 'zh').mkdir(exist_ok=True)
+    (out / 'zh' / 'llms.txt').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+
+
 def write_data_files(out, views, checked, release, base, has_changes, tpages=(), att=None, asof=None):
     """Data downloads and llms.txt, served next to the pages so people and AI assistants can read the tracker without
     the website. They are written fresh from data/ on every build, so they always match the pages. llms.txt is dated by
@@ -1520,7 +1595,9 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
              f'> An open, source-checked tracker of post-quantum signatures on blockchains. {len(views)} chains, each rated on '
              f'a 0 to 5 scale from primary sources (0 no public work, 1 research, 2 proposal, 3 testnet, 4 mainnet opt-in, '
              f'5 post-quantum by default). Data as of {asof}; version {release["version"]}. It rates only what is '
-             f'already live, does not predict when current cryptography might be broken and says nothing about prices.', '',
+             f'already live, does not predict when current cryptography might be broken and says nothing about prices. '
+             f'Chinese version of this file: {ORIGIN + base}zh/llms.txt', '',
+             *llms_answers(views, headline(views, checked), asof, base, 'en'),
              'Three categories, from two facts (is there a mainnet; did it start with post-quantum signatures by default): '
              f'chains that need upgrading ({sum(1 for v in views if v["category"] == "needs_upgrade")}: mainnet launched with classical signatures, stage 0 to 4, or 5 once post-quantum becomes the default), '
              f'post-quantum native chains ({sum(1 for v in views if v["category"] == "native")}: post-quantum by default since the current mainnet\'s genesis, always stage 5) and '
@@ -1531,6 +1608,8 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
              f'Chains that need upgrading among the CoinGecko top {TOP_N} by market cap ({len(top)} chains with their own network): {by_stage(top)}.', '',
              '## Pages',
              f'- [All chains]({ORIGIN + base}): table, stage charts and timeline; Chinese version at {ORIGIN + base}zh/',
+             f'- [Status list]({ORIGIN + base}view/): which chains can use post-quantum signatures today and which only have a proposal, grouped by what a holder can do (not a ranking)',
+             f'- [Compare]({ORIGIN + base}compare/): the largest chains side by side, with a page for each pair',
              f'- [Method]({ORIGIN + base}method/): how stages are rated, evidence grades, network checks, coverage and limits']
     lines.append(f'- [On X]({ORIGIN + base}x/): every post on X we have recorded, newest first (headline numbers cover the last {X_DAYS} days), by official accounts '
                  f'and people with a public identity around each chain, about its post-quantum plans; each original post checked; claims only, they never change a stage')
@@ -1831,6 +1910,14 @@ def people_view(P, lab):
             'people': [{'n': x['name'], 'v': x.get('name_variants_in_nist_listing', []), 'a': x['affiliations'], 'g': x['algorithms'],
                         's': [zh_names[x['name']][k] for k in ('zh', 'pinyin')] + zh_names[x['name']].get('also', []) if x['name'] in zh_names else [],
                         'slug': slug} for x, slug in zip(people, person_slugs(people))]}
+
+
+def dz_title(pp, people):
+    """A designer page's title name: the name as NIST lists it; a second person with the same name (slug ending -2) adds their
+    schemes, so that no two pages share a title."""
+    if not re.search(r'-\d+$', pp['slug']):
+        return pp['n']
+    return f"{pp['n']} ({', '.join(a['name'] for a in people['algos'] if a['id'] in pp['g'])})"
 
 
 def person_slugs(people):
@@ -2183,6 +2270,103 @@ def headline(views, checked):
             'nat_extra': [nm(v) for v in views if v['stage'] != 5 and v['category'] == 'pre_mainnet' and v['mig'] and v['mig']['value'] == 'native']}
 
 
+MONTHS = ('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')
+COMPARE_INDEXED = 6  # comparison pages are indexed for the pairs among this many largest chains; the rest are made to be shared
+
+
+def say_date(d, lang):
+    """A day as the pages write it: 16 Dec 2026 in English, 2026-12-16 in Chinese (as "Data checked" does)."""
+    y, m, dd = map(int, d.split('-'))
+    return d if lang == 'zh' else f'{dd} {MONTHS[m - 1]} {y}'
+
+
+def join_names(names, lang):
+    return ('、' if lang == 'zh' else ', ').join(names)
+
+
+def flat(parts, lang='en'):
+    """An answer given as lines (a string each, or a list of strings: names shown as a row) as one text: the FAQPage's answer.
+    The page shows each line as a block of its own, so every line stays short (the text density limits, scripts/density.py)."""
+    return ' '.join(x if isinstance(x, str) else ('' if lang == 'zh' else ' ').join(x) for x in parts)
+
+
+def home_answer(views, head, asof, lang):
+    """The home page's answer to the question people type, from the same counts as the page's headline (headline): how many
+    chains let holders use post-quantum signatures on mainnet today and on what terms, which major chains do, and where Bitcoin
+    and Ethereum stand. Returns (question, lines): the page shows both, each line in a block of its own (a list is a row of
+    names), and its FAQPage says the same words."""
+    zh = lang == 'zh'
+    nm = lambda x: x['zh'] if zh else x['en']
+    names = [nm(x) for x in head['usable_top']]
+    # the two largest chains that need upgrading (Bitcoin and Ethereum today), whatever their market-cap ranks
+    big = [{'en': v['name'], 'zh': v['zh_name'] or v['name'], 'stage': v['stage']}
+           for v in sorted((v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade'), key=lambda v: v['rank'])[:2]]
+    label = lambda st: STAGE_NAMES[lang][st]
+    n, k, top = len(views), len(names), head['top']
+    if len({x['stage'] for x in big}) == 1 and big[0]['stage'] <= 2:
+        st = big[0]['stage']
+        who = nm(big[0]) + ('和' if zh else ' and ') + nm(big[1]) if len(big) == 2 else join_names([nm(x) for x in big], lang)
+        tail = f'{who}都处于阶段 {st}（{label(st)}），主网上还没有抗量子签名。' if zh else f'{who} are at stage {st} ({label(st)}), with nothing post-quantum live.'
+    else:
+        tail = ('；'.join(f'{nm(x)}处于阶段 {x["stage"]}（{label(x["stage"])}）' for x in big) + '。' if zh else
+                '; '.join(f'{nm(x)} is at stage {x["stage"]} ({label(x["stage"])})' for x in big) + '.')
+    if zh:
+        lines = [f'{n} 条链里有 {head["use"]} 条主网上能用抗量子签名（{asof} 的数据）。', f'{head["default"]} 条默认使用，{head["optin"]} 条需要自己选用。']
+        lines += [f'仍用传统签名的主流链共 {top} 条，其中 {k} 条主网上提供：', [f'{x}{"。" if i == k - 1 else "、"}' for i, x in enumerate(names)]] if names else \
+                 [f'仍用传统签名的主流链共 {top} 条，主网上还没有一条提供。']
+        return '哪些区块链抗量子？', lines + [tail]
+    lines = [f'As of {say_date(asof, lang)}, {head["use"]} of {n} chains let holders use post-quantum signatures on mainnet.',
+             f'{head["default"]} do so by default and {head["optin"]} as an opt-in.']
+    row = [f'{x},' for x in names[:-2]] + ([f'{names[-2]} and'] if k >= 2 else []) + ([f'{names[-1]}.'] if k else [])
+    lines += [f'Among the {top} major chains still on classical signatures, {k} offer them on mainnet:', row] if names else \
+             [f'None of the {top} major chains still on classical signatures offers them on mainnet.']
+    return 'Which blockchains are quantum-resistant?', lines + [tail]
+
+
+LINE_MAX = {'en': 90, 'zh': 40}  # the longest visible explanation line (scripts/density.py), so every line of an answer fits it
+
+
+def safe_answer(v, nm, lang):
+    """The question a searcher types for a chain ("Is Bitcoin quantum safe?", 比特币量子安全吗？) and an answer made of facts
+    only, from the chain's own data: what its mainnet has, by stage, and that this is a record, not a rating (the figure for coins
+    with exposed public keys is on the page in its own row, so it is not written a second time here). Two short lines
+    (the page shows each in a block of its own, and no line is longer than LINE_MAX; a long name drops the stage's name). Never
+    says the chain is or is not safe. A name of 19 or more characters would make the question and the page's own heading share
+    a run of 30 characters (scripts/density.py), so its question is worded the other way round."""
+    zh, s = lang == 'zh', v['stage']
+    label, sp = STAGE_NAMES[lang][s], ' ' if nm[-1].isascii() else ''
+    if zh:
+        a = (f'{nm}{sp}的主网默认就用抗量子签名（阶段 5）' if s >= 5 else f'{nm}{sp}主网上持币人可自行选用抗量子签名（阶段 4）' if s == 4 else
+             f'{nm}{sp}的抗量子签名目前只在公共测试网上（阶段 3）' if s == 3 else f'{nm}{sp}的主网还没有抗量子签名（阶段 {s}：{label}）')
+        a = next((x for x in (a + '。', re.sub(r'：[^）]*）', '）', a).replace('的主网', '主网', 1) + '。', a[:a.index('（')].replace('的主网', '主网', 1) + '。') if len(x) <= LINE_MAX['zh']), a + '。')
+        return f'{nm}{sp}量子安全吗？', [a, '这里记录已经上线的内容，不是评级。']
+    full = (f'On the mainnet of {nm}, post-quantum signatures are the default (stage 5).' if s >= 5 else
+            f'{nm} offers post-quantum signatures as an opt-in on mainnet (stage 4).' if s == 4 else
+            f'{nm} has post-quantum signatures on a public testnet only (stage 3).' if s == 3 else
+            f'The mainnet of {nm} has no post-quantum signature (stage {s}: {label}).')
+    a = next((x for x in (full, re.sub(r': [^)]*\)', ')', full), re.sub(r' \(stage \d[^)]*\)', '', full)) if len(x) <= LINE_MAX['en']), full)
+    return (f'Is {nm} quantum safe?' if len(nm) < 19 else f'{nm}: is it quantum safe?'), [a, 'This is a record of what is live, not a security rating.']
+
+
+def home_faq_ld(q, a, asof, url, lang):
+    return {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'zh-Hans' if lang == 'zh' else 'en', 'url': url, 'dateModified': asof,
+            'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}}]}
+
+
+def use_groups(views):
+    """The list page's groups, by what a holder can do on mainnet today: stage 5 down to 0, each chain once, A to Z (not a ranking)."""
+    return {s: sorted((v for v in views if v['stage'] == s), key=lambda v: (v['name'].lower(), v['id'])) for s in range(5, -1, -1)}
+
+
+def list_ld(views, lang, asof, url, origin_path):
+    """The list page's structured data: a CollectionPage with an unordered ItemList of every chain, each linking its page."""
+    zh = lang == 'zh'
+    items = [{'@type': 'ListItem', 'position': i + 1, 'name': (v['zh_name'] if zh and v['zh_name'] else v['name']), 'url': ORIGIN + origin_path + f"chains/{v['id']}/"}
+             for i, v in enumerate(v for g in use_groups(views).values() for v in g)]
+    return {'@context': 'https://schema.org', '@type': 'CollectionPage', 'url': url, 'inLanguage': 'zh-Hans' if zh else 'en', 'dateModified': asof,
+            'mainEntity': {'@type': 'ItemList', 'itemListOrder': 'https://schema.org/ItemListUnordered', 'numberOfItems': len(items), 'itemListElement': items}}
+
+
 def recent_events(views, upto, days=90):
     """Latest milestones: every chain's dated timeline events in the last `days` days to `upto`, newest first (the chain pages' records)."""
     lo = (date.fromisoformat(upto) - timedelta(days=days)).isoformat()
@@ -2227,7 +2411,14 @@ def prerender(datas):
 
 # 0.7.5: pages that are many near-copies (one per filter value, one per pair of chains) are for sharing, not for search
 # engines: noindex, and left out of the sitemap. The general /view/ page repeats the home table
-NOINDEX = re.compile(r'^(view/|compare/[a-z0-9-]+-vs-[a-z0-9-]+/$)')
+NOINDEX = re.compile(r'^(view/.|compare/[a-z0-9-]+-vs-[a-z0-9-]+/$)')  # not /view/ itself (the list page, 12-16) nor the indexed pairs: see indexed()
+
+
+def indexed_pairs(views):
+    """The comparison pages search engines get: every pair among the COMPARE_INDEXED largest chains (the pairs people search for,
+    each with its own title and intro). The other pairs, among the 20 largest, are made to be shared."""
+    ids = [v['id'] for v in S.top20(views)][:COMPARE_INDEXED]
+    return {f'compare/{a}-vs-{b}/' for a, b in itertools.combinations(ids, 2)}
 # 0.7.5: the marker pages the owner counts in Cloudflare Web Analytics (requirement §5): images made, arrivals from X and Telegram
 # 专页 12-10: every way a thing leaves the site counts, by what it is (a maker style, a ready news image, or a page shared from
 # its menu) and how it left: /_/made/<style>/<kind>/
@@ -2332,7 +2523,9 @@ def main():
                   'extra': {'milestones': True, 'designers': bool(people), 'official': bool(tl), 'verify': bool(archs), 'attention': bool(att),
                             'pages': [{'slug': d['slug'], 'group': d['group'], 'foot': d.get('foot', ''), 'nav': page_text(d['nav'], lang)} for d in tpages]}, 'econ_vocab': econ_vocab,
                   'gloss': [{'t': x['term'][lang], 'd': x['def'][lang], 'm': x['match'][lang]} for x in gloss]}
-        home = dict(common, page='home', xs=xs, head=head, recent3=[e for e in recent if not e['np']], att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views])
+        hq, ha = home_answer(views, head, asof, lang)
+        home_faq = home_faq_ld(hq, flat(ha, lang), asof, ORIGIN + path_for(lang, ''), lang)
+        home = dict(common, page='home', ans={'q': hq, 'a': ha}, xs=xs, head=head, recent3=[e for e in recent if not e['np']], att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views])
         home['recent3'] = one_per_chain(home['recent3'])
         site_ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': t['brand'], 'url': ORIGIN + path_for(lang, ''),
                    'inLanguage': 'zh-Hans' if lang == 'zh' else 'en'}
@@ -2344,7 +2537,7 @@ def main():
               'dateModified': asof,
               'distribution': [{'@type': 'DataDownload', 'encodingFormat': enc, 'contentUrl': ORIGIN + base + 'data/' + f}
                                for f, enc in (('chains.csv', 'text/csv'), ('chains.json', 'application/json'), ('network.json', 'application/json'))]}
-        pages.append((lang, '', home, t['home_title'], t['home_desc'].format(n=len(views)), [site_ld, ld]))
+        pages.append((lang, '', home, t['home_title'].format(n=len(views)), t['home_desc'].format(n=len(views)), [site_ld, ld, home_faq]))
         # 0.7.5 sharing: the image maker, comparisons, filtered views and the corrections page. Their titles are their own
         # headings, read from the rendered page (below); each has its own link-preview card (og_jobs)
         hv = {v['id']: home_view(v, lang) for v in views}
@@ -2352,10 +2545,13 @@ def main():
         if vindex is None:  # which filter values have chains: app.js's own filters decide (viewIndex), run once
             vindex = prerender([dict(home, page='views')])[0]['views']
         pages.append((lang, 'make/', dict(common, page='make', chains=list(cv.values()), flash=flash, gov=gov), '', '', None))
-        pages.append((lang, 'compare/', dict(common, page='compare', chains=list(cv.values())), '', '', None))
+        # /compare/ lists the largest chains with a link to each pair among them (the pairs that are indexed, COMPARE_INDEXED)
+        cmp_ids = [v['id'] for v in S.top20(views)][:COMPARE_INDEXED]
+        pages.append((lang, 'compare/', dict(common, page='compare', chains=list(cv.values()), cmp_ids=cmp_ids), '', '', None))
         for a, b in itertools.combinations([v['id'] for v in S.top20(views)], 2):
             pages.append((lang, f'compare/{a}-vs-{b}/', dict(common, page='compare', chains=[cv[a], cv[b]], pick=[a, b]), '', '', None))
-        pages.append((lang, 'view/', dict(common, page='view', chains=list(hv.values())), '', '', None))
+        pages.append((lang, 'view/', dict(common, page='view', chains=list(hv.values())), '', '',
+                      dict(list_ld(views, lang, asof, ORIGIN + path_for(lang, 'view/'), path_for(lang, '')), name='', description='')))
         for x in vindex:
             pages.append((lang, f"view/{x['slug']}/", dict(common, page='view', chains=[hv[i] for i in x['ids']], view={'k': x['k'], 'v': x['v'], 'slug': x['slug']}), '', '', None))
         # /fix/?c=<id or short id> names the chain and fills its correction form (专页 12-10): every chain, only the fields it
@@ -2367,7 +2563,7 @@ def main():
             sp = ' ' if nm[-1].isascii() else ''
             page_u, badge_u, card_u, short_u = embed_urls(v, base)
             # the description and the structured data are cut from the rendered page (chain_card), after prerendering
-            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], nav=nav, corr=corr.get(v['id']), flash=next((f for f in flash if f['id'] == v['id'] and f['fresh']), None), embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u, 'w': embed_widths(v['stage'])}),
+            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], sq=dict(zip(('q', 'a'), safe_answer(v, nm, lang))), nav=nav, corr=corr.get(v['id']), flash=next((f for f in flash if f['id'] == v['id'] and f['fresh']), None), embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u, 'w': embed_widths(v['stage'])}),
                           t['chain_title'].format(name=nm, sp=sp), '', None))
         pages.append((lang, 'method/', dict(common, page='method', chains=[], left_out=left_out, head=head, methods=method_versions), t['method_title'], '', None))
         pages.append((lang, 'about/', dict(common, page='about', chains=[]), t['about_title'], t['about_desc'], None))
@@ -2420,7 +2616,7 @@ def main():
                 via = {i: [a['std']['name'] if a['std'] else a['name'] for a in mine if any(u['id'] == i for u in uses.get(a['id'], []))] for i in card['ids']}
                 pages.append((lang, f"designers/{pp['slug']}/", dict(common, page='designer', chains=[], card=card, algos=mine,
                               person={k: pp[k] for k in ('n', 'v', 'a', 'g', 'slug')}, slugs={m: slug_of[m] for a in mine for m in a['team']}, used=[dict(cmap[i], via=via[i]) for i in card['ids']],
-                              checked=people['checked']), t['dzp_title_t'](pp['n']), '', None))
+                              checked=people['checked']), t['dzp_title_t'](dz_title(pp, people)), '', None))
         if tl:
             pages.append((lang, 'official/', dict(common, page='official', chains=[], tl=tl), t['of_title_t'], '', None))
         for a in archs:
@@ -2498,6 +2694,7 @@ def main():
         (tl, 'Government deadlines', 'official/', 'standards, deadlines and risk warnings from government documents to 2035; data/authority-timeline.json')) if ok]
     if add:
         llms.write_text(llms.read_text(encoding='utf-8').replace('\n## Data', '\n'.join(add) + '\n\n## Data', 1), encoding='utf-8')
+    write_llms_zh(out, views, checked, release, base, asof, tpages)
     write_embeds(out, views, checked, release, base)
     check_ranks(out)
     write_chart_files(out, views, months)
@@ -2564,6 +2761,7 @@ def main():
         c = d['chains'][0]
         return c['zh_name'] if lang == 'zh' and c['zh_name'] else c['name']
 
+    pairs_in = indexed_pairs(views)
     zh_errors = []
     for (lang, rel, d, title, desc, ld), r in zip(pages, rendered):
         t = TEXT[lang]
@@ -2586,7 +2784,8 @@ def main():
         if not desc:
             sys.exit(f'/{path_for(lang, rel)}: no description; mark the intro paragraph under its heading with data-desc in app.js')
         # each structured-data object in its own script element; a description in it is the page's
-        lds = [dict(x, description=desc) if 'description' in x else x for x in (ld if isinstance(ld, list) else [ld] if ld else [])]
+        lds = [dict(x, description=desc, **({'name': title} if x.get('name') == '' else {})) if 'description' in x else x
+               for x in (ld if isinstance(ld, list) else [ld] if ld else [])]
         fill = {
             'html_lang': 'zh-Hans' if lang == 'zh' else 'en', 'title': esc(title), 'description': esc(desc),
             'canonical': ORIGIN + path_for(lang, rel), 'url_en': ORIGIN + path_for('en', rel), 'url_zh': ORIGIN + path_for('zh', rel),
@@ -2609,7 +2808,7 @@ def main():
         css = (f'<style>{crit}</style><link rel="preload" href="{sheet}" as="style" onload="this.onload=null;this.rel=\'stylesheet\'">'
                f'<noscript><link rel="stylesheet" href="{sheet}"></noscript>')
         page = page.replace('\x00css\x00', css)
-        if NOINDEX.match(rel):
+        if NOINDEX.match(rel) and rel not in pairs_in:
             page = page.replace('<meta name="description"', '<meta name="robots" content="noindex, follow"><meta name="description"', 1)
         page = add_csp(page, args.analytics)
         dest = out / ('zh' if lang == 'zh' else '') / rel / 'index.html'
@@ -2671,10 +2870,10 @@ def main():
     if att:
         lastmod['attention/'] = att['end']
     for lang, rel, *_ in pages:
-        if NOINDEX.match(rel):
+        if NOINDEX.match(rel) and rel not in pairs_in:
             continue
         alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{ORIGIN + path_for(l, rel)}"/>'
-                       for l, h in (('en', 'en'), ('zh', 'zh-Hans')))
+                       for l, h in (('en', 'en'), ('zh', 'zh-Hans'), ('en', 'x-default')))  # as each page's own head says
         urls.append(f'<url><loc>{ORIGIN + path_for(lang, rel)}</loc><lastmod>{lastmod.get(rel, asof)}</lastmod>{alts}</url>')
     (out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                                      'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(urls) + '\n</urlset>\n', encoding='utf-8')

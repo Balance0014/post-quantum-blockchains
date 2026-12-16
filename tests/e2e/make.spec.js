@@ -3,8 +3,9 @@
 //    is never under 2% of its width; image and ready text use plain words, none of our own stage names (12-16 design);
 //    the ready text starts with the conclusion and fits one post on X;
 //    the address keeps every choice, so the link reopens the same image; the ready text carries the landing link.
-//  - Each single filter and every top-20 pair has a page at a real path (/view/stage-4/, /compare/bitcoin-vs-ethereum/), kept
-//    out of search engines; the general pages (/view/?…, /compare/?c=…) show any other combination.
+//  - Each single filter and every top-20 pair has a page at a real path (/view/stage-4/, /compare/avalanche-vs-sui/), kept
+//    out of search engines; the general pages (/view/?…, /compare/?c=…) show any other combination. Two things are for search
+//    (12-16): the pairs among the six largest chains (/compare/bitcoin-vs-ethereum/) and the status list at /view/.
 //  - "Report an error" on a chain page opens the existing correction form with the chain and the page already filled in.
 //  - A link shared to X or Telegram carries ?via=x / ?via=tg: the landing page counts one visit to /_/from/x/ (or tg) and
 //    removes the marker from the address bar. Making an image counts one visit to /_/made/.
@@ -404,8 +405,12 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
   });
 
   test('A comparison: every top-20 pair at a real path; up to four chains on the general page; removing one updates the link', async ({ page, u }) => {
-    await page.goto(u('compare/bitcoin-vs-ethereum/'));
+    await page.goto(u('compare/avalanche-vs-sui/'));
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    await expect(page.locator('table.cmp thead th[scope="col"] a')).toHaveCount(2);
+    // a pair among the six largest chains is for search engines: no noindex, and its own title
+    await page.goto(u('compare/bitcoin-vs-ethereum/'));
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     await expect(page.locator('table.cmp thead th[scope="col"] a')).toHaveCount(2);
     await page.goto(u('compare/?c=bitcoin,ethereum,solana'));
     await expect(page.locator('table.cmp thead th[scope="col"] a')).toHaveCount(3);

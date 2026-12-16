@@ -1,0 +1,76 @@
+// 12-16 search and quoting: the home page's one answer block, the chain page's "Is Bitcoin quantum safe?" answer, the status list at
+// /view/ and the summary on /compare/. The structured data says what the page shows (the byte-for-byte checks are in
+// tests/test_search_answers.py); here the pages are looked at as a reader sees them, on a desktop and a phone, in both languages.
+const { test, expect, pathOf } = require('./helpers');
+
+const ld = (page) => page.locator('script[type="application/ld+json"]').allTextContents().then((b) => b.map((x) => JSON.parse(x)));
+const noSideScroll = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+
+test.describe('Search answers', () => {
+  test('Home: one answer block under the first screen, and its FAQ says the same', async ({ page, u, lang }) => {
+    await page.goto(u(''));
+    const block = page.locator('.hq-ans');
+    await expect(block).toHaveCount(1);
+    await expect(block.locator('h2')).toHaveText(lang === 'zh' ? '哪些区块链抗量子？' : 'Which blockchains are quantum-resistant?');
+    const faq = (await ld(page)).find((j) => j['@type'] === 'FAQPage');
+    expect(faq.mainEntity).toHaveLength(1);
+    expect((await block.locator('p').innerText()).replace(/\s+/g, ' ').trim()).toBe(faq.mainEntity[0].acceptedAnswer.text);
+    // the first screen is as it was: the block starts below it
+    const top = await block.evaluate((el) => el.getBoundingClientRect().top);
+    expect(top).toBeGreaterThan(page.viewportSize().height);
+    // it links to the status list
+    await block.locator('a').click();
+    await expect(page).toHaveURL(/\/view\/$/);
+    expect(await noSideScroll(page)).toBe(true);
+  });
+
+  test('Chain page: the searcher\'s question is answered with facts, in the page and in its FAQ', async ({ page, u, lang }) => {
+    await page.goto(u('chains/bitcoin/'));
+    const q = lang === 'zh' ? '比特币量子安全吗？' : 'Is Bitcoin quantum safe?';
+    const dt = page.locator('.holder dt', { hasText: q });
+    await expect(dt).toBeVisible();
+    const dd = (await dt.locator('xpath=following-sibling::dd[1]').innerText()).replace(/\s+/g, ' ').trim();
+    const faq = (await ld(page)).find((j) => j['@type'] === 'FAQPage');
+    const item = faq.mainEntity.find((x) => x.name === q);
+    expect(item.acceptedAnswer.text).toBe(dd);
+    expect(dd).not.toMatch(/\b(is|are) (quantum[- ])?safe\b|不安全|是安全/i);
+    expect(await noSideScroll(page)).toBe(true);
+  });
+
+  test('Status list: every chain once, by what a holder can do, dated in the heading; filters still give the table', async ({ page, u, lang }) => {
+    await page.goto(u('view/'));
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    await expect(page.locator('h1')).toContainText(/2026/);
+    const groups = page.locator('.vw-g');
+    expect(await groups.count()).toBeGreaterThanOrEqual(4);
+    const n = await page.locator('.vw-g .vl li').count();
+    const total = (await page.evaluate(() => window.PQ.chains.length));
+    expect(n).toBe(total);
+    await expect(page.locator('table.ledger')).toHaveCount(0);
+    expect(await noSideScroll(page)).toBe(true);
+    // a link goes to the chain page
+    const first = page.locator('.vw-g .vl a').first();
+    const href = await first.getAttribute('href');
+    await first.click();
+    expect(pathOf(page)).toBe(href);
+    // with a filter in the address the page is still the table of exactly those chains
+    await page.goto(u('view/?stage=4'));
+    expect(await page.locator('table.ledger tbody tr').count()).toBeGreaterThan(0);
+    await expect(page.locator('.vw-g')).toHaveCount(0);
+  });
+
+  test('Compare: the largest chains side by side before anything is picked, each pair a link to a page with a table', async ({ page, u }) => {
+    await page.goto(u('compare/'));
+    const sum = page.locator('.cmp-sum');
+    await expect(sum).toBeVisible();
+    expect(await sum.locator('tbody tr').count()).toBe(6);
+    expect(await sum.locator('.cmp-pairs a').count()).toBe(15);
+    expect(await noSideScroll(page)).toBe(true);
+    await sum.locator('.cmp-pairs a').first().click();
+    await expect(page.locator('table.cmp thead th[scope="col"] a')).toHaveCount(2);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    // picking a chain still works as before
+    await page.goto(u('compare/?c=bitcoin,ethereum'));
+    await expect(page.locator('table.cmp thead th[scope="col"] a')).toHaveCount(2);
+  });
+});

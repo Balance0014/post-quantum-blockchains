@@ -2220,3 +2220,18 @@ a.dz-pl:hover,a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-colo
 /* 0.7.8 §五.4: on phones, what the numbers count is a caption under the lede, and the hero sits a little tighter, so the
    coin list still starts within two screens */
 @media (max-width:640px){.hero{gap:5px}.hero .v-scope{margin:-4px 0 0}.hero .v-scope p{font-size:12px;line-height:1.35}}
+
+/* 12-16: the home page's one-block answer to the question people type, the status list at /view/ and the largest chains on /compare/ */
+.hq-ans{margin:var(--sp-5) 0 0;padding:var(--sp-3) var(--sp-4);border-left:3px solid var(--accent);background:var(--sunk);border-radius:0 var(--r-md) var(--r-md) 0;max-width:80ch}
+.hq-ans h2{margin:0 0 var(--sp-1);font-size:var(--t-lg)}.hq-ans p{margin:0 0 2px;font-size:var(--t-sm);line-height:1.55;color:var(--ink-2)}
+.hq-ans a{display:inline-block;margin-top:var(--sp-2);font-size:var(--t-sm);color:var(--accent-ink)}
+.vw-g{margin:var(--sp-5) 0 0}.vw-g h2{margin:0;font-size:var(--t-lg)}.vw-g .note-small{margin:2px 0 var(--sp-2)}
+.vw-n{font:600 var(--t-sm)/1 var(--f-mono);color:var(--ink-3);margin-left:6px}
+.vl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:var(--t-sm)}
+.vl a{display:inline-flex;align-items:center;min-height:32px;color:var(--ink)}.vl a:hover{color:var(--accent-ink)}
+@media (max-width:640px){.vl a{min-height:44px}.hq-ans{padding:var(--sp-3)}}
+.cmp-sum{margin:var(--sp-5) 0 0}.cmp-sum h2{margin:0 0 var(--sp-2);font-size:var(--t-lg)}
+.cmp-sum th[scope=row] a{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.cmp-pairs{margin:var(--sp-3) 0 0;line-height:1.9;font-size:var(--t-sm)}.cmp-pairs a{white-space:nowrap}
+.hq-n{list-style:none;margin:0 0 2px;padding:0;display:flex;flex-wrap:wrap;gap:0 .4em;font-size:var(--t-sm);line-height:1.55;color:var(--ink-2)}
+.holder dd p{margin:0}.holder dd p+p{margin-top:2px}
