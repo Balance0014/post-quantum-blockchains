@@ -34,7 +34,7 @@
   const SEG = typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter("zh", { granularity: "word" }) : null, segC = new Map();
   const wordStarts = (s) => { let b = segC.get(s); if (!b) { b = new Set(); for (const g of SEG.segment(s)) b.add(g.index); segC.set(s, b); } return b; };
   const UNIT = /^[万亿千百枚个条项套人轮级年月日天倍%％]/, UNIT_EN = /^(million|billion|thousand|trillion|times|BTC|ETH|posts|blockchains?|people)\b/i;
-  const LBL = /(?:^|[^A-Za-z])(?:[Ss]tage|[Ss]tep|[Pp]hase|[Vv]ersion|[Ll]evel|[Rr]ound|[Cc]ategory|[Tt]op|[Tt]hese|[Oo]ther|No\.|[A-Z]{2,6})\s+$/, LBL_ZH = /(?:阶段|第|版本|级别|等级|前|这|近)\s*$/, NUM_START = /^(?:[#№]?\d|v\d)/, OF = /(?:^|\s)(?:\d+|None) (?:of (?:the )?)?$/; /* "17 of the top 20", "None of these 4": one count */
+  const LBL = /(?:^|[^A-Za-z])(?:[Ss]tage|[Ss]tep|[Pp]hase|[Vv]ersion|[Ll]evel|[Rr]ound|[Cc]ategory|[Tt]op|[Tt]hese|[Oo]ther|No\.|[A-Z]{2,6})\s+$/, LBL_ZH = /(?:阶段|第|版本|级别|等级|前|这|近)\s*$/, NUM_START = /^(?:[#№]?\d|v\d)/, OF = /(?:^|\s)(?:\d+|None|All) (?:of (?:the )?)?$/; /* "17 of the top 20", "None of these 4": one count */
   function toksOf(s) {
     const raw = s.match(/[　-鿿＀-￯][，。、；：？！）」』》”]*|[^\s　-鿿＀-￯]+[，。、；：？！）」』》”]*\s*|\s+/g) || [];
     const b = SEG && /[一-鿿]/.test(s) ? wordStarts(s) : null, out = []; let off = 0;
