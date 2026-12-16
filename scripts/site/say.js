@@ -202,7 +202,7 @@ const PQSay = (() => {
       if (f.to >= 4) { const o = chain(c); return { ...o, sub: z(`${d}更新`, `Updated ${d}`), t: o.t, q: z(`${d}的新变化，改了什么：`, `New on ${d}. What changed:`) }; }
       const was = DID(null, f.from, 1) || z("还在测试", "was still testing");
       return { tone: "no", who: c.id, h: NOW(f.to), sub: z(`${d}更新，今天还用不上`, `Updated ${d}. Holders can't use it yet`), fig: stairs({ ...c, s: f.to }),
-        t: f.to > f.from ? z(`${n}的抗量子升级往前走了一步：${plain(NOW(f.to))}，之前${was}。`, `${n} took a step toward quantum resistance on ${d}: ${["no public plan", "its developers are now studying it", "it now has a proposal", "it now runs on a test network"][f.to]}.`) : z(`${n}的抗量子进度改了：现在是“${STEPS()[f.to]}”。`, `${n}'s progress on quantum resistance was corrected: ${["no public plan", "still being studied", "proposal only", "test network only"][f.to]}.`),
+        t: f.to > f.from ? z(`${n}的抗量子升级往前走了一步：${plain(NOW(f.to))}，之前${was}。`, `${n} took a step toward quantum resistance: ${["no public plan", "its developers are now studying it", "it now has a proposal", "it now runs on a test network"][f.to]} (updated ${d}).`) : z(`${n}的抗量子进度改了：现在是“${STEPS()[f.to]}”。`, `${n}'s progress on quantum resistance was corrected: ${["no public plan", "still being studied", "proposal only", "test network only"][f.to]}.`),
         q: z("凭什么这么说，出处在这：", "What changed, with its source:") };
     }
     /* a progress line of the page is written for readers who know the subject; here it is one plain sentence by its kind,
