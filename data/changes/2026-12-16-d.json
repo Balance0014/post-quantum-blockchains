@@ -1,0 +1,183 @@
+{
+ "date": "2026-12-16",
+ "kind": "corrections",
+ "version": "0.7.12",
+ "about": "Facts corrected in data version 0.7.12, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Written by hand, not by the patrol.",
+ "title": {
+  "en": "What changed in 0.7.12",
+  "zh": "0.7.12 有什么变化"
+ },
+ "chains": [
+  {
+   "chain": "cardano",
+   "short": {
+    "en": "stage stays 2, two open proposals added",
+    "zh": "阶段仍为 2，补上两份未合并的提案"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added CIP pull requests #1346 (7 Dec 2026) and #1371 (16 Dec 2026), both open with no CIP number; an Input Output roadmap seen only in an X post is listed as unverified.",
+     "zh": "补上 CIP PR #1346（2026-12-07）和 #1371（2026-12-16），均未合并、没有 CIP 编号；只在 X 帖里见到的 Input Output 路线图列为未核实。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 16 Dec 2026.",
+     "zh": "现为 2026-12-16。"
+    }
+   ]
+  },
+  {
+   "chain": "bittensor",
+   "short": {
+    "en": "stage stays 4, merged migration code that is off until Sudo enables it",
+    "zh": "阶段仍为 4，补上已合并但需 Sudo 开启的迁移代码"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 9 Dec 2026 row: PR #3397 (same-address migration to ML-DSA-65) is merged and, per its docs, off until Sudo enables it.",
+     "zh": "补上 2026-12-09 一行：PR #3397（保持地址不变迁到 ML-DSA-65）已合并，据其文档在 Sudo 开启前处于关闭状态。"
+    },
+    {
+     "field": "note",
+     "en": "The note no longer says only that existing accounts are not converted; the 10 Dec \"live\" and 17 Dec claims from X posts are listed as unverified.",
+     "zh": "说明不再只写现有账户不转换；X 帖里的 12 月 10 日「已上线」和 12 月 17 日说法列为未核实。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 9 Dec 2026.",
+     "zh": "现为 2026-12-09。"
+    }
+   ]
+  },
+  {
+   "chain": "monero",
+   "short": {
+    "en": "stage stays 1, issue #170 and a straw poll added",
+    "zh": "阶段仍为 1，补上议题 #170 和一次投票"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added issue #170 (384-bit curves with FCMP++, classical curves) and the 9 Dec 2026 meeting straw poll; no decision is recorded and no post-quantum proposal is adopted.",
+     "zh": "补上议题 #170（FCMP++ 加 384 位曲线，仍是经典曲线）和 2026-12-09 会议的非约束性投票；没有记录决定，也没有被采纳的抗量子提案。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 9 Dec 2026.",
+     "zh": "现为 2026-12-09。"
+    }
+   ]
+  },
+  {
+   "chain": "tezos",
+   "short": {
+    "en": "stage stays 3, Agora post added",
+    "zh": "阶段仍为 3，补上 Agora 帖子"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 7 Dec 2026 Agora post on stateful accounts with post-quantum keys; the tzip draft !228 is described in full and is still not merged.",
+     "zh": "补上 2026-12-07 关于带抗量子密钥的状态账户的 Agora 帖子；tzip 草稿第 228 号的描述补全，仍未合并。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 7 Dec 2026.",
+     "zh": "现为 2026-12-07。"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum",
+   "short": {
+    "en": "stage stays 2, EIP-8558 and the Hegotá devnet added",
+    "zh": "阶段仍为 2，补上 EIP-8558 和 Hegotá devnet"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added EIP-8558 (Orbit, merged as Draft on 15 Dec 2026) and the hegota-devnet-0 configuration of 14 Dec 2026, which we did not confirm is running.",
+     "zh": "补上 EIP-8558（Orbit，2026-12-15 以草案合并）和 2026-12-14 的 hegota-devnet-0 配置（我们没有确认它在运行）。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 15 Dec 2026.",
+     "zh": "现为 2026-12-15。"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum-classic",
+   "short": {
+    "en": "stage stays 1, Classix pathway added",
+    "zh": "阶段仍为 1，补上 Classix 路径"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 10 Dec 2026 Classix pathway article and the three Draft ECIPs that pull request #592 holds since 15 Dec 2026; none is merged.",
+     "zh": "补上 2026-12-10 的 Classix 路径文章，以及 PR #592 自 2026-12-15 起包含的三份草案 ECIP；均未合并。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 10 Dec 2026.",
+     "zh": "现为 2026-12-10。"
+    }
+   ]
+  },
+  {
+   "chain": "bnb-chain",
+   "short": {
+    "en": "stage stays 2, three rows added",
+    "zh": "阶段仍为 2，补上三行"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 3 Dec 2026 testnet target, the 10 Dec 2026 wallet demo and the 14 Dec 2026 pull requests #743 and #3927, both open.",
+     "zh": "补上 2026-12-03 的测试网目标、2026-12-10 的钱包演示和 2026-12-14 的 PR #743、#3927（均未合并）。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 14 Dec 2026.",
+     "zh": "现为 2026-12-14。"
+    }
+   ]
+  },
+  {
+   "chain": "canton-network",
+   "short": {
+    "en": "stage stays 1, Silence Laboratories demonstration added",
+    "zh": "阶段仍为 1，补上 Silence Laboratories 演示"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 15 Dec 2026 demonstration of threshold ML-DSA-65 signing on a Canton test network; the scheduled activations are still not confirmed by us.",
+     "zh": "补上 2026-12-15 在 Canton 测试网上用门限 ML-DSA-65 签名的演示；排期中的激活我们仍未核实。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 15 Dec 2026.",
+     "zh": "现为 2026-12-15。"
+    }
+   ]
+  },
+  {
+   "chain": "qorechain",
+   "short": {
+    "en": "stage stays 5, one claim listed as unverified",
+    "zh": "阶段仍为 5，一条说法列为未核实"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The \"quantum vault\" test cycle from an X post is listed as unverified: no code or documentation records it; the testnet runs v3.3.0, which the public repository does not contain.",
+     "zh": "X 帖里的「量子金库」测试流程列为未核实：没有代码或文档记录它；测试网运行 v3.3.0，公开仓库里没有这一版。"
+    }
+   ]
+  }
+ ]
+}

@@ -572,9 +572,9 @@
     }
    },
    "latest_step": {
-    "date": "2026-09-09",
-    "text": "EIP-8288, which aggregates signatures and proofs for EIP-8141 frame transactions to make post-quantum signatures cheaper to verify, was merged as a Draft. EIP-8141 is scheduled for inclusion in the Hegotá upgrade, with no activation date.",
-    "zh": "EIP-8288 以草案合并：为 EIP-8141 帧交易聚合签名和证明，降低抗量子签名的验证成本。EIP-8141 已列入 Hegotá 升级计划，尚无激活日期。"
+    "date": "2026-12-15",
+    "text": "EIP-8558, a post-quantum consensus design called Orbit, was merged as a Draft; it concerns validator signatures, not holders' accounts.",
+    "zh": "EIP-8558（名为 Orbit 的抗量子共识设计）以草案合并；它针对验证者签名，不针对持币人的账户。"
    },
    "milestones": [
     {
@@ -655,6 +655,34 @@
       "zh": "草案"
      },
      "source_url": "https://eips.ethereum.org/EIPS/eip-8288",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-12-14",
+     "type": "code",
+     "grade": "primary",
+     "name": "ethpandaops/hegota-devnets gains the configuration of hegota-devnet-0, a joint execution and consensus devnet for post-quantum readiness (leanSPHINCS proof frames, ECDSA-disabled EOA delegation, registering post-quantum keys); we did not confirm that it produces blocks.",
+     "zh": "ethpandaops/hegota-devnets 加入 hegota-devnet-0 的配置，这是执行层和共识层联合的抗量子准备 devnet（leanSPHINCS 证明帧、停用 ECDSA 的 EOA 委托、抗量子密钥注册）；我们没有确认它在出块。",
+     "status": {
+      "en": "Devnet configuration; not confirmed running",
+      "zh": "devnet 配置；未确认运行"
+     },
+     "source_url": "https://notes.ethereum.org/@ethpandaops/hegota-devnet-0",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-12-15",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "EIP-8558 \"Post-Quantum Orbit Consensus\", by Francesco D'Amato and terencechain, accepted into the EIPs repository with status Draft (pull request #12904): an interim design for post-quantum consensus signatures; it requires EIP-8530.",
+     "zh": "EIP-8558「Post-Quantum Orbit Consensus」由 Francesco D'Amato 和 terencechain 提出，以草案状态合并进 EIPs 仓库（PR #12904）：抗量子共识签名的过渡设计；依赖 EIP-8530。",
+     "status": {
+      "en": "Draft",
+      "zh": "草案"
+     },
+     "source_url": "https://eips.ethereum.org/EIPS/eip-8558",
      "verified": true,
      "progress": false
     },
@@ -924,7 +952,8 @@
     "https://eips.ethereum.org/EIPS/eip-8141",
     "https://github.com/ethereum/EIPs/commit/e400af2874d6728bfd369f1851c24f250c8825f7",
     "https://pq.ethereum.org/",
-    "https://github.com/ethereum/forkcast/blob/3d2b65b26befbfc768de8f9b51aa6f29a3f2513b/src/data/devnets/hegota-devnet-0.json"
+    "https://github.com/ethereum/forkcast/blob/3d2b65b26befbfc768de8f9b51aa6f29a3f2513b/src/data/devnets/hegota-devnet-0.json",
+    "https://eips.ethereum.org/EIPS/eip-8558"
    ],
    "network": {
     "probe": {
@@ -1054,6 +1083,9 @@
      },
      "source_url": "https://github.com/ethereum/forkcast/blob/3d2b65b26befbfc768de8f9b51aa6f29a3f2513b/src/data/devnets/hegota-devnet-0.json"
     }
+   ],
+   "searched": [
+    "2026-12-16: ethereum/EIPs pull requests #12904 (EIP-8558, merged 2026-12-15) and #12896 (EIP-8483 update, merged 2026-12-10); ethereum/pm issue 2322 (ACDC 193, 2026-12-10: EIP-8483 moved to Scheduled for Inclusion; both Orbit and PQ-Gasper continue in parallel)"
    ]
   },
   {
@@ -1110,13 +1142,13 @@
     "zh": "协议层没有抗量子选项。"
    },
    "note": {
-    "en": "The BNB Chain migration study does not say whether its tests ran on a private testbed or a public network, and no post-quantum feature is on BSC testnet or mainnet. BEP-736 is merged as a Draft; BEP-575, 707, 708, 713 and 726 are still open pull requests in bnb-chain/BEPs.",
-    "zh": "BNB Chain 的迁移研究没有说明测试是在私有环境还是公开网络上进行；BSC 的测试网和主网上都没有抗量子功能。BEP-736 已以草案合并；BEP-575、707、708、713、726 在 bnb-chain/BEPs 中仍是未合并的 PR。"
+    "en": "The BNB Chain migration study does not say whether its tests ran on a private testbed or a public network, and no post-quantum feature is on BSC testnet or mainnet. BEP-736 is merged as a Draft; BEP-575, 707, 708, 713 and 726 are still open pull requests in bnb-chain/BEPs. BNB Chain's separate New L1 announced Devnet-3 for 14 Dec 2026 with opt-in post-quantum signing; it is not BSC and we did not confirm the launch.",
+    "zh": "BNB Chain 的迁移研究没有说明测试是在私有环境还是公开网络上进行；BSC 的测试网和主网上都没有抗量子功能。BEP-736 已以草案合并；BEP-575、707、708、713、726 在 bnb-chain/BEPs 中仍是未合并的 PR。BNB Chain 另一条链 New L1 宣布 Devnet-3 于 2026-12-14 上线并可选用抗量子签名；它不是 BSC，我们没有确认上线。"
    },
    "latest_step": {
-    "date": "2026-12-07",
-    "text": "A draft pull request (#3917) in bnb-chain/bsc adds post-quantum signature precompiles; BEP-736 is a merged Draft and the roadmap BEP-713 is still unmerged.",
-    "zh": "bnb-chain/bsc 中的一个草稿 PR（#3917）加入抗量子签名预编译；BEP-736 是已合并的草案，迁移路线图 BEP-713 仍未合并。"
+    "date": "2026-12-14",
+    "text": "BEPs pull request #743 and bsc pull request #3927 propose ML-DSA-65 and SLH-DSA precompiles for the Hooke fork; both are open and not merged.",
+    "zh": "BEPs PR #743 和 bsc PR #3927 提议在 Hooke 分叉加入 ML-DSA-65 和 SLH-DSA 预编译；均未合并。"
    },
    "milestones": [
     {
@@ -1162,6 +1194,20 @@
      "checked": false
     },
     {
+     "date": "2026-12-03",
+     "type": "research",
+     "grade": "official",
+     "name": "BNB Chain blog \"BNB Chain's Next Steps in Post-Quantum Security\": the team says it is targeting testnet availability in 4 to 8 weeks.",
+     "zh": "BNB Chain 博客「BNB Chain's Next Steps in Post-Quantum Security」：团队称目标是 4 到 8 周内上线测试网。",
+     "status": {
+      "en": "Plan; not met yet",
+      "zh": "计划；尚未兑现"
+     },
+     "source_url": "https://www.bnbchain.org/en/blog",
+     "verified": true,
+     "progress": false
+    },
+    {
      "date": "2026-12-07",
      "type": "code",
      "grade": "primary",
@@ -1174,6 +1220,40 @@
      "source_url": "https://github.com/bnb-chain/bsc/pull/3917",
      "verified": true,
      "progress": false
+    },
+    {
+     "date": "2026-12-10",
+     "type": "code",
+     "grade": "official",
+     "name": "bnb-chain/erc4337-pqc-wallet-demo is created: an ERC-4337 smart account that checks ML-DSA-44 or SLH-DSA-SHA2-128s signatures through post-quantum precompiles; its README says it needs validators that have those precompiles active.",
+     "zh": "bnb-chain/erc4337-pqc-wallet-demo 创建：ERC-4337 智能账户通过抗量子预编译检查 ML-DSA-44 或 SLH-DSA-SHA2-128s 签名；README 称需要验证者开启这些预编译。",
+     "status": {
+      "en": "Demo code; needs precompiles that are not on BSC mainnet",
+      "zh": "演示代码；依赖 BSC 主网上尚未提供的预编译"
+     },
+     "source_url": "https://github.com/bnb-chain/erc4337-pqc-wallet-demo",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-12-14",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "BEPs pull request #743 (updates BEP-736: ML-DSA-65 at 0x71 for 9,000 gas, SLH-DSA-SHA2-128s at 0x72 for 30,000 gas) and bsc pull request #3927 (precompiles for the Hooke fork) were opened; both are open and not merged.",
+     "zh": "BEPs PR #743（更新 BEP-736：ML-DSA-65 在 0x71，9,000 gas；SLH-DSA-SHA2-128s 在 0x72，30,000 gas）和 bsc PR #3927（Hooke 分叉的预编译）已提出；均未合并。",
+     "status": {
+      "en": "Open; not merged",
+      "zh": "未合并"
+     },
+     "source_url": "https://github.com/bnb-chain/bsc/pull/3927",
+     "verified": true,
+     "progress": false,
+     "extra_sources": [
+      {
+       "label": "BEPs pull request #743",
+       "url": "https://github.com/bnb-chain/BEPs/pull/743"
+      }
+     ]
     }
    ],
    "unverified": [],
@@ -1183,7 +1263,10 @@
     "https://github.com/bnb-chain/BEPs/pull/736",
     "https://github.com/bnb-chain/BEPs/blob/49c3369326be966d988cdd63801e858f45c3bacb/BEPs/BEP-736.md",
     "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
-    "https://github.com/bnb-chain/bsc/pull/3917"
+    "https://github.com/bnb-chain/bsc/pull/3917",
+    "https://github.com/bnb-chain/bsc/pull/3927",
+    "https://github.com/bnb-chain/BEPs/pull/743",
+    "https://github.com/bnb-chain/erc4337-pqc-wallet-demo"
    ],
    "network": {
     "probe": {
@@ -1306,7 +1389,10 @@
     "source_url": "https://github.com/bnb-chain/BEPs/pull/713",
     "grade": "primary",
     "date": "2026-09-10"
-   }
+   },
+   "searched": [
+    "2026-12-16: BEPs #736 (merged 2026-12-03) and #743 (open), bsc #3917 (open draft) and #3927 (open), BEP-713 (open); BNB Chain blog posts of 2026-12-03, 2026-12-10 and 2026-12-11 read"
+   ]
   },
   {
    "id": "xrp-ledger",
@@ -2802,9 +2888,9 @@
     "zh": "Carrot 与量子相关的特性关乎隐私（谁付钱给谁），不涉及防止资金被盗，因此不计入阶段。"
    },
    "latest_step": {
-    "date": "2026-12-05",
-    "text": "A Research Lab contributor posted a design sketch for a fully post-quantum Monero (issue #167). It is a discussion only: no proposal is adopted and no code exists. The next upgrade, FCMP++ with Carrot, keeps elliptic-curve spend signatures.",
-    "zh": "研究实验室的贡献者发了一份完全抗量子门罗币的设计草案（议题 #167）。只是讨论：没有被采纳的提案，也没有代码。下一次升级 FCMP++ 加 Carrot 仍用椭圆曲线花费签名。"
+    "date": "2026-12-09",
+    "text": "A Research Lab meeting took a non-binding straw poll on an earlier hard fork with FCMP++ and 384-bit curves, which are classical curves; no date or decision is recorded, and no post-quantum proposal is adopted.",
+    "zh": "研究实验室会议就提前硬分叉（FCMP++ 加 384 位曲线，仍是经典曲线）做了非约束性投票；没有记录日期或决定，也没有被采纳的抗量子提案。"
    },
    "milestones": [
     {
@@ -2834,12 +2920,42 @@
      "source_url": "https://github.com/monero-project/research-lab/issues/167",
      "verified": true,
      "progress": false
+    },
+    {
+     "date": "2026-12-06",
+     "type": "research",
+     "grade": "primary",
+     "name": "Monero Research Lab issue #170 \"Adopt 384-bit Elliptic Curves with FCMP++\", opened by a contributor; open. It concerns larger classical curves, not post-quantum signatures. Issue #169, \"Post-Quantum Monero / Monero Proof Of Knowledge Of Seed\", is also open.",
+     "zh": "Monero Research Lab 议题 #170「Adopt 384-bit Elliptic Curves with FCMP++」由一位贡献者提出，仍开放；讲的是更大的经典曲线，不是抗量子签名。议题 #169「Post-Quantum Monero / Monero Proof Of Knowledge Of Seed」同样开放。",
+     "status": {
+      "en": "Open issues; no code",
+      "zh": "议题开放；没有代码"
+     },
+     "source_url": "https://github.com/monero-project/research-lab/issues/170",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-12-09",
+     "type": "research",
+     "grade": "primary",
+     "name": "Research Lab meeting: a non-binding straw poll on a prioritised hard fork with FCMP++ and 384-bit curves; individual answers ranged from March to Q4 2027, and the log records no decision.",
+     "zh": "研究实验室会议：就带 384 位曲线的 FCMP++ 优先硬分叉做了非约束性投票；个人答复从 2027 年 3 月到第四季度不等，记录里没有任何决定。",
+     "status": {
+      "en": "Discussion; no decision",
+      "zh": "讨论；没有决定"
+     },
+     "source_url": "https://github.com/monero-project/meta/issues/1503",
+     "verified": true,
+     "progress": false
     }
    ],
    "unverified": [],
    "sources": [
     "https://github.com/monero-project/research-lab/issues/159",
-    "https://github.com/monero-project/monero/blob/master/src/hardforks/hardforks.cpp"
+    "https://github.com/monero-project/monero/blob/master/src/hardforks/hardforks.cpp",
+    "https://github.com/monero-project/research-lab/issues/170",
+    "https://github.com/monero-project/meta/issues/1503"
    ],
    "network": {
     "probe": {
@@ -6811,9 +6927,9 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-03",
-    "text": "ECIPs pull request #592, \"A post-quantum path for ETC\", by ECIP editor Cody Burns and two co-authors, was opened; like #557, it is not merged.",
-    "zh": "ECIP 编辑 Cody Burns 与两位合作者提交 ECIPs PR #592「A post-quantum path for ETC」；和 #557 一样尚未合并。"
+    "date": "2026-12-10",
+    "text": "Classix published its PQETC pathway: a fork 1 targeted for Q1 2027, then post-quantum accounts; pull request #592 with the matching ECIPs is still not merged.",
+    "zh": "Classix 发布 PQETC 路径：第一次分叉目标 2027 年第一季度，之后上抗量子账户；带相应 ECIP 的 PR #592 仍未合并。"
    },
    "milestones": [
     {
@@ -6848,13 +6964,27 @@
      "date": "2026-12-03",
      "type": "proposal",
      "grade": "primary",
-     "name": "ECIPs pull request #592: a post-quantum path for ETC",
-     "zh": "ECIPs PR #592：以太经典的抗量子路径",
+     "name": "ECIPs pull request #592: a post-quantum path for ETC; since 2026-12-15 it holds three Draft ECIPs: 1131 (zero base fee), 1132 (fork 1) and 1133 (fork 2, frame transactions)",
+     "zh": "ECIPs PR #592：以太经典的抗量子路径；自 2026-12-15 起包含三份草案 ECIP：1131（零基础费）、1132（第一次分叉）、1133（第二次分叉，框架交易）",
      "status": {
       "en": "Open, ready for review; not merged",
       "zh": "已开启，可供审阅；未合并"
      },
      "source_url": "https://github.com/ethereumclassic/ECIPs/pull/592",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-12-10",
+     "type": "proposal",
+     "grade": "official",
+     "name": "Classix article \"PQETC Pathway\": fork 1 is targeted for Q1 2027; fork 2 adds frame transactions and leanSPHINCS on a date that depends on Ethereum; it calls the proposal a draft with open questions.",
+     "zh": "Classix 文章「PQETC Pathway」：第一次分叉目标 2027 年第一季度；第二次分叉加入框架交易和 leanSPHINCS，日期取决于以太坊；文中称提案是有待解决问题的草案。",
+     "status": {
+      "en": "Draft; open for review",
+      "zh": "草案；公开征求意见"
+     },
+     "source_url": "https://classix.dev/pqetc-pathway-proposal",
      "verified": true,
      "progress": false
     }
@@ -6917,7 +7047,8 @@
     "GitHub Discussions org:ethereumclassic 'quantum': discussion #556 only (same proposal)",
     "ethereumclassic.org clients page read (CoreGeth listed as recommended)",
     "classix-dev/skinnyCAT (created 2026-11-10, last push 2026-11-16; README: educational demo, not audited); first payment tx confirmed on etc.blockscout.com (block 25,742,237, 2026-11-16 UTC)",
-    "2026-12-16: ECIP-1000 on master lists Cody Burns among the current ECIP editors; pull request #592 is open and not a draft, authored by the same GitHub account"
+    "2026-12-16: ECIP-1000 on master lists Cody Burns among the current ECIP editors; pull request #592 is open and not a draft, authored by the same GitHub account",
+    "2026-12-16: ECIPs pull request #592 files renamed on 2026-12-15 to ECIP-1131, 1132 and 1133 (all Draft, still open); classix.dev article of 2026-12-10 read"
    ],
    "sources": [
     "https://github.com/ethereumclassic/ECIPs/pull/557",
@@ -6925,7 +7056,8 @@
     "https://github.com/ethereumclassic/ECIPs/blob/master/_specs/ecip-1130.md",
     "https://github.com/classix-dev/skinnyCAT",
     "https://github.com/ethereumclassic/ECIPs/pull/592",
-    "https://github.com/ethereumclassic/ECIPs/blob/1a34e3df9c30cc7b451eacec12b19712f0bd570e/_specs/ecip-1000.md"
+    "https://github.com/ethereumclassic/ECIPs/blob/1a34e3df9c30cc7b451eacec12b19712f0bd570e/_specs/ecip-1000.md",
+    "https://classix.dev/pqetc-pathway-proposal"
    ],
    "network": {
     "probe": {
@@ -7582,9 +7714,10 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-08",
-    "text": "CIP-0206 (ML-DSA and SLH-DSA verification builtins, by an outside team) merged as Proposed.",
-    "zh": "CIP-0206（ML-DSA 和 SLH-DSA 验签内置函数，外部团队提出）以 Proposed 状态合并。"
+    "date": "2026-12-16",
+    "text": "CIP pull request #1371 on post-quantum migration was opened; like #1341 and #1346 it is not merged and has no CIP number.",
+    "zh": "抗量子迁移的 CIP PR #1371 已提出；和 #1341、#1346 一样尚未合并，也没有 CIP 编号。",
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -7686,6 +7819,20 @@
      "progress": false
     },
     {
+     "date": "2026-12-07",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "CIP pull request #1346, \"Post-Quantum Credential Migration\", by an outside author: a draft that moves governance and staking credentials to quantum-resistant ones in three stages; it says it does not itself authorize a hard fork.",
+     "zh": "CIP PR #1346「Post-Quantum Credential Migration」，外部作者提出：草案把治理和质押凭证分三步迁到抗量子凭证；文中称它本身不授权硬分叉。",
+     "status": {
+      "en": "Open; no CIP number",
+      "zh": "未合并；还没有 CIP 编号"
+     },
+     "source_url": "https://github.com/cardano-foundation/CIPs/pull/1346",
+     "verified": true,
+     "progress": false
+    },
+    {
      "date": "2026-12-08",
      "type": "proposal",
      "grade": "primary",
@@ -7700,9 +7847,36 @@
       "https://github.com/cardano-foundation/CIPs/pull/1300"
      ],
      "verified": true
+    },
+    {
+     "date": "2026-12-16",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "CIP pull request #1371, \"Post-quantum migration: technical foundations and transition mechanisms\", opened: it covers pool keys, KES, the VRF, credentials and Plutus, and says final scheme selection, specifications and activation dates remain open.",
+     "zh": "CIP PR #1371「Post-quantum migration: technical foundations and transition mechanisms」已提出：涵盖矿池密钥、KES、VRF、凭证和 Plutus，并称最终方案、规范和激活日期都还没定。",
+     "status": {
+      "en": "Open; no CIP number",
+      "zh": "未合并；还没有 CIP 编号"
+     },
+     "source_url": "https://github.com/cardano-foundation/CIPs/pull/1371",
+     "verified": true,
+     "progress": false,
+     "checked": false
     }
    ],
-   "unverified": [],
+   "unverified": [
+    {
+     "claim": {
+      "en": "An Input Output roadmap with consensus performance tests, post-quantum credentials in Plutus and an H1 2027 emergency plan (an X post of 15 Dec 2026).",
+      "zh": "Input Output 的路线图：共识性能测试、Plutus 里的抗量子凭证、2027 上半年应急方案（2026-12-15 的 X 帖）。"
+     },
+     "reason": {
+      "en": "No page of iog.io or roadmap.cardano.org that we could read carries it.",
+      "zh": "我们能打开的 iog.io 和 roadmap.cardano.org 页面都没有这份内容。"
+     },
+     "url": "https://iog.io/"
+    }
+   ],
    "x_talk": [
     {
      "date": "2026-12-15",
@@ -7789,7 +7963,8 @@
     "cardano-foundation/CIPs (cloned 2026-11-27): grepped quantum, ML-DSA, Dilithium, Falcon, FN-DSA, SLH-DSA, SPHINCS, XMSS, Winternitz, lattice, Lamport — CPS-0027 and CPS-0030 (Open); CIP-0190 (a metadata standard with a hybrid post-quantum KEM for sealed records, not holder signatures); other hits incidental",
     "cardano-foundation/CIPs issues/PRs 'quantum': #413 (closed issue), #441 (closed PR), #1144 and #1175 (merged CPS), #1242 (open), #1300 and #1320 (merged), #1299 (metadata label for a third-party post-quantum evidence service)",
     "IntersectMBO/cardano-node issues/PRs 'quantum' — none; GitHub Discussions org:IntersectMBO 'quantum' — none",
-    "iog.io 'Cardano Vision 2026' research program page read"
+    "iog.io 'Cardano Vision 2026' research program page read",
+    "2026-12-16: cardano-foundation/CIPs pull requests #1341 (CIP-0213 working title, opened 2026-11-28), #1346 (2026-12-07) and #1371 (2026-12-16) are open and not merged; #1300 merged 2026-12-08 as CIP-0206 (Proposed), #1320 merged 2026-12-14"
    ],
    "sources": [
     "https://github.com/cardano-foundation/CIPs/pull/441",
@@ -7800,7 +7975,9 @@
     "https://github.com/cardano-foundation/CIPs/pull/1300",
     "https://github.com/cardano-foundation/CIPs/pull/1320",
     "https://github.com/cardano-foundation/CIPs/pull/1341",
-    "https://github.com/cardano-foundation/CIPs/blob/09adeffd14c0d57c9fd6ce0944e9f24be421e634/CIP-0206/README.md"
+    "https://github.com/cardano-foundation/CIPs/blob/09adeffd14c0d57c9fd6ce0944e9f24be421e634/CIP-0206/README.md",
+    "https://github.com/cardano-foundation/CIPs/pull/1346",
+    "https://github.com/cardano-foundation/CIPs/pull/1371"
    ],
    "network": {
     "probe": {
@@ -10401,9 +10578,9 @@
     "zh": "Canton 3.7.7（2026-12-08）起 ML-DSA-65 为受支持功能；基金会排期 12 月激活，我们尚未核实。没有对应的 CIP。"
    },
    "latest_step": {
-    "date": "2026-12-08",
-    "text": "Canton 3.7.7 was released, and the Foundation published its December activation schedule.",
-    "zh": "3.7.7 版本发布，基金会同时公布了 12 月的激活排期。"
+    "date": "2026-12-15",
+    "text": "Silence Laboratories published a demonstration of threshold ML-DSA-65 signing on a Canton test network; we did not confirm the DevNet or TestNet activations the Foundation scheduled for 14 and 15 Dec.",
+    "zh": "Silence Laboratories 发布了在 Canton 测试网上用门限 ML-DSA-65 签名的演示；基金会排在 12 月 14 日和 15 日的 DevNet、TestNet 激活，我们没有核实。"
    },
    "milestones": [
     {
@@ -10473,6 +10650,20 @@
      "source_url": "https://canton.foundation/accelerating-canton-networks-post-quantum-roadmap-ml-dsa-activation-in-december-2026/",
      "verified": true,
      "progress": false
+    },
+    {
+     "date": "2026-12-15",
+     "type": "research",
+     "grade": "official",
+     "name": "Silence Laboratories blog: ML-DSA-65 keys were generated as 2-of-3 threshold shares on a Canton test network and signed through the external-party flow; the post does not name which test network.",
+     "zh": "Silence Laboratories 博客：在 Canton 的一个测试网上生成了 2-of-3 门限份额的 ML-DSA-65 密钥，并通过外部参与方流程签名；文中没有说明是哪一个测试网。",
+     "status": {
+      "en": "Third-party demonstration",
+      "zh": "第三方演示"
+     },
+     "source_url": "https://www.silencelaboratories.com/blog/how-canton-is-preparing-for-a-post-quantum-future",
+     "verified": true,
+     "progress": false
     }
    ],
    "unverified": [],
@@ -10482,7 +10673,8 @@
     "digital-asset/canton code search 'MlDsa' / 'SigningKeySpec.MlDsa65': CryptoProvider.scala, CryptoKeyValidation.scala, KMS drivers, PostQuantumCryptoIntegrationTest.scala (enableExperimental)",
     "Canton release notes v3.7.0 and v3.6.3: no PQ mention",
     "forum.canton.network: 'DA Position on Post-Quantum Cryptography' (2025-04-14, update 2026-08-26)",
-    "Global Synchronizer Scan API (sv-1 on sync.global and digitalasset.com): 403 for unauthenticated requests"
+    "Global Synchronizer Scan API (sv-1 on sync.global and digitalasset.com): 403 for unauthenticated requests",
+    "2026-12-16: Canton Foundation schedule page, 3.7.7 release notes (ML-DSA-65 no longer experimental, not the default) and the Silence Laboratories blog of 2026-12-15 read; no confirmation of the DevNet and TestNet activations was found"
    ],
    "sources": [
     "https://forum.canton.network/t/da-position-on-post-quantum-cryptography/7877",
@@ -10490,7 +10682,8 @@
     "https://github.com/digital-asset/canton/blob/v3.7.5/community/base/src/main/scala/com/digitalasset/canton/config/CryptoProvider.scala",
     "https://github.com/canton-foundation/cips",
     "https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-7-7",
-    "https://canton.foundation/accelerating-canton-networks-post-quantum-roadmap-ml-dsa-activation-in-december-2026/"
+    "https://canton.foundation/accelerating-canton-networks-post-quantum-roadmap-ml-dsa-activation-in-december-2026/",
+    "https://www.silencelaboratories.com/blog/how-canton-is-preparing-for-a-post-quantum-future"
    ],
    "network": {
     "probe": null,
@@ -10583,8 +10776,8 @@
     "zh": "持币人可以用 btcli 创建 ML-DSA-65 或 Falcon 钱包，把 TAO 转进去；这个账户发出的交易由抗量子签名授权。"
    },
    "note": {
-    "en": "Existing Sr25519/Ed25519 accounts are not converted. Funds stay classically protected until the holder moves them to a new post-quantum account, and Falcon here is the original format, not the final FIPS 206 standard.",
-    "zh": "现有的 Sr25519/Ed25519 账户不会自动转换，持币人要自己把资金转到新的抗量子账户，才能受抗量子签名保护；这里的 Falcon 是原始格式，不是最终的 FIPS 206 标准。"
+    "en": "A same-address migration to ML-DSA-65 was merged on 2026-12-09 but, per its docs, is off until Sudo enables it; we have not confirmed it is on. Until then, existing Sr25519/Ed25519 accounts are not converted, and Falcon here is the original format, not FIPS 206.",
+    "zh": "2026-12-09 合并了保持地址不变、迁到 ML-DSA-65 的功能，但据其文档在 Sudo 开启前处于关闭状态，我们没有核实它是否已开启。在此之前，现有 Sr25519/Ed25519 账户不会自动转换；这里的 Falcon 是原始格式，不是 FIPS 206。"
    },
    "four": {
     "today": {
@@ -10592,8 +10785,8 @@
      "zh": "持币人可以用 btcli 创建 ML-DSA-65 或 Falcon 钱包，把 TAO 转进去；这个账户发出的交易由抗量子签名授权。"
     },
     "watch": {
-     "en": "Existing Sr25519/Ed25519 accounts are not converted. Funds stay classically protected until the holder moves them to a new post-quantum account, and Falcon here is the original format, not the final FIPS 206 standard.",
-     "zh": "现有的 Sr25519/Ed25519 账户不会自动转换，持币人要自己把资金转到新的抗量子账户才算数；这里的 Falcon 是原始格式，不是最终的 FIPS 206 标准。"
+     "en": "A same-address migration to ML-DSA-65 was merged on 2026-12-09 but, per its docs, is off until Sudo enables it; we have not confirmed it is on. Until then, existing Sr25519/Ed25519 accounts are not converted, and Falcon here is the original format, not FIPS 206.",
+     "zh": "2026-12-09 合并了保持地址不变、迁到 ML-DSA-65 的功能，但据其文档在 Sudo 开启前处于关闭状态，我们没有核实它是否已开启。在此之前，现有 Sr25519/Ed25519 账户不会自动转换；这里的 Falcon 是原始格式，不是 FIPS 206。"
     },
     "can": {
      "en": "Per the design docs, a holder can create a fixed or rotating ML-DSA-65 / Falcon-512 / Falcon-1024 wallet and send, stake and use subnets from it. Not verified here: a live mainnet transaction signed this way.",
@@ -10619,9 +10812,9 @@
     "grade": "primary"
    },
    "latest_step": {
-    "date": "2026-11-11",
-    "text": "Mainnet turns on hashed accounts, which allow ML-DSA-65 and Falcon keys, at block 9,484,619 (17:46 UTC). An archive-node read by this site shows AdminUtils.HashedAccountsEnabled unset at block 9,484,618 and true at block 9,484,619.",
-    "zh": "主网在第 9,484,619 个区块（UTC 17:46）打开哈希账户开关，允许使用 ML-DSA-65 和 Falcon 密钥。本站读取归档节点：第 9,484,618 个区块时 AdminUtils.HashedAccountsEnabled 未设置，第 9,484,619 个区块时为开启。"
+    "date": "2026-12-09",
+    "text": "PR #3397, which lets an existing account bind an ML-DSA-65 key and keep its address, was merged; per its docs it stays off until Sudo enables it.",
+    "zh": "PR #3397 已合并：现有账户可绑定 ML-DSA-65 密钥并保持地址不变；据其文档，在 Sudo 开启前处于关闭状态。"
    },
    "milestones": [
     {
@@ -10676,6 +10869,26 @@
      },
      "source_url": "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9484619",
      "verified": true
+    },
+    {
+     "date": "2026-12-09",
+     "type": "code",
+     "grade": "primary",
+     "name": "PR #3397 \"Post-quantum key migration (ML-DSA-65, same-address binding, RISC Zero proof)\" merged into release-500; its docs say the migration is rejected until Sudo enables it and the proof pipeline needs an independent audit before production.",
+     "zh": "PR #3397「Post-quantum key migration (ML-DSA-65, same-address binding, RISC Zero proof)」合并进 release-500；其文档称在 Sudo 开启之前迁移会被拒绝，证明流程投入生产前还需独立审计。",
+     "status": {
+      "en": "Merged; switched off until Sudo enables it",
+      "zh": "已合并；Sudo 开启前处于关闭状态"
+     },
+     "source_url": "https://github.com/RaoFoundation/subtensor/pull/3397",
+     "verified": true,
+     "progress": false,
+     "extra_sources": [
+      {
+       "label": "docs/pq-migration/design.md in the repository",
+       "url": "https://github.com/RaoFoundation/subtensor/blob/main/docs/pq-migration/design.md"
+      }
+     ]
     }
    ],
    "unverified": [
@@ -10689,6 +10902,17 @@
       "zh": "我们读到了运行时版本和开关状态，但没有解码区块去找这类交易。"
      },
      "url": "https://taostats.io/blocks"
+    },
+    {
+     "claim": {
+      "en": "Existing wallets can switch to post-quantum keys on mainnet since 10 Dec 2026, and the keys that produce and finalize blocks switch on 17 Dec 2026 (Opentensor Foundation X posts).",
+      "zh": "Opentensor 基金会的 X 帖称：自 2026-12-10 起主网现有钱包可换成抗量子密钥，2026-12-17 起出块和确认区块的密钥也会切换。"
+     },
+     "reason": {
+      "en": "The merged code is described as off until Sudo enables it; we did not read the chain state, and no repository text gives the 17 Dec date.",
+      "zh": "已合并的代码据称要 Sudo 开启才生效；我们没有读链上状态，仓库文字里也没有 12 月 17 日这个日期。"
+     },
+     "url": "https://github.com/RaoFoundation/subtensor/pull/3397"
     }
    ],
    "x_talk": [
@@ -10761,7 +10985,8 @@
     "RaoFoundation/subtensor (opentensor/subtensor redirects here): issues/PRs 'quantum' -> #3220, #3291, #3294; docs/design/ml-dsa-accounts-spec.md and falcon-accounts.md read",
     "Mainnet RPC state_getRuntimeVersion (spec 497) and state_getStorage AdminUtils.HashedAccountsEnabled (0x01)",
     "Releases list: v488 (2026-11-05) notes",
-    "opentensor/btcli releases (latest listed v9.23.1, 2026-06-25, predates the feature; wallet CLI version that ships it not checked)"
+    "opentensor/btcli releases (latest listed v9.23.1, 2026-06-25, predates the feature; wallet CLI version that ships it not checked)",
+    "2026-12-16: RaoFoundation/subtensor releases v498 to v507 (2 to 15 Dec; v501 on 10 Dec) and pull requests #3389, #3391 and #3397 (merged); the consensus-key switch for 17 Dec is in no repository text we read, and the claim that migration was live on 10 Dec could not be checked on chain"
    ],
    "sources": [
     "https://github.com/RaoFoundation/subtensor/pull/3220",
@@ -10769,7 +10994,9 @@
     "https://github.com/RaoFoundation/subtensor/releases/tag/v488",
     "https://github.com/RaoFoundation/subtensor/blob/8b2a978a98c0d94300dd7c68b190b24b974b7d02/docs/design/ml-dsa-accounts-spec.md",
     "https://taostats.io/blocks",
-    "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fentrypoint-finney.opentensor.ai%3A443#/chainstate"
+    "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fentrypoint-finney.opentensor.ai%3A443#/chainstate",
+    "https://github.com/RaoFoundation/subtensor/pull/3397",
+    "https://github.com/RaoFoundation/subtensor/releases"
    ],
    "network": {
     "probe": {
@@ -10787,7 +11014,7 @@
      "opentensor/bittensor"
     ]
    },
-   "last_reviewed": "2026-12-09",
+   "last_reviewed": "2026-12-16",
    "migration": {
     "value": "available",
     "en": "A holder creates an ML-DSA-65 or Falcon account and transfers TAO to it; a new scheme is a new identity. Rotating-key accounts pay a permanent registration deposit, 0.2 TAO by default.",
@@ -14428,6 +14655,17 @@
       "zh": "媒体/新闻稿说法；未在链上核对。"
      },
      "url": "https://www.manilatimes.net/2026/07/04/tmt-newswire/globenewswire/blockchains-first-fully-post-quantum-transaction-just-settled-on-mainnet-here-is-the-hash/2378423"
+    },
+    {
+     "claim": {
+      "en": "A full \"quantum vault\" cycle on the QoreChain testnet, ending in an emergency recovery with a post-quantum key (QoreChain X post of 12 Dec 2026).",
+      "zh": "QoreChain 的 X 帖（2026-12-12）称测试网上跑通量子金库完整流程，最后用抗量子密钥做紧急恢复。"
+     },
+     "reason": {
+      "en": "We found no code or documentation that records it.",
+      "zh": "我们没有找到记录这件事的代码或文档。"
+     },
+     "url": "https://github.com/qorechain/build-before-qday"
     }
    ],
    "x_talk": [
@@ -14500,7 +14738,8 @@
     "qorechain/qorechain-core README (hybrid signatures, EVM windows, enforcement modes), releases",
     "download.qore.host/mainnet/latest.json and /testnet/latest.json (chain ids, RPC servers)",
     "CoinGecko search 'qorechain': listed as qorechain (QOR)",
-    "Live x/pqc parameters and block heights were read from the project's public node on 2026-11-27 to confirm the code defaults; no web page shows them."
+    "Live x/pqc parameters and block heights were read from the project's public node on 2026-11-27 to confirm the code defaults; no web page shows them.",
+    "2026-12-16: download.qore.host/mainnet/latest.json lists mainnet at v3.2.10 and the testnet qorechain-diana at v3.3.0, which the public repository does not contain"
    ],
    "sources": [
     "https://explore.qore.network/block/1",
@@ -14568,7 +14807,18 @@
      "zh": "QoreChain README"
     },
     "supports": "README: hybrid ML-DSA-87 signatures, enforcement modes and EVM windows."
-   }
+   },
+   "checks": [
+    {
+     "date": "2026-12-16",
+     "type": "research",
+     "grade": "primary",
+     "nothing_found": true,
+     "name": "Code search of qorechain-core, qorechain-docs, qorechain-sdk and qorechain-pqc for the \"quantum vault\" full-cycle test found nothing; the nearest item is the workshop example QDayVault.sol in qorechain/build-before-qday (last pushed 2026-11-27).",
+     "zh": "在 qorechain-core、qorechain-docs、qorechain-sdk 和 qorechain-pqc 里搜索「量子金库」完整流程测试，没有找到；最接近的是 qorechain/build-before-qday 里的工作坊示例 QDayVault.sol（最后推送于 2026-11-27）。",
+     "source_url": "https://github.com/qorechain/build-before-qday"
+    }
+   ]
   },
   {
    "id": "minima",
@@ -16449,9 +16699,9 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-06",
-    "text": "A draft tzip merge request (!228) on post-quantum accounts was opened, and Nomadic Labs said on 2026-12-04 that the next protocol upgrade proposal is being prepared. tz5 is still off on mainnet.",
-    "zh": "tzip 上提交了抗量子账户的草稿合并请求（第 228 号），Nomadic Labs 也在 2026-12-04 表示下一个协议升级提案正在准备。tz5 在主网仍关闭。"
+    "date": "2026-12-07",
+    "text": "A post on Tezos Agora by co-founder Arthur Breitman describes stateful accounts with post-quantum keys; the tzip draft !228 is still not merged, and tz5 is still off on mainnet.",
+    "zh": "Tezos Agora 上联合创始人 Arthur Breitman 的帖子介绍了可用抗量子密钥的状态账户；tzip 草稿 !228 仍未合并，tz5 在主网仍是关闭的。"
    },
    "milestones": [
     {
@@ -16541,13 +16791,27 @@
      "date": "2026-12-06",
      "type": "proposal",
      "grade": "primary",
-     "name": "tzip merge request !228 (draft): post-quantum accounts",
-     "zh": "tzip 第 228 号合并请求（草稿）：抗量子账户",
+     "name": "tzip merge request !228 (draft): post-quantum accounts (stateful accounts, tza accounts, rescue keys), marked an early preview",
+     "zh": "tzip 第 228 号合并请求（草稿）：抗量子账户（状态账户、tza 账户、救援密钥），标明为早期预览",
      "status": {
       "en": "Open draft; not merged",
       "zh": "未合并的草稿"
      },
      "source_url": "https://gitlab.com/tezos/tzip/-/merge_requests/228",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-12-07",
+     "type": "proposal",
+     "grade": "official",
+     "name": "Agora post \"Stateful accounts and the post-quantum (PQAI) rollout\" by Tezos co-founder Arthur Breitman: an account can upgrade to a keyring and sign with ML-DSA, FAEST or SLH-DSA; it says the implementation is in review and gives no date.",
+     "zh": "Agora 帖子「Stateful accounts and the post-quantum (PQAI) rollout」，作者为 Tezos 联合创始人 Arthur Breitman：账户可升级成密钥环，并用 ML-DSA、FAEST 或 SLH-DSA 签名；称实现正在评审，没有给日期。",
+     "status": {
+      "en": "Proposal; no date",
+      "zh": "提案；没有日期"
+     },
+     "source_url": "https://forum.tezosagora.org/t/7287",
      "verified": true,
      "progress": false
     }
@@ -16557,7 +16821,8 @@
     "tezos/tezos on GitLab (docs/protocols/025_ushuaia.rst, 026_ushuaia2.rst and alpha.rst read 2026-12-02): tz5_account_enable and signature V3 (ML-DSA-44); merge requests !20251 and !20680 checked through the GitLab API",
     "Octez GitLab merge-request search needs a sign-in, so merge requests were not searched by keyword; GitHub mirror tezos/tezos is archived since 2022 and was not used",
     "Protocol constants read from the mainnet RPC (rpc.tzbeta.net), Teztnets shadownet, bakingnet, ushuaia2net, and the Quantumnet RPC: tz5_account_enable false on all but Quantumnet",
-    "Nomadic Labs Ushuaia announcement, and Tezos Commons posts 'Why post-quantum, why now?' and 'Introducing Quantumnet', read"
+    "Nomadic Labs Ushuaia announcement, and Tezos Commons posts 'Why post-quantum, why now?' and 'Introducing Quantumnet', read",
+    "2026-12-16: tzip merge request !228 and Agora topic 7287 read; no merge request in gitlab.com/tezos/tezos mentions stateful accounts, keyring or tza accounts"
    ],
    "sources": [
     "https://gitlab.com/tezos/tezos/-/merge_requests/20251",
@@ -16568,7 +16833,8 @@
     "https://quantumnet.pqpark.dal.nomadic-labs.com/rpc/chains/main/blocks/head/context/constants",
     "https://gitlab.com/tezos/tezos/-/blob/master/docs/protocols/025_ushuaia.rst",
     "https://research-development.nomadic-labs.com/preparing-for-a-post-quantum-world.html",
-    "https://gitlab.com/tezos/tzip/-/merge_requests/228"
+    "https://gitlab.com/tezos/tzip/-/merge_requests/228",
+    "https://forum.tezosagora.org/t/7287"
    ],
    "network": {
     "probe": {
