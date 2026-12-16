@@ -2,7 +2,8 @@
 const { test, expect, pathOf } = require('./helpers');
 
 const other = (lang, path) => (lang === 'zh' ? path.replace('/zh/', '/') : path.replace('/post-quantum-blockchains/', '/post-quantum-blockchains/zh/'));
-const HEADS = 'main h2, main h3';
+// On /x/ a month can be longer than the first page of posts, so its posts count as places too.
+const HEADS = 'main h2, main h3, main .xb';
 // the page puts the place back in steps while it settles (fonts, lazily drawn sections) for up to 1.6 s
 const settled = (page) => page.waitForTimeout(1800);
 

@@ -61,6 +61,8 @@ test.describe('Downloads and copies', () => {
         const wait = page.waitForEvent('download', { timeout: 15_000 });
         if (await el.isVisible()) await el.click(); else await el.evaluate((a) => a.click());
         await checkFile(page, await wait);
+        // Chromium ignores the eleventh download within one second; a reader never clicks that fast, a fast machine does
+        await page.waitForTimeout(120);
       }
     });
   }

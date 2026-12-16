@@ -4304,6 +4304,8 @@ function renderOfficial() {
     } };
   all.addEventListener("toggle", place); place();
   const mark = (el) => document.querySelectorAll(".of-n, .of-dy").forEach((b) => b.classList.toggle("on", b === el));
+  /* what is drawn after the page has loaded goes through the same line-break rules as the built page (zhKeep): without them a phone
+     showed "第" at the end of a line and "14412 号" on the next (0.7.11) */
   document.querySelector(".of-axis").addEventListener("click", (e) => {
     const n = e.target.closest("[data-day]"), y = e.target.closest("[data-year]");
     if (n) { e.preventDefault(); mark(n); setHTML(panel, days[+n.dataset.day].ix.map((i) => detail(items[i], plain)).join("")); }

@@ -99,5 +99,66 @@ class Phrases(unittest.TestCase):
         self.assertIn('phrases 1 > 0', run.stdout)
 
 
+# 0.7.12 (12-16): X post summaries are not counted among a page's long blocks (new posts come every day); each has its own
+# hard limit instead, and everything else on the page is still held to the baseline.
+def post(i, text, who='Official A account'):
+    return (f'<li><div class="xb"><div class="xh"><b>A</b><span class="xr">({who})</span></div><p>{text}</p>'
+            f'<span class="note-small"><a href="https://x.com/a/status/{2000000000000000000 + i}">Post ↗</a></span></div></li>')
+
+
+def xpage(n_posts=0, own_long=0, posts_text=None):
+    own = ''.join(f'<p>Our own long explanation number {k} of this page, written long enough to pass the limit of ninety characters.</p>' for k in range(own_long))
+    posts = ''.join(post(i, posts_text or f'Says post-quantum signatures {i} are live on testnet for accounts.') for i in range(n_posts))
+    return f'<html><body><main>{own}<ul>{posts}</ul></main></body></html>'
+
+
+class XPosts(unittest.TestCase):
+    def counts(self, html, lang='en'):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / 'index.html'
+            f.write_text(html, encoding='utf-8')
+            r = density.check_page(f, lang)
+        return len(r['long']), len(r['repeated']), len(r['phrases']), len(r['post_over']), r['posts']
+
+    def cli(self, html, base):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / 'index.html').write_text(html, encoding='utf-8')
+            b = Path(d) / 'base.json'
+            b.write_text(json.dumps({'en /': dict(zip(('long', 'repeated', 'phrases'), base))}), encoding='utf-8')
+            return subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/density.py'), '--site', d, '--pages', 'home', '--baseline', str(b)],
+                                  capture_output=True, text=True)
+
+    def test_fifty_more_posts_pass_the_same_baseline(self):
+        long_posts = ' '.join(['Says the post-quantum signature design moves a chain to a new key scheme.'] * 3)[:200]
+        before = self.counts(xpage(5, 2, long_posts))[:3]
+        after = self.counts(xpage(55, 2, long_posts))
+        self.assertEqual(after[:3], before)
+        self.assertEqual((after[3], after[4]), (0, 55))
+        run = self.cli(xpage(55, 2, long_posts), before)
+        self.assertEqual(run.returncode, 0, run.stdout)
+
+    def test_one_overlong_post_fails_whatever_the_baseline(self):
+        run = self.cli(xpage(3, 0, 'x ' * (density.XPOST_LIMIT['en'] // 2 + 5)), (9, 9, 9))
+        self.assertEqual(run.returncode, 1, run.stdout)
+        self.assertIn('X POST TOO LONG', run.stdout)
+        ok = self.cli(xpage(3, 0, 'y' * density.XPOST_LIMIT['en']), (9, 9, 9))
+        self.assertEqual(ok.returncode, 0, ok.stdout)
+
+    def test_one_more_long_block_of_our_own_text_still_fails(self):
+        base = self.counts(xpage(20, 2))[:3]
+        self.assertEqual(self.cli(xpage(20, 2), base).returncode, 0)
+        run = self.cli(xpage(20, 3), base)
+        self.assertEqual(run.returncode, 1, run.stdout)
+        self.assertIn('long 3 > 2', run.stdout)
+
+    def test_a_post_repeating_our_own_text_counts_but_posts_sharing_words_do_not(self):
+        own = 'The chain adds ML-DSA-65 signatures for every account through governance.'
+        html = f'<html><body><main><p>{own}</p><ul>{post(1, "Says " + own)}</ul></main></body></html>'
+        self.assertEqual(self.counts(html)[2], 1)
+        shared = 'the same long phrase shared by two different posts about signatures'
+        html2 = f'<html><body><main><ul>{post(1, "Says " + shared)}{post(2, "Also " + shared)}</ul></main></body></html>'
+        self.assertEqual(self.counts(html2)[2], 0)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
