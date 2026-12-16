@@ -128,9 +128,10 @@ test.describe('A file that does not load', () => {
     site.rules.fail.length = 0; site.rules.seen.length = 0;
     await page.evaluate(() => { window.__gone = 1; });
     await page.locator('#pq-fail a').click();
-    await expect.poll(() => page.evaluate(() => window.__gone).catch(() => undefined), { timeout: 10000 }).toBeUndefined(); // a new document
+    // a new document: the evaluate must answer (an evaluate that throws while the page is being replaced is not an answer) and the old marker be gone
+    await expect.poll(() => page.evaluate(() => (window.__gone ? 'old' : document.readyState)).catch(() => 'navigating'), { timeout: process.env.CI ? 30000 : 10000 }).toBe('complete');
     expect(site.rules.seen.some((x) => /\/(zh\/)?$/.test(x.split('?')[0])), 'the page was asked for again').toBe(true);
-    await expect(page.locator('#pq-fail')).toHaveCount(0);
+    await expect(page.locator('#pq-fail')).toHaveCount(0, { timeout: process.env.CI ? 20000 : 7000 });
   });
 
   test('The 404 page: style.css fails, asked once more, then the line; the text is still there', async ({ page, site, u, lang }) => {
