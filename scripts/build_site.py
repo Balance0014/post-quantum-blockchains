@@ -510,8 +510,13 @@ BANNED_ZH = re.compile(r'安全(?!审计|认证|官)|防量子|买入|卖出|目
 QUOTED = re.compile(r'quantum safe\?|量子安全吗？|"[^"]*"|“[^”]*”|「[^」]*」|‘[^’]*’|美国国家安全局|国家安全系统|国家安全备忘录|英国国家网络安全中心|网络安全中心|美国网络安全与基础设施安全局')
 
 
+# a page's content-security-policy lists its scripts by hash, and base64 can spell a banned word ("sha256-…/buY=" stopped the
+# deploy of 2026-12-17): a hash is not text
+CSP_HASH = re.compile(r"'sha(?:256|384|512)-[A-Za-z0-9+/=_-]+'")
+
+
 def banned_words(text):
-    t = QUOTED.sub('', text)
+    t = QUOTED.sub('', CSP_HASH.sub('', text))
     return [m.group(0) for m in BANNED_EN.finditer(t)] + [m.group(0) for m in BANNED_ZH.finditer(t)]
 
 
