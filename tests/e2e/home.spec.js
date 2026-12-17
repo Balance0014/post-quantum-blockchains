@@ -15,6 +15,9 @@ const unfold = async (page, phone, scope) => {
 
 // 0.7.17: how many rows a cut list shows: the first 8 of each group that has a listed chain (the not-on-mainnet group is empty now that those projects are under watch)
 const firstRows = (page) => page.evaluate(() => { const n = {}; D.chains.forEach((c) => { n[c.category] = (n[c.category] || 0) + 1; }); return Object.values(n).reduce((a, k) => a + Math.min(k, 8), 0); });
+// the table's heading is at the top of the screen, under the header
+const expectAtTable = (page) => expect.poll(() => page.evaluate(() => { const t = document.getElementById('chains').getBoundingClientRect().top; return t > -80 && t < 200; }), { message: 'the page goes to the table' }).toBe(true);
+
 test.describe('Home', () => {
   test.beforeEach(async ({ page, u }) => { await page.goto(u('')); });
 
@@ -39,6 +42,11 @@ test.describe('Home', () => {
       await page.locator(`.hero a.v-k[href="${h}"]`).click();
       await expect.poll(async () => +(await page.locator('#count').textContent()).match(/\d+/)[0]).toBe(n);
       expect(Number((await page.locator('#count').textContent()).match(/\d+/)[0])).toBe(n);
+      // and the reader is taken to the table (老板 12-17: the number was pressed, nothing seemed to happen, the table had changed further down); pressed again from the top, again
+      await expectAtTable(page);
+      await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+      await page.locator(`.hero a.v-k[href="${h}"]`).click();
+      await expectAtTable(page);
     }
     await page.goto(page.url().split('#')[0]);
     // the one entry card (the native chains): the eight most recently active native chains, most recent first, each with "N days ago · kind"
@@ -437,6 +445,7 @@ test.describe('Home', () => {
     const yChart = await pos();
     await go.click();
     await expect.poll(() => hash(page)).toBe('#chains?scope=top&stage=4');
+    await expectAtTable(page);
     // Back: the filter and the sort as they were, at the chart
     await page.goBack();
     await expect.poll(() => hash(page)).toBe(h2);

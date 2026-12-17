@@ -2966,8 +2966,17 @@ function renderHome() {
      reader's filters, and the address is put back so it still describes the table */
   /* Back and Forward: the table shows what the address says (PLACE puts the reader's place back); the hashchange that
      follows a step between two #chains addresses is not a new link, so it neither scrolls nor rewrites the address */
+  /* a link to "#chains?…" just followed: browsers fire popstate for it too, before hashchange, so it looked like Back and the page never went to the table.
+     Followed again (the address is the same, no event at all), it goes to the table again */
+  let linked = "";
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href*="#chains?"]');
+    if (!a || a.pathname !== location.pathname || a.target === "_blank" || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.hash === location.hash) toTable(); else linked = a.hash;
+  });
   let popped = null;
   window.addEventListener("popstate", () => {
+    if (linked && linked === location.hash) return; /* the hashchange that follows does it */
     popped = location.hash; stopFix();
     if (location.hash.startsWith("#chains?")) readHash();
     else if (!location.hash || location.hash === "#chains") { Object.assign(state, DEFAULT); expanded = false; }
@@ -2975,6 +2984,7 @@ function renderHome() {
     q.value = state.q; renderTable(false);
   });
   window.addEventListener("hashchange", () => {
+    linked = "";
     if (popped === location.hash) { popped = null; return; }
     popped = null;
     if (location.hash.startsWith("#chains?")) { readHash(); q.value = state.q; renderTable(false); toTable(); }
