@@ -2121,22 +2121,6 @@
    "unverified": [],
    "x_talk": [
     {
-     "date": "2026-12-16",
-     "who": "TRON DAO",
-     "relation": {
-      "en": "Official TRON DAO account",
-      "zh": "TRON DAO 官方号"
-     },
-     "role": "official",
-     "type": "statement",
-     "summary": {
-      "zh": "TRON DAO 称其抗量子提案 TIP-899 会对交易大小和网络验证者带来新的考量，并转发 Luganodes 的线程解读其影响。",
-      "en": "TRON DAO says its post-quantum proposal TIP-899 raises new considerations for transaction size and network validators, and points to a Luganodes thread that breaks down the implications."
-     },
-     "url": "https://x.com/trondao/status/2133295566121808041",
-     "checked": "2026-12-17"
-    },
-    {
      "date": "2026-11-17",
      "who": "TRON DAO",
      "relation": {
