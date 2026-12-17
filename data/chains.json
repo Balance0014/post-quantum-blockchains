@@ -1786,6 +1786,22 @@
    ],
    "x_talk": [
     {
+     "date": "2026-12-16",
+     "who": "Anza",
+     "relation": {
+      "en": "Solana validator client developer (Anza)",
+      "zh": "Solana 验证者客户端开发团队 Anza"
+     },
+     "role": "founder_core",
+     "type": "research",
+     "summary": {
+      "zh": "Anza 称在 Agave 抗量子原型集群上又跑通两种抗量子签名：ML-DSA-44 达 21k TPS，SLH-DSA-128s 达 11k TPS；下一步提高 shred 上限，以容纳更多抗量子签名。",
+      "en": "Anza says it ran two more post-quantum signature schemes on its Agave post-quantum prototype cluster: 21k TPS with ML-DSA-44 and 11k TPS with SLH-DSA-128s. Next it plans to raise the shred limit to fit more post-quantum signatures."
+     },
+     "url": "https://x.com/anza_xyz/status/2133215587967086714",
+     "checked": "2026-12-17"
+    },
+    {
      "date": "2026-12-14",
      "who": "Solana",
      "relation": {
@@ -3993,6 +4009,22 @@
    ],
    "unverified": [],
    "x_talk": [
+    {
+     "date": "2026-12-16",
+     "who": "Nervos Network",
+     "relation": {
+      "en": "Official Nervos Network account",
+      "zh": "Nervos Network 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "zh": "Nervos 官方称已请 CoinGecko、CoinMarketCap 更新 CKB 项目描述，写明基于哈希的抗量子签名方案 SPHINCS+ 已在主网上线。",
+      "en": "Nervos says it asked CoinGecko and CoinMarketCap to update the CKB description, which states that SPHINCS+, a hash-based post-quantum signature scheme, is already live on mainnet."
+     },
+     "url": "https://x.com/NervosNetwork/status/2133053592546459897",
+     "checked": "2026-12-17"
+    },
     {
      "date": "2026-11-15",
      "who": "Nervos India",
@@ -6507,6 +6539,22 @@
    "unverified": [],
    "x_talk": [
     {
+     "date": "2026-12-16",
+     "who": "QANplatform",
+     "relation": {
+      "en": "Official QANplatform account",
+      "zh": "QANplatform 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "zh": "QANplatform 官方称 Hacken 将在圣诞前开始审计其主网代码；项目把抗量子算法从 ML-DSA-65 升级为 ML-DSA-87，审计工期由 18 个工作日增至 22 个。",
+      "en": "QANplatform says Hacken will audit its MainNet codebase, starting before Christmas, and that it upgraded its post-quantum algorithm from ML-DSA-65 to ML-DSA-87, extending the audit from 18 to 22 business days."
+     },
+     "url": "https://x.com/QANplatform/status/2133275632750506342",
+     "checked": "2026-12-17"
+    },
+    {
      "date": "2026-11-16",
      "who": "QANplatform",
      "relation": {
@@ -8402,6 +8450,22 @@
    "unverified": [],
    "x_talk": [
     {
+     "date": "2026-12-16",
+     "who": "NEAR Protocol",
+     "relation": {
+      "en": "Official NEAR account",
+      "zh": "NEAR 官方号"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "zh": "NEAR 官方称，NEAR 账户现在可以使用 ML-DSA 抗量子密钥，一键即可切换。",
+      "en": "NEAR says ML-DSA post-quantum keys are available for NEAR accounts today and that switching takes one click."
+     },
+     "url": "https://x.com/NEARProtocol/status/2133238222604169646",
+     "checked": "2026-12-17"
+    },
+    {
      "date": "2026-12-10",
      "who": "NEAR Protocol",
      "relation": {
@@ -8742,6 +8806,24 @@
       "zh": "仅为草稿"
      },
      "source_url": "https://github.com/ava-labs/libevm/pull/329"
+    }
+   ],
+   "x_talk": [
+    {
+     "date": "2026-12-16",
+     "who": "Avalanche",
+     "relation": {
+      "en": "Official Avalanche account",
+      "zh": "Avalanche 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "zh": "Avalanche 官方宣布 Arran 出任 Ava Labs 首席技术官，称他正牵头推进抗量子密码等技术项目。",
+      "en": "Avalanche says Arran is now CTO of Ava Labs and is leading the charge on post-quantum cryptography, alongside other technical initiatives."
+     },
+     "url": "https://x.com/avax/status/2133250220763090984",
+     "checked": "2026-12-17"
     }
    ]
   },
@@ -14792,6 +14874,22 @@
    ],
    "x_talk": [
     {
+     "date": "2026-12-16",
+     "who": "QoreChain",
+     "relation": {
+      "en": "Official QoreChain account",
+      "zh": "QoreChain 官方号"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "zh": "QoreChain 官方称 SDK 0.16.0 支持两人用两把不同的 ML-DSA-87 密钥共同签一笔交易；测试网已成功，签名错误或缺失会被拒绝；称多签将随下次网络升级上主网。",
+      "en": "QoreChain says SDK 0.16.0 lets two people co-sign one transaction with two different ML-DSA-87 keys; on testnet it went through and wrong or missing signatures were refused. It says multi-signer reaches mainnet with the next network upgrade."
+     },
+     "url": "https://x.com/QoreChain/status/2133199760173535258",
+     "checked": "2026-12-17"
+    },
+    {
      "date": "2026-12-13",
      "who": "QoreChain",
      "relation": {
@@ -18197,6 +18295,24 @@
      "extra_sources": [
       "https://gitlab.com/thorchain/thornode/-/merge_requests/5443"
      ]
+    }
+   ],
+   "x_talk": [
+    {
+     "date": "2026-12-16",
+     "who": "THORChain",
+     "relation": {
+      "en": "Official THORChain account",
+      "zh": "THORChain 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "zh": "THORChain 官方号发布一场讨论，其合作方 Soda Bubble Labs 的 Avishay 称抗量子 TSS 目前最多约 5、6 个签名者，THORChain 每个金库约 19 个节点。",
+      "en": "THORChain posts a discussion in which Avishay of Soda Bubble Labs, its security partner, says post-quantum TSS tops out around 5 or 6 signers today, against about 19 nodes per THORChain vault."
+     },
+     "url": "https://x.com/THORChain/status/2133154567231549652",
+     "checked": "2026-12-17"
     }
    ]
   },
