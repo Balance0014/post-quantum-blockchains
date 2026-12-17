@@ -2345,7 +2345,7 @@ function runHTML() {
   }).join("");
   const runMore = dated.length > RUN_N ? `<button type="button" class="link-btn run-more" data-run aria-expanded="false">${esc(L("show_all")(dated.length))}</button>` : "";
   const xl = []; for (let y = y0; y <= yc; y++) xl.push(`<span${(yc - y) % 2 ? ' class="d2"' : ""} style="left:${X(`${y}-01-01`)}%">${y}</span>`);
-  return fig({ id: "fig-run", say: { n: name(dated[0]), y: Math.floor((T1 - msUTC(dated[0].since.date)) / 31557600000) }, since: 1, h: "h3", scope: L("sc_live")(D.chains.filter((c) => c.stage >= 4).length), title: L("run_title"), sub: esc(L("run_note")(fmtDate(D.checked))), csv: "chart-mainnet-since.csv", src: SRC_CHAINS,
+  return fig({ id: "fig-run", say: { n: name(dated[0]), y: ((a, b) => b[0] - a[0] - (b[1] < a[1] || (b[1] === a[1] && b[2] < a[2]) ? 1 : 0))(dated[0].since.date.split("-").map(Number), D.checked.split("-").map(Number)) }, since: 1, h: "h3", scope: L("sc_live")(D.chains.filter((c) => c.stage >= 4).length), title: L("run_title"), sub: esc(L("run_note")(fmtDate(D.checked))), csv: "chart-mainnet-since.csv", src: SRC_CHAINS,
     body: `<div class="run grow-x" id="run-rows">${rows}<div class="rr ax" aria-hidden="true"><span></span><span></span><span class="rt xax">${xl.join("")}</span></div></div>${runMore}${catKeys(dated)}` });
 }
 /* algorithm map: chains at stage 2 or higher, one row per NIST mathematical family (lattice, hash-based, multivariate …),

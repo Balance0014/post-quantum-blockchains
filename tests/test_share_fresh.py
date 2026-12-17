@@ -9,6 +9,7 @@ the same facts at the day of the change carry it, 31 days later they do not, and
 Also: every kind of text has a hook, a line that says why or what it means, and a closing pull, in both languages.
 """
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -115,9 +116,29 @@ class Fresh(unittest.TestCase):
             p = say(lang, [{'t': 'home', 'maj': 1, 'n': 70, 'can': [], 'lt': lt}])[0]
             self.assertIn(day(lt['d'], lang), p)
             self.assertIn(lt[lang], p)
+            if 'The other' in p or '另外' in p:  # the numbers come first, the news after them: "the other 7" keeps what it refers to
+                self.assertGreater(p.index(lt[lang]), p.index('The other' if lang == 'en' else '另外'), p)
             self.assertIsNone(S.latest_of(self.views, '2027-03-01', lang), 'nothing is fresh three months later')
             q = say(lang, [{'t': 'home', 'maj': 1, 'n': 70, 'can': []}])[0]
             self.assertNotIn(day(lt['d'], lang), q)
+
+    def test_news_items_never_read_like_name_colon_sentence(self):
+        """The news page's hook is a whole sentence ("Holding GRAM? On 16 December, TON accepted ..."), never "Holding GRAM? TON: There is ..."."""
+        bad = []
+        for lang in ('en', 'zh'):
+            facts = []
+            for v in self.views:
+                c = S.post_of(v, lang, '2026-12-17')
+                to = min(v['stage'], 5)
+                facts.append({'t': 'news', 'k': 'stage', 'c': c, 'd': '2026-12-16', 'from': max(to - 1, 0), 'to': to, 'up': self.up})
+                facts.append({'t': 'news', 'k': 'event', 'c': c, 'd': '2026-12-16', 'type': 'code', 'tx': {'en': 'A short title.', 'zh': '一个短标题。'}, 'up': self.up})
+                facts.append({'t': 'news', 'k': 'event', 'c': c, 'd': '2026-12-16', 'type': 'code', 'up': self.up})
+            for f, p in zip(facts, say(lang, facts)):
+                first = p.split('\n')[0]
+                head = first.split('? ', 1)[-1] if lang == 'en' else first.split('：', 1)[-1]
+                if re.match(r'^[^,.:：]{1,40}[:：] ', head) and not head.startswith(('On ', '最新')) and f['c'].get('n') and head.startswith(f['c']['n']):
+                    bad.append(first)
+        self.assertEqual(bad, [])
 
     def test_every_kind_of_text_has_a_hook_a_meaning_and_a_pull_in_both_languages(self):
         by = self.by

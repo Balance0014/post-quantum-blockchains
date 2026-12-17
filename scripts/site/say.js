@@ -406,22 +406,25 @@ const PQSay = (() => {
   /* a news item: what just happened, whom it touches, whether they have to do something */
   withPl("news", (f, o) => {
     const c = f.c, n = nm(c), d = date(f.d), T = tick(c), who = (cn, en) => z(`手里有 ${T || n} 的注意：${cn}`, `Holding ${T || n}? ${en}`);
+    /* where the chain stands, as a whole sentence that names it (never "Name: sentence") */
+    const at = (st) => [z(`${n} 还没有公开的抗量子计划。`, `${n} has no public plan to become quantum-resistant.`), z(`${n} 的抗量子升级还在研究，方案没定。`, `${n}'s quantum upgrade is still research. No plan is agreed yet.`), z(`${n} 有抗量子升级提案了，但你现在还用不上。`, `${n} has a quantum upgrade proposal, but nothing you can use yet.`),
+      z(`${n} 的抗量子签名已经在测试网上跑，真币还用不上。`, `Quantum-resistant signatures are running on ${n}'s test network, but not yet for real coins.`), z(`${n} 的抗量子签名已经能用了。`, `${n}'s quantum-resistant signatures are usable.`)][Math.min(st, 4)];
     if (f.k === "stage" && f.to >= 4) { const p = chainPl(c, f.up); return { h: who(`${n} 的抗量子签名${d}能用了。`, `${n}'s quantum-resistant signatures became usable on ${d}.`), m: c.v ? [c.v] : [z("你的币不会自动升级，要自己动手。", "Your coins don't switch over by themselves.")], e: z("看看你要做什么。", "See what you need to do.") }; }
     if (f.k === "stage") { /* our own stage change is not news by itself: say where the chain stands, led by what happened if the data has a plain sentence for it */
       const st = [z("目前还没有公开计划。", "There is still no public plan."), z("团队开始研究了，方案没定。", "Its developers are studying it; nothing is agreed."), z("已经有升级提案，你现在还用不上。", "There is an upgrade proposal, but nothing you can use yet."), z("已经在测试网上跑，真币还用不上。", "It runs on a test network, but not yet for real coins.")][f.to], fr = freshOf(c.nw);
-      return { h: fr ? who(fr, fr) : who(`${n}：${st}`, `${n}: ${st}`), m: [fr ? st : "", c.v].filter(Boolean), e: z("看看它还差哪几步。", "See what it still has to do.") };
+      return { h: fr ? who(fr, fr) : who(at(f.to), at(f.to)), m: [fr ? st : "", c.v].filter(Boolean), e: z("看看它还差哪几步。", "See what it still has to do.") };
     }
     /* any other event: its own plain sentence (the data's `news`) when the chain's newest news is this event, else where the chain stands */
     /* the event's own sourced title, when it is short enough to read at a glance, is the plain sentence where the data has no `news` for it */
     const tx0 = f.tx && f.tx[isZh() ? "zh" : "en"], tx = tx0 && sents(tx0)[0], own = tx && tx.length <= (isZh() ? 75 : 150) ? z(`${d}，${n}：${tx.replace(/[。.]$/, "")}。`, `On ${d}, ${n}: ${tx.replace(/[。.]$/, "")}.`) : "";
     const low = c.s < 4, fr = c.nw && c.nw.d === f.d ? freshOf(c.nw) : own, stl = [z("目前还没有公开计划。", "There is still no public plan."), z("团队开始研究了，方案没定。", "Its developers are studying it; nothing is agreed."), z("已经有升级提案，你现在还用不上。", "There is an upgrade proposal, but nothing you can use yet."), z("已经在测试网上跑，真币还用不上。", "It runs on a test network, but not yet for real coins."), z("它的抗量子签名已经能用了。", "Its quantum-resistant signatures are usable.")][Math.min(c.s, 4)];
-    return { h: fr ? who(fr, fr) : who(`${d}，${n}：${stl}`, `On ${d}, ${n}: ${stl}`), m: [fr ? stl : "", c.v].filter(Boolean), e: z("看看说了什么、出处在哪。", "See what it says and where it comes from.") };
+    return { h: fr ? who(fr, fr) : who(`${at(c.s)}（${d}有更新）`, `${at(c.s)} Update dated ${d}.`), m: [fr ? stl : "", c.v].filter(Boolean), e: z("看看说了什么、出处在哪。", "See what it says and where it comes from.") };
   });
   /* every other page type: the first sentence of its conclusion is the hook, the rest is the value, and the end says what the link shows */
   const ENDS = {
     view: ["你的币在这张名单里吗？看看是哪几条。", "Is your coin on this list? See which ones."], views: ["你的币在哪一组？找找看。", "Which group is your coin in? Find it."],
     list: ["你的币在这张名单里吗？看看是哪几条。", "Is your coin on this list? See which ones."], group: ["你的币在这一组吗？看看是哪几条。", "Is your coin in this group? See which ones."],
-    des: ["哪些方案走得最远？看看各自走到哪一步。", "Which designs got furthest? See how far each one got."], ms: ["谁最早、谁最晚？看看时间线。", "Who got there first, and who is last? See the timeline."],
+    des: ["哪些方案走得最远？看看各自走到哪一步。", "Which designs got furthest? See how far each one got."], ms: ["谁最早、谁最新？看看时间线。", "Who got there first, and who is newest? See the timeline."],
     ch: ["是哪几条、各做了什么？看看名单。", "Which chains, and what did they do? See the list."], iss: ["到底改了什么？看每一条改动和出处。", "What exactly changed? See each change and its source."],
     dzs: ["是谁设计的？看看每个人和他们的方案。", "Who designed them? See each person and their schemes."], x: ["你的币的团队说过什么？看看他们的原话。", "What has your coin's team said? See their own posts."],
     questions: ["你也有这个疑问吗？先看第一个问题。", "Got the same question? Start with the first."], "edge-cases": ["换成你，会怎么判？看看这些案例。", "How would you call these? See the cases."],
@@ -429,7 +432,7 @@ const PQSay = (() => {
     about: ["谁在做、守什么规矩？往下看。", "Who runs this, and by what rules? Read on."], disclaimer: ["这些结论能说明什么、不能说明什么？看看说明。", "What do these results mean, and what don't they? See the limits."],
     data: ["想要原始数据？看看表格和下载。", "Want the raw numbers? See the tables and downloads."], verify: ["这张图是真的吗？输入图上的编号核对。", "Is this image real? Enter its ID to check."],
     archive: ["之后数据变了什么？看看和现在的差别。", "What has changed since? See how it differs from today's data."], make: ["想要一张你的币的图？选一条链，做一张。", "Want an image of your own coin? Pick a chain and make one."],
-    fix: ["发现错了？带上出处告诉我们。", "Spotted a mistake? Send us the source."], expo: ["你的在不在里面？看看哪些地址已经公开。", "Are yours among them? See which addresses are exposed."], eco: ["你的链在图里哪个位置？看看整张图。", "Where does your chain sit on the map? See the whole picture."], attc: ["每个高峰背后是什么？看看发生了什么。", "What was behind each peak? See what happened."],
+    fix: ["在这里提交就行。", "Found one? Send it here."], expo: ["你的在不在里面？看看哪些地址已经公开。", "Are yours among them? See which addresses are exposed."], eco: ["你的链在图里哪个位置？看看整张图。", "Where does your chain sit on the map? See the whole picture."], attc: ["每个高峰背后是什么？看看发生了什么。", "What was behind each peak? See what happened."],
   };
   const endOf = (k) => z(ENDS[k][0], ENDS[k][1]);
   for (const k of Object.keys(ENDS)) if (PAGE[k]) withPl(k, (f, o) => { const ts = sents(o.t); return { h: ts[0] || o.t, m: ts.slice(1), e: endOf(k) }; });
@@ -467,7 +470,7 @@ const PQSay = (() => {
       const make = (m, e, h = o.pl.h) => `${h}\n\n${m.length ? m.join(isZh() ? "" : " ") + "\n\n" : ""}${e}\n👉`;
       /* what the reader needs comes first: meaning, then number or action, then the news. The news goes in as line 2 where it fits, else it
          becomes the hook; where neither fits, it is dropped and the value lines shrink before the hook or the closing line do */
-      const tries = []; if (o.pl.n) { tries.push([[o.pl.n, ...o.pl.m], o.pl.h]); if (o.pl.hn) for (let k = o.pl.m.length; k >= 1; k--) tries.push([o.pl.m.slice(0, k), o.pl.hn]); }
+      const tries = []; if (o.pl.n) { tries.push([o.pl.na ? [...o.pl.m, o.pl.n] : [o.pl.n, ...o.pl.m], o.pl.h]); if (o.pl.hn) for (let k = o.pl.m.length; k >= 1; k--) tries.push([o.pl.m.slice(0, k), o.pl.hn]); }
       for (let k = o.pl.m.length; k >= 0; k--) tries.push([o.pl.m.slice(0, k), o.pl.h]);
       for (const [m, h] of tries) { const t = make(m, o.pl.e, h); if (fits(t)) return t; }
       return make([], o.pl.e);
@@ -489,6 +492,6 @@ const PQSay = (() => {
   }
   /* the words on the picture follow the same rule as the post: a state is "now", not "today" */
   const nowAll = (v) => (typeof v === "string" ? now(v) : Array.isArray(v) ? v.map(nowAll) : v);
-  const of = (f) => { const o = PAGE[f.t](f); const fr = f.lt && o.pl ? freshOf(f.lt) : ""; if (fr) o.pl = { ...o.pl, n: fr }; return { ...o, h: nowAll(o.h), sub: nowAll(o.sub), post: post(o) }; };
+  const of = (f) => { const o = PAGE[f.t](f); const fr = f.lt && o.pl ? freshOf(f.lt) : ""; if (fr) o.pl = { ...o.pl, n: fr, na: 1 }; /* a list's numbers come first and the news after them: "the other 7" keeps what it refers to */ return { ...o, h: nowAll(o.h), sub: nowAll(o.sub), post: post(o) }; };
   return { of, desFacts, ECO_KEYS, dzTop, faults, onSteps, chart: (id, o) => { const c = CHART[id](o), ts = sents(c.t); return post({ ...c, pl: { h: ts[0] || c.t, m: [...ts.slice(1), ...(CHART_MID[id] ? CHART_MID[id](o) : [])], e: z(CHART_END[id][0], CHART_END[id][1]) } }); }, post, xlen, X_MAX, X_LINK, JARGON, STEPS, plain, viewOf, can, half };
 })();
