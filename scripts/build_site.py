@@ -2732,7 +2732,7 @@ def main():
         attc = {'weeks': [r[:7] for r in att['weeks'] if r[5]] + [r[:7] for r in att['weeks'][-1:] if not r[5]],
                 'months': [r[:7] for r in att['months'] if r[5]] + [r[:7] for r in att['months'][-1:] if not r[5]],
                 'end': att['last7']['to']} if att else None
-        pages.append((lang, 'make/', dict(common, page='make', chains=list(cv.values()), flash=flash, gov=gov, **({'attc': attc} if attc else {})), '', '', None))
+        pages.append((lang, 'make/', dict(common, page='make', chains=list(cv.values()), watch=[{k: h[k] for k in WATCH_KEYS if k in h} for h in (home_view(v, lang) for v in watch)], flash=flash, gov=gov, **({'attc': attc} if attc else {})), '', '', None))
         # /compare/ lists the largest chains with a link to each pair among them (the pairs that are indexed, COMPARE_INDEXED)
         cmp_ids = [v['id'] for v in S.top20(views)][:COMPARE_INDEXED]
         pages.append((lang, 'compare/', dict(common, page='compare', chains=list(cv.values()), cmp_ids=cmp_ids), '', '', None))

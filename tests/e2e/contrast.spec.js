@@ -5,7 +5,8 @@
 const { test, expect } = require('./helpers');
 
 const PAGES = ['', 'attention/', 'milestones/', 'changes/', 'x/', 'compare/bitcoin-vs-ethereum/', 'make/', 'method/', 'designers/', 'view/',
-  'chains/litecoin/', 'chains/solana/', 'chains/bitcoin/', 'chains/zcash/', 'chains/starknet/', 'chains/mochimo/', '404.html'];
+  'chains/litecoin/', 'chains/solana/', 'chains/bitcoin/', 'chains/zcash/', 'chains/starknet/', 'chains/mochimo/', '404.html',
+  'listing/', 'chains/zetaphy/' /* 0.7.17: the listing bar: the rules page, and a chain under watch (there is no removed project yet, so no removed page) */];
 
 const AUDIT = () => {
   const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
@@ -58,6 +59,23 @@ test.describe('Contrast: every text, both themes', () => {
         if (Object.keys(r).length) bad[p || 'home'] = r;
       }
       expect(bad, `texts under the contrast line in the ${theme} theme`).toEqual({});
+    });
+    // 0.7.17: the home page with the watchlist opened to every row
+    test(`${theme}: the home page with the watchlist expanded reaches 4.5:1 (3:1 large)`, async ({ page, u }) => {
+      await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
+      await page.goto(u(''));
+      await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
+      const box = page.locator('#watchlist');
+      await box.scrollIntoViewIfNeeded();
+      await box.locator('[data-fold]').click();
+      await expect(box.locator('.watch-i:not([hidden])').first()).toBeVisible();
+      expect(await box.locator('.watch-i[hidden]').count(), 'every row shown').toBe(0);
+      await page.waitForTimeout(400);
+      // the theme really is the one asked for: the page colour is light in light, dark in dark
+      const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor.match(/\d+/g).slice(0, 3).map(Number));
+      const lum = (bg[0] + bg[1] + bg[2]) / 3;
+      expect(theme === 'light' ? lum > 200 : lum < 80, `the ${theme} theme is on (background ${bg})`).toBe(true);
+      expect(await page.evaluate(AUDIT), `texts under the contrast line in the ${theme} theme`).toEqual({});
     });
   }
 });

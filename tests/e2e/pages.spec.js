@@ -923,13 +923,14 @@ test.describe('Warning labels', () => {
       expect(text.match(TEXT), 'warning wording in an overview place').toBeNull();
     });
   }
-  test('The table filter and the chain page still carry the warning (Raqcoin), in one small line naming the parameter set and no amber bar', async ({ page, u }) => {
+  test('The chain page still carries the warning (Raqcoin, under watch since the listing bar), in one small line naming the parameter set and no amber bar', async ({ page, u }) => {
+    // Raqcoin is the one chain with this label and it is on the watchlist, so it is never a table row: its own page carries the label
     await page.goto(u('chains/raqcoin/'));
     await expect(page.locator('.answer .risk')).toHaveCount(0);
     await expect(page.locator('.answer .facts-note')).toHaveText(/Rainbow[(（]16,32,32,32[)）].*267,120/);
+    await expect(page.locator('#watch-note')).toBeVisible();
     await page.goto(u('#chains?view=broken'));
-    await expect(page.locator('#tbody tr.row')).toHaveCount(1);
-    await expect(page.locator('#tbody tr.row')).toContainText('Raqcoin');
+    await expect(page.locator('#tbody tr.row')).toHaveCount(0);
   });
   test('The table rows carry no warning, audit or recoverability label', async ({ page, u }) => {
     await page.goto(u('#chains'));

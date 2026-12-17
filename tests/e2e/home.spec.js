@@ -1272,7 +1272,7 @@ test('Phone layout (§5.7): compare with nothing picked, a chain page\'s info li
 // other language, and the page shows the same choices there. Both directions (each project starts in its own language)
 const KEEP = [
   { p: 'compare/?c=bitcoin,qrl', shown: (page) => expect(page.locator('.cmp-on .chip-x')).toHaveCount(2) },
-  { p: 'make/?k=chain&c=raqcoin', shown: async (page) => expect(new URL(page.url()).searchParams.get('c')).toBe('raqcoin') },
+  { p: 'make/?k=chain&c=qrl', shown: async (page) => expect(new URL(page.url()).searchParams.get('c')).toBe('qrl') },
   { p: 'designers/?q=ding', shown: async (page) => { await expect(page.locator('#dzq-i')).toHaveValue('ding'); await expect(page.locator('#dz-res')).not.toBeEmpty(); } },
   { p: 'fix/?c=raqcoin', shown: async (page) => expect(new URL(page.url()).searchParams.get('c')).toBe('raqcoin') },
   { p: 'x/#x?t=release', shown: (page) => expect(page.locator('[data-xt="release"][aria-pressed="true"]').first()).toBeAttached() },

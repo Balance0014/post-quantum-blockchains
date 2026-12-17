@@ -51,6 +51,64 @@ test.describe('watchlist', () => {
     await expect(page.locator('body')).toContainText(lang === 'zh' ? '观察中' : 'Under watch');
   });
 
+  test('watchlist rows: logo, name and what is missing only (no badge, no date column)', async ({ page, u, lang }) => {
+    await page.goto(u(''));
+    const row = page.locator('#watchlist .watch-i').first();
+    await expect(row.locator('th a img, th a svg, th a .ci, th a [class*=ic]').first()).toBeAttached();
+    await expect(row.locator('.wtag')).toHaveCount(0);
+    await expect(row.locator('td')).toHaveCount(1);
+    expect(await row.innerText()).not.toMatch(/2026-12-17|Since|起/);
+    expect((await row.locator('td').innerText()).length).toBeLessThan(120);
+    // the rule: one short line on a desktop wide enough, no stacked cards
+    if ((page.viewportSize() || {}).width >= 1000) expect((await row.boundingBox()).height).toBeLessThan(80);
+  });
+
+  test('chain page of a watch project: the facts card opens with its first row, no empty strip or divider', async ({ page, u }) => {
+    await page.goto(u('chains/zetaphy/'));
+    const first = page.locator('#watch-note tr').first();
+    await expect(first.locator('th')).toContainText(/Status|状态/);
+    const b = await first.locator('th').evaluate((e) => { const c = getComputedStyle(e); return [c.borderTopWidth, c.paddingTop]; });
+    expect(b[0]).toBe('0px');
+    expect(b[1]).toBe('0px');
+    await expect(page.locator('h1 .wtag')).toBeVisible();
+  });
+
+  test('rules page: the five conditions are one numbered list, no bullet on top of the number', async ({ page, u }) => {
+    await page.goto(u('listing/'));
+    const ol = page.locator('.prose ol.ol-n').first();
+    await expect(ol.locator('li')).toHaveCount(5);
+    expect(await ol.evaluate((e) => getComputedStyle(e.querySelector('li')).listStyleType)).toBe('decimal');
+    expect(await ol.innerText()).not.toMatch(/^\s*\d+[.、]/m);
+    // no list on the page keeps a typed number in front of its text
+    for (const t of await page.locator('.prose li').allInnerTexts()) expect(t).not.toMatch(/^\d+\.\s/);
+  });
+
+  test('table filter: a name only a watch project has says so and links to it', async ({ page, u, lang }) => {
+    await page.goto(u('') + '#chains');
+    await page.locator('#q').fill('zetaphy');
+    const empty = page.locator('#tbody .empty');
+    await expect(empty).toBeVisible();
+    await expect(empty).toContainText(lang === 'zh' ? '观察名单' : 'Under watch');
+    await expect(empty.locator('a[href*="chains/zetaphy/"]')).toHaveCount(1);
+    await expect(empty).not.toContainText(/No chains match|没有符合/);
+  });
+
+  test('check a coin: a watch project opens its own page with the badge', async ({ page, u }) => {
+    await page.goto(u(''));
+    await page.locator('#check-q').fill('zetaphy');
+    await page.locator('#check-q').press('Enter');
+    await expect(page).toHaveURL(/chains\/zetaphy\/$/);
+    await expect(page.locator('h1 .wtag')).toBeVisible();
+  });
+
+  test('an old make address for a watch chain says it is under watch and links to the page', async ({ page, u }) => {
+    await page.goto(u('make/?k=chain&c=zetaphy'));
+    const note = page.locator('.mk-watch');
+    await expect(note).toBeVisible();
+    await expect(note.locator('.wtag')).toBeVisible();
+    await expect(note.locator('a[href*="chains/zetaphy/"]')).toHaveCount(1);
+  });
+
   test('rules page: the five points, the steps, where each result shows up', async ({ page, u, lang }) => {
     await page.goto(u('listing/'));
     const main = page.locator('main, #app').first();
