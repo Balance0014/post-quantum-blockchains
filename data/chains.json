@@ -9669,49 +9669,50 @@
    "layer": "L1",
    "coingecko_id": "the-open-network",
    "mcap_rank": 38,
-   "stage": 1,
-   "stage_label": "Research",
+   "stage": 2,
+   "stage_label": "Proposal",
    "algo": {
-    "en": "Not yet published",
-    "zh": "尚未公布"
+    "en": "ML-DSA-44, SLH-DSA-SHA2-192s (backup key hashes only, TEP-911 draft; not used to sign transfers)",
+    "zh": "ML-DSA-44、SLH-DSA-SHA2-192s（只登记备用密钥的哈希，TEP-911 草案；不用于转账签名）"
    },
    "algo_chips": [
-    "none"
+    "fips204",
+    "fips205"
    ],
    "consensus": {
     "en": "Proof of Stake (PoS) · Catchain 2.0",
     "zh": "权益证明（PoS）· Catchain 2.0"
    },
    "holder_can_use_today": {
-    "en": "TON wallets still check Ed25519 signatures; the post-quantum keys in the announcement are a plan, with details to be published.",
-    "zh": "TON 钱包仍校验 Ed25519 签名；公告中的抗量子密钥只是计划，细节待公布。"
+    "en": "Not for spending: TON still checks Ed25519 signatures. A wallet can record hashes of two post-quantum backup keys on chain (TEP-911, draft), which does not change what can move the coins.",
+    "zh": "花钱还用不上：TON 仍校验 Ed25519 签名。钱包可以把两把抗量子备用密钥的哈希记到链上（TEP-911，草案），但这不改变谁能动用这些币。"
    },
    "note": {
-    "en": "The \"two weeks\" and the hard-fork plan are statements on the team's channel, and we show them without rating. The team's earlier post of 2026-12-03 only says it is evaluating algorithms.",
-    "zh": "「两周」和硬分叉方案都是团队频道上的说法，我们只展示、不评级。团队 2026-12-03 的更早一条帖子只说在评估算法。"
+    "en": "The hard-fork contingency plan of 2026-12-05 is a statement on the team's channel, and we show it without rating. TEP-911 leaves recovery to a future protocol.",
+    "zh": "2026-12-05 的备用硬分叉方案是团队频道上的说法，我们只展示、不评级。TEP-911 把恢复资金留给将来的协议。"
    },
    "four": {
     "today": {
-     "en": "TON wallets still check Ed25519 signatures; the post-quantum keys in the announcement are a plan, with details to be published.",
-     "zh": "TON 钱包仍校验 Ed25519 签名；公告中的抗量子密钥只是计划，细节待公布。"
+     "en": "Not for spending: TON still checks Ed25519 signatures. A wallet can record hashes of two post-quantum backup keys on chain (TEP-911, draft), which does not change what can move the coins.",
+     "zh": "花钱还用不上：TON 仍校验 Ed25519 签名。钱包可以把两把抗量子备用密钥的哈希记到链上（TEP-911，草案），但这不改变谁能动用这些币。"
     },
     "can": {
-     "en": "Nothing post-quantum at the protocol level.",
-     "zh": "目前协议层面没有可用的办法。"
+     "en": "In a wallet that supports TEP-911, record the backup key hashes. The TON Core channel names Gram Wallet and My Wallet.",
+     "zh": "在支持 TEP-911 的钱包里登记备用密钥的哈希。TON Core 频道点名的有 Gram Wallet 和 My Wallet。"
     },
     "next": {
-     "en": "A published specification or TEP for post-quantum keys would mean stage 2.",
-     "zh": "公布抗量子密钥的规范或 TEP，即到阶段 2。"
+     "en": "Transfers authorized by a post-quantum signature on the public testnet would mean stage 3.",
+     "zh": "公开测试网上能用抗量子签名授权转账，即到阶段 3。"
     }
    },
    "stage_basis": {
-    "en": "The TON Core development team's channel said on 2026-12-05 that popular wallets will allow post-quantum keys within two weeks, with a contingency hard-fork plan; details are not yet published.",
-    "zh": "TON Core 开发团队的频道于 2026-12-05 称，常用钱包将在两周内支持抗量子密钥，并有备用的硬分叉方案；细节尚未公布。"
+    "en": "TEP-911, merged as a draft, lets wallets record hashes of post-quantum backup keys on chain. It defines no recovery protocol; transfers still use Ed25519.",
+    "zh": "TEP-911 已作为草案合并：钱包可把抗量子备用密钥的哈希记到链上；它没有定义恢复协议，转账仍用 Ed25519。"
    },
    "latest_step": {
-    "date": "2026-12-05",
-    "text": "The TON Core development team said on its Telegram channel that popular wallets will allow post-quantum keys within two weeks, and that algorithm details and message formats will be published soon.",
-    "zh": "TON Core 开发团队在其频道称，常用钱包将在两周内支持抗量子密钥，算法细节和消息格式将很快公布。"
+    "date": "2026-12-16",
+    "text": "TEP-911, post-quantum backup commitments for TON wallets, was merged as a draft.",
+    "zh": "TEP-911 作为草案合并：TON 钱包可登记抗量子备用密钥。"
    },
    "milestones": [
     {
@@ -9727,6 +9728,23 @@
      "source_url": "https://t.me/toncore/139",
      "verified": true,
      "progress": false
+    },
+    {
+     "date": "2026-12-16",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "TEP-911 \"Post-Quantum Backup Commitments for TON Wallets\" merged: a wallet derives ML-DSA-44 and SLH-DSA-SHA2-192s backup keys from its recovery phrase and records their hashes on chain.",
+     "zh": "TEP-911 合并：钱包从助记词派生 ML-DSA-44 和 SLH-DSA-SHA2-192s 备用密钥，把哈希记到链上。",
+     "status": {
+      "en": "Draft; merged by pull request #622",
+      "zh": "草案；通过 PR #622 合并"
+     },
+     "source_url": "https://github.com/ton-blockchain/TEPs/blob/eddaec002e466f108682b075507a0cd039d1c79f/text/0911-post-quantum-backup-commitments.md",
+     "extra_sources": [
+      "https://github.com/ton-blockchain/TEPs/pull/622",
+      "https://t.me/toncore/141"
+     ],
+     "verified": true
     }
    ],
    "unverified": [],
@@ -9736,14 +9754,17 @@
     "ton-blockchain/docs (docs.ton.org source, 542 text files) grepped for the same terms — none (only a spell-check ban list)",
     "Web search for TON Core / TON Foundation post-quantum statements — none found",
     "Ticker: CoinGecko API returns name 'Gram (prev. Toncoin)', symbol 'gram'",
-    "2026-12-16: t.me/toncore posts 138 (2026-12-03, 'currently evaluating existing post-quantum algorithms', not a roadmap) and 139 (2026-12-05, the plan) read"
+    "2026-12-16: t.me/toncore posts 138 (2026-12-03, 'currently evaluating existing post-quantum algorithms', not a roadmap) and 139 (2026-12-05, the plan) read",
+    "2026-12-17: TEP-911 read at eddaec0 and t.me/toncore post 141 (2026-12-16) read"
    ],
    "sources": [
     "https://github.com/ton-blockchain/TEPs",
     "https://github.com/ton-blockchain/ton/blob/60d118a7891f0e730b480527eefb91f146a2e0c4/crypto/vm/tonops.cpp",
     "https://github.com/ton-blockchain/docs",
     "https://github.com/ton-blockchain/ton/releases/tag/v2026.11",
-    "https://t.me/toncore/139"
+    "https://t.me/toncore/139",
+    "https://github.com/ton-blockchain/TEPs/blob/eddaec002e466f108682b075507a0cd039d1c79f/text/0911-post-quantum-backup-commitments.md",
+    "https://t.me/toncore/141"
    ],
    "network": {
     "probe": {
@@ -9771,7 +9792,7 @@
      "ton-blockchain/TEPs"
     ]
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-17",
    "checks": [
     {
      "date": "2026-11-27",
@@ -9824,8 +9845,41 @@
       "zh": "未找到 TEP"
      },
      "source_url": "https://github.com/ton-blockchain/TEPs"
+    },
+    {
+     "date": "2026-12-17",
+     "type": "code",
+     "grade": "primary",
+     "name": "ton-blockchain/ton at 9914358, crypto/vm/tonops.cpp: signature opcodes are Ed25519, secp256k1, P-256 and BLS; none is post-quantum",
+     "zh": "ton-blockchain/ton 提交 9914358 的 crypto/vm/tonops.cpp：签名操作码只有 Ed25519、secp256k1、P-256 和 BLS，没有抗量子的",
+     "status": {
+      "en": "No post-quantum signature check in the node code",
+      "zh": "节点代码里没有抗量子验签"
+     },
+     "source_url": "https://github.com/ton-blockchain/ton/blob/99143587e6babb2e577eadea0fc741cb1b413fab/crypto/vm/tonops.cpp",
+     "nothing_found": true
     }
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://github.com/ton-blockchain/TEPs/blob/eddaec002e466f108682b075507a0cd039d1c79f/text/0911-post-quantum-backup-commitments.md",
+    "label": {
+     "en": "TEP-911 text",
+     "zh": "TEP-911 正文"
+    },
+    "supports": "TEP-911 header: \"status: Draft\", \"type: Core\"; the summary says it does not define a recovery protocol."
+   },
+   "migration": {
+    "value": "unknown",
+    "en": "No way to move funds to post-quantum keys is defined yet; TEP-911 says a future recovery protocol could use the recorded hashes.",
+    "zh": "还没有把资金转到抗量子密钥的办法；TEP-911 称将来的恢复协议可以使用已登记的哈希。",
+    "source_url": "https://github.com/ton-blockchain/TEPs/blob/eddaec002e466f108682b075507a0cd039d1c79f/text/0911-post-quantum-backup-commitments.md",
+    "grade": "primary",
+    "date": "2026-12-16",
+    "source_label": {
+     "en": "GitHub · ton-blockchain/TEPs · TEP-911",
+     "zh": "GitHub · ton-blockchain/TEPs · TEP-911"
+    }
+   }
   },
   {
    "id": "sui",

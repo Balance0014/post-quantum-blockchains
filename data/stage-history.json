@@ -328,6 +328,14 @@
     "en": "Raised from 0 to 1: the TON Core development team announced a post-quantum plan on its own channel on 2026-12-05. No specification, TEP or release yet.",
     "zh": "由 0 升为 1：TON Core 开发团队于 2026-12-05 在自己的频道公布抗量子计划。目前还没有规范、TEP 或版本。",
     "source_url": "https://t.me/toncore/139"
+   },
+   {
+    "date": "2026-12-17",
+    "from": 1,
+    "to": 2,
+    "en": "Raised from 1 to 2: TEP-911, post-quantum backup commitments for TON wallets, was merged into the proposal repository as a draft on 2026-12-16. Transfers are still signed with Ed25519.",
+    "zh": "由 1 升为 2：TEP-911（TON 钱包的抗量子备用密钥登记）2026-12-16 作为草案并入提案库。转账仍用 Ed25519 签名。",
+    "source_url": "https://github.com/ton-blockchain/TEPs/blob/eddaec002e466f108682b075507a0cd039d1c79f/text/0911-post-quantum-backup-commitments.md"
    }
   ],
   "kaia": [
