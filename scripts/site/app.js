@@ -4442,7 +4442,7 @@ function renderAttention() {
   VSTEP.bind("log", "false", (v) => { st.log = v === "true"; draw(); });
   const wkb = document.getElementById("att-wiki"); if (wkb) wikiTip(wkb);
   if (width() !== 720) { draw(); if (wkb) wkb.querySelector("svg").outerHTML /* html-ok: the chart is an svg, which zhKeep leaves alone */ = wikiChart(380); } /* phones get a narrower drawing, so its text stays readable */
-  document.querySelectorAll("[data-att-dl]").forEach((b) => b.addEventListener("click", () => attSave(b.dataset.attDl, cur.rs, st.log, cur.g, cur.g === "w" && win[1] === END)));
+  document.querySelectorAll("[data-att-dl]").forEach((b) => b.addEventListener("click", () => attSave(b.dataset.attDl, cur.rs, st.log, cur.g, cur.g === "w" && win[1] === END, b)));
 }
 /* 0.7.13: the chart as a share image. What the image draws is what the visitor has selected: the range (2 years, 5 years, since the
    first year of data) and the interval (week or month), the complete weeks or months only. The facts (say.js "attc") say the
@@ -4475,13 +4475,17 @@ const attLink = (range, win) => { const q = range === "1y" ? [] : range ? [`rang
 const attShareOpts = (o) => { const done = o.rs.filter((r) => r[5]), last = o.rs[o.rs.length - 1], run = last && !last[5] ? last : null, f = attFactsOf(done, run, o.range || "win", o.g, o.win);
   return { id: "att", date: D.asof, url: attLink(o.range, o.win), say: PQSay.of(f).post, job: { kind: "attention", size: "og", path: "attention/", f }, make: `k=attention&r=${o.range || "2y"}&i=${o.g === "m" ? "m" : "w"}`, fn: `post-quantum-attention-${o.range || "window"}-${o.g}${lang === "zh" ? "-zh" : ""}`, ms: "attention" }; };
 /* a saved chart: the colors resolved (a file has no page styles), a background, and a bottom line with source and date */
-function attSave(kind, rows, log, gran = "w", l7 = false) {
+function attSave(kind, rows, log, gran = "w", l7 = false, from = null) {
   const cs = getComputedStyle(document.documentElement), res = (s) => s.replace(/var\((--[a-z0-9-]+)\)/g, (_, v) => (cs.getPropertyValue(v).trim() || "#888").replace(/"/g, "'"));
   const foot = `<text x="48" y="318" style="font:500 11px sans-serif;fill:${cs.getPropertyValue("--ink-3").trim()}">${esc(L("at_save_foot")(fmtDate(D.att.end)))}</text>`;
   const s = res(attChart(rows, D.att.episodes.filter((e) => e.events.length).map((e, k) => ({ ...e, n: k + 1 })), log, 720, gran, l7)).replace(/viewBox="0 0 720 300"/, 'viewBox="0 0 720 330" width="1440" height="660" xmlns="http://www.w3.org/2000/svg"')
     .replace(/(<svg[^>]*>)/, `$1<rect width="720" height="330" fill="${cs.getPropertyValue("--surface").trim()}"/>`).replace(/<\/svg>$/, `${foot}</svg>`).replace(/<a [^>]*>|<\/a>/g, "");
   const name = `quantum-attention-${gran === "m" ? "monthly-" : gran === "d" ? "daily-" : ""}${D.att.end}${lang === "zh" ? "-zh" : ""}`;
-  const save = (blob, ext) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${name}.${ext}`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); };
+  /* an app's own browser (X, Telegram, WeChat, Instagram) cannot download: the picture is shown under the buttons, with the line to press and hold it (as on /make/) */
+  const hold = (blob) => { if (!inApp() || !from) return; let f = document.getElementById("att-hold");
+    if (!f) { f = document.createElement("figure"); f.className = "mk-hold"; f.id = "att-hold"; setHTML(f, `<img alt="${esc(L("mk_hold_alt"))}"><figcaption role="status">${esc(L("mk_hold"))}</figcaption>`); (from.closest(".fig-f") || from).insertAdjacentElement("afterend", f); }
+    const im = f.querySelector("img"); if (im.src) URL.revokeObjectURL(im.src); im.src = URL.createObjectURL(blob); f.hidden = false; im.scrollIntoView({ block: "nearest" }); };
+  const save = (blob, ext) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${name}.${ext}`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); hold(blob); };
   const blob = new Blob([s], { type: "image/svg+xml" });
   if (kind === "svg") return save(blob, "svg");
   const img = new Image(); img.onload = () => { const c = document.createElement("canvas"); c.width = 1440; c.height = 660; c.getContext("2d").drawImage(img, 0, 0, 1440, 660); c.toBlob((b) => save(b, "png"), "image/png"); };
@@ -4715,8 +4719,8 @@ function renderOfficial() {
   const tm = termer();
   /* 1. the one-line conclusion: NIST's 2030 and 2035 dates, quoted */
   const NI = TL.nist;
-  /* O4: the countdown to 2035, counted from the reader's own date (the page's data date before the script runs), in neutral ink */
-  const cdY = 2035 - (PRE ? +today.slice(0, 4) : new Date().getFullYear());
+  /* O4: the countdown to 2035, counted from today's UTC year like every other date on the site (the page's data date before the script runs), in neutral ink */
+  const cdY = 2035 - (PRE ? +today.slice(0, 4) : new Date().getUTCFullYear());
   const hero = `<section class="card of-hero" aria-labelledby="of-h1"><p class="of-big" id="of-hero" data-desc>${esc(L("of_hero"))}</p>${cdY > 0 ? ((p) => `<p class="of-cd">${esc(p[0])}<b class="mono">${cdY}</b>${esc(p[1])}</p>`)(L("of_cd")(cdY)) : ""}
     ${NI ? `<p class="of-src"><a href="${esc(NI.url)}" target="_blank" rel="noopener">${esc(L("of_hero_src")(fmtDate(NI.date)))} ↗</a></p>
     ${quoted(NI.quote)}` : ""}</section>`;
@@ -4979,6 +4983,12 @@ window.addEventListener("scroll", () => { if (!toTopRaf) toTopRaf = requestAnima
   if (scrollY < innerHeight) toTop.hidden = true; else if (!toTopPhone.matches) toTop.hidden = false; else if (up) toTop.hidden = false; else if (down) toTop.hidden = true;
   toTopY = scrollY; }); }, { passive: true });
 /* theme: follows the system until the reader picks one; the choice is remembered on this device */
+/* large text (a browser's minimum font size, or the root size raised): html.bt, so the wrapping rules for it apply then and never at normal size.
+   A 10 px probe is as tall as it is set when nothing enlarges it. */
+{ const pr = document.createElement("span"); pr.setAttribute("aria-hidden", "true"); pr.style.cssText = "position:absolute;visibility:hidden;pointer-events:none;font:10px/1 sans-serif;left:0;top:0";
+  pr.textContent = "x"; document.body.appendChild(pr);
+  const bt = () => document.documentElement.classList.toggle("bt", pr.getBoundingClientRect().height > 14 || parseFloat(getComputedStyle(document.documentElement).fontSize) >= 24);
+  bt(); addEventListener("resize", bt); }
 const themeBtn = document.getElementById("theme");
 const isDark = () => { const t = document.documentElement.getAttribute("data-theme"); return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
 /* the button names what it does: "Switch to light mode" while the dark theme is on, and the other way round */
@@ -5026,7 +5036,7 @@ function renderVerify() {
     <h1>${esc(L("vf_title"))}</h1><p class="lede" data-desc>${esc(L("vf_p"))}</p>
     <form class="vf-f" id="vf-f" novalidate><label for="vf-q">${esc(L("vf_label"))}</label><div class="vf-r"><input id="vf-q" class="mono" type="text" autocomplete="off" spellcheck="false" placeholder="v${esc(D.release.data_version)}-C03">
       <button class="btn primary" type="submit">${esc(L("vf_go"))}</button></div><p class="vf-m" id="vf-m" role="alert" hidden></p></form>
-    <h2>${esc(L("vf_list"))}</h2><ul>${[...D.archs.slice().reverse().reduce((g, x) => g.set(x.date, [...(g.get(x.date) || []), x]), new Map())].map(([d, xs]) => `<li>${esc(fmtDate(d))}${CO()}${xs.map((x) => `<a class="mono" href="${href(`v/${x.v}/`)}">v${esc(x.v)}</a>`).join(lang === "zh" ? "、<wbr>" : ", ")}</li>`).join("")}</ul>
+    <h2 id="vf-l">${esc(L("vf_list"))}</h2><nav class="vf-nav" aria-labelledby="vf-l"><ul>${[...D.archs.slice().reverse().reduce((g, x) => g.set(x.date, [...(g.get(x.date) || []), x]), new Map())].map(([d, xs]) => `<li>${esc(fmtDate(d))}${CO()}${xs.map((x) => `<a class="mono" href="${href(`v/${x.v}/`)}">v${esc(x.v)}</a>`).join(lang === "zh" ? "、<wbr>" : ", ")}</li>`).join("")}</ul></nav>
   </article></div>`);
   if (PRE) return;
   document.getElementById("vf-f").addEventListener("submit", (e) => {
@@ -5133,11 +5143,8 @@ const PLACE = (() => {
     const max = document.documentElement.scrollHeight - vh;
     /* mf: which folding blocks (the milestones charts, 12-09) are open, put back before the place so the heights match */
     const mf = Object.fromEntries([...document.querySelectorAll(".mf[id]")].map((e) => [e.id, e.classList.contains("open") ? 1 : 0]));
-    /* 0.7.6 (专页 12-10): the milestones page's other view states, "Show all" under the running-time chart and the months
-       chart's range, come back too */
-    const rb = document.getElementById("run-rows"), rg = document.querySelector('#app [data-rng][aria-pressed="true"]');
-    const vs = { run: rb ? (rb.classList.contains("all") ? 1 : 0) : undefined, rng: rg ? rg.dataset.rng : undefined };
-    return Object.assign({ y: Math.round(window.scrollY), f: max > 0 ? window.scrollY / max : 0, a, mf, vs }, P.extra());
+    /* "Show all" and the months range are not kept here: they are in the address (VSTEP), and a copy kept beside it pressed an old choice again on Back (12-17) */
+    return Object.assign({ y: Math.round(window.scrollY), f: max > 0 ? window.scrollY / max : 0, a, mf }, P.extra());
   };
   const save = (k, rec) => {
     const all = get(KEY) || {};
@@ -5168,10 +5175,6 @@ const PLACE = (() => {
       const el = document.getElementById(id), b = el && el.querySelector(".mf-b");
       if (el && el.classList.contains("mf")) { el.classList.toggle("open", !!open); if (b) b.setAttribute("aria-expanded", String(!!open)); }
     }
-    const vs = rec.vs || {}, rb = document.getElementById("run-rows"), rm = document.querySelector("#app [data-run]");
-    if (rb && rm && vs.run != null && rb.classList.contains("all") !== !!vs.run) rm.click();
-    const rg = vs.rng && [...document.querySelectorAll("#app [data-rng]")].find((b) => b.dataset.rng === vs.rng);
-    if (rg && rg.getAttribute("aria-pressed") !== "true") rg.click();
     const INPUT = ["wheel", "touchstart", "keydown", "pointerdown"];
     let done = false;
     const stop = () => { done = true; INPUT.forEach((k) => window.removeEventListener(k, stop, true)); };
@@ -5775,7 +5778,7 @@ function renderMake() {
    interest (Ctrl or Cmd pressed, the button hovered or touched) or when the dialog opens. Arrow keys, Enter and Esc; focus goes in,
    stays in and returns to where it was; the page behind is inert; a screen reader hears the number of results; Back closes it
    (OVL); a phone gets it as a sheet at the top of the screen with the keyboard up. It does not open over another dialog */
-const FD = { list: null, ask: null, pages: null, el: null, from: null, open: false, act: -1, rows: [], key: 0 };
+const FD = { list: null, ask: null, bad: 0, pages: null, el: null, from: null, open: false, act: -1, rows: [], key: 0 };
 const fdWords = { data: "api json csv download 下载 接口", make: "image share card picture png 图 分享 做图", fix: "report error correction mistake 报错 纠错", method: "stages methodology rules 方法 阶段", changes: "updates news latest 更新 动态", official: "nist government deadline 政府 期限 美国", designers: "dilithium falcon sphincs standard 设计者 签名", attention: "x posts twitter 关注度", milestones: "timeline mainnet 时间线 主网", compare: "versus vs 对比", about: "contact who 联系 关于", disclaimer: "advice legal 免责" };
 /* the pages: the menu's own, in its order, then the two tools; each is an object shaped like a chain, for PQSearch.find */
 function fdPages() {
@@ -5790,10 +5793,11 @@ function fdPages() {
 const fdIndexURL = () => { const s = document.querySelector('script[src*="assets/app.js"]'); return s ? s.src.replace("app.js", "find.json") : D.base + "assets/find.json"; };
 /* the chains: all of them already in the page, or the index file (once) */
 function fdChains() {
-  if (FD.list) return Promise.resolve(FD.list);
+  if (FD.list && !FD.bad) return Promise.resolve(FD.list);
   /* the chains in the page are the listed ones; a page that carries the watchlist too (with its stage and the watch mark) searches both */
   if ((D.chains || []).length >= D.chain_count && (D.chains[0] || {}).pinyin) return Promise.resolve((FD.list = D.chains.concat((D.watch || []).map((w) => ({ ...w, watch: true })))));
-  if (!FD.ask) FD.ask = fetch(fdIndexURL()).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((j) => { FD.list = j; return j; }).catch(() => { FD.ask = null; FD.list = []; return []; });
+  /* a failed ask (no connection) leaves an empty list so the box still answers with the pages, and is asked again the next time the box opens or draws (FD.bad), never kept for the life of the page */
+  if (!FD.ask) FD.ask = fetch(fdIndexURL()).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((j) => { FD.list = j; FD.bad = false; return j; }).catch(() => { FD.ask = null; FD.bad = Date.now(); FD.list = []; return []; });
   return FD.ask;
 }
 const fdHay = (c) => c.h != null ? c.h : hayText(c);
@@ -5812,6 +5816,7 @@ const fdRow = (i, c, nav) => nav ? `<li id="fd-o${i}" role="option" aria-selecte
 function fdDraw() {
   const ul = document.getElementById("fd-l"), inp = document.getElementById("fd-q"), st = document.getElementById("fd-s");
   if (!FD.list) { setHTML(ul, `<li class="cl-h" role="presentation">${esc(L("fd_wait"))}</li>`); FD.rows = []; return; }
+  if (FD.bad && Date.now() - FD.bad > 3000 && !FD.ask) fdChains().then(() => { if (FD.open && !FD.bad) fdDraw(); }); /* back online: the index is asked for again (not on every key) */
   const q = inp.value, r = fdFind(q), rows = [];
   let h = "";
   const head = (t) => `<li class="cl-h" role="presentation">${esc(t)}</li>`;

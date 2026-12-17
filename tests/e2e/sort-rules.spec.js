@@ -156,6 +156,32 @@ test.describe('List order: the rules', () => {
     expect(await page.locator('#tbody tr.grp').count()).toBeGreaterThan(0);
   });
 
+  // each sort the reader can pick puts the rows in its own direction, checked here on the main key of each (ties are the default order's job)
+  test('Each sort the reader picks runs the way its name says: stage, launch date, milestone date, name, both directions', async ({ page, u }) => {
+    const KEYS = ['stage_d', 'stage_a', 'since_d', 'since', 'prog', 'prog_a', 'name', 'name_d', 'n90'];
+    for (const k of KEYS) {
+      await page.goto(u('') + `#chains?sort=${k}`);
+      await page.reload();
+      await showAll(page);
+      const r = await page.evaluate((k) => {
+        const key = { stage_d: (c) => c.stage, stage_a: (c) => c.stage, since_d: (c) => c.since && c.since.date, since: (c) => c.since && c.since.date,
+          prog: (c) => c.prog.last && c.prog.last.date, prog_a: (c) => c.prog.last && c.prog.last.date, name: (c) => name(c), name_d: (c) => name(c), n90: (c) => c.prog.n90 }[k];
+        const dir = { stage_d: -1, since_d: -1, prog: -1, name_d: -1, n90: -1 }[k] || 1;
+        const vals = [...document.querySelectorAll('#tbody tr.row')].map((r) => ({ id: r.dataset.id, v: key(D.chains.find((c) => c.id === r.dataset.id)) }));
+        const bad = [], has = vals.filter((x) => x.v != null && x.v !== '');
+        vals.forEach((x, i) => { if ((x.v == null || x.v === '') && i < has.length) bad.push(`${x.id} has no value but comes before ones that do`); });
+        for (let i = 1; i < has.length; i++) {
+          const a = has[i - 1].v, b = has[i].v, c = typeof a === 'string' ? a.localeCompare(b) : a - b;
+          if (c * dir > 0) bad.push(`${has[i - 1].id} (${a}) before ${has[i].id} (${b})`);
+        }
+        return { n: vals.length, distinct: new Set(has.map((x) => x.v)).size, bad: bad.slice(0, 5) };
+      }, k);
+      expect(r.n, k).toBeGreaterThan(10);
+      expect(r.bad, `${k}: the order`).toEqual([]);
+      expect(r.distinct, `${k}: the values differ, so the direction is really tested`).toBeGreaterThan(2);
+    }
+  });
+
   test('A cut list shows the first few of each group; "Show all" keeps their order', async ({ page, u, phone }) => {
     await page.goto(u(''));
     const q = phone ? 3 : 8;

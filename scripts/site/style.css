@@ -1473,6 +1473,8 @@ section.arch-i{margin-block:var(--sp-6)}
 .vf-r input{flex:1 1 220px;min-width:0;min-height:44px;padding:0 var(--sp-3);border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--ink);font-size:16px}
 .vf-f label{display:block;margin-bottom:var(--sp-2);font-weight:600}
 .vf-m{color:var(--danger,#b42318);margin-top:var(--sp-2)}
+/* the list of data versions is navigation, but its links read as text links, not as the header's menu buttons */
+.vf-nav a{padding:0;border-radius:0;color:var(--accent-ink);text-decoration:underline;font-weight:inherit;font-size:inherit;transition:none}@media (hover:hover){.vf-nav a:hover{background:none;color:var(--accent-ink)}}
 /* running text that quotes code names or bare addresses (hash_lock_from_after_image_192_bit_security, a PDF path) breaks inside them rather than widen the page on a phone */
 .prose p,.prose li,.answer .claim,.answer .basis,.ev,.note-small{overflow-wrap:anywhere}
 /* phones: the correction rule (also in the footer's Corrections group and on the method page) stays off the home page, so the page keeps under eight screens */
@@ -2559,3 +2561,17 @@ table.cmp [data-c].cmp-out{opacity:0;transition:opacity 100ms ease}
 .att-ctl .btn{min-width:0}
 @media (max-width:640px){.att-ctl{flex-wrap:nowrap;gap:4px}.att-g{gap:4px}.att-ctl .btn.sm{padding-inline:9px}.att-menu>summary .att-sc,.att-menu>summary .att-co{display:none}.att-ctl .att-reset{margin-inline-start:0}}
 .att-fig > .fig-f.att-f{padding-inline:0;border-top:0;margin-top:0}
+/* 12-17 large text (a browser's minimum font size, a raised root size): app.js sets html.bt then, so none of this touches a page at normal size.
+   The header wraps to a second line, chips and buttons wrap their label, long labels break instead of widening the page (tests/e2e/big-text.spec.js) */
+html.bt .top .wrap{flex-wrap:wrap}
+html.bt .fbtn{max-width:100%;white-space:normal;text-align:left}
+html.bt .fig-t .scope-l{white-space:normal;max-width:100%}
+html.bt .rel-rows .rel-r{white-space:normal}
+html.bt .lp-tab .lp-k .ttag{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+html.bt .row-btns .btn{white-space:normal;max-width:100%}
+html.bt .lp-tab .when{white-space:normal}
+html.bt .section-h > *{min-width:0}
+html.bt .sc-mark{overflow-wrap:anywhere}
+html.bt h1,html.bt h2,html.bt h3{overflow-wrap:break-word}
+html.bt h1 .nw,html.bt h2 .nw,html.bt h3 .nw,html.bt .hero h1 .nw,html.bt .en-n .nw{display:inline-block;max-width:100%;white-space:normal} /* a term kept whole when it fits a line, wrapped when it is wider than one */
+html.bt .entries .entry > .en-n{min-width:0}

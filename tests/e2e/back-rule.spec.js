@@ -16,6 +16,11 @@ const openContent = (page) => page.evaluate(() => {
   document.querySelectorAll('.mf:not(.open) .mf-b').forEach((b) => b.click()); // a phone folds the charts
 });
 
+/* what the page shows: which buttons and options are on, the search box, how many table rows (the address alone could say one thing while the page shows another) */
+const shown = (page) => page.evaluate(() => JSON.stringify([
+  [...document.querySelectorAll('[aria-pressed], [aria-selected], [aria-checked]')].map((e) => (e.getAttribute('aria-pressed') || e.getAttribute('aria-selected') || e.getAttribute('aria-checked') || '') + (e.dataset.k || '') + (e.dataset.v || '')).join(),
+  (document.querySelector('#q') || {}).value || '', document.querySelectorAll('#tbody tr.row, table.cmp [data-c]').length]));
+
 const CAP = 8;
 /* presses of Back until the page's path changes; the path of the page left behind is `from` */
 async function pressesToLeave(page, from) {
@@ -106,9 +111,10 @@ for (const pg of PAGES) {
     const from = pathOf(page);
     if (pg.open) await openContent(page);
     const arrival = page.url();
+    const arrivalShown = await shown(page);
     const made = (await pg.pick(page, phone)).filter(Boolean).length;
     expect(made, `choices made on /${pg.path}`).toBeGreaterThanOrEqual(pg.name === 'chain page' ? 3 : 4);
-    const chosen = page.url();
+    const chosen = page.url(), chosenShown = await shown(page);
     // an open menu has its own history entry, taken away a moment after it closes (history.back(), then the choice is written over the one before);
     // history.length cannot show that (it keeps the entry ahead of the current one), so the rule is checked by pressing Back below
     await page.waitForTimeout(600);
@@ -117,10 +123,12 @@ for (const pg of PAGES) {
     await page.waitForTimeout(200);
     if (pathOf(page) === from) {
       expect(page.url(), 'Back shows the arrival address').toBe(arrival);
+      expect(await shown(page), 'Back shows the page as it was on arrival, not only its address').toBe(arrivalShown);
       if (chosen !== arrival) {
         await page.goForward();
         await page.waitForTimeout(200);
         expect(page.url(), 'Forward brings the choices back').toBe(chosen);
+        expect(await shown(page), 'Forward shows the choices again, not only their address').toBe(chosenShown);
         await page.goBack();
         await page.waitForTimeout(200);
       }

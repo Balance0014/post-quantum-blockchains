@@ -84,10 +84,12 @@ def og_image_problems(base, seed=None):
     """Every sitemap page, fetched as Twitterbot, names an og:image and a twitter:image that answer 200 as images; and
     every card address the site has ever published (data/og-published.json) still answers (12-10: until then each deploy
     moved every card and the addresses X had cached answered 404)."""
-    code, xml = get(base + 'sitemap.xml', TWITTERBOT)
-    if code != 200:
-        return [f'sitemap.xml answered {code}']
-    locs = [html.unescape(u) for u in re.findall(r'<loc>([^<]+)</loc>', xml)]
+    locs = []
+    for name in ('sitemap.xml', 'sitemap-designers.xml'):  # the designers pages are in the second file
+        code, xml = get(base + name, TWITTERBOT)
+        if code != 200:
+            return [f'{name} answered {code}']
+        locs += [html.unescape(u) for u in re.findall(r'<loc>([^<]+)</loc>', xml)]
 
     def one(loc):
         c, body = get(loc, TWITTERBOT)

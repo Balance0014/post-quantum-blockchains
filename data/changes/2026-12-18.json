@@ -1,0 +1,50 @@
+{
+ "date": "2026-12-18",
+ "kind": "corrections",
+ "version": "0.7.18",
+ "about": "Facts changed in data on 2026-12-18, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Written by hand, not by the patrol.",
+ "title": {
+  "en": "Ethereum: EIP-8483 is scheduled for the Hegotá upgrade",
+  "zh": "以太坊：EIP-8483 已排入 Hegotá 升级"
+ },
+ "chains": [
+  {
+   "chain": "ethereum",
+   "short": {
+    "en": "EIP-8483 scheduled for Hegotá (Draft); stage stays 2",
+    "zh": "EIP-8483 已排入 Hegotá（草案）；阶段仍为 2"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 11 Dec 2026 row: the Hegotá meta EIP (EIP-8081, Draft) lists EIP-8483 (Draft), a post-quantum key registration for validators and builders, as Scheduled for Inclusion. It is not for holders' accounts, and no activation date is set.",
+     "zh": "补上 2026-12-11 一行：Hegotá 总表 EIP-8081（草案）把 EIP-8483（草案，验证者和区块构建者的抗量子密钥登记）列为「计划纳入」。它不针对持币人账户，也未定激活日期。"
+    },
+    {
+     "field": "note",
+     "en": "The line on what to watch next now names EIP-8483, and says EIP-8051 and EIP-8052 are in none of Hegotá's lists as of 17 Dec 2026.",
+     "zh": "「接下来看什么」一句现在写明 EIP-8483，并说明截至 2026-12-17，EIP-8051 和 EIP-8052 不在 Hegotá 的任何名单里。"
+    },
+    {
+     "field": "source",
+     "en": "Added the EIP-8081 commit and the EIP-8483 text, both pinned to a commit.",
+     "zh": "补上 EIP-8081 的提交和 EIP-8483 正文，都固定到具体提交。"
+    }
+   ]
+  },
+  {
+   "chain": "mercatura",
+   "short": {
+    "en": "Release v1.0.4: post-quantum seed and key export and import",
+    "zh": "发布 v1.0.4：抗量子种子和私钥可导出、导入"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 12 Dec 2026 release v1.0.4: wallets can export and import the post-quantum master seed and single post-quantum private keys.",
+     "zh": "补上 2026-12-12 发布的 v1.0.4：钱包可以导出、导入抗量子主种子和单个抗量子私钥。"
+    }
+   ]
+  }
+ ]
+}

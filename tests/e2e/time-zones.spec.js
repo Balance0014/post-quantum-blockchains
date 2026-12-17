@@ -1,0 +1,74 @@
+// The same page opened by a reader in Los Angeles, Shanghai or Auckland, with the browser's clock a few minutes either side of their midnight (and of UTC's),
+// shows the same calendar dates as a reader in UTC. The rule in the code: every date on the site is a UTC date (the build's check date, the data's dates); a
+// "N days ago" is counted from today's UTC date (agoDays in scripts/site/app.js), so it changes at UTC midnight, wherever the reader is; the one count that
+// also counted in UTC (the "N years to 2035" line on /official/ used the browser's local year in the script until 12-17; the page itself never re-ran it).
+// The browser's clock is fixed with page.clock, so nothing here depends on how long a machine takes.
+const base = require('@playwright/test');
+const { test, expect, ORIGIN } = require('./helpers');
+
+const PAGES = ['', 'changes/', 'milestones/', 'attention/', 'official/', 'chains/bitcoin/'];
+// a local wall-clock moment as an instant: Date.UTC for the wall clock minus the zone's offset on that day (no daylight change on these days)
+const OFFSET = { 'America/Los_Angeles': -8, 'Asia/Shanghai': 8, 'Pacific/Auckland': 13, UTC: 0 }; // hours, 17 December 2026
+const local = (tz, d, h, m) => new Date(Date.UTC(2026, 11, d, h, m) - OFFSET[tz] * 36e5);
+
+async function text(browser, o, tz, at, path) {
+  const ctx = await browser.newContext({ ...o, timezoneId: tz, serviceWorkers: 'block' });
+  await ctx.route((url) => url.origin !== ORIGIN, (r) => r.fulfill({ status: 200, contentType: r.request().resourceType() === 'document' ? 'text/html' : 'text/plain', body: '' }));
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.clock.setFixedTime(at);
+  await page.goto(ORIGIN + '/post-quantum-blockchains/' + path);
+  await page.locator('html:not([data-app="wait"])').waitFor({ state: 'attached', timeout: 30000 });
+  // the text has settled when two reads a moment apart agree
+  let prev = '', cur = await page.evaluate(() => document.body.innerText);
+  for (let i = 0; i < 20 && cur !== prev; i++) { prev = cur; await page.waitForTimeout(150); cur = await page.evaluate(() => document.body.innerText); }
+  const year = await page.evaluate(() => new Date().getFullYear());
+  await ctx.close();
+  expect(errors, `no script errors at ${at.toISOString()} in ${tz}`).toEqual([]);
+  return { t: cur, year };
+}
+// the lines that differ, as "zone | UTC"
+const diff = (a, b) => { const A = a.split('\n'), B = b.split('\n'), out = []; for (let i = 0; i < Math.max(A.length, B.length); i++) if (A[i] !== B[i]) out.push(`${A[i]}  |  ${B[i]}`); return out.slice(0, 8); };
+
+test.describe('Dates in other time zones', () => {
+  test.setTimeout(240000);
+  const moments = (tz) => (tz === 'Pacific/Auckland'
+    ? [['local 23:55 on 17 Dec', local(tz, 17, 23, 55)], ['local 00:05 on 18 Dec', local(tz, 18, 0, 5)], ['just after UTC midnight', local('UTC', 18, 0, 5)]]
+    : [['local 23:55 on 17 Dec', local(tz, 17, 23, 55)], ['local 00:05 on 18 Dec', local(tz, 18, 0, 5)]]);
+  for (const tz of ['America/Los_Angeles', 'Asia/Shanghai', 'Pacific/Auckland']) {
+    test(`${tz}: every page shows the dates a reader in UTC sees, either side of midnight`, async ({ browser, u }, info) => {
+      const o = info.project.use;
+      for (const [what, at] of moments(tz)) {
+        for (const p of PAGES) {
+          const [z, ref] = [await text(browser, o, tz, at, u(p)), await text(browser, o, 'UTC', at, u(p))];
+          // (the countdown to 2035 on /official/ goes by the reader's own year: only around 31 December can it differ)
+          expect(diff(z.t, ref.t), `/${u(p)} at ${what} (${at.toISOString()}): lines that differ from UTC`).toEqual([]);
+        }
+      }
+    });
+  }
+
+  test('"N days ago" follows one rule: whole days from today\'s UTC date, never negative, and it moves at UTC midnight only', async ({ browser, u }, info) => {
+    const o = info.project.use, tz = 'Pacific/Auckland';
+    const ago = (t) => (t.match(/\d+ (?:days?|天) ?(?:ago|前)|昨天|今天|yesterday|today|(?:a|1) day ago/gi) || []);
+    const before = await text(browser, o, tz, local('UTC', 17, 23, 55), u('')); // 12:55 on 18 December in Auckland, still 17 December in UTC
+    const after = await text(browser, o, tz, local('UTC', 18, 0, 5), u('')); // 13:05 on 18 December in Auckland, 18 December in UTC
+    const utcBefore = await text(browser, o, 'UTC', local('UTC', 17, 23, 55), u(''));
+    expect(ago(before.t), 'Auckland sees what UTC sees before UTC midnight').toEqual(ago(utcBefore.t));
+    expect(before.t, 'the day moves at UTC midnight, not Auckland midnight').not.toBe(after.t);
+    expect(ago(before.t).every((x) => !/-/.test(x)), 'never a negative count').toBe(true);
+  });
+
+  test('/official/: the years to 2035 are the same on both sides of New Year for every reader (counted in UTC)', async ({ browser, u }, info) => {
+    const o = info.project.use;
+    // 23:55 UTC on 31 December is already 1 January in Auckland; 00:05 UTC on 1 January is still 31 December in Los Angeles
+    for (const at of [new Date(Date.UTC(2026, 11, 31, 23, 55)), new Date(Date.UTC(2027, 0, 1, 0, 5))]) {
+      const ref = await text(browser, o, 'UTC', at, u('official/'));
+      for (const tz of ['Pacific/Auckland', 'America/Los_Angeles']) {
+        const r = await text(browser, o, tz, at, u('official/'));
+        expect(diff(r.t, ref.t), `${tz} at ${at.toISOString()}: lines that differ from UTC`).toEqual([]);
+      }
+    }
+  });
+});

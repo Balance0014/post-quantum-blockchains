@@ -20,6 +20,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from html import unescape
 from pathlib import Path
 
@@ -67,7 +68,11 @@ class SearchAnswers(unittest.TestCase):
         cls.chains = LST.listed(json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains'])
         sm = (cls.site / 'sitemap.xml').read_text(encoding='utf-8')
         cls.sm_text = sm
-        cls.urls = re.findall(r'<loc>([^<]+)</loc>', sm)
+        # 0.7.18: sitemap.xml has the pages but not designers/; sitemap-designers.xml has those (a missing file fails here)
+        cls.sm_designers_text = (cls.site / 'sitemap-designers.xml').read_text(encoding='utf-8')
+        cls.urls_main = re.findall(r'<loc>([^<]+)</loc>', sm)
+        cls.urls_designers = re.findall(r'<loc>([^<]+)</loc>', cls.sm_designers_text)
+        cls.urls = cls.urls_main + cls.urls_designers
         cls.asof = re.search(r'Data as of (\d{4}-\d{2}-\d{2});', (cls.site / 'llms.txt').read_text(encoding='utf-8')).group(1)
         n = {st: sum(1 for c in cls.chains if c['stage'] == st) for st in range(6)}
         cls.n = n
@@ -275,10 +280,13 @@ class SearchAnswers(unittest.TestCase):
             self.assertFalse(desc.endswith('…'), u)  # an ellipsis inside a quoted address (pqc1p…) is data; one at the end is a cut
 
     def test_sitemap_format(self):
-        self.assertTrue(self.sm_text.startswith('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'))
-        entries = re.findall(r'<url>(.*?)</url>', self.sm_text, re.S)
+      for text in (self.sm_text, self.sm_designers_text):
+        self.assertTrue(text.startswith('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'))
+        ET.fromstring(text)  # valid XML
+        self.assertNotIn('<sitemapindex', text)  # a plain urlset: the index at balance0014.github.io points to sitemap.xml
+        entries = re.findall(r'<url>(.*?)</url>', text, re.S)
         self.assertLess(len(entries), 50000)
-        self.assertLess(len(self.sm_text.encode('utf-8')), 50 * 1024 * 1024)
+        self.assertLess(len(text.encode('utf-8')), 50 * 1024 * 1024)
         for e in entries:
             loc = re.search(r'<loc>([^<]+)</loc>', e).group(1)
             self.assertRegex(e, r'<lastmod>\d{4}-\d{2}-\d{2}</lastmod>', loc)
@@ -289,7 +297,45 @@ class SearchAnswers(unittest.TestCase):
             self.assertIn(loc, alts.values())
         robots = (self.site / 'robots.txt').read_text(encoding='utf-8')
         self.assertIn(f'Sitemap: {O}sitemap.xml', robots)
+        self.assertNotIn('sitemap-designers', robots)  # named in no robots.txt
         self.assertNotRegex(robots, r'(?im)^disallow:\s*/')
+
+    def test_two_sitemaps_hold_every_indexable_page_once(self):
+        first, second = set(self.urls_main), set(self.urls_designers)
+        self.assertEqual(len(first), len(self.urls_main))
+        self.assertEqual(len(second), len(self.urls_designers))
+        self.assertEqual(first & second, set(), 'an address is in both files')
+        self.assertFalse([u for u in first if '/designers/' in u], 'designers/ in sitemap.xml')
+        self.assertTrue(second and all('/designers/' in u for u in second))
+        self.assertNotIn('sitemap-designers', (self.site / 'sitemap.xml').read_text(encoding='utf-8'))
+        indexable = set()
+        for f in self.site.rglob('index.html'):
+            rel = f.relative_to(self.site).parent.as_posix()
+            page = f.read_text(encoding='utf-8')
+            if rel.split('/')[0] == '_' or 'http-equiv="refresh"' in page[:600]:
+                continue
+            noindex = re.search(r'<meta name="robots" content="[^"]*noindex', page)
+            u = O + ('' if rel == '.' else rel + '/')
+            self.assertTrue(not noindex or (u not in first and u not in second), f'{u} is noindex but in a sitemap')
+            if not noindex:
+                indexable.add(u)
+        self.assertEqual(indexable, first | second)
+
+    def test_search_descriptions_have_a_useful_length(self):
+        # English 110 to 160 characters, Chinese 50 to 90 (B.META_RANGE), for every indexable page; og: and twitter: say the same (validate.py --site)
+        # Exceptions: one sentence that carries two dates; cut shorter it would lose one of them, so it stays whole
+        keep = {O + 'official/': 'one sentence with the 2030 and 2035 dates', O + 'zh/official/': 'one sentence with the 2030 and 2035 dates'}
+        seen = {}
+        for u in self.urls:
+            page = read(self.site, u[len(O):])
+            desc = unescape(re.search(r'name="description" content="([^"]*)"', page).group(1))
+            lang = 'zh' if u.startswith(O + 'zh/') or u == O + 'zh/' else 'en'
+            lo, hi = B.META_RANGE[lang]
+            if u not in keep:
+                self.assertTrue(lo <= len(desc) <= hi, f'{u}: {len(desc)} characters: {desc}')
+            self.assertNotIn(desc, seen, f'{u} and {seen.get(desc)} share a description')
+            seen[desc] = u
+        self.assertTrue(set(keep) <= set(self.urls), 'an exception for a page that is not in the sitemap')
 
     def test_comparison_pages_in_the_sitemap_are_real_pages(self):
         views = B.site_views()[4]

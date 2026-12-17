@@ -14,6 +14,20 @@ test.describe('/attention/ time navigator', () => {
     await expect(page.locator('.att-ctl [data-range][aria-pressed="true"]')).toHaveCount(0);
   });
 
+  // the shortest window is 14 days: an address that names fewer is widened to 14 (the left end stays), one that names 14 or more is left alone
+  test('a window shorter than 14 days is widened to 14; longer ones are not touched', async ({ page, u }) => {
+    const ends = async () => page.evaluate(() => { const v = (s) => +document.querySelector(s).getAttribute('aria-valuenow'); return [v('.nv-l'), v('.nv-r')]; });
+    const seen = {};
+    for (const [win, days] of [['2026-09-01_2026-09-14', 14], ['2026-09-01_2026-09-03', 14], ['2026-09-01_2026-09-20', 20], ['2026-09-01_2026-09-15', 15]]) {
+      await page.goto(u(`attention/#v?win=${win}`));
+      await expect(page.locator('.nv-l')).toHaveAttribute('aria-valuenow', /\d+/);
+      const [l, r] = await ends();
+      expect(r - l + 1, win).toBe(days);
+      seen[win] = [l, r];
+    }
+    expect(seen['2026-09-01_2026-09-03'], 'a too-short window keeps its first day and takes the days after it').toEqual(seen['2026-09-01_2026-09-14']);
+  });
+
   test('the y axis fits the window: a spike outside it no longer flattens the rest', async ({ page, u }) => {
     const top = () => page.evaluate(() => Math.max(...[...document.querySelectorAll('#att-chart svg text')].map((t) => t.textContent.trim()).filter((t) => /^\d+k?$/.test(t)).map((t) => parseInt(t, 10) * (t.endsWith('k') ? 1000 : 1))));
     await page.goto(u('attention/'));

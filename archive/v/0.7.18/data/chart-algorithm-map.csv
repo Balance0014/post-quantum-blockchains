@@ -1,0 +1,9 @@
+family,stage,chains,chain_ids
+lattice,2,8,akash bnb-chain cardano ethereum monad sei stellar ton
+lattice,3,2,tezos tron
+lattice,4,7,algorand bittensor near nexus starknet sui verona
+lattice,5,5,abelian cellframe quantumcoin quantus tidecoin
+hash,2,4,bnb-chain cardano monad ton
+hash,3,1,aptos
+hash,4,3,nervos-ckb pearl zcash
+hash,5,7,cellframe minima mochimo neptune-cash parano1d qrl quantumcoin

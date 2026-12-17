@@ -92,6 +92,16 @@ test.describe('Share', () => {
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(url);
   });
 
+  // the text and the link are joined by one rule: nothing added after a line break (or after a Chinese colon or full stop), a space after anything else
+  test('Text and link join: a space after a plain ending, none after a line break or a Chinese colon', async ({ page, u, lang }) => {
+    await page.goto(u(''));
+    const j = await page.evaluate(() => [sayLink('Why it matters:', 'https://e.org/a/'), sayLink('Why it matters:\n', 'https://e.org/a/'), sayLink('为什么重要：', 'https://e.org/a/'), sayLink('为什么重要', 'https://e.org/a/')]);
+    expect(j[0]).toBe('Why it matters: https://e.org/a/');
+    expect(j[1]).toBe('Why it matters:\nhttps://e.org/a/');
+    expect(j[2]).toBe(lang === 'zh' ? '为什么重要：https://e.org/a/' : '为什么重要： https://e.org/a/');
+    expect(j[3]).toBe('为什么重要 https://e.org/a/');
+  });
+
   // 12-16: in Chinese the embedded card's credit line copied as "</a>; · <a ..." (a nowrap span began inside the escaped ">"). The code
   // a reader copies is the same in both languages apart from its words.
   test('The embed code has no stray ";" after a link, in either language', async ({ page, u }) => {
@@ -253,7 +263,7 @@ const NO_SHARE = {
 test('Every page in the sitemap has "Share" after its title and lede, in one button style, except the maker and the correction form (专页 12-10)', async ({ page, request, lang, browserName, isMobile }) => {
   test.skip(browserName !== 'chromium' || isMobile, 'one pass per language: the menu is the same markup on every engine and size, tested there by the other share tests');
   test.setTimeout(240000);
-  const xml = await (await request.get('sitemap.xml')).text();
+  const xml = (await (await request.get('sitemap.xml')).text()) + (await (await request.get('sitemap-designers.xml')).text());
   const paths = [...xml.matchAll(/<loc>[^<]*?\/post-quantum-blockchains\/([^<]*)<\/loc>/g)].map((m) => m[1])
     .filter((p) => (lang === 'zh') === p.startsWith('zh/') || (lang === 'zh' && p === 'zh/'));
   expect(paths.length).toBeGreaterThan(100);

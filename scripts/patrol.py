@@ -35,6 +35,7 @@ UA = 'post-quantum-blockchains-patrol/1.0 (+https://github.com/Balance0014/post-
 # whichever is longer. docs/stages.md explains why.
 STALL_MIN_MINUTES = 10
 STALL_MULTIPLE = 6
+RETRY_WAIT_S = 600  # a chain that could not be checked is read once more after this
 WINDOW_DAYS = 90
 # Public endpoints often sit behind load balancers, and a lagging backend can answer with an old block. Each probe is
 # read at least twice, a few seconds apart, and a third time when the two reads disagree; the highest block wins.
@@ -316,6 +317,30 @@ def watch_state(w):
 
 # ---------- status and changes ----------
 
+def read_again(chains, entries, wait=time.sleep, read=None):
+    """Chains whose last answer is 'could not be checked' because the block was old or the endpoint failed are read once more, RETRY_WAIT_S later.
+    One slow block is ordinary (12-17: Bitcoin's newest was 61.5 minutes old against a limit of 60, and its page said for a day that the network could not be checked)."""
+    read = read or read_probe
+    late = [i for i, e in entries.items() if e.get('status') == 'unknown' and i in chains and chains[i]['network'].get('probe')]
+    if not late:
+        return []
+    wait(RETRY_WAIT_S)
+    fixed = []
+    for i in late:
+        try:
+            b = read(chains[i]['network']['probe'])
+        except Exception as e:  # the first answer stays
+            print(f'{i:<22} read again: {str(e)[:120]}', flush=True)
+            continue
+        if b.get('ok'):
+            entries[i]['block'] = b
+            entries[i]['status'] = status(entries[i])
+            if entries[i]['status'] != 'unknown':
+                fixed.append(i)
+        print(f"{i:<22} read again: {entries[i]['status']}", flush=True)
+    return fixed
+
+
 def status(entry):
     """Running when any source shows a recent block. Stopped only when the chain's endpoint and an independent explorer
     (network.check) both show an old block; one source alone is never enough to call a chain stopped."""
@@ -462,6 +487,8 @@ def main():
         result['chains'][c['id']] = entry
         b = entry['block']
         print(f"{c['id']:<22} {entry['status']:<8} " + (f"#{b['height']} {b['age_minutes']}m" if b.get('ok') else f"block: {b.get('error')}"), flush=True)
+    if not only and not args.dry_run:
+        read_again({c['id']: c for c in chains}, result['chains'])
     today = start.strftime('%Y-%m-%d')
     items = changes(chains, old, result, today) if old else []
     if args.dry_run:

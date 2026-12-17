@@ -982,6 +982,56 @@ def fit_text(text, room, lang):
     return first[:pos].rstrip(' ,;:—，；：、') + '…' if pos else ''
 
 
+# 0.7.18: the search description (meta name="description") is 110 to 160 characters in English and 50 to 90 in Chinese (what
+# Bing and Google show; Bing calls shorter ones too short). og:description and twitter:description are the same text (validate.py --site); the
+# structured data keeps the page's intro. A longer intro gives its whole sentences that fit; a shorter one gets the sentences below added,
+# most specific first, each only if it still fits. Every sentence says only what the page or the data already says.
+META_RANGE = {'en': (110, 160), 'zh': (50, 90)}
+META_TAILS = {  # page type -> (English, Chinese) sentences; {d} is the data date
+    'designers/': ('Every submission links to its source.', '每项提交都附出处链接。'),
+    'designers/*': ('Rounds and sources are listed, checked {d}.', '页面列出各项提交的轮次和出处，核对于 {d}。'),
+    'changes/': ("The daily patrol's new releases, proposal and network status changes and stage changes, each with its source.",
+                 '每日巡查发现的新发布版本、提案和网络状态变化、阶段调整，每条都附出处。'),
+    'changes/*': ('Each row names the chain and the change.', '每行写明是哪条链、改了什么。'),
+    'compare/': ('Pick chains to compare their stage, whether holders can use post-quantum signatures today, and the scheme.',
+                 '选链对比阶段、持币人今天能不能用抗量子签名，以及用的什么方案。'),
+    'edge-cases/': ('Cases include which category a chain falls in and who counts as a core developer.',
+                    '例如一条链归哪一类，谁算核心开发者。'),
+    'fix/': ('Use it to correct a fact or report a missing one on any chain page.', '用这张表单更正某条链上的错误，或补上缺漏的事实。'),
+    'x/': ('Each post is dated and links to the original.', '每条都写明日期，并链到原帖。'),
+    'method/': ('Stages run from 0, no public plan, to 5, mainnet default, each tied to a source.',
+                '阶段从 0（还没有公开计划）到 5（主网默认），每个阶段都对应出处。'),
+}
+META_GENERIC = (('Data as of {d}.', '数据截至 {d}。'),)
+META_LEADS = {  # a page whose intro says nothing on its own: this sentence goes first
+    'make/': ('Make a share image of any chain or chart, with text ready to post.', '给任意一条链或图表做一张分享图，配好可以直接发的文字。'),
+}
+
+
+def meta_description(desc, lang, rel, asof):
+    """The page's search description: its intro cut to whole sentences if over the range, then given the sentences of
+    META_TAILS (for its page type) and META_GENERIC, each only while the result stays within the range."""
+    lo, hi = META_RANGE[lang]
+    if rel.startswith('chains/'):  # a chain page's description is its answer card's own words, the same as its share text (chain_desc)
+        return desc
+    i = 0 if lang == 'en' else 1
+    if rel in META_LEADS:
+        desc = META_LEADS[rel][i] + ('' if lang == 'zh' else ' ') + desc
+    if len(desc) > hi:
+        cut = fit_text(desc, hi, lang)
+        if cut and not cut.endswith('…'):
+            desc = cut
+    key = rel if rel in META_TAILS else next((k for k in META_TAILS if k.endswith('/*') and rel.startswith(k[:-1]) and rel != k[:-1]), None)
+    for t in ([META_TAILS[key][i]] if key else []) + [g[i] for g in META_GENERIC]:
+        if len(desc) >= lo:
+            break
+        add = t.format(d=asof)
+        nxt = desc + ('' if lang == 'zh' else ' ') + add
+        if len(nxt) <= hi:
+            desc = nxt
+    return desc
+
+
 def chain_date(v):
     """The one date a chain page is dated by: "Data checked" in its header, the day a person last checked its claims against
     their sources (last_reviewed in data/chains.json). Its search description, its structured data (dateModified), its
@@ -1008,6 +1058,12 @@ def chain_desc(v, nm, lang, row, claim=''):
     lead = full[:len(full) - len(rest)].strip() if rest and full.endswith(rest) else ''
     if rest[:1].islower():  # the answer runs on from its lead: the two are one sentence
         rest, lead = full, ''
+    lo = META_RANGE[lang][0]
+
+    def longer(got, pre):  # 0.7.18: under the minimum, the answer's next whole sentences (as the page's FAQ says them)
+        room = DESC_MAX[lang] - len(head(False, pre))
+        more = fit_text(f"{q}{'' if zh else ' '}{full}", room, lang)
+        return more if len(head(False, pre)) + len(got) < lo and len(more) > len(got) and not more.endswith('…') else got
     ask = [f"{q}{'' if zh else ' '}{lead}"] + [lead] * (len(lead) >= (9 if zh else 40)) if lead else []
     for pre in ((claim if zh else claim + ' ') if claim else '', ''):
       for text in [rest, *ask]:
@@ -1015,7 +1071,7 @@ def chain_desc(v, nm, lang, row, claim=''):
             room = DESC_MAX[lang] - len(head(scale, pre))
             got = fit_text(text, room, lang) if text is rest else text if len(text) <= room else ''
             if got and not got.endswith('…'):
-                return head(scale, pre) + got
+                return head(scale, pre) + longer(got, pre)
     return head(True).strip()
 
 
@@ -3030,7 +3086,7 @@ def main():
         lds = [dict(x, description=desc, **({'name': title} if x.get('name') == '' else {})) if 'description' in x else x
                for x in (ld if isinstance(ld, list) else [ld] if ld else [])]
         fill = {
-            'html_lang': 'zh-Hans' if lang == 'zh' else 'en', 'title': esc(title), 'description': esc(desc),
+            'html_lang': 'zh-Hans' if lang == 'zh' else 'en', 'title': esc(title), 'meta_description': esc(meta_description(desc, lang, rel, asof)),
             'canonical': ORIGIN + path_for(lang, rel), 'url_en': ORIGIN + path_for('en', rel), 'url_zh': ORIGIN + path_for('zh', rel),
             'brand': esc(t['brand']), 'og_locale': t['og_locale'], 'base': base, 'v': version, 'home': path_for(lang, ''),
             'alt': d['alt'], 'alt_lang': 'zh-Hans' if other == 'zh' else 'en', 'other_lang': t['other_lang'],
@@ -3123,7 +3179,7 @@ def main():
     # sitemap with language alternates. Each page's lastmod is the date the page shows: a chain page its "Data checked" date
     # (chain_date, as its description and structured data), an issue its date, the attention page its last day, and the home
     # page and every other page the data date ("Data as of")
-    urls = []
+    urls, urls_designers = [], []
     lastmod = {f"chains/{v['id']}/": chain_date(v) for v in views} | {f"changes/{c['slug']}/": c['date'] for c in changes}
     if att:
         lastmod['attention/'] = att['end']
@@ -3132,9 +3188,13 @@ def main():
             continue
         alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{ORIGIN + path_for(l, rel)}"/>'
                        for l, h in (('en', 'en'), ('zh', 'zh-Hans'), ('en', 'x-default')))  # as each page's own head says
-        urls.append(f'<url><loc>{ORIGIN + path_for(lang, rel)}</loc><lastmod>{lastmod.get(rel, asof)}</lastmod>{alts}</url>')
-    (out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-                                     'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(urls) + '\n</urlset>\n', encoding='utf-8')
+        (urls_designers if rel.startswith('designers/') else urls).append(
+            f'<url><loc>{ORIGIN + path_for(lang, rel)}</loc><lastmod>{lastmod.get(rel, asof)}</lastmod>{alts}</url>')
+    # sitemap.xml stays a plain urlset (the index at balance0014.github.io/sitemap.xml points to it, and an index cannot hold an index)
+    # and leaves out the designers pages, which sit in sitemap-designers.xml: same format, named in no robots.txt and no index
+    for name, group in (('sitemap.xml', urls), ('sitemap-designers.xml', urls_designers)):
+        (out / name).write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                                'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(group) + '\n</urlset>\n', encoding='utf-8')
     # the marker pages (requirement §5): nothing but the analytics beacon, never indexed, never linked
     for mk in MARKERS:
         dest = out / '_' / mk / 'index.html'
