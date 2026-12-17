@@ -57,6 +57,7 @@ test.describe('Lists in motion', () => {
   test('M1: a clicked chain row carries two names, once; the chain heading carries the same two; Back clears them and keeps the place', async ({ page, u }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto(u(''));
+    test.skip(!(await page.evaluate(() => 'startViewTransition' in document)), 'this browser has no view transitions: it just navigates');
     await page.evaluate(() => window.scrollTo(0, 500));
     const y = await page.evaluate(() => scrollY);
     const a = page.locator('#tbody tr.row a.nm').nth(2);
@@ -81,6 +82,8 @@ test.describe('Lists in motion', () => {
     const run = async (rm) => {
       const ctx = await browser.newContext({ ...(await page.context()._options || {}), reducedMotion: rm, viewport: page.viewportSize() });
       const pg = await ctx.newPage(); await pg.goto(u(''));
+      // a page of our own (not the fixture's) does not wait for app.js, which the home loads after the first paint: a click before it is lost, on a loaded machine too
+      await expect(pg.locator('html')).toHaveAttribute('data-app', 'ready', { timeout: 30000 });
       await pg.evaluate(() => { const b = (v) => document.querySelector(`.fbtn[data-k="stage"][data-v="${v}"]`).click(); b(2); b(3); });
       await pg.waitForTimeout(500);
       const r = await pg.evaluate(() => ({ ids: [...document.querySelectorAll('#tbody tr.row')].map((r) => r.dataset.id), count: document.getElementById('count').textContent, tf: [...document.querySelectorAll('#tbody tr.row')].every((r) => !r.style.transform && !r.style.opacity) }));

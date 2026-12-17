@@ -38,12 +38,12 @@ test.describe('/attention/ time navigator', () => {
     await expect(page.locator('.att-ctl [data-range][aria-pressed="true"]')).toHaveCount(0);
     await page.goBack();
     await expect(page).not.toHaveURL(/win=/);
-    await expect(page.locator('.att-ctl [data-range="2y"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.att-ctl [data-range="1y"]')).toHaveAttribute('aria-pressed', 'true');
     await page.goForward();
     await expect(page).toHaveURL(/win=/);
     await page.locator('.att-reset').click();
     await expect(page).not.toHaveURL(/win=/);
-    await expect(page.locator('.att-ctl [data-range="2y"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.att-ctl [data-range="1y"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('.att-reset')).toBeHidden();
   });
 
@@ -100,7 +100,63 @@ test.describe('/attention/ time navigator', () => {
     await page.locator('.att-fig-h .share-b').click();
     const t = await page.locator('#sh-att').evaluate((p) => p.dataset.t);
     expect(t.split('\n')[0]).toMatch(/\d/);
-    const texts = await page.evaluate(() => window.PQCards && window.PQCards.texts ? window.PQCards.texts.join(' ') : '');
-    expect(texts).toMatch(/\d/);
+    await expect.poll(() => page.evaluate(() => window.PQCards && window.PQCards.texts ? window.PQCards.texts.join(' ') : ''), { message: 'the image is drawn' }).toMatch(/\d/);
+  });
+});
+
+// 0.7.15 (after review): handles that never touch, presets in one row, a true hint, an aligned download row
+test.describe('Attention strip: handles, presets, rows', () => {
+  for (const w of [320, 390]) for (const pos of ['right', 'left', 'middle']) {
+    test(`At ${w}px the smallest window at the ${pos}: two separate 44px handles inside the strip, the middle can still be dragged`, async ({ page, u }) => {
+      await page.setViewportSize({ width: w, height: 800 });
+      await page.goto(u('attention/'));
+      const A = await page.evaluate(() => window.PQ.att), d = (s, n) => new Date(Date.parse(s + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+      const [a, b] = pos === 'right' ? [d(A.end, -12), A.end] : pos === 'left' ? [A.start, d(A.start, 12)] : [d(A.start, 1400), d(A.start, 1412)];
+      await page.goto(u(`attention/#v?win=${a}_${b}`));
+      const nav = page.locator('#att-nav'); await nav.scrollIntoViewIfNeeded();
+      const [n, l, r, m] = await Promise.all(['#att-nav', '.nv-l', '.nv-r', '.nv-win'].map((s) => page.locator(s === '#att-nav' ? s : `#att-nav ${s}`).boundingBox()));
+      expect(l.width).toBeGreaterThanOrEqual(43.5); expect(r.width).toBeGreaterThanOrEqual(43.5);
+      expect(l.height).toBeGreaterThanOrEqual(43.5);
+      expect(l.x + l.width, 'the handles do not overlap').toBeLessThanOrEqual(r.x + 0.5);
+      expect(l.x + l.width, 'the left handle stays outside the window').toBeLessThanOrEqual(m.x + 0.5);
+      expect(r.x, 'the right handle stays outside the window').toBeGreaterThanOrEqual(m.x + m.width - 0.5);
+      expect(l.x).toBeGreaterThanOrEqual(n.x - 0.5); expect(r.x + r.width).toBeLessThanOrEqual(n.x + n.width + 0.5);
+      // the middle: a press on it and a drag moves the window (a touch-sized press on its middle line)
+      const before = await page.locator('#att-nav .nv-win').getAttribute('style');
+      const cx = m.x + m.width / 2, cy = m.y + m.height / 2, to = pos === 'left' ? cx + 60 : cx - 60;
+      await page.mouse.move(cx, cy); await page.mouse.down(); await page.mouse.move(to, cy, { steps: 4 }); await page.mouse.up();
+      expect(await page.locator('#att-nav .nv-win').getAttribute('style'), 'the window moved').not.toBe(before);
+    });
+  }
+
+  test('presets are 3 months, 1 year, 5 years, All; Reset only off the default; an old range=2y link still opens two years', async ({ page, u }) => {
+    await page.goto(u('attention/'));
+    const bs = page.locator('.att-ctl [data-range]');
+    expect(await bs.evaluateAll((e) => e.map((x) => x.dataset.range))).toEqual(['3m', '1y', '5y', 'all']);
+    await expect(page.locator('.att-ctl [data-range="1y"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.att-reset')).toBeHidden();
+    await page.locator('.att-ctl [data-range="3m"]').click();
+    await expect(page).toHaveURL(/range=3m/);
+    await expect(page.locator('#att-chart')).toHaveAttribute('data-gran', /d|w/);
+    await expect(page.locator('.att-reset')).toBeVisible();
+    await page.goto(u('attention/#v?range=2y'));
+    await expect(page.locator('#att-chart')).toHaveAttribute('data-n', /^(10[3-9]|11\d)$/);
+  });
+
+  test('the presets and Scale sit in one row on a phone, with and without Reset; the hint is true; the download row is flush', async ({ page, u, phone }) => {
+    for (const w of [320, 390]) for (const hash of ['', '#v?range=5y']) {
+      await page.setViewportSize({ width: w, height: 800 });
+      await page.goto(u('attention/' + hash));
+      const tops = await page.locator('.att-ctl > *:not([hidden])').evaluateAll((e) => e.map((x) => Math.round(x.getBoundingClientRect().top)));
+      if (w <= 390) expect(new Set(tops).size, `one row at ${w}px ${hash}: ${tops}`).toBe(1);
+      const ctl = await page.locator('.att-ctl').boundingBox(), fig = await page.locator('.att-fig').first().boundingBox();
+      expect(ctl.x + ctl.width, 'no sideways overflow').toBeLessThanOrEqual(fig.x + fig.width + 1);
+    }
+    await page.goto(u('attention/'));
+    const hint = await page.locator('.att-nvh').boundingBox(), nav = await page.locator('#att-nav').boundingBox();
+    expect(hint.y, 'the hint says "above": it is under the strip').toBeGreaterThan(nav.y);
+    await expect(page.locator('.att-nvh')).toHaveText(/above|上面/);
+    const f = await page.locator('.att-f .row-btns').boundingBox(), c = await page.locator('.att-fig > .att-ctl, .att-fig .att-ctl').first().boundingBox();
+    expect(Math.abs(f.x - c.x), 'the PNG / SVG row starts where the rows above start').toBeLessThanOrEqual(1);
   });
 });

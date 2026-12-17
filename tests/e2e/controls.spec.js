@@ -51,7 +51,7 @@ test.describe('Controls and chart labels', () => {
       await page.goto(u('attention/'));
       // 0.7.15: the presets, and windows of the reader's own (days, weeks, months), each linear and log (the scale sits in a small menu)
       const end = await page.evaluate(() => window.PQ.att.end);
-      const wins = [['preset', '2y'], ['preset', '5y'], ['preset', 'all'], ['win', `${+end.slice(0, 4) - 1}-03-01_${end}`], ['win', `${+end.slice(0, 4) - 4}-02-10_${+end.slice(0, 4) - 2}-11-20`], ['win', `${end.slice(0, 7)}-01_${end}`]];
+      const wins = [['preset', '3m'], ['preset', '1y'], ['preset', '5y'], ['preset', 'all'], ['win', `${+end.slice(0, 4) - 1}-03-01_${end}`], ['win', `${+end.slice(0, 4) - 4}-02-10_${+end.slice(0, 4) - 2}-11-20`], ['win', `${end.slice(0, 7)}-01_${end}`]];
       for (const [k, v] of wins) for (const lg of ['false', 'true']) {
         if (k === 'preset') await page.locator(`.att-ctl [data-range="${v}"]`).click(); else await page.goto(u(`attention/#v?win=${v}`));
         await page.locator('.att-menu > summary').click(); await page.locator(`.att-ctl [data-log="${lg}"]`).click();
@@ -75,7 +75,7 @@ test.describe('Controls and chart labels', () => {
       const sum = days.days.filter((d) => d.date.startsWith(A.months[A.months.length - 2][0])).reduce((n, d) => n + d.all, 0);
       const m = A.months[A.months.length - 2];
       expect(m[1] + m[2] + m[3], 'a month is the sum of its days').toBe(sum);
-      await page.locator('.att-ctl [data-range="2y"]').click();
+      await page.locator('.att-ctl [data-range="1y"]').click();
       await expect(box).toHaveAttribute('data-gran', 'w');
       await expect(box.locator('.att-l7')).toHaveCount(1);
       await expect(box.locator('.att-run')).toHaveCount(0);
@@ -116,7 +116,8 @@ test.describe('Chart watermark beside the plot', () => {
         expect(c.text, `${c.id} watermark names the X account and the site`).toMatch(/@balance0014[\s\S]*balance0014\.github\.io\/post-quantum-blockchains/);
         expect(c.hit, `${c.id} watermark covers nothing`).toEqual([]);
         expect(c.top, `${c.id} watermark sits above the plot`).toBe(true);
-        expect(c.op, `${c.id} watermark is faint`).toBeLessThanOrEqual(0.4);
+        // 0.7.16: the signature is no longer faint: it is read as text, 4.5:1 or more (contrast.spec.js measures it in both themes), so it must not be drawn fainter than that
+        expect(c.op, `${c.id} signature is drawn at full strength, not faded`).toBeGreaterThanOrEqual(0.99);
         expect(c.pe, `${c.id} watermark takes no clicks`).toBe('none');
       }
       await expect(page.locator('.wm, .svg-wm, .fig-f .crd, figure.fig .fig-b > .wm-c')).toHaveCount(0);

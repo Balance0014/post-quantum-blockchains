@@ -76,13 +76,15 @@ test.describe('Chart cards', () => {
     expect(await page.locator('[data-card]').count(), 'marks with cards').toBeGreaterThan(30);
     expect(await page.locator('[data-tip]:not(.dg):not(.sdot)').count(), 'no old text-only tooltip left on a chart mark').toBe(0);
     for (const sel of ['.cum a.pt', '.run a.rr', '#mbody .mc[data-card]']) {
+      await page.goto(u('milestones/')); // a fresh page for each kind of mark (Firefox kept the pointer where the last card was)
       const el = page.locator(sel).nth(sel.includes('pt') ? 5 : 2);
       if (phone && !(await el.isVisible())) continue; // the phone shows one milestone chart at a time (a tab); the dots chart is always there
       await el.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(900); // the chart grows in once when it scrolls into view; point at it when it has stopped
       const eb = await el.boundingBox();
       if (phone) await page.touchscreen.tap(eb.x + eb.width / 2, eb.y + eb.height / 2); else await el.hover();
       const pop = page.locator('#pop');
-      await expect(pop.locator('.pqc')).toBeVisible();
+      await expect(pop.locator('.pqc'), sel).toBeVisible();
       const pb = await pop.boundingBox(), now = await el.boundingBox();
       expect(hit(pb, now), `${sel}: the card covers its mark`).toBe(false);
       expect(pb.x).toBeGreaterThanOrEqual(0); expect(pb.x + pb.width).toBeLessThanOrEqual(page.viewportSize().width + 1);
