@@ -610,8 +610,8 @@
      "zh": "协议层目前没有可以启用的功能。市面上的抗量子钱包都是第三方代码，不计入阶段。"
     },
     "next": {
-     "en": "An activation date for the Hegotá upgrade, which lists EIP-8141 (Frame Transaction) as Scheduled for Inclusion, and whether EIP-8051 or EIP-8052 is scheduled too.",
-     "zh": "Hegotá 升级确定激活日期（EIP-8141 帧交易已列为「计划纳入」），以及 EIP-8051 或 EIP-8052 是否也被排进去。"
+     "en": "An activation date for the Hegotá upgrade, which lists EIP-8141 (Frame Transaction) and EIP-8483 (post-quantum key registration for validators and builders) as Scheduled for Inclusion. All of these are still Draft. EIP-8051 and EIP-8052 are in none of Hegotá’s lists as of 17 December 2026.",
+     "zh": "Hegotá 升级确定激活日期。该升级已把 EIP-8141（帧交易）和 EIP-8483（验证者与区块构建者的抗量子密钥登记）列为「计划纳入」，这些都还是草案。截至 2026-12-17，EIP-8051 和 EIP-8052 不在 Hegotá 的任何名单里。"
     }
    },
    "latest_step": {
@@ -726,6 +726,23 @@
       "zh": "草案；修订已合并"
      },
      "source_url": "https://github.com/ethereum/EIPs/commit/bdec619add117cc7d79d21a0d6551216016b4104",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-12-11",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "EIP-8483 Post-Quantum Material Registration is listed as Scheduled for Inclusion in EIP-8081, the Hegotá meta EIP (commit of 11 Dec 2026). It lets the execution address of a validator or builder register post-quantum material: 80 bytes for a validator, 40 for a builder, starting with a leanXMSS public key. It is a key registration for validators and builders, not a way for holders to sign with post-quantum signatures. Both EIPs are Draft; no activation date is set.",
+     "zh": "EIP-8483「Post-Quantum Material Registration」被列入 Hegotá 总表 EIP-8081 的「计划纳入」名单（2026-12-11 的提交）。验证者或区块构建者的执行层地址可以登记抗量子材料：验证者 80 字节、构建者 40 字节，以 leanXMSS 公钥开头。这是验证者和区块构建者的密钥登记，持币人不能因此用抗量子签名。两份 EIP 都还是草案，未定激活日期。",
+     "status": {
+      "en": "Scheduled for Inclusion in Hegotá per EIP-8081 (Draft); EIP-8483 is Draft; no activation date",
+      "zh": "依 EIP-8081 列入 Hegotá「计划纳入」（草案）；EIP-8483 为草案；未定激活日期"
+     },
+     "source_url": "https://github.com/ethereum/EIPs/commit/c4f09a4fa8e12556072091e93746f3af99767eff",
+     "extra_sources": [
+      "https://github.com/ethereum/EIPs/blob/f34250ba80bf6779e66a9784fde3b0782b5b5b31/EIPS/eip-8483.md"
+     ],
      "verified": true,
      "progress": false
     },
@@ -1024,7 +1041,9 @@
     "https://github.com/ethereum/EIPs/commit/e400af2874d6728bfd369f1851c24f250c8825f7",
     "https://pq.ethereum.org/",
     "https://github.com/ethereum/forkcast/blob/3d2b65b26befbfc768de8f9b51aa6f29a3f2513b/src/data/devnets/hegota-devnet-0.json",
-    "https://eips.ethereum.org/EIPS/eip-8558"
+    "https://eips.ethereum.org/EIPS/eip-8558",
+    "https://github.com/ethereum/EIPs/commit/c4f09a4fa8e12556072091e93746f3af99767eff",
+    "https://github.com/ethereum/EIPs/blob/f34250ba80bf6779e66a9784fde3b0782b5b5b31/EIPS/eip-8483.md"
    ],
    "network": {
     "probe": {
@@ -1061,7 +1080,7 @@
      "label": "EIP-8141"
     }
    ],
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-17",
    "migration": {
     "value": "planned",
     "en": "Ethereum's post-quantum plan moves accounts to post-quantum signatures through account abstraction and signature-verification precompiles; no activation date is set.",
@@ -1100,6 +1119,14 @@
     {
      "label": "EIP-8052 as merged (Draft), pinned to merge commit f06ef58",
      "url": "https://github.com/ethereum/EIPs/blob/f06ef587294d2b9ccef76f79e76d93bf374f0732/EIPS/eip-8052.md"
+    },
+    {
+     "label": "Commit c4f09a4: EIP-8483 added to Scheduled for Inclusion in EIP-8081 (11 Dec 2026)",
+     "url": "https://github.com/ethereum/EIPs/commit/c4f09a4fa8e12556072091e93746f3af99767eff"
+    },
+    {
+     "label": "EIP-8483 Post-Quantum Material Registration (Draft), pinned to commit f34250b of 16 Dec 2026",
+     "url": "https://github.com/ethereum/EIPs/blob/f34250ba80bf6779e66a9784fde3b0782b5b5b31/EIPS/eip-8483.md"
     },
     {
      "label": "EIP-8051 on eips.ethereum.org",
@@ -1156,7 +1183,8 @@
     }
    ],
    "searched": [
-    "2026-12-16: ethereum/EIPs pull requests #12904 (EIP-8558, merged 2026-12-15) and #12896 (EIP-8483 update, merged 2026-12-10); ethereum/pm issue 2322 (ACDC 193, 2026-12-10: EIP-8483 moved to Scheduled for Inclusion; both Orbit and PQ-Gasper continue in parallel)"
+    "2026-12-16: ethereum/EIPs pull requests #12904 (EIP-8558, merged 2026-12-15) and #12896 (EIP-8483 update, merged 2026-12-10); ethereum/pm issue 2322 (ACDC 193, 2026-12-10: EIP-8483 moved to Scheduled for Inclusion; both Orbit and PQ-Gasper continue in parallel)",
+    "2026-12-17: ethereum/EIPs commit c4f09a4 (EIP-8081, 2026-12-11 10:12 UTC) adds EIP-8483 to Scheduled for Inclusion; EIP-8081 on the default branch lists no EIP-8051 or EIP-8052; EIP-8483 at commit f34250b is Draft (created 2026-11-02)."
    ]
   },
   {

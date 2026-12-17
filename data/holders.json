@@ -21,8 +21,8 @@
    "zh": "协议层暂无：主网账户仍用 secp256k1 签名，ML-DSA 和 Falcon-512 验签预编译只是 EIP 草案。"
   },
   "signal": {
-   "en": "Watch for an activation date for the Hegotá upgrade, and whether EIP-8051 or EIP-8052 is scheduled in it.",
-   "zh": "关注 Hegotá 升级确定激活日期，以及 EIP-8051 或 EIP-8052 是否被排进去。"
+   "en": "Watch for an activation date for the Hegotá upgrade. It lists EIP-8483, a key registration for validators and builders, as Scheduled for Inclusion; both are still Draft. EIP-8051 and EIP-8052 are in none of its lists as of 17 December 2026.",
+   "zh": "关注 Hegotá 升级确定激活日期。该升级已把 EIP-8483（验证者和区块构建者的密钥登记）列为「计划纳入」，两者都还是草案。截至 2026-12-17，EIP-8051 和 EIP-8052 不在它的任何名单里。"
   },
   "action": {
    "en": "There is no post-quantum step to take now; the post-quantum work on consensus clients covers validator signatures, not holder accounts.",
