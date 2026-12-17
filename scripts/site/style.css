@@ -969,7 +969,7 @@ tbody.enter tr{animation:rowin 250ms ease both}
 #questions{contain-intrinsic-size:auto 460px}
 #how{contain-intrinsic-size:auto 435px}
 #chains{contain-intrinsic-size:auto 1380px}
-@media (max-width:640px){#chains{contain-intrinsic-size:auto 1550px}} /* 0.7.17: the watchlist block sits under the table */
+@media (max-width:640px){#chains{contain-intrinsic-size:auto 1650px}} /* 0.7.17: the watchlist block sits under the table */
 #timeline{contain-intrinsic-size:auto 430px}
 #data{contain-intrinsic-size:auto 312px}
 #charts{contain-intrinsic-size:auto 700px}
