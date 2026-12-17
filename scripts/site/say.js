@@ -185,6 +185,24 @@ const PQSay = (() => {
       q: fam ? z("其他链看中了哪一种：", "Which ones the others are looking at:") : k === n ? z("看看是哪几条：", "See which ones:") : z("其他链还要怎么升级：", "What the others still have to change:") };
   }
 
+  /* ---------- the ecosystem map (the maker's "Ecosystem map" style, 0.7.16) ----------
+     every blockchain in the data, in boxes by how far it has got. f: n chains, k of them supporting the signatures on the live
+     network, a of those from the first day; boxes [{k, ids, pre}] in the order of ECO_BOX, `pre` the ones whose main network is
+     not live. The box words are the reader's: nothing of our own stage names */
+  const ECO_BOX = () => ({ day: z("创世就抗量子", "Post-quantum from day one"), use: z("主网已经能用", "Usable on mainnet now"), test: z("测试网在跑", "On testnet"), prop: z("有正式提案", "Proposal published"), res: z("还在研究", "Researching"), none: z("暂无公开进展", "Nothing public yet") });
+  const ECO_KEYS = ["day", "use", "test", "prop", "res", "none"];
+  function eco(f) {
+    const { n, k, a } = f, b = k - a, W = ECO_BOX();
+    const h = k === 0 ? z(`${n} 条区块链里\n[没有一条]的主网支持抗量子签名`, `[None of ${n}] blockchains supports quantum-resistant signatures on the live network`)
+      : k === n ? z(`[${n} 条]区块链的主网\n都支持抗量子签名`, `[All ${n}] blockchains support quantum-resistant signatures on the live network`)
+      : z(`${n} 条区块链里，[${k} 条]的主网\n已经支持抗量子签名`, `[${k} of ${n}] blockchains support quantum-resistant signatures on the live network`);
+    const how = a && b ? z(`，${a} 条一上线就是，${b} 条是后来升级的`, `, ${a} from the first day and ${b} after an upgrade`) : "";
+    return { tone: "v", h, fig: { k: "eco", boxes: f.boxes.map((x) => ({ ...x, l: W[x.k] })), legend: z("虚线圈：主网还没上线", "Dashed ring: main network not live yet") },
+      t: k === 0 ? z(`${n} 条区块链里，还没有一条的主网支持抗量子签名。`, `None of ${n} blockchains supports quantum-resistant signatures on the live network yet.`)
+        : z(`${n} 条区块链里，${k} 条的主网已经支持抗量子签名${how}。`, `${k} of ${n} blockchains support quantum-resistant signatures on the live network${how}.`),
+      q: z("每条链走到哪一步，一张图看全：", "Every blockchain and how far it has got, in one picture:") };
+  }
+
   /* ---------- people, news, pages ---------- */
   /* the one place that picks which of a designer's schemes the image and the text name: the furthest round, a published standard
      before a drafted one, and when several tie all of them are named (sorted by name, so the order the caller has them in does not matter) */
@@ -227,7 +245,7 @@ const PQSay = (() => {
   }
   const logo = (g) => ({ k: "logo", g });
   const PAGE = {
-    home: big,
+    home: big, eco,
     chain: (f) => chain(f.c), cmp: (f) => compare(f.cs), view, list, group, des: designer, news,
     att: (f) => ({ tone: "no", h: z(`X 上聊量子和加密的帖子\n一周 [${f.a} 条]`, `[${f.a} posts] on X about quantum and crypto in one week`), sub: z(`是过去一年平均的 {${f.m} 倍}${f.p == null ? "" : `；比前 7 天${f.p < 0 ? "少" : "多"} ${Math.abs(f.p)}%`}`, `{${f.m} times} the average week of the past year${f.p == null ? "" : `, ${f.p < 0 ? "down" : "up"} ${Math.abs(f.p)}% on the 7 days before`}`), fig: { k: "bars", v: f.w || [] },
       t: z(`X 上聊量子和加密的帖子，一周 ${f.a} 条，是过去一年平均的 ${f.m} 倍${f.p == null ? "" : `，比前 7 天${f.p < 0 ? "少" : "多"} ${Math.abs(f.p)}%`}。`, `${f.a} posts on X about quantum and crypto in one week, ${f.m} times the average week of the past year${f.p == null ? "" : `, ${f.p < 0 ? "down" : "up"} ${Math.abs(f.p)}% on the 7 days before`}.`), q: z("以前哪几次也这么热：", "When else it ran this hot:") }),
@@ -328,5 +346,5 @@ const PQSay = (() => {
     return out;
   }
   const of = (f) => { const o = PAGE[f.t](f); return { ...o, post: post(o) }; };
-  return { of, desFacts, dzTop, faults, onSteps, chart: (id, o) => post(CHART[id](o)), post, xlen, X_MAX, X_LINK, JARGON, STEPS, plain, viewOf, can, half };
+  return { of, desFacts, ECO_KEYS, dzTop, faults, onSteps, chart: (id, o) => post(CHART[id](o)), post, xlen, X_MAX, X_LINK, JARGON, STEPS, plain, viewOf, can, half };
 })();

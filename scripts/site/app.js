@@ -346,7 +346,7 @@ const UI = {
     sf_exp: ["Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys; post-quantum keys run only on a testnet", "Accounts that have not switched to post-quantum keys", ""],
     mk_open: "Make an image", mk_open_view: "Make an image of this list", mk_open_chain: "Make an image of this chain", mk_mine: "Make one for your coin",
     mk_eyebrow: "Share", mk_title: "Make an image", mk_lede: "The page address is printed on the image.",
-    mk_kind: "Style", mk_kinds: { chain: "One chain", number: "Big number", flash: "News", compare: "Compare 2–4", gov: "Government timeline", designer: "Designer", overview: "Overview", attention: "Attention chart" }, mk_range: "Range", mk_ranges: { "2y": "2 years", "5y": "5 years", all: "Since 2018" }, mk_gran: "Interval", mk_grans: { w: "By week", m: "By month" },
+    mk_kind: "Style", mk_kinds: { chain: "One chain", number: "Big number", flash: "News", compare: "Compare 2–4", gov: "Government timeline", designer: "Designer", overview: "Overview", attention: "Attention chart", eco: "Ecosystem map" }, mk_range: "Range", mk_ranges: { "2y": "2 years", "5y": "5 years", all: "Since 2018" }, mk_gran: "Interval", mk_grans: { w: "By week", m: "By month" },
     mk_dz: "Designer", mk_dz_pick: "Type a name, then pick it", mk_dz_on: (n, a) => `Chosen: ${n}${a ? ` · ${a}` : ""}`, mk_dz_none: "No designer by that name: pick one from the list",
     mk_group: "Group by", mk_groups: { stage: "Stage", fam: "Signature family", use: "Usable today", cat: "Native or upgrading" },
     mk_num: "Number", mk_flash: "Which item", mk_flash_none: "No stage change in the last 30 days and no new progress in the last 7.", mk_fl_g: { stage: "Stage change", event: "New progress" },
@@ -695,7 +695,7 @@ const UI = {
     sf_exp: ["主网所有账户仍用传统签名", "主网所有账户仍用传统签名", "主网所有账户仍用传统签名", "主网所有账户仍用传统签名；抗量子密钥只在测试网上跑", "没有换成抗量子密钥的账户", ""],
     mk_open: "做一张图", mk_open_view: "把这份清单做成图", mk_open_chain: "给这条链做一张图", mk_mine: "给你的币也做一张",
     mk_eyebrow: "分享", mk_title: "做一张图", mk_lede: "图上会印上本页网址。",
-    mk_kind: "样式", mk_kinds: { chain: "单条链", number: "大数字", flash: "快讯", compare: "对比 2–4 条", gov: "政府时间表", designer: "设计者", overview: "总览", attention: "关注度曲线" }, mk_range: "时间范围", mk_ranges: { "2y": "近 2 年", "5y": "近 5 年", all: "2018 年起" }, mk_gran: "统计单位", mk_grans: { w: "按周", m: "按月" },
+    mk_kind: "样式", mk_kinds: { chain: "单条链", number: "大数字", flash: "快讯", compare: "对比 2–4 条", gov: "政府时间表", designer: "设计者", overview: "总览", attention: "关注度曲线", eco: "生态地图" }, mk_range: "时间范围", mk_ranges: { "2y": "近 2 年", "5y": "近 5 年", all: "2018 年起" }, mk_gran: "统计单位", mk_grans: { w: "按周", m: "按月" },
     mk_dz: "设计者", mk_dz_pick: "输入名字，再从列表里选", mk_dz_on: (n, a) => `已选：${n}${a ? ` · ${a}` : ""}`, mk_dz_none: "没有这个名字的设计者，请从列表里选",
     mk_group: "分组", mk_groups: { stage: "阶段", fam: "签名家族", use: "今天能不能用", cat: "原生还是升级中" },
     mk_num: "数字", mk_flash: "哪一条", mk_flash_none: "近 30 天没有阶段变化，近 7 天也没有新进展。", mk_fl_g: { stage: "阶段变化", event: "新进展" },
@@ -5114,7 +5114,7 @@ function renderFix() {
 
 /* /make/: the image maker (requirement §2: six styles over one drawer, 专页 12-10). The page is plain HTML until it opens;
    then app.js loads cards.js (and its fonts) and draws */
-const MK = { kinds: ["chain", "number", "flash", "compare", "gov", "designer", "overview", "attention"], scopes: ["top20", "native", "pick"], groups: ["stage", "fam", "use", "cat"], sizes: ["x", "tg"],
+const MK = { kinds: ["chain", "number", "flash", "compare", "gov", "designer", "overview", "attention", "eco"], scopes: ["top20", "native", "pick"], groups: ["stage", "fam", "use", "cat"], sizes: ["x", "tg"],
   max: { overview: 40, compare: 4, chain: 1 }, min: { overview: 1, compare: 2, chain: 1 },
   old: { tier: "overview", list: "overview", card: "chain" } }; /* addresses made before the six styles open the same image */
 const mkPicks = (k) => k === "chain" || k === "compare"; /* styles that always use the reader's own chains */
@@ -5165,11 +5165,22 @@ function mkLanding(st) {
   if (st.k === "gov") return `${D.site_url}official/`;
   if (st.k === "designer") return `${D.site_url}designers/${st.p}/`;
   if (st.k === "attention") return attLink(st.r, st.i);
+  if (st.k === "eco") return D.site_url; /* the home page, where the table of every chain is */
   if (st.k === "compare") { const t = new Set(top20().map((c) => c.id)); return st.c.length === 2 && st.c.every((id) => t.has(id)) ? `${D.site_url}compare/${st.c.join("-vs-")}/` : `${D.site_url}compare/?c=${st.c.map(mkShort.of).join(",")}`; }
   if (st.s === "top20") return D.site_url + "view/top-20/";
   if (st.s === "native") return D.site_url + "view/cat-native/";
   /* the picked chains' own overview, at its shortest address (专页 12-10: a card never sends the viewer to the maker) */
   return `${D.site_url}view/?c=${st.c.map(mkShort.of).join(",")}`;
+}
+/* 0.7.16: the ecosystem map's facts: every chain of the data, in the boxes of PQSay (say.js, ECO_KEYS) by how far it has got, from the
+   stage and the category of our own data and nothing else. A chain whose main network is not live is placed by its stage, never
+   in the two boxes of what is usable, and is listed in `pre` (the picture rings it). In a box: market cap rank, then name */
+function ecoFacts() {
+  const live = (c) => c.category !== "pre_mainnet", rk = (a, b) => (a.rank == null) - (b.rank == null) || (a.rank || 0) - (b.rank || 0) || name(a).localeCompare(name(b), lang);
+  const key = (c) => { const s = live(c) ? c.stage : Math.min(c.stage, 3); return s >= 4 ? (c.category === "native" ? "day" : "use") : ["none", "res", "prop", "test"][s]; };
+  const boxes = PQSay.ECO_KEYS.map((k) => { const cs = D.chains.filter((c) => key(c) === k).sort(rk); return { k, ids: cs.map((c) => c.id), pre: cs.filter((c) => !live(c)).map((c) => c.id) }; });
+  const a = boxes[0].ids.length;
+  return { t: "eco", n: D.chains.length, k: a + boxes[1].ids.length, a, boxes };
 }
 /* what the chosen image says, as facts for PQSay; the chains of an overview go by market cap */
 function mkFacts(st) {
@@ -5182,6 +5193,7 @@ function mkFacts(st) {
   if (st.k === "gov") { const ms = D.gov.find((g) => g.id === "us-nist").ms, y = (k) => Math.max(...ms.filter((m) => m.kind === k).map((m) => m.year)); return { t: "of", y0: y("deprecated"), y: y("disallow") }; }
   if (st.k === "designer") { const d = mkDz().find((x) => x[2] === st.p); return dzFacts(d[0], d[3], d[4].length); }
   if (st.k === "attention") return attFacts(st.r, st.i);
+  if (st.k === "eco") return ecoFacts();
   if (st.k === "number") {
     if (st.n === "use") return v("view-use", cap((c) => c.stage >= 4));
     if (st.n === "native") return v("cat-native", cap((c) => c.category === "native"));

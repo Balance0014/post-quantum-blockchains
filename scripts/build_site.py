@@ -2516,7 +2516,7 @@ def indexed_pairs(views):
 # 0.7.5: the marker pages the owner counts in Cloudflare Web Analytics (requirement §5): images made, arrivals from X and Telegram
 # 专页 12-10: every way a thing leaves the site counts, by what it is (a maker style, a ready news image, or a page shared from
 # its menu) and how it left: /_/made/<style>/<kind>/
-MADE_STYLES = ('chain', 'number', 'flash', 'compare', 'gov', 'overview', 'page', 'attention')
+MADE_STYLES = ('chain', 'number', 'flash', 'compare', 'gov', 'overview', 'page', 'attention', 'eco')
 MADE_KINDS = ('download', 'image', 'text', 'share', 'x', 'tg', 'reddit', 'linkedin', 'link', 'cite', 'embed')
 MARKERS = ('from/x', 'from/tg') + tuple(f'made/{s}/{k}' for s in MADE_STYLES for k in MADE_KINDS)
 
