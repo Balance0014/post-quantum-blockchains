@@ -122,6 +122,11 @@ jobs:
             echo '```'
           } > "$RUNNER_TEMP/invalid.md"
           gh issue create --title "Patrol data failed the checks $(date -u +%F)" --body-file "$RUNNER_TEMP/invalid.md"
+      - name: Submissions - re-check each open one, keep its reply and label up to date, alert on one nobody answered in 36 hours (scripts/intake.py; changes no status)
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 -B scripts/intake.py --daily --report "$RUNNER_TEMP/intake.md"
       - name: Open one issue with what a person must check today
         if: always()
         env:
@@ -148,6 +153,7 @@ jobs:
           [ -s "$r/official.md" ] && { cat "$r/official.md" >> "$body"; judge=1; }
           [ -s "$r/sources.md" ] && { echo "" >> "$body"; cat "$r/sources.md" >> "$body"; judge=1; }
           [ -s "$r/proposals.md" ] && { echo "" >> "$body"; cat "$r/proposals.md" >> "$body"; judge=1; }
+          [ -s "$r/intake.md" ] && { echo "" >> "$body"; cat "$r/intake.md" >> "$body"; judge=1; }
           # the list of chains not marked running repeats every day, so on its own it opens no issue
           if [ "$judge" = 0 ]; then echo "Nothing to check today."; exit 0; fi
           { echo ""; echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; } >> "$body"

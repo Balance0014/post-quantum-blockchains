@@ -6,6 +6,32 @@ The project dataset started with the data behind the two October 23, 2026 maps a
 
 Projects with testnets, demonstrations or opt-in features can be included when those limits are explicit. A new submission does not need to claim whole-chain post-quantum security.
 
+## The listing bar
+
+Listing is free, is not for sale and is not a recommendation or a rating. The same rules are on the site at <https://balance0014.github.io/post-quantum-blockchains/listing/>.
+
+**Who it applies to.** Every project outside the top 200 coins by market cap on CoinGecko, whether its team submitted it, someone else did, or we found it, and whether it is new or already listed. Projects in the top 200 are collected by us and do not go through this. A project listed while it was in the top 200 keeps its place if it later drops out.
+
+**Listed.** All five must be true:
+
+1. The code is public, and it is clear which running network it belongs to.
+2. Mainnet has run for 90 days in a row, and anyone can check that at any time.
+3. At least one proof anyone can check comes from outside the project: an external audit, a third-party block explorer or independently run nodes, public support from a third-party mining pool, or a market for the coin on an exchange that CoinGecko tracks.
+4. The person submitting can speak for the project: they put one line we give them (`pqb-verify-<issue number>`) on the project's website or in its official code repository. This applies only when the project's own team submits; for a submission by someone else, or a project we found, the page says "not submitted by the project".
+5. It says who is responsible, whether there was a presale and how many tokens the team kept. A project with no team says "no project team" and gives the source. What we cannot find in public sources counts as not met.
+
+**Declined at once** (any one): it promises returns; it rewards people with coins or deposits for each person they bring in, or pays through several levels of referrals (airdrop points for referrals are not that, but the page says so); it pretends to be another project; it has a credible record of fraud; it calls our listing a certificate, an endorsement or proof of security. The reply names the rule. A declined project can appeal once with a new source and gets an answer within 3 days; it is not reviewed again without something new.
+
+**Watchlist.** A project that hits no decline rule but does not meet all five is under watch: its page stays up, marked "Under watch" with what is missing, and it is not counted in any table, chart or total. When the missing points are met and checked, it is listed. A project still short after 90 days under watch is checked once more and removed if nothing has changed.
+
+**Removal.** A listed or watched project that hits a decline rule is removed the same day. The Changes page records the fact and its source, nothing without a clear source, and the old address shows a short note instead of an error. Removed projects are recorded in `data/removed.json`.
+
+**Wallets, code libraries and papers** are not networks: the 90-day rule does not apply and they go to the [resources list](resources.md).
+
+**Where each result shows up.** Listed: the main table, the project's page and the Changes page. Under watch: the Watchlist block below the main table and the project's page. Removed: the Changes page and the project's old address. Declined: not on the site; the reply on the issue names the rule.
+
+**In the data.** Each chain in `data/chains.json` may carry `listing`: `{"status": "listed" | "watch", "since": date, "missing": ["code", "mainnet_90d", "independent", "represents", "disclosure"], "note": {en, zh}}`. A chain without it is listed. Every count, table, chart, picker, image, sitemap and text file on the site takes its chains from one function, `scripts/listing.py`; only a person changes a status. A chain under watch that climbs into the top 200 is listed for review in the daily report; nothing changes by itself.
+
 ## Evidence
 
 - Use original standards and algorithm specifications for parameter sizes and standardization status.

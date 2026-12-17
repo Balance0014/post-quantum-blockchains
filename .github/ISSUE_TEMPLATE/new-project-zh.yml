@@ -7,6 +7,8 @@ body:
     attributes:
       value: |
         感谢提交。提交后会马上收到一条自动回复（检查链接、查重），维护者 2 天内回复，一般 3 天内给出审核结果。每条说法都会先对照出处核实再收录，条目上会写明核对日期。收录免费，不收钱。收录标准见[这里](https://github.com/Balance0014/post-quantum-blockchains#submit-a-project)。中英文都可以填。
+
+        **规则简述。** 收录免费、买不到，也不代表推荐或评级。市值前 200 以外的项目，五条同时满足才正式收录：（1）代码公开，且说得清对应哪个正在运行的网络；（2）主网连续运行满 90 天；（3）至少有一个项目方以外、任何人能查到的证明：外部审计、第三方浏览器或独立运行的节点、第三方矿池的公开支持，或在 CoinGecko 收录的交易所里有这个币的市场；（4）你能代表项目：提交后会给你一句话，请放在官网或官方代码仓库（你不是项目团队的，不用做这条）；（5）写明谁负责、有没有预售、团队留了多少币（公开资料里找不到的，算没齐）。满足一部分的项目会进公开的观察名单，标「观察中」。承诺收益、按拉人头给奖励、冒充别的项目、有可信的诈骗记录、把我们的收录说成认证或背书的，会被直接拒绝。我们只审核满足条件的提交，不承诺一定收录。你提交的 issue 上的标签会一直显示走到了哪一步。[完整规则](https://balance0014.github.io/post-quantum-blockchains/listing/)
   - type: input
     id: name
     attributes:
@@ -76,6 +78,30 @@ body:
     attributes:
       label: 局限和仍依赖传统密码的部分
       description: 还在用传统密码的部分（旧账户、共识密钥、跨链桥、回退方案），或这个功能的使用条件。
+    validations:
+      required: true
+  - type: input
+    id: responsible
+    attributes:
+      label: 谁负责这个项目？
+      description: 写明团队或公司。没有项目团队的，写「没有项目方」并给出处。
+      placeholder: "Example Labs Ltd，或：没有项目方（出处：https://…）"
+    validations:
+      required: true
+  - type: input
+    id: presale
+    attributes:
+      label: 预售和团队留币
+      description: 有没有预售？团队留了多少币？
+      placeholder: "没有预售；团队留了 10%（出处：https://…）"
+    validations:
+      required: true
+  - type: input
+    id: mainnet
+    attributes:
+      label: 主网上线日期
+      description: "年-月-日，例如 2026-03-01。钱包、代码库、标准、论文没有主网，写「无」。"
+      placeholder: "2026-03-01"
     validations:
       required: true
   - type: dropdown

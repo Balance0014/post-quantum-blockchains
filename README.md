@@ -100,9 +100,15 @@ Building with post-quantum cryptography, or know a project that is? [Open a subm
 - A public primary source for each claim: release notes, a specification, governance records or code pinned to a commit. An announcement or press coverage isn't enough on its own.
 - A clear status: on by default on mainnet, opt-in on mainnet, testnet, demo or planned. Planned work is listed as planned.
 
+**The listing bar**
+
+**The rules, in short.** Listing is free, not for sale, and not a recommendation or a rating. Outside the top 200 coins, a project is listed only when all five are true: (1) its code is public and clearly belongs to the running network; (2) mainnet has run for 90 days in a row; (3) at least one proof anyone can check comes from outside the project: an external audit, a third-party explorer or independently run nodes, public support from a third-party mining pool, or a market for the coin on an exchange that CoinGecko tracks; (4) you can speak for the project: you will get one line to put on the project's website or official code repository (not needed if you are not on the project's team); (5) it says who is responsible, whether there was a presale and how many tokens the team kept (what we cannot find in public sources counts as missing). A project that meets some of them goes on a public watchlist, marked "Under watch". A project is declined if it promises returns, rewards people for bringing in others, pretends to be another project, has a credible fraud record, or calls our listing a certificate or an endorsement. We only review submissions that meet the bar, and we make no promise to list one. The label on your issue always shows where it stands. [The full rules](https://balance0014.github.io/post-quantum-blockchains/listing/)
+
+**Where each result shows up.** Listed: the main table, the project's page and the [Changes](https://balance0014.github.io/post-quantum-blockchains/changes/) page. Under watch: the Watchlist block below the main table, and the project's page, marked "Under watch". Removed: the Changes page, and the project's old address, which shows a short note. Declined: not on the site; the reply on your issue names the rule.
+
 **How review works**
 
-- You get an automatic reply that checks your links and looks for an existing entry. A maintainer replies within 2 days; a review decision usually comes within 3 days.
+- You get an automatic reply at once. It checks your links, looks for an existing entry, checks the required answers and the mainnet date, and gives you the line to put on the project's website. The label on your issue shows the current step. A maintainer replies within 2 days; a review decision usually comes within 3 days.
 - Every claim is checked against its sources before it's added, and the entry records the date it was checked.
 - Accepted entries appear in the [project comparison](docs/projects.md), the CSV and both charts, which are redrawn from the data, and the change is noted in the [changelog](CHANGELOG.md).
 - Listing is free and isn't for sale. Entries describe what is deployed; they aren't scores or endorsements.

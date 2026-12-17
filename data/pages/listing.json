@@ -29,8 +29,8 @@
    "body": [
     {
      "p": {
-      "en": "Every project outside the top 200 coins by market cap on CoinGecko, whether it was submitted by its team, by someone else or found by us, and whether it is new or already listed. Projects in the top 200 are collected by us and do not go through this.",
-      "zh": "市值（CoinGecko）前 200 以外的所有项目，不管是项目方自己提交的、别人代提的，还是我们自己发现的，也不管是新的还是已收录的。前 200 由我们主动收录，不走这套规则。"
+      "en": "Every project outside the top 200 coins by market cap on CoinGecko, whether it was submitted by its team, by someone else or found by us, and whether it is new or already listed. Projects in the top 200 are collected by us and do not go through this. A project listed while it was in the top 200 keeps its place if it later drops out.",
+      "zh": "市值（CoinGecko）前 200 以外的所有项目，不管是项目方自己提交的、别人代提的，还是我们自己发现的，也不管是新的还是已收录的。前 200 由我们主动收录，不走这套规则。因为当时在前 200 而收录、后来掉出去的，保留。"
      }
     },
     {
@@ -65,16 +65,16 @@
        "zh": "2. 主网连续运行满 90 天，任何人随时可以核对。"
       },
       {
-       "en": "3. At least one proof from outside the project: a third-party block explorer, an independently run node, an external audit, or a listing on a well-known exchange.",
-       "zh": "3. 至少有一个不属于项目方的证明：第三方区块浏览器、独立运行的节点、外部审计，或知名交易所上架，任一即可。"
+       "en": "3. At least one proof from outside the project that anyone can check: an external audit, a third-party block explorer or independently run nodes, public support from a third-party mining pool, or a market for the coin on an exchange that CoinGecko tracks.",
+       "zh": "3. 至少一个不属于项目方、任何人能查到的证明：外部审计、第三方区块浏览器或独立运行的节点、第三方矿池的公开支持，或在 CoinGecko 收录的交易所里有这个币的市场。"
       },
       {
        "en": "4. The person submitting can speak for the project: they put one line we give them (pqb-verify-<issue number>) on the project's website or in its official code repository. This applies only when the project's own team submits. For a submission by someone else, or a project we found ourselves, the page says \"not submitted by the project\".",
        "zh": "4. 提交人能代表项目：在官网或官方代码仓库放我们给的一句验证语（pqb-verify-<issue 编号>）。只适用于项目方自己提交；别人代提或我们自己发现的项目不适用，页面会写明「非项目方提交」。"
       },
       {
-       "en": "5. It says who is responsible, whether there was a presale, and how many tokens the team kept. A project with no team says \"no project team\" and gives the source.",
-       "zh": "5. 写明谁负责、有没有预售、团队留了多少币。没有团队的项目写「没有项目方」并给出处。"
+       "en": "5. It says who is responsible, whether there was a presale and how many tokens the team kept. A project with no team says \"no project team\" and gives the source. What we cannot find in public sources counts as not met.",
+       "zh": "5. 写明谁负责、有没有预售、团队留了多少币。没有团队的项目写「没有项目方」并给出处。公开资料里找不到的，算没齐。"
       }
      ]
     },
@@ -102,8 +102,12 @@
     {
      "list": [
       {
-       "en": "The project promises returns or pays for recruiting people.",
-       "zh": "承诺收益或拉人头。"
+       "en": "The project promises returns.",
+       "zh": "承诺收益。"
+      },
+      {
+       "en": "It rewards people with coins or deposits for each person they bring in, or pays through several levels of referrals. (Airdrop points for referrals are not that, but the page says so.)",
+       "zh": "按拉来的人给币或存款奖励，或多层返利。（空投拉新送积分不算，但页面会如实写明。）"
       },
       {
        "en": "It pretends to be another project.",
