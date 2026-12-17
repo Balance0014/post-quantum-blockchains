@@ -5779,7 +5779,8 @@ const fdIndexURL = () => { const s = document.querySelector('script[src*="assets
 /* the chains: all of them already in the page, or the index file (once) */
 function fdChains() {
   if (FD.list) return Promise.resolve(FD.list);
-  if ((D.chains || []).length >= D.chain_count && (D.chains[0] || {}).pinyin) return Promise.resolve((FD.list = D.chains));
+  /* the chains in the page are the listed ones: a page that also carries the watchlist takes the index, which has both, with their stage and the watch mark */
+  if ((D.chains || []).length >= D.chain_count && (D.chains[0] || {}).pinyin && !(D.watch || []).length) return Promise.resolve((FD.list = D.chains));
   if (!FD.ask) FD.ask = fetch(fdIndexURL()).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((j) => { FD.list = j; return j; }).catch(() => { FD.ask = null; FD.list = []; return []; });
   return FD.ask;
 }

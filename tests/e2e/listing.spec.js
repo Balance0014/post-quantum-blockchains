@@ -44,6 +44,20 @@ test.describe('watchlist', () => {
     await expect(page.locator('meta[name=robots]')).toHaveCount(0);
   });
 
+  test('Cmd+K finds a watch chain and shows its Under watch badge, on the home page and on a chain page', async ({ page, u, lang }) => {
+    for (const path of ['', 'chains/bitcoin/']) {
+      await page.goto(u(path));
+      await page.keyboard.press('ControlOrMeta+KeyK');
+      await page.locator('#fd-q').fill('zetaphy');
+      const row = page.locator('#fd-l [role=option]', { hasText: 'ZETAPHY' }).first();
+      await expect(row, path || 'home').toBeVisible();
+      await expect(row.locator('.fd-w')).toHaveText(lang === 'zh' ? '观察中' : 'Under watch');
+      await expect(row.locator('b.gs')).not.toHaveClass(/sundefined/); // the stage mark is the chain's own
+      await row.click();
+      await expect(page).toHaveURL(/chains\/zetaphy\//);
+    }
+  });
+
   test('search finds a watch chain and tags it', async ({ page, u, lang }) => {
     await page.goto(u(''));
     const q = page.locator('input[type=search], #q').first();
