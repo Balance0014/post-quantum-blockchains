@@ -2531,6 +2531,31 @@ function initFit() {
     if (window.ResizeObserver) new ResizeObserver(go).observe(c); else addEventListener("resize", go);
   });
 }
+/* 0.7.15: from a list to a chain page the clicked chain's logo and name move into the page heading (cross-document view transition; the stylesheet
+   turns navigation:auto on only without reduced motion). Only the clicked row's logo and name carry a view-transition-name, set at the click and
+   cleared when the page is shown again; the chain page heading carries the same two names (style.css). A browser without view transitions just
+   navigates. Back is the browser's ordinary crossfade: reversing it needs a script that runs before the first paint, and the home page has no
+   room for one (tests/test_page_size.py). */
+if (!PRE && "startViewTransition" in document) (function () {
+
+  var R = /\/chains\/([^\/?#]+)\/?$/, N = ["chain-logo", "chain-name"];
+  var still = function () { return matchMedia("(prefers-reduced-motion: reduce)").matches; };
+  var clear = function () { document.querySelectorAll("[data-vt]").forEach(function (e) { e.style.viewTransitionName = ""; e.removeAttribute("data-vt"); }); };
+  var mark = function (e, n) { clear(); if (e) { e.style.viewTransitionName = n; e.setAttribute("data-vt", n); } };
+  var pick = function (a, id) {
+    var root = a.closest("tr, li, .nmr, .card") || a, all = [].slice.call(a.querySelectorAll(".cic")).concat([].slice.call(root.querySelectorAll(".cic")));
+    var logo = all.filter(function (i) { return a.contains(i) || (i.tagName === "IMG" && (i.getAttribute("src") || "").indexOf("/icons/" + id + ".png") > -1); })[0];
+    var name = a.querySelector(":scope > span:not(.cic)") || a;
+    return [logo, name];
+  };
+  var apply = function (a, id) { var p = pick(a, id); clear(); if (p[0] && p[0] !== p[1] && !p[0].contains(p[1]) && !p[1].contains(p[0])) { [p[0], p[1]].forEach(function (e, i) { e.style.viewTransitionName = N[i]; e.setAttribute("data-vt", N[i]); }); } else if (p[1]) { mark(p[1], N[1]); } };
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || still()) return;
+    var a = e.target.closest && e.target.closest("a[href]"), m = a && !a.target && a.origin === location.origin && R.exec(a.pathname);
+    if (m && !document.querySelector(".dhead h1 > .dh-n") && a.closest("main, #app, .page") && !a.closest("header, nav")) apply(a, m[1]); /* a chain page already carries the two names; the header is not a list */
+  }, true);
+  addEventListener("pageshow", clear);
+})();
 /* motion: charts grow the first time they scroll into view (transform and opacity only); 0.7.15: also a line that draws left to right and
    key numbers that count up. Once per page view: a page whose motion has played in this view (Back, a filter, a language switch) shows its final
    state at once. The HTML always holds the final values; nothing here changes a box's size. */
