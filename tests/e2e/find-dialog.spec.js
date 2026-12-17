@@ -132,7 +132,7 @@ test.describe('Search from anywhere', () => {
     const hint = () => btn.evaluate((e) => ({ d: getComputedStyle(e, '::after').display, c: getComputedStyle(e, '::after').content, i: getComputedStyle(e, '::before').display }));
     const h = await hint();
     if (phone) {
-      expect(h.d).toBe('none');
+      expect(h.c, 'no key hint on a phone').not.toMatch(/K/);
       expect(h.i, 'an icon in place of the words').toBe('block');
       const r = await btn.boundingBox();
       expect(r.width).toBeGreaterThanOrEqual(44);
