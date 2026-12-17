@@ -692,6 +692,7 @@ test.describe('The address X gets', () => {
           expect(url, `${k} url value`).toBe(canon);
         }
       } else {
+        await expect(page.locator('#mk-x')).toHaveAttribute('href', /x\.com\/intent\/post/);
         const x = new URL(await page.locator('#mk-x').getAttribute('href')).searchParams.get('url'), canonMake = await page.locator('link[rel="canonical"]').getAttribute('href');
         expect(x).not.toContain('via=');
         expect(x.startsWith(canonMake.replace(/make\/$/, '')), 'the maker links to a page of the site').toBe(true);

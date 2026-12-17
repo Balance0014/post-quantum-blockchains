@@ -7,8 +7,8 @@
 //    out of search engines; the general pages (/view/?…, /compare/?c=…) show any other combination. Two things are for search
 //    (12-16): the pairs among the six largest chains (/compare/bitcoin-vs-ethereum/) and the status list at /view/.
 //  - "Report an error" on a chain page opens the existing correction form with the chain and the page already filled in.
-//  - A link shared to X or Telegram carries ?via=x / ?via=tg: the landing page counts one visit to /_/from/x/ (or tg) and
-//    removes the marker from the address bar. Making an image counts one visit to /_/made/.
+//  - An old link marked ?via=x / ?via=tg (0.7.5 to 0.7.14 shared links carried it; now they are the plain address) still counts one visit to
+//    /_/from/x/ (or tg) and the page removes the marker from the address bar. Making an image counts one visit to /_/made/.
 const { test, expect } = require('./helpers');
 
 const canvas = (page) => page.evaluate(() => { const c = document.getElementById('mk-cv'); return [c.width, c.height]; });
