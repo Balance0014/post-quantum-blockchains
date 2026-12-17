@@ -733,7 +733,7 @@
      "date": "2026-12-11",
      "type": "proposal",
      "grade": "primary",
-     "name": "EIP-8483 Post-Quantum Material Registration is listed as Scheduled for Inclusion in EIP-8081, the Hegotá meta EIP (commit of 11 Dec 2026). It lets the execution address of a validator or builder register post-quantum material: 80 bytes for a validator, 40 for a builder, starting with a leanXMSS public key. It is a key registration for validators and builders, not a way for holders to sign with post-quantum signatures. Both EIPs are Draft; no activation date is set.",
+     "name": "EIP-8483 Post-Quantum Material Registration is listed as Scheduled for Inclusion in EIP-8081, the Hegotá meta EIP (commit of 11 Dec 2026). It lets the execution address of a validator or builder register post-quantum material: 80 bytes for a validator, 40 for a builder, starting with a leanXMSS public key. This covers validator and builder keys only; it gives holders no way to sign with post-quantum signatures. Both EIPs are Draft; no activation date is set.",
      "zh": "EIP-8483「Post-Quantum Material Registration」被列入 Hegotá 总表 EIP-8081 的「计划纳入」名单（2026-12-11 的提交）。验证者或区块构建者的执行层地址可以登记抗量子材料：验证者 80 字节、构建者 40 字节，以 leanXMSS 公钥开头。这是验证者和区块构建者的密钥登记，持币人不能因此用抗量子签名。两份 EIP 都还是草案，未定激活日期。",
      "status": {
       "en": "Scheduled for Inclusion in Hegotá per EIP-8081 (Draft); EIP-8483 is Draft; no activation date",

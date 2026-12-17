@@ -5036,7 +5036,7 @@ function renderVerify() {
     <h1>${esc(L("vf_title"))}</h1><p class="lede" data-desc>${esc(L("vf_p"))}</p>
     <form class="vf-f" id="vf-f" novalidate><label for="vf-q">${esc(L("vf_label"))}</label><div class="vf-r"><input id="vf-q" class="mono" type="text" autocomplete="off" spellcheck="false" placeholder="v${esc(D.release.data_version)}-C03">
       <button class="btn primary" type="submit">${esc(L("vf_go"))}</button></div><p class="vf-m" id="vf-m" role="alert" hidden></p></form>
-    <h2>${esc(L("vf_list"))}</h2><ul>${[...D.archs.slice().reverse().reduce((g, x) => g.set(x.date, [...(g.get(x.date) || []), x]), new Map())].map(([d, xs]) => `<li>${esc(fmtDate(d))}${CO()}${xs.map((x) => `<a class="mono" href="${href(`v/${x.v}/`)}">v${esc(x.v)}</a>`).join(lang === "zh" ? "、<wbr>" : ", ")}</li>`).join("")}</ul>
+    <h2 id="vf-l">${esc(L("vf_list"))}</h2><nav class="vf-nav" aria-labelledby="vf-l"><ul>${[...D.archs.slice().reverse().reduce((g, x) => g.set(x.date, [...(g.get(x.date) || []), x]), new Map())].map(([d, xs]) => `<li>${esc(fmtDate(d))}${CO()}${xs.map((x) => `<a class="mono" href="${href(`v/${x.v}/`)}">v${esc(x.v)}</a>`).join(lang === "zh" ? "、<wbr>" : ", ")}</li>`).join("")}</ul></nav>
   </article></div>`);
   if (PRE) return;
   document.getElementById("vf-f").addEventListener("submit", (e) => {

@@ -983,8 +983,8 @@ def fit_text(text, room, lang):
 
 
 # 0.7.18: the search description (meta name="description") is 110 to 160 characters in English and 50 to 90 in Chinese (what
-# Bing and Google show; Bing calls shorter ones too short). The page's intro stays as it is for og:description, twitter:description
-# and the structured data. A longer intro gives its whole sentences that fit; a shorter one gets the sentences below added,
+# Bing and Google show; Bing calls shorter ones too short). og:description and twitter:description are the same text (validate.py --site); the
+# structured data keeps the page's intro. A longer intro gives its whole sentences that fit; a shorter one gets the sentences below added,
 # most specific first, each only if it still fits. Every sentence says only what the page or the data already says.
 META_RANGE = {'en': (110, 160), 'zh': (50, 90)}
 META_TAILS = {  # page type -> (English, Chinese) sentences; {d} is the data date
@@ -3086,7 +3086,7 @@ def main():
         lds = [dict(x, description=desc, **({'name': title} if x.get('name') == '' else {})) if 'description' in x else x
                for x in (ld if isinstance(ld, list) else [ld] if ld else [])]
         fill = {
-            'html_lang': 'zh-Hans' if lang == 'zh' else 'en', 'title': esc(title), 'description': esc(desc), 'meta_description': esc(meta_description(desc, lang, rel, asof)),
+            'html_lang': 'zh-Hans' if lang == 'zh' else 'en', 'title': esc(title), 'meta_description': esc(meta_description(desc, lang, rel, asof)),
             'canonical': ORIGIN + path_for(lang, rel), 'url_en': ORIGIN + path_for('en', rel), 'url_zh': ORIGIN + path_for('zh', rel),
             'brand': esc(t['brand']), 'og_locale': t['og_locale'], 'base': base, 'v': version, 'home': path_for(lang, ''),
             'alt': d['alt'], 'alt_lang': 'zh-Hans' if other == 'zh' else 'en', 'other_lang': t['other_lang'],

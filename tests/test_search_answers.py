@@ -322,7 +322,7 @@ class SearchAnswers(unittest.TestCase):
         self.assertEqual(indexable, first | second)
 
     def test_search_descriptions_have_a_useful_length(self):
-        # English 110 to 160 characters, Chinese 50 to 90 (B.META_RANGE), for every indexable page; og:description keeps the intro
+        # English 110 to 160 characters, Chinese 50 to 90 (B.META_RANGE), for every indexable page; og: and twitter: say the same (validate.py --site)
         # Exceptions: one sentence that carries two dates; cut shorter it would lose one of them, so it stays whole
         keep = {O + 'official/': 'one sentence with the 2030 and 2035 dates', O + 'zh/official/': 'one sentence with the 2030 and 2035 dates'}
         seen = {}
