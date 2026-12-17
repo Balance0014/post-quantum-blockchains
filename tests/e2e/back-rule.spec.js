@@ -74,7 +74,7 @@ const PAGES = [
   } },
   { name: 'attention', path: 'attention/', open: true, pick: async (page) => [await choose(page, '.att-ctl [data-range]'), await choose(page, '.att-ctl [data-range]'), await choose(page, '.att-ctl [data-range]'),
     await choose(page, '.att-ctl [data-range]'), await choose(page, '.att-ctl [data-range]'), await choose(page, '.att-ctl [data-range]')] },
-  { name: 'milestones', path: 'milestones/', open: true, shownFault: 'FOUND 12-17, NOT FIXED: after All, 3 months, then 2 years again, Back shows "All" pressed while the address is the plain one (the address and the page disagree)', pick: async (page) => [await choose(page, '#app [data-rng]'), await choose(page, '#app [data-rng]'), await choose(page, '#app [data-rng]'),
+  { name: 'milestones', path: 'milestones/', open: true, pick: async (page) => [await choose(page, '#app [data-rng]'), await choose(page, '#app [data-rng]'), await choose(page, '#app [data-rng]'),
     await choose(page, '#app [data-rng]'), await choose(page, '#app [data-rng]'), await choose(page, '#app [data-rng]')] },
   { name: 'compare', path: 'compare/', pick: async (page) => {
     const add = async (n) => { await page.locator('#cmp-q').fill(n); await page.locator('#cmp-q').press('Enter'); await page.waitForTimeout(250); return true; };
@@ -123,8 +123,7 @@ for (const pg of PAGES) {
     await page.waitForTimeout(200);
     if (pathOf(page) === from) {
       expect(page.url(), 'Back shows the arrival address').toBe(arrival);
-      if (!pg.shownFault) expect(await shown(page), 'Back shows the page as it was on arrival, not only its address').toBe(arrivalShown);
-      else test.info().annotations.push({ type: 'known fault', description: pg.shownFault });
+      expect(await shown(page), 'Back shows the page as it was on arrival, not only its address').toBe(arrivalShown);
       if (chosen !== arrival) {
         await page.goForward();
         await page.waitForTimeout(200);
