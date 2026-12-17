@@ -177,16 +177,16 @@
     {
      "list": [
       {
-       "en": "At once: an automatic reply with the checks it ran (do the links open, is the name already used, are the required answers filled in, is the mainnet date 90 days old) and your verification line. The checks state facts only; they decide nothing.",
-       "zh": "当场：机器人自动回复，写明做了哪些初查（链接能不能打开、名字有没有重复、必填是否齐、主网日期够不够 90 天），并给出验证语。初查只写事实，不做结论。"
+       "en": "At once: one automatic reply with the checks it ran (do the links open, is the name already used, are the required answers filled in, is the mainnet date 90 days old) and your verification line. The checks state facts only; they decide nothing. When you edit the issue or add new links, this same reply is updated, not posted again.",
+       "zh": "当场：机器人自动回复一次，写明做了哪些初查（链接能不能打开、名字有没有重复、必填是否齐、主网日期够不够 90 天），并给出验证语。初查只写事实，不做结论。你编辑提交内容或追评补了新链接，更新的是这一条回复，不会重发。"
       },
       {
-       "en": "Every day we read new submissions, and the check runs again when you edit the issue or add a reply with new links. A person replies within 2 days, and a decision usually comes within 3 days.",
-       "zh": "每天我们都会看新的提交；你编辑提交内容或追评补了新链接，初查会自动再跑一次。2 天内有人回复，一般 3 天内出结果。"
+       "en": "Every day we read new submissions. A person replies within 2 days, and a decision usually comes within 3 days.",
+       "zh": "每天我们都会看新的提交。2 天内有人回复，一般 3 天内出结果。"
       },
       {
-       "en": "If material is missing and nothing arrives for 14 days, we close the issue politely. You can reopen it.",
-       "zh": "缺材料、14 天没有补的，我们会礼貌地关闭，你可以重开。"
+       "en": "You get one reply with the result: listed, under watch (with what is missing) or declined (with the rule and the page link). After that you hear from us again only if the status changes later: moved up to listed, or removed. We do not chase for missing material and we do not close an issue for waiting.",
+       "zh": "出结果时回你一次：已收录、观察中（写明缺什么）或已拒绝（写明是哪条规则，附页面链接）。之后只有状态变了（转正或移出）才会再回一次。我们不催材料，也不会因为等你而关闭 issue。"
       }
      ]
     },

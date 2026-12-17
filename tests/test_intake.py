@@ -454,12 +454,29 @@ class Alert(unittest.TestCase):
         cs = [{'user': {'login': I.BOT, 'type': 'Bot'}, 'author_association': 'NONE', 'created_at': at(49), 'body': 'auto'}]
         self.assertIsNotNone(I.pending_wait(i, cs))
 
-    def test_close_after_14_days_silent_and_missing(self):
-        i = self.sub(12, 24 * 15)
+    def test_nothing_is_closed_or_chased(self):
+        """Owner decision (spec section 10): no reminder and no auto-close, however long a submission waits for material."""
+        i = self.sub(12, 24 * 40)
         i['body'] = form(responsible='')
-        api = FakeApi(issues=[i])
+        cs = [{'user': {'login': 'Balance0014', 'type': 'User'}, 'author_association': 'OWNER', 'created_at': at(24 * 39), 'body': 'q'}]
+        api = FakeApi(issues=[i], comments={12: cs})
         self.run_daily(api)
-        self.assertTrue(any(c[0] == 'PATCH' and c[1] == '/issues/12' and c[2].get('state') == 'closed' for c in api.calls))
+        self.assertFalse(any(c[0] == 'PATCH' and c[1] == '/issues/12' for c in api.calls))
+        # the only comment the program may write is the receipt itself
+        self.assertTrue(all((c[2] or {}).get('body', '').startswith(I.MARK) for c in api.calls if c[0] == 'POST' and c[1] == '/issues/12/comments'))
+
+    def test_only_the_time_changed_means_no_edit(self):
+        a = I.MARK + '\nbody\nLast checked: 2026-12-17 03:00 UTC.'
+        b = I.MARK + '\nbody\nLast checked: 2026-12-18 03:00 UTC.'
+        api = FakeApi(comments={5: [{'id': 1, 'user': {'login': I.BOT}, 'body': a}]})
+        self.assertEqual(I.keep_reply(api, 5, b), 'same')
+        self.assertEqual(api.calls, [])
+
+    def test_receipt_says_how_many_replies(self):
+        t, _ = reply(form())
+        self.assertIn('only automatic reply', t)
+        t2, _ = reply(zh_form())
+        self.assertIn('只有这一条', t2)
 
     def test_no_close_when_nothing_missing(self):
         api = FakeApi(issues=[self.sub(13, 24 * 15)])

@@ -108,7 +108,7 @@ Building with post-quantum cryptography, or know a project that is? [Open a subm
 
 **How review works**
 
-- You get an automatic reply at once. It checks your links, looks for an existing entry, checks the required answers and the mainnet date, and gives you the line to put on the project's website. The label on your issue shows the current step. A maintainer replies within 2 days; a review decision usually comes within 3 days.
+- You get an automatic reply at once. It checks your links, looks for an existing entry, checks the required answers and the mainnet date, and gives you the line to put on the project's website. The label on your issue shows the current step. You get one reply with the result (listed, under watch or declined), and one more only if the status later changes. A maintainer replies within 2 days; a review decision usually comes within 3 days.
 - Every claim is checked against its sources before it's added, and the entry records the date it was checked.
 - Accepted entries appear in the [project comparison](docs/projects.md), the CSV and both charts, which are redrawn from the data, and the change is noted in the [changelog](CHANGELOG.md).
 - Listing is free and isn't for sale. Entries describe what is deployed; they aren't scores or endorsements.

@@ -114,7 +114,7 @@ class Flip(unittest.TestCase):
             self.assertEqual(f'chains/{x}/' in txt, state == 'watch' or state == 'listed', f + ' mentions the chain')
         full = (site / 'llms-full.txt').read_text(encoding='utf-8')
         self.assertIn(f'All {n} chains', full)
-        self.assertEqual(f'## ' in full and (f'chains/{x}/' in full.split('## Watchlist')[0]), state == 'listed')
+        self.assertEqual(f'## ' in full and (f'chains/{x}/' in full.split('\n# Watchlist')[0]), state == 'listed')
         idx = json.loads((site / 'data/chains/index.json').read_text(encoding='utf-8'))['chains']
         self.assertEqual(sum(1 for c in idx if c['listing'] == 'listed'), n, 'API index')
         self.assertEqual({c['id'] for c in idx if c['listing'] == 'watch'}, ({x} if state == 'watch' else set()) | set(others), 'API watch entries')

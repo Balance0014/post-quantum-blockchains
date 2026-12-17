@@ -61,7 +61,10 @@ class SearchAnswers(unittest.TestCase):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.site = Path(cls.tmp.name) / 'site'
         subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/build_site.py'), '--out', str(cls.site)], check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
-        cls.chains = json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']
+        sys.path.insert(0, str(ROOT / 'scripts'))
+        import listing as LST
+        # the chains the site counts and lists: those on the watchlist (scripts/listing.py) are in no total, table or sitemap
+        cls.chains = LST.listed(json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains'])
         sm = (cls.site / 'sitemap.xml').read_text(encoding='utf-8')
         cls.sm_text = sm
         cls.urls = re.findall(r'<loc>([^<]+)</loc>', sm)

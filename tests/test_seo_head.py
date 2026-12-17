@@ -147,7 +147,10 @@ class BuiltSite(unittest.TestCase):
         cls.site = Path(cls.tmp.name) / 'site'
         subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/build_site.py'), '--out', str(cls.site)], check=True, cwd=ROOT,
                        stdout=subprocess.DEVNULL)
-        cls.chains = json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']
+        sys.path.insert(0, str(ROOT / 'scripts'))
+        import listing as LST
+        # the chains the site counts and lists; a chain on the watchlist (scripts/listing.py) is in no total, table or sitemap
+        cls.chains = LST.listed(json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains'])
         cls.sitemap = dict(re.findall(r'<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>', (cls.site / 'sitemap.xml').read_text(encoding='utf-8')))
         cls.pages = {}
         for c in cls.chains:

@@ -216,7 +216,7 @@ const UI = {
     c_empty_h: "Changes, week by week", c_empty_p: "No issues yet.", c_rss: "Follow by RSS",
     c_s1: "stage changes", c_s2: "changes logged", c_s3: "chains checked", c_stage: "Stage", c_older: "Earlier issues", c_all: "Patrol and correction issues",
     tracker: "Tracker",
-    sub_h: "Chain missing?", cl_h: "Report an error or a missing chain", cl_p: "Both go through a GitHub issue with a primary source. A new project needs to meet the listing bar first.",
+    sub_h: "Chain missing?", cl_h: "Report an error or a missing chain", cl_p: "Both go through a GitHub issue with a primary source.",
     f_by: "By ", f_onx: "@balance0014 on X", foot_btn_fix: "Report an error", foot_btn_submit: "Submit a project", foot_btn_repo: "Open the repository",
     foot_cite: (v, d) => `Version ${v}, ${d}. Data CC BY 4.0, scripts MIT.`, foot_cite_link: "How to cite", foot_log: "Code changelog",
     how_h: "How stages are assigned", toc: "On this page", gl_h: "Glossary", gl_p: "", gl_cols: ["Term", "In one line"], gl_moved: "Every term the site uses, in one line each, is on the questions page", ec_more: "how we rate the hard ones", tp_updated: (d) => `Last updated ${d}`,
@@ -308,7 +308,7 @@ const UI = {
     more_cards: [["milestones/", "Milestone timeline", "When each chain's post-quantum signatures reached mainnet, and every milestone by month."], ["method/", "Method", "The six stages and the evidence each one needs."], ["data/", "Data", "Every table as CSV or JSON, an API, and llms.txt for AI tools."], ["data/#cite", "Cite and share", "A ready citation, the credit line and embed code."], ["about/#contact", "Contact", "Report an error, request a listing or ask a question on GitHub."], ["about/", "About", "Who builds the tracker, and the rules it keeps."]],
     pulse: (d) => `Data to ${d}`, pulse_t: "Moves on when new counts are merged",
     new_b: "New", new_t: (d) => `Added to the tracker on ${d}`,
-    wl_h: "Watchlist", wl_p: "Projects that do not meet the listing bar yet. They are not in the table above and not in any count. Listing is not a recommendation or a rating.", wl_rules: "How a project gets listed", wl_tag: "Under watch",
+    wl_h: "Watchlist", wl_p: "Not listed yet, and in no table or count. Listing is not a recommendation or a rating.", wl_rules: "How a project gets listed", wl_tag: "Under watch",
     wl_more: (n) => `Show ${n} more`, wl_since: (d) => `Since ${d}`, wl_miss: "Missing", wl_crit: { code: "Public code that matches the running network", mainnet_90d: "Mainnet running for 90 days in a row", independent: "One proof from outside the project", represents: "The submitter speaks for the project", disclosure: "Who is responsible, presale and team coins" },
     wc_h: "Under watch, not listed yet.", wc_p: (d) => `Since ${d}. The stage below is our reading of the public record. It is not counted in the table, the charts or any total on this site.`, wc_miss: "Missing for listing", wc_not: "Listing is not a recommendation or a rating.", wc_rules: "The listing rules", wc_fix: "Something wrong here? Tell us",
     upd: (d) => `Updated ${d}`, err_t: "Part of this page did not work as it should.", err_l: "Report a problem", err_x: "Dismiss",
@@ -568,7 +568,7 @@ const UI = {
     c_empty_h: "变化记录", c_empty_p: "还没有发布过一期。", c_rss: "用 RSS 订阅",
     c_s1: "次阶段调整", c_s2: "条变化", c_s3: "条链已核对", c_stage: "阶段", c_older: "往期", c_all: "巡查和更正记录",
     tracker: "本站",
-    sub_h: "漏了哪条链？", cl_h: "提交纠错或缺失的链", cl_p: "都通过 GitHub issue 提交，附一手出处。新项目要先满足收录门槛。",
+    sub_h: "漏了哪条链？", cl_h: "提交纠错或缺失的链", cl_p: "都通过 GitHub issue 提交，附一手出处。",
     f_by: "作者 ", f_onx: "X 上的 @balance0014", foot_btn_fix: "提交纠错", foot_btn_submit: "申请收录", foot_btn_repo: "打开代码库",
     foot_cite: (v, d) => `版本 ${v}，${d}。数据采用 CC BY 4.0 许可，脚本采用 MIT 许可。`, foot_cite_link: "如何引用", foot_log: "代码更新记录",
     how_h: "阶段判定方法", toc: "本页目录", gl_h: "术语表", gl_p: "", gl_cols: ["术语", "一句话解释"], gl_moved: "全站用到的术语，每个一句话解释，在常见问题页", ec_more: "难判的几条，我们怎么判", tp_updated: (d) => `更新于 ${d}`,
@@ -660,7 +660,7 @@ const UI = {
     more_cards: [["milestones/", "里程碑时间线", "每条链的抗量子签名哪天上了主网，以及按月的全部里程碑。"], ["method/", "方法说明", "六个阶段，以及每个阶段需要什么证据。"], ["data/", "数据", "每张表都有 CSV 和 JSON、接口，以及给 AI 用的 llms.txt。"], ["data/#cite", "引用和分享", "现成的引用格式、署名和嵌入代码。"], ["about/#contact", "联系", "在 GitHub 上纠错、申请收录或提问。"], ["about/", "关于", "谁在做这个进度表，以及它守的规矩。"]],
     pulse: (d) => `数据截至 ${d}`, pulse_t: "并入新计数时随之更新",
     new_b: "新收录", new_t: (d) => `${d} 收录`,
-    wl_h: "观察名单", wl_p: "还没达到收录门槛的项目。它们不在上面的主表里，也不计入任何数字。收录不代表推荐，也不是对项目的评级。", wl_rules: "怎样才能被收录", wl_tag: "观察中",
+    wl_h: "观察名单", wl_p: "还没正式收录。不在主表，也不计入任何数字。收录不代表推荐，也不是评级。", wl_rules: "怎样才能被收录", wl_tag: "观察中",
     wl_more: (n) => `再显示 ${n} 个`, wl_since: (d) => `${d} 起`, wl_miss: "缺", wl_crit: { code: "代码公开，且说得清和正在跑的网络对应", mainnet_90d: "主网连续运行满 90 天", independent: "至少一个不属于项目方的证明", represents: "提交人能代表项目", disclosure: "谁负责、有没有预售、团队留币" },
     wc_h: "观察中，尚未正式收录。", wc_p: (d) => `${d} 起。下面的阶段是我们按公开记录做的判断。它不计入本站的主表、图表和任何总数。`, wc_miss: "收录还缺", wc_not: "收录不代表推荐，也不是对项目的评级。", wc_rules: "收录规则", wc_fix: "这里有问题？告诉我们",
     upd: (d) => `更新于 ${d}`, err_t: "本页有部分功能没能正常运行。", err_l: "报告问题", err_x: "关闭",
@@ -2121,7 +2121,7 @@ const tokenOf = (q) => (D.tokens && q.trim() ? find(q).token : null);
 const notFound = (q, dym) => { const tk = tokenOf(q); return tk ? `<b>${esc(L("nf_token")(lang === "zh" && tk[1] ? tk[1] : tk[0], tk[2], D.tokr[tk[3]]))}</b>${tokHint()}` : notFoundPlain(q, dym); };
 const notFoundPlain = (q, dym) => `<b>${esc(L("nf_q")(q.trim().slice(0, 40)))}</b>${PQ_WORDS.test(q) ? pqHint(q) : dym}<span>${esc(L("nf_hint"))}</span>${tokHint()}<span><a href="${URL_SUBMIT}" target="_blank" rel="noopener" title="${esc(L("sub_gh"))}">${esc(L("foot_btn_submit"))} ↗</a></span>`;
 /* 0.7.14: one closing card for both reports: an error, and a chain that is missing */
-const submitBox = () => `<div class="card subbox"><div><b>${esc(L("cl_h"))}</b><p>${esc(L("cl_p"))} <a href="${href("listing/")}">${esc(L("wl_rules"))}</a></p></div><div class="sub-go"><a class="btn primary" href="${URL_FIX}" target="_blank" rel="noopener">${esc(L("foot_btn_fix"))} ↗</a><a class="btn" href="${URL_SUBMIT}" target="_blank" rel="noopener" title="${esc(L("sub_gh"))}">${esc(L("foot_btn_submit"))} ↗</a></div></div>`;
+const submitBox = () => `<div class="card subbox"><div><b>${esc(L("cl_h"))}</b><p>${esc(L("cl_p"))}</p></div><div class="sub-go"><a class="btn primary" href="${URL_FIX}" target="_blank" rel="noopener">${esc(L("foot_btn_fix"))} ↗</a><a class="btn" href="${URL_SUBMIT}" target="_blank" rel="noopener" title="${esc(L("sub_gh"))}">${esc(L("foot_btn_submit"))} ↗</a></div></div>`;
 /* tokens on another chain (ERC-20, SPL, BEP-20) are not chains: point to the chain they live on */
 const TOK_CHAINS = ["ethereum", "solana", "bnb-chain"];
 function tokHint() {
@@ -2700,7 +2700,6 @@ function renderHome() {
     ${moreHTML()}</div>`);
   if (PRE) return;
   syncSort();
-  const wlb = document.getElementById("watchlist"); if (wlb) wlb.addEventListener("click", (e) => { const fd = e.target.closest("[data-fold]"); if (fd) foldList(fd); });
   const tbody = document.getElementById("tbody");
   if ("IntersectionObserver" in window) {
     const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { near.disconnect(); clampOn = true; clampCheck(); } }, { rootMargin: "800px 0px" });
@@ -3180,7 +3179,7 @@ const WCR = (c) => (c.listing.missing || []).map((k) => L("wl_crit")[k]).join(la
 const wTag = () => `<span class="wtag">${esc(L("wl_tag"))}</span>`;
 const WL_SHOW = 4; /* the watchlist can hold twenty rows: four show, the rest open with one button */
 const watchHTML = () => { const W = D.watch || []; if (!W.length) return "";
-  return `<div class="watchbox" id="watchlist"><h3 class="watch-h">${esc(L("wl_h"))}<span class="count h-n mono">${W.length}</span></h3><p class="note-small">${esc(L("wl_p"))} <a href="${href("listing/")}">${esc(L("wl_rules"))}</a></p><ul class="watch-ul">${W.map((c, i) => `<li class="watch-i"${i >= WL_SHOW ? " hidden data-x" : ""}><a class="watch-n" href="${chainURL(c.id)}">${chainIcon(c, 20)}<b>${esc(name(c))}</b></a>${wTag()}<span class="watch-m mono">${esc(L("wl_since")(fmtDate(c.listing.since)))}</span><span class="watch-x"><b>${esc(L("wl_miss"))}${CO()}</b>${esc(WCR(c))}</span></li>`).join("")}${W.length > WL_SHOW ? `<li class="more-n watch-more"><button type="button" class="link-btn" data-fold data-more="wl_more" aria-expanded="false" data-n="${W.length - WL_SHOW}">${esc(L("wl_more")(W.length - WL_SHOW))}</button></li>` : ""}</ul></div>`; };
+  return `<div class="watchbox" id="watchlist"><h3 class="watch-h">${esc(L("wl_h"))}<span class="count h-n mono">${W.length}</span></h3><p class="note-small">${esc(L("wl_p"))}</p><div class="note-small"><a href="${href("listing/")}">${esc(L("wl_rules"))}</a></div><ul class="watch-ul">${W.map((c, i) => `<li class="watch-i"${i >= WL_SHOW ? " hidden data-x" : ""}><a class="watch-n" href="${chainURL(c.id)}">${chainIcon(c, 20)}<b>${esc(name(c))}</b></a>${wTag()}<span class="watch-m mono">${esc(L("wl_since")(fmtDate(c.listing.since)))}</span><div class="watch-x"><b>${esc(L("wl_miss"))}${CO()}</b>${esc(WCR(c))}</div></li>`).join("")}${W.length > WL_SHOW ? `<li class="more-n watch-more"><button type="button" class="link-btn" data-fold data-more="wl_more" aria-expanded="false" data-n="${W.length - WL_SHOW}">${esc(L("wl_more")(W.length - WL_SHOW))}</button></li>` : ""}</ul></div>`; };
 /* a chain under watch: the notice at the top of its page */
 const watchNote = (c) => { const L0 = c.listing; return `<section class="card wnote" role="note" id="watch-note"><p><b>${esc(L("wc_h"))}</b> ${esc(L("wc_p")(fmtDate(L0.since)))}</p><p><b>${esc(L("wc_miss"))}${CO()}</b>${esc(WCR(c))}${lang === "zh" ? "。" : "."}</p><p>${esc(T(L0.note))}</p><p>${esc(L("wc_not"))} <a href="${href("listing/")}">${esc(L("wc_rules"))} →</a></p></section>`; };
 const isNew = (c) => !!c.listed && Date.parse(D.asof) - Date.parse(c.listed) <= 14 * 864e5; /* first listed in the last 14 days */

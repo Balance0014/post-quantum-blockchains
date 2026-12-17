@@ -48,7 +48,6 @@ MAX_FIELD = 80       # characters of a submitter's text repeated in a reply
 TIMEOUT = 12
 REPLY_DAYS, DECISION_DAYS = 2, 3
 ALERT_HOURS = 36     # a submission nobody answered: one daily check (10:30 Beijing), so 36 hours rather than 24
-CLOSE_DAYS = 14      # waiting for material and silent this long: closed politely, it can be reopened
 BAR_DAYS = 90
 
 # the labels that show a submitter where the request stands; a person sets the last three, the program the first two
@@ -352,7 +351,7 @@ def gaps(c):
 
 T = {
     'en': {
-        'hello': "Thanks for the submission. This is an automatic reply with the first checks; a maintainer will reply within {r} days, and a review decision usually comes within {d} days. Listing is free, is not a recommendation and is not a rating.",
+        'hello': "Thanks for the submission. This is an automatic reply with the first checks; a maintainer will reply within {r} days, and a review decision usually comes within {d} days. Listing is free, is not a recommendation and is not a rating. This receipt is the only automatic reply: when you edit the issue or add links it is updated, not repeated. You get one reply with the result (listed, under watch or declined), and one more only if the status later changes.",
         'bar': 'We review a submission when it meets the [listing bar]({site}listing/). A project that meets part of it goes on the public watchlist, marked "Under watch". There is no promise to list.',
         'verify_h': '**Your verification line** (only if you are on the project\'s team):',
         'verify': 'Put exactly `{v}` on the project\'s website or in its official code repository (a README line or a file is enough), then edit this issue or reply here. The daily check looks for it. If someone else submitted the project, or you are not on its team, ignore this line: the page will say "not submitted by the project".',
@@ -383,11 +382,11 @@ T = {
                       'mainnet': 'mainnet launch date', 'category': 'what it is', 'status': 'deployment status'},
         'step': 'Where it stands: the label **{l}** on this issue shows the current step (received, waiting for material, under watch, listed, declined). We update this reply when you edit the issue or reply with new links.',
         'step_nolabel': 'We update this reply when you edit the issue or reply with new links.',
-        'again': 'After a decline you can appeal once with a new source; we answer within 3 days.',
+        'again': 'After a decline you can appeal once with a new source within 3 days; we answer within 3 days.',
         'time': 'Last checked: {t} UTC.',
     },
     'zh': {
-        'hello': '谢谢提交。这是一条自动回复，附上第一轮检查结果；维护者 {r} 天内回复，审核结果一般 {d} 天内给出。收录免费，不代表推荐，也不是评级。',
+        'hello': '谢谢提交。这是一条自动回复，附上第一轮检查结果；维护者 {r} 天内回复，审核结果一般 {d} 天内给出。收录免费，不代表推荐，也不是评级。这条回复只有这一条：你编辑 issue 或补链接时它会更新，不会重复发。出结果时（已收录、观察中或已拒绝）会再回一次，以后状态变了才再回一次。',
         'bar': '满足[收录门槛]({site}zh/listing/)的提交我们才会审核。只满足一部分的项目会进公开的观察名单，标「观察中」。我们不承诺一定收录。',
         'verify_h': '**你的验证语**（只有你是项目团队的成员才需要）：',
         'verify': '请把 `{v}` 原样放到项目官网，或官方代码仓库里（README 里一行或一个文件都行），然后编辑这条 issue 或在这里回复。每天的检查会去找它。如果是别人代提的，或你不是项目团队的，可以不管这一条，页面会写「非项目方提交」。',
@@ -565,6 +564,10 @@ def set_status_label(api, issue, want, current):
     return True
 
 
+def _no_time(text):
+    return re.sub(r'\n[^\n]*(?:Last checked|最近检查)[^\n]*\s*$', '', (text or '').strip())
+
+
 def keep_reply(api, number, text):
     """Edit our reply on the issue, or post it when there is none; returns 'edited', 'posted', 'same' or None."""
     cs = api.pages(f'/issues/{number}/comments')
@@ -572,8 +575,8 @@ def keep_reply(api, number, text):
         return None
     mine = next((c for c in cs if (c.get('user') or {}).get('login') == BOT and (c.get('body') or '').startswith(MARK)), None)
     if mine:
-        if mine['body'].strip() == text.strip():
-            return 'same'
+        if _no_time(mine['body']) == _no_time(text):
+            return 'same'  # only the "last checked" time differs: leave the comment alone
         return 'edited' if api.call('PATCH', f"/issues/comments/{mine['id']}", {'body': text}) is not None else None
     return 'posted' if api.call('POST', f'/issues/{number}/comments', {'body': text}) is not None else None
 
@@ -705,14 +708,6 @@ def daily(api, today=None, fetcher=fetch, report=None):
             lines.append(f'- #{n}: the required answers are in, the mainnet date is acceptable and the verification line was found. Ready for a person to review: {REPO_URL}/issues/{n}')
         elif not gaps(c) and not c['own_team']:
             lines.append(f'- #{n}: the required answers are in (not submitted by the project, so no verification line is needed). Ready for a person to review: {REPO_URL}/issues/{n}')
-        # silent for 14 days while waiting for material: close politely (it can be reopened)
-        names = {l['name'] for l in issue.get('labels') or []}
-        last_author = max([ts(issue['created_at'])] + [ts(x['created_at']) for x in comments if (x.get('user') or {}).get('login') == author and not is_bot(x.get('user'))])
-        if gaps(c) and not (names & (STATUS_NAMES - AUTO)) and (now - last_author).days >= CLOSE_DAYS and not any(is_maintainer(x.get('user'), x.get('author_association')) and ts(x['created_at']) > last_author for x in comments):
-            note = T['zh' if c['zh'] else 'en']
-            api.call('POST', f'/issues/{n}/comments', {'body': CLOSE_TEXT['zh' if c['zh'] else 'en']})
-            api.call('PATCH', f'/issues/{n}', {'state': 'closed', 'state_reason': 'not_planned'})
-            print(f'#{n}: closed after {CLOSE_DAYS} days without the missing material')
     # alerts close themselves when the submission is answered or closed
     open_alerts = [a for a in alerts if a.get('state') == 'open' and (a.get('user') or {}).get('login') == BOT and (a.get('title') or '').startswith('Submission waiting for a reply: #')]
     by_num = {i['number']: i for i in issues}
@@ -736,12 +731,6 @@ def daily(api, today=None, fetcher=fetch, report=None):
     if report:
         Path(report).write_text('\n'.join(['## Listing: for a person to review', ''] + lines) + '\n' if lines else '', encoding='utf-8')
     return 0
-
-
-CLOSE_TEXT = {
-    'en': f"Closing this for now: it has been {CLOSE_DAYS} days and something required is still missing. Nothing is lost. When you have the missing material, reopen this issue or open a new one, and the automatic check runs again. Details are in the reply above and in the [listing rules]({SITE}listing/).",
-    'zh': f"先关闭这条：已经 {CLOSE_DAYS} 天，仍缺必需的材料。没有任何损失。材料备齐后，重开这条或新开一条，自动初查会再跑一次。详情见上面的回复和[收录规则]({SITE}zh/listing/)。",
-}
 
 
 def verify_report(issue, c, fetcher=fetch):

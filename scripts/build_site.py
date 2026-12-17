@@ -812,7 +812,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'algo_note': c.get('algo_note'),
         'history': stage_history(c, hist) if hist else [],
         # added after the first release: the date it was first listed (drives the NEW badge for 14 days); None for the first release's chains
-        'listed': (lambda d: None if d == hist['first_default']['date'] else d)(hist['first'].get(c['id'], hist['first_default'])['date']) if hist else None,
+        'listed': None if LST.is_watch(c) else ((lambda d: None if d == hist['first_default']['date'] else d)(hist['first'].get(c['id'], hist['first_default'])['date']) if hist else None),  # a chain under watch is not newly listed
         'hold': holder_lines(c, holders) if holders is not None else None,
     }
 
@@ -1603,11 +1603,12 @@ def write_llms_zh(out, views, checked, release, base, asof, extra=(), watch=()):
              '## 如何引用',
              f'{t["brand"]}（版本 {release["version"]}，数据核对于 {asof}）。{oz} 。请引用链页面和你读到它的日期；出处变了，阶段就会变。', '',
              '转载或使用数据时，请写这一行署名：', '', embeds.CREDIT_ZH, '',
-             f'代码仓库：{embeds.REPO_URL} · X：{embeds.AUTHOR_URL}（@balance0014）', '', '## 收录的链']
+             f'代码仓库：{embeds.REPO_URL} · X：{embeds.AUTHOR_URL}（@balance0014）']
+    lines += watch_lines(watch, 'zh', o)  # before the list of chains, which stays the last section
+    lines += ['', '## 收录的链']
     for v in sorted(views, key=lambda v: (-v['stage'], v['rank'] or 999, v['name'])):
         since = f"；主网使用抗量子签名始于 {v['since']['date']}" if v['since'] else ''
         lines.append(f"- [{v['zh_name'] or v['name']}（{v['ticker']}）]({oz}chains/{v['id']}/)：阶段 {v['stage']}，{STAGE_NAMES['zh'][v['stage']]}{since}；核对于 {chain_date(v)}")
-    lines += watch_lines(watch, 'zh', o)
     (out / 'zh').mkdir(exist_ok=True)
     (out / 'zh' / 'llms.txt').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
@@ -1710,24 +1711,24 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
              f'Cite the chain page and the date you read it; stages change when primary sources do.', '',
              'When you quote or reuse the data, write this credit line (from data version 0.6.0):', '',
              f'{embeds.CREDIT_EN}', '',
-             f'Repository: {embeds.REPO_URL} · X: {embeds.AUTHOR_URL} (@balance0014)', '',
-             '## Chains']
+             f'Repository: {embeds.REPO_URL} · X: {embeds.AUTHOR_URL} (@balance0014)']
+    lines += watch_lines(watch, 'en', ORIGIN + base)  # before the list of chains, which stays the last section
+    lines += ['', '## Chains']
     for v in sorted(views, key=lambda v: (-v['stage'], v['rank'] or 999, v['name'])):
         since = f"; post-quantum on mainnet since {v['since']['date']}" if v['since'] else ''
         extra = ''.join(f'; {k} {x["value"].replace("_", " ")}' for k, x in (('migration', v['mig']), ('audit', v['audit'])) if x)
         warn = f"; {CHIPS['broken']['en'].lower()}" if 'broken' in v['chips'] else ''  # same caveat as the table and the chain page
         lines.append(f"- [{v['name']} ({v['ticker']})]({page(v)}): stage {v['stage']}, {STAGE_NAMES['en'][v['stage']]}{since}{warn}{extra}")
-    lines += watch_lines(watch, 'en', ORIGIN + base)
     (out / 'llms.txt').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
-def watch_lines(watch, lang, o):
+def watch_lines(watch, lang, o, level='##'):
     """The watchlist as plain text for llms.txt and llms-full.txt: one line per chain under watch, with what is missing. Empty when
     nothing is under watch. These chains are not in any count above them."""
     if not watch:
         return []
     zh = lang == 'zh'
-    out = ['', '## 观察名单（观察中，尚未正式收录，不计入以上任何数字）' if zh else '## Watchlist (under watch: not listed yet, not counted in any number above)']
+    out = ['', f'{level} 观察名单（观察中，尚未正式收录，不计入以上任何数字）' if zh else f'{level} Watchlist (under watch: not listed yet, not counted in any number above)']
     for v in watch:
         L = v['listing']
         miss = ('、' if zh else '; ').join(LST.LABELS[k][lang] for k in L['missing'])
@@ -1756,7 +1757,7 @@ def write_llms_full(out, views, asof, release, base, watch=()):
         lines += [f"## {v['name']} ({v['ticker']})", '', f"- Stage {v['stage']} on the 0–5 scale: {STAGE_NAMES['en'][v['stage']]}",
                   f"- Basis: {' '.join(v['basis']['en'].split())}", *src, f'- Last checked: {chain_date(v)}',
                   f"- Page: {o}chains/{v['id']}/ (Chinese: {o}zh/chains/{v['id']}/)", '']
-    lines += watch_lines(watch, 'en', o)
+    lines += watch_lines(watch, 'en', o, '#')  # a top-level heading: every `## ` section of this file is one listed chain
     (out / 'llms-full.txt').write_text('\n'.join(lines).rstrip('\n') + '\n', encoding='utf-8')
 
 

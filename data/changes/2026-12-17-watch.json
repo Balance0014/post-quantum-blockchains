@@ -1,6 +1,7 @@
 {
  "date": "2026-12-17",
  "kind": "corrections",
+ "version": "0.7.16",
  "about": "A project entering the watchlist, being listed or being removed is one row here, written by hand with the fact and the source. chain: id in data/chains.json (or data/removed.json); short: the line on the chain page; field: data.",
  "title": {
   "en": "ZETAPHY moves to the watchlist; the chain count goes from 108 to 107",
