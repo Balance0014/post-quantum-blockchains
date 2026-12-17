@@ -988,7 +988,7 @@ def fit_text(text, room, lang):
 # most specific first, each only if it still fits. Every sentence says only what the page or the data already says.
 META_RANGE = {'en': (110, 160), 'zh': (50, 90)}
 META_TAILS = {  # page type -> (English, Chinese) sentences; {d} is the data date
-    'designers/': ('Search a designer by name; every submission links to its source.', '按名字搜设计者，每项提交都附出处链接。'),
+    'designers/': ('Every submission links to its source.', '每项提交都附出处链接。'),
     'designers/*': ('Rounds and sources are listed, checked {d}.', '页面列出各项提交的轮次和出处，核对于 {d}。'),
     'changes/': ("The daily patrol's new releases, proposal and network status changes and stage changes, each with its source.",
                  '每日巡查发现的新发布版本、提案和网络状态变化、阶段调整，每条都附出处。'),
@@ -998,12 +998,14 @@ META_TAILS = {  # page type -> (English, Chinese) sentences; {d} is the data dat
     'edge-cases/': ('Cases include which category a chain falls in and who counts as a core developer.',
                     '例如一条链归哪一类，谁算核心开发者。'),
     'fix/': ('Use it to correct a fact or report a missing one on any chain page.', '用这张表单更正某条链上的错误，或补上缺漏的事实。'),
-    'make/': ('Make a share image with ready-to-post text from the tracker data.', '做一张可分享的图，附配好的发帖文字，数据来自本站。'),
+    'x/': ('Each post is dated and links to the original.', '每条都写明日期，并链到原帖。'),
     'method/': ('Stages run from 0, no public plan, to 5, mainnet default, each tied to a source.',
                 '阶段从 0（还没有公开计划）到 5（主网默认），每个阶段都对应出处。'),
 }
-META_GENERIC = (('Data as of {d}.', '数据截至 {d}。'),
-                ('Only what is live and checked against primary sources is recorded.', '只记录已经上线、并对照出处核对过的内容。'))
+META_GENERIC = (('Data as of {d}.', '数据截至 {d}。'),)
+META_LEADS = {  # a page whose intro says nothing on its own: this sentence goes first
+    'make/': ('Make a share image of any chain or chart, with text ready to post.', '给任意一条链或图表做一张分享图，配好可以直接发的文字。'),
+}
 
 
 def meta_description(desc, lang, rel, asof):
@@ -1013,6 +1015,8 @@ def meta_description(desc, lang, rel, asof):
     if rel.startswith('chains/'):  # a chain page's description is its answer card's own words, the same as its share text (chain_desc)
         return desc
     i = 0 if lang == 'en' else 1
+    if rel in META_LEADS:
+        desc = META_LEADS[rel][i] + ('' if lang == 'zh' else ' ') + desc
     if len(desc) > hi:
         cut = fit_text(desc, hi, lang)
         if cut and not cut.endswith('…'):
