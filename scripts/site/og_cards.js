@@ -38,6 +38,7 @@ const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
       let ready = false;
       for (let t = 0; t < 240 && !ready; t++) { await sleep(250); ready = await ev(`document.documentElement.dataset.cards === "ready"`).catch(() => false); }
       if (!ready) throw new Error(`the ${lang} image maker did not load its fonts and drawing code (make/?render=1): app ${await ev(`location.href + " " + document.readyState + " " + document.documentElement.dataset.app + " " + JSON.stringify(window.__errs)`).catch((e) => e.message)}`);
+      await ev("PQCards.fontWait = 120000"); // the build waits for the fonts (a browser reader waits 3 s): every card must come out the same
       const mine = jobs.filter((j) => j.lang === lang);
       for (const j of mine) {
         const url = await ev(`PQCards.png(${JSON.stringify(j.job)})`);

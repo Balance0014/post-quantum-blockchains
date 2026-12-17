@@ -62,17 +62,18 @@ test.describe('Layout: no blank bands, no blank screen, no text over text', () =
     await page.goto(u('#chains'));
     await expect(page.locator('#tbody tr.row').first()).toBeAttached();
     await expect(page.locator('#active [data-unset]')).toHaveCount(0);
-    if (!phone) { // a phone hides the count bar while no filter is set
-      const gap = await page.evaluate(() => document.querySelector('.tablebox').getBoundingClientRect().top - document.getElementById('count').getBoundingClientRect().bottom);
-      expect(gap, 'space between the count line and the table').toBeLessThanOrEqual(32);
-    }
+    // 0.7.14 (A4): the count sits beside the heading, and no empty count bar is left above the table
+    await expect(page.locator('.sec-h #count, .h2row #count')).toHaveCount(1);
+    await expect(page.locator('.list-h #count')).toHaveCount(0);
+    const bar = await page.evaluate(() => { const l = document.querySelector('.list-h'); return l ? l.getBoundingClientRect().height : 0; });
+    expect(bar, 'no blank bar between the filters and the table').toBeLessThanOrEqual(1);
     await page.goto(u('#chains?stage=5&cat=native'));
     await page.reload();
     await expect(page.locator('#active [data-unset="stage"]')).toBeVisible();
     await expect(page.locator('#count')).toBeVisible();
   });
 
-  test('the home "Latest milestones" lines are never cut inside brackets', async ({ page, u }) => {
+  test('the home "Updates" lines are never cut inside brackets', async ({ page, u }) => {
     await page.goto(u(''));
     const lines = await page.locator('.lp-strip .lps-t').allTextContents();
     expect(lines.length).toBeGreaterThan(0);

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The changes pages, built from fixture issues: a corrections issue and a patrol issue written the same day, and an older
-patrol issue. /changes/ stays "Latest milestones" whatever the newest issue is (12-03) and lists every issue; each issue
+patrol issue. /changes/ stays "Updates" whatever the newest issue is (12-03) and lists every issue; each issue
 has its own page, the same-day patrol one at /changes/YYYY-MM-DD-patrol/ so it never takes the corrections issue's
 address. A patrol issue's page lists its changes and, under "New on X", every checked X post dated inside its range and
 none older; the feed, the sitemap and the lists link each issue page. Runs without network:
@@ -70,7 +70,7 @@ class ChangesPage(unittest.TestCase):
         return m.group(0)
 
     def test_index_stays_latest_milestones_and_lists_every_issue(self):
-        for lang, h1 in (('en', 'Latest milestones'), ('zh', '最新进展')):
+        for lang, h1 in (('en', 'Updates'), ('zh', '动态')):
             self.assertRegex(self.html[lang], rf'<h1>{h1}</h1>', f'{lang}: /changes/ is still the milestones page after a patrol issue')
             self.assertIn('class="lp-tab"', self.html[lang])
             self.assertNotIn('Fixture change for the test.', shown(self.html[lang]), f'{lang}: the patrol issue is not shown in place of the milestones')

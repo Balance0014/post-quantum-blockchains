@@ -9,7 +9,7 @@ const { test, expect } = require('./helpers');
 
 const WIDTHS = [375, 768, 1440];
 const PAGES = ['', 'chains/bitcoin/', 'chains/near/', 'chains/raqcoin/', 'chains/algorand/', 'chains/qrl/', 'chains/starknet/', 'chains/stellar/',
-  'official/', 'attention/', 'x/', 'milestones/', 'method/', 'data/', 'designers/', 'about/', 'edge-cases/', 'verify/', 'use/'];
+  'official/', 'attention/', 'x/', 'milestones/', 'method/', 'data/', 'designers/', 'about/', 'edge-cases/', 'verify/'];
 const CONTROLS = 'button:not(.qrisk), .btn, .chip:not(.answer .facts .chip.ss), .ttag, .nptag, .att-n, [role=tab]';
 
 const wrapped = (sel) => [...document.querySelectorAll(sel)].filter((e) => e.offsetParent && e.textContent.trim() && !e.closest('[hidden]')).map((e) => {
@@ -83,6 +83,7 @@ test.describe('Controls and chart labels', () => {
   }
 });
 
+// 0.7.14: the watermark stays on the page: a screenshot is the most common copy, and it must carry its source (12-02).
 // The watermark (boss 11-29, again 12-03; 12-03 15:14 it was covered by the data): every chart carries "@balance0014" with the
 // site address in the middle of its plot area (so it cannot be cropped off), drawn ABOVE the data so no fill or line covers
 // it, faint (5–8% opacity, no fill box) so the data reads through, and never in the way of a click; no chart or card prints a
@@ -146,6 +147,13 @@ test.describe('Chart watermark', () => {
       await expect(page.locator('.wm, .svg-wm, .fig-f .crd')).toHaveCount(0);
     });
   }
+  test('the saved attention SVG still carries the watermark', async ({ page, u }) => {
+    await page.goto(u('attention/'));
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('[data-att-dl="svg"]').click()]);
+    const text = require('fs').readFileSync(await dl.path(), 'utf8');
+    expect(text).toContain('wm-c-svg');
+    expect(text).toContain('@balance0014');
+  });
 });
 
 // O5 (12-03, acceptance E9): on a 375px phone every tap target on /official/, /designers/ and a designer's page (0.7.8) is at least 44px tall and 24px
@@ -200,7 +208,7 @@ test.describe('Tap targets on a phone: every page type', () => {
   }
 });
 
-// 12-16 audit: the timeline dots on /milestones/, the chain names on /x/ and the "Latest milestones" lines on the home page were
+// 12-16 audit: the timeline dots on /milestones/, the chain names on /x/ and the "Updates" lines on the home page were
 // tap targets under 44px. What a finger meets is measured at the point: the centre of the control and the points 21px above and
 // below it must still be the control (its own box or its transparent ::after hit area). Where neighbours lie closer than 44px
 // (the timeline dots, the 28px lines of the latest-progress strip) the hit area itself is measured.

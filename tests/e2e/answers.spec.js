@@ -66,6 +66,7 @@ test.describe('Search answers', () => {
     expect(await sum.locator('tbody tr').count()).toBe(6);
     expect(await sum.locator('.cmp-pairs a').count()).toBe(15);
     expect(await noSideScroll(page)).toBe(true);
+    await sum.locator('.cmp-more summary').click(); // the pair links sit behind one line
     await sum.locator('.cmp-pairs a').first().click();
     await expect(page.locator('table.cmp thead th[scope="col"] a')).toHaveCount(2);
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);

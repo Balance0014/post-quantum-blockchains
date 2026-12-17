@@ -1,6 +1,7 @@
 """Milestones marked progress: false are treated the same in all four places (欠账总表 §6.6, 12-09): left out of every
 count (the chain's progress, the milestone chart, the home page) and shown in every list (chain timeline, latest
-milestones, latest-milestone column) with the one tag "Not counted as progress" / 「不计入进展」."""
+milestones, latest-milestone column) as the same grey row (0.7.14: the per-row tag "Not counted as progress" is gone, since
+it sat on most rows; the rule is in the latest-milestone column's definition)."""
 import re
 import sys
 import unittest
@@ -35,15 +36,18 @@ class ProgressMarks(unittest.TestCase):
         home = B.recent_events(self.views, self.checked)
         self.assertTrue(all('np' in e for e in home))
 
-    def test_every_list_shows_the_one_tag(self):
+    def test_every_list_greys_them_the_same_way(self):
         js = (ROOT / 'scripts' / 'site' / 'app.js').read_text(encoding='utf-8')
         self.assertIn('np_tag: "Not counted as progress"', js)
         self.assertIn('np_tag: "不计入进展"', js)
         # the home page's three latest leave them out; every other place that reads .np shows the tag
         self.assertIn("recent3=[e for e in recent if not e['np']]", (ROOT / 'scripts' / 'build_site.py').read_text(encoding='utf-8'))
-        for name, pat in (('chain timeline', r'm\.np \? `<span class="nptag">'), ('latest milestones', r'e\.np \? `<span class="nptag">'),
-                          ('latest-milestone column', r'l\.np \? `<span class="nptag">')):
+        for name, pat in (('chain timeline', r'm\.np \? " np"'), ('latest milestones', r'e\.np \? " np"'),
+                          ('latest-milestone column', r'l\.np \? " np"')):
             self.assertRegex(js, pat, name)
+        self.assertNotIn('<span class="nptag">', js, 'a per-row tag on most rows says nothing; the column header holds the rule')
+        self.assertIn('Grey rows are not counted as progress', js)
+        self.assertIn('灰色的行不计入进展', js)
         self.assertNotRegex(js, r'不影响阶段"|No effect on the stage"')
 
 
