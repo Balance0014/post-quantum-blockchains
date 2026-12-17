@@ -22,7 +22,7 @@ CRITERIA = ('code', 'mainnet_90d', 'independent', 'represents', 'disclosure')
 LABELS = {
     'code': {'en': 'Public code that matches the running network', 'zh': '代码公开，且说得清和正在跑的网络对应'},
     'mainnet_90d': {'en': 'Mainnet running for 90 days in a row', 'zh': '主网连续运行满 90 天'},
-    'independent': {'en': 'One proof from outside the project', 'zh': '至少一个不属于项目方的证明'},
+    'independent': {'en': 'One proof from outside the project that anyone can check', 'zh': '至少一个不属于项目方、任何人能查到的证明'},
     'represents': {'en': 'The submitter speaks for the project', 'zh': '提交人能代表项目'},
     'disclosure': {'en': 'Who is responsible, presale and team coins', 'zh': '谁负责、有没有预售、团队留币'},
 }

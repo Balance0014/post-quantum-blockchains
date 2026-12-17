@@ -191,7 +191,12 @@ def listing_doc(v):
     L = v.get('listing') or {}
     if L.get('status') != 'watch':
         return {'status': 'listed'}
-    return {'status': 'watch', 'since': L['since'], 'missing': list(L['missing']), 'note': L['note']}
+    doc = {'status': 'watch', 'since': L['since'], 'missing': list(L['missing']), 'note': L['note']}
+    if L.get('eligible_on'):
+        doc['eligible_on'] = L['eligible_on']  # the day the 90 days of mainnet are reached; not a promise to list
+    if L.get('source'):
+        doc['source'] = L['source']
+    return doc
 
 
 def snippets(v, lang):

@@ -32,6 +32,7 @@ import listing as LST  # noqa: E402
 BASE = '/post-quantum-blockchains/'
 REAL = json.loads((ROOT / 'data' / 'chains.json').read_text(encoding='utf-8'))['chains']
 LISTED_NOW = len(LST.listed(REAL))
+WATCH_NOW = {c['id'] for c in REAL if LST.is_watch(c)}  # the projects already under watch in the data
 WATCH = {'status': 'watch', 'since': '2026-12-17', 'missing': ['independent'],
          'note': {'en': 'Test note: nothing outside the project yet.', 'zh': '测试说明：还没有项目方以外的证明。'}}
 
@@ -117,7 +118,7 @@ class Flip(unittest.TestCase):
         self.assertEqual(f'## ' in full and (f'chains/{x}/' in full.split('\n# Watchlist')[0]), state == 'listed')
         idx = json.loads((site / 'data/chains/index.json').read_text(encoding='utf-8'))['chains']
         self.assertEqual(sum(1 for c in idx if c['listing'] == 'listed'), n, 'API index')
-        self.assertEqual({c['id'] for c in idx if c['listing'] == 'watch'}, ({x} if state == 'watch' else set()) | set(others), 'API watch entries')
+        self.assertEqual({c['id'] for c in idx if c['listing'] == 'watch'}, ({x} if state == 'watch' else set()) | (WATCH_NOW - {x}), 'API watch entries')
         if state != 'removed':
             api = json.loads((site / f'data/chains/{x}.json').read_text(encoding='utf-8'))
             self.assertEqual(api['listing']['status'], 'watch' if state == 'watch' else 'listed')
