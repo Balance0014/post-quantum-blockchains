@@ -1870,12 +1870,18 @@ def two(x, where):
 CAT_ORDER = {'needs_upgrade': 0, 'native': 1, 'pre_mainnet': 2}  # as CAT_ORDER in app.js
 
 
+# the one small table behind the default order: inside each group, which key orders it (as ORDER_KEY in app.js)
+ORDER_KEY = {'needs_upgrade': 'mcap', 'native': 'gen', 'pre_mainnet': 'name'}
+
+
 def default_key(v):
-    """The one default order, as defaultOrder in app.js: by group, big chains first (market-cap rank), then chains with no
-    rank by stage (highest first) and the newest milestone first, then the name."""
-    last = v['prog']['last']
-    newest = day_of(last['date']) if last else '0000'
-    return (CAT_ORDER[v['category']], v['rank'] or 9999, -v['stage'], ''.join(chr(0x10FFFF - ord(ch)) for ch in newest), v['name'])
+    """The one default order, as defaultOrder in app.js: by group, then by the group's key: market cap (biggest first, no rank
+    after the ranked), the genesis date of a chain post-quantum from genesis (oldest first, no date last), or name; then name."""
+    k = ORDER_KEY[v['category']]
+    s = v['since'] or {}
+    gen = s.get('date') if s.get('basis') in ('genesis', 'relaunch') else None
+    inside = (v['rank'] is None, v['rank'] or 0) if k == 'mcap' else (gen is None, gen or '') if k == 'gen' else ()
+    return (CAT_ORDER[v['category']],) + inside + (v['name'],)
 
 
 def chain_nav(v, order, n_related=6):

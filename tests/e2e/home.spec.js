@@ -753,7 +753,8 @@ test.describe('Phone first', () => {
     const vh = page.viewportSize().height;
     const top = await page.locator('#tbody tr.row').first().evaluate((r) => r.getBoundingClientRect().top + scrollY);
     expect(top).toBeLessThan(2 * vh);
-    await expect(page.locator('#tbody tr.row:visible')).toHaveCount(8);
+    // 0.7.16: each group shows its own first three (the rule's "first few of each group"), so three groups are nine rows, not the first eight of the table
+    await expect(page.locator('#tbody tr.row:visible')).toHaveCount(await page.evaluate(() => ['needs_upgrade', 'native', 'pre_mainnet'].reduce((t, c) => t + Math.min(3, D.chains.filter((x) => x.category === c).length), 0)));
     // 改单 0.7.4 手机电脑 2: the card shows the latest milestone, one line, the same text as the desktop column
     const latest = page.locator('#tbody tr.row .c-latest').first();
     await expect(latest).toBeVisible();
@@ -783,6 +784,8 @@ test.describe('Phone first', () => {
     await expect(page.locator('#fon')).toHaveText('1');
     await sheet.locator('.fs-done').click();
     await expect(sheet).not.toHaveClass(/open/);
+    const more = page.locator('#showall button'); // 0.7.16: a group longer than its first few is cut, "Show all" brings the rest
+    if (await more.isVisible()) await more.click();
     await expect(page.locator('#tbody tr.row')).toHaveCount(n);
     await page.locator('#fopen').click();
     await page.keyboard.press('Escape');

@@ -2519,3 +2519,5 @@ table.cmp [data-c].cmp-out{opacity:0;transition:opacity 100ms ease}
 .hc-st{display:flex;align-items:center;gap:var(--sp-2)}
 .hc-st .bar6{width:64px}
 #pop .hc-st .badge b{display:grid;margin:0}
+.grp i{font-style:normal;font-size:var(--t-sm);color:var(--ink-3);margin-left:10px;white-space:nowrap}.grp i::before{content:"· "}
+@media (max-width:600px){.grp i{display:block;margin:2px 0 0}.grp i::before{content:none}}
