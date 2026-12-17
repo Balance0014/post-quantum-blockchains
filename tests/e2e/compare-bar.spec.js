@@ -64,9 +64,11 @@ test.describe('Compare: the bar row and the moving columns', () => {
 
   test('Removing a chain: its column fades out first, the rest close the gap; reduced motion changes it at once with no style left', async ({ page, u }) => {
     await page.goto(u('compare/?c=bitcoin,ethereum,near'));
+    // the fading class is on the column for only 100 ms: the page itself writes down when it came and how many columns there were then (asking from outside misses it on a slow machine)
+    await page.evaluate(() => { window.__out = []; new MutationObserver((ms) => ms.forEach((m) => { if (m.target.matches('table.cmp thead th.cmp-out')) window.__out.push([m.target.dataset.c, document.querySelectorAll('table.cmp thead th[data-c]').length]); })).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] }); });
     await page.locator('[data-rm="ethereum"]').click();
-    await expect(page.locator('table.cmp thead th[data-c="ethereum"].cmp-out')).toHaveCount(1); // fading
     await expect(page.locator('table.cmp thead th[data-c]')).toHaveCount(2);
+    expect(await page.evaluate(() => window.__out), 'it fades').toContainEqual(['ethereum', 3]);
     await page.waitForTimeout(400);
     expect(await page.evaluate(() => document.querySelectorAll('table.cmp [data-c][style]').length)).toBe(0);
     await page.emulateMedia({ reducedMotion: 'reduce' });

@@ -25,10 +25,17 @@ test.describe('Chain hover card', () => {
     await page.goto(u(''));
     await page.locator('#tbody tr.row').first().scrollIntoViewIfNeeded();
     const a = page.locator('#tbody tr.row a.nm').first();
+    // the page's own clock measures the wait, from the pointer reaching the name to the card showing (asking from outside is late on a slow machine)
+    await page.evaluate(() => {
+      window.__hc = {};
+      document.addEventListener('mouseover', (e) => { if (e.target.closest('#tbody a.nm')) window.__hc.over = performance.now(); }, true);
+      new MutationObserver(() => { const c = document.querySelector('#pop.hc:not([hidden])'); if (c && !window.__hc.open) window.__hc.open = performance.now(); }).observe(document.getElementById('pop'), { attributes: true });
+    });
     await a.hover();
-    await page.waitForTimeout(120);
-    await expect(card(page)).toHaveCount(0);
     await expectCard(page);
+    const wait = await page.evaluate(() => window.__hc.open - window.__hc.over);
+    expect(wait, 'never before about 300 ms').toBeGreaterThanOrEqual(280);
+    expect(wait, 'and soon after').toBeLessThan(3000);
     expect(reqs, 'the home page has every chain already').toEqual([]);
     // the card is beside the name, not over it
     const cb = await card(page).boundingBox(), ab = await a.boundingBox();
