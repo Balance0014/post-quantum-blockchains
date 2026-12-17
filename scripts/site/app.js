@@ -233,7 +233,10 @@ const UI = {
     at_c_hi: (d) => `The most since ${d}`, at_c_hi0: (y) => `The most since our data begins in ${y}`, at_c_x: (x, u) => `${x} times the average ${u} of the year before`,
     at_c_wk: (d) => `the week of ${d}`, at_c_ev: { d: "What happened that day", w: "What happened that week", m: "What happened that month" }, at_c_src: "Source", at_c_more: "Read more", at_c_open: "Tap again to read more",
     at_c_part: (k, n) => `Not over yet: ${k} of ${n} days so far`, at_c_idle: { d: "Tap the chart to read one day", w: "Tap the chart to read one week", m: "Tap the chart to read one month" },
-    at_c_ar: { up: "up", down: "down" },
+    at_c_ar: { up: "up", down: "down" }, at_c_views: "page views", at_wk_kb: "Page views chart: use the left and right arrow keys to read each month",
+    ms_rank: (k, n) => `${ordinal(k)} of ${n} chains to get post-quantum signatures on mainnet`, ms_yr: (k, n, y) => `${ordinal(k)} of ${n} that went live in ${y}`, ms_evh: "What happened",
+    ms_live: "Post-quantum signatures went live on mainnet", ms_basis: (b) => `Date taken from: ${b}`, mo_u: "milestones", mo_vs: { all: "vs the year before", y2: "vs the month before", m3: "vs the week before" },
+    run_rank: (k, n) => `${ordinal(k)} longest of ${n} chains`, run_u: "on mainnet",
     at_posts: "Posts", at_en: "English", at_zh: "Chinese", at_other: "Other languages", at_k_flag: "Flagged week",
     at_kb: "Weekly posts chart: use the left and right arrow keys to read each week",
     at_chart_alt: (a, b, u) => `Posts on X mentioning quantum and crypto keywords, ${u}, ${a} to ${b}, stacked by language, with numbered flags on peaks that have a sourced event`,
@@ -589,7 +592,10 @@ const UI = {
     at_c_hi: (d) => `${d}以来最多`, at_c_hi0: (y) => `${y} 年有数据以来最多`, at_c_x: (x, u) => `是前一年平均每${u}的 ${x} 倍`,
     at_c_wk: (d) => `${d}那一周`, at_c_ev: { d: "当天发生了什么", w: "当周发生了什么", m: "当月发生了什么" }, at_c_src: "出处", at_c_more: "看详情", at_c_open: "再点一次看详情",
     at_c_part: (k, n) => `还没过完：已过 ${k}/${n} 天`, at_c_idle: { d: "点图看某一天", w: "点图看某一周", m: "点图看某一个月" },
-    at_c_ar: { up: "上升", down: "下降" },
+    at_c_ar: { up: "上升", down: "下降" }, at_c_views: "次浏览", at_wk_kb: "百科浏览量图：用左右方向键逐月查看",
+    ms_rank: (k, n) => `主网支持抗量子签名的 ${n} 条链中的第 ${k} 条`, ms_yr: (k, n, y) => `${y} 年上线的 ${n} 条链中的第 ${k} 条`, ms_evh: "发生了什么",
+    ms_live: "主网上线抗量子签名", ms_basis: (b) => `日期依据：${b}`, mo_u: "个进展", mo_vs: { all: "对比前一年", y2: "对比前一个月", m3: "对比前一周" },
+    run_rank: (k, n) => `${n} 条链中排第 ${k} 长`, run_u: "主网运行",
     at_posts: "帖子", at_en: "英文", at_zh: "中文", at_other: "其他语言", at_k_flag: "标记周", 
     at_kb: "每周发帖图：用左右方向键逐周查看",
     at_chart_alt: (a, b, u) => `X 上提到量子和加密关键词的帖子数（${u}），${a} 至 ${b}，按语言叠放，有出处的事件所在的高峰处有编号小旗`,
@@ -2167,6 +2173,11 @@ function stackHTML(top) {
 const catCls = (c) => (c.category === "native" ? "s5" : "s4");
 const catKeys = (cs, round) => `<div class="keys">${["native", "needs_upgrade"].filter((k) => cs.some((c) => c.category === k)).map((k) => `<span class="${k === "native" ? "s5" : "s4"}"><i${round ? ' class="round"' : ""}></i>${esc(L("tl_keys")[k])}</span>`).join("")}</div>`;
 const msUTC = (d) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +(d.slice(8, 10) || 15));
+/* the cards of the milestone charts (cardHTML): a chart mark carries its card as data-card; the popover shows it (showPop). A mark with nothing to say has none */
+const cardAttr = (o) => (cardHTML(o) ? ` data-card="${esc(JSON.stringify(o))}"` : "");
+const msEv = (c) => ({ t: L("ms_live"), w: L("ms_basis")(L("since_basis")[c.since.basis]) + (c.since.grade === "official" ? " · " + L("since_dagger") : "") });
+function msDotCard(c, i, pts) { const y = c.since.date.slice(0, 4), inY = pts.filter((p) => p.since.date.slice(0, 4) === y), k = inY.indexOf(c) + 1;
+  return { t: name(c), d: fmtDate(c.since.date), rank: L("ms_rank")(i + 1, pts.length), x: inY.length > 1 ? L("ms_yr")(k, inY.length, y) : "", evh: L("ms_evh"), ev: [msEv(c)] }; }
 /* chart 2: a step line of chains with post-quantum signatures live on mainnet, one step per chain, from the earliest */
 function cumHTML() {
   const live = D.chains.filter((c) => c.stage >= 4);
@@ -2186,7 +2197,7 @@ function cumHTML() {
   line += "H100";
   const dots = pts.map((c, i) => {
     const tip = `${L("since_tip")(name(c), fmtDate(c.since.date), L("since_basis")[c.since.basis])} · ${stageTitle(c.stage)}${c.since.grade === "official" ? " · " + L("since_dagger") : ""}`;
-    return `<a class="pt ${catCls(c)}" href="${chainURL(c.id)}" style="left:${X(c.since.date)}%;bottom:${Y(i + 1)}%" aria-label="${esc(tip)}" data-tip="${esc(tip)}"></a>`;
+    return `<a class="pt ${catCls(c)}" href="${chainURL(c.id)}" style="left:${X(c.since.date)}%;bottom:${Y(i + 1)}%" aria-label="${esc(tip)}"${cardAttr(msDotCard(c, i, pts))}></a>`;
   }).join("");
   /* steps before the current year are named on the chart; neighbours less than 6% apart share one label */
   const early = pts.map((c, i) => ({ c, i })).filter(({ c }) => +c.since.date.slice(0, 4) < yc);
@@ -2226,11 +2237,13 @@ function monthsBody(range) {
   const rows = bins(range);
   const max = Math.max(1, ...rows.map((r) => r.a[0] + r.a[1] + r.a[2]));
   const top = Math.max(4, Math.ceil(max * 1.12 / 2) * 2); /* 12% headroom: the tallest bar's own count stays inside the plot (0.7.9: it ran into the watermark row) */
-  const cols = rows.map((r) => {
+  const cols = rows.map((r, idx) => {
     const segs = r.a.map((n, j) => n ? `<i class="s${j + 2}" style="height:${(n / top) * 100}%"></i>` : "").join("");
     const tip = L("mo_tip")(r.full || r.lab, r.a);
     const n = r.a[0] + r.a[1] + r.a[2]; /* 欠账总表 §6.1: each bar shows its total, as the year chart does */
-    return `<div class="mc" tabindex="0" data-tip="${esc(tip)}" aria-label="${esc(tip)}" role="img">${segs}${n ? `<span class="yv">${n}</span>` : ""}</div>`;
+    const prev = idx ? rows[idx - 1].a[0] + rows[idx - 1].a[1] + rows[idx - 1].a[2] : 0;
+    const card = cardAttr({ d: r.full || r.lab, v: String(n), u: L("mo_u"), chg: idx && prev ? { p: pctChange(n, prev), vs: L("mo_vs")[range] } : null, bar: L("mo_types").map((t, j) => [t, r.a[j], `var(--s${j + 2})`]) });
+    return `<div class="mc" tabindex="0"${card} aria-label="${esc(tip)}" role="img">${segs}${n ? `<span class="yv">${n}</span>` : ""}</div>`;
   }).join("");
   const every = rows.length > 16 ? 3 : rows.length > 8 ? 2 : 1;
   const xl = rows.map((r, i) => { const k = rows.length - 1 - i; return k % every ? "<span></span>" : `<span${every > 1 && k % (every * 2) ? ' class="d3"' : ""}>${esc(r.lab)}</span>`; }).join("");
@@ -2261,7 +2274,7 @@ function sinceHTML() {
   const undated = live.filter((c) => !c.since).sort((a, b) => name(a).localeCompare(name(b)));
   const chip = (c) => {
     const tip = L("since_tip")(name(c), fmtDate(c.since.date), L("since_basis")[c.since.basis]);
-    return `<a class="rc ${catCls(c)}" href="${chainURL(c.id)}" data-tip="${esc(tip)}" aria-label="${esc(tip)}"><b>${c.stage}</b>${esc(name(c))}<span class="m">${esc(lang === "zh" ? +c.since.date.slice(5, 7) + " 月" : MON[+c.since.date.slice(5, 7) - 1])}</span></a>`;
+    return `<a class="rc ${catCls(c)}" href="${chainURL(c.id)}"${cardAttr(msDotCard(c, dated.indexOf(c), dated))} aria-label="${esc(tip)}"><b>${c.stage}</b>${esc(name(c))}<span class="m">${esc(lang === "zh" ? +c.since.date.slice(5, 7) + " 月" : MON[+c.since.date.slice(5, 7) - 1])}</span></a>`;
   };
   let chart = "", lists = "", title = L("since_title"), say = { y0: "", y: "", k: 0 };
   if (dated.length) {
@@ -2295,7 +2308,8 @@ function runHTML() {
   const rows = dated.map((c, i) => {
     const days = Math.round((T1 - msUTC(c.since.date)) / 864e5);
     const tip = `${L("since_tip")(name(c), fmtDate(c.since.date), L("since_basis")[c.since.basis])} · ${L("run_len")(days)}${c.since.grade === "official" ? " · " + L("since_dagger") : ""}`;
-    return `<a class="rr${i >= RUN_N ? " x" : ""}" href="${chainURL(c.id)}" data-tip="${esc(tip)}" aria-label="${esc(tip)}"><span class="rn">${esc(name(c))}${dagger(c.since.grade)}</span><span class="rl">${esc(L("run_len")(days))}</span><span class="rt"><i class="rb ${catCls(c)}" style="left:${X(c.since.date)}%"></i></span></a>`;
+    const card = cardAttr({ t: name(c), d: fmtDate(c.since.date), v: L("run_len")(days), u: L("run_u"), rank: L("run_rank")(i + 1, dated.length), evh: L("ms_evh"), ev: [msEv(c)] });
+    return `<a class="rr${i >= RUN_N ? " x" : ""}" href="${chainURL(c.id)}"${card} aria-label="${esc(tip)}"><span class="rn">${esc(name(c))}${dagger(c.since.grade)}</span><span class="rl">${esc(L("run_len")(days))}</span><span class="rt"><i class="rb ${catCls(c)}" style="left:${X(c.since.date)}%"></i></span></a>`;
   }).join("");
   const runMore = dated.length > RUN_N ? `<button type="button" class="link-btn run-more" data-run aria-expanded="false">${esc(L("show_all")(dated.length))}</button>` : "";
   const xl = []; for (let y = y0; y <= yc; y++) xl.push(`<span${(yc - y) % 2 ? ' class="d2"' : ""} style="left:${X(`${y}-01-01`)}%">${y}</span>`);
@@ -3933,13 +3947,13 @@ const pctTxt = (p) => `${N0(Math.abs(p))}%`;
 const cardArrow = (up) => `<svg class="pqc-ar" viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="${up ? "M5 1.5 9 8.5H1z" : "M5 8.5 1 1.5h8z"}"/></svg>`;
 function cardHTML(o) {
   const hasChg = !!o.chg && o.chg.p != null, bar = o.bar && o.bar.reduce((n, b) => n + b[1], 0) > 0 ? o.bar : null, evs = (o.ev || []).filter(Boolean);
-  if (!hasChg && !o.rank && !o.hi && !bar && !evs.length && !o.x) return "";
+  if (!hasChg && !o.rank && !o.hi && !bar && !evs.length) return ""; /* a line of plain extra text alone is no reason for a popup */
   const kinds = [hasChg && "chg", o.rank && "rank", bar && "share", evs.length && "event"].filter(Boolean).join(" ");
   const tot = bar ? bar.reduce((n, b) => n + b[1], 0) : 0, pc = bar ? bar.map((b) => Math.round(b[1] / tot * 100)) : [];
   const up = hasChg && o.chg.p >= 0;
   return `<div class="pqc" data-pqc="${kinds}">
-    <div class="pqc-d">${esc(o.d)}</div>
-    <div class="pqc-v"><b class="num">${esc(o.v)}</b>${o.u ? `<span>${esc(o.u)}</span>` : ""}</div>
+    ${o.t ? `<div class="pqc-t">${esc(o.t)}</div>` : ""}<div class="pqc-d">${esc(o.d)}</div>
+    ${o.v != null ? `<div class="pqc-v"><b class="num">${esc(o.v)}</b>${o.u ? `<span>${esc(o.u)}</span>` : ""}</div>` : ""}
     ${hasChg ? `<div class="pqc-c ${up ? "up" : "down"}">${cardArrow(up)}<b>${esc((up ? "+" : "−") + pctTxt(o.chg.p))}</b><span>${esc(o.chg.vs)}</span><span class="vh">${esc(L("at_c_ar")[up ? "up" : "down"])}</span></div>` : ""}
     ${o.rank ? `<div class="pqc-r">${esc(o.rank)}</div>` : ""}
     ${o.hi ? `<div class="pqc-h">${esc(o.hi)}</div>` : ""}
@@ -3948,6 +3962,20 @@ function cardHTML(o) {
     ${evs.map((e) => `<div class="pqc-e"><span class="pqc-eh">${esc(o.evh || "")}</span><b>${esc(e.t)}</b>${e.w ? `<p>${esc(e.w)}</p>` : ""}<span class="pqc-el">${e.href ? `<a href="${esc(e.href)}">${esc(L("at_c_more"))} ↓</a>` : ""}${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(L("at_c_src"))} ↗</a>` : ""}</span></div>`).join("")}
   </div>`;
 }
+/* "unusual", said in plain words in two cases only: the most since an earlier period, or at least twice the average of the year before.
+   vals: numbers, null where a period must not count (flagged, unfinished); k the index; gap how far back the last higher one must be to be worth
+   saying; yr the periods in a year; lbl(j) names period j; hi0 the line when nothing before it is higher; x(n) the line for "n times the average" */
+function pqUnusual(vals, k, o) {
+  const t = vals[k]; if (t == null) return "";
+  let j = k - 1; while (j >= 0 && (vals[j] == null || vals[j] < t)) j--;
+  if (j < 0) return k >= o.gap ? o.hi0 : "";
+  if (k - j >= o.gap) return L("at_c_hi")(o.lbl(j));
+  const base = vals.slice(Math.max(0, k - o.yr), k).filter((v) => v != null);
+  if (base.length >= o.yr / 2) { const avg = base.reduce((n, v) => n + v, 0) / base.length; if (avg && t >= 2 * avg) return o.x((t / avg).toFixed(1)); }
+  return "";
+}
+/* where a card sits on a desktop: beside the line, on the side with room, never over it (a phone docks the card under the chart) */
+const cardBeside = (tip, px, boxW, top = 6) => { const w = tip.offsetWidth; tip.style.left = Math.max(0, px + 16 + w > boxW ? px - 16 - w : px + 16) + "px"; tip.style.top = top + "px"; };
 /* the change on the period before, in percent; null when there is nothing to divide by */
 const pctChange = (cur, prev) => (prev ? Math.round((cur - prev) / prev * 100) : null);
 /* ---------- quantum attention (/attention/): posts on X per week mentioning quantum and crypto keywords ---------- */
@@ -4055,9 +4083,35 @@ function wikiChart(W = 720) {
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(L("at_wk_alt")(fmtDate(rs[0][0] + "-01").slice(0, lang === "zh" ? 7 : 99), N0(rs[n - 1][1])))}" style="font-family:var(--f-body)">
     ${ticks.map((v) => `<line x1="${ml}" x2="${W - mr}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" style="stroke:var(--line)"/><text x="${ml - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" style="font:500 11px var(--f-mono);fill:var(--ink-3)">${v >= 1000 ? N0(v / 1000) + "k" : N0(v)}</text>`).join("")}
     <path d="${line}" style="fill:none;stroke:${ATT_C.en};stroke-width:2"/>
+    <line class="att-cur" x1="0" x2="0" y1="${mt}" y2="${mt + ih}" style="stroke:var(--ink-2);opacity:0"/>
     ${yrs.map(([m, i]) => `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" style="font:500 11px var(--f-mono);fill:var(--ink-3)">${m.slice(0, 4)}</text>`).join("")}
-    <g class="wm-c-svg" aria-hidden="true" style="pointer-events:none;opacity:.07;fill:var(--ink)"><text x="${(ml + iw / 2).toFixed(1)}" y="${(mt + ih / 2 + 8).toFixed(1)}" text-anchor="middle" style="font:700 ${W < 500 ? 20 : 28}px var(--f-body)">${WM_H}</text></g>
+    <g class="wm-c-svg" aria-hidden="true" style="pointer-events:none;opacity:.07;fill:var(--ink)"><text x="${(ml + iw / 2).toFixed(1)}" y="${(mt + ih / 2 + 8).toFixed(1)}" text-anchor="middle" style="font:700 ${W < 500 ? 20 : 28}px var(--f-body)">${WM_H}</text><text x="${(ml + iw / 2).toFixed(1)}" y="${(mt + ih / 2 + (W < 500 ? 22 : 26)).toFixed(1)}" text-anchor="middle" style="font:500 ${W < 500 ? 8 : 11}px var(--f-mono)">${WM_U}</text></g>
   </svg>`;
+}
+/* the hover and tap card of the page views chart: one month's views, the change on the month before, and a plain line when it is unusual */
+function wikiTip(box) {
+  const w = D.att.wiki, en = w && w.articles.find((a) => a.lang === "en"), rs = en ? en.months : [], tip = box.querySelector(".att-tip"), docked = () => matchMedia("(max-width: 640px)").matches;
+  const vals = rs.map((r) => r[1]), geo = () => { const Wd = box.clientWidth < 520 ? 380 : 720; return { Wd, ml: 48, iw: Wd - 48 - 12 }; };
+  const lbl = (m) => L("at_month")(+m.slice(0, 4), +m.slice(5, 7));
+  let pinned = false;
+  const idle = () => { tip.dataset.idle = ""; setHTML(tip, esc(L("at_c_idle").m)); tip.style.left = ""; tip.style.top = ""; };
+  const hide = (force) => { if (pinned && !force) return; pinned = false; delete box.dataset.i; const ln = box.querySelector(".att-cur"); if (ln) ln.style.opacity = 0; idle(); };
+  const show = (i, pin) => { i = Math.min(Math.max(i, 0), rs.length - 1); const svg = box.querySelector("svg"), g = geo(), r = svg.getBoundingClientRect(), X = g.ml + i / Math.max(rs.length - 1, 1) * g.iw;
+    const html = cardHTML({ d: lbl(rs[i][0]), v: N0(vals[i]), u: L("at_c_views"), chg: i ? { p: pctChange(vals[i], vals[i - 1]), vs: L("at_c_vs").m } : null,
+      hi: pqUnusual(vals, i, { gap: 6, yr: 12, lbl: (j) => lbl(rs[j][0]), hi0: L("at_c_hi0")(rs[0][0].slice(0, 4)), x: (n) => L("at_c_x")(n, L("at_c_unit").m) }) });
+    if (!html) { hide(true); return; }
+    const ln = svg.querySelector(".att-cur"); ln.setAttribute("x1", X); ln.setAttribute("x2", X); ln.style.opacity = .5;
+    setHTML(tip, html); tip.removeAttribute("data-idle"); box.dataset.i = i; if (pin != null) pinned = pin;
+    if (docked()) { tip.style.left = ""; tip.style.top = ""; return; }
+    const bx = box.getBoundingClientRect(); cardBeside(tip, r.left + X / g.Wd * r.width - bx.left, bx.width); };
+  const move = (e) => { if (e.target.closest(".att-tip")) return; if (pinned && !e.buttons) return; const svg = box.querySelector("svg"), r = svg.getBoundingClientRect(), g = geo(), fx = (e.clientX - r.left) / r.width * g.Wd;
+    if (fx < g.ml || fx > g.Wd - 12) { if (e.type === "pointerdown") hide(true); else hide(); return; } show(Math.round((fx - g.ml) / g.iw * (rs.length - 1)), e.type === "pointerdown" ? true : null); };
+  box.addEventListener("pointermove", move); box.addEventListener("pointerdown", move);
+  box.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hide(); });
+  document.addEventListener("pointerdown", (e) => { if (!box.contains(e.target)) hide(true); });
+  box.addEventListener("keydown", (e) => { const n = rs.length, at = box.dataset.i == null ? n : +box.dataset.i, to = { ArrowLeft: at - 1, ArrowRight: at + 1, ArrowDown: at - 1, ArrowUp: at + 1, Home: 0, End: n - 1 }[e.key];
+    if (e.key === "Escape") { hide(true); return; } if (to == null) return; e.preventDefault(); show(box.dataset.i == null && e.key !== "Home" ? n - 1 : to); });
+  box.addEventListener("blur", () => hide());
 }
 function wikiHTML() {
   const w = D.att && D.att.wiki; if (!w) return "";
@@ -4065,7 +4119,7 @@ function wikiHTML() {
   const mon = (m) => lang === "zh" ? L("at_month")(+m.slice(0, 4), +m.slice(5, 7)) : L("at_month")(+m.slice(0, 4), +m.slice(5, 7));
   return `<section class="card att-fig att-wiki" aria-labelledby="att-wk-h"><div class="att-fig-h"><h2 id="att-wk-h">${esc(L("at_wk_h"))}</h2></div>
     <p class="note-small">${esc(L("at_wk_p")(N0(last(en)[1]), mon(last(en)[0])))}</p>${zh ? `<p class="note-small">${esc(L("at_wk_zh")(N0(last(zh)[1])))}</p>` : ""}
-    <div class="att-wiki-c" id="att-wiki">${wikiChart()}</div>
+    <div class="att-wiki-c att-chart" id="att-wiki" tabindex="0" role="group" aria-label="${esc(L("at_wk_kb"))}">${wikiChart()}<div class="att-tip" id="wk-tip" data-idle>${esc(L("at_c_idle").m)}</div></div>
     <p class="note-small">${esc(L("source"))}${CO()}<a href="${esc(en.url)}" target="_blank" rel="noopener">${esc(L("at_wk_src"))} ↗</a> · <a href="${D.base}data/attention/wiki_monthly.json">wiki_monthly.json</a></p></section>`;
 }
 function renderAttention() {
@@ -4175,13 +4229,8 @@ function renderAttention() {
   const prevRow = (g, r) => { if (g === "d") { const k = idxOf("d", iso(dn(r[0]) - 7)); return k == null ? null : daily[k]; } const k = idxOf(g, r[0]); return k > 0 ? full(g)[k - 1] : null; };
   const lbl = (g, x) => g === "d" ? fmtDate(x[0]) : g === "m" ? L("at_month")(+x[0].slice(0, 4), +x[0].slice(5, 7)) : L("at_c_wk")(fmtDate(x[0]));
   /* "unusual" is said only in two plain cases: the most since some earlier period, or at least twice the average of the year before */
-  const unusual = (g, r) => { if (r[6] || !r[5]) return ""; const S = full(g), k = idxOf(g, r[0]), t = sum3(r), gap = { w: 26, m: 6, d: 60 }[g], yr = { w: 52, m: 12, d: 364 }[g];
-    let j = k - 1; while (j >= 0 && (S[j][6] || sum3(S[j]) < t)) j--;
-    if (j < 0) return k >= gap ? L("at_c_hi0")(START.slice(0, 4)) : "";
-    if (k - j >= gap) return L("at_c_hi")(lbl(g, S[j]));
-    const base = S.slice(Math.max(0, k - yr), k).filter((x) => !x[6] && x[5]);
-    if (base.length >= yr / 2) { const avg = base.reduce((n, x) => n + sum3(x), 0) / base.length; if (avg && t >= 2 * avg) return L("at_c_x")((t / avg).toFixed(1), L("at_c_unit")[g]); }
-    return ""; };
+  const valsCache = {}, valsOf = (g) => { const S = full(g); if (!valsCache[g] || valsCache[g].n !== S.length) valsCache[g] = { n: S.length, v: S.map((r) => (r[6] || !r[5] ? null : sum3(r))) }; return valsCache[g].v; };
+  const unusual = (g, r) => { if (r[6] || !r[5]) return ""; const S = full(g); return pqUnusual(valsOf(g), idxOf(g, r[0]), { gap: { w: 26, m: 6, d: 60 }[g], yr: { w: 52, m: 12, d: 364 }[g], lbl: (j) => lbl(g, S[j]), hi0: L("at_c_hi0")(START.slice(0, 4)), x: (n) => L("at_c_x")(n, L("at_c_unit")[g]) }); };
   const EV = eps2.flatMap((e) => e.events.map((x) => ({ ...x, n: e.n })));
   const evFor = (g, r) => EV.filter((x) => g === "w" ? x.week === r[0] : g === "m" ? x.peak_day.slice(0, 7) === r[0] : x.date === r[0] || x.peak_day === r[0]);
   const cardOf = (g, r) => { const t = sum3(r), p = prevRow(g, r), flag = r[6] ? A.flags[r[6]] : "";
@@ -4195,8 +4244,7 @@ function renderAttention() {
     const ln = svg.querySelector(".att-cur"), X = g.ml + i / Math.max(rs.length - 1, 1) * iw; ln.setAttribute("x1", X); ln.setAttribute("x2", X); ln.style.opacity = .5;
     setHTML(tip, cardOf(cur.g, rs[i])); tip.removeAttribute("data-idle"); box.dataset.i = i; if (pin != null) pinned = pin;
     if (docked()) { tip.style.left = ""; tip.style.top = ""; return; }
-    const bx = box.getBoundingClientRect(), px = r.left + X / g.Wd * r.width - bx.left, w = tip.offsetWidth; /* beside the line, on the side with room: never over it */
-    tip.style.left = Math.max(0, px + 16 + w > bx.width ? px - 16 - w : px + 16) + "px"; tip.style.top = "6px"; };
+    const bx = box.getBoundingClientRect(); cardBeside(tip, r.left + X / g.Wd * r.width - bx.left, bx.width); };
   const hide = (force) => { if (pinned && !force) return; pinned = false; delete box.dataset.i; delete box.dataset.ev; const ln = box.querySelector(".att-cur"); if (ln) ln.style.opacity = 0; idle(); };
   const move = (e) => { if (e.target.closest("a, .att-tip")) return; if (pinned && !e.buttons) return; const svg = box.querySelector("svg"), r = svg.getBoundingClientRect(), g = ATT_G(width()), iw = g.Wd - g.ml - g.mr;
     const fx = (e.clientX - r.left) / r.width * g.Wd; if (fx < g.ml || fx > g.Wd - g.mr) { if (e.type === "pointerdown") hide(true); else hide(); return; }
@@ -4253,7 +4301,8 @@ function renderAttention() {
   VSTEP.bind("range", "2y", (v) => { setPreset(PRESET[v] ? v : "2y"); });
   VSTEP.bind("win", "", (v) => { const m = /^(\d{4}-\d\d-\d\d)_(\d{4}-\d\d-\d\d)$/.exec(v || ""); if (m && dn(m[1]) < dn(m[2])) { setWin(dn(m[1]), dn(m[2])); } });
   VSTEP.bind("log", "false", (v) => { st.log = v === "true"; draw(); });
-  if (width() !== 720) { draw(); const wk = document.getElementById("att-wiki"); if (wk) setHTML(wk, wikiChart(380)); } /* phones get a narrower drawing, so its text stays readable */
+  const wkb = document.getElementById("att-wiki"); if (wkb) wikiTip(wkb);
+  if (width() !== 720) { draw(); if (wkb) wkb.querySelector("svg").outerHTML /* html-ok: the chart is an svg, which zhKeep leaves alone */ = wikiChart(380); } /* phones get a narrower drawing, so its text stays readable */
   document.querySelectorAll("[data-att-dl]").forEach((b) => b.addEventListener("click", () => attSave(b.dataset.attDl, cur.rs, st.log, cur.g, cur.g === "w" && win[1] === END)));
 }
 /* 0.7.13: the chart as a share image. What the image draws is what the visitor has selected: the range (2 years, 5 years, since the
@@ -4651,7 +4700,7 @@ if (!PRE) {
 const pop = document.getElementById("pop");
 let pinned = null, touch = false, flashT = 0;
 function place(el) {
-  pop.hidden = false;
+  pop.hidden = false; pop.classList.remove("pqc-pop");
   const r = el.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
   const left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), window.innerWidth - w - 12);
   const top = r.bottom + 8 + h > window.innerHeight ? r.top - h - 8 : r.bottom + 8;
@@ -4671,7 +4720,17 @@ function methodAnchor(ref) {
 }
 let described = null; /* the term the open tooltip describes (aria-describedby="pop") */
 function undescribe() { if (described) described.removeAttribute("aria-describedby"); described = null; }
+/* a chart mark's card: beside it on a desktop (above or below, never over it); on a phone a full-width card on the half of the screen the mark is not in */
+function placeCard(el) {
+  pop.hidden = false;
+  const r = el.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+  if (innerWidth <= 640) { pop.style.left = "12px"; pop.style.top = (r.top + r.height / 2 > innerHeight / 2 ? 8 : innerHeight - h - 8) + "px"; return; }
+  const left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), innerWidth - w - 12), top = r.bottom + 10 + h > innerHeight ? r.top - h - 10 : r.bottom + 10;
+  pop.style.left = left + "px"; pop.style.top = Math.max(8, top) + "px";
+}
 function showPop(el, tapped) {
+  if (el.dataset.card) { pop.classList.add("pqc-pop"); setHTML(pop, cardHTML(JSON.parse(el.dataset.card)) + (tapped && el.matches("a[href]") ? `<span class="hint">${esc(L("tap_open"))}</span>` : "")); placeCard(el); return; }
+  pop.classList.remove("pqc-pop");
   const def = [el.dataset.scope, el.dataset.def || (el.dataset.ref && refDef(el.dataset.ref))].filter(Boolean).join(" ");
   const more = el.dataset.ref && methodAnchor(el.dataset.ref);
   if (def) setHTML(pop, (el.dataset.title ? `<b>${esc(el.dataset.title)}</b>` : "") + esc(def) + (more ? `<a class="pmore" href="${href("method/")}#${more}">${esc(L("pop_more"))} →</a>` : ""));
@@ -4692,7 +4751,7 @@ TIP.copy = (el, text, done, selectEl) => {
     pop.textContent = L("copy_no") + " "; const t = document.createElement("span"); t.textContent = text; pop.appendChild(t); place(el); sel(t); };
   if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, pick); else pick();
 };
-const tipOf = (t) => t && t.closest && t.closest(".term, [data-tip]");
+const tipOf = (t) => t && t.closest && t.closest(".term, [data-tip], [data-card]");
 document.addEventListener("pointerdown", (e) => { touch = e.pointerType === "touch" || e.pointerType === "pen"; }, true);
 document.addEventListener("mouseover", (e) => { const t = tipOf(e.target); if (t && !pinned && !touch) showPop(t); });
 document.addEventListener("mouseout", (e) => { const t = tipOf(e.target); if (t && !pinned && !t.contains(e.relatedTarget)) { pop.hidden = true; undescribe(); } });
@@ -4702,7 +4761,7 @@ document.addEventListener("click", (e) => {
   const t = e.target.closest(".term");
   if (t) { e.preventDefault(); e.stopPropagation(); if (pinned === t) hidePop(); else pin(t); return; }
   /* on a touch screen the first tap on a chart mark shows its values; a second tap on a link opens it */
-  const d = touch && e.target.closest("[data-tip]");
+  const d = touch && e.target.closest("[data-tip], [data-card]");
   if (d && !d.matches("button")) {
     if (pinned !== d) { e.preventDefault(); e.stopPropagation(); pin(d, true); return; }
     if (!d.matches("a[href]")) { e.preventDefault(); hidePop(); return; }

@@ -2448,3 +2448,8 @@ details.dref > summary h2{font-size:var(--t-md,16px)}
 }
 @media (prefers-reduced-motion:no-preference){.nv-win,.nv-dim{transition:none}}
 .att-chart .pqc-ar{display:inline-block;width:10px;height:10px}
+#pop.pqc-pop{width:300px;padding:var(--sp-3);white-space:normal}
+#pop.pqc-pop .hint{margin-top:6px}
+.pqc-t{font-weight:600;color:var(--ink);font-size:var(--t-md,15px)}
+.att-wiki-c.att-chart{outline-offset:2px}
+@media (max-width:640px){#pop.pqc-pop{width:calc(100vw - 24px);max-width:none}}
