@@ -1,0 +1,25 @@
+{
+ "date": "2026-12-17",
+ "kind": "corrections",
+ "about": "A project entering the watchlist, being listed or being removed is one row here, written by hand with the fact and the source. chain: id in data/chains.json (or data/removed.json); short: the line on the chain page; field: data.",
+ "title": {
+  "en": "ZETAPHY moves to the watchlist; the chain count goes from 108 to 107",
+  "zh": "ZETAPHY 移入观察名单；链数由 108 变为 107"
+ },
+ "chains": [
+  {
+   "chain": "zetaphy",
+   "short": {
+    "en": "moved to the watchlist",
+    "zh": "移入观察名单"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Under watch since 17 Dec 2026: the project does not meet the listing bar yet. Its page stays up and shows what is missing. It is no longer counted in the table, the charts or any total, so the number of chains on the home page goes from 108 to 107. Its stage and sources are unchanged.",
+     "zh": "2026-12-17 起为「观察中」：项目还没达到收录门槛。页面保留，写明缺哪几条。它不再计入主表、图表和任何总数，所以首页的链数由 108 变为 107。阶段和出处没有变。"
+    }
+   ]
+  }
+ ]
+}

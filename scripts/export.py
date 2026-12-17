@@ -31,12 +31,15 @@ def csv_text(rows, fields):
     return buf.getvalue()
 
 def outputs():
+    import listing
     data = read('projects.json')
-    projects = data['projects']
+    every = data['projects']  # projects.csv keeps all of them, with a listing column
+    projects = listing.listed_projects(every, read('chains.json')['chains'])  # the page, the README and the charts draw the listed ones
     refs = {s['id']: s for s in read('sources.json')['sources']}
     parameters = read('signature-sizes.json')['parameters']
     flat = []
-    for p in projects:
+    held = {c['projects_id'] for c in read('chains.json')['chains'] if c.get('projects_id') and listing.is_watch(c)}
+    for p in every:
         flat.append({
             'id': p['id'], 'name': p['name'], 'ticker': p['ticker'],
             'network_status': p['network_status'], 'consensus': p['consensus'],
@@ -45,6 +48,7 @@ def outputs():
             'crypto_agility': p['agility_note'], 'limits': p['caveat'],
             'last_reviewed': p['last_reviewed'],
             'source_urls': ' ; '.join(refs[s]['url'] for s in p['sources']),
+            'listing': 'watch' if p['id'] in held or not listing.is_listed(p) else 'listed',
         })
     size_rows = [{**{k: p[k] for k in ['id', 'name', 'family', 'public_key_bytes', 'signature_bytes', 'nist_category', 'encoding', 'status_note', 'shown_in_published_chart']},
                   'source_url': refs[p['sources'][0]]['url']} for p in parameters]

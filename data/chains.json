@@ -21953,6 +21953,20 @@
    "layer": "L1",
    "coingecko_id": null,
    "mcap_rank": null,
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-17",
+    "missing": [
+     "mainnet_90d",
+     "independent",
+     "represents",
+     "disclosure"
+    ],
+    "note": {
+     "en": "The code is public. Mainnet started on 13 November 2026, so 90 days in a row are reached on 11 February 2027. The only node and explorer we found are the project's own, and there is no external audit, so nothing yet comes from outside the project. Who is responsible, whether there was a presale and how many tokens the team kept are not stated yet, and nothing shows that the person who sent it in speaks for the project.",
+     "zh": "代码已公开。主网 2026 年 11 月 13 日起运行，连续满 90 天要到 2027 年 2 月 11 日。我们找到的节点和浏览器都是项目方自己的，也没有外部审计，所以还没有来自项目方以外的证明。谁负责、有没有预售、团队留了多少币，目前都没有公开说明；也没有依据显示提交人能代表项目。"
+    }
+   },
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "algo": {

@@ -308,6 +308,9 @@ const UI = {
     more_cards: [["milestones/", "Milestone timeline", "When each chain's post-quantum signatures reached mainnet, and every milestone by month."], ["method/", "Method", "The six stages and the evidence each one needs."], ["data/", "Data", "Every table as CSV or JSON, an API, and llms.txt for AI tools."], ["data/#cite", "Cite and share", "A ready citation, the credit line and embed code."], ["about/#contact", "Contact", "Report an error, request a listing or ask a question on GitHub."], ["about/", "About", "Who builds the tracker, and the rules it keeps."]],
     pulse: (d) => `Data to ${d}`, pulse_t: "Moves on when new counts are merged",
     new_b: "New", new_t: (d) => `Added to the tracker on ${d}`,
+    wl_h: "Watchlist", wl_p: "Projects that do not meet the listing bar yet. They are not in the table above and not in any count. Listing is not a recommendation or a rating.", wl_rules: "How a project gets listed", wl_tag: "Under watch",
+    wl_since: (d) => `Since ${d}`, wl_miss: "Missing", wl_crit: { code: "Public code that matches the running network", mainnet_90d: "Mainnet running for 90 days in a row", independent: "One proof from outside the project", represents: "The submitter speaks for the project", disclosure: "Who is responsible, presale and team coins" },
+    wc_h: "Under watch, not listed yet.", wc_p: (d) => `Since ${d}. The stage below is our reading of the public record. It is not counted in the table, the charts or any total on this site.`, wc_miss: "Missing for listing", wc_not: "Listing is not a recommendation or a rating.", wc_rules: "The listing rules", wc_fix: "Something wrong here? Tell us",
     upd: (d) => `Updated ${d}`, err_t: "Part of this page did not work as it should.", err_l: "Report a problem", err_x: "Dismiss",
     asof: (a) => `Data as of ${a}`, asof_net: (n) => `network data as of ${n}`, asof_src: "each chain page shows when its sources were checked", asof_more: "About the dates",
     f_h: ["About", "Data", "Corrections", "Cite and license"], f_contact: "Contact", f_api: "Data", f_csv: "All chains (CSV)", f_hist: "Stage history (CSV)",
@@ -657,6 +660,9 @@ const UI = {
     more_cards: [["milestones/", "里程碑时间线", "每条链的抗量子签名哪天上了主网，以及按月的全部里程碑。"], ["method/", "方法说明", "六个阶段，以及每个阶段需要什么证据。"], ["data/", "数据", "每张表都有 CSV 和 JSON、接口，以及给 AI 用的 llms.txt。"], ["data/#cite", "引用和分享", "现成的引用格式、署名和嵌入代码。"], ["about/#contact", "联系", "在 GitHub 上纠错、申请收录或提问。"], ["about/", "关于", "谁在做这个进度表，以及它守的规矩。"]],
     pulse: (d) => `数据截至 ${d}`, pulse_t: "并入新计数时随之更新",
     new_b: "新收录", new_t: (d) => `${d} 收录`,
+    wl_h: "观察名单", wl_p: "还没达到收录门槛的项目。它们不在上面的主表里，也不计入任何数字。收录不代表推荐，也不是对项目的评级。", wl_rules: "怎样才能被收录", wl_tag: "观察中",
+    wl_since: (d) => `${d} 起`, wl_miss: "缺", wl_crit: { code: "代码公开，且说得清和正在跑的网络对应", mainnet_90d: "主网连续运行满 90 天", independent: "至少一个不属于项目方的证明", represents: "提交人能代表项目", disclosure: "谁负责、有没有预售、团队留币" },
+    wc_h: "观察中，尚未正式收录。", wc_p: (d) => `${d} 起。下面的阶段是我们按公开记录做的判断。它不计入本站的主表、图表和任何总数。`, wc_miss: "收录还缺", wc_not: "收录不代表推荐，也不是对项目的评级。", wc_rules: "收录规则", wc_fix: "这里有问题？告诉我们",
     upd: (d) => `更新于 ${d}`, err_t: "本页有部分功能没能正常运行。", err_l: "报告问题", err_x: "关闭",
     asof: (a) => `数据截至 ${a}`, asof_net: (n) => `网络数据截至 ${n}`, asof_src: "各链出处的核对日期见各自页面", asof_more: "日期说明",
     f_h: ["关于", "数据", "纠错", "引用和许可"], f_contact: "联系我们", f_api: "数据", f_csv: "全部链（CSV）", f_hist: "阶段历史（CSV）",
@@ -1449,7 +1455,7 @@ const FOUND = new Map();
 /* {hits: [{c, tier}], go, exact, guess} for a query, kept for the few queries in use (the table's and the box's) */
 function find(q) {
   const k = String(q || "").slice(0, 80);
-  if (!FOUND.has(k)) { if (FOUND.size > 16) FOUND.clear(); const r = PQSearch.find(D.chains, k, { lang, hay: hayText, tokens: D.tokens }); r.pos = new Map(r.hits.map((h, i) => [h.c.id, i])); FOUND.set(k, r); }
+  if (!FOUND.has(k)) { if (FOUND.size > 16) FOUND.clear(); const r = PQSearch.find(D.chains.concat(D.watch || []), k, { lang, hay: hayText, tokens: D.tokens }); r.pos = new Map(r.hits.map((h, i) => [h.c.id, i])); FOUND.set(k, r); }
   return FOUND.get(k);
 }
 const hitQ = (c, q) => !norm(q) || find(q).pos.has(c.id);
@@ -1461,7 +1467,7 @@ const lineTag = (c) => `<span class="ln ${c.category === "needs_upgrade" ? "up" 
 function suggest(q) {
   const n = norm(q);
   if (n.length < 2) return [];
-  return D.chains.map((c) => [c, Math.min(...keysOf(c).map((k) => Math.min(editDist(n, k, 3), k.length > n.length ? editDist(n, k.slice(0, n.length), 3) : 9)))])
+  return D.chains.concat(D.watch || []).map((c) => [c, Math.min(...keysOf(c).map((k) => Math.min(editDist(n, k, 3), k.length > n.length ? editDist(n, k.slice(0, n.length), 3) : 9)))])
     .filter(([, d]) => d <= Math.min(3, Math.max(1, Math.floor(n.length / 3)))).sort((a, b) => a[1] - b[1] || (a[0].rank || 999) - (b[0].rank || 999)).slice(0, 3).map(([c]) => c);
 }
 /* the closest names as links to their pages, for a search that found nothing (the box and its button; the 404 page has a copy in build_site.py) */
@@ -2566,7 +2572,7 @@ function initCheckList() {
     const r0 = find(inp.value), named = r0.hits.filter((h) => h.tier < 6);
     const r = r0.exact > 0 && named.length ? Object.assign({}, r0, { hits: named }) : r0, all = r.hits.map((h) => h.c);
     hits = all.slice(0, CL_MAX);
-    more = all.length >= 2 ? all.length : 0; /* two or more: the last row opens them all in the table */
+    more = ((n) => n >= 2 ? n : 0)(all.filter((c) => !c.listing).length); /* two or more: the last row opens them all in the table */
     if (!hits.length) {
       /* nothing matched: say so in the list, with the closest names and the way to request a listing (as the table does) */
       setHTML(ul, `<li class="cl-none" role="presentation">${notFound(inp.value, dymHTML(suggest(inp.value)))}</li>`);
@@ -2575,7 +2581,7 @@ function initCheckList() {
     }
     const nNamed = r.hits.slice(0, hits.length).filter((h) => h.tier < 6).length;
     const head = dym || (r.exact === 0 && !r.go && r.hits[0].tier === 5) ? `<li class="cl-h cl-dym" role="presentation">${esc(L("dym").replace(/[:：]\s*$/, ""))}</li>` : "";
-    setHTML(ul, head + hits.map((c, i) => `${i === nNamed && nNamed ? `<li class="cl-h" role="presentation">${esc(L("cl_algo"))}</li>` : ""}<li id="cl-${i}" role="option" aria-selected="false" data-id="${c.id}">${chainIcon(c)}<span class="cn">${esc(name(c))}</span><span class="mono ct">${esc(c.ticker)}</span>${lineTag(c)}<b class="gs s${c.stage}" aria-label="${esc(stageTitle(c.stage))}">${c.stage}</b></li>`).join("")
+    setHTML(ul, head + hits.map((c, i) => `${i === nNamed && nNamed ? `<li class="cl-h" role="presentation">${esc(L("cl_algo"))}</li>` : ""}<li id="cl-${i}" role="option" aria-selected="false" data-id="${c.id}">${chainIcon(c)}<span class="cn">${esc(name(c))}</span><span class="mono ct">${esc(c.ticker)}</span>${c.listing ? wTag() : `${lineTag(c)}<b class="gs s${c.stage}" aria-label="${esc(stageTitle(c.stage))}">${c.stage}</b>`}</li>`).join("")
       + (more ? `<li id="cl-${hits.length}" role="option" aria-selected="false" class="cl-all" data-all>${esc(L("cl_all")(more))} <span aria-hidden="true">→</span></li>` : ""));
     ul.hidden = false; inp.setAttribute("aria-expanded", "true"); act = -1;
   };
@@ -2683,6 +2689,7 @@ function renderHome() {
       <p class="note-small sort-nd" id="sort-nd"${state.sort.startsWith("since") ? "" : " hidden"}>${esc(L("sort_nd"))}</p>
       <div class="showall" id="showall"${tb.total > FIRST ? "" : " hidden"}><button type="button" class="btn" aria-expanded="false" aria-controls="tbody">${esc(L("show_all")(tb.total))}</button><noscript><a class="btn" href="${D.base}data/chains.csv">chains.csv</a></noscript></div>
       <p class="sub-l"><a href="${URL_SUBMIT}" target="_blank" rel="noopener">${esc(L("sub_h"))}${SEP(L("sub_h"))}${esc(L("foot_btn_submit"))} ↗</a></p>
+      ${watchHTML()}
     </section>
     ${D.ans ? `<section class="layer" aria-labelledby="hq-ans-h"><div class="fig hq-ans"><div class="fig-h"><h2 id="hq-ans-h">${esc(D.ans.q)}</h2></div><div class="fig-b">${D.ans.a.map((x) => Array.isArray(x) ? `<ul class="hq-n">${x.map((n) => `<li><a href="${chainURL(n.id)}">${esc(n.name)}</a>${esc(n.sep)}</li>`).join("")}</ul>` : typeof x === "string" ? `<p>${esc(x)}</p>` : `<p class="note-small">${esc(x.small)}</p>`).join("\n")}<p class="hq-go"><a href="${href("view/")}">${esc(L("ans_go"))}\u00a0→</a></p></div></div></section>` : ""}
     <section id="charts" class="layer" aria-labelledby="charts-h">
@@ -3100,7 +3107,8 @@ function renderChain() {
   const toc = [["d-algo", "d_algo_h"], ...(foldCov ? [] : [["d-cov", "d_cov_h"]]), ["d-prog", "d_prog_h"], ...(hist.length > 1 ? [["d-hist", "hist_h"]] : []), ["d-ev", "d_ev_h"], ["d-bg", "d_bg_h"], ...(D.embed ? [["d-team", "team_h"]] : [])];
   put("app", () => `<div class="page">
     <div class="crumb"><a href="${href("")}">← ${esc(L("d_back"))}</a></div>
-    <header class="dhead"><h1>${chainIcon(c, 40)}${esc(name(c))}${lang === "zh" && c.zh_name ? ` <span class="alt">${esc(c.name)}</span>` : ""}${c.formerly ? ` <span class="alt">${esc(L("formerly")(c.formerly))}</span>` : ""}${c.no_team ? " " + noTeam(c) : ""}${newTag(c)}</h1><div class="meta">${meta}</div><div class="pg-share">${shareMenu({ id: "chain", label: L("sh_page"), url: `${D.site_url}chains/${c.id}/`, date: c.reviewed, embed: embedBody(c, D.embed, lang, true) + `<p class="note-small"><a href="${href("data/")}#embed">${esc(L("emb_more"))} →</a></p>`, foot: crdLine(c), make: `k=chain&c=${c.id}` })}</div></header>
+    <header class="dhead"><h1>${chainIcon(c, 40)}${esc(name(c))}${lang === "zh" && c.zh_name ? ` <span class="alt">${esc(c.name)}</span>` : ""}${c.formerly ? ` <span class="alt">${esc(L("formerly")(c.formerly))}</span>` : ""}${c.no_team ? " " + noTeam(c) : ""}${newTag(c)}${D.wpage ? " " + wTag() : ""}</h1><div class="meta">${meta}</div><div class="pg-share">${shareMenu({ id: "chain", label: L("sh_page"), url: `${D.site_url}chains/${c.id}/`, date: c.reviewed, embed: D.embed ? embedBody(c, D.embed, lang, true) + `<p class="note-small"><a href="${href("data/")}#embed">${esc(L("emb_more"))} →</a></p>` : "", foot: crdLine(c), make: D.wpage ? "" : `k=chain&c=${c.id}` })}</div></header>
+    ${D.wpage ? watchNote(c) : ""}
     <section class="card answer s${c.stage}" aria-label="${esc(L("q")(name(c)))}"><span class="eyebrow">${esc(L("q")(name(c)))}</span>
       <p class="claim">${esc(L("answer")(c.reviewed, name(c), c.stage, stageName(c.stage)))}</p>${limHTML(c)}
       <dl class="facts"><div><dt>${esc(L("d_algo_h"))}</dt><dd>${algoPre(c) || ssChips(c) || "—"}</dd></div><div><dt>${esc(L("d_cov_h"))}</dt><dd>${esc(L("cov")[c.cov])}</dd></div>${expoFact(c)}<div><dt>${esc(L("f_net"))}</dt><dd>${((w) => `<span class="nw">${dotHTML(c)} ${esc(w[0])}</span>${w.length > 1 ? " " + esc(w.slice(1).join(" ")) : ""}`)(stLab(c).split(" "))}</dd></div></dl>${cardSrc(c)}${c.chips.includes("broken") && c.flab && c.flab.broken ? `<p class="note-small facts-note">${esc(T(c.flab.broken))}</p>` : ""}
@@ -3166,6 +3174,13 @@ function xList(ts, who, nock) {
   const newest = ts.reduce((m, t) => (t.date > m ? t.date : m), ""), line = n[day] === ts.length || day >= newest ? L("xt_checked")(fmtDate(day)) : L("xt_checked_most")(fmtDate(day), fmtDate(newest));
   return { head: day && !nock ? `<span class="note-small xck">${esc(line)}</span>` : "", items };
 }
+/* the watchlist (scripts/listing.py): chains under watch, below the table, never in it. Nothing is drawn when the list is empty. */
+const WCR = (c) => (c.listing.missing || []).map((k) => L("wl_crit")[k]).join(lang === "zh" ? "；" : "; ");
+const wTag = () => `<span class="wtag">${esc(L("wl_tag"))}</span>`;
+const watchHTML = () => { const W = D.watch || []; if (!W.length) return "";
+  return `<div class="watchbox" id="watchlist"><h3 class="watch-h">${esc(L("wl_h"))}<span class="count h-n mono">${W.length}</span></h3><p class="note-small">${esc(L("wl_p"))} <a href="${href("listing/")}">${esc(L("wl_rules"))}</a></p><ul class="watch-ul">${W.map((c) => `<li class="watch-i"><a class="watch-n" href="${chainURL(c.id)}">${chainIcon(c, 20)}<b>${esc(name(c))}</b></a>${wTag()}<span class="watch-m mono">${esc(L("wl_since")(fmtDate(c.listing.since)))}</span><span class="watch-x"><b>${esc(L("wl_miss"))}${CO()}</b>${esc(WCR(c))}</span></li>`).join("")}</ul></div>`; };
+/* a chain under watch: the notice at the top of its page */
+const watchNote = (c) => { const L0 = c.listing; return `<section class="card wnote" role="note" id="watch-note"><p><b>${esc(L("wc_h"))}</b> ${esc(L("wc_p")(fmtDate(L0.since)))}</p><p><b>${esc(L("wc_miss"))}${CO()}</b>${esc(WCR(c))}${lang === "zh" ? "。" : "."}</p><p>${esc(T(L0.note))}</p><p>${esc(L("wc_not"))} <a href="${href("listing/")}">${esc(L("wc_rules"))} →</a></p></section>`; };
 const isNew = (c) => !!c.listed && Date.parse(D.asof) - Date.parse(c.listed) <= 14 * 864e5; /* first listed in the last 14 days */
 const newTag = (c) => isNew(c) ? `<span class="newb" title="${esc(L("new_t")(fmtDate(c.listed)))}">${esc(L("new_b"))}</span>` : "";
 /* 12-03: at stage 4 or 5 the verdict line carries the chain's limits, from the data (the same facts as the card's own rows):

@@ -1,0 +1,142 @@
+"""The one place that decides which chains count as listed.
+
+A chain in data/chains.json is either listed (the default) or under watch (`listing.status == "watch"`). Everything the
+site counts, draws, offers in a picker or lists in a table, a chart, an image, the sitemap or a text file takes its chains
+from here: `listed()` for the counted set, `watching()` for the watchlist. A page must never filter on `listing` by itself.
+
+    "listing": {"status": "watch", "since": "YYYY-MM-DD", "missing": ["independent", ...], "note": {"en": ..., "zh": ...}}
+
+The rules are public: the page /listing/ and docs/methodology.md. A chain in the CoinGecko top 200 is collected by us. If one under
+watch climbs into the top 200, nothing fails and nothing changes by itself: `top_review()` lists it for a person. When a chain is moved out for good, it is recorded in data/removed.json (see `removed()`).
+"""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+TOP_N = 200  # the market-cap cut, the same constant as scripts/rank.py (checked by tests/test_listing.py)
+
+LISTED, WATCH = 'listed', 'watch'
+STATUSES = (LISTED, WATCH)
+# the five requirements of the listing bar, in the order the public rules give them
+CRITERIA = ('code', 'mainnet_90d', 'independent', 'represents', 'disclosure')
+LABELS = {
+    'code': {'en': 'Public code that matches the running network', 'zh': '代码公开，且说得清和正在跑的网络对应'},
+    'mainnet_90d': {'en': 'Mainnet running for 90 days in a row', 'zh': '主网连续运行满 90 天'},
+    'independent': {'en': 'One proof from outside the project', 'zh': '至少一个不属于项目方的证明'},
+    'represents': {'en': 'The submitter speaks for the project', 'zh': '提交人能代表项目'},
+    'disclosure': {'en': 'Who is responsible, presale and team coins', 'zh': '谁负责、有没有预售、团队留币'},
+}
+# the two words the site uses for this, in both languages everywhere
+WORDS = {'watch': {'en': 'Under watch', 'zh': '观察中'}, 'watchlist': {'en': 'Watchlist', 'zh': '观察名单'}}
+
+
+def status(chain):
+    """'listed' or 'watch'. A chain with no `listing` field is listed."""
+    return (chain.get('listing') or {}).get('status', LISTED)
+
+
+def is_listed(chain):
+    return status(chain) == LISTED
+
+
+def is_watch(chain):
+    return status(chain) == WATCH
+
+
+def listed(chains):
+    """The chains that count: every number, table, chart, picker, image and text on the site is made from these."""
+    return [c for c in chains if is_listed(c)]
+
+
+def watching(chains):
+    """The chains under watch, oldest first, then by name."""
+    return sorted((c for c in chains if is_watch(c)), key=lambda c: ((c.get('listing') or {}).get('since') or '', c['id']))
+
+
+def missing(chain):
+    return list((chain.get('listing') or {}).get('missing') or [])
+
+
+def of_view(v):
+    """The same decision for a site view (build_site.chain_view carries the chain's `listing` field)."""
+    return v.get('listing') or {'status': LISTED}
+
+
+def is_watch_view(v):
+    return of_view(v).get('status') == WATCH
+
+
+def listing_errors(chains):
+    """Problems with the `listing` fields of data/chains.json, as plain sentences (used by scripts/validate.py)."""
+    import re
+    bad = []
+    for c in chains:
+        cid, L = c['id'], c.get('listing')
+        if L is None:
+            continue
+        if not isinstance(L, dict) or L.get('status') not in STATUSES:
+            bad.append(f'{cid}: listing.status must be one of {", ".join(STATUSES)}')
+            continue
+        extra = set(L) - {'status', 'since', 'missing', 'note'}
+        if extra:
+            bad.append(f'{cid}: listing has unknown keys {sorted(extra)}')
+        if L['status'] == WATCH:
+            if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', L.get('since') or ''):
+                bad.append(f'{cid}: a chain under watch needs listing.since (YYYY-MM-DD)')
+            m = L.get('missing')
+            if not isinstance(m, list) or not m:
+                bad.append(f'{cid}: a chain under watch needs at least one entry in listing.missing')
+            elif set(m) - set(CRITERIA) or len(set(m)) != len(m):
+                bad.append(f'{cid}: listing.missing takes each of {", ".join(CRITERIA)} at most once')
+            n = L.get('note')
+            if not (isinstance(n, dict) and n.get('en') and n.get('zh')):
+                bad.append(f'{cid}: a chain under watch needs listing.note in en and zh (what the page says about why)')
+        elif L.get('missing'):
+            bad.append(f'{cid}: a listed chain has no listing.missing')
+    return bad
+
+
+def removed(path=None):
+    """data/removed.json: chains moved out for good (id, name, date, reason, source), newest first."""
+    p = Path(path) if path else ROOT / 'data' / 'removed.json'
+    if not p.exists():
+        return []
+    return json.loads(p.read_text(encoding='utf-8')).get('removed', [])
+
+
+def removed_errors(items, chain_ids):
+    import re
+    bad, seen = [], set()
+    for r in items:
+        rid = r.get('id', '?')
+        if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', r.get('id') or ''):
+            bad.append(f'removed {rid}: id must be lowercase words joined by hyphens')
+        if rid in chain_ids:
+            bad.append(f'removed {rid}: it is still in data/chains.json')
+        if rid in seen:
+            bad.append(f'removed {rid}: listed twice')
+        seen.add(rid)
+        if not r.get('name'):
+            bad.append(f'removed {rid}: needs a name')
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', r.get('date') or ''):
+            bad.append(f'removed {rid}: needs a date (YYYY-MM-DD)')
+        for k in ('reason',):
+            v = r.get(k)
+            if not (isinstance(v, dict) and v.get('en') and v.get('zh')):
+                bad.append(f'removed {rid}: {k} needs en and zh')
+        if not (r.get('source') or '').startswith('https://'):
+            bad.append(f'removed {rid}: needs a source address (https)')
+    return bad
+
+
+def top_review(chains):
+    """Chains under watch that now sit in the market-cap top 200: [(id, rank)]. Only a reminder for a person (the patrol report
+    lists it); a listing status is never changed by a program and no check fails because of it."""
+    return [(c['id'], c['mcap_rank']) for c in watching(chains) if c.get('mcap_rank') is not None and c['mcap_rank'] <= TOP_N]
+
+
+def listed_projects(projects, chains):
+    """The entries of data/projects.json the README, docs/projects.md and the two README charts draw: not a project that is under
+    watch itself (its own `listing`) nor one that backs a chain under watch (the chain's `projects_id`)."""
+    held = {c['projects_id'] for c in chains if c.get('projects_id') and is_watch(c)}
+    return [p for p in projects if is_listed(p) and p['id'] not in held]

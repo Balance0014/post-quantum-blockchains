@@ -386,6 +386,52 @@
      "pattern": "^https://"
     }
    }
+  },
+  "listing": {
+   "type": "object",
+   "description": "Whether the chain is counted. status listed: counted everywhere on the site. status watch (shown as 'Under watch'): it has a page and a row in the watchlist, is not counted, and its badge is a neutral grey 'Under watch'. since, missing (which of code, mainnet_90d, independent, represents, disclosure are not met yet) and note (en, zh) are given only under watch. The rules: https://balance0014.github.io/post-quantum-blockchains/listing/",
+   "required": [
+    "status"
+   ],
+   "properties": {
+    "status": {
+     "enum": [
+      "listed",
+      "watch"
+     ]
+    },
+    "since": {
+     "type": "string",
+     "format": "date"
+    },
+    "missing": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "code",
+       "mainnet_90d",
+       "independent",
+       "represents",
+       "disclosure"
+      ]
+     }
+    },
+    "note": {
+     "type": "object",
+     "required": [
+      "en",
+      "zh"
+     ],
+     "properties": {
+      "en": {
+       "type": "string"
+      },
+      "zh": {
+       "type": "string"
+      }
+     }
+    }
+   }
   }
  }
 }

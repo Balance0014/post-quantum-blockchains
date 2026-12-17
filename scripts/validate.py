@@ -874,6 +874,12 @@ def validate():
     require(not bad,'Data after a stage change (双语审稿 §4):\n'+'\n'.join('  '+x for x in bad))
     bad=listed_errors(read('chains.json')['chains'],read('stage-history.json'),first_release_ids())
     require(not bad,'A chain added after the first release needs its first listing in stage-history.json (the "New" tag):\n'+'\n'.join('  '+x for x in bad))
+    import listing
+    bad=listing.listing_errors(read('chains.json')['chains'])+listing.listing_errors(read('projects.json')['projects'])
+    require(not bad,'Listing bar (data/chains.json "listing"):\n'+'\n'.join('  '+x for x in bad))
+    bad=listing.removed_errors(listing.removed(),{c['id'] for c in read('chains.json')['chains']})
+    require(not bad,'data/removed.json:\n'+'\n'.join('  '+x for x in bad))
+    require(listing.TOP_N==TOP_N,'scripts/listing.py TOP_N must equal TOP_N in scripts/rank.py')
     print(f"OK: {len(projects)} projects, {len(parameters)} size references, {len(sources)} sources, generated charts, tables and README summaries")
 
 def first_release_ids():

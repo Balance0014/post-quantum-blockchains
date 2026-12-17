@@ -2413,3 +2413,17 @@ details.dref > summary h2{font-size:var(--t-md,16px)}
 @media (max-width:640px){.rel-rows .rel-c{position:relative;z-index:2}}
 @media (max-width:640px){.rel-rows .rel-t{justify-self:end}}
 @media (max-width:640px){.tl .l2 a{display:inline-block;padding-block:14px;margin-block:-14px;position:relative;z-index:1}.card-src li{display:flex;align-items:center;flex-wrap:wrap;column-gap:6px}.card-src li > a{display:inline-flex;align-items:center;min-height:44px}}
+
+/* the watchlist (scripts/listing.py): chains under watch, below the table, and the notice on their pages */
+.wtag{display:inline-block;flex:none;font-size:11px;font-weight:600;line-height:1;padding:3px 7px;border-radius:var(--r-sm);color:var(--ink);background:var(--sunk);border:1px solid var(--line-2);vertical-align:middle;white-space:nowrap}
+.dhead h1 .wtag{margin-left:var(--sp-2);font-size:var(--t-xs)}
+.watchbox{margin-top:var(--sp-6);padding:var(--sp-4) var(--sp-5);border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface)}
+.watch-h{display:flex;align-items:baseline;gap:var(--sp-2);margin:0 0 var(--sp-1);font-size:var(--t-md)}
+.watch-ul{list-style:none;margin:var(--sp-3) 0 0;padding:0;display:grid;gap:var(--sp-3)}
+.watch-i{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);padding-top:var(--sp-3);border-top:1px solid var(--line)}
+.watch-n{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:44px;color:var(--ink);text-decoration:none}
+.watch-m{font-size:var(--t-xs);color:var(--ink-3)}
+.watch-x{flex-basis:100%;font-size:var(--t-sm);color:var(--ink-2);overflow-wrap:anywhere}
+.wnote{margin:var(--sp-4) 0;padding:var(--sp-4) var(--sp-5);border-left:4px solid var(--line-2)}
+.wnote p{margin:0 0 var(--sp-2);max-width:68ch;overflow-wrap:anywhere}
+.wnote p:last-child{margin-bottom:0}
