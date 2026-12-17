@@ -344,7 +344,7 @@ def facts(lang, rel, d, ctx):
         subset = step_pick(top20(views))
     elif f['t'] == 'ms':
         subset = [v for v in views if v['stage'] >= 4]
-    lt = latest_of(subset, ctx['asof'], lang) if subset else None
+    lt = latest_of(subset, ctx.get('asof'), lang) if subset and ctx.get('asof') else None
     return (dict(f, lt=lt) if lt else f), art
 
 

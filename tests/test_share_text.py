@@ -120,7 +120,9 @@ class ShareText(unittest.TestCase):
             v = next(x for x in self.views if rel == f'chains/{x["id"]}')
             with self.subTest(lang=lang, page=rel):
                 own = set(re.findall(r'\d+', ' '.join([S.line_of(v, lang) or '', v['name'], v.get('zh_name') or '', v.get('ticker') or ''])))
-                allowed = own | {str(n), str(k), str(nat)}
+                # 0.7.17: a fresh post names the day of the chain's own latest change, a date from its data
+                days = {str(int(x)) for d in [h.get('date') for h in v.get('history') or []] + [t.get('date') for t in v.get('timeline') or []] if d and len(d) == 10 for x in (d[5:7], d[8:10])}
+                allowed = own | days | {str(n), str(k), str(nat)}
                 self.assertEqual(set(re.findall(r'\d+', o['post'])) - allowed, set(), 'a number the data does not give: ' + o['post'])
                 if 'major chains that need' in o['post'] or '需要升级的' in o['post']:
                     self.assertIn(f'{k} of the {n} major chains' if lang == 'en' else f'需要升级的 {n} 条主流链里，{k} 条已经能用了', o['post'])
