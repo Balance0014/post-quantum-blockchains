@@ -80,6 +80,8 @@ jobs:
     # Every source link must open (200-399), on a pull request those it adds or changes; links to X are never requested (see scripts/check_links.py).
     # Hosts that block automated requests are in data/link-allowlist.json
     # with the reason. The weekly patrol runs the same check and opens an issue when a link breaks.
+    # A block explorer page for readers (network.view_url) that times out or answers 401/403/429/5xx only warns, on a pull request and on main;
+    # a 404, a 410 or a host that does not exist still fails. The daily patrol lists such a page in its issue only after a second day in a row.
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
