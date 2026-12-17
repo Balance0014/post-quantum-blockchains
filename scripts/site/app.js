@@ -2495,13 +2495,27 @@ function initFit() {
     if (window.ResizeObserver) new ResizeObserver(go).observe(c); else addEventListener("resize", go);
   });
 }
-/* motion: charts grow the first time they scroll into view (transform and opacity only) */
+/* motion: charts grow the first time they scroll into view (transform and opacity only); 0.7.15: also a line that draws left to right and
+   key numbers that count up. Once per page view: a page whose motion has played in this view (Back, a filter, a language switch) shows its final
+   state at once. The HTML always holds the final values; nothing here changes a box's size. */
+const PLAYED = new Set();
+function countUp(el) {
+  const t = el.textContent, m = t.match(/\d[\d,]*(?:\.\d+)?/); if (!m) return;
+  const end = parseFloat(m[0].replace(/,/g, "")), dec = (m[0].split(".")[1] || "").length, sep = m[0].includes(","), at = t.indexOf(m[0]);
+  if (!(end > 0)) return;
+  const fmt = (v) => t.slice(0, at) + (sep ? v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }) : v.toFixed(dec)) + t.slice(at + m[0].length);
+  const t0 = performance.now(), D = 700;
+  const step = (now) => { const k = Math.min((now - t0) / D, 1), e = 1 - Math.pow(1 - k, 3); el.textContent = k < 1 ? fmt(end * e) : t; if (k < 1) requestAnimationFrame(step); };
+  el.textContent = fmt(0); requestAnimationFrame(step);
+}
 function initMotion() {
   if (reduced() || !("IntersectionObserver" in window)) return;
+  const key = location.pathname, again = PLAYED.has(key); PLAYED.add(key);
   document.documentElement.classList.add("anim");
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0, rootMargin: "0px 0px -15% 0px" });
-  document.querySelectorAll(".fig").forEach((f) => io.observe(f));
-  /* the figures show their final values from the first paint (no count-up): screenshots and crawlers read the real number */
+  const all = [...document.querySelectorAll(".fig, .att-chart, .stat .card > b")];
+  if (again) { all.forEach((e) => e.classList.add("in")); return; }
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; e.target.classList.add("in"); io.unobserve(e.target); if (e.target.matches(".stat .card > b")) countUp(e.target); }), { threshold: 0, rootMargin: "0px 0px -15% 0px" });
+  all.forEach((f) => io.observe(f));
 }
 /* the third home card: chains with posts on X in the 90 days before the check, counted at build time (D.xs) */
 function xCard() {
@@ -4054,7 +4068,7 @@ function attChart(rows, eps, log, Wd = 720, gran = "w", l7on = true) {
       const T = tops.find((t) => !over(box(t))) ?? tops.reduce((a, t) => (over(box(t)) < over(box(a)) ? t : a), tops[0]), halo = "paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round";
       const lead = Math.abs(T + lh / 2 - Y) > lh ? `<line x1="${X.toFixed(1)}" x2="${X.toFixed(1)}" y1="${(T < Y ? T + lh : T).toFixed(1)}" y2="${(T < Y ? Y - 6 : Y + 6).toFixed(1)}" style="stroke:var(--ink-3);stroke-dasharray:2 2"/>` : ""; /* a far label points to its dot */
       LB = box(T); /* the watermark below steps aside for this box */
-      return `<g class="att-l7">${lead}<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="4.5" style="fill:var(--ink);stroke:var(--surface);stroke-width:1.5"/><text x="${(X - 8).toFixed(1)}" y="${(T + fs).toFixed(1)}" text-anchor="end" style="font:700 ${fs}px var(--f-mono);fill:var(--ink);${halo}">${N0(L7.all)}</text><text x="${(X - 8).toFixed(1)}" y="${(T + fs * 2.35).toFixed(1)}" text-anchor="end" style="font:500 ${fs - 1.5}px var(--f-body);fill:var(--ink-2);${halo}">${esc(L("at_mark")(fmtDate(L7.to)))}</text></g>`; })() : ""}
+      return `<g class="att-l7">${lead}<circle class="att-pulse" cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="4.5" aria-hidden="true"/><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="4.5" style="fill:var(--ink);stroke:var(--surface);stroke-width:1.5"/><text x="${(X - 8).toFixed(1)}" y="${(T + fs).toFixed(1)}" text-anchor="end" style="font:700 ${fs}px var(--f-mono);fill:var(--ink);${halo}">${N0(L7.all)}</text><text x="${(X - 8).toFixed(1)}" y="${(T + fs * 2.35).toFixed(1)}" text-anchor="end" style="font:500 ${fs - 1.5}px var(--f-body);fill:var(--ink-2);${halo}">${esc(L("at_mark")(fmtDate(L7.to)))}</text></g>`; })() : ""}
     <line class="att-cur" x1="0" x2="0" y1="${mt}" y2="${mt + ih}" style="stroke:var(--ink-2);opacity:0"/>
     ${flags}
     ${(() => { /* the watermark: faint, in the middle of the plot. It is decoration, so it gives way: it moves, nearest place to the middle first (6 px steps up or down, 12 px sideways), until it clears the last-7-days label and every flag; so no date of the data can put it over them */
@@ -4083,6 +4097,7 @@ function wikiChart(W = 720) {
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(L("at_wk_alt")(fmtDate(rs[0][0] + "-01").slice(0, lang === "zh" ? 7 : 99), N0(rs[n - 1][1])))}" style="font-family:var(--f-body)">
     ${ticks.map((v) => `<line x1="${ml}" x2="${W - mr}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" style="stroke:var(--line)"/><text x="${ml - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" style="font:500 11px var(--f-mono);fill:var(--ink-3)">${v >= 1000 ? N0(v / 1000) + "k" : N0(v)}</text>`).join("")}
     <path d="${line}" style="fill:none;stroke:${ATT_C.en};stroke-width:2"/>
+    <circle class="att-pulse" cx="${x(rs.length - 1).toFixed(1)}" cy="${y(rs[rs.length - 1][1]).toFixed(1)}" r="3.5" style="fill:${ATT_C.en}" aria-hidden="true"/><circle cx="${x(rs.length - 1).toFixed(1)}" cy="${y(rs[rs.length - 1][1]).toFixed(1)}" r="3.5" style="fill:${ATT_C.en};stroke:var(--surface);stroke-width:1.5"/>
     <line class="att-cur" x1="0" x2="0" y1="${mt}" y2="${mt + ih}" style="stroke:var(--ink-2);opacity:0"/>
     ${yrs.map(([m, i]) => `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" style="font:500 11px var(--f-mono);fill:var(--ink-3)">${m.slice(0, 4)}</text>`).join("")}
     <g class="wm-c-svg" aria-hidden="true" style="pointer-events:none;opacity:.07;fill:var(--ink)"><text x="${(ml + iw / 2).toFixed(1)}" y="${(mt + ih / 2 + 8).toFixed(1)}" text-anchor="middle" style="font:700 ${W < 500 ? 20 : 28}px var(--f-body)">${WM_H}</text><text x="${(ml + iw / 2).toFixed(1)}" y="${(mt + ih / 2 + (W < 500 ? 22 : 26)).toFixed(1)}" text-anchor="middle" style="font:500 ${W < 500 ? 8 : 11}px var(--f-mono)">${WM_U}</text></g>
