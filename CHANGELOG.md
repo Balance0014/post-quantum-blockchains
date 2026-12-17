@@ -2,6 +2,21 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.16 — December 17, 2026
+
+**In short**
+- No data change: no stage, rating rule or sourced fact moved.
+- The attention chart zooms. A strip under the chart holds the whole history since 2018: drag its ends to zoom in, its middle to move. Four presets: 3 months, 1 year (the default), 5 years and All. Zoomed to under about five months the chart shows single days. The window stays in the address, so Back, the other language and a shared link or image keep it. The week and month buttons are gone (the chart picks the interval that fits the window), the scale (linear or log) is in a small menu, and Reset appears only when the window is not the default. An older link with `range=2y` still opens two years.
+- Every chart popup now answers the same questions: how much, up or down against the period before, whether it is unusual (said only when it is the most since an earlier period, or at least twice the average of the year before), how it splits, and what happened, with its source. The same card is on the attention chart, the page-views chart and the milestone charts. A point with nothing to say has no popup. The page-views chart now answers hover, touch and the arrow keys.
+- A little motion, once per visit and never with reduced motion: the chart line draws in, the key numbers count up, the newest point pulses softly. Back or a new filter shows the final state at once. The four tiles on the attention page share one size.
+- Lists feel livelier: clicking a chain moves its logo and name into the chain page's heading (browsers that support it); filters and sorting on the home table glide the rows that stay and roll the count; on Updates each stage change reads "0 → 1 Name" and shows a six-step bar that moves once from the old stage to the new.
+- Share links to X and Telegram are the plain page address (or the address of the chart window or filter shown). X shows no preview the first time it sees an address, so the old `?via=` marker made every page a second, never-seen address. The note under the X button now says to close the box and press X again. Old links with `?via=` still work.
+- The light theme was checked page by page. Text that was too faint is darker (chart month labels, stage number chips, the address on chain cards, the "@balance0014" signature under each chart, now at least 4.5:1 and still never removed); cards and borders stand out more; the attention chart's three layers have softer colours on the light page, still apart by lightness. The dark page looks as before, apart from the small number chip on stage badges, which is now a thin ring in both themes.
+- The flame beside "Attention" is now a filled red-orange and yellow flame in both themes that sways gently; it still lights only when the last 7 days are at least twice the 52-week average, and it holds still when your device asks for reduced motion.
+- A new test reads every visible text on 17 pages in both themes, on desktop and phone, and fails under 4.5:1 (3:1 for large text); another checks that the theme you chose survives Back, the other language and a reload without a flash of the other one.
+- The image maker's attention chart offers 3 months and 1 year too.
+- Checks: a block explorer page that times out or refuses the check machines (401, 403, 429, 5xx) is a warning, not a failed run; a 404, a 410 or a host that does not exist still fails. The daily patrol lists such a page only after a second day in a row.
+
 ## 0.7.15 — December 17, 2026
 
 **In short**

@@ -22,10 +22,19 @@ not fail the pull request (12-14: two pull requests of the daily X counts, which
 and a server that had broken on main). Nothing is hidden: the run on main (no --base-rev) fails on every broken link, and
 the weekly patrol opens its issue for each. When the base commit cannot be read the check is strict, as without it.
 
+Block explorer pages for readers (network.view_url and network.check.view_url in chains.json) are not evidence, and they are other
+people's sites that refuse or time out CI machines now and then (12-16: two pull requests held for an explorer that answered 403 to the
+runners and 200 to everyone else). A link that is only used as a view_url and answers with a timeout, a connection error, 401, 403,
+429 or 5xx is a warning, listed in the report, and never fails a run, on a pull request or on main. A 404, a 410, or a host name that does
+not exist still fails, and a link that is also a source or evidence link keeps the rules above. The daily patrol (--state) remembers
+the soft failures in data/source-state.json (key view_soft: link -> the day it first failed in a row): a link enters the day's issue
+only when it also failed on a run of an earlier day; a run that finds it open again forgets it.
+
 Usage:
   python3 scripts/check_links.py               # exit 1 on any broken link
   python3 scripts/check_links.py --report FILE # also write a Markdown report (used by the weekly patrol)
   python3 scripts/check_links.py --base-rev SHA  # pull request: links already on SHA that are broken only warn
+  python3 scripts/check_links.py --state data/source-state.json --report FILE   # patrol: also keeps the soft view_url failures day to day
 """
 import argparse
 import json
@@ -91,6 +100,71 @@ def collect(read=None):
                     probe = c['network'].get('probe') or {}
                     probes.update(u.rstrip('/') for u in [probe.get('url')] + [s.get('url') for s in probe.get('steps', [])] if u)
     return {u: w for u, w in found.items() if u.rstrip('/') not in probes}
+
+
+def view_only(read=None):
+    """The links that appear in the data only as a block explorer page for readers (a view_url), never as a source or other link."""
+    views, others = set(), set()
+
+    def walk(x, key):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if k not in SKIP_KEYS or k == 'check':  # network.check holds an independent explorer's view_url; its other fields are not links to judge here
+                    walk(v, k)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v, key)
+        elif isinstance(x, str) and x.startswith(('http://', 'https://')) and ' ' not in x:
+            (views if key == 'view_url' else others).add(x)
+
+    def own(name):
+        f = DATA / name
+        return f.read_text(encoding='utf-8') if f.exists() else None
+
+    read = read or own
+    for name in FILES:
+        text = read(name)
+        if text is not None:
+            walk(json.loads(text), '')
+    return views - others
+
+
+DNS_GONE = ('name or service not known', 'nodename nor servname', 'getaddrinfo failed', 'no address associated', 'name does not resolve')
+
+
+def is_soft(status, note):
+    """A failure that says nothing sure about a reader's explorer page: a timeout or another connection error (not a host name that does
+    not exist), 401, 403, 429 or a 5xx. A 404, a 410 and any other answer are judged as for every link."""
+    if status == 0:
+        return not any(t in note.lower() for t in DNS_GONE)
+    return status in (401, 403, 429) or 500 <= status <= 599
+
+
+def take_soft(results, views):
+    """Remove from results the view_url links whose answer is a soft failure; returns them as [(url, status, note)]."""
+    soft = [(u, *results[u]) for u in sorted(results) if u in views and not (200 <= results[u][0] < 400 or results[u][0] == 405) and is_soft(*results[u])]
+    for u, _, _ in soft:
+        del results[u]
+    return soft
+
+
+def judge_soft(soft, state, today):
+    """(entering, remembered): the soft failures that also failed on a run of an earlier day (they enter the day's issue), and the
+    new state {url: first day of the run of failures}; a link that is not failing now is not kept."""
+    old = (state or {}).get('view_soft') or {}
+    remembered = {u: (old[u] if old.get(u) else today) for u, _, _ in soft}
+    entering = [(u, s, n) for u, s, n in soft if remembered[u] < today]
+    return entering, remembered
+
+
+def write_state(path, remembered):
+    f = Path(path)
+    doc = json.loads(f.read_text(encoding='utf-8')) if f.exists() else {}
+    if remembered:
+        doc['view_soft'] = remembered
+    else:
+        doc.pop('view_soft', None)
+    f.write_text(json.dumps(doc, ensure_ascii=False, indent=1, sort_keys=True) + '\n', encoding='utf-8')
 
 
 def base_links(rev):
@@ -272,6 +346,7 @@ def recheck_timeouts(results, fetch_one=None, wait=RECHECK_WAIT):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--report')
+    ap.add_argument('--state', help='the patrol: file that keeps the soft view_url failures from one day to the next (data/source-state.json)')
     ap.add_argument('--base-rev', help='a pull request\'s base commit: broken links already in its data only warn')
     args = ap.parse_args()
     links = collect()
@@ -283,14 +358,23 @@ def main():
     again = recheck_timeouts(results)
     if again:
         print(f'{len(again)} links timed out or were refused, asked again after {RECHECK_WAIT} s')
+    soft = take_soft(results, view_only())
+    entering = []
+    if args.state:
+        entering, remembered = judge_soft(soft, json.loads(Path(args.state).read_text(encoding='utf-8')) if Path(args.state).exists() else {}, time.strftime('%Y-%m-%d', time.gmtime()))
+        write_state(args.state, remembered)
+    for u, status, note in soft:
+        print(f'::warning::block explorer page did not answer, not judged: {u} ({status or note})')
+        print(f'  EXPLORER PAGE NOT JUDGED (warning, never fails the run) {status or note}: {u} (in {links[u]})')
     on_base = base_links(args.base_rev) if args.base_rev else None
     if args.base_rev and on_base is None:
         print(f'::warning::cannot read {args.base_rev}: every broken link fails this run')
     broken, inherited, excused, limited = classify(results, links, allowed, on_base)
+    broken += [(u, s, n, links[u]) for u, s, n in entering]  # failed on two days in a row: the patrol's issue lists it
     print(f'{len(links)} links: {len(links) - len(broken) - len(inherited) - len(excused) - len(limited)} open, '
           f'{len(excused)} on allowlisted hosts did not answer, {len(limited)} rate limited and not judged '
           f'({100 * len(limited) / max(len(links), 1):.1f}%), {len(inherited)} broken before this pull request (warning), {len(broken)} broken; '
-          f'{len(x_links)} links to X not requested')
+          f'{len(x_links)} links to X not requested, {len(soft)} explorer pages not judged')
     for url, where in limited:
         print(f'  RATE LIMITED, not judged: {url} (in {where})')
     for url, status, note, where in excused:
@@ -304,6 +388,8 @@ def main():
         lines = [f'{len(links)} source links checked on {time.strftime("%Y-%m-%d", time.gmtime())}; '
                  f'{len(broken)} broken, {len(limited)} rate limited (not judged). {len(x_links)} links to X are not '
                  'requested by scripts; their posts are checked through X\'s API when the X data is updated.', '']
+        if soft:
+            lines += ['Block explorer pages that did not answer today (warning; they enter the issue table below only after a second day in a row):', ''] + [f'- {u} ({s or n}, `{links[u]}`)' for u, s, n in soft] + ['']
         if limited:
             lines += ['Rate limited (429 after retries, or GitHub\'s API quota used up), not judged:', ''] + [f'- {u} (`{w}`)' for u, w in limited] + ['']
         if inherited:
