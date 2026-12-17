@@ -2412,16 +2412,13 @@ details.dref > summary h2{font-size:var(--t-md,16px)}
 
 /* 0.7.16: search from anywhere (Cmd+K or Ctrl+K, and the header's search button). On a phone the button is a 44 px icon (the header
    had no room for the words) and the dialog a sheet at the top of the screen, as tall as the screen the keyboard leaves */
-.gh .gh-i{display:none}
-.gh .kk{display:none;margin-left:2px;font-size:11px;color:inherit;background:transparent;border-color:color-mix(in srgb,currentColor 45%,transparent);opacity:.8}
-[data-k="m"] .k-p,[data-k="p"] .k-m{display:none}
-@media (pointer:fine) and (min-width:961px){.gh .kk{display:inline-block}}
-@media (max-width:440px){
-  .tools .btn.gh{width:44px;height:44px;min-height:44px;padding:0}
-  .gh .gh-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .gh .gh-i{display:block}
-}
-@media (max-width:340px){.tools .btn.gh{display:none}} /* a header this narrow has no room for it (the menu and the keys still reach the search) */
+/* the header's search button: the box is sized here from the first paint (a 44 px square on a phone, the hint's room on a desktop), so nothing moves when the icon and the key hint are drawn (html.fk, set by initFind; the home page's size limit is tight, so these are not in the inline style) */
+@media (pointer:fine) and (min-width:961px){.gh::after{content:"";display:inline-block;width:3.4em;margin-left:6px}}
+@media (max-width:440px){.tools .btn.gh{width:44px;height:44px;padding:0;font-size:0}}
+@media (max-width:340px){.tools .gh{display:none}}
+html.fk .gh::before{content:"";display:none;width:18px;height:18px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 2a5 5 0 100 10A5 5 0 007 2zm4 9l4 4' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat}
+@media (max-width:440px){html.fk .gh::before{display:block}}
+@media (pointer:fine) and (min-width:961px){html.fk .gh::after{content:"Ctrl K"/"";box-sizing:border-box;padding:0 5px;text-align:center;font:600 11px/16px monospace;border:1px solid;border-radius:4px;opacity:.8}html.fk[data-k=m] .gh::after{content:"⌘ K"/""}}
 #fd{position:fixed;inset:0;z-index:70}
 #fd[hidden]{display:none}
 .fd-bg{position:absolute;inset:0;background:rgba(10,10,20,.45);opacity:0;touch-action:none}
@@ -2518,3 +2515,7 @@ table.cmp [data-c].cmp-out{opacity:0;transition:opacity 100ms ease}
 .rel-s .stbar{margin-left:8px}
 #count.rolling{position:relative;color:transparent}
 #count.rolling::after{content:attr(data-roll);position:absolute;left:0;top:0;white-space:nowrap;color:var(--cc)}
+#pop.hc{pointer-events:auto}
+.hc-st{display:flex;align-items:center;gap:var(--sp-2)}
+.hc-st .bar6{width:64px}
+#pop .hc-st .badge b{display:grid;margin:0}

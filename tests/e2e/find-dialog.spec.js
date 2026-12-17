@@ -129,16 +129,19 @@ test.describe('Search from anywhere', () => {
     await expect(page.locator('#fd-q')).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(btn).toBeFocused();
-    const kk = btn.locator('.kk');
+    const hint = () => btn.evaluate((e) => ({ d: getComputedStyle(e, '::after').display, c: getComputedStyle(e, '::after').content, i: getComputedStyle(e, '::before').display }));
+    const h = await hint();
     if (phone) {
-      await expect(kk).toBeHidden();
+      expect(h.d).toBe('none');
+      expect(h.i, 'an icon in place of the words').toBe('block');
       const r = await btn.boundingBox();
       expect(r.width).toBeGreaterThanOrEqual(44);
       expect(r.height).toBeGreaterThanOrEqual(44);
       await expect(btn).toHaveAccessibleName(/./);
     } else {
-      await expect(kk).toBeVisible();
-      expect(await kk.innerText()).toMatch(/K/);
+      expect(h.d).not.toBe('none');
+      expect(h.c).toMatch(/K/);
+      expect(h.i).toBe('none');
     }
   });
 

@@ -8,7 +8,7 @@
 <!-- dark by default: a visitor who never chose gets the dark theme, whatever the system says; a choice is kept in localStorage pq-theme.
      The same line sets the canvas colour scheme and the browser's address-bar colour to the chosen theme, so a light page never
      opens with the dark bar and a dark page on a light system never opens on a white canvas (12-16) -->
-<script>var t=null;try{t=localStorage.getItem("pq-theme")}catch(e){}t=t==="light"?"light":"dark";document.documentElement.setAttribute("data-theme",t);document.documentElement.setAttribute("data-k",/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent)?"m":"p");document.querySelector('meta[name="color-scheme"]').content=t;if(t==="light")document.querySelector('meta[name="theme-color"]').content="#f8f8fb"</script>
+<script>var t=null;try{t=localStorage.getItem("pq-theme")}catch(e){}t=t==="light"?"light":"dark";document.documentElement.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;if(t==="light")document.querySelector('meta[name="theme-color"]').content="#f8f8fb"</script>
 {{fail}}
 <!-- the reader's place (PLACE in app.js): a page opened by the language switch, Back/Forward or a reload is held from painting
      (render-blocking until #pq-end is parsed; elsewhere hidden) and scrolled to the saved anchors first, so it never shows its top.
@@ -56,7 +56,7 @@
   <div class="tools">
     <a class="btn" id="lang" href="{{alt}}" hreflang="{{alt_lang}}" lang="{{alt_lang}}" aria-label="{{other_lang_label}}">{{other_lang}}</a>
     <button class="btn icon theme" id="theme" type="button" aria-label="{{theme_label}}" title="{{theme_label}}"><svg class="moon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 016.4 2.5a5.6 5.6 0 107.1 7.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><svg class="sun" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-    <a class="btn primary gh{{gh_cls}}" id="hd-check" href="{{home}}#check" aria-keyshortcuts="Control+K Meta+K"><svg class="gh-i" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="gh-t">{{check}}</span><kbd class="kk" aria-hidden="true"><span class="k-m">⌘</span><span class="k-p">Ctrl </span>K</kbd></a>
+    <a class="btn primary gh{{gh_cls}}" id="hd-check" href="{{home}}#check">{{check}}</a>
     <details class="menu"><summary aria-label="{{menu}}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
       <div class="menu-pop"><nav id="mnav" aria-label="{{menu}}">{{mnav}}</nav><a href="{{repo}}" target="_blank" rel="noopener">{{gh}} ↗</a></div></details>
   </div>

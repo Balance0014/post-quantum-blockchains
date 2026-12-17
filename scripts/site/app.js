@@ -16,7 +16,8 @@ const noTermTabs = (h) => h.includes("<table") ? h.replace(/<table[\s\S]*?<\/tab
 const put = (id, html) => { if (HYD) return; let h = noTermTabs(zhKeep(oneDateStyle(typeof html === "function" ? html() : html)));
   if (id === "app" && pgPath(VIEW_NOW) != null && (VIEW_NOW !== "home" || D.page === "home")) h = h.includes("<!--pg-share-->") ? h.replace("<!--pg-share-->", () => pgShare(VIEW_NOW)) : h.replace(LEDE_AFTER_H1, (m, lede) => `</h1>${lede || ""}${pgShare(VIEW_NOW)}`);
   h = tocRows(h); /* after the share button goes in: on a text page it is one more block beside the contents list */
-  if (PRE) OUT[id] = h; else document.getElementById(id).innerHTML = h; /* html-ok: put() itself */ };
+  if (PRE) OUT[id] = h.includes("<pre") ? h : h.replace(/\n[ \t]+(?=<)/g, "\n"); /* the built page drops the template's indentation (a line break still separates the tags, so nothing renders differently): the home page's size limit is tight */
+  else document.getElementById(id).innerHTML = h; /* html-ok: put() itself */ };
 /* Text the page writes after it has loaded goes through here, not straight to innerHTML: Chinese line breaks (zhKeep) and one date style (oneDateStyle)
    are applied the way put() applies them to the page, so a line cannot end on "第" with its number on the next. tests/test_html_writes.py fails on a
    direct write. */
@@ -271,7 +272,7 @@ const UI = {
     nav_about: "About", nav_disc: "Disclaimer", brand_name: "Post-Quantum Blockchains",
     nav_designers: "Signature standards and designers", nav_official: "Government deadlines", f_h2: "Reference and data",
     ng: { tracker: "Tracker", updates: "Latest", research: "Research", about: "Project" }, ng_chains: "All chains", ng_timeline: "Mainnet timeline", ng_data: "Data",
-    fd_t: "Search chains and pages", fd_ph: "Coin name, ticker or page", fd_close: "Close", fd_watch: "Under watch", fd_keys: "↑ ↓ to choose · Enter to open · Esc to close", fd_page: "Page", fd_pages: "Pages", fd_chains: "Chains", fd_big: "Largest chains", fd_wait: "Loading the list", fd_none: "No results", fd_n: (n) => `${n} results`,
+    fd_t: "Search chains and pages", fd_ph: "Coin name, ticker or page", fd_close: "Close", fd_watch: "Under watch", hc_rv: "Last reviewed", hc_use: (y) => `Usable on mainnet today: ${y ? "Yes" : "No"}`, hc_ev: "Latest event", fd_keys: "↑ ↓ to choose · Enter to open · Esc to close", fd_page: "Page", fd_pages: "Pages", fd_chains: "Chains", fd_big: "Largest chains", fd_wait: "Loading the list", fd_none: "No results", fd_n: (n) => `${n} results`,
     cons_label: "Consensus", issue_label: "Issuance", cap_label: "Max supply",
     burn_label: "Burning", burn_kv: {}, cap_none: "No maximum", cap_approx: "About ", cap_unver: "Not verified", cap_about: () => "", econ_note: "Sources disagree",
     econ_src: (h, d) => `Source: ${h}${d ? ` · supply data checked ${d}` : ""}`,
@@ -631,7 +632,7 @@ const UI = {
     nav_about: "关于我们", nav_disc: "免责声明", brand_name: "抗量子区块链进度表",
     nav_designers: "签名算法和设计者", nav_official: "政府期限", f_h2: "资料和数据",
     ng: { tracker: "进度表", updates: "最新", research: "研究资料", about: "项目" }, ng_chains: "全部链", ng_timeline: "主网时间线", ng_data: "数据",
-    fd_t: "搜索链和页面", fd_ph: "输入币名、代码或页面名", fd_close: "关闭", fd_watch: "观察中", fd_keys: "↑ ↓ 选择 · 回车打开 · Esc 关闭", fd_page: "页面", fd_pages: "页面", fd_chains: "链", fd_big: "市值最大的链", fd_wait: "正在加载列表", fd_none: "没有结果", fd_n: (n) => `${n} 条结果`,
+    fd_t: "搜索链和页面", fd_ph: "输入币名、代码或页面名", fd_close: "关闭", fd_watch: "观察中", hc_rv: "最近核对", hc_use: (y) => `今天主网能用：${y ? "能" : "不能"}`, hc_ev: "最新进展", fd_keys: "↑ ↓ 选择 · 回车打开 · Esc 关闭", fd_page: "页面", fd_pages: "页面", fd_chains: "链", fd_big: "市值最大的链", fd_wait: "正在加载列表", fd_none: "没有结果", fd_n: (n) => `${n} 条结果`,
     cons_label: "共识机制", issue_label: "发行方式", cap_label: "最大供应量",
     burn_label: "销毁机制", burn_kv: { true: "有", false: "无" }, cap_none: "无上限", cap_approx: "约 ", cap_unver: "未核实", cap_about: (s, exact) => `（${exact ? "" : "约 "}${s}）`, econ_note: "出处不一致",
     econ_src: (h, d) => `出处：${h}${d ? ` · 供应数据核对 ${d}` : ""}`,
@@ -4857,7 +4858,36 @@ document.addEventListener("keydown", (e) => {
   const t = e.target.closest && e.target.closest(".term");
   if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); if (pinned === t) hidePop(); else pin(t); }
 }, true);
-window.addEventListener("scroll", () => { if (!pop.hidden) hidePop(); }, { passive: true });
+window.addEventListener("scroll", () => { if (pop.hidden) return; if (pop.classList.contains("hc") && HC.kb && HC.el) placeCard(HC.el); /* a card that a focus opened follows its link as the page scrolls it into view */ else hidePop(); }, { passive: true });
+/* 0.7.16: a small card on a chain's name or logo (desktop, a pointer that hovers): resting on it for 300 ms, or focusing it with the keyboard.
+   Name, stage with its bar, whether it can be used on mainnet today, the last review date and the latest event. It is the chart cards' own card
+   (cardHTML, placeCard) in the one #pop; it never takes the click (the link works as always), stays while the pointer is on the card, Esc closes it,
+   and nothing is asked for on page load (a page without every chain fetches assets/find.json the first time a card is wanted). A touch screen: no card. */
+const HC = { t: 0, h: 0, el: null, ptr: 0, kb: false };
+const hcFine = () => matchMedia("(hover:hover) and (pointer:fine)").matches;
+const HC_SEL = 'main#main a[href*="chains/"], #check-l li[data-id], #fd-l li[data-url]';
+const hcId = (el) => { if (el.dataset.id) return el.dataset.id; const m = (el.dataset.url || el.getAttribute("href") || "").match(/chains\/([^/?#]+)\/?(?:[?#]|$)/); return m ? m[1] : ""; };
+const hcTrig = (t) => { const el = t && t.closest && t.closest(HC_SEL); return el && !el.closest(".crumb, .toc, .dtoc, nav, header.top") && hcId(el) ? el : null; };
+function hcHide() { clearTimeout(HC.t); clearTimeout(HC.h); if (HC.el) { if (HC.el.dataset.hcT) { HC.el.setAttribute("title", HC.el.dataset.hcT); delete HC.el.dataset.hcT; } HC.el = null; } if (pop.classList.contains("hc")) { pop.hidden = true; pop.classList.remove("hc", "pqc-pop"); } }
+function hcShow(el) {
+  fdChains().then((list) => {
+    if (HC.el !== el) return;
+    const c = list.find((x) => x.id === hcId(el)); if (!c) return;
+    const rv = c.reviewed || c.rv, lt = (c.prog && c.prog.last) || c.lt, ltx = lt && (lang === "zh" ? lt.zh || lt.en : lt.en || lt.zh); /* the home table's "Latest milestone" */
+    const html = cardHTML({ t: name(c), d: `${L("hc_rv")} ${rv ? fmtDate(rv) : "—"}`, rank: L("hc_use")(c.stage >= 4), evh: lt && lt.date ? `${L("hc_ev")} · ${fmtDate(lt.date)}` : L("hc_ev"), ev: ltx ? [{ t: ltx }] : [] });
+    pop.classList.add("pqc-pop", "hc"); pop.classList.remove("pinned");
+    setHTML(pop, html.replace(/(<div class="pqc-t">.*?<\/div>)/, `$1<div class="hc-st">${badge(c.stage)}${bar6(c.stage)}</div>`));
+    placeCard(el);
+  });
+}
+function hcWant(el, wait, kb) { HC.kb = !!kb; if (HC.el === el && !pop.hidden && pop.classList.contains("hc")) { clearTimeout(HC.h); return; } hcHide(); HC.el = el; if (el.title) { el.dataset.hcT = el.title; el.removeAttribute("title"); } HC.t = setTimeout(() => hcShow(el), wait); }
+document.addEventListener("mouseover", (e) => { if (!hcFine() || pinned) return; const el = hcTrig(e.target); if (el) hcWant(el, 300); else if (e.target.closest("#pop.hc")) clearTimeout(HC.h); });
+document.addEventListener("mouseout", (e) => { if (HC.el && (hcTrig(e.target) === HC.el || e.target.closest("#pop.hc")) && !(e.relatedTarget && e.relatedTarget.closest && (e.relatedTarget.closest("#pop.hc") || hcTrig(e.relatedTarget) === HC.el))) { clearTimeout(HC.h); HC.h = setTimeout(hcHide, 160); } });
+document.addEventListener("focusin", (e) => { if (!hcFine() || pinned || touch) return; const el = hcTrig(e.target); if (el && Date.now() - HC.ptr > 400) hcWant(el, 0, true); }); /* focus that no press of the pointer just caused */
+document.addEventListener("pointerdown", () => { HC.ptr = Date.now(); }, true);
+document.addEventListener("focusout", (e) => { if (hcTrig(e.target)) hcHide(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") hcHide(); }, true);
+document.addEventListener("click", () => hcHide(), true);
 document.addEventListener("click", (e) => { const b = e.target.closest(".mf-b"); if (b) b.setAttribute("aria-expanded", String(b.closest(".mf").classList.toggle("open"))); });
 /* the phone's menu: Back closes it */
 { const dm = document.querySelector("details.menu"); if (dm) dm.addEventListener("toggle", () => { if (dm.open) OVL.open("menu", () => { dm.open = false; }); else OVL.end("menu"); }); }
@@ -5786,6 +5816,8 @@ function fdClose(refocus, then) {
   OVL.end("find", then);
 }
 function initFind() {
+  const rt = document.documentElement; rt.setAttribute("data-k", /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "m" : "p"); rt.classList.add("fk"); /* the header's icon and key hint (style.css .gh::before and ::after) */
+  const hb = document.getElementById("hd-check"); if (hb) hb.setAttribute("aria-keyshortcuts", "Control+K Meta+K");
   const btn = document.getElementById("hd-check");
   const warm = () => { fdChains(); };
   if (btn) {
