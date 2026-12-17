@@ -2,6 +2,19 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.18 — December 18, 2026
+
+**In short**
+- Ethereum: EIP-8483, a post-quantum key registration for validators and builders, is listed as Scheduled for Inclusion in the Hegotá upgrade. Both documents are drafts and no activation date is set, so the stage stays 2.
+- Pressing a number in the home page's first sentence now goes to the table it filters.
+- A chain that could not be checked is read once more ten minutes later. Bitcoin's page had said for a day that its network could not be checked, because of one slow block.
+- Found by new tests and fixed: pages that broke with very large text, a chain search that stayed empty after a dropped connection, an attention chart that could not be saved inside X, Telegram, WeChat or Instagram, and a countdown that followed the reader's time zone.
+
+**Details**
+- Mercatura: release v1.0.4 (12 Dec 2026), wallets export and import post-quantum seeds and keys.
+- `sitemap.xml` holds the 262 main pages; the designers pages are in `sitemap-designers.xml`. Search descriptions are 110 to 160 characters in English and 50 to 90 in Chinese.
+- New browser tests: every kind of button answers on screen, every in-page link moves the page, a new release under an open page, other time zones, large text, a dropped connection, in-app browsers.
+
 ## 0.7.17 — December 17, 2026
 
 **In short**
