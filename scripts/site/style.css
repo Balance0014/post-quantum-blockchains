@@ -969,6 +969,7 @@ tbody.enter tr{animation:rowin 250ms ease both}
 #questions{contain-intrinsic-size:auto 460px}
 #how{contain-intrinsic-size:auto 435px}
 #chains{contain-intrinsic-size:auto 1380px}
+@media (max-width:640px){#chains{contain-intrinsic-size:auto 1550px}} /* 0.7.17: the watchlist block sits under the table */
 #timeline{contain-intrinsic-size:auto 430px}
 #data{contain-intrinsic-size:auto 312px}
 #charts{contain-intrinsic-size:auto 700px}
@@ -1806,6 +1807,7 @@ footer.site .fcredit > span{display:block;overflow-wrap:anywhere}
 .dg{font-size:.8em;color:var(--ink-3);cursor:help;margin-left:2px}
 .sub-l{margin:var(--sp-2) 0 0;text-align:center;font-size:var(--t-sm)}
 .sub-l a{color:var(--ink-2)}
+.sub-rl{margin:var(--sp-1) 0 0;text-align:center;font-size:var(--t-sm)}.sub-rl a{color:var(--ink-2)}
 /* chart cards (0.7.3): Share is a small button in the card head; the credit line is printed only on the archived images */
 .fig-sh{margin-left:auto;display:inline-flex}
 .fig-sh .share-b{padding:4px 10px;font-size:var(--t-xs)}
@@ -2306,8 +2308,8 @@ html:not([data-app="ready"]) .lp-more{display:none}
 /* phones: a link or button that is a line of its own is a 44px target (running text is exempt: a taller link in a sentence pushes the "）" after it to the next line); where several sit together the rows grow, not the hit areas overlap */
 @media (max-width:640px){
   .facts dd a,.fx-chain,.cn-c,.cmp-s a,.cmp-ex a,.cmp-sum td a,.cmp-sum th a,.lp-c a,.lp-tab .lp-s a,.scale td a:not([href^="#"]){display:inline-flex;align-items:center;min-height:44px}
-  .lp-strip h2 a,.sub-l a{position:relative} /* the home page keeps its height: a transparent hit area of 44px instead of a taller line */
-  .lp-strip h2 a::after,.sub-l a::after{content:"";position:absolute;left:0;right:0;top:-15px;bottom:-15px}
+  .lp-strip h2 a,.sub-l a,.sub-rl a{position:relative} /* the home page keeps its height: a transparent hit area of 44px instead of a taller line */
+  .lp-strip h2 a::after,.sub-l a::after,.sub-rl a::after{content:"";position:absolute;left:0;right:0;top:-15px;bottom:-15px}
   .mk-act .btn,.mk-out .row-btns .btn{min-height:44px}
   .rel li>a,.cr-g h2 a,.go-line a{display:inline-flex;align-items:center;min-height:44px}
   .chip-x,.mk-seg button{min-height:44px}

@@ -203,7 +203,9 @@ test.describe('Home', () => {
     for (const id of ['quantus', 'qtcchain']) await expect(list.locator(`[role=option][data-id="${id}"]`)).toHaveCount(1);
     await list.locator('li[data-all]').click();
     await expect(page).toHaveURL(/#chains\?q=QTC/);
-    for (const id of ['quantus', 'qtcchain']) await expect(page.locator(`#tbody tr.row a[href$="/chains/${id}/"]`).first()).toBeAttached();
+    // 0.7.17: qtcchain is under watch, so it is never a table row: the table holds Quantus alone, and qtcchain stays in the box with its badge
+    await expect(page.locator('#tbody tr.row a[href$="/chains/quantus/"]').first()).toBeAttached();
+    await expect(page.locator('#tbody tr.row a[href$="/chains/qtcchain/"]')).toHaveCount(0);
   });
 
   test('Check a coin: no match says what is close instead of nothing', async ({ page, phone }) => {
@@ -591,7 +593,7 @@ test.describe('Home', () => {
       await page.locator('#check-l li[data-all]').click();
       await page.waitForTimeout(120);
       await page.evaluate(() => { const d = document.createElement('div'); d.style.height = '500px'; document.querySelector('main').prepend(d); });
-      await expect(page.locator('#tbody tr.row')).toHaveCount(2);
+      await expect(page.locator('#tbody tr.row')).toHaveCount(1); // Quantus; qtcchain is under watch and is no table row
       await page.waitForTimeout(2200); // where the page settles, after the last correction
       const r = await page.evaluate(() => { const b = document.querySelector('#tbody tr.row').getBoundingClientRect(); return [Math.round(b.top), Math.round(b.bottom), innerHeight]; });
       expect(r[0] >= 0 && r[1] <= r[2], `the first matching row is on screen (top ${r[0]}, bottom ${r[1]}, screen ${r[2]})`).toBe(true);

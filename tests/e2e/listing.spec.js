@@ -144,9 +144,9 @@ test.describe('watchlist', () => {
     const total = await box.locator('.watch-i').count();
     test.skip(total <= 4, 'fewer than five rows');
     await expect(box.locator('.watch-i:visible')).toHaveCount(4);
-    await box.locator('[data-fold]').click();
+    await box.locator('[data-wf]').click();
     await expect(box.locator('.watch-i:visible')).toHaveCount(total);
-    await box.locator('[data-fold]').click();
+    await box.locator('[data-wf]').click();
     await expect(box.locator('.watch-i:visible')).toHaveCount(4);
   });
 

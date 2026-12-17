@@ -84,9 +84,13 @@ const BATCHES = Array.from({ length: Math.ceil(CHAIN_IDS.length / 15) }, (_, i) 
 
 test.describe('Chain pages', () => {
   test('The site lists every chain of the data file (the batches below cover them all)', async ({ request }) => {
-    const ids = (await (await request.get('data/chains/index.json')).json()).chains.map((c) => c.id);
+    const all = (await (await request.get('data/chains/index.json')).json()).chains;
+    const ids = all.filter((c) => c.listing === 'listed').map((c) => c.id);
     expect(ids.length).toBeGreaterThan(60);
     expect([...ids].sort()).toEqual([...CHAIN_IDS].sort());
+    // the API also names the chains under watch, marked so; the data file's watch chains are exactly those
+    const WATCH_IDS = require('../../data/chains.json').chains.filter((c) => c.listing && c.listing.status === 'watch').map((c) => c.id);
+    expect(all.filter((c) => c.listing === 'watch').map((c) => c.id).sort()).toEqual([...WATCH_IDS].sort());
   });
   BATCHES.forEach((batch, i) => test(`Every chain page loads, with its answer and a way back (${i + 1}/${BATCHES.length})`, async ({ page, u }) => {
     for (const id of batch) {
@@ -854,7 +858,7 @@ test.describe('Sharing and citing', () => {
   });
 
   test('Every page has a link preview image that exists (a chain without an archived card falls back to the site card)', async ({ page, u, request }) => {
-    for (const p of ['', 'chains/bitcoin/', 'chains/raqcoin/', 'chains/cardano/', 'designers/', 'attention/', 'questions/', 'changes/', 'method/', 'view/top-20/', 'view/stage-4/', 'compare/bitcoin-vs-ethereum/', 'make/', 'fix/']) {
+    for (const p of ['', 'chains/bitcoin/', 'chains/zcash/', 'chains/cardano/', 'designers/', 'attention/', 'questions/', 'changes/', 'method/', 'view/top-20/', 'view/stage-4/', 'compare/bitcoin-vs-ethereum/', 'make/', 'fix/']) {
       await page.goto(u(p));
       for (const sel of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
         const img = await page.locator(sel).getAttribute('content');

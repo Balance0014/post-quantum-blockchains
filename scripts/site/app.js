@@ -2796,7 +2796,8 @@ function renderHome() {
         <tbody id="tbody">${tb.html}</tbody></table></div>
       <p class="note-small sort-nd" id="sort-nd"${state.sort.startsWith("since") ? "" : " hidden"}>${esc(L("sort_nd"))}</p>
       <div class="showall" id="showall"${tb.total > FIRST ? "" : " hidden"}><button type="button" class="btn" aria-expanded="false" aria-controls="tbody">${esc(L("show_all")(tb.total))}</button><noscript><a class="btn" href="${D.base}data/chains.csv">chains.csv</a></noscript></div>
-      <p class="sub-l"><a href="${URL_SUBMIT}" target="_blank" rel="noopener">${esc(L("sub_h"))}${SEP(L("sub_h"))}${esc(L("foot_btn_submit"))} ↗</a> · <a href="${href("listing/")}">${esc(L("wl_rules"))}</a></p>
+      <p class="sub-l"><a href="${URL_SUBMIT}" target="_blank" rel="noopener">${esc(L("sub_h"))}${SEP(L("sub_h"))}${esc(L("foot_btn_submit"))} ↗</a></p>
+      <p class="sub-rl"><a href="${href("listing/")}">${esc(L("wl_rules"))}</a></p>
       ${watchHTML()}
     </section>
     ${D.ans ? `<section class="layer" aria-labelledby="hq-ans-h"><div class="fig hq-ans"><div class="fig-h"><h2 id="hq-ans-h">${esc(D.ans.q)}</h2></div><div class="fig-b">${D.ans.a.map((x) => Array.isArray(x) ? `<ul class="hq-n">${x.map((n) => `<li><a href="${chainURL(n.id)}">${esc(n.name)}</a>${esc(n.sep)}</li>`).join("")}</ul>` : typeof x === "string" ? `<p>${esc(x)}</p>` : `<p class="note-small">${esc(x.small)}</p>`).join("\n")}<p class="hq-go"><a href="${href("view/")}">${esc(L("ans_go"))}\u00a0→</a></p></div></div></section>` : ""}
@@ -2895,7 +2896,7 @@ function renderHome() {
       else { expanded = false; renderTable(true); const b = document.querySelector("#showall button"); window.scrollBy(0, b.getBoundingClientRect().top - openY); b.focus({ preventScroll: true }); }
       return;
     }
-    const fd = e.target.closest("[data-fold]");
+    const fd = e.target.closest("[data-fold], [data-wf]"); /* data-wf: the watchlist's own "show more", apart from the question lists' */
     if (fd) { foldList(fd); return; }
     const sg = e.target.closest("[data-suggest]");
     if (sg) { state.q = sg.dataset.suggest; q.value = state.q; renderTable(true); q.focus(); return; }
@@ -3291,7 +3292,7 @@ const WL_SHOW = 4; /* the watchlist can hold twenty rows: four show, the rest op
 const watchHTML = () => { const W = D.watch || []; if (!W.length) return "";
   /* a table: each row is a fact sheet (project, what is missing, the day), which a phone shows as a stacked card */
   const row = (c, i) => `<tr class="watch-i"${i >= WL_SHOW ? " hidden data-x" : ""}><th scope="row" class="watch-n"><a href="${chainURL(c.id)}">${chainIcon(c, 20)}<b>${esc(name(c))}</b></a></th><td class="watch-x">${esc(WCS(c))}</td></tr>`;
-  return `<div class="watchbox" id="watchlist"><h3 class="watch-h">${esc(L("wl_h"))}<span class="count h-n mono">${W.length}</span></h3><p class="note-small">${esc(L("wl_p"))}</p><div class="note-small"><a href="${href("listing/")}">${esc(L("wl_rules"))}</a></div><table class="watch-t"><caption class="sr">${esc(L("wl_h"))}</caption><tbody>${W.map(row).join("")}</tbody></table>${W.length > WL_SHOW ? `<div class="watch-more"><button type="button" class="link-btn" data-fold data-more="wl_more" aria-expanded="false" data-n="${W.length - WL_SHOW}">${esc(L("wl_more")(W.length - WL_SHOW))}</button></div>` : ""}</div>`; };
+  return `<div class="watchbox" id="watchlist"><h3 class="watch-h">${esc(L("wl_h"))}<span class="count h-n mono">${W.length}</span></h3><p class="note-small">${esc(L("wl_p"))}</p><div class="note-small"><a href="${href("listing/")}">${esc(L("wl_rules"))}</a></div><table class="watch-t"><caption class="sr">${esc(L("wl_h"))}</caption><tbody>${W.map(row).join("")}</tbody></table>${W.length > WL_SHOW ? `<div class="watch-more"><button type="button" class="link-btn" data-wf data-more="wl_more" aria-expanded="false" data-n="${W.length - WL_SHOW}">${esc(L("wl_more")(W.length - WL_SHOW))}</button></div>` : ""}</div>`; };
 /* a chain under watch: the notice at the top of its page */
 const watchNote = (c) => { const L0 = c.listing; const th = (k) => `<th scope="row">${esc(L(k))}</th>`; return `<section class="card wnote" role="note" id="watch-note"><table class="watch-t wnote-t"><caption class="sr">${esc(L("wc_h"))}</caption><tbody><tr>${th("wc_status")}<td><b>${esc(L("wc_h"))}</b>${lang === "zh" ? "" : " "}${esc(L("wc_p")(fmtDate(L0.since)))}</td></tr><tr>${th("wc_miss")}<td>${esc(WCR(c))}${lang === "zh" ? "。" : "."}</td></tr><tr>${th("wc_found")}<td>${esc(T(L0.note))}</td></tr><tr>${th("wc_rules")}<td>${esc(L("wc_not"))}${lang === "zh" ? "" : " "}<a href="${href("listing/")}">${esc(L("wc_rules"))} →</a></td></tr></tbody></table></section>`; };
 const isNew = (c) => !!c.listed && Date.parse(D.asof) - Date.parse(c.listed) <= 14 * 864e5; /* first listed in the last 14 days */
