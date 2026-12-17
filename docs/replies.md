@@ -47,3 +47,41 @@ Chinese issues use the addresses under `/zh/`.
 > {阶段变了的话：}这次阶段变化 7 天内在链页和「最新进展」页都有发 X 和电报的现成图。
 
 Words: say "stage {N}" and the stage name only, never "certified", "secure", "rated" or "approved".
+
+## Listing bar: the replies
+
+A submitter gets three things and no more. (1) The automatic receipt when the issue is opened; the robot updates that same comment when the submitter edits the issue or adds links, and never posts a second one. (2) One result reply: listed, under watch or declined. (3) One more reply only if the status later changes (moved up to listed, or removed). We do not chase for missing material and we do not close an issue for waiting. The label on the issue shows the step in between (`status: received`, `status: waiting for material`, `status: under watch`, `status: listed`, `status: declined`); set the label when you send the result.
+
+Rules: https://balance0014.github.io/post-quantum-blockchains/listing/ (Chinese: `/zh/listing/`). Never call a project safe, and never describe a decision as a rating. If the submitter asks or appeals, answer as usual.
+
+### Listed (all five points met)
+
+Use "Included" above, and add: "It was checked against the five points of the listing rules on {date}."
+
+### Under watch (some of the five points are met)
+
+> Thanks. {name} is now under watch: its page is up, marked "Under watch", and it is in the Watchlist block below the main table: https://balance0014.github.io/post-quantum-blockchains/chains/{id}/
+>
+> Still missing: {the points from the rules page, one line each}. When they are met and checked, it is listed; it is reviewed again after 90 days under watch. Listing is free and is not a recommendation or a rating.
+
+中文:
+
+> 谢谢。{名称} 现在进了观察名单：页面已上线，标「观察中」，在主表下面的「观察名单」里：https://balance0014.github.io/post-quantum-blockchains/zh/chains/{id}/
+>
+> 还缺：{逐条写规则页上的哪几点}。齐了并核过之后正式收录；观察满 90 天会再核一次。收录免费，不代表推荐，也不是评级。
+
+### Declined
+
+> Thanks for the submission. We can't list {name}: {the one rule that applies, quoted from the rules page}. Nothing about it will appear on the site. You can appeal once with a new public source within 3 days; we answer within 3 days of that. We don't review it again without something new.
+
+中文:
+
+> 谢谢提交。{名称} 暂时不能收录：{适用的那一条规则，照规则页原文}。站上不会出现它的任何内容。可以在 3 天内带新的公开出处申诉一次，我们 3 天内答复；没有新材料不会再审。
+
+### Status changed (moved up to listed, or removed)
+
+> Update: {name} {is now listed: {page link} | was removed on {date}: {the rule}. The Changes page records the fact and its source, and the old address shows a short note}.
+
+中文:
+
+> 更新：{名称} {已正式收录：{页面链接} | 已于 {日期} 移出：{规则}。「动态」页记录事实和出处，旧地址会显示一页说明}。

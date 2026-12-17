@@ -1,0 +1,236 @@
+{
+ "algorand": {
+  "stage": 4,
+  "en": "You can choose a quantum-resistant account type. Ordinary accounts stay the default.",
+  "zh": "可以自己选抗量子的账户类型，普通账户仍是默认。",
+  "src": "hold.today"
+ },
+ "aptos": {
+  "stage": 3,
+  "en": "Turning it on for mainnet takes a governance vote. Until then, mainnet accounts keep using ordinary keys.",
+  "zh": "要在主网打开，得先过治理投票。在那之前，主网账户仍用普通密钥。",
+  "src": "hold.today, hold.signal"
+ },
+ "avalanche": {
+  "stage": 1,
+  "en": "A first proof of concept is not finished yet.",
+  "zh": "第一版概念验证还没做完。",
+  "src": "hold.today"
+ },
+ "aztec": {
+  "stage": 2,
+  "en": "Most public keys are stored only as hashes, which hides them, but there is no quantum-resistant signature to move to yet.",
+  "zh": "大部分公钥没有直接公开，只留了指纹，但还没有可以换过去的抗量子签名。",
+  "src": "hold.action"
+ },
+ "bitcoin": {
+  "stage": 2,
+  "en": "{xb} already have public keys exposed on chain, {xp} of the supply.",
+  "zh": "{xb} 的公钥已经公开在链上，占已发行的 {xp}。",
+  "src": "expo.figure"
+ },
+ "bitcoin-cash": {
+  "stage": 1,
+  "en": "Not in the network itself. Third-party vault contracts add a quantum-resistant way to spend, but they are not audited.",
+  "zh": "网络本身还没有。第三方保险库合约能加一种抗量子的花币方式，但没有经过审计。",
+  "src": "hold.today"
+ },
+ "bittensor": {
+  "stage": 4,
+  "en": "The command-line tool creates a quantum-resistant wallet. Move TAO into it; default wallets stay ordinary.",
+  "zh": "用命令行工具能建一个抗量子钱包，再把 TAO 转进去。默认的钱包还是普通的。",
+  "src": "four.today, hold.today"
+ },
+ "bitway": {
+  "stage": 0,
+  "en": "",
+  "zh": "",
+  "src": "hold.today"
+ },
+ "bnb-chain": {
+  "stage": 2,
+  "en": "A test network is expected around January 2027. No mainnet date has been given.",
+  "zh": "测试网预计 2027 年 1 月前后上线，主网日期还没公布。",
+  "src": "hold.signal"
+ },
+ "canton-network": {
+  "stage": 1,
+  "en": "Parties still sign with ordinary keys by default. Outside parties can use a quantum-resistant key since version 3.7.7.",
+  "zh": "持有 CC 的各方默认仍用普通密钥签名。外部方从 3.7.7 版软件起可以用抗量子密钥，公共网络上还没核实。",
+  "src": "hold.today"
+ },
+ "cardano": {
+  "stage": 2,
+  "en": "Transactions still use ordinary signatures. A proposal exists, but its team gives no dates.",
+  "zh": "交易仍用普通签名。已有提案，但团队没给时间表。",
+  "src": "hold.today, four.watch"
+ },
+ "cronos": {
+  "stage": 1,
+  "en": "Accounts use ordinary signatures only. Some quantum-resistant code is merged, but it is not in any release.",
+  "zh": "账户只用普通签名。有些抗量子代码已合并，但还没进任何正式版本。",
+  "src": "hold.today"
+ },
+ "dogecoin": {
+  "stage": 1,
+  "en": "Quantum-resistant signatures for it exist only in a code library so far.",
+  "zh": "抗量子签名目前只存在于一个代码库里。",
+  "src": "hold.today"
+ },
+ "ethereum": {
+  "stage": 2,
+  "en": "{xb} in the {xtop} largest accounts already have public keys exposed on chain.",
+  "zh": "余额最大的 {xtop} 个账户里，{xb} 的公钥已经公开在链上。",
+  "src": "expo.figure"
+ },
+ "ethereum-classic": {
+  "stage": 1,
+  "en": "Nothing post-quantum in the network itself. A third-party, unaudited contract lets holders lock ETC to a quantum-resistant key.",
+  "zh": "网络本身还没有。有第三方、未经审计的合约，能让持币人把 ETC 锁到抗量子密钥下。",
+  "src": "hold.today"
+ },
+ "gate-layer": {
+  "stage": 0,
+  "en": "",
+  "zh": "",
+  "src": "hold.today"
+ },
+ "hedera": {
+  "stage": 1,
+  "en": "Hedera itself says its current keys are not quantum-resistant. A new key type is proposed, with a test network targeted for early 2027.",
+  "zh": "Hedera 自己说现在用的密钥不抗量子。新的密钥类型已提出，测试网定在 2027 年初。",
+  "src": "hold.today, hold.signal"
+ },
+ "hyperliquid": {
+  "stage": 1,
+  "en": "",
+  "zh": "",
+  "src": "hold.today"
+ },
+ "internet-computer": {
+  "stage": 1,
+  "en": "Accounts use ordinary keys, and so do the network's own signatures.",
+  "zh": "账户用的是普通密钥，网络自己的签名也是。",
+  "src": "hold.today"
+ },
+ "litecoin": {
+  "stage": 0,
+  "en": "A maintainer said in September 2026 that they are looking into it.",
+  "zh": "有维护者在 2026 年 9 月说正在研究。",
+  "src": "hold.signal"
+ },
+ "memecore": {
+  "stage": 0,
+  "en": "",
+  "zh": "",
+  "src": "hold.today"
+ },
+ "monero": {
+  "stage": 1,
+  "en": "",
+  "zh": "",
+  "src": "hold.today"
+ },
+ "near": {
+  "stage": 4,
+  "en": "You add a quantum-resistant key to your account and sign with it. The official command-line tool can create one.",
+  "zh": "给账户加一把抗量子密钥，用它签名就行；官方命令行工具能生成这种密钥。",
+  "src": "hold.today, four.today"
+ },
+ "nervos-ckb": {
+  "stage": 4,
+  "en": "You can move CKB into an account locked with a quantum-resistant signature.",
+  "zh": "可以把 CKB 转进用抗量子签名锁定的账户，普通账户不会自动变。",
+  "src": "hold.today, hold.signal"
+ },
+ "nexus": {
+  "stage": 4,
+  "en": "You can add a quantum-resistant signature to your account. The older kind stays valid.",
+  "zh": "可以给账户选用抗量子签名，原来的签名仍然有效。",
+  "src": "hold.today"
+ },
+ "pearl": {
+  "stage": 4,
+  "en": "Until the official wallet supports it, you have to sign with your own tools.",
+  "zh": "官方钱包支持之前，得自己用别的工具签名。",
+  "src": "hold.today"
+ },
+ "polkadot": {
+  "stage": 1,
+  "en": "Account keys are not quantum-resistant yet. A proposal is waiting for the US standards body to finalize its signature standard.",
+  "zh": "账户密钥还不抗量子。有一份提案在等美国标准局定稿相关签名标准。",
+  "src": "hold.today, hold.signal"
+ },
+ "solana": {
+  "stage": 1,
+  "en": "A third-party add-on that locks SOL exists, but it is not part of Solana itself.",
+  "zh": "有第三方做的 SOL 锁仓工具，但不是 Solana 自己的功能。",
+  "src": "hold.today, holder"
+ },
+ "starknet": {
+  "stage": 4,
+  "en": "You can create an account of one of three quantum-resistant types, but none is audited.",
+  "zh": "可以自己建三种抗量子账户之一。这三种都是预发布版或个人开发者做的，都没有审计。",
+  "src": "hold.today"
+ },
+ "stellar": {
+  "stage": 2,
+  "en": "Ordinary accounts have no quantum-resistant option. Only a custom contract account that someone writes can require one.",
+  "zh": "普通账户还没有抗量子选项，只有别人另写的合约账户可以要求用。",
+  "src": "hold.today"
+ },
+ "sui": {
+  "stage": 4,
+  "en": "The official developer kit creates quantum-resistant addresses. Wallet support is not checked yet.",
+  "zh": "用官方开发工具包或命令行就能生成抗量子地址。钱包是否支持还没核实。",
+  "src": "hold.today"
+ },
+ "tezos": {
+  "stage": 3,
+  "en": "On mainnet the switch is off, and a proposal to turn it on is being prepared.",
+  "zh": "主网上开关还是关的，打开它的提案正在准备。",
+  "src": "hold.today, hold.signal"
+ },
+ "ton": {
+  "stage": 2,
+  "en": "TON still checks the usual signatures. Some wallets can save backup keys on chain for a recovery plan that does not exist yet.",
+  "zh": "TON 仍然只认普通签名。有的钱包能把备用密钥记在链上，但对应的恢复方案还没有。",
+  "src": "hold.today"
+ },
+ "tron": {
+  "stage": 3,
+  "en": "The mainnet software has no switch for it yet.",
+  "zh": "主网软件里还没有打开它的开关。",
+  "src": "hold.today, four.watch"
+ },
+ "verona": {
+  "stage": 4,
+  "en": "Accounts can use a quantum-resistant key. Ordinary is the default; Ledger supports only that.",
+  "zh": "升级后账户可以用抗量子密钥，普通密钥仍是默认；Ledger 硬件钱包目前只支持普通密钥。",
+  "src": "hold.today, hold.signal"
+ },
+ "whitechain": {
+  "stage": 0,
+  "en": "",
+  "zh": "",
+  "src": "hold.today"
+ },
+ "x-layer": {
+  "stage": 1,
+  "en": "What is planned lets contracts check such signatures. Holders still could not sign transfers with it.",
+  "zh": "计划中的功能只让合约能验证这类签名，持币人还不能用它转账。",
+  "src": "hold.today"
+ },
+ "xrp-ledger": {
+  "stage": 1,
+  "en": "The only working version is on an experimental branch of the software.",
+  "zh": "能跑的版本，目前只在软件的一个实验分支里。",
+  "src": "hold.today"
+ },
+ "zcash": {
+  "stage": 4,
+  "en": "You must move your coins to a new quantum-resistant address yourself, with a wallet that supports it. Zkool does.",
+  "zh": "要自己把币转到新的抗量子地址才算，钱包也要支持，Zkool 已支持。",
+  "src": "four.today"
+ }
+}

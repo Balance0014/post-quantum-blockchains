@@ -151,8 +151,19 @@ test.describe('When data or scripts are missing', () => {
     await page.locator('#check-q').press('Enter');
     expect(new URL(page.url()).search, 'Enter before the script does not reload the page').toBe('');
     await expect(page.locator('html')).toHaveAttribute('data-app', 'ready', { timeout: 10000 });
+    // 0.7.16 early-clicks: the Enter pressed before the script came is done once it is ready, and "ethereum" is one chain's exact name, so
+    // the reader lands on its page (before, the suggestions opened); a name with several matches still opens the list, tested below
+    await expect(page).toHaveURL(/chains\/ethereum\//);
+  });
+
+  test('text typed before the script has arrived is kept, and a name with several matches opens the suggestions', async ({ page, u }) => {
+    await page.route('**/assets/app.js*', async (route) => { await new Promise((r) => setTimeout(r, 3000)); await route.continue(); });
+    page.noReadyWait = true;
+    await page.goto(u(''), { waitUntil: 'domcontentloaded' });
+    await page.locator('#check-q').fill('eth');
+    await expect(page.locator('html')).toHaveAttribute('data-app', 'ready', { timeout: 10000 });
     await expect(page.locator('#check-l [role=option]').first()).toBeVisible();
-    await expect(page.locator('#check-q')).toHaveValue('ethereum');
+    await expect(page.locator('#check-q')).toHaveValue('eth');
   });
 
   test('a link with filters, the script arriving after the first paint: the filter chips, their × and the count show', async ({ page, u }) => {

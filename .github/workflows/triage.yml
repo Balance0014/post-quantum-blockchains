@@ -1,13 +1,26 @@
 name: Triage submissions
+# A new issue gets the automatic first check. For a project submission the check runs again, and its one reply is edited (never
+# repeated), when the submitter edits the issue or comments on it with new links. Nothing else starts it: a comment by anyone
+# else, a bot or the maintainer is skipped by the condition below, and the reply itself is written with GITHUB_TOKEN, which
+# never starts another run.
 on:
   issues:
-    types: [opened]
+    types: [opened, edited]
+  issue_comment:
+    types: [created]
 permissions:
   contents: read
   issues: write
+concurrency:
+  group: triage-${{ github.event.issue.number }}
+  cancel-in-progress: false
 jobs:
   reply:
-    if: contains(github.event.issue.labels.*.name, 'project submission') || contains(github.event.issue.labels.*.name, 'correction') || contains(github.event.issue.labels.*.name, 'integration') || startsWith(github.event.issue.title, 'Integration help:')
+    if: >-
+      github.event.sender.type != 'Bot' &&
+      (github.event_name != 'issue_comment' || (github.event.comment.user.login == github.event.issue.user.login && github.event.issue.pull_request == null)) &&
+      (github.event.action == 'opened' || contains(github.event.issue.labels.*.name, 'project submission')) &&
+      (contains(github.event.issue.labels.*.name, 'project submission') || contains(github.event.issue.labels.*.name, 'correction') || contains(github.event.issue.labels.*.name, 'integration') || startsWith(github.event.issue.title, 'Integration help:'))
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4

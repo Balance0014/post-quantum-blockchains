@@ -22,7 +22,7 @@
   const chainOf = (id) => byId().get(id);
 
   /* what the tests read after each image: the smallest text size, the texts that did not fit, every text drawn, the empty band */
-  let MIN = Infinity, CUTS = [], TEXTS = [], FOOT = null;
+  let MIN = Infinity, CUTS = [], TEXTS = [], FOOT = null, ECO = null; /* ECO: what the ecosystem map showed, for the tests */
   /* no text under 24 px on a 1200-px wide image, the same share of the width on the square */
   const floorOf = (W) => Math.round(24 * W / 1200);
   const fnt = (x, wt, px, sp = 0) => { MIN = Math.min(MIN, px); x.font = `${wt} ${px}px ${FONT}`; if ("letterSpacing" in x) x.letterSpacing = `${sp}px`; return px; };
@@ -181,9 +181,9 @@
     cols(x, B, f, tone, fl) {
       const cs = f.cols, n = cs.length, gap = Math.round(B.W * 0.015), w = (B.W - gap * (n - 1)) / n, lp = B.W > 900 && n > 5 && !f.flat ? 28 : 28, base = B.Y + B.H - lp * 1.75;
       const most = Math.max(...cs.map((c) => c.ids.length));
-      for (const d of [...(n < 3 ? [150, 130, 110] : []), 92, 84, 74, 64, 56, 50, 44, 38, 34]) {
+      for (const d of [...(n < 3 ? [150, 130, 120, 110, 100] : []), 92, 84, 74, 64, 56, 50, 44, 38, 34]) {
         const g = Math.round(d * 0.11) + 1, per = Math.max(1, Math.floor((w + g) / (d + g))), rows = Math.ceil(most / per); if (d > 56 && rows > (n < 3 ? 4 : 2) && most > 4) continue;
-        if (rows > 1 && [92, 84, 74, 64].some((e) => e < d && most * (e + e * 0.11 + 1) <= w + 8)) continue; /* a little smaller, side by side */
+        if (rows > 1 && n > 2 && [92, 84, 74, 64].some((e) => e < d && most * (e + e * 0.11 + 1) <= w + 8)) continue; /* a little smaller, side by side (with one or two columns the bigger icons in two rows are kept: 10 chains in one column fill the image) */
         const need = (c) => c.ids.length ? Math.ceil(c.ids.length / per) * (d + g) + 8 : 0;
         const room = base - B.Y, lo = Math.max(18, room * 0.07), top = room * (n > 3 ? 0.8 : 0.45);
         /* the steps rise as far as the icons on them leave room */
@@ -219,6 +219,89 @@
         if (rest) { x.fillStyle = C.foot; for (const k of [-1, 0, 1]) { x.beginPath(); x.arc(X + w / 2 + k * w * 0.17, Y + h / 2, w * 0.05, 0, 7); x.fill(); } continue; }
         const d = h * 0.72; mark(x, all[i], X + (w - d) / 2, Y + (h - d) / 2, d, true, !lit);
       }
+      return true;
+    },
+    /* 0.7.16: the ecosystem map. Every blockchain as its logo with its ticker under it, in titled boxes (f.boxes: [{k, l, ids, pre}],
+       the title with the count of the box). Tickers are never smaller than the card's smallest text size; logos and cells are as
+       large as everything fits at that. A card that cannot hold every chain at a legible size shows the first of each box (market
+       cap order) and ends the box with "+N" (the biggest boxes give up chains first). `pre` ids (main network not live) have a
+       dashed ring, explained by f.legend. Boxes sit in rows ("shelves") of whole boxes in a fixed order; the split into rows that
+       needs the least height is used */
+    eco(x, B, f, tone, fl) {
+      const boxes = f.boxes.filter((b) => b.ids.length), G = 12, PX = 12, U = 12; let tp = fl + 2; /* the titles' size: the smallest text size plus 2 px, the smallest only as a last resort */
+      const pre = new Set(boxes.flatMap((b) => b.pre || [])), anyPre = boxes.some((b) => b.ids.some((id) => pre.has(id)));
+      const cwC = new Map(), cw = (t, px, wt) => { const k = `${t}|${px}|${wt}`; if (cwC.has(k)) return cwC.get(k); x.font = `${wt} ${px}px ${FONT}`; if ("letterSpacing" in x) x.letterSpacing = "0px"; const w = x.measureText(t).width; cwC.set(k, w); return w; };
+      /* two chains with one ticker (QTC) would read as one project: those two show a short name instead, at every size */
+      const tk0 = (id) => { const c = chainOf(id); return ((c && (c.ticker || c.name)) || "?").toUpperCase().split(" ")[0]; };
+      const seenTk = new Map(); boxes.forEach((b) => b.ids.forEach((id) => seenTk.set(tk0(id), (seenTk.get(tk0(id)) || 0) + 1)));
+      const tick = (id) => { const t = tk0(id); if (seenTk.get(t) < 2) return t; const c = chainOf(id), n = ((c && c.name) || t).trim(); return n.slice(0, 9); };
+      const titlesAt = () => boxes.map((b) => cw(b.l, tp, 700) + 14 + cw(String(b.ids.length), tp, 700) + PX * 2);
+      /* one layout at a ticker size, a logo size and the chains each box shows */
+      function layout(px, d, cut, H) {
+        const titles = titlesAt(), D = d + 8, ch = D + 3 + Math.round(px * 1.2) + 2, tH = Math.round(tp * 1.35) + 4, gx = 6;
+        const bs = boxes.map((b, i) => { const n = b.ids.length, shown = cut[i] ? b.ids.slice(0, n - cut[i]) : b.ids.slice(), cells = shown.map((id) => ({ id, w: Math.max(D, cw(tick(id), px, 700)) + gx })); if (cut[i]) cells.push({ plus: cut[i], w: Math.max(D, cw(`+${cut[i]}`, px, 700)) + gx });
+          return { i, cells, minW: Math.max(titles[i], Math.max(...cells.map((c) => c.w)) + PX * 2) }; });
+        const rowsOf = (b, w) => { let rows = 1, cur = 0; for (const c of b.cells) { if (cur && cur + c.w > w - PX * 2 + gx) { rows++; cur = 0; } cur += c.w; } return rows; };
+        const shelf = (list) => { const tot = Math.floor((B.W - (list.length - 1) * G) / U), w = list.map((b) => Math.ceil(b.minW / U));
+          if (w.reduce((a, b) => a + b, 0) > tot) return null;
+          for (let left = tot - w.reduce((a, b) => a + b, 0); left > 0; left--) { let bi = 0, br = -1; list.forEach((b, j) => { const r = rowsOf(b, w[j] * U) * 1000 + b.cells.length; if (r > br) { br = r; bi = j; } }); w[bi]++; }
+          const rows = Math.max(...list.map((b, j) => rowsOf(b, w[j] * U)));
+          return { list, w: w.map((u) => u * U), rows, h: tH + rows * ch + 10 }; };
+        let best = null;
+        for (let m = 0; m < 1 << (bs.length - 1); m++) {
+          const groups = [[bs[0]]]; for (let i = 1; i < bs.length; i++) { if (m >> (i - 1) & 1) groups.push([bs[i]]); else groups[groups.length - 1].push(bs[i]); }
+          const sh = groups.map(shelf); if (sh.some((s) => !s)) continue;
+          const h = sh.reduce((a, s) => a + s.h, 0) + (sh.length - 1) * G;
+          if (!best || h < best.h || (h === best.h && sh.length < best.sh.length)) best = { sh, h };
+        }
+        const ring = boxes.some((b, i) => b.ids.slice(0, b.ids.length - cut[i]).some((id) => pre.has(id))); /* the key under the boxes only when a ring is shown */
+        return best && best.h <= H - (ring ? KEY : 0) ? { ...best, ch, tH, D, gx, px, ring } : null;
+      }
+      const H = B.H, KEY = Math.round(fl * 1.5) + 8, tiers = [];
+      for (let p = fl + 6; p >= fl + 2; p -= 2) for (let k = 2.5; k >= 1.3; k -= 0.1) tiers.push([p, Math.round(p * k)]); /* tickers: the smallest text size of the card plus 2 px, the smallest legible on a phone's feed */
+      /* tickers larger than the floor only while the logo stays about twice their height */
+      let L2 = null, cut = boxes.map(() => 0);
+      for (const [p, d] of tiers) { L2 = layout(p, d, cut, H); if (L2) break; }
+      /* too much for the smallest legible tier: leave chains out, from the biggest box, down to a chain or two in each (and, for a
+         card too small or a font too wide for that, tickers at the card's smallest size, no smaller) */
+      for (const [p, d, least] of [[tiers[tiers.length - 1][0], tiers[tiers.length - 1][1], 2], [fl, Math.round(fl * 1.2), 1]]) {
+        if (L2) break; cut = boxes.map(() => 0); tp = least === 1 ? fl : tp;
+        for (let g = 0; g < 300 && !L2; g++) { let bi = 0; boxes.forEach((b, i) => { const v = b.ids.length - cut[i]; if (v >= boxes[bi].ids.length - cut[bi]) bi = i; }); if (boxes[bi].ids.length - cut[bi] <= least) break; cut[bi] = cut[bi] ? cut[bi] + 1 : 2; L2 = layout(p, d, cut, H); } }
+      if (!L2) return false;
+      /* chains were left out: give chains back, to the box with the smallest share shown, for as long as everything still fits */
+      if (cut.some((c) => c)) { const [p, d] = [L2.px, L2.D - 8];
+        for (let g = 0; g < 200; g++) { let done = true;
+          const order = boxes.map((b, i) => i).filter((i) => cut[i]).sort((i, j) => (boxes[i].ids.length - cut[i]) / boxes[i].ids.length - (boxes[j].ids.length - cut[j]) / boxes[j].ids.length);
+          for (const i of order) { const was = cut[i]; cut[i] = was === 2 ? 0 : was - 1; const t = layout(p, d, cut, H); if (t) { L2 = t; done = false; break; } cut[i] = was; }
+          if (done) break; } }
+      ECO = { px: L2.px, logo: L2.D - 8, key: L2.ring, boxes: boxes.map((b, i) => ({ k: b.k, n: b.ids.length, shown: b.ids.length - cut[i], plus: cut[i] })), ticks: boxes.flatMap((b, i) => b.ids.slice(0, b.ids.length - cut[i]).map((id) => [id, tick(id)])) };
+      const extra = Math.max(0, H - (L2.ring ? KEY : 0) - L2.h), stretch = Math.min(extra / L2.sh.length, L2.ch * 0.6);
+      let Y = B.Y + Math.max(0, (extra - stretch * L2.sh.length) / 2);
+      for (const s of L2.sh) {
+        const sh = s.h + stretch; let X = B.X;
+        s.list.forEach((b, j) => {
+          const bx = boxes[b.i], w = s.w[j], acc = b.i < 2 ? TONE.yes[0] : TONE.no[0], grey = bx.k === "none";
+          x.fillStyle = C.tile; rr(x, X, Y, w, sh, 14); x.fill(); x.strokeStyle = acc; x.globalAlpha = 0.5; x.lineWidth = 2; rr(x, X + 1, Y + 1, w - 2, sh - 2, 13); x.stroke(); x.globalAlpha = 1;
+          fnt(x, 700, tp); x.fillStyle = C.ink; x.textAlign = "left"; const ty = Y + L2.tH * 0.72 + 4; text(x, bx.l, X + PX, ty);
+          x.fillStyle = acc; text(x, String(bx.ids.length), X + PX + x.measureText(bx.l).width + 14, ty);
+          const inner = w - PX * 2, rowH = L2.ch + (stretch ? stretch * 0.9 / s.rows : 0); let cx = 0, cy = Y + L2.tH + 2;
+          for (const c of b.cells) {
+            if (cx && cx + c.w > inner + L2.gx) { cx = 0; cy += rowH; }
+            const mx = X + PX + cx + (c.w - L2.gx) / 2;
+            if (c.plus) { fnt(x, 700, L2.px); x.fillStyle = C.foot; x.textAlign = "center"; x.fillText(`+${c.plus}`, mx, cy + L2.D / 2 + L2.px * 0.35); TEXTS.push(`+${c.plus}`); }
+            else {
+              mark(x, c.id, mx - L2.D / 2 + 4, cy + 4, L2.D - 8, true, grey);
+              if (pre.has(c.id)) { x.save(); x.setLineDash([5, 4]); x.lineWidth = 3; x.strokeStyle = TONE.no[0]; x.beginPath(); x.arc(mx, cy + L2.D / 2, L2.D / 2 - 0.5, 0, 7); x.stroke(); x.restore(); }
+              fnt(x, 700, L2.px); x.fillStyle = grey ? C.label : C.ink2; x.textAlign = "center"; x.fillText(tick(c.id), mx, cy + L2.D + 6 + L2.px * 0.9);
+            }
+            x.textAlign = "left"; cx += c.w;
+          }
+          X += w + G;
+        });
+        Y += sh + G;
+      }
+      if (L2.ring) { const ly = B.Y + B.H - Math.round(fl * 0.4), r = fl * 0.48; x.save(); x.setLineDash([4, 3]); x.lineWidth = 3; x.strokeStyle = TONE.no[0]; x.beginPath(); x.arc(B.X + r + 2, ly - fl * 0.3, r, 0, 7); x.stroke(); x.restore();
+        fnt(x, 500, fl); x.fillStyle = C.label; x.textAlign = "left"; text(x, f.legend, B.X + r * 2 + 14, ly); }
       return true;
     },
     /* a year of weeks, one bar each; the last one is the week of the headline */
@@ -271,7 +354,7 @@
       return true;
     },
   };
-  const WIDE = { cols: 1, bars: 1, years: 1, lines: 1 };
+  const WIDE = { cols: 1, bars: 1, years: 1, lines: 1, eco: 1 };
 
   /* ---------- the card ---------- */
   function logoMark(x, X, Y, s) { LOGO.forEach(([c, h], i) => { x.fillStyle = c; rr(x, X + (1 + i * 5.2) / 32 * s, Y + (29 - h) / 32 * s, 4.4 / 32 * s, h / 32 * s, 1.5, 0.5); x.fill(); }); }
@@ -288,28 +371,29 @@
   }
   const sizesFrom = (a, b, d) => { const o = []; for (let p = a; p >= b; p -= d) o.push(p); return o; };
   function card(x, W, H, job) {
-    const o = PQSay.of(job.f), tone = o.tone, en = !zh(), sq = H >= W, pad = sq ? 64 : 60, CW = W - pad * 2, fl = floorOf(W), bottom = H - (sq ? 118 : 104);
+    const o = PQSay.of(job.f), tone = o.tone, en = !zh(), sq = H >= W, pad = sq ? 64 : 60, CW = W - pad * 2, fl = floorOf(W), eco = o.fig.k === "eco", bottom = H - (eco ? (sq ? 104 : 94) : sq ? 118 : 104);
     x.fillStyle = C.bg; x.fillRect(0, 0, W, H);
     foot(x, W, H, pad, job.path);
     let top = sq ? 72 : 52;
     /* the maker's name, small, above the card's own words: never on the footer line */
-    if (job.by) { fnt(x, 500, 26); x.fillStyle = C.foot; x.textAlign = "right"; x.fillText(job.by, W - pad, top + 12); x.textAlign = "left"; if (!o.who) top += 44; }
+    let byRoom = 0; /* the ecosystem map keeps its name in the top right corner, beside the headline, to leave the room to the chains */
+    if (job.by) { fnt(x, 500, 26); x.fillStyle = C.foot; x.textAlign = "right"; x.fillText(job.by, W - pad, top + 12); x.textAlign = "left"; if (eco && x.measureText(job.by).width + 30 < CW * 0.3) byRoom = x.measureText(job.by).width + 30; else if (!o.who) top += 44; }
     let fig = o.fig, wide = WIDE[fig.k];
     const col = o.warn ? TONE.no[0] : TONE[tone][0];
     const hs = (m, px) => ({ wt: en ? 700 : 900, px, sp: en ? -px * 0.025 : 0, fill: m === "[" ? col : C.ink, keep: m === "[" });
     const ss = (m, px) => m === "{" ? { wt: 700, px: Math.round(px * 1.36), sp: 0, fill: TONE[tone][0] } : { wt: 500, px, sp: 0, fill: m === "*" ? C.bold : C.ink2 };
     const lhH = en ? 1.1 : 1.24, lhS = 1.46;
     const build = () => {
-      const sideW = sq || wide ? 0 : fig.k === "grid" ? 407 : fig.k === "steps" ? 440 : fig.k === "logo" ? 400 : 530, TW = sideW ? CW - sideW - (fig.k === "grid" ? 30 : 26) : CW;
-      const region = wide ? (bottom - top) * (sq ? 0.5 : fig.k === "cols" ? 0.47 : 0.5) : sq ? (bottom - top) * 0.52 : bottom - top;
+      const sideW = sq || wide ? 0 : fig.k === "grid" ? 407 : fig.k === "steps" ? 440 : fig.k === "logo" ? 400 : 530, TW = sideW ? CW - sideW - (fig.k === "grid" ? 30 : 26) : CW - byRoom;
+      const region = eco ? (bottom - top) * (sq ? 0.2 : 0.3) : wide ? (bottom - top) * (sq ? 0.5 : fig.k === "cols" ? 0.47 : 0.5) : sq ? (bottom - top) * 0.52 : bottom - top;
       const whoH = o.who ? 110 : 0, bigT = o.big && fitText(x, o.big, sideW ? CW : TW, sizesFrom(sq ? 120 : 104, 40, 4), 1.1, sq ? 2 : 1, 280, (m, px) => ({ wt: 700, px, sp: -px * 0.03, fill: C.ink }));
       if (o.big && !bigT) CUTS.push(o.big);
       const bigH = bigT ? bigT.h + 18 : 0, subs = o.sub ? [].concat(o.sub) : [];
-      const maxH = o.big ? (sq ? 64 : 46) : sq ? (en ? 104 : 108) : wide ? (en ? 72 : 76) : en ? 78 : 78;
+      const maxH = o.big ? (sq ? 64 : 46) : eco ? (sq ? 56 : 48) : sq ? (en ? 104 : 108) : wide ? (en ? 72 : 76) : en ? 78 : 78;
       const minH = o.big ? 34 : 40;
       /* the headline as large as it goes with the supporting line at a readable size under it */
       let best = null;
-      const own = o.h.split("\n").length, most = o.big ? 4 : wide ? (sq ? 4 : 2) : sq ? 4 : 5;
+      const own = o.h.split("\n").length, most = o.big ? 4 : eco ? (sq ? 3 : 2) : wide ? (sq ? 4 : 2) : sq ? 4 : 5;
       for (const sub of subs.length ? subs : [""]) {
         /* first as the headline is written, line for line, if that can be large enough; else wrapped */
         for (const [n, px] of [...(own > 1 ? sizesFrom(maxH, Math.min(maxH, o.big ? 34 : own === 2 && !en ? 62 : 50), 2).map((p) => [own, p]) : []), ...sizesFrom(maxH, minH, 2).map((p) => [most, p])]) {
@@ -335,7 +419,7 @@
     const full = bottom - top, stacked = sq || wide;
     let Y = top; if (!stacked && o.big) Y = top + 20; else if (!stacked && !o.who) Y = top + Math.max(0, (full - textH) / 2 - 6); else if (!stacked) Y = top;
     const spare = stacked ? Math.max(0, full - textH - (sq ? 36 : 22)) : 0;
-    const few = fig.k === "cols" && fig.cols.length < 3, figH = stacked ? Math.min(spare, sq ? (few ? 480 : 620) : 400) : 0; if (stacked) Y = top + Math.max(0, (spare - figH) / (few ? 2 : 3));
+    const few = fig.k === "cols" && fig.cols.length < 3, figH = stacked ? (eco ? spare : Math.min(spare, sq ? (few ? 480 : 620) : 400)) : 0; if (stacked) Y = top + Math.max(0, (spare - figH) / (few ? 2 : 3));
     if (o.who) {
       const c = chainOf(o.who), nm2 = (job.f.c ? job.f.c.n : c.name); mark(x, o.who, pad, Y, 76, false); let px = 46;
       const room = (job.by ? CW * 0.6 : stacked ? CW : Math.max(L2.TW, CW * 0.62)) - 98;
@@ -383,7 +467,7 @@
         .map((f) => document.fonts.load(f, sample).catch(() => null)))), () => api.fontWait);
     return fontsP;
   }
-  const idsOf = (o) => [o.who, o.fig.id, ...(o.fig.ids || []), ...(o.fig.cols || []).flatMap((c) => c.ids)].filter(Boolean);
+  const idsOf = (o) => [o.who, o.fig.id, ...(o.fig.ids || []), ...(o.fig.cols || []).flatMap((c) => c.ids), ...(o.fig.boxes || []).flatMap((b) => b.ids)].filter(Boolean);
   /* draw one image: job {f: facts for PQSay, size: og|x|tg, path: the page's address after the site's root, by}; returns the canvas */
   async function draw(job, canvas) {
     const until = Date.now() + api.fontWait; /* the fonts, the slices that arrive late and every redraw together wait this long, no longer */
@@ -398,7 +482,7 @@
     const loaded = () => [...document.fonts].filter((f) => f.status === "loaded").length;
     let x;
     for (let pass = 0; pass < 4; pass++) {
-      const had = loaded(); MIN = Infinity; CUTS = []; TEXTS = []; FOOT = null;
+      const had = loaded(); MIN = Infinity; CUTS = []; TEXTS = []; FOOT = null; ECO = null;
       cv.width = W; cv.height = H; x = cv.getContext("2d"); x.textBaseline = "alphabetic"; x.textAlign = "left";
       card(x, W, H, job);
       await within(document.fonts.ready, Math.max(0, until - Date.now()));
@@ -407,7 +491,7 @@
     /* no text of ours names our own stages or says "safe" (say.js, JARGON), and none is under the smallest size */
     const bad = TEXTS.filter((t) => t !== (FOOT && FOOT.text) && PQSay.JARGON.test(t)).map((t) => `site wording: ${t}`);
     if (MIN < floorOf(W)) bad.push(`text at ${MIN}px, under ${floorOf(W)}px`);
-    Object.assign(api, { minFont: MIN, floor: floorOf(W), cuts: [...CUTS, ...bad], band: band(x, W, H), texts: TEXTS, foot: FOOT });
+    Object.assign(api, { minFont: MIN, floor: floorOf(W), cuts: [...CUTS, ...bad], band: band(x, W, H), texts: TEXTS, foot: FOOT, eco: ECO });
     return cv;
   }
   const api = window.PQCards = { fontWait: 3000, minFont: 0, floor: 24, cuts: [], band: 0, texts: [], foot: null, draw, SIZES, colors: { ...C, TONE }, wrapAt: (t, maxW, px = 22) => { const c = document.createElement("canvas").getContext("2d"); c.font = `500 ${px}px ${FONT}`; return wrap(c, t, maxW); },

@@ -38,7 +38,7 @@ test.describe('Phone and desktop: same content, order and filters', () => {
 
   // the one default order (改单 0.7.4 手机电脑 1): big chains first by market-cap rank; chains with no rank after them, by
   // stage, then the newest milestone; in every group, on both widths
-  test('Home table: the default order is market-cap rank, then stage and newest milestone for chains without a rank', async ({ page, u, browserName }) => {
+  test('Home table: chains that need upgrading are in market-cap order (the other groups: sort-rules.spec.js)', async ({ page, u, browserName }) => {
     test.skip(browserName !== 'chromium', 'the order comes from the data, the same in every engine');
     await page.goto(u(''));
     const rows = await page.evaluate(() => {
@@ -49,10 +49,9 @@ test.describe('Phone and desktop: same content, order and filters', () => {
     const bad = [];
     for (let i = 1; i < rows.length; i++) {
       const a = rows[i - 1], b = rows[i];
-      if (a.cat !== b.cat) continue;
+      if (a.cat !== b.cat || a.cat !== 'needs_upgrade') continue; // 0.7.16: only this group is ordered by market cap; the other two have their own rule (sort-rules.spec.js)
       const ar = a.rank || 9999, br = b.rank || 9999;
       if (ar > br) bad.push(`${a.id} (#${a.rank}) before ${b.id} (#${b.rank})`);
-      else if (ar === br && a.stage < b.stage) bad.push(`${a.id} (stage ${a.stage}) before ${b.id} (stage ${b.stage}), neither ranked`);
     }
     expect(bad, bad.join('\n')).toEqual([]);
     // the stage 4–5 card lists its chains in the same order, by today's ranks in the page data (the daily patrol moves

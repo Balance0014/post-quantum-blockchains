@@ -191,6 +191,10 @@
   "adi": {
    "date": "2026-12-17",
    "version": "0.7.15"
+  },
+  "aztec": {
+   "date": "2026-12-17",
+   "version": "0.7.17"
   }
  },
  "changes": {
@@ -345,9 +349,9 @@
     "date": "2026-12-17",
     "from": 1,
     "to": 2,
-    "en": "Raised from 1 to 2: TEP-911, post-quantum backup commitments for TON wallets, was merged into the proposal repository as a draft on 2026-12-16. Transfers are still signed with Ed25519.",
-    "zh": "由 1 升为 2：TEP-911（TON 钱包的抗量子备用密钥登记）2026-12-16 作为草案并入提案库。转账仍用 Ed25519 签名。",
-    "source_url": "https://github.com/ton-blockchain/TEPs/blob/eddaec002e466f108682b075507a0cd039d1c79f/text/0911-post-quantum-backup-commitments.md"
+    "en": "Raised from 1 to 2: TEP-911, post-quantum backup commitments for TON wallets, was merged into the proposal repository and accepted (status: Active) on 2026-12-16. Transfers are still signed with Ed25519.",
+    "zh": "由 1 升为 2：TEP-911（TON 钱包的抗量子备用密钥登记）2026-12-16 并入提案库并被采纳（状态 Active）。转账仍用 Ed25519 签名。",
+    "source_url": "https://github.com/ton-blockchain/TEPs/blob/bcda2ece4e4c793bbcc2adc02b53a07af1a17890/text/0911-post-quantum-backup-commitments.md"
    }
   ],
   "kaia": [
@@ -428,6 +432,16 @@
     "en": "Raised from 0 to 1: Provenance published a post-quantum migration plan on 2026-12-09 (ML-DSA-65, from Q1 2027). No code or release.",
     "zh": "由 0 升为 1：Provenance 于 2026-12-09 发布抗量子迁移计划（ML-DSA-65，2027 年第一季度起）。没有代码或版本。",
     "source_url": "https://provenance.io/Provenance-Blockchain-Post-Quantum-Migration-Plan.pdf"
+   }
+  ],
+  "quantaureum": [
+   {
+    "date": "2026-12-17",
+    "from": 2,
+    "to": 5,
+    "en": "Corrected from 2 to 5. Our error: it was listed as testnet-only, but its mainnet has run since 2026-09-07 (chain ID 1668) and every transaction it accepts is signed with Dilithium3, the round-3 version, not the FIPS 204 standard. The evidence comes only from the project's own node and explorer.",
+    "zh": "由 2 改为 5。这是我们的错：我们把它记成只有测试网，其实主网 2026-09-07 就在运行（链 ID 1668），节点只接受 Dilithium3（第三轮版本，不是 FIPS 204 定稿）签名的交易。证据只来自项目自己的节点和浏览器。",
+    "source_url": "https://github.com/Quantaureum/qau"
    }
   ]
  }

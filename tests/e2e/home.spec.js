@@ -12,6 +12,9 @@ const unfold = async (page, phone, scope) => {
   while (await bs.count()) { await bs.first().scrollIntoViewIfNeeded(); await bs.first().click(); }
 };
 
+
+// 0.7.17: how many rows a cut list shows: the first 8 of each group that has a listed chain (the not-on-mainnet group is empty now that those projects are under watch)
+const firstRows = (page) => page.evaluate(() => { const n = {}; D.chains.forEach((c) => { n[c.category] = (n[c.category] || 0) + 1; }); return Object.values(n).reduce((a, k) => a + Math.min(k, 8), 0); });
 test.describe('Home', () => {
   test.beforeEach(async ({ page, u }) => { await page.goto(u('')); });
 
@@ -192,7 +195,7 @@ test.describe('Home', () => {
     });
   }
 
-  test('Check a coin: a ticker two chains share (QTC) opens neither: both are listed under "Did you mean", and the last row opens both in the table', async ({ page }) => {
+  test('Check a coin: a ticker two chains share (QTC) opens neither: both are listed under "Did you mean", the one under watch with its badge', async ({ page }) => {
     const here = page.url();
     await page.fill('#check-q', 'QTC');
     await page.press('#check-q', 'Enter');
@@ -201,9 +204,21 @@ test.describe('Home', () => {
     const list = page.locator('#check-l');
     await expect(list.locator('li.cl-dym')).toBeVisible();
     for (const id of ['quantus', 'qtcchain']) await expect(list.locator(`[role=option][data-id="${id}"]`)).toHaveCount(1);
-    await list.locator('li[data-all]').click();
-    await expect(page).toHaveURL(/#chains\?q=QTC/);
-    for (const id of ['quantus', 'qtcchain']) await expect(page.locator(`#tbody tr.row a[href$="/chains/${id}/"]`).first()).toBeAttached();
+    // 0.7.17: qtcchain is under watch: it carries the badge and is no table row, so "open them all in the table" (two or more table rows) is not offered for one
+    await expect(list.locator('[data-id="qtcchain"] .wtag')).toHaveCount(1);
+    await expect(list.locator('[data-id="quantus"] .wtag')).toHaveCount(0);
+    await expect(list.locator('li[data-all]')).toHaveCount(0);
+    await list.locator('[data-id="qtcchain"]').click();
+    await expect(page).toHaveURL(/chains\/qtcchain\/$/);
+  });
+
+  test('Check a coin: a name two listed chains share ends with a last row that opens them all in the table', async ({ page }) => {
+    await page.fill('#check-q', 'Quantum');
+    await page.press('#check-q', 'Enter');
+    await page.waitForTimeout(200);
+    await page.locator('#check-l li[data-all]').click();
+    await expect(page).toHaveURL(/#chains\?q=Quantum/);
+    expect(await page.locator('#tbody tr.row').count()).toBeGreaterThan(1);
   });
 
   test('Check a coin: no match says what is close instead of nothing', async ({ page, phone }) => {
@@ -222,7 +237,7 @@ test.describe('Home', () => {
     await expect(rows(page)).toHaveCount(0);
     await expect(page.locator('#tbody .empty')).toBeVisible();
     await page.locator('#tbody [data-clear]').click();
-    await expect(rows(page)).toHaveCount(20);
+    await expect(rows(page)).toHaveCount(await firstRows(page));
   });
 
   test('Table search: "did you mean" suggestions fill the search', async ({ page }) => {
@@ -540,7 +555,7 @@ test.describe('Home', () => {
 
   test('"Show all" expands, "Show fewer" folds back to the same place', async ({ page }) => {
     const btn = page.locator('#showall button');
-    await expect(rows(page)).toHaveCount(20);
+    await expect(rows(page)).toHaveCount(await firstRows(page));
     await btn.scrollIntoViewIfNeeded();
     // where the button is on screen, measured in the page at the moment of each click (a real click may scroll first)
     const click = () => btn.evaluate((el) => { const y = el.getBoundingClientRect().top; el.click(); return [y, document.querySelector('#showall button').getBoundingClientRect().top]; });
@@ -550,7 +565,7 @@ test.describe('Home', () => {
     await btn.scrollIntoViewIfNeeded();
     const [, y1] = await click();
     await expect(btn).toHaveAttribute('aria-expanded', 'false');
-    await expect(rows(page)).toHaveCount(20);
+    await expect(rows(page)).toHaveCount(await firstRows(page));
     expect(Math.abs(y1 - y0), 'the button is back where it was when the list was opened').toBeLessThan(5);
   });
 
@@ -579,7 +594,7 @@ test.describe('Home', () => {
     expect(await page.evaluate(() => window.scrollY), 'the page jumped back to the table').toBeLessThan(50);
   });
 
-  /* "Check a coin" with a name several chains share (QTC: Quantus and qtcchain) opens the filtered table: the rows must end
+  /* "Check a coin" with a name several chains share (0.7.17: "Quantum", the way QTC was before qtcchain went under watch) opens the filtered table: the rows must end
      up in view, at 375 and 400 px on a phone and on a desktop. The page above the table can still grow while the smooth
      scroll runs (fonts, images, a phone keyboard closing); that growth is simulated, and must not stop the correction */
   for (const width of [375, 400, 0]) {
@@ -587,11 +602,11 @@ test.describe('Home', () => {
       test.skip(!!width !== !!phone, width ? 'phone runs only' : 'desktop runs only');
       if (width) await page.setViewportSize({ width, height: 760 });
       await page.goto(u(''));
-      await page.locator('#check-q').fill('QTC');
+      await page.locator('#check-q').fill('Quantum');
       await page.locator('#check-l li[data-all]').click();
       await page.waitForTimeout(120);
       await page.evaluate(() => { const d = document.createElement('div'); d.style.height = '500px'; document.querySelector('main').prepend(d); });
-      await expect(page.locator('#tbody tr.row')).toHaveCount(2);
+      await expect(page.locator('#tbody tr.row').nth(1)).toBeAttached(); // two or more matching rows (a project under watch is none)
       await page.waitForTimeout(2200); // where the page settles, after the last correction
       const r = await page.evaluate(() => { const b = document.querySelector('#tbody tr.row').getBoundingClientRect(); return [Math.round(b.top), Math.round(b.bottom), innerHeight]; });
       expect(r[0] >= 0 && r[1] <= r[2], `the first matching row is on screen (top ${r[0]}, bottom ${r[1]}, screen ${r[2]})`).toBe(true);
@@ -700,7 +715,7 @@ test.describe('Home', () => {
 
 test.describe('Categories', () => {
   test('One entry card (the native chains), its count from the data; it opens the table on its category', async ({ page, u, request }) => {
-    const all = (await (await request.get('data/chains.json')).json()).chains;
+    const all = (await (await request.get('data/chains.json')).json()).chains.filter((c) => !c.listing || c.listing.status === 'listed'); // the chains on the watchlist are in no count
     const native = all.filter((c) => c.kind === 'native' && c.network_status === 'mainnet').length;
     await page.goto(u(''));
     await expect(page.locator('.entries .entry')).toHaveCount(1);
@@ -753,7 +768,8 @@ test.describe('Phone first', () => {
     const vh = page.viewportSize().height;
     const top = await page.locator('#tbody tr.row').first().evaluate((r) => r.getBoundingClientRect().top + scrollY);
     expect(top).toBeLessThan(2 * vh);
-    await expect(page.locator('#tbody tr.row:visible')).toHaveCount(8);
+    // 0.7.16: each group shows its own first three (the rule's "first few of each group"), so three groups are nine rows, not the first eight of the table
+    await expect(page.locator('#tbody tr.row:visible')).toHaveCount(await page.evaluate(() => ['needs_upgrade', 'native', 'pre_mainnet'].reduce((t, c) => t + Math.min(3, D.chains.filter((x) => x.category === c).length), 0)));
     // 改单 0.7.4 手机电脑 2: the card shows the latest milestone, one line, the same text as the desktop column
     const latest = page.locator('#tbody tr.row .c-latest').first();
     await expect(latest).toBeVisible();
@@ -783,6 +799,8 @@ test.describe('Phone first', () => {
     await expect(page.locator('#fon')).toHaveText('1');
     await sheet.locator('.fs-done').click();
     await expect(sheet).not.toHaveClass(/open/);
+    const more = page.locator('#showall button'); // 0.7.16: a group longer than its first few is cut, "Show all" brings the rest
+    if (await more.isVisible()) await more.click();
     await expect(page.locator('#tbody tr.row')).toHaveCount(n);
     await page.locator('#fopen').click();
     await page.keyboard.press('Escape');
@@ -1272,7 +1290,7 @@ test('Phone layout (§5.7): compare with nothing picked, a chain page\'s info li
 // other language, and the page shows the same choices there. Both directions (each project starts in its own language)
 const KEEP = [
   { p: 'compare/?c=bitcoin,qrl', shown: (page) => expect(page.locator('.cmp-on .chip-x')).toHaveCount(2) },
-  { p: 'make/?k=chain&c=raqcoin', shown: async (page) => expect(new URL(page.url()).searchParams.get('c')).toBe('raqcoin') },
+  { p: 'make/?k=chain&c=qrl', shown: async (page) => expect(new URL(page.url()).searchParams.get('c')).toBe('qrl') },
   { p: 'designers/?q=ding', shown: async (page) => { await expect(page.locator('#dzq-i')).toHaveValue('ding'); await expect(page.locator('#dz-res')).not.toBeEmpty(); } },
   { p: 'fix/?c=raqcoin', shown: async (page) => expect(new URL(page.url()).searchParams.get('c')).toBe('raqcoin') },
   { p: 'x/#x?t=release', shown: (page) => expect(page.locator('[data-xt="release"][aria-pressed="true"]').first()).toBeAttached() },

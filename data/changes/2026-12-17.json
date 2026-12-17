@@ -40,14 +40,14 @@
   {
    "chain": "ton",
    "short": {
-    "en": "stage 1 to 2, TEP-911 merged as a draft",
-    "zh": "阶段 1 升为 2，TEP-911 作为草案合并"
+    "en": "stage 1 to 2, TEP-911 merged and accepted (status: Active)",
+    "zh": "阶段 1 升为 2，TEP-911 合并并被采纳（状态 Active）"
    },
    "items": [
     {
      "field": "stage",
-     "en": "Stage 1 to 2: TEP-911, post-quantum backup commitments for TON wallets, was merged into the proposal repository as a draft. Transfers are still signed with Ed25519.",
-     "zh": "阶段 1 升为 2：TEP-911（TON 钱包的抗量子备用密钥登记）作为草案并入提案库。转账仍用 Ed25519 签名。"
+     "en": "Stage 1 to 2: TEP-911, post-quantum backup commitments for TON wallets, was merged into the proposal repository and accepted (status: Active). Transfers are still signed with Ed25519.",
+     "zh": "阶段 1 升为 2：TEP-911（TON 钱包的抗量子备用密钥登记）并入提案库并被采纳（状态 Active）。转账仍用 Ed25519 签名。"
     },
     {
      "field": "timeline",

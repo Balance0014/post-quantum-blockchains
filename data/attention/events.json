@@ -143,7 +143,11 @@
    },
    "url": "https://github.com/anthropics/formal-math/tree/main/lattices",
    "quote": "The results are asymptotic, and the algorithms are not practical for the parameter sets of ML-KEM and ML-DSA.",
-   "kind": "paper"
+   "kind": "paper",
+   "share": {
+    "en": "Anthropic published new cryptography papers",
+    "zh": "Anthropic 公布了格密码论文"
+   }
   },
   {
    "week": "2026-11-30",
@@ -158,7 +162,11 @@
     "zh": "美国三部门联合声明"
    },
    "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/",
-   "kind": "government"
+   "kind": "government",
+   "share": {
+    "en": "US agencies responded",
+    "zh": "美国三部门也发了声明"
+   }
   }
  ],
  "flags": [

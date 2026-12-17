@@ -16,7 +16,8 @@ const noTermTabs = (h) => h.includes("<table") ? h.replace(/<table[\s\S]*?<\/tab
 const put = (id, html) => { if (HYD) return; let h = noTermTabs(zhKeep(oneDateStyle(typeof html === "function" ? html() : html)));
   if (id === "app" && pgPath(VIEW_NOW) != null && (VIEW_NOW !== "home" || D.page === "home")) h = h.includes("<!--pg-share-->") ? h.replace("<!--pg-share-->", () => pgShare(VIEW_NOW)) : h.replace(LEDE_AFTER_H1, (m, lede) => `</h1>${lede || ""}${pgShare(VIEW_NOW)}`);
   h = tocRows(h); /* after the share button goes in: on a text page it is one more block beside the contents list */
-  if (PRE) OUT[id] = h; else document.getElementById(id).innerHTML = h; /* html-ok: put() itself */ };
+  if (PRE) OUT[id] = h.includes("<pre") ? h : h.replace(/\n[ \t]+(?=<)/g, "\n"); /* the built page drops the template's indentation (a line break still separates the tags, so nothing renders differently): the home page's size limit is tight */
+  else document.getElementById(id).innerHTML = h; /* html-ok: put() itself */ };
 /* Text the page writes after it has loaded goes through here, not straight to innerHTML: Chinese line breaks (zhKeep) and one date style (oneDateStyle)
    are applied the way put() applies them to the page, so a line cannot end on "第" with its number on the next. tests/test_html_writes.py fails on a
    direct write. */
@@ -173,7 +174,7 @@ const UI = {
     search: "Search chains, schemes or tickers", search_ph: "Chain or ticker", f_all: "All", f_top: `Top ${D.top_n}`, f_optin: "Mainnet opt-in", f_native: "Post-quantum native", f_early: "Not on mainnet yet",
     f_label: "Filter by group", sort_label: "Sort",
     stage_chip: (s, nm) => `Stage ${s} · ${nm}`, stage_clear: "Clear the stage filter",
-    sort_default: "Biggest chains first", sort_stage_d: "Highest stage first", sort_stage_a: "Lowest stage first", sort_since_d: "Newest post-quantum launch first", sort_prog_a: "Oldest milestone first", sort_name_d: "Name Z–A", sort_nd: "Chains without a post-quantum launch date come last, after every dated chain.", sort_latest: "Latest milestone", sort_name: "Name A–Z",
+    sort_default: "By group", ord_mcap: "biggest first", ord_gen: "oldest first", ord_name: "A to Z", sort_stage_d: "Highest stage first", sort_stage_a: "Lowest stage first", sort_since_d: "Newest post-quantum launch first", sort_prog_a: "Oldest milestone first", sort_name_d: "Name Z–A", sort_nd: "Chains without a post-quantum launch date come last, after every dated chain.", sort_latest: "Latest milestone", sort_name: "Name A–Z",
     shown: (n, t) => n < t ? `${n} of ${t}` : `${t}`, empty: "No chains match.",
     th_chain: "Chain", th_stage: "Stage", th_algo: "Algorithm and standard", th_net: "Network status", th_latest: "Latest milestone", th_open: "Open",
     k_upgrading: "Classical signatures", k_native: "Native", k_early: "Native · testnet",
@@ -271,6 +272,7 @@ const UI = {
     nav_about: "About", nav_disc: "Disclaimer", brand_name: "Post-Quantum Blockchains",
     nav_designers: "Signature standards and designers", nav_official: "Government deadlines", f_h2: "Reference and data",
     ng: { tracker: "Tracker", updates: "Latest", research: "Research", about: "Project" }, ng_chains: "All chains", ng_timeline: "Mainnet timeline", ng_data: "Data",
+    fd_t: "Search chains and pages", fd_ph: "Coin name, ticker or page", fd_close: "Close", fd_watch: "Under watch", hc_rv: "Last reviewed", hc_use: (y) => `Usable on mainnet today: ${y ? "Yes" : "No"}`, hc_ev: "Latest event", fd_keys: "↑ ↓ to choose · Enter to open · Esc to close", fd_page: "Page", fd_pages: "Pages", fd_chains: "Chains", fd_big: "Largest chains", fd_wait: "Loading the list", fd_none: "No results", fd_n: (n) => `${n} results`,
     cons_label: "Consensus", issue_label: "Issuance", cap_label: "Max supply",
     burn_label: "Burning", burn_kv: {}, cap_none: "No maximum", cap_approx: "About ", cap_unver: "Not verified", cap_about: () => "", econ_note: "Sources disagree",
     econ_src: (h, d) => `Source: ${h}${d ? ` · supply data checked ${d}` : ""}`,
@@ -318,6 +320,9 @@ const UI = {
     more_cards: [["milestones/", "Milestone timeline", "When each chain's post-quantum signatures reached mainnet, and every milestone by month."], ["method/", "Method", "The six stages and the evidence each one needs."], ["data/", "Data", "Every table as CSV or JSON, an API, and llms.txt for AI tools."], ["data/#cite", "Cite and share", "A ready citation, the credit line and embed code."], ["about/#contact", "Contact", "Report an error, request a listing or ask a question on GitHub."], ["about/", "About", "Who builds the tracker, and the rules it keeps."]],
     pulse: (d) => `Data to ${d}`, pulse_t: "Moves on when new counts are merged",
     new_b: "New", new_t: (d) => `Added to the tracker on ${d}`,
+    wl_h: "Watchlist", wl_p: "Not listed yet, and in no table or count. Listing is not a recommendation or a rating.", wl_rules: "How a project gets listed", wl_rules2: "What moves a project off this list", wl_tag: "Under watch", nf_watch_h: (q) => `“${q}” is not in the table.`, nf_watch_p: "Under watch, not listed yet:", mk_watch: "is under watch and not listed yet, so this maker does not draw it. It offers listed chains only. The image below is the default one.", mk_watch_go: "Open its page",
+    wl_eta: (d) => ` (day 90 is ${d})`, wl_more: (n) => `Show ${n} more`, wl_short: { code: "public code", mainnet_90d: "90 days on mainnet", independent: "outside proof", represents: "who speaks for it", disclosure: "who is responsible" }, wl_eta_s: (d, past) => past ? ` (reached ${d})` : ` (day 90 is ${d})`, wl_crit: { code: "Public code that matches the running network", mainnet_90d: "Mainnet running for 90 days in a row", independent: "One proof from outside the project that anyone can check", represents: "The submitter speaks for the project", disclosure: "Who is responsible, presale and team coins" },
+    wc_h: "Under watch, not listed yet.", wc_p: (d) => `Since ${d}. The stage below is our reading of the public record. It is not counted in the table, the charts or any total on this site.`, wc_status: "Status", wc_found: "What we found", wc_miss: "Missing for listing", wc_not: "Listing is not a recommendation or a rating.", wc_rules: "The listing rules", wc_fix: "Something wrong here? Tell us",
     upd: (d) => `Updated ${d}`, err_t: "Part of this page did not work as it should.", err_l: "Report a problem", err_x: "Dismiss",
     asof: (a) => `Data as of ${a}`, asof_net: (n) => `network data as of ${n}`, asof_src: "each chain page shows when its sources were checked", asof_more: "About the dates",
     f_h: ["About", "Data", "Corrections", "Cite and license"], f_contact: "Contact", f_api: "Data", f_csv: "All chains (CSV)", f_hist: "Stage history (CSV)",
@@ -356,7 +361,7 @@ const UI = {
     sf_exp: ["Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys; post-quantum keys run only on a testnet", "Accounts that have not switched to post-quantum keys", ""],
     mk_open: "Make an image", mk_open_view: "Make an image of this list", mk_open_chain: "Make an image of this chain", mk_mine: "Make one for your coin",
     mk_eyebrow: "Share", mk_title: "Make an image", mk_lede: "The page address is printed on the image.",
-    mk_kind: "Style", mk_kinds: { chain: "One chain", number: "Big number", flash: "News", compare: "Compare 2–4", gov: "Government timeline", designer: "Designer", overview: "Overview", attention: "Attention chart" }, mk_range: "Range", mk_ranges: { "3m": "3 months", "1y": "1 year", "2y": "2 years", "5y": "5 years", all: "Since 2018" }, mk_gran: "Interval", mk_grans: { w: "By week", m: "By month" },
+    mk_kind: "Style", mk_kinds: { chain: "One chain", number: "Big number", flash: "News", compare: "Compare 2–4", gov: "Government timeline", designer: "Designer", overview: "Overview", attention: "Attention chart", eco: "Ecosystem map" }, mk_range: "Range", mk_ranges: { "3m": "3 months", "1y": "1 year", "2y": "2 years", "5y": "5 years", all: "Since 2018" }, mk_gran: "Interval", mk_grans: { w: "By week", m: "By month" },
     mk_dz: "Designer", mk_dz_pick: "Type a name, then pick it", mk_dz_on: (n, a) => `Chosen: ${n}${a ? ` · ${a}` : ""}`, mk_dz_none: "No designer by that name: pick one from the list",
     mk_group: "Group by", mk_groups: { stage: "Stage", fam: "Signature family", use: "Usable today", cat: "Native or upgrading" },
     mk_num: "Number", mk_flash: "Which item", mk_flash_none: "No stage change in the last 30 days and no new progress in the last 7.", mk_fl_g: { stage: "Stage change", event: "New progress" },
@@ -534,7 +539,7 @@ const UI = {
     search: "搜索链名、算法或币种代码", search_ph: "链名或币种", f_all: "全部", f_top: `市值前 ${D.top_n} 名`, f_optin: "主网可选", f_native: "原生抗量子", f_early: "主网未上线",
     f_label: "按分组筛选", sort_label: "排序",
     stage_chip: (s, nm) => `阶段 ${s} · ${nm}`, stage_clear: "清除阶段筛选",
-    sort_default: "大链在前", sort_stage_d: "阶段高的在前", sort_stage_a: "阶段低的在前", sort_since_d: "抗量子启用：新的在前", sort_prog_a: "最早里程碑在前", sort_name_d: "名称 Z–A", sort_nd: "没有抗量子启用日期的链排在所有有日期的链之后。", sort_latest: "最新里程碑", sort_name: "名称 A–Z",
+    sort_default: "分组默认", ord_mcap: "市值大的在前", ord_gen: "创世最早在前", ord_name: "按名称排", sort_stage_d: "阶段高的在前", sort_stage_a: "阶段低的在前", sort_since_d: "抗量子启用：新的在前", sort_prog_a: "最早里程碑在前", sort_name_d: "名称 Z–A", sort_nd: "没有抗量子启用日期的链排在所有有日期的链之后。", sort_latest: "最新里程碑", sort_name: "名称 A–Z",
     shown: (n, t) => n < t ? `${n} / ${t}` : `${t}`, empty: "没有符合条件的链。",
     th_chain: "链", th_stage: "阶段", th_algo: "算法与标准", th_net: "网络状态", th_latest: "最新里程碑", th_open: "打开",
     k_upgrading: "传统签名", k_native: "原生", k_early: "原生 · 测试网",
@@ -630,6 +635,7 @@ const UI = {
     nav_about: "关于我们", nav_disc: "免责声明", brand_name: "抗量子区块链进度表",
     nav_designers: "签名算法和设计者", nav_official: "政府期限", f_h2: "资料和数据",
     ng: { tracker: "进度表", updates: "最新", research: "研究资料", about: "项目" }, ng_chains: "全部链", ng_timeline: "主网时间线", ng_data: "数据",
+    fd_t: "搜索链和页面", fd_ph: "输入币名、代码或页面名", fd_close: "关闭", fd_watch: "观察中", hc_rv: "最近核对", hc_use: (y) => `今天主网能用：${y ? "能" : "不能"}`, hc_ev: "最新进展", fd_keys: "↑ ↓ 选择 · 回车打开 · Esc 关闭", fd_page: "页面", fd_pages: "页面", fd_chains: "链", fd_big: "市值最大的链", fd_wait: "正在加载列表", fd_none: "没有结果", fd_n: (n) => `${n} 条结果`,
     cons_label: "共识机制", issue_label: "发行方式", cap_label: "最大供应量",
     burn_label: "销毁机制", burn_kv: { true: "有", false: "无" }, cap_none: "无上限", cap_approx: "约 ", cap_unver: "未核实", cap_about: (s, exact) => `（${exact ? "" : "约 "}${s}）`, econ_note: "出处不一致",
     econ_src: (h, d) => `出处：${h}${d ? ` · 供应数据核对 ${d}` : ""}`,
@@ -677,6 +683,9 @@ const UI = {
     more_cards: [["milestones/", "里程碑时间线", "每条链的抗量子签名哪天上了主网，以及按月的全部里程碑。"], ["method/", "方法说明", "六个阶段，以及每个阶段需要什么证据。"], ["data/", "数据", "每张表都有 CSV 和 JSON、接口，以及给 AI 用的 llms.txt。"], ["data/#cite", "引用和分享", "现成的引用格式、署名和嵌入代码。"], ["about/#contact", "联系", "在 GitHub 上纠错、申请收录或提问。"], ["about/", "关于", "谁在做这个进度表，以及它守的规矩。"]],
     pulse: (d) => `数据截至 ${d}`, pulse_t: "并入新计数时随之更新",
     new_b: "新收录", new_t: (d) => `${d} 收录`,
+    wl_h: "观察名单", wl_p: "还没正式收录。不在主表，也不计入任何数字。收录不代表推荐，也不是评级。", wl_rules: "怎样才能被收录", wl_rules2: "怎样才能离开这个名单", wl_tag: "观察中", nf_watch_h: (q) => `主表里没有“${q}”。`, nf_watch_p: "在观察名单里，还没正式收录：", mk_watch: "在观察名单里，还没正式收录，所以这里不能出图，只能选已收录的链。下面是默认的图。", mk_watch_go: "打开它的页面",
+    wl_eta: (d) => `（第 90 天是 ${d}）`, wl_more: (n) => `再显示 ${n} 个`, wl_short: { code: "代码", mainnet_90d: "主网运行 90 天", independent: "外部证明", represents: "谁代表项目", disclosure: "谁负责" }, wl_eta_s: (d, past) => past ? `（${d} 已满）` : `（第 90 天是 ${d}）`, wl_crit: { code: "代码公开，且说得清和正在跑的网络对应", mainnet_90d: "主网连续运行满 90 天", independent: "至少一个不属于项目方、任何人能查到的证明", represents: "提交人能代表项目", disclosure: "谁负责、有没有预售、团队留币" },
+    wc_h: "观察中，尚未正式收录。", wc_p: (d) => `${d} 起。下面的阶段是我们按公开记录做的判断。它不计入本站的主表、图表和任何总数。`, wc_status: "状态", wc_found: "我们查到的", wc_miss: "收录还缺", wc_not: "收录不代表推荐，也不是对项目的评级。", wc_rules: "收录规则", wc_fix: "这里有问题？告诉我们",
     upd: (d) => `更新于 ${d}`, err_t: "本页有部分功能没能正常运行。", err_l: "报告问题", err_x: "关闭",
     asof: (a) => `数据截至 ${a}`, asof_net: (n) => `网络数据截至 ${n}`, asof_src: "各链出处的核对日期见各自页面", asof_more: "日期说明",
     f_h: ["关于", "数据", "纠错", "引用和许可"], f_contact: "联系我们", f_api: "数据", f_csv: "全部链（CSV）", f_hist: "阶段历史（CSV）",
@@ -715,7 +724,7 @@ const UI = {
     sf_exp: ["主网所有账户仍用传统签名", "主网所有账户仍用传统签名", "主网所有账户仍用传统签名", "主网所有账户仍用传统签名；抗量子密钥只在测试网上跑", "没有换成抗量子密钥的账户", ""],
     mk_open: "做一张图", mk_open_view: "把这份清单做成图", mk_open_chain: "给这条链做一张图", mk_mine: "给你的币也做一张",
     mk_eyebrow: "分享", mk_title: "做一张图", mk_lede: "图上会印上本页网址。",
-    mk_kind: "样式", mk_kinds: { chain: "单条链", number: "大数字", flash: "快讯", compare: "对比 2–4 条", gov: "政府时间表", designer: "设计者", overview: "总览", attention: "关注度曲线" }, mk_range: "时间范围", mk_ranges: { "3m": "近 3 个月", "1y": "近 1 年", "2y": "近 2 年", "5y": "近 5 年", all: "2018 年起" }, mk_gran: "统计单位", mk_grans: { w: "按周", m: "按月" },
+    mk_kind: "样式", mk_kinds: { chain: "单条链", number: "大数字", flash: "快讯", compare: "对比 2–4 条", gov: "政府时间表", designer: "设计者", overview: "总览", attention: "关注度曲线", eco: "生态地图" }, mk_range: "时间范围", mk_ranges: { "3m": "近 3 个月", "1y": "近 1 年", "2y": "近 2 年", "5y": "近 5 年", all: "2018 年起" }, mk_gran: "统计单位", mk_grans: { w: "按周", m: "按月" },
     mk_dz: "设计者", mk_dz_pick: "输入名字，再从列表里选", mk_dz_on: (n, a) => `已选：${n}${a ? ` · ${a}` : ""}`, mk_dz_none: "没有这个名字的设计者，请从列表里选",
     mk_group: "分组", mk_groups: { stage: "阶段", fam: "签名家族", use: "今天能不能用", cat: "原生还是升级中" },
     mk_num: "数字", mk_flash: "哪一条", mk_flash_none: "近 30 天没有阶段变化，近 7 天也没有新进展。", mk_fl_g: { stage: "阶段变化", event: "新进展" },
@@ -1458,30 +1467,43 @@ const state = Object.assign({}, DEFAULT);
    home table in the same order (default_key) */
 const progKey = (c) => (c.prog.last ? sortKey(c.prog.last.date) : "0000");
 const bigFirst = (a, b) => (a.rank || 9999) - (b.rank || 9999) || b.stage - a.stage || progKey(b).localeCompare(progKey(a)) || a.name.localeCompare(b.name);
-const defaultOrder = (a, b) => CAT_ORDER[a.category] - CAT_ORDER[b.category] || bigFirst(a, b);
+/* 0.7.16: the default order keeps the groups (needs upgrading, post-quantum native, not on mainnet yet) and orders each by its own key, from one table:
+   "mcap" market cap, biggest first (no rank after the ranked, then name); "gen" the date the chain began with post-quantum signatures from genesis
+   (pq_mainnet_since, basis genesis), oldest first, no date last, then name; "name" A to Z. Under every filter, on phone and desktop, in both languages.
+   build_site.py ORDER_KEY is the same table, and the tests read this one */
+const ORDER_KEY = { needs_upgrade: "mcap", native: "gen", pre_mainnet: "name" };
+const genOf = (c) => (c.since && ["genesis", "relaunch"].includes(c.since.basis) ? c.since.date : ""); /* a native chain that restarted counts from the network it runs now */
+const byName = (a, b) => name(a).localeCompare(name(b));
+const CMP = {
+  mcap: (a, b) => (!a.rank - !b.rank) || (a.rank || 0) - (b.rank || 0) || byName(a, b),
+  gen: (a, b) => (!genOf(a) - !genOf(b)) || genOf(a).localeCompare(genOf(b)) || byName(a, b),
+  name: byName,
+};
+const defaultOrder = (a, b) => CAT_ORDER[a.category] - CAT_ORDER[b.category] || CMP[ORDER_KEY[a.category]](a, b);
 /* search text: names, ticker, algorithm and labels, plus the older names of each family (Dilithium, SPHINCS+, FN-DSA) */
 const FAM_WORDS = { mldsa: "ml-dsa dilithium", falcon: "falcon fn-dsa", slhdsa: "slh-dsa sphincs", hash: "hash xmss wots winternitz", other: "", none: "" };
 /* search: every box (the home "Check a coin" box, the table filter, the 404 page) uses PQSearch.find in search.js, which
    build_site.py puts in front of this file: the same words give the same chains in the same order on every page */
 const norm = PQSearch.norm, editDist = PQSearch.ed;
-const hayText = (c) => c._hayT || (c._hayT = [c.algo.en, c.algo.zh, ...c.chips.map((k) => `${D.chips[k].en} ${D.chips[k].zh}`), ...c.fam.map((f) => FAM_WORDS[f])].join(" | "));
+const hayText = (c) => c._hayT || (c._hayT = !c.algo ? "" : [c.algo.en, c.algo.zh, ...c.chips.map((k) => `${D.chips[k].en} ${D.chips[k].zh}`), ...c.fam.map((f) => FAM_WORDS[f])].join(" | "));
 const FOUND = new Map();
 /* {hits: [{c, tier}], go, exact, guess} for a query, kept for the few queries in use (the table's and the box's) */
 function find(q) {
   const k = String(q || "").slice(0, 80);
-  if (!FOUND.has(k)) { if (FOUND.size > 16) FOUND.clear(); const r = PQSearch.find(D.chains, k, { lang, hay: hayText, tokens: D.tokens }); r.pos = new Map(r.hits.map((h, i) => [h.c.id, i])); FOUND.set(k, r); }
+  if (!FOUND.has(k)) { if (FOUND.size > 16) FOUND.clear(); const r = PQSearch.find(D.chains.concat(D.watch || []), k, { lang, hay: hayText, tokens: D.tokens }); r.pos = new Map(r.hits.map((h, i) => [h.c.id, i])); FOUND.set(k, r); }
   return FOUND.get(k);
 }
 const hitQ = (c, q) => !norm(q) || find(q).pos.has(c.id);
 /* the keys a chain is known by, for "did you mean" when nothing matched */
 const keysOf = (c) => c._keys || (c._keys = [c.name, c.zh_name, c.ticker, c.id, ...(c.aliases || []), ...(c.pinyin || [])].filter(Boolean).map(norm));
 /* a chain's line: native (post-quantum from the start, launched or not) or upgrading */
-const lineTag = (c) => `<span class="ln ${c.category === "needs_upgrade" ? "up" : "nat"}">${esc(L(c.category === "needs_upgrade" ? "ln_up" : "ln_nat"))}</span>`;
+/* the stage's name beside the number in a list of suggestions (it said "upgrading" even for a chain with nothing public) */
+const lineTag = (c) => `<span class="ln st">${esc(stageName(c.stage))}</span>`;
 /* "did you mean": the names closest to a query that matched nothing */
-function suggest(q) {
+function suggest(q, cs) {
   const n = norm(q);
   if (n.length < 2) return [];
-  return D.chains.map((c) => [c, Math.min(...keysOf(c).map((k) => Math.min(editDist(n, k, 3), k.length > n.length ? editDist(n, k.slice(0, n.length), 3) : 9)))])
+  return (cs || D.chains.concat(D.watch || [])).map((c) => [c, Math.min(...keysOf(c).map((k) => Math.min(editDist(n, k, 3), k.length > n.length ? editDist(n, k.slice(0, n.length), 3) : 9)))])
     .filter(([, d]) => d <= Math.min(3, Math.max(1, Math.floor(n.length / 3)))).sort((a, b) => a[1] - b[1] || (a[0].rank || 999) - (b[0].rank || 999)).slice(0, 3).map(([c]) => c);
 }
 /* the closest names as links to their pages, for a search that found nothing (the box and its button; the 404 page has a copy in build_site.py) */
@@ -1499,7 +1521,7 @@ function filtered() {
   const pk = (c) => (c.prog.last ? 0 : 1);
   /* a search puts its best matches first, as the box lists them (改单 0.7.4: the first row is the chain the box opens) */
   if (s === "default" && norm(state.q)) { const pos = find(state.q).pos; rows.sort((a, b) => pos.get(a.id) - pos.get(b.id)); }
-  else if (s === "default") rows.sort(state.view === "move" ? (a, b) => progKey(b).localeCompare(progKey(a)) || defaultOrder(a, b) : defaultOrder);
+  else if (s === "default") rows.sort(state.view === "move" ? (a, b) => progKey(b).localeCompare(progKey(a)) || defaultOrder(a, b) : defaultOrder); /* a filter keeps the groups and the order inside them */
   /* stage, then within a stage the launch date (newest first under ↓, oldest first under ↑), undated last */
   else if (s === "stage_d") rows.sort((a, b) => b.stage - a.stage || und(a) - und(b) || sd(b, a) || defaultOrder(a, b));
   else if (s === "stage_a") rows.sort((a, b) => a.stage - b.stage || und(a) - und(b) || sd(a, b) || defaultOrder(a, b));
@@ -1728,6 +1750,7 @@ function progCell(c) {
   return `<div class="latest${l.np ? " np" : ""}"><span class="d">${esc(fmtDate(l.date))}${dagger(l.grade)}</span><span class="x" title="${esc(x)}">${esc(x)}</span></div>`;
 }
 /* the list shows the first rows, then a "show all" button (no-JS pages list everything) */
+const GROUP_FIRST = 8, GROUP_FIRST_M = 3; /* rows each group shows before "Show all" (desktop, phone) */
 const FIRST = 20, FIRST_M = 8; /* phones show eight before "Show all", so the home page stays under eight screens */
 let expanded = false, openY = 0; /* openY: where the "Show all" button sat on screen when the list was opened */
 function rowHTML(c, later) { /* later: past the first rows a phone shows before "Show all" */
@@ -1745,13 +1768,19 @@ function rowHTML(c, later) { /* later: past the first rows a phone shows before 
 }
 function tableBody() {
   const rows = filtered();
-  const grouped = state.sort === "default" && isDefault();
-  let html = "", last = null, i = 0;
-  const cut = !expanded && rows.length > FIRST;
+  const grouped = state.sort === "default" && !norm(state.q) && state.view !== "move"; /* the group headings carry their order, also when a filter leaves one group */
+  let html = "", last = null;
+  /* a cut list shows the first few of each group (its own top), not the first few rows of the whole table; a list the reader sorted is one list */
+  const QD = grouped ? GROUP_FIRST : FIRST, QM = grouped ? GROUP_FIRST_M : FIRST_M, nth = {}, tot = {};
+  const gk = (c) => (grouped ? c.category : "_");
+  rows.forEach((c) => { tot[gk(c)] = (tot[gk(c)] || 0) + 1; });
+  const capOf = (q) => Object.values(tot).reduce((a, n) => a + Math.min(n, q), 0), capD = capOf(QD), capM = capOf(QM);
+  const cut = !expanded && rows.length > capM;
   for (const c of rows) {
-    if (!expanded && i >= FIRST) { i++; continue; } /* rows after the first ones are built only when the reader asks for them */
-    if (grouped && c.category !== last) { last = c.category; html += `<tr class="grp"><td colspan="7"><span class="gt">${term(esc(L("cat")[c.category]), DF.cat[c.category], L("cat")[c.category])}</span><span class="gs">${esc(L("cat_s")[c.category](D.top_n))}</span></td></tr>`; }
-    html += rowHTML(c, cut && i >= FIRST_M); i++;
+    const i = nth[gk(c)] = (nth[gk(c)] == null ? 0 : nth[gk(c)] + 1);
+    if (!expanded && i >= QD) continue; /* rows after the first ones are built only when the reader asks for them */
+    if (grouped && c.category !== last) { last = c.category; html += `<tr class=grp><td colspan=7><span class=gt>${term(esc(L("cat")[c.category]), DF.cat[c.category], L("cat")[c.category])}</span><span class=gs>${esc(L("cat_s")[c.category](D.top_n))}</span><i>${esc(L("ord_" + ORDER_KEY[c.category]))}</i></td></tr>`; }
+    html += rowHTML(c, cut && i >= QM);
   }
   /* a search Enter could not open (several exact matches, or only guesses): "Did you mean" and the first three, on top */
   if (rows.length && norm(state.q)) {
@@ -1761,11 +1790,13 @@ function tableBody() {
   if (!rows.length) {
     const sug = state.q.trim() ? suggest(state.q) : [];
     const dym = sug.length ? `<span class="dym">${esc(L("dym"))}${sug.map((c) => `<button type="button" class="link-btn" data-suggest="${esc(name(c))}">${esc(name(c))} <span class="mono">${esc(c.ticker)}</span></button>`).join(lang === "zh" ? "、" : ", ")}</span>` : "";
-    const body = state.q.trim() ? notFound(state.q, dym) : `<b>${esc(L("empty_h"))}</b>${dym}<span>${esc(L("empty_p"))}</span>`;
+    /* a search that only a project under watch answers: the table never holds it, so say so and link to its page, not a bare "no results" */
+    const wh = state.q.trim() ? find(state.q).hits.map((h) => h.c).filter((c) => c.listing).slice(0, 5) : [];
+    const body = wh.length ? `<b>${esc(L("nf_watch_h")(state.q.trim().slice(0, 40)))}</b><span>${esc(L("nf_watch_p"))} ${wh.map((c) => `<a href="${chainURL(c.id)}">${esc(name(c))}</a> ${wTag()}`).join(lang === "zh" ? "、" : ", ")}</span>` : state.q.trim() ? notFound(state.q, dym) : `<b>${esc(L("empty_h"))}</b>${dym}<span>${esc(L("empty_p"))}</span>`;
     html = `<tr class="none"><td colspan="7" class="empty"><div class="ei">${body}<button type="button" class="btn" data-clear>${esc(L("clear_filters"))}</button></div></td></tr>`;
   }
   /* the count says how many match and, while the list is cut, how many rows are on screen (renderTable counts them: phones show fewer) */
-  return { html, count: L("shown")(rows.length, D.chains.length), total: rows.length };
+  return { html, count: L("shown")(rows.length, D.chains.length), total: rows.length, capD, capM };
 }
 /* filter rows; each button shows how many chains it would list, and its definition on hover */
 const LAB = { cat: "cat_label", cons: "cons_label", issue: "issue_label", burn: "burn_label", scope: "scope_label", stage: "stage_label", design: "design_label", ss: "ss_label", cov: "cov_label", fam: "fam_label", mig: "mig_label", audit: "audit_label", netw: "netw_label", net: "net_label2", view: "view_label", q: "search_label" };
@@ -2314,7 +2345,7 @@ function runHTML() {
   }).join("");
   const runMore = dated.length > RUN_N ? `<button type="button" class="link-btn run-more" data-run aria-expanded="false">${esc(L("show_all")(dated.length))}</button>` : "";
   const xl = []; for (let y = y0; y <= yc; y++) xl.push(`<span${(yc - y) % 2 ? ' class="d2"' : ""} style="left:${X(`${y}-01-01`)}%">${y}</span>`);
-  return fig({ id: "fig-run", say: { n: name(dated[0]), y: Math.floor((T1 - msUTC(dated[0].since.date)) / 31557600000) }, since: 1, h: "h3", scope: L("sc_live")(D.chains.filter((c) => c.stage >= 4).length), title: L("run_title"), sub: esc(L("run_note")(fmtDate(D.checked))), csv: "chart-mainnet-since.csv", src: SRC_CHAINS,
+  return fig({ id: "fig-run", say: { n: name(dated[0]), y: ((a, b) => b[0] - a[0] - (b[1] < a[1] || (b[1] === a[1] && b[2] < a[2]) ? 1 : 0))(dated[0].since.date.split("-").map(Number), D.checked.split("-").map(Number)) }, since: 1, h: "h3", scope: L("sc_live")(D.chains.filter((c) => c.stage >= 4).length), title: L("run_title"), sub: esc(L("run_note")(fmtDate(D.checked))), csv: "chart-mainnet-since.csv", src: SRC_CHAINS,
     body: `<div class="run grow-x" id="run-rows">${rows}<div class="rr ax" aria-hidden="true"><span></span><span></span><span class="rt xax">${xl.join("")}</span></div></div>${runMore}${catKeys(dated)}` });
 }
 /* algorithm map: chains at stage 2 or higher, one row per NIST mathematical family (lattice, hash-based, multivariate …),
@@ -2451,7 +2482,7 @@ function renderTable(write, motion) {
   document.getElementById("count").textContent = t.count;
   tb.dataset.n = t.total; showCount(t.total);
   if (before) rollCount(t.total, D.chains.length); else { rollId++; document.getElementById("count").dataset.shown = t.total; }
-  const more = document.getElementById("showall"); more.hidden = t.total <= FIRST; more.firstElementChild.textContent = expanded ? L("show_less") : L("show_all")(t.total); more.firstElementChild.setAttribute("aria-expanded", String(expanded));
+  const more = document.getElementById("showall"); more.hidden = t.total <= (matchMedia("(max-width:640px)").matches ? t.capM : t.capD); more.firstElementChild.textContent = expanded ? L("show_less") : L("show_all")(t.total); more.firstElementChild.setAttribute("aria-expanded", String(expanded));
   const act = activeHTML(), af = document.getElementById("active");
   setHTML(af, act);
   /* no-filters is set here rather than read by CSS from :has(.active-f:empty): WebKit kept that rule matched after the
@@ -2675,7 +2706,7 @@ function initCheckList() {
     const r0 = find(inp.value), named = r0.hits.filter((h) => h.tier < 6);
     const r = r0.exact > 0 && named.length ? Object.assign({}, r0, { hits: named }) : r0, all = r.hits.map((h) => h.c);
     hits = all.slice(0, CL_MAX);
-    more = all.length >= 2 ? all.length : 0; /* two or more: the last row opens them all in the table */
+    more = ((n) => n >= 2 ? n : 0)(all.filter((c) => !c.listing).length); /* two or more: the last row opens them all in the table */
     if (!hits.length) {
       /* nothing matched: say so in the list, with the closest names and the way to request a listing (as the table does) */
       setHTML(ul, `<li class="cl-none" role="presentation">${notFound(inp.value, dymHTML(suggest(inp.value)))}</li>`);
@@ -2684,7 +2715,7 @@ function initCheckList() {
     }
     const nNamed = r.hits.slice(0, hits.length).filter((h) => h.tier < 6).length;
     const head = dym || (r.exact === 0 && !r.go && r.hits[0].tier === 5) ? `<li class="cl-h cl-dym" role="presentation">${esc(L("dym").replace(/[:：]\s*$/, ""))}</li>` : "";
-    setHTML(ul, head + hits.map((c, i) => `${i === nNamed && nNamed ? `<li class="cl-h" role="presentation">${esc(L("cl_algo"))}</li>` : ""}<li id="cl-${i}" role="option" aria-selected="false" data-id="${c.id}">${chainIcon(c)}<span class="cn">${esc(name(c))}</span><span class="mono ct">${esc(c.ticker)}</span>${lineTag(c)}<b class="gs s${c.stage}" aria-label="${esc(stageTitle(c.stage))}">${c.stage}</b></li>`).join("")
+    setHTML(ul, head + hits.map((c, i) => `${i === nNamed && nNamed ? `<li class="cl-h" role="presentation">${esc(L("cl_algo"))}</li>` : ""}<li id="cl-${i}" role="option" aria-selected="false" data-id="${c.id}">${chainIcon(c)}<span class="cn">${esc(name(c))}</span><span class="mono ct">${esc(c.ticker)}</span>${c.listing ? wTag() : `${lineTag(c)}<b class="gs s${c.stage}" aria-label="${esc(stageTitle(c.stage))}">${c.stage}</b>`}</li>`).join("")
       + (more ? `<li id="cl-${hits.length}" role="option" aria-selected="false" class="cl-all" data-all>${esc(L("cl_all")(more))} <span aria-hidden="true">→</span></li>` : ""));
     ul.hidden = false; inp.setAttribute("aria-expanded", "true"); act = -1;
   };
@@ -2790,8 +2821,10 @@ function renderHome() {
         <thead><tr>${th("th_chain", "name", "c-chain").replace("</th>", `<span class="net-key"><span class="sdot ok" aria-hidden="true"></span>${esc(L("net_key"))}</span></th>`)}${th("th_stage", "stage", "c-stage")}${th("th_algo", null, "c-algo")}${th("th_cov", null, "c-cov")}${th("th_prog", "prog", "c-latest")}<th scope="col" class="c-go"><span class="sr">${esc(L("th_open"))}</span></th></tr></thead>
         <tbody id="tbody">${tb.html}</tbody></table></div>
       <p class="note-small sort-nd" id="sort-nd"${state.sort.startsWith("since") ? "" : " hidden"}>${esc(L("sort_nd"))}</p>
-      <div class="showall" id="showall"${tb.total > FIRST ? "" : " hidden"}><button type="button" class="btn" aria-expanded="false" aria-controls="tbody">${esc(L("show_all")(tb.total))}</button><noscript><a class="btn" href="${D.base}data/chains.csv">chains.csv</a></noscript></div>
+      <div class="showall" id="showall"${tb.total > tb.capD ? "" : " hidden"}><button type="button" class="btn" aria-expanded="false" aria-controls="tbody">${esc(L("show_all")(tb.total))}</button><noscript><a class="btn" href="${D.base}data/chains.csv">chains.csv</a></noscript></div>
       <p class="sub-l"><a href="${URL_SUBMIT}" target="_blank" rel="noopener">${esc(L("sub_h"))}${SEP(L("sub_h"))}${esc(L("foot_btn_submit"))} ↗</a></p>
+      <p class="sub-rl"><a href="${href("listing/")}">${esc(L("wl_rules"))}</a></p>
+      ${watchHTML()}
     </section>
     ${D.ans ? `<section class="layer" aria-labelledby="hq-ans-h"><div class="fig hq-ans"><div class="fig-h"><h2 id="hq-ans-h">${esc(D.ans.q)}</h2></div><div class="fig-b">${D.ans.a.map((x) => Array.isArray(x) ? `<ul class="hq-n">${x.map((n) => `<li><a href="${chainURL(n.id)}">${esc(n.name)}</a>${esc(n.sep)}</li>`).join("")}</ul>` : typeof x === "string" ? `<p>${esc(x)}</p>` : `<p class="note-small">${esc(x.small)}</p>`).join("\n")}<p class="hq-go"><a href="${href("view/")}">${esc(L("ans_go"))}\u00a0→</a></p></div></div></section>` : ""}
     <section id="charts" class="layer" aria-labelledby="charts-h">
@@ -2818,7 +2851,7 @@ function renderHome() {
     if (hb) { hb.dataset.box = "hero"; io.observe(hb); }
     if (tbx) { tbx.dataset.box = "table"; io.observe(tbx); }
   }
-  q.value = state.q; /* a link such as #chains?q=near fills the search box as well as the table */
+  if (state.q) q.value = state.q; /* a link such as #chains?q=near fills the search box as well as the table; text typed before this script came stays (the end of the file acts on it) */
   /* the list may change height while it is off screen (it is drawn lazily), which can stop a smooth scroll short; check where it ended */
   let stopFix = () => {};
   const toTable = () => {
@@ -2885,11 +2918,11 @@ function renderHome() {
     if (a) { const id = a.dataset.anchor, qs = id === "chains" ? stateQS() : ""; const hash = "#" + id + (qs ? "?" + qs : ""); history.replaceState(history.state, "", hash); TIP.copy(a, location.origin + location.pathname + hash, L("link_copied")); return; }
     /* "Show all" expands in place; "Show fewer" folds the list and returns the reader to where they opened it */
     if (e.target.closest("#showall button")) {
-      if (!expanded) { expanded = true; openY = document.querySelector("#showall button").getBoundingClientRect().top; renderTable(true); const r = document.querySelectorAll(".ledger tr.row")[matchMedia("(max-width:640px)").matches ? FIRST_M : FIRST]; if (r) r.querySelector("a").focus({ preventScroll: true }); }
+      if (!expanded) { expanded = true; openY = document.querySelector("#showall button").getBoundingClientRect().top; const nv = [...document.querySelectorAll(".ledger tr.row")].filter((r) => r.getClientRects().length).length; renderTable(true); const r = document.querySelectorAll(".ledger tr.row")[nv]; /* the first row the cut had hidden */ if (r) r.querySelector("a").focus({ preventScroll: true }); }
       else { expanded = false; renderTable(true); const b = document.querySelector("#showall button"); window.scrollBy(0, b.getBoundingClientRect().top - openY); b.focus({ preventScroll: true }); }
       return;
     }
-    const fd = e.target.closest("[data-fold]");
+    const fd = e.target.closest("[data-fold], [data-wf]"); /* data-wf: the watchlist's own "show more", apart from the question lists' */
     if (fd) { foldList(fd); return; }
     const sg = e.target.closest("[data-suggest]");
     if (sg) { state.q = sg.dataset.suggest; q.value = state.q; renderTable(true); q.focus(); return; }
@@ -3209,7 +3242,8 @@ function renderChain() {
   const toc = [["d-algo", "d_algo_h"], ...(foldCov ? [] : [["d-cov", "d_cov_h"]]), ["d-prog", "d_prog_h"], ...(hist.length > 1 ? [["d-hist", "hist_h"]] : []), ["d-ev", "d_ev_h"], ["d-bg", "d_bg_h"], ...(D.embed ? [["d-team", "team_h"]] : [])];
   put("app", () => `<div class="page">
     <div class="crumb"><a href="${href("")}">← ${esc(L("d_back"))}</a></div>
-    <header class="dhead"><h1>${chainIcon(c, 40)}<span class="dh-n">${esc(name(c))}</span>${lang === "zh" && c.zh_name ? ` <span class="alt">${esc(c.name)}</span>` : ""}${c.formerly ? ` <span class="alt">${esc(L("formerly")(c.formerly))}</span>` : ""}${c.no_team ? " " + noTeam(c) : ""}${newTag(c)}</h1><div class="meta">${meta}</div><div class="pg-share">${shareMenu({ id: "chain", label: L("sh_page"), url: `${D.site_url}chains/${c.id}/`, date: c.reviewed, embed: embedBody(c, D.embed, lang, true) + `<p class="note-small"><a href="${href("data/")}#embed">${esc(L("emb_more"))} →</a></p>`, foot: crdLine(c), make: `k=chain&c=${c.id}` })}</div></header>
+    <header class="dhead"><h1>${chainIcon(c, 40)}<span class="dh-n">${esc(name(c))}</span>${lang === "zh" && c.zh_name ? ` <span class="alt">${esc(c.name)}</span>` : ""}${c.formerly ? ` <span class="alt">${esc(L("formerly")(c.formerly))}</span>` : ""}${c.no_team ? " " + noTeam(c) : ""}${newTag(c)}${D.wpage ? " " + wTag() : ""}</h1><div class="meta">${meta}</div><div class="pg-share">${shareMenu({ id: "chain", label: L("sh_page"), url: `${D.site_url}chains/${c.id}/`, date: c.reviewed, embed: D.embed ? embedBody(c, D.embed, lang, true) + `<p class="note-small"><a href="${href("data/")}#embed">${esc(L("emb_more"))} →</a></p>` : "", foot: crdLine(c), make: D.wpage ? "" : `k=chain&c=${c.id}`, ...(D.wpage ? { card: `${D.base}assets/og.png` } : {}) })}</div></header>
+    ${D.wpage ? watchNote(c) : ""}
     <section class="card answer s${c.stage}" aria-label="${esc(L("q")(name(c)))}"><span class="eyebrow">${esc(L("q")(name(c)))}</span>
       <p class="claim">${esc(L("answer")(c.reviewed, name(c), c.stage, stageName(c.stage)))}</p>${limHTML(c)}
       <dl class="facts"><div><dt>${esc(L("d_algo_h"))}</dt><dd>${algoPre(c) || ssChips(c) || "—"}</dd></div><div><dt>${esc(L("d_cov_h"))}</dt><dd>${esc(L("cov")[c.cov])}</dd></div>${expoFact(c)}<div><dt>${esc(L("f_net"))}</dt><dd>${((w) => `<span class="nw">${dotHTML(c)} ${esc(w[0])}</span>${w.length > 1 ? " " + esc(w.slice(1).join(" ")) : ""}`)(stLab(c).split(" "))}</dd></div></dl>${cardSrc(c)}${c.chips.includes("broken") && c.flab && c.flab.broken ? `<p class="note-small facts-note">${esc(T(c.flab.broken))}</p>` : ""}
@@ -3257,7 +3291,7 @@ const designerLinks = (c) => { if (!(D.extra && D.extra.designers)) return "";
 /* a list that shows its first few items: the button opens the rest and folds them again, keeping the button in place */
 function foldList(fd) {
   const open = fd.getAttribute("aria-expanded") !== "true", y = fd.getBoundingClientRect().top;
-  fd.closest("ul, ol").querySelectorAll("li[data-x]").forEach((li) => { li.hidden = !open; });
+  fd.closest("ul, ol, .watchbox").querySelectorAll("li[data-x], tr[data-x]").forEach((li) => { li.hidden = !open; });
   fd.setAttribute("aria-expanded", String(open));
   fd.textContent = open ? L("list_less") : L(fd.dataset.more || "list_more")(+fd.dataset.n);
   if (!open) window.scrollBy(0, fd.getBoundingClientRect().top - y);
@@ -3275,6 +3309,18 @@ function xList(ts, who, nock) {
   const newest = ts.reduce((m, t) => (t.date > m ? t.date : m), ""), line = n[day] === ts.length || day >= newest ? L("xt_checked")(fmtDate(day)) : L("xt_checked_most")(fmtDate(day), fmtDate(newest));
   return { head: day && !nock ? `<span class="note-small xck">${esc(line)}</span>` : "", items };
 }
+/* the watchlist (scripts/listing.py): chains under watch, below the table, never in it. Nothing is drawn when the list is empty. */
+/* the 90-day point may carry the day it is reached; that says only when the count ends, never that the project will be listed then */
+const WCR = (c) => (c.listing.missing || []).map((k) => L("wl_crit")[k] + (k === "mainnet_90d" && c.listing.eligible_on ? L("wl_eta")(fmtDate(c.listing.eligible_on)) : "")).join(lang === "zh" ? "；" : "; ");
+const WCS = (c) => (c.listing.missing || []).map((k) => L("wl_short")[k] + (k === "mainnet_90d" && c.listing.eligible_on ? L("wl_eta_s")(fmtDate(c.listing.eligible_on), c.listing.eligible_on <= D.asof) : "")).join(" · "); /* the row: short, one line where it fits */
+const wTag = () => `<span class="wtag">${esc(L("wl_tag"))}</span>`;
+const WL_SHOW = 4; /* the watchlist can hold twenty rows: four show, the rest open with one button */
+const watchHTML = () => { const W = D.watch || []; if (!W.length) return "";
+  /* a table: each row is a fact sheet (project, what is missing, the day), which a phone shows as a stacked card */
+  const row = (c, i) => `<tr class="watch-i"${i >= WL_SHOW ? " hidden data-x" : ""}><th scope="row" class="watch-n"><a href="${chainURL(c.id)}">${chainIcon(c, 20)}<b>${esc(name(c))}</b></a></th><td class="watch-x">${esc(WCS(c))}</td></tr>`;
+  return `<div class="watchbox" id="watchlist"><h3 class="watch-h">${esc(L("wl_h"))}<span class="count h-n mono">${W.length}</span></h3><p class="note-small">${esc(L("wl_p"))}</p><div class="note-small"><a href="${href("listing/")}">${esc(L("wl_rules2"))}</a></div><table class="watch-t"><caption class="sr">${esc(L("wl_h"))}</caption><tbody>${W.map(row).join("")}</tbody></table>${W.length > WL_SHOW ? `<div class="watch-more"><button type="button" class="link-btn" data-wf data-more="wl_more" aria-expanded="false" data-n="${W.length - WL_SHOW}">${esc(L("wl_more")(W.length - WL_SHOW))}</button></div>` : ""}</div>`; };
+/* a chain under watch: the notice at the top of its page */
+const watchNote = (c) => { const L0 = c.listing; const th = (k) => `<th scope="row">${esc(L(k))}</th>`; return `<section class="card wnote" role="note" id="watch-note"><table class="watch-t wnote-t"><caption class="sr">${esc(L("wc_h"))}</caption><tbody><tr>${th("wc_status")}<td><b>${esc(L("wc_h"))}</b>${lang === "zh" ? "" : " "}${esc(L("wc_p")(fmtDate(L0.since)))}</td></tr><tr>${th("wc_miss")}<td>${esc(WCR(c))}${lang === "zh" ? "。" : "."}</td></tr><tr>${th("wc_found")}<td>${esc(T(L0.note))}</td></tr><tr>${th("wc_rules")}<td>${esc(L("wc_not"))}${lang === "zh" ? "" : " "}<a href="${href("listing/")}">${esc(L("wc_rules"))} →</a></td></tr></tbody></table></section>`; };
 const isNew = (c) => !!c.listed && Date.parse(D.asof) - Date.parse(c.listed) <= 14 * 864e5; /* first listed in the last 14 days */
 const newTag = (c) => isNew(c) ? `<span class="newb" title="${esc(L("new_t")(fmtDate(c.listed)))}">${esc(L("new_b"))}</span>` : "";
 /* 12-03: at stage 4 or 5 the verdict line carries the chain's limits, from the data (the same facts as the card's own rows):
@@ -4006,7 +4052,7 @@ function renderProse() {
   const [bo, bc] = lang === "zh" ? ["〔", "〕"] : [" [", "]"];
   const srcA = (a) => { const own = siteLink(a.href); return own ? `<a href="${esc(own)}">${esc(a.text)}</a>` : `<a href="${esc(a.href)}" target="_blank" rel="noopener">${esc(a.text)}</a>`; };
   const li = (x) => typeof x === "string" ? esc(x) : esc(x.text) + x.src.map((a) => bo + srcA(a) + bc).join("");
-  const block = (b) => b.p ? `<p>${b.label ? `<b>${esc(b.label)}</b>${SEP(b.label)}` : ""}${esc(b.p)}</p>` : b.list ? `${b.label ? `<p class="ul-l"><b>${esc(b.label)}</b></p>` : ""}<ul>${b.list.map((x) => `<li>${li(x)}</li>`).join("")}</ul>`
+  const block = (b) => b.p ? `<p>${b.label ? `<b>${esc(b.label)}</b>${SEP(b.label)}` : ""}${esc(b.p)}</p>` : b.list ? `${b.label ? `<p class="ul-l"><b>${esc(b.label)}</b></p>` : ""}${b.ordered ? `<ol class="ol-n">` : "<ul>"}${b.list.map((x) => `<li>${li(x)}</li>`).join("")}${b.ordered ? "</ol>" : "</ul>"}`
     : b.links ? `<p class="row-btns">${b.label ? `<b class="rb-l">${esc(b.label)}</b>` : ""}${b.links.map((a) => { const own = siteLink(a.href); return own ? `<a class="btn" href="${esc(own)}">${esc(a.text)} →</a>` : `<a class="btn" href="${esc(a.href)}" target="_blank" rel="noopener">${esc(a.text)} ↗</a>`; }).join("")}</p>` : `<p class="note-small">${esc(b.note)}</p>`;
   const heads = d.sections.filter((x) => x.h);
   const toc = heads.length > 2 && d.slug !== "questions" ? tocNav(heads.map((x) => [x.id, x.h])) : ""; /* 0.7.14: nine questions are scanned as headings; no list of them above */
@@ -4858,7 +4904,38 @@ document.addEventListener("keydown", (e) => {
   const t = e.target.closest && e.target.closest(".term");
   if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); if (pinned === t) hidePop(); else pin(t); }
 }, true);
-window.addEventListener("scroll", () => { if (!pop.hidden) hidePop(); }, { passive: true });
+window.addEventListener("scroll", () => { if (pop.hidden) return; if (pop.classList.contains("hc") && HC.kb && HC.el) placeCard(HC.el); /* a card that a focus opened follows its link as the page scrolls it into view */ else hidePop(); }, { passive: true });
+/* 0.7.16: a small card on a chain's name or logo (desktop, a pointer that hovers): resting on it for 300 ms, or focusing it with the keyboard.
+   Name, stage with its bar, whether it can be used on mainnet today, the last review date and the latest event. It is the chart cards' own card
+   (cardHTML, placeCard) in the one #pop; it never takes the click (the link works as always), stays while the pointer is on the card, Esc closes it,
+   and nothing is asked for on page load (a page without every chain fetches assets/find.json the first time a card is wanted). A touch screen: no card. */
+const HC = { t: 0, h: 0, el: null, ptr: 0, kb: false };
+let hcPT = ""; /* what pressed last: "mouse", "pen" or "touch". Not matchMedia("(hover:hover) and (pointer:fine)"): a headless browser and Firefox on Linux report no hovering pointer while a mouse is in use */
+document.addEventListener("pointerover", (e) => { hcPT = e.pointerType; }, true);
+const hcFine = () => hcPT === "mouse" || hcPT === "pen" || (hcPT !== "touch" && !(matchMedia("(hover:none)").matches && (matchMedia("(pointer:coarse)").matches || navigator.maxTouchPoints > 0))); /* a touch screen (nothing hovers, and the finger is coarse or there are touch points): no card. Before any pointer has moved, a browser that reports no pointer at all is a desktop (keyboard focus shows the card) */
+const HC_SEL = 'main#main a[href*="chains/"], #check-l li[data-id], #fd-l li[data-url]';
+const hcId = (el) => { if (el.dataset.id) return el.dataset.id; const m = (el.dataset.url || el.getAttribute("href") || "").match(/chains\/([^/?#]+)\/?(?:[?#]|$)/); return m ? m[1] : ""; };
+const hcTrig = (t) => { const el = t && t.closest && t.closest(HC_SEL); return el && !el.closest(".crumb, .toc, .dtoc, nav, header.top") && hcId(el) ? el : null; };
+function hcHide() { clearTimeout(HC.t); clearTimeout(HC.h); if (HC.el) { if (HC.el.dataset.hcT) { HC.el.setAttribute("title", HC.el.dataset.hcT); delete HC.el.dataset.hcT; } HC.el = null; } if (pop.classList.contains("hc")) { pop.hidden = true; pop.classList.remove("hc", "pqc-pop"); } }
+function hcShow(el) {
+  fdChains().then((list) => {
+    if (HC.el !== el) return;
+    const c = list.find((x) => x.id === hcId(el)); if (!c) return;
+    const rv = c.reviewed || c.rv, lt = (c.prog && c.prog.last) || c.lt, ltx = lt && (lang === "zh" ? lt.zh || lt.en : lt.en || lt.zh); /* the home table's "Latest milestone" */
+    const html = cardHTML({ t: name(c), d: `${L("hc_rv")} ${rv ? fmtDate(rv) : "—"}`, rank: L("hc_use")(c.stage >= 4), evh: lt && lt.date ? `${L("hc_ev")} · ${fmtDate(lt.date)}` : L("hc_ev"), ev: ltx ? [{ t: ltx }] : [] });
+    pop.classList.add("pqc-pop", "hc"); pop.classList.remove("pinned");
+    setHTML(pop, html.replace(/(<div class="pqc-t">.*?<\/div>)/, `$1<div class="hc-st">${badge(c.stage)}${bar6(c.stage)}</div>`));
+    placeCard(el);
+  });
+}
+function hcWant(el, wait, kb) { HC.kb = !!kb; if (HC.el === el && !pop.hidden && pop.classList.contains("hc")) { clearTimeout(HC.h); return; } hcHide(); HC.el = el; if (el.title) { el.dataset.hcT = el.title; el.removeAttribute("title"); } HC.t = setTimeout(() => hcShow(el), wait); }
+document.addEventListener("mouseover", (e) => { if (!hcFine() || pinned) return; const el = hcTrig(e.target); if (el) hcWant(el, 300); else if (e.target.closest("#pop.hc")) clearTimeout(HC.h); });
+document.addEventListener("mouseout", (e) => { if (HC.el && (hcTrig(e.target) === HC.el || e.target.closest("#pop.hc")) && !(e.relatedTarget && e.relatedTarget.closest && (e.relatedTarget.closest("#pop.hc") || hcTrig(e.relatedTarget) === HC.el))) { clearTimeout(HC.h); HC.h = setTimeout(hcHide, 160); } });
+document.addEventListener("focusin", (e) => { if (!hcFine() || pinned || touch) return; const el = hcTrig(e.target); if (el && Date.now() - HC.ptr > 400) hcWant(el, 0, true); }); /* focus that no press of the pointer just caused */
+document.addEventListener("pointerdown", () => { HC.ptr = Date.now(); }, true);
+document.addEventListener("focusout", (e) => { if (hcTrig(e.target)) hcHide(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") hcHide(); }, true);
+document.addEventListener("click", () => hcHide(), true);
 document.addEventListener("click", (e) => { const b = e.target.closest(".mf-b"); if (b) b.setAttribute("aria-expanded", String(b.closest(".mf").classList.toggle("open"))); });
 /* the phone's menu: Back closes it */
 { const dm = document.querySelector("details.menu"); if (dm) dm.addEventListener("toggle", () => { if (dm.open) OVL.open("menu", () => { dm.open = false; }); else OVL.end("menu"); }); }
@@ -5205,7 +5282,7 @@ function tableShareOpts() {
   const on = KEYS.filter((k) => state[k] != null), q = state.q.trim(), rows = filtered(), n = rows.length, url = tableShareURL(), o = { id: "tb", date: D.asof, url };
   if (!n || (!on.length && !q)) return { ...o, url: D.site_url, make: "k=overview&s=top20", card: ogOf(D.site_url) };
   const make = `k=overview&s=pick&c=${rows.slice(0, 40).map((c) => c.id).join(",")}`;
-  if (on.length === 1 && !q) { const k = on[0], f = { t: "view", slug: VIEW_SLUG(k, state[k]), n, N: D.chain_count, ...(n === 1 ? { c: mini(rows[0]) } : {}) }; return { ...o, make, card: ogOf(url), say: PQSay.of(f).post }; }
+  if (on.length === 1 && !q) { const k = on[0], f = { t: "view", slug: VIEW_SLUG(k, state[k]), n, N: D.chain_count, ...(n === 1 ? { c: mini(rows[0]) } : {}), ...ltOf(rows) }; return { ...o, make, card: ogOf(url), say: PQSay.of(f).post }; }
   const f = { ...listFacts(rows), fig: { k: "grid", ids: rows.slice(0, 20).map((c) => c.id), all: n, on: rows.filter((c) => c.stage >= 4).map((c) => c.id) } };
   return { ...o, make, job: { kind: "view", size: "og", path: "view/", f }, say: PQSay.of(f).post };
 }
@@ -5349,16 +5426,16 @@ function renderCompare() {
   const cs = ids.map((id) => D.chains.find((c) => c.id === id));
   const cell = (t, src, srcL) => `${esc(t || "—")}${src ? `<span class="cmp-s">${srcLink(src, srcL)}</span>` : ""}`;
   const rows = [
-    ["c_stage", (c) => `${badgeTerm(c.stage)}${c.card && c.card.src ? `<span class="cmp-s">${srcLink(c.card.src, L("cmp_basis"))}</span>` : ""}`],
+    ["c_stage", (c) => `<span class="cmp-bar">${bar6(c.stage)}</span>${badgeTerm(c.stage)}${c.card && c.card.src ? `<span class="cmp-s">${srcLink(c.card.src, L("cmp_basis"))}</span>` : ""}`],
     ["c_use", (c) => `<b class="cmp-use u${c.stage >= 4 ? "y" : c.stage === 3 ? "m" : "n"}">${esc(FACT.lead(c))}</b><br>${esc(FACT.today(c))}${c.card && c.card.tool ? `<span class="cmp-s">${srcLink(c.card.tool)}</span>` : ""}`],
     ["c_scheme", (c) => cell(FACT.scheme(c))],
     ["c_exp", (c) => { const e = FACT.exposed(c); return `${e.big ? `<b>${esc(e.big)}</b><br>` : ""}${cell(e.text, e.src, e.srcL)}`; }],
     ["c_next", (c) => cell(FACT.next(c))],
   ];
   const table = cs.length >= 2 ? `<div class="tablebox"><table class="cmp"><thead><tr><th scope="col"><span class="sr">${esc(L("cmp_row"))}</span></th>${cs.map((c) => `<th scope="col"><a href="${chainURL(c.id)}">${chainIcon(c, 24)}${esc(name(c))}</a></th>`).join("")}</tr></thead>
-    <tbody>${rows.map(([kk, f]) => `<tr><th scope="row">${esc(L(kk))}</th>${cs.map((c) => `<td data-l="${esc(name(c))}">${f(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${ex ? cmpTry() + cmpSummary(ids) : ""}` : `<p class="vw-none">${esc(L("cmp_need"))}</p>${cmpTry()}${cmpSummary()}`;
+    <tbody>${rows.map(([kk, f]) => `<tr><th scope="row">${esc(L(kk))}</th>${cs.map((c) => `<td data-l="${esc(name(c))}" data-c="${c.id}">${f(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${ex ? cmpTry() + cmpSummary(ids) : ""}` : `<p class="vw-none">${esc(L("cmp_need"))}</p>${cmpTry()}${cmpSummary()}`;
   const picker = D.pick ? `<p class="row-btns"><a class="btn" href="${href("compare/")}?c=${ids.join(",")}">${esc(L("cmp_change"))} →</a></p>`
-    : `<div class="cmp-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("cmp_add"))}</span><input id="cmp-q" type="search" autocomplete="off" placeholder="${esc(L("cmp_add"))}" list="cmp-list"></label><datalist id="cmp-list">${D.chains.slice().sort((a, b) => name(a).localeCompare(name(b))).map((c) => `<option value="${esc(name(c))}">`).join("")}</datalist>
+    : `<div class="cmp-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("cmp_add"))}</span><input id="cmp-q" type="search" autocomplete="off" placeholder="${esc(L("cmp_add"))}" list="cmp-list"></label><datalist id="cmp-list">${D.chains.filter(listed).slice().sort((a, b) => name(a).localeCompare(name(b))).map((c) => `<option value="${esc(name(c))}">`).join("")}</datalist>
       <div class="cmp-on">${cs.map((c) => `<button type="button" class="chip-x" data-rm="${c.id}" aria-label="${esc(L("cmp_rm")(name(c)))}">${esc(name(c))} ×</button>`).join("")}</div>
       <p class="note-small" id="cmp-full" role="status" hidden>${esc(L("cmp_full"))}</p></div>`;
   const title = D.pick && cs.length === 2 ? L("cmp_pair")(name(cs[0]), name(cs[1])) : !ex && cs.length >= 2 ? L("cmp_t")(cs.map(name).join(lang === "zh" ? "、" : ", ")) : L("cmp_title");
@@ -5371,14 +5448,44 @@ function renderCompare() {
     <p class="note-small">${esc(L("cmp_note"))}${SEP(L("cmp_note"))}<a href="${href("fix/")}">${esc(L("fx_title"))}${SEP(L("fx_title"))}→</a></p>
   </div>`);
   if (PRE || D.pick) return;
+  const mainT = cs.length >= 2 && document.querySelector("table.cmp"); /* the first table is the comparison; the summary comes after it */
+  if (mainT) mainT.querySelectorAll("thead th[scope=col]").forEach((th, i) => { if (ids[i]) th.dataset.c = ids[i]; }); /* names each column for the glide (the static pages keep their markup) */
   /* a chain added or removed is a choice (setURL): Back puts the comparison as it was on arrival back */
-  const go = (next) => { const u = "?c=" + next.join(","); setURL(location.pathname + u, true); HYD = false; renderCompare(); initShare(); };
+  const go = (next) => { const u = "?c=" + next.join(","); setURL(location.pathname + u, true); HYD = false; cmpFlip(() => { renderCompare(); initShare(); }); };
   if (!cmpPop) { cmpPop = true; window.addEventListener("popstate", () => { HYD = false; renderCompare(); initShare(); }); }
   /* Enter adds too: WebKit fires no change event for Enter in a search box */
   document.getElementById("cmp-q").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } }); /* leaving the box commits it: the change event follows */
-  document.getElementById("cmp-q").addEventListener("change", (e) => { const v = norm(e.target.value); const c = D.chains.find((x) => norm(name(x)) === v || norm(x.name) === v || norm(x.ticker) === v);
+  document.getElementById("cmp-q").addEventListener("change", (e) => { const v = norm(e.target.value); const c = D.chains.filter(listed).find((x) => norm(name(x)) === v || norm(x.name) === v || norm(x.ticker) === v);
     if (c && !ids.includes(c.id) && ids.length < 4) go([...ids, c.id]); else { if (c && !ids.includes(c.id)) document.getElementById("cmp-full").hidden = false; e.target.value = ""; } });
-  document.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => go(ids.filter((x) => x !== b.dataset.rm))));
+  document.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => { const next = ids.filter((x) => x !== b.dataset.rm); cmpOut(b.dataset.rm, () => go(next)); }));
+}
+/* 0.7.16: a chain added or removed moves the columns smoothly (the rows, on a phone): the chain that goes fades out (100 ms), the
+   others glide from where they were to where they are (transform, 180 ms) and the one that comes fades in (opacity, 180 ms).
+   Nothing moves with reduced motion. FLIP: measure, draw the new table, play from the old places */
+const cmpCells = () => [...document.querySelectorAll("table.cmp [data-c]")];
+function cmpOut(id, then) {
+  const cs = cmpCells().filter((e) => e.dataset.c === id);
+  if (reduced() || !cs.length) return then();
+  cs.forEach((e) => e.classList.add("cmp-out"));
+  setTimeout(then, 100);
+}
+function cmpFlip(draw) {
+  if (reduced()) return draw();
+  const key = (e, seen) => { const k = e.dataset.c; seen[k] = (seen[k] || 0) + 1; return k + "|" + seen[k]; };
+  const before = new Map(), seen = {};
+  cmpCells().forEach((e) => { const r = e.getBoundingClientRect(); before.set(key(e, seen), [r.left, r.top]); });
+  draw();
+  const now = cmpCells(), s2 = {}, moved = [];
+  now.forEach((e) => {
+    const b = before.get(key(e, s2)), r = e.getBoundingClientRect();
+    if (!b) { e.style.opacity = "0"; moved.push([e, "fade"]); return; }
+    const dx = b[0] - r.left, dy = b[1] - r.top;
+    if (Math.abs(dx) > 1 || Math.abs(dy) > 1) { e.style.transform = `translate(${dx}px, ${dy}px)`; moved.push([e, "move"]); }
+  });
+  if (!moved.length) return;
+  void document.body.offsetWidth; /* the starting places are drawn before the ride begins */
+  moved.forEach(([e, k]) => { e.style.transition = k === "fade" ? "opacity 180ms ease" : "transform 180ms ease"; e.style.transform = ""; e.style.opacity = ""; });
+  setTimeout(() => moved.forEach(([e]) => e.removeAttribute("style")), 230); /* nothing is left on the cells */
 }
 
 let cmpPop = false;
@@ -5401,7 +5508,7 @@ function renderFix() {
 
 /* /make/: the image maker (requirement §2: six styles over one drawer, 专页 12-10). The page is plain HTML until it opens;
    then app.js loads cards.js (and its fonts) and draws */
-const MK = { kinds: ["chain", "number", "flash", "compare", "gov", "designer", "overview", "attention"], scopes: ["top20", "native", "pick"], groups: ["stage", "fam", "use", "cat"], sizes: ["x", "tg"],
+const MK = { kinds: ["chain", "number", "flash", "compare", "gov", "designer", "overview", "attention", "eco"], scopes: ["top20", "native", "pick"], groups: ["stage", "fam", "use", "cat"], sizes: ["x", "tg"],
   max: { overview: 40, compare: 4, chain: 1 }, min: { overview: 1, compare: 2, chain: 1 },
   old: { tier: "overview", list: "overview", card: "chain" } }; /* addresses made before the six styles open the same image */
 const mkPicks = (k) => k === "chain" || k === "compare"; /* styles that always use the reader's own chains */
@@ -5413,9 +5520,13 @@ const mkShort = (() => { const n = {}; D.chains.forEach((c) => { const t = (c.ti
   return { of: (id) => { const c = D.chains.find((x) => x.id === id); return (c && ok(c)) || id; }, id: (t) => D.chains.some((c) => c.id === t) ? t : by[t.toLowerCase()] }; })();
 const mkFlash = () => D.flash || [];
 /* the facts of a share image or text for PQSay (say.js), the same records scripts/share.py makes for the pages */
-const mini = (c) => c.card ? { id: c.id, n: name(c), s: c.stage, u: c.card.u, x: c.card.x } : D.solo[c.id]; /* the home list has no card data; D.solo holds it for the chains a filter can leave alone */
+const mini = (c) => c.card ? { id: c.id, n: name(c), s: c.stage, u: c.card.u, x: c.card.x } : D.solo[c.id];
+/* a chain's facts for its share text: mini plus ticker, group, restart and its plain line (D.sl, built for this page only) */
+/* the freshest change among some chains (D.nw, made on the make page only; the same tie rule as share.py latest_of: the later day, then the smaller id) */
+const ltOf = (cs) => { let b = null; for (const c of cs) { const w = D.nw && D.nw[c.id]; if (w && (!b || w.d > b.d || (w.d === b.d && c.id < b.id))) b = { ...w, n: name(c), id: c.id }; } if (b) delete b.id; return b ? { lt: b } : {}; };
+const postMini = (c) => { const m = mini(c); return m ? { ...m, g: c.category, ...(c.ticker ? { k: c.ticker } : {}), ...(D.sl && D.sl[c.id] ? { v: D.sl[c.id] } : {}), ...(D.nw && D.nw[c.id] ? { nw: D.nw[c.id] } : {}), ...(c.since && c.since.basis === "relaunch" ? { rl: 1 } : {}) } : m; };
 const dzFacts = (n, g, ch) => PQSay.desFacts(n, g, ch);
-const listFacts = (cs) => ({ t: "list", n: cs.length, k: cs.filter((c) => c.stage >= 4).length, ids: cs.map((c) => c.id), on: cs.filter((c) => c.stage >= 4).map((c) => c.id) });
+const listFacts = (cs) => ({ ...ltOf(cs), t: "list", n: cs.length, k: cs.filter((c) => c.stage >= 4).length, ids: cs.map((c) => c.id), on: cs.filter((c) => c.stage >= 4).map((c) => c.id) });
 /* 0.7.8 §6: the signature designers, [name, affiliation at submission, slug, [[scheme, round, FIPS, published, submitters]],
    chain ids, other spellings]; the default is the one whose schemes the most tracked chains use */
 const mkDz = () => D.dz || [];
@@ -5426,6 +5537,8 @@ function mkState(qs) {
     n: q.get("n") || "top20", e: q.get("e") || "", z: MK.sizes.includes(q.get("z")) ? q.get("z") : "x",
     r: ATT_RANGES.includes(q.get("r")) ? q.get("r") : "2y", i: ATT_GRANS.includes(q.get("i")) ? q.get("i") : "w", /* the attention chart's range and interval */
     by: (q.get("by") || "").replace(/https?:\/\/\S+|[\r\n<>]/g, "").slice(0, 32), c: [...new Set((q.get("c") || "").split(",").map((t) => mkShort.id(t.trim())).filter(Boolean))] };
+  /* an old address that names a chain under watch: it is not drawn (the maker offers listed chains only); the page says so and links to it */
+  st.w = (q.get("c") || q.get("chain") || "").split(",").map((t) => (D.watch || []).find((w) => w.id === t.trim())).filter(Boolean)[0] || null;
   if (mkPicks(st.k)) st.s = "pick";
   if (st.k === "chain" && !st.c.length) st.c = [top20()[0].id];
   if (!NUMS().some((x) => x.id === st.n)) st.n = "top20";
@@ -5452,23 +5565,38 @@ function mkLanding(st) {
   if (st.k === "gov") return `${D.site_url}official/`;
   if (st.k === "designer") return `${D.site_url}designers/${st.p}/`;
   if (st.k === "attention") return attLink(st.r);
+  if (st.k === "eco") return D.site_url; /* the home page, where the table of every chain is */
   if (st.k === "compare") { const t = new Set(top20().map((c) => c.id)); return st.c.length === 2 && st.c.every((id) => t.has(id)) ? `${D.site_url}compare/${st.c.join("-vs-")}/` : `${D.site_url}compare/?c=${st.c.map(mkShort.of).join(",")}`; }
   if (st.s === "top20") return D.site_url + "view/top-20/";
   if (st.s === "native") return D.site_url + "view/cat-native/";
   /* the picked chains' own overview, at its shortest address (专页 12-10: a card never sends the viewer to the maker) */
   return `${D.site_url}view/?c=${st.c.map(mkShort.of).join(",")}`;
 }
+/* 0.7.16: the ecosystem map's facts: every chain of the data, in the boxes of PQSay (say.js, ECO_KEYS) by how far it has got, from the
+   stage and the category of our own data and nothing else. A chain whose main network is not live is placed by its stage, never
+   in the two boxes of what is usable, and is listed in `pre` (the picture rings it). In a box: market cap rank, then name */
+/* a chain under watch (data/chains.json listing.status "watch"; a missing field is listed) stays out of the images and the comparer's picker; search still finds it, labelled */
+const watching = (c) => (((c.listing && c.listing.status) || c.listing_status || c.watch) === "watch" || c.watch === true);
+const listed = (c) => !watching(c);
+function ecoFacts() {
+  const live = (c) => c.category !== "pre_mainnet", rk = (a, b) => (a.rank == null) - (b.rank == null) || (a.rank || 0) - (b.rank || 0) || name(a).localeCompare(name(b), lang);
+  const key = (c) => { const s = live(c) ? c.stage : Math.min(c.stage, 3); return s >= 4 ? (c.category === "native" ? "day" : "use") : ["none", "res", "prop", "test"][s]; };
+  const boxes = PQSay.ECO_KEYS.map((k) => { const cs = D.chains.filter((c) => listed(c) && key(c) === k).sort(rk); return { k, ids: cs.map((c) => c.id), pre: cs.filter((c) => !live(c)).map((c) => c.id) }; });
+  const a = boxes[0].ids.length;
+  return { t: "eco", n: D.chains.filter(listed).length, k: a + boxes[1].ids.length, a, boxes };
+}
 /* what the chosen image says, as facts for PQSay; the chains of an overview go by market cap */
 function mkFacts(st) {
   const by = (id) => D.chains.find((c) => c.id === id), t20 = top20(), n = D.chain_count, cap = (f) => D.chains.filter(f).sort((a, b) => (a.rank == null) - (b.rank == null) || (a.rank || 0) - (b.rank || 0));
-  const ids = (cs) => cs.map((c) => c.id), v = (slug, cs) => ({ t: "view", slug, n: cs.length, N: n, ids: ids(cs), ...(cs.length === 1 ? { c: mini(cs[0]) } : {}) });
-  const home = { t: "home", n: t20.length, can: t20.filter((c) => c.stage >= 4).map(mini), ids: ids(t20) };
-  if (st.k === "chain") return { t: "chain", c: mini(by(st.c[0])) };
-  if (st.k === "compare") return { t: "cmp", cs: st.c.map(by).map(mini) };
-  if (st.k === "flash") { const f = mkFlash().find((x) => x.slug === st.e); return { t: "news", k: f.kind, d: f.date, from: f.from, to: f.to, type: f.type, c: mini(by(f.id)) }; }
-  if (st.k === "gov") { const ms = D.gov.find((g) => g.id === "us-nist").ms, y = (k) => Math.max(...ms.filter((m) => m.kind === k).map((m) => m.year)); return { t: "of", y0: y("deprecated"), y: y("disallow") }; }
+  const ids = (cs) => cs.map((c) => c.id), v = (slug, cs) => ({ t: "view", slug, n: cs.length, N: n, ids: ids(cs), ...(cs.length === 1 ? { c: mini(cs[0]) } : {}), ...ltOf(cs) });
+  const home = { t: "home", n: t20.length, can: t20.filter((c) => c.stage >= 4).map(mini), ids: ids(t20), ...ltOf(D.chains) };
+  if (st.k === "chain") return { t: "chain", c: postMini(by(st.c[0])), ...(D.up ? { up: D.up } : {}) };
+  if (st.k === "compare") return { t: "cmp", cs: st.c.map(by).map(mini), ...ltOf(st.c.map(by)) };
+  if (st.k === "flash") { const f = mkFlash().find((x) => x.slug === st.e); return { t: "news", k: f.kind, d: f.date, from: f.from, to: f.to, type: f.type, c: postMini(by(f.id)), tx: { en: f.en, zh: f.zh }, ...(D.up ? { up: D.up } : {}) }; }
+  if (st.k === "gov") { const ms = D.gov.find((g) => g.id === "us-nist").ms, y = (k) => Math.max(...ms.filter((m) => m.kind === k).map((m) => m.year)); return { t: "of", y0: y("deprecated"), y: y("disallow"), ...(D.up ? { up: D.up } : {}) }; }
   if (st.k === "designer") { const d = mkDz().find((x) => x[2] === st.p); return dzFacts(d[0], d[3], d[4].length); }
   if (st.k === "attention") return attFacts(st.r, st.i);
+  if (st.k === "eco") return ecoFacts();
   if (st.k === "number") {
     if (st.n === "use") return v("view-use", cap((c) => c.stage >= 4));
     if (st.n === "native") return v("cat-native", cap((c) => c.category === "native"));
@@ -5484,7 +5612,7 @@ function mkFacts(st) {
   const steps = st.g === "stage" ? PQSay.onSteps(cs.map(mini)) : null;
   if (st.s === "top20") return { ...home, top: 1, fig: steps };
   if (st.s === "native") return v("cat-native", cs);
-  return cs.length === 1 ? { t: "chain", c: mini(cs[0]) } : { ...listFacts(cs), fig: steps };
+  return cs.length === 1 ? { t: "chain", c: postMini(cs[0]), ...(D.up ? { up: D.up } : {}) } : { ...listFacts(cs), fig: steps };
 }
 const mkJob = (st) => ({ kind: st.k, size: st.z, by: st.by, path: mkLanding(st).slice(D.site_url.length).replace(/#.*$/, ""), f: mkFacts(st) });
 /* the text to post with the image: what the image says, the line that leads to the page, and the link that opens the same view;
@@ -5499,6 +5627,7 @@ function renderMake() {
   const nums = NUMS(), fl = mkFlash();
   put("app", () => `<div class="page mkp">
     <header class="dhead"><h1>${esc(L("mk_title"))}</h1><p class="vw-d" data-desc>${esc(L("mk_lede"))}</p></header>
+    ${st.w ? `<p class="note-small mk-watch" role="note"><b>${esc(name(st.w))}</b> ${wTag()} ${esc(L("mk_watch"))} <a href="${chainURL(st.w.id)}">${esc(L("mk_watch_go"))} →</a></p>` : ""}
     <div class="mk-wrap">
       <form class="mk-f" id="mk-f">
         <fieldset><legend>${esc(L("mk_kind"))}</legend>${seg("kind", MK.kinds, L("mk_kinds"), st.k)}</fieldset>
@@ -5529,6 +5658,8 @@ function renderMake() {
   </div>`);
   if (PRE) return;
   const st2 = mkState(); let blob = null, drawing = 0, flFrom = "";
+  /* the page is drawn ahead of time without the address: an old address that names a chain under watch gets its notice here */
+  if (st2.w && !document.querySelector(".mk-watch")) { const n = document.createElement("p"); n.className = "note-small mk-watch"; n.setAttribute("role", "note"); setHTML(n, `<b>${esc(name(st2.w))}</b> ${wTag()} ${esc(L("mk_watch"))} <a href="${chainURL(st2.w.id)}">${esc(L("mk_watch_go"))} →</a>`); const h = document.querySelector(".mkp .dhead"); if (h) h.after(n); }
   /* Back (setURL): the first choice is one step in the browser's history, later ones replace it, so Back returns the
      controls and the image to how they were on arrival and the next Back leaves /make/; loading the page only tidies its address */
   let step = false;
@@ -5626,14 +5757,152 @@ function renderMake() {
   draw();
 }
 
+/* ---------- 0.7.16: search from anywhere ----------
+   Cmd+K (Ctrl+K) on every page, and the header's "Check a coin" button, open one small dialog over PQSearch.find (search.js), the
+   matcher every other box uses: chains by name, ticker, alias and pinyin, and the site's main pages (their names and a few words
+   readers type for them go through the same matcher, as pages shaped like chains). Pages that carry every chain (the home page, the
+   maker, compare) search D.chains; the others fetch assets/find.json, the index the 404 page also carries, at the first sign of
+   interest (Ctrl or Cmd pressed, the button hovered or touched) or when the dialog opens. Arrow keys, Enter and Esc; focus goes in,
+   stays in and returns to where it was; the page behind is inert; a screen reader hears the number of results; Back closes it
+   (OVL); a phone gets it as a sheet at the top of the screen with the keyboard up. It does not open over another dialog */
+const FD = { list: null, ask: null, pages: null, el: null, from: null, open: false, act: -1, rows: [], key: 0 };
+const fdWords = { data: "api json csv download 下载 接口", make: "image share card picture png 图 分享 做图", fix: "report error correction mistake 报错 纠错", method: "stages methodology rules 方法 阶段", changes: "updates news latest 更新 动态", official: "nist government deadline 政府 期限 美国", designers: "dilithium falcon sphincs standard 设计者 签名", attention: "x posts twitter 关注度", milestones: "timeline mainnet 时间线 主网", compare: "versus vs 对比", about: "contact who 联系 关于", disclaimer: "advice legal 免责" };
+/* the pages: the menu's own, in its order, then the two tools; each is an object shaped like a chain, for PQSearch.find */
+function fdPages() {
+  if (FD.pages) return FD.pages;
+  const ex = D.extra || {};
+  const items = [["", L("nav_overview")], ["#chains", L("ng_chains")], ex.milestones && ["milestones/", L("ng_timeline")], ex.attention && ["attention/", L("nav_att_s")], D.has_changes && ["changes/", L("nav_changes")], ex.official && ["official/", L("nav_official")], ["x/", L("nav_x")],
+    ex.designers && ["designers/", L("nav_designers")], ["method/", L("nav_method")], ["data/", L("ng_data")], ["about/", L("nav_about")], ["disclaimer/", L("nav_disc")], ["compare/", L("cmp_title")], ["make/", L("mk_title")], ["fix/", L("fx_title")],
+    ...((ex.pages || []).map((x) => [x.slug + "/", x.nav]))].filter(Boolean);
+  FD.pages = items.map(([p, label]) => { const slug = p.replace(/[#/]/g, "") || "home"; return { id: "pg-" + slug, name: label, zh_name: "", ticker: "", aliases: String(fdWords[slug] || "").split(" ").filter(Boolean), pinyin: [], rank: null, stage: 0, url: p.startsWith("#") ? href("") + p : href(p), label }; });
+  return FD.pages;
+}
+const fdIndexURL = () => { const s = document.querySelector('script[src*="assets/app.js"]'); return s ? s.src.replace("app.js", "find.json") : D.base + "assets/find.json"; };
+/* the chains: all of them already in the page, or the index file (once) */
+function fdChains() {
+  if (FD.list) return Promise.resolve(FD.list);
+  /* the chains in the page are the listed ones; a page that carries the watchlist too (with its stage and the watch mark) searches both */
+  if ((D.chains || []).length >= D.chain_count && (D.chains[0] || {}).pinyin) return Promise.resolve((FD.list = D.chains.concat((D.watch || []).map((w) => ({ ...w, watch: true })))));
+  if (!FD.ask) FD.ask = fetch(fdIndexURL()).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((j) => { FD.list = j; return j; }).catch(() => { FD.ask = null; FD.list = []; return []; });
+  return FD.ask;
+}
+const fdHay = (c) => c.h != null ? c.h : hayText(c);
+/* what the dialog lists for a text: {chains: [chain], pages: [page], more, none, dym} */
+function fdFind(q) {
+  const chains = FD.list || [], n = norm(q);
+  if (!n) return { chains: chains.filter((c) => c.rank != null).sort((a, b) => a.rank - b.rank).slice(0, 5), pages: fdPages().slice(0, 8), go: null, none: false, dym: false };
+  const r0 = PQSearch.find(chains, q, { lang, hay: fdHay }), named = r0.hits.filter((h) => h.tier < 6);
+  const r = r0.exact > 0 && named.length ? Object.assign({}, r0, { hits: named }) : r0;
+  const pr = PQSearch.find(fdPages(), q, { lang }), pages = pr.hits.filter((h) => h.tier < 6).map((h) => h.c).slice(0, 4);
+  const cs = r.hits.map((h) => h.c);
+  return { chains: cs.slice(0, 7), pages, go: r.go, more: cs.length > 7 ? cs.length : 0, none: !cs.length && !pages.length, dym: !r.exact && !r.go && r.hits.length > 0 && r.hits[0].tier === 5, q };
+}
+const fdRow = (i, c, nav) => nav ? `<li id="fd-o${i}" role="option" aria-selected="false" data-url="${esc(c.url)}"><svg class="fd-pg" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h7l3 3v8H3z M10 2.5v3h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="cn">${esc(c.label)}</span><span class="ln">${esc(L("fd_page"))}</span></li>`
+  : `<li id="fd-o${i}" role="option" aria-selected="false" data-url="${esc(chainURL(c.id))}">${chainIcon(c)}<span class="cn">${esc(name(c))}</span><span class="mono ct">${esc(c.ticker)}</span>${lineTag(c)}${watching(c) ? `<span class="fd-w">${esc(L("fd_watch"))}</span>` : ""}<b class="gs s${c.stage}" aria-label="${esc(stageTitle(c.stage))}">${c.stage}</b></li>`;
+function fdDraw() {
+  const ul = document.getElementById("fd-l"), inp = document.getElementById("fd-q"), st = document.getElementById("fd-s");
+  if (!FD.list) { setHTML(ul, `<li class="cl-h" role="presentation">${esc(L("fd_wait"))}</li>`); FD.rows = []; return; }
+  const q = inp.value, r = fdFind(q), rows = [];
+  let h = "";
+  const head = (t) => `<li class="cl-h" role="presentation">${esc(t)}</li>`;
+  if (r.none) { setHTML(ul, `<li class="cl-none" role="presentation">${notFoundPlain(q, dymHTML(suggest(q, FD.list)))}</li>`); st.textContent = L("fd_none"); FD.rows = []; FD.act = -1; inp.removeAttribute("aria-activedescendant"); return; }
+  if (r.chains.length) { h += head(!norm(q) ? L("fd_big") : r.dym ? L("dym").replace(/[:：]\s*$/, "") : L("fd_chains")); r.chains.forEach((c) => { h += fdRow(rows.length, c, false); rows.push(chainURL(c.id)); }); }
+  if (r.more) { const all = href("") + "#chains?q=" + encodeURIComponent(q.trim().slice(0, 80)); h += `<li id="fd-o${rows.length}" role="option" aria-selected="false" class="cl-all" data-url="${esc(all)}">${esc(L("cl_all")(r.more))} <span aria-hidden="true">→</span></li>`; rows.push(all); }
+  if (r.pages.length) { h += head(L("fd_pages")); r.pages.forEach((p) => { h += fdRow(rows.length, p, true); rows.push(p.url); }); }
+  setHTML(ul, h); FD.rows = rows; FD.go = r.go && norm(q) ? chainURL(r.go.id) : null;
+  fdMark(FD.go ? 0 : -1);
+  st.textContent = L("fd_n")(rows.length);
+}
+function fdMark(i) {
+  const inp = document.getElementById("fd-q"); FD.act = i;
+  document.querySelectorAll("#fd-l [role=option]").forEach((li, k) => li.setAttribute("aria-selected", String(k === i)));
+  if (i >= 0) { inp.setAttribute("aria-activedescendant", `fd-o${i}`); const li = document.getElementById(`fd-o${i}`); if (li && li.scrollIntoView) li.scrollIntoView({ block: "nearest" }); } else inp.removeAttribute("aria-activedescendant");
+}
+const fdGo = (u) => { if (!u) return; fdClose(false, () => { location.href = u; }); };
+function fdBuild() {
+  const d = document.createElement("div"); d.id = "fd"; d.hidden = true;
+  setHTML(d, `<div class="fd-bg"></div><div class="fd-box" role="dialog" aria-modal="true" aria-labelledby="fd-t"><h2 class="vh" id="fd-t">${esc(L("fd_t"))}</h2>
+    <div class="fd-f"><span class="search">${ICON_SEARCH}<input id="fd-q" type="search" role="combobox" aria-expanded="true" aria-controls="fd-l" aria-autocomplete="list" aria-label="${esc(L("fd_t"))}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="${esc(L("fd_ph"))}"></span><button type="button" class="btn fd-x">${esc(L("fd_close"))}</button></div>
+    <ul class="check-l fd-l" id="fd-l" role="listbox" aria-label="${esc(L("fd_t"))}"></ul><p class="fd-k" aria-hidden="true">${esc(L("fd_keys"))}</p><p class="vh" id="fd-s" role="status" aria-live="polite"></p></div>`);
+  document.body.appendChild(d);
+  const inp = d.querySelector("#fd-q"), ul = d.querySelector("#fd-l");
+  inp.addEventListener("input", () => fdDraw());
+  inp.addEventListener("keydown", (e) => {
+    if (e.isComposing) return;
+    const n = FD.rows.length;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (n) fdMark(e.key === "ArrowDown" ? (FD.act + 1) % n : (FD.act <= 0 ? n - 1 : FD.act - 1)); }
+    else if (e.key === "Enter") { e.preventDefault(); if (FD.act >= 0) fdGo(FD.rows[FD.act]); else if (FD.go) fdGo(FD.go); }
+  });
+  ul.addEventListener("mousedown", (e) => { if (e.target.closest("a")) return; e.preventDefault(); });
+  ul.addEventListener("click", (e) => { const li = e.target.closest("li[data-url]"); if (li) fdGo(li.dataset.url); });
+  d.addEventListener("click", (e) => { if (e.target.classList.contains("fd-bg") || e.target.closest(".fd-x")) fdClose(true); });
+  d.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { e.stopPropagation(); e.preventDefault(); fdClose(true); return; }
+    if (e.key !== "Tab") return;
+    const f = [...d.querySelectorAll("input, button, a[href]")].filter((x) => x.offsetParent);
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+  /* the phone's keyboard takes the lower part of the screen: the sheet is as tall as what is left */
+  if (window.visualViewport) { const fit = () => d.style.setProperty("--fd-h", window.visualViewport.height + "px"); window.visualViewport.addEventListener("resize", fit); fit(); }
+  FD.el = d;
+}
+const fdBehind = () => document.querySelectorAll("header.top, main, footer.site");
+/* another dialog is open: a sheet, the menu, a share panel, an open picker */
+const fdBlocked = () => !!(OVL.cur || OVL.skip || PK.cur || document.querySelector('[role="dialog"]:not([hidden]):not(.fd-box), .citepop:not([hidden])'));
+function fdOpen(text) {
+  if (FD.open || PRE) return;
+  if (fdBlocked()) { const dm = document.querySelector("details.menu"); if (OVL.cur && OVL.cur.id === "menu" && dm) { dm.open = false; OVL.end("menu"); } else return; }
+  if (!FD.el) fdBuild();
+  FD.open = true; FD.from = document.activeElement && document.activeElement !== document.body ? document.activeElement : document.getElementById("hd-check");
+  FD.el.hidden = false; document.documentElement.classList.add("fd-open");
+  fdBehind().forEach((e) => { e.inert = true; });
+  const inp = document.getElementById("fd-q"); inp.value = text || "";
+  OVL.open("find", () => fdClose(false));
+  inp.focus({ preventScroll: true }); /* in the press that opened it: a phone raises its keyboard */
+  requestAnimationFrame(() => FD.el.classList.add("on"));
+  fdChains().then(() => { if (FD.open) fdDraw(); });
+  fdDraw();
+}
+function fdClose(refocus, then) {
+  if (!FD.open) { if (then) then(); return; }
+  FD.open = false; FD.el.classList.remove("on"); FD.el.hidden = true; document.documentElement.classList.remove("fd-open");
+  fdBehind().forEach((e) => { e.inert = false; });
+  const to = FD.from; FD.from = null;
+  if (refocus && to && to.isConnected) to.focus({ preventScroll: true });
+  OVL.end("find", then);
+}
+function initFind() {
+  const rt = document.documentElement; rt.setAttribute("data-k", /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "m" : "p"); rt.classList.add("fk"); /* the header's icon and key hint (style.css .gh::before and ::after) */
+  const hb = document.getElementById("hd-check"); if (hb) hb.setAttribute("aria-keyshortcuts", "Control+K Meta+K");
+  const btn = document.getElementById("hd-check");
+  const warm = () => { fdChains(); };
+  if (btn) {
+    btn.addEventListener("click", (e) => { if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); fdOpen(); });
+    ["pointerenter", "touchstart", "focus"].forEach((k) => btn.addEventListener(k, warm, { once: true, passive: true }));
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Control" || e.key === "Meta") { warm(); return; }
+    if ((e.key !== "k" && e.key !== "K") || !(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey) return;
+    if (FD.open) { e.preventDefault(); const i = document.getElementById("fd-q"); i.focus(); i.select(); return; }
+    if (fdBlocked()) return;
+    e.preventDefault(); fdOpen();
+  });
+}
+
 /* ---------- start ---------- */
 ({ views: () => { OUT.views = viewIndex(); }, view: renderView, compare: renderCompare, make: renderMake, fix: renderFix, home: renderHome, chain: renderChain, changes: renderChanges, x: renderX, method: renderMethod, data: renderData, about: renderAbout, disclaimer: renderDisclaimer, prose: renderProse, attention: renderAttention, designers: renderDesigners, designer: renderDesigner, milestones: renderMilestones, official: renderOfficial, archive: renderArchive, verify: renderVerify })[D.page]();
 /* what the share image of the page says, for its alternative text (og:image:alt) */
 if (PRE && D.sf) { const o = PQSay.of(D.sf), who = (o.who && (D.chains || []).find((c) => c.id === o.who)); OUT.alt = [o.big || (who && name(who)), PQSay.plain(o.h)].filter(Boolean).join(CO()) + (o.sub && !Array.isArray(o.sub) ? (lang === "zh" ? "。" : ". ") + PQSay.plain(o.sub) : ""); if (lang === "zh") OUT.alt = OUT.alt.replace(/ ?\(([^()]*)\) ?/g, "（$1）"); }
 if (PRE) globalThis.OUT = OUT;
 else if ((D.page === "home" || D.page === "milestones") && /[?&]shot=1\b/.test(location.search)) buildShots();
-else { document.querySelectorAll("[data-ago]").forEach((e) => { e.textContent = actLine(e.dataset.ago, e.dataset.k); }); glossify(document.getElementById("app")); initFeel(); initCite(); initShare(); initMotion(); initFit(); if (PLACE.pending) PLACE.restore(PLACE.pending); arrivals(); }
+else { document.querySelectorAll("[data-ago]").forEach((e) => { e.textContent = actLine(e.dataset.ago, e.dataset.k); }); glossify(document.getElementById("app")); initFeel(); initCite(); initShare(); initMotion(); initFit(); initFind(); if (PLACE.pending) PLACE.restore(PLACE.pending); arrivals(); }
 if (!PRE) initErrors();
 /* page.html asks for this script after the first paint: text typed into a search box before it arrived is read now, as if
    just typed (every box is autocomplete="off", so the browser never refills one on Back), and the page says it is ready (data-app, which the browser tests wait for) */
-if (!PRE) { document.querySelectorAll('input:not([type]), input[type="search"], input[type="text"]').forEach((i) => { if (i.value) i.dispatchEvent(new Event("input", { bubbles: true })); }); document.documentElement.setAttribute("data-app", "ready"); }
+if (!PRE) { document.querySelectorAll('input:not([type]), input[type="search"], input[type="text"]').forEach((i) => { if (i.value) i.dispatchEvent(new Event("input", { bubbles: true })); }); document.documentElement.setAttribute("data-app", "ready");
+  /* the last button pressed (or select changed) before the script came, kept by page.html: done now, once, unless it is over 5 s old, the
+     reader has scrolled away or it is gone; links are never held (they work without the script) */
+  const c = window.pqC; delete window.pqC;
+  if (c && c[0].isConnected && Date.now() - c[1] < 5000 && Math.abs(scrollY - c[2]) < 150) { if (c[3]) c[0].dispatchEvent(new Event("change", { bubbles: true })); else c[0].click(); } }

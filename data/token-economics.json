@@ -3440,6 +3440,35 @@
    "checked_at": "2026-12-16",
    "basis": "fetched",
    "name": "ADI Chain"
+  },
+  "aztec": {
+   "name": "Aztec",
+   "consensus": "Rollup",
+   "consensus_detail": "Layer 2 on Ethereum; staked sequencers and provers",
+   "supply_cap": null,
+   "issuance": "unverified",
+   "burn": "unverified",
+   "issuance_detail": "The Foundation's report gives an initial supply of 10,350,000,000 and says supply is intended to be dynamic; no cap is stated in the primary documents we read.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://aztec.network/token-regulatory-report",
+     "quote": "general-purpose “Layer 2” blockchain built on Ethereum"
+    },
+    {
+     "field": "issuance",
+     "url": "https://aztec.network/token-regulatory-report",
+     "quote": "The Token supply is intended to be dynamic – tokens may be minted every block"
+    },
+    {
+     "field": "burn",
+     "url": "https://aztec.network/token-regulatory-report",
+     "quote": "will be automatically burnt to regulate the fee market"
+    }
+   ],
+   "basis": "fetched",
+   "checked_at": "2026-12-17",
+   "total_supply_coingecko": 10350000000.0
   }
  }
 }

@@ -10,8 +10,12 @@
 Neutral by rule (专页 12-09): our 0-5 stages and their names only.
 """
 import hashlib
+import json
 import re
 from datetime import date, timedelta
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def _one(o, lang):
@@ -105,7 +109,7 @@ def gov_rows(F):
 def is_major(v):
     """A chain of the page's "major chains" (0.7.14): ranked in the CoinGecko top 200 and needing an upgrade. The home sentence, the stage chart,
     llms.txt, data/chains/index.json and the home share card all count this one rule (build_site.is_major is this function)."""
-    return v['rank'] is not None and v['category'] == 'needs_upgrade'
+    return v['rank'] is not None and v['category'] == 'needs_upgrade' and (v.get('listing') or {}).get('status') != 'watch'
 
 
 def majors(views):
@@ -167,6 +171,109 @@ def mini(v, lang):
     return dict(c, x=x) if x else c
 
 
+FRESH_DAYS = 30
+FRESH_TYPES = ('research', 'proposal', 'code', 'testnet', 'mainnet', 'wallet')  # the kinds of news say.js has words for
+
+
+def fresh_of(v, asof, days=FRESH_DAYS):
+    """The newest dated event of one chain inside the last `days` days to `asof` that has a plain sentence of its own (the milestone's
+    `news` field in data/chains.json, both languages; a dated, sourced event that is progress), or None. {'d': date, 'en', 'zh'}.
+    The share text leads with it only while it is this fresh: it never calls an old event new. A stage change by us, a revision or a
+    correction is not news, and an event without a plain sentence of its own gives no news line (0.7.17)."""
+    lo = (date.fromisoformat(asof) - timedelta(days=days)).isoformat()
+    best = None
+    for t in v.get('timeline') or []:
+        d, nw = t.get('date'), t.get('news')
+        if d and len(d) == 10 and lo < d <= asof and nw and nw.get('en') and nw.get('zh') and t.get('url') and not t.get('np') \
+                and t.get('type') in FRESH_TYPES and (best is None or d > best['d']):
+            best = {'d': d, 'en': nw['en'], 'zh': nw['zh']}
+    return best
+
+
+def latest_of(vs, asof, lang):
+    """The freshest change among some chains, with the chain's shown name: the news of a list, a comparison or the overview."""
+    best = None
+    for v in vs:
+        f = fresh_of(v, asof)
+        if f and (best is None or f['d'] > best['d'] or (f['d'] == best['d'] and v['id'] < best['_id'])):
+            best = dict(f, n=v['zh_name'] if lang == 'zh' and v.get('zh_name') else v['name'], _id=v['id'])
+    if best:
+        best.pop('_id')
+    return best
+
+
+_LINES = None
+STALE = set()  # ids whose line in data/share-lines.json no longer fits the entry (printed by the build)
+
+
+def _lines():
+    global _LINES
+    if _LINES is None:
+        _LINES = json.loads((ROOT / 'data' / 'share-lines.json').read_text(encoding='utf-8'))
+    return _LINES
+
+
+def line_of(v, lang):
+    """The plain sentence of data/share-lines.json for this chain, filled with the entry's own numbers ({xb} the figure in words,
+    {xa} short, {xp} share of the supply, {xtop} N largest accounts), or None: no line written, the stage moved since it was
+    written (then it is listed in STALE and the share text falls back on the generic line), or a number it needs is missing."""
+    e = _lines().get(v['id'])
+    if not e:
+        return None
+    if not e[lang]:  # nothing to add to the opening sentence: the generic line says more
+        return None
+    if e['stage'] != v['stage']:
+        STALE.add(v['id'])
+        return None
+    x = expo_of(v, lang) or {}
+    try:
+        return e[lang].format(xb=x.get('b', ''), xa=x.get('a', ''), xp=x.get('p', ''), xtop=x.get('top', '')) if ('{x' not in e[lang] or x) else None
+    except KeyError:
+        return None
+
+
+def line_warnings(views):
+    """What to tell the daily report: lines whose stage no longer matches the entry (the generic line is used instead) and chains
+    that should have a line (every listed chain at stage 3 or 4, and the 30 largest by market cap) but do not."""
+    out = [f"{i}: the line was written for stage {_lines()[i]['stage']}, the entry is now at another stage" for i in sorted(STALE)]
+    top = {v['id'] for v in sorted((v for v in views if v['rank'] is not None), key=lambda v: v['rank'])[:30]}
+    for v in views:
+        if (v['stage'] in (3, 4) or v['id'] in top) and is_listed(v) and v['category'] != 'native' and v['id'] not in _lines():
+            out.append(f"{v['id']}: no line (stage {v['stage']}" + (', among the 30 largest)' if v['id'] in top else ')'))
+    return out
+
+
+def is_listed(v):
+    """On the main list (a chain on the watchlist, listing.status "watch", is counted nowhere)."""
+    return (v.get('listing') or {}).get('status') != 'watch'
+
+
+def up_of(views):
+    """The numbers that end a chain's share text (0.7.16): the home page's own pair, major chains that need an upgrade (is_major,
+    the home sentence's rule) and how many of them already have it live, and how many native chains are live."""
+    maj = majors([v for v in views if is_listed(v)])
+    nat = [v for v in views if v['category'] == 'native' and v['stage'] >= 4 and is_listed(v)]
+    return {'n': len(maj), 'k': sum(1 for v in maj if v['stage'] >= 4), 'nat': len(nat)}
+
+
+def post_of(v, lang, asof):
+    """A chain's facts for its share text: mini() plus the group, the ticker, whether its network restarted and its plain line
+    (data/share-lines.json). Nothing of the entry's own sentences goes into a post."""
+    c = dict(mini(v, lang), g=v['category'])
+    if v.get('ticker'):
+        c['k'] = v['ticker']
+    if (v.get('since') or {}).get('basis') == 'relaunch':
+        c['rl'] = 1
+    ln = line_of(v, lang)
+    if ln:
+        c['v'] = ln
+    if asof:
+        nw = fresh_of(v, asof)
+        if nw:
+            c['nw'] = nw
+    return c
+
+
 def short_n(n, lang):
     """A count a reader takes in at a glance: three figures at most, "295,000" and 「29.5 万」."""
     if lang == 'zh' and n >= 10000:
@@ -195,13 +302,52 @@ def designer_facts(card):
             'solo': all(g[4] == 1 for g in card['g']), 'ch': len(card['ids'])}
 
 
-def news_facts(f, v, lang):
+def news_facts(f, v, lang, up=None):
     """One item of the news style (flash_items): the chain, the day, and the stage change or the progress line."""
-    return {'t': 'news', 'k': f['kind'], 'd': f['date'], 'from': f.get('from'), 'to': f.get('to'), 'type': f.get('type'),
-            'c': mini(v, lang)}
+    o = {'t': 'news', 'k': f['kind'], 'd': f['date'], 'from': f.get('from'), 'to': f.get('to'), 'type': f.get('type'),
+         'c': post_of(v, lang, None), 'tx': {'en': f.get('en'), 'zh': f.get('zh')}}
+    return dict(o, up=up) if up else o
+
+
+def peak_reason(att, lang):
+    """Why the latest peak (0.7.17): the events of data/attention/events.json whose peak day falls in the peak week, which is the
+    last 7 days when they are above the 7 before and the 7 before otherwise, only when that week ends within 21 days of the data
+    and every such event has a "share" phrase. {} when there is none: the share text then keeps the number comparison."""
+    a = att['last7']
+    end, start = date.fromisoformat(a['to']), date.fromisoformat(a['from'])
+    prev = a['vs_prev7_pct'] < 0
+    lo, hi = (start - timedelta(days=7), start - timedelta(days=1)) if prev else (start, end)
+    if (end - hi).days > 21:
+        return {}
+    evs = [e for e in att['events_all'] if lo <= date.fromisoformat(e['peak_day']) <= hi]
+    if not evs or not all(e.get('share') for e in evs):
+        return {}
+    out = {'ev': [e['share'][lang] for e in evs]}
+    if prev:
+        out['pv'] = short_n(a['prev7'], lang)
+    return out
 
 
 def facts(lang, rel, d, ctx):
+    f, art = _facts(lang, rel, d, ctx)
+    views = ctx['views']
+    by = {v['id']: v for v in views}
+    subset = None
+    if f['t'] in ('home', 'views', 'ch', 'iss') or (f['t'] == 'view' and not d.get('view')):
+        subset = views
+    elif f['t'] == 'view':
+        subset = [by[c['id']] for c in d['chains'] if c['id'] in by]
+    elif f['t'] == 'cmp':
+        subset = [by[i] for i in d['pick']]
+    elif f['t'] == 'cmp0':
+        subset = step_pick(top20(views))
+    elif f['t'] == 'ms':
+        subset = [v for v in views if v['stage'] >= 4]
+    lt = latest_of(subset, ctx.get('asof'), lang) if subset and ctx.get('asof') else None
+    return (dict(f, lt=lt) if lt else f), art
+
+
+def _facts(lang, rel, d, ctx):
     """(facts, art) of one page: the facts PQSay turns into the image's words and the share text (also in the page's data, "sf"),
     and what only the drawing needs (which icons, the bars), added for the link-preview job."""
     views, page = ctx['views'], d['page']
@@ -215,7 +361,7 @@ def facts(lang, rel, d, ctx):
     if page == 'home':
         return home, ids20
     if page == 'chain':
-        return {'t': 'chain', 'c': m(by[d['chains'][0]['id']])}, {}
+        return {'t': 'chain', 'c': post_of(by[d['chains'][0]['id']], lang, ctx['asof']), 'up': up_of(views)}, {}
     if page == 'view' and d.get('view'):
         w = d['view']
         if w['k'] == 'top':
@@ -240,15 +386,15 @@ def facts(lang, rel, d, ctx):
         return f, {'years': [[y, sum(1 for v in dated if year(v) <= y)] for y in range(year(dated[0]), now + 1)] if dated else []}
     if page == 'changes' and d.get('issue'):
         c = next(x for x in d['changes'] if x['slug'] == d['issue'])
-        ids = [i for i in dict.fromkeys((x.get('id') or x.get('chain')) if isinstance(x, dict) else x for x in c.get('chains') or []) if i]
-        return {'t': 'iss', 'd': c['date'], 'n': len(ids)}, {'ids': ids[:GRID_MAX]}
+        ids = [i for i in dict.fromkeys((x.get('id') or x.get('chain')) if isinstance(x, dict) else x for x in c.get('chains') or []) if i and i in by]  # a chain under watch has no card icon
+        return {'t': 'iss', 'd': c['date'], 'n': len(ids), 'v': c.get('version', '')}, {'ids': ids[:GRID_MAX]}  # v: two issues on one day can count the same chains; the data version tells their texts apart
     if page == 'changes':
         ids = list(dict.fromkeys(x['id'] for x in ctx['stage90'] if x['to'] > x['from']))
         return {'t': 'ch', 'n': len(ids)}, {'ids': ids[:GRID_MAX]}
     if page == 'official':
         us = next(r for r in ctx['gov'] if r['id'] == 'us-nist')['ms']
         end = {k: max(x['year'] for x in us if x['kind'] == k) for k in ('deprecated', 'disallow')}
-        return {'t': 'of', 'y0': end['deprecated'], 'y': end['disallow']}, {}
+        return {'t': 'of', 'y0': end['deprecated'], 'y': end['disallow'], 'up': up_of(views)}, {}
     if page == 'designers':
         P = d['people']
         return {'t': 'dzs', 'n': len(P['people']), 'a': len(P['algos'])}, {}
@@ -261,7 +407,7 @@ def facts(lang, rel, d, ctx):
         weeks = [w[1] + w[2] + w[3] for w in ctx['att']['weeks'] if w[5] and not w[6] and a['base_from'] <= w[0] <= a['base_to']][-52:]
         x = a['vs_52w_avg_x']
         # 0.7.14: one decimal, never rounded up to a whole number (4.51 is "4.5", not "5"); and the change on the 7 days before, as the page's headline gives it
-        return {'t': 'att', 'a': short_n(a['all'], lang), 'm': f'{x:.1f}'.rstrip('0').rstrip('.'), 'p': round(a['vs_prev7_pct'])}, {'w': weeks + [a['all']]}
+        return dict({'t': 'att', 'a': short_n(a['all'], lang), 'm': f'{x:.1f}'.rstrip('0').rstrip('.'), 'p': round(a['vs_prev7_pct'])}, **peak_reason(ctx['att'], lang)), {'w': weeks + [a['all']]}
     if page == 'archive':
         return {'t': 'archive', 'v': d['arch']['version']}, {}
     if page == 'prose':

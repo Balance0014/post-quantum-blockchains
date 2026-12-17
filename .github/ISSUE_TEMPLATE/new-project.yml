@@ -7,6 +7,8 @@ body:
     attributes:
       value: |
         Thanks for submitting. You'll get an automatic reply with link and duplicate checks, and a maintainer replies within 2 days; a review decision usually comes within 3 days. Each claim is checked against its sources before anything is listed, and the entry records the date it was checked. Listing is free and isn't for sale. See [what gets listed](https://github.com/Balance0014/post-quantum-blockchains#submit-a-project).
+
+        **The rules, in short.** Listing is free, not for sale, and not a recommendation or a rating. Outside the top 200 coins, a project is listed only when all five are true: (1) its code is public and clearly belongs to the running network; (2) mainnet has run for 90 days in a row; (3) at least one proof anyone can check comes from outside the project: an external audit, a third-party explorer or independently run nodes, public support from a third-party mining pool, or a market for the coin on an exchange that CoinGecko tracks; (4) you can speak for the project: you will get one line to put on the project's website or official code repository (not needed if you are not on the project's team); (5) it says who is responsible, whether there was a presale and how many tokens the team kept (what we cannot find in public sources counts as missing). A project that meets some of them goes on a public watchlist, marked "Under watch". A project is declined if it promises returns, rewards people for bringing in others, pretends to be another project, has a credible fraud record, or calls our listing a certificate or an endorsement. We only review submissions that meet the bar, and we make no promise to list one. The label on your issue always shows where it stands. [The full rules](https://balance0014.github.io/post-quantum-blockchains/listing/)
   - type: input
     id: name
     attributes:
@@ -76,6 +78,30 @@ body:
     attributes:
       label: Limits and classical dependencies
       description: Anything still on classical cryptography (old accounts, consensus keys, bridges, fallbacks), or conditions on the feature.
+    validations:
+      required: true
+  - type: input
+    id: responsible
+    attributes:
+      label: Who is responsible for the project?
+      description: A named team or company. If there is no project team, write "No project team" and give the source.
+      placeholder: "Example Labs Ltd, or: No project team (source: https://…)"
+    validations:
+      required: true
+  - type: input
+    id: presale
+    attributes:
+      label: Presale and team tokens
+      description: Was there a presale? How many tokens did the team keep?
+      placeholder: "No presale; the team kept 10% (source: https://…)"
+    validations:
+      required: true
+  - type: input
+    id: mainnet
+    attributes:
+      label: Mainnet launch date
+      description: "Year-month-day, for example 2026-03-01. A wallet, library, standard or paper has no mainnet: write \"none\"."
+      placeholder: "2026-03-01"
     validations:
       required: true
   - type: dropdown

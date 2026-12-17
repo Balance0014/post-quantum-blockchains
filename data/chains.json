@@ -172,6 +172,10 @@
      "grade": "primary",
      "name": "\"Design for a Bitcoin cryptography upgrade\": ten developers propose a new output type (a Merkle tree of scripts, like P2MR) with the hash-based SHRINCS signature, plus a P-521 elliptic-curve option, and plan BIP drafts with code.",
      "zh": "「比特币密码学升级设计」：十位开发者提出新输出类型（类似 P2MR 的脚本默克尔树），用哈希签名 SHRINCS，另留 P-521 椭圆曲线选项，计划出带代码的 BIP 草案。",
+     "news": {
+      "en": "Bitcoin developers published a quantum-resistant upgrade design.",
+      "zh": "比特币开发者公布了抗量子升级设计。"
+     },
      "status": {
       "en": "Design posted; a BIP draft followed as pull request #2407",
       "zh": "设计已发布；随后以 PR #2407 提交 BIP 草案"
@@ -1252,6 +1256,10 @@
      "grade": "primary",
      "name": "BEP-736 Post-Quantum Signature Verification Precompiles",
      "zh": "BEP-736 抗量子签名验证预编译",
+     "news": {
+      "en": "BNB Chain proposed quantum-resistant signatures for contracts.",
+      "zh": "BNB Chain 提出了让合约验证抗量子签名的提案。"
+     },
      "status": {
       "en": "Draft (merged into the BEPs repository on 2026-12-03)",
       "zh": "草案（2026-12-03 已合并进 BEPs 库）"
@@ -2433,8 +2441,8 @@
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
-    "en": "Yes, if the wallet supports it. Zkool 6.40.0 lists receiving and spending post-quantum coins; Zodl 3.22.1 (formerly Zashi) says it does not support them yet. Coins on older addresses stay under classical signatures.",
-    "zh": "可以，但要看钱包：Zkool 6.40.0 的发布说明列出可收、可花抗量子币；Zodl 3.22.1（原 Zashi）写明还不支持。旧地址上的币仍由传统签名保护。"
+    "en": "Yes, if the wallet supports it. Zkool 6.40.1 lists receiving and spending post-quantum coins; Zodl 3.22.1 (formerly Zashi) says it does not support them yet. Coins on older addresses stay under classical signatures.",
+    "zh": "可以，但要看钱包：Zkool 6.40.1 的发布说明列出可收、可花抗量子币；Zodl 3.22.1（原 Zashi）写明还不支持。旧地址上的币仍由传统签名保护。"
    },
    "note": {
     "en": "Bonsai is a variant of SLH-DSA, not FIPS 205 itself, and ZIPs 273, 274 and 280 are still marked Draft. Ironwood recoverability is separate and is not a post-quantum way to spend.",
@@ -2556,6 +2564,10 @@
      "grade": "primary",
      "name": "NU8 activated on mainnet at block 3,685,000 (03:33 UTC): post-quantum transparent payments (ZIP 273) signed with Bonsai (ZIP 274).",
      "zh": "NU8 在主网第 3,685,000 个区块激活（UTC 03:33）：抗量子透明支付（ZIP 273），用 Bonsai 签名（ZIP 274）。",
+     "news": {
+      "en": "Zcash turned on quantum-resistant signatures for transparent payments.",
+      "zh": "Zcash 主网启用了抗量子签名，用于透明支付。"
+     },
      "status": {
       "en": "Live on mainnet",
       "zh": "主网已上线"
@@ -2743,7 +2755,7 @@
     "https://zecblock.com/block/3685000",
     "https://github.com/ZcashFoundation/zcashd/releases/tag/zebra-compat-v1.4.0",
     "https://zecblock.com/tx/8c28b3a8ca399e1d0a1943fe6710663a7e0c55e5704fc12d5cef29b11769efb1",
-    "https://github.com/hhanh00/zkool2/releases/tag/zkool-v6.40.0",
+    "https://github.com/hhanh00/zkool2/releases/tag/zkool-v6.40.1",
     "https://github.com/zodl-inc/zodl-android/releases/tag/3.22.1-4025"
    ],
    "network": {
@@ -2841,8 +2853,8 @@
    ],
    "four": {
     "today": {
-     "en": "Yes, if the wallet supports it. Zkool 6.40.0 lists receiving and spending post-quantum coins; Zodl 3.22.1 (formerly Zashi) says it does not support them yet. Coins on older addresses stay under classical signatures.",
-     "zh": "可以，但要看钱包：Zkool 6.40.0 的发布说明列出可收、可花抗量子币；Zodl 3.22.1（原 Zashi）写明还不支持。旧地址上的币仍由传统签名保护。"
+     "en": "Yes, if the wallet supports it. Zkool 6.40.1 lists receiving and spending post-quantum coins; Zodl 3.22.1 (formerly Zashi) says it does not support them yet. Coins on older addresses stay under classical signatures.",
+     "zh": "可以，但要看钱包：Zkool 6.40.1 的发布说明列出可收、可花抗量子币；Zodl 3.22.1（原 Zashi）写明还不支持。旧地址上的币仍由传统签名保护。"
     },
     "watch": {
      "en": "ZIP 274 says an external audit of Bonsai is in progress. The Zebra-compatible zcashd release that adds these addresses says it was tested on regtest only.",
@@ -3252,7 +3264,6 @@
    "kind": "upgrading",
    "network_status": "mainnet",
    "layer": "L1",
-   "coingecko_id": "nexus",
    "projects_id": "nexus",
    "stage": 4,
    "stage_label": "Mainnet opt-in",
@@ -3493,6 +3504,10 @@
      "grade": "primary",
      "name": "Two OpenZeppelin Falcon-512 account classes are declared on Starknet mainnet (blocks 18,409,380 and 18,409,421). They come from a pre-release and are not audited.",
      "zh": "两个 OpenZeppelin Falcon-512 账户类在 Starknet 主网声明（第 18,409,380 和 18,409,421 个区块）。它们来自预发布版，未经审计。",
+     "news": {
+      "en": "Starknet added two Falcon-512 account types; neither is audited.",
+      "zh": "Starknet 上线了两种 Falcon-512 账户，都没经过审计。"
+     },
      "status": {
       "en": "Declared on mainnet; opt-in",
       "zh": "已在主网声明，可自选"
@@ -4381,6 +4396,18 @@
      "zh": "密钥参数说明"
     },
     "supports": "Key parameter guide: Rainbow Compressed SL1 (configuration 274) is the default, with optional UOV configurations."
+   },
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-17",
+    "missing": [
+     "independent"
+    ],
+    "source": "https://github.com/RAQ-coin/Raqcoin",
+    "note": {
+     "en": "Only the project-linked explorer was found; no third-party explorer, pool, audit or CoinGecko-tracked exchange market was found.",
+     "zh": "只找到项目方关联的区块浏览器，没有找到第三方浏览器、矿池、审计，也没有 CoinGecko 收录交易所上的交易对。"
+    }
    }
   },
   {
@@ -6251,6 +6278,20 @@
      "zh": "共识规则：只收抗量子输出"
     },
     "supports": "Consensus rule at 4e81e950: every output must be witness v3 post-quantum (ML-DSA-65 leaf, SLH-DSA fallback leaf) or OP_RETURN; mainnet permits no v2 outputs."
+   },
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-17",
+    "missing": [
+     "mainnet_90d",
+     "independent"
+    ],
+    "eligible_on": "2026-12-25",
+    "source": "https://github.com/SystemThreat/xCoin",
+    "note": {
+     "en": "Mainnet started on 26 September 2026, less than 90 days ago; only the project's own explorer was listed.",
+     "zh": "主网 2026 年 9 月 26 日上线，不满 90 天；只列出项目方自己的区块浏览器。"
+    }
    }
   },
   {
@@ -6400,7 +6441,22 @@
     "qtcchain/qtc: releases (newest v0.2.5, 20 Oct 2026), commits (default branch last changed 20 Oct 2026), all pull requests and issues read; open since the last review: #44 and #43 (docs on QTC-EVM and a base fee, not merged), #45 (mining report), #46 and #47 (dependency and CI fixes)",
     "doc/qtc-pqc-spec.md and README.md re-read: ML-DSA-44 is still the active primary algorithm, Falcon-512 still reserved, total supply and treasury allocation unchanged",
     "No independent audit or security advisory found"
-   ]
+   ],
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-17",
+    "missing": [
+     "mainnet_90d",
+     "independent",
+     "disclosure"
+    ],
+    "eligible_on": "2027-01-03",
+    "source": "https://github.com/qtcchain/qtc",
+    "note": {
+     "en": "The current chain started on 5 October 2026, less than 90 days ago; only the project's own explorer was listed and no responsible party is named.",
+     "zh": "当前链 2026 年 10 月 5 日启动，不满 90 天；只列出项目方自己的区块浏览器，也没有写明负责人。"
+    }
+   }
   },
   {
    "id": "soqucoin",
@@ -6582,6 +6638,19 @@
      "zh": "Soqucoin 文档：去掉 ECDSA"
     },
     "supports": "\"All transaction signing in Soqucoin uses Dilithium (ML-DSA-44) exclusively\"."
+   },
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-17",
+    "missing": [
+     "mainnet_90d"
+    ],
+    "eligible_on": "2027-01-11",
+    "source": "https://github.com/soqucoin/soqucoin",
+    "note": {
+     "en": "Mainnet started on 13 October 2026, less than 90 days ago.",
+     "zh": "主网 2026 年 10 月 13 日上线，不满 90 天。"
+    }
    }
   },
   {
@@ -6724,6 +6793,19 @@
      "zh": "QAN 文档：测试网 XLINK"
     },
     "supports": "XLINK documentation: ML-DSA-65 paired with secp256k1 on the public testnet."
+   },
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-17",
+    "missing": [
+     "code",
+     "mainnet_90d"
+    ],
+    "source": "https://qanplatform.com",
+    "note": {
+     "en": "The site describes the public network as testnet; the public repositories hold SDKs and the token contract, not the node.",
+     "zh": "官网显示公开网络仍是测试网；公开仓库只有 SDK 和代币合约，没有节点代码。"
+    }
    }
   },
   {
@@ -7386,8 +7468,8 @@
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
-    "en": "Dash's official plan (2026-12-05) targets ML-DSA masternode keys in Core 25.0 and new address types in 25.1; the code is merged only as never active.",
-    "zh": "Dash 官方计划（2026-12-05）目标是 Core 25.0 给主节点加 ML-DSA 密钥、25.1 加新地址类型；代码只合并为永不激活，尚无发布版本。"
+    "en": "Dash's official plan (2026-12-05) targets ML-DSA masternode keys in Core 25.0 and new address types in 25.1; the code is merged only as not active.",
+    "zh": "Dash 官方计划（2026-12-05）目标是 Core 25.0 给主节点加 ML-DSA 密钥、25.1 加新地址类型；代码只合并、尚未激活，尚无发布版本。"
    },
    "algo": {
     "en": "None yet (plan: ML-DSA for masternodes, then new address types)",
@@ -7428,8 +7510,8 @@
    },
    "latest_step": {
     "date": "2026-12-06",
-    "text": "Dash Core merged the pqai deployment as never active (pull request #8317); the 2026-12-05 plan puts ML-DSA masternode keys in Core 25.0. Nothing is released.",
-    "zh": "Dash Core 合并了永不激活的 pqai 部署（PR #8317）；2026-12-05 的计划把 ML-DSA 主节点密钥放在 Core 25.0。尚无发布版本。"
+    "text": "Dash Core merged the pqai deployment as not active (pull request #8317); the 2026-12-05 plan puts ML-DSA masternode keys in Core 25.0. Nothing is released.",
+    "zh": "Dash Core 合并了尚未激活的 pqai 部署（PR #8317）；2026-12-05 的计划把 ML-DSA 主节点密钥放在 Core 25.0。尚无发布版本。"
    },
    "milestones": [
     {
@@ -7467,9 +7549,13 @@
      "grade": "primary",
      "name": "dashpay/dash pull request #8317 merged: the pqai deployment is added with NEVER_ACTIVE. No release includes it.",
      "zh": "dashpay/dash PR #8317 合并：加入 pqai 部署，状态为 NEVER_ACTIVE。没有发布版本包含它。",
+     "news": {
+      "en": "Dash merged quantum-resistant upgrade code, switched off for now.",
+      "zh": "Dash 合并了抗量子升级代码，暂时关闭。"
+     },
      "status": {
-      "en": "Merged; never active",
-      "zh": "已合并；永不激活"
+      "en": "Merged; not active",
+      "zh": "已合并；未激活"
      },
      "source_url": "https://github.com/dashpay/dash/pull/8317",
      "verified": true,
@@ -8083,6 +8169,10 @@
      "grade": "primary",
      "name": "CIP-0206 merged (by Quantova Inc, an outside team; status Proposed).",
      "zh": "CIP-0206 合并（作者 Quantova Inc；外部团队，状态 Proposed）",
+     "news": {
+      "en": "Cardano's list added a quantum-resistance proposal (CIP-0206).",
+      "zh": "Cardano 提案库收录了一个抗量子提案（CIP-0206）。"
+     },
      "status": {
       "en": "Merged (Proposed)",
       "zh": "已合并（Proposed）"
@@ -8479,11 +8569,11 @@
      "date": "2026-07-21",
      "type": "proposal",
      "grade": "primary",
-     "name": "NEP-645 \"ML-DSA-65 Post-Quantum Transaction Signatures\" merged (Draft): opt-in, per key; validator keys are out of scope.",
-     "zh": "NEP-645「ML-DSA-65 Post-Quantum Transaction Signatures」合并（草案）：按密钥可选用；验证人密钥不在范围内。",
+     "name": "NEP-645 \"ML-DSA-65 Post-Quantum Transaction Signatures\" merged as a Draft on 2026-07-21 and marked Final since 2026-12-07: opt-in, per key; validator keys are out of scope.",
+     "zh": "NEP-645「ML-DSA-65 Post-Quantum Transaction Signatures」2026-07-21 以草案状态合并，2026-12-07 起标为 Final：按密钥可选用；验证人密钥不在范围内。",
      "status": {
-      "en": "Merged as Draft",
-      "zh": "以草案状态合并"
+      "en": "Final since 2026-12-07 (merged as Draft)",
+      "zh": "2026-12-07 起为 Final（合并时为草案）"
      },
      "source_url": "https://github.com/near/NEPs/blob/master/neps/nep-0645.md",
      "verified": true
@@ -8620,7 +8710,7 @@
     }
    ],
    "searched": [
-    "near/NEPs (cloned): grepped quantum, ML-DSA, Dilithium, Falcon, FN-DSA, SLH-DSA, SPHINCS, XMSS, Winternitz, lattice, Lamport — NEP-645 (ML-DSA-65, Draft), NEP-646 (SHA-3 host functions, Draft), NEP-655 (Universal Accounts, Draft), NEP-641 (lists ML-DSA schemas as future work)",
+    "near/NEPs (cloned): grepped quantum, ML-DSA, Dilithium, Falcon, FN-DSA, SLH-DSA, SPHINCS, XMSS, Winternitz, lattice, Lamport — NEP-645 (ML-DSA-65, Final since 2026-12-07 per commit 82c7bf5; Draft when merged), NEP-646 (SHA-3 host functions, Draft), NEP-655 (Universal Accounts, Draft), NEP-641 (lists ML-DSA schemas as future work)",
     "near/nearcore: PRs #15731 and #15878; releases 2.13.0 to 2.14.1; core/primitives-core/src/version.rs (MIN_SUPPORTED_PROTOCOL_VERSION = 85, UniversalAccounts => 88, FixMlDsaCostCharging still at nightly 157)",
     "rpc.mainnet.near.org and rpc.testnet.near.org 'status': protocol_version 88, neard 2.14.1 (2026-11-27 14:07 UTC)",
     "near/near-cli-rs, near/near-api-js, near/near-api-rs: ML-DSA support in releases and PRs (near-api-rs PR #155 still open)"
@@ -9648,6 +9738,10 @@
      "grade": "primary",
      "name": "Protocol 30 live on mainnet from ledger 65,633,432 (StellarExpert shows protocol 30 from this ledger; the ledger before it is protocol 29): Soroban contracts can verify ML-DSA-44/65/87 signatures. Classic accounts and transaction signatures are unchanged.",
      "zh": "协议版本 30 自第 65,633,432 号账本起在主网生效（StellarExpert 显示从这个账本起为协议版本 30，前一个账本为 29）：Soroban 合约可以验证 ML-DSA-44/65/87 签名。经典账户和交易签名不变。",
+     "news": {
+      "en": "Stellar's mainnet lets contracts verify quantum-resistant signatures.",
+      "zh": "Stellar 主网上，合约可以验证抗量子签名了。"
+     },
      "status": {
       "en": "Live on mainnet, contract level only (does not raise the stage)",
       "zh": "主网已上线，仅限合约层（不提升阶段）"
@@ -9859,8 +9953,8 @@
    "stage": 2,
    "stage_label": "Proposal",
    "algo": {
-    "en": "ML-DSA-44, SLH-DSA-SHA2-192s (backup key hashes only, TEP-911 draft; not used to sign transfers)",
-    "zh": "ML-DSA-44、SLH-DSA-SHA2-192s（只登记备用密钥的哈希，TEP-911 草案；不用于转账签名）"
+    "en": "ML-DSA-44, SLH-DSA-SHA2-192s (backup key hashes only, TEP-911, accepted; not used to sign transfers)",
+    "zh": "ML-DSA-44、SLH-DSA-SHA2-192s（只登记备用密钥的哈希，TEP-911 已被采纳；不用于转账签名）"
    },
    "algo_chips": [
     "fips204",
@@ -9871,8 +9965,8 @@
     "zh": "权益证明（PoS）· Catchain 2.0"
    },
    "holder_can_use_today": {
-    "en": "Not for spending: TON still checks Ed25519 signatures. A wallet can record hashes of two post-quantum backup keys on chain (TEP-911, draft), which does not change what can move the coins.",
-    "zh": "花钱还用不上：TON 仍校验 Ed25519 签名。钱包可以把两把抗量子备用密钥的哈希记到链上（TEP-911，草案），但这不改变谁能动用这些币。"
+    "en": "Not for spending: TON still checks Ed25519 signatures. A wallet can record hashes of two post-quantum backup keys on chain (TEP-911, accepted: status Active), which does not change what can move the coins.",
+    "zh": "花钱还用不上：TON 仍校验 Ed25519 签名。钱包可以把两把抗量子备用密钥的哈希记到链上（TEP-911，已被采纳，状态 Active），但这不改变谁能动用这些币。"
    },
    "note": {
     "en": "The hard-fork contingency plan of 2026-12-05 is a statement on the team's channel, and we show it without rating. TEP-911 leaves recovery to a future protocol.",
@@ -9880,8 +9974,8 @@
    },
    "four": {
     "today": {
-     "en": "Not for spending: TON still checks Ed25519 signatures. A wallet can record hashes of two post-quantum backup keys on chain (TEP-911, draft), which does not change what can move the coins.",
-     "zh": "花钱还用不上：TON 仍校验 Ed25519 签名。钱包可以把两把抗量子备用密钥的哈希记到链上（TEP-911，草案），但这不改变谁能动用这些币。"
+     "en": "Not for spending: TON still checks Ed25519 signatures. A wallet can record hashes of two post-quantum backup keys on chain (TEP-911, accepted: status Active), which does not change what can move the coins.",
+     "zh": "花钱还用不上：TON 仍校验 Ed25519 签名。钱包可以把两把抗量子备用密钥的哈希记到链上（TEP-911，已被采纳，状态 Active），但这不改变谁能动用这些币。"
     },
     "can": {
      "en": "In a wallet that supports TEP-911, record the backup key hashes. The TON Core channel names Gram Wallet and My Wallet.",
@@ -9893,13 +9987,13 @@
     }
    },
    "stage_basis": {
-    "en": "TEP-911, merged as a draft, lets wallets record hashes of post-quantum backup keys on chain. It defines no recovery protocol; transfers still use Ed25519.",
-    "zh": "TEP-911 已作为草案合并：钱包可把抗量子备用密钥的哈希记到链上；它没有定义恢复协议，转账仍用 Ed25519。"
+    "en": "TEP-911, accepted (status: Active), lets wallets record hashes of post-quantum backup keys on chain. It defines no recovery protocol; transfers still use Ed25519.",
+    "zh": "TEP-911 已被采纳（状态 Active）：钱包可把抗量子备用密钥的哈希记到链上；它没有定义恢复协议，转账仍用 Ed25519。"
    },
    "latest_step": {
     "date": "2026-12-16",
-    "text": "TEP-911, post-quantum backup commitments for TON wallets, was merged as a draft.",
-    "zh": "TEP-911 作为草案合并：TON 钱包可登记抗量子备用密钥。"
+    "text": "TEP-911, post-quantum backup commitments for TON wallets, was merged and accepted (status: Active) on 2026-12-16.",
+    "zh": "TEP-911 于 2026-12-16 合并并被采纳（状态 Active）：TON 钱包可登记抗量子备用密钥。"
    },
    "milestones": [
     {
@@ -9922,11 +10016,15 @@
      "grade": "primary",
      "name": "TEP-911 \"Post-Quantum Backup Commitments for TON Wallets\" merged: a wallet derives ML-DSA-44 and SLH-DSA-SHA2-192s backup keys from its recovery phrase and records their hashes on chain.",
      "zh": "TEP-911 合并：钱包从助记词派生 ML-DSA-44 和 SLH-DSA-SHA2-192s 备用密钥，把哈希记到链上。",
-     "status": {
-      "en": "Draft; merged by pull request #622",
-      "zh": "草案；通过 PR #622 合并"
+     "news": {
+      "en": "TON accepted TEP-911 for quantum-resistant backup keys.",
+      "zh": "TON 采纳了抗量子备用密钥的 TEP-911。"
      },
-     "source_url": "https://github.com/ton-blockchain/TEPs/blob/eddaec002e466f108682b075507a0cd039d1c79f/text/0911-post-quantum-backup-commitments.md",
+     "status": {
+      "en": "Accepted (status: Active); merged by pull request #622",
+      "zh": "已被采纳（状态 Active）；通过 PR #622 合并"
+     },
+     "source_url": "https://github.com/ton-blockchain/TEPs/blob/bcda2ece4e4c793bbcc2adc02b53a07af1a17890/text/0911-post-quantum-backup-commitments.md",
      "extra_sources": [
       "https://github.com/ton-blockchain/TEPs/pull/622",
       "https://t.me/toncore/141"
@@ -9942,7 +10040,8 @@
     "Web search for TON Core / TON Foundation post-quantum statements — none found",
     "Ticker: CoinGecko API returns name 'Gram (prev. Toncoin)', symbol 'gram'",
     "2026-12-16: t.me/toncore posts 138 (2026-12-03, 'currently evaluating existing post-quantum algorithms', not a roadmap) and 139 (2026-12-05, the plan) read",
-    "2026-12-17: TEP-911 read at eddaec0 and t.me/toncore post 141 (2026-12-16) read"
+    "2026-12-17: TEP-911 read at eddaec0 and t.me/toncore post 141 (2026-12-16) read",
+    "2026-12-17: TEP-911 status read again on master: \"status: Active\" since commit bcda2ec (2026-12-16 12:25 UTC, ten minutes after the merge); TEP-1: a TEP becomes Active when the reviewers accept it. Earlier text called it a draft, which was wrong"
    ],
    "sources": [
     "https://github.com/ton-blockchain/TEPs",
@@ -9950,7 +10049,7 @@
     "https://github.com/ton-blockchain/docs",
     "https://github.com/ton-blockchain/ton/releases/tag/v2026.11",
     "https://t.me/toncore/139",
-    "https://github.com/ton-blockchain/TEPs/blob/eddaec002e466f108682b075507a0cd039d1c79f/text/0911-post-quantum-backup-commitments.md",
+    "https://github.com/ton-blockchain/TEPs/blob/bcda2ece4e4c793bbcc2adc02b53a07af1a17890/text/0911-post-quantum-backup-commitments.md",
     "https://t.me/toncore/141"
    ],
    "network": {
@@ -10048,18 +10147,18 @@
     }
    ],
    "basis_cite": {
-    "url": "https://github.com/ton-blockchain/TEPs/blob/eddaec002e466f108682b075507a0cd039d1c79f/text/0911-post-quantum-backup-commitments.md",
+    "url": "https://github.com/ton-blockchain/TEPs/blob/bcda2ece4e4c793bbcc2adc02b53a07af1a17890/text/0911-post-quantum-backup-commitments.md",
     "label": {
      "en": "TEP-911 text",
      "zh": "TEP-911 正文"
     },
-    "supports": "TEP-911 header: \"status: Draft\", \"type: Core\"; the summary says it does not define a recovery protocol."
+    "supports": "TEP-911 header: \"status: Active\", \"type: Core\"; the summary says it does not define a recovery protocol."
    },
    "migration": {
     "value": "unknown",
     "en": "No way to move funds to post-quantum keys is defined yet; TEP-911 says a future recovery protocol could use the recorded hashes.",
     "zh": "还没有把资金转到抗量子密钥的办法；TEP-911 称将来的恢复协议可以使用已登记的哈希。",
-    "source_url": "https://github.com/ton-blockchain/TEPs/blob/eddaec002e466f108682b075507a0cd039d1c79f/text/0911-post-quantum-backup-commitments.md",
+    "source_url": "https://github.com/ton-blockchain/TEPs/blob/bcda2ece4e4c793bbcc2adc02b53a07af1a17890/text/0911-post-quantum-backup-commitments.md",
     "grade": "primary",
     "date": "2026-12-16",
     "source_label": {
@@ -10216,6 +10315,10 @@
      "grade": "primary",
      "name": "Mainnet turns on ML-DSA-65 account signatures: from epoch 1336, protocol 145 allows them alone and as multisig members (mainnet GraphQL read on 9 Dec 2026: protocol 145, mldsa65_auth true; epoch 1335 ran 144 with it off).",
      "zh": "主网开启 ML-DSA-65 账户签名：第 1336 纪元起的协议版本 145 允许单签和多签成员使用（2026-12-09 读主网 GraphQL：协议 145，mldsa65_auth 为 true；第 1335 纪元为协议 144、未开启）。",
+     "news": {
+      "en": "Sui switched on quantum-resistant account signatures on mainnet.",
+      "zh": "Sui 主网开启了抗量子账户签名。"
+     },
      "status": {
       "en": "Live on mainnet; opt-in",
       "zh": "主网已上线，可选"
@@ -11502,6 +11605,10 @@
      "grade": "primary",
      "name": "Pull request #2263 merged into main",
      "zh": "PR #2263 已合并进 main",
+     "news": {
+      "en": "Cronos merged quantum-resistant validator key code, switched off.",
+      "zh": "Cronos 合并了抗量子验证者密钥代码，暂时关闭。"
+     },
      "status": {
       "en": "Merged to main; unreleased",
       "zh": "已合并到 main；未发布"
@@ -13615,6 +13722,20 @@
    "layer": "L1",
    "coingecko_id": null,
    "mcap_rank": null,
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-17",
+    "missing": [
+     "mainnet_90d",
+     "independent"
+    ],
+    "eligible_on": "2026-12-20",
+    "source": "https://github.com/Splendor-Protocol/splendor-quantum-blockchain",
+    "note": {
+     "en": "The repository states the chain was re-minted on 21 September 2026, less than 90 days ago; it also states there is no third-party audit.",
+     "zh": "仓库说明该链于 2026 年 9 月 21 日重新铸造，不满 90 天；仓库也写明没有第三方审计。"
+    }
+   },
    "stage": 5,
    "stage_label": "Mainnet default",
    "algo": {
@@ -13881,6 +14002,18 @@
    "layer": "L1",
    "coingecko_id": null,
    "mcap_rank": null,
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-17",
+    "missing": [
+     "independent"
+    ],
+    "source": "https://qbit.org",
+    "note": {
+     "en": "Only the project's own explorer was found; no pool's own site, audit or CoinGecko-tracked exchange market was found.",
+     "zh": "只找到项目方自己的区块浏览器，没有找到矿池自己的公开支持、审计，也没有 CoinGecko 收录交易所上的交易对。"
+    }
+   },
    "stage": 5,
    "stage_label": "Mainnet default",
    "algo": {
@@ -14107,6 +14240,19 @@
    "layer": "L1",
    "coingecko_id": null,
    "mcap_rank": null,
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-17",
+    "missing": [
+     "independent",
+     "disclosure"
+    ],
+    "source": "https://discrete.cash/",
+    "note": {
+     "en": "Only the project's own explorer was found, and no responsible party is named; the site states a 5% treasury reserve and no ICO or private sale.",
+     "zh": "只找到项目方自己的区块浏览器，也没有写明负责人；官网写有 5% 国库预留、无 ICO 和私募。"
+    }
+   },
    "stage": 5,
    "stage_label": "Mainnet default",
    "algo": {
@@ -14297,6 +14443,18 @@
    "layer": "L1",
    "coingecko_id": null,
    "mcap_rank": null,
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-17",
+    "missing": [
+     "independent"
+    ],
+    "source": "https://github.com/dilithion/dilithion",
+    "note": {
+     "en": "Only the project's own explorer was found; no pool, audit or CoinGecko-tracked exchange market was found.",
+     "zh": "只找到项目方自己的区块浏览器，没有找到矿池、审计，也没有 CoinGecko 收录交易所上的交易对。"
+    }
+   },
    "stage": 5,
    "stage_label": "Mainnet default",
    "algo": {
@@ -14722,6 +14880,19 @@
    "layer": "L1",
    "coingecko_id": null,
    "mcap_rank": null,
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-17",
+    "missing": [
+     "independent",
+     "disclosure"
+    ],
+    "source": "https://aere.network/",
+    "note": {
+     "en": "The 10 validators are run by the Foundation, no third-party audit is stated, and the site does not name the responsible entity or state the team allocation.",
+     "zh": "10 个验证节点都由基金会运行，官网写明尚无第三方审计，也没有写明负责主体和团队留币。"
+    }
+   },
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "algo": {
@@ -14918,6 +15089,18 @@
    "layer": "L1",
    "coingecko_id": "qorechain",
    "mcap_rank": null,
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-17",
+    "missing": [
+     "code"
+    ],
+    "source": "https://github.com/qorechain/qorechain-core",
+    "note": {
+     "en": "The repository README states its community build refuses to start with the mainnet genesis; joining mainnet needs the release binary.",
+     "zh": "仓库说明其社区版构建无法用主网创世块启动；加入主网需要使用发布的二进制文件。"
+    }
+   },
    "stage": 5,
    "stage_label": "Mainnet default",
    "algo": {
@@ -15404,12 +15587,12 @@
    "pinyin": [],
    "ticker": "QAU",
    "kind": "native",
-   "network_status": "testnet",
+   "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": null,
    "mcap_rank": null,
-   "stage": 2,
-   "stage_label": "Proposal",
+   "stage": 5,
+   "stage_label": "Mainnet default",
    "algo": {
     "en": "Dilithium3, the round-3 version (not the FIPS 204 ML-DSA-65 standard), for transactions and consensus; Kyber768 between nodes",
     "zh": "Dilithium3（第三轮版本，不是 FIPS 204 定稿的 ML-DSA-65），用于交易和共识；节点之间用 Kyber768"
@@ -15422,41 +15605,54 @@
     "zh": "权益证明（PoS）· QPOS"
    },
    "holder_can_use_today": {
-    "en": "No holder transfer could be confirmed. The project's own node (chain ID 1668) has produced blocks since its genesis on 2026-09-07, but the 20 blocks sampled on 2026-11-28 held no transactions. The public testnet endpoints are down, and the project contradicts itself on whether the mainnet is live.",
-    "zh": "无法确认持币人能转账。项目自己运行的节点（链 ID 1668）自 2026-09-07 创世起一直在出块，但 2026-11-28 抽样的 20 个区块都没有交易。公开测试网端点不通，主网是否上线，项目自己的说法互相矛盾。"
+    "en": "Yes, by the only way the node accepts: every transaction is signed with Dilithium3 (round-3 version). A mainnet transaction of 2026-12-15 (block 535,877) carries 1,000 QAU and the signature type 'dilithium3'. All the transactions we read came from one address (nonce 84), so we cannot say that holders other than the project use it.",
+    "zh": "可以，也是节点唯一接受的方式：每笔交易都用 Dilithium3（第三轮版本）签名。2026-12-15 的一笔主网交易（区块 535,877）转移 1,000 QAU，签名类型为 dilithium3。我们读到的交易都来自同一个地址（nonce 84），所以不能说明项目方以外的持币人在使用。"
    },
    "note": {
-    "en": "The author calls it an independent developer's technical exploration project. The project's documents name ML-DSA-65 (FIPS 204), but on the transaction path the code uses round-3 Dilithium (circl sign/dilithium/mode3, which the code itself calls Dilithium3Legacy); ML-DSA-65 is used only for wallet threshold signing. The consensus shown is the testnet's.",
-    "zh": "作者自称这是独立开发者的技术探索项目。项目文档写的是 ML-DSA-65（FIPS 204），但交易路径上的代码用的是第三轮 Dilithium（circl 的 sign/dilithium/mode3，代码里自己叫 Dilithium3Legacy）；ML-DSA-65 只用在钱包门限签名上。所列共识为测试网的共识。"
+    "en": "The author calls it an independent, maintainer-led project. The documents name ML-DSA-65, but the transaction path uses round-3 Dilithium3 (circl sign/dilithium/mode3), which is not the FIPS 204 format (3,293-byte vs 3,309-byte signatures, per the README).",
+    "zh": "作者称这是独立的、由维护者主导的项目。文档写的是 ML-DSA-65，但交易路径用的是第三轮 Dilithium3（circl 的 sign/dilithium/mode3），不是 FIPS 204 格式（据 README，签名 3,293 字节对 3,309 字节）。"
    },
    "four": {
     "today": {
-     "en": "No holder transfer could be confirmed. The project's own node (chain ID 1668) has produced blocks since its genesis on 2026-09-07, but the 20 blocks sampled on 2026-11-28 held no transactions. The public testnet endpoints are down, and the project contradicts itself on whether the mainnet is live.",
-     "zh": "无法确认持币人能转账。项目自己运行的节点（链 ID 1668）自 2026-09-07 创世起一直在出块，但 2026-11-28 抽样的 20 个区块都没有交易。公开测试网端点不通，主网是否上线，项目自己的说法互相矛盾。"
+     "en": "Yes, by the only way the node accepts: every transaction is signed with Dilithium3 (round-3 version). A mainnet transaction of 2026-12-15 (block 535,877) carries 1,000 QAU and the signature type 'dilithium3'. All the transactions we read came from one address (nonce 84), so we cannot say that holders other than the project use it.",
+     "zh": "可以，也是节点唯一接受的方式：每笔交易都用 Dilithium3（第三轮版本）签名。2026-12-15 的一笔主网交易（区块 535,877）转移 1,000 QAU，签名类型为 dilithium3。我们读到的交易都来自同一个地址（nonce 84），所以不能说明项目方以外的持币人在使用。"
     },
     "watch": {
-     "en": "The project contradicts itself on the mainnet: release v0.1.0 calls chain ID 1668 the mainnet, while the README and the network guide say its launch has not been announced. Network readings come only from the project's own node.",
-     "zh": "项目对主网的说法互相矛盾：v0.1.0 发布说明把链 ID 1668 称为主网，而 README 和网络指南写的是主网上线尚未宣布。网络数据只来自项目自己运行的节点。"
+     "en": "The project contradicts itself: the README says mainnet is running, while docs/NETWORK.md still says it is in the testnet phase and that launch status will be announced. All network data comes from the project's own node and explorer; the six validators are run by the team. The node RPC cuts public keys and signatures short, so we could not read a full signature, and block signatures could not be read from the public RPC.",
+     "zh": "项目说法互相矛盾：README 写主网在运行，docs/NETWORK.md 仍写处于测试网阶段、主网上线状态会另行公布。所有网络数据都来自项目自己的节点和浏览器；6 个验证节点由团队运行。节点 RPC 把公钥和签名截短显示，我们读不到完整签名，公开 RPC 也读不到区块签名。"
     },
     "can": {
-     "en": "An experimental project: the node can be built from source and run for testing.",
-     "zh": "实验项目：可从源码编译节点、运行测试。"
+     "en": "The node can be built from source; the wallet SDKs for Go and TypeScript derive Dilithium3 keys. No public staking and no exchange listing.",
+     "zh": "可从源码编译节点；Go 和 TypeScript 钱包 SDK 能派生 Dilithium3 密钥。没有公开质押，没有交易所上架。"
     },
     "next": {
-     "en": "An official mainnet announcement or a public testnet that answers, and a switch of the signing code to FIPS 204 ML-DSA.",
-     "zh": "官方的主网公告或能访问的公开测试网，以及签名代码换成 FIPS 204 的 ML-DSA。"
+     "en": "Open validator onboarding, an outside explorer or node, an audit, and a switch to FIPS 204 ML-DSA.",
+     "zh": "开放验证节点、第三方浏览器或节点、外部审计，以及换成 FIPS 204 的 ML-DSA。"
     }
    },
    "stage_basis": {
-    "en": "The core developer's whitepaper, backed by node code, requires Dilithium3 for every signature, but no holder transfer could be confirmed on any network, so it stays at stage 2.",
-    "zh": "核心开发者的白皮书规定所有签名都用 Dilithium3，节点代码也印证了这一点，但在任何网络上都无法确认持币人能转账，所以停在阶段 2。"
+    "en": "On mainnet (chain ID 1668), a transaction moving 1,000 QAU is signed with Dilithium3, and the node accepts no other signature type.",
+    "zh": "主网（链 ID 1668）上有一笔转移 1,000 QAU 的交易用 Dilithium3 签名，节点不接受别的签名类型。"
    },
    "latest_step": {
-    "date": "2026-11-23",
-    "text": "Release v0.1.0 of the node, which its notes call the mainnet (chain ID 1668) release. The README still says the project is in a testnet phase.",
-    "zh": "节点发布 v0.1.0，发布说明称之为主网（链 ID 1668）版本。README 仍写项目处于测试网阶段。"
+    "date": "2026-12-15",
+    "text": "A Dilithium3-signed mainnet transaction moving 1,000 QAU (block 535,877, chain ID 1668), read from the project's RPC and explorer on 2026-12-17.",
+    "zh": "主网上一笔 Dilithium3 签名、转移 1,000 QAU 的交易（区块 535,877，链 ID 1668），2026-12-17 从项目的 RPC 和浏览器读取。"
    },
    "milestones": [
+    {
+     "date": "2026-09-07",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "Mainnet genesis block (chain ID 1668), read from the project's RPC: block 0 is dated 2026-09-07 21:20 UTC.",
+     "zh": "主网创世块（链 ID 1668），从项目 RPC 读取：区块 0 时间为 2026-09-07 21:20 UTC。",
+     "status": {
+      "en": "Live, project-run",
+      "zh": "运行中（项目方运行）"
+     },
+     "source_url": "https://rpc.quantaureum.com",
+     "verified": true
+    },
     {
      "date": "2026-09-14",
      "type": "code",
@@ -15495,19 +15691,32 @@
      },
      "source_url": "https://github.com/Quantaureum/qau/releases/tag/v0.1.0",
      "verified": true
+    },
+    {
+     "date": "2026-12-15",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "Mainnet transactions signed with Dilithium3: an approve call at block 535,876 and a 1,000 QAU deposit at block 535,877 (signature type dilithium3).",
+     "zh": "主网出现 Dilithium3 签名的交易：区块 535,876 的授权调用，以及区块 535,877 的 1,000 QAU 存入（签名类型 dilithium3）。",
+     "status": {
+      "en": "On chain",
+      "zh": "已上链"
+     },
+     "source_url": "https://quantaureum.com/explorer/tx/0x609de20344ce2ebb74db8d6523f74f0c578da75b5f47494639257cb9b9a2ac6d/",
+     "verified": true
     }
    ],
    "unverified": [
     {
      "claim": {
-      "en": "\"ECDSA is disabled and there is no classical fallback.\"",
-      "zh": "「ECDSA 已禁用，没有经典回退。」"
+      "en": "\"Protocol-level authorization accepts no ECDSA, BLS or Ed25519 signature for transactions, blocks, votes or checkpoints.\"",
+      "zh": "「协议层授权不接受交易、区块、投票或检查点的 ECDSA、BLS、Ed25519 签名。」"
      },
      "reason": {
-      "en": "README statement; not checked on a running network.",
-      "zh": "README 中的说法；未在运行中的网络上核实。"
+      "en": "README statement; the transaction type in the code carries only Dilithium3 fields, but we sent no ECDSA transaction to test rejection, and block and vote signatures could not be read from the public RPC.",
+      "zh": "README 中的说法；代码里的交易类型只有 Dilithium3 字段，但我们没有发送 ECDSA 交易测试拒绝，区块和投票签名也读不到公开 RPC。"
      },
-     "url": "https://github.com/Quantaureum/qau/blob/b8734aaddda799edbef11955f4f5759ebb959b8f/README.md#L7"
+     "url": "https://github.com/Quantaureum/qau/blob/acccfdca85f68025bf5fe0cb660be7e7b97d901e/README.md"
     },
     {
      "claim": {
@@ -15525,7 +15734,11 @@
     "Quantaureum/qau at b8734aa: README.md, README.en.md, docs/NETWORK.md, docs/WHITEPAPER.md, types/quantum_transaction.go, encoding/transaction_authorization.go, crypto/sign.go, verify.go, generate.go, signature_algorithm.go, node/tmldsa_reshare_runner_v1.go, go.mod (cloudflare/circl v1.6.3)",
     "GitHub releases of Quantaureum/qau (v0.1.0, 2026-11-23)",
     "Endpoints in docs/NETWORK.md on 2026-11-28: the project's own node rpc.quantaureum.com (chain ID 1668, genesis 2026-09-07, 20 sampled blocks with no transactions); the testnet endpoint and faucet (HTTP 502 and 404); quantaureum.com (HTTP 500)",
-    "CoinGecko search 'quantaureum': no listing"
+    "CoinGecko search 'quantaureum': no listing",
+    "2026-12-17: rpc.quantaureum.com eth_chainId (0x684), eth_getBlockByNumber (block 0: 2026-09-07 21:20 UTC; latest 539,657), eth_getTransactionByHash for 5 transactions in blocks 535,862-535,877 (all from 0x619ed75f…bf6da, signatureType dilithium3; public key and signature fields are cut short by the RPC)",
+    "2026-12-17: quantaureum.com/explorer (block 535,876 and its transaction page: 'Signature type dilithium3'; 'Total transactions 39+', index 37%)",
+    "2026-12-17: Quantaureum/qau README.md at acccfdc (network table: mainnet 'Running') and docs/NETWORK.md (still says 'testnet phase'); types/quantum_transaction.go and encoding/transaction_authorization.go (Dilithium3-only key and signature fields)",
+    "2026-12-17: qau_* RPC methods (block signatures) return 'authentication required'"
    ],
    "network": {
     "probe": {
@@ -15536,16 +15749,20 @@
     "block_interval_source": null,
     "source_kind": "project",
     "view_url": "https://quantaureum.com/explorer/",
-    "probe_source": "Checked 2026-12-10: the project's RPC reports block 163,375 from 2026-09-30; the project's explorer page reads the same network and no independent source was found, so the chain is not called stopped."
+    "probe_source": "Checked 2026-12-17: the project's RPC (chain ID 0x684 = 1668) reports block 539,657 from 2026-12-17 04:52 UTC; the project's explorer reads the same network; no independent source was found."
    },
    "code": {
-    "repo": "Quantaureum/qau"
+    "repo": "Quantaureum/qau",
+    "note": {
+     "en": "Mainnet chain ID 1668 and genesis time match the README network table; the node build was not matched to the running binary.",
+     "zh": "主网链 ID 1668 和创世时间与 README 网络表一致；未把节点构建与运行中的程序对应起来。"
+    }
    },
-   "last_reviewed": "2026-12-09",
+   "last_reviewed": "2026-12-17",
    "migration": {
     "value": "native",
-    "en": "Native chain: in the node code every transaction carries a Dilithium3 signature from genesis, so there are no classical-key coins to move.",
-    "zh": "原生链：节点代码里每笔交易从创世起都带 Dilithium3 签名，没有传统密钥下的币需要迁移。",
+    "en": "Native chain: the node's transaction type has only Dilithium3 key and signature fields, so there are no classical-key coins to move. Whether this held from genesis could not be checked, because the RPC does not return historical state.",
+    "zh": "原生链：节点的交易类型只有 Dilithium3 的公钥和签名字段，没有传统密钥下的币需要迁移。是否从创世起就是这样无法核对，因为 RPC 不返回历史状态。",
     "source_url": "https://github.com/Quantaureum/qau/blob/b8734aaddda799edbef11955f4f5759ebb959b8f/encoding/transaction_authorization.go#L15-L30",
     "grade": "primary"
    },
@@ -15566,6 +15783,19 @@
      "zh": "Quantaureum 白皮书（节点代码库）"
     },
     "supports": "Whitepaper in the node repository: Dilithium3 for block, attestation and transaction signatures."
+   },
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-17",
+    "missing": [
+     "independent",
+     "disclosure"
+    ],
+    "source": "https://github.com/Quantaureum/qau",
+    "note": {
+     "en": "Mainnet genesis was on 7 September 2026; the six validators are team-operated, only the project's own explorer was found, and no responsible person is named.",
+     "zh": "主网创世块是 2026 年 9 月 7 日；6 个验证节点由团队运行，只找到项目方自己的区块浏览器，也没有写明负责人。"
+    }
    }
   },
   {
@@ -16216,6 +16446,10 @@
      "grade": "primary",
      "name": "Feature 107 switched on in the testnet",
      "zh": "功能 107 在测试网打开",
+     "news": {
+      "en": "Aptos turned on a quantum-resistant account type on its test network.",
+      "zh": "Aptos 在测试网打开了抗量子账户类型。"
+     },
      "status": {
       "en": "Enabled on testnet; off on mainnet",
       "zh": "测试网已启用；主网关闭"
@@ -16631,6 +16865,10 @@
      "grade": "primary",
      "name": "cosmos-sdk fork pull request #317: ML-DSA-65 accounts",
      "zh": "cosmos-sdk 分支 PR #317：ML-DSA-65 账户",
+     "news": {
+      "en": "Celestia's library fork merged quantum-resistant (ML-DSA-65) accounts.",
+      "zh": "Celestia 的开发库分支合并了抗量子（ML-DSA-65）账户。"
+     },
      "status": {
       "en": "Merged into the fork's main on 2026-12-11",
       "zh": "2026-12-11 合并进该分支的 main"
@@ -17927,6 +18165,10 @@
      "grade": "primary",
      "name": "MIP-27 ML-DSA signature verification precompiles",
      "zh": "MIP-27 ML-DSA 签名验证预编译",
+     "news": {
+      "en": "Monad proposed quantum-resistant signature checks for contracts (MIP-27).",
+      "zh": "Monad 提出了让合约验证抗量子签名的提案（MIP-27）。"
+     },
      "status": {
       "en": "Draft; merged by pull request #132",
       "zh": "草案；通过 PR #132 合并"
@@ -19518,6 +19760,10 @@
      "grade": "primary",
      "name": "AEP-97 Quantum Proofing Akash",
      "zh": "AEP-97 Quantum Proofing Akash",
+     "news": {
+      "en": "Akash proposed quantum-resistant account keys (AEP-97), aiming for March 2027.",
+      "zh": "Akash 提出了抗量子账户密钥提案（AEP-97），目标 2027 年 3 月。"
+     },
      "status": {
       "en": "Draft; merged by pull request #148; target 2027-03-31",
       "zh": "草案；通过 PR #148 合并；目标日期 2027-03-31"
@@ -19797,6 +20043,20 @@
    "layer": "L1",
    "coingecko_id": null,
    "mcap_rank": null,
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-17",
+    "missing": [
+     "mainnet_90d",
+     "independent"
+    ],
+    "eligible_on": "2027-02-01",
+    "source": "https://github.com/genoryn/genoryn",
+    "note": {
+     "en": "Mainnet started on 3 November 2026, less than 90 days ago; the repository states no exchange trading and no full independent audit yet.",
+     "zh": "主网 2026 年 11 月 3 日上线，不满 90 天；仓库写明未在交易所交易，也还没有完整的独立审计。"
+    }
+   },
    "stage": 5,
    "stage_label": "Mainnet default",
    "stage_basis": {
@@ -19981,6 +20241,18 @@
    "layer": "L1",
    "coingecko_id": "neptune-privacy",
    "mcap_rank": null,
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-17",
+    "missing": [
+     "disclosure"
+    ],
+    "source": "https://neptune.io/",
+    "note": {
+     "en": "The site states a premine with half of it locked, but names no person or entity responsible for it.",
+     "zh": "官网写有预挖、其中一半锁定，但没有写明由哪个人或主体负责。"
+    }
+   },
    "stage": 5,
    "stage_label": "Mainnet default",
    "stage_basis": {
@@ -20540,6 +20812,18 @@
    "layer": "L1",
    "coingecko_id": null,
    "mcap_rank": null,
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-17",
+    "missing": [
+     "mainnet_90d"
+    ],
+    "source": "https://api.kvanta5.live/block/215775",
+    "note": {
+     "en": "Mainnet started on 29 May 2026, but the latest block on the public API is height 215,775 from 11 December 2026 and no newer block was found on 17 December 2026.",
+     "zh": "主网 2026 年 5 月 29 日上线，但公开接口上最新区块是 2026 年 12 月 11 日的第 215,775 块，2026 年 12 月 17 日查询时没有更新的区块。"
+    }
+   },
    "stage": 5,
    "stage_label": "Mainnet default",
    "stage_basis": {
@@ -20770,6 +21054,20 @@
    "layer": "L1",
    "coingecko_id": null,
    "mcap_rank": null,
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-17",
+    "missing": [
+     "mainnet_90d",
+     "independent"
+    ],
+    "eligible_on": "2027-03-01",
+    "source": "https://explorer.mercaturacore.com/block/1",
+    "note": {
+     "en": "Mainnet started on 1 December 2026, less than 90 days ago; only the project's own explorer was found.",
+     "zh": "主网 2026 年 12 月 1 日上线，不满 90 天；只找到项目方自己的区块浏览器。"
+    }
+   },
    "stage": 5,
    "stage_label": "Mainnet default",
    "stage_basis": {
@@ -20969,6 +21267,20 @@
    "layer": "L1",
    "coingecko_id": "asentum",
    "mcap_rank": null,
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-17",
+    "missing": [
+     "code",
+     "mainnet_90d",
+     "independent"
+    ],
+    "source": "https://asentum.com",
+    "note": {
+     "en": "The site describes a public testnet before mainnet launch; the public repositories do not include the node.",
+     "zh": "官网写明目前是公开测试网、主网尚未上线；公开仓库里没有节点代码。"
+    }
+   },
    "stage": 2,
    "stage_label": "Proposal",
    "stage_basis": {
@@ -21175,6 +21487,20 @@
    "layer": "L1",
    "coingecko_id": null,
    "mcap_rank": null,
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-17",
+    "missing": [
+     "code",
+     "mainnet_90d",
+     "independent"
+    ],
+    "source": "https://www.bitrue.com/blog/what-is-retium-rtm",
+    "note": {
+     "en": "A November 2026 article states Retium remains in its public testnet phase; only an SDK was found in public code.",
+     "zh": "2026 年 11 月的报道称 Retium 仍处于公开测试网阶段；公开代码里只找到 SDK。"
+    }
+   },
    "stage": 2,
    "stage_label": "Proposal",
    "stage_basis": {
@@ -21443,6 +21769,18 @@
    "layer": "L1",
    "coingecko_id": null,
    "mcap_rank": null,
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-17",
+    "missing": [
+     "independent"
+    ],
+    "source": "https://github.com/q-bitx/Source-",
+    "note": {
+     "en": "Explorer and pool directory are project-linked; no audit or CoinGecko-tracked exchange market was found.",
+     "zh": "区块浏览器和矿池目录都是项目方关联的；没有找到审计，也没有 CoinGecko 收录交易所上的交易对。"
+    }
+   },
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "stage_basis": {
@@ -21633,6 +21971,21 @@
    "layer": "L1",
    "coingecko_id": null,
    "mcap_rank": null,
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-17",
+    "missing": [
+     "mainnet_90d",
+     "independent",
+     "disclosure"
+    ],
+    "eligible_on": "2027-02-25",
+    "source": "https://pqch.org/",
+    "note": {
+     "en": "Mainnet started on 27 November 2026, less than 90 days ago; only the project's own explorer was listed and the site names no responsible party or allocation.",
+     "zh": "主网 2026 年 11 月 27 日上线，不满 90 天；只列出项目方自己的区块浏览器，官网也没有写明负责人和币的分配。"
+    }
+   },
    "stage": 5,
    "stage_label": "Mainnet default",
    "stage_basis": {
@@ -21955,6 +22308,23 @@
    "layer": "L1",
    "coingecko_id": null,
    "mcap_rank": null,
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-17",
+    "missing": [
+     "code",
+     "mainnet_90d",
+     "independent",
+     "represents",
+     "disclosure"
+    ],
+    "eligible_on": "2027-02-11",
+    "source": "https://github.com/Balance0014/post-quantum-blockchains/issues/29",
+    "note": {
+     "en": "Mainnet started on 13 November 2026, less than 90 days ago; the running node could not be matched to the published code, there is one project-run validator and no external audit, and the submitter has not placed the verification line.",
+     "zh": "主网 2026 年 11 月 13 日上线，不满 90 天；运行中的节点无法对应到公开代码，只有一个项目方运行的验证节点、没有外部审计，提交人也还没有放置验证语。"
+    }
+   },
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "algo": {
@@ -22144,6 +22514,270 @@
     },
     "supports": "The ante signature check accepts ML-DSA-44 public keys next to secp256k1 (patch to cosmos/evm v0.7.3, pinned commit)."
    }
+  },
+  {
+   "id": "aztec",
+   "name": "Aztec",
+   "zh_name": null,
+   "aliases": [
+    "Aztec Network",
+    "Aztec Alpha"
+   ],
+   "pinyin": [],
+   "ticker": "AZTEC",
+   "kind": "upgrading",
+   "network_status": "mainnet",
+   "layer": "L2",
+   "coingecko_id": "aztec",
+   "mcap_rank": null,
+   "stage": 2,
+   "stage_label": "Proposal",
+   "stage_basis": {
+    "en": "AZIP-8, a Core proposal to store public-key hashes against harvest-now attacks, is merged as Accepted; account signatures are still Schnorr or ECDSA, with no post-quantum option.",
+    "zh": "AZIP-8 是核心提案，改为存公钥哈希来防「先收集、后破解」，已并入提案库（状态 Accepted）；账户签名仍是 Schnorr 或 ECDSA，没有抗量子选项。"
+   },
+   "basis_cite": {
+    "url": "https://github.com/AztecProtocol/governance/blob/a52c43714b0d049a30ae6ff7ced7afcc948e65d9/AZIPs/azip-8.md",
+    "label": {
+     "en": "AZIP-8 text",
+     "zh": "AZIP-8 正文"
+    },
+    "supports": "AZIP-8 as merged in the governance repository, status Accepted, category Core, on public-key hashes against harvest attacks."
+   },
+   "algo": {
+    "en": "None post-quantum; Schnorr or ECDSA accounts",
+    "zh": "没有抗量子签名；账户用 Schnorr 或 ECDSA"
+   },
+   "algo_chips": [
+    "none"
+   ],
+   "consensus": {
+    "en": "Layer 2 rollup",
+    "zh": "二层 Rollup"
+   },
+   "holder_can_use_today": {
+    "en": "Nothing post-quantum at the protocol level: the default account signs with Schnorr and an ECDSA account is also provided. We found no post-quantum signature account in the official repositories.",
+    "zh": "协议层没有：默认账户用 Schnorr 签名，另有 ECDSA 账户。我们在官方代码库里没有找到抗量子签名的账户。"
+   },
+   "note": {
+    "en": "Every Aztec account is a contract, so an app could in principle write a post-quantum signature account; we found none in the official repositories. Hashing most public keys (AZIP-8) is not a post-quantum scheme, and the incoming viewing key is still a curve point. The Foundation's post of 15 October 2026 says account addresses, validator attestations and proofs still rely on elliptic curves, and sets a full migration target of end of 2030. Code for hybrid ECDH and ML-KEM-768 message encryption is on the main branch of the node repository, not in release 6.2.0 or earlier; it protects message privacy and signs nothing.",
+    "zh": "Aztec 的每个账户都是合约，所以应用原则上可以自己写抗量子签名账户；我们在官方代码库里没有找到。给大部分公钥存哈希（AZIP-8）不是抗量子方案，接收方查看公钥仍是曲线上的点。基金会 2026-10-15 的文章称，账户地址、验证者签名和证明仍依赖椭圆曲线，并把完整迁移的目标定在 2030 年底。ECDH 加 ML-KEM-768 的混合消息加密代码在节点仓库的主分支上，不在 6.2.0 及更早的发布版里；它保护消息隐私，不做签名。"
+   },
+   "four": {
+    "today": {
+     "en": "Nothing post-quantum at the protocol level: the default account signs with Schnorr and an ECDSA account is also provided.",
+     "zh": "协议层没有：默认账户用 Schnorr 签名，另有 ECDSA 账户。"
+    },
+    "watch": {
+     "en": "The ML-KEM-768 message code is on the main branch only; check whether a release carries it.",
+     "zh": "ML-KEM-768 消息加密代码只在主分支上；看是否有发布版带上它。"
+    },
+    "can": {
+     "en": "No post-quantum option exists on Aztec today.",
+     "zh": "目前 Aztec 上没有抗量子选项。"
+    },
+    "next": {
+     "en": "A post-quantum signature account running on the public testnet would mean stage 3.",
+     "zh": "抗量子签名账户在公开测试网上运行，即到阶段 3。"
+    }
+   },
+   "latest_step": {
+    "date": "2026-12-15",
+    "text": "Hybrid ECDH and ML-KEM-768 handshakes for private messages merged in the node repository; they encrypt messages and sign nothing.",
+    "zh": "节点仓库合并了 ECDH 加 ML-KEM-768 的混合握手，用于私密消息；它们加密消息，不做签名。",
+    "is_check_date": false
+   },
+   "milestones": [
+    {
+     "date": "2025-11",
+     "type": "mainnet",
+     "grade": "official",
+     "name": "Ignition Chain goes live on Ethereum, the coordination layer without the smart contract execution environment.",
+     "zh": "Ignition Chain 在以太坊上线，是没有智能合约执行环境的协调层。",
+     "status": {
+      "en": "Live; no transactions yet",
+      "zh": "已上线；还不能发交易"
+     },
+     "source_url": "https://aztec.network/blog/aztec-ignition-chain-update",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-03-31",
+     "type": "mainnet",
+     "grade": "official",
+     "name": "Alpha network announced live after a unanimous governance vote; the Foundation's roadmap dates transactions enabled to this day.",
+     "zh": "Alpha 网络宣布上线，治理投票一致通过；基金会路线图把「开放交易」记在这一天。",
+     "status": {
+      "en": "Live; known vulnerabilities, audits ongoing",
+      "zh": "运行中；有已知漏洞，审计进行中"
+     },
+     "source_url": "https://aztec.network/blog/announcing-the-alpha-network",
+     "extra_sources": [
+      "https://aztec.network/roadmap"
+     ],
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-05-14",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "AZIP-8 \"Public Key hash to mitigate Harvest-Now-X-Later risks\" merged in the governance repository (Core, Accepted).",
+     "zh": "AZIP-8「Public Key hash to mitigate Harvest-Now-X-Later risks」并入治理仓库（核心类，状态 Accepted）。",
+     "status": {
+      "en": "Accepted; hashes keys, no post-quantum scheme",
+      "zh": "已接受；给公钥存哈希，没有抗量子方案"
+     },
+     "source_url": "https://github.com/AztecProtocol/governance/blob/a52c43714b0d049a30ae6ff7ced7afcc948e65d9/AZIPs/azip-8.md",
+     "extra_sources": [
+      "https://github.com/AztecProtocol/aztec-packages/blob/e999dfc7ded7591a8778c03c6b2dd10a165d28b9/docs/developer_versioned_docs/version-v6.1.0/docs/foundational-topics/accounts/keys.md"
+     ],
+     "verified": true
+    },
+    {
+     "date": "2026-10-15",
+     "type": "research",
+     "grade": "official",
+     "name": "Aztec Foundation post \"Post-Quantum Aztec\": hardened libraries against harvest-now-decrypt-later in February 2027, a signature scheme chosen in March 2027, a full migration by end of 2030.",
+     "zh": "Aztec 基金会文章「Post-Quantum Aztec」：2027 年 2 月前给出针对「先收集、后解密」的加固库，2027 年 3 月选定签名方案，2030 年底完成全面迁移。",
+     "status": {
+      "en": "Plan with target dates; not live",
+      "zh": "带目标日期的计划；未上线"
+     },
+     "source_url": "https://aztec.network/blog/post-quantum-aztec",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-11-16",
+     "type": "code",
+     "grade": "primary",
+     "name": "Post-quantum public key registry (ML-KEM-768 keys) merged in the node repository, pull request 692.",
+     "zh": "节点仓库合并了抗量子公钥登记合约（ML-KEM-768 密钥），PR 692。",
+     "status": {
+      "en": "Merged; key exchange only, not in a release",
+      "zh": "已合并；仅是密钥交换，未进发布版"
+     },
+     "source_url": "https://github.com/aztec-labs-eng/aztec-node/pull/692",
+     "verified": true
+    },
+    {
+     "date": "2026-12-15",
+     "type": "code",
+     "grade": "primary",
+     "name": "Hybrid ECDH and ML-KEM-768 handshakes for private messages merged in the node repository, pull request 852.",
+     "zh": "ML-KEM-768 混合握手并入节点仓库，PR 852。",
+     "news": {
+      "en": "Aztec merged quantum-resistant encryption for private messages.",
+      "zh": "Aztec 合并了私密消息的抗量子加密代码。"
+     },
+     "status": {
+      "en": "Merged; encrypts messages, signs nothing; not in a release",
+      "zh": "已合并；加密消息、不做签名；未进发布版"
+     },
+     "source_url": "https://github.com/aztec-labs-eng/aztec-node/pull/852",
+     "extra_sources": [
+      "https://github.com/aztec-labs-eng/aztec-node/blob/7f499f0495b53ee54a73a19fd2d987f11ab72723/noir-projects/aztec-nr/aztec/src/keys/post_quantum/mlkem768.nr"
+     ],
+     "verified": true
+    }
+   ],
+   "unverified": [],
+   "searched": [
+    "aztec-labs-eng/aztec-node and AztecProtocol/aztec-packages, GitHub code search on 2026-12-17: 'dilithium', 'ML-DSA', 'falcon', 'SLH-DSA', 'sphincs', 'lamport', 'winternitz' — no results",
+    "GitHub code search 'quantum' in aztec-labs-eng/aztec-node: the post_quantum key registry and ML-KEM-768 files (key exchange, no signature)",
+    "AztecProtocol/governance (the AZIP repository): AZIP-8 and AZIP-10 mention quantum; AZIP-8 is Accepted, no AZIP specifies a post-quantum signature",
+    "Account contracts in the docs for v6.1.0: Schnorr (default) and ECDSA on secp256k1 or secp256r1"
+   ],
+   "sources": [
+    "https://aztec.network/blog/post-quantum-aztec",
+    "https://github.com/AztecProtocol/governance/blob/a52c43714b0d049a30ae6ff7ced7afcc948e65d9/AZIPs/azip-8.md",
+    "https://aztec.network/blog/announcing-the-alpha-network",
+    "https://docs.aztec.network/networks"
+   ],
+   "extra_sources": [
+    {
+     "label": "Aztec docs: keys, v6.1.0",
+     "url": "https://github.com/AztecProtocol/aztec-packages/blob/e999dfc7ded7591a8778c03c6b2dd10a165d28b9/docs/developer_versioned_docs/version-v6.1.0/docs/foundational-topics/accounts/keys.md"
+    },
+    {
+     "label": "Aztec docs: accounts, v6.1.0",
+     "url": "https://github.com/AztecProtocol/aztec-packages/blob/e999dfc7ded7591a8778c03c6b2dd10a165d28b9/docs/developer_versioned_docs/version-v6.1.0/docs/foundational-topics/accounts/index.md"
+    },
+    {
+     "label": "Aztec token regulatory report, 13 Nov 2025",
+     "url": "https://aztec.network/token-regulatory-report"
+    }
+   ],
+   "network": {
+    "probe": {
+     "url": "https://aztec-mainnet.drpc.org",
+     "height_only": true,
+     "steps": [
+      {
+       "url": "https://aztec-mainnet.drpc.org",
+       "method": "POST",
+       "body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "node_getBlockNumber",
+        "params": []
+       },
+       "extract": {
+        "height": "result"
+       }
+      }
+     ]
+    },
+    "block_interval_s": null,
+    "block_interval_source": null,
+    "view_url": "https://aztecscan.xyz/"
+   },
+   "code": {
+    "repo": "aztec-labs-eng/aztec-node",
+    "also": [
+     "AztecProtocol/aztec-packages",
+     "AztecProtocol/governance"
+    ]
+   },
+   "last_reviewed": "2026-12-17",
+   "migration": {
+    "value": "planned",
+    "en": "The Foundation's post of 15 October 2026 targets a full post-quantum migration by the end of 2030 and proposes moving keys into a registry; no migration path for existing accounts exists today.",
+    "zh": "基金会 2026-10-15 的文章把完整抗量子迁移的目标定在 2030 年底，并提议把密钥移入登记合约；现有账户目前没有迁移路径。",
+    "source_url": "https://aztec.network/blog/post-quantum-aztec",
+    "grade": "official"
+   },
+   "checks": [
+    {
+     "date": "2026-12-17",
+     "type": "code",
+     "grade": "primary",
+     "nothing_found": true,
+     "name": "aztec-labs-eng/aztec-node and aztec-packages: no post-quantum signature code or account contract",
+     "zh": "aztec-labs-eng/aztec-node 和 aztec-packages：没有抗量子签名代码或账户合约",
+     "status": {
+      "en": "No signature scheme found",
+      "zh": "未找到签名方案"
+     },
+     "source_url": "https://github.com/aztec-labs-eng/aztec-node"
+    },
+    {
+     "date": "2026-12-17",
+     "type": "research",
+     "grade": "primary",
+     "nothing_found": true,
+     "name": "AZIP repository: no proposal specifies a post-quantum signature",
+     "zh": "AZIP 仓库：没有提案规定抗量子签名",
+     "status": {
+      "en": "No signature proposal",
+      "zh": "没有签名提案"
+     },
+     "source_url": "https://github.com/AztecProtocol/governance"
+    }
+   ],
+   "x_talk": []
   }
  ],
  "not_listed_reasons": {

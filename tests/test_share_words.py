@@ -111,6 +111,9 @@ for lang in ('en', 'zh'):
     said += [{'t': 'view', 'slug': f'stage-{s}', 'n': n, 'N': 107} for s in (0, 1) for n in (1, 30)]
     for f, o in zip(said, say(lang, said)):
         text = f"{o['plain']} / {re.sub(r'[*{}]', '', o.get('sub') or '')} / {o['post']}"
+        # 0.7.16 (the owner's own words for a chain at stage 0): the post's hook says "We found no public plan to make X quantum-resistant" /
+        # 「没查到 X 有公开的抗量子计划」. It claims no more than a plan is not public, which is what stage 0 means; the guard stays for every other wording
+        text = re.sub(r"We found no public plan to make .*? quantum-resistant\.|没查到.{1,60}?有公开的抗量子计划。", '', text)
         check(not re.search(r'no public (?:work|research)|found no (?!official)|nothing (?:public|found)|没动静|没查到(?!官方|能用它的官方)|没有公开的(?:研究|进展)|暂无公开', text), f'{lang}: says nothing was found: {text}')
         text = re.sub('，之前[^。]*', '', text)  # a news item says where the chain was before
         if f.get('slug') == 'stage-1' or f['t'] != 'view' and f.get('c', {}).get('s') == 1:

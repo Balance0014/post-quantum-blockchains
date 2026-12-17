@@ -28,7 +28,7 @@ jobs:
           sleep 2
           mkdir -p lighthouse
           for run in 1 2 3; do
-            for page in home:/ zh-home:/zh/ chain-bitcoin:/chains/bitcoin/ chain-raqcoin:/chains/raqcoin/ method:/method/; do
+            for page in home:/ zh-home:/zh/ chain-bitcoin:/chains/bitcoin/ chain-qrl:/chains/qrl/ method:/method/; do
               name="${page%%:*}"; path="${page#*:}"
               npx --yes lighthouse@12.6.1 "http://localhost:8080/post-quantum-blockchains$path" --quiet \
                 --chrome-flags="--headless=new --no-sandbox" \

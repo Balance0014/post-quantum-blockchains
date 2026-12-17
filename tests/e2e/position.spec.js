@@ -52,7 +52,7 @@ test.describe('The reader keeps their place', () => {
     // the table checks its own scroll 0.9 s and 1.8 s after a filter (app.js toTable) and is only stopped by a reader's input, which a script's
     // scrollBy is not: the test waits those checks out, as a reader who scrolls after 2 s does (traced 12-16: a jump of 489 px at +0.9 s)
     await page.waitForTimeout(2200);
-    const row = page.locator('#tbody tr.row').nth(5);
+    const row = page.locator('#tbody tr.row').nth(phone ? 2 : 5); // a phone shows three rows per group before "Show all" (GROUP_FIRST_M)
     const id = await row.getAttribute('data-id');
     await row.evaluate((r) => window.scrollBy(0, r.getBoundingClientRect().top - innerHeight / 2));
     const at = page.locator(`#tbody tr.row[data-id="${id}"]`);

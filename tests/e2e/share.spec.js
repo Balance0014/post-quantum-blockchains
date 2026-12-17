@@ -22,7 +22,8 @@ const JARGON = /\bstages? ?\d|opt[- ]?in\b|mainnet default|\bsafe|\bsecur|阶段
 const xlen = (t) => [...t].reduce((n, ch) => n + (/[\u0000-\u10ff\u2000-\u200d\u2010-\u201f\u2032-\u2037]/.test(ch) ? 1 : 2), 0);
 const sayFaults = (t, zh) => [
   !/^.{12,}[.。?？]$/.test(t.split('\n')[0]) && 'the first line is not a whole sentence',
-  !/\n\n.+[:：]$/.test(t) && 'no line that leads to the link',
+  // 0.7.16 (分享配文标准): the closing line is the reason to click followed by the pointing finger the link comes after; the older kinds of text end with a line of colon
+  !/\n\n.+[:：]$|\n\n.+\n👉$/.test(t) && 'no line that leads to the link',
   xlen(t) + 1 + 23 > 280 && `${xlen(t) + 24} characters`,
   JARGON.test(t) && 'site wording',
   /[「」『』【】→#…]|——|\$[A-Z]|https?:/.test(t) && 'punctuation, a cashtag or a link in the text',
@@ -224,7 +225,7 @@ test.describe('No meta labels in the chrome', () => {
   // 12-16: the share text names the chain and what its holders can do today; a limit the data records stays in the sentence
   test('A chain page shares what its holders can do today, with the limit the data records', async ({ page, u, lang }) => {
     const zh = lang === 'zh';
-    for (const [id, want] of [['raqcoin', zh ? /^Raqcoin .*抗量子签名/ : /^Raqcoin .*quantum-resistant/]]) {
+    for (const [id, want] of [['raqcoin', zh ? /^Raqcoin .*观察名单/ : /^Raqcoin is on the watchlist/]] /* 0.7.17: Raqcoin is under watch: its share text says so; the holders' line and the limit are tested on the listed chains below */) {
       await page.goto(u(`chains/${id}/`));
       await page.locator('.dhead .share-b').click(); // the platform addresses are made as the panel opens
       for (const h of await page.locator('.dhead a[data-net]').evaluateAll((as) => as.filter((a) => a.dataset.net !== 'linkedin').map((a) => a.href))) {
