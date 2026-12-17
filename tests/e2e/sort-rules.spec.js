@@ -103,7 +103,7 @@ test.describe('List order: the rules', () => {
     const sortOn = () => page.evaluate(() => state.sort);
     // a filter, then clear: the sort stays
     const openF = async () => { if (phone) { await page.locator('#fopen').click(); await expect(page.locator('#fsheet')).toBeInViewport(); } };
-    const closeF = async () => { if (phone) { await page.keyboard.press('Escape'); } };
+    const closeF = async () => { if (phone) { await page.locator('#fsheet .fs-done').click(); await expect(page.locator('#fsheet')).not.toHaveClass(/open/); } };
     await openF();
     await page.locator('.filters .fbtn[data-k="stage"][data-v="4"]').first().click();
     await closeF();
