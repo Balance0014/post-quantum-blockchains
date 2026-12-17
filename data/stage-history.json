@@ -187,6 +187,10 @@
   "zetaphy": {
    "date": "2026-12-10",
    "version": "0.7.6"
+  },
+  "adi": {
+   "date": "2026-12-17",
+   "version": "0.7.15"
   }
  },
  "changes": {
@@ -258,6 +262,14 @@
     "en": "Raised from 2 to 3: a testnet we read ourselves runs the NU8 branch, whose notes list post-quantum transparent payments (ZIPs 273 and 274, Draft). Mainnet is planned, not live.",
     "zh": "由 2 升为 3：我们自己读取的测试网已运行 NU8 分支，其说明列有抗量子透明支付（ZIP 273、274，均为草案）。主网为计划，尚未上线。",
     "source_url": "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0"
+   },
+   {
+    "date": "2026-12-17",
+    "from": 3,
+    "to": 4,
+    "en": "Raised from 3 to 4: NU8 activated on mainnet at block 3,685,000 (2026-12-17 03:33:10 UTC), so holders can choose outputs that need a post-quantum Bonsai signature to spend.",
+    "zh": "由 3 升为 4：NU8 在主网第 3,685,000 个区块激活（2026-12-17 03:33:10 UTC），持币人可以选用要抗量子 Bonsai 签名才能花的输出。",
+    "source_url": "https://zecblock.com/block/3685000"
    }
   ],
   "aptos": [
@@ -328,6 +340,14 @@
     "en": "Raised from 0 to 1: the TON Core development team announced a post-quantum plan on its own channel on 2026-12-05. No specification, TEP or release yet.",
     "zh": "由 0 升为 1：TON Core 开发团队于 2026-12-05 在自己的频道公布抗量子计划。目前还没有规范、TEP 或版本。",
     "source_url": "https://t.me/toncore/139"
+   },
+   {
+    "date": "2026-12-17",
+    "from": 1,
+    "to": 2,
+    "en": "Raised from 1 to 2: TEP-911, post-quantum backup commitments for TON wallets, was merged into the proposal repository as a draft on 2026-12-16. Transfers are still signed with Ed25519.",
+    "zh": "由 1 升为 2：TEP-911（TON 钱包的抗量子备用密钥登记）2026-12-16 作为草案并入提案库。转账仍用 Ed25519 签名。",
+    "source_url": "https://github.com/ton-blockchain/TEPs/blob/eddaec002e466f108682b075507a0cd039d1c79f/text/0911-post-quantum-backup-commitments.md"
    }
   ],
   "kaia": [

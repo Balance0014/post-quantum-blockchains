@@ -2415,11 +2415,11 @@
    "layer": "L1",
    "coingecko_id": "zcash",
    "mcap_rank": 11,
-   "stage": 3,
-   "stage_label": "Testnet",
+   "stage": 4,
+   "stage_label": "Mainnet opt-in",
    "stage_basis": {
-    "en": "An independently run testnet server reports the NU8 branch, which adds post-quantum transparent payments (ZIPs 273 and 274, Draft); mainnet activation is planned for block 3,685,000 and is not live.",
-    "zh": "一台独立运营的测试网服务器已报告 NU8 分支，其中加入抗量子透明支付（ZIP 273、274，均为草案）；主网激活计划在第 3,685,000 个区块，尚未上线。"
+    "en": "Since NU8 (block 3,685,000, 2026-12-17), holders can move ZEC into post-quantum outputs that only a Bonsai signature can spend. Older addresses are unchanged.",
+    "zh": "自 NU8（2026-12-17，第 3,685,000 个区块）起，持币人可把 ZEC 转入抗量子透明输出，只有 Bonsai 签名能花。原有地址不变。"
    },
    "algo": {
     "en": "Bonsai, a hash-based signature in the SLH-DSA (SPHINCS+) family; not FIPS 205 itself",
@@ -2433,17 +2433,18 @@
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
-    "en": "Not on mainnet. The post-quantum transparent output (ZIPs 273 and 274, Draft) is available on the testnet only; mainnet NU8 is planned for block 3,685,000, about 2026-12-17 03:22 UTC, per the Zebra v8.0.0 notes, and is not live. Separately, new shielded funds already go into the Ironwood pool, which a future recovery protocol could return.",
-    "zh": "主网上还不能用。抗量子透明输出（ZIP 273、274，均为草案）目前只在测试网提供；据 Zebra v8.0.0 说明，主网 NU8 计划在第 3,685,000 个区块激活，约为 2026-12-17 03:22 UTC，尚未上线。另外，新的屏蔽资金已进入 Ironwood 池，将来的恢复协议可以把它们找回。"
+    "en": "Yes, if the wallet supports it. Zkool 6.40.0 lists receiving and spending post-quantum coins; Zodl 3.22.1 (formerly Zashi) says it does not support them yet. Coins on older addresses stay under classical signatures.",
+    "zh": "可以，但要看钱包：Zkool 6.40.0 的发布说明列出可收、可花抗量子币；Zodl 3.22.1（原 Zashi）写明还不支持。旧地址上的币仍由传统签名保护。"
    },
    "note": {
-    "en": "Stage 3 rests on a testnet we read ourselves. The NU6.3 change (Ironwood recoverability) is live on mainnet but is not a post-quantum way to spend. ZIPs 273, 274 and 280 are Draft, and Bonsai is a variant of SLH-DSA, not FIPS 205 itself.",
-    "zh": "阶段 3 依据我们自己读取的测试网。NU6.3 的改动（Ironwood 可恢复性）已在主网上线，但不是抗量子的转账方式。ZIP 273、274、280 均为草案，Bonsai 是 SLH-DSA 的变体，不是 FIPS 205 本身。"
+    "en": "Bonsai is a variant of SLH-DSA, not FIPS 205 itself, and ZIPs 273, 274 and 280 are still marked Draft. Ironwood recoverability is separate and is not a post-quantum way to spend.",
+    "zh": "Bonsai 是 SLH-DSA 的变体，不是 FIPS 205 本身；ZIP 273、274、280 仍标为草案。Ironwood 的可恢复性是另一回事，不是抗量子的转账方式。"
    },
    "latest_step": {
-    "date": "2026-12-15",
-    "text": "Zebra v8.0.0 sets NU8, which carries ZIP 273 and ZIP 274 (post-quantum transparent payments, Draft), for mainnet block 3,685,000. The testnet already runs it.",
-    "zh": "Zebra v8.0.0 把承载 ZIP 273、ZIP 274（抗量子透明支付，草案）的 NU8 定在主网第 3,685,000 个区块；测试网已在运行。"
+    "date": "2026-12-17",
+    "text": "Post-quantum transparent payments, signed with Bonsai, went live on mainnet with the NU8 upgrade.",
+    "zh": "NU8 升级后，用 Bonsai 签名的抗量子透明支付在主网上线。",
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -2537,17 +2538,35 @@
      "date": "2026-12-15",
      "type": "mainnet",
      "grade": "primary",
-     "name": "Zebra v8.0.0: NU8 planned at mainnet block 3,685,000",
-     "zh": "Zebra v8.0.0：NU8 计划在主网第 3,685,000 个区块激活",
+     "name": "Zebra v8.0.0 released: schedules NU8 for mainnet block 3,685,000",
+     "zh": "Zebra v8.0.0 发布：把 NU8 定在主网第 3,685,000 个区块",
      "status": {
-      "en": "Release published; activation planned, not yet live",
-      "zh": "版本已发布；激活为计划，尚未上线"
+      "en": "Released",
+      "zh": "已发布"
      },
      "source_url": "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0",
      "extra_sources": [
       "https://github.com/zcash/zips/blob/770ef5430d617ad78e7fca80e83a396a0445bc5f/zips/zip-0280.md"
      ],
      "verified": true
+    },
+    {
+     "date": "2026-12-17",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "NU8 activated on mainnet at block 3,685,000 (03:33 UTC): post-quantum transparent payments (ZIP 273) signed with Bonsai (ZIP 274).",
+     "zh": "NU8 在主网第 3,685,000 个区块激活（UTC 03:33）：抗量子透明支付（ZIP 273），用 Bonsai 签名（ZIP 274）。",
+     "status": {
+      "en": "Live on mainnet",
+      "zh": "主网已上线"
+     },
+     "source_url": "https://zecblock.com/block/3685000",
+     "extra_sources": [
+      "https://github.com/zcash/zips/blob/770ef5430d617ad78e7fca80e83a396a0445bc5f/zips/zip-0280.md",
+      "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0"
+     ],
+     "verified": true,
+     "checked": false
     }
    ],
    "unverified": [],
@@ -2720,40 +2739,58 @@
     "https://github.com/zcash/zips/blob/16290d82e97e5f447ffc5569293a201aaa74e5ef/zips/zip-0273.md",
     "https://github.com/zcash/zips/blob/12f2f0ef2d995b878c692744e2cf7e82883a789d/zips/zip-0274.md",
     "https://github.com/zcash/zips/blob/770ef5430d617ad78e7fca80e83a396a0445bc5f/zips/zip-0280.md",
-    "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0"
+    "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0",
+    "https://zecblock.com/block/3685000",
+    "https://github.com/ZcashFoundation/zcashd/releases/tag/zebra-compat-v1.4.0",
+    "https://zecblock.com/tx/8c28b3a8ca399e1d0a1943fe6710663a7e0c55e5704fc12d5cef29b11769efb1",
+    "https://github.com/hhanh00/zkool2/releases/tag/zkool-v6.40.0",
+    "https://github.com/zodl-inc/zodl-android/releases/tag/3.22.1-4025"
    ],
    "network": {
     "probe": {
-     "preset": "blockchair",
-     "url": "https://api.blockchair.com/zcash/stats"
+     "url": "https://api.zecblock.com/v1/blocks?limit=1",
+     "steps": [
+      {
+       "url": "https://api.zecblock.com/v1/blocks?limit=1",
+       "method": "GET",
+       "extract": {
+        "height": "data.0.height",
+        "time": "data.0.timestamp"
+       }
+      }
+     ],
+     "time_fmt": "s",
+     "height_fmt": "int"
     },
-    "block_interval_s": 75,
-    "block_interval_source": "https://zips.z.cash/zip-0208",
-    "view_url": "https://zcashexplorer.app/"
+    "block_interval_s": 25,
+    "block_interval_source": "https://github.com/zcash/zips/blob/89836c52fac37e32fdbfdf0bed8a150ab5c427cf/zips/zip-0218.md",
+    "view_url": "https://zcashexplorer.app/",
+    "check": {
+     "preset": "blockchair",
+     "url": "https://api.blockchair.com/zcash/stats",
+     "view_url": "https://blockchair.com/zcash"
+    }
    },
    "code": {
     "repo": "ZcashFoundation/zebra"
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-17",
    "migration": {
-    "value": "testnet",
-    "en": "The post-quantum transparent output is on the testnet only; mainnet activation of NU8 is planned for block 3,685,000 and is not live. Older funds would move by spending to a new output.",
-    "zh": "抗量子透明输出目前只在测试网；NU8 的主网激活计划在第 3,685,000 个区块，尚未上线。较早的资金需要转入新的输出才能迁移。",
+    "value": "available",
+    "en": "A holder can send ZEC from an older address to a post-quantum transparent output; nothing moves by itself.",
+    "zh": "持币人可以把 ZEC 从旧地址转入抗量子透明输出；不会自动迁移。",
     "source_url": "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0",
     "grade": "primary",
-    "date": "2026-12-15"
+    "date": "2026-12-17"
    },
-   "status_note": {
-    "en": "Recoverability live on mainnet; no post-quantum signature",
-    "zh": "可恢复性已在主网上线；没有抗量子签名"
-   },
+   "status_note": null,
    "basis_cite": {
-    "url": "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0",
+    "url": "https://zecblock.com/block/3685000",
     "label": {
-     "en": "Zebra v8.0.0 release notes",
-     "zh": "Zebra v8.0.0 发布说明"
+     "en": "Mainnet block 3,685,000",
+     "zh": "主网第 3,685,000 个区块"
     },
-    "supports": "Zebra v8.0.0 release notes: NU8 adds V7 transactions and post-quantum transparent payments; NU8 activates on mainnet at block 3,685,000."
+    "supports": "Mainnet block 3,685,000 (2026-12-17 03:33:10 UTC), the NU8 activation height in ZIP 280 and Zebra v8.0.0; a mainnet node then reported consensus branch 42e13092."
    },
    "checks": [
     {
@@ -2771,8 +2808,76 @@
      "extra_sources": [
       "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0"
      ]
+    },
+    {
+     "date": "2026-12-17",
+     "type": "mainnet",
+     "grade": "primary",
+     "nothing_found": false,
+     "name": "Our own read of a public mainnet node after block 3,685,000: NU8 status active, chain tip on consensus branch 42e13092 (block hash 0000000000b7cbad…)",
+     "zh": "我们在第 3,685,000 个区块之后读取公开主网节点：NU8 状态为 active，链头共识分支为 42e13092（区块哈希 0000000000b7cbad…）",
+     "status": {
+      "en": "NU8 active on mainnet",
+      "zh": "NU8 已在主网生效"
+     },
+     "source_url": "https://api.zecblock.com/v1/network/blockchain-info",
+     "extra_sources": [
+      "https://zecblock.com/block/3685000"
+     ]
+    },
+    {
+     "date": "2026-12-17",
+     "type": "mainnet",
+     "grade": "primary",
+     "nothing_found": false,
+     "name": "Our own read of mainnet transaction 8c28b3a8…9efb1 in block 3,685,005: a version 7 transaction that spends a post-quantum output (pqvin)",
+     "zh": "我们自己读取主网交易 8c28b3a8…9efb1（第 3,685,005 个区块）：版本 7 交易，花掉了一笔抗量子输出（pqvin）",
+     "status": {
+      "en": "Post-quantum spend on mainnet",
+      "zh": "主网上已有抗量子花费"
+     },
+     "source_url": "https://zecblock.com/tx/8c28b3a8ca399e1d0a1943fe6710663a7e0c55e5704fc12d5cef29b11769efb1"
     }
-   ]
+   ],
+   "four": {
+    "today": {
+     "en": "Yes, if the wallet supports it. Zkool 6.40.0 lists receiving and spending post-quantum coins; Zodl 3.22.1 (formerly Zashi) says it does not support them yet. Coins on older addresses stay under classical signatures.",
+     "zh": "可以，但要看钱包：Zkool 6.40.0 的发布说明列出可收、可花抗量子币；Zodl 3.22.1（原 Zashi）写明还不支持。旧地址上的币仍由传统签名保护。"
+    },
+    "watch": {
+     "en": "ZIP 274 says an external audit of Bonsai is in progress. The Zebra-compatible zcashd release that adds these addresses says it was tested on regtest only.",
+     "zh": "ZIP 274 称 Bonsai 的外部审计还在进行。加入这类地址的 zcashd 兼容版写明只在本地测试网测过。"
+    },
+    "can": {
+     "en": "Move ZEC to a post-quantum transparent address in a wallet that offers one. Shielded pools do not have post-quantum signatures yet.",
+     "zh": "在提供抗量子透明地址的钱包里，把 ZEC 转过去。屏蔽池还没有抗量子签名。"
+    },
+    "next": {
+     "en": "Stage 5 would need new wallets to create post-quantum addresses by default.",
+     "zh": "要到阶段 5，需要新钱包默认生成抗量子地址。"
+    }
+   },
+   "pq_mainnet_since": {
+    "date": "2026-12-17",
+    "basis": "activation",
+    "event": {
+     "en": "NU8 upgrade at block 3,685,000 (ZIP 280).",
+     "zh": "NU8 升级，第 3,685,000 个区块（ZIP 280）。"
+    },
+    "source_url": "https://zecblock.com/block/3685000",
+    "grade": "primary"
+   },
+   "audit": {
+    "value": "none_found",
+    "en": "No published audit report of Bonsai was found.",
+    "zh": "没有找到已发布的 Bonsai 审计报告。",
+    "source_url": "https://zips.z.cash/zip-0274",
+    "grade": "primary"
+   },
+   "pq_tool": {
+    "name": "zcashd (Zebra-compatible build)",
+    "url": "https://github.com/ZcashFoundation/zcashd/releases/tag/zebra-compat-v1.4.0"
+   }
   },
   {
    "id": "dogecoin",
@@ -9751,49 +9856,50 @@
    "layer": "L1",
    "coingecko_id": "the-open-network",
    "mcap_rank": 38,
-   "stage": 1,
-   "stage_label": "Research",
+   "stage": 2,
+   "stage_label": "Proposal",
    "algo": {
-    "en": "Not yet published",
-    "zh": "尚未公布"
+    "en": "ML-DSA-44, SLH-DSA-SHA2-192s (backup key hashes only, TEP-911 draft; not used to sign transfers)",
+    "zh": "ML-DSA-44、SLH-DSA-SHA2-192s（只登记备用密钥的哈希，TEP-911 草案；不用于转账签名）"
    },
    "algo_chips": [
-    "none"
+    "fips204",
+    "fips205"
    ],
    "consensus": {
     "en": "Proof of Stake (PoS) · Catchain 2.0",
     "zh": "权益证明（PoS）· Catchain 2.0"
    },
    "holder_can_use_today": {
-    "en": "TON wallets still check Ed25519 signatures; the post-quantum keys in the announcement are a plan, with details to be published.",
-    "zh": "TON 钱包仍校验 Ed25519 签名；公告中的抗量子密钥只是计划，细节待公布。"
+    "en": "Not for spending: TON still checks Ed25519 signatures. A wallet can record hashes of two post-quantum backup keys on chain (TEP-911, draft), which does not change what can move the coins.",
+    "zh": "花钱还用不上：TON 仍校验 Ed25519 签名。钱包可以把两把抗量子备用密钥的哈希记到链上（TEP-911，草案），但这不改变谁能动用这些币。"
    },
    "note": {
-    "en": "The \"two weeks\" and the hard-fork plan are statements on the team's channel, and we show them without rating. The team's earlier post of 2026-12-03 only says it is evaluating algorithms.",
-    "zh": "「两周」和硬分叉方案都是团队频道上的说法，我们只展示、不评级。团队 2026-12-03 的更早一条帖子只说在评估算法。"
+    "en": "The hard-fork contingency plan of 2026-12-05 is a statement on the team's channel, and we show it without rating. TEP-911 leaves recovery to a future protocol.",
+    "zh": "2026-12-05 的备用硬分叉方案是团队频道上的说法，我们只展示、不评级。TEP-911 把恢复资金留给将来的协议。"
    },
    "four": {
     "today": {
-     "en": "TON wallets still check Ed25519 signatures; the post-quantum keys in the announcement are a plan, with details to be published.",
-     "zh": "TON 钱包仍校验 Ed25519 签名；公告中的抗量子密钥只是计划，细节待公布。"
+     "en": "Not for spending: TON still checks Ed25519 signatures. A wallet can record hashes of two post-quantum backup keys on chain (TEP-911, draft), which does not change what can move the coins.",
+     "zh": "花钱还用不上：TON 仍校验 Ed25519 签名。钱包可以把两把抗量子备用密钥的哈希记到链上（TEP-911，草案），但这不改变谁能动用这些币。"
     },
     "can": {
-     "en": "Nothing post-quantum at the protocol level.",
-     "zh": "目前协议层面没有可用的办法。"
+     "en": "In a wallet that supports TEP-911, record the backup key hashes. The TON Core channel names Gram Wallet and My Wallet.",
+     "zh": "在支持 TEP-911 的钱包里登记备用密钥的哈希。TON Core 频道点名的有 Gram Wallet 和 My Wallet。"
     },
     "next": {
-     "en": "A published specification or TEP for post-quantum keys would mean stage 2.",
-     "zh": "公布抗量子密钥的规范或 TEP，即到阶段 2。"
+     "en": "Transfers authorized by a post-quantum signature on the public testnet would mean stage 3.",
+     "zh": "公开测试网上能用抗量子签名授权转账，即到阶段 3。"
     }
    },
    "stage_basis": {
-    "en": "The TON Core development team's channel said on 2026-12-05 that popular wallets will allow post-quantum keys within two weeks, with a contingency hard-fork plan; details are not yet published.",
-    "zh": "TON Core 开发团队的频道于 2026-12-05 称，常用钱包将在两周内支持抗量子密钥，并有备用的硬分叉方案；细节尚未公布。"
+    "en": "TEP-911, merged as a draft, lets wallets record hashes of post-quantum backup keys on chain. It defines no recovery protocol; transfers still use Ed25519.",
+    "zh": "TEP-911 已作为草案合并：钱包可把抗量子备用密钥的哈希记到链上；它没有定义恢复协议，转账仍用 Ed25519。"
    },
    "latest_step": {
-    "date": "2026-12-05",
-    "text": "The TON Core development team said on its Telegram channel that popular wallets will allow post-quantum keys within two weeks, and that algorithm details and message formats will be published soon.",
-    "zh": "TON Core 开发团队在其频道称，常用钱包将在两周内支持抗量子密钥，算法细节和消息格式将很快公布。"
+    "date": "2026-12-16",
+    "text": "TEP-911, post-quantum backup commitments for TON wallets, was merged as a draft.",
+    "zh": "TEP-911 作为草案合并：TON 钱包可登记抗量子备用密钥。"
    },
    "milestones": [
     {
@@ -9809,6 +9915,23 @@
      "source_url": "https://t.me/toncore/139",
      "verified": true,
      "progress": false
+    },
+    {
+     "date": "2026-12-16",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "TEP-911 \"Post-Quantum Backup Commitments for TON Wallets\" merged: a wallet derives ML-DSA-44 and SLH-DSA-SHA2-192s backup keys from its recovery phrase and records their hashes on chain.",
+     "zh": "TEP-911 合并：钱包从助记词派生 ML-DSA-44 和 SLH-DSA-SHA2-192s 备用密钥，把哈希记到链上。",
+     "status": {
+      "en": "Draft; merged by pull request #622",
+      "zh": "草案；通过 PR #622 合并"
+     },
+     "source_url": "https://github.com/ton-blockchain/TEPs/blob/eddaec002e466f108682b075507a0cd039d1c79f/text/0911-post-quantum-backup-commitments.md",
+     "extra_sources": [
+      "https://github.com/ton-blockchain/TEPs/pull/622",
+      "https://t.me/toncore/141"
+     ],
+     "verified": true
     }
    ],
    "unverified": [],
@@ -9818,14 +9941,17 @@
     "ton-blockchain/docs (docs.ton.org source, 542 text files) grepped for the same terms — none (only a spell-check ban list)",
     "Web search for TON Core / TON Foundation post-quantum statements — none found",
     "Ticker: CoinGecko API returns name 'Gram (prev. Toncoin)', symbol 'gram'",
-    "2026-12-16: t.me/toncore posts 138 (2026-12-03, 'currently evaluating existing post-quantum algorithms', not a roadmap) and 139 (2026-12-05, the plan) read"
+    "2026-12-16: t.me/toncore posts 138 (2026-12-03, 'currently evaluating existing post-quantum algorithms', not a roadmap) and 139 (2026-12-05, the plan) read",
+    "2026-12-17: TEP-911 read at eddaec0 and t.me/toncore post 141 (2026-12-16) read"
    ],
    "sources": [
     "https://github.com/ton-blockchain/TEPs",
     "https://github.com/ton-blockchain/ton/blob/60d118a7891f0e730b480527eefb91f146a2e0c4/crypto/vm/tonops.cpp",
     "https://github.com/ton-blockchain/docs",
     "https://github.com/ton-blockchain/ton/releases/tag/v2026.11",
-    "https://t.me/toncore/139"
+    "https://t.me/toncore/139",
+    "https://github.com/ton-blockchain/TEPs/blob/eddaec002e466f108682b075507a0cd039d1c79f/text/0911-post-quantum-backup-commitments.md",
+    "https://t.me/toncore/141"
    ],
    "network": {
     "probe": {
@@ -9853,7 +9979,7 @@
      "ton-blockchain/TEPs"
     ]
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-17",
    "checks": [
     {
      "date": "2026-11-27",
@@ -9899,15 +10025,48 @@
      "type": "proposal",
      "grade": "primary",
      "nothing_found": true,
-     "name": "ton-blockchain/TEPs: still no post-quantum TEP",
-     "zh": "ton-blockchain/TEPs：仍然没有抗量子 TEP",
+     "name": "ton-blockchain/TEPs, read before TEP-911 was merged at 12:15 UTC that day: no post-quantum TEP",
+     "zh": "ton-blockchain/TEPs，在当天 12:15 UTC 合并 TEP-911 之前查的：没有抗量子 TEP",
      "status": {
-      "en": "No TEP found",
-      "zh": "未找到 TEP"
+      "en": "None yet at that time",
+      "zh": "当时还没有"
      },
      "source_url": "https://github.com/ton-blockchain/TEPs"
+    },
+    {
+     "date": "2026-12-17",
+     "type": "code",
+     "grade": "primary",
+     "name": "ton-blockchain/ton at 9914358, crypto/vm/tonops.cpp: signature opcodes are Ed25519, secp256k1, P-256 and BLS; none is post-quantum",
+     "zh": "ton-blockchain/ton 提交 9914358 的 crypto/vm/tonops.cpp：签名操作码只有 Ed25519、secp256k1、P-256 和 BLS，没有抗量子的",
+     "status": {
+      "en": "No post-quantum signature check in the node code",
+      "zh": "节点代码里没有抗量子验签"
+     },
+     "source_url": "https://github.com/ton-blockchain/ton/blob/99143587e6babb2e577eadea0fc741cb1b413fab/crypto/vm/tonops.cpp",
+     "nothing_found": true
     }
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://github.com/ton-blockchain/TEPs/blob/eddaec002e466f108682b075507a0cd039d1c79f/text/0911-post-quantum-backup-commitments.md",
+    "label": {
+     "en": "TEP-911 text",
+     "zh": "TEP-911 正文"
+    },
+    "supports": "TEP-911 header: \"status: Draft\", \"type: Core\"; the summary says it does not define a recovery protocol."
+   },
+   "migration": {
+    "value": "unknown",
+    "en": "No way to move funds to post-quantum keys is defined yet; TEP-911 says a future recovery protocol could use the recorded hashes.",
+    "zh": "还没有把资金转到抗量子密钥的办法；TEP-911 称将来的恢复协议可以使用已登记的哈希。",
+    "source_url": "https://github.com/ton-blockchain/TEPs/blob/eddaec002e466f108682b075507a0cd039d1c79f/text/0911-post-quantum-backup-commitments.md",
+    "grade": "primary",
+    "date": "2026-12-16",
+    "source_label": {
+     "en": "GitHub · ton-blockchain/TEPs · TEP-911",
+     "zh": "GitHub · ton-blockchain/TEPs · TEP-911"
+    }
+   }
   },
   {
    "id": "sui",
@@ -18871,6 +19030,142 @@
    ],
    "nothing_public": {
     "checked": "2026-12-02"
+   }
+  },
+  {
+   "id": "adi",
+   "name": "ADI Chain",
+   "zh_name": null,
+   "aliases": [
+    "ADI"
+   ],
+   "pinyin": [],
+   "ticker": "ADI",
+   "kind": "upgrading",
+   "network_status": "mainnet",
+   "layer": "L2",
+   "coingecko_id": "adi-token",
+   "mcap_rank": 114,
+   "stage": 0,
+   "stage_label": "No public work",
+   "stage_basis": {
+    "en": "No post-quantum content was found in ADI's repositories or documentation. A partnership reported by media is listed as unverified.",
+    "zh": "ADI 的代码仓和文档中未发现抗量子内容；媒体报道的合作列为未核实。"
+   },
+   "algo": {
+    "en": "None",
+    "zh": "尚无抗量子方案"
+   },
+   "algo_chips": [
+    "none"
+   ],
+   "consensus": {
+    "en": "Layer 2 rollup · ZKsync OS",
+    "zh": "二层 Rollup · ZKsync OS"
+   },
+   "holder_can_use_today": {
+    "en": "ADI accounts are EVM accounts signed with ECDSA.",
+    "zh": "ADI 账户是 EVM 账户，用 ECDSA 签名。"
+   },
+   "note": {
+    "en": "A stage 0 rating reflects only what is public. A research partnership reported by media is unverified and does not set a stage.",
+    "zh": "阶段 0 只反映公开信息。媒体报道的研究合作未核实，不决定阶段。"
+   },
+   "four": {
+    "today": {
+     "en": "ADI accounts are EVM accounts signed with ECDSA.",
+     "zh": "ADI 账户是 EVM 账户，用 ECDSA 签名。"
+    },
+    "watch": {
+     "en": "Media report a research partnership with The Vault on quantum-resistant signing for MPC wallets; we found no official text, so it is unverified.",
+     "zh": "媒体报道 ADI 与 The Vault 合作研究 MPC 钱包的抗量子签名；未找到官方原文，列为未核实。"
+    },
+    "can": {
+     "en": "Nothing post-quantum at the protocol level on the L2.",
+     "zh": "在这条二层网络上，协议层面没有任何抗量子功能可用。"
+    },
+    "next": {
+     "en": "A post-quantum PR or proposal in ADI-Foundation-Labs, or a roadmap on ADI's own site, docs or blog.",
+     "zh": "ADI-Foundation-Labs 出现抗量子 PR 或提案，或 ADI 自己的官网、文档、博客上出现路线图。"
+    }
+   },
+   "latest_step": {
+    "date": null,
+    "text": "As of 2026-12-16, no post-quantum work was found in ADI's repositories, documentation or blog. A partnership reported by media on 2026-11-11 is listed as unverified.",
+    "zh": "截至 2026-12-16，ADI 的代码仓、文档和博客中未发现抗量子工作。2026-11-11 媒体报道的合作列为未核实。"
+   },
+   "milestones": [],
+   "unverified": [
+    {
+     "claim": {
+      "en": "ADI Foundation and The Vault partner on custody and on research into quantum-resistant signing for MPC wallets, based on ML-DSA (reported 2026-11-11).",
+      "zh": "ADI Foundation 与 The Vault 合作，涉及托管，以及基于 ML-DSA 的 MPC 钱包抗量子签名研究（2026-11-11 报道）。"
+     },
+     "reason": {
+      "en": "Media report, no official source found. The reports describe a plan to set up a working group and a research roadmap; no code, specification or date. The research concerns third-party custody wallets, not ADI account signatures.",
+      "zh": "媒体报道，未找到官方原文。报道只提到将成立工作组、制定研究路线图，没有代码、规范或日期。研究对象是第三方托管钱包，不是 ADI 的账户签名。"
+     },
+     "url": "https://www.hokanews.com/2026/11/adi-foundation-partners-with-vault-to.html"
+    }
+   ],
+   "searched": [
+    "ADI-Foundation-Labs: all 20 public repositories cloned at their default branch (2026-12-16) and searched for quantum, post-quantum, ML-DSA, Dilithium, Falcon, SPHINCS, SLH-DSA, XMSS, Lamport: 0 hits outside lock files",
+    "gh search code and issues in ADI-Foundation-Labs for quantum, post-quantum, Dilithium, ML-DSA, Falcon, SPHINCS, PQC: 0 hits",
+    "docs.adi.foundation llms.txt and llms-full.txt (351 KB): 'quantum' 0 hits",
+    "adi.foundation home page and blog: 'quantum' 0 hits",
+    "Web search: ADI Foundation post-quantum — media reprints of a 2026-11-11 partnership with The Vault; no official text found"
+   ],
+   "sources": [
+    "https://docs.adi.foundation/adi-networks/adi-mainnet",
+    "https://github.com/ADI-Foundation-Labs",
+    "https://docs.adi.foundation/llms.txt"
+   ],
+   "network": {
+    "probe": {
+     "preset": "evm",
+     "url": "https://rpc.adifoundation.ai/"
+    },
+    "block_interval_s": 10,
+    "block_interval_source": "https://rpc.adifoundation.ai/",
+    "view_url": "https://explorer.adifoundation.ai/"
+   },
+   "code": {
+    "repo": "ADI-Foundation-Labs/ADI-Stack-Server",
+    "also": [
+     "ADI-Foundation-Labs/ADI-Stack-zkOS"
+    ]
+   },
+   "last_reviewed": "2026-12-16",
+   "checks": [
+    {
+     "date": "2026-12-16",
+     "type": "code",
+     "grade": "primary",
+     "name": "ADI-Foundation-Labs, 20 public repositories (ADI-Stack-Server, ADI-Stack-zkOS, ADI-Token and others): no post-quantum code, issue or pull request",
+     "zh": "ADI-Foundation-Labs 的 20 个公开仓库（ADI-Stack-Server、ADI-Stack-zkOS、ADI-Token 等）：没有抗量子代码、议题或 PR",
+     "status": {
+      "en": "No public work",
+      "zh": "暂无公开进展"
+     },
+     "source_url": "https://github.com/ADI-Foundation-Labs",
+     "nothing_found": true
+    },
+    {
+     "date": "2026-12-16",
+     "type": "research",
+     "grade": "official",
+     "name": "ADI documentation index and full text, home page and blog: no mention of quantum",
+     "zh": "ADI 官方文档索引和全文、官网首页和博客：没有提到量子",
+     "status": {
+      "en": "No public work",
+      "zh": "暂无公开进展"
+     },
+     "source_url": "https://docs.adi.foundation/llms.txt",
+     "nothing_found": true
+    }
+   ],
+   "nothing_public": {
+    "checked": "2026-12-16"
    }
   },
   {

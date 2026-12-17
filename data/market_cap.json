@@ -1207,10 +1207,6 @@
  ],
  "pending": [
   {
-   "id": "adi-token",
-   "since": "2026-12-14"
-  },
-  {
    "id": "astherus-usdf",
    "since": "2026-12-14"
   },
