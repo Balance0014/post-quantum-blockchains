@@ -9,6 +9,9 @@ test.describe('/attention/ chart', () => {
     const flag = page.locator('#att-chart svg a[href^="#"]').first();
     await expect(flag).toHaveCount(1);
     const id = (await flag.getAttribute('href')).slice(1);
+    // 0.7.15: the first press shows the card with the event's name; a second press opens its row
+    await flag.dispatchEvent('click');
+    await expect(page.locator('#att-tip .pqc-e')).toContainText(/\S/);
     await flag.dispatchEvent('click');
     await expect.poll(() => page.evaluate(() => location.hash)).toBe('#' + id);
     await expect(page.locator('#' + id)).toBeAttached();
@@ -23,15 +26,15 @@ test.describe('/attention/ chart', () => {
     if (phone) await page.touchscreen.tap(x, y); else { await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.up(); }
     await expect(tip).toBeVisible();
     await expect(tip).toContainText(/\d/);
-    if (phone) {
-      await page.waitForTimeout(600); // the finger is up: the tip stays
-      await expect(tip).toBeVisible();
-      await page.touchscreen.tap(x - 40, b.y + b.height * 0.5 > 300 ? b.y - 30 : b.y + b.height + 30);
-      await expect(tip).toBeHidden();
-    } else {
-      await page.mouse.move(5, 5); // a mouse leaving takes it away
-      await expect(tip).toBeHidden();
-    }
+    // 0.7.15: a press (mouse or finger) pins the card until the next press elsewhere or Escape; on a phone the card has a fixed place under
+    // the chart (idle text when nothing is pinned), on a desktop it is beside the line and gone when idle
+    await page.waitForTimeout(600);
+    await expect(tip).toBeVisible();
+    await expect(tip).not.toHaveAttribute('data-idle', /.*/);
+    if (!phone) { await page.mouse.move(5, 5); await expect(tip).toBeVisible(); }
+    if (phone) await page.touchscreen.tap(x - 40, b.y - 30); else await page.mouse.click(5, 5);
+    await expect(tip).toHaveAttribute('data-idle', /.*/);
+    if (!phone) await expect(tip).toBeHidden();
   });
 
   test('the arrow keys read each week: the chart is a keyboard stop with a name', async ({ page, u }) => {
@@ -51,6 +54,6 @@ test.describe('/attention/ chart', () => {
     await box.press('End');
     expect(await tip.innerText()).not.toBe(first);
     await box.press('Escape');
-    await expect(tip).toBeHidden();
+    await expect(tip).toHaveAttribute('data-idle', /.*/);
   });
 });

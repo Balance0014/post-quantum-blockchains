@@ -1159,7 +1159,6 @@ const STEPS = [
   { path: 'milestones/', name: 'range', sel: '#app [data-rng]:not([aria-pressed="true"])', on: (b) => b.getAttribute('aria-pressed') === 'true' },
   { path: 'milestones/', name: 'show all', sel: '#app [data-run]', on: (b) => b.getAttribute('aria-expanded') === 'true' },
   { path: 'attention/', name: 'range', sel: '.att-ctl [data-range]:not([aria-pressed="true"])', on: (b) => b.getAttribute('aria-pressed') === 'true' },
-  { path: 'attention/', name: 'weeks or months', sel: '.att-ctl [data-gran]:not([aria-pressed="true"])', on: (b) => b.getAttribute('aria-pressed') === 'true' },
   { path: 'official/', name: 'country', sel: '.ld-filter [data-ldg]:not([aria-pressed="true"])', on: (b) => b.getAttribute('aria-pressed') === 'true' },
   { path: 'official/', name: 'kind', sel: '.of-filter [data-ofc]:not([aria-pressed="true"])', on: (b) => b.getAttribute('aria-pressed') === 'true' },
   { path: '', name: 'show all chains', sel: '#showall button', on: (b) => b.getAttribute('aria-expanded') === 'true' },

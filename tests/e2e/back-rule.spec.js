@@ -67,8 +67,8 @@ const PAGES = [
     return [await d('[data-xt]:not([data-xt=""])', 0), await d('[data-xt]:not([data-xt=""])', 1), await d('[data-xc]:not([data-xc=""])', 0), await d('[data-xc]:not([data-xc=""])', 1),
       await d('[data-xm]:not([data-xm=""]):not([disabled]):not([aria-disabled="true"])', 0), await d('[data-xt]:not([data-xt=""])', 2)];
   } },
-  { name: 'attention', path: 'attention/', open: true, pick: async (page) => [await choose(page, '.att-ctl [data-range]'), await choose(page, '.att-ctl [data-gran]'), await choose(page, '.att-ctl [data-log]'),
-    await choose(page, '.att-ctl [data-range]'), await choose(page, '.att-ctl [data-gran]'), await choose(page, '.att-ctl [data-range]')] },
+  { name: 'attention', path: 'attention/', open: true, pick: async (page) => [await choose(page, '.att-ctl [data-range]'), await choose(page, '.att-ctl [data-range]'), await choose(page, '.att-ctl [data-range]'),
+    await choose(page, '.att-ctl [data-range]'), await choose(page, '.att-ctl [data-range]'), await choose(page, '.att-ctl [data-range]')] },
   { name: 'milestones', path: 'milestones/', open: true, pick: async (page) => [await choose(page, '#app [data-rng]'), await choose(page, '#app [data-rng]'), await choose(page, '#app [data-rng]'),
     await choose(page, '#app [data-rng]'), await choose(page, '#app [data-rng]'), await choose(page, '#app [data-rng]')] },
   { name: 'compare', path: 'compare/', pick: async (page) => {

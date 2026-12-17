@@ -49,36 +49,42 @@ test.describe('Controls and chart labels', () => {
       const bad = [];
       for (const p of ['', 'milestones/']) { await page.goto(u(p)); bad.push(...(await page.evaluate(overlaps)).map((x) => `/${p} ${x}`)); }
       await page.goto(u('attention/'));
-      for (const g of ['w', 'm']) for (const r of ['2y', '5y', 'all']) for (const lg of ['false', 'true']) {
-        await page.locator(`.att-ctl [data-gran="${g}"]`).click();
-        await page.locator(`.att-ctl [data-range="${r}"]`).click(); await page.locator(`.att-ctl [data-log="${lg}"]`).click();
-        bad.push(...(await page.evaluate(overlaps)).map((x) => `/attention/ ${g} ${r} log=${lg} ${x}`));
+      // 0.7.15: the presets, and windows of the reader's own (days, weeks, months), each linear and log (the scale sits in a small menu)
+      const end = await page.evaluate(() => window.PQ.att.end);
+      const wins = [['preset', '2y'], ['preset', '5y'], ['preset', 'all'], ['win', `${+end.slice(0, 4) - 1}-03-01_${end}`], ['win', `${+end.slice(0, 4) - 4}-02-10_${+end.slice(0, 4) - 2}-11-20`], ['win', `${end.slice(0, 7)}-01_${end}`]];
+      for (const [k, v] of wins) for (const lg of ['false', 'true']) {
+        if (k === 'preset') await page.locator(`.att-ctl [data-range="${v}"]`).click(); else await page.goto(u(`attention/#v?win=${v}`));
+        await page.locator('.att-menu > summary').click(); await page.locator(`.att-ctl [data-log="${lg}"]`).click();
+        await page.waitForTimeout(150);
+        bad.push(...(await page.evaluate(overlaps)).map((x) => `/attention/ ${v} log=${lg} ${x}`));
       }
       expect(bad).toEqual([]);
     });
 
-    // 欠账总表 §6.8 (12-09): the attention chart reads by week or by month; the weekly chart leaves the week in progress off
-    // (the key gives its count), so the rolling 7 days is the only thing at its right edge; months add up to the days
-    test(`At ${w}px the attention chart switches between weeks and months`, async ({ page, u }) => {
+    // 0.7.15 (replaces the weeks/months buttons of 12-09): the interval follows the window: days up to 150 days, weeks to about 5 years, months beyond.
+    // The weekly chart leaves the week in progress off (the 7-day dot says it); months add up to the days
+    test(`At ${w}px the attention chart's interval follows its window`, async ({ page, u }) => {
       await page.setViewportSize({ width: w, height: 900 });
       await page.goto(u('attention/'));
       const A = await page.evaluate(() => window.PQ.att);
       const box = page.locator('#att-chart');
-      await page.locator('.att-ctl [data-gran="m"]').click();
+      await page.locator('.att-ctl [data-range="all"]').click();
       await expect(box).toHaveAttribute('data-gran', 'm');
-      await expect(box).toHaveAttribute('data-n', '24');
       await expect(box.locator('.att-l7')).toHaveCount(0);
-      await expect(page.locator('.att-k-l7')).toBeHidden();
       const days = await (await page.request.get('data/attention/x_daily.json')).json();
       const sum = days.days.filter((d) => d.date.startsWith(A.months[A.months.length - 2][0])).reduce((n, d) => n + d.all, 0);
       const m = A.months[A.months.length - 2];
       expect(m[1] + m[2] + m[3], 'a month is the sum of its days').toBe(sum);
-      await page.locator('.att-ctl [data-gran="w"]').click();
-      await expect(box).toHaveAttribute('data-n', '104');
+      await page.locator('.att-ctl [data-range="2y"]').click();
+      await expect(box).toHaveAttribute('data-gran', 'w');
       await expect(box.locator('.att-l7')).toHaveCount(1);
       await expect(box.locator('.att-run')).toHaveCount(0);
-      const lastW = A.weeks[A.weeks.length - 1];
-      if (!lastW[5]) await expect(page.locator('.att-k-runl')).toContainText(new Intl.NumberFormat('en-US').format(lastW[1] + lastW[2] + lastW[3]));
+      await page.goto(u(`attention/#v?win=${A.end.slice(0, 4)}-09-01_${A.end}`));
+      await expect(box).toHaveAttribute('data-gran', 'd'); // the day by day counts arrive on demand
+      const n = await box.getAttribute('data-n');
+      expect(+n, 'one point per day').toBe(Math.round((Date.parse(A.end) - Date.parse(`${A.end.slice(0, 4)}-09-01`)) / 864e5) + 1);
+      await expect(box.locator('.att-l7')).toHaveCount(0);
+      await expect(box.locator('.att-ax')).toHaveText(/day|天/);
     });
   }
 });
