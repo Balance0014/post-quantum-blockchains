@@ -11,9 +11,8 @@
 //  - /designers/: the other submissions are grouped by round with the day NIST announced it, newest first.
 //  - No "Updated" pill in the header and no data/method version label in the footer.
 const { test, expect } = require('./helpers');
-// 0.7.5: links shared to X and Telegram carry ?via=x / ?via=tg, so the landing page can count the visit back
-// (requirement §5); the page then removes it from the address bar. Reddit and LinkedIn get the plain canonical URL.
-const via = (u, k) => { const m = { x: 'x', telegram: 'tg' }[k]; if (!m) return u; const [a, h] = u.split('#'); return `${a}${a.includes('?') ? '&' : '?'}via=${m}${h !== undefined ? '#' + h : ''}`; };
+// 0.7.15: every platform gets the plain canonical address (0.7.5 to 0.7.14 added ?via=x / ?via=tg for X and Telegram; X shows no preview the
+// first time it sees an address, and the marker made every page a second, never-seen address). An old link with ?via= still works (make.spec.js).
 
 const NETS = [['x', 'https://x.com/intent/post?'], ['telegram', 'https://t.me/share/url?'], ['reddit', 'https://www.reddit.com/submit?'], ['linkedin', 'https://www.linkedin.com/sharing/share-offsite/?']];
 const MAIN = ['', 'x/', 'attention/', 'milestones/', 'official/', 'designers/', 'changes/', 'chains/bitcoin/'];
@@ -56,7 +55,7 @@ test.describe('Share', () => {
       for (const [k, base] of NETS) {
         const href = await pop.locator(`a[data-net="${k}"]`).getAttribute('href');
         expect(href.startsWith(base), `${k} uses its official share address`).toBe(true);
-        expect(new URL(href).searchParams.get('url'), `${k} carries the canonical URL`).toBe(via(canon, k));
+        expect(new URL(href).searchParams.get('url'), `${k} carries the canonical URL`).toBe(canon);
         // X and Telegram take the whole text, Reddit its first line as the post's title; LinkedIn's address takes only a link
         if (k !== 'linkedin') expect(new URL(href).searchParams.get(k === 'reddit' ? 'title' : 'text'), `${k} carries the share text`).toBe(k === 'reddit' ? say.split('\n')[0] : say);
         // the address is in the url value once and never inside the text (X prints a text's address twice otherwise)
@@ -67,7 +66,7 @@ test.describe('Share', () => {
       await expect(pop.locator('[data-cpl]')).toBeVisible();
       // X's composer does not show the link image before posting: one short line says so (about X only), under the platform row
       await expect(pop.locator('.sp-xnote')).toHaveCount(1);
-      await expect(pop.locator('.sp-xnote')).toHaveText(lang === 'zh' ? 'X 的发帖框里可能不显示这张图，发出后会自动显示' : 'X may not show this image until you post');
+      await expect(pop.locator('.sp-xnote')).toHaveText(lang === 'zh' ? 'X 的发帖框没出图？关掉再点一次 X：新页面第一次分享时，X 要先抓取。' : 'No image in the X box? Close it and press X again: X fetches a page the first time it is shared.');
       await expect(pop.locator('.sp-xnote')).toBeVisible();
       expect(await pop.evaluate((p) => p.querySelector('.sp-net').nextElementSibling.classList.contains('sp-xnote')), 'the line sits right under the platform row').toBe(true);
     });
@@ -158,7 +157,7 @@ test.describe('Share', () => {
     expect(order.slice(0, 3)).toEqual(['img', 'net', 'act']);
     const url = await pop.locator('[data-shu]').getAttribute('data-shu');
     expect(url).toMatch(new RegExp(`/post-quantum-blockchains/(zh/)?#${id}$`));
-    expect(new URL(await pop.locator('a[data-net="x"]').getAttribute('href')).searchParams.get('url')).toBe(via(url, 'x'));
+    expect(new URL(await pop.locator('a[data-net="x"]').getAttribute('href')).searchParams.get('url')).toBe(url);
   });
 });
 
@@ -675,4 +674,28 @@ test('Attention share image and text: the busiest period is recomputed from the 
     if (mo.n < worst) out.push(`${range}: the month peak ${mo.n} is below a week inside a month, ${worst}`);
   }
   expect(out).toEqual([]);
+});
+
+// 0.7.15: the X link's address is the canonical address, exactly, on every page type in both languages (a filtered view or a chart window adds
+// its state after the address, never a tracking marker)
+test.describe('The address X gets', () => {
+  for (const p of ['', 'x/', 'attention/', 'milestones/', 'official/', 'designers/', 'designers/jintai-ding/', 'changes/', 'chains/bitcoin/', 'view/stage-4/', 'compare/bitcoin-vs-ethereum/', 'make/']) {
+    test(`/${p}: X and Telegram carry the canonical address, no via`, async ({ page, u }) => {
+      await page.goto(u(p));
+      const canon = await page.locator('link[rel="canonical"]').getAttribute('href');
+      const b = page.locator('.share-b').first();
+      if (await b.count()) {
+        await b.scrollIntoViewIfNeeded(); await b.click();
+        const pop = page.locator(`#${await b.getAttribute('aria-controls')}`);
+        for (const k of ['x', 'telegram']) {
+          const url = new URL(await pop.locator(`a[data-net="${k}"]`).getAttribute('href')).searchParams.get('url');
+          expect(url, `${k} url value`).toBe(canon);
+        }
+      } else {
+        const x = new URL(await page.locator('#mk-x').getAttribute('href')).searchParams.get('url'), canonMake = await page.locator('link[rel="canonical"]').getAttribute('href');
+        expect(x).not.toContain('via=');
+        expect(x.startsWith(canonMake.replace(/make\/$/, '')), 'the maker links to a page of the site').toBe(true);
+      }
+    });
+  }
 });

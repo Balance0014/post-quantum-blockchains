@@ -264,7 +264,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     const x = new URL(await page.locator('#mk-x').getAttribute('href'));
     expect(x.origin + x.pathname).toBe('https://x.com/intent/post');
     expect(x.searchParams.get('text'), 'the address is not in the text').not.toMatch(/https?:|balance0014\.github\.io/);
-    expect(x.searchParams.get('url'), 'the address, once, in its own value').toMatch(new RegExp(`^${site.replace(/\./g, '\\.')}chains/bitcoin/\\?via=x$`));
+    expect(x.searchParams.get('url'), 'the address, once, in its own value, plain').toBe(`${site}chains/bitcoin/`);
     expect(x.searchParams.get('text')).toContain('\n');
     const dl = page.waitForEvent('download');
     await page.locator('#mk-dl').click();
@@ -443,7 +443,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     await expect(page.locator('.fx-two a[href*="template=correction"]')).toHaveCount(1);
   });
 
-  test('A visit from a link shared to X is counted once and the marker leaves the address bar', async ({ page, u }) => {
+  test('An old link marked ?via=x still counts once and the marker leaves the address bar', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/?via=x'));
     await expect(page).toHaveURL(/\/chains\/bitcoin\/$/);
     await expect(page.locator('iframe[src$="/_/from/x/"]')).toHaveCount(1);
