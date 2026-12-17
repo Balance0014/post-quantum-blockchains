@@ -305,7 +305,7 @@ def designer_facts(card):
 def news_facts(f, v, lang, up=None):
     """One item of the news style (flash_items): the chain, the day, and the stage change or the progress line."""
     o = {'t': 'news', 'k': f['kind'], 'd': f['date'], 'from': f.get('from'), 'to': f.get('to'), 'type': f.get('type'),
-         'c': post_of(v, lang, None)}
+         'c': post_of(v, lang, None), 'tx': {'en': f.get('en'), 'zh': f.get('zh')}}
     return dict(o, up=up) if up else o
 
 

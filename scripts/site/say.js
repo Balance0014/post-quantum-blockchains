@@ -79,9 +79,10 @@ const PQSay = (() => {
     if (!(c.u === "default" && native)) m = c.v ? [c.v] : [x, c.nw ? "" : gen]; /* where there is news, it takes the place of the filler pair */ /* the home's pair is the value only where the chain has no line of its own */
     /* a chain whose page shows the exposed addresses: what that means, and the question the page answers */
     if (c.x && c.x.b && c.u !== "default") { m = [c.v || x, z("量子计算机够强时，这些最先有风险。", "These are the first at risk once quantum computers are strong enough.")]; e = z("你的在不在里面？看看哪些地址已经公开。", "Are yours among them? See which addresses are exposed."); }
-    const fr = freshOf(c.nw), ms = m.filter(Boolean), hn = fr && hw ? z(`手里有 ${T || n} 的注意：${fr}`, `Holding ${T || n}? ${fr}`) : "";
+    const fr = freshOf(c.nw), ms = m.filter(Boolean), hn = fr && hw && c.u !== "nowallet" && c.u !== "notool" ? z(`手里有 ${T || n} 的注意：${fr}`, `Holding ${T || n}? ${fr}`) : "";
     /* the news: as line 2 where it fits beside the hook, else as the hook itself ("Holding X? On 17 December, ...") with the value lines
-       after it; where it fits in neither way it is left out (n: the news line, hn: the news as the hook) */
+       after it (not where the hook is the limit a holder must know: no official wallet or tool); where it fits in neither way it is left out
+       (n: the news line, hn: the news as the hook) */
     return { h, m: ms, e, ...(fr ? { n: fr } : {}), ...(hn ? { hn } : {}) };
   }
 
@@ -411,8 +412,10 @@ const PQSay = (() => {
       return { h: fr ? who(fr, fr) : who(`${n}：${st}`, `${n}: ${st}`), m: [fr ? st : "", c.v].filter(Boolean), e: z("看看它还差哪几步。", "See what it still has to do.") };
     }
     /* any other event: its own plain sentence (the data's `news`) when the chain's newest news is this event, else where the chain stands */
-    const low = c.s < 4, fr = c.nw && c.nw.d === f.d ? freshOf(c.nw) : "", stl = [z("目前还没有公开计划。", "There is still no public plan."), z("团队开始研究了，方案没定。", "Its developers are studying it; nothing is agreed."), z("已经有升级提案，你现在还用不上。", "There is an upgrade proposal, but nothing you can use yet."), z("已经在测试网上跑，真币还用不上。", "It runs on a test network, but not yet for real coins."), z("它的抗量子签名已经能用了。", "Its quantum-resistant signatures are usable.")][Math.min(c.s, 4)];
-    return { h: fr ? who(fr, fr) : who(`${n}：${stl}`, `${n}: ${stl}`), m: [fr ? stl : "", c.v].filter(Boolean), e: z("看看说了什么、出处在哪。", "See what it says and where it comes from.") };
+    /* the event's own sourced title, when it is short enough to read at a glance, is the plain sentence where the data has no `news` for it */
+    const tx0 = f.tx && f.tx[isZh() ? "zh" : "en"], tx = tx0 && sents(tx0)[0], own = tx && tx.length <= (isZh() ? 75 : 150) ? z(`${d}，${n}：${tx.replace(/[。.]$/, "")}。`, `On ${d}, ${n}: ${tx.replace(/[。.]$/, "")}.`) : "";
+    const low = c.s < 4, fr = c.nw && c.nw.d === f.d ? freshOf(c.nw) : own, stl = [z("目前还没有公开计划。", "There is still no public plan."), z("团队开始研究了，方案没定。", "Its developers are studying it; nothing is agreed."), z("已经有升级提案，你现在还用不上。", "There is an upgrade proposal, but nothing you can use yet."), z("已经在测试网上跑，真币还用不上。", "It runs on a test network, but not yet for real coins."), z("它的抗量子签名已经能用了。", "Its quantum-resistant signatures are usable.")][Math.min(c.s, 4)];
+    return { h: fr ? who(fr, fr) : who(`${d}，${n}：${stl}`, `On ${d}, ${n}: ${stl}`), m: [fr ? stl : "", c.v].filter(Boolean), e: z("看看说了什么、出处在哪。", "See what it says and where it comes from.") };
   });
   /* every other page type: the first sentence of its conclusion is the hook, the rest is the value, and the end says what the link shows */
   const ENDS = {

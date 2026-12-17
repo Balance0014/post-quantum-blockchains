@@ -3242,7 +3242,7 @@ function renderChain() {
   const toc = [["d-algo", "d_algo_h"], ...(foldCov ? [] : [["d-cov", "d_cov_h"]]), ["d-prog", "d_prog_h"], ...(hist.length > 1 ? [["d-hist", "hist_h"]] : []), ["d-ev", "d_ev_h"], ["d-bg", "d_bg_h"], ...(D.embed ? [["d-team", "team_h"]] : [])];
   put("app", () => `<div class="page">
     <div class="crumb"><a href="${href("")}">← ${esc(L("d_back"))}</a></div>
-    <header class="dhead"><h1>${chainIcon(c, 40)}<span class="dh-n">${esc(name(c))}</span>${lang === "zh" && c.zh_name ? ` <span class="alt">${esc(c.name)}</span>` : ""}${c.formerly ? ` <span class="alt">${esc(L("formerly")(c.formerly))}</span>` : ""}${c.no_team ? " " + noTeam(c) : ""}${newTag(c)}${D.wpage ? " " + wTag() : ""}</h1><div class="meta">${meta}</div><div class="pg-share">${shareMenu({ id: "chain", label: L("sh_page"), url: `${D.site_url}chains/${c.id}/`, date: c.reviewed, embed: D.embed ? embedBody(c, D.embed, lang, true) + `<p class="note-small"><a href="${href("data/")}#embed">${esc(L("emb_more"))} →</a></p>` : "", foot: crdLine(c), make: D.wpage ? "" : `k=chain&c=${c.id}` })}</div></header>
+    <header class="dhead"><h1>${chainIcon(c, 40)}<span class="dh-n">${esc(name(c))}</span>${lang === "zh" && c.zh_name ? ` <span class="alt">${esc(c.name)}</span>` : ""}${c.formerly ? ` <span class="alt">${esc(L("formerly")(c.formerly))}</span>` : ""}${c.no_team ? " " + noTeam(c) : ""}${newTag(c)}${D.wpage ? " " + wTag() : ""}</h1><div class="meta">${meta}</div><div class="pg-share">${shareMenu({ id: "chain", label: L("sh_page"), url: `${D.site_url}chains/${c.id}/`, date: c.reviewed, embed: D.embed ? embedBody(c, D.embed, lang, true) + `<p class="note-small"><a href="${href("data/")}#embed">${esc(L("emb_more"))} →</a></p>` : "", foot: crdLine(c), make: D.wpage ? "" : `k=chain&c=${c.id}`, ...(D.wpage ? { card: `${D.base}assets/og.png` } : {}) })}</div></header>
     ${D.wpage ? watchNote(c) : ""}
     <section class="card answer s${c.stage}" aria-label="${esc(L("q")(name(c)))}"><span class="eyebrow">${esc(L("q")(name(c)))}</span>
       <p class="claim">${esc(L("answer")(c.reviewed, name(c), c.stage, stageName(c.stage)))}</p>${limHTML(c)}
@@ -5280,7 +5280,7 @@ function tableShareOpts() {
   const on = KEYS.filter((k) => state[k] != null), q = state.q.trim(), rows = filtered(), n = rows.length, url = tableShareURL(), o = { id: "tb", date: D.asof, url };
   if (!n || (!on.length && !q)) return { ...o, url: D.site_url, make: "k=overview&s=top20", card: ogOf(D.site_url) };
   const make = `k=overview&s=pick&c=${rows.slice(0, 40).map((c) => c.id).join(",")}`;
-  if (on.length === 1 && !q) { const k = on[0], f = { t: "view", slug: VIEW_SLUG(k, state[k]), n, N: D.chain_count, ...(n === 1 ? { c: mini(rows[0]) } : {}) }; return { ...o, make, card: ogOf(url), say: PQSay.of(f).post }; }
+  if (on.length === 1 && !q) { const k = on[0], f = { t: "view", slug: VIEW_SLUG(k, state[k]), n, N: D.chain_count, ...(n === 1 ? { c: mini(rows[0]) } : {}), ...ltOf(rows) }; return { ...o, make, card: ogOf(url), say: PQSay.of(f).post }; }
   const f = { ...listFacts(rows), fig: { k: "grid", ids: rows.slice(0, 20).map((c) => c.id), all: n, on: rows.filter((c) => c.stage >= 4).map((c) => c.id) } };
   return { ...o, make, job: { kind: "view", size: "og", path: "view/", f }, say: PQSay.of(f).post };
 }
@@ -5590,7 +5590,7 @@ function mkFacts(st) {
   const home = { t: "home", n: t20.length, can: t20.filter((c) => c.stage >= 4).map(mini), ids: ids(t20), ...ltOf(D.chains) };
   if (st.k === "chain") return { t: "chain", c: postMini(by(st.c[0])), ...(D.up ? { up: D.up } : {}) };
   if (st.k === "compare") return { t: "cmp", cs: st.c.map(by).map(mini), ...ltOf(st.c.map(by)) };
-  if (st.k === "flash") { const f = mkFlash().find((x) => x.slug === st.e); return { t: "news", k: f.kind, d: f.date, from: f.from, to: f.to, type: f.type, c: postMini(by(f.id)), ...(D.up ? { up: D.up } : {}) }; }
+  if (st.k === "flash") { const f = mkFlash().find((x) => x.slug === st.e); return { t: "news", k: f.kind, d: f.date, from: f.from, to: f.to, type: f.type, c: postMini(by(f.id)), tx: { en: f.en, zh: f.zh }, ...(D.up ? { up: D.up } : {}) }; }
   if (st.k === "gov") { const ms = D.gov.find((g) => g.id === "us-nist").ms, y = (k) => Math.max(...ms.filter((m) => m.kind === k).map((m) => m.year)); return { t: "of", y0: y("deprecated"), y: y("disallow"), ...(D.up ? { up: D.up } : {}) }; }
   if (st.k === "designer") { const d = mkDz().find((x) => x[2] === st.p); return dzFacts(d[0], d[3], d[4].length); }
   if (st.k === "attention") return attFacts(st.r, st.i);
@@ -5779,8 +5779,8 @@ const fdIndexURL = () => { const s = document.querySelector('script[src*="assets
 /* the chains: all of them already in the page, or the index file (once) */
 function fdChains() {
   if (FD.list) return Promise.resolve(FD.list);
-  /* the chains in the page are the listed ones: a page that also carries the watchlist takes the index, which has both, with their stage and the watch mark */
-  if ((D.chains || []).length >= D.chain_count && (D.chains[0] || {}).pinyin && !(D.watch || []).length) return Promise.resolve((FD.list = D.chains));
+  /* the chains in the page are the listed ones; a page that carries the watchlist too (with its stage and the watch mark) searches both */
+  if ((D.chains || []).length >= D.chain_count && (D.chains[0] || {}).pinyin) return Promise.resolve((FD.list = D.chains.concat((D.watch || []).map((w) => ({ ...w, watch: true })))));
   if (!FD.ask) FD.ask = fetch(fdIndexURL()).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((j) => { FD.list = j; return j; }).catch(() => { FD.ask = null; FD.list = []; return []; });
   return FD.ask;
 }

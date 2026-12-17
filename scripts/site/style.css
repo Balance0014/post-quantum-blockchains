@@ -2309,6 +2309,7 @@ html:not([data-app="ready"]) .lp-more{display:none}
   .facts dd a,.fx-chain,.cn-c,.cmp-s a,.cmp-ex a,.cmp-sum td a,.cmp-sum th a,.lp-c a,.lp-tab .lp-s a,.scale td a:not([href^="#"]){display:inline-flex;align-items:center;min-height:44px}
   .lp-strip h2 a,.sub-l a,.sub-rl a{position:relative} /* the home page keeps its height: a transparent hit area of 44px instead of a taller line */
   .lp-strip h2 a::after,.sub-l a::after,.sub-rl a::after{content:"";position:absolute;left:0;right:0;top:-15px;bottom:-15px}
+  .sub-rl{margin-top:calc(var(--sp-1) + 24px)} /* two stacked links with 44px hit areas: the areas must not overlap, or the lower one takes the upper one's touches */
   .mk-act .btn,.mk-out .row-btns .btn{min-height:44px}
   .rel li>a,.cr-g h2 a,.go-line a{display:inline-flex;align-items:center;min-height:44px}
   .chip-x,.mk-seg button{min-height:44px}

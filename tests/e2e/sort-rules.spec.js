@@ -53,6 +53,7 @@ test.describe('List order: the rules', () => {
   });
 
   test('One group only: the other headings are gone, the rule inside stays and the heading still says it', async ({ page, u }) => {
+    await page.goto(u(''));
     for (const cat of CATS) {
       if (!(await page.evaluate((c) => D.chains.some((x) => x.category === c), cat))) continue; // 0.7.17: none listed in this group
       await page.goto(u('') + `#chains?cat=${cat}`);

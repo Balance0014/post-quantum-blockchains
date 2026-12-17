@@ -246,7 +246,10 @@ test.describe('Chains table: filters', () => {
     // the kinds with 5 or more chains get their own option (consMain() in app.js): most chains first, a tie in key order. The
     // counts move with the data (0.7.7: Kaia to PoA, MemeCore to DPoS made DPoS 7 and BFT, PoA, Rollup 6 each), so the test
     // checks the rule, not one day's order
-    expect([...main.map((o) => o[0])].sort()).toEqual(['BFT', 'DPoS', 'PoA', 'PoS', 'PoW', 'Rollup']);
+    // 0.7.17: the table lists the listed chains only; PoA fell to 4 when the watchlist took chains out, so it has no option of its own now:
+    // the rule is "5 or more chains", and the five kinds that still have that are there
+    expect([...main.map((o) => o[0])].sort()).toEqual(['BFT', 'DPoS', 'PoS', 'PoW', 'Rollup']);
+    for (const o of main) expect(o[2], `${o[0]}: an option of its own needs 5 or more chains`).toBeGreaterThanOrEqual(5);
     expect(main.map((o) => o[0]), 'a tie in key order').toEqual([...main].sort((a, b) => b[2] - a[2] || a[0].localeCompare(b[0])).map((o) => o[0]));
     expect(main.map((o) => o[2]), 'most chains first').toEqual([...main.map((o) => o[2])].sort((a, b) => b - a));
     expect(opts.slice(1).reduce((a, o) => a + o[2], 0), 'the options add up to All').toBe(TOTAL);

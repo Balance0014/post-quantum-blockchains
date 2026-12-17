@@ -1440,7 +1440,7 @@ def one_per_chain(rows):
 
 
 # what the watchlist block and the search read of a chain under watch; the rest of a chain's row is not sent (the home page has a size limit per chain)
-WATCH_KEYS = ('id', 'name', 'zh_name', 'ticker', 'aliases', 'pinyin', 'icon', 'category', 'rank', 'listing')
+WATCH_KEYS = ('id', 'name', 'zh_name', 'ticker', 'aliases', 'pinyin', 'icon', 'category', 'rank', 'stage', 'listing')
 
 
 def home_view(v, lang):
@@ -2885,7 +2885,9 @@ def main():
             d['up'] = S.up_of(views)
         if d['page'] == 'make':  # the plain line of each chain's share text, for the image maker only (not on the home page)
             d['sl'] = {v['id']: ln for v in views if (ln := S.line_of(v, lang))}
-            d['nw'] = {v['id']: nw for v in views if (nw := S.fresh_of(v, asof))}  # the freshest change of each chain, for the image maker's texts
+            d['nw'] = {v['id']: nw for v in views if (nw := S.fresh_of(v, asof))}  # the freshest news of each chain, for the image maker's texts
+        elif d['page'] in ('home', 'compare'):  # the share text of a list or a comparison leads with the newest news among them: the page's own language only
+            d['nw'] = {v['id']: {'d': nw['d'], lang: nw[lang]} for v in views if (nw := S.fresh_of(v, asof))}
     for w in S.line_warnings(views):  # a share line that went stale or is missing: the share text uses the generic line meanwhile
         print('WARNING share-lines:', w)
 
