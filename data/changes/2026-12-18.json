@@ -31,6 +31,20 @@
      "zh": "补上 EIP-8081 的提交和 EIP-8483 正文，都固定到具体提交。"
     }
    ]
+  },
+  {
+   "chain": "mercatura",
+   "short": {
+    "en": "Release v1.0.4: post-quantum seed and key export and import",
+    "zh": "发布 v1.0.4：抗量子种子和私钥可导出、导入"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 12 Dec 2026 release v1.0.4: wallets can export and import the post-quantum master seed and single post-quantum private keys.",
+     "zh": "补上 2026-12-12 发布的 v1.0.4：钱包可以导出、导入抗量子主种子和单个抗量子私钥。"
+    }
+   ]
   }
  ]
 }
