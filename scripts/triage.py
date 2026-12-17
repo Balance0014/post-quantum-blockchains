@@ -218,6 +218,19 @@ def main():
         return
     event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text(encoding='utf-8'))
     issue = event['issue']
+    name = os.environ.get('GITHUB_EVENT_NAME', 'issues')
+    if 'project submission' in {l['name'] for l in issue.get('labels', [])}:
+        # a project submission is handled by scripts/intake.py: the first check, labels and ONE reply that is edited, not repeated,
+        # when the submitter edits the issue or comments with new links (see its header for the safety rules)
+        import intake
+        dry = bool(os.environ.get('TRIAGE_DRY_RUN'))
+        text = intake.handle_event(event, name, None if dry else intake.Api(), dry=dry)
+        if dry:
+            print(text if text is not None else 'ignored: a bot, the maintainer, or not the submitter')
+        return
+    if name != 'issues' or event.get('action', 'opened') != 'opened':
+        print('only a new issue gets a reply here; nothing to do')
+        return
     text = comment_for(issue)
     if text is None:
         print('not a submission, correction or integration help request; nothing to do')

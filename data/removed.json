@@ -1,0 +1,5 @@
+{
+ "schema_version": 1,
+ "about": "Chains and projects moved out of the tracker for good: id, name, date, reason (en, zh) and a source. The old address of each one shows a page that says so, never a 404. Empty on purpose when nothing has been moved out. Only a person adds an entry, and only with a source; the page states the fact and the source, nothing else.",
+ "removed": []
+}

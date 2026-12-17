@@ -1,0 +1,257 @@
+{
+ "slug": "listing",
+ "group": "about",
+ "foot": "about",
+ "updated": "2026-12-17",
+ "nav": {
+  "en": "How a project gets listed",
+  "zh": "怎样才能被收录"
+ },
+ "title": {
+  "en": "How a project gets listed",
+  "zh": "怎样才能被收录"
+ },
+ "desc": {
+  "en": "The public rules: what a project needs to be listed, what is declined, how the watchlist works, and where each result shows up.",
+  "zh": "公开的收录规则：正式收录要满足什么、哪些直接拒绝、观察名单怎么运作，以及每种结果在哪里能看到。"
+ },
+ "lede": {
+  "en": "Listing is free and is not a recommendation or a rating. These are the rules we apply to every project outside the top 200 coins.",
+  "zh": "收录免费，不代表推荐，也不是对项目的评级。下面是我们对前 200 名以外所有项目用的规则。"
+ },
+ "sections": [
+  {
+   "id": "who",
+   "h": {
+    "en": "Who this applies to",
+    "zh": "适用于谁"
+   },
+   "body": [
+    {
+     "p": {
+      "en": "Every project outside the top 200 coins by market cap on CoinGecko, whether it was submitted by its team, by someone else or found by us, and whether it is new or already listed. Projects in the top 200 are collected by us and do not go through this. A project listed while it was in the top 200 keeps its place if it later drops out.",
+      "zh": "市值（CoinGecko）前 200 以外的所有项目，不管是项目方自己提交的、别人代提的，还是我们自己发现的，也不管是新的还是已收录的。前 200 由我们主动收录，不走这套规则。因为当时在前 200 而收录、后来掉出去的，保留。"
+     }
+    },
+    {
+     "p": {
+      "en": "Listing is free and cannot be bought. We review a submission only when it meets the bar below, and we make no promise to list it.",
+      "zh": "收录免费，也买不到。只有满足下面条件的提交才会进入审核，我们不承诺一定收录。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bar",
+   "h": {
+    "en": "What a project needs to be listed",
+    "zh": "正式收录需要什么"
+   },
+   "body": [
+    {
+     "p": {
+      "en": "All five at once:",
+      "zh": "下面五条要同时满足："
+     }
+    },
+    {
+     "list": [
+      {
+       "en": "The code is public, and it is clear which running network it belongs to.",
+       "zh": "代码公开，并且说得清它对应哪一个正在运行的网络。"
+      },
+      {
+       "en": "Mainnet has run for 90 days in a row, and anyone can check that at any time.",
+       "zh": "主网连续运行满 90 天，任何人随时可以核对。"
+      },
+      {
+       "en": "At least one proof from outside the project that anyone can check: an external audit, a third-party block explorer or independently run nodes, public support from a third-party mining pool, or a market for the coin on an exchange that CoinGecko tracks.",
+       "zh": "至少一个不属于项目方、任何人能查到的证明：外部审计、第三方区块浏览器或独立运行的节点、第三方矿池的公开支持，或在 CoinGecko 收录的交易所里有这个币的市场。"
+      },
+      {
+       "en": "The person submitting can speak for the project: they put one line we give them on the project's website or in its official code repository. This applies only when the project's own team submits. For a submission by someone else, or a project we found ourselves, the page says \"not submitted by the project\".",
+       "zh": "提交人能代表项目：在官网或官方代码仓库放我们给的一句验证语。只适用于项目方自己提交；别人代提或我们自己发现的项目不适用，页面会写明「非项目方提交」。"
+      },
+      {
+       "en": "It says who is responsible, whether there was a presale and how many tokens the team kept. A project with no team says \"no project team\" and gives the source. What we cannot find in public sources counts as not met.",
+       "zh": "写明谁负责、有没有预售、团队留了多少币。没有团队的项目写「没有项目方」并给出处。公开资料里找不到的，算没齐。"
+      }
+     ],
+     "ordered": true
+    },
+    {
+     "p": {
+      "en": "Wallets, code libraries and papers are not networks. The 90-day rule does not apply to them; they go to the resources list instead.",
+      "zh": "钱包、代码库和论文不是网络，不适用 90 天这一条，它们进资源清单。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "declined",
+   "h": {
+    "en": "What is declined at once",
+    "zh": "直接拒绝的情况"
+   },
+   "body": [
+    {
+     "p": {
+      "en": "Any one of these:",
+      "zh": "出现任一条就直接拒绝："
+     }
+    },
+    {
+     "list": [
+      {
+       "en": "The project promises returns.",
+       "zh": "承诺收益。"
+      },
+      {
+       "en": "It rewards people with coins or deposits for each person they bring in, or pays through several levels of referrals. (Airdrop points for referrals are not that, but the page says so.)",
+       "zh": "按拉来的人给币或存款奖励，或多层返利。（空投拉新送积分不算，但页面会如实写明。）"
+      },
+      {
+       "en": "It pretends to be another project.",
+       "zh": "冒充别的项目。"
+      },
+      {
+       "en": "It has a credible record of fraud.",
+       "zh": "有可信的诈骗记录。"
+      },
+      {
+       "en": "It describes our listing as a certificate, an endorsement or proof of security.",
+       "zh": "把我们的收录说成认证、背书，或说成项目没有风险的证明。"
+      }
+     ]
+    },
+    {
+     "p": {
+      "en": "We always reply and name the rule. After a decline you can appeal once with a new source, and we answer within 3 days. A project that is declined and comes back with nothing new is pointed to the earlier answer.",
+      "zh": "我们一定会回信，并写明是哪一条。被拒后可以申诉一次，要带新出处，3 天内答复。被拒后没有新材料再来的，会指回上次的结论。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "watch",
+   "h": {
+    "en": "The watchlist",
+    "zh": "观察名单"
+   },
+   "body": [
+    {
+     "p": {
+      "en": "A project that hits no decline rule but does not meet all five points is put under watch. Its page stays up and is marked \"Under watch\", with what is missing. It is not counted in the table, the charts or any total.",
+      "zh": "没碰到拒绝条款、但五条没有齐的项目，进观察名单。它的页面保留，标「观察中」，写清缺哪几条；不进主表、图表和任何数字。"
+     }
+    },
+    {
+     "p": {
+      "en": "When the missing points are met and we have checked them, the project is listed. A project still short after 90 days under watch is checked once more, and removed if nothing has changed.",
+      "zh": "缺的齐了、复查过，转为正式收录。观察满 90 天还没齐，再核一次，没有进展就移出。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "remove",
+   "h": {
+    "en": "Removal",
+    "zh": "移出"
+   },
+   "body": [
+    {
+     "p": {
+      "en": "A listed or watched project that is found to hit a decline rule is removed on the same day. The Changes page records it with the facts and the source, and nothing without a clear source. The project's old page address does not turn into an error: it shows a short note that the project was removed.",
+      "zh": "正式收录或观察中的项目，一旦发现碰到拒绝条款，当天移出。「动态」页会记下事实和出处，没有确凿出处的指控不写。旧页面地址不会变成错误页，而是一页「已移出」说明。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "h": {
+    "en": "After you submit",
+    "zh": "提交之后"
+   },
+   "body": [
+    {
+     "list": [
+      {
+       "en": "At once: one automatic reply with the checks it ran (do the links open, is the name already used, are the required answers filled in, is the mainnet date 90 days old) and your verification line. The checks state facts only; they decide nothing. When you edit the issue or add new links, this same reply is updated, not posted again.",
+       "zh": "当场：机器人自动回复一次，写明做了哪些初查（链接能不能打开、名字有没有重复、必填是否齐、主网日期够不够 90 天），并给出验证语。初查只写事实，不做结论。你编辑提交内容或追评补了新链接，更新的是这一条回复，不会重发。"
+      },
+      {
+       "en": "Every day we read new submissions. A person replies within 2 days, and a decision usually comes within 3 days.",
+       "zh": "每天我们都会看新的提交。2 天内有人回复，一般 3 天内出结果。"
+      },
+      {
+       "en": "You get one reply with the result: listed, under watch (with what is missing) or declined (with the rule and the page link). After that you hear from us again only if the status changes later: moved up to listed, or removed. We do not chase for missing material and we do not close an issue for waiting.",
+       "zh": "出结果时回你一次：已收录、观察中（写明缺什么）或已拒绝（写明是哪条规则，附页面链接）。之后只有状态变了（转正或移出）才会再回一次。我们不催材料，也不会因为等你而关闭 issue。"
+      }
+     ],
+     "ordered": true
+    },
+    {
+     "p": {
+      "en": "The label on your issue always shows the current step: received, waiting for material, under watch, listed or declined.",
+      "zh": "你提交的 issue 上的标签一直显示当前走到哪一步：已收到、等待材料、观察中、已收录、已拒绝。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "where",
+   "h": {
+    "en": "Where you see each outcome",
+    "zh": "每种结果在哪里能看到"
+   },
+   "body": [
+    {
+     "list": [
+      {
+       "en": "Listed: in the main table on the home page, on the project's own page, and on the Changes page.",
+       "zh": "正式收录：首页主表、项目自己的页面，以及「动态」页。"
+      },
+      {
+       "en": "Under watch: in the Watchlist block below the main table, and on the project's page, marked \"Under watch\".",
+       "zh": "观察中：首页主表下面的「观察名单」，以及项目自己的页面（标「观察中」）。"
+      },
+      {
+       "en": "Removed: on the Changes page, and on the project's old address, which now shows a short note.",
+       "zh": "已移出：「动态」页，以及项目的旧地址（现在是一页说明）。"
+      },
+      {
+       "en": "Declined: not on the site. The reply on your issue names the rule.",
+       "zh": "被拒绝：不上站。你的 issue 回信里写明是哪一条规则。"
+      }
+     ]
+    },
+    {
+     "p": {
+      "en": "Listing is not a recommendation and not a rating of the project.",
+      "zh": "收录不代表推荐，也不是对项目的评级。"
+     }
+    },
+    {
+     "links": [
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/changes/",
+       "text": {
+        "en": "Changes",
+        "zh": "动态"
+       }
+      },
+      {
+       "href": "https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=new-project.yml",
+       "text": {
+        "en": "Submit a project",
+        "zh": "申请收录"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

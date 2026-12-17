@@ -1,0 +1,311 @@
+{
+ "date": "2026-12-17",
+ "kind": "corrections",
+ "version": "0.7.17",
+ "about": "A project entering the watchlist, being listed or being removed is one row here, written by hand with the fact and the source. chain: id in data/chains.json (or data/removed.json); short: the line on the chain page; field: data.",
+ "title": {
+  "en": "21 projects move to the watchlist; the chain count goes from 108 to 87",
+  "zh": "21 个项目移入观察名单；链数由 108 变为 87"
+ },
+ "chains": [
+  {
+   "chain": "splendor-quantum",
+   "short": {
+    "en": "moved to the watchlist",
+    "zh": "移入观察名单"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Under watch since 17 Dec 2026. Not met yet: Mainnet running for 90 days in a row, One proof from outside the project. The repository states the chain was re-minted on 21 September 2026, less than 90 days ago; it also states there is no third-party audit. It is no longer counted in the table, the charts or any total. Its stage and sources are unchanged.",
+     "zh": "2026-12-17 起为「观察中」。还没达到：主网连续运行满 90 天、至少一个不属于项目方的证明。仓库说明该链于 2026 年 9 月 21 日重新铸造，不满 90 天；仓库也写明没有第三方审计。它不再计入主表、图表和任何总数。阶段和出处没有变。"
+    }
+   ]
+  },
+  {
+   "chain": "xcoin",
+   "short": {
+    "en": "moved to the watchlist",
+    "zh": "移入观察名单"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Under watch since 17 Dec 2026. Not met yet: Mainnet running for 90 days in a row, One proof from outside the project. Mainnet started on 26 September 2026, less than 90 days ago; only the project's own explorer was listed. It is no longer counted in the table, the charts or any total. Its stage and sources are unchanged.",
+     "zh": "2026-12-17 起为「观察中」。还没达到：主网连续运行满 90 天、至少一个不属于项目方的证明。主网 2026 年 9 月 26 日上线，不满 90 天；只列出项目方自己的区块浏览器。它不再计入主表、图表和任何总数。阶段和出处没有变。"
+    }
+   ]
+  },
+  {
+   "chain": "qtcchain",
+   "short": {
+    "en": "moved to the watchlist",
+    "zh": "移入观察名单"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Under watch since 17 Dec 2026. Not met yet: Mainnet running for 90 days in a row, One proof from outside the project, Who is responsible, presale and team coins. The current chain started on 5 October 2026, less than 90 days ago; only the project's own explorer was listed and no responsible party is named. It is no longer counted in the table, the charts or any total. Its stage and sources are unchanged.",
+     "zh": "2026-12-17 起为「观察中」。还没达到：主网连续运行满 90 天、至少一个不属于项目方的证明、谁负责、有没有预售、团队留币。当前链 2026 年 10 月 5 日启动，不满 90 天；只列出项目方自己的区块浏览器，也没有写明负责人。它不再计入主表、图表和任何总数。阶段和出处没有变。"
+    }
+   ]
+  },
+  {
+   "chain": "soqucoin",
+   "short": {
+    "en": "moved to the watchlist",
+    "zh": "移入观察名单"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Under watch since 17 Dec 2026. Not met yet: Mainnet running for 90 days in a row. Mainnet started on 13 October 2026, less than 90 days ago. It is no longer counted in the table, the charts or any total. Its stage and sources are unchanged.",
+     "zh": "2026-12-17 起为「观察中」。还没达到：主网连续运行满 90 天。主网 2026 年 10 月 13 日上线，不满 90 天。它不再计入主表、图表和任何总数。阶段和出处没有变。"
+    }
+   ]
+  },
+  {
+   "chain": "genoryn",
+   "short": {
+    "en": "moved to the watchlist",
+    "zh": "移入观察名单"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Under watch since 17 Dec 2026. Not met yet: Mainnet running for 90 days in a row, One proof from outside the project. Mainnet started on 3 November 2026, less than 90 days ago; the repository states no exchange trading and no full independent audit yet. It is no longer counted in the table, the charts or any total. Its stage and sources are unchanged.",
+     "zh": "2026-12-17 起为「观察中」。还没达到：主网连续运行满 90 天、至少一个不属于项目方的证明。主网 2026 年 11 月 3 日上线，不满 90 天；仓库写明未在交易所交易，也还没有完整的独立审计。它不再计入主表、图表和任何总数。阶段和出处没有变。"
+    }
+   ]
+  },
+  {
+   "chain": "zetaphy",
+   "short": {
+    "en": "moved to the watchlist",
+    "zh": "移入观察名单"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Under watch since 17 Dec 2026. Not met yet: Public code that matches the running network, Mainnet running for 90 days in a row, One proof from outside the project, The submitter speaks for the project, Who is responsible, presale and team coins. Mainnet started on 13 November 2026, less than 90 days ago; the running node could not be matched to the published code, there is one project-run validator and no external audit, and the submitter has not placed the verification line. It is no longer counted in the table, the charts or any total. Its stage and sources are unchanged.",
+     "zh": "2026-12-17 起为「观察中」。还没达到：代码公开，且说得清和正在跑的网络对应、主网连续运行满 90 天、至少一个不属于项目方的证明、提交人能代表项目、谁负责、有没有预售、团队留币。主网 2026 年 11 月 13 日上线，不满 90 天；运行中的节点无法对应到公开代码，只有一个项目方运行的验证节点、没有外部审计，提交人也还没有放置验证语。它不再计入主表、图表和任何总数。阶段和出处没有变。"
+    }
+   ]
+  },
+  {
+   "chain": "pqch",
+   "short": {
+    "en": "moved to the watchlist",
+    "zh": "移入观察名单"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Under watch since 17 Dec 2026. Not met yet: Mainnet running for 90 days in a row, One proof from outside the project, Who is responsible, presale and team coins. Mainnet started on 27 November 2026, less than 90 days ago; only the project's own explorer was listed and the site names no responsible party or allocation. It is no longer counted in the table, the charts or any total. Its stage and sources are unchanged.",
+     "zh": "2026-12-17 起为「观察中」。还没达到：主网连续运行满 90 天、至少一个不属于项目方的证明、谁负责、有没有预售、团队留币。主网 2026 年 11 月 27 日上线，不满 90 天；只列出项目方自己的区块浏览器，官网也没有写明负责人和币的分配。它不再计入主表、图表和任何总数。阶段和出处没有变。"
+    }
+   ]
+  },
+  {
+   "chain": "mercatura",
+   "short": {
+    "en": "moved to the watchlist",
+    "zh": "移入观察名单"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Under watch since 17 Dec 2026. Not met yet: Mainnet running for 90 days in a row, One proof from outside the project. Mainnet started on 1 December 2026, less than 90 days ago; only the project's own explorer was found. It is no longer counted in the table, the charts or any total. Its stage and sources are unchanged.",
+     "zh": "2026-12-17 起为「观察中」。还没达到：主网连续运行满 90 天、至少一个不属于项目方的证明。主网 2026 年 12 月 1 日上线，不满 90 天；只找到项目方自己的区块浏览器。它不再计入主表、图表和任何总数。阶段和出处没有变。"
+    }
+   ]
+  },
+  {
+   "chain": "aere-network",
+   "short": {
+    "en": "moved to the watchlist",
+    "zh": "移入观察名单"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Under watch since 17 Dec 2026. Not met yet: One proof from outside the project, Who is responsible, presale and team coins. The 10 validators are run by the Foundation, no third-party audit is stated, and the site does not name the responsible entity or state the team allocation. It is no longer counted in the table, the charts or any total. Its stage and sources are unchanged.",
+     "zh": "2026-12-17 起为「观察中」。还没达到：至少一个不属于项目方的证明、谁负责、有没有预售、团队留币。10 个验证节点都由基金会运行，官网写明尚无第三方审计，也没有写明负责主体和团队留币。它不再计入主表、图表和任何总数。阶段和出处没有变。"
+    }
+   ]
+  },
+  {
+   "chain": "asentum",
+   "short": {
+    "en": "moved to the watchlist",
+    "zh": "移入观察名单"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Under watch since 17 Dec 2026. Not met yet: Public code that matches the running network, Mainnet running for 90 days in a row, One proof from outside the project. The site describes a public testnet before mainnet launch; the public repositories do not include the node. It is no longer counted in the table, the charts or any total. Its stage and sources are unchanged.",
+     "zh": "2026-12-17 起为「观察中」。还没达到：代码公开，且说得清和正在跑的网络对应、主网连续运行满 90 天、至少一个不属于项目方的证明。官网写明目前是公开测试网、主网尚未上线；公开仓库里没有节点代码。它不再计入主表、图表和任何总数。阶段和出处没有变。"
+    }
+   ]
+  },
+  {
+   "chain": "dilithion",
+   "short": {
+    "en": "moved to the watchlist",
+    "zh": "移入观察名单"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Under watch since 17 Dec 2026. Not met yet: One proof from outside the project. Only the project's own explorer was found; no pool, audit or CoinGecko-tracked exchange market was found. It is no longer counted in the table, the charts or any total. Its stage and sources are unchanged.",
+     "zh": "2026-12-17 起为「观察中」。还没达到：至少一个不属于项目方的证明。只找到项目方自己的区块浏览器，没有找到矿池、审计，也没有 CoinGecko 收录交易所上的交易对。它不再计入主表、图表和任何总数。阶段和出处没有变。"
+    }
+   ]
+  },
+  {
+   "chain": "discrete",
+   "short": {
+    "en": "moved to the watchlist",
+    "zh": "移入观察名单"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Under watch since 17 Dec 2026. Not met yet: One proof from outside the project, Who is responsible, presale and team coins. Only the project's own explorer was found, and no responsible party is named; the site states a 5% treasury reserve and no ICO or private sale. It is no longer counted in the table, the charts or any total. Its stage and sources are unchanged.",
+     "zh": "2026-12-17 起为「观察中」。还没达到：至少一个不属于项目方的证明、谁负责、有没有预售、团队留币。只找到项目方自己的区块浏览器，也没有写明负责人；官网写有 5% 国库预留、无 ICO 和私募。它不再计入主表、图表和任何总数。阶段和出处没有变。"
+    }
+   ]
+  },
+  {
+   "chain": "kvanta5",
+   "short": {
+    "en": "moved to the watchlist",
+    "zh": "移入观察名单"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Under watch since 17 Dec 2026. Not met yet: Mainnet running for 90 days in a row. Mainnet started on 29 May 2026, but the latest block on the public API is height 215,775 from 11 December 2026 and no newer block was found on 17 December 2026. It is no longer counted in the table, the charts or any total. Its stage and sources are unchanged.",
+     "zh": "2026-12-17 起为「观察中」。还没达到：主网连续运行满 90 天。主网 2026 年 5 月 29 日上线，但公开接口上最新区块是 2026 年 12 月 11 日的第 215,775 块，2026 年 12 月 17 日查询时没有更新的区块。它不再计入主表、图表和任何总数。阶段和出处没有变。"
+    }
+   ]
+  },
+  {
+   "chain": "neptune-privacy",
+   "short": {
+    "en": "moved to the watchlist",
+    "zh": "移入观察名单"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Under watch since 17 Dec 2026. Not met yet: Who is responsible, presale and team coins. The site states a premine with half of it locked, but names no person or entity responsible for it. It is no longer counted in the table, the charts or any total. Its stage and sources are unchanged.",
+     "zh": "2026-12-17 起为「观察中」。还没达到：谁负责、有没有预售、团队留币。官网写有预挖、其中一半锁定，但没有写明由哪个人或主体负责。它不再计入主表、图表和任何总数。阶段和出处没有变。"
+    }
+   ]
+  },
+  {
+   "chain": "q-bitx",
+   "short": {
+    "en": "moved to the watchlist",
+    "zh": "移入观察名单"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Under watch since 17 Dec 2026. Not met yet: One proof from outside the project. Explorer and pool directory are project-linked; no audit or CoinGecko-tracked exchange market was found. It is no longer counted in the table, the charts or any total. Its stage and sources are unchanged.",
+     "zh": "2026-12-17 起为「观察中」。还没达到：至少一个不属于项目方的证明。区块浏览器和矿池目录都是项目方关联的；没有找到审计，也没有 CoinGecko 收录交易所上的交易对。它不再计入主表、图表和任何总数。阶段和出处没有变。"
+    }
+   ]
+  },
+  {
+   "chain": "qanplatform",
+   "short": {
+    "en": "moved to the watchlist",
+    "zh": "移入观察名单"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Under watch since 17 Dec 2026. Not met yet: Public code that matches the running network, Mainnet running for 90 days in a row. The site describes the public network as testnet; the public repositories hold SDKs and the token contract, not the node. It is no longer counted in the table, the charts or any total. Its stage and sources are unchanged.",
+     "zh": "2026-12-17 起为「观察中」。还没达到：代码公开，且说得清和正在跑的网络对应、主网连续运行满 90 天。官网显示公开网络仍是测试网；公开仓库只有 SDK 和代币合约，没有节点代码。它不再计入主表、图表和任何总数。阶段和出处没有变。"
+    }
+   ]
+  },
+  {
+   "chain": "qbit",
+   "short": {
+    "en": "moved to the watchlist",
+    "zh": "移入观察名单"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Under watch since 17 Dec 2026. Not met yet: One proof from outside the project. Only the project's own explorer was found; no pool's own site, audit or CoinGecko-tracked exchange market was found. It is no longer counted in the table, the charts or any total. Its stage and sources are unchanged.",
+     "zh": "2026-12-17 起为「观察中」。还没达到：至少一个不属于项目方的证明。只找到项目方自己的区块浏览器，没有找到矿池自己的公开支持、审计，也没有 CoinGecko 收录交易所上的交易对。它不再计入主表、图表和任何总数。阶段和出处没有变。"
+    }
+   ]
+  },
+  {
+   "chain": "qorechain",
+   "short": {
+    "en": "moved to the watchlist",
+    "zh": "移入观察名单"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Under watch since 17 Dec 2026. Not met yet: Public code that matches the running network. The repository README states its community build refuses to start with the mainnet genesis; joining mainnet needs the release binary. It is no longer counted in the table, the charts or any total. Its stage and sources are unchanged.",
+     "zh": "2026-12-17 起为「观察中」。还没达到：代码公开，且说得清和正在跑的网络对应。仓库说明其社区版构建无法用主网创世块启动；加入主网需要使用发布的二进制文件。它不再计入主表、图表和任何总数。阶段和出处没有变。"
+    }
+   ]
+  },
+  {
+   "chain": "quantaureum",
+   "short": {
+    "en": "stage corrected to 5; moved to the watchlist",
+    "zh": "阶段更正为 5；移入观察名单"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Under watch since 17 Dec 2026. Not met yet: One proof from outside the project, Who is responsible, presale and team coins. Mainnet genesis was on 7 September 2026; the six validators are team-operated, only the project's own explorer was found, and no responsible person is named. It is no longer counted in the table, the charts or any total. Its stage and sources are unchanged.",
+     "zh": "2026-12-17 起为「观察中」。还没达到：至少一个不属于项目方的证明、谁负责、有没有预售、团队留币。主网创世块是 2026 年 9 月 7 日；6 个验证节点由团队运行，只找到项目方自己的区块浏览器，也没有写明负责人。它不再计入主表、图表和任何总数。阶段和出处没有变。"
+    },
+    {
+     "field": "stage",
+     "en": "Corrected from stage 2 to stage 5. This was our error: we listed it as testnet-only, but its mainnet has run since 7 Sep 2026. The evidence comes only from the project's own node and explorer. The scheme is the round-3 version of Dilithium3, not the FIPS 204 standard. The project's own NETWORK.md in its repository still calls it a testnet.",
+     "zh": "由阶段 2 更正为阶段 5。这是我们的错：我们把它记成只有测试网，其实主网 2026-09-07 就在运行。证据只来自项目自己的节点和浏览器。用的是第三轮版本的 Dilithium3，不是 FIPS 204 定稿。项目仓库里的 NETWORK.md 仍把它称为测试网。"
+    }
+   ]
+  },
+  {
+   "chain": "raqcoin",
+   "short": {
+    "en": "moved to the watchlist",
+    "zh": "移入观察名单"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Under watch since 17 Dec 2026. Not met yet: One proof from outside the project. Only the project-linked explorer was found; no third-party explorer, pool, audit or CoinGecko-tracked exchange market was found. It is no longer counted in the table, the charts or any total. Its stage and sources are unchanged.",
+     "zh": "2026-12-17 起为「观察中」。还没达到：至少一个不属于项目方的证明。只找到项目方关联的区块浏览器，没有找到第三方浏览器、矿池、审计，也没有 CoinGecko 收录交易所上的交易对。它不再计入主表、图表和任何总数。阶段和出处没有变。"
+    }
+   ]
+  },
+  {
+   "chain": "retium",
+   "short": {
+    "en": "moved to the watchlist",
+    "zh": "移入观察名单"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Under watch since 17 Dec 2026. Not met yet: Public code that matches the running network, Mainnet running for 90 days in a row, One proof from outside the project. A November 2026 article states Retium remains in its public testnet phase; only an SDK was found in public code. It is no longer counted in the table, the charts or any total. Its stage and sources are unchanged.",
+     "zh": "2026-12-17 起为「观察中」。还没达到：代码公开，且说得清和正在跑的网络对应、主网连续运行满 90 天、至少一个不属于项目方的证明。2026 年 11 月的报道称 Retium 仍处于公开测试网阶段；公开代码里只找到 SDK。它不再计入主表、图表和任何总数。阶段和出处没有变。"
+    }
+   ]
+  }
+ ]
+}

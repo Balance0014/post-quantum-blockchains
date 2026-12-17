@@ -113,6 +113,61 @@ def card_svg(v, names, lang, checked):
             f'<text x="20" y="102" font-size="9.5" fill="#6c6985">{HANDLE} · {REPO_SHORT}</text></g></svg>\n')
 
 
+# A chain under watch (scripts/listing.py) has no stage badge: the same addresses answer with a neutral grey one that says
+# "Under watch" and links to the chain's page. Nothing in it names a stage.
+WATCH_BG, WATCH_FG = '#6b6880', '#ffffff'
+WATCH_WORDS = {'en': 'Under watch', 'zh': '观察中'}
+REMOVED_WORDS = {'en': 'Removed', 'zh': '已移出'}
+
+
+def watch_label(v, lang, words=None):
+    nm = v['zh_name'] if lang == 'zh' and v.get('zh_name') else v['name']
+    if words is REMOVED_WORDS:
+        return (f'{nm}{" " if nm[-1].isascii() else ""}已移出本站。{SITE_ZH}，作者 {HANDLE}（{REPO_SHORT}）' if lang == 'zh'
+                else f'{nm} was removed from the tracker. {SITE_EN} by {HANDLE} ({REPO_SHORT})')
+    return (f'{nm}{" " if nm[-1].isascii() else ""}观察中，尚未正式收录。{SITE_ZH}，作者 {HANDLE}（{REPO_SHORT}）' if lang == 'zh'
+            else f'{nm} is under watch and not listed yet. {SITE_EN} by {HANDLE} ({REPO_SHORT})')
+
+
+def _watch_svg(left, right, label):
+    lw = text_width(left) + 16 if left else 0
+    rw = text_width(right) + 16
+    W = round(lw + rw)
+    t = lambda cx, s_, col: (f'<text x="{cx}" y="15" fill="#010101" fill-opacity=".25" textLength="{text_width(s_)}">{escape(s_)}</text>'
+                             f'<text x="{cx}" y="14" fill="{col}" textLength="{text_width(s_)}">{escape(s_)}</text>')
+    bg = (f'<rect width="{lw}" height="20" fill="{BRAND_BG}"/>' if left else '') + f'<rect x="{lw}" width="{rw}" height="20" fill="{WATCH_BG}"/>'
+    txt = (t(round(lw / 2, 1), left, '#ffffff') if left else '') + t(round(lw + rw / 2, 1), right, WATCH_FG)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="20" role="img" aria-label="{escape(label)}">'
+            f'<title>{escape(label)}</title><clipPath id="r"><rect width="{W}" height="20" rx="3" fill="#fff"/></clipPath>'
+            f'<g clip-path="url(#r)">{bg}</g><g text-anchor="middle" font-family="{FONT}" font-size="11">{txt}</g></svg>\n')
+
+
+def watch_badge_svg(v, lang, words=WATCH_WORDS):
+    return _watch_svg(SITE_ZH if lang == 'zh' else SITE_EN, words[lang], watch_label(v, lang, words))
+
+
+def watch_short_svg(v, lang, words=WATCH_WORDS):
+    return _watch_svg('', ('抗量子 · ' if lang == 'zh' else 'PQ · ') + words[lang], watch_label(v, lang, words))
+
+
+def watch_card_svg(v, lang, checked, words=WATCH_WORDS):
+    zh = lang == 'zh'
+    nm = v['zh_name'] if zh and v.get('zh_name') else v['name']
+    line = ('已移出本站' if zh else 'Removed from the tracker') if words is REMOVED_WORDS else ('观察中，尚未正式收录' if zh else 'Under watch, not listed yet')
+    date_line = (f'移出于 {v["reviewed"]}' if zh else f'Removed {v["reviewed"]}') if words is REMOVED_WORDS else (f'最近核对 {v["reviewed"]}' if zh else f'Last checked {v["reviewed"]}')
+    brand, credit = (SITE_ZH, CREDIT_ZH) if zh else (SITE_EN, CREDIT_EN)
+    label = watch_label(v, lang, words) + (f' {date_line}。' if zh else f' {date_line}.')
+    sans = "Inter, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', Helvetica, Arial, sans-serif"
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="360" height="112" viewBox="0 0 360 112" role="img" aria-label="{escape(label)}">'
+            f'<title>{escape(label)}</title><rect x=".5" y=".5" width="359" height="111" rx="10" fill="#ffffff" stroke="#d9d7e6"/>'
+            f'<g font-family="{sans}"><text x="20" y="32" font-size="18" font-weight="600" fill="#1c1630">{escape(nm)}</text>'
+            f'<text x="340" y="32" font-size="12" text-anchor="end" fill="#5b5873">{escape(v["ticker"])}</text>'
+            f'<rect x="20" y="44" width="140" height="22" rx="4" fill="{WATCH_BG}"/><text x="90" y="59" font-size="12.5" text-anchor="middle" fill="#ffffff">{escape(words[lang])}</text>'
+            f'<text x="170" y="59" font-size="11.5" fill="#2d2943">{escape(line)}</text>'
+            f'<text x="20" y="88" font-size="11.5" fill="#5b5873">{escape(date_line)} · {escape(brand)}</text>'
+            f'<text x="20" y="102" font-size="9.5" fill="#6c6985">{HANDLE} · {REPO_SHORT}</text></g></svg>\n')
+
+
 def chain_api(v, names_all, checked, version, page, badge, card):
     """One chain as the API serves it: data/chains/<id>.json."""
     return {
@@ -124,10 +179,24 @@ def chain_api(v, names_all, checked, version, page, badge, card):
         'coverage': v['cov'], 'migration': (v['mig'] or {}).get('value'), 'audit': (v['audit'] or {}).get('value'),
         'post_quantum_mainnet_since': (v['since'] or {}).get('date'),
         'basis': v['basis'], 'basis_source': v['basis_src'], 'last_reviewed': v['reviewed'],
+        'listing': listing_doc(v),
         'page': page, 'badge': badge, 'card': card,
         'attribution': {'text': CREDIT_EN, 'text_zh': CREDIT_ZH, 'site': SITE_URL, 'repo': REPO_URL, 'author': AUTHOR_URL, 'handle': HANDLE},
         'license': {k: v for k, v in DATA_LICENSE.items() if k != 'attribution'},
     }
+
+
+def listing_doc(v):
+    """The `listing` field of the API files: {"status": "listed"} or, under watch, since, missing and the note (en, zh)."""
+    L = v.get('listing') or {}
+    if L.get('status') != 'watch':
+        return {'status': 'listed'}
+    doc = {'status': 'watch', 'since': L['since'], 'missing': list(L['missing']), 'note': L['note']}
+    if L.get('eligible_on'):
+        doc['eligible_on'] = L['eligible_on']  # the day the 90 days of mainnet are reached; not a promise to list
+    if L.get('source'):
+        doc['source'] = L['source']
+    return doc
 
 
 def snippets(v, lang):

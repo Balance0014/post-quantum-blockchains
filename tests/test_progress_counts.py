@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 import build_site as B  # noqa: E402
+import listing as LST  # noqa: E402
 
 MONTH = re.compile(r'^\d{4}-\d{2}(-\d{2})?$')
 
@@ -21,7 +22,8 @@ MONTH = re.compile(r'^\d{4}-\d{2}(-\d{2})?$')
 class SameEverywhere(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.raw = json.loads((ROOT / 'data' / 'chains.json').read_text(encoding='utf-8'))['chains']
+        # the chains the site counts: a chain under watch is in no count (scripts/listing.py)
+        cls.raw = LST.listed(json.loads((ROOT / 'data' / 'chains.json').read_text(encoding='utf-8'))['chains'])
         cls.data, _, _, cls.checked, cls.views = B.site_views()
         cls.shown = {c['id']: [m for m in c['milestones'] if m.get('verified', True)] for c in cls.raw}
 

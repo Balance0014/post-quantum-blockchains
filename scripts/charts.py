@@ -449,7 +449,8 @@ def algorithm_map(projects, parameters, as_of, colours):
 
 
 def charts():
-    projects = read('projects.json')['projects']
+    import listing
+    projects = listing.listed_projects(read('projects.json')['projects'], read('chains.json')['chains'])  # a project under watch is not drawn
     sizes = read('signature-sizes.json')
     colours = family_colours(projects)
     as_of = max(p['last_reviewed'] for p in projects)

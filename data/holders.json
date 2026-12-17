@@ -1021,18 +1021,18 @@
  },
  "quantaureum": {
   "today": {
-   "en": "Post-quantum signing cannot be confirmed for holders on mainnet: the spec and node code require Dilithium3, but no holder transfer could be confirmed.",
-   "zh": "主网上持币人能否使用抗量子签名无法确认：规范和节点代码要求 Dilithium3，但没有确认到任何持币人转账。"
+   "en": "Yes, by the only way the node accepts: every transaction is signed with Dilithium3 (round-3 version). A mainnet transaction of 2026-12-15 (block 535,877) carries 1,000 QAU and the signature type 'dilithium3'. All the transactions we read came from one address (nonce 84), so we cannot say that holders other than the project use it.",
+   "zh": "可以，也是节点唯一接受的方式：每笔交易都用 Dilithium3（第三轮版本）签名。2026-12-15 的一笔主网交易（区块 535,877）转移 1,000 QAU，签名类型为 dilithium3。我们读到的交易都来自同一个地址（nonce 84），所以不能说明项目方以外的持币人在使用。"
   },
   "signal": {
-   "en": "Watch for an official mainnet announcement or a public testnet that answers, and a switch of the signing code to FIPS 204 ML-DSA.",
-   "zh": "关注官方的主网公告或能正常响应的公共测试网，以及签名代码改用 FIPS 204 ML-DSA。"
+   "en": "Watch for open validator onboarding, an outside explorer or node, an audit, and a switch to FIPS 204 ML-DSA.",
+   "zh": "关注是否开放验证节点、出现第三方浏览器或节点、外部审计，以及改用 FIPS 204 的 ML-DSA。"
   },
   "action": {
-   "en": "There is no confirmed post-quantum step for holders to take now; the project's node can be built from source and run for testing.",
-   "zh": "目前没有已确认的持币人抗量子操作；该项目的节点可从源码构建并用于测试。"
+   "en": "The node can be built from source; the wallet SDKs for Go and TypeScript derive Dilithium3 keys. No public staking and no exchange listing.",
+   "zh": "可从源码编译节点；Go 和 TypeScript 钱包 SDK 能派生 Dilithium3 密钥。没有公开质押，没有交易所上架。"
   },
-  "stage": 2
+  "stage": 5
  },
  "filecoin": {
   "today": {

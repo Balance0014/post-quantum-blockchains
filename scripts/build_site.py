@@ -16,6 +16,7 @@ import embeds
 import share as S
 import og_published as OGP
 import schema_check
+import listing as LST
 from rank import TOP_N
 import csv
 import io
@@ -378,6 +379,7 @@ TEXT = {
            'home_title': 'Which blockchains are quantum-resistant? {n} chains checked · Post-Quantum Blockchains',
            'home_desc': 'A free, source-checked tracker of how far {n} blockchains are on post-quantum signatures, each rated from stage 0 (no public plan) to 5 (mainnet default).',
            'chain_title': 'Is {name}{sp}quantum-resistant? Stage {stage}, {stage_name} · {date}',
+           'chain_title_watch': '{name}{sp}is under watch: post-quantum status and what is missing',
            'og_alt': 'Post-Quantum Blockchains: {n} chains rated from stage 0 to 5, each checked against primary sources.',
            'method_title': 'Method: how a blockchain\'s quantum-resistance stage (0–5) is decided · Post-Quantum Blockchains',
            'data_title': 'Data, API and embeds · Post-Quantum Blockchains',
@@ -408,6 +410,7 @@ TEXT = {
            'home_title': '哪些区块链抗量子？{n} 条链的抗量子签名进度 · 抗量子区块链进度表',
            'home_desc': '免费、逐条核对出处的抗量子进度表，记录 {n} 条区块链的抗量子签名进展，每条按阶段 0（还没有公开计划）到 5（主网默认）评定。',
            'chain_title': '{name}{sp}能抗量子吗？阶段 {stage}：{stage_name} · {date} 核对',
+           'chain_title_watch': '{name}{sp}观察中：抗量子进展和缺的材料',
            'og_alt': '抗量子区块链进度表：{n} 条链按阶段 0 到 5 评定，每条都对照出处核对。',
            'method_title': '方法说明：区块链抗量子阶段（0–5）怎么判定 · 抗量子区块链进度表',
            'data_title': '数据、接口和嵌入 · 抗量子区块链进度表',
@@ -766,6 +769,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
     since = c.get('pq_mainnet_since')
     return {
         'id': c['id'], 'name': c['name'], 'zh_name': c.get('zh_name'), 'ticker': c['ticker'], 'kind': c['kind'],
+        'listing': c.get('listing'),  # scripts/listing.py decides what this means; never read it directly
         'icon': (ICONS / f"{c['id']}.png").exists(),
         # zh_aliases (双语审稿 12-10): Chinese names no longer shown (瑞波币, 艾达币) still find the chain in every search box
         'aliases': (c.get('aliases') or []) + [a for a in c.get('zh_aliases') or [] if a not in (c.get('aliases') or [])], 'pinyin': c.get('pinyin') or [], 'formerly': c.get('formerly'),
@@ -808,7 +812,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'algo_note': c.get('algo_note'),
         'history': stage_history(c, hist) if hist else [],
         # added after the first release: the date it was first listed (drives the NEW badge for 14 days); None for the first release's chains
-        'listed': (lambda d: None if d == hist['first_default']['date'] else d)(hist['first'].get(c['id'], hist['first_default'])['date']) if hist else None,
+        'listed': None if LST.is_watch(c) else ((lambda d: None if d == hist['first_default']['date'] else d)(hist['first'].get(c['id'], hist['first_default'])['date']) if hist else None),  # a chain under watch is not newly listed
         'hold': holder_lines(c, holders) if holders is not None else None,
     }
 
@@ -1133,7 +1137,7 @@ def text_pages():
     """Load data/pages/*.json. Each file: slug, group (menu group), nav/title/desc/lede as {en, zh}, optional updated (YYYY-MM-DD),
     optional faq: true (FAQPage structured data, one question per headed section; a section with faq: false is left out),
     and sections: [{id, h: {en, zh} (optional), tl: {en, zh} (optional, a one-line opening under the heading), body: [{p: {en, zh}, label: {en, zh} (optional, a bold run-in lead)} |
-    {list: [{en, zh} | {text: {en, zh}, src: [{href, text: {en, zh}}, ...]}, ...], label: {en, zh} (optional)} (src: the sources of that
+    {list: [{en, zh} | {text: {en, zh}, src: [{href, text: {en, zh}}, ...]}, ...], label: {en, zh} (optional), ordered: true (optional, a numbered list: write the items without their numbers)} (src: the sources of that
     one statement, as links after it) | {note: {en, zh}} | {links: [{href: https URL, text: {en, zh}}, ...], label: {en, zh} (optional)}
     (a row of buttons)]}]. A block with faq: true is the section's answer in the FAQPage data, without its label (else the whole body is). lede is optional. "{asof}" in any text becomes the data date, "{top_n}" the market-cap cut (TOP_N)."""
     out = []
@@ -1165,7 +1169,7 @@ def check_text_doc(doc, where, keys=('nav', 'title', 'desc', 'lede')):
         if 'tl' in sec and not (isinstance(sec['tl'], dict) and set(sec['tl']) == {'en', 'zh'} and sec['tl']['en'] and sec['tl']['zh']):
             sys.exit(f'{where}: section {sec["id"]}: tl (the one-line opening under the heading) needs en and zh')
         for b in sec['body']:
-            kinds = set(b) - {'label', 'faq'}
+            kinds = set(b) - {'label', 'faq', 'ordered'}
             if len(kinds) != 1 or not kinds <= {'p', 'list', 'note', 'links'} or ('label' in b and not kinds & {'p', 'links', 'list'}) or b.get('faq', True) is not True:
                 sys.exit(f'{where}: section {sec["id"]}: each body block is one of p, links or list (each with an optional label), note; faq can only be true')
             # href is one https URL, or {en, zh} when each language links to its own page
@@ -1435,6 +1439,10 @@ def one_per_chain(rows):
     return out[:3]
 
 
+# what the watchlist block and the search read of a chain under watch; the rest of a chain's row is not sent (the home page has a size limit per chain)
+WATCH_KEYS = ('id', 'name', 'zh_name', 'ticker', 'aliases', 'pinyin', 'icon', 'category', 'rank', 'listing')
+
+
 def home_view(v, lang):
     """The home page only needs what its table, blocks and charts show; everything else is on the chain's own page.
     Long texts carry only the page's language, to keep the page small."""
@@ -1453,6 +1461,8 @@ def home_view(v, lang):
         h['snote'] = v['snote']
     if v['flab']:
         h['flab'] = v['flab']
+    if LST.is_watch_view(v):  # the watchlist block and the search read this; a listed chain carries nothing
+        h['listing'] = {'since': v['listing']['since'], 'missing': v['listing']['missing'], 'note': one_lang(v['listing']['note'], lang), 'eligible_on': v['listing'].get('eligible_on')}
     h['level'] = v['ap']['level']
     h['reviewed'] = v['reviewed']
     h['level_open'] = v['ap'].get('open') or []
@@ -1511,7 +1521,7 @@ CSV_COLUMNS = ('id', 'name', 'ticker', 'group', 'kind', 'market_cap_rank', 'stag
                'default_signature', 'standard_status', 'security_level', 'publicly_broken_parameters', 'coverage', 'migration', 'migration_source', 'audit', 'audit_source',
                'pq_progress_90d', 'latest_pq_progress', 'network_status', 'pq_mainnet_since', 'pq_mainnet_since_basis',
                'pq_mainnet_since_source', 'stage_basis', 'stage_source', 'last_reviewed', 'page', 'category', 'credit',
-               'data_version', 'data_checked')  # columns are only added at the end, never moved
+               'data_version', 'data_checked', 'listing')  # columns are only added at the end, never moved; listing: listed or watch
 
 CSV_STATUS = {'std': 'nist_standard', 'sel': 'nist_selected', 'var': 'variant_not_reviewed', 'hash': 'stateful_hash_based',
               'nonstd': 'published_not_standard', 'custom': 'own_construction', 'none': 'none'}
@@ -1575,7 +1585,7 @@ def llms_answers(views, head, asof, base, lang):
     return lines + ['']
 
 
-def write_llms_zh(out, views, checked, release, base, asof, extra=()):
+def write_llms_zh(out, views, checked, release, base, asof, extra=(), watch=()):
     """zh/llms.txt: the Chinese counterpart of llms.txt (same facts, same data files, the Chinese pages), with the short answers
     first, the data licence and the citation lines."""
     o, oz = ORIGIN + base, ORIGIN + base + 'zh/'
@@ -1600,7 +1610,9 @@ def write_llms_zh(out, views, checked, release, base, asof, extra=()):
              '## 如何引用',
              f'{t["brand"]}（版本 {release["version"]}，数据核对于 {asof}）。{oz} 。请引用链页面和你读到它的日期；出处变了，阶段就会变。', '',
              '转载或使用数据时，请写这一行署名：', '', embeds.CREDIT_ZH, '',
-             f'代码仓库：{embeds.REPO_URL} · X：{embeds.AUTHOR_URL}（@balance0014）', '', '## 收录的链']
+             f'代码仓库：{embeds.REPO_URL} · X：{embeds.AUTHOR_URL}（@balance0014）']
+    lines += watch_lines(watch, 'zh', o)  # before the list of chains, which stays the last section
+    lines += ['', '## 收录的链']
     for v in sorted(views, key=lambda v: (-v['stage'], v['rank'] or 999, v['name'])):
         since = f"；主网使用抗量子签名始于 {v['since']['date']}" if v['since'] else ''
         lines.append(f"- [{v['zh_name'] or v['name']}（{v['ticker']}）]({oz}chains/{v['id']}/)：阶段 {v['stage']}，{STAGE_NAMES['zh'][v['stage']]}{since}；核对于 {chain_date(v)}")
@@ -1608,7 +1620,7 @@ def write_llms_zh(out, views, checked, release, base, asof, extra=()):
     (out / 'zh' / 'llms.txt').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
-def write_data_files(out, views, checked, release, base, has_changes, tpages=(), att=None, asof=None):
+def write_data_files(out, views, checked, release, base, has_changes, tpages=(), att=None, asof=None, watch=()):
     """Data downloads and llms.txt, served next to the pages so people and AI assistants can read the tracker without
     the website. They are written fresh from data/ on every build, so they always match the pages. llms.txt is dated by
     asof, the data date the home page shows (the network check date when not given)."""
@@ -1629,7 +1641,8 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator='\n')
     w.writerow(CSV_COLUMNS)
-    for v in sorted(views, key=lambda v: (v['rank'] or 999, -v['stage'], v['name'])):
+    # the download keeps every chain, with its listing status in the last column; the counts and texts below take the listed ones only
+    for v in sorted(views, key=lambda v: (v['rank'] or 999, -v['stage'], v['name'])) + list(watch):
         s = v['since'] or {}
         mig, aud, prog = v['mig'] or {}, v['audit'] or {}, v['prog']
         w.writerow([v['id'], v['name'], v['ticker'], v['group'], v['kind'], v['rank'] or '', v['stage'], STAGE_NAMES['en'][v['stage']],
@@ -1638,7 +1651,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
                     aud.get('value', ''), aud.get('source_url', ''), prog['n90'], (prog['latest'] or {}).get('date', ''),
                     v['net']['status'], s.get('date', ''), s.get('basis', ''), s.get('source_url', ''),
                     v['basis']['en'], v['basis_src'] or '', v['reviewed'], page(v), v['category'], embeds.CREDIT_EN,  # the credit travels with every row
-                    release['version'], asof])
+                    release['version'], asof, LST.of_view(v)['status']])
     (d / 'chains.csv').write_text(buf.getvalue(), encoding='utf-8')
     top = [v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade']
     by_stage = lambda vs: ', '.join(f'stage {s}: {sum(1 for v in vs if v["stage"] == s)}' for s in range(6))
@@ -1655,7 +1668,8 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
              f'pre-mainnet projects ({sum(1 for v in views if v["category"] == "pre_mainnet")}: testnet or devnet only, built post-quantum, stage 0 to 3). '
              f'Chains that need upgrading are listed when they run their own network among the CoinGecko top {TOP_N} by market cap, or when '
              f'their mainnet already lets holders use post-quantum signatures (stage 4 or 5) and they have public code and a sign of activity outside the team; '
-             'post-quantum native chains and pre-mainnet projects are listed whatever their market cap.', '',
+             'post-quantum native chains and pre-mainnet projects are listed whatever their market cap. '
+             f'Outside the top {TOP_N}, a project is listed only when it meets the listing bar ({ORIGIN + base}listing/); until then it is under watch, shown on its own page and in the watchlist and not counted anywhere above.', '',
              f'Chains that need upgrading among the CoinGecko top {TOP_N} by market cap ({len(top)} chains with their own network): {by_stage(top)}.', '',
              '## Pages',
              f'- [All chains]({ORIGIN + base}): table, stage charts and timeline; Chinese version at {ORIGIN + base}zh/',
@@ -1704,8 +1718,9 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
              f'Cite the chain page and the date you read it; stages change when primary sources do.', '',
              'When you quote or reuse the data, write this credit line (from data version 0.6.0):', '',
              f'{embeds.CREDIT_EN}', '',
-             f'Repository: {embeds.REPO_URL} · X: {embeds.AUTHOR_URL} (@balance0014)', '',
-             '## Chains']
+             f'Repository: {embeds.REPO_URL} · X: {embeds.AUTHOR_URL} (@balance0014)']
+    lines += watch_lines(watch, 'en', ORIGIN + base)  # before the list of chains, which stays the last section
+    lines += ['', '## Chains']
     for v in sorted(views, key=lambda v: (-v['stage'], v['rank'] or 999, v['name'])):
         since = f"; post-quantum on mainnet since {v['since']['date']}" if v['since'] else ''
         extra = ''.join(f'; {k} {x["value"].replace("_", " ")}' for k, x in (('migration', v['mig']), ('audit', v['audit'])) if x)
@@ -1714,7 +1729,25 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
     (out / 'llms.txt').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
-def write_llms_full(out, views, asof, release, base):
+def watch_lines(watch, lang, o, level='##'):
+    """The watchlist as plain text for llms.txt and llms-full.txt: one line per chain under watch, with what is missing. Empty when
+    nothing is under watch. These chains are not in any count above them."""
+    if not watch:
+        return []
+    zh = lang == 'zh'
+    out = ['', f'{level} 观察名单（观察中，尚未正式收录，不计入以上任何数字）' if zh else f'{level} Watchlist (under watch: not listed yet, not counted in any number above)']
+    for v in watch:
+        L = v['listing']
+        miss = ('、' if zh else '; ').join(LST.LABELS[k][lang] for k in L['missing'])
+        url = f"{o}{'zh/' if zh else ''}chains/{v['id']}/"
+        if zh:
+            out.append(f"- [{v['zh_name'] or v['name']}（{v['ticker']}）]({url})：观察中，自 {L['since']} 起；缺：{miss}。收录不代表推荐，也不是对项目的评级。")
+        else:
+            out.append(f"- [{v['name']} ({v['ticker']})]({url}): under watch since {L['since']}; missing: {miss}. Listing is not a recommendation or a rating.")
+    return out
+
+
+def write_llms_full(out, views, asof, release, base, watch=()):
     """llms-full.txt: every chain in one plain-text file for AI assistants (llms.txt links it), with its stage, the sentence
     the stage rests on and its source, the date its claims were checked (the date its page shows) and its page. Written
     fresh from data/ on every build, in the order of the list in llms.txt."""
@@ -1731,6 +1764,7 @@ def write_llms_full(out, views, asof, release, base):
         lines += [f"## {v['name']} ({v['ticker']})", '', f"- Stage {v['stage']} on the 0–5 scale: {STAGE_NAMES['en'][v['stage']]}",
                   f"- Basis: {' '.join(v['basis']['en'].split())}", *src, f'- Last checked: {chain_date(v)}',
                   f"- Page: {o}chains/{v['id']}/ (Chinese: {o}zh/chains/{v['id']}/)", '']
+    lines += watch_lines(watch, 'en', o, '#')  # a top-level heading: every `## ` section of this file is one listed chain
     (out / 'llms-full.txt').write_text('\n'.join(lines).rstrip('\n') + '\n', encoding='utf-8')
 
 
@@ -1765,7 +1799,7 @@ def check_ranks(out):
                  '(run python3 scripts/rank.py --sync):\n' + '\n'.join(bad[:30]))
 
 
-def write_embeds(out, views, checked, release, base):
+def write_embeds(out, views, checked, release, base, watch=(), removed_items=()):
     asof = data_as_of(views, checked)
     """The API (data/chains/index.json and one file per chain) and the badge and card of every chain."""
     api = out / 'data' / 'chains'
@@ -1782,10 +1816,23 @@ def write_embeds(out, views, checked, release, base):
     (out / 'data' / 'openapi.json').write_text(json.dumps(oas, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     bad = []
     index = []
-    for v in views:
+    for r in removed_items:  # the old badge addresses of a project moved out keep answering, in neutral grey, saying it was removed
+        rv = {'id': r['id'], 'name': r['name'], 'zh_name': None, 'ticker': '', 'reviewed': r['date']}
+        for lang in ('en', 'zh'):
+            z = '/zh' if lang == 'zh' else ''
+            w = embeds.REMOVED_WORDS
+            (out / f'badges{z}' / f"{r['id']}.svg").write_text(embeds.watch_badge_svg(rv, lang, w), encoding='utf-8')
+            (out / f'badges/short{z}' / f"{r['id']}.svg").write_text(embeds.watch_short_svg(rv, lang, w), encoding='utf-8')
+            (out / f'badges/card{z}' / f"{r['id']}.svg").write_text(embeds.watch_card_svg(rv, lang, checked, w), encoding='utf-8')
+    for v in list(views) + list(watch):
         page, badge, card, _short = embed_urls(v, base)
         for lang in ('en', 'zh'):
             z = '/zh' if lang == 'zh' else ''
+            if LST.is_watch_view(v):  # the old badge addresses keep working: a neutral grey "Under watch" that links to the page
+                (out / f'badges{z}' / f"{v['id']}.svg").write_text(embeds.watch_badge_svg(v, lang), encoding='utf-8')
+                (out / f'badges/short{z}' / f"{v['id']}.svg").write_text(embeds.watch_short_svg(v, lang), encoding='utf-8')
+                (out / f'badges/card{z}' / f"{v['id']}.svg").write_text(embeds.watch_card_svg(v, lang, checked), encoding='utf-8')
+                continue
             (out / f'badges{z}' / f"{v['id']}.svg").write_text(embeds.badge_svg(v, STAGE_NAMES[lang], lang), encoding='utf-8')
             (out / f'badges/short{z}' / f"{v['id']}.svg").write_text(embeds.short_svg(v, STAGE_NAMES[lang], lang), encoding='utf-8')
             (out / f'badges/card{z}' / f"{v['id']}.svg").write_text(embeds.card_svg(v, STAGE_NAMES[lang], lang, checked), encoding='utf-8')
@@ -1795,7 +1842,7 @@ def write_embeds(out, views, checked, release, base):
         # 0.7.14 (A11): coverage, pq_mainnet_since (null = not found in primary sources) and major (a chain of the page's "69 major chains":
         # ranked and needing an upgrade) are added; `group` stays as a legacy field (its "top" is wider than the page's major set)
         index.append({k: doc[k] for k in ('id', 'name', 'zh_name', 'ticker', 'stage', 'category', 'group', 'market_cap_rank', 'last_reviewed')}
-                     | {'major': is_major(v), 'coverage': doc['coverage'],
+                     | {'listing': doc['listing']['status'], 'major': is_major(v), 'coverage': doc['coverage'],
                         'post_quantum_mainnet_since': doc['post_quantum_mainnet_since']}
                      | {'json': f"{ORIGIN + base}data/chains/{v['id']}.json", 'page': page['en']})
     meta = {'schema': 'post-quantum-blockchains/index@1', 'version': release['version'], 'data_checked': asof,
@@ -2176,7 +2223,14 @@ def econ_views(E, ids, notes):
 
 
 def site_views():
-    """Every chain as the pages show it, read from data/: (chains.json, market caps, market-cap date, check date, views)."""
+    """Every LISTED chain as the pages show it, read from data/: (chains.json, market caps, market-cap date, check date, views).
+    A chain under watch is not in `views`: every count, table, chart, picker and image is made from this list. The watchlist
+    comes from site_all()."""
+    return site_all()[:5]
+
+
+def site_all():
+    """site_views() plus the chains under watch as a sixth item (their own pages and the watchlist block read it)."""
     data = load('data/chains.json')
     net = load('data/network.json', {})
     mc = load('data/market_cap.json')
@@ -2185,7 +2239,8 @@ def site_views():
     projects = {p['id']: p for p in load('data/projects.json')['projects']}
     sources = {s['id']: s for s in load('data/sources.json')['sources']}
     sizes = {p['id']: p for p in load('data/signature-sizes.json')['parameters']}
-    checked = net_checked(net) or max(c['last_reviewed'] for c in data['chains'])
+    on = {c['id'] for c in LST.listed(data['chains'])}  # the check date is the stalest of the listed chains, as before
+    checked = net_checked(net, on) or max(c['last_reviewed'] for c in LST.listed(data['chains']))
     hist, holders = load('data/stage-history.json'), load('data/holders.json', {})
     views = [chain_view(c, net, ranks, projects, sources, sizes, checked, hist, holders) for c in data['chains']]
     E = load(EXTRA['econ'], None)
@@ -2195,7 +2250,9 @@ def site_views():
     today = date.fromisoformat(checked)
     for v in views:
         v['stale_days'] = (today - date.fromisoformat(v['reviewed'])).days
-    return data, mc, mcap_date, checked, views
+    watch = [v for v in views if LST.is_watch_view(v)]
+    views = [v for v in views if not LST.is_watch_view(v)]
+    return data, mc, mcap_date, checked, views, sorted(watch, key=LST.watch_key)
 
 
 # what a corrected fact is, as the corrections table labels its rows
@@ -2262,11 +2319,14 @@ def write_feeds(out, changes, base, names):
         (d / 'feed.xml').write_text(xml, encoding='utf-8')
 
 
-def net_checked(net):
+def net_checked(net, only=None):
     """The date shown as 'network data checked': the oldest of every chain's own block check (a chain the patrol
-    could not read keeps the run's date), so the header never claims a fresher check than the stalest chain had."""
+    could not read keeps the run's date), so the header never claims a fresher check than the stalest chain had.
+    `only`: the ids of the listed chains; a chain under watch does not set the date the site shows."""
     run = (net.get('checked_at_utc') or '')[:10]
     chains = net.get('chains') or {}
+    if only is not None and isinstance(chains, dict):
+        chains = {k: x for k, x in chains.items() if k in only}
     rows = chains.values() if isinstance(chains, dict) else chains
     days = [((r.get('block') or {}).get('queried_at_utc') or run)[:10] for r in rows] + [run]
     days = [d for d in days if d]
@@ -2557,7 +2617,8 @@ def main():
     base = args.base if args.base.endswith('/') else args.base + '/'
     out = (ROOT / args.out).resolve()
 
-    data, mc, mcap_date, checked, views = site_views()
+    removed = LST.removed()
+    data, mc, mcap_date, checked, views, watch = site_all()  # `views`: the listed chains, which everything counts; `watch`: the watchlist
     att = attention_view(views)
     changes_dir = ROOT / args.changes
     # each issue's address is its file name (12-03): changes/YYYY-MM-DD/, and a patrol issue written on a day that already has a
@@ -2567,7 +2628,7 @@ def main():
     for c in changes:
         if not re.fullmatch(re.escape(c['date']) + r'(-[a-z]+)?', c['slug']):
             sys.exit(f"{args.changes}/{c['slug']}.json: the file name is the issue's date (YYYY-MM-DD), optionally followed by -word, as in -patrol")
-    corr = corrections(changes, {v['id'] for v in views})
+    corr = corrections(changes, {v['id'] for v in views + watch} | {r['id'] for r in removed})  # the Changes page keeps what it said about a project that was later removed
     head = headline(views, checked)
     xs, xposts = head['x'], x_history(views)
     months = milestone_months(views, checked)
@@ -2605,7 +2666,8 @@ def main():
     for s in range(6):
         at = sorted((v for v in views if v['stage'] == s), key=lambda v: (v['rank'] or 999, v['name']))
         examples.append({k: at[0][k] for k in ('id', 'name', 'zh_name')} if at else None)
-    names = {v['id']: {'en': v['name'], 'zh': v['zh_name'], 'icon': v['icon']} for v in views}
+    names = {v['id']: {'en': v['name'], 'zh': v['zh_name'], 'icon': v['icon']} for v in views + watch}  # a change may name a chain under watch
+    names.update({r['id']: {'en': r['name'], 'zh': r.get('zh_name') or r['name'], 'icon': None} for r in removed if r['id'] not in names})
     mrank = {x['id']: x['rank'] for x in mc['coins']} if mc else {}
     # name_en: how an English page writes a coin whose own name is in Chinese (币安人生); a Chinese ticker is left out there
     left_out = sorted(({'rank': mrank.get(x['coingecko_id']),
@@ -2654,7 +2716,7 @@ def main():
                   'gloss': [{'t': x['term'][lang], 'd': x['def'][lang], 'm': x['match'][lang]} for x in gloss]}
         hq, ha = home_answer(views, head, asof, lang)
         home_faq = home_faq_ld(hq, flat(ha, lang), asof, ORIGIN + path_for(lang, ''), lang)
-        home = dict(common, tokens=tokens, tokr=[r[1 if lang == 'zh' else 0] for r in tok_reasons], page='home', ans={'q': hq, 'a': ha}, xs=xs, head=head, recent3=[e for e in recent if not e['np']], att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views])
+        home = dict(common, tokens=tokens, tokr=[r[1 if lang == 'zh' else 0] for r in tok_reasons], page='home', ans={'q': hq, 'a': ha}, xs=xs, head=head, recent3=[e for e in recent if not e['np']], att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views], watch=[{k: h[k] for k in WATCH_KEYS if k in h} for h in (home_view(v, lang) for v in watch)])
         home['recent3'] = one_per_chain(home['recent3'])
         site_ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': t['brand'], 'url': ORIGIN + path_for(lang, ''),
                    'inLanguage': 'zh-Hans' if lang == 'zh' else 'en'}
@@ -2680,7 +2742,7 @@ def main():
         attc = {'weeks': [r[:7] for r in att['weeks'] if r[5]] + [r[:7] for r in att['weeks'][-1:] if not r[5]],
                 'months': [r[:7] for r in att['months'] if r[5]] + [r[:7] for r in att['months'][-1:] if not r[5]],
                 'end': att['last7']['to']} if att else None
-        pages.append((lang, 'make/', dict(common, page='make', chains=list(cv.values()), flash=flash, gov=gov, **({'attc': attc} if attc else {})), '', '', None))
+        pages.append((lang, 'make/', dict(common, page='make', chains=list(cv.values()), watch=[{k: h[k] for k in WATCH_KEYS if k in h} for h in (home_view(v, lang) for v in watch)], flash=flash, gov=gov, **({'attc': attc} if attc else {})), '', '', None))
         # /compare/ lists the largest chains with a link to each pair among them (the pairs that are indexed, COMPARE_INDEXED)
         cmp_ids = [v['id'] for v in S.top20(views)][:COMPARE_INDEXED]
         pages.append((lang, 'compare/', dict(common, page='compare', chains=list(cv.values()), cmp_ids=cmp_ids), '', '', None))
@@ -2692,7 +2754,7 @@ def main():
             pages.append((lang, f"view/{x['slug']}/", dict(common, page='view', chains=[hv[i] for i in x['ids']], view={'k': x['k'], 'v': x['v'], 'slug': x['slug']}), '', '', None))
         # /fix/?c=<id or short id> names the chain and fills its correction form (专页 12-10): every chain, only the fields it
         # needs (the short ids are worked out over all chains, as on the maker and comparison pages)
-        pages.append((lang, 'fix/', dict(common, page='fix', chains=[{k: v[k] for k in ('id', 'name', 'zh_name', 'ticker', 'stage') if k in v} for v in cv.values()]), '', '', None))
+        pages.append((lang, 'fix/', dict(common, page='fix', chains=[{k: v[k] for k in ('id', 'name', 'zh_name', 'ticker', 'stage') if k in v} for v in list(cv.values()) + [home_view(w, lang) for w in watch]]), '', '', None))
         for v in views:
             nav = chain_nav(v, order)
             nm = v['zh_name'] if lang == 'zh' and v['zh_name'] else v['name']
@@ -2701,6 +2763,24 @@ def main():
             # the description and the structured data are cut from the rendered page (chain_card), after prerendering
             pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], sq=dict(zip(('q', 'a'), safe_answer(v, nm, lang))), nav=nav, corr=corr.get(v['id']), flash=next((f for f in flash if f['id'] == v['id'] and f['fresh']), None), embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u, 'w': embed_widths(v['stage'])}),
                           t['chain_title'].format(name=nm, sp=sp, stage=v['stage'], stage_name=STAGE_NAMES[lang][v['stage']] if v['stage'] else ('还没有公开计划' if lang == 'zh' else 'no public plan'), date=(lambda d: f"{int(d[8:])} {['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][int(d[5:7]) - 1]} {d[:4]}" if lang == 'en' else d)(chain_date(v))), '', None))
+        # a chain under watch keeps its page (noindex, no badge, no card of its own, not in the sitemap): the page says what is missing
+        for v in watch:
+            nm = v['zh_name'] if lang == 'zh' and v['zh_name'] else v['name']
+            sp = ' ' if nm[-1].isascii() else ''
+            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], wpage=True), t['chain_title_watch'].format(name=nm, sp=sp), '', None))
+        # a project moved out for good (data/removed.json): its old address answers with a page that says so, never a 404
+        for r in removed:
+            rd = {'slug': 'removed', 'title': {'en': f"{r['name']} was removed from the tracker", 'zh': f"{r['name']} 已移出本站"},
+                  'desc': {'en': f"{r['name']} was removed on {r['date']}: {r['reason']['en']}", 'zh': f"{r['name']} 于 {r['date']} 移出：{r['reason']['zh']}"},
+                  'sections': [{'id': 'removed', 'body': [
+                      {'p': {'en': f"Removed on {r['date']}. {r['reason']['en']}", 'zh': f"{r['date']} 移出。{r['reason']['zh']}"}},
+                      {'p': {'en': 'It is no longer in the table, the charts or any count, and its badge and share images now say it was removed. Listing is not a recommendation or a rating.',
+                             'zh': '它已不在主表、图表和任何数字里，徽章和分享图也改为说明它已移出。收录不代表推荐，也不是对项目的评级。'}},
+                      {'links': [{'href': r['source'], 'text': {'en': 'Source', 'zh': '出处'}},
+                                 {'href': ORIGIN + path_for(lang, 'listing/'), 'text': {'en': 'The listing rules', 'zh': '收录规则'}},
+                                 {'href': ORIGIN + path_for(lang, 'changes/'), 'text': {'en': 'Changes', 'zh': '动态'}}]}]}]}
+            dd = page_text(rd, lang)
+            pages.append((lang, f"chains/{r['id']}/", dict(common, page='prose', chains=[], doc=dd, wpage=True, wname=r['name']), dd['title'] + t['title_tail'], dd['desc'], None))
         pages.append((lang, 'method/', dict(common, page='method', chains=[], left_out=left_out, head=head, methods=method_versions), t['method_title'], '', None))
         pages.append((lang, 'about/', dict(common, page='about', chains=[]), t['about_title'], t['about_desc'], None))
         pages.append((lang, 'disclaimer/', dict(common, page='disclaimer', chains=[]), t['disc_title'], t['disc_desc'], None))
@@ -2777,12 +2857,13 @@ def main():
                       t['x_title'], '', None))
         # /changes/ always exists (with its RSS feed) and is always "Latest milestones" (12-03); each issue, a patrol's or a
         # release's corrections, is listed below with its own page, so a new patrol issue never replaces the milestones
-        pages.append((lang, 'changes/', dict(common, page='changes', chains=[], changes=changes, names=names, tickers={v['id']: v['ticker'] for v in views if v.get('ticker')}, origin=ORIGIN, rel=rel, recent=recent, stage90=stage90, flash=[f for f in flash if f['fresh']],
+        pages.append((lang, 'changes/', dict(common, page='changes', chains=[], changes=changes, names=names, tickers={v['id']: v['ticker'] for v in views + watch if v.get('ticker')}, origin=ORIGIN, rel=rel, recent=recent, stage90=stage90, flash=[f for f in flash if f['fresh']],
                                              feed=path_for(lang, 'changes/') + 'feed.xml'),
                       t['changes_title'], t['changes_desc'], None))
         # every issue also has its own address (/changes/<file name>/), so an old issue stays findable; the feed links there.
         # The release summary goes with the newest corrections issue, wherever a patrol issue sorts
-        cr0 = next((x for x in changes if x.get('kind') == 'corrections'), None)
+        # the release summary goes with the corrections issue of this release (its `version`), else the newest one
+        cr0 = next((x for x in changes if x.get('kind') == 'corrections' and x.get('version') == release['version']), None) or next((x for x in changes if x.get('kind') == 'corrections'), None)
         for i, c in enumerate(changes):
             xin = sorted(({**t, 'chain': v['id']} for v in views for t in v['x_talk'] if c['range']['from'] <= t['date'] <= c['range']['to']),
                          key=lambda t: t['date'], reverse=True) if 'range' in c else []
@@ -2796,7 +2877,10 @@ def main():
     art = {}
     for lang, rel, d, *_ in pages:
         d['alt'] = path_for('zh' if lang == 'en' else 'en', rel)
-        d['sf'], art[lang, rel] = S.facts(lang, rel, d, ctx)
+        if d.get('wpage'):  # a chain under watch is shared with the site's own card, never a stage card
+            d['sf'], art[lang, rel] = {'t': 'removedc' if d.get('wname') else 'watchc', 'n': d.get('wname') or (d['chains'][0]['zh_name'] if lang == 'zh' and d['chains'][0]['zh_name'] else d['chains'][0]['name'])}, {}
+        else:
+            d['sf'], art[lang, rel] = S.facts(lang, rel, d, ctx)
         if d['page'] in ('make', 'compare'):  # the count that ends a chain's share text (the chain pages have it in their facts)
             d['up'] = S.up_of(views)
         if d['page'] == 'make':  # the plain line of each chain's share text, for the image maker only (not on the home page)
@@ -2823,8 +2907,8 @@ def main():
     key = (SITE_SRC / 'indexnow-key.txt').read_text(encoding='utf-8').strip()
     (out / f'{key}.txt').write_text(key + '\n', encoding='utf-8')
     esc = lambda s: html.escape(s or '', quote=True)
-    write_data_files(out, views, checked, release, base, bool(changes), tpages, att, asof)
-    write_llms_full(out, views, asof, release, base)
+    write_data_files(out, views, checked, release, base, bool(changes), tpages, att, asof, watch)
+    write_llms_full(out, views, asof, release, base, watch)
     if att:
         write_attention_files(out, att)
     for k, name in (('people', 'nist-signature-people.json'), ('timeline', 'authority-timeline.json'), ('econ', 'token-economics.json')):
@@ -2838,8 +2922,8 @@ def main():
         (tl, 'Government deadlines', 'official/', 'standards, deadlines and risk warnings from government documents to 2035; data/authority-timeline.json')) if ok]
     if add:
         llms.write_text(llms.read_text(encoding='utf-8').replace('\n## Data', '\n'.join(add) + '\n\n## Data', 1), encoding='utf-8')
-    write_llms_zh(out, views, checked, release, base, asof, tpages)
-    write_embeds(out, views, checked, release, base)
+    write_llms_zh(out, views, checked, release, base, asof, tpages, watch)
+    write_embeds(out, views, checked, release, base, watch, removed)
     check_ranks(out)
     write_chart_files(out, views, months)
     write_history_file(out, views, method_versions)
@@ -2894,7 +2978,7 @@ def main():
     # already cached by X, Telegram and LinkedIn, answered 404. data/og-published.json lists every card address published;
     # og_cards.py serves each one (a removed page's address gets its language's home card, a 12-10 og/<fp>/ address the
     # current card) and scripts/og_published.py checks it.
-    og_jobs = [{'lang': lang, 'rel': rel, 'job': {'kind': 'page', 'size': 'og', 'path': rel, 'f': dict(d['sf'], **art[lang, rel])}} for lang, rel, d, *_ in pages]
+    og_jobs = [{'lang': lang, 'rel': rel, 'job': {'kind': 'page', 'size': 'og', 'path': rel, 'f': dict(d['sf'], **art[lang, rel])}} for lang, rel, d, *_ in pages if not d.get('wpage')]
     for j in og_jobs:
         j['file'] = f"og/{j['lang']}/{S.og_rel(j['rel'])}"
     # the news style's ready images (requirement §8): each fresh stage change or progress item, both languages, X and Telegram
@@ -2909,6 +2993,8 @@ def main():
     (out / 'og' / 'jobs.json').write_text(json.dumps({'jobs': og_jobs, 'copies': og_copies}, ensure_ascii=False), encoding='utf-8')
 
     def share_image(d, lang, rel):
+        if d.get('wpage'):
+            return 'assets/' + OG_IMAGE[lang]
         return f"og/{lang}/{S.og_rel(rel)}"
 
     def nm_of(d, lang):
@@ -2927,7 +3013,7 @@ def main():
         lead = page_lead(r['app'])
         if d['page'] == 'chain':  # a chain page's description and structured data say what its answer card says
             card = chain_card(r['app'], path_for(lang, rel))
-            ld = chain_ld(d['chains'][0], nm_of(d, lang), lang, card, ORIGIN + path_for(lang, rel), ORIGIN + path_for(lang, ''))
+            ld = None if d.get('wpage') else chain_ld(d['chains'][0], nm_of(d, lang), lang, card, ORIGIN + path_for(lang, rel), ORIGIN + path_for(lang, ''))
         if lead:  # one source: the page's own intro, word for word (intros are short; search engines trim what they show)
             desc = lead
         elif d['page'] == 'chain':
@@ -2964,7 +3050,7 @@ def main():
         css = (f'<style>{crit}</style><link rel="preload" href="{sheet}" as="style" onload="this.onload=null;this.rel=\'stylesheet\'" onerror="pqE(\'css\',this.href)">'
                f'<noscript><link rel="stylesheet" href="{sheet}"></noscript>')
         page = page.replace('\x00css\x00', css)
-        if NOINDEX.match(rel) and rel not in pairs_in:
+        if d.get('wpage') or (NOINDEX.match(rel) and rel not in pairs_in):
             page = page.replace('<meta name="description"', '<meta name="robots" content="noindex, follow"><meta name="description"', 1)
         page = add_csp(page, args.analytics)
         dest = out / ('zh' if lang == 'zh' else '') / rel / 'index.html'
@@ -2991,9 +3077,9 @@ def main():
     # the chains for the 404 search: the names it matches (as keysOf in app.js) and the text of hay() in app.js
     nf_data = json.dumps([{**{k: v[k] for k in ('id', 'name', 'zh_name', 'ticker', 'aliases', 'pinyin', 'rank', 'stage', 'category')},
                            'h': '|'.join([v['algo'].get('en', ''), v['algo'].get('zh', ''), *[f"{CHIPS[k]['en']} {CHIPS[k]['zh']}" for k in v['chips']],
-                                          *[FAM_WORDS.get(f, '') for f in v['fam']]])} for v in views], ensure_ascii=False).replace('</', '<\\/')
+                                          *[FAM_WORDS.get(f, '') for f in v['fam']]])} for v in views + watch], ensure_ascii=False).replace('</', '<\\/')
     # the same chains for the search dialog on every page (Cmd+K; fdChains in scripts/site/app.js): the 404 page's records and the logo flag
-    (out / 'assets' / 'find.json').write_text(json.dumps([{**r, 'icon': bool(v.get('icon')), 'rv': v.get('reviewed'), 'lt': ({k: x[k] for k in ('date', 'en', 'zh')} if (x := (v.get('prog') or {}).get('last')) else None), **({'watch': True} if ((v.get('listing') or {}).get('status') == 'watch') else {})} for r, v in zip(json.loads(nf_data), views)], ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    (out / 'assets' / 'find.json').write_text(json.dumps([{**r, 'icon': bool(v.get('icon')), 'rv': v.get('reviewed'), 'lt': ({k: x[k] for k in ('date', 'en', 'zh')} if (x := (v.get('prog') or {}).get('last')) else None), **({'watch': True} if ((v.get('listing') or {}).get('status') == 'watch') else {})} for r, v in zip(json.loads(nf_data), views + watch)], ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     nf_text = json.dumps({l: {k: TEXT[l][k] for k in ('nf_none', 'nf_dym', 'nf_native', 'nf_hint', 'nf_tok', 'nf_token')} for l in ('en', 'zh')}, ensure_ascii=False)
     t = TEXT['en']
     # The first paint never waits for an outside file (12-16: Google Fonts and style.css, both render-blocking, left a white
@@ -3038,8 +3124,8 @@ def main():
     lastmod = {f"chains/{v['id']}/": chain_date(v) for v in views} | {f"changes/{c['slug']}/": c['date'] for c in changes}
     if att:
         lastmod['attention/'] = att['end']
-    for lang, rel, *_ in pages:
-        if NOINDEX.match(rel) and rel not in pairs_in:
+    for lang, rel, d, *_ in pages:
+        if d.get('wpage') or (NOINDEX.match(rel) and rel not in pairs_in):
             continue
         alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{ORIGIN + path_for(l, rel)}"/>'
                        for l, h in (('en', 'en'), ('zh', 'zh-Hans'), ('en', 'x-default')))  # as each page's own head says
