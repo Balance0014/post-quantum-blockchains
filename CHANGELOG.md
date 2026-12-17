@@ -11,6 +11,8 @@ Each release opens with a short summary; the details follow.
 - The default list order has three groups: chains you can already use, then chains with something running on a test network or a proposal, then the rest, each by market cap. The group headings say so.
 - Search and share text: a chain page's title and description now open with the answer and the stage with its check date. A share text opens with "Holding BTC?", says in one plain line what it means for you, and ends with what the link shows (`data/share-lines.json`, one line for each of 40 chains).
 - The image maker's "native chains" picture fills the image when only a few chains are listed.
+- Correction: TON's TEP-911 was called a draft. Its status has read Active since 16 Dec 2026 (accepted by the reviewers), ten minutes after the merge. Text, source and changes entries now say so; the stage stays 2 (no recovery protocol is defined, transfers still use Ed25519).
+- Correction: NEAR's NEP-645 row said Draft; its status has read Final since 7 Dec 2026 (it was a Draft when merged). Checked against their sources today with no difference: BIP-360 and BIP-361 (Draft), EIP-8051, EIP-8052 and EIP-8558 (Draft), BEP-736 (Draft), CIP-166 (Draft), NEP-655 (Draft), SIP-5 (Draft), ZIP 273, 274 and 280 (Draft).
 - Tests follow the product rules: counts everywhere are of listed chains only; the page-size limit is 3,600 bytes per drawn chain (listed plus watchlist).
 
 ## 0.7.16 — December 17, 2026

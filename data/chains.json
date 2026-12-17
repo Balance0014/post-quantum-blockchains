@@ -8545,11 +8545,11 @@
      "date": "2026-07-21",
      "type": "proposal",
      "grade": "primary",
-     "name": "NEP-645 \"ML-DSA-65 Post-Quantum Transaction Signatures\" merged (Draft): opt-in, per key; validator keys are out of scope.",
-     "zh": "NEP-645「ML-DSA-65 Post-Quantum Transaction Signatures」合并（草案）：按密钥可选用；验证人密钥不在范围内。",
+     "name": "NEP-645 \"ML-DSA-65 Post-Quantum Transaction Signatures\" merged as a Draft on 2026-07-21 and marked Final since 2026-12-07: opt-in, per key; validator keys are out of scope.",
+     "zh": "NEP-645「ML-DSA-65 Post-Quantum Transaction Signatures」2026-07-21 以草案状态合并，2026-12-07 起标为 Final：按密钥可选用；验证人密钥不在范围内。",
      "status": {
-      "en": "Merged as Draft",
-      "zh": "以草案状态合并"
+      "en": "Final since 2026-12-07 (merged as Draft)",
+      "zh": "2026-12-07 起为 Final（合并时为草案）"
      },
      "source_url": "https://github.com/near/NEPs/blob/master/neps/nep-0645.md",
      "verified": true
@@ -8686,7 +8686,7 @@
     }
    ],
    "searched": [
-    "near/NEPs (cloned): grepped quantum, ML-DSA, Dilithium, Falcon, FN-DSA, SLH-DSA, SPHINCS, XMSS, Winternitz, lattice, Lamport — NEP-645 (ML-DSA-65, Draft), NEP-646 (SHA-3 host functions, Draft), NEP-655 (Universal Accounts, Draft), NEP-641 (lists ML-DSA schemas as future work)",
+    "near/NEPs (cloned): grepped quantum, ML-DSA, Dilithium, Falcon, FN-DSA, SLH-DSA, SPHINCS, XMSS, Winternitz, lattice, Lamport — NEP-645 (ML-DSA-65, Final since 2026-12-07 per commit 82c7bf5; Draft when merged), NEP-646 (SHA-3 host functions, Draft), NEP-655 (Universal Accounts, Draft), NEP-641 (lists ML-DSA schemas as future work)",
     "near/nearcore: PRs #15731 and #15878; releases 2.13.0 to 2.14.1; core/primitives-core/src/version.rs (MIN_SUPPORTED_PROTOCOL_VERSION = 85, UniversalAccounts => 88, FixMlDsaCostCharging still at nightly 157)",
     "rpc.mainnet.near.org and rpc.testnet.near.org 'status': protocol_version 88, neard 2.14.1 (2026-11-27 14:07 UTC)",
     "near/near-cli-rs, near/near-api-js, near/near-api-rs: ML-DSA support in releases and PRs (near-api-rs PR #155 still open)"
@@ -9925,8 +9925,8 @@
    "stage": 2,
    "stage_label": "Proposal",
    "algo": {
-    "en": "ML-DSA-44, SLH-DSA-SHA2-192s (backup key hashes only, TEP-911 draft; not used to sign transfers)",
-    "zh": "ML-DSA-44、SLH-DSA-SHA2-192s（只登记备用密钥的哈希，TEP-911 草案；不用于转账签名）"
+    "en": "ML-DSA-44, SLH-DSA-SHA2-192s (backup key hashes only, TEP-911, accepted; not used to sign transfers)",
+    "zh": "ML-DSA-44、SLH-DSA-SHA2-192s（只登记备用密钥的哈希，TEP-911 已被采纳；不用于转账签名）"
    },
    "algo_chips": [
     "fips204",
@@ -9937,8 +9937,8 @@
     "zh": "权益证明（PoS）· Catchain 2.0"
    },
    "holder_can_use_today": {
-    "en": "Not for spending: TON still checks Ed25519 signatures. A wallet can record hashes of two post-quantum backup keys on chain (TEP-911, draft), which does not change what can move the coins.",
-    "zh": "花钱还用不上：TON 仍校验 Ed25519 签名。钱包可以把两把抗量子备用密钥的哈希记到链上（TEP-911，草案），但这不改变谁能动用这些币。"
+    "en": "Not for spending: TON still checks Ed25519 signatures. A wallet can record hashes of two post-quantum backup keys on chain (TEP-911, accepted: status Active), which does not change what can move the coins.",
+    "zh": "花钱还用不上：TON 仍校验 Ed25519 签名。钱包可以把两把抗量子备用密钥的哈希记到链上（TEP-911，已被采纳，状态 Active），但这不改变谁能动用这些币。"
    },
    "note": {
     "en": "The hard-fork contingency plan of 2026-12-05 is a statement on the team's channel, and we show it without rating. TEP-911 leaves recovery to a future protocol.",
@@ -9946,8 +9946,8 @@
    },
    "four": {
     "today": {
-     "en": "Not for spending: TON still checks Ed25519 signatures. A wallet can record hashes of two post-quantum backup keys on chain (TEP-911, draft), which does not change what can move the coins.",
-     "zh": "花钱还用不上：TON 仍校验 Ed25519 签名。钱包可以把两把抗量子备用密钥的哈希记到链上（TEP-911，草案），但这不改变谁能动用这些币。"
+     "en": "Not for spending: TON still checks Ed25519 signatures. A wallet can record hashes of two post-quantum backup keys on chain (TEP-911, accepted: status Active), which does not change what can move the coins.",
+     "zh": "花钱还用不上：TON 仍校验 Ed25519 签名。钱包可以把两把抗量子备用密钥的哈希记到链上（TEP-911，已被采纳，状态 Active），但这不改变谁能动用这些币。"
     },
     "can": {
      "en": "In a wallet that supports TEP-911, record the backup key hashes. The TON Core channel names Gram Wallet and My Wallet.",
@@ -9959,13 +9959,13 @@
     }
    },
    "stage_basis": {
-    "en": "TEP-911, merged as a draft, lets wallets record hashes of post-quantum backup keys on chain. It defines no recovery protocol; transfers still use Ed25519.",
-    "zh": "TEP-911 已作为草案合并：钱包可把抗量子备用密钥的哈希记到链上；它没有定义恢复协议，转账仍用 Ed25519。"
+    "en": "TEP-911, accepted (status: Active), lets wallets record hashes of post-quantum backup keys on chain. It defines no recovery protocol; transfers still use Ed25519.",
+    "zh": "TEP-911 已被采纳（状态 Active）：钱包可把抗量子备用密钥的哈希记到链上；它没有定义恢复协议，转账仍用 Ed25519。"
    },
    "latest_step": {
     "date": "2026-12-16",
-    "text": "TEP-911, post-quantum backup commitments for TON wallets, was merged as a draft.",
-    "zh": "TEP-911 作为草案合并：TON 钱包可登记抗量子备用密钥。"
+    "text": "TEP-911, post-quantum backup commitments for TON wallets, was merged and accepted (status: Active) on 2026-12-16.",
+    "zh": "TEP-911 于 2026-12-16 合并并被采纳（状态 Active）：TON 钱包可登记抗量子备用密钥。"
    },
    "milestones": [
     {
@@ -9992,7 +9992,7 @@
       "en": "Draft; merged by pull request #622",
       "zh": "草案；通过 PR #622 合并"
      },
-     "source_url": "https://github.com/ton-blockchain/TEPs/blob/eddaec002e466f108682b075507a0cd039d1c79f/text/0911-post-quantum-backup-commitments.md",
+     "source_url": "https://github.com/ton-blockchain/TEPs/blob/bcda2ece4e4c793bbcc2adc02b53a07af1a17890/text/0911-post-quantum-backup-commitments.md",
      "extra_sources": [
       "https://github.com/ton-blockchain/TEPs/pull/622",
       "https://t.me/toncore/141"
@@ -10008,7 +10008,8 @@
     "Web search for TON Core / TON Foundation post-quantum statements — none found",
     "Ticker: CoinGecko API returns name 'Gram (prev. Toncoin)', symbol 'gram'",
     "2026-12-16: t.me/toncore posts 138 (2026-12-03, 'currently evaluating existing post-quantum algorithms', not a roadmap) and 139 (2026-12-05, the plan) read",
-    "2026-12-17: TEP-911 read at eddaec0 and t.me/toncore post 141 (2026-12-16) read"
+    "2026-12-17: TEP-911 read at eddaec0 and t.me/toncore post 141 (2026-12-16) read",
+    "2026-12-17: TEP-911 status read again on master: \"status: Active\" since commit bcda2ec (2026-12-16 12:25 UTC, ten minutes after the merge); TEP-1: a TEP becomes Active when the reviewers accept it. Earlier text called it a draft, which was wrong"
    ],
    "sources": [
     "https://github.com/ton-blockchain/TEPs",
@@ -10016,7 +10017,7 @@
     "https://github.com/ton-blockchain/docs",
     "https://github.com/ton-blockchain/ton/releases/tag/v2026.11",
     "https://t.me/toncore/139",
-    "https://github.com/ton-blockchain/TEPs/blob/eddaec002e466f108682b075507a0cd039d1c79f/text/0911-post-quantum-backup-commitments.md",
+    "https://github.com/ton-blockchain/TEPs/blob/bcda2ece4e4c793bbcc2adc02b53a07af1a17890/text/0911-post-quantum-backup-commitments.md",
     "https://t.me/toncore/141"
    ],
    "network": {
@@ -10114,18 +10115,18 @@
     }
    ],
    "basis_cite": {
-    "url": "https://github.com/ton-blockchain/TEPs/blob/eddaec002e466f108682b075507a0cd039d1c79f/text/0911-post-quantum-backup-commitments.md",
+    "url": "https://github.com/ton-blockchain/TEPs/blob/bcda2ece4e4c793bbcc2adc02b53a07af1a17890/text/0911-post-quantum-backup-commitments.md",
     "label": {
      "en": "TEP-911 text",
      "zh": "TEP-911 正文"
     },
-    "supports": "TEP-911 header: \"status: Draft\", \"type: Core\"; the summary says it does not define a recovery protocol."
+    "supports": "TEP-911 header: \"status: Active\", \"type: Core\"; the summary says it does not define a recovery protocol."
    },
    "migration": {
     "value": "unknown",
     "en": "No way to move funds to post-quantum keys is defined yet; TEP-911 says a future recovery protocol could use the recorded hashes.",
     "zh": "还没有把资金转到抗量子密钥的办法；TEP-911 称将来的恢复协议可以使用已登记的哈希。",
-    "source_url": "https://github.com/ton-blockchain/TEPs/blob/eddaec002e466f108682b075507a0cd039d1c79f/text/0911-post-quantum-backup-commitments.md",
+    "source_url": "https://github.com/ton-blockchain/TEPs/blob/bcda2ece4e4c793bbcc2adc02b53a07af1a17890/text/0911-post-quantum-backup-commitments.md",
     "grade": "primary",
     "date": "2026-12-16",
     "source_label": {
@@ -22610,7 +22611,7 @@
      "type": "code",
      "grade": "primary",
      "name": "Hybrid ECDH and ML-KEM-768 handshakes for private messages merged in the node repository, pull request 852.",
-     "zh": "节点仓库合并了用于私密消息的 ECDH 加 ML-KEM-768 混合握手，PR 852。",
+     "zh": "ML-KEM-768 混合握手并入节点仓库，PR 852。",
      "status": {
       "en": "Merged; encrypts messages, signs nothing; not in a release",
       "zh": "已合并；加密消息、不做签名；未进发布版"

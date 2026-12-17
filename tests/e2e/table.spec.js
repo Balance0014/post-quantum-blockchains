@@ -9,7 +9,7 @@
 //  - the sort and the filters survive a reload and Back.
 const { test, expect } = require('./helpers');
 
-const RAW = require('../../data/chains.json').chains;
+const RAW = require('../../data/chains.json').chains.filter((c) => !(c.listing && c.listing.status === 'watch')); // 0.7.17: the table lists the listed chains; the watchlist is a block of its own
 const TOTAL = RAW.length;
 
 const hash = (page) => decodeURIComponent(new URL(page.url()).hash);

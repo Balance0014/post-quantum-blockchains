@@ -82,7 +82,9 @@ const PQSay = (() => {
     if (!(c.u === "default" && native)) m = c.v ? [c.v] : [x, gen]; /* the home's pair is the value only where the chain has no line of its own */
     /* a chain whose page shows the exposed addresses: what that means, and the question the page answers */
     if (c.x && c.x.b && c.u !== "default") { m = [c.v || x, z("量子计算机够强时，这些最先有风险。", "These are the first at risk once quantum computers are strong enough.")]; e = z("你的在不在里面？看看哪些地址已经公开。", "Are yours among them? See which addresses are exposed."); }
-    return { h, m: [freshOf(c.nw, n), ...m].filter(Boolean), e };
+    /* the date leads line 2 (pl.f) unless the hook already says the chain moved to something you can use */
+    const fr = c.nw && !(c.nw.k === "s" && c.nw.to >= 4 && c.nw.to > c.nw.from) ? freshOf(c.nw, n) : "";
+    return { h, m: [fr, ...m].filter(Boolean), e, f: fr ? 1 : 0 };
   }
 
   /* ---------- one chain ---------- */
@@ -458,7 +460,11 @@ const PQSay = (() => {
     const fits = (s) => xlen(s) + 1 + X_LINK <= X_MAX;
     if (o.pl) { /* hook, value, reason to click, then the pointing finger and the link: the value lines go first when it is too long, never the hook, the reason or the link */
       const make = (m, e) => `${o.pl.h}\n\n${m.length ? m.join(isZh() ? "" : " ") + "\n\n" : ""}${e}\n👉`;
-      for (let k = o.pl.m.length; k >= 0; k--) { const t = make(o.pl.m.slice(0, k), o.pl.e); if (fits(t)) return t; }
+      /* with a dated line first (pl.f): it and the lines after it, then without it (a chain's own value and meaning are worth more than a
+         date that does not fit beside them), then the date alone */
+      const tries = []; for (let k = o.pl.m.length; k >= (o.pl.f ? 2 : 0); k--) tries.push(o.pl.m.slice(0, k));
+      if (o.pl.f) { const rest = o.pl.m.slice(1); for (let k = rest.length; k >= 1; k--) tries.push(rest.slice(0, k)); tries.push(o.pl.m.slice(0, 1)); tries.push([]); }
+      for (const m of tries) { const t = make(m, o.pl.e); if (fits(t)) return t; }
       return make([], o.pl.e);
     }
     const all = [o.t, o.t2].filter(Boolean).flatMap((t) => [`${t}\n\n${o.q}`, `${t}\n\n${z("看详情：", "See more:")}`]);
@@ -478,6 +484,6 @@ const PQSay = (() => {
   }
   /* the words on the picture follow the same rule as the post: a state is "now", not "today" */
   const nowAll = (v) => (typeof v === "string" ? now(v) : Array.isArray(v) ? v.map(nowAll) : v);
-  const of = (f) => { const o = PAGE[f.t](f); if (f.lt && o.pl) o.pl = { ...o.pl, m: [freshOf(f.lt, f.lt.n, true), ...o.pl.m] }; return { ...o, h: nowAll(o.h), sub: nowAll(o.sub), post: post(o) }; };
+  const of = (f) => { const o = PAGE[f.t](f); if (f.lt && o.pl) o.pl = { ...o.pl, m: [freshOf(f.lt, f.lt.n, true), ...o.pl.m], f: 1 }; return { ...o, h: nowAll(o.h), sub: nowAll(o.sub), post: post(o) }; };
   return { of, desFacts, ECO_KEYS, dzTop, faults, onSteps, chart: (id, o) => { const c = CHART[id](o), ts = sents(c.t); return post({ ...c, pl: { h: ts[0] || c.t, m: [...ts.slice(1), ...(CHART_MID[id] ? CHART_MID[id](o) : [])], e: z(CHART_END[id][0], CHART_END[id][1]) } }); }, post, xlen, X_MAX, X_LINK, JARGON, STEPS, plain, viewOf, can, half };
 })();

@@ -320,6 +320,34 @@
      "zh": "新收录 Aztec，阶段 2。核心提案 AZIP-8（公钥只存哈希，防「先收集、后破解」）已并入提案库，状态 Accepted。账户签名仍是 Schnorr 或 ECDSA，没有抗量子选项。收录依据：有自己的网络（以太坊二层），并用 AZTEC 付费。"
     }
    ]
+  },
+  {
+   "chain": "ton",
+   "short": {
+    "en": "text corrected: TEP-911 is accepted, not a draft",
+    "zh": "文字更正：TEP-911 已被采纳，不是草案"
+   },
+   "items": [
+    {
+     "field": "source",
+     "en": "TEP-911 was called a draft. Its status line reads Active since 16 Dec 2026, 12:25 UTC (ten minutes after the merge); under TEP-1 a TEP becomes Active when the reviewers accept it. The source now points at that commit. The stage stays 2: the standard defines no recovery protocol and transfers are still signed with Ed25519.",
+     "zh": "此前把 TEP-911 写成草案。它的状态行自 2026-12-16 12:25 UTC（合并后十分钟）起是 Active；按 TEP-1，评审者采纳后才会变成 Active。出处已指向这次提交。阶段仍为 2：该标准没有定义恢复协议，转账仍用 Ed25519 签名。"
+    }
+   ]
+  },
+  {
+   "chain": "near",
+   "short": {
+    "en": "text corrected: NEP-645 is Final",
+    "zh": "文字更正：NEP-645 已是 Final"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The NEP-645 row said Draft. Its status line has read Final since 7 Dec 2026 (commit 82c7bf5 in near/NEPs); it was a Draft when merged on 21 Jul 2026. The row now says both. The stage is unchanged.",
+     "zh": "NEP-645 一行写的是草案。它的状态行自 2026-12-07 起是 Final（near/NEPs 提交 82c7bf5）；2026-07-21 合并时是草案。这一行现在两者都写明。阶段不变。"
+    }
+   ]
   }
  ]
 }
