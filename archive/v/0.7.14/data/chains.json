@@ -6753,7 +6753,7 @@
     },
     "block_interval_s": 600,
     "block_interval_source": "https://github.com/bitcoin-cash-node/bitcoin-cash-node/blob/master/src/chainparams.cpp#L101",
-    "view_url": "https://bchexplorer.cash/"
+    "view_url": "https://blockexplorer.one/bitcoin-cash/mainnet"
    },
    "code": {
     "repo": "bitcoin-cash-node/bitcoin-cash-node",
