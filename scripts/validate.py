@@ -353,6 +353,12 @@ def validate_chains():
                 bilingual(m['status'],f'{w}.status')
             https(m.get('source_url'),w)
             require(isinstance(m.get('progress',True),bool),f'progress is true or false: {w}')
+            nws=m.get('news')
+            if nws is not None:  # 0.7.17: the plain sentence a share text leads with while the event is fresh
+                require(isinstance(nws,dict) and nws.get('en') and nws.get('zh'),f'news has en and zh: {w}')
+                require(len(nws['en'])<=170 and len(nws['zh'])<=80,f'news is one or two short sentences: {w}')
+                require(re.search(r'(moved up a step|had new code|new proposal|was revised|往前走了一步|有新提案|有新代码|进度有调整)',nws['en']+nws['zh'],re.I) is None,f'news must say what happened, not that something moved: {w}')
+                require(len(m.get('date',''))==10 and m.get('source_url') and m.get('progress',True),f'news needs a day and a source: {w}')
         errs=basis_errors(c)
         require(not errs,'Stage sentence (0.7.3 rule D):\n  '+'\n  '.join(errs))
         errs=basis_cite_errors(c,projects_by_id,{s["id"]:s for s in read("sources.json")["sources"]})

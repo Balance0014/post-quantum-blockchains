@@ -798,7 +798,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'net': {'status': n.get('status', 'unknown'), 'q': (b.get('queried_at_utc') or net.get('checked_at_utc')), 'run': net.get('checked_at_utc'), 'threshold': n.get('threshold_min'), 'block': block, 'code': code,
                 'reason': c['network'].get('no_probe_reason'), 'own': c['network'].get('source_kind'), 'check': xchk},
         'timeline': [{'date': m.get('date'), 'type': m['type'], 'grade': m.get('grade', 'primary'), 'en': m['name'], 'zh': m.get('zh'),
-                      'status': m.get('status'), 'url': m.get('source_url'), 'arc': archived(m.get('source_url')), 'checked': bool(m.get('checked')), 'np': m.get('progress') is False,
+                      'status': m.get('status'), 'news': m.get('news'), 'url': m.get('source_url'), 'arc': archived(m.get('source_url')), 'checked': bool(m.get('checked')), 'np': m.get('progress') is False,
                       'grp': m.get('group'),
                       # 0.7.14 (A8): a mainnet step of a chain whose mainnet has no post-quantum signatures yet is a plan, and is tagged "Planned"
                       'plan': m['type'] == 'mainnet' and c['stage'] < 4}

@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Share texts lead with the latest news only while it is news (0.7.17).
 
-A chain's share text, and the text of a list, a comparison or the overview, says the freshest dated change of the data (a stage change,
-or a dated event with a source) with its date, only when it lies inside the last 30 days of the data date. Tested with a fixed clock:
+A chain's share text, and the text of a list, a comparison or the overview, says the freshest dated event of the data that has a plain
+sentence of its own (the milestone's `news`, in both languages, from a dated and sourced event) with its date, only when it lies inside
+the last 30 days of the data date. A stage change, a revision or a correction by us is not news, and "moved up a step", "had new code"
+or "had a new proposal" never appear. The news is dropped before the meaning, the number or the action do not fit. Tested with a fixed clock:
 the same facts at the day of the change carry it, 31 days later they do not, and a text never says "just" or "today" for it.
 Also: every kind of text has a hook, a line that says why or what it means, and a closing pull, in both languages.
 """
@@ -49,30 +51,56 @@ class Fresh(unittest.TestCase):
     def test_the_window_is_thirty_days_of_the_data_date(self):
         v = self.by['zcash']
         f = S.fresh_of(v, '2026-12-17')
-        self.assertEqual((f['d'], f['k']), ('2026-12-17', 's'))
+        self.assertEqual(f['d'], '2026-12-17')
+        self.assertTrue(f['en'] and f['zh'])
         d = date.fromisoformat(f['d'])
         self.assertIsNotNone(S.fresh_of(v, (d + timedelta(days=29)).isoformat()))
         self.assertIsNone(S.fresh_of(v, (d + timedelta(days=31)).isoformat()), 'older than 30 days is not news')
         before = S.fresh_of(v, (d - timedelta(days=1)).isoformat())
         self.assertTrue(before is None or before['d'] < f['d'], 'a change after the data date is not known yet')
 
-    def test_a_chain_text_carries_the_date_inside_the_window_and_not_after_it(self):
+    def test_a_chain_text_says_what_happened_with_its_date_inside_the_window_and_not_after_it(self):
+        found = 0
         for lang in ('en', 'zh'):
-            for cid in ('aztec', 'aptos', 'tron'):  # not Zcash: its hook already says it moved to something you can use, so the date is not repeated
-                v = self.by[cid]
+            for v in self.views:
                 f0 = S.fresh_of(v, '2026-12-17')
                 if not f0:
                     continue
                 inside = say(lang, [{'t': 'chain', 'c': S.post_of(v, lang, '2026-12-17'), 'up': self.up}])[0]
-                if day(f0['d'], lang) not in inside:  # a text too long for X drops the date before the chain's own value line
-                    self.assertGreaterEqual(len(inside.split('\n\n')), 3, inside)
-                    continue
+                sentence = f0[lang]
+                if sentence in inside:
+                    found += 1
+                    self.assertIn(day(f0['d'], lang), inside)
                 later = (date.fromisoformat(f0['d']) + timedelta(days=31)).isoformat()
-                self.assertIsNone(S.fresh_of(v, later) if S.fresh_of(v, later) and S.fresh_of(v, later)['d'] == f0['d'] else None)
-                nw = S.fresh_of(v, later)
                 outside = say(lang, [{'t': 'chain', 'c': S.post_of(v, lang, later), 'up': self.up}])[0]
-                if not nw:
-                    self.assertNotIn(day(f0['d'], lang), outside, f'{lang} {cid}: old news presented as new: {outside}')
+                if not S.fresh_of(v, later):
+                    self.assertNotIn(sentence, outside, f'{lang} {v["id"]}: old news presented as new: {outside}')
+        self.assertGreaterEqual(found, 20, 'most chains with news carry their sentence (both languages)')
+
+    def test_the_news_never_pushes_out_the_meaning_the_number_or_the_action(self):
+        # Bitcoin: the exposed coins and the question stay; Zcash: what to do; Aztec: the reason
+        for lang, cid, needles in (('en', 'bitcoin', ['Are yours among them?']), ('zh', 'bitcoin', ['你的在不在里面？']),
+                                   ('en', 'zcash', ['move']), ('en', 'aztec', ['hash'])):
+            p = say(lang, [{'t': 'chain', 'c': S.post_of(self.by[cid], lang, '2026-12-17'), 'up': self.up}])[0]
+            for n in needles:
+                self.assertIn(n, p, f'{lang} {cid}: {p}')
+        p = say('en', [{'t': 'chain', 'c': S.post_of(self.by['bitcoin'], 'en', '2026-12-17'), 'up': self.up}])[0]
+        self.assertRegex(p, r'\d[\d.,]*\s*(million|M)|\d{1,3},\d{3},\d{3}', 'the number of exposed coins stays: ' + p)
+
+    def test_no_text_says_that_something_moved_or_was_revised(self):
+        banned = r'moved up a step|had (new )?(code|a new proposal|new research)|was revised|progress was|往前走了一步|有新提案|有新代码|进度有调整|有新研究'
+        for lang in ('en', 'zh'):
+            for v in self.views:
+                p = say(lang, [{'t': 'chain', 'c': S.post_of(v, lang, '2026-12-17'), 'up': self.up}])[0]
+                self.assertNotRegex(p, banned, f'{lang} {v["id"]}: {p}')
+            lt = S.latest_of(self.views, '2026-12-17', lang)
+            for f in ({'t': 'home', 'maj': 1, 'n': 70, 'can': [], 'lt': lt}, {'t': 'list', 'n': 3, 'k': 1, 'ids': [], 'on': [], 'lt': lt}):
+                self.assertNotRegex(say(lang, [f])[0], banned)
+        for v in self.views:
+            for t in v['timeline']:
+                if t.get('news'):
+                    self.assertTrue(t['news']['en'] and t['news']['zh'], v['id'])
+                    self.assertNotRegex(t['news']['en'] + t['news']['zh'], banned, v['id'])
 
     def test_never_just_or_today(self):
         for lang in ('en', 'zh'):
@@ -86,7 +114,7 @@ class Fresh(unittest.TestCase):
             self.assertIsNotNone(lt)
             p = say(lang, [{'t': 'home', 'maj': 1, 'n': 70, 'can': [], 'lt': lt}])[0]
             self.assertIn(day(lt['d'], lang), p)
-            self.assertIn(lt['n'], p)
+            self.assertIn(lt[lang], p)
             self.assertIsNone(S.latest_of(self.views, '2027-03-01', lang), 'nothing is fresh three months later')
             q = say(lang, [{'t': 'home', 'maj': 1, 'n': 70, 'can': []}])[0]
             self.assertNotIn(day(lt['d'], lang), q)

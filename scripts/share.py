@@ -176,18 +176,17 @@ FRESH_TYPES = ('research', 'proposal', 'code', 'testnet', 'mainnet', 'wallet')  
 
 
 def fresh_of(v, asof, days=FRESH_DAYS):
-    """The newest dated change of one chain inside the last `days` days to `asof` (0.7.17), or None: a stage change (history) or a
-    dated event with a source (timeline, not marked as not progress). {'d': date, 'k': 's' with 'from' and 'to', or 'e' with the
-    event 'y'pe}. The share text leads with it only while it is this fresh: it never calls an old change new."""
+    """The newest dated event of one chain inside the last `days` days to `asof` that has a plain sentence of its own (the milestone's
+    `news` field in data/chains.json, both languages; a dated, sourced event that is progress), or None. {'d': date, 'en', 'zh'}.
+    The share text leads with it only while it is this fresh: it never calls an old event new. A stage change by us, a revision or a
+    correction is not news, and an event without a plain sentence of its own gives no news line (0.7.17)."""
     lo = (date.fromisoformat(asof) - timedelta(days=days)).isoformat()
     best = None
-    for h in v.get('history') or []:
-        if h.get('from') is not None and h.get('to') != h.get('from') and lo < h['date'] <= asof and (best is None or h['date'] >= best['d']):
-            best = {'d': h['date'], 'k': 's', 'from': h['from'], 'to': h['to']}
     for t in v.get('timeline') or []:
-        d = t.get('date')
-        if d and len(d) == 10 and lo < d <= asof and t.get('url') and not t.get('np') and t.get('type') in FRESH_TYPES and (best is None or d > best['d']):
-            best = {'d': d, 'k': 'e', 'y': t['type']}
+        d, nw = t.get('date'), t.get('news')
+        if d and len(d) == 10 and lo < d <= asof and nw and nw.get('en') and nw.get('zh') and t.get('url') and not t.get('np') \
+                and t.get('type') in FRESH_TYPES and (best is None or d > best['d']):
+            best = {'d': d, 'en': nw['en'], 'zh': nw['zh']}
     return best
 
 

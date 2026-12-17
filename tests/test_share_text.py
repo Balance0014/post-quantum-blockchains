@@ -122,7 +122,9 @@ class ShareText(unittest.TestCase):
                 own = set(re.findall(r'\d+', ' '.join([S.line_of(v, lang) or '', v['name'], v.get('zh_name') or '', v.get('ticker') or ''])))
                 # 0.7.17: a fresh post names the day of the chain's own latest change, a date from its data
                 days = {str(int(x)) for d in [h.get('date') for h in v.get('history') or []] + [t.get('date') for t in v.get('timeline') or []] if d and len(d) == 10 for x in (d[5:7], d[8:10])}
-                allowed = own | days | {str(n), str(k), str(nat)}
+                # ... and the numbers of its news sentence (the milestone's `news` in data/chains.json, in the chain's own words)
+                nws = set(re.findall(r'\d+', ' '.join(f"{t['news']['en']} {t['news']['zh']}" for t in v.get('timeline') or [] if t.get('news'))))
+                allowed = own | days | nws | {str(n), str(k), str(nat)}
                 self.assertEqual(set(re.findall(r'\d+', o['post'])) - allowed, set(), 'a number the data does not give: ' + o['post'])
                 if 'major chains that need' in o['post'] or '需要升级的' in o['post']:
                     self.assertIn(f'{k} of the {n} major chains' if lang == 'en' else f'需要升级的 {n} 条主流链里，{k} 条已经能用了', o['post'])

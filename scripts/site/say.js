@@ -38,20 +38,17 @@ const PQSay = (() => {
   /* the first sentences of a page text that fit `room` characters together (at least one, if it is a sentence at all) */
   const take = (s, room, k = 2) => { const out = []; for (const x of sents(s)) { if (out.length >= k || (out.length && out.join("").length + x.length > room) || x.length > room) break; out.push(x); } return out.join(isZh() ? "" : " "); };
   const tick = (c) => (c.k && c.k.length <= 6 && c.k.toUpperCase() !== nm(c).toUpperCase() ? c.k.toUpperCase() : "");
-  /* the freshest dated change (share.py fresh_of: only inside 30 days of the data date), said with its date: for a chain it leads line 2;
-     for a list, a comparison or the overview it is "the latest" among them. Never "just" or "today": the date is the claim. */
-  const freshOf = (nw, n, latest) => {
-    if (!nw) return "";
-    const d = date(nw.d), e = nw.k === "e" ? EV[nw.y] || EV.research : null;
-    if (latest) return nw.k === "s" ? (nw.to > nw.from ? z(`最新：${d}，${n} 往前走了一步。`, `Latest: ${n} moved up a step on ${d}.`) : z(`最新：${d}，${n} 的进度有调整。`, `Latest: ${n}'s progress was revised on ${d}.`)) : z(`最新：${d}，${n} ${e[2]}。`, `Latest: ${n} had ${e[3]} on ${d}.`);
-    return nw.k === "s" ? (nw.to > nw.from ? z(`${d}，${n} 往前走了一步。`, `On ${d}, ${n} moved up a step.`) : z(`${d}，${n} 的进度有调整。`, `On ${d}, ${n}'s progress was revised.`)) : z(`${d}，${n} ${e[2]}。`, `On ${d}, ${n} had ${e[3]}.`);
-  };
+  /* the freshest dated event that has a plain sentence of its own (share.py fresh_of: the milestone's `news`, only inside 30 days of the
+     data date), said with its date: for a chain it is line 2; for a list, a comparison or the overview it is the latest among them. The
+     sentence comes from the data and names who did what; never "just" or "today": the date is the claim. No sentence, no news line. */
+  const freshOf = (nw) => (nw && nw.d && nw[isZh() ? "zh" : "en"] ? z(`${date(nw.d)}，${nw.zh}`, `On ${date(nw.d)}, ${nw.en}`) : "");
   /* a chain's post, in the owner's words (2026-12-17): the hook says who it is for and where the chain stands; the value is the chain's
      own plain line (data/share-lines.json, c.v) or, where there is none, the home page's own pair (up: k of the n major chains that
      need this upgrade have it live); the end says what the link shows. No sentence of the entry itself goes into a post. */
   function chainPl(c, up) {
     const n = nm(c), T = tick(c), native = c.g === "native", rl = !!c.rl;
-    const who = (cn, en) => z(`手里有 ${T || n} 的注意：${cn}`, `Holding ${T || n}? ${en}`);
+    let hw = false;
+    const who = (cn, en) => { hw = true; return z(`手里有 ${T || n} 的注意：${cn}`, `Holding ${T || n}? ${en}`); };
     const x = c.x ? plain(expoT(c.x)).trim() : "";
     let h, e, m = [c.v];
     const seeTodo = z("看看你要做什么。", "See what you need to do."), seeLeft = z("看看它还差哪几步。", "See what it still has to do.");
@@ -79,12 +76,13 @@ const PQSay = (() => {
       h = who(`没查到 ${n} 有公开的抗量子计划。`, `We found no public plan to make ${n} quantum-resistant.`); e = z("看看走在前面的链做了什么。", "See what the chains ahead of it have done.");
     }
     const gen = up && up.n ? z(`需要升级的 ${up.n} 条主流链里，${up.k} 条已经能用了。`, `${up.k} of the ${up.n} major chains that need this upgrade already have it live.`) : "";
-    if (!(c.u === "default" && native)) m = c.v ? [c.v] : [x, gen]; /* the home's pair is the value only where the chain has no line of its own */
+    if (!(c.u === "default" && native)) m = c.v ? [c.v] : [x, c.nw ? "" : gen]; /* where there is news, it takes the place of the filler pair */ /* the home's pair is the value only where the chain has no line of its own */
     /* a chain whose page shows the exposed addresses: what that means, and the question the page answers */
     if (c.x && c.x.b && c.u !== "default") { m = [c.v || x, z("量子计算机够强时，这些最先有风险。", "These are the first at risk once quantum computers are strong enough.")]; e = z("你的在不在里面？看看哪些地址已经公开。", "Are yours among them? See which addresses are exposed."); }
-    /* the date leads line 2 (pl.f) unless the hook already says the chain moved to something you can use */
-    const fr = c.nw && !(c.nw.k === "s" && c.nw.to >= 4 && c.nw.to > c.nw.from) ? freshOf(c.nw, n) : "";
-    return { h, m: [fr, ...m].filter(Boolean), e, f: fr ? 1 : 0 };
+    const fr = freshOf(c.nw), ms = m.filter(Boolean), hn = fr && hw ? z(`手里有 ${T || n} 的注意：${fr}`, `Holding ${T || n}? ${fr}`) : "";
+    /* the news: as line 2 where it fits beside the hook, else as the hook itself ("Holding X? On 17 December, ...") with the value lines
+       after it; where it fits in neither way it is left out (n: the news line, hn: the news as the hook) */
+    return { h, m: ms, e, ...(fr ? { n: fr } : {}), ...(hn ? { hn } : {}) };
   }
 
   /* ---------- one chain ---------- */
@@ -368,7 +366,8 @@ const PQSay = (() => {
     about: (f) => ({ tone: "v", h: z(`${f.n} 条区块链\n[每条都有出处]`, `${f.n} blockchains,\n[each with sources]`), sub: z("公开、免费，谁都能来核对", "Open, free, and anyone can check it"), fig: logo(),
       t: z(`${f.n} 条区块链抗量子做到哪了，每一条都附原始出处，谁都能来核对。`, `How far ${f.n} blockchains have got with quantum resistance, each with its original sources, so anyone can check.`), q: z("谁在做、守哪些规矩：", "Who runs it, and by which rules:") }),
     watchc: (f) => ({ tone: "v", h: z(`${f.n}\n[观察中]`, `${f.n}\n[Under watch]`), sub: z("还没正式收录，缺什么写在页面上", "Not listed yet; what is missing is on the page"), fig: logo(),
-      t: z(`${f.n} 还在观察名单里，没有正式收录。缺哪几条，页面上写得清楚。`, `${f.n} is on the watchlist and not listed yet. The page says what is missing.`), q: z("缺哪几条：", "What is missing:") }),
+      t: z(`${f.n} 还在观察名单里，没有正式收录。`, `${f.n} is on the watchlist and not listed yet.`),
+      pl: { h: z(`${f.n} 还在观察名单里，没有正式收录。`, `${f.n} is on the watchlist and not listed yet.`), m: [z("它不在主表，也不计入任何数字；收录不代表推荐。", "It is in no table or count here, and listing is not a recommendation.")], e: z("看看它还缺哪几条才能收录。", "See what it still lacks to be listed.") } }),
     disclaimer: () => ({ tone: "v", h: z("[不给投资建议]\n也不预测价格", "[No investment advice],\nno price predictions"), sub: z("只说每条链做到了哪一步", "Only how far each blockchain has got"), fig: logo(),
       t: z("这里不给投资建议，也不预测价格，只说每条区块链的抗量子升级做到了哪一步。", "No investment advice and no price predictions here: only how far each blockchain has got with quantum resistance."), q: z("这些结论说明什么、不说明什么：", "What the results mean, and what they don't:") }),
     data: (f) => ({ tone: "v", h: z(`${f.n} 条链的数据\n[免费下载]`, `Data on ${f.n} blockchains, [free to download]`), sub: z("商用也行，注明出处就好", "Commercial use is fine, with credit"), fig: logo("↓"),
@@ -459,12 +458,12 @@ const PQSay = (() => {
   function post0(o) {
     const fits = (s) => xlen(s) + 1 + X_LINK <= X_MAX;
     if (o.pl) { /* hook, value, reason to click, then the pointing finger and the link: the value lines go first when it is too long, never the hook, the reason or the link */
-      const make = (m, e) => `${o.pl.h}\n\n${m.length ? m.join(isZh() ? "" : " ") + "\n\n" : ""}${e}\n👉`;
-      /* with a dated line first (pl.f): it and the lines after it, then without it (a chain's own value and meaning are worth more than a
-         date that does not fit beside them), then the date alone */
-      const tries = []; for (let k = o.pl.m.length; k >= (o.pl.f ? 2 : 0); k--) tries.push(o.pl.m.slice(0, k));
-      if (o.pl.f) { const rest = o.pl.m.slice(1); for (let k = rest.length; k >= 1; k--) tries.push(rest.slice(0, k)); tries.push(o.pl.m.slice(0, 1)); tries.push([]); }
-      for (const m of tries) { const t = make(m, o.pl.e); if (fits(t)) return t; }
+      const make = (m, e, h = o.pl.h) => `${h}\n\n${m.length ? m.join(isZh() ? "" : " ") + "\n\n" : ""}${e}\n👉`;
+      /* what the reader needs comes first: meaning, then number or action, then the news. The news goes in as line 2 where it fits, else it
+         becomes the hook; where neither fits, it is dropped and the value lines shrink before the hook or the closing line do */
+      const tries = []; if (o.pl.n) { tries.push([[o.pl.n, ...o.pl.m], o.pl.h]); if (o.pl.hn) for (let k = o.pl.m.length; k >= 1; k--) tries.push([o.pl.m.slice(0, k), o.pl.hn]); }
+      for (let k = o.pl.m.length; k >= 0; k--) tries.push([o.pl.m.slice(0, k), o.pl.h]);
+      for (const [m, h] of tries) { const t = make(m, o.pl.e, h); if (fits(t)) return t; }
       return make([], o.pl.e);
     }
     const all = [o.t, o.t2].filter(Boolean).flatMap((t) => [`${t}\n\n${o.q}`, `${t}\n\n${z("看详情：", "See more:")}`]);
@@ -473,10 +472,10 @@ const PQSay = (() => {
   /* what is wrong with a share text, for the checks: over X's limit, words of ours, no conclusion in its first line, or no
      line that leads to the page */
   function faults(o) {
-    const p = o.post, first = p.split("\n")[0], out = [], hook = o.pl ? o.pl.h : o.t;
+    const p = o.post, first = p.split("\n")[0], out = [], hook = o.pl ? o.pl.h : o.t, hookN = o.pl && o.pl.hn;
     if (xlen(p) + 1 + X_LINK > X_MAX) out.push(`${xlen(p) + 1 + X_LINK} of ${X_MAX} characters`);
     if (JARGON.test(p) || JARGON.test([o.h, ...[].concat(o.sub || "")].join(" "))) out.push(`site wording in "${p}"`);
-    if (first !== now(hook) && first !== now(o.t) && first !== now(o.t2) && first !== hook && first !== o.t && first !== o.t2) out.push(`it does not start with the conclusion: "${first}"`);
+    if (first !== now(hook) && first !== (hookN && now(hookN)) && first !== now(o.t) && first !== now(o.t2) && first !== hook && first !== o.t && first !== o.t2) out.push(`it does not start with the conclusion: "${first}"`);
     if (/undefined|NaN|\[object|\{\}|null/.test(p)) out.push(`a gap in "${p}"`);
     if (!/[.。?？]$/.test(first)) out.push(`its first line is not a whole sentence: "${first}"`);
     if (!/[:：]$|👉$/.test(p)) out.push("no line that leads to the link");
@@ -484,6 +483,6 @@ const PQSay = (() => {
   }
   /* the words on the picture follow the same rule as the post: a state is "now", not "today" */
   const nowAll = (v) => (typeof v === "string" ? now(v) : Array.isArray(v) ? v.map(nowAll) : v);
-  const of = (f) => { const o = PAGE[f.t](f); if (f.lt && o.pl) o.pl = { ...o.pl, m: [freshOf(f.lt, f.lt.n, true), ...o.pl.m], f: 1 }; return { ...o, h: nowAll(o.h), sub: nowAll(o.sub), post: post(o) }; };
+  const of = (f) => { const o = PAGE[f.t](f); const fr = f.lt && o.pl ? freshOf(f.lt) : ""; if (fr) o.pl = { ...o.pl, n: fr }; return { ...o, h: nowAll(o.h), sub: nowAll(o.sub), post: post(o) }; };
   return { of, desFacts, ECO_KEYS, dzTop, faults, onSteps, chart: (id, o) => { const c = CHART[id](o), ts = sents(c.t); return post({ ...c, pl: { h: ts[0] || c.t, m: [...ts.slice(1), ...(CHART_MID[id] ? CHART_MID[id](o) : [])], e: z(CHART_END[id][0], CHART_END[id][1]) } }); }, post, xlen, X_MAX, X_LINK, JARGON, STEPS, plain, viewOf, can, half };
 })();
