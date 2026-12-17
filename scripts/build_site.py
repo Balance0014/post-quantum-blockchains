@@ -2762,7 +2762,7 @@ def main():
                       t['x_title'], '', None))
         # /changes/ always exists (with its RSS feed) and is always "Latest milestones" (12-03); each issue, a patrol's or a
         # release's corrections, is listed below with its own page, so a new patrol issue never replaces the milestones
-        pages.append((lang, 'changes/', dict(common, page='changes', chains=[], changes=changes, names=names, origin=ORIGIN, rel=rel, recent=recent, stage90=stage90, flash=[f for f in flash if f['fresh']],
+        pages.append((lang, 'changes/', dict(common, page='changes', chains=[], changes=changes, names=names, tickers={v['id']: v['ticker'] for v in views if v.get('ticker')}, origin=ORIGIN, rel=rel, recent=recent, stage90=stage90, flash=[f for f in flash if f['fresh']],
                                              feed=path_for(lang, 'changes/') + 'feed.xml'),
                       t['changes_title'], t['changes_desc'], None))
         # every issue also has its own address (/changes/<file name>/), so an old issue stays findable; the feed links there.

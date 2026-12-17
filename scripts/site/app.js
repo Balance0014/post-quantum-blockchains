@@ -877,8 +877,8 @@ Object.assign(UI.zh, {
 /* data page, embeds and license: strings kept together so both languages stay in step */
 Object.assign(UI.en, {
   dp_eyebrow: "Data & AI", dp_h: "Data, API and embeds",
-  dp_lede: "Free, commercial use included, credit required. No key, no sign-up; every chain as CSV and JSON, one file per chain.",
-  dp_not_l: "Not allowed", dp_not: "passing the data on without the credit, presenting our stages as your own rating, or implying that we endorse any project.",
+  dp_lede: "Free, commercial use included, credit required. No key, no sign-up.",
+  dp_not_l: "Not allowed", dp_not: "dropping the credit, presenting our stages as your rating, implying we endorse a project.",
   dp_ai_h: "Give it to your AI", dp_ai_p: "Copy a ready prompt: your AI reads llms.txt and calls the files.", dp_ai_b: "Copy the prompt",
   dp_prompt: (llms, oas, f) => `Read ${llms} and answer from it. For code, call ${f} (replace {id} with a chain id, for example bitcoin; spec: ${oas}). Credit: Post-Quantum Blockchains, github.com/Balance0014/post-quantum-blockchains.`,
   dp_dl_h: "Download", dp_dl_p: "Every chain, one row each.", dp_dl_more: "All files",
@@ -886,19 +886,19 @@ Object.assign(UI.en, {
   dp_cr_h: "Credit", dp_cr_p: "Credit is the only condition. Put this line where the data is shown:", dp_cr_ask: "We also ask you to show the check date and keep your copy up to date: a request, not a condition.",
   dp_credit_line: (site, d) => `Data: Post-Quantum Blockchains (${site}) · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014), data as of ${d}`,
   dp_cite_h: "Cite in a paper", dp_ref_h: "Reference: files, API, fields, checksum, license", emb_fmt: "Format",
-  dp_sums: "Every file is listed with its SHA-256 in data/SHA256SUMS; run \"sha256sum -c SHA256SUMS\" next to the downloaded files (macOS: \"shasum -a 256 -c SHA256SUMS\").",
+  dp_sums: "SHA-256 of every file: data/SHA256SUMS. Check with \"sha256sum -c SHA256SUMS\" (macOS: \"shasum -a 256 -c\").",
   data_ai: "For AI: llms.txt", dp_toc: [["license", "Credit"], ["embed", "Embed"], ["reference", "Reference"]],
-  api_h: "API", api_p: "Plain JSON files on GitHub Pages: no key, no rate limit beyond GitHub's own, and open to any website (CORS is allowed). They are rebuilt from the data on every update.",
+  api_h: "API", api_p: "Plain JSON on GitHub Pages: no key, open to any website (CORS). Rebuilt on every update.",
   api_cols: ["Request", "Returns"],
   api_help: "Stuck on an endpoint, a field, a badge or a card? Open an integration help issue.",
   api_rows: [["data/chains/index.json", "Every chain in one short list: `id`, `name`, `zh_name`, `ticker`, `stage`, `category`, `group`, `market_cap_rank`, `last_reviewed` and the links to its own file and page"], ["data/chains/{id}.json", "One chain: stage, algorithm and standard status per scheme, coverage, migration, audit, mainnet start date, the sentence its stage rests on with the source, page, badge and card links, credit and license"], ["data/chains.json", "The full dataset as we maintain it, with milestones and sources"], ["data/chains.csv", "One row per chain, for spreadsheets"], ["data/network.json", "The latest daily network check"], ["llms.txt", "A plain-text summary for AI assistants"], ["data/openapi.json", "OpenAPI 3.1 description of every endpoint above, for code generators and AI agents"], ["data/schema/chain-v1.json", "JSON Schema of `data/chains/{id}.json`; every build is checked against it"], ["data/SHA256SUMS", "SHA-256 of every file under `data/`, to check a download"]],
-  api_ex: "Example", api_freq: (v) => `Updates: network and X data daily, sources monthly, and whenever a correction is merged. \`chains.json\`, \`chains.csv\` and every API file carry the data version (now ${v}) and the date the data was checked. A field is only ever added, not renamed or removed, within schema version 1.`,
+  api_ex: "Example", api_freq: (v) => `Network and X data daily, sources monthly. Every file carries version ${v} and its check date. Fields are only added, never renamed or removed (schema 1).`,
   fields_h: "Fields of data/chains/{id}.json", fields_cols: ["Field", "Meaning"],
   proj_old: "(old snapshot, 2026-10-23, kept for older tools)",
-  csv_h: "Columns of data/chains.csv", csv_p: "One row per chain, ordered by market-cap rank. Columns are only added at the end, never renamed or moved. `chains.json` uses `kind` and `mcap_rank` for the same facts as the `kind` and `market_cap_rank` columns.",
+  csv_h: "Columns of data/chains.csv", csv_p: "One row per chain, by market-cap rank. Columns are only added at the end.",
   csv_rows: [["id, name, ticker", "The chain's id (as in the page URL and the API), its name and its ticker"], ["group", "Old grouping, kept for existing users: `top`, `optin`, `native` or `early`; use `category`"], ["kind", "`upgrading` (launched with classical signatures) or `native` (designed post-quantum), as recorded in chains.json"], ["market_cap_rank", "CoinGecko market-cap rank within the top 200, else empty"], ["stage, stage_name", "Stage 0 to 5 and its English name; see the method page"], ["algorithm", "The post-quantum signature scheme in plain words, or `None yet`"], ["default_signature", "`post-quantum` for stage 5 chains, else `classical`"], ["standard_status", "Each scheme with its status, `scheme=status` separated by `; `: `nist_standard`, `nist_selected`, `variant_not_reviewed`, `stateful_hash_based`, `published_not_standard`, `own_construction`; `none` when there is no scheme"], ["security_level", "NIST strength level 1 to 5 of the parameter sets in use (`1 / 3 / 5` for several), `not_stated`, `unassessed`, or `not_applicable` below stage 3"], ["publicly_broken_parameters", "`yes` when a parameter set the chain used has a published practical break, else empty"], ["coverage", "`default`, `optin`, `testnet` or `none`: who can use post-quantum signatures today"], ["migration, migration_source", "How existing coins move (`native`, `available`, `planned`, `testnet`, `unknown`, or empty) and the source"], ["audit, audit_source", "Outside audit of the post-quantum code: `partial`, `none_found`, or empty when not applicable, and the source"], ["pq_progress_90d, latest_pq_progress", "How many recorded post-quantum milestones fall in the last 90 days, and the date of the latest one"], ["network_status", "From the daily network check: `ok`, `quiet` (no new block for longer than expected) or `unknown`"], ["pq_mainnet_since, pq_mainnet_since_basis, pq_mainnet_since_source", "The day the current mainnet first offered post-quantum signatures, what that day is (`genesis`, `activation`, `relaunch`, `deployment`) and the source; empty when not yet"], ["stage_basis, stage_source", "The sentence the stage rests on, and its primary source"], ["last_reviewed", "When a person last reviewed this chain"], ["page", "The chain's page on this site"], ["category", "`needs_upgrade`, `native` or `pre_mainnet`; see the fields above"], ["credit", "The credit line to show when you reuse the row"], ["data_version, data_checked", "The data version and the date the data was checked"]],
   fields_rows: [["stage, stage_name", "0 to 5, see the method page; the name in English and Chinese"], ["category", "`needs_upgrade` (mainnet launched with classical signatures), `native` (post-quantum by default since genesis) or `pre_mainnet` (testnet or devnet only); see the method page"], ["group", "Old field, kept for existing users; use `category`. `top`, `optin`, `native` or `early`"], ["market_cap_rank", "Rank by market cap on CoinGecko when it is in the top 200, else `null`. The same number is `mcap_rank` in chains.json and `market_cap_rank` in chains.csv; all three come from one list, and the build stops if they differ"], ["schemes", "Each signature scheme with its status: `std` (NIST standard), `sel` (NIST-selected, not final), `var` (variant · no outside review), `hash` (stateful hash-based, NIST SP 800-208), `nonstd` (published, not a NIST or IETF standard), `custom` (custom scheme), `none`"], ["coverage", "`default`, `optin`, `testnet` or `none`: who can use post-quantum signatures today"], ["migration, audit", "How existing coins move; whether the post-quantum code has an outside audit"], ["post_quantum_mainnet_since", "The day the current mainnet first offered post-quantum signatures, or `null`"], ["basis, basis_source", "The sentence the stage rests on, and its primary source"], ["last_reviewed, data_checked", "When a person last reviewed this chain; when the network data was read"], ["page, badge, card", "Links in English and Chinese"], ["attribution, license", "The credit to show and the terms"]],
-  emb_h: "Embed a live badge or card", emb_p: "Pick a chain and a format. The badge and the card are images served by this site, so they always show the current stage and check date. Each snippet carries the credit.",
+  emb_h: "Embed a live badge or card", emb_p: "Pick a chain and a format; each snippet carries the credit.",
   emb_chain: "Chain", emb_lang: "Language", emb_short: "Short badge", emb_short_md: "Markdown short badge (README)", emb_short_html: "HTML short badge", emb_badge: "Badge", emb_card: "Card", emb_md: "Markdown badge (README)", emb_html: "HTML badge", emb_cardc: "HTML card with credit",
   emb_btn: "Embed this stage",
   nums_h: "How the home page numbers are counted",
@@ -906,18 +906,18 @@ Object.assign(UI.en, {
   kpi_def_nat: (m) => `Post-quantum native chains: the ${m} chains whose current mainnet has used post-quantum signatures by default since its genesis. They are counted apart from the chains that need upgrading, whatever their market cap.`,
   kpi_def_use: (all, top, use, def, opt) => `All ${all} chains listed: the ${top} chains in the CoinGecko top ${D.top_n} that need upgrading, plus ${all - top} chains built or upgraded for post-quantum signatures. ${use} already offer it on mainnet, as an option or by default (${def} by default for new accounts, ${opt} opt-in).`,
   kpi_def_x: (d, days) => `Posts on X about a chain's post-quantum work, from its official accounts or people with a public identity and a stated role around it, in the ${days} days to ${d}. We open every original post. Claims only: they never change a stage.`,
-  lic_icons: "Chain icons are each project's own mark in its own colors, copied from the project's GitHub organization or a logo file it publishes (data/icons.json gives the source of each); their copyright stays with each project. A chain without a clear source shows no icon.",
+  lic_icons: "Chain icons belong to their projects; each source is in data/icons.json. No clear source, no icon.",
   charts_h: "Charts",
   emb_page_h: "Embed this chain", emb_page_p: "", emb_more: "More embeds and the license",
-  lic_h: "License", lic_p: "Data, charts and text: CC BY 4.0 from version 0.6.0. Scripts: MIT. Use, quote, republish and adapt them for any purpose, commercial use included, with no permission needed, as long as you credit us. The credit names the repository and the X account. How we ask you to credit us:",
-  lic_list: ["Show the credit below with its links (the repository and the X account) where the data is shown, as far as the medium allows, or use the official badge or card. Please don't put it only in a footer or an about page.", "Please also show the check date and keep your copy up to date. This is a request, not a condition.", "Optional: tell us about your use in a “Used by” issue, and we list it in the README."],
+  lic_h: "License", lic_p: "Data, charts, text: CC BY 4.0 from version 0.6.0. Scripts: MIT. Credit is the condition.",
+  lic_list: ["Show the credit line where the data is shown, or use the badge or card. Not only in a footer.", "Optional: tell us about your use in a “Used by” issue, and we list it in the README."],
   lic_ask: "Ask in a GitHub issue", lic_credit: "Credit to show", lic_other: "Questions? Ask in a GitHub issue. Version 0.5.x was CC BY-NC 4.0 with two additional permissions, and copies of 0.5.x stay under those terms; copies of 0.5.0 and earlier may keep the credit they were published with. Versions up to 0.4.0 are CC BY 4.0.", lic_reg: "Tell us you use it", lic_full: "Full license",
   credit: "Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)",
 });
 Object.assign(UI.zh, {
   dp_eyebrow: "数据与 AI", dp_h: "数据、接口和嵌入",
-  dp_lede: "免费，商用也可以，只需署名。不用密钥、不用注册；全部链的 CSV 和 JSON，每条链一个文件。",
-  dp_not_l: "不能做的", dp_not: "删去出处后转发；把我们的阶段说成你自己的评级；暗示我们为任何项目背书。",
+  dp_lede: "免费，商用也可以，只需署名。不用密钥，不用注册。",
+  dp_not_l: "不能做的", dp_not: "去掉署名转发；把我们的阶段说成你的评级；暗示我们为项目背书。",
   dp_ai_h: "交给你的 AI", dp_ai_p: "复制一段现成的提示：AI 读 llms.txt，再去调用数据文件。", dp_ai_b: "复制提示",
   dp_prompt: (llms, oas, f) => `请读 ${llms} 并据此回答。写代码时调用 ${f}（把 {id} 换成链的 id，例如 bitcoin；接口说明：${oas}）。署名：抗量子区块链进度表，github.com/Balance0014/post-quantum-blockchains。`,
   dp_dl_h: "下载", dp_dl_p: "每条链一行。", dp_dl_more: "全部文件",
@@ -925,19 +925,19 @@ Object.assign(UI.zh, {
   dp_cr_h: "署名", dp_cr_p: "署名是唯一的条件。在用到数据的地方放上这一行：", dp_cr_ask: "也请标出核对日期并及时更新副本：这是请求，不是条件。",
   dp_credit_line: (site, d) => `出处：抗量子区块链进度表（${site}）· github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014），数据截至 ${d}`,
   dp_cite_h: "论文里引用", dp_ref_h: "参考：文件、接口、字段、校验、授权", emb_fmt: "格式",
-  dp_sums: "每个文件的 SHA-256 都列在 data/SHA256SUMS 里；把下载的文件放在它旁边，运行「sha256sum -c SHA256SUMS」核对（macOS：「shasum -a 256 -c SHA256SUMS」）。",
+  dp_sums: "每个文件的 SHA-256 在 data/SHA256SUMS；用「sha256sum -c SHA256SUMS」核对（macOS：「shasum -a 256 -c」）。",
   data_ai: "给 AI 用：llms.txt", dp_toc: [["license", "署名"], ["embed", "嵌入"], ["reference", "参考"]],
-  api_h: "接口", api_p: "放在 GitHub Pages 上的纯 JSON 文件：不用密钥，除 GitHub 自身的限制外不限频，任何网站都能直接读取（允许跨域）。每次更新都按数据重新生成。",
+  api_h: "接口", api_p: "GitHub Pages 上的纯 JSON：不用密钥，任何网站都能读取（允许跨域）。每次更新重新生成。",
   api_cols: ["请求", "返回内容"],
   api_help: "接口、字段、徽章或卡片接不上？开一个「接入求助」issue。",
   api_rows: [["data/chains/index.json", "全部链的简表：`id`、`name`、`zh_name`、`ticker`、`stage`、`category`、`group`、`market_cap_rank`、`last_reviewed`，以及单条文件和页面的链接"], ["data/chains/{id}.json", "单条链：阶段、算法和每个方案的标准状态、可用范围、迁移、审计、抗量子启用日期、阶段依据和出处、页面、徽章和卡片链接、署名和许可"], ["data/chains.json", "我们维护的完整数据集，含里程碑和出处"], ["data/chains.csv", "每条链一行，可用表格软件打开"], ["data/network.json", "最近一次每日网络巡查"], ["llms.txt", "给 AI 助手的纯文本摘要"], ["data/openapi.json", "上面所有地址的 OpenAPI 3.1 描述，供代码生成工具和 AI 智能体读取"], ["data/schema/chain-v1.json", "`data/chains/{id}.json` 的 JSON Schema，每次生成都按它校验"], ["data/SHA256SUMS", "`data/` 下每个文件的 SHA-256，用来核对下载的文件"]],
-  api_ex: "示例", api_freq: (v) => `更新频率：网络和 X 数据每天更新，出处每月重核，合并纠错时随时更新。\`chains.json\`、\`chains.csv\` 和每个接口文件都带数据版本号（现在是 ${v}）和数据核对日期。在第 1 版结构内，字段只增加，不改名、不删除。`,
+  api_ex: "示例", api_freq: (v) => `网络和 X 数据每天更新，出处每月重核。每个文件都带版本号 ${v} 和核对日期。字段只增加，不改名、不删除（结构第 1 版）。`,
   fields_h: "data/chains/{id}.json 的字段", fields_cols: ["字段", "含义"],
   proj_old: "（旧快照，2026-10-23，留给旧工具读）",
-  csv_h: "data/chains.csv 的列", csv_p: "每条链一行，按市值排名排序。列只在末尾增加，不改名、不挪位置。`chains.json` 用 `kind` 和 `mcap_rank` 表示与 `kind`、`market_cap_rank` 两列相同的内容。",
+  csv_h: "data/chains.csv 的列", csv_p: "每条链一行，按市值排名。列只在末尾增加。",
   csv_rows: [["id、name、ticker", "链的编号（与页面地址和接口一致）、名称和代币符号"], ["group", "旧分组，为已有用户保留：`top`、`optin`、`native` 或 `early`；应改用 `category`"], ["kind", "`upgrading`（上线时用传统签名）或 `native`（按抗量子设计），即 `chains.json` 里的记录"], ["market_cap_rank", "CoinGecko 市值排名，前 200 名以内才有，否则为空"], ["stage、stage_name", "阶段 0 到 5 和英文阶段名，见方法说明"], ["algorithm", "抗量子签名方案的白话说明，没有则为 `None yet`"], ["default_signature", "阶段 5 的链为 `post-quantum`，其余为 `classical`"], ["standard_status", "每个方案及其状态，写成 `方案=状态`，用 `; ` 分隔：`nist_standard`、`nist_selected`、`variant_not_reviewed`、`stateful_hash_based`、`published_not_standard`、`own_construction`；没有方案时为 `none`"], ["security_level", "所用参数的 NIST 强度类别 1 到 5（多组写成 `1 / 3 / 5`），或 `not_stated`、`unassessed`；阶段 3 以下为 `not_applicable`"], ["publicly_broken_parameters", "用过的某组参数已有公开的实际攻破时为 `yes`，否则为空"], ["coverage", "`default`、`optin`、`testnet` 或 `none`：今天谁能用上抗量子签名"], ["migration、migration_source", "已有的币怎样迁移（`native`、`available`、`planned`、`testnet`、`unknown` 或空）及出处"], ["audit、audit_source", "抗量子代码的外部审计：`partial`、`none_found`，不适用时为空，及出处"], ["pq_progress_90d、latest_pq_progress", "近 90 天内已录入的抗量子里程碑条数，以及最近一条的日期"], ["network_status", "每日网络巡查的结果：`ok`、`quiet`（超过预期时间没有新区块）或 `unknown`"], ["pq_mainnet_since、pq_mainnet_since_basis、pq_mainnet_since_source", "抗量子签名在现行主网可用的日期、这个日期的含义（`genesis`、`activation`、`relaunch`、`deployment`）及出处；还没有则为空"], ["stage_basis、stage_source", "阶段依据的那句话及其原始出处"], ["last_reviewed", "人工最近一次复核这条链的日期"], ["page", "这条链在本站的页面"], ["category", "`needs_upgrade`、`native` 或 `pre_mainnet`，见上面的字段说明"], ["credit", "转用这一行时要显示的署名"], ["data_version、data_checked", "数据版本号和数据核对日期"]],
   fields_rows: [["stage、stage_name", "阶段 0 到 5，见方法说明；中英文阶段名"], ["category", "`needs_upgrade`（主网上线时默认用传统签名）、`native`（从创世起默认抗量子）或 `pre_mainnet`（只有测试网或开发网），见方法说明"], ["group", "旧字段，为已有用户保留，应改用 `category`。取值 `top`、`optin`、`native` 或 `early`"], ["market_cap_rank", "CoinGecko 市值排名，在前 200 名以内才有，否则为 `null`。同一个数在 `chains.json` 里叫 `mcap_rank`，在 `chains.csv` 里叫 `market_cap_rank`；三处来自同一份名单，不一致时生成会直接失败"], ["schemes", "每个签名方案及其状态：`std`（NIST 标准）、`sel`（NIST 已选定，尚非正式标准）、`var`（变体 · 未经外部评估）、`hash`（有状态哈希签名，NIST SP 800-208）、`nonstd`（不是 NIST 或 IETF 标准）、`custom`（自研方案）、`none`（尚无）"], ["coverage", "`default`、`optin`、`testnet` 或 `none`：今天谁能用上抗量子签名"], ["migration、audit", "已有的币怎样迁移；抗量子代码有没有外部审计"], ["post_quantum_mainnet_since", "抗量子签名在现行主网上可用的日期，没有则为 `null`"], ["basis、basis_source", "阶段依据的那句话及其原始出处"], ["last_reviewed、data_checked", "人工最近一次复核这条链的日期；读取网络数据的日期"], ["page、badge、card", "中英文页面、徽章和卡片的链接"], ["attribution、license", "要显示的署名和许可"]],
-  emb_h: "嵌入实时徽章或卡片", emb_p: "选一条链和一种格式。徽章和卡片是本站提供的图片，阶段和核对日期总是最新的；每段代码都自带署名。",
+  emb_h: "嵌入实时徽章或卡片", emb_p: "选一条链和一种格式；每段代码都自带署名。",
   emb_chain: "链", emb_lang: "语言", emb_short: "短徽章", emb_short_md: "Markdown 短徽章（README 用）", emb_short_html: "HTML 短徽章", emb_badge: "徽章", emb_card: "卡片", emb_md: "Markdown 徽章（README 用）", emb_html: "HTML 徽章", emb_cardc: "带署名的 HTML 卡片",
   emb_btn: "嵌入这个阶段",
   nums_h: "首页数字怎么算",
@@ -945,11 +945,11 @@ Object.assign(UI.zh, {
   kpi_def_nat: (m) => `原生抗量子链：现行主网从创世起就默认使用抗量子签名的 ${m} 条链。不管市值多少，都和需要升级的链分开计数。`,
   kpi_def_use: (all, top, use, def, opt) => `收录的 ${all} 条：CoinGecko 前 ${D.top_n} 里需要升级的 ${top} 条，加上为抗量子签名而建或正在升级的 ${all - top} 条。${use} 条已在主网可选或默认使用（新账户默认 ${def} 条，可选 ${opt} 条）。`,
   kpi_def_x: (d, days) => `截至 ${d} 的 ${days} 天里，这条链的官方号，或有公开身份、和这条链关系明确的人在 X 上谈抗量子进展的原帖，每条都打开核对。只算说法，不改变阶段。`,
-  lic_icons: "链的图标是各项目自己的标识和配色，取自项目的 GitHub 组织或项目自己发布的标识文件（每个图标的出处记录在数据文件里），版权归各项目；没有明确出处的链不放图标。",
+  lic_icons: "链的图标归各项目所有，出处见 data/icons.json。没有明确出处就不放图标。",
   charts_h: "图表",
   emb_page_h: "嵌入这条链", emb_page_p: "", emb_more: "更多嵌入方式和授权说明",
-  lic_h: "授权", lic_p: "从 0.6.0 版起，数据、图表和文字采用 CC BY 4.0，脚本采用 MIT。引用、转载、改编、商用都可以，不用申请，注明出处即可。署名要带上代码库和 X 账号。我们希望你这样署名：",
-  lic_list: ["在用到数据的地方显示下面这条署名，并带上代码库和 X 账号的链接，按媒介的条件尽量做到；或者直接用官方徽章或卡片。请不要只放在页脚或「关于」页。", "另外请标出核对日期，并及时同步更新。这是请求，不是条件。", "自愿：开一个「Used by」issue 告诉我们你在用，我们会列在 README 里。"],
+  lic_h: "授权", lic_p: "0.6.0 版起：数据、图表、文字用 CC BY 4.0，脚本用 MIT。条件只有署名。",
+  lic_list: ["在用到数据的地方显示署名，或直接用徽章或卡片。不要只放在页脚。", "自愿：开一个「Used by」issue 告诉我们你在用，我们会列在 README 里。"],
   lic_ask: "在 GitHub issue 里联系", lic_credit: "要显示的署名", lic_other: "有问题在 GitHub issue 里联系。0.5.x 版是 CC BY-NC 4.0 加两项额外许可，0.5.x 的副本仍按当时的条款；0.5.0 及更早的副本可以沿用当时的署名。0.4.0 及更早的版本是 CC BY 4.0。", lic_reg: "告诉我们你在用", lic_full: "完整许可条款",
   credit: "出处：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014）",
 });
@@ -3418,7 +3418,7 @@ function renderChanges() {
     /* the top line is the last 90 days of the stage history (12-03), not a comparison with the previous release */
     const S9 = D.stage90, added = R ? R.added : [];
     const REL_N = 8; /* stage changes shown before "Show all": whole days, newest first (all stay in the page) */
-    const relTop = S9 && RC ? (S9.length || added.length ? `<section class="rel rel-rows" aria-labelledby="rel-h"><h2 id="rel-h">${esc(L("s90_h"))}</h2><ul class="rel-days">${((days) => { let seen = 0; const dl = (d) => (lang === "zh" ? `${+d.slice(5, 7)}月${+d.slice(8, 10)}日` : fmtDate(d).replace(/ \d{4}$/, "")); return days.map((d) => { const rows = S9.filter((s) => (s.event || s.date) === d), hide = seen >= REL_N; seen += rows.length; return `<li${hide ? ' class="rel-d-x"' : ""}><ul class="rel-ch">${rows.map((s) => `<li><span class="rel-d mono">${esc(dl(d))}</span><span class="rel-c">${nmL(s.id)}</span><span class="rel-s">${esc(stageName(s.from))} <i aria-hidden="true">\u2192</i> ${esc(stageName(s.to))}</span>${(s.event || s.date) !== s.date ? `<span class="rel-r">${esc(L("rated_on")(dl(s.date)))}</span>` : ""}</li>`).join("")}</ul></li>`; }).join(""); })([...new Set(S9.map((s) => s.event || s.date))].sort().reverse())}${added.map((id) => `<li class="rel-add">${nmL(id)} · ${esc(L("rel_add"))}</li>`).join("")}</ul>${S9.length > REL_N ? `<button type="button" class="link-btn rel-more" data-rel data-n="${S9.length}" aria-expanded="false">${esc(L("show_all")(S9.length))}</button>` : ""}</section>`
+    const relTop = S9 && RC ? (S9.length || added.length ? `<section class="rel rel-rows" aria-labelledby="rel-h"><h2 id="rel-h">${esc(L("s90_h"))}</h2><ul class="rel-days">${((days) => { let seen = 0; const dl = (d) => (lang === "zh" ? `${+d.slice(5, 7)}月${+d.slice(8, 10)}日` : fmtDate(d).replace(/ \d{4}$/, "")); return days.map((d) => { const rows = S9.filter((s) => (s.event || s.date) === d), hide = seen >= REL_N; seen += rows.length; return `<li${hide ? ' class="rel-d-x"' : ""}><ul class="rel-ch">${rows.map((s) => `<li><span class="rel-d mono">${esc(dl(d))}</span><span class="rel-c">${nmL(s.id)}</span>${(s.event || s.date) !== s.date ? `<${lang === "zh" ? "div" : "span"} class="rel-r">${esc(L("rated_on")(dl(s.date)))}</${lang === "zh" ? "div" : "span"}>` : ""}<span class="rel-t">${esc((D.tickers || {})[s.id] || "")}</span><span class="rel-s"><b class="mono">${s.from}</b> <i aria-hidden="true">\u2192</i> ${esc(stageName(s.to))}</span></li>`).join("")}</ul></li>`; }).join(""); })([...new Set(S9.map((s) => s.event || s.date))].sort().reverse())}${added.map((id) => `<li class="rel-add">${nmL(id)} · ${esc(L("rel_add"))}</li>`).join("")}</ul>${S9.length > REL_N ? `<button type="button" class="link-btn rel-more" data-rel data-n="${S9.length}" aria-expanded="false">${esc(L("show_all")(S9.length))}</button>` : ""}</section>`
       : `<p class="note-small rel-none">${esc(L("s90_none"))}</p>`) : relHTML;
     put("app", () => `<div class="page">
     <section class="issue">${RC ? "" : `<span class="eyebrow">${esc(L("c_eyebrow"))}</span>`}<h1>${esc(RC ? L("lp_h") : T(C.title))}</h1>${RC ? `<p data-desc>${esc(L("lp_sub")(lpDays, fmtDate((D.rel && D.rel.date) || D.checked)))}</p>` : ""}</section>
@@ -3554,7 +3554,7 @@ function renderData() {
     <p class="row-btns"><a class="btn" href="${blob("LICENSE")}" target="_blank" rel="noopener">${esc(L("lic_full"))} ↗</a><a class="btn" href="${REPO}/issues/new?template=used-by.yml" target="_blank" rel="noopener">${esc(L("lic_reg"))} ↗</a></p></div></details>`;
   put("app", () => `<div class="page"><article class="prose dpage">
     <span class="eyebrow">${esc(L("dp_eyebrow"))}</span><h1>${esc(L("dp_h"))}</h1>
-    <p class="lede" data-desc>${esc(L("dp_lede"))}</p>
+    <p class="lede">${esc(L("dp_lede"))}</p>
     ${cards}
     ${tocNav(L("dp_toc"))}
     ${credH}

@@ -2316,8 +2316,12 @@ html:not([data-app="ready"]) .lp-more{display:none}
 .rel-rows h2{font-size:var(--t-md,16px)}
 .rel-rows .rel-days{list-style:none;padding:0;gap:0;border-top:1px solid var(--line)}
 .rel-rows .rel-days > li,.rel-rows .rel-ch{list-style:none;padding:0;margin:0;display:block}
-.rel-rows .rel-ch li{display:grid;grid-template-columns:5.5em minmax(7em,13em) minmax(0,26em) minmax(0,1fr);align-items:center;column-gap:var(--sp-4);min-height:36px;padding:3px 0;border-bottom:1px solid var(--line);font-size:var(--t-sm)}
-.rel-rows .rel-d{color:var(--ink-2);font-size:var(--t-xs)}
+.rel-rows .rel-ch li{display:grid;grid-template-areas:"d c t s r";grid-template-columns:5.5em minmax(7em,13em) 5em minmax(0,22em) minmax(0,1fr);align-items:center;column-gap:var(--sp-3);min-height:36px;padding:3px 0;border-bottom:1px solid var(--line);font-size:var(--t-sm)}
+.rel-rows .rel-d{grid-area:d;color:var(--ink-2);font-size:var(--t-xs)}
+.rel-rows .rel-c{grid-area:c}
+.rel-rows .rel-t{grid-area:t;color:var(--ink-3);font-size:var(--t-xs)}
+.rel-rows .rel-s{grid-area:s}
+.rel-rows .rel-r{grid-area:r}
 .rel-rows .rel-c a{position:relative;font-weight:600}
 .rel-rows .rel-c a::after{content:"";position:absolute;left:-4px;right:-4px;top:-8px;bottom:-8px}
 .rel-rows .rel-s i{font-style:normal;color:var(--ink-3);margin:0 2px}
@@ -2326,7 +2330,7 @@ html:not([data-app="ready"]) .lp-more{display:none}
 html[data-app="ready"] .rel-days:not(.all) > .rel-d-x{display:none}
 html:not([data-app="ready"]) .rel-more{display:none}
 .rel-more{justify-self:start}
-@media (max-width:640px){ .rel-rows .rel-ch li{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"d c r" "s s s";column-gap:var(--sp-3);row-gap:0;padding:0 0 6px;grid-template-rows:44px auto;min-height:0} .rel-rows .rel-c a::after{top:-12px;bottom:-12px} .rel-rows .rel-d,.rel-rows .rel-r{align-self:center} .rel-rows .rel-c{align-self:center} .rel-rows .rel-d{grid-area:d} .rel-rows .rel-c{grid-area:c} .rel-rows .rel-s{grid-area:s;color:var(--ink-2)} .rel-rows .rel-r{grid-area:r} .rel-more,.lp-more{min-height:44px} .rel-rows .rel-c a{display:inline-block;min-height:0;margin:0} }
+@media (max-width:640px){ .rel-rows .rel-ch li{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"d c t" "s s r";column-gap:var(--sp-3);row-gap:0;padding:0 0 6px;grid-template-rows:44px auto;min-height:0} .rel-rows .rel-c a::after{top:-12px;bottom:-12px} .rel-rows .rel-d,.rel-rows .rel-t,.rel-rows .rel-c{align-self:center} .rel-rows .rel-s{color:var(--ink-2)} .rel-more,.lp-more{min-height:44px} .rel-rows .rel-c a{display:inline-block;min-height:0;margin:0} }
 /* /x/ on a phone: its toolbar holds only the Filter button; the home page's two-column grid left an empty column and gap in front of it (the button sat 8px in from the heading) */
 @media (max-width:640px){ .xbar .toolbar{display:flex} }
 /* 0.7.14 (A1): on the home page the header's "Check a coin" waits until the search boxes have scrolled out of view */
