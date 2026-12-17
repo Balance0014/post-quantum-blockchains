@@ -18,14 +18,14 @@
    "threshold_min": 60,
    "block": {
     "ok": true,
-    "height": 980538,
-    "time_utc": "2026-12-17T10:10:59Z",
-    "queried_at_utc": "2026-12-17T11:12:28Z",
-    "age_minutes": 61.5,
+    "height": 980558,
+    "time_utc": "2026-12-17T15:14:16Z",
+    "queried_at_utc": "2026-12-17T15:24:06Z",
+    "age_minutes": 9.8,
     "source": "https://blockstream.info/api",
     "reads": 2,
     "heights_seen": [
-     980538
+     980558
     ]
    },
    "code": {
@@ -36,7 +36,7 @@
     "branch": "master",
     "commits_90d": 1237,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-17T11:12:40Z",
+    "queried_at_utc": "2026-12-17T15:24:41Z",
     "last_commit": "2026-12-16"
    },
    "watch": {
@@ -59,7 +59,7 @@
      "url": "https://github.com/bitcoin/bips/pull/2294"
     }
    },
-   "status": "unknown"
+   "status": "ok"
   },
   "ethereum": {
    "threshold_min": 10,
@@ -549,10 +549,16 @@
   "qrl": {
    "threshold_min": 10,
    "block": {
-    "ok": false,
-    "queried_at_utc": "2026-12-17T11:15:10Z",
+    "ok": true,
+    "height": 4471456,
+    "time_utc": "2026-12-17T15:18:13Z",
+    "queried_at_utc": "2026-12-17T15:24:48Z",
+    "age_minutes": 6.6,
     "source": "https://explorer.theqrl.org/api/status",
-    "error": "HTTPError: HTTP Error 403: Forbidden"
+    "reads": 2,
+    "heights_seen": [
+     4471456
+    ]
    },
    "code": {
     "repo": "theQRL/QRL",
@@ -562,7 +568,7 @@
     "branch": "master",
     "commits_90d": 28,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-17T11:15:45Z",
+    "queried_at_utc": "2026-12-17T15:24:59Z",
     "last_commit": "2026-11-18"
    },
    "code_also": [
@@ -574,7 +580,7 @@
      "branch": "main",
      "commits_90d": 214,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-17T11:15:48Z",
+     "queried_at_utc": "2026-12-17T15:25:10Z",
      "last_commit": "2026-12-17"
     },
     {
@@ -583,13 +589,13 @@
      "release_date": "2026-04-08",
      "prerelease": false,
      "branch": "main",
-     "commits_90d": 310,
+     "commits_90d": 314,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-17T11:15:53Z",
+     "queried_at_utc": "2026-12-17T15:25:23Z",
      "last_commit": "2026-12-17"
     }
    ],
-   "status": "unknown"
+   "status": "ok"
   },
   "tidecoin": {
    "threshold_min": 10,
@@ -2316,10 +2322,16 @@
   "parano1d": {
    "threshold_min": 10,
    "block": {
-    "ok": false,
-    "queried_at_utc": "2026-12-17T11:32:39Z",
+    "ok": true,
+    "height": 404561,
+    "time_utc": "2026-12-17T15:24:44Z",
+    "queried_at_utc": "2026-12-17T15:25:25Z",
+    "age_minutes": 0.7,
     "source": "https://noidexplorer.org/",
-    "error": "HTTPError: HTTP Error 403: Forbidden"
+    "reads": 2,
+    "heights_seen": [
+     404561
+    ]
    },
    "code": {
     "repo": "ignotusnemo/parano1d",
@@ -2329,10 +2341,10 @@
     "branch": "main",
     "commits_90d": 62,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-17T11:33:14Z",
+    "queried_at_utc": "2026-12-17T15:25:35Z",
     "last_commit": "2026-12-09"
    },
-   "status": "unknown"
+   "status": "ok"
   },
   "aere-network": {
    "threshold_min": 10,
@@ -3368,7 +3380,7 @@
    "threshold_min": 10,
    "block": {
     "ok": false,
-    "queried_at_utc": "2026-12-17T11:39:01Z",
+    "queried_at_utc": "2026-12-17T15:25:36Z",
     "source": "https://api.kvanta5.live/rpc",
     "error": "HTTPError: HTTP Error 500: Internal Server Error"
    },
@@ -3380,7 +3392,7 @@
     "branch": "main",
     "commits_90d": 0,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-17T11:39:38Z",
+    "queried_at_utc": "2026-12-17T15:26:22Z",
     "last_commit": "2026-07-30"
    },
    "status": "unknown"
@@ -3491,10 +3503,16 @@
   "pqch": {
    "threshold_min": 10,
    "block": {
-    "ok": false,
-    "queried_at_utc": "2026-12-17T11:42:04Z",
+    "ok": true,
+    "height": 29771,
+    "time_utc": "2026-12-17T15:25:16Z",
+    "queried_at_utc": "2026-12-17T15:26:24Z",
+    "age_minutes": 1.1,
     "source": "https://explorer.pqch.org/api/blocks",
-    "error": "URLError: <urlopen error timed out>"
+    "reads": 2,
+    "heights_seen": [
+     29771
+    ]
    },
    "code": {
     "repo": "pqch-core/pqch",
@@ -3504,10 +3522,10 @@
     "branch": "main",
     "commits_90d": 250,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-17T11:45:42Z",
+    "queried_at_utc": "2026-12-17T15:26:39Z",
     "last_commit": "2026-12-03"
    },
-   "status": "unknown"
+   "status": "ok"
   },
   "verona": {
    "threshold_min": 10,
