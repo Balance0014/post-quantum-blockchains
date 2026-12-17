@@ -1332,7 +1332,7 @@ function chrome(view) {
     : `<a href="${href(p)}"${here(p) ? ' aria-current="page"' : ""}>${esc(raw || L(k))}</a>`;
   /* quantum attention is a top-level entry: right after Tracker in the bar, first in the phone menu */
   /* 0.7.14 (A1): a flame (own line icon) beside "Attention" only while the last 7 days are at least twice the 52-week average; its label says why */
-  const HOT_X = 2, flame = D.att_x >= HOT_X ? `<svg class="flame" width="14" height="14" viewBox="0 0 16 16" role="img" aria-label="${esc(L("flame_t")(D.att_x))}"><path d="M8 14.5c-2.6 0-4.3-1.8-4.3-4.1 0-1.7.9-2.8 1.8-3.9.6-.7 1-1.5 1-2.6 1.9.9 3.2 2.7 3.3 4.4.5-.4.8-1 .9-1.7 1 1 1.6 2.2 1.6 3.7 0 2.4-1.8 4.2-4.3 4.2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>` : "";
+  const HOT_X = 2, flame = D.att_x >= HOT_X ? `<svg class="flame" width="18" height="18" viewBox="0 0 18 18" role="img" aria-label="${esc(L("flame_t")(D.att_x))}"><g class="fl-o"><path d="M9 16.8c-3.2 0-5.2-2.2-5.2-5 0-2 1-3.4 2.1-4.7.7-.9 1.3-1.8 1.3-3.1 2.3 1.1 3.9 3.3 4 5.3.6-.4 1-1.2 1.1-2 1.2 1.2 1.9 2.7 1.9 4.4 0 3-2.2 5.1-5.2 5.1z"/></g><g class="fl-i"><path d="M9 16.8c-1.7 0-2.8-1.2-2.8-2.7 0-1.1.6-1.8 1.2-2.5.4-.5.7-1 .7-1.7 1.2.6 2 1.8 2.1 2.9.3-.2.5-.6.6-1 .6.6 1 1.4 1 2.3 0 1.6-1.1 2.7-2.8 2.7z"/></g></svg>` : "";
   const att = ex.attention ? `<a class="ng-a" href="${href("attention/")}"${here("attention/") ? ' aria-current="page"' : ""}>${flame}${esc(L("nav_att_s"))}</a>` : ""; /* the bar says "Attention" (the full name clips the site name at 1000 to 1059 px); the page itself keeps the full name */
   const navG = groups.map(([g, items]) => `<div class="ng"><button type="button" class="ng-b" aria-expanded="false" aria-controls="ng-${g}"${items.some(([p]) => here(p)) ? " data-cur" : ""}>${esc(L("ng")[g])}${ICON_CHEV}</button><div class="ng-pop" id="ng-${g}" hidden>${items.map(navA).join("")}</div></div>`);
   put("nav", navG[0] + (att ? `<div class="ng">${att}</div>` : "") + navG.slice(1).join(""));
@@ -4061,7 +4061,7 @@ const N0 = (n) => Math.round(n).toLocaleString("en-US");
 const codeify = (s) => esc(s).replace(/`([^`]+)`/g, '<code translate="no">$1</code>'); /* `terms` in method text are search terms, shown as code */
 const ordinal = (k) => k + (k % 100 >= 11 && k % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][k % 10] || "th");
 const addDays = (d, k) => { const t = new Date(d + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() + k); return t.toISOString().slice(0, 10); };
-const ATT_C = { en: "var(--ss-sel)", zh: "var(--ss-std)", other: "var(--s2)" };
+const ATT_C = { en: "var(--att-en)", zh: "var(--att-zh)", other: "var(--att-o)" };
 /* the hatch for flagged weeks and the faded fill of the week still running, both from the theme's tokens */
 const ATT_HATCH = `<pattern id="att-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--surface);fill-opacity:.55"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--ink-2);stroke-width:1.6"/></pattern>`;
 /* the weekly chart as an SVG string: three stacked layers (English, Chinese, other languages), linear or log scale, numbered
@@ -4144,7 +4144,7 @@ function attChart(rows, eps, log, Wd = 720, gran = "w", l7on = true) {
       spots.sort((a, b) => a[2] - b[2]);
       const score = (q) => blocks.reduce((n, o) => n + (hit(wbox(q[0], q[1]), o) ? o.w : 0), 0);
       const q = spots.find((q) => !score(q)) ?? spots.reduce((a, q) => (score(q) < score(a) ? q : a), spots[0] || [mx0, my0]);
-      return `<g class="wm-c-svg" aria-hidden="true" style="pointer-events:none;opacity:.07;fill:var(--ink)"><text x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}" text-anchor="middle" style="font:700 ${s0}px var(--f-body)">${WM_H}</text><text x="${q[0].toFixed(1)}" y="${(q[1] + s1).toFixed(1)}" text-anchor="middle" style="font:500 ${s2}px var(--f-mono)">${WM_U}</text></g>`; })()}
+      return `<g class="wm-c-svg" aria-hidden="true" style="pointer-events:none;opacity:var(--wm-o);fill:var(--ink)"><text x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}" text-anchor="middle" style="font:700 ${s0}px var(--f-body)">${WM_H}</text><text x="${q[0].toFixed(1)}" y="${(q[1] + s1).toFixed(1)}" text-anchor="middle" style="font:500 ${s2}px var(--f-mono)">${WM_U}</text></g>`; })()}
   </svg>`;
 }
 /* 欠账总表 §6.6 (12-09): monthly Wikipedia page views of the article on post-quantum cryptography (data/attention/wiki_monthly.json,
@@ -4164,7 +4164,7 @@ function wikiChart(W = 720) {
     <circle class="att-pulse" cx="${x(rs.length - 1).toFixed(1)}" cy="${y(rs[rs.length - 1][1]).toFixed(1)}" r="3.5" style="fill:${ATT_C.en}" aria-hidden="true"/><circle cx="${x(rs.length - 1).toFixed(1)}" cy="${y(rs[rs.length - 1][1]).toFixed(1)}" r="3.5" style="fill:${ATT_C.en};stroke:var(--surface);stroke-width:1.5"/>
     <line class="att-cur" x1="0" x2="0" y1="${mt}" y2="${mt + ih}" style="stroke:var(--ink-2);opacity:0"/>
     ${yrs.map(([m, i]) => `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" style="font:500 11px var(--f-mono);fill:var(--ink-3)">${m.slice(0, 4)}</text>`).join("")}
-    <g class="wm-c-svg" aria-hidden="true" style="pointer-events:none;opacity:.07;fill:var(--ink)"><text x="${(ml + iw / 2).toFixed(1)}" y="${(mt + ih / 2 + 8).toFixed(1)}" text-anchor="middle" style="font:700 ${W < 500 ? 20 : 28}px var(--f-body)">${WM_H}</text><text x="${(ml + iw / 2).toFixed(1)}" y="${(mt + ih / 2 + (W < 500 ? 22 : 26)).toFixed(1)}" text-anchor="middle" style="font:500 ${W < 500 ? 8 : 11}px var(--f-mono)">${WM_U}</text></g>
+    <g class="wm-c-svg" aria-hidden="true" style="pointer-events:none;opacity:var(--wm-o);fill:var(--ink)"><text x="${(ml + iw / 2).toFixed(1)}" y="${(mt + ih / 2 + 8).toFixed(1)}" text-anchor="middle" style="font:700 ${W < 500 ? 20 : 28}px var(--f-body)">${WM_H}</text><text x="${(ml + iw / 2).toFixed(1)}" y="${(mt + ih / 2 + (W < 500 ? 22 : 26)).toFixed(1)}" text-anchor="middle" style="font:500 ${W < 500 ? 8 : 11}px var(--f-mono)">${WM_U}</text></g>
   </svg>`;
 }
 /* the hover and tap card of the page views chart: one month's views, the change on the month before, and a plain line when it is unusual */
