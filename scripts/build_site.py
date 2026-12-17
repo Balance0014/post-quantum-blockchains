@@ -2799,6 +2799,10 @@ def main():
         d['sf'], art[lang, rel] = S.facts(lang, rel, d, ctx)
         if d['page'] in ('make', 'compare'):  # the count that ends a chain's share text (the chain pages have it in their facts)
             d['up'] = S.up_of(views)
+        if d['page'] == 'make':  # the plain line of each chain's share text, for the image maker only (not on the home page)
+            d['sl'] = {v['id']: ln for v in views if (ln := S.line_of(v, lang))}
+    for w in S.line_warnings(views):  # a share line that went stale or is missing: the share text uses the generic line meanwhile
+        print('WARNING share-lines:', w)
 
     rendered = prerender([p[2] for p in pages])
 
@@ -2896,7 +2900,7 @@ def main():
     # the news style's ready images (requirement §8): each fresh stage change or progress item, both languages, X and Telegram
     # sizes, at a fixed address (flash/<lang>/<chain>-<date>-<size>.png) that /changes/ and the chain page link to
     by_id = {v['id']: v for v in views}
-    og_jobs += [{'lang': lang, 'rel': f"flash/{f['slug']}-{z}/", 'job': {'kind': 'flash', 'size': z, 'path': f"chains/{f['id']}/", 'f': S.news_facts(f, by_id[f['id']], lang)},
+    og_jobs += [{'lang': lang, 'rel': f"flash/{f['slug']}-{z}/", 'job': {'kind': 'flash', 'size': z, 'path': f"chains/{f['id']}/", 'f': S.news_facts(f, by_id[f['id']], lang, S.up_of(views))},
                  'file': f"flash/{lang}/{f['slug']}-{z}.png"} for f in flash if f['fresh'] for lang in ('en', 'zh') for z in ('x', 'tg')]
     og_files = {j['file'] for j in og_jobs}
     og_copies = OGP.copies(OGP.load(), {f for f in og_files if not f.startswith('flash/')})

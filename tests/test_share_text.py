@@ -107,46 +107,47 @@ class ShareText(unittest.TestCase):
                 self.assertNotIn('\n\n\n', p)
                 self.assertNotRegex(p, r'  |\n \S|\s[,.;:!?。，；：！？]')
 
-    def test_the_closing_counts_are_the_data(self):
-        n, k = self.up
+    def test_the_numbers_are_the_homes_pair_and_the_chains_own(self):
+        """The generic line and the native line use the home sentence's pair (major chains that need an upgrade: k of n) and the number
+        of live native chains, recomputed here from the views; the other numbers in a post are the chain's own line's (from the data)."""
+        import share as S
+        n = sum(1 for v in self.views if v['rank'] is not None and v['category'] == 'needs_upgrade')
+        k = sum(1 for v in self.views if v['rank'] is not None and v['category'] == 'needs_upgrade' and v['stage'] >= 4)
+        nat = sum(1 for v in self.views if v['category'] == 'native' and v['stage'] >= 4)
         for lang, rel, o in self.each():
             if not rel.startswith('chains/'):
                 continue
+            v = next(x for x in self.views if rel == f'chains/{x["id"]}')
             with self.subTest(lang=lang, page=rel):
-                nums = re.findall(r'\d+', o['post'].split('\n\n')[-1])  # the closing paragraph; numbers in the page's own sentences are the page's
-                self.assertIn(str(n), nums, o['post'])
-                self.assertIn(str(k), nums, o['post'])
-                self.assertEqual(set(nums) - {str(n), str(k)}, set(), 'a number the data does not give: ' + o['post'])
+                own = set(re.findall(r'\d+', ' '.join([S.line_of(v, lang) or '', v['name'], v.get('zh_name') or '', v.get('ticker') or ''])))
+                allowed = own | {str(n), str(k), str(nat)}
+                self.assertEqual(set(re.findall(r'\d+', o['post'])) - allowed, set(), 'a number the data does not give: ' + o['post'])
+                if 'major chains that need' in o['post'] or '需要升级的' in o['post']:
+                    self.assertIn(f'{k} of the {n} major chains' if lang == 'en' else f'需要升级的 {n} 条主流链里，{k} 条已经能用了', o['post'])
 
-    def test_every_line_of_value_is_the_page_s_own_or_one_of_the_fixed_lines(self):
+    def test_the_value_is_the_chains_plain_line_or_the_generic_one_never_the_entry_s_own_words(self):
+        import share as S
         for lang, rel, o in self.each():
             if not rel.startswith('chains/'):
                 continue
+            v = next(x for x in self.views if rel == f'chains/{x["id"]}')
             with self.subTest(lang=lang, page=rel):
-                paras = o['post'].split('\n\n')
-                if len(paras) < 3:
-                    continue
-                page = o['page']
-                mid = paras[1]
-                rest = mid
-                for f in FIXED[lang]:
-                    rest = rest.replace(f, '')
-                rest = rest.strip()
-                if not rest:
-                    continue
-                # an exposure figure is worked out from the page's figure; every other sentence is on the page word for word
-                for sent in re.split(r'(?<=[。！？])|(?<=[.!?]) ', rest):
-                    sent = sent.strip()
-                    if not sent or re.search(r'public keys? exposed|公钥已经公开', sent):
-                        continue
-                    self.assertIn(re.sub(r'\btoday\b', 'now', sent) if False else sent.replace('现在', '今天') if sent.replace('现在', '今天') in page else sent, page, f'{rel} {lang}: "{sent}" is not on the page')
+                ln = S.line_of(v, lang)
+                if ln:
+                    self.assertIn(ln, o['post'].replace('现在', '今天') if ln not in o['post'] else o['post'])
+                for src in ((v.get('hold') or {}).get('today'), (v.get('four') or {}).get('today'), v.get('holder')):
+                    if isinstance(src, dict):
+                        src = src.get(lang)
+                    if src and len(src) > 40:
+                        self.assertNotIn(src[:40], o['post'], 'a sentence of the entry went into the post')
 
     def test_texts_do_not_read_like_a_template(self):
         for lang in ('en', 'zh'):
             posts = [o['post'] for rel, o in self.texts[lang].items() if rel.startswith('chains/')]
             self.assertEqual(len(set(posts)), len(posts), 'two chains have the same text')
+            hooks = {re.sub(r'^(Holding \S+\? |手里有 \S+ 的注意：)', '', p.split('\n')[0]).split(' ')[0] for p in posts}
             mids = {p.split('\n\n')[1] for p in posts if p.count('\n\n') >= 2}
-            self.assertGreaterEqual(len(mids), 12, f'{lang}: only {len(mids)} different lines of value across the chains')
+            self.assertGreaterEqual(len(mids), 30, f'{lang}: only {len(mids)} different lines of value across the chains')
 
     def test_the_link_goes_to_a_page_that_exists(self):
         for lang in ('en', 'zh'):

@@ -10,8 +10,12 @@
 Neutral by rule (专页 12-09): our 0-5 stages and their names only.
 """
 import hashlib
+import json
 import re
 from datetime import date, timedelta
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def _one(o, lang):
@@ -105,7 +109,7 @@ def gov_rows(F):
 def is_major(v):
     """A chain of the page's "major chains" (0.7.14): ranked in the CoinGecko top 200 and needing an upgrade. The home sentence, the stage chart,
     llms.txt, data/chains/index.json and the home share card all count this one rule (build_site.is_major is this function)."""
-    return v['rank'] is not None and v['category'] == 'needs_upgrade'
+    return v['rank'] is not None and v['category'] == 'needs_upgrade' and (v.get('listing') or {}).get('status') != 'watch'
 
 
 def majors(views):
@@ -167,23 +171,69 @@ def mini(v, lang):
     return dict(c, x=x) if x else c
 
 
+_LINES = None
+STALE = set()  # ids whose line in data/share-lines.json no longer fits the entry (printed by the build)
+
+
+def _lines():
+    global _LINES
+    if _LINES is None:
+        _LINES = json.loads((ROOT / 'data' / 'share-lines.json').read_text(encoding='utf-8'))
+    return _LINES
+
+
+def line_of(v, lang):
+    """The plain sentence of data/share-lines.json for this chain, filled with the entry's own numbers ({xb} the figure in words,
+    {xa} short, {xp} share of the supply, {xtop} N largest accounts), or None: no line written, the stage moved since it was
+    written (then it is listed in STALE and the share text falls back on the generic line), or a number it needs is missing."""
+    e = _lines().get(v['id'])
+    if not e:
+        return None
+    if e['stage'] != v['stage']:
+        STALE.add(v['id'])
+        return None
+    x = expo_of(v, lang) or {}
+    try:
+        return e[lang].format(xb=x.get('b', ''), xa=x.get('a', ''), xp=x.get('p', ''), xtop=x.get('top', '')) if ('{x' not in e[lang] or x) else None
+    except KeyError:
+        return None
+
+
+def line_warnings(views):
+    """What to tell the daily report: lines whose stage no longer matches the entry (the generic line is used instead) and chains
+    that should have a line (every listed chain at stage 3 or 4, and the 30 largest by market cap) but do not."""
+    out = [f"{i}: the line was written for stage {_lines()[i]['stage']}, the entry is now at another stage" for i in sorted(STALE)]
+    top = {v['id'] for v in sorted((v for v in views if v['rank'] is not None), key=lambda v: v['rank'])[:30]}
+    for v in views:
+        if (v['stage'] in (3, 4) or v['id'] in top) and is_listed(v) and v['category'] != 'native' and v['id'] not in _lines():
+            out.append(f"{v['id']}: no line (stage {v['stage']}" + (', among the 30 largest)' if v['id'] in top else ')'))
+    return out
+
+
+def is_listed(v):
+    """On the main list (a chain on the watchlist, listing.status "watch", is counted nowhere)."""
+    return (v.get('listing') or {}).get('status') != 'watch'
+
+
 def up_of(views):
-    """The count that ends a chain's share text (0.7.16): of the blockchains that began with ordinary signatures (the "needs
-    upgrading" group), how many offer post-quantum signatures to holders now (use_of: by default, or with an official tool)."""
-    ups = [v for v in views if v['category'] == 'needs_upgrade']
-    return {'n': len(ups), 'k': sum(1 for v in ups if use_of(v) in ('default', 'switch'))}
+    """The numbers that end a chain's share text (0.7.16): the home page's own pair, major chains that need an upgrade (is_major,
+    the home sentence's rule) and how many of them already have it live, and how many native chains are live."""
+    maj = majors([v for v in views if is_listed(v)])
+    nat = [v for v in views if v['category'] == 'native' and v['stage'] >= 4 and is_listed(v)]
+    return {'n': len(maj), 'k': sum(1 for v in maj if v['stage'] >= 4), 'nat': len(nat)}
 
 
 def post_of(v, lang, asof):
-    """A chain's facts for its share text: mini() plus what the page says about it (ticker, group, the holders' answer and what to
-    watch next, as the page shows them). Facts the entry lacks are left out, and the text leaves out the line that would use them."""
+    """A chain's facts for its share text: mini() plus the group, the ticker, whether its network restarted and its plain line
+    (data/share-lines.json). Nothing of the entry's own sentences goes into a post."""
     c = dict(mini(v, lang), g=v['category'])
     if v.get('ticker'):
         c['k'] = v['ticker']
-    card = card_of(v, lang, asof)
-    for key, name in (('today', 'w'), ('next', 'nx')):
-        if card.get(key):
-            c[name] = card[key]
+    if (v.get('since') or {}).get('basis') == 'relaunch':
+        c['rl'] = 1
+    ln = line_of(v, lang)
+    if ln:
+        c['v'] = ln
     return c
 
 
@@ -215,10 +265,11 @@ def designer_facts(card):
             'solo': all(g[4] == 1 for g in card['g']), 'ch': len(card['ids'])}
 
 
-def news_facts(f, v, lang):
+def news_facts(f, v, lang, up=None):
     """One item of the news style (flash_items): the chain, the day, and the stage change or the progress line."""
-    return {'t': 'news', 'k': f['kind'], 'd': f['date'], 'from': f.get('from'), 'to': f.get('to'), 'type': f.get('type'),
-            'c': mini(v, lang)}
+    o = {'t': 'news', 'k': f['kind'], 'd': f['date'], 'from': f.get('from'), 'to': f.get('to'), 'type': f.get('type'),
+         'c': post_of(v, lang, None)}
+    return dict(o, up=up) if up else o
 
 
 def facts(lang, rel, d, ctx):

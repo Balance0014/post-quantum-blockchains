@@ -5492,8 +5492,8 @@ const mkShort = (() => { const n = {}; D.chains.forEach((c) => { const t = (c.ti
 const mkFlash = () => D.flash || [];
 /* the facts of a share image or text for PQSay (say.js), the same records scripts/share.py makes for the pages */
 const mini = (c) => c.card ? { id: c.id, n: name(c), s: c.stage, u: c.card.u, x: c.card.x } : D.solo[c.id];
-/* a chain's facts for its share text: mini plus what its page says (ticker, group, the holders' answer, what to watch next) */
-const postMini = (c) => (c.card ? { ...mini(c), g: c.category, ...(c.ticker ? { k: c.ticker } : {}), ...(c.card.today ? { w: c.card.today } : {}), ...(c.card.next ? { nx: c.card.next } : {}) } : mini(c)); /* the home list has no card data; D.solo holds it for the chains a filter can leave alone */
+/* a chain's facts for its share text: mini plus ticker, group, restart and its plain line (D.sl, built for this page only) */
+const postMini = (c) => { const m = mini(c); return m ? { ...m, g: c.category, ...(c.ticker ? { k: c.ticker } : {}), ...(D.sl && D.sl[c.id] ? { v: D.sl[c.id] } : {}), ...(c.since && c.since.basis === "relaunch" ? { rl: 1 } : {}) } : m; };
 const dzFacts = (n, g, ch) => PQSay.desFacts(n, g, ch);
 const listFacts = (cs) => ({ t: "list", n: cs.length, k: cs.filter((c) => c.stage >= 4).length, ids: cs.map((c) => c.id), on: cs.filter((c) => c.stage >= 4).map((c) => c.id) });
 /* 0.7.8 §6: the signature designers, [name, affiliation at submission, slug, [[scheme, round, FIPS, published, submitters]],
@@ -5559,7 +5559,7 @@ function mkFacts(st) {
   const home = { t: "home", n: t20.length, can: t20.filter((c) => c.stage >= 4).map(mini), ids: ids(t20) };
   if (st.k === "chain") return { t: "chain", c: postMini(by(st.c[0])), ...(D.up ? { up: D.up } : {}) };
   if (st.k === "compare") return { t: "cmp", cs: st.c.map(by).map(mini) };
-  if (st.k === "flash") { const f = mkFlash().find((x) => x.slug === st.e); return { t: "news", k: f.kind, d: f.date, from: f.from, to: f.to, type: f.type, c: mini(by(f.id)) }; }
+  if (st.k === "flash") { const f = mkFlash().find((x) => x.slug === st.e); return { t: "news", k: f.kind, d: f.date, from: f.from, to: f.to, type: f.type, c: postMini(by(f.id)), ...(D.up ? { up: D.up } : {}) }; }
   if (st.k === "gov") { const ms = D.gov.find((g) => g.id === "us-nist").ms, y = (k) => Math.max(...ms.filter((m) => m.kind === k).map((m) => m.year)); return { t: "of", y0: y("deprecated"), y: y("disallow") }; }
   if (st.k === "designer") { const d = mkDz().find((x) => x[2] === st.p); return dzFacts(d[0], d[3], d[4].length); }
   if (st.k === "attention") return attFacts(st.r, st.i);
