@@ -18,7 +18,7 @@ import build_site as B  # noqa: E402
 import share as S  # noqa: E402
 
 BANNED = re.compile(r'\b(?:pool|ZIPs?|BIPs?|EIPs?|BEPs?|SIMD|TIPs?|CIPs?|NEPs?|HIPs?|ACPs?|LIPs?|XLS|TEP|CHIP|RFC|specification|drafts?|hash-based|ML-DSA|SLH-DSA|Falcon|Dilithium|SPHINCS|Rainbow|UOV|LM-OTS|Winternitz|Ed25519|secp256k1|ECDSA|Sr25519|precompiles?|EVM|OP_RETURN|protocol level|opt-in|mainnet default)\b|stage \d|池|规范|草案|协议层|哈希|预编译|阶段|配置 ?\d', re.I)
-SRC = {'hold.today', 'hold.signal', 'four.today', 'four.next', 'four.watch', 'holder', 'expo.figure'}
+SRC = {'hold.today', 'hold.action', 'hold.signal', 'four.today', 'four.next', 'four.watch', 'holder', 'expo.figure'}
 
 
 def has(v, field):

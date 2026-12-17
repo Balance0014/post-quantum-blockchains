@@ -1,10 +1,4 @@
 {
- "aere-network": {
-  "stage": 4,
-  "en": "You can move funds to a quantum-resistant account. Ordinary accounts, the default, stay exposed.",
-  "zh": "可以把资金转到抗量子账户。默认的普通账户，公钥仍然是公开的。",
-  "src": "four.today"
- },
  "algorand": {
   "stage": 4,
   "en": "You can choose a quantum-resistant account type. Ordinary accounts stay the default.",
@@ -22,6 +16,12 @@
   "en": "A first proof of concept is not finished yet.",
   "zh": "第一版概念验证还没做完。",
   "src": "hold.today"
+ },
+ "aztec": {
+  "stage": 2,
+  "en": "Most public keys are stored only as hashes, which hides them, but there is no quantum-resistant signature to move to yet.",
+  "zh": "大部分公钥没有直接公开，只留了指纹，但还没有可以换过去的抗量子签名。",
+  "src": "hold.action"
  },
  "bitcoin": {
   "stage": 2,
@@ -155,12 +155,6 @@
   "zh": "账户密钥还不抗量子。有一份提案在等美国标准局定稿相关签名标准。",
   "src": "hold.today, hold.signal"
  },
- "q-bitx": {
-  "stage": 4,
-  "en": "You can create a quantum-resistant address and move coins to it. The default addresses stay ordinary.",
-  "zh": "可以生成抗量子地址，再把币转过去。默认地址仍是普通的。",
-  "src": "four.today"
- },
  "solana": {
   "stage": 1,
   "en": "A third-party add-on that locks SOL exists, but it is not part of Solana itself.",
@@ -231,12 +225,6 @@
   "stage": 4,
   "en": "You must move your coins to a new quantum-resistant address yourself, with a wallet that supports it. Zkool does.",
   "zh": "要自己把币转到新的抗量子地址才算，钱包也要支持，Zkool 已支持。",
-  "src": "four.today"
- },
- "zetaphy": {
-  "stage": 4,
-  "en": "An account can use a quantum-resistant key, or lock itself to one. Ordinary stays the default.",
-  "zh": "账户可以选用抗量子密钥，也可以锁定到它，之后普通密钥会被拒绝。默认仍是普通密钥。",
   "src": "four.today"
  }
 }

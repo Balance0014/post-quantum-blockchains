@@ -181,9 +181,9 @@
     cols(x, B, f, tone, fl) {
       const cs = f.cols, n = cs.length, gap = Math.round(B.W * 0.015), w = (B.W - gap * (n - 1)) / n, lp = B.W > 900 && n > 5 && !f.flat ? 28 : 28, base = B.Y + B.H - lp * 1.75;
       const most = Math.max(...cs.map((c) => c.ids.length));
-      for (const d of [...(n < 3 ? [150, 130, 110] : []), 92, 84, 74, 64, 56, 50, 44, 38, 34]) {
+      for (const d of [...(n < 3 ? [150, 130, 120, 110, 100] : []), 92, 84, 74, 64, 56, 50, 44, 38, 34]) {
         const g = Math.round(d * 0.11) + 1, per = Math.max(1, Math.floor((w + g) / (d + g))), rows = Math.ceil(most / per); if (d > 56 && rows > (n < 3 ? 4 : 2) && most > 4) continue;
-        if (rows > 1 && [92, 84, 74, 64].some((e) => e < d && most * (e + e * 0.11 + 1) <= w + 8)) continue; /* a little smaller, side by side */
+        if (rows > 1 && n > 2 && [92, 84, 74, 64].some((e) => e < d && most * (e + e * 0.11 + 1) <= w + 8)) continue; /* a little smaller, side by side (with one or two columns the bigger icons in two rows are kept: 10 chains in one column fill the image) */
         const need = (c) => c.ids.length ? Math.ceil(c.ids.length / per) * (d + g) + 8 : 0;
         const room = base - B.Y, lo = Math.max(18, room * 0.07), top = room * (n > 3 ? 0.8 : 0.45);
         /* the steps rise as far as the icons on them leave room */
