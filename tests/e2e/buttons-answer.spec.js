@@ -6,7 +6,11 @@
 // Written exceptions (no silent skips): a control already in its selected state is listed as "(already selected)" and not pressed; a select with one
 // option is listed as "(one option only)"; a slider handle is moved with the arrow key, as it is not pressed. Nothing else is excused: EXCEPT stays empty
 // unless a kind is added here with its reason.
+const { test, expect } = require('./helpers');
+
 const EXCEPT = [];
+
+const PAGES = ['', 'x/', 'attention/', 'milestones/', 'official/', 'compare/?c=bitcoin,ethereum', 'designers/', 'make/', 'changes/', 'chains/bitcoin/', 'data/'];
 
 // before any script of the page: counters for what happens outside the view
 const hooks = () => {

@@ -5,6 +5,17 @@ const hash = (page) => decodeURIComponent(new URL(page.url()).hash);
 const other = (lang, path) => (lang === 'zh' ? path.replace('/zh/', '/') : path.replace('/post-quantum-blockchains/', '/post-quantum-blockchains/zh/'));
 
 test.describe('Navigation', () => {
+  // the address's query goes with the reader to the other language (a comparison's chains, the image maker's choices, a looked-up name); ?via= does not
+  test('The language switch keeps the address\'s query: the chains of a comparison and the image maker\'s choices', async ({ page, u, lang }) => {
+    for (const [path, want] of [['compare/?c=bitcoin,ethereum', 'c=bitcoin,ethereum'], ['make/?k=compare&c=bitcoin,solana', 'c=bitcoin,solana'], ['compare/?c=bitcoin,ethereum&via=x', 'c=bitcoin,ethereum']]) {
+      await page.goto(u(path));
+      await page.locator('#lang').click();
+      await page.waitForURL((x) => x.pathname.includes('/zh/') !== (lang === 'zh'));
+      expect(decodeURIComponent(new URL(page.url()).search), path).toContain(want);
+      expect(new URL(page.url()).search, `${path}: a share's count does not go along`).not.toContain('via=');
+    }
+  });
+
   test('Back from a chain keeps the filters, "show all" and the scroll position', async ({ page, u, phone }) => {
     await page.goto(u(''));
     if (phone) await page.locator('#fopen').click(); // on a phone the filters live in a sheet

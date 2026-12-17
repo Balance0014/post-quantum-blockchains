@@ -4983,6 +4983,12 @@ window.addEventListener("scroll", () => { if (!toTopRaf) toTopRaf = requestAnima
   if (scrollY < innerHeight) toTop.hidden = true; else if (!toTopPhone.matches) toTop.hidden = false; else if (up) toTop.hidden = false; else if (down) toTop.hidden = true;
   toTopY = scrollY; }); }, { passive: true });
 /* theme: follows the system until the reader picks one; the choice is remembered on this device */
+/* large text (a browser's minimum font size, or the root size raised): html.bt, so the wrapping rules for it apply then and never at normal size.
+   A 10 px probe is as tall as it is set when nothing enlarges it. */
+{ const pr = document.createElement("span"); pr.setAttribute("aria-hidden", "true"); pr.style.cssText = "position:absolute;visibility:hidden;pointer-events:none;font:10px/1 sans-serif;left:0;top:0";
+  pr.textContent = "x"; document.body.appendChild(pr);
+  const bt = () => document.documentElement.classList.toggle("bt", pr.getBoundingClientRect().height > 14 || parseFloat(getComputedStyle(document.documentElement).fontSize) >= 24);
+  bt(); addEventListener("resize", bt); }
 const themeBtn = document.getElementById("theme");
 const isDark = () => { const t = document.documentElement.getAttribute("data-theme"); return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
 /* the button names what it does: "Switch to light mode" while the dark theme is on, and the other way round */

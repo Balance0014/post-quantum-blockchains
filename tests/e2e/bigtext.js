@@ -4,6 +4,7 @@ const scale = ({ k, min }) => {
   const els = [...document.querySelectorAll('body *:not([data-big])')];
   const sizes = els.map((e) => parseFloat(getComputedStyle(e).fontSize));
   els.forEach((e, i) => { e.setAttribute('data-big', '1'); const s = Math.max(sizes[i] * k, min); if (!(min && sizes[i] >= min && k === 1)) e.style.setProperty('font-size', s + 'px', 'important'); });
+  window.dispatchEvent(new Event('resize')); // the page looks at its text size again (html.bt)
 };
 const problems = () => {
   const out = [];
