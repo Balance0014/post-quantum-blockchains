@@ -681,7 +681,7 @@ const UI = {
     pulse: (d) => `数据截至 ${d}`, pulse_t: "并入新计数时随之更新",
     new_b: "新收录", new_t: (d) => `${d} 收录`,
     wl_h: "观察名单", wl_p: "还没正式收录。不在主表，也不计入任何数字。收录不代表推荐，也不是评级。", wl_rules: "怎样才能被收录", wl_tag: "观察中", nf_watch_h: (q) => `主表里没有“${q}”。`, nf_watch_p: "在观察名单里，还没正式收录：", mk_watch: "在观察名单里，还没正式收录，所以这里不能出图，只能选已收录的链。下面是默认的图。", mk_watch_go: "打开它的页面",
-    wl_eta: (d) => `（${d} 满 90 天）`, wl_more: (n) => `再显示 ${n} 个`, wl_short: { code: "代码", mainnet_90d: "主网满 90 天", independent: "外部证明", represents: "谁代表项目", disclosure: "谁负责" }, wl_eta_s: (d, past) => past ? `（${d} 已满）` : `（${d} 满 90 天）`, wl_crit: { code: "代码公开，且说得清和正在跑的网络对应", mainnet_90d: "主网连续运行满 90 天", independent: "至少一个不属于项目方、任何人能查到的证明", represents: "提交人能代表项目", disclosure: "谁负责、有没有预售、团队留币" },
+    wl_eta: (d) => `（第 90 天是 ${d}）`, wl_more: (n) => `再显示 ${n} 个`, wl_short: { code: "代码", mainnet_90d: "主网运行 90 天", independent: "外部证明", represents: "谁代表项目", disclosure: "谁负责" }, wl_eta_s: (d, past) => past ? `（${d} 已满）` : `（第 90 天是 ${d}）`, wl_crit: { code: "代码公开，且说得清和正在跑的网络对应", mainnet_90d: "主网连续运行满 90 天", independent: "至少一个不属于项目方、任何人能查到的证明", represents: "提交人能代表项目", disclosure: "谁负责、有没有预售、团队留币" },
     wc_h: "观察中，尚未正式收录。", wc_p: (d) => `${d} 起。下面的阶段是我们按公开记录做的判断。它不计入本站的主表、图表和任何总数。`, wc_status: "状态", wc_found: "我们查到的", wc_miss: "收录还缺", wc_not: "收录不代表推荐，也不是对项目的评级。", wc_rules: "收录规则", wc_fix: "这里有问题？告诉我们",
     upd: (d) => `更新于 ${d}`, err_t: "本页有部分功能没能正常运行。", err_l: "报告问题", err_x: "关闭",
     asof: (a) => `数据截至 ${a}`, asof_net: (n) => `网络数据截至 ${n}`, asof_src: "各链出处的核对日期见各自页面", asof_more: "日期说明",

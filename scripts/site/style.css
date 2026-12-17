@@ -2430,6 +2430,7 @@ details.dref > summary h2{font-size:var(--t-md,16px)}
 .watch-t{width:100%;border-collapse:collapse;margin-top:var(--sp-3);font-size:var(--t-sm)}
 .watch-t th,.watch-t td{text-align:left;vertical-align:top;padding:var(--sp-3) var(--sp-2);border-top:1px solid var(--line)}
 .watch-t th{font-weight:400}
+.watch-t:not(.wnote-t) th,.watch-t:not(.wnote-t) td{vertical-align:middle;padding-block:var(--sp-1)}
 .watch-n a{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:44px;color:var(--ink);text-decoration:none;margin-right:var(--sp-2)}
 .watch-x{color:var(--ink-2);overflow-wrap:anywhere}
 @media (min-width:641px){.watch-t:not(.wnote-t) .watch-n{width:34%}}
@@ -2437,8 +2438,8 @@ details.dref > summary h2{font-size:var(--t-md,16px)}
 @media (max-width:640px){.watch-t,.watch-t tbody,.watch-t tr,.watch-t th,.watch-t td{display:block}.watch-t tr{padding:var(--sp-2) 0;border-top:1px solid var(--line)}.watch-t th,.watch-t td{border:0;padding:var(--sp-1) 0}.watch-m{white-space:normal}}
 .wnote-t th{width:9rem;font-size:var(--t-xs);letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--ink-3)}
 .wnote-t td{max-width:68ch;overflow-wrap:anywhere}
-.wnote-t{margin-top:0}.wnote-t tr:first-child > *{border-top:0;padding-top:0}
 @media (max-width:640px){.wnote-t th{width:auto}}
+.wnote-t{margin-top:0}.wnote-t tr:first-child > *{border-top:0;padding-top:0}.wnote-t tr:first-child{border-top:0;padding-top:0}
 .wnote{margin:var(--sp-4) 0;padding:var(--sp-4) var(--sp-5);border-left:4px solid var(--line-2)}
 /* 0.7.15: one card for every chart popup (cardHTML in app.js), and the attention chart's time strip */
 .pqc{display:grid;gap:6px;min-width:0;font-size:var(--t-sm);line-height:1.4;color:var(--ink-2);text-align:start;white-space:normal}
