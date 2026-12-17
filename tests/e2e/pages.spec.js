@@ -79,7 +79,7 @@ async function embedLinks(page, request) {
 
 // Tests that visit every chain page go in batches of 15, one test each: all of them in one test took Firefox past the 90 s
 // limit on a slow CI machine (12-09). The ids come from the data file; the first test checks the site lists the same chains.
-const CHAIN_IDS = require('../../data/chains.json').chains.map((c) => c.id);
+const CHAIN_IDS = require('../../data/chains.json').chains.filter((c) => !c.listing || c.listing.status === 'listed').map((c) => c.id); // a chain on the watchlist has a page but is in no list or count
 const BATCHES = Array.from({ length: Math.ceil(CHAIN_IDS.length / 15) }, (_, i) => CHAIN_IDS.slice(i * 15, i * 15 + 15));
 
 test.describe('Chain pages', () => {
@@ -122,7 +122,8 @@ test.describe('Chain pages', () => {
   // just past 36 hours every chain is "not checked", a chain the patrol could not read included, and none is left elsewhere
   test('Network status: the 36-hour rule turns every chain at once, on the home filter and on the chain pages', async ({ page, u, request }) => {
     const net = await (await request.get('data/network.json')).json();
-    const run = Date.parse(net.checked_at_utc), ids = Object.keys(net.chains);
+    const listed = new Set((await (await request.get('data/chains.json')).json()).chains.filter((c) => !c.listing || c.listing.status === 'listed').map((c) => c.id)); // the watchlist's chains are in no count
+    const run = Date.parse(net.checked_at_utc), ids = Object.keys(net.chains).filter((id) => listed.has(id));
     const unread = ids.find((id) => net.chains[id].status === 'unknown') || ids[0];
     await page.clock.setFixedTime(new Date(run + 36.2 * 36e5));
     await page.goto(u(''));
@@ -413,6 +414,7 @@ test.describe('Data page', () => {
 async function xWindow(request) {
   const [all, net] = await Promise.all([(await request.get('data/chains.json')).json(), (await request.get('data/network.json')).json()]);
   const to = net.checked_at_utc.slice(0, 10), from = new Date(Date.parse(to) - 90 * 864e5).toISOString().slice(0, 10);
+  all.chains = all.chains.filter((c) => !c.listing || c.listing.status === 'listed'); // the watchlist's chains are not counted
   const posts = all.chains.flatMap((c) => (c.x_talk || []).filter((t) => t.date >= from && t.date <= to).map((t) => ({ ...t, chain: c.id })));
   const every = all.chains.flatMap((c) => (c.x_talk || []).map((t) => ({ ...t, chain: c.id })));
   return { posts, every, chains: new Set(posts.map((t) => t.chain)).size, total: all.chains.length };

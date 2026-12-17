@@ -59,6 +59,39 @@ test.describe('watchlist', () => {
     await noSideScroll(page);
   });
 
+  test('back from a watch chain returns to the list, at the same place, and the language switch keeps the page', async ({ page, u, lang }) => {
+    await page.goto(u(''));
+    const box = page.locator('#watchlist');
+    await box.scrollIntoViewIfNeeded();
+    const before = await page.evaluate(() => Math.round(window.scrollY));
+    const link = box.locator('.watch-n a').first();
+    const href = await link.getAttribute('href');
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(href.replace(/^\.?\//, '').replace(/\/$/, '')));
+    await page.goBack();
+    await expect(page.locator('#watchlist')).toBeVisible();
+    await page.waitForTimeout(400);
+    expect(Math.abs((await page.evaluate(() => Math.round(window.scrollY))) - before)).toBeLessThan(200);
+    // the language switch on a watch chain's page stays on that chain's page
+    await page.goto(u('chains/zetaphy/'));
+    const other = lang === 'zh' ? 'chains/zetaphy/' : 'zh/chains/zetaphy/';
+    await page.goto(other);
+    await expect(page.locator('#watch-note')).toBeVisible();
+    await expect(page.locator('#watch-note')).toContainText(lang === 'zh' ? 'Under watch' : '观察中');
+  });
+
+  test('the watchlist folds to four rows and opens', async ({ page, u }) => {
+    await page.goto(u(''));
+    const box = page.locator('#watchlist');
+    const total = await box.locator('.watch-i').count();
+    test.skip(total <= 4, 'fewer than five rows');
+    await expect(box.locator('.watch-i:visible')).toHaveCount(4);
+    await box.locator('[data-fold]').click();
+    await expect(box.locator('.watch-i:visible')).toHaveCount(total);
+    await box.locator('[data-fold]').click();
+    await expect(box.locator('.watch-i:visible')).toHaveCount(4);
+  });
+
   test('narrow screens: 320 and 390 wide, light and dark', async ({ page, u }) => {
     for (const w of [320, 390]) {
       for (const scheme of ['light', 'dark']) {

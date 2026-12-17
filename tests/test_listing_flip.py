@@ -187,7 +187,7 @@ class Flip(unittest.TestCase):
         site, readme = self.built(change)
         self.agree(site, readme, 'solana', LISTED_NOW - 1, 'watch', others={'zetaphy'})
         # the other watch chain is still there, and the home page lists both
-        self.assertEqual(sorted(ids(pq(site, '')['watch'])), ['solana', 'zetaphy'])
+        self.assertEqual(sorted(ids(pq(site, '')['watch'])), sorted(WATCH_NOW | {'solana'}))
 
     def test_3_chain_removed(self):
         def change(chains):
@@ -195,6 +195,25 @@ class Flip(unittest.TestCase):
         rem = [{'id': 'solana', 'name': 'Solana', 'date': '2026-12-17', 'reason': {'en': 'Test reason.', 'zh': '测试原因。'}, 'source': 'https://example.org/source'}]
         site, readme = self.built(change, rem)
         self.agree(site, readme, 'solana', LISTED_NOW - 1, 'removed', others={'zetaphy'})
+
+    def test_4_empty_states(self):
+        """Nothing under watch and nothing removed: no empty box, no heading, no notice (spec section 8, item 5)."""
+        def change(chains):
+            for c in chains:
+                c.pop('listing', None)
+        site, readme = self.built(change)
+        for rel in ('', 'zh'):
+            html = page(site, rel)
+            self.assertNotIn('id="watchlist"', html, rel)
+            self.assertNotIn('watch-t', html, rel)
+            self.assertNotIn('Watchlist', html.split('<script')[0], rel)
+            self.assertNotIn('观察名单', html.split('<script')[0], rel)
+            self.assertEqual(pq(site, rel).get('watch') or [], [])
+        txt = (site / 'llms.txt').read_text(encoding='utf-8')
+        self.assertNotIn('Watchlist', txt)
+        self.assertNotIn('Watchlist', (site / 'llms-full.txt').read_text(encoding='utf-8'))
+        self.assertNotIn('观察名单', (site / 'zh/llms.txt').read_text(encoding='utf-8'))
+        self.assertFalse((site / 'chains/zetaphy/index.html').read_text(encoding='utf-8').count('watch-note'))
 
 
 COMPARED = {c['id'] for c in sorted((c for c in REAL if c.get('mcap_rank')), key=lambda c: c['mcap_rank'])[:20]}

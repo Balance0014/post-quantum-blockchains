@@ -700,7 +700,7 @@ test.describe('Home', () => {
 
 test.describe('Categories', () => {
   test('One entry card (the native chains), its count from the data; it opens the table on its category', async ({ page, u, request }) => {
-    const all = (await (await request.get('data/chains.json')).json()).chains;
+    const all = (await (await request.get('data/chains.json')).json()).chains.filter((c) => !c.listing || c.listing.status === 'listed'); // the chains on the watchlist are in no count
     const native = all.filter((c) => c.kind === 'native' && c.network_status === 'mainnet').length;
     await page.goto(u(''));
     await expect(page.locator('.entries .entry')).toHaveCount(1);
