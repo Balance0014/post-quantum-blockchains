@@ -48,6 +48,9 @@ class ShareLines(unittest.TestCase):
             for lang in ('en', 'zh'):
                 with self.subTest(chain=i, lang=lang):
                     t = e[lang]
+                    if not t:  # the generic line is used; then in both languages
+                        self.assertFalse(e['en'] or e['zh'])
+                        continue
                     self.assertIsNone(BANNED.search(t), t)
                     self.assertEqual(B.banned_words(t), [], t)
                     n = len(re.findall(r'[.。](?:\s|$)', t))
@@ -63,7 +66,7 @@ class ShareLines(unittest.TestCase):
                     self.assertTrue(set(re.findall(r'\{(\w+)\}', e[lang])) <= {'xb', 'xa', 'xp', 'xtop'})
                     if '{x' in e[lang]:
                         self.assertTrue(has(v, 'expo.figure'), 'the entry has no exposure figure')
-                    if e['stage'] == v['stage']:
+                    if e['stage'] == v['stage'] and e[lang]:
                         out = S.line_of(v, lang)
                         self.assertTrue(out and '{' not in out, f'{i} {lang}: {out}')
 

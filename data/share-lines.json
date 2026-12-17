@@ -13,14 +13,14 @@
  },
  "aptos": {
   "stage": 3,
-  "en": "Not on mainnet. It is switched on only on the test network, and mainnet accounts still use ordinary keys.",
-  "zh": "主网上还没有，只在测试网上开着，主网账户仍用普通密钥。",
-  "src": "hold.today"
+  "en": "Turning it on for mainnet takes a governance vote. Until then, mainnet accounts keep using ordinary keys.",
+  "zh": "要在主网打开，得先过治理投票。在那之前，主网账户仍用普通密钥。",
+  "src": "hold.today, hold.signal"
  },
  "avalanche": {
   "stage": 1,
-  "en": "Nothing on the live networks yet. A first proof of concept is not finished yet.",
-  "zh": "正式网络上还没有，第一版概念验证还没做完。",
+  "en": "A first proof of concept is not finished yet.",
+  "zh": "第一版概念验证还没做完。",
   "src": "hold.today"
  },
  "bitcoin": {
@@ -43,15 +43,15 @@
  },
  "bitway": {
   "stage": 0,
-  "en": "Everyone still signs with ordinary keys, and nothing quantum-resistant is public.",
-  "zh": "大家还在用普通密钥签名，目前没有公开的抗量子方案。",
+  "en": "",
+  "zh": "",
   "src": "hold.today"
  },
  "bnb-chain": {
   "stage": 2,
-  "en": "Nothing on mainnet yet. An upgrade is proposed, and a test network is expected in 4 to 8 weeks.",
-  "zh": "主网上还没有。已有升级提案，测试网预计 4 到 8 周后上线。",
-  "src": "hold.today, hold.signal"
+  "en": "A test network is expected around January 2027. No mainnet date has been given.",
+  "zh": "测试网预计 2027 年 1 月前后上线，主网日期还没公布。",
+  "src": "hold.signal"
  },
  "canton-network": {
   "stage": 1,
@@ -73,8 +73,8 @@
  },
  "dogecoin": {
   "stage": 1,
-  "en": "Nothing protects coins yet: they are still spent with the ordinary signature. Quantum-resistant ones exist only in a code library.",
-  "zh": "现在还没有保护：币仍用普通签名花出。抗量子签名只存在于一个代码库里。",
+  "en": "Quantum-resistant signatures for it exist only in a code library so far.",
+  "zh": "抗量子签名目前只存在于一个代码库里。",
   "src": "hold.today"
  },
  "ethereum": {
@@ -85,8 +85,8 @@
  },
  "gate-layer": {
   "stage": 0,
-  "en": "Everyone still signs with ordinary keys, and nothing quantum-resistant is public.",
-  "zh": "大家还在用普通密钥签名，目前没有公开的抗量子方案。",
+  "en": "",
+  "zh": "",
   "src": "hold.today"
  },
  "hedera": {
@@ -97,32 +97,32 @@
  },
  "hyperliquid": {
   "stage": 1,
-  "en": "Everything still signs with ordinary keys. Moving to quantum-resistant ones is only a plan.",
-  "zh": "现在还是普通签名，换成抗量子的只是计划。",
+  "en": "",
+  "zh": "",
   "src": "hold.today"
  },
  "internet-computer": {
   "stage": 1,
-  "en": "Accounts use ordinary keys, and so do the network's own signatures. Nothing quantum-resistant is in place yet.",
-  "zh": "账户用的是普通密钥，网络自己的签名也是。目前还没有抗量子的部分。",
+  "en": "Accounts use ordinary keys, and so do the network's own signatures.",
+  "zh": "账户用的是普通密钥，网络自己的签名也是。",
   "src": "hold.today"
  },
  "litecoin": {
   "stage": 0,
-  "en": "No quantum-resistant signature and no proposal yet. A maintainer said in September 2026 that they are looking into it.",
-  "zh": "还没有抗量子签名，也没有提案。有维护者在 2026 年 9 月说正在研究。",
+  "en": "A maintainer said in September 2026 that they are looking into it.",
+  "zh": "有维护者在 2026 年 9 月说正在研究。",
   "src": "hold.signal"
  },
  "memecore": {
   "stage": 0,
-  "en": "Everyone still signs with ordinary keys, and nothing quantum-resistant is public.",
-  "zh": "大家还在用普通密钥签名，目前没有公开的抗量子方案。",
+  "en": "",
+  "zh": "",
   "src": "hold.today"
  },
  "monero": {
   "stage": 1,
-  "en": "There is no quantum-resistant way to spend yet. Spending still uses the usual signatures.",
-  "zh": "还没有抗量子的花币方式，花币仍用现在的普通签名。",
+  "en": "",
+  "zh": "",
   "src": "hold.today"
  },
  "near": {
@@ -163,8 +163,8 @@
  },
  "solana": {
   "stage": 1,
-  "en": "Nothing quantum-resistant on Solana itself. A third-party add-on that locks SOL exists, but it is not part of Solana.",
-  "zh": "Solana 本身还没有。有第三方做的 SOL 锁仓工具，但不是 Solana 的功能。",
+  "en": "A third-party add-on that locks SOL exists, but it is not part of Solana itself.",
+  "zh": "有第三方做的 SOL 锁仓工具，但不是 Solana 自己的功能。",
   "src": "hold.today, holder"
  },
  "starknet": {
@@ -187,8 +187,8 @@
  },
  "tezos": {
   "stage": 3,
-  "en": "It works on a test network. On mainnet the switch is off, and a proposal to turn it on is being prepared.",
-  "zh": "在测试网上能用。主网上开关还是关的，打开它的提案正在准备。",
+  "en": "On mainnet the switch is off, and a proposal to turn it on is being prepared.",
+  "zh": "主网上开关还是关的，打开它的提案正在准备。",
   "src": "hold.today, hold.signal"
  },
  "ton": {
@@ -199,8 +199,8 @@
  },
  "tron": {
   "stage": 3,
-  "en": "It is switched on only on TRON's test network, and the mainnet software has no switch for it yet.",
-  "zh": "只在 TRON 的测试网上开着，主网软件里还没有这个开关。",
+  "en": "The mainnet software has no switch for it yet.",
+  "zh": "主网软件里还没有打开它的开关。",
   "src": "hold.today, four.watch"
  },
  "verona": {
@@ -211,20 +211,20 @@
  },
  "whitechain": {
   "stage": 0,
-  "en": "Everyone still signs with ordinary keys, and nothing quantum-resistant is public.",
-  "zh": "大家还在用普通密钥签名，目前没有公开的抗量子方案。",
+  "en": "",
+  "zh": "",
   "src": "hold.today"
  },
  "x-layer": {
   "stage": 1,
-  "en": "Nothing on mainnet yet. What is planned lets contracts check such signatures; holders cannot sign transfers with it.",
-  "zh": "主网上还没有。计划中的功能只让合约能验证这类签名，持币人还不能用它转账。",
+  "en": "What is planned lets contracts check such signatures. Holders still could not sign transfers with it.",
+  "zh": "计划中的功能只让合约能验证这类签名，持币人还不能用它转账。",
   "src": "hold.today"
  },
  "xrp-ledger": {
   "stage": 1,
-  "en": "Nothing on mainnet. The only working version is on an experimental branch of the software.",
-  "zh": "主网上还没有，只有软件的一个实验分支里有。",
+  "en": "The only working version is on an experimental branch of the software.",
+  "zh": "能跑的版本，目前只在软件的一个实验分支里。",
   "src": "hold.today"
  },
  "zcash": {

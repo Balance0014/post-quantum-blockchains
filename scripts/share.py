@@ -189,6 +189,8 @@ def line_of(v, lang):
     e = _lines().get(v['id'])
     if not e:
         return None
+    if not e[lang]:  # nothing to add to the opening sentence: the generic line says more
+        return None
     if e['stage'] != v['stage']:
         STALE.add(v['id'])
         return None
