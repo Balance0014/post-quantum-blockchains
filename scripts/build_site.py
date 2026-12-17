@@ -2614,7 +2614,7 @@ def main():
     for c in changes:
         if not re.fullmatch(re.escape(c['date']) + r'(-[a-z]+)?', c['slug']):
             sys.exit(f"{args.changes}/{c['slug']}.json: the file name is the issue's date (YYYY-MM-DD), optionally followed by -word, as in -patrol")
-    corr = corrections(changes, {v['id'] for v in views + watch})
+    corr = corrections(changes, {v['id'] for v in views + watch} | {r['id'] for r in removed})  # the Changes page keeps what it said about a project that was later removed
     head = headline(views, checked)
     xs, xposts = head['x'], x_history(views)
     months = milestone_months(views, checked)
@@ -2653,6 +2653,7 @@ def main():
         at = sorted((v for v in views if v['stage'] == s), key=lambda v: (v['rank'] or 999, v['name']))
         examples.append({k: at[0][k] for k in ('id', 'name', 'zh_name')} if at else None)
     names = {v['id']: {'en': v['name'], 'zh': v['zh_name'], 'icon': v['icon']} for v in views + watch}  # a change may name a chain under watch
+    names.update({r['id']: {'en': r['name'], 'zh': r.get('zh_name') or r['name'], 'icon': None} for r in removed if r['id'] not in names})
     mrank = {x['id']: x['rank'] for x in mc['coins']} if mc else {}
     # name_en: how an English page writes a coin whose own name is in Chinese (币安人生); a Chinese ticker is left out there
     left_out = sorted(({'rank': mrank.get(x['coingecko_id']),
