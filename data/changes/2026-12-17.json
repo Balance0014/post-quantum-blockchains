@@ -4,8 +4,8 @@
  "version": "0.7.13",
  "about": "Facts changed in data on 2026-12-17, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Written by hand, not by the patrol.",
  "title": {
-  "en": "TON moves to stage 2",
-  "zh": "TON 升到阶段 2"
+  "en": "TON moves to stage 2; ADI Chain added",
+  "zh": "TON 升到阶段 2；新增 ADI Chain"
  },
  "chains": [
   {
@@ -29,6 +29,25 @@
      "field": "latest",
      "en": "Now 16 Dec 2026.",
      "zh": "现为 2026-12-16。"
+    }
+   ]
+  },
+  {
+   "chain": "adi",
+   "short": {
+    "en": "new listing, stage 0",
+    "zh": "新收录，阶段 0"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added ADI Chain at stage 0. It is listed because its coin ranks 114th by market cap (CoinGecko, top 200), it runs its own network (an Ethereum layer 2) and ADI pays its gas.",
+     "zh": "新收录 ADI Chain，阶段 0。收录依据：币种市值排名第 114（CoinGecko 前 200），有自己的网络（以太坊二层），并用 ADI 付 gas。"
+    },
+    {
+     "field": "note",
+     "en": "No post-quantum content in its repositories or documentation. A partnership reported by media (11 Nov 2026) is listed as unverified, with no official source found.",
+     "zh": "代码仓和文档中没有抗量子内容。媒体报道的合作（2026-11-11）列为未核实，未找到官方原文。"
     }
    ]
   }

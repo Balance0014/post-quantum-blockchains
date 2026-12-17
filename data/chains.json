@@ -18812,6 +18812,142 @@
    }
   },
   {
+   "id": "adi",
+   "name": "ADI Chain",
+   "zh_name": null,
+   "aliases": [
+    "ADI"
+   ],
+   "pinyin": [],
+   "ticker": "ADI",
+   "kind": "upgrading",
+   "network_status": "mainnet",
+   "layer": "L2",
+   "coingecko_id": "adi-token",
+   "mcap_rank": 114,
+   "stage": 0,
+   "stage_label": "No public work",
+   "stage_basis": {
+    "en": "No post-quantum content was found in ADI's repositories or documentation. A partnership reported by media is listed as unverified.",
+    "zh": "ADI 的代码仓和文档中未发现抗量子内容；媒体报道的合作列为未核实。"
+   },
+   "algo": {
+    "en": "None",
+    "zh": "尚无抗量子方案"
+   },
+   "algo_chips": [
+    "none"
+   ],
+   "consensus": {
+    "en": "Layer 2 rollup · ZKsync OS",
+    "zh": "二层 Rollup · ZKsync OS"
+   },
+   "holder_can_use_today": {
+    "en": "ADI accounts are EVM accounts signed with ECDSA.",
+    "zh": "ADI 账户是 EVM 账户，用 ECDSA 签名。"
+   },
+   "note": {
+    "en": "A stage 0 rating reflects only what is public. A research partnership reported by media is unverified and does not set a stage.",
+    "zh": "阶段 0 只反映公开信息。媒体报道的研究合作未核实，不决定阶段。"
+   },
+   "four": {
+    "today": {
+     "en": "ADI accounts are EVM accounts signed with ECDSA.",
+     "zh": "ADI 账户是 EVM 账户，用 ECDSA 签名。"
+    },
+    "watch": {
+     "en": "Media report a research partnership with The Vault on quantum-resistant signing for MPC wallets; we found no official text, so it is unverified.",
+     "zh": "媒体报道 ADI 与 The Vault 合作研究 MPC 钱包的抗量子签名；未找到官方原文，列为未核实。"
+    },
+    "can": {
+     "en": "Nothing post-quantum at the protocol level on the L2.",
+     "zh": "在这条二层网络上，协议层面没有任何抗量子功能可用。"
+    },
+    "next": {
+     "en": "A post-quantum PR or proposal in ADI-Foundation-Labs, or a roadmap on ADI's own site, docs or blog.",
+     "zh": "ADI-Foundation-Labs 出现抗量子 PR 或提案，或 ADI 自己的官网、文档、博客上出现路线图。"
+    }
+   },
+   "latest_step": {
+    "date": null,
+    "text": "As of 2026-12-16, no post-quantum work was found in ADI's repositories, documentation or blog. A partnership reported by media on 2026-11-11 is listed as unverified.",
+    "zh": "截至 2026-12-16，ADI 的代码仓、文档和博客中未发现抗量子工作。2026-11-11 媒体报道的合作列为未核实。"
+   },
+   "milestones": [],
+   "unverified": [
+    {
+     "claim": {
+      "en": "ADI Foundation and The Vault partner on custody and on research into quantum-resistant signing for MPC wallets, based on ML-DSA (reported 2026-11-11).",
+      "zh": "ADI Foundation 与 The Vault 合作，涉及托管，以及基于 ML-DSA 的 MPC 钱包抗量子签名研究（2026-11-11 报道）。"
+     },
+     "reason": {
+      "en": "Media report, no official source found. The reports describe a plan to set up a working group and a research roadmap; no code, specification or date. The research concerns third-party custody wallets, not ADI account signatures.",
+      "zh": "媒体报道，未找到官方原文。报道只提到将成立工作组、制定研究路线图，没有代码、规范或日期。研究对象是第三方托管钱包，不是 ADI 的账户签名。"
+     },
+     "url": "https://www.hokanews.com/2026/11/adi-foundation-partners-with-vault-to.html"
+    }
+   ],
+   "searched": [
+    "ADI-Foundation-Labs: all 20 public repositories cloned at their default branch (2026-12-16) and searched for quantum, post-quantum, ML-DSA, Dilithium, Falcon, SPHINCS, SLH-DSA, XMSS, Lamport: 0 hits outside lock files",
+    "gh search code and issues in ADI-Foundation-Labs for quantum, post-quantum, Dilithium, ML-DSA, Falcon, SPHINCS, PQC: 0 hits",
+    "docs.adi.foundation llms.txt and llms-full.txt (351 KB): 'quantum' 0 hits",
+    "adi.foundation home page and blog: 'quantum' 0 hits",
+    "Web search: ADI Foundation post-quantum — media reprints of a 2026-11-11 partnership with The Vault; no official text found"
+   ],
+   "sources": [
+    "https://docs.adi.foundation/adi-networks/adi-mainnet",
+    "https://github.com/ADI-Foundation-Labs",
+    "https://docs.adi.foundation/llms.txt"
+   ],
+   "network": {
+    "probe": {
+     "preset": "evm",
+     "url": "https://rpc.adifoundation.ai/"
+    },
+    "block_interval_s": 10,
+    "block_interval_source": "https://rpc.adifoundation.ai/",
+    "view_url": "https://explorer.adifoundation.ai/"
+   },
+   "code": {
+    "repo": "ADI-Foundation-Labs/ADI-Stack-Server",
+    "also": [
+     "ADI-Foundation-Labs/ADI-Stack-zkOS"
+    ]
+   },
+   "last_reviewed": "2026-12-16",
+   "checks": [
+    {
+     "date": "2026-12-16",
+     "type": "code",
+     "grade": "primary",
+     "name": "ADI-Foundation-Labs, 20 public repositories (ADI-Stack-Server, ADI-Stack-zkOS, ADI-Token and others): no post-quantum code, issue or pull request",
+     "zh": "ADI-Foundation-Labs 的 20 个公开仓库（ADI-Stack-Server、ADI-Stack-zkOS、ADI-Token 等）：没有抗量子代码、议题或 PR",
+     "status": {
+      "en": "No public work",
+      "zh": "暂无公开进展"
+     },
+     "source_url": "https://github.com/ADI-Foundation-Labs",
+     "nothing_found": true
+    },
+    {
+     "date": "2026-12-16",
+     "type": "research",
+     "grade": "official",
+     "name": "ADI documentation index and full text, home page and blog: no mention of quantum",
+     "zh": "ADI 官方文档索引和全文、官网首页和博客：没有提到量子",
+     "status": {
+      "en": "No public work",
+      "zh": "暂无公开进展"
+     },
+     "source_url": "https://docs.adi.foundation/llms.txt",
+     "nothing_found": true
+    }
+   ],
+   "nothing_public": {
+    "checked": "2026-12-16"
+   }
+  },
+  {
    "id": "iota",
    "name": "IOTA",
    "zh_name": null,

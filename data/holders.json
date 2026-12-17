@@ -1511,5 +1511,19 @@
    "en": "Opting in means moving coins to an ML-DSA-44 account or quantum-locking the account; coins under unlocked secp256k1 accounts stay exposed.",
    "zh": "选用方式是把币转到 ML-DSA-44 账户，或给账户加量子锁；没加锁的 secp256k1 账户里的币仍暴露。"
   }
+ },
+ "adi": {
+  "today": {
+   "en": "No post-quantum signing is available on mainnet; ADI accounts are EVM accounts signed with ECDSA.",
+   "zh": "主网上目前无法使用抗量子签名；ADI 账户是 EVM 账户，用 ECDSA 签名。"
+  },
+  "signal": {
+   "en": "Watch for a post-quantum PR in ADI-Foundation-Labs, or a roadmap on ADI's own site or docs.",
+   "zh": "关注 ADI-Foundation-Labs 里的抗量子 PR，或 ADI 官网、文档上的路线图。"
+  },
+  "action": {
+   "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+   "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
+  }
  }
 }
