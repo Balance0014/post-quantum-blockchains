@@ -152,6 +152,26 @@ class SearchAnswers(unittest.TestCase):
             self.assertEqual(len(re.findall(r'<title>', page)), 1)
             self.assertEqual(len(re.findall(r'name="description"', page)), 1)
 
+    def test_chain_snippets_answer_the_query_with_the_fact_and_its_date(self):
+        """0.7.16 (Google 28-day data: Solana 16.8, BNB Chain 16.0, XRP Ledger 25.9): the title is the question people type with the stage
+        and the check date; the description opens with the page's own first sentence (its answer), then the stage and the date; both
+        say the same things the page says, in the page's language."""
+        for cid in ('solana', 'bnb-chain', 'xrp-ledger', 'zcash'):
+            for lang, pre in LANGS:
+                page = read(self.site, f'{pre}chains/{cid}')
+                title = unescape(re.search(r'<title>(.*?)</title>', page).group(1))
+                desc = meta(page, 'description')
+                text = shown(page)
+                claim = re.search(r'<p class="claim">(.*?)</p>', page, re.S)
+                claim = shown(claim.group(1)).strip()
+                self.assertTrue(desc.startswith(claim), f'{cid} {lang}: the description opens with the page\'s first sentence: {desc}')
+                self.assertRegex(desc, r'last checked \d{4}-\d{2}-\d{2}' if lang == 'en' else r'最近核对 \d{4}-\d{2}-\d{2}')
+                self.assertRegex(title, r'^Is .+ quantum-resistant\? Stage \d, .+ · \d{1,2} \w{3} \d{4}$' if lang == 'en' else r'^.+能抗量子吗？阶段 \d：.+ · \d{4}-\d{2}-\d{2} 核对$')
+                self.assertNotRegex(title + desc, r'\b(safe|secure)\b|安全')
+                self.assertIn(claim, text)
+                if lang == 'zh':
+                    self.assertFalse(re.search(r'[A-Za-z]{4,} (?:is|of) ', desc.replace('BNB Chain', '').replace('XRP Ledger', '')), desc)
+
     # --- the status list ---
     def test_view_is_the_indexable_status_list(self):
         groups_of = {}
