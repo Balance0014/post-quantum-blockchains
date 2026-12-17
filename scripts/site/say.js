@@ -418,7 +418,7 @@ const PQSay = (() => {
     /* the event's own sourced title, when it is short enough to read at a glance, is the plain sentence where the data has no `news` for it */
     const tx0 = f.tx && f.tx[isZh() ? "zh" : "en"], tx = tx0 && sents(tx0)[0], own = tx && tx.length <= (isZh() ? 75 : 150) ? z(`${d}，${n}：${tx.replace(/[。.]$/, "")}。`, `On ${d}, ${n}: ${tx.replace(/[。.]$/, "")}.`) : "";
     const low = c.s < 4, fr = c.nw && c.nw.d === f.d ? freshOf(c.nw) : own, stl = [z("目前还没有公开计划。", "There is still no public plan."), z("团队开始研究了，方案没定。", "Its developers are studying it; nothing is agreed."), z("已经有升级提案，你现在还用不上。", "There is an upgrade proposal, but nothing you can use yet."), z("已经在测试网上跑，真币还用不上。", "It runs on a test network, but not yet for real coins."), z("它的抗量子签名已经能用了。", "Its quantum-resistant signatures are usable.")][Math.min(c.s, 4)];
-    return { h: fr ? who(fr, fr) : who(`${at(c.s)}（${d}有更新）`, `${at(c.s)} Update dated ${d}.`), m: [fr ? stl : "", c.v].filter(Boolean), e: z("看看说了什么、出处在哪。", "See what it says and where it comes from.") };
+    return { h: fr ? who(fr, fr) : who(`${at(c.s)}${d}有更新。`, `${at(c.s)} Update dated ${d}.`), m: [fr ? stl : "", c.v].filter(Boolean), e: z("看看说了什么、出处在哪。", "See what it says and where it comes from.") };
   });
   /* every other page type: the first sentence of its conclusion is the hook, the rest is the value, and the end says what the link shows */
   const ENDS = {

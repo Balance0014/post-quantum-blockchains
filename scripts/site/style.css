@@ -2427,12 +2427,13 @@ details.dref > summary h2{font-size:var(--t-md,16px)}
 /* 0.7.16: search from anywhere (Cmd+K or Ctrl+K, and the header's search button). On a phone the button is a 44 px icon (the header
    had no room for the words) and the dialog a sheet at the top of the screen, as tall as the screen the keyboard leaves */
 /* the header's search button: the box is sized here from the first paint (a 44 px square on a phone, the hint's room on a desktop), so nothing moves when the icon and the key hint are drawn (html.fk, set by initFind; the home page's size limit is tight, so these are not in the inline style) */
-@media (pointer:fine) and (min-width:961px){.gh::after{content:"";display:inline-block;width:3.4em;margin-left:6px}}
+@media (min-width:961px){.gh::after{content:"";display:inline-block;width:3.4em;margin-left:6px}}
 @media (max-width:440px){.tools .btn.gh{width:44px;height:44px;padding:0;font-size:0}}
 @media (max-width:340px){.tools .gh{display:none}}
 html.fk .gh::before{content:"";display:none;width:18px;height:18px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 2a5 5 0 100 10A5 5 0 007 2zm4 9l4 4' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat}
 @media (max-width:440px){html.fk .gh::before{display:block}}
-@media (pointer:fine) and (min-width:961px){html.fk .gh::after{content:"Ctrl K"/"";box-sizing:border-box;padding:0 5px;text-align:center;font:600 11px/16px monospace;border:1px solid;border-radius:4px;opacity:.8}html.fk[data-k=m] .gh::after{content:"⌘ K"/""}}
+@media (min-width:961px){html.fk .gh::after{content:"Ctrl K"/"";box-sizing:border-box;padding:0 5px;text-align:center;font:600 11px/16px monospace;border:1px solid;border-radius:4px;opacity:.8}html.fk[data-k=m] .gh::after{content:"⌘ K"/""}}
+/* the hint is for any screen 961 px wide or more (a keyboard can be attached to a tablet too); it does not ask what pointer the browser reports, because Firefox on Linux and headless browsers report none or a coarse one while a mouse is in use */
 #fd{position:fixed;inset:0;z-index:70}
 #fd[hidden]{display:none}
 .fd-bg{position:absolute;inset:0;background:rgba(10,10,20,.45);opacity:0;touch-action:none}

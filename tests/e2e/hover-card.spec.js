@@ -96,6 +96,24 @@ test.describe('Chain hover card', () => {
     await expectCard(page, /Bitcoin|比特币/);
   });
 
+  test('A desktop browser that reports no hovering pointer (Firefox on Linux, a headless browser) still gets the card, by mouse and by keyboard', async ({ page, u, phone }) => {
+    test.skip(phone, 'desktop only');
+    await page.addInitScript(() => {
+      const real = window.matchMedia.bind(window);
+      /* hover: none and pointer: none, as a headless Firefox on Linux can report: nothing "hovers", nothing is "fine" or "coarse" */
+      window.matchMedia = (q) => (/hover|pointer/.test(q) ? { matches: /hover:\s*none/.test(q) && !/pointer:\s*(coarse|fine)/.test(q), media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} } : real(q));
+    });
+    await page.goto(u(''));
+    expect(await page.evaluate(() => matchMedia('(hover:hover) and (pointer:fine)').matches), 'the page sees a browser with no hovering pointer').toBe(false);
+    const a = page.locator('#tbody tr.row a.nm').first();
+    await a.scrollIntoViewIfNeeded();
+    await a.hover();
+    await expectCard(page);
+    await page.keyboard.press('Escape');
+    await page.mouse.move(5, 300);
+    await expect(card(page)).toHaveCount(0);
+  });
+
   test('A touch screen gets no card: the tap opens the page as before', async ({ page, u, phone }) => {
     test.skip(!phone, 'phone only');
     await page.goto(u(''));

@@ -83,6 +83,12 @@
   "zh": "余额最大的 {xtop} 个账户里，{xb} 的公钥已经公开在链上。",
   "src": "expo.figure"
  },
+ "ethereum-classic": {
+  "stage": 1,
+  "en": "Nothing post-quantum in the network itself. A third-party, unaudited contract lets holders lock ETC to a quantum-resistant key.",
+  "zh": "网络本身还没有。有第三方、未经审计的合约，能让持币人把 ETC 锁到抗量子密钥下。",
+  "src": "hold.today"
+ },
  "gate-layer": {
   "stage": 0,
   "en": "",

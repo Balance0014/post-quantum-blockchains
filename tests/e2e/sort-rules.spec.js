@@ -63,12 +63,18 @@ test.describe('List order: the rules', () => {
     }
   });
 
-  test('Every filter group, and filters stacked: the groups stay, empty ones are not shown, the order does not change', async ({ page, u }) => {
+  // one case for each filter group (a case that went through every group took 90 s on a slow runner); the checks are the same ones
+  const FKEYS = ['stage', 'ss', 'cov', 'fam', 'mig', 'audit', 'netw', 'net', 'issue', 'cons', 'scope', 'burn'];
+  const optionsOf = (page) => page.evaluate(() => [...document.querySelectorAll('.filters .fbtn[data-k]')].filter((b) => b.dataset.v !== '' && b.getAttribute('aria-disabled') !== 'true' && !['cat', 'view'].includes(b.dataset.k)).map((b) => `${b.dataset.k}=${b.dataset.v}`));
+  test('Every filter group is covered by a case below', async ({ page, u }) => {
     await page.goto(u(''));
-    const opts = await page.evaluate(() => [...document.querySelectorAll('.filters .fbtn[data-k]')].filter((b) => b.dataset.v !== '' && b.getAttribute('aria-disabled') !== 'true' && !['cat', 'view'].includes(b.dataset.k)).map((b) => `${b.dataset.k}=${b.dataset.v}`));
-    const byKey = {};
-    for (const o of opts) { const k = o.split('=')[0]; (byKey[k] = byKey[k] || []).push(o); }
-    for (const [k, list] of Object.entries(byKey)) {
+    const keys = [...new Set((await optionsOf(page)).map((o) => o.split('=')[0]))];
+    expect(keys.filter((k) => !FKEYS.includes(k)), 'a filter group with no case of its own').toEqual([]);
+  });
+  for (const k of FKEYS) {
+    test(`Filter group "${k}": the groups stay, empty ones are not shown, the order does not change`, async ({ page, u }) => {
+      await page.goto(u(''));
+      const list = (await optionsOf(page)).filter((o) => o.split('=')[0] === k);
       for (const o of list.slice(0, 3)) {
         await page.goto(u('') + `#chains?${o}`);
         await page.reload();
@@ -76,8 +82,9 @@ test.describe('List order: the rules', () => {
         if (!n) continue;
         await expectRule(page, o);
       }
-    }
-    // stacked
+    });
+  }
+  test('Filters stacked: the groups stay, empty ones are not shown, the order does not change', async ({ page, u }) => {
     await page.goto(u('') + '#chains?stage=4&scope=top');
     await page.reload();
     if (await page.locator('#tbody tr.row').count()) await expectRule(page, 'stage=4 + scope=top');

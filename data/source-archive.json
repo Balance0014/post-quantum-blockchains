@@ -41,6 +41,14 @@
    "snapshot": "https://web.archive.org/web/20261208105317/https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166",
    "date": "2026-12-08"
   },
+  "https://docs.adi.foundation/adi-networks/adi-mainnet": {
+   "snapshot": "https://web.archive.org/web/20261014095159/https://docs.adi.foundation/adi-networks/adi-mainnet",
+   "date": "2026-10-14"
+  },
+  "https://docs.adi.foundation/llms.txt": {
+   "snapshot": "https://web.archive.org/web/20260609181734/https://docs.adi.foundation/llms.txt",
+   "date": "2026-06-09"
+  },
   "https://docs.arweave.org/developers/llms.txt": {
    "snapshot": "https://web.archive.org/web/20261204115613/https://docs.arweave.org/developers/llms.txt",
    "date": "2026-12-04"
@@ -108,6 +116,10 @@
   "https://eips.ethereum.org/EIPS/eip-8288": {
    "snapshot": "https://web.archive.org/web/20261203151543/https://eips.ethereum.org/EIPS/eip-8288",
    "date": "2026-12-03"
+  },
+  "https://eips.ethereum.org/EIPS/eip-8558": {
+   "snapshot": "https://web.archive.org/web/20261216161640/https://eips.ethereum.org/EIPS/eip-8558",
+   "date": "2026-12-16"
   },
   "https://eprint.iacr.org/2025/1368": {
    "snapshot": "https://web.archive.org/web/20261121195333/https://eprint.iacr.org/2025/1368",
@@ -184,6 +196,10 @@
   "https://github.com/0xPolygon/bor/pull/2516": {
    "snapshot": "https://web.archive.org/web/20261207112737/https://github.com/0xPolygon/bor/pull/2516",
    "date": "2026-12-07"
+  },
+  "https://github.com/ADI-Foundation-Labs": {
+   "snapshot": "https://web.archive.org/web/20261211110411/https://github.com/ADI-Foundation-Labs",
+   "date": "2026-12-11"
   },
   "https://github.com/ArweaveTeam/arweave": {
    "snapshot": "https://web.archive.org/web/20260924192612/https://github.com/ArweaveTeam/arweave",
@@ -734,13 +750,19 @@
   "https://etc.blockscout.com/tx/0x120ca292224e17de96101e2ff3f34966a9e601001cc2519a73219bbbf055c4ad": "2026-12-11",
   "https://explorer.qbitx.org/block/230000": "2026-12-11",
   "https://explorer.qbitx.org/block/238938": "2026-12-11",
+  "https://filecoin.io/blog/filecoins-plan-for-quantum-safety": "2026-12-17",
+  "https://flare.network/news/flares-path-to-post-quantum": "2026-12-17",
+  "https://forum.tezosagora.org/t/7287": "2026-12-17",
+  "https://github.com/Conflux-Chain/conflux-rust/commit/8d264dc6795fa26c43df087deb1524df1a21d153": "2026-12-17",
   "https://github.com/Mercatura-Official/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/src/script/interpreter.cpp#L1776-L1803": "2026-12-11",
+  "https://github.com/Mercatura-Official/Mercatura-Core/commit/18464e6dfe1a9fcca97adf5ab9d93e0a0aa5cf17": "2026-12-17",
   "https://github.com/MystenLabs/sui/blob/835949e722e1b478caad84e38974cbd5c70d0cb5/crates/sui-protocol-config/src/lib.rs#L5216-L5218": "2026-12-12",
   "https://github.com/MystenLabs/ts-sdks/tree/9aaaf7e1801b4160bf1231f127785de495895851/packages/sui/src/keypairs/mldsa65": "2026-12-12",
   "https://github.com/Neptune-Crypto/neptune-core/commit/8b155690e8a1d4e29b29e073f6dc6726ed565f1e": "2026-12-12",
   "https://github.com/Nexusoft/LLL-TAO/commit/bb66d7997ca6c005060a0d15ce2102de5d892b84": "2026-12-12",
   "https://github.com/Nexusoft/LLL-TAO/commit/fca429fbf523732eb4731c1092be41b3e061b880": "2026-12-12",
   "https://github.com/PiNetwork/PiRC/issues?q=quantum": "2026-12-12",
+  "https://github.com/Quantus-Network/chain/commit/948e61b72b5ed2851bdcf4e58736283602ca204f": "2026-12-17",
   "https://github.com/RaoFoundation/subtensor/pull/3220": "2026-12-12",
   "https://github.com/RaoFoundation/subtensor/pull/3291": "2026-12-13",
   "https://github.com/RaoFoundation/subtensor/releases/tag/v488": "2026-12-13",

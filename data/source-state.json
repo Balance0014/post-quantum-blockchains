@@ -1,6 +1,6 @@
 {
  "about": "One short line per source a milestone rests on (scripts/source_change.py); the daily patrol compares against it.",
- "checked_on": "2026-12-16",
+ "checked_on": "2026-12-17",
  "sources": {
   "https://eips.ethereum.org/EIPS/eip-8288": "Draft",
   "https://eips.ethereum.org/EIPS/eip-8558": "Draft",
@@ -38,9 +38,9 @@
   "https://github.com/bitcoin/bips/pull/2294": "open|ready|BIP362: Output Public Key Exposure Classification",
   "https://github.com/bitcoin/bips/pull/2407": "open|ready|BIP 363: SHRINCS: a hash-based semi-stateful signature scheme",
   "https://github.com/bnb-chain/BEPs/pull/713": "open|ready|BEP-713: Post-Quantum Cryptography Migration Roadmap for BSC",
-  "https://github.com/bnb-chain/BEPs/pull/743": "open|ready|BEP-736: update Hooke precompiles and gas costs",
+  "https://github.com/bnb-chain/BEPs/pull/743": "merged|ready|BEP-736: update Hooke precompiles and gas costs",
   "https://github.com/bnb-chain/bsc/pull/3917": "open|draft|core, eth, params: add post-quantum signature precompiles",
-  "https://github.com/bnb-chain/bsc/pull/3927": "open|ready|core, eth, params: add post-quantum signature precompiles for Hooke",
+  "https://github.com/bnb-chain/bsc/pull/3927": "merged|ready|core, eth, params: add post-quantum signature precompiles for Hooke",
   "https://github.com/burnt-labs/xion/pull/779": "open|ready|feat(app): keep in-use validator key types in consensus params",
   "https://github.com/burnt-labs/xion/pull/780": "open|ready|feat(xion): contract-callable ML-DSA-65 and SLH-DSA-SHA2-128s signature verify query",
   "https://github.com/burnt-labs/xion/pull/782": "open|ready|feat(abstractaccount): chain-wide classical signature policy with guardian tightening",
@@ -52,7 +52,7 @@
   "https://github.com/cardano-foundation/CIPs/pull/1320": "merged|ready|CPS-0030 | Add measured impact of Falcon as the KES leaf",
   "https://github.com/cardano-foundation/CIPs/pull/1341": "open|ready|CIP-0213? | ML-DSA-44 KES Leaf for Post Quantum Consensus",
   "https://github.com/cardano-foundation/CIPs/pull/1346": "open|draft|CIP-???? | Post-Quantum Credential Migration",
-  "https://github.com/cardano-foundation/CIPs/pull/1371": "open|ready|CIP-???? | Post-quantum migration: technical foundations and transition mechanisms",
+  "https://github.com/cardano-foundation/CIPs/pull/1371": "open|ready|CIP-???? | Post-quantum technical migration roadmap",
   "https://github.com/celestiaorg/cosmos-sdk/pull/317": "merged|ready|feat(x/auth)!: [high] add ML-DSA-65 keys and hybrid accounts from SDK v0.55",
   "https://github.com/cometbft/cometbft/pull/5875": "merged|ready|feat: Add ml-dsa 65 key type",
   "https://github.com/cosmos/cosmos-sdk/pull/26472": "merged|ready|feat!: Add ml-dsa-65 account keys",
@@ -109,6 +109,7 @@
   "https://github.com/theQRL/QRL/releases/tag/v4.0.13": "2026-11-19T08:47:33Z|published|release|v4.0.13",
   "https://github.com/tidecoin/tidecoin/releases/tag/v1.0.0": "2026-12-08T23:27:59Z|published|release|Tidecoin v1.0.0",
   "https://github.com/tidecoin/tidecoin/releases/tag/v1.0.0rc1": "2026-10-14T11:17:07Z|published|pre-release|Tidecoin v1.0.0rc1",
+  "https://github.com/ton-blockchain/TEPs/pull/622": "merged|ready|TEP-911: Post-Quantum Backup Commitments for TON Wallets",
   "https://github.com/tron-nile-testnet/nile-testnet/releases/tag/GreatVoyage-Nile-v4.8.2-PQ1-build1": "2026-06-30T09:03:46Z|published|release|GreatVoyage-Nile-v4.8.2-PQ1-build1",
   "https://github.com/tron-nile-testnet/nile-testnet/releases/tag/GreatVoyage-Nile-v4.8.3-PQ1-build1": "2026-12-07T10:41:50Z|published|release|GreatVoyage-Nile-v4.8.3-PQ1-build1(Antisthenes)",
   "https://github.com/tronprotocol/java-tron/pull/7149": "merged|ready|feat(crypto): add post-quantum signature support",
@@ -118,5 +119,24 @@
   "https://github.com/zcash/zips/blob/16290d82e97e5f447ffc5569293a201aaa74e5ef/zips/zip-0273.md": "Draft",
   "https://github.com/zcash/zips/blob/main/zips/zip-0258.md": "Final",
   "https://github.com/zcash/zips/blob/main/zips/zip-0318.md": "Draft"
+ },
+ "view_soft": {
+  "https://bscscan.com/blocks": "2026-12-17",
+  "https://cardanoscan.io/": "2026-12-17",
+  "https://etherscan.io/blocks": "2026-12-17",
+  "https://explorer.adifoundation.ai/": "2026-12-17",
+  "https://explorer.kaspa.org/": "2026-12-17",
+  "https://explorer.nervos.org/": "2026-12-17",
+  "https://explorer.pqch.org/": "2026-12-17",
+  "https://explorer.solana.com/": "2026-12-17",
+  "https://explorer.theqrl.org/": "2026-12-17",
+  "https://monadscan.com/": "2026-12-17",
+  "https://plasmascan.to/": "2026-12-17",
+  "https://polkadot.subscan.io/": "2026-12-17",
+  "https://polygonscan.com/": "2026-12-17",
+  "https://stablescan.xyz/": "2026-12-17",
+  "https://tronscan.org/": "2026-12-17",
+  "https://voyager.online/": "2026-12-17",
+  "https://www.oklink.com/x-layer": "2026-12-17"
  }
 }

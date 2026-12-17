@@ -4910,7 +4910,9 @@ window.addEventListener("scroll", () => { if (pop.hidden) return; if (pop.classL
    (cardHTML, placeCard) in the one #pop; it never takes the click (the link works as always), stays while the pointer is on the card, Esc closes it,
    and nothing is asked for on page load (a page without every chain fetches assets/find.json the first time a card is wanted). A touch screen: no card. */
 const HC = { t: 0, h: 0, el: null, ptr: 0, kb: false };
-const hcFine = () => matchMedia("(hover:hover) and (pointer:fine)").matches;
+let hcPT = ""; /* what pressed last: "mouse", "pen" or "touch". Not matchMedia("(hover:hover) and (pointer:fine)"): a headless browser and Firefox on Linux report no hovering pointer while a mouse is in use */
+document.addEventListener("pointerover", (e) => { hcPT = e.pointerType; }, true);
+const hcFine = () => hcPT === "mouse" || hcPT === "pen" || (hcPT !== "touch" && !(matchMedia("(hover:none)").matches && (matchMedia("(pointer:coarse)").matches || navigator.maxTouchPoints > 0))); /* a touch screen (nothing hovers, and the finger is coarse or there are touch points): no card. Before any pointer has moved, a browser that reports no pointer at all is a desktop (keyboard focus shows the card) */
 const HC_SEL = 'main#main a[href*="chains/"], #check-l li[data-id], #fd-l li[data-url]';
 const hcId = (el) => { if (el.dataset.id) return el.dataset.id; const m = (el.dataset.url || el.getAttribute("href") || "").match(/chains\/([^/?#]+)\/?(?:[?#]|$)/); return m ? m[1] : ""; };
 const hcTrig = (t) => { const el = t && t.closest && t.closest(HC_SEL); return el && !el.closest(".crumb, .toc, .dtoc, nav, header.top") && hcId(el) ? el : null; };

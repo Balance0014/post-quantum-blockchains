@@ -121,8 +121,8 @@
  },
  "zcash": {
   "today": {
-   "en": "The protocol allows it since NU8, and it depends on the wallet: Zkool 6.40.0 lists receiving and spending post-quantum coins, while Zodl 3.22.1 says support comes in its next update.",
-   "zh": "NU8 之后协议已支持，能不能用看钱包：Zkool 6.40.0 的发布说明列出可收、可花抗量子币；Zodl 3.22.1 写明下一版才支持。"
+   "en": "The protocol allows it since NU8, and it depends on the wallet: Zkool 6.40.1 lists receiving and spending post-quantum coins, while Zodl 3.22.1 says support comes in its next update.",
+   "zh": "NU8 之后协议已支持，能不能用看钱包：Zkool 6.40.1 的发布说明列出可收、可花抗量子币；Zodl 3.22.1 写明下一版才支持。"
   },
   "signal": {
    "en": "Watch for the Bonsai audit report, for more wallets offering these addresses, and for post-quantum shielded payments.",
