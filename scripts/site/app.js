@@ -5491,7 +5491,9 @@ const mkShort = (() => { const n = {}; D.chains.forEach((c) => { const t = (c.ti
   return { of: (id) => { const c = D.chains.find((x) => x.id === id); return (c && ok(c)) || id; }, id: (t) => D.chains.some((c) => c.id === t) ? t : by[t.toLowerCase()] }; })();
 const mkFlash = () => D.flash || [];
 /* the facts of a share image or text for PQSay (say.js), the same records scripts/share.py makes for the pages */
-const mini = (c) => c.card ? { id: c.id, n: name(c), s: c.stage, u: c.card.u, x: c.card.x } : D.solo[c.id]; /* the home list has no card data; D.solo holds it for the chains a filter can leave alone */
+const mini = (c) => c.card ? { id: c.id, n: name(c), s: c.stage, u: c.card.u, x: c.card.x } : D.solo[c.id];
+/* a chain's facts for its share text: mini plus what its page says (ticker, group, the holders' answer, what to watch next) */
+const postMini = (c) => (c.card ? { ...mini(c), g: c.category, ...(c.ticker ? { k: c.ticker } : {}), ...(c.card.today ? { w: c.card.today } : {}), ...(c.card.next ? { nx: c.card.next } : {}) } : mini(c)); /* the home list has no card data; D.solo holds it for the chains a filter can leave alone */
 const dzFacts = (n, g, ch) => PQSay.desFacts(n, g, ch);
 const listFacts = (cs) => ({ t: "list", n: cs.length, k: cs.filter((c) => c.stage >= 4).length, ids: cs.map((c) => c.id), on: cs.filter((c) => c.stage >= 4).map((c) => c.id) });
 /* 0.7.8 §6: the signature designers, [name, affiliation at submission, slug, [[scheme, round, FIPS, published, submitters]],
@@ -5555,7 +5557,7 @@ function mkFacts(st) {
   const by = (id) => D.chains.find((c) => c.id === id), t20 = top20(), n = D.chain_count, cap = (f) => D.chains.filter(f).sort((a, b) => (a.rank == null) - (b.rank == null) || (a.rank || 0) - (b.rank || 0));
   const ids = (cs) => cs.map((c) => c.id), v = (slug, cs) => ({ t: "view", slug, n: cs.length, N: n, ids: ids(cs), ...(cs.length === 1 ? { c: mini(cs[0]) } : {}) });
   const home = { t: "home", n: t20.length, can: t20.filter((c) => c.stage >= 4).map(mini), ids: ids(t20) };
-  if (st.k === "chain") return { t: "chain", c: mini(by(st.c[0])) };
+  if (st.k === "chain") return { t: "chain", c: postMini(by(st.c[0])), ...(D.up ? { up: D.up } : {}) };
   if (st.k === "compare") return { t: "cmp", cs: st.c.map(by).map(mini) };
   if (st.k === "flash") { const f = mkFlash().find((x) => x.slug === st.e); return { t: "news", k: f.kind, d: f.date, from: f.from, to: f.to, type: f.type, c: mini(by(f.id)) }; }
   if (st.k === "gov") { const ms = D.gov.find((g) => g.id === "us-nist").ms, y = (k) => Math.max(...ms.filter((m) => m.kind === k).map((m) => m.year)); return { t: "of", y0: y("deprecated"), y: y("disallow") }; }
@@ -5577,7 +5579,7 @@ function mkFacts(st) {
   const steps = st.g === "stage" ? PQSay.onSteps(cs.map(mini)) : null;
   if (st.s === "top20") return { ...home, top: 1, fig: steps };
   if (st.s === "native") return v("cat-native", cs);
-  return cs.length === 1 ? { t: "chain", c: mini(cs[0]) } : { ...listFacts(cs), fig: steps };
+  return cs.length === 1 ? { t: "chain", c: postMini(cs[0]), ...(D.up ? { up: D.up } : {}) } : { ...listFacts(cs), fig: steps };
 }
 const mkJob = (st) => ({ kind: st.k, size: st.z, by: st.by, path: mkLanding(st).slice(D.site_url.length).replace(/#.*$/, ""), f: mkFacts(st) });
 /* the text to post with the image: what the image says, the line that leads to the page, and the link that opens the same view;

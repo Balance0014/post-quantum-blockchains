@@ -379,7 +379,7 @@ TEXT = {
            'home_desc': 'A free, source-checked tracker of how far {n} blockchains are on post-quantum signatures, each rated from stage 0 (no public plan) to 5 (mainnet default).',
            'chain_title': 'Is {name}{sp}quantum-resistant? Stage {stage}, {stage_name} · {date}',
            'og_alt': 'Post-Quantum Blockchains: {n} chains rated from stage 0 to 5, each checked against primary sources.',
-           'method_title': 'Method: how stages are assigned · Post-Quantum Blockchains',
+           'method_title': 'Method: how a blockchain\'s quantum-resistance stage (0–5) is decided · Post-Quantum Blockchains',
            'data_title': 'Data, API and embeds · Post-Quantum Blockchains',
            'arch_title': 'Data version {v}: the charts as published',
            'vf_title': 'Check a chart or screenshot ID',
@@ -409,7 +409,7 @@ TEXT = {
            'home_desc': '免费、逐条核对出处的抗量子进度表，记录 {n} 条区块链的抗量子签名进展，每条按阶段 0（还没有公开计划）到 5（主网默认）评定。',
            'chain_title': '{name}{sp}能抗量子吗？阶段 {stage}：{stage_name} · {date} 核对',
            'og_alt': '抗量子区块链进度表：{n} 条链按阶段 0 到 5 评定，每条都对照出处核对。',
-           'method_title': '方法说明 · 抗量子区块链进度表',
+           'method_title': '方法说明：区块链抗量子阶段（0–5）怎么判定 · 抗量子区块链进度表',
            'data_title': '数据、接口和嵌入 · 抗量子区块链进度表',
            'arch_title': '数据版本 {v}：发布时的原版图表',
            'vf_title': '核对图或截图的编号',
@@ -2797,6 +2797,8 @@ def main():
     for lang, rel, d, *_ in pages:
         d['alt'] = path_for('zh' if lang == 'en' else 'en', rel)
         d['sf'], art[lang, rel] = S.facts(lang, rel, d, ctx)
+        if d['page'] in ('make', 'compare'):  # the count that ends a chain's share text (the chain pages have it in their facts)
+            d['up'] = S.up_of(views)
 
     rendered = prerender([p[2] for p in pages])
 

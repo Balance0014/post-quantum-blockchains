@@ -167,6 +167,26 @@ def mini(v, lang):
     return dict(c, x=x) if x else c
 
 
+def up_of(views):
+    """The count that ends a chain's share text (0.7.16): of the blockchains that began with ordinary signatures (the "needs
+    upgrading" group), how many offer post-quantum signatures to holders now (use_of: by default, or with an official tool)."""
+    ups = [v for v in views if v['category'] == 'needs_upgrade']
+    return {'n': len(ups), 'k': sum(1 for v in ups if use_of(v) in ('default', 'switch'))}
+
+
+def post_of(v, lang, asof):
+    """A chain's facts for its share text: mini() plus what the page says about it (ticker, group, the holders' answer and what to
+    watch next, as the page shows them). Facts the entry lacks are left out, and the text leaves out the line that would use them."""
+    c = dict(mini(v, lang), g=v['category'])
+    if v.get('ticker'):
+        c['k'] = v['ticker']
+    card = card_of(v, lang, asof)
+    for key, name in (('today', 'w'), ('next', 'nx')):
+        if card.get(key):
+            c[name] = card[key]
+    return c
+
+
 def short_n(n, lang):
     """A count a reader takes in at a glance: three figures at most, "295,000" and 「29.5 万」."""
     if lang == 'zh' and n >= 10000:
@@ -215,7 +235,7 @@ def facts(lang, rel, d, ctx):
     if page == 'home':
         return home, ids20
     if page == 'chain':
-        return {'t': 'chain', 'c': m(by[d['chains'][0]['id']])}, {}
+        return {'t': 'chain', 'c': post_of(by[d['chains'][0]['id']], lang, ctx['asof']), 'up': up_of(views)}, {}
     if page == 'view' and d.get('view'):
         w = d['view']
         if w['k'] == 'top':
