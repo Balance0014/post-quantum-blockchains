@@ -1292,7 +1292,7 @@ def attention_view(views):
                       (daily['days'][len(daily['days']) - 7 * (i + 1):len(daily['days']) - 7 * i] for i in range(11, -1, -1)) if len(seg) == 7],
             'last7': {**AT.last7(daily['days'], weeks), **summ['last7']}, 'days_in_last': sum(1 for x in daily['days'] if AT.monday(x['date']) == weeks[-1]['week']),
             'growth': round(last52 / y2023, 1) if y2023 else None, 'last52': last52, 'y2023': y2023,
-            'episodes': eps, 'pending': other, 'flags': flags,
+            'episodes': eps, 'events_all': evs, 'pending': other, 'flags': flags,
             'flagged': [{'week': w['week'], 'all': w['all'], 'reason': flags.get(w['week'])} for w in weeks if w['flag']],
             'cleaning': {k: v for k, v in (summ.get('cleaning') or {}).items() if k in ('en', 'zh')} or None,
             'query_note': summ.get('query_note'),

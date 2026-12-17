@@ -274,6 +274,25 @@ def news_facts(f, v, lang, up=None):
     return dict(o, up=up) if up else o
 
 
+def peak_reason(att, lang):
+    """Why the latest peak (0.7.17): the events of data/attention/events.json whose peak day falls in the peak week, which is the
+    last 7 days when they are above the 7 before and the 7 before otherwise, only when that week ends within 21 days of the data
+    and every such event has a "share" phrase. {} when there is none: the share text then keeps the number comparison."""
+    a = att['last7']
+    end, start = date.fromisoformat(a['to']), date.fromisoformat(a['from'])
+    prev = a['vs_prev7_pct'] < 0
+    lo, hi = (start - timedelta(days=7), start - timedelta(days=1)) if prev else (start, end)
+    if (end - hi).days > 21:
+        return {}
+    evs = [e for e in att['events_all'] if lo <= date.fromisoformat(e['peak_day']) <= hi]
+    if not evs or not all(e.get('share') for e in evs):
+        return {}
+    out = {'ev': [e['share'][lang] for e in evs]}
+    if prev:
+        out['pv'] = short_n(a['prev7'], lang)
+    return out
+
+
 def facts(lang, rel, d, ctx):
     """(facts, art) of one page: the facts PQSay turns into the image's words and the share text (also in the page's data, "sf"),
     and what only the drawing needs (which icons, the bars), added for the link-preview job."""
@@ -321,7 +340,7 @@ def facts(lang, rel, d, ctx):
     if page == 'official':
         us = next(r for r in ctx['gov'] if r['id'] == 'us-nist')['ms']
         end = {k: max(x['year'] for x in us if x['kind'] == k) for k in ('deprecated', 'disallow')}
-        return {'t': 'of', 'y0': end['deprecated'], 'y': end['disallow']}, {}
+        return {'t': 'of', 'y0': end['deprecated'], 'y': end['disallow'], 'up': up_of(views)}, {}
     if page == 'designers':
         P = d['people']
         return {'t': 'dzs', 'n': len(P['people']), 'a': len(P['algos'])}, {}
@@ -334,7 +353,7 @@ def facts(lang, rel, d, ctx):
         weeks = [w[1] + w[2] + w[3] for w in ctx['att']['weeks'] if w[5] and not w[6] and a['base_from'] <= w[0] <= a['base_to']][-52:]
         x = a['vs_52w_avg_x']
         # 0.7.14: one decimal, never rounded up to a whole number (4.51 is "4.5", not "5"); and the change on the 7 days before, as the page's headline gives it
-        return {'t': 'att', 'a': short_n(a['all'], lang), 'm': f'{x:.1f}'.rstrip('0').rstrip('.'), 'p': round(a['vs_prev7_pct'])}, {'w': weeks + [a['all']]}
+        return dict({'t': 'att', 'a': short_n(a['all'], lang), 'm': f'{x:.1f}'.rstrip('0').rstrip('.'), 'p': round(a['vs_prev7_pct'])}, **peak_reason(ctx['att'], lang)), {'w': weeks + [a['all']]}
     if page == 'archive':
         return {'t': 'archive', 'v': d['arch']['version']}, {}
     if page == 'prose':

@@ -72,6 +72,8 @@ const PQSay = (() => {
     }
     const gen = up && up.n ? z(`需要升级的 ${up.n} 条主流链里，${up.k} 条已经能用了。`, `${up.k} of the ${up.n} major chains that need this upgrade already have it live.`) : "";
     if (!(c.u === "default" && native)) m = c.v ? [c.v] : [x, gen]; /* the home's pair is the value only where the chain has no line of its own */
+    /* a chain whose page shows the exposed addresses: what that means, and the question the page answers */
+    if (c.x && c.x.b && c.u !== "default") { m = [x || c.v, z("量子计算机够强时，这些最先有风险。", "These are the first at risk once quantum computers are strong enough.")]; e = z("你的在不在里面？看看哪些地址已经公开。", "Are yours among them? See which addresses are exposed."); }
     return { h, m: m.filter(Boolean), e };
   }
 
@@ -379,11 +381,18 @@ const PQSay = (() => {
   /* ---------- hook, value and reason to click for the page types the share standard names (2026-12-17) ---------- */
   const withPl = (k, fn) => { const g = PAGE[k]; PAGE[k] = (f) => { const o = g(f); return { ...o, pl: fn(f, o) }; }; };
   /* attention on X: the week's number against the average week, then the change on the week before; the day-by-day chart is the reason to click */
-  withPl("att", (f) => ({ h: z(`一周 ${f.a} 条 X 帖子在聊量子和加密，是平时的 ${f.m} 倍。`, `One week, ${f.a} posts on X about quantum and crypto: ${f.m} times the usual.`),
-    m: f.p == null ? [] : f.p < 0 ? [z("高峰在前一周。", "The peak was the week before.")] : [z(`比前一周多 ${f.p}%。`, `That is ${f.p}% more than the week before.`)], e: z("看看每一天的走势。", "See the day-by-day trend.") }));
+  withPl("att", (f) => {
+    const hook = z(`一周 ${f.a} 条 X 帖子在聊量子和加密，是平时的 ${f.m} 倍。`, `One week, ${f.a} posts on X about quantum and crypto: ${f.m} times the usual.`);
+    /* the reason comes from data/attention/events.json (the events of the peak week, a "share" phrase each), said as what happened that week */
+    if (f.ev && f.ev.length) return { h: hook, m: [f.p < 0 && f.pv ? z(`前一周更猛，有 ${f.pv} 条：${f.ev.join("，")}。`, `The week before hit ${f.pv}, as ${f.ev.join(" and ")}.`) : z(`这一周：${f.ev.join("，")}。`, `That week: ${f.ev.join(" and ")}.`)],
+      e: z("这和你的币有关吗？看看每个高峰背后发生了什么。", "Does it affect your coin? See what was behind each peak.") };
+    return { h: hook, m: f.p == null ? [] : [f.p < 0 ? z(`前一周还要多 ${Math.round(100 / (100 + f.p) * 100 - 100)}%。`, `The week before was ${Math.round(100 / (100 + f.p) * 100 - 100)}% higher.`) : z(`比前一周多 ${f.p}%。`, `That is ${f.p}% more than the week before.`)], e: z("每次高峰是什么引起的？看看每一天的走势。", "What set off each peak? See the day-by-day trend.") };
+  });
   /* the government deadline: the date, who set it and whom it covers; then where the chains stand against it */
   withPl("of", (f) => ({ h: z(`美国政府定了期限：${f.y} 年后，自己的系统停用现有这类签名。`, `The US government has set a date: after ${f.y}, its own systems stop allowing today's signatures.`),
-    m: [z(`${f.y0} 年后就不再推荐用它们。管的是美国政府系统，不是区块链。`, `They are already deprecated after ${f.y0}. The rule covers government systems, not blockchains.`)], e: z("看各条区块链现在走到哪一步了。", "See where each blockchain stands now.") }));
+    m: [f.up && f.up.n ? z(`需要升级的 ${f.up.n} 条主流链里，${f.up.n - f.up.k} 条用的还是这类签名。管的是美国政府系统，不是区块链。`, `${f.up.n - f.up.k} of the ${f.up.n} major chains that need this upgrade still use that kind. The rule covers government systems, not blockchains.`)
+      : z(`${f.y0} 年后就不再推荐用它们。管的是美国政府系统，不是区块链。`, `They are already deprecated after ${f.y0}. The rule covers government systems, not blockchains.`)],
+    e: z("你的币是其中之一吗？看看各链走到哪一步了。", "Is your coin one of them? See where each blockchain stands.") }));
   /* a news item: what just happened, whom it touches, whether they have to do something */
   withPl("news", (f, o) => {
     const c = f.c, n = nm(c), d = date(f.d), T = tick(c), who = (cn, en) => z(`手里有 ${T || n} 的注意：${cn}`, `Holding ${T || n}? ${en}`);
@@ -395,25 +404,30 @@ const PQSay = (() => {
   });
   /* every other page type: the first sentence of its conclusion is the hook, the rest is the value, and the end says what the link shows */
   const ENDS = {
-    view: ["看看是哪几条，你的币在不在。", "See which ones, and whether yours is among them."], views: ["找找你的币在哪一组。", "Find which group your coin is in."],
-    list: ["看看是哪几条，你的币在不在。", "See which ones, and whether yours is among them."], group: ["看看是哪几条，你的币在不在。", "See which ones, and whether yours is among them."],
-    des: ["看看他们设计的方案走到哪一步了。", "See how far their designs got."], ms: ["看看谁最早、谁最新。", "See who was first and who is newest."],
-    ch: ["看看是哪几条、做了什么。", "See which ones, and what they did."], iss: ["看看改了什么、出处在哪。", "See what changed, and where it comes from."],
-    dzs: ["看看他们是谁、各设计了什么。", "See who they are and what each designed."], x: ["看看你的币的团队说了什么。", "See what your coin's team has said."],
-    questions: ["先看第一个问题。", "Start with the first question."], "edge-cases": ["看看你会怎么判。", "See how you would call them."],
-    use: ["看看怎么引用、怎么接入。", "See how to cite it or plug it in."], method: ["看看每一步要什么证据。", "See what evidence each step needs."],
-    about: ["看看谁在做、守哪些规矩。", "See who runs it and by which rules."], disclaimer: ["看看这些结论说明什么、不说明什么。", "See what the results mean, and what they don't."],
-    data: ["看看表格和接口。", "See the tables and files."], verify: ["输入图上的编号，核对真假。", "Enter the ID on the image to check it."],
-    archive: ["看看和现在的数据差在哪。", "See how it differs from today's data."], make: ["选好链，做一张自己的图。", "Pick your chain and make your own image."],
-    fix: ["带上出处，告诉我们。", "Send us the source."], expo: ["看看哪些地址已经公开。", "See which addresses are exposed."], eco: ["看看整张图。", "See the whole map."], attc: ["看看每个高峰背后发生了什么。", "See what was behind each peak."],
+    view: ["你的币在这张名单里吗？看看是哪几条。", "Is your coin on this list? See which ones."], views: ["你的币在哪一组？找找看。", "Which group is your coin in? Find it."],
+    list: ["你的币在这张名单里吗？看看是哪几条。", "Is your coin on this list? See which ones."], group: ["你的币在这一组吗？看看是哪几条。", "Is your coin in this group? See which ones."],
+    des: ["哪些方案走得最远？看看各自走到哪一步。", "Which designs got furthest? See how far each one got."], ms: ["谁最早、谁最晚？看看时间线。", "Who got there first, and who is last? See the timeline."],
+    ch: ["是哪几条、各做了什么？看看名单。", "Which chains, and what did they do? See the list."], iss: ["到底改了什么？看每一条改动和出处。", "What exactly changed? See each change and its source."],
+    dzs: ["是谁设计的？看看每个人和他们的方案。", "Who designed them? See each person and their schemes."], x: ["你的币的团队说过什么？看看他们的原话。", "What has your coin's team said? See their own posts."],
+    questions: ["你也有这个疑问吗？先看第一个问题。", "Got the same question? Start with the first."], "edge-cases": ["换成你，会怎么判？看看这些案例。", "How would you call these? See the cases."],
+    use: ["想用我们的数据？看看怎么引用、怎么接入。", "Want to use our data? See how to cite it or plug it in."], method: ["每一级要什么证据？看看评级方法。", "What does each step need? See the evidence required."],
+    about: ["谁在做、守什么规矩？往下看。", "Who runs this, and by what rules? Read on."], disclaimer: ["这些结论能说明什么、不能说明什么？看看说明。", "What do these results mean, and what don't they? See the limits."],
+    data: ["想要原始数据？看看表格和下载。", "Want the raw numbers? See the tables and downloads."], verify: ["这张图是真的吗？输入图上的编号核对。", "Is this image real? Enter its ID to check."],
+    archive: ["之后数据变了什么？看看和现在的差别。", "What has changed since? See how it differs from today's data."], make: ["想要一张你的币的图？选一条链，做一张。", "Want an image of your own coin? Pick a chain and make one."],
+    fix: ["发现错了？带上出处告诉我们。", "Spotted a mistake? Send us the source."], expo: ["你的在不在里面？看看哪些地址已经公开。", "Are yours among them? See which addresses are exposed."], eco: ["你的链在图里哪个位置？看看整张图。", "Where does your chain sit on the map? See the whole picture."], attc: ["每个高峰背后是什么？看看发生了什么。", "What was behind each peak? See what happened."],
   };
   const endOf = (k) => z(ENDS[k][0], ENDS[k][1]);
   for (const k of Object.keys(ENDS)) if (PAGE[k]) withPl(k, (f, o) => { const ts = sents(o.t); return { h: ts[0] || o.t, m: ts.slice(1), e: endOf(k) }; });
   withPl("cmp0", (f, o) => ({ h: o.t.split(isZh() ? "。" : ". ")[0].replace(/[.。]$/, "") + z("。", "."), m: [], e: z("把你的币也加进来比一比。", "Add your own coin to the comparison.") }));
 
   /* ---------- the charts on the home and milestones pages ---------- */
-  const CHART_END = { "fig-stages": ["看看每条链走到哪一步了。", "See where each chain stands."], "fig-since": ["看看谁最早、谁最新。", "See who was first and who is newest."], "fig-years": ["看看每一年有谁。", "See who arrived each year."],
-    "fig-run": ["看看其他链跑了多久。", "See how long the others have run."], "fig-months": ["看看哪几个月动作最多。", "See which months were busiest."], "fig-algo": ["看看你的链选了哪一种。", "See which kind yours chose."] };
+  const CHART_END = { "fig-stages": ["你的币是哪一条？看看每条链走到哪一步了。", "Which one is your coin? See where each chain stands."], "fig-since": ["谁跑得最久？看看谁最早、谁最新。", "Who has run the longest? See who was first and who is newest."],
+    "fig-years": ["你的链是哪一年来的？看看每一年有谁。", "Which year did your chain arrive? See who came each year."], "fig-run": ["你的链跑了多久？看看其他链跑了多久。", "How long has your chain run? See how long the others have."],
+    "fig-months": ["最近有动静的是哪几条？看看哪几个月动作最多。", "Which chains moved lately? See which months were busiest."], "fig-algo": ["你的链选了哪一种？看看各家选了什么。", "Which kind did your chain choose? See what each one picked."] };
+  /* line 2 of a chart's post: what the number means for the reader, from the chart's own numbers */
+  const CHART_MID = { "fig-stages": (o) => o.k && o.n > o.k ? [z(`其余 ${o.n - o.k} 条，现在还用不上。`, `On the other ${o.n - o.k}, you cannot use them yet.`)] : [],
+    "fig-since": (o) => [z("只有已经在主网上线的才算，没上线的不计入。", "Only chains that are live count here; a plan alone does not.")], "fig-years": () => [], "fig-run": () => [],
+    "fig-months": () => [], "fig-algo": () => [] };
   const CHART = {
     "fig-stages": (o) => ({ t: o.k ? z(`${o.n} 条主流区块链里，只有 ${o.k} 条的主网支持抗量子签名。`, `Only ${o.k} of ${o.n} major blockchains support${o.k === 1 ? "s" : ""} quantum-resistant signatures on the live network.`) : z(`${o.n} 条主流区块链里，还没有一条支持抗量子签名。`, `None of ${o.n} major blockchains supports quantum-resistant signatures yet.`), q: z("你的币在哪一级：", "Where your coin stands:") }),
     "fig-since": (o) => ({ t: z(`${o.n} 条区块链的主网已经支持抗量子签名，其中 ${o.k} 条是 ${o.y} 年才有的。`, `${o.n} blockchains support quantum-resistant signatures on the live network, ${o.k} of them since the start of ${o.y}.`), q: z("谁最早、谁最新：", "Who was first, who is newest:") }),
@@ -457,5 +471,5 @@ const PQSay = (() => {
   /* the words on the picture follow the same rule as the post: a state is "now", not "today" */
   const nowAll = (v) => (typeof v === "string" ? now(v) : Array.isArray(v) ? v.map(nowAll) : v);
   const of = (f) => { const o = PAGE[f.t](f); return { ...o, h: nowAll(o.h), sub: nowAll(o.sub), post: post(o) }; };
-  return { of, desFacts, ECO_KEYS, dzTop, faults, onSteps, chart: (id, o) => { const c = CHART[id](o), ts = sents(c.t); return post({ ...c, pl: { h: ts[0] || c.t, m: ts.slice(1), e: z(CHART_END[id][0], CHART_END[id][1]) } }); }, post, xlen, X_MAX, X_LINK, JARGON, STEPS, plain, viewOf, can, half };
+  return { of, desFacts, ECO_KEYS, dzTop, faults, onSteps, chart: (id, o) => { const c = CHART[id](o), ts = sents(c.t); return post({ ...c, pl: { h: ts[0] || c.t, m: [...ts.slice(1), ...(CHART_MID[id] ? CHART_MID[id](o) : [])], e: z(CHART_END[id][0], CHART_END[id][1]) } }); }, post, xlen, X_MAX, X_LINK, JARGON, STEPS, plain, viewOf, can, half };
 })();
