@@ -2432,14 +2432,14 @@ details.dref > summary h2{font-size:var(--t-md,16px)}
 .att-menu[open]>summary .chev{transform:rotate(180deg)}
 .att-menu-b{position:absolute;z-index:6;top:calc(100% + 4px);inset-inline-start:0;display:grid;gap:4px;padding:var(--sp-2);border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);box-shadow:var(--sh-pop)}
 .att-nav{position:relative;height:64px;margin-top:2px;user-select:none;-webkit-user-select:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.att-nav .nv-tr{position:absolute;inset:0 44px}
 .att-nav svg{position:absolute;inset:0 0 20px 0;width:100%;height:calc(100% - 20px);display:block}.att-nav svg path{fill:var(--ink-3);opacity:.45}
 .nv-dim{position:absolute;top:0;bottom:20px;background:var(--surface);opacity:.62;pointer-events:none}.nv-dl{left:0}.nv-dr{right:0}
-.nv-win{position:absolute;top:0;bottom:20px;border:2px solid var(--accent);border-radius:6px;background:color-mix(in srgb,var(--accent) 10%,transparent);cursor:grab;touch-action:pan-y;min-width:6px}
+.nv-win{position:absolute;top:0;bottom:20px;border:2px solid var(--accent);border-radius:6px;background:color-mix(in srgb,var(--accent) 10%,transparent);cursor:grab;touch-action:pan-y;min-width:10px}
 .nv-win:active{cursor:grabbing}.nv-win:focus-visible,.nv-h:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .nv-h{position:absolute;top:-2px;bottom:-2px;width:44px;padding:0;border:0;background:none;cursor:ew-resize;touch-action:pan-y;display:flex;align-items:center}
 .nv-h i{display:block;width:8px;height:28px;border-radius:4px;background:var(--accent);box-shadow:0 0 0 2px var(--surface)}
-.nv-l{right:100%;margin-right:-6px;justify-content:flex-end}.nv-r{left:100%;margin-left:-6px;justify-content:flex-start}
-.nv-win.el .nv-l{right:auto;left:-2px;justify-content:flex-start}.nv-win.er .nv-r{left:auto;right:-2px;justify-content:flex-end}
+.nv-l{right:calc(100% + 2px);justify-content:flex-end;padding-right:4px}.nv-r{left:calc(100% + 2px);justify-content:flex-start;padding-left:4px}
 .nv-yrs{position:absolute;left:0;right:0;bottom:0;height:18px;font:500 11px var(--f-mono);color:var(--ink-3)}.nv-yrs span{position:absolute;transform:translateX(-50%)}
 .att-nvh{margin:0}
 @media (max-width:640px){
@@ -2477,3 +2477,7 @@ details.dref > summary h2{font-size:var(--t-md,16px)}
 .rel-s .stbar{margin-left:8px}
 #count.rolling{position:relative;color:transparent}
 #count.rolling::after{content:attr(data-roll);position:absolute;left:0;top:0;white-space:nowrap;color:var(--cc)}
+/* 0.7.15 fixes: the strip's handles sit outside the window in a gutter of their own (never over each other, never over the window), the presets fit one row, the download row lines up with the rest */
+.att-ctl .btn{min-width:0}
+@media (max-width:640px){.att-ctl{flex-wrap:nowrap;gap:4px}.att-g{gap:4px}.att-ctl .btn.sm{padding-inline:9px}.att-menu>summary .att-sc,.att-menu>summary .att-co{display:none}.att-ctl .att-reset{margin-inline-start:0}}
+.att-fig > .fig-f.att-f{padding-inline:0;border-top:0;margin-top:0}

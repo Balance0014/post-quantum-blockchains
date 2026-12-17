@@ -57,6 +57,7 @@ test.describe('Lists in motion', () => {
   test('M1: a clicked chain row carries two names, once; the chain heading carries the same two; Back clears them and keeps the place', async ({ page, u }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto(u(''));
+    test.skip(!(await page.evaluate(() => 'startViewTransition' in document)), 'this browser has no view transitions: it just navigates');
     await page.evaluate(() => window.scrollTo(0, 500));
     const y = await page.evaluate(() => scrollY);
     const a = page.locator('#tbody tr.row a.nm').nth(2);

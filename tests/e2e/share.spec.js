@@ -369,7 +369,7 @@ const attPeak = (range, gran) => {
   const flagged = (k) => gran === 'm' ? [...flags].some((w) => w.slice(0, 7) === k) : flags.has(k);
   const full = (k) => gran === 'm' ? n.get(k) === new Date(Date.UTC(+k.slice(0, 4), +k.slice(5, 7), 0)).getUTCDate() : n.get(k) === 7;
   const keys = [...per.keys()].sort(), done = keys.filter(full), run = keys.filter((k) => !full(k)).pop();
-  const perN = gran === 'm' ? 12 : 52, inRange = range === 'all' ? done : done.slice(-(range === '2y' ? 2 : 5) * perN);
+  const perN = gran === 'm' ? 12 : 52, inRange = range === 'all' ? done : done.slice(-Math.round({ '1y': 1, '2y': 2, '5y': 5 }[range] * perN));
   const best = Math.max(...inRange.filter((k) => !flagged(k)).map((k) => per.get(k)));
   const running = run !== undefined && !flagged(run) && per.get(run) > best;
   return { n: running ? per.get(run) : best, running, key: running ? run : inRange.filter((k) => !flagged(k) && per.get(k) === best)[0], last, per, inRange, flagged };
@@ -462,7 +462,7 @@ test.describe('One Share button and one panel (0.7.13)', () => {
 
   // the attention chart: its own Share button in its header, the range and interval that are selected
   // 0.7.15: the interval follows the window (2 and 5 years by week, since 2018 by month), so a preset is the whole choice
-  for (const [range, gran, btnR, btnG] of [['2y', 'w', null, null], ['5y', 'w', '5y', null], ['all', 'm', 'all', null]]) {
+  for (const [range, gran, btnR, btnG] of [['1y', 'w', null, null], ['5y', 'w', '5y', null], ['all', 'm', 'all', null]]) {
     test(`Attention chart (${range}, by ${gran === 'w' ? 'week' : 'month'}): its Share button in the chart header; the picture, the text with its number, the link back to the same range, Change style`, async ({ page, u, lang }) => {
       await page.goto(u('attention/'));
       if (btnR) await page.locator(`.att-ctl [data-range="${btnR}"]`).click();
@@ -485,7 +485,7 @@ test.describe('One Share button and one panel (0.7.13)', () => {
       expect(texts.filter((x) => /Chinese|English|Other languages|英文|中文|其他语言/.test(x)).length, 'the key: three languages').toBe(3);
       expect(await page.evaluate(() => window.PQCards.foot.text), 'the footer is the address of the page').toBe(`balance0014.github.io/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}attention/`);
       expect(await page.evaluate(() => window.PQCards.cuts), 'nothing was cut').toEqual([]);
-      const hash = range !== '2y' ? `range=${range}` : '';
+      const hash = range !== '1y' ? `range=${range}` : '';
       expect(link).toBe(`${await page.locator('link[rel="canonical"]').getAttribute('href')}${hash ? '#v?' + hash : ''}`);
       expect(await savedPNG(page, pop)).toEqual([1200, 630]);
       // the link reopens the page at the same range and interval

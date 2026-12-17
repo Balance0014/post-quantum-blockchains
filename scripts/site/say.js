@@ -236,7 +236,7 @@ const PQSay = (() => {
        series, yr the year marks, at the busiest one */
     attc: (f) => {
       const mo = f.g === "m", dy = f.g === "d";
-      const R = f.r === "win" ? z(`${f.a} 到 ${f.b} 之间`, `between ${f.a} and ${f.b}`) : z({ "2y": "近 2 年里", "5y": "近 5 年里", all: `${f.y0} 年以来` }[f.r], { "2y": "in the last 2 years", "5y": "in the last 5 years", all: `since ${f.y0}` }[f.r]);
+      const R = f.r === "win" ? z(`${f.a} 到 ${f.b} 之间`, `between ${f.a} and ${f.b}`) : z({ "3m": "近 3 个月里", "1y": "近 1 年里", "2y": "近 2 年里", "5y": "近 5 年里", all: `${f.y0} 年以来` }[f.r], { "3m": "in the last 3 months", "1y": "in the last year", "2y": "in the last 2 years", "5y": "in the last 5 years", all: `since ${f.y0}` }[f.r]);
       const en = dy ? "day" : mo ? "month" : "week", one = z(dy ? "一天" : mo ? "一个月" : "一周", ""), thisZ = dy ? "这一天" : mo ? "这个月" : "这一周", key = [z("英文", "English"), z("中文", "Chinese"), z("其他语言", "Other languages")];
       const P = z(dy || mo ? f.d : `从 ${f.d} 起的一周`, dy || mo ? f.d : `the week of ${f.d}`), Pz = z(dy || mo ? f.d : `从 ${f.d} 起`, dy || mo ? f.d : `the week of ${f.d}`);
       const fig = { k: "lines", v: f.v, yr: f.yr, at: f.at, key };

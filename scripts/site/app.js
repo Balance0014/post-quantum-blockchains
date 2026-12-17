@@ -226,8 +226,8 @@ const UI = {
     at_sub: "",
     at_s1: "posts in those 7 days", at_s2: "against the 7 days before", at_s2s: (n) => `${n} in the 7 days before`, at_s3: "against the 52 weeks before", at_s3s: (n) => `average ${n} a week`,
     at_rank: (k, n, w) => `${k === 1 ? "Highest" : ordinal(k) + " highest"} of ${n} complete weeks since 2018 (week of ${w})`, at_rank_def: "Only complete Monday–Sunday weeks are ranked; the week in progress is not. Flagged weeks are left out.", at_mark: (d) => `7 days to ${d}`, at_run: (k) => `This week so far (day ${k} of 7)`,
-    at_ch: "Posts per week, by language", m_more: "Details", m_tl: { "rules": "Highest stage the sources prove; hidden keys stop at 2, own claims at 1.", "stage-evidence": "Stages 3 to 5 need node code, a release or chain data; an SDK or docs are not enough.", "categories": "Three categories from two facts: is the mainnet live, and was it post-quantum at launch.", "network": "Each chain's newest block is read every day; a chain with no recent block is marked.", "algorithms": "What each algorithm tag means, and how far each scheme is at NIST.", "evidence": "Only primary sources set stages 2 to 5; a project's own roadmap can support stage 1.", "xtalk": "Only quantum posts by people with a public role in the chain, each opened and checked.", "charts": "Every chart is drawn from the same data file; no number is typed by hand.", "coverage": "Top-200 coins with their own network, plus post-quantum chains and projects.", "updates": "A patrol runs every day; only a person changes a stage; rows are re-checked monthly.", "limits": "Rates what each protocol offers; wallets, exchanges and bridges are not rated." }, at_ch_m: "Posts per month, by language", at_gw: "By week", at_gm: "By month", at_month: (y, m) => `${MONTHS_EN[m - 1]} ${y}`, at_run_n: (k, n) => `This week (${k}/7 days): ${n}`, at_run_m: (k, d) => `This month, in progress (day ${k} of ${d})`, at_ctl: "Chart range and scale", at_r2: "2 years", at_r5: "5 years", at_rall: "Since 2018", at_lin: "Linear", at_log: "Log", at_ch_d: "Posts per day, by language", at_ch_w: "Posts per week, by language",
-    at_nv: "Time navigator: the whole history since 2018. Drag the ends to zoom in, drag the middle to move.", at_nv_l: "Start of the period shown", at_nv_r: "End of the period shown", at_nv_m: "Move the period shown", at_reset: "Reset", at_scale: "Scale", at_zoom: "Zoom the chart: drag the ends of the strip below",
+    at_ch: "Posts per week, by language", m_more: "Details", m_tl: { "rules": "Highest stage the sources prove; hidden keys stop at 2, own claims at 1.", "stage-evidence": "Stages 3 to 5 need node code, a release or chain data; an SDK or docs are not enough.", "categories": "Three categories from two facts: is the mainnet live, and was it post-quantum at launch.", "network": "Each chain's newest block is read every day; a chain with no recent block is marked.", "algorithms": "What each algorithm tag means, and how far each scheme is at NIST.", "evidence": "Only primary sources set stages 2 to 5; a project's own roadmap can support stage 1.", "xtalk": "Only quantum posts by people with a public role in the chain, each opened and checked.", "charts": "Every chart is drawn from the same data file; no number is typed by hand.", "coverage": "Top-200 coins with their own network, plus post-quantum chains and projects.", "updates": "A patrol runs every day; only a person changes a stage; rows are re-checked monthly.", "limits": "Rates what each protocol offers; wallets, exchanges and bridges are not rated." }, at_ch_m: "Posts per month, by language", at_gw: "By week", at_gm: "By month", at_month: (y, m) => `${MONTHS_EN[m - 1]} ${y}`, at_run_n: (k, n) => `This week (${k}/7 days): ${n}`, at_run_m: (k, d) => `This month, in progress (day ${k} of ${d})`, at_ctl: "Chart range and scale", at_r3m: "3 mo", at_r3m_l: "Last 3 months", at_r1y: "1 yr", at_r1y_l: "Last year", at_r5: "5 yr", at_r5_l: "Last 5 years", at_rall: "All", at_rall_l: "Since 2018", at_lin: "Linear", at_log: "Log", at_ch_d: "Posts per day, by language", at_ch_w: "Posts per week, by language",
+    at_nv: "Time navigator: the whole history since 2018. Drag the ends to zoom in, drag the middle to move.", at_nv_l: "Start of the period shown", at_nv_r: "End of the period shown", at_nv_m: "Move the period shown", at_reset: "Reset", at_scale: "Scale", at_zoom: "Drag the ends of the strip above to zoom; drag its middle to move.",
     at_ax: { d: "posts per day", w: "posts per week", m: "posts per month" },
     at_c_vs: { d: "vs the same day last week", w: "vs the week before", m: "vs the month before" }, at_c_unit: { d: "day", w: "week", m: "month" },
     at_c_hi: (d) => `The most since ${d}`, at_c_hi0: (y) => `The most since our data begins in ${y}`, at_c_x: (x, u) => `${x} times the average ${u} of the year before`,
@@ -356,7 +356,7 @@ const UI = {
     sf_exp: ["Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys", "Every mainnet account still signs with classical keys; post-quantum keys run only on a testnet", "Accounts that have not switched to post-quantum keys", ""],
     mk_open: "Make an image", mk_open_view: "Make an image of this list", mk_open_chain: "Make an image of this chain", mk_mine: "Make one for your coin",
     mk_eyebrow: "Share", mk_title: "Make an image", mk_lede: "The page address is printed on the image.",
-    mk_kind: "Style", mk_kinds: { chain: "One chain", number: "Big number", flash: "News", compare: "Compare 2–4", gov: "Government timeline", designer: "Designer", overview: "Overview", attention: "Attention chart" }, mk_range: "Range", mk_ranges: { "2y": "2 years", "5y": "5 years", all: "Since 2018" }, mk_gran: "Interval", mk_grans: { w: "By week", m: "By month" },
+    mk_kind: "Style", mk_kinds: { chain: "One chain", number: "Big number", flash: "News", compare: "Compare 2–4", gov: "Government timeline", designer: "Designer", overview: "Overview", attention: "Attention chart" }, mk_range: "Range", mk_ranges: { "3m": "3 months", "1y": "1 year", "2y": "2 years", "5y": "5 years", all: "Since 2018" }, mk_gran: "Interval", mk_grans: { w: "By week", m: "By month" },
     mk_dz: "Designer", mk_dz_pick: "Type a name, then pick it", mk_dz_on: (n, a) => `Chosen: ${n}${a ? ` · ${a}` : ""}`, mk_dz_none: "No designer by that name: pick one from the list",
     mk_group: "Group by", mk_groups: { stage: "Stage", fam: "Signature family", use: "Usable today", cat: "Native or upgrading" },
     mk_num: "Number", mk_flash: "Which item", mk_flash_none: "No stage change in the last 30 days and no new progress in the last 7.", mk_fl_g: { stage: "Stage change", event: "New progress" },
@@ -585,8 +585,8 @@ const UI = {
     at_sub: "",
     at_s1: "这 7 天的帖子", at_s2: "比前 7 天", at_s2s: (n) => `前 7 天 ${n} 条`, at_s3: "比此前 52 周的周均", at_s3s: (n) => `平均每周 ${n} 条`,
     at_rank: (k, n, w) => `在 2018 年以来 ${n} 个完整周中排第 ${k}（${w} 当周）`, at_rank_def: "只给完整的周（周一到周日）排名，进行中的周不排；标记周不计。", at_mark: (d) => `截至 ${d} 的 7 天`, at_run: (k) => `本周至今（第 ${k}/7 天）`,
-    at_ch: "每周帖子数，按语言分", m_more: "细节", m_tl: { "rules": "按出处能证明的最高阶段评；只藏公钥的最高阶段 2，只有项目自述的最高阶段 1。", "stage-evidence": "阶段 3 到 5 要节点代码、发布版本或链上数据，SDK 和文档不够。", "categories": "三类只看两件事：主网上线没有，上线时是不是默认抗量子。", "network": "每天查一次各链的最新区块，近期没有新块的会标出来。", "algorithms": "每个算法标签的意思，和各方案在 NIST 走到哪一步。", "evidence": "阶段 2 到 5 只看原始出处；核心团队的路线图可支撑阶段 1。", "xtalk": "只收和这条链有公开关系的人谈量子的帖子，每条都打开核对。", "charts": "所有图表都从同一份数据画出，没有手写数字。", "coverage": "前 200 名里自带网络的币，加上抗量子链和项目。", "updates": "每天自动巡查；阶段只由人改；每月按出处逐行复核。", "limits": "只看协议层，不评钱包、交易所和跨链桥。" }, at_ch_m: "每月帖子数，按语言分", at_gw: "按周", at_gm: "按月", at_month: (y, m) => `${y} 年 ${m} 月`, at_run_n: (k, n) => `本周第 ${k}/7 天：${n} 条，未画`, at_run_m: (k, d) => `本月进行中（第 ${k}/${d} 天）`, at_ctl: "图表范围和刻度", at_r2: "近 2 年", at_r5: "近 5 年", at_rall: "2018 年起", at_lin: "线性", at_log: "对数", at_ch_d: "每天帖子数，按语言分", at_ch_w: "每周帖子数，按语言分",
-    at_nv: "时间轴：2018 年以来的全部历史。拖两端放大，拖中间平移。", at_nv_l: "所选时段的起点", at_nv_r: "所选时段的终点", at_nv_m: "平移所选时段", at_reset: "复原", at_scale: "刻度", at_zoom: "放大图表：拖下面这条的两端",
+    at_ch: "每周帖子数，按语言分", m_more: "细节", m_tl: { "rules": "按出处能证明的最高阶段评；只藏公钥的最高阶段 2，只有项目自述的最高阶段 1。", "stage-evidence": "阶段 3 到 5 要节点代码、发布版本或链上数据，SDK 和文档不够。", "categories": "三类只看两件事：主网上线没有，上线时是不是默认抗量子。", "network": "每天查一次各链的最新区块，近期没有新块的会标出来。", "algorithms": "每个算法标签的意思，和各方案在 NIST 走到哪一步。", "evidence": "阶段 2 到 5 只看原始出处；核心团队的路线图可支撑阶段 1。", "xtalk": "只收和这条链有公开关系的人谈量子的帖子，每条都打开核对。", "charts": "所有图表都从同一份数据画出，没有手写数字。", "coverage": "前 200 名里自带网络的币，加上抗量子链和项目。", "updates": "每天自动巡查；阶段只由人改；每月按出处逐行复核。", "limits": "只看协议层，不评钱包、交易所和跨链桥。" }, at_ch_m: "每月帖子数，按语言分", at_gw: "按周", at_gm: "按月", at_month: (y, m) => `${y} 年 ${m} 月`, at_run_n: (k, n) => `本周第 ${k}/7 天：${n} 条，未画`, at_run_m: (k, d) => `本月进行中（第 ${k}/${d} 天）`, at_ctl: "图表范围和刻度", at_r3m: "3 个月", at_r3m_l: "近 3 个月", at_r1y: "1 年", at_r1y_l: "近 1 年", at_r5: "5 年", at_r5_l: "近 5 年", at_rall: "全部", at_rall_l: "2018 年起", at_lin: "线性", at_log: "对数", at_ch_d: "每天帖子数，按语言分", at_ch_w: "每周帖子数，按语言分",
+    at_nv: "时间轴：2018 年以来的全部历史。拖两端放大，拖中间平移。", at_nv_l: "所选时段的起点", at_nv_r: "所选时段的终点", at_nv_m: "平移所选时段", at_reset: "复原", at_scale: "刻度", at_zoom: "拖上面这条的两端放大，拖中间平移。",
     at_ax: { d: "每天帖子数", w: "每周帖子数", m: "每月帖子数" },
     at_c_vs: { d: "对比上周同一天", w: "对比前一周", m: "对比前一个月" }, at_c_unit: { d: "天", w: "周", m: "月" },
     at_c_hi: (d) => `${d}以来最多`, at_c_hi0: (y) => `${y} 年有数据以来最多`, at_c_x: (x, u) => `是前一年平均每${u}的 ${x} 倍`,
@@ -715,7 +715,7 @@ const UI = {
     sf_exp: ["主网所有账户仍用传统签名", "主网所有账户仍用传统签名", "主网所有账户仍用传统签名", "主网所有账户仍用传统签名；抗量子密钥只在测试网上跑", "没有换成抗量子密钥的账户", ""],
     mk_open: "做一张图", mk_open_view: "把这份清单做成图", mk_open_chain: "给这条链做一张图", mk_mine: "给你的币也做一张",
     mk_eyebrow: "分享", mk_title: "做一张图", mk_lede: "图上会印上本页网址。",
-    mk_kind: "样式", mk_kinds: { chain: "单条链", number: "大数字", flash: "快讯", compare: "对比 2–4 条", gov: "政府时间表", designer: "设计者", overview: "总览", attention: "关注度曲线" }, mk_range: "时间范围", mk_ranges: { "2y": "近 2 年", "5y": "近 5 年", all: "2018 年起" }, mk_gran: "统计单位", mk_grans: { w: "按周", m: "按月" },
+    mk_kind: "样式", mk_kinds: { chain: "单条链", number: "大数字", flash: "快讯", compare: "对比 2–4 条", gov: "政府时间表", designer: "设计者", overview: "总览", attention: "关注度曲线" }, mk_range: "时间范围", mk_ranges: { "3m": "近 3 个月", "1y": "近 1 年", "2y": "近 2 年", "5y": "近 5 年", all: "2018 年起" }, mk_gran: "统计单位", mk_grans: { w: "按周", m: "按月" },
     mk_dz: "设计者", mk_dz_pick: "输入名字，再从列表里选", mk_dz_on: (n, a) => `已选：${n}${a ? ` · ${a}` : ""}`, mk_dz_none: "没有这个名字的设计者，请从列表里选",
     mk_group: "分组", mk_groups: { stage: "阶段", fam: "签名家族", use: "今天能不能用", cat: "原生还是升级中" },
     mk_num: "数字", mk_flash: "哪一条", mk_flash_none: "近 30 天没有阶段变化，近 7 天也没有新进展。", mk_fl_g: { stage: "阶段变化", event: "新进展" },
@@ -4103,7 +4103,7 @@ function attChart(rows, eps, log, Wd = 720, gran = "w", l7on = true) {
     const sel = months.filter((d) => step >= 12 ? +d.slice(5, 7) === 1 && (+d.slice(0, 4)) % (step / 12) === 0 : (ym(d) % step) === 0);
     xt = sel.map((d) => [d, step >= 12 ? d.slice(0, 4) : lab(d, +d.slice(5, 7) === 1 || d === sel[0])]);
   }
-  xt = xt.filter(([d]) => { const q = pos(d) / Math.max(rows.length - 1, 1); return q >= 0 && q <= 1 && ml + q * iw < Wd - mr - capW - 14; });
+  xt = xt.filter(([d, t]) => { const q = pos(d) / Math.max(rows.length - 1, 1), half = [...t].reduce((n, ch) => n + (/[\u3000-\u9fff]/.test(ch) ? 11 : 6.6), 0) / 2; return q >= 0 && q <= 1 && ml + q * iw + half < Wd - mr - capW - 8; });
   /* flags closer than a flag's width are spread sideways, each with a leader to its week, so every one stays readable and tappable */
   const fl = eps.filter((e) => ek(e) in idx).map((e) => ({ e, i: idx[ek(e)], X: x(idx[ek(e)]) }));
   fl.forEach((f, k) => { f.cx = Math.max(f.X, k ? fl[k - 1].cx + 23 : ml + 12); }); /* the first flag stays clear of the y-axis labels */
@@ -4206,14 +4206,14 @@ function renderAttention() {
   const A = D.att, S = A.last7, wk = (w) => L("at_week")(fmtDate(w));
   const all = A.weeks, eps = A.episodes, up = S.vs_prev7_pct >= 0, pc = N0(Math.abs(S.vs_prev7_pct)), x52 = S.vs_52w_avg_x.toFixed(2);
   const stat = (v, l, s) => `<div class="card"><b>${v}</b><span>${esc(l)}</span>${s ? `<span class="note-small">${esc(s)}</span>` : ""}</div>`;
-  const st = { range: "2y", log: false }, st0 = { ...st };
+  const st = { range: "1y", log: false }, st0 = { ...st };
   /* 0.7.15: the chart shows a window of days, not a range and an interval. A preset (2 years, 5 years, all) is a window; the strip
      under the chart moves and resizes it; the interval follows the window (days up to about 5 months, weeks up to 5 years, months
      beyond). The week still running is not drawn on the weekly chart (the 7-day dot says it); the running month is dashed. */
   const DAY = 864e5, dn = (d) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)) / DAY, iso = (n) => new Date(n * DAY).toISOString().slice(0, 10);
   const START = A.start, END = A.end, N0d = dn(START), N1d = dn(END), SPAN = N1d - N0d, MINW = 13;
-  const PRESET = { "2y": [iso(N1d - 729), END], "5y": [iso(N1d - 1825), END], all: [START, END] };
-  let win = PRESET["2y"].slice(), daily = null;
+  const PRESET = { "3m": [iso(N1d - 90), END], "1y": [iso(N1d - 364), END], "5y": [iso(N1d - 1825), END], all: [START, END] }, LEGACY = { "2y": [iso(N1d - 729), END] }; /* range=2y in an older link still opens the last two years (no button is lit) */
+  let win = PRESET["1y"].slice(), daily = null;
   const wk52 = all.filter((r) => r[5]), sum3 = (r) => r[1] + r[2] + r[3];
   const granOf = (w) => { const n = dn(w[1]) - dn(w[0]) + 1; return n <= 150 ? (daily ? "d" : "w") : n <= 2000 ? "w" : "m"; };
   const rowsOf = (g, w) => g === "d" ? daily.filter((r) => r[0] >= w[0] && r[0] <= w[1]) : g === "m" ? A.months.filter((r) => r[0] >= w[0].slice(0, 7) && r[0] <= w[1].slice(0, 7)) : wk52.filter((r) => r[0] >= w[0] && r[0] <= w[1]);
@@ -4221,17 +4221,17 @@ function renderAttention() {
   const g0 = granOf(win), rs0 = rowsOf(g0, win);
   /* the peaks that have a sourced event, numbered in order; a peak with none has no number (the line under the list names them) */
   const eps2 = eps.filter((e) => e.events.length).map((e, k) => ({ ...e, n: k + 1 }));
-  const btn = (k, v, t) => `<button type="button" class="btn sm" data-${k}="${v}" aria-pressed="${String(st[k]) === String(v)}">${esc(t)}</button>`;
+  const btn = (k, v, t, aria) => `<button type="button" class="btn sm" data-${k}="${v}"${aria ? ` aria-label="${esc(aria)}"` : ""} aria-pressed="${String(st[k]) === String(v)}">${esc(t)}</button>`;
   const pctX = (d) => ((dn(d) - N0d) / SPAN * 100).toFixed(3);
   const navArea = (() => { const v = all.map((r) => [dn(r[0]), Math.sqrt(sum3(r))]), mx = Math.max(...v.map((x) => x[1]), 1);
     return `M0,40L${v.map(([t, x]) => `${((t - N0d) / SPAN * 1000).toFixed(1)},${(40 - x / mx * 37).toFixed(1)}`).join("L")}L1000,40Z`; })();
   const navYears = (() => { const o = []; for (let y = +START.slice(0, 4) + 1; y <= +END.slice(0, 4); y++) if (y % 2 === 0) o.push(`<span style="left:${pctX(`${y}-01-01`)}%">${y}</span>`); return o.join(""); })();
-  const navHTML = `<div class="att-nav" id="att-nav"><svg viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="${navArea}"/></svg>
+  const navHTML = `<div class="att-nav" id="att-nav"><div class="nv-tr"><svg viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="${navArea}"/></svg>
     <div class="nv-dim nv-dl" style="width:${pctX(win[0])}%"></div><div class="nv-dim nv-dr" style="width:${(100 - pctX(win[1])).toFixed(3)}%"></div>
-    <div class="nv-win" tabindex="0" role="group" aria-label="${esc(L("at_nv_m"))}" style="left:${pctX(win[0])}%;width:${Math.max(pctX(win[1]) - pctX(win[0]), .3).toFixed(3)}%">
+    <div class="nv-win" tabindex="0" role="group" aria-label="${esc(L("at_nv_m"))}" style="left:min(${pctX(win[0])}%, calc(100% - 10px));width:${Math.max(pctX(win[1]) - pctX(win[0]), .3).toFixed(3)}%">
       <button type="button" class="nv-h nv-l" role="slider" aria-label="${esc(L("at_nv_l"))}" aria-valuemin="0" aria-valuemax="${SPAN}" aria-valuenow="${dn(win[0]) - N0d}" aria-valuetext="${esc(fmtDate(win[0]))}"><i></i></button>
       <button type="button" class="nv-h nv-r" role="slider" aria-label="${esc(L("at_nv_r"))}" aria-valuemin="0" aria-valuemax="${SPAN}" aria-valuenow="${dn(win[1]) - N0d}" aria-valuetext="${esc(fmtDate(win[1]))}"><i></i></button></div>
-    <div class="nv-yrs" aria-hidden="true">${navYears}</div></div>`;
+    <div class="nv-yrs" aria-hidden="true">${navYears}</div></div></div>`;
   /* an event: what happened, its primary source and the quoted line */
   const evHTML = (x) => `<p>${esc(x.what)}${SEP(x.what)}${srcRow(x.url)}</p>${x.quote ? `<blockquote class="att-quote" lang="en">${lang === "zh" ? `<span class="q-src" lang="zh">原文</span>` : ""}“${esc(x.quote)}”</blockquote>` : ""}`;
   const row = (id, n, d, body, q) => `<li${id ? ` id="${id}"` : ""} class="att-ev"><span class="att-n mono${typeof n === "number" ? "" : /^<i/.test(n) ? " fl" : " now"}">${n}</span><div class="att-ev-b"><span class="note-small mono">${esc(fmtDate(d))}</span>${body}${q ? `<p class="note-small">${esc(q)}</p>` : ""}</div></li>`;
@@ -4259,9 +4259,9 @@ function renderAttention() {
   put("app", () => `<div class="page att">
     <section class="issue"><h1>${esc(L("at_h")(fmtDate(S.to)))}</h1><p class="att-risk">${esc(L("at_risk"))}${M.spot_check ? info(M.spot_check, L("at_sc_h")) : ""}</p></section>
     <div class="stat att-stats">${stat(N0(S.all), L("at_s1"), L("at_cmp")(fmtDate(S.from), fmtDate(S.to)))}${stat(`<span class="chg ${up ? "up" : "down"}">${up ? "+" : "−"}${pc}%</span>`, L("at_s2"), L("at_s2s")(N0(S.prev7)))}${stat(`${x52}×`, L("at_s3"), L("at_s3s")(N0(S.avg52)))}${rk ? `<div class="card"><b>#${rk}</b><span>${esc(rkLine)}${info(L("at_rank_def"), rkLine)}</span></div>` : ""}</div>
-    <section class="card att-fig" aria-labelledby="att-ch"><div class="att-fig-h"><div class="att-hd"><h2 id="att-ch">${esc(L("at_ch"))}</h2><span class="fig-sh att-sh">${shareMenu({ ...attShareOpts({ rs: rs0, g: g0, range: "2y", win }), label: L("sh_page"), live: true })}</span></div>
-      <div class="att-ctl" role="group" aria-label="${esc(L("at_ctl"))}"><span class="att-g">${btn("range", "2y", L("at_r2"))}${btn("range", "5y", L("at_r5"))}${btn("range", "all", L("at_rall"))}</span><button type="button" class="btn sm att-reset" data-reset hidden>${esc(L("at_reset"))}</button>
-        <details class="att-menu"><summary class="btn sm" aria-label="${esc(L("at_scale"))}">${esc(L("at_scale"))}${CO()}<span class="att-sc">${esc(L("at_lin"))}</span>${ICON_CHEV}</summary><div class="att-menu-b">${btn("log", "false", L("at_lin"))}${btn("log", "true", L("at_log"))}</div></details></div></div>
+    <section class="card att-fig" aria-labelledby="att-ch"><div class="att-fig-h"><div class="att-hd"><h2 id="att-ch">${esc(L("at_ch"))}</h2><span class="fig-sh att-sh">${shareMenu({ ...attShareOpts({ rs: rs0, g: g0, range: "1y", win }), label: L("sh_page"), live: true })}</span></div>
+      <div class="att-ctl" role="group" aria-label="${esc(L("at_ctl"))}"><span class="att-g">${btn("range", "3m", L("at_r3m"), L("at_r3m_l"))}${btn("range", "1y", L("at_r1y"), L("at_r1y_l"))}${btn("range", "5y", L("at_r5"), L("at_r5_l"))}${btn("range", "all", L("at_rall"), L("at_rall_l"))}</span><button type="button" class="btn sm att-reset" data-reset hidden>${esc(L("at_reset"))}</button>
+        <details class="att-menu"><summary class="btn sm" aria-label="${esc(L("at_scale"))}">${esc(L("at_scale"))}<span class="att-co">${CO()}</span><span class="att-sc">${esc(L("at_lin"))}</span>${ICON_CHEV}</summary><div class="att-menu-b">${btn("log", "false", L("at_lin"))}${btn("log", "true", L("at_log"))}</div></details></div></div>
       <p class="att-key">${[["en", "at_en"], ["zh", "at_zh"], ["other", "at_other"]].map(([k, t]) => `<span><i style="background:${ATT_C[k]}"></i>${esc(L(t))}</span>`).join("")}<span class="att-k-flagw"${rs0.some((r) => r[6]) ? "" : " hidden"}><i class="att-k-flag"></i>${esc(L("at_k_flag"))}${info(L("at_ch_note")(R.peak_ratio, N0(R.peak_min)), L("at_k_flag"))}</span><span class="att-k-runl" hidden><i class="att-k-run"></i><span></span></span></p>
       <div class="att-chart" id="att-chart" data-gran="${g0}" data-n="${rs0.length}">${attChart(rs0, eps2, false, 720, g0, true)}<div class="att-tip" id="att-tip" data-idle>${esc(L("at_c_idle")[g0])}</div></div>
       ${navHTML}
@@ -4299,9 +4299,8 @@ function renderAttention() {
     daily = j.days.map((x) => { const mo = iso(dn(x.date) - (new Date(dn(x.date) * DAY).getUTCDay() + 6) % 7); return [x.date, x.en, x.zh, x.other, null, 1, f[mo] ? mo : 0]; });
     if (granOf(win) === "d") draw(); }).catch(() => { dailyP = null; }));
   const navSet = () => { const a = +pctX(win[0]), b = +pctX(win[1]), W = nav.clientWidth;
-    winEl.style.left = a + "%"; winEl.style.width = Math.max(b - a, .3) + "%"; nav.querySelector(".nv-dl").style.width = a + "%"; nav.querySelector(".nv-dr").style.width = 100 - b + "%";
-    winEl.classList.toggle("el", a / 100 * W < 46); winEl.classList.toggle("er", (100 - b) / 100 * W < 46);
-    for (const [h, d] of [[hl, win[0]], [hr, win[1]]]) { h.setAttribute("aria-valuenow", dn(d) - N0d); h.setAttribute("aria-valuetext", fmtDate(d)); } };
+    winEl.style.left = `min(${a}%, calc(100% - 10px))`; winEl.style.width = Math.max(b - a, .3) + "%"; nav.querySelector(".nv-dl").style.width = a + "%"; nav.querySelector(".nv-dr").style.width = 100 - b + "%";
+        for (const [h, d] of [[hl, win[0]], [hr, win[1]]]) { h.setAttribute("aria-valuenow", dn(d) - N0d); h.setAttribute("aria-valuetext", fmtDate(d)); } };
   /* the tip: one card (cardHTML) for the week, month or day under the pointer, finger or arrow key */
   const full = (g) => g === "d" ? daily : g === "w" ? wk52 : A.months, idxCache = {};
   const idxOf = (g, d) => { const S = full(g); if (!idxCache[g] || idxCache[g].n !== S.length) { const m = new Map(); S.forEach((x, i) => m.set(x[0], i)); idxCache[g] = { m, n: S.length }; } return idxCache[g].m.get(d); };
@@ -4349,35 +4348,36 @@ function renderAttention() {
     const rt = runTxt(rs, g), rk = document.querySelector(".att-k-runl"); rk.hidden = !rt; rk.querySelector("span").textContent = rt;
     const pr = presetOf(); ctl.querySelectorAll("[data-range]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.range === pr)));
     ctl.querySelectorAll("[data-log]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.log === String(st.log)))); ctl.querySelector(".att-sc").textContent = L(st.log ? "at_log" : "at_lin");
-    ctl.querySelector("[data-reset]").hidden = pr === "2y" && !st.log; navSet(); };
+    ctl.querySelector("[data-reset]").hidden = pr === "1y" && !st.log; navSet(); };
   /* a window from days: keeps it inside the data and at least 14 days wide; false when it did not change */
   const setWin = (a, b) => { a = Math.round(a); b = Math.round(b); if (b > N1d) { a -= b - N1d; b = N1d; } if (a < N0d) { b += N0d - a; a = N0d; }
     if (b - a < MINW) { b = Math.min(N1d, a + MINW); a = Math.max(N0d, b - MINW); }
     const w = [iso(a), iso(b)]; if (same(w, win)) return false; win = w; if (b - a + 1 <= 150) loadDaily(); draw(); return true; };
-  const setPreset = (k) => setWin(dn(PRESET[k][0]), dn(PRESET[k][1]));
-  const commit = (e, quiet) => { const k = presetOf(); VSTEP.setAll([["range", k || null, "2y"], ["win", k ? null : win[0] + "_" + win[1], null]], e, quiet); };
+  const setPreset = (k) => { const w = PRESET[k] || LEGACY[k] || PRESET["1y"]; return setWin(dn(w[0]), dn(w[1])); };
+  const commit = (e, quiet) => { const k = presetOf(); VSTEP.setAll([["range", k || null, "1y"], ["win", k ? null : win[0] + "_" + win[1], null]], e, quiet); };
   ctl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.range) { loadDaily(); if (!setPreset(b.dataset.range)) draw(); commit(e); }
     else if (b.dataset.log) { st.log = b.dataset.log === "true"; draw(); VSTEP.set("log", st.log, st0.log, e); ctl.querySelector(".att-menu").open = false; }
-    else if (b.hasAttribute("data-reset")) { st.log = false; setPreset("2y"); draw(); VSTEP.setAll([["range", null], ["win", null], ["log", null]], e); } });
+    else if (b.hasAttribute("data-reset")) { st.log = false; setPreset("1y"); draw(); VSTEP.setAll([["range", null], ["win", null], ["log", null]], e); } });
   /* the strip: drag an end to zoom, the middle to move, or press anywhere on it to centre the window there. touch-action pan-y keeps the page scrolling up and down */
   let drag = null, px0 = null, raf = 0, pushOk = true, pushT = 0;
-  nav.addEventListener("pointerdown", (e) => { loadDaily(); const h = e.target.closest(".nv-h"), r = nav.getBoundingClientRect(), a = dn(win[0]), b = dn(win[1]), day = N0d + (e.clientX - r.left) / r.width * SPAN;
+  nav.addEventListener("pointerdown", (e) => { loadDaily(); const h = e.target.closest(".nv-h"), r = nav.querySelector(".nv-tr").getBoundingClientRect(), a = dn(win[0]), b = dn(win[1]), day = N0d + (e.clientX - r.left) / r.width * SPAN;
     let kind = h ? (h.classList.contains("nv-l") ? "l" : "r") : e.target.closest(".nv-win") ? "m" : "j"; const w0 = win.slice();
     if (kind === "j") { setWin(day - (b - a) / 2, day + (b - a) / 2); kind = "m"; }
     drag = { kind, x0: e.clientX, a0: dn(win[0]), b0: dn(win[1]), w: r.width, id: e.pointerId, w0 }; try { nav.setPointerCapture(e.pointerId); } catch (x) { /* a synthetic press */ } });
-  nav.addEventListener("pointermove", (e) => { if (!drag || e.pointerId !== drag.id) return; px0 = e.clientX; if (raf) return;
-    raf = requestAnimationFrame(() => { raf = 0; if (!drag) return; const dd = (px0 - drag.x0) / drag.w * SPAN; let a = drag.a0, b = drag.b0;
-      if (drag.kind === "l") a = Math.max(N0d, Math.min(a + dd, b - MINW)); else if (drag.kind === "r") { b = Math.min(N1d, Math.max(b + dd, a + MINW)); if (N1d - b < 6) b = N1d; } else { a += dd; b += dd; if (N1d - b < 6 && N1d - b >= 0) { a += N1d - b; b = N1d; } }
-      setWin(a, b); }); });
-  const endDrag = (e) => { if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; if (!same(d.w0, win) && e.type === "pointerup") commit(e); };
+  const applyDrag = () => { raf = 0; if (!drag) return; const dd = (px0 - drag.x0) / drag.w * SPAN; let a = drag.a0, b = drag.b0;
+    if (drag.kind === "l") a = Math.max(N0d, Math.min(a + dd, b - MINW)); else if (drag.kind === "r") { b = Math.min(N1d, Math.max(b + dd, a + MINW)); if (N1d - b < 6) b = N1d; } else { a += dd; b += dd; if (N1d - b < 6 && N1d - b >= 0) { a += N1d - b; b = N1d; } }
+    setWin(a, b); };
+  nav.addEventListener("pointermove", (e) => { if (!drag || e.pointerId !== drag.id) return; px0 = e.clientX; if (!raf) raf = requestAnimationFrame(applyDrag); });
+  /* the last move is applied before the drag ends: a quick flick must not lose its final position */
+  const endDrag = (e) => { if (!drag || e.pointerId !== drag.id) return; if (raf) { cancelAnimationFrame(raf); applyDrag(); } const d = drag; drag = null; if (!same(d.w0, win) && e.type === "pointerup") commit(e); };
   nav.addEventListener("pointerup", endDrag); nav.addEventListener("pointercancel", endDrag);
   nav.addEventListener("focusin", loadDaily);
   nav.addEventListener("keydown", (e) => { const h = e.target.closest(".nv-h"), d = { ArrowLeft: -1, ArrowRight: 1, ArrowDown: -1, ArrowUp: 1 }[e.key]; if (!d || !(h || e.target === winEl)) return; e.preventDefault(); loadDaily();
     const a = dn(win[0]), b = dn(win[1]), mv = d * (b - a + 1 > 150 ? 7 : 1) * (e.shiftKey ? 4 : 1);
     if (h === hl) setWin(Math.max(N0d, Math.min(a + mv, b - MINW)), b); else if (h === hr) setWin(a, Math.min(N1d, Math.max(b + mv, a + MINW))); else setWin(a + mv, b + mv);
     commit(e, !pushOk); pushOk = false; clearTimeout(pushT); pushT = setTimeout(() => { pushOk = true; }, 900); });
-  VSTEP.bind("range", "2y", (v) => { setPreset(PRESET[v] ? v : "2y"); });
+  VSTEP.bind("range", "1y", (v) => { setPreset(v); });
   VSTEP.bind("win", "", (v) => { const m = /^(\d{4}-\d\d-\d\d)_(\d{4}-\d\d-\d\d)$/.exec(v || ""); if (m && dn(m[1]) < dn(m[2])) { setWin(dn(m[1]), dn(m[2])); } });
   VSTEP.bind("log", "false", (v) => { st.log = v === "true"; draw(); });
   const wkb = document.getElementById("att-wiki"); if (wkb) wikiTip(wkb);
@@ -4388,12 +4388,12 @@ function renderAttention() {
    first year of data) and the interval (week or month), the complete weeks or months only. The facts (say.js "attc") say the
    busiest week or month with its number; the drawing is cards.js "lines". The link reopens the page at the same choices
    (#v?range=5y&gran=m, which the page reads: VSTEP). The image maker takes the same two choices (k=attention&r=5y&i=m). */
-const ATT_RANGES = ["2y", "5y", "all"], ATT_GRANS = ["w", "m"];
+const ATT_RANGES = ["3m", "1y", "2y", "5y", "all"], ATT_GRANS = ["w", "m"];
 const attSeries = () => D.att ? { weeks: D.att.weeks, months: D.att.months } : D.attc;
 /* the complete weeks or months in the range chosen, and the period still running (a week or month not over, with the data it has so far) */
 function attRows(range, gran) {
   const S = attSeries(), all = gran === "m" ? S.months : S.weeks, per = gran === "m" ? 12 : 52, src = all.filter((r) => r[5]);
-  return { rows: range === "all" ? src : src.slice(-(range === "2y" ? 2 : 5) * per), run: all.filter((r) => !r[5]).pop() || null };
+  return { rows: range === "all" ? src : src.slice(-Math.round({ "3m": .25, "1y": 1, "2y": 2, "5y": 5 }[range] * per)), run: all.filter((r) => !r[5]).pop() || null };
 }
 function attFacts(range, gran) { const { rows, run } = attRows(range, gran); return attFactsOf(rows, run, range, gran); }
 /* the facts of a window: done the complete periods in it, run the period still running (a month), range the preset's name or "win" with win its two days */
@@ -4410,7 +4410,7 @@ function attFactsOf(done, run, range, gran, win) {
     v: rs.map((r) => [r[1], r[2], r[3]]), yr: rs.reduce((o, r, i) => { const y = r[0].slice(0, 4); if (!o.length || o[o.length - 1][1] !== y) o.push([i, y]); return o; }, []) };
 }
 /* the address of a chart window: a preset by name, a window by its two days */
-const attLink = (range, win) => { const q = range === "2y" ? [] : range ? [`range=${range}`] : win && win.length === 2 ? [`win=${win[0]}_${win[1]}`] : []; return `${D.site_url}attention/${q.length ? "#v?" + q.join("&") : ""}`; };
+const attLink = (range, win) => { const q = range === "1y" ? [] : range ? [`range=${range}`] : win && win.length === 2 ? [`win=${win[0]}_${win[1]}`] : []; return `${D.site_url}attention/${q.length ? "#v?" + q.join("&") : ""}`; };
 /* o: rs the rows drawn, g their interval (d, w, m), range the preset's name or "" for a window of the reader's own, win its two days */
 const attShareOpts = (o) => { const done = o.rs.filter((r) => r[5]), last = o.rs[o.rs.length - 1], run = last && !last[5] ? last : null, f = attFactsOf(done, run, o.range || "win", o.g, o.win);
   return { id: "att", date: D.asof, url: attLink(o.range, o.win), say: PQSay.of(f).post, job: { kind: "attention", size: "og", path: "attention/", f }, make: `k=attention&r=${o.range || "2y"}&i=${o.g === "m" ? "m" : "w"}`, fn: `post-quantum-attention-${o.range || "window"}-${o.g}${lang === "zh" ? "-zh" : ""}`, ms: "attention" }; };
