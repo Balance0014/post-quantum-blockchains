@@ -261,6 +261,7 @@ const UI = {
     nav_about: "About", nav_disc: "Disclaimer", brand_name: "Post-Quantum Blockchains",
     nav_designers: "Signature standards and designers", nav_official: "Government deadlines", f_h2: "Reference and data",
     ng: { tracker: "Tracker", updates: "Latest", research: "Research", about: "Project" }, ng_chains: "All chains", ng_timeline: "Mainnet timeline", ng_data: "Data",
+    fd_t: "Search chains and pages", fd_ph: "Coin name, ticker or page", fd_close: "Close", fd_keys: "↑ ↓ to choose · Enter to open · Esc to close", fd_page: "Page", fd_pages: "Pages", fd_chains: "Chains", fd_big: "Largest chains", fd_wait: "Loading the list", fd_none: "No results", fd_n: (n) => `${n} results`,
     cons_label: "Consensus", issue_label: "Issuance", cap_label: "Max supply",
     burn_label: "Burning", burn_kv: {}, cap_none: "No maximum", cap_approx: "About ", cap_unver: "Not verified", cap_about: () => "", econ_note: "Sources disagree",
     econ_src: (h, d) => `Source: ${h}${d ? ` · supply data checked ${d}` : ""}`,
@@ -610,6 +611,7 @@ const UI = {
     nav_about: "关于我们", nav_disc: "免责声明", brand_name: "抗量子区块链进度表",
     nav_designers: "签名算法和设计者", nav_official: "政府期限", f_h2: "资料和数据",
     ng: { tracker: "进度表", updates: "最新", research: "研究资料", about: "项目" }, ng_chains: "全部链", ng_timeline: "主网时间线", ng_data: "数据",
+    fd_t: "搜索链和页面", fd_ph: "输入币名、代码或页面名", fd_close: "关闭", fd_keys: "↑ ↓ 选择 · 回车打开 · Esc 关闭", fd_page: "页面", fd_pages: "页面", fd_chains: "链", fd_big: "市值最大的链", fd_wait: "正在加载列表", fd_none: "没有结果", fd_n: (n) => `${n} 条结果`,
     cons_label: "共识机制", issue_label: "发行方式", cap_label: "最大供应量",
     burn_label: "销毁机制", burn_kv: { true: "有", false: "无" }, cap_none: "无上限", cap_approx: "约 ", cap_unver: "未核实", cap_about: (s, exact) => `（${exact ? "" : "约 "}${s}）`, econ_note: "出处不一致",
     econ_src: (h, d) => `出处：${h}${d ? ` · 供应数据核对 ${d}` : ""}`,
@@ -1458,10 +1460,10 @@ const keysOf = (c) => c._keys || (c._keys = [c.name, c.zh_name, c.ticker, c.id, 
 /* a chain's line: native (post-quantum from the start, launched or not) or upgrading */
 const lineTag = (c) => `<span class="ln ${c.category === "needs_upgrade" ? "up" : "nat"}">${esc(L(c.category === "needs_upgrade" ? "ln_up" : "ln_nat"))}</span>`;
 /* "did you mean": the names closest to a query that matched nothing */
-function suggest(q) {
+function suggest(q, cs) {
   const n = norm(q);
   if (n.length < 2) return [];
-  return D.chains.map((c) => [c, Math.min(...keysOf(c).map((k) => Math.min(editDist(n, k, 3), k.length > n.length ? editDist(n, k.slice(0, n.length), 3) : 9)))])
+  return (cs || D.chains).map((c) => [c, Math.min(...keysOf(c).map((k) => Math.min(editDist(n, k, 3), k.length > n.length ? editDist(n, k.slice(0, n.length), 3) : 9)))])
     .filter(([, d]) => d <= Math.min(3, Math.max(1, Math.floor(n.length / 3)))).sort((a, b) => a[1] - b[1] || (a[0].rank || 999) - (b[0].rank || 999)).slice(0, 3).map(([c]) => c);
 }
 /* the closest names as links to their pages, for a search that found nothing (the box and its button; the 404 page has a copy in build_site.py) */
@@ -5352,13 +5354,144 @@ function renderMake() {
   draw();
 }
 
+/* ---------- 0.7.16: search from anywhere ----------
+   Cmd+K (Ctrl+K) on every page, and the header's "Check a coin" button, open one small dialog over PQSearch.find (search.js), the
+   matcher every other box uses: chains by name, ticker, alias and pinyin, and the site's main pages (their names and a few words
+   readers type for them go through the same matcher, as pages shaped like chains). Pages that carry every chain (the home page, the
+   maker, compare) search D.chains; the others fetch assets/find.json, the index the 404 page also carries, at the first sign of
+   interest (Ctrl or Cmd pressed, the button hovered or touched) or when the dialog opens. Arrow keys, Enter and Esc; focus goes in,
+   stays in and returns to where it was; the page behind is inert; a screen reader hears the number of results; Back closes it
+   (OVL); a phone gets it as a sheet at the top of the screen with the keyboard up. It does not open over another dialog */
+const FD = { list: null, ask: null, pages: null, el: null, from: null, open: false, act: -1, rows: [], key: 0 };
+const fdWords = { data: "api json csv download 下载 接口", make: "image share card picture png 图 分享 做图", fix: "report error correction mistake 报错 纠错", method: "stages methodology rules 方法 阶段", changes: "updates news latest 更新 动态", official: "nist government deadline 政府 期限 美国", designers: "dilithium falcon sphincs standard 设计者 签名", attention: "x posts twitter 关注度", milestones: "timeline mainnet 时间线 主网", compare: "versus vs 对比", about: "contact who 联系 关于", disclaimer: "advice legal 免责" };
+/* the pages: the menu's own, in its order, then the two tools; each is an object shaped like a chain, for PQSearch.find */
+function fdPages() {
+  if (FD.pages) return FD.pages;
+  const ex = D.extra || {};
+  const items = [["", L("nav_overview")], ["#chains", L("ng_chains")], ex.milestones && ["milestones/", L("ng_timeline")], ex.attention && ["attention/", L("nav_att_s")], D.has_changes && ["changes/", L("nav_changes")], ex.official && ["official/", L("nav_official")], ["x/", L("nav_x")],
+    ex.designers && ["designers/", L("nav_designers")], ["method/", L("nav_method")], ["data/", L("ng_data")], ["about/", L("nav_about")], ["disclaimer/", L("nav_disc")], ["compare/", L("cmp_title")], ["make/", L("mk_title")], ["fix/", L("fx_title")],
+    ...((ex.pages || []).map((x) => [x.slug + "/", x.nav]))].filter(Boolean);
+  FD.pages = items.map(([p, label]) => { const slug = p.replace(/[#/]/g, "") || "home"; return { id: "pg-" + slug, name: label, zh_name: "", ticker: "", aliases: String(fdWords[slug] || "").split(" ").filter(Boolean), pinyin: [], rank: null, stage: 0, url: p.startsWith("#") ? href("") + p : href(p), label }; });
+  return FD.pages;
+}
+const fdIndexURL = () => { const s = document.querySelector('script[src*="assets/app.js"]'); return s ? s.src.replace("app.js", "find.json") : D.base + "assets/find.json"; };
+/* the chains: all of them already in the page, or the index file (once) */
+function fdChains() {
+  if (FD.list) return Promise.resolve(FD.list);
+  if ((D.chains || []).length >= D.chain_count && (D.chains[0] || {}).pinyin) return Promise.resolve((FD.list = D.chains));
+  if (!FD.ask) FD.ask = fetch(fdIndexURL()).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((j) => { FD.list = j; return j; }).catch(() => { FD.ask = null; FD.list = []; return []; });
+  return FD.ask;
+}
+const fdHay = (c) => c.h != null ? c.h : hayText(c);
+/* what the dialog lists for a text: {chains: [chain], pages: [page], more, none, dym} */
+function fdFind(q) {
+  const chains = FD.list || [], n = norm(q);
+  if (!n) return { chains: chains.filter((c) => c.rank != null).sort((a, b) => a.rank - b.rank).slice(0, 5), pages: fdPages().slice(0, 8), go: null, none: false, dym: false };
+  const r0 = PQSearch.find(chains, q, { lang, hay: fdHay }), named = r0.hits.filter((h) => h.tier < 6);
+  const r = r0.exact > 0 && named.length ? Object.assign({}, r0, { hits: named }) : r0;
+  const pr = PQSearch.find(fdPages(), q, { lang }), pages = pr.hits.filter((h) => h.tier < 6).map((h) => h.c).slice(0, 4);
+  const cs = r.hits.map((h) => h.c);
+  return { chains: cs.slice(0, 7), pages, go: r.go, more: cs.length > 7 ? cs.length : 0, none: !cs.length && !pages.length, dym: !r.exact && !r.go && r.hits.length > 0 && r.hits[0].tier === 5, q };
+}
+const fdRow = (i, c, nav) => nav ? `<li id="fd-o${i}" role="option" aria-selected="false" data-url="${esc(c.url)}"><svg class="fd-pg" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h7l3 3v8H3z M10 2.5v3h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="cn">${esc(c.label)}</span><span class="ln">${esc(L("fd_page"))}</span></li>`
+  : `<li id="fd-o${i}" role="option" aria-selected="false" data-url="${esc(chainURL(c.id))}">${chainIcon(c)}<span class="cn">${esc(name(c))}</span><span class="mono ct">${esc(c.ticker)}</span>${lineTag(c)}<b class="gs s${c.stage}" aria-label="${esc(stageTitle(c.stage))}">${c.stage}</b></li>`;
+function fdDraw() {
+  const ul = document.getElementById("fd-l"), inp = document.getElementById("fd-q"), st = document.getElementById("fd-s");
+  if (!FD.list) { setHTML(ul, `<li class="cl-h" role="presentation">${esc(L("fd_wait"))}</li>`); FD.rows = []; return; }
+  const q = inp.value, r = fdFind(q), rows = [];
+  let h = "";
+  const head = (t) => `<li class="cl-h" role="presentation">${esc(t)}</li>`;
+  if (r.none) { setHTML(ul, `<li class="cl-none" role="presentation">${notFoundPlain(q, dymHTML(suggest(q, FD.list)))}</li>`); st.textContent = L("fd_none"); FD.rows = []; FD.act = -1; inp.removeAttribute("aria-activedescendant"); return; }
+  if (r.chains.length) { h += head(!norm(q) ? L("fd_big") : r.dym ? L("dym").replace(/[:：]\s*$/, "") : L("fd_chains")); r.chains.forEach((c) => { h += fdRow(rows.length, c, false); rows.push(chainURL(c.id)); }); }
+  if (r.more) { const all = href("") + "#chains?q=" + encodeURIComponent(q.trim().slice(0, 80)); h += `<li id="fd-o${rows.length}" role="option" aria-selected="false" class="cl-all" data-url="${esc(all)}">${esc(L("cl_all")(r.more))} <span aria-hidden="true">→</span></li>`; rows.push(all); }
+  if (r.pages.length) { h += head(L("fd_pages")); r.pages.forEach((p) => { h += fdRow(rows.length, p, true); rows.push(p.url); }); }
+  setHTML(ul, h); FD.rows = rows; FD.go = r.go && norm(q) ? chainURL(r.go.id) : null;
+  fdMark(FD.go ? 0 : -1);
+  st.textContent = L("fd_n")(rows.length);
+}
+function fdMark(i) {
+  const inp = document.getElementById("fd-q"); FD.act = i;
+  document.querySelectorAll("#fd-l [role=option]").forEach((li, k) => li.setAttribute("aria-selected", String(k === i)));
+  if (i >= 0) { inp.setAttribute("aria-activedescendant", `fd-o${i}`); const li = document.getElementById(`fd-o${i}`); if (li && li.scrollIntoView) li.scrollIntoView({ block: "nearest" }); } else inp.removeAttribute("aria-activedescendant");
+}
+const fdGo = (u) => { if (!u) return; fdClose(false, () => { location.href = u; }); };
+function fdBuild() {
+  const d = document.createElement("div"); d.id = "fd"; d.hidden = true;
+  setHTML(d, `<div class="fd-bg"></div><div class="fd-box" role="dialog" aria-modal="true" aria-labelledby="fd-t"><h2 class="vh" id="fd-t">${esc(L("fd_t"))}</h2>
+    <div class="fd-f"><span class="search">${ICON_SEARCH}<input id="fd-q" type="search" role="combobox" aria-expanded="true" aria-controls="fd-l" aria-autocomplete="list" aria-label="${esc(L("fd_t"))}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="${esc(L("fd_ph"))}"></span><button type="button" class="btn fd-x">${esc(L("fd_close"))}</button></div>
+    <ul class="check-l fd-l" id="fd-l" role="listbox" aria-label="${esc(L("fd_t"))}"></ul><p class="fd-k" aria-hidden="true">${esc(L("fd_keys"))}</p><p class="vh" id="fd-s" role="status" aria-live="polite"></p></div>`);
+  document.body.appendChild(d);
+  const inp = d.querySelector("#fd-q"), ul = d.querySelector("#fd-l");
+  inp.addEventListener("input", () => fdDraw());
+  inp.addEventListener("keydown", (e) => {
+    if (e.isComposing) return;
+    const n = FD.rows.length;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (n) fdMark(e.key === "ArrowDown" ? (FD.act + 1) % n : (FD.act <= 0 ? n - 1 : FD.act - 1)); }
+    else if (e.key === "Enter") { e.preventDefault(); if (FD.act >= 0) fdGo(FD.rows[FD.act]); else if (FD.go) fdGo(FD.go); }
+  });
+  ul.addEventListener("mousedown", (e) => { if (e.target.closest("a")) return; e.preventDefault(); });
+  ul.addEventListener("click", (e) => { const li = e.target.closest("li[data-url]"); if (li) fdGo(li.dataset.url); });
+  d.addEventListener("click", (e) => { if (e.target.classList.contains("fd-bg") || e.target.closest(".fd-x")) fdClose(true); });
+  d.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { e.stopPropagation(); e.preventDefault(); fdClose(true); return; }
+    if (e.key !== "Tab") return;
+    const f = [...d.querySelectorAll("input, button, a[href]")].filter((x) => x.offsetParent);
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+  /* the phone's keyboard takes the lower part of the screen: the sheet is as tall as what is left */
+  if (window.visualViewport) { const fit = () => d.style.setProperty("--fd-h", window.visualViewport.height + "px"); window.visualViewport.addEventListener("resize", fit); fit(); }
+  FD.el = d;
+}
+const fdBehind = () => document.querySelectorAll("header.top, main, footer.site");
+/* another dialog is open: a sheet, the menu, a share panel, an open picker */
+const fdBlocked = () => !!(OVL.cur || OVL.skip || PK.cur || document.querySelector('[role="dialog"]:not([hidden]):not(.fd-box), .citepop:not([hidden])'));
+function fdOpen(text) {
+  if (FD.open || PRE) return;
+  if (fdBlocked()) { const dm = document.querySelector("details.menu"); if (OVL.cur && OVL.cur.id === "menu" && dm) { dm.open = false; OVL.end("menu"); } else return; }
+  if (!FD.el) fdBuild();
+  FD.open = true; FD.from = document.activeElement && document.activeElement !== document.body ? document.activeElement : document.getElementById("hd-check");
+  FD.el.hidden = false; document.documentElement.classList.add("fd-open");
+  fdBehind().forEach((e) => { e.inert = true; });
+  const inp = document.getElementById("fd-q"); inp.value = text || "";
+  OVL.open("find", () => fdClose(false));
+  inp.focus({ preventScroll: true }); /* in the press that opened it: a phone raises its keyboard */
+  requestAnimationFrame(() => FD.el.classList.add("on"));
+  fdChains().then(() => { if (FD.open) fdDraw(); });
+  fdDraw();
+}
+function fdClose(refocus, then) {
+  if (!FD.open) { if (then) then(); return; }
+  FD.open = false; FD.el.classList.remove("on"); FD.el.hidden = true; document.documentElement.classList.remove("fd-open");
+  fdBehind().forEach((e) => { e.inert = false; });
+  const to = FD.from; FD.from = null;
+  if (refocus && to && to.isConnected) to.focus({ preventScroll: true });
+  OVL.end("find", then);
+}
+function initFind() {
+  const btn = document.getElementById("hd-check");
+  const warm = () => { fdChains(); };
+  if (btn) {
+    btn.addEventListener("click", (e) => { if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); fdOpen(); });
+    ["pointerenter", "touchstart", "focus"].forEach((k) => btn.addEventListener(k, warm, { once: true, passive: true }));
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Control" || e.key === "Meta") { warm(); return; }
+    if ((e.key !== "k" && e.key !== "K") || !(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey) return;
+    if (FD.open) { e.preventDefault(); const i = document.getElementById("fd-q"); i.focus(); i.select(); return; }
+    if (fdBlocked()) return;
+    e.preventDefault(); fdOpen();
+  });
+}
+
 /* ---------- start ---------- */
 ({ views: () => { OUT.views = viewIndex(); }, view: renderView, compare: renderCompare, make: renderMake, fix: renderFix, home: renderHome, chain: renderChain, changes: renderChanges, x: renderX, method: renderMethod, data: renderData, about: renderAbout, disclaimer: renderDisclaimer, prose: renderProse, attention: renderAttention, designers: renderDesigners, designer: renderDesigner, milestones: renderMilestones, official: renderOfficial, archive: renderArchive, verify: renderVerify })[D.page]();
 /* what the share image of the page says, for its alternative text (og:image:alt) */
 if (PRE && D.sf) { const o = PQSay.of(D.sf), who = (o.who && (D.chains || []).find((c) => c.id === o.who)); OUT.alt = [o.big || (who && name(who)), PQSay.plain(o.h)].filter(Boolean).join(CO()) + (o.sub && !Array.isArray(o.sub) ? (lang === "zh" ? "。" : ". ") + PQSay.plain(o.sub) : ""); if (lang === "zh") OUT.alt = OUT.alt.replace(/ ?\(([^()]*)\) ?/g, "（$1）"); }
 if (PRE) globalThis.OUT = OUT;
 else if ((D.page === "home" || D.page === "milestones") && /[?&]shot=1\b/.test(location.search)) buildShots();
-else { document.querySelectorAll("[data-ago]").forEach((e) => { e.textContent = actLine(e.dataset.ago, e.dataset.k); }); glossify(document.getElementById("app")); initFeel(); initCite(); initShare(); initMotion(); initFit(); if (PLACE.pending) PLACE.restore(PLACE.pending); arrivals(); }
+else { document.querySelectorAll("[data-ago]").forEach((e) => { e.textContent = actLine(e.dataset.ago, e.dataset.k); }); glossify(document.getElementById("app")); initFeel(); initCite(); initShare(); initMotion(); initFit(); initFind(); if (PLACE.pending) PLACE.restore(PLACE.pending); arrivals(); }
 if (!PRE) initErrors();
 /* page.html asks for this script after the first paint: text typed into a search box before it arrived is read now, as if
    just typed (every box is autocomplete="off", so the browser never refills one on Back), and the page says it is ready (data-app, which the browser tests wait for) */

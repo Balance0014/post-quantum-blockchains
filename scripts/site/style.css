@@ -220,7 +220,6 @@ nav a[aria-current="page"],nav a[aria-current="location"]{color:var(--accent-ink
   nav.main{display:none}
   .menu{display:block}
 }
-@media (max-width:440px){.tools .gh{display:none}}
 @media (max-width:760px){
   :root{--hh:57px}
   .brand{font-size:var(--t-md);gap:6px}
@@ -2335,7 +2334,6 @@ html:not([data-app="ready"]) .rel-more{display:none}
 @media (max-width:640px){ .xbar .toolbar{display:flex} }
 /* 0.7.14 (A1): on the home page the header's "Check a coin" waits until the search boxes have scrolled out of view */
 .tools .gh-home{display:none}.tools .gh-home.show{display:inline-flex}
-@media(max-width:440px){.tools .gh-home.show{display:none}}
 .flame{flex:none;margin-right:4px;vertical-align:-2px;color:var(--warn,#e8590c)}
 /* 0.7.14 (A2): one entry card (the native chains), full width: its eight chains in a grid */
 .entries{grid-template-columns:minmax(0,1fr)}
@@ -2413,3 +2411,41 @@ details.dref > summary h2{font-size:var(--t-md,16px)}
 @media (max-width:640px){.rel-rows .rel-c{position:relative;z-index:2}}
 @media (max-width:640px){.rel-rows .rel-t{justify-self:end}}
 @media (max-width:640px){.tl .l2 a{display:inline-block;padding-block:14px;margin-block:-14px;position:relative;z-index:1}.card-src li{display:flex;align-items:center;flex-wrap:wrap;column-gap:6px}.card-src li > a{display:inline-flex;align-items:center;min-height:44px}}
+
+/* 0.7.16: search from anywhere (Cmd+K or Ctrl+K, and the header's search button). On a phone the button is a 44 px icon (the header
+   had no room for the words) and the dialog a sheet at the top of the screen, as tall as the screen the keyboard leaves */
+.gh .gh-i{display:none}
+.gh .kk{display:none;margin-left:2px;font-size:11px;color:inherit;background:transparent;border-color:color-mix(in srgb,currentColor 45%,transparent);opacity:.8}
+[data-k="m"] .k-p,[data-k="p"] .k-m{display:none}
+@media (pointer:fine) and (min-width:961px){.gh .kk{display:inline-block}}
+@media (max-width:440px){
+  .tools .btn.gh{width:44px;height:44px;min-height:44px;padding:0}
+  .gh .gh-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .gh .gh-i{display:block}
+}
+@media (max-width:340px){.tools .btn.gh{display:none}} /* a header this narrow has no room for it (the menu and the keys still reach the search) */
+#fd{position:fixed;inset:0;z-index:70}
+#fd[hidden]{display:none}
+.fd-bg{position:absolute;inset:0;background:rgba(10,10,20,.45);opacity:0;touch-action:none}
+.fd-box{position:absolute;top:min(14vh,120px);left:50%;transform:translate(-50%,-6px);opacity:0;width:min(560px,calc(100vw - 32px));max-height:min(70vh,640px);display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-lg);box-shadow:var(--sh-pop);overflow:hidden}
+#fd.on .fd-bg{opacity:1}#fd.on .fd-box{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:no-preference){.fd-bg,.fd-box{transition:opacity 160ms ease,transform 160ms ease}}
+.fd-f{display:flex;gap:var(--sp-2);align-items:center;padding:var(--sp-3);border-bottom:1px solid var(--line)}
+.fd-f .search{flex:1;min-width:0}
+.fd-x{flex:none}
+.fd-l{position:static;display:block;border:0;border-radius:0;box-shadow:none;max-height:none;overflow:auto;flex:1 1 auto;min-height:0;padding:var(--sp-2);margin:0;overscroll-behavior:contain}
+.fd-l li.cl-h{padding-top:var(--sp-3)}
+.fd-pg{flex:none;color:var(--ink-3)}
+.fd-l .ln{margin-left:auto}
+.fd-l .ct{display:inline;padding:0} /* the ticker: not the contact cards' .ct box */
+.fd-k{margin:0;padding:var(--sp-2) var(--sp-3);border-top:1px solid var(--line);font-size:var(--t-xs);color:var(--ink-3)}
+@media (hover:none){.fd-k{display:none}}
+@media (max-width:640px){
+  html.fd-open{overflow:hidden}
+  .fd-k{display:none}
+  .fd-box{top:0;left:0;right:0;width:auto;transform:translateY(-8px);border-width:0 0 1px;border-radius:0 0 var(--r-lg) var(--r-lg);max-height:var(--fd-h,100dvh)}
+  #fd.on .fd-box{transform:none}
+  .fd-x{min-height:44px}
+  .fd-f .search input{font-size:16px;min-height:44px}
+  .fd-l li[role=option]{min-height:44px;box-sizing:border-box}
+}
