@@ -174,6 +174,10 @@
      "grade": "primary",
      "name": "\"Design for a Bitcoin cryptography upgrade\": ten developers propose a new output type (a Merkle tree of scripts, like P2MR) with the hash-based SHRINCS signature, plus a P-521 elliptic-curve option, and plan BIP drafts with code.",
      "zh": "「比特币密码学升级设计」：十位开发者提出新输出类型（类似 P2MR 的脚本默克尔树），用哈希签名 SHRINCS，另留 P-521 椭圆曲线选项，计划出带代码的 BIP 草案。",
+     "news": {
+      "en": "Bitcoin developers published a quantum-resistant upgrade design.",
+      "zh": "比特币开发者公布了抗量子升级设计。"
+     },
      "status": {
       "en": "Design posted; a BIP draft followed as pull request #2407",
       "zh": "设计已发布；随后以 PR #2407 提交 BIP 草案"
@@ -1254,6 +1258,10 @@
      "grade": "primary",
      "name": "BEP-736 Post-Quantum Signature Verification Precompiles",
      "zh": "BEP-736 抗量子签名验证预编译",
+     "news": {
+      "en": "BNB Chain proposed quantum-resistant signatures for contracts.",
+      "zh": "BNB Chain 提出了让合约验证抗量子签名的提案。"
+     },
      "status": {
       "en": "Draft (merged into the BEPs repository on 2026-12-03)",
       "zh": "草案（2026-12-03 已合并进 BEPs 库）"
@@ -2558,6 +2566,10 @@
      "grade": "primary",
      "name": "NU8 activated on mainnet at block 3,685,000 (03:33 UTC): post-quantum transparent payments (ZIP 273) signed with Bonsai (ZIP 274).",
      "zh": "NU8 在主网第 3,685,000 个区块激活（UTC 03:33）：抗量子透明支付（ZIP 273），用 Bonsai 签名（ZIP 274）。",
+     "news": {
+      "en": "Zcash turned on quantum-resistant signatures for transparent payments.",
+      "zh": "Zcash 主网启用了抗量子签名，用于透明支付。"
+     },
      "status": {
       "en": "Live on mainnet",
       "zh": "主网已上线"
@@ -3494,6 +3506,10 @@
      "grade": "primary",
      "name": "Two OpenZeppelin Falcon-512 account classes are declared on Starknet mainnet (blocks 18,409,380 and 18,409,421). They come from a pre-release and are not audited.",
      "zh": "两个 OpenZeppelin Falcon-512 账户类在 Starknet 主网声明（第 18,409,380 和 18,409,421 个区块）。它们来自预发布版，未经审计。",
+     "news": {
+      "en": "Starknet added two Falcon-512 account types; neither is audited.",
+      "zh": "Starknet 上线了两种 Falcon-512 账户，都没经过审计。"
+     },
      "status": {
       "en": "Declared on mainnet; opt-in",
       "zh": "已在主网声明，可自选"
@@ -7535,6 +7551,10 @@
      "grade": "primary",
      "name": "dashpay/dash pull request #8317 merged: the pqai deployment is added with NEVER_ACTIVE. No release includes it.",
      "zh": "dashpay/dash PR #8317 合并：加入 pqai 部署，状态为 NEVER_ACTIVE。没有发布版本包含它。",
+     "news": {
+      "en": "Dash merged quantum-resistant upgrade code, switched off for now.",
+      "zh": "Dash 合并了抗量子升级代码，暂时关闭。"
+     },
      "status": {
       "en": "Merged; never active",
       "zh": "已合并；永不激活"
@@ -8151,6 +8171,10 @@
      "grade": "primary",
      "name": "CIP-0206 merged (by Quantova Inc, an outside team; status Proposed).",
      "zh": "CIP-0206 合并（作者 Quantova Inc；外部团队，状态 Proposed）",
+     "news": {
+      "en": "Cardano's list added a quantum-resistance proposal (CIP-0206).",
+      "zh": "Cardano 提案库收录了一个抗量子提案（CIP-0206）。"
+     },
      "status": {
       "en": "Merged (Proposed)",
       "zh": "已合并（Proposed）"
@@ -8547,11 +8571,11 @@
      "date": "2026-07-21",
      "type": "proposal",
      "grade": "primary",
-     "name": "NEP-645 \"ML-DSA-65 Post-Quantum Transaction Signatures\" merged (Draft): opt-in, per key; validator keys are out of scope.",
-     "zh": "NEP-645「ML-DSA-65 Post-Quantum Transaction Signatures」合并（草案）：按密钥可选用；验证人密钥不在范围内。",
+     "name": "NEP-645 \"ML-DSA-65 Post-Quantum Transaction Signatures\" merged as a Draft on 2026-07-21 and marked Final since 2026-12-07: opt-in, per key; validator keys are out of scope.",
+     "zh": "NEP-645「ML-DSA-65 Post-Quantum Transaction Signatures」2026-07-21 以草案状态合并，2026-12-07 起标为 Final：按密钥可选用；验证人密钥不在范围内。",
      "status": {
-      "en": "Merged as Draft",
-      "zh": "以草案状态合并"
+      "en": "Final since 2026-12-07 (merged as Draft)",
+      "zh": "2026-12-07 起为 Final（合并时为草案）"
      },
      "source_url": "https://github.com/near/NEPs/blob/master/neps/nep-0645.md",
      "verified": true
@@ -8688,7 +8712,7 @@
     }
    ],
    "searched": [
-    "near/NEPs (cloned): grepped quantum, ML-DSA, Dilithium, Falcon, FN-DSA, SLH-DSA, SPHINCS, XMSS, Winternitz, lattice, Lamport — NEP-645 (ML-DSA-65, Draft), NEP-646 (SHA-3 host functions, Draft), NEP-655 (Universal Accounts, Draft), NEP-641 (lists ML-DSA schemas as future work)",
+    "near/NEPs (cloned): grepped quantum, ML-DSA, Dilithium, Falcon, FN-DSA, SLH-DSA, SPHINCS, XMSS, Winternitz, lattice, Lamport — NEP-645 (ML-DSA-65, Final since 2026-12-07 per commit 82c7bf5; Draft when merged), NEP-646 (SHA-3 host functions, Draft), NEP-655 (Universal Accounts, Draft), NEP-641 (lists ML-DSA schemas as future work)",
     "near/nearcore: PRs #15731 and #15878; releases 2.13.0 to 2.14.1; core/primitives-core/src/version.rs (MIN_SUPPORTED_PROTOCOL_VERSION = 85, UniversalAccounts => 88, FixMlDsaCostCharging still at nightly 157)",
     "rpc.mainnet.near.org and rpc.testnet.near.org 'status': protocol_version 88, neard 2.14.1 (2026-11-27 14:07 UTC)",
     "near/near-cli-rs, near/near-api-js, near/near-api-rs: ML-DSA support in releases and PRs (near-api-rs PR #155 still open)"
@@ -9716,6 +9740,10 @@
      "grade": "primary",
      "name": "Protocol 30 live on mainnet from ledger 65,633,432 (StellarExpert shows protocol 30 from this ledger; the ledger before it is protocol 29): Soroban contracts can verify ML-DSA-44/65/87 signatures. Classic accounts and transaction signatures are unchanged.",
      "zh": "协议版本 30 自第 65,633,432 号账本起在主网生效（StellarExpert 显示从这个账本起为协议版本 30，前一个账本为 29）：Soroban 合约可以验证 ML-DSA-44/65/87 签名。经典账户和交易签名不变。",
+     "news": {
+      "en": "Stellar's mainnet lets contracts verify quantum-resistant signatures.",
+      "zh": "Stellar 主网上，合约可以验证抗量子签名了。"
+     },
      "status": {
       "en": "Live on mainnet, contract level only (does not raise the stage)",
       "zh": "主网已上线，仅限合约层（不提升阶段）"
@@ -9927,8 +9955,8 @@
    "stage": 2,
    "stage_label": "Proposal",
    "algo": {
-    "en": "ML-DSA-44, SLH-DSA-SHA2-192s (backup key hashes only, TEP-911 draft; not used to sign transfers)",
-    "zh": "ML-DSA-44、SLH-DSA-SHA2-192s（只登记备用密钥的哈希，TEP-911 草案；不用于转账签名）"
+    "en": "ML-DSA-44, SLH-DSA-SHA2-192s (backup key hashes only, TEP-911, accepted; not used to sign transfers)",
+    "zh": "ML-DSA-44、SLH-DSA-SHA2-192s（只登记备用密钥的哈希，TEP-911 已被采纳；不用于转账签名）"
    },
    "algo_chips": [
     "fips204",
@@ -9939,8 +9967,8 @@
     "zh": "权益证明（PoS）· Catchain 2.0"
    },
    "holder_can_use_today": {
-    "en": "Not for spending: TON still checks Ed25519 signatures. A wallet can record hashes of two post-quantum backup keys on chain (TEP-911, draft), which does not change what can move the coins.",
-    "zh": "花钱还用不上：TON 仍校验 Ed25519 签名。钱包可以把两把抗量子备用密钥的哈希记到链上（TEP-911，草案），但这不改变谁能动用这些币。"
+    "en": "Not for spending: TON still checks Ed25519 signatures. A wallet can record hashes of two post-quantum backup keys on chain (TEP-911, accepted: status Active), which does not change what can move the coins.",
+    "zh": "花钱还用不上：TON 仍校验 Ed25519 签名。钱包可以把两把抗量子备用密钥的哈希记到链上（TEP-911，已被采纳，状态 Active），但这不改变谁能动用这些币。"
    },
    "note": {
     "en": "The hard-fork contingency plan of 2026-12-05 is a statement on the team's channel, and we show it without rating. TEP-911 leaves recovery to a future protocol.",
@@ -9948,8 +9976,8 @@
    },
    "four": {
     "today": {
-     "en": "Not for spending: TON still checks Ed25519 signatures. A wallet can record hashes of two post-quantum backup keys on chain (TEP-911, draft), which does not change what can move the coins.",
-     "zh": "花钱还用不上：TON 仍校验 Ed25519 签名。钱包可以把两把抗量子备用密钥的哈希记到链上（TEP-911，草案），但这不改变谁能动用这些币。"
+     "en": "Not for spending: TON still checks Ed25519 signatures. A wallet can record hashes of two post-quantum backup keys on chain (TEP-911, accepted: status Active), which does not change what can move the coins.",
+     "zh": "花钱还用不上：TON 仍校验 Ed25519 签名。钱包可以把两把抗量子备用密钥的哈希记到链上（TEP-911，已被采纳，状态 Active），但这不改变谁能动用这些币。"
     },
     "can": {
      "en": "In a wallet that supports TEP-911, record the backup key hashes. The TON Core channel names Gram Wallet and My Wallet.",
@@ -9961,13 +9989,13 @@
     }
    },
    "stage_basis": {
-    "en": "TEP-911, merged as a draft, lets wallets record hashes of post-quantum backup keys on chain. It defines no recovery protocol; transfers still use Ed25519.",
-    "zh": "TEP-911 已作为草案合并：钱包可把抗量子备用密钥的哈希记到链上；它没有定义恢复协议，转账仍用 Ed25519。"
+    "en": "TEP-911, accepted (status: Active), lets wallets record hashes of post-quantum backup keys on chain. It defines no recovery protocol; transfers still use Ed25519.",
+    "zh": "TEP-911 已被采纳（状态 Active）：钱包可把抗量子备用密钥的哈希记到链上；它没有定义恢复协议，转账仍用 Ed25519。"
    },
    "latest_step": {
     "date": "2026-12-16",
-    "text": "TEP-911, post-quantum backup commitments for TON wallets, was merged as a draft.",
-    "zh": "TEP-911 作为草案合并：TON 钱包可登记抗量子备用密钥。"
+    "text": "TEP-911, post-quantum backup commitments for TON wallets, was merged and accepted (status: Active) on 2026-12-16.",
+    "zh": "TEP-911 于 2026-12-16 合并并被采纳（状态 Active）：TON 钱包可登记抗量子备用密钥。"
    },
    "milestones": [
     {
@@ -9990,11 +10018,15 @@
      "grade": "primary",
      "name": "TEP-911 \"Post-Quantum Backup Commitments for TON Wallets\" merged: a wallet derives ML-DSA-44 and SLH-DSA-SHA2-192s backup keys from its recovery phrase and records their hashes on chain.",
      "zh": "TEP-911 合并：钱包从助记词派生 ML-DSA-44 和 SLH-DSA-SHA2-192s 备用密钥，把哈希记到链上。",
+     "news": {
+      "en": "TON accepted TEP-911 for quantum-resistant backup keys.",
+      "zh": "TON 采纳了抗量子备用密钥的 TEP-911。"
+     },
      "status": {
       "en": "Draft; merged by pull request #622",
       "zh": "草案；通过 PR #622 合并"
      },
-     "source_url": "https://github.com/ton-blockchain/TEPs/blob/eddaec002e466f108682b075507a0cd039d1c79f/text/0911-post-quantum-backup-commitments.md",
+     "source_url": "https://github.com/ton-blockchain/TEPs/blob/bcda2ece4e4c793bbcc2adc02b53a07af1a17890/text/0911-post-quantum-backup-commitments.md",
      "extra_sources": [
       "https://github.com/ton-blockchain/TEPs/pull/622",
       "https://t.me/toncore/141"
@@ -10010,7 +10042,8 @@
     "Web search for TON Core / TON Foundation post-quantum statements — none found",
     "Ticker: CoinGecko API returns name 'Gram (prev. Toncoin)', symbol 'gram'",
     "2026-12-16: t.me/toncore posts 138 (2026-12-03, 'currently evaluating existing post-quantum algorithms', not a roadmap) and 139 (2026-12-05, the plan) read",
-    "2026-12-17: TEP-911 read at eddaec0 and t.me/toncore post 141 (2026-12-16) read"
+    "2026-12-17: TEP-911 read at eddaec0 and t.me/toncore post 141 (2026-12-16) read",
+    "2026-12-17: TEP-911 status read again on master: \"status: Active\" since commit bcda2ec (2026-12-16 12:25 UTC, ten minutes after the merge); TEP-1: a TEP becomes Active when the reviewers accept it. Earlier text called it a draft, which was wrong"
    ],
    "sources": [
     "https://github.com/ton-blockchain/TEPs",
@@ -10018,7 +10051,7 @@
     "https://github.com/ton-blockchain/docs",
     "https://github.com/ton-blockchain/ton/releases/tag/v2026.11",
     "https://t.me/toncore/139",
-    "https://github.com/ton-blockchain/TEPs/blob/eddaec002e466f108682b075507a0cd039d1c79f/text/0911-post-quantum-backup-commitments.md",
+    "https://github.com/ton-blockchain/TEPs/blob/bcda2ece4e4c793bbcc2adc02b53a07af1a17890/text/0911-post-quantum-backup-commitments.md",
     "https://t.me/toncore/141"
    ],
    "network": {
@@ -10116,18 +10149,18 @@
     }
    ],
    "basis_cite": {
-    "url": "https://github.com/ton-blockchain/TEPs/blob/eddaec002e466f108682b075507a0cd039d1c79f/text/0911-post-quantum-backup-commitments.md",
+    "url": "https://github.com/ton-blockchain/TEPs/blob/bcda2ece4e4c793bbcc2adc02b53a07af1a17890/text/0911-post-quantum-backup-commitments.md",
     "label": {
      "en": "TEP-911 text",
      "zh": "TEP-911 正文"
     },
-    "supports": "TEP-911 header: \"status: Draft\", \"type: Core\"; the summary says it does not define a recovery protocol."
+    "supports": "TEP-911 header: \"status: Active\", \"type: Core\"; the summary says it does not define a recovery protocol."
    },
    "migration": {
     "value": "unknown",
     "en": "No way to move funds to post-quantum keys is defined yet; TEP-911 says a future recovery protocol could use the recorded hashes.",
     "zh": "还没有把资金转到抗量子密钥的办法；TEP-911 称将来的恢复协议可以使用已登记的哈希。",
-    "source_url": "https://github.com/ton-blockchain/TEPs/blob/eddaec002e466f108682b075507a0cd039d1c79f/text/0911-post-quantum-backup-commitments.md",
+    "source_url": "https://github.com/ton-blockchain/TEPs/blob/bcda2ece4e4c793bbcc2adc02b53a07af1a17890/text/0911-post-quantum-backup-commitments.md",
     "grade": "primary",
     "date": "2026-12-16",
     "source_label": {
@@ -10284,6 +10317,10 @@
      "grade": "primary",
      "name": "Mainnet turns on ML-DSA-65 account signatures: from epoch 1336, protocol 145 allows them alone and as multisig members (mainnet GraphQL read on 9 Dec 2026: protocol 145, mldsa65_auth true; epoch 1335 ran 144 with it off).",
      "zh": "主网开启 ML-DSA-65 账户签名：第 1336 纪元起的协议版本 145 允许单签和多签成员使用（2026-12-09 读主网 GraphQL：协议 145，mldsa65_auth 为 true；第 1335 纪元为协议 144、未开启）。",
+     "news": {
+      "en": "Sui switched on quantum-resistant account signatures on mainnet.",
+      "zh": "Sui 主网开启了抗量子账户签名。"
+     },
      "status": {
       "en": "Live on mainnet; opt-in",
       "zh": "主网已上线，可选"
@@ -11570,6 +11607,10 @@
      "grade": "primary",
      "name": "Pull request #2263 merged into main",
      "zh": "PR #2263 已合并进 main",
+     "news": {
+      "en": "Cronos merged quantum-resistant validator key code, switched off.",
+      "zh": "Cronos 合并了抗量子验证者密钥代码，暂时关闭。"
+     },
      "status": {
       "en": "Merged to main; unreleased",
       "zh": "已合并到 main；未发布"
@@ -16407,6 +16448,10 @@
      "grade": "primary",
      "name": "Feature 107 switched on in the testnet",
      "zh": "功能 107 在测试网打开",
+     "news": {
+      "en": "Aptos turned on a quantum-resistant account type on its test network.",
+      "zh": "Aptos 在测试网打开了抗量子账户类型。"
+     },
      "status": {
       "en": "Enabled on testnet; off on mainnet",
       "zh": "测试网已启用；主网关闭"
@@ -16822,6 +16867,10 @@
      "grade": "primary",
      "name": "cosmos-sdk fork pull request #317: ML-DSA-65 accounts",
      "zh": "cosmos-sdk 分支 PR #317：ML-DSA-65 账户",
+     "news": {
+      "en": "Celestia's library fork merged quantum-resistant (ML-DSA-65) accounts.",
+      "zh": "Celestia 的开发库分支合并了抗量子（ML-DSA-65）账户。"
+     },
      "status": {
       "en": "Merged into the fork's main on 2026-12-11",
       "zh": "2026-12-11 合并进该分支的 main"
@@ -18118,6 +18167,10 @@
      "grade": "primary",
      "name": "MIP-27 ML-DSA signature verification precompiles",
      "zh": "MIP-27 ML-DSA 签名验证预编译",
+     "news": {
+      "en": "Monad proposed quantum-resistant signature checks for contracts (MIP-27).",
+      "zh": "Monad 提出了让合约验证抗量子签名的提案（MIP-27）。"
+     },
      "status": {
       "en": "Draft; merged by pull request #132",
       "zh": "草案；通过 PR #132 合并"
@@ -19709,6 +19762,10 @@
      "grade": "primary",
      "name": "AEP-97 Quantum Proofing Akash",
      "zh": "AEP-97 Quantum Proofing Akash",
+     "news": {
+      "en": "Akash proposed quantum-resistant account keys (AEP-97), aiming for March 2027.",
+      "zh": "Akash 提出了抗量子账户密钥提案（AEP-97），目标 2027 年 3 月。"
+     },
      "status": {
       "en": "Draft; merged by pull request #148; target 2027-03-31",
       "zh": "草案；通过 PR #148 合并；目标日期 2027-03-31"
@@ -22612,7 +22669,11 @@
      "type": "code",
      "grade": "primary",
      "name": "Hybrid ECDH and ML-KEM-768 handshakes for private messages merged in the node repository, pull request 852.",
-     "zh": "节点仓库合并了用于私密消息的 ECDH 加 ML-KEM-768 混合握手，PR 852。",
+     "zh": "ML-KEM-768 混合握手并入节点仓库，PR 852。",
+     "news": {
+      "en": "Aztec merged quantum-resistant encryption for private messages.",
+      "zh": "Aztec 合并了私密消息的抗量子加密代码。"
+     },
      "status": {
       "en": "Merged; encrypts messages, signs nothing; not in a release",
       "zh": "已合并；加密消息、不做签名；未进发布版"

@@ -889,7 +889,7 @@
   "C06-zh.svg": "2a6e220516bbb3fa2e06e5ddfc9b14e2210e7894dd80c5a93b0e156f4c57ef67",
   "C06.png": "2d41db1b0f4b97f70bbbda044ec4458789448e5621ff4a696c3c3b94fff5dd87",
   "C06.svg": "25cf4fdceed596d51a3fac25850ee4fc7c71de5d8a033fa2b20464dd4f329e72",
-  "SHA256SUMS": "326983efcd2693083134a774fff33cdbc992e0fc1face7c2a1377e96beac4607",
+  "SHA256SUMS": "66882f29509dfa4c455deb307b96fa2bba78cec5323ca0dc6f472bc290edf4f4",
   "cards/abelian-zh.png": "f25b40fdeedd882060cc33bf139aa12eb0efa45d8023c2be4a68b02ccb735dd4",
   "cards/abelian-zh.svg": "ea6696f5749c41a9e53e6b6c7d2bfe9c9c7f4c6c194ff961080c4652a1f0af57",
   "cards/abelian.png": "bfda411908dff901a1f408f8421312ccea7b7234d92821627349aca581761f73",
@@ -1242,12 +1242,12 @@
   "cards/zcash-zh.svg": "14dd5e98e30cd8ddbf89b3d6da0325363edbe5dd93701de210ff22bd0e7c29a8",
   "cards/zcash.png": "83966183e09e5033cff20198a4dadb52fad7a59259916d36dad9a2ffd8f78381",
   "cards/zcash.svg": "4a8d57e5ce647ada9a0cc3b5d6fe12865f009c87d9ad78a21e8e5f369b719faa",
-  "data/chains.csv": "1740c9ba90295c8a34be4840cbb4a7a4ae727debb77ecdbc799a780b5eaeeb35",
-  "data/chains.json": "e9aac1766ce2e211f834036e4cb556db3863271026d1ef58c8ce034fa21da831",
+  "data/chains.csv": "ff328372260c0e63690c7e878b3953c1bcb3cf8eaf606199f4fb518e4bf4371d",
+  "data/chains.json": "704e2aabc9fc51d60c931f41d7940e5a85f52862d4fb293995a1f365689ce7b7",
   "data/chart-algorithm-map.csv": "a319bef918a572e0f027a2a328503981732a804cd52cdb0e0f47b42fe81156f8",
   "data/chart-mainnet-since.csv": "eaa40bd817330ec7ca5e933934146d766b3cd19aefa3768cf66930dbfa374a2f",
   "data/chart-milestones-month.csv": "8f663cf9a4bc25aa224407e6a81683713b2d27db070d0f517cb47788bba94584",
   "data/chart-top-stages.csv": "80fdc13c32540960eca92b1d4ecb2f1124b0a11cf445a6750aa08d10eb9283b9",
-  "data/stage-history.csv": "b69363daa2881489399c4405f713eaea7603824de350d27caf2151b219bea59d"
+  "data/stage-history.csv": "615710291403e774f6bd82650a28ad29cac465fa7ba8a5fdb4643101760f0ba8"
  }
 }

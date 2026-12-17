@@ -99,7 +99,7 @@ thorchain,THORChain,2026-12-16,0,1,change,Raised from 0 to 1: seven open thornod
 tidecoin,Tidecoin,2026-11-27,,5,first_rating,First published stage (version 0.5.0),
 ton,TON,2026-11-27,,0,first_rating,First published stage (version 0.5.0),
 ton,TON,2026-12-16,0,1,change,"Raised from 0 to 1: the TON Core development team announced a post-quantum plan on its own channel on 2026-12-05. No specification, TEP or release yet.",https://t.me/toncore/139
-ton,TON,2026-12-17,1,2,change,"Raised from 1 to 2: TEP-911, post-quantum backup commitments for TON wallets, was merged into the proposal repository as a draft on 2026-12-16. Transfers are still signed with Ed25519.",https://github.com/ton-blockchain/TEPs/blob/eddaec002e466f108682b075507a0cd039d1c79f/text/0911-post-quantum-backup-commitments.md
+ton,TON,2026-12-17,1,2,change,"Raised from 1 to 2: TEP-911, post-quantum backup commitments for TON wallets, was merged into the proposal repository and accepted (status: Active) on 2026-12-16. Transfers are still signed with Ed25519.",https://github.com/ton-blockchain/TEPs/blob/bcda2ece4e4c793bbcc2adc02b53a07af1a17890/text/0911-post-quantum-backup-commitments.md
 tron,TRON,2026-11-27,,3,first_rating,First published stage (version 0.5.0),
 vechain,VeChain,2026-12-02,,0,first_rating,First published stage (version 0.6.0),
 verona,Verona,2026-12-02,,4,first_rating,First published stage (version 0.6.0),
