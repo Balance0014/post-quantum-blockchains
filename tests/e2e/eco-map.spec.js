@@ -128,3 +128,23 @@ test('A chain under watch is not in the ecosystem image or the compare picker, a
   await page.locator('#fd-q').fill('solana');
   await expect(page.locator('#fd-l .fd-w').first()).toHaveText(lang === 'zh' ? '观察中' : 'Under watch');
 });
+
+// two chains with one ticker (QTC: Quantus and QTC Chain) must not read as one project: each shows a short name, at every size
+test('Chains that share a ticker show a short name instead, at every size', async ({ page, u }) => {
+  await page.goto(u('make/?k=eco'));
+  const r = await page.evaluate(async () => {
+    const out = [], same = {};
+    D.chains.forEach((c) => { const t = (c.ticker || '').toUpperCase(); (same[t] = same[t] || []).push(c.id); });
+    const dup = Object.values(same).filter((v) => v.length > 1).flat();
+    for (const size of ['x', 'tg', 'og']) {
+      const job = { ...window.PQMK.job(`k=eco&z=${size}`), size };
+      await PQCards.draw(job);
+      const seen = {};
+      for (const [id, t] of PQCards.eco.ticks) { (seen[t] = seen[t] || []).push(id); }
+      out.push({ size, dup: Object.entries(seen).filter(([, v]) => v.length > 1).map(([t]) => t), shown: dup.filter((id) => PQCards.eco.ticks.some(([i]) => i === id)).length });
+    }
+    return { out, dup };
+  });
+  expect(r.dup.length, 'the data still has a ticker in two chains').toBeGreaterThan(1);
+  for (const o of r.out) expect(o.dup, `${o.size}: one label on two chains`).toEqual([]);
+});

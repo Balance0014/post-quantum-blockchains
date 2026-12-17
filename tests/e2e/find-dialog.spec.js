@@ -215,4 +215,21 @@ test.describe('Search from anywhere', () => {
     await page.keyboard.press(OPEN);
     expect(await page.evaluate(() => ['#fd .fd-box', '#fd .fd-bg'].map((s) => getComputedStyle(document.querySelector(s)).transitionDuration).join())).toMatch(/^0s,0s$/);
   });
+
+  test('A row names its stage next to the number (never "upgrading" beside a stage 0), in the dialog and in the home suggestions', async ({ page, u }) => {
+    await page.goto(u(''));
+    const names = await page.evaluate(() => L('stage_names'));
+    const want = await page.evaluate(() => { const c = D.chains.find((x) => x.stage === 0 && x.category === 'needs_upgrade'); return { id: c.id, q: c.ticker, name: stageName(0) }; });
+    await page.keyboard.press(OPEN);
+    await page.locator('#fd-q').fill(want.q);
+    const row = page.locator(`#fd-l [role=option][data-url*="/chains/${want.id}/"]`);
+    await expect(row).toContainText(want.name);
+    await expect(row).not.toContainText(/upgrading|升级中/);
+    await page.keyboard.press('Escape');
+    expect(names.length).toBe(6);
+    await page.locator('#check-q').fill(want.q);
+    const r2 = page.locator(`#check-l li[data-id="${want.id}"]`).first();
+    await expect(r2).toContainText(want.name);
+    await expect(r2).not.toContainText(/upgrading|升级中/);
+  });
 });

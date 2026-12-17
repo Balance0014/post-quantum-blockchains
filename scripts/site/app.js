@@ -385,7 +385,7 @@ const UI = {
     cmp_lede: "Up to four chains side by side.",
     cmp_ex: "Example: Bitcoin, Ethereum and Solana. Remove a chain or add your own.", cmp_add: "Add a chain (up to 4)", cmp_full: "Four chains is the most this page compares. Remove one to add another.", cmp_rm: (n) => `Remove ${n}`, cmp_need: "Pick 2 to 4 chains to compare.", cmp_try: "For example:", cmp_change: "Change the chains", cmp_row: "Row", cmp_basis: "stage basis",
     cmp_note: "Each cell is the chain page's line, with its source.",
-    c_bar: "How far", c_stage: "Stage", c_use: "Use today", c_scheme: "Scheme · standard", c_exp: "Still exposed", c_next: "Next to watch", c_dl: "Government timeline",
+    c_stage: "Stage", c_use: "Use today", c_scheme: "Scheme · standard", c_exp: "Still exposed", c_next: "Next to watch", c_dl: "Government timeline",
     fx_eyebrow: "Corrections and listings", fx_title: "Missing or misplaced?", fx_page: "Page", fx_now: "Listed now", fx_on: "About",
     fx_lede: "Tell us with a source. We reply within 2 days and usually decide within 3.",
     fx_add: "A chain is missing", fx_add_d: "Name it and link its code, its network and the post-quantum work it has shipped.", fx_add_b: "Request a listing",
@@ -733,7 +733,7 @@ const UI = {
     cmp_lede: "最多四条链并排。",
     cmp_ex: "示例：比特币、以太坊和 Solana。可以删掉其中一条，或换成你想比的链。", cmp_add: "加一条链（最多 4 条）", cmp_full: "最多同时对比 4 条链。先移除一条，再添加别的。", cmp_rm: (n) => `移除${n}`, cmp_need: "选 2 到 4 条链来对比。", cmp_try: "例如：", cmp_change: "换几条链", cmp_row: "项目", cmp_basis: "阶段依据",
     cmp_note: "每格是链页原句，附出处。",
-    c_bar: "走到哪一步", c_stage: "阶段", c_use: "今天能用", c_scheme: "方案 · 标准", c_exp: "还暴露什么", c_next: "下一步看什么", c_dl: "政府时间表",
+    c_stage: "阶段", c_use: "今天能用", c_scheme: "方案 · 标准", c_exp: "还暴露什么", c_next: "下一步看什么", c_dl: "政府时间表",
     fx_eyebrow: "纠错和收录", fx_title: "漏了或放错了？", fx_page: "页面", fx_now: "现在的阶段", fx_on: "关于",
     fx_lede: "带出处告诉我们。2 天内回复，一般 3 天内定。",
     fx_add: "漏了一条链", fx_add_d: "写上名字，附上它的代码、网络和已经上线的抗量子功能。", fx_add_b: "申请收录",
@@ -1458,7 +1458,8 @@ const hitQ = (c, q) => !norm(q) || find(q).pos.has(c.id);
 /* the keys a chain is known by, for "did you mean" when nothing matched */
 const keysOf = (c) => c._keys || (c._keys = [c.name, c.zh_name, c.ticker, c.id, ...(c.aliases || []), ...(c.pinyin || [])].filter(Boolean).map(norm));
 /* a chain's line: native (post-quantum from the start, launched or not) or upgrading */
-const lineTag = (c) => `<span class="ln ${c.category === "needs_upgrade" ? "up" : "nat"}">${esc(L(c.category === "needs_upgrade" ? "ln_up" : "ln_nat"))}</span>`;
+/* the stage's name beside the number in a list of suggestions (it said "upgrading" even for a chain with nothing public) */
+const lineTag = (c) => `<span class="ln st">${esc(stageName(c.stage))}</span>`;
 /* "did you mean": the names closest to a query that matched nothing */
 function suggest(q, cs) {
   const n = norm(q);
@@ -5064,8 +5065,7 @@ function renderCompare() {
   const cs = ids.map((id) => D.chains.find((c) => c.id === id));
   const cell = (t, src, srcL) => `${esc(t || "—")}${src ? `<span class="cmp-s">${srcLink(src, srcL)}</span>` : ""}`;
   const rows = [
-    ["c_bar", (c) => `<span class="cmp-bar">${bar6(c.stage)}</span>`], /* 0.7.16: how far each one has got, as the six steps in the stage colours, side by side */
-    ["c_stage", (c) => `${badgeTerm(c.stage)}${c.card && c.card.src ? `<span class="cmp-s">${srcLink(c.card.src, L("cmp_basis"))}</span>` : ""}`],
+    ["c_stage", (c) => `<span class="cmp-bar">${bar6(c.stage)}</span>${badgeTerm(c.stage)}${c.card && c.card.src ? `<span class="cmp-s">${srcLink(c.card.src, L("cmp_basis"))}</span>` : ""}`],
     ["c_use", (c) => `<b class="cmp-use u${c.stage >= 4 ? "y" : c.stage === 3 ? "m" : "n"}">${esc(FACT.lead(c))}</b><br>${esc(FACT.today(c))}${c.card && c.card.tool ? `<span class="cmp-s">${srcLink(c.card.tool)}</span>` : ""}`],
     ["c_scheme", (c) => cell(FACT.scheme(c))],
     ["c_exp", (c) => { const e = FACT.exposed(c); return `${e.big ? `<b>${esc(e.big)}</b><br>` : ""}${cell(e.text, e.src, e.srcL)}`; }],

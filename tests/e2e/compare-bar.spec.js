@@ -8,16 +8,18 @@ const bars = (page) => page.evaluate(() => [...document.querySelectorAll('table.
 }));
 
 test.describe('Compare: the bar row and the moving columns', () => {
-  test('The first row is the six-step bar of each chain, as many lit as its stage, in the colour of its stage badge', async ({ page, u }) => {
+  test('The Stage row is the six-step bar of each chain with its pill and source link, as many lit as its stage, in the colour of its stage badge', async ({ page, u }) => {
     await page.goto(u('compare/?c=bitcoin,ethereum,near,algorand'));
     const first = page.locator('table.cmp tbody tr').first();
-    await expect(first.locator('th')).toHaveText(/How far|走到哪一步/);
+    await expect(first.locator('th')).toHaveText(/Stage|阶段/); // one row: the bar, the pill and the source link together
+    await expect(page.locator('table.cmp tbody th', { hasText: /How far|走到哪一步/ })).toHaveCount(0);
+    await expect(first.locator('td .badge')).toHaveCount(4);
     const r = await bars(page);
     expect(r.map((x) => x.id)).toEqual(['bitcoin', 'ethereum', 'near', 'algorand']);
     const stages = await page.evaluate(() => ['bitcoin', 'ethereum', 'near', 'algorand'].map((id) => D.chains.find((c) => c.id === id).stage));
     r.forEach((x, i) => { expect(x.n).toBe(6); expect(x.on, x.id).toBe(stages[i] + 1); expect(x.role).toBe('img'); expect(x.label).toMatch(/\d/); });
     // the colour is the stage's own: the badge in the next row has it
-    const badge = await page.evaluate(() => [...document.querySelectorAll('table.cmp tbody tr:nth-child(2) td .badge')].map((b) => getComputedStyle(b).backgroundColor));
+    const badge = await page.evaluate(() => [...document.querySelectorAll('table.cmp tbody tr:first-child td .badge')].map((b) => getComputedStyle(b).backgroundColor));
     r.forEach((x, i) => expect(x.colour, x.id).toBe(badge[i]));
     // two chains at the same stage look the same, one further looks further
     expect(r[2].on).toBeGreaterThan(r[0].on);

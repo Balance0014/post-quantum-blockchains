@@ -231,7 +231,10 @@
       const boxes = f.boxes.filter((b) => b.ids.length), G = 12, PX = 12, U = 12; let tp = fl + 2; /* the titles' size: the smallest text size plus 2 px, the smallest only as a last resort */
       const pre = new Set(boxes.flatMap((b) => b.pre || [])), anyPre = boxes.some((b) => b.ids.some((id) => pre.has(id)));
       const cwC = new Map(), cw = (t, px, wt) => { const k = `${t}|${px}|${wt}`; if (cwC.has(k)) return cwC.get(k); x.font = `${wt} ${px}px ${FONT}`; if ("letterSpacing" in x) x.letterSpacing = "0px"; const w = x.measureText(t).width; cwC.set(k, w); return w; };
-      const tick = (id) => { const c = chainOf(id); return ((c && (c.ticker || c.name)) || "?").toUpperCase().split(" ")[0]; };
+      /* two chains with one ticker (QTC) would read as one project: those two show a short name instead, at every size */
+      const tk0 = (id) => { const c = chainOf(id); return ((c && (c.ticker || c.name)) || "?").toUpperCase().split(" ")[0]; };
+      const seenTk = new Map(); boxes.forEach((b) => b.ids.forEach((id) => seenTk.set(tk0(id), (seenTk.get(tk0(id)) || 0) + 1)));
+      const tick = (id) => { const t = tk0(id); if (seenTk.get(t) < 2) return t; const c = chainOf(id), n = ((c && c.name) || t).trim(); return n.slice(0, 9); };
       const titlesAt = () => boxes.map((b) => cw(b.l, tp, 700) + 14 + cw(String(b.ids.length), tp, 700) + PX * 2);
       /* one layout at a ticker size, a logo size and the chains each box shows */
       function layout(px, d, cut, H) {
@@ -271,7 +274,7 @@
           const order = boxes.map((b, i) => i).filter((i) => cut[i]).sort((i, j) => (boxes[i].ids.length - cut[i]) / boxes[i].ids.length - (boxes[j].ids.length - cut[j]) / boxes[j].ids.length);
           for (const i of order) { const was = cut[i]; cut[i] = was === 2 ? 0 : was - 1; const t = layout(p, d, cut, H); if (t) { L2 = t; done = false; break; } cut[i] = was; }
           if (done) break; } }
-      ECO = { px: L2.px, logo: L2.D - 8, key: L2.ring, boxes: boxes.map((b, i) => ({ k: b.k, n: b.ids.length, shown: b.ids.length - cut[i], plus: cut[i] })) };
+      ECO = { px: L2.px, logo: L2.D - 8, key: L2.ring, boxes: boxes.map((b, i) => ({ k: b.k, n: b.ids.length, shown: b.ids.length - cut[i], plus: cut[i] })), ticks: boxes.flatMap((b, i) => b.ids.slice(0, b.ids.length - cut[i]).map((id) => [id, tick(id)])) };
       const extra = Math.max(0, H - (L2.ring ? KEY : 0) - L2.h), stretch = Math.min(extra / L2.sh.length, L2.ch * 0.6);
       let Y = B.Y + Math.max(0, (extra - stretch * L2.sh.length) / 2);
       for (const s of L2.sh) {
