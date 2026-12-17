@@ -7470,8 +7470,8 @@
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
-    "en": "Dash's official plan (2026-12-05) targets ML-DSA masternode keys in Core 25.0 and new address types in 25.1; the code is merged only as never active.",
-    "zh": "Dash 官方计划（2026-12-05）目标是 Core 25.0 给主节点加 ML-DSA 密钥、25.1 加新地址类型；代码只合并为永不激活，尚无发布版本。"
+    "en": "Dash's official plan (2026-12-05) targets ML-DSA masternode keys in Core 25.0 and new address types in 25.1; the code is merged only as not active.",
+    "zh": "Dash 官方计划（2026-12-05）目标是 Core 25.0 给主节点加 ML-DSA 密钥、25.1 加新地址类型；代码只合并、尚未激活，尚无发布版本。"
    },
    "algo": {
     "en": "None yet (plan: ML-DSA for masternodes, then new address types)",
@@ -7512,8 +7512,8 @@
    },
    "latest_step": {
     "date": "2026-12-06",
-    "text": "Dash Core merged the pqai deployment as never active (pull request #8317); the 2026-12-05 plan puts ML-DSA masternode keys in Core 25.0. Nothing is released.",
-    "zh": "Dash Core 合并了永不激活的 pqai 部署（PR #8317）；2026-12-05 的计划把 ML-DSA 主节点密钥放在 Core 25.0。尚无发布版本。"
+    "text": "Dash Core merged the pqai deployment as not active (pull request #8317); the 2026-12-05 plan puts ML-DSA masternode keys in Core 25.0. Nothing is released.",
+    "zh": "Dash Core 合并了尚未激活的 pqai 部署（PR #8317）；2026-12-05 的计划把 ML-DSA 主节点密钥放在 Core 25.0。尚无发布版本。"
    },
    "milestones": [
     {
@@ -7556,8 +7556,8 @@
       "zh": "Dash 合并了抗量子升级代码，暂时关闭。"
      },
      "status": {
-      "en": "Merged; never active",
-      "zh": "已合并；永不激活"
+      "en": "Merged; not active",
+      "zh": "已合并；未激活"
      },
      "source_url": "https://github.com/dashpay/dash/pull/8317",
      "verified": true,
@@ -10023,8 +10023,8 @@
       "zh": "TON 采纳了抗量子备用密钥的 TEP-911。"
      },
      "status": {
-      "en": "Draft; merged by pull request #622",
-      "zh": "草案；通过 PR #622 合并"
+      "en": "Accepted (status: Active); merged by pull request #622",
+      "zh": "已被采纳（状态 Active）；通过 PR #622 合并"
      },
      "source_url": "https://github.com/ton-blockchain/TEPs/blob/bcda2ece4e4c793bbcc2adc02b53a07af1a17890/text/0911-post-quantum-backup-commitments.md",
      "extra_sources": [
