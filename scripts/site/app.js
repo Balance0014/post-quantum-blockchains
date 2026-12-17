@@ -2404,13 +2404,45 @@ function showCount(n) {
 }
 let countT = 0;
 if (!PRE) window.addEventListener("resize", () => { clearTimeout(countT); countT = setTimeout(() => { const tb = document.getElementById("tbody"); if (tb) showCount(+tb.dataset.n || tb.querySelectorAll("tr.row").length); }, 150); });
-function renderTable(write) {
+/* 0.7.15: a filter or a sort glides the rows that stay to their new place and fades in the ones that arrive (FLIP: transform and opacity, 200 ms);
+   typing in the search box stays instant, and a new change snaps the one before to its end at once. With more than 40 rows only those in the
+   viewport move. The count beside the heading rolls to its new value in the same 200 ms. */
+function tableTops(tb) {
+  const m = new Map();
+  tb.querySelectorAll("tr.row").forEach((r) => { r.style.transition = "none"; r.style.transform = ""; r.style.opacity = ""; });
+  tb.querySelectorAll("tr.row").forEach((r) => { const b = r.getBoundingClientRect(); m.set(r.dataset.id, [b.top, b.bottom]); });
+  return m;
+}
+function tableGlide(tb, before) {
+  const vh = innerHeight, rows = [...tb.querySelectorAll("tr.row")], many = rows.length > 40, go = [];
+  for (const r of rows) {
+    const b = r.getBoundingClientRect(), was = before.get(r.dataset.id), now = b.bottom > 0 && b.top < vh, then = was && was[1] > 0 && was[0] < vh;
+    if (many && !now && !then) continue;
+    if (!was) { if (now) go.push([r, null]); } else if (Math.abs(was[0] - b.top) > 1) go.push([r, was[0] - b.top]);
+  }
+  if (!go.length) return;
+  go.forEach(([r, dy]) => { r.style.transition = "none"; if (dy == null) r.style.opacity = "0"; else r.style.transform = `translateY(${dy}px)`; });
+  void tb.offsetWidth;
+  requestAnimationFrame(() => { go.forEach(([r]) => { r.style.transition = "transform 200ms ease, opacity 200ms ease"; r.style.transform = ""; r.style.opacity = ""; });
+    setTimeout(() => go.forEach(([r]) => { r.style.transition = ""; }), 260); });
+}
+let rollId = 0;
+function rollCount(n, total) {
+  const el = document.getElementById("count"), from = +el.dataset.shown;
+  el.dataset.shown = n; const id = ++rollId;
+  if (!(from >= 0) || from === n) return;
+  const t0 = performance.now(), step = (now) => { if (id !== rollId) return; const k = Math.min((now - t0) / 200, 1); el.textContent = L("shown")(k < 1 ? Math.round(from + (n - from) * k) : n, total); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function renderTable(write, motion) {
   const t = tableBody();
   const tb = document.getElementById("tbody");
+  const before = motion && !reduced() ? tableTops(tb) : null;
   setHTML(tb, t.html);
-  if (!reduced()) { tb.classList.remove("enter"); void tb.offsetWidth; tb.classList.add("enter"); }
+  if (before) tableGlide(tb, before);
   document.getElementById("count").textContent = t.count;
   tb.dataset.n = t.total; showCount(t.total);
+  if (before) rollCount(t.total, D.chains.length); else { rollId++; document.getElementById("count").dataset.shown = t.total; }
   const more = document.getElementById("showall"); more.hidden = t.total <= FIRST; more.firstElementChild.textContent = expanded ? L("show_less") : L("show_all")(t.total); more.firstElementChild.setAttribute("aria-expanded", String(expanded));
   const act = activeHTML(), af = document.getElementById("active");
   setHTML(af, act);
@@ -2512,7 +2544,7 @@ function initMotion() {
   if (reduced() || !("IntersectionObserver" in window)) return;
   const key = location.pathname, again = PLAYED.has(key); PLAYED.add(key);
   document.documentElement.classList.add("anim");
-  const all = [...document.querySelectorAll(".fig, .att-chart, .stat .card > b")];
+  const all = [...document.querySelectorAll(".fig, .att-chart, .stat .card > b, .stbar")];
   if (again) { all.forEach((e) => e.classList.add("in")); return; }
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; e.target.classList.add("in"); io.unobserve(e.target); if (e.target.matches(".stat .card > b")) countUp(e.target); }), { threshold: 0, rootMargin: "0px 0px -15% 0px" });
   all.forEach((f) => io.observe(f));
@@ -2775,7 +2807,7 @@ function renderHome() {
     ts.push(setTimeout(fix, 900), setTimeout(() => { stop(); fix(); }, 1800));
   };
   const reset = (keep) => { Object.assign(state, DEFAULT, { sort: state.sort }, keep || {}); q.value = state.q; };
-  initSort((v) => { state.sort = v; renderTable(true); });
+  initSort((v) => { state.sort = v; renderTable(true, true); });
   initSheet();
   q.addEventListener("input", () => { state.q = q.value; state.dym = false; renderTable(true); });
   /* Enter opens the chain the search names, as the home box does (and the table, already in the search's order, stays put
@@ -2787,14 +2819,14 @@ function renderHome() {
     if (r.go) { location.href = chainURL(r.go.id); return; }
     state.dym = r.hits.length > 0; renderTable(true);
   });
-  app.addEventListener("change", (e) => { const sl = e.target.closest(".fsel[data-k]"); if (sl) { state[sl.dataset.k] = sl.value || null; renderTable(true); } });
+  app.addEventListener("change", (e) => { const sl = e.target.closest(".fsel[data-k]"); if (sl) { state[sl.dataset.k] = sl.value || null; renderTable(true, true); } });
   app.addEventListener("click", (e) => {
     const f = e.target.closest(".fbtn[data-k], .etag[data-k]");
     if (f && f.getAttribute("aria-disabled") === "true") { pin(f, true); return; }
-    if (f) { const k = f.dataset.k, v = f.dataset.v === "" ? null : (k === "stage" ? +f.dataset.v : f.dataset.v); state[k] = state[k] === v ? null : v; renderTable(true); return; }
+    if (f) { const k = f.dataset.k, v = f.dataset.v === "" ? null : (k === "stage" ? +f.dataset.v : f.dataset.v); state[k] = state[k] === v ? null : v; renderTable(true, true); return; }
     const u = e.target.closest("[data-unset]");
-    if (u) { const k = u.dataset.unset; if (k === "q") { state.q = ""; q.value = ""; } else state[k] = null; renderTable(true); q.focus(); return; }
-    if (e.target.closest("[data-clear]")) { reset(); renderTable(true); if (!e.target.closest("#fsheet")) q.focus(); return; }
+    if (u) { const k = u.dataset.unset; if (k === "q") { state.q = ""; q.value = ""; } else state[k] = null; renderTable(true, k !== "q"); q.focus(); return; }
+    if (e.target.closest("[data-clear]")) { reset(); renderTable(true, true); if (!e.target.closest("#fsheet")) q.focus(); return; }
     const an = e.target.closest("[data-am]");
     if (an) { const box = document.getElementById("am-list"), k = an.dataset.am, was = an.getAttribute("aria-expanded") === "true";
       document.querySelectorAll("[data-am]").forEach((b) => b.setAttribute("aria-expanded", "false"));
@@ -3144,7 +3176,7 @@ function renderChain() {
   const toc = [["d-algo", "d_algo_h"], ...(foldCov ? [] : [["d-cov", "d_cov_h"]]), ["d-prog", "d_prog_h"], ...(hist.length > 1 ? [["d-hist", "hist_h"]] : []), ["d-ev", "d_ev_h"], ["d-bg", "d_bg_h"], ...(D.embed ? [["d-team", "team_h"]] : [])];
   put("app", () => `<div class="page">
     <div class="crumb"><a href="${href("")}">← ${esc(L("d_back"))}</a></div>
-    <header class="dhead"><h1>${chainIcon(c, 40)}${esc(name(c))}${lang === "zh" && c.zh_name ? ` <span class="alt">${esc(c.name)}</span>` : ""}${c.formerly ? ` <span class="alt">${esc(L("formerly")(c.formerly))}</span>` : ""}${c.no_team ? " " + noTeam(c) : ""}${newTag(c)}</h1><div class="meta">${meta}</div><div class="pg-share">${shareMenu({ id: "chain", label: L("sh_page"), url: `${D.site_url}chains/${c.id}/`, date: c.reviewed, embed: embedBody(c, D.embed, lang, true) + `<p class="note-small"><a href="${href("data/")}#embed">${esc(L("emb_more"))} →</a></p>`, foot: crdLine(c), make: `k=chain&c=${c.id}` })}</div></header>
+    <header class="dhead"><h1>${chainIcon(c, 40)}<span class="dh-n">${esc(name(c))}</span>${lang === "zh" && c.zh_name ? ` <span class="alt">${esc(c.name)}</span>` : ""}${c.formerly ? ` <span class="alt">${esc(L("formerly")(c.formerly))}</span>` : ""}${c.no_team ? " " + noTeam(c) : ""}${newTag(c)}</h1><div class="meta">${meta}</div><div class="pg-share">${shareMenu({ id: "chain", label: L("sh_page"), url: `${D.site_url}chains/${c.id}/`, date: c.reviewed, embed: embedBody(c, D.embed, lang, true) + `<p class="note-small"><a href="${href("data/")}#embed">${esc(L("emb_more"))} →</a></p>`, foot: crdLine(c), make: `k=chain&c=${c.id}` })}</div></header>
     <section class="card answer s${c.stage}" aria-label="${esc(L("q")(name(c)))}"><span class="eyebrow">${esc(L("q")(name(c)))}</span>
       <p class="claim">${esc(L("answer")(c.reviewed, name(c), c.stage, stageName(c.stage)))}</p>${limHTML(c)}
       <dl class="facts"><div><dt>${esc(L("d_algo_h"))}</dt><dd>${algoPre(c) || ssChips(c) || "—"}</dd></div><div><dt>${esc(L("d_cov_h"))}</dt><dd>${esc(L("cov")[c.cov])}</dd></div>${expoFact(c)}<div><dt>${esc(L("f_net"))}</dt><dd>${((w) => `<span class="nw">${dotHTML(c)} ${esc(w[0])}</span>${w.length > 1 ? " " + esc(w.slice(1).join(" ")) : ""}`)(stLab(c).split(" "))}</dd></div></dl>${cardSrc(c)}${c.chips.includes("broken") && c.flab && c.flab.broken ? `<p class="note-small facts-note">${esc(T(c.flab.broken))}</p>` : ""}
@@ -3425,6 +3457,9 @@ function renderX() {
   const bk = PLACE.pending;
   if (bk && bk.xs && !location.hash.startsWith("#x?")) { st.t = bk.xs.t || ""; st.c = chs.includes(bk.xs.c) ? bk.xs.c : ""; st.all = !!bk.xs.all; apply(); }
 }
+/* a small six-step bar beside "2 → 3": the lit step is the new stage (its colour), and it moves from the old one once when the row scrolls into view; a move down is neutral, not red.
+   aria-hidden: the words say it. With no motion, or before it runs, the lit step is the new stage. */
+const stBar = (a, b) => `<span class="stbar${b < a ? " dn" : ""}" aria-hidden="true" style="--f:${a};--n:${b}">${[0, 1, 2, 3, 4, 5].map((n) => `<i></i>`).join("")}<b class="s${b}"></b></span>`;
 function renderChanges() {
   chrome("changes");
   const feedURL = D.origin + D.feed;
@@ -3464,7 +3499,7 @@ function renderChanges() {
     /* the top line is the last 90 days of the stage history (12-03), not a comparison with the previous release */
     const S9 = D.stage90, added = R ? R.added : [];
     const REL_N = 8; /* stage changes shown before "Show all": whole days, newest first (all stay in the page) */
-    const relTop = S9 && RC ? (S9.length || added.length ? `<section class="rel rel-rows" aria-labelledby="rel-h"><h2 id="rel-h">${esc(L("s90_h"))}</h2><ul class="rel-days">${((days) => { let seen = 0; const dl = (d) => (lang === "zh" ? `${+d.slice(5, 7)}月${+d.slice(8, 10)}日` : fmtDate(d).replace(/ \d{4}$/, "")); return days.map((d) => { const rows = S9.filter((s) => (s.event || s.date) === d), hide = seen >= REL_N; seen += rows.length; return `<li${hide ? ' class="rel-d-x"' : ""}><ul class="rel-ch">${rows.map((s) => `<li><span class="rel-d mono">${esc(dl(d))}</span><span class="rel-c">${nmL(s.id)}</span>${(s.event || s.date) !== s.date ? `<${lang === "zh" ? "div" : "span"} class="rel-r">${esc(L("rated_on")(dl(s.date)))}</${lang === "zh" ? "div" : "span"}>` : ""}<span class="rel-t">${esc((D.tickers || {})[s.id] || "")}</span><span class="rel-s"><b class="mono">${s.from}</b> <i aria-hidden="true">\u2192</i> ${esc(stageName(s.to))}</span></li>`).join("")}</ul></li>`; }).join(""); })([...new Set(S9.map((s) => s.event || s.date))].sort().reverse())}${added.map((id) => `<li class="rel-add">${nmL(id)} · ${esc(L("rel_add"))}</li>`).join("")}</ul>${S9.length > REL_N ? `<button type="button" class="link-btn rel-more" data-rel data-n="${S9.length}" aria-expanded="false">${esc(L("show_all")(S9.length))}</button>` : ""}</section>`
+    const relTop = S9 && RC ? (S9.length || added.length ? `<section class="rel rel-rows" aria-labelledby="rel-h"><h2 id="rel-h">${esc(L("s90_h"))}</h2><ul class="rel-days">${((days) => { let seen = 0; const dl = (d) => (lang === "zh" ? `${+d.slice(5, 7)}月${+d.slice(8, 10)}日` : fmtDate(d).replace(/ \d{4}$/, "")); return days.map((d) => { const rows = S9.filter((s) => (s.event || s.date) === d), hide = seen >= REL_N; seen += rows.length; return `<li${hide ? ' class="rel-d-x"' : ""}><ul class="rel-ch">${rows.map((s) => `<li><span class="rel-d mono">${esc(dl(d))}</span><span class="rel-c">${nmL(s.id)}</span>${(s.event || s.date) !== s.date ? `<${lang === "zh" ? "div" : "span"} class="rel-r">${esc(L("rated_on")(dl(s.date)))}</${lang === "zh" ? "div" : "span"}>` : ""}<span class="rel-t">${esc((D.tickers || {})[s.id] || "")}</span><span class="rel-s"><b class="mono">${s.from}</b> <i aria-hidden="true">\u2192</i> <b class="mono">${s.to}</b> ${esc(stageName(s.to))}${s.from !== s.to ? stBar(s.from, s.to) : ""}</span></li>`).join("")}</ul></li>`; }).join(""); })([...new Set(S9.map((s) => s.event || s.date))].sort().reverse())}${added.map((id) => `<li class="rel-add">${nmL(id)} · ${esc(L("rel_add"))}</li>`).join("")}</ul>${S9.length > REL_N ? `<button type="button" class="link-btn rel-more" data-rel data-n="${S9.length}" aria-expanded="false">${esc(L("show_all")(S9.length))}</button>` : ""}</section>`
       : `<p class="note-small rel-none">${esc(L("s90_none"))}</p>`) : relHTML;
     put("app", () => `<div class="page">
     <section class="issue">${RC ? "" : `<span class="eyebrow">${esc(L("c_eyebrow"))}</span>`}<h1>${esc(RC ? L("lp_h") : T(C.title))}</h1>${RC ? `<p data-desc>${esc(L("lp_sub")(lpDays, fmtDate((D.rel && D.rel.date) || D.checked)))}</p>` : ""}</section>

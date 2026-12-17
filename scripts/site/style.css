@@ -2463,3 +2463,15 @@ details.dref > summary h2{font-size:var(--t-md,16px)}
 /* the key numbers of the stat tiles: one size, one left edge (the change badge is plain text like the other numbers) */
 .att-stats .chg{display:inline;padding:0;background:none;font:inherit;color:var(--ink)}
 .att-stats .chg.up{color:var(--accent-ink)}
+/* 0.7.15: the chain page heading is where a clicked logo and name arrive (scripts/site/vt.js sets the same two names on the clicked row) */
+@media (prefers-reduced-motion:no-preference){.dhead h1 > .cic{view-transition-name:chain-logo}.dhead h1 > .dh-n{view-transition-name:chain-name}::view-transition-group(chain-logo),::view-transition-group(chain-name){animation-duration:220ms}}
+/* 0.7.15: the six-step bar beside a stage change on /changes/: the lit step moves from the old stage to the new one once, in view */
+.stbar{--w:10px;--g:2px;display:inline-grid;grid-template-columns:repeat(6,var(--w));gap:var(--g);position:relative;height:6px;vertical-align:middle}
+.stbar i{display:block;height:6px;border-radius:2px;background:var(--line)}
+.stbar b{position:absolute;left:0;top:0;width:var(--w);height:6px;border-radius:2px;background:var(--sc);transform:translateX(calc(var(--n) * (var(--w) + var(--g))))}
+.stbar.dn b{background:var(--ink-2)}
+.anim .stbar:not(.in) b{transform:translateX(calc(var(--f) * (var(--w) + var(--g))))}
+.anim .stbar b{transition:transform 500ms cubic-bezier(.2,.7,.2,1)}
+@media (max-width:640px){.stbar{--w:7px;--g:2px}.ci .stg .stbar{margin-left:2px}}
+@media (prefers-reduced-motion:reduce){.ledger tr.row{transition:none!important}}
+.rel-s .stbar{margin-left:8px}

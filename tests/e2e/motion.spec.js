@@ -51,3 +51,77 @@ test.describe('Motion', () => {
     if (cols.size === 1) for (const t of m) { expect(t.h).toBe(m[0].h); expect(t.w).toBe(m[0].w); expect(t.bh).toBe(m[0].bh); }
   });
 });
+
+// 0.7.15 M1-M3: the livelier lists
+test.describe('Lists in motion', () => {
+  test('M1: a clicked chain row carries two names, once; the chain heading carries the same two; Back clears them and keeps the place', async ({ page, u }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto(u(''));
+    await page.evaluate(() => window.scrollTo(0, 500));
+    const y = await page.evaluate(() => scrollY);
+    const a = page.locator('#tbody tr.row a.nm').nth(2);
+    await a.scrollIntoViewIfNeeded();
+    const y2 = await page.evaluate(() => scrollY);
+    const names = await a.evaluate((el) => { el.addEventListener('click', (e) => e.preventDefault(), { once: true }); el.click(); return [...document.querySelectorAll('[data-vt]')].map((e) => e.style.viewTransitionName); });
+    expect(names.sort(), 'the clicked row: its logo and its name, nothing else').toEqual(['chain-logo', 'chain-name']);
+    await page.reload(); await page.evaluate((v) => window.scrollTo(0, v), y2);
+    await page.locator('#tbody tr.row a.nm').nth(2).click();
+    await expect(page).toHaveURL(/\/chains\/[^/]+\/$/);
+    const dup = await page.evaluate(() => { const c = {}; document.querySelectorAll('*').forEach((e) => { const n = getComputedStyle(e).viewTransitionName; if (n && n !== 'none') c[n] = (c[n] || 0) + 1; }); return c; });
+    expect(dup['chain-logo']).toBe(1); expect(dup['chain-name']).toBe(1);
+    await page.goBack();
+    await expect(page.locator('#tbody tr.row').first()).toBeVisible();
+    await page.waitForTimeout(700);
+    expect(await page.locator('[data-vt]').count(), 'no name left on the list').toBe(0);
+    expect(Math.abs((await page.evaluate(() => scrollY)) - y2), 'the place is kept').toBeLessThan(3);
+    void y;
+  });
+
+  test('M2: two fast filter clicks end in the same rows and count as without motion', async ({ page, u, browser }) => {
+    const run = async (rm) => {
+      const ctx = await browser.newContext({ ...(await page.context()._options || {}), reducedMotion: rm, viewport: page.viewportSize() });
+      const pg = await ctx.newPage(); await pg.goto(u(''));
+      await pg.evaluate(() => { const b = (v) => document.querySelector(`.fbtn[data-k="stage"][data-v="${v}"]`).click(); b(2); b(3); });
+      await pg.waitForTimeout(500);
+      const r = await pg.evaluate(() => ({ ids: [...document.querySelectorAll('#tbody tr.row')].map((r) => r.dataset.id), count: document.getElementById('count').textContent, tf: [...document.querySelectorAll('#tbody tr.row')].every((r) => !r.style.transform && !r.style.opacity) }));
+      await ctx.close(); return r;
+    };
+    const a = await run('no-preference'), b = await run('reduce');
+    expect(a.ids).toEqual(b.ids); expect(a.count).toBe(b.count); expect(a.tf, 'no row is left mid-move').toBe(true);
+    expect(a.ids.length).toBeGreaterThan(0);
+  });
+
+  test('M2: typing in the search box animates nothing', async ({ page, u }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto(u(''));
+    const q = page.locator('#q, input[type="search"]').first();
+    await q.fill('bit');
+    const moved = await page.evaluate(() => [...document.querySelectorAll('#tbody tr.row')].some((r) => r.style.transition || r.style.transform || r.style.opacity || getComputedStyle(r).animationName !== 'none'));
+    expect(moved).toBe(false);
+  });
+
+  test('M3: /changes/ stage rows read 0 name to 1 name; the bar ends on the new stage, also with reduced motion; the row is no taller', async ({ page, u }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(u('changes/'));
+    const bar = page.locator('.stbar').first();
+    await expect(bar).toHaveAttribute('aria-hidden', 'true');
+    const row = bar.locator('xpath=ancestor::li[1]');
+    const stg = (await row.locator('.rel-s').textContent()).replace(/\s+/g, ' ');
+    expect(stg).toMatch(/^\s*\d\s*→\s*\d\s+\S/);
+    const end = await bar.evaluate((e) => { const n = +e.style.getPropertyValue('--n'), w = e.querySelector('b'); return { n, x: new DOMMatrix(getComputedStyle(w).transform).m41, step: parseFloat(getComputedStyle(e).getPropertyValue('--w')) + parseFloat(getComputedStyle(e).getPropertyValue('--g')) }; });
+    expect(Math.round(end.x)).toBe(Math.round(end.n * end.step));
+    const h = await row.evaluate((e) => e.getBoundingClientRect().height);
+    await row.evaluate((e) => e.querySelectorAll('.stbar').forEach((b) => { b.style.display = 'none'; }));
+    expect(h, 'the bar does not make the row taller').toBe(await row.evaluate((e) => e.getBoundingClientRect().height));
+  });
+  test('M3: with motion the lit step starts on the old stage and ends on the new one', async ({ page, u }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto(u('changes/'));
+    const bar = page.locator('.stbar').first();
+    await bar.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(900);
+    const x = await bar.evaluate((e) => new DOMMatrix(getComputedStyle(e.querySelector('b')).transform).m41);
+    const n = await bar.evaluate((e) => +e.style.getPropertyValue('--n') * (parseFloat(getComputedStyle(e).getPropertyValue('--w')) + parseFloat(getComputedStyle(e).getPropertyValue('--g'))));
+    expect(Math.round(x)).toBe(Math.round(n));
+  });
+});

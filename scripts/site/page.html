@@ -10,6 +10,7 @@
      opens with the dark bar and a dark page on a light system never opens on a white canvas (12-16) -->
 <script>var t=null;try{t=localStorage.getItem("pq-theme")}catch(e){}t=t==="light"?"light":"dark";document.documentElement.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;if(t==="light")document.querySelector('meta[name="theme-color"]').content="#f8f8fb"</script>
 {{fail}}
+{{vt}}
 <!-- the reader's place (PLACE in app.js): a page opened by the language switch, Back/Forward or a reload is held from painting
      (render-blocking until #pq-end is parsed; elsewhere hidden) and scrolled to the saved anchors first, so it never shows its top.
      The hold ends when app.js has put the reader back; a safety timer shows the page after 1 s at most, however slow the

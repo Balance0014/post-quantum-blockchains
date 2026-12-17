@@ -94,6 +94,7 @@ FAMILIES = ('mldsa', 'falcon', 'slhdsa', 'hash', 'other', 'none')
 FAM_WORDS = {'mldsa': 'ml-dsa dilithium', 'falcon': 'falcon fn-dsa', 'slhdsa': 'slh-dsa sphincs', 'hash': 'hash xmss wots winternitz', 'other': '', 'none': ''}
 
 # The one chain search for every box (scripts/site/search.js): in front of app.js, and inlined in the 404 page.
+VT_JS = re.sub(r'/\*.*?\*/\s*', '', (Path(__file__).resolve().parent / 'site' / 'vt.js').read_text(encoding='utf-8'), count=1, flags=re.S)
 SEARCH_JS = (Path(__file__).resolve().parent / 'site' / 'search.js').read_text(encoding='utf-8')
 # A stylesheet or script that fails to load: asked again once, then one line with a reload link (scripts/site/fail.js), in every page's head
 FAIL_JS = (Path(__file__).resolve().parent / 'site' / 'fail.js').read_text(encoding='utf-8')
@@ -2936,6 +2937,7 @@ def main():
         # the first screen's rules are inlined; the full stylesheet loads without blocking the first paint
         fill['css'] = '\x00css\x00'
         fill['sw'] = '' if args.no_sw else ('<script>if("serviceWorker"in navigator)addEventListener("load",function(){try{navigator.serviceWorker.register("' + base + 'sw.js").catch(function(){})}catch(e){}})</script>')
+        fill['vt'] = '<script blocking="render">' + re.sub(r'\s*\n\s*', ' ', VT_JS) + '</script>'
         fill['fail'] = fail_script(json.dumps([t['fail_t'], t['fail_a'], t['fail_old']], ensure_ascii=False))
         page = re.sub(r'\{\{(\w+)\}\}', lambda m: str(fill[m.group(1)]), page_tpl)
         crit = critical_css(css_text, page[page.index('<body>'):page.index('<main id="main" tabindex="-1">') + 30] + r['app'][:CRITICAL_CHARS])
