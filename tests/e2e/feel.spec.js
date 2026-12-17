@@ -32,6 +32,7 @@ test.describe('Feel: one class, one check', () => {
   test('A1: version archive pages are noindex and out of the sitemap', async ({ page, u, request }) => {
     const sm = await (await request.get('sitemap.xml')).text();
     expect(sm).not.toMatch(/\/v\/\d/);
+    expect(await (await request.get('sitemap-designers.xml')).text()).not.toMatch(/\/v\/\d/);
     const html = await (await request.get('v/0.7/')).text();
     expect(html).toMatch(/name="robots" content="noindex/);
   });

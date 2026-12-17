@@ -750,9 +750,10 @@ def notes_errors(root=ROOT, site=None):
                 out+=[f'{rel}: a redirect page needs {what}' for what,rx in checks if not re.search(rx,h)]
                 if re.search(r'<main\b|<article\b|<h[1-6]\b',h) or len(re.findall(r'<p\b',h))!=1:
                     out.append(f'{rel}: a redirect page has one line with a link and no content')
-        sm=site/'sitemap.xml'
-        if sm.exists() and re.search(r'<loc>[^<]*/notes/',sm.read_text(encoding='utf-8')):
-            out.append('sitemap.xml lists a /notes/ address; the redirect pages stay out of it')
+        for name in ('sitemap.xml','sitemap-designers.xml'):
+            sm=site/name
+            if sm.exists() and re.search(r'<loc>[^<]*/notes/',sm.read_text(encoding='utf-8')):
+                out.append(f'{name} lists a /notes/ address; the redirect pages stay out of it')
     return out
 
 # 0.7.3 wording: one word per idea (the word list in data/retired-terms.json), and the Chinese "档" is gone for "阶段".

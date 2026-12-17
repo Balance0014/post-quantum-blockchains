@@ -16,8 +16,10 @@ KEY = (Path(__file__).resolve().parent / 'site' / 'indexnow-key.txt').read_text(
 
 
 def main():
-    with urllib.request.urlopen(SITE + 'sitemap.xml', timeout=30) as r:
-        urls = re.findall(r'<loc>([^<]+)</loc>', r.read().decode('utf-8'))
+    urls = []
+    for name in ('sitemap.xml', 'sitemap-designers.xml'):  # both files; one that does not answer stops the run (urlopen raises)
+        with urllib.request.urlopen(SITE + name, timeout=30) as r:
+            urls += re.findall(r'<loc>([^<]+)</loc>', r.read().decode('utf-8'))
     body = json.dumps({'host': 'balance0014.github.io', 'key': KEY, 'keyLocation': f'{SITE}{KEY}.txt',
                        'urlList': urls}).encode('utf-8')
     req = urllib.request.Request('https://api.indexnow.org/indexnow', data=body, method='POST',

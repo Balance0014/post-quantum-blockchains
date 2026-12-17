@@ -253,7 +253,7 @@ const NO_SHARE = {
 test('Every page in the sitemap has "Share" after its title and lede, in one button style, except the maker and the correction form (专页 12-10)', async ({ page, request, lang, browserName, isMobile }) => {
   test.skip(browserName !== 'chromium' || isMobile, 'one pass per language: the menu is the same markup on every engine and size, tested there by the other share tests');
   test.setTimeout(240000);
-  const xml = await (await request.get('sitemap.xml')).text();
+  const xml = (await (await request.get('sitemap.xml')).text()) + (await (await request.get('sitemap-designers.xml')).text());
   const paths = [...xml.matchAll(/<loc>[^<]*?\/post-quantum-blockchains\/([^<]*)<\/loc>/g)].map((m) => m[1])
     .filter((p) => (lang === 'zh') === p.startsWith('zh/') || (lang === 'zh' && p === 'zh/'));
   expect(paths.length).toBeGreaterThan(100);
