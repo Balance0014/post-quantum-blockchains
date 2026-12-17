@@ -1,0 +1,98 @@
+{
+ "date": "2026-12-17",
+ "kind": "corrections",
+ "version": "0.7.15",
+ "about": "Facts changed in data on 2026-12-17, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Written by hand, not by the patrol.",
+ "title": {
+  "en": "Zcash moves to stage 4, TON to stage 2; ADI Chain added",
+  "zh": "Zcash 升到阶段 4，TON 升到阶段 2；新增 ADI Chain"
+ },
+ "chains": [
+  {
+   "chain": "zcash",
+   "short": {
+    "en": "stage 3 to 4, NU8 live on mainnet",
+    "zh": "阶段 3 升为 4，NU8 已在主网生效"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 3 to 4: NU8 activated at mainnet block 3,685,000, so holders can choose outputs that need a post-quantum Bonsai signature to spend.",
+     "zh": "阶段 3 升为 4：NU8 在主网第 3,685,000 个区块激活，持币人可以选用要抗量子 Bonsai 签名才能花的输出。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 17 Dec 2026 row for the activation.",
+     "zh": "补上 2026-12-17 激活一行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 17 Dec 2026.",
+     "zh": "现为 2026-12-17。"
+    },
+    {
+     "field": "data",
+     "en": "The block time target now reads 25 seconds, as set by NU7 (ZIP 218); it read 75 seconds.",
+     "zh": "出块目标改为 25 秒，按 NU7（ZIP 218）的规定；之前写的是 75 秒。"
+    }
+   ]
+  },
+  {
+   "chain": "ton",
+   "short": {
+    "en": "stage 1 to 2, TEP-911 merged as a draft",
+    "zh": "阶段 1 升为 2，TEP-911 作为草案合并"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 1 to 2: TEP-911, post-quantum backup commitments for TON wallets, was merged into the proposal repository as a draft. Transfers are still signed with Ed25519.",
+     "zh": "阶段 1 升为 2：TEP-911（TON 钱包的抗量子备用密钥登记）作为草案并入提案库。转账仍用 Ed25519 签名。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 16 Dec 2026 row for the merge.",
+     "zh": "补上 2026-12-16 合并一行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 16 Dec 2026.",
+     "zh": "现为 2026-12-16。"
+    }
+   ]
+  },
+  {
+   "chain": "adi",
+   "short": {
+    "en": "new listing, stage 0",
+    "zh": "新收录，阶段 0"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added ADI Chain at stage 0. It is listed because its coin ranks 114th by market cap (CoinGecko, top 200), it runs its own network (an Ethereum layer 2) and ADI pays its gas.",
+     "zh": "新收录 ADI Chain，阶段 0。收录依据：币种市值排名第 114（CoinGecko 前 200），有自己的网络（以太坊二层），并用 ADI 付 gas。"
+    },
+    {
+     "field": "note",
+     "en": "No post-quantum content in its repositories or documentation. A partnership reported by media (11 Nov 2026) is listed as unverified, with no official source found.",
+     "zh": "代码仓和文档中没有抗量子内容。媒体报道的合作（2026-11-11）列为未核实，未找到官方原文。"
+    }
+   ]
+  },
+  {
+   "chain": "aptos",
+   "short": {
+    "en": "stage stays 3, text for holders corrected",
+    "zh": "阶段仍为 3，持币人说明已更正"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The “For holders” lines still said SLH-DSA accounts were off on the testnet; they have been on since 9 Dec 2026.",
+     "zh": "「给持币人」一段仍写着测试网未打开 SLH-DSA 账户，其实 2026-12-09 起已打开。"
+    }
+   ]
+  }
+ ]
+}

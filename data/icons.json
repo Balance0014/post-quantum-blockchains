@@ -249,6 +249,10 @@
   "minima": {
    "github": "minima-global",
    "src": "https://github.com/minima-global.png"
+  },
+  "adi": {
+   "github": "ADI-Foundation-Labs",
+   "src": "https://github.com/ADI-Foundation-Labs.png"
   }
  },
  "fetched_note": "Copied 2026-11-28; re-checked 2026-12-02 against each chain's records (Cronos left out: its avatar came from an organization with no name or website and its file from a community registry)."

@@ -169,6 +169,9 @@ def data_names():
     for c in chains:
         for s in [c['name'], c.get('ticker') or '', c['id'], *(c.get('aliases') or [])]:
             names.update(LATIN.findall(s))
+        # its repositories: a patrol row links a release as "zebra 发布页" (12-17)
+        for s in [(c.get('code') or {}).get('repo') or '', *((c.get('code') or {}).get('also') or [])]:
+            names.update(LATIN.findall(s))
     # coins the method page lists as left out, by name and symbol
     for c in json.loads((ROOT / 'data/market_cap.json').read_text(encoding='utf-8'))['coins']:
         names.update(LATIN.findall(f"{c['name']} {c['symbol']}"))

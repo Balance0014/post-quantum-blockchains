@@ -2,6 +2,17 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.15 — December 17, 2026
+
+**In short**
+- Data release: Zcash moves from stage 3 to 4, TON from 1 to 2, and ADI Chain is added at stage 0.
+- Zcash: NU8 activated at mainnet block 3,685,000 (03:33 UTC). Holders can move ZEC to transparent outputs that only a Bonsai signature can spend, and block 3,685,005 already has such a spend. ZIPs 273 and 274 are still Draft, Bonsai is a variant of SLH-DSA rather than FIPS 205 itself, and the shielded pools are not covered.
+- TON: TEP-911, which lets a wallet record hashes of post-quantum backup keys, was merged as a draft. Transfers are still signed with Ed25519.
+- ADI Chain enters under the top-200 rule: a layer 2 of its own with fees paid in ADI.
+- The "For holders" text of Aptos, Zcash and TON matches their stage again. `data/holders.json` records the stage each text was written for, and `validate.py` fails when the chain has moved on.
+- Zcash block data now comes from api.zecblock.com, because the previous source stopped at the block before NU8. The target block time reads 25 seconds (ZIP 218).
+- The banned-word check skips script hashes, and the Chinese language check knows repository names.
+
 ## 0.7.14 — December 16, 2026
 
 **In short**

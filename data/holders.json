@@ -12,7 +12,8 @@
   "action": {
    "en": "There is no post-quantum signature to move to yet. The coins exposed first are those whose public key is already on chain: P2PK outputs, reused addresses and Taproot (bc1p) addresses. An address that has never spent keeps its public key hidden until it spends. This is not a forecast of when keys could be broken.",
    "zh": "尚无可以换过去的抗量子签名。最先暴露的是公钥已经上链的币：P2PK 输出、重复使用过的地址和 Taproot（bc1p）地址。从没花过币的地址，要到花币时才公开公钥。这不是对密钥何时会被破解的预测。"
-  }
+  },
+  "stage": 2
  },
  "ethereum": {
   "today": {
@@ -26,7 +27,8 @@
   "action": {
    "en": "There is no post-quantum step to take now; the post-quantum work on consensus clients covers validator signatures, not holder accounts.",
    "zh": "目前没有需要采取的抗量子步骤；共识客户端上的抗量子工作针对验证者签名，不涉及持币人账户。"
-  }
+  },
+  "stage": 2
  },
  "bnb-chain": {
   "today": {
@@ -54,7 +56,8 @@
     "en": "BEP-713 being merged.",
     "zh": "BEP-713 是否合并。"
    }
-  ]
+  ],
+  "stage": 2
  },
  "xrp-ledger": {
   "today": {
@@ -68,7 +71,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet, so no post-quantum step to take now.",
    "zh": "主网上没有可切换的选项，目前没有需要采取的抗量子步骤。"
-  }
+  },
+  "stage": 1
  },
  "solana": {
   "today": {
@@ -82,7 +86,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet, so no post-quantum step to take now.",
    "zh": "主网上没有可切换的选项，目前没有需要采取的抗量子步骤。"
-  }
+  },
+  "stage": 1
  },
  "tron": {
   "today": {
@@ -96,7 +101,8 @@
   "action": {
    "en": "There is no post-quantum step to take on mainnet now; Falcon-512 accounts exist only on the Nile testnet.",
    "zh": "主网上目前没有需要采取的抗量子步骤；Falcon-512 账户只在 Nile 测试网上。"
-  }
+  },
+  "stage": 3
  },
  "hyperliquid": {
   "today": {
@@ -110,21 +116,23 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 1
  },
  "zcash": {
   "today": {
-   "en": "Groundwork only: new shielded funds go into the Ironwood pool, but the post-quantum Recovery Protocol is not specified yet, so this is not post-quantum protection today.",
-   "zh": "目前只是铺垫：新的屏蔽资金进入 Ironwood 池，但抗量子恢复协议尚未写出规范，目前尚不构成抗量子保护。"
+   "en": "The protocol allows it since NU8, and it depends on the wallet: Zkool 6.40.0 lists receiving and spending post-quantum coins, while Zodl 3.22.1 says support comes in its next update.",
+   "zh": "NU8 之后协议已支持，能不能用看钱包：Zkool 6.40.0 的发布说明列出可收、可花抗量子币；Zodl 3.22.1 写明下一版才支持。"
   },
   "signal": {
-   "en": "Watch for the Recovery Protocol getting a written specification; the wallet migration guide, ZIP 318, is still Draft.",
-   "zh": "关注恢复协议写出规范；钱包迁移指南 ZIP 318 仍是草案。"
+   "en": "Watch for the Bonsai audit report, for more wallets offering these addresses, and for post-quantum shielded payments.",
+   "zh": "关注 Bonsai 的审计报告、更多钱包提供这类地址，以及抗量子的屏蔽支付。"
   },
   "action": {
-   "en": "There is no post-quantum step to take now; funds left in the Sprout, Sapling or Orchard pools would not be recoverable through that future protocol.",
-   "zh": "目前没有需要采取的抗量子步骤；留在 Sprout、Sapling 或 Orchard 池中的资金，将来无法通过该恢复协议找回。"
-  }
+   "en": "Moving is optional; back up the wallet first. Coins left on older addresses stay under classical signatures, and the shielded pools have no post-quantum signature yet.",
+   "zh": "转不转由持币人决定，操作前先备份钱包。留在旧地址上的币仍由传统签名保护，屏蔽池也还没有抗量子签名。"
+  },
+  "stage": 4
  },
  "dogecoin": {
   "today": {
@@ -138,7 +146,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet, so no post-quantum step to take now.",
    "zh": "主网上没有可切换的选项，目前没有需要采取的抗量子步骤。"
-  }
+  },
+  "stage": 1
  },
  "monero": {
   "today": {
@@ -152,7 +161,8 @@
   "action": {
    "en": "There is no post-quantum step to take now; the next upgrade, FCMP++ with Carrot, adds some privacy protection but keeps elliptic-curve spend signatures.",
    "zh": "目前没有需要采取的抗量子步骤；下一次升级 FCMP++ 加 Carrot 增加了一些隐私保护，但转账签名仍基于椭圆曲线。"
-  }
+  },
+  "stage": 1
  },
  "nexus": {
   "today": {
@@ -166,7 +176,8 @@
   "action": {
    "en": "Opt in by switching your signature chain from Brainpool to Falcon-512 with the profile update command; until you do, the account stays classical.",
    "zh": "用 profile update 命令把签名链从 Brainpool 换成 Falcon-512 即可选用；在此之前账户仍用传统密钥。"
-  }
+  },
+  "stage": 4
  },
  "starknet": {
   "today": {
@@ -180,7 +191,8 @@
   "action": {
    "en": "Opting in means deploying an account from one of the three classes and moving funds to it; none is audited, two are pre-release, and existing accounts stay classical until moved.",
    "zh": "选用方式是部署其中一个账户类的账户并把资金转过去；三者都未经审计，其中两个是预发布版，现有账户在转走资金前仍用传统密钥。"
-  }
+  },
+  "stage": 4
  },
  "algorand": {
   "today": {
@@ -194,7 +206,8 @@
   "action": {
    "en": "Opting in means rekeying an account to a Falcon address or moving ALGO to a Falcon-1024 account; Ed25519 accounts stay as they are until then.",
    "zh": "选用方式是换绑到 Falcon 地址，或把 ALGO 转到 Falcon-1024 账户；在此之前 Ed25519 账户保持原样。"
-  }
+  },
+  "stage": 4
  },
  "nervos-ckb": {
   "today": {
@@ -208,7 +221,8 @@
   "action": {
    "en": "Opting in means moving CKB into a cell locked by the SPHINCS+ script; existing cells must first be spent under their old rules, and default secp256k1 cells do not switch automatically.",
    "zh": "选用方式是把 CKB 转入由 SPHINCS+ 脚本锁定的 cell；已有的 cell 须先按原规则转出，默认的 secp256k1 cell 不会自动切换。"
-  }
+  },
+  "stage": 4
  },
  "raqcoin": {
   "today": {
@@ -222,7 +236,8 @@
   "action": {
    "en": "Keys created before the upgrade still use the broken parameters.",
    "zh": "升级前生成的密钥仍用已被攻破的参数。"
-  }
+  },
+  "stage": 5
  },
  "mochimo": {
   "today": {
@@ -236,7 +251,8 @@
   "action": {
    "en": "Nothing to move: Mochimo has signed with WOTS+ since the 2018 launch, so there are no classical-key coins.",
    "zh": "没有需要迁移的币：Mochimo 自 2018 年上线起就用 WOTS+ 签名，没有传统密钥下的币。"
-  }
+  },
+  "stage": 5
  },
  "qrl": {
   "today": {
@@ -250,7 +266,8 @@
   "action": {
    "en": "Nothing to move, but XMSS is stateful, so use a wallet that tracks the one-time key index and never reuse an index.",
    "zh": "没有需要迁移的币；XMSS 是有状态签名，需使用能记录一次性密钥序号的钱包，序号绝不能重复使用。"
-  }
+  },
+  "stage": 5
  },
  "tidecoin": {
   "today": {
@@ -264,7 +281,8 @@
   "action": {
    "en": "Nothing to move: Tidecoin has signed with Falcon-512 since its 2020 genesis, so there are no classical-key coins.",
    "zh": "没有需要迁移的币：Tidecoin 自 2020 年创世起就用 Falcon-512 签名，没有传统密钥下的币。"
-  }
+  },
+  "stage": 5
  },
  "abelian": {
   "today": {
@@ -278,7 +296,8 @@
   "action": {
    "en": "Nothing to move: Abelian has used these schemes for every transfer since the April 2022 genesis.",
    "zh": "没有需要迁移的币：Abelian 自 2022 年 4 月创世起，每笔转账都用这些方案。"
-  }
+  },
+  "stage": 5
  },
  "cellframe": {
   "today": {
@@ -292,7 +311,8 @@
   "action": {
    "en": "New wallets use it by default and there are no classical-key native coins to move; this rests on the current code, not the code at genesis.",
    "zh": "新钱包默认使用，没有传统密钥下的原生币需要迁移；这一点依据现行代码，不是创世时的代码。"
-  }
+  },
+  "stage": 5
  },
  "quantumcoin": {
   "today": {
@@ -306,7 +326,8 @@
   "action": {
    "en": "Nothing to move: QuantumCoin has only ever signed with post-quantum hybrids, and coins under the earlier pre-standard hybrid are still accepted.",
    "zh": "没有需要迁移的币：QuantumCoin 只用过抗量子混合签名，早期标准发布前版本混合签名下的币仍然有效。"
-  }
+  },
+  "stage": 5
  },
  "neptune-cash": {
   "today": {
@@ -320,7 +341,8 @@
   "action": {
    "en": "Nothing to move, as there are no classical-key coins; one address type uses an elliptic-curve key only to encrypt payment notifications, which affects privacy, not spending.",
    "zh": "没有需要迁移的币；有一种地址类型只把椭圆曲线密钥用来加密付款通知，这影响隐私，不影响花费。"
-  }
+  },
+  "stage": 5
  },
  "quantus": {
   "today": {
@@ -334,7 +356,8 @@
   "action": {
    "en": "Nothing to move: ML-DSA has been the default since launch; the app SDK creates ML-DSA-87 accounts and the command-line wallet creates ML-DSA-65 accounts.",
    "zh": "没有需要迁移的币：ML-DSA 自上线起就是默认；App SDK 默认建 ML-DSA-87 账户，命令行钱包默认建 ML-DSA-65。"
-  }
+  },
+  "stage": 5
  },
  "xcoin": {
   "today": {
@@ -348,7 +371,8 @@
   "action": {
    "en": "New keys use ML-DSA-65 by default, and since mainnet began in September 2026 there are no classical-key coins to move.",
    "zh": "新密钥默认用 ML-DSA-65；主网 2026 年 9 月才开始，没有传统密钥下的币需要迁移。"
-  }
+  },
+  "stage": 5
  },
  "qtcchain": {
   "today": {
@@ -362,7 +386,8 @@
   "action": {
    "en": "New keys use ML-DSA-44 by default, and since the October 2026 v2 genesis there are no classical-key coins to move.",
    "zh": "新密钥默认用 ML-DSA-44；自 2026 年 10 月 v2 创世起，没有传统密钥下的币需要迁移。"
-  }
+  },
+  "stage": 5
  },
  "soqucoin": {
   "today": {
@@ -376,7 +401,8 @@
   "action": {
    "en": "New keys use ML-DSA-44 by default, and ECDSA has been out of transaction authorization since block 0, so there are no classical-key coins to move.",
    "zh": "新密钥默认用 ML-DSA-44；从第 0 个区块起交易授权就不用 ECDSA，没有传统密钥下的币需要迁移。"
-  }
+  },
+  "stage": 5
  },
  "qanplatform": {
   "today": {
@@ -390,7 +416,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的选项，现在没有需要采取的抗量子步骤。"
-  }
+  },
+  "stage": 2
  },
  "bitcoin-cash": {
   "today": {
@@ -404,7 +431,8 @@
   "action": {
    "en": "There is no protocol-level step to take now; Quantumroot's author advised in December 2025 against putting real funds in it before an audited wallet exists.",
    "zh": "协议层没有现成的步骤；Quantumroot 作者 2025 年 12 月表示，在有审计过的钱包前不宜存入真实资金。"
-  }
+  },
+  "stage": 1
  },
  "litecoin": {
   "today": {
@@ -418,7 +446,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet, so there is no post-quantum step to take now; MWEB does not change that.",
    "zh": "主网上没有可切换的选项，现在没有需要采取的抗量子步骤；MWEB 也不改变这一点。"
-  }
+  },
+  "stage": 0
  },
  "ethereum-classic": {
   "today": {
@@ -432,7 +461,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 1
  },
  "dash": {
   "today": {
@@ -446,7 +476,8 @@
   "action": {
    "en": "There is no post-quantum step to take now; the plan covers DASH on the Core chain, but nothing is released.",
    "zh": "现在没有需要采取的抗量子步骤；计划涵盖 Core 链上的 DASH，但尚无发布版本。"
-  }
+  },
+  "stage": 1
  },
  "kaspa": {
   "today": {
@@ -460,7 +491,8 @@
   "action": {
    "en": "There is no post-quantum step to take now; a standard Kaspa address carries the Schnorr public key itself, so the key is public wherever the address is.",
    "zh": "现在没有需要采取的抗量子步骤；Kaspa 标准地址本身就是 Schnorr 公钥，地址公开在哪里，公钥就公开在哪里。"
-  }
+  },
+  "stage": 1
  },
  "beldex": {
   "today": {
@@ -474,7 +506,8 @@
   "action": {
    "en": "There is no post-quantum step to take now, as no option exists on Beldex today.",
    "zh": "现在没有需要采取的抗量子步骤，因为 Beldex 上目前没有这样的选项。"
-  }
+  },
+  "stage": 0
  },
  "cardano": {
   "today": {
@@ -488,7 +521,8 @@
   "action": {
    "en": "There is no post-quantum step to take now: CIP-0206 is merged but has no implementation yet, and IOG gives no dates.",
    "zh": "现在没有需要采取的抗量子步骤：CIP-0206 已合并但尚无实现，IOG 没有给出日期。"
-  }
+  },
+  "stage": 2
  },
  "near": {
   "today": {
@@ -502,7 +536,8 @@
   "action": {
    "en": "A holder can add an ML-DSA-65 key with near-cli-rs; classical keys stay the default and keep working until deleted, since an Ed25519 or secp256k1 full-access key can still move the funds.",
    "zh": "持币人可以用 near-cli-rs 添加 ML-DSA-65 密钥；传统密钥仍是默认，删掉前一直有效，因为 Ed25519 或 secp256k1 完全访问密钥仍能转走资产。"
-  }
+  },
+  "stage": 4
  },
  "avalanche": {
   "today": {
@@ -516,7 +551,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 1
  },
  "polkadot": {
   "today": {
@@ -530,7 +566,8 @@
   "action": {
    "en": "There is no post-quantum step to take now; RFC #165, the only concrete account design, is still an open draft.",
    "zh": "现在没有需要采取的抗量子步骤；唯一具体的账户方案 RFC #165 还是未合并的草稿。"
-  }
+  },
+  "stage": 1
  },
  "cosmos": {
   "today": {
@@ -544,7 +581,8 @@
   "action": {
    "en": "There is no post-quantum step to take on the Hub now; per the SDK docs, moving to ML-DSA later means a new account and a fund transfer, not an in-place migration.",
    "zh": "Hub 上现在没有需要采取的抗量子步骤；按 SDK 文档，以后改用 ML-DSA 要新建账户并转移资金，不能原地迁移。"
-  }
+  },
+  "stage": 1
  },
  "internet-computer": {
   "today": {
@@ -558,7 +596,8 @@
   "action": {
    "en": "There is no post-quantum step to take now; the only related step we found is a 2021 NNS motion that set a research goal.",
    "zh": "现在没有需要采取的抗量子步骤；我们找到的相关动作只有 2021 年定下研究方向的 NNS 动议。"
-  }
+  },
+  "stage": 1
  },
  "stellar": {
   "today": {
@@ -572,21 +611,23 @@
   "action": {
    "en": "There is no post-quantum step to take for ordinary accounts now; an address starting with G is the Ed25519 public key itself, so classic accounts stay exposed.",
    "zh": "普通账户现在没有需要采取的抗量子步骤；以 G 开头的地址本身就是 Ed25519 公钥，经典账户的公钥是公开的。"
-  }
+  },
+  "stage": 2
  },
  "ton": {
   "today": {
-   "en": "TON wallets still check Ed25519 signatures; the post-quantum keys in the announcement are a plan, with details to be published.",
-   "zh": "TON 钱包仍校验 Ed25519 签名；公告中的抗量子密钥只是计划，细节待公布。"
+   "en": "TON still checks Ed25519 signatures. A wallet with TEP-911 support can record hashes of post-quantum backup keys on chain, for a recovery protocol that does not exist yet.",
+   "zh": "TON 仍校验 Ed25519 签名。支持 TEP-911 的钱包可以把抗量子备用密钥的哈希记到链上，留给将来的恢复协议，目前还没有这个协议。"
   },
   "signal": {
-   "en": "Watch for the algorithm details and message formats the team says it will publish, and for a TEP or TVM instruction proposal.",
-   "zh": "关注团队所称将公布的算法细节和消息格式，以及相关 TEP 或 TVM 指令提案。"
+   "en": "Watch for the roadmap TON Core says it will publish for wallet contracts and consensus, and for a TVM instruction that checks post-quantum signatures.",
+   "zh": "关注 TON Core 称将公布的钱包合约和共识路线图，以及能校验抗量子签名的 TVM 指令。"
   },
   "action": {
-   "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
-   "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+   "en": "Registering backup keys is optional and done per account; the keys come from the same recovery phrase, so that phrase still has to be kept private.",
+   "zh": "登记备用密钥是可选的，每个账户分别登记；密钥来自同一组助记词，助记词仍要自己保管好。"
+  },
+  "stage": 2
  },
  "sui": {
   "today": {
@@ -600,7 +641,8 @@
   "action": {
    "en": "To use it now, create an ML-DSA-65 address with the official SDK or command line and move SUI to it; check that your tools can sign for it first.",
    "zh": "现在要用，就用官方 SDK 或命令行创建 ML-DSA-65 地址，再把 SUI 转进去；先确认你的工具能为它签名。"
-  }
+  },
+  "stage": 4
  },
  "hedera": {
   "today": {
@@ -614,7 +656,8 @@
   "action": {
    "en": "There is no post-quantum step to take now; claims that Hedera is quantum-resistant refer to SHA-384 hashing, not account keys or signatures.",
    "zh": "现在没有需要采取的抗量子步骤；「Hedera 抗量子」的说法指的是 SHA-384 哈希，不是账户密钥或签名。"
-  }
+  },
+  "stage": 1
  },
  "xdc-network": {
   "today": {
@@ -628,7 +671,8 @@
   "action": {
    "en": "There is no post-quantum step to take now; the Falcon prototype covers validator signatures only and sits on an unmerged branch.",
    "zh": "现在没有需要采取的抗量子步骤；Falcon 原型只涉及验证者签名，还在未合并的分支上。"
-  }
+  },
+  "stage": 1
  },
  "canton-network": {
   "today": {
@@ -642,7 +686,8 @@
   "action": {
    "en": "There is no post-quantum step for CC holders to take now; the experimental flag is for node operators testing in their own deployments.",
    "zh": "CC 持币人现在没有需要采取的抗量子步骤；实验开关是给节点运营方在自己的部署里测试用的。"
-  }
+  },
+  "stage": 1
  },
  "bittensor": {
   "today": {
@@ -656,7 +701,8 @@
   "action": {
    "en": "A holder can create an ML-DSA-65 or Falcon wallet with btcli and transfer TAO into it; existing Sr25519 and Ed25519 accounts are not converted and stay classical until moved.",
    "zh": "持币人可以用 btcli 创建 ML-DSA-65 或 Falcon 钱包并转入 TAO；现有的 Sr25519 和 Ed25519 账户不会被转换，转走前仍用传统密钥。"
-  }
+  },
+  "stage": 4
  },
  "cronos": {
   "today": {
@@ -670,7 +716,8 @@
   "action": {
    "en": "There is no post-quantum step to take now; v1.9 targets validator consensus keys, not user accounts.",
    "zh": "目前没有可做的抗量子操作；v1.9 针对验证者共识密钥，不是用户账户。"
-  }
+  },
+  "stage": 1
  },
  "mantle": {
   "today": {
@@ -684,7 +731,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 0
  },
  "kcc": {
   "today": {
@@ -698,7 +746,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 0
  },
  "polygon": {
   "today": {
@@ -712,7 +761,8 @@
   "action": {
    "en": "There is no post-quantum step to take now; the open PR only adds verification precompiles for contracts and does not change normal accounts.",
    "zh": "目前没有可做的抗量子操作；这个 PR 只给合约增加验签预编译，不改变普通账户。"
-  }
+  },
+  "stage": 1
  },
  "gate-layer": {
   "today": {
@@ -726,7 +776,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 0
  },
  "injective": {
   "today": {
@@ -740,7 +791,8 @@
   "action": {
    "en": "There is no post-quantum step to take now; the upstream Cosmos SDK ML-DSA-65 issues are not an Injective plan.",
    "zh": "目前没有可做的抗量子操作；上游 Cosmos SDK 的 ML-DSA-65 议题不是 Injective 的计划。"
-  }
+  },
+  "stage": 0
  },
  "pi-network": {
   "today": {
@@ -754,7 +806,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now; the quantum mentions in PiRC all come from outside accounts.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作；PiRC 里的相关提及都来自外部账号。"
-  }
+  },
+  "stage": 0
  },
  "stacks": {
   "today": {
@@ -768,7 +821,8 @@
   "action": {
    "en": "There is no post-quantum step to take now; the demo vault is a proof-of-concept contract, and its repository says production use needs more review.",
    "zh": "目前没有可做的抗量子操作；演示金库只是概念验证合约，其仓库称正式使用还需更多审查。"
-  }
+  },
+  "stage": 1
  },
  "whitechain": {
   "today": {
@@ -782,7 +836,8 @@
   "action": {
    "en": "There is nothing to switch to yet, so there is no post-quantum step to take now.",
    "zh": "目前没有可切换的抗量子方案，也没有可做的抗量子操作。"
-  }
+  },
+  "stage": 0
  },
  "memecore": {
   "today": {
@@ -796,7 +851,8 @@
   "action": {
    "en": "There is nothing to switch to yet, so there is no post-quantum step to take now.",
    "zh": "目前没有可切换的抗量子方案，也没有可做的抗量子操作。"
-  }
+  },
+  "stage": 0
  },
  "x-layer": {
   "today": {
@@ -810,7 +866,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 1
  },
  "bitway": {
   "today": {
@@ -824,7 +881,8 @@
   "action": {
    "en": "There is nothing to switch to yet, so there is no post-quantum step to take now.",
    "zh": "目前没有可切换的抗量子方案，也没有可做的抗量子操作。"
-  }
+  },
+  "stage": 0
  },
  "pearl": {
   "today": {
@@ -838,7 +896,8 @@
   "action": {
    "en": "Opting in today means moving coins to a P2MR address and signing XMSS spends with your own tools.",
    "zh": "现在选用，要把币转进 P2MR 地址，并自己用工具签 XMSS 花费。"
-  }
+  },
+  "stage": 4
  },
  "splendor-quantum": {
   "today": {
@@ -852,7 +911,8 @@
   "action": {
    "en": "New addresses starting with \"SQ:\" can only use ML-DSA-65, as the chain has no ECDSA account type; SPLD still on legacy EVM chain 2691 is not covered until it is migrated.",
    "zh": "以「SQ:」开头的新地址只能用 ML-DSA-65，这条链没有 ECDSA 账户类型；仍在旧 EVM 链 2691 上的 SPLD 要迁移后才算在内。"
-  }
+  },
+  "stage": 5
  },
  "qbit": {
   "today": {
@@ -866,7 +926,8 @@
   "action": {
    "en": "New addresses are post-quantum by default and there are no classical-key coins to move; keep each key in one wallet, since the usage limit is tracked per wallet.",
    "zh": "新地址默认抗量子，也没有传统密钥下的币需要迁移；每个密钥只放在一个钱包里，因为用量上限按钱包计。"
-  }
+  },
+  "stage": 5
  },
  "discrete": {
   "today": {
@@ -880,7 +941,8 @@
   "action": {
    "en": "New keys use ML-DSA-65 by default, and there are no classical-key coins to move since the July 2026 genesis.",
    "zh": "新密钥默认使用 ML-DSA-65；自 2026 年 7 月创世起，没有传统密钥下的币需要迁移。"
-  }
+  },
+  "stage": 5
  },
  "dilithion": {
   "today": {
@@ -894,7 +956,8 @@
   "action": {
    "en": "New keys use it by default and there are no classical-key coins to move on the native chain; DIL bridged to Base sits under Base's ECDSA accounts and is not covered.",
    "zh": "新密钥默认使用；原生链上没有传统密钥下的币需要迁移，而桥到 Base 的 DIL 归 Base 的 ECDSA 账户管，不在其内。"
-  }
+  },
+  "stage": 5
  },
  "parano1d": {
   "today": {
@@ -908,7 +971,8 @@
   "action": {
    "en": "New coins use this by default and there are no classical-key coins to move; keep the master secret private and backed up.",
    "zh": "新币默认采用这种方式，没有传统密钥下的币需要迁移；请保管好主秘密并做好备份。"
-  }
+  },
+  "stage": 5
  },
  "aere-network": {
   "today": {
@@ -922,7 +986,8 @@
   "action": {
    "en": "Opting in means creating an ML-DSA account with the project's signing library and sending funds to it with a type-0x50 transaction; ordinary secp256k1 accounts stay exposed until moved.",
    "zh": "选用方式是用项目的签名库创建 ML-DSA 账户，再用 0x50 类型交易转入资金；普通 secp256k1 账户在转移前仍暴露。"
-  }
+  },
+  "stage": 4
  },
  "qorechain": {
   "today": {
@@ -936,7 +1001,8 @@
   "action": {
    "en": "Register an ML-DSA-87 key once per account to send hybrid-signed transfers; this is what chain parameters required as of 2026-11-27, and earlier history was not checked.",
    "zh": "每个账户登记一次 ML-DSA-87 密钥即可发混合签名转账；这是截至 2026-11-27 的链上参数要求，更早的历史未核实。"
-  }
+  },
+  "stage": 5
  },
  "minima": {
   "today": {
@@ -950,7 +1016,8 @@
   "action": {
    "en": "New keys use it by default and there are no classical-key coins to move; running the same seed on two nodes at once can put the key-use counter out of step.",
    "zh": "新密钥默认使用，没有传统密钥下的币需要迁移；同一个种子同时在两个节点上运行，可能导致密钥使用计数失步。"
-  }
+  },
+  "stage": 5
  },
  "quantaureum": {
   "today": {
@@ -964,7 +1031,8 @@
   "action": {
    "en": "There is no confirmed post-quantum step for holders to take now; the project's node can be built from source and run for testing.",
    "zh": "目前没有已确认的持币人抗量子操作；该项目的节点可从源码构建并用于测试。"
-  }
+  },
+  "stage": 2
  },
  "filecoin": {
   "today": {
@@ -978,7 +1046,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 1
  },
  "flare": {
   "today": {
@@ -992,7 +1061,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 1
  },
  "vechain": {
   "today": {
@@ -1006,21 +1076,23 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 0
  },
  "aptos": {
   "today": {
-   "en": "Nothing yet: SLH_DSA_SHA2_128S_SIGNATURE (feature 107) is off on Aptos mainnet and testnet, so accounts still sign with classical keys.",
-   "zh": "目前不能：SLH_DSA_SHA2_128S_SIGNATURE（功能 107）在 Aptos 主网和测试网上都是关闭的，账户仍用传统密钥签名。"
+   "en": "Not on mainnet. On the Aptos testnet, SLH-DSA accounts (feature 107) are switched on; mainnet accounts still sign with classical keys.",
+   "zh": "主网上还不能用。Aptos 测试网已打开 SLH-DSA 账户（功能 107）；主网账户仍用传统密钥签名。"
   },
   "signal": {
-   "en": "Watch for feature 107 (SLH-DSA) to be switched on in the testnet feature set, then on mainnet.",
-   "zh": "关注功能 107（SLH-DSA）先在测试网功能集里打开，再在主网打开。"
+   "en": "Watch for a governance proposal to switch on feature 107 on mainnet.",
+   "zh": "关注在主网打开功能 107 的治理提案。"
   },
   "action": {
-   "en": "There is no post-quantum step to take now: the code is released, but feature 107 is off on mainnet and testnet.",
-   "zh": "目前没有可做的抗量子操作：代码已发布，但功能 107 在主网和测试网上都是关闭的。"
-  }
+   "en": "There is no post-quantum step to take on mainnet now; SLH-DSA accounts can only be tried on the testnet.",
+   "zh": "主网上目前没有可做的抗量子操作；SLH-DSA 账户只能在测试网试用。"
+  },
+  "stage": 3
  },
  "provenance": {
   "today": {
@@ -1034,7 +1106,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 1
  },
  "celestia": {
   "today": {
@@ -1048,7 +1121,8 @@
   "action": {
    "en": "There is no post-quantum step to take now; the prototype was validator-side work and would not change what holders sign with.",
    "zh": "目前没有可做的抗量子操作；那个原型是验证者侧的工作，不会改变持币人用什么签名。"
-  }
+  },
+  "stage": 1
  },
  "bittorrent-chain": {
   "today": {
@@ -1062,7 +1136,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 0
  },
  "bitcoin-sv": {
   "today": {
@@ -1076,7 +1151,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 0
  },
  "terra-classic": {
   "today": {
@@ -1090,7 +1166,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 0
  },
  "tezos": {
   "today": {
@@ -1104,7 +1181,8 @@
   "action": {
    "en": "There is no post-quantum step to take on mainnet now; developers can create tz5 accounts and send test transactions on Quantumnet.",
    "zh": "主网上目前没有需要采取的抗量子步骤；开发者可以在 Quantumnet 上创建 tz5 账户并发送测试交易。"
-  }
+  },
+  "stage": 3
  },
  "sei": {
   "today": {
@@ -1118,7 +1196,8 @@
   "action": {
    "en": "There is no post-quantum step to take now; SIP-5 is a draft and there is no code yet.",
    "zh": "目前没有可做的抗量子操作；SIP-5 仍是草案，尚无代码。"
-  }
+  },
+  "stage": 2
  },
  "plasma": {
   "today": {
@@ -1132,7 +1211,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 0
  },
  "gnosis": {
   "today": {
@@ -1146,7 +1226,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 0
  },
  "monad": {
   "today": {
@@ -1160,7 +1241,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 2
  },
  "ozone-chain": {
   "today": {
@@ -1174,7 +1256,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 0
  },
  "beam": {
   "today": {
@@ -1188,7 +1271,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 0
  },
  "thorchain": {
   "today": {
@@ -1202,7 +1286,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 1
  },
  "decred": {
   "today": {
@@ -1216,7 +1301,8 @@
   "action": {
    "en": "There is no post-quantum step to take for spending now; the mixing key exchange does not protect holders' signatures.",
    "zh": "花费方面目前没有可做的抗量子操作；混币的密钥交换不保护持币人的签名。"
-  }
+  },
+  "stage": 1
  },
  "kaia": {
   "today": {
@@ -1230,7 +1316,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 1
  },
  "conflux": {
   "today": {
@@ -1244,7 +1331,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 1
  },
  "soon": {
   "today": {
@@ -1258,7 +1346,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 0
  },
  "iota": {
   "today": {
@@ -1272,7 +1361,8 @@
   "action": {
    "en": "There is no post-quantum step to take for transfers now.",
    "zh": "转账方面目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 1
  },
  "arweave": {
   "today": {
@@ -1286,7 +1376,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 0
  },
  "akash": {
   "today": {
@@ -1300,7 +1391,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 2
  },
  "theta": {
   "today": {
@@ -1314,7 +1406,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 0
  },
  "genoryn": {
   "today": {
@@ -1328,7 +1421,8 @@
   "action": {
    "en": "Nothing to move, as there are no classical-key coins; the recovery phrase is the only backup.",
    "zh": "没有需要迁移的币；恢复短语是唯一的备份。"
-  }
+  },
+  "stage": 5
  },
  "neptune-privacy": {
   "today": {
@@ -1342,7 +1436,8 @@
   "action": {
    "en": "Nothing to move, as there are no classical-key coins; keep the wallet file private and backed up.",
    "zh": "没有需要迁移的币；钱包文件要保密并备份。"
-  }
+  },
+  "stage": 5
  },
  "stable": {
   "today": {
@@ -1356,7 +1451,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 0
  },
  "fetch-ai": {
   "today": {
@@ -1370,7 +1466,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 0
  },
  "kite-2": {
   "today": {
@@ -1384,7 +1481,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 0
  },
  "kvanta5": {
   "today": {
@@ -1398,7 +1496,8 @@
   "action": {
    "en": "Nothing to move: the wallet makes only P2QR addresses.",
    "zh": "没有需要迁移的币：钱包只生成 P2QR 地址。"
-  }
+  },
+  "stage": 5
  },
  "mercatura": {
   "today": {
@@ -1412,7 +1511,8 @@
   "action": {
    "en": "Nothing to move, as the chain has no classical-key coins; keep the wallet file private and backed up.",
    "zh": "链上没有传统密钥下的币，不需要迁移；钱包文件要保密并备份。"
-  }
+  },
+  "stage": 5
  },
  "asentum": {
   "today": {
@@ -1426,7 +1526,8 @@
   "action": {
    "en": "There is no mainnet, so there is no post-quantum step for holders to take now.",
    "zh": "尚无主网，目前持币人没有可做的抗量子操作。"
-  }
+  },
+  "stage": 2
  },
  "retium": {
   "today": {
@@ -1440,7 +1541,8 @@
   "action": {
    "en": "There is no mainnet, so there is no post-quantum step for holders to take now; testnet coins have no value.",
    "zh": "尚无主网，目前持币人没有可做的抗量子操作；测试网的币没有价值。"
-  }
+  },
+  "stage": 2
  },
  "ritual": {
   "today": {
@@ -1454,7 +1556,8 @@
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
-  }
+  },
+  "stage": 0
  },
  "q-bitx": {
   "today": {
@@ -1468,7 +1571,8 @@
   "action": {
    "en": "Opting in means making a post-quantum address with getnewaddress \"\" pq and sending coins to it; coins under classical addresses stay exposed until moved.",
    "zh": "选用方式是用 getnewaddress \"\" pq 生成抗量子地址并把币转过去；传统地址里的币在转移前仍暴露。"
-  }
+  },
+  "stage": 4
  },
  "pqch": {
   "today": {
@@ -1482,7 +1586,8 @@
   "action": {
    "en": "Nothing to move: PQCH has accepted only post-quantum (or keyless) outputs since its genesis, so there are no classical-key coins.",
    "zh": "没有需要迁移的币：PQCH 自创世起只接受抗量子（或无密钥）输出，没有传统密钥下的币。"
-  }
+  },
+  "stage": 5
  },
  "verona": {
   "today": {
@@ -1496,7 +1601,8 @@
   "action": {
    "en": "Opting in means setting up an account with an ML-DSA-65 key and moving coins to it; coins under secp256k1 accounts stay exposed until moved.",
    "zh": "选用方式是建一个用 ML-DSA-65 密钥的账户并把币转过去；secp256k1 账户里的币在转移前仍暴露。"
-  }
+  },
+  "stage": 4
  },
  "zetaphy": {
   "today": {
@@ -1510,6 +1616,22 @@
   "action": {
    "en": "Opting in means moving coins to an ML-DSA-44 account or quantum-locking the account; coins under unlocked secp256k1 accounts stay exposed.",
    "zh": "选用方式是把币转到 ML-DSA-44 账户，或给账户加量子锁；没加锁的 secp256k1 账户里的币仍暴露。"
-  }
+  },
+  "stage": 4
+ },
+ "adi": {
+  "today": {
+   "en": "No post-quantum signing is available on mainnet; ADI accounts are EVM accounts signed with ECDSA.",
+   "zh": "主网上目前无法使用抗量子签名；ADI 账户是 EVM 账户，用 ECDSA 签名。"
+  },
+  "signal": {
+   "en": "Watch for a post-quantum PR in ADI-Foundation-Labs, or a roadmap on ADI's own site or docs.",
+   "zh": "关注 ADI-Foundation-Labs 里的抗量子 PR，或 ADI 官网、文档上的路线图。"
+  },
+  "action": {
+   "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
+   "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
+  },
+  "stage": 0
  }
 }

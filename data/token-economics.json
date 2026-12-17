@@ -3411,6 +3411,35 @@
    ],
    "basis": "fetched",
    "checked_at": "2026-12-10"
+  },
+  "adi": {
+   "consensus": "Rollup",
+   "consensus_detail": "Layer 2 zk rollup that settles on Ethereum; a sequencer orders transactions and validity proofs are checked on Ethereum",
+   "supply_cap": "unverified",
+   "issuance": "unverified",
+   "burn": "unverified",
+   "issuance_detail": "The docs state a genesis supply of 999,999,999 ADI and that ADI is the gas token; the Ethereum token contract's totalSupply reads 999,999,999 (2026-12-16). No statement of a cap, further issuance or a burn rule was found. Sources conflict on minting: the token repository's contract comment says V2 has no mint or burn, while its README says the admin can mint. The contract is upgradeable.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://docs.adi.foundation/core-components/how-adi-chain-is-validated",
+     "quote": "ADI Chain is a zkRollup that settles to Ethereum."
+    },
+    {
+     "field": "issuance",
+     "url": "https://docs.adi.foundation/adi-token/adi-tokenomics-overview",
+     "quote": "Genesis supply: 999,999,999"
+    }
+   ],
+   "sources": [
+    "https://docs.adi.foundation/adi-token/adi-tokenomics-overview",
+    "https://docs.adi.foundation/adi-token/adi-token-utility",
+    "https://docs.adi.foundation/core-components/how-adi-chain-is-validated",
+    "https://github.com/ADI-Foundation-Labs/ADI-Token"
+   ],
+   "checked_at": "2026-12-16",
+   "basis": "fetched",
+   "name": "ADI Chain"
   }
  }
 }
