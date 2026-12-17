@@ -12,6 +12,7 @@ Each release opens with a short summary; the details follow.
 - Feel: hover styles only where a device hovers, every press answers, links outside running text have a 44 px hit area on a phone, the chain page's contents bar slides away on scroll down, terms in tables are not tab stops.
 - Time: stage changes show the day the event happened, with the rating day second; a planned mainnet event is tagged "Planned", not "Mainnet"; the home sparkline ends on the day of its figure.
 - Share images: the home card counts the same 69 major chains as the page; the attention card gives the fall on the 7 days before and never rounds 4.5 up to 5; the /view/ card says "grouped by what holders can do", not "sorted by progress".
+- The attention page offers one download, the daily CSV; the weekly file and the JSON files sit with the embed code. The block explorer links of Zcash, Bitcoin Cash and Litecoin point to explorers that open (blockchair.com now refuses visitors).
 - Images drawn in the browser wait for the web fonts at most 3 seconds, then draw in the system font; the box says "Drawing…" meanwhile, and says what to do if the drawing fails.
 - Data and use: `data/chains/index.json` gains `major` (the count equals the home number; checked on every build), `coverage` and `post_quantum_mainnet_since`; `group` is documented as legacy. llms.txt opens with a literal command for one chain's stage. Where a stage 4 or 5 chain has no date in its primary sources the table says "Date not found".
 

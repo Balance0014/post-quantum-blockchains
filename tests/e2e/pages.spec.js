@@ -550,6 +550,7 @@ test.describe('Changes: a patrol issue on the same day as a corrections issue', 
     const corr = patrol.replace(/-patrol\/$/, '/');
     expect(hrefs, 'and the corrections issue of the same day at changes/<date>/').toContain(corr);
     // the patrol issue's own page shows its change
+    await page.locator('section.watch details.att-fold > summary').click(); // the issue list is one fold on /changes/ (0.7.14): a reader opens it first
     await page.locator(`section.watch a[href$="${patrol.split('/changes/')[1]}"]`).click();
     await expect(page).toHaveURL(new RegExp(`${patrol}$`));
     await expect(page.locator('.clist')).toContainText(lang === 'zh' ? '浏览器测试用的巡查变化。' : 'Fixture patrol change for the browser test.');

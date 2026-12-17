@@ -2037,7 +2037,7 @@ main:focus{outline:none}
   .lp-tab,.lp-tab tbody{display:block}.lp-tab colgroup,.lp-tab thead{display:none}
   .lp-tab tr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
   .lp-tab th,.lp-tab td{border:0;padding:0}
-  .lp-tab .when{grid-column:1}.lp-tab .lp-c{grid-column:2}
+  .lp-tab .when{grid-column:1;align-self:center}.lp-tab .lp-c{grid-column:2;align-self:center}
   .lp-tab .lp-k{grid-column:1/-1;white-space:normal;display:flex;flex-wrap:wrap;gap:4px}
   .lp-tab .lp-t{grid-column:1/-1}
   .lp-tab .lp-s{grid-column:1/-1}
@@ -2411,4 +2411,5 @@ details.dref > summary h2{font-size:var(--t-md,16px)}
 @media print{.layer + .layer,.figs,#fig-algo,footer.site{content-visibility:visible}}
 .cmp-sum tr[hidden]{display:none}
 @media (max-width:640px){.rel-rows .rel-c{position:relative;z-index:2}}
-@media (max-width:640px){.tl .l2 a{display:inline-block;padding-block:14px;margin-block:-14px;position:relative;z-index:1}.card-src li{min-height:44px;display:flex;align-items:center}}
+@media (max-width:640px){.rel-rows .rel-t{justify-self:end}}
+@media (max-width:640px){.tl .l2 a{display:inline-block;padding-block:14px;margin-block:-14px;position:relative;z-index:1}.card-src li{display:flex;align-items:center;flex-wrap:wrap;column-gap:6px}.card-src li > a{display:inline-flex;align-items:center;min-height:44px}}

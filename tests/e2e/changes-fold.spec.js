@@ -40,6 +40,16 @@ test.describe('/changes/: milestones first, the rest folded', () => {
     expect(h, 'page height in px on a phone').toBeLessThan(9000);
   });
 
+  test('on a phone the date and the chain name of a row sit on one line', async ({ page, u, phone }) => {
+    test.skip(!phone, 'phone only');
+    await page.goto(u('changes/'));
+    const off = await page.locator('.lp-tab tbody tr:visible').evaluateAll((rs) => rs.map((r) => {
+      const mid = (n) => { const g = document.createRange(); g.selectNodeContents(n); const b = g.getBoundingClientRect(); return b.top + b.height / 2; };
+      return [r.dataset.d, Math.round(Math.abs(mid(r.querySelector('.when')) - mid(r.querySelector('.lp-c'))))];
+    }).filter((x) => x[1] > 4));
+    expect(off, 'rows whose date and name are not level').toEqual([]);
+  });
+
   test('on a phone the progress list starts within one and a half screens; stage changes show eight, the rest behind Show all', async ({ page, u, phone }) => {
     await page.goto(u('changes/'));
     const vh = page.viewportSize().height;
