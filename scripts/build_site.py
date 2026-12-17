@@ -2239,7 +2239,7 @@ def site_all():
         v['stale_days'] = (today - date.fromisoformat(v['reviewed'])).days
     watch = [v for v in views if LST.is_watch_view(v)]
     views = [v for v in views if not LST.is_watch_view(v)]
-    return data, mc, mcap_date, checked, views, sorted(watch, key=lambda v: (v['listing'].get('since') or '', v['id']))
+    return data, mc, mcap_date, checked, views, sorted(watch, key=LST.watch_key)
 
 
 # what a corrected fact is, as the corrections table labels its rows

@@ -404,6 +404,15 @@
      "type": "string",
      "format": "date"
     },
+    "eligible_on": {
+     "type": "string",
+     "format": "date",
+     "description": "Only with a missing mainnet_90d: the day the 90 days of mainnet are reached. It does not mean the project will be listed that day."
+    },
+    "source": {
+     "type": "string",
+     "format": "uri"
+    },
     "missing": {
      "type": "array",
      "items": {

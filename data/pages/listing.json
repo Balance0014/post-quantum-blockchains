@@ -69,8 +69,8 @@
        "zh": "3. 至少一个不属于项目方、任何人能查到的证明：外部审计、第三方区块浏览器或独立运行的节点、第三方矿池的公开支持，或在 CoinGecko 收录的交易所里有这个币的市场。"
       },
       {
-       "en": "4. The person submitting can speak for the project: they put one line we give them (pqb-verify-<issue number>) on the project's website or in its official code repository. This applies only when the project's own team submits. For a submission by someone else, or a project we found ourselves, the page says \"not submitted by the project\".",
-       "zh": "4. 提交人能代表项目：在官网或官方代码仓库放我们给的一句验证语（pqb-verify-<issue 编号>）。只适用于项目方自己提交；别人代提或我们自己发现的项目不适用，页面会写明「非项目方提交」。"
+       "en": "4. The person submitting can speak for the project: they put one line we give them on the project's website or in its official code repository. This applies only when the project's own team submits. For a submission by someone else, or a project we found ourselves, the page says \"not submitted by the project\".",
+       "zh": "4. 提交人能代表项目：在官网或官方代码仓库放我们给的一句验证语。只适用于项目方自己提交；别人代提或我们自己发现的项目不适用，页面会写明「非项目方提交」。"
       },
       {
        "en": "5. It says who is responsible, whether there was a presale and how many tokens the team kept. A project with no team says \"no project team\" and gives the source. What we cannot find in public sources counts as not met.",

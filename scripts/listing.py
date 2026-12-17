@@ -48,9 +48,15 @@ def listed(chains):
     return [c for c in chains if is_listed(c)]
 
 
+def watch_key(x):
+    """Order of the watchlist (the owner's sorting rules): the soonest eligible_on first, no date last, then by name.
+    Works on a chain or a site view; both carry `listing` and `name`."""
+    return ((x.get('listing') or {}).get('eligible_on') or '9999-12-31', (x.get('name') or x['id']).lower(), x['id'])
+
+
 def watching(chains):
-    """The chains under watch, oldest first, then by name."""
-    return sorted((c for c in chains if is_watch(c)), key=lambda c: ((c.get('listing') or {}).get('since') or '', c['id']))
+    """The chains under watch in the watchlist's order (see watch_key)."""
+    return sorted((c for c in chains if is_watch(c)), key=watch_key)
 
 
 def missing(chain):
@@ -77,7 +83,7 @@ def listing_errors(chains):
         if not isinstance(L, dict) or L.get('status') not in STATUSES:
             bad.append(f'{cid}: listing.status must be one of {", ".join(STATUSES)}')
             continue
-        extra = set(L) - {'status', 'since', 'missing', 'note'}
+        extra = set(L) - {'status', 'since', 'missing', 'note', 'eligible_on', 'source'}
         if extra:
             bad.append(f'{cid}: listing has unknown keys {sorted(extra)}')
         if L['status'] == WATCH:
@@ -88,6 +94,12 @@ def listing_errors(chains):
                 bad.append(f'{cid}: a chain under watch needs at least one entry in listing.missing')
             elif set(m) - set(CRITERIA) or len(set(m)) != len(m):
                 bad.append(f'{cid}: listing.missing takes each of {", ".join(CRITERIA)} at most once')
+            if L.get('eligible_on') is not None and not re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(L.get('eligible_on'))):
+                bad.append(f'{cid}: listing.eligible_on is the day the 90 days of mainnet are reached (YYYY-MM-DD), or absent')
+            if L.get('eligible_on') and 'mainnet_90d' not in (m or []):
+                bad.append(f'{cid}: listing.eligible_on only goes with a missing mainnet_90d')
+            if L.get('source') is not None and not str(L.get('source')).startswith('https://'):
+                bad.append(f'{cid}: listing.source must be an https address')
             n = L.get('note')
             if not (isinstance(n, dict) and n.get('en') and n.get('zh')):
                 bad.append(f'{cid}: a chain under watch needs listing.note in en and zh (what the page says about why)')
