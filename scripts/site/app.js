@@ -2410,8 +2410,11 @@ if (!PRE) window.addEventListener("resize", () => { clearTimeout(countT); countT
    viewport move. The count beside the heading rolls to its new value in the same 200 ms. */
 function tableTops(tb) {
   const m = new Map();
-  tb.querySelectorAll("tr.row").forEach((r) => { r.style.transition = "none"; r.style.transform = ""; r.style.opacity = ""; });
-  tb.querySelectorAll("tr.row").forEach((r) => { const b = r.getBoundingClientRect(); m.set(r.dataset.id, [b.top, b.bottom]); });
+  /* only a row still mid-move has a style to snap to its end (a second click does not wait for the first); touching the others would
+     make the browser restyle every row twice per click */
+  const rows = tb.querySelectorAll("tr.row");
+  rows.forEach((r) => { if (r.style.cssText) { r.style.transition = "none"; r.style.transform = ""; r.style.opacity = ""; } });
+  rows.forEach((r) => { const b = r.getBoundingClientRect(); m.set(r.dataset.id, [b.top, b.bottom]); });
   return m;
 }
 function tableGlide(tb, before) {
@@ -4104,7 +4107,7 @@ function attChart(rows, eps, log, Wd = 720, gran = "w", l7on = true) {
     const sel = months.filter((d) => step >= 12 ? +d.slice(5, 7) === 1 && (+d.slice(0, 4)) % (step / 12) === 0 : (ym(d) % step) === 0);
     xt = sel.map((d) => [d, step >= 12 ? d.slice(0, 4) : lab(d, +d.slice(5, 7) === 1 || d === sel[0])]);
   }
-  xt = xt.filter(([d, t]) => { const q = pos(d) / Math.max(rows.length - 1, 1), half = [...t].reduce((n, ch) => n + (/[\u3000-\u9fff]/.test(ch) ? 11 : 6.6), 0) / 2; return q >= 0 && q <= 1 && ml + q * iw + half < Wd - mr - capW - 8; });
+  xt = xt.filter(([d, t]) => { const q = pos(d) / Math.max(rows.length - 1, 1), half = [...t].reduce((n, ch) => n + (/[\u3000-\u9fff]/.test(ch) ? 11 : 6.6), 0) / 2; return q >= 0 && q <= 1 && ml + q * iw - half >= ml - 4 && ml + q * iw + half < Wd - mr - capW - 8; }); /* a label centred near the left edge would run under the y-axis "0" (wider letters, as in Firefox's Chinese font): measured, not nudged */
   /* flags closer than a flag's width are spread sideways, each with a leader to its week, so every one stays readable and tappable */
   const fl = eps.filter((e) => ek(e) in idx).map((e) => ({ e, i: idx[ek(e)], X: x(idx[ek(e)]) }));
   fl.forEach((f, k) => { f.cx = Math.max(f.X, k ? fl[k - 1].cx + 23 : ml + 12); }); /* the first flag stays clear of the y-axis labels */
