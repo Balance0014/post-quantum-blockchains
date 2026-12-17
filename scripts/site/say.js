@@ -235,22 +235,23 @@ const PQSay = (() => {
        figure is the chart itself (cards.js "lines"). f: r range, g interval, y0 first year, n the number, d the date or month, v the
        series, yr the year marks, at the busiest one */
     attc: (f) => {
-      const mo = f.g === "m", R = z({ "2y": "近 2 年里", "5y": "近 5 年里", all: `${f.y0} 年以来` }[f.r], { "2y": "in the last 2 years", "5y": "in the last 5 years", all: `since ${f.y0}` }[f.r]);
-      const en = { w: ["week"], m: ["month"] }[f.g], key = [z("英文", "English"), z("中文", "Chinese"), z("其他语言", "Other languages")];
+      const mo = f.g === "m", dy = f.g === "d";
+      const R = f.r === "win" ? z(`${f.a} 到 ${f.b} 之间`, `between ${f.a} and ${f.b}`) : z({ "2y": "近 2 年里", "5y": "近 5 年里", all: `${f.y0} 年以来` }[f.r], { "2y": "in the last 2 years", "5y": "in the last 5 years", all: `since ${f.y0}` }[f.r]);
+      const en = dy ? "day" : mo ? "month" : "week", one = z(dy ? "一天" : mo ? "一个月" : "一周", ""), thisZ = dy ? "这一天" : mo ? "这个月" : "这一周", key = [z("英文", "English"), z("中文", "Chinese"), z("其他语言", "Other languages")];
+      const P = z(dy || mo ? f.d : `从 ${f.d} 起的一周`, dy || mo ? f.d : `the week of ${f.d}`), Pz = z(dy || mo ? f.d : `从 ${f.d} 起`, dy || mo ? f.d : `the week of ${f.d}`);
       const fig = { k: "lines", v: f.v, yr: f.yr, at: f.at, key };
       if (f.run) { /* the period still running is already the busiest: said as unfinished, with the last day of data */
-        const P = mo ? f.d : z(`从 ${f.d} 起的一周`, `the week of ${f.d}`);
         return { tone: "v", fig,
-          h: z(`X 上聊量子和加密的帖子\n${mo ? "这个月" : "这一周"}已有 [${f.n} 条]`, `Posts on X about quantum and crypto have hit [${f.n} in the ${en[0]} so far]`),
-          sub: [z(`${P}，${R}最多，还没过完（数据到 ${f.to}）`, `${P[0].toUpperCase() + P.slice(1)}, so far the busiest ${en[0]} ${R} (data to ${f.to})`), z(`${R}最多，还没过完`, `So far the busiest ${en[0]} ${R}`)],
-          t: z(`X 上聊量子和加密的帖子，${P}已有 ${f.n} 条（数据到 ${f.to}），是${R}最多的${mo ? "一个月" : "一周"}，${mo ? "这个月" : "这一周"}还没过完。`, `Posts on X about quantum and crypto have already reached ${f.n} in ${P} so far (data to ${f.to}), the most in any ${en[0]} ${R}, and the ${en[0]} is not over yet.`),
+          h: z(`X 上聊量子和加密的帖子\n${thisZ}已有 [${f.n} 条]`, `Posts on X about quantum and crypto have hit [${f.n} in the ${en} so far]`),
+          sub: [z(`${P}，${R}最多，还没过完（数据到 ${f.to}）`, `${P[0].toUpperCase() + P.slice(1)}, so far the busiest ${en} ${R} (data to ${f.to})`), z(`${R}最多，还没过完`, `So far the busiest ${en} ${R}`)],
+          t: z(`X 上聊量子和加密的帖子，${P}已有 ${f.n} 条（数据到 ${f.to}），是${R}最多的${one}，${thisZ}还没过完。`, `Posts on X about quantum and crypto have already reached ${f.n} in ${P} so far (data to ${f.to}), the most in any ${en} ${R}, and the ${en} is not over yet.`),
           q: z("每次高峰背后发生了什么：", "What was behind each peak:") };
       }
       return { tone: "v",
-        h: z(`X 上聊量子和加密的帖子\n最多的一${mo ? "个月" : "周"}有 [${f.n} 条]`, `Posts on X about quantum and crypto peaked at [${f.n} in one ${en[0]}]`),
-        sub: [z(`${R}，${mo ? f.d : `从 ${f.d} 起的一周`}最多`, `${mo ? f.d : `The week of ${f.d}`} was the busiest ${en[0]} ${R}`), z(`${R}最多的${mo ? "月" : "一周"}：${f.d}`, `Busiest ${en[0]} ${R}: ${f.d}`)],
+        h: z(`X 上聊量子和加密的帖子\n最多的${one}有 [${f.n} 条]`, `Posts on X about quantum and crypto peaked at [${f.n} in one ${en}]`),
+        sub: [z(`${R}，${P}最多`, `${P[0].toUpperCase() + P.slice(1)} was the busiest ${en} ${R}`), z(`${R}最多的${dy ? "天" : mo ? "月" : "一周"}：${f.d}`, `Busiest ${en} ${R}: ${f.d}`)],
         fig,
-        t: z(`X 上聊量子和加密的帖子，${R}最多的一${mo ? "个月" : "周"}有 ${f.n} 条（${mo ? f.d : `从 ${f.d} 起`}）。`, `Posts on X about quantum and crypto peaked at ${f.n} in one ${en[0]} (${mo ? f.d : `the week of ${f.d}`}), the most ${R}.`),
+        t: z(`X 上聊量子和加密的帖子，${R}最多的${one}有 ${f.n} 条（${Pz}）。`, `Posts on X about quantum and crypto peaked at ${f.n} in one ${en} (${P}), the most ${R}.`),
         q: z("每次高峰背后发生了什么：", "What was behind each peak:") };
     },
     cmp0: (f) => ({ tone: "v", h: z(`抗量子这件事\n${f.cs.length} 条大链[走到哪了]`, `Quantum resistance: [how far] ${f.cs.length} big blockchains have got`), fig: onSteps(f.cs), t: did(f.cs), q: z(`${f.cs.length} 条大链的抗量子进度放一起看：`, `${f.cs.length} big blockchains, side by side:`) }),

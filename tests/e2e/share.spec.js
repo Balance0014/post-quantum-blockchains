@@ -462,7 +462,8 @@ test.describe('One Share button and one panel (0.7.13)', () => {
   });
 
   // the attention chart: its own Share button in its header, the range and interval that are selected
-  for (const [range, gran, btnR, btnG] of [['2y', 'w', null, null], ['5y', 'm', '5y', 'm'], ['all', 'w', 'all', null], ['2y', 'm', null, 'm']]) {
+  // 0.7.15: the interval follows the window (2 and 5 years by week, since 2018 by month), so a preset is the whole choice
+  for (const [range, gran, btnR, btnG] of [['2y', 'w', null, null], ['5y', 'w', '5y', null], ['all', 'm', 'all', null]]) {
     test(`Attention chart (${range}, by ${gran === 'w' ? 'week' : 'month'}): its Share button in the chart header; the picture, the text with its number, the link back to the same range, Change style`, async ({ page, u, lang }) => {
       await page.goto(u('attention/'));
       if (btnR) await page.locator(`.att-ctl [data-range="${btnR}"]`).click();
@@ -485,14 +486,14 @@ test.describe('One Share button and one panel (0.7.13)', () => {
       expect(texts.filter((x) => /Chinese|English|Other languages|英文|中文|其他语言/.test(x)).length, 'the key: three languages').toBe(3);
       expect(await page.evaluate(() => window.PQCards.foot.text), 'the footer is the address of the page').toBe(`balance0014.github.io/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}attention/`);
       expect(await page.evaluate(() => window.PQCards.cuts), 'nothing was cut').toEqual([]);
-      const hash = [range !== '2y' ? `range=${range}` : '', gran !== 'w' ? `gran=${gran}` : ''].filter(Boolean).join('&');
+      const hash = range !== '2y' ? `range=${range}` : '';
       expect(link).toBe(`${await page.locator('link[rel="canonical"]').getAttribute('href')}${hash ? '#v?' + hash : ''}`);
       expect(await savedPNG(page, pop)).toEqual([1200, 630]);
       // the link reopens the page at the same range and interval
       await page.goto('about:blank');
       await page.goto(new URL(link).pathname + new URL(link).hash);
       await expect(page.locator(`.att-ctl [data-range="${range}"]`)).toHaveAttribute('aria-pressed', 'true');
-      await expect(page.locator(`.att-ctl [data-gran="${gran}"]`)).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('#att-chart')).toHaveAttribute('data-gran', gran);
       // Change style opens the maker with the same content chosen
       const pop2 = await openPanel(page, '.att-fig-h');
       await pop2.locator('a[data-style]').click();

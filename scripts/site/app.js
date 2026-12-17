@@ -226,15 +226,22 @@ const UI = {
     at_sub: "",
     at_s1: "posts in those 7 days", at_s2: "against the 7 days before", at_s2s: (n) => `${n} in the 7 days before`, at_s3: "against the 52 weeks before", at_s3s: (n) => `average ${n} a week`,
     at_rank: (k, n, w) => `${k === 1 ? "Highest" : ordinal(k) + " highest"} of ${n} complete weeks since 2018 (week of ${w})`, at_rank_def: "Only complete Monday–Sunday weeks are ranked; the week in progress is not. Flagged weeks are left out.", at_mark: (d) => `7 days to ${d}`, at_run: (k) => `This week so far (day ${k} of 7)`,
-    at_ch: "Posts per week, by language", m_more: "Details", m_tl: { "rules": "Highest stage the sources prove; hidden keys stop at 2, own claims at 1.", "stage-evidence": "Stages 3 to 5 need node code, a release or chain data; an SDK or docs are not enough.", "categories": "Three categories from two facts: is the mainnet live, and was it post-quantum at launch.", "network": "Each chain's newest block is read every day; a chain with no recent block is marked.", "algorithms": "What each algorithm tag means, and how far each scheme is at NIST.", "evidence": "Only primary sources set stages 2 to 5; a project's own roadmap can support stage 1.", "xtalk": "Only quantum posts by people with a public role in the chain, each opened and checked.", "charts": "Every chart is drawn from the same data file; no number is typed by hand.", "coverage": "Top-200 coins with their own network, plus post-quantum chains and projects.", "updates": "A patrol runs every day; only a person changes a stage; rows are re-checked monthly.", "limits": "Rates what each protocol offers; wallets, exchanges and bridges are not rated." }, at_ch_m: "Posts per month, by language", at_gw: "By week", at_gm: "By month", at_month: (y, m) => `${MONTHS_EN[m - 1]} ${y}`, at_run_n: (k, n) => `This week (${k}/7 days): ${n}`, at_run_m: (k, d) => `This month, in progress (day ${k} of ${d})`, at_ctl: "Chart range and scale", at_r2: "2 years", at_r5: "5 years", at_rall: "Since 2018", at_lin: "Linear", at_log: "Log",
+    at_ch: "Posts per week, by language", m_more: "Details", m_tl: { "rules": "Highest stage the sources prove; hidden keys stop at 2, own claims at 1.", "stage-evidence": "Stages 3 to 5 need node code, a release or chain data; an SDK or docs are not enough.", "categories": "Three categories from two facts: is the mainnet live, and was it post-quantum at launch.", "network": "Each chain's newest block is read every day; a chain with no recent block is marked.", "algorithms": "What each algorithm tag means, and how far each scheme is at NIST.", "evidence": "Only primary sources set stages 2 to 5; a project's own roadmap can support stage 1.", "xtalk": "Only quantum posts by people with a public role in the chain, each opened and checked.", "charts": "Every chart is drawn from the same data file; no number is typed by hand.", "coverage": "Top-200 coins with their own network, plus post-quantum chains and projects.", "updates": "A patrol runs every day; only a person changes a stage; rows are re-checked monthly.", "limits": "Rates what each protocol offers; wallets, exchanges and bridges are not rated." }, at_ch_m: "Posts per month, by language", at_gw: "By week", at_gm: "By month", at_month: (y, m) => `${MONTHS_EN[m - 1]} ${y}`, at_run_n: (k, n) => `This week (${k}/7 days): ${n}`, at_run_m: (k, d) => `This month, in progress (day ${k} of ${d})`, at_ctl: "Chart range and scale", at_r2: "2 years", at_r5: "5 years", at_rall: "Since 2018", at_lin: "Linear", at_log: "Log", at_ch_d: "Posts per day, by language", at_ch_w: "Posts per week, by language",
+    at_nv: "Time navigator: the whole history since 2018. Drag the ends to zoom in, drag the middle to move.", at_nv_l: "Start of the period shown", at_nv_r: "End of the period shown", at_nv_m: "Move the period shown", at_reset: "Reset", at_scale: "Scale", at_zoom: "Zoom the chart: drag the ends of the strip below",
+    at_ax: { d: "posts per day", w: "posts per week", m: "posts per month" },
+    at_c_vs: { d: "vs the same day last week", w: "vs the week before", m: "vs the month before" }, at_c_unit: { d: "day", w: "week", m: "month" },
+    at_c_hi: (d) => `The most since ${d}`, at_c_hi0: (y) => `The most since our data begins in ${y}`, at_c_x: (x, u) => `${x} times the average ${u} of the year before`,
+    at_c_wk: (d) => `the week of ${d}`, at_c_ev: { d: "What happened that day", w: "What happened that week", m: "What happened that month" }, at_c_src: "Source", at_c_more: "Read more", at_c_open: "Tap again to read more",
+    at_c_part: (k, n) => `Not over yet: ${k} of ${n} days so far`, at_c_idle: { d: "Tap the chart to read one day", w: "Tap the chart to read one week", m: "Tap the chart to read one month" },
+    at_c_ar: { up: "up", down: "down" },
     at_posts: "Posts", at_en: "English", at_zh: "Chinese", at_other: "Other languages", at_k_flag: "Flagged week",
     at_kb: "Weekly posts chart: use the left and right arrow keys to read each week",
-    at_chart_alt: (a, b) => `Posts on X per week mentioning quantum and crypto keywords, ${a} to ${b}, stacked by language, with numbered flags on the peaks`,
+    at_chart_alt: (a, b, u) => `Posts on X mentioning quantum and crypto keywords, ${u}, ${a} to ${b}, stacked by language, with numbered flags on peaks that have a sourced event`,
     at_flag: (n, d) => `Peak ${n}, ${d}: see what happened at the time`,
     at_ch_note: (r, m) => `Numbered flags mark peaks: complete weeks with at least ${r} times the median of the 8 normal weeks before and at least ${m} posts; tap one to see what happened at the time. Striped weeks are flagged (spam, or a jump with no matching news): their counts are drawn as they are but left out of the baseline, the rank and the peaks.`,
     at_tip_all: (n) => `${n} posts`, at_tip_r: (r) => `${r} times the median of the 8 normal weeks before`, 
     at_ev_h: "Peaks and what happened at the time", at_ev_p: "Timing is not proof of cause.",
-    at_ev_wait: "Cause not identified", at_ev_none: (l) => `No event with a primary source found for peaks ${l}.`, at_ev_now: "now",
+    at_ev_wait: "Cause not identified", at_ev_none: (l) => `No event with a primary source found for the peaks of ${l}.`, at_ev_now: "now",
     at_ev_q: (n, r, b) => `${n} posts that week, ${r} times the usual level; ${b == null ? "not back to the usual level yet" : b > 12 ? "stayed above the earlier level for months" : b === 1 ? "back to the usual level the next week" : `back to the usual level after ${b} weeks`}.`,
     at_ev_run: (n, d, k) => `${n} posts on ${d}. This week so far (day ${k} of 7): not compared yet.`,
     at_ev_nopk: (n, d) => `${n} posts on ${d}; that week did not reach the peak rule.`, at_ev_fl: (n) => `${n} posts that week.`, at_ev_flk: "Flagged week",
@@ -575,15 +582,22 @@ const UI = {
     at_sub: "",
     at_s1: "这 7 天的帖子", at_s2: "比前 7 天", at_s2s: (n) => `前 7 天 ${n} 条`, at_s3: "比此前 52 周的周均", at_s3s: (n) => `平均每周 ${n} 条`,
     at_rank: (k, n, w) => `在 2018 年以来 ${n} 个完整周中排第 ${k}（${w} 当周）`, at_rank_def: "只给完整的周（周一到周日）排名，进行中的周不排；标记周不计。", at_mark: (d) => `截至 ${d} 的 7 天`, at_run: (k) => `本周至今（第 ${k}/7 天）`,
-    at_ch: "每周帖子数，按语言分", m_more: "细节", m_tl: { "rules": "按出处能证明的最高阶段评；只藏公钥的最高阶段 2，只有项目自述的最高阶段 1。", "stage-evidence": "阶段 3 到 5 要节点代码、发布版本或链上数据，SDK 和文档不够。", "categories": "三类只看两件事：主网上线没有，上线时是不是默认抗量子。", "network": "每天查一次各链的最新区块，近期没有新块的会标出来。", "algorithms": "每个算法标签的意思，和各方案在 NIST 走到哪一步。", "evidence": "阶段 2 到 5 只看原始出处；核心团队的路线图可支撑阶段 1。", "xtalk": "只收和这条链有公开关系的人谈量子的帖子，每条都打开核对。", "charts": "所有图表都从同一份数据画出，没有手写数字。", "coverage": "前 200 名里自带网络的币，加上抗量子链和项目。", "updates": "每天自动巡查；阶段只由人改；每月按出处逐行复核。", "limits": "只看协议层，不评钱包、交易所和跨链桥。" }, at_ch_m: "每月帖子数，按语言分", at_gw: "按周", at_gm: "按月", at_month: (y, m) => `${y} 年 ${m} 月`, at_run_n: (k, n) => `本周第 ${k}/7 天：${n} 条，未画`, at_run_m: (k, d) => `本月进行中（第 ${k}/${d} 天）`, at_ctl: "图表范围和刻度", at_r2: "近 2 年", at_r5: "近 5 年", at_rall: "2018 年起", at_lin: "线性", at_log: "对数",
+    at_ch: "每周帖子数，按语言分", m_more: "细节", m_tl: { "rules": "按出处能证明的最高阶段评；只藏公钥的最高阶段 2，只有项目自述的最高阶段 1。", "stage-evidence": "阶段 3 到 5 要节点代码、发布版本或链上数据，SDK 和文档不够。", "categories": "三类只看两件事：主网上线没有，上线时是不是默认抗量子。", "network": "每天查一次各链的最新区块，近期没有新块的会标出来。", "algorithms": "每个算法标签的意思，和各方案在 NIST 走到哪一步。", "evidence": "阶段 2 到 5 只看原始出处；核心团队的路线图可支撑阶段 1。", "xtalk": "只收和这条链有公开关系的人谈量子的帖子，每条都打开核对。", "charts": "所有图表都从同一份数据画出，没有手写数字。", "coverage": "前 200 名里自带网络的币，加上抗量子链和项目。", "updates": "每天自动巡查；阶段只由人改；每月按出处逐行复核。", "limits": "只看协议层，不评钱包、交易所和跨链桥。" }, at_ch_m: "每月帖子数，按语言分", at_gw: "按周", at_gm: "按月", at_month: (y, m) => `${y} 年 ${m} 月`, at_run_n: (k, n) => `本周第 ${k}/7 天：${n} 条，未画`, at_run_m: (k, d) => `本月进行中（第 ${k}/${d} 天）`, at_ctl: "图表范围和刻度", at_r2: "近 2 年", at_r5: "近 5 年", at_rall: "2018 年起", at_lin: "线性", at_log: "对数", at_ch_d: "每天帖子数，按语言分", at_ch_w: "每周帖子数，按语言分",
+    at_nv: "时间轴：2018 年以来的全部历史。拖两端放大，拖中间平移。", at_nv_l: "所选时段的起点", at_nv_r: "所选时段的终点", at_nv_m: "平移所选时段", at_reset: "复原", at_scale: "刻度", at_zoom: "放大图表：拖下面这条的两端",
+    at_ax: { d: "每天帖子数", w: "每周帖子数", m: "每月帖子数" },
+    at_c_vs: { d: "对比上周同一天", w: "对比前一周", m: "对比前一个月" }, at_c_unit: { d: "天", w: "周", m: "月" },
+    at_c_hi: (d) => `${d}以来最多`, at_c_hi0: (y) => `${y} 年有数据以来最多`, at_c_x: (x, u) => `是前一年平均每${u}的 ${x} 倍`,
+    at_c_wk: (d) => `${d}那一周`, at_c_ev: { d: "当天发生了什么", w: "当周发生了什么", m: "当月发生了什么" }, at_c_src: "出处", at_c_more: "看详情", at_c_open: "再点一次看详情",
+    at_c_part: (k, n) => `还没过完：已过 ${k}/${n} 天`, at_c_idle: { d: "点图看某一天", w: "点图看某一周", m: "点图看某一个月" },
+    at_c_ar: { up: "上升", down: "下降" },
     at_posts: "帖子", at_en: "英文", at_zh: "中文", at_other: "其他语言", at_k_flag: "标记周", 
     at_kb: "每周发帖图：用左右方向键逐周查看",
-    at_chart_alt: (a, b) => `X 上每周提到量子和加密关键词的帖子数，${a} 至 ${b}，按语言叠放，高峰处有编号小旗`,
+    at_chart_alt: (a, b, u) => `X 上提到量子和加密关键词的帖子数（${u}），${a} 至 ${b}，按语言叠放，有出处的事件所在的高峰处有编号小旗`,
     at_flag: (n, d) => `高峰 ${n}，${d}：看同期发生的事`,
     at_ch_note: (r, m) => `编号小旗标出高峰：帖子数至少是前 8 个正常周中位数的 ${r} 倍、且不少于 ${m} 条的完整周，点开看同期发生的事。斜纹为标记周（垃圾信息，或查不到对应新闻的突增）：数照原样画，但不计入基线、排名和高峰。`,
     at_tip_all: (n) => `${n} 条帖子`, at_tip_r: (r) => `是前 8 个正常周中位数的 ${r} 倍`,
     at_ev_h: "高峰和同期发生的事", at_ev_p: "时间对得上不等于因果。",
-    at_ev_wait: "原因未查明", at_ev_none: (l) => `第 ${l} 号高峰没有找到带一手出处的事件。`, at_ev_now: "本周",
+    at_ev_wait: "原因未查明", at_ev_none: (l) => `${l}的高峰没有找到带一手出处的事件。`, at_ev_now: "本周",
     at_ev_q: (n, r, b) => `这一周 ${n} 条，是平时的 ${r} 倍；${b == null ? "还没回到平时水平" : b > 12 ? "之后几个月都高于原来水平" : `${b} 周后回到平时水平`}。`,
     at_ev_run: (n, d, k) => `${d} 当天 ${n} 条。本周至今（第 ${k}/7 天），暂不比较。`,
     at_ev_nopk: (n, d) => `${d} 当天 ${n} 条；那一周没有达到高峰标准。`, at_ev_fl: (n) => `这一周 ${n} 条。`, at_ev_flk: "标记周",
@@ -1629,10 +1643,12 @@ const decHash = (h) => { try { return decodeURIComponent(h); } catch { return h;
 const VSTEP = {
   q: () => new URLSearchParams(location.hash.startsWith("#v?") ? location.hash.slice(3) : ""),
   get: (k) => VSTEP.q().get(k),
-  set(k, v, def, e, quiet) {
+  set(k, v, def, e, quiet) { VSTEP.setAll([[k, v, def]], e, quiet); },
+  /* several choices in one step (0.7.15: a chart window is a preset or two dates, never both) */
+  setAll(list, e, quiet) {
     if (e && !e.isTrusted) return;
     const p = VSTEP.q();
-    if (v == null || String(v) === String(def)) p.delete(k); else p.set(k, String(v));
+    for (const [k, v, def] of list) { if (v == null || String(v) === String(def)) p.delete(k); else p.set(k, String(v)); }
     const h = p.toString() ? "#v?" + p.toString() : "";
     if (h !== (location.hash.startsWith("#v?") ? location.hash : "")) setURL(h || location.pathname + location.search, !quiet);
   },
@@ -3907,6 +3923,33 @@ function renderProse() {
   </article></section></div>`);
 }
 
+/* ---------- one card for every chart (0.7.15) ----------
+   Every chart popup is made here, in the same order: the date, the number, the change on the period before (arrow and percent),
+   the rank, one plain line when the value is unusual, one thin bar of the parts, and what happened (with its source). A card
+   with none of change, rank, unusual line, parts or event is not made: a popup that only repeats the label says nothing new.
+   o: d title or date; v the number (text), u its unit; chg {p percent (number or null), vs what it is measured against};
+   rank "7th of 36"; hi the unusual line; x one more plain line; bar [[label, count, colour]]; ev [{t short name, w what, url, href}] */
+const pctTxt = (p) => `${N0(Math.abs(p))}%`;
+const cardArrow = (up) => `<svg class="pqc-ar" viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="${up ? "M5 1.5 9 8.5H1z" : "M5 8.5 1 1.5h8z"}"/></svg>`;
+function cardHTML(o) {
+  const hasChg = !!o.chg && o.chg.p != null, bar = o.bar && o.bar.reduce((n, b) => n + b[1], 0) > 0 ? o.bar : null, evs = (o.ev || []).filter(Boolean);
+  if (!hasChg && !o.rank && !o.hi && !bar && !evs.length && !o.x) return "";
+  const kinds = [hasChg && "chg", o.rank && "rank", bar && "share", evs.length && "event"].filter(Boolean).join(" ");
+  const tot = bar ? bar.reduce((n, b) => n + b[1], 0) : 0, pc = bar ? bar.map((b) => Math.round(b[1] / tot * 100)) : [];
+  const up = hasChg && o.chg.p >= 0;
+  return `<div class="pqc" data-pqc="${kinds}">
+    <div class="pqc-d">${esc(o.d)}</div>
+    <div class="pqc-v"><b class="num">${esc(o.v)}</b>${o.u ? `<span>${esc(o.u)}</span>` : ""}</div>
+    ${hasChg ? `<div class="pqc-c ${up ? "up" : "down"}">${cardArrow(up)}<b>${esc((up ? "+" : "−") + pctTxt(o.chg.p))}</b><span>${esc(o.chg.vs)}</span><span class="vh">${esc(L("at_c_ar")[up ? "up" : "down"])}</span></div>` : ""}
+    ${o.rank ? `<div class="pqc-r">${esc(o.rank)}</div>` : ""}
+    ${o.hi ? `<div class="pqc-h">${esc(o.hi)}</div>` : ""}
+    ${o.x ? `<div class="pqc-x">${esc(o.x)}</div>` : ""}
+    ${bar ? `<div class="pqc-b" role="img" aria-label="${esc(bar.map((b, i) => `${b[0]} ${pc[i]}%`).join(", "))}">${bar.map((b) => b[1] ? `<i style="flex:${b[1]};background:${b[2]}"></i>` : "").join("")}</div><div class="pqc-bl" aria-hidden="true">${bar.map((b, i) => b[1] ? `<span><i style="background:${b[2]}"></i>${esc(b[0])} ${pc[i]}%</span>` : "").join("")}</div>` : ""}
+    ${evs.map((e) => `<div class="pqc-e"><span class="pqc-eh">${esc(o.evh || "")}</span><b>${esc(e.t)}</b>${e.w ? `<p>${esc(e.w)}</p>` : ""}<span class="pqc-el">${e.href ? `<a href="${esc(e.href)}">${esc(L("at_c_more"))} ↓</a>` : ""}${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(L("at_c_src"))} ↗</a>` : ""}</span></div>`).join("")}
+  </div>`;
+}
+/* the change on the period before, in percent; null when there is nothing to divide by */
+const pctChange = (cur, prev) => (prev ? Math.round((cur - prev) / prev * 100) : null);
 /* ---------- quantum attention (/attention/): posts on X per week mentioning quantum and crypto keywords ---------- */
 const N0 = (n) => Math.round(n).toLocaleString("en-US");
 const codeify = (s) => esc(s).replace(/`([^`]+)`/g, '<code translate="no">$1</code>'); /* `terms` in method text are search terms, shown as code */
@@ -3919,10 +3962,10 @@ const ATT_HATCH = `<pattern id="att-hatch" width="6" height="6" patternUnits="us
    flags on the peaks (each links to its row in the table), flagged weeks striped, the week still running outlined with
    dashes, and the credit in the corner so a saved copy keeps it. rows: [week, en, zh, other, ratio, complete, flagged] */
 const ATT_G = (Wd) => ({ Wd, Ht: 300, ml: Wd < 500 ? 38 : 48, mr: Wd < 500 ? 8 : 14, mt: 44, mb: 26 });
-function attChart(rows, eps, log, Wd = 720, gran = "w", mark = false) {
+function attChart(rows, eps, log, Wd = 720, gran = "w", l7on = true) {
   const { Ht, ml, mr, mt, mb } = ATT_G(Wd), iw = Wd - ml - mr, ih = Ht - mt - mb;
   /* the rolling 7 days is a week-sized number: drawn on the weekly chart only */
-  const L7 = gran === "w" && D.att && D.att.last7, tot = rows.map((r) => r[1] + r[2] + r[3]), mx = Math.max(...tot, L7 ? L7.all : 0, 1);
+  const L7 = gran === "w" && l7on && D.att && D.att.last7, tot = rows.map((r) => r[1] + r[2] + r[3]), mx = Math.max(...tot, L7 ? L7.all : 0, 1);
   /* linear: a round step (1, 2 or 5 times a power of ten) giving four or five gridlines; log: powers of ten */
   const step = (() => { const raw = mx / 4, p = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 5, 10].map((m) => m * p).find((s) => s >= raw); })();
   const lo = 10, top = log ? Math.pow(10, Math.ceil(Math.log10(mx))) : Math.ceil(mx / step) * step;
@@ -3939,8 +3982,22 @@ function attChart(rows, eps, log, Wd = 720, gran = "w", mark = false) {
   const hatch = rows.map((r, i) => r[6] ? `<polygon class="att-flagged" points="${col(i)}" style="fill:url(#att-hatch)"/>` : "").join("");
   const L1 = rows.length - 1;
   const run = rows.length && !rows[L1][5] ? `<polygon class="att-run" points="${col(L1)}" style="fill:var(--surface);fill-opacity:.5;stroke:var(--ink-2);stroke-width:1.2;stroke-dasharray:4 3"/>` : "";
-  const yr = rows.map((r, i) => [r[0].slice(0, 4), i]).filter(([y4, i]) => i === 0 || rows[i - 1][0].slice(0, 4) !== y4);
-  const idx = Object.fromEntries(rows.map((r, i) => [r[0], i])), ek = (e) => gran === "m" ? (e.day || e.week).slice(0, 7) : e.week; /* a peak sits in the month of its peak day */
+  const idx = Object.fromEntries(rows.map((r, i) => [r[0], i])), ek = (e) => gran === "m" ? (e.day || e.week).slice(0, 7) : gran === "d" ? (e.day || e.week) : e.week; /* a peak sits in the month (or day) of its peak day */
+  /* the time axis: labels at month starts (or Mondays on a short stretch), as sparse as the width needs; the unit is named at the right end */
+  const dnum = (d) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +(d.slice(8, 10) || 1)) / 864e5, ym = (d) => +d.slice(0, 4) * 12 + +d.slice(5, 7) - 1;
+  const pos = gran === "m" ? (d) => ym(d) - ym(rows[0][0]) + (+d.slice(8, 10) - 1) / 30 : (d) => (dnum(d) - dnum(rows[0][0])) / (gran === "w" ? 7 : 1);
+  const capW = (lang === "zh" ? L("at_ax")[gran].length * 11 : L("at_ax")[gran].length * 6.2) + 10, big = Wd >= 500;
+  const lastD = gran === "m" ? rows[L1][0] + "-28" : gran === "w" ? addDays(rows[L1][0], 6) : rows[L1][0], firstD = gran === "m" ? rows[0][0] + "-01" : rows[0][0];
+  const lab = (d, yr) => { const m = +d.slice(5, 7), y = d.slice(0, 4); return lang === "zh" ? (yr ? `${y} 年 ${m} 月` : `${m} 月`) : `${MON[m - 1]}${yr ? " " + y : ""}`; };
+  let xt = [];
+  if (gran === "d" && rows.length <= 45) { for (let t = dnum(firstD); t <= dnum(lastD); t++) { const d = new Date(t * 864e5).toISOString().slice(0, 10); if (new Date(t * 864e5).getUTCDay() === 1) xt.push([d, lang === "zh" ? `${+d.slice(5, 7)}月${+d.slice(8, 10)}日` : `${+d.slice(8, 10)} ${MON[+d.slice(5, 7) - 1]}`]); } }
+  else {
+    const months = []; for (let k = ym(firstD) + (gran === "m" || firstD.slice(8, 10) === "01" ? 0 : 1); k <= ym(lastD); k++) months.push(`${Math.floor(k / 12)}-${String(k % 12 + 1).padStart(2, "0")}-01`);
+    const tw = (t) => [...t].reduce((n, ch) => n + (/[\u3000-\u9fff]/.test(ch) ? 11 : 6.6), 0), need = tw(lab("2025-01-01", true)) + 14, step = [1, 2, 3, 6, 12, 24, 36].find((st) => months.length < 2 || (pos(months[Math.min(st, months.length - 1)]) - pos(months[0])) / Math.min(st, months.length - 1) * st / Math.max(rows.length - 1, 1) * iw >= (st >= 12 ? tw("2025") + 14 : need)) || 36;
+    const sel = months.filter((d) => step >= 12 ? +d.slice(5, 7) === 1 && (+d.slice(0, 4)) % (step / 12) === 0 : (ym(d) % step) === 0);
+    xt = sel.map((d) => [d, step >= 12 ? d.slice(0, 4) : lab(d, +d.slice(5, 7) === 1 || d === sel[0])]);
+  }
+  xt = xt.filter(([d]) => { const q = pos(d) / Math.max(rows.length - 1, 1); return q >= 0 && q <= 1 && ml + q * iw < Wd - mr - capW - 14; });
   /* flags closer than a flag's width are spread sideways, each with a leader to its week, so every one stays readable and tappable */
   const fl = eps.filter((e) => ek(e) in idx).map((e) => ({ e, i: idx[ek(e)], X: x(idx[ek(e)]) }));
   fl.forEach((f, k) => { f.cx = Math.max(f.X, k ? fl[k - 1].cx + 23 : ml + 12); }); /* the first flag stays clear of the y-axis labels */
@@ -3951,10 +4008,11 @@ function attChart(rows, eps, log, Wd = 720, gran = "w", mark = false) {
   let LB = null; /* the last-7-days label's box, set when it is placed (below) */
   const flags = fl.map(({ e, i, X, cx, lv }) => { const P = Math.max(y(tot[i]), mt + 10), cy = Math.max(P - 22 - lv * 24, 13), C = cx.toFixed(1);
     return `<a href="#ev-${e.n}" aria-label="${esc(L("at_flag")(e.n, fmtDate(e.day)))}"><line x1="${X.toFixed(1)}" x2="${C}" y1="${P.toFixed(1)}" y2="${(cy + 11).toFixed(1)}" style="stroke:var(--ink-3)"/><circle cx="${C}" cy="${cy.toFixed(1)}" r="11" style="fill:var(--surface);stroke:var(--ink-2)"/><text x="${C}" y="${(cy + 3.5).toFixed(1)}" text-anchor="middle" style="font:600 10px var(--f-mono);fill:var(--ink)">${e.n}</text></a>`; }).join("");
-  return `<svg viewBox="0 0 ${Wd} ${Ht}" role="img" aria-label="${esc(L("at_chart_alt")(fmtDate(rows[0][0]), fmtDate(rows[L1][0])))}" style="font-family:var(--f-body)"><defs>${ATT_HATCH}</defs>
+  return `<svg viewBox="0 0 ${Wd} ${Ht}" role="img" aria-label="${esc(L("at_chart_alt")(fmtDate(firstD), fmtDate(lastD), L("at_ax")[gran]))}" style="font-family:var(--f-body)"><defs>${ATT_HATCH}</defs>
     ${ticks.map((v) => `<line x1="${ml}" x2="${Wd - mr}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" style="stroke:var(--line)"/><text x="${ml - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" style="font:500 11px var(--f-mono);fill:var(--ink-3)">${v >= 1000 ? N0(v / 1000) + "k" : N0(v)}</text>`).join("")}
     ${layer(() => 0, (r) => r[1], ATT_C.en)}${layer((r) => r[1], (r) => r[1] + r[2], ATT_C.zh)}${layer((r) => r[1] + r[2], (r) => r[1] + r[2] + r[3], ATT_C.other)}${hatch}${run}
-    ${yr.filter((_, k) => yr.length < (Wd < 500 ? 5 : 8) || k % 2 === 0 || k === yr.length - 1).filter(([, i], k, a) => k === a.length - 1 || x(a[k + 1][1]) - x(i) > 34).map(([y4, i]) => `<text x="${x(i).toFixed(1)}" y="${Ht - 8}" text-anchor="${i === 0 ? "start" : "middle"}" style="font:500 11px var(--f-mono);fill:var(--ink-3)">${y4}</text>`).join("")}
+    ${xt.map(([d, t], k) => { const X = ml + pos(d) / Math.max(rows.length - 1, 1) * iw, an = X < ml + 22 ? "start" : "middle"; return `<text x="${X.toFixed(1)}" y="${Ht - 8}" text-anchor="${an}" style="font:500 11px var(--f-mono);fill:var(--ink-3)">${esc(t)}</text>`; }).join("")}
+    <text class="att-ax" x="${Wd - mr}" y="${Ht - 8}" text-anchor="end" style="font:500 10.5px var(--f-body);fill:var(--ink-3)">${esc(L("at_ax")[gran])}</text>
     ${L7 ? (() => { const X = x(L1), Y = y(L7.all), fs = Wd < 500 ? 10 : 11.5; /* the last 7 days: a dot at its count at the right edge, with the number */
       /* the two-line label goes left of the dot, at the first height that clears every flag; a halo keeps it readable over the layers */
       const lw = Math.max(N0(L7.all).length * fs * .62, [...L("at_mark")(fmtDate(L7.to))].reduce((n, ch) => n + (/[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 1 : .6) * (fs - 1.5), 0)) + 4, lh = fs * 2.6;
@@ -4015,15 +4073,32 @@ function renderAttention() {
   const A = D.att, S = A.last7, wk = (w) => L("at_week")(fmtDate(w));
   const all = A.weeks, eps = A.episodes, up = S.vs_prev7_pct >= 0, pc = N0(Math.abs(S.vs_prev7_pct)), x52 = S.vs_52w_avg_x.toFixed(2);
   const stat = (v, l, s) => `<div class="card"><b>${v}</b><span>${esc(l)}</span>${s ? `<span class="note-small">${esc(s)}</span>` : ""}</div>`;
-  const st = { range: "2y", log: false, gran: "w" }, st0 = { ...st };
-  /* 欠账总表 §6.8: by week or by calendar month. The week still running is not drawn on the weekly chart (it sat on top of
-     the rolling 7 days, and a part-week next to whole weeks read as a fall): the key gives its count so far. The month still
-     running is drawn with a dashed outline, as the running week used to be */
-  const pick = () => { const src = st.gran === "m" ? A.months : all.filter((r) => r[5]), per = st.gran === "m" ? 12 : 52;
-    return st.range === "all" ? src : src.slice(-(st.range === "2y" ? 2 : 5) * per); };
+  const st = { range: "2y", log: false }, st0 = { ...st };
+  /* 0.7.15: the chart shows a window of days, not a range and an interval. A preset (2 years, 5 years, all) is a window; the strip
+     under the chart moves and resizes it; the interval follows the window (days up to about 5 months, weeks up to 5 years, months
+     beyond). The week still running is not drawn on the weekly chart (the 7-day dot says it); the running month is dashed. */
+  const DAY = 864e5, dn = (d) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)) / DAY, iso = (n) => new Date(n * DAY).toISOString().slice(0, 10);
+  const START = A.start, END = A.end, N0d = dn(START), N1d = dn(END), SPAN = N1d - N0d, MINW = 13;
+  const PRESET = { "2y": [iso(N1d - 729), END], "5y": [iso(N1d - 1825), END], all: [START, END] };
+  let win = PRESET["2y"].slice(), daily = null;
+  const wk52 = all.filter((r) => r[5]), sum3 = (r) => r[1] + r[2] + r[3];
+  const granOf = (w) => { const n = dn(w[1]) - dn(w[0]) + 1; return n <= 150 ? (daily ? "d" : "w") : n <= 2000 ? "w" : "m"; };
+  const rowsOf = (g, w) => g === "d" ? daily.filter((r) => r[0] >= w[0] && r[0] <= w[1]) : g === "m" ? A.months.filter((r) => r[0] >= w[0].slice(0, 7) && r[0] <= w[1].slice(0, 7)) : wk52.filter((r) => r[0] >= w[0] && r[0] <= w[1]);
+  const runTxt = (rs, g) => g === "m" && rs.length && !rs[rs.length - 1][5] ? L("at_run_m")(rs[rs.length - 1][7], rs[rs.length - 1][8]) : "";
+  const g0 = granOf(win), rs0 = rowsOf(g0, win);
+  /* the peaks that have a sourced event, numbered in order; a peak with none has no number (the line under the list names them) */
+  const eps2 = eps.filter((e) => e.events.length).map((e, k) => ({ ...e, n: k + 1 }));
   const btn = (k, v, t) => `<button type="button" class="btn sm" data-${k}="${v}" aria-pressed="${String(st[k]) === String(v)}">${esc(t)}</button>`;
-  const lastW = all[all.length - 1], lastM = A.months[A.months.length - 1], sum3 = (r) => r[1] + r[2] + r[3];
-  const runTxt = () => st.gran === "m" ? (lastM[5] ? "" : L("at_run_m")(lastM[7], lastM[8])) : (lastW[5] ? "" : L("at_run_n")(A.days_in_last, N0(sum3(lastW))));
+  const pctX = (d) => ((dn(d) - N0d) / SPAN * 100).toFixed(3);
+  const navArea = (() => { const v = all.map((r) => [dn(r[0]), Math.sqrt(sum3(r))]), mx = Math.max(...v.map((x) => x[1]), 1);
+    return `M0,40L${v.map(([t, x]) => `${((t - N0d) / SPAN * 1000).toFixed(1)},${(40 - x / mx * 37).toFixed(1)}`).join("L")}L1000,40Z`; })();
+  const navYears = (() => { const o = []; for (let y = +START.slice(0, 4) + 1; y <= +END.slice(0, 4); y++) if (y % 2 === 0) o.push(`<span style="left:${pctX(`${y}-01-01`)}%">${y}</span>`); return o.join(""); })();
+  const navHTML = `<div class="att-nav" id="att-nav"><svg viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="${navArea}"/></svg>
+    <div class="nv-dim nv-dl" style="width:${pctX(win[0])}%"></div><div class="nv-dim nv-dr" style="width:${(100 - pctX(win[1])).toFixed(3)}%"></div>
+    <div class="nv-win" tabindex="0" role="group" aria-label="${esc(L("at_nv_m"))}" style="left:${pctX(win[0])}%;width:${Math.max(pctX(win[1]) - pctX(win[0]), .3).toFixed(3)}%">
+      <button type="button" class="nv-h nv-l" role="slider" aria-label="${esc(L("at_nv_l"))}" aria-valuemin="0" aria-valuemax="${SPAN}" aria-valuenow="${dn(win[0]) - N0d}" aria-valuetext="${esc(fmtDate(win[0]))}"><i></i></button>
+      <button type="button" class="nv-h nv-r" role="slider" aria-label="${esc(L("at_nv_r"))}" aria-valuemin="0" aria-valuemax="${SPAN}" aria-valuenow="${dn(win[1]) - N0d}" aria-valuetext="${esc(fmtDate(win[1]))}"><i></i></button></div>
+    <div class="nv-yrs" aria-hidden="true">${navYears}</div></div>`;
   /* an event: what happened, its primary source and the quoted line */
   const evHTML = (x) => `<p>${esc(x.what)}${SEP(x.what)}${srcRow(x.url)}</p>${x.quote ? `<blockquote class="att-quote" lang="en">${lang === "zh" ? `<span class="q-src" lang="zh">原文</span>` : ""}“${esc(x.quote)}”</blockquote>` : ""}`;
   const row = (id, n, d, body, q) => `<li${id ? ` id="${id}"` : ""} class="att-ev"><span class="att-n mono${typeof n === "number" ? "" : /^<i/.test(n) ? " fl" : " now"}">${n}</span><div class="att-ev-b"><span class="note-small mono">${esc(fmtDate(d))}</span>${body}${q ? `<p class="note-small">${esc(q)}</p>` : ""}</div></li>`;
@@ -4031,7 +4106,7 @@ function renderAttention() {
   /* the peaks and the flagged weeks, newest first: a flagged week shows why it is flagged instead of an event */
   /* every numbered peak has its row (12-03): one with no sourced event says so instead of being left out */
   /* 0.7.14: a peak with no sourced event has no row; one line under the list names them, each number still an anchor for the chart's flags */
-  const items = eps.filter((e) => e.events.length).map((e) => [e.week, row(`ev-${e.n}`, e.n, e.day, e.events.map(evHTML).join(""), L("at_ev_q")(N0(e.all), e.ratio.toFixed(1), e.back_weeks))])
+  const items = eps2.map((e) => [e.week, row(`ev-${e.n}`, e.n, e.day, e.events.map(evHTML).join(""), L("at_ev_q")(N0(e.all), e.ratio.toFixed(1), e.back_weeks))])
     .sort((a, b) => (a[0] < b[0] ? 1 : -1)).map((x) => x[1]);
   /* peaks with no cause found and flagged weeks (spam or a jump with no matching news) are listed in the method note, newest first */
   const hc = L("hist_cols"), xTable = (rs) => `<div class="scalebox"><table class="scale"><thead><tr><th scope="col">${esc(hc[0])}</th><th scope="col">${esc(L("at_posts"))}</th><th scope="col">${esc(hc[2])}</th></tr></thead><tbody>${rs.map(([id, d, n, why]) => `<tr id="${id}"><td class="mono" data-l="${esc(hc[0])}">${esc(fmtDate(d))}</td><td data-l="${esc(L("at_posts"))}">${esc(N0(n))}</td><td data-l="${esc(hc[2])}">${esc(why)}</td></tr>`).join("")}</tbody></table></div>`;
@@ -4051,13 +4126,16 @@ function renderAttention() {
   put("app", () => `<div class="page att">
     <section class="issue"><h1>${esc(L("at_h")(fmtDate(S.to)))}</h1><p class="att-risk">${esc(L("at_risk"))}${M.spot_check ? info(M.spot_check, L("at_sc_h")) : ""}</p></section>
     <div class="stat att-stats">${stat(N0(S.all), L("at_s1"), L("at_cmp")(fmtDate(S.from), fmtDate(S.to)))}${stat(`<span class="chg ${up ? "up" : "down"}">${up ? "+" : "−"}${pc}%</span>`, L("at_s2"), L("at_s2s")(N0(S.prev7)))}${stat(`${x52}×`, L("at_s3"), L("at_s3s")(N0(S.avg52)))}${rk ? `<div class="card"><b>#${rk}</b><span>${esc(rkLine)}${info(L("at_rank_def"), rkLine)}</span></div>` : ""}</div>
-    <section class="card att-fig" aria-labelledby="att-ch"><div class="att-fig-h"><div class="att-hd"><h2 id="att-ch">${esc(L("at_ch"))}</h2><span class="fig-sh att-sh">${shareMenu({ ...attShareOpts(st), label: L("sh_page"), live: true })}</span></div>
-      <div class="att-ctl" role="group" aria-label="${esc(L("at_ctl"))}"><span class="att-g">${btn("range", "2y", L("at_r2"))}${btn("range", "5y", L("at_r5"))}${btn("range", "all", L("at_rall"))}</span><span class="att-sep"></span><span class="att-g">${btn("gran", "w", L("at_gw"))}${btn("gran", "m", L("at_gm"))}</span><span class="att-sep"></span><span class="att-g">${btn("log", "false", L("at_lin"))}${btn("log", "true", L("at_log"))}</span></div></div>
-      <p class="att-key">${[["en", "at_en"], ["zh", "at_zh"], ["other", "at_other"]].map(([k, t]) => `<span><i style="background:${ATT_C[k]}"></i>${esc(L(t))}</span>`).join("")}<span><i class="att-k-flag"></i>${esc(L("at_k_flag"))}${info(L("at_ch_note")(R.peak_ratio, N0(R.peak_min)), L("at_k_flag"))}</span><span class="att-k-l7"><i class="att-k-dot"></i>${esc(L("at_s1"))}</span><span class="att-k-runl"><i class="att-k-run" hidden></i><span>${esc(runTxt())}</span></span></p>
-      <div class="att-chart" id="att-chart">${attChart(pick(), eps, false)}<div class="att-tip" id="att-tip" hidden></div></div>
+    <section class="card att-fig" aria-labelledby="att-ch"><div class="att-fig-h"><div class="att-hd"><h2 id="att-ch">${esc(L("at_ch"))}</h2><span class="fig-sh att-sh">${shareMenu({ ...attShareOpts({ rs: rs0, g: g0, range: "2y", win }), label: L("sh_page"), live: true })}</span></div>
+      <div class="att-ctl" role="group" aria-label="${esc(L("at_ctl"))}"><span class="att-g">${btn("range", "2y", L("at_r2"))}${btn("range", "5y", L("at_r5"))}${btn("range", "all", L("at_rall"))}</span><button type="button" class="btn sm att-reset" data-reset hidden>${esc(L("at_reset"))}</button>
+        <details class="att-menu"><summary class="btn sm" aria-label="${esc(L("at_scale"))}">${esc(L("at_scale"))}${CO()}<span class="att-sc">${esc(L("at_lin"))}</span>${ICON_CHEV}</summary><div class="att-menu-b">${btn("log", "false", L("at_lin"))}${btn("log", "true", L("at_log"))}</div></details></div></div>
+      <p class="att-key">${[["en", "at_en"], ["zh", "at_zh"], ["other", "at_other"]].map(([k, t]) => `<span><i style="background:${ATT_C[k]}"></i>${esc(L(t))}</span>`).join("")}<span class="att-k-flagw"${rs0.some((r) => r[6]) ? "" : " hidden"}><i class="att-k-flag"></i>${esc(L("at_k_flag"))}${info(L("at_ch_note")(R.peak_ratio, N0(R.peak_min)), L("at_k_flag"))}</span><span class="att-k-runl" hidden><i class="att-k-run"></i><span></span></span></p>
+      <div class="att-chart" id="att-chart" data-gran="${g0}" data-n="${rs0.length}">${attChart(rs0, eps2, false, 720, g0, true)}<div class="att-tip" id="att-tip" data-idle>${esc(L("at_c_idle")[g0])}</div></div>
+      ${navHTML}
+      <p class="note-small att-nvh">${esc(L("at_zoom"))}</p>
       <div class="fig-f att-f"><span class="row-btns"><button type="button" class="btn sm" data-att-dl="png">${ICON_DL}PNG</button><button type="button" class="btn sm" data-att-dl="svg">${ICON_DL}SVG</button></span></div></section>
     ${wikiHTML()}
-    <section class="att-sec" aria-labelledby="att-ev-h"><h2 id="att-ev-h">${esc(L("at_ev_h"))}</h2><p class="note-small">${esc(L("at_ev_p"))}</p><ol class="att-evs">${rows}</ol>${noCause.length ? `<p class="note-small att-none">${esc(L("at_ev_none")("\u0001")).replace("\u0001", noCause.map((e) => `<span id="ev-${e.n}">${e.n}</span>`).join(lang === "zh" ? "、" : ", "))}</p>` : ""}</section>
+    <section class="att-sec" aria-labelledby="att-ev-h"><h2 id="att-ev-h">${esc(L("at_ev_h"))}</h2><p class="note-small">${esc(L("at_ev_p"))}</p><ol class="att-evs">${rows}</ol>${noCause.length ? `<p class="note-small att-none">${esc(L("at_ev_none")([...new Set(noCause.map((e) => L("at_month")(+e.day.slice(0, 4), +e.day.slice(5, 7))))].join(lang === "zh" ? "、" : ", ")))}</p>` : ""}</section>
     <section class="att-sec dcb" aria-labelledby="att-dl-h"><h2 id="att-dl-h">${esc(L("at_dl_h"))}</h2>
       <div class="dcb-row"><span class="dcb-l">${esc(L("dp_dl_h"))}</span><span class="row-btns">${dl("x_daily.csv", L("at_dl_d"))}</span></div>
       <div class="dcb-row"><span class="dcb-l">${esc(L("dp_cr_h"))}</span><div class="dcb-credit"><pre class="mono" id="att-credit" style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(L("dp_credit_line")(D.site_root + (lang === "zh" ? "zh/" : ""), fmtDate(S.to)))}</pre><button type="button" class="btn sm" data-copy="att-credit">${esc(L("copy"))}</button></div></div>
@@ -4077,43 +4155,106 @@ function renderAttention() {
   </div>`);
   if (PRE) return;
   initCopy();
-  SHARE_LIVE["sh-att"] = () => attShareOpts(st); /* the panel is made again each time it opens: the range and interval then on the chart */
-  const box = document.getElementById("att-chart"), tip = document.getElementById("att-tip");
-  const width = () => box.clientWidth < 520 ? 380 : 720;
-  const draw = () => { const rs = pick(); box.querySelector("svg").outerHTML /* html-ok: the chart is an svg, which zhKeep leaves alone */ = attChart(rs, eps, st.log, width(), st.gran); box.dataset.n = rs.length; box.dataset.gran = st.gran;
-    document.getElementById("att-ch").textContent = L(st.gran === "m" ? "at_ch_m" : "at_ch");
-    document.querySelector(".att-k-l7").hidden = st.gran === "m"; document.querySelector(".att-k-runl > span").textContent = runTxt(); document.querySelector(".att-k-run").hidden = st.gran !== "m";
-    document.querySelectorAll(".att-ctl [data-gran]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.gran === st.gran)));
-    document.querySelectorAll(".att-ctl [data-range]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.range === st.range)));
-    document.querySelectorAll(".att-ctl [data-log]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.log === String(st.log)))); };
-  document.querySelector(".att-ctl").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.range) st.range = b.dataset.range; if (b.dataset.log) st.log = b.dataset.log === "true"; if (b.dataset.gran) st.gran = b.dataset.gran; draw();
-    const k = ["range", "log", "gran"].find((x) => b.dataset[x] != null); if (k) VSTEP.set(k, st[k], st0[k], e); });
-  for (const [k, a] of [["range", "range"], ["gran", "gran"], ["log", "log"]]) VSTEP.bind(k, String(st0[k]), (v) => { const b = document.querySelector(`.att-ctl [data-${a}="${CSS.escape(v)}"]`); if (b && b.getAttribute("aria-pressed") !== "true") b.click(); });
-  /* the tip for week (or month) i: by a pointer (x from its position), by a tap (it stays until the next tap elsewhere) or by the arrow keys (x from the week) */
-  const show = (i, px) => { const svg = box.querySelector("svg"), rs = pick(), g = ATT_G(width()), iw = g.Wd - g.ml - g.mr, r = svg.getBoundingClientRect();
-    i = Math.min(Math.max(i, 0), rs.length - 1); const w = rs[i], t = w[1] + w[2] + w[3];
+  const box = document.getElementById("att-chart"), tip = document.getElementById("att-tip"), nav = document.getElementById("att-nav"), winEl = nav.querySelector(".nv-win"), hl = nav.querySelector(".nv-l"), hr = nav.querySelector(".nv-r"), ctl = document.querySelector(".att-ctl");
+  const width = () => box.clientWidth < 520 ? 380 : 720, docked = () => matchMedia("(max-width: 640px)").matches;
+  let cur = { g: g0, rs: rs0 }, pinned = false;
+  const same = (a, b) => a[0] === b[0] && a[1] === b[1], presetOf = () => Object.keys(PRESET).find((k) => same(PRESET[k], win)) || "";
+  SHARE_LIVE["sh-att"] = () => attShareOpts({ rs: cur.rs, g: cur.g, range: presetOf(), win }); /* the panel is made again each time it opens: the window then on the chart */
+  /* the day by day counts, fetched the first time a reader reaches for the strip (a narrow window draws days) */
+  let dailyP = null;
+  const loadDaily = () => dailyP || (dailyP = fetch(D.base + "data/attention/x_daily.json").then((r) => r.json()).then((j) => { const f = A.flags;
+    daily = j.days.map((x) => { const mo = iso(dn(x.date) - (new Date(dn(x.date) * DAY).getUTCDay() + 6) % 7); return [x.date, x.en, x.zh, x.other, null, 1, f[mo] ? mo : 0]; });
+    if (granOf(win) === "d") draw(); }).catch(() => { dailyP = null; }));
+  const navSet = () => { const a = +pctX(win[0]), b = +pctX(win[1]), W = nav.clientWidth;
+    winEl.style.left = a + "%"; winEl.style.width = Math.max(b - a, .3) + "%"; nav.querySelector(".nv-dl").style.width = a + "%"; nav.querySelector(".nv-dr").style.width = 100 - b + "%";
+    winEl.classList.toggle("el", a / 100 * W < 46); winEl.classList.toggle("er", (100 - b) / 100 * W < 46);
+    for (const [h, d] of [[hl, win[0]], [hr, win[1]]]) { h.setAttribute("aria-valuenow", dn(d) - N0d); h.setAttribute("aria-valuetext", fmtDate(d)); } };
+  /* the tip: one card (cardHTML) for the week, month or day under the pointer, finger or arrow key */
+  const full = (g) => g === "d" ? daily : g === "w" ? wk52 : A.months, idxCache = {};
+  const idxOf = (g, d) => { const S = full(g); if (!idxCache[g] || idxCache[g].n !== S.length) { const m = new Map(); S.forEach((x, i) => m.set(x[0], i)); idxCache[g] = { m, n: S.length }; } return idxCache[g].m.get(d); };
+  const prevRow = (g, r) => { if (g === "d") { const k = idxOf("d", iso(dn(r[0]) - 7)); return k == null ? null : daily[k]; } const k = idxOf(g, r[0]); return k > 0 ? full(g)[k - 1] : null; };
+  const lbl = (g, x) => g === "d" ? fmtDate(x[0]) : g === "m" ? L("at_month")(+x[0].slice(0, 4), +x[0].slice(5, 7)) : L("at_c_wk")(fmtDate(x[0]));
+  /* "unusual" is said only in two plain cases: the most since some earlier period, or at least twice the average of the year before */
+  const unusual = (g, r) => { if (r[6] || !r[5]) return ""; const S = full(g), k = idxOf(g, r[0]), t = sum3(r), gap = { w: 26, m: 6, d: 60 }[g], yr = { w: 52, m: 12, d: 364 }[g];
+    let j = k - 1; while (j >= 0 && (S[j][6] || sum3(S[j]) < t)) j--;
+    if (j < 0) return k >= gap ? L("at_c_hi0")(START.slice(0, 4)) : "";
+    if (k - j >= gap) return L("at_c_hi")(lbl(g, S[j]));
+    const base = S.slice(Math.max(0, k - yr), k).filter((x) => !x[6] && x[5]);
+    if (base.length >= yr / 2) { const avg = base.reduce((n, x) => n + sum3(x), 0) / base.length; if (avg && t >= 2 * avg) return L("at_c_x")((t / avg).toFixed(1), L("at_c_unit")[g]); }
+    return ""; };
+  const EV = eps2.flatMap((e) => e.events.map((x) => ({ ...x, n: e.n })));
+  const evFor = (g, r) => EV.filter((x) => g === "w" ? x.week === r[0] : g === "m" ? x.peak_day.slice(0, 7) === r[0] : x.date === r[0] || x.peak_day === r[0]);
+  const cardOf = (g, r) => { const t = sum3(r), p = prevRow(g, r), flag = r[6] ? A.flags[r[6]] : "";
+    const d = g === "d" ? fmtDate(r[0]) : g === "m" ? L("at_month")(+r[0].slice(0, 4), +r[0].slice(5, 7)) : L("at_span")(fmtDate(r[0]), fmtDate(addDays(r[0], 6)));
+    return cardHTML({ d, v: N0(t), u: L("at_posts").toLowerCase(), chg: r[5] && !flag && p && !p[6] ? { p: pctChange(t, sum3(p)), vs: L("at_c_vs")[g] } : null, hi: unusual(g, r),
+      x: flag || (r[5] ? "" : L("at_c_part")(r[7], r[8])), bar: [[L("at_en"), r[1], ATT_C.en], [L("at_zh"), r[2], ATT_C.zh], [L("at_other"), r[3], ATT_C.other]],
+      evh: L("at_c_ev")[g], ev: evFor(g, r).map((x) => ({ t: x.short || x.what, w: x.short ? x.what : "", url: x.url, href: `#ev-${x.n}` })) }); };
+  const idle = () => { tip.dataset.idle = ""; setHTML(tip, esc(L("at_c_idle")[cur.g])); tip.style.left = ""; tip.style.top = ""; };
+  const show = (i, pin) => { const svg = box.querySelector("svg"), rs = cur.rs, g = ATT_G(width()), iw = g.Wd - g.ml - g.mr, r = svg.getBoundingClientRect();
+    i = Math.min(Math.max(i, 0), rs.length - 1);
     const ln = svg.querySelector(".att-cur"), X = g.ml + i / Math.max(rs.length - 1, 1) * iw; ln.setAttribute("x1", X); ln.setAttribute("x2", X); ln.style.opacity = .5;
-    const extra = w[6] ? A.flags[w[6]] : w[4] ? L("at_tip_r")(w[4].toFixed(1)) : "";
-    setHTML(tip, `<b>${esc(st.gran === "m" ? L("at_month")(+w[0].slice(0, 4), +w[0].slice(5, 7)) : wk(w[0]))}</b><span>${esc(L("at_tip_all")(N0(t)))}</span><span>${esc(L("at_en"))}${CO()}${N0(w[1])} · ${esc(L("at_zh"))}${CO()}${N0(w[2])} · ${esc(L("at_other"))}${CO()}${N0(w[3])}</span>${extra ? `<span${w[6] || !w[5] ? ' class="att-tip-x"' : ""}>${esc(extra)}</span>` : ""}`);
-    tip.hidden = false; const bx = box.getBoundingClientRect(), left = px == null ? r.left + X / g.Wd * r.width - bx.left : px - bx.left;
-    tip.style.left = Math.min(Math.max(left - tip.offsetWidth / 2, 0), bx.width - tip.offsetWidth) + "px"; box.dataset.i = i; };
-  const hide = () => { tip.hidden = true; delete box.dataset.i; const ln = box.querySelector(".att-cur"); if (ln) ln.style.opacity = 0; };
-  const move = (e) => { if (e.target.closest("a")) return; const svg = box.querySelector("svg"), r = svg.getBoundingClientRect(), rs = pick(), g = ATT_G(width()), iw = g.Wd - g.ml - g.mr;
-    const fx = (e.clientX - r.left) / r.width * g.Wd; if (fx < g.ml || fx > g.Wd - g.mr) { hide(); return; }
-    show(Math.round((fx - g.ml) / iw * (rs.length - 1)), e.clientX); };
+    setHTML(tip, cardOf(cur.g, rs[i])); tip.removeAttribute("data-idle"); box.dataset.i = i; if (pin != null) pinned = pin;
+    if (docked()) { tip.style.left = ""; tip.style.top = ""; return; }
+    const bx = box.getBoundingClientRect(), px = r.left + X / g.Wd * r.width - bx.left, w = tip.offsetWidth; /* beside the line, on the side with room: never over it */
+    tip.style.left = Math.max(0, px + 16 + w > bx.width ? px - 16 - w : px + 16) + "px"; tip.style.top = "6px"; };
+  const hide = (force) => { if (pinned && !force) return; pinned = false; delete box.dataset.i; delete box.dataset.ev; const ln = box.querySelector(".att-cur"); if (ln) ln.style.opacity = 0; idle(); };
+  const move = (e) => { if (e.target.closest("a, .att-tip")) return; if (pinned && !e.buttons) return; const svg = box.querySelector("svg"), r = svg.getBoundingClientRect(), g = ATT_G(width()), iw = g.Wd - g.ml - g.mr;
+    const fx = (e.clientX - r.left) / r.width * g.Wd; if (fx < g.ml || fx > g.Wd - g.mr) { if (e.type === "pointerdown") hide(true); else hide(); return; }
+    show(Math.round((fx - g.ml) / iw * (cur.rs.length - 1)), e.type === "pointerdown" ? true : null); };
   box.addEventListener("pointermove", move); box.addEventListener("pointerdown", move);
-  /* a mouse leaving takes the tip away; a finger always "leaves" on lifting, so a tap's tip stays until the next tap elsewhere */
+  /* a mouse leaving takes an unpinned card away; a press (mouse or finger) pins it until the next press elsewhere or Escape */
   box.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hide(); });
-  document.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" && !box.contains(e.target)) hide(); });
-  /* the same weekly values by keyboard: the chart is a stop of its own; arrows move one week (month), Home and End the first and the last, Escape closes */
+  document.addEventListener("pointerdown", (e) => { if (!box.contains(e.target)) hide(true); });
+  /* a flag: the first press shows the card with the event's name, a second opens its row below */
+  box.addEventListener("click", (e) => { const a = e.target.closest("a[href^='#ev-']"); if (!a) return; const n = a.getAttribute("href").slice(4), ep = eps2.find((x) => String(x.n) === n); if (!ep) return;
+    const key = cur.g === "m" ? (ep.day || ep.week).slice(0, 7) : cur.g === "d" ? (ep.day || ep.week) : ep.week, k = cur.rs.findIndex((r) => r[0] === key);
+    if (k < 0 || box.dataset.ev === n) return; e.preventDefault(); show(k, true); box.dataset.ev = n; });
+  /* the same values by keyboard: the chart is a stop of its own; arrows move one period, Home and End the first and the last, Escape closes */
   box.tabIndex = 0; box.setAttribute("role", "group"); box.setAttribute("aria-label", L("at_kb"));
-  box.addEventListener("keydown", (e) => { const n = pick().length, cur = box.dataset.i == null ? n : +box.dataset.i;
-    const to = { ArrowLeft: cur - 1, ArrowRight: cur + 1, ArrowDown: cur - 1, ArrowUp: cur + 1, Home: 0, End: n - 1 }[e.key];
-    if (e.key === "Escape") { hide(); return; } if (to == null) return; e.preventDefault(); show(box.dataset.i == null && e.key !== "Home" ? n - 1 : to); });
-  box.addEventListener("blur", hide);
+  box.addEventListener("keydown", (e) => { const n = cur.rs.length, at = box.dataset.i == null ? n : +box.dataset.i;
+    const to = { ArrowLeft: at - 1, ArrowRight: at + 1, ArrowDown: at - 1, ArrowUp: at + 1, Home: 0, End: n - 1 }[e.key];
+    if (e.key === "Escape") { hide(true); return; } if (to == null) return; e.preventDefault(); show(box.dataset.i == null && e.key !== "Home" ? n - 1 : to); });
+  box.addEventListener("blur", () => hide());
+  const draw = () => { const g = granOf(win), rs = rowsOf(g, win); cur = { g, rs }; hide(true);
+    box.querySelector("svg").outerHTML /* html-ok: the chart is an svg, which zhKeep leaves alone */ = attChart(rs, eps2, st.log, width(), g, g === "w" && win[1] === END); box.dataset.n = rs.length; box.dataset.gran = g;
+    document.getElementById("att-ch").textContent = L("at_ch_" + g);
+    document.querySelector(".att-k-flagw").hidden = !rs.some((r) => r[6]);
+    const rt = runTxt(rs, g), rk = document.querySelector(".att-k-runl"); rk.hidden = !rt; rk.querySelector("span").textContent = rt;
+    const pr = presetOf(); ctl.querySelectorAll("[data-range]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.range === pr)));
+    ctl.querySelectorAll("[data-log]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.log === String(st.log)))); ctl.querySelector(".att-sc").textContent = L(st.log ? "at_log" : "at_lin");
+    ctl.querySelector("[data-reset]").hidden = pr === "2y" && !st.log; navSet(); };
+  /* a window from days: keeps it inside the data and at least 14 days wide; false when it did not change */
+  const setWin = (a, b) => { a = Math.round(a); b = Math.round(b); if (b > N1d) { a -= b - N1d; b = N1d; } if (a < N0d) { b += N0d - a; a = N0d; }
+    if (b - a < MINW) { b = Math.min(N1d, a + MINW); a = Math.max(N0d, b - MINW); }
+    const w = [iso(a), iso(b)]; if (same(w, win)) return false; win = w; if (b - a + 1 <= 150) loadDaily(); draw(); return true; };
+  const setPreset = (k) => setWin(dn(PRESET[k][0]), dn(PRESET[k][1]));
+  const commit = (e, quiet) => { const k = presetOf(); VSTEP.setAll([["range", k || null, "2y"], ["win", k ? null : win[0] + "_" + win[1], null]], e, quiet); };
+  ctl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.range) { loadDaily(); if (!setPreset(b.dataset.range)) draw(); commit(e); }
+    else if (b.dataset.log) { st.log = b.dataset.log === "true"; draw(); VSTEP.set("log", st.log, st0.log, e); ctl.querySelector(".att-menu").open = false; }
+    else if (b.hasAttribute("data-reset")) { st.log = false; setPreset("2y"); draw(); VSTEP.setAll([["range", null], ["win", null], ["log", null]], e); } });
+  /* the strip: drag an end to zoom, the middle to move, or press anywhere on it to centre the window there. touch-action pan-y keeps the page scrolling up and down */
+  let drag = null, px0 = null, raf = 0, pushOk = true, pushT = 0;
+  nav.addEventListener("pointerdown", (e) => { loadDaily(); const h = e.target.closest(".nv-h"), r = nav.getBoundingClientRect(), a = dn(win[0]), b = dn(win[1]), day = N0d + (e.clientX - r.left) / r.width * SPAN;
+    let kind = h ? (h.classList.contains("nv-l") ? "l" : "r") : e.target.closest(".nv-win") ? "m" : "j"; const w0 = win.slice();
+    if (kind === "j") { setWin(day - (b - a) / 2, day + (b - a) / 2); kind = "m"; }
+    drag = { kind, x0: e.clientX, a0: dn(win[0]), b0: dn(win[1]), w: r.width, id: e.pointerId, w0 }; try { nav.setPointerCapture(e.pointerId); } catch (x) { /* a synthetic press */ } });
+  nav.addEventListener("pointermove", (e) => { if (!drag || e.pointerId !== drag.id) return; px0 = e.clientX; if (raf) return;
+    raf = requestAnimationFrame(() => { raf = 0; if (!drag) return; const dd = (px0 - drag.x0) / drag.w * SPAN; let a = drag.a0, b = drag.b0;
+      if (drag.kind === "l") a = Math.max(N0d, Math.min(a + dd, b - MINW)); else if (drag.kind === "r") { b = Math.min(N1d, Math.max(b + dd, a + MINW)); if (N1d - b < 6) b = N1d; } else { a += dd; b += dd; if (N1d - b < 6 && N1d - b >= 0) { a += N1d - b; b = N1d; } }
+      setWin(a, b); }); });
+  const endDrag = (e) => { if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; if (!same(d.w0, win) && e.type === "pointerup") commit(e); };
+  nav.addEventListener("pointerup", endDrag); nav.addEventListener("pointercancel", endDrag);
+  nav.addEventListener("focusin", loadDaily);
+  nav.addEventListener("keydown", (e) => { const h = e.target.closest(".nv-h"), d = { ArrowLeft: -1, ArrowRight: 1, ArrowDown: -1, ArrowUp: 1 }[e.key]; if (!d || !(h || e.target === winEl)) return; e.preventDefault(); loadDaily();
+    const a = dn(win[0]), b = dn(win[1]), mv = d * (b - a + 1 > 150 ? 7 : 1) * (e.shiftKey ? 4 : 1);
+    if (h === hl) setWin(Math.max(N0d, Math.min(a + mv, b - MINW)), b); else if (h === hr) setWin(a, Math.min(N1d, Math.max(b + mv, a + MINW))); else setWin(a + mv, b + mv);
+    commit(e, !pushOk); pushOk = false; clearTimeout(pushT); pushT = setTimeout(() => { pushOk = true; }, 900); });
+  VSTEP.bind("range", "2y", (v) => { setPreset(PRESET[v] ? v : "2y"); });
+  VSTEP.bind("win", "", (v) => { const m = /^(\d{4}-\d\d-\d\d)_(\d{4}-\d\d-\d\d)$/.exec(v || ""); if (m && dn(m[1]) < dn(m[2])) { setWin(dn(m[1]), dn(m[2])); } });
+  VSTEP.bind("log", "false", (v) => { st.log = v === "true"; draw(); });
   if (width() !== 720) { draw(); const wk = document.getElementById("att-wiki"); if (wk) setHTML(wk, wikiChart(380)); } /* phones get a narrower drawing, so its text stays readable */
-  document.querySelectorAll("[data-att-dl]").forEach((b) => b.addEventListener("click", () => attSave(b.dataset.attDl, pick(), st.log, st.gran)));
+  document.querySelectorAll("[data-att-dl]").forEach((b) => b.addEventListener("click", () => attSave(b.dataset.attDl, cur.rs, st.log, cur.g, cur.g === "w" && win[1] === END)));
 }
 /* 0.7.13: the chart as a share image. What the image draws is what the visitor has selected: the range (2 years, 5 years, since the
    first year of data) and the interval (week or month), the complete weeks or months only. The facts (say.js "attc") say the
@@ -4126,8 +4267,10 @@ function attRows(range, gran) {
   const S = attSeries(), all = gran === "m" ? S.months : S.weeks, per = gran === "m" ? 12 : 52, src = all.filter((r) => r[5]);
   return { rows: range === "all" ? src : src.slice(-(range === "2y" ? 2 : 5) * per), run: all.filter((r) => !r[5]).pop() || null };
 }
-function attFacts(range, gran) {
-  const { rows: done, run } = attRows(range, gran), tot = (r) => r[1] + r[2] + r[3], flagged = (r) => !!r[6];
+function attFacts(range, gran) { const { rows, run } = attRows(range, gran); return attFactsOf(rows, run, range, gran); }
+/* the facts of a window: done the complete periods in it, run the period still running (a month), range the preset's name or "win" with win its two days */
+function attFactsOf(done, run, range, gran, win) {
+  const tot = (r) => r[1] + r[2] + r[3], flagged = (r) => !!r[6];
   /* the busiest, as the page counts peaks: a flagged week (spam, no matching news) is drawn but never the answer; a month with a flagged week in it likewise */
   const best = Math.max(-1, ...done.filter((r) => !flagged(r)).map(tot));
   /* the period still running is the busiest when it is already above every complete one: said as unfinished, with the last day of data, and drawn */
@@ -4135,19 +4278,21 @@ function attFacts(range, gran) {
   const ok = rs.map((r) => !flagged(r)); if (!ok.some(Boolean)) ok.fill(true);
   let pk = ok.indexOf(true); ts.forEach((v, i) => { if (ok[i] && v >= ts[pk]) pk = i; });
   const end = D.att ? D.att.end : D.attc.end, w = rs[pk][0], day = (d) => lang === "zh" ? `${+d.slice(0, 4)} 年 ${+d.slice(5, 7)} 月 ${+d.slice(8, 10)} 日` : fmtDate(d);
-  return { t: "attc", r: range, g: gran, y0: +rs[0][0].slice(0, 4), n: N0(ts[pk]), d: gran === "m" ? L("at_month")(+w.slice(0, 4), +w.slice(5, 7)) : day(w), at: pk, ...(running && pk === rs.length - 1 ? { run: 1, to: lang === "zh" ? `${+end.slice(8, 10)} 日` : fmtDate(end).replace(/ \d{4}$/, "") } : {}),
+  return { t: "attc", r: range, g: gran, ...(range === "win" ? { a: day(win[0]), b: day(win[1]) } : {}), y0: +rs[0][0].slice(0, 4), n: N0(ts[pk]), d: gran === "m" ? L("at_month")(+w.slice(0, 4), +w.slice(5, 7)) : day(w), at: pk, ...(running && pk === rs.length - 1 ? { run: 1, to: lang === "zh" ? `${+end.slice(8, 10)} 日` : fmtDate(end).replace(/ \d{4}$/, "") } : {}),
     v: rs.map((r) => [r[1], r[2], r[3]]), yr: rs.reduce((o, r, i) => { const y = r[0].slice(0, 4); if (!o.length || o[o.length - 1][1] !== y) o.push([i, y]); return o; }, []) };
 }
-const attLink = (range, gran) => { const q = [range !== "2y" && `range=${range}`, gran !== "w" && `gran=${gran}`].filter(Boolean); return `${D.site_url}attention/${q.length ? "#v?" + q.join("&") : ""}`; };
-const attShareOpts = (st) => { const f = attFacts(st.range, st.gran);
-  return { id: "att", date: D.asof, url: attLink(st.range, st.gran), say: PQSay.of(f).post, job: { kind: "attention", size: "og", path: "attention/", f }, make: `k=attention&r=${st.range}&i=${st.gran}`, fn: `post-quantum-attention-${st.range}-${st.gran}${lang === "zh" ? "-zh" : ""}`, ms: "attention" }; };
+/* the address of a chart window: a preset by name, a window by its two days */
+const attLink = (range, win) => { const q = range === "2y" ? [] : range ? [`range=${range}`] : win && win.length === 2 ? [`win=${win[0]}_${win[1]}`] : []; return `${D.site_url}attention/${q.length ? "#v?" + q.join("&") : ""}`; };
+/* o: rs the rows drawn, g their interval (d, w, m), range the preset's name or "" for a window of the reader's own, win its two days */
+const attShareOpts = (o) => { const done = o.rs.filter((r) => r[5]), last = o.rs[o.rs.length - 1], run = last && !last[5] ? last : null, f = attFactsOf(done, run, o.range || "win", o.g, o.win);
+  return { id: "att", date: D.asof, url: attLink(o.range, o.win), say: PQSay.of(f).post, job: { kind: "attention", size: "og", path: "attention/", f }, make: `k=attention&r=${o.range || "2y"}&i=${o.g === "m" ? "m" : "w"}`, fn: `post-quantum-attention-${o.range || "window"}-${o.g}${lang === "zh" ? "-zh" : ""}`, ms: "attention" }; };
 /* a saved chart: the colors resolved (a file has no page styles), a background, and a bottom line with source and date */
-function attSave(kind, rows, log, gran = "w") {
+function attSave(kind, rows, log, gran = "w", l7 = false) {
   const cs = getComputedStyle(document.documentElement), res = (s) => s.replace(/var\((--[a-z0-9-]+)\)/g, (_, v) => (cs.getPropertyValue(v).trim() || "#888").replace(/"/g, "'"));
   const foot = `<text x="48" y="318" style="font:500 11px sans-serif;fill:${cs.getPropertyValue("--ink-3").trim()}">${esc(L("at_save_foot")(fmtDate(D.att.end)))}</text>`;
-  const s = res(attChart(rows, D.att.episodes, log, 720, gran, true)).replace(/viewBox="0 0 720 300"/, 'viewBox="0 0 720 330" width="1440" height="660" xmlns="http://www.w3.org/2000/svg"')
+  const s = res(attChart(rows, D.att.episodes.filter((e) => e.events.length).map((e, k) => ({ ...e, n: k + 1 })), log, 720, gran, l7)).replace(/viewBox="0 0 720 300"/, 'viewBox="0 0 720 330" width="1440" height="660" xmlns="http://www.w3.org/2000/svg"')
     .replace(/(<svg[^>]*>)/, `$1<rect width="720" height="330" fill="${cs.getPropertyValue("--surface").trim()}"/>`).replace(/<\/svg>$/, `${foot}</svg>`).replace(/<a [^>]*>|<\/a>/g, "");
-  const name = `quantum-attention-${gran === "m" ? "monthly-" : ""}${D.att.end}${lang === "zh" ? "-zh" : ""}`;
+  const name = `quantum-attention-${gran === "m" ? "monthly-" : gran === "d" ? "daily-" : ""}${D.att.end}${lang === "zh" ? "-zh" : ""}`;
   const save = (blob, ext) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${name}.${ext}`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); };
   const blob = new Blob([s], { type: "image/svg+xml" });
   if (kind === "svg") return save(blob, "svg");
@@ -5164,7 +5309,7 @@ function mkLanding(st) {
   if (st.k === "number") return D.site_url + (NUMS().find((x) => x.id === st.n) || NUMS()[0]).land;
   if (st.k === "gov") return `${D.site_url}official/`;
   if (st.k === "designer") return `${D.site_url}designers/${st.p}/`;
-  if (st.k === "attention") return attLink(st.r, st.i);
+  if (st.k === "attention") return attLink(st.r);
   if (st.k === "compare") { const t = new Set(top20().map((c) => c.id)); return st.c.length === 2 && st.c.every((id) => t.has(id)) ? `${D.site_url}compare/${st.c.join("-vs-")}/` : `${D.site_url}compare/?c=${st.c.map(mkShort.of).join(",")}`; }
   if (st.s === "top20") return D.site_url + "view/top-20/";
   if (st.s === "native") return D.site_url + "view/cat-native/";

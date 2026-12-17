@@ -1,5 +1,5 @@
 {
- "about": "Events that happened at the same time as a peak, each with a checked primary source. week: the Monday of the peak week it belongs to (events attach by week, never by peak number). date: the day of the event; peak_day: the busiest day.",
+ "about": "Events that happened at the same time as a peak, each with a checked primary source. week: the Monday of the peak week it belongs to (events attach by week, never by peak number). date: the day of the event; peak_day: the busiest day. short: a name of a few words for the chart.",
  "events": [
   {
    "week": "2019-10-21",
@@ -8,6 +8,10 @@
    "what": {
     "en": "Google published its \"quantum supremacy\" experiment in Nature.",
     "zh": "谷歌在《自然》发表「量子优越性」实验结果。"
+   },
+   "short": {
+    "en": "Google’s quantum supremacy paper",
+    "zh": "谷歌发表量子优越性实验"
    },
    "url": "https://research.google/blog/quantum-supremacy-using-a-programmable-superconducting-processor/",
    "quote": "Today we published the results of this quantum supremacy experiment in the Nature article",
@@ -21,6 +25,10 @@
     "en": "OpenSSH 9.0 made the post-quantum NTRU Prime + X25519 hybrid key exchange the default.",
     "zh": "OpenSSH 9.0 发布，默认改用抗量子的 NTRU Prime + X25519 混合密钥交换。"
    },
+   "short": {
+    "en": "OpenSSH 9.0 hybrid key exchange",
+    "zh": "OpenSSH 9.0 默认抗量子密钥交换"
+   },
    "url": "https://www.openssh.org/txt/release-9.0",
    "quote": "use the hybrid Streamlined NTRU Prime + x25519 key exchange method by default",
    "kind": "release notes"
@@ -32,6 +40,10 @@
    "what": {
     "en": "NIST announced the first four quantum-resistant algorithms it would standardize.",
     "zh": "NIST 公布首批四个将要标准化的抗量子算法。"
+   },
+   "short": {
+    "en": "NIST picks its first algorithms",
+    "zh": "NIST 选出首批抗量子算法"
    },
    "url": "https://www.nist.gov/news-events/news/2022/07/nist-announces-first-four-quantum-resistant-cryptographic-algorithms",
    "quote": "",
@@ -45,6 +57,10 @@
     "en": "Mid-October press reports covered a Shanghai University paper (Chinese Journal of Computers, May 2024 issue) on attacking RSA with a D-Wave quantum annealer; the annealer alone factored a 22-bit integer (2,269,753), far below the 2,048-bit keys in real use.",
     "zh": "10 月中旬多家媒体报道上海大学的一篇论文（《计算机学报》2024 年第 5 期）：用 D-Wave 量子退火机攻击 RSA，纯退火方案分解了 22 位整数 2269753，远小于实际使用的 2048 位密钥。"
    },
+   "short": {
+    "en": "D-Wave RSA paper in the press",
+    "zh": "D-Wave 攻击 RSA 论文见报"
+   },
    "url": "http://cjc.ict.ac.cn/online/bfpub/wc-2024131102439.pdf",
    "quote": "decompose the two million level of integers 2269753 using D-Wave Advantage",
    "kind": "paper, press coverage"
@@ -56,6 +72,10 @@
    "what": {
     "en": "Vitalik Buterin began his \"Possible futures\" series, citing the Metaculus forecast (with wide error bars) that quantum computers will likely start breaking cryptography in the 2030s, and arguing Ethereum must move to quantum-resistant signatures.",
     "zh": "Vitalik Buterin 发表「Possible futures」系列，引用 Metaculus 的预测（误差范围很大）：量子计算机很可能在 2030 年代开始破解密码；以太坊要换抗量子签名。"
+   },
+   "short": {
+    "en": "Vitalik’s “Possible futures”",
+    "zh": "Vitalik 发表《Possible futures》"
    },
    "url": "https://vitalik.eth.limo/general/2024/10/14/futures1.html",
    "quote": "Metaculus currently believes, though with wide error bars, that quantum computers will likely start breaking cryptography some time in the 2030s",
@@ -69,6 +89,10 @@
     "en": "Google announced its Willow quantum chip and progress on error correction.",
     "zh": "谷歌发布 Willow 量子芯片，称在纠错上取得进展。"
    },
+   "short": {
+    "en": "Google’s Willow chip",
+    "zh": "谷歌发布 Willow 芯片"
+   },
    "url": "https://blog.google/technology/research/google-willow-quantum-chip/",
    "quote": "Our new chip demonstrates error correction and performance that paves the way to a useful, large-scale quantum computer",
    "kind": "company blog"
@@ -80,6 +104,10 @@
    "what": {
     "en": "BlackRock added a quantum-computing risk factor to the iShares Bitcoin Trust (IBIT) filing (filed 9 May, widely reported around 26 May).",
     "zh": "贝莱德在比特币 ETF（IBIT）的注册文件里加入量子计算风险提示（5 月 9 日提交，5 月 26 日前后被媒体广泛报道）。"
+   },
+   "short": {
+    "en": "BlackRock’s IBIT risk factor",
+    "zh": "贝莱德 IBIT 风险提示"
    },
    "url": "https://www.sec.gov/Archives/edgar/data/1980994/000143774925015853/bit20250418_posam.htm",
    "quote": "quantum computing could result in the cryptography underlying the Bitcoin network becoming ineffective",
@@ -93,6 +121,10 @@
     "en": "Google Quantum AI reported a roughly 20-fold cut in the physical qubits needed to solve the 256-bit elliptic-curve discrete logarithm problem.",
     "zh": "谷歌量子 AI 发文称，求解 256 位椭圆曲线离散对数问题所需的物理量子比特约减到原来的 1/20。"
    },
+   "short": {
+    "en": "Google: 20 times fewer qubits for elliptic curves",
+    "zh": "谷歌：破椭圆曲线所需量子比特降到 1/20"
+   },
    "url": "https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/",
    "quote": "approximately 20-fold reduction in the number of physical qubits required to solve ECDLP-256",
    "kind": "company blog"
@@ -105,6 +137,10 @@
     "en": "Anthropic published four lattice-cryptography theory papers, including an asymptotic quantum algorithm against the problems behind ML-KEM and ML-DSA, and stated it is not practical for their parameter sets. Discussion had started rising on 26 Nov, before the papers came out.",
     "zh": "Anthropic 公布四篇格密码理论论文，其中有针对 ML-KEM / ML-DSA 底层问题的渐近量子算法，并说明对现行参数不实用。讨论从 11 月 26 日已开始升温，早于论文公开。"
    },
+   "short": {
+    "en": "Anthropic’s lattice papers",
+    "zh": "Anthropic 格密码论文"
+   },
    "url": "https://github.com/anthropics/formal-math/tree/main/lattices",
    "quote": "The results are asymptotic, and the algorithms are not practical for the parameter sets of ML-KEM and ML-DSA.",
    "kind": "paper"
@@ -116,6 +152,10 @@
    "what": {
     "en": "The Office of the National Cyber Director (ONCD), NSA and CISA joint statement: US AI companies disclosed discoveries affecting some cryptography in use, judged not an immediate, widespread threat.",
     "zh": "美国国家网络总监办公室（ONCD）、NSA 和 CISA 联合声明：美国 AI 公司披露了影响部分现用密码的发现，判断不构成即时、广泛的威胁。"
+   },
+   "short": {
+    "en": "US joint statement on cryptography",
+    "zh": "美国三部门联合声明"
    },
    "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/",
    "kind": "government"

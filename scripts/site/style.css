@@ -1488,8 +1488,7 @@ section.arch-i{margin-block:var(--sp-6)}
 .att-key span{display:inline-flex;align-items:center;gap:6px}.att-key i{width:12px;height:12px;border-radius:3px;display:inline-block}
 .att-chart{position:relative;min-width:0;touch-action:pan-y}
 .att-chart svg{display:block;width:100%;height:auto}
-.att-tip{position:absolute;top:26px;z-index:2;display:grid;gap:2px;max-width:280px;padding:8px 10px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);box-shadow:var(--sh-pop);font-size:var(--t-sm);color:var(--ink-2);pointer-events:none}
-.att-tip b{color:var(--ink)}
+.att-tip{position:absolute;top:6px;z-index:2;width:268px;max-width:calc(100% - 8px);padding:var(--sp-3);border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);box-shadow:var(--sh-pop);font-size:var(--t-sm);color:var(--ink-2)}
 .att-sec{display:grid;gap:var(--sp-3);min-width:0;max-width:860px}
 .att-sec h2{font-size:19px;margin:0}
 .att-evs{list-style:none;margin:0;padding:0;display:grid}
@@ -1502,7 +1501,6 @@ section.arch-i{margin-block:var(--sp-6)}
 .att-key .att-k-run{border:1.5px dashed var(--ink-2)}
 .att-key .att-k-dot{width:9px;height:9px;border-radius:50%;background:var(--ink);margin:0 1px}
 .att-chart a circle{cursor:pointer}.att-chart a:focus-visible circle{stroke:var(--accent);stroke-width:2}
-.att-tip .att-tip-x{color:var(--ink)}
 .att-risk{margin:0;font-weight:600;color:var(--ink)}
 .att-cmp{margin:0 0 calc(-1 * var(--sp-2));max-width:860px;font-size:var(--t-sm);color:var(--ink-2)}
 .att-n.fl{border-style:dashed}.att-n.fl i{width:14px;height:14px;border-radius:3px;display:inline-block}
@@ -2413,3 +2411,40 @@ details.dref > summary h2{font-size:var(--t-md,16px)}
 @media (max-width:640px){.rel-rows .rel-c{position:relative;z-index:2}}
 @media (max-width:640px){.rel-rows .rel-t{justify-self:end}}
 @media (max-width:640px){.tl .l2 a{display:inline-block;padding-block:14px;margin-block:-14px;position:relative;z-index:1}.card-src li{display:flex;align-items:center;flex-wrap:wrap;column-gap:6px}.card-src li > a{display:inline-flex;align-items:center;min-height:44px}}
+
+/* 0.7.15: one card for every chart popup (cardHTML in app.js), and the attention chart's time strip */
+.pqc{display:grid;gap:6px;min-width:0;font-size:var(--t-sm);line-height:1.4;color:var(--ink-2);text-align:start;white-space:normal}
+.pqc-d{font-size:var(--t-xs);color:var(--ink-3);font-variant-numeric:tabular-nums}
+.pqc-v{display:flex;align-items:baseline;gap:6px;color:var(--ink)}.pqc-v b{font-size:22px;line-height:1.1;font-weight:700}
+.pqc-c{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:var(--ink-2)}.pqc-c b{color:var(--ink)}
+.pqc-ar{flex:none;fill:currentColor}.pqc-c.up .pqc-ar{color:var(--accent)}.pqc-c.down .pqc-ar{color:var(--ink-2)}
+.pqc-h{padding:3px 8px;border-radius:var(--r-sm);background:var(--accent-soft);color:var(--accent-ink);font-weight:600;justify-self:start}
+.pqc-r,.pqc-x{color:var(--ink-2)}
+.pqc-b{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--line)}.pqc-b i{display:block;min-width:2px}
+.pqc-bl{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:var(--t-xs);color:var(--ink-3)}.pqc-bl span{display:inline-flex;align-items:center;gap:4px}.pqc-bl i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.pqc-e{display:grid;gap:2px;padding-top:6px;border-top:1px solid var(--line)}.pqc-e b{color:var(--ink)}.pqc-e p{margin:0}
+.pqc-eh{font-size:var(--t-xs);color:var(--ink-3);text-transform:none}
+.pqc-el{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:var(--t-xs)}.pqc-el a{min-height:24px;display:inline-flex;align-items:center}
+.att-tip[data-idle]{display:none}
+.att-tip{pointer-events:auto}
+.att-ctl .att-reset{margin-inline-start:2px}
+.att-menu{position:relative}.att-menu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.att-menu>summary::-webkit-details-marker{display:none}
+.att-menu[open]>summary .chev{transform:rotate(180deg)}
+.att-menu-b{position:absolute;z-index:6;top:calc(100% + 4px);inset-inline-start:0;display:grid;gap:4px;padding:var(--sp-2);border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);box-shadow:var(--sh-pop)}
+.att-nav{position:relative;height:64px;margin-top:2px;user-select:none;-webkit-user-select:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.att-nav svg{position:absolute;inset:0 0 20px 0;width:100%;height:calc(100% - 20px);display:block}.att-nav svg path{fill:var(--ink-3);opacity:.45}
+.nv-dim{position:absolute;top:0;bottom:20px;background:var(--surface);opacity:.62;pointer-events:none}.nv-dl{left:0}.nv-dr{right:0}
+.nv-win{position:absolute;top:0;bottom:20px;border:2px solid var(--accent);border-radius:6px;background:color-mix(in srgb,var(--accent) 10%,transparent);cursor:grab;touch-action:pan-y;min-width:6px}
+.nv-win:active{cursor:grabbing}.nv-win:focus-visible,.nv-h:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nv-h{position:absolute;top:-2px;bottom:-2px;width:44px;padding:0;border:0;background:none;cursor:ew-resize;touch-action:pan-y;display:flex;align-items:center}
+.nv-h i{display:block;width:8px;height:28px;border-radius:4px;background:var(--accent);box-shadow:0 0 0 2px var(--surface)}
+.nv-l{right:100%;margin-right:-6px;justify-content:flex-end}.nv-r{left:100%;margin-left:-6px;justify-content:flex-start}
+.nv-win.el .nv-l{right:auto;left:-2px;justify-content:flex-start}.nv-win.er .nv-r{left:auto;right:-2px;justify-content:flex-end}
+.nv-yrs{position:absolute;left:0;right:0;bottom:0;height:18px;font:500 11px var(--f-mono);color:var(--ink-3)}.nv-yrs span{position:absolute;transform:translateX(-50%)}
+.att-nvh{margin:0}
+@media (max-width:640px){
+  .att-chart .att-tip{position:static;width:auto;max-width:none;margin-top:var(--sp-2);min-height:150px;box-shadow:none;display:block}
+  .att-chart .att-tip[data-idle]{display:grid;place-items:center;min-height:150px;border-style:dashed;color:var(--ink-3);text-align:center}
+}
+@media (prefers-reduced-motion:no-preference){.nv-win,.nv-dim{transition:none}}
+.att-chart .pqc-ar{display:inline-block;width:10px;height:10px}
