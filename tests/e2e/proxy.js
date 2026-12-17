@@ -8,7 +8,7 @@ const BASE = '/post-quantum-blockchains/';
 
 /* the site, passed on as it is, except for what a test holds back or breaks (rules, changed from the test) */
 function startProxy() {
-  const rules = { delay: [], stall: false, fail: [], seen: [], doc: null, replace: {} };
+  const rules = { delay: [], stall: false, fail: [], seen: [], doc: null, replace: {}, upstream: '', release: null };
   const srv = http.createServer(async (req, res) => {
     try {
       const url = req.url;
@@ -26,10 +26,12 @@ function startProxy() {
       if (d) await new Promise((ok) => setTimeout(ok, d.ms));
       const f = hit(rules.fail);
       if (f && (f.times == null || f.times-- > 0)) { res.writeHead(f.status || 404, { 'content-type': 'text/plain' }); res.end('no'); return; }
-      const r = await fetch(UPSTREAM + url, { headers: { 'accept-encoding': 'identity' } });
+      const r = await fetch((rules.upstream || UPSTREAM) + url, { headers: { 'accept-encoding': 'identity' } });
       let body = Buffer.from(await r.arrayBuffer());
       if (rules.inject && /text\/html/.test(r.headers.get('content-type') || '') && r.status === 200) body = Buffer.from(body.toString('utf8').replace('</body>', rules.inject + '</body>'));
       const type = r.headers.get('content-type') || 'application/octet-stream';
+      // a new release going live (release-swap.spec.js): rules.release(path, text) returns the changed text of a page, script, style, worker or data file
+      if (rules.release && /text|javascript|json|css/.test(type) && r.status === 200) body = Buffer.from(rules.release(url.split('?')[0], body.toString('utf8')));
       res.writeHead(r.status, { 'content-type': type, 'cache-control': 'no-store', 'content-length': body.length });
       if (rules.stall && /text\/html/.test(type) && req.headers['sec-fetch-dest'] !== 'iframe') {
         // 60% in, but never inside the head (the 404 page's head, with its inline CSS, is most of its bytes): then a little into the body (WebKit paints a half-loaded page only once it holds a couple of hundred characters, which Chinese text reaches later)
