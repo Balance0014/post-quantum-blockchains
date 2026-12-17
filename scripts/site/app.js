@@ -1332,7 +1332,7 @@ function chrome(view) {
     : `<a href="${href(p)}"${here(p) ? ' aria-current="page"' : ""}>${esc(raw || L(k))}</a>`;
   /* quantum attention is a top-level entry: right after Tracker in the bar, first in the phone menu */
   /* 0.7.14 (A1): a flame (own line icon) beside "Attention" only while the last 7 days are at least twice the 52-week average; its label says why */
-  const HOT_X = 2, flame = D.att_x >= HOT_X ? `<svg class="flame" width="18" height="18" viewBox="0 0 18 18" role="img" aria-label="${esc(L("flame_t")(D.att_x))}"><g class="fl-o"><path d="M9 16.8c-3.2 0-5.2-2.2-5.2-5 0-2 1-3.4 2.1-4.7.7-.9 1.3-1.8 1.3-3.1 2.3 1.1 3.9 3.3 4 5.3.6-.4 1-1.2 1.1-2 1.2 1.2 1.9 2.7 1.9 4.4 0 3-2.2 5.1-5.2 5.1z"/></g><g class="fl-i"><path d="M9 16.8c-1.7 0-2.8-1.2-2.8-2.7 0-1.1.6-1.8 1.2-2.5.4-.5.7-1 .7-1.7 1.2.6 2 1.8 2.1 2.9.3-.2.5-.6.6-1 .6.6 1 1.4 1 2.3 0 1.6-1.1 2.7-2.8 2.7z"/></g></svg>` : "";
+  const HOT_X = 2, flame = D.att_x >= HOT_X ? `<svg class="flame" width="18" height="18" viewBox="0 0 24 24" role="img" aria-label="${esc(L("flame_t")(D.att_x))}"><g class="fl-o"><path d="M12 23c-4 0-7-3-7-7 0-3 2-5 3-7 1-2 2-3 2-6 3 1 5 4 5 7 1-1 2-2 2-3 2 2 3 4 3 7 0 5-4 9-8 9z"/></g><g class="fl-i"><path d="M12 23c-3 0-4-2-4-4 0-2 2-3 2-5 0-1 1-2 1-3 2 1 3 3 3 5 1-1 1-1 2-2 1 1 2 3 2 5 0 3-3 4-6 4z"/></g></svg>` : "";
   const att = ex.attention ? `<a class="ng-a" href="${href("attention/")}"${here("attention/") ? ' aria-current="page"' : ""}>${flame}${esc(L("nav_att_s"))}</a>` : ""; /* the bar says "Attention" (the full name clips the site name at 1000 to 1059 px); the page itself keeps the full name */
   const navG = groups.map(([g, items]) => `<div class="ng"><button type="button" class="ng-b" aria-expanded="false" aria-controls="ng-${g}"${items.some(([p]) => here(p)) ? " data-cur" : ""}>${esc(L("ng")[g])}${ICON_CHEV}</button><div class="ng-pop" id="ng-${g}" hidden>${items.map(navA).join("")}</div></div>`);
   put("nav", navG[0] + (att ? `<div class="ng">${att}</div>` : "") + navG.slice(1).join(""));
@@ -2174,7 +2174,8 @@ const catCls = (c) => (c.category === "native" ? "s5" : "s4");
 const catKeys = (cs, round) => `<div class="keys">${["native", "needs_upgrade"].filter((k) => cs.some((c) => c.category === k)).map((k) => `<span class="${k === "native" ? "s5" : "s4"}"><i${round ? ' class="round"' : ""}></i>${esc(L("tl_keys")[k])}</span>`).join("")}</div>`;
 const msUTC = (d) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +(d.slice(8, 10) || 15));
 /* the cards of the milestone charts (cardHTML): a chart mark carries its card as data-card; the popover shows it (showPop). A mark with nothing to say has none */
-const cardAttr = (o) => (cardHTML(o) ? ` data-card="${esc(JSON.stringify(o))}"` : "");
+/* single quotes round the JSON: its double quotes then need no escape (&quot; was most of the attribute) */
+const cardAttr = (o) => (cardHTML(o) ? ` data-card='${JSON.stringify(o).replace(/&/g, "&amp;").replace(/'/g, "&#39;").replace(/</g, "&lt;")}'` : "");
 const msEv = (c) => ({ t: L("ms_live"), w: L("ms_basis")(L("since_basis")[c.since.basis]) + (c.since.grade === "official" ? " · " + L("since_dagger") : "") });
 function msDotCard(c, i, pts) { const y = c.since.date.slice(0, 4), inY = pts.filter((p) => p.since.date.slice(0, 4) === y), k = inY.indexOf(c) + 1;
   return { t: name(c), d: fmtDate(c.since.date), rank: L("ms_rank")(i + 1, pts.length), x: inY.length > 1 ? L("ms_yr")(k, inY.length, y) : "", evh: L("ms_evh"), ev: [msEv(c)] }; }

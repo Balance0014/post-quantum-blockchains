@@ -70,7 +70,7 @@ test.describe('Theme: the chosen one is kept, with no flash of the other', () =>
       const note = () => { if (!document.documentElement) return; const t = document.documentElement.getAttribute('data-theme'); if (window.__themes[window.__themes.length - 1] !== t) window.__themes.push(t); };
       new MutationObserver(note).observe(document, { attributes: true, subtree: true, attributeFilter: ['data-theme'] });
       document.addEventListener('readystatechange', () => { note(); window.__bg.push(document.documentElement ? getComputedStyle(document.documentElement).colorScheme : ''); });
-      requestAnimationFrame(() => window.__bg.push('frame:' + getComputedStyle(document.documentElement).colorScheme));
+      requestAnimationFrame(() => { if (document.documentElement) window.__bg.push('frame:' + getComputedStyle(document.documentElement).colorScheme); });
       note();
     });
     await page.goto(u(''));

@@ -116,7 +116,8 @@ test.describe('Chart watermark beside the plot', () => {
         expect(c.text, `${c.id} watermark names the X account and the site`).toMatch(/@balance0014[\s\S]*balance0014\.github\.io\/post-quantum-blockchains/);
         expect(c.hit, `${c.id} watermark covers nothing`).toEqual([]);
         expect(c.top, `${c.id} watermark sits above the plot`).toBe(true);
-        expect(c.op, `${c.id} watermark is faint`).toBeLessThanOrEqual(0.4);
+        // 0.7.16: the signature is no longer faint: it is read as text, 4.5:1 or more (contrast.spec.js measures it in both themes), so it must not be drawn fainter than that
+        expect(c.op, `${c.id} signature is drawn at full strength, not faded`).toBeGreaterThanOrEqual(0.99);
         expect(c.pe, `${c.id} watermark takes no clicks`).toBe('none');
       }
       await expect(page.locator('.wm, .svg-wm, .fig-f .crd, figure.fig .fig-b > .wm-c')).toHaveCount(0);
