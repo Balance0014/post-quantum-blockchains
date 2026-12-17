@@ -210,9 +210,9 @@ class Flip(unittest.TestCase):
             self.assertNotIn('观察名单', html.split('<script')[0], rel)
             self.assertEqual(pq(site, rel).get('watch') or [], [])
         txt = (site / 'llms.txt').read_text(encoding='utf-8')
-        self.assertNotIn('Watchlist', txt)
-        self.assertNotIn('Watchlist', (site / 'llms-full.txt').read_text(encoding='utf-8'))
-        self.assertNotIn('观察名单', (site / 'zh/llms.txt').read_text(encoding='utf-8'))
+        self.assertNotIn('## Watchlist', txt)
+        self.assertNotIn('# Watchlist', (site / 'llms-full.txt').read_text(encoding='utf-8'))
+        self.assertNotIn('## 观察名单', (site / 'zh/llms.txt').read_text(encoding='utf-8'))  # the block; the intro may still say what the watchlist is
         self.assertFalse((site / 'chains/zetaphy/index.html').read_text(encoding='utf-8').count('watch-note'))
 
 
