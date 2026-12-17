@@ -121,16 +121,16 @@
  },
  "zcash": {
   "today": {
-   "en": "Since NU8, a holder can send ZEC to a post-quantum transparent address; spending from it takes a Bonsai signature. Coins on other addresses are still under classical signatures.",
-   "zh": "NU8 之后，持币人可以把 ZEC 转到抗量子透明地址，从那里花出去要用 Bonsai 签名；其他地址上的币仍由传统签名保护。"
+   "en": "The protocol allows it since NU8, and it depends on the wallet: Zkool 6.40.0 lists receiving and spending post-quantum coins, while Zodl 3.22.1 says support comes in its next update.",
+   "zh": "NU8 之后协议已支持，能不能用看钱包：Zkool 6.40.0 的发布说明列出可收、可花抗量子币；Zodl 3.22.1 写明下一版才支持。"
   },
   "signal": {
    "en": "Watch for the Bonsai audit report, for more wallets offering these addresses, and for post-quantum shielded payments.",
    "zh": "关注 Bonsai 的审计报告、更多钱包提供这类地址，以及抗量子的屏蔽支付。"
   },
   "action": {
-   "en": "Moving is optional and needs a wallet with NU8 support; back up the wallet first. Funds left in the Sprout, Sapling or Orchard pools are outside the planned recovery protocol.",
-   "zh": "转不转由持币人决定，需要支持 NU8 的钱包，操作前先备份钱包。留在 Sprout、Sapling 或 Orchard 池中的资金，不在计划中的恢复协议范围内。"
+   "en": "Moving is optional; back up the wallet first. Coins left on older addresses stay under classical signatures, and the shielded pools have no post-quantum signature yet.",
+   "zh": "转不转由持币人决定，操作前先备份钱包。留在旧地址上的币仍由传统签名保护，屏蔽池也还没有抗量子签名。"
   },
   "stage": 4
  },

@@ -579,6 +579,8 @@ def validate_chains():
     if net_path.exists():
         net=json.loads(net_path.read_text(encoding='utf-8'))
         require(set(net['chains'])=={c['id'] for c in chains},'data/network.json must have one entry per chain; run scripts/patrol.py')
+        early=[i for i,n in net['chains'].items() if (n.get('block') or {}).get('queried_at_utc','9')<net['checked_at_utc']]
+        require(not early,f'data/network.json: checked_at_utc is later than the check of {len(early)} chains ({", ".join(early[:3])}); a partial patrol run must keep the last full run\'s time')
     print(f'OK: {len(chains)} chains in chains.json, {len(left)} top-{TOP_N} coins left out with reasons')
 
 # /notes/ was withdrawn in 0.7.3. Its four old addresses stay only as redirect pages (noindex, a meta refresh, a canonical link
