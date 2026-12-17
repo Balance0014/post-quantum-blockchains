@@ -129,7 +129,7 @@ class Reply(unittest.TestCase):
         self.assertIn('自动回复', t)
         self.assertIn('必填项：都已填写', t)
         self.assertIn('pqb-verify-501', t)
-        self.assertIn('标签', t)
+        self.assertIn('已收到', t)
         for w in ('安全', '防量子', '买入', '卖出', '目标价', '抄底', '稳赚'):
             self.assertNotIn(w, t)
 
@@ -476,7 +476,21 @@ class Alert(unittest.TestCase):
         t, _ = reply(form())
         self.assertIn('only automatic reply', t)
         t2, _ = reply(zh_form())
-        self.assertIn('只有这一条', t2)
+        self.assertIn('唯一一条自动回复', t2)
+
+    def test_receipt_is_short_and_makes_one_promise(self):
+        # the receipt: thanks, one time promise, the rules link, the check lines, one verification sentence, one line on adding material
+        t, _ = reply(form())
+        head = t.split('**Automatic checks**')[0]
+        self.assertLessEqual(len(head.split()), 90)
+        self.assertEqual(t.count('within'), 1)
+        self.assertNotIn('2 days', t)
+        for w in ('appeal', 'recommendation', 'rating', 'received, waiting'):
+            self.assertNotIn(w, t)
+        self.assertIn('listing/', t)
+        t2, _ = reply(zh_form())
+        self.assertNotIn('received', t2.replace('status: received', ''))  # no label legend: the step is named once, with its Chinese word
+        self.assertIn('（已收到）', t2)
 
     def test_no_close_when_nothing_missing(self):
         api = FakeApi(issues=[self.sub(13, 24 * 15)])

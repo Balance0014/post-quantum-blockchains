@@ -1134,7 +1134,7 @@ def text_pages():
     """Load data/pages/*.json. Each file: slug, group (menu group), nav/title/desc/lede as {en, zh}, optional updated (YYYY-MM-DD),
     optional faq: true (FAQPage structured data, one question per headed section; a section with faq: false is left out),
     and sections: [{id, h: {en, zh} (optional), tl: {en, zh} (optional, a one-line opening under the heading), body: [{p: {en, zh}, label: {en, zh} (optional, a bold run-in lead)} |
-    {list: [{en, zh} | {text: {en, zh}, src: [{href, text: {en, zh}}, ...]}, ...], label: {en, zh} (optional)} (src: the sources of that
+    {list: [{en, zh} | {text: {en, zh}, src: [{href, text: {en, zh}}, ...]}, ...], label: {en, zh} (optional), ordered: true (optional, a numbered list: write the items without their numbers)} (src: the sources of that
     one statement, as links after it) | {note: {en, zh}} | {links: [{href: https URL, text: {en, zh}}, ...], label: {en, zh} (optional)}
     (a row of buttons)]}]. A block with faq: true is the section's answer in the FAQPage data, without its label (else the whole body is). lede is optional. "{asof}" in any text becomes the data date, "{top_n}" the market-cap cut (TOP_N)."""
     out = []
@@ -1166,7 +1166,7 @@ def check_text_doc(doc, where, keys=('nav', 'title', 'desc', 'lede')):
         if 'tl' in sec and not (isinstance(sec['tl'], dict) and set(sec['tl']) == {'en', 'zh'} and sec['tl']['en'] and sec['tl']['zh']):
             sys.exit(f'{where}: section {sec["id"]}: tl (the one-line opening under the heading) needs en and zh')
         for b in sec['body']:
-            kinds = set(b) - {'label', 'faq'}
+            kinds = set(b) - {'label', 'faq', 'ordered'}
             if len(kinds) != 1 or not kinds <= {'p', 'list', 'note', 'links'} or ('label' in b and not kinds & {'p', 'links', 'list'}) or b.get('faq', True) is not True:
                 sys.exit(f'{where}: section {sec["id"]}: each body block is one of p, links or list (each with an optional label), note; faq can only be true')
             # href is one https URL, or {en, zh} when each language links to its own page

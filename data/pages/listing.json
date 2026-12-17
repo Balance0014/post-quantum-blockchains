@@ -57,26 +57,27 @@
     {
      "list": [
       {
-       "en": "1. The code is public, and it is clear which running network it belongs to.",
-       "zh": "1. 代码公开，并且说得清它对应哪一个正在运行的网络。"
+       "en": "The code is public, and it is clear which running network it belongs to.",
+       "zh": "代码公开，并且说得清它对应哪一个正在运行的网络。"
       },
       {
-       "en": "2. Mainnet has run for 90 days in a row, and anyone can check that at any time.",
-       "zh": "2. 主网连续运行满 90 天，任何人随时可以核对。"
+       "en": "Mainnet has run for 90 days in a row, and anyone can check that at any time.",
+       "zh": "主网连续运行满 90 天，任何人随时可以核对。"
       },
       {
-       "en": "3. At least one proof from outside the project that anyone can check: an external audit, a third-party block explorer or independently run nodes, public support from a third-party mining pool, or a market for the coin on an exchange that CoinGecko tracks.",
-       "zh": "3. 至少一个不属于项目方、任何人能查到的证明：外部审计、第三方区块浏览器或独立运行的节点、第三方矿池的公开支持，或在 CoinGecko 收录的交易所里有这个币的市场。"
+       "en": "At least one proof from outside the project that anyone can check: an external audit, a third-party block explorer or independently run nodes, public support from a third-party mining pool, or a market for the coin on an exchange that CoinGecko tracks.",
+       "zh": "至少一个不属于项目方、任何人能查到的证明：外部审计、第三方区块浏览器或独立运行的节点、第三方矿池的公开支持，或在 CoinGecko 收录的交易所里有这个币的市场。"
       },
       {
-       "en": "4. The person submitting can speak for the project: they put one line we give them on the project's website or in its official code repository. This applies only when the project's own team submits. For a submission by someone else, or a project we found ourselves, the page says \"not submitted by the project\".",
-       "zh": "4. 提交人能代表项目：在官网或官方代码仓库放我们给的一句验证语。只适用于项目方自己提交；别人代提或我们自己发现的项目不适用，页面会写明「非项目方提交」。"
+       "en": "The person submitting can speak for the project: they put one line we give them on the project's website or in its official code repository. This applies only when the project's own team submits. For a submission by someone else, or a project we found ourselves, the page says \"not submitted by the project\".",
+       "zh": "提交人能代表项目：在官网或官方代码仓库放我们给的一句验证语。只适用于项目方自己提交；别人代提或我们自己发现的项目不适用，页面会写明「非项目方提交」。"
       },
       {
-       "en": "5. It says who is responsible, whether there was a presale and how many tokens the team kept. A project with no team says \"no project team\" and gives the source. What we cannot find in public sources counts as not met.",
-       "zh": "5. 写明谁负责、有没有预售、团队留了多少币。没有团队的项目写「没有项目方」并给出处。公开资料里找不到的，算没齐。"
+       "en": "It says who is responsible, whether there was a presale and how many tokens the team kept. A project with no team says \"no project team\" and gives the source. What we cannot find in public sources counts as not met.",
+       "zh": "写明谁负责、有没有预售、团队留了多少币。没有团队的项目写「没有项目方」并给出处。公开资料里找不到的，算没齐。"
       }
-     ]
+     ],
+     "ordered": true
     },
     {
      "p": {
@@ -188,7 +189,8 @@
        "en": "You get one reply with the result: listed, under watch (with what is missing) or declined (with the rule and the page link). After that you hear from us again only if the status changes later: moved up to listed, or removed. We do not chase for missing material and we do not close an issue for waiting.",
        "zh": "出结果时回你一次：已收录、观察中（写明缺什么）或已拒绝（写明是哪条规则，附页面链接）。之后只有状态变了（转正或移出）才会再回一次。我们不催材料，也不会因为等你而关闭 issue。"
       }
-     ]
+     ],
+     "ordered": true
     },
     {
      "p": {

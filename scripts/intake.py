@@ -351,10 +351,10 @@ def gaps(c):
 
 T = {
     'en': {
-        'hello': "Thanks for the submission. This is an automatic reply with the first checks; a maintainer will reply within {r} days, and a review decision usually comes within {d} days. Listing is free, is not a recommendation and is not a rating. This receipt is the only automatic reply: when you edit the issue or add links it is updated, not repeated. You get one reply with the result (listed, under watch or declined), and one more only if the status later changes.",
-        'bar': 'We review a submission when it meets the [listing bar]({site}listing/). A project that meets part of it goes on the public watchlist, marked "Under watch". There is no promise to list.',
-        'verify_h': '**Your verification line** (only if you are on the project\'s team):',
-        'verify': 'Put exactly `{v}` on the project\'s website or in its official code repository (a README line or a file is enough), then edit this issue or reply here. The daily check looks for it. If someone else submitted the project, or you are not on its team, ignore this line: the page will say "not submitted by the project".',
+        'hello': 'Thanks for the submission. You will get the result within {d} days. This is the only automatic reply; it updates itself when you edit this issue. Rules: [how a project gets listed]({site}listing/).',
+        'bar': '',
+        'verify_h': '',
+        'verify': "If you are on the project's team, put `{v}` on its website or official repository, then edit this issue; otherwise ignore this.",
         'checks_h': "**Automatic checks** (these state facts only; they don't decide anything):",
         'links_none': '- Links: none found. Please add the website and the code repository by editing the issue.',
         'links_n': '- Links: {ok} of {n} opened.',
@@ -380,16 +380,16 @@ T = {
         'owner': '- Who submitted: {x}',
         'gap_names': {'name': 'project name and ticker', 'links': 'website and code repository', 'responsible': 'who is responsible', 'presale': 'presale and team tokens',
                       'mainnet': 'mainnet launch date', 'category': 'what it is', 'status': 'deployment status'},
-        'step': 'Where it stands: the label **{l}** on this issue shows the current step (received, waiting for material, under watch, listed, declined). We update this reply when you edit the issue or reply with new links.',
-        'step_nolabel': 'We update this reply when you edit the issue or reply with new links.',
-        'again': 'After a decline you can appeal once with a new source within 3 days; we answer within 3 days.',
+        'step': 'To add material, edit this issue or reply with links. Current step: **{l}**.',
+        'step_nolabel': 'To add material, edit this issue or reply with links.',
+        'again': '',
         'time': 'Last checked: {t} UTC.',
     },
     'zh': {
-        'hello': '谢谢提交。这是一条自动回复，附上第一轮检查结果；维护者 {r} 天内回复，审核结果一般 {d} 天内给出。收录免费，不代表推荐，也不是评级。这条回复只有这一条：你编辑 issue 或补链接时它会更新，不会重复发。出结果时（已收录、观察中或已拒绝）会再回一次，以后状态变了才再回一次。',
-        'bar': '满足[收录门槛]({site}zh/listing/)的提交我们才会审核。只满足一部分的项目会进公开的观察名单，标「观察中」。我们不承诺一定收录。',
-        'verify_h': '**你的验证语**（只有你是项目团队的成员才需要）：',
-        'verify': '请把 `{v}` 原样放到项目官网，或官方代码仓库里（README 里一行或一个文件都行），然后编辑这条 issue 或在这里回复。每天的检查会去找它。如果是别人代提的，或你不是项目团队的，可以不管这一条，页面会写「非项目方提交」。',
+        'hello': '谢谢提交。{d} 天内给你结果。这是唯一一条自动回复，你编辑这条 issue 时它会自己更新。规则：[怎样才能被收录]({site}zh/listing/)。',
+        'bar': '',
+        'verify_h': '',
+        'verify': '如果你是项目团队的成员，请把 `{v}` 放到项目官网或官方代码仓库，然后编辑这条 issue；不是的话可以不管这一句。',
         'checks_h': '**自动初查**（只写事实，不做结论）：',
         'links_none': '- 链接：没有找到。请编辑 issue，补上官网和代码仓库。',
         'links_n': '- 链接：{n} 个里 {ok} 个打得开。',
@@ -415,9 +415,9 @@ T = {
         'owner': '- 提交人：{x}',
         'gap_names': {'name': '项目名称和代码', 'links': '官网和代码仓库', 'responsible': '谁负责', 'presale': '预售和团队留币',
                       'mainnet': '主网上线日期', 'category': '这是什么', 'status': '部署状态'},
-        'step': '现在走到哪一步：这条 issue 上的标签 **{l}** 显示当前步骤（received 已收到、waiting for material 等待材料、under watch 观察中、listed 已收录、declined 已拒绝）。你编辑 issue 或回复新的链接，我们会更新这条回复。',
-        'step_nolabel': '你编辑 issue 或回复新的链接，我们会更新这条回复。',
-        'again': '被拒后可以申诉一次，要带新出处，3 天内答复。',
+        'step': '要补材料，编辑这条 issue 或回复链接就行。现在的步骤：**{l}**（{z}）。',
+        'step_nolabel': '要补材料，编辑这条 issue 或回复链接就行。',
+        'again': '',
         'time': '最近检查：{t} UTC。',
     },
 }
@@ -438,8 +438,7 @@ def reply_text(issue, c, phrase=None, labeled=True, now=None):
     lang = 'zh' if c['zh'] else 'en'
     t = T[lang]
     n = issue.get('number', 0)
-    L = [t['hello'].format(r=REPLY_DAYS, d=DECISION_DAYS), '', t['bar'].format(site=SITE), '']
-    L += [t['verify_h'], t['verify'].format(v=verify_line(n)), '']
+    L = [t['hello'].format(d=DECISION_DAYS, site=SITE), '', t['verify'].format(v=verify_line(n)), '']
     if phrase:
         L += [phrase, '']
     L += [t['checks_h'], '']
@@ -483,8 +482,8 @@ def reply_text(issue, c, phrase=None, labeled=True, now=None):
     if c['testnet']:
         L.append(t['testnet'])
     L.append('')
-    L.append(t['step'].format(l=LABELS['waiting'][0] if gaps(c) else LABELS['received'][0]) if labeled else t['step_nolabel'])
-    L.append(t['again'])
+    key = 'waiting' if gaps(c) else 'received'
+    L.append(t['step'].format(l=LABELS[key][0], z={'waiting': '等待材料', 'received': '已收到'}[key]) if labeled else t['step_nolabel'])
     L.append(t['time'].format(t=(now or datetime.now(timezone.utc)).strftime('%Y-%m-%d %H:%M')))
     return MARK + '\n' + '\n'.join(L)
 
