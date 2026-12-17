@@ -2741,7 +2741,8 @@
     "https://github.com/zcash/zips/blob/770ef5430d617ad78e7fca80e83a396a0445bc5f/zips/zip-0280.md",
     "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0",
     "https://zecblock.com/block/3685000",
-    "https://github.com/ZcashFoundation/zcashd/releases/tag/zebra-compat-v1.4.0"
+    "https://github.com/ZcashFoundation/zcashd/releases/tag/zebra-compat-v1.4.0",
+    "https://zecblock.com/tx/8c28b3a8ca399e1d0a1943fe6710663a7e0c55e5704fc12d5cef29b11769efb1"
    ],
    "network": {
     "probe": {
@@ -2821,6 +2822,19 @@
      "extra_sources": [
       "https://zecblock.com/block/3685000"
      ]
+    },
+    {
+     "date": "2026-12-17",
+     "type": "mainnet",
+     "grade": "primary",
+     "nothing_found": false,
+     "name": "Our own read of mainnet transaction 8c28b3a8…9efb1 in block 3,685,005: a version 7 transaction that spends a post-quantum output (pqvin)",
+     "zh": "我们自己读取主网交易 8c28b3a8…9efb1（第 3,685,005 个区块）：版本 7 交易，花掉了一笔抗量子输出（pqvin）",
+     "status": {
+      "en": "Post-quantum spend on mainnet",
+      "zh": "主网上已有抗量子花费"
+     },
+     "source_url": "https://zecblock.com/tx/8c28b3a8ca399e1d0a1943fe6710663a7e0c55e5704fc12d5cef29b11769efb1"
     }
    ],
    "four": {
@@ -2829,8 +2843,8 @@
      "zh": "可以，但要自己转：支持 NU8 的钱包能把 ZEC 转入抗量子透明输出，花费时要用 Bonsai 签名。留在旧地址上的币仍由传统签名保护。"
     },
     "watch": {
-     "en": "ZIP 274 says an external audit of Bonsai is in progress. Wallet support is early: the Zebra-compatible zcashd release that adds these addresses says it was tested on regtest only.",
-     "zh": "ZIP 274 称 Bonsai 的外部审计还在进行。钱包支持刚起步：加入这类地址的 zcashd 兼容版写明只在本地测试网测过。"
+     "en": "ZIP 274 says an external audit of Bonsai is in progress. The Zebra-compatible zcashd release that adds these addresses says it was tested on regtest only.",
+     "zh": "ZIP 274 称 Bonsai 的外部审计还在进行。加入这类地址的 zcashd 兼容版写明只在本地测试网测过。"
     },
     "can": {
      "en": "Move ZEC to a post-quantum transparent address in a wallet that offers one. Shielded pools do not have post-quantum signatures yet.",
