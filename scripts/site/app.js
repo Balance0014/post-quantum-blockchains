@@ -385,7 +385,7 @@ const UI = {
     cmp_lede: "Up to four chains side by side.",
     cmp_ex: "Example: Bitcoin, Ethereum and Solana. Remove a chain or add your own.", cmp_add: "Add a chain (up to 4)", cmp_full: "Four chains is the most this page compares. Remove one to add another.", cmp_rm: (n) => `Remove ${n}`, cmp_need: "Pick 2 to 4 chains to compare.", cmp_try: "For example:", cmp_change: "Change the chains", cmp_row: "Row", cmp_basis: "stage basis",
     cmp_note: "Each cell is the chain page's line, with its source.",
-    c_stage: "Stage", c_use: "Use today", c_scheme: "Scheme · standard", c_exp: "Still exposed", c_next: "Next to watch", c_dl: "Government timeline",
+    c_bar: "How far", c_stage: "Stage", c_use: "Use today", c_scheme: "Scheme · standard", c_exp: "Still exposed", c_next: "Next to watch", c_dl: "Government timeline",
     fx_eyebrow: "Corrections and listings", fx_title: "Missing or misplaced?", fx_page: "Page", fx_now: "Listed now", fx_on: "About",
     fx_lede: "Tell us with a source. We reply within 2 days and usually decide within 3.",
     fx_add: "A chain is missing", fx_add_d: "Name it and link its code, its network and the post-quantum work it has shipped.", fx_add_b: "Request a listing",
@@ -733,7 +733,7 @@ const UI = {
     cmp_lede: "最多四条链并排。",
     cmp_ex: "示例：比特币、以太坊和 Solana。可以删掉其中一条，或换成你想比的链。", cmp_add: "加一条链（最多 4 条）", cmp_full: "最多同时对比 4 条链。先移除一条，再添加别的。", cmp_rm: (n) => `移除${n}`, cmp_need: "选 2 到 4 条链来对比。", cmp_try: "例如：", cmp_change: "换几条链", cmp_row: "项目", cmp_basis: "阶段依据",
     cmp_note: "每格是链页原句，附出处。",
-    c_stage: "阶段", c_use: "今天能用", c_scheme: "方案 · 标准", c_exp: "还暴露什么", c_next: "下一步看什么", c_dl: "政府时间表",
+    c_bar: "走到哪一步", c_stage: "阶段", c_use: "今天能用", c_scheme: "方案 · 标准", c_exp: "还暴露什么", c_next: "下一步看什么", c_dl: "政府时间表",
     fx_eyebrow: "纠错和收录", fx_title: "漏了或放错了？", fx_page: "页面", fx_now: "现在的阶段", fx_on: "关于",
     fx_lede: "带出处告诉我们。2 天内回复，一般 3 天内定。",
     fx_add: "漏了一条链", fx_add_d: "写上名字，附上它的代码、网络和已经上线的抗量子功能。", fx_add_b: "申请收录",
@@ -5064,14 +5064,15 @@ function renderCompare() {
   const cs = ids.map((id) => D.chains.find((c) => c.id === id));
   const cell = (t, src, srcL) => `${esc(t || "—")}${src ? `<span class="cmp-s">${srcLink(src, srcL)}</span>` : ""}`;
   const rows = [
+    ["c_bar", (c) => `<span class="cmp-bar">${bar6(c.stage)}</span>`], /* 0.7.16: how far each one has got, as the six steps in the stage colours, side by side */
     ["c_stage", (c) => `${badgeTerm(c.stage)}${c.card && c.card.src ? `<span class="cmp-s">${srcLink(c.card.src, L("cmp_basis"))}</span>` : ""}`],
     ["c_use", (c) => `<b class="cmp-use u${c.stage >= 4 ? "y" : c.stage === 3 ? "m" : "n"}">${esc(FACT.lead(c))}</b><br>${esc(FACT.today(c))}${c.card && c.card.tool ? `<span class="cmp-s">${srcLink(c.card.tool)}</span>` : ""}`],
     ["c_scheme", (c) => cell(FACT.scheme(c))],
     ["c_exp", (c) => { const e = FACT.exposed(c); return `${e.big ? `<b>${esc(e.big)}</b><br>` : ""}${cell(e.text, e.src, e.srcL)}`; }],
     ["c_next", (c) => cell(FACT.next(c))],
   ];
-  const table = cs.length >= 2 ? `<div class="tablebox"><table class="cmp"><thead><tr><th scope="col"><span class="sr">${esc(L("cmp_row"))}</span></th>${cs.map((c) => `<th scope="col"><a href="${chainURL(c.id)}">${chainIcon(c, 24)}${esc(name(c))}</a></th>`).join("")}</tr></thead>
-    <tbody>${rows.map(([kk, f]) => `<tr><th scope="row">${esc(L(kk))}</th>${cs.map((c) => `<td data-l="${esc(name(c))}">${f(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${ex ? cmpTry() + cmpSummary(ids) : ""}` : `<p class="vw-none">${esc(L("cmp_need"))}</p>${cmpTry()}${cmpSummary()}`;
+  const table = cs.length >= 2 ? `<div class="tablebox"><table class="cmp"><thead><tr><th scope="col"><span class="sr">${esc(L("cmp_row"))}</span></th>${cs.map((c) => `<th scope="col" data-c="${c.id}"><a href="${chainURL(c.id)}">${chainIcon(c, 24)}${esc(name(c))}</a></th>`).join("")}</tr></thead>
+    <tbody>${rows.map(([kk, f]) => `<tr><th scope="row">${esc(L(kk))}</th>${cs.map((c) => `<td data-l="${esc(name(c))}" data-c="${c.id}">${f(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${ex ? cmpTry() + cmpSummary(ids) : ""}` : `<p class="vw-none">${esc(L("cmp_need"))}</p>${cmpTry()}${cmpSummary()}`;
   const picker = D.pick ? `<p class="row-btns"><a class="btn" href="${href("compare/")}?c=${ids.join(",")}">${esc(L("cmp_change"))} →</a></p>`
     : `<div class="cmp-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("cmp_add"))}</span><input id="cmp-q" type="search" autocomplete="off" placeholder="${esc(L("cmp_add"))}" list="cmp-list"></label><datalist id="cmp-list">${D.chains.slice().sort((a, b) => name(a).localeCompare(name(b))).map((c) => `<option value="${esc(name(c))}">`).join("")}</datalist>
       <div class="cmp-on">${cs.map((c) => `<button type="button" class="chip-x" data-rm="${c.id}" aria-label="${esc(L("cmp_rm")(name(c)))}">${esc(name(c))} ×</button>`).join("")}</div>
@@ -5087,13 +5088,41 @@ function renderCompare() {
   </div>`);
   if (PRE || D.pick) return;
   /* a chain added or removed is a choice (setURL): Back puts the comparison as it was on arrival back */
-  const go = (next) => { const u = "?c=" + next.join(","); setURL(location.pathname + u, true); HYD = false; renderCompare(); initShare(); };
+  const go = (next) => { const u = "?c=" + next.join(","); setURL(location.pathname + u, true); HYD = false; cmpFlip(() => { renderCompare(); initShare(); }); };
   if (!cmpPop) { cmpPop = true; window.addEventListener("popstate", () => { HYD = false; renderCompare(); initShare(); }); }
   /* Enter adds too: WebKit fires no change event for Enter in a search box */
   document.getElementById("cmp-q").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } }); /* leaving the box commits it: the change event follows */
   document.getElementById("cmp-q").addEventListener("change", (e) => { const v = norm(e.target.value); const c = D.chains.find((x) => norm(name(x)) === v || norm(x.name) === v || norm(x.ticker) === v);
     if (c && !ids.includes(c.id) && ids.length < 4) go([...ids, c.id]); else { if (c && !ids.includes(c.id)) document.getElementById("cmp-full").hidden = false; e.target.value = ""; } });
-  document.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => go(ids.filter((x) => x !== b.dataset.rm))));
+  document.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => { const next = ids.filter((x) => x !== b.dataset.rm); cmpOut(b.dataset.rm, () => go(next)); }));
+}
+/* 0.7.16: a chain added or removed moves the columns smoothly (the rows, on a phone): the chain that goes fades out (100 ms), the
+   others glide from where they were to where they are (transform, 180 ms) and the one that comes fades in (opacity, 180 ms).
+   Nothing moves with reduced motion. FLIP: measure, draw the new table, play from the old places */
+const cmpCells = () => [...document.querySelectorAll("table.cmp [data-c]")];
+function cmpOut(id, then) {
+  const cs = cmpCells().filter((e) => e.dataset.c === id);
+  if (reduced() || !cs.length) return then();
+  cs.forEach((e) => e.classList.add("cmp-out"));
+  setTimeout(then, 100);
+}
+function cmpFlip(draw) {
+  if (reduced()) return draw();
+  const key = (e, seen) => { const k = e.dataset.c; seen[k] = (seen[k] || 0) + 1; return k + "|" + seen[k]; };
+  const before = new Map(), seen = {};
+  cmpCells().forEach((e) => { const r = e.getBoundingClientRect(); before.set(key(e, seen), [r.left, r.top]); });
+  draw();
+  const now = cmpCells(), s2 = {}, moved = [];
+  now.forEach((e) => {
+    const b = before.get(key(e, s2)), r = e.getBoundingClientRect();
+    if (!b) { e.style.opacity = "0"; moved.push([e, "fade"]); return; }
+    const dx = b[0] - r.left, dy = b[1] - r.top;
+    if (Math.abs(dx) > 1 || Math.abs(dy) > 1) { e.style.transform = `translate(${dx}px, ${dy}px)`; moved.push([e, "move"]); }
+  });
+  if (!moved.length) return;
+  void document.body.offsetWidth; /* the starting places are drawn before the ride begins */
+  moved.forEach(([e, k]) => { e.style.transition = k === "fade" ? "opacity 180ms ease" : "transform 180ms ease"; e.style.transform = ""; e.style.opacity = ""; });
+  setTimeout(() => moved.forEach(([e]) => e.removeAttribute("style")), 230); /* nothing is left on the cells */
 }
 
 let cmpPop = false;

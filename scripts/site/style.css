@@ -2449,3 +2449,8 @@ details.dref > summary h2{font-size:var(--t-md,16px)}
   .fd-f .search input{font-size:16px;min-height:44px}
   .fd-l li[role=option]{min-height:44px;box-sizing:border-box}
 }
+
+/* 0.7.16: the comparison's first row: each chain's six steps, in the stage colours, as wide as the column so one is further than another at a glance */
+.cmp-bar .bar6{display:grid;width:min(100%,180px);height:14px;gap:3px}
+.cmp-bar .bar6 i{border-radius:3px}
+table.cmp [data-c].cmp-out{opacity:0;transition:opacity 100ms ease}
