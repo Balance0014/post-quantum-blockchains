@@ -15546,25 +15546,12 @@
    "pinyin": [],
    "ticker": "QAU",
    "kind": "native",
-   "network_status": "testnet",
+   "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": null,
    "mcap_rank": null,
-   "listing": {
-    "status": "watch",
-    "since": "2026-12-17",
-    "missing": [
-     "independent",
-     "disclosure"
-    ],
-    "source": "https://github.com/Quantaureum/qau",
-    "note": {
-     "en": "Mainnet genesis was on 7 September 2026; the six validators are team-operated, only the project's own explorer was found, and no responsible person is named.",
-     "zh": "主网创世块是 2026 年 9 月 7 日；6 个验证节点由团队运行，只找到项目方自己的区块浏览器，也没有写明负责人。"
-    }
-   },
-   "stage": 2,
-   "stage_label": "Proposal",
+   "stage": 5,
+   "stage_label": "Mainnet default",
    "algo": {
     "en": "Dilithium3, the round-3 version (not the FIPS 204 ML-DSA-65 standard), for transactions and consensus; Kyber768 between nodes",
     "zh": "Dilithium3（第三轮版本，不是 FIPS 204 定稿的 ML-DSA-65），用于交易和共识；节点之间用 Kyber768"
@@ -15577,41 +15564,54 @@
     "zh": "权益证明（PoS）· QPOS"
    },
    "holder_can_use_today": {
-    "en": "No holder transfer could be confirmed. The project's own node (chain ID 1668) has produced blocks since its genesis on 2026-09-07, but the 20 blocks sampled on 2026-11-28 held no transactions. The public testnet endpoints are down, and the project contradicts itself on whether the mainnet is live.",
-    "zh": "无法确认持币人能转账。项目自己运行的节点（链 ID 1668）自 2026-09-07 创世起一直在出块，但 2026-11-28 抽样的 20 个区块都没有交易。公开测试网端点不通，主网是否上线，项目自己的说法互相矛盾。"
+    "en": "Yes, by the only way the node accepts: every transaction is signed with Dilithium3 (round-3 version). A mainnet transaction of 2026-12-15 (block 535,877) carries 1,000 QAU and the signature type 'dilithium3'. All the transactions we read came from one address (nonce 84), so we cannot say that holders other than the project use it.",
+    "zh": "可以，也是节点唯一接受的方式：每笔交易都用 Dilithium3（第三轮版本）签名。2026-12-15 的一笔主网交易（区块 535,877）转移 1,000 QAU，签名类型为 dilithium3。我们读到的交易都来自同一个地址（nonce 84），所以不能说明项目方以外的持币人在使用。"
    },
    "note": {
-    "en": "The author calls it an independent developer's technical exploration project. The project's documents name ML-DSA-65 (FIPS 204), but on the transaction path the code uses round-3 Dilithium (circl sign/dilithium/mode3, which the code itself calls Dilithium3Legacy); ML-DSA-65 is used only for wallet threshold signing. The consensus shown is the testnet's.",
-    "zh": "作者自称这是独立开发者的技术探索项目。项目文档写的是 ML-DSA-65（FIPS 204），但交易路径上的代码用的是第三轮 Dilithium（circl 的 sign/dilithium/mode3，代码里自己叫 Dilithium3Legacy）；ML-DSA-65 只用在钱包门限签名上。所列共识为测试网的共识。"
+    "en": "The author calls it an independent, maintainer-led project. The documents name ML-DSA-65, but the transaction path uses round-3 Dilithium3 (circl sign/dilithium/mode3), which is not the FIPS 204 format (3,293-byte vs 3,309-byte signatures, per the README).",
+    "zh": "作者称这是独立的、由维护者主导的项目。文档写的是 ML-DSA-65，但交易路径用的是第三轮 Dilithium3（circl 的 sign/dilithium/mode3），不是 FIPS 204 格式（据 README，签名 3,293 字节对 3,309 字节）。"
    },
    "four": {
     "today": {
-     "en": "No holder transfer could be confirmed. The project's own node (chain ID 1668) has produced blocks since its genesis on 2026-09-07, but the 20 blocks sampled on 2026-11-28 held no transactions. The public testnet endpoints are down, and the project contradicts itself on whether the mainnet is live.",
-     "zh": "无法确认持币人能转账。项目自己运行的节点（链 ID 1668）自 2026-09-07 创世起一直在出块，但 2026-11-28 抽样的 20 个区块都没有交易。公开测试网端点不通，主网是否上线，项目自己的说法互相矛盾。"
+     "en": "Yes, by the only way the node accepts: every transaction is signed with Dilithium3 (round-3 version). A mainnet transaction of 2026-12-15 (block 535,877) carries 1,000 QAU and the signature type 'dilithium3'. All the transactions we read came from one address (nonce 84), so we cannot say that holders other than the project use it.",
+     "zh": "可以，也是节点唯一接受的方式：每笔交易都用 Dilithium3（第三轮版本）签名。2026-12-15 的一笔主网交易（区块 535,877）转移 1,000 QAU，签名类型为 dilithium3。我们读到的交易都来自同一个地址（nonce 84），所以不能说明项目方以外的持币人在使用。"
     },
     "watch": {
-     "en": "The project contradicts itself on the mainnet: release v0.1.0 calls chain ID 1668 the mainnet, while the README and the network guide say its launch has not been announced. Network readings come only from the project's own node.",
-     "zh": "项目对主网的说法互相矛盾：v0.1.0 发布说明把链 ID 1668 称为主网，而 README 和网络指南写的是主网上线尚未宣布。网络数据只来自项目自己运行的节点。"
+     "en": "The project contradicts itself: the README says mainnet is running, while docs/NETWORK.md still says it is in the testnet phase and that launch status will be announced. All network data comes from the project's own node and explorer; the six validators are run by the team. The node RPC cuts public keys and signatures short, so we could not read a full signature, and block signatures could not be read from the public RPC.",
+     "zh": "项目说法互相矛盾：README 写主网在运行，docs/NETWORK.md 仍写处于测试网阶段、主网上线状态会另行公布。所有网络数据都来自项目自己的节点和浏览器；6 个验证节点由团队运行。节点 RPC 把公钥和签名截短显示，我们读不到完整签名，公开 RPC 也读不到区块签名。"
     },
     "can": {
-     "en": "An experimental project: the node can be built from source and run for testing.",
-     "zh": "实验项目：可从源码编译节点、运行测试。"
+     "en": "The node can be built from source; the wallet SDKs for Go and TypeScript derive Dilithium3 keys. No public staking and no exchange listing.",
+     "zh": "可从源码编译节点；Go 和 TypeScript 钱包 SDK 能派生 Dilithium3 密钥。没有公开质押，没有交易所上架。"
     },
     "next": {
-     "en": "An official mainnet announcement or a public testnet that answers, and a switch of the signing code to FIPS 204 ML-DSA.",
-     "zh": "官方的主网公告或能访问的公开测试网，以及签名代码换成 FIPS 204 的 ML-DSA。"
+     "en": "Open validator onboarding, an outside explorer or node, an audit, and a switch to FIPS 204 ML-DSA.",
+     "zh": "开放验证节点、第三方浏览器或节点、外部审计，以及换成 FIPS 204 的 ML-DSA。"
     }
    },
    "stage_basis": {
-    "en": "The core developer's whitepaper, backed by node code, requires Dilithium3 for every signature, but no holder transfer could be confirmed on any network, so it stays at stage 2.",
-    "zh": "核心开发者的白皮书规定所有签名都用 Dilithium3，节点代码也印证了这一点，但在任何网络上都无法确认持币人能转账，所以停在阶段 2。"
+    "en": "On mainnet (chain ID 1668), a transaction moving 1,000 QAU is signed with Dilithium3, and the node accepts no other signature type.",
+    "zh": "主网（链 ID 1668）上有一笔转移 1,000 QAU 的交易用 Dilithium3 签名，节点不接受别的签名类型。"
    },
    "latest_step": {
-    "date": "2026-11-23",
-    "text": "Release v0.1.0 of the node, which its notes call the mainnet (chain ID 1668) release. The README still says the project is in a testnet phase.",
-    "zh": "节点发布 v0.1.0，发布说明称之为主网（链 ID 1668）版本。README 仍写项目处于测试网阶段。"
+    "date": "2026-12-15",
+    "text": "A Dilithium3-signed mainnet transaction moving 1,000 QAU (block 535,877, chain ID 1668), read from the project's RPC and explorer on 2026-12-17.",
+    "zh": "主网上一笔 Dilithium3 签名、转移 1,000 QAU 的交易（区块 535,877，链 ID 1668），2026-12-17 从项目的 RPC 和浏览器读取。"
    },
    "milestones": [
+    {
+     "date": "2026-09-07",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "Mainnet genesis block (chain ID 1668), read from the project's RPC: block 0 is dated 2026-09-07 21:20 UTC.",
+     "zh": "主网创世块（链 ID 1668），从项目 RPC 读取：区块 0 时间为 2026-09-07 21:20 UTC。",
+     "status": {
+      "en": "Live, project-run",
+      "zh": "运行中（项目方运行）"
+     },
+     "source_url": "https://rpc.quantaureum.com",
+     "verified": true
+    },
     {
      "date": "2026-09-14",
      "type": "code",
@@ -15650,19 +15650,32 @@
      },
      "source_url": "https://github.com/Quantaureum/qau/releases/tag/v0.1.0",
      "verified": true
+    },
+    {
+     "date": "2026-12-15",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "Mainnet transactions signed with Dilithium3: an approve call at block 535,876 and a 1,000 QAU deposit at block 535,877 (signature type dilithium3).",
+     "zh": "主网出现 Dilithium3 签名的交易：区块 535,876 的授权调用，以及区块 535,877 的 1,000 QAU 存入（签名类型 dilithium3）。",
+     "status": {
+      "en": "On chain",
+      "zh": "已上链"
+     },
+     "source_url": "https://quantaureum.com/explorer/tx/0x609de20344ce2ebb74db8d6523f74f0c578da75b5f47494639257cb9b9a2ac6d/",
+     "verified": true
     }
    ],
    "unverified": [
     {
      "claim": {
-      "en": "\"ECDSA is disabled and there is no classical fallback.\"",
-      "zh": "「ECDSA 已禁用，没有经典回退。」"
+      "en": "\"Protocol-level authorization accepts no ECDSA, BLS or Ed25519 signature for transactions, blocks, votes or checkpoints.\"",
+      "zh": "「协议层授权不接受交易、区块、投票或检查点的 ECDSA、BLS、Ed25519 签名。」"
      },
      "reason": {
-      "en": "README statement; not checked on a running network.",
-      "zh": "README 中的说法；未在运行中的网络上核实。"
+      "en": "README statement; the transaction type in the code carries only Dilithium3 fields, but we sent no ECDSA transaction to test rejection, and block and vote signatures could not be read from the public RPC.",
+      "zh": "README 中的说法；代码里的交易类型只有 Dilithium3 字段，但我们没有发送 ECDSA 交易测试拒绝，区块和投票签名也读不到公开 RPC。"
      },
-     "url": "https://github.com/Quantaureum/qau/blob/b8734aaddda799edbef11955f4f5759ebb959b8f/README.md#L7"
+     "url": "https://github.com/Quantaureum/qau/blob/acccfdca85f68025bf5fe0cb660be7e7b97d901e/README.md"
     },
     {
      "claim": {
@@ -15680,7 +15693,11 @@
     "Quantaureum/qau at b8734aa: README.md, README.en.md, docs/NETWORK.md, docs/WHITEPAPER.md, types/quantum_transaction.go, encoding/transaction_authorization.go, crypto/sign.go, verify.go, generate.go, signature_algorithm.go, node/tmldsa_reshare_runner_v1.go, go.mod (cloudflare/circl v1.6.3)",
     "GitHub releases of Quantaureum/qau (v0.1.0, 2026-11-23)",
     "Endpoints in docs/NETWORK.md on 2026-11-28: the project's own node rpc.quantaureum.com (chain ID 1668, genesis 2026-09-07, 20 sampled blocks with no transactions); the testnet endpoint and faucet (HTTP 502 and 404); quantaureum.com (HTTP 500)",
-    "CoinGecko search 'quantaureum': no listing"
+    "CoinGecko search 'quantaureum': no listing",
+    "2026-12-17: rpc.quantaureum.com eth_chainId (0x684), eth_getBlockByNumber (block 0: 2026-09-07 21:20 UTC; latest 539,657), eth_getTransactionByHash for 5 transactions in blocks 535,862-535,877 (all from 0x619ed75f…bf6da, signatureType dilithium3; public key and signature fields are cut short by the RPC)",
+    "2026-12-17: quantaureum.com/explorer (block 535,876 and its transaction page: 'Signature type dilithium3'; 'Total transactions 39+', index 37%)",
+    "2026-12-17: Quantaureum/qau README.md at acccfdc (network table: mainnet 'Running') and docs/NETWORK.md (still says 'testnet phase'); types/quantum_transaction.go and encoding/transaction_authorization.go (Dilithium3-only key and signature fields)",
+    "2026-12-17: qau_* RPC methods (block signatures) return 'authentication required'"
    ],
    "network": {
     "probe": {
@@ -15691,16 +15708,20 @@
     "block_interval_source": null,
     "source_kind": "project",
     "view_url": "https://quantaureum.com/explorer/",
-    "probe_source": "Checked 2026-12-10: the project's RPC reports block 163,375 from 2026-09-30; the project's explorer page reads the same network and no independent source was found, so the chain is not called stopped."
+    "probe_source": "Checked 2026-12-17: the project's RPC (chain ID 0x684 = 1668) reports block 539,657 from 2026-12-17 04:52 UTC; the project's explorer reads the same network; no independent source was found."
    },
    "code": {
-    "repo": "Quantaureum/qau"
+    "repo": "Quantaureum/qau",
+    "note": {
+     "en": "Mainnet chain ID 1668 and genesis time match the README network table; the node build was not matched to the running binary.",
+     "zh": "主网链 ID 1668 和创世时间与 README 网络表一致；未把节点构建与运行中的程序对应起来。"
+    }
    },
-   "last_reviewed": "2026-12-09",
+   "last_reviewed": "2026-12-17",
    "migration": {
     "value": "native",
-    "en": "Native chain: in the node code every transaction carries a Dilithium3 signature from genesis, so there are no classical-key coins to move.",
-    "zh": "原生链：节点代码里每笔交易从创世起都带 Dilithium3 签名，没有传统密钥下的币需要迁移。",
+    "en": "Native chain: the node's transaction type has only Dilithium3 key and signature fields, so there are no classical-key coins to move. Whether this held from genesis could not be checked, because the RPC does not return historical state.",
+    "zh": "原生链：节点的交易类型只有 Dilithium3 的公钥和签名字段，没有传统密钥下的币需要迁移。是否从创世起就是这样无法核对，因为 RPC 不返回历史状态。",
     "source_url": "https://github.com/Quantaureum/qau/blob/b8734aaddda799edbef11955f4f5759ebb959b8f/encoding/transaction_authorization.go#L15-L30",
     "grade": "primary"
    },
@@ -15721,6 +15742,19 @@
      "zh": "Quantaureum 白皮书（节点代码库）"
     },
     "supports": "Whitepaper in the node repository: Dilithium3 for block, attestation and transaction signatures."
+   },
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-17",
+    "missing": [
+     "independent",
+     "disclosure"
+    ],
+    "source": "https://github.com/Quantaureum/qau",
+    "note": {
+     "en": "Mainnet genesis was on 7 September 2026; the six validators are team-operated, only the project's own explorer was found, and no responsible person is named.",
+     "zh": "主网创世块是 2026 年 9 月 7 日；6 个验证节点由团队运行，只找到项目方自己的区块浏览器，也没有写明负责人。"
+    }
    }
   },
   {

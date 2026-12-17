@@ -429,6 +429,16 @@
     "zh": "由 0 升为 1：Provenance 于 2026-12-09 发布抗量子迁移计划（ML-DSA-65，2027 年第一季度起）。没有代码或版本。",
     "source_url": "https://provenance.io/Provenance-Blockchain-Post-Quantum-Migration-Plan.pdf"
    }
+  ],
+  "quantaureum": [
+   {
+    "date": "2026-12-17",
+    "from": 2,
+    "to": 5,
+    "en": "Corrected from 2 to 5. Our error: it was listed as testnet-only, but its mainnet has run since 2026-09-07 (chain ID 1668) and every transaction it accepts is signed with Dilithium3, the round-3 version, not the FIPS 204 standard. The evidence comes only from the project's own node and explorer.",
+    "zh": "由 2 改为 5。这是我们的错：我们把它记成只有测试网，其实主网 2026-09-07 就在运行（链 ID 1668），节点只接受 Dilithium3（第三轮版本，不是 FIPS 204 定稿）签名的交易。证据只来自项目自己的节点和浏览器。",
+    "source_url": "https://github.com/Quantaureum/qau"
+   }
   ]
  }
 }
