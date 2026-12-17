@@ -5520,9 +5520,11 @@ const mkFlash = () => D.flash || [];
 /* the facts of a share image or text for PQSay (say.js), the same records scripts/share.py makes for the pages */
 const mini = (c) => c.card ? { id: c.id, n: name(c), s: c.stage, u: c.card.u, x: c.card.x } : D.solo[c.id];
 /* a chain's facts for its share text: mini plus ticker, group, restart and its plain line (D.sl, built for this page only) */
-const postMini = (c) => { const m = mini(c); return m ? { ...m, g: c.category, ...(c.ticker ? { k: c.ticker } : {}), ...(D.sl && D.sl[c.id] ? { v: D.sl[c.id] } : {}), ...(c.since && c.since.basis === "relaunch" ? { rl: 1 } : {}) } : m; };
+/* the freshest change among some chains (D.nw, made on the make page only; the same tie rule as share.py latest_of: the later day, then the smaller id) */
+const ltOf = (cs) => { let b = null; for (const c of cs) { const w = D.nw && D.nw[c.id]; if (w && (!b || w.d > b.d || (w.d === b.d && c.id < b.id))) b = { ...w, n: name(c), id: c.id }; } if (b) delete b.id; return b ? { lt: b } : {}; };
+const postMini = (c) => { const m = mini(c); return m ? { ...m, g: c.category, ...(c.ticker ? { k: c.ticker } : {}), ...(D.sl && D.sl[c.id] ? { v: D.sl[c.id] } : {}), ...(D.nw && D.nw[c.id] ? { nw: D.nw[c.id] } : {}), ...(c.since && c.since.basis === "relaunch" ? { rl: 1 } : {}) } : m; };
 const dzFacts = (n, g, ch) => PQSay.desFacts(n, g, ch);
-const listFacts = (cs) => ({ t: "list", n: cs.length, k: cs.filter((c) => c.stage >= 4).length, ids: cs.map((c) => c.id), on: cs.filter((c) => c.stage >= 4).map((c) => c.id) });
+const listFacts = (cs) => ({ ...ltOf(cs), t: "list", n: cs.length, k: cs.filter((c) => c.stage >= 4).length, ids: cs.map((c) => c.id), on: cs.filter((c) => c.stage >= 4).map((c) => c.id) });
 /* 0.7.8 §6: the signature designers, [name, affiliation at submission, slug, [[scheme, round, FIPS, published, submitters]],
    chain ids, other spellings]; the default is the one whose schemes the most tracked chains use */
 const mkDz = () => D.dz || [];
@@ -5584,12 +5586,12 @@ function ecoFacts() {
 /* what the chosen image says, as facts for PQSay; the chains of an overview go by market cap */
 function mkFacts(st) {
   const by = (id) => D.chains.find((c) => c.id === id), t20 = top20(), n = D.chain_count, cap = (f) => D.chains.filter(f).sort((a, b) => (a.rank == null) - (b.rank == null) || (a.rank || 0) - (b.rank || 0));
-  const ids = (cs) => cs.map((c) => c.id), v = (slug, cs) => ({ t: "view", slug, n: cs.length, N: n, ids: ids(cs), ...(cs.length === 1 ? { c: mini(cs[0]) } : {}) });
-  const home = { t: "home", n: t20.length, can: t20.filter((c) => c.stage >= 4).map(mini), ids: ids(t20) };
+  const ids = (cs) => cs.map((c) => c.id), v = (slug, cs) => ({ t: "view", slug, n: cs.length, N: n, ids: ids(cs), ...(cs.length === 1 ? { c: mini(cs[0]) } : {}), ...ltOf(cs) });
+  const home = { t: "home", n: t20.length, can: t20.filter((c) => c.stage >= 4).map(mini), ids: ids(t20), ...ltOf(D.chains) };
   if (st.k === "chain") return { t: "chain", c: postMini(by(st.c[0])), ...(D.up ? { up: D.up } : {}) };
-  if (st.k === "compare") return { t: "cmp", cs: st.c.map(by).map(mini) };
+  if (st.k === "compare") return { t: "cmp", cs: st.c.map(by).map(mini), ...ltOf(st.c.map(by)) };
   if (st.k === "flash") { const f = mkFlash().find((x) => x.slug === st.e); return { t: "news", k: f.kind, d: f.date, from: f.from, to: f.to, type: f.type, c: postMini(by(f.id)), ...(D.up ? { up: D.up } : {}) }; }
-  if (st.k === "gov") { const ms = D.gov.find((g) => g.id === "us-nist").ms, y = (k) => Math.max(...ms.filter((m) => m.kind === k).map((m) => m.year)); return { t: "of", y0: y("deprecated"), y: y("disallow") }; }
+  if (st.k === "gov") { const ms = D.gov.find((g) => g.id === "us-nist").ms, y = (k) => Math.max(...ms.filter((m) => m.kind === k).map((m) => m.year)); return { t: "of", y0: y("deprecated"), y: y("disallow"), ...(D.up ? { up: D.up } : {}) }; }
   if (st.k === "designer") { const d = mkDz().find((x) => x[2] === st.p); return dzFacts(d[0], d[3], d[4].length); }
   if (st.k === "attention") return attFacts(st.r, st.i);
   if (st.k === "eco") return ecoFacts();

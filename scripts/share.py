@@ -171,6 +171,38 @@ def mini(v, lang):
     return dict(c, x=x) if x else c
 
 
+FRESH_DAYS = 30
+FRESH_TYPES = ('research', 'proposal', 'code', 'testnet', 'mainnet', 'wallet')  # the kinds of news say.js has words for
+
+
+def fresh_of(v, asof, days=FRESH_DAYS):
+    """The newest dated change of one chain inside the last `days` days to `asof` (0.7.17), or None: a stage change (history) or a
+    dated event with a source (timeline, not marked as not progress). {'d': date, 'k': 's' with 'from' and 'to', or 'e' with the
+    event 'y'pe}. The share text leads with it only while it is this fresh: it never calls an old change new."""
+    lo = (date.fromisoformat(asof) - timedelta(days=days)).isoformat()
+    best = None
+    for h in v.get('history') or []:
+        if h.get('from') is not None and h.get('to') != h.get('from') and lo < h['date'] <= asof and (best is None or h['date'] >= best['d']):
+            best = {'d': h['date'], 'k': 's', 'from': h['from'], 'to': h['to']}
+    for t in v.get('timeline') or []:
+        d = t.get('date')
+        if d and len(d) == 10 and lo < d <= asof and t.get('url') and not t.get('np') and t.get('type') in FRESH_TYPES and (best is None or d > best['d']):
+            best = {'d': d, 'k': 'e', 'y': t['type']}
+    return best
+
+
+def latest_of(vs, asof, lang):
+    """The freshest change among some chains, with the chain's shown name: the news of a list, a comparison or the overview."""
+    best = None
+    for v in vs:
+        f = fresh_of(v, asof)
+        if f and (best is None or f['d'] > best['d'] or (f['d'] == best['d'] and v['id'] < best['_id'])):
+            best = dict(f, n=v['zh_name'] if lang == 'zh' and v.get('zh_name') else v['name'], _id=v['id'])
+    if best:
+        best.pop('_id')
+    return best
+
+
 _LINES = None
 STALE = set()  # ids whose line in data/share-lines.json no longer fits the entry (printed by the build)
 
@@ -236,6 +268,10 @@ def post_of(v, lang, asof):
     ln = line_of(v, lang)
     if ln:
         c['v'] = ln
+    if asof:
+        nw = fresh_of(v, asof)
+        if nw:
+            c['nw'] = nw
     return c
 
 
@@ -294,6 +330,25 @@ def peak_reason(att, lang):
 
 
 def facts(lang, rel, d, ctx):
+    f, art = _facts(lang, rel, d, ctx)
+    views = ctx['views']
+    by = {v['id']: v for v in views}
+    subset = None
+    if f['t'] in ('home', 'views', 'ch', 'iss') or (f['t'] == 'view' and not d.get('view')):
+        subset = views
+    elif f['t'] == 'view':
+        subset = [by[c['id']] for c in d['chains'] if c['id'] in by]
+    elif f['t'] == 'cmp':
+        subset = [by[i] for i in d['pick']]
+    elif f['t'] == 'cmp0':
+        subset = step_pick(top20(views))
+    elif f['t'] == 'ms':
+        subset = [v for v in views if v['stage'] >= 4]
+    lt = latest_of(subset, ctx['asof'], lang) if subset else None
+    return (dict(f, lt=lt) if lt else f), art
+
+
+def _facts(lang, rel, d, ctx):
     """(facts, art) of one page: the facts PQSay turns into the image's words and the share text (also in the page's data, "sf"),
     and what only the drawing needs (which icons, the bars), added for the link-preview job."""
     views, page = ctx['views'], d['page']

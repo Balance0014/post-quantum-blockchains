@@ -49,11 +49,12 @@ test.describe('List order: the rules', () => {
     await page.goto(u(''));
     await expectRule(page, 'home');
     const rs = await rowsOf(page);
-    expect(rs.filter((r) => r.grp).length).toBe(3);
+    expect(rs.filter((r) => r.grp).length).toBe(await page.evaluate((cs) => cs.filter((c) => D.chains.some((x) => x.category === c)).length, CATS)); // 0.7.17: a group with no listed chain is not shown
   });
 
   test('One group only: the other headings are gone, the rule inside stays and the heading still says it', async ({ page, u }) => {
     for (const cat of CATS) {
+      if (!(await page.evaluate((c) => D.chains.some((x) => x.category === c), cat))) continue; // 0.7.17: none listed in this group
       await page.goto(u('') + `#chains?cat=${cat}`);
       await expect(page.locator('#tbody tr.row').first()).toBeAttached();
       await expectRule(page, `cat=${cat}`);

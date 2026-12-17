@@ -38,6 +38,14 @@ const PQSay = (() => {
   /* the first sentences of a page text that fit `room` characters together (at least one, if it is a sentence at all) */
   const take = (s, room, k = 2) => { const out = []; for (const x of sents(s)) { if (out.length >= k || (out.length && out.join("").length + x.length > room) || x.length > room) break; out.push(x); } return out.join(isZh() ? "" : " "); };
   const tick = (c) => (c.k && c.k.length <= 6 && c.k.toUpperCase() !== nm(c).toUpperCase() ? c.k.toUpperCase() : "");
+  /* the freshest dated change (share.py fresh_of: only inside 30 days of the data date), said with its date: for a chain it leads line 2;
+     for a list, a comparison or the overview it is "the latest" among them. Never "just" or "today": the date is the claim. */
+  const freshOf = (nw, n, latest) => {
+    if (!nw) return "";
+    const d = date(nw.d), e = nw.k === "e" ? EV[nw.y] || EV.research : null;
+    if (latest) return nw.k === "s" ? (nw.to > nw.from ? z(`最新：${d}，${n} 往前走了一步。`, `Latest: ${n} moved up a step on ${d}.`) : z(`最新：${d}，${n} 的进度有调整。`, `Latest: ${n}'s progress was revised on ${d}.`)) : z(`最新：${d}，${n} ${e[2]}。`, `Latest: ${n} had ${e[3]} on ${d}.`);
+    return nw.k === "s" ? (nw.to > nw.from ? z(`${d}，${n} 往前走了一步。`, `On ${d}, ${n} moved up a step.`) : z(`${d}，${n} 的进度有调整。`, `On ${d}, ${n}'s progress was revised.`)) : z(`${d}，${n} ${e[2]}。`, `On ${d}, ${n} had ${e[3]}.`);
+  };
   /* a chain's post, in the owner's words (2026-12-17): the hook says who it is for and where the chain stands; the value is the chain's
      own plain line (data/share-lines.json, c.v) or, where there is none, the home page's own pair (up: k of the n major chains that
      need this upgrade have it live); the end says what the link shows. No sentence of the entry itself goes into a post. */
@@ -73,8 +81,8 @@ const PQSay = (() => {
     const gen = up && up.n ? z(`需要升级的 ${up.n} 条主流链里，${up.k} 条已经能用了。`, `${up.k} of the ${up.n} major chains that need this upgrade already have it live.`) : "";
     if (!(c.u === "default" && native)) m = c.v ? [c.v] : [x, gen]; /* the home's pair is the value only where the chain has no line of its own */
     /* a chain whose page shows the exposed addresses: what that means, and the question the page answers */
-    if (c.x && c.x.b && c.u !== "default") { m = [x || c.v, z("量子计算机够强时，这些最先有风险。", "These are the first at risk once quantum computers are strong enough.")]; e = z("你的在不在里面？看看哪些地址已经公开。", "Are yours among them? See which addresses are exposed."); }
-    return { h, m: m.filter(Boolean), e };
+    if (c.x && c.x.b && c.u !== "default") { m = [c.v || x, z("量子计算机够强时，这些最先有风险。", "These are the first at risk once quantum computers are strong enough.")]; e = z("你的在不在里面？看看哪些地址已经公开。", "Are yours among them? See which addresses are exposed."); }
+    return { h, m: [freshOf(c.nw, n), ...m].filter(Boolean), e };
   }
 
   /* ---------- one chain ---------- */
@@ -140,7 +148,7 @@ const PQSay = (() => {
     /* hook: who is ahead; value: where each one stands in plain words; end: add your own */
     const WHERE = [z("还没有计划", "no public plan yet"), z("还在研究", "still studying it"), z("还在提案，没上线", "a proposal, not live"), z("只在测试网上", "on a test network only"), z("能用，要自己开启", "live, but you turn it on yourself"), z("默认就用", "on by default")];
     const where = (c) => (can(c) ? (c.u === "default" ? WHERE[5] : WHERE[4]) : half(c) ? (c.u === "nowallet" ? z("网络支持，官方钱包不支持", "the network accepts them, the official wallet does not") : z("网络支持，没查到官方工具", "the network accepts them, no official tool found")) : c.u === "pre" ? z("主网还没上线", "main network not launched") : WHERE[Math.min(c.s, 3)]);
-    o.pl = { h: o.t2, m: [cs.slice(0, 4).map((c) => `${nm(c)}${z("", ": ")}${where(c)}`).join(z("；", "; ")) + z("。", ".")], e: N === 2 ? z("加上你的币，比一比。", "Add your own coin and compare.") : z("把你的币也加进来比一比。", "Add your own coin to the comparison.") };
+    o.pl = { h: o.t2, m: [cs.slice(0, 4).map((c) => `${nm(c)}${z("", ": ")}${where(c)}`).join(z("；", "; ")) + z("。", ".")], e: N === 2 ? z("你的币呢？加进来比一比。", "And your coin? Add it and compare.") : z("你的币呢？也加进来比一比。", "And your coin? Add it to the comparison.") };
     return o;
   }
   /* the largest chains: how many have nothing for holders yet, and which do. One whose network takes the signatures without
@@ -390,7 +398,7 @@ const PQSay = (() => {
   });
   /* the government deadline: the date, who set it and whom it covers; then where the chains stand against it */
   withPl("of", (f) => ({ h: z(`美国政府定了期限：${f.y} 年后，自己的系统停用现有这类签名。`, `The US government has set a date: after ${f.y}, its own systems stop allowing today's signatures.`),
-    m: [f.up && f.up.n ? z(`需要升级的 ${f.up.n} 条主流链里，${f.up.n - f.up.k} 条用的还是这类签名。管的是美国政府系统，不是区块链。`, `${f.up.n - f.up.k} of the ${f.up.n} major chains that need this upgrade still use that kind. The rule covers government systems, not blockchains.`)
+    m: [f.up && f.up.n ? z(`${f.up.n} 条主流链里，${f.up.n - f.up.k} 条还在用这类签名。管的是政府系统，不是区块链。`, `${f.up.n - f.up.k} of ${f.up.n} major chains still sign that way. The rule covers government systems, not blockchains.`)
       : z(`${f.y0} 年后就不再推荐用它们。管的是美国政府系统，不是区块链。`, `They are already deprecated after ${f.y0}. The rule covers government systems, not blockchains.`)],
     e: z("你的币是其中之一吗？看看各链走到哪一步了。", "Is your coin one of them? See where each blockchain stands.") }));
   /* a news item: what just happened, whom it touches, whether they have to do something */
@@ -418,7 +426,7 @@ const PQSay = (() => {
   };
   const endOf = (k) => z(ENDS[k][0], ENDS[k][1]);
   for (const k of Object.keys(ENDS)) if (PAGE[k]) withPl(k, (f, o) => { const ts = sents(o.t); return { h: ts[0] || o.t, m: ts.slice(1), e: endOf(k) }; });
-  withPl("cmp0", (f, o) => ({ h: o.t.split(isZh() ? "。" : ". ")[0].replace(/[.。]$/, "") + z("。", "."), m: [], e: z("把你的币也加进来比一比。", "Add your own coin to the comparison.") }));
+  withPl("cmp0", (f, o) => ({ h: o.t.split(isZh() ? "。" : ". ")[0].replace(/[.。]$/, "") + z("。", "."), m: [], e: z("你的币呢？加进来比一比。", "And your coin? Add it and compare.") }));
 
   /* ---------- the charts on the home and milestones pages ---------- */
   const CHART_END = { "fig-stages": ["你的币是哪一条？看看每条链走到哪一步了。", "Which one is your coin? See where each chain stands."], "fig-since": ["谁跑得最久？看看谁最早、谁最新。", "Who has run the longest? See who was first and who is newest."],
@@ -470,6 +478,6 @@ const PQSay = (() => {
   }
   /* the words on the picture follow the same rule as the post: a state is "now", not "today" */
   const nowAll = (v) => (typeof v === "string" ? now(v) : Array.isArray(v) ? v.map(nowAll) : v);
-  const of = (f) => { const o = PAGE[f.t](f); return { ...o, h: nowAll(o.h), sub: nowAll(o.sub), post: post(o) }; };
+  const of = (f) => { const o = PAGE[f.t](f); if (f.lt && o.pl) o.pl = { ...o.pl, m: [freshOf(f.lt, f.lt.n, true), ...o.pl.m] }; return { ...o, h: nowAll(o.h), sub: nowAll(o.sub), post: post(o) }; };
   return { of, desFacts, ECO_KEYS, dzTop, faults, onSteps, chart: (id, o) => { const c = CHART[id](o), ts = sents(c.t); return post({ ...c, pl: { h: ts[0] || c.t, m: [...ts.slice(1), ...(CHART_MID[id] ? CHART_MID[id](o) : [])], e: z(CHART_END[id][0], CHART_END[id][1]) } }); }, post, xlen, X_MAX, X_LINK, JARGON, STEPS, plain, viewOf, can, half };
 })();

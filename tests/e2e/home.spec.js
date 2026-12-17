@@ -12,6 +12,9 @@ const unfold = async (page, phone, scope) => {
   while (await bs.count()) { await bs.first().scrollIntoViewIfNeeded(); await bs.first().click(); }
 };
 
+
+// 0.7.17: how many rows a cut list shows: the first 8 of each group that has a listed chain (the not-on-mainnet group is empty now that those projects are under watch)
+const firstRows = (page) => page.evaluate(() => { const n = {}; D.chains.forEach((c) => { n[c.category] = (n[c.category] || 0) + 1; }); return Object.values(n).reduce((a, k) => a + Math.min(k, 8), 0); });
 test.describe('Home', () => {
   test.beforeEach(async ({ page, u }) => { await page.goto(u('')); });
 
@@ -234,7 +237,7 @@ test.describe('Home', () => {
     await expect(rows(page)).toHaveCount(0);
     await expect(page.locator('#tbody .empty')).toBeVisible();
     await page.locator('#tbody [data-clear]').click();
-    await expect(rows(page)).toHaveCount(20);
+    await expect(rows(page)).toHaveCount(await firstRows(page));
   });
 
   test('Table search: "did you mean" suggestions fill the search', async ({ page }) => {
@@ -552,7 +555,7 @@ test.describe('Home', () => {
 
   test('"Show all" expands, "Show fewer" folds back to the same place', async ({ page }) => {
     const btn = page.locator('#showall button');
-    await expect(rows(page)).toHaveCount(20);
+    await expect(rows(page)).toHaveCount(await firstRows(page));
     await btn.scrollIntoViewIfNeeded();
     // where the button is on screen, measured in the page at the moment of each click (a real click may scroll first)
     const click = () => btn.evaluate((el) => { const y = el.getBoundingClientRect().top; el.click(); return [y, document.querySelector('#showall button').getBoundingClientRect().top]; });
@@ -562,7 +565,7 @@ test.describe('Home', () => {
     await btn.scrollIntoViewIfNeeded();
     const [, y1] = await click();
     await expect(btn).toHaveAttribute('aria-expanded', 'false');
-    await expect(rows(page)).toHaveCount(20);
+    await expect(rows(page)).toHaveCount(await firstRows(page));
     expect(Math.abs(y1 - y0), 'the button is back where it was when the list was opened').toBeLessThan(5);
   });
 
