@@ -7,8 +7,8 @@
 //    out of search engines; the general pages (/view/?…, /compare/?c=…) show any other combination. Two things are for search
 //    (12-16): the pairs among the six largest chains (/compare/bitcoin-vs-ethereum/) and the status list at /view/.
 //  - "Report an error" on a chain page opens the existing correction form with the chain and the page already filled in.
-//  - A link shared to X or Telegram carries ?via=x / ?via=tg: the landing page counts one visit to /_/from/x/ (or tg) and
-//    removes the marker from the address bar. Making an image counts one visit to /_/made/.
+//  - An old link marked ?via=x / ?via=tg (0.7.5 to 0.7.14 shared links carried it; now they are the plain address) still counts one visit to
+//    /_/from/x/ (or tg) and the page removes the marker from the address bar. Making an image counts one visit to /_/made/.
 const { test, expect } = require('./helpers');
 
 const canvas = (page) => page.evaluate(() => { const c = document.getElementById('mk-cv'); return [c.width, c.height]; });
@@ -264,7 +264,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     const x = new URL(await page.locator('#mk-x').getAttribute('href'));
     expect(x.origin + x.pathname).toBe('https://x.com/intent/post');
     expect(x.searchParams.get('text'), 'the address is not in the text').not.toMatch(/https?:|balance0014\.github\.io/);
-    expect(x.searchParams.get('url'), 'the address, once, in its own value').toMatch(new RegExp(`^${site.replace(/\./g, '\\.')}chains/bitcoin/\\?via=x$`));
+    expect(x.searchParams.get('url'), 'the address, once, in its own value, plain').toBe(`${site}chains/bitcoin/`);
     expect(x.searchParams.get('text')).toContain('\n');
     const dl = page.waitForEvent('download');
     await page.locator('#mk-dl').click();
@@ -443,7 +443,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     await expect(page.locator('.fx-two a[href*="template=correction"]')).toHaveCount(1);
   });
 
-  test('A visit from a link shared to X is counted once and the marker leaves the address bar', async ({ page, u }) => {
+  test('An old link marked ?via=x still counts once and the marker leaves the address bar', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/?via=x'));
     await expect(page).toHaveURL(/\/chains\/bitcoin\/$/);
     await expect(page.locator('iframe[src$="/_/from/x/"]')).toHaveCount(1);

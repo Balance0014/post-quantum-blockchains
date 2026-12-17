@@ -73,7 +73,8 @@ jobs:
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 -B scripts/check_links.py --report "$RUNNER_TEMP/links.md"
+        # a block explorer page for readers (view_url) that times out or answers 403/5xx is a warning; it enters the issue only after a second day in a row (state in data/source-state.json)
+        run: python3 -B scripts/check_links.py --state data/source-state.json --report "$RUNNER_TEMP/links.md"
       - name: Regenerate what is made from the data (README figures, tables, charts; the share image when its numbers or date moved)
         continue-on-error: true
         timeout-minutes: 5

@@ -7,8 +7,11 @@
 
 /* ---------- 1. tokens ---------- */
 :root{
+  --flame-o:#ff4a12; --flame-i:#ffc928; /* the attention flame: the same vivid red-orange and yellow in both themes */
+  --wm-o:.1; /* the big faint watermark behind a chart: the light page needs a little more of it to be as visible as on the dark one */
+  --att-en:#3d6be0; --att-zh:#2fb5a0; --att-o:#a99cf2; /* the attention chart's three layers on the light page: softer than the standard colours, still apart by lightness for colour-blind readers */
   /* colour: surfaces and text */
-  --bg:#f8f8fb; --surface:#ffffff; --sunk:#f1f1f6; --line:#e4e4eb; --line-2:#cfcfda;
+  --bg:#f8f8fb; --surface:#ffffff; --sunk:#f1f1f6; --line:#dcdce6; --line-2:#c9c9d6;
   --ink:#14131f; --ink-2:#4b495c; --ink-3:#686779;
   --accent:#643fd1; --accent-ink:#5935be; --accent-soft:#efedff;
   /* stage scale 0-5 and the text colour that reads on each (every pair at least 4.5:1) */
@@ -28,7 +31,7 @@
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px; --sp-10:40px; --sp-12:48px; --sp-16:64px;
   /* radii, elevation, motion */
   --r-xs:4px; --r-sm:6px; --r-md:8px; --r-lg:12px; --r-full:999px;
-  --sh-1:0 1px 2px rgba(20,19,31,.05),0 2px 8px rgba(20,19,31,.04);
+  --sh-1:0 1px 2px rgba(20,19,31,.07),0 2px 8px rgba(20,19,31,.05);
   --sh-2:0 2px 4px rgba(20,19,31,.06),0 8px 24px rgba(20,19,31,.08);
   --sh-pop:0 12px 32px rgba(20,19,31,.18);
   --ring:0 0 0 2px var(--surface),0 0 0 4px var(--accent);
@@ -46,6 +49,7 @@
   --ok:#4cc68a; --ok-bg:#12291e; --warn:#e1ac52; --warn-bg:#2c2312; --bad:#f07b72; --bad-bg:#311816; --unk:#9a99a9;
   --ss-std:#4fd1bf; --ss-sel:#8fb2ff; --ss-hash:#c3d36a; --ss-var:#c9a2f0; --nist-r3:#f08ac4; --nist-dropped:#a3b1c6;
   --sh-1:none; --sh-2:0 8px 24px rgba(0,0,0,.4); --sh-pop:0 12px 32px rgba(0,0,0,.55);
+  --wm-o:.07; --att-en:var(--ss-sel); --att-zh:var(--ss-std); --att-o:var(--s2);
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0d0c13; --surface:#15141c; --sunk:#1c1b25; --line:#282833; --line-2:#3a3946;
@@ -57,6 +61,7 @@
   --ok:#4cc68a; --ok-bg:#12291e; --warn:#e1ac52; --warn-bg:#2c2312; --bad:#f07b72; --bad-bg:#311816; --unk:#9a99a9;
   --ss-std:#4fd1bf; --ss-sel:#8fb2ff; --ss-hash:#c3d36a; --ss-var:#c9a2f0; --nist-r3:#f08ac4; --nist-dropped:#a3b1c6;
   --sh-1:none; --sh-2:0 8px 24px rgba(0,0,0,.4); --sh-pop:0 12px 32px rgba(0,0,0,.55);
+  --wm-o:.07; --att-en:var(--ss-sel); --att-zh:var(--ss-std); --att-o:var(--s2);
   color-scheme:dark}
 :root[data-theme="light"]{color-scheme:light}
 
@@ -99,7 +104,7 @@ kbd{font:500 11px/1 var(--f-mono);border:1px solid var(--line-2);border-bottom-w
 
 /* stage badge: number and name on the stage colour */
 .badge{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:26px;padding:2px var(--sp-3) 2px 3px;border-radius:var(--r-full);background:var(--sc);color:var(--si);font-size:var(--t-sm);font-weight:600;line-height:1.2;white-space:nowrap}
-.badge b{display:grid;place-items:center;min-width:20px;height:20px;border-radius:var(--r-full);background:color-mix(in srgb,var(--si) 16%,transparent);font:600 var(--t-xs) var(--f-mono)}
+.badge b{display:grid;place-items:center;min-width:20px;height:20px;border-radius:var(--r-full);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--si) 40%,transparent);font:600 var(--t-xs) var(--f-mono)}
 .badge.s0{box-shadow:inset 0 0 0 1px var(--line-2)}
 .badge.sm{min-height:22px;font-size:var(--t-xs);padding-right:var(--sp-2)}
 .badge.sm b{min-width:16px;height:16px;font-size:11px}
@@ -140,7 +145,7 @@ kbd{font:500 11px/1 var(--f-mono);border:1px solid var(--line-2);border-bottom-w
 .fig-h p{font-size:var(--t-sm);color:var(--ink-2)}
 .fig-b{padding:var(--sp-5);min-width:0;position:relative;isolation:isolate}
 .ld-grid{isolation:isolate}
-.wm-c{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;pointer-events:none;user-select:none;color:var(--ink);opacity:.07;text-align:center;overflow:hidden} /* 12-03 15:14: above the data so no fill or line covers it; faint enough that the data reads through */
+.wm-c{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;pointer-events:none;user-select:none;color:var(--ink);opacity:var(--wm-o);text-align:center;overflow:hidden} /* 12-03 15:14: above the data so no fill or line covers it; faint enough that the data reads through */
 .wm-s{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:currentColor;--wf:clamp(22px,3.2vw,34px)}
 .wm-s text{text-anchor:middle;dominant-baseline:central}
 /* the two lines sit as the old two-line block did: name 8.8 px above the middle, address below it */
@@ -337,7 +342,7 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .cum .ann b{font-family:var(--f-mono);color:var(--ink)}
 .cum .xax{position:relative;height:18px;margin-top:6px;font:11px/1 var(--f-mono);color:var(--ink-3)}
 .cum .xax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
-.cum .xax small{font-size:10px;color:var(--ink-3)}.cum .xax span.mt{font-size:10px;opacity:.75}
+.cum .xax small{font-size:10px;color:var(--ink-3)}.cum .xax span.mt{font-size:10px}
 .keys{display:flex;flex-wrap:wrap;gap:6px var(--sp-4);font-size:var(--t-xs);color:var(--ink-2);margin-top:var(--sp-3)}
 .keys span{display:inline-flex;align-items:center;gap:6px}
 .keys i{width:12px;height:12px;border-radius:3px;background:var(--sc)}
@@ -1488,8 +1493,7 @@ section.arch-i{margin-block:var(--sp-6)}
 .att-key span{display:inline-flex;align-items:center;gap:6px}.att-key i{width:12px;height:12px;border-radius:3px;display:inline-block}
 .att-chart{position:relative;min-width:0;touch-action:pan-y}
 .att-chart svg{display:block;width:100%;height:auto}
-.att-tip{position:absolute;top:26px;z-index:2;display:grid;gap:2px;max-width:280px;padding:8px 10px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);box-shadow:var(--sh-pop);font-size:var(--t-sm);color:var(--ink-2);pointer-events:none}
-.att-tip b{color:var(--ink)}
+.att-tip{position:absolute;top:6px;z-index:2;width:268px;max-width:calc(100% - 8px);padding:var(--sp-3);border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);box-shadow:var(--sh-pop);font-size:var(--t-sm);color:var(--ink-2)}
 .att-sec{display:grid;gap:var(--sp-3);min-width:0;max-width:860px}
 .att-sec h2{font-size:19px;margin:0}
 .att-evs{list-style:none;margin:0;padding:0;display:grid}
@@ -1502,7 +1506,6 @@ section.arch-i{margin-block:var(--sp-6)}
 .att-key .att-k-run{border:1.5px dashed var(--ink-2)}
 .att-key .att-k-dot{width:9px;height:9px;border-radius:50%;background:var(--ink);margin:0 1px}
 .att-chart a circle{cursor:pointer}.att-chart a:focus-visible circle{stroke:var(--accent);stroke-width:2}
-.att-tip .att-tip-x{color:var(--ink)}
 .att-risk{margin:0;font-weight:600;color:var(--ink)}
 .att-cmp{margin:0 0 calc(-1 * var(--sp-2));max-width:860px;font-size:var(--t-sm);color:var(--ink-2)}
 .att-n.fl{border-style:dashed}.att-n.fl i{width:14px;height:14px;border-radius:3px;display:inline-block}
@@ -1599,7 +1602,7 @@ body:has(.fsheet.open) .totop{display:none}
 @media (max-width:380px){.en-l .hot-c > b{font-size:12px}.en-up .hot-c{column-gap:3px}}
 /* ---------- under every chart and chain block: one "Share" button, our credit at the bottom right ---------- */
 .fig-f{align-items:center}
-.wm{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:500 11px/1.3 var(--f-mono);color:var(--ink-3);opacity:.8;letter-spacing:.01em;text-align:right;pointer-events:none;user-select:none}
+.wm{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:500 11px/1.3 var(--f-mono);color:var(--ink-3);letter-spacing:.01em;text-align:right;pointer-events:none;user-select:none}
 .wm-l svg{width:14px;height:14px;display:block;border-radius:3px}
 .fig-t .scope-l{order:0;display:inline-flex;align-items:center;padding:2px 8px;border:1px solid var(--line-2);border-radius:var(--r-full);font-size:11px;letter-spacing:.02em;font-weight:500;white-space:nowrap}
 .fig-t > h2,.fig-t > h3{margin-right:auto}
@@ -1857,7 +1860,7 @@ main:focus{outline:none}
 .hot-c .en-y{padding-left:var(--sp-3);color:var(--si)}
 .hot-c .en-y .hn{display:inline;color:var(--si);font-weight:600}
 .of-cd{margin:var(--sp-2) 0 0;color:var(--ink-2);font-size:var(--t-sm)}.of-cd b{font-size:var(--t-lg);color:var(--ink)} /* O4: neutral, not an alarm */
-.answer .sc-mark{margin:var(--sp-2) 0 0;font:500 11px/1.4 var(--f-mono);color:var(--ink-3);opacity:.8} /* O8: a screenshot of the stage card keeps where it came from */
+.answer .sc-mark{margin:var(--sp-2) 0 0;font:500 11px/1.4 var(--f-mono);color:var(--ink-3)} /* O8: a screenshot of the stage card keeps where it came from */
 /* F1: the algorithm matrix, family by stage */
 .amx-w{overflow-x:auto;scrollbar-width:thin}
 .amx{width:100%;border-collapse:collapse;font-size:var(--t-sm)}
@@ -1898,7 +1901,7 @@ main:focus{outline:none}
 .ychart button.mc[aria-expanded="true"]{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .ychart button.mc:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .yr-list .yl{margin-top:2px}
-.fig-wm{display:block;flex:1 1 0;min-width:0;height:18px;overflow:hidden;fill:var(--ink);opacity:.3;pointer-events:none;user-select:none}
+.fig-wm{display:block;flex:1 1 0;min-width:0;height:18px;overflow:hidden;fill:var(--ink-3);opacity:1;pointer-events:none;user-select:none}
 .fig-wm text{text-anchor:end;dominant-baseline:central;font:500 11px var(--f-mono)}
 @media (max-width:640px){
   .srows{column-gap:var(--sp-2);grid-template-columns:auto minmax(2.5em,1fr) auto 12px}
@@ -2336,7 +2339,12 @@ html:not([data-app="ready"]) .rel-more{display:none}
 /* 0.7.14 (A1): on the home page the header's "Check a coin" waits until the search boxes have scrolled out of view */
 .tools .gh-home{display:none}.tools .gh-home.show{display:inline-flex}
 @media(max-width:440px){.tools .gh-home.show{display:none}}
-.flame{flex:none;margin-right:4px;vertical-align:-2px;color:var(--warn,#e8590c)}
+/* the flame beside "Attention" (0.7.16): two filled layers in colours of their own, the same in both themes, swaying out of step; transform only; the reduced-motion rule stops it */
+.flame{flex:none;margin-right:4px;vertical-align:-3px;overflow:visible}
+.flame g{transform-box:fill-box;transform-origin:50% 100%;animation:fl 2.3s ease-in-out infinite}
+.fl-o{fill:var(--flame-o)}.fl-i{fill:var(--flame-i);animation-duration:1.7s!important;animation-direction:reverse}
+@keyframes fl{0%,100%{transform:rotate(-2deg)}35%{transform:scale(.95,1.07) rotate(2deg)}70%{transform:scale(1.04,.96)}}
+@media (hover:hover){.ng-a:hover .flame g{animation-duration:1.1s!important}}
 /* 0.7.14 (A2): one entry card (the native chains), full width: its eight chains in a grid */
 .entries{grid-template-columns:minmax(0,1fr)}
 .entries .nat-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2) var(--sp-3)}
@@ -2431,3 +2439,72 @@ details.dref > summary h2{font-size:var(--t-md,16px)}
 .wnote-t td{max-width:68ch;overflow-wrap:anywhere}
 @media (max-width:640px){.wnote-t th{width:auto}}
 .wnote{margin:var(--sp-4) 0;padding:var(--sp-4) var(--sp-5);border-left:4px solid var(--line-2)}
+/* 0.7.15: one card for every chart popup (cardHTML in app.js), and the attention chart's time strip */
+.pqc{display:grid;gap:6px;min-width:0;font-size:var(--t-sm);line-height:1.4;color:var(--ink-2);text-align:start;white-space:normal}
+.pqc-d{font-size:var(--t-xs);color:var(--ink-3);font-variant-numeric:tabular-nums}
+.pqc-v{display:flex;align-items:baseline;gap:6px;color:var(--ink)}.pqc-v b{font-size:22px;line-height:1.1;font-weight:700}
+.pqc-c{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:var(--ink-2)}.pqc-c b{color:var(--ink)}
+.pqc-ar{flex:none;fill:currentColor}.pqc-c.up .pqc-ar{color:var(--accent)}.pqc-c.down .pqc-ar{color:var(--ink-2)}
+.pqc-h{padding:3px 8px;border-radius:var(--r-sm);background:var(--accent-soft);color:var(--accent-ink);font-weight:600;justify-self:start}
+.pqc-r,.pqc-x{color:var(--ink-2)}
+.pqc-b{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--line)}.pqc-b i{display:block;min-width:2px}
+.pqc-bl{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:var(--t-xs);color:var(--ink-3)}.pqc-bl span{display:inline-flex;align-items:center;gap:4px}.pqc-bl i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.pqc-e{display:grid;gap:2px;padding-top:6px;border-top:1px solid var(--line)}.pqc-e b{color:var(--ink)}.pqc-e p{margin:0}
+.pqc-eh{font-size:var(--t-xs);color:var(--ink-3);text-transform:none}
+.pqc-el{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:var(--t-xs)}.pqc-el a{min-height:24px;display:inline-flex;align-items:center}
+.att-tip[data-idle]{display:none}
+.att-tip{pointer-events:auto}
+.att-ctl .att-reset{margin-inline-start:2px}
+.att-menu{position:relative}.att-menu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.att-menu>summary::-webkit-details-marker{display:none}
+.att-menu[open]>summary .chev{transform:rotate(180deg)}
+.att-menu-b{position:absolute;z-index:6;top:calc(100% + 4px);inset-inline-start:0;display:grid;gap:4px;padding:var(--sp-2);border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);box-shadow:var(--sh-pop)}
+.att-nav{position:relative;height:64px;margin-top:2px;user-select:none;-webkit-user-select:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.att-nav .nv-tr{position:absolute;inset:0 44px}
+.att-nav svg{position:absolute;inset:0 0 20px 0;width:100%;height:calc(100% - 20px);display:block}.att-nav svg path{fill:var(--ink-3);opacity:.45}
+.nv-dim{position:absolute;top:0;bottom:20px;background:var(--surface);opacity:.62;pointer-events:none}.nv-dl{left:0}.nv-dr{right:0}
+.nv-win{position:absolute;top:0;bottom:20px;border:2px solid var(--accent);border-radius:6px;background:color-mix(in srgb,var(--accent) 10%,transparent);cursor:grab;touch-action:pan-y;min-width:10px}
+.nv-win:active{cursor:grabbing}.nv-win:focus-visible,.nv-h:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nv-h{position:absolute;top:-2px;bottom:-2px;width:44px;padding:0;border:0;background:none;cursor:ew-resize;touch-action:pan-y;display:flex;align-items:center}
+.nv-h i{display:block;width:8px;height:28px;border-radius:4px;background:var(--accent);box-shadow:0 0 0 2px var(--surface)}
+.nv-l{right:calc(100% + 2px);justify-content:flex-end;padding-right:4px}.nv-r{left:calc(100% + 2px);justify-content:flex-start;padding-left:4px}
+.nv-yrs{position:absolute;left:0;right:0;bottom:0;height:18px;font:500 11px var(--f-mono);color:var(--ink-3)}.nv-yrs span{position:absolute;transform:translateX(-50%)}
+.att-nvh{margin:0}
+@media (max-width:640px){
+  .att-chart .att-tip{position:static;width:auto;max-width:none;margin-top:var(--sp-2);min-height:150px;box-shadow:none;display:block}
+  .att-chart .att-tip[data-idle]{display:grid;place-items:center;min-height:150px;border-style:dashed;color:var(--ink-3);text-align:center}
+}
+@media (prefers-reduced-motion:no-preference){.nv-win,.nv-dim{transition:none}}
+.att-chart .pqc-ar{display:inline-block;width:10px;height:10px}
+#pop.pqc-pop{width:300px;padding:var(--sp-3);white-space:normal}
+#pop.pqc-pop .hint{margin-top:6px}
+.pqc-t{font-weight:600;color:var(--ink);font-size:var(--t-md,15px)}
+.att-wiki-c.att-chart{outline-offset:2px}
+@media (max-width:640px){#pop.pqc-pop{width:calc(100vw - 24px);max-width:none}}
+/* 0.7.15 motion: the line draws left to right once, the newest point pulses softly; nothing with reduced motion (the rule at the top of the file) */
+.anim .att-chart:not(.in) > svg{clip-path:inset(0 100% 0 0)}
+.anim .att-chart > svg{clip-path:inset(0 0 0 0);transition:clip-path 800ms cubic-bezier(.2,.7,.2,1)}
+.att-pulse{fill:var(--ink);transform-box:fill-box;transform-origin:center;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.att-pulse{animation:att-pulse 2.4s ease-out infinite}}
+@keyframes att-pulse{0%{transform:scale(1);opacity:.45}70%,100%{transform:scale(3);opacity:0}}
+@media (prefers-reduced-motion:reduce){.att-pulse{display:none}}
+/* the key numbers of the stat tiles: one size, one left edge (the change badge is plain text like the other numbers) */
+.att-stats .chg{display:inline;padding:0;background:none;font:inherit;color:var(--ink)}
+.att-stats .chg.up{color:var(--accent-ink)}
+/* 0.7.15: the chain page heading is where a clicked logo and name arrive (scripts/site/vt.js sets the same two names on the clicked row) */
+@media (prefers-reduced-motion:no-preference){.dhead h1 > .cic{view-transition-name:chain-logo}.dhead h1 > .dh-n{view-transition-name:chain-name}::view-transition-group(chain-logo),::view-transition-group(chain-name){animation-duration:220ms}}
+/* 0.7.15: the six-step bar beside a stage change on /changes/: the lit step moves from the old stage to the new one once, in view */
+.stbar{--w:10px;--g:2px;display:inline-grid;grid-template-columns:repeat(6,var(--w));gap:var(--g);position:relative;height:6px;vertical-align:middle}
+.stbar i{display:block;height:6px;border-radius:2px;background:var(--line)}
+.stbar b{position:absolute;left:0;top:0;width:var(--w);height:6px;border-radius:2px;background:var(--sc);transform:translateX(calc(var(--n) * (var(--w) + var(--g))))}
+.stbar.dn b{background:var(--ink-2)}
+.anim .stbar:not(.in) b{transform:translateX(calc(var(--f) * (var(--w) + var(--g))))}
+.anim .stbar b{transition:transform 500ms cubic-bezier(.2,.7,.2,1)}
+@media (max-width:640px){.stbar{--w:7px;--g:2px}.ci .stg .stbar{margin-left:2px}}
+@media (prefers-reduced-motion:reduce){.ledger tr.row{transition:none!important}}
+.rel-s .stbar{margin-left:8px}
+#count.rolling{position:relative;color:transparent}
+#count.rolling::after{content:attr(data-roll);position:absolute;left:0;top:0;white-space:nowrap;color:var(--cc)}
+/* 0.7.15 fixes: the strip's handles sit outside the window in a gutter of their own (never over each other, never over the window), the presets fit one row, the download row lines up with the rest */
+.att-ctl .btn{min-width:0}
+@media (max-width:640px){.att-ctl{flex-wrap:nowrap;gap:4px}.att-g{gap:4px}.att-ctl .btn.sm{padding-inline:9px}.att-menu>summary .att-sc,.att-menu>summary .att-co{display:none}.att-ctl .att-reset{margin-inline-start:0}}
+.att-fig > .fig-f.att-f{padding-inline:0;border-top:0;margin-top:0}

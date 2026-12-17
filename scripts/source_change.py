@@ -199,6 +199,8 @@ def main():
     if args.write:
         doc = {'about': 'One short line per source a milestone rests on (scripts/source_change.py); the daily patrol compares against it.',
                'checked_on': datetime.now(timezone.utc).strftime('%Y-%m-%d'), 'sources': new}
+        if path.exists() and (keep := json.loads(path.read_text(encoding='utf-8')).get('view_soft')):
+            doc['view_soft'] = keep  # scripts/check_links.py keeps the block explorer pages that did not answer in this file
         path.write_text(json.dumps(doc, ensure_ascii=False, indent=1, sort_keys=True) + '\n', encoding='utf-8')
     if args.report and rows:
         Path(args.report).write_text(report_text(rows, follow, failed), encoding='utf-8')
