@@ -19,7 +19,7 @@
   document.addEventListener("click", function (e) {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || still()) return;
     var a = e.target.closest && e.target.closest("a[href]"), m = a && !a.target && a.origin === location.origin && R.exec(a.pathname);
-    if (m) apply(a, m[1]);
+    if (m && !document.querySelector(".dhead h1 > .dh-n") && a.closest("main, #app, .page") && !a.closest("header, nav")) apply(a, m[1]); /* a chain page already carries the two names; the header is not a list */
   }, true);
   addEventListener("pageshow", clear);
   addEventListener("pagereveal", function (e) {

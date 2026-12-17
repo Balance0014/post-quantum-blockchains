@@ -2427,12 +2427,16 @@ function tableGlide(tb, before) {
     setTimeout(() => go.forEach(([r]) => { r.style.transition = ""; }), 260); });
 }
 let rollId = 0;
+/* the rolling number is drawn by the element's ::after (data-roll) while its own text is already the final one: readers, tests and the
+   page's text never see a half-way number */
 function rollCount(n, total) {
   const el = document.getElementById("count"), from = +el.dataset.shown;
-  el.dataset.shown = n; const id = ++rollId;
+  el.dataset.shown = n; const id = ++rollId; el.classList.remove("rolling"); el.removeAttribute("data-roll");
   if (!(from >= 0) || from === n) return;
-  const t0 = performance.now(), step = (now) => { if (id !== rollId) return; const k = Math.min((now - t0) / 200, 1); el.textContent = L("shown")(k < 1 ? Math.round(from + (n - from) * k) : n, total); if (k < 1) requestAnimationFrame(step); };
-  requestAnimationFrame(step);
+  el.style.setProperty("--cc", getComputedStyle(el).color); el.classList.add("rolling");
+  const t0 = performance.now(), step = (now) => { if (id !== rollId) return; const k = Math.min((now - t0) / 200, 1);
+    if (k < 1) { el.dataset.roll = L("shown")(Math.round(from + (n - from) * k), total); requestAnimationFrame(step); } else { el.classList.remove("rolling"); el.removeAttribute("data-roll"); } };
+  el.dataset.roll = L("shown")(from, total); requestAnimationFrame(step);
 }
 function renderTable(write, motion) {
   const t = tableBody();
