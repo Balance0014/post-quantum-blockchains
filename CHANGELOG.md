@@ -2,6 +2,17 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.17 — December 17, 2026
+
+**In short**
+- A listing bar. Outside the market-cap top 200, a project is counted only when it meets five public conditions: public code that matches the running network, a mainnet that has run 90 days in a row, one proof from outside the project that anyone can check, a submitter who speaks for the project, and a plain statement of who is responsible and whether there was a presale or team coins. The rules are on the new page /listing/ and in `docs/methodology.md`.
+- 21 projects that do not meet them yet move to a **watchlist**: they keep their page, stage and sources, and say what is still missing, but they are no longer counted in the table, the charts, the maps or any total. The chain count goes from 108 to 88 with Aztec added.
+- Aztec enters at stage 2: AZIP-8, a core proposal to keep public keys as hashes against harvest-now attacks, is merged as Accepted. Its account signatures are still Schnorr or ECDSA, with no post-quantum option.
+- The default list order has three groups: chains you can already use, then chains with something running on a test network or a proposal, then the rest, each by market cap. The group headings say so.
+- Search and share text: a chain page's title and description now open with the answer and the stage with its check date. A share text opens with "Holding BTC?", says in one plain line what it means for you, and ends with what the link shows (`data/share-lines.json`, one line for each of 40 chains).
+- The image maker's "native chains" picture fills the image when only a few chains are listed.
+- Tests follow the product rules: counts everywhere are of listed chains only; the page-size limit is 3,600 bytes per drawn chain (listed plus watchlist).
+
 ## 0.7.16 — December 17, 2026
 
 **In short**

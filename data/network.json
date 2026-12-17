@@ -3574,6 +3574,56 @@
     }
    ],
    "status": "ok"
+  },
+  "aztec": {
+   "threshold_min": 10,
+   "block": {
+    "ok": true,
+    "height": 94513,
+    "time_utc": "2026-12-17T09:03:58Z",
+    "queried_at_utc": "2026-12-17T09:05:59Z",
+    "age_minutes": 2.0,
+    "source": "https://aztec-mainnet.drpc.org",
+    "reads": 2,
+    "heights_seen": [
+     94512,
+     94513
+    ],
+    "height_only": true
+   },
+   "code": {
+    "repo": "aztec-labs-eng/aztec-node",
+    "release": "v6.2.0",
+    "release_date": "2026-12-15",
+    "prerelease": false,
+    "branch": "main",
+    "commits_90d": 560,
+    "bot_commits_90d": 4,
+    "queried_at_utc": "2026-12-17T09:06:15Z",
+    "last_commit": "2026-12-16"
+   },
+   "code_also": [
+    {
+     "repo": "AztecProtocol/aztec-packages",
+     "release": "v6.1.0",
+     "release_date": "2026-11-19",
+     "prerelease": false,
+     "branch": "next",
+     "commits_90d": 407,
+     "bot_commits_90d": 0,
+     "queried_at_utc": "2026-12-17T09:06:30Z",
+     "last_commit": "2026-12-15"
+    },
+    {
+     "repo": "AztecProtocol/governance",
+     "branch": "main",
+     "commits_90d": 8,
+     "bot_commits_90d": 0,
+     "queried_at_utc": "2026-12-17T09:06:48Z",
+     "last_commit": "2026-12-17"
+    }
+   ],
+   "status": "ok"
   }
  }
 }

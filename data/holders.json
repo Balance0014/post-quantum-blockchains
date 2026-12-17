@@ -1633,5 +1633,20 @@
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
   },
   "stage": 0
+ },
+ "aztec": {
+  "today": {
+   "en": "Nothing post-quantum at the protocol level: the default account signs with Schnorr and an ECDSA account is also provided.",
+   "zh": "协议层没有：默认账户用 Schnorr 签名，另有 ECDSA 账户。"
+  },
+  "signal": {
+   "en": "Watch for a release that carries the ML-KEM-768 message code, and for the signature scheme the Foundation plans to choose in March 2027.",
+   "zh": "关注带上 ML-KEM-768 消息加密代码的发布版，以及基金会计划在 2027 年 3 月选定的签名方案。"
+  },
+  "action": {
+   "en": "There is no post-quantum signature to move to yet. Most public keys are kept as hashes (AZIP-8); this is not a forecast of when keys could be broken.",
+   "zh": "尚无可以换过去的抗量子签名。大部分公钥只存哈希（AZIP-8）；这不是对密钥何时会被破解的预测。"
+  },
+  "stage": 2
  }
 }

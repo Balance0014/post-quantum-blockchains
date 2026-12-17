@@ -22457,6 +22457,266 @@
     },
     "supports": "The ante signature check accepts ML-DSA-44 public keys next to secp256k1 (patch to cosmos/evm v0.7.3, pinned commit)."
    }
+  },
+  {
+   "id": "aztec",
+   "name": "Aztec",
+   "zh_name": null,
+   "aliases": [
+    "Aztec Network",
+    "Aztec Alpha"
+   ],
+   "pinyin": [],
+   "ticker": "AZTEC",
+   "kind": "upgrading",
+   "network_status": "mainnet",
+   "layer": "L2",
+   "coingecko_id": "aztec",
+   "mcap_rank": null,
+   "stage": 2,
+   "stage_label": "Proposal",
+   "stage_basis": {
+    "en": "AZIP-8, a Core proposal to store public-key hashes against harvest-now attacks, is merged as Accepted; account signatures are still Schnorr or ECDSA, with no post-quantum option.",
+    "zh": "AZIP-8 是核心提案，改为存公钥哈希来防「先收集、后破解」，已并入提案库（状态 Accepted）；账户签名仍是 Schnorr 或 ECDSA，没有抗量子选项。"
+   },
+   "basis_cite": {
+    "url": "https://github.com/AztecProtocol/governance/blob/a52c43714b0d049a30ae6ff7ced7afcc948e65d9/AZIPs/azip-8.md",
+    "label": {
+     "en": "AZIP-8 text",
+     "zh": "AZIP-8 正文"
+    },
+    "supports": "AZIP-8 as merged in the governance repository, status Accepted, category Core, on public-key hashes against harvest attacks."
+   },
+   "algo": {
+    "en": "None post-quantum; Schnorr or ECDSA accounts",
+    "zh": "没有抗量子签名；账户用 Schnorr 或 ECDSA"
+   },
+   "algo_chips": [
+    "none"
+   ],
+   "consensus": {
+    "en": "Layer 2 rollup",
+    "zh": "二层 Rollup"
+   },
+   "holder_can_use_today": {
+    "en": "Nothing post-quantum at the protocol level: the default account signs with Schnorr and an ECDSA account is also provided. We found no post-quantum signature account in the official repositories.",
+    "zh": "协议层没有：默认账户用 Schnorr 签名，另有 ECDSA 账户。我们在官方代码库里没有找到抗量子签名的账户。"
+   },
+   "note": {
+    "en": "Every Aztec account is a contract, so an app could in principle write a post-quantum signature account; we found none in the official repositories. Hashing most public keys (AZIP-8) is not a post-quantum scheme, and the incoming viewing key is still a curve point. The Foundation's post of 15 October 2026 says account addresses, validator attestations and proofs still rely on elliptic curves, and sets a full migration target of end of 2030. Code for hybrid ECDH and ML-KEM-768 message encryption is on the main branch of the node repository, not in release 6.2.0 or earlier; it protects message privacy and signs nothing.",
+    "zh": "Aztec 的每个账户都是合约，所以应用原则上可以自己写抗量子签名账户；我们在官方代码库里没有找到。给大部分公钥存哈希（AZIP-8）不是抗量子方案，接收方查看公钥仍是曲线上的点。基金会 2026-10-15 的文章称，账户地址、验证者签名和证明仍依赖椭圆曲线，并把完整迁移的目标定在 2030 年底。ECDH 加 ML-KEM-768 的混合消息加密代码在节点仓库的主分支上，不在 6.2.0 及更早的发布版里；它保护消息隐私，不做签名。"
+   },
+   "four": {
+    "today": {
+     "en": "Nothing post-quantum at the protocol level: the default account signs with Schnorr and an ECDSA account is also provided.",
+     "zh": "协议层没有：默认账户用 Schnorr 签名，另有 ECDSA 账户。"
+    },
+    "watch": {
+     "en": "The ML-KEM-768 message code is on the main branch only; check whether a release carries it.",
+     "zh": "ML-KEM-768 消息加密代码只在主分支上；看是否有发布版带上它。"
+    },
+    "can": {
+     "en": "No post-quantum option exists on Aztec today.",
+     "zh": "目前 Aztec 上没有抗量子选项。"
+    },
+    "next": {
+     "en": "A post-quantum signature account running on the public testnet would mean stage 3.",
+     "zh": "抗量子签名账户在公开测试网上运行，即到阶段 3。"
+    }
+   },
+   "latest_step": {
+    "date": "2026-12-15",
+    "text": "Hybrid ECDH and ML-KEM-768 handshakes for private messages merged in the node repository; they encrypt messages and sign nothing.",
+    "zh": "节点仓库合并了 ECDH 加 ML-KEM-768 的混合握手，用于私密消息；它们加密消息，不做签名。",
+    "is_check_date": false
+   },
+   "milestones": [
+    {
+     "date": "2025-11",
+     "type": "mainnet",
+     "grade": "official",
+     "name": "Ignition Chain goes live on Ethereum, the coordination layer without the smart contract execution environment.",
+     "zh": "Ignition Chain 在以太坊上线，是没有智能合约执行环境的协调层。",
+     "status": {
+      "en": "Live; no transactions yet",
+      "zh": "已上线；还不能发交易"
+     },
+     "source_url": "https://aztec.network/blog/aztec-ignition-chain-update",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-03-31",
+     "type": "mainnet",
+     "grade": "official",
+     "name": "Alpha network announced live after a unanimous governance vote; the Foundation's roadmap dates transactions enabled to this day.",
+     "zh": "Alpha 网络宣布上线，治理投票一致通过；基金会路线图把「开放交易」记在这一天。",
+     "status": {
+      "en": "Live; known vulnerabilities, audits ongoing",
+      "zh": "运行中；有已知漏洞，审计进行中"
+     },
+     "source_url": "https://aztec.network/blog/announcing-the-alpha-network",
+     "extra_sources": [
+      "https://aztec.network/roadmap"
+     ],
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-05-14",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "AZIP-8 \"Public Key hash to mitigate Harvest-Now-X-Later risks\" merged in the governance repository (Core, Accepted).",
+     "zh": "AZIP-8「Public Key hash to mitigate Harvest-Now-X-Later risks」并入治理仓库（核心类，状态 Accepted）。",
+     "status": {
+      "en": "Accepted; hashes keys, no post-quantum scheme",
+      "zh": "已接受；给公钥存哈希，没有抗量子方案"
+     },
+     "source_url": "https://github.com/AztecProtocol/governance/blob/a52c43714b0d049a30ae6ff7ced7afcc948e65d9/AZIPs/azip-8.md",
+     "extra_sources": [
+      "https://github.com/AztecProtocol/aztec-packages/blob/583fceba9912d8a460d5b7ff5644d7626183c847/docs/developer_versioned_docs/version-v6.1.0/docs/foundational-topics/accounts/keys.md"
+     ],
+     "verified": true
+    },
+    {
+     "date": "2026-10-15",
+     "type": "research",
+     "grade": "official",
+     "name": "Aztec Foundation post \"Post-Quantum Aztec\": hardened libraries against harvest-now-decrypt-later in February 2027, a signature scheme chosen in March 2027, a full migration by end of 2030.",
+     "zh": "Aztec 基金会文章「Post-Quantum Aztec」：2027 年 2 月前给出针对「先收集、后解密」的加固库，2027 年 3 月选定签名方案，2030 年底完成全面迁移。",
+     "status": {
+      "en": "Plan with target dates; not live",
+      "zh": "带目标日期的计划；未上线"
+     },
+     "source_url": "https://aztec.network/blog/post-quantum-aztec",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-11-16",
+     "type": "code",
+     "grade": "primary",
+     "name": "Post-quantum public key registry (ML-KEM-768 keys) merged in the node repository, pull request 692.",
+     "zh": "节点仓库合并了抗量子公钥登记合约（ML-KEM-768 密钥），PR 692。",
+     "status": {
+      "en": "Merged; key exchange only, not in a release",
+      "zh": "已合并；仅是密钥交换，未进发布版"
+     },
+     "source_url": "https://github.com/aztec-labs-eng/aztec-node/pull/692",
+     "verified": true
+    },
+    {
+     "date": "2026-12-15",
+     "type": "code",
+     "grade": "primary",
+     "name": "Hybrid ECDH and ML-KEM-768 handshakes for private messages merged in the node repository, pull request 852.",
+     "zh": "节点仓库合并了用于私密消息的 ECDH 加 ML-KEM-768 混合握手，PR 852。",
+     "status": {
+      "en": "Merged; encrypts messages, signs nothing; not in a release",
+      "zh": "已合并；加密消息、不做签名；未进发布版"
+     },
+     "source_url": "https://github.com/aztec-labs-eng/aztec-node/pull/852",
+     "extra_sources": [
+      "https://github.com/aztec-labs-eng/aztec-node/blob/7f499f0495b53ee54a73a19fd2d987f11ab72723/noir-projects/aztec-nr/aztec/src/keys/post_quantum/mlkem768.nr"
+     ],
+     "verified": true
+    }
+   ],
+   "unverified": [],
+   "searched": [
+    "aztec-labs-eng/aztec-node and AztecProtocol/aztec-packages, GitHub code search on 2026-12-17: 'dilithium', 'ML-DSA', 'falcon', 'SLH-DSA', 'sphincs', 'lamport', 'winternitz' — no results",
+    "GitHub code search 'quantum' in aztec-labs-eng/aztec-node: the post_quantum key registry and ML-KEM-768 files (key exchange, no signature)",
+    "AztecProtocol/governance (the AZIP repository): AZIP-8 and AZIP-10 mention quantum; AZIP-8 is Accepted, no AZIP specifies a post-quantum signature",
+    "Account contracts in the docs for v6.1.0: Schnorr (default) and ECDSA on secp256k1 or secp256r1"
+   ],
+   "sources": [
+    "https://aztec.network/blog/post-quantum-aztec",
+    "https://github.com/AztecProtocol/governance/blob/a52c43714b0d049a30ae6ff7ced7afcc948e65d9/AZIPs/azip-8.md",
+    "https://aztec.network/blog/announcing-the-alpha-network",
+    "https://docs.aztec.network/networks"
+   ],
+   "extra_sources": [
+    {
+     "label": "Aztec docs: keys, v6.1.0",
+     "url": "https://github.com/AztecProtocol/aztec-packages/blob/583fceba9912d8a460d5b7ff5644d7626183c847/docs/developer_versioned_docs/version-v6.1.0/docs/foundational-topics/accounts/keys.md"
+    },
+    {
+     "label": "Aztec docs: accounts, v6.1.0",
+     "url": "https://github.com/AztecProtocol/aztec-packages/blob/583fceba9912d8a460d5b7ff5644d7626183c847/docs/developer_versioned_docs/version-v6.1.0/docs/foundational-topics/accounts/index.md"
+    },
+    {
+     "label": "Aztec token regulatory report, 13 Nov 2025",
+     "url": "https://aztec.network/token-regulatory-report"
+    }
+   ],
+   "network": {
+    "probe": {
+     "url": "https://aztec-mainnet.drpc.org",
+     "height_only": true,
+     "steps": [
+      {
+       "url": "https://aztec-mainnet.drpc.org",
+       "method": "POST",
+       "body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "node_getBlockNumber",
+        "params": []
+       },
+       "extract": {
+        "height": "result"
+       }
+      }
+     ]
+    },
+    "block_interval_s": null,
+    "block_interval_source": null,
+    "view_url": "https://aztecscan.xyz/"
+   },
+   "code": {
+    "repo": "aztec-labs-eng/aztec-node",
+    "also": [
+     "AztecProtocol/aztec-packages",
+     "AztecProtocol/governance"
+    ]
+   },
+   "last_reviewed": "2026-12-17",
+   "migration": {
+    "value": "planned",
+    "en": "The Foundation's post of 15 October 2026 targets a full post-quantum migration by the end of 2030 and proposes moving keys into a registry; no migration path for existing accounts exists today.",
+    "zh": "基金会 2026-10-15 的文章把完整抗量子迁移的目标定在 2030 年底，并提议把密钥移入登记合约；现有账户目前没有迁移路径。",
+    "source_url": "https://aztec.network/blog/post-quantum-aztec",
+    "grade": "official"
+   },
+   "checks": [
+    {
+     "date": "2026-12-17",
+     "type": "code",
+     "grade": "primary",
+     "nothing_found": true,
+     "name": "aztec-labs-eng/aztec-node and aztec-packages: no post-quantum signature code or account contract",
+     "zh": "aztec-labs-eng/aztec-node 和 aztec-packages：没有抗量子签名代码或账户合约",
+     "status": {
+      "en": "No signature scheme found",
+      "zh": "未找到签名方案"
+     },
+     "source_url": "https://github.com/aztec-labs-eng/aztec-node"
+    },
+    {
+     "date": "2026-12-17",
+     "type": "research",
+     "grade": "primary",
+     "nothing_found": true,
+     "name": "AZIP repository: no proposal specifies a post-quantum signature",
+     "zh": "AZIP 仓库：没有提案规定抗量子签名",
+     "status": {
+      "en": "No signature proposal",
+      "zh": "没有签名提案"
+     },
+     "source_url": "https://github.com/AztecProtocol/governance"
+    }
+   ],
+   "x_talk": []
   }
  ],
  "not_listed_reasons": {

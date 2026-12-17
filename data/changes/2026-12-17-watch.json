@@ -4,8 +4,8 @@
  "version": "0.7.17",
  "about": "A project entering the watchlist, being listed or being removed is one row here, written by hand with the fact and the source. chain: id in data/chains.json (or data/removed.json); short: the line on the chain page; field: data.",
  "title": {
-  "en": "21 projects move to the watchlist; the chain count goes from 108 to 87",
-  "zh": "21 个项目移入观察名单；链数由 108 变为 87"
+  "en": "21 projects move to the watchlist and Aztec is added; the chain count goes from 108 to 88",
+  "zh": "21 个项目移入观察名单，新增 Aztec；链数由 108 变为 88"
  },
  "chains": [
   {
@@ -304,6 +304,20 @@
      "field": "data",
      "en": "Under watch since 17 Dec 2026. Not met yet: Public code that matches the running network, Mainnet running for 90 days in a row, One proof from outside the project. A November 2026 article states Retium remains in its public testnet phase; only an SDK was found in public code. It is no longer counted in the table, the charts or any total. Its stage and sources are unchanged.",
      "zh": "2026-12-17 起为「观察中」。还没达到：代码公开，且说得清和正在跑的网络对应、主网连续运行满 90 天、至少一个不属于项目方的证明。2026 年 11 月的报道称 Retium 仍处于公开测试网阶段；公开代码里只找到 SDK。它不再计入主表、图表和任何总数。阶段和出处没有变。"
+    }
+   ]
+  },
+  {
+   "chain": "aztec",
+   "short": {
+    "en": "new listing, stage 2",
+    "zh": "新收录，阶段 2"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added Aztec at stage 2. AZIP-8, a core proposal to keep public keys as hashes against harvest-now attacks, is merged as Accepted. Account signatures are still Schnorr or ECDSA, with no post-quantum option. It is listed because it runs its own network (an Ethereum layer 2) and AZTEC pays its fees.",
+     "zh": "新收录 Aztec，阶段 2。核心提案 AZIP-8（公钥只存哈希，防「先收集、后破解」）已并入提案库，状态 Accepted。账户签名仍是 Schnorr 或 ECDSA，没有抗量子选项。收录依据：有自己的网络（以太坊二层），并用 AZTEC 付费。"
     }
    ]
   }
