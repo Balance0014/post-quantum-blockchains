@@ -2818,7 +2818,7 @@ function renderHome() {
     if (hb) { hb.dataset.box = "hero"; io.observe(hb); }
     if (tbx) { tbx.dataset.box = "table"; io.observe(tbx); }
   }
-  q.value = state.q; /* a link such as #chains?q=near fills the search box as well as the table */
+  if (state.q) q.value = state.q; /* a link such as #chains?q=near fills the search box as well as the table; text typed before this script came stays (the end of the file acts on it) */
   /* the list may change height while it is off screen (it is drawn lazily), which can stop a smooth scroll short; check where it ended */
   let stopFix = () => {};
   const toTable = () => {
@@ -5636,4 +5636,8 @@ else { document.querySelectorAll("[data-ago]").forEach((e) => { e.textContent = 
 if (!PRE) initErrors();
 /* page.html asks for this script after the first paint: text typed into a search box before it arrived is read now, as if
    just typed (every box is autocomplete="off", so the browser never refills one on Back), and the page says it is ready (data-app, which the browser tests wait for) */
-if (!PRE) { document.querySelectorAll('input:not([type]), input[type="search"], input[type="text"]').forEach((i) => { if (i.value) i.dispatchEvent(new Event("input", { bubbles: true })); }); document.documentElement.setAttribute("data-app", "ready"); }
+if (!PRE) { document.querySelectorAll('input:not([type]), input[type="search"], input[type="text"]').forEach((i) => { if (i.value) i.dispatchEvent(new Event("input", { bubbles: true })); }); document.documentElement.setAttribute("data-app", "ready");
+  /* the last button pressed (or select changed) before the script came, kept by page.html: done now, once, unless it is over 5 s old, the
+     reader has scrolled away or it is gone; links are never held (they work without the script) */
+  const c = window.pqC; delete window.pqC;
+  if (c && c[0].isConnected && Date.now() - c[1] < 5000 && Math.abs(scrollY - c[2]) < 150) { if (c[3]) c[0].dispatchEvent(new Event("change", { bubbles: true })); else c[0].click(); } }
