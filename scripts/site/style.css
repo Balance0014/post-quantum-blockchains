@@ -2559,3 +2559,16 @@ table.cmp [data-c].cmp-out{opacity:0;transition:opacity 100ms ease}
 .att-ctl .btn{min-width:0}
 @media (max-width:640px){.att-ctl{flex-wrap:nowrap;gap:4px}.att-g{gap:4px}.att-ctl .btn.sm{padding-inline:9px}.att-menu>summary .att-sc,.att-menu>summary .att-co{display:none}.att-ctl .att-reset{margin-inline-start:0}}
 .att-fig > .fig-f.att-f{padding-inline:0;border-top:0;margin-top:0}
+/* 12-17 large text (a system "largest text" setting, a browser minimum font size): the header wraps to a second line, chips and buttons wrap their label, long labels break instead of widening the page (tests/e2e/big-text.spec.js) */
+.top .wrap{flex-wrap:wrap}
+.fbtn{max-width:100%;white-space:normal;text-align:left}
+.fig-t .scope-l{white-space:normal;max-width:100%}
+.rel-rows .rel-r{white-space:normal}
+.lp-tab .lp-k .ttag{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.row-btns .btn{white-space:normal;max-width:100%}
+.lp-tab .when{white-space:normal}
+.section-h > *{min-width:0}
+.sc-mark{overflow-wrap:anywhere}
+h1,h2,h3{overflow-wrap:break-word}
+h1 .nw,h2 .nw,h3 .nw,.hero h1 .nw,.en-n .nw{display:inline-block;max-width:100%;white-space:normal} /* a term kept whole when it fits a line, wrapped when it is wider than one */
+.entries .entry > .en-n{min-width:0}

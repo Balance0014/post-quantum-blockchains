@@ -4715,8 +4715,8 @@ function renderOfficial() {
   const tm = termer();
   /* 1. the one-line conclusion: NIST's 2030 and 2035 dates, quoted */
   const NI = TL.nist;
-  /* O4: the countdown to 2035, counted from the reader's own date (the page's data date before the script runs), in neutral ink */
-  const cdY = 2035 - (PRE ? +today.slice(0, 4) : new Date().getFullYear());
+  /* O4: the countdown to 2035, counted from today's UTC year like every other date on the site (the page's data date before the script runs), in neutral ink */
+  const cdY = 2035 - (PRE ? +today.slice(0, 4) : new Date().getUTCFullYear());
   const hero = `<section class="card of-hero" aria-labelledby="of-h1"><p class="of-big" id="of-hero" data-desc>${esc(L("of_hero"))}</p>${cdY > 0 ? ((p) => `<p class="of-cd">${esc(p[0])}<b class="mono">${cdY}</b>${esc(p[1])}</p>`)(L("of_cd")(cdY)) : ""}
     ${NI ? `<p class="of-src"><a href="${esc(NI.url)}" target="_blank" rel="noopener">${esc(L("of_hero_src")(fmtDate(NI.date)))} ↗</a></p>
     ${quoted(NI.quote)}` : ""}</section>`;
@@ -5775,7 +5775,7 @@ function renderMake() {
    interest (Ctrl or Cmd pressed, the button hovered or touched) or when the dialog opens. Arrow keys, Enter and Esc; focus goes in,
    stays in and returns to where it was; the page behind is inert; a screen reader hears the number of results; Back closes it
    (OVL); a phone gets it as a sheet at the top of the screen with the keyboard up. It does not open over another dialog */
-const FD = { list: null, ask: null, pages: null, el: null, from: null, open: false, act: -1, rows: [], key: 0 };
+const FD = { list: null, ask: null, bad: 0, pages: null, el: null, from: null, open: false, act: -1, rows: [], key: 0 };
 const fdWords = { data: "api json csv download 下载 接口", make: "image share card picture png 图 分享 做图", fix: "report error correction mistake 报错 纠错", method: "stages methodology rules 方法 阶段", changes: "updates news latest 更新 动态", official: "nist government deadline 政府 期限 美国", designers: "dilithium falcon sphincs standard 设计者 签名", attention: "x posts twitter 关注度", milestones: "timeline mainnet 时间线 主网", compare: "versus vs 对比", about: "contact who 联系 关于", disclaimer: "advice legal 免责" };
 /* the pages: the menu's own, in its order, then the two tools; each is an object shaped like a chain, for PQSearch.find */
 function fdPages() {
@@ -5790,10 +5790,11 @@ function fdPages() {
 const fdIndexURL = () => { const s = document.querySelector('script[src*="assets/app.js"]'); return s ? s.src.replace("app.js", "find.json") : D.base + "assets/find.json"; };
 /* the chains: all of them already in the page, or the index file (once) */
 function fdChains() {
-  if (FD.list) return Promise.resolve(FD.list);
+  if (FD.list && !FD.bad) return Promise.resolve(FD.list);
   /* the chains in the page are the listed ones; a page that carries the watchlist too (with its stage and the watch mark) searches both */
   if ((D.chains || []).length >= D.chain_count && (D.chains[0] || {}).pinyin) return Promise.resolve((FD.list = D.chains.concat((D.watch || []).map((w) => ({ ...w, watch: true })))));
-  if (!FD.ask) FD.ask = fetch(fdIndexURL()).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((j) => { FD.list = j; return j; }).catch(() => { FD.ask = null; FD.list = []; return []; });
+  /* a failed ask (no connection) leaves an empty list so the box still answers with the pages, and is asked again the next time the box opens or draws (FD.bad), never kept for the life of the page */
+  if (!FD.ask) FD.ask = fetch(fdIndexURL()).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((j) => { FD.list = j; FD.bad = false; return j; }).catch(() => { FD.ask = null; FD.bad = Date.now(); FD.list = []; return []; });
   return FD.ask;
 }
 const fdHay = (c) => c.h != null ? c.h : hayText(c);
@@ -5812,6 +5813,7 @@ const fdRow = (i, c, nav) => nav ? `<li id="fd-o${i}" role="option" aria-selecte
 function fdDraw() {
   const ul = document.getElementById("fd-l"), inp = document.getElementById("fd-q"), st = document.getElementById("fd-s");
   if (!FD.list) { setHTML(ul, `<li class="cl-h" role="presentation">${esc(L("fd_wait"))}</li>`); FD.rows = []; return; }
+  if (FD.bad && Date.now() - FD.bad > 3000 && !FD.ask) fdChains().then(() => { if (FD.open && !FD.bad) fdDraw(); }); /* back online: the index is asked for again (not on every key) */
   const q = inp.value, r = fdFind(q), rows = [];
   let h = "";
   const head = (t) => `<li class="cl-h" role="presentation">${esc(t)}</li>`;

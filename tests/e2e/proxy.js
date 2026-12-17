@@ -8,11 +8,12 @@ const BASE = '/post-quantum-blockchains/';
 
 /* the site, passed on as it is, except for what a test holds back or breaks (rules, changed from the test) */
 function startProxy() {
-  const rules = { delay: [], stall: false, fail: [], seen: [], doc: null, replace: {}, upstream: '', release: null };
+  const rules = { delay: [], stall: false, fail: [], seen: [], doc: null, replace: {}, upstream: '', release: null, down: false };
   const srv = http.createServer(async (req, res) => {
     try {
       const url = req.url;
       rules.seen.push(url);
+      if (rules.down) { req.socket.destroy(); return; } // no connection at all (the browser's own offline switch does not reach a service worker's requests)
       const hit = (list) => list.find((r) => url.includes(r.match));
       const isDoc = /\/(\?[^/]*)?$/.test(url.split('#')[0]) && /text\/html/.test(req.headers.accept || '');
       // a page's HTML that the host answers badly: doc = { when: (path) => bool, status } or { when, hang: ms }
