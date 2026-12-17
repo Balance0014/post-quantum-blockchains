@@ -46,6 +46,9 @@ async function reveal(page, el) {
     await sb.click();
   }
   while (await el.evaluate((n) => !!n.closest('details:not([open])'))) await el.evaluate((n) => n.closest('details:not([open])').querySelector('summary').click());
+  // the data page's three citation formats sit behind one switch: a reader presses the format's tab
+  const tab = await el.evaluate((n) => { const b = n.closest('[data-cf-box]'); return b && b.hidden ? b.dataset.cfBox : ''; });
+  if (tab) await page.locator(`[data-cf-tab="${tab}"]`).click();
 }
 
 test.describe('Downloads and copies', () => {

@@ -300,7 +300,7 @@ test.describe('Method page', () => {
     const folds = page.locator('.how details.m-more');
     expect(await folds.count()).toBeGreaterThan(10);
     expect(await page.locator('.how details.m-more[open]').count()).toBe(0);
-    for (const id of ['rules', 'stage-evidence', 'categories', 'updates']) await expect(page.locator(`#${id} + p.m-tl`)).toBeVisible();
+    for (const id of ['rules', 'stage-evidence', 'categories', 'updates']) await expect(page.locator(`#${id} + details.m-more > summary .m-tl`)).toBeVisible(); // 0.7.14: the one line is the fold's toggle
     await expect(page.locator('#stages ~ .scalebox').first()).toBeVisible();
     await page.goto(u('method/#rule-3'));
     await expect(page.locator('#rule-3')).toBeVisible();
@@ -321,7 +321,7 @@ test.describe('Method page', () => {
   });
 
   test('"Submit a project" opens the form in a new tab', async ({ page }) => {
-    const a = page.locator('.subbox a');
+    const a = page.locator('.subbox a[href*="new-project"]'); // 0.7.14: the closing card holds two buttons
     await a.scrollIntoViewIfNeeded();
     const [tab] = await Promise.all([page.context().waitForEvent('page'), a.click()]);
     await tab.waitForURL(/^https?:/);
@@ -386,8 +386,9 @@ test.describe('Data page', () => {
   });
 
   test('"Submit a project" and "Used by" open GitHub in a new tab', async ({ page }) => {
-    for (const sel of ['.subbox a', 'a[href*="used-by"]']) {
+    for (const sel of ['.subbox a[href*="new-project"]', 'a[href*="used-by"]']) {
       const a = page.locator(sel).first();
+      await page.evaluate(() => document.querySelectorAll('details.dref').forEach((d) => { d.open = true; })); // the reference list is one fold
       await a.scrollIntoViewIfNeeded();
       const [tab] = await Promise.all([page.context().waitForEvent('page'), a.click()]);
       await tab.waitForURL(/^https?:/);
@@ -531,16 +532,16 @@ test.describe('Weekly changes page', () => {
 });
 
 // 12-03: with the daily patrol, a patrol issue can land on a day that already has a corrections issue. same_day_build.py builds
-// that case at /pqb-same-day/ (e2e.yml runs it): /changes/ stays "Latest milestones", and each issue opens at its own address
+// that case at /pqb-same-day/ (e2e.yml runs it): /changes/ stays "Updates", and each issue opens at its own address
 test.describe('Changes: a patrol issue on the same day as a corrections issue', () => {
-  test('/changes/ stays "Latest milestones" and lists both issues; each opens at its own address', async ({ page, request, lang }) => {
+  test('/changes/ stays "Updates" and lists both issues; each opens at its own address', async ({ page, request, lang }) => {
     const B = `/pqb-same-day/${lang === 'zh' ? 'zh/' : ''}`;
     if ((await request.get(B + 'changes/')).status() !== 200) {
       expect(process.env.CI, 'CI builds the same-day site first (e2e.yml)').toBeFalsy();
       test.skip(true, 'run python3 -B tests/e2e/same_day_build.py <serve dir> first');
     }
     await page.goto(B + 'changes/');
-    await expect(page.locator('h1')).toHaveText(lang === 'zh' ? '最新进展' : 'Latest milestones');
+    await expect(page.locator('h1')).toHaveText(lang === 'zh' ? '动态' : 'Updates');
     await expect(page.locator('.lp-tab tbody tr').first()).toBeVisible();
     await expect(page.locator('#app')).not.toContainText(lang === 'zh' ? '浏览器测试用的巡查变化。' : 'Fixture patrol change for the browser test.');
     const hrefs = await page.locator('section.watch a').evaluateAll((as) => as.map((a) => new URL(a.href).pathname));
@@ -549,12 +550,13 @@ test.describe('Changes: a patrol issue on the same day as a corrections issue', 
     const corr = patrol.replace(/-patrol\/$/, '/');
     expect(hrefs, 'and the corrections issue of the same day at changes/<date>/').toContain(corr);
     // the patrol issue's own page shows its change
+    await page.locator('section.watch details.att-fold > summary').click(); // the issue list is one fold on /changes/ (0.7.14): a reader opens it first
     await page.locator(`section.watch a[href$="${patrol.split('/changes/')[1]}"]`).click();
     await expect(page).toHaveURL(new RegExp(`${patrol}$`));
     await expect(page.locator('.clist')).toContainText(lang === 'zh' ? '浏览器测试用的巡查变化。' : 'Fixture patrol change for the browser test.');
     // the corrections issue keeps its address and its corrections
     expect((await page.goto(corr)).status()).toBe(200);
-    await expect(page.locator('h1')).not.toHaveText(lang === 'zh' ? '最新进展' : 'Latest milestones');
+    await expect(page.locator('h1')).not.toHaveText(lang === 'zh' ? '动态' : 'Updates');
     expect(await page.locator('.cr-g').count()).toBeGreaterThan(0);
     await expect(page.locator('#app')).not.toContainText(lang === 'zh' ? '浏览器测试用的巡查变化。' : 'Fixture patrol change for the browser test.');
   });
@@ -718,7 +720,7 @@ test.describe('404 page', () => {
   test('Its links go to the table and the method page', async ({ page, request }) => {
     await page.goto('chains/no-such-chain/');
     const hrefs = await page.locator('.nf a.btn').evaluateAll((as) => as.map((a) => a.href));
-    expect(hrefs.length).toBe(4);
+    expect(hrefs.length).toBe(2); // 0.7.14: the table and the method page; the second "method" button went (one way to each)
     for (const h of hrefs) expect((await request.get(h.split('#')[0])).status(), h).toBe(200);
     expect(hrefs.every((h) => h.startsWith(ORIGIN))).toBe(true);
   });
@@ -1054,7 +1056,7 @@ test.describe('Chain timelines', () => {
 
 // Rule H: one date style a page; one "Last checked" on a chain page
 test.describe('Dates', () => {
-  const PAGES = ['', 'questions/', 'chains/bitcoin/', 'chains/raqcoin/', 'chains/cardano/', 'method/', 'official/', 'designers/', 'x/', 'edge-cases/', 'use/', 'attention/', 'milestones/', 'changes/', 'about/'];
+  const PAGES = ['', 'questions/', 'chains/bitcoin/', 'chains/raqcoin/', 'chains/cardano/', 'method/', 'official/', 'designers/', 'x/', 'edge-cases/', 'attention/', 'milestones/', 'changes/', 'about/'];
   test('English pages write days as "27 Nov 2026"; Chinese pages as 2026-11-27, never as 年月日', async ({ page, u, lang }) => {
     for (const p of PAGES) {
       const r = await page.goto(u(p));
@@ -1067,28 +1069,23 @@ test.describe('Dates', () => {
   });
   // 0.7.4 §6.6 (12-09): next to the check date, the next monthly re-check: the first Monday of a month after it, or
   // "under way this month" once that Monday has passed
-  test('A chain page shows its next re-check: a first Monday after the check date, or under way', async ({ page, u, lang }) => {
+  // 0.7.14 (A3, cuts.md row 10): the header says when the chain was checked; the schedule (a first Monday each month) is the method page's
+  test('A chain page header shows the check date and no re-check schedule (that is on the method page)', async ({ page, u, lang }) => {
     for (const id of ['bitcoin', 'raqcoin']) {
       await page.goto(u(`chains/${id}/`));
-      const c = await page.evaluate((id) => window.PQ.chain || (window.PQ.chains || []).find((x) => x.id === id), id);
       const meta = await page.locator('.dhead .meta').innerText();
-      // English says "Re-check under way" when it is due (双语审稿 E3); Chinese keeps 下次复核 本月进行中
-      const m = meta.match(lang === 'zh' ? /下次复核\s*(\d{4}-\d{2}-\d{2}|本月进行中)/ : /Next re-check\s*(\d{1,2} \w{3} \d{4})|Re-check (under way)/);
-      expect(m, `${id}: ${meta}`).not.toBeNull();
-      if (/\d{4}/.test(m[1])) {
-        const d = new Date(m[1] + (lang === 'zh' ? 'T00:00:00Z' : ' UTC'));
-        expect(d.getUTCDay(), 'a Monday').toBe(1);
-        expect(d.getUTCDate(), 'in the first week').toBeLessThanOrEqual(7);
-        if (c && c.reviewed) expect(d.toISOString().slice(0, 10) > c.reviewed).toBe(true);
-      }
+      expect(meta, `${id}: the check date`).toMatch(lang === 'zh' ? /数据核对\s*\d{4}-\d{2}-\d{2}/ : /Checked\s*\d{1,2} \w{3} \d{4}/);
+      expect(meta).not.toMatch(/Next re-check|Re-check under way|下次复核/);
     }
+    await page.goto(u('method/'));
+    await expect(page.locator('main')).toContainText(lang === 'zh' ? /每月/ : /first Monday|every month|once a month/i);
   });
 
   test('A chain page shows one "Data checked", whose ⓘ lists each part\'s own date', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));
     await expect(page.locator('main')).not.toContainText(/Network data checked|网络数据核对于|Sources checked|出处核对于/);
     // on the day a chain is corrected the one label reads "Checked and corrected on" (same date, said once; 0.7.4 B)
-    await expect(page.locator('.dhead .meta').getByText(/^(Data checked|数据核对|Checked and corrected on|数据核对并更正于)$/)).toHaveCount(1);
+    await expect(page.locator('.dhead .meta').getByText(/^(Data checked|数据核对|Checked|最近核对|Checked and corrected on|数据核对并更正于)$/)).toHaveCount(1);
   });
   // 12-03 (boss, review 11): every date on a chain page is named for what it is (data checked, corrected, X post checked, site
   // check, supply data checked), and one name never carries two different dates on the same page
@@ -1165,7 +1162,7 @@ test.describe('Accessibility', () => {
 // text may not appear twice. Per-item labels are not running text: table cells, list-row headers, source and date lines
 // (small print), the posts in an X list, chart captions, navigation, footer and the disclaimer.
 test.describe('Each thing said once', () => {
-  const PAGES = ['', 'questions/', 'method/', 'about/', 'edge-cases/', 'official/', 'designers/', 'milestones/', 'attention/', 'x/', 'use/', 'changes/', 'data/'];
+  const PAGES = ['', 'questions/', 'method/', 'about/', 'edge-cases/', 'official/', 'designers/', 'milestones/', 'attention/', 'x/', 'changes/', 'data/'];
   const repeated = (main) => {
     /* per-item fields: a designer card's NIST status and names, a flagged week's reason on the attention page */
     const SKIP = 'table, summary, .note-small, small, figure, figcaption, .xl, nav, footer, [hidden], .disclaimer, button, .chip, .ttag, .l2, .of-meta, .kv .k, .dz-st, .dz-names, .att-ev';
@@ -1258,8 +1255,8 @@ for (const p of ['method/', 'edge-cases/']) {
   test(`/${p}: each section's opening line states its rule, never restates the heading`, async ({ page, u, lang }) => {
     await page.goto(u(p));
     const secs = await page.evaluate(() => [...document.querySelectorAll('#app h2')].map((h) => {
-      const n = h.nextElementSibling;
-      return { id: h.id, head: h.textContent.trim(), line: n && n.matches('p.m-tl') ? n.textContent.trim() : null };
+      const n = h.nextElementSibling, t = n && (n.matches('p.m-tl') ? n : n.matches('details.m-more') ? n.querySelector(':scope > summary .m-tl') : null);
+      return { id: h.id, head: h.textContent.trim(), line: t ? t.textContent.trim() : null };
     }).filter((s) => s.line));
     expect(secs.length, 'the pages keep their rule lines').toBeGreaterThan(p === 'method/' ? 8 : 1);
     for (const s of secs) {

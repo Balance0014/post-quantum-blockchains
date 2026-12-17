@@ -6,7 +6,7 @@
 //    panel shares the page URL plus the chart's #anchor.
 //  - What a share says (12-16 design): the conclusion with its number, then a short line that leads to the page, then the
 //    link, in the page's language, in plain words, within 280 as X counts. The same facts as the page's link-preview card.
-//  - /changes/ is "Latest milestones" (最新进展): stage changes first, then every chain's timeline events of the last 90 days,
+//  - /changes/ is "Updates" (动态): stage changes first, then every chain's timeline events of the last 90 days,
 //    newest first, then the site's own corrections, folded.
 //  - /designers/: the other submissions are grouped by round with the day NIST announced it, newest first.
 //  - No "Updated" pill in the header and no data/method version label in the footer.
@@ -162,10 +162,10 @@ test.describe('Share', () => {
   });
 });
 
-test.describe('Latest milestones (/changes/)', () => {
+test.describe('Updates (/changes/)', () => {
   test('Stage changes first, then the last 90 days of timeline events newest first, then the site corrections folded', async ({ page, u, lang }) => {
     await page.goto(u('changes/'));
-    await expect(page.locator('h1')).toHaveText(lang === 'zh' ? '最新进展' : 'Latest milestones');
+    await expect(page.locator('h1')).toHaveText(lang === 'zh' ? '动态' : 'Updates');
     const rows = page.locator('.lp-tab tbody tr');
     expect(await rows.count()).toBeGreaterThan(0);
     const d = await rows.evaluateAll((r) => r.map((x) => x.dataset.d));
@@ -186,7 +186,7 @@ test.describe('Latest milestones (/changes/)', () => {
     await expect(page.locator('details.cr-all > summary')).toHaveText(lang === 'zh' ? /^本站更正（\d+\s处）$/ : /^Site corrections \(\d+\)$/);
     // the menus call it by the new name too
     const nav = await page.evaluate(() => [...document.querySelectorAll('a[href]')].filter((a) => /\/changes\/$/.test(a.href)).map((a) => a.textContent.trim()));
-    expect(nav).toContain(lang === 'zh' ? '最新进展' : 'Latest milestones');
+    expect(nav).toContain(lang === 'zh' ? '动态' : 'Updates');
   });
 });
 

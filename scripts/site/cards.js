@@ -366,6 +366,8 @@
     return Math.round(max / H * 1000) / 1000;
   }
   let fontsP = null;
+  /* a promise, or giving up after ms (a number or a function of it, read when the wait starts) */
+  const within = (p, ms) => Promise.race([p, new Promise((ok) => setTimeout(ok, typeof ms === "function" ? ms() : ms))]);
   /* the fonts the images use, loaded once (Chinese glyphs from Noto Sans SC, so every machine draws the same image) */
   function fonts() {
     if (fontsP) return fontsP;
@@ -373,14 +375,18 @@
     l.href = "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@500;700;900&display=block";
     document.head.appendChild(l);
     const sample = zh() ? "抗量子签名还没有今天就能用主网前大区块链没计划研究中有提案测试网能用了全员用" : "Post-Quantum 0123456789";
-    fontsP = new Promise((ok) => { l.onload = ok; l.onerror = ok; setTimeout(ok, 6000); })
+    /* 0.7.14 (A12): a font service that does not answer must not hold an image back: the stylesheet and the font files together
+       get api.fontWait (about 3 s in a browser), then the image is drawn in the system font; the build jobs (og_cards, og_image)
+       raise it, because their images must come out the same every time */
+    fontsP = within(new Promise((ok) => { l.onload = ok; l.onerror = ok; })
       .then(() => Promise.all(["500 20px 'Space Grotesk'", "700 20px 'Space Grotesk'", "500 20px 'Noto Sans SC'", "700 20px 'Noto Sans SC'", "900 20px 'Noto Sans SC'"]
-        .map((f) => document.fonts.load(f, sample).catch(() => null))));
+        .map((f) => document.fonts.load(f, sample).catch(() => null)))), () => api.fontWait);
     return fontsP;
   }
   const idsOf = (o) => [o.who, o.fig.id, ...(o.fig.ids || []), ...(o.fig.cols || []).flatMap((c) => c.ids)].filter(Boolean);
   /* draw one image: job {f: facts for PQSay, size: og|x|tg, path: the page's address after the site's root, by}; returns the canvas */
   async function draw(job, canvas) {
+    const until = Date.now() + api.fontWait; /* the fonts, the slices that arrive late and every redraw together wait this long, no longer */
     const ids = idsOf(PQSay.of(job.f));
     /* the icons are fetched together, before drawing: drawn one by one they were fetched one by one (20 chains took 4 s) */
     await Promise.all([fonts(), ...ids.map(chainOf).filter(iconSrc).map((c) => img(iconSrc(c)).then((i) => { IC.set(c.id, i); dim(c.id, i); }))]);
@@ -395,8 +401,8 @@
       const had = loaded(); MIN = Infinity; CUTS = []; TEXTS = []; FOOT = null;
       cv.width = W; cv.height = H; x = cv.getContext("2d"); x.textBaseline = "alphabetic"; x.textAlign = "left";
       card(x, W, H, job);
-      await document.fonts.ready;
-      if (loaded() === had) break;
+      await within(document.fonts.ready, Math.max(0, until - Date.now()));
+      if (loaded() === had || Date.now() >= until) break;
     }
     /* no text of ours names our own stages or says "safe" (say.js, JARGON), and none is under the smallest size */
     const bad = TEXTS.filter((t) => t !== (FOOT && FOOT.text) && PQSay.JARGON.test(t)).map((t) => `site wording: ${t}`);
@@ -404,7 +410,7 @@
     Object.assign(api, { minFont: MIN, floor: floorOf(W), cuts: [...CUTS, ...bad], band: band(x, W, H), texts: TEXTS, foot: FOOT });
     return cv;
   }
-  const api = window.PQCards = { minFont: 0, floor: 24, cuts: [], band: 0, texts: [], foot: null, draw, SIZES, colors: { ...C, TONE }, wrapAt: (t, maxW, px = 22) => { const c = document.createElement("canvas").getContext("2d"); c.font = `500 ${px}px ${FONT}`; return wrap(c, t, maxW); },
+  const api = window.PQCards = { fontWait: 3000, minFont: 0, floor: 24, cuts: [], band: 0, texts: [], foot: null, draw, SIZES, colors: { ...C, TONE }, wrapAt: (t, maxW, px = 22) => { const c = document.createElement("canvas").getContext("2d"); c.font = `500 ${px}px ${FONT}`; return wrap(c, t, maxW); },
     /* for scripts/og_cards.py: one job in, a PNG data URL out */
     png: async (job) => (await draw(job)).toDataURL("image/png") };
 })();

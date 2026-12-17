@@ -20,7 +20,7 @@ async function middle(page) {
     /* (a page under three screens long, such as the milestones page on a phone with its charts folded, has no such heading) */
     const low = document.documentElement.scrollHeight > 3 * innerHeight ? 1.3 * innerHeight : 0;
     let i = -1, best = Infinity;
-    hs.forEach((h, j) => { const t = h.getBoundingClientRect().top; if (h.getClientRects().length && t + scrollY > low && Math.abs(t - innerHeight / 2) < best) { best = Math.abs(t - innerHeight / 2); i = j; } });
+    hs.forEach((h, j) => { const t = h.getBoundingClientRect().top; if (h.getClientRects().length && !h.closest('details:not([open])') && t + scrollY > low && Math.abs(t - innerHeight / 2) < best) { best = Math.abs(t - innerHeight / 2); i = j; } });
     if (i >= 0) window.scrollBy(0, hs[i].getBoundingClientRect().top - 0.4 * innerHeight);
     return i;
   }, HEADS);

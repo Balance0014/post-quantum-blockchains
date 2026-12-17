@@ -2713,7 +2713,7 @@
     },
     "block_interval_s": 75,
     "block_interval_source": "https://zips.z.cash/zip-0208",
-    "view_url": "https://blockchair.com/zcash"
+    "view_url": "https://zcashexplorer.app/"
    },
    "code": {
     "repo": "ZcashFoundation/zebra"
@@ -6751,7 +6751,7 @@
     },
     "block_interval_s": 600,
     "block_interval_source": "https://github.com/bitcoin-cash-node/bitcoin-cash-node/blob/master/src/chainparams.cpp#L101",
-    "view_url": "https://blockchair.com/bitcoin-cash"
+    "view_url": "https://blockexplorer.one/bitcoin-cash/mainnet"
    },
    "code": {
     "repo": "bitcoin-cash-node/bitcoin-cash-node",
@@ -6896,7 +6896,7 @@
     "check": {
      "preset": "blockchair",
      "url": "https://api.blockchair.com/litecoin/stats",
-     "view_url": "https://blockchair.com/litecoin"
+     "view_url": "https://litecoinspace.org/"
     }
    },
    "code": {

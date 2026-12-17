@@ -197,7 +197,11 @@ class SearchAnswers(unittest.TestCase):
                 f = self.site / pre / 'llms.txt'
                 self.assertTrue(f.exists())
                 text = f.read_text(encoding='utf-8')
-                head = text.split('\n## ')[1:3]
+                # 0.7.14: a literal command for Bitcoin's stage comes first (Quick start), then the short answers
+                head = text.split('\n## ')[1:4]
+                self.assertTrue(head[0].startswith('Quick start' if lang == 'en' else '快速开始'), head[0][:40])
+                self.assertIn('data/chains/bitcoin.json', head[0])
+                head = head[1:]
                 self.assertTrue(head[0].startswith('Short answers' if lang == 'en' else '简答'), head[0][:40])
                 answers = [x for x in head[0].split('\n') if x.startswith('- ')]
                 self.assertGreaterEqual(len(answers), 5)

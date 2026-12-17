@@ -8,7 +8,7 @@ test.describe('/compare/: an example when nothing is picked', () => {
     await page.goto(u('compare/'));
     await expect(page.locator('table.cmp thead th[scope="col"] a')).toHaveCount(3);
     await expect(page.locator('table.cmp thead').first()).toContainText(lang === 'zh' ? /比特币/ : /Bitcoin/);
-    await expect(page.locator('.cmp-eg')).toContainText(lang === 'zh' ? '示例' : 'Example');
+    await expect(page.locator('.cmp-eg'), '0.7.14 (cuts.md row 24): the chips with × say it, no example line').toHaveCount(0);
     await expect(page.locator('[data-rm]')).toHaveCount(3);
     await expect(page.locator('.cmp-sum'), 'the static summary of the six largest chains stays for search').toHaveCount(1);
     expect(new URL(page.url()).search).toBe('');
@@ -29,7 +29,7 @@ test.describe('/compare/: an example when nothing is picked', () => {
     await page.goBack();
     expect(new URL(page.url()).search, 'Back shows the example as it was').toBe('');
     await expect(page.locator('table.cmp thead th[scope="col"] a')).toHaveCount(3);
-    await expect(page.locator('.cmp-eg')).toHaveCount(1);
+    await expect(page.locator('.cmp-eg')).toHaveCount(0);
   });
 
   test('adding a chain to the example works; an address that names chains, and an empty one, behave as before', async ({ page, u }) => {

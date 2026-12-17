@@ -85,8 +85,8 @@ def blocks(page):
 def header_date(page, lang):
     """The "Data checked" date in a chain page's header, as YYYY-MM-DD."""
     head = re.search(r'<header class="dhead">.*?<div class="meta">(.*?)</div>', page, re.S).group(1)
-    # the date right after the term titled "Data checked" (0.7.4 put a "Next re-check" date after it)
-    d = re.search(r'data-title="(?:Data checked|数据核对)">[^<]*</span>\s*<span class="mono">([^<]+)</span>', head).group(1)
+    # the date right after the term titled "Checked" (0.7.14 renamed it from "Data checked" and dropped the "Next re-check" date)
+    d = re.search(r'data-title="(?:Data checked|Checked|数据核对|最近核对)">[^<]*</span>\s*<span class="mono">([^<]+)</span>', head).group(1)
     return d if lang == 'zh' else datetime.strptime(d, '%d %b %Y').strftime('%Y-%m-%d')
 
 
