@@ -108,3 +108,23 @@ test.describe('Ecosystem map image', () => {
     expect(dl.suggestedFilename()).toBe('post-quantum-eco-tg.png');
   });
 });
+
+// a chain under watch (listing.status "watch"; a missing field is listed) is left out of the picture and the comparer's picker, and search labels it
+test('A chain under watch is not in the ecosystem image or the compare picker, and search labels it', async ({ page, u, lang }) => {
+  await page.goto(u('compare/?c=bitcoin,ethereum'));
+  const r = await page.evaluate(() => {
+    const before = ecoFacts(), id = D.chains.find((c) => c.id === 'solana').id;
+    D.chains.find((c) => c.id === id).listing = { status: 'watch' };
+    const after = ecoFacts();
+    return { before: before.n, after: after.n, inBox: after.boxes.some((b) => b.ids.includes(id)), wasIn: before.boxes.some((b) => b.ids.includes(id)), noField: listed(D.chains.find((c) => c.id === 'bitcoin')), watch: watching(D.chains.find((c) => c.id === id)) };
+  });
+  expect(r.wasIn).toBe(true);
+  expect(r.inBox).toBe(false);
+  expect(r.after).toBe(r.before - 1);
+  expect(r.noField).toBe(true);
+  expect(r.watch).toBe(true);
+  // the dialog's row carries the label
+  await page.keyboard.press('ControlOrMeta+KeyK');
+  await page.locator('#fd-q').fill('solana');
+  await expect(page.locator('#fd-l .fd-w').first()).toHaveText(lang === 'zh' ? '观察中' : 'Under watch');
+});

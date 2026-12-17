@@ -261,7 +261,7 @@ const UI = {
     nav_about: "About", nav_disc: "Disclaimer", brand_name: "Post-Quantum Blockchains",
     nav_designers: "Signature standards and designers", nav_official: "Government deadlines", f_h2: "Reference and data",
     ng: { tracker: "Tracker", updates: "Latest", research: "Research", about: "Project" }, ng_chains: "All chains", ng_timeline: "Mainnet timeline", ng_data: "Data",
-    fd_t: "Search chains and pages", fd_ph: "Coin name, ticker or page", fd_close: "Close", fd_keys: "↑ ↓ to choose · Enter to open · Esc to close", fd_page: "Page", fd_pages: "Pages", fd_chains: "Chains", fd_big: "Largest chains", fd_wait: "Loading the list", fd_none: "No results", fd_n: (n) => `${n} results`,
+    fd_t: "Search chains and pages", fd_ph: "Coin name, ticker or page", fd_close: "Close", fd_watch: "Under watch", fd_keys: "↑ ↓ to choose · Enter to open · Esc to close", fd_page: "Page", fd_pages: "Pages", fd_chains: "Chains", fd_big: "Largest chains", fd_wait: "Loading the list", fd_none: "No results", fd_n: (n) => `${n} results`,
     cons_label: "Consensus", issue_label: "Issuance", cap_label: "Max supply",
     burn_label: "Burning", burn_kv: {}, cap_none: "No maximum", cap_approx: "About ", cap_unver: "Not verified", cap_about: () => "", econ_note: "Sources disagree",
     econ_src: (h, d) => `Source: ${h}${d ? ` · supply data checked ${d}` : ""}`,
@@ -611,7 +611,7 @@ const UI = {
     nav_about: "关于我们", nav_disc: "免责声明", brand_name: "抗量子区块链进度表",
     nav_designers: "签名算法和设计者", nav_official: "政府期限", f_h2: "资料和数据",
     ng: { tracker: "进度表", updates: "最新", research: "研究资料", about: "项目" }, ng_chains: "全部链", ng_timeline: "主网时间线", ng_data: "数据",
-    fd_t: "搜索链和页面", fd_ph: "输入币名、代码或页面名", fd_close: "关闭", fd_keys: "↑ ↓ 选择 · 回车打开 · Esc 关闭", fd_page: "页面", fd_pages: "页面", fd_chains: "链", fd_big: "市值最大的链", fd_wait: "正在加载列表", fd_none: "没有结果", fd_n: (n) => `${n} 条结果`,
+    fd_t: "搜索链和页面", fd_ph: "输入币名、代码或页面名", fd_close: "关闭", fd_watch: "观察中", fd_keys: "↑ ↓ 选择 · 回车打开 · Esc 关闭", fd_page: "页面", fd_pages: "页面", fd_chains: "链", fd_big: "市值最大的链", fd_wait: "正在加载列表", fd_none: "没有结果", fd_n: (n) => `${n} 条结果`,
     cons_label: "共识机制", issue_label: "发行方式", cap_label: "最大供应量",
     burn_label: "销毁机制", burn_kv: { true: "有", false: "无" }, cap_none: "无上限", cap_approx: "约 ", cap_unver: "未核实", cap_about: (s, exact) => `（${exact ? "" : "约 "}${s}）`, econ_note: "出处不一致",
     econ_src: (h, d) => `出处：${h}${d ? ` · 供应数据核对 ${d}` : ""}`,
@@ -5071,10 +5071,10 @@ function renderCompare() {
     ["c_exp", (c) => { const e = FACT.exposed(c); return `${e.big ? `<b>${esc(e.big)}</b><br>` : ""}${cell(e.text, e.src, e.srcL)}`; }],
     ["c_next", (c) => cell(FACT.next(c))],
   ];
-  const table = cs.length >= 2 ? `<div class="tablebox"><table class="cmp"><thead><tr><th scope="col"><span class="sr">${esc(L("cmp_row"))}</span></th>${cs.map((c) => `<th scope="col" data-c="${c.id}"><a href="${chainURL(c.id)}">${chainIcon(c, 24)}${esc(name(c))}</a></th>`).join("")}</tr></thead>
+  const table = cs.length >= 2 ? `<div class="tablebox"><table class="cmp"><thead><tr><th scope="col"><span class="sr">${esc(L("cmp_row"))}</span></th>${cs.map((c) => `<th scope="col"><a href="${chainURL(c.id)}">${chainIcon(c, 24)}${esc(name(c))}</a></th>`).join("")}</tr></thead>
     <tbody>${rows.map(([kk, f]) => `<tr><th scope="row">${esc(L(kk))}</th>${cs.map((c) => `<td data-l="${esc(name(c))}" data-c="${c.id}">${f(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${ex ? cmpTry() + cmpSummary(ids) : ""}` : `<p class="vw-none">${esc(L("cmp_need"))}</p>${cmpTry()}${cmpSummary()}`;
   const picker = D.pick ? `<p class="row-btns"><a class="btn" href="${href("compare/")}?c=${ids.join(",")}">${esc(L("cmp_change"))} →</a></p>`
-    : `<div class="cmp-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("cmp_add"))}</span><input id="cmp-q" type="search" autocomplete="off" placeholder="${esc(L("cmp_add"))}" list="cmp-list"></label><datalist id="cmp-list">${D.chains.slice().sort((a, b) => name(a).localeCompare(name(b))).map((c) => `<option value="${esc(name(c))}">`).join("")}</datalist>
+    : `<div class="cmp-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("cmp_add"))}</span><input id="cmp-q" type="search" autocomplete="off" placeholder="${esc(L("cmp_add"))}" list="cmp-list"></label><datalist id="cmp-list">${D.chains.filter(listed).slice().sort((a, b) => name(a).localeCompare(name(b))).map((c) => `<option value="${esc(name(c))}">`).join("")}</datalist>
       <div class="cmp-on">${cs.map((c) => `<button type="button" class="chip-x" data-rm="${c.id}" aria-label="${esc(L("cmp_rm")(name(c)))}">${esc(name(c))} ×</button>`).join("")}</div>
       <p class="note-small" id="cmp-full" role="status" hidden>${esc(L("cmp_full"))}</p></div>`;
   const title = D.pick && cs.length === 2 ? L("cmp_pair")(name(cs[0]), name(cs[1])) : !ex && cs.length >= 2 ? L("cmp_t")(cs.map(name).join(lang === "zh" ? "、" : ", ")) : L("cmp_title");
@@ -5087,12 +5087,14 @@ function renderCompare() {
     <p class="note-small">${esc(L("cmp_note"))}${SEP(L("cmp_note"))}<a href="${href("fix/")}">${esc(L("fx_title"))}${SEP(L("fx_title"))}→</a></p>
   </div>`);
   if (PRE || D.pick) return;
+  const mainT = cs.length >= 2 && document.querySelector("table.cmp"); /* the first table is the comparison; the summary comes after it */
+  if (mainT) mainT.querySelectorAll("thead th[scope=col]").forEach((th, i) => { if (ids[i]) th.dataset.c = ids[i]; }); /* names each column for the glide (the static pages keep their markup) */
   /* a chain added or removed is a choice (setURL): Back puts the comparison as it was on arrival back */
   const go = (next) => { const u = "?c=" + next.join(","); setURL(location.pathname + u, true); HYD = false; cmpFlip(() => { renderCompare(); initShare(); }); };
   if (!cmpPop) { cmpPop = true; window.addEventListener("popstate", () => { HYD = false; renderCompare(); initShare(); }); }
   /* Enter adds too: WebKit fires no change event for Enter in a search box */
   document.getElementById("cmp-q").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } }); /* leaving the box commits it: the change event follows */
-  document.getElementById("cmp-q").addEventListener("change", (e) => { const v = norm(e.target.value); const c = D.chains.find((x) => norm(name(x)) === v || norm(x.name) === v || norm(x.ticker) === v);
+  document.getElementById("cmp-q").addEventListener("change", (e) => { const v = norm(e.target.value); const c = D.chains.filter(listed).find((x) => norm(name(x)) === v || norm(x.name) === v || norm(x.ticker) === v);
     if (c && !ids.includes(c.id) && ids.length < 4) go([...ids, c.id]); else { if (c && !ids.includes(c.id)) document.getElementById("cmp-full").hidden = false; e.target.value = ""; } });
   document.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => { const next = ids.filter((x) => x !== b.dataset.rm); cmpOut(b.dataset.rm, () => go(next)); }));
 }
@@ -5206,12 +5208,15 @@ function mkLanding(st) {
 /* 0.7.16: the ecosystem map's facts: every chain of the data, in the boxes of PQSay (say.js, ECO_KEYS) by how far it has got, from the
    stage and the category of our own data and nothing else. A chain whose main network is not live is placed by its stage, never
    in the two boxes of what is usable, and is listed in `pre` (the picture rings it). In a box: market cap rank, then name */
+/* a chain under watch (data/chains.json listing.status "watch"; a missing field is listed) stays out of the images and the comparer's picker; search still finds it, labelled */
+const watching = (c) => (((c.listing && c.listing.status) || c.listing_status || c.watch) === "watch" || c.watch === true);
+const listed = (c) => !watching(c);
 function ecoFacts() {
   const live = (c) => c.category !== "pre_mainnet", rk = (a, b) => (a.rank == null) - (b.rank == null) || (a.rank || 0) - (b.rank || 0) || name(a).localeCompare(name(b), lang);
   const key = (c) => { const s = live(c) ? c.stage : Math.min(c.stage, 3); return s >= 4 ? (c.category === "native" ? "day" : "use") : ["none", "res", "prop", "test"][s]; };
-  const boxes = PQSay.ECO_KEYS.map((k) => { const cs = D.chains.filter((c) => key(c) === k).sort(rk); return { k, ids: cs.map((c) => c.id), pre: cs.filter((c) => !live(c)).map((c) => c.id) }; });
+  const boxes = PQSay.ECO_KEYS.map((k) => { const cs = D.chains.filter((c) => listed(c) && key(c) === k).sort(rk); return { k, ids: cs.map((c) => c.id), pre: cs.filter((c) => !live(c)).map((c) => c.id) }; });
   const a = boxes[0].ids.length;
-  return { t: "eco", n: D.chains.length, k: a + boxes[1].ids.length, a, boxes };
+  return { t: "eco", n: D.chains.filter(listed).length, k: a + boxes[1].ids.length, a, boxes };
 }
 /* what the chosen image says, as facts for PQSay; the chains of an overview go by market cap */
 function mkFacts(st) {
@@ -5423,7 +5428,7 @@ function fdFind(q) {
   return { chains: cs.slice(0, 7), pages, go: r.go, more: cs.length > 7 ? cs.length : 0, none: !cs.length && !pages.length, dym: !r.exact && !r.go && r.hits.length > 0 && r.hits[0].tier === 5, q };
 }
 const fdRow = (i, c, nav) => nav ? `<li id="fd-o${i}" role="option" aria-selected="false" data-url="${esc(c.url)}"><svg class="fd-pg" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h7l3 3v8H3z M10 2.5v3h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="cn">${esc(c.label)}</span><span class="ln">${esc(L("fd_page"))}</span></li>`
-  : `<li id="fd-o${i}" role="option" aria-selected="false" data-url="${esc(chainURL(c.id))}">${chainIcon(c)}<span class="cn">${esc(name(c))}</span><span class="mono ct">${esc(c.ticker)}</span>${lineTag(c)}<b class="gs s${c.stage}" aria-label="${esc(stageTitle(c.stage))}">${c.stage}</b></li>`;
+  : `<li id="fd-o${i}" role="option" aria-selected="false" data-url="${esc(chainURL(c.id))}">${chainIcon(c)}<span class="cn">${esc(name(c))}</span><span class="mono ct">${esc(c.ticker)}</span>${lineTag(c)}${watching(c) ? `<span class="fd-w">${esc(L("fd_watch"))}</span>` : ""}<b class="gs s${c.stage}" aria-label="${esc(stageTitle(c.stage))}">${c.stage}</b></li>`;
 function fdDraw() {
   const ul = document.getElementById("fd-l"), inp = document.getElementById("fd-q"), st = document.getElementById("fd-s");
   if (!FD.list) { setHTML(ul, `<li class="cl-h" role="presentation">${esc(L("fd_wait"))}</li>`); FD.rows = []; return; }

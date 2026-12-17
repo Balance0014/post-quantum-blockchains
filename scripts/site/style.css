@@ -2454,3 +2454,4 @@ details.dref > summary h2{font-size:var(--t-md,16px)}
 .cmp-bar .bar6{display:grid;width:min(100%,180px);height:14px;gap:3px}
 .cmp-bar .bar6 i{border-radius:3px}
 table.cmp [data-c].cmp-out{opacity:0;transition:opacity 100ms ease}
+.fd-w{font-size:var(--t-xs);color:var(--ink-3);border:1px solid var(--line-2);border-radius:999px;padding:1px 8px;white-space:nowrap}

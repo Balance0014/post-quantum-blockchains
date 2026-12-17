@@ -2972,7 +2972,7 @@ def main():
                            'h': '|'.join([v['algo'].get('en', ''), v['algo'].get('zh', ''), *[f"{CHIPS[k]['en']} {CHIPS[k]['zh']}" for k in v['chips']],
                                           *[FAM_WORDS.get(f, '') for f in v['fam']]])} for v in views], ensure_ascii=False).replace('</', '<\\/')
     # the same chains for the search dialog on every page (Cmd+K; fdChains in scripts/site/app.js): the 404 page's records and the logo flag
-    (out / 'assets' / 'find.json').write_text(json.dumps([{**r, 'icon': bool(v.get('icon'))} for r, v in zip(json.loads(nf_data), views)], ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    (out / 'assets' / 'find.json').write_text(json.dumps([{**r, 'icon': bool(v.get('icon')), **({'watch': True} if ((v.get('listing') or {}).get('status') == 'watch') else {})} for r, v in zip(json.loads(nf_data), views)], ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     nf_text = json.dumps({l: {k: TEXT[l][k] for k in ('nf_none', 'nf_dym', 'nf_native', 'nf_hint', 'nf_tok', 'nf_token')} for l in ('en', 'zh')}, ensure_ascii=False)
     t = TEXT['en']
     # The first paint never waits for an outside file (12-16: Google Fonts and style.css, both render-blocking, left a white
