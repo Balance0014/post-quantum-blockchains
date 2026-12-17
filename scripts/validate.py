@@ -579,6 +579,8 @@ def validate_chains():
     if net_path.exists():
         net=json.loads(net_path.read_text(encoding='utf-8'))
         require(set(net['chains'])=={c['id'] for c in chains},'data/network.json must have one entry per chain; run scripts/patrol.py')
+        early=[i for i,n in net['chains'].items() if (n.get('block') or {}).get('queried_at_utc','9')<net['checked_at_utc']]
+        require(not early,f'data/network.json: checked_at_utc is later than the check of {len(early)} chains ({", ".join(early[:3])}); a partial patrol run must keep the last full run\'s time')
     print(f'OK: {len(chains)} chains in chains.json, {len(left)} top-{TOP_N} coins left out with reasons')
 
 # /notes/ was withdrawn in 0.7.3. Its four old addresses stay only as redirect pages (noindex, a meta refresh, a canonical link
@@ -664,6 +666,14 @@ def review_data_errors(chains,history,texts=()):
             if re.search(r"\b(the|its|world's) (first|only)\b|\bfirst[- ]ever\b",sm.get('en') or '',re.I) and not re.search(r'\b(say|says|said|claims?|claimed|calls|calling|called|according to|bills|billed)\b',sm['en'],re.I):
                 out.append(f'{cid}.x_talk {x.get("date")}: "first/only" without says/claims: {sm["en"][:70]}')
     return out
+
+def holder_stage_errors(chains,holders):
+    """The "For holders" sentences (data/holders.json) are written for one stage, recorded beside them as `stage`: when a chain's
+    stage moves, the sentences are read again and the number is raised by hand (12-17: Aptos, Zcash and TON had moved and
+    their sentences still described the stage before)."""
+    return [f"data/holders.json {c['id']}: written for stage {holders[c['id']].get('stage')}, the chain is now stage {c['stage']} (re-read the three sentences, then set stage)"
+            for c in chains if c['id'] in holders and holders[c['id']].get('stage')!=c['stage']]
+
 
 def restage_errors(chains,history):
     """Two more §4 data locks (on since the data fix for pearl, cronos and pi-network, #44):
@@ -856,6 +866,8 @@ def validate():
     require(not bad,'Wording (0.7.3):\n'+'\n'.join('  '+x for x in bad[:60]))
     bad=notes_errors()
     require(not bad,'/notes/ is withdrawn:\n'+'\n'.join('  '+x for x in bad))
+    bad=holder_stage_errors(read('chains.json')['chains'],read('holders.json'))
+    require(not bad,'For holders out of date:\n'+'\n'.join('  '+x for x in bad))
     bad=stage_text_errors(read('chains.json')['chains'],read('holders.json'),read('pages/edge-cases.json'))
     require(not bad,'Text naming a stage is out of step with the stage (0.7.4):\n'+'\n'.join('  '+x for x in bad))
     bad=review_data_errors(read('chains.json')['chains'],read('stage-history.json'),[('holders.json',read('holders.json'))])

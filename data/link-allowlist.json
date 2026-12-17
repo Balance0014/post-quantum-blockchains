@@ -128,6 +128,10 @@
   {
    "host": "cryptoslate.com",
    "reason": "CryptoSlate answers 403 to automated requests (bot protection); the article opened in a browser when checked by hand on 2026-12-16. Cited only as an unverified lead."
+  },
+  {
+   "host": "explorer.adifoundation.ai",
+   "reason": "ADI's block explorer answers 403 to automated requests (Cloudflare challenge), also in a built-in browser on 2026-12-16; the address is the main explorer given on ADI's own documentation page (docs.adi.foundation/adi-networks/adi-mainnet)."
   }
  ]
 }

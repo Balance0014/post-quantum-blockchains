@@ -401,6 +401,10 @@ def main():
     result = {'license': DATA_LICENSE, 'checked_at_utc': iso(start), 'window_start': since[:10],
               'rule': {'stall_min_minutes': STALL_MIN_MINUTES, 'stall_multiple': STALL_MULTIPLE, 'window_days': WINDOW_DAYS},
               'chains': dict((old or {}).get('chains', {})) if only else {}}
+    if only and old:
+        # a partial run reads a few chains: the file keeps the start of its last full run, or every other chain
+        # would claim a check it did not have (12-17: --only adi made 107 chains look 12 hours fresher)
+        result['checked_at_utc'], result['window_start'] = old['checked_at_utc'], old['window_start']
     failures = 0
     for c in chains:
         if only and c['id'] not in only:
@@ -464,7 +468,7 @@ def main():
         print(json.dumps(items, ensure_ascii=False, indent=1))
         return
     out_path.write_text(json.dumps(result, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    if items and not args.no_changes_file:
+    if items and not args.no_changes_file and not only:  # a partial run is a person filling a gap, not the day's news
         prev = old['checked_at_utc'][:10]
         issue = {'date': today, 'range': {'from': prev, 'to': today}, 'source': 'patrol', 'items': items}
         (ROOT / 'data/changes').mkdir(exist_ok=True)
