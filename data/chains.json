@@ -4366,8 +4366,8 @@
     "grade": "primary"
    },
    "algo_note": {
-    "en": "RainbowPro and UOV configurations; the key configuration selects the scheme. Since fork height 267120, new keys default to configuration 274 (RAINBOW16_72_8_48); keys made before then use Rainbow(16,32,32,32).",
-    "zh": "可选 RainbowPro 与 UOV 两类配置，由密钥配置决定方案。分叉高度 267,120 起，新密钥默认用配置 274（RAINBOW16_72_8_48）；之前生成的密钥用 Rainbow（16,32,32,32）。"
+    "en": "RainbowPro and UOV configurations; the key configuration selects the scheme. Since fork height 267120, new keys default to configuration 274 (RAINBOW16_72_8_48); keys made before then use Rainbow(16,32,32,32). The UOV configurations use GF(256) with 112, 184 or 244 vinegar and 44, 72 or 96 oil variables, not the parameter sets of UOV in NIST's additional signatures.",
+    "zh": "可选 RainbowPro 与 UOV 两类配置，由密钥配置决定方案。分叉高度 267,120 起，新密钥默认用配置 274（RAINBOW16_72_8_48）；之前生成的密钥用 Rainbow（16,32,32,32）。UOV 配置用 GF(256)，醋变量 112、184 或 244，油变量 44、72 或 96，不是 NIST 附加签名中 UOV 的标准参数。"
    },
    "no_team": true,
    "no_team_note": {
@@ -4382,14 +4382,14 @@
    },
    "scheme_label": {
     "other": {
-     "en": "Rainbow with its own parameters (Rainbow was a NIST round 3 finalist, not selected)",
-     "zh": "Rainbow，项目自定参数（Rainbow 是 NIST 第三轮决赛方案，未入选）"
+     "en": "Rainbow · non-standard parameters (Rainbow was a NIST round 3 finalist, not selected); UOV · non-standard parameters (UOV is a round 3 candidate in NIST's additional signatures)",
+     "zh": "Rainbow · 非标准参数（Rainbow 是 NIST 第 3 轮决赛方案，未入选）；UOV · 非标准参数（UOV 是 NIST 附加签名第 3 轮候选）"
     }
    },
    "flag_label": {
     "nonstd": {
-     "en": "Rainbow, own parameters",
-     "zh": "Rainbow，自定参数"
+     "en": "Rainbow / UOV · non-standard parameters",
+     "zh": "Rainbow / UOV · 非标准参数"
     },
     "broken": {
      "en": "The original Rainbow(16,32,32,32) parameter set was broken by a classical-computer attack; this affects only keys made before block 267,120.",
