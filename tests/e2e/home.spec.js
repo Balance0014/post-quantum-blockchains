@@ -271,7 +271,7 @@ test.describe('Home', () => {
   /* every filter button, one test per filter group so each fits its time in every browser (WebKit on the test machine
      takes about 3 s a click); the guard below fails if the page gains a group this list does not name. Consensus is a row of
      options again since 12-03 (boss: the same as Category and Stage) */
-  const FILTER_GROUPS = ['stage', 'cat', 'cons', 'ss', 'fam', 'cov', 'mig', 'audit', 'net', 'netw', 'issue'];
+  const FILTER_GROUPS = ['stage', 'cat', 'cons', 'ss', 'fam', 'cov', 'mig', 'audit', 'net', 'issue'];
   test('Filters: the per-group tests below cover every filter group on the page', async ({ page }) => {
     const ks = await page.locator('.fbtn[data-k]').evaluateAll((bs) => [...new Set(bs.map((b) => b.dataset.k))].sort());
     expect(ks).toEqual([...FILTER_GROUPS].sort());
@@ -1118,7 +1118,7 @@ for (const start of ['', '#chains?scope=top', '#chains?cat=needs_upgrade&scope=t
   test(`Filter counts (§5.5): every button's number is the rows it shows, starting from "${start || 'all'}"`, async ({ page, u }) => {
     await page.goto(u('') + start);
     const shown = async () => +(await page.locator('#count').textContent()).match(/\d+/)[0];
-    const btns = await page.locator('.fbtn[data-k="stage"], .fbtn[data-k="cat"], .fbtn[data-k="fam"]').evaluateAll((bs) =>
+    const btns = await page.locator('.fbtn[data-k="stage"], .fbtn[data-k="cat"], .fbtn[data-k="fam"], .fbtn[data-k="ss"], .fbtn[data-k="mig"], .fbtn[data-k="audit"]').evaluateAll((bs) =>
       bs.filter((b) => b.getAttribute('aria-pressed') !== 'true' && b.getAttribute('aria-disabled') !== 'true').map((b) => ({ k: b.dataset.k, v: b.dataset.v, n: +b.querySelector('.n').textContent })));
     expect(btns.length).toBeGreaterThan(5);
     for (const b of btns) {

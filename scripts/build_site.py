@@ -261,6 +261,52 @@ def scheme_labels(c):
     return out
 
 
+# The home page's "Signature family" row, in NIST's own families (IR 8528 tables, FIPS 204/205, SP 800-208). One chain can sit in
+# several (it names two schemes); 'own' is a scheme the project designed and has not published for review; 'none' has no scheme yet.
+SIG_FAMILIES = ('lattice', 'hash', 'multivariate', 'code', 'isogeny', 'mpcith', 'symmetric', 'own', 'none')
+SIG_FAM_WORDS = {'lattice': 'lattice lattice-based 格 格密码 基于格的签名', 'hash': 'hash-based 哈希 哈希签名 基于哈希的签名',
+                 'multivariate': 'multivariate 多变量 多变量签名', 'code': 'code-based 编码 编码密码', 'isogeny': 'isogeny-based 同源 同源密码',
+                 'mpcith': 'mpc-in-the-head', 'symmetric': 'symmetric-based', 'own': '自研 自研方案 own design', 'none': ''}
+
+
+def sig_families(c):
+    """NIST families of the schemes a chain uses or proposes, from the same map the algorithm map draws (nist_map)."""
+    f = {n['fam'] for n in nist_map(c) if n['fam'] != 'other'}
+    sts = {st for _, st in schemes(c)}
+    if 'custom' in sts or (nist_map(c) and not f):
+        f.add('own')
+    if 'none' in sts:
+        f.add('none')
+    return [k for k in SIG_FAMILIES if k in f]
+
+
+# The "Standard status" row: NIST's track for each scheme a chain names, so a chain with two schemes counts under both. A variant of
+# a NIST standard is only a variant (it has no review of its own); a candidate with its own parameters keeps its NIST status and
+# is also a variant. Whether a parameter set has a published break is a separate fact (the 'broken' flag), never a status here.
+SS_FILTER = ('std', 'sel', 'hash', 'round3', 'dropped', 'var', 'custom', 'none')
+_SS_OF_NIST = {'fips': 'std', 'draft': 'sel', 'sp800208': 'hash', 'round3': 'round3', 'dropped': 'dropped'}
+
+
+def ss_filter(c):
+    out = set()
+    for n in nist_map(c):
+        st = _SS_OF_NIST.get(n['st'])
+        if n['st'] == 'notnist' and n['scheme'] == 'WOTS+':
+            st = 'hash'  # the one-time signature inside XMSS (RFC 8391); no NIST standard of its own
+        if st and n['var'] and st in ('std', 'sel', 'hash'):
+            out.add('var')
+        elif st:
+            out.add(st)
+            if n['var']:
+                out.add('var')
+    sts = {st for _, st in schemes(c)}
+    if 'custom' in sts:
+        out.add('custom')
+    if 'none' in sts:
+        out.add('none')
+    return [k for k in SS_FILTER if k in out]
+
+
 def standard_status(c):
     """The chain's best standard status, used where one value is needed (the security level, the sort order)."""
     sts = {st for _, st in schemes(c)}
@@ -775,7 +821,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'aliases': (c.get('aliases') or []) + [a for a in c.get('zh_aliases') or [] if a not in (c.get('aliases') or [])], 'pinyin': c.get('pinyin') or [], 'formerly': c.get('formerly'),
         # J3: for stages 0 and 1, where we looked and found nothing (our dated, sourced checks marked nothing_found)
         'looked': [{'date': x.get('date'), 'en': x.get('name'), 'zh': x.get('zh'), 'url': x.get('source_url')} for x in c.get('checks', []) if x.get('nothing_found')] if c['stage'] <= 1 else [],
-        'group': group_of(c, rank), 'category': category_of(c), 'rank': rank, 'stage': c['stage'], 'algo': c['algo'], 'chips': c['algo_chips'], 'fam': families(c),
+        'group': group_of(c, rank), 'category': category_of(c), 'rank': rank, 'stage': c['stage'], 'algo': c['algo'], 'chips': c['algo_chips'], 'fam': families(c), 'sfam': sig_families(c), 'ssf': ss_filter(c),
         'consensus': c.get('consensus'), 'holder': c['holder_can_use_today'], 'note': c.get('note'), 'four': c.get('four'),
         'latest': {'date': ls.get('date'), 'en': ls.get('text'), 'zh': ls.get('zh'), 'checked': bool(ls.get('is_check_date'))},
         'checked': (n.get('block', {}).get('queried_at_utc') or net.get('checked_at_utc') or '')[:10] or None,
@@ -1496,14 +1542,15 @@ def one_per_chain(rows):
 
 
 # what the watchlist block and the search read of a chain under watch; the rest of a chain's row is not sent (the home page has a size limit per chain)
-WATCH_KEYS = ('id', 'name', 'zh_name', 'ticker', 'aliases', 'pinyin', 'icon', 'category', 'rank', 'stage', 'listing')
+WATCH_KEYS = ('id', 'name', 'zh_name', 'ticker', 'aliases', 'pinyin', 'icon', 'category', 'rank', 'stage', 'listing',
+              'algo', 'sfam', 'ssf', 'mig', 'audit')  # the fields the filters and the search read
 
 
 def home_view(v, lang):
     """The home page only needs what its table, blocks and charts show; everything else is on the chain's own page.
     Long texts carry only the page's language, to keep the page small."""
     n, b, code = v['net'], v['net']['block'], v['net']['code']
-    keep = ('id', 'icon', 'name', 'zh_name', 'aliases', 'pinyin', 'ticker', 'kind', 'category', 'rank', 'stage', 'algo', 'chips', 'fam', 'status', 'schemes', 'nist', 'hybrid',
+    keep = ('id', 'icon', 'name', 'zh_name', 'aliases', 'pinyin', 'ticker', 'kind', 'category', 'rank', 'stage', 'algo', 'chips', 'fam', 'sfam', 'ssf', 'status', 'schemes', 'nist', 'hybrid',
             'cov', 'prog', 'scope', 'design', 'netw', 'claim', 'basis_grade', 'flags', 'econ', 'no_team')
     h = {k: v[k] for k in keep}
     # token economics: the table, filters and tooltips read only the values; each value's source, the note and the check date
@@ -3136,7 +3183,7 @@ def main():
     # the chains for the 404 search: the names it matches (as keysOf in app.js) and the text of hay() in app.js
     nf_data = json.dumps([{**{k: v[k] for k in ('id', 'name', 'zh_name', 'ticker', 'aliases', 'pinyin', 'rank', 'stage', 'category')},
                            'h': '|'.join([v['algo'].get('en', ''), v['algo'].get('zh', ''), *[f"{CHIPS[k]['en']} {CHIPS[k]['zh']}" for k in v['chips']],
-                                          *[FAM_WORDS.get(f, '') for f in v['fam']]])} for v in views + watch], ensure_ascii=False).replace('</', '<\\/')
+                                          *[FAM_WORDS.get(f, '') for f in v['fam']], *[SIG_FAM_WORDS.get(f, '') for f in v['sfam']], *[n['scheme'] for n in v['nist'] if n['scheme']]])} for v in views + watch], ensure_ascii=False).replace('</', '<\\/')
     # the same chains for the search dialog on every page (Cmd+K; fdChains in scripts/site/app.js): the 404 page's records and the logo flag
     (out / 'assets' / 'find.json').write_text(json.dumps([{**r, 'icon': bool(v.get('icon')), 'rv': v.get('reviewed'), 'lt': ({k: x[k] for k in ('date', 'en', 'zh')} if (x := (v.get('prog') or {}).get('last')) else None), **({'watch': True} if ((v.get('listing') or {}).get('status') == 'watch') else {})} for r, v in zip(json.loads(nf_data), views + watch)], ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     nf_text = json.dumps({l: {k: TEXT[l][k] for k in ('nf_none', 'nf_dym', 'nf_native', 'nf_hint', 'nf_tok', 'nf_token')} for l in ('en', 'zh')}, ensure_ascii=False)

@@ -132,7 +132,7 @@
       /* the algorithm and labels, word by word (so "ML-DSA in" is mldsa and in, never "sai"), after every name */
       if (!best && opt.hay) {
         var words = c._hw || (c._hw = fold(opt.hay(c)).split(/[\s|,;:/()（）；，、]+/).map(norm).filter(Boolean));
-        if (qs.some(function (q) { return q.length >= 2 && words.some(function (w) { return w.indexOf(q) >= 0; }); })) best = { c: c, tier: 6, d: 0, gap: 0 };
+        if (qs.some(function (q) { return (q.length >= 2 || CJK.test(q)) && words.some(function (w) { return w.indexOf(q) >= 0; }); })) best = { c: c, tier: 6, d: 0, gap: 0 };
       }
       if (best) { best.whole = whole1; res.push(best); }
     });
