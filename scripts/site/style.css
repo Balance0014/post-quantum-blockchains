@@ -2437,6 +2437,11 @@ details.dref > summary h2{font-size:var(--t-md,16px)}
 html.fk .gh::before{content:"";display:none;width:18px;height:18px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 2a5 5 0 100 10A5 5 0 007 2zm4 9l4 4' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat}
 @media (max-width:440px){html.fk .gh::before{display:block}}
 @media (min-width:961px){html.fk .gh::after{content:"Ctrl K"/"";box-sizing:border-box;padding:0 5px;text-align:center;font:600 11px/16px monospace;border:1px solid;border-radius:4px;opacity:.8}html.fk[data-k=m] .gh::after{content:"⌘ K"/""}}
+/* 12-18: the header's search is a quiet field (outlined, muted, magnifier, "Find a coin…"), not the loudest button on the page; the key hint (⌘ K on a Mac, Ctrl K elsewhere) is hidden where there is no keyboard (touch only) */
+.btn.find{background:var(--sunk);color:var(--ink-2);border-color:var(--line-2);font-weight:400}@media (hover:hover){.btn.find:hover{background:var(--surface);color:var(--ink)}}
+html.fk .find::before{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}
+@media (max-width:440px){html.fk .find::before{width:18px;height:18px;margin:0}}
+@media (hover:none) and (pointer:coarse){html.fk .gh::after{border-color:transparent;color:transparent}}
 /* the hint is for any screen 961 px wide or more (a keyboard can be attached to a tablet too); it does not ask what pointer the browser reports, because Firefox on Linux and headless browsers report none or a coarse one while a mouse is in use */
 #fd{position:fixed;inset:0;z-index:70}
 #fd[hidden]{display:none}
