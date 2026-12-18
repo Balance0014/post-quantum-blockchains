@@ -1387,8 +1387,8 @@
     "zh": "2026-12-03，抗量子验签预编译的草案 BEP-736 进入 BEPs 库；BSC 测试网和主网都尚无这项功能。"
    },
    "algo": {
-    "en": "ML-DSA-65 and SLH-DSA-SHA2-128s verification precompiles (BEP-736 Draft; code released for the Chapel testnet fork on 2026-12-21; no mainnet date)",
-    "zh": "ML-DSA-65 与 SLH-DSA-SHA2-128s 验签预编译（BEP-736 草案；代码已发布，Chapel 测试网 2026-12-21 激活，主网尚无日期）"
+    "en": "ML-DSA-65 and SLH-DSA-SHA2-128s verification precompiles (BEP-736 Draft)",
+    "zh": "ML-DSA-65 与 SLH-DSA-SHA2-128s 验签预编译（BEP-736 草案）"
    },
    "algo_chips": [
     "fips204",
@@ -1703,8 +1703,8 @@
      },
      "source": "https://github.com/bnb-chain/BEPs/blob/be0d859d041aa05cbb94d803bd1f0fcfa753598f/BEPs/BEP-736.md#L32",
      "note": {
-      "en": "Precompile 0x71. The code shipped in bsc v1.8.3; the Hooke fork reaches the Chapel testnet on 2026-12-21, with no mainnet date. Ordinary transactions stay ECDSA.",
-      "zh": "预编译 0x71。代码已随 bsc v1.8.3 发布；Hooke 分叉定于 2026-12-21 在 Chapel 测试网激活，主网没有日期。普通交易仍用 ECDSA。"
+      "en": "Precompile 0x71. Ordinary transactions stay ECDSA.",
+      "zh": "预编译 0x71。普通交易仍用 ECDSA。"
      }
     },
     {
@@ -1720,8 +1720,8 @@
      },
      "source": "https://github.com/bnb-chain/bsc/blob/51bc0a1158d93e30c02113d188dab676c4dd1c7f/core/vm/contracts_pq.go#L47-L60",
      "note": {
-      "en": "Precompile 0x72, same schedule.",
-      "zh": "预编译 0x72，时间安排相同。"
+      "en": "Precompile 0x72.",
+      "zh": "预编译 0x72。"
      }
     }
    ]
