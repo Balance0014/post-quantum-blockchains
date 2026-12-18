@@ -81,7 +81,7 @@ CHIPS = {
     'family': {'tone': 'fam', 'en': 'NIST family · pre-standard version or parameters, no outside review', 'zh': 'NIST 同族 · 标准前版本或参数，未经外部评估'},
     'sphincs': {'tone': 'fam', 'en': 'SPHINCS+ · basis of SLH-DSA', 'zh': 'SPHINCS+ · SLH-DSA 的前身'},
     'wots': {'tone': 'warn', 'en': 'Hash-based · not a standard on its own', 'zh': '哈希签名 · 单独使用无对应标准'},
-    'nonstd': {'tone': 'warn', 'en': 'Not a NIST or IETF standard', 'zh': '非 NIST/IETF 标准'},
+    'nonstd': {'tone': 'warn', 'en': 'Non-standard parameters', 'zh': '非标准参数'},  # the data key of a published scheme used with a parameter set outside its standard
     'custom': {'tone': 'warn', 'en': 'Custom scheme', 'zh': '自研方案'},
     'broken': {'tone': 'warn', 'en': 'Old parameters broken', 'zh': '旧参数已被攻破'},
     'none': {'tone': 'fam', 'en': 'No post-quantum scheme yet', 'zh': '尚无抗量子方案'},
@@ -170,9 +170,12 @@ def families(c):
 # 'var' marks a variant or pre-standard version of a NIST scheme whose version no outside body has reviewed. Publicly
 # keys made before an upgrade on parameters that were later publicly broken, which nodes still verify so the coins can move,
 # are a separate flag (the 'broken' label), not a standard status.
-STATUSES = ('std', 'sel', 'var', 'hash', 'nonstd', 'custom', 'none')
+# One status vocabulary for the whole site (rows, chain pages, chips, map, exports, filter): NIST's track for the scheme as used.
+# std FIPS 204/205 · sel FN-DSA, FIPS 206 in development · hash SP 800-208 (LMS, XMSS) · round3 additional-signatures candidate ·
+# dropped not selected (Rainbow, 2022) · var a variant, or a published scheme with non-standard parameters · custom own design · none.
+STATUSES = ('std', 'sel', 'hash', 'round3', 'dropped', 'var', 'custom', 'none')
 SCHEME_NAMES = {'mldsa': 'ML-DSA', 'falcon': 'Falcon', 'slhdsa': 'SLH-DSA', 'xmss': 'XMSS', 'wots': 'WOTS+',
-                'other': None, 'none': None}
+                'rainbow': 'Rainbow', 'uov': 'UOV', 'other': None, 'none': None}
 
 
 def schemes(c):
@@ -188,7 +191,7 @@ def schemes(c):
     if 'fips205' in chips:
         add('slhdsa', 'std')
     if 'sphincs' in chips:
-        add('slhdsa', 'sel')
+        add('slhdsa', 'var')  # SPHINCS+ is the version before FIPS 205
     if 'family' in chips:
         for k, words in (('mldsa', ('dilithium',)), ('falcon', ('falcon',)), ('slhdsa', ('sphincs',))):
             if any(w in text for w in words):
@@ -199,12 +202,17 @@ def schemes(c):
             add('slhdsa', 'var')
         elif any(w in text for w in ('xmss', 'wots', 'winternitz')):
             add('xmss', 'var')
+        elif 'rainbow' in text or 'uov' in text:  # Raqcoin: each named scheme on its own track
+            if 'rainbow' in text:
+                add('rainbow', 'dropped')  # a NIST round 3 finalist, not selected in 2022
+            if 'uov' in text:
+                add('uov', 'var')  # UOV with non-standard parameters (UOV itself is a round 3 candidate)
         else:
-            add('other', 'nonstd')  # published, but outside NIST and the IETF (Raqcoin: Rainbow with its own parameters)
+            add('other', 'var')
     if 'xmss' in chips:
         add('xmss', 'hash')
     if 'wots' in chips:
-        add('wots', 'hash')
+        add('wots', 'var')  # a component of XMSS; on its own or in another tree no NIST standard covers it
     if 'custom' in chips:
         add('other', 'custom')
     if not out:
@@ -229,21 +237,21 @@ def nist_map(c):
     for k, st in schemes(c):
         if k == 'none':
             continue
+        if k == 'rainbow':  # a round 3 finalist of the original process, not selected in 2022; its round-2 SL1 parameters were practically
+            # broken, and no source says every parameter set fails
+            out.append({'fam': 'multivariate', 'scheme': 'Rainbow', 'st': 'dropped', 'var': False})
+            continue
+        if k == 'uov':  # a round 3 candidate of the additional signatures; the chain uses non-standard parameters
+            out.append({'fam': 'multivariate', 'scheme': 'UOV', 'st': 'round3', 'var': True})
+            continue
         if k == 'other':
-            # Raqcoin: Rainbow, a NIST round 3 finalist not advanced in 2022 (its round-2 SL1 parameters were practically
-            # broken; no source says every parameter set fails), and UOV with its own parameters
-            if 'rainbow' in text:
-                out.append({'fam': 'multivariate', 'scheme': 'Rainbow', 'st': 'dropped', 'var': False})
-                if 'uov' in text:
-                    out.append({'fam': 'multivariate', 'scheme': 'UOV', 'st': 'round3', 'var': True})
-                continue
             fam = next((f for f, words in OWN_FAMILY if any(w in text for w in words)), None)
             out.append({'fam': fam or 'other', 'scheme': None, 'st': 'notnist', 'var': False})
             continue
         fam = 'lattice' if k in ('mldsa', 'falcon') else 'hash'
         scheme = {'mldsa': 'ML-DSA', 'falcon': 'Falcon', 'slhdsa': 'SLH-DSA', 'xmss': 'XMSS', 'wots': 'WOTS+'}[k]
         nst = {'mldsa': 'fips', 'falcon': 'draft', 'slhdsa': 'fips', 'xmss': 'sp800208', 'wots': 'notnist'}[k]
-        out.append({'fam': fam, 'scheme': scheme, 'st': nst, 'var': st in ('var', 'sel') and k == 'slhdsa' and 'fips205' not in c['algo_chips'] or st == 'var'})
+        out.append({'fam': fam, 'scheme': scheme, 'st': nst, 'var': st == 'var' and k != 'wots'})
         lab = scheme_labels(c).get(k)
         if lab:
             out[-1]['label'] = lab
@@ -282,26 +290,12 @@ def sig_families(c):
 
 # The "Standard status" row: NIST's track for each scheme a chain names, so a chain with two schemes counts under both. A variant of
 # a NIST standard, or a scheme used with non-standard parameters, is only a variant (no outside review of what is used). Whether a parameter set has a published break is a separate fact (the 'broken' flag), never a status here.
-SS_FILTER = ('std', 'sel', 'hash', 'round3', 'dropped', 'var', 'custom', 'none')
-_SS_OF_NIST = {'fips': 'std', 'draft': 'sel', 'sp800208': 'hash', 'round3': 'round3', 'dropped': 'dropped'}
+SS_FILTER = STATUSES
 
 
 def ss_filter(c):
-    out = set()
-    for n in nist_map(c):
-        st = _SS_OF_NIST.get(n['st'])
-        if n['st'] == 'notnist' and n['scheme'] == 'WOTS+':
-            out.add('var')  # a component of XMSS; on its own or in another tree no NIST or SP 800-208 standard covers it
-        elif st and n['var']:
-            out.add('var')  # one status per scheme as used: a variant or non-standard parameters is only a variant
-        elif st:
-            out.add(st)
     sts = {st for _, st in schemes(c)}
-    if 'custom' in sts:
-        out.add('custom')
-    if 'none' in sts:
-        out.add('none')
-    return [k for k in SS_FILTER if k in out]
+    return [k for k in SS_FILTER if k in sts]
 
 
 def standard_status(c):
@@ -322,7 +316,7 @@ def algo_params(c, sizes):
     """NIST security category and reference sizes of the parameter sets the chain's algorithm text names.
     A project's own construction or variant is 'unassessed': we do not rate a scheme no outside body has reviewed."""
     st = standard_status(c)
-    if st in ('custom', 'var', 'nonstd'):
+    if st in ('custom', 'var', 'dropped', 'round3'):
         return {'level': 'unassessed', 'params': []}
     if st == 'none':
         return {'level': None, 'params': []}
@@ -522,6 +516,8 @@ class ZhText(HTMLParser):
 
 
 CJK = re.compile(r'[\u4e00-\u9fff]')
+# Technical notation stays ASCII in Chinese text: a field, GF(256), and a scheme with its parameters, Rainbow(16,32,32,32). Only this shape.
+NOTATION = re.compile(r'\bGF\(\d+\)|\b[A-Z][A-Za-z0-9+]*\(\d+(?:,\d+)*\)')
 
 
 def zh_punctuation_errors(page_html):
@@ -535,6 +531,7 @@ def zh_punctuation_errors(page_html):
             continue
         # English titles quoted in 「」 keep their own punctuation.
         s = re.sub(r'「[^」]*」', lambda m: m.group(0) if CJK.search(m.group(0)[1:-1]) else '「」', s)
+        s = NOTATION.sub('', s)
         for i, ch in enumerate(s):
             if ch in ',;:()?!' and not (ch in ',:' and s[i - 1:i].isdigit() and s[i + 1:i + 2].isdigit()):
                 errors.append(f'{ch!r} in: {s.strip()[:160]}')
@@ -867,7 +864,7 @@ def evidence_flags(c, sch, block, xchk, rank):
     if c['stage'] < 4:
         return []
     sts = {st for _, st in sch}
-    f = [k for k in ('custom', 'var', 'nonstd') if k in sts]
+    f = [k for k in ('custom', 'var') if k in sts]
     if (c.get('audit') or {}).get('value') == 'none_found':
         f.append('noaudit')
     # only outside the top TOP_N: the largest chains have many independent explorers even where we read the foundation's endpoint
@@ -1623,12 +1620,12 @@ CSV_COLUMNS = ('id', 'name', 'ticker', 'group', 'kind', 'market_cap_rank', 'stag
                'pq_mainnet_since_source', 'stage_basis', 'stage_source', 'last_reviewed', 'page', 'category', 'credit',
                'data_version', 'data_checked', 'listing')  # columns are only added at the end, never moved; listing: listed or watch
 
-CSV_STATUS = {'std': 'nist_standard', 'sel': 'nist_selected', 'var': 'variant_not_reviewed', 'hash': 'stateful_hash_based',
-              'nonstd': 'published_not_standard', 'custom': 'own_construction', 'none': 'none'}
+CSV_STATUS = {'std': 'nist_standard', 'sel': 'nist_selected', 'hash': 'stateful_hash_based', 'round3': 'nist_round3_candidate',
+              'dropped': 'nist_not_selected', 'var': 'variant_not_reviewed', 'custom': 'own_construction', 'none': 'none'}
 
 
 def status_csv(v):
-    return '; '.join(f"{SCHEME_NAMES[k] or 'own'}={CSV_STATUS[st]}" if SCHEME_NAMES.get(k) or st in ('custom', 'nonstd') else CSV_STATUS[st]
+    return '; '.join(f"{SCHEME_NAMES[k] or 'own'}={CSV_STATUS[st]}" if SCHEME_NAMES.get(k) or st == 'custom' else CSV_STATUS[st]
                      for k, st in v['schemes'])
 
 
@@ -1797,7 +1794,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
              f'- [llms-full.txt]({ORIGIN + base}llms-full.txt): every chain in one plain-text file: its stage, the sentence the stage rests on '
              f'and its source, the date its claims were checked and its page',
              f'- [chains.csv]({ORIGIN + base}data/chains.csv): one row per chain: stage, algorithm, default signature (post-quantum or classical), standard status per scheme '
-             f'(nist_standard, nist_selected, variant_not_reviewed, stateful_hash_based, published_not_standard, own_construction, none), publicly_broken_parameters (yes when keys made before an upgrade use publicly broken parameters and nodes still verify them so their coins can move), NIST security level, coverage '
+             f'(nist_standard, nist_selected, stateful_hash_based, nist_round3_candidate, nist_not_selected, variant_not_reviewed, own_construction, none), publicly_broken_parameters (yes when keys made before an upgrade use publicly broken parameters and nodes still verify them so their coins can move), NIST security level, coverage '
              f'(default, opt-in, testnet, none), how existing coins move (migration), audit of the post-quantum code, '
              f'post-quantum milestones with a primary source in the last 90 days and the latest one, network status, '
              f'post-quantum mainnet start date, the sentence the stage rests on and its source, the category, and the credit line to show (credit)',

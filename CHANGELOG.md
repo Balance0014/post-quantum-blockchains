@@ -2,6 +2,13 @@
 
 Each release opens with a short summary; the details follow.
 
+## Unreleased
+
+**Details**
+- One standard-status vocabulary on every page and export, the NIST track of each scheme: `std` NIST standard (FIPS 204/205), `sel` NIST-selected with the standard in development (FIPS 206), `hash` NIST stateful hash-based standard (SP 800-208), `round3` round 3 candidate of the additional signatures, `dropped` not selected by NIST, `var` variant or non-standard parameters, `custom` own design, `none`.
+- Renamed: the status "Not a NIST or IETF standard" (`nonstd`, CSV `published_not_standard`) is gone. Rainbow is now `dropped` (CSV `nist_not_selected`); a published scheme with non-standard parameters, such as Raqcoin's UOV, is `var` (CSV `variant_not_reviewed`, unchanged). New CSV values: `nist_round3_candidate`, `nist_not_selected`. Chain JSON `schemes` carries the same keys. SPHINCS+ before FIPS 205 and WOTS+ on its own are `var`, not `sel` or `hash`.
+- The home filter row "Algorithm" is "Signature family" in NIST's families; "Network type" is gone (Category says it).
+
 ## 0.7.18 — December 18, 2026
 
 **In short**

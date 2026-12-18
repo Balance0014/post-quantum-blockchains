@@ -51,14 +51,44 @@ class Terms(unittest.TestCase):
                     self.assertFalse(re.search(r'自研|其他|[Oo]ther|[Cc]ustom|杂凑', v), f'{lang} {k}: {v}')
         self.assertNotIn('杂凑', ''.join(FAM_ZH.values()))
 
-    def test_status_words_are_the_maps(self):
-        """The Standard status labels are the algorithm map's own words (UI nist), so the map and the filter say one thing."""
-        self.assertIn('const NIST_OF = { std: "fips", sel: "draft", hash: "sp800208", round3: "round3", dropped: "dropped" }', APP)
-        self.assertEqual(tuple(B.SS_FILTER), ('std', 'sel', 'hash', 'round3', 'dropped', 'var', 'custom', 'none'))
+    def test_one_status_vocabulary(self):
+        """The statuses are the NIST track and the same keys everywhere (build, rows, chain pages, filter, exports); 'nonstd' is not one."""
+        self.assertEqual(tuple(B.STATUSES), ('std', 'sel', 'hash', 'round3', 'dropped', 'var', 'custom', 'none'))
+        self.assertEqual(tuple(B.SS_FILTER), tuple(B.STATUSES))
         self.assertIn('const STATUSES = ["std", "sel", "hash", "round3", "dropped", "var", "custom", "none"]', APP)
-        for w in ('own parameters', '自定参数', '自有参数'):
-            for blk in re.findall(r'  ssf: \{.*?\n  \},', APP, re.S) + re.findall(r'  sfam: \{.*?\n  \},', APP, re.S):
-                self.assertNotIn(w, blk)
+        self.assertEqual(set(B.CSV_STATUS), set(B.STATUSES))
+
+    def test_status_words_are_the_maps(self):
+        """The Standard status labels (UI ss) are the algorithm map's own words (UI nist), in both languages."""
+        pairs = {'std': 'fips', 'sel': 'draft', 'hash': 'sp800208', 'round3': 'round3', 'dropped': 'dropped'}
+        ss_all = re.findall(r'^    ss: \{ (std: .*?) \},$', APP, re.M)
+        nist_all = re.findall(r'^  nist: \{ (fips: .*?) \},$', APP, re.M)
+        self.assertEqual((len(ss_all), len(nist_all)), (2, 2))
+        for ss, nist in zip(ss_all, nist_all):
+            S = dict(re.findall(r'(\w+): "([^"]*)"', ss))
+            N = dict(re.findall(r'(\w+): "([^"]*)"', nist))
+            for k, n in pairs.items():
+                self.assertEqual(S[k], N[n], k)
+
+    def test_no_retired_status_words(self):
+        """The old status 'Not a NIST or IETF standard' (CSV published_not_standard) is on no page or export; only data/retired-terms.json,
+        the changelog and the frozen archive/ snapshots may say it."""
+        import json
+        words = ('非 NIST/IETF 标准', 'Not a NIST or IETF standard', 'not a NIST or IETF standard', 'published_not_standard')
+        places = [ROOT / 'scripts/site' / f for f in ('app.js', 'say.js', 'style.css', 'cards.js')] + [ROOT / 'scripts/build_site.py', ROOT / 'data/chains.json', ROOT / 'data/schema/chain-v1.json']
+        for f in places:
+            text = f.read_text(encoding='utf-8')
+            for w in words:
+                self.assertNotIn(w, text, f'{f.name}: {w}')
+        *_, views, watch = B.site_all()
+        for v in views + watch:
+            csv = B.status_csv(v)
+            self.assertNotIn('published_not_standard', csv)
+            self.assertTrue(all(st in B.STATUSES for _, st in v['schemes']), v['id'])
+            self.assertNotIn('nonstd', json.dumps(v['schemes']))
+        terms = {t['term'] for t in json.loads((ROOT / 'data/retired-terms.json').read_text(encoding='utf-8'))['terms']}
+        for w in ('Not a NIST or IETF standard', '非 NIST/IETF 标准', 'published_not_standard'):
+            self.assertIn(w, terms, f'{w} should be a retired term')
 
 
 class Classes(unittest.TestCase):

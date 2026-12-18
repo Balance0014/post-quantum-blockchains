@@ -163,6 +163,8 @@
        "falcon",
        "xmss",
        "wots",
+       "rainbow",
+       "uov",
        "other",
        "none"
       ]
@@ -171,13 +173,14 @@
       "enum": [
        "std",
        "sel",
-       "var",
        "hash",
-       "nonstd",
+       "round3",
+       "dropped",
+       "var",
        "custom",
        "none"
       ],
-      "description": "std NIST standard, sel selected by NIST and not yet a standard, var a variant NIST has not reviewed, hash stateful hash-based, nonstd a published scheme outside the NIST and IETF standards, custom the project's own construction, none no scheme."
+      "description": "std NIST standard, sel selected by NIST and standard in development, hash stateful hash-based (SP 800-208), round3 NIST additional-signatures round 3 candidate, dropped not selected by NIST, var a variant or non-standard parameters with no outside review, custom the project's own design, none no scheme."
      }
     }
    }
