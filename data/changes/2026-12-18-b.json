@@ -69,6 +69,25 @@
      "zh": "代码仓库现为 XRPLF/xrpld（原名 XRPLF/rippled）。"
     }
    ]
+  },
+  {
+   "chain": "cosmos",
+   "short": {
+    "en": "a post-quantum working group with the Hub team; stage stays 1",
+    "zh": "抗量子工作组成立，Hub 团队在内；阶段仍为 1"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 11 Dec 2026 row: Cosmos Labs says an ecosystem-wide post-quantum working group has formed with the Hub team in it, a timeline is due by the end of 2026 and migration is staged in 2027.",
+     "zh": "补上 2026-12-11 一行：Cosmos Labs 称跨生态抗量子工作组已成立、Hub 团队在内，2026 年底前公布时间表，2027 年分阶段迁移。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 11 Dec 2026.",
+     "zh": "现为 2026-12-11。"
+    }
+   ]
   }
  ]
 }

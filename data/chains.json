@@ -224,8 +224,8 @@
      "role": "founder_core",
      "type": "proposal",
      "summary": {
-      "zh": "更新比特币密码学升级提案并改名 Waystone：去掉 Tripwire，备用的 SHRINCS（抗量子签名）分支不再强制、仍建议；为 P2MR 输出类型加一种叶类型，优先方便采用 secp521r1。",
-      "en": "Updates the Bitcoin cryptography upgrade proposal, now Waystone: Tripwire is dropped and backup SHRINCS (post-quantum signature) branches are no longer required, only recommended. It adds a P2MR output type with one leaf type, prioritizing secp521r1 adoption."
+      "en": "Updates the Bitcoin cryptography upgrade proposal, now Waystone: Tripwire is dropped and backup SHRINCS (post-quantum signature) branches become recommended, not required. It favours easy adoption of secp521r1, a larger classical curve.",
+      "zh": "更新比特币密码学升级提案并改名 Waystone：去掉 Tripwire，备用的 SHRINCS（抗量子签名）分支由必须改为建议；优先让更大的传统曲线 secp521r1 易于采用。"
      },
      "url": "https://x.com/fanquake/status/2133689015748682199",
      "checked": "2026-12-18"
@@ -823,22 +823,6 @@
    ],
    "unverified": [],
    "x_talk": [
-    {
-     "date": "2026-12-17",
-     "who": "Vitalik Buterin",
-     "relation": {
-      "en": "Official Ethereum co-founder account",
-      "zh": "Ethereum co-founder 官方号"
-     },
-     "role": "founder_core",
-     "type": "statement",
-     "summary": {
-      "zh": "Vitalik 感谢推进以太坊 PQAI（抗量子加抗 AI）过渡的各方，称至少有共识层、执行层、密码学三条线并行，并称他对以太坊很快完成这一过渡非常有信心。",
-      "en": "Vitalik thanks those working on Ethereum’s PQAI (post-quantum and AI) transition, citing at least three separate efforts (consensus layer, execution layer, cryptography), and says he is extremely confident Ethereum will complete it very soon."
-     },
-     "url": "https://x.com/VitalikButerin/status/2133499513226539240",
-     "checked": "2026-12-18"
-    },
     {
      "date": "2026-12-15",
      "who": "Ethereum Foundation",
@@ -2270,22 +2254,6 @@
    ],
    "unverified": [],
    "x_talk": [
-    {
-     "date": "2026-12-16",
-     "who": "TRON DAO",
-     "relation": {
-      "en": "Official TRON DAO account",
-      "zh": "TRON DAO 官方号"
-     },
-     "role": "official",
-     "type": "statement",
-     "summary": {
-      "zh": "TRON DAO 官方称其抗量子提案 TIP-899 会对交易大小和网络验证者带来新的考量，并转发 Luganodes 拆解其技术影响的线程。",
-      "en": "TRON DAO says its post-quantum security proposal, TIP-899, introduces new considerations for transaction size and network validators, and shares a Luganodes thread breaking down the technical implications."
-     },
-     "url": "https://x.com/trondao/status/2133295566121808041",
-     "checked": "2026-12-18"
-    },
     {
      "date": "2026-11-17",
      "who": "TRON DAO",
@@ -9489,9 +9457,9 @@
     "zh": "Cosmos SDK v0.55.0 已支持 ML-DSA-65 密钥，但 Cosmos Hub 仍运行 SDK v0.53.8，只接受 Ed25519 和 secp256k1 签名。"
    },
    "latest_step": {
-    "date": "2026-10-13",
-    "text": "Open cosmos-sdk PRs: #26865 (account rekeying via MsgChangePubKey, revised ADR-034) and #26872 (derive ML-DSA-65 keys in their own PQHD/BIP85 namespace).",
-    "zh": "cosmos-sdk 未合并的 PR：#26865（通过 MsgChangePubKey 让账户换公钥，修订版 ADR-034）和 #26872（ML-DSA-65 密钥改用独立的 PQHD/BIP85 派生路径）。"
+    "date": "2026-12-11",
+    "text": "The Hub team joins an ecosystem group planning the move to post-quantum keys; its timeline is due by the end of 2026.",
+    "zh": "Hub 团队加入生态的抗量子迁移规划小组；时间表 2026 年底前公布。"
    },
    "milestones": [
     {
@@ -9545,6 +9513,20 @@
       "zh": "PR 未合并"
      },
      "source_url": "https://github.com/cosmos/cosmos-sdk/pull/26872",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-12-11",
+     "type": "research",
+     "grade": "official",
+     "name": "Cosmos Labs says the Hub team sits in a new cross-ecosystem group coordinating post-quantum readiness and will carry out the Hub's migration of validator keys, accounts and IBC connections; a timeline is due by the end of 2026, with a staged migration in 2027.",
+     "zh": "Cosmos Labs 称 Hub 团队加入新的跨生态抗量子协调小组，将负责 Hub 的验证者密钥、账户和 IBC 连接迁移；2026 年底前公布时间表，2027 年分阶段迁移。",
+     "status": {
+      "en": "Plan; no Hub code or proposal yet",
+      "zh": "计划；Hub 尚无代码或提案"
+     },
+     "source_url": "https://forum.cosmos.network/t/17721",
      "verified": true,
      "progress": false
     }
@@ -9637,7 +9619,7 @@
      "cometbft/cometbft"
     ]
    },
-   "last_reviewed": "2026-12-09"
+   "last_reviewed": "2026-12-18"
   },
   {
    "id": "internet-computer",

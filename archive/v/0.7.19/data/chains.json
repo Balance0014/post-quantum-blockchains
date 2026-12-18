@@ -217,6 +217,38 @@
    "unverified": [],
    "x_talk": [
     {
+     "date": "2026-12-17",
+     "who": "Michael Ford (fanquake)",
+     "relation": {
+      "zh": "Bitcoin Core 维护者",
+      "en": "Bitcoin Core maintainer"
+     },
+     "role": "founder_core",
+     "type": "proposal",
+     "summary": {
+      "en": "Updates the Bitcoin cryptography upgrade proposal, now Waystone: Tripwire is dropped and backup SHRINCS (post-quantum signature) branches become recommended, not required. It favours easy adoption of secp521r1, a larger classical curve.",
+      "zh": "更新比特币密码学升级提案并改名 Waystone：去掉 Tripwire，备用的 SHRINCS（抗量子签名）分支由必须改为建议；优先让更大的传统曲线 secp521r1 易于采用。"
+     },
+     "url": "https://x.com/fanquake/status/2133689015748682199",
+     "checked": "2026-12-18"
+    },
+    {
+     "date": "2026-12-16",
+     "who": "Blockstream",
+     "relation": {
+      "en": "Blockstream company account; its research team works on post-quantum signatures",
+      "zh": "Blockstream 公司账号，其研究团队研究抗量子签名"
+     },
+     "role": "researcher",
+     "type": "research",
+     "summary": {
+      "zh": "Blockstream Research 发布 CALLA：面向 Liquid 的抗量子机密资产研究，称可向 30 人付款、数据小于 47 KB、验证用时不到 20 毫秒。",
+      "en": "Blockstream Research publishes CALLA, research into post-quantum confidential assets for Liquid: paying 30 people takes under 47 KB, verified in under 20 ms."
+     },
+     "url": "https://x.com/Blockstream/status/2133249963555508522",
+     "checked": "2026-12-18"
+    },
+    {
      "date": "2026-12-11",
      "who": "James O'Beirne (jamesob)",
      "relation": {
@@ -1417,6 +1449,22 @@
    "last_reviewed": "2026-12-18",
    "x_talk": [
     {
+     "date": "2026-12-17",
+     "who": "BNB Chain Developers",
+     "relation": {
+      "en": "Official BNB Chain developer account",
+      "zh": "BNB Chain developer 官方号"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "zh": "称 Hooke 硬分叉为 BNB Smart Chain 加入抗量子签名验证，可用 ML-DSA-65 和 SLH-DSA-SHA2-128s 做智能账户；自选，现有钱包照常，测试网 12 月 21 日激活。",
+      "en": "Says the Hooke hardfork brings post-quantum signature verification to BNB Smart Chain, letting developers build smart accounts with ML-DSA-65 and SLH-DSA-SHA2-128s. It is opt-in; existing wallets keep working. Testnet activation is on 21 December."
+     },
+     "url": "https://x.com/BNBChainDevs/status/2133539013713641882",
+     "checked": "2026-12-18"
+    },
+    {
      "date": "2026-12-15",
      "who": "BNB Chain Developers",
      "relation": {
@@ -1857,6 +1905,22 @@
     }
    ],
    "x_talk": [
+    {
+     "date": "2026-12-17",
+     "who": "Solana",
+     "relation": {
+      "en": "Official Solana account",
+      "zh": "Solana 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "zh": "Solana 官方称抗量子上线提前到 2027 年 2 月，比此前早一个月；Anza 已在测试集群跑通 Falcon-512、ML-DSA-44、SLH-DSA-128s，抗量子终局性与共识也排进 2 月升级。",
+      "en": "Solana says it is now going post-quantum in February 2027, a month earlier than guided. It says Anza tested Falcon-512, ML-DSA-44 and SLH-DSA-128s on a post-quantum cluster, and post-quantum finality and consensus work is added to the February upgrade."
+     },
+     "url": "https://x.com/solana/status/2133605046889636017",
+     "checked": "2026-12-18"
+    },
     {
      "date": "2026-12-16",
      "who": "Anza",
@@ -2647,6 +2711,38 @@
    ],
    "unverified": [],
    "x_talk": [
+    {
+     "date": "2026-12-17",
+     "who": "Zcash",
+     "relation": {
+      "en": "Official Zcash account",
+      "zh": "Zcash 官方号"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "zh": "Zcash 官方称 NU8 已在主网激活，带来 Bonsai 抗量子透明地址和可扩展的 v7 交易格式，并称这是全面抗量子 Zcash 的开始。",
+      "en": "Zcash says Network Upgrade 8 has activated on mainnet, bringing Bonsai quantum-resistant transparent addresses and the extensible v7 transaction format, and calls it the start of a fully post-quantum Zcash."
+     },
+     "url": "https://x.com/Zcash/status/2133409720325042643",
+     "checked": "2026-12-18"
+    },
+    {
+     "date": "2026-12-17",
+     "who": "Josh Swihart (jswihart)",
+     "relation": {
+      "en": "Founder and CEO of ZODL, which builds Zcash software",
+      "zh": "ZODL 创始人兼 CEO，ZODL 开发 Zcash 软件"
+     },
+     "role": "founder_core",
+     "type": "plan",
+     "summary": {
+      "zh": "Josh Swihart 称 Zcash 抗量子透明地址激活后，核心群里的密码学家正在讨论电路、优化和形式化验证，目标是明年初完成完整的抗量子可靠性与隐私性。",
+      "en": "Josh Swihart says that after post-quantum transparent addresses went live on Zcash, cryptographers are discussing circuits, optimizations and formal verification toward full post-quantum soundness and privacy very early next year."
+     },
+     "url": "https://x.com/jswihart/status/2133443946571550783",
+     "checked": "2026-12-18"
+    },
     {
      "date": "2026-12-14",
      "who": "ZODL",
@@ -3605,6 +3701,22 @@
    "unverified": [],
    "x_talk": [
     {
+     "date": "2026-12-17",
+     "who": "Starknet",
+     "relation": {
+      "en": "Official Starknet account",
+      "zh": "Starknet 官方号"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "zh": "Starknet 官方称 Bramble 上已有抗量子保护；账户自己决定如何验证签名，所以改用抗量子签名是升级而不是迁移，地址不变。",
+      "en": "Starknet says quantum protection is live on Bramble. Because a Starknet account decides how it verifies signatures, it says going post-quantum is an upgrade, not a migration: same address, new signature scheme."
+     },
+     "url": "https://x.com/Starknet/status/2133540325910266114",
+     "checked": "2026-12-18"
+    },
+    {
      "date": "2026-12-15",
      "who": "Starknet",
      "relation": {
@@ -3906,6 +4018,22 @@
    ],
    "unverified": [],
    "x_talk": [
+    {
+     "date": "2026-12-17",
+     "who": "Algorand",
+     "relation": {
+      "en": "Official Algorand account",
+      "zh": "Algorand 官方号"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "zh": "Algorand 官方称主网上的抗量子交易已超过 600 万笔，并感谢 Pera、Lute、Folks Finance 等团队让用户更容易用上。",
+      "en": "Algorand says there are now more than 6 million post-quantum transactions on Algorand mainnet, and thanks wallet and app teams including Pera, Lute and Folks Finance for making post-quantum security more accessible."
+     },
+     "url": "https://x.com/Algorand/status/2133619995385147731",
+     "checked": "2026-12-18"
+    },
     {
      "date": "2026-12-15",
      "who": "Algorand",
@@ -9331,9 +9459,9 @@
     "zh": "Cosmos SDK v0.55.0 已支持 ML-DSA-65 密钥，但 Cosmos Hub 仍运行 SDK v0.53.8，只接受 Ed25519 和 secp256k1 签名。"
    },
    "latest_step": {
-    "date": "2026-10-13",
-    "text": "Open cosmos-sdk PRs: #26865 (account rekeying via MsgChangePubKey, revised ADR-034) and #26872 (derive ML-DSA-65 keys in their own PQHD/BIP85 namespace).",
-    "zh": "cosmos-sdk 未合并的 PR：#26865（通过 MsgChangePubKey 让账户换公钥，修订版 ADR-034）和 #26872（ML-DSA-65 密钥改用独立的 PQHD/BIP85 派生路径）。"
+    "date": "2026-12-11",
+    "text": "The Hub team joins an ecosystem group planning the move to post-quantum keys; its timeline is due by the end of 2026.",
+    "zh": "Hub 团队加入生态的抗量子迁移规划小组；时间表 2026 年底前公布。"
    },
    "milestones": [
     {
@@ -9389,10 +9517,40 @@
      "source_url": "https://github.com/cosmos/cosmos-sdk/pull/26872",
      "verified": true,
      "progress": false
+    },
+    {
+     "date": "2026-12-11",
+     "type": "research",
+     "grade": "official",
+     "name": "Cosmos Labs says the Hub team sits in a new cross-ecosystem group coordinating post-quantum readiness and will carry out the Hub's migration of validator keys, accounts and IBC connections; a timeline is due by the end of 2026, with a staged migration in 2027.",
+     "zh": "Cosmos Labs 称 Hub 团队加入新的跨生态抗量子协调小组，将负责 Hub 的验证者密钥、账户和 IBC 连接迁移；2026 年底前公布时间表，2027 年分阶段迁移。",
+     "status": {
+      "en": "Plan; no Hub code or proposal yet",
+      "zh": "计划；Hub 尚无代码或提案"
+     },
+     "source_url": "https://forum.cosmos.network/t/17721",
+     "verified": true,
+     "progress": false
     }
    ],
    "unverified": [],
    "x_talk": [
+    {
+     "date": "2026-12-17",
+     "who": "Cosmos Hub",
+     "relation": {
+      "en": "Official Cosmos Hub account",
+      "zh": "Cosmos Hub 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "zh": "Cosmos Hub 官方周报列出：已成立抗量子工作组，Hub 在其中。",
+      "en": "Cosmos Hub weekly update lists that a post-quantum working group has been formed, with the Hub included."
+     },
+     "url": "https://x.com/cosmoshub/status/2133602974610210933",
+     "checked": "2026-12-18"
+    },
     {
      "date": "2026-10-29",
      "who": "Cosmos Hub",
@@ -9463,7 +9621,7 @@
      "cometbft/cometbft"
     ]
    },
-   "last_reviewed": "2026-12-09"
+   "last_reviewed": "2026-12-18"
   },
   {
    "id": "internet-computer",
@@ -9853,6 +10011,22 @@
    ],
    "unverified": [],
    "x_talk": [
+    {
+     "date": "2026-12-17",
+     "who": "Stellar",
+     "relation": {
+      "en": "Official Stellar account",
+      "zh": "Stellar 官方号"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "zh": "Stellar 官方称 MoneyGram 与 Crossmint 宣布在 Stellar 上完成抗量子签名，并称这是其抗量子策略落地的证明。",
+      "en": "Stellar says MoneyGram and Crossmint announced the successful completion of post-quantum signing capabilities on Stellar, and calls it proof of its post-quantum strategy in action."
+     },
+     "url": "https://x.com/StellarOrg/status/2133580007666602158",
+     "checked": "2026-12-18"
+    },
     {
      "date": "2026-12-15",
      "who": "Stellar",
@@ -10420,6 +10594,22 @@
    ],
    "unverified": [],
    "x_talk": [
+    {
+     "date": "2026-12-14",
+     "who": "Sui",
+     "relation": {
+      "en": "Official Sui account",
+      "zh": "Sui 官方号"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "zh": "Sui 官方称抗量子签名 12 月 9 日已上主网；Suiscan 现为每笔交易标注抗量子徽章，首批包含一笔由 10 把抗量子密钥签名的 10-of-10 多签。",
+      "en": "Sui says post-quantum signatures went live on Sui Mainnet on 9 December, and that Suiscan now marks every transaction with a Post-Quantum badge; the first ones include a 10-of-10 multisig signed by 10 post-quantum keys."
+     },
+     "url": "https://x.com/SuiNetwork/status/2132476201470177701",
+     "checked": "2026-12-18"
+    },
     {
      "date": "2026-12-10",
      "who": "Sui",
@@ -11241,6 +11431,22 @@
     }
    ],
    "x_talk": [
+    {
+     "date": "2026-12-16",
+     "who": "Canton Network",
+     "relation": {
+      "en": "Official Canton Network account",
+      "zh": "Canton Network 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "zh": "Canton 官方称 CertiK 已把 Canton 加入其抗量子追踪站；Canton 基金会称 ML-DSA 在主网激活后，将为节点、钱包和参与方签名密钥提供可用于生产的抗量子选项。",
+      "en": "Canton says CertiK has added Canton to its post-quantum tracker, and that the Canton Foundation says ML-DSA activation on MainNet will give node, wallet and party signing keys a production-ready post-quantum option."
+     },
+     "url": "https://x.com/CantonNetwork/status/2133227399894704585",
+     "checked": "2026-12-18"
+    },
     {
      "date": "2026-12-15",
      "who": "Canton Network",
@@ -15172,7 +15378,41 @@
      "zh": "AIP-20 正文"
     },
     "supports": "AIP-20: the type-0x50 ML-DSA transaction format and its activation record."
-   }
+   },
+   "x_talk": [
+    {
+     "date": "2026-12-17",
+     "who": "Aere Network",
+     "relation": {
+      "en": "Official Aere Network account",
+      "zh": "Aere Network 官方号"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "zh": "Aere 称自区块 31,992,200 起，链 2800 上的共识消息（含 commit）不再带 ECDSA 签名，验证者改用抗量子签章；普通账户（默认）和节点间连接仍是传统签名。",
+      "en": "Aere says that since block 31,992,200 no consensus message on chain 2800, commits included, carries an ECDSA signature; validators sign with post-quantum seals. Ordinary accounts (by default) and node-to-node links are still classical."
+     },
+     "url": "https://x.com/Aerenetwork/status/2133593830759006327",
+     "checked": "2026-12-18"
+    },
+    {
+     "date": "2026-12-17",
+     "who": "Aere Network",
+     "relation": {
+      "en": "Official Aere Network account",
+      "zh": "Aere Network 官方号"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "zh": "Aere 称其 Quantum Wallet 已在 Aere 主网运行，每个账户只有一把 ML-DSA（FIPS 204）密钥，不含 ECDSA 密钥；称自测 12 种攻击均未得手，尚无外部审计。",
+      "en": "Aere says its Quantum Wallet now runs on Aere mainnet; every account has one ML-DSA (FIPS 204) key and no ECDSA key. It says its own tests ran 12 attacks and none got through, and that there is no outside audit yet."
+     },
+     "url": "https://x.com/Aerenetwork/status/2133696259911274612",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   {
    "id": "qorechain",
@@ -22405,6 +22645,24 @@
     "burnt-labs/xion: releases v33.0.1, v33.0.2, v34.0.0 (public build of the v34 upgrade, 5 Dec 2026) and v35.0.0-rc1 to rc4 read; v33 and v34 notes carry no signature change; v34.0.0 go.mod uses burnt-labs/cosmos-sdk v0.55.2-xion.1, which still verifies ML-DSA-65",
     "burnt-labs/xion pull requests: #734 (ML-DSA-65 keys for x/jwk audiences, merged into release/v35 on 11 Dec 2026, not on mainnet) and open #779, #780, #782, #785, #786 on release/v36; most of these were opened by the project's automated account",
     "Not checked: whether any mainnet account already uses an ML-DSA-65 key, and which wallets can create one"
+   ],
+   "x_talk": [
+    {
+     "date": "2026-12-17",
+     "who": "Verona developers",
+     "relation": {
+      "en": "Official Verona developer account",
+      "zh": "Verona 开发者官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "zh": "Verona 发布所有账户类型转向抗量子签名的路线图：第一步 Fermi 自 10 月起在主网使用 ML-DSA-65，后续还有四次升级，称将在未来几周内陆续推出。",
+      "en": "Verona publishes a roadmap to post-quantum signatures for every account type. Step one, Fermi, has run on mainnet since October with ML-DSA-65; four more upgrades follow, which it says will come in rapid succession over the coming weeks."
+     },
+     "url": "https://x.com/verona_dev/status/2133593385697194401",
+     "checked": "2026-12-18"
+    }
    ]
   },
   {
