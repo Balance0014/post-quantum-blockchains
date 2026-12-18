@@ -1402,8 +1402,8 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "BEP-736 (Draft) was rewritten on 2026-12-17 to ML-DSA-65 and SLH-DSA-SHA2-128s, and the matching bsc code shipped in v1.8.3; the Hooke fork reaches the Chapel testnet on 2026-12-21 and has no mainnet date. BEP-575 (Falcon) was closed without merging on 2026-12-14. The BNB Chain migration study does not say whether its tests ran on a private testbed or a public network. BNB Chain's separate New L1 announced Devnet-3 for 14 Dec 2026 with opt-in post-quantum signing; it is not BSC and we did not confirm the launch.",
-    "zh": "BEP-736（草案）2026-12-17 改为 ML-DSA-65 与 SLH-DSA-SHA2-128s，对应的 bsc 代码已随 v1.8.3 发布；Hooke 分叉定于 2026-12-21 在 Chapel 测试网激活，主网没有日期。BEP-575（Falcon）已于 2026-12-14 关闭、未合并。BNB Chain 的迁移研究没有说明测试环境；另一条链 New L1 宣布 Devnet-3 可选用抗量子签名，它不是 BSC，我们没有确认上线。"
+    "en": "BEP-736 was rewritten on 2026-12-17, and the matching bsc code shipped in v1.8.3; the Hooke fork reaches the Chapel testnet on 2026-12-21 and has no mainnet date. BEP-575 (Falcon) was closed without merging on 2026-12-14. The migration study does not say whether its tests ran on a private testbed or a public network. New L1 is a separate chain, not BSC, and we did not confirm its Devnet-3 launch.",
+    "zh": "BEP-736 在 2026-12-17 改写，对应的 bsc 代码已随 v1.8.3 发布；Hooke 分叉定于 2026-12-21 在 Chapel 测试网激活，主网没有日期。BEP-575（Falcon）已于 2026-12-14 关闭。迁移研究没有说明测试环境；New L1 是另一条链，不是 BSC，我们没有确认其 Devnet-3 上线。"
    },
    "latest_step": {
     "date": "2026-12-17",
