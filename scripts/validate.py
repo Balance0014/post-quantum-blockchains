@@ -558,7 +558,7 @@ def validate_chains():
                     if old in sc and new not in sc: require(r.get('track') in ('pre2','pre3') and r.get('param_tag')=='pre',f'{old} is a pre-standard version (track pre2 or pre3, param_tag pre), not {new}: {w}')
                 if r.get('track')=='std': require('ML-DSA' in sc or 'SLH-DSA' in sc,f'track std (FIPS 204 or 205) needs ML-DSA or SLH-DSA in the scheme: {w}')
                 if r.get('track') in ('pre2','pre3'): require(r.get('param_tag')=='pre' and r.get('param_std') is False,f'a pre-standard track carries param_tag pre: {w}')
-                require(r.get('role') in ('default','selectable','legacy','testnet','proposed'),f'sig_sets role: {w}')
+                require(r.get('role') in ('default','selectable','legacy','testnet','proposed','experimental','validators','verify'),f'sig_sets role: {w}')
                 bilingual(r['since'],f'{w}.since'); https(r['source'],f'{w}.source')
                 require(r.get('since_tag') in (None,'genesis','fork'),f'sig_sets since_tag is genesis or fork: {w}')
                 require(r.get('since_date') is None or re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(r['since_date'])),f'sig_sets since_date is a day: {w}')

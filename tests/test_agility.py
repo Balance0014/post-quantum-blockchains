@@ -29,5 +29,36 @@ class Agility(unittest.TestCase):
             self.assertEqual(got[i], v, i)
 
 
+
+class FollowFromRows(unittest.TestCase):
+    """12-18: availability and agility follow from the signature rows (the rows say what runs where; the words come from them)."""
+    LIVE = ('default', 'selectable', 'legacy')
+
+    def setUp(self):
+        d = json.loads((ROOT / 'data' / 'chains.json').read_text(encoding='utf-8'))
+        self.chains = [c for c in d['chains'] if c.get('sig_sets')]
+
+    def test_mainnet_stages_have_a_live_row_and_the_others_do_not(self):
+        for c in self.chains:
+            live = [r for r in c['sig_sets'] if r['role'] in self.LIVE]
+            if c['stage'] >= 4:
+                self.assertTrue(live or any(r['role'] in ('validators',) for r in c['sig_sets']), f"{c['id']}: stage {c['stage']} but no live row")
+            else:
+                self.assertFalse([r for r in live if r['role'] != 'legacy'], f"{c['id']}: stage {c['stage']} but a row is live for holders")
+
+    def test_supported_agility_has_two_live_rows_or_a_stated_mechanism(self):
+        for c in self.chains:
+            live = [r for r in c['sig_sets'] if r['role'] in self.LIVE]
+            if c['agility'] == 'yes':
+                self.assertTrue(len(live) >= 2 or c.get('agility_note'), f"{c['id']}: agility yes needs two live rows or a stated mechanism")
+
+    def test_proposals_and_experiments_never_count_as_supported(self):
+        for c in self.chains:
+            via_contract = any(w in ((c.get('agility_note') or {}).get('en') or '') for w in ('abstraction', 'is a contract'))  # Ethereum, Starknet: the accounts themselves are replaceable
+            if via_contract: continue
+            if all(r['role'] in ('proposed', 'experimental', 'testnet', 'verify') for r in c['sig_sets']):
+                self.assertNotEqual(c['agility'], 'yes', f"{c['id']}: only proposals, branches or testnets; not Supported")
+
+
 if __name__ == '__main__':
     unittest.main()

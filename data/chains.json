@@ -614,8 +614,8 @@
     "zh": "EIP-8051（验证 ML-DSA 签名的预编译）已以草案状态合并进 EIPs 库，EIP-8052（Falcon-512 版）也是。"
    },
    "algo": {
-    "en": "ML-DSA, Falcon-512 (Draft precompiles)",
-    "zh": "ML-DSA、Falcon-512（预编译草案）"
+    "en": "Proposals only: precompiles for ML-DSA-65/87 (EIP-8051) and Falcon-512 (EIP-8052, original Falcon), and a built-in leanSPHINCS verifier (non-standard parameters) in the Frame Transaction (EIP-8141). All Draft.",
+    "zh": "均为提案：ML-DSA-65/87 预编译（EIP-8051）、Falcon-512 预编译（EIP-8052，原版 Falcon），以及框架交易（EIP-8141）内置的 leanSPHINCS 验签（哈希签名，非标准参数）。均为草案。"
    },
    "algo_chips": [
     "fips204",
@@ -635,8 +635,8 @@
     "zh": "账户抽象（ERC-4337）允许智能合约账户替换验证逻辑；基础协议里普通账户的密钥不变。"
    },
    "note": {
-    "en": "About ten client teams build post-quantum consensus clients from the EF's leanSpec (pq.ethereum.org). That work covers validator signatures, not holder accounts, so it does not count toward stage 3.",
-    "zh": "约十个客户端团队正依据基金会的 leanSpec（pq.ethereum.org）开发抗量子共识客户端。这项工作针对验证者签名，不涉及持币人账户，因此不计入阶段 3。"
+    "en": "Validator and builder keys use leanXMSS, a stateful hash-based scheme with non-standard parameters (EIP-8483 registers the key; EIP-8530 proposes replacing BLS). About ten client teams build post-quantum consensus clients from the EF's leanSpec (pq.ethereum.org). That work covers validators, not holder accounts, so it does not count toward stage 3.",
+    "zh": "验证者和构建者密钥用 leanXMSS（有状态的哈希签名，非标准参数；EIP-8483 登记公钥，EIP-8530 提议取代 BLS）。约十个客户端团队正依据基金会的 leanSpec（pq.ethereum.org）开发抗量子共识客户端。这项工作针对验证者，不涉及持币人账户，因此不计入阶段 3。"
    },
    "four": {
     "today": {
@@ -1227,6 +1227,124 @@
    "searched": [
     "2026-12-16: ethereum/EIPs pull requests #12904 (EIP-8558, merged 2026-12-15) and #12896 (EIP-8483 update, merged 2026-12-10); ethereum/pm issue 2322 (ACDC 193, 2026-12-10: EIP-8483 moved to Scheduled for Inclusion; both Orbit and PQ-Gasper continue in parallel)",
     "2026-12-17: ethereum/EIPs commit c4f09a4 (EIP-8081, 2026-12-11 10:12 UTC) adds EIP-8483 to Scheduled for Inclusion; EIP-8081 on the default branch lists no EIP-8051 or EIP-8052; EIP-8483 at commit f34250b is Draft (created 2026-11-02)."
+   ],
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "EIP-8051 created 2025-10-15",
+      "zh": "EIP-8051 提出于 2025-10-15"
+     },
+     "source": "https://github.com/ethereum/EIPs/blob/525e7504f285cdcd72c4c516b4708f3ee1cddcb9/EIPS/eip-8051.md#L16-L26",
+     "note": {
+      "en": "A precompile, merged into the EIPs repository as Draft. The revision of 2026-12-10 kept only ML-DSA-65 and ML-DSA-87.",
+      "zh": "预编译提案，以草案状态合并进 EIPs 库。2026-12-10 的修订只保留 ML-DSA-65 和 ML-DSA-87。"
+     }
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-87 (2592 B, 4627 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "EIP-8051 created 2025-10-15",
+      "zh": "EIP-8051 提出于 2025-10-15"
+     },
+     "source": "https://github.com/ethereum/EIPs/blob/525e7504f285cdcd72c4c516b4708f3ee1cddcb9/EIPS/eip-8051.md#L170-L177"
+    },
+    {
+     "scheme": "Falcon",
+     "family": "lattice",
+     "params": "Falcon-512 (666 B)",
+     "param_std": false,
+     "track": "pre3",
+     "role": "proposed",
+     "since": {
+      "en": "EIP-8052 created 2025-10-17",
+      "zh": "EIP-8052 提出于 2025-10-17"
+     },
+     "source": "https://github.com/ethereum/EIPs/blob/525e7504f285cdcd72c4c516b4708f3ee1cddcb9/EIPS/eip-8052.md#L18-L26",
+     "param_tag": "pre",
+     "note": {
+      "en": "Original Falcon with the NIST SHAKE256 hash step, not FN-DSA (FIPS 206 is not final).",
+      "zh": "原版 Falcon，哈希步骤用 NIST 的 SHAKE256；不是 FN-DSA（FIPS 206 尚未定稿）。"
+     }
+    },
+    {
+     "scheme": "ETHFALCON",
+     "family": "lattice",
+     "params": "Falcon-512, Keccak-256 PRNG",
+     "param_std": false,
+     "track": "var",
+     "role": "proposed",
+     "since": {
+      "en": "EIP-8052 created 2025-10-17",
+      "zh": "EIP-8052 提出于 2025-10-17"
+     },
+     "source": "https://github.com/ethereum/EIPs/blob/525e7504f285cdcd72c4c516b4708f3ee1cddcb9/EIPS/eip-8052.md#L50-L57",
+     "note": {
+      "en": "The hash step is replaced by a Keccak counter PRNG to cut gas (\"deviating from the standard\"). No outside analysis found.",
+      "zh": "哈希步骤换成 Keccak 计数器伪随机，以降低 gas（提案自称“偏离标准”）。没有找到外部分析。"
+     }
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "SHA2-128s, 192s, 256s (7856 / 16224 / 29792 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "EIP-8538 created 2026-12-05",
+      "zh": "EIP-8538 提出于 2026-12-05"
+     },
+     "source": "https://github.com/ethereum/EIPs/blob/525e7504f285cdcd72c4c516b4708f3ee1cddcb9/EIPS/eip-8538.md#L38-L44",
+     "note": {
+      "en": "Three precompiles, written by an outside company, not the Ethereum Foundation.",
+      "zh": "三个预编译，作者是外部公司，不是以太坊基金会。"
+     }
+    },
+    {
+     "scheme": "leanSPHINCS",
+     "family": "hash",
+     "params": "k=16, a=10, h=18+5+5, w=16",
+     "param_std": false,
+     "track": "var",
+     "role": "proposed",
+     "since": {
+      "en": "EIP-8141 created 2026-01-29",
+      "zh": "EIP-8141 提出于 2026-01-29"
+     },
+     "source": "https://github.com/ethereum/EIPs/blob/525e7504f285cdcd72c4c516b4708f3ee1cddcb9/EIPS/eip-8141.md#L260",
+     "note": {
+      "en": "A built-in verifier in the Frame Transaction (EIP-8141), which EIP-8081 lists as Scheduled for Inclusion in Hegota; still Draft. The repository warns it is under audit and may change.",
+      "zh": "内置在框架交易（EIP-8141）里的验签；EIP-8081 把它列为 Hegota 的“计划纳入”，但仍是草案。代码仓警告它仍在审计，可能修改。"
+     }
+    },
+    {
+     "scheme": "leanXMSS",
+     "family": "hash",
+     "params": "2^32 signatures, w=8",
+     "param_std": false,
+     "track": "var",
+     "role": "proposed",
+     "since": {
+      "en": "EIP-8483 created 2026-11-02",
+      "zh": "EIP-8483 提出于 2026-11-02"
+     },
+     "source": "https://github.com/ethereum/EIPs/blob/525e7504f285cdcd72c4c516b4708f3ee1cddcb9/EIPS/eip-8483.md#L16",
+     "note": {
+      "en": "Validator and builder keys only (EIP-8483 registers the key; EIP-8530 proposes replacing BLS). The parameters are still moving: key size differs between EIPs.",
+      "zh": "只用于验证者和构建者密钥（EIP-8483 登记公钥，EIP-8530 提议取代 BLS）。参数还在变：各 EIP 里的公钥长度不一致。"
+     }
+    }
    ]
   },
   {
@@ -1267,8 +1385,8 @@
     "zh": "2026-12-03，抗量子验签预编译的草案 BEP-736 进入 BEPs 库；BSC 测试网和主网都尚无这项功能。"
    },
    "algo": {
-    "en": "ML-DSA-44, SLH-DSA (BEP-736 merged as Draft; not deployed)",
-    "zh": "ML-DSA-44、SLH-DSA（BEP-736 已合并为草案，未部署）"
+    "en": "ML-DSA-65 and SLH-DSA-SHA2-128s verification precompiles (BEP-736 Draft; code released for the Chapel testnet fork on 2026-12-21; no mainnet date)",
+    "zh": "ML-DSA-65 与 SLH-DSA-SHA2-128s 验签预编译（BEP-736 草案；代码已发布，Chapel 测试网 2026-12-21 激活，主网尚无日期）"
    },
    "algo_chips": [
     "fips204",
@@ -1284,8 +1402,8 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "The BNB Chain migration study does not say whether its tests ran on a private testbed or a public network, and no post-quantum feature is live on BSC testnet or mainnet yet (the Hooke precompiles reach the Chapel testnet on 21 Dec 2026). BEP-736 is merged as a Draft; BEP-575, 707, 708, 713 and 726 are still open pull requests in bnb-chain/BEPs. BNB Chain's separate New L1 announced Devnet-3 for 14 Dec 2026 with opt-in post-quantum signing; it is not BSC and we did not confirm the launch.",
-    "zh": "BNB Chain 的迁移研究没有说明测试是在私有环境还是公开网络上进行；BSC 的测试网和主网上目前都没有已启用的抗量子功能（Hooke 预编译定于 2026-12-21 在 Chapel 测试网启用）。BEP-736 已以草案合并；BEP-575、707、708、713、726 在 bnb-chain/BEPs 中仍是未合并的 PR。BNB Chain 另一条链 New L1 宣布 Devnet-3 于 2026-12-14 上线并可选用抗量子签名；它不是 BSC，我们没有确认上线。"
+    "en": "BEP-736 (Draft) was rewritten on 2026-12-17 to ML-DSA-65 and SLH-DSA-SHA2-128s, and the matching bsc code shipped in v1.8.3; the Hooke fork reaches the Chapel testnet on 2026-12-21 and has no mainnet date. BEP-575 (Falcon) was closed without merging on 2026-12-14; BEP-707, 708, 713 and 726 are still open. The BNB Chain migration study does not say whether its tests ran on a private testbed or a public network. BNB Chain's separate New L1 announced Devnet-3 for 14 Dec 2026 with opt-in post-quantum signing; it is not BSC and we did not confirm the launch.",
+    "zh": "BEP-736（草案）2026-12-17 改为 ML-DSA-65 与 SLH-DSA-SHA2-128s，对应的 bsc 代码已随 v1.8.3 发布；Hooke 分叉定于 2026-12-21 在 Chapel 测试网激活，主网没有日期。BEP-575（Falcon）已于 2026-12-14 关闭、未合并；BEP-707、708、713、726 仍未合并。BNB Chain 的迁移研究没有说明测试是在私有环境还是公开网络上进行。BNB Chain 另一条链 New L1 宣布 Devnet-3 于 2026-12-14 上线并可选用抗量子签名；它不是 BSC，我们没有确认上线。"
    },
    "latest_step": {
     "date": "2026-12-17",
@@ -1568,6 +1686,42 @@
    },
    "searched": [
     "2026-12-16: BEPs #736 (merged 2026-12-03) and #743 (open), bsc #3917 (open draft) and #3927 (open), BEP-713 (open); BNB Chain blog posts of 2026-12-03, 2026-12-10 and 2026-12-11 read"
+   ],
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "BEP-736 rewritten 2026-12-17 (first merged 2026-12-03)",
+      "zh": "BEP-736 于 2026-12-17 改写（2026-12-03 首次合并）"
+     },
+     "source": "https://github.com/bnb-chain/BEPs/blob/be0d859d041aa05cbb94d803bd1f0fcfa753598f/BEPs/BEP-736.md#L32",
+     "note": {
+      "en": "Precompile 0x71. The code shipped in bsc v1.8.3; the Hooke fork reaches the Chapel testnet on 2026-12-21, with no mainnet date. Ordinary transactions stay ECDSA.",
+      "zh": "预编译 0x71。代码已随 bsc v1.8.3 发布；Hooke 分叉定于 2026-12-21 在 Chapel 测试网激活，主网没有日期。普通交易仍用 ECDSA。"
+     }
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "SHA2-128s (7856 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "BEP-736 rewritten 2026-12-17 (first merged 2026-12-03)",
+      "zh": "BEP-736 于 2026-12-17 改写（2026-12-03 首次合并）"
+     },
+     "source": "https://github.com/bnb-chain/bsc/blob/51bc0a1158d93e30c02113d188dab676c4dd1c7f/core/vm/contracts_pq.go#L47-L60",
+     "note": {
+      "en": "Precompile 0x72, same schedule.",
+      "zh": "预编译 0x72，时间安排相同。"
+     }
+    }
    ]
   },
   {
@@ -1605,8 +1759,8 @@
     "zh": "Ripple 发布了抗量子路线图；Dilithium 密钥类型只合并进 rippled 的实验分支 alphanet，没有进入正式版本。"
    },
    "algo": {
-    "en": "ML-DSA (experimental branch)",
-    "zh": "ML-DSA（实验分支）"
+    "en": "Experimental alphanet branch only (not in any rippled release): ML-DSA-44, ML-DSA-65, SLH-DSA-SHA2-128s, original Falcon-512 (padded), UOV (round 3) and SHRINCS (draft). Not on XRPL mainnet.",
+    "zh": "仅在实验分支 alphanet 上（未进入任何 rippled 正式版本）：ML-DSA-44、ML-DSA-65、SLH-DSA-SHA2-128s、原版 Falcon-512（padded 格式）、UOV（第 3 轮）和 SHRINCS（草案）。XRPL 主网上没有。"
    },
    "algo_chips": [
     "fips204"
@@ -1794,7 +1948,108 @@
      "zh": "Ripple：抗量子路线图"
     },
     "supports": "Ripple's four-phase post-quantum roadmap for the XRP Ledger."
-   }
+   },
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-44 (1312 B, 2420 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "experimental",
+     "since": {
+      "en": "Merged into the alphanet branch 2026-11-05",
+      "zh": "2026-11-05 合并进 alphanet 分支"
+     },
+     "source": "https://github.com/XRPLF/rippled/blob/a867de5e66d72f8fd404f32614f850d9ff4a14fc/include/xrpl/protocol/PublicKey.h#L63",
+     "note": {
+      "en": "Key type dilithium, built from the pq-crystals code of 2024-11-01. Behind the Quantum amendment, default no. Not tested byte for byte against FIPS 204.",
+      "zh": "密钥类型 dilithium，用 pq-crystals 2024-11-01 的代码。受 Quantum 修正案控制，默认关闭。没有逐字节对照 FIPS 204 测试。"
+     }
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "experimental",
+     "since": {
+      "en": "Added to the alphanet branch 2026-12-13",
+      "zh": "2026-12-13 加入 alphanet 分支"
+     },
+     "source": "https://github.com/XRPLF/rippled/blob/a867de5e66d72f8fd404f32614f850d9ff4a14fc/include/xrpl/protocol/PublicKey.h#L83",
+     "note": {
+      "en": "Account keys only; no validator or peer accepts it.",
+      "zh": "只用于账户密钥，验证者和节点都不接受。"
+     }
+    },
+    {
+     "scheme": "Falcon",
+     "family": "lattice",
+     "params": "Falcon-512, padded (897 B, 666 B)",
+     "param_std": false,
+     "track": "pre3",
+     "role": "experimental",
+     "since": {
+      "en": "Added to the alphanet branch 2026-12-13",
+      "zh": "2026-12-13 加入 alphanet 分支"
+     },
+     "source": "https://github.com/XRPLF/rippled/blob/a867de5e66d72f8fd404f32614f850d9ff4a14fc/cmake/deps/liboqs.cmake#L3-L5",
+     "param_tag": "pre",
+     "note": {
+      "en": "Original Falcon from liboqs 0.16.0, not FN-DSA.",
+      "zh": "来自 liboqs 0.16.0 的原版 Falcon，不是 FN-DSA。"
+     }
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "SHA2-128s (7856 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "experimental",
+     "since": {
+      "en": "Added to the alphanet branch 2026-12-13",
+      "zh": "2026-12-13 加入 alphanet 分支"
+     },
+     "source": "https://github.com/XRPLF/rippled/blob/a867de5e66d72f8fd404f32614f850d9ff4a14fc/include/xrpl/protocol/detail/sphincs.h#L4-L5"
+    },
+    {
+     "scheme": "UOV",
+     "family": "multivariate",
+     "params": "OV-Ip (119, 45)",
+     "param_std": true,
+     "track": "round3",
+     "role": "experimental",
+     "since": {
+      "en": "Added to the alphanet branch 2026-12-13",
+      "zh": "2026-12-13 加入 alphanet 分支"
+     },
+     "source": "https://github.com/XRPLF/rippled/blob/a867de5e66d72f8fd404f32614f850d9ff4a14fc/cmake/deps/pqov.cmake#L5",
+     "note": {
+      "en": "Round 3 code of the NIST additional-signature process; not a standard.",
+      "zh": "NIST 附加签名征集第 3 轮的代码；还不是标准。"
+     }
+    },
+    {
+     "scheme": "SHRINCS",
+     "family": "hash",
+     "params": "d=31, 5777 B",
+     "param_std": false,
+     "track": "var",
+     "role": "experimental",
+     "since": {
+      "en": "Added to the alphanet branch 2026-12-13",
+      "zh": "2026-12-13 加入 alphanet 分支"
+     },
+     "source": "https://github.com/XRPLF/rippled/blob/a867de5e66d72f8fd404f32614f850d9ff4a14fc/include/xrpl/protocol/detail/shrincs.h#L4",
+     "note": {
+      "en": "Per a draft BIP, never submitted to NIST; 32 stateful signatures per account.",
+      "zh": "依据一份 BIP 草案，没有提交过 NIST；每个账户 32 次有状态签名。"
+     }
+    }
+   ]
   },
   {
    "id": "solana",
@@ -1815,8 +2070,8 @@
     "zh": "Anza 的 Falcon 实现在 solana-sdk 中仍是未合并的草稿 PR；Falcon 系统调用提案 SIMD-0461 已关闭，未合并。"
    },
    "algo": {
-    "en": "Falcon (proposal closed); hash-based (research)",
-    "zh": "Falcon（提案已关闭）；哈希方案（研究中）"
+    "en": "No post-quantum scheme is verified by the protocol. Proposals: ML-DSA-44 typed transaction signers (SIMD-0759, merged as an Idea-stage proposal 2026-12-17, no feature gate); Falcon-512 syscall (SIMD-0461) closed. Anza tests Falcon-512 and a hash-based scheme on a private prototype cluster.",
+    "zh": "协议层目前不验证任何抗量子签名。提案：ML-DSA-44 类型化交易签名者（SIMD-0759，2026-12-17 以 Idea 阶段合并，尚无功能开关）；Falcon-512 系统调用（SIMD-0461）已关闭。Anza 在私有原型集群上测试 Falcon-512 和一种哈希签名方案。"
    },
    "algo_chips": [
     "falcon"
@@ -2123,7 +2378,26 @@
      "zh": "solana-sdk PR #537"
     },
     "supports": "Pull request #537 (Falcon implementation) is open and marked draft (checked 2026-12-09)."
-   }
+   },
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-44 (1312 B, 2420 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "SIMD-0759 created 2026-12-08, merged 2026-12-17",
+      "zh": "SIMD-0759 于 2026-12-08 提出，2026-12-17 合并"
+     },
+     "source": "https://github.com/solana-foundation/solana-improvement-documents/blob/74c50984158b8fd7271cd4af95e274aa9b0e96e7/proposals/0759-typed-transaction-signers.md#L18",
+     "note": {
+      "en": "Typed transaction signers; status Idea, no feature gate yet. The Falcon-512 proposal SIMD-0461 was closed unmerged on 2026-06-17.",
+      "zh": "类型化交易签名者；状态 Idea，还没有功能开关。Falcon-512 提案 SIMD-0461 已于 2026-06-17 关闭，未合并。"
+     }
+    }
+   ]
   },
   {
    "id": "tron",
@@ -2154,8 +2428,8 @@
     "zh": "Nile 测试网经委员会第 20628 号提案启用了 Falcon-512，持币人可以在测试网上用它签名；最新主网版本没有抗量子参数。"
    },
    "algo": {
-    "en": "Falcon-512 on testnet; ML-DSA-44 built, not enabled",
-    "zh": "Falcon-512 已在测试网启用；ML-DSA-44 已实现，未启用"
+    "en": "Falcon-512 (original round-3 Falcon as implemented in Bouncy Castle; the project calls it FN-DSA, but FIPS 206 is not published) on the Nile testnet; ML-DSA-44 (FIPS 204) implemented, not enabled.",
+    "zh": "Nile 测试网启用 Falcon-512（Bouncy Castle 中的原版 Falcon；项目称其为 FN-DSA，但 FIPS 206 尚未发布）；ML-DSA-44（FIPS 204）已实现，未启用。"
    },
    "algo_chips": [
     "falcon",
@@ -2401,7 +2675,61 @@
      "zh": "Nile 测试网代码：Falcon-512 开关"
     },
     "supports": "Nile code: parameter 1000 (ALLOW_FN_DSA_512), which committee proposal 20628 set to 1, switching Falcon-512 on in the Nile testnet."
-   }
+   },
+   "sig_sets": [
+    {
+     "scheme": "Falcon",
+     "family": "lattice",
+     "params": "Falcon-512 (896 B)",
+     "param_std": false,
+     "track": "pre3",
+     "role": "testnet",
+     "since": {
+      "en": "Nile proposal 20628 approved 2026-07-02",
+      "zh": "Nile 第 20628 号提案 2026-07-02 通过"
+     },
+     "source": "https://github.com/tronprotocol/tips/issues/899",
+     "param_tag": "pre",
+     "note": {
+      "en": "The original Falcon of Bouncy Castle; the project calls it FN-DSA, but FIPS 206 is not final. Mainnet has no post-quantum parameter.",
+      "zh": "Bouncy Castle 里的原版 Falcon；项目称它为 FN-DSA，但 FIPS 206 尚未定稿。主网没有抗量子参数。"
+     }
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-44 (1312 B, 2420 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "experimental",
+     "since": {
+      "en": "Pull request 7149 merged 2026-12-08",
+      "zh": "PR 7149 于 2026-12-08 合并"
+     },
+     "source": "https://github.com/tronprotocol/java-tron/blob/a921858fafb30ed9804f8f99da3a8d64116822d2/crypto/src/main/java/org/tron/common/crypto/pqc/MLDSA44.java#L51",
+     "note": {
+      "en": "On the unreleased release_post_quantum branch and in Nile builds; no proposal has switched it on.",
+      "zh": "在未发布的 release_post_quantum 分支和 Nile 版本里；没有提案启用它。"
+     }
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "128s (7856 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Pull request 7150, open on 2026-12-17",
+      "zh": "PR 7150，2026-12-17 仍未合并"
+     },
+     "source": "https://github.com/tronprotocol/java-tron/pull/7150",
+     "note": {
+      "en": "TIP-899 puts SLH-DSA out of scope for this cycle.",
+      "zh": "TIP-899 把 SLH-DSA 排除在本轮之外。"
+     }
+    }
+   ]
   },
   {
    "id": "hyperliquid",
@@ -3692,8 +4020,8 @@
     "zh": "主网已声明 3 个 Falcon-512 账户类（OpenZeppelin 两个、个人开发者一个，都没有公开审计）；Starknet 的每个账户都是合约，所以计入阶段。"
    },
    "algo": {
-    "en": "Falcon-512 account classes; STARK proofs",
-    "zh": "Falcon-512 账户合约；STARK 证明"
+    "en": "Falcon-512 account contracts: two OpenZeppelin classes (original Falcon-512 with SHAKE-256 hashing, not FN-DSA) and one S2morrow class (Falcon-512 with Poseidon hashing, a non-standard variant). STARK proofs.",
+    "zh": "Falcon-512 账户合约：两个 OpenZeppelin 类（原版 Falcon-512，SHAKE-256 哈希，不是 FN-DSA）和一个 S2morrow 类（Falcon-512 改用 Poseidon 哈希，属非标准变体）。STARK 证明。"
    },
    "algo_chips": [
     "falcon"
@@ -3993,7 +4321,44 @@
      "zh": "Voyager：账户类 0x37c7…51d5"
     },
     "supports": "Voyager page of a Falcon-512 account class declared on Starknet mainnet."
-   }
+   },
+   "sig_sets": [
+    {
+     "scheme": "Falcon",
+     "family": "lattice",
+     "params": "Falcon-512, SHAKE-256 (x2)",
+     "param_std": false,
+     "track": "pre3",
+     "role": "selectable",
+     "since": {
+      "en": "Declared on mainnet 2026-11-23 (block 18,409,380)",
+      "zh": "2026-11-23 在主网声明（第 18,409,380 个区块）"
+     },
+     "source": "https://github.com/OpenZeppelin/cairo-contracts/blob/37b0ce066755a68ee7af44bccb746d02cb0da8a9/packages/account/src/falcon_512.cairo#L4-L9",
+     "param_tag": "pre",
+     "note": {
+      "en": "Two OpenZeppelin account classes from a pre-release (v4.1.0-rc.0), not FN-DSA. A Zellic review exists; no report is published.",
+      "zh": "OpenZeppelin 的两个账户类，来自预发布版（v4.1.0-rc.0），不是 FN-DSA。Zellic 做过审计，报告尚未公开。"
+     }
+    },
+    {
+     "scheme": "S2morrow",
+     "family": "lattice",
+     "params": "Falcon-512, Poseidon",
+     "param_std": false,
+     "track": "var",
+     "role": "selectable",
+     "since": {
+      "en": "Declared on mainnet 2026-02-26 (block 7,185,368)",
+      "zh": "2026-02-26 在主网声明（第 7,185,368 个区块）"
+     },
+     "source": "https://github.com/feltroidprime/s2morrow/tree/4eff9ab9f5a4eb3d65ea0570dc53813bf9acb12b",
+     "note": {
+      "en": "One account class by an individual developer. The hash step is Poseidon instead of SHAKE-256, so a non-standard variant of Falcon. No audit.",
+      "zh": "个人开发者的一个账户类。哈希步骤用 Poseidon 代替 SHAKE-256，是 Falcon 的非标准变体。没有审计。"
+     }
+    }
+   ]
   },
   {
    "id": "algorand",
@@ -8667,8 +9032,8 @@
     "zh": "外部团队写的 CIP-0206 已并入提案库（Proposed），尚无实现。"
    },
    "algo": {
-    "en": "ML-DSA, SLH-DSA (CIP-0206, merged as Proposed; no implementation yet)",
-    "zh": "ML-DSA、SLH-DSA（CIP-0206 已合并，状态 Proposed，尚无实现）"
+    "en": "CIP-0206 (Proposed, no implementation) would add Plutus script verification of ML-DSA-44/65/87 and SLH-DSA-SHA2-128s; ledger transaction signatures stay Ed25519.",
+    "zh": "CIP-0206（Proposed，尚无实现）提议为 Plutus 脚本增加 ML-DSA-44/65/87 和 SLH-DSA-SHA2-128s 的验证；账本层交易签名仍是 Ed25519。"
    },
    "algo_chips": [
     "fips204",
@@ -8682,7 +9047,7 @@
     "en": "Nothing post-quantum at the protocol level: transaction signatures are Ed25519.",
     "zh": "协议层没有：交易签名用的是 Ed25519。"
    },
-   "agility": "unknown",
+   "agility": "fork",
    "note": {
     "en": "Whether CIP-0206 gets an implementation; IOG gives no dates and says its timelines are not final.",
     "zh": "是否有人实现 CIP-0206；IOG 没有给出日期，并说明时间表未定。"
@@ -9087,6 +9452,42 @@
      "en": "GitHub · cardano-foundation/CIPs · CIP-0206/README.md",
      "zh": "GitHub · cardano-foundation/CIPs · CIP-0206/README.md"
     }
+   },
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-44, -65, -87",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "CIP-0206 created 2026-10-15, merged 2026-12-08",
+      "zh": "CIP-0206 于 2026-10-15 提出，2026-12-08 合并"
+     },
+     "source": "https://github.com/cardano-foundation/CIPs/blob/09adeffd14c0d57c9fd6ce0944e9f24be421e634/CIP-0206/README.md#L62-L64",
+     "note": {
+      "en": "A Plutus script builtin only, and only after a hard fork; transaction witnesses stay Ed25519. Status Proposed, no implementation.",
+      "zh": "只是 Plutus 脚本的内置验签，而且要硬分叉之后；交易见证仍是 Ed25519。状态 Proposed，尚无实现。"
+     }
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "SHA2-128s (7856 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "CIP-0206 created 2026-10-15, merged 2026-12-08",
+      "zh": "CIP-0206 于 2026-10-15 提出，2026-12-08 合并"
+     },
+     "source": "https://github.com/cardano-foundation/CIPs/blob/09adeffd14c0d57c9fd6ce0944e9f24be421e634/CIP-0206/README.md#L65"
+    }
+   ],
+   "agility_note": {
+    "en": "CIP-0206 builtins would need a hard fork, and transaction witnesses stay Ed25519.",
+    "zh": "CIP-0206 的内置验签需要硬分叉，交易见证仍是 Ed25519。"
    }
   },
   {
@@ -9890,8 +10291,8 @@
    "stage": 1,
    "stage_label": "Research",
    "algo": {
-    "en": "ML-DSA-65 (FIPS 204) in the Cosmos SDK; not enabled on the Hub",
-    "zh": "Cosmos SDK 已支持 ML-DSA-65（FIPS 204）；Cosmos Hub 尚未启用"
+    "en": "ML-DSA-65 (FIPS 204) in the Cosmos SDK; the Hub only verifies it in IBC headers",
+    "zh": "Cosmos SDK 已支持 ML-DSA-65（FIPS 204）；Cosmos Hub 只在 IBC 区块头里验证它"
    },
    "algo_chips": [
     "fips204"
@@ -9904,7 +10305,7 @@
     "en": "Nothing on the Cosmos Hub. Accounts still sign with secp256k1; the ML-DSA-65 account keys in Cosmos SDK v0.55 reach ATOM holders only if the Hub upgrades to that SDK version.",
     "zh": "Cosmos Hub 上暂无。账户仍用 secp256k1 签名；Cosmos SDK v0.55 里的 ML-DSA-65 账户密钥，要等 Hub 升级到这一版 SDK，ATOM 持币人才能用上。"
    },
-   "agility": "unknown",
+   "agility": "fork",
    "note": {
     "en": "Per the SDK docs there is no in-place migration for accounts: moving to ML-DSA means creating a new account and transferring funds. A rekeying PR (MsgChangePubKey) is still open.",
     "zh": "按 SDK 文档，账户不能原地迁移：改用 ML-DSA 要新建账户再把资金转过去。允许账户换公钥的 PR（MsgChangePubKey）尚未合并。"
@@ -9928,8 +10329,8 @@
     }
    },
    "stage_basis": {
-    "en": "Cosmos SDK v0.55.0 ships ML-DSA-65 keys, but the Cosmos Hub still runs SDK v0.53.8 and accepts only Ed25519 and secp256k1 signatures.",
-    "zh": "Cosmos SDK v0.55.0 已支持 ML-DSA-65 密钥，但 Cosmos Hub 仍运行 SDK v0.53.8，只接受 Ed25519 和 secp256k1 签名。"
+    "en": "SDK v0.55.0 ships ML-DSA-65 keys, but the Cosmos Hub runs SDK v0.53.9 and its own accounts and validators sign only with secp256k1 and Ed25519.",
+    "zh": "Cosmos SDK v0.55.0 已支持 ML-DSA-65 密钥，但 Cosmos Hub 运行 SDK v0.53.9，自己的账户和验证者仍只用 secp256k1 和 Ed25519 签名。"
    },
    "latest_step": {
     "date": "2026-12-11",
@@ -10094,7 +10495,30 @@
      "cometbft/cometbft"
     ]
    },
-   "last_reviewed": "2026-12-18"
+   "last_reviewed": "2026-12-18",
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "verify",
+     "since": {
+      "en": "Gaia v29.2.0, nodes from 2026-12-01",
+      "zh": "Gaia v29.2.0，节点自 2026-12-01 起"
+     },
+     "source": "https://github.com/cosmos/gaia/pull/4241",
+     "note": {
+      "en": "The Hub verifies ML-DSA-65 signatures in IBC headers of other chains. Hub accounts and validators cannot use it; chains on SDK v0.55 can.",
+      "zh": "Hub 能验证其他链 IBC 区块头里的 ML-DSA-65 签名。Hub 自己的账户和验证者不能用；运行 SDK v0.55 的链可以。"
+     }
+    }
+   ],
+   "agility_note": {
+    "en": "The Hub runs SDK v0.53.9; ML-DSA accounts need an SDK upgrade, and the SDK has no in-place account migration.",
+    "zh": "Hub 运行 SDK v0.53.9；用 ML-DSA 账户需要升级 SDK，而且 SDK 没有账户原地迁移。"
+   }
   },
   {
    "id": "internet-computer",
@@ -11960,8 +12384,8 @@
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "algo": {
-    "en": "ML-DSA-65 (FIPS 204) and original Falcon-512/1024 (not the FIPS 206 version), opt-in",
-    "zh": "ML-DSA-65（FIPS 204）与原版 Falcon-512/1024（不是 FIPS 206 版本），可选用"
+    "en": "Account level (opt-in): ML-DSA-65 and original Falcon-512/1024. Validator level (live): block and finality signatures use ML-DSA-44. Classical Sr25519/Ed25519 stay the default for accounts.",
+    "zh": "账户层（可选）：ML-DSA-65 和原版 Falcon-512/1024。验证者层（已上线）：区块与终局投票签名用 ML-DSA-44。账户默认仍是 Sr25519/Ed25519。"
    },
    "algo_chips": [
     "fips204",
@@ -11975,7 +12399,7 @@
     "en": "A holder can create an ML-DSA-65 or Falcon wallet with btcli and move TAO into it. Transactions from that account are authorized by the post-quantum signature.",
     "zh": "持币人可以用 btcli 创建 ML-DSA-65 或 Falcon 钱包，把 TAO 转进去；这个账户发出的交易由抗量子签名授权。"
    },
-   "agility": "unknown",
+   "agility": "yes",
    "note": {
     "en": "Mainnet’s runtime (v507, read at block 9,735,000 on 2026-12-16) has a call that binds an ML-DSA-65 key to an existing account and keeps its address; no account had used it at that block. A second path, which proves ownership from the old seed, works only after Sudo freezes the old signatures. The project’s docs call the code an unaudited prototype. Falcon here is the original format, not FIPS 206.",
     "zh": "主网运行时（v507，2026-12-16 在区块 9,735,000 读取）带有给现有账户绑定 ML-DSA-65 密钥、地址不变的功能；到该区块还没有账户用过。另一条用旧助记词证明归属的路，要等 Sudo 冻结旧签名后才能用。项目文档称这部分代码是未经审计的原型。这里的 Falcon 是原始格式，不是 FIPS 206。"
@@ -11999,8 +12423,8 @@
     }
    },
    "stage_basis": {
-    "en": "Since runtime 488, holders can opt in to ML-DSA-65 or Falcon accounts on mainnet, because the switch that enables them is on, while Sr25519 and Ed25519 stay the default.",
-    "zh": "自运行时版本 488 起，持币人可以在主网上选用 ML-DSA-65 或 Falcon 账户，启用开关已打开；默认仍是 Sr25519 和 Ed25519。"
+    "en": "Since runtime 488, holders can opt in to ML-DSA-65 or Falcon accounts on mainnet, while Sr25519 and Ed25519 stay the default; validators already sign blocks with ML-DSA-44.",
+    "zh": "自运行时版本 488 起，持币人可以在主网上选用 ML-DSA-65 或 Falcon 账户，默认仍是 Sr25519 和 Ed25519；验证者已用 ML-DSA-44 签区块。"
    },
    "pq_mainnet_since": {
     "date": "2026-11-11",
@@ -12270,6 +12694,78 @@
      "zh": "Subtensor 版本 v488"
     },
     "supports": "Release v488 (runtime 488); its notes list PR #3291, Quantum Resistant Wallets."
+   },
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "selectable",
+     "since": {
+      "en": "Runtime 488, block 9,484,619 (2026-11-11)",
+      "zh": "运行时 488，第 9,484,619 个区块（2026-11-11）"
+     },
+     "source": "https://github.com/RaoFoundation/subtensor/blob/1291cbb03b1b970f7f95412190b6acfa5a2b7231/common/src/pq_signature.rs#L18",
+     "note": {
+      "en": "An opt-in account key; Sr25519 and Ed25519 stay the default. Signs with a project-specific context string.",
+      "zh": "账户可选用；默认仍是 Sr25519 和 Ed25519。签名带项目自定的上下文字符串。"
+     }
+    },
+    {
+     "scheme": "Falcon",
+     "family": "lattice",
+     "params": "Falcon-512, padded",
+     "param_std": false,
+     "track": "pre3",
+     "role": "selectable",
+     "since": {
+      "en": "Runtime 488, block 9,484,619 (2026-11-11)",
+      "zh": "运行时 488，第 9,484,619 个区块（2026-11-11）"
+     },
+     "source": "https://github.com/RaoFoundation/subtensor/blob/1291cbb03b1b970f7f95412190b6acfa5a2b7231/docs/design/falcon-accounts.md#L8",
+     "param_tag": "pre",
+     "note": {
+      "en": "Original Falcon, not FN-DSA; four account profiles (fixed and rotating).",
+      "zh": "原版 Falcon，不是 FN-DSA；共四种账户配置（固定与轮换）。"
+     }
+    },
+    {
+     "scheme": "Falcon",
+     "family": "lattice",
+     "params": "Falcon-1024, padded",
+     "param_std": false,
+     "track": "pre3",
+     "role": "selectable",
+     "since": {
+      "en": "Runtime 488, block 9,484,619 (2026-11-11)",
+      "zh": "运行时 488，第 9,484,619 个区块（2026-11-11）"
+     },
+     "source": "https://github.com/RaoFoundation/subtensor/blob/1291cbb03b1b970f7f95412190b6acfa5a2b7231/docs/design/falcon-accounts.md#L8",
+     "param_tag": "pre"
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-44 (1312 B, 2420 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "validators",
+     "since": {
+      "en": "Seen live 2026-12-17; start date not found",
+      "zh": "2026-12-17 实测已在用；起用日期没有找到"
+     },
+     "source": "https://github.com/RaoFoundation/subtensor/blob/1291cbb03b1b970f7f95412190b6acfa5a2b7231/vendor/polkadot-sdk/substrate/primitives/pq-consensus/src/lib.rs#L112",
+     "note": {
+      "en": "Block seals and finality votes; also the governance (Sudo) accounts.",
+      "zh": "区块签封和终局投票；治理（Sudo）账户也可用。"
+     }
+    }
+   ],
+   "agility_note": {
+    "en": "Accounts opt in per key: an ML-DSA-65 or Falcon key can be bound to an existing address, and the default key types stay valid.",
+    "zh": "账户按密钥自行选用：ML-DSA-65 或 Falcon 密钥可以绑定到现有地址，默认密钥类型仍然有效。"
    }
   },
   {

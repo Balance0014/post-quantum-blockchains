@@ -158,7 +158,7 @@
      "param_std": {"type": "boolean", "description": "true: a parameter set NIST published for the scheme; false: non-standard parameters."},
      "track": {"enum": ["std", "sel", "hash", "round3", "dropped", "var", "custom", "pre2", "pre3"]},
      "param_tag": {"enum": ["pre", "r2"], "description": "Optional: pre = a pre-standard version (round 2 or 3 Dilithium, SPHINCS+ or original Falcon), r2 = a NIST round 2 parameter set."},
-     "role": {"enum": ["default", "selectable", "legacy", "testnet", "proposed"]},
+     "role": {"enum": ["default", "selectable", "legacy", "testnet", "proposed", "experimental", "validators", "verify"]},
      "zh_name": {"type": "string", "description": "Optional short Chinese nickname of the scheme, shown beside its name on the Chinese page."},
      "since": {"type": "object", "required": ["en", "zh"]},
      "since_date": {"type": "string", "description": "Optional day (YYYY-MM-DD) shown under the since text."},

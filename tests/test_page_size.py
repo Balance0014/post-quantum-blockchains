@@ -20,7 +20,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PER_LISTED = 3950  # 12-18: +10 availability words, +20 exact scheme wording of the checked chains, +20 the crypto-agility filter row and values (all owner-requested)
+PER_LISTED = 3970  # 12-18: +10 availability words, +20 exact scheme wording of the checked chains, +20 the crypto-agility filter row and values (all owner-requested), +20 the longer algorithm texts of the 10 upgrading chains
 PER_PENDING = 2343  # 3,900 x 88 + 2,343 x 21 = 392,403 = the 0.7.17 limit of 3,600 x 109
 
 
