@@ -19,7 +19,9 @@ const checkDay = async (request) => (DAY0 ??= Math.max(Date.parse((await getJSON
 const local = (tz, d, h, m) => new Date(DAY0 + d * 864e5 + (h * 60 + m) * 6e4 - OFFSET[tz] * 36e5);
 
 async function text(browser, o, tz, at, path) {
-  const ctx = await browser.newContext({ ...o, timezoneId: tz, serviceWorkers: 'block' });
+  // reduced motion: the figures that count up from 0 (initMotion) run on the page clock, which is fixed here, so one context could stop mid-count;
+  // this test is about dates, and with reduced motion every figure shows its final value at once
+  const ctx = await browser.newContext({ ...o, timezoneId: tz, serviceWorkers: 'block', reducedMotion: 'reduce' });
   await ctx.route((url) => url.origin !== ORIGIN, (r) => r.fulfill({ status: 200, contentType: r.request().resourceType() === 'document' ? 'text/html' : 'text/plain', body: '' }));
   const page = await ctx.newPage();
   const errors = [];
