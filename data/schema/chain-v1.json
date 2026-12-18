@@ -209,6 +209,10 @@
     }
    }
   },
+  "agility": {
+   "enum": ["yes", "fork", "unknown"],
+   "description": "Crypto-agility, the ability to replace cryptographic algorithms without disrupting the running system (NIST CSWP 39). yes = the protocol already lets a key or account use another algorithm or parameter set without a fork; fork = replacing the algorithm requires a fork; unknown = not stated. The mechanism is plain text in agility_note."
+  },
   "coverage": {
    "enum": [
     "default",

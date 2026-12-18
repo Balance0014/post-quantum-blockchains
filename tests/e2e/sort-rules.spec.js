@@ -64,7 +64,7 @@ test.describe('List order: the rules', () => {
   });
 
   // one case for each filter group (a case that went through every group took 90 s on a slow runner); the checks are the same ones
-  const FKEYS = ['stage', 'ss', 'cov', 'fam', 'mig', 'audit', 'netw', 'net', 'issue', 'cons', 'scope', 'burn'];
+  const FKEYS = ['stage', 'ss', 'cov', 'fam', 'mig', 'audit', 'agility', 'netw', 'net', 'issue', 'cons', 'scope', 'burn'];
   const optionsOf = (page) => page.evaluate(() => [...document.querySelectorAll('.filters .fbtn[data-k]')].filter((b) => b.dataset.v !== '' && b.getAttribute('aria-disabled') !== 'true' && !['cat', 'view'].includes(b.dataset.k)).map((b) => `${b.dataset.k}=${b.dataset.v}`));
   test('Every filter group is covered by a case below', async ({ page, u }) => {
     await page.goto(u(''));

@@ -441,10 +441,11 @@ const UI = {
     cov: { default: "Mainnet default", optin: "Mainnet, opt-in", contract: "Contract wallets only", validators: "Validators only", testnet: "Testnet only", none: "None yet" }, cov_s: { default: "Mainnet default", optin: "Mainnet, opt-in", contract: "Contract wallets only", validators: "Validators only", testnet: "Testnet only", none: "None yet" }, cov_new: { default: "Default" }, since_s: (d) => `since ${d}`, net_key: "Network live",
     mig: { native: "Not needed (native)", available: "Migration: available", testnet: "Migration: testnet only", planned: "Migration: proposed", none: "Migration: none published", unknown: "Migration: unclear" },
     mig_s: { native: "Native", available: "Available", testnet: "Testnet only", planned: "Planned", none: "None", unknown: "Unclear", noscheme: "No scheme yet" },
+    agility: { yes: "Supported", fork: "Requires a protocol upgrade", unknown: "Not stated" },
     audit: { audited: "Audited", partial: "Partly audited", none_found: "No audit found", unknown: "Audit unclear", na: "Not applicable (no post-quantum code yet)" },
     scope: { top: `Top ${D.top_n} by market cap`, other: "Others" }, design: { native: "Post-quantum native", upgraded: "Added later", notyet: "Not yet added" }, early_tag: "Pre-mainnet", design_built: "Designed as post-quantum native",
     fl: { custom: "Own design", var: "Variant or non-standard parameters · no outside review", noaudit: "No audit found", projdata: "Single-source block data" }, proposed: "Proposed, not deployed", algo_pre: { 1: "Researched", 2: "Proposed", 3: "On testnet" }, algo_nd: "not deployed", young: (d) => `Mainnet since ${d}`, young_re: (d) => `Current mainnet since ${d}`, formerly: (n) => `formerly ${n}`, netw: { mainnet: "Mainnet", testnet: "Pre-mainnet" },
-    scope_label: "Scope", design_label: "Design", ss_label: "Standard status", cov_label: "Availability", mig_label: "Migration path", audit_label: "Audit", net_label2: "Network status", view_label: "Showing",
+    scope_label: "Scope", design_label: "Design", ss_label: "Standard status", cov_label: "Availability", mig_label: "Migration path", audit_label: "Audit", agility_label: "Crypto-agility", net_label2: "Network status", view_label: "Showing",
     more_filters: "More filters", more_bg: "",
     view: { use: "On mainnet (stage 4–5)", close: "On a public testnet", move: "Milestone in 90 days", quiet: "No milestone in 12 months", broken: "Old parameters broken", custom: "Own design or non-standard", claim: "Project statement only" },
     sort_prog: "Latest milestone first", sort_n90: "Most progress, 90 days", sort_by: "Sort",
@@ -470,7 +471,7 @@ const UI = {
     sigs_std: { true: "Standard parameters", false: "Non-standard parameters" }, sigs_role: { default: "Default for new keys", selectable: "Selectable", legacy: "Legacy, still accepted", testnet: "Testnet", proposed: "Proposed" }, sigs_none: "None found",
     d_algo_h: "Algorithm", d_cov_h: "Availability", d_prog_h: "Progress", d_ev_h: "Evidence", lk_h: (n) => `Searched, nothing found (${n})`, lk_cols: ["Where we looked", "Checked"], d_bg_h: "Chain facts",
     d_bg_note: "",
-    k_status: "Standard status", k_level: "NIST security category", k_sizes: "Reference sizes", k_hybrid: "Hybrid signature", k_audit: "Audit of the post-quantum code",
+    k_status: "Standard status", k_level: "NIST security category", k_sizes: "Reference sizes", k_hybrid: "Hybrid signature", k_audit: "Audit of the post-quantum code", k_ag: "Crypto-agility",
     k_new: "New accounts", k_mig: "Existing coins", k_expo: "Coins with exposed public keys", k_n90: "Recorded milestones in the last 90 days", k_latest: "Latest milestone", k_mcap: "Market-cap rank",
     yes: "Yes", no: "No", size_row: (n, pk, sig) => `${n}: public key ${pk.toLocaleString("en-US")} B · signature ${sig.toLocaleString("en-US")} B`,
     size_ref: (r) => `Reference encoding of ${r}; a chain's own encoding can differ.`,
@@ -805,10 +806,11 @@ const UI = {
     cov: { default: "主网默认", optin: "主网可用", contract: "仅合约钱包", validators: "仅验证节点", testnet: "仅测试网", none: "尚无" }, cov_s: { default: "主网默认", optin: "主网可用", contract: "仅合约钱包", validators: "仅验证节点", testnet: "仅测试网", none: "尚无" }, cov_new: { default: "默认启用" }, since_s: (d) => `${d} 起`, net_key: "网络在跑",
     mig: { native: "无需迁移（原生）", available: "迁移：可用", testnet: "迁移：仅测试网", planned: "迁移：已提案", none: "迁移：暂无公开方案", unknown: "迁移：尚不明确" },
     mig_s: { native: "原生", available: "可迁移", testnet: "仅测试网", planned: "计划中", none: "没有", unknown: "尚不明确", noscheme: "尚无方案" },
+    agility: { yes: "已具备", fork: "需协议升级", unknown: "未说明" },
     audit: { audited: "已审计", partial: "部分审计", none_found: "未找到审计报告", unknown: "审计情况尚不明确", na: "不适用（尚无抗量子代码）" },
     scope: { top: `市值前 ${D.top_n} 名`, other: "其他" }, design: { native: "原生抗量子", upgraded: "后续加入", notyet: "尚未加入" }, early_tag: "主网未上线", design_built: "设计为原生抗量子",
     fl: { custom: "自研方案", var: "变体或非标准参数 · 未经外部评估", noaudit: "未找到审计报告", projdata: "区块数据仅单一来源" }, proposed: "提案中，未部署", algo_pre: { 1: "研究中", 2: "提案中", 3: "测试网" }, algo_nd: "未部署", young: (d) => `主网上线于 ${d}`, young_re: (d) => `现行主网上线于 ${d}`, formerly: (n) => `原名 ${n}`, netw: { mainnet: "主网", testnet: "主网未上线" },
-    scope_label: "范围", design_label: "设计", ss_label: "标准状态", cov_label: "可用范围", mig_label: "迁移路径", audit_label: "审计", net_label2: "网络状态", view_label: "当前显示",
+    scope_label: "范围", design_label: "设计", ss_label: "标准状态", cov_label: "可用范围", mig_label: "迁移路径", audit_label: "审计", agility_label: "密码敏捷性", net_label2: "网络状态", view_label: "当前显示",
     more_filters: "更多筛选", more_bg: "",
     view: { use: "主网已可用（阶段 4–5）", close: "仅公共测试网", move: "近 90 天有里程碑", quiet: "12 个月无里程碑", broken: "旧参数已被攻破", custom: "自研方案或非标准参数", claim: "仅有项目自述" },
     sort_prog: "最新里程碑在前", sort_n90: "近 90 天进展最多", sort_by: "排序",
@@ -830,11 +832,11 @@ const UI = {
     run_len: (days) => days >= 365 ? `${(days / 365.25).toFixed(1)} 年` : days >= 60 ? `${Math.round(days / 30.44)} 个月` : `${days} 天`,
     am_title: "算法版图", am_note2: (n, two) => two ? `阶段 2 及以上 ${n} 条链。有的链两族都用，所以各行相加多于 ${n}。` : `阶段 2 及以上的 ${n} 条链，按签名家族和阶段计数。`, am_fam: "家族", am_all: "链数", am_cell: (n, f, st) => `${n} 条链：${f}，${st}`, am_key: "点数字看是哪些链。", am_note: (n) => `阶段 2 及以上的 ${n} 条链，按签名家族分行，颜色为 NIST 状态。`,
     sh_sec: "分享", v_none: "尚无", v_ns: "未说明",
-    sigs_h: "在用的签名方案", sigs_cols: ["算法", "参数", "角色", "起用", "公开攻破", "出处"], sigs_notsig: "不是签名方案", sigs_tip_mv: "第一个数是域的大小，后面是变量个数。", sigs_tip_and: "一笔交易同时带两个签名，两个都通过才有效。", sigs_tip_hy: "一笔交易同时带多个签名，全部通过才有效。", sigs_combo: { and: "双签", hy: "混合签名", un: "组合（验证方式未确认）" }, sigs_tag: { genesis: "创世", fork: "硬分叉" }, sigs_src: { code: "代码", paper: "论文", doc: "文档" },
+    sigs_h: "在用的签名方案", sigs_cols: ["算法", "参数集", "角色", "起用", "公开攻破", "出处"], sigs_notsig: "不是签名算法", sigs_tip_mv: "第一个数是域的大小，后面是变量个数。", sigs_tip_and: "一笔交易同时带两个签名，两个都通过才有效。", sigs_tip_hy: "一笔交易同时带多个签名，全部通过才有效。", sigs_combo: { and: "双签", hy: "混合签名", un: "组合（验证方式未确认）" }, sigs_tag: { genesis: "创世", fork: "硬分叉" }, sigs_src: { code: "代码", paper: "论文", doc: "文档" },
     sigs_std: { true: "标准参数", false: "非标准参数" }, sigs_role: { default: "新密钥默认", selectable: "可选用", legacy: "仍被接受", testnet: "测试网", proposed: "已提案" }, sigs_none: "未找到",
     d_algo_h: "算法", d_cov_h: "可用范围", d_prog_h: "进展", d_ev_h: "证据", lk_h: (n) => `查过，未找到（${n} 处）`, lk_cols: ["查过的地方", "核对日期"], d_bg_h: "链的基本情况",
     d_bg_note: "",
-    k_status: "标准状态", k_level: "NIST 强度类别", k_sizes: "参考大小", k_hybrid: "混合签名", k_audit: "抗量子代码的审计",
+    k_status: "标准状态", k_level: "NIST 强度类别", k_sizes: "参考大小", k_hybrid: "混合签名", k_audit: "抗量子代码的审计", k_ag: "密码敏捷性",
     k_new: "新账户", k_mig: "已有的币", k_expo: "公钥已暴露的币", k_n90: "近 90 天已录入的里程碑", k_latest: "最新里程碑", k_mcap: "市值排名",
     yes: "是", no: "否", size_row: (n, pk, sig) => `${n}：公钥 ${pk.toLocaleString("en-US")} 字节 · 签名 ${sig.toLocaleString("en-US")} 字节`,
     size_ref: (r) => `${r} 的参考编码大小；各链自己的编码可能不同。`,
@@ -1079,6 +1081,11 @@ const DEFS = {
       unknown: "Primary sources and project statements do not settle it.",
       noscheme: "No post-quantum signature scheme yet, so there is nothing to move coins to.",
     },
+    agility: {
+      yes: "The protocol already lets a key or account use another algorithm or parameter set without a fork.",
+      fork: "Replacing the algorithm requires a fork.",
+      unknown: "Not stated in the sources we read.",
+    },
     audit: {
       audited: "An independent party audited the post-quantum signing code this chain uses, or the upgrade that added it.",
       partial: "Only a library it depends on was audited or formally verified, or the audit covers an older version or part of the code.",
@@ -1183,6 +1190,11 @@ const DEFS = {
       none: "没有公开的办法把已有的币转到抗量子密钥上。",
       unknown: "原始出处和项目自述都不足以判断。",
       noscheme: "还没有抗量子签名方案，没有可迁移的目标。",
+    },
+    agility: {
+      yes: "协议已经允许密钥或账户改用另一种算法或参数集，不需要分叉。",
+      fork: "更换算法需要分叉。",
+      unknown: "读到的资料里没有说明。",
     },
     audit: {
       audited: "独立机构审计过该链使用的抗量子签名代码，或加入它的那次升级。",
@@ -1441,6 +1453,7 @@ const hasSS = (c, v) => c.schemes.some(([, st]) => st === v);
 const COVS = ["default", "optin", "contract", "validators", "testnet", "none"];
 const MIGS = ["native", "available", "testnet", "planned", "none", "unknown", "noscheme"];
 const AUDITS = ["audited", "partial", "none_found", "unknown", "na"];
+const AGILS = ["yes", "fork", "unknown"];
 /* a chain with no migration value is either one with no scheme yet (nothing to migrate to) or one nobody has settled; no audit value is "unclear" from
    stage 3 (there is code to audit), "not applicable" before it */
 const migOf = (c) => c.mig ? c.mig.value : (c.ssf || []).includes("none") ? "noscheme" : "unknown";
@@ -1496,6 +1509,7 @@ const F = {
   fam: { vals: SFAMS, lab: (v) => L("sfam")[v], def: (v) => DF.sfam[v], test: (c, v) => (c.sfam || []).includes(v) },
   mig: { vals: MIGS, lab: (v) => L("mig_s")[v], def: (v) => DF.mig[v], test: (c, v) => migOf(c) === v },
   audit: { vals: AUDITS, lab: (v) => L("audit")[v], def: (v) => DF.audit[v], test: (c, v) => auditOf(c) === v },
+  agility: { vals: AGILS, lab: (v) => L("agility")[v], def: (v) => DF.agility[v], test: (c, v) => (c.agility || "unknown") === v },
   net: { vals: NETS, lab: (v) => L("st_" + v), def: (v) => DF["st_" + v], test: (c, v) => c.net.status === v },
   view: { vals: VIEWS, lab: (v) => L("view")[v], def: () => DF.view, test: (c, v) => VIEW[v](c) },
   /* consensus (12-03): one row of options like the others, the common kinds (five chains or more) by count, the rest in "Other";
@@ -1512,7 +1526,7 @@ const VIEW = {
   broken: (c) => c.chips.includes("broken"), custom: (c) => hasSS(c, "custom") || hasSS(c, "var"), claim: (c) => c.claim,
 };
 /* "scope" (the top N) has no filter row: the stage chart sets it, and its chip removes it */
-const MAIN_F = ["cat", "stage"], MORE_F = ["ss", "cov", "fam", "mig", "audit", "net", "issue"]; /* consensus: a menu in the first rows (rule L) */
+const MAIN_F = ["cat", "stage"], MORE_F = ["ss", "cov", "fam", "mig", "audit", "agility", "net", "issue"]; /* consensus: a menu in the first rows (rule L) */
 const KEYS = [...MAIN_F, ...MORE_F, "cons", "scope", "burn", "view"];
 const DEFAULT = Object.assign(Object.fromEntries(KEYS.map((k) => [k, null])), { q: "", sort: "default" });
 const state = Object.assign({}, DEFAULT);
@@ -1801,13 +1815,13 @@ const sigComboWord = (r) => !sigCombo(r) ? "" : r.combo === "and" ? (r.scheme.sp
 /* one sentence made from the rows: the default, how many current sets are standard, whether any has a published break, what is legacy */
 function sigSummary(c) {
   const rows = c.sig_sets || [], cur = rows.filter((r) => r.role !== "legacy"), old = rows.filter((r) => r.role === "legacy"), def = rows.find((r) => r.role === "default"), n = cur.length, std = cur.filter((r) => r.param_std).length, brk = cur.filter((r) => r.break).length, zh = lang === "zh";
-  if (rows.length === 1) return zh ? `只有 1 组参数：${std ? "标准" : "非标准"}参数，${brk ? "有公开攻破" : "没找到公开攻破"}。` : `One parameter set: ${std ? "standard" : "non-standard"}, ${brk ? "published break found" : "no published break"}.`;
+  if (rows.length === 1) return zh ? `只有 1 个参数集：${std ? "标准" : "非标准"}参数，${brk ? "有公开攻破" : "没找到公开攻破"}。` : `One parameter set: ${std ? "standard" : "non-standard"}, ${brk ? "published break found" : "no published break"}.`;
   const only = cur.every((r) => ["default", "selectable"].includes(r.role)), p = [];
   if (def) p.push(zh ? `新密钥默认用 ${def.scheme}。` : `New keys default to ${def.scheme}. `);
-  const a = zh ? (n === 1 ? `只有 1 组参数，是${std ? "标准" : "非标准"}参数` : `${only ? "现用" : "表中"}的 ${n} 组参数${std === 0 ? "都是非标准参数" : std === n ? "都是标准参数" : `里有 ${std} 组是标准参数`}`) : (n === 1 ? `The one parameter set is ${std ? "standard" : "non-standard"}` : std === 0 || std === n ? `All ${n} ${only ? "current" : "listed"} parameter sets are ${std ? "standard" : "non-standard"}` : `${std} of the ${n} ${only ? "current" : "listed"} parameter sets are standard`);
-  const b = zh ? (brk === 0 ? "都没找到公开攻破" : `其中 ${brk} 组有公开攻破`) : (brk === 0 ? "none has a published break" : `${brk} ${brk === 1 ? "has" : "have"} a published break`);
+  const a = zh ? (n === 1 ? `只有 1 组参数，是${std ? "标准" : "非标准"}参数` : `${only ? "现用" : "表中"}的 ${n} 个参数集${std === 0 ? "都是非标准参数" : std === n ? "都是标准参数" : `里有 ${std} 个是标准参数`}`) : (n === 1 ? `The one parameter set is ${std ? "standard" : "non-standard"}` : std === 0 || std === n ? `All ${n} ${only ? "current" : "listed"} parameter sets are ${std ? "standard" : "non-standard"}` : `${std} of the ${n} ${only ? "current" : "listed"} parameter sets are standard`);
+  const b = zh ? (brk === 0 ? "都没找到公开攻破" : `其中 ${brk} 个有公开攻破`) : (brk === 0 ? "none has a published break" : `${brk} ${brk === 1 ? "has" : "have"} a published break`);
   p.push(zh ? `${a}，${b}` : `${a}, and ${b}`);
-  if (old.length) { const y = (old.find((r) => r.break) || {}).break, yr = y ? y.date.slice(0, 4) : "", gen = old.some((r) => r.since_tag === "genesis"); p.push(zh ? `；${gen ? "创世时的" : ""}旧参数${yr ? ` ${yr} 年已被攻破，但` : ""}仍被接受。` : `; the ${gen ? "genesis-era" : "legacy"} parameters ${yr ? `were broken in ${yr} but ` : ""}are still accepted.`); } else p.push(".");
+  if (old.length) { const y = (old.find((r) => r.break) || {}).break, yr = y ? y.date.slice(0, 4) : "", gen = old.some((r) => r.since_tag === "genesis"); p.push(zh ? `；${gen ? "创世时的" : ""}旧参数集${yr ? ` ${yr} 年已被攻破，但` : ""}仍被接受。` : `; the ${gen ? "genesis-era" : "legacy"} parameters ${yr ? `were broken in ${yr} but ` : ""}are still accepted.`); } else p.push(".");
   return p.join("");
 }
 const sigRowsOf = (c) => sigOrdered(c).map((r) => [sigName(r) + " " + r.params, `${L("sigs_std")[r.param_std]} · ${L("ss")[r.track]} · ${L("sigs_role")[r.role]} · ${r.break ? fmtDate(r.break.date) + " " + T(r.break.note) : L("sigs_none")}`, r.source]);
@@ -1916,7 +1930,7 @@ function tableBody() {
   return { html, count: countText(rows.length), total: rows.length, capD, capM };
 }
 /* filter rows; each button shows how many chains it would list, and its definition on hover */
-const LAB = { cat: "cat_label", cons: "cons_label", issue: "issue_label", burn: "burn_label", scope: "scope_label", stage: "stage_label", design: "design_label", ss: "ss_label", cov: "cov_label", fam: "fam_label", mig: "mig_label", audit: "audit_label", net: "net_label2", view: "view_label", q: "search_label" };
+const LAB = { cat: "cat_label", cons: "cons_label", issue: "issue_label", burn: "burn_label", scope: "scope_label", stage: "stage_label", design: "design_label", ss: "ss_label", cov: "cov_label", fam: "fam_label", mig: "mig_label", audit: "audit_label", agility: "agility_label", net: "net_label2", view: "view_label", q: "search_label" };
 const fLabel = (k, v) => k === "q" ? `“${v}”` : F[k].lab(v);
 /* 欠账总表 §6.8: an option with no chain keeps its definition and says why it is empty */
 const zTip = (tip, zero) => [tip, zero ? L(nOn() ? "f_zero_f" : "f_zero") : ""].filter(Boolean).join("\n");
@@ -3320,6 +3334,7 @@ function renderChain() {
     ${c.stage >= 3 ? kv(L("k_hybrid"), esc(L(c.hybrid ? "yes" : "no")), DF.hybrid) : ""}
     ${kv(L("k_sizes"), sizes)}
     ${c.algo_note ? kv(L("k_algo_note"), esc(T(c.algo_note))) : ""}
+    ${kv(L("k_ag"), `<b>${esc(L("agility")[c.agility])}</b>${(lang === "zh" ? (c.agility_note || {}).zh : (c.agility_note || {}).en) ? `<br><span class="note-small">${esc(lang === "zh" ? c.agility_note.zh : c.agility_note.en)}</span>` : ""}`, DF.agility[c.agility])}
     ${c.stage >= 3 ? kv(L("k_audit"), c.audit ? rfield(c.audit, L("audit")) : esc(L("audit").unknown), DF.audit[c.audit ? c.audit.value : "unknown"]) : ""}</div>`;
   /* the figure, who published it and when stay in view; what it covers and how estimates differ sit in the label's info */
   const expoDef = c.expo ? [T(c.expo.explain), T(c.expo)].filter(Boolean).join("\n") : c.category === "native" ? "" : L("expo_how");
@@ -3898,7 +3913,7 @@ const METHOD = {
       "Layer 2s and sidechains are judged by the signatures on their own chain, not by the layer 1 under them.",
       "Chains with classical signatures that have only a testnet are not listed; only pre-mainnet projects built post-quantum are.",
       "The category ignores the market cap and the project's own claims. The market cap decides only which chains that need upgrading are listed (the CoinGecko top TOP_N)."],
-    groups_h: "Filters and what each option means", groups_cols: ["Filter", "Option", "What it means"],
+    groups_h: "Filters and what each option means", groups_cols: ["Filter", "Option", "What it means"], groups_ag: "Crypto-agility is \"the capabilities needed to replace and adapt cryptographic algorithms\" (NIST CSWP 39upd1, final, first published 19 December 2025, updated 29 June 2026). Our value says whether the protocol already allows it without a fork.", groups_ag_l: "NIST CSWP 39upd1",
     net_h: "Network status", net_cols: ["Status", "When we show it"],
     net_rule: "Where blocks come from: each chain's row names the explorer or public RPC we read, and every chain page shows the exact endpoint, the block height and time, and when we read it. The limit is 10 minutes, or six target block times when a chain's target is longer than 100 seconds (for example 60 minutes for Bitcoin's 10-minute blocks). At six target block times, a healthy chain misses the limit by chance about once in 400 checks. Public RPCs can answer from a lagging node, so we read every endpoint two or three times and keep the highest block. Where an endpoint gives a block count but no block time, we read it twice, two minutes apart, and count the chain as running only if the count rose. A chain is marked stopped only when an independent explorer also shows an old block; with one source, it is marked could not check. Commits are counted on the default branch of the main node repository over the 90 days before the check, whatever they change, leaving out commits by bot accounts (logins ending in [bot]). Blocks and commits are background: they show whether a chain is alive and maintained, not how far its post-quantum work has come.",
     algo_h: "Algorithm labels", algo_cols: ["Label", "What it means"],
@@ -3977,7 +3992,7 @@ const METHOD = {
       "L2、侧链：按它自己这条链上的签名判，不看所在的 L1。",
       "只有测试网的传统签名链不收录；只收按抗量子设计、主网未上线的项目。",
       "类别不看市值，也不看项目方说法；市值只决定「需要升级的链」收不收（CoinGecko 市值前 TOP_N）。"],
-    groups_h: "筛选项和每个选项的含义", groups_cols: ["筛选项", "选项", "含义"],
+    groups_h: "筛选项和每个选项的含义", groups_cols: ["筛选项", "选项", "含义"], groups_ag: "密码敏捷性指“替换和调整密码算法所需的能力”（NIST 的 CSWP 39upd1，定稿，2025 年首发，2026 年更新）。这里的取值说明协议是否已经允许不分叉就更换。", groups_ag_l: "NIST CSWP 39upd1",
     net_h: "网络状态", net_cols: ["状态", "什么情况下显示"],
     net_rule: "出块数据从哪来：每条链都写明读取的区块浏览器或公开 RPC，详情页列出具体接口、区块高度和时间，以及读取时间。时限是 10 分钟；目标出块间隔超过 100 秒的链，按 6 倍目标出块间隔算（比如比特币 10 分钟一个块，时限就是 60 分钟）。取 6 倍时，一条正常出块的链大约每 400 次核查才会偶然超时一次。公开 RPC 可能由落后的节点应答，所以每个接口都读两到三次，取最高的区块。接口只给区块数、不给区块时间的，隔两分钟读两次，区块数增加了才算在出块。只有独立的区块浏览器也显示区块过旧，才判定「近期无新区块」；只有一个来源时，记为「暂时无法检查」。提交次数按主节点代码库的默认分支、核查日之前 90 天统计，不论改了什么，不计机器人账户（用户名以 [bot] 结尾）的提交。出块和提交是背景信息：说明链还在不在运行、有没有人维护，不说明抗量子工作进展到哪一步。",
     algo_h: "算法标签", algo_cols: ["标签", "含义"],
@@ -4081,7 +4096,7 @@ function howHTML() {
     <p>${esc(M.cite_files)}${SEP(M.cite_files)}${["chains.json", "network.json", "sources.json"].map((f) => `<a href="${raw(f)}" target="_blank" rel="noopener" class="mono">${f}</a>`).join(lang === "zh" ? "、" : " · ")}${lang === "zh" ? "、" : " · "}<a href="${raw("projects.json")}" target="_blank" rel="noopener" class="mono">projects.json</a> ${esc(L("proj_old"))}</p>
     <p>${esc(M.cite_meta)}${SEP(M.cite_meta)}<a href="${blob("CITATION.cff")}" target="_blank" rel="noopener" class="mono">CITATION.cff</a>${lang === "zh" ? "、" : " · "}<a href="${blob("CHANGELOG.md")}" target="_blank" rel="noopener" class="mono">CHANGELOG.md</a></p>`;
   /* O2: consensus and issuance are filters too (rule L), so they are explained here with the rest */
-  const groups = ["ss", "fam", "cov", "mig", "audit", "cons", "issue"].map((k) => F[k].vals.map((v, i) => `<tr><td>${i ? "" : esc(L(LAB[k]))}</td><td>${esc(F[k].lab(v))}</td><td>${esc(F[k].def(v))}</td></tr>`).join("")).join("");
+  const groups = ["ss", "fam", "cov", "mig", "audit", "agility", "cons", "issue"].map((k) => F[k].vals.map((v, i) => `<tr><td>${i ? "" : esc(L(LAB[k]))}</td><td>${esc(F[k].lab(v))}</td><td>${esc(F[k].def(v))}</td></tr>`).join("")).join("");
   const net = NETS.map((s) => `<tr><td><span class="dot ${s}" style="margin-right:7px"></span>${esc(L("st_" + s))}</td><td>${esc(DF["st_" + s])}</td></tr>`).join("");
   const algo = Object.keys(D.chips).map((k) => `<tr><td><span class="chip ${D.chips[k].tone}">${esc(T(D.chips[k]))}</span></td><td>${esc(DF.chips[k])}</td></tr>`).join("")
     + `<tr id="hybrid"><td><span class="chip">${esc(L("hybrid"))}</span></td><td>${esc(DF.hybrid)}</td></tr>`;
@@ -4097,7 +4112,7 @@ function howHTML() {
     ${H("categories", "cat_h")}<p>${esc(M.cat_p)}</p>${table(M.cat_cols, CATS.map((k) => `<tr><td>${esc(L("cat")[k])}</td><td>${esc(DF.cat[k])}</td><td class="mono">${k === "needs_upgrade" ? "0–5" : k === "native" ? "5" : "0–3"}</td><td class="mono">${D.head ? D.head.cats[k] : ""}</td></tr>`).join(""))}
     <p>${esc(M.cat_scope.replace(/TOP_N/g, D.top_n))}</p>
     <h3 id="category-edges">${esc(M.cat_rules_h)}</h3>${ul(M.cat_rules.map((x) => x.replace("TOP_N", D.top_n)))}
-    ${H("groups", "groups_h")}${table(M.groups_cols, groups)}
+    ${H("groups", "groups_h")}${table(M.groups_cols, groups)}<p class="note-small">${esc(M.groups_ag)}${lang === "zh" ? "" : " "}<a href="https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final" target="_blank" rel="noopener">${esc(M.groups_ag_l)} ↗</a></p>
     ${H("network", "net_h")}${table(M.net_cols, net)}<p>${esc(M.net_rule)}</p>
     ${H("algorithms", "algo_h")}${table(M.algo_cols, algo)}
     <h3 id="nist">${esc(L("nist_h"))}</h3><p>${esc(L("nist_p"))}</p>${table(L("nist_cols"), NSTS.map((k) => `<tr><td><span class="nk"><i class="ssw n-${k}"></i>${esc(L("nist")[k])}</span></td><td>${esc(DF.nist[k])}</td><td>${(NIST_SRC[k] || []).map(([u, t]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("<br>") || esc(L("v_none"))}</td></tr>`).join(""))}<p class="note-small">${esc(L("nist_snova"))}${SEP(L("nist_snova"))}<a href="https://eprint.iacr.org/2026/2154" target="_blank" rel="noopener">ePrint 2026/2154 ↗</a></p>
@@ -4977,7 +4992,7 @@ function place(el) {
 /* where each defined term is explained in full on the method page */
 function methodAnchor(ref) {
   const k = ref.split(".")[0];
-  if (["ss", "cov", "mig", "audit", "design", "scope", "cat"].includes(k)) return "groups";
+  if (["ss", "cov", "mig", "audit", "agility", "design", "scope", "cat"].includes(k)) return "groups";
   if (k === "hybrid") return "hybrid";
   if (k === "xtalk") return "xtalk";
   if (k === "kpi") return "numbers";

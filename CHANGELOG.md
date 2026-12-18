@@ -20,6 +20,7 @@ Each release opens with a short summary; the details follow.
 - The home filter row "Algorithm" is "Signature family" in NIST's families; "Network type" is gone (Category says it).
 - Availability has six words, one per chain: Mainnet default, Mainnet (opt-in), Contract wallets only, Validators only, Testnet only, None yet; the empty dash is gone from tables.
 - Signature tables and corrected scheme texts for 14 more chains (Cellframe, Dogecoin, QuantumCoin, Quantaureum, Q-BitX, Qbit, Pearl, Zcash, Algorand, Genoryn, Abelian, Neptune Cash, Neptune Privacy, parano1d): older-round parameters named as such, Dogecoin's mainnet commitments described as unverified by consensus, hash-preimage and proof constructions marked "Not a signature scheme". No stage changed.
+- Crypto-agility on every chain: Supported, Requires a protocol upgrade or Not stated (NIST CSWP 39upd1's definition), with the mechanism as a short sourced note on the chain page and one filter row.
 
 ## 0.7.19 — December 18, 2026
 

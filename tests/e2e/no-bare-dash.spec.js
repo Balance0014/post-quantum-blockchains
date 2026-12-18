@@ -32,3 +32,13 @@ test('every listed chain has exactly one of the six availability values and the 
   expect(r.bad).toEqual([]);
   expect(Object.values(r.per).reduce((a, b) => a + b, 0)).toBe(r.total);
 });
+
+test('every listed chain has exactly one crypto-agility value, the filter row sums to the listed total, and the chain page shows it', async ({ page, u, lang }) => {
+  await page.goto(u(''));
+  const r = await page.evaluate(() => ({ vals: AGILS.slice(), per: Object.fromEntries(AGILS.map((v) => [v, PQ.chains.filter((c) => (c.agility || 'unknown') === v).length])), total: PQ.chains.length, bad: PQ.chains.filter((c) => !AGILS.includes(c.agility || 'unknown')).map((c) => c.id) }));
+  expect(r.vals).toEqual(['yes', 'fork', 'unknown']);
+  expect(r.bad).toEqual([]);
+  expect(Object.values(r.per).reduce((a, b) => a + b, 0)).toBe(r.total);
+  await page.goto(u('chains/raqcoin/'));
+  await expect(page.locator('.kv', { hasText: lang === 'zh' ? '密码敏捷性' : 'Crypto-agility' })).toContainText(lang === 'zh' ? '已具备' : 'Supported');
+});

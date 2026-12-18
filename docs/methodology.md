@@ -60,6 +60,10 @@ The algorithm map's signature families are lattice-based, hash-based and multiva
 
 Record the actual mechanism: choosing a parameter set, rotating to a different scheme, deploying a verification script or activating a protocol upgrade. These provide different flexibility and have different conditions. A hybrid signature or multisig feature alone does not establish the ability to replace an algorithm.
 
+Crypto-agility is "the capabilities needed to replace and adapt cryptographic algorithms" without disrupting the running system (NIST CSWP 39upd1, "Considerations for Achieving Crypto Agility: Strategies and Practices", final, first published 19 December 2025, updated 29 June 2026).
+
+Every chain carries exactly one `agility` value: `yes` (the protocol already lets a key or account use another algorithm or parameter set without a fork), `fork` (replacing the algorithm requires a fork) or `unknown` (not stated in the sources read). The mechanism is sourced plain text in `agility_note`, such as "per-key configuration selects the algorithm" or "account abstraction (ERC-4337)"; it is shown on the chain page under the value and is never a category. The home filter row "Crypto-agility" counts chains by the three values.
+
 ## Size comparisons
 
 All values are bytes for a named parameter set and encoding. Falcon points use padded signatures. The RSA reference uses a PKCS #1 DER public key with exponent 65537. The XMSS example includes a four-byte public-key identifier; it is not QRL's serialized transaction format.
