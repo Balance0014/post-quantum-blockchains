@@ -20,7 +20,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PER_LISTED = 4000  # 12-18: +10 availability words, +20 exact scheme wording of the checked chains, +20 the crypto-agility filter row and values (all owner-requested), +20 the longer algorithm texts of the 10 upgrading chains, +10 for the empty-list line and basis fields
+PER_LISTED = 4040  # 12-18: +10 availability words, +20 exact scheme wording of the checked chains, +20 the crypto-agility filter row and values (all owner-requested), +20 the longer algorithm texts of the 10 upgrading chains, +10 for the empty-list line and basis fields, +40 for the client code of the new roles, tracks and tooltips (app.js is inlined on the home page)
 PER_PENDING = 2343  # 3,900 x 88 + 2,343 x 21 = 392,403 = the 0.7.17 limit of 3,600 x 109
 
 
