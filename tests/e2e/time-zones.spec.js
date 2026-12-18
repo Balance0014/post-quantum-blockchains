@@ -12,7 +12,9 @@ const OFFSET = { 'America/Los_Angeles': -8, 'Asia/Shanghai': 8, 'Pacific/Aucklan
 const local = (tz, d, h, m) => new Date(Date.UTC(2026, 11, d, h, m) - OFFSET[tz] * 36e5);
 
 async function text(browser, o, tz, at, path) {
-  const ctx = await browser.newContext({ ...o, timezoneId: tz, serviceWorkers: 'block' });
+  // reduced motion: the figures that count up from 0 (initMotion) run on the page clock, which is fixed here, so one context could stop mid-count;
+  // this test is about dates, and with reduced motion every figure shows its final value at once
+  const ctx = await browser.newContext({ ...o, timezoneId: tz, serviceWorkers: 'block', reducedMotion: 'reduce' });
   await ctx.route((url) => url.origin !== ORIGIN, (r) => r.fulfill({ status: 200, contentType: r.request().resourceType() === 'document' ? 'text/html' : 'text/plain', body: '' }));
   const page = await ctx.newPage();
   const errors = [];
