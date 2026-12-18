@@ -8,8 +8,15 @@ const { test, expect, ORIGIN } = require('./helpers');
 
 const PAGES = ['', 'changes/', 'milestones/', 'attention/', 'official/', 'chains/bitcoin/'];
 // a local wall-clock moment as an instant: Date.UTC for the wall clock minus the zone's offset on that day (no daylight change on these days)
-const OFFSET = { 'America/Los_Angeles': -8, 'Asia/Shanghai': 8, 'Pacific/Auckland': 13, UTC: 0 }; // hours, 17 December 2026
-const local = (tz, d, h, m) => new Date(Date.UTC(2026, 11, d, h, m) - OFFSET[tz] * 36e5);
+const OFFSET = { 'America/Los_Angeles': -8, 'Asia/Shanghai': 8, 'Pacific/Auckland': 13, UTC: 0 }; // hours, December to February
+// the days come from the data (day 0) and the day after (day 1), so the clock is never before the data (12-18: fixed 17/18 December went stale once
+// the X counts reached the 17th, and a reader in UTC on the 17th saw "0" for a day still to come)
+let DAY0;
+// day 0 is the later of the network check date and the day after the last counted day: no reader sees the build before either
+const getJSON = async (request, p) => (await request.get(p)).json();
+const checkDay = async (request) => (DAY0 ??= Math.max(Date.parse((await getJSON(request, 'data/network.json')).checked_at_utc.slice(0, 10)),
+  Date.parse((await getJSON(request, 'data/attention/summary.json')).data_through) + 864e5));
+const local = (tz, d, h, m) => new Date(DAY0 + d * 864e5 + (h * 60 + m) * 6e4 - OFFSET[tz] * 36e5);
 
 async function text(browser, o, tz, at, path) {
   // reduced motion: the figures that count up from 0 (initMotion) run on the page clock, which is fixed here, so one context could stop mid-count;
@@ -36,11 +43,12 @@ const diff = (a, b) => { const A = a.split('\n'), B = b.split('\n'), out = []; f
 test.describe('Dates in other time zones', () => {
   test.setTimeout(240000);
   const moments = (tz) => (tz === 'Pacific/Auckland'
-    ? [['local 23:55 on 17 Dec', local(tz, 17, 23, 55)], ['local 00:05 on 18 Dec', local(tz, 18, 0, 5)], ['just after UTC midnight', local('UTC', 18, 0, 5)]]
-    : [['local 23:55 on 17 Dec', local(tz, 17, 23, 55)], ['local 00:05 on 18 Dec', local(tz, 18, 0, 5)]]);
+    ? [['local 23:55 on the check day', local(tz, 0, 23, 55)], ['local 00:05 the day after', local(tz, 1, 0, 5)], ['just after UTC midnight', local('UTC', 1, 0, 5)]]
+    : [['local 23:55 on the check day', local(tz, 0, 23, 55)], ['local 00:05 the day after', local(tz, 1, 0, 5)]]);
   for (const tz of ['America/Los_Angeles', 'Asia/Shanghai', 'Pacific/Auckland']) {
-    test(`${tz}: every page shows the dates a reader in UTC sees, either side of midnight`, async ({ browser, u }, info) => {
+    test(`${tz}: every page shows the dates a reader in UTC sees, either side of midnight`, async ({ browser, u, request }, info) => {
       const o = info.project.use;
+      await checkDay(request);
       for (const [what, at] of moments(tz)) {
         for (const p of PAGES) {
           const [z, ref] = [await text(browser, o, tz, at, u(p)), await text(browser, o, 'UTC', at, u(p))];
@@ -51,21 +59,22 @@ test.describe('Dates in other time zones', () => {
     });
   }
 
-  test('"N days ago" follows one rule: whole days from today\'s UTC date, never negative, and it moves at UTC midnight only', async ({ browser, u }, info) => {
+  test('"N days ago" follows one rule: whole days from today\'s UTC date, never negative, and it moves at UTC midnight only', async ({ browser, u, request }, info) => {
     const o = info.project.use, tz = 'Pacific/Auckland';
+    await checkDay(request);
     const ago = (t) => (t.match(/\d+ (?:days?|天) ?(?:ago|前)|昨天|今天|yesterday|today|(?:a|1) day ago/gi) || []);
-    const before = await text(browser, o, tz, local('UTC', 17, 23, 55), u('')); // 12:55 on 18 December in Auckland, still 17 December in UTC
-    const after = await text(browser, o, tz, local('UTC', 18, 0, 5), u('')); // 13:05 on 18 December in Auckland, 18 December in UTC
-    const utcBefore = await text(browser, o, 'UTC', local('UTC', 17, 23, 55), u(''));
+    const before = await text(browser, o, tz, local('UTC', 0, 23, 55), u('')); // 12:55 the next day in Auckland, still the check day in UTC
+    const after = await text(browser, o, tz, local('UTC', 1, 0, 5), u('')); // 13:05 in Auckland, the next day in UTC too
+    const utcBefore = await text(browser, o, 'UTC', local('UTC', 0, 23, 55), u(''));
     expect(ago(before.t), 'Auckland sees what UTC sees before UTC midnight').toEqual(ago(utcBefore.t));
     expect(before.t, 'the day moves at UTC midnight, not Auckland midnight').not.toBe(after.t);
     expect(ago(before.t).every((x) => !/-/.test(x)), 'never a negative count').toBe(true);
   });
 
-  test('/official/: the years to 2035 are the same on both sides of New Year for every reader (counted in UTC)', async ({ browser, u }, info) => {
-    const o = info.project.use;
+  test('/official/: the years to 2035 are the same on both sides of New Year for every reader (counted in UTC)', async ({ browser, u, request }, info) => {
+    const o = info.project.use, Y = new Date(await checkDay(request)).getUTCFullYear(); // the New Year after the data, so the clock is never before it
     // 23:55 UTC on 31 December is already 1 January in Auckland; 00:05 UTC on 1 January is still 31 December in Los Angeles
-    for (const at of [new Date(Date.UTC(2026, 11, 31, 23, 55)), new Date(Date.UTC(2027, 0, 1, 0, 5))]) {
+    for (const at of [new Date(Date.UTC(Y, 11, 31, 23, 55)), new Date(Date.UTC(Y + 1, 0, 1, 0, 5))]) {
       const ref = await text(browser, o, 'UTC', at, u('official/'));
       for (const tz of ['Pacific/Auckland', 'America/Los_Angeles']) {
         const r = await text(browser, o, tz, at, u('official/'));

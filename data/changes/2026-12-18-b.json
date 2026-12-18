@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-18",
+ "kind": "corrections",
+ "version": "0.7.19",
+ "about": "Facts changed in data on 2026-12-18, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Written by hand, not by the patrol.",
+ "title": {
+  "en": "BNB Chain's post-quantum precompiles reach a release; Aere and XRP Ledger updated",
+  "zh": "BNB Chain 的抗量子预编译进入正式版本；Aere 和 XRP Ledger 更新"
+ },
+ "chains": [
+  {
+   "chain": "bnb-chain",
+   "short": {
+    "en": "Hooke precompiles released, Chapel testnet on 21 Dec 2026; stage stays 2",
+    "zh": "Hooke 预编译已发布，Chapel 测试网 2026-12-21 启用；阶段仍为 2"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The 14 Dec 2026 row now says BEPs #743 and bsc #3927 were merged on 17 Dec 2026; added the 17 Dec 2026 row: bsc v1.8.3 ships ML-DSA-65 and SLH-DSA precompiles, Hooke is set for the Chapel testnet on 21 Dec 2026, mainnet not scheduled.",
+     "zh": "2026-12-14 一行改为 BEPs #743 和 bsc #3927 已于 2026-12-17 合并；补上 2026-12-17 一行：bsc v1.8.3 带上 ML-DSA-65 和 SLH-DSA 预编译，Hooke 定于 2026-12-21 在 Chapel 测试网启用，主网未定。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 17 Dec 2026.",
+     "zh": "现为 2026-12-17。"
+    }
+   ]
+  },
+  {
+   "chain": "aere-network",
+   "short": {
+    "en": "consensus messages carry no ECDSA; a post-quantum-only wallet; stage stays 4",
+    "zh": "共识消息不再带 ECDSA；新出只用抗量子密钥的钱包；阶段仍为 4"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added two 17 Dec 2026 rows: AIP-22 stage E at block 31,992,200 (no consensus message carries an ECDSA signature; per the project, not readable on chain) and the Aere Quantum Wallet, whose accounts have only an ML-DSA key (no outside review).",
+     "zh": "补上两行 2026-12-17：AIP-22 E 阶段（第 31,992,200 个区块起共识消息不再带 ECDSA 签名；项目方说法，无法从链上核对），以及账户只有 ML-DSA 密钥的 Aere 抗量子钱包（无外部审查）。"
+    },
+    {
+     "field": "note",
+     "en": "The note no longer says part of every consensus message uses secp256k1; node-to-node transport still does. The listing note now records that the site names the Aere Foundation and states the team allocation (420 million AERE, 15%) and that there was no sale; proof from outside the project is still missing.",
+     "zh": "说明不再写每条共识消息有一部分用 secp256k1；节点间传输仍在用。收录说明改为：官网已写明 Aere 基金会负责、团队留币 4.2 亿枚（15%）、没有发售；仍缺项目以外的证明。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 17 Dec 2026.",
+     "zh": "现为 2026-12-17。"
+    }
+   ]
+  },
+  {
+   "chain": "xrp-ledger",
+   "short": {
+    "en": "two draft pull requests added; stage stays 1",
+    "zh": "补上两个草稿 PR；阶段仍为 1"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 3 Dec 2026 row: draft pull requests #8815 (Dilithium) and #8825 (UOV) in XRPLF/xrpld, both unmerged.",
+     "zh": "补上 2026-12-03 一行：XRPLF/xrpld 的草稿 PR #8815（Dilithium）和 #8825（UOV），均未合并。"
+    },
+    {
+     "field": "source",
+     "en": "The code repository is now XRPLF/xrpld (formerly XRPLF/rippled).",
+     "zh": "代码仓库现为 XRPLF/xrpld（原名 XRPLF/rippled）。"
+    }
+   ]
+  },
+  {
+   "chain": "cosmos",
+   "short": {
+    "en": "a post-quantum working group with the Hub team; stage stays 1",
+    "zh": "抗量子工作组成立，Hub 团队在内；阶段仍为 1"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 11 Dec 2026 row: Cosmos Labs says an ecosystem-wide post-quantum working group has formed with the Hub team in it, a timeline is due by the end of 2026 and migration is staged in 2027.",
+     "zh": "补上 2026-12-11 一行：Cosmos Labs 称跨生态抗量子工作组已成立、Hub 团队在内，2026 年底前公布时间表，2027 年分阶段迁移。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 11 Dec 2026.",
+     "zh": "现为 2026-12-11。"
+    }
+   ]
+  }
+ ]
+}
