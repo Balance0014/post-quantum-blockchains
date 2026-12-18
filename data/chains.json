@@ -54,8 +54,8 @@
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
-    "en": "No post-quantum signature exists. The only lever is exposure: unused P2PKH, P2SH, P2WPKH and P2WSH addresses keep the public key off-chain until it is first revealed, while P2PK outputs, reused addresses and Taproot (bc1p) outputs already expose it (BIP-360 exposure table).",
-    "zh": "没有抗量子签名。目前唯一的办法是不让公钥上链：从未转出过的老式地址（1、3、bc1q 开头）在第一次转出前公钥不会公开；P2PK 输出、重复使用的地址和 Taproot（bc1p 开头）地址，公钥已经在链上（见 BIP-360 的暴露情况表）。"
+    "en": "There is no post-quantum address to move coins to yet. For now, what differs is whether an address's public key is already visible. Addresses starting with 1, 3 or bc1q keep it hidden until the first spend. Taproot (bc1p) addresses, addresses already spent from and the oldest coins (P2PK) already show it (BIP-360 exposure table).",
+    "zh": "目前还没有可以转过去的抗量子地址。现在的差别在于公钥有没有公开：1、3、bc1q 开头的地址，第一次转出前公钥不会公开；bc1p 开头的地址、已经转出过的地址和最早期的币（P2PK），公钥已经在链上（见 BIP-360 的暴露情况表）。"
    },
    "note": {
     "en": "Stage 3 needs a post-quantum signature on a test network.",
