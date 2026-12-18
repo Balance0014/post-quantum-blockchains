@@ -74,5 +74,22 @@ test('every chain with sig_sets shows its table (or the one line when the list i
     if (notLive) expect(sum, id).toContain(lang === 'zh' ? '主网尚未启用' : 'Not enabled on mainnet');
     if (lang === 'zh') expect(sum.endsWith('.'), `${id}: ${sum}`).toBe(false);
     expect(/[.。]$/.test(sum), `${id}: summary ends with a full stop: ${sum}`).toBe(true);
+    // the 起用 / Since cell (4th column) never shows one date twice, and no track line is an either-or
+    const cells = await page.locator('table.sigtab tr.sig-r td:nth-child(4)').allInnerTexts();
+    for (const t of cells) {
+      const days = t.match(/\d{4}-\d{2}-\d{2}/g) || [];
+      expect(new Set(days).size, `${id}: the same date twice in: ${t}`).toBe(days.length);
+      for (const day of days) expect(t.replace(/\d{4}-\d{2}-\d{2}/g, '').includes(day.slice(0, 7)), `${id}: the month of ${day} is also written beside it: ${t}`).toBe(false);
+    }
+    if (lang === 'zh') for (const t of await page.locator('table.sigtab tr.sig-r td:nth-child(1)').allInnerTexts()) expect(t.includes('或'), `${id}: a track line with 或: ${t}`).toBe(false);
+  }
+});
+
+test('no rendered chain page says "204/205": each standard is named on its own', async ({ page, u }) => {
+  const ids = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../../data/chains.json'), 'utf8')).chains.map((c) => c.id);
+  for (const id of ids) {
+    await page.goto(u(`chains/${id}/`));
+    const html = await page.content();
+    expect(html.includes('204/205'), `${id}: 204/205 on the page`).toBe(false);
   }
 });

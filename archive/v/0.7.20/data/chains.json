@@ -6105,6 +6105,10 @@
      "note": {
       "en": "QRL-specific XMSS that predates RFC 8391 and SP 800-208; SHAKE-128 is the wallet default (tree height 12).",
       "zh": "QRL 自己的 XMSS，早于 RFC 8391 和 SP 800-208；钱包默认 SHAKE-128（树高 12）。"
+     },
+     "track_text": {
+      "en": "XMSS predating RFC 8391 and SP 800-208, non-standard parameters",
+      "zh": "早于 RFC 8391 与 SP 800-208 的 XMSS，非标准参数"
      }
     },
     {
@@ -6124,6 +6128,10 @@
      "note": {
       "en": "The hash function is set in the address descriptor.",
       "zh": "哈希函数写在地址描述符里。"
+     },
+     "track_text": {
+      "en": "XMSS predating RFC 8391 and SP 800-208, non-standard parameters",
+      "zh": "早于 RFC 8391 与 SP 800-208 的 XMSS，非标准参数"
      }
     },
     {

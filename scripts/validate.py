@@ -550,7 +550,7 @@ def validate_chains():
             require(isinstance(sets,list),f'sig_sets is a list (empty = no verifiable implementation found): {cid}')
             for i,r in enumerate(sets or []):
                 w=f'{cid}.sig_sets[{i}]'
-                require(set(r)<= {'scheme','zh_name','family','params','param_std','track','role','since','since_date','since_tag','combo','param_tag','basis','break','source','note'} and {'scheme','family','params','param_std','track','role','since','source'}<=set(r),f'sig_sets row keys: {w}')
+                require(set(r)<= {'scheme','zh_name','family','params','param_std','track','role','since','since_date','since_tag','combo','param_tag','basis','break','source','note','track_text'} and {'scheme','family','params','param_std','track','role','since','source'}<=set(r),f'sig_sets row keys: {w}')
                 require(str(r.get('scheme') or '').strip() and str(r.get('params') or '').isascii() and r.get('params'),f'sig_sets scheme and ASCII params: {w}')
                 require(r.get('family') in ('lattice','hash','multivariate','code','isogeny','mpcith','symmetric','own','notsig'),f'sig_sets family is a NIST family, or notsig (a proof construction that is not a signature scheme): {w}')
                 require(type(r.get('param_std')) is bool,f'sig_sets param_std is true or false: {w}')
@@ -569,6 +569,8 @@ def validate_chains():
                 require(r.get('combo') in (None,'and'),f'sig_sets combo is and (both must verify), or unset when the rule is unconfirmed: {w}')
                 require(r.get('zh_name') is None or (isinstance(r['zh_name'],str) and r['zh_name'].strip()),f'sig_sets zh_name is a short Chinese nickname: {w}')
                 if r.get('note') is not None: bilingual(r['note'],f'{w}.note')
+                if r.get('track_text') is not None:
+                    bilingual(r['track_text'],f'{w}.track_text'); require('或' not in r['track_text']['zh'] and ' or ' not in r['track_text']['en'],f'sig_sets track_text names one exact status, no either-or: {w}')
                 b=r.get('break')
                 if b is not None:
                     require(re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(b.get('date'))),f'sig_sets break date: {w}')
