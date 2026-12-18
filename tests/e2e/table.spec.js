@@ -259,7 +259,7 @@ test.describe('Chains table: filters', () => {
     // the row's ? names what Other holds, and the Other chip's own tip lists each kind with its meaning
     await expect(page.locator('#fsheet .frow:has(.fbtn[data-k="cons"]) .lab .term[data-def]')).toHaveAttribute('data-def', /Hybrid|混合/);
     const ot = await page.locator('#fsheet .fbtn[data-k="cons"][data-v="other"]').getAttribute('data-tip');
-    expect(ot.split('\n').length, 'Other lists each rarer kind on its own line').toBeGreaterThanOrEqual(4);
+    expect(ot.split('\n').length, 'Other lists each rarer kind on its own line').toBeGreaterThanOrEqual(3); // 12-18: PoA has its own option again, so three rarer kinds remain
     for (const [v, , n] of opts) {
       await page.locator(`#fsheet .fbtn[data-k="cons"][data-v="${v}"]`).click();
       expect(await shown(page), `cons=${v || 'all'}`).toBe(n);

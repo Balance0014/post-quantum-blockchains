@@ -935,7 +935,9 @@ test.describe('Warning labels', () => {
     await expect(page.locator('#watch-note')).toHaveCount(0);
     await expect(page.locator('.list-notes')).toContainText(/single source|只有一个来源/);
     await page.goto(u('#chains?view=broken'));
-    await expect(page.locator('#tbody tr.row')).toHaveCount(0);
+    // 12-18: Raqcoin is listed now, so the broken-parameters view holds exactly its row
+    await expect(page.locator('#tbody tr.row')).toHaveCount(1);
+    await expect(page.locator('#tbody tr.row')).toHaveAttribute('data-id', 'raqcoin');
   });
   test('The table rows carry no warning, audit or recoverability label', async ({ page, u }) => {
     await page.goto(u('#chains'));
@@ -1044,7 +1046,7 @@ test.describe('Chain timelines', () => {
   test('The latest event is named by the timeline title; no 90-day block; posts on X come after the timeline', async ({ page, u }) => {
     for (const id of ['bitcoin', 'raqcoin', 'ethereum']) {
       await page.goto(u(`chains/${id}/`));
-      await expect(page.locator('#d-prog .section-h .note-small'), id).toHaveText(/^(Latest: |最近：)/);
+      await expect(page.locator('#d-prog .section-h .note-small:not(.sp-xnote)'), id).toHaveText(/^(Latest: |最近：)/);
       await expect(page.locator('#d-prog'), id).not.toContainText(/in the last 90 days|近\s90\s天已录入/);
       const order = await page.locator('#d-prog').evaluate((s) => { const t = s.querySelector('.tlbox, .tl-nothing'), x = s.querySelector('.xtalk');
         return !t || !x || !!(t.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING); });
@@ -1153,7 +1155,7 @@ test.describe('Accessibility', () => {
         await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
         await settle(page);
         if (await page.locator('#d-prog .tl-more button').count()) await page.locator('#d-prog .tl-more button').click();
-        const bad = await page.locator('#d-prog li.tl .ttag, #d-prog li.tl .nptag, #d-prog li.tl .txt, #d-prog li.tl .when, #d-prog li.tl .l2, #d-prog .section-h .note-small').evaluateAll(contrast());
+        const bad = await page.locator('#d-prog li.tl .ttag, #d-prog li.tl .nptag, #d-prog li.tl .txt, #d-prog li.tl .when, #d-prog li.tl .l2, #d-prog .section-h .note-small:not(.sp-xnote)').evaluateAll(contrast());
         expect(bad, p).toEqual([]);
       }
       await page.goto(u(''));
