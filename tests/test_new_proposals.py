@@ -27,14 +27,52 @@ def chain(*milestones):
 
 
 class Query(unittest.TestCase):
-    def test_the_query_names_every_term_within_githubs_operator_limit(self):
-        q = N.query('ethereum/EIPs', '2026-12-13')
-        self.assertIn('repo:ethereum/EIPs', q)
-        self.assertIn('is:pr', q)
-        self.assertIn('created:>=2026-12-13', q)
-        for t in ('quantum', 'ML-DSA', 'Falcon', 'SLH-DSA', 'SPHINCS', 'Dilithium'):
-            self.assertIn(t, q)
-        self.assertLessEqual(q.count(' OR '), 5)  # GitHub allows five AND/OR/NOT operators in one query
+    def test_the_queries_name_every_term_within_githubs_operator_limit(self):
+        qs = [N.query('ethereum/EIPs', '2026-12-13', g) for g in range(len(N.TERM_GROUPS))]
+        for q in qs:
+            self.assertIn('repo:ethereum/EIPs', q)
+            self.assertIn('is:pr', q)
+            self.assertIn('created:>=2026-12-13', q)
+            self.assertLessEqual(q.count(' OR '), 5)  # GitHub allows five AND/OR/NOT operators in one query
+        text = ' '.join(qs)
+        for t in ('quantum', 'ML-DSA', 'Falcon', 'SLH-DSA', 'SPHINCS', 'Dilithium', 'XMSS', 'LMS', '"hash-based"', 'lattice', 'UOV',
+                  'MAYO', 'SHRINCS', '"post-quantum"', 'PQC'):
+            self.assertIn(t, text)
+
+    def test_an_organization_scope_and_a_merged_search(self):
+        self.assertIn('org:leanEthereum', N.SCOPES[len(N.PROPOSAL_REPOS):] and N.query('org:leanEthereum', '2026-12-13'))
+        self.assertIn('org:leanEthereum', N.SCOPES)
+        q = N.query('Quantus-Network/chain', '2026-12-15', 1, 'merged', 'is:pr is:merged')
+        self.assertIn('is:merged merged:>=2026-12-15', q)
+        self.assertIn('XMSS', q)
+
+    def test_search_runs_every_group_pauses_between_requests_and_drops_duplicates(self):
+        real, calls, pauses = patrol.gh, [], []
+        try:
+            patrol.gh = lambda path: (calls.append(path) or {'incomplete_results': False, 'total_count': 1, 'items': [EIP]}, {})
+            self.assertEqual(N.search('ethereum/EIPs', '2026-12-13', sleep=pauses.append), [EIP])
+        finally:
+            patrol.gh = real
+        self.assertEqual(len(calls), len(N.TERM_GROUPS))
+        self.assertEqual(pauses, [N.PAUSE] * (len(N.TERM_GROUPS) - 1))
+        self.assertLessEqual(len(N.SCOPES) * len(N.TERM_GROUPS) * N.PAUSE, 400)  # one daily run stays under about seven minutes
+
+    def test_an_item_found_through_an_organization_is_judged_by_its_own_repository(self):
+        lean = {'number': 77, 'title': 'leanSPHINCS: hash-based signature', 'created_at': '2026-12-16T01:00:00Z',
+                'html_url': 'https://github.com/leanEthereum/leanSig/pull/77', 'user': {'login': 'a'}, 'pull_request': {'url': 'x'}, 'body': 'XMSS'}
+        found, _ = N.find_new(['org:leanEthereum', 'org:ethereum'], '2026-12-13', set(), lambda s, d: [lean], lambda _: None)
+        self.assertEqual([(r, it['number']) for r, it, _ in found], [('leanEthereum/leanSig', 77)])  # listed once
+        self.assertIn('XMSS', found[0][2])
+        found, _ = N.find_new(['org:leanEthereum'], '2026-12-13', {('leanethereum/leansig', 77)}, lambda s, d: [lean], lambda _: None)
+        self.assertEqual(found, [])
+
+    def test_an_organization_is_searched_in_titles_only_and_noise_repositories_are_dropped(self):
+        self.assertIn('in:title (', N.query('org:leanEthereum', '2026-12-13'))
+        self.assertIn('in:title,body', N.query('ethereum/EIPs', '2026-12-13'))
+        spam = {'number': 5, 'title': 'PQC update', 'created_at': '2026-12-16T01:00:00Z', 'html_url': 'https://github.com/bnb-chain/pqc-tracker/pull/5',
+                'user': {'login': 'a'}, 'pull_request': {'url': 'x'}, 'body': ''}
+        found, _ = N.find_new(['org:bnb-chain'], '2026-12-13', set(), lambda s, d: [spam], lambda _: None)
+        self.assertEqual(found, [])
 
     def test_the_repositories_are_distinct_and_look_like_repositories(self):
         self.assertEqual(len(set(N.PROPOSAL_REPOS)), len(N.PROPOSAL_REPOS))
@@ -90,7 +128,7 @@ class Find(unittest.TestCase):
         found, failed, _ = self.run_find({'ethereum/EIPs': [EIP]})
         self.assertEqual(failed, [])
         self.assertEqual([(r, it['number']) for r, it, _ in found], [('ethereum/EIPs', 12902)])
-        self.assertIn('ML-DSA', found[0][2])
+        self.assertIn('ML-DSA-44', found[0][2])
 
     def test_a_pull_request_already_in_the_data_is_left_out(self):
         # BIP 363: the data holds pull request #2407; the same pull request is not reported again after its title changed

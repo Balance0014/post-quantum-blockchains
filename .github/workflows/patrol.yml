@@ -10,7 +10,11 @@ name: Daily patrol
 #   release, a network status change, a chain entering or leaving the market-cap top 200 or a new coin to classify, a
 #   broken source link (scripts/check_links.py; links to X are never requested), and candidates for the official timeline
 #   (scripts/official_watch.py), a cited pull request that was renamed, merged, closed or marked ready (scripts/source_change.py),
-#   and a new post-quantum pull request in an official proposal repository (scripts/new_proposals.py). The patrol never changes a stage or the timeline. Only the newest of these issues stays
+#   a new post-quantum pull request in an official proposal repository or an ecosystem organization (scripts/new_proposals.py),
+#   a cited pull request or proposal file whose content was rewritten with no change of state (scripts/content_watch.py),
+#   post-quantum code merged in a listed chain's code repository (scripts/code_merged.py; rotates across days, the issue says so),
+#   and new IACR ePrint papers naming a tracked signature scheme (scripts/eprint_watch.py).
+#   The patrol never changes a stage or the timeline. Only the newest of these issues stays
 #   open: opening one closes the earlier ones with a pointer to it.
 # On the first Monday of a month it also opens the re-check issue for the monthly review of every row.
 # Every day at 02:30 UTC a separate job (pr-status) compares the state of each GitHub pull request linked from a chain
@@ -68,6 +72,22 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         # exit 1 is something new (listed in the issue); exit 2 is a failed search, which turns this step red and is named in the issue
         run: python3 -B scripts/new_proposals.py --report "$RUNNER_TEMP/proposals.md" || [ $? -le 1 ]
+      - name: Look for cited pull requests and proposal files whose content was rewritten (head commit / file blob changed; scripts/content_watch.py; state in data/content-state.json)
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # exit 1 is a change (listed in the issue), exit 2 a failed lookup with no change (named in the issue); the SHAs are kept in data/content-state.json
+        run: python3 -B scripts/content_watch.py --write --report "$RUNNER_TEMP/content.md" || [ $? -le 2 ]
+      - name: Look for post-quantum code merged in the listed chains' code repositories (about 50 repositories a day, oldest check first; scripts/code_merged.py)
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # exit 1 is something new (listed in the issue); exit 2 is a failed search, which turns this step red and is named in the issue
+        run: python3 -B scripts/code_merged.py --write --report "$RUNNER_TEMP/codemerged.md" || [ $? -le 1 ]
+      - name: Look for new IACR ePrint papers naming a signature scheme we track (public RSS, last 4 days; scripts/eprint_watch.py; NIST is read by official_watch.py)
+        continue-on-error: true
+        run: python3 -B scripts/eprint_watch.py --write --report "$RUNNER_TEMP/eprint.md" || [ $? -le 1 ]
       - name: Check that every source link still opens
         id: links
         continue-on-error: true
@@ -98,7 +118,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git add data/og-published.json data/network.json data/market_cap.json data/chains.json data/authority-candidates.json data/source-state.json data/attention/wiki_monthly.json data/source-archive.json README.md README.zh-CN.md data/projects.csv data/signature-sizes.csv docs/projects.md docs/signature-sizes.md charts/deployment-timeline.svg charts/algorithm-map.svg scripts/site/og.png scripts/site/og-zh.png scripts/site/og.json
+          git add data/og-published.json data/network.json data/market_cap.json data/chains.json data/authority-candidates.json data/source-state.json data/content-state.json data/attention/wiki_monthly.json data/source-archive.json README.md README.zh-CN.md data/projects.csv data/signature-sizes.csv docs/projects.md docs/signature-sizes.md charts/deployment-timeline.svg charts/algorithm-map.svg scripts/site/og.png scripts/site/og-zh.png scripts/site/og.json
           if git diff --cached --quiet; then echo "No data changed."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -154,6 +174,9 @@ jobs:
           [ -s "$r/official.md" ] && { cat "$r/official.md" >> "$body"; judge=1; }
           [ -s "$r/sources.md" ] && { echo "" >> "$body"; cat "$r/sources.md" >> "$body"; judge=1; }
           [ -s "$r/proposals.md" ] && { echo "" >> "$body"; cat "$r/proposals.md" >> "$body"; judge=1; }
+          [ -s "$r/content.md" ] && { echo "" >> "$body"; cat "$r/content.md" >> "$body"; judge=1; }
+          [ -s "$r/codemerged.md" ] && { echo "" >> "$body"; cat "$r/codemerged.md" >> "$body"; judge=1; }
+          [ -s "$r/eprint.md" ] && { echo "" >> "$body"; cat "$r/eprint.md" >> "$body"; judge=1; }
           [ -s "$r/intake.md" ] && { echo "" >> "$body"; cat "$r/intake.md" >> "$body"; judge=1; }
           # the list of chains not marked running repeats every day, so on its own it opens no issue
           if [ "$judge" = 0 ]; then echo "Nothing to check today."; exit 0; fi
