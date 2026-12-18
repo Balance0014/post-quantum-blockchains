@@ -815,6 +815,26 @@
    "term": "Not standardized by NIST or the IETF",
    "match": "contains",
    "now": "Not selected by NIST (2022)"
+  },
+  {
+   "term": "Under watch",
+   "match": "contains",
+   "now": "Pending listing"
+  },
+  {
+   "term": "观察中",
+   "match": "contains",
+   "now": "待收录"
+  },
+  {
+   "term": "观察名单",
+   "match": "contains",
+   "now": "待收录名单"
+  },
+  {
+   "term": "Watchlist",
+   "match": "contains",
+   "now": "Pending listing"
   }
  ]
 }

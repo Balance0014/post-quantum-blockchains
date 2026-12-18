@@ -293,7 +293,7 @@ class Labels(unittest.TestCase):
 
     def test_a_person_set_label_is_never_touched(self):
         api = FakeApi()
-        cur = [{'name': 'status: under watch'}]
+        cur = [{'name': 'status: pending listing'}]
         I.set_status_label(api, {'number': 5}, 'status: received', cur)
         self.assertEqual([c for c in api.calls if '/issues/5/labels' in c[1]], [])
 

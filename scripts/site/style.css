@@ -128,7 +128,7 @@ kbd{font:500 11px/1 var(--f-mono);border:1px solid var(--line-2);border-bottom-w
 /* filter button with a count; pressed = selected */
 .fbtn{position:relative;font:inherit;font-size:var(--t-sm);display:inline-flex;align-items:center;gap:var(--sp-2);border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);border-radius:var(--r-full);padding:5px var(--sp-3);min-height:32px;cursor:pointer;white-space:nowrap;transition:border-color var(--ease),background var(--ease),color var(--ease)}@media (hover:hover){.fbtn:hover{border-color:var(--ink-3);color:var(--ink)}}
 .fbtn .n,.am-f b{font:500 11px/1.5 var(--f-mono);color:var(--ink-3);background:var(--sunk);border-radius:var(--r-full);padding:0 6px;min-width:20px;text-align:center}
-.fbtn .nw{font:500 11px/1.5 var(--f-mono);color:var(--ink-3);opacity:.7;margin-left:-3px}.fbtn .nw:empty{display:none}
+.fbtn .nw{font:500 11px/1.5 var(--f-mono);color:var(--ink-3);margin-left:-3px}.fbtn .nw:empty{display:none}
 .frow .lab.mv{flex-wrap:wrap;max-width:130px}.frow .lab-m{flex-basis:100%;text-transform:none;letter-spacing:0;font-weight:400;font-size:11px}
 .fbtn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
 .fbtn[aria-pressed="true"] .n{color:var(--accent-ink);background:var(--surface)}
@@ -785,7 +785,7 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 .algo .lvl{font-size:var(--t-xs);color:var(--ink-3)}
 .cov{display:grid;gap:3px;font-size:var(--t-sm)}
 .cov .cv{font-weight:500}
-.cov .cv.default{color:var(--accent-ink)}.cov .cv.none,.cov .cv.testnet{color:var(--ink-2)}
+.cov .cv.default{color:var(--accent-ink)}.cov .cv.none,.cov .cv.testnet,.cov .cv.contract,.cov .cv.validators{color:var(--ink-2)}
 .cov .mg{font-size:var(--t-xs);color:var(--ink-3)}
 .latest .n9{font-size:var(--t-xs);color:var(--ink-3);font-family:var(--f-mono)}
 .latest .n9.on{color:var(--accent-ink)}
@@ -2469,7 +2469,7 @@ html.fk .gh::before{content:"";display:none;width:18px;height:18px;background:cu
 .cmp-bar .bar6 i{border-radius:3px}
 table.cmp [data-c].cmp-out{opacity:0;transition:opacity 100ms ease}
 .fd-w{font-size:var(--t-xs);color:var(--ink-3);border:1px solid var(--line-2);border-radius:999px;padding:1px 8px;white-space:nowrap}
-/* the watchlist (scripts/listing.py): chains under watch, below the table, and the notice on their pages */
+/* the watchlist (scripts/listing.py): chains pending listing, below the table, and the notice on their pages */
 .wtag{display:inline-block;flex:none;font-size:11px;font-weight:600;line-height:1;padding:3px 7px;border-radius:var(--r-sm);color:var(--ink);background:var(--sunk);border:1px solid var(--line-2);vertical-align:middle;white-space:nowrap}
 .dhead h1 .wtag{margin-left:var(--sp-2);font-size:var(--t-xs)}
 .watchbox{margin-top:var(--sp-6);padding:var(--sp-4) var(--sp-5);border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface)}
@@ -2577,3 +2577,13 @@ html.bt .sc-mark{overflow-wrap:anywhere}
 html.bt h1,html.bt h2,html.bt h3{overflow-wrap:break-word}
 html.bt h1 .nw,html.bt h2 .nw,html.bt h3 .nw,html.bt .hero h1 .nw,html.bt .en-n .nw{display:inline-block;max-width:100%;white-space:normal} /* a term kept whole when it fits a line, wrapped when it is wider than one */
 html.bt .entries .entry > .en-n{min-width:0}
+.sigs-h{font-size:var(--t-md)}
+.sigs{margin-top:var(--sp-2)}
+.sigtab{min-width:960px;font-size:var(--t-sm)}
+.sigtab th,.sigtab td{text-align:left;vertical-align:top;padding:6px var(--sp-2)}
+.sigs .tscroll{border:1px solid var(--line);border-radius:var(--r-md)}
+.sec-hd,.sigs-hd{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-3)}
+.sec-hd h2,.sigs-hd h3{margin:0;min-width:0;flex:1 1 auto}
+.sec-hd .share,.sigs-hd .share{flex:none}
+.sigs-hd{margin:var(--sp-4) 0 var(--sp-1)}
+.dsec>.sigs-hd,.dsec>.sigs,.dsec .sigs .tscroll{min-width:0;max-width:100%}

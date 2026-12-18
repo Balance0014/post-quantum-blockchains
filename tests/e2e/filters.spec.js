@@ -2,11 +2,11 @@
 // The class of bug these catch: an option list made from what happens to appear, so a chain falls in no option, an option is always empty,
 // two rows say the same, or a word a reader types finds nothing. They read the page's own data, so a new chain or a new value is checked
 // without a line changed here.
-//  (a) every filter row shown: every chain (listed, and under watch where it carries the field) is in at least one option; a row that is
+//  (a) every filter row shown: every chain (listed, and pending listing where it carries the field) is in at least one option; a row that is
 //      not marked "counts in each it uses" puts each chain in exactly one, so its options add up to the total; the two marked rows say so
 //      next to the label and in the "?" text;
 //  (b) no option with no chain is drawn, except the network-status states (a chain can reach one any day);
-//  (c) every chain, listed or under watch, is found by its name, its Chinese name and its ticker in the table's search box and in the header finder;
+//  (c) every chain, listed or pending listing, is found by its name, its Chinese name and its ticker in the table's search box and in the header finder;
 //  (d) the old addresses (fam=mldsa, netw=testnet) still open a filter; RAQ is reachable from "Not selected by NIST" and "Multivariate".
 // Chromium only: the page and the matcher are the same script in every engine.
 const { test, expect } = require('./helpers');
@@ -66,17 +66,17 @@ test.describe('Filters and search: partitions, empty options, words', () => {
       expect(await page.evaluate(([k, v]) => state[k], [k, v]), hash).toBe(v);
     }
     await page.goto(u('') + '#chains?netw=mainnet'); // nothing to map: it opens the table, no error (the fixture fails the test on a script error)
-    for (const hash of ['#chains?ss=dropped', '#chains?ss=var', '#chains?fam=multivariate']) { // Rainbow: not selected; UOV with non-standard parameters: variant only
+    for (const hash of ['#chains?ss=dropped', '#chains?ss=var', '#chains?fam=multivariate']) { // Rainbow: not selected; UOV with non-standard parameters: variant only; Raqcoin is listed (12-18)
       await page.goto(u('') + hash);
-      await expect(page.locator('#watchlist')).toContainText(lang === 'zh' ? 'Raqcoin' : 'Raqcoin');
-      await expect(page.locator('#count')).toContainText(lang === 'zh' ? '观察名单' : 'on the watchlist');
+      await expect(page.locator('#tbody')).toContainText('Raqcoin');
     }
-    // no rated chain matches, the watchlist does: the table says so and the words link to the block
-    await page.goto(u('') + '#chains?ss=dropped');
-    await expect(page.locator('#tbody tr.none')).toContainText(lang === 'zh' ? '下方观察名单有 1 条' : '1 on the watchlist below');
+    // no rated chain matches, a chain pending listing does: the table says so and the words link to the block
+    await page.goto(u('') + '#chains?mig=planned&stage=5');
+    await expect(page.locator('#tbody tr.none')).toContainText(lang === 'zh' ? '下方待收录名单有 1 条' : '1 pending listing below');
     await expect(page.locator('#tbody tr.none a[data-gowatch]')).toHaveCount(1);
-    // the option's own count shows the watchlist chain in a lighter "+1"
-    const nw = await page.evaluate(() => document.querySelector('.fbtn[data-k="fam"][data-v="multivariate"] .nw').textContent);
+    // the option's own count shows the pending-listing chain in a lighter "+1"
+    await page.goto(u(''));
+    const nw = await page.evaluate(() => document.querySelector('.fbtn[data-k="mig"][data-v="planned"] .nw').textContent);
     expect(nw).toBe('+1');
   });
 
@@ -117,7 +117,7 @@ test.describe('Filters and search: partitions, empty options, words', () => {
         state.q = q; FOUND.clear(); out[q] = { rows: filtered().length, watch: watchRows().length };
       }
       state.q = 'UOV'; FOUND.clear();
-      const raq = watchRows().some((c) => c.id === 'raqcoin');
+      const raq = filtered().some((c) => c.id === 'raqcoin');
       state.q = '';
       return { out, raq };
     });
@@ -125,13 +125,13 @@ test.describe('Filters and search: partitions, empty options, words', () => {
     expect(r.raq).toBe(true);
   });
 
-  test('a search on the watchlist shows in the result line and the watchlist, and ASE and DIL find their rows', async ({ page, lang }) => {
-    await page.locator('#q').fill('DIL');
+  test('a search on the watchlist shows in the result line and the watchlist, and ASE and QAN find their rows', async ({ page, lang }) => {
+    await page.locator('#q').fill('QAN');
     await expect(page.locator('#watchlist')).toBeVisible();
-    await expect(page.locator('#watchlist')).toContainText(/dilithion/i);
+    await expect(page.locator('#watchlist')).toContainText(/qan/i);
     await page.locator('#q').fill('ASE');
     await expect(page.locator('#watchlist')).toContainText(/asentum/i);
-    await expect(page.locator('#count')).toContainText(lang === 'zh' ? '观察名单' : 'on the watchlist');
+    await expect(page.locator('#count')).toContainText(lang === 'zh' ? '待收录名单' : 'pending listing');
   });
 
   test('phone width: the option counts and the notes do not scroll the page sideways', async ({ page, phone }) => {

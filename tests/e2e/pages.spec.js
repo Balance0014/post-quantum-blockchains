@@ -79,7 +79,7 @@ async function embedLinks(page, request) {
 
 // Tests that visit every chain page go in batches of 15, one test each: all of them in one test took Firefox past the 90 s
 // limit on a slow CI machine (12-09). The ids come from the data file; the first test checks the site lists the same chains.
-const CHAIN_IDS = require('../../data/chains.json').chains.filter((c) => !c.listing || c.listing.status === 'listed').map((c) => c.id); // a chain on the watchlist has a page but is in no list or count
+const CHAIN_IDS = require('../../data/chains.json').chains.filter(require('./listing-rule').isListed).map((c) => c.id); // a chain pending listing has a page but is in no list or count
 const BATCHES = Array.from({ length: Math.ceil(CHAIN_IDS.length / 15) }, (_, i) => CHAIN_IDS.slice(i * 15, i * 15 + 15));
 
 test.describe('Chain pages', () => {
@@ -88,8 +88,8 @@ test.describe('Chain pages', () => {
     const ids = all.filter((c) => c.listing === 'listed').map((c) => c.id);
     expect(ids.length).toBeGreaterThan(60);
     expect([...ids].sort()).toEqual([...CHAIN_IDS].sort());
-    // the API also names the chains under watch, marked so; the data file's watch chains are exactly those
-    const WATCH_IDS = require('../../data/chains.json').chains.filter((c) => c.listing && c.listing.status === 'watch').map((c) => c.id);
+    // the API also names the chains pending listing, marked so; the data file's watch chains are exactly those
+    const WATCH_IDS = require('../../data/chains.json').chains.filter((c) => !require('./listing-rule').isListed(c)).map((c) => c.id);
     expect(all.filter((c) => c.listing === 'watch').map((c) => c.id).sort()).toEqual([...WATCH_IDS].sort());
   });
   BATCHES.forEach((batch, i) => test(`Every chain page loads, with its answer and a way back (${i + 1}/${BATCHES.length})`, async ({ page, u }) => {
@@ -126,7 +126,7 @@ test.describe('Chain pages', () => {
   // just past 36 hours every chain is "not checked", a chain the patrol could not read included, and none is left elsewhere
   test('Network status: the 36-hour rule turns every chain at once, on the home filter and on the chain pages', async ({ page, u, request }) => {
     const net = await (await request.get('data/network.json')).json();
-    const listed = new Set((await (await request.get('data/chains.json')).json()).chains.filter((c) => !c.listing || c.listing.status === 'listed').map((c) => c.id)); // the watchlist's chains are in no count
+    const listed = new Set((await (await request.get('data/chains.json')).json()).chains.filter(require('./listing-rule').isListed).map((c) => c.id)); // the pending-listing chains are in no count
     const run = Date.parse(net.checked_at_utc), ids = Object.keys(net.chains).filter((id) => listed.has(id));
     const unread = ids.find((id) => net.chains[id].status === 'unknown') || ids[0];
     await page.clock.setFixedTime(new Date(run + 36.2 * 36e5));
@@ -418,7 +418,7 @@ test.describe('Data page', () => {
 async function xWindow(request) {
   const [all, net] = await Promise.all([(await request.get('data/chains.json')).json(), (await request.get('data/network.json')).json()]);
   const to = net.checked_at_utc.slice(0, 10), from = new Date(Date.parse(to) - 90 * 864e5).toISOString().slice(0, 10);
-  all.chains = all.chains.filter((c) => !c.listing || c.listing.status === 'listed'); // the watchlist's chains are not counted
+  all.chains = all.chains.filter(require('./listing-rule').isListed); // the watchlist's chains are not counted
   const posts = all.chains.flatMap((c) => (c.x_talk || []).filter((t) => t.date >= from && t.date <= to).map((t) => ({ ...t, chain: c.id })));
   const every = all.chains.flatMap((c) => (c.x_talk || []).map((t) => ({ ...t, chain: c.id })));
   return { posts, every, chains: new Set(posts.map((t) => t.chain)).size, total: all.chains.length };
@@ -927,12 +927,13 @@ test.describe('Warning labels', () => {
       expect(text.match(TEXT), 'warning wording in an overview place').toBeNull();
     });
   }
-  test('The chain page still carries the warning (Raqcoin, under watch since the listing bar), in one small line naming the parameter set and no amber bar', async ({ page, u }) => {
-    // Raqcoin is the one chain with this label and it is on the watchlist, so it is never a table row: its own page carries the label
+  test('The chain page still carries the warning (Raqcoin, listed under the three-test bar, with the note naming the parameter set and no amber bar', async ({ page, u }) => {
+    // Raqcoin has this label; its page also says, as a note, that its block data has one source (not a requirement)
     await page.goto(u('chains/raqcoin/'));
     await expect(page.locator('.answer .risk')).toHaveCount(0);
     await expect(page.locator('.answer .facts-note')).toHaveText(/Rainbow[(（]16,32,32,32[)）].*267,120/);
-    await expect(page.locator('#watch-note')).toBeVisible();
+    await expect(page.locator('#watch-note')).toHaveCount(0);
+    await expect(page.locator('.list-notes')).toContainText(/single source|只有一个来源/);
     await page.goto(u('#chains?view=broken'));
     await expect(page.locator('#tbody tr.row')).toHaveCount(0);
   });

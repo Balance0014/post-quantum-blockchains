@@ -235,7 +235,7 @@ test.describe('No meta labels in the chrome', () => {
   // 12-16: the share text names the chain and what its holders can do today; a limit the data records stays in the sentence
   test('A chain page shares what its holders can do today, with the limit the data records', async ({ page, u, lang }) => {
     const zh = lang === 'zh';
-    for (const [id, want] of [['raqcoin', zh ? /^Raqcoin .*观察名单/ : /^Raqcoin is on the watchlist/]] /* 0.7.17: Raqcoin is under watch: its share text says so; the holders' line and the limit are tested on the listed chains below */) {
+    for (const [id, want] of [['raqcoin', zh ? /^Raqcoin .*待收录名单/ : /^Raqcoin is on the watchlist/]] /* 0.7.17: Raqcoin is pending listing: its share text says so; the holders' line and the limit are tested on the listed chains below */) {
       await page.goto(u(`chains/${id}/`));
       await page.locator('.dhead .share-b').click(); // the platform addresses are made as the panel opens
       for (const h of await page.locator('.dhead a[data-net]').evaluateAll((as) => as.filter((a) => a.dataset.net !== 'linkedin').map((a) => a.href))) {

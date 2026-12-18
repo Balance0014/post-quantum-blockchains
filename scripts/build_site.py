@@ -416,7 +416,7 @@ TEXT = {
            'home_title': 'Which blockchains are quantum-resistant? {n} chains checked · Post-Quantum Blockchains',
            'home_desc': 'A free, source-checked tracker of how far {n} blockchains are on post-quantum signatures, each rated from stage 0 (no public plan) to 5 (mainnet default).',
            'chain_title': 'Is {name}{sp}quantum-resistant? Stage {stage}, {stage_name} · {date}',
-           'chain_title_watch': '{name}{sp}is under watch: post-quantum status and what is missing',
+           'chain_title_watch': '{name}{sp}is pending listing: post-quantum status and what is missing',
            'og_alt': 'Post-Quantum Blockchains: {n} chains rated from stage 0 to 5, each checked against primary sources.',
            'method_title': 'Method: how a blockchain\'s quantum-resistance stage (0–5) is decided · Post-Quantum Blockchains',
            'data_title': 'Data, API and embeds · Post-Quantum Blockchains',
@@ -447,7 +447,7 @@ TEXT = {
            'home_title': '哪些区块链抗量子？{n} 条链的抗量子签名进度 · 抗量子区块链进度表',
            'home_desc': '免费、逐条核对出处的抗量子进度表，记录 {n} 条区块链的抗量子签名进展，每条按阶段 0（还没有公开计划）到 5（主网默认）评定。',
            'chain_title': '{name}{sp}能抗量子吗？阶段 {stage}：{stage_name} · {date} 核对',
-           'chain_title_watch': '{name}{sp}观察中：抗量子进展和缺的材料',
+           'chain_title_watch': '{name}{sp}待收录：抗量子进展和缺的材料',
            'og_alt': '抗量子区块链进度表：{n} 条链按阶段 0 到 5 评定，每条都对照出处核对。',
            'method_title': '方法说明：区块链抗量子阶段（0–5）怎么判定 · 抗量子区块链进度表',
            'data_title': '数据、接口和嵌入 · 抗量子区块链进度表',
@@ -809,7 +809,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
     since = c.get('pq_mainnet_since')
     return {
         'id': c['id'], 'name': c['name'], 'zh_name': c.get('zh_name'), 'ticker': c['ticker'], 'kind': c['kind'],
-        'listing': c.get('listing'),  # scripts/listing.py decides what this means; never read it directly
+        'listing': listing_view(c),  # scripts/listing.py decides what this means; never read it directly
         'icon': (ICONS / f"{c['id']}.png").exists(),
         # zh_aliases (双语审稿 12-10): Chinese names no longer shown (瑞波币, 艾达币) still find the chain in every search box
         'aliases': (c.get('aliases') or []) + [a for a in c.get('zh_aliases') or [] if a not in (c.get('aliases') or [])], 'pinyin': c.get('pinyin') or [], 'formerly': c.get('formerly'),
@@ -828,8 +828,8 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'basis_parts': [{'en': x['en'], 'zh': x['zh'], 'url': x['url'], 'label': x['label']} for x in c.get('basis_parts') or []],
         'basis_src': bsrc, 'basis_lbl': (c.get('basis_cite') or {}).get('label'), 'basis_grade': bgrade, 'basis_more': c.get('stage_basis_more'),
         'since': since,
-        'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'alab': c.get('algo_label'), 'flab': c.get('flag_label') or {}, 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': bool(HYBRID.search(c['algo']['en'])),
-        'cov': COVERAGE.get(c['stage'], 'none'), 'mig': field(c, 'migration'), 'audit': field(c, 'audit'), 'expo': field(c, 'exposure'),
+        'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'alab': c.get('algo_label'), 'flab': c.get('flag_label') or {}, 'sig_sets': c.get('sig_sets'), 'nist': nist_map(c), 'ap': algo_params(c, sizes), 'hybrid': bool(HYBRID.search(c['algo']['en'])),
+        'cov': c.get('avail') or COVERAGE.get(c['stage'], 'none'), 'mig': field(c, 'migration'), 'audit': field(c, 'audit'), 'expo': field(c, 'exposure'),
         'prog': progress(c, checked), 'scope': 'top' if rank is not None else 'other',
         'design': 'native' if c['kind'] == 'native' else ('upgraded' if c['stage'] >= 3 else 'notyet'), 'netw': 'mainnet' if c['network_status'] == 'mainnet' else 'testnet',
         'claim': bgrade == 'official' or bool(since and since.get('grade') == 'official'),
@@ -852,7 +852,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'algo_note': c.get('algo_note'),
         'history': stage_history(c, hist) if hist else [],
         # added after the first release: the date it was first listed (drives the NEW badge for 14 days); None for the first release's chains
-        'listed': None if LST.is_watch(c) else ((lambda d: None if d == hist['first_default']['date'] else d)(hist['first'].get(c['id'], hist['first_default'])['date']) if hist else None),  # a chain under watch is not newly listed
+        'listed': None if LST.is_watch(c) else ((lambda d: None if d == hist['first_default']['date'] else d)(hist['first'].get(c['id'], hist['first_default'])['date']) if hist else None),  # a chain pending listing is not newly listed
         'hold': holder_lines(c, holders) if holders is not None else None,
     }
 
@@ -1535,7 +1535,7 @@ def one_per_chain(rows):
     return out[:3]
 
 
-# what the watchlist block and the search read of a chain under watch; the rest of a chain's row is not sent (the home page has a size limit per chain)
+# what the watchlist block and the search read of a chain pending listing; the rest of a chain's row is not sent (the home page has a size limit per chain)
 WATCH_KEYS = ('id', 'name', 'zh_name', 'ticker', 'aliases', 'pinyin', 'icon', 'category', 'rank', 'stage', 'listing',
               'algo', 'sfam', 'ssf', 'mig', 'audit')  # the fields the filters and the search read
 
@@ -1618,10 +1618,24 @@ CSV_COLUMNS = ('id', 'name', 'ticker', 'group', 'kind', 'market_cap_rank', 'stag
                'default_signature', 'standard_status', 'security_level', 'publicly_broken_parameters', 'coverage', 'migration', 'migration_source', 'audit', 'audit_source',
                'pq_progress_90d', 'latest_pq_progress', 'network_status', 'pq_mainnet_since', 'pq_mainnet_since_basis',
                'pq_mainnet_since_source', 'stage_basis', 'stage_source', 'last_reviewed', 'page', 'category', 'credit',
-               'data_version', 'data_checked', 'listing')  # columns are only added at the end, never moved; listing: listed or watch
+               'data_version', 'data_checked', 'listing', 'signature_sets')  # columns are only added at the end, never moved; listing: listed or watch
 
 CSV_STATUS = {'std': 'nist_standard', 'sel': 'nist_selected', 'hash': 'stateful_hash_based', 'round3': 'nist_round3_candidate',
               'dropped': 'nist_not_selected', 'var': 'variant_not_reviewed', 'custom': 'own_construction', 'none': 'none'}
+
+
+def listing_view(c):
+    """The chain's listing as the site uses it: scripts/listing.py's decision, with the notes of a listed chain as {en, zh} texts."""
+    L = LST.effective(c.get('listing'))
+    if L.get('notes') is not None:
+        L = {**L, 'notes': [LST.NOTES[k] for k in L['notes']]}
+    return L if (c.get('listing') or L.get('notes')) else None
+
+
+def sig_sets_csv(v):
+    """signature_sets column: `scheme params | standard or non-standard parameters | NIST track | role | published break date or none`, rows joined by ' ; '."""
+    return ' ; '.join(f"{r['params']} | {'standard' if r['param_std'] else 'non_standard'}_parameters | {CSV_STATUS[r['track']]} | {r['role']} | "
+                      f"{(r.get('break') or {}).get('date', 'none_found')}" for r in v.get('sig_sets') or [])
 
 
 def status_csv(v):
@@ -1748,7 +1762,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
                     aud.get('value', ''), aud.get('source_url', ''), prog['n90'], (prog['latest'] or {}).get('date', ''),
                     v['net']['status'], s.get('date', ''), s.get('basis', ''), s.get('source_url', ''),
                     v['basis']['en'], v['basis_src'] or '', v['reviewed'], page(v), v['category'], embeds.CREDIT_EN,  # the credit travels with every row
-                    release['version'], asof, LST.of_view(v)['status']])
+                    release['version'], asof, LST.of_view(v)['status'], sig_sets_csv(v)])
     (d / 'chains.csv').write_text(buf.getvalue(), encoding='utf-8')
     top = [v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade']
     by_stage = lambda vs: ', '.join(f'stage {s}: {sum(1 for v in vs if v["stage"] == s)}' for s in range(6))
@@ -1766,7 +1780,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
              f'Chains that need upgrading are listed when they run their own network among the CoinGecko top {TOP_N} by market cap, or when '
              f'their mainnet already lets holders use post-quantum signatures (stage 4 or 5) and they have public code and a sign of activity outside the team; '
              'post-quantum native chains and pre-mainnet projects are listed whatever their market cap. '
-             f'Outside the top {TOP_N}, a project is listed only when it meets the listing bar ({ORIGIN + base}listing/); until then it is under watch, shown on its own page and in the watchlist and not counted anywhere above.', '',
+             f'Outside the top {TOP_N}, a project is listed only when it meets the listing bar ({ORIGIN + base}listing/); until then it is pending listing, shown on its own page and in the watchlist and not counted anywhere above.', '',
              f'Chains that need upgrading among the CoinGecko top {TOP_N} by market cap ({len(top)} chains with their own network): {by_stage(top)}.', '',
              '## Pages',
              f'- [All chains]({ORIGIN + base}): table, stage charts and timeline; Chinese version at {ORIGIN + base}zh/',
@@ -1827,20 +1841,20 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
 
 
 def watch_lines(watch, lang, o, level='##'):
-    """The watchlist as plain text for llms.txt and llms-full.txt: one line per chain under watch, with what is missing. Empty when
-    nothing is under watch. These chains are not in any count above them."""
+    """The watchlist as plain text for llms.txt and llms-full.txt: one line per chain pending listing, with what is missing. Empty when
+    nothing is pending listing. These chains are not in any count above them."""
     if not watch:
         return []
     zh = lang == 'zh'
-    out = ['', f'{level} 观察名单（观察中，尚未正式收录，不计入以上任何数字）' if zh else f'{level} Watchlist (under watch: not listed yet, not counted in any number above)']
+    out = ['', f'{level} 待收录名单（待收录，尚未正式收录，不计入以上任何数字）' if zh else f'{level} Pending listing (pending listing: not listed yet, not counted in any number above)']
     for v in watch:
         L = v['listing']
         miss = ('、' if zh else '; ').join(LST.LABELS[k][lang] for k in L['missing'])
         url = f"{o}{'zh/' if zh else ''}chains/{v['id']}/"
         if zh:
-            out.append(f"- [{v['zh_name'] or v['name']}（{v['ticker']}）]({url})：观察中，自 {L['since']} 起；缺：{miss}。收录不代表推荐，也不是对项目的评级。")
+            out.append(f"- [{v['zh_name'] or v['name']}（{v['ticker']}）]({url})：待收录，自 {L['since']} 起；缺：{miss}。收录不代表推荐，也不是对项目的评级。")
         else:
-            out.append(f"- [{v['name']} ({v['ticker']})]({url}): under watch since {L['since']}; missing: {miss}. Listing is not a recommendation or a rating.")
+            out.append(f"- [{v['name']} ({v['ticker']})]({url}): pending listing since {L['since']}; missing: {miss}. Listing is not a recommendation or a rating.")
     return out
 
 
@@ -1925,7 +1939,7 @@ def write_embeds(out, views, checked, release, base, watch=(), removed_items=())
         page, badge, card, _short = embed_urls(v, base)
         for lang in ('en', 'zh'):
             z = '/zh' if lang == 'zh' else ''
-            if LST.is_watch_view(v):  # the old badge addresses keep working: a neutral grey "Under watch" that links to the page
+            if LST.is_watch_view(v):  # the old badge addresses keep working: a neutral grey "Pending listing" that links to the page
                 (out / f'badges{z}' / f"{v['id']}.svg").write_text(embeds.watch_badge_svg(v, lang), encoding='utf-8')
                 (out / f'badges/short{z}' / f"{v['id']}.svg").write_text(embeds.watch_short_svg(v, lang), encoding='utf-8')
                 (out / f'badges/card{z}' / f"{v['id']}.svg").write_text(embeds.watch_card_svg(v, lang, checked), encoding='utf-8')
@@ -2321,13 +2335,13 @@ def econ_views(E, ids, notes):
 
 def site_views():
     """Every LISTED chain as the pages show it, read from data/: (chains.json, market caps, market-cap date, check date, views).
-    A chain under watch is not in `views`: every count, table, chart, picker and image is made from this list. The watchlist
+    A chain pending listing is not in `views`: every count, table, chart, picker and image is made from this list. The watchlist
     comes from site_all()."""
     return site_all()[:5]
 
 
 def site_all():
-    """site_views() plus the chains under watch as a sixth item (their own pages and the watchlist block read it)."""
+    """site_views() plus the chains pending listing as a sixth item (their own pages and the watchlist block read it)."""
     data = load('data/chains.json')
     net = load('data/network.json', {})
     mc = load('data/market_cap.json')
@@ -2419,7 +2433,7 @@ def write_feeds(out, changes, base, names):
 def net_checked(net, only=None):
     """The date shown as 'network data checked': the oldest of every chain's own block check (a chain the patrol
     could not read keeps the run's date), so the header never claims a fresher check than the stalest chain had.
-    `only`: the ids of the listed chains; a chain under watch does not set the date the site shows."""
+    `only`: the ids of the listed chains; a chain pending listing does not set the date the site shows."""
     run = (net.get('checked_at_utc') or '')[:10]
     chains = net.get('chains') or {}
     if only is not None and isinstance(chains, dict):
@@ -2443,6 +2457,10 @@ def page_lastmod(v, checked):
     return max([checked, v['reviewed']] + [t['checked'] for t in v['x_talk']] + ([v['econ']['checked']] if v.get('econ') else []))
 
 
+# one constant in one place: scripts/site/say.js (FEATURED_NATIVE), which every client renderer uses
+FEATURED_NATIVE = tuple(json.loads(re.search(r'FEATURED_NATIVE = (\[[^\]]*\])', (ROOT / 'scripts/site/say.js').read_text(encoding='utf-8')).group(1)))
+
+
 def native_activity(views, checked, n=8):
     """The latest activity of each post-quantum native chain, newest first: the newest of its latest dated timeline event, its
     latest post on X by the project's official account, and its latest code release or commit (from the weekly network check).
@@ -2463,7 +2481,15 @@ def native_activity(views, checked, n=8):
             continue
         d, k = max(cand, key=lambda x: (x[0], -rank[x[1]]))
         out.append({'id': v['id'], 'en': v['name'], 'zh': v['zh_name'] or v['name'], 'date': d, 'kind': k, 'live': (v['net'] or {}).get('status') in ('ok', 'quiet')})
-    return sorted(out, key=lambda x: (x['date'], x['id']), reverse=True)[:n]
+    out = sorted(out, key=lambda x: (x['date'], x['id']), reverse=True)
+    shown = out[:n]
+    for f in FEATURED_NATIVE:  # the owner's rule: a featured chain is always among the shown ones, in place of the least recent (never QRL)
+        row = next((r for r in out if r['id'] == f), None)
+        if row and row not in shown:
+            j = max((i for i, r in enumerate(shown) if r['id'] not in FEATURED_NATIVE and r['id'] != 'qrl'), default=None)
+            if j is not None:
+                shown[j] = row
+    return sorted(shown, key=lambda x: (x['date'], x['id']), reverse=True)
 
 
 def is_major(v):
@@ -2763,7 +2789,7 @@ def main():
     for s in range(6):
         at = sorted((v for v in views if v['stage'] == s), key=lambda v: (v['rank'] or 999, v['name']))
         examples.append({k: at[0][k] for k in ('id', 'name', 'zh_name')} if at else None)
-    names = {v['id']: {'en': v['name'], 'zh': v['zh_name'], 'icon': v['icon']} for v in views + watch}  # a change may name a chain under watch
+    names = {v['id']: {'en': v['name'], 'zh': v['zh_name'], 'icon': v['icon']} for v in views + watch}  # a change may name a chain pending listing
     names.update({r['id']: {'en': r['name'], 'zh': r.get('zh_name') or r['name'], 'icon': None} for r in removed if r['id'] not in names})
     mrank = {x['id']: x['rank'] for x in mc['coins']} if mc else {}
     # name_en: how an English page writes a coin whose own name is in Chinese (币安人生); a Chinese ticker is left out there
@@ -2860,7 +2886,7 @@ def main():
             # the description and the structured data are cut from the rendered page (chain_card), after prerendering
             pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], sq=dict(zip(('q', 'a'), safe_answer(v, nm, lang))), nav=nav, corr=corr.get(v['id']), flash=next((f for f in flash if f['id'] == v['id'] and f['fresh']), None), embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u, 'w': embed_widths(v['stage'])}),
                           t['chain_title'].format(name=nm, sp=sp, stage=v['stage'], stage_name=STAGE_NAMES[lang][v['stage']] if v['stage'] else ('还没有公开计划' if lang == 'zh' else 'no public plan'), date=(lambda d: f"{int(d[8:])} {['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][int(d[5:7]) - 1]} {d[:4]}" if lang == 'en' else d)(chain_date(v))), '', None))
-        # a chain under watch keeps its page (noindex, no badge, no card of its own, not in the sitemap): the page says what is missing
+        # a chain pending listing keeps its page (noindex, no badge, no card of its own, not in the sitemap): the page says what is missing
         for v in watch:
             nm = v['zh_name'] if lang == 'zh' and v['zh_name'] else v['name']
             sp = ' ' if nm[-1].isascii() else ''
@@ -2974,7 +3000,7 @@ def main():
     art = {}
     for lang, rel, d, *_ in pages:
         d['alt'] = path_for('zh' if lang == 'en' else 'en', rel)
-        if d.get('wpage'):  # a chain under watch is shared with the site's own card, never a stage card
+        if d.get('wpage'):  # a chain pending listing is shared with the site's own card, never a stage card
             d['sf'], art[lang, rel] = {'t': 'removedc' if d.get('wname') else 'watchc', 'n': d.get('wname') or (d['chains'][0]['zh_name'] if lang == 'zh' and d['chains'][0]['zh_name'] else d['chains'][0]['name'])}, {}
         else:
             d['sf'], art[lang, rel] = S.facts(lang, rel, d, ctx)

@@ -59,7 +59,7 @@ test.describe('Search: the acceptance list in every box', () => {
     await page.goto(u('') + '#chains');
     const q = page.locator('#q');
     const bad = [];
-    // a project under watch is never a table row: a search only it answers says so in the table's empty state and links to its page
+    // a project pending listing is never a table row: a search only it answers says so in the table's empty state and links to its page
     const watch = await page.evaluate(() => (window.PQ.watch || []).map((w) => w.id));
     for (const k of forLang(lang)) {
       opened.length = 0;
@@ -67,8 +67,8 @@ test.describe('Search: the acceptance list in every box', () => {
       const ids = await page.locator('#tbody tr.row').evaluateAll((els) => els.map((e) => e.dataset.id));
       const want = k.go || k.first;
       if (want && watch.includes(want)) {
-        if (ids.includes(want)) bad.push(`${label(k)}: ${want} is under watch and must not be a table row`);
-        if (!ids.length && !(await page.locator(`#tbody .empty a[href*="chains/${want}/"]`).count())) bad.push(`${label(k)}: the empty table does not link to ${want}, which is under watch`);
+        if (ids.includes(want)) bad.push(`${label(k)}: ${want} is pending listing and must not be a table row`);
+        if (!ids.length && !(await page.locator(`#tbody .empty a[href*="chains/${want}/"]`).count())) bad.push(`${label(k)}: the empty table does not link to ${want}, which is pending listing`);
       } else if (want && ids[0] !== want) bad.push(`${label(k)}: first row ${ids[0]}, expected ${want}`);
       for (const i of k.has || []) if (!watch.includes(i) && !ids.includes(i)) bad.push(`${label(k)}: ${i} not in the table`);
       if (k.none && ids.length) bad.push(`${label(k)}: expected no rows, got ${ids.slice(0, 3)}`);

@@ -22,7 +22,7 @@ MONTH = re.compile(r'^\d{4}-\d{2}(-\d{2})?$')
 class SameEverywhere(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        # the chains the site counts: a chain under watch is in no count (scripts/listing.py)
+        # the chains the site counts: a chain pending listing is in no count (scripts/listing.py)
         cls.raw = LST.listed(json.loads((ROOT / 'data' / 'chains.json').read_text(encoding='utf-8'))['chains'])
         cls.data, _, _, cls.checked, cls.views = B.site_views()
         cls.shown = {c['id']: [m for m in c['milestones'] if m.get('verified', True)] for c in cls.raw}

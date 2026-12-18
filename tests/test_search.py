@@ -37,7 +37,7 @@ process.stdout.write(JSON.stringify({out, self}));
 
 def chains():
     *_, views, watch = B.site_all()
-    views = views + watch  # the search boxes search the listed chains and the ones under watch (the home page sends both)
+    views = views + watch  # the search boxes search the listed chains and the ones pending listing (the home page sends both)
     return [{'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name'], 'ticker': v['ticker'], 'aliases': v['aliases'],
              'pinyin': v['pinyin'], 'rank': v['rank'], 'stage': v['stage'], 'category': v['category'],
              'hay': ' '.join([v['algo'].get('en', ''), v['algo'].get('zh', ''), *[B.FAM_WORDS.get(f, '') for f in v['fam']], *[B.SIG_FAM_WORDS.get(f, '') for f in v['sfam']], *[n['scheme'] for n in v['nist'] if n['scheme']]])}

@@ -145,6 +145,26 @@
     }
    }
   },
+  "signature_sets": {
+   "type": "array",
+   "description": "Optional. One row per signature configuration the chain accepts: scheme, NIST family, exact parameter set, standard or non-standard parameters, NIST track of the scheme (a status key as in schemes), role on the chain (default, selectable, legacy, testnet, proposed), since, the published break of this exact parameter set (null = none found) and the source.",
+   "items": {
+    "type": "object",
+    "required": ["scheme", "family", "params", "param_std", "track", "role", "since", "source"],
+    "properties": {
+     "scheme": {"type": "string"},
+     "family": {"enum": ["lattice", "hash", "multivariate", "code", "isogeny", "mpcith", "symmetric", "own"]},
+     "params": {"type": "string"},
+     "param_std": {"type": "boolean", "description": "true: a parameter set NIST published for the scheme; false: non-standard parameters."},
+     "track": {"enum": ["std", "sel", "hash", "round3", "dropped", "var", "custom"]},
+     "role": {"enum": ["default", "selectable", "legacy", "testnet", "proposed"]},
+     "since": {"type": "object", "required": ["en", "zh"]},
+     "break": {"type": ["object", "null"], "description": "date, url and note (en, zh) of a published break of this exact parameter set; null = none found."},
+     "source": {"type": "string"},
+     "note": {"type": "object"}
+    }
+   }
+  },
   "schemes": {
    "type": "array",
    "minItems": 1,
@@ -189,10 +209,12 @@
    "enum": [
     "default",
     "optin",
+    "contract",
+    "validators",
     "testnet",
     "none"
    ],
-   "description": "Where holders can use post-quantum signatures today."
+   "description": "Where post-quantum signatures can be used today: default and optin (holders' own transactions on mainnet), contract (only through a smart-contract or account-abstraction wallet), validators (consensus or validator keys only, holders' transactions are not covered), testnet, none."
   },
   "migration": {
    "enum": [
@@ -392,7 +414,7 @@
   },
   "listing": {
    "type": "object",
-   "description": "Whether the chain is counted. status listed: counted everywhere on the site. status watch (shown as 'Under watch'): it has a page and a row in the watchlist, is not counted, and its badge is a neutral grey 'Under watch'. since, missing (which of code, mainnet_90d, independent, represents, disclosure are not met yet) and note (en, zh) are given only under watch. The rules: https://balance0014.github.io/post-quantum-blockchains/listing/",
+   "description": "Whether the chain is counted. status listed: counted everywhere on the site. status watch (shown as 'Pending listing'): it has a page and a row in the watchlist, is not counted, and its badge is a neutral grey 'Pending listing'. since, missing (which of code, mainnet_90d, independent, represents, disclosure are not met yet) and note (en, zh) are given only pending listing. The rules: https://balance0014.github.io/post-quantum-blockchains/listing/",
    "required": [
     "status"
    ],

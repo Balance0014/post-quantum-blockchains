@@ -3,7 +3,7 @@
 
 The site is built three times in this process, each from the real data with one change made in memory (nothing on disk is touched):
 
-  1. ZETAPHY, which the data has under watch, is made listed;
+  1. ZETAPHY, which the data has pending listing, is made listed;
   2. Solana, a top-20 chain, is made watch (this reaches the comparison pages, the picker and the charts, which a small chain does not);
   3. Solana is moved out for good (data/removed.json).
 
@@ -32,8 +32,8 @@ import listing as LST  # noqa: E402
 BASE = '/post-quantum-blockchains/'
 REAL = json.loads((ROOT / 'data' / 'chains.json').read_text(encoding='utf-8'))['chains']
 LISTED_NOW = len(LST.listed(REAL))
-WATCH_NOW = {c['id'] for c in REAL if LST.is_watch(c)}  # the projects already under watch in the data
-WATCH = {'status': 'watch', 'since': '2026-12-17', 'missing': ['independent'],
+WATCH_NOW = {c['id'] for c in REAL if LST.is_watch(c)}  # the projects already pending listing in the data
+WATCH = {'status': 'watch', 'since': '2026-12-17', 'missing': ['mainnet_90d'],
          'note': {'en': 'Test note: nothing outside the project yet.', 'zh': '测试说明：还没有项目方以外的证明。'}}
 
 
@@ -115,7 +115,7 @@ class Flip(unittest.TestCase):
             self.assertEqual(f'chains/{x}/' in txt, state == 'watch' or state == 'listed', f + ' mentions the chain')
         full = (site / 'llms-full.txt').read_text(encoding='utf-8')
         self.assertIn(f'All {n} chains', full)
-        self.assertEqual(f'## ' in full and (f'chains/{x}/' in full.split('\n# Watchlist')[0]), state == 'listed')
+        self.assertEqual(f'## ' in full and (f'chains/{x}/' in full.split('\n# Pending listing')[0]), state == 'listed')
         idx = json.loads((site / 'data/chains/index.json').read_text(encoding='utf-8'))['chains']
         self.assertEqual(sum(1 for c in idx if c['listing'] == 'listed'), n, 'API index')
         self.assertEqual({c['id'] for c in idx if c['listing'] == 'watch'}, ({x} if state == 'watch' else set()) | (WATCH_NOW - {x}), 'API watch entries')
@@ -139,7 +139,7 @@ class Flip(unittest.TestCase):
                 self.assertNotIn('#6b6880', svg)
             else:
                 self.assertIn('#6b6880', svg, sub)
-                self.assertTrue('Under watch' in svg or 'Removed' in svg or '观察中' in svg or '已移出' in svg, sub)
+                self.assertTrue('Pending listing' in svg or 'Removed' in svg or '待收录' in svg or '已移出' in svg, sub)
                 self.assertNotRegex(svg, r'stage \d|阶段 \d', sub)
         # share-image jobs: no stage card for the chain's page, no maker or comparison card with it
         jobs = json.loads((site / 'og/jobs.json').read_text(encoding='utf-8'))['jobs']
@@ -165,9 +165,9 @@ class Flip(unittest.TestCase):
             if state == 'watch':
                 self.assertIn('assets/og' + ('-zh' if lang == 'zh' else '') + '.png', html, 'the page is shared with the site card')
                 d = pq(site, rel)
-                self.assertTrue(d.get('wpage') and not d.get('embed'), 'no badge code on a page under watch')
+                self.assertTrue(d.get('wpage') and not d.get('embed'), 'no badge code on a page pending listing')
                 self.assertIn('watch-note', html)
-                self.assertIn('观察中' if lang == 'zh' else 'Under watch', html)
+                self.assertIn('待收录' if lang == 'zh' else 'Pending listing', html)
             else:
                 self.assertNotIn('watch-note', html)
 
@@ -197,7 +197,7 @@ class Flip(unittest.TestCase):
         self.agree(site, readme, 'solana', LISTED_NOW - 1, 'removed', others={'zetaphy'})
 
     def test_4_empty_states(self):
-        """Nothing under watch and nothing removed: no empty box, no heading, no notice (spec section 8, item 5)."""
+        """Nothing pending listing and nothing removed: no empty box, no heading, no notice (spec section 8, item 5)."""
         def change(chains):
             for c in chains:
                 c.pop('listing', None)
@@ -206,13 +206,13 @@ class Flip(unittest.TestCase):
             html = page(site, rel)
             self.assertNotIn('id="watchlist"', html, rel)
             self.assertNotIn('watch-t', html, rel)
-            self.assertNotIn('Watchlist', html.split('<script')[0], rel)
-            self.assertNotIn('观察名单', html.split('<script')[0], rel)
+            self.assertNotIn('Pending listing', html.split('<script')[0], rel)
+            self.assertNotIn('待收录名单', html.split('<script')[0], rel)
             self.assertEqual(pq(site, rel).get('watch') or [], [])
         txt = (site / 'llms.txt').read_text(encoding='utf-8')
-        self.assertNotIn('## Watchlist', txt)
-        self.assertNotIn('# Watchlist', (site / 'llms-full.txt').read_text(encoding='utf-8'))
-        self.assertNotIn('## 观察名单', (site / 'zh/llms.txt').read_text(encoding='utf-8'))  # the block; the intro may still say what the watchlist is
+        self.assertNotIn('## Pending listing', txt)
+        self.assertNotIn('# Pending listing', (site / 'llms-full.txt').read_text(encoding='utf-8'))
+        self.assertNotIn('## 待收录名单', (site / 'zh/llms.txt').read_text(encoding='utf-8'))  # the block; the intro may still say what the watchlist is
         self.assertFalse((site / 'chains/zetaphy/index.html').read_text(encoding='utf-8').count('watch-note'))
 
 

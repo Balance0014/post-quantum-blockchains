@@ -1,0 +1,124 @@
+{
+ "date": "2026-12-18",
+ "kind": "corrections",
+ "version": "0.7.19",
+ "about": "A project entering the pending-listing list, being listed or being removed is one row here, written by hand with the fact and the source. chain: id in data/chains.json (or data/removed.json); short: the line on the chain page; field: data.",
+ "title": {
+  "en": "Listing rule changes to three tests: 8 projects are listed; the chain count goes from 88 to 96",
+  "zh": "收录规则改为三项检验：8 个项目正式收录；链数由 88 变为 96"
+ },
+ "chains": [
+  {
+   "chain": "raqcoin",
+   "short": {
+    "en": "listed under the new listing rule",
+    "zh": "按新的收录规则正式收录"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Listed on 18 Dec 2026. The listing bar is now three tests: the mainnet produces blocks with public block data, the node code is public, and mainnet has run 90 days in a row. It passes all three. Shown as a note on the page: block data from a single source. Its stage and sources are unchanged.",
+     "zh": "2026-12-18 起正式收录。收录规则改为三项检验：主网在出块且区块数据公开、节点代码公开、主网连续运行满 90 天；它三项都通过。页面上的说明：区块数据只有一个来源。阶段和出处没有变。"
+    }
+   ]
+  },
+  {
+   "chain": "qbit",
+   "short": {
+    "en": "listed under the new listing rule",
+    "zh": "按新的收录规则正式收录"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Listed on 18 Dec 2026. The listing bar is now three tests: the mainnet produces blocks with public block data, the node code is public, and mainnet has run 90 days in a row. It passes all three. Shown as a note on the page: block data from a single source. Its stage and sources are unchanged.",
+     "zh": "2026-12-18 起正式收录。收录规则改为三项检验：主网在出块且区块数据公开、节点代码公开、主网连续运行满 90 天；它三项都通过。页面上的说明：区块数据只有一个来源。阶段和出处没有变。"
+    }
+   ]
+  },
+  {
+   "chain": "discrete",
+   "short": {
+    "en": "listed under the new listing rule",
+    "zh": "按新的收录规则正式收录"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Listed on 18 Dec 2026. The listing bar is now three tests: the mainnet produces blocks with public block data, the node code is public, and mainnet has run 90 days in a row. It passes all three. Shown as a note on the page: block data from a single source; responsible party, presale or team coins not stated. Its stage and sources are unchanged.",
+     "zh": "2026-12-18 起正式收录。收录规则改为三项检验：主网在出块且区块数据公开、节点代码公开、主网连续运行满 90 天；它三项都通过。页面上的说明：区块数据只有一个来源；未写明负责人、预售或团队留币。阶段和出处没有变。"
+    }
+   ]
+  },
+  {
+   "chain": "dilithion",
+   "short": {
+    "en": "listed under the new listing rule",
+    "zh": "按新的收录规则正式收录"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Listed on 18 Dec 2026. The listing bar is now three tests: the mainnet produces blocks with public block data, the node code is public, and mainnet has run 90 days in a row. It passes all three. Shown as a note on the page: block data from a single source. Its stage and sources are unchanged.",
+     "zh": "2026-12-18 起正式收录。收录规则改为三项检验：主网在出块且区块数据公开、节点代码公开、主网连续运行满 90 天；它三项都通过。页面上的说明：区块数据只有一个来源。阶段和出处没有变。"
+    }
+   ]
+  },
+  {
+   "chain": "aere-network",
+   "short": {
+    "en": "listed under the new listing rule",
+    "zh": "按新的收录规则正式收录"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Listed on 18 Dec 2026. The listing bar is now three tests: the mainnet produces blocks with public block data, the node code is public, and mainnet has run 90 days in a row. It passes all three. Shown as a note on the page: block data from a single source; responsible party, presale or team coins not stated. Its stage and sources are unchanged.",
+     "zh": "2026-12-18 起正式收录。收录规则改为三项检验：主网在出块且区块数据公开、节点代码公开、主网连续运行满 90 天；它三项都通过。页面上的说明：区块数据只有一个来源；未写明负责人、预售或团队留币。阶段和出处没有变。"
+    }
+   ]
+  },
+  {
+   "chain": "quantaureum",
+   "short": {
+    "en": "listed under the new listing rule",
+    "zh": "按新的收录规则正式收录"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Listed on 18 Dec 2026. The listing bar is now three tests: the mainnet produces blocks with public block data, the node code is public, and mainnet has run 90 days in a row. It passes all three. Shown as a note on the page: block data from a single source; responsible party, presale or team coins not stated. Its stage and sources are unchanged.",
+     "zh": "2026-12-18 起正式收录。收录规则改为三项检验：主网在出块且区块数据公开、节点代码公开、主网连续运行满 90 天；它三项都通过。页面上的说明：区块数据只有一个来源；未写明负责人、预售或团队留币。阶段和出处没有变。"
+    }
+   ]
+  },
+  {
+   "chain": "neptune-privacy",
+   "short": {
+    "en": "listed under the new listing rule",
+    "zh": "按新的收录规则正式收录"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Listed on 18 Dec 2026. The listing bar is now three tests: the mainnet produces blocks with public block data, the node code is public, and mainnet has run 90 days in a row. It passes all three. Shown as a note on the page: responsible party, presale or team coins not stated. Its stage and sources are unchanged.",
+     "zh": "2026-12-18 起正式收录。收录规则改为三项检验：主网在出块且区块数据公开、节点代码公开、主网连续运行满 90 天；它三项都通过。页面上的说明：未写明负责人、预售或团队留币。阶段和出处没有变。"
+    }
+   ]
+  },
+  {
+   "chain": "q-bitx",
+   "short": {
+    "en": "listed under the new listing rule",
+    "zh": "按新的收录规则正式收录"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Listed on 18 Dec 2026. The listing bar is now three tests: the mainnet produces blocks with public block data, the node code is public, and mainnet has run 90 days in a row. It passes all three. Shown as a note on the page: block data from a single source. Its stage and sources are unchanged.",
+     "zh": "2026-12-18 起正式收录。收录规则改为三项检验：主网在出块且区块数据公开、节点代码公开、主网连续运行满 90 天；它三项都通过。页面上的说明：区块数据只有一个来源。阶段和出处没有变。"
+    }
+   ]
+  }
+ ]
+}

@@ -5,7 +5,7 @@ wrong claim, so the words are checked here, not only the counts (those are in te
   - no published scheme is filed under "own design" alone: a scheme NIST names (UOV, Rainbow, ML-DSA, ...) sits in its family;
   - "Standard status" (ss) follows NIST's track for each scheme named: Rainbow is "not selected", UOV a "round 3 candidate",
     ML-DSA and SLH-DSA "standard", FN-DSA "selected, in development", XMSS and LMS "SP 800-208";
-  - every chain, listed or under watch, lands in at least one option of both rows.
+  - every chain, listed or pending listing, lands in at least one option of both rows.
 
   python3 -B tests/test_filters_nist.py
 """

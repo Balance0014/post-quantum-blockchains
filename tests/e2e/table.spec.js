@@ -9,7 +9,7 @@
 //  - the sort and the filters survive a reload and Back.
 const { test, expect } = require('./helpers');
 
-const RAW = require('../../data/chains.json').chains.filter((c) => !(c.listing && c.listing.status === 'watch')); // 0.7.17: the table lists the listed chains; the watchlist is a block of its own
+const RAW = require('../../data/chains.json').chains.filter(require('./listing-rule').isListed); // 0.7.17: the table lists the listed chains; the watchlist is a block of its own
 const TOTAL = RAW.length;
 
 const hash = (page) => decodeURIComponent(new URL(page.url()).hash);
@@ -48,8 +48,10 @@ const CHECK = (sort) => {
 // what each filter value means, written from the data fields (the page's ss, consensus and issuance tests are checked by count)
 const PRED = {
   cat: (c, v) => c.category === v, stage: (c, v) => c.stage === +v, scope: (c, v) => c.scope === v, design: (c, v) => c.design === v,
-  cov: (c, v) => c.cov === v, netw: (c, v) => c.netw === v, net: (c, v) => c.net.status === v, audit: (c, v) => c.audit === v,
-  mig: (c, v) => !!c.mig && c.mig.value === v, fam: (c, v) => c.fam.includes(v),
+  cov: (c, v) => c.cov === v, net: (c, v) => c.net.status === v,
+  // 12-18: the partitions follow the schemes a chain has: no scheme is its own option in migration (noscheme) and audit (na); a missing value is "unknown"
+  audit: (c, v) => (c.audit || (c.stage >= 3 ? 'unknown' : 'na')) === v,
+  mig: (c, v) => (c.mig ? c.mig.value : (c.ssf || []).includes('none') ? 'noscheme' : 'unknown') === v, fam: (c, v) => (c.sfam || []).includes(v),
 };
 // the page's data (built from data/chains.json), filtered here in the test, not by the page
 const matchIds = async (page, f) => (await page.evaluate(() => window.PQ.chains))
@@ -114,6 +116,7 @@ test.describe('Chains table: sorting', () => {
     expect(await page.evaluate(CHECK, 'stage_d')).toBeNull();
     // a † sits on the line of its date, never alone on a line
     for (const s of await page.locator('#tbody .since-s:has(.dg), #tbody .sbw:has(.dg)').all()) {
+      if (!(await s.isVisible())) continue; // the date is drawn twice (a wide and a narrow form); only the one on screen has a line to check
       const lines = await s.evaluate((e) => { const r = [...e.getClientRects()]; return new Set(r.map((x) => Math.round(x.top))).size; });
       expect(lines).toBe(1);
       await expect(s.locator('.dg')).toHaveAttribute('data-tip', /.+/);
@@ -124,7 +127,7 @@ test.describe('Chains table: sorting', () => {
 // the filter groups in the sheet, each checked in its own test so they run in parallel and each stays far from the time
 // limit (12-10: one test for all 55 options took 8.4 min in WebKit on the CI machine). The first test fails if the page has a
 // group this list lacks, so no option goes unchecked.
-const FILTER_GROUPS = ['cat', 'stage', 'cons', 'ss', 'cov', 'fam', 'mig', 'audit', 'netw', 'net', 'issue'];
+const FILTER_GROUPS = ['cat', 'stage', 'cons', 'ss', 'cov', 'fam', 'mig', 'audit', 'net', 'issue'];
 async function openFilters(page, u) {
   await go(page, u);
   if (await page.locator('#fopen').isVisible()) await page.locator('#fopen').click(); // phones: the filters open in a sheet
@@ -246,9 +249,9 @@ test.describe('Chains table: filters', () => {
     // the kinds with 5 or more chains get their own option (consMain() in app.js): most chains first, a tie in key order. The
     // counts move with the data (0.7.7: Kaia to PoA, MemeCore to DPoS made DPoS 7 and BFT, PoA, Rollup 6 each), so the test
     // checks the rule, not one day's order
-    // 0.7.17: the table lists the listed chains only; PoA fell to 4 when the watchlist took chains out, so it has no option of its own now:
-    // the rule is "5 or more chains", and the five kinds that still have that are there
-    expect([...main.map((o) => o[0])].sort()).toEqual(['BFT', 'DPoS', 'PoS', 'PoW', 'Rollup']);
+    // 0.7.17: the table lists the listed chains only; PoA fell to 4 when the watchlist took chains out and is back at 5 with the three-test listing rule (12-18):
+    // the rule is "5 or more chains", and the kinds that have that are there
+    expect([...main.map((o) => o[0])].sort()).toEqual(['BFT', 'DPoS', 'PoA', 'PoS', 'PoW', 'Rollup']);
     for (const o of main) expect(o[2], `${o[0]}: an option of its own needs 5 or more chains`).toBeGreaterThanOrEqual(5);
     expect(main.map((o) => o[0]), 'a tie in key order').toEqual([...main].sort((a, b) => b[2] - a[2] || a[0].localeCompare(b[0])).map((o) => o[0]));
     expect(main.map((o) => o[2]), 'most chains first').toEqual([...main.map((o) => o[2])].sort((a, b) => b - a));

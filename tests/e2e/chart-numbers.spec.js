@@ -1,7 +1,7 @@
 // One number for one thing (0.7.17): the Share texts of the milestones charts (fig-since, fig-years, fig-run) and of the milestones
 // page say what data/chains.json says, computed here on its own: listed chains at stage 4 or 5, pq_mainnet_since, the data date as "today".
 const { test, expect } = require('./helpers');
-const RAW = require('../../data/chains.json').chains.filter((c) => !(c.listing && c.listing.status === 'watch'));
+const RAW = require('../../data/chains.json').chains.filter(require('./listing-rule').isListed);
 const ASOF = require('../../data/release.json').published_on;
 
 test('The milestones and the chart Share texts agree with the data, in both languages', async ({ page, u, lang }) => {

@@ -386,7 +386,7 @@ def _facts(lang, rel, d, ctx):
         return f, {'years': [[y, sum(1 for v in dated if year(v) <= y)] for y in range(year(dated[0]), now + 1)] if dated else []}
     if page == 'changes' and d.get('issue'):
         c = next(x for x in d['changes'] if x['slug'] == d['issue'])
-        ids = [i for i in dict.fromkeys((x.get('id') or x.get('chain')) if isinstance(x, dict) else x for x in c.get('chains') or []) if i and i in by]  # a chain under watch has no card icon
+        ids = [i for i in dict.fromkeys((x.get('id') or x.get('chain')) if isinstance(x, dict) else x for x in c.get('chains') or []) if i and i in by]  # a chain pending listing has no card icon
         return {'t': 'iss', 'd': c['date'], 'n': len(ids), 'v': c.get('version', '')}, {'ids': ids[:GRID_MAX]}  # v: two issues on one day can count the same chains; the data version tells their texts apart
     if page == 'changes':
         ids = list(dict.fromkeys(x['id'] for x in ctx['stage90'] if x['to'] > x['from']))

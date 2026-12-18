@@ -35,8 +35,8 @@ import embeds as E  # noqa: E402
 O = B.ORIGIN + B.PUBLIC_BASE
 # a sample for the date checks: the two largest chains, chains with a "Corrected" line, stage 0, 4 and 5, and chains whose
 # claims were checked on other days
-# a chain under watch (scripts/listing.py) has a page but no sitemap entry, FAQ or date line: the sample is the listed ones
-_WATCH = {c['id'] for c in json.loads((Path(__file__).resolve().parents[1] / 'data/chains.json').read_text(encoding='utf-8'))['chains'] if (c.get('listing') or {}).get('status') == 'watch'}
+# a chain pending listing (scripts/listing.py) has a page but no sitemap entry, FAQ or date line: the sample is the listed ones
+_WATCH = {c['id'] for c in json.loads((Path(__file__).resolve().parents[1] / 'data/chains.json').read_text(encoding='utf-8'))['chains'] if not __import__('listing').is_listed(c)}
 SAMPLE = tuple(c for c in ('bitcoin', 'ethereum', 'algorand', 'raqcoin', 'qrl', 'kaspa', 'aptos', 'tron', 'thorchain', 'retium') if c not in _WATCH)
 
 

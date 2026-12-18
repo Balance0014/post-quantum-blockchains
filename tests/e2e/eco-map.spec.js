@@ -109,8 +109,8 @@ test.describe('Ecosystem map image', () => {
   });
 });
 
-// a chain under watch (listing.status "watch"; a missing field is listed) is left out of the picture and the comparer's picker, and search labels it
-test('A chain under watch is not in the ecosystem image or the compare picker, and search labels it', async ({ page, u, lang }) => {
+// a chain pending listing (listing.status "watch"; a missing field is listed) is left out of the picture and the comparer's picker, and search labels it
+test('A chain pending listing is not in the ecosystem image or the compare picker, and search labels it', async ({ page, u, lang }) => {
   await page.goto(u('compare/?c=bitcoin,ethereum'));
   const r = await page.evaluate(() => {
     const before = ecoFacts(), id = D.chains.find((c) => c.id === 'solana').id;
@@ -126,7 +126,7 @@ test('A chain under watch is not in the ecosystem image or the compare picker, a
   // the dialog's row carries the label
   await page.keyboard.press('ControlOrMeta+KeyK');
   await page.locator('#fd-q').fill('solana');
-  await expect(page.locator('#fd-l .fd-w').first()).toHaveText(lang === 'zh' ? '观察中' : 'Under watch');
+  await expect(page.locator('#fd-l .fd-w').first()).toHaveText(lang === 'zh' ? '待收录' : 'Pending listing');
 });
 
 // two chains with one ticker (QTC: Quantus and QTC Chain) must not read as one project: each shows a short name, at every size

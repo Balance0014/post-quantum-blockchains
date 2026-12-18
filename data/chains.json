@@ -1668,7 +1668,7 @@
     "view_url": "https://livenet.xrpl.org/"
    },
    "code": {
-    "repo": "XRPLF/rippled"
+    "repo": "XRPLF/xrpld"
    },
    "last_reviewed": "2026-12-09",
    "basis_parts": [
@@ -3443,6 +3443,7 @@
   },
   {
    "id": "starknet",
+   "avail": "contract",
    "name": "Starknet",
    "zh_name": null,
    "aliases": [],
@@ -4380,6 +4381,135 @@
     "end": "2026-12-02T10:03:15Z",
     "source": "X API recent counts via Grok, query (raqcoin OR \"RAQ coin\" OR #raqcoin) -is:retweet"
    },
+   "sig_sets": [
+    {
+     "scheme": "Rainbow",
+     "family": "multivariate",
+     "params": "Rainbow(16,72,8,48)",
+     "param_std": false,
+     "track": "dropped",
+     "role": "default",
+     "since": {
+      "en": "Block 267,120 (2023-02-01 per the explorer)",
+      "zh": "第 267,120 个区块（据区块浏览器为 2023-02-01）"
+     },
+     "break": null,
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L179"
+    },
+    {
+     "scheme": "Rainbow",
+     "family": "multivariate",
+     "params": "Rainbow(256,104,8,64)",
+     "param_std": false,
+     "track": "dropped",
+     "role": "selectable",
+     "since": {
+      "en": "Block 267,120 (2023-02-01 per the explorer)",
+      "zh": "第 267,120 个区块（据区块浏览器为 2023-02-01）"
+     },
+     "break": null,
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L187"
+    },
+    {
+     "scheme": "Rainbow",
+     "family": "multivariate",
+     "params": "Rainbow(256,148,8,96)",
+     "param_std": false,
+     "track": "dropped",
+     "role": "selectable",
+     "since": {
+      "en": "Block 267,120 (2023-02-01 per the explorer)",
+      "zh": "第 267,120 个区块（据区块浏览器为 2023-02-01）"
+     },
+     "break": null,
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L195"
+    },
+    {
+     "scheme": "UOV",
+     "family": "multivariate",
+     "params": "UOV(256,112,44)",
+     "param_std": false,
+     "track": "round3",
+     "role": "selectable",
+     "since": {
+      "en": "Block 267,120 (2023-02-01 per the explorer)",
+      "zh": "第 267,120 个区块（据区块浏览器为 2023-02-01）"
+     },
+     "break": null,
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L163"
+    },
+    {
+     "scheme": "UOV",
+     "family": "multivariate",
+     "params": "UOV(256,184,72)",
+     "param_std": false,
+     "track": "round3",
+     "role": "selectable",
+     "since": {
+      "en": "Block 267,120 (2023-02-01 per the explorer)",
+      "zh": "第 267,120 个区块（据区块浏览器为 2023-02-01）"
+     },
+     "break": null,
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L167"
+    },
+    {
+     "scheme": "UOV",
+     "family": "multivariate",
+     "params": "UOV(256,244,96)",
+     "param_std": false,
+     "track": "round3",
+     "role": "selectable",
+     "since": {
+      "en": "Block 267,120 (2023-02-01 per the explorer)",
+      "zh": "第 267,120 个区块（据区块浏览器为 2023-02-01）"
+     },
+     "break": null,
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L171"
+    },
+    {
+     "scheme": "Rainbow + UOV",
+     "family": "multivariate",
+     "params": "Rainbow(256,148,8,96) + UOV(256,244,96)",
+     "param_std": false,
+     "track": "var",
+     "role": "selectable",
+     "since": {
+      "en": "Block 267,120 (2023-02-01 per the explorer)",
+      "zh": "第 267,120 个区块（据区块浏览器为 2023-02-01）"
+     },
+     "break": null,
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L207",
+     "note": {
+      "en": "Listed in the public configuration table (config 513) as one key that signs with both; not tested on chain.",
+      "zh": "列在公开配置表里（配置 513），一把密钥同时用两种方案签名；未在链上测试。"
+     }
+    },
+    {
+     "scheme": "Rainbow",
+     "family": "multivariate",
+     "params": "Rainbow(16,32,32,32)",
+     "param_std": false,
+     "track": "dropped",
+     "role": "legacy",
+     "since": {
+      "en": "Genesis, 2018-06-18",
+      "zh": "创世，2018-06-18"
+     },
+     "break": {
+      "date": "2022-07-07",
+      "url": "https://github.com/mkannwischer/breaking-abc/blob/9bab731ed77727ff1c0b5663b0f89269df25460b/README.md",
+      "note": {
+       "en": "Key recovery published by Beullens (eprint 2022/214); a signature forged for a real ABCMint address on 2022-07-07.",
+       "zh": "Beullens 发表密钥恢复攻击（eprint 2022/214）；2022-07-07 对一个真实 ABCMint 地址伪造出签名。"
+      }
+     },
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L155",
+     "note": {
+      "en": "Still verified with no height condition (key.cpp L112).",
+      "zh": "至今仍被验证，没有高度条件（key.cpp 第 112 行）。"
+     }
+    }
+   ],
    "scheme_label": {
     "rainbow": {
      "en": "Rainbow · non-standard parameters (Rainbow was a NIST round 3 finalist, not selected)",

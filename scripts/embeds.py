@@ -113,10 +113,10 @@ def card_svg(v, names, lang, checked):
             f'<text x="20" y="102" font-size="9.5" fill="#6c6985">{HANDLE} · {REPO_SHORT}</text></g></svg>\n')
 
 
-# A chain under watch (scripts/listing.py) has no stage badge: the same addresses answer with a neutral grey one that says
-# "Under watch" and links to the chain's page. Nothing in it names a stage.
+# A chain pending listing (scripts/listing.py) has no stage badge: the same addresses answer with a neutral grey one that says
+# "Pending listing" and links to the chain's page. Nothing in it names a stage.
 WATCH_BG, WATCH_FG = '#6b6880', '#ffffff'
-WATCH_WORDS = {'en': 'Under watch', 'zh': '观察中'}
+WATCH_WORDS = {'en': 'Pending listing', 'zh': '待收录'}
 REMOVED_WORDS = {'en': 'Removed', 'zh': '已移出'}
 
 
@@ -125,8 +125,8 @@ def watch_label(v, lang, words=None):
     if words is REMOVED_WORDS:
         return (f'{nm}{" " if nm[-1].isascii() else ""}已移出本站。{SITE_ZH}，作者 {HANDLE}（{REPO_SHORT}）' if lang == 'zh'
                 else f'{nm} was removed from the tracker. {SITE_EN} by {HANDLE} ({REPO_SHORT})')
-    return (f'{nm}{" " if nm[-1].isascii() else ""}观察中，尚未正式收录。{SITE_ZH}，作者 {HANDLE}（{REPO_SHORT}）' if lang == 'zh'
-            else f'{nm} is under watch and not listed yet. {SITE_EN} by {HANDLE} ({REPO_SHORT})')
+    return (f'{nm}{" " if nm[-1].isascii() else ""}待收录，尚未正式收录。{SITE_ZH}，作者 {HANDLE}（{REPO_SHORT}）' if lang == 'zh'
+            else f'{nm} is pending listing and not listed yet. {SITE_EN} by {HANDLE} ({REPO_SHORT})')
 
 
 def _watch_svg(left, right, label):
@@ -153,7 +153,7 @@ def watch_short_svg(v, lang, words=WATCH_WORDS):
 def watch_card_svg(v, lang, checked, words=WATCH_WORDS):
     zh = lang == 'zh'
     nm = v['zh_name'] if zh and v.get('zh_name') else v['name']
-    line = ('已移出本站' if zh else 'Removed from the tracker') if words is REMOVED_WORDS else ('观察中，尚未正式收录' if zh else 'Under watch, not listed yet')
+    line = ('已移出本站' if zh else 'Removed from the tracker') if words is REMOVED_WORDS else ('待收录，尚未正式收录' if zh else 'Pending listing, not listed yet')
     date_line = (f'移出于 {v["reviewed"]}' if zh else f'Removed {v["reviewed"]}') if words is REMOVED_WORDS else (f'最近核对 {v["reviewed"]}' if zh else f'Last checked {v["reviewed"]}')
     brand, credit = (SITE_ZH, CREDIT_ZH) if zh else (SITE_EN, CREDIT_EN)
     label = watch_label(v, lang, words) + (f' {date_line}。' if zh else f' {date_line}.')
@@ -176,6 +176,7 @@ def chain_api(v, names_all, checked, version, page, badge, card):
         'stage': v['stage'], 'stage_name': {'en': names_all['en'][v['stage']], 'zh': names_all['zh'][v['stage']]},
         'category': v['category'], 'group': v['group'], 'market_cap_rank': v['rank'],
         'algorithm': v['algo'], 'schemes': [{'scheme': k, 'status': st} for k, st in v['schemes']],
+        **({'signature_sets': v['sig_sets']} if v.get('sig_sets') else {}),
         'coverage': v['cov'], 'migration': (v['mig'] or {}).get('value'), 'audit': (v['audit'] or {}).get('value'),
         'post_quantum_mainnet_since': (v['since'] or {}).get('date'),
         'basis': v['basis'], 'basis_source': v['basis_src'], 'last_reviewed': v['reviewed'],
@@ -187,7 +188,7 @@ def chain_api(v, names_all, checked, version, page, badge, card):
 
 
 def listing_doc(v):
-    """The `listing` field of the API files: {"status": "listed"} or, under watch, since, missing and the note (en, zh)."""
+    """The `listing` field of the API files: {"status": "listed"} or, pending listing, since, missing and the note (en, zh)."""
     L = v.get('listing') or {}
     if L.get('status') != 'watch':
         return {'status': 'listed'}

@@ -2,11 +2,20 @@
 
 Each release opens with a short summary; the details follow.
 
-## Unreleased
+## 0.7.19 — December 18, 2026
+
+**In short**
+- Listing is now three tests: the mainnet produces blocks with public block data, the node code is public, and mainnet has run 90 days in a row. An outside proof, a statement of who is responsible and an audit are no longer requirements; when missing they show as a note on the chain. Eight chains join the main table (Raqcoin, Qbit, Discrete, Dilithion, AERE, Quantaureum, Neptune Privacy, Q-BitX): 96 listed. The rest are "Pending listing" (was "Under watch"), each with what it lacks and the date it can be listed.
+- Nothing is removed automatically: a listed chain leaves only by a person's decision recorded in `data/removed.json`, for no new block in 30 days confirmed on two daily checks, a shutdown announcement, or fraud.
+- Every chain page can carry a table "Signature schemes in use", one row per configuration the chain accepts; Raqcoin has it first.
+- One standard-status vocabulary on every page and export, the NIST track of each scheme; the filters follow NIST's families.
 
 **Details**
 - One standard-status vocabulary on every page and export, the NIST track of each scheme: `std` NIST standard (FIPS 204/205), `sel` NIST-selected with the standard in development (FIPS 206), `hash` NIST stateful hash-based standard (SP 800-208), `round3` round 3 candidate of the additional signatures, `dropped` not selected by NIST, `var` variant or non-standard parameters, `custom` own design, `none`.
 - Renamed: the status "Not a NIST or IETF standard" (`nonstd`, CSV `published_not_standard`) is gone. Rainbow is now `dropped` (CSV `nist_not_selected`); a published scheme with non-standard parameters, such as Raqcoin's UOV, is `var` (CSV `variant_not_reviewed`, unchanged). New CSV values: `nist_round3_candidate`, `nist_not_selected`. Chain JSON `schemes` carries the same keys. SPHINCS+ before FIPS 205 and WOTS+ on its own are `var`, not `sel` or `hash`.
+- Listing: `scripts/listing.py` decides (`BLOCKING = code, mainnet_90d`); the old status words "Under watch" and "Watchlist" are retired. `data/listed-baseline.json` is the previous release's listed set; a test fails if a chain leaves it without an entry in `data/removed.json`.
+- Share lines added for AERE and Q-BitX. Raqcoin always shows among the native chains cut to logos with "+N" (QRL stays).
+- The home page size limit is 3,900 bytes per listed chain plus 2,343 per pending-listing row (the 0.7.17 limit of 3,600 x 109 split by row kind).
 - The home filter row "Algorithm" is "Signature family" in NIST's families; "Network type" is gone (Category says it).
 
 ## 0.7.18 — December 18, 2026
