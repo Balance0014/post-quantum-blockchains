@@ -568,7 +568,7 @@ def validate_chains():
                 b=r.get('break')
                 if b is not None:
                     require(re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(b.get('date'))),f'sig_sets break date: {w}')
-                    https(b.get('url'),f'{w}.break.url'); bilingual(b.get('note'),f'{w}.break.note')
+                    https(b.get('url'),f'{w}.break.url'); require(b.get('url2') is None or str(b['url2']).startswith('https://'),f'break url2 is a link: {w}'); bilingual(b.get('note'),f'{w}.break.note')
         for k,lab in (c.get('flag_label') or {}).items():
             require(k in ('custom','var','noaudit','projdata','broken'),f'flag_label key is an evidence flag (custom, var, noaudit, projdata, broken): {cid}')
             bilingual(lab,f'{cid}.flag_label.{k}')

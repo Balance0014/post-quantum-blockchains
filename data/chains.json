@@ -4806,8 +4806,8 @@
      "break": null,
      "source": "https://github.com/RAQ-coin/Raqcoin/blob/91946b7/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L1746-L1783",
      "note": {
-      "en": "Config 513 in the public configuration table: one key signs with both, and the signature is accepted only if both verify. Not tested on chain.",
-      "zh": "公开配置表里的配置 513：一把密钥同时用两种方案签名，两个都验证通过才被接受。链上未测试。"
+      "en": "Config 513 in the public configuration table: one key signs with both, and the signature is accepted only if both verify. On-chain use not measured.",
+      "zh": "公开配置表里的配置 513：一把密钥同时用两种算法签名，两个都验证通过才被接受。链上是否有人使用未统计。"
      },
      "since_date": "2023-02-01",
      "since_tag": "fork",
@@ -4826,10 +4826,12 @@
      },
      "break": {
       "date": "2022-07-07",
-      "url": "https://github.com/mkannwischer/breaking-abc/blob/9bab731ed77727ff1c0b5663b0f89269df25460b/README.md",
+      "nodate": true,
+      "url": "https://eprint.iacr.org/2022/214",
+      "url2": "https://github.com/mkannwischer/breaking-abc/blob/9bab731ed77727ff1c0b5663b0f89269df25460b/README.md",
       "note": {
-       "en": "Key recovery published by Beullens (eprint 2022/214); a signature forged for a real ABCMint address on 2022-07-07.",
-       "zh": "Beullens 发表密钥恢复攻击（eprint 2022/214）；2022-07-07 对一个真实 ABCMint 地址伪造出签名。"
+       "en": "Broken in 2022: the Beullens paper recovers the private key of this parameter set (about 53 hours on a laptop); on 2022-07-07 a signature was forged for a real ABCMint address with this attack.",
+       "zh": "2022 年被攻破：Beullens 论文恢复出这组参数的私钥（笔记本约 53 小时）；2022-07-07 有人据此伪造了一个真实 ABCMint 地址的签名"
       }
      },
      "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L155",
