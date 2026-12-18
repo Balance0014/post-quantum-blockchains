@@ -1,7 +1,7 @@
-// the per-chain "Signature schemes in use" table (sig_sets): Raqcoin's six configurations plus legacy and mixed, no sideways page scroll
+// the per-chain "Signature algorithms" table (sig_sets): Raqcoin's six configurations plus legacy and mixed, no sideways page scroll
 const { test, expect } = require('./helpers');
 
-test.describe('Signature schemes in use', () => {
+test.describe('Signature algorithms', () => {
   test('Raqcoin lists every configuration and the page does not scroll sideways', async ({ page, u, lang }) => {
     await page.goto(u('chains/raqcoin/'));
     const rows = page.locator('table.sigtab tbody tr.sig-r');
@@ -59,17 +59,19 @@ test('pre-standard versions are named as such, with the exact FIPS number only o
 });
 
 test('every chain with sig_sets shows its table (or the one line when the list is empty), and no Chinese summary ends in an ASCII period', async ({ page, u, lang }) => {
-  const ids = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../../data/chains.json'), 'utf8')).chains.filter((c) => Array.isArray(c.sig_sets)).map((c) => [c.id, c.sig_sets.length]);
+  const ids = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../../data/chains.json'), 'utf8')).chains.filter((c) => Array.isArray(c.sig_sets)).map((c) => [c.id, c.sig_sets.length, c.sig_sets.length > 0 && c.sig_sets.every((r) => ['proposed', 'experimental', 'testnet'].includes(r.role))]);
   expect(ids.length).toBeGreaterThan(20);
-  for (const [id, n] of ids) {
+  for (const [id, n, notLive] of ids) {
     await page.goto(u(`chains/${id}/`));
     if (n === 0) {
       await expect(page.locator('.sigs .sigs-sum'), id).toContainText(lang === 'zh' ? '未找到可核实的签名算法实现' : 'No verifiable signature implementation found');
       continue;
     }
+    await expect(page.locator('h3#d-sigs'), id).toHaveText(lang === 'zh' ? '签名算法明细' : 'Signature algorithms');
     await expect(page.locator('table.sigtab'), id).toBeVisible();
     expect(await page.locator('table.sigtab tr.sig-r').count(), id).toBe(n);
     const sum = (await page.locator('.sigs-sum').first().innerText()).trim();
+    if (notLive) expect(sum, id).toContain(lang === 'zh' ? '主网尚未启用' : 'Not enabled on mainnet');
     if (lang === 'zh') expect(sum.endsWith('.'), `${id}: ${sum}`).toBe(false);
     expect(/[.。]$/.test(sum), `${id}: summary ends with a full stop: ${sum}`).toBe(true);
   }

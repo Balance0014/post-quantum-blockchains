@@ -1,4 +1,4 @@
-// the Share buttons of a chain page's "Signature schemes in use" and "Progress" sections (12-18): a link to the section, and an image
+// the Share buttons of a chain page's "Signature algorithms" and "Progress" sections (12-18): a link to the section, and an image
 // drawn in the browser (cards.js, job.rows); they sit beside the section title, also on a phone
 const { test, expect } = require('./helpers');
 

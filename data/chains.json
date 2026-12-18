@@ -1400,7 +1400,7 @@
     "en": "There is no post-quantum option at the protocol level.",
     "zh": "协议层没有抗量子选项。"
    },
-   "agility": "unknown",
+   "agility": "fork",
    "note": {
     "en": "BEP-736 was rewritten on 2026-12-17, and the matching bsc code shipped in v1.8.3; the Hooke fork reaches the Chapel testnet on 2026-12-21 and has no mainnet date. BEP-575 (Falcon) was closed without merging on 2026-12-14. The migration study does not say whether its tests ran on a private testbed or a public network. New L1 is a separate chain, not BSC, and we did not confirm its Devnet-3 launch.",
     "zh": "BEP-736 在 2026-12-17 改写，对应的 bsc 代码已随 v1.8.3 发布；Hooke 分叉定于 2026-12-21 在 Chapel 测试网激活，主网没有日期。BEP-575（Falcon）已于 2026-12-14 关闭。迁移研究没有说明测试环境；New L1 是另一条链，不是 BSC，我们没有确认其 Devnet-3 上线。"
@@ -1722,7 +1722,11 @@
       "zh": "预编译 0x72。"
      }
     }
-   ]
+   ],
+   "agility_note": {
+    "en": "Needs a hard fork set by a BEP (BEP-736, Hooke fork).",
+    "zh": "需通过 BEP 硬分叉启用（BEP-736，Hooke 分叉）。"
+   }
   },
   {
    "id": "xrp-ledger",
@@ -1775,7 +1779,7 @@
     "en": "There is no post-quantum option on mainnet.",
     "zh": "主网上没有抗量子选项。"
    },
-   "agility": "unknown",
+   "agility": "fork",
    "note": {
     "en": "No post-quantum XLS proposal from the core developers exists in XRPLF/XRPL-Standards as of the check date.",
     "zh": "截至核对日，XRPLF/XRPL-Standards 中没有核心开发者提出的抗量子 XLS 提案。"
@@ -2051,7 +2055,11 @@
       "zh": "依据一份 BIP 草案，没有提交过 NIST；每个账户 32 次有状态签名。"
      }
     }
-   ]
+   ],
+   "agility_note": {
+    "en": "Needs an amendment voted by validators; the code is in an experimental branch.",
+    "zh": "需通过验证者投票的修正案（amendment）启用；代码还在实验分支里。"
+   }
   },
   {
    "id": "solana",
@@ -2086,7 +2094,7 @@
     "en": "Nothing post-quantum at the protocol level. Third-party open-source vault code that locks SOL behind hash-based one-time signatures exists (blueshift-gg/solana-winternitz-vault); it is not a Solana feature and is not counted.",
     "zh": "协议层暂无。有第三方开源的保险库代码，用基于哈希的一次性签名锁定 SOL，但这不是 Solana 的官方功能，不计入阶段。"
    },
-   "agility": "unknown",
+   "agility": "fork",
    "note": {
     "en": "Project Eleven's post-quantum testnet could not be confirmed as a public Solana testnet.",
     "zh": "无法确认 Project Eleven 的抗量子测试网是 Solana 的公共测试网。"
@@ -2399,7 +2407,11 @@
       "zh": "类型化交易签名者；状态 Idea，还没有功能开关。Falcon-512 提案 SIMD-0461 已于 2026-06-17 关闭，未合并。"
      }
     }
-   ]
+   ],
+   "agility_note": {
+    "en": "Needs a SIMD proposal and a feature gate; SIMD-0759 is at the idea stage.",
+    "zh": "需通过 SIMD 提案和功能开关（feature gate）启用；SIMD-0759 还在设想阶段。"
+   }
   },
   {
    "id": "tron",
@@ -2445,7 +2457,7 @@
     "en": "Not on mainnet. On the Nile testnet, Falcon-512 signatures are switched on; ML-DSA-44 is implemented but not yet switched on.",
     "zh": "主网暂无。Nile 测试网已启用 Falcon-512 签名；ML-DSA-44 已实现，尚未启用。"
    },
-   "agility": "unknown",
+   "agility": "fork",
    "note": {
     "en": "The mainnet API shows no post-quantum parameter on 2026-12-16, and the latest mainnet release (v4.8.2.4) has none. The code is merged only on the unreleased release_post_quantum branch.",
     "zh": "2026-12-16 主网接口里没有抗量子参数，最新主网版本（v4.8.2.4）也没有。代码只合并在未发布的 release_post_quantum 分支上。"
@@ -2731,7 +2743,11 @@
       "zh": "TIP-899 把 SLH-DSA 排除在本轮之外。"
      }
     }
-   ]
+   ],
+   "agility_note": {
+    "en": "Needs a TIP and a committee proposal; the Nile testnet has one for Falcon-512.",
+    "zh": "需通过 TIP 和委员会提案启用；Nile 测试网已有一个针对 Falcon-512 的提案。"
+   }
   },
   {
    "id": "hyperliquid",
@@ -3461,7 +3477,7 @@
     "en": "Nothing that protects funds. The experimental post-quantum \"commitments\" written into OP_RETURN outputs are consensus-neutral by design, so coins are still spent with ECDSA alone.",
     "zh": "没有能保护资金的功能。写入 OP_RETURN 的实验性抗量子「承诺」按设计不改变共识，币仍只靠 ECDSA 签名保护。"
    },
-   "agility": "unknown",
+   "agility": "fork",
    "note": {
     "en": "The draft states it \"can be adapted to a DIP process if/when a formal DIP track is preferred\". Until it enters the dogecoin/dips track, it counts as a draft (stage 1), not a merged proposal. Dogecoin is merge-mined with Litecoin.",
     "zh": "草案称，如果日后更倾向于走正式的 DIP 流程，它「可以改写为 DIP」。在进入 dogecoin/dips 之前，它只算草案（阶段 1），不算已合并的提案。狗狗币与莱特币联合挖矿。"
@@ -3628,7 +3644,11 @@
       "zh": "一个第三方门限与分层确定性变体的实验性移植，没有第三方审计；Raccoon 是 NIST 附加签名第 1 轮候选，没有进入下一轮。共识不验证。"
      }
     }
-   ]
+   ],
+   "agility_note": {
+    "en": "Needs a consensus change; there is no BIP or DIP yet, only a draft.",
+    "zh": "需通过共识规则变更启用；目前只有草案，还没有 BIP 或 DIP。"
+   }
   },
   {
    "id": "monero",
@@ -5302,8 +5322,8 @@
     "grade": "official"
    },
    "algo": {
-    "en": "WOTS+ (hash-based, one-time)",
-    "zh": "WOTS+（哈希，一次性签名）"
+    "en": "WOTS+ one-time signatures (SHA-256, n=32, w=16, 2,144-byte signature); not a NIST standard on its own",
+    "zh": "WOTS+ 一次性签名（SHA-256，n=32，w=16，签名 2,144 字节）；单独使用并非 NIST 标准"
    },
    "algo_chips": [
     "wots"
@@ -5421,7 +5441,28 @@
      "zh": "节点代码（WOTS+ 签名）"
     },
     "supports": "Pinned node implementation, which signs transfers with WOTS+ one-time signatures."
-   }
+   },
+   "sig_sets": [
+    {
+     "scheme": "WOTS+",
+     "family": "hash",
+     "params": "SHA-256, n=32, w=16, 2144 B",
+     "param_std": false,
+     "track": "var",
+     "role": "default",
+     "since": {
+      "en": "Mainnet since 2018-06",
+      "zh": "主网自 2018-06 起"
+     },
+     "since_date": "2018-06-25",
+     "since_tag": "genesis",
+     "source": "https://github.com/mochimodev/mochimo/blob/bbbaceabe5c21b5d8a094cf34c050d28e4ae93f4/src/wots.h#L30-L36",
+     "note": {
+      "en": "One-time: each spend moves the change to a fresh address. Derived from the XMSS reference code with a Mochimo-specific encoding; byte compatibility with RFC 8391 is not confirmed.",
+      "zh": "一次性：每次花费都要把找零转到新地址。源自 XMSS 参考代码，编码为 Mochimo 专用格式；是否与 RFC 8391 字节兼容未确认。"
+     }
+    }
+   ]
   },
   {
    "id": "qrl",
@@ -5455,11 +5496,13 @@
     "grade": "primary"
    },
    "algo": {
-    "en": "XMSS (hash-based, stateful)",
-    "zh": "XMSS（哈希，有状态）"
+    "en": "XMSS, QRL-specific non-standard parameters (n=32, w=16, even tree heights 4 to 30, SHAKE-128 by default; not the RFC 8391 or SP 800-208 sets)",
+    "zh": "XMSS，QRL 的非标准参数（n=32、w=16、树高为 4 到 30 的偶数、默认 SHAKE-128；不是 RFC 8391 或 SP 800-208 的标准参数）"
    },
    "algo_chips": [
-    "xmss"
+    "xmss",
+    "nonstd",
+    "fips204"
    ],
    "consensus": {
     "en": "Proof of Work (PoW)",
@@ -5829,7 +5872,64 @@
      "zh": "节点代码：XMSS"
     },
     "supports": "XMSS implementation used by QRL 1.x accounts, with its hash choices."
-   }
+   },
+   "sig_sets": [
+    {
+     "scheme": "XMSS",
+     "family": "hash",
+     "params": "n=32, w=16, h=4-30, SHAKE-128",
+     "param_std": false,
+     "track": "var",
+     "role": "default",
+     "since": {
+      "en": "Mainnet since 2018-06",
+      "zh": "主网自 2018-06 起"
+     },
+     "since_date": "2018-06-26",
+     "since_tag": "genesis",
+     "source": "https://github.com/theQRL/QRL/blob/0c2b205d3798a72e84ec4ddd9f8d8fa9ea17df9b/src/qrl/cli.py#L247",
+     "note": {
+      "en": "QRL-specific XMSS that predates RFC 8391 and SP 800-208; SHAKE-128 is the wallet default (tree height 12).",
+      "zh": "QRL 自己的 XMSS，早于 RFC 8391 和 SP 800-208；钱包默认 SHAKE-128（树高 12）。"
+     }
+    },
+    {
+     "scheme": "XMSS",
+     "family": "hash",
+     "params": "n=32, w=16, SHA2-256/SHAKE-256",
+     "param_std": false,
+     "track": "var",
+     "role": "selectable",
+     "since": {
+      "en": "Mainnet since 2018-06",
+      "zh": "主网自 2018-06 起"
+     },
+     "since_date": "2018-06-26",
+     "since_tag": "genesis",
+     "source": "https://github.com/theQRL/QRL/blob/0c2b205d3798a72e84ec4ddd9f8d8fa9ea17df9b/docs/misc/address.md#L31",
+     "note": {
+      "en": "The hash function is set in the address descriptor.",
+      "zh": "哈希函数写在地址描述符里。"
+     }
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-87 (2592 B, 4627 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "testnet",
+     "since": {
+      "en": "QRL 2.0 testnet V2, 2026 Q1",
+      "zh": "QRL 2.0 测试网 V2，2026 年第一季度"
+     },
+     "source": "https://github.com/theQRL/go-qrl/blob/7fc537503648d6008f36ab9a8e34bd8ced1c2733/crypto/pqcrypto/crypto.go#L40",
+     "note": {
+      "en": "QRL 2.0 has no mainnet date. SPHINCS+-256s and Falcon-1024 exist only as library code.",
+      "zh": "QRL 2.0 没有主网日期。SPHINCS+-256s 和 Falcon-1024 只是库代码。"
+     }
+    }
+   ]
   },
   {
    "id": "tidecoin",
@@ -7857,12 +7957,12 @@
     "zh": "比特币现金开发者自行发布的草案 CHIP-2026-06（v0.3）提议加入 secp256k1 与 SLH-DSA-SHA2-128s 的混合签名，目前没有节点版本包含它。"
    },
    "algo": {
-    "en": "None at protocol level. Draft CHIP-2026-06 proposes a hybrid of secp256k1 and SLH-DSA-SHA2-128s; third-party Quantumroot vaults use LM-OTS (RFC 8554).",
-    "zh": "协议层暂无。CHIP-2026-06 草案提议 secp256k1 与 SLH-DSA-SHA2-128s 的混合签名；第三方 Quantumroot 金库合约用 LM-OTS（RFC 8554）。"
+    "en": "None at protocol level. Draft CHIP-2026-06 proposes a hybrid that needs both a secp256k1 and an SLH-DSA-SHA2-128s signature (FIPS 205 parameters); third-party Quantumroot vault contracts verify RFC 8554 LM-OTS signatures (SHA-256, w=4) in the script.",
+    "zh": "协议层暂无。CHIP-2026-06 草案提议混合签名，要求同时给出 secp256k1 和 SLH-DSA-SHA2-128s 两个签名（FIPS 205 标准参数）；第三方 Quantumroot 金库合约在脚本里验证 RFC 8554 的 LM-OTS 签名（SHA-256，w=4）。"
    },
    "algo_chips": [
-    "sphincs",
-    "falcon"
+    "fips205",
+    "nonstd"
    ],
    "consensus": {
     "en": "Proof of Work (PoW)",
@@ -7872,7 +7972,7 @@
     "en": "No protocol-level post-quantum signature. Holders can lock coins in third-party Quantumroot vault contracts, which add a hash-based LM-OTS spending path next to the normal Schnorr key.",
     "zh": "协议层没有抗量子签名。持币人可以把币放进第三方 Quantumroot 金库合约：在普通 Schnorr 密钥之外，多一条基于哈希的 LM-OTS 花费路径。"
    },
-   "agility": "unknown",
+   "agility": "fork",
    "note": {
     "en": "Quantumroot is unaudited third-party code. Its author advised in December 2025 against putting real funds in it before an audited wallet exists, and the Electron Cash plugin asks users to stick to small amounts.",
     "zh": "Quantumroot 是未经审计的第三方代码。作者 2025 年 12 月表示，在有经过审计的钱包之前不宜存入真实资金；Electron Cash 插件也提示只用小额。"
@@ -8031,7 +8131,50 @@
      "label": "Prototype Electron Cash plugin for Quantumroot vaults (third party; unaudited)",
      "url": "https://github.com/fyookball/quantumroot-plugin"
     }
-   ]
+   ],
+   "sig_sets": [
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "SLH-DSA-SHA2-128s (32 B, 7856 B)",
+     "param_std": true,
+     "basis": "FIPS 205",
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "CHIP v0.1 2026-06-10; v0.3 2026-12-15",
+      "zh": "CHIP v0.1 2026-06-10；v0.3 2026-12-15"
+     },
+     "since_date": "2026-06-10",
+     "source": "https://gitlab.com/mainnet-pat/chip-2026-06-generic-sigs/-/blob/a1f52fd11ad1a080aa5758949596120e30d8bf1a/README.md#L15",
+     "note": {
+      "en": "Needs a secp256k1 signature as well; SLH-DSA alone is not allowed. A prototype sits in a BCHN fork branch; the target is chipnet 2027-11 and mainnet 2028-05.",
+      "zh": "同时需要 secp256k1 签名，不允许单独使用 SLH-DSA。原型在 BCHN 的一个分叉分支里；目标是 2027-11 上 chipnet、2028-05 上主网。"
+     }
+    },
+    {
+     "scheme": "LM-OTS",
+     "family": "hash",
+     "params": "SHA-256, n=32, w=4, p=67, 2144 B",
+     "param_std": false,
+     "track": "var",
+     "role": "testnet",
+     "since": {
+      "en": "Chipnet demo 2025-11; mainnet building blocks 2026-05-15",
+      "zh": "chipnet 演示 2025-11；主网积木 2026-05-15"
+     },
+     "since_date": "2025-11-20",
+     "source": "https://github.com/bitjson/quantumroot/blob/4c512ad16c04aac68defd99ae8e4afd742c06196/readme.md#L3-L5",
+     "note": {
+      "en": "Third-party Quantumroot vault contracts only, not the protocol. RFC 8554 one-time signature without the LMS tree. Shown on the test network; mainnet use is not confirmed.",
+      "zh": "只有第三方 Quantumroot 金库合约用，协议本身不用。RFC 8554 的一次性签名，不带 LMS 树。演示在测试网上，主网上是否有人用未确认。"
+     }
+    }
+   ],
+   "agility_note": {
+    "en": "Needs a CHIP and a network upgrade; the draft has target dates in 2027 and 2028.",
+    "zh": "需通过 CHIP 和网络升级启用；草案的目标日期在 2027 年和 2028 年。"
+   }
   },
   {
    "id": "litecoin",
@@ -8497,11 +8640,12 @@
     "zh": "Dash 官方计划（2026-12-05）目标是 Core 25.0 给主节点加 ML-DSA 密钥、25.1 加新地址类型；代码只合并、尚未激活，尚无发布版本。"
    },
    "algo": {
-    "en": "None yet (plan: ML-DSA for masternodes, then new address types)",
-    "zh": "暂无（计划：主节点用 ML-DSA，之后加入新地址类型）"
+    "en": "None yet. Draft plan: ML-DSA-65 masternode keys (Core 25.0 target), then ML-DSA-65 and SLH-DSA-SHA2-128s output scripts (25.1 target); a non-post-quantum BLS24-509 key is added for quorums.",
+    "zh": "暂无。草案计划：主节点用 ML-DSA-65 密钥（目标 Core 25.0），之后加入 ML-DSA-65 与 SLH-DSA-SHA2-128s 输出脚本（目标 25.1）；另为仲裁组加入一种并非抗量子的 BLS24-509 密钥。"
    },
    "algo_chips": [
-    "fips204"
+    "fips204",
+    "fips205"
    ],
    "consensus": {
     "en": "Proof of Work (PoW)",
@@ -8511,7 +8655,7 @@
     "en": "Nothing post-quantum at the protocol level, on either the Core chain or Dash Platform.",
     "zh": "Core 链和 Dash Platform 在协议层都没有抗量子选项。"
    },
-   "agility": "unknown",
+   "agility": "fork",
    "note": {
     "en": "The plan covers DASH on the Core chain, but nothing is released or active. The earlier Platform pull request covers Dash Platform identities only.",
     "zh": "计划涵盖 Core 链上的 DASH，但尚无发布或激活的内容。此前的 Platform PR 只涉及 Dash Platform 的身份。"
@@ -8631,7 +8775,86 @@
      "source_url": "https://github.com/dashpay/dips",
      "nothing_found": true
     }
-   ]
+   ],
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Draft DIP; target Core 25.0, January 2027",
+      "zh": "DIP 草案；目标 Core 25.0，2027 年 1 月"
+     },
+     "since_date": "2026-12-05",
+     "source": "https://github.com/dashpay/dips/blob/6036ce58ca0d440f3c681a7b57d02fc9f53b4db5/dip-pq-masternode-keys.md#L55",
+     "note": {
+      "en": "Masternode owner, voting and operator keys. Only the deployment switch is merged (never active); the code is in open pull requests.",
+      "zh": "主节点的所有者、投票和运营者密钥。已合并的只有部署开关（永不激活）；代码还在未合并的 PR 里。"
+     }
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Draft DIP-202; target Core 25.1, February 2027",
+      "zh": "DIP-202 草案；目标 Core 25.1，2027 年 2 月"
+     },
+     "since_date": "2026-12-05",
+     "source": "https://github.com/dashpay/dips/blob/058f4148765c8da6785a1fad5e4b355ed17ba232/dip-pq-outputs.md#L99",
+     "note": {
+      "en": "Script check for user outputs, gated on a deployment that is never active.",
+      "zh": "用户输出的脚本验签，由一个永不激活的部署开关控制。"
+     }
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "SLH-DSA-SHA2-128s (32 B, 7856 B)",
+     "param_std": true,
+     "basis": "FIPS 205",
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Draft DIP-202; target Core 25.1, February 2027",
+      "zh": "DIP-202 草案；目标 Core 25.1，2027 年 2 月"
+     },
+     "since_date": "2026-12-05",
+     "source": "https://github.com/dashpay/dips/blob/058f4148765c8da6785a1fad5e4b355ed17ba232/dip-pq-outputs.md#L100",
+     "note": {
+      "en": "Script check for user outputs; the library is an open pull request.",
+      "zh": "用户输出的脚本验签；库代码是未合并的 PR。"
+     }
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Merged into v5.2-dev, 2026-12-02",
+      "zh": "已合并进 v5.2-dev，2026-12-02"
+     },
+     "since_date": "2026-12-02",
+     "source": "https://github.com/dashpay/platform/pull/6354",
+     "note": {
+      "en": "Dash Platform identities only; in the development branch, not in a release.",
+      "zh": "只用于 Dash Platform 的身份；在开发分支里，不在任何发布版本中。"
+     }
+    }
+   ],
+   "agility_note": {
+    "en": "Needs a deployment switch set by DIPs; the switches are merged but never active.",
+    "zh": "需通过 DIP 定义的部署开关启用；开关已合并，但永不激活。"
+   }
   },
   {
    "id": "kaspa",
@@ -11327,7 +11550,8 @@
     "zh": "ML-DSA-65（FIPS 204）"
    },
    "algo_chips": [
-    "fips204"
+    "fips204",
+    "fips205"
    ],
    "consensus": {
     "en": "Delegated Proof of Stake (DPoS) · Mysticeti",
@@ -11726,7 +11950,46 @@
     "name": "Sui TypeScript SDK: ML-DSA-65 keypair (keypairs/mldsa65)",
     "zh": "Sui TypeScript SDK：ML-DSA-65 密钥对（keypairs/mldsa65）",
     "url": "https://github.com/MystenLabs/ts-sdks/tree/9aaaf7e1801b4160bf1231f127785de495895851/packages/sui/src/keypairs/mldsa65"
-   }
+   },
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "selectable",
+     "since": {
+      "en": "Mainnet protocol 145, epoch 1336, 2026-12-09",
+      "zh": "主网协议 145，纪元 1336，2026-12-09"
+     },
+     "since_date": "2026-12-09",
+     "since_tag": "fork",
+     "source": "https://github.com/MystenLabs/sui/blob/835949e722e1b478caad84e38974cbd5c70d0cb5/crates/sui-protocol-config/src/lib.rs#L872-L880",
+     "note": {
+      "en": "Opt-in beside the classical schemes. As a multisig member it works only in the upgraded format; the legacy format rejects it.",
+      "zh": "与传统方案并存，自愿选用。作为多签成员只能用在新版格式里，旧版格式会拒收。"
+     }
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "SLH-DSA-SHA2-128s (32 B, 7856 B)",
+     "param_std": true,
+     "basis": "FIPS 205",
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Project target: first half of 2027",
+      "zh": "项目目标：2027 年上半年"
+     },
+     "source": "https://github.com/MystenLabs/fastcrypto/tree/d79dac236671980f20308b621b15264a4fa2ec16",
+     "note": {
+      "en": "Planned for Move smart-contract vaults only; the library has no top-level FIPS 205 API yet.",
+      "zh": "只计划用于 Move 智能合约金库；库里还没有顶层的 FIPS 205 接口。"
+     }
+    }
+   ]
   },
   {
    "id": "hedera",
@@ -12147,8 +12410,8 @@
    "stage": 1,
    "stage_label": "Research",
    "algo": {
-    "en": "ML-DSA-65 (FIPS 204), supported since Canton 3.7.7, not the default",
-    "zh": "ML-DSA-65（FIPS 204），自 Canton 3.7.7 起受支持，不是默认方案"
+    "en": "ML-DSA-65 (FIPS 204, standard parameters), generally available since Canton 3.7.7; not compatible with the experimental version in earlier builds; not the default",
+    "zh": "ML-DSA-65（FIPS 204，标准参数），自 Canton 3.7.7 起正式可用；与早期版本里的实验版本不兼容；不是默认方案"
    },
    "algo_chips": [
     "fips204"
@@ -12161,10 +12424,10 @@
     "en": "Not confirmed on the public network. Parties holding CC sign with elliptic-curve keys (Ed25519 by default); external parties can sign with ML-DSA-65 from 3.7.7.",
     "zh": "公共网络上尚未得到确认。持有 CC 的参与方用椭圆曲线密钥签名（默认 Ed25519）；从 3.7.7 起，外部参与方可用 ML-DSA-65 签名。"
    },
-   "agility": "unknown",
+   "agility": "fork",
    "note": {
-    "en": "ML-DSA-65 is not the default scheme. The activation dates are the Foundation's schedule, not confirmed by us, and shown without a rating.",
-    "zh": "ML-DSA-65 不是默认方案。激活日期是基金会的排期，我们尚未核实，只展示、不评级。"
+    "en": "On 2026-12-19 the Foundation plans an upgrade that makes the global synchronizer require nodes to support ML-DSA-65. Keys stay Ed25519 or elliptic-curve until a holder or node rotates them. We have not confirmed the DevNet (14 Dec) or TestNet (15 Dec) steps.",
+    "zh": "基金会计划 2026-12-19 通过升级让全局同步器要求各节点支持 ML-DSA-65。持有人或节点自己轮换之前，密钥仍是 Ed25519 或椭圆曲线。DevNet（12-14）和 TestNet（12-15）两步我们没有核实。"
    },
    "four": {
     "today": {
@@ -12370,7 +12633,31 @@
      "url": "https://x.com/CantonNetwork/status/2132920628433047966",
      "checked": "2026-12-16"
     }
-   ]
+   ],
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "testnet",
+     "since": {
+      "en": "Release 3.7.7, 2026-12-08",
+      "zh": "3.7.7 版，2026-12-08"
+     },
+     "since_date": "2026-12-08",
+     "source": "https://github.com/digital-asset/canton/blob/3694e3fb1cbb003008975ad4084381003e6e1af9/community/base/src/main/scala/com/digitalasset/canton/crypto/Signing.scala#L1018",
+     "note": {
+      "en": "Generally available per the release notes, not the default; use on public networks is not confirmed. The public repository cannot confirm the release code. Incompatible with the experimental version of earlier builds.",
+      "zh": "据发布说明已正式可用，不是默认方案；公共网络上是否有人使用未确认。公开代码仓无法核对该版本的代码。与早期版本里的实验版本不兼容。"
+     }
+    }
+   ],
+   "agility_note": {
+    "en": "Needs a synchronizer upgrade that requires nodes to support it; planned for 2026-12-19.",
+    "zh": "需通过同步器升级，要求各节点支持；计划 2026-12-19。"
+   }
   },
   {
    "id": "bittensor",
@@ -15773,8 +16060,8 @@
    "stage": 5,
    "stage_label": "Mainnet default",
    "algo": {
-    "en": "ML-DSA-65 (FIPS 204); the project calls it CRYSTALS-Dilithium3",
-    "zh": "ML-DSA-65（FIPS 204）；项目称之为 CRYSTALS-Dilithium3"
+    "en": "ML-DSA-65 (FIPS 204), reference code with project changes; the project calls it CRYSTALS-Dilithium3",
+    "zh": "ML-DSA-65（FIPS 204），参考代码加项目自己的改动；项目称之为 CRYSTALS-Dilithium3"
    },
    "algo_chips": [
     "fips204"
@@ -15949,7 +16236,28 @@
      "zh": "节点代码：Dilithium 参数"
     },
     "supports": "Bundled Dilithium reference parameters, FIPS 204 mode 3 (ML-DSA-65)."
-   }
+   },
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "default",
+     "since": {
+      "en": "Mainnet since 2026-01-28",
+      "zh": "主网自 2026-01-28 起"
+     },
+     "since_date": "2026-01-28",
+     "since_tag": "genesis",
+     "source": "https://github.com/dilithion/dilithion/blob/c4771b50798ef7be7c3bf8d7355187d7f5f417c2/src/script/interpreter.cpp#L106-L111",
+     "note": {
+      "en": "Reference code of the pq-crystals project with project changes (seed-based key generation); no classical path in the source tree. The project calls it CRYSTALS-Dilithium3.",
+      "zh": "代码取自 pq-crystals 参考实现并有项目自己的改动（按种子生成密钥）；源码里没有传统签名路径。项目称其为 CRYSTALS-Dilithium3。"
+     }
+    }
+   ]
   },
   {
    "id": "parano1d",
@@ -16232,11 +16540,13 @@
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "algo": {
-    "en": "Opt-in ML-DSA-44/65/87 (FIPS 204) transactions; Falcon-512 and SLH-DSA-SHA2-128s validator seals",
-    "zh": "可选用的 ML-DSA-44/65/87（FIPS 204）交易；验证者封印用 Falcon-512 和 SLH-DSA-SHA2-128s"
+    "en": "Opt-in ML-DSA-44/65/87 (FIPS 204, standard parameters) transactions; validators seal blocks with original round-3 Falcon-512 and SLH-DSA-SHA2-128s (FIPS 205)",
+    "zh": "可选用的 ML-DSA-44/65/87（FIPS 204，标准参数）交易；验证者封印区块用的是原版第三轮 Falcon-512 和 SLH-DSA-SHA2-128s（FIPS 205）"
    },
    "algo_chips": [
-    "fips204"
+    "fips204",
+    "fips205",
+    "falcon"
    ],
    "consensus": {
     "en": "Proof of Authority (PoA) · QBFT",
@@ -16246,10 +16556,10 @@
     "en": "A holder can move funds to an account created from an ML-DSA key and spend it with type-0x50 transactions that carry no classical signature. Ordinary secp256k1 accounts, the default, still expose their public keys.",
     "zh": "持币人可以把资金转到由 ML-DSA 密钥生成的账户，并用不带经典签名的 0x50 类型交易花费。默认的 secp256k1 普通账户公钥仍会暴露。"
    },
-   "agility": "unknown",
+   "agility": "yes",
    "note": {
-    "en": "All 10 validators are run by the Aere Foundation, no third-party audit is complete, and node-to-node transport still uses secp256k1 (the project's own published limits).",
-    "zh": "10 个验证者全部由 Aere 基金会运营，尚无完成的第三方审计；节点间传输仍使用 secp256k1（项目自己公布的局限）。"
+    "en": "One operator runs all 10 validators and no third-party audit is complete. Since block 31,992,200 (2026-12-17) no consensus message carries an ECDSA signature; node-to-node transport and ordinary accounts still use secp256k1 (the project's own published limits).",
+    "zh": "10 个验证者全部由同一运营方运行，尚无完成的第三方审计。自第 31,992,200 个区块（2026-12-17）起，共识消息不再带 ECDSA 签名；节点间传输和普通账户仍使用 secp256k1（项目自己公布的局限）。"
    },
    "four": {
     "today": {
@@ -16480,7 +16790,99 @@
      "url": "https://x.com/Aerenetwork/status/2133696259911274612",
      "checked": "2026-12-18"
     }
-   ]
+   ],
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "selectable",
+     "since": {
+      "en": "Mainnet block 19,900,000, 2026-09-23",
+      "zh": "主网区块 19,900,000，2026-09-23"
+     },
+     "since_date": "2026-09-23",
+     "since_tag": "fork",
+     "source": "https://git.aere.network/aere-network/aere-research/src/commit/521033258f9292fc7128b11ff42e662de253df00/aips/AIP-20.md",
+     "note": {
+      "en": "Transaction type 0x50, recommended; the account default stays secp256k1.",
+      "zh": "交易类型 0x50，推荐使用；账户默认仍是 secp256k1。"
+     }
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-44 (1312 B, 2420 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "selectable",
+     "since": {
+      "en": "Mainnet block 19,900,000, 2026-09-23",
+      "zh": "主网区块 19,900,000，2026-09-23"
+     },
+     "since_date": "2026-09-23",
+     "since_tag": "fork",
+     "source": "https://git.aere.network/aere-network/aere-research/src/commit/521033258f9292fc7128b11ff42e662de253df00/aips/AIP-20.md"
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-87 (2592 B, 4627 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "selectable",
+     "since": {
+      "en": "Mainnet block 19,900,000, 2026-09-23",
+      "zh": "主网区块 19,900,000，2026-09-23"
+     },
+     "since_date": "2026-09-23",
+     "since_tag": "fork",
+     "source": "https://git.aere.network/aere-network/aere-research/src/commit/521033258f9292fc7128b11ff42e662de253df00/aips/AIP-20.md"
+    },
+    {
+     "scheme": "Falcon",
+     "family": "lattice",
+     "params": "Falcon-512 (897 B)",
+     "param_std": false,
+     "param_tag": "pre",
+     "track": "pre3",
+     "role": "validators",
+     "since": {
+      "en": "Certificates v2, block 17,047,600, 2026-09-04",
+      "zh": "证书 v2，区块 17,047,600，2026-09-04"
+     },
+     "since_date": "2026-09-04",
+     "source": "https://git.aere.network/aere-network/aere-node/src/commit/17c109b6e74eae375b6a4de4576e4735d2953ec8/anchor/consensus/common/src/main/java/org/hyperledger/besu/consensus/common/bft/FalconSealScheme.java#L11",
+     "note": {
+      "en": "Validator seals and anchor certificates; the original round-3 Falcon from Bouncy Castle, not FN-DSA.",
+      "zh": "验证者封印和锚点证书；用的是 Bouncy Castle 的原版第三轮 Falcon，不是 FN-DSA。"
+     }
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "SLH-DSA-SHA2-128s (32 B, 7856 B)",
+     "param_std": true,
+     "basis": "FIPS 205",
+     "track": "std",
+     "role": "validators",
+     "since": {
+      "en": "Seals every 128th block from block 17,225,968",
+      "zh": "自区块 17,225,968 起每 128 个区块封印一次"
+     },
+     "source": "https://git.aere.network/aere-network/aere-node/src/commit/17c109b6e74eae375b6a4de4576e4735d2953ec8/anchor/consensus/common/src/main/java/org/hyperledger/besu/consensus/common/bft/SlhDsaSealScheme.java#L37",
+     "note": {
+      "en": "Validator seals only.",
+      "zh": "只用于验证者封印。"
+     }
+    }
+   ],
+   "agility_note": {
+    "en": "Transaction type 0x50 carries an algorithm id (ML-DSA-44, -65 or -87), so the scheme is chosen per transaction.",
+    "zh": "类型 0x50 的交易带算法编号（ML-DSA-44、-65 或 -87），按笔选择方案。"
+   }
   },
   {
    "id": "qorechain",
@@ -20014,8 +20416,8 @@
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
-    "en": "Seven open merge requests on thornode, from core developer son-of-odin (521 merged into develop since 2020), add ML-DSA-65 accounts and keys; none is merged.",
-    "zh": "thornode 上有七个开放的合并请求，来自核心开发者 son-of-odin（自 2020 年起已有 521 个合入 develop），加入 ML-DSA-65 账户和密钥；均未合并。"
+    "en": "Seven open merge requests on thornode form a post-quantum stack; five add ML-DSA-65 accounts and keys, and none is merged.",
+    "zh": "thornode 上有七个开放的合并请求组成抗量子系列，其中五个加入 ML-DSA-65 账户和密钥，均未合并。"
    },
    "algo": {
     "en": "ML-DSA-65, unmerged",
@@ -20032,10 +20434,10 @@
     "en": "Accounts and vaults still use classical signatures; the ML-DSA-65 accounts exist only in open merge requests.",
     "zh": "账户和金库仍用传统签名；ML-DSA-65 账户只存在于未合并的合并请求中。"
    },
-   "agility": "unknown",
+   "agility": "fork",
    "note": {
-    "en": "Only !5443 targets develop; the other six form a stack on one another. All were updated on 2026-12-15. Core-developer status rests on 521 merged merge requests over more than six years.",
-    "zh": "只有第 5443 号指向 develop，其余六个依次叠在彼此之上。全部在 2026-12-15 有更新。核心开发者的认定依据是六年多来合入的 521 个合并请求。"
+    "en": "Only !5443 targets develop; the other six are stacked on one another. Five touch ML-DSA-65, two harden node transport and key storage. Core-developer status rests on more than 500 merged merge requests over more than six years.",
+    "zh": "只有第 5443 号指向 develop，其余六个依次叠在彼此之上。五个涉及 ML-DSA-65，两个加固节点传输和密钥存储。核心开发者的认定依据是六年多来合入的 500 多个合并请求。"
    },
    "latest_step": {
     "date": "2026-12-03",
@@ -20162,7 +20564,66 @@
      "url": "https://x.com/THORChain/status/2133154567231549652",
      "checked": "2026-12-17"
     }
-   ]
+   ],
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Merge request !5449, 2026-12-03",
+      "zh": "第 5449 号合并请求，2026-12-03"
+     },
+     "since_date": "2026-12-03",
+     "source": "https://gitlab.com/thorchain/thornode/-/merge_requests/5449",
+     "note": {
+      "en": "Opt-in user accounts, off by default behind a governance (Mimir) switch. Not merged.",
+      "zh": "可选的用户账户，默认关闭，要靠治理（Mimir）开关。未合并。"
+     }
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Merge request !5448, 2026-12-03",
+      "zh": "第 5448 号合并请求，2026-12-03"
+     },
+     "since_date": "2026-12-03",
+     "source": "https://gitlab.com/thorchain/thornode/-/merge_requests/5448",
+     "note": {
+      "en": "Validator consensus keys with rotation; off by default. Not merged.",
+      "zh": "验证者共识密钥及轮换；默认关闭。未合并。"
+     }
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Merge request !5445, 2026-12",
+      "zh": "第 5445 号合并请求，2026-12"
+     },
+     "source": "https://gitlab.com/thorchain/thornode/-/merge_requests/5445",
+     "note": {
+      "en": "Key registry for vaults and a CosmWasm check; how a vault would sign with it is not described. Not merged.",
+      "zh": "金库的密钥登记和 CosmWasm 验签；金库怎样用它签名没有说明。未合并。"
+     }
+    }
+   ],
+   "agility_note": {
+    "en": "Needs the merge requests merged and governance (Mimir) switches turned on.",
+    "zh": "需先合并这些合并请求，再靠治理（Mimir）开关启用。"
+   }
   },
   {
    "id": "decred",
@@ -23668,8 +24129,8 @@
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "stage_basis": {
-    "en": "Since the v32 upgrade on 2026-10-28, mainnet accepts ML-DSA-65 account keys, verified by the node's Cosmos SDK code, while secp256k1 stays the default, so holders opt in.",
-    "zh": "2026-10-28 的 v32 升级之后，主网接受 ML-DSA-65 账户密钥，由节点的 Cosmos SDK 代码验证；默认仍是 secp256k1，持币人可自选。"
+    "en": "Since the v32 upgrade on 2026-10-28, mainnet accepts ML-DSA-65 account keys (still so on v34), verified by node code, while secp256k1 stays the default, so holders opt in.",
+    "zh": "2026-10-28 的 v32 升级之后，主网接受 ML-DSA-65 账户密钥（现行 v34 仍接受），由节点代码验证；默认仍是 secp256k1，持币人可自选。"
    },
    "pq_mainnet_since": {
     "date": "2026-10-28",
@@ -23686,7 +24147,8 @@
     "zh": "ML-DSA-65（FIPS 204）账户密钥"
    },
    "algo_chips": [
-    "fips204"
+    "fips204",
+    "fips205"
    ],
    "consensus": {
     "en": "Proof of Stake (PoS) · CometBFT",
@@ -23858,6 +24320,81 @@
      },
      "url": "https://x.com/verona_dev/status/2133593385697194401",
      "checked": "2026-12-18"
+    }
+   ],
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "selectable",
+     "since": {
+      "en": "Mainnet v32, height 24,718,000, 2026-10-28",
+      "zh": "主网 v32，高度 24,718,000，2026-10-28"
+     },
+     "since_date": "2026-10-28",
+     "since_tag": "fork",
+     "source": "https://github.com/cosmos/cosmos-sdk/blob/64fd208a11fb54f7ffdca1a1290c2cfbbc254e49/x/auth/ante/sigverify.go#L593-L594",
+     "note": {
+      "en": "Opt-in beside secp256k1, the default. Mainnet runs v34 and still accepts it.",
+      "zh": "与默认的 secp256k1 并存，自愿选用。主网现为 v34，仍接受。"
+     }
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "Pull request #779, 2026-12",
+      "zh": "PR #779，2026-12"
+     },
+     "source": "https://github.com/burnt-labs/xion/pull/779",
+     "note": {
+      "en": "Validator keys: available by governance but not enabled; all 25 active validators use Ed25519.",
+      "zh": "验证者密钥：可由治理开启但尚未开启；25 个活跃验证者全用 Ed25519。"
+     }
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "PR #786, 2026-12-16",
+      "zh": "PR #786，2026-12-16"
+     },
+     "since_date": "2026-12-16",
+     "source": "https://github.com/burnt-labs/xion/pull/786",
+     "note": {
+      "en": "Smart-account authenticator and a contract-callable check (#780). Open, based on release v36.",
+      "zh": "智能账户验证器，以及合约可调用的验签查询（#780）。未合并，基于 v36 版本。"
+     }
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "SLH-DSA-SHA2-128s (32 B, 7856 B)",
+     "param_std": true,
+     "basis": "FIPS 205",
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "PR #780, 2026-12-15",
+      "zh": "PR #780，2026-12-15"
+     },
+     "since_date": "2026-12-15",
+     "source": "https://github.com/burnt-labs/xion/pull/780",
+     "note": {
+      "en": "Contract-callable check only, not an account signature. Open.",
+      "zh": "只是合约可调用的验签查询，不是账户签名。未合并。"
+     }
     }
    ]
   },

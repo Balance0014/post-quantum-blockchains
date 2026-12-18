@@ -8,7 +8,7 @@ Each release opens with a short summary; the details follow.
 
 - Listing is now three tests: the mainnet produces blocks with public block data, the node code is public, and mainnet has run 90 days in a row. An outside proof, a statement of who is responsible and an audit are no longer requirements; when missing they show as a note on the chain. Eight chains join the main table (Raqcoin, Qbit, Discrete, Dilithion, AERE, Quantaureum, Neptune Privacy, Q-BitX): 96 listed. The rest are "Pending listing" (was "Under watch"), each with what it lacks and the date it can be listed.
 - Nothing is removed automatically: a listed chain leaves only by a person's decision recorded in `data/removed.json`, for no new block in 30 days confirmed on two daily checks, a shutdown announcement, or fraud.
-- Every chain page can carry a table "Signature schemes in use", one row per configuration the chain accepts; Raqcoin has it first.
+- Every chain page can carry a table "Signature algorithms", one row per configuration the chain accepts; Raqcoin has it first.
 - One standard-status vocabulary on every page and export, the NIST track of each scheme; the filters follow NIST's families.
 
 **Details**

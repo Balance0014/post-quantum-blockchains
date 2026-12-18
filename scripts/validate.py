@@ -326,6 +326,10 @@ def validate_chains():
         require(c.get('agility') in ('yes','fork','unknown'),f'agility is one of yes, fork, unknown: {cid}')
         require(c.get('agility_note') is None or (c['agility'] != 'unknown' and isinstance(c['agility_note'],dict)),f'agility_note is {{en, zh}} and goes with a stated value: {cid}')
         if c.get('agility_note'): bilingual(c['agility_note'],f'{cid}.agility_note')
+        rows_ = c.get('sig_sets') or []
+        if rows_ and all(r.get('role') in ('proposed','experimental','testnet') for r in rows_):  # 12-18: nothing live, so the way in is a protocol upgrade, unless a live mechanism is stated
+            en_ = ((c.get('agility_note') or {}).get('en') or '')
+            require(c.get('agility') == 'fork' or 'abstraction' in en_ or 'is a contract' in en_,f'agility is fork when every signature row is a proposal, experimental branch or testnet (or the note shows a live mechanism such as account abstraction): {cid}')
         # 12-18: availability is one of six, derived from the stage unless the entry says `avail` (contract wallets only / validators only)
         av=c.get('avail')
         require(av is None or av in ('contract','validators'),f'avail must be contract or validators (the other four follow from the stage): {cid}')
