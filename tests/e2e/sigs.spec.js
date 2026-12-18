@@ -58,30 +58,37 @@ test('pre-standard versions are named as such, with the exact FIPS number only o
   expect(await page.locator('table.sigtab').innerText()).toContain(lang === 'zh' ? 'NIST 正式标准（FIPS 204）' : 'NIST standard (FIPS 204)');
 });
 
-test('every chain with sig_sets shows its table (or the one line when the list is empty), and no Chinese summary ends in an ASCII period', async ({ page, u, lang }) => {
+test('every chain with sig_sets shows its table (or the one line when the list is empty), and no Chinese summary ends in an ASCII period', async ({ lang }) => {
+  // the built HTML on disk, no browser: 96 pages in a browser ran past 90 s on a phone engine
+  const fs = require('fs'), path = require('path');
+  const root = path.join(process.env.SERVE_DIR || path.join(__dirname, '../../_serve'), 'post-quantum-blockchains', lang === 'zh' ? 'zh' : '', 'chains');
+  const text = (h) => h.replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
   const ids = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../../data/chains.json'), 'utf8')).chains.filter((c) => Array.isArray(c.sig_sets)).map((c) => [c.id, c.sig_sets.length, c.sig_sets.length > 0 && c.sig_sets.every((r) => ['proposed', 'experimental', 'testnet'].includes(r.role))]);
   expect(ids.length).toBeGreaterThan(20);
   for (const [id, n, notLive] of ids) {
-    await page.goto(u(`chains/${id}/`));
+    const html = fs.readFileSync(path.join(root, id, 'index.html'), 'utf8');
+    const sumM = html.match(/<p class="sigs-sum"[^>]*>([\s\S]*?)<\/p>/);
+    expect(sumM, `${id}: no status sentence`).toBeTruthy();
+    const sum = text(sumM[1]);
     if (n === 0) {
-      await expect(page.locator('.sigs .sigs-sum'), id).toContainText(lang === 'zh' ? '未找到可核实的签名算法实现' : 'No verifiable signature implementation found');
+      expect(sum, id).toContain(lang === 'zh' ? '未找到可核实的签名算法实现' : 'No verifiable signature implementation found');
       continue;
     }
-    await expect(page.locator('h3#d-sigs'), id).toHaveText(lang === 'zh' ? '签名算法明细' : 'Signature algorithms');
-    await expect(page.locator('table.sigtab'), id).toBeVisible();
-    expect(await page.locator('table.sigtab tr.sig-r').count(), id).toBe(n);
-    const sum = (await page.locator('.sigs-sum').first().innerText()).trim();
+    expect(text((html.match(/<h3[^>]*id="d-sigs"[^>]*>([\s\S]*?)<\/h3>/) || [])[1] || ''), id).toBe(lang === 'zh' ? '签名算法明细' : 'Signature algorithms');
+    expect(/class="[^"]*\bsigtab\b/.test(html), `${id}: no table`).toBe(true);
+    const rows = [...html.matchAll(/<tr class="sig-r[^"]*"[^>]*>([\s\S]*?)<\/tr>/g)].map((m) => [...m[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((c) => text(c[1])));
+    expect(rows.length, id).toBe(n);
     if (notLive) expect(sum, id).toContain(lang === 'zh' ? '主网尚未启用' : 'Not enabled on mainnet');
     if (lang === 'zh') expect(sum.endsWith('.'), `${id}: ${sum}`).toBe(false);
     expect(/[.。]$/.test(sum), `${id}: summary ends with a full stop: ${sum}`).toBe(true);
     // the 起用 / Since cell (4th column) never shows one date twice, and no track line is an either-or
-    const cells = await page.locator('table.sigtab tr.sig-r td:nth-child(4)').allInnerTexts();
-    for (const t of cells) {
+    for (const r of rows) {
+      const t = r[3] || '';
       const days = t.match(/\d{4}-\d{2}-\d{2}/g) || [];
       expect(new Set(days).size, `${id}: the same date twice in: ${t}`).toBe(days.length);
       for (const day of days) expect(t.replace(/\d{4}-\d{2}-\d{2}/g, '').includes(day.slice(0, 7)), `${id}: the month of ${day} is also written beside it: ${t}`).toBe(false);
+      if (lang === 'zh') expect((r[0] || '').includes('或'), `${id}: a track line with 或: ${r[0]}`).toBe(false);
     }
-    if (lang === 'zh') for (const t of await page.locator('table.sigtab tr.sig-r td:nth-child(1)').allInnerTexts()) expect(t.includes('或'), `${id}: a track line with 或: ${t}`).toBe(false);
   }
 });
 

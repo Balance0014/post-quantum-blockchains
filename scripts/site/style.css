@@ -2577,6 +2577,9 @@ html.bt .rel-rows .rel-r{white-space:normal}
 html.bt .lp-tab .lp-k .ttag{white-space:normal;overflow-wrap:anywhere;max-width:100%}
 html.bt .row-btns .btn{white-space:normal;max-width:100%}
 html.bt .lp-tab .when{white-space:normal}
+html.bt .lp-tab .lp-c{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+html.bt .lp-tab .lp-k{white-space:normal}
+html.bt .frow{flex-wrap:wrap}html.bt .frow .lab{min-width:0}html.bt .fopts{row-gap:8px}
 html.bt .section-h > *{min-width:0}
 html.bt .sc-mark{overflow-wrap:anywhere}
 html.bt h1,html.bt h2,html.bt h3{overflow-wrap:break-word}
