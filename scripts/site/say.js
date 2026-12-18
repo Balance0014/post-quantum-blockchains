@@ -199,6 +199,13 @@ const PQSay = (() => {
     "view-broken": ["用过的参数[已被攻破]", "once used settings that have [since been broken]", "once used settings that have [since been broken]"],
     "view-quiet": ["[一年没有]抗量子新进展", "had [no new step] on quantum resistance in a year", "had [no new step] on quantum resistance in a year"],
     "view-move": ["近三个月[有抗量子新进展]", "took [a new step] on quantum resistance in the last three months", "took [a new step] on quantum resistance in the last three months"],
+    "agility-yes": ["[已具备]密码敏捷性，能换签名算法", "are [crypto-agile]: they can swap the signature algorithm", "is [crypto-agile]: it can swap the signature algorithm"],
+    "agility-fork": ["换签名算法[要靠协议升级]", "need [a protocol upgrade] to change the signature algorithm", "needs [a protocol upgrade] to change the signature algorithm"],
+    "agility-unknown": ["能否换签名算法[还没说明]", "have [not said] whether they can change the signature algorithm", "has [not said] whether it can change the signature algorithm"],
+    "audit-na": ["还[没有抗量子代码]可审计", "have [no quantum-resistant code] to audit yet", "has [no quantum-resistant code] to audit yet"],
+    "audit-unknown": ["的抗量子代码[审计情况不明]", "have quantum-resistant code whose audit status is [unclear]", "has quantum-resistant code whose audit status is [unclear]"],
+    "cov-contract": ["的抗量子签名[只有合约钱包能用]", "have quantum-resistant signatures [only in contract wallets]", "has quantum-resistant signatures [only in contract wallets]"],
+    "mig-noscheme": ["还[没有]可换的抗量子签名方案", "have [no quantum-resistant scheme yet] to switch to", "has [no quantum-resistant scheme yet] to switch to"],
     "audit-none-found": ["的抗量子代码[没找到审计]", "have [no audit we could find] of their quantum-resistant code", "has [no audit we could find] of its quantum-resistant code"],
     "audit-partial": ["的抗量子代码[只审计了一部分]", "have quantum-resistant code that is [only partly audited]", "has quantum-resistant code that is [only partly audited]"],
     "audit-audited": ["的抗量子代码[有审计报告]", "have [an audit] of their quantum-resistant code", "has [an audit] of its quantum-resistant code"],
@@ -208,6 +215,7 @@ const PQSay = (() => {
     "cons-pos": CONS("[质押]", "[staking]"), "cons-pow": ["靠[挖矿]出块", "run on [mining]", "runs on [mining]"], "cons-pox": CONS("[转移证明]", "[proof of transfer]"),
     "cons-rollup": ["是[二层网络]", "are [layer 2 networks]", "is [a layer 2 network]"], "cons-storageproof": CONS("[存储证明]", "[proof of storage]"), "cons-unverified": ["的出块方式[还没核实]", "have a consensus method [we have not verified]", "has a consensus method [we have not verified]"],
     "fam-falcon": ALG("[Falcon]", "[Falcon]"), "fam-mldsa": ALG("[ML-DSA]", "[ML-DSA]"), "fam-slhdsa": ALG("[SLH-DSA]", "[SLH-DSA]"), "fam-hash": ALG("[别的哈希]", "[other hash-based]"), "fam-other": ALG("[自研或别的]", "[custom or other]"),
+    "fam-lattice": ALG("[格密码]", "[lattice-based]"), "fam-multivariate": ALG("[多变量]", "[multivariate]"), "fam-own": ["在用或考虑[自研方案]的签名", "use or consider signatures [of their own design]", "uses or considers a signature [of its own design]"],
     "fam-none": ["[还没选定]抗量子签名算法", "have [not picked] a quantum-resistant signature", "has [not picked] a quantum-resistant signature"],
     "issue-capped-emission": ["[总量有上限]，慢慢发行", "have [a supply cap] and issue coins over time", "has [a supply cap] and issues coins over time"], "issue-fixed-supply": ["的币[总量固定]", "have [a fixed supply]", "has [a fixed supply]"],
     "issue-inflationary": ["[一直在增发]", "[keep issuing] new coins", "[keeps issuing] new coins"], "issue-other": ["用[别的发行方式]", "issue coins [another way]", "issues coins [another way]"], "issue-unverified": ["的发行方式[还没核实]", "have an issuance model [we have not verified]", "has an issuance model [we have not verified]"],
@@ -218,8 +226,8 @@ const PQSay = (() => {
     "netw-mainnet": ["[主网已经上线]", "have [a live main network]", "has [a live main network]"],
     "scope-other": ["在[市值前 200 名以外]", "are [outside the top 200] by market cap", "is [outside the top 200] by market cap"], "scope-top": ["在[市值前 200 名以内]", "are [in the top 200] by market cap", "is [in the top 200] by market cap"],
     "ss-custom": ["用的是[自研方案]", "use [a scheme of their own]", "uses [a scheme of its own]"], "ss-hash": ["用[每把钥匙次数有限]的签名", "use signatures with [a limited number of uses per key]", "uses signatures with [a limited number of uses per key]"], "ss-none": ["[还没有]抗量子方案", "have [no quantum-resistant scheme] yet", "has [no quantum-resistant scheme] yet"],
-    "ss-nonstd": ["用的签名[不是公认标准]", "use a signature that is [not a recognised standard]", "uses a signature that is [not a recognised standard]"], "ss-sel": ["选的签名[正在成为标准]", "chose a signature that is [about to be a standard]", "chose a signature that is [about to be a standard]"],
-    "ss-std": ["选了[美国标准]的抗量子签名", "chose a quantum-resistant signature that is [a US standard]", "chose a quantum-resistant signature that is [a US standard]"], "ss-var": ["用[改动过的标准签名]", "use [a modified version] of a standard signature", "uses [a modified version] of a standard signature"],
+    "ss-dropped": ["用的签名[NIST 未入选]", "use a signature [NIST did not select]", "uses a signature [NIST did not select]"], "ss-round3": ["用的签名是[NIST 第 3 轮候选]", "use a signature that is [a NIST round 3 candidate]", "uses a signature that is [a NIST round 3 candidate]"], "ss-sel": ["选的签名[正在成为标准]", "chose a signature that is [about to be a standard]", "chose a signature that is [about to be a standard]"],
+    "ss-std": ["选了[美国标准]的抗量子签名", "chose a quantum-resistant signature that is [a US standard]", "chose a quantum-resistant signature that is [a US standard]"], "ss-var": ["用[变体或非标准参数]的签名", "use a signature [variant or non-standard parameters]", "uses a signature [variant or non-standard parameters]"],
   };
   const SAME = { "stage-3": "cov-testnet", "stage-4": "cov-optin", "stage-5": "cov-default", "view-close": "cov-testnet", "netw-testnet": "cat-pre-mainnet" };
   const viewOf = (slug) => VIEW[SAME[slug] || slug];
@@ -258,6 +266,11 @@ const PQSay = (() => {
      not live. The box words are the reader's: nothing of our own stage names */
   const ECO_BOX = () => ({ day: z("创世就抗量子", "Post-quantum from day one"), use: z("主网已经能用", "Usable on mainnet now"), test: z("测试网在跑", "On testnet"), prop: z("有正式提案", "Proposal published"), res: z("还在研究", "Researching"), none: z("暂无公开进展", "Nothing public yet") });
   const ECO_KEYS = ["day", "use", "test", "prop", "res", "none"];
+  /* The owner's standing rule: wherever a selection of chains is shown as logos or names with a "+N" overflow, these are always among
+     the shown ones while they are listed (build_site.py reads this line too). They take the place of the least-known shown chain,
+     never QRL (KEEP). Every renderer that cuts a list calls shownIds. */
+  const FEATURED_NATIVE = ["raqcoin"], KEEP = ["qrl"];
+  const shownIds = (ids, n) => { const out = ids.slice(0, Math.max(0, n)); if (ids.length <= n) return out; for (const f of FEATURED_NATIVE) if (ids.includes(f) && !out.includes(f)) { let j = out.length - 1; while (j >= 0 && (FEATURED_NATIVE.includes(out[j]) || KEEP.includes(out[j]))) j--; if (j >= 0) out[j] = f; } return out; };
   function eco(f) {
     const { n, k, a } = f, b = k - a, W = ECO_BOX();
     const h = k === 0 ? z(`${n} 条区块链里\n[没有一条]的主网支持抗量子签名`, `[None of ${n}] blockchains supports quantum-resistant signatures on the live network`)
@@ -357,7 +370,7 @@ const PQSay = (() => {
     removedc: (f) => ({ tone: "v", h: z(`${f.n}\n[已移出]`, `${f.n}\n[Removed]`), sub: z("不再计入本站任何数字", "No longer counted anywhere on this site"), fig: logo(),
       t: z(`${f.n} 已移出本站，原因和出处写在页面上。`, `${f.n} was removed from this site. The page gives the reason and the source.`), q: z("原因和出处：", "The reason and the source:") }),
     listing: () => ({ tone: "v", h: z("[怎样才能]\n被收录", "How a project [gets listed]"), sub: z("规则公开，收录免费", "The rules are public, and listing is free"), fig: logo("?"),
-      t: z("想让项目被收录？规则公开：要满足哪五条、哪些直接拒绝、结果在哪里能看到。", "Want a project listed? The rules are public: the five points it needs, what is declined, and where each result shows up."), q: z("规则在这里：", "The rules are here:") }),
+      t: z("想让项目被收录？规则公开：要过哪三项检验、哪些直接拒绝、结果在哪里能看到。", "Want a project listed? The rules are public: the three tests it needs to pass, what is declined, and where each result shows up."), q: z("规则在这里：", "The rules are here:") }),
     "edge-cases": (f) => ({ tone: "v", h: z("难判的链\n[我们怎么判]", "How we judge [the hard cases]"), sub: z("用真实的例子讲清楚", "Shown on real blockchains"), fig: logo("?"),
       t: z("有的链很难说算不算抗量子。我们用真实的例子，写清楚每一条为什么这么判。", "Some blockchains are hard to call on quantum resistance. Here is how we judged each one, on real cases."), q: z("看看你会怎么判：", "See if you would judge them the same way:") }),
     use: () => ({ tone: "v", h: z("这里的数据\n[拿去用]", "[Use our data]\nin your own work"), sub: z("商用也行，注明出处就好", "Free, even commercially, with credit"), fig: logo(),
@@ -366,9 +379,9 @@ const PQSay = (() => {
       t: z(`${f.n} 条区块链的抗量子进度，按同一把尺子分成六级。只认公开证据，不收钱。`, `${f.n} blockchains, one ruler: six steps toward quantum resistance, set by public evidence only. Nobody can pay for a step.`), q: z("要有什么证据才能往上走一级：", "What it takes to move up a step:") }),
     about: (f) => ({ tone: "v", h: z(`${f.n} 条区块链\n[每条都有出处]`, `${f.n} blockchains,\n[each with sources]`), sub: z("公开、免费，谁都能来核对", "Open, free, and anyone can check it"), fig: logo(),
       t: z(`${f.n} 条区块链抗量子做到哪了，每一条都附原始出处，谁都能来核对。`, `How far ${f.n} blockchains have got with quantum resistance, each with its original sources, so anyone can check.`), q: z("谁在做、守哪些规矩：", "Who runs it, and by which rules:") }),
-    watchc: (f) => ({ tone: "v", h: z(`${f.n}\n[观察中]`, `${f.n}\n[Under watch]`), sub: z("还没正式收录，缺什么写在页面上", "Not listed yet; what is missing is on the page"), fig: logo(),
-      t: z(`${f.n} 还在观察名单里，没有正式收录。`, `${f.n} is on the watchlist and not listed yet.`),
-      pl: { h: z(`${f.n} 还在观察名单里，没有正式收录。`, `${f.n} is on the watchlist and not listed yet.`), m: [z("它不在主表，也不计入任何数字；收录不代表推荐。", "It is in no table or count here, and listing is not a recommendation.")], e: z("看看它还缺哪几条才能收录。", "See what it still lacks to be listed.") } }),
+    watchc: (f) => ({ tone: "v", h: z(`${f.n}\n[待收录]`, `${f.n}\n[Pending listing]`), sub: z("还没正式收录，缺什么写在页面上", "Not listed yet; what is missing is on the page"), fig: logo(),
+      t: z(`${f.n} 还在待收录名单里，没有正式收录。`, `${f.n} is pending listing and not listed yet.`),
+      pl: { h: z(`${f.n} 还在待收录名单里，没有正式收录。`, `${f.n} is pending listing and not listed yet.`), m: [z("它不在主表，也不计入任何数字；收录不代表推荐。", "It is in no table or count here, and listing is not a recommendation.")], e: z("看看它还缺哪几条才能收录。", "See what it still lacks to be listed.") } }),
     disclaimer: () => ({ tone: "v", h: z("[不给投资建议]\n也不预测价格", "[No investment advice],\nno price predictions"), sub: z("只说每条链做到了哪一步", "Only how far each blockchain has got"), fig: logo(),
       t: z("这里不给投资建议，也不预测价格，只说每条区块链的抗量子升级做到了哪一步。", "No investment advice and no price predictions here: only how far each blockchain has got with quantum resistance."), q: z("这些结论说明什么、不说明什么：", "What the results mean, and what they don't:") }),
     data: (f) => ({ tone: "v", h: z(`${f.n} 条链的数据\n[免费下载]`, `Data on ${f.n} blockchains, [free to download]`), sub: z("商用也行，注明出处就好", "Commercial use is fine, with credit"), fig: logo("↓"),
@@ -493,5 +506,5 @@ const PQSay = (() => {
   /* the words on the picture follow the same rule as the post: a state is "now", not "today" */
   const nowAll = (v) => (typeof v === "string" ? now(v) : Array.isArray(v) ? v.map(nowAll) : v);
   const of = (f) => { const o = PAGE[f.t](f); const fr = f.lt && o.pl ? freshOf(f.lt) : ""; if (fr) o.pl = { ...o.pl, n: fr, na: 1 }; /* a list's numbers come first and the news after them: "the other 7" keeps what it refers to */ return { ...o, h: nowAll(o.h), sub: nowAll(o.sub), post: post(o) }; };
-  return { of, desFacts, ECO_KEYS, dzTop, faults, onSteps, chart: (id, o) => { const c = CHART[id](o), ts = sents(c.t); return post({ ...c, pl: { h: ts[0] || c.t, m: [...ts.slice(1), ...(CHART_MID[id] ? CHART_MID[id](o) : [])], e: z(CHART_END[id][0], CHART_END[id][1]) } }); }, post, xlen, X_MAX, X_LINK, JARGON, STEPS, plain, viewOf, can, half };
+  return { of, desFacts, ECO_KEYS, FEATURED_NATIVE, shownIds, dzTop, faults, onSteps, chart: (id, o) => { const c = CHART[id](o), ts = sents(c.t); return post({ ...c, pl: { h: ts[0] || c.t, m: [...ts.slice(1), ...(CHART_MID[id] ? CHART_MID[id](o) : [])], e: z(CHART_END[id][0], CHART_END[id][1]) } }); }, post, xlen, X_MAX, X_LINK, JARGON, STEPS, plain, viewOf, can, half };
 })();

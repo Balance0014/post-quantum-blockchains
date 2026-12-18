@@ -44,7 +44,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # A and Z: the name sort "名称 A–Z" (it passed before only because a data timestamp ended in "Z"; 0.7.4).
 ALLOWED = set('''
 A Z AI API CSV LogicSig Balance Zhao Pages meme JSON JSONL HTML SVG PNG Markdown README UTC X GitHub Discussions Issues CC BY NC MIT BibTeX CFF RSS
-NIST FIPS SP IETF RFC ISO IR CNSA NSA PQC BSI ANSSI ETSI QR
+ETHFALCON PRNG OV NIST FIPS SP CSWP IETF RFC ISO IR CNSA NSA PQC BSI ANSSI ETSI QR
 ML DSA KEM SLH FN Falcon Dilithium CRYSTALS Kyber SPHINCS SHA SHA2 SHA3 SHAKE XMSS XMSSMT MT LMS HSS LM OTS WOTS
 UOV MAYO SNOVA QR-UOV Rainbow SQIsign FAEST MQOM SDitH HAWK CROSS LESS Mirath PERK RYDE BLISS NTRU qTESLA Picnic
 ePrint Beullens Hess q Gitea SIDH SIKE Shor LICENSE APA BibTeX PNG SVG
@@ -61,7 +61,7 @@ LATIN = re.compile(r"[A-Za-z][A-Za-z0-9]*")
 # Stripped before looking for words: links, hosts, paths, handles, colours, numbers with units, parameter names.
 NOISE = [re.compile(p) for p in (
     r'https?://\S+', r'\S+/\S+', r'\b[\w-]+(?:\.[\w-]+)+(?:/\S*)?', r'(?:^|\s)/\S+', r'@\w+',  # paths before file names r'#[0-9a-fA-F]{3,8}\b',
-    r'\b\w*_\w*\b', r'\[bot\]', r'\b0x[0-9a-fA-F]+\b')]
+    r'\b\w*_\w*\b', r'MPC-in-the-Head', r'\[bot\]', r'\b0x[0-9a-fA-F]+\b')]
 SKIP_TAGS = {'script', 'style', 'pre', 'code', 'kbd', 'samp', 'svg', 'template', 'noscript'}
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 TEXT_ATTRS = ('data-def', 'data-title', 'data-tip', 'aria-label', 'placeholder', 'title', 'alt')

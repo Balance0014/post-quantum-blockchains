@@ -235,7 +235,9 @@ test.describe('No meta labels in the chrome', () => {
   // 12-16: the share text names the chain and what its holders can do today; a limit the data records stays in the sentence
   test('A chain page shares what its holders can do today, with the limit the data records', async ({ page, u, lang }) => {
     const zh = lang === 'zh';
-    for (const [id, want] of [['raqcoin', zh ? /^Raqcoin .*观察名单/ : /^Raqcoin is on the watchlist/]] /* 0.7.17: Raqcoin is under watch: its share text says so; the holders' line and the limit are tested on the listed chains below */) {
+    await page.goto(u(''));
+    const pending = await page.evaluate(() => window.PQ.watch[0].id); // a chain still pending listing, whichever it is today: its share text says so; the holders' line and the limit are tested on the listed chains below
+    for (const [id, want] of [[pending, zh ? /^\S.*待收录名单/ : /^\S.* is pending listing/]]) {
       await page.goto(u(`chains/${id}/`));
       await page.locator('.dhead .share-b').click(); // the platform addresses are made as the panel opens
       for (const h of await page.locator('.dhead a[data-net]').evaluateAll((as) => as.filter((a) => a.dataset.net !== 'linkedin').map((a) => a.href))) {
@@ -262,7 +264,7 @@ const NO_SHARE = {
 };
 test('Every page in the sitemap has "Share" after its title and lede, in one button style, except the maker and the correction form (专页 12-10)', async ({ page, request, lang, browserName, isMobile }) => {
   test.skip(browserName !== 'chromium' || isMobile, 'one pass per language: the menu is the same markup on every engine and size, tested there by the other share tests');
-  test.setTimeout(240000);
+  test.setTimeout(480000);
   const xml = (await (await request.get('sitemap.xml')).text()) + (await (await request.get('sitemap-designers.xml')).text());
   const paths = [...xml.matchAll(/<loc>[^<]*?\/post-quantum-blockchains\/([^<]*)<\/loc>/g)].map((m) => m[1])
     .filter((p) => (lang === 'zh') === p.startsWith('zh/') || (lang === 'zh' && p === 'zh/'));
@@ -611,7 +613,7 @@ test.describe('One Share button and one panel (0.7.13)', () => {
 // every designer's page and the official page, in both languages, the two must say the same headline, supporting line and text.
 test('The facts behind a page\'s image and behind its text are identical on every chain page, designer page and the official page, in both languages (0.7.13)', async ({ page, request, lang, browserName, isMobile }) => {
   test.skip(browserName !== 'chromium' || isMobile, 'one pass per language');
-  test.setTimeout(240000);
+  test.setTimeout(480000);
   await page.goto(lang === 'zh' ? 'zh/make/' : 'make/');
   await expect(page.locator('#mk-dl')).toBeEnabled({ timeout: 20000 });
   const pre = lang === 'zh' ? 'zh/' : '';

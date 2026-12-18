@@ -1,233 +1,298 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1702" viewBox="0 0 960 1702" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="2302" viewBox="0 0 960 2302" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="title desc">
 <title id="title">Post-quantum blockchain algorithm map</title>
-<desc id="desc">Scheme families used by 14 blockchain projects (lattice-based, hash-based, validity proofs), and public-key and signature sizes for 8 reference parameter sets. Data as of November 28, 2026.</desc>
-<rect x="0" y="0" width="960" height="1702" fill="#fcfcfb"/>
+<desc id="desc">Scheme families used by 19 blockchain projects (lattice-based, hash-based, multivariate, validity proofs), and public-key and signature sizes for 8 reference parameter sets. Data as of November 28, 2026.</desc>
+<rect x="0" y="0" width="960" height="2302" fill="#fcfcfb"/>
 <text x="32" y="48" font-size="24" fill="#0b0b0b" font-weight="700">Post-Quantum Blockchains · Algorithm map</text>
 <text x="928" y="48" font-size="13" fill="#52514e" text-anchor="end">Data as of November 28, 2026</text>
 <text x="32" y="76" font-size="14" fill="#52514e">Which post-quantum scheme families each project uses, and for what. Validity proofs are shown apart because they don't sign</text>
 <text x="32" y="96" font-size="14" fill="#52514e">transactions.</text>
-<rect x="190" y="130" width="240.7" height="4" fill="#2a78d6" rx="2"/>
+<rect x="190" y="130" width="178.5" height="4" fill="#2a78d6" rx="2"/>
 <text x="190" y="154" font-size="13.5" fill="#0b0b0b" font-weight="700">Lattice-based</text>
 <text x="190" y="171" font-size="11.5" fill="#6e6c66">signatures and spending</text>
-<rect x="438.7" y="130" width="240.7" height="4" fill="#eb6834" rx="2"/>
-<text x="438.7" y="154" font-size="13.5" fill="#0b0b0b" font-weight="700">Hash-based</text>
-<text x="438.7" y="171" font-size="11.5" fill="#6e6c66">signatures and spending</text>
-<rect x="687.3" y="130" width="240.7" height="4" fill="#8f8d86" rx="2"/>
-<text x="687.3" y="154" font-size="13.5" fill="#0b0b0b" font-weight="700">Validity proofs</text>
-<text x="687.3" y="171" font-size="11.5" fill="#6e6c66">not signatures</text>
+<rect x="376.5" y="130" width="178.5" height="4" fill="#eb6834" rx="2"/>
+<text x="376.5" y="154" font-size="13.5" fill="#0b0b0b" font-weight="700">Hash-based</text>
+<text x="376.5" y="171" font-size="11.5" fill="#6e6c66">signatures and spending</text>
+<rect x="563" y="130" width="178.5" height="4" fill="#1baf7a" rx="2"/>
+<text x="563" y="154" font-size="13.5" fill="#0b0b0b" font-weight="700">Multivariate</text>
+<text x="563" y="171" font-size="11.5" fill="#6e6c66">signatures and spending</text>
+<rect x="749.5" y="130" width="178.5" height="4" fill="#8f8d86" rx="2"/>
+<text x="749.5" y="154" font-size="13.5" fill="#0b0b0b" font-weight="700">Validity proofs</text>
+<text x="749.5" y="171" font-size="11.5" fill="#6e6c66">not signatures</text>
 <text x="32" y="154" font-size="13.5" fill="#0b0b0b" font-weight="700">Project</text>
 <text x="32" y="171" font-size="11.5" fill="#6e6c66">ticker · consensus</text>
 <line x1="32" y1="184" x2="928" y2="184" stroke="#ecebe6"/>
-<text x="32" y="204" font-size="13.5" fill="#0b0b0b" font-weight="700">Mochimo</text>
-<text x="32" y="220" font-size="11.5" fill="#6e6c66">MCM · PoW</text>
-<rect x="438.7" y="190" width="240.7" height="45" fill="#fdf0eb" rx="5"/>
-<rect x="438.7" y="190" width="3" height="45" fill="#eb6834" rx="1.5"/>
-<text x="448.7" y="208" font-size="12.5" fill="#0b0b0b" font-weight="700">WOTS+</text>
-<text x="448.7" y="223" font-size="11.5" fill="#52514e">transaction signing</text>
+<text x="32" y="204" font-size="13.5" fill="#0b0b0b" font-weight="700">Raqcoin</text>
+<text x="32" y="220" font-size="11.5" fill="#6e6c66">RAQ · PoW</text>
+<rect x="563" y="190" width="178.5" height="45" fill="#e8f7f2" rx="5"/>
+<rect x="563" y="190" width="3" height="45" fill="#1baf7a" rx="1.5"/>
+<text x="573" y="208" font-size="12.5" fill="#0b0b0b" font-weight="700">RainbowPro / UOV</text>
+<text x="573" y="223" font-size="11.5" fill="#52514e">configuration-dependent</text>
 <line x1="32" y1="241" x2="928" y2="241" stroke="#ecebe6"/>
-<text x="32" y="261" font-size="13.5" fill="#0b0b0b" font-weight="700">QRL</text>
-<text x="32" y="277" font-size="11.5" fill="#6e6c66">QRL · PoW</text>
-<rect x="438.7" y="247" width="240.7" height="45" fill="#fdf0eb" rx="5"/>
-<rect x="438.7" y="247" width="3" height="45" fill="#eb6834" rx="1.5"/>
-<text x="448.7" y="265" font-size="12.5" fill="#0b0b0b" font-weight="700">XMSS</text>
-<text x="448.7" y="280" font-size="11.5" fill="#52514e">transaction signing</text>
+<text x="32" y="261" font-size="13.5" fill="#0b0b0b" font-weight="700">Mochimo</text>
+<text x="32" y="277" font-size="11.5" fill="#6e6c66">MCM · PoW</text>
+<rect x="376.5" y="247" width="178.5" height="45" fill="#fdf0eb" rx="5"/>
+<rect x="376.5" y="247" width="3" height="45" fill="#eb6834" rx="1.5"/>
+<text x="386.5" y="265" font-size="12.5" fill="#0b0b0b" font-weight="700">WOTS+</text>
+<text x="386.5" y="280" font-size="11.5" fill="#52514e">transaction signing</text>
 <line x1="32" y1="298" x2="928" y2="298" stroke="#ecebe6"/>
-<text x="32" y="318" font-size="13.5" fill="#0b0b0b" font-weight="700">Nexus</text>
-<text x="32" y="334" font-size="11.5" fill="#6e6c66">NXS · PoW + PoS</text>
-<rect x="190" y="304" width="240.7" height="45" fill="#eaf2fb" rx="5"/>
-<rect x="190" y="304" width="3" height="45" fill="#2a78d6" rx="1.5"/>
-<text x="200" y="322" font-size="12.5" fill="#0b0b0b" font-weight="700">Falcon-512</text>
-<text x="200" y="337" font-size="11.5" fill="#52514e">opt-in authorization</text>
+<text x="32" y="318" font-size="13.5" fill="#0b0b0b" font-weight="700">QRL</text>
+<text x="32" y="334" font-size="11.5" fill="#6e6c66">QRL · PoW</text>
+<rect x="376.5" y="304" width="178.5" height="45" fill="#fdf0eb" rx="5"/>
+<rect x="376.5" y="304" width="3" height="45" fill="#eb6834" rx="1.5"/>
+<text x="386.5" y="322" font-size="12.5" fill="#0b0b0b" font-weight="700">XMSS</text>
+<text x="386.5" y="337" font-size="11.5" fill="#52514e">transaction signing</text>
 <line x1="32" y1="355" x2="928" y2="355" stroke="#ecebe6"/>
-<text x="32" y="375" font-size="13.5" fill="#0b0b0b" font-weight="700">Tidecoin</text>
-<text x="32" y="391" font-size="11.5" fill="#6e6c66">TDC · PoW</text>
-<rect x="190" y="361" width="240.7" height="45" fill="#eaf2fb" rx="5"/>
+<text x="32" y="375" font-size="13.5" fill="#0b0b0b" font-weight="700">Nexus</text>
+<text x="32" y="391" font-size="11.5" fill="#6e6c66">NXS · PoW + PoS</text>
+<rect x="190" y="361" width="178.5" height="45" fill="#eaf2fb" rx="5"/>
 <rect x="190" y="361" width="3" height="45" fill="#2a78d6" rx="1.5"/>
 <text x="200" y="379" font-size="12.5" fill="#0b0b0b" font-weight="700">Falcon-512</text>
-<text x="200" y="394" font-size="11.5" fill="#52514e">mainnet transaction signing</text>
+<text x="200" y="394" font-size="11.5" fill="#52514e">opt-in authorization</text>
 <line x1="32" y1="412" x2="928" y2="412" stroke="#ecebe6"/>
-<text x="32" y="432" font-size="13.5" fill="#0b0b0b" font-weight="700">Starknet</text>
-<text x="32" y="448" font-size="11.5" fill="#6e6c66">STRK · L2 · PoS rollout</text>
-<rect x="190" y="418" width="240.7" height="60" fill="#eaf2fb" rx="5"/>
-<rect x="190" y="418" width="3" height="60" fill="#2a78d6" rx="1.5"/>
+<text x="32" y="432" font-size="13.5" fill="#0b0b0b" font-weight="700">Tidecoin</text>
+<text x="32" y="448" font-size="11.5" fill="#6e6c66">TDC · PoW</text>
+<rect x="190" y="418" width="178.5" height="45" fill="#eaf2fb" rx="5"/>
+<rect x="190" y="418" width="3" height="45" fill="#2a78d6" rx="1.5"/>
 <text x="200" y="436" font-size="12.5" fill="#0b0b0b" font-weight="700">Falcon-512</text>
-<text x="200" y="451" font-size="11.5" fill="#52514e">opt-in account classes (pre-release,</text>
-<text x="200" y="466" font-size="11.5" fill="#52514e">unaudited)</text>
-<rect x="687.3" y="418" width="240.7" height="45" fill="#f4f4f3" rx="5"/>
-<rect x="687.3" y="418" width="3" height="45" fill="#8f8d86" rx="1.5"/>
-<text x="697.3" y="436" font-size="12.5" fill="#0b0b0b" font-weight="700">STARK</text>
-<text x="697.3" y="451" font-size="11.5" fill="#52514e">validity proofs</text>
-<line x1="32" y1="484" x2="928" y2="484" stroke="#ecebe6"/>
-<text x="32" y="504" font-size="13.5" fill="#0b0b0b" font-weight="700">Abelian</text>
-<text x="32" y="520" font-size="11.5" fill="#6e6c66">ABEL · Dual PoW</text>
-<rect x="190" y="490" width="240.7" height="45" fill="#eaf2fb" rx="5"/>
-<rect x="190" y="490" width="3" height="45" fill="#2a78d6" rx="1.5"/>
-<text x="200" y="508" font-size="12.5" fill="#0b0b0b" font-weight="700">PQRingCT / PQRingCTX</text>
-<text x="200" y="523" font-size="11.5" fill="#52514e">custom transaction authorization</text>
+<text x="200" y="451" font-size="11.5" fill="#52514e">mainnet transaction signing</text>
+<line x1="32" y1="469" x2="928" y2="469" stroke="#ecebe6"/>
+<text x="32" y="489" font-size="13.5" fill="#0b0b0b" font-weight="700">Starknet</text>
+<text x="32" y="505" font-size="11.5" fill="#6e6c66">STRK · L2 · PoS rollout</text>
+<rect x="190" y="475" width="178.5" height="60" fill="#eaf2fb" rx="5"/>
+<rect x="190" y="475" width="3" height="60" fill="#2a78d6" rx="1.5"/>
+<text x="200" y="493" font-size="12.5" fill="#0b0b0b" font-weight="700">Falcon-512</text>
+<text x="200" y="508" font-size="11.5" fill="#52514e">opt-in account classes</text>
+<text x="200" y="523" font-size="11.5" fill="#52514e">(pre-release, unaudited)</text>
+<rect x="749.5" y="475" width="178.5" height="45" fill="#f4f4f3" rx="5"/>
+<rect x="749.5" y="475" width="3" height="45" fill="#8f8d86" rx="1.5"/>
+<text x="759.5" y="493" font-size="12.5" fill="#0b0b0b" font-weight="700">STARK</text>
+<text x="759.5" y="508" font-size="11.5" fill="#52514e">validity proofs</text>
 <line x1="32" y1="541" x2="928" y2="541" stroke="#ecebe6"/>
-<text x="32" y="561" font-size="13.5" fill="#0b0b0b" font-weight="700">Algorand</text>
-<text x="32" y="577" font-size="11.5" fill="#6e6c66">ALGO · PoS</text>
-<rect x="190" y="547" width="240.7" height="45" fill="#eaf2fb" rx="5"/>
-<rect x="190" y="547" width="3" height="45" fill="#2a78d6" rx="1.5"/>
-<text x="200" y="565" font-size="12.5" fill="#0b0b0b" font-weight="700">Falcon</text>
-<text x="200" y="580" font-size="11.5" fill="#52514e">opt-in accounts and State Proofs</text>
-<line x1="32" y1="598" x2="928" y2="598" stroke="#ecebe6"/>
-<text x="32" y="618" font-size="13.5" fill="#0b0b0b" font-weight="700">Cellframe</text>
-<text x="32" y="634" font-size="11.5" fill="#6e6c66">CELL · PoS + PoA</text>
-<rect x="190" y="604" width="240.7" height="45" fill="#eaf2fb" rx="5"/>
-<rect x="190" y="604" width="3" height="45" fill="#2a78d6" rx="1.5"/>
-<text x="200" y="622" font-size="12.5" fill="#0b0b0b" font-weight="700">Dilithium / Falcon</text>
-<text x="200" y="637" font-size="11.5" fill="#52514e">native wallet options</text>
-<rect x="438.7" y="604" width="240.7" height="45" fill="#fdf0eb" rx="5"/>
-<rect x="438.7" y="604" width="3" height="45" fill="#eb6834" rx="1.5"/>
-<text x="448.7" y="622" font-size="12.5" fill="#0b0b0b" font-weight="700">SPHINCS+</text>
-<text x="448.7" y="637" font-size="11.5" fill="#52514e">native wallet option</text>
-<line x1="32" y1="655" x2="928" y2="655" stroke="#ecebe6"/>
-<text x="32" y="675" font-size="13.5" fill="#0b0b0b" font-weight="700">QuantumCoin</text>
-<text x="32" y="691" font-size="11.5" fill="#6e6c66">Q · PoS</text>
-<rect x="190" y="661" width="240.7" height="45" fill="#eaf2fb" rx="5"/>
-<rect x="190" y="661" width="3" height="45" fill="#2a78d6" rx="1.5"/>
-<text x="200" y="679" font-size="12.5" fill="#0b0b0b" font-weight="700">ML-DSA</text>
-<text x="200" y="694" font-size="11.5" fill="#52514e">hybrid component; protocol-dependent</text>
-<rect x="438.7" y="661" width="240.7" height="60" fill="#fdf0eb" rx="5"/>
-<rect x="438.7" y="661" width="3" height="60" fill="#eb6834" rx="1.5"/>
-<text x="448.7" y="679" font-size="12.5" fill="#0b0b0b" font-weight="700">SLH-DSA</text>
-<text x="448.7" y="694" font-size="11.5" fill="#52514e">hybrid/emergency component;</text>
-<text x="448.7" y="709" font-size="11.5" fill="#52514e">protocol-dependent</text>
-<line x1="32" y1="727" x2="928" y2="727" stroke="#ecebe6"/>
-<text x="32" y="747" font-size="13.5" fill="#0b0b0b" font-weight="700">Neptune Cash</text>
-<text x="32" y="763" font-size="11.5" fill="#6e6c66">NPT · PoW</text>
-<rect x="438.7" y="733" width="240.7" height="45" fill="#fdf0eb" rx="5"/>
-<rect x="438.7" y="733" width="3" height="45" fill="#eb6834" rx="1.5"/>
-<text x="448.7" y="751" font-size="12.5" fill="#0b0b0b" font-weight="700">Hash preimages</text>
-<text x="448.7" y="766" font-size="11.5" fill="#52514e">spending conditions</text>
-<rect x="687.3" y="733" width="240.7" height="45" fill="#f4f4f3" rx="5"/>
-<rect x="687.3" y="733" width="3" height="45" fill="#8f8d86" rx="1.5"/>
-<text x="697.3" y="751" font-size="12.5" fill="#0b0b0b" font-weight="700">Triton STARK</text>
-<text x="697.3" y="766" font-size="11.5" fill="#52514e">validity proofs</text>
-<line x1="32" y1="784" x2="928" y2="784" stroke="#ecebe6"/>
-<text x="32" y="804" font-size="13.5" fill="#0b0b0b" font-weight="700">Nervos CKB</text>
-<text x="32" y="820" font-size="11.5" fill="#6e6c66">CKB · PoW</text>
-<rect x="438.7" y="790" width="240.7" height="45" fill="#fdf0eb" rx="5"/>
-<rect x="438.7" y="790" width="3" height="45" fill="#eb6834" rx="1.5"/>
-<text x="448.7" y="808" font-size="12.5" fill="#0b0b0b" font-weight="700">SPHINCS+</text>
-<text x="448.7" y="823" font-size="11.5" fill="#52514e">opt-in spending lock</text>
-<line x1="32" y1="841" x2="928" y2="841" stroke="#ecebe6"/>
-<text x="32" y="861" font-size="13.5" fill="#0b0b0b" font-weight="700">Quantus</text>
-<text x="32" y="877" font-size="11.5" fill="#6e6c66">QTC · PoW</text>
-<rect x="190" y="847" width="240.7" height="60" fill="#eaf2fb" rx="5"/>
-<rect x="190" y="847" width="3" height="60" fill="#2a78d6" rx="1.5"/>
-<text x="200" y="865" font-size="12.5" fill="#0b0b0b" font-weight="700">ML-DSA-87 / ML-DSA-65</text>
-<text x="200" y="880" font-size="11.5" fill="#52514e">transaction signing; runtime conditions</text>
-<text x="200" y="895" font-size="11.5" fill="#52514e">apply</text>
-<line x1="32" y1="913" x2="928" y2="913" stroke="#ecebe6"/>
-<text x="32" y="933" font-size="13.5" fill="#0b0b0b" font-weight="700">Parano1d</text>
-<text x="32" y="949" font-size="11.5" fill="#6e6c66">NOID · PoW</text>
-<rect x="438.7" y="919" width="240.7" height="45" fill="#fdf0eb" rx="5"/>
-<rect x="438.7" y="919" width="3" height="45" fill="#eb6834" rx="1.5"/>
-<text x="448.7" y="937" font-size="12.5" fill="#0b0b0b" font-weight="700">Poseidon2b preimage proof</text>
-<text x="448.7" y="952" font-size="11.5" fill="#52514e">spend authorization</text>
-<rect x="438.7" y="968" width="240.7" height="45" fill="#fdf0eb" rx="5"/>
-<rect x="438.7" y="968" width="3" height="45" fill="#eb6834" rx="1.5"/>
-<text x="448.7" y="986" font-size="12.5" fill="#0b0b0b" font-weight="700">FROST-GKR / FRI-Binius proofs</text>
-<text x="448.7" y="1001" font-size="11.5" fill="#52514e">transaction, state and history validity</text>
-<line x1="32" y1="1019" x2="928" y2="1019" stroke="#ecebe6"/>
-<text x="32" y="1039" font-size="13.5" fill="#0b0b0b" font-weight="700">Minima</text>
-<text x="32" y="1055" font-size="11.5" fill="#6e6c66">MINIMA · PoW</text>
-<rect x="438.7" y="1025" width="240.7" height="45" fill="#fdf0eb" rx="5"/>
-<rect x="438.7" y="1025" width="3" height="45" fill="#eb6834" rx="1.5"/>
-<text x="448.7" y="1043" font-size="12.5" fill="#0b0b0b" font-weight="700">Winternitz OTS (TreeKey)</text>
-<text x="448.7" y="1058" font-size="11.5" fill="#52514e">transaction signatures</text>
-<line x1="32" y1="1076" x2="928" y2="1076" stroke="#ecebe6"/>
-<text x="32" y="1122" font-size="18" fill="#0b0b0b" font-weight="700">Public-key and signature sizes</text>
-<text x="32" y="1144" font-size="13" fill="#52514e">Reference parameter sets in bytes, on a log scale. These are algorithm encodings, not transaction sizes.</text>
-<text x="32" y="1172" font-size="12.5" fill="#6e6c66" font-weight="600">Marks</text>
-<circle cx="89" cy="1168" r="5.5" fill="none" stroke="#52514e" stroke-width="2"/>
-<text x="101" y="1172" font-size="12.5" fill="#52514e">Public key</text>
-<circle cx="187.3" cy="1168" r="4" fill="#52514e"/>
-<text x="199.3" y="1172" font-size="12.5" fill="#52514e">Signature</text>
-<text x="828" y="1206" font-size="11.5" fill="#6e6c66" text-anchor="end">Public key</text>
-<text x="928" y="1206" font-size="11.5" fill="#6e6c66" text-anchor="end">Signature</text>
-<line x1="252" y1="1216" x2="252" y2="1536" stroke="#ecebe6"/>
-<text x="252" y="1554" font-size="11.5" fill="#6e6c66" text-anchor="middle">10</text>
-<line x1="345.2" y1="1216" x2="345.2" y2="1536" stroke="#ecebe6"/>
-<text x="345.2" y="1554" font-size="11.5" fill="#6e6c66" text-anchor="middle">100</text>
-<line x1="438.4" y1="1216" x2="438.4" y2="1536" stroke="#ecebe6"/>
-<text x="438.4" y="1554" font-size="11.5" fill="#6e6c66" text-anchor="middle">1k</text>
-<line x1="531.6" y1="1216" x2="531.6" y2="1536" stroke="#ecebe6"/>
-<text x="531.6" y="1554" font-size="11.5" fill="#6e6c66" text-anchor="middle">10k</text>
-<line x1="624.8" y1="1216" x2="624.8" y2="1536" stroke="#ecebe6"/>
-<text x="624.8" y="1554" font-size="11.5" fill="#6e6c66" text-anchor="middle">100k</text>
-<line x1="718" y1="1216" x2="718" y2="1536" stroke="#ecebe6"/>
-<text x="718" y="1554" font-size="11.5" fill="#6e6c66" text-anchor="middle">1M</text>
-<text x="485" y="1572" font-size="11.5" fill="#6e6c66" text-anchor="middle">bytes (log scale)</text>
-<rect x="32" y="1221" width="4" height="30" fill="#8f8d86" rx="2"/>
-<text x="44" y="1234" font-size="13" fill="#0b0b0b" font-weight="700">Ed25519</text>
-<text x="44" y="1250" font-size="11.5" fill="#6e6c66">Classical reference</text>
-<line x1="299.1" y1="1236" x2="327.1" y2="1236" stroke="#cdccc9" stroke-width="2"/>
-<circle cx="299.1" cy="1236" r="6.5" fill="#fcfcfb" stroke="#8f8d86" stroke-width="2"><title>Ed25519: public key 32 bytes</title></circle>
-<circle cx="327.1" cy="1236" r="4" fill="#8f8d86"><title>Ed25519: signature 64 bytes</title></circle>
-<text x="828" y="1241" font-size="13" fill="#0b0b0b" text-anchor="end">32</text>
-<text x="928" y="1241" font-size="13" fill="#0b0b0b" text-anchor="end">64</text>
-<rect x="32" y="1261" width="4" height="30" fill="#8f8d86" rx="2"/>
-<text x="44" y="1274" font-size="13" fill="#0b0b0b" font-weight="700">RSA-2048</text>
-<text x="44" y="1290" font-size="11.5" fill="#6e6c66">Classical reference</text>
-<line x1="385.4" y1="1276" x2="383.2" y2="1276" stroke="#cdccc9" stroke-width="2"/>
-<circle cx="385.4" cy="1276" r="6.5" fill="#fcfcfb" stroke="#8f8d86" stroke-width="2"><title>RSA-2048: public key 270 bytes</title></circle>
-<circle cx="383.2" cy="1276" r="4" fill="#8f8d86"><title>RSA-2048: signature 256 bytes</title></circle>
-<text x="828" y="1281" font-size="13" fill="#0b0b0b" text-anchor="end">270</text>
-<text x="928" y="1281" font-size="13" fill="#0b0b0b" text-anchor="end">256</text>
-<rect x="32" y="1301" width="4" height="30" fill="#2a78d6" rx="2"/>
-<text x="44" y="1314" font-size="13" fill="#0b0b0b" font-weight="700">Falcon-512</text>
-<text x="44" y="1330" font-size="11.5" fill="#6e6c66">Lattice-based · NIST category 1</text>
-<line x1="434" y1="1316" x2="421.9" y2="1316" stroke="#9fc2ed" stroke-width="2"/>
-<circle cx="434" cy="1316" r="6.5" fill="#fcfcfb" stroke="#2a78d6" stroke-width="2"><title>Falcon-512: public key 897 bytes</title></circle>
-<circle cx="421.9" cy="1316" r="4" fill="#2a78d6"><title>Falcon-512: signature 666 bytes</title></circle>
-<text x="828" y="1321" font-size="13" fill="#0b0b0b" text-anchor="end">897</text>
-<text x="928" y="1321" font-size="13" fill="#0b0b0b" text-anchor="end">666</text>
-<rect x="32" y="1341" width="4" height="30" fill="#2a78d6" rx="2"/>
-<text x="44" y="1354" font-size="13" fill="#0b0b0b" font-weight="700">ML-DSA-44</text>
-<text x="44" y="1370" font-size="11.5" fill="#6e6c66">Lattice-based · NIST category 2</text>
-<line x1="449.4" y1="1356" x2="474.2" y2="1356" stroke="#9fc2ed" stroke-width="2"/>
-<circle cx="449.4" cy="1356" r="6.5" fill="#fcfcfb" stroke="#2a78d6" stroke-width="2"><title>ML-DSA-44: public key 1,312 bytes</title></circle>
-<circle cx="474.2" cy="1356" r="4" fill="#2a78d6"><title>ML-DSA-44: signature 2,420 bytes</title></circle>
-<text x="828" y="1361" font-size="13" fill="#0b0b0b" text-anchor="end">1,312</text>
-<text x="928" y="1361" font-size="13" fill="#0b0b0b" text-anchor="end">2,420</text>
-<rect x="32" y="1381" width="4" height="30" fill="#eb6834" rx="2"/>
-<text x="44" y="1394" font-size="13" fill="#0b0b0b" font-weight="700">SLH-DSA-SHA2-128s</text>
-<text x="44" y="1410" font-size="11.5" fill="#6e6c66">Hash-based · NIST category 1</text>
-<line x1="299.1" y1="1396" x2="521.8" y2="1396" stroke="#f6bba4" stroke-width="2"/>
-<circle cx="299.1" cy="1396" r="6.5" fill="#fcfcfb" stroke="#eb6834" stroke-width="2"><title>SLH-DSA-SHA2-128s: public key 32 bytes</title></circle>
-<circle cx="521.8" cy="1396" r="4" fill="#eb6834"><title>SLH-DSA-SHA2-128s: signature 7,856 bytes</title></circle>
-<text x="828" y="1401" font-size="13" fill="#0b0b0b" text-anchor="end">32</text>
-<text x="928" y="1401" font-size="13" fill="#0b0b0b" text-anchor="end">7,856</text>
-<rect x="32" y="1421" width="4" height="30" fill="#eb6834" rx="2"/>
-<text x="44" y="1434" font-size="13" fill="#0b0b0b" font-weight="700">XMSS-SHA2_10_256</text>
-<text x="44" y="1450" font-size="11.5" fill="#6e6c66">Hash-based</text>
-<line x1="329.6" y1="1436" x2="475.5" y2="1436" stroke="#f6bba4" stroke-width="2"/>
-<circle cx="329.6" cy="1436" r="6.5" fill="#fcfcfb" stroke="#eb6834" stroke-width="2"><title>XMSS-SHA2_10_256: public key 68 bytes</title></circle>
-<circle cx="475.5" cy="1436" r="4" fill="#eb6834"><title>XMSS-SHA2_10_256: signature 2,500 bytes</title></circle>
-<text x="828" y="1441" font-size="13" fill="#0b0b0b" text-anchor="end">68</text>
-<text x="928" y="1441" font-size="13" fill="#0b0b0b" text-anchor="end">2,500</text>
-<rect x="32" y="1461" width="4" height="30" fill="#1baf7a" rx="2"/>
-<text x="44" y="1474" font-size="13" fill="#0b0b0b" font-weight="700">UOV-Is, compact public key</text>
-<text x="44" y="1490" font-size="11.5" fill="#6e6c66">Multivariate · target category 1</text>
-<line x1="608.3" y1="1476" x2="343.5" y2="1476" stroke="#98dbc3" stroke-width="2"/>
-<circle cx="608.3" cy="1476" r="6.5" fill="#fcfcfb" stroke="#1baf7a" stroke-width="2"><title>UOV-Is, compact public key: public key 66,576 bytes</title></circle>
-<circle cx="343.5" cy="1476" r="4" fill="#1baf7a"><title>UOV-Is, compact public key: signature 96 bytes</title></circle>
-<text x="828" y="1481" font-size="13" fill="#0b0b0b" text-anchor="end">66,576</text>
-<text x="928" y="1481" font-size="13" fill="#0b0b0b" text-anchor="end">96</text>
-<rect x="32" y="1501" width="4" height="30" fill="#1baf7a" rx="2"/>
-<text x="44" y="1514" font-size="13" fill="#0b0b0b" font-weight="700">UOV-Is, expanded public key</text>
-<text x="44" y="1530" font-size="11.5" fill="#6e6c66">Multivariate · target category 1</text>
-<line x1="682.1" y1="1516" x2="343.5" y2="1516" stroke="#98dbc3" stroke-width="2"/>
-<circle cx="682.1" cy="1516" r="6.5" fill="#fcfcfb" stroke="#1baf7a" stroke-width="2"><title>UOV-Is, expanded public key: public key 412,160 bytes</title></circle>
-<circle cx="343.5" cy="1516" r="4" fill="#1baf7a"><title>UOV-Is, expanded public key: signature 96 bytes</title></circle>
-<text x="828" y="1521" font-size="13" fill="#0b0b0b" text-anchor="end">412,160</text>
-<text x="928" y="1521" font-size="13" fill="#0b0b0b" text-anchor="end">96</text>
-<text x="32" y="1598" font-size="12" fill="#6e6c66">Key-encapsulation mechanisms such as ML-KEM aren't signatures and aren't shown. Encoding notes for each row, and four more parameter sets, are in</text>
-<text x="32" y="1615" font-size="12" fill="#6e6c66">docs/signature-sizes.md.</text>
-<line x1="32" y1="1640" x2="928" y2="1640" stroke="#e2e0d9"/>
-<text x="32" y="1664" font-size="12" fill="#6e6c66">Drawn by scripts/charts.py from data/projects.json and data/signature-sizes.json. Data and chart: CC BY 4.0, credit Balance Zhao.</text>
-<text x="32" y="1682" font-size="12" fill="#6e6c66">github.com/Balance0014/post-quantum-blockchains · Balance Zhao (@balance0014)</text>
+<text x="32" y="561" font-size="13.5" fill="#0b0b0b" font-weight="700">Abelian</text>
+<text x="32" y="577" font-size="11.5" fill="#6e6c66">ABEL · Dual PoW</text>
+<rect x="190" y="547" width="178.5" height="60" fill="#eaf2fb" rx="5"/>
+<rect x="190" y="547" width="3" height="60" fill="#2a78d6" rx="1.5"/>
+<text x="200" y="565" font-size="12.5" fill="#0b0b0b" font-weight="700">PQRingCT / PQRingCTX</text>
+<text x="200" y="580" font-size="11.5" fill="#52514e">custom transaction</text>
+<text x="200" y="595" font-size="11.5" fill="#52514e">authorization</text>
+<line x1="32" y1="613" x2="928" y2="613" stroke="#ecebe6"/>
+<text x="32" y="633" font-size="13.5" fill="#0b0b0b" font-weight="700">Algorand</text>
+<text x="32" y="649" font-size="11.5" fill="#6e6c66">ALGO · PoS</text>
+<rect x="190" y="619" width="178.5" height="60" fill="#eaf2fb" rx="5"/>
+<rect x="190" y="619" width="3" height="60" fill="#2a78d6" rx="1.5"/>
+<text x="200" y="637" font-size="12.5" fill="#0b0b0b" font-weight="700">Falcon</text>
+<text x="200" y="652" font-size="11.5" fill="#52514e">opt-in accounts and State</text>
+<text x="200" y="667" font-size="11.5" fill="#52514e">Proofs</text>
+<line x1="32" y1="685" x2="928" y2="685" stroke="#ecebe6"/>
+<text x="32" y="705" font-size="13.5" fill="#0b0b0b" font-weight="700">Cellframe</text>
+<text x="32" y="721" font-size="11.5" fill="#6e6c66">CELL · PoS + PoA</text>
+<rect x="190" y="691" width="178.5" height="45" fill="#eaf2fb" rx="5"/>
+<rect x="190" y="691" width="3" height="45" fill="#2a78d6" rx="1.5"/>
+<text x="200" y="709" font-size="12.5" fill="#0b0b0b" font-weight="700">Dilithium / Falcon</text>
+<text x="200" y="724" font-size="11.5" fill="#52514e">native wallet options</text>
+<rect x="376.5" y="691" width="178.5" height="45" fill="#fdf0eb" rx="5"/>
+<rect x="376.5" y="691" width="3" height="45" fill="#eb6834" rx="1.5"/>
+<text x="386.5" y="709" font-size="12.5" fill="#0b0b0b" font-weight="700">SPHINCS+</text>
+<text x="386.5" y="724" font-size="11.5" fill="#52514e">native wallet option</text>
+<line x1="32" y1="742" x2="928" y2="742" stroke="#ecebe6"/>
+<text x="32" y="762" font-size="13.5" fill="#0b0b0b" font-weight="700">QuantumCoin</text>
+<text x="32" y="778" font-size="11.5" fill="#6e6c66">Q · PoS</text>
+<rect x="190" y="748" width="178.5" height="60" fill="#eaf2fb" rx="5"/>
+<rect x="190" y="748" width="3" height="60" fill="#2a78d6" rx="1.5"/>
+<text x="200" y="766" font-size="12.5" fill="#0b0b0b" font-weight="700">ML-DSA</text>
+<text x="200" y="781" font-size="11.5" fill="#52514e">hybrid component;</text>
+<text x="200" y="796" font-size="11.5" fill="#52514e">protocol-dependent</text>
+<rect x="376.5" y="748" width="178.5" height="75" fill="#fdf0eb" rx="5"/>
+<rect x="376.5" y="748" width="3" height="75" fill="#eb6834" rx="1.5"/>
+<text x="386.5" y="766" font-size="12.5" fill="#0b0b0b" font-weight="700">SLH-DSA</text>
+<text x="386.5" y="781" font-size="11.5" fill="#52514e">hybrid/emergency</text>
+<text x="386.5" y="796" font-size="11.5" fill="#52514e">component;</text>
+<text x="386.5" y="811" font-size="11.5" fill="#52514e">protocol-dependent</text>
+<line x1="32" y1="829" x2="928" y2="829" stroke="#ecebe6"/>
+<text x="32" y="849" font-size="13.5" fill="#0b0b0b" font-weight="700">Neptune Cash</text>
+<text x="32" y="865" font-size="11.5" fill="#6e6c66">NPT · PoW</text>
+<rect x="376.5" y="835" width="178.5" height="45" fill="#fdf0eb" rx="5"/>
+<rect x="376.5" y="835" width="3" height="45" fill="#eb6834" rx="1.5"/>
+<text x="386.5" y="853" font-size="12.5" fill="#0b0b0b" font-weight="700">Hash preimages</text>
+<text x="386.5" y="868" font-size="11.5" fill="#52514e">spending conditions</text>
+<rect x="749.5" y="835" width="178.5" height="45" fill="#f4f4f3" rx="5"/>
+<rect x="749.5" y="835" width="3" height="45" fill="#8f8d86" rx="1.5"/>
+<text x="759.5" y="853" font-size="12.5" fill="#0b0b0b" font-weight="700">Triton STARK</text>
+<text x="759.5" y="868" font-size="11.5" fill="#52514e">validity proofs</text>
+<line x1="32" y1="886" x2="928" y2="886" stroke="#ecebe6"/>
+<text x="32" y="906" font-size="13.5" fill="#0b0b0b" font-weight="700">Nervos CKB</text>
+<text x="32" y="922" font-size="11.5" fill="#6e6c66">CKB · PoW</text>
+<rect x="376.5" y="892" width="178.5" height="45" fill="#fdf0eb" rx="5"/>
+<rect x="376.5" y="892" width="3" height="45" fill="#eb6834" rx="1.5"/>
+<text x="386.5" y="910" font-size="12.5" fill="#0b0b0b" font-weight="700">SPHINCS+</text>
+<text x="386.5" y="925" font-size="11.5" fill="#52514e">opt-in spending lock</text>
+<line x1="32" y1="943" x2="928" y2="943" stroke="#ecebe6"/>
+<text x="32" y="963" font-size="13.5" fill="#0b0b0b" font-weight="700">Quantus</text>
+<text x="32" y="979" font-size="11.5" fill="#6e6c66">QTC · PoW</text>
+<rect x="190" y="949" width="178.5" height="76" fill="#eaf2fb" rx="5"/>
+<rect x="190" y="949" width="3" height="76" fill="#2a78d6" rx="1.5"/>
+<text x="200" y="967" font-size="12.5" fill="#0b0b0b" font-weight="700">ML-DSA-87 /</text>
+<text x="200" y="983" font-size="12.5" fill="#0b0b0b" font-weight="700">ML-DSA-65</text>
+<text x="200" y="998" font-size="11.5" fill="#52514e">transaction signing; runtime</text>
+<text x="200" y="1013" font-size="11.5" fill="#52514e">conditions apply</text>
+<line x1="32" y1="1031" x2="928" y2="1031" stroke="#ecebe6"/>
+<text x="32" y="1051" font-size="13.5" fill="#0b0b0b" font-weight="700">Qbit</text>
+<text x="32" y="1067" font-size="11.5" fill="#6e6c66">QBT · PoW</text>
+<rect x="376.5" y="1037" width="178.5" height="45" fill="#fdf0eb" rx="5"/>
+<rect x="376.5" y="1037" width="3" height="45" fill="#eb6834" rx="1.5"/>
+<text x="386.5" y="1055" font-size="12.5" fill="#0b0b0b" font-weight="700">SLH-DSA-SHA2-128s-bounded30</text>
+<text x="386.5" y="1070" font-size="11.5" fill="#52514e">P2MR spend authorization</text>
+<line x1="32" y1="1088" x2="928" y2="1088" stroke="#ecebe6"/>
+<text x="32" y="1108" font-size="13.5" fill="#0b0b0b" font-weight="700">Discrete</text>
+<text x="32" y="1124" font-size="11.5" fill="#6e6c66">XDS · PoW</text>
+<rect x="190" y="1094" width="178.5" height="60" fill="#eaf2fb" rx="5"/>
+<rect x="190" y="1094" width="3" height="60" fill="#2a78d6" rx="1.5"/>
+<text x="200" y="1112" font-size="12.5" fill="#0b0b0b" font-weight="700">ML-DSA-65</text>
+<text x="200" y="1127" font-size="11.5" fill="#52514e">spend authorization and</text>
+<text x="200" y="1142" font-size="11.5" fill="#52514e">block signatures</text>
+<rect x="190" y="1158" width="178.5" height="60" fill="#eaf2fb" rx="5"/>
+<rect x="190" y="1158" width="3" height="60" fill="#2a78d6" rx="1.5"/>
+<text x="200" y="1176" font-size="12.5" fill="#0b0b0b" font-weight="700">ML-KEM-768</text>
+<text x="200" y="1191" font-size="11.5" fill="#52514e">stealth output delivery (key</text>
+<text x="200" y="1206" font-size="11.5" fill="#52514e">encapsulation)</text>
+<line x1="32" y1="1224" x2="928" y2="1224" stroke="#ecebe6"/>
+<text x="32" y="1244" font-size="13.5" fill="#0b0b0b" font-weight="700">Dilithion</text>
+<text x="32" y="1260" font-size="11.5" fill="#6e6c66">DIL · PoW</text>
+<rect x="190" y="1230" width="178.5" height="61" fill="#eaf2fb" rx="5"/>
+<rect x="190" y="1230" width="3" height="61" fill="#2a78d6" rx="1.5"/>
+<text x="200" y="1248" font-size="12.5" fill="#0b0b0b" font-weight="700">ML-DSA-65 (named</text>
+<text x="200" y="1264" font-size="12.5" fill="#0b0b0b" font-weight="700">Dilithium3)</text>
+<text x="200" y="1279" font-size="11.5" fill="#52514e">transaction signing</text>
+<line x1="32" y1="1297" x2="928" y2="1297" stroke="#ecebe6"/>
+<text x="32" y="1317" font-size="13.5" fill="#0b0b0b" font-weight="700">Parano1d</text>
+<text x="32" y="1333" font-size="11.5" fill="#6e6c66">NOID · PoW</text>
+<rect x="376.5" y="1303" width="178.5" height="61" fill="#fdf0eb" rx="5"/>
+<rect x="376.5" y="1303" width="3" height="61" fill="#eb6834" rx="1.5"/>
+<text x="386.5" y="1321" font-size="12.5" fill="#0b0b0b" font-weight="700">Poseidon2b preimage</text>
+<text x="386.5" y="1337" font-size="12.5" fill="#0b0b0b" font-weight="700">proof</text>
+<text x="386.5" y="1352" font-size="11.5" fill="#52514e">spend authorization</text>
+<rect x="376.5" y="1368" width="178.5" height="76" fill="#fdf0eb" rx="5"/>
+<rect x="376.5" y="1368" width="3" height="76" fill="#eb6834" rx="1.5"/>
+<text x="386.5" y="1386" font-size="12.5" fill="#0b0b0b" font-weight="700">FROST-GKR /</text>
+<text x="386.5" y="1402" font-size="12.5" fill="#0b0b0b" font-weight="700">FRI-Binius proofs</text>
+<text x="386.5" y="1417" font-size="11.5" fill="#52514e">transaction, state and history</text>
+<text x="386.5" y="1432" font-size="11.5" fill="#52514e">validity</text>
+<line x1="32" y1="1450" x2="928" y2="1450" stroke="#ecebe6"/>
+<text x="32" y="1470" font-size="13.5" fill="#0b0b0b" font-weight="700">Aere Network</text>
+<text x="32" y="1486" font-size="11.5" fill="#6e6c66">AERE · QBFT (PoA)</text>
+<rect x="190" y="1456" width="178.5" height="77" fill="#eaf2fb" rx="5"/>
+<rect x="190" y="1456" width="3" height="77" fill="#2a78d6" rx="1.5"/>
+<text x="200" y="1474" font-size="12.5" fill="#0b0b0b" font-weight="700">ML-DSA-44 /</text>
+<text x="200" y="1490" font-size="12.5" fill="#0b0b0b" font-weight="700">ML-DSA-65 /</text>
+<text x="200" y="1506" font-size="12.5" fill="#0b0b0b" font-weight="700">ML-DSA-87</text>
+<text x="200" y="1521" font-size="11.5" fill="#52514e">opt-in type-0x50 transactions</text>
+<rect x="190" y="1537" width="178.5" height="60" fill="#eaf2fb" rx="5"/>
+<rect x="190" y="1537" width="3" height="60" fill="#2a78d6" rx="1.5"/>
+<text x="200" y="1555" font-size="12.5" fill="#0b0b0b" font-weight="700">Falcon-512</text>
+<text x="200" y="1570" font-size="11.5" fill="#52514e">validator seals and header</text>
+<text x="200" y="1585" font-size="11.5" fill="#52514e">proposer seal</text>
+<rect x="376.5" y="1456" width="178.5" height="45" fill="#fdf0eb" rx="5"/>
+<rect x="376.5" y="1456" width="3" height="45" fill="#eb6834" rx="1.5"/>
+<text x="386.5" y="1474" font-size="12.5" fill="#0b0b0b" font-weight="700">SLH-DSA-SHA2-128s</text>
+<text x="386.5" y="1489" font-size="11.5" fill="#52514e">anchor certificate seals</text>
+<line x1="32" y1="1603" x2="928" y2="1603" stroke="#ecebe6"/>
+<text x="32" y="1623" font-size="13.5" fill="#0b0b0b" font-weight="700">Minima</text>
+<text x="32" y="1639" font-size="11.5" fill="#6e6c66">MINIMA · PoW</text>
+<rect x="376.5" y="1609" width="178.5" height="61" fill="#fdf0eb" rx="5"/>
+<rect x="376.5" y="1609" width="3" height="61" fill="#eb6834" rx="1.5"/>
+<text x="386.5" y="1627" font-size="12.5" fill="#0b0b0b" font-weight="700">Winternitz OTS</text>
+<text x="386.5" y="1643" font-size="12.5" fill="#0b0b0b" font-weight="700">(TreeKey)</text>
+<text x="386.5" y="1658" font-size="11.5" fill="#52514e">transaction signatures</text>
+<line x1="32" y1="1676" x2="928" y2="1676" stroke="#ecebe6"/>
+<text x="32" y="1722" font-size="18" fill="#0b0b0b" font-weight="700">Public-key and signature sizes</text>
+<text x="32" y="1744" font-size="13" fill="#52514e">Reference parameter sets in bytes, on a log scale. These are algorithm encodings, not transaction sizes.</text>
+<text x="32" y="1772" font-size="12.5" fill="#6e6c66" font-weight="600">Marks</text>
+<circle cx="89" cy="1768" r="5.5" fill="none" stroke="#52514e" stroke-width="2"/>
+<text x="101" y="1772" font-size="12.5" fill="#52514e">Public key</text>
+<circle cx="187.3" cy="1768" r="4" fill="#52514e"/>
+<text x="199.3" y="1772" font-size="12.5" fill="#52514e">Signature</text>
+<text x="828" y="1806" font-size="11.5" fill="#6e6c66" text-anchor="end">Public key</text>
+<text x="928" y="1806" font-size="11.5" fill="#6e6c66" text-anchor="end">Signature</text>
+<line x1="252" y1="1816" x2="252" y2="2136" stroke="#ecebe6"/>
+<text x="252" y="2154" font-size="11.5" fill="#6e6c66" text-anchor="middle">10</text>
+<line x1="345.2" y1="1816" x2="345.2" y2="2136" stroke="#ecebe6"/>
+<text x="345.2" y="2154" font-size="11.5" fill="#6e6c66" text-anchor="middle">100</text>
+<line x1="438.4" y1="1816" x2="438.4" y2="2136" stroke="#ecebe6"/>
+<text x="438.4" y="2154" font-size="11.5" fill="#6e6c66" text-anchor="middle">1k</text>
+<line x1="531.6" y1="1816" x2="531.6" y2="2136" stroke="#ecebe6"/>
+<text x="531.6" y="2154" font-size="11.5" fill="#6e6c66" text-anchor="middle">10k</text>
+<line x1="624.8" y1="1816" x2="624.8" y2="2136" stroke="#ecebe6"/>
+<text x="624.8" y="2154" font-size="11.5" fill="#6e6c66" text-anchor="middle">100k</text>
+<line x1="718" y1="1816" x2="718" y2="2136" stroke="#ecebe6"/>
+<text x="718" y="2154" font-size="11.5" fill="#6e6c66" text-anchor="middle">1M</text>
+<text x="485" y="2172" font-size="11.5" fill="#6e6c66" text-anchor="middle">bytes (log scale)</text>
+<rect x="32" y="1821" width="4" height="30" fill="#8f8d86" rx="2"/>
+<text x="44" y="1834" font-size="13" fill="#0b0b0b" font-weight="700">Ed25519</text>
+<text x="44" y="1850" font-size="11.5" fill="#6e6c66">Classical reference</text>
+<line x1="299.1" y1="1836" x2="327.1" y2="1836" stroke="#cdccc9" stroke-width="2"/>
+<circle cx="299.1" cy="1836" r="6.5" fill="#fcfcfb" stroke="#8f8d86" stroke-width="2"><title>Ed25519: public key 32 bytes</title></circle>
+<circle cx="327.1" cy="1836" r="4" fill="#8f8d86"><title>Ed25519: signature 64 bytes</title></circle>
+<text x="828" y="1841" font-size="13" fill="#0b0b0b" text-anchor="end">32</text>
+<text x="928" y="1841" font-size="13" fill="#0b0b0b" text-anchor="end">64</text>
+<rect x="32" y="1861" width="4" height="30" fill="#8f8d86" rx="2"/>
+<text x="44" y="1874" font-size="13" fill="#0b0b0b" font-weight="700">RSA-2048</text>
+<text x="44" y="1890" font-size="11.5" fill="#6e6c66">Classical reference</text>
+<line x1="385.4" y1="1876" x2="383.2" y2="1876" stroke="#cdccc9" stroke-width="2"/>
+<circle cx="385.4" cy="1876" r="6.5" fill="#fcfcfb" stroke="#8f8d86" stroke-width="2"><title>RSA-2048: public key 270 bytes</title></circle>
+<circle cx="383.2" cy="1876" r="4" fill="#8f8d86"><title>RSA-2048: signature 256 bytes</title></circle>
+<text x="828" y="1881" font-size="13" fill="#0b0b0b" text-anchor="end">270</text>
+<text x="928" y="1881" font-size="13" fill="#0b0b0b" text-anchor="end">256</text>
+<rect x="32" y="1901" width="4" height="30" fill="#2a78d6" rx="2"/>
+<text x="44" y="1914" font-size="13" fill="#0b0b0b" font-weight="700">Falcon-512</text>
+<text x="44" y="1930" font-size="11.5" fill="#6e6c66">Lattice-based · NIST category 1</text>
+<line x1="434" y1="1916" x2="421.9" y2="1916" stroke="#9fc2ed" stroke-width="2"/>
+<circle cx="434" cy="1916" r="6.5" fill="#fcfcfb" stroke="#2a78d6" stroke-width="2"><title>Falcon-512: public key 897 bytes</title></circle>
+<circle cx="421.9" cy="1916" r="4" fill="#2a78d6"><title>Falcon-512: signature 666 bytes</title></circle>
+<text x="828" y="1921" font-size="13" fill="#0b0b0b" text-anchor="end">897</text>
+<text x="928" y="1921" font-size="13" fill="#0b0b0b" text-anchor="end">666</text>
+<rect x="32" y="1941" width="4" height="30" fill="#2a78d6" rx="2"/>
+<text x="44" y="1954" font-size="13" fill="#0b0b0b" font-weight="700">ML-DSA-44</text>
+<text x="44" y="1970" font-size="11.5" fill="#6e6c66">Lattice-based · NIST category 2</text>
+<line x1="449.4" y1="1956" x2="474.2" y2="1956" stroke="#9fc2ed" stroke-width="2"/>
+<circle cx="449.4" cy="1956" r="6.5" fill="#fcfcfb" stroke="#2a78d6" stroke-width="2"><title>ML-DSA-44: public key 1,312 bytes</title></circle>
+<circle cx="474.2" cy="1956" r="4" fill="#2a78d6"><title>ML-DSA-44: signature 2,420 bytes</title></circle>
+<text x="828" y="1961" font-size="13" fill="#0b0b0b" text-anchor="end">1,312</text>
+<text x="928" y="1961" font-size="13" fill="#0b0b0b" text-anchor="end">2,420</text>
+<rect x="32" y="1981" width="4" height="30" fill="#eb6834" rx="2"/>
+<text x="44" y="1994" font-size="13" fill="#0b0b0b" font-weight="700">SLH-DSA-SHA2-128s</text>
+<text x="44" y="2010" font-size="11.5" fill="#6e6c66">Hash-based · NIST category 1</text>
+<line x1="299.1" y1="1996" x2="521.8" y2="1996" stroke="#f6bba4" stroke-width="2"/>
+<circle cx="299.1" cy="1996" r="6.5" fill="#fcfcfb" stroke="#eb6834" stroke-width="2"><title>SLH-DSA-SHA2-128s: public key 32 bytes</title></circle>
+<circle cx="521.8" cy="1996" r="4" fill="#eb6834"><title>SLH-DSA-SHA2-128s: signature 7,856 bytes</title></circle>
+<text x="828" y="2001" font-size="13" fill="#0b0b0b" text-anchor="end">32</text>
+<text x="928" y="2001" font-size="13" fill="#0b0b0b" text-anchor="end">7,856</text>
+<rect x="32" y="2021" width="4" height="30" fill="#eb6834" rx="2"/>
+<text x="44" y="2034" font-size="13" fill="#0b0b0b" font-weight="700">XMSS-SHA2_10_256</text>
+<text x="44" y="2050" font-size="11.5" fill="#6e6c66">Hash-based</text>
+<line x1="329.6" y1="2036" x2="475.5" y2="2036" stroke="#f6bba4" stroke-width="2"/>
+<circle cx="329.6" cy="2036" r="6.5" fill="#fcfcfb" stroke="#eb6834" stroke-width="2"><title>XMSS-SHA2_10_256: public key 68 bytes</title></circle>
+<circle cx="475.5" cy="2036" r="4" fill="#eb6834"><title>XMSS-SHA2_10_256: signature 2,500 bytes</title></circle>
+<text x="828" y="2041" font-size="13" fill="#0b0b0b" text-anchor="end">68</text>
+<text x="928" y="2041" font-size="13" fill="#0b0b0b" text-anchor="end">2,500</text>
+<rect x="32" y="2061" width="4" height="30" fill="#1baf7a" rx="2"/>
+<text x="44" y="2074" font-size="13" fill="#0b0b0b" font-weight="700">UOV-Is, compact public key</text>
+<text x="44" y="2090" font-size="11.5" fill="#6e6c66">Multivariate · target category 1</text>
+<line x1="608.3" y1="2076" x2="343.5" y2="2076" stroke="#98dbc3" stroke-width="2"/>
+<circle cx="608.3" cy="2076" r="6.5" fill="#fcfcfb" stroke="#1baf7a" stroke-width="2"><title>UOV-Is, compact public key: public key 66,576 bytes</title></circle>
+<circle cx="343.5" cy="2076" r="4" fill="#1baf7a"><title>UOV-Is, compact public key: signature 96 bytes</title></circle>
+<text x="828" y="2081" font-size="13" fill="#0b0b0b" text-anchor="end">66,576</text>
+<text x="928" y="2081" font-size="13" fill="#0b0b0b" text-anchor="end">96</text>
+<rect x="32" y="2101" width="4" height="30" fill="#1baf7a" rx="2"/>
+<text x="44" y="2114" font-size="13" fill="#0b0b0b" font-weight="700">UOV-Is, expanded public key</text>
+<text x="44" y="2130" font-size="11.5" fill="#6e6c66">Multivariate · target category 1</text>
+<line x1="682.1" y1="2116" x2="343.5" y2="2116" stroke="#98dbc3" stroke-width="2"/>
+<circle cx="682.1" cy="2116" r="6.5" fill="#fcfcfb" stroke="#1baf7a" stroke-width="2"><title>UOV-Is, expanded public key: public key 412,160 bytes</title></circle>
+<circle cx="343.5" cy="2116" r="4" fill="#1baf7a"><title>UOV-Is, expanded public key: signature 96 bytes</title></circle>
+<text x="828" y="2121" font-size="13" fill="#0b0b0b" text-anchor="end">412,160</text>
+<text x="928" y="2121" font-size="13" fill="#0b0b0b" text-anchor="end">96</text>
+<text x="32" y="2198" font-size="12" fill="#6e6c66">Key-encapsulation mechanisms such as ML-KEM aren't signatures and aren't shown. Encoding notes for each row, and four more parameter sets, are in</text>
+<text x="32" y="2215" font-size="12" fill="#6e6c66">docs/signature-sizes.md.</text>
+<line x1="32" y1="2240" x2="928" y2="2240" stroke="#e2e0d9"/>
+<text x="32" y="2264" font-size="12" fill="#6e6c66">Drawn by scripts/charts.py from data/projects.json and data/signature-sizes.json. Data and chart: CC BY 4.0, credit Balance Zhao.</text>
+<text x="32" y="2282" font-size="12" fill="#6e6c66">github.com/Balance0014/post-quantum-blockchains · Balance Zhao (@balance0014)</text>
 </svg>

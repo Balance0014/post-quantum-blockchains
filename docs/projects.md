@@ -6,6 +6,7 @@ The [deployment timeline](../charts/deployment-timeline.svg) and [algorithm map]
 
 | Project | Consensus | Milestone | Signing / proof scope |
 | --- | --- | --- | --- |
+| [Raqcoin (RAQ)](#raqcoin) | PoW | 2018 · Jun · ABCMint genesis | RainbowPro / UOV; multisig |
 | [Mochimo (MCM)](#mochimo) | PoW | 2018 · Jun · Mainnet launch | WOTS+ transaction signatures |
 | [QRL (QRL)](#qrl) | PoW | 2018 · Jun · Mainnet launch | XMSS transaction signatures |
 | [Nexus (NXS)](#nexus) | PoW + PoS | 2019 · Nov · Tritium mainnet upgrade | Opt-in Falcon-512; Brainpool also valid |
@@ -18,8 +19,34 @@ The [deployment timeline](../charts/deployment-timeline.svg) and [algorithm map]
 | [Neptune Cash (NPT)](#neptune-cash) | PoW | 2025 · Feb · First launch; Aug · Relaunch | Hash-based spending; STARK proofs |
 | [Nervos CKB (CKB)](#nervos-ckb) | PoW | 2026 · Jan · SPHINCS+ lock deployed on mainnet | Opt-in SPHINCS+ lock script |
 | [Quantus (QTC)](#quantus) | PoW | 2026 · Sep 9 · Mainnet launch | ML-DSA-87 / ML-DSA-65 signatures |
+| [Qbit (QBT)](#qbit) | PoW | 2026 · Jul 15 · Mainnet genesis | Bounded SLH-DSA spends (P2MR) |
+| [Discrete (XDS)](#discrete) | PoW | 2026 · Jul 15 · Mainnet launch | ML-DSA-65 spends; ML-KEM-768 delivery |
+| [Dilithion (DIL)](#dilithion) | PoW | 2026 · Jan 28 · Mainnet launch | ML-DSA-65 (Dilithium3) signatures |
 | [Parano1d (NOID)](#parano1d) | PoW | 2026 · Aug 21 · Mainnet genesis | Hash-based ZK spend proofs; no signatures |
+| [Aere Network (AERE)](#aere-network) | QBFT (PoA) | 2026 · Sep 23 · Opt-in ML-DSA transactions | Opt-in ML-DSA tx; Falcon/SLH-DSA seals |
 | [Minima (MINIMA)](#minima) | PoW | 2024 · Nov · Native coin launch (CMC date) | Winternitz OTS key tree |
+
+## Raqcoin
+
+**RAQ · mainnet · reviewed 2026-11-28**
+
+**Milestone:** The 2018 milestone is ABCMint genesis, not UOV deployment. Community materials describe a 2022 rename.
+
+**Consensus:** PoW.
+
+**Cryptographic use:** RainbowPro and UOV configurations; multisig is a separate capability.
+
+**Crypto-agility:** Key configuration selects the signing scheme. Existing keys do not change automatically.
+
+**Limits:** Since the upgrade at fork height 267120, new keys default to Rainbow configuration 274, with no public break. Keys made before the upgrade use the legacy Rainbow(16,32,32,32) parameters, publicly broken in 2022 (Kannwischer and Panny). Nodes still verify signatures from those older keys so their coins can move; coins left on them are at risk and should move to new keys. Whether the official client's prebuilt signing library does the same was not checked. NIST UOV candidate parameters are not Raqcoin deployment parameters.
+
+Sources:
+
+- [raq-info](https://raqcoin.net/info.html) — Genesis date, PoW and community project description. (community-maintained project information)
+- [raq-guide](https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/doc/MakeNewKey_Parameters_Guide.md) — Signing configurations, default 274 and optional UOV choices. (pinned source documentation)
+- [raq-multisig](https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/script.cpp) — Multisig script handling. (pinned source code)
+- [raq-legacy-break](https://github.com/mkannwischer/breaking-abc) — Attack on legacy ABCMint Rainbow parameters. (attack reproduction)
+- [raq-history](https://web.archive.org/web/20260207052236/https://raqcoin-club.s3.us-west-004.backblazeb2.com/pdf/Raqcoin%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A.pdf) — Community history describes the rename in 2022 (archived copy; the original file now answers 403). (community research)
 
 ## Mochimo
 
@@ -274,6 +301,66 @@ Sources:
 - [quantus-consensus](https://www.quantus.com/whitepaper/) — PoW consensus. (project documentation)
 - [quantus-runtime](https://github.com/Quantus-Network/quantus-wasm/blob/04174ffca2e385ca64d45ee0c9523cc1dd36707d/README.md) — ML-DSA parameter sets and spec 139 requirement. (pinned source documentation)
 
+## Qbit
+
+**QBT · mainnet · reviewed 2026-11-27**
+
+**Milestone:** Mainnet genesis was July 15, 2026; Qbit Core v1.0.0 followed on July 16.
+
+**Consensus:** SHA-256 PoW with an AuxPoW merge-mining lane feeding the same chain.
+
+**Cryptographic use:** OP_CHECKSIGPQC with a single SLH-DSA-SHA2-128s-bounded30 profile inside P2MR outputs.
+
+**Crypto-agility:** One active profile; reserved leaf versions allow a later soft fork to add another.
+
+**Limits:** The bounded profile is not a FIPS 205 parameter set and is safe only up to 2^30 signatures per key.
+
+Sources:
+
+- [qbit-spec](https://github.com/Qbit-Org/qbit/blob/d868462af42b38820c22ecf3d9016e775d922bb6/doc/consensus/p2mr-v1.md) — P2MR activation at height 0, OP_CHECKSIGPQC and the bounded SLH-DSA profile. (pinned source documentation)
+- [qbit-params](https://github.com/Qbit-Org/qbit/blob/d868462af42b38820c22ecf3d9016e775d922bb6/src/kernel/chainparams.cpp) — Mainnet genesis, restricted-output mode and 60-second target spacing. (pinned source code)
+- [qbit-release](https://github.com/Qbit-Org/qbit/releases/tag/v1.0.0) — v1.0.0 mainnet launch release. (project release record)
+
+## Discrete
+
+**XDS · mainnet · reviewed 2026-11-27**
+
+**Milestone:** The project dates mainnet to July 15, 2026.
+
+**Consensus:** PoW using DiscretePower, which binds each mining candidate to an ML-DSA-65 signature.
+
+**Cryptographic use:** ML-DSA-65 spend authorization; ML-KEM-768 encapsulation for output delivery.
+
+**Crypto-agility:** One active signing scheme; changing frozen parameters requires a hard fork.
+
+**Limits:** Spending reveals the long-term spend key and amounts are public in Phase 1; finality is node-local.
+
+Sources:
+
+- [xds-readme](https://github.com/discretecoin/discrete/blob/95271fc6b72a434014c53308f2820553417527e3/README.md) — PQ-only roles: ML-DSA-65 spend and block signatures, ML-KEM-768 view keys. (pinned source documentation)
+- [xds-site](https://discrete.cash/) — Mainnet date, phase-1 scope and stated limitations. (project website)
+- [xds-config](https://github.com/discretecoin/discrete/blob/95271fc6b72a434014c53308f2820553417527e3/src/CryptoNoteConfig.h) — 90-second difficulty target and finality depth. (pinned source code)
+
+## Dilithion
+
+**DIL · mainnet · reviewed 2026-11-27**
+
+**Milestone:** The repository dates the mainnet launch (a fair-launch reset) to January 28, 2026.
+
+**Consensus:** RandomX PoW; a VDF consensus phase is implemented but pending activation.
+
+**Cryptographic use:** Dilithium mode 3 from the FIPS 204 reference code, i.e. ML-DSA-65 sizes and encoding.
+
+**Crypto-agility:** One active signing scheme.
+
+**Limits:** DIL bridged to Base relies on Base accounts, not on Dilithium. The project uses the Dilithium3 name rather than ML-DSA-65.
+
+Sources:
+
+- [dil-readme](https://github.com/dilithion/dilithion/blob/2afb0e96b064741fa2bfb92d5b9b8c0e61734769/README.md) — Mainnet launch date and signature sizes. (pinned source documentation)
+- [dil-signer](https://github.com/dilithion/dilithion/blob/2afb0e96b064741fa2bfb92d5b9b8c0e61734769/depends/dilithium/ref/params.h) — FIPS 204 reference parameters for mode 3. (pinned source code)
+- [dil-params](https://github.com/dilithion/dilithion/blob/2afb0e96b064741fa2bfb92d5b9b8c0e61734769/src/core/chainparams.cpp) — 240-second block time and genesis parameters. (pinned source code)
+
 ## Parano1d
 
 **NOID · mainnet · reviewed 2026-11-27**
@@ -293,6 +380,26 @@ Sources:
 - [noid-readme](https://github.com/ignotusnemo/parano1d/blob/bf9175a2aa8a95998e8b25c8ae9ce7ac03eed1f2/README.md) — Genesis date, 30-second target and signatureless ownership. (pinned source documentation)
 - [noid-release](https://github.com/ignotusnemo/parano1d/releases/tag/v2.1.0) — Current node release. (project release record)
 - [noid-explorer](https://noidexplorer.org/) — Public block activity. (ecosystem block explorer)
+
+## Aere Network
+
+**AERE · mainnet · reviewed 2026-11-27**
+
+**Milestone:** Type-0x50 ML-DSA transactions were enabled on chain 2800 from block 19,900,000 (September 23, 2026).
+
+**Consensus:** QBFT with ten validators, all run by the Aere Foundation at review.
+
+**Cryptographic use:** Opt-in ML-DSA-44/65/87 transactions beside the default secp256k1 path; Falcon-512 and SLH-DSA validator seals.
+
+**Crypto-agility:** The ML-DSA parameter set is chosen per transaction by an algorithm identifier.
+
+**Limits:** PQ accounts are opt-in; secp256k1 accounts, node transport and part of each consensus message remain classical. No completed third-party audit.
+
+Sources:
+
+- [aere-aip20](https://git.aere.network/aere-network/aere-research/src/commit/6e0f7d6363bfde59f4703c371648aa1bbcd58949/aips/AIP-20.md) — Type-0x50 ML-DSA transaction format and activation record. (pinned source documentation)
+- [aere-status](https://aere.network/press-release-post-quantum-identity.html) — Validator-layer PQ stages, Foundation-run validators and audit status. (project documentation)
+- [aere-claims](https://aere.network/verifiable-claims.json) — Chain id, measured block interval and stated limits. (project documentation)
 
 ## Minima
 

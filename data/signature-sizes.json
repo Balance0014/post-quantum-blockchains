@@ -166,7 +166,7 @@
       "signature_bytes": 96,
       "nist_category": 1,
       "encoding": "UOV Round 3 specification v3.0; expanded public key",
-      "status_note": "Same parameter set as the compact point; not a different security level",
+      "status_note": "Same parameter set as the compact point; not a different security category",
       "shown_in_published_chart": true,
       "sources": [
         "size-uove"

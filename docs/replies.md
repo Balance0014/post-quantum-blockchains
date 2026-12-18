@@ -50,23 +50,23 @@ Words: say "stage {N}" and the stage name only, never "certified", "secure", "ra
 
 ## Listing bar: the replies
 
-A submitter gets three things and no more. (1) The automatic receipt when the issue is opened; the robot updates that same comment when the submitter edits the issue or adds links, and never posts a second one. (2) One result reply: listed, under watch or declined. (3) One more reply only if the status later changes (moved up to listed, or removed). We do not chase for missing material and we do not close an issue for waiting. The label on the issue shows the step in between (`status: received`, `status: waiting for material`, `status: under watch`, `status: listed`, `status: declined`); set the label when you send the result.
+A submitter gets three things and no more. (1) The automatic receipt when the issue is opened; the robot updates that same comment when the submitter edits the issue or adds links, and never posts a second one. (2) One result reply: listed, pending listing or declined. (3) One more reply only if the status later changes (moved up to listed, or removed). We do not chase for missing material and we do not close an issue for waiting. The label on the issue shows the step in between (`status: received`, `status: waiting for material`, `status: pending listing`, `status: listed`, `status: declined`); set the label when you send the result.
 
 Rules: https://balance0014.github.io/post-quantum-blockchains/listing/ (Chinese: `/zh/listing/`). Never call a project safe, and never describe a decision as a rating. If the submitter asks or appeals, answer as usual.
 
-### Listed (all five points met)
+### Listed (the three tests met)
 
-Use "Included" above, and add: "It was checked against the five points of the listing rules on {date}."
+Use "Included" above, and add: "It was checked against the three tests of the listing rules on {date}."
 
-### Under watch (some of the five points are met)
+### Pending listing (a test is not met yet)
 
-> Thanks. {name} is now under watch: its page is up, marked "Under watch", and it is in the Watchlist block below the main table: https://balance0014.github.io/post-quantum-blockchains/chains/{id}/
+> Thanks. {name} is now pending listing: its page is up, marked "Pending listing", and it is in the Pending listing block below the main table: https://balance0014.github.io/post-quantum-blockchains/chains/{id}/
 >
-> Still missing: {the points from the rules page, one line each}. When they are met and checked, it is listed; it is reviewed again after 90 days under watch. Listing is free and is not a recommendation or a rating.
+> Still missing: {the tests from the rules page, one line each} and the date it is eligible. When they are met and checked, it is listed; it is reviewed again after 90 days pending listing. Listing is free and is not a recommendation or a rating.
 
 中文:
 
-> 谢谢。{名称} 现在进了观察名单：页面已上线，标「观察中」，在主表下面的「观察名单」里：https://balance0014.github.io/post-quantum-blockchains/zh/chains/{id}/
+> 谢谢。{名称} 现在进了待收录名单：页面已上线，标「待收录」，在主表下面的「待收录名单」里：https://balance0014.github.io/post-quantum-blockchains/zh/chains/{id}/
 >
 > 还缺：{逐条写规则页上的哪几点}。齐了并核过之后正式收录；观察满 90 天会再核一次。收录免费，不代表推荐，也不是评级。
 

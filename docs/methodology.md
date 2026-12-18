@@ -12,25 +12,25 @@ Listing is free, is not for sale and is not a recommendation or a rating. The sa
 
 **Who it applies to.** Every project outside the top 200 coins by market cap on CoinGecko, whether its team submitted it, someone else did, or we found it, and whether it is new or already listed. Projects in the top 200 are collected by us and do not go through this. A project listed while it was in the top 200 keeps its place if it later drops out.
 
-**Listed.** All five must be true:
+**Listed.** All three tests must be true:
 
-1. The code is public, and it is clear which running network it belongs to.
-2. Mainnet has run for 90 days in a row, and anyone can check that at any time.
-3. At least one proof anyone can check comes from outside the project: an external audit, a third-party block explorer or independently run nodes, public support from a third-party mining pool, or a market for the coin on an exchange that CoinGecko tracks.
-4. The person submitting can speak for the project: they put one line we give them (`pqb-verify-<issue number>`) on the project's website or in its official code repository. This applies only when the project's own team submits; for a submission by someone else, or a project we found, the page says "not submitted by the project".
-5. It says who is responsible, whether there was a presale and how many tokens the team kept. A project with no team says "no project team" and gives the source. What we cannot find in public sources counts as not met.
+1. The mainnet is producing blocks, and the block data is public (the project's own block explorer counts).
+2. The node code is public, so anyone can run a node and check.
+3. Mainnet has run for 90 days in a row (a relaunch restarts the count).
+
+An outside proof, a statement of who is responsible, presale and team coins, and an audit are not requirements. When one is missing, the chain's page shows a note: "Block data from a single source" (the block data has one source) or "Responsible party, presale or team coins not stated". Whoever submits on a project's behalf puts one line we give them (`pqb-verify-<issue number>`) on the project's website or in its official code repository; that decides only who may submit, never whether a project is listed.
 
 **Declined at once** (any one): it promises returns; it rewards people with coins or deposits for each person they bring in, or pays through several levels of referrals (airdrop points for referrals are not that, but the page says so); it pretends to be another project; it has a credible record of fraud; it calls our listing a certificate, an endorsement or proof of security. The reply names the rule. A declined project can appeal once with a new source and gets an answer within 3 days; it is not reviewed again without something new.
 
-**Watchlist.** A project that hits no decline rule but does not meet all five is under watch: its page stays up, marked "Under watch" with what is missing, and it is not counted in any table, chart or total. When the missing points are met and checked, it is listed. A project still short after 90 days under watch is checked once more and removed if nothing has changed.
+**Pending listing.** A project that hits no decline rule but fails one of the three tests is pending listing: its page stays up, marked "Pending listing" with what is missing, and it is not counted in any table, chart or total. Its page says what it lacks and the date it can be listed; when the tests are met and checked, it is listed. A project still short after 90 days pending listing is checked once more and removed if nothing has changed.
 
 **Removal.** A listed or watched project that hits a decline rule is removed the same day. The Changes page records the fact and its source, nothing without a clear source, and the old address shows a short note instead of an error. Removed projects are recorded in `data/removed.json`.
 
 **Wallets, code libraries and papers** are not networks: the 90-day rule does not apply and they go to the [resources list](resources.md).
 
-**Where each result shows up.** Listed: the main table, the project's page and the Changes page. Under watch: the Watchlist block below the main table and the project's page. Removed: the Changes page and the project's old address. Declined: not on the site; the reply on the issue names the rule.
+**Where each result shows up.** Listed: the main table, the project's page and the Changes page. Pending listing: the Pending listing block below the main table and the project's page. Removed: the Changes page and the project's old address. Declined: not on the site; the reply on the issue names the rule.
 
-**In the data.** Each chain in `data/chains.json` may carry `listing`: `{"status": "listed" | "watch", "since": date, "missing": ["code", "mainnet_90d", "independent", "represents", "disclosure"], "note": {en, zh}}`. A chain without it is listed. Every count, table, chart, picker, image, sitemap and text file on the site takes its chains from one function, `scripts/listing.py`; only a person changes a status. A chain under watch that climbs into the top 200 is listed for review in the daily report; nothing changes by itself.
+**In the data.** Each chain in `data/chains.json` may carry `listing`: `{"status": "listed" | "watch", "since": date, "missing": ["code", "mainnet_90d"], "note": {en, zh}}`. A chain without it is listed, and so is a chain whose `missing` names neither `code` nor `mainnet_90d` (older entries may still name `independent` or `disclosure`, which show as notes). Every count, table, chart, picker, image, sitemap and text file on the site takes its chains from one function, `scripts/listing.py`; only a person changes a status. A chain pending listing that climbs into the top 200 is listed for review in the daily report; nothing changes by itself.
 
 ## Evidence
 
@@ -60,11 +60,15 @@ The algorithm map's signature families are lattice-based, hash-based and multiva
 
 Record the actual mechanism: choosing a parameter set, rotating to a different scheme, deploying a verification script or activating a protocol upgrade. These provide different flexibility and have different conditions. A hybrid signature or multisig feature alone does not establish the ability to replace an algorithm.
 
+Crypto-agility is "the capabilities needed to replace and adapt cryptographic algorithms" without disrupting the running system (NIST CSWP 39upd1, "Considerations for Achieving Crypto Agility: Strategies and Practices", final, first published 19 December 2025, updated 29 June 2026).
+
+Every chain carries exactly one `agility` value: `yes` (the protocol already lets a key or account use another algorithm or parameter set without a fork), `fork` (replacing the algorithm requires a fork) or `unknown` (not stated in the sources read). The mechanism is sourced plain text in `agility_note`, such as "per-key configuration selects the algorithm" or "account abstraction (ERC-4337)"; it is shown on the chain page under the value and is never a category. The home filter row "Crypto-agility" counts chains by the three values.
+
 ## Size comparisons
 
 All values are bytes for a named parameter set and encoding. Falcon points use padded signatures. The RSA reference uses a PKCS #1 DER public key with exponent 65537. The XMSS example includes a four-byte public-key identifier; it is not QRL's serialized transaction format.
 
-The two UOV-Is points use the same parameter set with compact and expanded public keys. They are not two security levels. Their category is a submission target, not certification of a blockchain deployment. Compare security assumptions, implementation needs and deployment scope alongside size. Do not infer fees, TPS or device compatibility from size alone.
+The two UOV-Is points use the same parameter set with compact and expanded public keys. They are not two security categories. Their category is a submission target, not certification of a blockchain deployment. Compare security assumptions, implementation needs and deployment scope alongside size. Do not infer fees, TPS or device compatibility from size alone.
 
 ## Deployment status in the charts
 

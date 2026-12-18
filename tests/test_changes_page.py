@@ -28,7 +28,9 @@ class ChangesPage(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         chains = json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']
-        chains = [c for c in chains if (c.get('listing') or {}).get('status', 'listed') == 'listed']  # a chain on the watchlist is in no list or count
+        sys.path.insert(0, str(ROOT / 'scripts'))
+        import listing as _l
+        chains = [c for c in chains if _l.is_listed(c)]  # a chain on the watchlist is in no list or count
         posts = sorted(((c['id'], t) for c in chains for t in c.get('x_talk') or []), key=lambda p: p[1]['date'])
         assert len(posts) >= 3, 'needs at least three X posts in the data'
         # the range starts at the third-newest post's date, so some posts fall inside it and the rest outside

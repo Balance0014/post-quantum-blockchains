@@ -323,6 +323,17 @@ def validate_chains():
         require(re.fullmatch(r'[a-z0-9-]+',cid),f'Chain ID must be lowercase letters, digits and hyphens: {cid}')
         require(c['kind'] in {'upgrading','native'} and c['network_status'] in {'mainnet','testnet','devnet'} and c['layer'] in {'L1','L2'},f'Kind, network or layer: {cid}')
         require(type(c['stage']) is int and 0<=c['stage']<=5 and c['stage_label']==STAGE_LABELS[c['stage']],f'Stage and label: {cid}')
+        require(c.get('agility') in ('yes','fork','unknown'),f'agility is one of yes, fork, unknown: {cid}')
+        require(c.get('agility_note') is None or (c['agility'] != 'unknown' and isinstance(c['agility_note'],dict)),f'agility_note is {{en, zh}} and goes with a stated value: {cid}')
+        if c.get('agility_note'): bilingual(c['agility_note'],f'{cid}.agility_note')
+        rows_ = c.get('sig_sets') or []
+        if rows_ and all(r.get('role') in ('proposed','experimental','testnet') for r in rows_):  # 12-18: nothing live, so the way in is a protocol upgrade, unless a live mechanism is stated
+            en_ = ((c.get('agility_note') or {}).get('en') or '')
+            require(c.get('agility') == 'fork' or 'abstraction' in en_ or 'is a contract' in en_,f'agility is fork when every signature row is a proposal, experimental branch or testnet (or the note shows a live mechanism such as account abstraction): {cid}')
+        # 12-18: availability is one of six, derived from the stage unless the entry says `avail` (contract wallets only / validators only)
+        av=c.get('avail')
+        require(av is None or av in ('contract','validators'),f'avail must be contract or validators (the other four follow from the stage): {cid}')
+        require(av is None or c['stage']==4,f'avail only on a stage 4 chain: {cid}')
         require(c['network_status']=='mainnet' or c['stage']<=3,f'Stage 4 and 5 need a mainnet: {cid}')
         for f in ['algo','holder_can_use_today','consensus','stage_basis']:
             bilingual(c[f],f'{cid}.{f}')
@@ -532,10 +543,40 @@ def validate_chains():
         n7=c.get('x_community_7d')
         require(n7 is None or (type(n7) is int and n7>=0),f'x_community_7d is null or a count: {cid}')
         for k,lab in (c.get('scheme_label') or {}).items():
-            require(k in ('mldsa','falcon','slhdsa','xmss','wots','other'),f'scheme_label key is a scheme (mldsa, falcon, slhdsa, xmss, wots, other): {cid}')
+            require(k in ('mldsa','falcon','slhdsa','xmss','wots','rainbow','uov','other'),f'scheme_label key is a scheme (mldsa, falcon, slhdsa, xmss, wots, rainbow, uov, other): {cid}')
             bilingual(lab,f'{cid}.scheme_label.{k}')
+        sets=c.get('sig_sets')  # one row per signature configuration the chain accepts (0.7.19)
+        if sets is not None:
+            require(isinstance(sets,list),f'sig_sets is a list (empty = no verifiable implementation found): {cid}')
+            for i,r in enumerate(sets or []):
+                w=f'{cid}.sig_sets[{i}]'
+                require(set(r)<= {'scheme','zh_name','family','params','param_std','track','role','since','since_date','since_tag','combo','param_tag','basis','break','source','note','track_text'} and {'scheme','family','params','param_std','track','role','since','source'}<=set(r),f'sig_sets row keys: {w}')
+                require(str(r.get('scheme') or '').strip() and str(r.get('params') or '').isascii() and r.get('params'),f'sig_sets scheme and ASCII params: {w}')
+                require(r.get('family') in ('lattice','hash','multivariate','code','isogeny','mpcith','symmetric','own','notsig'),f'sig_sets family is a NIST family, or notsig (a proof construction that is not a signature scheme): {w}')
+                require(type(r.get('param_std')) is bool,f'sig_sets param_std is true or false: {w}')
+                require(r.get('track') in ('std','sel','hash','round3','dropped','var','custom','pre2','pre3'),f'sig_sets track is a status: {w}')
+                require(r.get('basis') in (None,'FIPS 204','FIPS 205','SP 800-208'),f'sig_sets basis is the NIST standard the parameters depart from: {w}'); require(r.get('param_tag') in (None,'pre','r2'),f'sig_sets param_tag is pre (pre-standard version) or r2 (NIST round 2 parameter set): {w}')
+                sc=r.get('scheme') or ''
+                # the track names the exact version: the old Dilithium, SPHINCS+ and Falcon are pre-standard, only ML-DSA and SLH-DSA are FIPS 204 and 205
+                for old,new in (('Dilithium','ML-DSA'),('SPHINCS+','SLH-DSA'),('Falcon','FN-DSA')):
+                    if old in sc and new not in sc: require(r.get('track') in ('pre2','pre3') and r.get('param_tag')=='pre',f'{old} is a pre-standard version (track pre2 or pre3, param_tag pre), not {new}: {w}')
+                if r.get('track')=='std': require('ML-DSA' in sc or 'SLH-DSA' in sc,f'track std (FIPS 204 or 205) needs ML-DSA or SLH-DSA in the scheme: {w}')
+                if r.get('track') in ('pre2','pre3'): require(r.get('param_tag')=='pre' and r.get('param_std') is False,f'a pre-standard track carries param_tag pre: {w}')
+                require(r.get('role') in ('default','selectable','legacy','testnet','proposed','experimental','validators','verify'),f'sig_sets role: {w}')
+                bilingual(r['since'],f'{w}.since'); https(r['source'],f'{w}.source')
+                require(r.get('since_tag') in (None,'genesis','fork'),f'sig_sets since_tag is genesis or fork: {w}')
+                require(r.get('since_date') is None or re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(r['since_date'])),f'sig_sets since_date is a day: {w}')
+                require(r.get('combo') in (None,'and'),f'sig_sets combo is and (both must verify), or unset when the rule is unconfirmed: {w}')
+                require(r.get('zh_name') is None or (isinstance(r['zh_name'],str) and r['zh_name'].strip()),f'sig_sets zh_name is a short Chinese nickname: {w}')
+                if r.get('note') is not None: bilingual(r['note'],f'{w}.note')
+                if r.get('track_text') is not None:
+                    bilingual(r['track_text'],f'{w}.track_text'); require('或' not in r['track_text']['zh'] and ' or ' not in r['track_text']['en'],f'sig_sets track_text names one exact status, no either-or: {w}')
+                b=r.get('break')
+                if b is not None:
+                    require(re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(b.get('date'))),f'sig_sets break date: {w}')
+                    https(b.get('url'),f'{w}.break.url'); require(b.get('url2') is None or str(b['url2']).startswith('https://'),f'break url2 is a link: {w}'); bilingual(b.get('note'),f'{w}.break.note')
         for k,lab in (c.get('flag_label') or {}).items():
-            require(k in ('custom','var','nonstd','noaudit','projdata','broken'),f'flag_label key is an evidence flag (custom, var, nonstd, noaudit, projdata, broken): {cid}')
+            require(k in ('custom','var','noaudit','projdata','broken'),f'flag_label key is an evidence flag (custom, var, noaudit, projdata, broken): {cid}')
             bilingual(lab,f'{cid}.flag_label.{k}')
         if c.get('status_note') is not None:
             bilingual(c['status_note'],f'{cid}.status_note')

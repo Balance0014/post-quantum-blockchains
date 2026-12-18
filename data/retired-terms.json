@@ -59,12 +59,12 @@
   {
    "term": "Not a NIST standard",
    "match": "exact",
-   "now": "Not a NIST or IETF standard"
+   "now": "Not selected by NIST (2022)"
   },
   {
    "term": "not a NIST standard",
    "match": "exact",
-   "now": "not a NIST or IETF standard"
+   "now": "not selected by NIST"
   },
   {
    "term": "pre-standard version or parameters not reviewed",
@@ -339,12 +339,12 @@
   {
    "term": "非 NIST 标准",
    "match": "exact",
-   "now": "非 NIST/IETF 标准"
+   "now": "NIST 未选用（2022）"
   },
   {
    "term": "不是 NIST 或 IETF 标准",
    "match": "exact",
-   "now": "非 NIST/IETF 标准"
+   "now": "NIST 未选用（2022）"
   },
   {
    "term": "标准前版本或参数未核",
@@ -384,7 +384,7 @@
   {
    "term": "强度等级",
    "match": "contains",
-   "now": "NIST 强度类别"
+   "now": "NIST 安全类别"
   },
   {
    "term": "后来加上",
@@ -790,6 +790,56 @@
    "term": "拉取请求",
    "match": "contains",
    "now": "PR"
+  },
+  {
+   "term": "Not a NIST or IETF standard",
+   "match": "contains",
+   "now": "Not selected by NIST (2022), or Variant or non-standard parameters"
+  },
+  {
+   "term": "not a NIST or IETF standard",
+   "match": "contains",
+   "now": "not selected by NIST, or variant or non-standard"
+  },
+  {
+   "term": "非 NIST/IETF 标准",
+   "match": "contains",
+   "now": "NIST 未选用（2022），或变体或非标准参数"
+  },
+  {
+   "term": "published_not_standard",
+   "match": "contains",
+   "now": "nist_not_selected (Rainbow) or variant_not_reviewed (non-standard parameters)"
+  },
+  {
+   "term": "Not standardized by NIST or the IETF",
+   "match": "contains",
+   "now": "Not selected by NIST (2022)"
+  },
+  {
+   "term": "Under watch",
+   "match": "contains",
+   "now": "Pending listing"
+  },
+  {
+   "term": "观察中",
+   "match": "contains",
+   "now": "待收录"
+  },
+  {
+   "term": "观察名单",
+   "match": "contains",
+   "now": "待收录名单"
+  },
+  {
+   "term": "Watchlist",
+   "match": "contains",
+   "now": "Pending listing"
+  },
+  {
+   "term": "双签",
+   "match": "contains",
+   "now": "混合签名（经典加抗量子）或复合签名（两个抗量子）"
   }
  ]
 }

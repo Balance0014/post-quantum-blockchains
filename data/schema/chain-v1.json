@@ -145,6 +145,33 @@
     }
    }
   },
+  "signature_sets": {
+   "type": "array",
+   "description": "Optional. One row per signature configuration the chain accepts: scheme, NIST family, exact parameter set, standard or non-standard parameters, NIST track of the scheme (a status key as in schemes), role on the chain (default, selectable, legacy, testnet, proposed), since, the published break of this exact parameter set (null = none found) and the source.",
+   "items": {
+    "type": "object",
+    "required": ["scheme", "family", "params", "param_std", "track", "role", "since", "source"],
+    "properties": {
+     "scheme": {"type": "string"},
+     "family": {"enum": ["lattice", "hash", "multivariate", "code", "isogeny", "mpcith", "symmetric", "own", "notsig"]},
+     "params": {"type": "string"},
+     "param_std": {"type": "boolean", "description": "true: a parameter set NIST published for the scheme; false: non-standard parameters."},
+     "track": {"enum": ["std", "sel", "hash", "round3", "dropped", "var", "custom", "pre2", "pre3"]},
+     "basis": {"enum": ["FIPS 204", "FIPS 205", "SP 800-208"], "description": "Optional: the NIST standard this row is based on while using non-standard parameters."},
+     "param_tag": {"enum": ["pre", "r2"], "description": "Optional: pre = a pre-standard version (round 2 or 3 Dilithium, SPHINCS+ or original Falcon), r2 = a NIST round 2 parameter set."},
+     "role": {"enum": ["default", "selectable", "legacy", "testnet", "proposed", "experimental", "validators", "verify"]},
+     "zh_name": {"type": "string", "description": "Optional short Chinese nickname of the scheme, shown beside its name on the Chinese page."},
+     "since": {"type": "object", "required": ["en", "zh"]},
+     "since_date": {"type": "string", "description": "Optional day (YYYY-MM-DD) shown under the since text."},
+     "track_text": {"type": "object", "description": "Optional exact wording of the NIST track for this row, in English and Chinese (no either-or)."},
+     "since_tag": {"enum": ["genesis", "fork"], "description": "Optional: the set exists since the genesis block, or was added by a hard fork."},
+     "combo": {"enum": ["and"], "description": "Set on a row that combines schemes: every part must verify. Unset on a combination whose rule is unconfirmed."},
+     "break": {"type": ["object", "null"], "description": "date, url (optional url2, a second source; nodate hides the date) and note (en, zh) of a published break of this exact parameter set; null = none found."},
+     "source": {"type": "string"},
+     "note": {"type": "object"}
+    }
+   }
+  },
   "schemes": {
    "type": "array",
    "minItems": 1,
@@ -163,6 +190,8 @@
        "falcon",
        "xmss",
        "wots",
+       "rainbow",
+       "uov",
        "other",
        "none"
       ]
@@ -171,25 +200,32 @@
       "enum": [
        "std",
        "sel",
-       "var",
        "hash",
-       "nonstd",
+       "round3",
+       "dropped",
+       "var",
        "custom",
        "none"
       ],
-      "description": "std NIST standard, sel selected by NIST and not yet a standard, var a variant NIST has not reviewed, hash stateful hash-based, nonstd a published scheme outside the NIST and IETF standards, custom the project's own construction, none no scheme."
+      "description": "std NIST standard, sel selected by NIST and standard in development, hash stateful hash-based (SP 800-208), round3 NIST additional-signatures round 3 candidate, dropped not selected by NIST, var a variant or non-standard parameters with no outside review, custom the project's own design, none no scheme."
      }
     }
    }
+  },
+  "agility": {
+   "enum": ["yes", "fork", "unknown"],
+   "description": "Crypto-agility, the ability to replace cryptographic algorithms without disrupting the running system (NIST CSWP 39). yes = the protocol already lets a key or account use another algorithm or parameter set without a fork; fork = replacing the algorithm requires a fork; unknown = not stated. The mechanism is plain text in agility_note."
   },
   "coverage": {
    "enum": [
     "default",
     "optin",
+    "contract",
+    "validators",
     "testnet",
     "none"
    ],
-   "description": "Where holders can use post-quantum signatures today."
+   "description": "Where post-quantum signatures can be used today: default and optin (holders' own transactions on mainnet), contract (only through a smart-contract or account-abstraction wallet), validators (consensus or validator keys only, holders' transactions are not covered), testnet, none."
   },
   "migration": {
    "enum": [
@@ -389,7 +425,7 @@
   },
   "listing": {
    "type": "object",
-   "description": "Whether the chain is counted. status listed: counted everywhere on the site. status watch (shown as 'Under watch'): it has a page and a row in the watchlist, is not counted, and its badge is a neutral grey 'Under watch'. since, missing (which of code, mainnet_90d, independent, represents, disclosure are not met yet) and note (en, zh) are given only under watch. The rules: https://balance0014.github.io/post-quantum-blockchains/listing/",
+   "description": "Whether the chain is counted. status listed: counted everywhere on the site. status watch (shown as 'Pending listing'): it has a page and a row in the watchlist, is not counted, and its badge is a neutral grey 'Pending listing'. since, missing (which of code, mainnet_90d, independent, represents, disclosure are not met yet) and note (en, zh) are given only pending listing. The rules: https://balance0014.github.io/post-quantum-blockchains/listing/",
    "required": [
     "status"
    ],

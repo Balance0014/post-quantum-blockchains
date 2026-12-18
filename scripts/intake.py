@@ -54,7 +54,7 @@ BAR_DAYS = 90
 LABELS = {
     'received': ('status: received', 'c5def5', 'Received: the automatic first check ran'),
     'waiting': ('status: waiting for material', 'fbca04', 'Waiting for the submitter: something required is missing'),
-    'watch': ('status: under watch', 'bfd4f2', 'On the watchlist: not all five points are met yet'),
+    'watch': ('status: pending listing', 'bfd4f2', 'Pending listing: a test of the listing bar is not met yet'),
     'listed': ('status: listed', '0e8a16', 'Listed'),
     'declined': ('status: declined', 'b60205', 'Declined: the reply names the rule'),
 }
@@ -248,7 +248,9 @@ def known_entries():
     """Every name we already hold: [(label, status, names, ticker, repos)] from chains, projects and removed."""
     out = []
     for c in load('chains.json').get('chains', []):
-        st = (c.get('listing') or {}).get('status', 'listed')
+        sys.path.insert(0, str(ROOT / 'scripts'))
+        import listing as _l
+        st = _l.status(c)
         repos = {(c.get('code') or {}).get('repo', '').lower()} - {''}
         out.append((c['name'], st, words(c['name']) | words(c.get('zh_name') or ''), (c.get('ticker') or '').lower(), repos, c['id']))
     for r in load('removed.json').get('removed', []):
@@ -319,6 +321,7 @@ def checks(issue, fetcher=fetch, today=None, extra_text=''):
     required = [k for k in ('name', 'links', 'responsible', 'presale', 'mainnet') if blank(f.get(k))]
     chosen = [k for k in ('category', 'status') if blank(f.get(k))]
     resource = any(w in (f.get('category') or '').lower() for w in RESOURCE_WORDS)
+    upgrade = 'existing chain' in (f.get('category') or '').lower() or '已上线的老链' in (f.get('category') or '')
     md = parse_date(f.get('mainnet', ''))
     mn = {'state': 'blank'}
     if not blank(f.get('mainnet')):
@@ -330,7 +333,7 @@ def checks(issue, fetcher=fetch, today=None, extra_text=''):
             days = (today - md).days
             mn = {'state': 'future' if days < 0 else 'enough' if days >= BAR_DAYS else 'short', 'days': days, 'on': (md + timedelta(days=BAR_DAYS)).isoformat(), 'date': md.isoformat()}
     return {'zh': zh, 'fields': f, 'links': rows, 'extra_links': max(0, len(every) - len(shown)), 'name': name, 'matches': matches(name, repos),
-            'required': required, 'chosen': chosen, 'resource': resource, 'mainnet': mn, 'mixed': mixed_script(name),
+            'required': required, 'chosen': chosen, 'resource': resource, 'upgrade': upgrade, 'mainnet': mn, 'mixed': mixed_script(name),
             'testnet': 'testnet' in (f.get('status') or '').lower() or '测试网' in (f.get('status') or ''),
             'own_team': any(w in (f.get('affiliation') or '').lower() for w in ('work on or for', '项目方', '为这个项目工作', '我在这个项目')) or 'work on' in (f.get('affiliation') or '').lower()}
 
@@ -370,12 +373,13 @@ T = {
         'req_miss': '- Required answers missing: {x}. Please edit the issue and fill them in.',
         'mn_enough': '- Mainnet: launched on {date}, which is {days} days ago (90 needed).',
         'mn_short': '- Mainnet: launched on {date}, which is {days} days ago. 90 days are reached on {on}.',
-        'mn_none': '- Mainnet: you wrote that there is none. A wallet, library, standard or paper goes to the resources list; a network without a mainnet can be under watch at most.',
+        'mn_none': '- Mainnet: you wrote that there is none. A wallet, library, standard or paper goes to the resources list; a network without a mainnet can be pending listing at most.',
         'mn_bad': '- Mainnet: the date could not be read. Please write it as year-month-day, for example 2026-03-01.',
-        'mn_future': '- Mainnet: the date is in the future, so there is no mainnet yet. A project without a mainnet can be under watch at most.',
+        'mn_future': '- Mainnet: the date is in the future, so there is no mainnet yet. A project without a mainnet can be pending listing at most.',
         'mn_blank': '- Mainnet: no date given.',
+        'upgrade': "- Type: an existing chain adding post-quantum signatures. It is judged as a chain that needs an upgrade; the 90-day test counts the mainnet's age, not the age of the post-quantum feature.",
         'resource': '- Type: this looks like a wallet, library, standard or paper. The 90-day point does not apply; it goes to the [resources list]({repo}/blob/main/docs/resources.md).',
-        'testnet': '- Status: testnet only. A project without a mainnet can be under watch at most.',
+        'testnet': '- Status: testnet only. A project without a mainnet can be pending listing at most.',
         'dup': '- Possible duplicate: this looks like the same project as {x}; the first submission is the one we follow.',
         'owner': '- Who submitted: {x}',
         'gap_names': {'name': 'project name and ticker', 'links': 'website and code repository', 'responsible': 'who is responsible', 'presale': 'presale and team tokens',
@@ -405,12 +409,13 @@ T = {
         'req_miss': '- 缺少必填项：{x}。请编辑 issue 补上。',
         'mn_enough': '- 主网：{date} 上线，至今 {days} 天（需要 90 天）。',
         'mn_short': '- 主网：{date} 上线，至今 {days} 天，满 90 天要到 {on}。',
-        'mn_none': '- 主网：你写的是没有主网。钱包、代码库、标准或论文进资源清单；没有主网的网络最多进观察名单。',
+        'mn_none': '- 主网：你写的是没有主网。钱包、代码库、标准或论文进资源清单；没有主网的网络最多进待收录名单。',
         'mn_bad': '- 主网：日期没能读出来。请写成年-月-日，例如 2026-03-01。',
-        'mn_future': '- 主网：日期在未来，说明还没有主网。没有主网的项目最多进观察名单。',
+        'mn_future': '- 主网：日期在未来，说明还没有主网。没有主网的项目最多进待收录名单。',
         'mn_blank': '- 主网：没有填日期。',
+        'upgrade': '- 类型：已上线的老链正在加入抗量子签名。按「需要升级」的链评估；90 天检验算主网运行多久，不是抗量子功能上线多久。',
         'resource': '- 类型：看起来是钱包、代码库、标准或论文，不适用 90 天这一条，进[资源清单]({repo}/blob/main/docs/resources.md)（英文）。',
-        'testnet': '- 状态：只有测试网。没有主网的项目最多进观察名单。',
+        'testnet': '- 状态：只有测试网。没有主网的项目最多进待收录名单。',
         'dup': '- 可能重复：看起来和 {x} 是同一个项目，以第一条为准。',
         'owner': '- 提交人：{x}',
         'gap_names': {'name': '项目名称和代码', 'links': '官网和代码仓库', 'responsible': '谁负责', 'presale': '预售和团队留币',
@@ -429,7 +434,7 @@ def verify_line(number):
 
 def entry_words(m, lang):
     nm, st, how = m
-    label = {'listed': ('listed', '已收录'), 'watch': ('under watch', '观察中'), 'removed': ('removed', '已移出')}[st][1 if lang == 'zh' else 0]
+    label = {'listed': ('listed', '已收录'), 'watch': ('pending listing', '待收录'), 'removed': ('removed', '已移出')}[st][1 if lang == 'zh' else 0]
     return f'{code(nm)} ({label})'
 
 
@@ -473,6 +478,8 @@ def reply_text(issue, c, phrase=None, labeled=True, now=None):
     else:
         L.append(t['req_ok'])
     m = c['mainnet']
+    if c.get('upgrade'):
+        L.append(t['upgrade'])
     if c['resource']:
         L.append(t['resource'].format(repo=REPO_URL))
     elif m['state'] in ('enough', 'short'):
@@ -759,18 +766,18 @@ def verify_report(issue, c, fetcher=fetch):
 
 
 def review_lines(today=None):
-    """Reminders for a person from the data: a watch of 90 days, a chain under watch now in the top 200."""
+    """Reminders for a person from the data: a watch of 90 days, a chain pending listing now in the top 200."""
     sys.path.insert(0, str(ROOT / 'scripts'))
     import listing
     today = today or datetime.now(timezone.utc).date()
     chains = load('chains.json').get('chains', [])
     out = []
     for c in listing.watching(chains):
-        since = date.fromisoformat(c['listing']['since'])
+        since = date.fromisoformat(c['listing']['since'])  # listing.watching() = the chains still pending (a blocking test missing)
         if (today - since).days >= BAR_DAYS:
-            out.append(f"- {c['name']}: under watch for {(today - since).days} days (since {since}). Check it once more; move it out if nothing has changed.")
+            out.append(f"- {c['name']}: pending listing for {(today - since).days} days (since {since}). Check it once more; move it out if nothing has changed.")
     for cid, rank in listing.top_review(chains):
-        out.append(f'- {cid}: under watch and now #{rank} by market cap, inside the top {listing.TOP_N}. Review it; its status does not change by itself.')
+        out.append(f'- {cid}: pending listing and now #{rank} by market cap, inside the top {listing.TOP_N}. Review it; its status does not change by itself.')
     return out
 
 
