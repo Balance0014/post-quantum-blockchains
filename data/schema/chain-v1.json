@@ -153,12 +153,16 @@
     "required": ["scheme", "family", "params", "param_std", "track", "role", "since", "source"],
     "properties": {
      "scheme": {"type": "string"},
-     "family": {"enum": ["lattice", "hash", "multivariate", "code", "isogeny", "mpcith", "symmetric", "own"]},
+     "family": {"enum": ["lattice", "hash", "multivariate", "code", "isogeny", "mpcith", "symmetric", "own", "notsig"]},
      "params": {"type": "string"},
      "param_std": {"type": "boolean", "description": "true: a parameter set NIST published for the scheme; false: non-standard parameters."},
      "track": {"enum": ["std", "sel", "hash", "round3", "dropped", "var", "custom"]},
      "role": {"enum": ["default", "selectable", "legacy", "testnet", "proposed"]},
+     "zh_name": {"type": "string", "description": "Optional short Chinese nickname of the scheme, shown beside its name on the Chinese page."},
      "since": {"type": "object", "required": ["en", "zh"]},
+     "since_date": {"type": "string", "description": "Optional day (YYYY-MM-DD) shown under the since text."},
+     "since_tag": {"enum": ["genesis", "fork"], "description": "Optional: the set exists since the genesis block, or was added by a hard fork."},
+     "combo": {"enum": ["and"], "description": "Set on a row that combines schemes: every part must verify. Unset on a combination whose rule is unconfirmed."},
      "break": {"type": ["object", "null"], "description": "date, url and note (en, zh) of a published break of this exact parameter set; null = none found."},
      "source": {"type": "string"},
      "note": {"type": "object"}

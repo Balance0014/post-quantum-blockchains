@@ -4,13 +4,41 @@ const { test, expect } = require('./helpers');
 test.describe('Signature schemes in use', () => {
   test('Raqcoin lists every configuration and the page does not scroll sideways', async ({ page, u, lang }) => {
     await page.goto(u('chains/raqcoin/'));
-    const rows = page.locator('table.sigtab tbody tr');
+    const rows = page.locator('table.sigtab tbody tr.sig-r');
     await expect(rows).toHaveCount(8);
     const t = await page.locator('table.sigtab').innerText();
     expect(t).toContain('Rainbow(16,72,8,48)');
     expect(t).toContain('Rainbow(16,32,32,32)');
     expect(t).toMatch(lang === 'zh' ? /非标准参数/ : /Non-standard parameters/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+  });
+  test('one table of six columns: no overflow at 390 and 1024, no clipped cell, a visible label on every phone cell, the legacy row last in the warning colours', async ({ page, u }) => {
+    for (const w of [390, 1024]) {
+      await page.setViewportSize({ width: w, height: 900 });
+      await page.goto(u('chains/raqcoin/'));
+      const r = await page.evaluate(() => {
+        const t = document.querySelector('table.sigtab'), box = t.closest('.sigs').getBoundingClientRect();
+        const rows = [...t.querySelectorAll('tr.sig-r')];
+        const cells = [...t.querySelectorAll('tbody td')];
+        return {
+          sw: document.documentElement.scrollWidth, iw: innerWidth,
+          clipped: cells.filter((c) => c.getBoundingClientRect().right > box.right + 1 || c.scrollWidth > c.clientWidth + 1).length,
+          cols: t.querySelectorAll('thead th').length,
+          unlabelled: rows.flatMap((x) => [...x.children]).filter((c) => !c.dataset.l || (innerWidth < 760 && getComputedStyle(c, '::before').content === 'none')).length,
+          lastWarn: rows[rows.length - 1].classList.contains('sig-warn'), firstDefault: /Rainbow\(16,72,8,48\)/.test(rows[0].innerText),
+          breaks: [...t.querySelectorAll('td')].filter((c) => /^\s*[—–-]\s*$/.test(c.textContent)).length,
+        };
+      });
+      expect(r.sw, 'page width at ' + w).toBeLessThanOrEqual(r.iw);
+      expect(r.cols).toBe(6); expect(r.clipped, 'clipped cells at ' + w).toBe(0); expect(r.unlabelled).toBe(0);
+      expect(r.lastWarn).toBe(true); expect(r.firstDefault).toBe(true); expect(r.breaks).toBe(0);
+    }
+  });
+  test('the summary line is made from the rows; the combination row says both signatures must verify', async ({ page, u, lang }) => {
+    await page.goto(u('chains/raqcoin/'));
+    const sum = await page.locator('.sigs-sum').innerText();
+    expect(lang === 'zh' ? sum.replace(/\s/g, '') : sum).toMatch(lang === 'zh' ? /新密钥默认用Rainbow。现用的7组参数都是非标准参数，都没找到公开攻破；创世时的旧参数2022年已被攻破，但仍被接受。/ : /New keys default to Rainbow\. All 7 current parameter sets are non-standard, and none has a published break; the genesis-era parameters were broken in 2022 but are still accepted\./);
+    await expect(page.locator('table.sigtab b[data-tip]').filter({ hasText: lang === 'zh' ? '双签' : 'Dual signature' })).toHaveAttribute('data-tip', lang === 'zh' ? '一笔交易同时带两个签名，两个都通过才有效。' : /both must verify/);
   });
   test('a chain without sig_sets shows no table', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));

@@ -2579,8 +2579,14 @@ html.bt h1 .nw,html.bt h2 .nw,html.bt h3 .nw,html.bt .hero h1 .nw,html.bt .en-n 
 html.bt .entries .entry > .en-n{min-width:0}
 .sigs-h{font-size:var(--t-md)}
 .sigs{margin-top:var(--sp-2)}
-.sigtab{min-width:960px;font-size:var(--t-sm)}
+.sigtab{width:100%;font-size:var(--t-sm)}
 .sigtab th,.sigtab td{text-align:left;vertical-align:top;padding:6px var(--sp-2)}
+.sigtab td,.sigtab td:first-child{white-space:normal}.sigtab .chip{white-space:nowrap}.sigtab .mono{white-space:nowrap}.sigtab td:first-child b{overflow-wrap:anywhere}
+.sigs-sum{margin:0 0 var(--sp-2);line-height:1.5}
+@media (min-width:761px){.sigtab td:nth-child(1){min-width:10.5em}.sigtab td:nth-child(3){min-width:6.5em}.sigtab td:nth-child(4){min-width:8em}.sigtab td:nth-child(6){white-space:nowrap}.sigtab td:nth-child(5){min-width:10em}}
+.sigtab .sig-warn td{background:var(--warn-bg)}.sigtab .sig-warn td:first-child{box-shadow:inset 3px 0 0 var(--warn)}
+.sigtab .sig-n td{padding-top:0}
+@media (max-width:760px){.sigtab .mono{white-space:normal;overflow-wrap:anywhere}.sigs .tscroll{border:0;overflow:visible}.sigtab,.sigtab tbody{display:block}.sigtab thead{display:none}.sigtab tr{display:block}table.sigtab .sig-r,table.sigtab .sig-n{padding:0;background:var(--surface)}.sigtab .sig-r{border:1px solid var(--line);border-radius:var(--r-md);margin-top:var(--sp-2);overflow:hidden}.sigtab .sig-r.has-n{border-bottom:0;border-radius:var(--r-md) var(--r-md) 0 0;margin-bottom:0}.sigtab .sig-n{border:1px solid var(--line);border-top:0;border-radius:0 0 var(--r-md) var(--r-md)}table.sigtab td{display:grid;grid-template-columns:5.5rem 1fr;gap:var(--sp-2);padding:4px var(--sp-3)}table.sigtab .sig-r td::before{content:attr(data-l);display:block;margin:0;color:var(--ink-3);font-size:var(--t-xs);font-weight:600;text-transform:uppercase;letter-spacing:.05em}.sigtab .v{min-width:0}table.sigtab .sig-n td{display:block}.sigtab .sig-warn td:first-child{box-shadow:none}}
 .sigs .tscroll{border:1px solid var(--line);border-radius:var(--r-md)}
 .sec-hd,.sigs-hd{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-3)}
 .sec-hd h2,.sigs-hd h3{margin:0;min-width:0;flex:1 1 auto}

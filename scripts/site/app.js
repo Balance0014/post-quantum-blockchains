@@ -433,7 +433,7 @@ const UI = {
     grp_more: (n) => `+${n} more`, cum_zoom: "(zoomed in)", cat_split: (t, r, st) => `${t} are in the CoinGecko top 200 by market cap, the ones the home cards count${r ? `; ${r} are not${st != null ? ` (all at stage ${st})` : ""}` : ""}.`, f_zero: "No chain is in this group yet.", f_zero_f: "No chain is left in this group with the other filters chosen.", show_all: (n) => `Show all ${n} chains`, show_less: "Show fewer", fs_open: "Filter", fs_h: "Filter the list", fs_done: (n) => `Show ${n} ${n === 1 ? "chain" : "chains"}`, fs_close: "Close filters", am_open: (n) => `Show all ${n} chains`, am_close: "Show the summary only", src_site: "This site's data", howc: "How the numbers are counted", theme_to_light: "Switch to light mode", theme_to_dark: "Switch to dark mode", cl_algo: "Matched by algorithm or label", cl_all: (n) => `Show all ${n} in the table`, dym: "Did you mean: ", ln_up: "upgrading", ln_nat: "native", see_native: "See the post-quantum native chains", list_more: (n) => `Show ${n} more`, list_less: "Show fewer",
     th_cov: "Availability", th_prog: "Latest milestone",
     prog_n90: (n) => `${n} recorded ${n === 1 ? "milestone" : "milestones"} in the last 90 days`, prog_none: "None recorded",
-    ss: { std: "NIST standard (FIPS 204/205)", sel: "NIST-selected, standard in development (FIPS 206)", hash: "NIST stateful hash-based standard (SP 800-208)", round3: "Round 3 candidate, NIST additional signatures", dropped: "Not selected by NIST (2022)", var: "Variant or non-standard parameters · no outside review", custom: "Own design", none: "No post-quantum scheme" },
+    ss: { std: "NIST standard (FIPS 204/205)", sel: "NIST-selected, standard in development (FIPS 206)", hash: "NIST stateful hash-based standard (SP 800-208)", round3: "Round 3 candidate, NIST additional signatures", dropped: "NIST round 3 finalist, not selected (2022)", var: "Variant or non-standard parameters · no outside review", custom: "Own design", none: "No post-quantum scheme" },
     ss_s: { std: "NIST standard", sel: "FIPS 206 in development", hash: "SP 800-208", round3: "round 3 candidate", dropped: "not selected by NIST", var: "variant or non-standard", custom: "own design", none: "none" },
     scheme_other: "Custom scheme",
     level: (a, open) => a === "unassessed" ? "Not assessed" : a === "not_stated" ? "Parameter set not stated" : `NIST level ${a.join(" / ")}` + (open && open.length ? ` · ${open.join(", ")} set not stated` : ""),
@@ -466,7 +466,7 @@ const UI = {
     run_len: (days) => days >= 365 ? `${(days / 365.25).toFixed(1)} years` : days >= 60 ? `${Math.round(days / 30.44)} months` : plural(days, "day", "days"),
     am_title: "Algorithm map", am_note2: (n, two) => two ? `${n} chains at stage 2 or higher. Some use two families, so the rows add up to more than ${n}.` : `${n} chains at stage 2 or higher, counted by signature family and stage.`, am_fam: "Family", am_all: "Chains", am_cell: (n, f, st) => `${n} ${n === 1 ? "chain" : "chains"}: ${f}, ${st}`, am_key: "Tap a number to list its chains.", am_note: (n) => `The ${n} chains at stage 2 or higher, by signature family; color shows NIST status.`,
     sh_sec: "Share", v_none: "None yet", v_ns: "Not stated",
-    sigs_h: "Signature schemes in use", sigs_p: "One row per configuration the chain accepts.", sigs_cols: ["Scheme", "NIST family", "Parameter set (field size, then variable counts)", "Parameters", "NIST track of the scheme", "Role on this chain", "Since", "Published break of this exact parameter set", "Source"],
+    sigs_h: "Signature schemes in use", sigs_cols: ["Scheme", "Parameters", "Role", "Since", "Published break", "Source"], sigs_notsig: "Not a signature scheme", sigs_tip_mv: "First number: field size. Then the variable counts.", sigs_tip_and: "One transaction carries both signatures, and both must verify.", sigs_tip_hy: "One transaction carries all the signatures, and all must verify.", sigs_combo: { and: "Dual signature", hy: "Hybrid signature", un: "Combination (verification rule unconfirmed)" }, sigs_tag: { genesis: "Genesis", fork: "Hard fork" }, sigs_src: { code: "Code", paper: "Paper", doc: "Docs" },
     sigs_std: { true: "Standard parameters", false: "Non-standard parameters" }, sigs_role: { default: "Default for new keys", selectable: "Selectable", legacy: "Legacy, still accepted", testnet: "Testnet", proposed: "Proposed" }, sigs_none: "None found",
     d_algo_h: "Algorithm", d_cov_h: "Availability", d_prog_h: "Progress", d_ev_h: "Evidence", lk_h: (n) => `Searched, nothing found (${n})`, lk_cols: ["Where we looked", "Checked"], d_bg_h: "Chain facts",
     d_bg_note: "",
@@ -797,7 +797,7 @@ const UI = {
     grp_more: (n) => `另有 ${n} 条`, cum_zoom: "（放大）", cat_split: (t, r, st) => `其中 ${t} 条在 CoinGecko 市值前 200，首页卡片算的就是这些${r ? `；另 ${r} 条不在前 200${st != null ? `（都在阶段 ${st}）` : ""}` : ""}。`, f_zero: "目前没有链属于这一项。", f_zero_f: "在已选的其他筛选条件下，这一项没有链。", show_all: (n) => `显示全部 ${n} 条`, show_less: "收起", fs_open: "筛选", fs_h: "筛选列表", fs_done: (n) => `看这 ${n} 条`, fs_close: "关闭筛选", am_open: (n) => `展开全部 ${n} 条链`, am_close: "只看汇总", src_site: "本站数据", howc: "数字怎么算的", theme_to_light: "切换到浅色模式", theme_to_dark: "切换到深色模式", cl_algo: "按算法或标签匹配到的链", cl_all: (n) => `在表格里看全部 ${n} 条`, dym: "你要找的是不是：", ln_up: "升级中", ln_nat: "原生", see_native: "看原生抗量子链", list_more: (n) => `展开其余 ${n} 条`, list_less: "收起",
     th_cov: "可用范围", th_prog: "最新里程碑",
     prog_n90: (n) => `近 90 天已录入的里程碑 ${n} 条`, prog_none: "暂无抗量子里程碑记录。",
-    ss: { std: "NIST 正式标准（FIPS 204/205）", sel: "NIST 已选定、标准制定中（FIPS 206）", hash: "NIST 有状态哈希签名标准（SP 800-208）", round3: "NIST 附加签名第 3 轮候选", dropped: "NIST 未选用（2022）", var: "变体或非标准参数 · 未经外部评估", custom: "自研方案", none: "尚无抗量子方案" },
+    ss: { std: "NIST 正式标准（FIPS 204/205）", sel: "NIST 已选定、标准制定中（FIPS 206）", hash: "NIST 有状态哈希签名标准（SP 800-208）", round3: "NIST 附加签名第 3 轮候选", dropped: "NIST 第 3 轮决赛方案，未入选（2022）", var: "变体或非标准参数 · 未经外部评估", custom: "自研方案", none: "尚无抗量子方案" },
     ss_s: { std: "NIST 标准", sel: "FIPS 206 制定中", hash: "SP 800-208", round3: "第 3 轮候选", dropped: "NIST 未选用", var: "变体或非标参数", custom: "自研方案", none: "尚无抗量子方案" },
     scheme_other: "自研方案",
     level: (a, open) => a === "unassessed" ? "未评估" : a === "not_stated" ? "未写明参数集" : `NIST 强度类别 ${a.join(" / ")}` + (open && open.length ? ` · ${open.join("、")} 未写明参数集` : ""),
@@ -830,8 +830,8 @@ const UI = {
     run_len: (days) => days >= 365 ? `${(days / 365.25).toFixed(1)} 年` : days >= 60 ? `${Math.round(days / 30.44)} 个月` : `${days} 天`,
     am_title: "算法版图", am_note2: (n, two) => two ? `阶段 2 及以上 ${n} 条链。有的链两族都用，所以各行相加多于 ${n}。` : `阶段 2 及以上的 ${n} 条链，按签名家族和阶段计数。`, am_fam: "家族", am_all: "链数", am_cell: (n, f, st) => `${n} 条链：${f}，${st}`, am_key: "点数字看是哪些链。", am_note: (n) => `阶段 2 及以上的 ${n} 条链，按签名家族分行，颜色为 NIST 状态。`,
     sh_sec: "分享", v_none: "尚无", v_ns: "未说明",
-    sigs_h: "在用的签名方案", sigs_p: "链接受的每一种配置占一行。", sigs_cols: ["方案", "NIST 分类", "参数集（域大小，再是变量个数）", "参数", "方案的 NIST 路线", "在这条链上的角色", "起用时间", "这组参数的公开攻破", "出处"],
-    sigs_std: { true: "标准参数", false: "非标准参数" }, sigs_role: { default: "新密钥默认", selectable: "可选", legacy: "旧配置，仍被接受", testnet: "测试网", proposed: "已提案" }, sigs_none: "未找到",
+    sigs_h: "在用的签名方案", sigs_cols: ["算法", "参数", "角色", "起用", "公开攻破", "出处"], sigs_notsig: "不是签名方案", sigs_tip_mv: "第一个数是域的大小，后面是变量个数。", sigs_tip_and: "一笔交易同时带两个签名，两个都通过才有效。", sigs_tip_hy: "一笔交易同时带多个签名，全部通过才有效。", sigs_combo: { and: "双签", hy: "混合签名", un: "组合（验证方式未确认）" }, sigs_tag: { genesis: "创世", fork: "硬分叉" }, sigs_src: { code: "代码", paper: "论文", doc: "文档" },
+    sigs_std: { true: "标准参数", false: "非标准参数" }, sigs_role: { default: "新密钥默认", selectable: "可选用", legacy: "仍被接受", testnet: "测试网", proposed: "已提案" }, sigs_none: "未找到",
     d_algo_h: "算法", d_cov_h: "可用范围", d_prog_h: "进展", d_ev_h: "证据", lk_h: (n) => `查过，未找到（${n} 处）`, lk_cols: ["查过的地方", "核对日期"], d_bg_h: "链的基本情况",
     d_bg_note: "",
     k_status: "标准状态", k_level: "NIST 强度类别", k_sizes: "参考大小", k_hybrid: "混合签名", k_audit: "抗量子代码的审计",
@@ -895,7 +895,7 @@ Object.assign(UI.zh, {
 /* the algorithm map: NIST families and statuses */
 Object.assign(UI.en, {
   nfam: { lattice: "Lattice-based", hash: "Hash-based", multivariate: "Multivariate", code: "Code-based", isogeny: "Isogeny-based", mpcith: "MPC-in-the-Head", symmetric: "Symmetric-based", other: "Other" },
-  nist: { fips: "NIST standard (FIPS 204/205)", draft: "NIST-selected, standard in development (FIPS 206)", sp800208: "NIST stateful hash-based standard (SP 800-208)", round3: "Round 3 candidate, NIST additional signatures", dropped: "Not selected by NIST (2022)", broken: "Publicly broken at every parameter set", notnist: "Not submitted to NIST" },
+  nist: { fips: "NIST standard (FIPS 204/205)", draft: "NIST-selected, standard in development (FIPS 206)", sp800208: "NIST stateful hash-based standard (SP 800-208)", round3: "Round 3 candidate, NIST additional signatures", dropped: "NIST round 3 finalist, not selected (2022)", broken: "Publicly broken at every parameter set", notnist: "Not submitted to NIST" },
   nist_var: "variant · not evaluated by NIST", nist_h: "NIST status on the algorithm map", nist_p: "The map groups schemes by NIST\u2019s mathematical families and colors them by where each stands at NIST. A variant keeps the color of the scheme it varies and gets a dashed outline.", nist_cols: ["Status", "What it means", "NIST record"], nist_var_k: "Dashed: variant · no outside review", nist_own: "custom scheme",
   nist_rainbow: "NIST judged all submitted parameter sets below their security targets, and the Rainbow-I (SL1) parameters can be practically broken; no source says the scheme fails at every parameter set. Each chain's parameters are on its chain page", nist_wots: "a part of XMSS and SLH-DSA, not a NIST standard on its own",
   nist_snova: "SNOVA: in a key-recovery attack published on 2026-09-22 (Beullens and Hess, ePrint 2026/2154), six alternative parameter sets fall short of their claimed security, and private keys were actually recovered for four of them; the recommended parameters are not affected.",
@@ -906,7 +906,7 @@ Object.assign(UI.en, {
 });
 Object.assign(UI.zh, {
   nfam: { lattice: "格密码", hash: "哈希", multivariate: "多变量", code: "编码", isogeny: "同源", mpcith: "MPC-in-the-Head", symmetric: "对称", other: "其他" },
-  nist: { fips: "NIST 正式标准（FIPS 204/205）", draft: "NIST 已选定、标准制定中（FIPS 206）", sp800208: "NIST 有状态哈希签名标准（SP 800-208）", round3: "NIST 附加签名第 3 轮候选", dropped: "NIST 未选用（2022）", broken: "任何参数下都已被公开攻破", notnist: "没有提交 NIST" },
+  nist: { fips: "NIST 正式标准（FIPS 204/205）", draft: "NIST 已选定、标准制定中（FIPS 206）", sp800208: "NIST 有状态哈希签名标准（SP 800-208）", round3: "NIST 附加签名第 3 轮候选", dropped: "NIST 第 3 轮决赛方案，未入选（2022）", broken: "任何参数下都已被公开攻破", notnist: "没有提交 NIST" },
   nist_var: "变体 · 未经 NIST 评估", nist_h: "算法版图上的 NIST 状态", nist_p: "版图按 NIST 的数学家族给方案分行，按各自在 NIST 的进度上色。变体沿用所变方案的颜色，加虚线框。", nist_cols: ["状态", "含义", "NIST 记录"], nist_var_k: "虚线框：变体 · 未经外部评估", nist_own: "自研方案",
   nist_rainbow: "NIST 判定全部提交参数组都低于目标强度，其中 Rainbow-I（SL1）参数可被实际攻破；没有来源说这个方案在任何参数下都被攻破。各链现用的参数见链详情页", nist_wots: "是 XMSS 和 SLH-DSA 的组成部分，单独使用不是 NIST 标准",
   nist_snova: "SNOVA：2026-09-22 公布的密钥恢复攻击（Beullens 和 Hess，ePrint 2026/2154）中，6 组备选参数的强度低于声称值，其中 4 组已实际恢复私钥；推荐参数不受影响。",
@@ -1789,9 +1789,42 @@ const secShare = (c, id, title, rows) => { const dom = (u) => { try { return new
     job: { kind: "rows", size: "og", path: `chains/${c.id}/`, rows: { chain: c.id, name: name(c), title, date: fmtDate(D.asof), rows: rows.map(([a, b, u]) => [a, b, dom(u)]) } } };
   SHARE_LIVE[`sh-sec-${id}`] = () => o; /* the panel is filled as it opens, with its image drawn then */
   return shareMenu(o); };
-const sigRowsOf = (c) => (c.sig_sets || []).map((r) => [r.scheme + " " + r.params, `${L("sigs_std")[r.param_std]} · ${L("ss")[r.track]} · ${L("sigs_role")[r.role]} · ${r.break ? fmtDate(r.break.date) + " " + T(r.break.note) : L("sigs_none")}`, r.source]);
+/* the table's order: the default row, the rest of its scheme, other schemes, combinations, then legacy or broken rows (in the warning colours) */
+const sigWarn = (r) => r.role === "legacy" || !!r.break, sigCombo = (r) => / \+ /.test(r.scheme);
+function sigOrdered(c) {
+  const rows = (c.sig_sets || []).map((r, i) => ({ r, i })), d = rows.find((x) => x.r.role === "default"), k = (x) => x.r === (d && d.r) ? 0 : sigWarn(x.r) ? 4 : sigCombo(x.r) ? 3 : d && x.r.scheme === d.r.scheme ? 1 : 2;
+  return rows.sort((a, b) => k(a) - k(b) || a.i - b.i).map((x) => x.r);
+}
+const sigKind = (u) => /eprint|arxiv|doi\.org|\.pdf/i.test(u) ? "paper" : /github\.com|gitlab\./i.test(u) ? "code" : "doc";
+const sigName = (r) => r.zh_name && lang === "zh" ? `${r.scheme} ${r.zh_name}` : r.scheme;
+const sigComboWord = (r) => !sigCombo(r) ? "" : r.combo === "and" ? (r.scheme.split(" + ").length > 2 ? L("sigs_combo").hy : L("sigs_combo").and) : L("sigs_combo").un;
+/* one sentence made from the rows: the default, how many current sets are standard, whether any has a published break, what is legacy */
+function sigSummary(c) {
+  const rows = c.sig_sets || [], cur = rows.filter((r) => r.role !== "legacy"), old = rows.filter((r) => r.role === "legacy"), def = rows.find((r) => r.role === "default"), n = cur.length, std = cur.filter((r) => r.param_std).length, brk = cur.filter((r) => r.break).length, zh = lang === "zh";
+  const only = cur.every((r) => ["default", "selectable"].includes(r.role)), p = [];
+  if (def) p.push(zh ? `新密钥默认用 ${def.scheme}。` : `New keys default to ${def.scheme}. `);
+  const a = zh ? (n === 1 ? `只有 1 组参数，是${std ? "标准" : "非标准"}参数` : `${only ? "现用" : "表中"}的 ${n} 组参数${std === 0 ? "都是非标准参数" : std === n ? "都是标准参数" : `里有 ${std} 组是标准参数`}`) : (n === 1 ? `The one parameter set is ${std ? "standard" : "non-standard"}` : std === 0 || std === n ? `All ${n} ${only ? "current" : "listed"} parameter sets are ${std ? "standard" : "non-standard"}` : `${std} of the ${n} ${only ? "current" : "listed"} parameter sets are standard`);
+  const b = zh ? (brk === 0 ? "都没找到公开攻破" : `其中 ${brk} 组有公开攻破`) : (brk === 0 ? "none has a published break" : `${brk} ${brk === 1 ? "has" : "have"} a published break`);
+  p.push(zh ? `${a}，${b}` : `${a}, and ${b}`);
+  if (old.length) { const y = (old.find((r) => r.break) || {}).break, yr = y ? y.date.slice(0, 4) : "", gen = old.some((r) => r.since_tag === "genesis"); p.push(zh ? `；${gen ? "创世时的" : ""}旧参数${yr ? ` ${yr} 年已被攻破，但` : ""}仍被接受。` : `; the ${gen ? "genesis-era" : "legacy"} parameters ${yr ? `were broken in ${yr} but ` : ""}are still accepted.`); } else p.push(".");
+  return p.join("");
+}
+const sigRowsOf = (c) => sigOrdered(c).map((r) => [sigName(r) + " " + r.params, `${L("sigs_std")[r.param_std]} · ${L("ss")[r.track]} · ${L("sigs_role")[r.role]} · ${r.break ? fmtDate(r.break.date) + " " + T(r.break.note) : L("sigs_none")}`, r.source]);
 const tlRowsOf = (c) => (c.timeline || []).filter((m) => m.date).sort((a, b) => sortKey(b.date).localeCompare(sortKey(a.date))).map((m) => [fmtDate(m.date), T(m), m.url || ""]);
-const sigTable = (c) => !c.sig_sets ? "" : `<div class="sigs"><p class="note-small">${esc(L("sigs_p"))}</p><div class="tscroll"><table class="scale sigtab"><thead><tr>${L("sigs_cols").map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${c.sig_sets.map((r) => `<tr><td>${esc(r.scheme)}</td><td>${esc(L("sfam")[r.family])}</td><td class="mono">${esc(r.params)}</td><td>${esc(L("sigs_std")[r.param_std])}</td><td><span class="ssw ${r.track}" aria-hidden="true"></span> ${esc(L("ss")[r.track])}</td><td>${esc(L("sigs_role")[r.role])}</td><td>${esc(T(r.since))}</td><td>${r.break ? `${esc(fmtDate(r.break.date))} · ${esc(T(r.break.note))}${lang === "zh" ? "" : " "}${srcLink(r.break.url)}` : esc(L("sigs_none"))}</td><td>${srcLink(r.source)}${r.note ? `<br><span class="note-small">${esc(T(r.note))}</span>` : ""}</td></tr>`).join("")}</tbody></table></div></div>`;
+const sigTable = (c) => {
+  if (!c.sig_sets) return "";
+  const seen = new Set(), cols = L("sigs_cols"), td = (k, h) => `<td data-l="${esc(cols[k])}"><div class="v">${h}</div></td>`;
+  const rows = sigOrdered(c).map((r) => {
+    const first = !seen.has(r.scheme), combo = sigComboWord(r); seen.add(r.scheme);
+    const tipMv = r.family === "multivariate" ? ` tabindex="0" data-tip="${esc(L("sigs_tip_mv"))}"` : "", tipCo = combo && r.combo === "and" ? ` tabindex="0" data-tip="${esc(r.scheme.split(" + ").length > 2 ? L("sigs_tip_hy") : L("sigs_tip_and"))}"` : "";
+    const name = combo ? `<b${tipCo}>${esc(combo)} · ${esc(r.scheme)}</b>` : `<b>${esc(sigName(r))}</b>`;
+    const trk = !combo && first ? `<br><span class="note-small"><span class="ssw ${r.track}" aria-hidden="true"></span> ${esc(r.family === "notsig" ? L("sigs_notsig") : L("sfam")[r.family])} · ${esc(L("ss")[r.track])}</span>` : "";
+    const since = `${esc(T(r.since))}${r.since_date ? `<br><span class="note-small">${esc(r.since_date)}</span>` : ""}${r.since_tag ? ` <span class="chip">${esc(L("sigs_tag")[r.since_tag])}</span>` : ""}`;
+    const brk = r.break ? `${esc(fmtDate(r.break.date))} · ${esc(T(r.break.note))}${lang === "zh" ? "" : " "}${srcLink(r.break.url, L("sigs_src")[sigKind(r.break.url)])}` : esc(L("sigs_none"));
+    return `<tr class="sig-r${sigWarn(r) ? " sig-warn" : ""}${r.note ? " has-n" : ""}">${td(0, name + trk)}${td(1, `<span class="mono"${tipMv}>${esc(r.params)}</span><br><span class="chip">${esc(L("sigs_std")[r.param_std])}</span>`)}${td(2, esc(L("sigs_role")[r.role]))}${td(3, since)}${td(4, brk)}${td(5, srcLink(r.source, L("sigs_src")[sigKind(r.source)]))}</tr>${r.note ? `<tr class="sig-n${sigWarn(r) ? " sig-warn" : ""}"><td colspan="6"><span class="note-small">${esc(T(r.note))}</span></td></tr>` : ""}`;
+  }).join("");
+  return `<div class="sigs"><p class="sigs-sum">${esc(sigSummary(c))}</p><div class="tscroll"><table class="scale sigtab"><thead><tr>${cols.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div></div>`;
+};
 const algoPre = (c) => {
   /* a chain whose deployment does not fit the stage's wording states it in data/chains.json algo_label (stellar: live for contracts, not accounts) */
   if (c.alab) return `<span class="algo-pre">${esc(T(c.alab))}</span>`;

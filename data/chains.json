@@ -4472,9 +4472,18 @@
      "date": "2023-02-01",
      "type": "mainnet",
      "grade": "primary",
-     "name": "Fork at block 267,120: the chain starts accepting larger Rainbow/UOV parameter sets for new keys. This followed the 2022 break of the original Rainbow(16,32,32,32) set by a classical-computer attack (Beullens; Kannwischer and Panny forged a signature for a legacy ABCMint address on 7 Jul 2022). Announced with v0.0.1.9 on 22 Jan 2023.",
-     "zh": "第 267,120 个区块分叉：链开始为新密钥接受更大的 Rainbow/UOV 参数集。此前，原参数集 Rainbow(16,32,32,32)在 2022 年被经典计算机攻破（Beullens 攻击；Kannwischer 和 Panny 于 2022-07-07 伪造了一个旧 ABCMint 地址的签名）。2023-01-22 随 v0.0.1.9 预告。",
+     "name": "Fork at block 267,120: the chain starts accepting larger Rainbow/UOV parameter sets for new keys. This followed the 2022 break of the original Rainbow(16,32,32,32) set by a classical-computer attack (Beullens; Kannwischer and Panny forged a signature for a legacy ABCMint address on 7 Jul 2022). Announced with v0.0.1.9 on 22 Jan 2023. The release notes give no reason for the fork. Keys made with the old parameters are still accepted by the current code.",
+     "zh": "第 267,120 个区块分叉：链开始为新密钥接受更大的 Rainbow/UOV 参数集。此前，原参数集 Rainbow(16,32,32,32)在 2022 年被经典计算机攻破（Beullens 攻击；Kannwischer 和 Panny 于 2022-07-07 伪造了一个旧 ABCMint 地址的签名）。2023-01-22 随 v0.0.1.9 预告。发布说明没有写分叉的原因。用旧参数生成的密钥，在现行代码里仍被接受。",
      "source_url": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/key.h#L24",
+     "verified": true
+    },
+    {
+     "date": "2025-12-01",
+     "type": "code",
+     "grade": "primary",
+     "name": "Raqcoin (RAQ) repository started from the ABCMint codebase, using the same chain's data directory; who authorised the rename is not stated publicly.",
+     "zh": "社区以 ABCMint 代码库另起 Raqcoin（RAQ）仓库，沿用同一条链的数据目录；改名由谁授权，没有找到公开说明。",
+     "source_url": "https://github.com/RAQ-coin/Raqcoin/commits/main",
      "verified": true
     },
     {
@@ -4552,11 +4561,14 @@
      "track": "dropped",
      "role": "default",
      "since": {
-      "en": "Block 267,120 (2023-02-01 per the explorer)",
-      "zh": "第 267,120 个区块（据区块浏览器为 2023-02-01）"
+      "en": "Block 267,120",
+      "zh": "第 267,120 个区块"
      },
      "break": null,
-     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L179"
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L179",
+     "zh_name": "彩虹",
+     "since_date": "2023-02-01",
+     "since_tag": "fork"
     },
     {
      "scheme": "Rainbow",
@@ -4566,11 +4578,14 @@
      "track": "dropped",
      "role": "selectable",
      "since": {
-      "en": "Block 267,120 (2023-02-01 per the explorer)",
-      "zh": "第 267,120 个区块（据区块浏览器为 2023-02-01）"
+      "en": "Block 267,120",
+      "zh": "第 267,120 个区块"
      },
      "break": null,
-     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L187"
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L187",
+     "zh_name": "彩虹",
+     "since_date": "2023-02-01",
+     "since_tag": "fork"
     },
     {
      "scheme": "Rainbow",
@@ -4580,11 +4595,14 @@
      "track": "dropped",
      "role": "selectable",
      "since": {
-      "en": "Block 267,120 (2023-02-01 per the explorer)",
-      "zh": "第 267,120 个区块（据区块浏览器为 2023-02-01）"
+      "en": "Block 267,120",
+      "zh": "第 267,120 个区块"
      },
      "break": null,
-     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L195"
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L195",
+     "zh_name": "彩虹",
+     "since_date": "2023-02-01",
+     "since_tag": "fork"
     },
     {
      "scheme": "UOV",
@@ -4594,11 +4612,14 @@
      "track": "round3",
      "role": "selectable",
      "since": {
-      "en": "Block 267,120 (2023-02-01 per the explorer)",
-      "zh": "第 267,120 个区块（据区块浏览器为 2023-02-01）"
+      "en": "Block 267,120",
+      "zh": "第 267,120 个区块"
      },
      "break": null,
-     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L163"
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L163",
+     "zh_name": "油醋",
+     "since_date": "2023-02-01",
+     "since_tag": "fork"
     },
     {
      "scheme": "UOV",
@@ -4608,11 +4629,14 @@
      "track": "round3",
      "role": "selectable",
      "since": {
-      "en": "Block 267,120 (2023-02-01 per the explorer)",
-      "zh": "第 267,120 个区块（据区块浏览器为 2023-02-01）"
+      "en": "Block 267,120",
+      "zh": "第 267,120 个区块"
      },
      "break": null,
-     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L167"
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L167",
+     "zh_name": "油醋",
+     "since_date": "2023-02-01",
+     "since_tag": "fork"
     },
     {
      "scheme": "UOV",
@@ -4622,11 +4646,14 @@
      "track": "round3",
      "role": "selectable",
      "since": {
-      "en": "Block 267,120 (2023-02-01 per the explorer)",
-      "zh": "第 267,120 个区块（据区块浏览器为 2023-02-01）"
+      "en": "Block 267,120",
+      "zh": "第 267,120 个区块"
      },
      "break": null,
-     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L171"
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L171",
+     "zh_name": "油醋",
+     "since_date": "2023-02-01",
+     "since_tag": "fork"
     },
     {
      "scheme": "Rainbow + UOV",
@@ -4636,15 +4663,18 @@
      "track": "var",
      "role": "selectable",
      "since": {
-      "en": "Block 267,120 (2023-02-01 per the explorer)",
-      "zh": "第 267,120 个区块（据区块浏览器为 2023-02-01）"
+      "en": "Block 267,120",
+      "zh": "第 267,120 个区块"
      },
      "break": null,
-     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L207",
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/91946b7/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L1746-L1783",
      "note": {
-      "en": "Listed in the public configuration table (config 513) as one key that signs with both; not tested on chain.",
-      "zh": "列在公开配置表里（配置 513），一把密钥同时用两种方案签名；未在链上测试。"
-     }
+      "en": "Config 513 in the public configuration table: one key signs with both, and the signature is accepted only if both verify. Not tested on chain.",
+      "zh": "公开配置表里的配置 513：一把密钥同时用两种方案签名，两个都验证通过才被接受。链上未测试。"
+     },
+     "since_date": "2023-02-01",
+     "since_tag": "fork",
+     "combo": "and"
     },
     {
      "scheme": "Rainbow",
@@ -4654,8 +4684,8 @@
      "track": "dropped",
      "role": "legacy",
      "since": {
-      "en": "Genesis, 2018-06-18",
-      "zh": "创世，2018-06-18"
+      "en": "2018-06-18",
+      "zh": "2018-06-18"
      },
      "break": {
       "date": "2022-07-07",
@@ -4669,7 +4699,9 @@
      "note": {
       "en": "Still verified with no height condition (key.cpp L112).",
       "zh": "至今仍被验证，没有高度条件（key.cpp 第 112 行）。"
-     }
+     },
+     "zh_name": "彩虹",
+     "since_tag": "genesis"
     }
    ],
    "scheme_label": {

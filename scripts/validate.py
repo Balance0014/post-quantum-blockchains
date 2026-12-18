@@ -543,13 +543,17 @@ def validate_chains():
             require(isinstance(sets,list) and sets,f'sig_sets is a non-empty list: {cid}')
             for i,r in enumerate(sets or []):
                 w=f'{cid}.sig_sets[{i}]'
-                require(set(r)<= {'scheme','family','params','param_std','track','role','since','break','source','note'} and {'scheme','family','params','param_std','track','role','since','source'}<=set(r),f'sig_sets row keys: {w}')
+                require(set(r)<= {'scheme','zh_name','family','params','param_std','track','role','since','since_date','since_tag','combo','break','source','note'} and {'scheme','family','params','param_std','track','role','since','source'}<=set(r),f'sig_sets row keys: {w}')
                 require(str(r.get('scheme') or '').strip() and str(r.get('params') or '').isascii() and r.get('params'),f'sig_sets scheme and ASCII params: {w}')
-                require(r.get('family') in ('lattice','hash','multivariate','code','isogeny','mpcith','symmetric','own'),f'sig_sets family is a NIST family: {w}')
+                require(r.get('family') in ('lattice','hash','multivariate','code','isogeny','mpcith','symmetric','own','notsig'),f'sig_sets family is a NIST family, or notsig (a proof construction that is not a signature scheme): {w}')
                 require(type(r.get('param_std')) is bool,f'sig_sets param_std is true or false: {w}')
                 require(r.get('track') in ('std','sel','hash','round3','dropped','var','custom'),f'sig_sets track is a status: {w}')
                 require(r.get('role') in ('default','selectable','legacy','testnet','proposed'),f'sig_sets role: {w}')
                 bilingual(r['since'],f'{w}.since'); https(r['source'],f'{w}.source')
+                require(r.get('since_tag') in (None,'genesis','fork'),f'sig_sets since_tag is genesis or fork: {w}')
+                require(r.get('since_date') is None or re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(r['since_date'])),f'sig_sets since_date is a day: {w}')
+                require(r.get('combo') in (None,'and'),f'sig_sets combo is and (both must verify), or unset when the rule is unconfirmed: {w}')
+                require(r.get('zh_name') is None or (isinstance(r['zh_name'],str) and r['zh_name'].strip()),f'sig_sets zh_name is a short Chinese nickname: {w}')
                 if r.get('note') is not None: bilingual(r['note'],f'{w}.note')
                 b=r.get('break')
                 if b is not None:
