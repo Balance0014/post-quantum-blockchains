@@ -136,6 +136,18 @@ def comment_for(issue):
     return '\n'.join(lines)
 
 
+TITLE_LABELS = {'project:': 'project submission', 'correction:': 'correction'}
+
+
+def label_from_title(issue):
+    """The label an issue's title prefix stands for, when the issue has none of the kind labels; else None."""
+    have = {l['name'] for l in issue.get('labels', [])}
+    if have & set(TITLE_LABELS.values()):
+        return None
+    title = (issue.get('title') or '').strip().lower()
+    return next((v for k, v in TITLE_LABELS.items() if title.startswith(k)), None)
+
+
 def is_integration(issue):
     labels = {l['name'] for l in issue.get('labels', [])}
     return 'integration' in labels or (issue.get('title') or '').strip().lower().startswith(INTEGRATION_TITLE.lower())
@@ -219,6 +231,12 @@ def main():
     event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text(encoding='utf-8'))
     issue = event['issue']
     name = os.environ.get('GITHUB_EVENT_NAME', 'issues')
+    label = label_from_title(issue)
+    if label:
+        # opened without the form (by the API or gh), so the form's label is missing: the title prefix the form sets decides it
+        issue.setdefault('labels', []).append({'name': label})
+        if not os.environ.get('TRIAGE_DRY_RUN'):
+            add_label(issue, label)
     if 'project submission' in {l['name'] for l in issue.get('labels', [])}:
         # a project submission is handled by scripts/intake.py: the first check, labels and ONE reply that is edited, not repeated,
         # when the submitter edits the issue or comments with new links (see its header for the safety rules)
