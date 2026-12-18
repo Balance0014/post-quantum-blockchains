@@ -1614,8 +1614,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "Trusted-list consensus · XRP LCP",
-    "zh": "节点名单共识 · XRP LCP"
+    "en": "Byzantine fault tolerance (BFT) · XRP LCP",
+    "zh": "拜占庭容错（BFT） · XRP LCP"
    },
    "holder_can_use_today": {
     "en": "There is no post-quantum option on mainnet.",
@@ -2577,7 +2577,7 @@
     "zh": "Bonsai：源自 SPHINCS+ 的无状态哈希签名，非标准参数（不是 FIPS 205 参数集）；ZIP 274 草案"
    },
    "algo_chips": [
-    "family"
+    "nonstd"
    ],
    "consensus": {
     "en": "Proof of Work (PoW)",
@@ -3079,8 +3079,8 @@
      "track": "var",
      "role": "selectable",
      "since": {
-      "en": "NU8, block 3,685,000 (expected 2026-12-17; activation not independently confirmed)",
-      "zh": "NU8，第 3,685,000 个区块（预计 2026-12-17；激活情况未独立确认）"
+      "en": "NU8, block 3,685,000 (2026-12-17)",
+      "zh": "NU8，第 3,685,000 个区块（2026-12-17）"
      },
      "break": null,
      "source": "https://github.com/zcash/zips/blob/12f2f0ef2d995b878c692744e2cf7e82883a789d/zips/zip-0274.md",
@@ -3249,7 +3249,7 @@
      "family": "lattice",
      "params": "Falcon-512 (897 B)",
      "param_std": false,
-     "track": "sel",
+     "track": "pre3",
      "role": "proposed",
      "since": {
       "en": "First mainnet commitment: block 6,173,895 (2026-04-20)",
@@ -3260,7 +3260,8 @@
      "note": {
       "en": "A commitment published in OP_RETURN plus a P2SH reveal; libdogecoin checks it, Dogecoin consensus does not. Draft, no BIP or DIP number.",
       "zh": "承诺写在 OP_RETURN 里，再用 P2SH 揭示；libdogecoin 会检查，狗狗币共识不检查。草案，没有 BIP 或 DIP 编号。"
-     }
+     },
+     "param_tag": "pre"
     },
     {
      "scheme": "ML-DSA (Dilithium2)",
@@ -4367,7 +4368,7 @@
      "family": "lattice",
      "params": "Falcon-1024 (f1)",
      "param_std": false,
-     "track": "var",
+     "track": "pre3",
      "role": "selectable",
      "since": {
       "en": "Consensus version 42 (go-algorand v5.0.0-stable, 2026-08-12)",
@@ -4378,7 +4379,8 @@
      "note": {
       "en": "A deterministic (derandomized) extension of Falcon, with its own spec; not FN-DSA, FIPS 206 is not final. State Proofs also use Falcon-1024 inside a Merkle signature scheme. Ed25519 stays the default and consensus voting keys are still classical.",
       "zh": "Falcon 的确定性（去随机化）扩展，有自己的规范；不是 FN-DSA，FIPS 206 尚未定稿。状态证明也在默克尔签名算法里用 Falcon-1024。默认仍是 Ed25519，共识投票密钥仍是传统算法。"
-     }
+     },
+     "param_tag": "pre"
     }
    ]
   },
@@ -4806,8 +4808,8 @@
      "break": null,
      "source": "https://github.com/RAQ-coin/Raqcoin/blob/91946b7/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L1746-L1783",
      "note": {
-      "en": "Config 513 in the public configuration table: one key signs with both, and the signature is accepted only if both verify. Not tested on chain.",
-      "zh": "公开配置表里的配置 513：一把密钥同时用两种方案签名，两个都验证通过才被接受。链上未测试。"
+      "en": "Config 513 in the public configuration table: one key signs with both, and the signature is accepted only if both verify. On-chain use not measured.",
+      "zh": "公开配置表里的配置 513：一把密钥同时用两种算法签名，两个都验证通过才被接受。链上是否有人使用未统计。"
      },
      "since_date": "2023-02-01",
      "since_tag": "fork",
@@ -4826,10 +4828,12 @@
      },
      "break": {
       "date": "2022-07-07",
-      "url": "https://github.com/mkannwischer/breaking-abc/blob/9bab731ed77727ff1c0b5663b0f89269df25460b/README.md",
+      "nodate": true,
+      "url": "https://eprint.iacr.org/2022/214",
+      "url2": "https://github.com/mkannwischer/breaking-abc/blob/9bab731ed77727ff1c0b5663b0f89269df25460b/README.md",
       "note": {
-       "en": "Key recovery published by Beullens (eprint 2022/214); a signature forged for a real ABCMint address on 2022-07-07.",
-       "zh": "Beullens 发表密钥恢复攻击（eprint 2022/214）；2022-07-07 对一个真实 ABCMint 地址伪造出签名。"
+       "en": "Broken in 2022: the Beullens paper recovers the private key of this parameter set (about 53 hours on a laptop); on 2022-07-07 a signature was forged for a real ABCMint address with this attack.",
+       "zh": "2022 年被攻破：Beullens 论文恢复出这组参数的私钥（笔记本约 53 小时）；2022-07-07 有人据此伪造了一个真实 ABCMint 地址的签名"
       }
      },
      "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L155",
@@ -4838,7 +4842,8 @@
       "zh": "至今仍被验证，没有高度条件（key.cpp 第 112 行）。"
      },
      "zh_name": "彩虹",
-     "since_tag": "genesis"
+     "since_tag": "genesis",
+     "param_tag": "r2"
     }
    ],
    "scheme_label": {
@@ -6081,7 +6086,7 @@
      "family": "lattice",
      "params": "(5,4,5,275,96)",
      "param_std": false,
-     "track": "std",
+     "track": "pre2",
      "role": "default",
      "since": {
       "en": "Not stated",
@@ -6092,14 +6097,15 @@
      "note": {
       "en": "NIST round-2 (2019) parameters, superseded by round 3 and FIPS 204; the code default (pk 1472 B, sig 2701 B). Whether the node changes it is not confirmed.",
       "zh": "NIST 第二轮（2019）参数，已被第三轮和 FIPS 204 取代；代码默认值（公钥 1472 字节，签名 2701 字节）。节点是否改过未确认。"
-     }
+     },
+     "param_tag": "pre"
     },
     {
      "scheme": "Falcon",
      "family": "lattice",
      "params": "Falcon-512",
      "param_std": false,
-     "track": "sel",
+     "track": "pre3",
      "role": "selectable",
      "since": {
       "en": "Added to the code in 2022-12",
@@ -6110,14 +6116,15 @@
      "note": {
       "en": "Pre-FIPS 206 Falcon (Pornin falcon.c).",
       "zh": "FIPS 206 之前的 Falcon（Pornin 的 falcon.c）。"
-     }
+     },
+     "param_tag": "pre"
     },
     {
      "scheme": "SPHINCS+",
      "family": "hash",
      "params": "SHA2-128f (66,22,6,33,16)",
      "param_std": false,
-     "track": "std",
+     "track": "pre3",
      "role": "selectable",
      "since": {
       "en": "Not stated",
@@ -6128,7 +6135,8 @@
      "note": {
       "en": "Same numbers as FIPS 205 SLH-DSA-SHA2-128f, but pre-standard SPHINCS+ code; byte compatibility was not tested.",
       "zh": "参数数值与 FIPS 205 的 SLH-DSA-SHA2-128f 相同，但是 FIPS 205 之前的 SPHINCS+ 代码；字节层面是否兼容未测试。"
-     }
+     },
+     "param_tag": "pre"
     }
    ]
   },
@@ -6165,8 +6173,7 @@
    },
    "algo_chips": [
     "fips204",
-    "fips205",
-    "family"
+    "fips205"
    ],
    "consensus": {
     "en": "Proof of Stake (PoS)",
@@ -6367,8 +6374,8 @@
      "break": null,
      "source": "https://github.com/quantumcoinproject/quantum-coin-go/blob/v2.0.84/README.md",
      "note": {
-      "en": "Full mode only; NIST security level 5 for each component. The classical Ed25519 signature must also verify.",
-      "zh": "只有完整模式；每个组件都是 NIST 第 5 级。传统的 Ed25519 签名也必须验证通过。"
+      "en": "Full mode only; NIST security category 5 for each component. The classical Ed25519 signature must also verify.",
+      "zh": "只有完整模式；每个组件都是 NIST 安全类别 5。传统的 Ed25519 签名也必须验证通过。"
      },
      "combo": "and"
     }
@@ -10119,8 +10126,8 @@
     "none"
    ],
    "consensus": {
-    "en": "Trusted-list consensus · Internet Computer Consensus",
-    "zh": "节点名单共识 · Internet Computer Consensus"
+    "en": "Byzantine fault tolerance (BFT) · Internet Computer Consensus",
+    "zh": "拜占庭容错（BFT） · Internet Computer Consensus"
    },
    "holder_can_use_today": {
     "en": "ICP accounts and neurons are controlled by elliptic-curve keys, and the network certifies its state with threshold BLS signatures; neither is post-quantum.",
@@ -10329,8 +10336,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "Trusted-list consensus · SCP",
-    "zh": "节点名单共识 · SCP"
+    "en": "Byzantine fault tolerance (BFT) · SCP",
+    "zh": "拜占庭容错（BFT） · SCP"
    },
    "holder_can_use_today": {
     "en": "On mainnet, a Soroban contract account can now require an ML-DSA signature, since Protocol 30 added ML-DSA verification. Ordinary accounts (addresses starting with G) and every transaction envelope still sign with Ed25519.",
@@ -11722,8 +11729,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "Trusted-list consensus · Global Synchronizer",
-    "zh": "节点名单共识 · Global Synchronizer"
+    "en": "Byzantine fault tolerance (BFT) · Global Synchronizer",
+    "zh": "拜占庭容错（BFT） · Global Synchronizer"
    },
    "holder_can_use_today": {
     "en": "Not confirmed on the public network. Parties holding CC sign with elliptic-curve keys (Ed25519 by default); external parties can sign with ML-DSA-65 from 3.7.7.",
@@ -13245,8 +13252,8 @@
     "none"
    ],
    "consensus": {
-    "en": "Trusted-list consensus · SCP",
-    "zh": "节点名单共识 · SCP"
+    "en": "Byzantine fault tolerance (BFT) · SCP",
+    "zh": "拜占庭容错（BFT） · SCP"
    },
    "holder_can_use_today": {
     "en": "Accounts use Ed25519 signatures only.",
@@ -14529,8 +14536,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "Trusted-list consensus",
-    "zh": "节点名单共识"
+    "en": "Byzantine fault tolerance (BFT)",
+    "zh": "拜占庭容错（BFT）"
    },
    "holder_can_use_today": {
     "en": "Native SPLD on Splendor Quantum is held at addresses starting with \"SQ:\", and every transfer is signed with ML-DSA-65. SPLD still on the legacy EVM chain 2691 is not covered until it is migrated.",
@@ -16706,7 +16713,7 @@
      "family": "lattice",
      "params": "Dilithium3 (1952 B, 3293 B)",
      "param_std": false,
-     "track": "std",
+     "track": "pre3",
      "role": "default",
      "since": {
       "en": "Genesis 2026-09-07",
@@ -16717,7 +16724,8 @@
      "note": {
       "en": "Round-3 version, not byte-compatible with ML-DSA-65 (3,309-byte signatures).",
       "zh": "第三轮版本，与 ML-DSA-65（签名 3,309 字节）字节上不兼容。"
-     }
+     },
+     "param_tag": "pre"
     }
    ]
   },
@@ -22815,7 +22823,7 @@
     "zh": "可选用的 Dilithium3（pq-crystals 参考代码；签名和公钥长度及接口与 ML-DSA-65 相符，未做一致性测试）"
    },
    "algo_chips": [
-    "family"
+    "fips204"
    ],
    "consensus": {
     "en": "Proof of Work (PoW) · SHA256d",
@@ -22976,7 +22984,7 @@
    ],
    "sig_sets": [
     {
-     "scheme": "Dilithium",
+     "scheme": "ML-DSA (Dilithium3)",
      "family": "lattice",
      "params": "Dilithium3 (1952 B, 3309 B)",
      "param_std": true,

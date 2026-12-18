@@ -83,7 +83,7 @@ test.describe('Filters and search: partitions, empty options, words', () => {
   test('one status vocabulary: Raqcoin\'s page and a row say the NIST-track words, never the retired "not a NIST or IETF standard"', async ({ page, u, lang }) => {
     await page.goto(u('chains/raqcoin/'));
     const t = await page.locator('main').innerText();
-    expect(t).toMatch(lang === 'zh' ? /NIST 未选用/ : /not selected by NIST/i);
+    expect(t).toMatch(lang === 'zh' ? /NIST 未入选/ : /not selected by NIST/i);
     expect(t).not.toMatch(/非 NIST\/IETF 标准|Not a NIST or IETF standard/i);
     // every status label on the page is the algorithm map's word for it
     await page.goto(u(''));

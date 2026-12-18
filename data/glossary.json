@@ -216,7 +216,7 @@
   {
    "term": {
     "en": "NIST security category",
-    "zh": "NIST 强度类别"
+    "zh": "NIST 安全类别"
    },
    "def": {
     "en": "NIST's strength categories for post-quantum schemes, 1 to 5: category 1 is roughly as hard to break as AES-128, category 5 roughly as hard as AES-256.",
@@ -229,7 +229,7 @@
      "security category"
     ],
     "zh": [
-     "强度类别"
+     "安全类别"
     ]
    }
   },

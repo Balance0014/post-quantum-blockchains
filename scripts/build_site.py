@@ -78,9 +78,9 @@ CHIPS = {
     'fips205': {'tone': 'std', 'en': 'SLH-DSA · NIST FIPS 205', 'zh': 'SLH-DSA · NIST 标准 FIPS 205'},
     'falcon': {'tone': 'std', 'en': 'Falcon · NIST-selected (FIPS 206 in development)', 'zh': 'Falcon · NIST 选定（FIPS 206 制定中）'},
     'xmss': {'tone': 'std', 'en': 'XMSS · IETF RFC 8391, NIST SP 800-208', 'zh': 'XMSS · IETF 标准 RFC 8391、NIST SP 800-208'},
-    'family': {'tone': 'fam', 'en': 'NIST family · pre-standard version or parameters, no outside review', 'zh': 'NIST 同族 · 标准前版本或参数，未经外部评估'},
+    'family': {'tone': 'fam', 'en': 'Pre-standard version', 'zh': '标准前版本'},
     'sphincs': {'tone': 'fam', 'en': 'SPHINCS+ · basis of SLH-DSA', 'zh': 'SPHINCS+ · SLH-DSA 的前身'},
-    'wots': {'tone': 'warn', 'en': 'Hash-based · not a standard on its own', 'zh': '哈希签名 · 单独使用无对应标准'},
+    'wots': {'tone': 'warn', 'en': 'A component of XMSS (RFC 8391); not approved on its own in NIST SP 800-208', 'zh': 'XMSS 的组成部分（RFC 8391），单独使用不在 NIST SP 800-208 之内'},
     'nonstd': {'tone': 'warn', 'en': 'Non-standard parameters', 'zh': '非标准参数'},  # the data key of a published scheme used with a parameter set outside its standard
     'custom': {'tone': 'warn', 'en': 'Custom scheme', 'zh': '自研方案'},
     'broken': {'tone': 'warn', 'en': 'Old parameters broken', 'zh': '旧参数已被攻破'},
@@ -547,7 +547,7 @@ def zh_punctuation_errors(page_html):
 BANNED_EN = re.compile(r'\b(safe|safely|safety|guarantee[sd]?|quantum[- ]proof|unhackable|unbreakable|buy|sell|price target|official proposal repo\w*)\b', re.I)
 # 安全 as a verdict is banned; as part of a name it is not (安全审计 audit, 安全认证 certification, 安全官 officer, and
 # the agencies and systems named on the official timeline page, among them Canada's 网络安全中心, its Centre for Cyber Security)
-BANNED_ZH = re.compile(r'安全(?!审计|认证|官)|防量子|买入|卖出|目标价|抄底|稳赚|官方提案库')
+BANNED_ZH = re.compile(r'安全(?!审计|认证|官|类别)|防量子|买入|卖出|目标价|抄底|稳赚|官方提案库')
 # the one place the word may stand unquoted: the question a searcher types ("Is Bitcoin quantum safe?", 比特币量子安全吗？), which a
 # chain page's FAQ asks in the searcher's words and answers with facts (safe_answer); never an answer or a verdict
 QUOTED = re.compile(r'quantum safe\?|量子安全吗？|"[^"]*"|“[^”]*”|「[^」]*」|‘[^’]*’|美国国家安全局|国家安全系统|国家安全备忘录|英国国家网络安全中心|网络安全中心|美国网络安全与基础设施安全局')
@@ -1623,7 +1623,7 @@ CSV_COLUMNS = ('id', 'name', 'ticker', 'group', 'kind', 'market_cap_rank', 'stag
                'data_version', 'data_checked', 'listing', 'signature_sets')  # columns are only added at the end, never moved; listing: listed or watch
 
 CSV_STATUS = {'std': 'nist_standard', 'sel': 'nist_selected', 'hash': 'stateful_hash_based', 'round3': 'nist_round3_candidate',
-              'dropped': 'nist_not_selected', 'pre2': 'pre_standard_round2', 'pre3': 'pre_standard_round3', 'var': 'variant_not_reviewed', 'custom': 'own_construction', 'none': 'none'}
+              'dropped': 'nist_not_selected', 'var': 'variant_not_reviewed', 'custom': 'own_construction', 'none': 'none'}
 
 
 def listing_view(c):
@@ -1636,7 +1636,7 @@ def listing_view(c):
 
 def sig_sets_csv(v):
     """signature_sets column: `scheme params | standard or non-standard parameters | NIST track | role | published break date or none`, rows joined by ' ; '."""
-    return ' ; '.join(f"{r['params']} | {'standard' if r['param_std'] else 'non_standard'}_parameters | {CSV_STATUS[r['track']]} | {r['role']} | "
+    return ' ; '.join(f"{r['params']} | {'standard' if r['param_std'] else 'non_standard'}_parameters | {CSV_STATUS.get(r['track']) or {'pre2': 'pre_standard_round2', 'pre3': 'pre_standard_round3'}[r['track']]} | {r['role']} | "
                       f"{(r.get('break') or {}).get('date', 'none_found')}" for r in v.get('sig_sets') or [])
 
 

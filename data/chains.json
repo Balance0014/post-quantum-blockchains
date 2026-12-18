@@ -1612,8 +1612,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "Trusted-list consensus · XRP LCP",
-    "zh": "节点名单共识 · XRP LCP"
+    "en": "Byzantine fault tolerance (BFT) · XRP LCP",
+    "zh": "拜占庭容错（BFT） · XRP LCP"
    },
    "holder_can_use_today": {
     "en": "There is no post-quantum option on mainnet.",
@@ -2575,7 +2575,7 @@
     "zh": "Bonsai：源自 SPHINCS+ 的无状态哈希签名，非标准参数（不是 FIPS 205 参数集）；ZIP 274 草案"
    },
    "algo_chips": [
-    "family"
+    "nonstd"
    ],
    "consensus": {
     "en": "Proof of Work (PoW)",
@@ -6171,8 +6171,7 @@
    },
    "algo_chips": [
     "fips204",
-    "fips205",
-    "family"
+    "fips205"
    ],
    "consensus": {
     "en": "Proof of Stake (PoS)",
@@ -6373,8 +6372,8 @@
      "break": null,
      "source": "https://github.com/quantumcoinproject/quantum-coin-go/blob/v2.0.84/README.md",
      "note": {
-      "en": "Full mode only; NIST security level 5 for each component. The classical Ed25519 signature must also verify.",
-      "zh": "只有完整模式；每个组件都是 NIST 第 5 级。传统的 Ed25519 签名也必须验证通过。"
+      "en": "Full mode only; NIST security category 5 for each component. The classical Ed25519 signature must also verify.",
+      "zh": "只有完整模式；每个组件都是 NIST 安全类别 5。传统的 Ed25519 签名也必须验证通过。"
      },
      "combo": "and"
     }
@@ -10125,8 +10124,8 @@
     "none"
    ],
    "consensus": {
-    "en": "Trusted-list consensus · Internet Computer Consensus",
-    "zh": "节点名单共识 · Internet Computer Consensus"
+    "en": "Byzantine fault tolerance (BFT) · Internet Computer Consensus",
+    "zh": "拜占庭容错（BFT） · Internet Computer Consensus"
    },
    "holder_can_use_today": {
     "en": "ICP accounts and neurons are controlled by elliptic-curve keys, and the network certifies its state with threshold BLS signatures; neither is post-quantum.",
@@ -10335,8 +10334,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "Trusted-list consensus · SCP",
-    "zh": "节点名单共识 · SCP"
+    "en": "Byzantine fault tolerance (BFT) · SCP",
+    "zh": "拜占庭容错（BFT） · SCP"
    },
    "holder_can_use_today": {
     "en": "On mainnet, a Soroban contract account can now require an ML-DSA signature, since Protocol 30 added ML-DSA verification. Ordinary accounts (addresses starting with G) and every transaction envelope still sign with Ed25519.",
@@ -11728,8 +11727,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "Trusted-list consensus · Global Synchronizer",
-    "zh": "节点名单共识 · Global Synchronizer"
+    "en": "Byzantine fault tolerance (BFT) · Global Synchronizer",
+    "zh": "拜占庭容错（BFT） · Global Synchronizer"
    },
    "holder_can_use_today": {
     "en": "Not confirmed on the public network. Parties holding CC sign with elliptic-curve keys (Ed25519 by default); external parties can sign with ML-DSA-65 from 3.7.7.",
@@ -13251,8 +13250,8 @@
     "none"
    ],
    "consensus": {
-    "en": "Trusted-list consensus · SCP",
-    "zh": "节点名单共识 · SCP"
+    "en": "Byzantine fault tolerance (BFT) · SCP",
+    "zh": "拜占庭容错（BFT） · SCP"
    },
    "holder_can_use_today": {
     "en": "Accounts use Ed25519 signatures only.",
@@ -14535,8 +14534,8 @@
     "fips204"
    ],
    "consensus": {
-    "en": "Trusted-list consensus",
-    "zh": "节点名单共识"
+    "en": "Byzantine fault tolerance (BFT)",
+    "zh": "拜占庭容错（BFT）"
    },
    "holder_can_use_today": {
     "en": "Native SPLD on Splendor Quantum is held at addresses starting with \"SQ:\", and every transfer is signed with ML-DSA-65. SPLD still on the legacy EVM chain 2691 is not covered until it is migrated.",
@@ -22822,7 +22821,7 @@
     "zh": "可选用的 Dilithium3（pq-crystals 参考代码；签名和公钥长度及接口与 ML-DSA-65 相符，未做一致性测试）"
    },
    "algo_chips": [
-    "family"
+    "fips204"
    ],
    "consensus": {
     "en": "Proof of Work (PoW) · SHA256d",

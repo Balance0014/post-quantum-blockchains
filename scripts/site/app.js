@@ -433,10 +433,10 @@ const UI = {
     grp_more: (n) => `+${n} more`, cum_zoom: "(zoomed in)", cat_split: (t, r, st) => `${t} are in the CoinGecko top 200 by market cap, the ones the home cards count${r ? `; ${r} are not${st != null ? ` (all at stage ${st})` : ""}` : ""}.`, f_zero: "No chain is in this group yet.", f_zero_f: "No chain is left in this group with the other filters chosen.", show_all: (n) => `Show all ${n} chains`, show_less: "Show fewer", fs_open: "Filter", fs_h: "Filter the list", fs_done: (n) => `Show ${n} ${n === 1 ? "chain" : "chains"}`, fs_close: "Close filters", am_open: (n) => `Show all ${n} chains`, am_close: "Show the summary only", src_site: "This site's data", howc: "How the numbers are counted", theme_to_light: "Switch to light mode", theme_to_dark: "Switch to dark mode", cl_algo: "Matched by algorithm or label", cl_all: (n) => `Show all ${n} in the table`, dym: "Did you mean: ", ln_up: "upgrading", ln_nat: "native", see_native: "See the post-quantum native chains", list_more: (n) => `Show ${n} more`, list_less: "Show fewer",
     th_cov: "Availability", th_prog: "Latest milestone",
     prog_n90: (n) => `${n} recorded ${n === 1 ? "milestone" : "milestones"} in the last 90 days`, prog_none: "None recorded",
-    ss: { pre2: "Pre-standard (round 2)", pre3: "Pre-standard (round 3)", std: "NIST standard (FIPS 204/205)", sel: "NIST-selected, standard in development (FIPS 206)", hash: "NIST stateful hash-based standard (SP 800-208)", round3: "Round 3 candidate, NIST additional signatures", dropped: "NIST round 3 finalist, not selected (2022)", var: "Variant or non-standard parameters · no outside review", custom: "Own design", none: "No post-quantum scheme" },
-    ss_s: { std: "NIST standard", sel: "FIPS 206 in development", hash: "SP 800-208", round3: "round 3 candidate", dropped: "not selected by NIST", var: "variant or non-standard", custom: "own design", none: "none" },
+    ss: { std: "NIST standard (FIPS 204/205)", sel: "NIST-selected, standard in development (FIPS 206)", hash: "NIST stateful hash-based standard (SP 800-208)", round3: "Round 3 candidate, NIST additional signatures", dropped: "NIST round 3 finalist, not selected (2022)", var: "Non-standard parameters or pre-standard version", custom: "Unpublished construction", none: "No post-quantum scheme", pre2: "Pre-standard (round 2)", pre3: "Pre-standard (round 3)" },
+    ss_s: { std: "NIST standard", sel: "FIPS 206 in development", hash: "SP 800-208", round3: "round 3 candidate", dropped: "not selected by NIST", var: "non-standard or pre-standard", custom: "unpublished construction", none: "none" },
     scheme_other: "Custom scheme",
-    level: (a, open) => a === "unassessed" ? "Not assessed" : a === "not_stated" ? "Parameter set not stated" : `NIST level ${a.join(" / ")}` + (open && open.length ? ` · ${open.join(", ")} set not stated` : ""),
+    level: (a, open) => a === "unassessed" ? "Not assessed" : a === "not_stated" ? "Parameter set not stated" : `NIST security category ${a.join(" / ")}` + (open && open.length ? ` · ${open.join(", ")} set not stated` : ""),
     hybrid: "Hybrid",
     cov: { default: "Mainnet default", optin: "Mainnet, opt-in", contract: "Contract wallets only", validators: "Validators only", testnet: "Testnet only", none: "None yet" }, cov_s: { default: "Mainnet default", optin: "Mainnet, opt-in", contract: "Contract wallets only", validators: "Validators only", testnet: "Testnet only", none: "None yet" }, cov_new: { default: "Default" }, since_s: (d) => `since ${d}`, net_key: "Network live",
     mig: { native: "Not needed (native)", available: "Migration: available", testnet: "Migration: testnet only", planned: "Migration: proposed", none: "Migration: none published", unknown: "Migration: unclear" },
@@ -444,10 +444,10 @@ const UI = {
     agility: { yes: "Supported", fork: "Requires a protocol upgrade", unknown: "Not stated" },
     audit: { audited: "Audited", partial: "Partly audited", none_found: "No audit found", unknown: "Audit unclear", na: "Not applicable (no post-quantum code yet)" },
     scope: { top: `Top ${D.top_n} by market cap`, other: "Others" }, design: { native: "Post-quantum native", upgraded: "Added later", notyet: "Not yet added" }, early_tag: "Pre-mainnet", design_built: "Designed as post-quantum native",
-    fl: { custom: "Own design", var: "Variant or non-standard parameters · no outside review", noaudit: "No audit found", projdata: "Single-source block data" }, proposed: "Proposed, not deployed", algo_pre: { 1: "Researched", 2: "Proposed", 3: "On testnet" }, algo_nd: "not deployed", young: (d) => `Mainnet since ${d}`, young_re: (d) => `Current mainnet since ${d}`, formerly: (n) => `formerly ${n}`, netw: { mainnet: "Mainnet", testnet: "Pre-mainnet" },
+    fl: { custom: "Unpublished construction", var: "Non-standard parameters or pre-standard version", noaudit: "No audit found", projdata: "Single-source block data" }, proposed: "Proposed, not deployed", algo_pre: { 1: "Researched", 2: "Proposed", 3: "On testnet" }, algo_nd: "not deployed", young: (d) => `Mainnet since ${d}`, young_re: (d) => `Current mainnet since ${d}`, formerly: (n) => `formerly ${n}`, netw: { mainnet: "Mainnet", testnet: "Pre-mainnet" },
     scope_label: "Scope", design_label: "Design", ss_label: "Standard status", cov_label: "Availability", mig_label: "Migration path", audit_label: "Audit", agility_label: "Crypto-agility", net_label2: "Network status", view_label: "Showing",
     more_filters: "More filters", more_bg: "",
-    view: { use: "On mainnet (stage 4–5)", close: "On a public testnet", move: "Milestone in 90 days", quiet: "No milestone in 12 months", broken: "Old parameters broken", custom: "Own design or non-standard", claim: "Project statement only" },
+    view: { use: "On mainnet (stage 4–5)", close: "On a public testnet", move: "Milestone in 90 days", quiet: "No milestone in 12 months", broken: "Old parameters broken", custom: "Unpublished construction or non-standard parameters", claim: "Project statement only" },
     sort_prog: "Latest milestone first", sort_n90: "Most progress, 90 days", sort_by: "Sort",
     q5_h: "Five questions for holders", q5_note: "",
     q_risk_h: "What should holders watch for?", q_risk_r: "",
@@ -468,7 +468,7 @@ const UI = {
     am_title: "Algorithm map", am_note2: (n, two) => two ? `${n} chains at stage 2 or higher. Some use two families, so the rows add up to more than ${n}.` : `${n} chains at stage 2 or higher, counted by signature family and stage.`, am_fam: "Family", am_all: "Chains", am_cell: (n, f, st) => `${n} ${n === 1 ? "chain" : "chains"}: ${f}, ${st}`, am_key: "Tap a number to list its chains.", am_note: (n) => `The ${n} chains at stage 2 or higher, by signature family; color shows NIST status.`,
     sh_sec: "Share", v_none: "None yet", v_ns: "Not stated",
     sigs_pre: { rb: "The same attack weakened the other Rainbow parameter sets too; no attack on the parameter sets RAQ uses now has been published.", dil: "NIST based ML-DSA (FIPS 204) on CRYSTALS-Dilithium. This version predates the standard and is not interoperable with ML-DSA.", fal: "NIST is basing FN-DSA (FIPS 206) on Falcon. This version predates the standard and is not interoperable with FN-DSA.", sph: "NIST based SLH-DSA (FIPS 205) on SPHINCS+. This version predates the standard and is not interoperable with SLH-DSA." }, sigs_pre_sum: (n) => `All ${n} current parameter sets are pre-standard versions, not compatible with the NIST standards`,
-    sigs_h: "Signature schemes in use", sigs_cols: ["Scheme", "Parameters", "Role", "Since", "Published break", "Source"], sigs_notsig: "Not a signature scheme", sigs_tip_mv: "First number: field size. Then the variable counts.", sigs_tip_and: "One transaction carries both signatures, and both must verify.", sigs_tip_hy: "One transaction carries all the signatures, and all must verify.", sigs_combo: { and: "Dual signature", hy: "Hybrid signature", un: "Combination (verification rule unconfirmed)" }, sigs_tag: { genesis: "Genesis", fork: "Hard fork" }, sigs_src: { code: "Code", paper: "Paper", doc: "Docs" },
+    sigs_h: "Signature schemes in use", sigs_cols: ["Scheme", "Parameters", "Role", "Since", "Published break", "Source"], sigs_notsig: "Not a signature scheme", sigs_tip_mv: "First number: field size. Then the variable counts.", sigs_tip_and: "One transaction carries both signatures, and both must verify.", sigs_tip_hy: "One transaction carries all the signatures, and all must verify.", sigs_combo: { and: "Composite signature", hy: "Hybrid signature", un: "Combination (verification rule unconfirmed)" }, sigs_tag: { genesis: "Genesis", fork: "Hard fork" }, sigs_src: { code: "Code", paper: "Paper", doc: "Docs" },
     sigs_std: { true: "Standard parameters", false: "Non-standard parameters", pre: "Pre-standard version", r2: "NIST round 2 parameter set" }, sigs_role: { default: "Default for new keys", selectable: "Selectable", legacy: "Legacy, still accepted", testnet: "Testnet", proposed: "Proposal" }, sigs_none: "None found",
     d_algo_h: "Algorithm", d_cov_h: "Availability", d_prog_h: "Progress", d_ev_h: "Evidence", lk_h: (n) => `Searched, nothing found (${n})`, lk_cols: ["Where we looked", "Checked"], d_bg_h: "Chain facts",
     d_bg_note: "",
@@ -799,10 +799,10 @@ const UI = {
     grp_more: (n) => `另有 ${n} 条`, cum_zoom: "（放大）", cat_split: (t, r, st) => `其中 ${t} 条在 CoinGecko 市值前 200，首页卡片算的就是这些${r ? `；另 ${r} 条不在前 200${st != null ? `（都在阶段 ${st}）` : ""}` : ""}。`, f_zero: "目前没有链属于这一项。", f_zero_f: "在已选的其他筛选条件下，这一项没有链。", show_all: (n) => `显示全部 ${n} 条`, show_less: "收起", fs_open: "筛选", fs_h: "筛选列表", fs_done: (n) => `看这 ${n} 条`, fs_close: "关闭筛选", am_open: (n) => `展开全部 ${n} 条链`, am_close: "只看汇总", src_site: "本站数据", howc: "数字怎么算的", theme_to_light: "切换到浅色模式", theme_to_dark: "切换到深色模式", cl_algo: "按算法或标签匹配到的链", cl_all: (n) => `在表格里看全部 ${n} 条`, dym: "你要找的是不是：", ln_up: "升级中", ln_nat: "原生", see_native: "看原生抗量子链", list_more: (n) => `展开其余 ${n} 条`, list_less: "收起",
     th_cov: "可用范围", th_prog: "最新里程碑",
     prog_n90: (n) => `近 90 天已录入的里程碑 ${n} 条`, prog_none: "暂无抗量子里程碑记录。",
-    ss: { pre2: "标准前版本（第 2 轮）", pre3: "标准前版本（第 3 轮）", std: "NIST 正式标准（FIPS 204/205）", sel: "NIST 已选定、标准制定中（FIPS 206）", hash: "NIST 有状态哈希签名标准（SP 800-208）", round3: "NIST 附加签名第 3 轮候选", dropped: "NIST 第 3 轮决赛方案，未入选（2022）", var: "变体或非标准参数 · 未经外部评估", custom: "自研方案", none: "尚无抗量子方案" },
-    ss_s: { std: "NIST 标准", sel: "FIPS 206 制定中", hash: "SP 800-208", round3: "第 3 轮候选", dropped: "NIST 未选用", var: "变体或非标参数", custom: "自研方案", none: "尚无抗量子方案" },
+    ss: { std: "NIST 正式标准（FIPS 204/205）", sel: "NIST 已选定、标准制定中（FIPS 206）", hash: "NIST 有状态哈希签名标准（SP 800-208）", round3: "NIST 附加签名第 3 轮候选", dropped: "NIST 第 3 轮决赛方案，未入选（2022）", var: "非标准参数或标准前版本", custom: "未经公开评估的自有构造", none: "尚无抗量子方案", pre2: "标准前版本（第 2 轮）", pre3: "标准前版本（第 3 轮）" },
+    ss_s: { std: "NIST 标准", sel: "FIPS 206 制定中", hash: "SP 800-208", round3: "第 3 轮候选", dropped: "NIST 未入选", var: "非标准参数或标准前版本", custom: "未经公开评估的自有构造", none: "尚无抗量子方案" },
     scheme_other: "自研方案",
-    level: (a, open) => a === "unassessed" ? "未评估" : a === "not_stated" ? "未写明参数集" : `NIST 强度类别 ${a.join(" / ")}` + (open && open.length ? ` · ${open.join("、")} 未写明参数集` : ""),
+    level: (a, open) => a === "unassessed" ? "未评估" : a === "not_stated" ? "未写明参数集" : `NIST 安全类别 ${a.join(" / ")}` + (open && open.length ? ` · ${open.join("、")} 未写明参数集` : ""),
     hybrid: "混合签名",
     cov: { default: "主网默认", optin: "主网可用", contract: "仅合约钱包", validators: "仅验证节点", testnet: "仅测试网", none: "尚无" }, cov_s: { default: "主网默认", optin: "主网可用", contract: "仅合约钱包", validators: "仅验证节点", testnet: "仅测试网", none: "尚无" }, cov_new: { default: "默认启用" }, since_s: (d) => `${d} 起`, net_key: "网络在跑",
     mig: { native: "无需迁移（原生）", available: "迁移：可用", testnet: "迁移：仅测试网", planned: "迁移：已提案", none: "迁移：暂无公开方案", unknown: "迁移：尚不明确" },
@@ -810,14 +810,14 @@ const UI = {
     agility: { yes: "已具备", fork: "需协议升级", unknown: "未说明" },
     audit: { audited: "已审计", partial: "部分审计", none_found: "未找到审计报告", unknown: "审计情况尚不明确", na: "不适用（尚无抗量子代码）" },
     scope: { top: `市值前 ${D.top_n} 名`, other: "其他" }, design: { native: "原生抗量子", upgraded: "后续加入", notyet: "尚未加入" }, early_tag: "主网未上线", design_built: "设计为原生抗量子",
-    fl: { custom: "自研方案", var: "变体或非标准参数 · 未经外部评估", noaudit: "未找到审计报告", projdata: "区块数据仅单一来源" }, proposed: "提案中，未部署", algo_pre: { 1: "研究中", 2: "提案中", 3: "测试网" }, algo_nd: "未部署", young: (d) => `主网上线于 ${d}`, young_re: (d) => `现行主网上线于 ${d}`, formerly: (n) => `原名 ${n}`, netw: { mainnet: "主网", testnet: "主网未上线" },
+    fl: { custom: "未经公开评估的自有构造", var: "非标准参数或标准前版本", noaudit: "未找到审计报告", projdata: "区块数据仅单一来源" }, proposed: "提案中，未部署", algo_pre: { 1: "研究中", 2: "提案中", 3: "测试网" }, algo_nd: "未部署", young: (d) => `主网上线于 ${d}`, young_re: (d) => `现行主网上线于 ${d}`, formerly: (n) => `原名 ${n}`, netw: { mainnet: "主网", testnet: "主网未上线" },
     scope_label: "范围", design_label: "设计", ss_label: "标准状态", cov_label: "可用范围", mig_label: "迁移路径", audit_label: "审计", agility_label: "密码敏捷性", net_label2: "网络状态", view_label: "当前显示",
     more_filters: "更多筛选", more_bg: "",
-    view: { use: "主网已可用（阶段 4–5）", close: "仅公共测试网", move: "近 90 天有里程碑", quiet: "12 个月无里程碑", broken: "旧参数已被攻破", custom: "自研方案或非标准参数", claim: "仅有项目自述" },
+    view: { use: "主网已可用（阶段 4–5）", close: "仅公共测试网", move: "近 90 天有里程碑", quiet: "12 个月无里程碑", broken: "旧参数已被攻破", custom: "未经公开评估的自有构造或非标准参数", claim: "仅有项目自述" },
     sort_prog: "最新里程碑在前", sort_n90: "近 90 天进展最多", sort_by: "排序",
     q5_h: "持币人关心的五个问题", q5_note: "",
     q_risk_h: "要留意什么？", q_risk_r: "",
-    risk: { custom: (n) => `${n} 条链使用自研方案、变体或非标准参数，未经外部评估`, claim: (n) => `${n} 条链的关键日期或阶段只以项目自述为依据` },
+    risk: { custom: (n) => `${n} 条链使用未经公开评估的自有构造、标准前版本或非标准参数`, claim: (n) => `${n} 条链的关键日期或阶段只以项目自述为依据` },
     q_use_h: "主网已可用", q_use_r: "阶段 4–5：主网可选或默认",
     t_default: "已默认使用", t_optin: "可选使用",
     q_close_h: "仅公共测试网", q_close_r: "阶段 3，以及接下来要等什么",
@@ -834,11 +834,11 @@ const UI = {
     am_title: "算法版图", am_note2: (n, two) => two ? `阶段 2 及以上 ${n} 条链。有的链两族都用，所以各行相加多于 ${n}。` : `阶段 2 及以上的 ${n} 条链，按签名家族和阶段计数。`, am_fam: "家族", am_all: "链数", am_cell: (n, f, st) => `${n} 条链：${f}，${st}`, am_key: "点数字看是哪些链。", am_note: (n) => `阶段 2 及以上的 ${n} 条链，按签名家族分行，颜色为 NIST 状态。`,
     sh_sec: "分享", v_none: "尚无", v_ns: "未说明",
     sigs_pre: { rb: "这项攻击也削弱了 Rainbow 的其他参数集，但针对 RAQ 现用参数的攻击尚未公开。", dil: "NIST 以 CRYSTALS-Dilithium 为基础制定了 ML-DSA（FIPS 204）。这个版本早于标准，与 ML-DSA 不兼容。", fal: "NIST 正以 Falcon 为基础制定 FN-DSA（FIPS 206）。这个版本早于标准，与 FN-DSA 不兼容。", sph: "NIST 以 SPHINCS+ 为基础制定了 SLH-DSA（FIPS 205）。这个版本早于标准，与 SLH-DSA 不兼容。" }, sigs_pre_sum: (n) => `现用的 ${n} 个参数集都是标准前版本，与 NIST 正式标准不兼容`,
-    sigs_h: "在用的签名方案", sigs_cols: ["算法", "参数集", "角色", "起用", "公开攻破", "出处"], sigs_notsig: "不是签名算法", sigs_tip_mv: "第一个数是域的大小，后面是变量个数。", sigs_tip_and: "一笔交易同时带两个签名，两个都通过才有效。", sigs_tip_hy: "一笔交易同时带多个签名，全部通过才有效。", sigs_combo: { and: "双签", hy: "混合签名", un: "组合（验证方式未确认）" }, sigs_tag: { genesis: "创世", fork: "硬分叉" }, sigs_src: { code: "代码", paper: "论文", doc: "文档" },
+    sigs_h: "在用的签名方案", sigs_cols: ["算法", "参数集", "角色", "起用", "公开攻破", "出处"], sigs_notsig: "不是签名算法", sigs_tip_mv: "第一个数是域的大小，后面是变量个数。", sigs_tip_and: "一笔交易同时带两个签名，两个都通过才有效。", sigs_tip_hy: "一笔交易同时带多个签名，全部通过才有效。", sigs_combo: { and: "复合签名", hy: "混合签名", un: "组合（验证方式未确认）" }, sigs_tag: { genesis: "创世", fork: "硬分叉" }, sigs_src: { code: "代码", paper: "论文", doc: "文档" },
     sigs_std: { true: "标准参数", false: "非标准参数", pre: "标准前版本", r2: "NIST 第 2 轮参数" }, sigs_role: { default: "新密钥默认", selectable: "可选用", legacy: "仍被接受", testnet: "测试网", proposed: "提案" }, sigs_none: "未找到",
     d_algo_h: "算法", d_cov_h: "可用范围", d_prog_h: "进展", d_ev_h: "证据", lk_h: (n) => `查过，未找到（${n} 处）`, lk_cols: ["查过的地方", "核对日期"], d_bg_h: "链的基本情况",
     d_bg_note: "",
-    k_status: "标准状态", k_level: "NIST 强度类别", k_sizes: "参考大小", k_hybrid: "混合签名", k_audit: "抗量子代码的审计", k_ag: "密码敏捷性",
+    k_status: "标准状态", k_level: "NIST 安全类别", k_sizes: "参考大小", k_hybrid: "混合签名", k_audit: "抗量子代码的审计", k_ag: "密码敏捷性",
     k_new: "新账户", k_mig: "已有的币", k_expo: "公钥已暴露的币", k_n90: "近 90 天已录入的里程碑", k_latest: "最新里程碑", k_mcap: "市值排名",
     yes: "是", no: "否", size_row: (n, pk, sig) => `${n}：公钥 ${pk.toLocaleString("en-US")} 字节 · 签名 ${sig.toLocaleString("en-US")} 字节`,
     size_ref: (r) => `${r} 的参考编码大小；各链自己的编码可能不同。`,
@@ -911,7 +911,7 @@ Object.assign(UI.en, {
 Object.assign(UI.zh, {
   nfam: { lattice: "格密码", hash: "哈希", multivariate: "多变量", code: "编码", isogeny: "同源", mpcith: "MPC-in-the-Head", symmetric: "对称", other: "其他" },
   nist: { fips: "NIST 正式标准（FIPS 204/205）", draft: "NIST 已选定、标准制定中（FIPS 206）", sp800208: "NIST 有状态哈希签名标准（SP 800-208）", round3: "NIST 附加签名第 3 轮候选", dropped: "NIST 第 3 轮决赛方案，未入选（2022）", broken: "任何参数下都已被公开攻破", notnist: "没有提交 NIST" },
-  nist_var: "变体 · 未经 NIST 评估", nist_h: "算法版图上的 NIST 状态", nist_p: "版图按 NIST 的数学家族给方案分行，按各自在 NIST 的进度上色。变体沿用所变方案的颜色，加虚线框。", nist_cols: ["状态", "含义", "NIST 记录"], nist_var_k: "虚线框：变体 · 未经外部评估", nist_own: "自研方案",
+  nist_var: "非标准参数或标准前版本", nist_h: "算法版图上的 NIST 状态", nist_p: "版图按 NIST 的数学家族给方案分行，按各自在 NIST 的进度上色。变体沿用所变方案的颜色，加虚线框。", nist_cols: ["状态", "含义", "NIST 记录"], nist_var_k: "虚线框：非标准参数或标准前版本", nist_own: "自研方案",
   nist_rainbow: "NIST 判定全部提交参数组都低于目标强度，其中 Rainbow-I（SL1）参数可被实际攻破；没有来源说这个方案在任何参数下都被攻破。各链现用的参数见链详情页", nist_wots: "是 XMSS 和 SLH-DSA 的组成部分，单独使用不是 NIST 标准",
   nist_snova: "SNOVA：2026-09-22 公布的密钥恢复攻击（Beullens 和 Hess，ePrint 2026/2154）中，6 组备选参数的强度低于声称值，其中 4 组已实际恢复私钥；推荐参数不受影响。",
   nist_next: "NIST 状态截至 2026-12-02；FIPS 206（基于 Falcon）仍在制定中。",
@@ -979,7 +979,7 @@ Object.assign(UI.zh, {
   fields_h: "data/chains/{id}.json 的字段", fields_cols: ["字段", "含义"],
   proj_old: "（旧快照，2026-10-23，留给旧工具读）",
   csv_h: "data/chains.csv 的列", csv_p: "每条链一行，按市值排名。列只在末尾增加。",
-  csv_rows: [["id、name、ticker", "链的编号（与页面地址和接口一致）、名称和代币符号"], ["group", "旧分组，为已有用户保留：`top`、`optin`、`native` 或 `early`；应改用 `category`"], ["kind", "`upgrading`（上线时用传统签名）或 `native`（按抗量子设计），即 `chains.json` 里的记录"], ["market_cap_rank", "CoinGecko 市值排名，前 200 名以内才有，否则为空"], ["stage、stage_name", "阶段 0 到 5 和英文阶段名，见方法说明"], ["algorithm", "抗量子签名方案的白话说明，没有则为 `None yet`"], ["default_signature", "阶段 5 的链为 `post-quantum`，其余为 `classical`"], ["standard_status", "每个方案及其状态，写成 `方案=状态`，用 `; ` 分隔：`nist_standard`、`nist_selected`、`stateful_hash_based`、`nist_round3_candidate`、`nist_not_selected`、`variant_not_reviewed`（变体，或已公布的方案用了非标准参数）、`own_construction`；没有方案时为 `none`"], ["security_level", "所用参数的 NIST 强度类别 1 到 5（多组写成 `1 / 3 / 5`），或 `not_stated`、`unassessed`；阶段 3 以下为 `not_applicable`"], ["publicly_broken_parameters", "用过的某组参数已有公开的实际攻破时为 `yes`，否则为空"], ["coverage", "`default`、`optin`、`testnet` 或 `none`：今天谁能用上抗量子签名"], ["migration、migration_source", "已有的币怎样迁移（`native`、`available`、`planned`、`testnet`、`unknown` 或空）及出处"], ["audit、audit_source", "抗量子代码的外部审计：`partial`、`none_found`，不适用时为空，及出处"], ["pq_progress_90d、latest_pq_progress", "近 90 天内已录入的抗量子里程碑条数，以及最近一条的日期"], ["network_status", "每日网络巡查的结果：`ok`、`quiet`（超过预期时间没有新区块）或 `unknown`"], ["pq_mainnet_since、pq_mainnet_since_basis、pq_mainnet_since_source", "抗量子签名在现行主网可用的日期、这个日期的含义（`genesis`、`activation`、`relaunch`、`deployment`）及出处；还没有则为空"], ["stage_basis、stage_source", "阶段依据的那句话及其原始出处"], ["last_reviewed", "人工最近一次复核这条链的日期"], ["page", "这条链在本站的页面"], ["category", "`needs_upgrade`、`native` 或 `pre_mainnet`，见上面的字段说明"], ["credit", "转用这一行时要显示的署名"], ["data_version、data_checked", "数据版本号和数据核对日期"]],
+  csv_rows: [["id、name、ticker", "链的编号（与页面地址和接口一致）、名称和代币符号"], ["group", "旧分组，为已有用户保留：`top`、`optin`、`native` 或 `early`；应改用 `category`"], ["kind", "`upgrading`（上线时用传统签名）或 `native`（按抗量子设计），即 `chains.json` 里的记录"], ["market_cap_rank", "CoinGecko 市值排名，前 200 名以内才有，否则为空"], ["stage、stage_name", "阶段 0 到 5 和英文阶段名，见方法说明"], ["algorithm", "抗量子签名方案的白话说明，没有则为 `None yet`"], ["default_signature", "阶段 5 的链为 `post-quantum`，其余为 `classical`"], ["standard_status", "每个方案及其状态，写成 `方案=状态`，用 `; ` 分隔：`nist_standard`、`nist_selected`、`stateful_hash_based`、`nist_round3_candidate`、`nist_not_selected`、`variant_not_reviewed`（变体，或已公布的方案用了非标准参数）、`own_construction`；没有方案时为 `none`"], ["security_level", "所用参数的 NIST 安全类别 1 到 5（多组写成 `1 / 3 / 5`），或 `not_stated`、`unassessed`；阶段 3 以下为 `not_applicable`"], ["publicly_broken_parameters", "用过的某组参数已有公开的实际攻破时为 `yes`，否则为空"], ["coverage", "`default`、`optin`、`testnet` 或 `none`：今天谁能用上抗量子签名"], ["migration、migration_source", "已有的币怎样迁移（`native`、`available`、`planned`、`testnet`、`unknown` 或空）及出处"], ["audit、audit_source", "抗量子代码的外部审计：`partial`、`none_found`，不适用时为空，及出处"], ["pq_progress_90d、latest_pq_progress", "近 90 天内已录入的抗量子里程碑条数，以及最近一条的日期"], ["network_status", "每日网络巡查的结果：`ok`、`quiet`（超过预期时间没有新区块）或 `unknown`"], ["pq_mainnet_since、pq_mainnet_since_basis、pq_mainnet_since_source", "抗量子签名在现行主网可用的日期、这个日期的含义（`genesis`、`activation`、`relaunch`、`deployment`）及出处；还没有则为空"], ["stage_basis、stage_source", "阶段依据的那句话及其原始出处"], ["last_reviewed", "人工最近一次复核这条链的日期"], ["page", "这条链在本站的页面"], ["category", "`needs_upgrade`、`native` 或 `pre_mainnet`，见上面的字段说明"], ["credit", "转用这一行时要显示的署名"], ["data_version、data_checked", "数据版本号和数据核对日期"]],
   fields_rows: [["stage、stage_name", "阶段 0 到 5，见方法说明；中英文阶段名"], ["category", "`needs_upgrade`（主网上线时默认用传统签名）、`native`（从创世起默认抗量子）或 `pre_mainnet`（只有测试网或开发网），见方法说明"], ["group", "旧字段，为已有用户保留，应改用 `category`。取值 `top`、`optin`、`native` 或 `early`"], ["market_cap_rank", "CoinGecko 市值排名，在前 200 名以内才有，否则为 `null`。同一个数在 `chains.json` 里叫 `mcap_rank`，在 `chains.csv` 里叫 `market_cap_rank`；三处来自同一份名单，不一致时生成会直接失败"], ["signature_sets", "可选，只在链接受多种配置时出现：每种配置一个对象，含 `scheme`、`family`、`params`（纯文本，如 `Rainbow(16,72,8,48)`）、`param_std`（true：NIST 发布过的参数集；false：非标准参数）、`track`（状态键）、`role`（`default`、`selectable`、`legacy`、`testnet`、`proposed`）、`since`、`break`（这组参数的公开攻破的日期、出处和说明，为空表示未找到）和 `source`。在 `chains.csv` 里是 `signature_sets` 列：`参数 | standard_parameters 或 non_standard_parameters | NIST 状态 | 角色 | 攻破日期或 none_found`，多行用 ` ; ` 连接"], ["schemes", "每个签名方案及其状态：`std`（NIST 标准）、`sel`（NIST 已选定，标准制定中）、`hash`（有状态哈希签名，NIST SP 800-208）、`round3`（NIST 附加签名第 3 轮候选）、`dropped`（NIST 未选用）、`var`（变体或非标准参数 · 未经外部评估）、`custom`（自研方案）、`none`（尚无）"], ["coverage", "`default`、`optin`、`testnet` 或 `none`：今天谁能用上抗量子签名"], ["migration、audit", "已有的币怎样迁移；抗量子代码有没有外部审计"], ["post_quantum_mainnet_since", "抗量子签名在现行主网上可用的日期，没有则为 `null`"], ["basis、basis_source", "阶段依据的那句话及其原始出处"], ["last_reviewed、data_checked", "人工最近一次复核这条链的日期；读取网络数据的日期"], ["page、badge、card", "中英文页面、徽章和卡片的链接"], ["attribution、license", "要显示的署名和许可"]],
   emb_h: "嵌入实时徽章或卡片", emb_p: "选一条链和一种格式；每段代码都自带署名。",
   emb_chain: "链", emb_lang: "语言", emb_short: "短徽章", emb_short_md: "Markdown 短徽章（README 用）", emb_short_html: "HTML 短徽章", emb_badge: "徽章", emb_card: "卡片", emb_md: "Markdown 徽章（README 用）", emb_html: "HTML 徽章", emb_cardc: "带署名的 HTML 卡片",
@@ -1174,7 +1174,7 @@ const DEFS = {
       custom: "项目自己设计的构造，没有外部标准，也没有外部评审。这里不按 NIST 评它。",
       none: "没有已上线或正式提议的抗量子签名方案。",
     },
-    level: "NIST 的强度类别，按参数集确定：ML-DSA-44 为 2 级，ML-DSA-65 为 3 级，ML-DSA-87 为 5 级，Falcon-512 为 1 级，Falcon-1024 为 5 级，SLH-DSA-128s 为 1 级。自研方案不评估。",
+    level: "NIST 的安全类别，按参数集确定：ML-DSA-44 为 2 级，ML-DSA-65 为 3 级，ML-DSA-87 为 5 级，Falcon-512 为 1 级，Falcon-1024 为 5 级，SLH-DSA-128s 为 1 级。自研方案不评估。",
     hybrid: "每笔交易同时带一个传统签名（如 Ed25519、secp256k1）和一个抗量子签名，两个都要验证通过。账户可以二选一的不算混合签名。只在方案已部署（阶段 3 及以上）时显示。",
     cov: {
       default: "主网上新账户默认使用抗量子签名，或每笔转账都必须使用（阶段 5）。",
@@ -1208,7 +1208,7 @@ const DEFS = {
     scope: { top: `CoinGecko 市值前 ${D.top_n} 中，有自己网络（L1 或 L2）的币。`, other: `市值前 ${D.top_n} 以外：已经提供抗量子签名的链，或按抗量子设计的项目。` },
     design: { native: "现行主网从创世区块起默认就用抗量子签名（还没有主网的，则是按这种方式设计的）。", upgraded: "上线时用传统签名，抗量子签名是后续加入的，已在公开测试网或主网运行（阶段 3 及以上）。", notyet: "上线时用传统签名，还没有抗量子签名在公开网络上运行（阶段 0 到 2）。" },
     fl: { custom: "这条链用项目自己设计的方案签名，没有外部标准。阶段不变，这里标出证据的边界。", var: "这条链用 NIST 方案的变体，所用版本没有经过外部机构评估。阶段不变。", noaudit: "没有找到外部机构对抗量子签名代码的审计。阶段不变。", projdata: `不在市值前 ${D.top_n}，读取的区块数据仅有一个来源，没有第二个浏览器可以印证。阶段不变。` },
-    proposed: "方案已在该链的提案流程中提出，但还没有在任何公开网络上运行，所以 NIST 强度类别、混合签名这类部署属性不适用。",
+    proposed: "方案已在该链的提案流程中提出，但还没有在任何公开网络上运行，所以 NIST 安全类别、混合签名这类部署属性不适用。",
     xtalk: "这条链的官方号，或有公开身份、和这条链关系明确的人（创始人、基金会、核心开发者、提案作者、研究者、钱包、交易所）在 X 上谈这条链抗量子进展的原帖，每条都打开核对，并记下日期。只算说法，不决定也不改变阶段。",
     prog: "带原始出处的抗量子事件，所有链用同一条规则。计入：核心团队在该链的提案流程里开出或合并抗量子提案；主要客户端合并抗量子代码；测试网或主网启用或调整抗量子方案；发布说明含抗量子改动的客户端版本；抗量子实现的审计报告发布；原生抗量子链主网上线。不计：普通版本发布、评论表态、目标日期和路线图、没有新发现的核查、外部贡献者的提案、只涉及验证者而不涉及持币人签名的改动。",
     supply: "关于预铸、金库或开发者分成的中性说明，附出处。只是背景信息，不影响阶段。",
@@ -1471,7 +1471,8 @@ const SORT_ASC = ["stage_a", "since", "prog_a", "name"];
 /* token economics (data/token-economics.json): consensus group, supply cap and issuance, each with its source */
 /* tag names and definitions come with the data (vocab), word for word; a chain the file does not cover gets no tags */
 const EV = (g) => (D.econ_vocab && D.econ_vocab[g]) || {};
-const CONS = Object.keys(EV("consensus")), ISSUES = Object.keys(EV("issuance"));
+const CONS_OFF = ["Rollup", "PoM"]; /* not consensus mechanisms: shown on the chain page as a sentence, never as a filter option */
+const CONS = Object.keys(EV("consensus")).filter((v) => !CONS_OFF.includes(v)), ISSUES = Object.keys(EV("issuance"));
 const evLab = (g, v) => (EV(g)[v] || {})[lang] || v;
 const evDef = (g, v) => (EV(g)[v] || {})["def_" + lang] || "";
 const consOf = (c) => c.econ ? c.econ.cons.v : null;
@@ -3382,7 +3383,7 @@ function renderChain() {
     ${kv(L("d_net"), `<span class="dot ${b.status}" style="margin-right:7px"></span>${statusTerm(b.status, c)}<br>${blockHTML(c)}`, DF.th_net)}
     ${b.code ? kv(L("e_code"), codeHTML(b.code)) : ""}
     ${kv(L("k_mcap"), c.rank ? esc(L("rank")(c.rank)) + `<br><span class="note-small">${esc((D.mcap_date || "").slice(0, 10) === (c.net.q || "").slice(0, 10) ? L("mcap_same") : L("mcap_src")(fmtDate(D.mcap_date)))}</span>` : "", DF.bg_rank)}
-    ${c.econ ? (c.econ.cons.v === "unverified" ? "" : kv(L("cons_label"), `<b>${esc(evLab("consensus", c.econ.cons.v))}</b>${consName(c) ? ` · ${esc(consName(c))}` : ""}${eSrc(c.econ.cons)}`, evDef("consensus", c.econ.cons.v)))
+    ${c.econ ? (c.econ.cons.v === "unverified" ? "" : CONS_OFF.includes(c.econ.cons.v) ? kv(L("cons_label"), `${esc(consName(c) || evDef("consensus", c.econ.cons.v))}${eSrc(c.econ.cons)}`, "") : kv(L("cons_label"), `<b>${esc(evLab("consensus", c.econ.cons.v))}</b>${consName(c) ? ` · ${esc(consName(c))}` : ""}${eSrc(c.econ.cons)}`, evDef("consensus", c.econ.cons.v)))
       + (c.econ.issue.v === "unverified" ? "" : kv(L("issue_label"), `<b>${esc(evLab("issuance", c.econ.issue.v))}</b>${eSrc(c.econ.issue)}`, evDef("issuance", c.econ.issue.v)))
       + (c.econ.burn.v === "unverified" ? "" : kv(L("burn_label"), `${esc(L("burn_kv")[c.econ.burn.v] || evLab("burn", c.econ.burn.v))}${eSrc(c.econ.burn)}`, evDef("burn", c.econ.burn.v)))
       /* O3: max supply always has its row; "Not verified" when no source settles it. Other unverified rows stay hidden (G4) */
@@ -4019,7 +4020,7 @@ const METHOD = {
     dims_h: "每个指标：统计什么、从哪来、多久更新、有什么局限", dims_cols: ["指标", "统计什么", "出处", "更新频率", "局限", "脚本或文件"],
     dims: [
       ["阶段（0 到 5）", "持币人今天能在多大程度上用上抗量子签名", "提案库、客户端发布版本、链上参数；核心团队的路线图只支撑阶段 1", "跟踪的提案每天查；每行每月重核；阶段由人修改", "只看协议层；钱包、交易所和跨链桥不评", ["scripts/patrol.py", "data/chains.json"]],
-      ["标准状态和 NIST 强度类别", "方案的标准化程度；每个写明的参数集对应的 NIST 强度类别", "NIST FIPS 204 和 205、Falcon 选定结果（FIPS 206 制定中）、NIST SP 800-208、IETF RFC 8391、链自己的规范", "每月", "自研方案不评估；标准方案也可能实现得不好", ["scripts/build_site.py"]],
+      ["标准状态和 NIST 安全类别", "方案的标准化程度；每个写明的参数集对应的 NIST 安全类别", "NIST FIPS 204 和 205、Falcon 选定结果（FIPS 206 制定中）、NIST SP 800-208、IETF RFC 8391、链自己的规范", "每月", "自研方案不评估；标准方案也可能实现得不好", ["scripts/build_site.py"]],
       ["参考大小", "每个写明的参数集的公钥和签名字节数", "算法规范", "新增参数集时", "是参考编码，不是整笔交易；各链自己的编码可能不同", ["data/signature-sizes.json"]],
       ["可用范围", "新账户默认、可选、仅限测试网或没有", "由阶段推出", "随阶段", "不反映钱包是否支持", ["scripts/build_site.py"]],
       ["迁移路径", "已有的币能否、以及怎样转到抗量子密钥上（阶段 2 及以上）", "规范、代码和发布说明；找不到更直接的记录时才用项目文章，并标 †", "每月", "依据规范和代码判断；不在主网上亲自做迁移", ["data/chains.json"]],
@@ -4049,7 +4050,7 @@ const METHOD = {
       "只看协议层：钱包、交易所、托管方和跨链桥不在评估范围内。",
       "不逐条链计算有多少币的公钥已经暴露：这需要对整条链做分析。有已发表研究的就引用，其余写「暂无已发表的数据」；原生抗量子链写「不适用」。",
       "不按关键词统计「抗量子提交」：关键词会漏掉真正的工作、又会把无关改动算进来；对原生抗量子链这个数没有意义；大链的工作分散在很多仓库。进展改用带原始出处、带日期的里程碑来数。",
-      "自研方案的 NIST 强度类别显示为「未评估」。没有外部机构评审过的方案，不替项目下结论。",
+      "自研方案的 NIST 安全类别显示为「未评估」。没有外部机构评审过的方案，不替项目下结论。",
       "这是某一时点的快照，不是实时数据：每条都标明说法最近核对的日期，超过 90 天没有复核的会在页面上提示。",
       "所有数据和脚本都公开在 GitHub 上，谁都可以重新跑一遍核查。"],
     cite_h: "如何引用",

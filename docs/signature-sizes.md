@@ -30,7 +30,7 @@ Data as of **October 23, 2026**. Units: **bytes**. These are algorithm encodings
 - **SLH-DSA-SHA2-256s:** FIPS 205; SHAKE-256s has the same sizes. Final standard.
 - **XMSS-SHA2_10_256:** RFC 8391 format; public key includes a 4-byte OID. RFC example; not a QRL transaction-size measurement.
 - **UOV-Is, compact public key:** UOV Round 3 specification v3.0; compact public key. Additional digital signatures Round 3 candidate; target category; not Raqcoin deployment parameters.
-- **UOV-Is, expanded public key:** UOV Round 3 specification v3.0; expanded public key. Same parameter set as the compact point; not a different security level.
+- **UOV-Is, expanded public key:** UOV Round 3 specification v3.0; expanded public key. Same parameter set as the compact point; not a different security category.
 
 NIST categories are not speed rankings. A smaller signature alone does not establish a better scheme. The two UOV points show one parameter set in two public-key formats; neither measures Raqcoin. XMSS is a reference RFC format, not QRL transaction serialization. KEM ciphertexts and STARK proofs are excluded from this signature table.
 

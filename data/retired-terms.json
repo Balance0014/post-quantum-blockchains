@@ -384,7 +384,7 @@
   {
    "term": "强度等级",
    "match": "contains",
-   "now": "NIST 强度类别"
+   "now": "NIST 安全类别"
   },
   {
    "term": "后来加上",

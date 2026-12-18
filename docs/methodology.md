@@ -68,7 +68,7 @@ Every chain carries exactly one `agility` value: `yes` (the protocol already let
 
 All values are bytes for a named parameter set and encoding. Falcon points use padded signatures. The RSA reference uses a PKCS #1 DER public key with exponent 65537. The XMSS example includes a four-byte public-key identifier; it is not QRL's serialized transaction format.
 
-The two UOV-Is points use the same parameter set with compact and expanded public keys. They are not two security levels. Their category is a submission target, not certification of a blockchain deployment. Compare security assumptions, implementation needs and deployment scope alongside size. Do not infer fees, TPS or device compatibility from size alone.
+The two UOV-Is points use the same parameter set with compact and expanded public keys. They are not two security categories. Their category is a submission target, not certification of a blockchain deployment. Compare security assumptions, implementation needs and deployment scope alongside size. Do not infer fees, TPS or device compatibility from size alone.
 
 ## Deployment status in the charts
 

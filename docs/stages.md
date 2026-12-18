@@ -123,7 +123,7 @@ Public RPCs often sit behind load balancers, and a lagging node can answer with 
 | XMSS · IETF RFC 8391 | Stateful hash-based signature standardized in RFC 8391 |
 | NIST family · pre-standard version or parameters not reviewed | From a NIST-selected family, but a pre-standard version or a parameter set not reviewed here |
 | SPHINCS+ · basis of SLH-DSA | The submission NIST standardized as SLH-DSA; pre-standard versions differ in details |
-| Hash-based · not a standard on its own | A one-time signature such as WOTS+, a building block of standards like XMSS |
+| A component of XMSS (RFC 8391); not approved on its own in NIST SP 800-208 | A one-time signature such as WOTS+, a building block of standards like XMSS |
 | Not a NIST standard | Not standardized by NIST or the IETF |
 | Custom construction | Designed by the project itself, without an outside standard |
 | Old parameters broken | An earlier parameter set was broken; keys made with it still use it. The chain page names the parameters. A chain whose nodes no longer accept such keys does not get this label |
@@ -139,7 +139,7 @@ The map groups each scheme a chain uses by NIST's mathematical family and colors
 | Selected, standard in development | FN-DSA (Falcon): selected by NIST; FIPS 206 is not final |
 | Stateful hash-based standard | NIST SP 800-208 (LMS/HSS, XMSS/XMSS^MT), final 2020-10-29 |
 | Round 3 candidate | In round 3 of NIST's additional signatures call (8 candidates, among them UOV, MAYO, SQIsign and FAEST); NIST expects the round to take about two years |
-| Dropped by NIST after round 3 (2022) | A round 3 finalist NIST did not advance. Rainbow: NIST IR 8413 judged all submitted parameter sets below their security targets and the Rainbow-I (SL1) parameters practically attackable; Beullens (2022) recovers keys for the round-2 SL1 parameters, Rainbow(16,32,32,32). No source says the scheme fails at every parameter set |
+| Not selected by NIST (round 3 finalist, 2022) | A round 3 finalist NIST did not advance. Rainbow: NIST IR 8413 judged all submitted parameter sets below their security targets and the Rainbow-I (SL1) parameters practically attackable; Beullens (2022) recovers keys for the round-2 SL1 parameters, Rainbow(16,32,32,32). No source says the scheme fails at every parameter set |
 | Publicly broken at every parameter set | A public attack breaks the scheme whatever the parameters, as for SIKE in 2022. No signature scheme on the map is in this group |
 | Not submitted to NIST | Not in a NIST standard or call, for example WOTS+ used on its own or a project's own construction |
 

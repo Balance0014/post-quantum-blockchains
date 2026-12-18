@@ -251,7 +251,7 @@ test.describe('Chains table: filters', () => {
     // checks the rule, not one day's order
     // 0.7.17: the table lists the listed chains only; PoA fell to 4 when the watchlist took chains out and is back at 5 with the three-test listing rule (12-18):
     // the rule is "5 or more chains", and the kinds that have that are there
-    expect([...main.map((o) => o[0])].sort()).toEqual(['BFT', 'DPoS', 'PoA', 'PoS', 'PoW', 'Rollup']);
+    expect([...main.map((o) => o[0])].sort()).toEqual(['BFT', 'DPoS', 'PoA', 'PoS', 'PoW']);
     for (const o of main) expect(o[2], `${o[0]}: an option of its own needs 5 or more chains`).toBeGreaterThanOrEqual(5);
     expect(main.map((o) => o[0]), 'a tie in key order').toEqual([...main].sort((a, b) => b[2] - a[2] || a[0].localeCompare(b[0])).map((o) => o[0]));
     expect(main.map((o) => o[2]), 'most chains first').toEqual([...main.map((o) => o[2])].sort((a, b) => b - a));

@@ -28,8 +28,8 @@
     "def_en": "Block producers are picked or approved by the project or a foundation."
    },
    "BFT": {
-    "zh": "节点名单共识",
-    "en": "Trusted-list consensus",
+    "zh": "拜占庭容错（BFT）",
+    "en": "Byzantine fault tolerance (BFT)",
     "def_zh": "每个节点信任一份验证者名单，靠名单上多数同意达成一致，不按质押选人。",
     "def_en": "Each node trusts a list of validators and follows what most of them agree on; validators are not chosen by stake."
    },
