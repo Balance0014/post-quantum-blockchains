@@ -6,7 +6,7 @@ test.describe('Signature schemes in use', () => {
     await page.goto(u('chains/raqcoin/'));
     const rows = page.locator('table.sigtab tbody tr.sig-r');
     await expect(rows).toHaveCount(8);
-    const t = await page.locator('table.sigtab').innerText();
+    const t = await page.locator(".sigs").first().innerText();
     expect(t).toContain('Rainbow(16,72,8,48)');
     expect(t).toContain('Rainbow(16,32,32,32)');
     expect(t).toMatch(lang === 'zh' ? /非标准参数/ : /Non-standard parameters/);
@@ -44,4 +44,16 @@ test.describe('Signature schemes in use', () => {
     await page.goto(u('chains/bitcoin/'));
     await expect(page.locator('table.sigtab')).toHaveCount(0);
   });
+});
+
+test('pre-standard versions are named as such, with the exact FIPS number only on ML-DSA and SLH-DSA rows', async ({ page, u, lang }) => {
+  await page.goto(u('chains/cellframe/'));
+  const t = await page.locator(".sigs").first().innerText();
+  expect(t.replace(/\s+/g, '')).toContain(lang === 'zh' ? '标准前版本（第2轮）' : 'Pre-standard(round2)');
+  expect(t.replace(/\s+/g, '')).toContain(lang === 'zh' ? '标准前版本（第3轮）' : 'Pre-standard(round3)');
+  expect(t).not.toContain('FIPS 204/205');
+  expect(t).not.toContain(lang === 'zh' ? '非标准参数' : 'Non-standard parameters');
+  expect(t.replace(/\s+/g, '')).toContain(lang === 'zh' ? '现用的3个参数集都是标准前版本，与NIST正式标准不兼容' : 'All3currentparametersetsarepre-standardversions');
+  await page.goto(u('chains/dogecoin/'));
+  expect(await page.locator('table.sigtab').innerText()).toContain(lang === 'zh' ? 'NIST 正式标准（FIPS 204）' : 'NIST standard (FIPS 204)');
 });

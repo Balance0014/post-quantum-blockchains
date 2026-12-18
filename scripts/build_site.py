@@ -1623,7 +1623,7 @@ CSV_COLUMNS = ('id', 'name', 'ticker', 'group', 'kind', 'market_cap_rank', 'stag
                'data_version', 'data_checked', 'listing', 'signature_sets')  # columns are only added at the end, never moved; listing: listed or watch
 
 CSV_STATUS = {'std': 'nist_standard', 'sel': 'nist_selected', 'hash': 'stateful_hash_based', 'round3': 'nist_round3_candidate',
-              'dropped': 'nist_not_selected', 'var': 'variant_not_reviewed', 'custom': 'own_construction', 'none': 'none'}
+              'dropped': 'nist_not_selected', 'pre2': 'pre_standard_round2', 'pre3': 'pre_standard_round3', 'var': 'variant_not_reviewed', 'custom': 'own_construction', 'none': 'none'}
 
 
 def listing_view(c):

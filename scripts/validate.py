@@ -546,11 +546,18 @@ def validate_chains():
             require(isinstance(sets,list) and sets,f'sig_sets is a non-empty list: {cid}')
             for i,r in enumerate(sets or []):
                 w=f'{cid}.sig_sets[{i}]'
-                require(set(r)<= {'scheme','zh_name','family','params','param_std','track','role','since','since_date','since_tag','combo','break','source','note'} and {'scheme','family','params','param_std','track','role','since','source'}<=set(r),f'sig_sets row keys: {w}')
+                require(set(r)<= {'scheme','zh_name','family','params','param_std','track','role','since','since_date','since_tag','combo','param_tag','break','source','note'} and {'scheme','family','params','param_std','track','role','since','source'}<=set(r),f'sig_sets row keys: {w}')
                 require(str(r.get('scheme') or '').strip() and str(r.get('params') or '').isascii() and r.get('params'),f'sig_sets scheme and ASCII params: {w}')
                 require(r.get('family') in ('lattice','hash','multivariate','code','isogeny','mpcith','symmetric','own','notsig'),f'sig_sets family is a NIST family, or notsig (a proof construction that is not a signature scheme): {w}')
                 require(type(r.get('param_std')) is bool,f'sig_sets param_std is true or false: {w}')
-                require(r.get('track') in ('std','sel','hash','round3','dropped','var','custom'),f'sig_sets track is a status: {w}')
+                require(r.get('track') in ('std','sel','hash','round3','dropped','var','custom','pre2','pre3'),f'sig_sets track is a status: {w}')
+                require(r.get('param_tag') in (None,'pre','r2'),f'sig_sets param_tag is pre (pre-standard version) or r2 (NIST round 2 parameter set): {w}')
+                sc=r.get('scheme') or ''
+                # the track names the exact version: the old Dilithium, SPHINCS+ and Falcon are pre-standard, only ML-DSA and SLH-DSA are FIPS 204 and 205
+                for old,new in (('Dilithium','ML-DSA'),('SPHINCS+','SLH-DSA'),('Falcon','FN-DSA')):
+                    if old in sc and new not in sc: require(r.get('track') in ('pre2','pre3') and r.get('param_tag')=='pre',f'{old} is a pre-standard version (track pre2 or pre3, param_tag pre), not {new}: {w}')
+                if r.get('track')=='std': require('ML-DSA' in sc or 'SLH-DSA' in sc,f'track std (FIPS 204 or 205) needs ML-DSA or SLH-DSA in the scheme: {w}')
+                if r.get('track') in ('pre2','pre3'): require(r.get('param_tag')=='pre' and r.get('param_std') is False,f'a pre-standard track carries param_tag pre: {w}')
                 require(r.get('role') in ('default','selectable','legacy','testnet','proposed'),f'sig_sets role: {w}')
                 bilingual(r['since'],f'{w}.since'); https(r['source'],f'{w}.source')
                 require(r.get('since_tag') in (None,'genesis','fork'),f'sig_sets since_tag is genesis or fork: {w}')
