@@ -3,14 +3,18 @@
 data does not have yet? (patrol, 12-16)
 
 For each repository in PROPOSAL_REPOS (the proposal repositories of listed chains: BIPs, EIPs, CIPs, HIPs and so on) this
-asks GitHub's search for pull requests opened in the last 3 days whose title or text names quantum, ML-DSA, Falcon,
-SLH-DSA, SPHINCS or Dilithium. A pull request whose address is already in data/chains.json (a milestone source, an extra
+asks GitHub's search for pull requests opened in the last 3 days whose title or text names one of the TERM_GROUPS (quantum,
+post-quantum, PQC, ML-DSA, Falcon, SLH-DSA, SPHINCS, Dilithium, XMSS, LMS, hash-based, lattice, UOV, MAYO, SHRINCS; three
+queries per scope because GitHub allows five OR operators in one). The scopes are the official proposal repositories and,
+since 12-18, ECOSYSTEM_ORGS: whole organizations (leanEthereum and others) where such work lands outside the proposal
+repositories. A pull request whose address is already in data/chains.json (a milestone source, an extra
 source, a closed item) or in data/proposals-reviewed.json (looked at, with the reason it is not added) is left out. The rest
 goes into the patrol's one issue for a person, who adds a dated milestone to data/chains.json under the inclusion habit
 (an open or merged proposal from the official process is a row; a closed one goes in closed_unmerged) or records the reason
 in data/proposals-reviewed.json. Nothing on the site changes here.
 
-GitHub allows 30 search requests a minute with a token: one request per repository, at most one every 2.2 seconds. A lookup
+GitHub allows 30 search requests a minute with a token: at most one request every 2.2 seconds, also between a scope's
+term groups. A lookup
 that fails (rate limit, 422 for a repository that moved, a timeout, an incomplete result) is named on stderr and in the
 report, and the exit status is 2: the patrol must not read "nothing found" from a search that did not run.
 
@@ -34,7 +38,12 @@ ROOT = Path(__file__).resolve().parents[1]
 REVIEWED = ROOT / 'data' / 'proposals-reviewed.json'
 DAYS = 3
 PAUSE = 2.2  # seconds between two search requests: under 30 a minute
-TERMS = ('quantum', 'ML-DSA', 'Falcon', 'SLH-DSA', 'SPHINCS', 'Dilithium')  # five OR operators: GitHub's limit per query
+TERM_GROUPS = (  # five OR operators at most per query: GitHub's limit
+    ('quantum', 'post-quantum', 'PQC', 'ML-DSA', 'Falcon', 'SLH-DSA'),
+    ('SPHINCS', 'Dilithium', 'XMSS', 'LMS', '"hash-based"', 'lattice'),
+    ('UOV', 'MAYO', 'SHRINCS', 'SQIsign', 'ML-KEM', 'Kyber'),
+)
+TERMS = tuple(t for g in TERM_GROUPS for t in g)
 # the official proposal repositories of listed chains (each checked to exist on 2026-12-16)
 PROPOSAL_REPOS = (
     'bitcoin/bips', 'ethereum/EIPs', 'ethereum/ERCs', 'ethereum/RIPs', 'bnb-chain/BEPs', 'cardano-foundation/CIPs',
@@ -43,14 +52,30 @@ PROPOSAL_REPOS = (
     'zcash/zips', 'near/NEPs', 'aptos-foundation/AIPs', 'sui-foundation/sips', 'litecoin-project/lips',
     'stellar/stellar-protocol', 'XRPLF/XRPL-Standards', 'dashpay/dips', 'decred/dcps',
 )
+# whole organizations searched for new pull requests (checked to exist on 2026-12-18): the ecosystem repositories where
+# post-quantum work lands outside the proposal repositories (leanEthereum: leanSPHINCS, leanXMSS validator keys)
+ECOSYSTEM_ORGS = ('leanEthereum', 'ethereum', 'bnb-chain', 'aptos-labs', 'MystenLabs', 'near', 'XRPLF', 'anza-xyz',
+                  'cardano-foundation', 'Quantus-Network', 'hiero-ledger', 'polkadot-fellows')
+# an organization is searched in the pull request TITLE only (its bodies name these terms in every performance or docs change), and
+# repositories that only write about post-quantum work (websites, trackers, analysis bots) are left out of it
+ORG_NOISE = ('ethereum/pq-chain-analysis', 'ethereum/pq-website', 'ethereum/ethereum-org-website', 'bnb-chain/pqc-tracker',
+             'bnb-chain/bnb-chain.github.io', 'bnb-chain/bsc-genesis-contract')
+SCOPES = PROPOSAL_REPOS + tuple(f'org:{o}' for o in ECOSYSTEM_ORGS)
 ADDRESS = re.compile(r'https://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)/(?:pull|issues)/(\d+)')
 REPO_OF = re.compile(r'https://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)/')
-MATCH = re.compile(r'quantum|ML[-_ ]?DSA|Falcon|SLH[-_ ]?DSA|SPHINCS|Dilithium', re.I)
+MATCH = re.compile(r'post-quantum|quantum|PQC|ML[-_ ]?DSA(?:[-_ ]?(?:44|65|87))?|ML[-_ ]?KEM|Falcon(?:[-_ ]?(?:512|1024))?|SLH[-_ ]?DSA(?:[-_ ](?:SHA2|SHAKE)[-_ ]\d+[sf])?|SPHINCS|Dilithium|Kyber|XMSS(?:\^?MT)?|\bLMS\b|hash-based|lattice|\bUOV\b|\bMAYO\b|SHRINCS|SQIsign', re.I)
 
 
-def query(repo, since):
-    terms = ' OR '.join(f'"{t}"' if '-' in t else t for t in TERMS)
-    return f'repo:{repo} is:pr created:>={since} in:title,body ({terms})'
+def scope_term(scope):
+    """repo:owner/name, or org:name for a scope written "org:name"."""
+    return scope if scope.startswith('org:') else f'repo:{scope}'
+
+
+def query(repo, since, group=0, field='created', extra='is:pr'):
+    """One search query: the scope, the date, and the OR of one term group (terms with a dash are quoted)."""
+    terms = ' OR '.join(t if t.startswith('"') else f'"{t}"' if '-' in t else t for t in TERM_GROUPS[group])
+    where = 'in:title' if repo.startswith('org:') else 'in:title,body'
+    return f'{scope_term(repo)} {extra} {field}:>={since} {where} ({terms})'
 
 
 def known(chains, reviewed):
@@ -75,30 +100,55 @@ def known(chains, reviewed):
     return out
 
 
-def search(repo, since):
-    """The items the search returns for one repository; raises when the search did not complete."""
-    items = []
-    for page in (1, 2, 3):
-        q = urllib.parse.quote(query(repo, since), safe='')
-        res, _ = patrol.gh(f'search/issues?q={q}&per_page=100&page={page}&sort=created&order=desc')
-        if res.get('incomplete_results'):
-            raise RuntimeError('GitHub says the search result is incomplete')
-        got = res.get('items') or []
-        items += got
-        if len(items) >= res.get('total_count', 0) or len(got) < 100:
-            return items
-        time.sleep(PAUSE)
-    raise RuntimeError('more than 300 matches: the search is too wide')
+def search(repo, since, field='created', extra='is:pr', sleep=time.sleep):
+    """The items the search returns for one scope (every term group, duplicates removed); raises when the search did not
+    complete. field and extra turn it into a search for merged pull requests (field 'merged', extra 'is:pr is:merged')."""
+    items, seen = [], set()
+    for group in range(len(TERM_GROUPS)):
+        got_all = []
+        for page in (1, 2, 3):
+            if page > 1 or group:
+                sleep(PAUSE)
+            q = urllib.parse.quote(query(repo, since, group, field, extra), safe='')
+            res, _ = patrol.gh(f'search/issues?q={q}&per_page=100&page={page}&sort=created&order=desc')
+            if res.get('incomplete_results'):
+                raise RuntimeError('GitHub says the search result is incomplete')
+            got = res.get('items') or []
+            got_all += got
+            if len(got_all) >= res.get('total_count', 0) or len(got) < 100:
+                break
+        else:
+            raise RuntimeError('more than 300 matches: the search is too wide')
+        for it in got_all:
+            if it['html_url'] not in seen:
+                seen.add(it['html_url'])
+                items.append(it)
+    return items
+
+
+def repo_of(scope, it):
+    """The repository an item belongs to: the scope itself, or for an organization the one in the item's address."""
+    if not scope.startswith('org:'):
+        return scope
+    m = REPO_OF.match(it.get('html_url') or '')
+    return m.group(1) if m else scope[4:]
 
 
 def names(text):
-    """The listed terms a text names, in the way they are written there."""
-    return sorted({m.group(0) for m in MATCH.finditer(text)}, key=str.lower)
+    """The listed terms a text names, one per spelling family (ML-DSA-44, ml_dsa_44 and MlDsa44 are one), the hyphenated
+    spelling when the text has it."""
+    best = {}
+    for m in MATCH.finditer(text):
+        t = m.group(0)
+        k = re.sub(r'[-_ ]', '', t).lower()
+        if k not in best or ('-' in t and '-' not in best[k]):
+            best[k] = t
+    return sorted(best.values(), key=str.lower)
 
 
 def find_new(repos, since, known_set, search_fn=search, sleep=time.sleep):
     """([(repo, item, terms named)], [(repo, error)]): pull requests not in known_set, and the repositories that failed."""
-    found, failed = [], []
+    found, failed, done = [], [], set()
     for i, repo in enumerate(repos):
         if i:
             sleep(PAUSE)
@@ -108,16 +158,20 @@ def find_new(repos, since, known_set, search_fn=search, sleep=time.sleep):
             failed.append((repo, str(e)[:120]))
             continue
         for it in items:
-            if (repo.lower(), it['number']) in known_set or not it.get('pull_request'):
+            r = repo_of(repo, it)
+            if repo.startswith('org:') and r.lower() in {x.lower() for x in ORG_NOISE}:
                 continue
-            found.append((repo, it, names(f"{it.get('title') or ''}\n{it.get('body') or ''}") or ['(matched by search)']))
+            if (r.lower(), it['number']) in known_set or not it.get('pull_request') or (r, it['number']) in done:
+                continue
+            done.add((r, it['number']))
+            found.append((r, it, names(f"{it.get('title') or ''}\n{it.get('body') or ''}") or ['(matched by search)']))
     return found, failed
 
 
 def report_text(found, failed, since):
     lines = []
     if found:
-        lines += [f'## New post-quantum pull requests in official proposal repositories (opened since {since})', '',
+        lines += [f'## New post-quantum pull requests in official proposal repositories and ecosystem organizations (opened since {since})', '',
                   'Not in data/chains.json. Read each, then add a dated milestone (or a closed_unmerged item) under the inclusion habit, '
                   'or write the reason it is not added in data/proposals-reviewed.json. A listed proposal is not a stage by itself: '
                   'docs/stages.md decides.', '',
@@ -127,7 +181,7 @@ def report_text(found, failed, since):
             lines.append(f"| {repo} | [#{it['number']}]({it['html_url']}) | {title} | {(it.get('created_at') or '')[:10]} "
                          f"| {(it.get('user') or {}).get('login', '')} | {', '.join(hits)} |")
     if failed:
-        lines += ['', 'Searches that failed this run, so these repositories were NOT checked: '
+        lines += ['', 'Searches that failed this run, so these repositories and organizations were NOT checked: '
                   + ', '.join(f'{repo} ({err})' for repo, err in failed)]
     return '\n'.join(lines).strip('\n') + '\n'
 
@@ -144,8 +198,8 @@ def main(argv=None, today=None, search_fn=search, sleep=time.sleep):
     rv = Path(args.reviewed)
     reviewed = json.loads(rv.read_text(encoding='utf-8')).get('reviewed', {}) if rv.exists() else {}
     known_set = known(json.loads(Path(args.data).read_text(encoding='utf-8'))['chains'], reviewed)
-    found, failed = find_new(PROPOSAL_REPOS, since, known_set, search_fn, sleep)
-    print(f'{len(PROPOSAL_REPOS)} repositories searched since {since}, {len(found)} new pull requests, {len(failed)} searches failed')
+    found, failed = find_new(SCOPES, since, known_set, search_fn, sleep)
+    print(f'{len(SCOPES)} scopes (repositories and organizations) searched since {since}, {len(found)} new pull requests, {len(failed)} searches failed')
     for repo, it, hits in found:
         print(f"NEW {repo}#{it['number']} {it['created_at'][:10]} {it['title']} [{', '.join(hits)}]")
     for repo, err in failed:
