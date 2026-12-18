@@ -20,7 +20,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PER_LISTED = 3910  # 12-18: +10 for the availability words in each row (Mainnet, opt-in / 主网可用 and the two new kinds), asked for by the owner
+PER_LISTED = 3930  # 12-18: +10 for the availability words in each row, +20 for the exact scheme and parameter wording of the checked chains (owner-requested)
 PER_PENDING = 2343  # 3,900 x 88 + 2,343 x 21 = 392,403 = the 0.7.17 limit of 3,600 x 109
 
 

@@ -2558,8 +2558,8 @@
     "zh": "自 NU8（2026-12-17，第 3,685,000 个区块）起，持币人可把 ZEC 转入抗量子透明输出，只有 Bonsai 签名能花。原有地址不变。"
    },
    "algo": {
-    "en": "Bonsai, a hash-based signature in the SLH-DSA (SPHINCS+) family; not FIPS 205 itself",
-    "zh": "Bonsai，属 SLH-DSA（SPHINCS+）系列的哈希签名；不是 FIPS 205 本身"
+    "en": "Bonsai: SPHINCS+-derived stateless hash-based signature, non-standard parameters (not FIPS 205); draft ZIP 274",
+    "zh": "Bonsai：源自 SPHINCS+ 的无状态哈希签名，非标准参数（不是 FIPS 205 参数集）；ZIP 274 草案"
    },
    "algo_chips": [
     "family"
@@ -2573,8 +2573,8 @@
     "zh": "可以，但要看钱包：Zkool 6.40.1 的发布说明列出可收、可花抗量子币；Zodl 3.22.1（原 Zashi）写明还不支持。旧地址上的币仍由传统签名保护。"
    },
    "note": {
-    "en": "Bonsai is a variant of SLH-DSA, not FIPS 205 itself, and ZIPs 273, 274 and 280 are still marked Draft. Ironwood recoverability is separate and is not a post-quantum way to spend.",
-    "zh": "Bonsai 是 SLH-DSA 的变体，不是 FIPS 205 本身；ZIP 273、274、280 仍标为草案。Ironwood 的可恢复性是另一回事，不是抗量子的转账方式。"
+    "en": "Bonsai is derived from SPHINCS+ with a non-standard parameter set and changed construction, not FIPS 205 itself, and ZIPs 273, 274 and 280 are still marked Draft. Ironwood recoverability is separate and is not a post-quantum way to spend.",
+    "zh": "Bonsai 源自 SPHINCS+，参数非标准、构造也有改动，不是 FIPS 205 本身；ZIP 273、274、280 仍标为草案。Ironwood 的可恢复性是另一回事，不是抗量子的转账方式。"
    },
    "latest_step": {
     "date": "2026-12-17",
@@ -3049,7 +3049,27 @@
    "pq_tool": {
     "name": "zcashd (Zebra-compatible build)",
     "url": "https://github.com/ZcashFoundation/zcashd/releases/tag/zebra-compat-v1.4.0"
-   }
+   },
+   "sig_sets": [
+    {
+     "scheme": "Bonsai",
+     "family": "hash",
+     "params": "n=20, k=18, a=10, d=3, h=8/8/16, 232",
+     "param_std": false,
+     "track": "var",
+     "role": "selectable",
+     "since": {
+      "en": "NU8, block 3,685,000 (expected 2026-12-17; activation not independently confirmed)",
+      "zh": "NU8，第 3,685,000 个区块（预计 2026-12-17；激活情况未独立确认）"
+     },
+     "break": null,
+     "source": "https://github.com/zcash/zips/blob/12f2f0ef2d995b878c692744e2cf7e82883a789d/zips/zip-0274.md",
+     "note": {
+      "en": "ZIP 274 is a draft. Public key 40 bytes, signature 7,812 bytes, BLAKE2 hashes. ZIP 274 says the standard SLH-DSA parameter sets do not fit Zcash. Only the new post-quantum transparent outputs use it.",
+      "zh": "ZIP 274 是草案。公钥 40 字节，签名 7,812 字节，用 BLAKE2 哈希。ZIP 274 写明标准 SLH-DSA 参数集不适合 Zcash。只有新的抗量子透明输出使用它。"
+     }
+    }
+   ]
   },
   {
    "id": "dogecoin",
@@ -3073,12 +3093,12 @@
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
-    "en": "Falcon-512 and Dilithium2 exist only in the libdogecoin library and in an unnumbered draft proposal.",
-    "zh": "Falcon-512 和 Dilithium2 只存在于 libdogecoin 库和一份没有编号的草案中。"
+    "en": "The post-quantum schemes exist only as library code and a draft; mainnet carries commitments to them that no consensus rule verifies.",
+    "zh": "抗量子方案只作为库代码和草案存在；主网上有针对它们的承诺，但没有任何共识规则验证。"
    },
    "algo": {
-    "en": "Falcon-512, Dilithium2 (library only)",
-    "zh": "Falcon-512、Dilithium2（仅在工具库中）"
+    "en": "Falcon-512, ML-DSA-44 (Dilithium2) and Raccoon-G-44 commitments in libdogecoin; not verified by Dogecoin consensus",
+    "zh": "libdogecoin 中的 Falcon-512、ML-DSA-44（Dilithium2）和 Raccoon-G-44 承诺；狗狗币共识不验证"
    },
    "algo_chips": [
     "falcon",
@@ -3182,8 +3202,8 @@
    },
    "basis_parts": [
     {
-     "en": "Falcon-512 and Dilithium2 exist only in the libdogecoin library",
-     "zh": "Falcon-512 和 Dilithium2 只存在于 libdogecoin 库",
+     "en": "The post-quantum schemes exist only as library code",
+     "zh": "抗量子方案只作为库代码",
      "url": "https://github.com/dogecoinfoundation/libdogecoin/pull/288",
      "label": {
       "en": "libdogecoin pull request #288",
@@ -3192,14 +3212,70 @@
      "supports": "libdogecoin PR #288: liboqs-based Falcon-512 and Dilithium2 support in the library layer."
     },
     {
-     "en": "and in an unnumbered draft proposal.",
-     "zh": "和一份没有编号的草案中。",
+     "en": "and a draft; mainnet carries commitments to them that no consensus rule verifies.",
+     "zh": "和草案存在；主网上有针对它们的承诺，但没有任何共识规则验证。",
      "url": "https://github.com/dogecoinfoundation/libdogecoin/blob/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki",
      "label": {
       "en": "Draft: signature commitments",
       "zh": "草案：签名承诺"
      },
      "supports": "Unnumbered draft \"Post-Quantum Signature Commitments\" in the libdogecoin docs."
+    }
+   ],
+   "sig_sets": [
+    {
+     "scheme": "Falcon",
+     "family": "lattice",
+     "params": "Falcon-512 (897 B)",
+     "param_std": false,
+     "track": "sel",
+     "role": "proposed",
+     "since": {
+      "en": "First mainnet commitment: block 6,173,895 (2026-04-20)",
+      "zh": "主网首个承诺：第 6,173,895 个区块（2026-04-20）"
+     },
+     "break": null,
+     "source": "https://github.com/dogecoinfoundation/libdogecoin/blob/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki",
+     "note": {
+      "en": "A commitment published in OP_RETURN plus a P2SH reveal; libdogecoin checks it, Dogecoin consensus does not. Draft, no BIP or DIP number.",
+      "zh": "承诺写在 OP_RETURN 里，再用 P2SH 揭示；libdogecoin 会检查，狗狗币共识不检查。草案，没有 BIP 或 DIP 编号。"
+     }
+    },
+    {
+     "scheme": "ML-DSA (Dilithium2)",
+     "family": "lattice",
+     "params": "ML-DSA-44 (1312 B, 2420 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "proposed",
+     "since": {
+      "en": "First mainnet commitments: blocks 6,173,897 and 6,173,902",
+      "zh": "主网首批承诺：第 6,173,897 和 6,173,902 个区块"
+     },
+     "break": null,
+     "source": "https://github.com/dogecoinfoundation/libdogecoin/blob/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki",
+     "note": {
+      "en": "The code asks liboqs for \"ML-DSA-44\" first and \"Dilithium2\" second; the pinned liboqs 0.15.0 build contains only ML-DSA-44. Not verified by consensus.",
+      "zh": "代码先向 liboqs 要 \"ML-DSA-44\"，再要 \"Dilithium2\"；锁定的 liboqs 0.15.0 构建只含 ML-DSA-44。共识不验证。"
+     }
+    },
+    {
+     "scheme": "Raccoon-G",
+     "family": "lattice",
+     "params": "Raccoon-G-44 (16144 B, 20768 B)",
+     "param_std": false,
+     "track": "var",
+     "role": "proposed",
+     "since": {
+      "en": "First mainnet commitment: block 6,201,551 (2026-05-11)",
+      "zh": "主网首个承诺：第 6,201,551 个区块（2026-05-11）"
+     },
+     "break": null,
+     "source": "https://github.com/dogecoinfoundation/libdogecoin/blob/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki",
+     "note": {
+      "en": "An experimental in-tree port of a third-party threshold and HD variant, not third-party audited; Raccoon was a NIST additional-signature round-1 candidate and did not advance. Not verified by consensus.",
+      "zh": "一个第三方门限与分层确定性变体的实验性移植，没有第三方审计；Raccoon 是 NIST 附加签名第 1 轮候选，没有进入下一轮。共识不验证。"
+     }
     }
    ]
   },
@@ -3922,8 +3998,8 @@
     "grade": "primary"
    },
    "algo": {
-    "en": "Falcon-1024 accounts (deterministic variant, opt-in); Falcon State Proofs",
-    "zh": "Falcon-1024 账户（确定性变体，可自选）；Falcon 状态证明"
+    "en": "Falcon-1024 (deterministic variant, pre-FIPS 206), opt-in accounts; State Proofs also Falcon-1024",
+    "zh": "Falcon-1024（确定性签名变体，早于 FIPS 206 定稿），账户可选；状态证明同样使用 Falcon-1024"
    },
    "algo_chips": [
     "falcon"
@@ -4251,7 +4327,27 @@
      "zh": "主网第 64,318,659 个区块"
     },
     "supports": "Mainnet block 64,318,659, where mainnet moves to consensus version 42, which enables Falcon-1024 accounts."
-   }
+   },
+   "sig_sets": [
+    {
+     "scheme": "Falcon",
+     "family": "lattice",
+     "params": "Falcon-1024 (f1)",
+     "param_std": false,
+     "track": "var",
+     "role": "selectable",
+     "since": {
+      "en": "Consensus version 42 (go-algorand v5.0.0-stable, 2026-08-12)",
+      "zh": "共识版本 42（go-algorand v5.0.0-stable，2026-08-12）"
+     },
+     "break": null,
+     "source": "https://github.com/algorand/go-algorand/releases/tag/v5.0.0-stable",
+     "note": {
+      "en": "A deterministic (derandomized) extension of Falcon, with its own spec; not FN-DSA, FIPS 206 is not final. State Proofs also use Falcon-1024 inside a Merkle signature scheme. Ed25519 stays the default and consensus voting keys are still classical.",
+      "zh": "Falcon 的确定性（去随机化）扩展，有自己的规范；不是 FN-DSA，FIPS 206 尚未定稿。状态证明也在默克尔签名方案里用 Falcon-1024。默认仍是 Ed25519，共识投票密钥仍是传统算法。"
+     }
+    }
+   ]
   },
   {
    "id": "nervos-ckb",
@@ -4474,9 +4570,18 @@
      "date": "2023-02-01",
      "type": "mainnet",
      "grade": "primary",
-     "name": "Fork at block 267,120: the chain starts accepting larger Rainbow/UOV parameter sets for new keys. This followed the 2022 break of the original Rainbow(16,32,32,32) set by a classical-computer attack (Beullens; Kannwischer and Panny forged a signature for a legacy ABCMint address on 7 Jul 2022). Announced with v0.0.1.9 on 22 Jan 2023.",
-     "zh": "第 267,120 个区块分叉：链开始为新密钥接受更大的 Rainbow/UOV 参数集。此前，原参数集 Rainbow(16,32,32,32)在 2022 年被经典计算机攻破（Beullens 攻击；Kannwischer 和 Panny 于 2022-07-07 伪造了一个旧 ABCMint 地址的签名）。2023-01-22 随 v0.0.1.9 预告。",
+     "name": "Fork at block 267,120: the chain starts accepting larger Rainbow/UOV parameter sets for new keys. This followed the 2022 break of the original Rainbow(16,32,32,32) set by a classical-computer attack (Beullens; Kannwischer and Panny forged a signature for a legacy ABCMint address on 7 Jul 2022). Announced with v0.0.1.9 on 22 Jan 2023. The release notes give no reason for the fork. Keys made with the old parameters are still accepted by the current code.",
+     "zh": "第 267,120 个区块分叉：链开始为新密钥接受更大的 Rainbow/UOV 参数集。此前，原参数集 Rainbow(16,32,32,32)在 2022 年被经典计算机攻破（Beullens 攻击；Kannwischer 和 Panny 于 2022-07-07 伪造了一个旧 ABCMint 地址的签名）。2023-01-22 随 v0.0.1.9 预告。发布说明没有写分叉的原因。用旧参数生成的密钥，在现行代码里仍被接受。",
      "source_url": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/key.h#L24",
+     "verified": true
+    },
+    {
+     "date": "2025-12-01",
+     "type": "code",
+     "grade": "primary",
+     "name": "Raqcoin (RAQ) repository started from the ABCMint codebase, using the same chain's data directory; who authorised the rename is not stated publicly.",
+     "zh": "社区以 ABCMint 代码库另起 Raqcoin（RAQ）仓库，沿用同一条链的数据目录；改名由谁授权，没有找到公开说明。",
+     "source_url": "https://github.com/RAQ-coin/Raqcoin/commits/main",
      "verified": true
     },
     {
@@ -4554,11 +4659,14 @@
      "track": "dropped",
      "role": "default",
      "since": {
-      "en": "Block 267,120 (2023-02-01 per the explorer)",
-      "zh": "第 267,120 个区块（据区块浏览器为 2023-02-01）"
+      "en": "Block 267,120",
+      "zh": "第 267,120 个区块"
      },
      "break": null,
-     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L179"
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L179",
+     "zh_name": "彩虹",
+     "since_date": "2023-02-01",
+     "since_tag": "fork"
     },
     {
      "scheme": "Rainbow",
@@ -4568,11 +4676,14 @@
      "track": "dropped",
      "role": "selectable",
      "since": {
-      "en": "Block 267,120 (2023-02-01 per the explorer)",
-      "zh": "第 267,120 个区块（据区块浏览器为 2023-02-01）"
+      "en": "Block 267,120",
+      "zh": "第 267,120 个区块"
      },
      "break": null,
-     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L187"
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L187",
+     "zh_name": "彩虹",
+     "since_date": "2023-02-01",
+     "since_tag": "fork"
     },
     {
      "scheme": "Rainbow",
@@ -4582,11 +4693,14 @@
      "track": "dropped",
      "role": "selectable",
      "since": {
-      "en": "Block 267,120 (2023-02-01 per the explorer)",
-      "zh": "第 267,120 个区块（据区块浏览器为 2023-02-01）"
+      "en": "Block 267,120",
+      "zh": "第 267,120 个区块"
      },
      "break": null,
-     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L195"
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L195",
+     "zh_name": "彩虹",
+     "since_date": "2023-02-01",
+     "since_tag": "fork"
     },
     {
      "scheme": "UOV",
@@ -4596,11 +4710,14 @@
      "track": "round3",
      "role": "selectable",
      "since": {
-      "en": "Block 267,120 (2023-02-01 per the explorer)",
-      "zh": "第 267,120 个区块（据区块浏览器为 2023-02-01）"
+      "en": "Block 267,120",
+      "zh": "第 267,120 个区块"
      },
      "break": null,
-     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L163"
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L163",
+     "zh_name": "油醋",
+     "since_date": "2023-02-01",
+     "since_tag": "fork"
     },
     {
      "scheme": "UOV",
@@ -4610,11 +4727,14 @@
      "track": "round3",
      "role": "selectable",
      "since": {
-      "en": "Block 267,120 (2023-02-01 per the explorer)",
-      "zh": "第 267,120 个区块（据区块浏览器为 2023-02-01）"
+      "en": "Block 267,120",
+      "zh": "第 267,120 个区块"
      },
      "break": null,
-     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L167"
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L167",
+     "zh_name": "油醋",
+     "since_date": "2023-02-01",
+     "since_tag": "fork"
     },
     {
      "scheme": "UOV",
@@ -4624,11 +4744,14 @@
      "track": "round3",
      "role": "selectable",
      "since": {
-      "en": "Block 267,120 (2023-02-01 per the explorer)",
-      "zh": "第 267,120 个区块（据区块浏览器为 2023-02-01）"
+      "en": "Block 267,120",
+      "zh": "第 267,120 个区块"
      },
      "break": null,
-     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L171"
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L171",
+     "zh_name": "油醋",
+     "since_date": "2023-02-01",
+     "since_tag": "fork"
     },
     {
      "scheme": "Rainbow + UOV",
@@ -4638,15 +4761,18 @@
      "track": "var",
      "role": "selectable",
      "since": {
-      "en": "Block 267,120 (2023-02-01 per the explorer)",
-      "zh": "第 267,120 个区块（据区块浏览器为 2023-02-01）"
+      "en": "Block 267,120",
+      "zh": "第 267,120 个区块"
      },
      "break": null,
-     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L207",
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/91946b7/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L1746-L1783",
      "note": {
-      "en": "Listed in the public configuration table (config 513) as one key that signs with both; not tested on chain.",
-      "zh": "列在公开配置表里（配置 513），一把密钥同时用两种方案签名；未在链上测试。"
-     }
+      "en": "Config 513 in the public configuration table: one key signs with both, and the signature is accepted only if both verify. Not tested on chain.",
+      "zh": "公开配置表里的配置 513：一把密钥同时用两种方案签名，两个都验证通过才被接受。链上未测试。"
+     },
+     "since_date": "2023-02-01",
+     "since_tag": "fork",
+     "combo": "and"
     },
     {
      "scheme": "Rainbow",
@@ -4656,8 +4782,8 @@
      "track": "dropped",
      "role": "legacy",
      "since": {
-      "en": "Genesis, 2018-06-18",
-      "zh": "创世，2018-06-18"
+      "en": "2018-06-18",
+      "zh": "2018-06-18"
      },
      "break": {
       "date": "2022-07-07",
@@ -4671,7 +4797,9 @@
      "note": {
       "en": "Still verified with no height condition (key.cpp L112).",
       "zh": "至今仍被验证，没有高度条件（key.cpp 第 112 行）。"
-     }
+     },
+     "zh_name": "彩虹",
+     "since_tag": "genesis"
     }
    ],
    "scheme_label": {
@@ -5517,8 +5645,8 @@
    "stage": 5,
    "stage_label": "Mainnet default",
    "stage_basis": {
-    "en": "Every mainnet transfer uses Abelian's lattice-based PQRingCT or PQRingCTX scheme.",
-    "zh": "主网每笔转账都使用 Abelian 自己的格密码方案 PQRingCT 或 PQRingCTX。"
+    "en": "Every mainnet transfer uses Abelian's lattice-based PQRingCT or PQRingCTX protocol.",
+    "zh": "主网每笔转账都使用 Abelian 基于格的 PQRingCT 或 PQRingCTX 协议。"
    },
    "pq_mainnet_since": {
     "date": "2022-04-17",
@@ -5531,8 +5659,8 @@
     "grade": "primary"
    },
    "algo": {
-    "en": "PQRingCT / PQRingCTX (lattice)",
-    "zh": "PQRingCT / PQRingCTX（格密码）"
+    "en": "PQRingCT / PQRingCTX: lattice-based ring confidential transaction protocol (not a NIST signature scheme; origin not confirmed)",
+    "zh": "PQRingCT / PQRingCTX：基于格的环形保密交易协议（不是 NIST 签名方案；出处未确认）"
    },
    "algo_chips": [
     "custom"
@@ -5542,8 +5670,8 @@
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
-    "en": "Every transfer uses the project's own lattice-based scheme (PQRingCT).",
-    "zh": "每笔转账都用项目自研的格密码方案（PQRingCT）。"
+    "en": "Every transfer uses a lattice-based ring confidential transaction protocol (PQRingCT, now PQRingCTX); it is not a NIST signature scheme.",
+    "zh": "每笔转账都用基于格的环形保密交易协议（PQRingCT，现为 PQRingCTX）；它不是 NIST 签名方案。"
    },
    "note": {
     "en": "These schemes are not ML-DSA. \"Dual PoW\" means that since the Aconcagua upgrade, blocks are mined with two proof-of-work algorithms (ABEL-ETHash and ABEL-Nakamoto), not with proof of work plus proof of stake. QDay is a separate layer-2 network.",
@@ -5691,6 +5819,26 @@
      "label": "Transfer verification: PQRingCT or PQRingCTX by scheme version (abecryptox/abecrypto.go)",
      "url": "https://github.com/pqabelian/abec/blob/35799bed12f326b10df8227aa93646c563d79cb7/abecryptox/abecrypto.go#L256-L286"
     }
+   ],
+   "sig_sets": [
+    {
+     "scheme": "PQRingCTX",
+     "family": "lattice",
+     "params": "PQRingCT-v0.11.11",
+     "param_std": false,
+     "track": "var",
+     "role": "default",
+     "since": {
+      "en": "Block 300,000 (2024-08-02)",
+      "zh": "第 300,000 个区块（2024-08-02）"
+     },
+     "break": null,
+     "source": "https://github.com/pqabelian/abec/blob/35799bed12f326b10df8227aa93646c563d79cb7/chaincfg/params.go",
+     "note": {
+      "en": "Not a NIST signature scheme and never submitted to NIST; the paper that defines it is not confirmed. PQRingCT was used from genesis; its transactions are rejected from block 340,000. Address key encapsulation uses round-3 Kyber768.",
+      "zh": "不是 NIST 签名方案，也从未提交给 NIST；定义它的论文未确认。PQRingCT 从创世起使用，其交易自第 340,000 个区块起被拒绝。地址的密钥封装用第三轮的 Kyber768。"
+     }
+    }
    ]
   },
   {
@@ -5711,8 +5859,8 @@
     "zh": "节点默认创建 Dilithium 钱包，所以原生转账默认用抗量子签名，除非持币人另选签名类型。"
    },
    "algo": {
-    "en": "Dilithium (the project's own variant, not ML-DSA; version not reviewed), Falcon, SPHINCS+ (wallet choice)",
-    "zh": "Dilithium（项目自己的变体，不是 ML-DSA，版本未经核实）、Falcon、SPHINCS+（钱包中可选）"
+    "en": "Dilithium (NIST round-2 2019 parameters, pre-ML-DSA; default), Falcon-512, SPHINCS+-SHA2-128f (pre-FIPS 205 code); wallet-selectable",
+    "zh": "Dilithium（NIST 第二轮 2019 版参数，早于 ML-DSA；默认）、Falcon-512、SPHINCS+-SHA2-128f（FIPS 205 之前的代码）；钱包中可选"
    },
    "algo_chips": [
     "family"
@@ -5726,8 +5874,8 @@
     "zh": "新钱包默认是 Dilithium 钱包，节点提供的签名选项为 Dilithium、Falcon、SPHINCS+。"
    },
    "note": {
-    "en": "Scope is native CF-20 assets, not ERC-20/BEP-20 tokens. Picnic is a historical/deprecated route, not a current wallet option in this release. Shipovnik: a verifier flaw that Fireblocks published for Shipovnik (its write-up does not name Cellframe) is still in the dap-sdk code, but the build files suggest current nodes do not compile Shipovnik in. The mainnet date rests on the project's own Telegram post.",
-    "zh": "范围限于原生 CF-20 资产，不含 ERC-20/BEP-20 代币。Shipovnik：Fireblocks 公布的 Shipovnik 验签漏洞（文章没有点名 Cellframe）仍在 dap-sdk 代码中，但从构建文件看，当前节点没有编译 Shipovnik。主网日期只出自项目自己的 Telegram 帖子。"
+    "en": "The three schemes are published ones at older versions, not a project variant. Scope is native CF-20 assets, not ERC-20/BEP-20 tokens. Picnic is a historical/deprecated route, not a current wallet option in this release. Shipovnik: a verifier flaw that Fireblocks published for Shipovnik (its write-up does not name Cellframe) is still in the dap-sdk code, but the build files suggest current nodes do not compile Shipovnik in. The mainnet date rests on the project's own Telegram post.",
+    "zh": "这三种都是已发表方案的旧版本，不是项目自己的变体。范围限于原生 CF-20 资产，不含 ERC-20/BEP-20 代币。Shipovnik：Fireblocks 公布的 Shipovnik 验签漏洞（文章没有点名 Cellframe）仍在 dap-sdk 代码中，但从构建文件看，当前节点没有编译 Shipovnik。主网日期只出自项目自己的 Telegram 帖子。"
    },
    "latest_step": {
     "date": "2023-07-13",
@@ -5878,6 +6026,62 @@
     "demlabs-cellframe/cellframe-sdk (master fea2740, 15 Dec 2026), cellframe-node and dap-sdk: commits since 26 Nov 2026 read; the node's wallet command still creates a Dilithium wallet when no type is given, and its listed types are sig_dil, sig_falcon, sig_sphincs and sig_multi_chained; sig_ecdsa and sig_shipovnik appear only if the build enables them, and the node's CMake files do not (ECDSA is switched on for the SDK's tests and a TPS test build)",
     "cellframe.net blog: newest posts are from April and May 2026 (cBTC, DEX and wallet updates, an AMA); no post on a signature change",
     "GitHub releases are still not published for any of the three repositories"
+   ],
+   "sig_sets": [
+    {
+     "scheme": "Dilithium",
+     "family": "lattice",
+     "params": "(5,4,5,275,96)",
+     "param_std": false,
+     "track": "std",
+     "role": "default",
+     "since": {
+      "en": "Not stated",
+      "zh": "未说明"
+     },
+     "break": null,
+     "source": "https://github.com/demlabs-cellframe/dap-sdk/blob/36ae0a27058cbf461d0747f6d62e6e5a599598e2/crypto/src/sig_dilithium/dilithium_params.h",
+     "note": {
+      "en": "NIST round-2 (2019) parameters, superseded by round 3 and FIPS 204; the code default (pk 1472 B, sig 2701 B). Whether the node changes it is not confirmed.",
+      "zh": "NIST 第二轮（2019）参数，已被第三轮和 FIPS 204 取代；代码默认值（公钥 1472 字节，签名 2701 字节）。节点是否改过未确认。"
+     }
+    },
+    {
+     "scheme": "Falcon",
+     "family": "lattice",
+     "params": "Falcon-512",
+     "param_std": false,
+     "track": "sel",
+     "role": "selectable",
+     "since": {
+      "en": "Added to the code in 2022-12",
+      "zh": "2022-12 加入代码"
+     },
+     "break": null,
+     "source": "https://github.com/demlabs-cellframe/dap-sdk/blob/36ae0a27058cbf461d0747f6d62e6e5a599598e2/crypto/src/dap_enc_falcon.c",
+     "note": {
+      "en": "Pre-FIPS 206 Falcon (Pornin falcon.c).",
+      "zh": "FIPS 206 之前的 Falcon（Pornin 的 falcon.c）。"
+     }
+    },
+    {
+     "scheme": "SPHINCS+",
+     "family": "hash",
+     "params": "SHA2-128f (66,22,6,33,16)",
+     "param_std": false,
+     "track": "std",
+     "role": "selectable",
+     "since": {
+      "en": "Not stated",
+      "zh": "未说明"
+     },
+     "break": null,
+     "source": "https://github.com/demlabs-cellframe/dap-sdk/blob/36ae0a27058cbf461d0747f6d62e6e5a599598e2/crypto/src/dap_enc_sphincsplus.c",
+     "note": {
+      "en": "Same numbers as FIPS 205 SLH-DSA-SHA2-128f, but pre-standard SPHINCS+ code; byte compatibility was not tested.",
+      "zh": "参数数值与 FIPS 205 的 SLH-DSA-SHA2-128f 相同，但是 FIPS 205 之前的 SPHINCS+ 代码；字节层面是否兼容未测试。"
+     }
+    }
    ]
   },
   {
@@ -5908,8 +6112,8 @@
     "grade": "primary"
    },
    "algo": {
-    "en": "Hybrid Ed25519 + ML-DSA, with an embedded SLH-DSA key",
-    "zh": "Ed25519 加 ML-DSA 混合签名，嵌入 SLH-DSA 公钥"
+    "en": "Hybrid Ed25519 + ML-DSA-44 (standard parameters), SLH-DSA-SHAKE-256f key embedded; ML-DSA-87 + SLH-DSA-SHAKE-256s variant",
+    "zh": "Ed25519 加 ML-DSA-44（标准参数）混合签名，嵌入 SLH-DSA-SHAKE-256f 公钥；另有 ML-DSA-87 + SLH-DSA-SHAKE-256s 版本"
    },
    "algo_chips": [
     "fips204",
@@ -5925,8 +6129,8 @@
     "zh": "每笔转账都带混合签名：Ed25519 加 ML-DSA，并带 SLH-DSA 公钥。"
    },
    "note": {
-    "en": "Protocol phases do not all use the same component combination. ML-KEM node handshakes are not transaction signatures. The pre-standard Dilithium and SPHINCS+ hybrid (with Ed25519) is still accepted, and was the default before block 3,426,263.",
-    "zh": "不同协议阶段的签名组合不一定相同。节点间的 ML-KEM 握手不是交易签名。标准化之前的 Dilithium 加 SPHINCS+ 混合签名（含 Ed25519）仍被接受，在第 3,426,263 个区块之前是默认方案。"
+    "en": "Protocol phases do not all use the same component combination. ML-KEM node handshakes are not transaction signatures. Legacy scheme IDs 1 and 2, the default before block 3,426,263, use the same ML-DSA-44 and SLH-DSA-SHAKE-256f packages with a different compact construction (a 40-byte nonce and a SHA3-512 hybrid hash). Ed25519 must verify as well, so protection needs both to hold.",
+    "zh": "不同协议阶段的签名组合不一定相同。节点间的 ML-KEM 握手不是交易签名。旧的方案编号 1 和 2 在第 3,426,263 个区块之前是默认方案，用的是同样的 ML-DSA-44 和 SLH-DSA-SHAKE-256f 软件包，只是紧凑模式的构造不同（40 字节随机数加 SHA3-512 混合哈希）。Ed25519 也必须验证通过，所以要两边都不被攻破，保护才成立。"
    },
    "latest_step": {
     "date": "2026-02-03",
@@ -6075,7 +6279,47 @@
      "zh": "节点代码：签名模式"
     },
     "supports": "Signing modes: the hybrid Ed25519 + ML-DSA signature with an embedded SLH-DSA key, and the conditions that switch modes."
-   }
+   },
+   "sig_sets": [
+    {
+     "scheme": "Ed25519 + ML-DSA-44 + SLH-DSA",
+     "family": "lattice",
+     "params": "ID 3, SHAKE-256f",
+     "param_std": true,
+     "track": "std",
+     "role": "default",
+     "since": {
+      "en": "Default after block 3,426,263",
+      "zh": "第 3,426,263 个区块之后的默认"
+     },
+     "break": null,
+     "source": "https://github.com/quantumcoinproject/quantum-coin-go/blob/v2.0.84/README.md",
+     "note": {
+      "en": "Standard parameter sets for each component; the way they are combined is the project's own and is not NIST-defined. The classical Ed25519 signature must also verify.",
+      "zh": "每个组件都是标准参数；组合方式是项目自己的，不是 NIST 定义的。传统的 Ed25519 签名也必须验证通过。"
+     },
+     "combo": "and"
+    },
+    {
+     "scheme": "Ed25519 + ML-DSA-87 + SLH-DSA",
+     "family": "lattice",
+     "params": "ID 5, SHAKE-256s",
+     "param_std": true,
+     "track": "std",
+     "role": "selectable",
+     "since": {
+      "en": "Not stated",
+      "zh": "未说明"
+     },
+     "break": null,
+     "source": "https://github.com/quantumcoinproject/quantum-coin-go/blob/v2.0.84/README.md",
+     "note": {
+      "en": "Full mode only; NIST security level 5 for each component. The classical Ed25519 signature must also verify.",
+      "zh": "只有完整模式；每个组件都是 NIST 第 5 级。传统的 Ed25519 签名也必须验证通过。"
+     },
+     "combo": "and"
+    }
+   ]
   },
   {
    "id": "neptune-cash",
@@ -6105,8 +6349,8 @@
     "grade": "primary"
    },
    "algo": {
-    "en": "Hash-preimage locks; STARK proofs",
-    "zh": "哈希原像锁；STARK 证明"
+    "en": "Hash-preimage lock proven in a STARK (Triton VM); no digital signature; own construction",
+    "zh": "哈希原像锁加 STARK 证明（Triton VM）；没有数字签名；自研方案"
    },
    "algo_chips": [
     "custom"
@@ -6225,7 +6469,27 @@
      "zh": "节点代码：锁脚本"
     },
     "supports": "Lock script code: how spends are unlocked, at the reviewed revision."
-   }
+   },
+   "sig_sets": [
+    {
+     "scheme": "Triton VM",
+     "family": "notsig",
+     "params": "STARK",
+     "param_std": false,
+     "track": "custom",
+     "role": "default",
+     "since": {
+      "en": "Since mainnet launch",
+      "zh": "自主网上线起"
+     },
+     "break": null,
+     "source": "https://github.com/Neptune-Crypto/neptune-core/blob/8b155690e8a1d4e29b29e073f6dc6726ed565f1e/src/models/blockchain/transaction/lock_script.rs",
+     "note": {
+      "en": "Not a signature scheme: a lock proven in a STARK. The design is the project's own.",
+      "zh": "不是签名方案：用 STARK 证明的锁，设计是项目自己的。"
+     }
+    }
+   ]
   },
   {
    "id": "quantus",
@@ -13839,8 +14103,8 @@
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "algo": {
-    "en": "XMSS-style hash-based signatures, height 5 (32 signatures per key; not an RFC 8391 parameter set); usable on mainnet (consensus-enforced)",
-    "zh": "XMSS 类哈希签名，树高 5（每个密钥 32 次签名，不是 RFC 8391 规定的参数组）；主网可用（共识强制）"
+    "en": "XMSS-SHAKE256_5_256: stateful hash-based signature, non-standard parameter set (height 5, 32 signatures per key); usable on mainnet (consensus-enforced)",
+    "zh": "XMSS-SHAKE256_5_256：有状态哈希签名，非标准参数（树高 5，每把密钥 32 次签名）；主网可用（共识强制）"
    },
    "algo_chips": [
     "nonstd"
@@ -14112,7 +14376,27 @@
      "en": "GitHub · pearl-research-labs/pearl · xmss",
      "zh": "GitHub · pearl-research-labs/pearl · xmss"
     }
-   }
+   },
+   "sig_sets": [
+    {
+     "scheme": "XMSS",
+     "family": "hash",
+     "params": "XMSS-SHAKE256_5_256 (SHAKE256, n=32, w=16, h=5, d=1)",
+     "param_std": false,
+     "track": "hash",
+     "role": "selectable",
+     "since": {
+      "en": "First spend with an XMSS signature: block 56,313 (2026-05-19)",
+      "zh": "首笔 XMSS 签名花费：第 56,313 个区块（2026-05-19）"
+     },
+     "break": null,
+     "source": "https://github.com/pearl-research-labs/pearl/tree/c205b5e5737f4ba5a82b37464a9b46d1860519a9/xmss",
+     "note": {
+      "en": "Built on the RFC 8391 reference code; the code comment says this set is not in RFC 8391. Stateful: each key signs 32 times at most and reusing an index breaks it. P2MR outputs only; the default stays P2TR.",
+      "zh": "基于 RFC 8391 的参考代码；代码注释写明这个参数集不在 RFC 8391 里。有状态：每把密钥最多签 32 次，重复使用编号会失效。只用于 P2MR 输出；默认仍是 P2TR。"
+     }
+    }
+   ]
   },
   {
    "id": "splendor-quantum",
@@ -14421,8 +14705,8 @@
    "stage": 5,
    "stage_label": "Mainnet default",
    "algo": {
-    "en": "SLH-DSA-SHA2-128s-bounded30: a reduced-usage SLH-DSA profile (3,680-byte signatures, 2^30 signatures per key)",
-    "zh": "SLH-DSA-SHA2-128s-bounded30：限次使用的 SLH-DSA 变体（签名 3,680 字节，每把密钥最多 2^30 次签名）"
+    "en": "SLH-DSA-SHA2-128s-bounded30: a non-standard parameter set of SLH-DSA with SPHINCS+C optimizations (WOTS+C, FORS+C), at most 2^30 signatures per key; not FIPS 205, not draft SP 800-230",
+    "zh": "SLH-DSA-SHA2-128s-bounded30：SLH-DSA 的非标准参数集（采用 SPHINCS+C 的 WOTS+C、FORS+C 优化），每把密钥最多 2^30 次签名；不是 FIPS 205，也不是 SP 800-230 草案的参数"
    },
    "algo_chips": [
     "nonstd"
@@ -14458,8 +14742,8 @@
     }
    },
    "stage_basis": {
-    "en": "Since genesis, the live mainnet has required new outputs to be P2MR, spent with a reduced-usage SLH-DSA signature, and the old classical signature check fails inside P2MR.",
-    "zh": "在运行的主网自创世起要求新输出都是 P2MR，用缩减用量的 SLH-DSA 签名花费；P2MR 内旧的传统签名检查会失败。"
+    "en": "Since genesis, the live mainnet has required new outputs to be P2MR, spent with a non-standard SLH-DSA-family signature, and the old classical signature check fails inside P2MR.",
+    "zh": "在运行的主网自创世起要求新输出都是 P2MR，用非标准参数的 SLH-DSA 系签名花费；P2MR 内旧的传统签名检查会失败。"
    },
    "pq_mainnet_since": {
     "date": "2026-07-15",
@@ -14630,7 +14914,27 @@
      "zh": "Qbit P2MR 共识规范"
     },
     "supports": "P2MR consensus spec: active at height 0, OP_CHECKSIGPQC and the bounded SLH-DSA profile."
-   }
+   },
+   "sig_sets": [
+    {
+     "scheme": "SLH-DSA-SHA2-128s-bounded30",
+     "family": "hash",
+     "params": "h=30, d=5, k=8, a=16, w=256",
+     "param_std": false,
+     "track": "var",
+     "role": "default",
+     "since": {
+      "en": "Genesis 2026-07-15",
+      "zh": "创世 2026-07-15"
+     },
+     "break": null,
+     "source": "https://github.com/Qbit-Org/qbit/blob/d868462af42b38820c22ecf3d9016e775d922bb6/src/libbitcoinpqc/README.md",
+     "note": {
+      "en": "Signature 3,680 bytes, public key 32 bytes, deterministic signing. FIPS 205 SLH-DSA-SHA2-128s uses h=63, d=7. NIST draft SP 800-230 caps at 2^24 signatures per key; this set allows 2^30.",
+      "zh": "签名 3,680 字节，公钥 32 字节，确定性签名。FIPS 205 的 SLH-DSA-SHA2-128s 用 h=63、d=7。NIST 的 SP 800-230 草案每把密钥最多 2^24 次签名；这个参数集允许 2^30 次。"
+     }
+    }
+   ]
   },
   {
    "id": "discrete",
@@ -15054,8 +15358,8 @@
    "stage": 5,
    "stage_label": "Mainnet default",
    "algo": {
-    "en": "Custom scheme: hash-based zero-knowledge spend proofs (Poseidon2b; FROST-GKR and FRI-Binius); no public-key signatures",
-    "zh": "自研方案：基于哈希的零知识花费证明（Poseidon2b；FROST-GKR 与 FRI-Binius）；不使用公钥签名"
+    "en": "Hash-preimage ownership proofs (FROST-GKR, FRI-Binius, Poseidon2b); no signature scheme; own construction",
+    "zh": "哈希原像所有权证明（FROST-GKR、FRI-Binius、Poseidon2b）；没有签名方案；自研方案"
    },
    "algo_chips": [
     "custom"
@@ -15270,7 +15574,27 @@
      "zh": "parano1d README"
     },
     "supports": "README: \"Signatureless authorization\": coins are owned through a secret and spent with a proof of it."
-   }
+   },
+   "sig_sets": [
+    {
+     "scheme": "FROST-GKR",
+     "family": "notsig",
+     "params": "FRI-Binius, Poseidon2b, GF(2^128)",
+     "param_std": false,
+     "track": "custom",
+     "role": "default",
+     "since": {
+      "en": "Mainnet genesis 2026-08-21",
+      "zh": "主网创世 2026-08-21"
+     },
+     "break": null,
+     "source": "https://github.com/ignotusnemo/parano1d/blob/bf9175a2aa8a95998e8b25c8ae9ce7ac03eed1f2/README.md",
+     "note": {
+      "en": "Not a signature scheme: every spend carries a fresh proof of a 256-bit secret's preimage. FROST-GKR and Poseidon2b are the project's own, built on published parts (sumcheck, GKR, FRI-Binius). Peer identity uses Ed25519 only.",
+      "zh": "不是签名方案：每次花费都带一份新的 256 位秘密值原像证明。FROST-GKR 和 Poseidon2b 是项目自己的，建立在已发表的部件（sumcheck、GKR、FRI-Binius）上。节点身份只用 Ed25519。"
+     }
+    }
+   ]
   },
   {
    "id": "aere-network",
@@ -16065,8 +16389,8 @@
    "stage": 5,
    "stage_label": "Mainnet default",
    "algo": {
-    "en": "Dilithium3, the round-3 version (not the FIPS 204 ML-DSA-65 standard), for transactions and consensus; Kyber768 between nodes",
-    "zh": "Dilithium3（第三轮版本，不是 FIPS 204 定稿的 ML-DSA-65），用于交易和共识；节点之间用 Kyber768"
+    "en": "CRYSTALS-Dilithium3 (round-3 version, pre-FIPS 204; not ML-DSA-65) for transactions and consensus; Kyber768 between nodes (round 3, not ML-KEM-768)",
+    "zh": "CRYSTALS-Dilithium3（第三轮版本，早于 FIPS 204；不是 ML-DSA-65），用于交易和共识；节点之间用 Kyber768（第三轮版本，不是 ML-KEM-768）"
    },
    "algo_chips": [
     "family"
@@ -16267,7 +16591,27 @@
      "en": "Mainnet genesis was on 7 September 2026; the six validators are team-operated, only the project's own explorer was found, and no responsible person is named.",
      "zh": "主网创世块是 2026 年 9 月 7 日；6 个验证节点由团队运行，只找到项目方自己的区块浏览器，也没有写明负责人。"
     }
-   }
+   },
+   "sig_sets": [
+    {
+     "scheme": "Dilithium",
+     "family": "lattice",
+     "params": "Dilithium3 (1952 B, 3293 B)",
+     "param_std": false,
+     "track": "std",
+     "role": "default",
+     "since": {
+      "en": "Genesis 2026-09-07",
+      "zh": "创世 2026-09-07"
+     },
+     "break": null,
+     "source": "https://github.com/Quantaureum/qau/blob/b8734aaddda799edbef11955f4f5759ebb959b8f/crypto/dilithium.go",
+     "note": {
+      "en": "Round-3 version, not byte-compatible with ML-DSA-65 (3,309-byte signatures).",
+      "zh": "第三轮版本，与 ML-DSA-65（签名 3,309 字节）字节上不兼容。"
+     }
+    }
+   ]
   },
   {
    "id": "filecoin",
@@ -20560,8 +20904,8 @@
     "zh": "按设计，转账由基于哈希函数的 zk-STARK 证明授权，没有可供量子攻击的椭圆曲线签名。"
    },
    "note": {
-    "en": "Launched 2026-11-03. The explorer showed new blocks at 2026-12-02 05:00 UTC, but those blocks carried no transactions, so we have not seen a spend on chain. The post-quantum part is STARK-proven hash locks, not a NIST signature scheme; ML-KEM-1024 protects payment data, and ML-DSA-87 signs only asset-issuer actions. The project is about one month old, has one main developer account, and publishes only its own audit reports.",
-    "zh": "2026-11-03 上线。区块浏览器在 2026-12-02 05:00 UTC 显示有新区块，但这些区块没有交易，所以我们没有在链上看到过一笔花费。抗量子的部分是 STARK 证明的哈希锁，不是 NIST 标准的签名方案；ML-KEM-1024 用于加密付款数据，ML-DSA-87 只用来签资产发行方的操作。项目才运行约一个月，主要开发账号只有一个，只有项目自己发布的审计报告。"
+    "en": "Launched 2026-11-03. The explorer showed new blocks at 2026-12-02 05:00 UTC, but those blocks carried no transactions, so we have not seen a spend on chain. The post-quantum part is STARK-proven hash locks, not a NIST signature scheme; ML-KEM-1024 protects payment data, and ML-DSA-87 with SLH-DSA-SHAKE-256s sign release checksums and wallet updates off chain; issuer signatures are planned, not live. The project is about one month old, has one main developer account, and publishes only its own audit reports.",
+    "zh": "2026-11-03 上线。区块浏览器在 2026-12-02 05:00 UTC 显示有新区块，但这些区块没有交易，所以我们没有在链上看到过一笔花费。抗量子的部分是 STARK 证明的哈希锁，不是 NIST 标准的签名方案；ML-KEM-1024 用于加密付款数据，ML-DSA-87 加 SLH-DSA-SHAKE-256s 用来签发布校验和与钱包更新（链下）；发行方签名只是计划，尚未启用。项目才运行约一个月，主要开发账号只有一个，只有项目自己发布的审计报告。"
    },
    "four": {
     "today": {
@@ -20696,6 +21040,26 @@
      "label": "Consensus: verify_proof rejects a spend without a valid proof",
      "url": "https://github.com/genoryn/genoryn/blob/6b985fa038fdfb6f05c98cfe3745b85e74b8460c/crates/krypton-core/src/consensus.rs#L257-L272"
     }
+   ],
+   "sig_sets": [
+    {
+     "scheme": "zk-STARK",
+     "family": "notsig",
+     "params": "Winterfell, Rescue-Prime",
+     "param_std": false,
+     "track": "custom",
+     "role": "default",
+     "since": {
+      "en": "Mainnet launch 2026-11-03",
+      "zh": "主网上线 2026-11-03"
+     },
+     "break": null,
+     "source": "https://github.com/genoryn/genoryn/blob/6b985fa038fdfb6f05c98cfe3745b85e74b8460c/crates/krypton-core/src/consensus.rs#L257-L272",
+     "note": {
+      "en": "Not a signature scheme: a spend proves knowledge of a hash preimage; no signature field.",
+      "zh": "不是签名方案：花费时证明知道哈希原像，没有签名字段。"
+     }
+    }
    ]
   },
   {
@@ -20741,8 +21105,8 @@
     "grade": "primary"
    },
    "algo": {
-    "en": "Hash-preimage locks; STARK proofs; lattice KEM for addresses",
-    "zh": "哈希原像锁；STARK 证明；地址用格基 KEM"
+    "en": "Hash-preimage lock (192-bit variant) proven in a STARK, derived from Neptune Cash; no signature scheme",
+    "zh": "哈希原像锁（192 位强度变体）加 STARK 证明，源自 Neptune Cash；没有签名方案"
    },
    "algo_chips": [
     "custom"
@@ -20756,8 +21120,8 @@
     "zh": "花费币靠哈希锁，并在 STARK 证明中验证；节点源码里没有找到椭圆曲线签名代码。"
    },
    "note": {
-    "en": "A fork of Neptune Cash with its own genesis (2025-11-28) and network: a different launch date and handshake string, so the two networks cannot join each other. A STARK proof and a hash-preimage spending condition are not a fixed-size standard digital signature. We could not read the explorer's block list or any block API, so we have not confirmed recent blocks.",
-    "zh": "Neptune Cash 的分叉，有自己的创世（2025-11-28）和网络：启动日期和握手字符串都不同，两个网络互不相通。STARK 证明和哈希原像支出条件，都不是固定长度的标准数字签名。我们读不到区块浏览器的区块列表，也未找到出块接口，所以没有确认近期区块。"
+    "en": "Derived from Neptune Cash (GitHub does not flag it as a fork) with its own genesis (2025-11-28) and network: a different launch date and handshake string, so the two networks cannot join each other. A STARK proof and a hash-preimage spending condition are not a fixed-size standard digital signature. We could not read the explorer's block list or any block API, so we have not confirmed recent blocks.",
+    "zh": "源自 Neptune Cash（GitHub 上没有标成分叉），有自己的创世（2025-11-28）和网络：启动日期和握手字符串都不同，两个网络互不相通。STARK 证明和哈希原像支出条件，都不是固定长度的标准数字签名。我们读不到区块浏览器的区块列表，也未找到出块接口，所以没有确认近期区块。"
    },
    "four": {
     "today": {
@@ -20892,6 +21256,26 @@
     {
      "label": "Lock script (spending rule)",
      "url": "https://github.com/neptuneprivacy/xnt-core/blob/626a221196cd3bced1361041780d12cac3b04dc2/xnt-core/src/protocol/consensus/transaction/lock_script.rs#L68"
+    }
+   ],
+   "sig_sets": [
+    {
+     "scheme": "Triton VM",
+     "family": "notsig",
+     "params": "STARK",
+     "param_std": false,
+     "track": "custom",
+     "role": "default",
+     "since": {
+      "en": "Launch date 2025-11-28 (network.rs)",
+      "zh": "启动日期 2025-11-28（network.rs）"
+     },
+     "break": null,
+     "source": "https://github.com/neptuneprivacy/xnt-core/blob/626a221196cd3bced1361041780d12cac3b04dc2/xnt-core/src/protocol/consensus/transaction/lock_script.rs",
+     "note": {
+      "en": "Not a signature scheme. A 192-bit variant of Neptune Cash's lock (3 field elements).",
+      "zh": "不是签名方案。Neptune Cash 哈希锁的 192 位强度变体（3 个域元素）。"
+     }
     }
    ]
   },
@@ -22283,8 +22667,8 @@
     "grade": "primary"
    },
    "algo": {
-    "en": "Opt-in Dilithium3 (pq-crystals reference code; whether it is the round-3 version or FIPS 204 ML-DSA-65 was not reviewed)",
-    "zh": "可选用的 Dilithium3（pq-crystals 参考代码；是第三轮版本还是 FIPS 204 定稿的 ML-DSA-65，没有核实）"
+    "en": "Opt-in Dilithium3 (pq-crystals reference code; ML-DSA-65-compatible by size and interface, conformance not tested)",
+    "zh": "可选用的 Dilithium3（pq-crystals 参考代码；签名和公钥长度及接口与 ML-DSA-65 相符，未做一致性测试）"
    },
    "algo_chips": [
     "family"
@@ -22439,6 +22823,26 @@
     {
      "label": "Block 238,938 on the project explorer: 2026-10-22 07:14:01 UTC",
      "url": "https://explorer.qbitx.org/block/238938"
+    }
+   ],
+   "sig_sets": [
+    {
+     "scheme": "Dilithium",
+     "family": "lattice",
+     "params": "Dilithium3 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "selectable",
+     "since": {
+      "en": "Activation block 230,000 (2026-09-24)",
+      "zh": "启用于第 230,000 个区块（2026-09-24）"
+     },
+     "break": null,
+     "source": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/crypto/dilithium.cpp",
+     "note": {
+      "en": "Called with an empty context. Sizes and interface match ML-DSA-65; byte-level conformance was not tested. Classical addresses stay the default.",
+      "zh": "调用时上下文为空。长度和接口与 ML-DSA-65 相符；字节层面的一致性没有测试。传统地址仍是默认。"
+     }
     }
    ]
   },

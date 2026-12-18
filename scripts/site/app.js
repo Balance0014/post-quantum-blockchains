@@ -1801,6 +1801,7 @@ const sigComboWord = (r) => !sigCombo(r) ? "" : r.combo === "and" ? (r.scheme.sp
 /* one sentence made from the rows: the default, how many current sets are standard, whether any has a published break, what is legacy */
 function sigSummary(c) {
   const rows = c.sig_sets || [], cur = rows.filter((r) => r.role !== "legacy"), old = rows.filter((r) => r.role === "legacy"), def = rows.find((r) => r.role === "default"), n = cur.length, std = cur.filter((r) => r.param_std).length, brk = cur.filter((r) => r.break).length, zh = lang === "zh";
+  if (rows.length === 1) return zh ? `只有 1 组参数：${std ? "标准" : "非标准"}参数，${brk ? "有公开攻破" : "没找到公开攻破"}。` : `One parameter set: ${std ? "standard" : "non-standard"}, ${brk ? "published break found" : "no published break"}.`;
   const only = cur.every((r) => ["default", "selectable"].includes(r.role)), p = [];
   if (def) p.push(zh ? `新密钥默认用 ${def.scheme}。` : `New keys default to ${def.scheme}. `);
   const a = zh ? (n === 1 ? `只有 1 组参数，是${std ? "标准" : "非标准"}参数` : `${only ? "现用" : "表中"}的 ${n} 组参数${std === 0 ? "都是非标准参数" : std === n ? "都是标准参数" : `里有 ${std} 组是标准参数`}`) : (n === 1 ? `The one parameter set is ${std ? "standard" : "non-standard"}` : std === 0 || std === n ? `All ${n} ${only ? "current" : "listed"} parameter sets are ${std ? "standard" : "non-standard"}` : `${std} of the ${n} ${only ? "current" : "listed"} parameter sets are standard`);
