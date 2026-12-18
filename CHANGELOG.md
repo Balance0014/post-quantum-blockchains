@@ -2,6 +2,14 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.19 — December 18, 2026
+
+**In short**
+- BNB Chain: bsc v1.8.3 ships ML-DSA-65 and SLH-DSA signature-verification precompiles. The Hooke upgrade turns them on for the Chapel testnet on 21 Dec 2026; mainnet is not scheduled. They let contracts verify these signatures and do not change how accounts sign, so the stage stays 2.
+- Aere Network: from block 31,992,200 no consensus message carries an ECDSA signature (the project's statement; these messages are not stored on chain), and a wallet whose accounts hold only an ML-DSA key opened on mainnet. Stage stays 4; still under watch, now only for a proof from outside the project.
+- XRP Ledger: two draft pull requests add Dilithium and UOV signatures behind new amendments; the repository is now XRPLF/xrpld. Stage stays 1.
+- Bitcoin: the holder answer is in plain words; a search with one hit says "1 result".
+
 ## 0.7.18 — December 18, 2026
 
 **In short**

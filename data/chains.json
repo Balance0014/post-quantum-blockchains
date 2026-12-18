@@ -1241,13 +1241,13 @@
     "zh": "协议层没有抗量子选项。"
    },
    "note": {
-    "en": "The BNB Chain migration study does not say whether its tests ran on a private testbed or a public network, and no post-quantum feature is on BSC testnet or mainnet. BEP-736 is merged as a Draft; BEP-575, 707, 708, 713 and 726 are still open pull requests in bnb-chain/BEPs. BNB Chain's separate New L1 announced Devnet-3 for 14 Dec 2026 with opt-in post-quantum signing; it is not BSC and we did not confirm the launch.",
-    "zh": "BNB Chain 的迁移研究没有说明测试是在私有环境还是公开网络上进行；BSC 的测试网和主网上都没有抗量子功能。BEP-736 已以草案合并；BEP-575、707、708、713、726 在 bnb-chain/BEPs 中仍是未合并的 PR。BNB Chain 另一条链 New L1 宣布 Devnet-3 于 2026-12-14 上线并可选用抗量子签名；它不是 BSC，我们没有确认上线。"
+    "en": "The BNB Chain migration study does not say whether its tests ran on a private testbed or a public network, and no post-quantum feature is live on BSC testnet or mainnet yet (the Hooke precompiles reach the Chapel testnet on 21 Dec 2026). BEP-736 is merged as a Draft; BEP-575, 707, 708, 713 and 726 are still open pull requests in bnb-chain/BEPs. BNB Chain's separate New L1 announced Devnet-3 for 14 Dec 2026 with opt-in post-quantum signing; it is not BSC and we did not confirm the launch.",
+    "zh": "BNB Chain 的迁移研究没有说明测试是在私有环境还是公开网络上进行；BSC 的测试网和主网上目前都没有已启用的抗量子功能（Hooke 预编译定于 2026-12-21 在 Chapel 测试网启用）。BEP-736 已以草案合并；BEP-575、707、708、713、726 在 bnb-chain/BEPs 中仍是未合并的 PR。BNB Chain 另一条链 New L1 宣布 Devnet-3 于 2026-12-14 上线并可选用抗量子签名；它不是 BSC，我们没有确认上线。"
    },
    "latest_step": {
-    "date": "2026-12-14",
-    "text": "BEPs pull request #743 and bsc pull request #3927 propose ML-DSA-65 and SLH-DSA precompiles for the Hooke fork; both are open and not merged.",
-    "zh": "BEPs PR #743 和 bsc PR #3927 提议在 Hooke 分叉加入 ML-DSA-65 和 SLH-DSA 预编译；均未合并。"
+    "date": "2026-12-17",
+    "text": "bsc v1.8.3 ships ML-DSA-65 and SLH-DSA precompiles; Hooke is set for the Chapel testnet on 21 Dec 2026, mainnet not scheduled.",
+    "zh": "bsc v1.8.3 带上 ML-DSA-65 和 SLH-DSA 预编译；Hooke 定于 2026-12-21 在 Chapel 测试网启用，主网未定。"
    },
    "milestones": [
     {
@@ -1342,11 +1342,11 @@
      "date": "2026-12-14",
      "type": "proposal",
      "grade": "primary",
-     "name": "BEPs pull request #743 (updates BEP-736: ML-DSA-65 at 0x71 for 9,000 gas, SLH-DSA-SHA2-128s at 0x72 for 30,000 gas) and bsc pull request #3927 (precompiles for the Hooke fork) were opened; both are open and not merged.",
-     "zh": "BEPs PR #743（更新 BEP-736：ML-DSA-65 在 0x71，9,000 gas；SLH-DSA-SHA2-128s 在 0x72，30,000 gas）和 bsc PR #3927（Hooke 分叉的预编译）已提出；均未合并。",
+     "name": "BEPs pull request #743 (updates BEP-736: ML-DSA-65 at 0x71 for 9,000 gas, SLH-DSA-SHA2-128s at 0x72 for 30,000 gas) and bsc pull request #3927 (precompiles for the Hooke fork) were opened; both were merged on 17 Dec 2026.",
+     "zh": "BEPs PR #743（更新 BEP-736：ML-DSA-65 在 0x71，9,000 gas；SLH-DSA-SHA2-128s 在 0x72，30,000 gas）和 bsc PR #3927（Hooke 分叉的预编译）已提出；均已于 2026-12-17 合并。",
      "status": {
-      "en": "Open; not merged",
-      "zh": "未合并"
+      "en": "Merged",
+      "zh": "已合并"
      },
      "source_url": "https://github.com/bnb-chain/bsc/pull/3927",
      "verified": true,
@@ -1357,6 +1357,20 @@
        "url": "https://github.com/bnb-chain/BEPs/pull/743"
       }
      ]
+    },
+    {
+     "date": "2026-12-17",
+     "type": "code",
+     "grade": "primary",
+     "name": "bsc v1.8.3 ships the Hooke precompiles (ML-DSA-65 at 0x71, SLH-DSA-SHA2-128s at 0x72). Hooke is set for the Chapel testnet on 21 Dec 2026 at 06:30 UTC; mainnet activation is not scheduled. The precompiles let contracts verify these signatures; they do not change how accounts sign.",
+     "zh": "bsc v1.8.3 带上 Hooke 预编译（ML-DSA-65 在 0x71，SLH-DSA-SHA2-128s 在 0x72）。Hooke 定于 2026-12-21 06:30（UTC）在 Chapel 测试网启用；主网启用时间未定。预编译让合约能验这两种签名，不改变账户本身的签名方式。",
+     "status": {
+      "en": "Released; testnet on 21 Dec 2026",
+      "zh": "已发布；测试网 2026-12-21 启用"
+     },
+     "source_url": "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3",
+     "verified": true,
+     "progress": false
     }
    ],
    "unverified": [],
@@ -1398,7 +1412,7 @@
      "label": "BEP-736"
     }
    ],
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-18",
    "x_talk": [
     {
      "date": "2026-12-15",
@@ -1585,6 +1599,26 @@
      "verified": true
     },
     {
+     "date": "2026-12-03",
+     "type": "code",
+     "grade": "primary",
+     "name": "Draft pull requests in XRPLF/xrpld (formerly rippled) add Dilithium (#8815, behind a Quantum amendment) and UOV (#8825, behind a QuantumUOV amendment) signatures; both are unmerged drafts aimed at a development branch.",
+     "zh": "XRPLF/xrpld（原名 rippled）里有两个草稿 PR：在 Quantum 修正案后面加入 Dilithium 签名（#8815），在 QuantumUOV 修正案后面加入 UOV 签名（#8825）；都是未合并的草稿，目标是开发分支。",
+     "status": {
+      "en": "Draft; not merged",
+      "zh": "草稿，未合并"
+     },
+     "source_url": "https://github.com/XRPLF/xrpld/pull/8815",
+     "verified": true,
+     "progress": false,
+     "extra_sources": [
+      {
+       "label": "xrpld pull request #8825 (UOV)",
+       "url": "https://github.com/XRPLF/xrpld/pull/8825"
+      }
+     ]
+    },
+    {
      "date": "2026-12-09",
      "type": "research",
      "grade": "official",
@@ -1668,9 +1702,9 @@
     "view_url": "https://livenet.xrpl.org/"
    },
    "code": {
-    "repo": "XRPLF/rippled"
+    "repo": "XRPLF/xrpld"
    },
-   "last_reviewed": "2026-12-09",
+   "last_reviewed": "2026-12-18",
    "basis_parts": [
     {
      "en": "Ripple has published a post-quantum roadmap,",
@@ -14912,13 +14946,12 @@
     "status": "watch",
     "since": "2026-12-17",
     "missing": [
-     "independent",
-     "disclosure"
+     "independent"
     ],
     "source": "https://aere.network/",
     "note": {
-     "en": "The 10 validators are run by the Foundation, no third-party audit is stated, and the site does not name the responsible entity or state the team allocation.",
-     "zh": "10 个验证节点都由基金会运行，官网写明尚无第三方审计，也没有写明负责主体和团队留币。"
+     "en": "The 10 validators are run by the Aere Foundation, and no proof from outside the project (a third-party explorer, an independently run node or an audit) is published yet.",
+     "zh": "10 个验证节点都由 Aere 基金会运行，尚无项目以外的证明（第三方区块浏览器、独立运行的节点或审计）。"
     }
    },
    "stage": 4,
@@ -14939,8 +14972,8 @@
     "zh": "持币人可以把资金转到由 ML-DSA 密钥生成的账户，并用不带经典签名的 0x50 类型交易花费。默认的 secp256k1 普通账户公钥仍会暴露。"
    },
    "note": {
-    "en": "All 10 validators are run by the Aere Foundation, no third-party audit is complete, and node-to-node transport and part of every consensus message still use secp256k1 (the project's own published limits).",
-    "zh": "10 个验证者全部由 Aere 基金会运营，尚无完成的第三方审计；节点间传输和每条共识消息的一部分仍使用 secp256k1（项目自己公布的局限）。"
+    "en": "All 10 validators are run by the Aere Foundation, no third-party audit is complete, and node-to-node transport still uses secp256k1 (the project's own published limits).",
+    "zh": "10 个验证者全部由 Aere 基金会运营，尚无完成的第三方审计；节点间传输仍使用 secp256k1（项目自己公布的局限）。"
    },
    "four": {
     "today": {
@@ -14975,9 +15008,9 @@
     "grade": "primary"
    },
    "latest_step": {
-    "date": "2026-10-30",
-    "text": "AIP-22 stage 5: every block header carries the proposer's Falcon-512 seal (validator layer).",
-    "zh": "AIP-22 第 5 阶段：每个区块头都带提议者的 Falcon-512 封印（验证者层）。"
+    "date": "2026-12-17",
+    "text": "AIP-22 stage E at block 31,992,200: no consensus message carries an ECDSA signature any more (validator layer).",
+    "zh": "AIP-22 E 阶段（第 31,992,200 个区块）：共识消息不再带 ECDSA 签名（验证者层）。"
    },
    "milestones": [
     {
@@ -15033,6 +15066,40 @@
      "source_url": "https://explorer.aere.network/block/25080000",
      "verified": true,
      "progress": false
+    },
+    {
+     "date": "2026-12-17",
+     "type": "mainnet",
+     "grade": "official",
+     "name": "AIP-22 stage E at block 31,992,200: proposals, prepares, commits and round changes no longer carry an ECDSA signature; the slot holds a Falcon-512 seal, or zero bytes in a prepare (validator layer). These messages pass between validators and are not stored on chain, so this cannot be read from the chain.",
+     "zh": "AIP-22 E 阶段（第 31,992,200 个区块）：提议、准备、提交和换轮消息不再带 ECDSA 签名，原位置改放 Falcon-512 封印（准备消息为零字节）（验证者层）。这些消息只在验证者之间传，不存进区块，无法从链上核对。",
+     "status": {
+      "en": "Live (validator layer), per the project",
+      "zh": "已上线（验证者层），项目方说法"
+     },
+     "source_url": "https://git.aere.network/aere-network/aere-research/src/commit/521033258f9292fc7128b11ff42e662de253df00/aips/AIP-22.md",
+     "verified": true,
+     "progress": false,
+     "extra_sources": [
+      {
+       "label": "Node configuration (ecdsaFreeBlock=31992200)",
+       "url": "https://git.aere.network/aere-network/aere-node/src/commit/17c109b6e74eae375b6a4de4576e4735d2953ec8/run-node.sh"
+      }
+     ]
+    },
+    {
+     "date": "2026-12-17",
+     "type": "wallet",
+     "grade": "official",
+     "name": "Aere Quantum Wallet opens on mainnet: each account it creates has only an ML-DSA key (ML-DSA-65 by default) and pays with type-0x50 transactions. The project says no outside firm has reviewed it yet; its other wallet still creates classical accounts.",
+     "zh": "Aere 抗量子钱包在主网开放：它创建的账户只有 ML-DSA 密钥（默认 ML-DSA-65），用 0x50 类交易付款。项目方说尚无外部机构审过；它的另一个钱包仍创建传统账户。",
+     "status": {
+      "en": "Live; no outside review",
+      "zh": "已上线；无外部审查"
+     },
+     "source_url": "https://aere.network/tools/pqwallet/README.md",
+     "verified": true,
+     "progress": false
     }
    ],
    "unverified": [
@@ -15079,7 +15146,7 @@
      "aere-network/aere-research"
     ]
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-18",
    "projects_id": "aere-network",
    "migration": {
     "value": "available",
