@@ -323,6 +323,10 @@ def validate_chains():
         require(re.fullmatch(r'[a-z0-9-]+',cid),f'Chain ID must be lowercase letters, digits and hyphens: {cid}')
         require(c['kind'] in {'upgrading','native'} and c['network_status'] in {'mainnet','testnet','devnet'} and c['layer'] in {'L1','L2'},f'Kind, network or layer: {cid}')
         require(type(c['stage']) is int and 0<=c['stage']<=5 and c['stage_label']==STAGE_LABELS[c['stage']],f'Stage and label: {cid}')
+        # 12-18: availability is one of six, derived from the stage unless the entry says `avail` (contract wallets only / validators only)
+        av=c.get('avail')
+        require(av is None or av in ('contract','validators'),f'avail must be contract or validators (the other four follow from the stage): {cid}')
+        require(av is None or c['stage']==4,f'avail only on a stage 4 chain: {cid}')
         require(c['network_status']=='mainnet' or c['stage']<=3,f'Stage 4 and 5 need a mainnet: {cid}')
         for f in ['algo','holder_can_use_today','consensus','stage_basis']:
             bilingual(c[f],f'{cid}.{f}')
@@ -532,10 +536,27 @@ def validate_chains():
         n7=c.get('x_community_7d')
         require(n7 is None or (type(n7) is int and n7>=0),f'x_community_7d is null or a count: {cid}')
         for k,lab in (c.get('scheme_label') or {}).items():
-            require(k in ('mldsa','falcon','slhdsa','xmss','wots','other'),f'scheme_label key is a scheme (mldsa, falcon, slhdsa, xmss, wots, other): {cid}')
+            require(k in ('mldsa','falcon','slhdsa','xmss','wots','rainbow','uov','other'),f'scheme_label key is a scheme (mldsa, falcon, slhdsa, xmss, wots, rainbow, uov, other): {cid}')
             bilingual(lab,f'{cid}.scheme_label.{k}')
+        sets=c.get('sig_sets')  # one row per signature configuration the chain accepts (0.7.19)
+        if sets is not None:
+            require(isinstance(sets,list) and sets,f'sig_sets is a non-empty list: {cid}')
+            for i,r in enumerate(sets or []):
+                w=f'{cid}.sig_sets[{i}]'
+                require(set(r)<= {'scheme','family','params','param_std','track','role','since','break','source','note'} and {'scheme','family','params','param_std','track','role','since','source'}<=set(r),f'sig_sets row keys: {w}')
+                require(str(r.get('scheme') or '').strip() and str(r.get('params') or '').isascii() and r.get('params'),f'sig_sets scheme and ASCII params: {w}')
+                require(r.get('family') in ('lattice','hash','multivariate','code','isogeny','mpcith','symmetric','own'),f'sig_sets family is a NIST family: {w}')
+                require(type(r.get('param_std')) is bool,f'sig_sets param_std is true or false: {w}')
+                require(r.get('track') in ('std','sel','hash','round3','dropped','var','custom'),f'sig_sets track is a status: {w}')
+                require(r.get('role') in ('default','selectable','legacy','testnet','proposed'),f'sig_sets role: {w}')
+                bilingual(r['since'],f'{w}.since'); https(r['source'],f'{w}.source')
+                if r.get('note') is not None: bilingual(r['note'],f'{w}.note')
+                b=r.get('break')
+                if b is not None:
+                    require(re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(b.get('date'))),f'sig_sets break date: {w}')
+                    https(b.get('url'),f'{w}.break.url'); bilingual(b.get('note'),f'{w}.break.note')
         for k,lab in (c.get('flag_label') or {}).items():
-            require(k in ('custom','var','nonstd','noaudit','projdata','broken'),f'flag_label key is an evidence flag (custom, var, nonstd, noaudit, projdata, broken): {cid}')
+            require(k in ('custom','var','noaudit','projdata','broken'),f'flag_label key is an evidence flag (custom, var, noaudit, projdata, broken): {cid}')
             bilingual(lab,f'{cid}.flag_label.{k}')
         if c.get('status_note') is not None:
             bilingual(c['status_note'],f'{cid}.status_note')

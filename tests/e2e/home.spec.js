@@ -13,7 +13,7 @@ const unfold = async (page, phone, scope) => {
 };
 
 
-// 0.7.17: how many rows a cut list shows: the first 8 of each group that has a listed chain (the not-on-mainnet group is empty now that those projects are under watch)
+// 0.7.17: how many rows a cut list shows: the first 8 of each group that has a listed chain (the not-on-mainnet group is empty now that those projects are pending listing)
 const firstRows = (page) => page.evaluate(() => { const n = {}; D.chains.forEach((c) => { n[c.category] = (n[c.category] || 0) + 1; }); return Object.values(n).reduce((a, k) => a + Math.min(k, 8), 0); });
 // the table's heading is at the top of the screen, under the header
 const expectAtTable = (page) => expect.poll(() => page.evaluate(() => { const t = document.getElementById('chains').getBoundingClientRect().top; return t > -80 && t < 200; }), { message: 'the page goes to the table' }).toBe(true);
@@ -203,7 +203,7 @@ test.describe('Home', () => {
     });
   }
 
-  test('Check a coin: a ticker two chains share (QTC) opens neither: both are listed under "Did you mean", the one under watch with its badge', async ({ page }) => {
+  test('Check a coin: a ticker two chains share (QTC) opens neither: both are listed under "Did you mean", the one pending listing with its badge', async ({ page }) => {
     const here = page.url();
     await page.fill('#check-q', 'QTC');
     await page.press('#check-q', 'Enter');
@@ -212,7 +212,7 @@ test.describe('Home', () => {
     const list = page.locator('#check-l');
     await expect(list.locator('li.cl-dym')).toBeVisible();
     for (const id of ['quantus', 'qtcchain']) await expect(list.locator(`[role=option][data-id="${id}"]`)).toHaveCount(1);
-    // 0.7.17: qtcchain is under watch: it carries the badge and is no table row, so "open them all in the table" (two or more table rows) is not offered for one
+    // 0.7.17: qtcchain is pending listing: it carries the badge and is no table row, so "open them all in the table" (two or more table rows) is not offered for one
     await expect(list.locator('[data-id="qtcchain"] .wtag')).toHaveCount(1);
     await expect(list.locator('[data-id="quantus"] .wtag')).toHaveCount(0);
     await expect(list.locator('li[data-all]')).toHaveCount(0);
@@ -271,7 +271,7 @@ test.describe('Home', () => {
   /* every filter button, one test per filter group so each fits its time in every browser (WebKit on the test machine
      takes about 3 s a click); the guard below fails if the page gains a group this list does not name. Consensus is a row of
      options again since 12-03 (boss: the same as Category and Stage) */
-  const FILTER_GROUPS = ['stage', 'cat', 'cons', 'ss', 'fam', 'cov', 'mig', 'audit', 'net', 'netw', 'issue'];
+  const FILTER_GROUPS = ['stage', 'cat', 'cons', 'ss', 'fam', 'cov', 'mig', 'audit', 'net', 'issue'];
   test('Filters: the per-group tests below cover every filter group on the page', async ({ page }) => {
     const ks = await page.locator('.fbtn[data-k]').evaluateAll((bs) => [...new Set(bs.map((b) => b.dataset.k))].sort());
     expect(ks).toEqual([...FILTER_GROUPS].sort());
@@ -603,7 +603,7 @@ test.describe('Home', () => {
     expect(await page.evaluate(() => window.scrollY), 'the page jumped back to the table').toBeLessThan(50);
   });
 
-  /* "Check a coin" with a name several chains share (0.7.17: "Quantum", the way QTC was before qtcchain went under watch) opens the filtered table: the rows must end
+  /* "Check a coin" with a name several chains share (0.7.17: "Quantum", the way QTC was before qtcchain went pending listing) opens the filtered table: the rows must end
      up in view, at 375 and 400 px on a phone and on a desktop. The page above the table can still grow while the smooth
      scroll runs (fonts, images, a phone keyboard closing); that growth is simulated, and must not stop the correction */
   for (const width of [375, 400, 0]) {
@@ -615,7 +615,7 @@ test.describe('Home', () => {
       await page.locator('#check-l li[data-all]').click();
       await page.waitForTimeout(120);
       await page.evaluate(() => { const d = document.createElement('div'); d.style.height = '500px'; document.querySelector('main').prepend(d); });
-      await expect(page.locator('#tbody tr.row').nth(1)).toBeAttached(); // two or more matching rows (a project under watch is none)
+      await expect(page.locator('#tbody tr.row').nth(1)).toBeAttached(); // two or more matching rows (a project pending listing is none)
       await page.waitForTimeout(2200); // where the page settles, after the last correction
       const r = await page.evaluate(() => { const b = document.querySelector('#tbody tr.row').getBoundingClientRect(); return [Math.round(b.top), Math.round(b.bottom), innerHeight]; });
       expect(r[0] >= 0 && r[1] <= r[2], `the first matching row is on screen (top ${r[0]}, bottom ${r[1]}, screen ${r[2]})`).toBe(true);
@@ -724,7 +724,7 @@ test.describe('Home', () => {
 
 test.describe('Categories', () => {
   test('One entry card (the native chains), its count from the data; it opens the table on its category', async ({ page, u, request }) => {
-    const all = (await (await request.get('data/chains.json')).json()).chains.filter((c) => !c.listing || c.listing.status === 'listed'); // the chains on the watchlist are in no count
+    const all = (await (await request.get('data/chains.json')).json()).chains.filter(require('./listing-rule').isListed); // the chains pending listing are in no count
     const native = all.filter((c) => c.kind === 'native' && c.network_status === 'mainnet').length;
     await page.goto(u(''));
     await expect(page.locator('.entries .entry')).toHaveCount(1);
@@ -1121,7 +1121,7 @@ for (const start of ['', '#chains?scope=top', '#chains?cat=needs_upgrade&scope=t
   test(`Filter counts (§5.5): every button's number is the rows it shows, starting from "${start || 'all'}"`, async ({ page, u }) => {
     await page.goto(u('') + start);
     const shown = async () => +(await page.locator('#count').textContent()).match(/\d+/)[0];
-    const btns = await page.locator('.fbtn[data-k="stage"], .fbtn[data-k="cat"], .fbtn[data-k="fam"]').evaluateAll((bs) =>
+    const btns = await page.locator('.fbtn[data-k="stage"], .fbtn[data-k="cat"], .fbtn[data-k="fam"], .fbtn[data-k="ss"], .fbtn[data-k="mig"], .fbtn[data-k="audit"]').evaluateAll((bs) =>
       bs.filter((b) => b.getAttribute('aria-pressed') !== 'true' && b.getAttribute('aria-disabled') !== 'true').map((b) => ({ k: b.dataset.k, v: b.dataset.v, n: +b.querySelector('.n').textContent })));
     expect(btns.length).toBeGreaterThan(5);
     for (const b of btns) {

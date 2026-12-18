@@ -1,6 +1,6 @@
-// The listing bar (0.7.16): the Watchlist block under the main table, a watch chain's page, the rules page.
-//  - the block lists chains under watch, shows a few rows and folds the rest, and draws nothing when the list is empty;
-//  - a chain under watch is not in the main table, not in the table count, and its page says what is missing;
+// The listing bar (0.7.16): the Pending listing block under the main table, a watch chain's page, the rules page.
+//  - the block lists chains pending listing, shows a few rows and folds the rest, and draws nothing when the list is empty;
+//  - a chain pending listing is not in the main table, not in the table count, and its page says what is missing;
 //  - no horizontal scroll at 320 and 390 wide, in the two languages;
 //  - sharing a watch chain's page uses the generic image and offers no embed;
 //  - no word of the other language, none of the banned words.
@@ -14,7 +14,7 @@ test.describe('watchlist', () => {
     await page.goto(u(''));
     const box = page.locator('#watchlist');
     await expect(box).toBeVisible();
-    await expect(box.locator('h3')).toContainText(lang === 'zh' ? '观察名单' : 'Watchlist');
+    await expect(box.locator('h3')).toContainText(lang === 'zh' ? '待收录名单' : 'Pending listing');
     const rows = box.locator('.watch-i');
     expect(await rows.count()).toBeGreaterThan(0);
     // the watch chain is not a row of the main table
@@ -30,7 +30,7 @@ test.describe('watchlist', () => {
     await page.goto(u('chains/zetaphy/'));
     const note = page.locator('#watch-note');
     await expect(note).toBeVisible();
-    await expect(note).toContainText(lang === 'zh' ? '观察中' : 'Under watch');
+    await expect(note).toContainText(lang === 'zh' ? '待收录' : 'Pending listing');
     await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
     expect(await page.locator('meta[property="og:image"]').getAttribute('content')).toMatch(/assets\/og(-zh)?\.png$/);
     await expect(page.locator('body')).not.toContainText(BANNED);
@@ -44,14 +44,14 @@ test.describe('watchlist', () => {
     await expect(page.locator('meta[name=robots]')).toHaveCount(0);
   });
 
-  test('Cmd+K finds a watch chain and shows its Under watch badge, on the home page and on a chain page', async ({ page, u, lang }) => {
+  test('Cmd+K finds a watch chain and shows its Pending listing badge, on the home page and on a chain page', async ({ page, u, lang }) => {
     for (const path of ['', 'chains/bitcoin/']) {
       await page.goto(u(path));
       await page.keyboard.press('ControlOrMeta+KeyK');
       await page.locator('#fd-q').fill('zetaphy');
       const row = page.locator('#fd-l [role=option]', { hasText: 'ZETAPHY' }).first();
       await expect(row, path || 'home').toBeVisible();
-      await expect(row.locator('.fd-w')).toHaveText(lang === 'zh' ? '观察中' : 'Under watch');
+      await expect(row.locator('.fd-w')).toHaveText(lang === 'zh' ? '待收录' : 'Pending listing');
       await expect(row.locator('b.gs')).not.toHaveClass(/sundefined/); // the stage mark is the chain's own
       await row.click();
       await expect(page).toHaveURL(/chains\/zetaphy\//);
@@ -62,7 +62,7 @@ test.describe('watchlist', () => {
     await page.goto(u(''));
     const q = page.locator('input[type=search], #q').first();
     await q.fill('zetaphy');
-    await expect(page.locator('body')).toContainText(lang === 'zh' ? '观察中' : 'Under watch');
+    await expect(page.locator('body')).toContainText(lang === 'zh' ? '待收录' : 'Pending listing');
   });
 
   test('watchlist rows: logo, name and what is missing only (no badge, no date column)', async ({ page, u, lang }) => {
@@ -87,10 +87,10 @@ test.describe('watchlist', () => {
     await expect(page.locator('h1 .wtag')).toBeVisible();
   });
 
-  test('rules page: the five conditions are one numbered list, no bullet on top of the number', async ({ page, u }) => {
+  test('rules page: the three tests are one numbered list, no bullet on top of the number', async ({ page, u }) => {
     await page.goto(u('listing/'));
     const ol = page.locator('.prose ol.ol-n').first();
-    await expect(ol.locator('li')).toHaveCount(5);
+    await expect(ol.locator('li')).toHaveCount(3);
     expect(await ol.evaluate((e) => getComputedStyle(e.querySelector('li')).listStyleType)).toBe('decimal');
     expect(await ol.innerText()).not.toMatch(/^\s*\d+[.、]/m);
     // no list on the page keeps a typed number in front of its text
@@ -102,7 +102,7 @@ test.describe('watchlist', () => {
     await page.locator('#q').fill('zetaphy');
     const empty = page.locator('#tbody .empty');
     await expect(empty).toBeVisible();
-    await expect(empty).toContainText(lang === 'zh' ? '观察名单' : 'Under watch');
+    await expect(empty).toContainText(lang === 'zh' ? '待收录名单' : 'Pending listing');
     await expect(empty.locator('a[href*="chains/zetaphy/"]')).toHaveCount(1);
     await expect(empty).not.toContainText(/No chains match|没有符合/);
   });
@@ -115,7 +115,7 @@ test.describe('watchlist', () => {
     await expect(page.locator('h1 .wtag')).toBeVisible();
   });
 
-  test('an old make address for a watch chain says it is under watch and links to the page', async ({ page, u }) => {
+  test('an old make address for a watch chain says it is pending listing and links to the page', async ({ page, u }) => {
     await page.goto(u('make/?k=chain&c=zetaphy'));
     const note = page.locator('.mk-watch');
     await expect(note).toBeVisible();
@@ -149,7 +149,7 @@ test.describe('watchlist', () => {
     const other = lang === 'zh' ? 'chains/zetaphy/' : 'zh/chains/zetaphy/';
     await page.goto(other);
     await expect(page.locator('#watch-note')).toBeVisible();
-    await expect(page.locator('#watch-note')).toContainText(lang === 'zh' ? 'Under watch' : '观察中');
+    await expect(page.locator('#watch-note')).toContainText(lang === 'zh' ? 'Pending listing' : '待收录');
   });
 
   test('the watchlist folds to four rows and opens', async ({ page, u }) => {

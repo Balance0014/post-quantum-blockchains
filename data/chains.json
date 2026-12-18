@@ -3573,6 +3573,7 @@
   },
   {
    "id": "starknet",
+   "avail": "contract",
    "name": "Starknet",
    "zh_name": null,
    "aliases": [],
@@ -4450,7 +4451,7 @@
    },
    "note": {
     "en": "Keys made with the original Rainbow(16,32,32,32) parameters, before block 267,120, are still accepted; their private keys can be recovered with a published classical attack. Configuration 274, the default for new keys, is Rainbow(16,72,8,48), which the code labels Security Level 1; it is not one of the NIST Rainbow parameter sets, and we found no published analysis of it.",
-    "zh": "分叉高度 267,120 之前用原参数 Rainbow（16,32,32,32）生成的密钥仍被接受，这类密钥的私钥可以用已公开的经典攻击恢复。新密钥默认用的配置 274 是 Rainbow（16,72,8,48），代码里标注为「Security Level 1」；它不是 NIST 的 Rainbow 参数组，我们没有找到对它的公开分析。"
+    "zh": "分叉高度 267,120 之前用原参数 Rainbow(16,32,32,32)生成的密钥仍被接受，这类密钥的私钥可以用已公开的经典攻击恢复。新密钥默认用的配置 274 是 Rainbow(16,72,8,48)，代码里标注为「Security Level 1」；它不是 NIST 的 Rainbow 参数组，我们没有找到对它的公开分析。"
    },
    "latest_step": {
     "date": "2026-01-07",
@@ -4472,7 +4473,7 @@
      "type": "mainnet",
      "grade": "primary",
      "name": "Fork at block 267,120: the chain starts accepting larger Rainbow/UOV parameter sets for new keys. This followed the 2022 break of the original Rainbow(16,32,32,32) set by a classical-computer attack (Beullens; Kannwischer and Panny forged a signature for a legacy ABCMint address on 7 Jul 2022). Announced with v0.0.1.9 on 22 Jan 2023.",
-     "zh": "第 267,120 个区块分叉：链开始为新密钥接受更大的 Rainbow/UOV 参数集。此前，原参数集 Rainbow（16,32,32,32）在 2022 年被经典计算机攻破（Beullens 攻击；Kannwischer 和 Panny 于 2022-07-07 伪造了一个旧 ABCMint 地址的签名）。2023-01-22 随 v0.0.1.9 预告。",
+     "zh": "第 267,120 个区块分叉：链开始为新密钥接受更大的 Rainbow/UOV 参数集。此前，原参数集 Rainbow(16,32,32,32)在 2022 年被经典计算机攻破（Beullens 攻击；Kannwischer 和 Panny 于 2022-07-07 伪造了一个旧 ABCMint 地址的签名）。2023-01-22 随 v0.0.1.9 预告。",
      "source_url": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/key.h#L24",
      "verified": true
     },
@@ -4528,8 +4529,8 @@
     "grade": "primary"
    },
    "algo_note": {
-    "en": "RainbowPro and UOV configurations; the key configuration selects the scheme. Since fork height 267120, new keys default to configuration 274 (RAINBOW16_72_8_48); keys made before then use Rainbow(16,32,32,32).",
-    "zh": "可选 RainbowPro 与 UOV 两类配置，由密钥配置决定方案。分叉高度 267,120 起，新密钥默认用配置 274（RAINBOW16_72_8_48）；之前生成的密钥用 Rainbow（16,32,32,32）。"
+    "en": "RainbowPro and UOV configurations; the key configuration selects the scheme. Since fork height 267120, new keys default to configuration 274 (RAINBOW16_72_8_48); keys made before then use Rainbow(16,32,32,32). The UOV configurations use GF(256) with 112, 184 or 244 vinegar and 44, 72 or 96 oil variables, not the parameter sets of UOV in NIST's additional signatures.",
+    "zh": "可选 RainbowPro 与 UOV 两类配置，由密钥配置决定方案。分叉高度 267,120 起，新密钥默认用配置 274（RAINBOW16_72_8_48）；之前生成的密钥用 Rainbow(16,32,32,32)。UOV 配置用 GF(256)，醋变量 112、184 或 244，油变量 44、72 或 96，不是 NIST 附加签名中 UOV 的标准参数。"
    },
    "no_team": true,
    "no_team_note": {
@@ -4542,20 +4543,153 @@
     "end": "2026-12-02T10:03:15Z",
     "source": "X API recent counts via Grok, query (raqcoin OR \"RAQ coin\" OR #raqcoin) -is:retweet"
    },
+   "sig_sets": [
+    {
+     "scheme": "Rainbow",
+     "family": "multivariate",
+     "params": "Rainbow(16,72,8,48)",
+     "param_std": false,
+     "track": "dropped",
+     "role": "default",
+     "since": {
+      "en": "Block 267,120 (2023-02-01 per the explorer)",
+      "zh": "第 267,120 个区块（据区块浏览器为 2023-02-01）"
+     },
+     "break": null,
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L179"
+    },
+    {
+     "scheme": "Rainbow",
+     "family": "multivariate",
+     "params": "Rainbow(256,104,8,64)",
+     "param_std": false,
+     "track": "dropped",
+     "role": "selectable",
+     "since": {
+      "en": "Block 267,120 (2023-02-01 per the explorer)",
+      "zh": "第 267,120 个区块（据区块浏览器为 2023-02-01）"
+     },
+     "break": null,
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L187"
+    },
+    {
+     "scheme": "Rainbow",
+     "family": "multivariate",
+     "params": "Rainbow(256,148,8,96)",
+     "param_std": false,
+     "track": "dropped",
+     "role": "selectable",
+     "since": {
+      "en": "Block 267,120 (2023-02-01 per the explorer)",
+      "zh": "第 267,120 个区块（据区块浏览器为 2023-02-01）"
+     },
+     "break": null,
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L195"
+    },
+    {
+     "scheme": "UOV",
+     "family": "multivariate",
+     "params": "UOV(256,112,44)",
+     "param_std": false,
+     "track": "round3",
+     "role": "selectable",
+     "since": {
+      "en": "Block 267,120 (2023-02-01 per the explorer)",
+      "zh": "第 267,120 个区块（据区块浏览器为 2023-02-01）"
+     },
+     "break": null,
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L163"
+    },
+    {
+     "scheme": "UOV",
+     "family": "multivariate",
+     "params": "UOV(256,184,72)",
+     "param_std": false,
+     "track": "round3",
+     "role": "selectable",
+     "since": {
+      "en": "Block 267,120 (2023-02-01 per the explorer)",
+      "zh": "第 267,120 个区块（据区块浏览器为 2023-02-01）"
+     },
+     "break": null,
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L167"
+    },
+    {
+     "scheme": "UOV",
+     "family": "multivariate",
+     "params": "UOV(256,244,96)",
+     "param_std": false,
+     "track": "round3",
+     "role": "selectable",
+     "since": {
+      "en": "Block 267,120 (2023-02-01 per the explorer)",
+      "zh": "第 267,120 个区块（据区块浏览器为 2023-02-01）"
+     },
+     "break": null,
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L171"
+    },
+    {
+     "scheme": "Rainbow + UOV",
+     "family": "multivariate",
+     "params": "Rainbow(256,148,8,96) + UOV(256,244,96)",
+     "param_std": false,
+     "track": "var",
+     "role": "selectable",
+     "since": {
+      "en": "Block 267,120 (2023-02-01 per the explorer)",
+      "zh": "第 267,120 个区块（据区块浏览器为 2023-02-01）"
+     },
+     "break": null,
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L207",
+     "note": {
+      "en": "Listed in the public configuration table (config 513) as one key that signs with both; not tested on chain.",
+      "zh": "列在公开配置表里（配置 513），一把密钥同时用两种方案签名；未在链上测试。"
+     }
+    },
+    {
+     "scheme": "Rainbow",
+     "family": "multivariate",
+     "params": "Rainbow(16,32,32,32)",
+     "param_std": false,
+     "track": "dropped",
+     "role": "legacy",
+     "since": {
+      "en": "Genesis, 2018-06-18",
+      "zh": "创世，2018-06-18"
+     },
+     "break": {
+      "date": "2022-07-07",
+      "url": "https://github.com/mkannwischer/breaking-abc/blob/9bab731ed77727ff1c0b5663b0f89269df25460b/README.md",
+      "note": {
+       "en": "Key recovery published by Beullens (eprint 2022/214); a signature forged for a real ABCMint address on 2022-07-07.",
+       "zh": "Beullens 发表密钥恢复攻击（eprint 2022/214）；2022-07-07 对一个真实 ABCMint 地址伪造出签名。"
+      }
+     },
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L155",
+     "note": {
+      "en": "Still verified with no height condition (key.cpp L112).",
+      "zh": "至今仍被验证，没有高度条件（key.cpp 第 112 行）。"
+     }
+    }
+   ],
    "scheme_label": {
-    "other": {
-     "en": "Rainbow with its own parameters (Rainbow was a NIST round 3 finalist, not selected)",
-     "zh": "Rainbow，项目自定参数（Rainbow 是 NIST 第三轮决赛方案，未入选）"
+    "rainbow": {
+     "en": "Rainbow · non-standard parameters (Rainbow was a NIST round 3 finalist, not selected)",
+     "zh": "Rainbow · 非标准参数（Rainbow 是 NIST 第 3 轮决赛方案，未入选）"
+    },
+    "uov": {
+     "en": "UOV · non-standard parameters (UOV is a round 3 candidate in NIST's additional signatures)",
+     "zh": "UOV · 非标准参数（UOV 是 NIST 附加签名第 3 轮候选）"
     }
    },
    "flag_label": {
-    "nonstd": {
-     "en": "Rainbow, own parameters",
-     "zh": "Rainbow，自定参数"
+    "var": {
+     "en": "Rainbow / UOV · non-standard parameters",
+     "zh": "Rainbow / UOV · 非标准参数"
     },
     "broken": {
      "en": "The original Rainbow(16,32,32,32) parameter set was broken by a classical-computer attack; this affects only keys made before block 267,120.",
-     "zh": "原参数集 Rainbow（16,32,32,32）已被经典计算机攻破（只影响分叉高度 267,120 之前生成的密钥）。"
+     "zh": "原参数集 Rainbow(16,32,32,32)已被经典计算机攻破（只影响分叉高度 267,120 之前生成的密钥）。"
     }
    },
    "extra_sources": [

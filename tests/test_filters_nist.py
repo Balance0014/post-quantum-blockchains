@@ -1,0 +1,140 @@
+"""The home page filters follow NIST's own terms (12-18). Two rows are about what NIST calls things, and a wrong word there is a
+wrong claim, so the words are checked here, not only the counts (those are in tests/e2e/filters.spec.js, which runs the page):
+
+  - "Signature family" (fam) lists NIST's mathematical families and nothing else, in NIST's order of naming, EN and ZH;
+  - no published scheme is filed under "own design" alone: a scheme NIST names (UOV, Rainbow, ML-DSA, ...) sits in its family;
+  - "Standard status" (ss) follows NIST's track for each scheme named: Rainbow is "not selected", UOV a "round 3 candidate",
+    ML-DSA and SLH-DSA "standard", FN-DSA "selected, in development", XMSS and LMS "SP 800-208";
+  - every chain, listed or pending listing, lands in at least one option of both rows.
+
+  python3 -B tests/test_filters_nist.py
+"""
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'scripts'))
+import build_site as B  # noqa: E402
+
+APP = (ROOT / 'scripts/site/app.js').read_text(encoding='utf-8')
+
+# NIST's family names (IR 8528 table headings) and the site's Chinese for them, in the order the row shows them
+FAM_EN = {'lattice': 'Lattice-based', 'hash': 'Hash-based', 'multivariate': 'Multivariate', 'code': 'Code-based', 'isogeny': 'Isogeny-based',
+          'mpcith': 'MPC-in-the-Head', 'symmetric': 'Symmetric-based', 'own': 'Own design, not published', 'none': 'None yet'}
+FAM_ZH = {'lattice': '格密码', 'hash': '哈希签名', 'multivariate': '多变量', 'code': '编码密码', 'isogeny': '同源密码',
+          'mpcith': 'MPC-in-the-Head', 'symmetric': '基于对称密码的签名', 'own': '自研方案', 'none': '尚无'}
+
+
+def labels(lang):
+    """The `sfam: {...}` label object of a language, read from app.js."""
+    blocks = re.findall(r'^  sfam: \{ ([^}]*) \},$', APP, re.M)
+    assert len(blocks) == 2, 'app.js should hold the sfam labels of both languages once each'
+    b = blocks[0 if lang == 'en' else 1]
+    return {k: v for k, v in re.findall(r'(\w+): "([^"]*)"', b)}
+
+
+class Terms(unittest.TestCase):
+    def test_family_labels_are_nists(self):
+        self.assertEqual(labels('en'), FAM_EN)
+        self.assertEqual(labels('zh'), FAM_ZH)
+
+    def test_order_and_keys_match_the_build(self):
+        self.assertEqual(list(FAM_EN), list(B.SIG_FAMILIES))
+        self.assertIn('const SFAMS = ' + str(list(B.SIG_FAMILIES)).replace("'", '"'), APP)
+
+    def test_no_loose_words_for_a_published_scheme(self):
+        for lang, d in (('en', FAM_EN), ('zh', FAM_ZH)):
+            for k, v in d.items():
+                if k not in ('own', 'none'):
+                    self.assertFalse(re.search(r'自研|其他|[Oo]ther|[Cc]ustom|杂凑', v), f'{lang} {k}: {v}')
+        self.assertNotIn('杂凑', ''.join(FAM_ZH.values()))
+
+    def test_one_status_vocabulary(self):
+        """The statuses are the NIST track and the same keys everywhere (build, rows, chain pages, filter, exports); 'nonstd' is not one."""
+        self.assertEqual(tuple(B.STATUSES), ('std', 'sel', 'hash', 'round3', 'dropped', 'var', 'custom', 'none'))
+        self.assertEqual(tuple(B.SS_FILTER), tuple(B.STATUSES))
+        self.assertIn('const STATUSES = ["std", "sel", "hash", "round3", "dropped", "var", "custom", "none"]', APP)
+        self.assertEqual(set(B.CSV_STATUS), set(B.STATUSES))
+
+    def test_status_words_are_the_maps(self):
+        """The Standard status labels (UI ss) are the algorithm map's own words (UI nist), in both languages."""
+        pairs = {'std': 'fips', 'sel': 'draft', 'hash': 'sp800208', 'round3': 'round3', 'dropped': 'dropped'}
+        ss_all = re.findall(r'^    ss: \{ (std: .*?) \},$', APP, re.M)
+        nist_all = re.findall(r'^  nist: \{ (fips: .*?) \},$', APP, re.M)
+        self.assertEqual((len(ss_all), len(nist_all)), (2, 2))
+        for ss, nist in zip(ss_all, nist_all):
+            S = dict(re.findall(r'(\w+): "([^"]*)"', ss))
+            N = dict(re.findall(r'(\w+): "([^"]*)"', nist))
+            for k, n in pairs.items():
+                self.assertEqual(S[k], N[n], k)
+
+    def test_no_retired_status_words(self):
+        """The old status 'Not a NIST or IETF standard' (CSV published_not_standard) is on no page or export; only data/retired-terms.json,
+        the changelog and the frozen archive/ snapshots may say it."""
+        import json
+        words = ('非 NIST/IETF 标准', 'Not a NIST or IETF standard', 'not a NIST or IETF standard', 'published_not_standard')
+        places = [ROOT / 'scripts/site' / f for f in ('app.js', 'say.js', 'style.css', 'cards.js')] + [ROOT / 'scripts/build_site.py', ROOT / 'data/chains.json', ROOT / 'data/schema/chain-v1.json']
+        for f in places:
+            text = f.read_text(encoding='utf-8')
+            for w in words:
+                self.assertNotIn(w, text, f'{f.name}: {w}')
+        *_, views, watch = B.site_all()
+        for v in views + watch:
+            csv = B.status_csv(v)
+            self.assertNotIn('published_not_standard', csv)
+            self.assertTrue(all(st in B.STATUSES for _, st in v['schemes']), v['id'])
+            self.assertNotIn('nonstd', json.dumps(v['schemes']))
+        terms = {t['term'] for t in json.loads((ROOT / 'data/retired-terms.json').read_text(encoding='utf-8'))['terms']}
+        for w in ('Not a NIST or IETF standard', '非 NIST/IETF 标准', 'published_not_standard'):
+            self.assertIn(w, terms, f'{w} should be a retired term')
+
+
+class Classes(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        *_, views, watch = B.site_all()
+        cls.all = views + watch
+        cls.by = {v['id']: v for v in cls.all}
+
+    def test_every_chain_is_in_a_family_and_a_status(self):
+        for v in self.all:
+            self.assertTrue(v['sfam'], f"{v['id']}: no signature family")
+            self.assertTrue(v['ssf'], f"{v['id']}: no standard status")
+            self.assertTrue(set(v['sfam']) <= set(B.SIG_FAMILIES) and set(v['ssf']) <= set(B.SS_FILTER))
+
+    def test_a_named_scheme_sits_in_its_nist_family(self):
+        for v in self.all:
+            for n in v['nist']:
+                if n['scheme'] and n['fam'] != 'other':
+                    self.assertIn(n['fam'], v['sfam'], f"{v['id']}: {n['scheme']} is {n['fam']}")
+            if 'own' in v['sfam'] and len(v['sfam']) == 1:
+                self.assertIn('custom', {st for _, st in v['schemes']}, f"{v['id']}: filed as own design but has a published scheme")
+
+    def test_scheme_to_status(self):
+        """One status per scheme as used: a variant or non-standard parameters is only 'var'; WOTS+ alone is never SP 800-208."""
+        for v in self.all:
+            for n in v['nist']:
+                want = {'ML-DSA': 'std', 'SLH-DSA': 'std', 'Falcon': 'sel', 'XMSS': 'hash', 'Rainbow': 'dropped', 'UOV': 'round3'}.get(n['scheme'])
+                if n['scheme'] == 'WOTS+':
+                    self.assertIn('var', v['ssf'], v['id'])
+                elif want and n['var']:
+                    self.assertIn('var', v['ssf'], f"{v['id']}: variant {n['scheme']}")
+                elif want:
+                    self.assertIn(want, v['ssf'], f"{v['id']}: {n['scheme']}")
+        for v in self.all:
+            if not any(n['scheme'] in ('ML-DSA', 'SLH-DSA') and not n['var'] for n in v['nist']):
+                self.assertNotIn('std', v['ssf'], v['id'])
+            if not any(n['scheme'] == 'XMSS' and not n['var'] for n in v['nist']):
+                self.assertNotIn('hash', v['ssf'], f"{v['id']}: SP 800-208 option without a standard XMSS/LMS")
+
+    def test_multivariate_chains(self):
+        for v in self.all:
+            text = (v['algo'].get('en') or '').lower()
+            if 'rainbow' in text or 'uov' in text:
+                self.assertIn('multivariate', v['sfam'], v['id'])
+
+
+if __name__ == '__main__':
+    unittest.main()

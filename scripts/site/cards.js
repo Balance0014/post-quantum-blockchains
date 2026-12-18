@@ -211,6 +211,7 @@
       if (n === 2 && B.W < 700) { c = 1; r = 2; s = Math.min(B.W, (B.H - 13) / 2 * 1.12, 240); } /* two: one above the other, large */
       if (s < 74 && B.W < 700) { c = 4; r = 5; s = Math.min((B.W - 39) / 4, (B.H - 52) / 5 * 1.12); n = Math.min(total, 20); }
       n = Math.min(n, all.length < total ? all.length : total);
+      if (total > n) all.splice(0, all.length, ...PQSay.shownIds(all, n - 1), ...all.slice(n - 1)); /* the featured chains stay among the tiles shown (say.js FEATURED_NATIVE) */
       const g = 13, w = s, h = s / 1.12, gw = c * w + (c - 1) * g, rows = Math.ceil(n / c), gh = rows * h + (rows - 1) * g, X0 = B.X + (B.W - gw) / (gw > B.W * 0.8 && B.W < 700 ? 1 : 2), Y0 = B.Y + (B.H - gh) / 2, on = f.on && new Set(f.on);
       for (let i = 0; i < n; i++) {
         const X = X0 + (i % c) * (w + g), Y = Y0 + Math.floor(i / c) * (h + g), lit = !on || on.has(all[i]), rest = i === n - 1 && total > n;
@@ -239,7 +240,7 @@
       /* one layout at a ticker size, a logo size and the chains each box shows */
       function layout(px, d, cut, H) {
         const titles = titlesAt(), D = d + 8, ch = D + 3 + Math.round(px * 1.2) + 2, tH = Math.round(tp * 1.35) + 4, gx = 6;
-        const bs = boxes.map((b, i) => { const n = b.ids.length, shown = cut[i] ? b.ids.slice(0, n - cut[i]) : b.ids.slice(), cells = shown.map((id) => ({ id, w: Math.max(D, cw(tick(id), px, 700)) + gx })); if (cut[i]) cells.push({ plus: cut[i], w: Math.max(D, cw(`+${cut[i]}`, px, 700)) + gx });
+        const bs = boxes.map((b, i) => { const n = b.ids.length, shown = cut[i] ? PQSay.shownIds(b.ids, n - cut[i]) : b.ids.slice(), cells = shown.map((id) => ({ id, w: Math.max(D, cw(tick(id), px, 700)) + gx })); if (cut[i]) cells.push({ plus: cut[i], w: Math.max(D, cw(`+${cut[i]}`, px, 700)) + gx });
           return { i, cells, minW: Math.max(titles[i], Math.max(...cells.map((c) => c.w)) + PX * 2) }; });
         const rowsOf = (b, w) => { let rows = 1, cur = 0; for (const c of b.cells) { if (cur && cur + c.w > w - PX * 2 + gx) { rows++; cur = 0; } cur += c.w; } return rows; };
         const shelf = (list) => { const tot = Math.floor((B.W - (list.length - 1) * G) / U), w = list.map((b) => Math.ceil(b.minW / U));
@@ -370,7 +371,32 @@
     CUTS.push(`address: ${path}`);
   }
   const sizesFrom = (a, b, d) => { const o = []; for (let p = a; p >= b; p -= d) o.push(p); return o; };
+  /* a chain page's own section as an image (12-18): the chain, the section's title, its rows (as many of the latest as fit, then
+     "and N earlier"), each row's source domain, the data date and the site address with the maker's name. Dark or light by the page's theme. */
+  function rowsCard(x, W, H, job) {
+    const R = job.rows, pad = 60, CW = W - pad * 2, fl = floorOf(W), th = document.documentElement.getAttribute("data-theme"), light = th ? th === "light" : !matchMedia("(prefers-color-scheme: dark)").matches;
+    const P = light ? { bg: "#f7f6fc", ink: "#1b1930", ink2: "#46435f", label: "#625f80", line: "#d6d3e8", foot: "#5a5775" } : { bg: C.bg, ink: C.ink, ink2: C.ink2, label: C.label, line: "#2b2842", foot: C.foot };
+    x.fillStyle = P.bg; x.fillRect(0, 0, W, H);
+    const keep = C.foot; C.foot = P.foot; foot(x, W, H, pad, job.path); C.foot = keep;
+    mark(x, R.chain, pad, 44, 64, false); fnt(x, 700, 40, -0.4); x.fillStyle = P.ink; text(x, R.name, pad + 82, 78);
+    fnt(x, 500, 28); x.fillStyle = P.label; text(x, R.title, pad + 82, 110);
+    const en = !zh(), px = fl, lh = Math.round(px * 1.32), c1 = Math.round(CW * 0.2), c3 = Math.round(CW * 0.2), c2 = CW - c1 - c3 - 36, top = 150, bottom = H - 150;
+    const lines = (t, w, wt) => { fnt(x, wt, px); return wrap(x, t, w); };
+    const rows = R.rows.map(([a, b, d]) => ({ a: lines(a, c1, 700), b: lines(b, c2, 500), d: lines(d, c3, 500) }));
+    const hOf = (r) => Math.max(r.a.length, r.b.length, r.d.length) * lh + 14, tail = (n) => (en ? `and ${n} earlier` : `另有更早的 ${n} 条`);
+    let used = 0, n = 0; for (const r of rows) { const more = rows.length - n - 1, need = hOf(r) + (more ? lh + 10 : 0); if (used + need > bottom - top && n) break; used += hOf(r); n++; if (used > bottom - top) break; }
+    let y = top; x.strokeStyle = P.line; x.lineWidth = 1;
+    for (const r of rows.slice(0, n)) {
+      x.beginPath(); x.moveTo(pad, y); x.lineTo(W - pad, y); x.stroke();
+      const col = (ls, X, wt, fill) => { fnt(x, wt, px); x.fillStyle = fill; ls.forEach((l, i) => text(x, l, X, y + 12 + px + i * lh - 4)); };
+      col(r.a, pad, 700, P.ink); col(r.b, pad + c1 + 18, 500, P.ink2); col(r.d, W - pad - c3, 500, P.label); y += hOf(r);
+    }
+    if (n < rows.length) { fnt(x, 500, px); x.fillStyle = P.label; text(x, tail(rows.length - n), pad, y + 8 + px); }
+    fnt(x, 500, px); x.fillStyle = P.label; text(x, `${en ? "Data" : "数据"} ${R.date} · @balance0014`, pad, H - 100);
+    if (n < 1 && rows.length) CUTS.push("rows: nothing fits");
+  }
   function card(x, W, H, job) {
+    if (job.rows) return rowsCard(x, W, H, job);
     const o = PQSay.of(job.f), tone = o.tone, en = !zh(), sq = H >= W, pad = sq ? 64 : 60, CW = W - pad * 2, fl = floorOf(W), eco = o.fig.k === "eco", bottom = H - (eco ? (sq ? 104 : 94) : sq ? 118 : 104);
     x.fillStyle = C.bg; x.fillRect(0, 0, W, H);
     foot(x, W, H, pad, job.path);
@@ -471,7 +497,7 @@
   /* draw one image: job {f: facts for PQSay, size: og|x|tg, path: the page's address after the site's root, by}; returns the canvas */
   async function draw(job, canvas) {
     const until = Date.now() + api.fontWait; /* the fonts, the slices that arrive late and every redraw together wait this long, no longer */
-    const ids = idsOf(PQSay.of(job.f));
+    const ids = job.rows ? [job.rows.chain] : idsOf(PQSay.of(job.f));
     /* the icons are fetched together, before drawing: drawn one by one they were fetched one by one (20 chains took 4 s) */
     await Promise.all([fonts(), ...ids.map(chainOf).filter(iconSrc).map((c) => img(iconSrc(c)).then((i) => { IC.set(c.id, i); dim(c.id, i); }))]);
     const [W, H] = SIZES[job.size] || SIZES.og, cv = canvas || document.createElement("canvas");

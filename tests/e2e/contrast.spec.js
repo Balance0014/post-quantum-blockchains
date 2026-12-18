@@ -6,7 +6,7 @@ const { test, expect } = require('./helpers');
 
 const PAGES = ['', 'attention/', 'milestones/', 'changes/', 'x/', 'compare/bitcoin-vs-ethereum/', 'make/', 'method/', 'designers/', 'view/',
   'chains/litecoin/', 'chains/solana/', 'chains/bitcoin/', 'chains/zcash/', 'chains/starknet/', 'chains/mochimo/', '404.html',
-  'listing/', 'chains/zetaphy/' /* 0.7.17: the listing bar: the rules page, and a chain under watch (there is no removed project yet, so no removed page) */];
+  'listing/', 'chains/zetaphy/' /* 0.7.17: the listing bar: the rules page, and a chain pending listing (there is no removed project yet, so no removed page) */];
 
 const AUDIT = () => {
   const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };

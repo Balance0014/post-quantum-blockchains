@@ -1,4 +1,10 @@
 {
+ "aere-network": {
+  "stage": 4,
+  "en": "",
+  "zh": "",
+  "src": "hold.today"
+ },
  "algorand": {
   "stage": 4,
   "en": "You can choose a quantum-resistant account type. Ordinary accounts stay the default.",
@@ -160,6 +166,12 @@
   "en": "Account keys are not quantum-resistant yet. A proposal is waiting for the US standards body to finalize its signature standard.",
   "zh": "账户密钥还不抗量子。有一份提案在等美国标准局定稿相关签名标准。",
   "src": "hold.today, hold.signal"
+ },
+ "q-bitx": {
+  "stage": 4,
+  "en": "You can create a quantum-resistant address and move coins to it. Default addresses stay ordinary.",
+  "zh": "可以生成抗量子地址并把币转过去，默认地址仍是普通的。",
+  "src": "hold.today"
  },
  "solana": {
   "stage": 1,
