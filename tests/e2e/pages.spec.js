@@ -841,7 +841,7 @@ test.describe('Sharing and citing', () => {
     // the card is drawn at deploy time (0.7.5) at og/<lang>/chains/<id>.png
     expect(og).toMatch(new RegExp(`/og/${lang}/chains/bitcoin\\.png\\?v=[0-9a-f]{10}$`)); // one address for good, ?v moves with its pixels (12-10)
     expect((await request.get(local(og))).status()).toBe(200);
-    await expect(page.locator('.share-b')).toHaveCount(1);
+    await expect(page.locator('.dhead .share-b')).toHaveCount(1);
     await page.locator('.dhead .share-b').click();
     // no share card or image download; the embed section keeps its badge previews
     await expect(page.locator('.dhead .share-pop .sp-card, .dhead .share-pop a[href$=".png"], .dhead .share-pop a[href*="/cards/"]')).toHaveCount(0);
@@ -1048,7 +1048,7 @@ test.describe('Chain timelines', () => {
   test('The latest event is named by the timeline title; no 90-day block; posts on X come after the timeline', async ({ page, u }) => {
     for (const id of ['bitcoin', 'raqcoin', 'ethereum']) {
       await page.goto(u(`chains/${id}/`));
-      await expect(page.locator('#d-prog .section-h .note-small:not(.sp-xnote)'), id).toHaveText(/^(Latest: |最近：)/);
+      await expect(page.locator('#d-prog .section-h .note-small:not(.sp-xnote):not(.sp-hold)'), id).toHaveText(/^(Latest: |最近：)/);
       await expect(page.locator('#d-prog'), id).not.toContainText(/in the last 90 days|近\s90\s天已录入/);
       const order = await page.locator('#d-prog').evaluate((s) => { const t = s.querySelector('.tlbox, .tl-nothing'), x = s.querySelector('.xtalk');
         return !t || !x || !!(t.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING); });

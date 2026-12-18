@@ -141,7 +141,7 @@ test.describe('Search from anywhere', () => {
     } else {
       expect(h.d).not.toBe('none');
       expect(h.c).toMatch(/K/);
-      expect(h.i).toBe('none');
+      expect(h.i, 'the search field keeps its magnifier on a desktop too (12-18 header restyle: a quiet field with the icon, the words and the key hint)').toBe('block');
     }
   });
 

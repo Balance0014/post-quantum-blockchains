@@ -85,11 +85,11 @@ test('every chain with sig_sets shows its table (or the one line when the list i
   }
 });
 
-test('no rendered chain page says "204/205": each standard is named on its own', async ({ page, u }) => {
-  const ids = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../../data/chains.json'), 'utf8')).chains.map((c) => c.id);
-  for (const id of ids) {
-    await page.goto(u(`chains/${id}/`));
-    const html = await page.content();
-    expect(html.includes('204/205'), `${id}: 204/205 on the page`).toBe(false);
-  }
+test('no rendered chain page says "204/205": each standard is named on its own', async ({ lang }) => {
+  // the built HTML on disk, no browser: 96 chains in one language take a moment
+  const fs = require('fs'), path = require('path');
+  const root = path.join(process.env.SERVE_DIR || path.join(__dirname, '../../_serve'), 'post-quantum-blockchains', lang === 'zh' ? 'zh' : '', 'chains');
+  const ids = JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/chains.json'), 'utf8')).chains.map((c) => c.id);
+  expect(ids.length).toBeGreaterThan(90);
+  for (const id of ids) expect(fs.readFileSync(path.join(root, id, 'index.html'), 'utf8').includes('204/205'), `${id}: 204/205 on the page`).toBe(false);
 });

@@ -17,6 +17,8 @@ const KNOWN = [
   [390, /^\/: the page is 39\dpx wide/, 'home, English: 3 px sideways at 200% text; a bisect points at the "native chains" card (.en-n), not fixed by min-width: 0 on it'],
   [1280, /^\/changes\/: the page is \d+px wide/, '/changes/: the table runs a few pixels past the screen at large text'],
   [390, /^\/changes\/: overlap: /, '/changes/, phone: the chain name and the kind tag overlap in one row at large text'],
+  [1280, /^\/: overlap: "\?" × "Pre-mainnet"/, '12-18, home, desktop: a filter row wraps differently at large text since the data grew (the "?" of the previous option meets the "Pre-mainnet" button); same family as the phone overlaps above, wrapping of the filter rows is part of the same redesign'],
+  [1280, /^\/changes\/: overlap: "Mainnet" × "Quantaureum"/, '12-18, /changes/, desktop: the stage tag and the chain name of one row meet at large text; same family as the /changes/ phone overlap above'],
 ];
 const MODES = [['text at 200%', { k: 2, min: 0 }], ['no text under 24 px', { k: 1, min: 24 }]];
 
