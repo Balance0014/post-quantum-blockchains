@@ -1404,8 +1404,8 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "BEP-736 (Draft) was rewritten on 2026-12-17 to ML-DSA-65 and SLH-DSA-SHA2-128s, and the matching bsc code shipped in v1.8.3; the Hooke fork reaches the Chapel testnet on 2026-12-21 and has no mainnet date. BEP-575 (Falcon) was closed without merging on 2026-12-14; BEP-707, 708, 713 and 726 are still open. The BNB Chain migration study does not say whether its tests ran on a private testbed or a public network. BNB Chain's separate New L1 announced Devnet-3 for 14 Dec 2026 with opt-in post-quantum signing; it is not BSC and we did not confirm the launch.",
-    "zh": "BEP-736（草案）2026-12-17 改为 ML-DSA-65 与 SLH-DSA-SHA2-128s，对应的 bsc 代码已随 v1.8.3 发布；Hooke 分叉定于 2026-12-21 在 Chapel 测试网激活，主网没有日期。BEP-575（Falcon）已于 2026-12-14 关闭、未合并；BEP-707、708、713、726 仍未合并。BNB Chain 的迁移研究没有说明测试是在私有环境还是公开网络上进行。BNB Chain 另一条链 New L1 宣布 Devnet-3 于 2026-12-14 上线并可选用抗量子签名；它不是 BSC，我们没有确认上线。"
+    "en": "BEP-736 (Draft) was rewritten on 2026-12-17 to ML-DSA-65 and SLH-DSA-SHA2-128s, and the matching bsc code shipped in v1.8.3; the Hooke fork reaches the Chapel testnet on 2026-12-21 and has no mainnet date. BEP-575 (Falcon) was closed without merging on 2026-12-14. The BNB Chain migration study does not say whether its tests ran on a private testbed or a public network. BNB Chain's separate New L1 announced Devnet-3 for 14 Dec 2026 with opt-in post-quantum signing; it is not BSC and we did not confirm the launch.",
+    "zh": "BEP-736（草案）2026-12-17 改为 ML-DSA-65 与 SLH-DSA-SHA2-128s，对应的 bsc 代码已随 v1.8.3 发布；Hooke 分叉定于 2026-12-21 在 Chapel 测试网激活，主网没有日期。BEP-575（Falcon）已于 2026-12-14 关闭、未合并。BNB Chain 的迁移研究没有说明测试环境；另一条链 New L1 宣布 Devnet-3 可选用抗量子签名，它不是 BSC，我们没有确认上线。"
    },
    "latest_step": {
     "date": "2026-12-17",
@@ -1765,7 +1765,9 @@
     "zh": "仅在实验分支 alphanet 上（未进入任何 rippled 正式版本）：ML-DSA-44、ML-DSA-65、SLH-DSA-SHA2-128s、原版 Falcon-512（padded 格式）、UOV（第 3 轮）和 SHRINCS（草案）。XRPL 主网上没有。"
    },
    "algo_chips": [
-    "fips204"
+    "fips204",
+    "fips205",
+    "family"
    ],
    "consensus": {
     "en": "Byzantine fault tolerance (BFT) · XRP LCP",
@@ -3415,7 +3417,8 @@
      "note": {
       "en": "ZIP 274 is a draft. Public key 40 bytes, signature 7,812 bytes, BLAKE2 hashes. ZIP 274 says the standard SLH-DSA parameter sets do not fit Zcash. Only the new post-quantum transparent outputs use it.",
       "zh": "ZIP 274 是草案。公钥 40 字节，签名 7,812 字节，用 BLAKE2 哈希。ZIP 274 写明标准 SLH-DSA 参数集不适合 Zcash。只有新的抗量子透明输出使用它。"
-     }
+     },
+     "basis": "FIPS 205"
     }
    ]
   },
@@ -6709,7 +6712,7 @@
     {
      "scheme": "Ed25519 + ML-DSA-44 + SLH-DSA",
      "family": "lattice",
-     "params": "ID 3, SHAKE-256f",
+     "params": "ML-DSA-44 + SLH-DSA-SHAKE-256f",
      "param_std": true,
      "track": "std",
      "role": "default",
@@ -6720,15 +6723,15 @@
      "break": null,
      "source": "https://github.com/quantumcoinproject/quantum-coin-go/blob/v2.0.84/README.md",
      "note": {
-      "en": "Standard parameter sets for each component; the way they are combined is the project's own and is not NIST-defined. The classical Ed25519 signature must also verify.",
-      "zh": "每个组件都是标准参数；组合方式是项目自己的，不是 NIST 定义的。传统的 Ed25519 签名也必须验证通过。"
+      "en": "Scheme ID 3. Standard parameter sets for each component; the way they are combined is the project's own and is not NIST-defined. The classical Ed25519 signature must also verify.",
+      "zh": "方案编号 3。每个组件都是标准参数；组合方式是项目自己的，不是 NIST 定义的。传统的 Ed25519 签名也必须验证通过。"
      },
      "combo": "and"
     },
     {
      "scheme": "Ed25519 + ML-DSA-87 + SLH-DSA",
      "family": "lattice",
-     "params": "ID 5, SHAKE-256s",
+     "params": "ML-DSA-87 + SLH-DSA-SHAKE-256s",
      "param_std": true,
      "track": "std",
      "role": "selectable",
@@ -6739,8 +6742,8 @@
      "break": null,
      "source": "https://github.com/quantumcoinproject/quantum-coin-go/blob/v2.0.84/README.md",
      "note": {
-      "en": "Full mode only; NIST security category 5 for each component. The classical Ed25519 signature must also verify.",
-      "zh": "只有完整模式；每个组件都是 NIST 安全类别 5。传统的 Ed25519 签名也必须验证通过。"
+      "en": "Scheme ID 5. Full mode only; NIST security category 5 for each component. The classical Ed25519 signature must also verify.",
+      "zh": "方案编号 5。只有完整模式；每个组件都是 NIST 安全类别 5。传统的 Ed25519 签名也必须验证通过。"
      },
      "combo": "and"
     }
@@ -15536,7 +15539,8 @@
      "note": {
       "en": "Signature 3,680 bytes, public key 32 bytes, deterministic signing. FIPS 205 SLH-DSA-SHA2-128s uses h=63, d=7. NIST draft SP 800-230 caps at 2^24 signatures per key; this set allows 2^30.",
       "zh": "签名 3,680 字节，公钥 32 字节，确定性签名。FIPS 205 的 SLH-DSA-SHA2-128s 用 h=63、d=7。NIST 的 SP 800-230 草案每把密钥最多 2^24 次签名；这个参数集允许 2^30 次。"
-     }
+     },
+     "basis": "FIPS 205"
     }
    ]
   },
@@ -19882,7 +19886,8 @@
      },
      "source_url": "https://github.com/Ozone-chain/Ozonechain"
     }
-   ]
+   ],
+   "sig_sets": []
   },
   {
    "id": "beam",
@@ -23480,9 +23485,9 @@
    ],
    "sig_sets": [
     {
-     "scheme": "ML-DSA (Dilithium3)",
+     "scheme": "ML-DSA",
      "family": "lattice",
-     "params": "Dilithium3 (1952 B, 3309 B)",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
      "param_std": true,
      "track": "std",
      "role": "selectable",
@@ -23493,8 +23498,8 @@
      "break": null,
      "source": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/crypto/dilithium.cpp",
      "note": {
-      "en": "Called with an empty context. Sizes and interface match ML-DSA-65; byte-level conformance was not tested. Classical addresses stay the default.",
-      "zh": "调用时上下文为空。长度和接口与 ML-DSA-65 相符；字节层面的一致性没有测试。传统地址仍是默认。"
+      "en": "Sizes and API match ML-DSA-65 (FIPS 204); byte-level conformance was not tested.",
+      "zh": "长度和接口与 ML-DSA-65（FIPS 204）一致；没有做逐字节的一致性测试。"
      }
     }
    ]

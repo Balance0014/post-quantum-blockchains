@@ -57,3 +57,20 @@ test('pre-standard versions are named as such, with the exact FIPS number only o
   await page.goto(u('chains/dogecoin/'));
   expect(await page.locator('table.sigtab').innerText()).toContain(lang === 'zh' ? 'NIST 正式标准（FIPS 204）' : 'NIST standard (FIPS 204)');
 });
+
+test('every chain with sig_sets shows its table (or the one line when the list is empty), and no Chinese summary ends in an ASCII period', async ({ page, u, lang }) => {
+  const ids = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../../data/chains.json'), 'utf8')).chains.filter((c) => Array.isArray(c.sig_sets)).map((c) => [c.id, c.sig_sets.length]);
+  expect(ids.length).toBeGreaterThan(20);
+  for (const [id, n] of ids) {
+    await page.goto(u(`chains/${id}/`));
+    if (n === 0) {
+      await expect(page.locator('.sigs .sigs-sum'), id).toContainText(lang === 'zh' ? '未找到可核实的签名算法实现' : 'No verifiable signature implementation found');
+      continue;
+    }
+    await expect(page.locator('table.sigtab'), id).toBeVisible();
+    expect(await page.locator('table.sigtab tr.sig-r').count(), id).toBe(n);
+    const sum = (await page.locator('.sigs-sum').first().innerText()).trim();
+    if (lang === 'zh') expect(sum.endsWith('.'), `${id}: ${sum}`).toBe(false);
+    expect(/[.。]$/.test(sum), `${id}: summary ends with a full stop: ${sum}`).toBe(true);
+  }
+});

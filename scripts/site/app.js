@@ -468,6 +468,7 @@ const UI = {
     am_title: "Algorithm map", am_note2: (n, two) => two ? `${n} chains at stage 2 or higher. Some use two families, so the rows add up to more than ${n}.` : `${n} chains at stage 2 or higher, counted by signature family and stage.`, am_fam: "Family", am_all: "Chains", am_cell: (n, f, st) => `${n} ${n === 1 ? "chain" : "chains"}: ${f}, ${st}`, am_key: "Tap a number to list its chains.", am_note: (n) => `The ${n} chains at stage 2 or higher, by signature family; color shows NIST status.`,
     sh_sec: "Share", v_none: "None yet", v_ns: "Not stated",
     sigs_pre: { rb: "The same attack weakened the other Rainbow parameter sets too; no attack on the parameter sets RAQ uses now has been published.", dil: "NIST based ML-DSA (FIPS 204) on CRYSTALS-Dilithium. This version predates the standard and is not interoperable with ML-DSA.", fal: "NIST is basing FN-DSA (FIPS 206) on Falcon. This version predates the standard and is not interoperable with FN-DSA.", sph: "NIST based SLH-DSA (FIPS 205) on SPHINCS+. This version predates the standard and is not interoperable with SLH-DSA." }, sigs_pre_sum: (n) => `All ${n} current parameter sets are pre-standard versions, not compatible with the NIST standards`,
+    sigs_none_impl: "No verifiable signature implementation found (project claims only)",
     sigs_h: "Signature schemes in use", sigs_cols: ["Scheme", "Parameters", "Role", "Since", "Published break", "Source"], sigs_notsig: "Not a signature scheme", sigs_tip_mv: "First number: field size. Then the variable counts.", sigs_tip_and: "One transaction carries both signatures, and both must verify.", sigs_tip_hy: "One transaction carries all the signatures, and all must verify.", sigs_combo: { and: "Composite signature", hy: "Hybrid signature", un: "Combination (verification rule unconfirmed)" }, sigs_tag: { genesis: "Genesis", fork: "Hard fork" }, sigs_src: { code: "Code", paper: "Paper", doc: "Docs" },
     sigs_std: { true: "Standard parameters", false: "Non-standard parameters", pre: "Pre-standard version", r2: "NIST round 2 parameter set" }, sigs_role: { default: "Default for new keys", selectable: "Selectable", legacy: "Legacy, still accepted", testnet: "Testnet", proposed: "Proposal", experimental: "Experimental branch (off by default)", validators: "Validators only", verify: "Verification only (IBC headers)" }, sigs_none: "None found",
     d_algo_h: "Algorithm", d_cov_h: "Availability", d_prog_h: "Progress", d_ev_h: "Evidence", lk_h: (n) => `Searched, nothing found (${n})`, lk_cols: ["Where we looked", "Checked"], d_bg_h: "Chain facts",
@@ -834,6 +835,7 @@ const UI = {
     am_title: "算法版图", am_note2: (n, two) => two ? `阶段 2 及以上 ${n} 条链。有的链两族都用，所以各行相加多于 ${n}。` : `阶段 2 及以上的 ${n} 条链，按签名家族和阶段计数。`, am_fam: "家族", am_all: "链数", am_cell: (n, f, st) => `${n} 条链：${f}，${st}`, am_key: "点数字看是哪些链。", am_note: (n) => `阶段 2 及以上的 ${n} 条链，按签名家族分行，颜色为 NIST 状态。`,
     sh_sec: "分享", v_none: "尚无", v_ns: "未说明",
     sigs_pre: { rb: "这项攻击也削弱了 Rainbow 的其他参数集，但针对 RAQ 现用参数的攻击尚未公开。", dil: "NIST 以 CRYSTALS-Dilithium 为基础制定了 ML-DSA（FIPS 204）。这个版本早于标准，与 ML-DSA 不兼容。", fal: "NIST 正以 Falcon 为基础制定 FN-DSA（FIPS 206）。这个版本早于标准，与 FN-DSA 不兼容。", sph: "NIST 以 SPHINCS+ 为基础制定了 SLH-DSA（FIPS 205）。这个版本早于标准，与 SLH-DSA 不兼容。" }, sigs_pre_sum: (n) => `现用的 ${n} 个参数集都是标准前版本，与 NIST 正式标准不兼容`,
+    sigs_none_impl: "未找到可核实的签名算法实现（只有项目自述）",
     sigs_h: "在用的签名方案", sigs_cols: ["算法", "参数集", "角色", "起用", "公开攻破", "出处"], sigs_notsig: "不是签名算法", sigs_tip_mv: "第一个数是域的大小，后面是变量个数。", sigs_tip_and: "一笔交易同时带两个签名，两个都通过才有效。", sigs_tip_hy: "一笔交易同时带多个签名，全部通过才有效。", sigs_combo: { and: "复合签名", hy: "混合签名", un: "组合（验证方式未确认）" }, sigs_tag: { genesis: "创世", fork: "硬分叉" }, sigs_src: { code: "代码", paper: "论文", doc: "文档" },
     sigs_std: { true: "标准参数", false: "非标准参数", pre: "标准前版本", r2: "NIST 第 2 轮参数" }, sigs_role: { default: "新密钥默认", selectable: "可选用", legacy: "仍被接受", testnet: "测试网", proposed: "提案", experimental: "实验分支（默认关闭）", validators: "仅验证者", verify: "仅验证（IBC 区块头）" }, sigs_none: "未找到",
     d_algo_h: "算法", d_cov_h: "可用范围", d_prog_h: "进展", d_ev_h: "证据", lk_h: (n) => `查过，未找到（${n} 处）`, lk_cols: ["查过的地方", "核对日期"], d_bg_h: "链的基本情况",
@@ -1814,7 +1816,7 @@ function sigOrdered(c) {
 }
 const sigKind = (u) => /eprint|arxiv|doi\.org|\.pdf/i.test(u) ? "paper" : /github\.com|gitlab\./i.test(u) ? "code" : "doc";
 const sigFips = (r) => { const n = [/ML-DSA/.test(r.scheme) && "204", /SLH-DSA/.test(r.scheme) && "205"].filter(Boolean); return n.length ? (lang === "zh" ? `NIST 正式标准（FIPS ${n.join(" + FIPS ")}）` : `NIST standard (FIPS ${n.join(" + FIPS ")})`) : L("ss").std; };
-const sigTrack = (r) => r.track === "std" ? sigFips(r) : L("ss")[r.track];
+const sigTrack = (r) => r.track === "std" ? sigFips(r) : r.basis ? (lang === "zh" ? `基于 NIST 正式标准（${r.basis}），非标准参数` : `Based on NIST standard (${r.basis}), non-standard parameters`) : L("ss")[r.track];
 const sigPreTip = (r) => r.scheme === "Rainbow" && r.track === "dropped" ? L("sigs_pre").rb : ["pre2", "pre3"].includes(r.track) ? L("sigs_pre")[/Dilithium/.test(r.scheme) ? "dil" : /Falcon/.test(r.scheme) ? "fal" : "sph"] : "";
 const sigStd = (r) => L("sigs_std")[r.param_tag || r.param_std];
 const sigName = (r) => r.zh_name && lang === "zh" ? `${r.scheme} ${r.zh_name}` : r.scheme;
@@ -1829,12 +1831,13 @@ function sigSummary(c) {
   const a = zh ? (n === 1 ? `只有 1 组参数，是${std ? "标准" : "非标准"}参数` : `${only ? "现用" : "表中"}的 ${n} 个参数集${std === 0 ? "都是非标准参数" : std === n ? "都是标准参数" : `里有 ${std} 个是标准参数`}`) : (n === 1 ? `The one parameter set is ${std ? "standard" : "non-standard"}` : std === 0 || std === n ? `All ${n} ${only ? "current" : "listed"} parameter sets are ${std ? "standard" : "non-standard"}` : `${std} of the ${n} ${only ? "current" : "listed"} parameter sets are standard`);
   const b = zh ? (brk === 0 ? "都没找到公开攻破" : `其中 ${brk} 个有公开攻破`) : (brk === 0 ? "none has a published break" : `${brk} ${brk === 1 ? "has" : "have"} a published break`);
   p.push(zh ? `${a}，${b}` : `${a}, and ${b}`);
-  if (old.length) { const y = (old.find((r) => r.break) || {}).break, yr = y ? y.date.slice(0, 4) : "", gen = old.some((r) => r.since_tag === "genesis"); p.push(zh ? `；${gen ? "创世时的" : ""}旧参数集${yr ? ` ${yr} 年已被攻破，但` : ""}仍被接受。` : `; the ${gen ? "genesis-era" : "legacy"} parameters ${yr ? `were broken in ${yr} but ` : ""}are still accepted.`); } else p.push(".");
+  if (old.length) { const y = (old.find((r) => r.break) || {}).break, yr = y ? y.date.slice(0, 4) : "", gen = old.some((r) => r.since_tag === "genesis"); p.push(zh ? `；${gen ? "创世时的" : ""}旧参数集${yr ? ` ${yr} 年已被攻破，但` : ""}仍被接受。` : `; the ${gen ? "genesis-era" : "legacy"} parameters ${yr ? `were broken in ${yr} but ` : ""}are still accepted.`); } else p.push(zh ? "。" : ".");
   return p.join("");
 }
 const sigRowsOf = (c) => sigOrdered(c).map((r) => [sigName(r) + " " + r.params, `${sigStd(r)} · ${sigTrack(r)} · ${L("sigs_role")[r.role]} · ${r.break ? fmtDate(r.break.date) + " " + T(r.break.note) : L("sigs_none")}`, r.source]);
 const tlRowsOf = (c) => (c.timeline || []).filter((m) => m.date).sort((a, b) => sortKey(b.date).localeCompare(sortKey(a.date))).map((m) => [fmtDate(m.date), T(m), m.url || ""]);
 const sigTable = (c) => {
+  if (c.sig_sets && !c.sig_sets.length) return `<div class="sigs"><p class="sigs-sum">${esc(L("sigs_none_impl"))}</p></div>`;
   if (!c.sig_sets) return "";
   const seen = new Set(), cols = L("sigs_cols"), td = (k, h) => `<td data-l="${esc(cols[k])}"><div class="v">${h}</div></td>`;
   const rows = sigOrdered(c).map((r) => {

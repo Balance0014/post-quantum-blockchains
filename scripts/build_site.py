@@ -213,6 +213,8 @@ def schemes(c):
         add('xmss', 'hash')
     if 'wots' in chips:
         add('wots', 'var')  # a component of XMSS; on its own or in another tree no NIST standard covers it
+    if 'uov' in text and 'nonstd' not in chips:  # a chain that proposes or tests UOV with the round 3 parameters (XRP Ledger alphanet)
+        add('uov', 'round3')
     if 'custom' in chips:
         add('other', 'custom')
     if not out:
@@ -242,7 +244,7 @@ def nist_map(c):
             out.append({'fam': 'multivariate', 'scheme': 'Rainbow', 'st': 'dropped', 'var': False})
             continue
         if k == 'uov':  # a round 3 candidate of the additional signatures; the chain uses non-standard parameters
-            out.append({'fam': 'multivariate', 'scheme': 'UOV', 'st': 'round3', 'var': True})
+            out.append({'fam': 'multivariate', 'scheme': 'UOV', 'st': 'round3', 'var': dict(schemes(c)).get('uov') != 'round3'})
             continue
         if k == 'other':
             fam = next((f for f, words in OWN_FAMILY if any(w in text for w in words)), None)
