@@ -24,7 +24,7 @@ APP = (ROOT / 'scripts/site/app.js').read_text(encoding='utf-8')
 FAM_EN = {'lattice': 'Lattice-based', 'hash': 'Hash-based', 'multivariate': 'Multivariate', 'code': 'Code-based', 'isogeny': 'Isogeny-based',
           'mpcith': 'MPC-in-the-Head', 'symmetric': 'Symmetric-based', 'own': 'Own design, not published', 'none': 'None yet'}
 FAM_ZH = {'lattice': '格密码', 'hash': '哈希签名', 'multivariate': '多变量', 'code': '编码密码', 'isogeny': '同源密码',
-          'mpcith': '头脑中的多方计算', 'symmetric': '基于对称原语的签名', 'own': '自研方案', 'none': '尚无'}
+          'mpcith': 'MPC-in-the-Head', 'symmetric': '基于对称密码的签名', 'own': '自研方案', 'none': '尚无'}
 
 
 def labels(lang):
@@ -83,13 +83,21 @@ class Classes(unittest.TestCase):
                 self.assertIn('custom', {st for _, st in v['schemes']}, f"{v['id']}: filed as own design but has a published scheme")
 
     def test_scheme_to_status(self):
+        """One status per scheme as used: a variant or non-standard parameters is only 'var'; WOTS+ alone is never SP 800-208."""
         for v in self.all:
             for n in v['nist']:
                 want = {'ML-DSA': 'std', 'SLH-DSA': 'std', 'Falcon': 'sel', 'XMSS': 'hash', 'Rainbow': 'dropped', 'UOV': 'round3'}.get(n['scheme'])
-                if want and not (n['var'] and want in ('std', 'sel', 'hash')):
-                    self.assertIn(want, v['ssf'], f"{v['id']}: {n['scheme']}")
-                if want and n['var'] and want in ('std', 'sel', 'hash'):
+                if n['scheme'] == 'WOTS+':
+                    self.assertIn('var', v['ssf'], v['id'])
+                elif want and n['var']:
                     self.assertIn('var', v['ssf'], f"{v['id']}: variant {n['scheme']}")
+                elif want:
+                    self.assertIn(want, v['ssf'], f"{v['id']}: {n['scheme']}")
+        for v in self.all:
+            if not any(n['scheme'] in ('ML-DSA', 'SLH-DSA') and not n['var'] for n in v['nist']):
+                self.assertNotIn('std', v['ssf'], v['id'])
+            if not any(n['scheme'] == 'XMSS' and not n['var'] for n in v['nist']):
+                self.assertNotIn('hash', v['ssf'], f"{v['id']}: SP 800-208 option without a standard XMSS/LMS")
 
     def test_multivariate_chains(self):
         for v in self.all:

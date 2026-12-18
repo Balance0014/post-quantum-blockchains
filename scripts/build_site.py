@@ -281,8 +281,7 @@ def sig_families(c):
 
 
 # The "Standard status" row: NIST's track for each scheme a chain names, so a chain with two schemes counts under both. A variant of
-# a NIST standard is only a variant (it has no review of its own); a candidate with its own parameters keeps its NIST status and
-# is also a variant. Whether a parameter set has a published break is a separate fact (the 'broken' flag), never a status here.
+# a NIST standard, or a scheme used with non-standard parameters, is only a variant (no outside review of what is used). Whether a parameter set has a published break is a separate fact (the 'broken' flag), never a status here.
 SS_FILTER = ('std', 'sel', 'hash', 'round3', 'dropped', 'var', 'custom', 'none')
 _SS_OF_NIST = {'fips': 'std', 'draft': 'sel', 'sp800208': 'hash', 'round3': 'round3', 'dropped': 'dropped'}
 
@@ -292,13 +291,11 @@ def ss_filter(c):
     for n in nist_map(c):
         st = _SS_OF_NIST.get(n['st'])
         if n['st'] == 'notnist' and n['scheme'] == 'WOTS+':
-            st = 'hash'  # the one-time signature inside XMSS (RFC 8391); no NIST standard of its own
-        if st and n['var'] and st in ('std', 'sel', 'hash'):
-            out.add('var')
+            out.add('var')  # a component of XMSS; on its own or in another tree no NIST or SP 800-208 standard covers it
+        elif st and n['var']:
+            out.add('var')  # one status per scheme as used: a variant or non-standard parameters is only a variant
         elif st:
             out.add(st)
-            if n['var']:
-                out.add('var')
     sts = {st for _, st in schemes(c)}
     if 'custom' in sts:
         out.add('custom')

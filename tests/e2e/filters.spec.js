@@ -66,11 +66,15 @@ test.describe('Filters and search: partitions, empty options, words', () => {
       expect(await page.evaluate(([k, v]) => state[k], [k, v]), hash).toBe(v);
     }
     await page.goto(u('') + '#chains?netw=mainnet'); // nothing to map: it opens the table, no error (the fixture fails the test on a script error)
-    for (const hash of ['#chains?ss=dropped', '#chains?ss=round3', '#chains?fam=multivariate']) {
+    for (const hash of ['#chains?ss=dropped', '#chains?ss=var', '#chains?fam=multivariate']) { // Rainbow: not selected; UOV with non-standard parameters: variant only
       await page.goto(u('') + hash);
       await expect(page.locator('#watchlist')).toContainText(lang === 'zh' ? 'Raqcoin' : 'Raqcoin');
       await expect(page.locator('#count')).toContainText(lang === 'zh' ? '观察名单' : 'on the watchlist');
     }
+    // no rated chain matches, the watchlist does: the table says so and the words link to the block
+    await page.goto(u('') + '#chains?ss=dropped');
+    await expect(page.locator('#tbody tr.none')).toContainText(lang === 'zh' ? '下方观察名单有 1 条' : '1 on the watchlist below');
+    await expect(page.locator('#tbody tr.none a[data-gowatch]')).toHaveCount(1);
     // the option's own count shows the watchlist chain in a lighter "+1"
     const nw = await page.evaluate(() => document.querySelector('.fbtn[data-k="fam"][data-v="multivariate"] .nw').textContent);
     expect(nw).toBe('+1');

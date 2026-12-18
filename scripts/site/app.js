@@ -896,7 +896,7 @@ Object.assign(UI.en, {
   nist_next: "NIST status as of 2026-12-02. FIPS 206 (Falcon-based) is still in development.",
   /* the home filters (12-18): signature family in NIST's families; standard status on NIST's track, worded as the map */
   sfam: { lattice: "Lattice-based", hash: "Hash-based", multivariate: "Multivariate", code: "Code-based", isogeny: "Isogeny-based", mpcith: "MPC-in-the-Head", symmetric: "Symmetric-based", own: "Own design, not published", none: "None yet" },
-  f_multi: "counts in each it uses", f_nw: "also on the watchlist", shown_w: (n) => `${n} on the watchlist`,
+  f_multi: "counts in each it uses", empty_w: (n) => `No rated chain matches; ${n} on the watchlist below`, ssf_var: "Variant or non-standard parameters · no outside review", ssf_var_s: "Variant or non-standard", f_nw: "also on the watchlist", shown_w: (n) => `${n} on the watchlist`,
 });
 Object.assign(UI.zh, {
   nfam: { lattice: "格密码", hash: "哈希", multivariate: "多变量", code: "编码", isogeny: "同源", mpcith: "MPC-in-the-Head", symmetric: "对称", other: "其他" },
@@ -905,8 +905,8 @@ Object.assign(UI.zh, {
   nist_rainbow: "NIST 判定全部提交参数组都低于目标强度，其中 Rainbow-I（SL1）参数可被实际攻破；没有来源说这个方案在任何参数下都被攻破。各链现用的参数见链详情页", nist_wots: "是 XMSS 和 SLH-DSA 的组成部分，单独使用不是 NIST 标准",
   nist_snova: "SNOVA：2026-09-22 公布的密钥恢复攻击（Beullens 和 Hess，ePrint 2026/2154）中，6 组备选参数的强度低于声称值，其中 4 组已实际恢复私钥；推荐参数不受影响。",
   nist_next: "NIST 状态截至 2026-12-02；FIPS 206（基于 Falcon）仍在制定中。",
-  sfam: { lattice: "格密码", hash: "哈希签名", multivariate: "多变量", code: "编码密码", isogeny: "同源密码", mpcith: "头脑中的多方计算", symmetric: "基于对称原语的签名", own: "自研方案", none: "尚无" },
-  f_multi: "各算一次", f_nw: "观察名单里另有", shown_w: (n) => `观察名单 ${n} 条`,
+  sfam: { lattice: "格密码", hash: "哈希签名", multivariate: "多变量", code: "编码密码", isogeny: "同源密码", mpcith: "MPC-in-the-Head", symmetric: "基于对称密码的签名", own: "自研方案", none: "尚无" },
+  f_multi: "各算一次", empty_w: (n) => `没有已评级的链符合；下方观察名单有 ${n} 条`, ssf_var: "变体或非标准参数 · 未经外部评估", ssf_var_s: "变体或非标参数", f_nw: "观察名单里另有", shown_w: (n) => `观察名单 ${n} 条`,
 });
 /* data page, embeds and license: strings kept together so both languages stay in step */
 Object.assign(UI.en, {
@@ -1239,10 +1239,10 @@ Object.assign(DEFS.en, {
   ssf: {
     std: "ML-DSA (FIPS 204) and SLH-DSA (FIPS 205): final NIST standards, published August 2024.",
     sel: "FN-DSA, based on Falcon: selected by NIST in 2022; its standard, FIPS 206, is still in development.",
-    hash: "Stateful hash-based signatures: LMS and XMSS, standardized in NIST SP 800-208 (IETF RFC 8554 and RFC 8391). WOTS+ is the one-time signature inside XMSS.",
+    hash: "Stateful hash-based signatures standardized in NIST SP 800-208: LMS and HSS, XMSS and XMSS^MT (IETF RFC 8554 and RFC 8391).",
     round3: "In NIST's additional-signatures process, round 3 since May 2026 (IR 8610): UOV, MAYO, SNOVA, SQIsign and others. Not a standard yet.",
     dropped: "Rainbow (multivariate): a round 3 finalist in NIST's first process, not selected in 2022. Which parameter sets have a published break is on each chain's page, not here.",
-    var: "A variant or pre-standard version of a scheme whose version no outside body has reviewed, such as a project's own Dilithium, a deterministic Falcon or SPHINCS+. A published scheme with non-standard parameters (UOV, for example) is counted here too.",
+    var: "A variant of a scheme, or a published scheme with non-standard parameters (UOV, for example), that no outside body has reviewed. Counted here only, not also under the scheme's NIST track. WOTS+ is the one-time signature inside XMSS; used on its own or in a non-RFC tree it is not covered by SP 800-208.",
     custom: "A construction designed by the project itself, without an outside standard or review. Not assessed against NIST here.",
     none: "No post-quantum signature scheme is live or formally proposed.",
   },
@@ -1267,10 +1267,10 @@ Object.assign(DEFS.zh, {
   ssf: {
     std: "ML-DSA（FIPS 204）和 SLH-DSA（FIPS 205）：NIST 正式标准，2024 年 8 月发布。",
     sel: "基于 Falcon 的 FN-DSA：2022 年被 NIST 选定，标准 FIPS 206 仍在制定中。",
-    hash: "有状态哈希签名：LMS 和 XMSS，已收入 NIST SP 800-208（IETF RFC 8554、RFC 8391）。WOTS+ 是 XMSS 里的一次性签名。",
+    hash: "NIST SP 800-208 标准化的有状态哈希签名：LMS 和 HSS、XMSS 和 XMSS^MT（IETF RFC 8554、RFC 8391）。",
     round3: "NIST 附加签名征集，2026 年 5 月起进入第 3 轮（IR 8610）：UOV、MAYO、SNOVA、SQIsign 等。还不是标准。",
     dropped: "Rainbow（多变量）：NIST 第一轮征集的第 3 轮入围方案，2022 年未被选用。哪组参数已有公开攻击，见各链详情页，不在这里下结论。",
-    var: "某个方案的变体或标准前的版本，用到的版本没有外部机构评估过，如项目自己的 Dilithium、确定性 Falcon、SPHINCS+。已公布的方案用了非标准参数（如 UOV），也算在这里。",
+    var: "某个方案的变体，或已公布的方案用了非标准参数（如 UOV），没有外部机构评估过。只算在这里，不再算进该方案的 NIST 路线。WOTS+ 是 XMSS 里的一次性签名；单独使用或用在非 RFC 的树里，不在 SP 800-208 范围内。",
     custom: "项目自己设计的构造，没有外部标准，也没有外部评审。这里不按 NIST 评它。",
     none: "没有已上线或正式提议的抗量子签名方案。",
   },
@@ -1444,7 +1444,7 @@ const SFAMS = ["lattice", "hash", "multivariate", "code", "isogeny", "mpcith", "
 const FAM_OLD = { mldsa: "lattice", falcon: "lattice", slhdsa: "hash", hash: "hash", other: "own" };
 const STATUSES = ["std", "sel", "hash", "round3", "dropped", "var", "custom", "none"];
 const NIST_OF = { std: "fips", sel: "draft", hash: "sp800208", round3: "round3", dropped: "dropped" }; /* the algorithm map's own words for the same status */
-const ssLab = (v) => NIST_OF[v] ? L("nist")[NIST_OF[v]] : v === "var" ? L("ss").var : v === "custom" ? L("sfam").own.replace(/, not published$/, "") : lang === "zh" ? L("ss").none : L("sfam").none;
+const ssLab = (v) => NIST_OF[v] ? L("nist")[NIST_OF[v]] : v === "var" ? L("ssf_var") : v === "custom" ? L("sfam").own.replace(/, not published$/, "") : lang === "zh" ? L("ss").none : L("sfam").none;
 const SCHEME = { mldsa: "ML-DSA", falcon: "Falcon", slhdsa: "SLH-DSA", xmss: "XMSS", wots: "WOTS+" };
 const hasSS = (c, v) => c.schemes.some(([, st]) => st === v);
 const COVS = ["default", "optin", "testnet", "none"];
@@ -1871,7 +1871,8 @@ function tableBody() {
     const dym = sug.length ? `<span class="dym">${esc(L("dym"))}${sug.map((c) => `<button type="button" class="link-btn" data-suggest="${esc(name(c))}">${esc(name(c))} <span class="mono">${esc(c.ticker)}</span></button>`).join(lang === "zh" ? "、" : ", ")}</span>` : "";
     /* a search that only a project under watch answers: the table never holds it, so say so and link to its page, not a bare "no results" */
     const wh = state.q.trim() ? find(state.q).hits.map((h) => h.c).filter((c) => c.listing).slice(0, 5) : [];
-    const body = wh.length ? `<b>${esc(L("nf_watch_h")(state.q.trim().slice(0, 40)))}</b><span>${esc(L("nf_watch_p"))} ${wh.map((c) => `<a href="${chainURL(c.id)}">${esc(name(c))}</a> ${wTag()}`).join(lang === "zh" ? "、" : ", ")}</span>` : state.q.trim() ? notFound(state.q, dym) : `<b>${esc(L("empty_h"))}</b>${dym}<span>${esc(L("empty_p"))}</span>`;
+    const wn = watchRows().length;
+    const body = !state.q.trim() && wn ? `<b><a href="#watchlist" data-gowatch>${esc(L("empty_w")(wn))}</a></b>` : wh.length ? `<b>${esc(L("nf_watch_h")(state.q.trim().slice(0, 40)))}</b><span>${esc(L("nf_watch_p"))} ${wh.map((c) => `<a href="${chainURL(c.id)}">${esc(name(c))}</a> ${wTag()}`).join(lang === "zh" ? "、" : ", ")}</span>` : state.q.trim() ? notFound(state.q, dym) : `<b>${esc(L("empty_h"))}</b>${dym}<span>${esc(L("empty_p"))}</span>`;
     html = `<tr class="none"><td colspan="7" class="empty"><div class="ei">${body}<button type="button" class="btn" data-clear>${esc(L("clear_filters"))}</button></div></td></tr>`;
   }
   /* the count says how many match and, while the list is cut, how many rows are on screen (renderTable counts them: phones show fewer) */
@@ -2977,6 +2978,7 @@ function renderHome() {
     if (f) { const k = f.dataset.k, v = f.dataset.v === "" ? null : (k === "stage" ? +f.dataset.v : f.dataset.v); state[k] = state[k] === v ? null : v; renderTable(true, true); return; }
     const u = e.target.closest("[data-unset]");
     if (u) { const k = u.dataset.unset; if (k === "q") { state.q = ""; q.value = ""; } else state[k] = null; renderTable(true, k !== "q"); q.focus(); return; }
+    if (e.target.closest("[data-gowatch]")) { e.preventDefault(); const w = document.getElementById("watchlist"); if (w) w.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" }); return; }
     if (e.target.closest("[data-clear]")) { reset(); renderTable(true, true); if (!e.target.closest("#fsheet")) q.focus(); return; }
     const an = e.target.closest("[data-am]");
     if (an) { const box = document.getElementById("am-list"), k = an.dataset.am, was = an.getAttribute("aria-expanded") === "true";
