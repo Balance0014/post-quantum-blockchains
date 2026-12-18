@@ -6087,8 +6087,8 @@
      "track": "pre2",
      "role": "default",
      "since": {
-      "en": "Not stated",
-      "zh": "未说明"
+      "en": "In the code since 2020-05 (earliest commit on that path)",
+      "zh": "2020-05 起在代码中（该路径最早的提交）"
      },
      "break": null,
      "source": "https://github.com/demlabs-cellframe/dap-sdk/blob/36ae0a27058cbf461d0747f6d62e6e5a599598e2/crypto/src/sig_dilithium/dilithium_params.h",
@@ -6125,8 +6125,8 @@
      "track": "pre3",
      "role": "selectable",
      "since": {
-      "en": "Not stated",
-      "zh": "未说明"
+      "en": "Added to the code in 2023-11",
+      "zh": "2023-11 加入代码"
      },
      "break": null,
      "source": "https://github.com/demlabs-cellframe/dap-sdk/blob/36ae0a27058cbf461d0747f6d62e6e5a599598e2/crypto/src/dap_enc_sphincsplus.c",
@@ -6366,8 +6366,8 @@
      "track": "std",
      "role": "selectable",
      "since": {
-      "en": "Not stated",
-      "zh": "未说明"
+      "en": "In the README since 2026-01-30",
+      "zh": "2026-01-30 起写入说明文档"
      },
      "break": null,
      "source": "https://github.com/quantumcoinproject/quantum-coin-go/blob/v2.0.84/README.md",
