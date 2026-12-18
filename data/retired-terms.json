@@ -835,6 +835,11 @@
    "term": "Watchlist",
    "match": "contains",
    "now": "Pending listing"
+  },
+  {
+   "term": "双签",
+   "match": "contains",
+   "now": "混合签名（经典加抗量子）或复合签名（两个抗量子）"
   }
  ]
 }

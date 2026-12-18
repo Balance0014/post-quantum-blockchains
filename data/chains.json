@@ -12025,7 +12025,7 @@
    },
    "stage_basis": {
     "en": "A prototype for validator signatures sits on unmerged XDPoSChain branches; a third-party contract wallet needing ECDSA plus ML-DSA-65 runs on the Apothem testnet, which counts toward no stage.",
-    "zh": "XDPoSChain 的未合并分支里有验证者签名原型；Apothem 测试网上有一个第三方合约钱包，要求 ECDSA 加 ML-DSA-65 双签，按规则不计入阶段。"
+    "zh": "XDPoSChain 的未合并分支里有验证者签名原型；Apothem 测试网上有一个第三方合约钱包，要求 ECDSA 加 ML-DSA-65 混合签名，按规则不计入阶段。"
    },
    "latest_step": {
     "date": "2026-12-15",
@@ -15133,7 +15133,7 @@
      "type": "code",
      "grade": "primary",
      "name": "Release v1.5.0 adds fork-gated secondary key enrollment and dual signatures for validator admission; the policy pairs the ML-DSA-65 key with an SLH-DSA-SHA2-128s key. We found no mainnet activation height.",
-     "zh": "v1.5.0 版本加入由分叉启用的第二密钥登记和验证者准入双签；该策略把 ML-DSA-65 密钥与 SLH-DSA-SHA2-128s 密钥配对。我们没有找到主网激活高度。",
+     "zh": "v1.5.0 版本加入由分叉启用的第二密钥登记和验证者准入复合签名（两个抗量子签名都要通过）；该策略把 ML-DSA-65 密钥与 SLH-DSA-SHA2-128s 密钥配对。我们没有找到主网激活高度。",
      "status": {
       "en": "Released; activation not found",
       "zh": "已发布；未找到激活高度"
@@ -23549,7 +23549,7 @@
    },
    "algo": {
     "en": "ML-DSA-44 (FIPS 204) together with Schnorr for normal spends; SLH-DSA-SHA2-128s (FIPS 205) as a recovery path",
-    "zh": "普通花费用 ML-DSA-44（FIPS 204）和 Schnorr 双签；SLH-DSA-SHA2-128s（FIPS 205）作恢复路径"
+    "zh": "普通花费用 ML-DSA-44（FIPS 204）和 Schnorr 混合签名；SLH-DSA-SHA2-128s（FIPS 205）作恢复路径"
    },
    "algo_chips": [
     "fips204",
@@ -23639,7 +23639,7 @@
    ],
    "algo_note": {
     "en": "Consensus rejects classical output types from height 0 (src/validation.cpp); the script interpreter verifies ML-DSA-44 together with Schnorr for normal spends and SLH-DSA-SHA2-128s as a recovery path; the wallet code creates only P2MR addresses (src/wallet/wallet.cpp).",
-    "zh": "共识层自高度 0 起拒绝经典输出类型（src/validation.cpp）；脚本解释器验证普通花费的 ML-DSA-44 加 Schnorr 双签，以及恢复路径的 SLH-DSA-SHA2-128s；钱包代码只生成 P2MR 地址（src/wallet/wallet.cpp）。"
+    "zh": "共识层自高度 0 起拒绝经典输出类型（src/validation.cpp）；脚本解释器验证普通花费的 ML-DSA-44 加 Schnorr 混合签名，以及恢复路径的 SLH-DSA-SHA2-128s；钱包代码只生成 P2MR 地址（src/wallet/wallet.cpp）。"
    },
    "basis_cite": {
     "url": "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/kernel/chainparams.cpp#L141",
