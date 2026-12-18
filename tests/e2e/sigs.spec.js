@@ -37,7 +37,7 @@ test.describe('Signature algorithms', () => {
   test('the summary line is made from the rows; the combination row says both signatures must verify', async ({ page, u, lang }) => {
     await page.goto(u('chains/raqcoin/'));
     const sum = await page.locator('.sigs-sum').innerText();
-    expect(lang === 'zh' ? sum.replace(/\s/g, '') : sum).toMatch(lang === 'zh' ? /新密钥默认用Rainbow。现用的7个参数集都是非标准参数，都没找到公开攻破；创世时的旧参数集2022年已被攻破，但仍被接受。/ : /New keys default to Rainbow\. All 7 current parameter sets are non-standard, and none has a published break; the genesis-era parameters were broken in 2022 but are still accepted\./);
+    expect(lang === 'zh' ? sum.replace(/\s/g, '') : sum).toMatch(lang === 'zh' ? /新密钥默认用Rainbow。现用的7个参数集都是非标准参数，都没找到公开攻破；创世时的旧参数集2022年已被攻破，但仍被接受。/ : /Default: Rainbow\. All 7 current parameter sets are non-standard; none has a published break; the genesis-era parameters were broken in 2022 but are still accepted\./);
     await expect(page.locator('table.sigtab b[data-tip]').filter({ hasText: lang === 'zh' ? '复合签名' : 'Composite signature' })).toHaveAttribute('data-tip', lang === 'zh' ? '一笔交易同时带两个签名，两个都通过才有效。' : /both must verify/);
   });
   test('a chain without sig_sets shows no table', async ({ page, u }) => {

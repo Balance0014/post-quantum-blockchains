@@ -26,7 +26,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA_PER_LISTED = 1620   # window.PQ rows of a listed chain (the whole script measured 158,182 en, 156,573 zh bytes at 0.7.20)
+DATA_PER_LISTED = 1700   # window.PQ rows of a listed chain: measured 1,560 (en) when the budgets were set, 1,628 after the exact scheme wording and the agility notes of the 66 checked chains (+68, owner-requested precision); limit = measured + 4%
 DATA_PER_PENDING = 690   # window.PQ rows of a pending-listing row (measured 647 en, 635 zh)
 MARKUP_PER_ROW = 2100    # everything else on the page (prerendered table rows, header, footer), per row drawn (measured 1,969 en, 1,988 zh)
 STYLE_FLAT = 43500       # the inline style (measured 40,715 en, 41,595 zh)
