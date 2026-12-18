@@ -1088,10 +1088,13 @@ test('Back on /x/ (T2): type, chain and month picks are one step; then Back leav
   /* the picks are dispatched as clicks on the filter bar (on a phone it sits in a sheet) */
   const pick = (sel) => page.locator(sel).first().dispatchEvent('click');
   await expect(page.locator('[data-xt]').first()).toBeAttached();
-  await pick('[data-xt]:not([data-xt=""])');
+  /* a type and a chain taken from one listed post, so a month with both exists (12-18: the first chain had none of the first type) */
+  const d = await (await page.request.get(u('data/chains.json'))).json();
+  const c0 = d.chains.find((c) => (!c.listing || c.listing.status === 'listed') && (c.x_talk || []).length), t0 = c0.x_talk[0].type;
+  await pick(`[data-xt="${t0}"]`);
   await expect.poll(h).toMatch(/^#x\?t=/);
   const h1 = h();
-  await pick('[data-xc]:not([data-xc=""])');
+  await pick(`[data-xc="${c0.id}"]`);
   await expect.poll(h).toContain('c=');
   const h2 = h();
   await pick('[data-xm]:not([data-xm=""]):not([disabled]):not([aria-disabled="true"])');

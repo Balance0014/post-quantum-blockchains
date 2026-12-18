@@ -506,8 +506,10 @@ test.describe('Discussion on X', () => {
     // the chain with the most posts, then one of its types
     const by = {}; for (const t of w.every) by[t.chain] = (by[t.chain] || 0) + 1;
     const [id, n] = Object.entries(by).sort((a, b) => b[1] - a[1])[0];
+    // chains tied on the most posts are ordered by name on the page, so any of them may come first (12-18: Bitcoin and Ethereum at 15)
+    const top = Object.keys(by).filter((c) => by[c] === n);
     await xPick(page, `[data-xc="${id}"]`); // past "+N more" or not, the chain with the most posts is among the first options
-    await expect(page.locator(`.xbar [data-xc]`).nth(1)).toHaveAttribute('data-xc', id);
+    await expect(page.locator(`.xbar [data-xc]`).nth(1)).toHaveAttribute('data-xc', new RegExp(`^(${top.join('|')})$`));
     await expect(page.locator('#xcount')).toContainText(String(n));
     await expect(page.locator('#xlist li[data-t]:visible')).toHaveCount(Math.min(LIM, n));
     expect(await page.locator('#xlist li[data-t]:visible').evaluateAll((ls) => ls.every((l) => l.dataset.c === ls[0].dataset.c))).toBe(true);
