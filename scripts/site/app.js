@@ -4773,7 +4773,7 @@ function scatterSVG(mode) {
   const grid = ticks(xmin, xmax).map((v) => `<line class="sigsz-g" x1="${X(v)}" y1="${Ty}" x2="${X(v)}" y2="${H - By}"/><line class="sigsz-tk" x1="${X(v)}" y1="${H - By}" x2="${X(v)}" y2="${H - By + 6}"/><text class="sigsz-t" x="${X(v)}" y="${H - By + 18}" text-anchor="middle">${lab(v)}</text>`).join("")
     + ticks(ymin, ymax).map((v) => `<line class="sigsz-g" x1="${Lx}" y1="${Y(v)}" x2="${W - Rx}" y2="${Y(v)}"/><line class="sigsz-tk" x1="${Lx - 6}" y1="${Y(v)}" x2="${Lx}" y2="${Y(v)}"/><text class="sigsz-t" x="${Lx - 10}" y="${Y(v) + 4}" text-anchor="end">${lab(v)}</text>`).join("");
   const axes = `<line class="sigsz-axl" x1="${Lx}" y1="${Ty}" x2="${Lx}" y2="${H - By}"/><line class="sigsz-axl" x1="${Lx}" y1="${H - By}" x2="${W - Rx}" y2="${H - By}"/>`;
-  const wm = `<g class="sigsz-wm" aria-hidden="true"><text x="${(Lx + W - Rx) / 2}" y="${(Ty + H - By) / 2 - 8}" text-anchor="middle">${WM_H}</text><text class="sigsz-wm-u" x="${(Lx + W - Rx) / 2}" y="${(Ty + H - By) / 2 + 16}" text-anchor="middle">${WM_U}</text></g>`;
+  const wm = `<g class="sigsz-wm wm-c-svg" aria-hidden="true"><text x="${(Lx + W - Rx) / 2}" y="${(Ty + H - By) / 2 - 8}" text-anchor="middle">${WM_H}</text><text class="sigsz-wm-u" x="${(Lx + W - Rx) / 2}" y="${(Ty + H - By) / 2 + 16}" text-anchor="middle">${WM_U}</text></g>`;
   const placed = pts.map((p) => ({ p, n: scatterCount(p, mode), x: X(p.pk), y: Y(p.sig), r: Math.max(5.5, 4.2 + Math.sqrt(Math.max(scatterCount(p, mode), 1)) * 1.7) }));
   const seen = [];
   for (const d of placed) { const hit = seen.find((o) => Math.hypot(o.x - d.x, o.y - d.y) < 3); if (hit) { d.x += 7; d.y -= 7; } seen.push(d); }
