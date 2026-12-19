@@ -1759,12 +1759,12 @@
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
-    "en": "Ripple has published a post-quantum roadmap, and a Dilithium key type is merged only into rippled's experimental alphanet branch, not into a release.",
-    "zh": "Ripple 发布了抗量子路线图；Dilithium 密钥类型只合并进 rippled 的实验分支 alphanet，没有进入正式版本。"
+    "en": "Ripple has published a post-quantum roadmap, and a Dilithium key type is merged only into xrpld's experimental alphanet branch, not into a release. Unmerged draft PRs add Dilithium and UOV.",
+    "zh": "Ripple 发布了抗量子路线图；Dilithium 密钥类型只合并进 xrpld 的实验分支 alphanet，没有进入正式版本。官方仓库里另有两个未合并的草稿 PR 加入 Dilithium 和 UOV 签名。"
    },
    "algo": {
-    "en": "Experimental alphanet branch only (not in any rippled release): ML-DSA-44, ML-DSA-65, SLH-DSA-SHA2-128s, original Falcon-512 (padded), UOV (round 3) and SHRINCS (draft). Not on XRPL mainnet.",
-    "zh": "仅在实验分支 alphanet 上（未进入任何 rippled 正式版本）：ML-DSA-44、ML-DSA-65、SLH-DSA-SHA2-128s、原版 Falcon-512（padded 格式）、UOV（第 3 轮）和 SHRINCS（草案）。XRPL 主网上没有。"
+    "en": "Experimental alphanet branch only (not in any xrpld release; xrpld, formerly rippled): ML-DSA-44, ML-DSA-65, SLH-DSA-SHA2-128s, original Falcon-512 (padded), UOV (round 3) and SHRINCS (draft). Not on XRPL mainnet.",
+    "zh": "仅在实验分支 alphanet 上（未进入任何 xrpld 正式版本；xrpld 原名 rippled）：ML-DSA-44、ML-DSA-65、SLH-DSA-SHA2-128s、原版 Falcon-512（padded 格式）、UOV（第 3 轮）和 SHRINCS（草案）。XRPL 主网上没有。"
    },
    "algo_chips": [
     "fips204",
@@ -1809,8 +1809,8 @@
      "date": "2026-11-05",
      "type": "code",
      "grade": "primary",
-     "name": "Dilithium key type merged into the \"alphanet\" branch of XRPLF/rippled",
-     "zh": "Dilithium 密钥类型合并进 XRPLF/rippled 的 alphanet 分支",
+     "name": "Dilithium key type merged into the \"alphanet\" branch of XRPLF/rippled (now XRPLF/xrpld)",
+     "zh": "Dilithium 密钥类型合并进 XRPLF/rippled（现名 XRPLF/xrpld）的 alphanet 分支",
      "status": {
       "en": "Prototype code on an experimental branch",
       "zh": "实验分支上的原型代码"
@@ -1910,7 +1910,9 @@
    ],
    "sources": [
     "https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/",
-    "https://github.com/XRPLF/rippled/commit/97d1770e895f616bde3470318c41d0c01d0f5688"
+    "https://github.com/XRPLF/rippled/commit/97d1770e895f616bde3470318c41d0c01d0f5688",
+    "https://github.com/XRPLF/xrpld/pull/8815",
+    "https://github.com/XRPLF/xrpld/pull/8825"
    ],
    "network": {
     "probe": {
@@ -1937,14 +1939,24 @@
      "supports": "Ripple's four-phase post-quantum roadmap for the XRP Ledger."
     },
     {
-     "en": "and a Dilithium key type is merged only into rippled's experimental alphanet branch, not into a release.",
-     "zh": "Dilithium 密钥类型只合并进 rippled 的实验分支 alphanet，没有进入正式版本。",
+     "en": "and a Dilithium key type is merged only into xrpld's experimental alphanet branch, not into a release.",
+     "zh": "Dilithium 密钥类型只合并进 xrpld 的实验分支 alphanet，没有进入正式版本。",
      "url": "https://github.com/XRPLF/rippled/commit/97d1770e895f616bde3470318c41d0c01d0f5688",
      "label": {
-      "en": "rippled commit (alphanet branch)",
-      "zh": "rippled 提交（alphanet 分支）"
+      "en": "xrpld commit (alphanet branch; repository then named rippled)",
+      "zh": "xrpld 提交（alphanet 分支；当时仓库名为 rippled）"
      },
-     "supports": "The commit that adds the Dilithium key type, on the alphanet branch of XRPLF/rippled."
+     "supports": "The commit that adds the Dilithium key type, on the alphanet branch of XRPLF/xrpld (then XRPLF/rippled)."
+    },
+    {
+     "en": "Unmerged draft PRs add Dilithium and UOV.",
+     "zh": "官方仓库里另有两个未合并的草稿 PR 加入 Dilithium 和 UOV 签名。",
+     "url": "https://github.com/XRPLF/xrpld/pull/8815",
+     "label": {
+      "en": "xrpld draft pull requests #8815 and #8825",
+      "zh": "xrpld 草稿 PR #8815 和 #8825"
+     },
+     "supports": "Draft pull requests adding Dilithium and UOV signatures, both unmerged as of the check date."
     }
    ],
    "basis_cite": {
@@ -2059,7 +2071,13 @@
    "agility_note": {
     "en": "Needs an amendment voted by validators; the code is in an experimental branch.",
     "zh": "需通过验证者投票的修正案（amendment）启用；代码还在实验分支里。"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "xrpld pull request #8825 (UOV)",
+     "url": "https://github.com/XRPLF/xrpld/pull/8825"
+    }
+   ]
   },
   {
    "id": "solana",

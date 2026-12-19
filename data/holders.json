@@ -61,12 +61,12 @@
  },
  "xrp-ledger": {
   "today": {
-   "en": "XRP Ledger mainnet has no post-quantum option; an ML-DSA key type exists only on rippled's experimental alphanet branch.",
-   "zh": "XRP Ledger 主网上没有抗量子选项；ML-DSA 密钥类型只在 rippled 的实验分支 alphanet 上。"
+   "en": "XRP Ledger mainnet has no post-quantum option; an ML-DSA key type exists only on xrpld's experimental alphanet branch (xrpld, formerly rippled).",
+   "zh": "XRP Ledger 主网上没有抗量子选项；ML-DSA 密钥类型只在 xrpld（原名 rippled）的实验分支 alphanet 上。"
   },
   "signal": {
-   "en": "Watch for the ML-DSA key type reaching rippled's main development branch, or an XLS standard for it.",
-   "zh": "关注 ML-DSA 密钥类型进入 rippled 主开发分支，或出现对应的 XLS 标准。"
+   "en": "Watch for the ML-DSA key type reaching xrpld's main development branch, or an XLS standard for it.",
+   "zh": "关注 ML-DSA 密钥类型进入 xrpld 主开发分支，或出现对应的 XLS 标准。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet, so no post-quantum step to take now.",

@@ -2,6 +2,13 @@
 
 Each release opens with a short summary; the details follow.
 
+## Unreleased — December 19, 2026
+
+- XRP Ledger: the stage sentence names XRPLF/xrpld (formerly rippled) and the two unmerged draft pull requests for Dilithium and UOV. Stage stays 1. Check date stays 2026-12-18.
+- Scenario sampling (P109): each release picks one chain for every `(category × stage × role × standard_status)` combination and checks the signature table, summary, availability, agility, filters and EN/ZH parity.
+- Browser tests (P105): pull-request CI samples one page of each type for the long share walks; the daily live check walks every sitemap page (`FULL_SHARE=1`).
+- The network-status filter "Not checked in the last 36 hours" now has share words, so that view page can be shared when a check is stale.
+
 ## 0.7.20 — December 18, 2026
 
 **In short**
