@@ -17,10 +17,11 @@ for (const [chain, sections] of [['raqcoin', ['d-sigs', 'd-prog']], ['ethereum',
       await btn.click();
       const fig = page.locator(`#sh-sec-${id} .sp-img`);
       await expect(fig).toHaveAttribute('data-ready', '1', { timeout: 20000 });
-      const r = await page.evaluate(() => ({ cuts: PQCards.cuts, min: PQCards.minFont, floor: PQCards.floor, texts: PQCards.texts.length }));
+      const r = await page.evaluate(() => ({ cuts: PQCards.cuts, min: PQCards.minFont, floor: PQCards.floor, texts: PQCards.texts.length, band: PQCards.band }));
       expect(r.cuts).toEqual([]);
       expect(r.min).toBeGreaterThanOrEqual(r.floor);
       expect(r.texts).toBeGreaterThan(4);
+      expect(r.band, `${id}: empty band`).toBeLessThanOrEqual(0.22);
       await page.keyboard.press('Escape');
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);

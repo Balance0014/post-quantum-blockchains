@@ -96,7 +96,8 @@ class ShareText(unittest.TestCase):
                 self.assertEqual(B.banned_words(p), [], p)
                 self.assertIsNone(STAGE_WORDS.search(p), p)
                 self.assertIsNone(PRAISE.search(p), p)
-                self.assertIsNone(re.search(r'[「」『』【】→#…]|——|\$[A-Z]|https?:', p), 'punctuation, a hashtag, a cashtag or a link in the text: ' + p)
+                bare = re.sub(r'\$[A-Z]{1,6}\b', '', p)
+                self.assertIsNone(re.search(r'[「」『』【】→#…]|——|\$|https?:', bare), 'punctuation, a hashtag, a stray $ or a link in the text: ' + p)
 
     def test_no_gap_and_it_ends_with_the_finger_for_the_link(self):
         for lang, rel, o in self.each():

@@ -416,3 +416,68 @@ def _facts(lang, rel, d, ctx):
 
 
 GRID_MAX = 20  # icons on a card's grid (say.js and cards.js draw no more than fits)
+
+
+ROLE = {
+    'en': {'default': 'Default for new keys', 'selectable': 'Selectable', 'legacy': 'Legacy, still accepted', 'testnet': 'Testnet',
+           'proposed': 'Proposal', 'experimental': 'Experimental branch (off by default)', 'validators': 'Validators only', 'verify': 'Verification only'},
+    'zh': {'default': '新密钥默认', 'selectable': '可选用', 'legacy': '仍被接受', 'testnet': '测试网',
+           'proposed': '提案', 'experimental': '实验分支（默认关闭）', 'validators': '仅验证者', 'verify': '仅验证'},
+}
+
+
+def _dom(u):
+    m = re.match(r'https?://(?:www\.)?([^/]+)', u or '')
+    return m.group(1) if m else ''
+
+
+def _day(d, lang):
+    if not d or len(d) != 10:
+        return d or ''
+    if lang == 'zh':
+        return d
+    months = ('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')
+    return f'{int(d[8:10])} {months[int(d[5:7]) - 1]} {d[:4]}'
+
+
+def chain_mini(v, lang):
+    c = {'id': v['id'], 'n': v['zh_name'] if lang == 'zh' and v.get('zh_name') else v['name'], 's': v['stage'], 'u': use_of(v), 'g': v['category']}
+    if v.get('ticker'):
+        c['k'] = v['ticker']
+    return c
+
+
+def sigs_facts(v, lang):
+    rows = v.get('sig_sets') or []
+    cur = [r for r in rows if r.get('role') != 'legacy']
+    use = cur or rows
+    default = next((r for r in rows if r.get('role') == 'default'), use[0] if use else None)
+    return {'t': 'sigs', 'c': chain_mini(v, lang), 'n': len(use), 'std': sum(1 for r in use if r.get('param_std')),
+            'brk': sum(1 for r in rows if r.get('break')), 'sch': (default or {}).get('scheme') or ''}
+
+
+def prog_facts(v, lang):
+    tl = sorted((t for t in (v.get('timeline') or []) if t.get('date')), key=lambda t: t['date'], reverse=True)
+    full = [t for t in tl if len(t['date']) == 10]
+    return {'t': 'prog', 'c': chain_mini(v, lang), 'n': len(tl), 'd': full[0]['date'] if full else ''}
+
+
+def sigs_rows(v, lang):
+    rows = v.get('sig_sets') or []
+    out = []
+    for r in rows:
+        bits = [ROLE[lang].get(r.get('role'), r.get('role') or '')]
+        if r.get('break'):
+            bits.append(_day(r['break'].get('date'), lang))
+        out.append([f"{r.get('scheme', '')} {r.get('params', '')}".strip(), ' · '.join(x for x in bits if x), _dom(r.get('source'))])
+    return out
+
+
+def prog_rows(v, lang):
+    tl = sorted((t for t in (v.get('timeline') or []) if t.get('date')), key=lambda t: t['date'], reverse=True)
+    return [[_day(t['date'], lang), (t.get('zh') if lang == 'zh' and t.get('zh') else t.get('en')) or '', _dom(t.get('url'))] for t in tl]
+
+
+def scatter_pts(scatter):
+    return [{'id': p['id'], 'name': p['name'], 'fam': p['family'], 'pk': p['pk'], 'sig': p['sig'], 'n': p['n_all'],
+             'ids': [*p['chains']['mainnet'], *p['chains']['proposal'], *p['chains']['testnet']]} for p in scatter['points']]

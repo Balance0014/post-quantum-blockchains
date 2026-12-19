@@ -359,19 +359,32 @@
       const xs = pts.map((p) => p.pk), ys = pts.map((p) => p.sig);
       const xmin = Math.log10(Math.min(...xs) * 0.7), xmax = Math.log10(Math.max(...xs) * 1.4);
       const ymin = Math.log10(Math.min(...ys) * 0.7), ymax = Math.log10(Math.max(...ys) * 1.4);
-      const X = (v) => B.X + (Math.log10(v) - xmin) / (xmax - xmin) * B.W;
-      const Y = (v) => B.Y + B.H - (Math.log10(v) - ymin) / (ymax - ymin) * B.H;
+      const Lx = 124, By = 70, Ty = 10, Rx = 16, PW = B.W - Lx - Rx, PH = B.H - Ty - By;
+      const X = (v) => B.X + Lx + (Math.log10(v) - xmin) / (xmax - xmin) * PW;
+      const Y = (v) => B.Y + Ty + PH - (Math.log10(v) - ymin) / (ymax - ymin) * PH;
       const COL = { "lattice-based": "#6ea8ff", "hash-based": "#ffb066", multivariate: "#54e0a0", classical: "#a19db8" };
-      x.strokeStyle = "#3a3658"; x.lineWidth = 1;
-      x.beginPath(); x.moveTo(B.X, B.Y); x.lineTo(B.X, B.Y + B.H); x.lineTo(B.X + B.W, B.Y + B.H); x.stroke();
+      const ticks = (lo, hi) => { const a = Math.ceil(lo), b = Math.floor(hi), o = []; for (let e = a; e <= b; e++) o.push(10 ** e); return o; };
+      const lab = (v) => v >= 1e6 ? (v / 1e6) + "M" : v >= 1e3 ? (v / 1e3) + "k" : String(v);
+      x.lineWidth = 1; x.strokeStyle = "rgba(255,255,255,0.12)";
+      for (const v of ticks(xmin, xmax)) { const px = X(v); x.beginPath(); x.moveTo(px, B.Y + Ty); x.lineTo(px, B.Y + Ty + PH); x.stroke(); }
+      for (const v of ticks(ymin, ymax)) { const py = Y(v); x.beginPath(); x.moveTo(B.X + Lx, py); x.lineTo(B.X + Lx + PW, py); x.stroke(); }
+      x.strokeStyle = "rgba(255,255,255,0.38)"; x.lineWidth = 1.5;
+      x.beginPath(); x.moveTo(B.X + Lx, B.Y + Ty); x.lineTo(B.X + Lx, B.Y + Ty + PH); x.lineTo(B.X + Lx + PW, B.Y + Ty + PH); x.stroke();
+      x.lineWidth = 1.25;
+      for (const v of ticks(xmin, xmax)) { const px = X(v); x.beginPath(); x.moveTo(px, B.Y + Ty + PH); x.lineTo(px, B.Y + Ty + PH + 6); x.stroke(); }
+      for (const v of ticks(ymin, ymax)) { const py = Y(v); x.beginPath(); x.moveTo(B.X + Lx - 6, py); x.lineTo(B.X + Lx, py); x.stroke(); }
+      fnt(x, 500, Math.max(fl, 24)); x.fillStyle = "#cbd5e1"; x.textAlign = "center";
+      for (const v of ticks(xmin, xmax)) text(x, lab(v), X(v), B.Y + Ty + PH + 26);
+      x.textAlign = "right";
+      for (const v of ticks(ymin, ymax)) text(x, lab(v), B.X + Lx - 10, Y(v) + 7);
+      x.textAlign = "left";
+      fnt(x, 600, Math.max(fl, 24)); x.fillStyle = C.ink; x.textAlign = "center";
+      text(x, zh() ? "公钥（字节）" : "Public key (bytes)", B.X + Lx + PW / 2, B.Y + B.H - 4);
+      x.save(); x.translate(B.X + 18, B.Y + Ty + PH / 2); x.rotate(-Math.PI / 2); text(x, zh() ? "签名（字节）" : "Signature (bytes)", 0, 0); x.restore();
+      x.textAlign = "left";
       for (const p of pts) {
-        const r = Math.max(8, 6 + Math.sqrt(Math.max(p.n || 0, 1)) * 2.4);
+        const r = Math.max(6, 5 + Math.sqrt(Math.max(p.n || 0, 1)) * 1.6);
         x.fillStyle = COL[p.fam] || "#a19db8"; x.beginPath(); x.arc(X(p.pk), Y(p.sig), r, 0, 7); x.fill();
-        const ids = (p.ids || []).slice();
-        if (ids.includes("raqcoin")) { ids.splice(ids.indexOf("raqcoin"), 1); ids.unshift("raqcoin"); }
-        const show = ids.slice(0, 3), extra = ids.length - show.length;
-        show.forEach((id, i) => mark(x, id, X(p.pk) - 10 + i * 8, Y(p.sig) - r - 18, 16, true));
-        if (extra > 0) { fnt(x, 700, Math.max(fl, 18)); x.fillStyle = C.ink; text(x, `+${extra}`, X(p.pk) + 16, Y(p.sig) - r - 4); }
       }
       return true;
     },
@@ -397,33 +410,88 @@
     CUTS.push(`address: ${path}`);
   }
   const sizesFrom = (a, b, d) => { const o = []; for (let p = a; p >= b; p -= d) o.push(p); return o; };
-  /* a chain page's own section as an image (12-18): the chain, the section's title, its rows (as many of the latest as fit, then
-     "and N earlier"), each row's source domain, the data date and the site address with the maker's name. Dark or light by the page's theme. */
+  /* a chain page's own section as an image: gold-standard card (headline, one line, a figure that fills the canvas). Dark theme only. */
   function rowsCard(x, W, H, job) {
-    const R = job.rows, pad = 60, CW = W - pad * 2, fl = floorOf(W), th = document.documentElement.getAttribute("data-theme"), light = th ? th === "light" : !matchMedia("(prefers-color-scheme: dark)").matches;
-    const P = light ? { bg: "#f7f6fc", ink: "#1b1930", ink2: "#46435f", label: "#625f80", line: "#d6d3e8", foot: "#5a5775" } : { bg: C.bg, ink: C.ink, ink2: C.ink2, label: C.label, line: "#2b2842", foot: C.foot };
-    x.fillStyle = P.bg; x.fillRect(0, 0, W, H);
-    const keep = C.foot; C.foot = P.foot; foot(x, W, H, pad, job.path); C.foot = keep;
-    mark(x, R.chain, pad, 44, 64, false); fnt(x, 700, 40, -0.4); x.fillStyle = P.ink; text(x, R.name, pad + 82, 78);
-    fnt(x, 500, 28); x.fillStyle = P.label; text(x, R.title, pad + 82, 110);
-    const en = !zh(), px = fl, lh = Math.round(px * 1.32), c1 = Math.round(CW * 0.2), c3 = Math.round(CW * 0.2), c2 = CW - c1 - c3 - 36, top = 150, bottom = H - 150;
-    const lines = (t, w, wt) => { fnt(x, wt, px); return wrap(x, t, w); };
-    const rows = R.rows.map(([a, b, d]) => ({ a: lines(a, c1, 700), b: lines(b, c2, 500), d: lines(d, c3, 500) }));
-    const hOf = (r) => Math.max(r.a.length, r.b.length, r.d.length) * lh + 14, tail = (n) => (en ? `and ${n} earlier` : `另有更早的 ${n} 条`);
-    let used = 0, n = 0; for (const r of rows) { const more = rows.length - n - 1, need = hOf(r) + (more ? lh + 10 : 0); if (used + need > bottom - top && n) break; used += hOf(r); n++; if (used > bottom - top) break; }
-    let y = top; x.strokeStyle = P.line; x.lineWidth = 1;
-    for (const r of rows.slice(0, n)) {
-      x.beginPath(); x.moveTo(pad, y); x.lineTo(W - pad, y); x.stroke();
-      const col = (ls, X, wt, fill) => { fnt(x, wt, px); x.fillStyle = fill; ls.forEach((l, i) => text(x, l, X, y + 12 + px + i * lh - 4)); };
-      col(r.a, pad, 700, P.ink); col(r.b, pad + c1 + 18, 500, P.ink2); col(r.d, W - pad - c3, 500, P.label); y += hOf(r);
+    const R = job.rows, pad = 60, CW = W - pad * 2, fl = floorOf(W), en = !zh();
+    x.fillStyle = C.bg; x.fillRect(0, 0, W, H);
+    foot(x, W, H, pad, job.path);
+    const o = job.f ? PQSay.of(job.f) : null, tone = (o && o.tone) || "v", col = TONE[tone][0];
+    mark(x, R.chain, pad, 40, 64, false);
+    fnt(x, 700, 36, -0.4); x.fillStyle = C.ink; text(x, R.name, pad + 80, 68);
+    const tk = R.ticker && R.ticker.length <= 6 && R.ticker.toUpperCase() !== String(R.name).toUpperCase() ? "$" + R.ticker.toUpperCase() : "";
+    fnt(x, 500, 24); x.fillStyle = C.label; text(x, [tk, R.title].filter(Boolean).join(" · "), pad + 80, 98);
+    let y = 128;
+    if (o) {
+      const hs = (m, px) => ({ wt: en ? 700 : 900, px, sp: en ? -px * 0.025 : 0, fill: m === "[" ? col : C.ink, keep: m === "[" });
+      const h = fitText(x, o.h, CW, [48, 44, 40, 36], en ? 1.1 : 1.24, 3, 130, hs);
+      if (!h) CUTS.push(PQSay.plain(o.h)); else { drawLines(x, h.ls, pad, y + h.px * 0.9, h.lh); y += h.h + 10; }
+      const sub = Array.isArray(o.sub) ? o.sub[0] : o.sub;
+      if (sub) { fnt(x, 500, 28); x.fillStyle = C.ink2; const ls = wrap(x, PQSay.plain(sub), CW); ls.slice(0, 2).forEach((l, i) => text(x, l, pad, y + 28 + i * 36)); y += Math.min(ls.length, 2) * 36 + 8; }
     }
-    if (n < rows.length) { fnt(x, 500, px); x.fillStyle = P.label; text(x, tail(rows.length - n), pad, y + 8 + px); }
-    fnt(x, 500, px); x.fillStyle = P.label; text(x, `${en ? "Data" : "数据"} ${R.date} · @balance0014`, pad, H - 100);
-    if (n < 1 && rows.length) CUTS.push("rows: nothing fits");
+    const tiles = R.kind === "sigs"
+      ? [[String(R.n || (R.rows || []).length), en ? "parameter sets" : "组参数"], [String(R.std || 0), en ? "standard" : "标准参数"], [String(R.brk || 0), en ? "published breaks" : "公开攻破"]]
+      : [[String(R.n || (R.rows || []).length), en ? "dated steps" : "步进展"], [R.d ? String(R.d) : "—", en ? "latest step" : "最近一步"]];
+    const gap = 16, tw = (CW - gap * (tiles.length - 1)) / tiles.length, th = 92;
+    tiles.forEach(([n, lab], i) => {
+      const X = pad + i * (tw + gap); x.fillStyle = C.tile; rr(x, X, y, tw, th, 12); x.fill();
+      fnt(x, 700, 36); x.fillStyle = col; text(x, n, X + 18, y + 46);
+      fnt(x, 500, 24); x.fillStyle = C.label; text(x, lab, X + 18, y + 76);
+    });
+    y += th + 20;
+    const scrub = (s) => String(s || "").replace(/抗量子安全/g, "抗量子").replace(/原生抗量子/g, "抗量子").replace(/阶段\s*\d/g, "").replace(/\bstages?\s*\d\b/gi, "").replace(/\bmainnet default\b/gi, "default").replace(/\bpost-quantum native\b/gi, "post-quantum").replace(/\b(?:safe|secure)\b/gi, "").replace(/安全/g, "").replace(/\s{2,}/g, " ").trim();
+    const bottom = H - 100, rows = (R.rows || []).map(([a, b, d]) => [scrub(a), scrub(b), scrub(d)]), room = Math.max(80, bottom - y);
+    const show = Math.max(1, Math.min(rows.length, 5, Math.floor(room / 52)));
+    const rh = Math.max(52, Math.floor((room - (show < rows.length ? 28 : 0)) / show));
+    for (let i = 0; i < show; i++) {
+      const [a, b, d] = rows[i], Y = y + i * rh, boxH = rh - 10;
+      x.fillStyle = i % 2 ? C.dark : C.tile; rr(x, pad, Y, CW, boxH, 10); x.fill();
+      fnt(x, 700, 24); x.fillStyle = C.ink; const left = wrap(x, a, CW * 0.46).slice(0, boxH > 70 ? 2 : 1);
+      fnt(x, 500, 24); const mid = wrap(x, b, CW * 0.32).slice(0, boxH > 70 ? 2 : 1);
+      const lines = Math.max(left.length, mid.length), ty0 = Y + Math.round((boxH - lines * 28) / 2) + 22;
+      fnt(x, 700, 24); x.fillStyle = C.ink; left.forEach((l, k) => text(x, l, pad + 18, ty0 + k * 28));
+      fnt(x, 500, 24); x.fillStyle = C.ink2; mid.forEach((l, k) => text(x, l, pad + CW * 0.48, ty0 + k * 28));
+      if (d) { fnt(x, 500, 24); x.fillStyle = C.label; x.textAlign = "right"; text(x, d, pad + CW - 18, ty0); x.textAlign = "left"; }
+    }
+    if (show < rows.length) { fnt(x, 500, 24); x.fillStyle = C.label; text(x, en ? `and ${rows.length - show} more` : `另有 ${rows.length - show} 条`, pad, y + show * rh + 18); }
+    if (!rows.length) CUTS.push("rows: nothing fits");
+  }
+  function markCard(x, W, H) {
+    x.save(); x.globalAlpha = 0.06; x.fillStyle = "#ffffff"; x.textAlign = "center"; x.textBaseline = "middle";
+    x.font = `700 ${Math.max(20, Math.round(W / 40))}px ${FONT}`;
+    x.fillText("@balance0014 · post-quantum-blockchains", W / 2, H * 0.46);
+    x.restore(); x.textAlign = "left"; x.textBaseline = "alphabetic";
+  }
+  function scatterCard(x, W, H, job, o) {
+    const en = !zh(), sq = H >= W, pad = sq ? 64 : 56, CW = W - pad * 2, fl = floorOf(W), col = TONE[o.tone][0];
+    x.fillStyle = C.bg; x.fillRect(0, 0, W, H);
+    foot(x, W, H, pad, job.path);
+    const hs = (m, px) => ({ wt: en ? 700 : 900, px, sp: en ? -px * 0.025 : 0, fill: m === "[" ? col : C.ink, keep: m === "[" });
+    let y = sq ? 52 : 36, h = null;
+    for (const px of sizesFrom(sq ? 52 : 48, fl + 4, 2)) { h = fitText(x, o.h, CW, [px], en ? 1.08 : 1.16, 1, 64, hs); if (h) break; }
+    if (!h) { CUTS.push(PQSay.plain(o.h)); return; }
+    drawLines(x, h.ls, pad, y + h.px * 0.92, h.lh); y += h.h + 8;
+    const sub = Array.isArray(o.sub) ? o.sub[0] : o.sub;
+    const COL = { "lattice-based": "#6ea8ff", "hash-based": "#ffb066", multivariate: "#54e0a0", classical: "#a19db8" };
+    const FAM = zh() ? { "lattice-based": "格密码", "hash-based": "哈希签名", multivariate: "多变量", classical: "传统对照" } : { "lattice-based": "Lattice", "hash-based": "Hash-based", multivariate: "Multivariate", classical: "Classical" };
+    const subPx = Math.max(fl, 26), legPx = Math.max(fl, 24);
+    fnt(x, 500, legPx); let legW = 0; for (const k of Object.keys(COL)) legW += 18 + x.measureText(FAM[k]).width + 22;
+    const line = sub ? PQSay.plain(sub) : "";
+    fnt(x, 500, subPx); const subW = line ? x.measureText(line).width : 0;
+    const oneRow = line && subW + 28 + legW <= CW;
+    if (line) { fnt(x, 500, subPx); x.fillStyle = C.ink2; text(x, line, pad, y + 24); }
+    let lx = oneRow ? pad + CW - legW : pad;
+    if (!oneRow && line) y += 32;
+    fnt(x, 500, legPx);
+    for (const k of Object.keys(COL)) { x.fillStyle = COL[k]; x.beginPath(); x.arc(lx + 7, y + 10, 7, 0, 7); x.fill(); x.fillStyle = C.ink2; text(x, FAM[k], lx + 18, y + 16); lx += 18 + x.measureText(FAM[k]).width + 22; }
+    y += 30;
+    const bottom = H - (sq ? 110 : 96), want = Math.round(H * 0.54), top = Math.max(y + 6, Math.round(H * 0.27));
+    const figH = Math.min(bottom - top, Math.max(want, bottom - top));
+    FIG.scatter(x, { X: pad, Y: bottom - figH, W: CW, H: figH }, o.fig, o.tone, fl);
   }
   function card(x, W, H, job) {
     if (job.rows) return rowsCard(x, W, H, job);
-    const o = PQSay.of(job.f), tone = o.tone, en = !zh(), sq = H >= W, pad = sq ? 64 : 60, CW = W - pad * 2, fl = floorOf(W), eco = o.fig.k === "eco", bottom = H - (eco ? (sq ? 104 : 94) : sq ? 118 : 104);
+    const o = PQSay.of(job.f); if (o.fig && o.fig.k === "scatter") return scatterCard(x, W, H, job, o);
+    const tone = o.tone, en = !zh(), sq = H >= W, pad = sq ? 64 : 60, CW = W - pad * 2, fl = floorOf(W), eco = o.fig.k === "eco", bottom = H - (eco ? (sq ? 104 : 94) : sq ? 118 : 104);
     x.fillStyle = C.bg; x.fillRect(0, 0, W, H);
     foot(x, W, H, pad, job.path);
     let top = sq ? 72 : 52;
@@ -543,7 +611,8 @@
     /* no text of ours names our own stages or says "safe" (say.js, JARGON), and none is under the smallest size */
     const bad = TEXTS.filter((t) => t !== (FOOT && FOOT.text) && PQSay.JARGON.test(t)).map((t) => `site wording: ${t}`);
     if (MIN < floorOf(W)) bad.push(`text at ${MIN}px, under ${floorOf(W)}px`);
-    Object.assign(api, { minFont: MIN, floor: floorOf(W), cuts: [...CUTS, ...bad], band: band(x, W, H), texts: TEXTS, foot: FOOT, eco: ECO });
+    const empty = band(x, W, H); markCard(x, W, H);
+    Object.assign(api, { minFont: MIN, floor: floorOf(W), cuts: [...CUTS, ...bad], band: empty, texts: TEXTS, foot: FOOT, eco: ECO });
     return cv;
   }
   const api = window.PQCards = { fontWait: 3000, minFont: 0, floor: 24, cuts: [], band: 0, texts: [], foot: null, draw, SIZES, colors: { ...C, TONE }, wrapAt: (t, maxW, px = 22) => { const c = document.createElement("canvas").getContext("2d"); c.font = `500 ${px}px ${FONT}`; return wrap(c, t, maxW); },

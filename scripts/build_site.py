@@ -3209,6 +3209,82 @@ def main():
         tp.close()
         zh_errors += [f'{lang}/{rel}: banned word "{w}"' for w in banned_words(' '.join(tp.out))]
 
+    # Dedicated share addresses for a chain section or the signature-size chart: X strips a #fragment, so the
+    # preview image has to live on a crawlable path. The page names that image, then the browser opens the section.
+    def write_share(lang, rel, title, desc, canon_rel, image_rel, dest_hash, alt):
+        t = TEXT[lang]
+        to = path_for(lang, canon_rel) + dest_hash
+        canon = ORIGIN + path_for(lang, canon_rel)
+        img = ORIGIN + base + image_rel
+        page = (
+            f'<!doctype html><html lang="{"zh-Hans" if lang == "zh" else "en"}"><head><meta charset="utf-8">'
+            f'<meta name="viewport" content="width=device-width, initial-scale=1">'
+            f'<title>{esc(title)}</title><meta name="description" content="{esc(desc)}">'
+            f'<meta name="robots" content="noindex, follow"><link rel="canonical" href="{canon}">'
+            f'<meta property="og:type" content="website"><meta property="og:site_name" content="{esc(t["brand"])}">'
+            f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">'
+            f'<meta property="og:url" content="{ORIGIN + path_for(lang, rel)}"><meta property="og:locale" content="{t["og_locale"]}">'
+            f'<meta property="og:image" content="{img}"><meta property="og:image:type" content="image/png">'
+            f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+            f'<meta property="og:image:alt" content="{esc(alt)}">'
+            f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}">'
+            f'<meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{img}">'
+            f'<meta name="twitter:image:alt" content="{esc(alt)}">'
+            f'<script>location.replace({json.dumps(to)});</script></head>'
+            f'<body><p>{esc(desc)}</p><p><a href="{esc(to)}">{esc(title)}</a></p>'
+            f'<footer class="site"><p>{esc(embeds.CREDIT_ZH if lang == "zh" else embeds.CREDIT_EN)}</p></footer></body></html>\n'
+        )
+        dest = out / ('zh' if lang == 'zh' else '') / rel / 'index.html'
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(add_csp(page, args.analytics), encoding='utf-8')
+        if lang == 'zh':
+            zh_errors.extend(f'zh/{rel}: {e}' for e in zh_punctuation_errors(page))
+
+    share_jobs = []
+    scatter = None
+    if people:
+        import sig_scatter
+        scatter = sig_scatter.payload()
+    for lang in ('en', 'zh'):
+        t = TEXT[lang]
+        for v in views + watch:
+            nm = v['zh_name'] if lang == 'zh' and v.get('zh_name') else v['name']
+            if v.get('sig_sets'):
+                rel = f"chains/{v['id']}/share/sigs/"
+                f = S.sigs_facts(v, lang)
+                title = f"{nm} · {t.get('sigs_h', 'Signature algorithms' if lang == 'en' else '签名算法明细')}"
+                desc = (f"{nm}{' ' if nm[-1].isascii() else ''}的签名算法明细：每组参数、标准情况和出处。" if lang == 'zh' else f"{nm} signature algorithms: each parameter set, whether it is standard, and the source.")
+                write_share(lang, rel, title, desc, f"chains/{v['id']}/", f"og/{lang}/{S.og_rel(rel)}", '#d-sigs', desc)
+                share_jobs.append({'lang': lang, 'rel': rel, 'file': f"og/{lang}/{S.og_rel(rel)}",
+                                   'job': {'kind': 'rows', 'size': 'og', 'path': rel, 'f': f,
+                                           'rows': {'chain': v['id'], 'name': nm, 'ticker': v.get('ticker'), 'title': '签名算法明细' if lang == 'zh' else 'Signature algorithms',
+                                                    'date': checked, 'kind': 'sigs', 'n': f['n'], 'std': f['std'], 'brk': f['brk'], 'sch': f['sch'],
+                                                    'rows': S.sigs_rows(v, lang)}}})
+            dated = [m for m in (v.get('timeline') or []) if m.get('date')]
+            if dated:
+                rel = f"chains/{v['id']}/share/progress/"
+                f = S.prog_facts(v, lang)
+                title = f"{nm} · {t.get('d_prog_h', 'Progress' if lang == 'en' else '进展')}"
+                desc = (f"{nm}{' ' if nm[-1].isascii() else ''}的抗量子进展：按日期记下的每一步和出处。" if lang == 'zh' else f"{nm} progress on quantum resistance: each dated step and its source.")
+                write_share(lang, rel, title, desc, f"chains/{v['id']}/", f"og/{lang}/{S.og_rel(rel)}", '#d-prog', desc)
+                share_jobs.append({'lang': lang, 'rel': rel, 'file': f"og/{lang}/{S.og_rel(rel)}",
+                                   'job': {'kind': 'rows', 'size': 'og', 'path': rel, 'f': f,
+                                           'rows': {'chain': v['id'], 'name': nm, 'ticker': v.get('ticker'), 'title': '进展' if lang == 'zh' else 'Progress',
+                                                    'date': checked, 'kind': 'prog', 'n': f['n'], 'd': f['d'],
+                                                    'rows': S.prog_rows(v, lang)}}})
+        if scatter:
+            rel = 'designers/share/sizes/'
+            title = '公钥和签名有多大' if lang == 'zh' else 'How large are the public key and the signature'
+            desc = ('每组参数的公钥和签名字节数，画在一张图上。' if lang == 'zh' else 'Public-key and signature sizes of each parameter set, on one chart.')
+            write_share(lang, rel, title, desc, 'designers/', f"og/{lang}/{S.og_rel(rel)}", '#sig-sizes', desc)
+            share_jobs.append({'lang': lang, 'rel': rel, 'file': f"og/{lang}/{S.og_rel(rel)}",
+                               'job': {'kind': 'scatter', 'size': 'og', 'path': rel, 'f': {'t': 'scatter', 'n': scatter['n'], 'pts': S.scatter_pts(scatter)}}})
+    og_jobs += share_jobs
+    og_files = {j['file'] for j in og_jobs}
+    og_copies = OGP.copies(OGP.load(), {f for f in og_files if not f.startswith('flash/')})
+    og_files |= {dst for dst, _ in og_copies}
+    (out / 'og' / 'jobs.json').write_text(json.dumps({'jobs': og_jobs, 'copies': og_copies}, ensure_ascii=False), encoding='utf-8')
+
     # 404 page (GitHub Pages serves /404.html for any missing path): the site header, a search that opens the table
     # filtered by the missing path's last word, and links back. Absolute links: it is served at any depth. It holds both
     # languages but shows one: Chinese under /zh/, English elsewhere (English when scripts are off).
