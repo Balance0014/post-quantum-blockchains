@@ -262,14 +262,49 @@ const NO_SHARE = {
   'make/': 'the image maker: what it makes is shared as the image and its ready text, which carry their own links',
   'fix/': 'the correction form: a form to fill in, not a page to pass on',
 };
-test('Every page in the sitemap has "Share" after its title and lede, in one button style, except the maker and the correction form (专页 12-10)', async ({ page, request, lang, browserName, isMobile }) => {
-  test.skip(browserName !== 'chromium' || isMobile, 'one pass per language: the menu is the same markup on every engine and size, tested there by the other share tests');
-  test.setTimeout(480000);
+// P105: walking every sitemap page in one test ran 4.4 min on CI and then lost the page (ERR_ABORTED). Pull-request CI
+// samples one page of each type; the daily full check sets FULL_SHARE=1 and walks every page, in six parts so no part
+// approaches the old 4-minute wall. Local runs without CI still walk every page.
+const SHARE_PARTS = 6;
+const fullShare = () => process.env.FULL_SHARE === '1' || !process.env.CI;
+const pageType = (p) => {
+  const s = p.replace(/^zh\//, '');
+  if (!s) return 'home';
+  if (s.startsWith('chains/')) return 'chain';
+  if (s === 'designers/' || s.startsWith('designers/')) return s === 'designers/' ? 'designers' : 'designer';
+  if (s.startsWith('compare/')) return 'compare';
+  if (s.startsWith('view/')) return 'view';
+  if (s.startsWith('changes/')) return 'changes';
+  return s.split('/')[0] || 'home';
+};
+const sampleByType = (paths) => {
+  const seen = new Map();
+  for (const p of paths) {
+    const t = pageType(p);
+    if (!seen.has(t)) seen.set(t, p);
+  }
+  return [...seen.values()];
+};
+const sitemapPaths = async (request, lang) => {
   const xml = (await (await request.get('sitemap.xml')).text()) + (await (await request.get('sitemap-designers.xml')).text());
-  const paths = [...xml.matchAll(/<loc>[^<]*?\/post-quantum-blockchains\/([^<]*)<\/loc>/g)].map((m) => m[1])
+  return [...xml.matchAll(/<loc>[^<]*?\/post-quantum-blockchains\/([^<]*)<\/loc>/g)].map((m) => m[1])
     .filter((p) => (lang === 'zh') === p.startsWith('zh/') || (lang === 'zh' && p === 'zh/'));
+};
+
+for (let part = 0; part < SHARE_PARTS; part++) {
+test(`Every page in the sitemap has "Share" after its title and lede, in one button style, except the maker and the correction form (专页 12-10) (${part + 1}/${SHARE_PARTS})`, async ({ page, request, lang, browserName, isMobile }) => {
+  test.skip(browserName !== 'chromium' || isMobile, 'one pass per language: the menu is the same markup on every engine and size, tested there by the other share tests');
+  test.setTimeout(180000);
+  let paths = await sitemapPaths(request, lang);
   expect(paths.length).toBeGreaterThan(100);
   paths.push(`${lang === 'zh' ? 'zh/' : ''}view/?c=btc,eth,sol`); // a picked overview is not in the sitemap; its buttons were the ones that differed
+  if (!fullShare()) {
+    test.skip(part > 0, 'PR CI samples one page of each type in the first part; FULL_SHARE=1 walks every page');
+    paths = sampleByType(paths);
+  } else {
+    paths = paths.filter((_, i) => i % SHARE_PARTS === part);
+  }
+  expect(paths.length, 'this part has pages').toBeGreaterThan(0);
   const missing = [], said = new Map();
   for (const p of paths) {
     if (p.replace(/^zh\//, '') in NO_SHARE) continue;
@@ -301,6 +336,7 @@ test('Every page in the sitemap has "Share" after its title and lede, in one but
   }
   expect(missing).toEqual([]);
 });
+}
 
 // 0.7.6 (专页 12-10): every chart on the home and milestones pages offers itself as an image, PNG and SVG: the archived
 // original of the current data version, in the page's language, with our credit and its chart ID printed on it
@@ -611,15 +647,25 @@ test.describe('One Share button and one panel (0.7.13)', () => {
 // 0.7.13: the words of an image and of the text that goes with it are one thing. The link image of a page is drawn from the page's own
 // facts (D.sf); the image maker (/make/) works the same facts out again in the browser from the page's data. For every chain page,
 // every designer's page and the official page, in both languages, the two must say the same headline, supporting line and text.
-test('The facts behind a page\'s image and behind its text are identical on every chain page, designer page and the official page, in both languages (0.7.13)', async ({ page, request, lang, browserName, isMobile }) => {
+for (let part = 0; part < SHARE_PARTS; part++) {
+test(`The facts behind a page's image and behind its text are identical on every chain page, designer page and the official page, in both languages (0.7.13) (${part + 1}/${SHARE_PARTS})`, async ({ page, request, lang, browserName, isMobile }) => {
   test.skip(browserName !== 'chromium' || isMobile, 'one pass per language');
-  test.setTimeout(480000);
+  test.setTimeout(180000);
   await page.goto(lang === 'zh' ? 'zh/make/' : 'make/');
   await expect(page.locator('#mk-dl')).toBeEnabled({ timeout: 20000 });
   const pre = lang === 'zh' ? 'zh/' : '';
-  const jobs = await page.evaluate(() => [['official/', 'k=gov'], ...D.chains.map((c) => [`chains/${c.id}/`, `k=chain&c=${c.id}`]), ...D.dz.map((d) => [`designers/${d[2]}/`, `k=designer&p=${d[2]}`])]);
+  let jobs = await page.evaluate(() => [['official/', 'k=gov'], ...D.chains.map((c) => [`chains/${c.id}/`, `k=chain&c=${c.id}`]), ...D.dz.map((d) => [`designers/${d[2]}/`, `k=designer&p=${d[2]}`])]);
   expect(jobs.length).toBeGreaterThan(200);
   const names = await page.evaluate(() => D.dz.map((d) => [d[0], d[2]])), bad = [];
+  if (!fullShare()) {
+    test.skip(part > 0, 'PR CI samples by page type in the first part; FULL_SHARE=1 walks every page');
+    const chains = jobs.filter(([rel]) => rel.startsWith('chains/'));
+    const designers = jobs.filter(([rel]) => rel.startsWith('designers/'));
+    jobs = [jobs[0], chains[0], chains[Math.floor(chains.length / 2)], chains[chains.length - 1], designers[0], designers[designers.length - 1]].filter(Boolean);
+  } else {
+    jobs = jobs.filter((_, i) => i % SHARE_PARTS === part);
+  }
+  expect(jobs.length, 'this part has pages').toBeGreaterThan(0);
   for (const [rel, qs] of jobs) {
     const html = await (await request.get(pre + rel)).text(), i = html.indexOf('"sf":');
     let d = 0, j = html.indexOf('{', i); const k0 = j;
@@ -628,35 +674,40 @@ test('The facts behind a page\'s image and behind its text are identical on ever
     const [a, b] = await page.evaluate(([sf, qs]) => { const w = (f) => { const o = PQSay.of(f); return JSON.stringify([o.big || null, o.h, o.sub || null, o.t || null, o.post]); }; return [w(sf), w(PQMK.job(qs).f)]; }, [sf, qs]);
     if (a !== b) bad.push(`${pre}${rel}: the page's image says ${a} but the image maker and its text say ${b}`);
   }
-  // the same designers found by name on /designers/: the Share button of a search hit says what that designer's own page says
-  await page.goto(pre + 'designers/');
-  let hitsChecked = 0;
-  for (const [name, slug] of names) {
-    await page.fill('#dzq-i', name); await page.keyboard.press('Enter');
-    const hit = page.locator(`#dz-res li:has(a[href$="/designers/${slug}/"]) [data-t]`).first();
-    await expect(page.locator('#dz-res li').first()).toBeVisible();
-    if (!(await hit.count())) continue; // a name many people share lists only the first ten hits; this one is not among them
-    const [t, want] = await Promise.all([hit.getAttribute('data-t'), request.get(pre + `designers/${slug}/`).then((r) => r.text()).then((h) => { const i = h.indexOf('"sf":'); let d = 0, j = h.indexOf('{', i); const k0 = j; for (; j < h.length; j++) { if (h[j] === '{') d++; else if (h[j] === '}' && --d === 0) break; } return JSON.parse(h.slice(k0, j + 1)); })]);
-    const said = await page.evaluate((sf) => PQSay.of(sf).post, want);
-    hitsChecked++;
-    if (t !== said) bad.push(`${pre}designers/ search for ${name}: the hit's text says ${JSON.stringify(t.split('\n')[0])} but the designer's page says ${JSON.stringify(said.split('\n')[0])}`);
+  // designer search hits and home-list filters: first part only (they are not page walks)
+  let hitsChecked = 0, viewsChecked = 0;
+  if (part === 0) {
+    await page.goto(pre + 'designers/');
+    const sampleNames = fullShare() ? names : names.slice(0, 8);
+    for (const [name, slug] of sampleNames) {
+      await page.fill('#dzq-i', name); await page.keyboard.press('Enter');
+      const hit = page.locator(`#dz-res li:has(a[href$="/designers/${slug}/"]) [data-t]`).first();
+      await expect(page.locator('#dz-res li').first()).toBeVisible();
+      if (!(await hit.count())) continue; // a name many people share lists only the first ten hits; this one is not among them
+      const [t, want] = await Promise.all([hit.getAttribute('data-t'), request.get(pre + `designers/${slug}/`).then((r) => r.text()).then((h) => { const i = h.indexOf('"sf":'); let d = 0, j = h.indexOf('{', i); const k0 = j; for (; j < h.length; j++) { if (h[j] === '{') d++; else if (h[j] === '}' && --d === 0) break; } return JSON.parse(h.slice(k0, j + 1)); })]);
+      const said = await page.evaluate((sf) => PQSay.of(sf).post, want);
+      hitsChecked++;
+      if (t !== said) bad.push(`${pre}designers/ search for ${name}: the hit's text says ${JSON.stringify(t.split('\n')[0])} but the designer's page says ${JSON.stringify(said.split('\n')[0])}`);
+    }
+    if (fullShare()) expect(hitsChecked).toBeGreaterThan(100);
+    await page.goto(pre);
+    const views = await page.evaluate(() => viewIndex().filter((v) => v.k !== 'top').map((v) => [v.k, v.v, v.slug]));
+    expect(views.length).toBeGreaterThan(30);
+    const sampleViews = fullShare() ? views : views.slice(0, 6);
+    for (const [k, v, slug] of sampleViews) {
+      await page.goto('about:blank');
+      await page.goto(`${pre}#chains?${k}=${encodeURIComponent(v)}`);
+      const o = await page.evaluate(() => { const t = tableShareOpts(); return { say: t.say, url: t.url }; });
+      const h = await (await request.get(`${pre}view/${slug}/`)).text(), i = h.indexOf('"sf":'); let d = 0, j = h.indexOf('{', i); const k0 = j;
+      for (; j < h.length; j++) { if (h[j] === '{') d++; else if (h[j] === '}' && --d === 0) break; }
+      const said = await page.evaluate((sf) => PQSay.of(sf).post, JSON.parse(h.slice(k0, j + 1)));
+      viewsChecked++;
+      if (o.say !== said || !o.url.endsWith(`/view/${slug}/`)) bad.push(`${pre}#chains?${k}=${v}: the list's Share says ${JSON.stringify((o.say || '').split('\n')[0])} for ${o.url}, /view/${slug}/ says ${JSON.stringify(said.split('\n')[0])}`);
+    }
   }
-  expect(hitsChecked).toBeGreaterThan(100);
-  // the home list with one filter on shares that filter's own page: same words as /view/<filter>/ says about itself
-  await page.goto(pre);
-  const views = await page.evaluate(() => viewIndex().filter((v) => v.k !== 'top').map((v) => [v.k, v.v, v.slug]));
-  expect(views.length).toBeGreaterThan(30);
-  for (const [k, v, slug] of views) {
-    await page.goto('about:blank');
-    await page.goto(`${pre}#chains?${k}=${encodeURIComponent(v)}`);
-    const o = await page.evaluate(() => { const t = tableShareOpts(); return { say: t.say, url: t.url }; });
-    const h = await (await request.get(`${pre}view/${slug}/`)).text(), i = h.indexOf('"sf":'); let d = 0, j = h.indexOf('{', i); const k0 = j;
-    for (; j < h.length; j++) { if (h[j] === '{') d++; else if (h[j] === '}' && --d === 0) break; }
-    const said = await page.evaluate((sf) => PQSay.of(sf).post, JSON.parse(h.slice(k0, j + 1)));
-    if (o.say !== said || !o.url.endsWith(`/view/${slug}/`)) bad.push(`${pre}#chains?${k}=${v}: the list's Share says ${JSON.stringify((o.say || '').split('\n')[0])} for ${o.url}, /view/${slug}/ says ${JSON.stringify(said.split('\n')[0])}`);
-  }
-  expect(bad, `${bad.length} disagreements (${jobs.length} chain and designer pages, ${hitsChecked} designer search hits, ${views.length} filters)`).toEqual([]);
+  expect(bad, `${bad.length} disagreements (${jobs.length} chain and designer pages, ${hitsChecked} designer search hits, ${viewsChecked} filters)`).toEqual([]);
 });
+}
 
 // 0.7.13: no image, text or maker style says "busiest" about a period that a shorter or still-running one in the same data disproves.
 // All 12 combinations (range 2y, 5y, all; week, month; en, zh): the facts behind the image and the text carry the peak worked out again from
