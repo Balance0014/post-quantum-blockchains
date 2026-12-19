@@ -4,8 +4,8 @@
  "version": "0.7.21",
  "about": "Facts changed in data on 2026-12-19, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Written by hand, not by the patrol.",
  "title": {
-  "en": "Kaspa, Solana, Cardano and Verona status; Bitcoin signature table",
-  "zh": "Kaspa、Solana、Cardano 和 Verona 的状态；比特币签名明细"
+  "en": "Kaspa, Solana, Cardano, Verona and XRP Ledger status; Bitcoin signature table",
+  "zh": "Kaspa、Solana、Cardano、Verona 和 XRP Ledger 的状态；比特币签名明细"
  },
  "chains": [
   {
@@ -109,6 +109,25 @@
      "field": "latest",
      "en": "Now 18 Dec 2026.",
      "zh": "现为 2026-12-18。"
+    }
+   ]
+  },
+  {
+   "chain": "xrp-ledger",
+   "short": {
+    "en": "stage sentence names xrpld and the two unmerged draft PRs; stage stays 1",
+    "zh": "阶段依据改称 xrpld，并写明两个未合并的草稿 PR；阶段仍为 1"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The stage sentence now names XRPLF/xrpld (formerly rippled) and the two unmerged draft pull requests that add Dilithium (#8815) and UOV (#8825). Stage stays 1: both pull requests are drafts and neither is in a release.",
+     "zh": "阶段依据现在写明 XRPLF/xrpld（原名 rippled），以及加入 Dilithium（#8815）和 UOV（#8825）的两个未合并草稿 PR。阶段仍为 1：两个 PR 都是草稿，都没有进入正式版本。"
+    },
+    {
+     "field": "source",
+     "en": "Added the two draft pull request addresses. The 5 Nov 2026 commit stays pinned; the page notes that the repository was then named rippled.",
+     "zh": "补上两个草稿 PR 的地址。2026-11-05 的提交仍固定到原地址；页上注明当时仓库名为 rippled。"
     }
    ]
   }

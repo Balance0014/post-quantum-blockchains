@@ -41,6 +41,27 @@ jobs:
       - name: Check a coin, a chain page, the attention page and the citation popover in a browser
         working-directory: tests/e2e
         run: npx playwright test --project=en-desktop --retries=2
+  # Full share-page coverage: pull-request CI samples one page of each type (P105); this daily job walks every
+  # sitemap page against the published site, in six parts, in English and Chinese.
+  share-full:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      BASE_URL: ${{ inputs.base_url || 'https://balance0014.github.io/post-quantum-blockchains/' }}
+      FULL_SHARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright and Chromium
+        working-directory: tests/e2e
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Walk every sitemap page's Share button and share facts
+        working-directory: tests/e2e
+        run: npx playwright test share.spec.js --project=en-desktop --project=zh-desktop --retries=2
       - if: always()
         uses: actions/upload-artifact@v4
         with:

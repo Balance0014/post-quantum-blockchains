@@ -11,7 +11,8 @@ const iphone = { ...devices['iPhone 14'], viewport: { width: 390, height: 844 } 
 const live = !!process.env.BASE_URL;
 module.exports = defineConfig({
   testDir: '.',
-  testMatch: live ? /live\.spec\.js$/ : /\.spec\.js$/, // against a deployed site only the small live check runs
+  // against a deployed site only the small live check runs, unless FULL_SHARE=1 (the daily full share walk)
+  testMatch: live ? (process.env.FULL_SHARE === '1' ? /(live|share)\.spec\.js$/ : /live\.spec\.js$/) : /\.spec\.js$/,
   timeout: 90_000,
   expect: { timeout: 7_000 },
   fullyParallel: true,
