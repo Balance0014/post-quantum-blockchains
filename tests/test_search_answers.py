@@ -366,7 +366,7 @@ class SearchAnswers(unittest.TestCase):
 
     def test_titles_say_the_searchers_words(self):
         en, zh = read(self.site, ''), read(self.site, 'zh')
-        self.assertIn('Which blockchains are quantum-resistant?', unescape(re.search(r'<title>(.*?)</title>', en).group(1)))
+        self.assertIn('Which Blockchains Are Quantum-Resistant?', unescape(re.search(r'<title>(.*?)</title>', en).group(1)))
         self.assertIn('哪些区块链抗量子？', unescape(re.search(r'<title>(.*?)</title>', zh).group(1)))
         self.assertRegex(unescape(re.search(r'<title>(.*?)</title>', read(self.site, 'view')).group(1)), r'^Which blockchains can use post-quantum signatures today')
         self.assertRegex(unescape(re.search(r'<title>(.*?)</title>', read(self.site, 'compare/bitcoin-vs-ethereum')).group(1)), r'^Bitcoin vs Ethereum')
