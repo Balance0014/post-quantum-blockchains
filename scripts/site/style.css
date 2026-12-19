@@ -980,6 +980,7 @@ tbody.enter tr{animation:rowin 250ms ease both}
 footer.site{contain-intrinsic-size:auto 280px}
 .layer + .layer{contain-intrinsic-size:auto 560px}
 .layer[aria-labelledby="hq-ans-h"]{contain-intrinsic-size:auto 430px} /* the home answer card: 361 to 500 px tall on a phone */
+@media (max-width:440px){.layer[aria-labelledby="hq-ans-h"]{contain-intrinsic-size:auto 520px}} /* two links under the answer wrap on a narrow phone */
 @media (min-width:641px){
   #chains{contain-intrinsic-size:auto 5300px}
   #charts{contain-intrinsic-size:auto 1400px}
