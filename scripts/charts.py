@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Draw the deployment timeline and the algorithm map as SVG from the data files.
 
-Standard library only, Python 3.9+. The charts read data/projects.json (the source that
-data/projects.csv is exported from; the CSV has no scheme-family column) and
-data/signature-sizes.json. scripts/export.py writes them together with the tables, and
-scripts/validate.py and CI fail when a committed chart no longer matches the data.
+Standard library only, Python 3.9+. The timeline still reads data/projects.json (kept for
+the older project list and the crypto-package skill). The algorithm map reads
+data/chains.json and data/signature-sizes.json: every listed chain, including multivariate
+schemes such as Raqcoin, and a log-log scatter of public-key versus signature bytes.
+scripts/export.py writes them together with the tables, and scripts/validate.py and CI
+fail when a committed chart no longer matches the data.
 
 Run on its own to write only the charts:  python3 scripts/charts.py
 """
@@ -325,139 +327,131 @@ def timeline(projects, as_of, colours):
 
 # --- algorithm map ---------------------------------------------------------------------------
 
-def algorithm_map(projects, parameters, as_of, colours):
+FAM_LABEL = {'lattice-based': 'Lattice-based', 'hash-based': 'Hash-based', 'multivariate': 'Multivariate', 'other': 'Other / not a signature'}
+FAM_COLOUR = {'lattice-based': '#2a78d6', 'hash-based': '#eb6834', 'multivariate': '#1baf7a', 'other': GREY, 'classical': GREY}
+
+
+def chain_families(chain):
+    """NIST families named on the chain's signature table, else its algorithm text."""
+    fams = []
+    for row in chain.get('sig_sets') or []:
+        f = row.get('family')
+        key = 'lattice-based' if f == 'lattice' else 'hash-based' if f == 'hash' else f if f == 'multivariate' else 'other'
+        if key not in fams:
+            fams.append(key)
+    if not fams:
+        text = (chain.get('algo') or {}).get('en', '').lower()
+        if any(w in text for w in ('ml-dsa', 'dilithium', 'falcon', 'lattice')):
+            fams.append('lattice-based')
+        if any(w in text for w in ('slh-dsa', 'sphincs', 'xmss', 'lms', 'hash')):
+            fams.append('hash-based')
+        if any(w in text for w in ('rainbow', 'uov', 'multivariate')):
+            fams.append('multivariate')
+    return fams or ['other']
+
+
+def algorithm_map(chains, scatter, as_of):
+    """Listed chains by scheme family, then a log-log scatter of public-key vs signature bytes."""
+    import listing
+    listed = [c for c in chains if not listing.is_watch(c)]
     out = []
     y = header(out, 'Post-Quantum Blockchains · Algorithm map',
-               'Which post-quantum scheme families each project uses, and for what. Validity proofs are '
-               "shown apart because they don't sign transactions.", as_of)
-    y += 14
+               f'{len(listed)} listed chains, grouped by the signature families they use. '
+               'The lower panel is a log-log scatter of public-key bytes against signature bytes.', as_of)
+    y += 10
+    groups = {k: [] for k in ('lattice-based', 'hash-based', 'multivariate', 'other')}
+    for c in listed:
+        for f in chain_families(c):
+            groups[f].append(c)
+    y = legend(out, M, y + 8, 'Family', [(swatch(FAM_COLOUR[k]), f'{FAM_LABEL[k]} ({len(groups[k])})') for k in groups if groups[k]])
+    y += 8
+    col_w = (W - 2 * M - 18) / 2
+    cols_x = [M, M + col_w + 18]
+    col_y = [y, y]
+    for i, key in enumerate(('lattice-based', 'hash-based', 'multivariate', 'other')):
+        names = [c['name'] for c in groups[key]]
+        if not names:
+            continue
+        cx, cy = cols_x[i % 2], col_y[i % 2]
+        lines = wrap(', '.join(names), 11, col_w - 16)
+        h = 28 + 15 * len(lines)
+        out.append(rect(cx, cy, col_w, h, tint(FAM_COLOUR[key], 0.10), rx=6))
+        out.append(rect(cx, cy, 4, h, FAM_COLOUR[key], rx=2))
+        out.append(text(cx + 12, cy + 18, f'{FAM_LABEL[key]} · {len(names)}', 13, INK, weight=700))
+        for j, line in enumerate(lines):
+            out.append(text(cx + 12, cy + 36 + 15 * j, line, 11, INK2))
+        col_y[i % 2] += h + 10
+    y = max(col_y) + 16
 
-    used = {role(u) for p in projects for u in p['crypto_uses']}
-    cols = [k for k in colours if k in used]
-    name_w, gap = 150, 8
-    col_w = (W - 2 * M - name_w - gap * len(cols)) / len(cols)
-    xs = [M + name_w + gap + i * (col_w + gap) for i in range(len(cols))]
-    # Column headers.
-    for x, key in zip(xs, cols):
-        label, colour = colours[key]
-        out.append(rect(x, y, col_w, 4, colour, rx=2))
-        out.append(text(x, y + 24, label, 13.5, INK, weight=700))
-        out.append(text(x, y + 41, 'not signatures' if key == PROOFS else 'signatures and spending', 11.5, INK3))
-    out.append(text(M, y + 24, 'Project', 13.5, INK, weight=700))
-    out.append(text(M, y + 41, 'ticker · consensus', 11.5, INK3))
-    y += 54
-    room = col_w - 18
-    for p in projects:
-        cells = {k: [] for k in cols}
-        for u in p['crypto_uses']:
-            cells[role(u)].append((wrap(u['scheme'], 12.5, room, True), wrap(u['scope'], 11.5, room)))
-        name_lines = wrap(p['name'], 13.5, name_w - 10, True)
-        sub = wrap(f"{p['ticker']} · {p['consensus']}", 11.5, name_w - 10)
-        heights = [17 * len(name_lines) + 16 * len(sub)]
-        for k in cols:
-            heights.append(sum(16 * len(s) + 15 * len(c) + 14 for s, c in cells[k]) + 4 * max(len(cells[k]) - 1, 0))
-        h = max(heights) + 12
-        out.append(f'<line x1="{M}" y1="{num(y)}" x2="{W - M}" y2="{num(y)}" stroke="{RULE}"/>')
-        ty = y + 6 + 14
-        for line in name_lines:
-            out.append(text(M, ty, line, 13.5, INK, weight=700))
-            ty += 17
-        for line in sub:
-            out.append(text(M, ty - 1, line, 11.5, INK3))
-            ty += 16
-        for x, key in zip(xs, cols):
-            colour = colours[key][1]
-            cy = y + 6
-            for scheme, scope in cells[key]:
-                ch = 16 * len(scheme) + 15 * len(scope) + 14
-                out.append(rect(x, cy, col_w, ch, tint(colour, 0.10), rx=5))
-                out.append(rect(x, cy, 3, ch, colour, rx=1.5))
-                ty = cy + 6 + 12
-                for line in scheme:
-                    out.append(text(x + 10, ty, line, 12.5, INK, weight=700))
-                    ty += 16
-                for line in scope:
-                    out.append(text(x + 10, ty - 1, line, 11.5, INK2))
-                    ty += 15
-                cy += ch + 4
-        y += h
-    out.append(f'<line x1="{M}" y1="{num(y)}" x2="{W - M}" y2="{num(y)}" stroke="{RULE}"/>')
-
-    # Reference sizes: one row per parameter set, public key (ring) and signature (dot) on a log scale.
-    rows = [p for p in parameters if p['shown_in_published_chart']]
-    y += 46
-    out.append(text(M, y, 'Public-key and signature sizes', 18, INK, weight=700))
-    y += 22
-    for line in wrap('Reference parameter sets in bytes, on a log scale. These are algorithm encodings, '
-                     'not transaction sizes.', 13, W - 2 * M):
+    pts = scatter['points']
+    y += 10
+    out.append(text(M, y, 'Public-key size vs signature size', 18, INK, weight=700))
+    y += 20
+    for line in wrap('Each point is one parameter set. Axes are logarithmic. Bubble size is the number of listed '
+                     'chains that use the set. These are algorithm encodings, not transaction sizes. Falcon uses '
+                     'the padded signature.', 13, W - 2 * M):
         out.append(text(M, y, line, 13, INK2))
         y += 18
-    fam_cols = dict(colours)
-    fam_cols['classical'] = CLASSICAL
-    y = legend(out, M, y + 10, 'Marks', [
-        (lambda x, yy: f'<circle cx="{num(x + 6)}" cy="{num(yy - 4)}" r="5.5" fill="none" stroke="{INK2}" stroke-width="2"/>', 'Public key'),
-        (lambda x, yy: f'<circle cx="{num(x + 6)}" cy="{num(yy - 4)}" r="4" fill="{INK2}"/>', 'Signature')])
-    values = [v for p in rows for v in (p['public_key_bytes'], p['signature_bytes'])]
-    lo = math.floor(math.log10(min(values)))
-    hi = math.ceil(math.log10(max(values)))
-    label_w = 220
-    px0, px1 = M + label_w, W - M - 210
-    pk_x, sig_x = W - M - 100, W - M
+    y = legend(out, M, y + 8, 'Family', [(swatch(FAM_COLOUR[k]), FAM_LABEL.get(k, 'Classical reference'))
+                                        for k in ('lattice-based', 'hash-based', 'multivariate', 'classical')])
+    xs = [p['pk'] for p in pts]
+    ys = [p['sig'] for p in pts]
+    xmin, xmax = math.log10(min(xs) * 0.7), math.log10(max(xs) * 1.4)
+    ymin, ymax = math.log10(min(ys) * 0.7), math.log10(max(ys) * 1.4)
+    left, right, top, plot_h = M + 48, W - M - 8, y + 8, 340
+    bottom = top + plot_h
 
     def sx(v):
-        return px0 + (math.log10(v) - lo) / (hi - lo) * (px1 - px0)
+        return left + (math.log10(v) - xmin) / (xmax - xmin) * (right - left)
 
-    y += 8
-    out.append(text(pk_x, y + 4, 'Public key', 11.5, INK3, anchor='end'))
-    out.append(text(sig_x, y + 4, 'Signature', 11.5, INK3, anchor='end'))
-    top = y + 14
-    row_h = 40
-    bottom = top + row_h * len(rows)
-    for e in range(lo, hi + 1):
+    def sy(v):
+        return bottom - (math.log10(v) - ymin) / (ymax - ymin) * plot_h
+
+    for e in range(math.ceil(xmin), math.floor(xmax) + 1):
         gx = sx(10 ** e)
         out.append(f'<line x1="{num(gx)}" y1="{num(top)}" x2="{num(gx)}" y2="{num(bottom)}" stroke="{RULE}"/>')
         tick = {0: '1', 1: '10', 2: '100', 3: '1k', 4: '10k', 5: '100k', 6: '1M', 7: '10M'}.get(e, f'1e{e}')
-        out.append(text(gx, bottom + 18, tick, 11.5, INK3, anchor='middle'))
-    out.append(text((px0 + px1) / 2, bottom + 36, 'bytes (log scale)', 11.5, INK3, anchor='middle'))
-    for i, p in enumerate(rows):
-        cy = top + row_h * i + row_h / 2
-        label, colour = fam_cols.get(p['family'], (p['family'], GREY))
-        out.append(rect(M, cy - 15, 4, 30, colour, rx=2))
-        out.append(text(M + 12, cy - 2, p['name'], 13, INK, weight=700))
-        sub = label
-        if p['nist_category'] is not None:
-            sub += (' · target category ' if p['family'] == 'multivariate' else ' · NIST category ') + str(p['nist_category'])
-        out.append(text(M + 12, cy + 14, sub, 11.5, INK3))
-        a, b = sx(p['public_key_bytes']), sx(p['signature_bytes'])
-        out.append(f'<line x1="{num(a)}" y1="{num(cy)}" x2="{num(b)}" y2="{num(cy)}" stroke="{tint(colour, 0.45)}" stroke-width="2"/>')
-        out.append(f'<circle cx="{num(a)}" cy="{num(cy)}" r="6.5" fill="{BG}" stroke="{colour}" stroke-width="2">'
-                   f'<title>{escape(p["name"])}: public key {p["public_key_bytes"]:,} bytes</title></circle>')
-        out.append(f'<circle cx="{num(b)}" cy="{num(cy)}" r="4" fill="{colour}">'
-                   f'<title>{escape(p["name"])}: signature {p["signature_bytes"]:,} bytes</title></circle>')
-        out.append(text(pk_x, cy + 5, f"{p['public_key_bytes']:,}", 13, INK, anchor='end'))
-        out.append(text(sig_x, cy + 5, f"{p['signature_bytes']:,}", 13, INK, anchor='end'))
-    y = bottom + 62
-    for line in wrap("Key-encapsulation mechanisms such as ML-KEM aren't signatures and aren't shown. Encoding "
-                     'notes for each row, and four more parameter sets, are in docs/signature-sizes.md.',
-                     12, W - 2 * M):
-        out.append(text(M, y, line, 12, INK3))
-        y += 17
-    y = footer(out, y + 8, 'data/projects.json and data/signature-sizes.json')
-    desc = (f'Scheme families used by {len(projects)} blockchain projects (' + ', '.join(colours[k][0].lower() for k in cols)
-            + f'), and public-key and signature sizes for {len(rows)} reference parameter sets. Data as of {long_date(as_of)}.')
+        out.append(text(gx, bottom + 16, tick, 11, INK3, anchor='middle'))
+    for e in range(math.ceil(ymin), math.floor(ymax) + 1):
+        gy = sy(10 ** e)
+        out.append(f'<line x1="{num(left)}" y1="{num(gy)}" x2="{num(right)}" y2="{num(gy)}" stroke="{RULE}"/>')
+        tick = {0: '1', 1: '10', 2: '100', 3: '1k', 4: '10k', 5: '100k', 6: '1M', 7: '10M'}.get(e, f'1e{e}')
+        out.append(text(left - 6, gy + 4, tick, 11, INK3, anchor='end'))
+    out.append(text((left + right) / 2, bottom + 34, 'Public key (bytes, log scale)', 12, INK3, anchor='middle'))
+    out.append(text(M, top - 4, 'Signature (bytes, log)', 11, INK3))
+    for p in pts:
+        n = p['n_all']
+        r = max(4.5, 3.5 + math.sqrt(max(n, 1)) * 2.2)
+        colour = FAM_COLOUR.get(p['family'], GREY)
+        out.append(f'<circle cx="{num(sx(p["pk"]))}" cy="{num(sy(p["sig"]))}" r="{num(r)}" fill="{colour}" fill-opacity="0.85">'
+                   f'<title>{escape(p["name"])}: public key {p["pk"]:,} bytes, signature {p["sig"]:,} bytes, {n} chains</title></circle>')
+        if p['id'] in ('mldsa44', 'raq-rb-16-72-8-48', 'ed25519', 'uovc'):
+            out.append(text(sx(p['pk']) + r + 3, sy(p['sig']) + 4, p['name'], 10, INK2))
+    y = bottom + 52
+    raq = next((p for p in pts if p['id'] == 'raq-rb-16-72-8-48'), None)
+    if raq:
+        out.append(text(M, y, f'Raqcoin default Rainbow(16,72,8,48): public key {raq["pk"]:,} bytes, signature {raq["sig"]:,} bytes.', 12, INK2))
+        y += 18
+    y = footer(out, y + 8, 'data/chains.json and data/signature-sizes.json')
+    desc = (f'Algorithm map of {len(listed)} listed chains by signature family, and a log-log scatter of '
+            f'public-key versus signature sizes for {len(pts)} parameter sets. Data as of {long_date(as_of)}.')
     return document(y, 'Post-quantum blockchain algorithm map', desc, out)
 
 
 def charts():
     import listing
-    projects = listing.listed_projects(read('projects.json')['projects'], read('chains.json')['chains'])  # a project pending listing is not drawn
+    import sig_scatter
+    projects = listing.listed_projects(read('projects.json')['projects'], read('chains.json')['chains'])  # timeline still uses the older project list
+    chains = read('chains.json')['chains']
     sizes = read('signature-sizes.json')
     colours = family_colours(projects)
     as_of = max(p['last_reviewed'] for p in projects)
-    both = max([as_of, sizes['snapshot_date']])
+    listed = [c for c in chains if not listing.is_watch(c)]
+    chain_asof = max(c['last_reviewed'] for c in listed)
+    both = max([as_of, chain_asof, sizes['snapshot_date']])
     return {
         TIMELINE: timeline(projects, as_of, colours),
-        ALGORITHMS: algorithm_map(projects, sizes['parameters'], both, colours),
+        ALGORITHMS: algorithm_map(chains, sig_scatter.payload(), both),
     }
 
 

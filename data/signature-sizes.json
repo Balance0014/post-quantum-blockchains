@@ -1,8 +1,8 @@
 {
-  "schema_version": "1.0",
-  "snapshot_date": "2026-10-23",
+  "schema_version": "1.1",
+  "snapshot_date": "2026-12-17",
   "unit": "bytes",
-  "scope": "Reference algorithm encodings, not complete blockchain transactions",
+  "scope": "Algorithm encodings, not complete blockchain transactions",
   "parameters": [
     {
       "id": "ed25519",
@@ -16,7 +16,9 @@
       "shown_in_published_chart": true,
       "sources": [
         "size-ed25519"
-      ]
+      ],
+      "category_kind": "none",
+      "reference": true
     },
     {
       "id": "rsa",
@@ -30,7 +32,9 @@
       "shown_in_published_chart": true,
       "sources": [
         "size-rsa"
-      ]
+      ],
+      "category_kind": "none",
+      "reference": true
     },
     {
       "id": "falcon512",
@@ -44,7 +48,9 @@
       "shown_in_published_chart": true,
       "sources": [
         "size-falcon512"
-      ]
+      ],
+      "category_kind": "nist",
+      "reference": true
     },
     {
       "id": "falcon1024",
@@ -55,10 +61,12 @@
       "nist_category": 5,
       "encoding": "Padded signature encoding",
       "status_note": "NIST-selected Falcon; do not equate a project implementation with a final FN-DSA standard",
-      "shown_in_published_chart": false,
+      "shown_in_published_chart": true,
       "sources": [
         "size-falcon1024"
-      ]
+      ],
+      "category_kind": "nist",
+      "reference": true
     },
     {
       "id": "mldsa44",
@@ -72,7 +80,9 @@
       "shown_in_published_chart": true,
       "sources": [
         "size-mldsa44"
-      ]
+      ],
+      "category_kind": "nist",
+      "reference": true
     },
     {
       "id": "mldsa65",
@@ -83,10 +93,12 @@
       "nist_category": 3,
       "encoding": "FIPS 204",
       "status_note": "Final standard",
-      "shown_in_published_chart": false,
+      "shown_in_published_chart": true,
       "sources": [
         "size-mldsa65"
-      ]
+      ],
+      "category_kind": "nist",
+      "reference": true
     },
     {
       "id": "mldsa87",
@@ -97,10 +109,12 @@
       "nist_category": 5,
       "encoding": "FIPS 204",
       "status_note": "Final standard",
-      "shown_in_published_chart": false,
+      "shown_in_published_chart": true,
       "sources": [
         "size-mldsa87"
-      ]
+      ],
+      "category_kind": "nist",
+      "reference": true
     },
     {
       "id": "slh128s",
@@ -114,7 +128,9 @@
       "shown_in_published_chart": true,
       "sources": [
         "size-slh128s"
-      ]
+      ],
+      "category_kind": "nist",
+      "reference": true
     },
     {
       "id": "slh256s",
@@ -125,10 +141,12 @@
       "nist_category": 5,
       "encoding": "FIPS 205; SHAKE-256s has the same sizes",
       "status_note": "Final standard",
-      "shown_in_published_chart": false,
+      "shown_in_published_chart": true,
       "sources": [
         "size-slh256s"
-      ]
+      ],
+      "category_kind": "nist",
+      "reference": true
     },
     {
       "id": "xmss",
@@ -142,7 +160,9 @@
       "shown_in_published_chart": true,
       "sources": [
         "size-xmss"
-      ]
+      ],
+      "category_kind": "none",
+      "reference": true
     },
     {
       "id": "uovc",
@@ -156,7 +176,9 @@
       "shown_in_published_chart": true,
       "sources": [
         "size-uovc"
-      ]
+      ],
+      "category_kind": "target",
+      "reference": true
     },
     {
       "id": "uove",
@@ -170,6 +192,360 @@
       "shown_in_published_chart": true,
       "sources": [
         "size-uove"
+      ],
+      "category_kind": "target",
+      "reference": true
+    },
+    {
+      "id": "slh128f",
+      "name": "SLH-DSA-SHA2-128f",
+      "family": "hash-based",
+      "public_key_bytes": 32,
+      "signature_bytes": 17088,
+      "nist_category": 1,
+      "category_kind": "nist",
+      "encoding": "FIPS 205; SHAKE-128f has the same sizes",
+      "status_note": "Final standard",
+      "shown_in_published_chart": true,
+      "reference": false,
+      "sources": [
+        "size-slh128f"
+      ]
+    },
+    {
+      "id": "slh192s",
+      "name": "SLH-DSA-SHA2-192s",
+      "family": "hash-based",
+      "public_key_bytes": 48,
+      "signature_bytes": 16224,
+      "nist_category": 3,
+      "category_kind": "nist",
+      "encoding": "FIPS 205; SHAKE-192s has the same sizes",
+      "status_note": "Final standard",
+      "shown_in_published_chart": true,
+      "reference": false,
+      "sources": [
+        "size-slh192s"
+      ]
+    },
+    {
+      "id": "slh192f",
+      "name": "SLH-DSA-SHA2-192f",
+      "family": "hash-based",
+      "public_key_bytes": 48,
+      "signature_bytes": 35664,
+      "nist_category": 3,
+      "category_kind": "nist",
+      "encoding": "FIPS 205; SHAKE-192f has the same sizes",
+      "status_note": "Final standard",
+      "shown_in_published_chart": true,
+      "reference": false,
+      "sources": [
+        "size-slh192f"
+      ]
+    },
+    {
+      "id": "slh256f",
+      "name": "SLH-DSA-SHA2-256f",
+      "family": "hash-based",
+      "public_key_bytes": 64,
+      "signature_bytes": 49856,
+      "nist_category": 5,
+      "category_kind": "nist",
+      "encoding": "FIPS 205; SHAKE-256f has the same sizes",
+      "status_note": "Final standard",
+      "shown_in_published_chart": true,
+      "reference": false,
+      "sources": [
+        "size-slh256f"
+      ]
+    },
+    {
+      "id": "fndsa512",
+      "name": "FN-DSA-512",
+      "family": "lattice-based",
+      "public_key_bytes": 897,
+      "signature_bytes": 666,
+      "nist_category": 1,
+      "category_kind": "nist",
+      "encoding": "Padded signature encoding, as named on the proposal; FN-DSA (FIPS 206) is still in development",
+      "status_note": "NIST-selected Falcon; the standard is not final",
+      "shown_in_published_chart": true,
+      "reference": false,
+      "sources": [
+        "size-falcon512"
+      ]
+    },
+    {
+      "id": "falcon512c",
+      "name": "Falcon-512 (compressed signature)",
+      "family": "lattice-based",
+      "public_key_bytes": 897,
+      "signature_bytes": 809,
+      "nist_category": 1,
+      "category_kind": "nist",
+      "encoding": "Compressed signature encoding named by the chain (809 bytes)",
+      "status_note": "Pre-standard Falcon; not a final FN-DSA encoding",
+      "shown_in_published_chart": true,
+      "reference": false,
+      "sources": [
+        "size-falcon512"
+      ]
+    },
+    {
+      "id": "falcon512n",
+      "name": "Falcon-512 (896-byte public key)",
+      "family": "lattice-based",
+      "public_key_bytes": 896,
+      "signature_bytes": 666,
+      "nist_category": 1,
+      "category_kind": "nist",
+      "encoding": "Public key recorded as 896 bytes on the test network",
+      "status_note": "Pre-standard Falcon; not a final FN-DSA encoding",
+      "shown_in_published_chart": true,
+      "reference": false,
+      "sources": [
+        "size-falcon512"
+      ]
+    },
+    {
+      "id": "dilithium3",
+      "name": "Dilithium3 (round 3)",
+      "family": "lattice-based",
+      "public_key_bytes": 1952,
+      "signature_bytes": 3293,
+      "nist_category": 3,
+      "category_kind": "nist",
+      "encoding": "CRYSTALS-Dilithium round 3 specification",
+      "status_note": "Pre-standard version; not interoperable with ML-DSA-65",
+      "shown_in_published_chart": true,
+      "reference": false,
+      "sources": [
+        "size-dilithium3"
+      ]
+    },
+    {
+      "id": "dilithium5",
+      "name": "Dilithium5 (round 3)",
+      "family": "lattice-based",
+      "public_key_bytes": 2592,
+      "signature_bytes": 4595,
+      "nist_category": 5,
+      "category_kind": "nist",
+      "encoding": "CRYSTALS-Dilithium round 3 specification",
+      "status_note": "Pre-standard version; not interoperable with ML-DSA-87",
+      "shown_in_published_chart": true,
+      "reference": false,
+      "sources": [
+        "size-dilithium5"
+      ]
+    },
+    {
+      "id": "sphincs128f",
+      "name": "SPHINCS+-SHA2-128f",
+      "family": "hash-based",
+      "public_key_bytes": 32,
+      "signature_bytes": 17088,
+      "nist_category": 1,
+      "category_kind": "nist",
+      "encoding": "SPHINCS+ round 3.1 specification",
+      "status_note": "Pre-standard version; not interoperable with SLH-DSA",
+      "shown_in_published_chart": true,
+      "reference": false,
+      "sources": [
+        "size-sphincs128f"
+      ]
+    },
+    {
+      "id": "uovip",
+      "name": "UOV-Ip, compact public key",
+      "family": "multivariate",
+      "public_key_bytes": 46591,
+      "signature_bytes": 135,
+      "nist_category": 1,
+      "category_kind": "target",
+      "encoding": "UOV Round 3 specification v3.0; compact public key",
+      "status_note": "Additional digital signatures Round 3 candidate; target category",
+      "shown_in_published_chart": true,
+      "reference": false,
+      "sources": [
+        "size-uovip"
+      ]
+    },
+    {
+      "id": "raq-rb-16-72-8-48",
+      "name": "Rainbow(16,72,8,48)",
+      "family": "multivariate",
+      "public_key_bytes": 48470,
+      "signature_bytes": 80,
+      "nist_category": null,
+      "category_kind": "none",
+      "encoding": "Raqcoin configuration table: compressed public key and signature bytes",
+      "status_note": "Raqcoin default for new keys; not a NIST Rainbow parameter set",
+      "shown_in_published_chart": true,
+      "reference": false,
+      "sources": [
+        "size-raq-config"
+      ]
+    },
+    {
+      "id": "raq-rb-256-104-8-64",
+      "name": "Rainbow(256,104,8,64)",
+      "family": "multivariate",
+      "public_key_bytes": 207430,
+      "signature_bytes": 192,
+      "nist_category": null,
+      "category_kind": "none",
+      "encoding": "Raqcoin configuration table: compressed public key and signature bytes",
+      "status_note": "Raqcoin selectable configuration; not a NIST Rainbow parameter set",
+      "shown_in_published_chart": true,
+      "reference": false,
+      "sources": [
+        "size-raq-config"
+      ]
+    },
+    {
+      "id": "raq-rb-256-148-8-96",
+      "name": "Rainbow(256,148,8,96)",
+      "family": "multivariate",
+      "public_key_bytes": 604358,
+      "signature_bytes": 268,
+      "nist_category": null,
+      "category_kind": "none",
+      "encoding": "Raqcoin configuration table: compressed public key and signature bytes",
+      "status_note": "Raqcoin selectable configuration; not a NIST Rainbow parameter set",
+      "shown_in_published_chart": true,
+      "reference": false,
+      "sources": [
+        "size-raq-config"
+      ]
+    },
+    {
+      "id": "raq-rb-16-32-32-32",
+      "name": "Rainbow(16,32,32,32)",
+      "family": "multivariate",
+      "public_key_bytes": 152097,
+      "signature_bytes": 64,
+      "nist_category": null,
+      "category_kind": "none",
+      "encoding": "Raqcoin key.h: RAINBOW_PUBLIC_KEY_SIZE and RAINBOW_SIGNATURE_SIZE",
+      "status_note": "Legacy Raqcoin keys; this parameter set was broken in 2022",
+      "shown_in_published_chart": true,
+      "reference": false,
+      "sources": [
+        "size-raq-legacy"
+      ]
+    },
+    {
+      "id": "raq-uov-256-112-44",
+      "name": "UOV(256,112,44)",
+      "family": "multivariate",
+      "public_key_bytes": 43598,
+      "signature_bytes": 172,
+      "nist_category": null,
+      "category_kind": "none",
+      "encoding": "Raqcoin configuration table: compressed public key and signature bytes",
+      "status_note": "Raqcoin UOV parameters; not the NIST Round 3 UOV sets",
+      "shown_in_published_chart": true,
+      "reference": false,
+      "sources": [
+        "size-raq-config"
+      ]
+    },
+    {
+      "id": "raq-uov-256-184-72",
+      "name": "UOV(256,184,72)",
+      "family": "multivariate",
+      "public_key_bytes": 189254,
+      "signature_bytes": 272,
+      "nist_category": null,
+      "category_kind": "none",
+      "encoding": "Raqcoin configuration table: compressed public key and signature bytes",
+      "status_note": "Raqcoin UOV parameters; not the NIST Round 3 UOV sets",
+      "shown_in_published_chart": true,
+      "reference": false,
+      "sources": [
+        "size-raq-config"
+      ]
+    },
+    {
+      "id": "raq-uov-256-244-96",
+      "name": "UOV(256,244,96)",
+      "family": "multivariate",
+      "public_key_bytes": 447014,
+      "signature_bytes": 356,
+      "nist_category": null,
+      "category_kind": "none",
+      "encoding": "Raqcoin configuration table: compressed public key and signature bytes",
+      "status_note": "Raqcoin UOV parameters; not the NIST Round 3 UOV sets",
+      "shown_in_published_chart": true,
+      "reference": false,
+      "sources": [
+        "size-raq-config"
+      ]
+    },
+    {
+      "id": "raq-mix-513",
+      "name": "Rainbow(256,148,8,96) + UOV(256,244,96)",
+      "family": "multivariate",
+      "public_key_bytes": 1051378,
+      "signature_bytes": 624,
+      "nist_category": null,
+      "category_kind": "none",
+      "encoding": "Raqcoin mix configuration: both public keys and both signatures",
+      "status_note": "Both signatures must verify; not a NIST parameter set",
+      "shown_in_published_chart": true,
+      "reference": false,
+      "sources": [
+        "size-raq-config"
+      ]
+    },
+    {
+      "id": "wots-sha256-w16",
+      "name": "WOTS+ (SHA-256, n=32, w=16)",
+      "family": "hash-based",
+      "public_key_bytes": 2144,
+      "signature_bytes": 2144,
+      "nist_category": null,
+      "category_kind": "none",
+      "encoding": "WOTS+ public key and signature are both len·n = 67·32 bytes",
+      "status_note": "One-time hash signature used as a chain default; not a NIST category",
+      "shown_in_published_chart": true,
+      "reference": false,
+      "sources": [
+        "size-wots"
+      ]
+    },
+    {
+      "id": "lmots-sha256-w4",
+      "name": "LM-OTS (SHA-256, n=32, w=4)",
+      "family": "hash-based",
+      "public_key_bytes": 2144,
+      "signature_bytes": 2144,
+      "nist_category": null,
+      "category_kind": "none",
+      "encoding": "LM-OTS public key and signature sizes as recorded on the test network (2144 bytes)",
+      "status_note": "One-time hash signature; RFC 8554 family",
+      "shown_in_published_chart": true,
+      "reference": false,
+      "sources": [
+        "size-lms"
+      ]
+    },
+    {
+      "id": "raccoon-g-44",
+      "name": "Raccoon-G-44",
+      "family": "lattice-based",
+      "public_key_bytes": 16144,
+      "signature_bytes": 20768,
+      "nist_category": null,
+      "category_kind": "none",
+      "encoding": "Public key and signature bytes named on the Dogecoin commitment specification",
+      "status_note": "Experimental HD variant of Raccoon; not a NIST standard parameter set",
+      "shown_in_published_chart": true,
+      "reference": false,
+      "sources": [
+        "size-raccoon-g"
       ]
     }
   ]

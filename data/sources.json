@@ -470,6 +470,84 @@
       "source_type": "algorithm specification or reference implementation"
     },
     {
+      "id": "size-slh128f",
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+      "supports": "Public-key/signature size and encoding for SLH-DSA-SHA2-128f.",
+      "source_type": "algorithm specification or reference implementation"
+    },
+    {
+      "id": "size-slh192s",
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+      "supports": "Public-key/signature size and encoding for SLH-DSA-SHA2-192s.",
+      "source_type": "algorithm specification or reference implementation"
+    },
+    {
+      "id": "size-slh192f",
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+      "supports": "Public-key/signature size and encoding for SLH-DSA-SHA2-192f.",
+      "source_type": "algorithm specification or reference implementation"
+    },
+    {
+      "id": "size-slh256f",
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+      "supports": "Public-key/signature size and encoding for SLH-DSA-SHA2-256f.",
+      "source_type": "algorithm specification or reference implementation"
+    },
+    {
+      "id": "size-uovip",
+      "url": "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/UOV_Specification_R3.pdf",
+      "supports": "Public-key/signature size and encoding for UOV-Ip, compact public key.",
+      "source_type": "algorithm specification or reference implementation"
+    },
+    {
+      "id": "size-dilithium3",
+      "url": "https://pq-crystals.org/dilithium/data/dilithium-specification-round3.pdf",
+      "supports": "Public-key/signature size for Dilithium3 in the round 3 specification.",
+      "source_type": "algorithm specification or reference implementation"
+    },
+    {
+      "id": "size-dilithium5",
+      "url": "https://pq-crystals.org/dilithium/data/dilithium-specification-round3.pdf",
+      "supports": "Public-key/signature size for Dilithium5 in the round 3 specification.",
+      "source_type": "algorithm specification or reference implementation"
+    },
+    {
+      "id": "size-sphincs128f",
+      "url": "https://sphincs.org/data/sphincs+-r3.1-specification.pdf",
+      "supports": "Public-key/signature size for SPHINCS+-128f in the round 3.1 specification.",
+      "source_type": "algorithm specification or reference implementation"
+    },
+    {
+      "id": "size-raq-config",
+      "url": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L137-L187",
+      "supports": "Public-key and signature byte sizes of each Raqcoin Rainbow and UOV configuration.",
+      "source_type": "pinned source code"
+    },
+    {
+      "id": "size-raq-legacy",
+      "url": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/key.h#L20-L22",
+      "supports": "Legacy Rainbow(16,32,32,32) public-key and signature sizes.",
+      "source_type": "pinned source code"
+    },
+    {
+      "id": "size-wots",
+      "url": "https://www.rfc-editor.org/rfc/rfc8391.html",
+      "supports": "WOTS+ public-key and signature length is len times n; for SHA-256 n=32 w=16 that is 2144 bytes.",
+      "source_type": "algorithm specification or reference implementation"
+    },
+    {
+      "id": "size-lms",
+      "url": "https://www.rfc-editor.org/rfc/rfc8554.html",
+      "supports": "LM-OTS and LMS encodings in the Leighton-Micali hash-based signature RFC.",
+      "source_type": "algorithm specification or reference implementation"
+    },
+    {
+      "id": "size-raccoon-g",
+      "url": "https://github.com/dogecoinfoundation/libdogecoin/blob/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki",
+      "supports": "Raccoon-G-44 public-key and signature sizes named for Dogecoin commitments.",
+      "source_type": "project specification"
+    },
+    {
       "id": "nist-additional",
       "url": "https://csrc.nist.gov/projects/pqc-dig-sig/round-3-additional-signatures",
       "supports": "UOV is an additional digital signatures Round 3 candidate.",

@@ -18,8 +18,8 @@
   const LOGO = [["#5a4d9c", 5], ["#6f5dc2", 9], ["#8873e0", 13], ["#a596f4", 17], ["#c5bcfd", 21], ["#ece8ff", 26]];
   const FONT = '"Space Grotesk", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", Arial, sans-serif';
   const zh = () => lang === "zh";
-  const byId = () => { if (!byId.m) byId.m = new Map(D.chains.map((c) => [c.id, c])); return byId.m; };
-  const chainOf = (id) => byId().get(id);
+  const byId = () => { if (!byId.m) byId.m = new Map((D.chains || []).map((c) => [c.id, c])); return byId.m; };
+  const chainOf = (id) => byId().get(id) || ((D.scatter && D.scatter.chains || []).find((c) => c.id === id)) || (D.names && D.names[id] && { id, name: D.names[id].en, icon: D.names[id].icon, ticker: id });
 
   /* what the tests read after each image: the smallest text size, the texts that did not fit, every text drawn, the empty band */
   let MIN = Infinity, CUTS = [], TEXTS = [], FOOT = null, ECO = null; /* ECO: what the ecosystem map showed, for the tests */
@@ -354,8 +354,34 @@
         else { fnt(x, 700, Math.round(d * 0.62)); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(f.g, cx, cy + d * 0.03); x.textAlign = "left"; x.textBaseline = "alphabetic"; } }
       return true;
     },
+    scatter(x, B, f, tone, fl) {
+      const pts = f.pts || []; if (!pts.length) return false;
+      const xs = pts.map((p) => p.pk), ys = pts.map((p) => p.sig);
+      const xmin = Math.log10(Math.min(...xs) * 0.7), xmax = Math.log10(Math.max(...xs) * 1.4);
+      const ymin = Math.log10(Math.min(...ys) * 0.7), ymax = Math.log10(Math.max(...ys) * 1.4);
+      const X = (v) => B.X + (Math.log10(v) - xmin) / (xmax - xmin) * B.W;
+      const Y = (v) => B.Y + B.H - (Math.log10(v) - ymin) / (ymax - ymin) * B.H;
+      const COL = { "lattice-based": "#6ea8ff", "hash-based": "#ffb066", multivariate: "#54e0a0", classical: "#a19db8" };
+      x.strokeStyle = "#3a3658"; x.lineWidth = 1;
+      x.beginPath(); x.moveTo(B.X, B.Y); x.lineTo(B.X, B.Y + B.H); x.lineTo(B.X + B.W, B.Y + B.H); x.stroke();
+      for (const p of pts) {
+        const r = Math.max(8, 6 + Math.sqrt(Math.max(p.n || 0, 1)) * 2.4);
+        x.fillStyle = COL[p.fam] || "#a19db8"; x.beginPath(); x.arc(X(p.pk), Y(p.sig), r, 0, 7); x.fill();
+        const ids = (p.ids || []).slice();
+        if (ids.includes("raqcoin")) { ids.splice(ids.indexOf("raqcoin"), 1); ids.unshift("raqcoin"); }
+        const show = ids.slice(0, 3), extra = ids.length - show.length;
+        show.forEach((id, i) => mark(x, id, X(p.pk) - 10 + i * 8, Y(p.sig) - r - 18, 16, true));
+        if (extra > 0) { fnt(x, 700, Math.max(fl, 18)); x.fillStyle = C.ink; text(x, `+${extra}`, X(p.pk) + 16, Y(p.sig) - r - 4); }
+      }
+      return true;
+    },
+    bubble(x, B, f, tone, fl) {
+      const ids = [...(f.ids || [])];
+      if (ids.includes("raqcoin")) { ids.splice(ids.indexOf("raqcoin"), 1); ids.unshift("raqcoin"); }
+      return FIG.grid(x, B, { ids, all: ids.length }, tone);
+    },
   };
-  const WIDE = { cols: 1, bars: 1, years: 1, lines: 1, eco: 1 };
+  const WIDE = { cols: 1, bars: 1, years: 1, lines: 1, eco: 1, scatter: 1, bubble: 1 };
 
   /* ---------- the card ---------- */
   function logoMark(x, X, Y, s) { LOGO.forEach(([c, h], i) => { x.fillStyle = c; rr(x, X + (1 + i * 5.2) / 32 * s, Y + (29 - h) / 32 * s, 4.4 / 32 * s, h / 32 * s, 1.5, 0.5); x.fill(); }); }
@@ -493,7 +519,7 @@
         .map((f) => document.fonts.load(f, sample).catch(() => null)))), () => api.fontWait);
     return fontsP;
   }
-  const idsOf = (o) => [o.who, o.fig.id, ...(o.fig.ids || []), ...(o.fig.cols || []).flatMap((c) => c.ids), ...(o.fig.boxes || []).flatMap((b) => b.ids)].filter(Boolean);
+  const idsOf = (o) => [o.who, o.fig.id, ...(o.fig.ids || []), ...(o.fig.cols || []).flatMap((c) => c.ids), ...(o.fig.boxes || []).flatMap((b) => b.ids), ...(o.fig.pts || []).flatMap((p) => p.ids || [])].filter(Boolean);
   /* draw one image: job {f: facts for PQSay, size: og|x|tg, path: the page's address after the site's root, by}; returns the canvas */
   async function draw(job, canvas) {
     const until = Date.now() + api.fontWait; /* the fonts, the slices that arrive late and every redraw together wait this long, no longer */
