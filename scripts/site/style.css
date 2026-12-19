@@ -2543,12 +2543,12 @@ table.cmp [data-c].cmp-out{opacity:0;transition:opacity 100ms ease}
 .att-menu[open]>summary .chev{transform:rotate(180deg)}
 .att-menu-b{position:absolute;z-index:6;top:calc(100% + 4px);inset-inline-start:0;display:grid;gap:4px;padding:var(--sp-2);border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);box-shadow:var(--sh-pop)}
 .att-nav{position:relative;height:64px;margin-top:2px;user-select:none;-webkit-user-select:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
-.att-nav .nv-tr{position:absolute;inset:0 44px}
+.att-nav .nv-tr{position:absolute;inset:0 45px}
 .att-nav svg{position:absolute;inset:0 0 20px 0;width:100%;height:calc(100% - 20px);display:block}.att-nav svg path{fill:var(--ink-3);opacity:.45}
 .nv-dim{position:absolute;top:0;bottom:20px;background:var(--surface);opacity:.62;pointer-events:none}.nv-dl{left:0}.nv-dr{right:0}
 .nv-win{position:absolute;top:0;bottom:20px;border:2px solid var(--accent);border-radius:6px;background:color-mix(in srgb,var(--accent) 10%,transparent);cursor:grab;touch-action:pan-y;min-width:10px}
 .nv-win:active{cursor:grabbing}.nv-win:focus-visible,.nv-h:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.nv-h{position:absolute;top:-2px;bottom:-2px;width:44px;padding:0;border:0;background:none;cursor:ew-resize;touch-action:pan-y;display:flex;align-items:center}
+.nv-h{position:absolute;top:-2px;bottom:-2px;width:45px;padding:0;border:0;background:none;cursor:ew-resize;touch-action:pan-y;display:flex;align-items:center}
 .nv-h i{display:block;width:8px;height:28px;border-radius:4px;background:var(--accent);box-shadow:0 0 0 2px var(--surface)}
 .nv-l{right:calc(100% + 2px);justify-content:flex-end;padding-right:4px}.nv-r{left:calc(100% + 2px);justify-content:flex-start;padding-left:4px}
 .nv-yrs{position:absolute;left:0;right:0;bottom:0;height:18px;font:500 11px var(--f-mono);color:var(--ink-3)}.nv-yrs span{position:absolute;transform:translateX(-50%)}
