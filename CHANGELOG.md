@@ -2,8 +2,14 @@
 
 Each release opens with a short summary; the details follow.
 
-## Unreleased — December 19, 2026
+## 0.7.21 — December 19, 2026
 
+- BNB Chain: the Chinese page repeated the Hooke date and precompile addresses; the wording is tightened, and the holder text now names ML-DSA-65 and bsc v1.8.3. Stage stays 2.
+- Kaspa: rusty-kaspa #1199 merged into the `pq` branch on 2026-12-17. master and mainnet are unchanged, no KIP is merged, and no public testnet 14 was confirmed, so the stage stays 1.
+- Bitcoin: the signature table lists BIP 363 (SHRINCS) as a proposal. The empty-table note is for chains with claims only and no verifiable scheme.
+- Solana: SIMD-0759 merged on 2026-12-17 with status Idea. Stage stays 1.
+- Cardano: CIP pull request #1346 was marked ready for review on 2026-12-17 and is still unmerged.
+- Verona: v34.0.1 is a rebuild of v34.0.0. v35.0.1 and proposal 70 add ML-DSA-65 login verification for JWK audiences; mainnet still runs v34, and the stage stays 4.
 - XRP Ledger: the stage sentence names XRPLF/xrpld (formerly rippled) and the two unmerged draft pull requests for Dilithium and UOV. Stage stays 1. Check date stays 2026-12-18.
 - Scenario sampling (P109): each release picks one chain for every `(category × stage × role × standard_status)` combination and checks the signature table, summary, availability, agility, filters and EN/ZH parity.
 - Browser tests (P105): pull-request CI samples one page of each type for the long share walks; the daily live check walks every sitemap page (`FULL_SHARE=1`).

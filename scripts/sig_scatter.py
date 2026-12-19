@@ -22,6 +22,9 @@ TESTNET_ROLES = frozenset({'testnet'})
 MULTI = (
     (re.compile(r'ML-DSA-44,\s*-65,\s*-87'), ('mldsa44', 'mldsa65', 'mldsa87')),
     (re.compile(r'SHA2-128s,\s*192s,\s*256s'), ('slh128s', 'slh192s', 'slh256s')),
+    # SHAKE sets share the SHA2 encodings' byte sizes, so the 12 FIPS 205 sets are six points.
+    (re.compile(r'SHA2-128s, SHA2-128f, SHA2-192s, SHA2-192f, SHA2-256s, SHA2-256f, SHAKE-128s, SHAKE-128f, SHAKE-192s, SHAKE-192f, SHAKE-256s, SHAKE-256f'),
+     ('slh128s', 'slh128f', 'slh192s', 'slh192f', 'slh256s', 'slh256f')),
 )
 
 # (scheme regex or None, params regex) -> size id. First match wins; order is specific first.

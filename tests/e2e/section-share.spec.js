@@ -33,6 +33,10 @@ for (const [chain, sections] of [['raqcoin', ['d-sigs', 'd-prog']], ['ethereum',
 }
 
 test('a chain page without a table has no signature-table button', async ({ page, u }) => {
-  await page.goto(u('chains/bitcoin/'));
+  // which chain has no signature rows moves as entries gain a table; read it from the data
+  const chain = require('../../data/chains.json').chains.find((c) => !c.sig_sets);
+  expect(chain, 'a chain with no signature rows').toBeTruthy();
+  await page.goto(u(`chains/${chain.id}/`));
+  await expect(page.locator('table.sigtab')).toHaveCount(0);
   await expect(page.locator('#sh-sec-d-sigs')).toHaveCount(0);
 });

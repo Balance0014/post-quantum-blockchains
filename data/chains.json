@@ -481,6 +481,7 @@
    "code": {
     "repo": "bitcoin/bitcoin"
    },
+   "last_reviewed": "2026-12-19",
    "watch": [
     {
      "type": "file",
@@ -503,7 +504,6 @@
      "label": "BIP-362 PR"
     }
    ],
-   "last_reviewed": "2026-12-16",
    "migration": {
     "value": "planned",
     "en": "BIP-361 (Draft) would phase out old signatures in stages; it depends on a post-quantum signature BIP that does not exist yet.",
@@ -581,6 +581,26 @@
      "zh": "BIPs #2410（ML-DSA-44 混合绑定）",
      "date": "2026-12-16",
      "url": "https://github.com/bitcoin/bips/pull/2410"
+    }
+   ],
+   "sig_sets": [
+    {
+     "scheme": "SHRINCS",
+     "family": "hash",
+     "params": "48 B, 548-4615 B, 5777 B",
+     "param_std": false,
+     "track": "var",
+     "basis": "FIPS 205",
+     "role": "proposed",
+     "since": {
+      "en": "BIP 363, pull request 2407; opened 2026-12-10, number assigned 2026-12-15",
+      "zh": "BIP 363，PR 2407；2026-12-10 提出，2026-12-15 分配编号"
+     },
+     "source": "https://github.com/SHRINCS/bips/blob/19e39029f73ff8a1b096ec67798d8d9675955406/bip-0363.md#L85-L89",
+     "note": {
+      "en": "Open pull request, not merged. SHRINCS is a hash-based variant: a stateful path plus SLH-DSA with a parameter set that is not in FIPS 205. BIP-360 and BIP-361 add no signature scheme. Pull request #2410, a hybrid ML-DSA-44 bind by an outside author, was closed without merge on 2026-12-16.",
+      "zh": "PR 尚未合并。SHRINCS 是哈希类变体：一条有状态路径，加上参数集不在 FIPS 205 之内的 SLH-DSA。BIP-360 和 BIP-361 不含签名方案。外部作者的 PR #2410（ML-DSA-44 混合绑定）已于 2026-12-16 关闭，未合并。"
+     }
     }
    ]
   },
@@ -1402,13 +1422,13 @@
    },
    "agility": "fork",
    "note": {
-    "en": "BEP-736 was rewritten on 2026-12-17, and the matching bsc code shipped in v1.8.3; the Hooke fork reaches the Chapel testnet on 2026-12-21 and has no mainnet date. BEP-575 (Falcon) was closed without merging on 2026-12-14. The migration study does not say whether its tests ran on a private testbed or a public network. New L1 is a separate chain, not BSC, and we did not confirm its Devnet-3 launch.",
-    "zh": "BEP-736 在 2026-12-17 改写，对应的 bsc 代码已随 v1.8.3 发布；Hooke 分叉定于 2026-12-21 在 Chapel 测试网激活，主网没有日期。BEP-575（Falcon）已于 2026-12-14 关闭。迁移研究没有说明测试环境；New L1 是另一条链，不是 BSC，我们没有确认其 Devnet-3 上线。"
+    "en": "BEP-736 was rewritten on 2026-12-17, and the matching bsc code shipped in v1.8.3. The Chapel activation day is on the timeline; mainnet has no date. BEP-575 (Falcon) was closed without merging on 2026-12-14. The migration study does not say whether its tests ran on a private testbed or a public network. New L1 is a separate chain, not BSC, and we did not confirm its Devnet-3 launch.",
+    "zh": "BEP-736 于 2026-12-17 改写，对应代码已进入 bsc v1.8.3。Hooke 的 Chapel 激活日见时间线，主网没有日期。BEP-575（Falcon）在 2026-12-14 关闭且未合并。迁移研究没有说明测试环境。New L1 是另一条链，不是 BSC，我们没有确认其 Devnet-3 上线。"
    },
    "latest_step": {
     "date": "2026-12-17",
     "text": "bsc v1.8.3 ships ML-DSA-65 and SLH-DSA precompiles; Hooke is set for the Chapel testnet on 21 Dec 2026, mainnet not scheduled.",
-    "zh": "bsc v1.8.3 带上 ML-DSA-65 和 SLH-DSA 预编译；Hooke 定于 2026-12-21 在 Chapel 测试网启用，主网未定。"
+    "zh": "bsc v1.8.3 发布 ML-DSA-65 与 SLH-DSA 预编译；Chapel 上的 Hooke 启用日为 2026-12-21，主网未定。"
    },
    "milestones": [
     {
@@ -1524,7 +1544,7 @@
      "type": "code",
      "grade": "primary",
      "name": "bsc v1.8.3 ships the Hooke precompiles (ML-DSA-65 at 0x71, SLH-DSA-SHA2-128s at 0x72). Hooke is set for the Chapel testnet on 21 Dec 2026 at 06:30 UTC; mainnet activation is not scheduled. The precompiles let contracts verify these signatures; they do not change how accounts sign.",
-     "zh": "bsc v1.8.3 带上 Hooke 预编译（ML-DSA-65 在 0x71，SLH-DSA-SHA2-128s 在 0x72）。Hooke 定于 2026-12-21 06:30（UTC）在 Chapel 测试网启用；主网启用时间未定。预编译让合约能验这两种签名，不改变账户本身的签名方式。",
+     "zh": "bsc v1.8.3 发布 Hooke 预编译：合约可验 ML-DSA-65（地址 0x71）与 SLH-DSA-SHA2-128s（地址 0x72）。Chapel 测试网计划在 2026-12-21 06:30 UTC 启用；主网启用时间未定。预编译不改变账户本身的签名方式。",
      "status": {
       "en": "Released; testnet on 21 Dec 2026",
       "zh": "已发布；测试网 2026-12-21 启用"
@@ -1573,7 +1593,7 @@
      "label": "BEP-736"
     }
    ],
-   "last_reviewed": "2026-12-18",
+   "last_reviewed": "2026-12-19",
    "x_talk": [
     {
      "date": "2026-12-17",
@@ -2102,6 +2122,7 @@
     "zh": "协议层目前不验证任何抗量子签名。提案：ML-DSA-44 类型化交易签名者（SIMD-0759，2026-12-17 以 Idea 阶段合并，尚无功能开关）；Falcon-512 系统调用（SIMD-0461）已关闭。Anza 在私有原型集群上测试 Falcon-512 和一种哈希签名方案。"
    },
    "algo_chips": [
+    "fips204",
     "falcon"
    ],
    "consensus": {
@@ -2118,10 +2139,9 @@
     "zh": "无法确认 Project Eleven 的抗量子测试网是 Solana 的公共测试网。"
    },
    "latest_step": {
-    "date": "2026-12-14",
-    "text": "The Solana Foundation's update of 2026-12-14 repeats the 31 Mar 2027 target and lists the open SIMD-0759; Squads' Falcon-512 signing on mainnet is third-party work.",
-    "zh": "Solana 基金会 2026-12-14 的更新重申 2027-03-31 的目标，并列出仍在讨论的 SIMD-0759；Squads 在主网上的 Falcon-512 签名属于第三方工作。",
-    "is_check_date": false
+    "date": "2026-12-17",
+    "text": "SIMD-0759 merged into the SIMD repository as an Idea-stage proposal; no feature gate, and the stage stays 1.",
+    "zh": "SIMD-0759 以 Idea 阶段合并进 SIMD 库；没有功能开关，阶段仍为 1。"
    },
    "milestones": [
     {
@@ -2183,6 +2203,19 @@
      "verified": true,
      "checked": false,
      "progress": false
+    },
+    {
+     "date": "2026-12-17",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "SIMD-0759 merged as Idea; it names ML-DSA-44 and has no feature gate.",
+     "zh": "SIMD-0759以Idea合并，ML-DSA-44。",
+     "status": {
+      "en": "Merged; status Idea",
+      "zh": "已合并；状态 Idea"
+     },
+     "source_url": "https://github.com/solana-foundation/solana-improvement-documents/pull/759",
+     "verified": true
     }
    ],
    "unverified": [
@@ -2356,7 +2389,7 @@
      "label": "solana-sdk PR #537"
     }
    ],
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-19",
    "closed_unmerged": [
     {
      "name": "SIMD-0461",
@@ -9435,15 +9468,15 @@
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
-    "en": "An open rusty-kaspa pull request on a pq branch adds an SLH-DSA-SHA2-128s script opcode, and draft KIP-22 only hides keys; nothing is merged to master or released.",
-    "zh": "rusty-kaspa 的 pq 分支上有一个未合并的 PR，加入 SLH-DSA-SHA2-128s 脚本操作码；草案 KIP-22 只隐藏公钥；master 上没有合并，也没有发布版本。"
+    "en": "Pull request #1199 merged into the pq branch on 2026-12-17; master, mainnet and the KIP repository do not have the opcode.",
+    "zh": "PR #1199 已于 2026-12-17 合并进 pq 分支；master、主网和 KIP 库都还没有这个操作码。"
    },
    "algo": {
-    "en": "None",
-    "zh": "尚无抗量子方案"
+    "en": "None on mainnet or master. The pq branch adds OpSphincs for all 12 FIPS 205 parameter sets; mainnet activation is set to never.",
+    "zh": "主网和 master 上尚无。pq 分支加入 OpSphincs，覆盖 FIPS 205 的 12 个参数集；主网激活设为从不。"
    },
    "algo_chips": [
-    "none"
+    "fips205"
    ],
    "consensus": {
     "en": "Proof of Work (PoW)",
@@ -9453,7 +9486,11 @@
     "en": "Nothing post-quantum at the protocol level. A standard Kaspa address carries the 32-byte Schnorr public key itself, so the key is public wherever the address is. A wallet can already build P2SH addresses that hide the key until spending, but this is not a post-quantum signature.",
     "zh": "协议层没有。Kaspa 标准地址里直接就是 32 字节的 Schnorr 公钥，地址公开在哪里，公钥就公开在哪里。钱包现在就能用 P2SH 地址把公钥藏到花费时，但这不是抗量子签名。"
    },
-   "agility": "unknown",
+   "agility": "fork",
+   "agility_note": {
+    "en": "The pq branch gates the new opcodes with pq_activation: always on the testnet 14 parameters, never on mainnet.",
+    "zh": "pq 分支用 pq_activation 开关控制新操作码：testnet 14 参数为始终开启，主网为从不开启。"
+   },
    "note": {
     "en": "Pay-to-public-key addresses expose keys from the start. KIP-22 (Draft, open PR #48) would standardize a hashed-key wallet convention with no consensus change; spends still reveal the key, from which a quantum computer could still derive the private key. An older, different \"KIP22\" P2MR pull request (#37, outside contributor) is also open.",
     "zh": "直接付款给公钥的地址从一开始就暴露公钥。KIP-22（草案，PR #48）要把「哈希公钥」钱包做法标准化，不改共识；花费时仍会暴露公钥，量子计算机仍可由公钥算出私钥。另有一个外部贡献者提交的、内容不同的旧「KIP22」P2MR PR（#37）也未合并。"
@@ -9477,9 +9514,9 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-13",
-    "text": "An open pull request on the pq branch of rusty-kaspa adds an SLH-DSA-SHA2-128s script opcode; it is not merged and no release or mainnet activation exists.",
-    "zh": "rusty-kaspa 的 pq 分支上有一个未合并的 PR，加入 SLH-DSA-SHA2-128s 脚本操作码；尚未合并，没有发布版本，也没有主网激活。"
+    "date": "2026-12-17",
+    "text": "rusty-kaspa pull request #1199 merged into the pq branch: OpSphincs verifies the 12 FIPS 205 parameter sets. master is unchanged, and no public testnet 14 was confirmed.",
+    "zh": "rusty-kaspa PR #1199 合并进 pq 分支：OpSphincs 可验 FIPS 205 的 12 个参数集。master 未改，也没有确认公开的 testnet 14。"
    },
    "milestones": [
     {
@@ -9528,15 +9565,28 @@
      "date": "2026-12-13",
      "type": "code",
      "grade": "primary",
-     "name": "rusty-kaspa pull request #1199, open and based on the pq branch: adds an SLH-DSA-SHA2-128s script opcode (OpSphincsPlus) and OpSigHash. Not merged; no release or mainnet activation.",
-     "zh": "rusty-kaspa PR #1199，未合并，基于 pq 分支：加入 SLH-DSA-SHA2-128s 脚本操作码（OpSphincsPlus）和 OpSigHash。尚未合并；没有发布版本，也没有主网激活。",
+     "name": "rusty-kaspa pull request #1199 opened against the pq branch: adds an SLH-DSA script opcode and OpSigHash.",
+     "zh": "rusty-kaspa PR #1199 向 pq 分支提出：加入 SLH-DSA 脚本操作码和 OpSigHash。",
      "status": {
-      "en": "Open pull request; not merged",
-      "zh": "PR 未合并"
+      "en": "Opened against the pq branch; merged into that branch on 2026-12-17",
+      "zh": "向 pq 分支提出；2026-12-17 合并进该分支"
      },
      "source_url": "https://github.com/kaspanet/rusty-kaspa/pull/1199",
      "verified": true,
      "progress": false
+    },
+    {
+     "date": "2026-12-17",
+     "type": "code",
+     "grade": "primary",
+     "name": "PR 1199 merged into the pq branch; OpSphincs covers 12 FIPS 205 sets.",
+     "zh": "PR 1199合并进pq分支：12个FIPS 205。",
+     "status": {
+      "en": "Merged into the pq branch; not on master",
+      "zh": "已合并进 pq 分支；未进入 master"
+     },
+     "source_url": "https://github.com/kaspanet/rusty-kaspa/commit/2cfe2daa322d17cc87ff1409ea9cfc53fb8fc3d0",
+     "verified": true
     }
    ],
    "unverified": [],
@@ -9605,11 +9655,35 @@
    "code": {
     "repo": "kaspanet/rusty-kaspa"
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-19",
    "extra_sources": [
     {
      "label": "Community draft KIP by bitcoinsSG: P2PKH-Blake2b-256-via-P2SH addresses that hide the public key (outside the KIP repository)",
      "url": "https://github.com/bitcoinsSG/Kaspas-Phase-I-Towards-Quantum-Resiliency"
+    },
+    {
+     "label": "rusty-kaspa pull request #1199, merged into the pq branch on 2026-12-17",
+     "url": "https://github.com/kaspanet/rusty-kaspa/pull/1199"
+    }
+   ],
+   "sig_sets": [
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash",
+     "params": "SHA2-128s, SHA2-128f, SHA2-192s, SHA2-192f, SHA2-256s, SHA2-256f, SHAKE-128s, SHAKE-128f, SHAKE-192s, SHAKE-192f, SHAKE-256s, SHAKE-256f",
+     "param_std": true,
+     "track": "std",
+     "role": "experimental",
+     "since": {
+      "en": "Merged into the pq branch 2026-12-17",
+      "zh": "2026-12-17 合并进 pq 分支"
+     },
+     "since_date": "2026-12-17",
+     "source": "https://github.com/kaspanet/rusty-kaspa/blob/2cfe2daa322d17cc87ff1409ea9cfc53fb8fc3d0/crypto/txscript/src/opcodes/sphincs_plus.rs#L8-L25",
+     "note": {
+      "en": "OpSphincs takes a tag for one of the 12 FIPS 205 sets. Testnet 14 parameters set pq_activation to always; mainnet sets it to never. master still treats opcode 0xdb as unknown. No public testnet 14 was confirmed.",
+      "zh": "OpSphincs 用一个标签选择 FIPS 205 的 12 个参数集之一。testnet 14 参数把 pq_activation 设为始终开启，主网设为从不。master 仍把操作码 0xdb 当作未知。没有确认公开的 testnet 14。"
+     }
     }
    ]
   },
@@ -9861,9 +9935,9 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-16",
-    "text": "CIP pull request #1371 on post-quantum migration was opened; like #1341 and #1346 it is not merged and has no CIP number.",
-    "zh": "抗量子迁移的 CIP PR #1371 已提出；和 #1341、#1346 一样尚未合并，也没有 CIP 编号。",
+    "date": "2026-12-17",
+    "text": "CIP pull request #1346 was marked ready for review; it is still open and has no CIP number.",
+    "zh": "CIP PR #1346 已标为可供审阅；仍未合并，也没有 CIP 编号。",
     "is_check_date": false
    },
    "milestones": [
@@ -10027,6 +10101,20 @@
      "verified": true,
      "progress": false,
      "checked": false
+    },
+    {
+     "date": "2026-12-17",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "CIP pull request #1346, \"Post-Quantum Credential Migration\", was marked ready for review. It is still open and has no CIP number.",
+     "zh": "CIP PR #1346「Post-Quantum Credential Migration」标为可供审阅。仍未合并，也没有 CIP 编号。",
+     "status": {
+      "en": "Open, ready for review; no CIP number",
+      "zh": "未合并，已可供审阅；还没有 CIP 编号"
+     },
+     "source_url": "https://github.com/cardano-foundation/CIPs/pull/1346",
+     "verified": true,
+     "progress": false
     }
    ],
    "unverified": [
@@ -10192,7 +10280,7 @@
      "label": "CIP PR #1341"
     }
    ],
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-19",
    "closed_unmerged": [
     {
      "name": "CIP #441",
@@ -25669,9 +25757,9 @@
     "zh": "Verona 原名 XION。阶段判定针对账户（持币人）签名。主网验证者的共识密钥仍是 Ed25519。我们没有核实主网上是否已有账户在用 ML-DSA-65 密钥，也没有核实哪些钱包能创建这种账户。"
    },
    "latest_step": {
-    "date": "2026-12-16",
-    "text": "Four pull requests are open to extend ML-DSA-65 to validators and smart accounts; none is in a release. On mainnet, ML-DSA-65 account keys stay opt-in.",
-    "zh": "四个 PR 待合并，要把 ML-DSA-65 扩到验证者和智能账户，均未发布。主网上 ML-DSA-65 账户密钥仍是可选。",
+    "date": "2026-12-18",
+    "text": "Release v35.0.1 and governance proposal 70 set a v35 upgrade at height 27,328,000 that adds ML-DSA-65 login verification for JWK audiences. Mainnet still runs v34; account keys stay ML-DSA-65 opt-in.",
+    "zh": "v35.0.1 与治理提案 70 把 v35 升级定在高度 27,328,000，为 JWK 受众加入 ML-DSA-65 登录验签。主网仍运行 v34；账户密钥仍是 ML-DSA-65 可选。",
     "is_check_date": false
    },
    "milestones": [
@@ -25721,6 +25809,23 @@
       "https://github.com/burnt-labs/xion/pull/782"
      ],
      "checked": false
+    },
+    {
+     "date": "2026-12-18",
+     "type": "code",
+     "grade": "primary",
+     "name": "Release v35.0.1 and governance proposal 70: the v35 upgrade is set for height 27,328,000 and adds ML-DSA-65 login verification for JWK audiences. Account signatures are unchanged. Mainnet still runs v34.0.0-sec; the proposal is in voting.",
+     "zh": "v35.0.1 发布，治理提案 70 把 v35 升级定在高度 27,328,000，为 JWK 受众加入 ML-DSA-65 登录验签。账户签名不变。主网仍运行 v34.0.0-sec；提案仍在投票。",
+     "status": {
+      "en": "Released; upgrade proposal in voting; not on mainnet",
+      "zh": "已发布；升级提案投票中；尚未上主网"
+     },
+     "source_url": "https://github.com/burnt-labs/xion/releases/tag/v35.0.1",
+     "verified": true,
+     "progress": false,
+     "extra_sources": [
+      "https://api.xion-mainnet-1.burnt.com/cosmos/gov/v1/proposals/70"
+     ]
     }
    ],
    "unverified": [],
@@ -25729,7 +25834,9 @@
     "https://github.com/cosmos/cosmos-sdk/blob/64fd208a11fb54f7ffdca1a1290c2cfbbc254e49/crypto/keyring/keyring.go#L213",
     "https://github.com/burnt-labs/xion/blob/b5ce16d26f9bd33a1d2631df36355a507a02c63b/go.mod#L43",
     "https://github.com/burnt-labs/xion/releases/tag/v32.0.0",
-    "https://api.xion-mainnet-1.burnt.com/cosmos/auth/v1beta1/params"
+    "https://api.xion-mainnet-1.burnt.com/cosmos/auth/v1beta1/params",
+    "https://github.com/burnt-labs/xion/releases/tag/v35.0.1",
+    "https://api.xion-mainnet-1.burnt.com/cosmos/gov/v1/proposals/70"
    ],
    "network": {
     "probe": {
@@ -25743,7 +25850,7 @@
    "code": {
     "repo": "burnt-labs/xion"
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-19",
    "migration": {
     "value": "available",
     "en": "A Verona holder can set up an account with an ML-DSA-65 key and move coins to it; secp256k1 accounts keep working, so moving is the holder's choice.",
@@ -25807,6 +25914,7 @@
     "2026-12-16: mainnet REST: applied upgrade plans v32 (24,718,000), v33 (24,852,000), v34 (26,271,000); no pending plan; newest governance proposals #67 (v34 upgrade) and #68 (a contract code upload); node reports v34.0.0-sec; auth parameters unchanged, sig_verify_cost_mldsa65 = 750",
     "burnt-labs/xion: releases v33.0.1, v33.0.2, v34.0.0 (public build of the v34 upgrade, 5 Dec 2026) and v35.0.0-rc1 to rc4 read; v33 and v34 notes carry no signature change; v34.0.0 go.mod uses burnt-labs/cosmos-sdk v0.55.2-xion.1, which still verifies ML-DSA-65",
     "burnt-labs/xion pull requests: #734 (ML-DSA-65 keys for x/jwk audiences, merged into release/v35 on 11 Dec 2026, not on mainnet) and open #779, #780, #782, #785, #786 on release/v36; most of these were opened by the project's automated account",
+    "2026-12-19: v34.0.1 is a rebuild of v34.0.0 with the same Go code and no state change. v35.0.1 is the build for proposal 70, still in voting, upgrade height 27,328,000; mainnet node reports v34.0.0-sec at height 27,152,089; current_plan is empty",
     "Not checked: whether any mainnet account already uses an ML-DSA-65 key, and which wallets can create one"
    ],
    "x_talk": [

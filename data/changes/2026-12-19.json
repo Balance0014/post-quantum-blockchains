@@ -1,13 +1,117 @@
 {
  "date": "2026-12-19",
  "kind": "corrections",
- "version": "0.7.20",
+ "version": "0.7.21",
  "about": "Facts changed in data on 2026-12-19, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Written by hand, not by the patrol.",
  "title": {
-  "en": "XRP Ledger: repository name xrpld, draft Dilithium and UOV pull requests in the stage sentence",
-  "zh": "XRP Ledger：仓库名改为 xrpld，阶段依据补上 Dilithium 和 UOV 草稿 PR"
+  "en": "Kaspa, Solana, Cardano, Verona and XRP Ledger status; Bitcoin signature table",
+  "zh": "Kaspa、Solana、Cardano、Verona 和 XRP Ledger 的状态；比特币签名明细"
  },
  "chains": [
+  {
+   "chain": "kaspa",
+   "short": {
+    "en": "PR #1199 merged into the pq branch; stage stays 1",
+    "zh": "PR #1199 已合并进 pq 分支；阶段仍为 1"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The 13 Dec 2026 row now says the pull request was opened against the pq branch and merged into that branch on 17 Dec 2026. Added the 17 Dec 2026 row: the merge adds OpSphincs and OpSigHash; master and mainnet are unchanged, and no public testnet 14 was confirmed.",
+     "zh": "2026-12-13 一行改为该 PR 向 pq 分支提出，并于 2026-12-17 合并进该分支。补上 2026-12-17 一行：合并加入 OpSphincs 和 OpSigHash；master 和主网未改，也没有确认公开的 testnet 14。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 17 Dec 2026.",
+     "zh": "现为 2026-12-17。"
+    }
+   ]
+  },
+  {
+   "chain": "solana",
+   "short": {
+    "en": "SIMD-0759 merged as Idea; stage stays 1",
+    "zh": "SIMD-0759 以 Idea 合并；阶段仍为 1"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 17 Dec 2026 row: SIMD-0759 merged with status Idea and no feature gate.",
+     "zh": "补上 2026-12-17 一行：SIMD-0759 以 Idea 状态合并，没有功能开关。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 17 Dec 2026.",
+     "zh": "现为 2026-12-17。"
+    }
+   ]
+  },
+  {
+   "chain": "cardano",
+   "short": {
+    "en": "CIP pull request #1346 marked ready for review; stage stays 2",
+    "zh": "CIP PR #1346 标为可供审阅；阶段仍为 2"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 17 Dec 2026 row: pull request #1346 was marked ready for review and is still unmerged, with no CIP number.",
+     "zh": "补上 2026-12-17 一行：PR #1346 标为可供审阅，仍未合并，也没有 CIP 编号。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 17 Dec 2026.",
+     "zh": "现为 2026-12-17。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin",
+   "short": {
+    "en": "signature table lists BIP 363; stage stays 2",
+    "zh": "签名明细列出 BIP 363；阶段仍为 2"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added a signature row for BIP 363 (SHRINCS), an open pull request. BIP-360 and BIP-361 add no signature scheme. Pull request #2410 was closed without merge.",
+     "zh": "补上 BIP 363（SHRINCS）一行，该 PR 尚未合并。BIP-360 和 BIP-361 不含签名方案。PR #2410 已关闭，未合并。"
+    }
+   ]
+  },
+  {
+   "chain": "bnb-chain",
+   "short": {
+    "en": "holder text names ML-DSA-65 and v1.8.3; stage stays 2",
+    "zh": "持币人文字改为 ML-DSA-65 和 v1.8.3；阶段仍为 2"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The holder text now names ML-DSA-65 and bsc v1.8.3. The Chinese page wording was tightened where the Hooke date and precompile addresses were repeated.",
+     "zh": "持币人文字现写明 ML-DSA-65 和 bsc v1.8.3。中文页里重复的 Hooke 日期和预编译地址已收紧。"
+    }
+   ]
+  },
+  {
+   "chain": "verona",
+   "short": {
+    "en": "v35.0.1 adds ML-DSA-65 login checks; mainnet still on v34; stage stays 4",
+    "zh": "v35.0.1 加入 ML-DSA-65 登录验签；主网仍为 v34；阶段仍为 4"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 18 Dec 2026 row: release v35.0.1 and proposal 70 set a v35 upgrade at height 27,328,000 that adds ML-DSA-65 login verification for JWK audiences. Account signatures are unchanged. Mainnet still runs v34.0.0-sec.",
+     "zh": "补上 2026-12-18 一行：v35.0.1 与提案 70 把 v35 升级定在高度 27,328,000，为 JWK 受众加入 ML-DSA-65 登录验签。账户签名不变。主网仍运行 v34.0.0-sec。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 18 Dec 2026.",
+     "zh": "现为 2026-12-18。"
+    }
+   ]
+  },
   {
    "chain": "xrp-ledger",
    "short": {

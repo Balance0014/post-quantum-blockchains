@@ -1,0 +1,1357 @@
+{
+ "version": "0.7.21",
+ "release": "0.7.21",
+ "date": "2026-12-19",
+ "fingerprint": "b4200a12b02e7a93",
+ "cards_fingerprint": "0cd8859a58fa2981",
+ "stable_fingerprint": "466bb058cf778e4e",
+ "files": [
+  "C01",
+  "C02",
+  "C03",
+  "C04",
+  "C05",
+  "C06",
+  "cards/abelian",
+  "cards/adi",
+  "cards/aere-network",
+  "cards/akash",
+  "cards/algorand",
+  "cards/aptos",
+  "cards/arweave",
+  "cards/avalanche",
+  "cards/aztec",
+  "cards/beam",
+  "cards/beldex",
+  "cards/bitcoin",
+  "cards/bitcoin-cash",
+  "cards/bitcoin-sv",
+  "cards/bittensor",
+  "cards/bittorrent-chain",
+  "cards/bitway",
+  "cards/bnb-chain",
+  "cards/canton-network",
+  "cards/cardano",
+  "cards/celestia",
+  "cards/cellframe",
+  "cards/conflux",
+  "cards/cosmos",
+  "cards/cronos",
+  "cards/dash",
+  "cards/decred",
+  "cards/dilithion",
+  "cards/discrete",
+  "cards/dogecoin",
+  "cards/ethereum",
+  "cards/ethereum-classic",
+  "cards/fetch-ai",
+  "cards/filecoin",
+  "cards/flare",
+  "cards/gate-layer",
+  "cards/gnosis",
+  "cards/hedera",
+  "cards/hyperliquid",
+  "cards/injective",
+  "cards/internet-computer",
+  "cards/iota",
+  "cards/kaia",
+  "cards/kaspa",
+  "cards/kcc",
+  "cards/kite-2",
+  "cards/litecoin",
+  "cards/mantle",
+  "cards/memecore",
+  "cards/minima",
+  "cards/mochimo",
+  "cards/monad",
+  "cards/monero",
+  "cards/near",
+  "cards/neptune-cash",
+  "cards/neptune-privacy",
+  "cards/nervos-ckb",
+  "cards/nexus",
+  "cards/ozone-chain",
+  "cards/parano1d",
+  "cards/pearl",
+  "cards/pi-network",
+  "cards/plasma",
+  "cards/polkadot",
+  "cards/polygon",
+  "cards/provenance",
+  "cards/q-bitx",
+  "cards/qbit",
+  "cards/qrl",
+  "cards/quantaureum",
+  "cards/quantumcoin",
+  "cards/quantus",
+  "cards/raqcoin",
+  "cards/ritual",
+  "cards/sei",
+  "cards/solana",
+  "cards/soon",
+  "cards/stable",
+  "cards/stacks",
+  "cards/starknet",
+  "cards/stellar",
+  "cards/sui",
+  "cards/terra-classic",
+  "cards/tezos",
+  "cards/theta",
+  "cards/thorchain",
+  "cards/tidecoin",
+  "cards/ton",
+  "cards/tron",
+  "cards/vechain",
+  "cards/verona",
+  "cards/whitechain",
+  "cards/x-layer",
+  "cards/xdc-network",
+  "cards/xrp-ledger",
+  "cards/zcash"
+ ],
+ "dims": {
+  "C01": [
+   1920,
+   1364
+  ],
+  "C04": [
+   1920,
+   967
+  ],
+  "C06": [
+   1920,
+   876
+  ],
+  "cards/bitcoin": [
+   1200,
+   630
+  ],
+  "cards/ethereum": [
+   1200,
+   630
+  ],
+  "cards/bnb-chain": [
+   1200,
+   630
+  ],
+  "cards/xrp-ledger": [
+   1200,
+   630
+  ],
+  "cards/solana": [
+   1200,
+   630
+  ],
+  "cards/tron": [
+   1200,
+   630
+  ],
+  "cards/hyperliquid": [
+   1200,
+   630
+  ],
+  "cards/zcash": [
+   1200,
+   630
+  ],
+  "cards/dogecoin": [
+   1200,
+   630
+  ],
+  "cards/monero": [
+   1200,
+   630
+  ],
+  "cards/nexus": [
+   1200,
+   630
+  ],
+  "cards/starknet": [
+   1200,
+   630
+  ],
+  "cards/algorand": [
+   1200,
+   630
+  ],
+  "cards/nervos-ckb": [
+   1200,
+   630
+  ],
+  "cards/raqcoin": [
+   1200,
+   630
+  ],
+  "cards/mochimo": [
+   1200,
+   630
+  ],
+  "cards/qrl": [
+   1200,
+   630
+  ],
+  "cards/tidecoin": [
+   1200,
+   630
+  ],
+  "cards/abelian": [
+   1200,
+   630
+  ],
+  "cards/cellframe": [
+   1200,
+   630
+  ],
+  "cards/quantumcoin": [
+   1200,
+   630
+  ],
+  "cards/neptune-cash": [
+   1200,
+   630
+  ],
+  "cards/quantus": [
+   1200,
+   630
+  ],
+  "cards/bitcoin-cash": [
+   1200,
+   630
+  ],
+  "cards/litecoin": [
+   1200,
+   630
+  ],
+  "cards/ethereum-classic": [
+   1200,
+   630
+  ],
+  "cards/dash": [
+   1200,
+   630
+  ],
+  "cards/kaspa": [
+   1200,
+   630
+  ],
+  "cards/beldex": [
+   1200,
+   630
+  ],
+  "cards/cardano": [
+   1200,
+   630
+  ],
+  "cards/near": [
+   1200,
+   630
+  ],
+  "cards/avalanche": [
+   1200,
+   630
+  ],
+  "cards/polkadot": [
+   1200,
+   630
+  ],
+  "cards/cosmos": [
+   1200,
+   630
+  ],
+  "cards/internet-computer": [
+   1200,
+   630
+  ],
+  "cards/stellar": [
+   1200,
+   630
+  ],
+  "cards/ton": [
+   1200,
+   630
+  ],
+  "cards/sui": [
+   1200,
+   630
+  ],
+  "cards/hedera": [
+   1200,
+   630
+  ],
+  "cards/xdc-network": [
+   1200,
+   630
+  ],
+  "cards/canton-network": [
+   1200,
+   630
+  ],
+  "cards/bittensor": [
+   1200,
+   630
+  ],
+  "cards/cronos": [
+   1200,
+   630
+  ],
+  "cards/mantle": [
+   1200,
+   630
+  ],
+  "cards/kcc": [
+   1200,
+   630
+  ],
+  "cards/polygon": [
+   1200,
+   630
+  ],
+  "cards/gate-layer": [
+   1200,
+   630
+  ],
+  "cards/injective": [
+   1200,
+   630
+  ],
+  "cards/pi-network": [
+   1200,
+   630
+  ],
+  "cards/stacks": [
+   1200,
+   630
+  ],
+  "cards/whitechain": [
+   1200,
+   630
+  ],
+  "cards/memecore": [
+   1200,
+   630
+  ],
+  "cards/x-layer": [
+   1200,
+   630
+  ],
+  "cards/bitway": [
+   1200,
+   630
+  ],
+  "cards/pearl": [
+   1200,
+   630
+  ],
+  "cards/qbit": [
+   1200,
+   630
+  ],
+  "cards/discrete": [
+   1200,
+   630
+  ],
+  "cards/dilithion": [
+   1200,
+   630
+  ],
+  "cards/parano1d": [
+   1200,
+   630
+  ],
+  "cards/aere-network": [
+   1200,
+   630
+  ],
+  "cards/minima": [
+   1200,
+   630
+  ],
+  "cards/quantaureum": [
+   1200,
+   630
+  ],
+  "cards/filecoin": [
+   1200,
+   630
+  ],
+  "cards/flare": [
+   1200,
+   630
+  ],
+  "cards/vechain": [
+   1200,
+   630
+  ],
+  "cards/aptos": [
+   1200,
+   630
+  ],
+  "cards/provenance": [
+   1200,
+   630
+  ],
+  "cards/celestia": [
+   1200,
+   630
+  ],
+  "cards/bittorrent-chain": [
+   1200,
+   630
+  ],
+  "cards/bitcoin-sv": [
+   1200,
+   630
+  ],
+  "cards/terra-classic": [
+   1200,
+   630
+  ],
+  "cards/tezos": [
+   1200,
+   630
+  ],
+  "cards/sei": [
+   1200,
+   630
+  ],
+  "cards/plasma": [
+   1200,
+   630
+  ],
+  "cards/gnosis": [
+   1200,
+   630
+  ],
+  "cards/monad": [
+   1200,
+   630
+  ],
+  "cards/ozone-chain": [
+   1200,
+   630
+  ],
+  "cards/beam": [
+   1200,
+   630
+  ],
+  "cards/thorchain": [
+   1200,
+   630
+  ],
+  "cards/decred": [
+   1200,
+   630
+  ],
+  "cards/kaia": [
+   1200,
+   630
+  ],
+  "cards/conflux": [
+   1200,
+   630
+  ],
+  "cards/soon": [
+   1200,
+   630
+  ],
+  "cards/adi": [
+   1200,
+   630
+  ],
+  "cards/iota": [
+   1200,
+   630
+  ],
+  "cards/arweave": [
+   1200,
+   630
+  ],
+  "cards/akash": [
+   1200,
+   630
+  ],
+  "cards/theta": [
+   1200,
+   630
+  ],
+  "cards/neptune-privacy": [
+   1200,
+   630
+  ],
+  "cards/stable": [
+   1200,
+   630
+  ],
+  "cards/fetch-ai": [
+   1200,
+   630
+  ],
+  "cards/kite-2": [
+   1200,
+   630
+  ],
+  "cards/ritual": [
+   1200,
+   630
+  ],
+  "cards/q-bitx": [
+   1200,
+   630
+  ],
+  "cards/verona": [
+   1200,
+   630
+  ],
+  "cards/aztec": [
+   1200,
+   630
+  ],
+  "C02": [
+   1920,
+   1073
+  ],
+  "C03": [
+   1920,
+   887
+  ],
+  "C05": [
+   1920,
+   1259
+  ],
+  "C01-zh": [
+   1920,
+   1324
+  ],
+  "C04-zh": [
+   1920,
+   967
+  ],
+  "C06-zh": [
+   1920,
+   876
+  ],
+  "cards/bitcoin-zh": [
+   1200,
+   630
+  ],
+  "cards/ethereum-zh": [
+   1200,
+   630
+  ],
+  "cards/bnb-chain-zh": [
+   1200,
+   630
+  ],
+  "cards/xrp-ledger-zh": [
+   1200,
+   630
+  ],
+  "cards/solana-zh": [
+   1200,
+   630
+  ],
+  "cards/tron-zh": [
+   1200,
+   630
+  ],
+  "cards/hyperliquid-zh": [
+   1200,
+   630
+  ],
+  "cards/zcash-zh": [
+   1200,
+   630
+  ],
+  "cards/dogecoin-zh": [
+   1200,
+   630
+  ],
+  "cards/monero-zh": [
+   1200,
+   630
+  ],
+  "cards/nexus-zh": [
+   1200,
+   630
+  ],
+  "cards/starknet-zh": [
+   1200,
+   630
+  ],
+  "cards/algorand-zh": [
+   1200,
+   630
+  ],
+  "cards/nervos-ckb-zh": [
+   1200,
+   630
+  ],
+  "cards/raqcoin-zh": [
+   1200,
+   630
+  ],
+  "cards/mochimo-zh": [
+   1200,
+   630
+  ],
+  "cards/qrl-zh": [
+   1200,
+   630
+  ],
+  "cards/tidecoin-zh": [
+   1200,
+   630
+  ],
+  "cards/abelian-zh": [
+   1200,
+   630
+  ],
+  "cards/cellframe-zh": [
+   1200,
+   630
+  ],
+  "cards/quantumcoin-zh": [
+   1200,
+   630
+  ],
+  "cards/neptune-cash-zh": [
+   1200,
+   630
+  ],
+  "cards/quantus-zh": [
+   1200,
+   630
+  ],
+  "cards/bitcoin-cash-zh": [
+   1200,
+   630
+  ],
+  "cards/litecoin-zh": [
+   1200,
+   630
+  ],
+  "cards/ethereum-classic-zh": [
+   1200,
+   630
+  ],
+  "cards/dash-zh": [
+   1200,
+   630
+  ],
+  "cards/kaspa-zh": [
+   1200,
+   630
+  ],
+  "cards/beldex-zh": [
+   1200,
+   630
+  ],
+  "cards/cardano-zh": [
+   1200,
+   630
+  ],
+  "cards/near-zh": [
+   1200,
+   630
+  ],
+  "cards/avalanche-zh": [
+   1200,
+   630
+  ],
+  "cards/polkadot-zh": [
+   1200,
+   630
+  ],
+  "cards/cosmos-zh": [
+   1200,
+   630
+  ],
+  "cards/internet-computer-zh": [
+   1200,
+   630
+  ],
+  "cards/stellar-zh": [
+   1200,
+   630
+  ],
+  "cards/ton-zh": [
+   1200,
+   630
+  ],
+  "cards/sui-zh": [
+   1200,
+   630
+  ],
+  "cards/hedera-zh": [
+   1200,
+   630
+  ],
+  "cards/xdc-network-zh": [
+   1200,
+   630
+  ],
+  "cards/canton-network-zh": [
+   1200,
+   630
+  ],
+  "cards/bittensor-zh": [
+   1200,
+   630
+  ],
+  "cards/cronos-zh": [
+   1200,
+   630
+  ],
+  "cards/mantle-zh": [
+   1200,
+   630
+  ],
+  "cards/kcc-zh": [
+   1200,
+   630
+  ],
+  "cards/polygon-zh": [
+   1200,
+   630
+  ],
+  "cards/gate-layer-zh": [
+   1200,
+   630
+  ],
+  "cards/injective-zh": [
+   1200,
+   630
+  ],
+  "cards/pi-network-zh": [
+   1200,
+   630
+  ],
+  "cards/stacks-zh": [
+   1200,
+   630
+  ],
+  "cards/whitechain-zh": [
+   1200,
+   630
+  ],
+  "cards/memecore-zh": [
+   1200,
+   630
+  ],
+  "cards/x-layer-zh": [
+   1200,
+   630
+  ],
+  "cards/bitway-zh": [
+   1200,
+   630
+  ],
+  "cards/pearl-zh": [
+   1200,
+   630
+  ],
+  "cards/qbit-zh": [
+   1200,
+   630
+  ],
+  "cards/discrete-zh": [
+   1200,
+   630
+  ],
+  "cards/dilithion-zh": [
+   1200,
+   630
+  ],
+  "cards/parano1d-zh": [
+   1200,
+   630
+  ],
+  "cards/aere-network-zh": [
+   1200,
+   630
+  ],
+  "cards/minima-zh": [
+   1200,
+   630
+  ],
+  "cards/quantaureum-zh": [
+   1200,
+   630
+  ],
+  "cards/filecoin-zh": [
+   1200,
+   630
+  ],
+  "cards/flare-zh": [
+   1200,
+   630
+  ],
+  "cards/vechain-zh": [
+   1200,
+   630
+  ],
+  "cards/aptos-zh": [
+   1200,
+   630
+  ],
+  "cards/provenance-zh": [
+   1200,
+   630
+  ],
+  "cards/celestia-zh": [
+   1200,
+   630
+  ],
+  "cards/bittorrent-chain-zh": [
+   1200,
+   630
+  ],
+  "cards/bitcoin-sv-zh": [
+   1200,
+   630
+  ],
+  "cards/terra-classic-zh": [
+   1200,
+   630
+  ],
+  "cards/tezos-zh": [
+   1200,
+   630
+  ],
+  "cards/sei-zh": [
+   1200,
+   630
+  ],
+  "cards/plasma-zh": [
+   1200,
+   630
+  ],
+  "cards/gnosis-zh": [
+   1200,
+   630
+  ],
+  "cards/monad-zh": [
+   1200,
+   630
+  ],
+  "cards/ozone-chain-zh": [
+   1200,
+   630
+  ],
+  "cards/beam-zh": [
+   1200,
+   630
+  ],
+  "cards/thorchain-zh": [
+   1200,
+   630
+  ],
+  "cards/decred-zh": [
+   1200,
+   630
+  ],
+  "cards/kaia-zh": [
+   1200,
+   630
+  ],
+  "cards/conflux-zh": [
+   1200,
+   630
+  ],
+  "cards/soon-zh": [
+   1200,
+   630
+  ],
+  "cards/adi-zh": [
+   1200,
+   630
+  ],
+  "cards/iota-zh": [
+   1200,
+   630
+  ],
+  "cards/arweave-zh": [
+   1200,
+   630
+  ],
+  "cards/akash-zh": [
+   1200,
+   630
+  ],
+  "cards/theta-zh": [
+   1200,
+   630
+  ],
+  "cards/neptune-privacy-zh": [
+   1200,
+   630
+  ],
+  "cards/stable-zh": [
+   1200,
+   630
+  ],
+  "cards/fetch-ai-zh": [
+   1200,
+   630
+  ],
+  "cards/kite-2-zh": [
+   1200,
+   630
+  ],
+  "cards/ritual-zh": [
+   1200,
+   630
+  ],
+  "cards/q-bitx-zh": [
+   1200,
+   630
+  ],
+  "cards/verona-zh": [
+   1200,
+   630
+  ],
+  "cards/aztec-zh": [
+   1200,
+   630
+  ],
+  "C02-zh": [
+   1920,
+   1073
+  ],
+  "C03-zh": [
+   1920,
+   887
+  ],
+  "C05-zh": [
+   1920,
+   1259
+  ]
+ },
+ "data": [
+  "chains.csv",
+  "chains.json",
+  "chart-top-stages.csv",
+  "chart-mainnet-since.csv",
+  "chart-milestones-month.csv",
+  "chart-algorithm-map.csv",
+  "stage-history.csv"
+ ],
+ "sha256": {
+  "C01-zh.png": "fbdc9cd965cb2c680f1d636170591f0a2c0bab45044ce862e00c5dde02b14396",
+  "C01-zh.svg": "3952e58370a49ddc92e189bab516027060c0ada6e6dc51b1ede4a79d71180a18",
+  "C01.png": "5def0f2d35b36161c25b400fcc78a8240d7a7f4fae40c95fb3a9b63335fb0482",
+  "C01.svg": "7d5554f2309e25057221901dcc531f01709d056e57dee236c6fd436feffcf408",
+  "C02-zh.png": "c6115c7195ba891c8f4e36d58b119c45aabb26c784fa8b5b00a7becff27f091b",
+  "C02-zh.svg": "762881ffcf7c08e3e72a88872b892e3cb6f1f1f1137d111a1076b441563aea48",
+  "C02.png": "d6faccbdc6bf39e000743c28ff939501c0e46c5a462243bae37d465d290322c4",
+  "C02.svg": "12a779b504c2b9b0261cc919fbca0f0cc3171d129698d900856927d11cecbb30",
+  "C03-zh.png": "d53b917e585272bb91f8dfb2624fc71f0e4bd74dac36852f8d015cd85f385020",
+  "C03-zh.svg": "3b11a64383ce05ee89b55a70b9ceebbc64077a9c98303c13e46f0bdbce8a12cd",
+  "C03.png": "e72266e0c0a79020041a355ce44032eca4ee5b47185f9bfd95bc36f1941771e8",
+  "C03.svg": "102d558ed4f0b75ac25d8616996e806e7982957c16db09649fa1da860941e050",
+  "C04-zh.png": "afc3e07f69137a7bb33b4a2c7c866b12cb50485445026a688393082d1fe1a569",
+  "C04-zh.svg": "ddbee801114cd17b1e4297c63d4217f54d915d6b0293770ac306ec63d2fd70f2",
+  "C04.png": "84f5207808b9e1875b13bd8074a59105aecee7b9d4ca8b9320f156fab671205c",
+  "C04.svg": "e1e62a3133df13a4ffa8a66832056ab0047f2869ab75ac7279448d249e412305",
+  "C05-zh.png": "05a0e7cf888791a29504643bc81321af1c3aee296e895ef2d966c585bfdd10cc",
+  "C05-zh.svg": "f9e2087d8ce413da6151850ee9d0e47804689db419d30517f9cdbab855979610",
+  "C05.png": "94ae197bcf36129f11dc35173034fe91048496fc6f80fb3a7683418fc8276782",
+  "C05.svg": "9fd7dc49c6a05d32d5038b203424ce2a8f2cf9aa1f51db67a6c14cf50711a596",
+  "C06-zh.png": "7a289a1edd602f0d1ac68b5fdd0aa5d8fb4f94b4fee2037731db99754820263b",
+  "C06-zh.svg": "c605c6fc70a75176e18ac3d79c343e49ebfe8711ced391253fa5c02b5a2077c2",
+  "C06.png": "804615bdde471264fed5204d4fe329e614af22471384145dcef44358d56f347e",
+  "C06.svg": "781b51ea79609d7cb75409b28d86402dfe3617af3ed2ed9d2b875c91b4054507",
+  "SHA256SUMS": "90e3bfe997c088adfa702dbc56a7c63d657ac18a49895dee6a3e69df37811a42",
+  "cards/abelian-zh.png": "1ace7983e5c0ddeb9b94756858ed5c1874a2b49313ac23e0b3187898a456b3f4",
+  "cards/abelian-zh.svg": "cb64d8fcc4556656af0a6cf5962d462ba95afcb207cc87bf14c725ae0939c2c3",
+  "cards/abelian.png": "81153efe4c33ae37acebe4885b7d61930188cbeb5d0ad08c364e0836e76e9993",
+  "cards/abelian.svg": "eef3500d5f5286155a526f186f2878467d035275420784075793c344038252e1",
+  "cards/adi-zh.png": "808c2dc2d15781b08f91e0bdbdd7d8ee0921b519ef943df0991ce7432be5a2a8",
+  "cards/adi-zh.svg": "c8d65f9450dd650629472b81de3336244d29612fe553c7fb16fe651a3a126881",
+  "cards/adi.png": "fd6c482b8542da0cc61025e217e08c33c975d325e2d38b828ed6f21bf1e6b3b7",
+  "cards/adi.svg": "ae3d9e9666d6e95c3ab96208a4e5d7b6095e71f7c87907d831bc0dc55af62c98",
+  "cards/aere-network-zh.png": "5259d9a6cf54e59022b6181f9d9e133f57985786bcf116903d5ed82dc4253e79",
+  "cards/aere-network-zh.svg": "219c1ea4a6c39db21c3222985cfba82dce1d5f2f71a52fa399dc9cbc3c8417dd",
+  "cards/aere-network.png": "0b7cddab32e2f3f787c66d34f2b2fa7948b0d3f74e05893dc16f00736d1cc6a2",
+  "cards/aere-network.svg": "f5784b03fe638427002d2b49f98123ad0bc921df7f456c1de5e44bd4f481aeee",
+  "cards/akash-zh.png": "e7e3e309c27b8d1af8e8a4f65defa3caf8ce59ebd1ef50b4024498143e525a3d",
+  "cards/akash-zh.svg": "15a16050c5114e55963db843214184977aad5360c6a59473acbf80c13e033ced",
+  "cards/akash.png": "728ac39923507dea6f6ddf6e8364411d182d41c58b6cdfc5b96dfeb7efe3e97e",
+  "cards/akash.svg": "517c90ff0187134c2ae1b89258efd2acec1b71dca221ff05067c98c19c377804",
+  "cards/algorand-zh.png": "abbcacabd461453d7928941f8a3471595bfd38c5923746de8c995d93f0237d61",
+  "cards/algorand-zh.svg": "78bfd7ebfb3aa32a02f97ee9cee9dc07171f2b86a76b4c8f5175b3235fa127a6",
+  "cards/algorand.png": "56c562429f8e3ca37ef4ada968583aa4c261db256b2765e5d5b547d53aab59db",
+  "cards/algorand.svg": "d30fa154a0e61da97742ab4383eaf04af4580403e26bbb6cb9086c4beb2d2dd5",
+  "cards/aptos-zh.png": "78abf9465142aa865a277728992ebf934fad5f39c10822a3d92deffad4601635",
+  "cards/aptos-zh.svg": "83eb3ceba6b13a6337e7a275dacd77e1e43b662dc2b7bec9970ac9c3a84058fd",
+  "cards/aptos.png": "0bec88d7cbeae5adc6c05a671969c394b33b0da7a59b411e45522c8f19f2d510",
+  "cards/aptos.svg": "bcce512a1f2612fe51904ddae59808e2f619de0b3a5a702dd5f3dc1cc7d9b177",
+  "cards/arweave-zh.png": "2876607acb4fb93ebe77b0ae591d2da040e08297d5e93568393fdfc8b45b9250",
+  "cards/arweave-zh.svg": "efd5b2acd5bec0c7a0e4c9600ae387a2d0d3ee8bf55f74e1165b6393fa4ffbf3",
+  "cards/arweave.png": "22a666395add9530d39a4de34febd0452fdce57f1e42f1fc2cc44686e0f6ff13",
+  "cards/arweave.svg": "f0e431a5701ae710c0a6e4fa164ee65b75dba022e9ca234254dda96bafadad3e",
+  "cards/avalanche-zh.png": "8ae3cdd0f20e0ad7160518ff5eb7f81f444374f3d759f8a53ca431d80a764913",
+  "cards/avalanche-zh.svg": "f413fe0e93f1bf4018afc1a4826ae17f660ca7c5c9ca2fc73a2d40139304daea",
+  "cards/avalanche.png": "027a5bc16b50cc7c2b30a84dc016133ef8f02cf795bc3fab1d698449acfb7aa9",
+  "cards/avalanche.svg": "44de61e5fe80e750fdc4a13256449ba6a5ed489fffeeb5d558db32bb4376e288",
+  "cards/aztec-zh.png": "0aaf1b456d32c752360c8736061fdd3f5f731c6bfc7dbc5cd4a2bfdec4cdc158",
+  "cards/aztec-zh.svg": "039d2dbfec3b8c8b0aa718b1b10931d92d1e3168d6b89afd1f14d80594d8c77a",
+  "cards/aztec.png": "e92b3d91801df8dd001e9de376cffb72cfac8bcd05a57f5e6bc9d07a2379146b",
+  "cards/aztec.svg": "0efb701ede7e2154f2a6ff05aad5a4d267c02974ac7ea973b76a41c37729c195",
+  "cards/beam-zh.png": "ed13f4bdeaedcc648019305109f77da1c05d9328df97937fec1b7e0e09feeb76",
+  "cards/beam-zh.svg": "56d416645a0c979506a7104564611a9ff330073f7869f53b2ddac50fc08e45c8",
+  "cards/beam.png": "db43da411ecbdb324645215d2f1ac565b06f7feb33fdcccd761c9f4a61b2b5b4",
+  "cards/beam.svg": "9bb31d168433875a3bd514ac92ded922709cff2657dbb75f58301b0bfda328f6",
+  "cards/beldex-zh.png": "5acb20152bd4f2573be0f07deee686c365d9f2862eba04bf0e6a8d0fc9d43231",
+  "cards/beldex-zh.svg": "9afde5714784dd52bdfe86823ed232cfd32994392c2c9c0e77f34b0ea9b09314",
+  "cards/beldex.png": "c9b6a6a05589e50d1981f705b4b11aad8846dcbfaa50b0b0acc85e24c1d08914",
+  "cards/beldex.svg": "350b001e76abadb395e6e7f0d3386fe57c7cd9d63f259bbd74ddebd4111bc6bc",
+  "cards/bitcoin-cash-zh.png": "57ec249e736c1d5f1e2dd1fdfba162e3492a2a9815cf0a8d422157afed550eda",
+  "cards/bitcoin-cash-zh.svg": "80aad309e2c49a327b65e6229588615f8632e61ed87a6b26a8d5a488d5804ddc",
+  "cards/bitcoin-cash.png": "23702091dbfd6ab600ece5c6350772ba839c9c0ba8b8bd44311de23d37774897",
+  "cards/bitcoin-cash.svg": "460375c2a29070486a7c87ae1c14be4da5bc455e5b8f2bc2f634d5674d020b52",
+  "cards/bitcoin-sv-zh.png": "6b918e4b7a9d2b6515a184cb8ad6ce548bef0547b1131c88982a1d7dfcfc014b",
+  "cards/bitcoin-sv-zh.svg": "4725e6dfede99e52eb27d567b19fc65cecb4096e8df9eda5690eb037854e2427",
+  "cards/bitcoin-sv.png": "dd5d290f8ad436927c0906e1b8788d0d73dabd5ca5c91a83dd39506782346ad5",
+  "cards/bitcoin-sv.svg": "26b86ece80e7b93e6f51a1b2df2df012ca5c2739ba4d10ecf11bfa2a36136015",
+  "cards/bitcoin-zh.png": "30b5507e91a829e14a0e09f71a3db5871ae94e93c401495bdb19566ca4dd201e",
+  "cards/bitcoin-zh.svg": "e9cb4475101d1d3adf6ce0bfe197c33aa3ec7523a8c7e6fc3b8ee04d4c977ff3",
+  "cards/bitcoin.png": "2ee7e046710b4045225301e685d7eb65516b9673e30b633946712b5b37e38a82",
+  "cards/bitcoin.svg": "bdd2938e0180d804ed2b0f6876f7e2ec902205145cbb5bf5c2032423f8d7782f",
+  "cards/bittensor-zh.png": "82bf653eeda73be622be36c180baae84d9ec70cbbb978913c8e748d5a9a7909b",
+  "cards/bittensor-zh.svg": "1a724634aa1e34d40ce9fabaeb7c1c487fcf277aeb449f5dcd700583ed76988d",
+  "cards/bittensor.png": "d02aa6734ece8980ea8929357542d46a14e1c485580021f3aaa34291b7204dc5",
+  "cards/bittensor.svg": "f5a5e07037375e336eac5fb295fe009f4895c6ce2655990b964a433be74a2ecd",
+  "cards/bittorrent-chain-zh.png": "fc6fe978f8e3348ac8edd184f562d9dc9aa8135c2bbe59e4a5abd4655c204d55",
+  "cards/bittorrent-chain-zh.svg": "ca300aef83626796291abf9f92d7640c9a3995f241f19109bac76d31160dbe36",
+  "cards/bittorrent-chain.png": "1c478dead36118fba99e3e63b770ec26b383d9c3b6c668ad9fd0e6cef7c6792c",
+  "cards/bittorrent-chain.svg": "361e4b8b80a81136672343c51fec90da11fa9ed5f2da951527731beb0907c49b",
+  "cards/bitway-zh.png": "7e27ea2feb6043c76ac70352126c199d623ec117606a28500a229343dbbf8320",
+  "cards/bitway-zh.svg": "30e638071612d52db6d05b62ef0c4935eb9f8b65d6bd62c0bf1b583834ae654a",
+  "cards/bitway.png": "73d11aae610b48eb19c51e448fbb86ac612490cd34da0f876abe3173082263c1",
+  "cards/bitway.svg": "45e07a20ce9b6b6b155cfb77eaa9865b4df02781ef2e29435b44c233dfb4cd0c",
+  "cards/bnb-chain-zh.png": "79ba9c9f5f9fe8561c04fcbe0603aca977826c47431330214aff349fe5a8565a",
+  "cards/bnb-chain-zh.svg": "7a06b56af4bda5cbc8d3dee83a17fd6ecbc5c4ecd8ee8643e35432074d3c661f",
+  "cards/bnb-chain.png": "82845cb964c9502b6515711a9ab626c75f82179e388fa63f5033150f2d841cbf",
+  "cards/bnb-chain.svg": "8d31a5600614ad7697f9d180a4dc8be3b007cc01e4f3a58b5fe4d0126189269b",
+  "cards/canton-network-zh.png": "d4574d107d0bd5180c8adf7a58f99e9359ea7aa375aba8f459bdaa3d141a158f",
+  "cards/canton-network-zh.svg": "55488e36783fae8171821712a1093d8cb06d43debcfa68502176c75df5ffe936",
+  "cards/canton-network.png": "9d152e97cab17c842d9faf94c7cdcf51563609b0744ea44ca834329558dd3fea",
+  "cards/canton-network.svg": "bca9e3117e5a936adc999ca2e314dc995c6ebdd734f453bf5d82e6bb7c46b9a4",
+  "cards/cardano-zh.png": "65b300ebee0abca1832388562f70b272d564041561952dc30851a09feaa7b1c9",
+  "cards/cardano-zh.svg": "847cf43ad96dff83a259d201d3687546dd393d9f6e61e99202e508349be8587a",
+  "cards/cardano.png": "ccd17b1a7ae13c059d7f20a7f95cb3155fb714cdfdbf7f6e88fb699cc5f4643d",
+  "cards/cardano.svg": "040631951910ec0f4a3051ab4088b3668357f9576c43677348f34603ef3f5f0a",
+  "cards/celestia-zh.png": "c479d2fa1da1e5fbb08c6d238d60b0e0c153c7332b61d1ee69dff368815ee9a3",
+  "cards/celestia-zh.svg": "fdbe5c60c94f3f615ef1da886662698af577525bde1f69b570214d44911b93e4",
+  "cards/celestia.png": "88b6db903738b9ba85d772865e988959e6b21401ff7be9282e47e6fbd0ac81a0",
+  "cards/celestia.svg": "e09cf4069cae2f709cb7fde34d855bc9262e22c58804a989790018b0bb632879",
+  "cards/cellframe-zh.png": "0e6c46e715231626d873231c9f571d499fdadef3bc4e563e0b4f063f7b2f2fe7",
+  "cards/cellframe-zh.svg": "5c76901cad5a83b66e42bfea7aa3cb3d5493c9fc56a199fd9ea446b4593ee33f",
+  "cards/cellframe.png": "c7febb4713a2510ec14838396012ef959699a726380c83b1d55420dd9c46968f",
+  "cards/cellframe.svg": "2dc88f7abe5f7db62285f6f38de88ed0752cefcafa754ee4270e283416f16c6f",
+  "cards/conflux-zh.png": "eaab6d80dc8f76b7f191fcdb23fd8233acc58acd19e3eafccc003c805fd469bc",
+  "cards/conflux-zh.svg": "d2c6215873863217fedef87aa8432e4ca3e6de4c946285ad57e02cabc6192620",
+  "cards/conflux.png": "ae83054f710dfde3024e8740bad8238be5a29d50fa73bb03f114383209940962",
+  "cards/conflux.svg": "28ad4349af43bca013eb3ba23d95d704d6fe91d820eb9117799725bec4fc7c49",
+  "cards/cosmos-zh.png": "b915f15334b667b651bcb7e800ef3fc5af11b88d64fd627dd85d5138d04f171c",
+  "cards/cosmos-zh.svg": "bcc5dfb39a8d997558c83d4df5b414c674a1c1c1eb3766104504d4de69eba825",
+  "cards/cosmos.png": "f8377c80b3566553c6e0c6b3f755ca0c01f675b5d260f1d46d0cb3c757151ad1",
+  "cards/cosmos.svg": "60fa1d9cd5f7b292778fd5b7492372bc4030fa25b973a364c984ae48d94812f9",
+  "cards/cronos-zh.png": "c7ba4eb749654ef8737baeca2a5bddfa0032574da0f20df68c33ad02ded6e787",
+  "cards/cronos-zh.svg": "dcf9106f9c3bccbc4911d41881816312789c16becce67dd1e01f2183cf3352c2",
+  "cards/cronos.png": "8c4d0ed46d1f8cca9c7eab66c33a7af4d78368befc21605263a360283ee16e70",
+  "cards/cronos.svg": "69cab32b4c65e7f0567c286681f1c0fd4849eb206153990f9746d2be80cac17c",
+  "cards/dash-zh.png": "4053e9873fffa78383d89f17b62017597c10117f4ab5a62aa95ff94e3edacb09",
+  "cards/dash-zh.svg": "9862af613088ae3b27f5757f56679d260a57783989991ec9e3477dbb9736ef7a",
+  "cards/dash.png": "dd016158e25c7a05351f5d1744f27060fd85674d6ebe164e6e9c39235c531504",
+  "cards/dash.svg": "9aaec0f0e4dec6c35d67b920f333ff845c5874b1cfb280aa06bd6f93accd2b98",
+  "cards/decred-zh.png": "7446bd51f164bd1cfcad8ce065d040f6c652f7c140d5f568b8d68854e31edbeb",
+  "cards/decred-zh.svg": "0e2a15568d1579ff7ad4e51159bb920d4b22ae55f4fef39b4c140ea73e8755d6",
+  "cards/decred.png": "74bd2a77fb85e1dcde8acb7cc976dff6cdce370441263d815d9100cab6a36d87",
+  "cards/decred.svg": "442cd15a88b67a81120a732472a231dda1361aeb01e596267a60dd779c2491a9",
+  "cards/dilithion-zh.png": "aec4ae4713e49aeb56cf6d07b41066fd411a2c9ca771f82499743c09c36080ff",
+  "cards/dilithion-zh.svg": "523cf6adfccfe62c521eca091108297afca37c04baa9e4bba18b1b39fd54026d",
+  "cards/dilithion.png": "20a120134fc8fcfc9352480be3f548a5ab019fee5347c7d13e2c8cbee71e6f72",
+  "cards/dilithion.svg": "3b795102fc57d7296cb2551e48697c2588ee0395a8308f908a9f22da1751a80c",
+  "cards/discrete-zh.png": "e82336d6935faee05c277894851713b5d2b615c65026c1b3d6976e18e1b7e84b",
+  "cards/discrete-zh.svg": "82b60922a209111573c2b5a3aec4c79b06a598a984a31f40b04b1ba9a1dc90fe",
+  "cards/discrete.png": "4e286307d0692b4ca8bcb45b3136c2ab7e76d9c362b988ddb5423c6bfb5b949d",
+  "cards/discrete.svg": "7847399f0751288fbbba2d10eda72a8acf213b2bc05cb0da08f9a7c4a9875948",
+  "cards/dogecoin-zh.png": "aed21f7e11a8f923cbc5b5c4a5e59d913a71e4d520e6d99707688230fd34e6df",
+  "cards/dogecoin-zh.svg": "f0ffb67bddb84e65474ce44e14cd3db0df44f1e7e5b8a72205e58a4124b36f97",
+  "cards/dogecoin.png": "655e767b4ae12871814d127843668956da696be0d1bd480e0f6f300bffd22b62",
+  "cards/dogecoin.svg": "c26fe3027147fa1c7a88f25a51a9f4886cf45ad2d81f177f40dc9007351cfa72",
+  "cards/ethereum-classic-zh.png": "6ca56a32f9693add72fa462f974c3097321308e645a77a62c6a26584b3870c48",
+  "cards/ethereum-classic-zh.svg": "ed7c2b78072e97120dbe48b97aa0d9e2a6096759133d761159c261cf5f796df4",
+  "cards/ethereum-classic.png": "b00511471f4b9b1d1771d41dd5b21bc8fa7dd8ce6a92b4576eb07237db08ca12",
+  "cards/ethereum-classic.svg": "6e4e34311935d84960803feb4e0b679acd42a01ac734d87a655e9587c3f004ba",
+  "cards/ethereum-zh.png": "2667dbb7d78059ec6727f285fdd30521c04799c804c15164982b55ab31e0c692",
+  "cards/ethereum-zh.svg": "ded33b05bb29b01fbc90dca97daa78ccbeae330bdbbadea7a744a6ee41cfb58c",
+  "cards/ethereum.png": "afe360975c8a2bfbebdc62b0cb1675287dda93f4c91000c7b327f4d0f03cee85",
+  "cards/ethereum.svg": "96db8274effe8360eb0ed6f40abb0f0f6964f72036850d28a97ebddf98107958",
+  "cards/fetch-ai-zh.png": "194ce8b77f1ad339ff7192b04c27c47b7bdaf37e7df73e15659555975be2b47a",
+  "cards/fetch-ai-zh.svg": "4f4444b7eb66d197b4723a899bdf7bc6db1ea59c27bb83b0cb645a757ad2d20e",
+  "cards/fetch-ai.png": "2a570c496fd08fffbb57e5e32ee6571ac329e88d9b8c05d2c456165744bac6d4",
+  "cards/fetch-ai.svg": "57985636fcb9daf29a00d0ac167db3309897624052ff3d254d89595aada3f845",
+  "cards/filecoin-zh.png": "574dd2c4648ca177983790989317b552f19cdf5a7ada88b499a6077152cea92e",
+  "cards/filecoin-zh.svg": "0155db505e4d4b911487ea84785fd3e1558d4195379e169cc2871afd6562bbb8",
+  "cards/filecoin.png": "28f82a7a0ff4dc4ec96fb7cc460305649719f7d6befcde86b74bf46ebce754d8",
+  "cards/filecoin.svg": "ee0fffad408eabcadf52527b3b003d7b92cf043a3c049d411bc1683af9a351fe",
+  "cards/flare-zh.png": "81eb39417b303ae15444915c968f92fdf6e186cfb2ca186cdb48cbea723d32f8",
+  "cards/flare-zh.svg": "fe863dd33a2e68422f6a1e5f43e666d6ec5d9e798ac6a9b8bbc5e75f9990d665",
+  "cards/flare.png": "b5293b783f65c8e6535c3b42f4622408dfe49de3a72c02a4cecea6540891869f",
+  "cards/flare.svg": "629932ac4d323e450275d3ad2c2b194a3f44a5a65caf3048aef6b20e0fc97ff9",
+  "cards/gate-layer-zh.png": "b6a40b75beb2c2fa7d2b1ebb0699750486ce69589082c2f454c99e20111b7602",
+  "cards/gate-layer-zh.svg": "54040f6f78a496480314c5e06bb1a1b787b11941630a5c009bb2ec55a4282316",
+  "cards/gate-layer.png": "6dc385cec345cc317435710bad890d4202d4f2d6de9ecc3dfe8b34c12e22ae13",
+  "cards/gate-layer.svg": "49060bf6d31e2cd62aba5062a7d786ecc9d286187990ddde7cbd2d06a07d7644",
+  "cards/gnosis-zh.png": "39fed3b6618e606ecc5b62431978509ae6c440cddfd57443562ace3a1a7f6185",
+  "cards/gnosis-zh.svg": "0580d3822b2af0cc4f6961fb5fddf18de770ef4e2774169fc6567c997f92a018",
+  "cards/gnosis.png": "19605ea4587e48d8bfc5088a89fe74934ff54ae4e4dc74e6def1d28839ae5aab",
+  "cards/gnosis.svg": "57c60483d0dbc58b10db78906fbedc649937affea352efa7f364c4fcc385b7d4",
+  "cards/hedera-zh.png": "178beeb6909592e47d2226dbc00386fd3489cef1ded4a7a7e0d4707f0e144b6b",
+  "cards/hedera-zh.svg": "996042c679cae31dd584738d4c6753b273cffd80fae5c93a77573d00bc2129b2",
+  "cards/hedera.png": "8c7418d08d6f05ce09529abcd7177b3d31eca0f76d33b4f9a5ed3e87e342881d",
+  "cards/hedera.svg": "d5493b7a8a84d928c5c09baeb1d5a8406e54ab5dac6f3ecb20789a19a14b45b3",
+  "cards/hyperliquid-zh.png": "7f4eca7e9022c7a8604b2f721d01cd3e45d7909dadbe8684362371f373c4542c",
+  "cards/hyperliquid-zh.svg": "5562ac221b23f55b4ab4de7c41475d3370bf64d50b22f8573f2bd213ab86acce",
+  "cards/hyperliquid.png": "9239ab61949ef75a834f70b7cf4186c70d3ad86a8fd47a4f12cf4704cf8f3090",
+  "cards/hyperliquid.svg": "6fdc668eb3fb8ea19fca8a1be1b20ae64f7cc0caa3af0e14781b9350f3714786",
+  "cards/injective-zh.png": "fef819e3057ac20e2830637893ac0aa55383ebdc6f890ea0db27aa320b01eaf9",
+  "cards/injective-zh.svg": "9ec4be86f0f2081575f664a13f736f3676dbcf4643d4f71265e58f6df18d039f",
+  "cards/injective.png": "14ecef212ed03d23f2ed58975a4daff1b7229a020c3cd01984cf103cc14e51d5",
+  "cards/injective.svg": "c8e7960bfcbd7c1b194196991910fbcbaa52da5b9c8d2ce519e6342ac0940eed",
+  "cards/internet-computer-zh.png": "cd310e4dd38649281c5169b05b2fdda257734ffcbb4eaeb5638bf0143b0afaa1",
+  "cards/internet-computer-zh.svg": "5254806eaf100ba25658f255afcad193786f8bebaa33ab3fb3a651358ba2af4f",
+  "cards/internet-computer.png": "45f1ea9f142a5f171f59133b6a55ed8e7a40ca97433b9c26169ac3d8aefcb0b2",
+  "cards/internet-computer.svg": "9740ae191b2800e17d4a391c413cf8fd67757f8ab85411f7d8f70faba078ac99",
+  "cards/iota-zh.png": "0c8bf9f30a8c8d44962e1b31ada81ed3ad1730151b2ac861fcedece2e5b35b8e",
+  "cards/iota-zh.svg": "4a9ed83dc7daf3cdedc8ab34cd3f6bea8f86e7c47b7203ac79444e809b14cbb2",
+  "cards/iota.png": "8ef6607a68dae446ac293c661a2d60ea788db3e703e5bc7657574757234ad4dc",
+  "cards/iota.svg": "740ae739c7a0c56cea656617e83b075b476f5024cabdd98ed4b5f725ecfd7a42",
+  "cards/kaia-zh.png": "07e0326d1b5e3e8487f215989ff9304086f0dde1d439ab9cbee26affbf835ba6",
+  "cards/kaia-zh.svg": "070f992b953251b4c58944e76b0a64613633651f2812049b6fed7b91dbfe47b1",
+  "cards/kaia.png": "615df4b6b15508ed6c51edf1abfbc154a6bb28bca0d80acc238c3f1cbdfbe306",
+  "cards/kaia.svg": "a6bb0b04574806cb28c1e6c3f0fcb843ba42046353667a08f43acb26f14d40bd",
+  "cards/kaspa-zh.png": "7ba5600c5db2b40666ab835046faa536162ad230f6a4aa0afa2e3729cecee58f",
+  "cards/kaspa-zh.svg": "f57974f8f1b50f6365b095214ac6262f97ecfcb3f25c0f578f49f7cfeddb42ca",
+  "cards/kaspa.png": "bd5363e505376e6e26cb30be7ee2d6916dedbe00e9055ab780a03d5e4d9ddee8",
+  "cards/kaspa.svg": "7a383732c3ba2db809e168d43895c849acbf131d197d74404b7c1c0c7226be19",
+  "cards/kcc-zh.png": "3bb34883c3e3b4955e69b25f28392fae5bc7f1220ec831e535d5f1b765fde4a5",
+  "cards/kcc-zh.svg": "071515eb73cb8b70abc191cf610b1f62ac80ec461dfe5b4d8d82f19a738bc958",
+  "cards/kcc.png": "a77b119d4928b22bc3c20756c5202b92ef8ccd1a3e1460a3c51e2b3e0df223dc",
+  "cards/kcc.svg": "d43b592fd750739aa72b99e825d8fd099e9026b0a38fb3f3862657381ab419f2",
+  "cards/kite-2-zh.png": "78d4c56d145c9b245ad5f201d12bb279564259df90a1f3744fa788ea686c014d",
+  "cards/kite-2-zh.svg": "1fe5df02b29ae9097940204f0b09e59b73170037b1b61e200b7b7fd61812a067",
+  "cards/kite-2.png": "87f6587ceeb1c5a2980caa810aebe797cc36638e6ac9bd5e2127321d4d1dd03a",
+  "cards/kite-2.svg": "54b867d6b63e96fc5398a5fd9797adceef83cbc7f912ae7843d387f46b5e8858",
+  "cards/litecoin-zh.png": "e7a33e7dd874c5fd1e61b43ec8e9b12f27520ef6b71e6391d4e84988336d34d5",
+  "cards/litecoin-zh.svg": "45a9d1f0578d7cb2e8deb8ac89bb1f84300ababfc3d0cc733bfde380a0995407",
+  "cards/litecoin.png": "1c60b141080c1868179869f92c9190b88151ec414295b2db18f5e4a58e5bf416",
+  "cards/litecoin.svg": "41f5c5e1f06b506b2e309e8118802a699f7e90c5106478f5e7188a1bfec25022",
+  "cards/mantle-zh.png": "30857e20856a8768745d928d2f9e482b89ba0aa9466f422d7bafb1d7c4bb9fa7",
+  "cards/mantle-zh.svg": "7fbce31ee6aeb1f5c3fde40e0d9ebf51cc7d36dc5e9fc3f07880df9bfab0bd5f",
+  "cards/mantle.png": "2433c4e29820df0cebe5a5db26892dc159bc68d91e9b4bcca386d44a565a130b",
+  "cards/mantle.svg": "f032783cf5ab3635c7c1cad6b3fb2617e4b589769a838cd10e9dc95dd9c806b4",
+  "cards/memecore-zh.png": "97d1ead684c84386aa8d085f6793f5d0dcaab5c9d9772145fbb769c11284c21f",
+  "cards/memecore-zh.svg": "27934866e320f93252c6989866ab61e2d35a9280e40812441e985f34876f46f9",
+  "cards/memecore.png": "1ddc36b6711ffbea8df019b7c49c8281d3975dfd6348fa8454a27ca67feab838",
+  "cards/memecore.svg": "b9af50e20e0b6e137ba4b927e2c8fca5cf021c3ebeb924c19e64a1dfc4ac4ae3",
+  "cards/minima-zh.png": "53afebd16a4b73c66e92ddd2e48969507b599937769baa8e07b8c811e532561f",
+  "cards/minima-zh.svg": "4f329c4d16a97eb12c8c52616fe97841df9ac47ba7b4a8e0ab5e20e11b48020a",
+  "cards/minima.png": "e19822aac7e88f8598b56912242abb2af7be74ef57454ddd59736cc522abb683",
+  "cards/minima.svg": "3a367a415338af33bd3ffd3147a35e4f35d88abfb450c7093cd96506c5347931",
+  "cards/mochimo-zh.png": "14b25a33033b089c5fd0e935bb79fd90dc6e59a66acc03c6107906901a34edcc",
+  "cards/mochimo-zh.svg": "c3b23f5dedde8226addcf97234c9c0155ff02dadffebc70844c8607d41c64099",
+  "cards/mochimo.png": "1c2af538508239f1eb035820fe4092e5bfe970094d181ce434c8254fbb3469ab",
+  "cards/mochimo.svg": "d725f05bc2a3dea3b95c66acf3f77170d712cfd3a88c300ecc5cf6f4687804b6",
+  "cards/monad-zh.png": "51f504750c7e731a472a76dd582d870d4155d0cc96e9931954bc407e5ecc9ee5",
+  "cards/monad-zh.svg": "43c071b9dd4b700155988ab4d8d13cdbc46ecea2bef2d3640cb2ca2899839bc9",
+  "cards/monad.png": "7091b65f07a959b1970396d7b020bfdd650d950a9165ae5dc7ecb0c7280342f5",
+  "cards/monad.svg": "b3c02f0867ef058fb11b88fc55cc877df53d4c3868c8dc9988ea69d215bb3e0b",
+  "cards/monero-zh.png": "47874cbb65dcb322ba6b9bb68c5c66f954cee81d410f12ae8122e08fc668c856",
+  "cards/monero-zh.svg": "d4671a3a432d5e30b0fd42d3b60f8139b0d28b4cac4619d23003b8dd40e86309",
+  "cards/monero.png": "d9292873ab6324e28198ce6168376a7854696e967aa6e11a886a665dbf48d3f6",
+  "cards/monero.svg": "2acc9ef198032546a5183c239a494782a8c7c7d426112725301c92e4bfee8c9d",
+  "cards/near-zh.png": "395ba3d9f32352b9f11ce2de76e052a4c2ea3bed16f4646b7b7889c81bc50501",
+  "cards/near-zh.svg": "40748662289152885861bd9badb11f62f797ceac7d6df4193bb7064a733e7bbc",
+  "cards/near.png": "e3c99a91c859c0b75e93aebdb6206a1719fd10358e72ff281c2b06feb12a7413",
+  "cards/near.svg": "3b3a8a58e52687de5b1938865d51821e91001ebe9e56adc4216c51c71266a6f8",
+  "cards/neptune-cash-zh.png": "bf59c2a0eaa1c35e4bffff7ebca6d98ccebb15457f506ad7c67fdda5cd90cbf2",
+  "cards/neptune-cash-zh.svg": "4fe49c9a55934934116b7b15582c617932273dbb2dd5035e02cbb11bffdd8b39",
+  "cards/neptune-cash.png": "a8177d0e75e0c00521824a1fa8ca8d5a0797f8bee4b03f5c269e240a5955284e",
+  "cards/neptune-cash.svg": "14335c0676c449f5d391ebb1f2a22414ea1ae9e532574b3dcf02a37363d2c165",
+  "cards/neptune-privacy-zh.png": "3fa49675c0a7e8d33e838819a7c6a2c6308e339ccf50dfe927ac424b9d80acc0",
+  "cards/neptune-privacy-zh.svg": "971715ec6507e055a15c8afce68bec5cf50950c601ce44b768502454a5a7a5f6",
+  "cards/neptune-privacy.png": "94a7b1033a858987e034c055464c699735cf611815823499195c119a2de6880c",
+  "cards/neptune-privacy.svg": "abe6c42ce1606f4f4bc286adfb0799c35b6214ab65a7dacc7e1a4c9c184386e4",
+  "cards/nervos-ckb-zh.png": "446b091a0cb5627065067ade41ac7f92d67e6ee27b686c0b42051444562f148d",
+  "cards/nervos-ckb-zh.svg": "5b65c52e271e7f0e389d2df08391df13df8053808970375df6f93b64f9ebc725",
+  "cards/nervos-ckb.png": "3e49e15ff60e04ac431b8b376218083958d204b685d92d50b4a5e9fe2228ec25",
+  "cards/nervos-ckb.svg": "9565d43c224bef04eb1ac20d17a772ac501c11c19df39dbf4de978739d3aa313",
+  "cards/nexus-zh.png": "e8a4fa069701ab14012796e95ece006f4a1d85624ad27fa92289b5987947776f",
+  "cards/nexus-zh.svg": "0805d500ed37e3cc09dcf4377fbc5d6bea1086d713811f50a725d506a2415a6d",
+  "cards/nexus.png": "6029f0604e3529ac85405f85f1065b83c53c8ff420031b5f5bf8dc9f27717ecd",
+  "cards/nexus.svg": "d07b9672f1aed9d3ebf2107146785135ade466cd25dc81e41ace72b5caa84a02",
+  "cards/ozone-chain-zh.png": "82e4dd343ba8780abbc5e70208d9c46d37796352f83de6a0793a4a4b4ef6967f",
+  "cards/ozone-chain-zh.svg": "f4ab3edc96090d63b3e3c5d1bdaa9fac7afdda201732879d87dc985c3f9fa199",
+  "cards/ozone-chain.png": "ab5255d83cb1c04a93c8449bc8a777ca76e6ab0fb0e61111dfe7369f9293d44d",
+  "cards/ozone-chain.svg": "c162566045630ccdbec95b8958386230e2b6f9aca0d8ce72fa69e0124f77b8ee",
+  "cards/parano1d-zh.png": "80a64280ebc991f0915642782868a94b57da1b4eb0ac47056d4320a5a075f28c",
+  "cards/parano1d-zh.svg": "87ec1ffe78a0ba36c7d45cd23ce15d6ba7ad262436545478be385cd6b4f067f3",
+  "cards/parano1d.png": "9911c6e510e4d0a8c995731795b387ba410fdc33db0a823f95d7075d544334f5",
+  "cards/parano1d.svg": "11675a1384bc3602466cca7ea4a539fdb2868b84392d425f086f6820a70aec68",
+  "cards/pearl-zh.png": "7928bb9e9759ced6d540d3894bf019700f57c0ae70956f35bfe99697810f4168",
+  "cards/pearl-zh.svg": "fc06784705e05560cb0f0ea72a26ae7c29fda03c09d84cfd56900e88da7e61e7",
+  "cards/pearl.png": "89890521506a29e31fb667dcbb1dcbf8ee87d2a911128521dcbbb84e4f6e1dbf",
+  "cards/pearl.svg": "257321221fd66de1a161c96e9f9de0efdcfca04ab662f34c91f4db0107ce784c",
+  "cards/pi-network-zh.png": "c47a0c8ca2d6ab132f30113ab20531e5c3d4b53748ebe42c0f5c92f24145cfc8",
+  "cards/pi-network-zh.svg": "df08e3814968560506fabbf1827b7f2344f1d1fea38618e0f005394fc7312b26",
+  "cards/pi-network.png": "0a3ae11e11652a0eab41474dbfcbe3d720eb842bf2d3a041520f10ea5f561117",
+  "cards/pi-network.svg": "5d77b24b6941a0b96855fed51901c13036bbe15ed5ae01b1b6c02f9ddf2971a6",
+  "cards/plasma-zh.png": "dd82454933b8c0d7adba986c1997195daa1f290dc205b33c1476820ed862e6bc",
+  "cards/plasma-zh.svg": "10b86911ad202ed3da42598344547c7be799eca7183221ab28bd0bc7ec32d232",
+  "cards/plasma.png": "c5b8cb10fa0c3cccc32c18b8e033440bfc5c4dd0262100a150a472725e9461dd",
+  "cards/plasma.svg": "671cbd1fc8648ea7995377da53db1773cf3855f47f36da700264251c049586aa",
+  "cards/polkadot-zh.png": "9f0ce88df2ddf2cdabc9840bd9d5253f987aa6913e7104c20d36a7fccedd5a43",
+  "cards/polkadot-zh.svg": "025c903cc5e27626ce7a1254de47237bd0254bdae44e7eb5731f183012dd84f5",
+  "cards/polkadot.png": "c0dc876f2f662352e2f72e49ed547c3f0f87c647ebafe6df25c27b54b613a41c",
+  "cards/polkadot.svg": "e76f0216468342555714014025c80c70ea27ab03395a0067f35be6bdeeba3e05",
+  "cards/polygon-zh.png": "2b3279dbf5033385185b1bd15ce9c00896d95f9074ffcbbc8e43b8a6bc6bec5f",
+  "cards/polygon-zh.svg": "bfb4991b7b663bee4823c98897fb68e5e6d796c5fb89ebffd7754cf042ac4d16",
+  "cards/polygon.png": "1fca386bbb327f30dfd2507cc5a0dbc47f3cee90f79a8da3d528ac851cae03e9",
+  "cards/polygon.svg": "42b4674394d2e4704526bdc420938e161a893fa13334b40ffbe90aeb3cbc7272",
+  "cards/provenance-zh.png": "5c5f0b54a7ab5db30c41e42187c42dd82878cc6e85afdc6e4965150d27cbdc5a",
+  "cards/provenance-zh.svg": "94813974c27245be1bcf46be3ae4c4b62027946698f8d0ccc32307d663dd4e43",
+  "cards/provenance.png": "fa7675711afd7a1152ed300b54ad11982319edb1fb241047e6c6df6548398ceb",
+  "cards/provenance.svg": "fcc409345a118830ca648e6e1bc4027bf51ace067253be929234f6d52e09af13",
+  "cards/q-bitx-zh.png": "18e99e322b3f00cc15790ce85ed0a2dbc56a88497ff7e66f0c30457b851cd912",
+  "cards/q-bitx-zh.svg": "7c2f9b9e8965538d85ceedaa4eeba7e35ed09eaba41184fa56180287a00d7d3f",
+  "cards/q-bitx.png": "6a4d86d9ea448928f075ef58b29c270de37ecdc552fb06bba353741d971ad554",
+  "cards/q-bitx.svg": "ef92ef5f37dff045eaa3a134235832388eb0efadc59a3e0d1dd7d90d6c932e84",
+  "cards/qbit-zh.png": "1ac4842aaef9fb130715e1bfc63b9b7c21456b9c7183c50464d666fe9d5a9af9",
+  "cards/qbit-zh.svg": "444a1c1a9a9fe918604fa0159ace531382ee3eac8cffe52c36fbbd42d232c1ee",
+  "cards/qbit.png": "b0d72215a46fb7f527bd8f8c76c83d7be6802c352d413c655aaac3086827bce2",
+  "cards/qbit.svg": "2a41b522fe08a453fdcad1e923aba41d6f0795db7860590da424fce3f4374d65",
+  "cards/qrl-zh.png": "de59472fa37705e8f813732e6f0b955ac81b3d1fe658925625a6fee6e06e135f",
+  "cards/qrl-zh.svg": "554a2e1aac5415bf3f3157bcddad6f6303bd01acac3c7b325e388f3db7f0e2c9",
+  "cards/qrl.png": "79642981ca528ae4edaeafcf3386f039382111529810c67e8a9eebf6d37e1ef6",
+  "cards/qrl.svg": "86f9a921afe1e96426f612aa01f9d2646d0b2dcd72fe39f39b60060f9a4141ef",
+  "cards/quantaureum-zh.png": "e74c6cf21794348b8ef19e04bc1528918b643a6e5d52bae38685e7fe243bf765",
+  "cards/quantaureum-zh.svg": "25fc9278de34808f514b947dd5f8c27da094fc0620d665ef5762e9b0d6d4ce1a",
+  "cards/quantaureum.png": "102ebbe9c087f5170690a7a78ca6f84d2c9e5d3e56f28289c4519f0dc908ac3e",
+  "cards/quantaureum.svg": "3d008c3ac9656d02c837636de37b9918f4852f304b26324427da8eecc192d90a",
+  "cards/quantumcoin-zh.png": "c32488072efeaa4277f4ad5d216684942b84222362e795851dce02205e98b9eb",
+  "cards/quantumcoin-zh.svg": "bda1a88c71c48eb92cf091576940440fc3810a30aa94d69120530e0279d690f1",
+  "cards/quantumcoin.png": "9f34cc1e2a440a816f053d7f177eda8a7731124cc6da79c31f420da4f8e6b68d",
+  "cards/quantumcoin.svg": "d374722f4fcede7017c852128bb774514b6921542a42f23741d11506e9620635",
+  "cards/quantus-zh.png": "4413e172a0ac14fae8596c7ed40e2475ff41b8322c889d2cf51e155ae0917522",
+  "cards/quantus-zh.svg": "7121c7150c8a96426f38d69181650334624eec1ddb736f6c4efa171e79f8b5ef",
+  "cards/quantus.png": "e91d0ceac887a304bac2a629e5547e91866544ff0aa95fb387e23dabc3a3f079",
+  "cards/quantus.svg": "cf57569e49d1bef2669943d7a0fe56f49e999fb401441ff9bd78980fff861f9f",
+  "cards/raqcoin-zh.png": "4e826513ad1c9a714d2ef177f8ddbb37f255611104c4b689acb6834a9cada4cd",
+  "cards/raqcoin-zh.svg": "af8fe60804d8aea4c8620a00e53adbe591689176efbbf152fcfb209c74f237fd",
+  "cards/raqcoin.png": "61857072a600005a479288a481dcd11c82152a0d81f82b4ea948d620a4ddc18c",
+  "cards/raqcoin.svg": "7fa89cceda9b0246bedcf030e7019f24f90ee66c06f70127de1e9ce7b0640a96",
+  "cards/ritual-zh.png": "2ad9e194a7fce9fbb0c0dcba0c78e6681c5d44737a0a3c6a8e766c64d8a085d7",
+  "cards/ritual-zh.svg": "53fa3242f93db035903f1fde1309b0b399feda57b10809504b4947ac318e2831",
+  "cards/ritual.png": "95c1289fcca7c6555562099f2a8f55965af53f2c6cf91d2d2040de41e6fdf0af",
+  "cards/ritual.svg": "2fe0035a00db7978844e17e947e67389d85ce0ce986551057f4aceeaa6b5d04b",
+  "cards/sei-zh.png": "9df1f49fa3b94818a869f9b285ad4322f71ed2471daacd7e4055f7b229b78aae",
+  "cards/sei-zh.svg": "02eff55111dd100f7c9aefc9f78661d4f70934d7af33667837e5d9d7ea27f6bb",
+  "cards/sei.png": "01a70739739619732c9697765a09d5ea42708f3544b8ac52b22846794798faec",
+  "cards/sei.svg": "6e12d25bc741e8a5b5b9631f65735ae225794ba6ec5ad119c427daa1ed707f37",
+  "cards/solana-zh.png": "f576d650d87d16502a6f69c22234ec6448c74f424d93c05f5846ed6d60cf04c6",
+  "cards/solana-zh.svg": "527c0621ee4eb8e63e32fb5876b41b50da9ee3197c1169df82d07b28e7ba401c",
+  "cards/solana.png": "4ff1161fb7cb87d1c6812758441b544819bbe8d7fdf28ddbf3b8a11cfc491974",
+  "cards/solana.svg": "28a351aad27e7b8c0959e26cad1cd68c31798bd91524d100bf5afba96bf49849",
+  "cards/soon-zh.png": "7c5d68c6f2561374ae0a79cace606ab7c614f19949c445c6aa4f890374ca693e",
+  "cards/soon-zh.svg": "ad4d24f919df8b57b390eb6db05660b2beae3696187749294cc7c5b10dc78c21",
+  "cards/soon.png": "edfbd4218ce770d381860b6dc7f1d3e6b152aa0afcc0489cf03ff0bcbbe8c46b",
+  "cards/soon.svg": "a2da15d657bdd468b01affdf4e1ccb1f6fc625f6bdaf1c2d79947f63c152a29d",
+  "cards/stable-zh.png": "6b299811b3ee85f77bb475d07c84f82506b69748a3bc8f429e31bc213a8266a5",
+  "cards/stable-zh.svg": "d968f5caf71617f7f13f629970ad01edc10bea715542c40d67f0e5d12737ca3e",
+  "cards/stable.png": "1dc19868a840313cbc5936df6abc1c4b25dcc4b9f855b070ee7e4cf7254d786b",
+  "cards/stable.svg": "e233f0d13b5c7a38e792c3ac0af7c0b8eea46a0756e2ea4f3c570d562aad3f8e",
+  "cards/stacks-zh.png": "75122ceaba2a17606d68ec2d11008766dc3b53fad88da0ad2e5a184eaa82f833",
+  "cards/stacks-zh.svg": "6a3c80d5e6e0dd789ccafc2d2874f752a138e5cba2f190d718c57f50f94c2c25",
+  "cards/stacks.png": "49a3daeef7f4bf2564682a977dbc0a193b1129b285ae1f25490155728a8d9444",
+  "cards/stacks.svg": "35f5b414b20ffb93951f807c1a9d75137f1ed28fbb3288f4fddd67f10bd5960e",
+  "cards/starknet-zh.png": "e6d2c94de3739a51d71f296eaa9ff385c7a260509f391b3f0f2c124752d39fa0",
+  "cards/starknet-zh.svg": "543c84acb74274a2dd82c3672f05b26ccec5dff009840dce239d7345b7035cb4",
+  "cards/starknet.png": "48d34c0b2e45a8cccb23240111c071cccfe176bcef263262ea227902853fae6e",
+  "cards/starknet.svg": "a8676a794bf3a612cc117d85b41794f8302541264d79883392bdc6c0dc77623d",
+  "cards/stellar-zh.png": "812ae5786465c3a49c2d73606fa740dbc2656b85183e1b3e64d1fe1907ec6f16",
+  "cards/stellar-zh.svg": "409aac2cc2d8cafd6de4f93f62b42b2d593380f7979c96150d5c4064f730e289",
+  "cards/stellar.png": "087ba04513f0f206e9711d72959214fe7e622462bda8daf74757f0a45f630bb6",
+  "cards/stellar.svg": "2c2b22a03b05877ada508caa986def74e18bf50c6133a2ede2c2cb7542ec750d",
+  "cards/sui-zh.png": "27a7f6d636cf8b656c1cd15be9f6b9636e04e470d24b60f204ccdc7d141565e9",
+  "cards/sui-zh.svg": "721ed3741fa5daa6a89601cd3e5a72943949d0c10505f3e9b13e5bc88c871b20",
+  "cards/sui.png": "f9438c2e52d92e3d23bad6c29188a97b5319b4062343e2843ab445325960ae13",
+  "cards/sui.svg": "9d445f9850be95299e8e999df447a580a2e7d17550256fe87d7ed885edd7b998",
+  "cards/terra-classic-zh.png": "4f437b83ffb91bf1fab5f353a6beb388238c2584d14de6c610024de8d953a4e0",
+  "cards/terra-classic-zh.svg": "0b26a2b7073f8723fb6800fc407e32c5ace80f700ae1d78c016a874b22fb4925",
+  "cards/terra-classic.png": "aa59a06f7ed03b0fe7d39decbf8c397174055fef32773fa2080b31d2f11895f4",
+  "cards/terra-classic.svg": "80202098bc7adee60d0b2e35d6ebf85a7a173dd44e02d2896dffb289e8002c9d",
+  "cards/tezos-zh.png": "582804626b8967bc07d8302afa0a11f80e2eed5fb77233bb05587e78200219a8",
+  "cards/tezos-zh.svg": "92f4d1c7742f01131aa53fef0fc35e2e40554278ba62866dea11ef1e35c81e7d",
+  "cards/tezos.png": "09e5951ff36116980e2c382020ac7d54ea0d75da25299a4f3d69013325083b55",
+  "cards/tezos.svg": "9777aa69333850572be57fcfb26b55ecfc557063645b909dab0897e290a3a8a0",
+  "cards/theta-zh.png": "0d1521e1f9a9e63ff2a3093f1062607dc1f007f06930f27ca815d77f3a7008b6",
+  "cards/theta-zh.svg": "ac13b7ecba3f15aa58f1648e9a56ebff08122de7a27d3f1a1c185e0e81311cc9",
+  "cards/theta.png": "343807437a33f13d307b33d90a9c44ac1228f9ec4a1012ac9d97be6195aefc86",
+  "cards/theta.svg": "fb5723fa7c1a99a1ca598da1cc064859644e3b961006623e5dd856f8cb7ca966",
+  "cards/thorchain-zh.png": "add833fd0cb47f3955e01c1fdd4f22aa0c3287b736be84da6fd50b7f78bfcf50",
+  "cards/thorchain-zh.svg": "6f7d84abfaddecb4b5843fce5aecb5f94c35f9a87695cdf4a68dc4fe9802e7e2",
+  "cards/thorchain.png": "4504f1c2a6e97857b4a3826dc9abcd1ef31ad7bdff57cb11ace9276873680af7",
+  "cards/thorchain.svg": "21eefd605f91c0591bfde9040aa2bc962a0f4819353138c6261011a3da255e23",
+  "cards/tidecoin-zh.png": "c51d5186e2d4e5ed63b2cbb012748b8f95f6c57e0f250fe19bf04697a8742fe5",
+  "cards/tidecoin-zh.svg": "3b45a419d2d94e2060dd0e1f2fcccc4f103adbcba28c3edebf5166ebdbb990bc",
+  "cards/tidecoin.png": "d63b9ed15a4b0841383d2b8676a276c1958997b020f8110ab3076a4349852f5c",
+  "cards/tidecoin.svg": "01e542afbf3e4b6c624ae6e55878c256aaf29529675cab8be9985eca0659fea6",
+  "cards/ton-zh.png": "1a99d638deef763e247d98145812760e34f7f516563259697d5059f56933102b",
+  "cards/ton-zh.svg": "acceb427bc7d63fefbe702c8967583f6651e1d879a233e42964a38531d9a877c",
+  "cards/ton.png": "e666a159bf6bb503aeb11a78f72a8a2cd30dd855944af9b25291d5e7318e899d",
+  "cards/ton.svg": "a6f76160c78c07d2e0cba1e0a654d7fa35b293698bc5f86a96b93c815eea87d4",
+  "cards/tron-zh.png": "dbe62a7a5147d64abee3e5d8d262cdf1d87f80ddde534b21e4f34c8a177e006d",
+  "cards/tron-zh.svg": "e0cab292eb0a45ea61fee94c0bf926f816b868a744c2dac18161a5571929b89b",
+  "cards/tron.png": "639e975c4e17d4620490d49de17131d39b06ad7d5ff505a971c028451483712f",
+  "cards/tron.svg": "afe3dd5de31d8e78c407af660500bddc816365500073cd22b73a75dbdef7860b",
+  "cards/vechain-zh.png": "aaccfab29eeed5b35c34baa49c09ee74194e1172885be26ce78b93aa1a59467c",
+  "cards/vechain-zh.svg": "ee77f1ad4b2be3c29678a1741befc00aa5d97c2d044d4b0e0b03cea777541c4c",
+  "cards/vechain.png": "56a8b44edb7fd7b5a3ea96adfa0ffd7fbed610908a89c4c025651848689ace2a",
+  "cards/vechain.svg": "7790c8f192a1c4ee0ff4cd8fafd58531964a24b0dad9d401b62e098821e719ef",
+  "cards/verona-zh.png": "36fa55595bc0d612d6544b7efe843d454ff0ffb95e34acdfa8d4dd0933219925",
+  "cards/verona-zh.svg": "9f8c97f1cadce7f527c2beb3ab88cfdd5b0390c01a488b0df3e2221c24b03ac9",
+  "cards/verona.png": "baf8ed57d91431075a6b3344f7d35819a629ebee38c25e8bfe63c2159b5d12e4",
+  "cards/verona.svg": "a95b504e66c1286299793d5c3d3ab30e15e939e5593ca63b17a04f42c5a722b5",
+  "cards/whitechain-zh.png": "e26eddb07f8d6062e3c2d41b821aad7d8bdaae0cac0178440c67fec15d40c480",
+  "cards/whitechain-zh.svg": "37cdf3a723640ddbc3705d7e1438d813e12757f4675cd9c9cb1c78bd7114a15f",
+  "cards/whitechain.png": "ed6fa141560c613ef4d465b6df26ce9f8a8819e8dbe1bd71c2c8e0e6e1049a71",
+  "cards/whitechain.svg": "2f312e2b74a0f065cfbdd85a2e8068538482fafc5e8a7fef4e54bfcbdc4ff781",
+  "cards/x-layer-zh.png": "5925bdc67e5dfc97f68641a862223777b78c4e24da2554c87f4def365285b239",
+  "cards/x-layer-zh.svg": "45a805a5b8326e5d84490714620d596b8734e1c92e23d2571d07ba2731943498",
+  "cards/x-layer.png": "f5d2feb72a9ec25618817fb4b31d826307b48b55e456e4aae8e1405f4b11be6f",
+  "cards/x-layer.svg": "e3068ae407e55a360cb403247e578df20dc26a13bff50405e712aedaa532fa4c",
+  "cards/xdc-network-zh.png": "5a2ba902308c6c2479a5dc5e7014ebc47a7e55283bbf4235b8b83b6bd5e4709a",
+  "cards/xdc-network-zh.svg": "ecfecb8bca31ef3cf1a3c9b45cc524c0396673cf13bd91bd8196940c55f69e60",
+  "cards/xdc-network.png": "42860f0504ecfa22e50d86621fda929802a16ab8da40117ebbf038b9f562c379",
+  "cards/xdc-network.svg": "b167ee254a7ab800e18d89fa7bf7470098af4f93919eb36c1fafc73ee9ee524b",
+  "cards/xrp-ledger-zh.png": "68b54ecf057dd6a5cad595de05cf4819541f1b2513cbfffaa6357371c5fcc883",
+  "cards/xrp-ledger-zh.svg": "927cc4be8065cd93b5c54effc805ae60df02f5d1f50650e2d57339320d36da76",
+  "cards/xrp-ledger.png": "77b41ae18cc7529f017fa6d1c1e2229d0be1bdd5607a48271ae46e604a747c9d",
+  "cards/xrp-ledger.svg": "2fd84e8567dcc073db5cf93a2caeaf8d89004c4dfe2e7c8b7e712bc0056616a4",
+  "cards/zcash-zh.png": "9f24d18fb15c9684fe4cd68b02c6b9b9527554c99b6d097a9f5ee475d2f17efb",
+  "cards/zcash-zh.svg": "d72eae96808aab3285fd419f3c54eccebc94fa06412a4110250514cdba76ec17",
+  "cards/zcash.png": "cb55ae81e69d656e2d8265e98ce406e0d85ecb49d8ee6b9777f46232c8058ce9",
+  "cards/zcash.svg": "6ad72aa0e873b58eeb1c0f7b88c0bd80e8086f2caf7617c966b6157e75687540",
+  "data/chains.csv": "12ad22e1d5056ee9e4d3dc29fcb4589e4bc4875390248c192f2cc43e83b73d98",
+  "data/chains.json": "ebde0c7c357f064ee089bb47eb64d312d0cf00794ae807863e35ac6ea4082f6e",
+  "data/chart-algorithm-map.csv": "50c07f31886541f512a46617ce9de20d3ef553d1672cd8a29b6e195bbec8a313",
+  "data/chart-mainnet-since.csv": "f080fdfddbe7518eacdb96db66b98902ddea7f5100b379aff31b9ce13888b78c",
+  "data/chart-milestones-month.csv": "f2f8b83af05ad96c8957d35d2925e131333f00d5713eea8642d169d13520cf7f",
+  "data/chart-top-stages.csv": "7f495dc9924532d68399b10bf922b69aa05848471c6b937775a51e28fc86c087",
+  "data/stage-history.csv": "a683b8662d3686cdc099c342c2fd4e901b683c4dfbcfa74f1da4f390c7b2276a"
+ }
+}
