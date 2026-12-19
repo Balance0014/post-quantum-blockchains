@@ -595,8 +595,8 @@
      "basis": "FIPS 205",
      "role": "proposed",
      "since": {
-      "en": "BIP 363 opened as pull request #2407 on 2026-12-10; number assigned 2026-12-15",
-      "zh": "BIP 363 于 2026-12-10 以 PR #2407 提出；2026-12-15 分配编号"
+      "en": "BIP 363, pull request 2407; opened 2026-12-10, number assigned 2026-12-15",
+      "zh": "BIP 363，PR 2407；2026-12-10 提出，2026-12-15 分配编号"
      },
      "source": "https://github.com/SHRINCS/bips/blob/19e39029f73ff8a1b096ec67798d8d9675955406/bip-0363.md#L85-L89",
      "note": {
@@ -9581,8 +9581,8 @@
      "date": "2026-12-17",
      "type": "code",
      "grade": "primary",
-     "name": "PR #1199 merged into the pq branch; OpSphincs covers 12 FIPS 205 sets.",
-     "zh": "PR #1199合并进pq分支：12个FIPS 205。",
+     "name": "PR 1199 merged into the pq branch; OpSphincs covers 12 FIPS 205 sets.",
+     "zh": "PR 1199合并进pq分支：12个FIPS 205。",
      "status": {
       "en": "Merged into the pq branch; not on master",
       "zh": "已合并进 pq 分支；未进入 master"
@@ -9672,7 +9672,7 @@
     {
      "scheme": "SLH-DSA",
      "family": "hash",
-     "params": "12 FIPS 205",
+     "params": "SHA2-128s, SHA2-128f, SHA2-192s, SHA2-192f, SHA2-256s, SHA2-256f, SHAKE-128s, SHAKE-128f, SHAKE-192s, SHAKE-192f, SHAKE-256s, SHAKE-256f",
      "param_std": true,
      "track": "std",
      "role": "experimental",
