@@ -9670,7 +9670,7 @@
     {
      "scheme": "SLH-DSA",
      "family": "hash",
-     "params": "12 FIPS 205",
+     "params": "SHA2-128s, SHA2-128f, SHA2-192s, SHA2-192f, SHA2-256s, SHA2-256f, SHAKE-128s, SHAKE-128f, SHAKE-192s, SHAKE-192f, SHAKE-256s, SHAKE-256f",
      "param_std": true,
      "track": "std",
      "role": "experimental",
