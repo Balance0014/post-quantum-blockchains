@@ -359,7 +359,7 @@
       const xs = pts.map((p) => p.pk), ys = pts.map((p) => p.sig);
       const xmin = Math.log10(Math.min(...xs) * 0.7), xmax = Math.log10(Math.max(...xs) * 1.4);
       const ymin = Math.log10(Math.min(...ys) * 0.7), ymax = Math.log10(Math.max(...ys) * 1.4);
-      const Lx = 124, By = 52, Ty = 28, Rx = 16, PW = B.W - Lx - Rx, PH = B.H - Ty - By;
+      const Lx = 124, By = 78, Ty = 28, Rx = 16, PW = B.W - Lx - Rx, PH = B.H - Ty - By;
       const X = (v) => B.X + Lx + (Math.log10(v) - xmin) / (xmax - xmin) * PW;
       const Y = (v) => B.Y + Ty + PH - (Math.log10(v) - ymin) / (ymax - ymin) * PH;
       const COL = { "lattice-based": "#6ea8ff", "hash-based": "#ffb066", multivariate: "#54e0a0", classical: "#a19db8" };
@@ -369,12 +369,12 @@
       const ticks = (lo, hi) => { const a = Math.ceil(lo), b = Math.floor(hi), o = []; for (let e = a; e <= b; e++) o.push(10 ** e); return o; };
       const lab = (v) => v >= 1e6 ? (v / 1e6) + "M" : v >= 1e3 ? (v / 1e3) + "k" : String(v);
       fnt(x, 500, Math.max(fl, 24)); x.fillStyle = C.label; x.textAlign = "center";
-      for (const v of ticks(xmin, xmax)) { const px = X(v); x.strokeStyle = "#2b2842"; x.beginPath(); x.moveTo(px, B.Y + Ty); x.lineTo(px, B.Y + Ty + PH); x.stroke(); text(x, lab(v), px, B.Y + Ty + PH + 26); }
+      for (const v of ticks(xmin, xmax)) { const px = X(v); x.strokeStyle = "#2b2842"; x.beginPath(); x.moveTo(px, B.Y + Ty); x.lineTo(px, B.Y + Ty + PH); x.stroke(); text(x, lab(v), px, B.Y + Ty + PH + 24); }
       x.textAlign = "right";
       for (const v of ticks(ymin, ymax)) { const py = Y(v); x.strokeStyle = "#2b2842"; x.beginPath(); x.moveTo(B.X + Lx, py); x.lineTo(B.X + Lx + PW, py); x.stroke(); text(x, lab(v), B.X + Lx - 8, py + 7); }
       x.textAlign = "left";
       fnt(x, 600, Math.max(fl, 24)); x.fillStyle = C.ink2; x.textAlign = "center";
-      text(x, zh() ? "公钥（字节）" : "Public key (bytes)", B.X + Lx + PW / 2, B.Y + B.H - 8);
+      text(x, zh() ? "公钥（字节）" : "Public key (bytes)", B.X + Lx + PW / 2, B.Y + B.H - 6);
       x.save(); x.translate(B.X + 18, B.Y + Ty + PH / 2); x.rotate(-Math.PI / 2); text(x, zh() ? "签名（字节）" : "Signature (bytes)", 0, 0); x.restore();
       x.textAlign = "left";
       for (const p of pts) {

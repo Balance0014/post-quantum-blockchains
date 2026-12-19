@@ -4760,7 +4760,7 @@ function scatterCount(p, mode) {
 }
 function scatterSVG(mode) {
   const S = D.scatter, pts = S.points.filter((p) => scatterCount(p, mode) > 0 || p.ref || p.family === "classical");
-  const W = 920, H = 500, Lx = 72, Rx = 28, Ty = 28, By = 56;
+  const W = 920, H = 540, Lx = 72, Rx = 28, Ty = 28, By = 98;
   const xs = pts.map((p) => p.pk), ys = pts.map((p) => p.sig);
   const xmin = Math.log10(Math.min(...xs) * 0.7), xmax = Math.log10(Math.max(...xs) * 1.4);
   const ymin = Math.log10(Math.min(...ys) * 0.7), ymax = Math.log10(Math.max(...ys) * 1.4);
@@ -4768,7 +4768,7 @@ function scatterSVG(mode) {
   const Y = (v) => (H - By) - (Math.log10(v) - ymin) / (ymax - ymin) * (H - Ty - By);
   const ticks = (lo, hi) => { const a = Math.ceil(lo), b = Math.floor(hi), o = []; for (let e = a; e <= b; e++) o.push(10 ** e); return o; };
   const lab = (v) => v >= 1e6 ? (v / 1e6) + "M" : v >= 1e3 ? (v / 1e3) + "k" : String(v);
-  const grid = ticks(xmin, xmax).map((v) => `<line class="sigsz-g" x1="${X(v)}" y1="${Ty}" x2="${X(v)}" y2="${H - By}"/><text class="sigsz-t" x="${X(v)}" y="${H - By + 18}" text-anchor="middle">${lab(v)}</text>`).join("")
+  const grid = ticks(xmin, xmax).map((v) => `<line class="sigsz-g" x1="${X(v)}" y1="${Ty}" x2="${X(v)}" y2="${H - By}"/><text class="sigsz-t" x="${X(v)}" y="${H - By + 16}" text-anchor="middle">${lab(v)}</text>`).join("")
     + ticks(ymin, ymax).map((v) => `<line class="sigsz-g" x1="${Lx}" y1="${Y(v)}" x2="${W - Rx}" y2="${Y(v)}"/><text class="sigsz-t" x="${Lx - 8}" y="${Y(v) + 4}" text-anchor="end">${lab(v)}</text>`).join("");
   const placed = pts.map((p) => ({ p, n: scatterCount(p, mode), x: X(p.pk), y: Y(p.sig), r: Math.max(5.5, 4.2 + Math.sqrt(Math.max(scatterCount(p, mode), 1)) * 1.7) }));
   const seen = [];
@@ -4787,11 +4787,11 @@ function scatterSVG(mode) {
       ${n ? `<text class="sigsz-n" x="${lx}" y="${ly}" text-anchor="middle">${n}</text>` : ""}</g>`;
   }).join("");
   const zx = X(90), zy = Y(90);
-  const zones = `<text class="sigsz-ann" x="${Lx + 10}" y="${Ty + 16}">${esc(L("sz_zone_c"))}</text>
+  const zones = `<text class="sigsz-ann" x="${Lx}" y="${H - 8}">${esc(L("sz_zone_c"))}</text>
     <text class="sigsz-ann" x="${W - Rx - 8}" y="${Ty + 16}" text-anchor="end">${esc(L("sz_zone_p"))}</text>
     <path class="sigsz-arr" d="M${zx} ${zy} L${zx + 52} ${zy - 32}" marker-end="url(#sigsz-ah)"/>`;
   return `<svg class="sigsz-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(L("sz_h"))}"><defs><marker id="sigsz-ah" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="currentColor"/></marker></defs>${grid}${zones}
-    <text class="sigsz-ax" x="${(Lx + W - Rx) / 2}" y="${H - 10}" text-anchor="middle">${esc(L("sz_pk_ax"))}</text>
+    <text class="sigsz-ax" x="${(Lx + W - Rx) / 2}" y="${H - 30}" text-anchor="middle">${esc(L("sz_pk_ax"))}</text>
     <text class="sigsz-ax" transform="translate(18 ${(Ty + H - By) / 2}) rotate(-90)" text-anchor="middle">${esc(L("sz_sig_ax"))}</text>
     ${dots}</svg>`;
 }
