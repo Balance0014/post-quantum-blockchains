@@ -359,31 +359,33 @@
       const xs = pts.map((p) => p.pk), ys = pts.map((p) => p.sig);
       const xmin = Math.log10(Math.min(...xs) * 0.7), xmax = Math.log10(Math.max(...xs) * 1.4);
       const ymin = Math.log10(Math.min(...ys) * 0.7), ymax = Math.log10(Math.max(...ys) * 1.4);
-      const Lx = 124, By = 78, Ty = 28, Rx = 16, PW = B.W - Lx - Rx, PH = B.H - Ty - By;
+      const Lx = 124, By = 70, Ty = 10, Rx = 16, PW = B.W - Lx - Rx, PH = B.H - Ty - By;
       const X = (v) => B.X + Lx + (Math.log10(v) - xmin) / (xmax - xmin) * PW;
       const Y = (v) => B.Y + Ty + PH - (Math.log10(v) - ymin) / (ymax - ymin) * PH;
       const COL = { "lattice-based": "#6ea8ff", "hash-based": "#ffb066", multivariate: "#54e0a0", classical: "#a19db8" };
-      const FAM = zh() ? { "lattice-based": "格密码", "hash-based": "哈希签名", multivariate: "多变量", classical: "传统对照" } : { "lattice-based": "Lattice", "hash-based": "Hash-based", multivariate: "Multivariate", classical: "Classical" };
-      x.strokeStyle = "#3a3658"; x.lineWidth = 1;
-      x.beginPath(); x.moveTo(B.X + Lx, B.Y + Ty); x.lineTo(B.X + Lx, B.Y + Ty + PH); x.lineTo(B.X + Lx + PW, B.Y + Ty + PH); x.stroke();
       const ticks = (lo, hi) => { const a = Math.ceil(lo), b = Math.floor(hi), o = []; for (let e = a; e <= b; e++) o.push(10 ** e); return o; };
       const lab = (v) => v >= 1e6 ? (v / 1e6) + "M" : v >= 1e3 ? (v / 1e3) + "k" : String(v);
-      fnt(x, 500, Math.max(fl, 24)); x.fillStyle = C.label; x.textAlign = "center";
-      for (const v of ticks(xmin, xmax)) { const px = X(v); x.strokeStyle = "#2b2842"; x.beginPath(); x.moveTo(px, B.Y + Ty); x.lineTo(px, B.Y + Ty + PH); x.stroke(); text(x, lab(v), px, B.Y + Ty + PH + 24); }
+      x.lineWidth = 1; x.strokeStyle = "rgba(255,255,255,0.12)";
+      for (const v of ticks(xmin, xmax)) { const px = X(v); x.beginPath(); x.moveTo(px, B.Y + Ty); x.lineTo(px, B.Y + Ty + PH); x.stroke(); }
+      for (const v of ticks(ymin, ymax)) { const py = Y(v); x.beginPath(); x.moveTo(B.X + Lx, py); x.lineTo(B.X + Lx + PW, py); x.stroke(); }
+      x.strokeStyle = "rgba(255,255,255,0.38)"; x.lineWidth = 1.5;
+      x.beginPath(); x.moveTo(B.X + Lx, B.Y + Ty); x.lineTo(B.X + Lx, B.Y + Ty + PH); x.lineTo(B.X + Lx + PW, B.Y + Ty + PH); x.stroke();
+      x.lineWidth = 1.25;
+      for (const v of ticks(xmin, xmax)) { const px = X(v); x.beginPath(); x.moveTo(px, B.Y + Ty + PH); x.lineTo(px, B.Y + Ty + PH + 6); x.stroke(); }
+      for (const v of ticks(ymin, ymax)) { const py = Y(v); x.beginPath(); x.moveTo(B.X + Lx - 6, py); x.lineTo(B.X + Lx, py); x.stroke(); }
+      fnt(x, 500, Math.max(fl, 24)); x.fillStyle = "#cbd5e1"; x.textAlign = "center";
+      for (const v of ticks(xmin, xmax)) text(x, lab(v), X(v), B.Y + Ty + PH + 26);
       x.textAlign = "right";
-      for (const v of ticks(ymin, ymax)) { const py = Y(v); x.strokeStyle = "#2b2842"; x.beginPath(); x.moveTo(B.X + Lx, py); x.lineTo(B.X + Lx + PW, py); x.stroke(); text(x, lab(v), B.X + Lx - 8, py + 7); }
+      for (const v of ticks(ymin, ymax)) text(x, lab(v), B.X + Lx - 10, Y(v) + 7);
       x.textAlign = "left";
-      fnt(x, 600, Math.max(fl, 24)); x.fillStyle = C.ink2; x.textAlign = "center";
-      text(x, zh() ? "公钥（字节）" : "Public key (bytes)", B.X + Lx + PW / 2, B.Y + B.H - 6);
+      fnt(x, 600, Math.max(fl, 24)); x.fillStyle = C.ink; x.textAlign = "center";
+      text(x, zh() ? "公钥（字节）" : "Public key (bytes)", B.X + Lx + PW / 2, B.Y + B.H - 4);
       x.save(); x.translate(B.X + 18, B.Y + Ty + PH / 2); x.rotate(-Math.PI / 2); text(x, zh() ? "签名（字节）" : "Signature (bytes)", 0, 0); x.restore();
       x.textAlign = "left";
       for (const p of pts) {
         const r = Math.max(6, 5 + Math.sqrt(Math.max(p.n || 0, 1)) * 1.6);
         x.fillStyle = COL[p.fam] || "#a19db8"; x.beginPath(); x.arc(X(p.pk), Y(p.sig), r, 0, 7); x.fill();
       }
-      let lx = B.X + Lx;
-      fnt(x, 500, Math.max(fl, 24));
-      for (const k of Object.keys(COL)) { x.fillStyle = COL[k]; x.beginPath(); x.arc(lx + 7, B.Y + 12, 7, 0, 7); x.fill(); x.fillStyle = C.ink2; text(x, FAM[k], lx + 18, B.Y + 18); lx += 18 + x.measureText(FAM[k]).width + 22; }
       return true;
     },
     bubble(x, B, f, tone, fl) {
@@ -453,9 +455,43 @@
     if (show < rows.length) { fnt(x, 500, 24); x.fillStyle = C.label; text(x, en ? `and ${rows.length - show} more` : `另有 ${rows.length - show} 条`, pad, y + show * rh + 18); }
     if (!rows.length) CUTS.push("rows: nothing fits");
   }
+  function markCard(x, W, H) {
+    x.save(); x.globalAlpha = 0.06; x.fillStyle = "#ffffff"; x.textAlign = "center"; x.textBaseline = "middle";
+    x.font = `700 ${Math.max(20, Math.round(W / 40))}px ${FONT}`;
+    x.fillText("@balance0014 · post-quantum-blockchains", W / 2, H * 0.46);
+    x.restore(); x.textAlign = "left"; x.textBaseline = "alphabetic";
+  }
+  function scatterCard(x, W, H, job, o) {
+    const en = !zh(), sq = H >= W, pad = sq ? 64 : 56, CW = W - pad * 2, fl = floorOf(W), col = TONE[o.tone][0];
+    x.fillStyle = C.bg; x.fillRect(0, 0, W, H);
+    foot(x, W, H, pad, job.path);
+    const hs = (m, px) => ({ wt: en ? 700 : 900, px, sp: en ? -px * 0.025 : 0, fill: m === "[" ? col : C.ink, keep: m === "[" });
+    let y = sq ? 52 : 36, h = null;
+    for (const px of sizesFrom(sq ? 52 : 48, fl + 4, 2)) { h = fitText(x, o.h, CW, [px], en ? 1.08 : 1.16, 1, 64, hs); if (h) break; }
+    if (!h) { CUTS.push(PQSay.plain(o.h)); return; }
+    drawLines(x, h.ls, pad, y + h.px * 0.92, h.lh); y += h.h + 8;
+    const sub = Array.isArray(o.sub) ? o.sub[0] : o.sub;
+    const COL = { "lattice-based": "#6ea8ff", "hash-based": "#ffb066", multivariate: "#54e0a0", classical: "#a19db8" };
+    const FAM = zh() ? { "lattice-based": "格密码", "hash-based": "哈希签名", multivariate: "多变量", classical: "传统对照" } : { "lattice-based": "Lattice", "hash-based": "Hash-based", multivariate: "Multivariate", classical: "Classical" };
+    const subPx = Math.max(fl, 26), legPx = Math.max(fl, 24);
+    fnt(x, 500, legPx); let legW = 0; for (const k of Object.keys(COL)) legW += 18 + x.measureText(FAM[k]).width + 22;
+    const line = sub ? PQSay.plain(sub) : "";
+    fnt(x, 500, subPx); const subW = line ? x.measureText(line).width : 0;
+    const oneRow = line && subW + 28 + legW <= CW;
+    if (line) { fnt(x, 500, subPx); x.fillStyle = C.ink2; text(x, line, pad, y + 24); }
+    let lx = oneRow ? pad + CW - legW : pad;
+    if (!oneRow && line) y += 32;
+    fnt(x, 500, legPx);
+    for (const k of Object.keys(COL)) { x.fillStyle = COL[k]; x.beginPath(); x.arc(lx + 7, y + 10, 7, 0, 7); x.fill(); x.fillStyle = C.ink2; text(x, FAM[k], lx + 18, y + 16); lx += 18 + x.measureText(FAM[k]).width + 22; }
+    y += 30;
+    const bottom = H - (sq ? 110 : 96), want = Math.round(H * 0.54), top = Math.max(y + 6, Math.round(H * 0.27));
+    const figH = Math.min(bottom - top, Math.max(want, bottom - top));
+    FIG.scatter(x, { X: pad, Y: bottom - figH, W: CW, H: figH }, o.fig, o.tone, fl);
+  }
   function card(x, W, H, job) {
     if (job.rows) return rowsCard(x, W, H, job);
-    const o = PQSay.of(job.f), tone = o.tone, en = !zh(), sq = H >= W, pad = sq ? 64 : 60, CW = W - pad * 2, fl = floorOf(W), eco = o.fig.k === "eco", bottom = H - (eco ? (sq ? 104 : 94) : sq ? 118 : 104);
+    const o = PQSay.of(job.f); if (o.fig && o.fig.k === "scatter") return scatterCard(x, W, H, job, o);
+    const tone = o.tone, en = !zh(), sq = H >= W, pad = sq ? 64 : 60, CW = W - pad * 2, fl = floorOf(W), eco = o.fig.k === "eco", bottom = H - (eco ? (sq ? 104 : 94) : sq ? 118 : 104);
     x.fillStyle = C.bg; x.fillRect(0, 0, W, H);
     foot(x, W, H, pad, job.path);
     let top = sq ? 72 : 52;
@@ -575,7 +611,8 @@
     /* no text of ours names our own stages or says "safe" (say.js, JARGON), and none is under the smallest size */
     const bad = TEXTS.filter((t) => t !== (FOOT && FOOT.text) && PQSay.JARGON.test(t)).map((t) => `site wording: ${t}`);
     if (MIN < floorOf(W)) bad.push(`text at ${MIN}px, under ${floorOf(W)}px`);
-    Object.assign(api, { minFont: MIN, floor: floorOf(W), cuts: [...CUTS, ...bad], band: band(x, W, H), texts: TEXTS, foot: FOOT, eco: ECO });
+    const empty = band(x, W, H); markCard(x, W, H);
+    Object.assign(api, { minFont: MIN, floor: floorOf(W), cuts: [...CUTS, ...bad], band: empty, texts: TEXTS, foot: FOOT, eco: ECO });
     return cv;
   }
   const api = window.PQCards = { fontWait: 3000, minFont: 0, floor: 24, cuts: [], band: 0, texts: [], foot: null, draw, SIZES, colors: { ...C, TONE }, wrapAt: (t, maxW, px = 22) => { const c = document.createElement("canvas").getContext("2d"); c.font = `500 ${px}px ${FONT}`; return wrap(c, t, maxW); },

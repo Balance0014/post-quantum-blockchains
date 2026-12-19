@@ -327,8 +327,8 @@ const PQSay = (() => {
   const PAGE = {
     home: big, eco,
     chain: (f) => chain(f.c, f.up), cmp: (f) => compare(f.cs), view, list, group, des: designer, news,
-    scatter: (f) => ({ tone: "v", h: z(`你的币签一笔交易\n[公钥和签名有多大]`, `How large is [your coin's]\npublic key and signature?`),
-      sub: z(`${f.n} 条链画在一张图上，点开看你的币在哪`, `${f.n} chains on one chart: open a point to find yours`),
+    scatter: (f) => ({ tone: "v", h: z(`你的币签一笔交易，[公钥和签名有多大]？`, `How large is [your coin's] public key and signature?`),
+      sub: z(`${f.n} 条链，点开看你的币在哪`, `${f.n} chains: open a point to find yours`),
       fig: { k: "scatter", pts: f.pts || [] },
       t: z(`你的币签一笔交易，公钥和签名有多大？${f.n} 条链画在一张图上。`, `How large is your coin's public key and signature? ${f.n} chains, on one chart.`),
       q: z("点开看你的币落在哪：", "See where your coin sits:") }),

@@ -9,6 +9,7 @@
 :root{
   --flame-o:#ff4a12; --flame-i:#ffc928; /* the attention flame: the same vivid red-orange and yellow in both themes */
   --wm-o:.1; /* the big faint watermark behind a chart: the light page needs a little more of it to be as visible as on the dark one */
+  --sigsz-axis:rgba(20,19,31,.42); --sigsz-grid:rgba(20,19,31,.12); --sigsz-tick:#4b495c;
   --att-en:#3d6be0; --att-zh:#2fb5a0; --att-o:#a99cf2; /* the attention chart's three layers on the light page: softer than the standard colours, still apart by lightness for colour-blind readers */
   /* colour: surfaces and text */
   --bg:#f8f8fb; --surface:#ffffff; --sunk:#f1f1f6; --line:#dcdce6; --line-2:#c9c9d6;
@@ -50,6 +51,7 @@
   --ss-std:#4fd1bf; --ss-sel:#8fb2ff; --ss-hash:#c3d36a; --ss-var:#c9a2f0; --nist-r3:#f08ac4; --nist-dropped:#a3b1c6;
   --sh-1:none; --sh-2:0 8px 24px rgba(0,0,0,.4); --sh-pop:0 12px 32px rgba(0,0,0,.55);
   --wm-o:.07; --att-en:var(--ss-sel); --att-zh:var(--ss-std); --att-o:var(--s2);
+  --sigsz-axis:rgba(255,255,255,.38); --sigsz-grid:rgba(255,255,255,.12); --sigsz-tick:#cbd5e1;
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0d0c13; --surface:#15141c; --sunk:#1c1b25; --line:#282833; --line-2:#3a3946;
@@ -62,8 +64,9 @@
   --ss-std:#4fd1bf; --ss-sel:#8fb2ff; --ss-hash:#c3d36a; --ss-var:#c9a2f0; --nist-r3:#f08ac4; --nist-dropped:#a3b1c6;
   --sh-1:none; --sh-2:0 8px 24px rgba(0,0,0,.4); --sh-pop:0 12px 32px rgba(0,0,0,.55);
   --wm-o:.07; --att-en:var(--ss-sel); --att-zh:var(--ss-std); --att-o:var(--s2);
+  --sigsz-axis:rgba(255,255,255,.38); --sigsz-grid:rgba(255,255,255,.12); --sigsz-tick:#cbd5e1;
   color-scheme:dark}
-:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="light"]{color-scheme:light;--sigsz-axis:rgba(20,19,31,.42);--sigsz-grid:rgba(20,19,31,.12);--sigsz-tick:#4b495c}
 
 /* ---------- base ---------- */
 *,*::before,*::after{box-sizing:border-box}
@@ -1118,26 +1121,43 @@ footer.site{contain-intrinsic-size:auto 280px}
 .sigsz{margin:var(--sp-8) 0;padding:var(--sp-4);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
 .sigsz-h{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:flex-start;justify-content:space-between}
 .sigsz-h h2{margin:0;font-size:var(--t-xl)}
-.sigsz-lede{margin:var(--sp-2) 0 0;color:var(--ink-2)}
 .sigsz-tog{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin:var(--sp-3) 0 var(--sp-2)}
 .sigsz-tog .btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
 .sigsz-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3);align-items:stretch}
-.sigsz-plot{position:relative;width:100%;overflow:hidden}
-.sigsz-svg{width:100%;height:auto;display:block;background:var(--sunk);border-radius:var(--r-md)}
-.sigsz-g{stroke:var(--line);stroke-width:1}
-.sigsz-t,.sigsz-ax{fill:var(--ink-2);font-size:12px;font-family:var(--f-body)}
-.sigsz-ax{font-size:13px;font-weight:600;fill:var(--ink)}
+.sigsz-plot{position:relative;width:100%;overflow:hidden;touch-action:pan-y}
+.sigsz-svg{width:100%;height:auto;display:block;background:var(--sunk);border-radius:var(--r-md);touch-action:pan-y}
+.sigsz-g{stroke:var(--sigsz-grid);stroke-width:1}
+.sigsz-axl{stroke:var(--sigsz-axis);stroke-width:1.5}
+.sigsz-tk{stroke:var(--sigsz-axis);stroke-width:1.25}
+.sigsz-t{fill:var(--sigsz-tick);font-size:12px;font-family:var(--f-body)}
+.sigsz-ax{fill:var(--ink);font-size:13px;font-weight:600;font-family:var(--f-body)}
+.sigsz-wm{pointer-events:none;opacity:var(--wm-o);fill:var(--ink)}
+.sigsz-wm text{font:700 28px var(--f-body)}
+.sigsz-wm .sigsz-wm-u{font:500 12px var(--f-mono)}
+.sigsz-note{margin:var(--sp-3) 0 0}
+.sigsz-more{margin:var(--sp-2) 0 0;color:var(--ink-3);font-size:var(--t-sm)}
+.sigsz-more summary{cursor:pointer;color:var(--ink-2)}
+.sigsz-more p{margin:var(--sp-2) 0 0}
 .sigsz-ann{fill:var(--ink-3);font-size:11px;font-family:var(--f-body)}
 .sigsz-arr{fill:none;stroke:var(--ink-3);stroke-width:1.2;color:var(--ink-3)}
 .sigsz-n{fill:var(--ink);stroke:var(--sunk);stroke-width:2.5px;paint-order:stroke;font-size:10px;font-weight:700;pointer-events:none}
-.sigsz-pt{cursor:pointer}
-.sigsz-pt:focus circle,.sigsz-pt.on circle{stroke:var(--accent);stroke-opacity:1;stroke-width:2}
-.prose ul.sigsz-leg,.sigsz-leg{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);list-style:none;margin:0 0 var(--sp-2);padding:0;max-width:none}
-.sigsz-leg li{display:inline-flex;align-items:center;white-space:nowrap}
-.sigsz-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
-.sigsz-hint-d{display:none}
-.sigsz-hint-m{display:block}
-.sigsz-tip{position:absolute;z-index:5;max-width:260px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);box-shadow:var(--sh-2);color:var(--ink);font-size:var(--t-sm);line-height:1.4;pointer-events:none;display:grid;gap:2px}
+.sigsz-pt{cursor:pointer;transition:opacity var(--ease)}
+.sigsz-hit{pointer-events:none}
+.sigsz-pt.sigsz-dim{opacity:.16;pointer-events:none}
+.sigsz-pt.sigsz-hot .sigsz-dot{fill-opacity:1}
+.sigsz-pt.sigsz-hov .sigsz-dot,.sigsz-pt:focus-visible .sigsz-dot,.sigsz-pt.sigsz-on .sigsz-dot{stroke:var(--accent);stroke-opacity:1;stroke-width:2.4}
+.sigsz-pt.sigsz-on .sigsz-dot{stroke-width:3}
+.sigsz-pt:focus{outline:none}
+.sigsz-pt:focus-visible{outline:none}
+.sigsz-xh{pointer-events:none}
+.sigsz-xh line{stroke:var(--ink-2);stroke-width:1;stroke-dasharray:4 4;opacity:.7}
+.prose ul.sigsz-leg,.sigsz-leg{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);list-style:none;margin:0 0 var(--sp-2);padding:0;max-width:none}
+.sigsz-fam{display:inline-flex;align-items:center;white-space:nowrap;gap:6px;margin:0;padding:4px 8px;border:1px solid transparent;border-radius:var(--r-full);background:transparent;color:inherit;font:inherit;cursor:pointer;transition:opacity var(--ease),background var(--ease),border-color var(--ease)}
+.sigsz-fam i,.sigsz-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:0;vertical-align:middle}
+.sigsz-fam[aria-pressed="true"],.sigsz-fam.sigsz-hot{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.sigsz-leg:has(.sigsz-fam.sigsz-hot) .sigsz-fam:not(.sigsz-hot){opacity:.45}
+.sigsz-hint-d{display:none;margin:0 0 var(--sp-2);color:var(--ink-3);font-size:var(--t-xs)}
+.sigsz-tip{position:absolute;z-index:5;max-width:min(268px,calc(100% - 8px));padding:var(--sp-3);border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);box-shadow:var(--sh-pop);color:var(--ink);font-size:var(--t-sm);line-height:1.4;pointer-events:none;display:grid;gap:2px}
 .sigsz-tip b{font-size:var(--t-md)}
 .sigsz-tip span{color:var(--ink-2)}
 .sigsz-sheet{min-width:0}
@@ -1147,23 +1167,21 @@ footer.site{contain-intrinsic-size:auto 280px}
 .sigsz-grp h3{margin:0 0 var(--sp-2);font-size:var(--t-md)}
 .sigsz-chs{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
 .sigsz-ch{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 8px;border:1px solid var(--line);border-radius:var(--r-md);color:inherit;text-decoration:none}
-@media (hover:hover){.sigsz-ch:hover{border-color:var(--accent)}}
-@media (hover:hover){
-  @media (min-width:721px){
-    .sigsz-hint-d{display:block}
-    .sigsz-hint-m{display:none}
-  }
-}
+@media (hover:hover){.sigsz-ch:hover{border-color:var(--accent)}.sigsz-fam:hover{background:var(--sunk)}.sigsz-pt:hover .sigsz-dot{stroke:var(--accent);stroke-opacity:1;stroke-width:2.4}}
 @media (min-width:721px){
-  .sigsz-svg{max-height:min(52vh,460px)}
+  .sigsz-hint-d{display:block}
+  .sigsz-svg{max-height:min(58vh,520px)}
   .sigsz-stage.has-detail{grid-template-columns:minmax(0,1fr) minmax(240px,300px)}
-  .sigsz-stage.has-detail .sigsz-svg{max-height:min(52vh,460px)}
+  .sigsz-stage.has-detail .sigsz-svg{max-height:min(58vh,520px)}
 }
 @media (max-width:720px){
   .sigsz-t,.sigsz-ax,.sigsz-ann{font-size:18px}
   .sigsz-n{font-size:16px}
-  .sigsz-sheet:not([hidden]){position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;padding:var(--sp-3);background:var(--surface);border-top:1px solid var(--line);box-shadow:var(--sh-pop);max-height:70vh;overflow:auto}
-  .sigsz-card.sigsz-bottom{border:0;padding:0;background:transparent;height:auto}
+  .sigsz-wm .sigsz-wm-u{display:none}
+  .sigsz-wm text{font-size:22px}
+  .sigsz-leg{flex-wrap:nowrap;gap:4px}
+  .sigsz-fam{min-height:36px;padding:2px 6px;font-size:var(--t-sm)}
+  .sigsz-sheet:not([hidden]){margin-top:var(--sp-3)}
 }
 
 /* signature designers */
