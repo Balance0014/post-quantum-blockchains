@@ -2233,6 +2233,22 @@
    ],
    "x_talk": [
     {
+     "date": "2026-12-18",
+     "who": "Anza",
+     "relation": {
+      "en": "Solana core client team (Agave)",
+      "zh": "Solana 核心客户端团队（Agave）"
+     },
+     "role": "founder_core",
+     "type": "release",
+     "summary": {
+      "en": "Says post-quantum v2 transactions signed by ML-DSA-44, with no Ed25519 fee payer needed, are live on edgenet, a public Agave development test cluster, and that this is not a formal release.",
+      "zh": "称由 ML-DSA-44 签名、无需 Ed25519 付手续费账户的抗量子 v2 交易，已在公开的 Agave 开发测试集群 edgenet 上线，并非正式发布。"
+     },
+     "url": "https://x.com/anza_xyz/status/2133947902955508031",
+     "checked": "2026-12-19"
+    },
+    {
      "date": "2026-12-17",
      "who": "Solana",
      "relation": {
@@ -11578,6 +11594,22 @@
    ],
    "x_talk": [
     {
+     "date": "2026-12-19",
+     "who": "DFINITY",
+     "relation": {
+      "en": "Official DFINITY / Internet Computer account",
+      "zh": "DFINITY / ICP 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Says two subnets already encrypt traffic between nodes with ML-KEM, as part of ICP's cryptographic agility approach.",
+      "zh": "称已有两个子网用 ML-KEM 加密节点之间的流量，这是 ICP 密码敏捷性做法的一部分。"
+     },
+     "url": "https://x.com/dfinity/status/2134205062666969359",
+     "checked": "2026-12-19"
+    },
+    {
      "date": "2026-11-30",
      "who": "Dominic Williams",
      "relation": {
@@ -13677,6 +13709,22 @@
     }
    ],
    "x_talk": [
+    {
+     "date": "2026-12-18",
+     "who": "Opentensor Foundation",
+     "relation": {
+      "en": "Opentensor Foundation",
+      "zh": "Opentensor 基金会"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "en": "Says block production, finality and governance now run on post-quantum signatures. A follow-up says this started at block 9,745,229 and links the post-quantum guide and subtensor PR 3397.",
+      "zh": "称出块、终局性和治理现已使用抗量子签名。跟帖称自区块 9,745,229 起如此，并给出抗量子指南和 subtensor PR 3397 的链接。"
+     },
+     "url": "https://x.com/opentensor/status/2133937447683977491",
+     "checked": "2026-12-19"
+    },
     {
      "date": "2026-12-11",
      "who": "Opentensor Foundation",
@@ -19451,6 +19499,22 @@
    },
    "x_talk": [
     {
+     "date": "2026-12-18",
+     "who": "Aptos",
+     "relation": {
+      "en": "Official Aptos account",
+      "zh": "Aptos 官方号"
+     },
+     "role": "official",
+     "type": "proposal",
+     "summary": {
+      "en": "Says AIP-137 is up for an onchain governance vote to let mainnet accounts opt in to SLH-DSA at the same address while keeping current signature schemes supported, and that it is already running on testnet.",
+      "zh": "称 AIP-137 已进入链上治理投票：主网账户可在同一地址选用 SLH-DSA，现有签名方案继续支持；并称该功能已在测试网运行。"
+     },
+     "url": "https://x.com/Aptos/status/2133940374012051546",
+     "checked": "2026-12-19"
+    },
+    {
      "date": "2026-12-11",
      "who": "Aptos Labs",
      "relation": {
@@ -20480,6 +20544,22 @@
    },
    "x_talk": [
     {
+     "date": "2026-12-18",
+     "who": "Nomadic Labs",
+     "relation": {
+      "en": "Tezos core research and development team",
+      "zh": "Tezos 核心研发团队"
+     },
+     "role": "founder_core",
+     "type": "proposal",
+     "summary": {
+      "en": "Says it has submitted the Vienna A and Vienna B protocol proposals, which would let accounts switch to post-quantum keys without changing address; Vienna B would also simplify on-chain governance.",
+      "zh": "称已提交 Vienna A 和 Vienna B 协议提案，账户可在不改地址的情况下换成抗量子密钥；Vienna B 还会简化链上治理。"
+     },
+     "url": "https://x.com/LabosNomades/status/2133970444437053857",
+     "checked": "2026-12-19"
+    },
+    {
      "date": "2026-12-14",
      "who": "Tezos",
      "relation": {
@@ -20795,6 +20875,22 @@
     "date": "2026-07-27"
    },
    "x_talk": [
+    {
+     "date": "2026-12-18",
+     "who": "Sei",
+     "relation": {
+      "en": "Official Sei account",
+      "zh": "Sei 官方号"
+     },
+     "role": "official",
+     "type": "proposal",
+     "summary": {
+      "en": "Says SIP-5, which would let existing EVM addresses register an ML-DSA-44 key while keeping the same address, is open for voting until 20 December.",
+      "zh": "称 SIP-5 允许现有 EVM 地址在保持同一地址的情况下登记 ML-DSA-44 密钥，投票开放至 12 月 20 日。"
+     },
+     "url": "https://x.com/SeiNetwork/status/2133962360348180870",
+     "checked": "2026-12-19"
+    },
     {
      "date": "2026-12-15",
      "who": "Sei",
@@ -27889,6 +27985,28 @@
    "name": "SwissBorg",
    "symbol": "BORG",
    "reason": "exchange"
+  },
+  {
+   "coingecko_id": "impossible-cloud-network-token",
+   "name": "Impossible Cloud Network Token",
+   "symbol": "ICNT",
+   "reason": "app",
+   "note": {
+    "en": "ICNT is the token of the Impossible Cloud Network, a decentralized cloud (DePIN) project; its docs say the protocol launched on Base, and the token is on Ethereum and Base. It is not the gas or staking coin of a network of its own.",
+    "zh": "ICNT 是去中心化云（DePIN）项目 Impossible Cloud Network 的代币；官方文档称协议在 Base 上线，代币在以太坊和 Base 上。它不是任何独立网络的燃料币或质押币。"
+   },
+   "source": "https://docs.icn.global/introduction/icn-protocol-overview.md"
+  },
+  {
+   "coingecko_id": "predict-fun",
+   "name": "Predict.fun",
+   "symbol": "PREDICT",
+   "reason": "app",
+   "note": {
+    "en": "PREDICT is the token of Predict.fun, a prediction-market platform on BNB Chain; it is not the gas or staking coin of a network of its own.",
+    "zh": "PREDICT 是 BNB Chain 上预测市场平台 Predict.fun 的代币，不是任何独立网络的燃料币或质押币。"
+   },
+   "source": "https://docs.predict.fun/"
   }
  ]
 }

@@ -4,6 +4,10 @@ Each release opens with a short summary; the details follow.
 
 ## 0.7.22 — December 19, 2026
 
+- Impossible Cloud Network Token (ICNT) and Predict.fun (PREDICT) are left out of the chain list: each is an application token, not the gas or staking coin of a network of its own.
+- X attention counts run through 2026-12-18.
+- Recorded official posts on X from 18–19 December for Bittensor, Aptos, Solana (Anza), Tezos (Nomadic Labs), Internet Computer and Sei. No stage changed.
+- The home page title and description now state how many listed chains let holders use post-quantum signatures on mainnet. The answer block links to the signature-size chart on the designers page. llms.txt and zh/llms.txt name that chart.
 - Quantum Bitcoin (QBX): pending listing at stage 1. Node code is public; there is no mainnet. The research network is three hosted peers on one host, run by one operator, with public read-only access. Separate from Bitcoin and Q-BitX. Verification line `pqb-verify-111` is on the official repository.
 - Nimiq (NIM): listed at stage 1. Mainnet has produced blocks since 14 April 2018, with public block data and public node code. A 9 June 2026 analysis and a Quantum Resistance roadmap target 2029; no post-quantum scheme is on mainnet or testnet. Accounts, micro blocks, macro blocks and peer connections still use classical cryptography.
 - Aere Network: the Keep in mind box no longer says that part of every consensus message still uses secp256k1; node-to-node transport remains classical. What to watch next no longer lists AIP-22 stage E. Stage stays 4.

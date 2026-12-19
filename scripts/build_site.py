@@ -415,8 +415,8 @@ KIND_ZH = {
 
 TEXT = {
     'en': {'brand': 'Post-Quantum Blockchains', 'title_tail': ' · Post-Quantum Blockchains', 'other_lang': '中文', 'other_lang_label': '切换到中文', 'skip': 'Skip to content', 'gh': 'Data on GitHub', 'check': 'Find a coin…', 'menu': 'Menu', 'theme': 'Switch to light mode', 'og_locale': 'en_US',
-           'home_title': 'Which blockchains are quantum-resistant? {n} chains checked · Post-Quantum Blockchains',
-           'home_desc': 'A free, source-checked tracker of how far {n} blockchains are on post-quantum signatures, each rated from stage 0 (no public plan) to 5 (mainnet default).',
+           'home_title': 'Which Blockchains Are Quantum-Resistant? {live} of {total} on Mainnet',
+           'home_desc': '{live} of {total} blockchains let holders use post-quantum signatures on mainnet today: {default} by default, {optin} as an opt-in. Each chain is rated 0 to 5, with sources.',
            'chain_title': 'Is {name}{sp}quantum-resistant? Stage {stage}, {stage_name} · {date}',
            'chain_title_watch': '{name}{sp}is pending listing: post-quantum status and what is missing',
            'og_alt': 'Post-Quantum Blockchains: {n} chains rated from stage 0 to 5, each checked against primary sources.',
@@ -446,8 +446,8 @@ TEXT = {
            'dzp_title_t': lambda n: f'{n}: NIST post-quantum signature submissions and the chains using them · Post-Quantum Blockchains',
            'of_title_t': 'Government deadlines · Post-Quantum Blockchains'},
     'zh': {'brand': '抗量子区块链进度表', 'title_tail': ' · 抗量子区块链进度表', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'check': '查一个币…', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
-           'home_title': '哪些区块链抗量子？{n} 条链的抗量子签名进度 · 抗量子区块链进度表',
-           'home_desc': '免费、逐条核对出处的抗量子进度表，记录 {n} 条区块链的抗量子签名进展，每条按阶段 0（还没有公开计划）到 5（主网默认）评定。',
+           'home_title': '哪些区块链抗量子？{total} 条链中 {live} 条主网可用抗量子签名',
+           'home_desc': '{total} 条区块链中，{live} 条已能在主网用抗量子签名：{default} 条默认使用，{optin} 条可选。每条按阶段 0 到 5 评定，逐条附出处。',
            'chain_title': '{name}{sp}能抗量子吗？阶段 {stage}：{stage_name} · {date} 核对',
            'chain_title_watch': '{name}{sp}待收录：抗量子进展和缺的材料',
            'og_alt': '抗量子区块链进度表：{n} 条链按阶段 0 到 5 评定，每条都对照出处核对。',
@@ -1660,6 +1660,13 @@ def list_counts(views):
     return n, n[4] + n[5]
 
 
+def home_seo_fields(views):
+    """Counts the home title and description use: listed chains, those a holder can use on mainnet, default and opt-in.
+    Same figures as the homepage answer (headline / list_counts), never written as literals."""
+    n, live = list_counts(views)
+    return {'live': live, 'total': len(views), 'default': n[5], 'optin': n[4]}
+
+
 def llms_answers(views, head, asof, base, lang):
     """The short questions and answers llms.txt opens with, each with its page and the date it was checked: the home page's
     answer, the question a searcher types for the two largest chains (the same words as their pages' FAQ), the list of what can
@@ -2848,14 +2855,15 @@ def main():
         site_ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': t['brand'], 'url': ORIGIN + path_for(lang, ''),
                    'inLanguage': 'zh-Hans' if lang == 'zh' else 'en'}
         # dated by the data date the home page shows ("Data as of"), as its sitemap entry is
+        seo = home_seo_fields(views)
         ld = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': t['brand'],
-              'description': t['home_desc'].format(n=len(views)), 'url': ORIGIN + path_for(lang, ''),
+              'description': t['home_desc'].format(**seo), 'url': ORIGIN + path_for(lang, ''),
               'inLanguage': 'zh-Hans' if lang == 'zh' else 'en', 'isAccessibleForFree': True, 'license': embeds.DATA_LICENSE['url'],
               'creator': {'@type': 'Person', 'name': embeds.AUTHOR, 'alternateName': embeds.HANDLE, 'url': embeds.AUTHOR_URL},
               'dateModified': asof,
               'distribution': [{'@type': 'DataDownload', 'encodingFormat': enc, 'contentUrl': ORIGIN + base + 'data/' + f}
                                for f, enc in (('chains.csv', 'text/csv'), ('chains.json', 'application/json'), ('network.json', 'application/json'))]}
-        pages.append((lang, '', home, t['home_title'].format(n=len(views)), t['home_desc'].format(n=len(views)), [site_ld, ld, home_faq]))
+        pages.append((lang, '', home, t['home_title'].format(**seo), t['home_desc'].format(**seo), [site_ld, ld, home_faq]))
         # 0.7.5 sharing: the image maker, comparisons, filtered views and the corrections page. Their titles are their own
         # headings, read from the rendered page (below); each has its own link-preview card (og_jobs)
         hv = {v['id']: home_view(v, lang) for v in views}
@@ -3050,11 +3058,17 @@ def main():
         shutil.copyfile(ROOT / DEADLINES, out / 'data' / 'authority-deadlines.json')
     llms = out / 'llms.txt'
     add = [f'- [{a}]({ORIGIN + base}{rel}): {b}' for ok, a, rel, b in (
-        (people, 'Signature standards and designers', 'designers/', 'NIST\'s post-quantum signature standards with their status and date, the chains here that use each, and a name lookup in NIST\'s public record of signature submissions; data/nist-signature-people.json'),
+        (people, 'Signature standards and designers', 'designers/', 'NIST\'s post-quantum signature standards with their status and date, the chains here that use each, and a name lookup in NIST\'s public record of signature submissions; data/nist-signature-people.json. Includes a chart of public key size against signature size for the schemes used or proposed on these chains: https://balance0014.github.io/post-quantum-blockchains/designers/#sig-sizes'),
         (tl, 'Government deadlines', 'official/', 'standards, deadlines and risk warnings from government documents to 2035; data/authority-timeline.json')) if ok]
     if add:
         llms.write_text(llms.read_text(encoding='utf-8').replace('\n## Data', '\n'.join(add) + '\n\n## Data', 1), encoding='utf-8')
     write_llms_zh(out, views, checked, release, base, asof, tpages, watch)
+    if people:
+        zh_llms = out / 'zh' / 'llms.txt'
+        zh_add = (f'- [签名算法和设计者]({ORIGIN + base}zh/designers/)：NIST 的抗量子签名标准及其状态和日期、本站使用各标准的链，'
+                  f'以及在 NIST 公开的签名提交记录中按姓名查找；data/nist-signature-people.json。'
+                  f'含一张图，比较这些链在用或提议的方案的公钥大小和签名大小：https://balance0014.github.io/post-quantum-blockchains/zh/designers/#sig-sizes')
+        zh_llms.write_text(zh_llms.read_text(encoding='utf-8').replace('\n## 数据', zh_add + '\n\n## 数据', 1), encoding='utf-8')
     write_embeds(out, views, checked, release, base, watch, removed)
     check_ranks(out)
     write_chart_files(out, views, months)

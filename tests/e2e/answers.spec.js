@@ -19,7 +19,7 @@ test.describe('Search answers', () => {
     const top = await block.evaluate((el) => el.getBoundingClientRect().top);
     expect(top).toBeGreaterThan(page.viewportSize().height);
     // it links to the status list
-    await block.locator('.hq-go a').click();
+    await block.locator('.hq-go a').first().click();
     await expect(page).toHaveURL(/\/view\/$/);
     expect(await noSideScroll(page)).toBe(true);
   });
