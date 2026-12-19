@@ -1136,7 +1136,7 @@ footer.site{contain-intrinsic-size:auto 280px}
 .sigsz-wm .sigsz-wm-u{font:500 12px var(--f-mono)}
 .sigsz-note{margin:var(--sp-3) 0 0}
 .sigsz-more{margin:var(--sp-2) 0 0;color:var(--ink-3);font-size:var(--t-sm)}
-.sigsz-more summary{cursor:pointer;color:var(--ink-2)}
+.sigsz-more > summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--ink-2)}
 .sigsz-more p{margin:var(--sp-2) 0 0}
 .sigsz-ann{fill:var(--ink-3);font-size:11px;font-family:var(--f-body)}
 .sigsz-arr{fill:none;stroke:var(--ink-3);stroke-width:1.2;color:var(--ink-3)}
@@ -1152,7 +1152,7 @@ footer.site{contain-intrinsic-size:auto 280px}
 .sigsz-xh{pointer-events:none}
 .sigsz-xh line{stroke:var(--ink-2);stroke-width:1;stroke-dasharray:4 4;opacity:.7}
 .prose ul.sigsz-leg,.sigsz-leg{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);list-style:none;margin:0 0 var(--sp-2);padding:0;max-width:none}
-.sigsz-fam{display:inline-flex;align-items:center;white-space:nowrap;gap:6px;margin:0;padding:4px 8px;border:1px solid transparent;border-radius:var(--r-full);background:transparent;color:inherit;font:inherit;cursor:pointer;transition:opacity var(--ease),background var(--ease),border-color var(--ease)}
+.sigsz-fam{display:inline-flex;align-items:center;white-space:nowrap;gap:6px;margin:0;min-height:44px;padding:4px 8px;border:1px solid transparent;border-radius:var(--r-full);background:transparent;color:inherit;font:inherit;cursor:pointer;transition:opacity var(--ease),background var(--ease),border-color var(--ease)}
 .sigsz-fam i,.sigsz-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:0;vertical-align:middle}
 .sigsz-fam[aria-pressed="true"],.sigsz-fam.sigsz-hot{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
 .sigsz-leg:has(.sigsz-fam.sigsz-hot) .sigsz-fam:not(.sigsz-hot){opacity:.45}
@@ -1179,8 +1179,8 @@ footer.site{contain-intrinsic-size:auto 280px}
   .sigsz-n{font-size:16px}
   .sigsz-wm .sigsz-wm-u{display:none}
   .sigsz-wm text{font-size:22px}
-  .sigsz-leg{flex-wrap:nowrap;gap:4px}
-  .sigsz-fam{min-height:36px;padding:2px 6px;font-size:var(--t-sm)}
+  .sigsz-leg{flex-wrap:wrap;gap:4px}
+  .sigsz-fam{padding:2px 6px;font-size:var(--t-sm)}
   .sigsz-sheet:not([hidden]){margin-top:var(--sp-3)}
 }
 
