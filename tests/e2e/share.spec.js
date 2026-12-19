@@ -26,7 +26,7 @@ const sayFaults = (t, zh) => [
   !/\n\n.+[:：]$|\n\n.+\n👉$/.test(t) && 'no line that leads to the link',
   xlen(t) + 1 + 23 > 280 && `${xlen(t) + 24} characters`,
   JARGON.test(t) && 'site wording',
-  /[「」『』【】→#…]|——|\$[A-Z]|https?:/.test(t) && 'punctuation, a cashtag or a link in the text',
+  /[「」『』【】→#…]|——|\$|https?:/.test(t.replace(/\$[A-Z]{1,6}\b/g, '')) && 'punctuation, a stray $ or a link in the text',
   zh !== /[一-鿿]/.test(t) && 'not in the page\'s language',
 ].filter(Boolean).map((m) => `${m}: ${t}`);
 

@@ -304,12 +304,13 @@ const UI = {
     sz_main: "Mainnet only", sz_all: "All (including proposals and test networks)",
     sz_fam: { "lattice-based": "Lattice", "hash-based": "Hash-based", multivariate: "Multivariate", classical: "Classical reference" },
     sz_nist: (n) => `NIST security category ${n}`, sz_tgt: (n) => `target category ${n}`, sz_nocat: "no NIST security category",
-    sz_pk: "Public key", sz_sig: "Signature", sz_bytes: (n) => `${n.toLocaleString("en-US")} bytes`,
+    sz_pk: "Public key", sz_sig: "Signature", sz_pk_ax: "Public key (bytes)", sz_sig_ax: "Signature (bytes)", sz_bytes: (n) => `${n.toLocaleString("en-US")} bytes`,
     sz_n: (n) => n === 1 ? "1 chain" : `${n} chains`,
     sz_g: { mainnet: "On mainnet", proposal: "Proposal", testnet: "Test network" },
     sz_open: "Open a chain", sz_close: "Close", sz_share: "Share this set",
-    sz_hover: "Hover a point for the sizes and the source. Click it to see the chains.",
+    sz_hover: "Hover a point for the sizes. Click it to keep the chains on the right.",
     sz_tap: "Tap a point to see the chains that use it.",
+    sz_zone_c: "Classical: small keys and signatures", sz_zone_p: "Post-quantum: larger keys or signatures",
     sz_skip: "Not plotted: proofs, parameter ranges, and schemes with no single encoding size.",
     sz_ref: "Reference point; no listed chain uses this encoding.",
     dz_note: "Facts from NIST's public record only: names, affiliations as the submission documents state them (shown only where a document states one), the scheme and how far it got. No rating of any person. Where an attack is reported, the note says which parameter sets it affected, in NIST's words; a whole scheme is called broken only where NIST says so.",
@@ -688,12 +689,13 @@ const UI = {
     sz_main: "只看主网在用", sz_all: "全部（含提案、测试网）",
     sz_fam: { "lattice-based": "格密码", "hash-based": "哈希签名", multivariate: "多变量", classical: "传统对照" },
     sz_nist: (n) => `NIST 安全类别 ${n}`, sz_tgt: (n) => `目标类别 ${n}`, sz_nocat: "无 NIST 安全类别",
-    sz_pk: "公钥", sz_sig: "签名", sz_bytes: (n) => `${n.toLocaleString("en-US")} 字节`,
+    sz_pk: "公钥", sz_sig: "签名", sz_pk_ax: "公钥（字节）", sz_sig_ax: "签名（字节）", sz_bytes: (n) => `${n.toLocaleString("en-US")} 字节`,
     sz_n: (n) => `${n} 条链`,
     sz_g: { mainnet: "主网在用", proposal: "提案", testnet: "测试网" },
     sz_open: "打开链页", sz_close: "关闭", sz_share: "分享这一圈",
-    sz_hover: "悬停看字节数和出处，点击看用这组参数的链。",
+    sz_hover: "悬停看字节数，点击后详情留在右侧。",
     sz_tap: "点一个点，看用这组参数的链。",
+    sz_zone_c: "传统算法：公钥和签名都小", sz_zone_p: "抗量子：公钥或签名更大",
     sz_skip: "未画出：证明构造、参数范围、无单一编码大小的方案。",
     sz_ref: "参考点；目前没有已收录链使用这组编码。",
     dz_note: "只收 NIST 公开记录里的事实：名字、提交文件写明的所属机构（文件里写了才显示）、参与的算法和走到哪一步，不评价任何人。报告过攻击的，按 NIST 的原话写明影响了哪几组参数；只有 NIST 说整个方案被攻破时，才写整个方案被攻破。",
@@ -1838,9 +1840,15 @@ const listNotes = (c) => c.listing && c.listing.notes && c.listing.notes.length 
 /* cut a text at n characters, never inside a bracket: a cut that leaves （ or ( open goes back to before it */
 const clipText = (t, n) => { const a = [...t]; if (a.length <= n + 2) return t; let s = a.slice(0, n).join(""); for (const [o, c] of [["（", "）"], ["(", ")"]]) if (s.split(o).length > s.split(c).length) s = s.slice(0, s.lastIndexOf(o)); return s.replace(/[\s，、；：,;:]+$/, "") + "…"; };
 /* the share button of a chain page's own section (12-18): a link to the section and an image of it, drawn in the browser by cards.js (job.rows) */
+const secSharePath = (c, id) => `chains/${c.id}/share/${id === "d-sigs" ? "sigs" : "progress"}/`;
+const sigFactsOf = (c) => { const rows = c.sig_sets || [], cur = rows.filter((r) => r.role !== "legacy"), use = cur.length ? cur : rows, def = rows.find((r) => r.role === "default") || use[0];
+  return { t: "sigs", c: { id: c.id, n: name(c), k: c.ticker, g: c.category }, n: use.length, std: use.filter((r) => r.param_std).length, brk: rows.filter((r) => r.break).length, sch: def ? def.scheme : name(c) }; };
+const progFactsOf = (c) => { const tl = (c.timeline || []).filter((m) => m.date).sort((a, b) => sortKey(b.date).localeCompare(sortKey(a.date))), full = tl.find((m) => m.date.length === 10);
+  return { t: "prog", c: { id: c.id, n: name(c), k: c.ticker, g: c.category }, n: tl.length, d: full && full.date }; };
 const secShare = (c, id, title, rows) => { const dom = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
-  const o = { id: `sec-${id}`, label: L("sh_sec"), date: D.asof, url: `${D.site_url}chains/${c.id}/#${id}`, fn: `post-quantum-${c.id}-${id.replace(/^d-/, "")}${lang === "zh" ? "-zh" : ""}`, say: `${name(c)} · ${title}`,
-    job: { kind: "rows", size: "og", path: `chains/${c.id}/`, rows: { chain: c.id, name: name(c), title, date: fmtDate(D.asof), rows: rows.map(([a, b, u]) => [a, b, dom(u)]) } } };
+  const path = secSharePath(c, id), f = id === "d-sigs" ? sigFactsOf(c) : progFactsOf(c);
+  const o = { id: `sec-${id}`, label: L("sh_sec"), date: D.asof, url: `${D.site_url}${path}`, fn: `post-quantum-${c.id}-${id.replace(/^d-/, "")}${lang === "zh" ? "-zh" : ""}`, say: PQSay.of(f).post, card: ogOf(`${D.site_url}${path}`),
+    job: { kind: "rows", size: "og", path, f, rows: { chain: c.id, name: name(c), ticker: c.ticker, title, date: fmtDate(D.asof), kind: id === "d-sigs" ? "sigs" : "prog", n: f.n, std: f.std, brk: f.brk, sch: f.sch, d: f.d, rows: rows.map(([a, b, u]) => [a, b, dom(u)]) } } };
   SHARE_LIVE[`sh-sec-${id}`] = () => o; /* the panel is filled as it opens, with its image drawn then */
   return shareMenu(o); };
 /* the table's order: the default row, the rest of its scheme, other schemes, combinations, then legacy or broken rows (in the warning colours) */
@@ -1873,7 +1881,7 @@ function sigSummary(c) {
   if (old.length) { const y = (old.find((r) => r.break) || {}).break, yr = y ? y.date.slice(0, 4) : "", gen = old.some((r) => r.since_tag === "genesis"); p.push(zh ? `；${gen ? "创世时的" : ""}旧参数集${yr ? ` ${yr} 年已被攻破，但` : ""}仍被接受。` : `; the ${gen ? "genesis-era" : "legacy"} parameters ${yr ? `were broken in ${yr} but ` : ""}are still accepted.`); } else p.push(zh ? "。" : ".");
   return p.join("");
 }
-const sigRowsOf = (c) => sigOrdered(c).map((r) => [sigName(r) + " " + r.params, `${sigStd(r)} · ${sigTrack(r)} · ${L("sigs_role")[r.role]} · ${r.break ? fmtDate(r.break.date) + " " + T(r.break.note) : L("sigs_none")}`, r.source]);
+const sigRowsOf = (c) => sigOrdered(c).map((r) => { const bits = [sigStd(r), sigTrack(r), L("sigs_role")[r.role], r.break ? fmtDate(r.break.date) + " " + T(r.break.note) : L("sigs_none")].filter((x, i, a) => x && a.indexOf(x) === i); return [sigName(r) + " " + r.params, bits.join(" · "), r.source]; });
 const tlRowsOf = (c) => (c.timeline || []).filter((m) => m.date).sort((a, b) => sortKey(b.date).localeCompare(sortKey(a.date))).map((m) => [fmtDate(m.date), T(m), m.url || ""]);
 const sigTable = (c) => {
   if (c.sig_sets && !c.sig_sets.length) return `<div class="sigs"><p class="sigs-sum">${esc(L("sigs_none_impl"))}</p></div>`;
@@ -4725,21 +4733,25 @@ const szChain = (id) => { const c = (D.scatter && D.scatter.chains || []).find((
 const szName = (id) => { const c = szChain(id); return c ? (lang === "zh" && c.zh_name ? c.zh_name : c.name) : id; };
 function scatterSection() {
   const S = D.scatter; if (!S) return "";
+  const share = "designers/share/sizes/", pts = S.points.map((p) => ({ id: p.id, name: p.name, fam: p.family, pk: p.pk, sig: p.sig, n: p.n_all, ids: [...p.chains.mainnet, ...p.chains.proposal, ...p.chains.testnet] }));
   return `<section class="sigsz" id="sig-sizes" aria-labelledby="sig-sizes-h">
-    <div class="sigsz-h"><h2 id="sig-sizes-h">${esc(L("sz_h"))}</h2>${shareMenu({ id: "sig-sizes", say: PQSay.of({ t: "scatter", n: S.n }).post, url: `${D.site_url}designers/#sig-sizes`, date: D.asof, job: { kind: "scatter", size: "og", path: "designers/", f: { t: "scatter", n: S.n, pts: S.points.map((p) => ({ id: p.id, name: p.name, fam: p.family, pk: p.pk, sig: p.sig, n: p.n_all, ids: [...p.chains.mainnet, ...p.chains.proposal, ...p.chains.testnet] })) } }, fn: "post-quantum-signature-sizes" + (lang === "zh" ? "-zh" : "") })}</div>
-    <p>${esc(L("sz_lede"))}</p>
+    <div class="sigsz-h"><h2 id="sig-sizes-h">${esc(L("sz_h"))}</h2>${shareMenu({ id: "sig-sizes", say: PQSay.of({ t: "scatter", n: S.n }).post, url: `${D.site_url}${share}`, date: D.asof, card: ogOf(`${D.site_url}${share}`), job: { kind: "scatter", size: "og", path: share, f: { t: "scatter", n: S.n, pts } }, fn: "post-quantum-signature-sizes" + (lang === "zh" ? "-zh" : "") })}</div>
+    <p class="sigsz-lede">${esc(L("sz_lede"))}</p>
     <div class="sigsz-tog" role="group" aria-label="${esc(L("sz_h"))}">
       <button type="button" class="btn sm" data-sigszm="main" aria-pressed="true">${esc(L("sz_main"))}</button>
       <button type="button" class="btn sm" data-sigszm="all" aria-pressed="false">${esc(L("sz_all"))}</button>
     </div>
-    <p class="note-small sigsz-hint">${esc(L(PRE ? "sz_tap" : "sz_hover"))}</p>
-    <div class="sigsz-plot" id="sigsz-plot">${scatterSVG("main")}</div>
     <ul class="sigsz-leg">${Object.keys(L("sz_fam")).map((k) => `<li><i style="background:${SZ_COL[k]}"></i>${esc(L("sz_fam")[k])}</li>`).join("")}</ul>
+    <p class="note-small sigsz-hint sigsz-hint-d">${esc(L("sz_hover"))}</p>
+    <p class="note-small sigsz-hint sigsz-hint-m">${esc(L("sz_tap"))}</p>
+    <div class="sigsz-stage">
+      <div class="sigsz-plot" id="sigsz-plot">${scatterSVG("main")}<div class="sigsz-tip" id="sigsz-tip" hidden></div></div>
+      <div class="sigsz-sheet" id="sigsz-sheet" hidden></div>
+    </div>
     <p class="note-small">${esc(L("sz_note"))}</p>
     <p class="note-small">${esc(lang === "zh" ? "Falcon 用 padded 签名。" : "Falcon uses the padded signature.")}</p>
     <p class="note-small">${esc(L("sz_skip"))}</p>
     <p class="note-small">${esc(L("sz_src"))} · <a href="${esc(D.repo)}" target="_blank" rel="noopener">GitHub ↗</a></p>
-    <div class="sigsz-sheet" id="sigsz-sheet" hidden></div>
   </section>`;
 }
 function scatterCount(p, mode) {
@@ -4748,7 +4760,7 @@ function scatterCount(p, mode) {
 }
 function scatterSVG(mode) {
   const S = D.scatter, pts = S.points.filter((p) => scatterCount(p, mode) > 0 || p.ref || p.family === "classical");
-  const W = 920, H = 520, Lx = 64, Rx = 24, Ty = 20, By = 48;
+  const W = 920, H = 500, Lx = 72, Rx = 28, Ty = 28, By = 56;
   const xs = pts.map((p) => p.pk), ys = pts.map((p) => p.sig);
   const xmin = Math.log10(Math.min(...xs) * 0.7), xmax = Math.log10(Math.max(...xs) * 1.4);
   const ymin = Math.log10(Math.min(...ys) * 0.7), ymax = Math.log10(Math.max(...ys) * 1.4);
@@ -4758,17 +4770,29 @@ function scatterSVG(mode) {
   const lab = (v) => v >= 1e6 ? (v / 1e6) + "M" : v >= 1e3 ? (v / 1e3) + "k" : String(v);
   const grid = ticks(xmin, xmax).map((v) => `<line class="sigsz-g" x1="${X(v)}" y1="${Ty}" x2="${X(v)}" y2="${H - By}"/><text class="sigsz-t" x="${X(v)}" y="${H - By + 18}" text-anchor="middle">${lab(v)}</text>`).join("")
     + ticks(ymin, ymax).map((v) => `<line class="sigsz-g" x1="${Lx}" y1="${Y(v)}" x2="${W - Rx}" y2="${Y(v)}"/><text class="sigsz-t" x="${Lx - 8}" y="${Y(v) + 4}" text-anchor="end">${lab(v)}</text>`).join("");
-  const dots = pts.map((p) => {
-    const n = scatterCount(p, mode), r = Math.max(7, 6 + Math.sqrt(Math.max(n, 1)) * 3.2);
+  const placed = pts.map((p) => ({ p, n: scatterCount(p, mode), x: X(p.pk), y: Y(p.sig), r: Math.max(5.5, 4.2 + Math.sqrt(Math.max(scatterCount(p, mode), 1)) * 1.7) }));
+  const seen = [];
+  for (const d of placed) { const hit = seen.find((o) => Math.hypot(o.x - d.x, o.y - d.y) < 3); if (hit) { d.x += 7; d.y -= 7; } seen.push(d); }
+  const labs = [];
+  const dots = placed.map((d) => {
+    const { p, n, r } = d; let lx = d.x, ly = d.y + 4;
+    if (n) {
+      const tries = [[0, 4], [0, -r - 8], [r + 10, 4], [-r - 10, 4], [0, r + 12], [r + 10, -r - 4], [-r - 10, -r - 4]];
+      for (const [dx, dy] of tries) { lx = d.x + dx; ly = d.y + dy; if (!labs.some((o) => Math.hypot(o.x - lx, o.y - ly) < 16) && !placed.some((o) => o !== d && Math.hypot(o.x - lx, o.y - ly) < o.r + 6)) break; }
+      labs.push({ x: lx, y: ly });
+    }
     const title = `${szLabel(p)} · ${szCat(p)} · ${L("sz_pk")} ${p.pk} / ${L("sz_sig")} ${p.sig}`;
     return `<g class="sigsz-pt" data-id="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(title)}">
-      <circle cx="${X(p.pk)}" cy="${Y(p.sig)}" r="${r}" fill="${SZ_COL[p.family] || "#888"}" fill-opacity="0.82" stroke="#fff" stroke-width="1.2"/>
-      ${n ? `<text class="sigsz-n" x="${X(p.pk)}" y="${Y(p.sig) + 4}" text-anchor="middle">${n}</text>` : ""}
-      <title>${esc(title)}</title></g>`;
+      <circle cx="${d.x}" cy="${d.y}" r="${r}" fill="${SZ_COL[p.family] || "#888"}" fill-opacity="0.88" stroke="${SZ_COL[p.family] || "#888"}" stroke-opacity="0.35" stroke-width="1"/>
+      ${n ? `<text class="sigsz-n" x="${lx}" y="${ly}" text-anchor="middle">${n}</text>` : ""}</g>`;
   }).join("");
-  return `<svg class="sigsz-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(L("sz_h"))}">${grid}
-    <text class="sigsz-ax" x="${(Lx + W - Rx) / 2}" y="${H - 8}" text-anchor="middle">${esc(L("sz_pk"))}</text>
-    <text class="sigsz-ax" transform="translate(16 ${(Ty + H - By) / 2}) rotate(-90)" text-anchor="middle">${esc(L("sz_sig"))}</text>
+  const zx = X(90), zy = Y(90);
+  const zones = `<text class="sigsz-ann" x="${Lx + 10}" y="${Ty + 16}">${esc(L("sz_zone_c"))}</text>
+    <text class="sigsz-ann" x="${W - Rx - 8}" y="${Ty + 16}" text-anchor="end">${esc(L("sz_zone_p"))}</text>
+    <path class="sigsz-arr" d="M${zx} ${zy} L${zx + 52} ${zy - 32}" marker-end="url(#sigsz-ah)"/>`;
+  return `<svg class="sigsz-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(L("sz_h"))}"><defs><marker id="sigsz-ah" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="currentColor"/></marker></defs>${grid}${zones}
+    <text class="sigsz-ax" x="${(Lx + W - Rx) / 2}" y="${H - 10}" text-anchor="middle">${esc(L("sz_pk_ax"))}</text>
+    <text class="sigsz-ax" transform="translate(18 ${(Ty + H - By) / 2}) rotate(-90)" text-anchor="middle">${esc(L("sz_sig_ax"))}</text>
     ${dots}</svg>`;
 }
 function scatterDetail(p, mode) {
@@ -4784,30 +4808,55 @@ function scatterDetail(p, mode) {
     <p class="note-small">${esc(lang === "zh" ? String(p.encoding).replace(/\(/g, "（").replace(/\)/g, "）").replace(/, /g, "，") : p.encoding)}</p>
     ${p.src ? `<p class="note-small"><a href="${esc(p.src)}" target="_blank" rel="noopener">${esc(L("dz_src"))} ↗</a></p>` : ""}
     ${body}
-    ${n ? shareMenu({ id: "sz-" + p.id, label: L("sz_share"), say: PQSay.of({ t: "bubble", name: p.name, n, ids: [...p.chains.mainnet, ...p.chains.proposal, ...p.chains.testnet] }).post, url: `${D.site_url}designers/#sig-sizes`, date: D.asof, job: { kind: "bubble", size: "og", path: "designers/", f: { t: "bubble", name: p.name, n, ids: [...new Set([...p.chains.mainnet, ...p.chains.proposal, ...p.chains.testnet])] } }, fn: `post-quantum-${p.id}` + (lang === "zh" ? "-zh" : "") }) : ""}
+    ${n ? shareMenu({ id: "sz-" + p.id, label: L("sz_share"), say: PQSay.of({ t: "bubble", name: p.name, n, ids: [...p.chains.mainnet, ...p.chains.proposal, ...p.chains.testnet] }).post, url: `${D.site_url}designers/share/sizes/`, date: D.asof, job: { kind: "bubble", size: "og", path: "designers/share/sizes/", f: { t: "bubble", name: p.name, n, ids: [...new Set([...p.chains.mainnet, ...p.chains.proposal, ...p.chains.testnet])] } }, fn: `post-quantum-${p.id}` + (lang === "zh" ? "-zh" : "") }) : ""}
   </div>`;
+}
+function scatterTip(p, mode) {
+  const n = scatterCount(p, mode), ids = [...(mode === "main" ? p.chains.mainnet : [...p.chains.mainnet, ...p.chains.proposal, ...p.chains.testnet])];
+  const ex = ids.slice(0, 3).map(szName).join(lang === "zh" ? "、" : ", ");
+  return `<b translate="no">${esc(szLabel(p))}</b><span>${esc(L("sz_fam")[p.family] || p.family)}</span>
+    <span>${esc(L("sz_pk"))} ${esc(L("sz_bytes")(p.pk))} · ${esc(L("sz_sig"))} ${esc(L("sz_bytes")(p.sig))}</span>
+    <span>${n ? esc(L("sz_n")(n)) + (ex ? " · " + esc(ex) : "") : esc(L("sz_ref"))}</span>`;
 }
 function bindScatter() {
   const root = document.getElementById("sig-sizes"); if (!root || !D.scatter) return;
-  let mode = "main";
+  let mode = "main", locked = "";
   const plot = document.getElementById("sigsz-plot"), sheet = document.getElementById("sigsz-sheet");
+  const tipEl = () => document.getElementById("sigsz-tip");
   const phone = () => matchMedia("(max-width: 720px)").matches;
-  const close = () => { sheet.hidden = true; setHTML(sheet, ""); root.querySelectorAll(".sigsz-pt").forEach((g) => g.classList.remove("on")); };
+  const hideTip = () => { const tip = tipEl(); if (tip) { tip.hidden = true; setHTML(tip, ""); } };
+  const close = () => { locked = ""; sheet.hidden = true; setHTML(sheet, ""); hideTip(); root.querySelector(".sigsz-stage").classList.remove("has-detail"); root.querySelectorAll(".sigsz-pt").forEach((g) => g.classList.remove("on")); };
   const open = (id) => {
     const p = D.scatter.points.find((x) => x.id === id); if (!p) return;
+    locked = id; hideTip();
     setHTML(sheet, scatterDetail(p, mode)); sheet.hidden = false;
+    root.querySelector(".sigsz-stage").classList.toggle("has-detail", !phone());
     root.querySelectorAll(".sigsz-pt").forEach((g) => g.classList.toggle("on", g.dataset.id === id));
     const card = sheet.querySelector(".sigsz-card"); if (card) card.classList.toggle("sigsz-bottom", phone());
   };
+  const showTip = (pt, ev) => {
+    const tip = tipEl(); if (!tip || phone()) return;
+    const p = D.scatter.points.find((x) => x.id === pt.dataset.id); if (!p) return;
+    setHTML(tip, scatterTip(p, mode)); tip.hidden = false;
+    const box = plot.getBoundingClientRect(), r = pt.getBoundingClientRect();
+    let x = r.left - box.left + r.width + 8, y = r.top - box.top - 8;
+    tip.style.left = "0px"; tip.style.top = "0px";
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    if (x + tw > box.width - 8) x = r.left - box.left - tw - 8;
+    if (y + th > box.height - 8) y = box.height - th - 8;
+    if (y < 8) y = 8; if (x < 8) x = 8;
+    tip.style.left = x + "px"; tip.style.top = y + "px";
+  };
   root.addEventListener("click", (e) => {
     const m = e.target.closest("[data-sigszm]");
-    if (m) { mode = m.dataset.sigszm; root.querySelectorAll("[data-sigszm]").forEach((b) => b.setAttribute("aria-pressed", String(b === m))); setHTML(plot, scatterSVG(mode)); close(); return; }
+    if (m) { mode = m.dataset.sigszm; root.querySelectorAll("[data-sigszm]").forEach((b) => b.setAttribute("aria-pressed", String(b === m))); const keep = locked; setHTML(plot, scatterSVG(mode) + `<div class="sigsz-tip" id="sigsz-tip" hidden></div>`); close(); if (keep) open(keep); return; }
     if (e.target.closest("[data-sigszx]")) { close(); return; }
     const pt = e.target.closest(".sigsz-pt"); if (pt) { open(pt.dataset.id); return; }
-    if (!e.target.closest(".sigsz-sheet") && !e.target.closest(".sigsz-pt")) close();
+    if (!e.target.closest(".sigsz-sheet") && !e.target.closest(".sigsz-pt") && !e.target.closest(".sigsz-tip")) close();
   });
   root.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); const pt = e.target.closest(".sigsz-pt"); if (pt && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(pt.dataset.id); } });
-  if (!phone()) root.addEventListener("pointerover", (e) => { const pt = e.target.closest(".sigsz-pt"); if (pt && sheet.hidden) open(pt.dataset.id); });
+  root.addEventListener("pointerover", (e) => { const pt = e.target.closest(".sigsz-pt"); if (pt) showTip(pt, e); });
+  root.addEventListener("pointerout", (e) => { if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest(".sigsz-pt")) hideTip(); });
 }
 
 /* ---------- signature designers (NIST's public record) ---------- */

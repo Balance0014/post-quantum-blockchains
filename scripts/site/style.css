@@ -1118,29 +1118,51 @@ footer.site{contain-intrinsic-size:auto 280px}
 .sigsz{margin:var(--sp-8) 0;padding:var(--sp-4);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
 .sigsz-h{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:flex-start;justify-content:space-between}
 .sigsz-h h2{margin:0;font-size:var(--t-xl)}
-.sigsz-tog{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin:var(--sp-3) 0}
+.sigsz-lede{margin:var(--sp-2) 0 0;color:var(--ink-2)}
+.sigsz-tog{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin:var(--sp-3) 0 var(--sp-2)}
 .sigsz-tog .btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
-.sigsz-plot{width:100%;overflow:hidden}
+.sigsz-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3);align-items:stretch}
+.sigsz-plot{position:relative;width:100%;overflow:hidden}
 .sigsz-svg{width:100%;height:auto;display:block;background:var(--sunk);border-radius:var(--r-md)}
 .sigsz-g{stroke:var(--line);stroke-width:1}
 .sigsz-t,.sigsz-ax{fill:var(--ink-2);font-size:12px;font-family:var(--f-body)}
-.sigsz-n{fill:var(--ink);stroke:var(--surface);stroke-width:3px;paint-order:stroke;font-size:11px;font-weight:700;pointer-events:none}
+.sigsz-ax{font-size:13px;font-weight:600;fill:var(--ink)}
+.sigsz-ann{fill:var(--ink-3);font-size:11px;font-family:var(--f-body)}
+.sigsz-arr{fill:none;stroke:var(--ink-3);stroke-width:1.2;color:var(--ink-3)}
+.sigsz-n{fill:var(--ink);stroke:var(--sunk);stroke-width:2.5px;paint-order:stroke;font-size:10px;font-weight:700;pointer-events:none}
 .sigsz-pt{cursor:pointer}
-.sigsz-pt:focus circle,.sigsz-pt.on circle{stroke:var(--accent);stroke-width:2.4}
-.sigsz-leg{display:flex;flex-wrap:wrap;gap:var(--sp-3);list-style:none;margin:var(--sp-3) 0;padding:0}
-.sigsz-leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:middle}
-.sigsz-sheet{margin-top:var(--sp-3)}
-.sigsz-card{padding:var(--sp-4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg)}
+.sigsz-pt:focus circle,.sigsz-pt.on circle{stroke:var(--accent);stroke-opacity:1;stroke-width:2}
+.sigsz-leg{display:flex;flex-wrap:wrap;gap:var(--sp-3);list-style:none;margin:0 0 var(--sp-2);padding:0}
+.sigsz-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.sigsz-hint-d{display:none}
+.sigsz-hint-m{display:block}
+.sigsz-tip{position:absolute;z-index:5;max-width:260px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);box-shadow:var(--sh-2);color:var(--ink);font-size:var(--t-sm);line-height:1.4;pointer-events:none;display:grid;gap:2px}
+.sigsz-tip b{font-size:var(--t-md)}
+.sigsz-tip span{color:var(--ink-2)}
+.sigsz-sheet{min-width:0}
+.sigsz-card{padding:var(--sp-4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg);height:100%;overflow:auto}
 .sigsz-chd{display:flex;justify-content:space-between;gap:var(--sp-2);align-items:center}
 .sigsz-grp{margin-top:var(--sp-3)}
 .sigsz-grp h3{margin:0 0 var(--sp-2);font-size:var(--t-md)}
 .sigsz-chs{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
 .sigsz-ch{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 8px;border:1px solid var(--line);border-radius:var(--r-md);color:inherit;text-decoration:none}
 @media (hover:hover){.sigsz-ch:hover{border-color:var(--accent)}}
+@media (hover:hover){
+  @media (min-width:721px){
+    .sigsz-hint-d{display:block}
+    .sigsz-hint-m{display:none}
+  }
+}
+@media (min-width:721px){
+  .sigsz-svg{max-height:min(52vh,460px)}
+  .sigsz-stage.has-detail{grid-template-columns:minmax(0,1fr) minmax(240px,300px)}
+  .sigsz-stage.has-detail .sigsz-svg{max-height:min(52vh,460px)}
+}
 @media (max-width:720px){
-  .sigsz-pt circle{r:12}
+  .sigsz-t,.sigsz-ax,.sigsz-ann{font-size:18px}
+  .sigsz-n{font-size:16px}
   .sigsz-sheet:not([hidden]){position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;padding:var(--sp-3);background:var(--surface);border-top:1px solid var(--line);box-shadow:var(--sh-pop);max-height:70vh;overflow:auto}
-  .sigsz-card.sigsz-bottom{border:0;padding:0;background:transparent}
+  .sigsz-card.sigsz-bottom{border:0;padding:0;background:transparent;height:auto}
 }
 
 /* signature designers */

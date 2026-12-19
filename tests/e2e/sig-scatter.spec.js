@@ -13,12 +13,22 @@ test.describe('Signature size scatter', () => {
     expect(await chart.evaluate((e) => e.getBoundingClientRect().top)).toBeLessThan(await who.evaluate((e) => e.getBoundingClientRect().top));
     await expect(page.locator('#sig-sizes-h')).toHaveText(lang === 'zh' ? '三大类算法：公钥和签名有多大' : /public key and the signature/i);
     await expect(page.locator('#sig-sizes')).toContainText(lang === 'zh' ? '不是交易大小' : 'not transaction sizes');
+    await expect(page.locator('#sig-sizes')).toContainText(lang === 'zh' ? '公钥（字节）' : 'Public key (bytes)');
+    await expect(page.locator('#sig-sizes')).toContainText(lang === 'zh' ? '签名（字节）' : 'Signature (bytes)');
+    await expect(page.locator('.sigsz-leg')).toBeVisible();
+    const phone = await page.evaluate(() => matchMedia('(max-width:720px)').matches);
+    await expect(page.locator(phone ? 'p.sigsz-hint-m' : 'p.sigsz-hint-d')).toBeVisible();
+    await expect(page.locator(phone ? 'p.sigsz-hint-d' : 'p.sigsz-hint-m')).toBeHidden();
     await page.locator('[data-sigszm="all"]').click();
     const raq = page.locator('.sigsz-pt[data-id="raq-rb-16-72-8-48"]');
     await expect(raq).toHaveCount(1);
     await raq.click();
     const sheet = page.locator('#sigsz-sheet');
     await expect(sheet).toBeVisible();
+    if (!(await page.evaluate(() => matchMedia('(max-width:720px)').matches))) {
+      const plot = await page.locator('#sigsz-plot').boundingBox(), box = await sheet.boundingBox();
+      expect(box.x, 'the detail panel sits beside the chart on a desktop').toBeGreaterThan(plot.x + plot.width - 8);
+    }
     await expect(sheet).toContainText(/Rainbow\(16,72,8,48\)|Rainbow（16,72,8,48）/);
     await expect(sheet.locator('a[href$="chains/raqcoin/"]')).toHaveCount(1);
     await sheet.locator('a[href$="chains/raqcoin/"]').click();

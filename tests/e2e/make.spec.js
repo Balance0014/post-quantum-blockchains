@@ -201,7 +201,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
         if (cap !== 280 || url !== 23) out.push(`${q}: counts to ${cap}, a link as ${url}`);
         if (!/[.。?？]$/.test(first)) out.push(`${q}: does not start with a whole sentence: ${first}`);
         if (/\bstages? ?\d|opt[- ]?in\b|mainnet default|\bsafe|\bsecur|阶段|主网可选|主网默认|原生抗量子|安全/i.test(bare)) out.push(`${q}: site wording: ${text}`);
-        if (/…|\$[A-Z]/.test(text)) out.push(`${q}: cut or with a cashtag: ${text}`);
+        if (/…/.test(text) || /\$/.test(text.replace(/\$[A-Z]{1,6}\b/g, ''))) out.push(`${q}: cut or with a stray $: ${text}`);
         if (PQSay.of(window.PQMK.job(q).f).post !== bare.trimEnd()) out.push(`${q}: the text and the image are not from the same facts`);
         if (!text.includes(land)) out.push(`${q}: the link is missing`);
         if (n > cap) out.push(`${q}: ${n} > ${cap}: ${text}`);

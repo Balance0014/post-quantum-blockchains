@@ -37,7 +37,7 @@ const PQSay = (() => {
   const sents = (s) => (s || "").replace(/\*\*|[[\]{}]/g, "").replace(/\s+/g, " ").trim().replace(isZh() ? /([。！？])/g : /([.!?])\s+(?=[A-Z0-9“"(])/g, "$1\n").split("\n").reduce((o, x) => { if (o.length && /(^|\s)[A-Z]\.$/.test(o[o.length - 1])) o[o.length - 1] += " " + x; else o.push(x); return o; }, []).map((x) => x.trim())  /* no lookbehind: older Safari does not run a script with one */.filter((x) => x.length > (isZh() ? 4 : 5));
   /* the first sentences of a page text that fit `room` characters together (at least one, if it is a sentence at all) */
   const take = (s, room, k = 2) => { const out = []; for (const x of sents(s)) { if (out.length >= k || (out.length && out.join("").length + x.length > room) || x.length > room) break; out.push(x); } return out.join(isZh() ? "" : " "); };
-  const tick = (c) => (c.k && c.k.length <= 6 && c.k.toUpperCase() !== nm(c).toUpperCase() ? c.k.toUpperCase() : "");
+  const tick = (c) => (c.k && c.k.length <= 6 && c.k.toUpperCase() !== nm(c).toUpperCase() ? "$" + c.k.toUpperCase() : "");
   /* the freshest dated event that has a plain sentence of its own (share.py fresh_of: the milestone's `news`, only inside 30 days of the
      data date), said with its date: for a chain it is line 2; for a list, a comparison or the overview it is the latest among them. The
      sentence comes from the data and names who did what; never "just" or "today": the date is the claim. No sentence, no news line. */
@@ -54,7 +54,7 @@ const PQSay = (() => {
     const seeTodo = z("看看你要做什么。", "See what you need to do."), seeLeft = z("看看它还差哪几步。", "See what it still has to do.");
     if (c.u === "default") {
       if (native) {
-        h = rl ? z(`${n}从现在这条网络启动起，就用抗量子签名。`, `${n} has signed with quantum-resistant keys since its current network started.`) : z(`${n}从第一个区块起就用抗量子签名。`, `${n} has signed with quantum-resistant keys since its first block.`);
+        h = who(rl ? `${n}从现在这条网络启动起，就用抗量子签名。` : `${n}从第一个区块起就用抗量子签名。`, rl ? `${n} has signed with quantum-resistant keys since its current network started.` : `${n} has signed with quantum-resistant keys since its first block.`);
         m = [up && up.nat ? z(`这样的链，我们只收录了 ${up.nat} 条。`, `We list only ${up.nat} live chains that can say that.`) : "", c.v];
         e = z("看看它和别的链差在哪。", "See how it compares.");
       } else { h = who(`${n} 的新账户已经默认用抗量子签名了。`, `${n} now uses quantum-resistant signatures by default for new accounts.`); e = z("看看它和别的链差在哪。", "See how it compares."); }
@@ -67,7 +67,7 @@ const PQSay = (() => {
     } else if (c.u === "test") {
       h = who(`${n} 的抗量子签名已经在测试网上跑，真币还用不上。`, `Quantum-resistant signatures are running on ${n}'s test network, but not yet for real coins.`); e = z("看看离上线还差什么。", "See what is left before launch.");
     } else if (c.u === "pre") {
-      h = z(`${n} 的主网还没上线，它的抗量子签名还用不上。`, `${n} hasn't launched its main network yet, so its quantum-resistant signatures can't be used.`); e = z("看看它走到哪一步了。", "See how far it has got.");
+      h = who(`${n} 的主网还没上线，它的抗量子签名还用不上。`, `${n} hasn't launched its main network yet, so its quantum-resistant signatures can't be used.`); e = z("看看它走到哪一步了。", "See how far it has got.");
     } else if (c.s === 2) {
       h = who(`${n} 有抗量子升级提案了，但你现在还用不上。`, `${n} has a quantum upgrade proposal, but nothing you can use yet.`); e = seeLeft;
     } else if (c.s === 1) {
@@ -327,11 +327,29 @@ const PQSay = (() => {
   const PAGE = {
     home: big, eco,
     chain: (f) => chain(f.c, f.up), cmp: (f) => compare(f.cs), view, list, group, des: designer, news,
-    scatter: (f) => ({ tone: "v", h: z(`${f.n} 条链的抗量子签名\n[一张图看清谁在哪]`, `Quantum-resistant signatures on [${f.n} chains],\nin one picture`),
-      sub: z("点开看你的币在哪一圈", "Open a circle to see where your coin sits"),
+    scatter: (f) => ({ tone: "v", h: z(`你的币签一笔交易\n[公钥和签名有多大]`, `How large is [your coin's]\npublic key and signature?`),
+      sub: z(`${f.n} 条链画在一张图上，点开看你的币在哪`, `${f.n} chains on one chart: open a point to find yours`),
       fig: { k: "scatter", pts: f.pts || [] },
-      t: z(`${f.n} 条链的抗量子签名，一张图看清谁在哪。`, `Quantum-resistant signatures on ${f.n} chains, in one picture that shows who sits where.`),
-      q: z("点开看你的币在哪一圈：", "See which circle your coin is in:") }),
+      t: z(`你的币签一笔交易，公钥和签名有多大？${f.n} 条链画在一张图上。`, `How large is your coin's public key and signature? ${f.n} chains, on one chart.`),
+      q: z("点开看你的币落在哪：", "See where your coin sits:") }),
+    sigs: (f) => { const n = nm(f.c), T = tick(f.c), sch = f.sch || n, k = f.n || 0;
+      const h = z(`${n} 用 [${sch}]\n${k} 组签名参数`, `${n} signs with [${sch}]\n${k} parameter set${k === 1 ? "" : "s"}`);
+      const sub = z(`${f.std || 0} 组是标准参数，${f.brk ? `${f.brk} 组有公开攻破` : "没找到公开攻破"}`, `${f.std ? `${f.std} standard` : "none standard"}, ${f.brk ? `${f.brk} with a published break` : "no published break found"}`);
+      return { tone: "v", who: f.c.id, h, sub, fig: { k: "logo" },
+        t: z(`手里有 ${T || n} 的注意：${n} 的签名算法一共 ${k} 组参数。`, `Holding ${T || n}? ${n} lists ${k} signature parameter set${k === 1 ? "" : "s"}.`),
+        q: z("看看每组有多大、出处在哪。", "See each set's size and its source."),
+        pl: { h: z(`手里有 ${T || n} 的注意：${n} 的签名算法一共 ${k} 组参数。`, `Holding ${T || n}? ${n} lists ${k} signature parameter set${k === 1 ? "" : "s"}.`),
+          m: [z(`${f.std || 0} 组是标准参数，${f.brk ? `${f.brk} 组有公开攻破` : "没找到公开攻破"}。`, `${f.std ? `${f.std} ${f.std === 1 ? "is" : "are"} standard` : "none is standard"}; ${f.brk ? `${f.brk} ${f.brk === 1 ? "has" : "have"} a published break` : "none has a published break"}.`)],
+          e: z("你的币用的是哪一组？看看明细和出处。", "Which set does your coin use? See the list and the sources.") } }; },
+    prog: (f) => { const n = nm(f.c), T = tick(f.c), k = f.n || 0, d = f.d && f.d.length === 10 ? date(f.d) : "";
+      const h = z(`${n} 的抗量子进展\n[记下了 ${k} 步]`, `${n}: [${k} dated step${k === 1 ? "" : "s"}]\ntoward quantum resistance`);
+      const sub = f.d && f.d.length === 10 ? z(`最近一步：${f.d}`, `Latest step: ${f.d}`) : z("按日期记下每一步", "Each step, dated");
+      return { tone: "v", who: f.c.id, h, sub, fig: { k: "logo" },
+        t: z(`手里有 ${T || n} 的注意：${n} 的抗量子进展记下了 ${k} 步。`, `Holding ${T || n}? ${n} has ${k} dated step${k === 1 ? "" : "s"} on quantum resistance.`),
+        q: z("最近一步是什么、出处在哪。", "What the latest step was, with its source."),
+        pl: { h: z(`手里有 ${T || n} 的注意：${n} 的抗量子进展记下了 ${k} 步。`, `Holding ${T || n}? ${n} has ${k} dated step${k === 1 ? "" : "s"} on quantum resistance.`),
+          m: [d ? z(`最近一步记在 ${d}。`, `The latest step is dated ${d}.`) : ""].filter(Boolean),
+          e: z("你要不要动手？看看每一步和出处。", "Do you need to act? See each step and its source.") } }; },
     bubble: (f) => ({ tone: "v", h: z(`用 ${f.name} 的\n[${f.n} 条链]`, `[${f.n} chains]\nuse ${f.name}`),
       sub: z("点开看是哪几条", "Open the list to see which ones"),
       fig: { k: "bubble", ids: f.ids || [], n: f.n, name: f.name },
@@ -456,7 +474,7 @@ const PQSay = (() => {
     data: ["想要原始数据？看看表格和下载。", "Want the raw numbers? See the tables and downloads."], verify: ["这张图是真的吗？输入图上的编号核对。", "Is this image real? Enter its ID to check."],
     archive: ["之后数据变了什么？看看和现在的差别。", "What has changed since? See how it differs from today's data."], make: ["想要一张你的币的图？选一条链，做一张。", "Want an image of your own coin? Pick a chain and make one."],
     fix: ["在这里提交就行。", "Found one? Send it here."], expo: ["你的在不在里面？看看哪些地址已经公开。", "Are yours among them? See which addresses are exposed."], eco: ["你的链在图里哪个位置？看看整张图。", "Where does your chain sit on the map? See the whole picture."], attc: ["每个高峰背后是什么？看看发生了什么。", "What was behind each peak? See what happened."],
-    scatter: ["点开看你的币在哪一圈。", "See which circle your coin is in."], bubble: ["是哪几条？打开名单。", "Which ones? Open the list."],
+    scatter: ["点开看你的币落在哪。", "See where your coin sits."], bubble: ["是哪几条？打开名单。", "Which ones? Open the list."],
   };
   const endOf = (k) => z(ENDS[k][0], ENDS[k][1]);
   for (const k of Object.keys(ENDS)) if (PAGE[k]) withPl(k, (f, o) => { const ts = sents(o.t); return { h: ts[0] || o.t, m: ts.slice(1), e: endOf(k) }; });
