@@ -327,6 +327,16 @@ const PQSay = (() => {
   const PAGE = {
     home: big, eco,
     chain: (f) => chain(f.c, f.up), cmp: (f) => compare(f.cs), view, list, group, des: designer, news,
+    scatter: (f) => ({ tone: "v", h: z(`${f.n} 条链的抗量子签名\n[一张图看清谁在哪]`, `Quantum-resistant signatures on [${f.n} chains],\nin one picture`),
+      sub: z("点开看你的币在哪一圈", "Open a circle to see where your coin sits"),
+      fig: { k: "scatter", pts: f.pts || [] },
+      t: z(`${f.n} 条链的抗量子签名，一张图看清谁在哪。`, `Quantum-resistant signatures on ${f.n} chains, in one picture that shows who sits where.`),
+      q: z("点开看你的币在哪一圈：", "See which circle your coin is in:") }),
+    bubble: (f) => ({ tone: "v", h: z(`用 ${f.name} 的\n[${f.n} 条链]`, `[${f.n} chains]\nuse ${f.name}`),
+      sub: z("点开看是哪几条", "Open the list to see which ones"),
+      fig: { k: "bubble", ids: f.ids || [], n: f.n, name: f.name },
+      t: z(`用 ${f.name} 的有 ${f.n} 条链。`, `${f.n} chain${f.n === 1 ? "" : "s"} use ${f.name}.`),
+      q: z("是哪几条：", "Which chains:") }),
     att: (f) => ({ tone: "no", h: z(`X 上聊量子和加密的帖子\n一周 [${f.a} 条]`, `[${f.a} posts] on X about quantum and crypto in one week`), sub: z(`是过去一年平均的 {${f.m} 倍}${f.p == null ? "" : `；比前 7 天${f.p < 0 ? "少" : "多"} ${Math.abs(f.p)}%`}`, `{${f.m} times} the average week of the past year${f.p == null ? "" : `, ${f.p < 0 ? "down" : "up"} ${Math.abs(f.p)}% on the 7 days before`}`), fig: { k: "bars", v: f.w || [] },
       t: z(`X 上聊量子和加密的帖子，一周 ${f.a} 条，是过去一年平均的 ${f.m} 倍${f.p == null ? "" : `，比前 7 天${f.p < 0 ? "少" : "多"} ${Math.abs(f.p)}%`}。`, `${f.a} posts on X about quantum and crypto in one week, ${f.m} times the average week of the past year${f.p == null ? "" : `, ${f.p < 0 ? "down" : "up"} ${Math.abs(f.p)}% on the 7 days before`}.`), q: z("以前哪几次也这么热：", "When else it ran this hot:") }),
     /* the attention chart as the visitor has it set (0.7.13): the busiest week or month in the range chosen, with its number; the
@@ -446,6 +456,7 @@ const PQSay = (() => {
     data: ["想要原始数据？看看表格和下载。", "Want the raw numbers? See the tables and downloads."], verify: ["这张图是真的吗？输入图上的编号核对。", "Is this image real? Enter its ID to check."],
     archive: ["之后数据变了什么？看看和现在的差别。", "What has changed since? See how it differs from today's data."], make: ["想要一张你的币的图？选一条链，做一张。", "Want an image of your own coin? Pick a chain and make one."],
     fix: ["在这里提交就行。", "Found one? Send it here."], expo: ["你的在不在里面？看看哪些地址已经公开。", "Are yours among them? See which addresses are exposed."], eco: ["你的链在图里哪个位置？看看整张图。", "Where does your chain sit on the map? See the whole picture."], attc: ["每个高峰背后是什么？看看发生了什么。", "What was behind each peak? See what happened."],
+    scatter: ["点开看你的币在哪一圈。", "See which circle your coin is in."], bubble: ["是哪几条？打开名单。", "Which ones? Open the list."],
   };
   const endOf = (k) => z(ENDS[k][0], ENDS[k][1]);
   for (const k of Object.keys(ENDS)) if (PAGE[k]) withPl(k, (f, o) => { const ts = sents(o.t); return { h: ts[0] || o.t, m: ts.slice(1), e: endOf(k) }; });

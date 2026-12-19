@@ -70,18 +70,19 @@ def outputs():
     sizes_meta = read('signature-sizes.json')
     shown = sum(p['shown_in_published_chart'] for p in parameters)
     sizes = ['# Reference public-key and signature sizes', '',
-        f"Data as of **{long_date(sizes_meta['snapshot_date'])}**. Units: **bytes**. These are algorithm encodings, not complete transaction sizes. {spell(shown).capitalize()} rows appear in the [algorithm map](../charts/algorithm-map.svg); the other {spell(len(parameters) - shown)} are reference rows in the data only.", '',
+        f"Data as of **{long_date(sizes_meta['snapshot_date'])}**. Units: **bytes**. These are algorithm encodings, not complete transaction sizes. {spell(shown).capitalize()} rows appear in the [algorithm map](../charts/algorithm-map.svg); the other {spell(len(parameters) - shown) if len(parameters) != shown else 'none'} are reference rows in the data only.", '',
         '| Parameter set | Public key | Signature | NIST category | In chart | Source |',
         '| --- | ---: | ---: | --- | --- | --- |']
     for p in parameters:
         s=refs[p['sources'][0]]
         category=str(p['nist_category']) if p['nist_category'] is not None else 'Not assigned here'
-        if p['id'].startswith('uov'): category+=' (target)'
+        if p.get('category_kind') == 'target' or (p['id'].startswith('uov') and p['nist_category'] is not None):
+            category += ' (target)'
         sizes.append('| '+' | '.join(map(cell,[p['name'],f"{p['public_key_bytes']:,}",f"{p['signature_bytes']:,}",category,'Yes' if p['shown_in_published_chart'] else 'No',f"[Specification]({s['url']})"]))+' |')
     sizes += ['', '## Encoding and comparison notes', '']
     for p in parameters:
         sizes.append(f"- **{p['name']}:** {p['encoding']}. {p['status_note']}.")
-    sizes += ['', 'NIST categories are not speed rankings. A smaller signature alone does not establish a better scheme. The two UOV points show one parameter set in two public-key formats; neither measures Raqcoin. XMSS is a reference RFC format, not QRL transaction serialization. KEM ciphertexts and STARK proofs are excluded from this signature table.', '', '[Read the methodology](methodology.md).', '']
+    sizes += ['', 'NIST security categories are not speed rankings. A smaller signature alone does not establish a better scheme. Candidate algorithms use a target category. Falcon sizes are the padded signature encoding. These figures are algorithm encodings, not transaction sizes. The two UOV-Is points show one Round 3 parameter set in two public-key formats. Raqcoin uses its own Rainbow and UOV configurations, listed separately. XMSS-SHA2_10_256 is a reference RFC format, not QRL transaction serialization. KEM ciphertexts and STARK proofs are excluded from this signature table.', '', '[Read the methodology](methodology.md).', '']
     return {
         'data/projects.csv': csv_text(flat,list(flat[0])),
         'data/signature-sizes.csv': csv_text(size_rows,list(size_rows[0])),

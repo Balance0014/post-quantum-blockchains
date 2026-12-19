@@ -1,21 +1,43 @@
 # Reference public-key and signature sizes
 
-Data as of **October 23, 2026**. Units: **bytes**. These are algorithm encodings, not complete transaction sizes. Eight rows appear in the [algorithm map](../charts/algorithm-map.svg); the other four are reference rows in the data only.
+Data as of **December 17, 2026**. Units: **bytes**. These are algorithm encodings, not complete transaction sizes. 34 rows appear in the [algorithm map](../charts/algorithm-map.svg); the other none are reference rows in the data only.
 
 | Parameter set | Public key | Signature | NIST category | In chart | Source |
 | --- | ---: | ---: | --- | --- | --- |
 | Ed25519 | 32 | 64 | Not assigned here | Yes | [Specification](https://www.rfc-editor.org/rfc/rfc8032.html) |
 | RSA-2048 | 270 | 256 | Not assigned here | Yes | [Specification](https://www.rfc-editor.org/rfc/rfc8017.html) |
 | Falcon-512 | 897 | 666 | 1 | Yes | [Specification](https://falcon-sign.info/impl/falcon.h.html) |
-| Falcon-1024 | 1,793 | 1,280 | 5 | No | [Specification](https://falcon-sign.info/impl/falcon.h.html) |
+| Falcon-1024 | 1,793 | 1,280 | 5 | Yes | [Specification](https://falcon-sign.info/impl/falcon.h.html) |
 | ML-DSA-44 | 1,312 | 2,420 | 2 | Yes | [Specification](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf) |
-| ML-DSA-65 | 1,952 | 3,309 | 3 | No | [Specification](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf) |
-| ML-DSA-87 | 2,592 | 4,627 | 5 | No | [Specification](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf) |
+| ML-DSA-65 | 1,952 | 3,309 | 3 | Yes | [Specification](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf) |
+| ML-DSA-87 | 2,592 | 4,627 | 5 | Yes | [Specification](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf) |
 | SLH-DSA-SHA2-128s | 32 | 7,856 | 1 | Yes | [Specification](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf) |
-| SLH-DSA-SHA2-256s | 64 | 29,792 | 5 | No | [Specification](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf) |
+| SLH-DSA-SHA2-256s | 64 | 29,792 | 5 | Yes | [Specification](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf) |
 | XMSS-SHA2_10_256 | 68 | 2,500 | Not assigned here | Yes | [Specification](https://www.rfc-editor.org/rfc/rfc8391.html) |
 | UOV-Is, compact public key | 66,576 | 96 | 1 (target) | Yes | [Specification](https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/UOV_Specification_R3.pdf) |
 | UOV-Is, expanded public key | 412,160 | 96 | 1 (target) | Yes | [Specification](https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/UOV_Specification_R3.pdf) |
+| SLH-DSA-SHA2-128f | 32 | 17,088 | 1 | Yes | [Specification](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf) |
+| SLH-DSA-SHA2-192s | 48 | 16,224 | 3 | Yes | [Specification](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf) |
+| SLH-DSA-SHA2-192f | 48 | 35,664 | 3 | Yes | [Specification](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf) |
+| SLH-DSA-SHA2-256f | 64 | 49,856 | 5 | Yes | [Specification](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf) |
+| FN-DSA-512 | 897 | 666 | 1 | Yes | [Specification](https://falcon-sign.info/impl/falcon.h.html) |
+| Falcon-512 (compressed signature) | 897 | 809 | 1 | Yes | [Specification](https://falcon-sign.info/impl/falcon.h.html) |
+| Falcon-512 (896-byte public key) | 896 | 666 | 1 | Yes | [Specification](https://falcon-sign.info/impl/falcon.h.html) |
+| Dilithium3 (round 3) | 1,952 | 3,293 | 3 | Yes | [Specification](https://pq-crystals.org/dilithium/data/dilithium-specification-round3.pdf) |
+| Dilithium5 (round 3) | 2,592 | 4,595 | 5 | Yes | [Specification](https://pq-crystals.org/dilithium/data/dilithium-specification-round3.pdf) |
+| SPHINCS+-SHA2-128f | 32 | 17,088 | 1 | Yes | [Specification](https://sphincs.org/data/sphincs+-r3.1-specification.pdf) |
+| UOV-Ip, compact public key | 46,591 | 135 | 1 (target) | Yes | [Specification](https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/UOV_Specification_R3.pdf) |
+| Rainbow(16,72,8,48) | 48,470 | 80 | Not assigned here | Yes | [Specification](https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L137-L187) |
+| Rainbow(256,104,8,64) | 207,430 | 192 | Not assigned here | Yes | [Specification](https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L137-L187) |
+| Rainbow(256,148,8,96) | 604,358 | 268 | Not assigned here | Yes | [Specification](https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L137-L187) |
+| Rainbow(16,32,32,32) | 152,097 | 64 | Not assigned here | Yes | [Specification](https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/key.h#L20-L22) |
+| UOV(256,112,44) | 43,598 | 172 | Not assigned here | Yes | [Specification](https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L137-L187) |
+| UOV(256,184,72) | 189,254 | 272 | Not assigned here | Yes | [Specification](https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L137-L187) |
+| UOV(256,244,96) | 447,014 | 356 | Not assigned here | Yes | [Specification](https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L137-L187) |
+| Rainbow(256,148,8,96) + UOV(256,244,96) | 1,051,378 | 624 | Not assigned here | Yes | [Specification](https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L137-L187) |
+| WOTS+ (SHA-256, n=32, w=16) | 2,144 | 2,144 | Not assigned here | Yes | [Specification](https://www.rfc-editor.org/rfc/rfc8391.html) |
+| LM-OTS (SHA-256, n=32, w=4) | 2,144 | 2,144 | Not assigned here | Yes | [Specification](https://www.rfc-editor.org/rfc/rfc8554.html) |
+| Raccoon-G-44 | 16,144 | 20,768 | Not assigned here | Yes | [Specification](https://github.com/dogecoinfoundation/libdogecoin/blob/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki) |
 
 ## Encoding and comparison notes
 
@@ -31,7 +53,29 @@ Data as of **October 23, 2026**. Units: **bytes**. These are algorithm encodings
 - **XMSS-SHA2_10_256:** RFC 8391 format; public key includes a 4-byte OID. RFC example; not a QRL transaction-size measurement.
 - **UOV-Is, compact public key:** UOV Round 3 specification v3.0; compact public key. Additional digital signatures Round 3 candidate; target category; not Raqcoin deployment parameters.
 - **UOV-Is, expanded public key:** UOV Round 3 specification v3.0; expanded public key. Same parameter set as the compact point; not a different security category.
+- **SLH-DSA-SHA2-128f:** FIPS 205; SHAKE-128f has the same sizes. Final standard.
+- **SLH-DSA-SHA2-192s:** FIPS 205; SHAKE-192s has the same sizes. Final standard.
+- **SLH-DSA-SHA2-192f:** FIPS 205; SHAKE-192f has the same sizes. Final standard.
+- **SLH-DSA-SHA2-256f:** FIPS 205; SHAKE-256f has the same sizes. Final standard.
+- **FN-DSA-512:** Padded signature encoding, as named on the proposal; FN-DSA (FIPS 206) is still in development. NIST-selected Falcon; the standard is not final.
+- **Falcon-512 (compressed signature):** Compressed signature encoding named by the chain (809 bytes). Pre-standard Falcon; not a final FN-DSA encoding.
+- **Falcon-512 (896-byte public key):** Public key recorded as 896 bytes on the test network. Pre-standard Falcon; not a final FN-DSA encoding.
+- **Dilithium3 (round 3):** CRYSTALS-Dilithium round 3 specification. Pre-standard version; not interoperable with ML-DSA-65.
+- **Dilithium5 (round 3):** CRYSTALS-Dilithium round 3 specification. Pre-standard version; not interoperable with ML-DSA-87.
+- **SPHINCS+-SHA2-128f:** SPHINCS+ round 3.1 specification. Pre-standard version; not interoperable with SLH-DSA.
+- **UOV-Ip, compact public key:** UOV Round 3 specification v3.0; compact public key. Additional digital signatures Round 3 candidate; target category.
+- **Rainbow(16,72,8,48):** Raqcoin configuration table: compressed public key and signature bytes. Raqcoin default for new keys; not a NIST Rainbow parameter set.
+- **Rainbow(256,104,8,64):** Raqcoin configuration table: compressed public key and signature bytes. Raqcoin selectable configuration; not a NIST Rainbow parameter set.
+- **Rainbow(256,148,8,96):** Raqcoin configuration table: compressed public key and signature bytes. Raqcoin selectable configuration; not a NIST Rainbow parameter set.
+- **Rainbow(16,32,32,32):** Raqcoin key.h: RAINBOW_PUBLIC_KEY_SIZE and RAINBOW_SIGNATURE_SIZE. Legacy Raqcoin keys; this parameter set was broken in 2022.
+- **UOV(256,112,44):** Raqcoin configuration table: compressed public key and signature bytes. Raqcoin UOV parameters; not the NIST Round 3 UOV sets.
+- **UOV(256,184,72):** Raqcoin configuration table: compressed public key and signature bytes. Raqcoin UOV parameters; not the NIST Round 3 UOV sets.
+- **UOV(256,244,96):** Raqcoin configuration table: compressed public key and signature bytes. Raqcoin UOV parameters; not the NIST Round 3 UOV sets.
+- **Rainbow(256,148,8,96) + UOV(256,244,96):** Raqcoin mix configuration: both public keys and both signatures. Both signatures must verify; not a NIST parameter set.
+- **WOTS+ (SHA-256, n=32, w=16):** WOTS+ public key and signature are both len·n = 67·32 bytes. One-time hash signature used as a chain default; not a NIST category.
+- **LM-OTS (SHA-256, n=32, w=4):** LM-OTS public key and signature sizes as recorded on the test network (2144 bytes). One-time hash signature; RFC 8554 family.
+- **Raccoon-G-44:** Public key and signature bytes named on the Dogecoin commitment specification. Experimental HD variant of Raccoon; not a NIST standard parameter set.
 
-NIST categories are not speed rankings. A smaller signature alone does not establish a better scheme. The two UOV points show one parameter set in two public-key formats; neither measures Raqcoin. XMSS is a reference RFC format, not QRL transaction serialization. KEM ciphertexts and STARK proofs are excluded from this signature table.
+NIST security categories are not speed rankings. A smaller signature alone does not establish a better scheme. Candidate algorithms use a target category. Falcon sizes are the padded signature encoding. These figures are algorithm encodings, not transaction sizes. The two UOV-Is points show one Round 3 parameter set in two public-key formats. Raqcoin uses its own Rainbow and UOV configurations, listed separately. XMSS-SHA2_10_256 is a reference RFC format, not QRL transaction serialization. KEM ciphertexts and STARK proofs are excluded from this signature table.
 
 [Read the methodology](methodology.md).
