@@ -2944,7 +2944,9 @@ def main():
                 for aid, var in aids:
                     if aid and not any(u['id'] == v['id'] for u in uses.setdefault(aid, [])):
                         uses[aid].append(dict({'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name']}, **({'var': True} if var else {})))
-            pages.append((lang, 'designers/', dict(common, page='designers', chains=[], people=people, uses=uses), t['dz_title_t'], '', None))
+            import sig_scatter
+            scatter = sig_scatter.payload()
+            pages.append((lang, 'designers/', dict(common, page='designers', chains=[], people=people, uses=uses, scatter=scatter, names=names), t['dz_title_t'], '', None))
             # 0.7.8 §6: one page per designer, at designers/<slug>/, with only what that page shows (the person, the
             # schemes and the chains using them), and its own link-preview card
             stage = {v['id']: (v['stage'], v['rank'] if v['rank'] is not None else 999) for v in views}
