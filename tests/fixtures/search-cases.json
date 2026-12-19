@@ -157,7 +157,15 @@
   },
   {
    "q": "QBX",
-   "go": "q-bitx"
+   "go": null,
+   "has": [
+    "q-bitx",
+    "quantum-bitcoin"
+   ],
+   "first_two": [
+    "q-bitx",
+    "quantum-bitcoin"
+   ]
   },
   {
    "q": "qbitx",

@@ -3469,6 +3469,64 @@
    "basis": "fetched",
    "checked_at": "2026-12-17",
    "total_supply_coingecko": 10350000000.0
+  },
+  "quantum-bitcoin": {
+   "consensus": "PoW",
+   "consensus_detail": "SHA3-512 proof of work on the research network; no mainnet",
+   "supply_cap": 21000000,
+   "issuance": "capped-emission",
+   "burn": false,
+   "issuance_detail": "The Core 0.7 rules describe a 21,000,000 QBX cap with a halving subsidy; the same document states there is no mainnet genesis. Test units have no monetary value.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://github.com/Rezamoradifar/Quantum-Bitcoin/blob/98e3b962ca2f7f99cdb384d9a74a14a657ba63c0/devnet/lab/NETWORK-RULES.md",
+     "quote": "The SHA3-512 header proof requires the specified number of leading zero bits."
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://github.com/Rezamoradifar/Quantum-Bitcoin/blob/98e3b962ca2f7f99cdb384d9a74a14a657ba63c0/devnet/lab/NETWORK-RULES.md",
+     "quote": "Rounding leaves 2,310,000 atoms below the 21,000,000 QBX cap."
+    },
+    {
+     "field": "issuance",
+     "url": "https://github.com/Rezamoradifar/Quantum-Bitcoin/blob/98e3b962ca2f7f99cdb384d9a74a14a657ba63c0/devnet/lab/NETWORK-RULES.md",
+     "quote": "At positive height h the subsidy is floor(5,000,000,000 / 2^floor((h−1)/210,000)) atoms."
+    }
+   ],
+   "basis": "fetched",
+   "checked_at": "2026-12-19",
+   "name": "Quantum Bitcoin",
+   "total_supply_coingecko": null
+  },
+  "nimiq": {
+   "consensus": "PoS",
+   "consensus_detail": "Albatross Proof of Stake since 19 November 2024; Proof of Work from 14 April 2018",
+   "supply_cap": 21000000000,
+   "issuance": "capped-emission",
+   "burn": true,
+   "issuance_detail": "The 2026 transparency report states a final supply of 21,000,000,000 NIM over about 100 years, with 18,480,000,000 NIM minted or minted over that period.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://nimiq.dev/protocol",
+     "quote": "Albatross is Nimiq's innovative Proof-of-Stake consensus algorithm"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://www.nimiq.com/blog/nimiq-transparency-report-2026/",
+     "quote": "The total final NIM supply over ~100 years by design of the Nimiq Blockchain protocol (see Nimiq Whitepaper 2.0): 21'000'000'000 NIM."
+    },
+    {
+     "field": "issuance",
+     "url": "https://www.nimiq.com/blog/nimiq-transparency-report-2026/",
+     "quote": "NIM min(t)able (88% of final total): 18'480'000'000 NIM over ~100 years since April 2018."
+    }
+   ],
+   "basis": "fetched",
+   "checked_at": "2026-12-19",
+   "name": "Nimiq",
+   "total_supply_coingecko": null
   }
  }
 }

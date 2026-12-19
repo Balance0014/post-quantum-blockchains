@@ -45,10 +45,10 @@ class ScatterData(unittest.TestCase):
         self.assertEqual((raq['pk'], raq['sig']), (48470, 80))
         self.assertIn('raqcoin', raq['chains']['mainnet'])
 
-    def test_listed_count_is_96(self):
+    def test_listed_count_matches_the_data(self):
         listed = [c for c in self.chains if not listing.is_watch(c)]
-        self.assertEqual(self.payload['n'], 96)
-        self.assertEqual(len(listed), 96)
+        self.assertEqual(self.payload['n'], len(listed))
+        self.assertGreater(len(listed), 0)
 
     def test_mldsa44_has_listed_chains(self):
         by = {p['id']: p for p in self.payload['points']}

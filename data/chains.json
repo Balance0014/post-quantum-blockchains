@@ -17584,16 +17584,16 @@
      "zh": "持币人可以把资金转到由 ML-DSA 密钥生成的账户，并用不带经典签名的 0x50 类型交易花费。默认的 secp256k1 普通账户公钥仍会暴露。"
     },
     "watch": {
-     "en": "All 10 validators are run by the Aere Foundation, no third-party audit is complete, and node-to-node transport and part of every consensus message still use secp256k1 (the project's own published limits).",
-     "zh": "10 个验证者全部由 Aere 基金会运营，尚无完成的第三方审计；节点间传输和每条共识消息的一部分仍使用 secp256k1（项目自己公布的局限）。"
+     "en": "All 10 validators are run by the Aere Foundation, no third-party audit is complete, and node-to-node transport still uses secp256k1 (the project's own published limits).",
+     "zh": "10 个验证者全部由 Aere 基金会运营，尚无完成的第三方审计；节点间传输仍使用 secp256k1（项目自己公布的局限）。"
     },
     "can": {
      "en": "A holder can generate an ML-DSA account with the project's open signing library and transfer funds to it with a type-0x50 transaction, which needs wallet and library support.",
      "zh": "持币人可以用项目开源的签名库生成 ML-DSA 账户，再用 0x50 类型交易把资金转过去；这类交易需要钱包和库支持。"
     },
     "next": {
-     "en": "Making ML-DSA accounts the default (stage 5 on this site), AIP-22 stage E (removing the remaining ECDSA from consensus messages) and a third-party audit.",
-     "zh": "把 ML-DSA 账户设为默认（本站阶段 5）、AIP-22 的 E 阶段（去掉共识消息中剩余的 ECDSA）以及第三方审计。"
+     "en": "Making ML-DSA accounts the default (stage 5 on this site) and a third-party audit.",
+     "zh": "把 ML-DSA 账户设为默认（本站阶段 5）以及第三方审计。"
     }
    },
    "stage_basis": {
@@ -17749,7 +17749,7 @@
      "aere-network/aere-research"
     ]
    },
-   "last_reviewed": "2026-12-18",
+   "last_reviewed": "2026-12-19",
    "projects_id": "aere-network",
    "migration": {
     "value": "available",
@@ -26534,6 +26534,409 @@
     }
    ],
    "x_talk": []
+  },
+  {
+   "id": "quantum-bitcoin",
+   "name": "Quantum Bitcoin",
+   "zh_name": null,
+   "aliases": [],
+   "pinyin": [],
+   "ticker": "QBX",
+   "kind": "native",
+   "network_status": "testnet",
+   "layer": "L1",
+   "coingecko_id": null,
+   "mcap_rank": null,
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-19",
+    "missing": [
+     "mainnet_90d",
+     "independent"
+    ],
+    "source": "https://github.com/Rezamoradifar/Quantum-Bitcoin/blob/main/README.md",
+    "note": {
+     "en": "No mainnet yet, so the 90-day mainnet rule is not met. Node code is public. The research network is three hosted peers on one host, run by one operator, with public read-only access.",
+     "zh": "尚无主网，因此未达到主网连续运行满 90 天。节点代码公开。研究网络是同一台主机上的三个托管节点，由同一运营方运行，公众只能只读访问。"
+    }
+   },
+   "stage": 1,
+   "stage_label": "Research",
+   "stage_basis": {
+    "en": "Core 0.7 signs research-network payments with ML-DSA-87, but only the operator can submit transactions, so holders cannot use it.",
+    "zh": "Core 0.7 用 ML-DSA-87 签署研究网络上的支付，但只有运营方能提交交易，持币人无法使用。"
+   },
+   "algo": {
+    "en": "ML-DSA-87 (FIPS 204) for payment and action signatures on the research network; SHA3-512 proof of work. No mainnet.",
+    "zh": "研究网络上的支付和操作签名用 ML-DSA-87（FIPS 204）；工作量证明用 SHA3-512。尚无主网。"
+   },
+   "algo_chips": [
+    "fips204"
+   ],
+   "consensus": {
+    "en": "Proof of Work (PoW) · SHA3-512",
+    "zh": "工作量证明（PoW）· SHA3-512"
+   },
+   "holder_can_use_today": {
+    "en": "There is no mainnet. On the hosted research network, only the operator can submit transactions and produce blocks; public access is read-only.",
+    "zh": "尚无主网。在托管的研究网络上，只有运营方能提交交易和出块；公众只能只读访问。"
+   },
+   "agility": "fork",
+   "agility_note": {
+    "en": "Not live on a mainnet: the research network uses ML-DSA-87 only, and changing the scheme would need a new ledger.",
+    "zh": "主网尚未上线：研究网络只用 ML-DSA-87，更换方案需要新的账本。"
+   },
+   "note": {
+    "en": "Quantum Bitcoin (QBX) is separate from Bitcoin and from Q-BitX, which also uses the ticker QBX. The hosted research network is three peers on one host, run by one operator. The 16 December 2026 report records four blocks and six transactions. Test units have no monetary value. Independent review remains open. The official repository displays the verification line pqb-verify-111.",
+    "zh": "Quantum Bitcoin（QBX）既不是比特币，也不是同样使用代码 QBX 的 Q-BitX。托管研究网络是同一台主机上的三个节点，由同一运营方运行。2026-12-16 的报告记录了 4 个区块和 6 笔交易。测试单位没有货币价值。独立审查仍未完成。官方代码库展示了核验行 pqb-verify-111。"
+   },
+   "four": {
+    "today": {
+     "en": "There is no mainnet. On the hosted research network, only the operator can submit transactions and produce blocks; public access is read-only.",
+     "zh": "尚无主网。在托管的研究网络上，只有运营方能提交交易和出块；公众只能只读访问。"
+    },
+    "watch": {
+     "en": "Quantum Bitcoin is separate from Bitcoin and from Q-BitX, which also uses the ticker QBX. Three hosted peers share one host and one operator. The official repository displays pqb-verify-111. Independent review remains open.",
+     "zh": "Quantum Bitcoin 既不是比特币，也不是同样使用代码 QBX 的 Q-BitX。三个托管节点共用一台主机和一个运营方。官方代码库展示了 pqb-verify-111。独立审查仍未完成。"
+    },
+    "can": {
+     "en": "A reader can inspect the public explorer and compare a transaction with the block that includes it. A reader cannot submit a transaction on the hosted network.",
+     "zh": "读者可以查看公开浏览器，并把一笔交易和收录它的区块对照。读者不能在托管网络上提交交易。"
+    },
+    "next": {
+     "en": "A public mainnet, and a way for holders to submit transactions themselves. Stage 3 needs holders to authorize a transfer on a public testnet.",
+     "zh": "公开主网，以及持币人自己提交交易的办法。要到阶段 3，需要持币人能在公开测试网上授权转账。"
+    }
+   },
+   "latest_step": {
+    "date": "2026-12-18",
+    "text": "The Core 0.7 rules at the pinned repository commit describe ML-DSA-87 payment and action signatures and SHA3-512 proof of work; the same commit states there is no mainnet genesis.",
+    "zh": "固定提交上的 Core 0.7 规则写明支付和操作签名用 ML-DSA-87、工作量证明用 SHA3-512；同一提交写明没有主网创世。"
+   },
+   "milestones": [
+    {
+     "date": "2026-12-16",
+     "type": "testnet",
+     "grade": "official",
+     "name": "The 16 December 2026 testnet report records four blocks and six transactions on three hosted peers. Only the operator can submit transactions and produce blocks.",
+     "zh": "2026-12-16 的测试网报告记录了三个托管节点上的 4 个区块和 6 笔交易。只有运营方能提交交易和出块。",
+     "status": {
+      "en": "Research network; operator writes only",
+      "zh": "研究网络；仅运营方可写入"
+     },
+     "source_url": "https://qbxchain.org/news/progress",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-12-18",
+     "type": "code",
+     "grade": "primary",
+     "name": "The Core 0.7 rules at the pinned repository commit describe ML-DSA-87 payment and action signatures and SHA3-512 proof of work; the same commit states there is no mainnet genesis.",
+     "zh": "固定提交上的 Core 0.7 规则写明支付和操作签名用 ML-DSA-87、工作量证明用 SHA3-512；同一提交写明没有主网创世。",
+     "status": {
+      "en": "Public node code; no mainnet",
+      "zh": "节点代码公开；尚无主网"
+     },
+     "source_url": "https://github.com/Rezamoradifar/Quantum-Bitcoin/blob/98e3b962ca2f7f99cdb384d9a74a14a657ba63c0/devnet/lab/NETWORK-RULES.md",
+     "verified": true
+    }
+   ],
+   "unverified": [],
+   "searched": [
+    "qbxchain.org/news/progress (16 December 2026 report: four blocks, six transactions, three nodes, operator-only writes)",
+    "qbxchain.org/team (one operator; three nodes share one host; public read-only access)",
+    "explorer.qbxchain.org/records and chain.json on 2026-12-19: height 4, three nodes, latest block 2026-12-16 02:37:17 UTC",
+    "Rezamoradifar/Quantum-Bitcoin at 98e3b96: NETWORK-RULES.md (ML-DSA-87, SHA3-512, no mainnet genesis) and README (independent of Bitcoin; no public mainnet)",
+    "README on main: verification line pqb-verify-111 under Project founder"
+   ],
+   "sources": [
+    "https://github.com/Rezamoradifar/Quantum-Bitcoin/blob/98e3b962ca2f7f99cdb384d9a74a14a657ba63c0/devnet/lab/NETWORK-RULES.md",
+    "https://github.com/Rezamoradifar/Quantum-Bitcoin/blob/98e3b962ca2f7f99cdb384d9a74a14a657ba63c0/README.md",
+    "https://qbxchain.org/news/progress",
+    "https://qbxchain.org/team",
+    "https://explorer.qbxchain.org/records",
+    "https://github.com/Rezamoradifar/Quantum-Bitcoin/blob/main/README.md"
+   ],
+   "network": {
+    "probe": {
+     "url": "https://explorer.qbxchain.org/chain.json",
+     "steps": [
+      {
+       "url": "https://explorer.qbxchain.org/chain.json",
+       "extract": {
+        "height": "nodes.0.height",
+        "time": "blocks.0.timestamp"
+       }
+      }
+     ],
+     "time_fmt": "ms"
+    },
+    "block_interval_s": null,
+    "block_interval_source": null,
+    "probe_source": "explorer.qbxchain.org/chain.json is the data file of the project explorer; on 2026-12-19 it showed three nodes at height 4 and a latest block time of 2026-12-16 02:37:17 UTC.",
+    "source_kind": "project",
+    "view_url": "https://explorer.qbxchain.org/"
+   },
+   "code": {
+    "repo": "Rezamoradifar/Quantum-Bitcoin"
+   },
+   "last_reviewed": "2026-12-19",
+   "extra_sources": [
+    {
+     "label": "QBX block archive: blocks 1 to 4 and the six transactions",
+     "url": "https://explorer.qbxchain.org/records"
+    },
+    {
+     "label": "Official repository README: verification line pqb-verify-111",
+     "url": "https://github.com/Rezamoradifar/Quantum-Bitcoin/blob/main/README.md"
+    }
+   ],
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-87 (2592 B, 4627 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "testnet",
+     "since": {
+      "en": "Core 0.7 research network, reported 2026-12-16",
+      "zh": "Core 0.7 研究网络，2026-12-16 报告"
+     },
+     "since_date": "2026-12-16",
+     "source": "https://github.com/Rezamoradifar/Quantum-Bitcoin/blob/98e3b962ca2f7f99cdb384d9a74a14a657ba63c0/devnet/lab/NETWORK-RULES.md",
+     "note": {
+      "en": "Signs the chain-specific payment or action message. Only the operator can submit transactions on the hosted network.",
+      "zh": "签署带链标识的支付或操作消息。托管网络上只有运营方能提交交易。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nimiq",
+   "name": "Nimiq",
+   "zh_name": null,
+   "aliases": [],
+   "pinyin": [],
+   "ticker": "NIM",
+   "kind": "upgrading",
+   "network_status": "mainnet",
+   "layer": "L1",
+   "coingecko_id": "nimiq-2",
+   "mcap_rank": null,
+   "stage": 1,
+   "stage_label": "Research",
+   "stage_basis": {
+    "en": "The 9 June 2026 analysis and the Quantum Resistance roadmap target 2029; no post-quantum scheme is deployed on mainnet or testnet.",
+    "zh": "2026-06-09 的分析和抗量子路线图把目标定在 2029 年；主网和测试网都还没有部署抗量子方案。"
+   },
+   "algo": {
+    "en": "None yet. Accounts use Ed25519 or P-256 passkeys; micro blocks use Ed25519; macro blocks use aggregated BLS; peer connections use classical key exchange.",
+    "zh": "暂无。账户用 Ed25519 或 P-256 通行密钥；微块用 Ed25519；宏块用聚合 BLS；节点连接用传统密钥交换。"
+   },
+   "algo_chips": [
+    "none"
+   ],
+   "consensus": {
+    "en": "Proof of Stake (PoS) · Albatross",
+    "zh": "权益证明（PoS）· Albatross"
+   },
+   "holder_can_use_today": {
+    "en": "There is no post-quantum signature to move NIM to. Accounts still sign with Ed25519, or with P-256 ECDSA for passkeys.",
+    "zh": "目前没有可以转过去的抗量子签名。账户仍用 Ed25519 签名，通行密钥则用 P-256 ECDSA。"
+   },
+   "agility": "fork",
+   "agility_note": {
+    "en": "Changing account, block or peer cryptography needs a protocol upgrade adopted by node operators.",
+    "zh": "更换账户、区块或节点连接的密码学，需要节点运营方采纳的协议升级。"
+   },
+   "note": {
+    "en": "Nimiq is not quantum-resistant today. Accounts, micro blocks, macro blocks and peer connections still use classical cryptography. The 9 June 2026 analysis aims to have the major pieces in place by 2029. v1.7.0 removed the Groth16 proof system; that removed a classical dependency and did not add a post-quantum one. v2.5.0 is the current mainnet release.",
+    "zh": "Nimiq 目前并不抗量子。账户、微块、宏块和节点连接仍使用传统密码学。2026-06-09 的分析把主要部件就位的目标定在 2029 年。v1.7.0 去掉了 Groth16 证明系统；这是去掉一项传统依赖，并没有加入抗量子方案。当前主网版本是 v2.5.0。"
+   },
+   "four": {
+    "today": {
+     "en": "There is no post-quantum signature on mainnet or testnet. Accounts, micro blocks, macro blocks and peer connections still use classical cryptography.",
+     "zh": "主网和测试网上都没有抗量子签名。账户、微块、宏块和节点连接仍使用传统密码学。"
+    },
+    "watch": {
+     "en": "Accounts use Ed25519 or P-256 passkeys. Micro blocks use Ed25519. Macro blocks use aggregated BLS over MNT6-753. Peer connections use libp2p Noise with X25519.",
+     "zh": "账户用 Ed25519 或 P-256 通行密钥。微块用 Ed25519。宏块用 MNT6-753 上的聚合 BLS。节点连接用 libp2p Noise（X25519）。"
+    },
+    "can": {
+     "en": "There is no post-quantum account or address to move NIM to. Spending still reveals the public key.",
+     "zh": "目前没有可以转入 NIM 的抗量子账户或地址。花费时仍会公开公钥。"
+    },
+    "next": {
+     "en": "Watch the Quantum Resistance milestones: a replacement proof system, hybrid user signatures, and validator signatures and aggregation. A public testnet that lets holders sign with a post-quantum scheme would mean stage 3.",
+     "zh": "关注抗量子里程碑：替换证明系统、混合用户签名，以及验证者签名与聚合。若公开测试网能让持币人用抗量子方案签名，即到阶段 3。"
+    }
+   },
+   "latest_step": {
+    "date": "2026-09-18",
+    "text": "The public protocol roadmap added a Quantum Resistance category with three milestones: a replacement proof system, hybrid user signatures, and validator signatures and aggregation.",
+    "zh": "公开的协议路线图增加了抗量子类别，含三项里程碑：替换证明系统、混合用户签名，以及验证者签名与聚合。"
+   },
+   "milestones": [
+    {
+     "date": "2018-04-14",
+     "type": "mainnet",
+     "grade": "official",
+     "name": "Nimiq mainnet launched on 14 April 2018. The 2026 transparency report measures vesting from that date.",
+     "zh": "Nimiq 主网于 2018-04-14 上线。2026 年透明度报告从该日起算解锁期。",
+     "status": {
+      "en": "Mainnet running",
+      "zh": "主网在运行"
+     },
+     "source_url": "https://www.nimiq.com/blog/nimiq-transparency-report-2026/",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2024-11-19",
+     "type": "mainnet",
+     "grade": "official",
+     "name": "Nimiq mainnet moved from Proof of Work to Albatross Proof of Stake.",
+     "zh": "Nimiq 主网从工作量证明转为 Albatross 权益证明。",
+     "status": {
+      "en": "Live",
+      "zh": "已上线"
+     },
+     "source_url": "https://www.nimiq.com/blog/nimiq-proof-of-stake-is-now-live/",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-06-09",
+     "type": "research",
+     "grade": "official",
+     "name": "Team Nimiq published an analysis of the current cryptographic stack and a path toward quantum resistance, aiming to have the major pieces in place by 2029.",
+     "zh": "Nimiq 团队发布当前密码学栈的分析及抗量子路径，目标是在 2029 年前把主要部件准备好。",
+     "status": {
+      "en": "Published analysis; no scheme deployed",
+      "zh": "已发布分析；尚未部署方案"
+     },
+     "source_url": "https://www.nimiq.com/blog/nimiq-road-to-quantum-resistance-2/",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-06-15",
+     "type": "code",
+     "grade": "primary",
+     "name": "Mainnet 1.7.0 removed the Groth16 proof system. That removed a classical dependency; it did not add a post-quantum scheme.",
+     "zh": "主网 1.7.0 去掉了 Groth16 证明系统。这是去掉一项传统依赖，并没有加入抗量子方案。",
+     "status": {
+      "en": "Released; classical dependency removed",
+      "zh": "已发布；去掉一项传统依赖"
+     },
+     "source_url": "https://github.com/nimiq/core-rs-albatross/releases/tag/v1.7.0",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-09-18",
+     "type": "research",
+     "grade": "official",
+     "name": "The public protocol roadmap added a Quantum Resistance category with three milestones: a replacement proof system, hybrid user signatures, and validator signatures and aggregation.",
+     "zh": "公开的协议路线图增加了抗量子类别，含三项里程碑：替换证明系统、混合用户签名，以及验证者签名与聚合。",
+     "status": {
+      "en": "Roadmap open for comment; not deployed",
+      "zh": "路线图征求意见中；尚未部署"
+     },
+     "source_url": "https://forum.nimiq.community/t/intro-to-the-nimiq-protocol-roadmap/2628",
+     "verified": true,
+     "progress": false,
+     "extra_sources": [
+      {
+       "label": "Quantum Resistance category index",
+       "url": "https://forum.nimiq.community/c/nimiq-protocol-roadmap/quantum-resistance/56"
+      }
+     ]
+    }
+   ],
+   "unverified": [],
+   "searched": [
+    "nimiq.com/blog/nimiq-road-to-quantum-resistance-2 (9 June 2026 analysis; Ed25519, P-256, BLS, Groth16, 2029 target)",
+    "forum.nimiq.community protocol roadmap intro and Quantum Resistance category (18 September 2026; Ab.1, Ab.2, Ab.3)",
+    "github.com/nimiq/core-rs-albatross releases: v1.7.0 Remove ZKP (15 June 2026); v2.5.0 mainnet (10 December 2026)",
+    "nimiq.dev/protocol: Albatross Proof of Stake, micro blocks and macro blocks, 1-second blocks",
+    "nimiq.watch and rpc.nimiqwatch.com on 2026-12-19: mainnet producing blocks (height about 69.9 million)",
+    "nimiq.com/blog/nimiq-transparency-report-2026: vesting measured from 14 April 2018; 21 billion NIM cap",
+    "CoinGecko search: nimiq-2, rank outside the top 200"
+   ],
+   "sources": [
+    "https://www.nimiq.com/blog/nimiq-road-to-quantum-resistance-2/",
+    "https://nimiq.dev/protocol",
+    "https://github.com/nimiq/core-rs-albatross/releases",
+    "https://forum.nimiq.community/t/intro-to-the-nimiq-protocol-roadmap/2628",
+    "https://www.nimiq.com/blog/nimiq-transparency-report-2026/",
+    "https://www.nimiq.com/blog/nimiq-proof-of-stake-is-now-live/"
+   ],
+   "network": {
+    "probe": {
+     "url": "https://rpc.nimiqwatch.com",
+     "steps": [
+      {
+       "url": "https://rpc.nimiqwatch.com",
+       "method": "POST",
+       "body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "getLatestBlock",
+        "params": [
+         false
+        ]
+       },
+       "extract": {
+        "height": "result.data.number",
+        "time": "result.data.timestamp"
+       }
+      }
+     ],
+     "time_fmt": "ms"
+    },
+    "block_interval_s": 1,
+    "block_interval_source": "https://nimiq.dev/protocol",
+    "probe_source": "rpc.nimiqwatch.com is the JSON-RPC of the community explorer nimiq.watch, named in the 2026 transparency report; it answered MainAlbatross on 2026-12-19.",
+    "source_kind": "community",
+    "view_url": "https://nimiq.watch/"
+   },
+   "code": {
+    "repo": "nimiq/core-rs-albatross"
+   },
+   "last_reviewed": "2026-12-19",
+   "extra_sources": [
+    {
+     "label": "Mainnet 1.7.0: Remove ZKP",
+     "url": "https://github.com/nimiq/core-rs-albatross/releases/tag/v1.7.0"
+    },
+    {
+     "label": "Mainnet 2.5.0 release",
+     "url": "https://github.com/nimiq/core-rs-albatross/releases/tag/v2.5.0"
+    },
+    {
+     "label": "Quantum Resistance category on the protocol roadmap",
+     "url": "https://forum.nimiq.community/c/nimiq-protocol-roadmap/quantum-resistance/56"
+    }
+   ],
+   "checks": [
+    {
+     "date": "2026-12-19",
+     "type": "code",
+     "grade": "primary",
+     "nothing_found": true,
+     "name": "Mainnet 2.5.0 release notes list node, RPC and dependency changes; they name no post-quantum signature scheme.",
+     "zh": "主网 2.5.0 发布说明列出节点、RPC 和依赖改动；没有写出抗量子签名方案。",
+     "status": {
+      "en": "No post-quantum scheme in the release notes",
+      "zh": "发布说明中没有抗量子方案"
+     },
+     "source_url": "https://github.com/nimiq/core-rs-albatross/releases/tag/v2.5.0"
+    }
+   ],
+   "sig_sets": []
   }
  ],
  "not_listed_reasons": {

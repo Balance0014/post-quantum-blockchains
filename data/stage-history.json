@@ -195,6 +195,14 @@
   "aztec": {
    "date": "2026-12-17",
    "version": "0.7.17"
+  },
+  "quantum-bitcoin": {
+   "date": "2026-12-19",
+   "version": "0.7.22"
+  },
+  "nimiq": {
+   "date": "2026-12-19",
+   "version": "0.7.22"
   }
  },
  "changes": {
