@@ -3634,6 +3634,59 @@
     }
    ],
    "status": "ok"
+  },
+  "quantum-bitcoin": {
+   "threshold_min": 10,
+   "block": {
+    "ok": true,
+    "height": 4,
+    "time_utc": "2026-12-16T02:37:17Z",
+    "queried_at_utc": "2026-12-19T10:38:55Z",
+    "age_minutes": 4801.6,
+    "source": "https://explorer.qbxchain.org/chain.json",
+    "reads": 2,
+    "heights_seen": [
+     4
+    ]
+   },
+   "code": {
+    "repo": "Rezamoradifar/Quantum-Bitcoin",
+    "branch": "main",
+    "commits_90d": 16,
+    "bot_commits_90d": 0,
+    "queried_at_utc": "2026-12-19T10:39:09Z",
+    "last_commit": "2026-12-18"
+   },
+   "status": "unknown"
+  },
+  "nimiq": {
+   "threshold_min": 10,
+   "block": {
+    "ok": true,
+    "height": 69904578,
+    "time_utc": "2026-12-19T10:39:15Z",
+    "queried_at_utc": "2026-12-19T10:39:16Z",
+    "age_minutes": 0.0,
+    "source": "https://rpc.nimiqwatch.com",
+    "reads": 3,
+    "heights_seen": [
+     69904571,
+     69904575,
+     69904578
+    ]
+   },
+   "code": {
+    "repo": "nimiq/core-rs-albatross",
+    "release": "v2.5.0",
+    "release_date": "2026-12-10",
+    "prerelease": false,
+    "branch": "albatross",
+    "commits_90d": 131,
+    "bot_commits_90d": 14,
+    "queried_at_utc": "2026-12-19T10:39:18Z",
+    "last_commit": "2026-12-18"
+   },
+   "status": "ok"
   }
  }
 }

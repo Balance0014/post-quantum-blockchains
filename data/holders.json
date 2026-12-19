@@ -980,8 +980,8 @@
    "zh": "主网上抗量子签名需自行选择开启：持币人可用 ML-DSA 账户发 0x50 类型交易，默认仍是 secp256k1 账户。"
   },
   "signal": {
-   "en": "Watch for ML-DSA accounts becoming the default, AIP-22 stage E, and a third-party audit.",
-   "zh": "关注 ML-DSA 账户成为默认、AIP-22 的 E 阶段，以及第三方审计。"
+   "en": "Watch for ML-DSA accounts becoming the default, and a third-party audit.",
+   "zh": "关注 ML-DSA 账户成为默认，以及第三方审计。"
   },
   "action": {
    "en": "Opting in means creating an ML-DSA account with the project's signing library and sending funds to it with a type-0x50 transaction; ordinary secp256k1 accounts stay exposed until moved.",
@@ -1648,5 +1648,35 @@
    "zh": "尚无可以换过去的抗量子签名。大部分公钥只存哈希（AZIP-8）；这不是对密钥何时会被破解的预测。"
   },
   "stage": 2
+ },
+ "quantum-bitcoin": {
+  "today": {
+   "en": "There is no mainnet. On the hosted research network, only the operator can submit transactions; public access is read-only.",
+   "zh": "尚无主网。在托管的研究网络上，只有运营方能提交交易；公众只能只读访问。"
+  },
+  "signal": {
+   "en": "Watch for a public mainnet, and for a way for holders to submit transactions themselves.",
+   "zh": "关注公开主网，以及持币人自己提交交易的办法。"
+  },
+  "action": {
+   "en": "There is no mainnet coin to hold. Test units on the research network have no monetary value.",
+   "zh": "没有可持有的主网币。研究网络上的测试单位没有货币价值。"
+  },
+  "stage": 1
+ },
+ "nimiq": {
+  "today": {
+   "en": "Nothing post-quantum at the protocol level: accounts still sign with Ed25519, or with P-256 ECDSA for passkeys.",
+   "zh": "协议层没有：账户仍用 Ed25519 签名，通行密钥则用 P-256 ECDSA。"
+  },
+  "signal": {
+   "en": "Watch for a chosen post-quantum scheme, and for a public testnet that lets holders sign with it.",
+   "zh": "关注是否选定抗量子方案，以及公开测试网能否让持币人用它签名。"
+  },
+  "action": {
+   "en": "There is no post-quantum signature to move to yet. Addresses hide the public key until the first spend.",
+   "zh": "尚无可以换过去的抗量子签名。地址在第一次花费前不公开公钥。"
+  },
+  "stage": 1
  }
 }

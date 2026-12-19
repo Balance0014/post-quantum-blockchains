@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-19",
+ "kind": "corrections",
+ "version": "0.7.22",
+ "about": "Facts changed in data on 2026-12-19, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Written by hand, not by the patrol.",
+ "title": {
+  "en": "Quantum Bitcoin pending listing, Nimiq listed, Aere Network note corrected",
+  "zh": "Quantum Bitcoin 列入待收录，Nimiq 正式收录，Aere Network 说明更正"
+ },
+ "chains": [
+  {
+   "chain": "quantum-bitcoin",
+   "short": {
+    "en": "pending listing at stage 1; no mainnet",
+    "zh": "待收录，阶段 1；尚无主网"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Pending listing since 19 Dec 2026. Not met yet: Mainnet running for 90 days in a row. Node code is public. The research network is three hosted peers on one host, run by one operator, with public read-only access. Stage 1: only the operator can submit transactions. Separate from Bitcoin and Q-BitX. Verification line pqb-verify-111 is on the official repository.",
+     "zh": "2026-12-19 起为「待收录」。还没达到：主网连续运行满 90 天。节点代码公开。研究网络是同一台主机上的三个托管节点，由同一运营方运行，公众只能只读访问。阶段 1：只有运营方能提交交易。与比特币和 Q-BitX 不是同一项目。官方代码库有核验行 pqb-verify-111。"
+    }
+   ]
+  },
+  {
+   "chain": "nimiq",
+   "short": {
+    "en": "listed at stage 1",
+    "zh": "正式收录，阶段 1"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Listed on 19 Dec 2026. Mainnet has produced blocks since 14 April 2018, block data is public, and the node code is public. Stage 1: a 9 June 2026 analysis and a Quantum Resistance roadmap targeting 2029; no post-quantum scheme on mainnet or testnet. Accounts, micro blocks, macro blocks and peer connections still use classical cryptography.",
+     "zh": "2026-12-19 起正式收录。主网自 2018-04-14 起出块，区块数据公开，节点代码公开。阶段 1：2026-06-09 的分析和目标到 2029 年的抗量子路线图；主网和测试网都没有抗量子方案。账户、微块、宏块和节点连接仍使用传统密码学。"
+    }
+   ]
+  },
+  {
+   "chain": "aere-network",
+   "short": {
+    "en": "Keep in mind and next-step text corrected; stage stays 4",
+    "zh": "更正「需要留意」和下一步文字；阶段仍为 4"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The Keep in mind box no longer says that part of every consensus message still uses secp256k1. Since block 31,992,200, consensus messages carry no ECDSA signature; node-to-node transport still uses secp256k1. All 10 validators are still run by the Aere Foundation, and no third-party audit is complete. What to watch next no longer lists AIP-22 stage E.",
+     "zh": "「需要留意」不再写每条共识消息仍有一部分使用 secp256k1。自第 31,992,200 个区块起，共识消息不再带 ECDSA 签名；节点间传输仍使用 secp256k1。10 个验证者仍全部由 Aere 基金会运行，尚无完成的第三方审计。「下一步看什么」不再列出 AIP-22 的 E 阶段。"
+    }
+   ]
+  }
+ ]
+}
