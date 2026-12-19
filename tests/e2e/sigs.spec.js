@@ -41,7 +41,7 @@ test.describe('Signature algorithms', () => {
     await expect(page.locator('table.sigtab b[data-tip]').filter({ hasText: lang === 'zh' ? '复合签名' : 'Composite signature' })).toHaveAttribute('data-tip', lang === 'zh' ? '一笔交易同时带两个签名，两个都通过才有效。' : /both must verify/);
   });
   test('a chain without sig_sets shows no table', async ({ page, u }) => {
-    await page.goto(u('chains/bitcoin/'));
+    await page.goto(u('chains/litecoin/'));
     await expect(page.locator('table.sigtab')).toHaveCount(0);
   });
 });
