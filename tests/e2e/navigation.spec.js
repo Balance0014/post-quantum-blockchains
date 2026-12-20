@@ -149,7 +149,7 @@ test.describe('Fits the screen', () => {
       test.skip(!phone, 'phone runs only');
       test.setTimeout(180000);
       await page.setViewportSize({ width: 375, height: 812 });
-      const xml = (await (await request.get('sitemap.xml')).text()) + (await (await request.get('sitemap-designers.xml')).text());
+      const xml = await (await request.get('sitemap.xml')).text();
       const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname.replace('/post-quantum-blockchains/', ''))
         .filter((p) => (lang === 'zh') === p.startsWith('zh/'));
       expect(paths.length).toBeGreaterThan(60);

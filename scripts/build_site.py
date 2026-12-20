@@ -414,68 +414,68 @@ KIND_ZH = {
 }
 
 TEXT = {
-    'en': {'brand': 'Post-Quantum Blockchains', 'title_tail': ' · Post-Quantum Blockchains', 'other_lang': '中文', 'other_lang_label': '切换到中文', 'skip': 'Skip to content', 'gh': 'Data on GitHub', 'star': 'Star', 'star_t': 'Follow updates: star the project on GitHub', 'check': 'Find a coin…', 'menu': 'Menu', 'theme': 'Switch to light mode', 'og_locale': 'en_US',
+    'en': {'brand': 'Post-Quantum Blockchains', 'title_tail': '', 'other_lang': '中文', 'other_lang_label': '切换到中文', 'skip': 'Skip to content', 'gh': 'Data on GitHub', 'star': 'Star', 'star_t': 'Follow updates: star the project on GitHub', 'check': 'Find a coin…', 'menu': 'Menu', 'theme': 'Switch to light mode', 'og_locale': 'en_US',
            'home_title': 'Which Blockchains Are Quantum-Resistant? {live} of {total} on Mainnet',
            'home_desc': '{live} of {total} blockchains let holders use post-quantum signatures on mainnet today: {default} by default, {optin} as an opt-in. Each chain is rated 0 to 5, with sources.',
            'chain_title': 'Is {name}{sp}quantum-resistant? Stage {stage}, {stage_name} · {date}',
            'chain_title_watch': '{name}{sp}is pending listing: post-quantum status and what is missing',
            'og_alt': 'Post-Quantum Blockchains: {n} chains rated from stage 0 to 5, each checked against primary sources.',
-           'method_title': 'Method: how a blockchain\'s quantum-resistance stage (0–5) is decided · Post-Quantum Blockchains',
-           'data_title': 'Data, API and embeds · Post-Quantum Blockchains',
+           'method_title': 'Method: how a blockchain\'s quantum-resistance stage (0–5) is decided',
+           'data_title': 'Data, API and embeds',
            'arch_title': 'Data version {v}: the charts as published',
            'vf_title': 'Check a chart or screenshot ID',
            'data_desc': 'Download the data, read it as a JSON API, embed a live badge or card for any chain, and see the license. CC BY 4.0: free to republish with credit.',
-           'changes_title': 'Updates: latest post-quantum blockchain milestones · Post-Quantum Blockchains',
+           'changes_title': 'Updates: latest post-quantum blockchain milestones',
            'feed_title': 'Changes in post-quantum blockchains',
            'feed_item': lambda a, b, n, m: f"{a} to {b}: {n} change{'' if n == 1 else 's'}, {'no stage changes' if m == 0 else str(m) + ' stage change' + ('' if m == 1 else 's')}",
            'changes_desc': 'What the daily patrol found: new releases, proposal status changes, network status changes and stage changes, each with its source; and the facts we corrected, by chain.',
-           'att_title': 'Quantum attention: posts on X mentioning quantum and crypto keywords, week by week · Post-Quantum Blockchains',
+           'att_title': 'Quantum attention: posts on X about quantum and crypto, week by week',
            'att_desc': 'Posts on X mentioning quantum and crypto keywords, daily counts since 2018 from X’s official counts, with the peaks and what happened at the same time. CC BY 4.0: free to republish with credit.',
-           'x_title': 'What blockchains say about their quantum plans on X · Post-Quantum Blockchains',
-           'fail_t': 'Part of this page did not load.', 'fail_a': 'Reload', 'fail_old': 'Search and filters need a newer browser.', 'nf_title': 'Page not found · Post-Quantum Blockchains', 'nf_h': 'This page does not exist.', 'nf_p': 'The link may be old, or the chain may be listed under another name. Search the table or start from the overview.',
+           'x_title': 'What blockchains say about their quantum plans on X',
+           'fail_t': 'Part of this page did not load.', 'fail_a': 'Reload', 'fail_old': 'Search and filters need a newer browser.', 'nf_title': 'Page not found', 'nf_h': 'This page does not exist.', 'nf_p': 'The link may be old, or the chain may be listed under another name. Search the table or start from the overview.',
            'nf_search': 'Search chains, schemes or tickers', 'nf_go': 'Search', 'nf_all': 'All chains',
            'nf_none': 'No chain found for “{q}”.', 'nf_dym': 'Did you mean: ', 'nf_native': 'See the post-quantum native chains', 'nf_hint': 'Try the English name or the ticker (such as BTC or ETH).',
            'nf_token': '{n} ({s}) is a token, not a chain ({r}). What it can do about quantum attacks depends on the chain it is held on.',
            'nf_tok': ['Tokens issued on another chain (ERC-20, SPL, BEP-20) follow that chain: see ', 'Ethereum', ', ', 'Solana', ' or ', 'BNB Chain', '.'],
-           'about_title': 'About · Post-Quantum Blockchains',
+           'about_title': 'About',
            'about_desc': 'Who builds and reviews the tracker, how chains are rated, how it is funded, what the author discloses and how to reach us.',
-           'disc_title': 'Disclaimer · Post-Quantum Blockchains',
+           'disc_title': 'Disclaimer',
            'disc_desc': 'What the tracker is and is not: a record of what is live, checked against primary sources. Not investment advice, not a security rating and not a forecast.',
-           'ms_title_t': 'When post-quantum signatures reached mainnet: milestone timeline · Post-Quantum Blockchains',
-           'dz_title_t': 'Post-quantum signatures: which are standards, which chains use them · Post-Quantum Blockchains',
-           'dzp_title_t': lambda n: f'{n}: NIST post-quantum signature submissions and the chains using them · Post-Quantum Blockchains',
-           'of_title_t': 'Government deadlines · Post-Quantum Blockchains'},
-    'zh': {'brand': '抗量子区块链进度表', 'title_tail': ' · 抗量子区块链进度表', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'star': '点星', 'star_t': '在 GitHub 点星，关注更新', 'check': '查一个币…', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
+           'ms_title_t': 'When post-quantum signatures reached mainnet: milestone timeline',
+           'dz_title_t': 'Post-quantum signatures: which are standards, which chains use them',
+           'dzp_title_t': lambda n: f'{n}: NIST post-quantum signatures and the chains using them',
+           'of_title_t': 'Government deadlines'},
+    'zh': {'brand': '抗量子区块链进度表', 'title_tail': '', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'star': '点星', 'star_t': '在 GitHub 点星，关注更新', 'check': '查一个币…', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
            'home_title': '哪些区块链抗量子？{total} 条链中 {live} 条主网可用抗量子签名',
            'home_desc': '{total} 条区块链中，{live} 条已能在主网用抗量子签名：{default} 条默认使用，{optin} 条可选。每条按阶段 0 到 5 评定，逐条附出处。',
            'chain_title': '{name}{sp}能抗量子吗？阶段 {stage}：{stage_name} · {date} 核对',
            'chain_title_watch': '{name}{sp}待收录：抗量子进展和缺的材料',
            'og_alt': '抗量子区块链进度表：{n} 条链按阶段 0 到 5 评定，每条都对照出处核对。',
-           'method_title': '方法说明：区块链抗量子阶段（0–5）怎么判定 · 抗量子区块链进度表',
-           'data_title': '数据、接口和嵌入 · 抗量子区块链进度表',
+           'method_title': '方法说明：区块链抗量子阶段（0–5）怎么判定',
+           'data_title': '数据、接口和嵌入',
            'arch_title': '数据版本 {v}：发布时的原版图表',
            'vf_title': '核对图或截图的编号',
            'data_desc': '下载数据、按 JSON 接口读取、给任意一条链嵌入实时更新的徽章或卡片，以及授权说明。CC BY 4.0：注明出处即可转载。',
-           'changes_title': '动态：最新抗量子进展 · 抗量子区块链进度表',
+           'changes_title': '动态：最新抗量子进展',
            'feed_title': '变化记录',
            'feed_item': lambda a, b, n, m: f"{a} 至 {b}：本期 {n} 条变化，{'没有链调整阶段' if m == 0 else f'{m} 条链调整了阶段'}",
            'changes_desc': '每日巡查发现的变化：新发布版本、提案状态、网络状态和阶段调整，每条都附出处；以及我们更正过的事实，按链列出。',
-           'att_title': '量子关注度：X 上提到量子和加密关键词的帖子，按周 · 抗量子区块链进度表',
+           'att_title': '量子关注度：X 上谈量子和加密的帖子，按周',
            'att_desc': 'X 上提到量子和加密关键词的帖子，2018 年起逐日统计，来自 X 官方计数，标出高峰和同期发生的事。CC BY 4.0：注明出处即可转载。',
-           'x_title': '各条链在 X 上怎么谈抗量子 · 抗量子区块链进度表',
-           'fail_t': '页面没有完全加载。', 'fail_a': '重新加载', 'fail_old': '搜索和筛选需要更新的浏览器。', 'nf_title': '页面不存在 · 抗量子区块链进度表', 'nf_h': '这个页面不存在。', 'nf_p': '链接可能已经过时，或者这条链用的是另一个名字。可以在表格里搜索，或者从总览开始。',
+           'x_title': '各条链在 X 上怎么谈抗量子',
+           'fail_t': '页面没有完全加载。', 'fail_a': '重新加载', 'fail_old': '搜索和筛选需要更新的浏览器。', 'nf_title': '页面不存在', 'nf_h': '这个页面不存在。', 'nf_p': '链接可能已经过时，或者这条链用的是另一个名字。可以在表格里搜索，或者从总览开始。',
            'nf_search': '搜索链、签名方案或代码', 'nf_go': '搜索', 'nf_all': '全部链',
            'nf_none': '没找到这条链：「{q}」。', 'nf_dym': '你要找的是不是：', 'nf_native': '看原生抗量子链', 'nf_hint': '试试英文名、代号（如 BTC、ETH），或中文名的拼音（如狗狗币打 gougoubi 或 ggb）。',
            'nf_token': '{n}（{s}）是代币，不是链（{r}）。它能不能应对量子攻击，取决于它放在哪条链上。',
            'nf_tok': ['发在别的链上的代币（ERC-20、SPL、BEP-20）跟着所在的链走：看', '以太坊', '、', 'Solana', ' 或 ', 'BNB Chain', '。'],
-           'about_title': '关于我们 · 抗量子区块链进度表',
+           'about_title': '关于我们',
            'about_desc': '谁在做、谁在复核这份进度表，阶段判定方法，资金从哪来，作者的利益披露，以及怎么联系我们。',
-           'disc_title': '免责声明 · 抗量子区块链进度表',
+           'disc_title': '免责声明',
            'disc_desc': '这份进度表是什么、不是什么：只记录已经上线的内容，并对照出处核对；不是投资建议，不是对链的整体评级，也不做预测。',
-           'ms_title_t': '抗量子签名哪天上了主网：里程碑时间线 · 抗量子区块链进度表',
-           'dz_title_t': '抗量子签名算法：哪些已定为标准、哪些链在用 · 抗量子区块链进度表',
-           'dzp_title_t': lambda n: f'{n.replace("(", "（").replace(")", "）")}：署名的 NIST 抗量子签名方案和在用的链 · 抗量子区块链进度表',
-           'of_title_t': '政府期限 · 抗量子区块链进度表'},
+           'ms_title_t': '抗量子签名哪天上了主网：里程碑时间线',
+           'dz_title_t': '抗量子签名算法：哪些已定为标准、哪些链在用',
+           'dzp_title_t': lambda n: f'{n.replace("(", "（").replace(")", "）")}：署名的 NIST 抗量子签名方案和在用的链',
+           'of_title_t': '政府期限'},
 }
 
 
@@ -547,9 +547,9 @@ def zh_punctuation_errors(page_html):
 # "official proposal repository" is banned too: Bitcoin and other chains with no official team have a proposal repository,
 # not an official one (BIPs are community documents whose numbers and status the BIP editors handle).
 BANNED_EN = re.compile(r'\b(safe|safely|safety|guarantee[sd]?|quantum[- ]proof|unhackable|unbreakable|buy|sell|price target|official proposal repo\w*)\b', re.I)
-# 安全 as a verdict is banned; as part of a name it is not (安全审计 audit, 安全认证 certification, 安全官 officer, and
+# 安全 as a verdict is banned; as part of a name it is not (安全审计 audit, 安全认证 certification, 安全官 officer, 安全评级 a security rating ("not a security rating"), and
 # the agencies and systems named on the official timeline page, among them Canada's 网络安全中心, its Centre for Cyber Security)
-BANNED_ZH = re.compile(r'安全(?!审计|认证|官|类别)|防量子|买入|卖出|目标价|抄底|稳赚|官方提案库')
+BANNED_ZH = re.compile(r'安全(?!审计|认证|官|类别|评级)|防量子|买入|卖出|目标价|抄底|稳赚|官方提案库')
 # the one place the word may stand unquoted: the question a searcher types ("Is Bitcoin quantum safe?", 比特币量子安全吗？), which a
 # chain page's FAQ asks in the searcher's words and answers with facts (safe_answer); never an answer or a verdict
 QUOTED = re.compile(r'quantum safe\?|量子安全吗？|"[^"]*"|“[^”]*”|「[^」]*」|‘[^’]*’|美国国家安全局|国家安全系统|国家安全备忘录|英国国家网络安全中心|网络安全中心|美国网络安全与基础设施安全局')
@@ -1041,8 +1041,8 @@ META_TAILS = {  # page type -> (English, Chinese) sentences; {d} is the data dat
                     '例如一条链归哪一类，谁算核心开发者。'),
     'fix/': ('Use it to correct a fact or report a missing one on any chain page.', '用这张表单更正某条链上的错误，或补上缺漏的事实。'),
     'x/': ('Each post is dated and links to the original.', '每条都写明日期，并链到原帖。'),
-    'method/': ('Stages run from 0, no public plan, to 5, mainnet default, each tied to a source.',
-                '阶段从 0（还没有公开计划）到 5（主网默认），每个阶段都对应出处。'),
+    'method/': ('Stages run from 0, no public work, to 5, mainnet default, each tied to a source.',
+                '阶段从 0（暂无公开进展）到 5（主网默认），每个阶段都对应出处。'),
 }
 META_GENERIC = (('Data as of {d}.', '数据截至 {d}。'),)
 META_LEADS = {  # a page whose intro says nothing on its own: this sentence goes first
@@ -1714,7 +1714,7 @@ def write_llms_zh(out, views, checked, release, base, asof, extra=(), watch=()):
     head = headline(views, checked)
     t = TEXT['zh']
     lines = [f'# {t["brand"]}', '',
-             f'> 开放、逐条核对出处的区块链抗量子签名进度表。{len(views)} 条链，每条按 0 到 5 分阶段评定，依据一手出处（0 暂无公开进展，1 研究，2 提案，3 仅限测试网，4 主网可选，5 主网默认使用抗量子签名）。'
+             f'> 开放、逐条核对出处的区块链抗量子签名进度表。{len(views)} 条链，每条按 0 到 5 分阶段评定，依据原始出处（0 暂无公开进展，1 研究，2 提案，3 仅限测试网，4 主网可选，5 主网默认使用抗量子签名）。'
              f'数据截至 {asof}，版本 {release["version"]}。只评已经上线的内容，不预测现有密码学何时被破解，也不涉及价格。英文版：{o}llms.txt', '',
              *llms_answers(views, head, asof, base, 'zh'),
              '## 页面',
@@ -2625,7 +2625,7 @@ def safe_answer(v, nm, lang):
                 i = max((i for i, ch in enumerate(x) if ch == '，' and i < LINE_MAX['zh']), default=x.index('，'))
                 lines.append(x[:i] + '。'); x = x[i + 1:]
             lines.append(x)
-        return f'{n}量子安全吗？', lines + ['只记录已上线的内容，不作评级。']
+        return f'{n}量子安全吗？', lines + ['只记录已上线的内容，不是安全评级。']
     ps = nm + "'s"
     # 0.7.24 (文字减法 #1): the fact and its stage in one line, then the record-not-rating line; the page's top answer says the rest
     st = f' (stage {s}, {label})'
@@ -3358,7 +3358,7 @@ def main():
     # sitemap with language alternates. Each page's lastmod is the date the page shows: a chain page its "Data checked" date
     # (chain_date, as its description and structured data), an issue its date, the attention page its last day, and the home
     # page and every other page the data date ("Data as of")
-    urls, urls_designers = [], []
+    urls = []
     lastmod = {f"chains/{v['id']}/": chain_date(v) for v in views} | {f"changes/{c['slug']}/": c['date'] for c in changes}
     if att:
         lastmod['attention/'] = att['end']
@@ -3367,11 +3367,12 @@ def main():
             continue
         alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{ORIGIN + path_for(l, rel)}"/>'
                        for l, h in (('en', 'en'), ('zh', 'zh-Hans'), ('en', 'x-default')))  # as each page's own head says
-        (urls_designers if rel.startswith('designers/') else urls).append(
+        urls.append(
             f'<url><loc>{ORIGIN + path_for(lang, rel)}</loc><lastmod>{lastmod.get(rel, asof)}</lastmod>{alts}</url>')
-    # sitemap.xml stays a plain urlset (the index at balance0014.github.io/sitemap.xml points to it, and an index cannot hold an index)
-    # and leaves out the designers pages, which sit in sitemap-designers.xml: same format, named in no robots.txt and no index
-    for name, group in (('sitemap.xml', urls), ('sitemap-designers.xml', urls_designers)):
+    # sitemap.xml stays a plain urlset (the index at balance0014.github.io/sitemap.xml points to it, and an index cannot hold an index).
+    # 0.7.25: the designers pages are in it too (0.7.18 had put them in a sitemap-designers.xml that no robots.txt or index named, so
+    # crawlers never found them although the top menu links them)
+    for name, group in (('sitemap.xml', urls),):
         (out / name).write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                                 'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(group) + '\n</urlset>\n', encoding='utf-8')
     # the marker pages (requirement §5): nothing but the analytics beacon, never indexed, never linked

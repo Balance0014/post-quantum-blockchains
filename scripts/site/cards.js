@@ -153,6 +153,8 @@
     const Y = top - 14 - d; x.fillStyle = col; x.beginPath(); x.arc(cx, Y + d / 2, d / 2 + 9, 0, 7); x.fill();
     x.fillStyle = C.bg; x.beginPath(); x.arc(cx, Y + d / 2, d / 2 + 5, 0, 7); x.fill(); mark(x, id, cx - d / 2, Y, d, true);
   }
+  /* two lines: at the space nearest the middle, or (Chinese, no space) after two thirds: 暂无公开 / 进展 */
+  function split2(t) { const m = t.length / 2; let k = -1; for (let i = 0; i < t.length; i++) if (t[i] === " " && (k < 0 || Math.abs(i - m) < Math.abs(k - m))) k = i; return k < 0 ? [t.slice(0, Math.ceil(t.length * 2 / 3)), t.slice(Math.ceil(t.length * 2 / 3))] : [t.slice(0, k), t.slice(k + 1)]; }
   /* a label centred under a step; one wider than its step gets its letters closer, then (a wide fallback font) a smaller size */
   function label(x, t, cx, Y, maxW, col, px, floor, wt = 700) {
     for (const [p, sp] of [[px, 0], [px, -1], [px, -2], [Math.max(floor, px - 2), -2], [Math.max(floor, px - 4), -2.5]]) { fnt(x, wt, p, sp); if (x.measureText(t).width <= maxW) break; }
@@ -164,14 +166,17 @@
     /* the six steps: `at` is the step reached (null: none, all lit), the icon stands on it */
     stairs(x, B, f, tone, fl) { return FIG.steps(x, B, { labels: PQSay.STEPS(), at: f.at, id: f.id, all: f.at == null }, tone, fl); },
     steps(x, B, f, tone, fl) {
-      const n = f.labels.length, gap = Math.round(B.W * 0.019), w = (B.W - gap * (n - 1)) / n, lp = B.W > 800 ? 30 : 24, lh = f.small ? lp * 2.5 : lp * 1.75, base = B.Y + B.H - lh;
+      const n = f.labels.length, gap = Math.round(B.W * 0.019), w = (B.W - gap * (n - 1)) / n, lp = B.W > 800 ? 30 : 24;
+      /* 0.7.25: a stage name too wide for its step even at the smallest size (the pages' names, "No public work") goes on two lines */
+      const lines = f.labels.map((t) => { const sp = / /.test(t); fnt(x, 700, sp ? lp : Math.max(fl, lp - 4), sp ? -1 : -2.5); return x.measureText(t).width > w + gap - 4 && (sp || /[^\x00-\x7f]/.test(t)) ? split2(t) : [t]; }), two = lines.some((l) => l.length > 1);
+      const lh = f.small ? lp * 2.5 : two ? lp * 2.8 : lp * 1.75, base = B.Y + B.H - lh;
       const d = f.id ? Math.min(Math.round(w * 0.92), 110) : 0, hi0 = B.H - lh - (d ? d + 24 : 0), lo = hi0 * 0.145;
       /* under a wide figure the steps above the icon may rise past it: no empty band over a chain on a low step */
       const hi = d && B.W > 800 && f.at ? Math.min(B.H - lh, lo + (hi0 - lo) * (n - 1) / f.at) : hi0, hOf = (i) => lo + (hi - lo) * i / (n - 1);
       for (let i = 0; i < n; i++) {
         const X = B.X + i * (w + gap), h = hOf(i), on = i === f.at;
         step(x, X, base - h, w, h, on ? TONE[tone] : f.all || i < f.at ? C.lit : C.dark);
-        label(x, f.labels[i], X + w / 2, base + lp * 1.4, w + gap - 4, on ? TONE[tone][0] : C.label, lp, fl);
+        lines[i].forEach((t, j) => label(x, t, X + w / 2, base + lp * (1.4 + j * 1.1), w + gap - 4, on ? TONE[tone][0] : C.label, lp, fl));
         if (f.small) label(x, f.small[i], X + w / 2, base + lp * 2.5, w + gap - 4, on ? TONE[tone][0] : C.label, lp, fl, 500);
         if (on && f.id) stand(x, f.id, X + w / 2, base - h, d, TONE[tone][0]);
       }
@@ -307,8 +312,11 @@
     },
     /* a year of weeks, one bar each; the last one is the week of the headline */
     bars(x, B, f, tone) {
-      const v = f.v, g = 5, w = (B.W - g * (v.length - 1)) / v.length, m = Math.max(...v, 1);
-      v.forEach((k, i) => { const h = Math.max(5, k / m * B.H), X = B.X + i * (w + g), Y = B.Y + B.H - h; x.fillStyle = i === v.length - 1 ? grad(x, Y, h, TONE[tone]) : C.idle; rr(x, X, Y, w, h, Math.min(3, h / 2), 0); x.fill(); });
+      /* 0.7.25: the tallest bar carries its date (f.pk its index, f.pkl the words), set above it inside the box */
+      const v = f.v, g = 5, w = (B.W - g * (v.length - 1)) / v.length, lab = f.pkl && f.pk != null, top = lab ? 40 : 0, m = Math.max(...v, 1);
+      v.forEach((k, i) => { const h = Math.max(5, k / m * (B.H - top)), X = B.X + i * (w + g), Y = B.Y + B.H - h; x.fillStyle = i === v.length - 1 ? grad(x, Y, h, TONE[tone]) : C.idle; rr(x, X, Y, w, h, Math.min(3, h / 2), 0); x.fill(); });
+      if (lab) { fnt(x, 700, 26); const tw = x.measureText(f.pkl).width, cx = B.X + f.pk * (w + g) + w / 2, L0 = Math.min(Math.max(cx - tw / 2, B.X), B.X + B.W - tw);
+        x.fillStyle = f.pk === v.length - 1 ? TONE[tone][0] : C.label; text(x, f.pkl, L0, B.Y + 26); }
       return true;
     },
     /* 0.7.13: the attention chart: posts on X per week or month, stacked by language (English, Chinese, other), with the key above
@@ -460,7 +468,7 @@
 
     }
     const tiles = R.kind === "sigs"
-      ? [[String(R.n || (R.rows || []).length), en ? "parameter sets" : "组参数"], [String(R.std || 0), en ? "standard" : "标准参数"], [String(R.brk || 0), en ? "published breaks" : "公开攻破"]]
+      ? [[String(R.n || (R.rows || []).length), en ? "parameter sets" : "个参数集"], [String(R.std || 0), en ? "standard" : "标准参数"], [String(R.brk || 0), en ? "published breaks" : "已公开的攻击"]]
       : [[String(R.n || (R.rows || []).length), en ? "dated steps" : "步进展"], [R.d ? String(R.d) : "—", en ? "latest step" : "最近一步"]];
     const gap = 16, tw = (CW - gap * (tiles.length - 1)) / tiles.length, th = 92;
     tiles.forEach(([n, lab], i) => {

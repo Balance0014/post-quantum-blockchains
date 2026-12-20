@@ -282,7 +282,7 @@ const sampleByType = (paths) => {
   return [...seen.values()];
 };
 const sitemapPaths = async (request, lang) => {
-  const xml = (await (await request.get('sitemap.xml')).text()) + (await (await request.get('sitemap-designers.xml')).text());
+  const xml = await (await request.get('sitemap.xml')).text();
   return [...xml.matchAll(/<loc>[^<]*?\/post-quantum-blockchains\/([^<]*)<\/loc>/g)].map((m) => m[1])
     .filter((p) => (lang === 'zh') === p.startsWith('zh/') || (lang === 'zh' && p === 'zh/'));
 };
