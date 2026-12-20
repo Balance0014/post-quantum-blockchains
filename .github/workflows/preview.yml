@@ -35,6 +35,12 @@ jobs:
         run: |
           sudo apt-get install -y --no-install-recommends pngquant
           python3 -B scripts/og_cards.py _preview/post-quantum-blockchains
+      - name: Keep the preview under Cloudflare Pages' 20,000-file limit (only the newest archived version; the live site keeps all)
+        run: |
+          d=_preview/post-quantum-blockchains/v
+          if [ -d "$d" ]; then ls "$d" | sort -V | head -n -1 | while read v; do rm -r "$d/$v"; done; fi
+          n=$(find _preview -type f | wc -l); echo "files: $n"
+          [ "$n" -lt 20000 ] || { echo "::error::preview has $n files, over the 20,000 limit"; exit 1; }
       - name: Keep the preview out of search engines
         run: |
           printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > _preview/_headers
@@ -49,6 +55,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |
+          set -o pipefail
           npx --yes wrangler@3.114.0 pages project list | grep -q "$PROJECT" || npx --yes wrangler@3.114.0 pages project create "$PROJECT" --production-branch=main
           npx --yes wrangler@3.114.0 pages deploy _preview --project-name="$PROJECT" --branch="$BRANCH" --commit-dirty=true | tee deploy.log
           alias=$(echo "$BRANCH" | tr 'A-Z' 'a-z' | sed -E 's/[^a-z0-9-]+/-/g; s/^-+|-+$//g' | cut -c1-28)

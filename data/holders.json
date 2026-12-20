@@ -6,7 +6,7 @@
    "zh": "目前还没有可以转过去的抗量子地址。现在的差别在于公钥有没有公开：1、3、bc1q 开头的地址，第一次转出前公钥不会公开；bc1p 开头的地址、已经转出过的地址和最早期的币（P2PK），公钥已经在链上（见 BIP-360 的暴露情况表）。"
   },
   "signal": {
-   "en": "Watch for BIP 363 (pull request #2407) being merged, and for code for the SHRINCS output type.",
+   "en": "Watch for BIP 363 (pull request #2407) to merge, and for SHRINCS output-type code.",
    "zh": "关注 BIP 363（PR #2407）是否合并，以及 SHRINCS 输出类型的代码。"
   },
   "action": {
@@ -586,8 +586,8 @@
  },
  "internet-computer": {
   "today": {
-   "en": "Nothing post-quantum at the protocol level: ICP accounts and neurons use elliptic-curve keys, and the network's threshold BLS signatures are not post-quantum either.",
-   "zh": "协议层没有：ICP 账户和神经元用椭圆曲线密钥，网络的门限 BLS 签名也不抗量子。"
+   "en": "ICP accounts and neurons use elliptic-curve keys, and the network's threshold BLS signatures are not post-quantum either. The ML-KEM key exchange on one subnet protects traffic between nodes, not holders' keys.",
+   "zh": "ICP 账户和神经元用椭圆曲线密钥，网络的门限 BLS 签名也不抗量子。一个子网上的 ML-KEM 密钥交换只保护节点之间的通信，不保护持币人的密钥。"
   },
   "signal": {
    "en": "A DFINITY design or NNS proposal for post-quantum user signatures or a threshold BLS replacement, or such code landing in dfinity/ic.",

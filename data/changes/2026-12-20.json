@@ -1,0 +1,31 @@
+{
+ "date": "2026-12-20",
+ "kind": "corrections",
+ "version": "0.7.24",
+ "about": "Facts changed in data on 2026-12-20, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Written by hand, not by the patrol.",
+ "title": {
+  "en": "Internet Computer: post-quantum key exchange between nodes on one subnet",
+  "zh": "互联网计算机：一个子网的节点之间用上抗量子密钥交换"
+ },
+ "chains": [
+  {
+   "chain": "internet-computer",
+   "short": {
+    "en": "ML-KEM key exchange on one subnet; stage stays 1",
+    "zh": "一个子网用上 ML-KEM 密钥交换；阶段仍为 1"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 14 Dec 2026: NNS proposal 145697 moved subnet io67a to replica 7a4b215, whose node-to-node TLS prefers the hybrid X25519MLKEM768 key exchange. Node certificates stay Ed25519; key exchange is not a signature, so the stage stays 1.",
+     "zh": "新增 2026-12-14：NNS 第 145697 号提案把子网 io67a 升级到副本版本 7a4b215，节点之间的 TLS 优先用混合 X25519MLKEM768 密钥交换。节点证书仍是 Ed25519；密钥交换不是签名，所以阶段仍为 1。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 14 Dec 2026.",
+     "zh": "现为 2026-12-14。"
+    }
+   ]
+  }
+ ]
+}

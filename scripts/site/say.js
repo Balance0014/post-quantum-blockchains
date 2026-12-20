@@ -340,7 +340,7 @@ const PQSay = (() => {
         q: z("看看每组有多大、出处在哪。", "See each set's size and its source."),
         pl: { h: z(`手里有 ${T || n} 的注意：${n} 的签名算法一共 ${k} 组参数。`, `Holding ${T || n}? ${n} lists ${k} signature parameter set${k === 1 ? "" : "s"}.`),
           m: [z(`${f.std || 0} 组是标准参数，${f.brk ? `${f.brk} 组有公开攻破` : "没找到公开攻破"}。`, `${f.std ? `${f.std} ${f.std === 1 ? "is" : "are"} standard` : "none is standard"}; ${f.brk ? `${f.brk} ${f.brk === 1 ? "has" : "have"} a published break` : "none has a published break"}.`)],
-          e: z("你的币用的是哪一组？看看明细和出处。", "Which set does your coin use? See the list and the sources.") } }; },
+          e: z("你的币用哪一组？看明细和出处。", "Which set does your coin use? See the list and sources.") } }; },
     prog: (f) => { const n = nm(f.c), T = tick(f.c), k = f.n || 0, d = f.d && f.d.length === 10 ? date(f.d) : "";
       const h = z(`${n} 的抗量子进展\n[记下了 ${k} 步]`, `${n}: [${k} dated step${k === 1 ? "" : "s"}]\ntoward quantum resistance`);
       const sub = f.d && f.d.length === 10 ? z(`最近一步：${f.d}`, `Latest step: ${f.d}`) : z("按日期记下每一步", "Each step, dated");
@@ -349,7 +349,7 @@ const PQSay = (() => {
         q: z("最近一步是什么、出处在哪。", "What the latest step was, with its source."),
         pl: { h: z(`手里有 ${T || n} 的注意：${n} 的抗量子进展记下了 ${k} 步。`, `Holding ${T || n}? ${n} has ${k} dated step${k === 1 ? "" : "s"} on quantum resistance.`),
           m: [d ? z(`最近一步记在 ${d}。`, `The latest step is dated ${d}.`) : ""].filter(Boolean),
-          e: z("你要不要动手？看看每一步和出处。", "Do you need to act? See each step and its source.") } }; },
+          e: z("要不要动手？看每一步和出处。", "Do you need to act? See each step and source.") } }; },
     bubble: (f) => ({ tone: "v", h: z(`用 ${f.name} 的\n[${f.n} 条链]`, `[${f.n} chains]\nuse ${f.name}`),
       sub: z("点开看是哪几条", "Open the list to see which ones"),
       fig: { k: "bubble", ids: f.ids || [], n: f.n, name: f.name },
@@ -437,7 +437,7 @@ const PQSay = (() => {
     /* the reason comes from data/attention/events.json (the events of the peak week, a "share" phrase each), said as what happened that week */
     if (f.ev && f.ev.length) return { h: hook, m: [f.p < 0 && f.pv ? z(`前一周更猛，有 ${f.pv} 条：${f.ev.join("，")}。`, `The week before hit ${f.pv}, as ${f.ev.join(" and ")}.`) : z(`这一周：${f.ev.join("，")}。`, `That week: ${f.ev.join(" and ")}.`)],
       e: z("这和你的币有关吗？看看每个高峰背后发生了什么。", "Does it affect your coin? See what was behind each peak.") };
-    return { h: hook, m: f.p == null ? [] : [f.p < 0 ? z(`前一周还要多 ${Math.round(100 / (100 + f.p) * 100 - 100)}%。`, `The week before was ${Math.round(100 / (100 + f.p) * 100 - 100)}% higher.`) : z(`比前一周多 ${f.p}%。`, `That is ${f.p}% more than the week before.`)], e: z("每次高峰是什么引起的？看看每一天的走势。", "What set off each peak? See the day-by-day trend.") };
+    return { h: hook, m: f.p == null ? [] : [f.p < 0 ? z(`前一周还要多 ${Math.round(100 / (100 + (f.pe ?? f.p)) * 100 - 100)}%。`, `The week before was ${Math.round(100 / (100 + (f.pe ?? f.p)) * 100 - 100)}% higher.`) : z(`比前一周多 ${f.p}%。`, `That is ${f.p}% more than the week before.`)], e: z("每次高峰是什么引起的？看看每一天的走势。", "What set off each peak? See the day-by-day trend.") };
   });
   /* the government deadline: the date, who set it and whom it covers; then where the chains stand against it */
   withPl("of", (f) => ({ h: z(`美国政府定了期限：${f.y} 年后，自己的系统停用现有这类签名。`, `The US government has set a date: after ${f.y}, its own systems stop allowing today's signatures.`),

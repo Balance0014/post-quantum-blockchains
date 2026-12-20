@@ -414,7 +414,7 @@ KIND_ZH = {
 }
 
 TEXT = {
-    'en': {'brand': 'Post-Quantum Blockchains', 'title_tail': ' · Post-Quantum Blockchains', 'other_lang': '中文', 'other_lang_label': '切换到中文', 'skip': 'Skip to content', 'gh': 'Data on GitHub', 'check': 'Find a coin…', 'menu': 'Menu', 'theme': 'Switch to light mode', 'og_locale': 'en_US',
+    'en': {'brand': 'Post-Quantum Blockchains', 'title_tail': ' · Post-Quantum Blockchains', 'other_lang': '中文', 'other_lang_label': '切换到中文', 'skip': 'Skip to content', 'gh': 'Data on GitHub', 'star': 'Star', 'star_t': 'Follow updates: star the project on GitHub', 'check': 'Find a coin…', 'menu': 'Menu', 'theme': 'Switch to light mode', 'og_locale': 'en_US',
            'home_title': 'Which Blockchains Are Quantum-Resistant? {live} of {total} on Mainnet',
            'home_desc': '{live} of {total} blockchains let holders use post-quantum signatures on mainnet today: {default} by default, {optin} as an opt-in. Each chain is rated 0 to 5, with sources.',
            'chain_title': 'Is {name}{sp}quantum-resistant? Stage {stage}, {stage_name} · {date}',
@@ -445,7 +445,7 @@ TEXT = {
            'dz_title_t': 'Post-quantum signatures: which are standards, which chains use them · Post-Quantum Blockchains',
            'dzp_title_t': lambda n: f'{n}: NIST post-quantum signature submissions and the chains using them · Post-Quantum Blockchains',
            'of_title_t': 'Government deadlines · Post-Quantum Blockchains'},
-    'zh': {'brand': '抗量子区块链进度表', 'title_tail': ' · 抗量子区块链进度表', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'check': '查一个币…', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
+    'zh': {'brand': '抗量子区块链进度表', 'title_tail': ' · 抗量子区块链进度表', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'star': '点星', 'star_t': '在 GitHub 点星，关注更新', 'check': '查一个币…', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
            'home_title': '哪些区块链抗量子？{total} 条链中 {live} 条主网可用抗量子签名',
            'home_desc': '{total} 条区块链中，{live} 条已能在主网用抗量子签名：{default} 条默认使用，{optin} 条可选。每条按阶段 0 到 5 评定，逐条附出处。',
            'chain_title': '{name}{sp}能抗量子吗？阶段 {stage}：{stage_name} · {date} 核对',
@@ -2584,17 +2584,18 @@ def home_answer(views, head, asof, lang):
     same = len(big) == 2 and big[0]['stage'] == big[1]['stage'] and big[0]['stage'] <= 2
     st = big[0]['stage']
     if zh:
-        tail = (f'{nm(big[0])}和{nm(big[1])}都在阶段 {st}（{label(st)}），主网还没有。' if same else
+        tail = (f'{nm(big[0])}、{nm(big[1])}：阶段 {st}（{label(st)}），主网未上线。' if same else
                 '；'.join(f'{nm(x)}在阶段 {x["stage"]}（{label(x["stage"])}）' for x in big) + '。')
-        lines = [f'{n} 条链里，{use} 条的主网能用抗量子签名。', f'{d} 条默认使用，{o} 条要自己选用。']
-        lines += [f'还在用传统签名的 {top} 条主流链里，有 {k} 条能用：', names] if names else [f'还在用传统签名的 {top} 条主流链里，还没有一条能用。']
+        lines = [f'还在用传统签名的 {top} 条主流链里，{k} 条的主网能用抗量子签名：', names] if names else [f'还在用传统签名的 {top} 条主流链里，还没有一条的主网能用抗量子签名。']
+        lines += [f'全部 {n} 条链里共 {use} 条：{d} 条默认，{o} 条自选。']
         return '哪些区块链抗量子？', lines + [tail, {'small': f'数据截至 {asof}。'}]
-    tail = (f'{nm(big[0])} and {nm(big[1])} are both at stage {st} ({label(st)}), with nothing live on mainnet.' if same else
-            '; '.join(f'{nm(x)} is at stage {x["stage"]} ({label(x["stage"])})' for x in big) + '.')
-    lines = [f'{use} of {n} chains let holders use post-quantum signatures on mainnet.',
-             f'{d} {"uses" if d == 1 else "use"} them by default; {o} {"offers" if o == 1 else "offer"} them as an opt-in.']
-    lines += [f'Of the {top} major chains still on classical signatures, {k} {"offers" if k == 1 else "offer"} them:', names] if names else \
-             [f'None of the {top} major chains still on classical signatures offers them.']
+    tail = (f'{nm(big[0])} and {nm(big[1])}: stage {st} ({label(st)}), nothing live on mainnet.' if same else
+            '; '.join(f'{nm(x)}: stage {x["stage"]} ({label(x["stage"])})' for x in big) + '.')
+    # 0.7.24 (设计走查 P0-2): the answer opens with the hero's own figure (k of the top major chains) and gives the all-chains count
+    # second, so the page does not lead with two denominators
+    lines = [f'Of the {top} major chains still on classical signatures, {k} {"offers" if k == 1 else "offer"} post-quantum signatures on mainnet:', names] if names else \
+            [f'None of the {top} major chains still on classical signatures offers post-quantum signatures on mainnet.']
+    lines += [f'Counting all {n} chains, {use} {"does" if use == 1 else "do"}: {d} by default, {o} opt-in.']
     return 'Which blockchains are quantum-resistant?', lines + [tail, {'small': f'Data as of {say_date(asof, lang)}.'}]
 
 
@@ -2615,25 +2616,31 @@ def safe_answer(v, nm, lang):
     if zh:
         n = f'{nm}{sp}'
         stage = f'阶段 {s}（{label}）'
-        first = (f'{n}主网还没有抗量子签名，目前没有查到公开计划。' if s == 0 else f'{n}主网还没有抗量子签名，目前处于{stage}。' if s < 3 else
-                 f'{n}的抗量子签名目前只在公共测试网上，主网还没有，处于{stage}。' if s == 3 else
-                 f'{n}主网上持币人可以自己选用抗量子签名，处于{stage}。' if s == 4 else f'{n}主网默认使用抗量子签名，处于{stage}。')
+        first = (f'{n}主网还没有抗量子签名，没有查到公开计划。' if s == 0 else f'{n}主网还没有抗量子签名，处于{stage}。' if s < 3 else
+                 f'{n}的抗量子签名只在公共测试网上，主网还没有，处于{stage}。' if s == 3 else
+                 f'{n}主网上持币人可以自选抗量子签名，处于{stage}。' if s == 4 else f'{n}主网默认使用抗量子签名，处于{stage}。')
         lines = []
         for x in [first]:
             while len(x) > LINE_MAX['zh'] and '，' in x[:-1]:  # a long name: split at the last comma that leaves a first line that fits
                 i = max((i for i, ch in enumerate(x) if ch == '，' and i < LINE_MAX['zh']), default=x.index('，'))
                 lines.append(x[:i] + '。'); x = x[i + 1:]
             lines.append(x)
-        return f'{n}量子安全吗？', lines + ['这里只记录已经上线的内容，不作评级。']
+        return f'{n}量子安全吗？', lines + ['只记录已上线的内容，不作评级。']
     ps = nm + "'s"
-    first = (f'No post-quantum signature is live on {ps} mainnet yet.' if s < 3 else
-             f'Post-quantum signatures are live on {ps} public testnet, not yet on mainnet.' if s == 3 else
-             f'Holders can use post-quantum signatures on {ps} mainnet, as an opt-in.' if s == 4 else
-             f'Post-quantum signatures are the default on {ps} mainnet.')
+    # 0.7.24 (文字减法 #1): the fact and its stage in one line, then the record-not-rating line; the page's top answer says the rest
+    st = f' (stage {s}, {label})'
+    first = (f'No post-quantum signature on {ps} mainnet yet; no public plan found.' if s == 0 else
+             f'No post-quantum signature on {ps} mainnet yet{st}.' if s < 3 else
+             f'Post-quantum signatures are on {ps} public testnet, not mainnet{st}.' if s == 3 else
+             f'Holders can opt in to post-quantum signatures on {ps} mainnet{st}.' if s == 4 else
+             f'Post-quantum signatures are the default on {ps} mainnet{st}.')
     if len(first) > LINE_MAX['en']:
-        first = first.replace(', as an opt-in', '').replace(' public testnet,', ' testnet,')
-    second = ('No public plan has been found.' if s == 0 else f'The work is at stage {s} ({label}).' if s < 5 and s != 4 else f'That is stage {s} ({label}).')
-    return (f'Is {nm} quantum safe?' if len(nm) < 19 else f'{nm}: is it quantum safe?'), [first, second, "This page records what is live; it isn't a security rating."]
+        first = first.replace(' public testnet,', ' testnet,')
+    if len(first) > LINE_MAX['en']:
+        first = first.replace(f'{st}.', '.'); lines = [first, f'That is stage {s} ({label}).']
+    else:
+        lines = [first]
+    return (f'Is {nm} quantum safe?' if len(nm) < 19 else f'{nm}: is it quantum safe?'), lines + ['A record of what is live, not a security rating.']
 
 
 def home_faq_ld(q, a, asof, url, lang):
@@ -3186,7 +3193,7 @@ def main():
             'canonical': ORIGIN + path_for(lang, rel), 'url_en': ORIGIN + path_for('en', rel), 'url_zh': ORIGIN + path_for('zh', rel),
             'brand': esc(t['brand']), 'og_locale': t['og_locale'], 'base': base, 'v': version, 'home': path_for(lang, ''),
             'alt': d['alt'], 'alt_lang': 'zh-Hans' if other == 'zh' else 'en', 'other_lang': t['other_lang'],
-            'other_lang_label': t['other_lang_label'], 'skip': esc(t['skip']), 'repo': REPO, 'gh': esc(t['gh']), 'check': esc(t['check']), 'gh_cls': ' gh-home' if rel == '' else '', 'menu': esc(t['menu']),
+            'other_lang_label': t['other_lang_label'], 'skip': esc(t['skip']), 'repo': REPO, 'gh': esc(t['gh']), 'star': esc(t['star']), 'star_t': esc(t['star_t']), 'check': esc(t['check']), 'gh_cls': ' gh-home' if rel == '' else '', 'menu': esc(t['menu']),
             'logo': LOGO_SVG, 'theme_label': esc(t['theme']),
             'feed': ORIGIN + path_for(lang, 'changes/') + 'feed.xml', 'llms': ORIGIN + base + ('zh/' if lang == 'zh' else '') + 'llms.txt', 'feed_title': esc(t['feed_title']),
             'nav': r['nav'], 'mnav': r['mnav'], 'app': r['app'], 'foot': r['foot'],  'data': script_json(d),

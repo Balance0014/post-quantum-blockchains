@@ -10,13 +10,14 @@ test.describe('Motion', () => {
     for (const t of tiles) expect(t, 'no zero placeholder').not.toMatch(/^[#+−-]?0(\.0+)?[%×]?$/);
   });
 
-  test('numbers count up to the same final text, within a second, without the tile growing', async ({ page, u }) => {
+  test('numbers show their final text from the start (0.7.24: no count-up), without the tile growing', async ({ page, u }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     const html = await (await page.request.get(u('attention/'))).text();
     const final = html.match(/<div class="card"><b>(.*?)<\/b>/)[1].trim();
     await page.goto(u('attention/'));
     const b = page.locator('.att-stats .card > b').first();
     const h0 = await page.locator('.att-stats .card').first().evaluate((e) => e.getBoundingClientRect().height);
+    expect((await b.textContent()).trim(), 'the final number at once').toBe(final);
     await page.waitForTimeout(1300);
     expect((await b.textContent()).trim()).toBe(final);
     expect(await page.locator('.att-stats .card').first().evaluate((e) => e.getBoundingClientRect().height)).toBe(h0);

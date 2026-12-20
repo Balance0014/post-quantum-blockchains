@@ -408,8 +408,9 @@ def _facts(lang, rel, d, ctx):
         # the 52 full weeks before, then the last 7 days: the bars the headline's "times the average week" compares
         weeks = [w[1] + w[2] + w[3] for w in ctx['att']['weeks'] if w[5] and not w[6] and a['base_from'] <= w[0] <= a['base_to']][-52:]
         x = a['vs_52w_avg_x']
-        # 0.7.14: one decimal, never rounded up to a whole number (4.51 is "4.5", not "5"); and the change on the 7 days before, as the page's headline gives it
-        return dict({'t': 'att', 'a': short_n(a['all'], lang), 'm': f'{x:.1f}'.rstrip('0').rstrip('.'), 'p': round(a['vs_prev7_pct'])}, **peak_reason(ctx['att'], lang)), {'w': weeks + [a['all']]}
+        # 0.7.24: the multiple as the page gives it (3.15, not 3.1: one decimal rounded the page's figure); the change on the 7 days before
+        # rounded as the page shows it (p), and exact (pe) for the week before's lead, which is worked out from it
+        return dict({'t': 'att', 'a': short_n(a['all'], lang), 'm': f'{x:g}', 'p': round(a['vs_prev7_pct']), 'pe': a['vs_prev7_pct']}, **peak_reason(ctx['att'], lang)), {'w': weeks + [a['all']]}
     if page == 'archive':
         return {'t': 'archive', 'v': d['arch']['version']}, {}
     if page == 'prose':
