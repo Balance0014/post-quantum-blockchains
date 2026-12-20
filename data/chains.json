@@ -11549,8 +11549,8 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "The only related step we found is a 2021 NNS motion that set a research goal; it carries no design, no dates and no code.",
-    "zh": "我们找到的相关动作只有 2021 年的一项 NNS 动议，只定了研究方向，没有方案、日期和代码。"
+    "en": "Besides a 2021 NNS research motion, the one shipped step is hybrid ML-KEM key exchange between nodes on a mainnet subnet (December 2026). It encrypts traffic; it is not a post-quantum signature.",
+    "zh": "除了 2021 年的一项 NNS 研究动议，已上线的只有一步：2026 年 12 月起，一个主网子网的节点之间用混合 ML-KEM 密钥交换。它加密流量，不是抗量子签名。"
    },
    "four": {
     "today": {
@@ -11558,8 +11558,8 @@
      "zh": "ICP 账户和神经元由椭圆曲线密钥控制，网络用门限 BLS 签名认证状态，两者都不抗量子。"
     },
     "watch": {
-     "en": "The only related step we found is a 2021 NNS motion that set a research goal; it carries no design, no dates and no code.",
-     "zh": "我们找到的相关动作只有 2021 年的一项 NNS 动议，只定了研究方向，没有方案、日期和代码。"
+     "en": "Besides a 2021 NNS research motion, the one shipped step is hybrid ML-KEM key exchange between nodes on a mainnet subnet (December 2026). It encrypts traffic; it is not a post-quantum signature.",
+     "zh": "除了 2021 年的一项 NNS 研究动议，已上线的只有一步：2026 年 12 月起，一个主网子网的节点之间用混合 ML-KEM 密钥交换。它加密流量，不是抗量子签名。"
     },
     "can": {
      "en": "Nothing post-quantum at the protocol level.",
@@ -11571,13 +11571,13 @@
     }
    },
    "stage_basis": {
-    "en": "NNS motion 35660 adopted post-quantum security as a long-term research goal in 2021, but as of 2026-11-27 no post-quantum code or proposal was found in dfinity/ic.",
-    "zh": "NNS 第 35660 号动议在 2021 年把抗量子列为长期研究目标；截至 2026-11-27 未在 dfinity/ic 中找到抗量子代码或提案。"
+    "en": "NNS motion 35660 set post-quantum security as a research goal in 2021; as of 2026-12-20 dfinity/ic has no post-quantum signature code or proposal.",
+    "zh": "NNS 第 35660 号动议在 2021 年把抗量子列为研究目标；截至 2026-12-20，dfinity/ic 没有抗量子签名代码或提案。"
    },
    "latest_step": {
-    "date": "2021-12-21",
-    "text": "NNS motion 35660 \"Long Term R&D: PQ Security\" adopted: objective \"make the IC secure against quantum-capable attackers\", led by Jens Groth and Andrea Cerulli.",
-    "zh": "NNS 动议 35660「长期研发：抗量子安全」获通过：目标是让 IC 能抵御具备量子能力的攻击者，由 Jens Groth 和 Andrea Cerulli 牵头。"
+    "date": "2026-12-14",
+    "text": "NNS proposal 145697 executed: subnet io67a moved to replica 7a4b215, a build that turns on the rustls prefer-post-quantum feature, so node-to-node TLS prefers the hybrid X25519MLKEM768 (ML-KEM) key exchange. Node certificates stay Ed25519; no signature changes.",
+    "zh": "NNS 第 145697 号提案已执行：子网 io67a 升级到副本版本 7a4b215，该版本开启 rustls 的 prefer-post-quantum 功能，节点之间的 TLS 优先用混合 X25519MLKEM768（ML-KEM）密钥交换。节点证书仍是 Ed25519，签名没有变化。"
    },
    "milestones": [
     {
@@ -11591,6 +11591,24 @@
       "zh": "动议已通过（研究目标，无方案和日期）"
      },
      "source_url": "https://dashboard.internetcomputer.org/proposal/35660",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-12-14",
+     "type": "code",
+     "grade": "primary",
+     "name": "NNS proposal 145697 executed: subnet io67a moved to replica 7a4b215, a build that turns on the rustls prefer-post-quantum feature, so node-to-node TLS prefers the hybrid X25519MLKEM768 (ML-KEM) key exchange. Node certificates stay Ed25519; no signature changes.",
+     "zh": "NNS 第 145697 号提案已执行：子网 io67a 升级到副本版本 7a4b215，该版本开启 rustls 的 prefer-post-quantum 功能，节点之间的 TLS 优先用混合 X25519MLKEM768（ML-KEM）密钥交换。节点证书仍是 Ed25519，签名没有变化。",
+     "status": {
+      "en": "Live on one mainnet subnet; key exchange only, signatures unchanged",
+      "zh": "已在一个主网子网上线；仅密钥交换，签名未变"
+     },
+     "source_url": "https://dashboard.internetcomputer.org/proposal/145697",
+     "extra_sources": [
+      "https://dashboard.internetcomputer.org/proposal/145687",
+      "https://github.com/dfinity/ic/pull/12420"
+     ],
      "verified": true,
      "progress": false
     }
@@ -11712,7 +11730,7 @@
      "dfinity/internet-identity"
     ]
    },
-   "last_reviewed": "2026-12-09",
+   "last_reviewed": "2026-12-20",
    "checks": [
     {
      "date": "2026-11-27",
