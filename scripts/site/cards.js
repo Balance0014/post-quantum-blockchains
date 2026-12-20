@@ -428,8 +428,7 @@
       const hs = (m, px) => ({ wt: en ? 700 : 900, px, sp: en ? -px * 0.025 : 0, fill: m === "[" ? col : C.ink, keep: m === "[" });
       const h = fitText(x, o.h, CW, [48, 44, 40, 36], en ? 1.1 : 1.24, 3, 130, hs);
       if (!h) CUTS.push(PQSay.plain(o.h)); else { drawLines(x, h.ls, pad, y + h.px * 0.9, h.lh); y += h.h + 10; }
-      const sub = Array.isArray(o.sub) ? o.sub[0] : o.sub;
-      if (sub) { fnt(x, 500, 28); x.fillStyle = C.ink2; const ls = wrap(x, PQSay.plain(sub), CW); ls.slice(0, 2).forEach((l, i) => text(x, l, pad, y + 28 + i * 36)); y += Math.min(ls.length, 2) * 36 + 8; }
+
     }
     const tiles = R.kind === "sigs"
       ? [[String(R.n || (R.rows || []).length), en ? "parameter sets" : "组参数"], [String(R.std || 0), en ? "standard" : "标准参数"], [String(R.brk || 0), en ? "published breaks" : "公开攻破"]]
@@ -442,21 +441,47 @@
     });
     y += th + 20;
     const scrub = (s) => String(s || "").replace(/抗量子安全/g, "抗量子").replace(/原生抗量子/g, "抗量子").replace(/阶段\s*\d/g, "").replace(/\bstages?\s*\d\b/gi, "").replace(/\bmainnet default\b/gi, "default").replace(/\bpost-quantum native\b/gi, "post-quantum").replace(/\b(?:safe|secure)\b/gi, "").replace(/安全/g, "").replace(/\s{2,}/g, " ").trim();
-    const bottom = H - 100, rows = (R.rows || []).map(([a, b, d]) => [scrub(a), scrub(b), scrub(d)]), room = Math.max(80, bottom - y);
-    const show = Math.max(1, Math.min(rows.length, 5, Math.floor(room / 52)));
-    const rh = Math.max(52, Math.floor((room - (show < rows.length ? 28 : 0)) / show));
-    for (let i = 0; i < show; i++) {
-      const [a, b, d] = rows[i], Y = y + i * rh, boxH = rh - 10;
-      x.fillStyle = i % 2 ? C.dark : C.tile; rr(x, pad, Y, CW, boxH, 10); x.fill();
-      fnt(x, 700, 24); x.fillStyle = C.ink; const left = wrap(x, a, CW * 0.46).slice(0, boxH > 70 ? 2 : 1);
-      fnt(x, 500, 24); const mid = wrap(x, b, CW * 0.32).slice(0, boxH > 70 ? 2 : 1);
-      const lines = Math.max(left.length, mid.length), ty0 = Y + Math.round((boxH - lines * 28) / 2) + 22;
-      fnt(x, 700, 24); x.fillStyle = C.ink; left.forEach((l, k) => text(x, l, pad + 18, ty0 + k * 28));
-      fnt(x, 500, 24); x.fillStyle = C.ink2; mid.forEach((l, k) => text(x, l, pad + CW * 0.48, ty0 + k * 28));
-      if (d) { fnt(x, 500, 24); x.fillStyle = C.label; x.textAlign = "right"; text(x, d, pad + CW - 18, ty0); x.textAlign = "left"; }
+    const bottom = H - 100, room = bottom - y;
+    const midStart = R.kind === "prog" ? 0.23 : 0.47;
+    const rows = (R.rows || []).slice(0, 5).map(([a, b, d]) => {
+      fnt(x, 700, 24); const left = wrap(x, scrub(a), CW * (midStart - 0.03));
+      fnt(x, 500, 24); const mid = wrap(x, scrub(b), CW * (0.77 - midStart));
+      const host = scrub(d), hostWidth = CW * 0.20;
+      const right = x.measureText(host).width <= hostWidth ? host : (host ? (en ? "Source on page" : "出处见原页") : "");
+      return { left, mid, right, min: Math.max(52, Math.max(left.length, mid.length) * 28 + 22) };
+    });
+    const count = (R.rows || []).length;
+    const visible = [];
+    let used = 0;
+    for (const row of rows) {
+      const reserve = visible.length + 1 < count ? 28 : 0;
+      if (used + row.min + reserve > room) break;
+      visible.push(row); used += row.min;
     }
-    if (show < rows.length) { fnt(x, 500, 24); x.fillStyle = C.label; text(x, en ? `and ${rows.length - show} more` : `另有 ${rows.length - show} 条`, pad, y + show * rh + 18); }
-    if (!rows.length) CUTS.push("rows: nothing fits");
+    if (!visible.length && rows.length) {
+      const first = rows[0];
+      const label = R.kind === "prog" ? (en ? "Read this milestone" : "查看这条进展") : (en ? "See the full parameter details" : "查看完整签名参数");
+      const min = 80;
+      visible.push({ left: first.left.length <= 2 ? first.left : [], mid: [label], right: first.right, min });
+      used = min;
+    }
+    const overflow = count - visible.length;
+    const extra = visible.length ? Math.max(0, Math.floor((room - used - (overflow ? 28 : 0)) / visible.length)) : 0;
+    visible.forEach(({ left, mid, right, min }, i) => {
+      const rh = min + extra, boxH = rh - 10;
+      x.fillStyle = i % 2 ? C.dark : C.tile; rr(x, pad, y, CW, boxH, 10); x.fill();
+      const lines = Math.max(left.length, mid.length), ty = y + Math.round((boxH - lines * 28) / 2) + 22;
+      fnt(x, 700, 24); x.fillStyle = C.ink; left.forEach((l, k) => text(x, l, pad + 18, ty + k * 28));
+      fnt(x, 500, 24); x.fillStyle = C.ink2; mid.forEach((l, k) => text(x, l, pad + CW * midStart, ty + k * 28));
+      if (right) { fnt(x, 500, 24); x.fillStyle = C.label; x.textAlign = "right"; text(x, right, pad + CW - 18, ty); x.textAlign = "left"; }
+      y += rh;
+    });
+    if (overflow) {
+      fnt(x, 500, 24); x.fillStyle = C.label;
+      const more = visible.length ? (en ? `See ${overflow} more on the page` : `另有 ${overflow} 条，见页面明细`) : (en ? "Read the entries and their sources on the page" : "查看完整记录和出处");
+      text(x, more, pad, y + 20);
+    }
+    if (!count) CUTS.push("rows: nothing fits");
   }
   function markCard(x, W, H) {
     x.save(); x.globalAlpha = 0.06; x.fillStyle = "#ffffff"; x.textAlign = "center"; x.textBaseline = "middle";
