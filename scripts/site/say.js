@@ -340,7 +340,7 @@ const PQSay = (() => {
         q: z("看看每组有多大、出处在哪。", "See each set's size and its source."),
         pl: { h: z(`手里有 ${T || n} 的注意：${n} 的签名算法一共 ${k} 组参数。`, `Holding ${T || n}? ${n} lists ${k} signature parameter set${k === 1 ? "" : "s"}.`),
           m: [z(`${f.std || 0} 组是标准参数，${f.brk ? `${f.brk} 组有公开攻破` : "没找到公开攻破"}。`, `${f.std ? `${f.std} ${f.std === 1 ? "is" : "are"} standard` : "none is standard"}; ${f.brk ? `${f.brk} ${f.brk === 1 ? "has" : "have"} a published break` : "none has a published break"}.`)],
-          e: z("你的币用的是哪一组？看看明细和出处。", "Which set does your coin use? See the list and the sources.") } }; },
+          e: z("你的币用哪一组？看明细和出处。", "Which set does your coin use? See the list and sources.") } }; },
     prog: (f) => { const n = nm(f.c), T = tick(f.c), k = f.n || 0, d = f.d && f.d.length === 10 ? date(f.d) : "";
       const h = z(`${n} 的抗量子进展\n[记下了 ${k} 步]`, `${n}: [${k} dated step${k === 1 ? "" : "s"}]\ntoward quantum resistance`);
       const sub = f.d && f.d.length === 10 ? z(`最近一步：${f.d}`, `Latest step: ${f.d}`) : z("按日期记下每一步", "Each step, dated");
@@ -349,7 +349,7 @@ const PQSay = (() => {
         q: z("最近一步是什么、出处在哪。", "What the latest step was, with its source."),
         pl: { h: z(`手里有 ${T || n} 的注意：${n} 的抗量子进展记下了 ${k} 步。`, `Holding ${T || n}? ${n} has ${k} dated step${k === 1 ? "" : "s"} on quantum resistance.`),
           m: [d ? z(`最近一步记在 ${d}。`, `The latest step is dated ${d}.`) : ""].filter(Boolean),
-          e: z("你要不要动手？看看每一步和出处。", "Do you need to act? See each step and its source.") } }; },
+          e: z("要不要动手？看每一步和出处。", "Do you need to act? See each step and source.") } }; },
     bubble: (f) => ({ tone: "v", h: z(`用 ${f.name} 的\n[${f.n} 条链]`, `[${f.n} chains]\nuse ${f.name}`),
       sub: z("点开看是哪几条", "Open the list to see which ones"),
       fig: { k: "bubble", ids: f.ids || [], n: f.n, name: f.name },

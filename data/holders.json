@@ -6,7 +6,7 @@
    "zh": "目前还没有可以转过去的抗量子地址。现在的差别在于公钥有没有公开：1、3、bc1q 开头的地址，第一次转出前公钥不会公开；bc1p 开头的地址、已经转出过的地址和最早期的币（P2PK），公钥已经在链上（见 BIP-360 的暴露情况表）。"
   },
   "signal": {
-   "en": "Watch for BIP 363 (pull request #2407) being merged, and for code for the SHRINCS output type.",
+   "en": "Watch for BIP 363 (pull request #2407) to merge, and for SHRINCS output-type code.",
    "zh": "关注 BIP 363（PR #2407）是否合并，以及 SHRINCS 输出类型的代码。"
   },
   "action": {
