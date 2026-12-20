@@ -21,6 +21,12 @@ class ScatterData(unittest.TestCase):
         cls.chains = json.loads((ROOT / 'data' / 'chains.json').read_text(encoding='utf-8'))['chains']
         cls.payload = sig_scatter.payload()
 
+    def test_share_count_only_includes_chains_with_a_point(self):
+        chart = self.payload
+        shown = {cid for point in chart['points'] for bag in point['chains'].values() for cid in bag}
+        self.assertEqual(chart['n_plotted'], len(shown))
+        self.assertLessEqual(chart['n_plotted'], chart['n'])
+
     def test_sizes_are_positive_and_unique(self):
         ids = [p['id'] for p in self.sizes['parameters']]
         self.assertEqual(len(ids), len(set(ids)))

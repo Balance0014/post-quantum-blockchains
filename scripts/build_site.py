@@ -3278,7 +3278,7 @@ def main():
             desc = ('每组参数的公钥和签名字节数，画在一张图上。' if lang == 'zh' else 'Public-key and signature sizes of each parameter set, on one chart.')
             write_share(lang, rel, title, desc, 'designers/', f"og/{lang}/{S.og_rel(rel)}", '#sig-sizes', desc)
             share_jobs.append({'lang': lang, 'rel': rel, 'file': f"og/{lang}/{S.og_rel(rel)}",
-                               'job': {'kind': 'scatter', 'size': 'og', 'path': rel, 'f': {'t': 'scatter', 'n': scatter['n'], 'pts': S.scatter_pts(scatter)}}})
+                               'job': {'kind': 'scatter', 'size': 'og', 'path': rel, 'f': {'t': 'scatter', 'n': scatter['n_plotted'], 'pts': S.scatter_pts(scatter)}}})
     og_jobs += share_jobs
     og_files = {j['file'] for j in og_jobs}
     og_copies = OGP.copies(OGP.load(), {f for f in og_files if not f.startswith('flash/')})

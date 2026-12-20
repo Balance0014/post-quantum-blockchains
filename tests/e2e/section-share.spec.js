@@ -2,7 +2,7 @@
 // drawn in the browser (cards.js, job.rows); they sit beside the section title, also on a phone
 const { test, expect } = require('./helpers');
 
-for (const [chain, sections] of [['raqcoin', ['d-sigs', 'd-prog']], ['ethereum', ['d-prog']]]) {
+for (const [chain, sections] of [['raqcoin', ['d-sigs', 'd-prog']], ['ethereum', ['d-prog']], ['nexus', ['d-prog']]]) {
   test(`${chain}: each section has its own Share button, the image draws without errors and the anchor lands`, async ({ page, u, phone }) => {
     const errors = [];
     page.on('pageerror', (e) => errors.push(String(e)));
@@ -27,8 +27,10 @@ for (const [chain, sections] of [['raqcoin', ['d-sigs', 'd-prog']], ['ethereum',
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
     expect(errors).toEqual([]);
     for (const id of sections) {
-      await page.goto(u(`chains/${chain}/`) + '#' + id);
-      await expect.poll(() => page.evaluate((i) => { const r = document.getElementById(i).getBoundingClientRect(); return r.top >= -5 && r.top < innerHeight; }, id)).toBe(true);
+      const slug = id === 'd-sigs' ? 'sigs' : 'progress';
+      await page.goto(u(`chains/${chain}/share/${slug}/`));
+      await expect(page).toHaveURL(new RegExp(`chains/${chain}/#${id}$`));
+      await expect.poll(() => page.evaluate((i) => { const r = document.getElementById(i).getBoundingClientRect(); const nav = document.querySelector(".dtoc"); const menuBottom = nav && getComputedStyle(nav).position === "sticky" && innerWidth < 1100 ? nav.getBoundingClientRect().bottom : 0; return r.top >= menuBottom - 5 && r.top < innerHeight; }, id)).toBe(true);
     }
   });
 }
