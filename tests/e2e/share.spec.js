@@ -32,7 +32,7 @@ const sayFaults = (t, zh) => [
 
 // the panel's rows in order: the image, the platform row, the action row (copy link, save image, change style), then everything else
 // (the title row of the phone sheet and the one-line note for browsers that cannot download are not rows of their own)
-const rowOrder = (pop) => pop.evaluate((p) => [...p.children].filter((r) => !r.matches('.sp-top, .sp-hold, .sp-xnote')).map((r) => r.classList.contains('sp-img') ? 'img' : r.classList.contains('sp-net') ? 'net' : r.classList.contains('sp-act') ? 'act' : 'other'));
+const rowOrder = (pop) => pop.evaluate((p) => [...p.children].filter((r) => !r.matches('.sp-top, .sp-hold')).map((r) => r.classList.contains('sp-img') ? 'img' : r.classList.contains('sp-net') ? 'net' : r.classList.contains('sp-act') ? 'act' : 'other'));
 
 test.describe('Share', () => {
   for (const p of MAIN) {
@@ -44,6 +44,7 @@ test.describe('Share', () => {
       const b = page.locator(p.startsWith('chains/') ? '.dhead .share-b' : p === '' ? '.hero > .pg-share .share-b' : 'h1 + .pg-share .share-b, h1 + :is(p.lede, p.vw-d, p[data-desc]) + .pg-share .share-b');
       await expect(b).toHaveCount(1);
       await expect(b).toHaveText(lang === 'zh' ? '分享' : 'Share');
+      // 0.7.24: no hint written for technical readers in the panel
       await b.click();
       const pop = page.locator(`#${await b.getAttribute('aria-controls')}`);
       await expect(pop).toBeVisible();
@@ -65,11 +66,6 @@ test.describe('Share', () => {
       }
       await expect(pop.locator('[data-shu]')).toHaveAttribute('data-shu', canon);
       await expect(pop.locator('[data-cpl]')).toBeVisible();
-      // X's composer does not show the link image before posting: one short line says so (about X only), under the platform row
-      await expect(pop.locator('.sp-xnote')).toHaveCount(1);
-      await expect(pop.locator('.sp-xnote')).toHaveText(lang === 'zh' ? 'X 的发帖框没出图？关掉再点一次 X：新页面第一次分享时，X 要先抓取。' : 'No image in the X box? Close it and press X again: X fetches a page the first time it is shared.');
-      await expect(pop.locator('.sp-xnote')).toBeVisible();
-      expect(await pop.evaluate((p) => p.querySelector('.sp-net').nextElementSibling.classList.contains('sp-xnote')), 'the line sits right under the platform row').toBe(true);
     });
   }
 

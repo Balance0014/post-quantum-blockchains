@@ -2208,8 +2208,8 @@
      "date": "2026-12-17",
      "type": "proposal",
      "grade": "primary",
-     "name": "SIMD-0759 merged as Idea; it names ML-DSA-44 and has no feature gate.",
-     "zh": "SIMD-0759以Idea合并，ML-DSA-44。",
+     "name": "SIMD-0759 merged as Idea, with no feature gate.",
+     "zh": "SIMD-0759 以 Idea 合并，无功能开关。",
      "status": {
       "en": "Merged; status Idea",
       "zh": "已合并；状态 Idea"

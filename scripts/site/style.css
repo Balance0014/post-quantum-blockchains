@@ -1142,8 +1142,11 @@ footer.site{contain-intrinsic-size:auto 280px}
 .sigsz{margin:var(--sp-8) 0;padding:var(--sp-4);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
 .sigsz-h{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:flex-start;justify-content:space-between}
 .sigsz-h h2{margin:0;font-size:var(--t-xl)}
-.sigsz-tog{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin:var(--sp-3) 0 var(--sp-2)}
-.sigsz-tog .btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+/* 0.7.24: one segmented control, both halves on one line, as a mode switch looks in a mature product */
+.sigsz-tog{display:inline-flex;gap:0;margin:var(--sp-3) 0 var(--sp-2);padding:3px;border-radius:999px;background:var(--sunk);box-shadow:inset 0 0 0 1px var(--line)}
+.sigsz-tog .btn{border:0;border-radius:999px;background:none;min-height:36px;padding-inline:14px;white-space:nowrap;color:var(--ink-2)}
+.sigsz-tog .btn[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.25),inset 0 0 0 1px var(--line-2)}
+.sigsz-num{margin:0 0 var(--sp-2)}
 .sigsz-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3);align-items:stretch}
 .sigsz-plot{position:relative;width:100%;overflow:hidden;touch-action:pan-y}
 .sigsz-svg{width:100%;height:auto;display:block;background:var(--sunk);border-radius:var(--r-md);touch-action:pan-y}
@@ -1714,7 +1717,7 @@ body:has(.fsheet.open) .totop{display:none}
 .sp-wait{position:absolute;inset:0;display:grid;place-items:center;padding:var(--sp-3);text-align:center;font-size:var(--t-sm);color:var(--ink-2)}
 .sp-wait:empty,.sp-wait[hidden],.sp-img[data-ready="1"] .sp-wait{display:none}
 .sp-r.sp-act{display:flex;flex-wrap:wrap;gap:6px}.sp-act .btn{text-decoration:none}.sp-act .btn svg{flex:none}
-.sp-hold,.sp-xnote{margin:0}
+.sp-hold{margin:0}
 .sp-txt > summary{min-height:32px}
 .share-pop:focus{outline:none}
 .sp-r{display:grid;gap:6px}
@@ -1745,9 +1748,6 @@ body:has(.fsheet.open) .totop{display:none}
   /* a bottom sheet: a title row with its close button, every target 44px, the page dimmed behind it */
   .sp-top{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3)}.sp-top b{font-size:var(--t-md)}
   .sp-x{min-width:44px;min-height:44px;font-size:22px;line-height:1;justify-content:center}
-  .sp-n{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}.sp-n .btn{min-height:44px;justify-content:center}
-  .sp-r.sp-act{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sp-act .btn{min-height:44px;justify-content:center;text-align:center}
-  .sp-act [data-style]{grid-column:1/-1}
   .share:has(.share-b[aria-expanded="true"])::before{content:"";position:fixed;inset:0;z-index:54;background:rgba(0,0,0,.4)}
   .crd{text-align:left;margin-left:0}
 }
@@ -2110,8 +2110,6 @@ main:focus{outline:none}
 .pg-share{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
 .tb-acts{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
 .share-b{white-space:nowrap}
-.sp-net .sp-n{display:flex;flex-wrap:wrap;gap:6px}
-.sp-net .sp-n .btn{text-decoration:none}
 .rel.hl{border-color:color-mix(in srgb,var(--accent) 55%,transparent);background:var(--accent-soft)}
 .rel-none{margin:0}
 .lp-tab{width:100%;border-collapse:collapse;table-layout:fixed;font-size:var(--t-sm)}
@@ -2689,3 +2687,19 @@ html.bt .entries .entry > .en-n{min-width:0}
 .sec-hd .share,.sigs-hd .share{flex:none}
 .sigs-hd{margin:var(--sp-4) 0 var(--sp-1)}
 .dsec>.sigs-hd,.dsec>.sigs,.dsec .sigs .tscroll{min-width:0;max-width:100%}
+
+/* 0.7.24 (老板 12-20): share targets are round marks. The platforms show their logo alone (name as tooltip and accessible name),
+   filling with the platform's colour on hover; the tools below (copy link, save image, change style) are round too; every mark has its short name under it, as a phone's
+   share sheet and YouTube's show them. Every mark is 44px, a finger's size, on every screen */
+.sp-net .sp-n,.sp-r.sp-act{display:flex;flex-wrap:wrap;gap:10px 6px;align-items:flex-start}
+.shm{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;text-decoration:none;font:inherit}
+.shm::before{content:"";position:absolute;top:0;left:50%;width:44px;height:44px;transform:translateX(-50%);border-radius:50%;background:var(--sunk);box-shadow:inset 0 0 0 1px var(--line);transition:background .15s,box-shadow .15s}
+.shm > svg{position:relative;width:44px;height:44px;padding:12px;box-sizing:border-box;flex:none}
+.shm[hidden]{display:none}
+.shm:focus-visible{outline:none}.shm:focus-visible::before{outline:0;box-shadow:var(--ring)}
+.shm:active::before{background:var(--accent-soft)}
+@media (hover:hover){.shm:hover::before{box-shadow:inset 0 0 0 1px var(--accent)}
+  .shm-x:hover::before{background:#000}.shm-telegram:hover::before{background:#229ed9}.shm-reddit:hover::before{background:#ff4500}.shm-linkedin:hover::before{background:#0a66c2}
+  .shm[data-net]:hover{color:#fff}.shm[data-net]:hover::before{box-shadow:none}}
+.shm{min-width:56px}
+.shm .vh{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;white-space:nowrap;font-size:var(--t-xs);color:var(--ink-2);line-height:1.2}
