@@ -397,7 +397,9 @@ def _facts(lang, rel, d, ctx):
         return {'t': 'of', 'y0': end['deprecated'], 'y': end['disallow'], 'up': up_of(views)}, {}
     if page == 'designers':
         P = d['people']
-        return {'t': 'dzs', 'n': len(P['people']), 'a': len(P['algos'])}, {}
+        # 0.7.24: the number of schemes is the page's own ("NIST received 60 signature submissions"): round-1 entries of the two
+        # calls, a KEM that also carries a signature left out. len(algos) counted those too and said 63
+        return {'t': 'dzs', 'n': P['counts']['authors'], 'a': P['counts']['orig'] + P['counts']['add']}, {}
     if page == 'x':
         ids = [v['id'] for v in _cap([v for v in views if v['x_talk']])]
         return {'t': 'x', 'n': sum(len(v['x_talk']) for v in views), 'c': len(ids)}, {'ids': ids[:GRID_MAX]}
