@@ -783,7 +783,8 @@ test.describe('Phone first', () => {
     const latest = page.locator('#tbody tr.row .c-latest').first();
     await expect(latest).toBeVisible();
     await expect(latest.locator('.d')).not.toHaveText('');
-    expect((await latest.boundingBox()).height, 'one line').toBeLessThan(30);
+    // 0.7.24 (设计走查 P0-9): the latest milestone may take two lines on a phone card instead of being cut
+    expect((await latest.boundingBox()).height, 'at most two lines').toBeLessThan(50);
   });
 
   test('The quantum-talk card fits the screen, with nothing cut in half', async ({ page }) => {
