@@ -27,7 +27,9 @@ for (const [chain, sections] of [['raqcoin', ['d-sigs', 'd-prog']], ['ethereum',
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
     expect(errors).toEqual([]);
     for (const id of sections) {
-      await page.goto(u(`chains/${chain}/`) + '#' + id);
+      const slug = id === 'd-sigs' ? 'sigs' : 'progress';
+      await page.goto(u(`chains/${chain}/share/${slug}/`));
+      await expect(page).toHaveURL(new RegExp(`chains/${chain}/#${id}$`));
       await expect.poll(() => page.evaluate((i) => { const r = document.getElementById(i).getBoundingClientRect(); return r.top >= -5 && r.top < innerHeight; }, id)).toBe(true);
     }
   });

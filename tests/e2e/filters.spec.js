@@ -76,6 +76,7 @@ test.describe('Filters and search: partitions, empty options, words', () => {
     await expect(page.locator('#tbody tr.none a[data-gowatch]')).toHaveCount(1);
     // the option's own count shows the pending-listing chain in a lighter "+1"
     await page.goto(u(''));
+    await expect(page.locator('.fbtn[data-k="stage"] .nw')).toHaveCount(0);
     const nw = await page.evaluate(() => document.querySelector('.fbtn[data-k="mig"][data-v="planned"] .nw').textContent);
     expect(nw).toBe('+1');
   });

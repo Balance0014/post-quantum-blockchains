@@ -101,3 +101,19 @@ test('no rendered chain page says "204/205": each standard is named on its own',
   expect(ids.length).toBeGreaterThan(90);
   for (const id of ids) expect(fs.readFileSync(path.join(root, id, 'index.html'), 'utf8').includes('204/205'), `${id}: 204/205 on the page`).toBe(false);
 });
+
+test('Mochimo shows its algorithm summary and a compact progress list', async ({ page, u }) => {
+  await page.goto(u('chains/mochimo/'));
+  await expect(page.locator('#d-algo .algo-fact')).toHaveCount(4);
+  await expect(page.locator('#d-algo table.sigtab')).toBeVisible();
+  const details = page.locator('#d-algo .algo-details');
+  await expect(details.locator('.algo-field-list')).toBeHidden();
+  await details.locator('summary').click();
+  await expect(details.locator('.algo-field-list')).toBeVisible();
+  const progress = page.locator('#d-prog .progress-body.compact');
+  await expect(progress.locator('.timeline .body')).not.toHaveCount(0);
+  await expect(progress.locator('.timeline .body a').first()).toBeVisible();
+  const share = page.locator('#sh-sec-d-prog');
+  await expect(share).toHaveAttribute('data-t', /\$MCM/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+});

@@ -29,24 +29,54 @@ test.describe('Signature size scatter', () => {
     const sheet = page.locator('#sigsz-sheet');
     await expect(sheet).toBeVisible();
     const plot = await page.locator('#sigsz-plot').boundingBox(), box = await sheet.boundingBox();
-    if (phone) expect(box.y, 'the detail panel sits below the chart on a phone').toBeGreaterThan(plot.y + plot.height - 8);
-    else expect(box.x, 'the detail panel sits beside the chart on a desktop').toBeGreaterThan(plot.x + plot.width - 8);
+    expect(box.y).toBeGreaterThanOrEqual(plot.y + plot.height);
     await expect(sheet).toContainText(/Rainbow\(16,72,8,48\)|Rainbow（16,72,8,48）/);
     await expect(sheet.locator('a[href$="chains/raqcoin/"]')).toHaveCount(1);
-    await expect(sheet.locator('.share-b')).toContainText(lang === 'zh' ? '分享这一组' : 'Share this cluster');
+    await expect(sheet.locator('.share-b')).toHaveCount(0);
+    const state = await page.evaluate(() => location.hash);
     await sheet.locator('a[href$="chains/raqcoin/"]').click();
     await expect(page).toHaveURL(/chains\/raqcoin\/$/);
+    await page.goBack();
+    await expect(page.locator('#sigsz-sheet')).toBeVisible();
+    expect(await page.evaluate(() => location.hash)).toBe(state);
+    await page.locator('#lang').click();
+    await expect(page.locator('#sigsz-choice')).toHaveValue('raq-rb-16-72-8-48');
+    await page.locator('#sigsz-choice').selectOption('');
+    await expect(page.locator('#sigsz-sheet')).toBeHidden();
   });
 
   test('mainnet toggle hides proposal-only points; share panel opens for the chart', async ({ page, u }) => {
-    await page.goto(u('designers/#sig-sizes'));
+    await page.goto(u('designers/share/sizes/'));
+    await expect(page).toHaveURL(/designers\/#sig-sizes$/);
     await expect(page.locator('#sig-sizes')).toBeVisible();
     const mainN = await page.locator('.sigsz-pt').count();
     await page.locator('[data-sigszm="all"]').click();
     const allN = await page.locator('.sigsz-pt').count();
     expect(allN).toBeGreaterThanOrEqual(mainN);
     await page.locator('#sig-sizes .share-b').click();
-    await expect(page.locator('#sh-sig-sizes')).toBeVisible();
+    const panel = page.locator('#sh-sig-sizes');
+    await expect(panel).toBeVisible();
+    await expect(panel.locator('[data-ready="1"] img')).toBeVisible();
+    expect(await panel.locator('img').evaluate((im) => [im.naturalWidth, im.naturalHeight])).toEqual([1200, 630]);
+    await expect(panel.locator('.sp-wait')).toBeHidden();
+    await page.goBack();
+    await expect(panel).toBeHidden();
+    await page.goBack();
+    await expect(page).toHaveURL(/#sig-sizes$/);
+    await expect(page.locator('[data-sigszm="main"]')).toHaveAttribute('aria-pressed', 'true');
+    await page.goForward();
+    await expect(page.locator('[data-sigszm="all"]')).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test('an offline image leaves a clear failure and a usable share link', async ({ page, u, lang }) => {
+    await page.route('**/og/*/designers/share/sizes.png', (route) => route.abort());
+    await page.goto(u('designers/#sig-sizes'));
+    await page.locator('#sig-sizes .share-b').click();
+    const panel = page.locator('#sh-sig-sizes');
+    await expect(panel.locator('.sp-error')).toBeVisible();
+    await expect(panel.locator('.sp-error')).toContainText(lang === 'zh' ? '图没画出来' : /image/i);
+    await expect(panel.locator('[data-sv]')).toBeHidden();
+    await expect(panel.locator('[data-cpl]')).toBeVisible();
   });
 
   test('legend spotlight and isolate, hover crosshair, lock, Escape, and keyboard', async ({ page, u, lang, phone }) => {
@@ -89,8 +119,9 @@ test.describe('Signature size scatter', () => {
     await pt.locator('.sigsz-dot').click({ force: true });
     await expect(sheet).toBeVisible();
     const svg = page.locator('.sigsz-svg');
+    await svg.evaluate((el) => el.scrollIntoView({ block: 'center' }));
     const box = await svg.boundingBox();
-    await page.mouse.click(box.x + 8, box.y + 8);
+    await page.mouse.click(box.x + 8, box.y + box.height / 2);
     await expect(sheet).toBeHidden();
 
     await pt.focus();

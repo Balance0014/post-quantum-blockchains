@@ -30,6 +30,12 @@ const AUDIT = () => {
     const chain = []; for (let x = svg ? svg.parentElement : e; x; x = x.parentElement) chain.push(x);
     bg = mix(bodyBg[3] ? bodyBg : page, [255, 255, 255], 1);
     for (const x of chain.reverse()) { const b = rgb(getComputedStyle(x).backgroundColor); if (b[3] > 0) bg = mix(b, bg, b[3]); }
+    // Each scatter count sits inside the colored circle that precedes the text in its SVG group.
+    const dot = svg && e.classList.contains('sigsz-n') && e.previousElementSibling;
+    if (dot && dot.matches('circle.sigsz-dot')) {
+      const color = rgb(getComputedStyle(dot).fill);
+      bg = mix(color, bg, color[3]);
+    }
     let op = 1; for (let x = e; x; x = x.parentElement) op *= +getComputedStyle(x).opacity; if (svg) op *= +c.fillOpacity;
     const f = mix(col, bg, col[3] * op);
     const a = L(f), b = L(bg), k = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);

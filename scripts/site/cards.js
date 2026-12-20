@@ -383,8 +383,11 @@
       x.save(); x.translate(B.X + 18, B.Y + Ty + PH / 2); x.rotate(-Math.PI / 2); text(x, zh() ? "签名（字节）" : "Signature (bytes)", 0, 0); x.restore();
       x.textAlign = "left";
       for (const p of pts) {
-        const r = Math.max(6, 5 + Math.sqrt(Math.max(p.n || 0, 1)) * 1.6);
-        x.fillStyle = COL[p.fam] || "#a19db8"; x.beginPath(); x.arc(X(p.pk), Y(p.sig), r, 0, 7); x.fill();
+        const r = 9 + Math.sqrt(p.n || 0) * 1.4;
+        const col = COL[p.fam] || COL.classical;
+        x.beginPath(); x.arc(X(p.pk), Y(p.sig), r, 0, 2 * Math.PI);
+        x.fillStyle = p.n ? col : C.bg; x.fill();
+        x.strokeStyle = p.n ? C.bg : col; x.lineWidth = 2; x.stroke();
       }
       return true;
     },
