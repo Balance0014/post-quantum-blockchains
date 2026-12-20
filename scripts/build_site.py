@@ -110,6 +110,14 @@ SAY_JS = (Path(__file__).resolve().parent / 'site' / 'say.js').read_text(encodin
 
 # The 404 page's search, without app.js: PQSearch.find as on every page, plus suggest and PQ_WORDS as in scripts/site/app.js.
 # C: the chains (as PQSearch reads them, h the algorithm text); X: texts by language; B: the base path.
+THEME_LAB = {'en': ['Switch to light mode', 'Switch to dark mode'], 'zh': ['切换到浅色模式', '切换到深色模式']}  # theme_to_light / theme_to_dark in app.js
+NF_CHROME_JS = r"""(function(){var T=$T[document.documentElement.lang==="zh-Hans"?"zh":"en"],d=document.documentElement,
+cl=function(x){document.querySelectorAll(".ng-b[aria-expanded='true']").forEach(function(b){if(b!==x){b.setAttribute("aria-expanded","false");document.getElementById(b.getAttribute("aria-controls")).hidden=true}})};
+document.addEventListener("click",function(e){var b=e.target.closest(".ng-b");if(b){var o=b.getAttribute("aria-expanded")==="true";cl(b);b.setAttribute("aria-expanded",String(!o));document.getElementById(b.getAttribute("aria-controls")).hidden=o;return}
+if(!e.target.closest(".ng"))cl();var m=e.target.closest(".mf-b");if(m)m.setAttribute("aria-expanded",String(m.closest(".mf").classList.toggle("open")));
+var t=e.target.closest("#theme");if(t){var n=d.getAttribute("data-theme")==="light"?"dark":"light";d.setAttribute("data-theme",n);try{localStorage.setItem("pq-theme",n)}catch(x){}sync()}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){var b=document.querySelector(".ng-b[aria-expanded='true']");if(b){cl();b.focus()}}});
+function sync(){var b=document.getElementById("theme"),l=T[d.getAttribute("data-theme")==="light"?1:0];if(b){b.setAttribute("aria-label",l);b.title=l}}sync()})()"""
 NF_JS = r"""
 var zh=location.pathname.indexOf(B+"zh/")===0,T=X[zh?"zh":"en"],home=B+(zh?"zh/":"");
 var norm=PQSearch.norm,ed=PQSearch.ed,find=function(q){return PQSearch.find(C,q,{lang:zh?"zh":"en",hay:function(c){return c.h},tokens:K})};
@@ -920,7 +928,7 @@ CRITICAL_CHARS = 26000
 # classes the script adds before or right after the first paint; pq-hold and pq-cv are set on <html> by the early script in
 # the page head, so their rules (the page held hidden until the reader's place is back) must be in the inline style: Firefox
 # can lay out and paint before the full stylesheet arrives, and then showed the top for a frame (12-10, CI Firefox)
-RUNTIME_CLASSES = {'anim', 'in', 'enter', 'open', 'act', 'pinned', 'later', 'pq-hold', 'pq-cv'}
+RUNTIME_CLASSES = {'anim', 'in', 'enter', 'open', 'act', 'pinned', 'later', 'pq-hold', 'pq-cv', 'cmp-wait'}
 
 
 def sel_needs(sel):
@@ -3323,10 +3331,17 @@ def main():
     # The first paint never waits for an outside file (12-16: Google Fonts and style.css, both render-blocking, left a white
     # page for as long as either took): the first screen's rules are inline, the fonts load without blocking (media="print"
     # until loaded, as on every page) and the full stylesheet is preloaded; a stylesheet that fails is asked for again, then one line says so
-    nf_head = (f'<header class="top"><div class="wrap"><a class="brand" id="nf-brand" href="{base}">{LOGO_SVG}<span class="bn">{esc(t["brand"])}</span></a>'
-               f'</div></header>'
-               f'<main><div class="wrap nf"><div class="code" aria-hidden="true">404</div>{nf_block("en")}{nf_block("zh")}</div></main>')
-    nf_crit = critical_css(css_text, '<html><body>' + nf_head)
+    # 0.7.25: the site's own header (menu, language, theme, Star) and footer, taken from the home page of each language as built
+    # above; the Chinese pair waits in a <template> (no repeated ids) and replaces the English one under /zh/
+    def nf_chrome(l):
+        h = (out / ('zh/index.html' if l == 'zh' else 'index.html')).read_text(encoding='utf-8')
+        hd = re.sub(r'<a class="btn gh find[^"]*" id="hd-check".*?</a>', '', re.search(r'<header class="top">.*?</header>', h, re.S).group(0), flags=re.S)  # the page itself is a search
+        ft = re.search(r'<footer class="site">.*?</footer>', h, re.S).group(0)
+        return hd, ft
+    (nf_hd, nf_ft), (zh_hd, zh_ft) = nf_chrome('en'), nf_chrome('zh')
+    nf_main = f'<main id="main" tabindex="-1"><div class="wrap nf"><div class="code" aria-hidden="true">404</div>{nf_block("en")}{nf_block("zh")}</div></main>'
+    nf_head = f'<a class="skip" href="#main">{esc(t["skip"])}</a>' + nf_hd + nf_main + nf_ft + f'<template id="nf-zh">{zh_hd}{zh_ft}</template>'
+    nf_crit = critical_css(css_text, '<html><body>' + nf_hd + nf_main)
     nf_sheet = f'{base}assets/style.css?v={version}'
     nf_fail = ('location.pathname.indexOf(' + json.dumps(base + 'zh/') + ')===0?' + json.dumps([TEXT['zh']['fail_t'], TEXT['zh']['fail_a'], TEXT['zh']['fail_old']], ensure_ascii=False)
                + ':' + json.dumps([TEXT['en']['fail_t'], TEXT['en']['fail_a'], TEXT['en']['fail_old']], ensure_ascii=False))
@@ -3344,8 +3359,10 @@ def main():
         # under /zh/ the page switches to Chinese: the block, the title, the header and the document language
         f'<script>(function(){{if(location.pathname.indexOf({json.dumps(base + "zh/")})!==0)return;var s=document.querySelectorAll(".nf-l");'
         f's[0].hidden=true;s[1].hidden=false;document.documentElement.lang="zh-Hans";document.title={json.dumps(TEXT["zh"]["nf_title"])};'
-        f'var b=document.getElementById("nf-brand");b.href={json.dumps(base + "zh/")};b.querySelector(".bn").textContent={json.dumps(TEXT["zh"]["brand"])};'
+        f'var z=document.getElementById("nf-zh").content;document.querySelector("header.top").replaceWith(z.querySelector("header"));document.querySelector("footer.site").replaceWith(z.querySelector("footer"));document.querySelector(".skip").textContent={json.dumps(TEXT["zh"]["skip"], ensure_ascii=False)};'
         f'}})()</script>'
+        # the header and footer without app.js: menu groups, the theme switch and the phone's footer columns
+        + '<script>' + NF_CHROME_JS.replace('$T', json.dumps({'en': THEME_LAB['en'], 'zh': THEME_LAB['zh']}, ensure_ascii=False)) + '</script>'
         # The table reads its filters from the address hash; prefill the search with the missing path's last word. The search
         # matches as the table does (names, tickers, aliases, near misses, algorithms and labels): an exact name opens the
         # chain, any match opens the table filtered by it, and no match says so here with the closest names, as the home page does
