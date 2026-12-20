@@ -4762,7 +4762,7 @@ function scatterSection() {
   const S = D.scatter; if (!S) return "";
   const share = "designers/share/sizes/";
   return `<section class="sigsz" id="sig-sizes" aria-labelledby="sig-sizes-h">
-    <div class="sigsz-h"><h2 id="sig-sizes-h">${esc(L("sz_h"))}</h2>${shareMenu({ id: "sig-sizes", say: PQSay.of({ t: "scatter", n: S.n }).post, url: `${D.site_url}${share}`, date: D.asof, card: ogOf(`${D.site_url}${share}`), imageError: true, fn: "post-quantum-signature-sizes" + (lang === "zh" ? "-zh" : "") })}</div>
+    <div class="sigsz-h"><h2 id="sig-sizes-h">${esc(L("sz_h"))}</h2>${shareMenu({ id: "sig-sizes", say: PQSay.of({ t: "scatter", n: S.n_plotted }).post, url: `${D.site_url}${share}`, date: D.asof, card: ogOf(`${D.site_url}${share}`), imageError: true, fn: "post-quantum-signature-sizes" + (lang === "zh" ? "-zh" : "") })}</div>
     <div class="sigsz-tog" role="group" aria-label="${esc(L("sz_h"))}">
       <button type="button" class="btn sm" data-sigszm="main" aria-pressed="true">${esc(L("sz_main"))}</button>
       <button type="button" class="btn sm" data-sigszm="all" aria-pressed="false">${esc(L("sz_all"))}</button>
@@ -4774,7 +4774,7 @@ function scatterSection() {
       <div class="sigsz-plot" id="sigsz-plot">${scatterSVG("main")}<div class="sigsz-tip" id="sigsz-tip" hidden></div></div>
       <div class="sigsz-sheet" id="sigsz-sheet" hidden></div>
     </div>
-    <p class="note-small sigsz-note">${esc(L("sz_note"))}</p>
+    <div class="sigsz-foot"><p class="note-small">${esc(L("sz_note"))}</p>${WML}</div>
     <details class="sigsz-more"><summary>${esc(L("sz_more"))}</summary>
       <p class="note-small">${esc(L("sz_falcon"))}</p>
       <p class="note-small">${esc(L("sz_skip"))}</p>
@@ -4803,7 +4803,6 @@ function scatterSVG(mode, compact = false) {
   const grid = ticks(xmin, xmax).map((v) => `<line class="sigsz-g" x1="${X(v)}" y1="${Ty}" x2="${X(v)}" y2="${H - By}"/><line class="sigsz-tk" x1="${X(v)}" y1="${H - By}" x2="${X(v)}" y2="${H - By + 6}"/><text class="sigsz-t" x="${X(v)}" y="${H - By + 18}" text-anchor="middle">${lab(v)}</text>`).join("")
     + ticks(ymin, ymax).map((v) => `<line class="sigsz-g" x1="${Lx}" y1="${Y(v)}" x2="${W - Rx}" y2="${Y(v)}"/><line class="sigsz-tk" x1="${Lx - 6}" y1="${Y(v)}" x2="${Lx}" y2="${Y(v)}"/><text class="sigsz-t" x="${Lx - 10}" y="${Y(v) + 4}" text-anchor="end">${lab(v)}</text>`).join("");
   const axes = `<line class="sigsz-axl" x1="${Lx}" y1="${Ty}" x2="${Lx}" y2="${H - By}"/><line class="sigsz-axl" x1="${Lx}" y1="${H - By}" x2="${W - Rx}" y2="${H - By}"/>`;
-  const wm = `<g class="sigsz-wm wm-c-svg" aria-hidden="true"><text x="${(Lx + W - Rx) / 2}" y="${(Ty + H - By) / 2 - 8}" text-anchor="middle">${WM_H}</text><text class="sigsz-wm-u" x="${(Lx + W - Rx) / 2}" y="${(Ty + H - By) / 2 + 16}" text-anchor="middle">${WM_U}</text></g>`;
   const placed = pts.map((p) => ({ p, n: scatterCount(p, mode), x: X(p.pk), y: Y(p.sig), r: 10 + Math.sqrt(scatterCount(p, mode)) * 2 }));
   const dots = placed.map(({ p, n, r, x, y }) => {
     const title = `${szLabel(p)} · ${szCat(p)} · ${L("sz_pk")} ${p.pk} / ${L("sz_sig")} ${p.sig}`;
@@ -4812,7 +4811,7 @@ function scatterSVG(mode, compact = false) {
       ${n ? `<text class="sigsz-n" x="${x}" y="${y}" dy=".35em" text-anchor="middle">${n}</text>` : ""}</g>`;
   }).join("");
   const cross = `<g class="sigsz-xh" hidden aria-hidden="true"><line class="sigsz-xh-x"/><line class="sigsz-xh-y"/></g>`;
-  return `<svg class="sigsz-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(L("sz_h"))}" data-lx="${Lx}" data-by="${By}" data-h="${H}">${wm}${grid}${axes}
+  return `<svg class="sigsz-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(L("sz_h"))}" data-lx="${Lx}" data-by="${By}" data-h="${H}">${grid}${axes}
     <text class="sigsz-ax" x="${(Lx + W - Rx) / 2}" y="${H - 12}" text-anchor="middle">${esc(L("sz_pk_ax"))}</text>
     <text class="sigsz-ax" transform="translate(${compact ? 24 : 18} ${(Ty + H - By) / 2}) rotate(-90)" text-anchor="middle">${esc(L("sz_sig_ax"))}</text>
     ${cross}${dots}</svg>`;

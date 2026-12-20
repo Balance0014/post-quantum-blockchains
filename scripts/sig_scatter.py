@@ -201,6 +201,7 @@ def payload(chains=None, sizes=None, sources=None):
                   for c in listed]
     return {
         'n': len(listed),
+        'n_plotted': len({cid for pt in out_pts for bag in pt['chains'].values() for cid in bag}),
         'asof': sizes.get('snapshot_date'),
         'points': out_pts,
         'skipped': skipped,

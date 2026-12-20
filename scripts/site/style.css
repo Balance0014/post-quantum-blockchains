@@ -1146,10 +1146,10 @@ footer.site{contain-intrinsic-size:auto 280px}
 .sigsz-tk{stroke:var(--sigsz-axis);stroke-width:1.25}
 .sigsz-t{fill:var(--sigsz-tick);font-size:12px;font-family:var(--f-body)}
 .sigsz-ax{fill:var(--ink);font-size:13px;font-weight:600;font-family:var(--f-body)}
-.sigsz-wm{pointer-events:none;opacity:var(--wm-o);fill:var(--ink)}
-.sigsz-wm text{font:700 28px var(--f-body)}
-.sigsz-wm .sigsz-wm-u{font:500 12px var(--f-mono)}
-.sigsz-note{margin:var(--sp-3) 0 0}
+.sigsz-foot{display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center;margin:var(--sp-3) 0 0}
+.sigsz-foot p{margin:0}
+.sigsz-foot .fig-wm{min-width:min(100%,390px)}
+@media(max-width:640px){.sigsz-foot .fig-wm{min-width:105px}}
 .sigsz-more{margin:var(--sp-2) 0 0;color:var(--ink-3);font-size:var(--t-sm)}
 .sigsz-more > summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--ink-2)}
 .sigsz-more p{margin:var(--sp-2) 0 0}
@@ -1191,8 +1191,6 @@ footer.site{contain-intrinsic-size:auto 280px}
 @media (max-width:720px){
   .sigsz-t,.sigsz-ax{font-size:23px}
   .sigsz-n{font-size:19px}
-  .sigsz-wm .sigsz-wm-u{display:none}
-  .sigsz-wm text{font-size:22px}
   .sigsz-leg{flex-wrap:wrap;gap:4px}
   .sigsz-fam{padding:2px 6px;font-size:var(--t-sm)}
   .sigsz-dot{r:15px}

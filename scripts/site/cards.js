@@ -483,12 +483,6 @@
     }
     if (!count) CUTS.push("rows: nothing fits");
   }
-  function markCard(x, W, H) {
-    x.save(); x.globalAlpha = 0.06; x.fillStyle = "#ffffff"; x.textAlign = "center"; x.textBaseline = "middle";
-    x.font = `700 ${Math.max(20, Math.round(W / 40))}px ${FONT}`;
-    x.fillText("@balance0014 · post-quantum-blockchains", W / 2, H * 0.46);
-    x.restore(); x.textAlign = "left"; x.textBaseline = "alphabetic";
-  }
   function scatterCard(x, W, H, job, o) {
     const en = !zh(), sq = H >= W, pad = sq ? 64 : 56, CW = W - pad * 2, fl = floorOf(W), col = TONE[o.tone][0];
     x.fillStyle = C.bg; x.fillRect(0, 0, W, H);
@@ -639,7 +633,7 @@
     /* no text of ours names our own stages or says "safe" (say.js, JARGON), and none is under the smallest size */
     const bad = TEXTS.filter((t) => t !== (FOOT && FOOT.text) && PQSay.JARGON.test(t)).map((t) => `site wording: ${t}`);
     if (MIN < floorOf(W)) bad.push(`text at ${MIN}px, under ${floorOf(W)}px`);
-    const empty = band(x, W, H); markCard(x, W, H);
+    const empty = band(x, W, H);
     Object.assign(api, { minFont: MIN, floor: floorOf(W), cuts: [...CUTS, ...bad], band: empty, texts: TEXTS, foot: FOOT, eco: ECO });
     return cv;
   }

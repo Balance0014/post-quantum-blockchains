@@ -9,6 +9,8 @@ test.describe('Signature size scatter', () => {
     const chart = page.locator('#sig-sizes');
     const who = page.locator('#who');
     await expect(chart).toBeVisible();
+    await expect(chart.locator('.sigsz-svg .wm-c-svg')).toHaveCount(0);
+    await expect(chart.locator('.sigsz-foot .fig-wm')).toContainText('@balance0014');
     expect(await std.evaluate((e) => e.getBoundingClientRect().top)).toBeLessThan(await chart.evaluate((e) => e.getBoundingClientRect().top));
     expect(await chart.evaluate((e) => e.getBoundingClientRect().top)).toBeLessThan(await who.evaluate((e) => e.getBoundingClientRect().top));
     await expect(page.locator('#sig-sizes-h')).toHaveText(lang === 'zh' ? '三大类算法：公钥和签名有多大' : /public key and the signature/i);
@@ -56,6 +58,10 @@ test.describe('Signature size scatter', () => {
     await page.locator('#sig-sizes .share-b').click();
     const panel = page.locator('#sh-sig-sizes');
     await expect(panel).toBeVisible();
+    const x = new URL(await panel.locator('a[data-net="x"]').getAttribute('href'));
+    const plotted = await page.evaluate(() => new Set(D.scatter.points.flatMap((point) => Object.values(point.chains).flat())).size);
+    expect(x.searchParams.get('text')).toContain(String(plotted));
+    expect(new URL(x.searchParams.get('url')).pathname).toMatch(/designers\/share\/sizes\/$/);
     await expect(panel.locator('[data-ready="1"] img')).toBeVisible();
     expect(await panel.locator('img').evaluate((im) => [im.naturalWidth, im.naturalHeight])).toEqual([1200, 630]);
     await expect(panel.locator('.sp-wait')).toBeHidden();
