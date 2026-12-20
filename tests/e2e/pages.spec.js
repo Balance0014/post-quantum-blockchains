@@ -191,12 +191,11 @@ test.describe('Chain pages', () => {
     }
   });
 
-  test('"X discussion" with nothing recorded says so in one line and lists no posts', async ({ page, u, request }) => {
+  test('"X discussion" stays out of the page when nothing is recorded', async ({ page, u, request }) => {
     const all = await (await request.get('data/chains.json')).json();
-    const quiet = all.chains.find((c) => !(c.x_talk || []).length && !c.no_team);
+    const quiet = all.chains.find((c) => !(c.x_talk || []).length && !c.no_team && !c.x_community_7d);
     await page.goto(u(`chains/${quiet.id}/`));
-    await expect(page.locator('.xtalk')).toHaveCount(1);
-    await expect(page.locator('.xtalk.xnone p')).toHaveCount(1);
+    await expect(page.locator('.xtalk')).toHaveCount(0);
     await expect(page.locator('.xtalk .xl li')).toHaveCount(0);
   });
 
@@ -221,6 +220,8 @@ test.describe('Chain pages', () => {
     test.skip(!busy, 'no chain has more than three posts yet');
     const n = busy.x_talk.length;
     await page.goto(u(`chains/${busy.id}/`));
+    await expect(page.locator('.xtalk')).toBeHidden();
+    await page.locator('.prog-x > summary').click();
     const items = page.locator('.xtalk ol.xl > li:not(.more-n)');
     await expect(items).toHaveCount(n);
     await expect(page.locator('.xtalk ol.xl > li:not(.more-n):visible')).toHaveCount(3);
@@ -1045,10 +1046,10 @@ test.describe('Chain timelines', () => {
     await expect(page.locator('#d-prog .tlbox > ol.timeline > li.tl:visible')).toHaveCount(6);
   });
 
-  test('The latest event is named by the timeline title; no 90-day block; posts on X come after the timeline', async ({ page, u }) => {
+  test('The timeline leads with its latest event, without a duplicate summary', async ({ page, u }) => {
     for (const id of ['bitcoin', 'raqcoin', 'ethereum']) {
       await page.goto(u(`chains/${id}/`));
-      await expect(page.locator('#d-prog .section-h .note-small:not(.sp-xnote):not(.sp-hold)'), id).toHaveText(/^(Latest: |最近：)/);
+      await expect(page.locator('#d-prog .section-h .note-small:not(.sp-xnote):not(.sp-hold)'), id).toHaveCount(0);
       await expect(page.locator('#d-prog'), id).not.toContainText(/in the last 90 days|近\s90\s天已录入/);
       const order = await page.locator('#d-prog').evaluate((s) => { const t = s.querySelector('.tlbox, .tl-nothing'), x = s.querySelector('.xtalk');
         return !t || !x || !!(t.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING); });

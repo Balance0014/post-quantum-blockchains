@@ -30,7 +30,7 @@ for (const [chain, sections] of [['raqcoin', ['d-sigs', 'd-prog']], ['ethereum',
       const slug = id === 'd-sigs' ? 'sigs' : 'progress';
       await page.goto(u(`chains/${chain}/share/${slug}/`));
       await expect(page).toHaveURL(new RegExp(`chains/${chain}/#${id}$`));
-      await expect.poll(() => page.evaluate((i) => { const r = document.getElementById(i).getBoundingClientRect(); return r.top >= -5 && r.top < innerHeight; }, id)).toBe(true);
+      await expect.poll(() => page.evaluate((i) => { const r = document.getElementById(i).getBoundingClientRect(); const nav = document.querySelector(".dtoc"); const menuBottom = nav && getComputedStyle(nav).position === "sticky" && innerWidth < 1100 ? nav.getBoundingClientRect().bottom : 0; return r.top >= menuBottom - 5 && r.top < innerHeight; }, id)).toBe(true);
     }
   });
 }

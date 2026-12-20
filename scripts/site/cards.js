@@ -423,6 +423,35 @@
     fnt(x, 700, 36, -0.4); x.fillStyle = C.ink; text(x, R.name, pad + 80, 68);
     const tk = R.ticker && R.ticker.length <= 6 && R.ticker.toUpperCase() !== String(R.name).toUpperCase() ? "$" + R.ticker.toUpperCase() : "";
     fnt(x, 500, 24); x.fillStyle = C.label; text(x, [tk, R.title].filter(Boolean).join(" · "), pad + 80, 98);
+    const scrub = (s) => String(s || "").replace(/抗量子安全/g, "抗量子").replace(/原生抗量子/g, "抗量子").replace(/阶段\s*\d/g, "").replace(/\bstages?\s*\d\b/gi, "").replace(/\bmainnet default\b/gi, "default").replace(/\bpost-quantum native\b/gi, "post-quantum").replace(/\b(?:safe|secure)\b/gi, "").replace(/安全/g, "").replace(/\s{2,}/g, " ").trim();
+    if (R.kind === "prog" && R.rows && R.rows.length) {
+      const [day, event, source] = R.rows[0];
+      const inset = 30, width = CW - inset * 2, maxHeight = H - 287;
+      let lead = [], px = 44, lh = 0;
+      for (const size of [44, 40, 36, 32, 28, fl]) {
+        fnt(x, 700, size);
+        const lines = wrap(x, scrub(event), width);
+        const lineHeight = Math.round(size * 1.3);
+        if (lines.length && lines.length * lineHeight <= maxHeight) { lead = lines; px = size; lh = lineHeight; break; }
+      }
+      if (!lead.length) { lead = [en ? "Read the latest milestone and its source" : "查看最近一条进展与出处"]; px = 36; lh = 47; }
+      const top = 142, bottom = H - (R.rows.length > 1 ? 130 : 108);
+      x.fillStyle = C.tile; rr(x, pad, top, CW, bottom - top, 12); x.fill();
+      const start = top + Math.max(48, (bottom - top - lead.length * lh) / 2);
+      fnt(x, 600, 27); x.fillStyle = col; text(x, scrub(day), pad + inset, start - 18);
+      fnt(x, 700, px); x.fillStyle = C.ink;
+      lead.forEach((line, i) => text(x, line, pad + inset, start + px + i * lh));
+      if (source) {
+        const label = scrub(source);
+        fnt(x, 500, 24); x.fillStyle = C.label;
+        text(x, x.measureText(label).width <= width ? label : (en ? "Source on page" : "出处见原页"), pad + inset, Math.min(bottom - 17, start + lead.length * lh + 32));
+      }
+      if (R.rows.length > 1) {
+        fnt(x, 500, 24); x.fillStyle = C.label;
+        text(x, en ? `${R.rows.length - 1} earlier on the page` : `此前 ${R.rows.length - 1} 条，见完整进展`, pad, bottom + 30);
+      }
+      return;
+    }
     let y = 128;
     if (o) {
       const hs = (m, px) => ({ wt: en ? 700 : 900, px, sp: en ? -px * 0.025 : 0, fill: m === "[" ? col : C.ink, keep: m === "[" });
@@ -440,7 +469,6 @@
       fnt(x, 500, 24); x.fillStyle = C.label; text(x, lab, X + 18, y + 76);
     });
     y += th + 20;
-    const scrub = (s) => String(s || "").replace(/抗量子安全/g, "抗量子").replace(/原生抗量子/g, "抗量子").replace(/阶段\s*\d/g, "").replace(/\bstages?\s*\d\b/gi, "").replace(/\bmainnet default\b/gi, "default").replace(/\bpost-quantum native\b/gi, "post-quantum").replace(/\b(?:safe|secure)\b/gi, "").replace(/安全/g, "").replace(/\s{2,}/g, " ").trim();
     const bottom = H - 100, room = bottom - y;
     const midStart = R.kind === "prog" ? 0.23 : 0.47;
     const rows = (R.rows || []).slice(0, 5).map(([a, b, d]) => {

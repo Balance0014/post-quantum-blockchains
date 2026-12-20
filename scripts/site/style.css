@@ -898,6 +898,7 @@ tbody.enter tr{animation:rowin 250ms ease both}
 .dmain{display:grid;gap:var(--sp-8);grid-template-columns:minmax(0,1fr);max-width:960px}
 .dmain > *{min-width:0}
 .dsec{display:grid;gap:var(--sp-3)}
+@media (max-width:1099px){.dmain :is(.dsec,.sigs-h)[id]{scroll-margin-top:calc(var(--hh) + var(--sp-4) + max(44px,2.75rem))}}
 .dsec .section-h{margin-bottom:0;display:grid;gap:var(--sp-1)}
 .dcard{padding:var(--sp-4) var(--sp-5)}
 .kvgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-4) var(--sp-6)}
@@ -911,13 +912,18 @@ tbody.enter tr{animation:rowin 250ms ease both}
 .algo-fact dt{font-size:var(--t-xs);color:var(--ink-2);margin-bottom:6px}
 .algo-fact dd{margin:0;font-size:var(--t-sm);font-weight:600;overflow-wrap:anywhere}
 .algo-tag{display:inline-block;margin:0 2px 3px 0;padding:2px 6px;border-radius:var(--r-sm);background:var(--accent-soft);color:var(--accent-ink)}
-.algo-details > summary{min-height:44px;padding:var(--sp-2) var(--sp-3);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);font-weight:600}
-.algo-details[open] > summary svg{transform:rotate(180deg)}
+.algo-details > summary,.progress-disclosure > summary{min-height:44px;padding:var(--sp-2) var(--sp-3);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);font-weight:600}
+.algo-details[open] > summary svg,.progress-disclosure[open] > summary svg{transform:rotate(180deg)}
 .algo-field-list{display:grid;gap:var(--sp-3);padding:var(--sp-3);border-top:1px solid var(--line)}
 .algo-field-list .kv + .kv{padding-top:var(--sp-2);border-top:1px solid var(--line)}
 .progress-body{display:grid;gap:var(--sp-3)}
 .progress-body.compact .tl:last-child .body{padding-bottom:0}
 .progress-body.compact .tl-nd{margin-top:0}
+.progress-disclosure{border-top:1px solid var(--line)}
+.progress-disclosure > summary{padding-inline:0;font-size:var(--t-sm)}
+.progress-context{padding-bottom:var(--sp-3);color:var(--ink-2)}
+.progress-context > p{margin:0;line-height:1.55}
+.progress-context .xtalk{margin:0}
 
 .tl.off .pin::before{background:var(--surface);box-shadow:0 0 0 3px var(--bg),inset 0 0 0 2px var(--sc)}
 .legend .off i{background:var(--surface);box-shadow:inset 0 0 0 2px var(--ink-3)}

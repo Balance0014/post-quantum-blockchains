@@ -113,6 +113,12 @@ test('Mochimo shows its algorithm summary and a compact progress list', async ({
   const progress = page.locator('#d-prog .progress-body.compact');
   await expect(progress.locator('.timeline .body')).not.toHaveCount(0);
   await expect(progress.locator('.timeline .body a').first()).toBeVisible();
+  await expect(progress.locator('.prog-watch .progress-context')).toBeHidden();
+  await progress.locator('.prog-watch summary').click();
+  await expect(progress.locator('.prog-watch .progress-context')).toBeVisible();
+  await expect(progress.locator('.xtalk')).toBeHidden();
+  await progress.locator('.prog-x summary').click();
+  await expect(progress.locator('.xtalk a[href*="/status/"]').first()).toBeVisible();
   const share = page.locator('#sh-sec-d-prog');
   await expect(share).toHaveAttribute('data-t', /\$MCM/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
