@@ -2,7 +2,7 @@
 // drawn in the browser (cards.js, job.rows); they sit beside the section title, also on a phone
 const { test, expect } = require('./helpers');
 
-for (const [chain, sections] of [['raqcoin', ['d-sigs', 'd-prog']], ['ethereum', ['d-prog']]]) {
+for (const [chain, sections] of [['raqcoin', ['d-sigs', 'd-prog']], ['ethereum', ['d-prog']], ['nexus', ['d-prog']]]) {
   test(`${chain}: each section has its own Share button, the image draws without errors and the anchor lands`, async ({ page, u, phone }) => {
     const errors = [];
     page.on('pageerror', (e) => errors.push(String(e)));

@@ -423,7 +423,7 @@
     fnt(x, 700, 36, -0.4); x.fillStyle = C.ink; text(x, R.name, pad + 80, 68);
     const tk = R.ticker && R.ticker.length <= 6 && R.ticker.toUpperCase() !== String(R.name).toUpperCase() ? "$" + R.ticker.toUpperCase() : "";
     fnt(x, 500, 24); x.fillStyle = C.label; text(x, [tk, R.title].filter(Boolean).join(" · "), pad + 80, 98);
-    const scrub = (s) => String(s || "").replace(/抗量子安全/g, "抗量子").replace(/原生抗量子/g, "抗量子").replace(/阶段\s*\d/g, "").replace(/\bstages?\s*\d\b/gi, "").replace(/\bmainnet default\b/gi, "default").replace(/\bpost-quantum native\b/gi, "post-quantum").replace(/\b(?:safe|secure)\b/gi, "").replace(/安全/g, "").replace(/\s{2,}/g, " ").trim();
+    const scrub = (s) => String(s || "").replace(/抗量子安全/g, "抗量子").replace(/原生抗量子/g, "抗量子").replace(/阶段\s*\d/g, "").replace(/\bstages?\s*\d\b/gi, "").replace(/\bmainnet default\b/gi, "default").replace(/\bopt[- ]in\b/gi, "optional").replace(/\bpost-quantum native\b/gi, "post-quantum").replace(/\b(?:safe|secure)\b/gi, "").replace(/安全/g, "").replace(/\s{2,}/g, " ").trim();
     if (R.kind === "prog" && R.rows && R.rows.length) {
       const [day, event, source] = R.rows[0];
       const inset = 30, width = CW - inset * 2, maxHeight = H - 287;
