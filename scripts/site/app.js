@@ -1851,8 +1851,8 @@ const progFactsOf = (c) => { const tl = (c.timeline || []).filter((m) => m.date)
   return { t: "prog", c: { id: c.id, n: name(c), k: c.ticker, g: c.category }, n: tl.length, d: full && full.date }; };
 const secShare = (c, id, title, rows) => { const dom = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
   const path = secSharePath(c, id), f = id === "d-sigs" ? sigFactsOf(c) : progFactsOf(c);
-  const o = { id: `sec-${id}`, label: L("sh_sec"), date: D.asof, url: `${D.site_url}${path}`, fn: `post-quantum-${c.id}-${id.replace(/^d-/, "")}${lang === "zh" ? "-zh" : ""}`, say: PQSay.of(f).post, card: ogOf(`${D.site_url}${path}`),
-    job: { kind: "rows", size: "og", path, f, rows: { chain: c.id, name: name(c), ticker: c.ticker, title, date: fmtDate(D.asof), kind: id === "d-sigs" ? "sigs" : "prog", n: f.n, std: f.std, brk: f.brk, sch: f.sch, d: f.d, rows: rows.map(([a, b, u]) => [a, b, dom(u)]) } } };
+  const o = { id: `sec-${id}`, label: L("sh_sec"), date: c.reviewed || D.asof, /* 0.7.24: the chain's own checked day, as its page head says */ url: `${D.site_url}${path}`, fn: `post-quantum-${c.id}-${id.replace(/^d-/, "")}${lang === "zh" ? "-zh" : ""}`, say: PQSay.of(f).post, card: ogOf(`${D.site_url}${path}`),
+    job: { kind: "rows", size: "og", path, f, rows: { chain: c.id, name: name(c), ticker: c.ticker, title, date: fmtDate(c.reviewed || D.asof), kind: id === "d-sigs" ? "sigs" : "prog", n: f.n, std: f.std, brk: f.brk, sch: f.sch, d: f.d, rows: rows.map(([a, b, u]) => [a, b, dom(u)]) } } };
   SHARE_LIVE[`sh-sec-${id}`] = () => o; /* the panel is filled as it opens, with its image drawn then */
   return shareMenu(o); };
 /* the table's order: the default row, the rest of its scheme, other schemes, combinations, then legacy or broken rows (in the warning colours) */

@@ -2136,7 +2136,11 @@ def people_view(P, lab):
     for o in more:
         if o.get('status') != 'final' or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', o.get('date', '')) or not o.get('url', '').startswith('https://csrc.nist.gov/'):
             sys.exit(f"nist-signature-labels.json other_standards {o.get('id')}: needs status final, a date and a csrc.nist.gov url")
-    return {'counts': {'orig': orig, 'add': add, 'authors': len(people), 'std': len(lab['standards'])},
+    # 0.7.24: the authors are those of the counted submissions (60): the people only on a KEM that also carries a signature or on a
+    # later merger were counted before, so the page said 363 people for 60 submissions
+    counted = {a['id'] for a in P['algorithms'] if 1 in a['rounds_listed'] and (a['call'] == 'additional' or a['id'] not in lab['kem_with_signature'])}
+    authors = sum(1 for x in P['people'] if counted & set(x['algorithms']))
+    return {'counts': {'orig': orig, 'add': add, 'authors': authors, 'std': len(lab['standards'])},
             'algos': algos, 'more_std': more, 'checked': P['checked_at'],
             # O6: Chinese names and their pinyin from data/nist-signature-people-zh.json, for search only (not shown)
             # 0.7.8 §6: 'slug', each person's own page (designers/<slug>/); 'also', other spellings readers type (丁金泰)
@@ -3162,6 +3166,11 @@ def main():
             ld = None if d.get('wpage') else chain_ld(d['chains'][0], nm_of(d, lang), lang, card, ORIGIN + path_for(lang, rel), ORIGIN + path_for(lang, ''))
         if lead:  # one source: the page's own intro, word for word (intros are short; search engines trim what they show)
             desc = lead
+        elif d['page'] == 'chain' and d.get('wpage'):
+            # 0.7.24: a chain pending listing is not rated yet; its description said "stage 5 … Yes, by default" from the template
+            nw = nm_of(d, lang)
+            desc = (f"{nw} 待收录，还没有评定阶段。本页列出它在抗量子签名上已公开的材料，以及收录前还缺什么。" if lang == 'zh' else
+                    f"{nw} is pending listing and has no stage yet. This page lists what it has published on post-quantum signatures and what is still missing before it can be listed.")
         elif d['page'] == 'chain':
             desc = chain_desc(d['chains'][0], nm_of(d, lang), lang, card['rows'][0] if card['rows'] else ('', '', ''), card['claim'])
         # 12-10: X shows at most 200 characters of og:description and cuts the rest mid-word, so a longer intro gives its
