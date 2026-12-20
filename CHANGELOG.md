@@ -2,6 +2,16 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.23 — December 20, 2026
+
+- Share panels show each platform as a round logo mark (X, Telegram, Reddit, LinkedIn), with copy link, save image and change style as round marks beside them; on a phone the system share sheet comes first. The note about X's composer is gone from the panel.
+- The signature-size chart on the designers page has one segmented switch (mainnet / all), a line saying what the number in a dot means, and more height on a phone; its layout on chain pages was tidied.
+- Designers: the share text counts the 60 signature submissions the page counts (it said 63), and the page and the share text count the 359 people who signed those 60 (it said 363, including people listed only on two KEMs that carry a signature and on a later merger).
+- A chain's section shares (signatures, progress) carry the chain's own checked date, as its page head does, instead of the site's data date.
+- Chains pending listing get a description that says they are pending and not rated; it used to read like a rated chain's.
+- Solana: the SIMD-0759 milestone reads the same in English and Chinese: merged as Idea, with no feature gate (the Chinese text had dropped that).
+- About: the profile links wrap without a stray separator.
+
 ## 0.7.22 — December 19, 2026
 
 - Impossible Cloud Network Token (ICNT) and Predict.fun (PREDICT) are left out of the chain list: each is an application token, not the gas or staking coin of a network of its own.
