@@ -106,13 +106,12 @@ class SearchAnswers(unittest.TestCase):
             nm = lambda v: v['zh_name'] if lang == 'zh' and v['zh_name'] else v['name']
             with self.subTest(lang=lang):
                 if lang == 'en':
-                    self.assertIn(f'{self.use} of {len(self.chains)} chains let holders use post-quantum signatures on mainnet.', a)
-                    self.assertIn(f'{self.n[5]} use them by default; {self.n[4]} offer them as an opt-in.', a)
-                    self.assertIn(f'Of the {len(major)} major chains still on classical signatures, {len(usable)} offer them:', a)
+                    self.assertIn(f'Of the {len(major)} major chains still on classical signatures, {len(usable)} offer post-quantum signatures on mainnet:', a)
+                    self.assertIn(f'Counting all {len(self.chains)} chains, {self.use} do: {self.n[5]} by default, {self.n[4]} opt-in.', a)
                     self.assertTrue(a.endswith(f'Data as of {B.say_date(self.asof, "en")}.'), a)
                 else:
-                    self.assertIn(f'{len(self.chains)} 条链里，{self.use} 条的主网能用抗量子签名。{self.n[5]} 条默认使用，{self.n[4]} 条要自己选用。', a)
-                    self.assertIn(f'还在用传统签名的 {len(major)} 条主流链里，有 {len(usable)} 条能用：', a)
+                    self.assertIn(f'还在用传统签名的 {len(major)} 条主流链里，{len(usable)} 条的主网能用抗量子签名：', a)
+                    self.assertIn(f'全部 {len(self.chains)} 条链里共 {self.use} 条：{self.n[5]} 条默认，{self.n[4]} 条自选。', a)
                     self.assertTrue(a.endswith(f'数据截至 {self.asof}。'), a)
                 for v in usable:
                     self.assertIn(nm(v), a)
@@ -140,19 +139,19 @@ class SearchAnswers(unittest.TestCase):
                     if c['stage']:  # stage 0 says that no public plan has been found instead
                         self.assertIn(f"stage {c['stage']}" if lang == 'en' else f"阶段 {c['stage']}", a)
                     else:
-                        self.assertIn('No public plan has been found' if lang == 'en' else '没有查到公开计划', a)
+                        self.assertIn('no public plan found' if lang == 'en' else '没有查到公开计划', a)
                     # facts, never a verdict: the word is in the question only (and in the denial "not a security rating")
                     self.assertEqual(B.banned_words(a), [], a)
-                    self.assertNotRegex(a.replace("isn't a security rating", ''), r'(?i)\b(safe|secure|insecure|unsafe)\b|安全|不安全')
+                    self.assertNotRegex(a.replace("not a security rating", ''), r'(?i)\b(safe|secure|insecure|unsafe)\b|安全|不安全')
 
     def test_bitcoin_says_what_is_and_is_not_there(self):
         en = shown(read(self.site, 'chains/bitcoin'))
-        self.assertIn("No post-quantum signature is live on Bitcoin's mainnet yet. The work is at stage 2 (Proposal). This page records what is live; it isn't a security rating.", shown_lines(re.search(r'<dt>Is Bitcoin quantum safe\?</dt>\s*<dd>(.*?)</dd>', read(self.site, 'chains/bitcoin'), re.S).group(1), 'en'))
+        self.assertIn("No post-quantum signature on Bitcoin's mainnet yet (stage 2, Proposal). A record of what is live, not a security rating.", shown_lines(re.search(r'<dt>Is Bitcoin quantum safe\?</dt>\s*<dd>(.*?)</dd>', read(self.site, 'chains/bitcoin'), re.S).group(1), 'en'))
         self.assertIn('Coins with exposed public keys', en)
         self.assertIn('6.04 million BTC (30.2% of issued supply)', en)
         zh = shown(read(self.site, 'zh/chains/bitcoin'))
-        self.assertIn('比特币主网还没有抗量子签名，目前处于阶段 2（提案）。', zh)
-        self.assertIn('这里只记录已经上线的内容，不作评级。', zh)
+        self.assertIn('比特币主网还没有抗量子签名，处于阶段 2（提案）。', zh)
+        self.assertIn('只记录已上线的内容，不作评级。', zh)
 
     def test_a_chain_page_still_has_one_description_and_title(self):
         for lang, pre in LANGS:
@@ -237,11 +236,11 @@ class SearchAnswers(unittest.TestCase):
                     self.assertIn(O + pre, a, f'each answer links its page: {a[:60]}')
                 use, n = self.use, len(self.chains)
                 if lang == 'en':
-                    self.assertIn(f'{use} of {n} chains let holders use post-quantum signatures on mainnet', head[0])
+                    self.assertIn(f'Counting all {n} chains, {use} do', head[0])
                     self.assertIn(f"({self.n[5]} by default, {self.n[4]} as an opt-in); {self.n[3]} are on a public testnet only, {self.n[2]} have a proposal, "
                                   f"{self.n[1]} are at research and {self.n[0]} have nothing public", head[0])
                 else:
-                    self.assertIn(f'{n} 条链里，{use} 条的主网能用抗量子签名', head[0])
+                    self.assertIn(f'全部 {n} 条链里共 {use} 条', head[0])
                     self.assertIn(f"{use} 条主网上持币人今天就能用（{self.n[5]} 条默认使用，{self.n[4]} 条需要自己选用）；{self.n[3]} 条只在测试网上，{self.n[2]} 条只有提案，"
                                   f"{self.n[1]} 条只有研究，{self.n[0]} 条暂无公开进展", head[0])
                 self.assertIn(self.asof, head[0])
