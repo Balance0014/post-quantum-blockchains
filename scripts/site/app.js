@@ -452,7 +452,7 @@ const UI = {
     th_cov: "Availability", th_prog: "Latest milestone",
     prog_n90: (n) => `${n} recorded ${n === 1 ? "milestone" : "milestones"} in the last 90 days`, prog_none: "None recorded",
     ss: { std: "NIST standard (FIPS 204, 205)", std204: "NIST standard (FIPS 204)", std205: "NIST standard (FIPS 205)", sel: "NIST-selected, standard in development (FIPS 206)", hash: "NIST standard (SP 800-208)", round3: "Round 3 candidate, NIST additional signatures", dropped: "NIST round 3 finalist, not selected (2022)", var: "Non-standard parameters", custom: "Unpublished construction", none: "No post-quantum scheme", pre2: "Pre-standard (round 2)", pre3: "Pre-standard (round 3)" },
-    ss_s: { std: "NIST standard", sel: "FIPS 206 in development", hash: "SP 800-208", round3: "round 3 candidate", dropped: "not selected by NIST", var: "non-standard or pre-standard", custom: "unpublished construction", none: "none" },
+    ss_s: { std: "NIST standard", sel: "FIPS 206 in development", hash: "SP 800-208", round3: "round 3 candidate", dropped: "not selected by NIST", var: "non-standard or pre-standard", custom: "unpublished construction", none: "none yet" },
     scheme_other: "Custom scheme",
     level: (a, open) => a === "unassessed" ? "Not assessed" : a === "not_stated" ? "Parameter set not stated" : `NIST security category ${a.join(" / ")}` + (open && open.length ? ` · ${open.join(", ")} set not stated` : ""),
     hybrid: "Hybrid",
@@ -2804,26 +2804,17 @@ if (!PRE && "startViewTransition" in document) (function () {
   }, true);
   addEventListener("pageshow", clear);
 })();
-/* motion: charts grow the first time they scroll into view (transform and opacity only); 0.7.15: also a line that draws left to right and
-   key numbers that count up. Once per page view: a page whose motion has played in this view (Back, a filter, a language switch) shows its final
+/* motion: charts grow the first time they scroll into view (transform and opacity only); 0.7.15: also a line that draws left to right (the
+   key numbers' count-up was dropped in 0.7.24). Once per page view: a page whose motion has played in this view (Back, a filter, a language switch) shows its final
    state at once. The HTML always holds the final values; nothing here changes a box's size. */
 const PLAYED = new Set();
-function countUp(el) {
-  const t = el.textContent, m = t.match(/\d[\d,]*(?:\.\d+)?/); if (!m) return;
-  const end = parseFloat(m[0].replace(/,/g, "")), dec = (m[0].split(".")[1] || "").length, sep = m[0].includes(","), at = t.indexOf(m[0]);
-  if (!(end > 0)) return;
-  const fmt = (v) => t.slice(0, at) + (sep ? v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }) : v.toFixed(dec)) + t.slice(at + m[0].length);
-  const t0 = performance.now(), D = 700;
-  const step = (now) => { const k = Math.min((now - t0) / D, 1), e = 1 - Math.pow(1 - k, 3); el.textContent = k < 1 ? fmt(end * e) : t; if (k < 1) requestAnimationFrame(step); };
-  el.textContent = fmt(0); requestAnimationFrame(step);
-}
 function initMotion() {
   if (reduced() || !("IntersectionObserver" in window)) return;
   const key = location.pathname, again = PLAYED.has(key); PLAYED.add(key);
   document.documentElement.classList.add("anim");
   const all = [...document.querySelectorAll(".fig, .att-chart, .stat .card > b, .stbar")];
   if (again) { all.forEach((e) => e.classList.add("in")); return; }
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; e.target.classList.add("in"); io.unobserve(e.target); if (e.target.matches(".stat .card > b")) countUp(e.target); }), { threshold: 0, rootMargin: "0px 0px -15% 0px" });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; e.target.classList.add("in"); io.unobserve(e.target); /* 0.7.24: key numbers no longer count up from 0: a screenshot or a quick look mid-count read a wrong number (排查 B 12-20); a data source shows its figure as it is */ }), { threshold: 0, rootMargin: "0px 0px -15% 0px" });
   all.forEach((f) => io.observe(f));
 }
 /* the third home card: chains with posts on X in the 90 days before the check, counted at build time (D.xs) */
@@ -3411,7 +3402,7 @@ function renderChain() {
   const agilityNote = T(c.agility_note || {});
   const audit = c.audit ? c.audit.value : c.stage >= 3 ? "unknown" : "na";
   const summaryCard = (label, value) => `<div class="algo-fact"><dt>${esc(L(label))}</dt><dd>${value}</dd></div>`;
-  const shortTags = (labels) => labels.map((t) => `<span class="algo-tag">${esc(t)}</span>`).join(" ");
+  const shortTags = (labels) => labels.map((t) => `<span class="algo-tag">${esc(t.charAt(0).toUpperCase() + t.slice(1))}</span>`).join(" "); /* 0.7.24: a tag opens with a capital, as the other facts do ("none" read as a typo) */
   const algoSummary = `<dl class="algo-summary">
     ${summaryCard("k_family", shortTags((c.sfam && c.sfam.length ? c.sfam : ["none"]).map((f) => f === "own" && lang === "en" ? "Own design" : L("sfam")[f])))}
     ${summaryCard("k_status", shortTags(schemeStatus.length ? schemeStatus : [statusLabel("none")]))}

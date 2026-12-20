@@ -437,7 +437,7 @@ const PQSay = (() => {
     /* the reason comes from data/attention/events.json (the events of the peak week, a "share" phrase each), said as what happened that week */
     if (f.ev && f.ev.length) return { h: hook, m: [f.p < 0 && f.pv ? z(`前一周更猛，有 ${f.pv} 条：${f.ev.join("，")}。`, `The week before hit ${f.pv}, as ${f.ev.join(" and ")}.`) : z(`这一周：${f.ev.join("，")}。`, `That week: ${f.ev.join(" and ")}.`)],
       e: z("这和你的币有关吗？看看每个高峰背后发生了什么。", "Does it affect your coin? See what was behind each peak.") };
-    return { h: hook, m: f.p == null ? [] : [f.p < 0 ? z(`前一周还要多 ${Math.round(100 / (100 + f.p) * 100 - 100)}%。`, `The week before was ${Math.round(100 / (100 + f.p) * 100 - 100)}% higher.`) : z(`比前一周多 ${f.p}%。`, `That is ${f.p}% more than the week before.`)], e: z("每次高峰是什么引起的？看看每一天的走势。", "What set off each peak? See the day-by-day trend.") };
+    return { h: hook, m: f.p == null ? [] : [f.p < 0 ? z(`前一周还要多 ${Math.round(100 / (100 + (f.pe ?? f.p)) * 100 - 100)}%。`, `The week before was ${Math.round(100 / (100 + (f.pe ?? f.p)) * 100 - 100)}% higher.`) : z(`比前一周多 ${f.p}%。`, `That is ${f.p}% more than the week before.`)], e: z("每次高峰是什么引起的？看看每一天的走势。", "What set off each peak? See the day-by-day trend.") };
   });
   /* the government deadline: the date, who set it and whom it covers; then where the chains stand against it */
   withPl("of", (f) => ({ h: z(`美国政府定了期限：${f.y} 年后，自己的系统停用现有这类签名。`, `The US government has set a date: after ${f.y}, its own systems stop allowing today's signatures.`),
