@@ -328,7 +328,6 @@ const UI = {
     of_lad_h: "Deadlines by country", of_chk: (d) => `Every quote checked against its original document on ${d}.`,
     of_kind: { start: "Start migrating", deprecated: "Deprecated", complete: "Transition complete by", disallow: "Disallowed" }, of_this_year: "this year",
     of_mean_h: "What it means for your coins",
-    of_mean: ["These deadlines bind government systems, not blockchains."],
     of_mean_link: "See every chain, sorted by stage", of_all_h: "All sources", of_all_n: (n) => `${n} government documents, the full timeline and what comes next`,
     of_tbl: "Where each chain stands now: the tracker table",
     of_std: "The current standards and the people who designed them are on the designers page", of_dl2: "Download the deadlines (JSON)",
@@ -715,7 +714,6 @@ const UI = {
     of_lad_h: "各国的期限", of_chk: (d) => `每条引文均已对照原文核对，核对日期 ${d}。`,
     of_kind: { start: "开始迁移", deprecated: "弃用", complete: "迁移完成期限", disallow: "禁用" }, of_this_year: "今年",
     of_mean_h: "和你的币有什么关系",
-    of_mean: ["这些期限约束政府系统，不直接约束区块链。"],
     of_mean_link: "按阶段看每条链走到哪一步", of_all_h: "全部原文", of_all_n: (n) => `${n} 份政府文件、完整时间线和接下来的节点`,
     of_tbl: "每条链现在到哪个阶段：看主表",
     of_std: "现行标准和它们的设计者，见设计者页", of_dl2: "下载各国期限（JSON）",
@@ -2477,9 +2475,9 @@ function cumHTML() {
   const k = pts.filter((c) => +c.since.date.slice(0, 4) === yc).length;
   return fig({ id: "fig-since", say: { n: live.length, k, y: yc }, since: 1, h: "h2", scope: L("sc_live")(live.length), title: L("cum_title"), sub: esc(L("cum_note")(N, k, yc, live.length)), csv: "chart-mainnet-since.csv", src: SRC_CHAINS,
     body: `<div class="cum"><div class="yax" aria-hidden="true">${yl}</div><div class="cw"><div class="plot grow-y">
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="${line}V100H0Z"/><path d="${line}"/></svg>${lab}${dots}
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="${line}V100H0Z"/><path d="${line}"/></svg>${ZOOM ? `<i class="cum-brk" style="left:${100 - ZOOM}%" aria-hidden="true"></i>` : ""}${lab}${dots}
       <span class="ann" style="right:0;bottom:calc(${Y(N)}% + 12px)"><b>${N}</b> ${esc(L("cum_total"))}</span></div>
-      <div class="xax" aria-hidden="true">${xl.join("")}</div></div></div>${catKeys(live, true)}` });
+      <div class="xax" aria-hidden="true">${ZOOM ? `<i class="xbrk" style="left:${100 - ZOOM}%"></i>` : ""}${xl.join("")}</div></div></div>${catKeys(live, true)}` });
 }
 /* milestones over time: range and granularity change together (all by year, 2 years by month, 3 months by week) */
 let mrange = "y2";
@@ -2788,6 +2786,45 @@ function initSort(onPick) {
    to the next option that starts with the letters. On a touch screen the phone's own picker is the habit and the select is left as it is. */
 const DD_FIND = 15;
 let DD_N = 0;
+/* 0.7.25: the one site picker. Every list the site opens from a field runs on these three: a select's menu (ddSelect), a search box's
+   suggestions (ddCombo, in place of the browser's <datalist> list) and a filter picker (pickInit, /x/). menuNav marks the option
+   moved to and reads the keys: arrows, PageUp/PageDown, Home/End (in a list without a search box; in a box they move the caret),
+   Enter (and Space without a box) picks, Escape closes back to the field, Tab closes and moves on, and in a list without a box the
+   letters typed within a second jump to the option that starts with them. menuFind narrows the options to the words typed and says
+   when none is left; menuPlace fixes a list to the screen under its field (above it when there is more room there). */
+function menuNav(o) {
+  let act = -1, typed = "", typedAt = 0;
+  const mark = (i, scroll = true) => { const os = o.opts(); act = os.length ? Math.max(0, Math.min(i, os.length - 1)) : -1;
+    o.all().forEach((x) => x.classList.remove("act")); o.field().setAttribute("aria-activedescendant", act < 0 ? "" : os[act].id);
+    if (act >= 0) { os[act].classList.add("act"); if (scroll) os[act].scrollIntoView({ block: "nearest" }); } };
+  const key = (e) => {
+    const k = e.key, os = o.opts(), find = o.find();
+    if (k === "ArrowDown") mark(act + 1); else if (k === "ArrowUp") mark(act - 1);
+    else if (k === "Home" && !find) mark(0); else if (k === "End" && !find) mark(os.length - 1);
+    else if (k === "PageDown") mark(act + 8); else if (k === "PageUp") mark(act - 8);
+    else if (k === "Enter" || (k === " " && !find)) { if (act < 0) return false; o.pick(os[act]); }
+    else if (k === "Escape") { e.stopPropagation(); o.close(true); }
+    else if (k === "Tab") { o.close(false); return false; }
+    else if (!find && k.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const t = Date.now(); typed = (t - typedAt > 1000 ? "" : typed) + k.toLowerCase(); typedAt = t;
+      const from = typed.length > 1 ? act : act + 1, f = (i) => os[(from + i) % os.length].textContent.trim().toLowerCase().startsWith(typed);
+      for (let i = 0; i < os.length; i++) if (f(i)) { mark((from + i) % os.length); break; }
+    } else return false;
+    e.preventDefault(); return true;
+  };
+  return { mark, key, act: () => act };
+}
+const menuFind = (os, raw, none, hay) => { const t = PQSearch.norm(raw); let n = 0;
+  os.forEach((x) => { const on = !t || hay(x).includes(t); x.hidden = !on; n += on; });
+  if (none) { none.hidden = n > 0; none.textContent = n ? "" : L("pk_none")(raw.trim()); } return n; };
+const menuPlace = (anchor, pop) => {
+  const r = anchor.getBoundingClientRect(), vh = innerHeight, vw = document.documentElement.clientWidth, below = vh - r.bottom - 12, above = r.top - 12, up = below < 240 && above > below;
+  pop.classList.toggle("dd-up", up);
+  pop.style.maxHeight = Math.max(160, Math.min(420, up ? above : below)) + "px";
+  pop.style.minWidth = r.width + "px";
+  pop.style.top = up ? "" : r.bottom + 6 + "px"; pop.style.bottom = up ? vh - r.top + 6 + "px" : "";
+  const w = pop.offsetWidth; pop.style.left = Math.max(8, Math.min(r.left, vw - w - 8)) + "px";
+};
 const ddFine = () => matchMedia("(hover:hover) and (pointer:fine)").matches;
 function ddSelect(sel) {
   if (sel.dataset.dd || sel.multiple) return;
@@ -2807,12 +2844,9 @@ function ddSelect(sel) {
   Object.defineProperty(sel, "value", { configurable: true, get() { return dsc.get.call(this); }, set(x) { dsc.set.call(this, x); sync(); } });
   sel.addEventListener("change", sync);
   sync();
-  let act = -1, typed = "", typedAt = 0, list = null, q = null, none = null;
+  let list = null, q = null, none = null;
   const opts = () => [...list.querySelectorAll("[role=option]")].filter((o) => !o.hidden);
-  const mark = (i, scroll = true) => { const os = opts(); act = os.length ? Math.max(0, Math.min(i, os.length - 1)) : -1;
-    list.querySelectorAll(".act").forEach((o) => o.classList.remove("act"));
-    (q || list).setAttribute("aria-activedescendant", act < 0 ? "" : os[act].id);
-    if (act >= 0) { os[act].classList.add("act"); if (scroll) os[act].scrollIntoView({ block: "nearest" }); } };
+  const nav = menuNav({ opts, all: () => list.querySelectorAll(".act"), field: () => q || list, find: () => !!q, pick: (o) => pick(o), close: (r) => close(r) }), mark = nav.mark;
   const build = () => {
     const opt = (o, i) => o.value === "" && i === 0 && !q ? "" : `<li role="option" id="${id}-${i}" data-i="${i}" aria-selected="${o.selected && o.value !== ""}"${o.disabled ? ' aria-disabled="true"' : ""}${o.hasAttribute("translate") ? ` translate="${esc(o.getAttribute("translate"))}"` : ""}>${esc(o.textContent)}</li>`;
     let i = -1, g = 0;
@@ -2824,19 +2858,11 @@ function ddSelect(sel) {
     list = pop.querySelector(".dd-list"); q = pop.querySelector(".dd-q"); none = pop.querySelector(".dd-none");
   };
   /* the menu is fixed to the screen under the button (above it when there is more room there), so no scrolling box clips it */
-  const place = () => {
-    const r = btn.getBoundingClientRect(), vh = innerHeight, vw = document.documentElement.clientWidth, below = vh - r.bottom - 12, above = r.top - 12, up = below < 240 && above > below;
-    pop.classList.toggle("dd-up", up);
-    pop.style.maxHeight = Math.max(160, Math.min(420, up ? above : below)) + "px";
-    pop.style.minWidth = r.width + "px";
-    pop.style.top = up ? "" : r.bottom + 6 + "px"; pop.style.bottom = up ? vh - r.top + 6 + "px" : "";
-    const w = pop.offsetWidth; pop.style.left = Math.max(8, Math.min(r.left, vw - w - 8)) + "px";
-  };
+  const place = () => menuPlace(btn, pop);
   const isOpen = () => !pop.hidden;
-  const narrow = () => { const t = PQSearch.norm(q.value); let k = 0;
-    list.querySelectorAll("[role=option]").forEach((o) => { const on = !t || PQSearch.norm(o.textContent).includes(t); o.hidden = !on; k += on; });
+  const narrow = () => { menuFind([...list.querySelectorAll("[role=option]")], q.value, none, (o) => PQSearch.norm(o.textContent));
     list.querySelectorAll("ul[role=group]").forEach((g) => { g.parentElement.hidden = !g.querySelector("[role=option]:not([hidden])"); });
-    none.hidden = k > 0; none.textContent = k ? "" : L("pk_none")(q.value.trim()); mark(0); };
+    mark(0); };
   const onMove = () => { if (isOpen()) place(); };
   const open = () => {
     if (isOpen()) return; build(); pop.hidden = false; btn.setAttribute("aria-expanded", "true"); dd.classList.add("open"); place();
@@ -2853,32 +2879,65 @@ function ddSelect(sel) {
     close(true, () => { dsc.set.call(sel, val); sync(); sel.dispatchEvent(new Event("input", { bubbles: true })); sel.dispatchEvent(new Event("change", { bubbles: true })); }); };
   btn.addEventListener("click", () => (isOpen() ? close(false) : open()));
   btn.addEventListener("keydown", (e) => { if (["ArrowDown", "ArrowUp"].includes(e.key)) { e.preventDefault(); open(); } });
-  pop.addEventListener("keydown", (e) => {
-    const k = e.key, os = opts();
-    if (k === "ArrowDown") mark(act + 1); else if (k === "ArrowUp") mark(act - 1); else if (k === "Home" && !q) mark(0); else if (k === "End" && !q) mark(os.length - 1);
-    else if (k === "PageDown") mark(act + 8); else if (k === "PageUp") mark(act - 8);
-    else if (k === "Enter" || (k === " " && !q)) pick(os[act]);
-    else if (k === "Escape") { e.stopPropagation(); close(true); }
-    else if (k === "Tab") { close(false); return; }
-    else if (!q && k.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) { /* type-ahead: the letters typed within a second name the option */
-      const t = Date.now(); typed = (t - typedAt > 1000 ? "" : typed) + k.toLowerCase(); typedAt = t;
-      const from = typed.length > 1 ? act : act + 1, f = (i) => os[(from + i) % os.length].textContent.trim().toLowerCase().startsWith(typed);
-      for (let i = 0; i < os.length; i++) if (f(i)) { mark((from + i) % os.length); break; }
-    } else return;
-    e.preventDefault();
-  });
+  pop.addEventListener("keydown", nav.key);
   pop.addEventListener("input", (e) => { if (e.target === q) narrow(); });
   pop.addEventListener("click", (e) => { const o = e.target.closest("[role=option]"); if (o) pick(o); });
   pop.addEventListener("mousedown", (e) => { if (e.target !== q) e.preventDefault(); }); /* the box or the list keeps focus while an option is pressed */
-  pop.addEventListener("mousemove", (e) => { const o = e.target.closest("[role=option]"); if (o) { const i = opts().indexOf(o); if (i !== act) mark(i, false); } });
+  pop.addEventListener("mousemove", (e) => { const o = e.target.closest("[role=option]"); if (o) { const i = opts().indexOf(o); if (i !== nav.act()) mark(i, false); } });
   document.addEventListener("pointerdown", (e) => { if (isOpen() && !dd.contains(e.target)) close(false); }, true);
+}
+/* a search box with suggestions (<input list>): on a desktop the site's menu opens under the box as you type (or press the down
+   arrow), in place of the browser's grey list, and a pick puts the option's value in the box and fires change, so the page's own
+   handler adds it as before. An option the page marks disabled (a chain already compared) shows dimmed. On a touch screen the
+   phone's own suggestions stay. */
+function ddCombo(inp) {
+  const dl = document.getElementById(inp.getAttribute("list") || "");
+  if (!dl || inp.dataset.dd) return;
+  inp.dataset.dd = "1"; inp.removeAttribute("list");
+  const id = "dds" + ++DD_N, name = inp.getAttribute("aria-label") || inp.placeholder || "";
+  inp.setAttribute("role", "combobox"); inp.setAttribute("aria-autocomplete", "list"); inp.setAttribute("aria-expanded", "false"); inp.setAttribute("aria-controls", id + "-l");
+  const pop = document.createElement("div"); pop.className = "dd-pop dd-combo"; pop.hidden = true;
+  setHTML(pop, `<ul class="dd-list" id="${id}-l" role="listbox" aria-label="${esc(name)}"></ul><p class="dd-none" role="status" hidden></p>`);
+  const host = inp.closest("label") || inp; host.insertAdjacentElement("afterend", pop);
+  const list = pop.querySelector(".dd-list"), none = pop.querySelector(".dd-none");
+  const opts = () => [...list.querySelectorAll("[role=option]")].filter((o) => !o.hidden && o.getAttribute("aria-disabled") !== "true"); /* the keys pass over a dimmed option */
+  const isOpen = () => !pop.hidden;
+  const close = () => { if (!isOpen()) return; pop.hidden = true; inp.setAttribute("aria-expanded", "false"); inp.setAttribute("aria-activedescendant", "");
+    removeEventListener("scroll", onMove, true); removeEventListener("resize", onMove); };
+  const onMove = () => { if (isOpen()) menuPlace(inp, pop); };
+  const nav = menuNav({ opts, all: () => list.querySelectorAll(".act"), field: () => inp, find: () => true, pick: (o) => pick(o), close });
+  /* the options are read when the list opens, so the page's latest list (the chains still to add) is the one shown */
+  const open = () => {
+    setHTML(list, [...dl.querySelectorAll("option")].map((o, i) => /* not dl.options: Firefox leaves a disabled option out of it */ { const sub = o.label && o.label !== o.value ? o.label : (o.textContent.trim() !== o.value ? o.textContent.trim() : "");
+      return `<li role="option" id="${id}-${i}" data-v="${esc(o.value)}" aria-selected="false"${o.disabled ? ' aria-disabled="true"' : ""}><span>${esc(o.value)}</span>${sub ? `<span class="dd-sub">${esc(sub)}</span>` : ""}</li>`; }).join(""));
+    pop.hidden = false; inp.setAttribute("aria-expanded", "true"); menuPlace(inp, pop);
+    addEventListener("scroll", onMove, true); addEventListener("resize", onMove); };
+  const narrow = () => { if (!isOpen()) open(); menuFind([...list.children], inp.value, none, (o) => PQSearch.norm(o.textContent)); menuPlace(inp, pop);
+    const t = PQSearch.norm(inp.value), os = opts(), ex = os.findIndex((o) => PQSearch.norm(o.dataset.v) === t || PQSearch.norm(o.textContent) === t);
+    nav.mark(Math.max(0, ex), true); }; /* the option typed in full is the one Enter takes, else the first that matches */
+  /* the box is left (as Enter in the browser's own list does), which commits the value: the browser's change event when it fires,
+     else one of ours; so a page that redraws itself on the change never redraws twice */
+  const pick = (o) => { if (!o || o.getAttribute("aria-disabled") === "true") return; inp.value = o.dataset.v; close();
+    let told = false; const f = () => { told = true; }; inp.addEventListener("change", f, true);
+    if (document.activeElement === inp) inp.blur();
+    inp.removeEventListener("change", f, true); if (!told && inp.isConnected) inp.dispatchEvent(new Event("change", { bubbles: true })); };
+  inp.addEventListener("input", () => (inp.value.trim() ? narrow() : close()));
+  /* read before the page's own keys (its Enter commits what was typed): a key the list uses goes no further */
+  host.parentElement.addEventListener("keydown", (e) => { if (e.target !== inp) return;
+    if (!isOpen()) { if (e.key === "ArrowDown") { e.preventDefault(); narrow(); } return; }
+    if (nav.key(e)) e.stopPropagation(); }, true);
+  inp.addEventListener("blur", () => close());
+  pop.addEventListener("mousedown", (e) => e.preventDefault()); /* the box keeps focus while an option is pressed */
+  pop.addEventListener("click", (e) => pick(e.target.closest("[role=option]")));
+  pop.addEventListener("mousemove", (e) => { const o = e.target.closest("[role=option]"); if (o) { const i = opts().indexOf(o); if (i >= 0 && i !== nav.act()) nav.mark(i, false); } });
 }
 /* every select the page holds now or draws later (a chart's picker is made again when its view changes) */
 function initDDSel() {
   if (PRE || !ddFine()) return;
-  const all = (root) => { if (root.querySelectorAll) root.querySelectorAll("select:not([data-dd])").forEach(ddSelect); };
+  const one = (x) => (x.tagName === "SELECT" ? ddSelect(x) : ddCombo(x));
+  const all = (root) => { if (root.querySelectorAll) root.querySelectorAll("select:not([data-dd]), input[list]:not([data-dd])").forEach(one); };
   all(document);
-  new MutationObserver((ms) => { for (const m of ms) m.addedNodes.forEach((x) => { if (x.nodeType !== 1) return; if (x.tagName === "SELECT") ddSelect(x); else all(x); }); })
+  new MutationObserver((ms) => { for (const m of ms) m.addedNodes.forEach((x) => { if (x.nodeType !== 1) return; if (x.matches("select, input[list]")) one(x); else all(x); }); })
     .observe(document.body, { childList: true, subtree: true });
 }
 /* The labels along a chart's axis and beside its dots are all drawn, then the ones that do not fit are left out: a label that would
@@ -3671,7 +3730,7 @@ function foldList(fd) {
   if (!open) window.scrollBy(0, fd.getBoundingClientRect().top - y);
 }
 const XMAX = 3; // posts on X shown per chain before "Show N more"
-const xItem = (t, who, o = {}) => `<li><span class="when mono">${esc(fmtDate(t.date))}</span><div class="xb"><div class="xh">${who || ""}<b>${esc(t.who)}</b>${t.role && L("x_role")[t.role] ? `<span class="xrole">${esc(L("x_role")[t.role])}</span>` : ""}${o.rel === false ? "" : `<span class="xr">${esc(PAR(T(t.relation)).trim())}</span>`}<span class="ttag">${esc(L("xt_type")[t.type])}</span></div><p>${esc(T(t.summary))}</p><span class="note-small"><a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(L("xt_post"))} ↗</a>${o.nock || t.checked === o.day ? "" : ` · ${esc(L(o.day ? "xt_checked_s" : "xt_checked")(fmtDate(t.checked)))}`}</span></div></li>`;
+const xItem = (t, who, o = {}) => `<li><span class="when mono">${esc(fmtDate(t.date))}</span><div class="xb"><div class="xh">${who || ""}<b>${esc(t.who)}</b>${t.role && L("x_role")[t.role] ? `<span class="xrole">${esc(L("x_role")[t.role])}</span>` : ""}${o.rel === false || (t.role === "official" && /official|官方/i.test(T(t.relation) || "")) ? "" : `<span class="xr">${esc(PAR(T(t.relation)).trim())}</span>`}<span class="ttag">${esc(L("xt_type")[t.type])}</span></div><p>${esc(T(t.summary))}</p><span class="note-small"><a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(L("xt_post"))} ↗</a>${o.nock || t.checked === o.day ? "" : ` · ${esc(L(o.day ? "xt_checked_s" : "xt_checked")(fmtDate(t.checked)))}`}</span></div></li>`;
 /* one list of posts says each thing once: the date most of its posts were checked goes in one line above it, and only a post
    checked on another day carries its own date; a person's role is written on the first of their posts in a row, not again */
 /* on a chain page (nock) the posts carry no check dates: the page has one "Last checked", whose ⓘ gives the posts' date */
@@ -3746,14 +3805,12 @@ function pickInit(root, onPick) {
   ul.innerHTML = row(0, "", "", v.dataset.all, ul.dataset.all) + [...root.previousElementSibling.querySelectorAll("li[data-v]")].map((li, i) => row(i + 1, li.dataset.v, li.dataset.h, li.dataset.t || li.querySelector("a").textContent, li.querySelector(".n").textContent)).join(""); /* html-ok: the field's own options, no page text beyond what the page already holds */
   ul.firstElementChild.setAttribute("aria-selected", "true");
   const os = [...ul.children];
-  let act = -1, cur = "";
+  let cur = "";
   const vis = () => os.filter((o) => !o.hidden);
-  const mark = (i) => { const vs = vis(); act = vs.length ? Math.max(0, Math.min(i, vs.length - 1)) : -1;
-    os.forEach((o) => o.classList.remove("act")); inp.setAttribute("aria-activedescendant", act < 0 ? "" : vs[act].id);
-    if (act >= 0) { vs[act].classList.add("act"); vs[act].scrollIntoView({ block: "nearest" }); } };
-  const narrow = () => { const q = PQSearch.norm(inp.value); let n = 0;
-    os.forEach((o) => { const on = !q || o.dataset.h.includes(q) || PQSearch.norm(o.querySelector(".pk-t").textContent).includes(q); o.hidden = !on; n += on; });
-    none.hidden = n > 0; none.textContent = n ? "" : L("pk_none")(inp.value.trim()); sr.textContent = n ? L("pk_n")(n) : "";
+  /* the site's one picker (menuNav, menuFind): the same keys and search as every other list the site opens */
+  const nav = menuNav({ opts: vis, all: () => os, field: () => inp, find: () => true, pick: (o) => choose(o), close: (r) => close(r) }), mark = nav.mark;
+  const narrow = () => { const n = menuFind(os, inp.value, none, (o) => o.dataset.h + " " + PQSearch.norm(o.querySelector(".pk-t").textContent));
+    sr.textContent = n ? L("pk_n")(n) : "";
     mark(0); };
   const isOpen = () => !p.hidden;
   const show = () => { p.hidden = false; b.setAttribute("aria-expanded", "true"); };
@@ -3771,16 +3828,7 @@ function pickInit(root, onPick) {
   ul.addEventListener("click", (e) => { const o = e.target.closest("[role=option]"); if (o) choose(o); });
   ul.addEventListener("mousedown", (e) => e.preventDefault()); /* the box keeps focus while an option is pressed */
   inp.addEventListener("input", narrow);
-  inp.addEventListener("keydown", (e) => {
-    const vs = vis();
-    if (e.key === "ArrowDown") { e.preventDefault(); mark(act + 1); }
-    else if (e.key === "ArrowUp") { e.preventDefault(); mark(act - 1); }
-    else if (e.key === "Home") { e.preventDefault(); mark(0); }
-    else if (e.key === "End") { e.preventDefault(); mark(vs.length - 1); }
-    else if (e.key === "Enter") { e.preventDefault(); if (act >= 0) choose(vs[act]); }
-    else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(true); }
-    else if (e.key === "Tab") close(false);
-  });
+  inp.addEventListener("keydown", (e) => { if (e.key === "Enter") e.preventDefault(); nav.key(e); });
   document.addEventListener("pointerdown", (e) => { if (isOpen() && !root.contains(e.target)) close(false); });
   return { set, close, counts(fn) { os.forEach((o) => { const k = Object.keys(o.dataset).find((d) => d !== "h"), n = fn(o.dataset[k]); o.querySelector(".n").textContent = n; o.setAttribute("aria-disabled", String(!n && o.dataset[k] !== cur)); o.classList.toggle("dim", !n && o.dataset[k] !== cur); }); } };
 }
@@ -3840,7 +3888,7 @@ function renderX() {
         <div class="fs-f"><button type="button" class="btn" data-xclear>${esc(L("clear_all"))}</button><button type="button" class="btn primary fs-done" id="xdone">${esc(L("x_fs_done")(X.length))}</button></div>
       </div>
       <div class="fs-bg" id="fsbg" hidden></div></div>
-    <section class="xtalk xall" aria-label="${esc(listH)}"><div id="xlist">${months.map(mon).join("")}</div><button type="button" class="btn xmore" id="xmore" hidden></button></section>
+    <section class="xtalk xall" aria-label="${esc(listH)}"><p class="note-small xnone-f" id="xnone" hidden>${esc(L("xt_empty"))}${lang === "zh" ? "" : " "}<button type="button" class="link-btn" data-xclear>${esc(L("clear_all"))}</button></p><div id="xlist">${months.map(mon).join("")}</div><button type="button" class="btn xmore" id="xmore" hidden></button></section>
     <p class="note-small xfact">${esc(L("x_fact")(s.chains, s.usable, s.chains - s.usable, br, s.top, s.top_talk, s.top_usable, s.usable_native))}</p>
     <p class="note-small xrule">${esc(L("x_rule"))}${SEP(L("x_rule"))}<a href="${href("method/")}#xtalk">${esc(L("x_rule_link"))} <span aria-hidden="true">→</span></a></p>
   </div>`);
@@ -3876,6 +3924,14 @@ function renderX() {
       sec.hidden = !vis; if (inM) n += k;
     });
     if (pk.xm) pk.xm.counts((v) => (v === "" ? Object.values(mk).reduce((a, b) => a + b, 0) : mk[v] || 0));
+    /* 0.7.25: the type chips and the chain options count what the other two choices leave (a type with none is disabled, as a month is) */
+    const inT = (t) => !st.t || t.type === st.t, inC = (t) => !st.c || t.chain === st.c, inMo = (t) => !st.m || t.date.slice(0, 7) === st.m;
+    bar.querySelectorAll(".fbtn[data-xt]").forEach((b) => { const k = X.filter((t) => inC(t) && inMo(t) && (!b.dataset.xt || t.type === b.dataset.xt)).length;
+      b.querySelector(".n").textContent = k; b.disabled = !k && b.dataset.xt !== st.t; });
+    if (pk.xc) pk.xc.counts((v) => X.filter((t) => inT(t) && inMo(t) && (!v || t.chain === v)).length);
+    else bar.querySelectorAll(".fbtn[data-xc]").forEach((b) => { const k = X.filter((t) => inT(t) && inMo(t) && (!b.dataset.xc || t.chain === b.dataset.xc)).length; b.querySelector(".n").textContent = k; b.disabled = !k && b.dataset.xc !== st.c; });
+    /* a combination with no post says so in one line, with the way back */
+    document.getElementById("xnone").hidden = n > 0;
     const rest = st.m || st.all ? 0 : Math.max(0, idx - LIM);
     more.hidden = !rest; more.textContent = L("x_more")(rest);
     document.getElementById("xcount").textContent = L("shown")(n, X.length);
@@ -3901,6 +3957,7 @@ function renderX() {
     if (e.target.closest("[data-xclear]")) { st.t = ""; st.c = ""; st.m = ""; st.all = false; write(); apply(); }
   });
   more.addEventListener("click", () => { st.all = true; write(); apply(); });
+  document.getElementById("xnone").addEventListener("click", (e) => { if (e.target.closest("[data-xclear]")) { st.t = ""; st.c = ""; st.m = ""; st.all = false; write(); apply(); } });
   bar.querySelectorAll(".fpick").forEach((r) => { const k = r.dataset.pk; pk[k] = pickInit(r, (v) => { st[k === "xc" ? "c" : "m"] = v; st.all = false; write(); apply(); }); });
   initSheet();
   window.addEventListener("hashchange", fromHash); window.addEventListener("popstate", fromHash);
@@ -4492,8 +4549,8 @@ const ATT_HATCH = `<pattern id="att-hatch" width="6" height="6" patternUnits="us
    flags on the peaks (each links to its row in the table), flagged weeks striped, the week still running outlined with
    dashes, and the credit in the corner so a saved copy keeps it. rows: [week, en, zh, other, ratio, complete, flagged] */
 const ATT_G = (Wd) => ({ Wd, Ht: 300, ml: Wd < 500 ? 38 : 48, mr: Wd < 500 ? 8 : 14, mt: 44, mb: 26 });
-function attChart(rows, eps, log, Wd = 720, gran = "w", l7on = true) {
-  const { Ht, ml, mr, mt, mb } = ATT_G(Wd), iw = Wd - ml - mr, ih = Ht - mt - mb;
+function attChart(rows, eps, log, Wd = 720, gran = "w", l7on = true, room = 0) {
+  const G = ATT_G(Wd), { ml, mr, mb } = G, Ht = G.Ht + room, mt = G.mt + room, iw = Wd - ml - mr, ih = Ht - mt - mb;
   /* the rolling 7 days is a week-sized number: drawn on the weekly chart only */
   const L7 = gran === "w" && l7on && D.att && D.att.last7, tot = rows.map((r) => r[1] + r[2] + r[3]), mx = Math.max(...tot, L7 ? L7.all : 0, 1);
   /* linear: a round step (1, 2 or 5 times a power of ten) giving four or five gridlines; log: powers of ten */
@@ -4538,7 +4595,7 @@ function attChart(rows, eps, log, Wd = 720, gran = "w", l7on = true) {
   let LB = null; /* the last-7-days label's box, set when it is placed (below) */
   const flags = fl.map(({ e, i, X, cx, lv }) => { const P = Math.max(y(tot[i]), mt + 10), cy = Math.max(P - 22 - lv * 24, 13), C = cx.toFixed(1);
     return `<a href="#ev-${e.n}" aria-label="${esc(L("at_flag")(e.n, fmtDate(e.day)))}"><line x1="${X.toFixed(1)}" x2="${C}" y1="${P.toFixed(1)}" y2="${(cy + 11).toFixed(1)}" style="stroke:var(--ink-3)"/><circle cx="${C}" cy="${cy.toFixed(1)}" r="11" style="fill:var(--surface);stroke:var(--ink-2)"/><text x="${C}" y="${(cy + 3.5).toFixed(1)}" text-anchor="middle" style="font:600 12px var(--f-mono);fill:var(--ink)">${e.n}</text></a>`; }).join("");
-  return `<svg viewBox="0 0 ${Wd} ${Ht}" role="img" aria-label="${esc(L("at_chart_alt")(fmtDate(firstD), fmtDate(lastD), L("at_ax")[gran]))}" style="font-family:var(--f-body)"><defs>${ATT_HATCH}</defs>
+  const svgOut = `<svg viewBox="0 0 ${Wd} ${Ht}" role="img" aria-label="${esc(L("at_chart_alt")(fmtDate(firstD), fmtDate(lastD), L("at_ax")[gran]))}" style="font-family:var(--f-body)"><defs>${ATT_HATCH}</defs>
     ${ticks.map((v) => `<line x1="${ml}" x2="${Wd - mr}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" style="stroke:var(--line)"/><text x="${ml - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" style="font:500 12px var(--f-mono);fill:var(--ink-3)">${v >= 1000 ? N0(v / 1000) + "k" : N0(v)}</text>`).join("")}
     ${layer(() => 0, (r) => r[1], ATT_C.en)}${layer((r) => r[1], (r) => r[1] + r[2], ATT_C.zh)}${layer((r) => r[1] + r[2], (r) => r[1] + r[2] + r[3], ATT_C.other)}${hatch}${run}
     ${xt.map(([d, t], k) => { const X = ml + pos(d) / Math.max(rows.length - 1, 1) * iw, an = X < ml + 22 ? "start" : "middle"; return `<text x="${X.toFixed(1)}" y="${Ht - 8}" text-anchor="${an}" style="font:500 12px var(--f-mono);fill:var(--ink-3)">${esc(t)}</text>`; }).join("")}
@@ -4553,6 +4610,8 @@ function attChart(rows, eps, log, Wd = 720, gran = "w", l7on = true) {
       const over = (q) => obst.filter((o) => o.r > q.l && o.l < q.r && o.b > q.t && o.t < q.b).length * 10 + (rows.some((r, i) => x(i) > q.l - 2 && x(i) < q.r + 2 && y(tot[i]) < q.b + 2) ? 1 : 0);
       /* the preferred heights first, then every height down the plot in 4 px steps */
       const tops = [Y - fs - 1, Y - lh - 8, mt + 2, Y + 8, mt + ih - lh - 2, 2, ...Array.from({ length: Math.ceil(Ht / 4) }, (_, i) => 2 + i * 4)].map((t) => Math.min(Math.max(t, 2), Ht - mb - lh));
+      /* 0.7.25: on a log scale (which lifts the low weeks to the top), or when no height is clear, the plot steps down and the label sits above it, off the data */
+      if (!room && (log || tops.every((t) => over(box(t))))) { LB = "up"; return ""; }
       const T = tops.find((t) => !over(box(t))) ?? tops.reduce((a, t) => (over(box(t)) < over(box(a)) ? t : a), tops[0]), halo = "paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round";
       const lead = Math.abs(T + lh / 2 - Y) > lh ? `<line x1="${X.toFixed(1)}" x2="${X.toFixed(1)}" y1="${(T < Y ? T + lh : T).toFixed(1)}" y2="${(T < Y ? Y - 6 : Y + 6).toFixed(1)}" style="stroke:var(--ink-3);stroke-dasharray:2 2"/>` : ""; /* a far label points to its dot */
       LB = box(T); /* the watermark below steps aside for this box */
@@ -4562,7 +4621,7 @@ function attChart(rows, eps, log, Wd = 720, gran = "w", l7on = true) {
     ${(() => { /* the watermark: faint, in the middle of the plot. It is decoration, so it gives way: it moves, nearest place to the middle first (6 px steps up or down, 12 px sideways), until it clears the last-7-days label and every flag; so no date of the data can put it over them */
       const big = Wd < 500, s0 = big ? 22 : 32, s1 = big ? 16 : 22, s2 = big ? 9 : 12, hw = Math.max(WM_H.length * s0 * .66, WM_U.length * s2 * .62) / 2 + 4;
       const wbox = (cx, c) => ({ l: cx - hw, r: cx + hw, t: c - s0, b: c + s1 + s2 * .4 }), hit = (a, o) => o.r > a.l && o.l < a.r && o.b > a.t && o.t < a.b;
-      const blocks = [...(LB ? [{ l: LB.l - 10, r: LB.r + 10, t: LB.t - 4, b: LB.b + 4, w: 100 }] : []), ...fgeo.map((f) => ({ l: Math.min(f.cx, f.X) - 13, r: Math.max(f.cx, f.X) + 13, t: f.cy - 12, b: f.P, w: 1 }))];
+      const blocks = [...(LB && LB !== "up" ? [{ l: LB.l - 10, r: LB.r + 10, t: LB.t - 4, b: LB.b + 4, w: 100 }] : []), ...fgeo.map((f) => ({ l: Math.min(f.cx, f.X) - 13, r: Math.max(f.cx, f.X) + 13, t: f.cy - 12, b: f.P, w: 1 }))];
       const mx0 = ml + iw / 2, my0 = mt + ih / 2, spots = [];
       for (let dy = -ih; dy <= ih; dy += 6) for (let dx = -iw; dx <= iw; dx += 12) { const b = wbox(mx0 + dx, my0 + dy); if (b.l >= ml && b.r <= ml + iw && b.t >= mt && b.b <= mt + ih) spots.push([mx0 + dx, my0 + dy, dx * dx + dy * dy]); }
       spots.sort((a, b) => a[2] - b[2]);
@@ -4570,6 +4629,7 @@ function attChart(rows, eps, log, Wd = 720, gran = "w", l7on = true) {
       const q = spots.find((q) => !score(q)) ?? spots.reduce((a, q) => (score(q) < score(a) ? q : a), spots[0] || [mx0, my0]);
       return `<g class="wm-c-svg" aria-hidden="true" style="pointer-events:none;opacity:var(--wm-o);fill:var(--ink)"><text x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}" text-anchor="middle" style="font:700 ${s0}px var(--f-body)">${WM_H}</text><text x="${q[0].toFixed(1)}" y="${(q[1] + s1).toFixed(1)}" text-anchor="middle" style="font:500 ${s2}px var(--f-mono)">${WM_U}</text></g>`; })()}
   </svg>`;
+  return LB === "up" ? attChart(rows, eps, log, Wd, gran, l7on, 44) : svgOut;
 }
 /* 欠账总表 §6.6 (12-09): monthly Wikipedia page views of the article on post-quantum cryptography (data/attention/wiki_monthly.json,
    scripts/wiki_views.py): how much the general public looks the subject up, next to the posts on X */
@@ -4841,9 +4901,10 @@ const attShareOpts = (o) => { const done = o.rs.filter((r) => r[5]), last = o.rs
 /* a saved chart: the colors resolved (a file has no page styles), a background, and a bottom line with source and date */
 function attSave(kind, rows, log, gran = "w", l7 = false, from = null) {
   const cs = getComputedStyle(document.documentElement), res = (s) => s.replace(/var\((--[a-z0-9-]+)\)/g, (_, v) => (cs.getPropertyValue(v).trim() || "#888").replace(/"/g, "'"));
-  const foot = `<text x="48" y="318" style="font:500 11px sans-serif;fill:${cs.getPropertyValue("--ink-3").trim()}">${esc(L("at_save_foot")(fmtDate(D.att.end)))}</text>`;
-  const s = res(attChart(rows, D.att.episodes.filter((e) => e.events.length).map((e, k) => ({ ...e, n: k + 1 })), log, 720, gran, l7)).replace(/viewBox="0 0 720 300"/, 'viewBox="0 0 720 330" width="1440" height="660" xmlns="http://www.w3.org/2000/svg"')
-    .replace(/(<svg[^>]*>)/, `$1<rect width="720" height="330" fill="${cs.getPropertyValue("--surface").trim()}"/>`).replace(/<\/svg>$/, `${foot}</svg>`).replace(/<a [^>]*>|<\/a>/g, "");
+  const foot = (h) => `<text x="48" y="${h + 18}" style="font:500 11px sans-serif;fill:${cs.getPropertyValue("--ink-3").trim()}">${esc(L("at_save_foot")(fmtDate(D.att.end)))}</text>`;
+  const s0 = res(attChart(rows, D.att.episodes.filter((e) => e.events.length).map((e, k) => ({ ...e, n: k + 1 })), log, 720, gran, l7)), h = +(/viewBox="0 0 720 (\d+)"/.exec(s0) || [0, 300])[1]; /* 300, or taller when the last-7-days label sits above the plot */
+  const s = s0.replace(/viewBox="0 0 720 \d+"/, `viewBox="0 0 720 ${h + 30}" width="1440" height="${(h + 30) * 2}" xmlns="http://www.w3.org/2000/svg"`)
+    .replace(/(<svg[^>]*>)/, `$1<rect width="720" height="${h + 30}" fill="${cs.getPropertyValue("--surface").trim()}"/>`).replace(/<\/svg>$/, `${foot(h)}</svg>`).replace(/<a [^>]*>|<\/a>/g, "");
   const name = `quantum-attention-${gran === "m" ? "monthly-" : gran === "d" ? "daily-" : ""}${D.att.end}${lang === "zh" ? "-zh" : ""}`;
   /* an app's own browser (X, Telegram, WeChat, Instagram) cannot download: the picture is shown under the buttons, with the line to press and hold it (as on /make/) */
   const hold = (blob) => { if (!inApp() || !from) return; let f = document.getElementById("att-hold");
@@ -4948,11 +5009,27 @@ function scatterSVG(mode, compact = false) {
   const grid = ticks(xmin, xmax).map((v) => `<line class="sigsz-g" x1="${X(v)}" y1="${Ty}" x2="${X(v)}" y2="${H - By}"/><line class="sigsz-tk" x1="${X(v)}" y1="${H - By}" x2="${X(v)}" y2="${H - By + 6}"/><text class="sigsz-t" x="${X(v)}" y="${H - By + 18}" text-anchor="middle">${lab(v)}</text>`).join("")
     + ticks(ymin, ymax).map((v) => `<line class="sigsz-g" x1="${Lx}" y1="${Y(v)}" x2="${W - Rx}" y2="${Y(v)}"/><line class="sigsz-tk" x1="${Lx - 6}" y1="${Y(v)}" x2="${Lx}" y2="${Y(v)}"/><text class="sigsz-t" x="${Lx - 10}" y="${Y(v) + 4}" text-anchor="end">${lab(v)}</text>`).join("");
   const axes = `<line class="sigsz-axl" x1="${Lx}" y1="${Ty}" x2="${Lx}" y2="${H - By}"/><line class="sigsz-axl" x1="${Lx}" y1="${H - By}" x2="${W - Rx}" y2="${H - By}"/>`;
-  const placed = pts.map((p) => ({ p, n: scatterCount(p, mode), x: X(p.pk), y: Y(p.sig), r: 10 + Math.sqrt(scatterCount(p, mode)) * 2 }));
-  const dots = placed.map(({ p, n, r, x, y }) => {
+  /* 0.7.25: big dots are drawn first (under the small ones), and dots that sit on each other are eased apart so every count can be
+     read and every dot clicked: a dot moves at most 0.85 of its radius from its value, so its true point (where the crosshair goes)
+     stays inside its circle; no dot is moved to another value */
+  const placed = pts.map((p) => { const n = scatterCount(p, mode), x = X(p.pk), y = Y(p.sig); return { p, n, x, y, x0: x, y0: y, r: 10 + Math.sqrt(n) * 2 }; }).sort((a, b) => b.r - a.r);
+  for (let it = 0; it < 40; it++) {
+    let moved = false;
+    for (let i = 0; i < placed.length; i++) for (let j = i + 1; j < placed.length; j++) {
+      const a = placed[i], b = placed[j], need = Math.max(a.r, b.r) + Math.min(a.r, b.r) * 0.5;
+      let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+      if (d >= need) continue;
+      if (d < 0.01) { dx = 1; dy = -1; d = Math.SQRT2; } /* the same value: the later one steps up and right */
+      const push = (need - d) / 2, ux = dx / d, uy = dy / d;
+      a.x -= ux * push; a.y -= uy * push; b.x += ux * push; b.y += uy * push; moved = true;
+    }
+    for (const q of placed) { const ox = q.x - q.x0, oy = q.y - q.y0, o = Math.hypot(ox, oy), m = q.r * 0.85; if (o > m) { q.x = q.x0 + ox / o * m; q.y = q.y0 + oy / o * m; } }
+    if (!moved) break;
+  }
+  const dots = placed.map(({ p, n, r, x, y, x0, y0 }) => {
     const title = `${szLabel(p)} · ${szCat(p)} · ${L("sz_pk")} ${p.pk} / ${L("sz_sig")} ${p.sig}`;
     return `<g class="sigsz-pt${n ? "" : " sigsz-ref"}" data-id="${esc(p.id)}" data-fam="${esc(p.family)}" tabindex="0" role="button" aria-pressed="false" aria-label="${esc(title)}">
-      <circle class="sigsz-dot" cx="${x}" cy="${y}" r="${r}" style="--point:${SZ_COL[p.family] || "#888"}"/>
+      <circle class="sigsz-dot" cx="${x}" cy="${y}" r="${r}" data-vx="${x0}" data-vy="${y0}" style="--point:${SZ_COL[p.family] || "#888"}"/>
       ${n ? `<text class="sigsz-n" x="${x}" y="${y}" dy=".35em" text-anchor="middle">${n}</text>` : ""}</g>`;
   }).join("");
   const cross = `<g class="sigsz-xh" hidden aria-hidden="true"><line class="sigsz-xh-x"/><line class="sigsz-xh-y"/></g>`;
@@ -5027,7 +5104,7 @@ function bindScatter() {
   };
   const showCross = (pt) => {
     const svg = svgOf(), xh = svg && svg.querySelector(".sigsz-xh"), dot = pt.querySelector(".sigsz-dot"); if (!svg || !xh || !dot) return;
-    const cx = +dot.getAttribute("cx"), cy = +dot.getAttribute("cy");
+    const cx = +(dot.dataset.vx || dot.getAttribute("cx")), cy = +(dot.dataset.vy || dot.getAttribute("cy")); /* the crosshair marks the value, not the eased dot */
     const { lx, by, h } = svg.dataset;
     const vx = xh.querySelector(".sigsz-xh-x"), hy = xh.querySelector(".sigsz-xh-y");
     vx.setAttribute("x1", cx); vx.setAttribute("x2", cx); vx.setAttribute("y1", cy); vx.setAttribute("y2", +h - +by);
@@ -5075,7 +5152,7 @@ function bindScatter() {
     if (locked && e.type === "keydown") { const x = sheet.querySelector("[data-sigszx]"); if (x) x.focus({ preventScroll: true }); }
   };
   const showTip = (pt) => {
-    const tip = tipEl(); if (!tip || phone() || locked) return;
+    const tip = tipEl(); if (!tip || phone() || pt.dataset.id === locked) return;
     const p = D.scatter.points.find((x) => x.id === pt.dataset.id); if (!p) return;
     setHTML(tip, scatterTip(p, mode)); tip.hidden = false;
     const box = plot.getBoundingClientRect(), r = pt.getBoundingClientRect();
@@ -5161,12 +5238,15 @@ function bindScatter() {
     const fb = e.target.closest("[data-sigszf]"); if (fb && !fam) { spot = fb.dataset.sigszf; paintFam(); }
   });
   root.addEventListener("pointermove", (e) => {
-    if (!e.target.closest(".sigsz-svg") || locked) return;
-    const pt = nearest(e); if (pt) { showCross(pt); showTip(pt); } else { hideTip(); hideCross(); }
+    if (!e.target.closest(".sigsz-svg")) return;
+    /* 0.7.25: with a card open, hovering another dot still tells its sizes (the crosshair stays on the chosen one) */
+    const pt = nearest(e);
+    if (locked) { if (pt && pt.dataset.id !== locked) showTip(pt); else hideTip(); return; }
+    if (pt) { showCross(pt); showTip(pt); } else { hideTip(); hideCross(); }
   });
   root.addEventListener("pointerout", (e) => {
     if (e.target.closest("[data-sigszf]") && (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest("[data-sigszf]"))) { spot = ""; paintFam(); }
-    if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest("#sigsz-plot")) { if (!locked) { hideTip(); hideCross(); } }
+    if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest("#sigsz-plot")) { hideTip(); if (!locked) hideCross(); }
   });
   root.addEventListener("focusin", (e) => { const pt = e.target.closest(".sigsz-pt"); if (pt) { showCross(pt); showTip(pt); } });
   root.addEventListener("focusout", (e) => { if (!locked && (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest(".sigsz-pt"))) { hideTip(); hideCross(); } });
@@ -5406,7 +5486,7 @@ function renderOfficial() {
       <p class="note-small cite"><span lang="${T(n.doc) && n.doc.zh !== n.doc.en ? lang : "en"}">${esc(T(n.doc) || n.body)}</span> · <a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(L("of_open"))} ↗</a></p>${n.row && n.row.scope && once("scope:" + T(n.row.name)) ? `<p class="note-small">${esc(T(n.row.scope))}</p>` : ""}</div>`;
   }
   /* 3. what it means for coins */
-  const mean = `<h2 id="coins">${esc(L("of_mean_h"))}</h2><ul class="of-mean">${L("of_mean").map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+  const mean = `<h2 id="coins">${esc(L("of_mean_h"))}</h2><p class="of-scope">${esc(T(TL.scope))}</p>
     <p class="of-mean-a"><a href="${href("")}#chains?sort=stage_d">${esc(L("of_mean_link"))} →</a></p>`;
   put("app", () => `<div class="page"><section class="how of"><article class="prose wide">
     <h1 id="of-h1">${esc(L("nav_official"))}</h1>
@@ -5422,7 +5502,6 @@ function renderOfficial() {
       </div></div>
       <div class="of-panel" id="of-panel" aria-live="polite"></div>
     </figure>
-    <p class="of-scope">${esc(T(TL.scope))}</p>
     <p class="go-line">${D.extra && D.extra.designers ? `<a href="${href("designers/")}">${esc(L("of_std"))} →</a> · ` : ""}<a href="${href("")}#chains">${esc(L("of_tbl"))} →</a></p>
     <h2 id="next">${esc(L("of_next_h"))}</h2><p class="note-small">${esc(L("of_next_note"))}</p>
     <ul class="of-next">${TL.next.map((n) => `<li><b>${esc(T(n.when))}</b><span>${esc(T(n.what))}</span><span class="note-small"><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(T(n.src))} ↗</a></span></li>`).join("")}</ul>
@@ -6124,7 +6203,7 @@ function renderCompare() {
   const table = cs.length >= 2 ? `<div class="tablebox"><table class="cmp"><thead><tr><th scope="col"><span class="sr">${esc(L("cmp_row"))}</span></th>${cs.map((c) => `<th scope="col"><a href="${chainURL(c.id)}">${chainIcon(c, 24)}${esc(name(c))}</a></th>`).join("")}</tr></thead>
     <tbody>${rows.map(([kk, f]) => `<tr><th scope="row">${esc(L(kk))}</th>${cs.map((c) => `<td data-l="${esc(name(c))}" data-c="${c.id}">${f(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${ex ? cmpTry() + cmpSummary(ids) : ""}` : `<p class="vw-none">${esc(L("cmp_need"))}</p>${cmpTry()}${cmpSummary()}`;
   const picker = D.pick ? `<p class="row-btns"><a class="btn" href="${href("compare/")}?c=${ids.join(",")}">${esc(L("cmp_change"))} →</a></p>`
-    : `<div class="cmp-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("cmp_add"))}</span><input id="cmp-q" type="search" autocomplete="off" placeholder="${esc(L("cmp_add"))}" list="cmp-list"></label><datalist id="cmp-list">${D.chains.filter(listed).slice().sort((a, b) => name(a).localeCompare(name(b))).map((c) => `<option value="${esc(name(c))}">`).join("")}</datalist>
+    : `<div class="cmp-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("cmp_add"))}</span><input id="cmp-q" type="search" autocomplete="off" placeholder="${esc(L("cmp_add"))}" list="cmp-list"></label><datalist id="cmp-list">${D.chains.filter(listed).slice().sort((a, b) => name(a).localeCompare(name(b))).map((c) => `<option value="${esc(name(c))}"${ids.includes(c.id) ? " disabled" : ""}>`).join("")}</datalist>
       <div class="cmp-on">${cs.map((c) => `<button type="button" class="chip-x" data-rm="${c.id}" aria-label="${esc(L("cmp_rm")(name(c)))}">${esc(name(c))} ×</button>`).join("")}</div>
       <p class="note-small" id="cmp-full" role="status" hidden>${esc(L("cmp_full"))}</p></div>`;
   const title = D.pick && cs.length === 2 ? L("cmp_pair")(name(cs[0]), name(cs[1])) : !ex && cs.length >= 2 ? L("cmp_t")(cs.map(name).join(lang === "zh" ? "、" : ", ")) : L("cmp_title");

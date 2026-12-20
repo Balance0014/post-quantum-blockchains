@@ -344,6 +344,9 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .cum .xax{position:relative;height:18px;margin-top:6px;font:11px/1 var(--f-mono);color:var(--ink-3)}
 .cum .xax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .cum .xax small{font-size:10px;color:var(--ink-3)}.cum .xax span.mt{font-size:10px}
+/* 0.7.25: where the axis changes scale (whole years, then this year by month) a dashed line runs up the plot and the axis is cut with a double slash */
+.cum .cum-brk{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line-2);pointer-events:none}
+.cum .xbrk{position:absolute;top:-10px;width:12px;height:12px;transform:translateX(-50%);background:linear-gradient(115deg,transparent 30%,var(--ink-3) 30% 40%,var(--surface) 40% 60%,var(--ink-3) 60% 70%,transparent 70%)}
 .keys{display:flex;flex-wrap:wrap;gap:6px var(--sp-4);font-size:var(--t-xs);color:var(--ink-2);margin-top:var(--sp-3)}
 .keys span{display:inline-flex;align-items:center;gap:6px}
 .keys i{width:12px;height:12px;border-radius:3px;background:var(--sc)}
@@ -1296,7 +1299,9 @@ details.dz-g[open] summary .chev{transform:rotate(180deg)}
 .of-list > li{padding:var(--sp-3) 0;border-top:1px solid var(--line);min-width:0}
 .of-d,.of-panel{min-width:0}
 .of-next{display:grid;gap:var(--sp-2)}
-@media (max-width:600px){.of-terms dl div{grid-template-columns:1fr;gap:2px}.of-axis{min-width:500px;margin:0 var(--sp-5)}}
+@media (max-width:600px){.of-terms dl div{grid-template-columns:1fr;gap:2px}/* 0.7.25: a phone has no room for nine years of dots and labels on one line; the line becomes a row of the deadline years (each opens
+   its documents in the panel, as on a desktop), and every document is in the list below */
+  .of-axis{min-width:0;height:auto;margin:0;display:flex;flex-wrap:wrap;gap:var(--sp-2)}.of-axis>:not(.of-dy){display:none}.of-axis .of-dy{position:static;transform:none;padding:0 var(--sp-3)}.of-axis .of-dy::before{display:none}}
 /* official timeline, second pass: deadline years under the line, quotes, the CNSA 2.0 schedule */
 .of-head{font-weight:600;line-height:1.5}
 .of-dy{position:absolute;top:136px;transform:translateX(-50%);font:600 11px/1 var(--f-mono);color:var(--bad);background:var(--bad-bg);border:1px solid color-mix(in srgb,var(--bad) 45%,transparent);border-radius:var(--r-full);padding:5px 7px;min-height:26px;cursor:pointer}
@@ -1669,9 +1674,6 @@ section.arch-i{margin-block:var(--sp-6)}
 .ld-it summary .chev{grid-column:3;grid-row:1;margin-top:4px;color:var(--ink-3)}
 .ld-it[open] summary .chev{transform:rotate(180deg)}
 .ld-it .of-d{padding:0 0 var(--sp-2) 22px}
-.prose ul.of-mean{list-style:none;padding:0;margin:0;display:grid;gap:var(--sp-2);counter-reset:m}
-.of-mean li{position:relative;padding-left:30px;line-height:1.55;counter-increment:m}
-.of-mean li::before{content:counter(m);position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:var(--sunk);color:var(--ink-2);font:600 12px/20px var(--f-mono);text-align:center}
 .of-mean-a{font-weight:600}
 details.att-fold{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);min-width:0}
 details.att-fold > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-3) var(--sp-4);min-height:44px;font-weight:600}
@@ -2083,7 +2085,7 @@ main:focus{outline:none}
 .xk{display:grid;gap:2px;padding:var(--sp-3) var(--sp-4)}.xk b{font:600 var(--t-2xl)/1.1 var(--f-mono);color:var(--ink)}.xk .l{font-size:var(--t-sm);color:var(--ink-2)}.xk small{font-size:var(--t-xs);color:var(--ink-3)}
 .xsh-row{max-width:860px;margin-top:var(--sp-2)}.xsh-row .xsh{margin:0}
 /* 0.7.14 (A4): on a desktop the three filters share one row; on a phone they stay in the Filter sheet, which wraps */
-@media (min-width:641px){.xbar .fs-b .filters{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-5)}.xbar .fs-b .frow{flex:0 1 auto}.xbar .fs-b .frow .lab{min-width:0}}
+@media (min-width:641px){.xbar .fs-b .filters{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-5)}.xbar .fs-b .frow{flex:0 1 auto}.xbar .fs-b .frow .lab{min-width:0}.xbar .fs-b .fpick{flex:none}.xbar .fs-b .pk-w{max-width:none}.xbar .fs-b .fpick .pk-b{min-width:200px}}
 .xroles{display:flex;flex-wrap:wrap;align-items:center;gap:6px var(--sp-3);margin:0;font-size:var(--t-sm)}
 .xroles .lab{color:var(--ink-3)}.xroles ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px var(--sp-3)}
 .xroles li{display:inline-flex;align-items:center;gap:6px}.xroles .n{color:var(--ink-3)}
@@ -2245,7 +2247,7 @@ ul.src li:has(.arc-c){display:list-item} /* (flex took the bullet away from ever
 .mk-f legend,.mk-by>span,.mk-t>span{display:block;font-size:var(--t-xs);letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--ink-3);margin-bottom:var(--sp-2);padding:0}
 .mk-seg{display:flex;flex-wrap:wrap;gap:var(--sp-1);padding:3px;border-radius:10px;background:var(--sunk);border:1px solid var(--line)}
 .mk-seg button{font:inherit;font-size:var(--t-sm);border:0;background:none;color:var(--ink-2);padding:8px var(--sp-3);border-radius:7px;cursor:pointer;flex:1 1 auto;min-height:40px;transition:background var(--ease),color var(--ease)}@media (hover:hover){.mk-seg button:hover{color:var(--ink)}}
-.mk-seg button[aria-checked="true"]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:var(--sh-1)}
+.mk-seg button[aria-checked="true"]{background:var(--accent-soft);color:var(--accent-ink);font-weight:600;box-shadow:inset 0 0 0 1px var(--accent)} /* 0.7.25: the site's selected look (a filter chip's), not a dark key on a dark rail */
 .mk-seg button:disabled{opacity:.4;cursor:not-allowed}
 .mk-seg button:focus-visible,.chip-x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .mk-pick{margin-top:var(--sp-3)}
@@ -2755,6 +2757,9 @@ select.dd-nat{display:none!important}
 .dd-pop .dd-list li[hidden]{display:none}
 .dd-pop .dd-list li.dd-g{display:block;min-height:0;padding:var(--sp-2) var(--sp-3) var(--sp-1);font-size:var(--t-xs);font-weight:600;color:var(--ink-3);cursor:default}
 .dd-pop .dd-list li[aria-disabled="true"]{opacity:.45;cursor:default}
+.dd-pop .dd-list li .dd-sub{margin-left:auto;padding-left:var(--sp-3);font-size:var(--t-xs);color:var(--ink-3)}
+/* 0.7.25: a picker box draws no browser glyph of its own (the datalist ▾, the search ×): the site's menu, or the phone's own list, is the picker */
+.cmp-pick input::-webkit-calendar-picker-indicator,.mk-pick input::-webkit-calendar-picker-indicator,#mk-dz-f input::-webkit-calendar-picker-indicator,.cmp-pick input::-webkit-search-cancel-button,.mk-pick input::-webkit-search-cancel-button,#mk-dz-f input::-webkit-search-cancel-button{display:none!important;-webkit-appearance:none}
 .dd-q{flex:none;display:block;width:100%;box-sizing:border-box;font:inherit;font-size:var(--t-sm);min-height:36px;padding:6px 10px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--bg,var(--surface));color:var(--ink)}
 .dd-q:focus{outline:none;border-color:var(--accent)}
 .dd-none{margin:var(--sp-2) var(--sp-3);font-size:var(--t-sm);color:var(--ink-3)}
