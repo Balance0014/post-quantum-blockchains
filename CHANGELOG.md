@@ -7,7 +7,7 @@ Each release opens with a short summary; the details follow.
 - Internet Computer: a new timeline row for 14 Dec 2026. NNS proposal 145697 moved subnet io67a to a replica whose node-to-node TLS prefers the hybrid X25519MLKEM768 (ML-KEM) key exchange. Node certificates stay Ed25519; key exchange is not a signature, so the stage stays 1.
 - The home answer opens with the same figure as the top of the page (7 of the 70 major chains) and gives the count over all chains second. A chain's "Is it quantum safe?" answer is one line of fact and one line saying the page is a record, not a security rating.
 - Fewer words across the home page, chain pages, the attention, designers, milestones and method pages; no number, date, source or disclaimer was removed.
-- Design: the attention chart is drawn whole and fades in; small text is at least 12px; on a wide screen the latest updates sit beside the opening question; the table no longer cuts a signature name or its tags; a phone card shows availability as a small tag and its last update on up to two lines; the phone menu is one column filling the screen; a chain page's line under its name is one quiet line; a correction notice sits inside the answer it corrects.
+- Design: the attention chart is drawn whole and fades in; small text is at least 12px; on a wide screen the latest updates sit beside the opening question; the table gives a signature name two lines instead of cutting it; a phone card shows availability as a small tag and its last update on up to two lines; the phone menu is one column filling the screen; a chain page's line under its name is one quiet line; a correction notice sits inside the answer it corrects.
 
 ## 0.7.23 — December 20, 2026
 
