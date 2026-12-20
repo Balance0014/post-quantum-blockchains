@@ -1142,8 +1142,11 @@ footer.site{contain-intrinsic-size:auto 280px}
 .sigsz{margin:var(--sp-8) 0;padding:var(--sp-4);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
 .sigsz-h{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:flex-start;justify-content:space-between}
 .sigsz-h h2{margin:0;font-size:var(--t-xl)}
-.sigsz-tog{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin:var(--sp-3) 0 var(--sp-2)}
-.sigsz-tog .btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+/* 0.7.24: one segmented control, both halves on one line, as a mode switch looks in a mature product */
+.sigsz-tog{display:inline-flex;gap:0;margin:var(--sp-3) 0 var(--sp-2);padding:3px;border-radius:999px;background:var(--sunk);box-shadow:inset 0 0 0 1px var(--line)}
+.sigsz-tog .btn{border:0;border-radius:999px;background:none;min-height:36px;padding-inline:14px;white-space:nowrap;color:var(--ink-2)}
+.sigsz-tog .btn[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.25),inset 0 0 0 1px var(--line-2)}
+.sigsz-num{margin:0 0 var(--sp-2)}
 .sigsz-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3);align-items:stretch}
 .sigsz-plot{position:relative;width:100%;overflow:hidden;touch-action:pan-y}
 .sigsz-svg{width:100%;height:auto;display:block;background:var(--sunk);border-radius:var(--r-md);touch-action:pan-y}

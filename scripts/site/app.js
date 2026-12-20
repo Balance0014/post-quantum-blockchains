@@ -301,7 +301,7 @@ const UI = {
     sz_note: "Post-quantum public key and signature sizes (not full transaction size).",
     sz_more: "Notes",
     sz_src: "The figure follows Balance's post-quantum research",
-    sz_main: "Mainnet only", sz_all: "All (including proposals and test networks)",
+    sz_main: "Mainnet", sz_num: "The number in a dot: how many chains use it.", sz_all: "All, incl. proposals",
     sz_fam: { "lattice-based": "Lattice", "hash-based": "Hash-based", multivariate: "Multivariate", classical: "Classical reference" },
     sz_nist: (n) => `NIST security category ${n}`, sz_tgt: (n) => `target category ${n}`, sz_nocat: "no NIST security category",
     sz_pk: "Public key", sz_sig: "Signature", sz_pk_ax: "Public key (bytes)", sz_sig_ax: "Signature (bytes)", sz_bytes: (n) => `${n.toLocaleString("en-US")} bytes`,
@@ -688,7 +688,7 @@ const UI = {
     sz_note: "仅统计抗量子算法的公钥与签名大小，非整笔交易体积",
     sz_more: "说明",
     sz_src: "图式来自 Balance 的抗量子研究",
-    sz_main: "只看主网在用", sz_all: "全部（含提案、测试网）",
+    sz_main: "主网在用", sz_num: "圆点里的数字：用它的链有几条。", sz_all: "全部（含提案）",
     sz_fam: { "lattice-based": "格密码", "hash-based": "哈希签名", multivariate: "多变量", classical: "传统对照" },
     sz_nist: (n) => `NIST 安全类别 ${n}`, sz_tgt: (n) => `目标类别 ${n}`, sz_nocat: "无 NIST 安全类别",
     sz_pk: "公钥", sz_sig: "签名", sz_pk_ax: "公钥（字节）", sz_sig_ax: "签名（字节）", sz_bytes: (n) => `${n.toLocaleString("en-US")} 字节`,
@@ -4779,7 +4779,7 @@ function scatterSection() {
       <button type="button" class="btn sm" data-sigszm="all" aria-pressed="false">${esc(L("sz_all"))}</button>
     </div>
     <div class="sigsz-leg" role="group" aria-label="${esc(L("sz_h"))}">${Object.keys(L("sz_fam")).map((k) => `<button type="button" class="sigsz-fam" data-sigszf="${k}" aria-pressed="false"><i style="background:${SZ_COL[k]}"></i>${esc(L("sz_fam")[k])}</button>`).join("")}</div>
-    <p class="note-small sigsz-hint sigsz-hint-d">${esc(L("sz_hover"))}</p>
+    <p class="note-small sigsz-num">${esc(L("sz_num"))}</p><p class="note-small sigsz-hint sigsz-hint-d">${esc(L("sz_hover"))}</p>
     <label class="sigsz-picker"><span>${esc(L("sz_pick"))}</span><select id="sigsz-choice"><option value="">${esc(L("sz_choose"))}</option>${scatterChoices("main")}</select></label>
     <div class="sigsz-stage">
       <div class="sigsz-plot" id="sigsz-plot">${scatterSVG("main")}<div class="sigsz-tip" id="sigsz-tip" hidden></div></div>
@@ -4802,7 +4802,7 @@ const scatterChoices = (mode, family = "") => scatterPoints(mode).filter((p) => 
   `<option value="${esc(p.id)}" translate="no">${esc(szLabel(p))}</option>`).join("");
 function scatterSVG(mode, compact = false) {
   const S = D.scatter, pts = scatterPoints(mode);
-  const W = compact ? 560 : 920, H = compact ? 440 : 500;
+  const W = compact ? 560 : 920, H = compact ? 520 : 500; /* 0.7.24: taller on a phone, so the dots crowd less */
   const Lx = compact ? 94 : 72, Rx = 32, Ty = 36, By = 66;
   const xs = S.points.map((p) => p.pk), ys = S.points.map((p) => p.sig);
   const xmin = Math.log10(Math.min(...xs) * 0.7), xmax = Math.log10(Math.max(...xs) * 1.4);
