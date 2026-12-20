@@ -40,5 +40,5 @@ test('every listed chain has exactly one crypto-agility value, the filter row su
   expect(r.bad).toEqual([]);
   expect(Object.values(r.per).reduce((a, b) => a + b, 0)).toBe(r.total);
   await page.goto(u('chains/raqcoin/'));
-  await expect(page.locator('.kv', { hasText: lang === 'zh' ? '密码敏捷性' : 'Crypto-agility' })).toContainText(lang === 'zh' ? '已具备' : 'Supported');
+  await expect(page.locator('#d-algo .algo-summary .algo-fact', { hasText: lang === 'zh' ? '密码敏捷性' : 'Crypto-agility' }).locator('dd')).toContainText(lang === 'zh' ? '已具备' : 'Supported');
 });
