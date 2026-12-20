@@ -4605,6 +4605,22 @@
    "unverified": [],
    "x_talk": [
     {
+     "date": "2026-12-19",
+     "who": "Algorand",
+     "relation": {
+      "en": "Official Algorand account",
+      "zh": "Algorand 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Says Algorand has used Falcon-1024 post-quantum signatures on mainnet since 2022, and that native ML-DSA accounts and Falcon-512 support are coming early next year.",
+      "zh": "称 Algorand 主网自 2022 年起使用 Falcon-1024 抗量子签名；明年初将推出原生 ML-DSA 账户，并支持 Falcon-512。"
+     },
+     "url": "https://x.com/Algorand/status/2134326392561299606",
+     "checked": "2026-12-20"
+    },
+    {
      "date": "2026-12-17",
      "who": "Algorand",
      "relation": {
@@ -12601,6 +12617,22 @@
    "unverified": [],
    "x_talk": [
     {
+     "date": "2026-12-19",
+     "who": "Sui",
+     "relation": {
+      "en": "Official Sui account",
+      "zh": "Sui 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Points to an interview with EmanAbio and Mysten Labs cryptographer aniketpkate on Sui and post-quantum security.",
+      "zh": "转述 EmanAbio 与 Mysten Labs 密码学家 aniketpkate 谈 Sui 抗量子工作的访谈。"
+     },
+     "url": "https://x.com/SuiNetwork/status/2134302824733528097",
+     "checked": "2026-12-20"
+    },
+    {
      "date": "2026-12-14",
      "who": "Sui",
      "relation": {
@@ -19498,6 +19530,22 @@
     "date": "2026-12-09"
    },
    "x_talk": [
+    {
+     "date": "2026-12-19",
+     "who": "Aptos",
+     "relation": {
+      "en": "Official Aptos account",
+      "zh": "Aptos 官方号"
+     },
+     "role": "official",
+     "type": "proposal",
+     "summary": {
+      "en": "Says that under AIP-137, Aptos accounts can already add post-quantum signatures on testnet, and that the governance vote to bring them to mainnet is open.",
+      "zh": "称按 AIP-137，Aptos 账户已可在测试网加上抗量子签名，把该功能带到主网的治理投票现已开放。"
+     },
+     "url": "https://x.com/Aptos/status/2134332941195248014",
+     "checked": "2026-12-20"
+    },
     {
      "date": "2026-12-18",
      "who": "Aptos",

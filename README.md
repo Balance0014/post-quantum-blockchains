@@ -11,7 +11,7 @@ Data as of December 19, 2026:
 
 - Of the 71 chains in the CoinGecko top 200 that need upgrading (each with a network of its own), **7** let holders sign with post-quantum keys on mainnet today: Zcash, NEAR Protocol, Sui, Bittensor, Algorand, Pearl and Starknet; **16** post-quantum native chains have done so by default since genesis.
 - Of all **97** chains listed, **28** offer post-quantum signatures on mainnet (16 by default, 12 opt-in).
-- **158** original posts on X in the last 90 days in which official accounts or core figures talk about their chain's quantum plans, from 48 of the 97 chains, each checked: [see the posts](https://balance0014.github.io/post-quantum-blockchains/x/).
+- **161** original posts on X in the last 90 days in which official accounts or core figures talk about their chain's quantum plans, from 48 of the 97 chains, each checked: [see the posts](https://balance0014.github.io/post-quantum-blockchains/x/).
 <!-- /summary -->
 
 ## What's in the map
