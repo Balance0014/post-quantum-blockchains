@@ -2721,3 +2721,6 @@ html.bt .entries .entry > .en-n{min-width:0}
   .dhead .meta .term{border-bottom:0}
 }
 
+/* 0.7.24: a long chain name in /changes/ (table cell or correction heading) wraps at large text instead of running off a phone screen */
+.lp-tab .lp-c a,.cr-g h2 a{max-width:100%;overflow-wrap:anywhere;min-width:0}
+.cr-list>.cr-g{min-width:0}
