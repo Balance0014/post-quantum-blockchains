@@ -1,6 +1,6 @@
 {
  "about": "One short line per source a milestone rests on (scripts/source_change.py); the daily patrol compares against it.",
- "checked_on": "2026-12-19",
+ "checked_on": "2026-12-20",
  "sources": {
   "https://eips.ethereum.org/EIPS/eip-8288": "Draft",
   "https://eips.ethereum.org/EIPS/eip-8558": "Draft",
@@ -77,7 +77,7 @@
   "https://github.com/ethereum/EIPs/blob/e400af2874d6728bfd369f1851c24f250c8825f7/EIPS/eip-8081.md": "Draft",
   "https://github.com/ethereum/EIPs/pull/12902": "open|draft|Add EIP: ML-DSA-44 Protocol Verifier",
   "https://github.com/ethereumclassic/ECIPs/pull/557": "open|draft|ECIP (draft) - Quantum-resistance for Ethereum Classic: ML-DSA verification precompile",
-  "https://github.com/ethereumclassic/ECIPs/pull/592": "open|ready|ECIP(DRAFTS) A post-quantum path for ETC",
+  "https://github.com/ethereumclassic/ECIPs/pull/592": "merged|ready|ECIP(DRAFTS) A post-quantum path for ETC",
   "https://github.com/ethereumclassic/core-geth/pull/5": "open|draft|Wip/mldsa65 precompile 0101 ecip draft",
   "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1594": "open|ready|HIP-1594: Post-Quantum Keys for Accounts, Tokens and Topics",
   "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1595": "open|ready|HIP-1595: Post-Quantum Block Proofs with an Address Book Chain",
@@ -102,6 +102,7 @@
   "https://github.com/near/nearcore/pull/15878": "merged|ready|feat(post-quantum): stabilize ML-DSA-65 signatures at protocol version 85",
   "https://github.com/near/nearcore/pull/17110": "merged|ready|feat(post-quantum): accept a hybrid staking key in the stake action",
   "https://github.com/near/nearcore/releases/tag/2.13.0": "2026-07-09T13:07:41Z|published|release|2.13.0",
+  "https://github.com/nimiq/core-rs-albatross/releases/tag/v1.7.0": "2026-06-15T18:18:00Z|published|release|Mainnet 1.7.0",
   "https://github.com/pearl-research-labs/pearl/issues/113": "open|None|feat(wallet): add native P2MR-XMSS support",
   "https://github.com/pearl-research-labs/pearl/pull/111": "open|ready|feat(xmss): add P2MR post-quantum transaction proof",
   "https://github.com/pearl-research-labs/pearl/pull/463": "merged|ready|chore(wallet): remove partial PQ support",
@@ -129,18 +130,25 @@
  },
  "view_soft": {
   "https://bscscan.com/blocks": "2026-12-17",
+  "https://bttcscan.com/": "2026-12-20",
   "https://cardanoscan.io/": "2026-12-17",
   "https://etherscan.io/blocks": "2026-12-17",
   "https://explorer.adifoundation.ai/": "2026-12-17",
   "https://explorer.kaspa.org/": "2026-12-17",
   "https://explorer.nervos.org/": "2026-12-17",
+  "https://explorer.pqch.org/": "2026-12-20",
   "https://explorer.solana.com/": "2026-12-17",
   "https://explorer.theqrl.org/": "2026-12-17",
+  "https://hyperevmscan.io/": "2026-12-20",
+  "https://mantlescan.xyz/": "2026-12-20",
+  "https://memecorescan.io/": "2026-12-20",
   "https://monadscan.com/": "2026-12-17",
   "https://plasmascan.to/": "2026-12-17",
   "https://polygonscan.com/": "2026-12-17",
   "https://stablescan.xyz/": "2026-12-17",
   "https://tronscan.org/": "2026-12-17",
-  "https://www.oklink.com/x-layer": "2026-12-17"
+  "https://voyager.online/": "2026-12-20",
+  "https://www.oklink.com/x-layer": "2026-12-17",
+  "https://xdcscan.com/": "2026-12-20"
  }
 }
