@@ -1639,6 +1639,9 @@ const countText = (n) => { const w = isDefault() ? 0 : watchRows().length; retur
 const optionN = (k, v) => { const key = k + "=" + v; if (!(key in OPT_N)) OPT_N[key] = D.chains.filter((c) => F[k].test(c, v)).length + (W_KEYS.includes(k) ? (D.watch || []).filter((c) => F[k].test(c, v)).length : 0); return OPT_N[key]; };
 const OPT_N = {};
 const shownVals = (k) => F[k].vals.filter((v) => k === "net" || optionN(k, v) > 0);
+/* 0.7.25: an option no rated chain has (only chains pending listing, or a network state no chain is in today) lists no row: its chip is hidden, and shown again while an address chooses it, so the link keeps working */
+const RATED_N = {};
+const ratedNone = (k, v) => { if (v == null) return false; const key = k + "=" + v; if (!(key in RATED_N)) RATED_N[key] = D.chains.filter((c) => F[k].test(c, v)).length; return RATED_N[key] === 0; };
 const isDefault = () => KEYS.every((k) => state[k] == null) && !state.q.trim();
 function filtered() {
   const rows = D.chains.filter((c) => matches(c));
@@ -1996,11 +1999,11 @@ const LAB = { cat: "cat_label", cons: "cons_label", issue: "issue_label", burn: 
 const fLabel = (k, v) => k === "q" ? `“${v}”` : F[k].lab(v);
 /* 欠账总表 §6.8: an option with no chain keeps its definition and says why it is empty */
 const zTip = (tip, zero) => [tip, zero ? L(nOn() ? "f_zero_f" : "f_zero") : ""].filter(Boolean).join("\n");
-/* the number is the listed chains; a lighter "+1" beside it counts the chains pending listing that the same press would show */
+/* the number is the listed chains; the chains pending listing that the same press would show are counted under the table (countText), not on the chip */
 const nwText = (k, v) => { const w = watchWith(k, v); return w ? "+" + w : ""; };
 function fbtn(k, v, inner, tip) {
   const n = countWith(k, v), w = nwText(k, v), on = state[k] === v, off = !on && !n && !w;
-  return `<button type="button" class="fbtn" data-k="${k}" data-v="${v == null ? "" : v}" aria-pressed="${on}"${off ? ' aria-disabled="true"' : ""}${tip ? ` data-tip0="${esc(tip)}"` : ""}${tip || off ? ` data-tip="${esc(zTip(tip, off))}"` : ""}>${inner}<span class="n">${n}</span>${k === "stage" ? "" : `<span class="nw" title="${esc(L("f_nw"))}">${w}</span>`}</button>`;
+  return `<button type="button" class="fbtn" data-k="${k}" data-v="${v == null ? "" : v}" aria-pressed="${on}"${off ? ' aria-disabled="true"' : ""}${!on && ratedNone(k, v) ? " hidden" : ""}${tip ? ` data-tip0="${esc(tip)}"` : ""}${tip || off ? ` data-tip="${esc(zTip(tip, off))}"` : ""}>${inner}<span class="n">${n}</span></button>`;
 }
 /* 欠账总表 §6.8: the table's "Chains that need upgrading" counts more chains than the home cards (73 vs 78, and 6 vs 11 at
    stage 4): the cards count the CoinGecko top 200 only. The option's note says how the two numbers split, from the data */
@@ -2706,9 +2709,7 @@ function renderTable(write, motion) {
     const k = b.dataset.k, v = b.dataset.v === "" ? null : (k === "stage" ? +b.dataset.v : b.dataset.v);
     const n = countWith(k, v), w = nwText(k, v), on = state[k] === v, off = !on && n === 0 && !w;
     b.querySelector(".n").textContent = n;
-    const pending = b.querySelector(".nw");
-    if (pending) pending.textContent = w;
-    b.setAttribute("aria-pressed", String(on));
+    b.setAttribute("aria-pressed", String(on)); b.hidden = !on && ratedNone(k, v);
     /* 欠账总表 §6.8: an option with no chain stays tappable (greyed); a tap says why instead of doing nothing */
     b.setAttribute("aria-disabled", String(off));
     const t = zTip(b.dataset.tip0 || "", off); if (t) b.dataset.tip = t; else delete b.dataset.tip;
@@ -2757,6 +2758,106 @@ function initSort(onPick) {
   list.addEventListener("mousemove", (e) => { const o = e.target.closest("[role=option]"); if (o) mark(opts().indexOf(o)); });
   /* capture phase: a click on a term's tooltip stops the click from bubbling, and must still close the menu */
   document.addEventListener("click", (e) => { if (!list.hidden && !dd.contains(e.target)) close(false); }, true);
+}
+/* 0.7.25: a <select> on a desktop (a fine pointer that hovers) opens the site's own menu, the sort menu's look and keys, not the system's
+   grey list: the select stays in the page holding the value (hidden), and a .dd-btn with a listbox stands in for it. A pick sets the
+   select's value and fires its change event, so every page's own handler is unchanged. Option groups become headings; a list of more
+   than DD_FIND options has a search box on top (as the filter pickers). Keys: arrows, Home, End, Enter, Escape, Tab, and typing jumps
+   to the next option that starts with the letters. On a touch screen the phone's own picker is the habit and the select is left as it is. */
+const DD_FIND = 15;
+let DD_N = 0;
+const ddFine = () => matchMedia("(hover:hover) and (pointer:fine)").matches;
+function ddSelect(sel) {
+  if (sel.dataset.dd || sel.multiple) return;
+  sel.dataset.dd = "1";
+  const n = ++DD_N, id = "dds" + n;
+  const name = () => sel.getAttribute("aria-label") || (sel.labels && sel.labels[0] ? [...sel.labels[0].childNodes].filter((x) => x !== sel && !(x.classList && x.classList.contains("ddsel"))).map((x) => x.textContent).join("").trim() : "")
+    || ((sel.closest("fieldset") || {}).querySelector ? (sel.closest("fieldset").querySelector("legend") || {}).textContent || "" : "");
+  const dd = document.createElement("div");
+  dd.className = "dd ddsel" + (sel.className ? " " + sel.className.split(/\s+/).map((c) => "dd-" + c).join(" ") : "");
+  setHTML(dd, `<button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="dd-v"></span>${ICON_CHEV}</button><div class="dd-pop" hidden></div>`);
+  sel.insertAdjacentElement("afterend", dd); sel.classList.add("dd-nat");
+  const btn = dd.querySelector(".dd-btn"), pop = dd.querySelector(".dd-pop"), v = dd.querySelector(".dd-v");
+  const cur = () => sel.options[sel.selectedIndex];
+  const sync = () => { const o = cur(), t = o ? o.textContent : ""; v.textContent = t; btn.setAttribute("aria-label", [name(), t].filter(Boolean).join(": ")); if (o && o.hasAttribute("translate")) v.setAttribute("translate", o.getAttribute("translate")); else v.removeAttribute("translate"); };
+  /* a script that sets the value (sel.value = x) is shown on the button too */
+  const dsc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
+  Object.defineProperty(sel, "value", { configurable: true, get() { return dsc.get.call(this); }, set(x) { dsc.set.call(this, x); sync(); } });
+  sel.addEventListener("change", sync);
+  sync();
+  let act = -1, typed = "", typedAt = 0, list = null, q = null, none = null;
+  const opts = () => [...list.querySelectorAll("[role=option]")].filter((o) => !o.hidden);
+  const mark = (i, scroll = true) => { const os = opts(); act = os.length ? Math.max(0, Math.min(i, os.length - 1)) : -1;
+    list.querySelectorAll(".act").forEach((o) => o.classList.remove("act"));
+    (q || list).setAttribute("aria-activedescendant", act < 0 ? "" : os[act].id);
+    if (act >= 0) { os[act].classList.add("act"); if (scroll) os[act].scrollIntoView({ block: "nearest" }); } };
+  const build = () => {
+    const opt = (o, i) => o.value === "" && i === 0 && !q ? "" : `<li role="option" id="${id}-${i}" data-i="${i}" aria-selected="${o.selected && o.value !== ""}"${o.disabled ? ' aria-disabled="true"' : ""}${o.hasAttribute("translate") ? ` translate="${esc(o.getAttribute("translate"))}"` : ""}>${esc(o.textContent)}</li>`;
+    let i = -1, g = 0;
+    const body = [...sel.children].map((c) => c.tagName === "OPTGROUP"
+      ? `<li role="none"><ul role="group" aria-labelledby="${id}-g${++g}"><li role="presentation" class="dd-g" id="${id}-g${g}">${esc(c.label)}</li>${[...c.children].map((o) => opt(o, ++i)).join("")}</ul></li>`
+      : opt(c, ++i)).join("");
+    const many = sel.options.length > DD_FIND;
+    setHTML(pop, `${many ? `<input type="text" class="dd-q" role="combobox" aria-expanded="true" aria-controls="${id}-l" aria-autocomplete="list" aria-label="${esc(name())}" placeholder="${esc(L("pk_ph"))}" autocomplete="off" spellcheck="false">` : ""}<ul class="dd-list" id="${id}-l" role="listbox" tabindex="-1" aria-label="${esc(name())}">${body}</ul>${many ? `<p class="dd-none" role="status" hidden></p>` : ""}`);
+    list = pop.querySelector(".dd-list"); q = pop.querySelector(".dd-q"); none = pop.querySelector(".dd-none");
+  };
+  /* the menu is fixed to the screen under the button (above it when there is more room there), so no scrolling box clips it */
+  const place = () => {
+    const r = btn.getBoundingClientRect(), vh = innerHeight, vw = document.documentElement.clientWidth, below = vh - r.bottom - 12, above = r.top - 12, up = below < 240 && above > below;
+    pop.classList.toggle("dd-up", up);
+    pop.style.maxHeight = Math.max(160, Math.min(420, up ? above : below)) + "px";
+    pop.style.minWidth = r.width + "px";
+    pop.style.top = up ? "" : r.bottom + 6 + "px"; pop.style.bottom = up ? vh - r.top + 6 + "px" : "";
+    const w = pop.offsetWidth; pop.style.left = Math.max(8, Math.min(r.left, vw - w - 8)) + "px";
+  };
+  const isOpen = () => !pop.hidden;
+  const narrow = () => { const t = PQSearch.norm(q.value); let k = 0;
+    list.querySelectorAll("[role=option]").forEach((o) => { const on = !t || PQSearch.norm(o.textContent).includes(t); o.hidden = !on; k += on; });
+    list.querySelectorAll("ul[role=group]").forEach((g) => { g.parentElement.hidden = !g.querySelector("[role=option]:not([hidden])"); });
+    none.hidden = k > 0; none.textContent = k ? "" : L("pk_none")(q.value.trim()); mark(0); };
+  const onMove = () => { if (isOpen()) place(); };
+  const open = () => {
+    if (isOpen()) return; build(); pop.hidden = false; btn.setAttribute("aria-expanded", "true"); dd.classList.add("open"); place();
+    const os = opts(), s = os.findIndex((o) => o.getAttribute("aria-selected") === "true"); mark(Math.max(0, s));
+    (q || list).focus({ preventScroll: true });
+    addEventListener("scroll", onMove, true); addEventListener("resize", onMove);
+    OVL.open(id, () => close(false));
+  };
+  const close = (refocus, then) => { if (!isOpen()) return; pop.hidden = true; btn.setAttribute("aria-expanded", "false"); dd.classList.remove("open");
+    removeEventListener("scroll", onMove, true); removeEventListener("resize", onMove);
+    if (refocus) btn.focus({ preventScroll: true }); OVL.end(id, then); };
+  /* the choice is told once the menu's history entry is gone, so a jump it makes (a section's #id) is not undone by that step back */
+  const pick = (o) => { if (!o || o.getAttribute("aria-disabled") === "true") return; const val = sel.options[+o.dataset.i].value;
+    close(true, () => { dsc.set.call(sel, val); sync(); sel.dispatchEvent(new Event("input", { bubbles: true })); sel.dispatchEvent(new Event("change", { bubbles: true })); }); };
+  btn.addEventListener("click", () => (isOpen() ? close(false) : open()));
+  btn.addEventListener("keydown", (e) => { if (["ArrowDown", "ArrowUp"].includes(e.key)) { e.preventDefault(); open(); } });
+  pop.addEventListener("keydown", (e) => {
+    const k = e.key, os = opts();
+    if (k === "ArrowDown") mark(act + 1); else if (k === "ArrowUp") mark(act - 1); else if (k === "Home" && !q) mark(0); else if (k === "End" && !q) mark(os.length - 1);
+    else if (k === "PageDown") mark(act + 8); else if (k === "PageUp") mark(act - 8);
+    else if (k === "Enter" || (k === " " && !q)) pick(os[act]);
+    else if (k === "Escape") { e.stopPropagation(); close(true); }
+    else if (k === "Tab") { close(false); return; }
+    else if (!q && k.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) { /* type-ahead: the letters typed within a second name the option */
+      const t = Date.now(); typed = (t - typedAt > 1000 ? "" : typed) + k.toLowerCase(); typedAt = t;
+      const from = typed.length > 1 ? act : act + 1, f = (i) => os[(from + i) % os.length].textContent.trim().toLowerCase().startsWith(typed);
+      for (let i = 0; i < os.length; i++) if (f(i)) { mark((from + i) % os.length); break; }
+    } else return;
+    e.preventDefault();
+  });
+  pop.addEventListener("input", (e) => { if (e.target === q) narrow(); });
+  pop.addEventListener("click", (e) => { const o = e.target.closest("[role=option]"); if (o) pick(o); });
+  pop.addEventListener("mousedown", (e) => { if (e.target !== q) e.preventDefault(); }); /* the box or the list keeps focus while an option is pressed */
+  pop.addEventListener("mousemove", (e) => { const o = e.target.closest("[role=option]"); if (o) { const i = opts().indexOf(o); if (i !== act) mark(i, false); } });
+  document.addEventListener("pointerdown", (e) => { if (isOpen() && !dd.contains(e.target)) close(false); }, true);
+}
+/* every select the page holds now or draws later (a chart's picker is made again when its view changes) */
+function initDDSel() {
+  if (PRE || !ddFine()) return;
+  const all = (root) => { if (root.querySelectorAll) root.querySelectorAll("select:not([data-dd])").forEach(ddSelect); };
+  all(document);
+  new MutationObserver((ms) => { for (const m of ms) m.addedNodes.forEach((x) => { if (x.nodeType !== 1) return; if (x.tagName === "SELECT") ddSelect(x); else all(x); }); })
+    .observe(document.body, { childList: true, subtree: true });
 }
 /* The labels along a chart's axis and beside its dots are all drawn, then the ones that do not fit are left out: a label that would
    overlap one already kept, or run past the chart's edge, is hidden (visibility), so on a phone every label left is legible. Labels are
@@ -4789,8 +4890,11 @@ function scatterCount(p, mode) {
   return p.n_all;
 }
 const scatterPoints = (mode) => D.scatter.points.filter((p) => scatterCount(p, mode) > 0 || p.ref || p.family === "classical");
-const scatterChoices = (mode, family = "") => scatterPoints(mode).filter((p) => !family || p.family === family).map((p) =>
-  `<option value="${esc(p.id)}" translate="no">${esc(szLabel(p))}</option>`).join("");
+/* 0.7.25: the picker's points grouped by family (the legend's order and words), by name inside each */
+const scatterChoices = (mode, family = "") => { const ps = scatterPoints(mode).filter((p) => !family || p.family === family);
+  return Object.keys(SZ_COL).map((f) => { const g = ps.filter((p) => p.family === f).sort((a, b) => szLabel(a).localeCompare(szLabel(b), undefined, { numeric: true }));
+    return g.length ? `<optgroup label="${esc(L("sz_fam")[f] || f)}">${g.map((p) => `<option value="${esc(p.id)}" translate="no">${esc(szLabel(p))}</option>`).join("")}</optgroup>` : ""; }).join("")
+    + ps.filter((p) => !Object.hasOwn(SZ_COL, p.family)).map((p) => `<option value="${esc(p.id)}" translate="no">${esc(szLabel(p))}</option>`).join(""); };
 function scatterSVG(mode, compact = false) {
   const S = D.scatter, pts = scatterPoints(mode);
   const W = compact ? 560 : 920, H = compact ? 520 : 500; /* 0.7.24: taller on a phone, so the dots crowd less */
@@ -4853,6 +4957,12 @@ function bindScatter() {
   const tipEl = () => document.getElementById("sigsz-tip");
   const narrow = matchMedia("(max-width: 720px)");
   const phone = () => narrow.matches;
+  /* 0.7.25: a clicked point's card opens beside the dot on a desktop (a popover, turned to whichever side has room); on a phone or any
+     screen without hover it is a sheet that slides up from the bottom, closed by a swipe down, a tap outside, × or Escape */
+  const asSheet = () => phone() || matchMedia("(hover:none)").matches;
+  const stage = root.querySelector(".sigsz-stage"), bg = document.createElement("div");
+  bg.className = "sigsz-bg"; bg.hidden = true; stage.appendChild(bg);
+  const dotOf = () => [...points()].find((g) => g.dataset.id === locked);
   const svgOf = () => plot.querySelector("svg");
   const hideTip = () => { const tip = tipEl(); if (tip) { tip.hidden = true; setHTML(tip, ""); } };
   const hideCross = () => { const xh = plot.querySelector(".sigsz-xh"); if (xh) xh.setAttribute("hidden", ""); root.querySelectorAll(".sigsz-pt").forEach((g) => g.classList.remove("sigsz-hov")); };
@@ -4871,6 +4981,8 @@ function bindScatter() {
   };
   const close = () => {
     locked = ""; sheet.hidden = true; setHTML(sheet, ""); choice.value = "";
+    sheet.classList.remove("sigsz-bs", "sigsz-pop", "sigsz-in"); sheet.removeAttribute("role"); sheet.removeAttribute("aria-label"); sheet.style.cssText = "";
+    bg.hidden = true; document.documentElement.classList.remove("sigsz-open");
     hideTip(); hideCross();
     points().forEach((g) => { g.classList.remove("sigsz-on"); g.setAttribute("aria-pressed", "false"); });
   };
@@ -4889,18 +5001,39 @@ function bindScatter() {
     if (!pt || (fam && pt.dataset.fam !== fam)) { close(); return; }
     const p = D.scatter.points.find((x) => x.id === id);
     locked = id; hideTip(); choice.value = id;
-    setHTML(sheet, scatterDetail(p, mode)); sheet.hidden = false;
+    setHTML(sheet, scatterDetail(p, mode)); sheet.hidden = false; place(pt, p);
     points().forEach((g) => {
       g.classList.toggle("sigsz-on", g === pt);
       g.setAttribute("aria-pressed", String(g === pt));
     });
     showCross(pt);
   };
+  const place = (pt, p) => {
+    sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-label", szLabel(p));
+    if (asSheet()) {
+      sheet.classList.remove("sigsz-pop"); sheet.classList.add("sigsz-bs"); sheet.style.cssText = "";
+      if (!sheet.querySelector(".sigsz-grab")) sheet.insertAdjacentHTML("afterbegin", `<i class="sigsz-grab" aria-hidden="true"></i>`); /* html-ok: a drawn bar, no page text */
+      bg.hidden = false; document.documentElement.classList.add("sigsz-open");
+      requestAnimationFrame(() => sheet.classList.add("sigsz-in"));
+      return;
+    }
+    sheet.classList.remove("sigsz-bs", "sigsz-in"); sheet.classList.add("sigsz-pop"); bg.hidden = true; document.documentElement.classList.remove("sigsz-open");
+    const sb = stage.getBoundingClientRect(), r = (pt.querySelector(".sigsz-dot") || pt).getBoundingClientRect(), gap = 12;
+    sheet.style.left = "0px"; sheet.style.top = "0px";
+    const w = sheet.offsetWidth, h = sheet.offsetHeight, vw = document.documentElement.clientWidth;
+    /* right of the dot; the left side when the right has no room; over the dot's column, clear of it, when neither has */
+    let x = r.right + gap;
+    if (x + w > Math.min(sb.right, vw - 8)) x = r.left - gap - w;
+    if (x < Math.max(sb.left, 8)) x = Math.max(sb.left, Math.min(r.left + r.width / 2 - w / 2, Math.min(sb.right, vw - 8) - w));
+    let y = r.top + r.height / 2 - h / 2;
+    y = Math.max(sb.top, Math.max(8, Math.min(y, Math.min(sb.bottom, innerHeight - 8) - h)));
+    sheet.style.left = x - sb.left + "px"; sheet.style.top = y - sb.top + "px";
+  };
   const remember = (e) => VSTEP.setAll([["sizes", mode, "main"], ["family", fam, ""], ["point", locked, ""]], e);
   const select = (id, e) => {
     if (id) open(id); else close();
     remember(e);
-    if (locked && e.type !== "keydown") sheet.scrollIntoView({ block: "nearest" });
+    if (locked && e.type === "keydown") { const x = sheet.querySelector("[data-sigszx]"); if (x) x.focus({ preventScroll: true }); }
   };
   const showTip = (pt) => {
     const tip = tipEl(); if (!tip || phone() || locked) return;
@@ -4956,16 +5089,26 @@ function bindScatter() {
       fam = fam === fb.dataset.sigszf ? "" : fb.dataset.sigszf; spot = "";
       paintFam(); updateChoices(); if (locked) open(locked); remember(e); return;
     }
-    if (e.target.closest("[data-sigszx]")) { choice.focus({ preventScroll: true }); select("", e); return; }
+    if (e.target.closest("[data-sigszx]")) { const d = dotOf(); select("", e); (d && !asSheet() ? d : choice.nextElementSibling && choice.nextElementSibling.classList.contains("ddsel") ? choice.nextElementSibling.querySelector(".dd-btn") : choice).focus({ preventScroll: true }); return; }
     if (e.target.closest(".sigsz-svg")) {
       const pt = nearest(e);
       select(pt && pt.dataset.id !== locked ? pt.dataset.id : "", e);
     }
   });
+  bg.addEventListener("click", (e) => select("", e));
+  /* a click anywhere else on the page closes the card (the chart itself picks or closes on its own click) */
+  document.addEventListener("pointerdown", (e) => { if (locked && !asSheet() && !sheet.contains(e.target) && !e.target.closest(".sigsz-svg, .ddsel, #sigsz-choice, .share")) select("", e); }, true);
+  addEventListener("resize", () => { const d = dotOf(); if (locked && d && !asSheet()) place(d, D.scatter.points.find((x) => x.id === locked)); });
+  /* the sheet follows a finger dragging it down; let go past a quarter of its height (or flicked) and it closes */
+  let y0 = null, t0 = 0, dy = 0;
+  sheet.addEventListener("touchstart", (e) => { if (!sheet.classList.contains("sigsz-bs") || sheet.scrollTop > 0 || e.touches.length > 1) { y0 = null; return; } y0 = e.touches[0].clientY; t0 = Date.now(); dy = 0; }, { passive: true });
+  sheet.addEventListener("touchmove", (e) => { if (y0 == null) return; dy = Math.max(0, e.touches[0].clientY - y0); if (dy > 0) { sheet.style.transition = "none"; sheet.style.transform = `translateY(${dy}px)`; e.preventDefault(); } }, { passive: false });
+  sheet.addEventListener("touchend", (e) => { if (y0 == null) return; y0 = null; sheet.style.transition = ""; sheet.style.transform = "";
+    if (dy > sheet.offsetHeight / 4 || (dy > 40 && Date.now() - t0 < 250)) select("", e); });
   root.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && locked && !root.querySelector(".share-b[aria-expanded='true']")) {
-      if (sheet.contains(e.target)) choice.focus({ preventScroll: true });
-      select("", e); return;
+      const d = dotOf(), inside = sheet.contains(e.target);
+      select("", e); if (inside && d) d.focus({ preventScroll: true }); return;
     }
     const pts = [...root.querySelectorAll(".sigsz-pt[tabindex='0']")];
     const pt = e.target.closest(".sigsz-pt");
@@ -6380,6 +6523,7 @@ if (PRE) globalThis.OUT = OUT;
 else if ((D.page === "home" || D.page === "milestones") && /[?&]shot=1\b/.test(location.search)) buildShots();
 else { document.querySelectorAll("[data-ago]").forEach((e) => { e.textContent = actLine(e.dataset.ago, e.dataset.k); }); glossify(document.getElementById("app")); initFeel(); initCite(); initShare(); initMotion(); initFit(); initFind(); if (PLACE.pending) PLACE.restore(PLACE.pending); arrivals(); }
 if (!PRE) initErrors();
+if (!PRE) initDDSel();
 /* page.html asks for this script after the first paint: text typed into a search box before it arrived is read now, as if
    just typed (every box is autocomplete="off", so the browser never refills one on Back), and the page says it is ready (data-app, which the browser tests wait for) */
 if (!PRE) { document.querySelectorAll('input:not([type]), input[type="search"], input[type="text"]').forEach((i) => { if (i.value) i.dispatchEvent(new Event("input", { bubbles: true })); }); document.documentElement.setAttribute("data-app", "ready");

@@ -11,6 +11,15 @@
 //    /_/from/x/ (or tg) and the page removes the marker from the address bar. Making an image counts one visit to /_/made/.
 const { test, expect } = require('./helpers');
 
+// 0.7.25: on a desktop a select opens the site's own menu (the select itself is hidden); a phone keeps the select
+async function choose(page, sel, value) {
+  if (await page.locator(sel).isVisible()) return page.locator(sel).selectOption(value);
+  const i = await page.locator(sel).evaluate((s, v) => [...s.options].findIndex((o) => o.value === v), value);
+  await page.locator(`${sel} + .ddsel .dd-btn`).click();
+  await page.locator(`${sel} + .ddsel [role=option][data-i="${i}"]`).click();
+  await expect(page.locator(sel)).toHaveValue(value);
+}
+
 const canvas = (page) => page.evaluate(() => { const c = document.getElementById('mk-cv'); return [c.width, c.height]; });
 const drawn = (page) => expect(page.locator('#mk-dl')).toBeEnabled({ timeout: 20000 });
 
@@ -323,7 +332,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
     await expect(page.locator('#mk-fl')).toHaveValue(slugs[0]);
     await expect(page.locator('#mk-fl-n')).toBeVisible();
     await expect(page.locator('#mk-fl-n')).toContainText(nm);
-    await page.locator('#mk-fl').selectOption(slugs[0]);
+    await choose(page, '#mk-fl', slugs[0]);
     await expect(page.locator('#mk-fl-n')).toBeHidden();
   });
 
@@ -473,7 +482,7 @@ test.describe('/make/: News, Back and the other language (0.7.8 item 13)', () =>
     expect(groups).toEqual([[zh ? '阶段变化' : 'Stage change', stage.length], [zh ? '新进展' : 'New progress', news.length]].filter(([, n]) => n));
     test.skip(!news.length, 'no new progress in the last 7 days of the data');
     for (const f of news) {
-      await page.locator('#mk-fl').selectOption(f.slug);
+      await choose(page, '#mk-fl', f.slug);
       await drawn(page);
       await expect(page).toHaveURL(new RegExp(`[?&]e=${f.slug}(&|$)`));
       const text = await page.locator('#mk-text').inputValue();
@@ -501,7 +510,7 @@ test.describe('/make/: News, Back and the other language (0.7.8 item 13)', () =>
     await expect.poll(() => qs().get('z')).toBe('tg');
     await drawn(page);
     const n0 = qs().get('n') || 'top20', n1 = await page.locator('#mk-num option').evaluateAll((os, n) => os.map((o) => o.value).find((v) => v !== n), n0);
-    await page.locator('#mk-num').selectOption(n1);
+    await choose(page, '#mk-num', n1);
     await expect.poll(() => qs().get('n')).toBe(n1);
     const n = await page.evaluate(() => history.length);
     // a name typed slowly, one key at a time

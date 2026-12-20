@@ -131,7 +131,7 @@ kbd{font:500 11px/1 var(--f-mono);border:1px solid var(--line-2);border-bottom-w
 /* filter button with a count; pressed = selected */
 .fbtn{position:relative;font:inherit;font-size:var(--t-sm);display:inline-flex;align-items:center;gap:var(--sp-2);border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);border-radius:var(--r-full);padding:5px var(--sp-3);min-height:32px;cursor:pointer;white-space:nowrap;transition:border-color var(--ease),background var(--ease),color var(--ease)}@media (hover:hover){.fbtn:hover{border-color:var(--ink-3);color:var(--ink)}}
 .fbtn .n,.am-f b{font:500 12px/1.5 var(--f-mono);color:var(--ink-3);background:var(--sunk);border-radius:var(--r-full);padding:0 6px;min-width:20px;text-align:center}
-.fbtn .nw{font:500 12px/1.5 var(--f-mono);color:var(--ink-3);margin-left:-3px}.fbtn .nw:empty{display:none}
+.fbtn[hidden]{display:none}
 .frow .lab.mv{flex-wrap:wrap;max-width:130px}.frow .lab-m{flex-basis:100%;text-transform:none;letter-spacing:0;font-weight:400;font-size:12px}
 .fbtn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
 .fbtn[aria-pressed="true"] .n{color:var(--accent-ink);background:var(--surface)}
@@ -2724,3 +2724,41 @@ html.bt .entries .entry > .en-n{min-width:0}
 /* 0.7.24: a long chain name in /changes/ (table cell or correction heading) wraps at large text instead of running off a phone screen */
 .lp-tab .lp-c a,.cr-g h2 a{max-width:100%;overflow-wrap:anywhere;min-width:0}
 .cr-list>.cr-g{min-width:0}
+/* 0.7.25: a select on a desktop opens the site's own menu (ddSelect in app.js): the sort menu's button and rows, fixed to the screen so no
+   scrolling box clips it, a search box on top of a long list, option groups as small headings. The select itself stays, hidden */
+select.dd-nat{display:none!important}
+.ddsel{min-width:0;max-width:100%}
+.ddsel .dd-btn{max-width:100%;justify-content:space-between}
+.ddsel .dd-v{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400}
+.dd-tocsel{display:none}
+@media (max-width:640px){.toc.long .dd-tocsel{display:block;width:100%}.dd-tocsel .dd-btn{width:100%}}
+.dd-mk-sel{display:block;width:100%}.dd-mk-sel .dd-btn{width:100%}
+.dd-pop{position:fixed;z-index:70;display:flex;flex-direction:column;gap:var(--sp-1);box-sizing:border-box;width:max-content;max-width:min(440px,calc(100vw - 16px));padding:var(--sp-1);background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-md);box-shadow:var(--sh-pop)}
+.dd-pop[hidden]{display:none}
+.dd-pop .dd-list{position:static;flex:1 1 auto;min-height:0;min-width:0;width:auto;max-width:none;overflow-y:auto;overscroll-behavior:contain;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.dd-pop .dd-list,.dd-pop .dd-list ul{display:block}.dd-pop .dd-list li{flex:none}
+.dd-pop .dd-list ul{list-style:none;margin:0;padding:0}
+.dd-pop .dd-list li{white-space:normal}
+.dd-pop .dd-list li[role="none"]{display:block;padding:0;min-height:0;cursor:default}
+.dd-pop .dd-list li[hidden]{display:none}
+.dd-pop .dd-list li.dd-g{display:block;min-height:0;padding:var(--sp-2) var(--sp-3) var(--sp-1);font-size:var(--t-xs);font-weight:600;color:var(--ink-3);cursor:default}
+.dd-pop .dd-list li[aria-disabled="true"]{opacity:.45;cursor:default}
+.dd-q{flex:none;display:block;width:100%;box-sizing:border-box;font:inherit;font-size:var(--t-sm);min-height:36px;padding:6px 10px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--bg,var(--surface));color:var(--ink)}
+.dd-q:focus{outline:none;border-color:var(--accent)}
+.dd-none{margin:var(--sp-2) var(--sp-3);font-size:var(--t-sm);color:var(--ink-3)}
+.dd-none[hidden]{display:none}
+/* 0.7.25: a scatter point's card. A desktop: a popover beside the dot (placed by bindScatter). A phone or touch screen: a sheet from the
+   bottom with a grab bar, the page dimmed behind it; a swipe down or a tap on the dimmed page closes it */
+.sigsz-stage{position:relative}
+.sigsz-sheet.sigsz-pop{position:absolute;z-index:30;width:min(360px,calc(100% - 16px));max-height:min(460px,calc(100vh - 16px));overflow-y:auto;overscroll-behavior:contain;border-radius:var(--r-md);box-shadow:var(--sh-pop)}
+.sigsz-sheet.sigsz-pop .sigsz-card{background:var(--surface);border-color:var(--line-2)}
+.sigsz-bg{position:fixed;inset:0;z-index:61;background:rgba(10,10,20,.45)}
+.sigsz-bg[hidden]{display:none}
+.sigsz-sheet.sigsz-bs{position:fixed;left:0;right:0;bottom:0;z-index:62;max-height:82dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--surface);border-radius:var(--r-xl,18px) var(--r-xl,18px) 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.25);padding:var(--sp-2) 0 env(safe-area-inset-bottom,0px);transform:translateY(100%);transition:transform 220ms ease}
+.sigsz-sheet.sigsz-bs.sigsz-in{transform:none}
+.sigsz-sheet.sigsz-bs .sigsz-card{border:0;background:none}
+.sigsz-grab{display:block;width:36px;height:4px;margin:0 auto var(--sp-1);border-radius:2px;background:var(--line-2)}
+html.sigsz-open{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.sigsz-sheet.sigsz-bs{transition:none}}
+/* 0.7.25: on a touch screen every text box is 16px (a smaller one makes an iPhone zoom the page on focus) and a finger's 44px tall */
+@media (pointer:coarse){input[type="text"],input[type="search"],input:not([type]){font-size:16px;min-height:44px}}

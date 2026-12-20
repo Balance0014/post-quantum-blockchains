@@ -58,6 +58,9 @@ test.describe('Filters and search: partitions, empty options, words', () => {
     // the network-status row keeps its empty states, greyed
     const netOpts = await page.evaluate(() => [...document.querySelectorAll('.fbtn[data-k="net"]:not([data-v=""])')].map((b) => b.dataset.v));
     expect(netOpts).toEqual(['ok', 'quiet', 'stalled', 'unknown', 'old']);
+    // 0.7.25: a state no chain is in today is hidden (kept in the page, so an address that chooses it still shows it)
+    const shownZero = await page.evaluate(() => [...document.querySelectorAll('.fbtn[data-k]:not([data-v=""]):not([hidden])')].filter((b) => b.dataset.k !== 'stage' && D.chains.filter((c) => F[b.dataset.k].test(c, b.dataset.v)).length === 0 && b.getAttribute('aria-pressed') !== 'true').map((b) => `${b.dataset.k}=${b.dataset.v}`));
+    expect(shownZero).toEqual([]);
   });
 
   test('(d) old addresses keep working; RAQ is reachable from the NIST status and the family', async ({ page, u, lang }) => {
@@ -74,11 +77,15 @@ test.describe('Filters and search: partitions, empty options, words', () => {
     await page.goto(u('') + '#chains?mig=planned&stage=5');
     await expect(page.locator('#tbody tr.none')).toContainText(lang === 'zh' ? '下方待收录名单有 1 条' : '1 pending listing below');
     await expect(page.locator('#tbody tr.none a[data-gowatch]')).toHaveCount(1);
-    // the option's own count shows the pending-listing chain in a lighter "+1"
+    // 0.7.25: a chip shows one number, the rated chains it lists; no unexplained "+1" beside it, and no chip that lists no rated chain
     await page.goto(u(''));
-    await expect(page.locator('.fbtn[data-k="stage"] .nw')).toHaveCount(0);
-    const nw = await page.evaluate(() => document.querySelector('.fbtn[data-k="mig"][data-v="planned"] .nw').textContent);
-    expect(nw).toBe('+1');
+    await expect(page.locator('.fbtn .nw')).toHaveCount(0);
+    const plus = await page.evaluate(() => [...document.querySelectorAll('.fbtn[data-k]')].filter((b) => /\+\d/.test(b.textContent)).map((b) => b.textContent));
+    expect(plus).toEqual([]);
+    await expect(page.locator('.fbtn[data-k="cat"][data-v="pre_mainnet"]')).toBeHidden();
+    // an address that chooses such an option still shows its chip, pressed
+    await page.goto(u('') + '#chains?cat=pre_mainnet');
+    await expect(page.locator('.fbtn[data-k="cat"][data-v="pre_mainnet"]')).toHaveAttribute('aria-pressed', 'true');
   });
 
   test('one status vocabulary: Raqcoin\'s page and a row say the NIST-track words, never the retired "not a NIST or IETF standard"', async ({ page, u, lang }) => {
