@@ -423,7 +423,7 @@ const UI = {
     fx_add: "A chain is missing", fx_add_d: "Name it and link its code, its network and the post-quantum work it has shipped.", fx_add_b: "Request a listing",
     fx_fix: "A stage or a fact is wrong", fx_fix_d: "Say what should change and link the primary source: code at a fixed version, a release, on-chain data or the proposal itself.", fx_fix_b: "Report a correction",
     fx_rules: "What counts as evidence", fx_rules_l: ["Running code, on-chain parameters and proposals in a project's own proposal process set a stage.", "A project's own statement alone reaches stage 1 at most.", "Media articles and posts are leads, not evidence.", "When we change a stage, the change and its source go on the chain's page and into the change log."],
-    share: "Share", sh_page: "Share", sh_to: "Share to", sh_more: "More…", sh_link: "Text and link", sh_img_alt: "The image that goes out with your share", sh_save: "Save image", sh_xnote: "No image in the X box? Close it and press X again: X fetches a page the first time it is shared.", sh_copy_l: "Copy link", sh_style: "Change style", sh_text: "Ready-made text", sh_hold: "Press and hold the image to save it.", sh_close: "Close", sh_wait: "Drawing the image…", sh_fail: "The image could not be drawn. Reload the page to try again.", mk_fail: "The image could not be drawn. Change anything above to try again, or reload the page.", sh_saved: "Saved",  sh_paste: "Text copied: paste it into your LinkedIn post", sh_dl: "Download", crd_v: (v) => `data v${v}`, crd_id: "ID", cite_b: "Copy citation", cite_one: "One line", cite_pop: "Copy a citation",
+    share: "Share", sh_page: "Share", sh_to: "Share to", sh_more: "More…", sh_link: "Text and link", sh_img_alt: "The image that goes out with your share", sh_save: "Save image", sh_copy_l: "Copy link", sh_style: "Change style", sh_text: "Ready-made text", sh_hold: "Press and hold the image to save it.", sh_close: "Close", sh_wait: "Drawing the image…", sh_fail: "The image could not be drawn. Reload the page to try again.", mk_fail: "The image could not be drawn. Change anything above to try again, or reload the page.", sh_saved: "Saved",  sh_paste: "Text copied: paste it into your LinkedIn post", sh_dl: "Download", crd_v: (v) => `data v${v}`, crd_id: "ID", cite_b: "Copy citation", cite_one: "One line", cite_pop: "Copy a citation",
     cite_line: (u, d, v) => `Data: Post-Quantum Blockchains (${u}) · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014), data checked ${d}, data version ${v}.`,
     shot_l1: "Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · @balance0014", shot_l2: (d, v, id) => `Data as of ${d} · data version ${v} · chart ${id} · Free to quote with a credit`,
     card_l1: (nm, s, sn) => [nm, `: stage ${s} · ${sn}`], card_l2: (d) => `Data checked ${d} · github.com/Balance0014/post-quantum-blockchains`, card_id: "Chart",
@@ -808,7 +808,7 @@ const UI = {
     fx_add: "漏了一条链", fx_add_d: "写上名字，附上它的代码、网络和已经上线的抗量子功能。", fx_add_b: "申请收录",
     fx_fix: "阶段或事实写错了", fx_fix_d: "写清哪里该改，附上一手出处：固定版本的代码、版本发布、链上数据或提案原文。", fx_fix_b: "提交纠错",
     fx_rules: "什么算证据", fx_rules_l: ["在跑的代码、链上参数、项目自己提案流程里的提案，才能评定阶段。", "只有项目方自己的说法，最多到阶段 1。", "媒体文章和帖子只当线索，不当证据。", "调整阶段时，改动和出处都写在链页上，并记进更新记录。"],
-    share: "分享", sh_page: "分享", sh_to: "分享到", sh_more: "更多…", sh_link: "文字和链接", sh_img_alt: "随这次分享发出的图片", sh_save: "保存图片", sh_xnote: "X 的发帖框没出图？关掉再点一次 X：新页面第一次分享时，X 要先抓取。", sh_copy_l: "复制链接", sh_style: "改样式", sh_text: "现成的文字", sh_hold: "长按图片即可保存。", sh_close: "关闭", sh_wait: "正在画图…", sh_fail: "图没画出来。刷新页面再试一次。", mk_fail: "图没画出来。改一下上面任何一项再试，或刷新页面。", sh_saved: "已保存",  sh_paste: "文字已复制，粘贴到领英帖子里", sh_dl: "下载", crd_v: (v) => `数据版本 v${v}`, crd_id: "编号", cite_b: "复制引用", cite_one: "一句话", cite_pop: "复制引用",
+    share: "分享", sh_page: "分享", sh_to: "分享到", sh_more: "更多…", sh_link: "文字和链接", sh_img_alt: "随这次分享发出的图片", sh_save: "保存图片", sh_copy_l: "复制链接", sh_style: "改样式", sh_text: "现成的文字", sh_hold: "长按图片即可保存。", sh_close: "关闭", sh_wait: "正在画图…", sh_fail: "图没画出来。刷新页面再试一次。", mk_fail: "图没画出来。改一下上面任何一项再试，或刷新页面。", sh_saved: "已保存",  sh_paste: "文字已复制，粘贴到领英帖子里", sh_dl: "下载", crd_v: (v) => `数据版本 v${v}`, crd_id: "编号", cite_b: "复制引用", cite_one: "一句话", cite_pop: "复制引用",
     cite_line: (u, d, v) => `出处：抗量子区块链进度表（${u}） · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014），数据核对 ${d}，数据版本 ${v}。`,
     shot_l1: "抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · @balance0014", shot_l2: (d, v, id) => `数据截至 ${d} · 数据版本 ${v} · 图号 ${id} · 引用注明出处即可`,
     card_l1: (nm, s, sn) => [nm, `：阶段 ${s} · ${sn}`], card_l2: (d) => `数据核对 ${d} · github.com/Balance0014/post-quantum-blockchains`, card_id: "图号",
@@ -2104,6 +2104,20 @@ const citeFmt = (x) => esc(x).split("/").map((t) => t.replace(/[^\s(){}<>]*-[^\s
 /* 12-03: one share menu everywhere: each network's official share address with the page address and title, then Copy link;
    on a touch screen the system share sheet too, where the browser has one */
 const SHARE_NETS = [["x", "X"], ["telegram", "Telegram"], ["reddit", "Reddit"], ["linkedin", "LinkedIn"]];
+/* 0.7.24 (老板 12-20): the share targets are round marks, the platform's logo alone, as the big products do; the name is the
+   button's accessible name and tooltip. Paths drawn on a 24 grid, in currentColor */
+const NET_ICON = {
+  x: '<path d="M17.8 2.5h3.2l-7 8 8.2 11h-6.4l-5-6.6-5.8 6.6H1.8l7.5-8.6L1.4 2.5H8l4.5 6 5.3-6zm-1.1 17h1.8L7.4 4.4H5.5l11.2 15.1z"/>',
+  telegram: '<path d="M21.5 4.2 18.4 19c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.4 12.9l-4.6-1.4c-1-.3-1-1 .2-1.5l18-6.9c.9-.3 1.7.2 1.5 1.1z"/>',
+  reddit: '<path fill-rule="evenodd" d="M12 8.2c4.1 0 7.4 2.4 7.4 5.4S16.1 19 12 19s-7.4-2.4-7.4-5.4S7.9 8.2 12 8.2zm-3 4.1a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm6 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm-5.6 3.9c1.4 1 3.8 1 5.2 0l-.5-.6c-1.1.7-3.1.7-4.2 0z"/><circle cx="4.6" cy="11" r="1.8"/><circle cx="19.4" cy="11" r="1.8"/><circle cx="17.2" cy="4.6" r="1.6"/><path d="M12.4 8.4 13.6 3.3l3.7.9-.2.9-2.8-.7-1 4.1z"/>',
+  linkedin: '<path d="M5.1 3.3a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM3.2 9.2h3.8v11.5H3.2zm6.1 0h3.6v1.6h.1c.5-.9 1.7-1.9 3.6-1.9 3.8 0 4.5 2.5 4.5 5.8v6H17.3v-5.3c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8v5.4H9.3z"/>' };
+const netIcon = (k) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${NET_ICON[k]}</svg>`;
+const ICON_COPYLINK = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+const ICON_SAVE = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ICON_SYS = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.5M8 7.5l4-4 4 4M6 11v9h12v-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ICON_STYLE = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 16.5l4-4.5 3 3 2-2 2.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
+/* one round mark: its name for screen readers and as the tooltip */
+const rnd = (label, icon) => `title="${esc(label)}" aria-label="${esc(label)}">${icon}<span class="vh">${esc(label)}</span>`;
 /* 0.7.15: a link shared to X or Telegram is the plain canonical address (X shows no preview the first time it sees an address, so a second,
    never-seen address made it worse); arrivals() still reads an old ?via= marker. */
 const shareURL = (k, u, t0) => { const t = k === "reddit" ? t0.split("\n")[0] : t0; /* Reddit: the conclusion is the post's title */ const U = encodeURIComponent(u), Tt = encodeURIComponent(t);
@@ -2140,7 +2154,7 @@ const SHARE_LIVE = {};
 const shData = (o, say) => ({ u: o.url, t: say, fn: o.fn || `post-quantum-${o.url.slice(D.site_url.length).split(/[?#]/)[0].replace(/\/$/, "").replace(/\//g, "-") || "home"}${lang === "zh" ? "-zh" : ""}`, ms: o.ms || "page" });
 const shAttrs = (d) => Object.entries(d).map(([k, v]) => `data-${k}="${esc(v)}"`).join(" ");
 /* the platform links of a share panel. A prebuilt page leaves them out until the panel opens: a link without an address costs the page its SEO score (12-17) */
-const shareNets = (u, say) => SHARE_NETS.map(([k, n]) => `<a class="btn sm" data-net="${k}" href="${esc(shareURL(k, u, say))}" target="_blank" rel="noopener">${n}</a>`).join("");
+const shareNets = (u, say) => SHARE_NETS.map(([k, n]) => `<a class="rb rb-${k}" data-net="${k}" href="${esc(shareURL(k, u, say))}" target="_blank" rel="noopener" ${rnd(n, netIcon(k))}</a>`).join("");
 function shareMenu(o) {
   const pop = `sh-${o.id}`, say = o.say || pageSay();
   return `<div class="share"><button type="button" class="share-b" aria-expanded="false" aria-controls="${pop}" aria-haspopup="dialog">${ICON_SHARE}<span>${esc(o.label || L("share"))}</span></button><div class="share-pop" id="${pop}" role="dialog" aria-label="${esc(L("share"))}" tabindex="-1" ${shAttrs(shData(o, say))} hidden>${o.live ? "" : shareRows(o, say)}</div></div>`; /* live: made as it opens (SHARE_LIVE), so the page carries no copy of it */
@@ -2152,9 +2166,8 @@ function shareRows(o, say0) {
   const shot = o.img && hasShot(o.img) ? shotURL(o.img, "png") : "", src = o.job ? "" : o.card || shot || ogOf(o.url);
   const rows = [
     src || o.job ? `<figure class="sp-img"><img alt="${esc(L("sh_img_alt"))}" width="1200" height="630" ${src ? `data-src="${esc(src)}"` : ""}>${o.job ? `<span class="sp-wait" role="status">${esc(L("sh_wait"))}</span>` : ""}${o.imageError ? `<span class="sp-wait sp-error" role="status" hidden></span>` : ""}</figure>` : "",
-    `<div class="sp-r sp-net"><div class="sp-n">${PRE ? "" : shareNets(o.url, say)}<button type="button" class="btn sm sp-sys" data-shs hidden>${esc(L("sh_more"))}</button></div></div>`,
-    `<p class="sp-xnote note-small">${esc(L("sh_xnote"))}</p>`,
-    `<div class="sp-r sp-act"><button type="button" class="btn sm" data-cpl>${esc(L("sh_copy_l"))}</button>${src || o.job ? `<button type="button" class="btn sm" data-sv>${esc(L("sh_save"))}</button>` : ""}${o.make ? `<a class="btn sm" data-style href="${esc(makeURL(o.make))}">${ICON_IMG}<span>${esc(L("sh_style"))}</span></a>` : ""}</div>`,
+    `<div class="sp-r sp-net"><div class="sp-n"><button type="button" class="rb sp-sys" data-shs hidden ${rnd(L("sh_more"), ICON_SYS)}</button>${PRE ? "" : shareNets(o.url, say)}</div></div>`,
+    `<div class="sp-r sp-act"><button type="button" class="rb" data-cpl ${rnd(L("sh_copy_l"), ICON_COPYLINK)}</button>${src || o.job ? `<button type="button" class="rb" data-sv ${rnd(L("sh_save"), ICON_SAVE)}</button>` : ""}${o.make ? `<a class="rb" data-style href="${esc(makeURL(o.make))}" ${rnd(L("sh_style"), ICON_STYLE)}</a>` : ""}</div>`,
     `<p class="sp-hold note-small" role="status" hidden>${esc(L("sh_hold"))}</p>`,
     /* 0.7.6 (专页 12-10): one menu on every chart, in one order. Below the share targets, small: the ready-made text, one Download
        group (the chart as PNG and SVG, then its data as CSV), then Cite. The chart images are the archived originals of this data
@@ -2239,7 +2252,7 @@ function shareOpen(b, viaLink) {
   /* the phone sheet's title row and its close button are added as it opens: no page carries a copy of them in each panel */
   if (!p.querySelector(".sp-top")) { const t = document.createElement("div"); setHTML(t, `<div class="sp-top"><b>${esc(L("share"))}</b><button type="button" class="btn icon sm sp-x" data-shx aria-label="${esc(L("sh_close"))}">×</button></div>`); p.prepend(t.firstElementChild); }
   /* the platform addresses of a prerendered page are made as the panel opens (they are three encodings of the text on every panel) */
-  if (!p.querySelector("a[data-net]")) { const t = document.createElement("div"); setHTML(t, shareNets(p.dataset.u, p.dataset.t)); p.querySelector(".sp-n").prepend(...t.children); }
+  if (!p.querySelector("a[data-net]")) { const t = document.createElement("div"); setHTML(t, shareNets(p.dataset.u, p.dataset.t)); p.querySelector(".sp-sys").after(...t.children); }
   p.hidden = false; b.setAttribute("aria-expanded", "true");
   if (navigator.share && matchMedia("(pointer: coarse)").matches) p.querySelectorAll(".sp-sys").forEach((x) => { x.hidden = false; });
   if (!viaLink) OVL.open("share", () => shareClose()); /* on a desktop as on a phone, Back closes the open menu first (验收标准 G1) */
