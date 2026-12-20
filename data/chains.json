@@ -39,7 +39,7 @@
    "stage": 2,
    "stage_label": "Proposal",
    "stage_basis": {
-    "en": "BIP-360, a new output type hiding the public key, is merged as Draft and adds no post-quantum signature; BIP-361, on migration and retiring old signatures, is merged as Draft too.",
+    "en": "BIP-360, a new output type hiding the public key, is merged as Draft and adds no post-quantum signature; BIP-361 (migration, retiring old signatures) is also merged as Draft.",
     "zh": "BIP-360（隐藏公钥的新输出类型）已以草案状态合并，不含抗量子签名；BIP-361（迁移和旧签名退役）也已以草案状态合并。"
    },
    "algo": {
@@ -559,7 +559,7 @@
      "supports": "BIP-360 as merged (Status: Draft): the P2MR output type without a key path; no post-quantum signature."
     },
     {
-     "en": "BIP-361, on migration and retiring old signatures, is merged as Draft too.",
+     "en": "BIP-361 (migration, retiring old signatures) is also merged as Draft.",
      "zh": "BIP-361（迁移和旧签名退役）也已以草案状态合并。",
      "url": "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki",
      "label": {
