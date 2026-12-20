@@ -586,8 +586,8 @@
  },
  "internet-computer": {
   "today": {
-   "en": "Nothing post-quantum at the protocol level: ICP accounts and neurons use elliptic-curve keys, and the network's threshold BLS signatures are not post-quantum either.",
-   "zh": "协议层没有：ICP 账户和神经元用椭圆曲线密钥，网络的门限 BLS 签名也不抗量子。"
+   "en": "No post-quantum signatures: ICP accounts and neurons use elliptic-curve keys, and the network's threshold BLS signatures are not post-quantum either.",
+   "zh": "没有抗量子签名：ICP 账户和神经元用椭圆曲线密钥，网络的门限 BLS 签名也不抗量子。"
   },
   "signal": {
    "en": "A DFINITY design or NNS proposal for post-quantum user signatures or a threshold BLS replacement, or such code landing in dfinity/ic.",
