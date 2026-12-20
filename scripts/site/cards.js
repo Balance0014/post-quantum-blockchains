@@ -460,7 +460,7 @@
 
     }
     const tiles = R.kind === "sigs"
-      ? [[String(R.n || (R.rows || []).length), en ? "parameter sets" : "组参数"], [String(R.std || 0), en ? "standard" : "标准参数"], [String(R.brk || 0), en ? "published breaks" : "公开攻破"]]
+      ? [[String(R.n || (R.rows || []).length), en ? "parameter sets" : "个参数集"], [String(R.std || 0), en ? "standard" : "标准参数"], [String(R.brk || 0), en ? "published breaks" : "已公开的攻击"]]
       : [[String(R.n || (R.rows || []).length), en ? "dated steps" : "步进展"], [R.d ? String(R.d) : "—", en ? "latest step" : "最近一步"]];
     const gap = 16, tw = (CW - gap * (tiles.length - 1)) / tiles.length, th = 92;
     tiles.forEach(([n, lab], i) => {

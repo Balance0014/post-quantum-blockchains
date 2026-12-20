@@ -547,9 +547,9 @@ def zh_punctuation_errors(page_html):
 # "official proposal repository" is banned too: Bitcoin and other chains with no official team have a proposal repository,
 # not an official one (BIPs are community documents whose numbers and status the BIP editors handle).
 BANNED_EN = re.compile(r'\b(safe|safely|safety|guarantee[sd]?|quantum[- ]proof|unhackable|unbreakable|buy|sell|price target|official proposal repo\w*)\b', re.I)
-# 安全 as a verdict is banned; as part of a name it is not (安全审计 audit, 安全认证 certification, 安全官 officer, and
+# 安全 as a verdict is banned; as part of a name it is not (安全审计 audit, 安全认证 certification, 安全官 officer, 安全评级 a security rating ("not a security rating"), and
 # the agencies and systems named on the official timeline page, among them Canada's 网络安全中心, its Centre for Cyber Security)
-BANNED_ZH = re.compile(r'安全(?!审计|认证|官|类别)|防量子|买入|卖出|目标价|抄底|稳赚|官方提案库')
+BANNED_ZH = re.compile(r'安全(?!审计|认证|官|类别|评级)|防量子|买入|卖出|目标价|抄底|稳赚|官方提案库')
 # the one place the word may stand unquoted: the question a searcher types ("Is Bitcoin quantum safe?", 比特币量子安全吗？), which a
 # chain page's FAQ asks in the searcher's words and answers with facts (safe_answer); never an answer or a verdict
 QUOTED = re.compile(r'quantum safe\?|量子安全吗？|"[^"]*"|“[^”]*”|「[^」]*」|‘[^’]*’|美国国家安全局|国家安全系统|国家安全备忘录|英国国家网络安全中心|网络安全中心|美国网络安全与基础设施安全局')
@@ -1041,8 +1041,8 @@ META_TAILS = {  # page type -> (English, Chinese) sentences; {d} is the data dat
                     '例如一条链归哪一类，谁算核心开发者。'),
     'fix/': ('Use it to correct a fact or report a missing one on any chain page.', '用这张表单更正某条链上的错误，或补上缺漏的事实。'),
     'x/': ('Each post is dated and links to the original.', '每条都写明日期，并链到原帖。'),
-    'method/': ('Stages run from 0, no public plan, to 5, mainnet default, each tied to a source.',
-                '阶段从 0（还没有公开计划）到 5（主网默认），每个阶段都对应出处。'),
+    'method/': ('Stages run from 0, no public work, to 5, mainnet default, each tied to a source.',
+                '阶段从 0（暂无公开进展）到 5（主网默认），每个阶段都对应出处。'),
 }
 META_GENERIC = (('Data as of {d}.', '数据截至 {d}。'),)
 META_LEADS = {  # a page whose intro says nothing on its own: this sentence goes first
@@ -1714,7 +1714,7 @@ def write_llms_zh(out, views, checked, release, base, asof, extra=(), watch=()):
     head = headline(views, checked)
     t = TEXT['zh']
     lines = [f'# {t["brand"]}', '',
-             f'> 开放、逐条核对出处的区块链抗量子签名进度表。{len(views)} 条链，每条按 0 到 5 分阶段评定，依据一手出处（0 暂无公开进展，1 研究，2 提案，3 仅限测试网，4 主网可选，5 主网默认使用抗量子签名）。'
+             f'> 开放、逐条核对出处的区块链抗量子签名进度表。{len(views)} 条链，每条按 0 到 5 分阶段评定，依据原始出处（0 暂无公开进展，1 研究，2 提案，3 仅限测试网，4 主网可选，5 主网默认使用抗量子签名）。'
              f'数据截至 {asof}，版本 {release["version"]}。只评已经上线的内容，不预测现有密码学何时被破解，也不涉及价格。英文版：{o}llms.txt', '',
              *llms_answers(views, head, asof, base, 'zh'),
              '## 页面',
@@ -2625,7 +2625,7 @@ def safe_answer(v, nm, lang):
                 i = max((i for i, ch in enumerate(x) if ch == '，' and i < LINE_MAX['zh']), default=x.index('，'))
                 lines.append(x[:i] + '。'); x = x[i + 1:]
             lines.append(x)
-        return f'{n}量子安全吗？', lines + ['只记录已上线的内容，不作评级。']
+        return f'{n}量子安全吗？', lines + ['只记录已上线的内容，不是安全评级。']
     ps = nm + "'s"
     # 0.7.24 (文字减法 #1): the fact and its stage in one line, then the record-not-rating line; the page's top answer says the rest
     st = f' (stage {s}, {label})'

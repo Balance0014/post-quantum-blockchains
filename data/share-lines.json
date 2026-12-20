@@ -55,7 +55,7 @@
  },
  "bnb-chain": {
   "stage": 2,
-  "en": "A test network is expected around January 2027. No mainnet date has been given.",
+  "en": "A testnet is expected around January 2027. No mainnet date has been given.",
   "zh": "测试网预计 2027 年 1 月前后上线，主网日期还没公布。",
   "src": "hold.signal"
  },
@@ -103,7 +103,7 @@
  },
  "hedera": {
   "stage": 1,
-  "en": "Hedera itself says its current keys are not quantum-resistant. A new key type is proposed, with a test network targeted for early 2027.",
+  "en": "Hedera itself says its current keys are not quantum-resistant. A new key type is proposed, with a testnet targeted for early 2027.",
   "zh": "Hedera 自己说现在用的密钥不抗量子。新的密钥类型已提出，测试网定在 2027 年初。",
   "src": "hold.today, hold.signal"
  },

@@ -178,8 +178,8 @@
      "name": "\"Design for a Bitcoin cryptography upgrade\": ten developers propose a new output type (a Merkle tree of scripts, like P2MR) with the hash-based SHRINCS signature, plus a P-521 elliptic-curve option, and plan BIP drafts with code.",
      "zh": "「比特币密码学升级设计」：十位开发者提出新输出类型（类似 P2MR 的脚本默克尔树），用哈希签名 SHRINCS，另留 P-521 椭圆曲线选项，计划出带代码的 BIP 草案。",
      "news": {
-      "en": "Bitcoin developers published a quantum-resistant upgrade design.",
-      "zh": "比特币开发者公布了抗量子升级设计。"
+      "en": "ten Bitcoin developers posted an upgrade design. The proposals merged so far, BIP-360 and BIP-361, add no post-quantum signature.",
+      "zh": "十位比特币开发者发布了升级设计。已合并的提案 BIP-360、BIP-361 都不含抗量子签名。"
      },
      "status": {
       "en": "Design posted; a BIP draft followed as pull request #2407",
@@ -630,8 +630,8 @@
    "stage": 2,
    "stage_label": "Proposal",
    "stage_basis": {
-    "en": "EIP-8051, a precompile that verifies ML-DSA signatures, is merged into the EIPs repository as Draft, and so is EIP-8052, the same for Falcon-512.",
-    "zh": "EIP-8051（验证 ML-DSA 签名的预编译）已以草案状态合并进 EIPs 库，EIP-8052（Falcon-512 版）也是。"
+    "en": "EIP-8051, a precompile that verifies ML-DSA signatures, is merged into the EIPs repository as Draft; EIP-8052 does the same for Falcon-512 and is also merged as Draft.",
+    "zh": "EIP-8051（验证 ML-DSA 签名的预编译）已以草案状态合并进 EIPs 库；EIP-8052（Falcon-512 版）同样已以草案状态合并。"
    },
    "algo": {
     "en": "Proposals only: precompiles for ML-DSA-65/87 (EIP-8051) and Falcon-512 (EIP-8052, original Falcon), and a built-in leanSPHINCS verifier (non-standard parameters) in the Frame Transaction (EIP-8141). All Draft.",
@@ -1209,8 +1209,8 @@
    },
    "basis_parts": [
     {
-     "en": "EIP-8051, a precompile that verifies ML-DSA signatures, is merged into the EIPs repository as Draft,",
-     "zh": "EIP-8051（验证 ML-DSA 签名的预编译）已以草案状态合并进 EIPs 库，",
+     "en": "EIP-8051, a precompile that verifies ML-DSA signatures, is merged into the EIPs repository as Draft;",
+     "zh": "EIP-8051（验证 ML-DSA 签名的预编译）已以草案状态合并进 EIPs 库；",
      "url": "https://github.com/ethereum/EIPs/blob/108c8f7fb89a448afd63b45a862dbe7b6a6fe24a/EIPS/eip-8051.md",
      "label": {
       "en": "EIP-8051 text",
@@ -1219,8 +1219,8 @@
      "supports": "EIP-8051 file as merged: status Draft, a precompile for ML-DSA signature verification."
     },
     {
-     "en": "and so is EIP-8052, the same for Falcon-512.",
-     "zh": "EIP-8052（Falcon-512 版）也是。",
+     "en": "EIP-8052 does the same for Falcon-512 and is also merged as Draft.",
+     "zh": "EIP-8052（Falcon-512 版）同样已以草案状态合并。",
      "url": "https://github.com/ethereum/EIPs/blob/f06ef587294d2b9ccef76f79e76d93bf374f0732/EIPS/eip-8052.md",
      "label": {
       "en": "EIP-8052 text",
@@ -5242,8 +5242,8 @@
     "date": "2018-06-18",
     "basis": "genesis",
     "event": {
-     "en": "Rainbow-family signatures since 2018; larger parameters since block 267,120 (1 Feb 2023)",
-     "zh": "2018 年起使用 Rainbow 系签名；第 267,120 个区块（2023-02-01）起使用更大参数"
+     "en": "Larger parameters since block 267,120 (1 Feb 2023)",
+     "zh": "第 267,120 个区块（2023-02-01）起使用更大参数"
     },
     "source_url": "https://github.com/abcmint/abcmint/blob/50594f47b04b1f0119804eafda9fc9d58ad712cb/src/main.cpp#L2836",
     "grade": "primary"
@@ -5271,7 +5271,7 @@
    },
    "note": {
     "en": "Keys made with the original Rainbow(16,32,32,32) parameters, before block 267,120, are still accepted; their private keys can be recovered with a published classical attack. Configuration 274, the default for new keys, is Rainbow(16,72,8,48), which the code labels Security Level 1; it is not one of the NIST Rainbow parameter sets, and we found no published analysis of it.",
-    "zh": "分叉高度 267,120 之前用原参数 Rainbow(16,32,32,32)生成的密钥仍被接受，这类密钥的私钥可以用已公开的经典攻击恢复。新密钥默认用的配置 274 是 Rainbow(16,72,8,48)，代码里标注为「Security Level 1」；它不是 NIST 的 Rainbow 参数组，我们没有找到对它的公开分析。"
+    "zh": "分叉高度 267,120 之前用原参数 Rainbow(16,32,32,32)生成的密钥仍被接受，这类密钥的私钥可以用已公开的经典攻击恢复。新密钥默认用的配置 274 是 Rainbow(16,72,8,48)，代码里标注为「Security Level 1」；它不是 NIST 的 Rainbow 参数集，我们没有找到对它的公开分析。"
    },
    "latest_step": {
     "date": "2026-01-07",
@@ -5530,7 +5530,7 @@
    "scheme_label": {
     "rainbow": {
      "en": "Rainbow · non-standard parameters (Rainbow was a NIST round 3 finalist, not selected)",
-     "zh": "Rainbow · 非标准参数（Rainbow 是 NIST 第 3 轮决赛方案，未入选）"
+     "zh": "Rainbow · 非标准参数（Rainbow 是 NIST 第 3 轮入围方案（决赛名单），未被选用）"
     },
     "uov": {
      "en": "UOV · non-standard parameters (UOV is a round 3 candidate in NIST's additional signatures)",
@@ -7962,12 +7962,12 @@
    "agility": "yes",
    "note": {
     "en": "Falcon is reserved in the reviewed specification. qtcchain is unrelated to Quantus despite the shared QTC ticker. The repository records a v2 treasury allocation; inclusion is not a fair-launch endorsement.",
-    "zh": "Falcon 在规范中仅为预留。与 Quantus 无关。代码库记录了 v2 金库分配；收录不代表我们认为其发行公平。"
+    "zh": "Falcon 在规范中仅为预留。与 Quantus 无关。代码库记录了 v2 国库分配；收录不代表我们认为其发行公平。"
    },
    "latest_step": {
     "date": "2026-10-05",
     "text": "The project abandons mainnet v1 and restarts from a new genesis block (v0.2.0); block 1 pays 2,000,000 QTC to the project treasury.",
-    "zh": "项目放弃主网 v1，从新的创世区块重启（v0.2.0）；第 1 个区块向项目金库支付 2,000,000 QTC。"
+    "zh": "项目放弃主网 v1，从新的创世区块重启（v0.2.0）；第 1 个区块向项目国库支付 2,000,000 QTC。"
    },
    "milestones": [
     {
@@ -7984,7 +7984,7 @@
      "type": "mainnet",
      "grade": "primary",
      "name": "The project abandons mainnet v1 and restarts from a new genesis block (v0.2.0); block 1 pays 2,000,000 QTC to the project treasury.",
-     "zh": "项目放弃主网 v1，从新的创世区块重启（v0.2.0）；第 1 个区块向项目金库支付 2,000,000 QTC。",
+     "zh": "项目放弃主网 v1，从新的创世区块重启（v0.2.0）；第 1 个区块向项目国库支付 2,000,000 QTC。",
      "source_url": "https://github.com/qtcchain/qtc/releases/tag/v0.2.0",
      "verified": true
     }
@@ -8030,7 +8030,7 @@
    },
    "supply": {
     "en": "Block 1 of the current mainnet minted 2,000,000 QTC to the project treasury, about 8.7% of the 23,000,000 QTC total supply.",
-    "zh": "现行主网第 1 个区块向项目金库铸出 2,000,000 QTC，约占总量 23,000,000 QTC 的 8.7%。",
+    "zh": "现行主网第 1 个区块向项目国库铸出 2,000,000 QTC，约占总量 23,000,000 QTC 的 8.7%。",
     "source_url": "https://github.com/qtcchain/qtc/blob/e9910c3afb718c71ea493390c4f5b7486497f75b/README.md#L41",
     "grade": "official"
    },
@@ -8587,7 +8587,7 @@
    },
    "algo": {
     "en": "None at protocol level. Draft CHIP-2026-06 proposes a hybrid that needs both a secp256k1 and an SLH-DSA-SHA2-128s signature (FIPS 205 parameters); third-party Quantumroot vault contracts verify RFC 8554 LM-OTS signatures (SHA-256, w=4) in the script.",
-    "zh": "协议层暂无。CHIP-2026-06 草案提议混合签名，要求同时给出 secp256k1 和 SLH-DSA-SHA2-128s 两个签名（FIPS 205 标准参数）；第三方 Quantumroot 金库合约在脚本里验证 RFC 8554 的 LM-OTS 签名（SHA-256，w=4）。"
+    "zh": "协议层暂无。CHIP-2026-06 草案提议混合签名，要求同时给出 secp256k1 和 SLH-DSA-SHA2-128s 两个签名（FIPS 205 标准参数）；第三方 Quantumroot 保险库合约在脚本里验证 RFC 8554 的 LM-OTS 签名（SHA-256，w=4）。"
    },
    "algo_chips": [
     "fips205",
@@ -8599,7 +8599,7 @@
    },
    "holder_can_use_today": {
     "en": "No protocol-level post-quantum signature. Holders can lock coins in third-party Quantumroot vault contracts, which add a hash-based LM-OTS spending path next to the normal Schnorr key.",
-    "zh": "协议层没有抗量子签名。持币人可以把币放进第三方 Quantumroot 金库合约：在普通 Schnorr 密钥之外，多一条基于哈希的 LM-OTS 花费路径。"
+    "zh": "协议层没有抗量子签名。持币人可以把币放进第三方 Quantumroot 保险库合约：在普通 Schnorr 密钥之外，多一条基于哈希的 LM-OTS 花费路径。"
    },
    "agility": "fork",
    "note": {
@@ -8609,7 +8609,7 @@
    "four": {
     "today": {
      "en": "No protocol-level post-quantum signature. Holders can lock coins in third-party Quantumroot vault contracts, which add a hash-based LM-OTS spending path next to the normal Schnorr key.",
-     "zh": "协议层没有抗量子签名。持币人可以把币放进第三方 Quantumroot 金库合约：在普通 Schnorr 密钥之外，多一条基于哈希的 LM-OTS 花费路径。"
+     "zh": "协议层没有抗量子签名。持币人可以把币放进第三方 Quantumroot 保险库合约：在普通 Schnorr 密钥之外，多一条基于哈希的 LM-OTS 花费路径。"
     },
     "watch": {
      "en": "Quantumroot is unaudited third-party code. Its author advised in December 2025 against putting real funds in it before an audited wallet exists, and the Electron Cash plugin asks users to stick to small amounts.",
@@ -8617,7 +8617,7 @@
     },
     "can": {
      "en": "Quantumroot vaults are developer-preview contracts with a prototype Electron Cash plugin. Standard addresses have no post-quantum option.",
-     "zh": "Quantumroot 金库是开发者预览版合约，配有 Electron Cash 原型插件。普通地址没有抗量子选项。"
+     "zh": "Quantumroot 保险库是开发者预览版合约，配有 Electron Cash 原型插件。普通地址没有抗量子选项。"
     },
     "next": {
      "en": "Whether node teams take CHIP-2026-06 into a network upgrade. Activation on chipnet, BCH's upgrade test network, would mean stage 3.",
@@ -8704,7 +8704,7 @@
     {
      "claim": {
       "en": "Press release (2026-05-26): OPTN and Paytaca wallets support Quantumroot vaults on mainnet, on Android and iOS.",
-      "zh": "新闻稿（2026-05-26）称 OPTN 和 Paytaca 钱包已在主网支持 Quantumroot 金库，覆盖 Android 和 iOS。"
+      "zh": "新闻稿（2026-05-26）称 OPTN 和 Paytaca 钱包已在主网支持 Quantumroot 保险库，覆盖 Android 和 iOS。"
      },
      "reason": {
       "en": "Community press release with no wallet versions and no audit; not checked against wallet release notes. Third-party wallets would not raise the stage anyway.",
@@ -8796,7 +8796,7 @@
      "source": "https://github.com/bitjson/quantumroot/blob/4c512ad16c04aac68defd99ae8e4afd742c06196/readme.md#L3-L5",
      "note": {
       "en": "Third-party Quantumroot vault contracts only, not the protocol. RFC 8554 one-time signature without the LMS tree. Shown on the test network; mainnet use is not confirmed.",
-      "zh": "只有第三方 Quantumroot 金库合约用，协议本身不用。RFC 8554 的一次性签名，不带 LMS 树。演示在测试网上，主网上是否有人用未确认。"
+      "zh": "只有第三方 Quantumroot 保险库合约用，协议本身不用。RFC 8554 的一次性签名，不带 LMS 树。演示在测试网上，主网上是否有人用未确认。"
      }
     }
    ],
@@ -9612,7 +9612,7 @@
      "type": "code",
      "grade": "primary",
      "name": "PR 1199 merged into the pq branch; OpSphincs covers 12 FIPS 205 sets.",
-     "zh": "PR 1199合并进pq分支：12个FIPS 205。",
+     "zh": "PR 1199 合并进 pq 分支：OpSphincs 覆盖 FIPS 205 的 12 个参数集。",
      "status": {
       "en": "Merged into the pq branch; not on master",
       "zh": "已合并进 pq 分支；未进入 master"
@@ -12526,7 +12526,7 @@
      "type": "research",
      "grade": "official",
      "name": "Sui Foundation's \"Making Sui Quantum Ready\": native ML-DSA-65 accounts (testnet by end of 2026, mainnet Q1 2027 target), SLH-DSA vaults in Move, and address aliases so existing accounts can switch to a post-quantum key.",
-     "zh": "Sui 基金会发布《让 Sui 做好量子准备》：原生 ML-DSA-65 账户（2026 年底前上测试网，主网目标 2027 年第一季度）、在 Move 中实现的 SLH-DSA 金库，以及让现有账户改用抗量子密钥的地址别名。",
+     "zh": "Sui 基金会发布《让 Sui 做好量子准备》：原生 ML-DSA-65 账户（2026 年底前上测试网，主网目标 2027 年第一季度）、在 Move 中实现的 SLH-DSA 保险库，以及让现有账户改用抗量子密钥的地址别名。",
      "status": {
       "en": "Plan (dates are targets)",
       "zh": "计划（日期为目标）"
@@ -12914,7 +12914,7 @@
      "source": "https://github.com/MystenLabs/fastcrypto/tree/d79dac236671980f20308b621b15264a4fa2ec16",
      "note": {
       "en": "Planned for Move smart-contract vaults only; the library has no top-level FIPS 205 API yet.",
-      "zh": "只计划用于 Move 智能合约金库；库里还没有顶层的 FIPS 205 接口。"
+      "zh": "只计划用于 Move 智能合约保险库；库里还没有顶层的 FIPS 205 接口。"
      }
     }
    ]
@@ -15173,7 +15173,7 @@
    "agility": "unknown",
    "note": {
     "en": "The mainnet demo is one proof-of-concept vault contract moving 1,000 sats of sBTC; it is a contract, not a protocol feature, and the repository says production use would need more key management and review.",
-    "zh": "主网上的演示只是一个概念验证金库合约，转了 1,000 聪的 sBTC；它是合约而非协议功能，仓库自己也说投入生产还需要密钥管理和更多审查。"
+    "zh": "主网上的演示只是一个概念验证保险库合约，转了 1,000 聪的 sBTC；它是合约而非协议功能，仓库自己也说投入生产还需要密钥管理和更多审查。"
    },
    "four": {
     "today": {
@@ -15182,11 +15182,11 @@
     },
     "watch": {
      "en": "The mainnet demo is one proof-of-concept vault contract moving 1,000 sats of sBTC; it is a contract, not a protocol feature, and the repository says production use would need more key management and review.",
-     "zh": "主网上的演示只是一个概念验证金库合约，转了 1,000 聪的 sBTC；它是合约而非协议功能，仓库自己也说投入生产还需要密钥管理和更多审查。"
+     "zh": "主网上的演示只是一个概念验证保险库合约，转了 1,000 聪的 sBTC；它是合约而非协议功能，仓库自己也说投入生产还需要密钥管理和更多审查。"
     },
     "can": {
      "en": "Nothing post-quantum at the protocol level. A demo vault contract exists.",
-     "zh": "协议层面没有任何抗量子功能；另有一个演示金库合约。"
+     "zh": "协议层面没有任何抗量子功能；另有一个演示保险库合约。"
     },
     "next": {
      "en": "SIP #287 or a later post-quantum SIP merged in stacksgov/sips (stage 2); the roadmap targets April 2027 for block authorization.",
@@ -15209,7 +15209,7 @@
      "type": "code",
      "grade": "primary",
      "name": "stx-labs/stacks-quantum: Clarity vault verifies a Lamport one-time signature and releases 1,000 sats of sBTC on mainnet (tx 0xb983fa37…). Proof of concept, no protocol change.",
-     "zh": "stx-labs/stacks-quantum：Clarity 金库验证 Lamport 一次性签名，并在主网转出 1,000 聪 sBTC（交易 0xb983fa37…）。概念验证，没有协议改动。",
+     "zh": "stx-labs/stacks-quantum：Clarity 保险库验证 Lamport 一次性签名，并在主网转出 1,000 聪 sBTC（交易 0xb983fa37…）。概念验证，没有协议改动。",
      "status": {
       "en": "Demo contract on mainnet",
       "zh": "演示合约已在主网"
@@ -16600,7 +16600,7 @@
    },
    "supply": {
     "en": "26,000,000,000 SPLD were minted once at genesis to one treasury allocation. The chain has been reset several times; the current mainnet was re-minted on 2026-09-21.",
-    "zh": "创世时一次性向一个金库分配铸出 26,000,000,000 SPLD。链重置过多次，现行主网于 2026-09-21 重新铸造。",
+    "zh": "创世时一次性向一个国库分配铸出 26,000,000,000 SPLD。链重置过多次，现行主网于 2026-09-21 重新铸造。",
     "source_url": "https://github.com/Splendor-Protocol/splendor-quantum-blockchain/blob/ee3e84e2b58399cd5ea2f0e3c69958f06f1d0f39/readme.md#L106",
     "grade": "official"
    },
@@ -17508,7 +17508,7 @@
      "role": "founder_core",
      "type": "research",
      "summary": {
-      "zh": "发布由 Parano1d 控制的 EVM 和 Solana 金库：资产留在原链上，取款用抗量子的证明授权；已在 Base Sepolia 和 Solana Devnet 测试网上跑通。",
+      "zh": "发布由 Parano1d 控制的 EVM 和 Solana 保险库：资产留在原链上，取款用抗量子的证明授权；已在 Base Sepolia 和 Solana Devnet 测试网上跑通。",
       "en": "Presented EVM and Solana vaults controlled by Parano1d: assets stay on their own chains and withdrawals are authorized with post-quantum proofs; working on the Base Sepolia and Solana Devnet testnets."
      },
      "url": "https://x.com/ignotus_nemo/status/2119429251300536529",
@@ -18128,7 +18128,7 @@
     {
      "claim": {
       "en": "A full \"quantum vault\" cycle on the QoreChain testnet, ending in an emergency recovery with a post-quantum key (QoreChain X post of 12 Dec 2026).",
-      "zh": "QoreChain 的 X 帖（2026-12-12）称测试网上跑通量子金库完整流程，最后用抗量子密钥做紧急恢复。"
+      "zh": "QoreChain 的 X 帖（2026-12-12）称测试网上跑通量子保险库完整流程，最后用抗量子密钥做紧急恢复。"
      },
      "reason": {
       "en": "We found no code or documentation that records it.",
@@ -18180,7 +18180,7 @@
      "role": "official",
      "type": "release",
      "summary": {
-      "zh": "称量子金库已在 QoreChain 测试网开放，并跑通完整流程，最后由抗量子密钥发起紧急恢复，把资产全部转到备用地址。",
+      "zh": "称量子保险库已在 QoreChain 测试网开放，并跑通完整流程，最后由抗量子密钥发起紧急恢复，把资产全部转到备用地址。",
       "en": "Says the quantum vault is open on the QoreChain testnet and a full cycle was run, ending with an emergency recovery by a post-quantum key that moved everything to a recovery address."
      },
      "url": "https://x.com/QoreChain/status/2131864906836168945",
@@ -18300,7 +18300,7 @@
      "grade": "primary",
      "nothing_found": true,
      "name": "Code search of qorechain-core, qorechain-docs, qorechain-sdk and qorechain-pqc for the \"quantum vault\" full-cycle test found nothing; the nearest item is the workshop example QDayVault.sol in qorechain/build-before-qday (last pushed 2026-11-27).",
-     "zh": "在 qorechain-core、qorechain-docs、qorechain-sdk 和 qorechain-pqc 里搜索「量子金库」完整流程测试，没有找到；最接近的是 qorechain/build-before-qday 里的工作坊示例 QDayVault.sol（最后推送于 2026-11-27）。",
+     "zh": "在 qorechain-core、qorechain-docs、qorechain-sdk 和 qorechain-pqc 里搜索「量子保险库」完整流程测试，没有找到；最接近的是 qorechain/build-before-qday 里的工作坊示例 QDayVault.sol（最后推送于 2026-11-27）。",
      "source_url": "https://github.com/qorechain/build-before-qday"
     }
    ],
@@ -18882,8 +18882,8 @@
      "date": "2026-12-10",
      "type": "research",
      "grade": "primary",
-     "name": "FIPs discussion #1331: Filecoin Post Quantum Computing Transition",
-     "zh": "FIPs 讨论帖 #1331：Filecoin 向后量子计算过渡",
+     "name": "FIPs discussion #1331: \"Filecoin Post Quantum Computing Transition\"",
+     "zh": "FIPs 讨论帖 #1331：Filecoin 向抗量子密码过渡",
      "status": {
       "en": "Discussion opened; not a FIP",
       "zh": "讨论帖；不是 FIP"

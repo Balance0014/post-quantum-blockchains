@@ -47,7 +47,7 @@ COV_EN = {
     'validators': 'Validators only', 'testnet': 'Testnet only', 'none': 'None yet',
 }
 COV_ZH = {
-    'default': '主网默认', 'optin': '主网可用', 'contract': '仅合约钱包',
+    'default': '主网默认', 'optin': '主网可选', 'contract': '仅合约钱包',
     'validators': '仅验证节点', 'testnet': '仅测试网', 'none': '尚无',
 }
 AG_EN = {'yes': 'Supported', 'fork': 'Requires a protocol upgrade', 'unknown': 'Not stated'}

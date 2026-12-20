@@ -455,8 +455,21 @@ def sigs_facts(v, lang):
     cur = [r for r in rows if r.get('role') != 'legacy']
     use = cur or rows
     default = next((r for r in rows if r.get('role') == 'default'), use[0] if use else None)
-    return {'t': 'sigs', 'c': chain_mini(v, lang), 'n': len(use), 'std': sum(1 for r in use if r.get('param_std')),
-            'brk': sum(1 for r in rows if r.get('break')), 'sch': (default or {}).get('scheme') or ''}
+    # the page's own line (sigSummary in app.js): cb the sets in use with a published break, nl none live on mainnet (pr: all of them
+    # proposals), on every set in use is a default or selectable one, old the broken legacy set still accepted [params, year, genesis]
+    old = next((r for r in rows if r.get('role') == 'legacy' and r.get('break')), None)
+    f = {'t': 'sigs', 'c': chain_mini(v, lang), 'n': len(use), 'std': sum(1 for r in use if r.get('param_std')),
+         'brk': sum(1 for r in rows if r.get('break')), 'sch': (default or {}).get('scheme') or '',
+         'cb': sum(1 for r in use if r.get('break'))}
+    if rows and all(r.get('role') in ('proposed', 'experimental', 'testnet') for r in rows):
+        f['nl'] = 1
+        if all(r.get('role') == 'proposed' for r in rows):
+            f['pr'] = 1
+    if cur and all(r.get('role') in ('default', 'selectable') for r in cur):
+        f['on'] = 1
+    if old:
+        f['old'] = [old['params'], int(old['break']['date'][:4]), 1 if any(r.get('since_tag') == 'genesis' for r in rows if r.get('role') == 'legacy') else 0]
+    return f
 
 
 def prog_facts(v, lang):

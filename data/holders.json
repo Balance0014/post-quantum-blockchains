@@ -422,7 +422,7 @@
  "bitcoin-cash": {
   "today": {
    "en": "There is no protocol-level post-quantum signature; third-party Quantumroot vault contracts add an LM-OTS path but are unaudited and not counted in the stage.",
-   "zh": "协议层没有抗量子签名；第三方 Quantumroot 金库合约多一条 LM-OTS 路径，但未经审计，不计入阶段。"
+   "zh": "协议层没有抗量子签名；第三方 Quantumroot 保险库合约多一条 LM-OTS 路径，但未经审计，不计入阶段。"
   },
   "signal": {
    "en": "Whether node teams take CHIP-2026-06 into a network upgrade; activation on chipnet would mean stage 3.",
@@ -820,7 +820,7 @@
   },
   "action": {
    "en": "There is no post-quantum step to take now; the demo vault is a proof-of-concept contract, and its repository says production use needs more review.",
-   "zh": "目前没有可做的抗量子操作；演示金库只是概念验证合约，其仓库称正式使用还需更多审查。"
+   "zh": "目前没有可做的抗量子操作；演示保险库只是概念验证合约，其仓库称正式使用还需更多审查。"
   },
   "stage": 1
  },
