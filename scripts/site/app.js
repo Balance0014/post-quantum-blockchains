@@ -5361,8 +5361,9 @@ TIP.copy = (el, text, done, selectEl) => {
 };
 const tipOf = (t) => t && t.closest && t.closest(".term, [data-tip], [data-card]");
 document.addEventListener("pointerdown", (e) => { touch = e.pointerType === "touch" || e.pointerType === "pen"; }, true);
-document.addEventListener("mouseover", (e) => { const t = tipOf(e.target); if (t && !pinned && !touch) showPop(t); });
-document.addEventListener("mouseout", (e) => { const t = tipOf(e.target); if (t && !pinned && !t.contains(e.relatedTarget)) { pop.hidden = true; undescribe(); } });
+let tipT; /* 0.7.24: while a chain's hover card is open, a tip the pointer crosses on its way to the card waits 300 ms and gives way if the pointer reaches the card */
+document.addEventListener("mouseover", (e) => { const t = tipOf(e.target); if (!t || pinned || touch) return; clearTimeout(tipT); if (pop.classList.contains("hc") && !pop.hidden) { tipT = setTimeout(() => { if (!pop.matches(":hover")) showPop(t); }, 300); return; } showPop(t); });
+document.addEventListener("mouseout", (e) => { const t = tipOf(e.target); if (t && !pinned && !t.contains(e.relatedTarget)) { clearTimeout(tipT); if (pop.classList.contains("hc") && !pop.hidden) return; /* the chain card stays: only its own timer hides it */ pop.hidden = true; undescribe(); } });
 document.addEventListener("focusin", (e) => { const t = tipOf(e.target); if (t && !touch) showPop(t); });
 document.addEventListener("focusout", (e) => { if (tipOf(e.target) && !pinned) { pop.hidden = true; undescribe(); } });
 document.addEventListener("click", (e) => {
@@ -5408,7 +5409,7 @@ function hcShow(el) {
   });
 }
 function hcWant(el, wait, kb) { HC.kb = !!kb; if (HC.el === el && !pop.hidden && pop.classList.contains("hc")) { clearTimeout(HC.h); return; } hcHide(); HC.el = el; if (el.title) { el.dataset.hcT = el.title; el.removeAttribute("title"); } HC.t = setTimeout(() => hcShow(el), wait); }
-document.addEventListener("mouseover", (e) => { if (!hcFine() || pinned) return; const el = hcTrig(e.target); if (el) hcWant(el, 300); else if (e.target.closest("#pop.hc")) clearTimeout(HC.h); });
+document.addEventListener("mouseover", (e) => { if (!hcFine() || pinned) return; const el = hcTrig(e.target); if (el) hcWant(el, 300); else if (e.target.closest("#pop.hc")) { clearTimeout(HC.h); clearTimeout(tipT); } });
 document.addEventListener("mouseout", (e) => { if (HC.el && (hcTrig(e.target) === HC.el || e.target.closest("#pop.hc")) && !(e.relatedTarget && e.relatedTarget.closest && (e.relatedTarget.closest("#pop.hc") || hcTrig(e.relatedTarget) === HC.el))) { clearTimeout(HC.h); HC.h = setTimeout(hcHide, 160); } });
 document.addEventListener("focusin", (e) => { if (!hcFine() || pinned || touch) return; const el = hcTrig(e.target); if (el && Date.now() - HC.ptr > 400) hcWant(el, 0, true); }); /* focus that no press of the pointer just caused */
 document.addEventListener("pointerdown", () => { HC.ptr = Date.now(); }, true);
