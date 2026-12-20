@@ -2703,3 +2703,9 @@ html.bt .entries .entry > .en-n{min-width:0}
   .shm[data-net]:hover{color:#fff}.shm[data-net]:hover::before{box-shadow:none}}
 .shm{min-width:56px}
 .shm .vh{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;white-space:nowrap;font-size:var(--t-xs);color:var(--ink-2);line-height:1.2}
+
+/* 0.7.24 (流量策略 12-20): the way back to the project on GitHub, in the header on a wide screen; on a phone it is in the menu */
+.btn.hd-star{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn.hd-star svg{flex:none}
+@media (max-width:1100px){.btn.hd-star span{display:none}}
+@media (max-width:640px){.btn.hd-star{display:none}}

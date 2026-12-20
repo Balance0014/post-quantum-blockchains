@@ -414,7 +414,7 @@ KIND_ZH = {
 }
 
 TEXT = {
-    'en': {'brand': 'Post-Quantum Blockchains', 'title_tail': ' · Post-Quantum Blockchains', 'other_lang': '中文', 'other_lang_label': '切换到中文', 'skip': 'Skip to content', 'gh': 'Data on GitHub', 'check': 'Find a coin…', 'menu': 'Menu', 'theme': 'Switch to light mode', 'og_locale': 'en_US',
+    'en': {'brand': 'Post-Quantum Blockchains', 'title_tail': ' · Post-Quantum Blockchains', 'other_lang': '中文', 'other_lang_label': '切换到中文', 'skip': 'Skip to content', 'gh': 'Data on GitHub', 'star': 'Star', 'star_t': 'Follow updates: star the project on GitHub', 'check': 'Find a coin…', 'menu': 'Menu', 'theme': 'Switch to light mode', 'og_locale': 'en_US',
            'home_title': 'Which Blockchains Are Quantum-Resistant? {live} of {total} on Mainnet',
            'home_desc': '{live} of {total} blockchains let holders use post-quantum signatures on mainnet today: {default} by default, {optin} as an opt-in. Each chain is rated 0 to 5, with sources.',
            'chain_title': 'Is {name}{sp}quantum-resistant? Stage {stage}, {stage_name} · {date}',
@@ -445,7 +445,7 @@ TEXT = {
            'dz_title_t': 'Post-quantum signatures: which are standards, which chains use them · Post-Quantum Blockchains',
            'dzp_title_t': lambda n: f'{n}: NIST post-quantum signature submissions and the chains using them · Post-Quantum Blockchains',
            'of_title_t': 'Government deadlines · Post-Quantum Blockchains'},
-    'zh': {'brand': '抗量子区块链进度表', 'title_tail': ' · 抗量子区块链进度表', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'check': '查一个币…', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
+    'zh': {'brand': '抗量子区块链进度表', 'title_tail': ' · 抗量子区块链进度表', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'star': '点星', 'star_t': '在 GitHub 点星，关注更新', 'check': '查一个币…', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
            'home_title': '哪些区块链抗量子？{total} 条链中 {live} 条主网可用抗量子签名',
            'home_desc': '{total} 条区块链中，{live} 条已能在主网用抗量子签名：{default} 条默认使用，{optin} 条可选。每条按阶段 0 到 5 评定，逐条附出处。',
            'chain_title': '{name}{sp}能抗量子吗？阶段 {stage}：{stage_name} · {date} 核对',
@@ -3186,7 +3186,7 @@ def main():
             'canonical': ORIGIN + path_for(lang, rel), 'url_en': ORIGIN + path_for('en', rel), 'url_zh': ORIGIN + path_for('zh', rel),
             'brand': esc(t['brand']), 'og_locale': t['og_locale'], 'base': base, 'v': version, 'home': path_for(lang, ''),
             'alt': d['alt'], 'alt_lang': 'zh-Hans' if other == 'zh' else 'en', 'other_lang': t['other_lang'],
-            'other_lang_label': t['other_lang_label'], 'skip': esc(t['skip']), 'repo': REPO, 'gh': esc(t['gh']), 'check': esc(t['check']), 'gh_cls': ' gh-home' if rel == '' else '', 'menu': esc(t['menu']),
+            'other_lang_label': t['other_lang_label'], 'skip': esc(t['skip']), 'repo': REPO, 'gh': esc(t['gh']), 'star': esc(t['star']), 'star_t': esc(t['star_t']), 'check': esc(t['check']), 'gh_cls': ' gh-home' if rel == '' else '', 'menu': esc(t['menu']),
             'logo': LOGO_SVG, 'theme_label': esc(t['theme']),
             'feed': ORIGIN + path_for(lang, 'changes/') + 'feed.xml', 'llms': ORIGIN + base + ('zh/' if lang == 'zh' else '') + 'llms.txt', 'feed_title': esc(t['feed_title']),
             'nav': r['nav'], 'mnav': r['mnav'], 'app': r['app'], 'foot': r['foot'],  'data': script_json(d),
