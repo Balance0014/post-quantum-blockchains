@@ -35,6 +35,11 @@ jobs:
         run: |
           sudo apt-get install -y --no-install-recommends pngquant
           python3 -B scripts/og_cards.py _preview/post-quantum-blockchains
+      - name: Keep the preview under Cloudflare Pages' 20,000-file limit (only the two newest archived versions; the live site keeps all)
+        run: |
+          d=_preview/post-quantum-blockchains/archive/v
+          if [ -d "$d" ]; then ls "$d" | sort -V | head -n -2 | while read v; do rm -r "$d/$v"; done; fi
+          echo "files: $(find _preview -type f | wc -l)"
       - name: Keep the preview out of search engines
         run: |
           printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > _preview/_headers
