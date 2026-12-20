@@ -333,10 +333,12 @@ def facts(lang, rel, d, ctx):
     views = ctx['views']
     by = {v['id']: v for v in views}
     subset = None
-    if f['t'] in ('home', 'views', 'ch', 'iss') or (f['t'] == 'view' and not d.get('view')):
+    # 0.7.25: the newest news goes only where the page is about it: not on the grouped views (/view/) or a dated update (a log of
+    # that day), and on the updates page only among the chains that moved
+    if f['t'] == 'home':
         subset = views
-    elif f['t'] == 'view':
-        subset = [by[c['id']] for c in d['chains'] if c['id'] in by]
+    elif f['t'] == 'ch':
+        subset = [by[i] for i in art.get('ids') or [] if i in by]
     elif f['t'] == 'cmp':
         subset = [by[i] for i in d['pick']]
     elif f['t'] == 'cmp0':
@@ -359,7 +361,9 @@ def _facts(lang, rel, d, ctx):
     home = {'t': 'home', 'maj': 1, 'n': len(maj), 'can': [m(v) for v in maj if v['stage'] >= 4]}
     ids20 = {'ids': [v['id'] for v in maj]}
     if page == 'home':
-        return home, ids20
+        # 0.7.25: the image and the text tell the page's headline figure (k of all listed chains live on mainnet), not the major chains' count
+        live = _cap([v for v in views if v['stage'] >= 4])
+        return dict(home, all=[n, len(live)]), {'ids': [v['id'] for v in live][:GRID_MAX]}
     if page == 'chain':
         return {'t': 'chain', 'c': post_of(by[d['chains'][0]['id']], lang, ctx['asof']), 'up': up_of(views)}, {}
     if page == 'view' and d.get('view'):
@@ -387,7 +391,9 @@ def _facts(lang, rel, d, ctx):
     if page == 'changes' and d.get('issue'):
         c = next(x for x in d['changes'] if x['slug'] == d['issue'])
         ids = [i for i in dict.fromkeys((x.get('id') or x.get('chain')) if isinstance(x, dict) else x for x in c.get('chains') or []) if i and i in by]  # a chain pending listing has no card icon
-        return {'t': 'iss', 'd': c['date'], 'n': len(ids), 'v': c.get('version', '')}, {'ids': ids[:GRID_MAX]}  # v: two issues on one day can count the same chains; the data version tells their texts apart
+        # 0.7.25: an issue with no stage change is a log of corrections, not news: the plain page card, no "N chains changed" picture
+        news = any(i.get('field') == 'stage' for x in c.get('chains') or [] if isinstance(x, dict) for i in x.get('items') or [])
+        return dict({'t': 'iss', 'd': c['date'], 'n': len(ids), 'v': c.get('version', '')}, **({} if news else {'plain': 1})), {'ids': ids[:GRID_MAX] if news else []}  # v: two issues on one day can count the same chains; the data version tells their texts apart
     if page == 'changes':
         ids = list(dict.fromkeys(x['id'] for x in ctx['stage90'] if x['to'] > x['from']))
         return {'t': 'ch', 'n': len(ids)}, {'ids': ids[:GRID_MAX]}
@@ -410,7 +416,12 @@ def _facts(lang, rel, d, ctx):
         x = a['vs_52w_avg_x']
         # 0.7.24: the multiple as the page gives it (3.15, not 3.1: one decimal rounded the page's figure); the change on the 7 days before
         # rounded as the page shows it (p), and exact (pe) for the week before's lead, which is worked out from it
-        return dict({'t': 'att', 'a': short_n(a['all'], lang), 'm': f'{x:g}', 'p': round(a['vs_prev7_pct']), 'pe': a['vs_prev7_pct']}, **peak_reason(ctx['att'], lang)), {'w': weeks + [a['all']]}
+        # 0.7.25: the tallest bar carries its date (the week's first day, or the first of the last 7 days)
+        days = [w[0] for w in ctx['att']['weeks'] if w[5] and not w[6] and a['base_from'] <= w[0] <= a['base_to']][-52:] + [a['from']]
+        bars = weeks + [a['all']]
+        pk = max(range(len(bars)), key=lambda i: bars[i]) if bars else None
+        return dict({'t': 'att', 'a': short_n(a['all'], lang), 'm': f'{x:g}', 'p': round(a['vs_prev7_pct']), 'pe': a['vs_prev7_pct']}, **peak_reason(ctx['att'], lang)), \
+            {'w': bars, **({'pk': pk, 'pkd': days[pk]} if pk is not None and len(days) == len(bars) else {})}
     if page == 'archive':
         return {'t': 'archive', 'v': d['arch']['version']}, {}
     if page == 'prose':

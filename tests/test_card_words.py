@@ -1,4 +1,4 @@
-"""The words on a share card are the page's words (0.7.14, A10): the card's step words stay plain words (og_cards.py refuses the site's own stage names, A10 "or a plain-word line"); the home card counts the page's major chains; the
+"""The words on a share card are the page's words (0.7.14, A10): the card's step words stay plain words (og_cards.py refuses the site's own stage names, A10 "or a plain-word line"); the home card tells the page's headline figure; the
 attention card's multiple is never rounded up. Run: python3 -B tests/test_card_words.py"""
 import sys
 import unittest
@@ -16,8 +16,12 @@ class CardWords(unittest.TestCase):
         self.assertEqual(sum(1 for v in views if B.is_major(v)), len(S.majors(views)))
         self.assertEqual(len(S.majors(views)), B.headline(views, checked)['top'])
         f, art = S.facts('en', '', {'page': 'home', 'chains': []}, {'views': views})
-        self.assertEqual(f['n'], len(S.majors(views)), 'the home card counts the major chains the page counts')
-        self.assertEqual(len(art['ids']), f['n'])
+        self.assertEqual(f['n'], len(S.majors(views)))
+        # 0.7.25: the home card and its text tell the page's headline figure, k of all listed chains live on mainnet (as the title)
+        live = sum(1 for v in views if v['stage'] >= 4)
+        self.assertEqual(f['all'], [len(views), live])
+        self.assertEqual(f['all'], [B.home_seo_fields(views)['total'], B.home_seo_fields(views)['live']])
+        self.assertEqual(len(art['ids']), min(live, S.GRID_MAX))
 
     def test_attention_multiple_is_not_rounded_up(self):
         src = (ROOT / 'scripts/share.py').read_text(encoding='utf-8')
