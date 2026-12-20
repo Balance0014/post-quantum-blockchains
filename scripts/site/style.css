@@ -1737,7 +1737,7 @@ body:has(.fsheet.open) .totop{display:none}
 .share-pop .embx > summary{white-space:normal;text-align:left;min-height:32px}
 /* a chain block's footer: Share, then page, author, data version, date and ID */
 .crd-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);margin-top:var(--sp-3)}
-.crd{margin:0 0 0 auto;font-size:11.5px;line-height:1.5;color:var(--ink-3);opacity:.85;text-align:right;overflow-wrap:anywhere}
+.crd{margin:0 0 0 auto;font-size:10.5px;line-height:1.5;color:var(--ink-3);opacity:.85;text-align:right;overflow-wrap:anywhere}
 .crd a{color:inherit}
 .holder .crd{margin-top:var(--sp-3)}
 @media (max-width:640px){
@@ -1784,7 +1784,8 @@ body:has(.fsheet.open) .totop{display:none}
   #tbody tr.row .algo .lvl{display:none}
   #tbody tr.row .algo .a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden} /* 0.7.24 P0-5: two lines, tags whole */
   #tbody tr.row .algo .chips > :not(:first-child){display:none}
-  #tbody tr.row .algo .chips .chip{white-space:normal}
+  #tbody tr.row .algo .chips{flex-wrap:nowrap;overflow:hidden}
+  #tbody tr.row .algo .chips .chip{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
   #tbody tr.row .cov .mg{display:none}
   #tbody tr.row .chain .sub{white-space:nowrap}
   #tbody tr.row td{padding-block:10px}
@@ -2493,7 +2494,7 @@ details.dref > summary h2{font-size:var(--t-md,16px)}
 .dcb-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3)}
 .dcb-l{font-size:var(--t-xs);font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;min-width:92px}
 .dcb-credit{flex:1 1 320px;min-width:0;display:flex;gap:var(--sp-2);align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:var(--r-md);background:var(--sunk);padding:6px 6px 6px var(--sp-3)}
-.dcb-credit pre{margin:0;font:var(--t-xs)/1.6 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+.dcb-credit pre{margin:0;font:12px/1.6 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
 /* 0.7.14: the entry card's count sits beside its heading, not alone on a line under it */
 .entries .entry{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--sp-2);row-gap:var(--sp-2);align-items:baseline}
 .entries .entry > *{grid-column:1 / -1}
