@@ -193,15 +193,27 @@ test.describe('Overlays on a phone', () => {
     await sheet.locator('.fs-x').click();
     await expect(sheet).not.toHaveClass(/open/);
     await page.waitForTimeout(300);
-    // choices made inside it: one entry, the address says them, Back undoes them
+    // choices made inside it: one entry, the address says them; Back closes the sheet and keeps them (0.7.25), Back again undoes them
     await page.locator('#fopen').click();
     await sheet.locator('.fbtn[data-k="cat"]:not([data-v=""])').first().click();
     await sheet.locator('.fbtn[data-k="stage"]:not([data-v=""]):not([aria-disabled="true"])').first().click();
     const chosen = page.url();
     expect(hash(page)).toContain('cat=');
-    await sheet.locator('.fs-done').click();
+    await page.goBack();
     await expect(sheet).not.toHaveClass(/open/);
     await expect.poll(() => page.url()).toBe(chosen);
+    await expect(page.locator('#fopen .fon')).toHaveText('2');
+    await page.waitForTimeout(300);
+    await page.goBack();
+    await expect.poll(() => hash(page)).not.toContain('cat=');
+    expect(pathOf(page)).toBe(from);
+    // the same with its "Show N" button
+    await page.locator('#fopen').click();
+    await sheet.locator('.fbtn[data-k="cat"]:not([data-v=""])').first().click();
+    const chosen2 = page.url();
+    await sheet.locator('.fs-done').click();
+    await expect(sheet).not.toHaveClass(/open/);
+    await expect.poll(() => page.url()).toBe(chosen2);
     await page.waitForTimeout(300);
     await page.goBack();
     await expect.poll(() => hash(page)).not.toContain('cat=');

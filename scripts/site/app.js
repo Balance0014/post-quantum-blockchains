@@ -909,7 +909,7 @@ Object.assign(UI.en, {
   /* who is speaking: a post whose speaker has not been sorted yet shows no label */
   x_role: { official: "Official", founder_core: "Founder or core developer", proposal_author: "Proposal author", researcher: "Researcher", kol: "Commentator", community: "Community contributor" },
   /* a project with no company or foundation and no named developer on X */
-  no_team_tag: "No identified team", cons_other: "Other", lim_h: "Limits", lim_broken: "one parameter set it still accepts was broken by a classical attack", lim_quiet: "no code commits in 90 days", lim_stalled: "no recent blocks", lim_team: "no public team found",
+  no_team_tag: "No identified team", cons_other: "Other / L2", lim_h: "Limits", lim_broken: "one parameter set it still accepts was broken by a classical attack", lim_quiet: "no code commits in 90 days", lim_stalled: "no recent blocks", lim_team: "no public team found",
   x_rule: "We include only official accounts and people with a public identity and a stated role around the chain. Ordinary users are not named, and questions from holders are not published.",
   x_rule_link: "How we collect posts on X",
   xt_new_h: "New on X", xt_new_p: "Posts by people with a public identity about a chain's quantum plans, checked against the original post. Claims only: they never change a stage.",
@@ -929,7 +929,7 @@ Object.assign(UI.zh, {
   x_all: "全部", x_count: (n) => `${n} 条`, x_filter: "帖子类型",
   x_list_h: (d) => `${d} 以来的全部帖子，新的在上`, x_jump: "按月跳转", x_mlab: "月份", x_more_n: (n) => `另有 ${n} 个`, x_less: "收起", x_fs_done: (n) => `看这 ${n} 条`, x_mall: "全部月份", x_mo: (m, n) => `${m}（${n}）`, x_month: (y, m) => `${y} 年 ${m} 月`, x_month_s: (y, m) => `${y} 年 ${m} 月`, x_month_o: (y, m, n) => `${y} 年 ${m} 月（${n}）`,
   x_role: { official: "官方", founder_core: "创始人或核心开发者", proposal_author: "提案作者", researcher: "研究者", kol: "评论者", community: "社区贡献者" },
-  no_team_tag: "团队未公开", cons_other: "其他", lim_h: "限制", lim_broken: "仍接受的一组早期参数已被经典计算攻破", lim_quiet: "近 90 天无代码提交", lim_stalled: "近期无新区块", lim_team: "团队未公开",
+  no_team_tag: "团队未公开", cons_other: "其他 / 二层", lim_h: "限制", lim_broken: "仍接受的一组早期参数已被经典计算攻破", lim_quiet: "近 90 天无代码提交", lim_stalled: "近期无新区块", lim_team: "团队未公开",
   x_rule: "只收官方号，以及有公开身份、和这条链关系明确的人。普通用户不写名字，持币人的追问不上网站。",
   x_rule_link: "X 上的讨论怎么收录",
   xt_new_h: "X 上的新动态", xt_new_p: "有公开身份的人谈某条链量子计划的帖子，都已打开原帖核对。只算说法，不改变阶段。",
@@ -1571,8 +1571,11 @@ const VIEW = {
   broken: (c) => c.chips.includes("broken"), custom: (c) => hasSS(c, "custom") || hasSS(c, "var"), claim: (c) => c.claim,
 };
 /* "scope" (the top N) has no filter row: the stage chart sets it, and its chip removes it */
-const MAIN_F = ["cat", "stage"], MORE_F = ["ss", "cov", "fam", "mig", "audit", "agility", "net", "issue"]; /* consensus: a menu in the first rows (rule L) */
+const MAIN_F = ["cat", "stage"], MORE_F = ["ss", "fam", "mig", "audit", "agility", "net", "issue"]; /* consensus: a menu in the first rows (rule L) */
 const KEYS = [...MAIN_F, ...MORE_F, "cons", "scope", "burn", "view"];
+/* 0.7.25: the availability row went (it repeated the stage) and four options that repeated another row lost their chip (F_DROP). A link made
+   before opens the same chains where another row says the same thing, and is read without that filter where none does */
+const OLD_OPT = { "cov=default": ["stage", 5], "cov=testnet": ["stage", 3], "mig=native": ["cat", "native"], "mig=testnet": ["stage", 3], "ss=none": ["fam", "none"] };
 const DEFAULT = Object.assign(Object.fromEntries(KEYS.map((k) => [k, null])), { q: "", sort: "default" });
 const state = Object.assign({}, DEFAULT);
 /* the one default order (0.7.4, 12-09), on phones and desktops, in every group and list: big chains first (market-cap rank);
@@ -1633,12 +1636,15 @@ const passesW = (c, k, v) => v == null || (k === "q" ? hitQ(c, v) : W_KEYS.inclu
 const matchesW = (c, over) => [...KEYS, "q"].every((k) => passesW(c, k, over && k in over ? over[k] : state[k]));
 const watchWith = (k, v) => (D.watch || []).filter((c) => matchesW(c, { [k]: v })).length;
 const watchRows = () => (D.watch || []).filter((c) => matchesW(c));
-/* "12 of 88 · 1 on the watchlist": the watchlist part only while a filter or a search is on and a chain pending listing answers it */
-const countText = (n) => { const w = isDefault() ? 0 : watchRows().length; return L("shown")(n, D.chains.length) + (w ? " · " + L("shown_w")(w) : ""); };
+/* "12 of 88": the listed chains only (0.7.25: the chains pending listing are counted in their own block under the table, not on this line) */
+const countText = (n) => L("shown")(n, D.chains.length);
 /* an option with no chain at all, in the whole data, is not drawn; only the network-status row keeps its empty states (a chain can reach one any day) */
 const optionN = (k, v) => { const key = k + "=" + v; if (!(key in OPT_N)) OPT_N[key] = D.chains.filter((c) => F[k].test(c, v)).length + (W_KEYS.includes(k) ? (D.watch || []).filter((c) => F[k].test(c, v)).length : 0); return OPT_N[key]; };
 const OPT_N = {};
-const shownVals = (k) => F[k].vals.filter((v) => k === "net" || optionN(k, v) > 0);
+/* 0.7.25: options that repeat another row get no chip: a migration path "native" (the category) or "testnet only" (stage 3), an audit
+   "not applicable" (stages 0–2), a standard status "none yet" (the signature family's "none"). A link that names one still filters */
+const F_DROP = { mig: ["native", "testnet"], audit: ["na"], ss: ["none"] };
+const shownVals = (k) => F[k].vals.filter((v) => !(F_DROP[k] || []).includes(v) && (k === "net" || optionN(k, v) > 0));
 /* 0.7.25: an option no rated chain has (only chains pending listing, or a network state no chain is in today) lists no row: its chip is hidden, and shown again while an address chooses it, so the link keeps working */
 const RATED_N = {};
 const ratedNone = (k, v) => { if (v == null) return false; const key = k + "=" + v; if (!(key in RATED_N)) RATED_N[key] = D.chains.filter((c) => F[k].test(c, v)).length; return RATED_N[key] === 0; };
@@ -1682,6 +1688,8 @@ function readHash() {
   expanded = p.get("all") === "1";
   if (p.get("group") === "top") state.scope = "top"; /* links made before the scope filter */
   for (const k of KEYS) { const raw = p.get(k); if (raw == null) continue; const v = k === "stage" ? +raw : k === "fam" && FAM_OLD[raw] ? FAM_OLD[raw] : raw; if (F[k].vals.includes(v)) state[k] = v; }
+  for (const k of ["cov", "mig", "audit", "ss"]) { const raw = p.get(k); if (raw == null || !(k === "cov" || (F_DROP[k] || []).includes(raw))) continue;
+    if (k !== "cov") state[k] = null; const to = OLD_OPT[k + "=" + raw]; if (to && state[to[0]] == null) state[to[0]] = to[1]; }
   if (p.get("netw") === "testnet" && state.cat == null) state.cat = "pre_mainnet"; /* the row "Network type" went (the Category row says it); its links still open the same chains */
   if (p.get("q")) state.q = p.get("q").slice(0, 80);
   if (SORTS_ALL.includes(p.get("sort"))) state.sort = p.get("sort");
@@ -1701,7 +1709,7 @@ function setURL(u, choice) {
   if (OVL.skip) { const t = OVL.then; OVL.then = () => { if (t) t(); setURL(u, choice); }; return; } /* an overlay's entry is still going: after it */
   try {
     const s = history.state;
-    if (OVL.cur && OVL.cur.pushed) { if (choice) OVL.cur.chosen = true; history.replaceState(s, "", u); } /* inside an open sheet: its entry carries the choice (OVL.end) */
+    if (OVL.cur && OVL.cur.pushed) { if (choice) OVL.cur.chosen = true; history.replaceState(s, "", u); OVL.cur.url = location.href; } /* inside an open sheet: its entry carries the choice (OVL.end) */
     else if (!choice || PRE || (s && s.pqv)) history.replaceState(s, "", u);
     else PLACE.push(u);
   } catch (e) { urlT = setTimeout(() => setURL(u, choice), 1000); }
@@ -1716,7 +1724,7 @@ function writeHash(choice) {
    and a link in it is followed once that has happened, so nothing is left behind. Choices made inside the filter sheet are
    written to its entry and carried to the page's own entry when it closes */
 const OVL = {
-  cur: null, skip: false, then: null, fix: null,
+  cur: null, skip: false, then: null, fix: null, kept: "",
   open(id, close) {
     if (PRE || OVL.cur) return;
     if (OVL.skip) { const t = OVL.then; OVL.then = () => { if (t) t(); OVL.open(id, close); }; return; } /* the last one's entry is still going */
@@ -1774,7 +1782,12 @@ if (!PRE) addEventListener("popstate", (e) => {
   /* the entry just left was an overlay's (Back closed it; or our own history.back() after it was closed another way) */
   if (OVL.skip) { e.stopImmediatePropagation(); OVL.done(); return; }
   const o = OVL.cur;
-  if (o && o.pushed && !(history.state && history.state.pqo)) { OVL.cur = null; try { o.close(); } catch (x) { /* already closed */ } if (!o.chosen) e.stopImmediatePropagation(); }
+  if (o && o.pushed && !(history.state && history.state.pqo)) {
+    OVL.cur = null; try { o.close(); } catch (x) { /* already closed */ } e.stopImmediatePropagation();
+    /* 0.7.25: Back closes the filter sheet and keeps what was chosen in it: the page's own entry takes the address, as when the sheet's
+       "Show N" closes it (one Back more returns the page to how it was on arrival) */
+    if (o.chosen && o.url) { if (o.prior) history.replaceState({ pqv: 1 }, "", o.url); else PLACE.push(o.url, o.rec); OVL.kept = location.hash; setTimeout(() => { OVL.kept = ""; }, 600); }
+  }
 }, true);
 /* a link followed from inside an open overlay waits until its entry is gone, so Back from the next page is one press, not two */
 /* the hit areas of the timeline dots (24 px on a desktop, 44 px on a phone) overlap where the dots lie close: a press goes to the dot whose
@@ -2019,7 +2032,7 @@ function frow(k) {
   /* the row's "?" lists every option with its definition (the same text as the method page) */
   const multi = MULTI.includes(k), vals = shownVals(k);
   const all = (multi ? [k === "fam" ? DF.sfam_src : "", k === "fam" ? DF.sfam_note : DF.ssf_note].filter(Boolean).join(lang === "zh" ? "" : " ") + "\n" : "") + vals.map((v) => `${f.lab(v)}${CO()}${f.def(v)}`).join("\n");
-  return `<div class="frow" role="group" aria-label="${esc(L(LAB[k]))}"><span class="lab${multi ? " mv" : ""}">${esc(L(LAB[k]))}${info(all, L(LAB[k]))}${multi ? `<span class="lab-m">${esc(L("f_multi"))}</span>` : ""}</span><div class="fopts">${fbtn(k, null, esc(L("any")))}${vals.map((v) => fbtn(k, v, inner(v), `${f.lab(v)}${CO()}${f.def(v)}${k === "cat" && v === "needs_upgrade" ? `\n${catSplit()}` : ""}`)).join("")}</div></div>`;
+  return `<div class="frow" role="group" aria-label="${esc(L(LAB[k]))}"><span class="lab">${esc(L(LAB[k]))}${info(all, L(LAB[k]))}</span><div class="fopts">${fbtn(k, null, esc(L("any")))}${vals.map((v) => fbtn(k, v, inner(v), `${f.lab(v)}${CO()}${f.def(v)}${k === "cat" && v === "needs_upgrade" ? `\n${catSplit()}` : ""}`)).join("")}</div></div>`;
 }
 const nOn = () => KEYS.filter((k) => state[k] != null).length; /* filters set, shown on the phone's "Filter" button */
 const ICON_FILTER = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M4.5 8h7M6.5 12h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
@@ -2029,18 +2042,23 @@ const NPAR = (n) => (lang === "zh" ? `（${n}）` : ` (${n})`);
 let CONS_MAIN = null;
 const consN = (v) => D.chains.filter((c) => consOf(c) === v).length;
 const consMain = () => CONS_MAIN || (CONS_MAIN = CONS.filter((v) => v !== "unverified" && consN(v) >= 5).sort((a, b) => consN(b) - consN(a) || a.localeCompare(b)));
-const consOther = () => CONS.filter((v) => !consMain().includes(v) && consN(v));
-const consOtherDef = () => consOther().map((v) => `${evLab("consensus", v)}${CO()}${evDef("consensus", v)}`).join("\n");
+/* "Other / L2" (0.7.25): the rarer mechanisms, then the layer 2s (Rollup is no consensus, so it has no option of its own) */
+const consOther = () => [...CONS.filter((v) => !consMain().includes(v)), ...CONS_OFF].filter((v) => consN(v));
+const consOtherDef = () => { const o = consOther(), J = lang === "zh" ? "、" : ", ";
+  return [o.filter((v) => !CONS_OFF.includes(v)).map((v) => evLab("consensus", v)).join(J), ...o.filter((v) => CONS_OFF.includes(v)).map((v) => `${evLab("consensus", v)}${CO()}${evDef("consensus", v)}`)].filter(Boolean).join("\n"); };
 const consShort = (v) => v === "other" ? L("cons_other") : v; /* the chip shows the short form (PoS); its tip the full name and meaning */
 function consSel() {
   const vals = [...consMain(), "other"], all = vals.map((v) => `${F.cons.lab(v)}${CO()}${v === "other" ? consOther().map((x) => evLab("consensus", x)).join(lang === "zh" ? "、" : ", ") : F.cons.def(v)}`).join("\n");
   return `<div class="frow" role="group" aria-label="${esc(L(LAB.cons))}"><span class="lab">${esc(L(LAB.cons))}${info(all, L(LAB.cons))}</span><div class="fopts">${fbtn("cons", null, esc(L("any")))}${vals.map((v) => fbtn("cons", v, esc(consShort(v)), `${F.cons.lab(v)}${CO()}${F.cons.def(v)}`)).join("")}</div></div>`;
 }
+/* 0.7.25: "More filters" is a panel over the table on a desktop (it never pushes the results down; its summary line names the
+   filters set in it) and a section of the filter sheet on a phone, open there while one of its filters is set */
+const moreSum = () => MORE_F.filter((k) => state[k] != null).map((k) => fLabel(k, state[k])).join(" · ");
 function filtersHTML() {
-  const nMore = MORE_F.filter((k) => state[k] != null).length;
+  const nMore = MORE_F.filter((k) => state[k] != null).length, phone = typeof matchMedia !== "undefined" && matchMedia("(max-width:640px)").matches;
   const more = MORE_F.filter((k) => HAS_ECON() || (k !== "cons" && k !== "issue"));
   return `<div class="filters">${MAIN_F.map(frow).join("")}${HAS_ECON() ? consSel() : ""}
-    <details class="moref"${nMore ? " open" : ""}><summary><span>${esc(L("more_filters"))}</span>${ICON_CHEV}</summary><div class="filters">${more.map(frow).join("")}</div></details></div>`;
+    <details class="moref"${nMore && phone ? " open" : ""}><summary><span>${esc(L("more_filters"))}</span><span class="mb" id="moresum">${esc(moreSum())}</span>${ICON_CHEV}</summary><div class="filters">${more.map(frow).join("")}</div></details></div>`;
 }
 function activeHTML() {
   const chips = [];
@@ -2410,7 +2428,7 @@ function stackHTML(top) {
   }).join("");
   return fig({ id: "fig-stages", say: { k: live, n: top.length }, h: "h2", title: L("st_title")(live, top.length), sub: esc(L("st_scope")()) + (top.some((c) => c.stage >= 4 && c.id === "starknet") ? `${lang === "zh" ? "" : " "}${esc(L("en_up_cav")(live, top.filter((c) => c.stage >= 4).every((c) => c.audit === "none_found")))}` : ""), csv: "chart-top-stages.csv",
     src: `${SRC_CHAINS} · ${esc(L("mcap_src")(fmtDate(D.mcap_date)))}`,
-    hint: L("st_hint"), body: `<ul class="srows">${rows}</ul>` });
+    hint: L("st_hint"), body: `<ul class="srows"><li class="sr-hd" aria-hidden="true">${esc(L("f_top"))}</li>${rows}</ul>` }); /* 0.7.25: the counts are the top N's; the table's stage chips count all chains, so the column says which */
 }
 /* the timeline colors a chain by its category: post-quantum native, or upgraded and opt-in on mainnet */
 const catCls = (c) => (c.category === "native" ? "s5" : "s4");
@@ -2674,7 +2692,6 @@ function tableGlide(tb, before) {
     setTimeout(() => go.forEach(([r]) => { r.style.transition = ""; }), 260); });
 }
 let rollId = 0;
-const wTail = () => { const w = isDefault() ? 0 : watchRows().length; return w ? " · " + L("shown_w")(w) : ""; };
 /* the rolling number is drawn by the element's ::after (data-roll) while its own text is already the final one: readers, tests and the
    page's text never see a half-way number */
 function rollCount(n, total) {
@@ -2683,8 +2700,8 @@ function rollCount(n, total) {
   if (!(from >= 0) || from === n) return;
   el.style.setProperty("--cc", getComputedStyle(el).color); el.classList.add("rolling");
   const t0 = performance.now(), step = (now) => { if (id !== rollId) return; const k = Math.min((now - t0) / 200, 1);
-    if (k < 1) { el.dataset.roll = L("shown")(Math.round(from + (n - from) * k), total) + wTail(); requestAnimationFrame(step); } else { el.classList.remove("rolling"); el.removeAttribute("data-roll"); } };
-  el.dataset.roll = L("shown")(from, total) + wTail(); requestAnimationFrame(step);
+    if (k < 1) { el.dataset.roll = L("shown")(Math.round(from + (n - from) * k), total); requestAnimationFrame(step); } else { el.classList.remove("rolling"); el.removeAttribute("data-roll"); } };
+  el.dataset.roll = L("shown")(from, total); requestAnimationFrame(step);
 }
 function renderTable(write, motion) {
   const t = tableBody();
@@ -2694,7 +2711,7 @@ function renderTable(write, motion) {
   if (before) tableGlide(tb, before);
   document.getElementById("count").textContent = t.count;
   tb.dataset.n = t.total; showCount(t.total);
-  if (before) rollCount(t.total, D.chains.length); else { rollId++; document.getElementById("count").dataset.shown = t.total; }
+  if (before) rollCount(t.total, D.chains.length); else { rollId++; const ce = document.getElementById("count"); ce.dataset.shown = t.total; ce.classList.remove("rolling"); ce.removeAttribute("data-roll"); } /* 0.7.25: Back during a roll left its half-way number on screen ("16 of 97" over a full list) */
   const more = document.getElementById("showall"); more.hidden = t.total <= (matchMedia("(max-width:640px)").matches ? t.capM : t.capD); more.firstElementChild.textContent = expanded ? L("show_less") : L("show_all")(t.total); more.firstElementChild.setAttribute("aria-expanded", String(expanded));
   const ww = document.getElementById("watchw"); if (ww) setHTML(ww, watchHTML());
   const act = activeHTML(), af = document.getElementById("active");
@@ -2705,6 +2722,7 @@ function renderTable(write, motion) {
   af.parentElement.classList.toggle("no-filters", !act);
   document.getElementById("fon").textContent = nOn() || "";
   document.querySelector(".fs-done").textContent = L("fs_done")(t.total);
+  const ms = document.getElementById("moresum"); if (ms) ms.textContent = moreSum();
   document.querySelectorAll(".fbtn[data-k]").forEach((b) => {
     const k = b.dataset.k, v = b.dataset.v === "" ? null : (k === "stage" ? +b.dataset.v : b.dataset.v);
     const n = countWith(k, v), w = nwText(k, v), on = state[k] === v, off = !on && n === 0 && !w;
@@ -3040,6 +3058,14 @@ function initCheckList() {
   });
   inp.addEventListener("blur", () => setTimeout(close, 100));
 }
+/* 0.7.25: a desktop's "More filters" panel lies over the table; a press outside it or Escape closes it (Escape returns to its summary) */
+const moreDesk = () => !matchMedia("(max-width:640px)").matches;
+function initMoreF() {
+  const d = document.querySelector("#chains .moref"); if (!d) return;
+  d.classList.add("mf-pop"); /* its panel look (style.css) is not in the page's first-paint style: it only shows after a press */
+  document.addEventListener("pointerdown", (e) => { if (d.open && moreDesk() && !d.contains(e.target) && !e.target.closest("#pop")) d.open = false; }, true);
+  d.addEventListener("keydown", (e) => { if (e.key === "Escape" && d.open && moreDesk()) { e.stopPropagation(); d.open = false; d.querySelector("summary").focus(); } });
+}
 /* phones: the filters and the legend open in a sheet from the bottom of the screen; Escape, the backdrop, × or "Show N" close it */
 function initSheet() {
   const btn = document.getElementById("fopen"), sh = document.getElementById("fsheet"), bg = document.getElementById("fsbg");
@@ -3160,7 +3186,8 @@ function renderHome() {
   /* the list may change height while it is off screen (it is drawn lazily), which can stop a smooth scroll short; check where it ended */
   let stopFix = () => {};
   const toTable = () => {
-    const el = document.getElementById("chains");
+    const el = document.getElementById("chains"), mf = el.querySelector(".moref");
+    if (mf && mf.open && moreDesk()) mf.open = false; /* the results, not the panel */
     el.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
     /* the result the reader asked for: the first row left, or the count line when no row is left */
     const seen = () => { const x = document.querySelector("#tbody tr.row") || document.getElementById("count"); if (!x) return true;
@@ -3179,7 +3206,7 @@ function renderHome() {
   };
   const reset = (keep) => { Object.assign(state, DEFAULT, { sort: state.sort }, keep || {}); q.value = state.q; };
   initSort((v) => { state.sort = v; renderTable(true, true); });
-  initSheet();
+  initSheet(); initMoreF();
   q.addEventListener("input", () => { state.q = q.value; state.dym = false; renderTable(true); });
   /* Enter opens the chain the search names, as the home box does (and the table, already in the search's order, stays put
      otherwise, with "Did you mean" above it) */
@@ -3289,8 +3316,16 @@ function renderHome() {
     else return; /* another section's anchor (#charts, #questions): the table keeps what it shows */
     q.value = state.q; renderTable(false);
   });
+  /* 0.7.25: a page brought back from the browser's back-forward cache shows what its address says (and no count left half-way) */
+  window.addEventListener("pageshow", (e) => {
+    if (!e.persisted) return;
+    if (location.hash.startsWith("#chains?")) readHash();
+    else if (!location.hash || location.hash === "#chains") { if (location.hash !== "#chains") { Object.assign(state, DEFAULT); expanded = false; } }
+    q.value = state.q; renderTable(false);
+  });
   window.addEventListener("hashchange", () => {
     linked = "";
+    if (OVL.kept && OVL.kept === location.hash) { OVL.kept = ""; popped = null; return; } /* the sheet Back closed: the table already shows it */
     if (popped === location.hash) { popped = null; return; }
     popped = null;
     if (location.hash.startsWith("#chains?")) { readHash(); q.value = state.q; renderTable(false); toTable(); }
@@ -3572,7 +3607,7 @@ function renderChain() {
     `<span>${term(esc(L(D.corr && D.corr.date === c.reviewed ? "e_rev_corr" : "e_reviewed")), L("checked_each")(fmtDate(c.reviewed), fmtDate(c.checked), fmtDate(D.mcap_date), (c.x_talk || []).reduce((a, t) => (t.checked > a ? t.checked : a), "") && fmtDate((c.x_talk || []).reduce((a, t) => (t.checked > a ? t.checked : a), "")), c.econ && c.econ.checked && fmtDate(c.econ.checked)), L("e_reviewed"))} <span class="mono">${esc(fmtDate(c.reviewed))}</span></span>`].filter(Boolean).join('<span aria-hidden="true">·</span>');
   /* no post-quantum scheme yet: the hero already says so, and the algorithm and coverage cards are one (rule C4) */
   const noScheme = !c.schemes.some(([k]) => k !== "none"); /* 12-03: a chain still at research (stage 0 or 1) keeps availability inside the Algorithm section too, so "Availability" is said once */ const foldCov = noScheme || c.stage <= 1 || (c.stage === 2 && c.cov === "none") /* 0.7.9: stage 2 with no option on mainnet says it once too */;
-  const toc = [["d-algo", "d_algo_h"], ...(foldCov ? [] : [["d-cov", "d_cov_h"]]), ["d-prog", "d_prog_h"], ...(hist.length > 1 ? [["d-hist", "hist_h"]] : []), ["d-ev", "d_ev_h"], ["d-bg", "d_bg_h"], ...(D.embed ? [["d-team", "team_h"]] : [])];
+  const toc = [["holders", "holder_h"], ["d-algo", "d_algo_h"], ...(foldCov ? [] : [["d-cov", "d_cov_h"]]), ["d-prog", "d_prog_h"], ...(hist.length > 1 ? [["d-hist", "hist_h"]] : []), ["d-ev", "d_ev_h"], ["d-bg", "d_bg_h"], ...(D.embed ? [["d-team", "team_h"]] : [])];
   if (HYD) { if (c.sig_sets) secShare(c, "d-sigs", L("sigs_h"), sigRowsOf(c)); if (tlRowsOf(c).length) secShare(c, "d-prog", L("d_prog_h"), tlRowsOf(c)); } /* a prerendered page is not drawn again: its two section panels still get their image jobs */
   put("app", () => `<div class="page">
     <div class="crumb"><a href="${href("")}">← ${esc(L("d_back"))}</a></div>
@@ -5476,7 +5511,9 @@ function placeCard(el) {
   pop.hidden = false;
   const r = el.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
   if (innerWidth <= 640) { pop.style.left = "12px"; pop.style.top = (r.top + r.height / 2 > innerHeight / 2 ? 8 : innerHeight - h - 8) + "px"; return; }
-  const left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), innerWidth - w - 12), top = r.bottom + 10 + h > innerHeight ? r.top - h - 10 : r.bottom + 10;
+  /* 0.7.25: a chain's card on a name in a table starts past the name's column, so the names of the rows under it stay readable */
+  const cell = pop.classList.contains("hc") && el.closest("td"), x0 = cell ? cell.getBoundingClientRect().right + 8 : null;
+  const left = x0 != null && x0 + w <= innerWidth - 12 ? x0 : Math.min(Math.max(12, r.left + r.width / 2 - w / 2), innerWidth - w - 12), top = r.bottom + 10 + h > innerHeight ? r.top - h - 10 : r.bottom + 10;
   pop.style.left = left + "px"; pop.style.top = Math.max(8, top) + "px";
 }
 function showPop(el, tapped) {
@@ -5557,6 +5594,23 @@ document.addEventListener("mouseout", (e) => { if (HC.el && (hcTrig(e.target) ==
 document.addEventListener("focusin", (e) => { if (!hcFine() || pinned || touch) return; const el = hcTrig(e.target); if (el && Date.now() - HC.ptr > 400) hcWant(el, 0, true); }); /* focus that no press of the pointer just caused */
 document.addEventListener("pointerdown", () => { HC.ptr = Date.now(); }, true);
 document.addEventListener("focusout", (e) => { if (hcTrig(e.target)) hcHide(); });
+/* 0.7.25: a title="" shows the system's grey bubble beside the site's own tips. Where a pointer hovers, the first hover or focus moves it into
+   the site's tip (data-tip), unless it only repeats the visible words; an element with no other name keeps it as its aria-label. A chain
+   link's title gives way to its card. Touch screens never show either, so nothing changes there */
+const titleTip = (e) => {
+  if (e.type === "mouseover" ? !hcFine() : touch) return;
+  const el = e.target.closest && e.target.closest("[title]");
+  if (!el || el === document.documentElement || el.closest("#pop, head")) return;
+  const t = (el.getAttribute("title") || "").trim(); el.removeAttribute("title");
+  if (!t) return;
+  if (hcTrig(el)) { el.dataset.hcT = t; return; }
+  const own = (el.getAttribute("aria-label") || el.getAttribute("alt") || el.textContent || "").replace(/\s+/g, " ").trim();
+  if (!own && !el.hasAttribute("aria-labelledby")) el.setAttribute("aria-label", t);
+  const cut = el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1; /* words cut short by an ellipsis or a line clamp */
+  if (!el.matches(".term, [data-card], [data-tip]") && (own !== t || cut)) el.dataset.tip = t;
+};
+document.addEventListener("mouseover", titleTip, true);
+document.addEventListener("focusin", titleTip, true);
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") hcHide(); }, true);
 document.addEventListener("click", () => hcHide(), true);
 document.addEventListener("click", (e) => { const b = e.target.closest(".mf-b"); if (b) b.setAttribute("aria-expanded", String(b.closest(".mf").classList.toggle("open"))); });
@@ -5667,6 +5721,15 @@ function initFeel() {
   document.addEventListener("touchstart", () => {}, { passive: true });
   const bar = document.querySelector(".dtoc");
   if (!bar) return;
+  /* 0.7.25: the contents mark the section being read (aria-current), and the phone's menu names it */
+  const links = [...bar.querySelectorAll("a[href^='#']")], secs = links.map((a) => document.getElementById(decHash(a.getAttribute("href").slice(1)))), sel = bar.querySelector(".tocsel");
+  const spy = () => { let i = -1; /* the last section whose heading has passed the upper third of the screen */
+    secs.forEach((x, k) => { if (x && x.getBoundingClientRect().top <= innerHeight / 3) i = k; });
+    if (i < 0 && secs[0]) i = 0;
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = secs.length - 1; /* the last short section, at the end of the page */
+    links.forEach((a, k) => { if (k === i) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
+    if (sel && sel.options[0]) { const cur = links[i] ? links[i].textContent : ""; sel.options[0].textContent = cur ? `${L("toc")}${CO()}${cur}` : L("toc"); } };
+  let spyT = false; addEventListener("scroll", () => { if (!spyT) { spyT = true; requestAnimationFrame(() => { spyT = false; spy(); }); } }, { passive: true }); spy();
   let y0 = window.scrollY, tick = false;
   addEventListener("scroll", () => {
     if (tick) return; tick = true;
@@ -5894,7 +5957,7 @@ const viewPath = (k, v) => `view/${VIEW_SLUG(k, v)}/`;
 /* the filter views that have a page of their own: one value of one filter, with at least one chain (build_site.py reads this) */
 function viewIndex() {
   const out = [{ k: "top", v: "20", ids: top20().map((c) => c.id) }];
-  for (const k of KEYS) for (const v of F[k].vals) { const ids = D.chains.filter((c) => F[k].test(c, v)).map((c) => c.id); if (ids.length) out.push({ k, v, ids }); }
+  for (const k of [...KEYS, "cov"]) for (const v of F[k].vals) { const ids = D.chains.filter((c) => F[k].test(c, v)).map((c) => c.id); if (ids.length) out.push({ k, v, ids }); } /* "cov": the availability pages stay at their address (0.7.25: the home row went) */
   return out.map((x) => ({ ...x, slug: VIEW_SLUG(x.k, x.v) }));
 }
 /* what the list's Share panel shares (0.7.13): the filter that is on, as text, image and link together. No filter: the home view.

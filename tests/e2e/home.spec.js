@@ -271,7 +271,7 @@ test.describe('Home', () => {
   /* every filter button, one test per filter group so each fits its time in every browser (WebKit on the test machine
      takes about 3 s a click); the guard below fails if the page gains a group this list does not name. Consensus is a row of
      options again since 12-03 (boss: the same as Category and Stage) */
-  const FILTER_GROUPS = ['stage', 'cat', 'cons', 'ss', 'fam', 'cov', 'mig', 'audit', 'agility', 'net', 'issue'];
+  const FILTER_GROUPS = ['stage', 'cat', 'cons', 'ss', 'fam', 'mig', 'audit', 'agility', 'net', 'issue']; // 0.7.25: no availability row (it repeated the stage)
   test('Filters: the per-group tests below cover every filter group on the page', async ({ page }) => {
     const ks = await page.locator('.fbtn[data-k]').evaluateAll((bs) => [...new Set(bs.map((b) => b.dataset.k))].sort());
     expect(ks).toEqual([...FILTER_GROUPS].sort());
@@ -285,7 +285,8 @@ test.describe('Home', () => {
       let tried = 0;
       for (let i = 0; i < n; i++) {
         const b = bs.nth(i);
-        if (await b.isDisabled() || (await b.getAttribute('data-v')) === '') continue;
+        if (await b.isDisabled() || await b.isHidden() || (await b.getAttribute('data-v')) === '') continue; // hidden: no rated chain has it today (0.7.25)
+        if (!(await b.isVisible())) await page.locator('details.moref summary').click(); // a desktop's panel closes when a chip outside it is pressed
         const v = await b.getAttribute('data-v');
         await b.click();
         await expect(b).toHaveAttribute('aria-pressed', 'true');

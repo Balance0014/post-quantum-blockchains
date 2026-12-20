@@ -132,7 +132,6 @@ kbd{font:500 11px/1 var(--f-mono);border:1px solid var(--line-2);border-bottom-w
 .fbtn{position:relative;font:inherit;font-size:var(--t-sm);display:inline-flex;align-items:center;gap:var(--sp-2);border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);border-radius:var(--r-full);padding:5px var(--sp-3);min-height:32px;cursor:pointer;white-space:nowrap;transition:border-color var(--ease),background var(--ease),color var(--ease)}@media (hover:hover){.fbtn:hover{border-color:var(--ink-3);color:var(--ink)}}
 .fbtn .n,.am-f b{font:500 12px/1.5 var(--f-mono);color:var(--ink-3);background:var(--sunk);border-radius:var(--r-full);padding:0 6px;min-width:20px;text-align:center}
 .fbtn[hidden]{display:none}
-.frow .lab.mv{flex-wrap:wrap;max-width:130px}.frow .lab-m{flex-basis:100%;text-transform:none;letter-spacing:0;font-weight:400;font-size:12px}
 .fbtn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
 .fbtn[aria-pressed="true"] .n{color:var(--accent-ink);background:var(--surface)}
 /* 0.7.8 §五.6: a filter that is on shows it can be taken off by pressing it again ("Any" is the resting choice, no ×) */
@@ -408,7 +407,7 @@ select{font:inherit;font-size:var(--t-sm);min-height:38px;padding:var(--sp-2) 10
 .filters{display:grid;gap:var(--sp-2);grid-template-columns:minmax(0,1fr)}
 .frow{display:flex;align-items:center;gap:6px;min-width:0}
 .fopts{display:flex;flex-wrap:wrap;gap:6px;min-width:0;position:relative}
-.frow .lab{font-size:var(--t-xs);font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;min-width:92px;display:inline-flex;align-items:center;gap:var(--sp-1)}
+.frow .lab{font-size:var(--t-xs);font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;display:inline-flex;align-items:center;gap:var(--sp-1)}
 .active-f{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:0}
 .active-f:empty{display:none}
 .fchip{font:inherit;font-size:var(--t-sm);display:inline-flex;align-items:center;gap:var(--sp-2);border:1px solid var(--line-2);background:var(--accent-soft);color:var(--ink);border-radius:var(--r-full);padding:3px 10px 3px 6px;cursor:pointer}
@@ -816,6 +815,14 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 .moref summary .mb{font-size:var(--t-xs);color:var(--ink-3);font-weight:400}
 .moref[open] summary .chev{transform:rotate(180deg)}
 .moref > .filters{margin-top:var(--sp-2)}
+/* 0.7.25: desktop. "More filters" (mf-pop, set by app.js, so these rules wait for the full sheet: the panel only shows after a press)
+   lies over the table and never pushes it down; its rows share one label column, as the first rows do (below, #chains) */
+@media (min-width:641px){
+  .moref.mf-pop{position:relative}
+  .moref.mf-pop>.filters{grid-template-columns:auto 1fr;position:absolute;left:0;top:calc(100% + 6px);z-index:30;width:min(960px,calc(100vw - 2 * var(--sp-6)));max-height:min(70vh,560px);overflow:auto;overscroll-behavior:contain;margin:0;padding:var(--sp-4);background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-md);box-shadow:var(--sh-pop)}
+  .moref.mf-pop>.filters>.frow{display:grid;grid-template-columns:subgrid;grid-column:1/-1}
+}
+.moref.mf-pop summary .mb:not(:empty){max-width:min(52ch,60vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--accent-ink);font-weight:500}
 #pop{white-space:pre-line}
 /* five questions */
 .q5{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--sp-3)}
@@ -1005,6 +1012,9 @@ footer.site{contain-intrinsic-size:auto 280px}
 @media (max-width:440px){.layer[aria-labelledby="hq-ans-h"]{contain-intrinsic-size:auto 520px}} /* two links under the answer wrap on a narrow phone */
 @media (min-width:641px){
   #chains{contain-intrinsic-size:auto 5300px}
+  #chains .fs-b>.filters{grid-template-columns:auto 1fr} /* 0.7.25: the filter rows share one label column, so every row's chips start at one place */
+  #chains .fs-b>.filters>.frow{display:grid;grid-template-columns:subgrid;grid-column:1/-1}
+  #chains .fs-b>.filters>.moref{grid-column:1/-1}
   #charts{contain-intrinsic-size:auto 1400px}
   .figs{contain-intrinsic-size:auto 880px}
   #fig-algo{contain-intrinsic-size:auto 400px}
@@ -1814,6 +1824,8 @@ body:has(.fsheet.open) .totop{display:none}
   .page:has(> .dmain) > .dmain{grid-column:1}
   .page:has(> .dmain) > .dtoc{grid-column:2;align-self:start;position:sticky;top:84px;display:grid;gap:2px;flex-direction:column;border:0;padding:0;background:none}
   .page:has(> .dmain) > .dtoc a{display:block;padding:6px 10px;border-left:2px solid var(--line);border-radius:0;white-space:normal}@media (hover:hover){.page:has(> .dmain) > .dtoc a:hover{border-left-color:var(--accent);color:var(--ink)}}
+  .page:has(> .dmain) > .dtoc a[aria-current]{border-left-color:var(--accent);border-radius:0 var(--r-xs) var(--r-xs) 0}
+  .page:has(> .dmain) > .dtoc::before{content:attr(aria-label);padding:0 10px var(--sp-2);font-size:var(--t-xs);font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em} /* 0.7.25: the rail says what it is */
 }
 
 /* ---------- highlights: one accent, one style each (NEW badge, rolling-window pulse, change block) ---------- */
@@ -1983,6 +1995,7 @@ main:focus{outline:none}
 .sr-bar{display:block;height:14px;border-radius:3px;background:color-mix(in srgb,var(--ink) 5%,transparent)}
 .sr-bar i{display:block;height:100%;border-radius:3px;background:var(--sc);outline:1px solid var(--se,transparent);outline-offset:-1px}
 .sr-n{font:600 var(--t-md)/1 var(--f-mono);color:var(--ink);text-align:right}
+.sr-hd{grid-column:3/-1;justify-self:end;padding:0 var(--sp-2);font-size:var(--t-xs);color:var(--ink-3);white-space:nowrap} /* 0.7.25: whose count the column is */
 .sr-p{grid-column:1/-1;margin:4px 0 var(--sp-2);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-md);background:var(--sunk);font-size:var(--t-sm)}
 .sr-cl{margin:0 0 var(--sp-2);line-height:1.9}
 .sr-cl a{color:var(--ink)}
