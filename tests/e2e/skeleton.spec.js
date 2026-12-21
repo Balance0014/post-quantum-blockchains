@@ -74,6 +74,9 @@ test('the phone menu carries the Star link and holds the page still; so does the
     await page.locator('details.menu > summary').click();
     await expect(page.locator('.menu-pop a[href*="github.com/Balance0014/post-quantum-blockchains"]')).toBeVisible();
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).toBe('hidden');
+    // acceptance 12-21: locking body too made it the scroller and the sticky header jumped to the top of the page (off screen)
+    expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).toBe('visible');
+    expect(await page.evaluate(() => Math.round(document.querySelector('header.top').getBoundingClientRect().top))).toBe(0);
     await page.locator('details.menu > summary').click();
   }
   await page.keyboard.press('ControlOrMeta+KeyK');

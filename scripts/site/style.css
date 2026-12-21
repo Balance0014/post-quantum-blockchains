@@ -2715,8 +2715,8 @@ select.dd-nat{display:none!important}
 .sigsz-sheet.sigsz-bs.sigsz-in{transform:none}
 .sigsz-sheet.sigsz-bs .sigsz-card{border:0;background:none}
 .sigsz-grab{display:block;width:36px;height:4px;margin:0 auto var(--sp-1);border-radius:2px;background:var(--line-2)}
-html.sigsz-open,html.fd-open,html.fd-open body{overflow:hidden} /* 0.7.25: the search layer holds the page behind still, on every screen */
-@media (max-width:960px){html:has(.menu[open]),html:has(.menu[open]) body{overflow:hidden}} /* and the open phone menu */
+html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds the page behind still, on every screen */
+@media (max-width:960px){html:has(.menu[open]){overflow:hidden}} /* and the open phone menu */
 @media (prefers-reduced-motion:reduce){.sigsz-sheet.sigsz-bs{transition:none}}
 /* 0.7.25: on a touch screen every text box is 16px (a smaller one makes an iPhone zoom the page on focus) and a finger's 44px tall */
 @media (pointer:coarse){input[type="text"],input[type="search"],input:not([type]){font-size:16px;min-height:44px}}
