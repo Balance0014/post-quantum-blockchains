@@ -825,7 +825,7 @@ test.describe('Sharing and citing', () => {
     await expect(pop).toBeVisible();
     await pop.locator('.sp-txt > summary').click(); // 0.7.13: the ready-made text is a small row below the buttons
     await pop.locator('[data-shu]').click();
-    const said = await clip(page), link = `https://balance0014.github.io/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}#fig-stages`;
+    const said = await clip(page), link = `https://balance0014.github.io/post-quantum-blockchains/${lang === 'zh' ? 'zh/' : ''}charts/stages/`; // 0.7.26 (A4): the chart's own address, with its own preview image
     expect(said.endsWith(link), said).toBe(true);
     expect(said.slice(0, -link.length).trimEnd(), 'the chart\'s share text, then the link (12-16)').toBe(await pop.locator('[data-shu]').getAttribute('data-t'));
     await pop.locator('.sp-cite > summary').click();

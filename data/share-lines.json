@@ -175,7 +175,7 @@
  },
  "solana": {
   "stage": 1,
-  "en": "SIMD-0759, a proposal for quantum-resistant transaction signers, was merged as an early Idea on 17 December. Solana's target for mainnet is February 2027.",
+  "en": "A quantum-resistant signer proposal (SIMD-0759) was merged as an early Idea on 17 December. The mainnet target is February 2027.",
   "zh": "抗量子交易签名提案 SIMD-0759 已于 12 月 17 日以早期 Idea 状态合并。Solana 的主网目标是 2027 年 2 月。",
   "src": "hold.signal, milestones 2026-12-17"
  },

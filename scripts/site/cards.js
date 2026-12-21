@@ -167,8 +167,13 @@
     stairs(x, B, f, tone, fl) { return FIG.steps(x, B, { labels: PQSay.STEPS(), at: f.at, id: f.id, all: f.at == null }, tone, fl); },
     steps(x, B, f, tone, fl) {
       const n = f.labels.length, gap = Math.round(B.W * 0.019), w = (B.W - gap * (n - 1)) / n, lp = B.W > 800 ? 30 : 24;
-      /* 0.7.25: a stage name too wide for its step even at the smallest size (the pages' names, "No public work") goes on two lines */
-      const lines = f.labels.map((t) => { const sp = / /.test(t); fnt(x, 700, sp ? lp : Math.max(fl, lp - 4), sp ? -1 : -2.5); return x.measureText(t).width > w + gap - 4 && (sp || /[^\x00-\x7f]/.test(t)) ? split2(t) : [t]; }), two = lines.some((l) => l.length > 1);
+      /* A13 (0.7.26): a label keeps within its own step (a gap between neighbours). 0.7.25: a stage name too wide for its step even at the smallest size (the pages' names, "No public work") goes on two lines */
+      /* A13: when a name does not fit its step even at the smallest size, the names take two rows in turn (each then has its
+         neighbours' room), one line each, so no two run into each other */
+      const fits = (t) => { fnt(x, 700, Math.max(fl, lp - 4), -2.5); return x.measureText(t).width <= w - 8; };
+      const zig = !f.small && n > 3 && !f.labels.every(fits);
+      const lines = f.labels.map((t) => { if (zig) return [t]; const sp = / /.test(t); fnt(x, 700, sp ? lp : Math.max(fl, lp - 4), sp ? -1 : -2.5); return x.measureText(t).width > w - 8 && (sp || /[^\x00-\x7f]/.test(t)) ? split2(t) : [t]; }), two = zig || lines.some((l) => l.length > 1);
+      const room = zig ? 2 * w + gap - 8 : w - 8;
       const lh = f.small ? lp * 2.5 : two ? lp * 2.8 : lp * 1.75, base = B.Y + B.H - lh;
       const d = f.id ? Math.min(Math.round(w * 0.92), 110) : 0, hi0 = B.H - lh - (d ? d + 24 : 0), lo = hi0 * 0.145;
       /* under a wide figure the steps above the icon may rise past it: no empty band over a chain on a low step */
@@ -176,8 +181,8 @@
       for (let i = 0; i < n; i++) {
         const X = B.X + i * (w + gap), h = hOf(i), on = i === f.at;
         step(x, X, base - h, w, h, on ? TONE[tone] : f.all || i < f.at ? C.lit : C.dark);
-        lines[i].forEach((t, j) => label(x, t, X + w / 2, base + lp * (1.4 + j * 1.1), w + gap - 4, on ? TONE[tone][0] : C.label, lp, fl));
-        if (f.small) label(x, f.small[i], X + w / 2, base + lp * 2.5, w + gap - 4, on ? TONE[tone][0] : C.label, lp, fl, 500);
+        lines[i].forEach((t, j) => label(x, t, X + w / 2, base + lp * (1.4 + (j + (zig && i % 2 ? 1 : 0)) * 1.1), room, on ? TONE[tone][0] : C.label, lp, fl));
+        if (f.small) label(x, f.small[i], X + w / 2, base + lp * 2.5, w - 8, on ? TONE[tone][0] : C.label, lp, fl, 500);
         if (on && f.id) stand(x, f.id, X + w / 2, base - h, d, TONE[tone][0]);
       }
       return true;
@@ -468,7 +473,7 @@
 
     }
     const tiles = R.kind === "sigs"
-      ? [[String(R.n || (R.rows || []).length), en ? "parameter sets" : "个参数集"], [String(R.std || 0), en ? "standard" : "标准参数"], [R.brk ? String(R.brk) : (en ? "None" : "未发现"), en ? (R.brk === 1 ? "published break found" : "published breaks found") : "公开攻击"]] /* the page's own words: "None found" / "未发现", never "0 published breaks" */
+      ? [[String(R.n || (R.rows || []).length), en ? ((R.n || (R.rows || []).length) === 1 ? "parameter set" : "parameter sets") : "个参数集"], [String(R.std || 0), en ? "standard" : "标准参数"], [R.brk ? String(R.brk) : (en ? "None" : "未发现"), en ? (R.brk === 1 ? "published break found" : "published breaks found") : "公开攻击"]] /* the page's own words: "None found" / "未发现", never "0 published breaks" */
       : [[String(R.n || (R.rows || []).length), en ? "dated steps" : "步进展"], [R.d ? String(R.d) : "—", en ? "latest step" : "最近一步"]];
     const gap = 16, tw = (CW - gap * (tiles.length - 1)) / tiles.length, th = 92;
     tiles.forEach(([n, lab], i) => {

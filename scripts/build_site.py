@@ -3208,7 +3208,7 @@ def main():
         fill = {
             'html_lang': 'zh-Hans' if lang == 'zh' else 'en', 'title': esc(title), 'meta_description': esc(meta_description(desc, lang, rel, asof)),
             'canonical': ORIGIN + path_for(lang, rel), 'url_en': ORIGIN + path_for('en', rel), 'url_zh': ORIGIN + path_for('zh', rel),
-            'brand': esc(t['brand']), 'og_locale': t['og_locale'], 'base': base, 'v': version, 'home': path_for(lang, ''),
+            'brand': esc(t['brand']), 'bn_w': ' bn-w' if lang == 'en' else '', 'og_locale': t['og_locale'], 'base': base, 'v': version, 'home': path_for(lang, ''),
             'alt': d['alt'], 'alt_lang': 'zh-Hans' if other == 'zh' else 'en', 'other_lang': t['other_lang'],
             'other_lang_label': t['other_lang_label'], 'skip': esc(t['skip']), 'repo': REPO, 'gh': esc(t['gh']), 'star': esc(t['star']), 'star_t': esc(t['star_t']), 'check': esc(t['check']), 'gh_cls': ' gh-home' if rel == '' else '', 'menu': esc(t['menu']),
             'logo': LOGO_SVG, 'theme_label': esc(t['theme']),
@@ -3317,6 +3317,23 @@ def main():
             write_share(lang, rel, title, desc, 'designers/', f"og/{lang}/{S.og_rel(rel)}", '#sig-sizes', desc)
             share_jobs.append({'lang': lang, 'rel': rel, 'file': f"og/{lang}/{S.og_rel(rel)}",
                                'job': {'kind': 'scatter', 'size': 'og', 'path': rel, 'f': {'t': 'scatter', 'n': scatter['n_plotted'], 'pts': S.scatter_pts(scatter)}}})
+    # A4: a home chart's own share address, its preview image telling the chart's numbers; it opens the chart on the home page
+    def ch_title(f, lang):
+        zh = lang == 'zh'
+        if f['t'] == 'home':
+            k, n = len(f['can']), f['n']
+            return f'需要升级的 {n} 条主流链里，{k} 条的主网已支持抗量子签名' if zh else f'{k} of the {n} major chains that need upgrading support post-quantum signatures on mainnet'
+        if f['t'] == 'yrs':
+            return f'{f["y"]} 年最多：{f["k"]} 条链用上抗量子签名（第一条在 {f["y0"]} 年）' if zh else f'{f["k"]} blockchains got post-quantum signatures in {f["y"]}, the busiest year (the first in {f["y0"]})'
+        return f'有抗量子方案的 {f["n"]} 条链里，{f["k"]} 条选了{f["f"]}签名' if zh else f'{f["k"]} of the {f["n"]} blockchains with a post-quantum plan chose {f["f"].lower()} signatures'
+    for lang in ('en', 'zh'):
+        for cid, rel in S.CHART_PAGES:
+            f, art = S.chart_facts(cid, views, lang, checked)
+            if not f:
+                continue
+            tt = ch_title(f, lang)
+            write_share(lang, rel, tt, tt + ('。' if lang == 'zh' else '.'), '', f"og/{lang}/{S.og_rel(rel)}", f'#{cid}', tt)
+            share_jobs.append({'lang': lang, 'rel': rel, 'file': f"og/{lang}/{S.og_rel(rel)}", 'job': {'kind': 'page', 'size': 'og', 'path': '', 'f': dict(f, **art)}})
     # A21: /chains/ itself (a reader who trims a chain's address) opens the chain list on the home page instead of a 404
     for lang in ('en', 'zh'):
         write_share(lang, 'chains/', '全部链' if lang == 'zh' else 'All chains',

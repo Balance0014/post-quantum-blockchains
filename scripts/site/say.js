@@ -71,7 +71,7 @@ const PQSay = (() => {
     } else if (c.s === 2) {
       h = who(`${n} 有升级提案了，但还没有能用的抗量子签名。`, `${n} has upgrade proposals, but no quantum-resistant signature you can use yet.`); e = seeLeft;
     } else if (c.s === 1) {
-      h = who(`${n} 的抗量子升级还在研究，主网上还用不上。`, `${n}'s quantum upgrade is still at the research step. Nothing is live on mainnet yet.`); e = seeLeft;
+      h = who(`${n} 的抗量子升级还在研究，主网上还用不上。`, `${n}'s quantum upgrade is still in research; nothing is live yet.`); e = seeLeft;
     } else {
       h = who(`没查到 ${n} 有公开的抗量子计划。`, `We found no public plan to make ${n} quantum-resistant.`); e = z("看看走在前面的链做了什么。", "See what the chains ahead of it have done.");
     }
@@ -168,7 +168,8 @@ const PQSay = (() => {
       return (ok.length ? z(`${L(ok)} 能用，`, `${L(ok)} offer${s} them today; `) : "") + z(`${L(hf)} ${ok.length ? "" : "网络支持，但"}${lack}`, `${ok.length ? "" : "Only "}${L(hf)} accept${hf.length === 1 ? "s" : ""} them, but ${lack}`); };
     const none = !f.can.length, tell = z("你的币在里面吗？", "Is your coin one of them?");
     /* 0.7.14: the home card counts the page's major chains (6 of 69), so it says "major", not "top N" / "N largest" (the image maker's top-20 style keeps its words) */
-    const majw = (o) => { if (!f.maj) return o; const w = (s) => typeof s !== "string" ? s : s.replace(/前 (\d+) 大区块链/g, "$1 条主流区块链").replace(/None of the top (\d+)/g, "None of the $1 major").replace(/of the top (\d+)/g, "of $1 major").replace(/None of the (\d+) largest blockchains/g, "None of the $1 major blockchains").replace(/of the (\d+) largest blockchains/g, "of $1 major blockchains");
+    const majw = (o) => { if (!f.maj) return o; const w = (s) => typeof s !== "string" ? s : s.replace(/前 (\d+) 大区块链/g, "$1 条主流区块链").replace(/None of the top (\d+)/g, "None of the $1 major").replace(/of the top (\d+)/g, "of $1 major").replace(/None of the (\d+) largest blockchains/g, "None of the $1 major blockchains").replace(/of the (\d+) largest blockchains/g, "of $1 major blockchains")
+        .replace(/(\d+ major\]?)(\s)blockchains/g, "$1$2blockchains that need upgrading").replace(/(\d+) 条主流区块链/g, "需要升级的 $1 条主流区块链"); /* A3: which major chains */
       return { ...o, h: w(o.h), sub: w(o.sub), t: w(o.t), t2: w(o.t2) }; };
     const bo = majw({ tone: "no",
       h: none ? (f.fig ? z(`前 ${N} 大区块链里\n[没有一条]能用抗量子签名`, `[None of the top ${N}] blockchains has quantum-resistant signatures yet`) : z(`前 ${N} 大区块链\n[没有一条]今天\n能用抗量子签名`, `[None of the top ${N}]\nblockchains has\nquantum-resistant\nsignatures yet`))
@@ -369,7 +370,7 @@ const PQSay = (() => {
       fig: { k: "bubble", ids: f.ids || [], n: f.n, name: f.name },
       t: z(`用 ${f.name} 的有 ${f.n} 条链。`, `${f.n} chain${f.n === 1 ? "" : "s"} use ${f.name}.`),
       q: z("是哪几条：", "Which chains:") }),
-    att: (f) => ({ tone: "no", h: z(`X 上聊量子和加密的帖子\n一周 [${f.a} 条]`, `[${f.a} posts] on X about quantum and crypto in one week`), sub: z(`是过去一年平均的 {${f.m} 倍}${f.p == null ? "" : `；比前 7 天${f.p < 0 ? "少" : "多"} ${Math.abs(f.p)}%`}`, `{${f.m} times} the average week of the past year${f.p == null ? "" : `, ${Math.abs(f.p)}% ${f.p < 0 ? "fewer" : "more"} than the 7 days before`}`), fig: { k: "bars", v: f.w || [], pk: f.pk, pkl: f.pkd ? date(f.pkd) : "" },
+    att: (f) => ({ tone: "no", h: z(`X 上聊量子和加密的帖子\n一周 [${f.a} 条]`, `[${f.a} posts] on X about quantum and crypto in one week`), sub: z(`是过去一年平均的 {${f.m} 倍}${f.p == null ? "" : `；比前 7 天${f.p < 0 ? "少" : "多"} ${Math.abs(f.p)}%`}`, `{${f.m} times} the average week of the past year${f.p == null ? "" : `, ${Math.abs(f.p)}% ${f.p < 0 ? "fewer" : "more"} than the 7 days before`}`), fig: { k: "bars", v: f.w || [], pk: f.pk, pkl: f.pkd ? z(`最高的一周：${date(f.pkd)}`, `Peak week: ${date(f.pkd)}`) : "" }, /* B18: the date says what it marks */
       t: z(`X 上聊量子和加密的帖子，一周 ${f.a} 条，是过去一年平均的 ${f.m} 倍${f.p == null ? "" : `，比前 7 天${f.p < 0 ? "少" : "多"} ${Math.abs(f.p)}%`}。`, `${f.a} posts on X about quantum and crypto in one week, ${f.m} times the average week of the past year${f.p == null ? "" : `, ${Math.abs(f.p)}% ${f.p < 0 ? "fewer" : "more"} than the 7 days before`}.`), q: z("以前哪几次也这么热：", "When else it ran this hot:") }),
     /* the attention chart as the visitor has it set (0.7.13): the busiest week or month in the range chosen, with its number; the
        figure is the chart itself (cards.js "lines"). f: r range, g interval, y0 first year, n the number, d the date or month, v the
@@ -394,7 +395,14 @@ const PQSay = (() => {
         t: z(`X 上聊量子和加密的帖子，${R}最多的${one}有 ${f.n} 条（${Pz}）。`, `Posts on X about quantum and crypto peaked at ${f.n} in one ${en} (${P}), the most ${R}.`),
         q: z("每次高峰背后发生了什么：", "What was behind each peak:") };
     },
-    cmp0: (f) => ({ tone: "v", h: z(`抗量子这件事\n${f.cs.length} 条大链[走到哪了]`, `Quantum resistance: [how far] ${f.cs.length} big blockchains have got`), fig: onSteps(f.cs), t: did(f.cs), q: z(`${f.cs.length} 条大链的抗量子进度放一起看：`, `${f.cs.length} big blockchains, side by side:`) }),
+    /* B15/B16: the comparison page's own card: the chains its example opens with, under a headline that fits any comparison
+       (a link to another choice of chains shows this same card) */
+    cmp0: (f) => ({ tone: "v", h: z(`任选几条区块链\n[比一比]抗量子进度`, `[Compare] any blockchains on quantum resistance, side by side`), fig: onSteps(f.cs), t: did(f.cs), q: z(`${f.cs.length} 条大链的抗量子进度放一起看：`, `${f.cs.length} big blockchains, side by side:`) }),
+    /* 0.7.26 (A4): the preview images of two home charts, with the chart's own numbers (share.py chart_facts) */
+    yrs: (f) => ({ tone: "yes", h: z(`${f.y} 年最多：\n[${f.k} 条链]用上抗量子签名`, `[${f.k} blockchains] got quantum-resistant signatures in ${f.y}`), sub: z(`第一条在 ${f.y0} 年`, `The first one was in ${f.y0}`),
+      fig: { k: "years", v: f.years || [] }, ...CHART["fig-years"](f) }),
+    alg: (f) => ({ tone: "v", h: z(`有抗量子方案的 ${f.n} 条链里，\n[${f.k} 条]选了${f.f}签名`, `[${f.k} of ${f.n}] blockchains with a quantum-resistance plan chose ${f.f.toLowerCase()} signatures`), sub: z("按签名背后的数学分类", "Grouped by the maths behind each signature"),
+      fig: f.ids && f.ids.length ? { k: "grid", ids: f.ids, on: f.on || [] } : logo(), ...CHART["fig-algo"](f) }),
     ms: (f) => ({ tone: "yes", h: z(`已有 [${f.n} 条]区块链的主网\n支持抗量子签名`, `[${f.n} blockchains] now support quantum-resistant signatures`), fig: { k: "years", v: f.years || [] },
       t: z(`已有 ${f.n} 条区块链的主网支持抗量子签名${f.first ? `，最早的是 ${f.first[1]} 年的 ${f.first[0]}` : ""}。`, `${f.n} blockchains support quantum-resistant signatures on mainnet${f.first ? `. The first was ${f.first[0]}, in ${f.first[1]}` : ""}.`), q: f.first ? z("后来是谁：", "Who came next:") : z("都有谁：", "Who they are:") }),
     ch: (f) => ({ tone: "v", h: f.n ? z(`近${f.m ? "一" : "三"}个月，[${f.n} 条]链的\n抗量子进度往前走了一步`, `[${f.n} blockchain${f.n === 1 ? "" : "s"}] reached a higher stage in ${f.m ? "a month" : "three months"}`) : z("谁的抗量子升级\n[往前走了]", "Who [moved closer] to quantum resistance"), fig: f.ids && f.ids.length ? { k: "grid", ids: f.ids } : logo(),
@@ -418,7 +426,7 @@ ${date(f.d)}`), fig: logo(), t: z(`${date(f.d)}这次更新改了哪些记录，
       t: z("有的链很难说算不算抗量子。我们用真实的例子，写清楚每一条为什么这么判。", "Some blockchains are hard to call on quantum resistance. Here is how we judged each one, on real cases."), q: z("看看你会怎么判：", "See if you would judge them the same way:") }),
     use: () => ({ tone: "v", h: z("这里的数据\n[拿去用]", "[Use our data]\nin your own work"), sub: z("商用也行，注明出处就好", "Free, even commercially, with credit"), fig: logo(),
       t: z("这里的图表和数据都能免费拿去用，商用也行，注明出处就好。", "Our charts and data are free to use, even commercially, as long as you credit us."), q: z("怎么引用、怎么接入：", "How to cite them or plug them in:") }),
-    method: (f) => ({ tone: "v", h: z("抗量子做到哪了\n[分六步看]", "Post-quantum progress, [in six steps]"), sub: z("只认公开证据，不收钱", "Public evidence only; no project can pay to move up"), fig: logo(),
+    method: (f) => ({ tone: "v", h: z("抗量子做到哪了\n[分六步看]", "Post-quantum progress, [in six steps]"), sub: z("只认公开证据，不收钱", "Public evidence only; no project can pay to move up"), fig: { k: "stairs", at: null }, /* B17: the six steps themselves */
       t: z(`${f.n} 条区块链的抗量子进度，按同一个标准分成六步。只认公开证据，不收钱。`, `${f.n} blockchains, six steps of post-quantum progress, set by public evidence only. No project can pay to move up.`), q: z("要有什么证据才能往上走一步：", "What it takes to move up a step:") }),
     about: (f) => ({ tone: "v", h: z(`${f.n} 条区块链\n[每条都有出处]`, `${f.n} blockchains,\n[each with sources]`), sub: z("公开、免费，谁都能来核对", "Open, free, and anyone can check it"), fig: logo(),
       t: z(`${f.n} 条区块链抗量子做到哪了，每一条都附原始出处，谁都能来核对。`, `How far ${f.n} blockchains have got with quantum resistance, each with its original sources, so anyone can check.`), q: z("谁在做、守哪些规矩：", "Who runs it, and by which rules:") }),
@@ -427,7 +435,7 @@ ${date(f.d)}`), fig: logo(), t: z(`${date(f.d)}这次更新改了哪些记录，
       pl: { h: z(`${f.n} 还在待收录名单里，没有正式收录。`, `${f.n} is pending listing and not listed yet.`), m: [z("它不在主表，也不计入任何数字；收录不代表推荐。", "It is in no table or count here, and listing is not a recommendation.")], e: z("看看它还缺哪几条才能收录。", "See what it still lacks to be listed.") } }),
     disclaimer: () => ({ tone: "v", h: z("[不给投资建议]\n也不预测价格", "[No investment advice],\nno price predictions"), sub: z("只说每条链做到了哪一步", "Only how far each blockchain has got"), fig: logo(),
       t: z("这里不给投资建议，也不预测价格，只说每条区块链的抗量子升级做到了哪一步。", "No investment advice and no price predictions here: only how far each blockchain has got with quantum resistance."), q: z("这些结论说明什么、不说明什么：", "What the results mean, and what they don't:") }),
-    data: (f) => ({ tone: "v", h: z(`${f.n} 条链的数据\n[免费下载]`, `Data on ${f.n} blockchains, [free to download]`), sub: z("商用也行，注明出处就好", "Commercial use is fine, with credit"), fig: logo("↓"),
+    data: (f) => ({ tone: "v", h: z(`${f.n} 条链的数据\n[免费下载]`, `Data on ${f.n} blockchains, [free to download]`), sub: z("商用也行，注明出处就好", "Commercial use is fine, with credit"), fig: f.ids && f.ids.length ? { k: "grid", ids: f.ids } : logo("↓"),
       t: z(`${f.n} 条区块链的抗量子数据，全部免费下载，商用也行，注明出处就好。`, `Quantum-resistance data on ${f.n} blockchains, all free to download, even for commercial use with credit.`), q: z("表格和接口都在这：", "Tables and files are here:") }),
     verify: () => ({ tone: "v", h: z("那张截图\n[是真的吗？]", "Is that screenshot [real?]"), sub: z("和我们发布的原图对一下", "Check it against the original we published"), fig: logo("?"),
       t: z("看到一张抗量子进度图，不知道真假？和我们发布的原图对一下就知道。", "Not sure a chart of ours is real? Check it against the original we published."), q: z("输入图上的编号：", "Enter the ID printed on it:") }),
@@ -463,7 +471,7 @@ ${date(f.d)}`), fig: logo(), t: z(`${date(f.d)}这次更新改了哪些记录，
   withPl("news", (f, o) => {
     const c = f.c, n = nm(c), d = date(f.d), T = tick(c), who = (cn, en) => z(`${T || n} 持有者：${cn}`, `Holding ${T || n}? ${en}`);
     /* where the chain stands, as a whole sentence that names it (never "Name: sentence") */
-    const at = (st) => [z(`${n} 还没有公开的抗量子计划。`, `${n} has no public plan to become quantum-resistant.`), z(`${n} 的抗量子升级还在研究，主网上还用不上。`, `${n}'s quantum upgrade is still at the research step. Nothing is live on mainnet yet.`), z(`${n} 有抗量子升级提案了，但你现在还用不上。`, `${n} has a quantum upgrade proposal, but nothing you can use yet.`),
+    const at = (st) => [z(`${n} 还没有公开的抗量子计划。`, `${n} has no public plan to become quantum-resistant.`), z(`${n} 的抗量子升级还在研究，主网上还用不上。`, `${n}'s quantum upgrade is still in research; nothing is live yet.`), z(`${n} 有抗量子升级提案了，但你现在还用不上。`, `${n} has a quantum upgrade proposal, but nothing you can use yet.`),
       z(`${n} 的抗量子签名已经在测试网上跑，真币还用不上。`, `Quantum-resistant signatures are running on ${n}'s testnet, but not yet for real coins.`), z(`${n} 的抗量子签名已经能用了。`, `${n}'s quantum-resistant signatures are usable.`)][Math.min(st, 4)];
     if (f.k === "stage" && f.to >= 4) { const p = chainPl(c, f.up); return { h: who(`${n} 的抗量子签名${d}能用了。`, `${n}'s quantum-resistant signatures became usable on ${d}.`), m: c.v ? [c.v] : [z("你的币不会自动升级，要自己动手。", "Your coins don't switch over by themselves.")], e: z("看看你要做什么。", "See what you need to do.") }; }
     if (f.k === "stage") { /* our own stage change is not news by itself: say where the chain stands, led by what happened if the data has a plain sentence for it */
@@ -500,11 +508,12 @@ ${date(f.d)}`), fig: logo(), t: z(`${date(f.d)}这次更新改了哪些记录，
     "fig-years": ["你的链是哪一年来的？看看每一年有谁。", "Which year did your chain arrive? See who came each year."], "fig-run": ["你的币在哪条链上？看看它在主网上运行了多久。", "Which chain is your coin on? See how long it has run."],
     "fig-months": ["最近有动静的是哪几条？看看哪几个月动作最多。", "Which chains moved lately? See which months were busiest."], "fig-algo": ["你的链选了哪一种？看看各家选了什么。", "Which kind did your chain choose? See what each one picked."] };
   /* line 2 of a chart's post: what the number means for the reader, from the chart's own numbers */
-  const CHART_MID = { "fig-stages": (o) => o.k && o.n > o.k ? [z(`其余 ${o.n - o.k} 条，现在还用不上。`, `On the other ${o.n - o.k}, you cannot use them yet.`)] : [],
+  const CHART_MID = { "fig-stages": (o) => o.k && o.n > o.k ? [z(`这 ${o.n} 条里其余 ${o.n - o.k} 条，现在还用不上。`, `On the other ${o.n - o.k} of these, you cannot use them yet.`)] : [],
     "fig-since": (o) => [z("只有已经在主网上线的才算，没上线的不计入。", "Only chains that are live count here; a plan alone does not.")], "fig-years": () => [], "fig-run": () => [],
     "fig-months": () => [], "fig-algo": () => [] };
   const CHART = {
-    "fig-stages": (o) => ({ t: o.k ? z(`${o.n} 条主流区块链里，只有 ${o.k} 条的主网支持抗量子签名。`, `Only ${o.k} of ${o.n} major blockchains support${o.k === 1 ? "s" : ""} quantum-resistant signatures on mainnet.`) : z(`${o.n} 条主流区块链里，还没有一条支持抗量子签名。`, `None of ${o.n} major blockchains supports quantum-resistant signatures yet.`), q: z("你的币走到哪一步了：", "Where your coin stands:") }),
+    /* A3: the count says which chains it counts: the major ones that launched with ordinary signatures (native chains apart) */
+    "fig-stages": (o) => ({ t: o.k ? z(`需要升级的 ${o.n} 条主流区块链里，只有 ${o.k} 条的主网支持抗量子签名。`, `Only ${o.k} of the ${o.n} major blockchains that need upgrading support${o.k === 1 ? "s" : ""} quantum-resistant signatures on mainnet.`) : z(`需要升级的 ${o.n} 条主流区块链里，还没有一条支持抗量子签名。`, `None of the ${o.n} major blockchains that need upgrading supports quantum-resistant signatures yet.`), q: z("你的币走到哪一步了：", "Where your coin stands:") }),
     "fig-since": (o) => ({ t: z(`${o.n} 条区块链的主网已经支持抗量子签名，其中 ${o.k} 条是 ${o.y} 年才有的。`, `${o.n} blockchains support quantum-resistant signatures on mainnet, ${o.k} of them since the start of ${o.y}.`), q: z("谁最早、谁最新：", "Who was first, who is newest:") }),
     "fig-years": (o) => ({ t: z(`${o.y0} 年第一条链用上抗量子签名，${o.y} 年最多，一年来了 ${o.k} 条。`, `The first blockchain got quantum-resistant signatures in ${o.y0}. The busiest year was ${o.y}, with ${o.k}.`), q: z("每一年都有谁：", "Who arrived each year:") }),
     "fig-run": (o) => { const ns = o.ns && o.ns.length ? o.ns : [o.n], len = o.len || `${o.y} ${isZh() ? "年" : o.y === 1 ? "year" : "years"}`;
