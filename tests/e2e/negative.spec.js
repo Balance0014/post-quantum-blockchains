@@ -97,7 +97,7 @@ test.describe('Pages that do not exist', () => {
   test('a chain page that does not exist gives the 404 page with the header, a search and a way back', async ({ page, u, lang }) => {
     const r = await page.goto(u('chains/no-such-chain-xyz/'));
     expect(r.status()).toBe(404);
-    await expect(page.locator('h1:visible')).not.toHaveText('');
+    await expect(page.locator('h1:visible').first()).not.toHaveText(''); // without scripts the 404 page shows both languages (0.7.26)
     await expect(page.locator('.nf-l:visible')).toHaveCount(1);
     await expect(page.locator('html')).toHaveAttribute('lang', lang === 'zh' ? 'zh-Hans' : 'en');
     await expect(page.locator('.nf-l:visible .nf-q input')).toBeVisible();
@@ -125,7 +125,7 @@ test.describe('Pages that do not exist', () => {
       const r = await page.goto(u(p));
       if (p === 'chains/') continue; // may be a folder index; only that it does not fail with a script error
       expect(r.status(), p).toBe(404);
-      await expect(page.locator('h1:visible')).not.toHaveText('');
+      await expect(page.locator('h1:visible').first()).not.toHaveText(''); // without scripts the 404 page shows both languages (0.7.26)
     }
   });
 });
@@ -207,7 +207,7 @@ test.describe('JavaScript turned off', () => {
     expect((await page.locator('main').innerText()).length).toBeGreaterThan(300);
     const r = await page.goto(u('chains/nope-nope/'));
     expect(r.status()).toBe(404);
-    await expect(page.locator('h1:visible')).not.toHaveText('');
+    await expect(page.locator('h1:visible').first()).not.toHaveText(''); // without scripts the 404 page shows both languages (0.7.26)
     expect(pathOf(page)).toContain('nope-nope');
   });
 });
@@ -220,7 +220,7 @@ test.describe('A script error', () => {
     const bar = page.locator('.errbar');
     await expect(bar).toBeVisible();
     const href = await bar.locator('a').getAttribute('href');
-    expect(href).toContain('/issues/new?template=site-problem.yml');
+    expect(href).toMatch(/\/issues\/new\?template=site-problem(-zh)?\.yml/); // Chinese pages open the Chinese form (0.7.26)
     expect(href).toContain('page=' + encodeURIComponent(new URL(page.url()).pathname));
     expect(href).toContain('error=example%20failure');
     const kept = await page.evaluate(() => JSON.parse(localStorage.getItem('pq-errors') || '[]'));

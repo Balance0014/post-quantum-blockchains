@@ -9163,8 +9163,8 @@
      "date": "2026-12-19",
      "type": "proposal",
      "grade": "primary",
-     "name": "ECIPs pull request #592 merged: Draft ECIP-1131, ECIP-1132 and ECIP-1133 for a post-quantum account path.",
-     "zh": "ECIPs PR #592 合并：草案 ECIP-1131、1132、1133，作为抗量子账户路径。",
+     "name": "The ECIPs repository merged pull request 592: Draft ECIP-1131, ECIP-1132 and ECIP-1133 for a post-quantum account path.",
+     "zh": "ECIPs 仓库合并第 592 号 PR：草案 ECIP-1131、1132、1133，作为抗量子账户路径。",
      "status": {
       "en": "Merged as Draft",
       "zh": "已作为草案合并"

@@ -44,7 +44,7 @@ test.describe('Search from anywhere', () => {
     await q.fill('asdfgh');
     await expect(page.locator('#fd-l .cl-none')).toContainText('asdfgh');
     await expect(page.locator('#fd-l [role=option]')).toHaveCount(0);
-    await expect(page.locator('#fd-l .cl-none a')).toBeVisible();
+    await expect(page.locator('#fd-l .cl-none a').first()).toBeVisible();
     // the same words rank the same as the home page's box: the first hit for a ticker is that chain
     await q.fill('sol');
     await expect(page.locator('#fd-l [role=option]').first()).toContainText('Solana');
