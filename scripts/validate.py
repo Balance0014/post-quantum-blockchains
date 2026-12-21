@@ -993,6 +993,24 @@ def link_text_errors(site):
     return out
 
 
+# 0.7.26 (独立验收 #5): a source on the updates page is named by its title, never by a file name ("README.md", "lib.rs"), a commit
+# hash ("Commit 2cfe2da") or only its site ("filecoin.io page", "provenance.io PDF"); add the title to data/source-titles.json
+FILE_LIKE = re.compile(r'(\.(md|rs|go|py|ts|js|sol|txt|json|ya?ml|toml|c|h|cpp|pdf)$|^(Commit|提交) [0-9a-f]{6,}$'
+                       r'|^[a-z0-9-]+(\.[a-z0-9-]+)+ (home )?(page|PDF|file|code)$|^[a-z0-9-]+(\.[a-z0-9-]+)+ (首页|网页|文件|代码)$)', re.I)
+
+
+def source_label_errors(site):
+    import html as H
+    out = []
+    for f in sorted(Path(site).glob('**/changes/**/*.html')) + sorted(Path(site).glob('**/changes/*.html')):
+        s = f.read_text(encoding='utf-8')
+        for href, words in re.findall(r'<a [^>]*?href="(https?://[^"]+)"[^>]*>(.*?)</a>', s, re.S):
+            t = H.unescape(re.sub(r'<[^>]+>', '', words)).replace('\u2197', '').replace('\u2060', '').strip()
+            if FILE_LIKE.search(t):
+                out.append(f'{f.relative_to(site)}: "{t}" ({href})')
+    return sorted(set(out))
+
+
 def major_errors(site):
     """One truth (0.7.14, A11): the number of chains flagged `major` in data/chains/index.json is the number the home sentence and llms.txt
     give as the major chains, in both languages; and every chain has the three added fields."""
@@ -1029,6 +1047,9 @@ if __name__=='__main__':
         bad=link_text_errors(args.site)
         require(not bad,f'Links named by their raw address ({len(bad)}; name them with srcShort() in scripts/site/app.js):\n'+'\n'.join('  '+x for x in bad[:40]))
         print(f'OK: no link in {args.site} shows a raw address as its words')
+        bad=source_label_errors(args.site)
+        require(not bad,f'Sources on the updates page named like a file ({len(bad)}; add their titles to data/source-titles.json):\n'+'\n'.join('  '+x for x in bad[:40]))
+        print(f'OK: every source on the updates pages of {args.site} is named by its title, not a file name')
         bad=major_errors(args.site)
         require(not bad,'Major chains (0.7.14):\n'+'\n'.join('  '+x for x in bad[:40]))
         print(f'OK: index.json, the home sentence and llms.txt count the same major chains')

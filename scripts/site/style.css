@@ -493,7 +493,7 @@ table.ledger{width:100%;border-collapse:separate;border-spacing:0;font-size:var(
 .yl{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;align-content:flex-start}
 /* by-year chart: the bar's count above it, the year and the running total under it; each year's chains fold below */
 .mc .yv{flex:none;font:600 11px/1.5 var(--f-mono);color:var(--ink-2);text-align:center;white-space:nowrap}
-@media (max-width:640px){.mc .yv{font-size:11px;letter-spacing:-.03em}#fig-months .seg{display:flex;flex-wrap:wrap;width:auto}#fig-months .seg button{flex:1 0 auto}} /* B12: legible counts; each range on one line, the row wrapping where they do not fit, none cut */
+@media (max-width:640px){.mc .yv{font-size:11px;letter-spacing:-.03em}#fig-months .seg{display:grid;grid-template-columns:1fr;width:100%}#fig-months .seg button{justify-content:flex-start;text-align:left}} /* B12, 0.7.26: legible counts; the three ranges as one list, one per row and full width (two in a row left the third alone on its own row) */
 .yx span{flex-direction:column;align-items:center;gap:2px}
 .yx b{font-weight:500;color:var(--ink-2)}
 .rc{display:inline-flex;align-items:center;gap:var(--sp-2);max-width:100%;padding:3px 10px 3px 3px;border-radius:var(--r-full);background:var(--sc);color:var(--si);text-decoration:none;font-size:var(--t-sm);font-weight:600;line-height:1.25;transition:box-shadow var(--ease)}
@@ -765,7 +765,11 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 .list-h.no-filters{justify-content:flex-end}
 /* phones, no filter on: "104 of 104 chains" only repeats the heading, so it stays for screen readers but takes no room */
 @media (max-width:640px){.list-h.no-filters{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
-@media (max-width:640px){.cum .xax span.d2{display:none}}
+/* 0.7.26 (独立验收 #4): the attention page's "Source" links answer a 44px tall tap (their look stays) */
+.att-ev-b p>a{white-space:nowrap}
+.att-hit{pointer-events:none}@media (pointer:coarse), (max-width:640px){.att-hit{pointer-events:auto}} /* a peak marker's 46px tap circle, on touch and narrow screens only */
+@media (pointer:coarse), (max-width:640px){.att-ev-b p>a{position:relative;z-index:1}.att-ev-b p>a::after{content:"";position:absolute;left:min(-4px,calc(50% - 22px));right:min(-4px,calc(50% - 22px));top:50%;height:44px;transform:translateY(-50%)}}
+@media (max-width:640px){.cum .xax span.d2{display:none}.cum .xax{height:30px}.cum .xax small{position:absolute;left:50%;top:calc(100% + 2px);transform:translateX(-50%)}} /* 0.7.26: "(zoomed in)" under the year, so this year's months fit beside it */
 .who{display:grid;gap:var(--sp-2);margin-top:var(--sp-4);padding-top:var(--sp-4);border-top:1px solid var(--line)}
 .who-r{display:grid;grid-template-columns:150px minmax(0,1fr);gap:var(--sp-3);align-items:baseline;font-size:var(--t-sm)}
 .who-r .badge{justify-self:start}
@@ -2151,7 +2155,7 @@ html.pq-cv :is(.layer + .layer,.figs,#fig-algo,footer.site){content-visibility:v
 .nat-n .sdot{width:7px;height:7px}
 .nat-w{font-size:var(--t-xs);color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* phones (12-03): each milestone is one line (date, chain, what happened, cut with an ellipsis), and the whole line opens the chain */
-@media (max-width:600px){.lp-strip{padding-block:6px;row-gap:2px}.lp-strip ol{gap:0}.lp-strip .when{min-width:4.6em}.lp-strip li{position:relative;align-items:center;min-height:28px}.lp-strip .lps-c{position:static;flex:0 1 auto;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lp-strip .lps-c::after{top:-8px;bottom:-8px;left:0;right:0} /* a 44px hit area on 28px rows (12-16); the rows are 28px apart, so neighbours overlap by 8px each, the row's own 28px band is unambiguous */.lp-strip .lps-t{flex:1 1 0}.nat-l{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:600px){.lp-strip{padding-block:6px;row-gap:2px}.lp-strip ol{gap:0}.lp-strip .when{min-width:4.6em}.lp-strip li{position:relative;align-items:center;min-height:44px}.lp-strip .lps-c{position:static;flex:0 1 auto;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lp-strip .lps-c::after{top:0;bottom:0;left:0;right:0} /* 0.7.26: rows 44px tall, the whole row answers the tap (28px rows shared their hit areas) */.lp-strip .lps-t{flex:1 1 0}.nat-l{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .cu{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:no-preference){.spark polyline{stroke-dasharray:1 3;stroke-dashoffset:1;animation:spk-draw 1.1s ease-out .15s forwards}}
 /* 12-03: a browser that measures the line a little longer than pathLength showed a gap and a stray piece; the gap is now
@@ -2473,17 +2477,14 @@ details.dref > summary h2{font-size:var(--t-md,16px)}
 
 /* 0.7.16: search from anywhere (Cmd+K or Ctrl+K, and the header's search button). On a phone the button is a 44 px icon (the header
    had no room for the words) and the dialog a sheet at the top of the screen, as tall as the screen the keyboard leaves */
-/* the header's search button: the box is sized here from the first paint (a 44 px square on a phone, the hint's room on a desktop), so nothing moves when the icon and the key hint are drawn (html.fk, set by initFind; the home page's size limit is tight, so these are not in the inline style) */
+/* the header's search button: the box is sized here from the first paint (a 44 px square on a phone, the hint's room on a desktop), so nothing moves when the icon and the key hint are drawn (the icon is in the button's markup since 0.7.26, so a phone shows it from the first paint; html.fk, set by initFind, adds the key hint; the home page's size limit is tight, so these are not in the inline style) */
 @media (min-width:961px){.gh::after{content:"";display:inline-block;width:3.4em;margin-left:6px}}
 @media (max-width:440px){.tools .btn.gh{width:44px;height:44px;padding:0;font-size:0}.tools .btn.find{background:var(--surface)}} /* 0.7.24 P1-10: an icon like its neighbours, not a pressed-looking grey box */
 @media (max-width:340px){.tools .gh{display:none}}
-html.fk .gh::before{content:"";display:none;width:18px;height:18px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 2a5 5 0 100 10A5 5 0 007 2zm4 9l4 4' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat}
-@media (max-width:440px){html.fk .gh::before{display:block}}
 @media (min-width:961px){html.fk .gh::after{content:"Ctrl K"/"";box-sizing:border-box;padding:0 5px;text-align:center;font:600 11px/16px monospace;border:1px solid;border-radius:4px;opacity:.8}html.fk[data-k=m] .gh::after{content:"⌘ K"/""}}
 /* 12-18: the header's search is a quiet field (outlined, muted, magnifier, "Find a coin…"), not the loudest button on the page; the key hint (⌘ K on a Mac, Ctrl K elsewhere) is hidden where there is no keyboard (touch only) */
 .btn.find{background:var(--sunk);color:var(--ink-2);border-color:var(--line-2);font-weight:400}@media (hover:hover){.btn.find:hover{background:var(--surface);color:var(--ink)}}
-html.fk .find::before{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}
-@media (max-width:440px){html.fk .find::before{width:18px;height:18px;margin:0}}
+.gh .fi{flex:none}@media (min-width:441px){.gh .fi{width:14px;height:14px;margin-right:6px}}
 @media (hover:none) and (pointer:coarse){html.fk .gh::after{border-color:transparent;color:transparent}}
 /* the hint is for any screen 961 px wide or more (a keyboard can be attached to a tablet too); it does not ask what pointer the browser reports, because Firefox on Linux and headless browsers report none or a coarse one while a mouse is in use */
 #fd{position:fixed;inset:0;z-index:70}
@@ -2711,7 +2712,7 @@ select.dd-nat{display:none!important}
 .sigsz-stage{position:relative}
 .sigsz-sheet.sigsz-pop{position:absolute;z-index:30;width:min(360px,calc(100% - 16px));max-height:min(460px,calc(100vh - 16px));overflow-y:auto;overscroll-behavior:contain;border-radius:var(--r-md);box-shadow:var(--sh-pop)}
 .sigsz-sheet.sigsz-pop .sigsz-card{background:var(--surface);border-color:var(--line-2)}
-.sigsz-bg{position:fixed;inset:0;z-index:61;background:rgba(10,10,20,.45)}
+.sigsz-bg{position:fixed;inset:0;z-index:61;background:transparent} /* 0.7.26: catches the tap that closes the sheet; the chart above the sheet stays readable, with its chosen dot */
 .sigsz-bg[hidden]{display:none}
 .sigsz-sheet.sigsz-bs{position:fixed;left:0;right:0;bottom:0;z-index:62;max-height:45dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--surface);border-radius:var(--r-xl,18px) var(--r-xl,18px) 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.25);padding:var(--sp-2) 0 env(safe-area-inset-bottom,0px);transform:translateY(100%);transition:transform 220ms ease}
 .sigsz-sheet.sigsz-bs.sigsz-in{transform:none}

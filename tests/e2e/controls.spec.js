@@ -221,11 +221,12 @@ test.describe('Tap targets on a phone: every page type', () => {
 // (the timeline dots, the 28px lines of the latest-progress strip) the hit area itself is measured.
 test.describe('Tap targets on a phone (12-16)', () => {
   test.skip(({ isMobile, browserName }) => isMobile || browserName !== 'chromium', 'the width is set by the test itself');
-  for (const [p, sel] of [['x/', 'main a.xc']]) {
+  // 0.7.26 (独立验收 #4): the attention page's "Source" links and its peak markers (an SVG link: measured by its client rects)
+  for (const [p, sel] of [['x/', 'main a.xc'], ['attention/', '.att-ev-b p>a'], ['attention/', 'main a[href^="#ev-"]']]) {
     test(`/${p}: ${sel} is a 44px target at 375px`, async ({ page, u }) => {
       await page.setViewportSize({ width: 375, height: 812 });
       await page.goto(u(p));
-      const short = await page.evaluate((s) => [...document.querySelectorAll(s)].filter((e) => e.offsetParent).map((e) => {
+      const short = await page.evaluate((s) => [...document.querySelectorAll(s)].filter((e) => e.getClientRects().length).map((e) => {
         e.scrollIntoView({ block: 'center' });
         const r = e.getBoundingClientRect(), x = r.left + Math.min(r.width / 2, 20), cy = r.top + r.height / 2;
         let up = 0, down = 0;

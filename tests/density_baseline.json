@@ -476,7 +476,7 @@
  },
  "en /chains/tezos/": {
   "long": 8,
-  "phrases": 4,
+  "phrases": 5,
   "repeated": 5
  },
  "en /chains/theta/": {
@@ -680,7 +680,7 @@
   "repeated": 0
  },
  "zh /chains/bitcoin-cash/": {
-  "long": 10,
+  "long": 11,
   "phrases": 17,
   "repeated": 1
  },
@@ -790,7 +790,7 @@
   "repeated": 1
  },
  "zh /chains/filecoin/": {
-  "long": 3,
+  "long": 4,
   "phrases": 4,
   "repeated": 0
  },
@@ -895,7 +895,7 @@
   "repeated": 1
  },
  "zh /chains/monad/": {
-  "long": 5,
+  "long": 6,
   "phrases": 8,
   "repeated": 1
  },

@@ -4627,7 +4627,7 @@ function attChart(rows, eps, log, Wd = 720, gran = "w", l7on = true, room = 0) {
   const fgeo = fl.map((f) => ({ cx: f.cx, X: f.X, P: Math.max(y(tot[f.i]), mt + 10), cy: Math.max(Math.max(y(tot[f.i]), mt + 10) - 22 - f.lv * 24, 13) }));
   let LB = null; /* the last-7-days label's box, set when it is placed (below) */
   const flags = fl.map(({ e, i, X, cx, lv }) => { const P = Math.max(y(tot[i]), mt + 10), cy = Math.max(P - 22 - lv * 24, 13), C = cx.toFixed(1);
-    return `<a href="#ev-${e.n}" aria-label="${esc(L("at_flag")(e.n, fmtDate(e.day)))}"><line x1="${X.toFixed(1)}" x2="${C}" y1="${P.toFixed(1)}" y2="${(cy + 11).toFixed(1)}" style="stroke:var(--ink-3)"/><circle cx="${C}" cy="${cy.toFixed(1)}" r="11" style="fill:var(--surface);stroke:var(--ink-2)"/><text x="${C}" y="${(cy + 3.5).toFixed(1)}" text-anchor="middle" style="font:600 12px var(--f-mono);fill:var(--ink)">${e.n}</text></a>`; }).join("");
+    return `<a href="#ev-${e.n}" aria-label="${esc(L("at_flag")(e.n, fmtDate(e.day)))}"><circle class="att-hit" cx="${C}" cy="${cy.toFixed(1)}" r="23" style="fill:transparent"/><line x1="${X.toFixed(1)}" x2="${C}" y1="${P.toFixed(1)}" y2="${(cy + 11).toFixed(1)}" style="stroke:var(--ink-3)"/><circle cx="${C}" cy="${cy.toFixed(1)}" r="11" style="fill:var(--surface);stroke:var(--ink-2)"/><text x="${C}" y="${(cy + 3.5).toFixed(1)}" text-anchor="middle" style="font:600 12px var(--f-mono);fill:var(--ink)">${e.n}</text></a>`; }).join("");
   const svgOut = `<svg viewBox="0 0 ${Wd} ${Ht}" role="img" aria-label="${esc(L("at_chart_alt")(fmtDate(firstD), fmtDate(lastD), L("at_ax")[gran]))}" style="font-family:var(--f-body)"><defs>${ATT_HATCH}</defs>
     ${ticks.map((v) => `<line x1="${ml}" x2="${Wd - mr}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" style="stroke:var(--line)"/><text x="${ml - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" style="font:500 12px var(--f-mono);fill:var(--ink-3)">${v >= 1e6 ? N0(v / 1e6) + "M" : v >= 1000 ? N0(v / 1000) + "k" : N0(v)}</text>`).join("")}
     ${layer(() => 0, (r) => r[1], ATT_C.en)}${layer((r) => r[1], (r) => r[1] + r[2], ATT_C.zh)}${layer((r) => r[1] + r[2], (r) => r[1] + r[2] + r[3], ATT_C.other)}${hatch}${run}
@@ -5229,7 +5229,23 @@ function bindScatter() {
   if (phone() && !location.hash.startsWith("#v?")) render("");
   VSTEP.bind("sizes", "main", restore);
   /* B5: a link to one dot (#v?point=…) opens at the chart, its card open, not at the top of the page */
-  if (locked && !PLACE.pending) requestAnimationFrame(() => { const sz = document.getElementById("sig-sizes"); if (sz) { sz.scrollIntoView({ block: "start" }); const d = dotOf(); if (d && !asSheet()) place(d, D.scatter.points.find((x) => x.id === locked)); } });
+  /* 0.7.26 (独立验收 #3): kept in place while the page settles (fonts, lazily drawn sections above), until the reader scrolls or
+     touches; on a phone the chosen dot sits in the space above the sheet, so the sheet covers the chart's lower part, not other text */
+  if (locked && !PLACE.pending) {
+    let quit = false; const IN = ["wheel", "touchstart", "keydown", "pointerdown"], stop = () => { quit = true; IN.forEach((k) => removeEventListener(k, stop, true)); };
+    IN.forEach((k) => addEventListener(k, stop, { capture: true, passive: true }));
+    const go = () => {
+      const sz = document.getElementById("sig-sizes"), d = dotOf(); if (quit || !sz || !locked) return;
+      if (!d) { sz.scrollIntoView({ block: "start" }); return; }
+      const top = parseFloat(getComputedStyle(sz).scrollMarginTop) || 64, r = d.getBoundingClientRect(), mid = r.top + r.height / 2;
+      if (asSheet()) { const sh = sheet.offsetHeight || innerHeight / 2; scrollBy(0, mid - (top + (innerHeight - sh - top) / 2)); }
+      else { const st = sz.getBoundingClientRect().top - top; scrollBy(0, mid - st < innerHeight - top - 40 ? st : mid - (top + (innerHeight - top) / 2)); place(d, D.scatter.points.find((x) => x.id === locked)); }
+    };
+    requestAnimationFrame(() => { go(); requestAnimationFrame(go); });
+    if (document.fonts) document.fonts.ready.then(() => requestAnimationFrame(go));
+    if (document.readyState !== "complete") addEventListener("load", go, { once: true });
+    [300, 800, 1600].forEach((t) => setTimeout(go, t)); setTimeout(stop, 1700);
+  }
   const restoreFromAnchor = () => {
     if (location.hash && !location.hash.startsWith("#v?") && (mode !== "main" || fam || locked)) restore();
   };
@@ -5998,6 +6014,23 @@ const PLACE = (() => {
   if (window.PQ_PLACE) P.pending = window.PQ_PLACE;
   else if (h && h.to === location.pathname && Date.now() - h.at < 60000 && (!nav || nav.type === "navigate")) P.pending = Object.assign(h.rec, { x: 1 });
   else if (nav && (nav.type === "back_forward" || nav.type === "reload")) P.pending = (get(KEY) || {})[here()] || null;
+  /* 0.7.26: a page opened at a #section (a chart's share address opens the home page at #fig-years): the browser jumps while the
+     sections below the fold still have their estimated height (content-visibility), so on a phone it landed far from the
+     section. The sections are drawn at their real height for a moment and the section is brought to the top again as the
+     page settles, until the reader scrolls, touches or types */
+  if (!P.pending && /^#[A-Za-z][\w-]*$/.test(location.hash) && (!nav || nav.type === "navigate")) {
+    const id = location.hash.slice(1), root = document.documentElement, INPUT = ["wheel", "touchstart", "keydown", "pointerdown"];
+    let done = false;
+    const stop = () => { done = true; INPUT.forEach((k) => window.removeEventListener(k, stop, true)); };
+    INPUT.forEach((k) => window.addEventListener(k, stop, { capture: true, passive: true }));
+    root.classList.add("pq-cv");
+    const go = () => { const el = !done && document.getElementById(id); if (el && el.getClientRects().length && Math.abs(el.getBoundingClientRect().top - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0)) > 2) el.scrollIntoView({ block: "start" }); };
+    requestAnimationFrame(() => { go(); requestAnimationFrame(go); });
+    if (document.fonts) document.fonts.ready.then(() => requestAnimationFrame(go));
+    if (document.readyState !== "complete") window.addEventListener("load", go, { once: true });
+    [300, 800, 1600].forEach((t) => setTimeout(go, t));
+    setTimeout(() => { stop(); root.classList.remove("pq-cv"); }, 1700);
+  }
   /* saved as the reader scrolls (a pause of 0.2 s), when they follow a link and when the page is left */
   let last = here(), st = 0, left = null, leftT = 0;
   /* 0.7.8 §五.3 (专页 12-10): WebKit also fires popstate when a #section link is followed, after it has jumped, so the jump

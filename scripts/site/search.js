@@ -9,7 +9,7 @@
    - drops a trailing generic word (network, chain, protocol, coin, token, ledger; 链, 币, 网络), also when it has one
      letter wrong, so "Sei Network" and "Sei Netwrok" are Sei;
    - ranks: the ticker, name or id exactly (tier 0); an alias, Chinese name or pinyin exactly (1); the start of a name (2);
-     inside a name (3); one or two letters wrong (5); the algorithm or a label (6); two-letter pinyin initials such as
+     inside a name (3); one or two letters wrong (5); the algorithm or a label (6; only a whole word of it once a name matches); two-letter pinyin initials such as
      "bk", on Chinese pages only and after everything else (7). Within a tier: fewer letters wrong, then market-cap rank.
    - decides Enter: open a chain only when exactly one chain matches exactly, or when nothing matches exactly and exactly
      one chain is one letter away from a whole name (four letters or more, or three Chinese characters). Otherwise Enter
@@ -134,10 +134,17 @@
       /* the algorithm and labels, word by word (so "ML-DSA in" is mldsa and in, never "sai"), after every name */
       if (!best && opt.hay) {
         var words = c._hw || (c._hw = fold(opt.hay(c)).split(/[\s|,;:/()（）；，、]+/).map(norm).filter(Boolean));
-        if (qs.some(function (q) { return (q.length >= 2 || CJK.test(q)) && words.some(function (w) { return w.indexOf(q) >= 0; }); })) best = { c: c, tier: 6, d: 0, gap: 0 };
+        if (qs.some(function (q) { return (q.length >= 2 || CJK.test(q)) && words.some(function (w) { return w.indexOf(q) >= 0; }); }))
+          best = { c: c, tier: 6, d: 0, gap: 0, hw: qs.some(function (q) {
+            var parts = c._hp || (c._hp = fold(opt.hay(c)).split(/[\s|,;:/()（）；，、\-\u2010-\u2013]+/).map(norm).filter(Boolean));
+            return words.concat(parts).some(function (w) { return w.indexOf(q) === 0 && !/^(s|es|ed|ing|al|ally|ly)$/.test(w.slice(q.length)); }); }) };
       }
       if (best) { best.whole = whole1; res.push(best); }
     });
+    /* 0.7.26: once a name matches, a label matches only at the start of a word or of a hyphenated word's part, and not as another
+       form of the same word ("classic" finds Ethereum Classic and Terra Classic, not every chain whose notes say "classical
+       signatures"; "quantum" still finds "post-quantum" and Quantumroot) */
+    if (res.some(function (r) { return r.tier <= 3; })) res = res.filter(function (r) { return r.tier !== 6 || r.hw; });
     var exact = res.filter(function (r) { return r.tier <= 1; });
     /* a token that is not a chain (USDT, Tether, SHIB, Chainlink): named exactly, it is that token, not a near miss of some chain.
        opt.tokens: [[name, Chinese name, symbol, reason]] from the data's list of coins left out */

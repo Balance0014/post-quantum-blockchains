@@ -2802,11 +2802,14 @@ def main():
     recent = recent_events(views, release['date'])
     # /changes/ top line (12-03): the stage changes of the last 90 days, from the stage history, newest first (no release numbers)
     lo90 = (date.fromisoformat(release['date']) - timedelta(days=90)).isoformat()
+    # 0.7.26 (独立验收): up to the site's data date, not the release day: a change rated the day after the release (ETC 1→2 on
+    # 12-21, Beijing) is on the chain page and in the stage history, so it is in this table too
+    hi90 = max(release['date'], data_as_of(views, checked))
     # 0.7.14 (A8): each change carries the day of the event that triggered it ('event': the date of the chain's timeline entry with the
     # same source address, or None) as well as the day we rated it ('date'); the page leads with the event's day
     stage90 = sorted(({'id': v['id'], 'from': h['from'], 'to': h['to'], 'date': h['date'], 'url': h.get('url'),
                        'event': next((t['date'] for t in v['timeline'] if h.get('url') and t.get('url') == h['url'] and t.get('date') and t['date'] <= h['date']), None)}
-                      for v in views for h in v['history'] if h.get('from') is not None and lo90 < h['date'] <= release['date']),
+                      for v in views for h in v['history'] if h.get('from') is not None and lo90 < h['date'] <= hi90),
                      key=lambda x: (x['event'] or x['date'], x['id']), reverse=True)
     asof = data_as_of(views, checked)
     # the news style (requirement §8; 0.7.8 item 13): the stage changes of the last 30 days and the new progress of the last 7,
@@ -3320,9 +3323,9 @@ def main():
     # A4: a home chart's own share address, its preview image telling the chart's numbers; it opens the chart on the home page
     def ch_title(f, lang):
         zh = lang == 'zh'
-        if f['t'] == 'home':
-            k, n = len(f['can']), f['n']
-            return f'需要升级的 {n} 条主流链里，{k} 条的主网已支持抗量子签名' if zh else f'{k} of the {n} major chains that need upgrading support post-quantum signatures on mainnet'
+        if f['t'] == 'stg':
+            k, n = f['k'], f['n']
+            return f'需要升级的 {n} 条主流区块链里，{k} 条的主网支持抗量子签名' if zh else f'{k} of the {n} major blockchains that need upgrading support quantum-resistant signatures on mainnet'
         if f['t'] == 'yrs':
             return f'{f["y"]} 年最多：{f["k"]} 条链用上抗量子签名（第一条在 {f["y0"]} 年）' if zh else f'{f["k"]} blockchains got post-quantum signatures in {f["y"]}, the busiest year (the first in {f["y0"]})'
         return f'有抗量子方案的 {f["n"]} 条链里，{f["k"]} 条选了{f["f"]}签名' if zh else f'{f["k"]} of the {f["n"]} blockchains with a post-quantum plan chose {f["f"].lower()} signatures'
@@ -3333,7 +3336,7 @@ def main():
                 continue
             tt = ch_title(f, lang)
             write_share(lang, rel, tt, tt + ('。' if lang == 'zh' else '.'), '', f"og/{lang}/{S.og_rel(rel)}", f'#{cid}', tt)
-            share_jobs.append({'lang': lang, 'rel': rel, 'file': f"og/{lang}/{S.og_rel(rel)}", 'job': {'kind': 'page', 'size': 'og', 'path': '', 'f': dict(f, **art)}})
+            share_jobs.append({'lang': lang, 'rel': rel, 'file': f"og/{lang}/{S.og_rel(rel)}", 'job': {'kind': 'page', 'size': 'og', 'path': rel, 'f': dict(f, **art)}})  # the image prints the chart's own address
     # A21: /chains/ itself (a reader who trims a chain's address) opens the chain list on the home page instead of a 404
     for lang in ('en', 'zh'):
         write_share(lang, 'chains/', '全部链' if lang == 'zh' else 'All chains',

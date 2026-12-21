@@ -399,6 +399,8 @@ const PQSay = (() => {
        (a link to another choice of chains shows this same card) */
     cmp0: (f) => ({ tone: "v", h: z(`任选几条区块链\n[比一比]抗量子进度`, `[Compare] any blockchains on quantum resistance, side by side`), fig: onSteps(f.cs), t: did(f.cs), q: z(`${f.cs.length} 条大链的抗量子进度放一起看：`, `${f.cs.length} big blockchains, side by side:`) }),
     /* 0.7.26 (A4): the preview images of two home charts, with the chart's own numbers (share.py chart_facts) */
+    stg: (f) => ({ tone: "yes", h: z(`需要升级的 ${f.n} 条主流区块链里，\n[${f.k} 条]的主网支持抗量子签名`, `[${f.k} of the ${f.n}] major blockchains that need upgrading support quantum-resistant signatures on mainnet`),
+      sub: f.n > f.k ? z(`其余 ${f.n - f.k} 条还用不上`, `The other ${f.n - f.k} cannot use them yet`) : "", fig: { k: "grid", ids: f.ids || [], on: f.on || [] }, ...CHART["fig-stages"](f) }),
     yrs: (f) => ({ tone: "yes", h: z(`${f.y} 年最多：\n[${f.k} 条链]用上抗量子签名`, `[${f.k} blockchains] got quantum-resistant signatures in ${f.y}`), sub: z(`第一条在 ${f.y0} 年`, `The first one was in ${f.y0}`),
       fig: { k: "years", v: f.years || [] }, ...CHART["fig-years"](f) }),
     alg: (f) => ({ tone: "v", h: z(`有抗量子方案的 ${f.n} 条链里，\n[${f.k} 条]选了${f.f}签名`, `[${f.k} of ${f.n}] blockchains with a quantum-resistance plan chose ${f.f.toLowerCase()} signatures`), sub: z("按签名背后的数学分类", "Grouped by the maths behind each signature"),

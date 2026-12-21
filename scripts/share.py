@@ -533,7 +533,9 @@ def chart_facts(cid, views, lang, checked):
     """(facts, art) of a home chart's preview image: the major chains (the stage chart), the busiest year, the leading family."""
     if cid == 'fig-stages':
         maj = majors(views)
-        return {'t': 'home', 'maj': 1, 'n': len(maj), 'can': [mini(v, lang) for v in maj if v['stage'] >= 4]}, {'ids': [v['id'] for v in maj]}
+        # 0.7.26 (独立验收 #2): the image says what the title and the share text say: k of n support them (not "n - k do not yet")
+        on = [v['id'] for v in maj if v['stage'] >= 4]
+        return {'t': 'stg', 'n': len(maj), 'k': len(on)}, {'ids': [v['id'] for v in maj], 'on': on}
     if cid == 'fig-years':
         dated = sorted((v for v in views if v['stage'] >= 4 and v.get('since')), key=lambda v: v['since']['date'])
         if not dated:
