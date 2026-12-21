@@ -380,6 +380,14 @@
     "en": "Raised from 0 to 1: ECIP editor Cody Burns, listed in ECIP-1000, co-authored the open post-quantum pull request #592. No ECIP is merged.",
     "zh": "由 0 升为 1：ECIP-1000 列为编辑的 Cody Burns 是开放中的抗量子 PR #592 的作者之一。尚无 ECIP 合并。",
     "source_url": "https://github.com/ethereumclassic/ECIPs/blob/1a34e3df9c30cc7b451eacec12b19712f0bd570e/_specs/ecip-1000.md"
+   },
+   {
+    "date": "2026-12-21",
+    "from": 1,
+    "to": 2,
+    "en": "Raised from 1 to 2: ECIPs pull request #592 was merged on 2026-12-19, adding Draft ECIP-1131, ECIP-1132 and ECIP-1133 for a post-quantum account path. No fork block is scheduled.",
+    "zh": "由 1 升为 2：ECIPs PR #592 于 2026-12-19 合并，加入草案 ECIP-1131、1132、1133，作为抗量子账户路径。还没定分叉区块。",
+    "source_url": "https://github.com/ethereumclassic/ECIPs/blob/937799b9f7ee8199adcd06f833fffcf1ff1814cd/_specs/ecip-1133.md"
    }
   ],
   "thorchain": [

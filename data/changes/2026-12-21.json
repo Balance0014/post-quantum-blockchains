@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-21",
+ "kind": "corrections",
+ "version": "0.7.24",
+ "about": "Facts changed in data on 2026-12-21, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Written by hand, not by the patrol.",
+ "title": {
+  "en": "Ethereum Classic moves to stage 2",
+  "zh": "以太经典升到阶段 2"
+ },
+ "chains": [
+  {
+   "chain": "ethereum-classic",
+   "short": {
+    "en": "stage 1 to 2, ECIPs #592 merged as Draft",
+    "zh": "阶段 1 升为 2，ECIPs #592 以草案合并"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 1 to 2: ECIPs pull request #592 was merged on 2026-12-19, adding Draft ECIP-1131, ECIP-1132 and ECIP-1133 for a post-quantum account path. No fork block is set.",
+     "zh": "阶段 1 升为 2：ECIPs PR #592 于 2026-12-19 合并，加入草案 ECIP-1131、1132、1133，作为抗量子账户路径。还没定分叉区块。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 19 Dec 2026 row for the merge and updated the status of the 3 Dec 2026 row.",
+     "zh": "补上 2026-12-19 合并一行，并更新 2026-12-03 一行的状态。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 19 Dec 2026.",
+     "zh": "现为 2026-12-19。"
+    }
+   ]
+  }
+ ]
+}
