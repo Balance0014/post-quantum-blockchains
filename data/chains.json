@@ -13589,7 +13589,7 @@
      "canton-foundation/cips"
     ]
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-21",
    "extra_sources": [
     {
      "label": "Canton v3.7.5: the JCE crypto provider lists ML-DSA-65; Ed25519 stays the default",
@@ -19637,7 +19637,7 @@
    "code": {
     "repo": "aptos-labs/aptos-core"
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-21",
    "migration": {
     "value": "testnet",
     "en": "AIP-137 lets an account rotate its authentication key to an SLH-DSA key. The feature is on in the testnet and off on mainnet.",
