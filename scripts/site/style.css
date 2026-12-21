@@ -2361,6 +2361,7 @@ html:not([data-app="ready"]) .lp-more{display:none}
 /* phones: a link or button that is a line of its own is a 44px target (running text is exempt: a taller link in a sentence pushes the "）" after it to the next line); where several sit together the rows grow, not the hit areas overlap */
 @media (max-width:640px){
   .facts dd a,.fx-chain,.cn-c,.cmp-s a,.cmp-ex a,.cmp-sum td a,.cmp-sum th a,.lp-c a,.lp-tab .lp-s a,.scale td a:not([href^="#"]){display:inline-flex;align-items:center;min-height:44px}
+  .lp-tab .lp-s a{display:inline-block;box-sizing:border-box;padding-block:12px} /* 0.7.26: a source title that wraps flows as text (as a flex box, its line-break spans stood side by side as columns) */
   .lp-strip h2 a,.sub-l a,.sub-rl a{position:relative} /* the home page keeps its height: a transparent hit area of 44px instead of a taller line */
   .lp-strip h2 a::after,.sub-l a::after,.sub-rl a::after{content:"";position:absolute;left:0;right:0;top:-15px;bottom:-15px}
   .sub-rl{margin-top:calc(var(--sp-1) + 24px)} /* two stacked links with 44px hit areas: the areas must not overlap, or the lower one takes the upper one's touches */

@@ -129,8 +129,8 @@ test.describe('Home', () => {
   test('The latest-progress strip: the three newest timeline events, newest first, each naming its chain, leading to /changes/', async ({ page, phone }) => {
     const li = page.locator('.lp-strip li');
     await expect(li).toHaveCount(3);
-    // on a phone each one is a single line at least 28 px high, and the whole line opens the chain (12-03)
-    if (phone) for (const h of await li.evaluateAll((ls) => ls.map((l) => l.getBoundingClientRect().height))) { expect(h).toBeGreaterThanOrEqual(28); expect(h).toBeLessThan(40); }
+    // on a phone each one is a single line, 44 px high since 0.7.26 (a finger's target; 28 px before), and the whole line opens the chain (12-03)
+    if (phone) for (const h of await li.evaluateAll((ls) => ls.map((l) => l.getBoundingClientRect().height))) { expect(h).toBeGreaterThanOrEqual(43.5); expect(h).toBeLessThan(56); }
     if (phone) { const r = await li.first().boundingBox(); expect(await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y).closest('.lps-c'), [r.x + r.width - 8, r.y + r.height / 2])).toBe(true); }
     const ev = await page.evaluate(() => window.PQ.recent3.map((e) => e.date));
     expect(ev).toEqual([...ev].sort().reverse());

@@ -3512,7 +3512,7 @@ const arcLink = (a) => (a ? ` <a class="arc" href="${esc(a.u)}" target="_blank" 
 const srcShort = (u, brief) => {
   const zh = lang === "zh", st = titleOk(D.srcT && D.srcT[u]);
   /* 0.7.26: a page's real title where we have it (data/source-titles.json); a brief link keeps the name from its address, so two pages of one site stay apart */
-  if (st && !brief) { const h = host(u); return zh ? `${h}「${st}\u2060」` : `${h}: ${st}`; } /* the word joiner keeps 」 on the line of the title's last word */
+  if (st && !brief) { const h = host(u); return zh ? `${h}\u200b「${st}\u2060」` : `${h}: ${st}`; } /* the word joiner keeps 」 on the line of the title's last word; the zero-width space lets a narrow column break before 「 (never inside the site name: "github" / ".com", 0.7.26) */
   try {
     const x = new URL(u), seg = x.pathname.split("/").filter(Boolean).map(decodeURIComponent);
     if (host(u) === "github.com" && seg.length >= 2) {
