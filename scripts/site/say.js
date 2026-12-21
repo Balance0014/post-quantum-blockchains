@@ -424,8 +424,8 @@ ${date(f.d)}`), fig: logo(), t: z(`${date(f.d)}这次更新改了哪些记录，
       t: z(`${f.n} 已移出本站，原因和出处写在页面上。`, `${f.n} was removed from this site. The page gives the reason and the source.`), q: z("原因和出处：", "The reason and the source:") }),
     /* 0.7.27: the answer pages (build_site.answer_pages), each with the counts it answers with */
     "quantum-resistant-blockchains": (f) => ({ tone: "v", h: z(`[${f.u} 条]区块链\n主网能用抗量子签名`, `[${f.u} blockchains] offer post-quantum signatures on mainnet`),
-      sub: z(`本站跟踪 ${f.n} 条：${f.d} 条默认，${f.o} 条自选`, `Of the ${f.n} we track: ${f.d} by default, ${f.o} opt-in`), fig: f.ids && f.ids.length ? { k: "grid", ids: f.ids } : logo(),
-      t: z(`抗量子区块链有哪些？本站跟踪的 ${f.n} 条里，${f.u} 条的主网能用抗量子签名：${f.d} 条默认，${f.o} 条自选。`, `Which cryptocurrencies are quantum-resistant? ${f.u} of the ${f.n} blockchains we track offer post-quantum signatures on mainnet: ${f.d} by default, ${f.o} opt-in.`),
+      sub: z(`本站跟踪 ${f.n} 条：${f.d} 条默认，${f.o} 条自选`, `Of the ${f.n} we track: ${f.d} by default, ${f.o} as an option`), fig: f.ids && f.ids.length ? { k: "grid", ids: f.ids } : logo(),
+      t: z(`抗量子区块链有哪些？本站跟踪的 ${f.n} 条里，${f.u} 条的主网能用抗量子签名：${f.d} 条默认，${f.o} 条自选。`, `Which cryptocurrencies are quantum-resistant? ${f.u} of the ${f.n} blockchains we track offer post-quantum signatures on mainnet: ${f.d} by default, ${f.o} as an option.),
       q: z("是哪几条、出处在哪：", "Which ones, with sources:") }),
     "ml-dsa": (f) => ({ tone: "v", h: z(`[${f.n} 条]区块链\n用或提议 ML-DSA 签名`, `[${f.n} blockchains] use or propose ML-DSA signatures`),
       sub: z(`其中 ${f.m} 条的主网今天能用抗量子签名`, `On ${f.m} of them, post-quantum signatures are live on mainnet`), fig: f.ids && f.ids.length ? { k: "grid", ids: f.ids } : logo(),
