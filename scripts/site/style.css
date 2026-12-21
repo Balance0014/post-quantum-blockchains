@@ -493,7 +493,7 @@ table.ledger{width:100%;border-collapse:separate;border-spacing:0;font-size:var(
 .yl{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;align-content:flex-start}
 /* by-year chart: the bar's count above it, the year and the running total under it; each year's chains fold below */
 .mc .yv{flex:none;font:600 11px/1.5 var(--f-mono);color:var(--ink-2);text-align:center;white-space:nowrap}
-@media (max-width:640px){.mc .yv{font-size:11px;letter-spacing:-.03em}#fig-months .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#fig-months .seg button{white-space:normal;line-height:1.2}} /* B12: legible counts; the three ranges side by side, wrapped, none cut */
+@media (max-width:640px){.mc .yv{font-size:11px;letter-spacing:-.03em}#fig-months .seg{display:flex;flex-wrap:wrap;width:auto}#fig-months .seg button{flex:1 0 auto}} /* B12: legible counts; each range on one line, the row wrapping where they do not fit, none cut */
 .yx span{flex-direction:column;align-items:center;gap:2px}
 .yx b{font-weight:500;color:var(--ink-2)}
 .rc{display:inline-flex;align-items:center;gap:var(--sp-2);max-width:100%;padding:3px 10px 3px 3px;border-radius:var(--r-full);background:var(--sc);color:var(--si);text-decoration:none;font-size:var(--t-sm);font-weight:600;line-height:1.25;transition:box-shadow var(--ease)}

@@ -81,7 +81,7 @@ const zhKeep = (h) => window.PQ.lang !== "zh" ? h : h.split(ZH_KEEP_SKIP).map((x
     .replace(HYPHENATED, (_, pre, w) => pre + (w.length > 24 || w === t.trim() ? w : `<span class="nb-w">${w}</span>`))
     /* a source title's closing 」 (srcShort() puts a word joiner before it) stays on the line of the title's last word: Chrome broke
        between them where the line was a few pixels short (0.7.26) */
-    .replace(/((?:<span class="nb-w">[^<]*<\/span>)?[^\s\u2060<>"]{0,24})\u2060([」』）])/g, (m, w, p) => w ? `<span class="nb-w">${w}${p}</span>` : m)
+    .replace(/([^\s\u2060<>"&;]{1,2})\u2060([」』）])/g, '<span class="nb-w">$1$2</span>') /* only its last two letters: a whole long word held in one piece ran past a phone at large text */
     /* a range of two such dates stays one piece: WebKit breaks after the 「至」 when the second date is a span of its own */
     .replace(/<span class="nb-w">([\d-]+)<\/span> 至 <span class="nb-w">([\d-]+)<\/span>/g, '<span class="nb-w">$1\u00a0至\u00a0$2</span>')
     .replace(new RegExp(`([\\d%]) (?=[${ZH_CJK}])`, "g"), "$1\u00a0").replace(new RegExp(`([${ZH_CJK}]) (?=\\d)`, "g"), "$1\u00a0").replace(/ ·(?= )/g, "\u00a0·")).join("")
