@@ -4,7 +4,7 @@
 // without a line changed here.
 //  (a) every filter row shown: every chain (listed, and pending listing where it carries the field) is in at least one option; a row that is
 //      not marked "counts in each it uses" puts each chain in exactly one, so its options add up to the total; the two marked rows say so
-//      next to the label and in the "?" text;
+//      in the "?" text; an option with no chip because it repeats another row (F_DROP, 0.7.25) is the only place a chain may be left out;
 //  (b) no option with no chain is drawn, except the network-status states (a chain can reach one any day);
 //  (c) every chain, listed or pending listing, is found by its name, its Chinese name and its ticker in the table's search box and in the header finder;
 //  (d) the old addresses (fam=mldsa, netw=testnet) still open a filter; RAQ is reachable from "Not selected by NIST" and "Multivariate".
@@ -27,8 +27,10 @@ test.describe('Filters and search: partitions, empty options, words', () => {
         // the options as drawn (a zero option is not drawn, so a chain can only be in the ones drawn or in none)
         const vals = [...document.querySelectorAll(`.fbtn[data-k="${k}"]:not([data-v=""])`)].map((b) => (k === 'stage' ? +b.dataset.v : b.dataset.v));
         const n = (c) => vals.filter((v) => f.test(c, v)).length;
-        const none = pool.filter((c) => n(c) === 0).map((c) => c.id);
-        const sum = pool.reduce((a, c) => a + n(c), 0);
+        // 0.7.25: an option that repeats another row has no chip (F_DROP); its chains are the only ones a row may leave out
+        const drop = (F_DROP[k] || []).filter((v) => !vals.includes(v)), inDrop = (c) => drop.some((v) => f.test(c, v));
+        const none = pool.filter((c) => n(c) === 0 && !inDrop(c)).map((c) => c.id);
+        const sum = pool.reduce((a, c) => a + n(c) + (multi ? 0 : drop.filter((v) => f.test(c, v)).length), 0);
         const row = document.querySelector(`.fbtn[data-k="${k}"]`).closest('.frow');
         const note = row.querySelector('.lab-m'), tip = row.querySelector('.lab .term.i').dataset.def;
         out.push({ k, multi, none, sum, total: pool.length, twice: pool.filter((c) => n(c) > 1).map((c) => c.id), note: note ? note.textContent.trim() : '', tipNote: /counts? (in|under) both|各算一次/.test(tip), watchRow: W_KEYS.includes(k) });
@@ -39,11 +41,10 @@ test.describe('Filters and search: partitions, empty options, words', () => {
     expect(r.keys).not.toContain('netw');
     for (const o of r.out) {
       expect(o.none, `${o.k}: chains in no option`).toEqual([]);
+      expect(o.note, `${o.k}: no second line under the label (0.7.25: the ? text says it), so every label is one line`).toBe('');
       if (o.multi) {
-        expect(o.note, `${o.k}: note next to the label`).not.toBe('');
         expect(o.tipNote, `${o.k}: note in the ? text`).toBe(true);
       } else {
-        expect(o.note, `${o.k}: a one-option-per-chain row has no note`).toBe('');
         expect(o.twice, `${o.k}: chains in two options`).toEqual([]);
         expect(o.sum, `${o.k}: options add up to the total`).toBe(o.total);
       }
@@ -58,6 +59,9 @@ test.describe('Filters and search: partitions, empty options, words', () => {
     // the network-status row keeps its empty states, greyed
     const netOpts = await page.evaluate(() => [...document.querySelectorAll('.fbtn[data-k="net"]:not([data-v=""])')].map((b) => b.dataset.v));
     expect(netOpts).toEqual(['ok', 'quiet', 'stalled', 'unknown', 'old']);
+    // 0.7.25: a state no chain is in today is hidden (kept in the page, so an address that chooses it still shows it)
+    const shownZero = await page.evaluate(() => [...document.querySelectorAll('.fbtn[data-k]:not([data-v=""]):not([hidden])')].filter((b) => b.dataset.k !== 'stage' && D.chains.filter((c) => F[b.dataset.k].test(c, b.dataset.v)).length === 0 && b.getAttribute('aria-pressed') !== 'true').map((b) => `${b.dataset.k}=${b.dataset.v}`));
+    expect(shownZero).toEqual([]);
   });
 
   test('(d) old addresses keep working; RAQ is reachable from the NIST status and the family', async ({ page, u, lang }) => {
@@ -74,11 +78,15 @@ test.describe('Filters and search: partitions, empty options, words', () => {
     await page.goto(u('') + '#chains?mig=planned&stage=5');
     await expect(page.locator('#tbody tr.none')).toContainText(lang === 'zh' ? '下方待收录名单有 1 条' : '1 pending listing below');
     await expect(page.locator('#tbody tr.none a[data-gowatch]')).toHaveCount(1);
-    // the option's own count shows the pending-listing chain in a lighter "+1"
+    // 0.7.25: a chip shows one number, the rated chains it lists; no unexplained "+1" beside it, and no chip that lists no rated chain
     await page.goto(u(''));
-    await expect(page.locator('.fbtn[data-k="stage"] .nw')).toHaveCount(0);
-    const nw = await page.evaluate(() => document.querySelector('.fbtn[data-k="mig"][data-v="planned"] .nw').textContent);
-    expect(nw).toBe('+1');
+    await expect(page.locator('.fbtn .nw')).toHaveCount(0);
+    const plus = await page.evaluate(() => [...document.querySelectorAll('.fbtn[data-k]')].filter((b) => /\+\d/.test(b.textContent)).map((b) => b.textContent));
+    expect(plus).toEqual([]);
+    await expect(page.locator('.fbtn[data-k="cat"][data-v="pre_mainnet"]')).toBeHidden();
+    // an address that chooses such an option still shows its chip, pressed
+    await page.goto(u('') + '#chains?cat=pre_mainnet');
+    await expect(page.locator('.fbtn[data-k="cat"][data-v="pre_mainnet"]')).toHaveAttribute('aria-pressed', 'true');
   });
 
   test('one status vocabulary: Raqcoin\'s page and a row say the NIST-track words, never the retired "not a NIST or IETF standard"', async ({ page, u, lang }) => {
@@ -132,7 +140,8 @@ test.describe('Filters and search: partitions, empty options, words', () => {
     await expect(page.locator('#watchlist')).toContainText(/qan/i);
     await page.locator('#q').fill('ASE');
     await expect(page.locator('#watchlist')).toContainText(/asentum/i);
-    await expect(page.locator('#count')).toContainText(lang === 'zh' ? '待收录名单' : 'pending listing');
+    // 0.7.25: the count line counts the listed chains only; the chains pending listing are counted in their own block
+    await expect(page.locator('#count')).not.toContainText(lang === 'zh' ? '待收录名单' : 'pending listing');
   });
 
   test('phone width: the option counts and the notes do not scroll the page sideways', async ({ page, phone }) => {

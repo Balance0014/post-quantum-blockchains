@@ -2,6 +2,14 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.25 — December 21, 2026
+
+- One look and one behaviour for every control. On a desktop, every list, search box and "On this page" menu opens the site's own menu (keys, search, groups) instead of the browser's grey one; a phone keeps its own picker. Every expand/collapse is one component with one chevron. One title size, one back link and one date line on every page; the 404 page has the site's header and footer.
+- Signature chart: a dot's details open beside the dot on a desktop and as a sheet from the bottom on a phone; overlapping dots are pulled apart within their own value. Milestones marks where its axis changes from years to months; the attention readout sits above the plot.
+- Home filters: no "+N" counts and no empty options; "More filters" opens over the table instead of pushing it down; options that only repeated Stage or Category are gone (old links still open the same chains); "Other / L2" names what that option holds. Back after a filter no longer shows a half-counted title.
+- Wording checked by native readers of both languages: share texts say exactly what the page says (Ethereum's parameter sets in proposals, Bitcoin's proposal, Raqcoin), one name for each stage and term.
+- Sharing: the designer pages are in the sitemap; the home image and preview text give the same figure; share images use the page's stage names; page titles drop the site-name tail so they fit a search result.
+
 ## 0.7.24 — December 20, 2026
 
 - Internet Computer: a new timeline row for 14 Dec 2026. NNS proposal 145697 moved subnet io67a to a replica whose node-to-node TLS prefers the hybrid X25519MLKEM768 (ML-KEM) key exchange. Node certificates stay Ed25519; key exchange is not a signature, so the stage stays 1.

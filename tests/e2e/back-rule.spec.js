@@ -141,11 +141,14 @@ for (const pg of PAGES) {
 test('Back rule: a link to another section is an ordinary step and returns to where it was tapped', async ({ page, u }) => {
   await page.goto(u('method/'));
   await page.goto(u('about/'));
+  // the contents: links on a wide screen; at 640 px and below (0.7.25) the same contents as an "On this page" picker
   const toc = page.locator('a[href="#review"]').first();
-  await toc.scrollIntoViewIfNeeded();
+  const pick = !(await toc.isVisible());
+  const ctl = pick ? page.locator('select.tocsel').first() : toc;
+  await ctl.scrollIntoViewIfNeeded();
   await page.waitForTimeout(400);
   const y0 = await page.evaluate(() => scrollY);
-  await toc.click();
+  if (pick) await ctl.selectOption('review'); else await toc.click();
   await expect.poll(() => hash(page)).toBe('#review');
   await page.goBack();
   await expect.poll(() => hash(page)).toBe('');
@@ -193,15 +196,27 @@ test.describe('Overlays on a phone', () => {
     await sheet.locator('.fs-x').click();
     await expect(sheet).not.toHaveClass(/open/);
     await page.waitForTimeout(300);
-    // choices made inside it: one entry, the address says them, Back undoes them
+    // choices made inside it: one entry, the address says them; Back closes the sheet and keeps them (0.7.25), Back again undoes them
     await page.locator('#fopen').click();
     await sheet.locator('.fbtn[data-k="cat"]:not([data-v=""])').first().click();
     await sheet.locator('.fbtn[data-k="stage"]:not([data-v=""]):not([aria-disabled="true"])').first().click();
     const chosen = page.url();
     expect(hash(page)).toContain('cat=');
-    await sheet.locator('.fs-done').click();
+    await page.goBack();
     await expect(sheet).not.toHaveClass(/open/);
     await expect.poll(() => page.url()).toBe(chosen);
+    await expect(page.locator('#fopen .fon')).toHaveText('2');
+    await page.waitForTimeout(300);
+    await page.goBack();
+    await expect.poll(() => hash(page)).not.toContain('cat=');
+    expect(pathOf(page)).toBe(from);
+    // the same with its "Show N" button
+    await page.locator('#fopen').click();
+    await sheet.locator('.fbtn[data-k="cat"]:not([data-v=""])').first().click();
+    const chosen2 = page.url();
+    await sheet.locator('.fs-done').click();
+    await expect(sheet).not.toHaveClass(/open/);
+    await expect.poll(() => page.url()).toBe(chosen2);
     await page.waitForTimeout(300);
     await page.goBack();
     await expect.poll(() => hash(page)).not.toContain('cat=');

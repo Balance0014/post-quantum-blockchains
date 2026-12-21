@@ -47,7 +47,7 @@ COV_EN = {
     'validators': 'Validators only', 'testnet': 'Testnet only', 'none': 'None yet',
 }
 COV_ZH = {
-    'default': '主网默认', 'optin': '主网可用', 'contract': '仅合约钱包',
+    'default': '主网默认', 'optin': '主网可选', 'contract': '仅合约钱包',
     'validators': '仅验证节点', 'testnet': '仅测试网', 'none': '尚无',
 }
 AG_EN = {'yes': 'Supported', 'fork': 'Requires a protocol upgrade', 'unknown': 'Not stated'}
@@ -218,18 +218,16 @@ class ScenarioSample(unittest.TestCase):
                     faults.append(f'{cid}: Chinese home page does not name the chain')
         self.assertEqual(faults, [], '\n'.join(faults))
 
-    def test_sitemap_split_keeps_designers_out_of_the_main_file(self):
+    def test_sitemap_holds_the_designers_pages(self):
         main = (self.site / 'sitemap.xml').read_text(encoding='utf-8')
-        designers = (self.site / 'sitemap-designers.xml').read_text(encoding='utf-8')
         self.assertNotIn('<sitemapindex', main)
-        self.assertNotIn('/designers/', main)
-        self.assertIn('/designers/', designers)
+        self.assertIn('/designers/', main)
+        self.assertFalse((self.site / 'sitemap-designers.xml').exists())
         robots = (self.site / 'robots.txt').read_text(encoding='utf-8')
         self.assertIn('Sitemap:', robots)
-        self.assertNotIn('sitemap-designers', robots)
         n_main = len(re.findall(r'<loc>', main))
         self.assertGreater(n_main, 200)
-        self.assertLess(n_main, 400)
+        self.assertLess(n_main, 1500)  # 0.7.25: ~1,020 with the designers pages (about 360 people, each in two languages)
 
 
 if __name__ == '__main__':

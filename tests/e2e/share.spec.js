@@ -282,7 +282,7 @@ const sampleByType = (paths) => {
   return [...seen.values()];
 };
 const sitemapPaths = async (request, lang) => {
-  const xml = (await (await request.get('sitemap.xml')).text()) + (await (await request.get('sitemap-designers.xml')).text());
+  const xml = await (await request.get('sitemap.xml')).text();
   return [...xml.matchAll(/<loc>[^<]*?\/post-quantum-blockchains\/([^<]*)<\/loc>/g)].map((m) => m[1])
     .filter((p) => (lang === 'zh') === p.startsWith('zh/') || (lang === 'zh' && p === 'zh/'));
 };
@@ -693,7 +693,10 @@ test(`The facts behind a page's image and behind its text are identical on every
     for (const [k, v, slug] of sampleViews) {
       await page.goto('about:blank');
       await page.goto(`${pre}#chains?${k}=${encodeURIComponent(v)}`);
-      const o = await page.evaluate(() => { const t = tableShareOpts(); return { say: t.say, url: t.url }; });
+      const o = await page.evaluate(() => { const t = tableShareOpts(); return { say: t.say, url: t.url, on: KEYS.filter((k) => state[k] != null).map((k) => `${k}=${state[k]}`) }; });
+      // a retired filter (0.7.25: availability, native and testnet-only paths, "n/a" audits, no scheme) still has its /view/ page so
+      // old links do not break, but the home reads it as today's filter or drops it: that page is not the list's Share any more
+      if (o.on.join('&') !== `${k}=${v}`) continue;
       const h = await (await request.get(`${pre}view/${slug}/`)).text(), i = h.indexOf('"sf":'); let d = 0, j = h.indexOf('{', i); const k0 = j;
       for (; j < h.length; j++) { if (h[j] === '{') d++; else if (h[j] === '}' && --d === 0) break; }
       const said = await page.evaluate((sf) => PQSay.of(sf).post, JSON.parse(h.slice(k0, j + 1)));

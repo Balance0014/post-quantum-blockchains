@@ -15,12 +15,13 @@ test('The milestones and the chart Share texts agree with the data, in both lang
   const texts = async (path) => { await page.goto(u(path)); return page.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-t]')].map((e) => [(e.closest('[id]') || {}).id, e.getAttribute('data-t')]))); };
   const ms = await texts('milestones/'), home = await texts('');
   const first = (t) => t.split('\n')[0];
-  // the milestones page and its first chart: the same two numbers
-  for (const id of ['sh-page', 'sh-fig-since']) {
-    const t = first(ms[id]);
-    expect(t, id).toContain(String(live.length)); expect(t, id).toContain(String(inYear));
-    expect(t, id).not.toMatch(zh ? /谁最晚/ : /who is last/);
-  }
+  // the milestones page carries its conclusion (the live count, the same number its image leads with) and the first chain's year;
+  // since 0.7.25 it no longer says "this year" (one paragraph, not two). The first chart keeps both numbers.
+  const firstYear = String(y0);
+  expect(first(ms['sh-page']), 'sh-page').toContain(String(live.length));
+  expect(ms['sh-page'], 'sh-page').toContain(firstYear);
+  expect(first(ms['sh-fig-since']), 'sh-fig-since').toContain(String(live.length)); expect(first(ms['sh-fig-since']), 'sh-fig-since').toContain(String(inYear));
+  for (const id of ['sh-page', 'sh-fig-since']) expect(first(ms[id]), id).not.toMatch(zh ? /谁最晚/ : /who is last/);
   expect(ms['sh-fig-since']).toContain(String(year));
   // the longest-running chain and its full years
   expect(first(ms['sh-fig-run'])).toContain(`${runYears}`);

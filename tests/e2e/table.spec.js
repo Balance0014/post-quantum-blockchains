@@ -127,7 +127,7 @@ test.describe('Chains table: sorting', () => {
 // the filter groups in the sheet, each checked in its own test so they run in parallel and each stays far from the time
 // limit (12-10: one test for all 55 options took 8.4 min in WebKit on the CI machine). The first test fails if the page has a
 // group this list lacks, so no option goes unchecked.
-const FILTER_GROUPS = ['cat', 'stage', 'cons', 'ss', 'cov', 'fam', 'mig', 'audit', 'agility', 'net', 'issue'];
+const FILTER_GROUPS = ['cat', 'stage', 'cons', 'ss', 'fam', 'mig', 'audit', 'agility', 'net', 'issue']; // 0.7.25: no availability row
 async function openFilters(page, u) {
   await go(page, u);
   if (await page.locator('#fopen').isVisible()) await page.locator('#fopen').click(); // phones: the filters open in a sheet
@@ -135,8 +135,10 @@ async function openFilters(page, u) {
 }
 // every option of one group alone and with one other: chip counts, the shown count and the rows agree with the data
 async function checkGroup(page, group, bad) {
-  const chips = await page.locator(`#fsheet .fbtn[data-k="${group}"]`).evaluateAll((b) => b.filter((x) => x.dataset.v !== '').map((x) => [x.dataset.k, x.dataset.v]));
-  const chip = (k, v) => page.locator(`#fsheet .fbtn[data-k="${k}"][data-v="${v}"]`);
+  const chips = await page.locator(`#fsheet .fbtn[data-k="${group}"]`).evaluateAll((b) => b.filter((x) => x.dataset.v !== '' && !x.hidden).map((x) => [x.dataset.k, x.dataset.v]));
+  /* a desktop's "More filters" panel closes when a chip outside it is pressed (0.7.25): open it again before pressing one inside */
+  const chip = (k, v) => { const l = page.locator(`#fsheet .fbtn[data-k="${k}"][data-v="${v}"]`); return { locator: (s) => l.locator(s), getAttribute: (a) => l.getAttribute(a),
+    click: async () => { await page.locator('#fsheet details.moref').evaluate((d) => { d.open = true; }); await l.click(); } }; };
   for (const [k, v] of chips) {
     const n = +(await chip(k, v).locator('.n').textContent());
     if (await chip(k, v).getAttribute('aria-disabled') === 'true') { if (n !== 0) bad.push(`${k}=${v} greyed with ${n}`); continue; }
@@ -145,7 +147,7 @@ async function checkGroup(page, group, bad) {
     if (PRED[k]) { const want = await matchIds(page, { [k]: v }); if (want.length !== n) bad.push(`${k}=${v}: data has ${want.length}, chip says ${n}`); }
     if (k === 'stage' && RAW.filter((c) => c.stage === +v).length !== n) bad.push(`stage=${v}: data/chains.json has ${RAW.filter((c) => c.stage === +v).length}, chip says ${n}`);
     // one other filter: the first option of another group that still has chains
-    const other = await page.locator(`#fsheet .fbtn[data-k]:not([data-k="${k}"]):not([data-v=""]):not([aria-disabled="true"])`).evaluateAll((b) => b.map((x) => [x.dataset.k, x.dataset.v, +x.querySelector('.n').textContent]).find((x) => x[2] > 0));
+    const other = await page.locator(`#fsheet .fbtn[data-k]:not([data-k="${k}"]):not([data-v=""]):not([aria-disabled="true"]):not([hidden])`).evaluateAll((b) => b.map((x) => [x.dataset.k, x.dataset.v, +x.querySelector('.n').textContent]).find((x) => x[2] > 0));
     if (other) {
       await chip(other[0], other[1]).click();
       if (await shown(page) !== other[2]) bad.push(`${k}=${v} + ${other[0]}=${other[1]}: chip said ${other[2]}, table shows ${await shown(page)}`);
@@ -222,7 +224,7 @@ test.describe('Chains table: filters', () => {
     await go(page, u);
     if (await page.locator('#fopen').isVisible()) { await page.locator('#fopen').click(); await expect(page.locator('#fsheet')).toHaveClass(/open/); await page.waitForTimeout(400); } // the sheet slides in
     await page.locator('#fsheet details.moref').evaluate((d) => { d.open = true; });
-    const z = page.locator('#fsheet .fbtn[aria-disabled="true"]').first();
+    const z = page.locator('#fsheet .fbtn[aria-disabled="true"]:not([hidden])').first();
     test.skip(!(await z.count()), 'every option has chains today');
     await expect(z.locator('.n')).toHaveText('0');
     await z.evaluate((b) => b.scrollIntoView({ block: 'center' }));
@@ -240,11 +242,11 @@ test.describe('Chains table: filters', () => {
     await go(page, u);
     if (await page.locator('#fopen').isVisible()) await page.locator('#fopen').click();
     const row = page.locator('#fsheet .fbtn[data-k="cons"]');
-    const opts = await row.evaluateAll((b) => b.map((x) => [x.dataset.v, x.textContent.replace(/\d+$/, '').trim(), +x.querySelector('.n').textContent]));
+    const opts = await row.evaluateAll((b) => b.map((x) => [x.dataset.v, x.textContent.slice(0, x.textContent.length - x.querySelector('.n').textContent.length).trim(), +x.querySelector('.n').textContent]));
     expect(opts[0][0], 'All first').toBe('');
     expect(opts[0][2]).toBe(TOTAL);
     expect(opts[opts.length - 1][0], 'Other last').toBe('other');
-    expect(opts[opts.length - 1][1]).toBe(lang === 'zh' ? '其他' : 'Other');
+    expect(opts[opts.length - 1][1]).toBe(lang === 'zh' ? '其他 / 二层' : 'Other / L2'); // 0.7.25: the layer 2s are in it, so it says so
     const main = opts.slice(1, -1);
     // the kinds with 5 or more chains get their own option (consMain() in app.js): most chains first, a tie in key order. The
     // counts move with the data (0.7.7: Kaia to PoA, MemeCore to DPoS made DPoS 7 and BFT, PoA, Rollup 6 each), so the test
@@ -259,7 +261,10 @@ test.describe('Chains table: filters', () => {
     // the row's ? names what Other holds, and the Other chip's own tip lists each kind with its meaning
     await expect(page.locator('#fsheet .frow:has(.fbtn[data-k="cons"]) .lab .term[data-def]')).toHaveAttribute('data-def', /Hybrid|混合/);
     const ot = await page.locator('#fsheet .fbtn[data-k="cons"][data-v="other"]').getAttribute('data-tip');
-    expect(ot.split('\n').length, 'Other lists each rarer kind on its own line').toBeGreaterThanOrEqual(3); // 12-18: PoA has its own option again, so three rarer kinds remain
+    // 0.7.25: two lines, one per group: the rarer mechanisms by name, then the layer 2s with what a rollup is
+    expect(ot.split('\n').length, 'Other / L2 names its two groups').toBe(2);
+    expect(ot).toMatch(/Hybrid|混合/);
+    expect(ot.split('\n')[1]).toMatch(/rollup|Rollup/);
     for (const [v, , n] of opts) {
       await page.locator(`#fsheet .fbtn[data-k="cons"][data-v="${v}"]`).click();
       expect(await shown(page), `cons=${v || 'all'}`).toBe(n);

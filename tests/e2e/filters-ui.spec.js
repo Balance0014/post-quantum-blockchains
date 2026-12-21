@@ -1,0 +1,155 @@
+// 0.7.25 (走查A, second batch): the home filters and a chain page's contents as a desktop (mouse, keyboard) and a phone (fingers) each
+// expect them. One test per class of fault found in the walkthrough:
+//  - a chip clicked with the mouse looked chosen after it was let go; the rows' chips started at different places;
+//  - "More filters" opened 850 px of rows that pushed the results down, and a "Show N chains" button landed on that wall;
+//  - 200+ title="" bubbles in the system's grey beside the site's own tips;
+//  - a chain's card covered the names of the rows under it;
+//  - a chain page's contents never said where the reader was, and left out "For holders";
+//  - Back during the count's roll left a half-way number ("16 of 97") over the full list;
+//  - the filter decisions of 0.7.25 (no availability row, no options that repeat another row, "Other / L2", old links mapped);
+//  - the phone's filter sheet: Back closes it and keeps what was chosen in it (back-rule.spec.js).
+const { test, expect } = require('./helpers');
+
+const away = (page) => page.mouse.move(2, 400);
+
+test.describe('Home filters: look, place and behaviour', () => {
+  test.beforeEach(async ({ page, u }) => {
+    await page.goto(u(''));
+    await expect(page.locator('#tbody tr.row').first()).toBeAttached();
+  });
+
+  test('a chip pressed and let go with the mouse looks like the chips beside it; every row\'s chips start at one place', async ({ page, phone }) => {
+    test.skip(phone, 'a mouse and a desktop row of filters');
+    const chip = page.locator('#fsheet .fbtn[data-k="cat"][data-v="native"]'), other = page.locator('#fsheet .fbtn[data-k="cat"][data-v="needs_upgrade"]');
+    await chip.scrollIntoViewIfNeeded();
+    await chip.click();
+    await expect(chip).toHaveAttribute('aria-pressed', 'true');
+    await chip.click();
+    await expect(chip).toHaveAttribute('aria-pressed', 'false');
+    await away(page);
+    await page.waitForTimeout(400); /* the chip's colours ease for 200 ms */
+    const look = (l) => l.evaluate((b) => { const s = getComputedStyle(b); return [s.backgroundColor, s.borderTopColor, s.color, s.outlineStyle === 'none' ? 'none' : s.outlineColor + ' ' + s.outlineWidth]; });
+    expect(await look(chip)).toEqual(await look(other));
+    // the ring is the keyboard's alone (:focus-visible): a mouse press leaves none
+    expect(await chip.evaluate((b) => b.matches(':focus-visible'))).toBe(false);
+    const xs = await page.evaluate(() => [...document.querySelectorAll('#fsheet .fs-b > .filters > .frow')].map((r) => Math.round(r.querySelector('.fopts').getBoundingClientRect().left)));
+    expect(xs.length).toBeGreaterThan(2);
+    expect(new Set(xs).size, `chips start at ${xs}`).toBe(1);
+  });
+
+  test('desktop: "More filters" opens over the table without moving it; its summary names what is set; Escape or a press outside closes it', async ({ page, phone }) => {
+    test.skip(phone, 'on a phone it is a section of the filter sheet');
+    const d = page.locator('#chains .moref'), sum = d.locator('summary'), tb = page.locator('.tablebox');
+    await sum.scrollIntoViewIfNeeded();
+    const y0 = (await tb.boundingBox()).y;
+    await sum.click();
+    await expect(d).toHaveAttribute('open', '');
+    expect(Math.abs((await tb.boundingBox()).y - y0), 'the table did not move').toBeLessThan(2);
+    const panel = d.locator(':scope > .filters');
+    expect(await panel.evaluate((e) => getComputedStyle(e).position)).toBe('absolute');
+    const opt = panel.locator('.fbtn[data-k="audit"][data-v="none_found"]');
+    await opt.click();
+    await expect(opt).toHaveAttribute('aria-pressed', 'true');
+    await expect(d, 'a choice keeps the panel open').toHaveAttribute('open', '');
+    await expect(page.locator('#moresum')).toHaveText(await page.evaluate(() => L('audit').none_found));
+    await opt.focus();
+    await page.keyboard.press('Escape');
+    await expect(d).not.toHaveAttribute('open', '');
+    await expect(sum).toBeFocused();
+    await sum.click();
+    await expect(d).toHaveAttribute('open', '');
+    await page.locator('#chains-h').click();
+    await expect(d).not.toHaveAttribute('open', '');
+    // opened by a link that sets one of its filters, it stays closed: the results come first
+    await page.goto(page.url().split('#')[0] + '#chains?agility=yes');
+    await page.reload();
+    await expect(page.locator('#chains .moref')).not.toHaveAttribute('open', '');
+  });
+
+  test('a "Show N chains in the table" button lands on the rows, not on the filters', async ({ page, phone }) => {
+    const b = page.locator('button.qcta:not([disabled])').first();
+    test.skip(!(await b.count()), 'no such button today');
+    if (!phone) { const s = page.locator('#chains .moref summary'); await s.scrollIntoViewIfNeeded(); await s.click(); }
+    if (!(await b.isVisible())) { const f = page.locator('.qcta').first().locator('xpath=ancestor::*[contains(@class,"mf")][1]').locator('.mf-b').first(); if (await f.count()) await f.click(); }
+    test.skip(!(await b.isVisible()), 'folded on this screen');
+    await b.scrollIntoViewIfNeeded();
+    await b.click();
+    await expect(page.locator('#tbody tr.row').first()).toBeInViewport({ timeout: 4000 });
+    await expect(page.locator('#chains .moref')).not.toHaveAttribute('open', '');
+  });
+
+  test('desktop: a chain\'s card starts past the names column, so the names under it stay readable', async ({ page, phone }) => {
+    test.skip(phone, 'no card on a touch screen');
+    const nm = page.locator('#tbody tr.row a.nm').nth(1);
+    await nm.scrollIntoViewIfNeeded();
+    await away(page);
+    await nm.hover();
+    await expect(page.locator('#pop.hc')).toBeVisible();
+    const [left, right] = await page.evaluate(() => [document.getElementById('pop').getBoundingClientRect().left, document.querySelector('#tbody tr.row td.c-chain').getBoundingClientRect().right]);
+    expect(left).toBeGreaterThanOrEqual(right);
+  });
+
+  test('the stage chart says whose count it is (the top N), as the table\'s stage chips count every chain', async ({ page }) => {
+    const [tag, want] = await page.evaluate(() => [(document.querySelector('#fig-stages .sr-hd') || {}).textContent, L('f_top')]);
+    expect(tag.replace(/\s+/g, ' ')).toBe(want.replace(/\s+/g, ' '));
+  });
+
+  test('Back right after a filter: the count is the list\'s, never a number left half-way', async ({ page }) => {
+    await page.evaluate(() => { document.querySelector('.fbtn[data-k="cat"][data-v="native"]').click(); history.back(); });
+    await expect.poll(() => page.evaluate(() => location.hash)).not.toContain('cat=');
+    await page.waitForTimeout(400);
+    const c = await page.evaluate(() => { const e = document.getElementById('count'); return { rolling: e.classList.contains('rolling'), roll: e.dataset.roll || '', text: e.textContent, want: L('shown')(D.chains.length, D.chains.length) }; });
+    expect(c.rolling).toBe(false);
+    expect(c.roll).toBe('');
+    expect(c.text).toBe(c.want);
+  });
+
+  test('0.7.25 filter choices: no availability row, no option that repeats another row, "Other / L2", old links still open the same chains', async ({ page, u, lang }) => {
+    await expect(page.locator('.fbtn[data-k="cov"]')).toHaveCount(0);
+    for (const [k, v] of [['mig', 'native'], ['mig', 'testnet'], ['audit', 'na'], ['ss', 'none']]) await expect(page.locator(`.fbtn[data-k="${k}"][data-v="${v}"]`), `${k}=${v}`).toHaveCount(0);
+    const other = page.locator('#fsheet .fbtn[data-k="cons"][data-v="other"]');
+    await expect(other).toContainText(lang === 'zh' ? '其他 / 二层' : 'Other / L2');
+    const [tip, l2] = await Promise.all([other.getAttribute('data-tip0'), page.evaluate(() => evLab('consensus', 'Rollup'))]);
+    expect(tip).toContain(l2);
+    await expect(page.locator('#count')).not.toContainText(lang === 'zh' ? '待收录' : 'pending');
+    for (const [hash, k, v] of [['#chains?mig=native', 'cat', 'native'], ['#chains?mig=testnet', 'stage', 3], ['#chains?cov=testnet', 'stage', 3], ['#chains?cov=default', 'stage', 5], ['#chains?ss=none', 'fam', 'none']]) {
+      await page.goto(u('') + hash);
+      expect(await page.evaluate(([k]) => state[k], [k]), hash).toBe(v);
+      expect(await page.evaluate(() => [state.mig, state.ss, state.cov]), hash).toEqual([null, null, undefined]);
+    }
+    for (const hash of ['#chains?audit=na', '#chains?cov=optin']) { // nothing says the same: read without it, no error
+      await page.goto(u('') + hash);
+      await expect.poll(() => page.evaluate(() => isDefault()), hash).toBe(true);
+    }
+  });
+});
+
+test.describe('Titles and contents', () => {
+  test('desktop: a title becomes the site\'s own tip on hover (no grey system bubble); the element keeps its name', async ({ page, u, phone }) => {
+    test.skip(phone, 'a pointer that hovers');
+    await page.goto(u('chains/bitcoin/'));
+    const a = page.locator('.appeal a.btn');
+    const [t, name] = [await a.getAttribute('title'), (await a.innerText()).trim()];
+    expect(t).toBeTruthy();
+    await a.scrollIntoViewIfNeeded();
+    await away(page);
+    await a.hover();
+    await expect(a).not.toHaveAttribute('title', /./);
+    await expect(a).toHaveAttribute('data-tip', t);
+    await expect(page.locator('#pop')).toBeVisible();
+    await expect(page.locator('#pop')).toContainText(t.slice(0, 24));
+    expect((await a.innerText()).trim()).toBe(name);
+  });
+
+  test('a chain page\'s contents start with "For holders" and mark the section being read; the phone\'s menu names it', async ({ page, u, phone }) => {
+    await page.goto(u('chains/bitcoin/'));
+    await expect(page.locator('.dtoc a').first()).toHaveAttribute('href', '#holders');
+    await page.evaluate(() => { const e = document.getElementById('d-prog'); scrollTo(0, e.getBoundingClientRect().top + scrollY - 80); });
+    await expect(page.locator('.dtoc a[href="#d-prog"]')).toHaveAttribute('aria-current', 'location');
+    await expect(page.locator('.dtoc a[aria-current]')).toHaveCount(1);
+    if (phone) {
+      const head = (await page.locator('#d-prog-h, #d-prog h2').first().textContent()).trim();
+      await expect.poll(() => page.locator('.dtoc .tocsel option').first().textContent()).toContain(head);
+    }
+  });
+});

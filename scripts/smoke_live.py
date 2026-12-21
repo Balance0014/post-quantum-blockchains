@@ -85,7 +85,7 @@ def og_image_problems(base, seed=None):
     every card address the site has ever published (data/og-published.json) still answers (12-10: until then each deploy
     moved every card and the addresses X had cached answered 404)."""
     locs = []
-    for name in ('sitemap.xml', 'sitemap-designers.xml'):  # the designers pages are in the second file
+    for name in ('sitemap.xml',):  # 0.7.25: the designers pages are in it too
         code, xml = get(base + name, TWITTERBOT)
         if code != 200:
             return [f'{name} answered {code}']

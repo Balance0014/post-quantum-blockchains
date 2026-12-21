@@ -30,8 +30,19 @@ test.describe('Signature size scatter', () => {
     await raq.locator('.sigsz-dot').click({ force: true });
     const sheet = page.locator('#sigsz-sheet');
     await expect(sheet).toBeVisible();
-    const plot = await page.locator('#sigsz-plot').boundingBox(), box = await sheet.boundingBox();
-    expect(box.y).toBeGreaterThanOrEqual(plot.y + plot.height);
+    // 0.7.25: a desktop shows the card beside the dot, over the chart; a phone slides it up from the bottom of the screen
+    const plot = await page.locator('#sigsz-plot').boundingBox();
+    await expect(sheet).toHaveClass(phone ? /sigsz-bs/ : /sigsz-pop/);
+    await expect(sheet).toHaveAttribute('role', 'dialog');
+    if (phone) {
+      await expect(sheet).toHaveClass(/sigsz-in/);
+      const vh = await page.evaluate(() => innerHeight);
+      await expect.poll(async () => { const b = await sheet.boundingBox(); return Math.abs(b.y + b.height - vh); }).toBeLessThan(2);
+    } else {
+      const b = await sheet.boundingBox(), d = await raq.locator('.sigsz-dot').boundingBox();
+      expect(b.y).toBeLessThan(plot.y + plot.height);
+      expect(b.x >= d.x + d.width || b.x + b.width <= d.x).toBe(true); // beside the dot, never over it
+    }
     await expect(sheet).toContainText(/Rainbow\(16,72,8,48\)|Rainbow（16,72,8,48）/);
     await expect(sheet.locator('a[href$="chains/raqcoin/"]')).toHaveCount(1);
     await expect(sheet.locator('.share-b')).toHaveCount(0);
@@ -41,9 +52,11 @@ test.describe('Signature size scatter', () => {
     await page.goBack();
     await expect(page.locator('#sigsz-sheet')).toBeVisible();
     expect(await page.evaluate(() => location.hash)).toBe(state);
-    await page.locator('#lang').click();
+    // by keyboard: a click outside closes the card (desktop), and the phone's sheet covers the page behind it
+    await page.locator('#lang').focus();
+    await page.keyboard.press('Enter');
     await expect(page.locator('#sigsz-choice')).toHaveValue('raq-rb-16-72-8-48');
-    await page.locator('#sigsz-choice').selectOption('');
+    await page.locator('#sigsz-sheet [data-sigszx]').click();
     await expect(page.locator('#sigsz-sheet')).toBeHidden();
   });
 
@@ -127,7 +140,8 @@ test.describe('Signature size scatter', () => {
     const svg = page.locator('.sigsz-svg');
     await svg.evaluate((el) => el.scrollIntoView({ block: 'center' }));
     const box = await svg.boundingBox();
-    await page.mouse.click(box.x + 8, box.y + box.height / 2);
+    // a desktop: an empty spot of the chart; a phone: the dimmed page above the sheet (the sheet may cover the chart's middle)
+    if (phone) await page.mouse.click(20, 20); else await page.mouse.click(box.x + 8, box.y + box.height / 2);
     await expect(sheet).toBeHidden();
 
     await pt.focus();
@@ -135,6 +149,32 @@ test.describe('Signature size scatter', () => {
     await page.keyboard.press('Enter');
     await expect(sheet).toBeVisible();
     await page.keyboard.press('Escape');
+    await expect(sheet).toBeHidden();
+  });
+
+  test('0.7.25: a desktop card closes on a click outside; a phone sheet closes on a tap outside and on a swipe down', async ({ page, u }) => {
+    await page.goto(u('designers/'));
+    const phone = await page.evaluate(() => matchMedia('(max-width:720px)').matches);
+    const pt = page.locator('.sigsz-pt').first(), sheet = page.locator('#sigsz-sheet');
+    await pt.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    await pt.locator('.sigsz-dot').click({ force: true });
+    await expect(sheet).toBeVisible();
+    if (!phone) {
+      await page.locator('#sig-sizes-h').click();
+      await expect(sheet).toBeHidden();
+      return;
+    }
+    await expect(sheet).toHaveClass(/sigsz-in/);
+    await page.mouse.click(20, 20); // the dimmed page above the sheet
+    await expect(sheet).toBeHidden();
+    await pt.locator('.sigsz-dot').click({ force: true });
+    await expect(sheet).toHaveClass(/sigsz-in/);
+    const b = await sheet.boundingBox();
+    await sheet.evaluate((el, b) => {
+      // WebKit has no Touch constructor: a plain event carrying the touch list the sheet reads
+      const t = (type, y) => { const ev = new Event(type, { bubbles: true, cancelable: true }); Object.defineProperty(ev, 'touches', { value: type === 'touchend' ? [] : [{ identifier: 1, target: el, clientX: 100, clientY: y }] }); el.dispatchEvent(ev); };
+      t('touchstart', b.y + 20); t('touchmove', b.y + 20 + b.height / 2); t('touchend', 0);
+    }, b);
     await expect(sheet).toBeHidden();
   });
 });

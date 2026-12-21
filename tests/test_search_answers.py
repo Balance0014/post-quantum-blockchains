@@ -68,11 +68,9 @@ class SearchAnswers(unittest.TestCase):
         cls.chains = LST.listed(json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains'])
         sm = (cls.site / 'sitemap.xml').read_text(encoding='utf-8')
         cls.sm_text = sm
-        # 0.7.18: sitemap.xml has the pages but not designers/; sitemap-designers.xml has those (a missing file fails here)
-        cls.sm_designers_text = (cls.site / 'sitemap-designers.xml').read_text(encoding='utf-8')
+        # 0.7.25: one sitemap.xml with every indexable page, the designers pages included (no second file)
         cls.urls_main = re.findall(r'<loc>([^<]+)</loc>', sm)
-        cls.urls_designers = re.findall(r'<loc>([^<]+)</loc>', cls.sm_designers_text)
-        cls.urls = cls.urls_main + cls.urls_designers
+        cls.urls = cls.urls_main
         cls.asof = re.search(r'Data as of (\d{4}-\d{2}-\d{2});', (cls.site / 'llms.txt').read_text(encoding='utf-8')).group(1)
         n = {st: sum(1 for c in cls.chains if c['stage'] == st) for st in range(6)}
         cls.n = n
@@ -142,7 +140,7 @@ class SearchAnswers(unittest.TestCase):
                         self.assertIn('no public plan found' if lang == 'en' else '没有查到公开计划', a)
                     # facts, never a verdict: the word is in the question only (and in the denial "not a security rating")
                     self.assertEqual(B.banned_words(a), [], a)
-                    self.assertNotRegex(a.replace("not a security rating", ''), r'(?i)\b(safe|secure|insecure|unsafe)\b|安全|不安全')
+                    self.assertNotRegex(a.replace("not a security rating", '').replace('不是安全评级', ''), r'(?i)\b(safe|secure|insecure|unsafe)\b|安全|不安全')
 
     def test_bitcoin_says_what_is_and_is_not_there(self):
         en = shown(read(self.site, 'chains/bitcoin'))
@@ -151,7 +149,7 @@ class SearchAnswers(unittest.TestCase):
         self.assertIn('6.04 million BTC (30.2% of issued supply)', en)
         zh = shown(read(self.site, 'zh/chains/bitcoin'))
         self.assertIn('比特币主网还没有抗量子签名，处于阶段 2（提案）。', zh)
-        self.assertIn('只记录已上线的内容，不作评级。', zh)
+        self.assertIn('只记录已上线的内容，不是安全评级。', zh)
 
     def test_a_chain_page_still_has_one_description_and_title(self):
         for lang, pre in LANGS:
@@ -279,7 +277,7 @@ class SearchAnswers(unittest.TestCase):
             self.assertFalse(desc.endswith('…'), u)  # an ellipsis inside a quoted address (pqc1p…) is data; one at the end is a cut
 
     def test_sitemap_format(self):
-      for text in (self.sm_text, self.sm_designers_text):
+      for text in (self.sm_text,):
         self.assertTrue(text.startswith('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'))
         ET.fromstring(text)  # valid XML
         self.assertNotIn('<sitemapindex', text)  # a plain urlset: the index at balance0014.github.io points to sitemap.xml
@@ -296,17 +294,14 @@ class SearchAnswers(unittest.TestCase):
             self.assertIn(loc, alts.values())
         robots = (self.site / 'robots.txt').read_text(encoding='utf-8')
         self.assertIn(f'Sitemap: {O}sitemap.xml', robots)
-        self.assertNotIn('sitemap-designers', robots)  # named in no robots.txt
+        self.assertFalse((self.site / 'sitemap-designers.xml').exists())
         self.assertNotRegex(robots, r'(?im)^disallow:\s*/')
 
-    def test_two_sitemaps_hold_every_indexable_page_once(self):
-        first, second = set(self.urls_main), set(self.urls_designers)
+    def test_the_sitemap_holds_every_indexable_page_once(self):
+        first = set(self.urls_main)
         self.assertEqual(len(first), len(self.urls_main))
-        self.assertEqual(len(second), len(self.urls_designers))
-        self.assertEqual(first & second, set(), 'an address is in both files')
-        self.assertFalse([u for u in first if '/designers/' in u], 'designers/ in sitemap.xml')
-        self.assertTrue(second and all('/designers/' in u for u in second))
-        self.assertNotIn('sitemap-designers', (self.site / 'sitemap.xml').read_text(encoding='utf-8'))
+        self.assertTrue([u for u in first if u.endswith('/designers/')], 'designers/ not in sitemap.xml')
+        self.assertTrue([u for u in first if '/zh/designers/' in u], 'zh/designers/ not in sitemap.xml')
         indexable = set()
         for f in self.site.rglob('index.html'):
             rel = f.relative_to(self.site).parent.as_posix()
@@ -315,10 +310,10 @@ class SearchAnswers(unittest.TestCase):
                 continue
             noindex = re.search(r'<meta name="robots" content="[^"]*noindex', page)
             u = O + ('' if rel == '.' else rel + '/')
-            self.assertTrue(not noindex or (u not in first and u not in second), f'{u} is noindex but in a sitemap')
+            self.assertTrue(not noindex or u not in first, f'{u} is noindex but in a sitemap')
             if not noindex:
                 indexable.add(u)
-        self.assertEqual(indexable, first | second)
+        self.assertEqual(indexable, first)
 
     def test_search_descriptions_have_a_useful_length(self):
         # English 110 to 160 characters, Chinese 50 to 90 (B.META_RANGE), for every indexable page; og: and twitter: say the same (validate.py --site)
