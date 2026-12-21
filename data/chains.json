@@ -2019,6 +2019,10 @@
      "note": {
       "en": "Key type dilithium, built from the pq-crystals code of 2024-11-01. Behind the Quantum amendment, default no. Not tested byte for byte against FIPS 204.",
       "zh": "密钥类型 dilithium，用 pq-crystals 2024-11-01 的代码。受 Quantum 修正案控制，默认关闭。没有逐字节对照 FIPS 204 测试。"
+     },
+     "conformance": {
+      "en": "built from pre-standard Dilithium code; not tested against FIPS 204",
+      "zh": "用标准之前的 Dilithium 代码构建，没有对照 FIPS 204 测试"
      }
     },
     {
@@ -25803,6 +25807,10 @@
      "note": {
       "en": "Sizes and API match ML-DSA-65 (FIPS 204); byte-level conformance was not tested.",
       "zh": "长度和接口与 ML-DSA-65（FIPS 204）一致；没有做逐字节的一致性测试。"
+     },
+     "conformance": {
+      "en": "compatible by size and interface; conformance not tested",
+      "zh": "长度和接口兼容，一致性未测试"
      }
     }
    ]

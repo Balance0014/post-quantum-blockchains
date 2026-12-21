@@ -1,0 +1,284 @@
+#!/usr/bin/env python3
+"""The answer pages (0.7.27, GEO): the questions holders type into search engines and AI assistants (stats/seo_questions.txt),
+each answered by one page in its title and first paragraph, on a site built from the real data, in both languages:
+
+- /quantum-resistant-blockchains/ (which cryptocurrencies are quantum-resistant; the list), /ml-dsa/ (blockchains using ML-DSA
+  signatures) and /quantum-threat/ (the quantum computer threat to crypto holders) exist in English and Chinese, are indexable,
+  in the sitemap with their language alternates, with a canonical address, a description and a link-preview image;
+- the first paragraph opens with the data date and its numbers equal counts made here from data/chains.json; the lists hold
+  exactly the chains counted, each linking its chain page and a source; a "Checked on" line follows the answer;
+- their structured data parses: a FAQPage whose answer is the first paragraph word for word, and an ItemList of the chains listed;
+- the home page, the questions page and the chain pages link them; llms.txt lists them;
+- Bitcoin, Ethereum and Solana answer their own searched question in one dated line in the answer card (and its FAQ), and
+  Ethereum and Solana have titles in the searched words;
+- /changes/ holds every stage change of the last 90 days in its own HTML (0.7.26 acceptance #2: it showed one only after the script ran).
+
+  python3 -B tests/test_answer_pages.py
+"""
+import json
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from datetime import date, timedelta
+from html import unescape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'scripts'))
+import build_site as B  # noqa: E402
+import listing as LST  # noqa: E402
+
+O = B.ORIGIN + B.PUBLIC_BASE
+LANGS = (('en', ''), ('zh', 'zh/'))
+SLUGS = ('quantum-resistant-blockchains', 'ml-dsa', 'quantum-threat')
+
+
+def text_of(fragment):
+    return re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', '', fragment))).strip()
+
+
+def say(d, lang):
+    return B.say_date(d, lang)
+
+
+class AnswerPages(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.site = Path(cls.tmp.name) / 'site'
+        subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/build_site.py'), '--out', str(cls.site)], check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
+        cls.chains = LST.listed(json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains'])
+        cls.asof = re.search(r'Data as of (\d{4}-\d{2}-\d{2});', (cls.site / 'llms.txt').read_text(encoding='utf-8')).group(1)
+        cls.sitemap = (cls.site / 'sitemap.xml').read_text(encoding='utf-8')
+        cls.n = {st: sum(1 for c in cls.chains if c['stage'] == st) for st in range(6)}
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def page(self, pre, rel):
+        return (self.site / pre / rel / 'index.html').read_text(encoding='utf-8')
+
+    def lede(self, h):
+        m = re.search(r'<p class="lede" data-desc>(.*?)</p>', h, re.S)
+        self.assertIsNotNone(m, 'the answer is the first paragraph under the heading (lede, data-desc)')
+        return text_of(m.group(1))
+
+    def lds(self, h):
+        return [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S)]
+
+    def section_items(self, h, sec):
+        m = re.search(rf'<h2 id="{sec}">.*?</h2>(.*?)(?=<h2 |<p class="note-small"><a)', h, re.S)
+        self.assertIsNotNone(m, f'section {sec}')
+        return re.findall(r'<li>(.*?)</li>', m.group(1), re.S)
+
+    def test_head_sitemap_and_links(self):
+        home = {lang: self.page(pre, '') for lang, pre in LANGS}
+        for slug in SLUGS:
+            for lang, pre in LANGS:
+                with self.subTest(slug=slug, lang=lang):
+                    h = self.page(pre, slug)
+                    url = O + pre + slug + '/'
+                    self.assertIn(f'<link rel="canonical" href="{url}">', h)
+                    for hl, p in (('en', ''), ('zh-Hans', 'zh/'), ('x-default', '')):
+                        self.assertIn(f'hreflang="{hl}" href="{O + p + slug}/"', h)
+                    self.assertNotIn('noindex', h[:h.index('</head>')])
+                    self.assertIn(f'<loc>{url}</loc>', self.sitemap)
+                    desc = re.search(r'<meta name="description" content="([^"]+)"', h).group(1)
+                    self.assertGreater(len(desc), 40)
+                    og = re.search(r'<meta property="og:image" content="([^"]+)"', h).group(1)
+                    self.assertIn(f'og/{lang}/{slug}.png', og)
+                    self.assertIn(f'href="{B.PUBLIC_BASE}{pre}{slug}/"', home[lang], 'linked from the home page')
+                    self.assertIn(f'{O}{pre}{slug}/', (self.site / pre / 'llms.txt').read_text(encoding='utf-8'))
+                    # a dated "checked" line right under the answer
+                    rest = h[h.index('data-desc>'):]
+                    rest = rest[:rest.index('<h2')]
+                    pd = re.search(r'<p class="pg-date">(.*?)</p>', rest, re.S)
+                    self.assertIsNotNone(pd, 'a dated checked line under the answer')
+                    self.assertTrue(text_of(pd.group(1)).startswith('Checked on ' + say(self.asof, 'en') if lang == 'en' else '核对日期 ' + self.asof), pd.group(1))
+                    self.assertNotRegex(self.lede(h), r'(?i)\b(safe|secure)\b|安全', 'the answer states facts, never a safety verdict')
+
+    def test_structured_data(self):
+        for slug in SLUGS:
+            for lang, pre in LANGS:
+                with self.subTest(slug=slug, lang=lang):
+                    h = self.page(pre, slug)
+                    lds = {x['@type']: x for x in self.lds(h)}
+                    faq = lds['FAQPage']
+                    self.assertEqual(faq['url'], O + pre + slug + '/')
+                    self.assertEqual(faq['dateModified'], self.asof)
+                    self.assertEqual(faq['mainEntity'][0]['acceptedAnswer']['text'], self.lede(h), 'the FAQ answer is the first paragraph, word for word')
+                    if slug != 'quantum-threat':
+                        il = lds['ItemList']
+                        self.assertEqual(il['numberOfItems'], len(il['itemListElement']))
+                        for it in il['itemListElement']:
+                            rel = it['url'][len(B.ORIGIN + B.PUBLIC_BASE):]
+                            self.assertTrue((self.site / rel / 'index.html').is_file(), it['url'])
+
+    def test_list_page_numbers(self):
+        use, d5, d4, total = self.n[4] + self.n[5], self.n[5], self.n[4], len(self.chains)
+        for lang, pre in LANGS:
+            with self.subTest(lang=lang):
+                h = self.page(pre, 'quantum-resistant-blockchains')
+                lede = self.lede(h)
+                first = (f'As of {say(self.asof, "en")}, {use} of the {total} blockchains we track let holders use post-quantum (quantum-resistant) signatures on mainnet: '
+                         f'{d5} by default and {d4} as an opt-in.') if lang == 'en' else \
+                    f'截至 {self.asof}，本站跟踪的 {total} 条区块链里，有 {use} 条的主网能用抗量子签名：{d5} 条默认使用，{d4} 条由持币人自选。'
+                self.assertTrue(lede.startswith(first), lede)
+                title = text_of(re.search(r'<h1>(.*?)</h1>', h, re.S).group(1))
+                self.assertIn(str(use), title)
+                self.assertEqual(text_of(re.search(r'<title>(.*?)</title>', h).group(1)), title)
+                for sec, st in (('default', 5), ('opt-in', 4)):
+                    items = self.section_items(h, sec)
+                    ids = sorted(c['id'] for c in self.chains if c['stage'] == st)
+                    self.assertEqual(len(items), len(ids), sec)
+                    linked = sorted({m for li in items for m in re.findall(r'/chains/([a-z0-9-]+)/', li)})
+                    self.assertEqual(linked, ids, f'{sec}: each chain at stage {st} once, with its page')
+                    self.assertTrue(all(li.count('<a ') >= 2 for li in items), 'each item links its chain page and a source')
+
+    def test_ml_dsa_numbers(self):
+        """0.7.27 acceptance: grouped by where ML-DSA itself stands on each chain, read here from its signature sets (sig_sets), not
+        from the chain's stage: QRL (XMSS), Tidecoin (Falcon) and Cellframe (round-2 Dilithium) sign with something else on mainnet."""
+        # a set counts as ML-DSA only when its source shows FIPS 204 ML-DSA itself; `conformance` marks one that is not shown to be (Q-BitX)
+        ml = lambda r: 'ml-dsa' in r['scheme'].lower() and r.get('track') == 'std' and not r.get('conformance')
+        dil = lambda r: ('dilithium' in r['scheme'].lower() or 'ml-dsa' in r['scheme'].lower()) and not ml(r)
+        live_roles = ('default', 'selectable', 'validators')
+        want = {'mainnet': set(), 'testnet': set(), 'proposals': set(), 'dilithium-family': set()}
+        for c in self.chains:
+            rs = c.get('sig_sets') or []
+            if c['stage'] >= 4 and any(ml(r) and r['role'] in live_roles for r in rs):
+                want['mainnet'].add(c['id'])
+            elif any(ml(r) and r['role'] == 'testnet' for r in rs):
+                want['testnet'].add(c['id'])
+            elif any(ml(r) for r in rs):
+                want['proposals'].add(c['id'])
+            elif c['stage'] >= 4 and any(dil(r) and r['role'] in live_roles for r in rs):
+                want['dilithium-family'].add(c['id'])
+        self.assertIn('q-bitx', want['dilithium-family'], 'Q-BitX: ML-DSA-65 by size and interface only, conformance not tested')
+        for cid in ('qrl', 'tidecoin', 'cellframe', 'q-bitx'):
+            self.assertNotIn(cid, want['mainnet'], f'{cid} does not sign with ML-DSA on mainnet')
+        n = sum(len(want[k]) for k in ('mainnet', 'testnet', 'proposals'))
+        L, T, P, D = (len(want[k]) for k in ('mainnet', 'testnet', 'proposals', 'dilithium-family'))
+        for lang, pre in LANGS:
+            with self.subTest(lang=lang):
+                h = self.page(pre, 'ml-dsa')
+                lede = self.lede(h)
+                if lang == 'en':
+                    self.assertTrue(lede.startswith(f'As of {say(self.asof, "en")}, {n} of the {len(self.chains)} blockchains we track use or propose ML-DSA'), lede)
+                    self.assertIn(f'On {L} of them, holders can sign with ML-DSA on mainnet today; on {T}, ML-DSA runs only on a testnet; on {P}, it is proposed, in research or only verified.', lede)
+                    if D:
+                        self.assertIn(f'Another {D} sign on mainnet with Dilithium-family signatures not shown to be FIPS 204 ML-DSA.', lede)
+                else:
+                    self.assertTrue(lede.startswith(f'截至 {self.asof}，本站跟踪的 {len(self.chains)} 条区块链里，有 {n} 条在用或提议用 ML-DSA'), lede)
+                    self.assertIn(f'其中 {L} 条的持币人今天能在主网上用 ML-DSA 签名，{T} 条的 ML-DSA 只在测试网上，{P} 条还在提案、研究阶段或只做验证。', lede)
+                    if D:
+                        self.assertIn(f'另有 {D} 条在主网上用 Dilithium 系签名，但没有证据表明是 FIPS 204 的 ML-DSA。', lede)
+                self.assertIn(f'{n} ', text_of(re.search(r'<title>(.*?)</title>', h).group(1)))
+                for sec, ids in want.items():
+                    if not ids:
+                        continue
+                    items = self.section_items(h, sec)
+                    got = {m for li in items for m in re.findall(r'/chains/([a-z0-9-]+)/', li)}
+                    self.assertEqual(got, ids, f'{sec}: exactly the chains whose ML-DSA status puts them there')
+                    for li in items:
+                        self.assertNotRegex(text_of(li), r'[(（][^()（）]*[(（]阶段|\(stage', 'no nested brackets around the stage')
+                qb = next(x for x in self.section_items(h, 'dilithium-family') if '/chains/q-bitx/' in x)
+                self.assertIn('compatible by size and interface; conformance not tested' if lang == 'en' else '长度和接口兼容，一致性未测试', text_of(qb), 'the reason, from its data')
+                for cid, other in (('qrl', 'XMSS'), ('tidecoin', 'Falcon')):
+                    li = next(x for x in self.section_items(h, 'testnet') if f'/chains/{cid}/' in x)
+                    self.assertIn(other, text_of(li), f'{cid}: the note names the scheme its mainnet uses')
+                il = next(x for x in self.lds(h) if x['@type'] == 'ItemList')
+                self.assertEqual(il['numberOfItems'], n)
+                self.assertIn(B.FIPS204_URL, h, 'the standard itself is linked')
+
+    def test_no_bracket_inside_a_bracket(self):
+        """0.7.27 acceptance: no line on an answer page puts a bracket inside a bracket (以太坊（阶段 2（提案））, a publisher's own
+        brackets inside ours): every heading, paragraph and list item of the main content, both languages."""
+        def depth(x):
+            d = top = 0
+            for ch in x:
+                if ch in '(（':
+                    d += 1
+                    top = max(top, d)
+                elif ch in ')）':
+                    d = max(0, d - 1)
+            return top
+        for slug in SLUGS:
+            for lang, pre in LANGS:
+                h = self.page(pre, slug)
+                main = h[h.index('<h1'):h.index('<footer')]
+                for blk in re.findall(r'<(?:p|li|h1|h2)\b[^>]*>(.*?)</(?:p|li|h1|h2)>', main, re.S):
+                    self.assertLess(depth(text_of(blk)), 2, f'{pre}{slug}: {text_of(blk)[:200]}')
+
+    def test_threat_numbers(self):
+        use, total = self.n[4] + self.n[5], len(self.chains)
+        btc = next(c for c in self.chains if c['id'] == 'bitcoin')
+        for lang, pre in LANGS:
+            with self.subTest(lang=lang):
+                h = self.page(pre, 'quantum-threat')
+                lede = self.lede(h)
+                if lang == 'en':
+                    self.assertTrue(lede.startswith(f'As of {say(self.asof, "en")}, holders can switch to post-quantum signatures on mainnet on only {use} of the {total} blockchains we track.'), lede)
+                    self.assertIn(btc['exposure']['figure'], lede)
+                else:
+                    self.assertTrue(lede.startswith(f'截至 {self.asof}，本站跟踪的 {total} 条区块链里，只有 {use} 条的持币人能在主网上换用抗量子签名。'), lede)
+                    self.assertIn(btc['exposure']['figure_zh'], lede)
+                self.assertIn(btc['exposure']['source_url'], h)
+                self.assertIn('nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf', h)
+
+    def test_chain_pages(self):
+        for cid, en_title in (('bitcoin', 'Is Bitcoin quantum-resistant?'), ('ethereum', 'Ethereum post-quantum roadmap:'), ('solana', 'Solana quantum resistance:')):
+            c = next(x for x in self.chains if x['id'] == cid)
+            for lang, pre in LANGS:
+                with self.subTest(chain=cid, lang=lang):
+                    h = self.page(pre, f'chains/{cid}')
+                    lead = re.search(r'<p class="basis qlead">(.*?)</p>', h, re.S)
+                    self.assertIsNotNone(lead, 'a dated line in the answer card')
+                    lead = text_of(lead.group(1))
+                    self.assertIn(c['last_reviewed'] if lang == 'zh' else say(c['last_reviewed'], 'en'), lead)
+                    self.assertIn(f"阶段 {c['stage']}" if lang == 'zh' else f"stage {c['stage']}, ", lead)
+                    self.assertLessEqual(len(lead), B.LINE_MAX[lang])
+                    faq = next(x for x in self.lds(h) if x['@type'] == 'FAQPage')
+                    self.assertTrue(faq['mainEntity'][0]['acceptedAnswer']['text'].startswith(lead))
+                    if lang == 'en':
+                        self.assertTrue(text_of(re.search(r'<title>(.*?)</title>', h).group(1)).startswith(en_title))
+                    self.assertIn(f'href="{B.PUBLIC_BASE}{pre}quantum-resistant-blockchains/"', h)
+        def more(cid):
+            h = self.page('', f'chains/{cid}')
+            m = re.search(r'<nav class="row-btns" aria-label="Related answers">(.*?)</nav>', h, re.S)
+            self.assertIsNotNone(m, f'{cid}: the related answers under the answer card')
+            return m.group(1)
+        btc = more('bitcoin')
+        self.assertIn(f'href="{B.PUBLIC_BASE}quantum-threat/"', btc, 'a chain with an exposed-key figure links the threat page')
+        self.assertIn(f'href="{B.PUBLIC_BASE}ml-dsa/"', more('ethereum'), 'an ML-DSA chain links the ML-DSA page')
+        self.assertNotIn(f'href="{B.PUBLIC_BASE}ml-dsa/"', btc)
+        q = self.page('', 'questions')
+        self.assertIn(f'href="{B.PUBLIC_BASE}quantum-resistant-blockchains/"', q)
+        self.assertIn(f'href="{B.PUBLIC_BASE}quantum-threat/"', q)
+
+    def test_not_in_top_menu(self):
+        h = self.page('', '')
+        top = h[h.index('<header'):h.index('</header>')]
+        for slug in SLUGS:
+            self.assertNotIn(f'{slug}/"', top, 'the answer pages are linked from the content and the footer, not the top menu')
+
+    def test_changes_static_stage_table(self):
+        hist = json.loads((ROOT / 'data/stage-history.json').read_text(encoding='utf-8'))['changes']
+        listed = {c['id'] for c in self.chains}
+        rel = json.loads((ROOT / 'data/release.json').read_text(encoding='utf-8'))['published_on']
+        newest = max([rel] + [x['date'] for k, xs in hist.items() if k in listed for x in xs])
+        lo = (date.fromisoformat(rel) - timedelta(days=90)).isoformat()
+        want = [(k, x['from'], x['to']) for k, xs in hist.items() if k in listed for x in xs if lo < x['date'] <= newest]
+        h = self.page('', 'changes')
+        table = h[h.index('class="rel-days"'):]
+        table = table[:table.index('</section>')]
+        rows = re.findall(r'chains/([a-z0-9-]+)/".*?<b class="mono">(\d)</b> <i aria-hidden="true">→</i> <b class="mono">(\d)</b>', table, re.S)
+        got = {(k, int(a), int(b)) for k, a, b in rows}
+        for w in want:
+            self.assertIn(w, got, f'the static /changes/ table lists {w[0]} {w[1]}→{w[2]}')
+
+
+if __name__ == '__main__':
+    unittest.main()

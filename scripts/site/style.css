@@ -76,6 +76,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);fo
 img,svg{max-width:100%}
 [hidden]{display:none!important}
 [id]{scroll-margin-top:calc(var(--hh) + var(--sp-4))}
+/* 0.7.27 (独立验收 0.7.26 #3): a chart opened from its share address on a phone (charts/stages|years|algorithms/) lands with room
+   above its heading, so a section above that settles its height a little late cannot slide the heading under the header */
+@media (max-width:640px){#fig-stages,#fig-years,#fig-algo{scroll-margin-top:calc(var(--hh) + var(--sp-4) + 24px)}}
 a{color:var(--accent-ink);text-underline-offset:2px}@media (hover:hover){a:hover{text-decoration-thickness:2px}}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-xs)}
 h1,h2,h3{font-family:var(--f-display);text-wrap:balance;letter-spacing:-.015em;margin:0;font-weight:600;line-height:1.2}
@@ -1016,8 +1019,8 @@ tbody.enter tr{animation:rowin 250ms ease both}
 .figs{contain-intrinsic-size:auto 580px}
 footer.site{contain-intrinsic-size:auto 280px}
 .layer + .layer{contain-intrinsic-size:auto 560px}
-.layer[aria-labelledby="hq-ans-h"]{contain-intrinsic-size:auto 430px} /* the home answer card: 361 to 500 px tall on a phone */
-@media (max-width:440px){.layer[aria-labelledby="hq-ans-h"]{contain-intrinsic-size:auto 520px}} /* two links under the answer wrap on a narrow phone */
+.layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 540px} /* the home answer card: 500 to 600 px tall on a phone (0.7.27: a row of answer-page links) */
+@media (max-width:440px){.layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 600px}} /* two links under the answer wrap on a narrow phone */
 @media (min-width:641px){
   #chains{contain-intrinsic-size:auto 5300px}
   #chains .fs-b>.filters{grid-template-columns:auto 1fr} /* 0.7.25: the filter rows share one label column, so every row's chips start at one place */
@@ -1040,6 +1043,7 @@ footer.site{contain-intrinsic-size:auto 280px}
   .figs{contain-intrinsic-size:auto 800px}
   #fig-algo{contain-intrinsic-size:auto 365px}
   .layer + .layer{contain-intrinsic-size:auto 310px}
+  .layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 390px} /* 0.7.27: the home answer card with its answer-page links, 340 to 440 px */
 }
 @media (min-width:1000px){
   #chains{contain-intrinsic-size:auto 2550px}

@@ -1131,6 +1131,7 @@ def chain_card(app_html, where):
     sec = re.search(r'<section class="card answer\b.*?</section>', app_html, re.S)
     part = lambda rx: (lambda m: m.group(1) if m else '')(re.search(rx, sec.group(0), re.S)) if sec else ''
     q, claim, basis = part(r'<span class="eyebrow">(.*?)</span>'), part(r'<p class="claim">(.*?)</p>'), part(r'<p class="basis(?: bparts)?">(.*?)</p>')
+    lead = part(r'<p class="basis qlead">(.*?)</p>')  # 0.7.27: the dated line some chain pages open with (chain_answer_links)
     if not (q and claim and basis):
         sys.exit(f'/{where}: the rendered page has no answer card with its question, stage sentence and basis sentence (eyebrow, claim '
                  'and basis in renderChain, scripts/site/app.js); the page description and structured data are cut from them')
@@ -1139,7 +1140,7 @@ def chain_card(app_html, where):
     basis = re.sub(r'(?:\s*<a\b[^>]*>.*?</a>)+\s*$', '', basis, flags=re.S)  # a link after the sentence ("What each stage needs →")
     rows = [(shown_text(dt), shown_text(dd), shown_text(re.sub(r'^\s*<b>.*?</b>', '', dd, flags=re.S)))
             for dt, dd in re.findall(r'<dt>(.*?)</dt>\s*<dd>(.*?)</dd>', part(r'<div class="holder"[^>]*>(.*?)</dl>'), re.S)]
-    return {'q': shown_text(q), 'claim': shown_text(claim), 'basis': shown_text(basis), 'rows': rows}
+    return {'q': shown_text(q), 'claim': shown_text(claim), 'basis': shown_text(basis), 'rows': rows, 'lead': shown_text(lead)}
 
 
 def chain_ld(v, nm, lang, card, url, home):
@@ -1150,6 +1151,8 @@ def chain_ld(v, nm, lang, card, url, home):
         {'@type': 'ListItem', 'position': 1, 'name': TEXT[lang]['brand'], 'item': home},
         {'@type': 'ListItem', 'position': 2, 'name': nm, 'item': url}]}
     first = card['claim'] + ('' if re.search(r'[。，：；！？、]$', card['claim']) else ' ') + card['basis']  # as SEP in app.js
+    if card.get('lead'):  # the dated line the card opens with comes first
+        first = card['lead'] + ('' if lang == 'zh' else ' ') + first
     qa = [(card['q'], first, v['basis_src'])] + [(dt, dd, None) for dt, dd, _ in card['rows']]
     faq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'zh-Hans' if lang == 'zh' else 'en',
            'dateModified': chain_date(v), 'url': url,
@@ -2669,6 +2672,273 @@ def list_ld(views, lang, asof, url, origin_path):
             'mainEntity': {'@type': 'ItemList', 'itemListOrder': 'https://schema.org/ItemListUnordered', 'numberOfItems': len(items), 'itemListElement': items}}
 
 
+# 0.7.27 (GEO): pages that answer, in their title and first paragraph, the questions holders type into search engines and AI
+# assistants (stats/seo_questions.txt). Every number is counted from the data at build time; each list item links the chain
+# page and the primary source behind it. They are text pages (rendered by renderProse) made here instead of in data/pages/,
+# because their words carry the counts. Not in the top menu ("menu": False): the home answer, the footer, the chain pages
+# and the questions page link them.
+ANSWER_SLUGS = ('quantum-resistant-blockchains', 'ml-dsa', 'quantum-threat')
+MONTHS_LONG = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')
+FIPS204_URL = 'https://csrc.nist.gov/pubs/fips/204/final'
+
+
+# 0.7.27: the three large chains whose own question is searched in other words ("ethereum post-quantum roadmap", "solana quantum
+# resistance") get a title in those words; the page itself is the same
+CHAIN_TITLES = {'ethereum': {'en': '{name} post-quantum roadmap: stage {stage}, {stage_name} · {date}'},
+                'solana': {'en': '{name} quantum resistance: stage {stage}, {stage_name} · {date}'}}
+QUERY_LEADS = ('bitcoin', 'ethereum', 'solana')  # chain pages whose answer card opens with a dated line in the searched words
+
+
+def chain_answer_links(v, lang, nm):
+    """What a chain page adds for the answer pages: 'more', the answer pages that list it (every chain is on the list page's
+    count; ML-DSA chains on the ML-DSA page; chains with an exposed-key figure on the threat page), and for QUERY_LEADS 'lead',
+    one short dated line (at most LINE_MAX characters) answering the question as it is searched, from the chain's stage."""
+    more = ['quantum-resistant-blockchains'] + (['ml-dsa'] if 'mldsa' in v['fam'] else []) + (['quantum-threat'] if (v.get('expo') or {}).get('figure') else [])
+    out = {'more': more}
+    if v['id'] in QUERY_LEADS:
+        s, d, zh = v['stage'], chain_date(v), lang == 'zh'
+        lab = STAGE_NAMES[lang][s]
+        if zh:
+            sp = ' ' if nm[-1].isascii() else ''
+            lead = {'bitcoin': f'截至 {d}，{nm}{"还不能抗量子" if s < 4 else "主网能用抗量子签名"}：阶段 {s}，{lab}。',
+                    'ethereum': f'{nm}{sp}抗量子路线图，截至 {d}：阶段 {s}，{lab}。',
+                    'solana': f'{nm}{sp}抗量子进度，截至 {d}：阶段 {s}，{lab}。'}[v['id']]
+        else:
+            day = say_date(d, 'en')
+            lead = {'bitcoin': f'As of {day}, {nm} is {"not quantum-resistant yet" if s < 4 else "quantum-resistant on mainnet"}: stage {s}, {lab}.',
+                    'ethereum': f"{nm}'s post-quantum roadmap as of {day}: stage {s}, {lab}.",
+                    'solana': f"{nm}'s quantum resistance as of {day}: stage {s}, {lab}."}[v['id']]
+        if len(lead) > LINE_MAX[lang]:
+            sys.exit(f"chains/{v['id']}/: the dated answer line is over {LINE_MAX[lang]} characters: {lead}")
+        out['lead'] = lead
+    return out
+
+
+def answer_pages(views, head, asof, gov=None):
+    """The answer pages' text documents (the data/pages schema, plus 'qa': the question and the ids of the chains listed,
+    for their structured data, and 'sf' / 'sf_ids': the facts of their share image and text)."""
+    site = ORIGIN + PUBLIC_BASE
+    chain_u = lambda v: f"{site}chains/{v['id']}/"
+    nm = lambda v: {'en': v['name'], 'zh': v['zh_name'] or v['name']}
+    day = lambda d: {'en': say_date(d, 'en'), 'zh': d}
+    y, m = int(asof[:4]), int(asof[5:7])
+    month = {'en': f'{MONTHS[m - 1]} {y}', 'zh': f'{y} 年 {m} 月'}
+    stage_l = lambda s: {'en': f'stage {s}, {STAGE_NAMES["en"][s]}', 'zh': f'阶段 {s}（{STAGE_NAMES["zh"][s]}）'}
+    src_basis = lambda v: [{'href': chain_u(v), 'text': {'en': 'chain page', 'zh': '链页面'}}] + \
+        ([{'href': v['basis_src'], 'text': {'en': 'source', 'zh': '出处'}}] if v.get('basis_src') else [])
+    total, use, dflt, optin = len(views), head['use'], head['default'], head['optin']
+    major = sorted((v for v in views if is_major(v)), key=lambda v: v['rank'])
+    major_use = [v for v in major if v['stage'] >= 4]
+    big = major[:2]
+    checked_note = {'en': f"Checked on {say_date(asof, 'en')}: the newest review in the data. Each chain page shows the day its own sources were last checked.",
+                    'zh': f'核对日期 {asof}：数据里最近一次核对。每条链的页面写着它自己的出处最近核对的日期。'}
+    not_rating = {'en': 'A record of what is live and sourced; not a security rating, not investment advice.',
+                  'zh': '这里只记录已上线、有出处的内容；不是安全评级，也不是投资建议。'}
+    join = lambda xs, lang: ('、' if lang == 'zh' else ', ').join(xs) if lang == 'zh' or len(xs) < 3 else ', '.join(xs[:-1]) + ' and ' + xs[-1]
+    pages = []
+
+    # 1. which cryptocurrencies are quantum resistant / quantum resistant blockchain list / 抗量子 区块链 有哪些
+    def live_item(v):  # its signature as the data names it (with the exact parameter sets), and the sourced day its mainnet signatures start (pq_mainnet_since)
+        n, a = nm(v), v['algo']
+        if v['since']:
+            text = {'en': f"{n['en']} ({v['ticker']}), on mainnet since {say_date(v['since']['date'], 'en')}: {a['en']}",
+                    'zh': f"{n['zh']}（{v['ticker']}），{v['since']['date']} 起在主网：{a.get('zh') or a['en']}"}
+            src = [{'href': chain_u(v), 'text': {'en': 'chain page', 'zh': '链页面'}}, {'href': v['since']['source_url'], 'text': {'en': 'source', 'zh': '出处'}}]
+        else:
+            text = {'en': f"{n['en']} ({v['ticker']}): {a['en']}; mainnet start date not sourced yet", 'zh': f"{n['zh']}（{v['ticker']}）：{a.get('zh') or a['en']}；主网起始日期还没有出处"}
+            src = src_basis(v)
+        return {'text': text, 'src': src}
+    by_name = lambda vs: sorted(vs, key=lambda v: (v['name'].lower(), v['id']))
+    d5, d4 = by_name(v for v in views if v['stage'] == 5), by_name(v for v in views if v['stage'] == 4)
+    top10 = sorted((v for v in views if v['rank'] is not None), key=lambda v: v['rank'])[:10]
+    mu = {lang: join([nm(v)[lang] for v in major_use], lang) for lang in ('en', 'zh')}
+    same_big = len(big) == 2 and big[0]['stage'] == big[1]['stage']
+    big_en = (f"{big[0]['name']} and {big[1]['name']} are at {stage_l(big[0]['stage'])['en']}." if same_big else
+              ' '.join(f"{v['name']} is at {stage_l(v['stage'])['en']}." for v in big))
+    big_zh = (f"{nm(big[0])['zh']}、{nm(big[1])['zh']}处于{stage_l(big[0]['stage'])['zh']}。" if same_big else
+              ''.join(f"{nm(v)['zh']}处于{stage_l(v['stage'])['zh']}。" for v in big))
+    pages.append({
+        'slug': 'quantum-resistant-blockchains', 'group': 'research', 'foot': 'data', 'menu': False, 'checked': checked_note,
+        'nav': {'en': 'Quantum-resistant blockchains: the list', 'zh': '抗量子区块链名单'},
+        'title': {'en': f"Which cryptocurrencies are quantum-resistant? List of {use} blockchains ({month['en']})",
+                  'zh': f"抗量子区块链有哪些？{use} 条链的名单（{month['zh']}）"},
+        'desc': {'en': f'The {use} blockchains where holders can use post-quantum signatures on mainnet today, each with its scheme, start date and primary source.',
+                 'zh': f'主网今天就能用抗量子签名的 {use} 条区块链，每条写明方案、起始日期和原始出处。'},
+        'lede': {'en': f"As of {say_date(asof, 'en')}, {use} of the {total} blockchains we track let holders use post-quantum (quantum-resistant) signatures on mainnet: "
+                       f"{dflt} by default and {optin} as an opt-in. "
+                       + (f"Of the {len(major)} major chains still on classical signatures, {len(major_use)} {'offers' if len(major_use) == 1 else 'offer'} them: {mu['en']}. " if major_use else
+                          f"None of the {len(major)} major chains still on classical signatures offers them yet. ") + big_en,
+                 'zh': f"截至 {asof}，本站跟踪的 {total} 条区块链里，有 {use} 条的主网能用抗量子签名：{dflt} 条默认使用，{optin} 条由持币人自选。"
+                       + (f"还在用传统签名的 {len(major)} 条主流链里，{len(major_use)} 条已经能用：{mu['zh']}。" if major_use else
+                          f"还在用传统签名的 {len(major)} 条主流链里，还没有一条能用。") + big_zh},
+        'sections': [
+            {'id': 'default', 'h': {'en': f'Post-quantum signatures by default on mainnet: {len(d5)} chains', 'zh': f'主网默认使用抗量子签名：{len(d5)} 条'},
+             'body': [{'list': [live_item(v) for v in d5]}]},
+            {'id': 'opt-in', 'h': {'en': f'Post-quantum signatures as an opt-in on mainnet: {len(d4)} chains', 'zh': f'主网可以自选抗量子签名：{len(d4)} 条'},
+             'body': [{'list': [live_item(v) for v in d4]}]},
+            {'id': 'largest', 'h': {'en': 'Where the 10 largest coins stand', 'zh': '市值前 10 的链走到哪一步'},
+             'body': [{'list': [{'text': {'en': f"{v['name']} (#{v['rank']}): stage {v['stage']} · {STAGE_NAMES['en'][v['stage']]}", 'zh': f"{nm(v)['zh']}（市值第 {v['rank']}）：阶段 {v['stage']} · {STAGE_NAMES['zh'][v['stage']]}"},
+                                 'src': src_basis(v)} for v in top10]}]},
+            {'id': 'how', 'h': {'en': 'What counts as quantum-resistant here', 'zh': '这里怎样才算抗量子'},
+             'body': [{'p': {'en': 'A chain is listed above when holders can sign with a post-quantum scheme on its mainnet today (stage 4 or 5), shown by a primary source: code, a release, chain data or a merged proposal.',
+                             'zh': '持币人今天能在主网上用抗量子方案签名（阶段 4 或 5），并且有原始出处证明（代码、发布版本、链上数据或已合并的提案），才列在上面。'}},
+                      {'p': not_rating},
+                      {'links': [{'href': site + 'view/', 'text': {'en': f'All {total} chains by stage', 'zh': f'全部 {total} 条链按阶段分组'}},
+                                 {'href': site + 'method/#stages', 'text': {'en': 'How stages are set', 'zh': '阶段怎么定'}},
+                                 {'href': site + 'data/chains.csv', 'text': {'en': 'Download the data (CSV)', 'zh': '下载数据（CSV）'}}]}]},
+        ],
+        'qa': {'q': {'en': 'Which cryptocurrencies are quantum-resistant?', 'zh': '抗量子区块链有哪些？'}, 'ids': [v['id'] for v in d5 + d4]},
+        'sf': {'n': total, 'u': use, 'd': dflt, 'o': optin}, 'sf_ids': [v['id'] for v in sorted(d5 + d4, key=lambda v: (v['rank'] or 9999, v['name']))],
+    })
+
+    # 2. blockchains using ML-DSA signatures, grouped by where ML-DSA itself stands on each chain (0.7.27 acceptance): its own
+    # signature sets in the data (sig_sets: an ML-DSA set, FIPS 204 track) and their roles, not the chain's stage, which may come
+    # from another scheme (QRL signs with XMSS, Tidecoin with Falcon); pre-standard Dilithium is not ML-DSA and is listed apart
+    order = lambda vs: sorted(vs, key=lambda v: (v['rank'] or 9999, v['name'].lower()))
+    # a set counts as ML-DSA only when its source shows FIPS 204 ML-DSA itself: a set marked `conformance` (named ML-DSA, not shown
+    # to be it) is a Dilithium-family set like the pre-standard ones
+    is_ml = lambda r: bool(re.search(r'ml-dsa', r['scheme'], re.I)) and r.get('track') == 'std' and not r.get('conformance')
+    is_dil = lambda r: bool(re.search(r'dilithium|ml-dsa', r['scheme'], re.I)) and not is_ml(r)
+    LIVE = ('default', 'selectable', 'validators')
+
+    def ml_status(v):
+        rs = v.get('sig_sets') or []
+        ms = [r for r in rs if is_ml(r)]
+        if v['stage'] >= 4 and any(r['role'] in LIVE for r in ms):
+            return 'live'
+        if any(r['role'] == 'testnet' for r in ms):
+            return 'test'
+        if ms:
+            return 'plan'
+        if v['stage'] >= 4 and any(is_dil(r) and r['role'] in LIVE for r in rs):
+            return 'pre'
+        return None
+    ml_of = {v['id']: ml_status(v) for v in views}
+    grp = lambda k: order(v for v in views if ml_of[v['id']] == k)
+    ml_live, ml_test, ml_plan, ml_pre = grp('live'), grp('test'), grp('plan'), grp('pre')
+    ml = ml_live + ml_test + ml_plan
+    ROLE_W = {'default': ('default', '默认'), 'selectable': ('opt-in', '自选'), 'validators': ('validators', '验证人'), 'testnet': ('testnet', '测试网'),
+              'proposed': ('proposed', '提案'), 'experimental': ('experimental build', '实验版本'), 'verify': ('verification only', '只做验证'), 'legacy': ('legacy', '旧版')}
+    PRE_W = {'pre2': ('NIST round 2', 'NIST 第二轮'), 'pre3': ('NIST round 3', 'NIST 第三轮')}
+
+    def ml_item(v):
+        n, st, rs = nm(v), ml_of[v['id']], v.get('sig_sets') or []
+        pick = ([r for r in rs if is_ml(r) and r['role'] in LIVE] if st == 'live' else [r for r in rs if is_ml(r) and r['role'] == 'testnet'] if st == 'test' else
+                [r for r in rs if is_dil(r) and r['role'] in LIVE] if st == 'pre' else [r for r in rs if is_ml(r)]) or [r for r in rs if is_ml(r) or is_dil(r)]
+        def piece(r, i):
+            role = ROLE_W.get(r['role'], (r['role'], r['role']))
+            sn = r.get('since') or {}
+            ps = re.sub(r'\s*\([^()]*\)', '', r.get('params') or '').strip() or r['scheme']  # the sizes are on the designers page
+            if is_dil(r) and not r.get('conformance') and not ps.lower().startswith('dilithium'):
+                ps = r['scheme']
+            return ' · '.join([ps.replace(', ', '、') if i else ps, role[i]] + ([sn.get('zh') or sn.get('en') if i else sn['en']] if sn.get('en') else []))
+        seen, parts = set(), {'en': [], 'zh': []}
+        for r in pick:
+            k = piece(r, 0)
+            if k not in seen:
+                seen.add(k)
+                parts['en'].append(k)
+                parts['zh'].append(piece(r, 1))
+        text = {'en': f"{n['en']}: " + '; '.join(parts['en']), 'zh': f"{n['zh']}：" + '；'.join(parts['zh'])}
+        others = sorted({r['scheme'] for r in rs if r['role'] in LIVE and not is_ml(r)})
+        if st == 'pre':
+            r0 = pick[0]
+            w = r0.get('conformance') or dict(zip(('en', 'zh'), (lambda t: (f"{t[0]} Dilithium, the version before FIPS 204", f"{t[1]}的 Dilithium，FIPS 204 之前的版本"))(PRE_W.get(r0.get('track'), ('pre-standard', '标准之前')))))
+            text = {'en': text['en'] + f"; {w['en']}.", 'zh': text['zh'] + f"；{w['zh']}。"}
+        elif st != 'live' and v['stage'] >= 4 and others:
+            o = ', '.join(others)
+            text = {'en': text['en'] + f". Its mainnet signs with {o}, not ML-DSA.", 'zh': text['zh'] + f"。主网上用的是 {o}，不是 ML-DSA。"}
+        elif st == 'plan' and any(is_ml(r) and r['role'] == 'verify' for r in rs):
+            text = {'en': text['en'] + '. On mainnet, ML-DSA signatures are only verified (by contracts or for other chains); accounts do not sign with them.',
+                    'zh': text['zh'] + '。主网上只验证 ML-DSA 签名（合约或其他链的签名），账户本身不用它签名。'}
+        src = [{'href': chain_u(v), 'text': {'en': 'chain page', 'zh': '链页面'}}]
+        if pick and pick[0].get('source'):
+            src.append({'href': pick[0]['source'], 'text': {'en': 'source', 'zh': '出处'}})
+        return {'text': text, 'src': src}
+    pages.append({
+        'slug': 'ml-dsa', 'group': 'research', 'foot': 'data', 'menu': False, 'checked': checked_note,
+        'nav': {'en': 'Blockchains using ML-DSA signatures', 'zh': '用 ML-DSA 签名的区块链'},
+        'title': {'en': f"Which blockchains use ML-DSA signatures? {len(ml)} chains ({month['en']})",
+                  'zh': f"哪些区块链用 ML-DSA 签名？{len(ml)} 条链（{month['zh']}）"},
+        'desc': {'en': f'The {len(ml)} blockchains that use or propose ML-DSA (FIPS 204, formerly CRYSTALS-Dilithium), grouped by where ML-DSA stands on each, with its parameter sets and source.',
+                 'zh': f'用或提议用 ML-DSA（FIPS 204，前身是 CRYSTALS-Dilithium）的 {len(ml)} 条区块链，按 ML-DSA 在每条链上走到哪一步分组，每条写明参数集和出处。'},
+        'lede': {'en': f"As of {say_date(asof, 'en')}, {len(ml)} of the {total} blockchains we track use or propose ML-DSA, the NIST FIPS 204 signature standard formerly called CRYSTALS-Dilithium. "
+                       f"On {len(ml_live)} of them, holders can sign with ML-DSA on mainnet today; on {len(ml_test)}, ML-DSA runs only on a testnet; on {len(ml_plan)}, it is proposed, in research or only verified."
+                       + (f" Another {len(ml_pre)} sign on mainnet with Dilithium-family signatures not shown to be FIPS 204 ML-DSA." if ml_pre else ''),
+                 'zh': f"截至 {asof}，本站跟踪的 {total} 条区块链里，有 {len(ml)} 条在用或提议用 ML-DSA（NIST FIPS 204 签名标准）。"
+                       f"其中 {len(ml_live)} 条的持币人今天能在主网上用 ML-DSA 签名，{len(ml_test)} 条的 ML-DSA 只在测试网上，{len(ml_plan)} 条还在提案、研究阶段或只做验证。"
+                       + (f"ML-DSA 的前身是 CRYSTALS-Dilithium；另有 {len(ml_pre)} 条在主网上用 Dilithium 系签名，但没有证据表明是 FIPS 204 的 ML-DSA。" if ml_pre else '')},
+        'sections': [
+            {'id': 'mainnet', 'h': {'en': f'ML-DSA signatures live on mainnet: {len(ml_live)} chains', 'zh': f'主网上已能用 ML-DSA 签名：{len(ml_live)} 条'},
+             'body': [{'list': [ml_item(v) for v in ml_live]}]},
+            *([{'id': 'testnet', 'h': {'en': f'ML-DSA on a testnet only: {len(ml_test)} chains', 'zh': f'ML-DSA 只在测试网上：{len(ml_test)} 条'},
+                'body': [{'list': [ml_item(v) for v in ml_test]}]}] if ml_test else []),
+            {'id': 'proposals', 'h': {'en': f'ML-DSA proposed, in research or verification only: {len(ml_plan)} chains', 'zh': f'ML-DSA 在提案、研究中或只做验证：{len(ml_plan)} 条'},
+             'body': [{'list': [ml_item(v) for v in ml_plan]}]},
+            *([{'id': 'dilithium-family', 'h': {'en': f'Dilithium-family signatures on mainnet, not shown to be FIPS 204 ML-DSA: {len(ml_pre)} chains', 'zh': f'主网用 Dilithium 系签名，但没有证据表明是 FIPS 204 ML-DSA：{len(ml_pre)} 条'},
+                'body': [{'list': [ml_item(v) for v in ml_pre]}]}] if ml_pre else []),
+            {'id': 'about-ml-dsa', 'h': {'en': 'What ML-DSA is', 'zh': 'ML-DSA 是什么'},
+             'body': [{'p': {'en': 'ML-DSA is a lattice-based signature that NIST published as FIPS 204 in August 2024, in three parameter sets: ML-DSA-44, ML-DSA-65 and ML-DSA-87.',
+                             'zh': 'ML-DSA 是基于格的签名，NIST 于 2024 年 8 月发布为 FIPS 204，有三组参数：ML-DSA-44、ML-DSA-65 和 ML-DSA-87。'}},
+                      {'p': not_rating},
+                      {'links': [{'href': FIPS204_URL, 'text': {'en': 'FIPS 204 at NIST', 'zh': 'NIST 的 FIPS 204'}},
+                                 {'href': site + 'designers/#sig-sizes', 'text': {'en': 'Key and signature sizes', 'zh': '公钥和签名大小'}},
+                                 {'href': site + 'quantum-resistant-blockchains/', 'text': {'en': f'All {use} chains with post-quantum signatures on mainnet', 'zh': f'主网能用抗量子签名的全部 {use} 条链'}}]}]},
+        ],
+        'qa': {'q': {'en': 'Which blockchains use ML-DSA signatures?', 'zh': '哪些区块链用 ML-DSA 签名？'}, 'ids': [v['id'] for v in ml_live + ml_test + ml_plan]},
+        'sf': {'n': len(ml), 'm': len(ml_live), 'a': total}, 'sf_ids': [v['id'] for v in sorted(ml, key=lambda v: (v['rank'] or 9999, v['name']))],
+    })
+
+    # 3. quantum computer threat to crypto holders
+    expo = sorted((v for v in views if v.get('expo') and v['expo'].get('figure')), key=lambda v: v['rank'] or 9999)
+    nist = next((j for j in ((gov or {}).get('jurisdictions') or []) if j['id'] == 'us-nist'), None)
+    nist_ms = [x for x in (nist or {}).get('milestones', []) if x.get('verified')]
+    btc = next((v for v in views if v['id'] == 'bitcoin'), None)
+    can = (btc or {}).get('four') and btc['four'].get('can')
+    # (0.7.27 acceptance) figure · who · when, not "figure (who, when)": a publisher's own brackets would sit inside ours
+    exp_item = lambda v: {'text': {'en': ' · '.join(x for x in (f"{v['name']}: {v['expo']['figure']}", v['expo'].get('publisher'), v['expo'].get('date') and say_date(v['expo']['date'], 'en')) if x),
+                                   'zh': ' · '.join(x for x in (f"{nm(v)['zh']}：{v['expo'].get('figure_zh') or v['expo']['figure']}", v['expo'].get('publisher_zh') or v['expo'].get('publisher'), v['expo'].get('date')) if x)},
+                          'src': [{'href': chain_u(v), 'text': {'en': 'chain page', 'zh': '链页面'}}, {'href': v['expo']['source_url'], 'text': {'en': 'source', 'zh': '出处'}}]}
+    pages.append({
+        'slug': 'quantum-threat', 'group': 'research', 'foot': 'data', 'menu': False, 'checked': checked_note,
+        'nav': {'en': 'What a quantum computer threatens', 'zh': '量子计算机威胁的是什么'},
+        'title': {'en': 'Quantum computer threat to crypto holders: what is exposed and what to do', 'zh': '量子计算机对持币人有什么威胁？'},
+        'desc': {'en': 'What a large quantum computer would threaten for crypto holders, how many coins have exposed public keys, government deadlines, and what holders can do today, with sources.',
+                 'zh': '大型量子计算机会威胁持币人的什么、有多少币的公钥已经公开、各国政府的期限、持币人今天能做什么，都附出处。'},
+        'lede': {'en': f"As of {say_date(asof, 'en')}, holders can switch to post-quantum signatures on mainnet on only {use} of the {total} blockchains we track. "
+                       f"On the rest, a large enough quantum computer running Shor's algorithm could derive a private key from its public key (ECDSA, EdDSA, Schnorr) and sign for the coins. "
+                       + (f"Coins whose public key is already on chain are exposed first: for Bitcoin, {btc['expo']['figure']}, per {btc['expo'].get('publisher')}." if btc and (btc.get('expo') or {}).get('figure') else
+                          'Coins whose public key is already on chain are exposed first.'),
+                 'zh': f"截至 {asof}，本站跟踪的 {total} 条区块链里，只有 {use} 条的持币人能在主网上换用抗量子签名。"
+                       f"其余的链上，足够大的量子计算机运行 Shor 算法，可以从公钥推出私钥（ECDSA、EdDSA、Schnorr 签名都是这样），再替持币人签名转走币。"
+                       + (f"公钥已经公开在链上的币首当其冲：比特币有 {btc['expo'].get('figure_zh') or btc['expo']['figure']}，据 {btc['expo'].get('publisher_zh') or btc['expo'].get('publisher')}。" if btc and (btc.get('expo') or {}).get('figure') else
+                          '公钥已经公开在链上的币首当其冲。')},
+        'sections': [
+            {'id': 'exposed', 'h': {'en': 'Coins with a public key already on chain', 'zh': '公钥已经公开在链上的币'},
+             'tl': {'en': 'A public key shows on chain once an address has been spent from or reused, and in some output types from the start.',
+                    'zh': '地址转出过一次或被重复使用后，公钥就公开在链上；有些输出类型一开始就公开。'},
+             'body': [{'list': [exp_item(v) for v in expo]}]},
+            {'id': 'when', 'h': {'en': 'When', 'zh': '什么时候'},
+             'body': [{'p': {'en': 'We do not forecast a year. Governments have set dates for their own systems, not for blockchains:',
+                             'zh': '本站不预测年份。各国政府给自己的系统定了期限，不是给区块链定的：'}},
+                      *([{'list': [{'text': {'en': x['what_en'], 'zh': x['what_zh']}, 'src': [{'href': x['url'], 'text': {'en': 'NIST IR 8547', 'zh': 'NIST IR 8547'}}]} for x in sorted(nist_ms, key=lambda x: x['year'])]}] if nist_ms else []),
+                      {'links': [{'href': site + 'official/', 'text': {'en': 'Every government deadline', 'zh': '全部政府期限'}}]}]},
+            {'id': 'what-to-do', 'h': {'en': 'What a holder can do today', 'zh': '持币人今天能做什么'},
+             'body': [{'list': [{'en': f'On the {use} chains at stage 4 or 5: use the post-quantum signature; each chain page says how.', 'zh': f'阶段 4、5 的 {use} 条链：换用抗量子签名，每条链的页面写着怎么做。'},
+                                *([{'text': {'en': f"On Bitcoin: {can['en']}", 'zh': f"比特币：{can['zh']}"}, 'src': [{'href': chain_u(btc), 'text': {'en': 'Bitcoin page', 'zh': '比特币页面'}}]}] if can else []),
+                                {'en': 'On the other chains: there is no post-quantum step to take yet; their pages show each dated step.', 'zh': '其他链：还没有可做的抗量子步骤；链页面按日期列出每一步进展。'}]},
+                      {'p': not_rating},
+                      {'links': [{'href': site + 'quantum-resistant-blockchains/', 'text': {'en': f'The {use} chains with post-quantum signatures', 'zh': f'能用抗量子签名的 {use} 条链'}},
+                                 {'href': site + 'questions/', 'text': {'en': 'Common questions', 'zh': '常见问题'}}]}]},
+        ],
+        'qa': {'q': {'en': 'What is the quantum computer threat to crypto holders?', 'zh': '量子计算机对持币人有什么威胁？'}, 'ids': []},
+        'sf': {'n': total, 'u': use},
+    })
+    for p in pages:
+        check_text_doc(p, f'answer page {p["slug"]}')
+    return pages
+
+
 def recent_events(views, upto, days=90):
     """Latest milestones: every chain's dated timeline events in the last `days` days to `upto`, newest first (the chain pages' records).
     A row that carries a `group` text (en and zh, with {n}) and is not counted as progress is shown once for all the chains that
@@ -2782,6 +3052,7 @@ def main():
             sys.exit(f"{args.changes}/{c['slug']}.json: the file name is the issue's date (YYYY-MM-DD), optionally followed by -word, as in -patrol")
     corr = corrections(changes, {v['id'] for v in views + watch} | {r['id'] for r in removed})  # the Changes page keeps what it said about a project that was later removed
     head = headline(views, checked)
+    tpages = tpages + answer_pages(views, head, data_as_of(views, checked), load(DEADLINES, None))  # 0.7.27: the answer pages, counted from the data
     xs, xposts = head['x'], x_history(views)
     months = milestone_months(views, checked)
     events = milestone_events(views)
@@ -2804,7 +3075,9 @@ def main():
     lo90 = (date.fromisoformat(release['date']) - timedelta(days=90)).isoformat()
     # 0.7.26 (独立验收): up to the site's data date, not the release day: a change rated the day after the release (ETC 1→2 on
     # 12-21, Beijing) is on the chain page and in the stage history, so it is in this table too
-    hi90 = max(release['date'], data_as_of(views, checked))
+    # 0.7.27 (独立验收 0.7.26 #2): and up to the newest dated stage change in the data, so the page's own HTML holds every change
+    # its readers and crawlers should see, never fewer rows than a later render (a change rated after the data date counts too)
+    hi90 = max([release['date'], data_as_of(views, checked)] + [h['date'] for v in views for h in v['history'] if h.get('date')])
     # 0.7.14 (A8): each change carries the day of the event that triggered it ('event': the date of the chain's timeline entry with the
     # same source address, or None) as well as the day we rated it ('date'); the page leads with the event's day
     stage90 = sorted(({'id': v['id'], 'from': h['from'], 'to': h['to'], 'date': h['date'], 'url': h.get('url'),
@@ -2867,7 +3140,7 @@ def main():
                   'release': release, 'examples': examples, 'site_url': ORIGIN + path_for(lang, ''), 'site_root': ORIGIN + path_for('en', ''), 'public_root': ORIGIN + PUBLIC_BASE,
                   'asof': asof, 'method': method_versions[-1]['version'], 'shots': shots, 'logo_svg': LOGO_SVG,
                   'extra': {'milestones': True, 'designers': bool(people), 'official': bool(tl), 'verify': bool(archs), 'attention': bool(att),
-                            'pages': [{'slug': d['slug'], 'group': d['group'], 'foot': d.get('foot', ''), 'nav': page_text(d['nav'], lang)} for d in tpages]}, 'econ_vocab': econ_vocab,
+                            'pages': [dict({'slug': d['slug'], 'group': d['group'], 'foot': d.get('foot', ''), 'nav': page_text(d['nav'], lang)}, **({'menu': False} if d.get('menu') is False else {})) for d in tpages]}, 'econ_vocab': econ_vocab,
                   'gloss': [{'t': x['term'][lang], 'd': x['def'][lang], 'm': x['match'][lang]} for x in gloss]}
         hq, ha = home_answer(views, head, asof, lang)
         home_faq = home_faq_ld(hq, flat(ha, lang), asof, ORIGIN + path_for(lang, ''), lang)
@@ -2917,8 +3190,9 @@ def main():
             sp = ' ' if nm[-1].isascii() else ''
             page_u, badge_u, card_u, short_u = embed_urls(v, base)
             # the description and the structured data are cut from the rendered page (chain_card), after prerendering
-            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], sq=dict(zip(('q', 'a'), safe_answer(v, nm, lang))), nav=nav, corr=corr.get(v['id']), flash=next((f for f in flash if f['id'] == v['id'] and f['fresh']), None), embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u, 'w': embed_widths(v['stage'])}),
-                          t['chain_title'].format(name=nm, sp=sp, stage=v['stage'], stage_name=STAGE_NAMES[lang][v['stage']] if v['stage'] else ('还没有公开计划' if lang == 'zh' else 'no public plan'), date=(lambda d: f"{int(d[8:])} {['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][int(d[5:7]) - 1]} {d[:4]}" if lang == 'en' else d)(chain_date(v))), '', None))
+            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], sq=dict(zip(('q', 'a'), safe_answer(v, nm, lang))), nav=nav, corr=corr.get(v['id']), flash=next((f for f in flash if f['id'] == v['id'] and f['fresh']), None), embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u, 'w': embed_widths(v['stage'])},
+                                                                  **chain_answer_links(v, lang, nm)),
+                          CHAIN_TITLES.get(v['id'], {}).get(lang, t['chain_title']).format(name=nm, sp=sp, stage=v['stage'], stage_name=STAGE_NAMES[lang][v['stage']] if v['stage'] else ('还没有公开计划' if lang == 'zh' else 'no public plan'), date=(lambda d: f"{int(d[8:])} {['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][int(d[5:7]) - 1]} {d[:4]}" if lang == 'en' else d)(chain_date(v))), '', None))
         # a chain pending listing keeps its page (noindex, no badge, no card of its own, not in the sitemap): the page says what is missing
         for v in watch:
             nm = v['zh_name'] if lang == 'zh' and v['zh_name'] else v['name']
@@ -2952,6 +3226,17 @@ def main():
                 ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'zh-Hans' if lang == 'zh' else 'en', 'url': url,
                       'mainEntity': [{'@type': 'Question', 'name': sec['h'], 'url': f"{url}#{sec['id']}",
                                       'acceptedAnswer': {'@type': 'Answer', 'text': ans(sec)}} for sec in d['sections'] if sec.get('h') and sec.get('faq', True)]}
+            if d.get('qa'):  # an answer page (answer_pages): its question answered by its first paragraph, and the chains it lists
+                url = ORIGIN + path_for(lang, doc['slug'] + '/')
+                ld = [{'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'zh-Hans' if lang == 'zh' else 'en', 'url': url, 'dateModified': asof,
+                       'mainEntity': [{'@type': 'Question', 'name': d['qa']['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': d['lede'], 'url': url}}]}]
+                if d['qa']['ids']:
+                    by = {v['id']: v for v in views}
+                    items = [{'@type': 'ListItem', 'position': i + 1, 'name': by[x]['zh_name'] or by[x]['name'] if lang == 'zh' else by[x]['name'],
+                              'url': ORIGIN + path_for(lang, f'chains/{x}/')} for i, x in enumerate(d['qa']['ids'])]
+                    ld.append({'@context': 'https://schema.org', '@type': 'ItemList', 'name': d['title'], 'url': url, 'numberOfItems': len(items), 'itemListElement': items})
+                d = {k: x for k, x in d.items() if k not in ('qa', 'sf_ids')}
+                d['sf_ids'] = doc.get('sf_ids', [])
             pages.append((lang, doc['slug'] + '/', dict(common, page='prose', chains=[], doc=d), d['title'] + t['title_tail'], d['desc'], ld))
         if att:  # quantum attention: X post counts by week, with the peaks
             url = ORIGIN + path_for(lang, 'attention/')

@@ -550,10 +550,12 @@ def validate_chains():
             require(isinstance(sets,list),f'sig_sets is a list (empty = no verifiable implementation found): {cid}')
             for i,r in enumerate(sets or []):
                 w=f'{cid}.sig_sets[{i}]'
-                require(set(r)<= {'scheme','zh_name','family','params','param_std','track','role','since','since_date','since_tag','combo','param_tag','basis','break','source','note','track_text'} and {'scheme','family','params','param_std','track','role','since','source'}<=set(r),f'sig_sets row keys: {w}')
+                require(set(r)<= {'scheme','zh_name','family','params','param_std','track','role','since','since_date','since_tag','combo','param_tag','basis','break','source','note','track_text','conformance'} and {'scheme','family','params','param_std','track','role','since','source'}<=set(r),f'sig_sets row keys: {w}')
                 require(str(r.get('scheme') or '').strip() and str(r.get('params') or '').isascii() and r.get('params'),f'sig_sets scheme and ASCII params: {w}')
                 require(r.get('family') in ('lattice','hash','multivariate','code','isogeny','mpcith','symmetric','own','notsig'),f'sig_sets family is a NIST family, or notsig (a proof construction that is not a signature scheme): {w}')
                 require(type(r.get('param_std')) is bool,f'sig_sets param_std is true or false: {w}')
+                # 0.7.27: conformance = why a set named ML-DSA is not shown to be FIPS 204 ML-DSA itself (its source never says so, or no conformance test); such a set never counts as ML-DSA on mainnet
+                require(r.get('conformance') is None or (isinstance(r['conformance'],dict) and str(r['conformance'].get('en') or '').strip() and str(r['conformance'].get('zh') or '').strip()),f'sig_sets conformance is {{en, zh}}: {w}')
                 require(r.get('track') in ('std','sel','hash','round3','dropped','var','custom','pre2','pre3'),f'sig_sets track is a status: {w}')
                 require(r.get('basis') in (None,'FIPS 204','FIPS 205','SP 800-208'),f'sig_sets basis is the NIST standard the parameters depart from: {w}'); require(r.get('param_tag') in (None,'pre','r2'),f'sig_sets param_tag is pre (pre-standard version) or r2 (NIST round 2 parameter set): {w}')
                 sc=r.get('scheme') or ''

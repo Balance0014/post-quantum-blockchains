@@ -415,7 +415,7 @@ const UI = {
         vw_use_h: () => "Which blockchains can use post-quantum signatures today?",
     vw_use_d: (use, N, t3, p2, d) => `As of ${d}, ${use} of ${N} chains offer post-quantum signatures on mainnet. A to Z within each group; not a ranking.`,
     vw_g: ["Nothing public yet", "Research only", "A proposal only, nothing live", "Public testnet only, nothing on mainnet yet", "Holders can opt in to post-quantum signatures on mainnet", "Post-quantum signatures are the default on mainnet"],
-    ans_go: "Which can be used today, which only have a proposal",
+    ans_go: "Which can be used today, which only have a proposal", ans_more: "Related answers",
     ans_sz: "Compare public key and signature sizes of the schemes",
     cmp_pair: (a, b) => `${a} vs ${b}: post-quantum signatures side by side`,
     cmp_pair_d: (a, b) => `${name(a)} (stage ${a.stage}, ${stageName(a.stage)}) and ${name(b)} (stage ${b.stage}, ${stageName(b.stage)}) side by side: whether holders can use post-quantum signatures today, and the scheme.`,
@@ -431,7 +431,7 @@ const UI = {
     fx_add: "A chain is missing", fx_add_d: "Name it and link its code, its network and the post-quantum work it has shipped.", fx_add_b: "Request a listing",
     fx_fix: "A stage or a fact is wrong", fx_fix_d: "Say what should change and link the primary source: code at a fixed version, a release, on-chain data or the proposal itself.", fx_fix_b: "Report a correction",
     fx_rules: "What counts as evidence", fx_rules_l: ["Running code, on-chain parameters and proposals in a project's own proposal process set a stage.", "A project's own statement alone reaches stage 1 at most.", "Media articles and posts are leads, not evidence.", "When we change a stage, the change and its source go on the chain's page and into the change log."],
-    share: "Share", sh_page: "Share", sh_to: "Share to", sh_more: "More…", sh_link: "Text and link", sh_img_alt: "The image that goes out with your share", sh_save: "Save image", sh_copy_l: "Copy link", sh_style: "Change style", sh_text: "Ready-made text", sh_hold: "Press and hold the image to save it.", sh_close: "Close", sh_wait: "Drawing the image…", sh_fail: "The image could not be drawn. Reload the page to try again.", mk_fail: "The image could not be drawn. Change anything above to try again, or reload the page.", sh_saved: "Saved",  sh_paste: "Text copied: paste it into your LinkedIn post", sh_dl: "Download", crd_v: (v) => `data v${v}`, crd_id: "ID", cite_b: "Copy citation", cite_one: "One line", cite_pop: "Copy a citation",
+    share: "Share", sh_page: "Share", sh_to: "Share to", sh_more: "More…", sh_link: "Text and link", sh_img_alt: "The image that goes out with your share", sh_save: "Save image", sh_copy_l: "Copy link", sh_style: "Change style", sh_text: "Ready-made text", sh_hold: "Press and hold the image to save it.", sh_close: "Close", sh_wait: "Drawing the image…", sh_load: "Loading the image…", sh_fail: "The image could not be drawn. Reload the page to try again.", mk_fail: "The image could not be drawn. Change anything above to try again, or reload the page.", sh_saved: "Saved",  sh_paste: "Text copied: paste it into your LinkedIn post", sh_dl: "Download", crd_v: (v) => `data v${v}`, crd_id: "ID", cite_b: "Copy citation", cite_one: "One line", cite_pop: "Copy a citation",
     cite_line: (u, d, v) => `Data: Post-Quantum Blockchains (${u}) · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014), data checked ${d}, data version ${v}.`,
     shot_l1: "Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · @balance0014", shot_l2: (d, v, id) => `Data as of ${d} · data version ${v} · chart ${id} · Free to quote with a credit`,
     card_l1: (nm, s, sn) => [nm, `: stage ${s} · ${sn}`], card_l2: (d) => `Data checked ${d} · github.com/Balance0014/post-quantum-blockchains`, card_id: "Chart",
@@ -486,7 +486,7 @@ const UI = {
     q_show: (n) => `Show ${plural(n, "chain", "chains")} in the table`, q_more: (n) => `+${n} more`, q_none: "None at the moment.",
     dagger_key: "† Project statement. Not used to raise a stage.",
     rng: { all: "All · by year", y2: "2 years · by month", m3: "3 months · by week" }, rng_label: "Range",
-    mo_title2: "Post-quantum milestones over time", mo_note2: () => `Dated milestones by month.`,
+    mo_title2: "Post-quantum milestones over time", mo_note2: (n, r = "y2") => ({ all: "Dated milestones by year.", y2: "Dated milestones by month.", m3: "Dated milestones by week." })[r],
     mo_sparse: () => "",
     wk: (d) => `week of ${d}`,
     run_title: "How long post-quantum signatures have run on mainnet", run_note: (d) => `Years on mainnet, to ${d}.`,
@@ -798,7 +798,7 @@ const UI = {
         vw_use_h: () => "哪些区块链今天就能用抗量子签名？",
     vw_use_d: (use, N, t3, p2, d) => `截至 ${d}，收录的 ${N} 条链里，${use} 条主网提供抗量子签名。组内按名称 A 到 Z 排，不是排行。`,
     vw_g: ["暂无公开进展", "只有研究", "只有提案，还没有上线", "只在公共测试网上，主网还没有", "主网上持币人可以选用抗量子签名", "主网默认使用抗量子签名"],
-    ans_go: "哪些今天能用，哪些还只有提案",
+    ans_go: "哪些今天能用，哪些还只有提案", ans_more: "相关问答",
     ans_sz: "比较各方案的公钥和签名大小",
     cmp_pair: (a, b) => `${a}${/[\x00-\x7f]$/.test(a) ? " " : ""}对比${/^[\x00-\x7f]/.test(b) ? " " : ""}${b}：抗量子签名各走到哪一步`,
     cmp_pair_d: (a, b) => `${name(a)}（阶段 ${a.stage}，${stageName(a.stage)}）和${/^[\x00-\x7f]/.test(name(b)) ? " " : ""}${name(b)}（阶段 ${b.stage}，${stageName(b.stage)}）并排：持币人今天能不能用抗量子签名，用的什么方案。`,
@@ -814,7 +814,7 @@ const UI = {
     fx_add: "漏了一条链", fx_add_d: "写上名字，附上它的代码、网络和已经上线的抗量子功能。", fx_add_b: "申请收录",
     fx_fix: "阶段或事实写错了", fx_fix_d: "写清哪里该改，附上原始出处：固定版本的代码、版本发布、链上数据或提案原文。", fx_fix_b: "提交纠错",
     fx_rules: "什么算证据", fx_rules_l: ["在跑的代码、链上参数、项目自己提案流程里的提案，才能评定阶段。", "只有项目方自己的说法，最多到阶段 1。", "媒体文章和帖子只当线索，不当证据。", "调整阶段时，改动和出处都写在链页上，并记进更新记录。"],
-    share: "分享", sh_page: "分享", sh_to: "分享到", sh_more: "更多…", sh_link: "文字和链接", sh_img_alt: "随这次分享发出的图片", sh_save: "保存图片", sh_copy_l: "复制链接", sh_style: "改样式", sh_text: "现成的文字", sh_hold: "长按图片即可保存。", sh_close: "关闭", sh_wait: "正在画图…", sh_fail: "图没画出来。刷新页面再试一次。", mk_fail: "图没画出来。改一下上面任何一项再试，或刷新页面。", sh_saved: "已保存",  sh_paste: "文字已复制，粘贴到领英帖子里", sh_dl: "下载", crd_v: (v) => `数据版本 v${v}`, crd_id: "编号", cite_b: "复制引用", cite_one: "一句话", cite_pop: "复制引用",
+    share: "分享", sh_page: "分享", sh_to: "分享到", sh_more: "更多…", sh_link: "文字和链接", sh_img_alt: "随这次分享发出的图片", sh_save: "保存图片", sh_copy_l: "复制链接", sh_style: "改样式", sh_text: "现成的文字", sh_hold: "长按图片即可保存。", sh_close: "关闭", sh_wait: "正在画图…", sh_load: "图片加载中…", sh_fail: "图没画出来。刷新页面再试一次。", mk_fail: "图没画出来。改一下上面任何一项再试，或刷新页面。", sh_saved: "已保存",  sh_paste: "文字已复制，粘贴到领英帖子里", sh_dl: "下载", crd_v: (v) => `数据版本 v${v}`, crd_id: "编号", cite_b: "复制引用", cite_one: "一句话", cite_pop: "复制引用",
     cite_line: (u, d, v) => `出处：抗量子区块链进度表（${u}） · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014），数据核对 ${d}，数据版本 ${v}。`,
     shot_l1: "抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · @balance0014", shot_l2: (d, v, id) => `数据截至 ${d} · 数据版本 ${v} · 图号 ${id} · 引用注明出处即可`,
     card_l1: (nm, s, sn) => [nm, `：阶段 ${s} · ${sn}`], card_l2: (d) => `数据核对 ${d} · github.com/Balance0014/post-quantum-blockchains`, card_id: "图号",
@@ -869,7 +869,7 @@ const UI = {
     q_show: (n) => `在表格中查看这 ${n} 条`, q_more: (n) => `另有 ${n} 条`, q_none: "目前没有。",
     dagger_key: "† 项目自述，不用于上调阶段。",
     rng: { all: "全部 · 按年", y2: "近 2 年 · 按月", m3: "近 3 个月 · 按周" }, rng_label: "范围",
-    mo_title2: "抗量子里程碑数量", mo_note2: () => `按月的带日期进展。`,
+    mo_title2: "抗量子里程碑数量", mo_note2: (n, r = "y2") => ({ all: "按年的带日期进展。", y2: "按月的带日期进展。", m3: "按周的带日期进展。" })[r],
     mo_sparse: () => "",
     wk: (d) => `${d} 当周`,
     run_title: "抗量子签名在主网上运行了多久", run_note: (d) => `上线主网的年数，截至 ${d}。`,
@@ -1429,7 +1429,11 @@ const ICON_SEARCH = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden
 const ICON_GO = `<svg class="go" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 /* text pages from data/pages/*.json (built only when their file exists), by menu group */
-const tpages = (g) => ((D.extra || {}).pages || []).filter((x) => x.group === g);
+/* 0.7.27: the answer pages (the list with sources, ML-DSA, the threat), one row of links under the home answer */
+const ansPages = () => { const ps = ((D.extra || {}).pages || []).filter((x) => x.menu === false); return ps.length ? `<p class="hq-go">${ps.map((x) => `<a href="${href(x.slug + "/")}">${esc(x.nav)}\u00a0→</a>`).join(`<span class="hq-go-sep" aria-hidden="true"> · </span>`)}</p>` : ""; };
+/* 0.7.27: on a chain page, the answer pages that list this chain (build_site.chain_answer_links) */
+const ansMore = () => { const ps = ((D.extra || {}).pages || []).filter((x) => (D.more || []).includes(x.slug)); return ps.length ? `<nav class="row-btns" aria-label="${esc(L("ans_more"))}">${ps.map((x) => `<a class="btn" href="${href(x.slug + "/")}">${esc(x.nav)} →</a>`).join("")}</nav>` : ""; };
+const tpages = (g) => ((D.extra || {}).pages || []).filter((x) => x.group === g && x.menu !== false); /* 0.7.27: the answer pages stay out of the top menu (footer, home answer and chain pages link them) */
 
 /* ---------- shared chrome ---------- */
 function chrome(view) {
@@ -2200,7 +2204,7 @@ function shareRows(o, say0) {
   const full = sayLink(say, o.url), shown = esc(full.slice(0, full.length - o.url.length)) + citeFmt(o.url);
   const shot = o.img && hasShot(o.img) ? shotURL(o.img, "png") : "", src = o.job ? "" : o.card || shot || ogOf(o.url);
   const rows = [
-    src || o.job ? `<figure class="sp-img"><img alt="${esc(L("sh_img_alt"))}" width="1200" height="630" ${src ? `data-src="${esc(src)}"` : ""}>${o.job ? `<span class="sp-wait" role="status">${esc(L("sh_wait"))}</span>` : ""}${o.imageError ? `<span class="sp-wait sp-error" role="status" hidden></span>` : ""}</figure>` : "",
+    src || o.job ? `<figure class="sp-img" style="aspect-ratio:1200/630"><img alt="${esc(L("sh_img_alt"))}" width="1200" height="630" ${src ? `data-src="${esc(src)}"` : ""}>${o.job ? `<span class="sp-wait" role="status">${esc(L("sh_wait"))}</span>` : ""}${o.imageError ? `<span class="sp-wait sp-error" role="status" hidden></span>` : ""}</figure>` : "",
     `<div class="sp-r sp-net"><div class="sp-n"><button type="button" class="shm sp-sys" data-shs hidden ${rnd(L("sh_more"), ICON_SYS)}</button>${PRE ? "" : shareNets(o.url, say)}</div></div>`,
     `<div class="sp-r sp-act"><button type="button" class="shm" data-cpl ${rnd(L("sh_copy_l"), ICON_COPYLINK)}</button>${src || o.job ? `<button type="button" class="shm" data-sv ${rnd(L("sh_save"), ICON_SAVE)}</button>` : ""}${o.make ? `<a class="shm" data-style href="${esc(makeURL(o.make))}" ${rnd(L("sh_style"), ICON_STYLE)}</a>` : ""}</div>`,
     `<p class="sp-hold note-small" role="status" hidden>${esc(L("sh_hold"))}</p>`,
@@ -2236,7 +2240,10 @@ const SH_DRAWN = new Map(); /* a view's drawn image, kept for the next time its 
 /* the panel's image: a ready card at its address, or a view's image drawn now with the same drawer as the image maker */
 async function shareImg(p) {
   const fig = p.querySelector(".sp-img"); if (!fig) return;
-  const im = fig.querySelector("img"), wait = fig.querySelector(".sp-wait") || {}, job = p._job, me = (p._me = (p._me || 0) + 1);
+  const job = p._job, im = fig.querySelector("img");
+  /* 0.7.27 (acceptance): a ready card says it is loading in its frame (added here, not in the page: the first paint's inline style stays as it is) */
+  if (!job && im.dataset.src && !fig.querySelector(".sp-wait")) { const w = document.createElement("span"); w.className = "sp-wait"; w.setAttribute("role", "status"); w.textContent = L("sh_load"); fig.append(w); }
+  const wait = fig.querySelector(".sp-wait") || {}, me = (p._me = (p._me || 0) + 1);
   const bad = () => { if (p._me !== me) return; p.querySelectorAll("[data-sv]").forEach((b) => { b.hidden = true; }); if (!job && !wait.classList?.contains("sp-error")) { fig.hidden = true; return; } wait.hidden = false; wait.textContent = L("sh_fail"); }; /* a ready card that is missing hides its box; a drawing that failed says what to do */
   const show = (src) => { if (p._me !== me) return; im.onload = () => { if (p._me !== me) return; fig.dataset.ready = "1"; wait.hidden = true; p.querySelectorAll("[data-sv]").forEach((b) => { b.hidden = false; }); shareFile(p, im); }; im.onerror = bad; im.src = src; };
   delete fig.dataset.ready;
@@ -2280,6 +2287,13 @@ function sharePlace(p, b) {
   if (r.right > innerWidth - 12) { p.style.left = "auto"; p.style.right = "0"; }
   if (p.getBoundingClientRect().left < 12) { p.style.right = "auto"; p.style.left = 12 - b.closest(".share").getBoundingClientRect().left + "px"; }
 }
+/* 0.7.27 (acceptance): a ready card starts loading as the pointer or focus reaches its Share button, so the panel rarely opens on an empty frame */
+function shareWarm(e) {
+  const b = e.target.closest && e.target.closest(".share-b"), p = b && document.getElementById(b.getAttribute("aria-controls"));
+  const im = p && p.querySelector(".sp-img img[data-src]");
+  if (im && !im.dataset.warm) { im.dataset.warm = "1"; new Image().src = im.dataset.src; }
+}
+if (typeof document !== "undefined" && document.addEventListener) ["pointerover", "focusin", "touchstart"].forEach((k) => document.addEventListener(k, shareWarm, { passive: true }));
 function shareOpen(b, viaLink) {
   shareClose();
   const p = document.getElementById(b.getAttribute("aria-controls")), live = SHARE_LIVE[p.id];
@@ -2503,6 +2517,8 @@ function cumHTML() {
 }
 /* milestones over time: range and granularity change together (all by year, 2 years by month, 3 months by week) */
 let mrange = "y2";
+/* 0.7.27: the caption under the chart says the granularity of the range chosen (it said "by month" for every range) */
+const moSub = () => { const el = document.getElementById("mo-sub"); if (el) el.textContent = L("mo_note2")(D.chain_count, mrange); };
 const isoDay = (t) => new Date(t).toISOString().slice(0, 10);
 function bins(range) {
   const ev = D.events, c = D.checked;
@@ -2546,7 +2562,7 @@ function monthsBody(range) {
 function monthsHTML() {
   const seg = `<div class="seg" role="group" aria-label="${esc(L("rng_label"))}">${["all", "y2", "m3"].map((r) => `<button type="button" data-rng="${r}" aria-pressed="${mrange === r}">${esc(L("rng")[r])}</button>`).join("")}</div>`;
   const keys = L("mo_types").map((t, j) => `<span class="s${j + 2}"><i></i>${esc(t)}</span>`).join("");
-  return fig({ id: "fig-months", say: { n: D.chain_count, k: D.events.length }, h: "h3", scope: L("sc_all")(D.chain_count), title: L("mo_title2"), sub: esc(L("mo_note2")(D.chain_count)) + info(L("mo_fine"), L("mo_title2")), csv: "chart-milestones-month.csv", src: SRC_CHAINS, tools: seg,
+  return fig({ id: "fig-months", say: { n: D.chain_count, k: D.events.length }, h: "h3", scope: L("sc_all")(D.chain_count), title: L("mo_title2"), sub: `<span id="mo-sub">${esc(L("mo_note2")(D.chain_count, mrange))}</span>` + info(L("mo_fine"), L("mo_title2")), csv: "chart-milestones-month.csv", src: SRC_CHAINS, tools: seg,
     body: `<div id="mbody">${monthsBody(mrange)}</div><div class="keys">${keys}</div>` });
 }
 /* the same dates by year: one bar per year for the chains added that year (native and upgraded stacked), the running
@@ -3255,7 +3271,7 @@ function renderHome() {
       <p class="sub-rl"><a href="${href("listing/")}">${esc(L("wl_rules"))}</a></p>
       <div id="watchw">${watchHTML()}</div>
     </section>
-    ${D.ans ? `<section class="layer" aria-labelledby="hq-ans-h"><div class="fig hq-ans"><div class="fig-h"><h2 id="hq-ans-h">${esc(D.ans.q)}</h2></div><div class="fig-b">${D.ans.a.map((x) => Array.isArray(x) ? `<ul class="hq-n">${x.map((n) => `<li><a href="${chainURL(n.id)}">${esc(n.name)}</a>${esc(n.sep)}</li>`).join("")}</ul>` : typeof x === "string" ? `<p>${esc(x)}</p>` : `<p class="note-small">${esc(x.small)}</p>`).join("\n")}<p class="hq-go"><a href="${href("view/")}">${esc(L("ans_go"))}\u00a0→</a><span class="hq-go-sep" aria-hidden="true"> · </span><a href="${href("designers/#sig-sizes")}">${esc(L("ans_sz"))}\u00a0→</a></p></div></div></section>` : ""}
+    ${D.ans ? `<section class="layer" aria-labelledby="hq-ans-h"><div class="fig hq-ans"><div class="fig-h"><h2 id="hq-ans-h">${esc(D.ans.q)}</h2></div><div class="fig-b">${D.ans.a.map((x) => Array.isArray(x) ? `<ul class="hq-n">${x.map((n) => `<li><a href="${chainURL(n.id)}">${esc(n.name)}</a>${esc(n.sep)}</li>`).join("")}</ul>` : typeof x === "string" ? `<p>${esc(x)}</p>` : `<p class="note-small">${esc(x.small)}</p>`).join("\n")}<p class="hq-go"><a href="${href("view/")}">${esc(L("ans_go"))}\u00a0→</a><span class="hq-go-sep" aria-hidden="true"> · </span><a href="${href("designers/#sig-sizes")}">${esc(L("ans_sz"))}\u00a0→</a></p>${ansPages()}</div></div></section>` : ""}
     <section id="charts" class="layer" aria-labelledby="charts-h">
       ${secH("charts", "", L("charts_h"), "")}
       <div id="chartsb">${chartsHTML()}</div>
@@ -3336,7 +3352,7 @@ function renderHome() {
     const vw = e.target.closest("[data-view]");
     if (vw) { reset({ view: vw.dataset.view }); renderTable(true); toTable(); return; }
     const rg = e.target.closest("[data-rng]");
-    if (rg) { mrange = rg.dataset.rng; setHTML(document.getElementById("mbody"), monthsBody(mrange)); document.querySelectorAll("[data-rng]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.rng === mrange))); return; }
+    if (rg) { mrange = rg.dataset.rng; setHTML(document.getElementById("mbody"), monthsBody(mrange)); moSub(); document.querySelectorAll("[data-rng]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.rng === mrange))); return; }
     /* 0.7.8: a stage row of the chart opens its chains under it, in place; the page does not move */
     const sr = e.target.closest(".sr-b");
     if (sr) { const open = sr.getAttribute("aria-expanded") !== "true"; sr.setAttribute("aria-expanded", String(open)); document.getElementById(sr.getAttribute("aria-controls")).hidden = !open; return; }
@@ -3709,13 +3725,13 @@ function renderChain() {
     <header class="dhead"><h1>${chainIcon(c, 40)}<span class="dh-n">${esc(name(c))}</span>${lang === "zh" && c.zh_name ? ` <span class="alt">${esc(c.name)}</span>` : ""}${c.formerly ? ` <span class="alt">${esc(L("formerly")(c.formerly))}</span>` : ""}${c.no_team ? " " + noTeam(c) : ""}${newTag(c)}${D.wpage ? " " + wTag() : ""}</h1><div class="meta">${meta}</div><div class="pg-share">${shareMenu({ id: "chain", label: L("sh_page"), url: `${D.site_url}chains/${c.id}/`, date: c.reviewed, embed: D.embed ? embedBody(c, D.embed, lang, true) + `<p class="note-small"><a href="${href("data/")}#embed">${esc(L("emb_more"))} →</a></p>` : "", foot: crdLine(c), make: D.wpage ? "" : `k=chain&c=${c.id}`, ...(D.wpage ? { card: `${D.base}assets/og.png` } : {}) })}</div></header>
     ${D.wpage ? watchNote(c) : listNotes(c)}
     <section class="card answer s${c.stage}" aria-label="${esc(L("q")(name(c)))}"><span class="eyebrow">${esc(L("q")(name(c)))}</span>
-      <p class="claim">${esc(L("answer")(c.reviewed, name(c), c.stage, stageName(c.stage)))}</p>${limHTML(c)}
+      <p class="claim">${esc(L("answer")(c.reviewed, name(c), c.stage, stageName(c.stage)))}</p>${D.lead ? `<p class="basis qlead">${esc(D.lead)}</p>` : ""}${limHTML(c)}
       <dl class="facts"><div><dt>${esc(L("d_algo_h"))}</dt><dd>${algoPre(c) || ssChips(c) || esc(L("v_ns"))}</dd></div><div><dt>${esc(L("d_cov_h"))}</dt><dd>${esc(L("cov")[c.cov])}</dd></div>${expoFact(c)}<div><dt>${esc(L("f_net"))}</dt><dd>${((w) => `<span class="nw">${dotHTML(c)} ${esc(w[0])}</span>${w.length > 1 ? " " + esc(w.slice(1).join(" ")) : ""}`)(stLab(c).split(" "))}</dd></div></dl>${cardSrc(c)}${c.chips.includes("broken") && c.flab && c.flab.broken ? `<p class="note-small facts-note">${esc(T(c.flab.broken))}</p>` : ""}
       <div class="scalebox6"><div class="cap">${badgeTerm(c.stage)}${youngNet(c)}</div>${scale6(c.stage)}</div>
       <details class="dsc why"><summary>${esc(L("why")(c.stage))}${ICON_CHEV}</summary>
       ${(c.basis_parts || []).length ? basisParts(c) : `<p class="basis">${esc(T(c.basis))}${c.basis_more ? `${SEP(T(c.basis))}<a href="${href("method/")}#${c.basis_more.anchor}">${esc(T(c.basis_more.label))} →</a>` : ""}</p>`}
       ${c.basis_src && !(c.basis_parts || []).length ? `<span class="cite-src">${esc(L("answer_src")(c.stage))}${CO()}${srcLink(c.basis_src, c.basis_lbl && T(c.basis_lbl))}${dagger(c.basis_grade)}</span>` : ""}${sinceLine(c)}</details>
-      ${holder}
+      ${holder}${ansMore()}
       ${D.corr ? `<p class="note-small corr-line"><a href="${href(`changes/${D.corr.slug || D.corr.date}/`)}#${esc(c.id)}">${esc(L("cr_line")(D.corr.date === c.reviewed ? "" : fmtDate(D.corr.date), T(D.corr.short)))} →</a></p>` : ""}<!-- 0.7.24 (设计走查 P0-7): the correction sits with the answer it corrects, beside "Report an error" -->
       <div class="appeal"><a class="btn" href="${fixURL(c)}" target="_blank" rel="noopener" title="${esc(L("appeal_def"))}">${esc(L("appeal"))} ↗</a>${noGh()}</div>
       <p class="sc-mark mono" aria-hidden="true">${esc(WM_U)} · ${esc(WM_H)}</p></section>
@@ -4522,7 +4538,7 @@ function renderProse() {
   const toc = heads.length > 2 && d.slug !== "questions" ? tocNav(heads.map((x) => [x.id, x.h])) : ""; /* 0.7.14: nine questions are scanned as headings; no list of them above */
   put("app", () => `<div class="page"><section class="how"><article class="prose">
     <h1>${esc(d.title)}</h1>${d.lede ? `<p class="lede" data-desc>${esc(d.lede)}</p>` : ""}
-    ${d.updated ? `<p class="pg-date">${esc(L("tp_updated")(fmtDate(d.updated)))}</p>` : ""}${toc}
+    ${d.updated ? `<p class="pg-date">${esc(L("tp_updated")(fmtDate(d.updated)))}</p>` : d.checked ? `<p class="pg-date">${esc(d.checked)}</p>` : ""}${toc}
     ${d.sections.map((x) => `${x.h ? `<h2 id="${x.id}">${esc(x.h)}</h2>` : `<div id="${x.id}"></div>`}${x.tl ? `<p class="m-tl">${esc(x.tl)}</p>` : ""}${x.body.map(block).join("")}`).join("")}
     ${d.slug === "questions" ? glossHTML() : ""}
     <p class="note-small"><a href="${href("about/")}">${esc(L("nav_about"))} →</a> · <a href="${href("method/")}">${esc(L("nav_method"))} →</a></p>
@@ -4984,7 +5000,7 @@ function renderMilestones() {
     const rm = e.target.closest("[data-run]");
     if (rm) { const box = document.getElementById("run-rows"), open = !box.classList.contains("all"); box.classList.toggle("all", open); rm.setAttribute("aria-expanded", String(open)); rm.textContent = open ? L("show_less") : L("show_all")(box.querySelectorAll(".rr:not(.ax)").length); VSTEP.set("run", open ? 1 : 0, 0, e); }
     const rg = e.target.closest("[data-rng]");
-    if (rg) { mrange = rg.dataset.rng; setHTML(document.getElementById("mbody"), monthsBody(mrange)); document.querySelectorAll("[data-rng]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.rng === mrange))); VSTEP.set("rng", mrange, "y2", e); }
+    if (rg) { mrange = rg.dataset.rng; setHTML(document.getElementById("mbody"), monthsBody(mrange)); moSub(); document.querySelectorAll("[data-rng]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.rng === mrange))); VSTEP.set("rng", mrange, "y2", e); }
   });
   VSTEP.bind("run", "0", (v) => { const rm = document.querySelector("#app [data-run]"), box = document.getElementById("run-rows"); if (rm && box && box.classList.contains("all") !== (v === "1")) rm.click(); });
   VSTEP.bind("rng", "y2", (v) => { const b = document.querySelector(`#app [data-rng="${CSS.escape(v)}"]`); if (b && b.getAttribute("aria-pressed") !== "true") b.click(); });
@@ -6028,8 +6044,8 @@ const PLACE = (() => {
     requestAnimationFrame(() => { go(); requestAnimationFrame(go); });
     if (document.fonts) document.fonts.ready.then(() => requestAnimationFrame(go));
     if (document.readyState !== "complete") window.addEventListener("load", go, { once: true });
-    [300, 800, 1600].forEach((t) => setTimeout(go, t));
-    setTimeout(() => { stop(); root.classList.remove("pq-cv"); }, 1700);
+    [300, 800, 1600, 2400].forEach((t) => setTimeout(go, t)); /* 0.7.27: once more after the slower sections of a phone have settled */
+    setTimeout(() => { stop(); root.classList.remove("pq-cv"); }, 2500);
   }
   /* saved as the reader scrolls (a pause of 0.2 s), when they follow a link and when the page is left */
   let last = here(), st = 0, left = null, leftT = 0;

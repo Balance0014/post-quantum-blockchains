@@ -16,6 +16,9 @@ test.describe('A chart share address opens at its chart', () => {
       await expect(h).toBeInViewport();
       const top = await h.evaluate((e) => e.getBoundingClientRect().top);
       expect(top, 'the chart heading sits near the top of the screen').toBeLessThan(page.viewportSize().height / 3);
+      // 0.7.27 (独立验收 0.7.26 #3): and wholly below the sticky header, not partly under it
+      const under = await page.locator('header.top').evaluate((e) => e.getBoundingClientRect().bottom);
+      expect(top, 'the chart heading is below the header').toBeGreaterThanOrEqual(under + 8);
     });
   }
 });

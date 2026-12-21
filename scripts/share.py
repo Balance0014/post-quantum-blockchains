@@ -431,7 +431,9 @@ def _facts(lang, rel, d, ctx):
         # B17: the data page's card shows the chains in the files (biggest first), not the same picture as other pages
         return {'t': 'data', 'n': n}, {'ids': [v['id'] for v in sorted((v for v in views if v['rank'] is not None), key=lambda v: v['rank'])][:GRID_MAX]}
     if page == 'prose':
-        return {'t': d['doc'].get('slug') or rel.strip('/'), 'n': sum(1 for s in d['doc']['sections'] if s.get('h'))}, {}
+        f = {'t': d['doc'].get('slug') or rel.strip('/'), 'n': sum(1 for s in d['doc']['sections'] if s.get('h'))}
+        # 0.7.27: an answer page (build_site.answer_pages) carries its own counts, and the chains its image shows
+        return dict(f, **(d['doc'].get('sf') or {})), ({'ids': d['doc']['sf_ids'][:GRID_MAX]} if d['doc'].get('sf_ids') else {})
     return {'t': page, 'n': n}, {}
 
 
