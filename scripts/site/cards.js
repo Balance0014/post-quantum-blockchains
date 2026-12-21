@@ -468,7 +468,7 @@
 
     }
     const tiles = R.kind === "sigs"
-      ? [[String(R.n || (R.rows || []).length), en ? "parameter sets" : "个参数集"], [String(R.std || 0), en ? "standard" : "标准参数"], [String(R.brk || 0), en ? "published breaks" : "已公开的攻击"]]
+      ? [[String(R.n || (R.rows || []).length), en ? "parameter sets" : "个参数集"], [String(R.std || 0), en ? "standard" : "标准参数"], [R.brk ? String(R.brk) : (en ? "None" : "未发现"), en ? (R.brk === 1 ? "published break found" : "published breaks found") : "公开攻击"]] /* the page's own words: "None found" / "未发现", never "0 published breaks" */
       : [[String(R.n || (R.rows || []).length), en ? "dated steps" : "步进展"], [R.d ? String(R.d) : "—", en ? "latest step" : "最近一步"]];
     const gap = 16, tw = (CW - gap * (tiles.length - 1)) / tiles.length, th = 92;
     tiles.forEach(([n, lab], i) => {
@@ -480,7 +480,11 @@
     const bottom = H - 100, room = bottom - y;
     const midStart = R.kind === "prog" ? 0.23 : 0.47;
     const rows = (R.rows || []).slice(0, 5).map(([a, b, d]) => {
-      fnt(x, 700, 24); const left = wrap(x, scrub(a), CW * (midStart - 0.03));
+      /* a sigs row's first cell is the scheme, then its parameters on their own line(s), so a name never runs into its sizes */
+      const [a0, a1] = String(a || "").split("\n");
+      fnt(x, 700, 24); const left = wrap(x, scrub(a0), CW * (midStart - 0.03)), bold = left.length;
+      if (a1) { fnt(x, 500, 24); left.push(...wrap(x, scrub(a1), CW * (midStart - 0.03))); }
+      left.bold = bold;
       fnt(x, 500, 24); const mid = wrap(x, scrub(b), CW * (0.77 - midStart));
       const host = scrub(d), hostWidth = CW * 0.20;
       const right = x.measureText(host).width <= hostWidth ? host : (host ? (en ? "Source on page" : "出处见原页") : "");
@@ -507,7 +511,7 @@
       const rh = min + extra, boxH = rh - 10;
       x.fillStyle = i % 2 ? C.dark : C.tile; rr(x, pad, y, CW, boxH, 10); x.fill();
       const lines = Math.max(left.length, mid.length), ty = y + Math.round((boxH - lines * 28) / 2) + 22;
-      fnt(x, 700, 24); x.fillStyle = C.ink; left.forEach((l, k) => text(x, l, pad + 18, ty + k * 28));
+      left.forEach((l, k) => { const b = left.bold == null || k < left.bold; fnt(x, b ? 700 : 500, 24); x.fillStyle = b ? C.ink : C.ink2; text(x, l, pad + 18, ty + k * 28); });
       fnt(x, 500, 24); x.fillStyle = C.ink2; mid.forEach((l, k) => text(x, l, pad + CW * midStart, ty + k * 28));
       if (right) { fnt(x, 500, 24); x.fillStyle = C.label; x.textAlign = "right"; text(x, right, pad + CW - 18, ty); x.textAlign = "left"; }
       y += rh;

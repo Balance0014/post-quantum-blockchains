@@ -1158,7 +1158,7 @@
      "label": "EIP-8141"
     }
    ],
-   "last_reviewed": "2026-12-17",
+   "last_reviewed": "2026-12-18",
    "migration": {
     "value": "planned",
     "en": "Ethereum's post-quantum plan moves accounts to post-quantum signatures through account abstraction and signature-verification precompiles; no activation date is set.",
@@ -1360,8 +1360,8 @@
      },
      "source": "https://github.com/ethereum/EIPs/blob/525e7504f285cdcd72c4c516b4708f3ee1cddcb9/EIPS/eip-8141.md#L260",
      "note": {
-      "en": "A built-in verifier in the Frame Transaction (EIP-8141), which EIP-8081 lists as Scheduled for Inclusion in Hegota; still Draft. The repository warns it is under audit and may change.",
-      "zh": "内置在框架交易（EIP-8141）里的验签；EIP-8081 把它列为 Hegota 的“计划纳入”，但仍是草案。代码仓警告它仍在审计，可能修改。"
+      "en": "A built-in verifier in the Frame Transaction (EIP-8141), which EIP-8081 lists as Scheduled for Inclusion in Hegotá; still Draft. The repository warns it is under audit and may change.",
+      "zh": "内置在框架交易（EIP-8141）里的验签；EIP-8081 把它列为 Hegotá 的“计划纳入”，但仍是草案。代码仓警告它仍在审计，可能修改。"
      }
     },
     {
@@ -2222,6 +2222,20 @@
     },
     {
      "date": "2026-12-17",
+     "type": "research",
+     "grade": "official",
+     "name": "Solana Foundation post: core developers now target February 2027 for post-quantum signatures on mainnet, starting with ML-DSA-44, and for post-quantum finality in consensus (SIMD-0772). It lists an Agave post-quantum public testnet cluster and a signature registry for December 2026 as upcoming.",
+     "zh": "Solana 基金会文章：核心开发者把目标提前到 2027 年 2 月，主网上线抗量子签名（先上 ML-DSA-44），并为共识加上抗量子终局性（SIMD-0772）。文中把 Agave 抗量子公开测试集群和签名登记列为 2026 年 12 月即将上线。",
+     "status": {
+      "en": "Target, not live; no feature gate yet",
+      "zh": "目标，尚未上线；还没有功能开关"
+     },
+     "source_url": "https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-12-17",
      "type": "proposal",
      "grade": "primary",
      "name": "SIMD-0759 merged as Idea, with no feature gate.",
@@ -2415,7 +2429,8 @@
     "https://www.anza.xyz/blog/quantumglow-will-solana%E2%80%99s-performance-survive-quantum-computing",
     "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era",
     "https://solana.com/news/post-quantum-update-december-14",
-    "https://github.com/solana-foundation/solana-improvement-documents/pull/759"
+    "https://github.com/solana-foundation/solana-improvement-documents/pull/759",
+    "https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus"
    ],
    "network": {
     "probe": {

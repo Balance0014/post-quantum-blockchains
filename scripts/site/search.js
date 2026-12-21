@@ -108,11 +108,13 @@
     chains.forEach(function (c) {
       var best = null;
       var whole1 = false;
+      var lo = false; /* the hit came only from a shortened form of the text (比特币 without 币 is 比特) */
       var take = function (tier, d, gap) {
-        if (!best || tier < best.tier || (tier === best.tier && (d < best.d || (d === best.d && gap < best.gap)))) best = { c: c, tier: tier, d: d, gap: gap };
+        if (!best || tier < best.tier || (tier === best.tier && (d < best.d || (d === best.d && gap < best.gap)))) best = { c: c, tier: tier, d: d, gap: gap, lo: lo };
       };
       keys(c).forEach(function (o) {
-        qs.forEach(function (q) {
+        qs.forEach(function (q, qi) {
+          lo = qi > 0;
           if (o.kind === 7) { if (zh && o.k === q) take(7, 0, 0); return; }
           if (o.k === q) return take(o.kind, 0, 0);
           if (q.length >= (o.ini ? 2 : 1) && o.k.indexOf(q) === 0) return take(2, 0, 0);
@@ -149,7 +151,7 @@
       if (token) res = res.filter(function (r) { return r.tier <= 2; });
     }
     /* a near miss is only a guess: once a name matches exactly, the guesses go */
-    if (exact.length) res = res.filter(function (r) { return r.tier !== 5; });
+    if (exact.length) res = res.filter(function (r) { return r.tier !== 5 && !(r.lo && r.tier > 1); }); /* A11: 比特币 names Bitcoin; 比特流 (BitTorrent) shares only 比特 */
     var rank = function (r) { return r.c.rank || 9999; };
     res.sort(function (a, b) {
       return a.tier - b.tier || a.d - b.d || a.gap - b.gap || rank(a) - rank(b) || (b.c.stage || 0) - (a.c.stage || 0) || String(a.c.name).localeCompare(String(b.c.name));

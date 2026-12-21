@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        感谢提交。提交后会马上收到一条自动回复（检查链接、查重），维护者 2 天内回复，一般 3 天内给出审核结果。每条说法都会先对照出处核实再收录，条目上会写明核对日期。收录免费，不收钱。收录标准见[这里](https://github.com/Balance0014/post-quantum-blockchains#submit-a-project)。中英文都可以填。
+        感谢提交。提交后会马上收到一条自动回复（检查链接、查重），维护者 2 天内回复，一般 3 天内给出审核结果。没有 GitHub 账号？发邮件到 zhaoyaxuanhk@gmail.com。每条说法都会先对照出处核实再收录，条目上会写明核对日期。收录免费，不收钱。收录标准见[这里](https://github.com/Balance0014/post-quantum-blockchains#submit-a-project)。中英文都可以填。
 
         **规则简述。** 收录免费、买不到，也不代表推荐或评级。市值前 200 以外的项目，满足三项检验就正式收录：（1）主网在出块，区块数据公开（项目方自己的区块浏览器也算）；（2）节点代码公开，任何人能自己跑节点来核对；（3）主网连续运行满 90 天（重启主网从头算）。外部证明、写明谁负责以及预售和团队留币、审计都不是必须：缺的会在这条链的页面上写成一句说明。你是项目团队的，提交后会给你一句话，请放在官网或官方代码仓库，它只决定谁能提交。没通过某项检验的项目会进公开的待收录名单，标「待收录」，写明缺什么、哪天能收录。承诺收益、按拉人头给奖励、冒充别的项目、有可信的诈骗记录、把我们的收录说成认证或背书的，会被直接拒绝。我们只审核满足条件的提交，不承诺一定收录。你提交的 issue 上的标签会一直显示走到了哪一步。[完整规则](https://balance0014.github.io/post-quantum-blockchains/listing/)
   - type: input
@@ -38,7 +38,7 @@ body:
         - 标准、提案或研究
         - 其他
     validations:
-      required: false
+      required: true
   - type: dropdown
     id: status
     attributes:
@@ -51,7 +51,7 @@ body:
         - 演示或原型
         - 计划中或提案中
     validations:
-      required: false
+      required: true
   - type: input
     id: scheme
     attributes:

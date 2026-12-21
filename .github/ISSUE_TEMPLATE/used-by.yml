@@ -31,7 +31,7 @@ body:
         - Our own design, with the credit line and its links
         - Through the JSON files (API), with the credit line and its links
     validations:
-      required: false
+      required: true
   - type: dropdown
     id: commercial
     attributes:

@@ -3,6 +3,10 @@ description: A page that does not load, a button that does nothing, a chart that
 title: "Site problem: "
 labels: ["site-problem"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        A maintainer replies within 2 days. No GitHub account? Email zhaoyaxuanhk@gmail.com.
   - type: input
     id: page
     attributes:

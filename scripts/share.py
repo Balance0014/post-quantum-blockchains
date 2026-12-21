@@ -472,6 +472,9 @@ def sigs_facts(v, lang):
     f = {'t': 'sigs', 'c': chain_mini(v, lang), 'n': len(use), 'std': sum(1 for r in use if r.get('param_std')),
          'brk': sum(1 for r in rows if r.get('break')), 'sch': (default or {}).get('scheme') or '',
          'cb': sum(1 for r in use if r.get('break'))}
+    pre = sum(1 for r in use if r.get('param_tag') == 'pre')  # pre-standard versions (Dilithium round 3 and the like): the page says "pre-standard", never "non-standard"
+    if pre:
+        f['pre'] = pre
     if rows and all(r.get('role') in ('proposed', 'experimental', 'testnet') for r in rows):
         f['nl'] = 1
         if all(r.get('role') == 'proposed' for r in rows):
@@ -496,7 +499,7 @@ def sigs_rows(v, lang):
         bits = [ROLE[lang].get(r.get('role'), r.get('role') or '')]
         if r.get('break'):
             bits.append(_day(r['break'].get('date'), lang))
-        out.append([f"{r.get('scheme', '')} {r.get('params', '')}".strip(), ' · '.join(x for x in bits if x), _dom(r.get('source'))])
+        out.append([f"{r.get('scheme', '')}\n{r.get('params', '')}".strip(), ' · '.join(x for x in bits if x), _dom(r.get('source'))])
     return out
 
 

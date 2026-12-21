@@ -31,6 +31,25 @@
      "zh": "现为 2026-12-19。"
     }
    ]
+  },
+  {
+   "chain": "solana",
+   "short": {
+    "en": "February 2027 mainnet target added; what to watch next follows the SIMD-0759 merge",
+    "zh": "补上 2027 年 2 月主网目标；“接下来看什么”跟上 SIMD-0759 已合并"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 17 Dec 2026 Solana Foundation post: core developers target February 2027 for post-quantum signatures on mainnet, starting with ML-DSA-44. A target, not live; the stage stays 1.",
+     "zh": "补上 2026-12-17 Solana 基金会文章：核心开发者把主网上线抗量子签名（先上 ML-DSA-44）的目标定在 2027 年 2 月。这是目标，尚未上线；阶段仍为 1。"
+    },
+    {
+     "field": "note",
+     "en": "What to watch next said to wait for SIMD-0759 to merge, which happened on 17 Dec 2026. It now names the next steps: Review or Accepted status with a feature gate, and the public testnet.",
+     "zh": "“接下来看什么”原写等 SIMD-0759 合并，而它已于 2026-12-17 合并。现改为下一步：进入 Review 或 Accepted 并拿到功能开关，以及公开测试网。"
+    }
+   ]
   }
  ]
 }

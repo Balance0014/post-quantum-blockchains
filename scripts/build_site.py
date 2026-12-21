@@ -128,13 +128,12 @@ return C.map(function(c){return[c,Math.min.apply(null,c.k.map(function(k){return
 var PQ=/抗量子|量子|原生|quantum|post[- ]?quantum|^\s*pq\s*$|pqc|native/i;
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function dym(r,list){if(!list.length)return;var s=el("span","dym",T.nf_dym);list.forEach(function(c,i){if(i)s.appendChild(document.createTextNode(zh?"、":", "));
-var a=el("a",null,(zh?c.zh_name||c.name:c.name)+" ");a.href=home+"chains/"+c.id+"/";a.appendChild(el("span","mono",c.ticker));s.appendChild(a)});r.appendChild(s)}
+var nm=zh?c.zh_name||c.name:c.name,a=el("a",null,nm);a.href=home+"chains/"+c.id+"/";if(c.ticker&&c.ticker.toUpperCase()!==nm.toUpperCase()){a.appendChild(document.createTextNode(" "));a.appendChild(el("span","mono",c.ticker))}s.appendChild(a)});r.appendChild(s)}
 document.querySelectorAll(".nf-q").forEach(function(f){var i=f.querySelector("input"),r=f.parentNode.querySelector(".nf-r");
 var w=decodeURIComponent(location.pathname).split("/").filter(Boolean).pop()||"";w=w.replace(/\.html?$/,"").replace(/[-_]+/g," ").slice(0,40);
 if(w&&!/^(chains|zh|method|\d+)$/.test(w)){i.value=w;
-/* a mistyped chain address: offer the closest chains straight away */
-var near=find(w).hits.slice(0,3).map(function(h){return h.c});
-dym(r,near.length?near:suggest(norm(w)))}
+/* a mistyped chain address: offer the closest chain names straight away (C8: by name or ticker only, never a loose match on the text, so "not a chain" suggests nothing) */
+dym(r,suggest(norm(w)))}
 f.addEventListener("submit",function(e){e.preventDefault();var q=i.value.trim(),n=norm(q);r.textContent="";
 if(!n){location.href=home+"#chains";return}
 var res=find(q);if(res.go){location.href=home+"chains/"+res.go.id+"/";return}
@@ -445,9 +444,9 @@ TEXT = {
            'nf_none': 'No chain found for “{q}”.', 'nf_dym': 'Did you mean: ', 'nf_native': 'See the post-quantum native chains', 'nf_hint': 'Try the English name or the ticker (such as BTC or ETH).',
            'nf_token': '{n} ({s}) is a token, not a chain ({r}). What it can do about quantum attacks depends on the chain it is held on.',
            'nf_tok': ['Tokens issued on another chain (ERC-20, SPL, BEP-20) follow that chain: see ', 'Ethereum', ', ', 'Solana', ' or ', 'BNB Chain', '.'],
-           'about_title': 'About',
+           'about_title': 'About this tracker: who builds it and how stages are set',
            'about_desc': 'Who builds and reviews the tracker, how chains are rated, how it is funded, what the author discloses and how to reach us.',
-           'disc_title': 'Disclaimer',
+           'disc_title': 'Disclaimer: what this tracker can and cannot tell you',
            'disc_desc': 'What the tracker is and is not: a record of what is live, checked against primary sources. Not investment advice, not a security rating and not a forecast.',
            'ms_title_t': 'When post-quantum signatures reached mainnet: milestone timeline',
            'dz_title_t': 'Post-quantum signatures: which are standards, which chains use them',
@@ -476,9 +475,9 @@ TEXT = {
            'nf_none': '没找到这条链：「{q}」。', 'nf_dym': '你要找的是不是：', 'nf_native': '看原生抗量子链', 'nf_hint': '试试英文名、代号（如 BTC、ETH），或中文名的拼音（如狗狗币打 gougoubi 或 ggb）。',
            'nf_token': '{n}（{s}）是代币，不是链（{r}）。它能不能应对量子攻击，取决于它放在哪条链上。',
            'nf_tok': ['发在别的链上的代币（ERC-20、SPL、BEP-20）跟着所在的链走：看', '以太坊', '、', 'Solana', ' 或 ', 'BNB Chain', '。'],
-           'about_title': '关于我们',
+           'about_title': '关于本站：谁在做、阶段怎么定',
            'about_desc': '谁在做、谁在复核这份进度表，阶段判定方法，资金从哪来，作者的利益披露，以及怎么联系我们。',
-           'disc_title': '免责声明',
+           'disc_title': '免责声明：这份进度表能说明什么、不能说明什么',
            'disc_desc': '这份进度表是什么、不是什么：只记录已经上线的内容，并对照出处核对；不是投资建议，不是对链的整体评级，也不做预测。',
            'ms_title_t': '抗量子签名哪天上了主网：里程碑时间线',
            'dz_title_t': '抗量子签名算法：哪些已定为标准、哪些链在用',
@@ -2896,7 +2895,7 @@ def main():
         attc = {'weeks': [r[:7] for r in att['weeks'] if r[5]] + [r[:7] for r in att['weeks'][-1:] if not r[5]],
                 'months': [r[:7] for r in att['months'] if r[5]] + [r[:7] for r in att['months'][-1:] if not r[5]],
                 'end': att['last7']['to']} if att else None
-        pages.append((lang, 'make/', dict(common, page='make', chains=list(cv.values()), watch=[{k: h[k] for k in WATCH_KEYS if k in h} for h in (home_view(v, lang) for v in watch)], flash=flash, gov=gov, **({'attc': attc} if attc else {})), '', '', None))
+        pages.append((lang, 'make/', dict(common, page='make', chains=list(cv.values()), watch=[{k: h[k] for k in WATCH_KEYS if k in h} for h in (home_view(v, lang) for v in watch)], flash=flash, gov=gov, **({'attc': attc} if attc else {})), ('给你的币做一张抗量子进度图' if lang == 'zh' else "Make a share image of your coin's post-quantum progress"), '', None))  # C22: a title with a reason to click
         # /compare/ lists the largest chains with a link to each pair among them (the pairs that are indexed, COMPARE_INDEXED)
         cmp_ids = [v['id'] for v in S.top20(views)][:COMPARE_INDEXED]
         pages.append((lang, 'compare/', dict(common, page='compare', chains=list(cv.values()), cmp_ids=cmp_ids), '', '', None))
@@ -3047,6 +3046,16 @@ def main():
     for w in S.line_warnings(views):  # a share line that went stale or is missing: the share text uses the generic line meanwhile
         print('WARNING share-lines:', w)
 
+    # 0.7.26: a source without its own words is named by its page's real title (data/source-titles.json), never by its address;
+    # each page carries only the titles of the addresses it holds (the home page shows no source list and stays within its budget)
+    src_titles = (load('data/source-titles.json') or {}).get('titles', {})
+    for lang_, rel_, d_, *_ in pages:
+        if rel_ == '' or not src_titles:
+            continue
+        blob = json.dumps(d_, ensure_ascii=False)
+        st = {u: t for u, t in src_titles.items() if u in blob}
+        if st:
+            d_['srcT'] = st
     rendered = prerender([p[2] for p in pages])
 
     if out.exists():
@@ -3276,7 +3285,10 @@ def main():
             if v.get('sig_sets'):
                 rel = f"chains/{v['id']}/share/sigs/"
                 f = S.sigs_facts(v, lang)
-                title = f"{nm} · {t.get('sigs_h', 'Signature algorithms' if lang == 'en' else '签名算法明细')}"
+                # the share title says the finding, as the share text does (A17): how many sets, and whether any is live on mainnet
+                k, sp = f['n'], ' ' if nm[-1].isascii() else ''
+                title = (f"{nm}{sp}有 {k} 个抗量子签名参数集{'，主网还没启用' if f.get('nl') else ''}" if lang == 'zh'
+                         else f"{nm}: {k} post-quantum signature parameter set{'' if k == 1 else 's'}{', not live on mainnet' if f.get('nl') else ''}")
                 desc = (f"{nm}{' ' if nm[-1].isascii() else ''}的签名算法明细：每组参数、标准情况和出处。" if lang == 'zh' else f"{nm} signature algorithms: each parameter set, whether it is standard, and the source.")
                 write_share(lang, rel, title, desc, f"chains/{v['id']}/", f"og/{lang}/{S.og_rel(rel)}", '#d-sigs', desc)
                 share_jobs.append({'lang': lang, 'rel': rel, 'file': f"og/{lang}/{S.og_rel(rel)}",
@@ -3288,7 +3300,9 @@ def main():
             if dated:
                 rel = f"chains/{v['id']}/share/progress/"
                 f = S.prog_facts(v, lang)
-                title = f"{nm} · {t.get('d_prog_h', 'Progress' if lang == 'en' else '进展')}"
+                k = f['n']
+                title = (f"{nm}{' ' if nm[-1].isascii() else ''}的抗量子进展：记下 {k} 步" + (f"，最近一步 {f['d']}" if f['d'] else '') if lang == 'zh'
+                         else f"{nm}: {k} dated step{'' if k == 1 else 's'} toward quantum resistance" + (f", latest on {S._day(f['d'], 'en')}" if f['d'] else ''))
                 desc = (f"{nm}{' ' if nm[-1].isascii() else ''}的抗量子进展：按日期记下的每一步和出处。" if lang == 'zh' else f"{nm} progress on quantum resistance: each dated step and its source.")
                 write_share(lang, rel, title, desc, f"chains/{v['id']}/", f"og/{lang}/{S.og_rel(rel)}", '#d-prog', desc)
                 share_jobs.append({'lang': lang, 'rel': rel, 'file': f"og/{lang}/{S.og_rel(rel)}",
@@ -3303,6 +3317,11 @@ def main():
             write_share(lang, rel, title, desc, 'designers/', f"og/{lang}/{S.og_rel(rel)}", '#sig-sizes', desc)
             share_jobs.append({'lang': lang, 'rel': rel, 'file': f"og/{lang}/{S.og_rel(rel)}",
                                'job': {'kind': 'scatter', 'size': 'og', 'path': rel, 'f': {'t': 'scatter', 'n': scatter['n_plotted'], 'pts': S.scatter_pts(scatter)}}})
+    # A21: /chains/ itself (a reader who trims a chain's address) opens the chain list on the home page instead of a 404
+    for lang in ('en', 'zh'):
+        write_share(lang, 'chains/', '全部链' if lang == 'zh' else 'All chains',
+                    '我们收录的每一条链，以及它们的抗量子进度。' if lang == 'zh' else 'Every chain we track, and how far each has got with post-quantum signatures.',
+                    '', f"og/{lang}/home.png", '#chains', '全部链' if lang == 'zh' else 'All chains')
     og_jobs += share_jobs
     og_files = {j['file'] for j in og_jobs}
     og_copies = OGP.copies(OGP.load(), {f for f in og_files if not f.startswith('flash/')})
@@ -3339,7 +3358,7 @@ def main():
         ft = re.search(r'<footer class="site">.*?</footer>', h, re.S).group(0)
         return hd, ft
     (nf_hd, nf_ft), (zh_hd, zh_ft) = nf_chrome('en'), nf_chrome('zh')
-    nf_main = f'<main id="main" tabindex="-1"><div class="wrap nf"><div class="code" aria-hidden="true">404</div>{nf_block("en")}{nf_block("zh")}</div></main>'
+    nf_main = f'<main id="main" tabindex="-1"><div class="wrap nf"><div class="code" aria-hidden="true">404</div>{nf_block("en")}{nf_block("zh")}<noscript><style>.nf-l[hidden]{{display:block!important}}</style></noscript></div></main>'
     nf_head = f'<a class="skip" href="#main">{esc(t["skip"])}</a>' + nf_hd + nf_main + nf_ft + f'<template id="nf-zh">{zh_hd}{zh_ft}</template>'
     nf_crit = critical_css(css_text, '<html><body>' + nf_hd + nf_main)
     nf_sheet = f'{base}assets/style.css?v={version}'

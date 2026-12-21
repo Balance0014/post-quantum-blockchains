@@ -3,6 +3,10 @@ description: A question about the data, a rating or how the site works. Answers 
 title: "Question: "
 labels: ["question"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        A maintainer replies within 2 days, here in public. No GitHub account? Email zhaoyaxuanhk@gmail.com.
   - type: textarea
     id: question
     attributes:

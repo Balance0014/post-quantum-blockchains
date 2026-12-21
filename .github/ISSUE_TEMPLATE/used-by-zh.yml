@@ -1,0 +1,56 @@
+name: 谁在用（告诉我们你用了数据）
+description: 选填。告诉我们哪个产品或页面用了这份数据，我们把它列进 README。许可证并不要求这一步。
+title: "Used by: "
+labels: ["used by"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢使用这份数据。这个表单是选填的：按 CC BY 4.0，只要注明出处，任何用途都可以，商用也行，不用登记。见 [LICENSE](https://github.com/Balance0014/post-quantum-blockchains/blob/main/LICENSE)。维护者 2 天内回复。没有 GitHub 账号？发邮件到 zhaoyaxuanhk@gmail.com。
+  - type: input
+    id: product
+    attributes:
+      label: 产品或页面名称
+      placeholder: "示例钱包"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: 显示这份数据的页面链接
+      placeholder: "https://…"
+    validations:
+      required: true
+  - type: dropdown
+    id: how
+    attributes:
+      label: 你怎么展示这份数据？
+      description: 必选。默认不选任何一项，由你自己选。
+      options:
+        - 官方徽章或卡片
+        - 自己的设计，带署名行和其中的链接
+        - 通过 JSON 文件（接口），带署名行和其中的链接
+    validations:
+      required: true
+  - type: dropdown
+    id: commercial
+    attributes:
+      label: 是商用吗？（选填）
+      options:
+        - "是"
+        - "否"
+    validations:
+      required: false
+  - type: input
+    id: sync
+    attributes:
+      label: 你多久更新一次你那份数据？（选填）
+      placeholder: "每天，从 data/chains.json"
+    validations:
+      required: false
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: 列出
+      options:
+        - label: "同意把这个产品列在 README 的「谁在用」里。"

@@ -80,8 +80,8 @@
    "zh": "Solana 协议层暂无抗量子选项；有第三方基于哈希的保险库代码，但不是 Solana 的功能。"
   },
   "signal": {
-   "en": "Watch for SIMD-0759 (post-quantum transaction signers) to merge.",
-   "zh": "关注 SIMD-0759（抗量子交易签名者）是否合并。"
+   "en": "SIMD-0759 (post-quantum transaction signers) was merged on 17 Dec 2026 with status Idea and has no feature gate. Watch for it to reach Review or Accepted with a feature gate, and for the post-quantum public testnet; the Solana Foundation targets February 2027 for post-quantum signatures on mainnet.",
+   "zh": "SIMD-0759（抗量子交易签名者）已于 2026-12-17 以 Idea 状态合并，还没有功能开关。关注它进入 Review 或 Accepted 并拿到功能开关，以及抗量子公开测试网上线；Solana 基金会的目标是 2027 年 2 月在主网上线抗量子签名。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet, so no post-quantum step to take now.",
