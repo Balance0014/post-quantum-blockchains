@@ -171,7 +171,8 @@ class SearchAnswers(unittest.TestCase):
                 claim = shown(claim.group(1)).strip()
                 self.assertTrue(desc.startswith(claim), f'{cid} {lang}: the description opens with the page\'s first sentence: {desc}')
                 self.assertRegex(desc, r'last checked \d{4}-\d{2}-\d{2}' if lang == 'en' else r'最近核对 \d{4}-\d{2}-\d{2}')
-                self.assertRegex(title, r'^Is .+ quantum-resistant\? Stage \d, .+ · \d{1,2} \w{3} \d{4}$' if lang == 'en' else r'^.+能抗量子吗？阶段 \d：.+ · \d{4}-\d{2}-\d{2} 核对$')
+                # 0.7.27: Ethereum and Solana are searched as "ethereum post-quantum roadmap" and "solana quantum resistance" (B.CHAIN_TITLES)
+                self.assertRegex(title, (r'^Ethereum post-quantum roadmap: stage \d, .+ · \d{1,2} \w{3} \d{4}$' if cid == 'ethereum' else r'^Solana quantum resistance: stage \d, .+ · \d{1,2} \w{3} \d{4}$' if cid == 'solana' else r'^Is .+ quantum-resistant\? Stage \d, .+ · \d{1,2} \w{3} \d{4}$') if lang == 'en' else r'^.+能抗量子吗？阶段 \d：.+ · \d{4}-\d{2}-\d{2} 核对$')
                 self.assertNotRegex(title + desc, r'\b(safe|secure)\b|安全')
                 self.assertIn(claim, text)
                 if lang == 'zh':

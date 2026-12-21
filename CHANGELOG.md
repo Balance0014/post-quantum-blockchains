@@ -2,6 +2,12 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.27 — December 21, 2026
+
+- Three answer pages for the questions holders ask search engines and AI assistants, in English and Chinese, every number counted from the data at build time: which cryptocurrencies are quantum-resistant, with the list of the 28 chains where holders can use post-quantum signatures on mainnet (each with its signature, start date and primary source); which blockchains use ML-DSA, by how far each has got, with its parameter sets; and what a quantum computer threatens for holders (coins with exposed public keys, NIST's dates, what a holder can do today). Each opens with one dated sentence, says when it was checked, and carries FAQ and list structured data. The home answer, the questions page and the chain pages link them.
+- Bitcoin, Ethereum and Solana: the answer card opens with a dated line in the words people search ("Is Bitcoin quantum-resistant?", "Ethereum post-quantum roadmap", "Solana quantum resistance"); the Ethereum and Solana pages carry those words in their titles.
+- Milestones: the caption under the chart follows the range chosen (by year, by month, by week). Updates: the stage-change table in the page's own HTML lists every change of the last 90 days, including one rated after the data date. On a phone, a chart opened from its share address lands with its heading clear of the header.
+
 ## 0.7.26 — December 21, 2026
 
 - One count per claim on the home page: 28 of the 97 chains offer post-quantum signatures on mainnet (16 by default, 12 opt-in); of the 70 major chains that need upgrading, 7 do. Each home chart shares an address of its own whose preview image gives that chart's numbers.

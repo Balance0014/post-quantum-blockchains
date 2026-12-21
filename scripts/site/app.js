@@ -415,7 +415,7 @@ const UI = {
         vw_use_h: () => "Which blockchains can use post-quantum signatures today?",
     vw_use_d: (use, N, t3, p2, d) => `As of ${d}, ${use} of ${N} chains offer post-quantum signatures on mainnet. A to Z within each group; not a ranking.`,
     vw_g: ["Nothing public yet", "Research only", "A proposal only, nothing live", "Public testnet only, nothing on mainnet yet", "Holders can opt in to post-quantum signatures on mainnet", "Post-quantum signatures are the default on mainnet"],
-    ans_go: "Which can be used today, which only have a proposal",
+    ans_go: "Which can be used today, which only have a proposal", ans_more: "Related answers",
     ans_sz: "Compare public key and signature sizes of the schemes",
     cmp_pair: (a, b) => `${a} vs ${b}: post-quantum signatures side by side`,
     cmp_pair_d: (a, b) => `${name(a)} (stage ${a.stage}, ${stageName(a.stage)}) and ${name(b)} (stage ${b.stage}, ${stageName(b.stage)}) side by side: whether holders can use post-quantum signatures today, and the scheme.`,
@@ -486,7 +486,7 @@ const UI = {
     q_show: (n) => `Show ${plural(n, "chain", "chains")} in the table`, q_more: (n) => `+${n} more`, q_none: "None at the moment.",
     dagger_key: "† Project statement. Not used to raise a stage.",
     rng: { all: "All · by year", y2: "2 years · by month", m3: "3 months · by week" }, rng_label: "Range",
-    mo_title2: "Post-quantum milestones over time", mo_note2: () => `Dated milestones by month.`,
+    mo_title2: "Post-quantum milestones over time", mo_note2: (n, r = "y2") => ({ all: "Dated milestones by year.", y2: "Dated milestones by month.", m3: "Dated milestones by week." })[r],
     mo_sparse: () => "",
     wk: (d) => `week of ${d}`,
     run_title: "How long post-quantum signatures have run on mainnet", run_note: (d) => `Years on mainnet, to ${d}.`,
@@ -798,7 +798,7 @@ const UI = {
         vw_use_h: () => "哪些区块链今天就能用抗量子签名？",
     vw_use_d: (use, N, t3, p2, d) => `截至 ${d}，收录的 ${N} 条链里，${use} 条主网提供抗量子签名。组内按名称 A 到 Z 排，不是排行。`,
     vw_g: ["暂无公开进展", "只有研究", "只有提案，还没有上线", "只在公共测试网上，主网还没有", "主网上持币人可以选用抗量子签名", "主网默认使用抗量子签名"],
-    ans_go: "哪些今天能用，哪些还只有提案",
+    ans_go: "哪些今天能用，哪些还只有提案", ans_more: "相关问答",
     ans_sz: "比较各方案的公钥和签名大小",
     cmp_pair: (a, b) => `${a}${/[\x00-\x7f]$/.test(a) ? " " : ""}对比${/^[\x00-\x7f]/.test(b) ? " " : ""}${b}：抗量子签名各走到哪一步`,
     cmp_pair_d: (a, b) => `${name(a)}（阶段 ${a.stage}，${stageName(a.stage)}）和${/^[\x00-\x7f]/.test(name(b)) ? " " : ""}${name(b)}（阶段 ${b.stage}，${stageName(b.stage)}）并排：持币人今天能不能用抗量子签名，用的什么方案。`,
@@ -869,7 +869,7 @@ const UI = {
     q_show: (n) => `在表格中查看这 ${n} 条`, q_more: (n) => `另有 ${n} 条`, q_none: "目前没有。",
     dagger_key: "† 项目自述，不用于上调阶段。",
     rng: { all: "全部 · 按年", y2: "近 2 年 · 按月", m3: "近 3 个月 · 按周" }, rng_label: "范围",
-    mo_title2: "抗量子里程碑数量", mo_note2: () => `按月的带日期进展。`,
+    mo_title2: "抗量子里程碑数量", mo_note2: (n, r = "y2") => ({ all: "按年的带日期进展。", y2: "按月的带日期进展。", m3: "按周的带日期进展。" })[r],
     mo_sparse: () => "",
     wk: (d) => `${d} 当周`,
     run_title: "抗量子签名在主网上运行了多久", run_note: (d) => `上线主网的年数，截至 ${d}。`,
@@ -1429,7 +1429,11 @@ const ICON_SEARCH = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden
 const ICON_GO = `<svg class="go" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 /* text pages from data/pages/*.json (built only when their file exists), by menu group */
-const tpages = (g) => ((D.extra || {}).pages || []).filter((x) => x.group === g);
+/* 0.7.27: the answer pages (the list with sources, ML-DSA, the threat), one row of links under the home answer */
+const ansPages = () => { const ps = ((D.extra || {}).pages || []).filter((x) => x.menu === false); return ps.length ? `<p class="hq-go">${ps.map((x) => `<a href="${href(x.slug + "/")}">${esc(x.nav)}\u00a0→</a>`).join(`<span class="hq-go-sep" aria-hidden="true"> · </span>`)}</p>` : ""; };
+/* 0.7.27: on a chain page, the answer pages that list this chain (build_site.chain_answer_links) */
+const ansMore = () => { const ps = ((D.extra || {}).pages || []).filter((x) => (D.more || []).includes(x.slug)); return ps.length ? `<nav class="row-btns" aria-label="${esc(L("ans_more"))}">${ps.map((x) => `<a class="btn" href="${href(x.slug + "/")}">${esc(x.nav)} →</a>`).join("")}</nav>` : ""; };
+const tpages = (g) => ((D.extra || {}).pages || []).filter((x) => x.group === g && x.menu !== false); /* 0.7.27: the answer pages stay out of the top menu (footer, home answer and chain pages link them) */
 
 /* ---------- shared chrome ---------- */
 function chrome(view) {
@@ -2503,6 +2507,8 @@ function cumHTML() {
 }
 /* milestones over time: range and granularity change together (all by year, 2 years by month, 3 months by week) */
 let mrange = "y2";
+/* 0.7.27: the caption under the chart says the granularity of the range chosen (it said "by month" for every range) */
+const moSub = () => { const el = document.getElementById("mo-sub"); if (el) el.textContent = L("mo_note2")(D.chain_count, mrange); };
 const isoDay = (t) => new Date(t).toISOString().slice(0, 10);
 function bins(range) {
   const ev = D.events, c = D.checked;
@@ -2546,7 +2552,7 @@ function monthsBody(range) {
 function monthsHTML() {
   const seg = `<div class="seg" role="group" aria-label="${esc(L("rng_label"))}">${["all", "y2", "m3"].map((r) => `<button type="button" data-rng="${r}" aria-pressed="${mrange === r}">${esc(L("rng")[r])}</button>`).join("")}</div>`;
   const keys = L("mo_types").map((t, j) => `<span class="s${j + 2}"><i></i>${esc(t)}</span>`).join("");
-  return fig({ id: "fig-months", say: { n: D.chain_count, k: D.events.length }, h: "h3", scope: L("sc_all")(D.chain_count), title: L("mo_title2"), sub: esc(L("mo_note2")(D.chain_count)) + info(L("mo_fine"), L("mo_title2")), csv: "chart-milestones-month.csv", src: SRC_CHAINS, tools: seg,
+  return fig({ id: "fig-months", say: { n: D.chain_count, k: D.events.length }, h: "h3", scope: L("sc_all")(D.chain_count), title: L("mo_title2"), sub: `<span id="mo-sub">${esc(L("mo_note2")(D.chain_count, mrange))}</span>` + info(L("mo_fine"), L("mo_title2")), csv: "chart-milestones-month.csv", src: SRC_CHAINS, tools: seg,
     body: `<div id="mbody">${monthsBody(mrange)}</div><div class="keys">${keys}</div>` });
 }
 /* the same dates by year: one bar per year for the chains added that year (native and upgraded stacked), the running
@@ -3255,7 +3261,7 @@ function renderHome() {
       <p class="sub-rl"><a href="${href("listing/")}">${esc(L("wl_rules"))}</a></p>
       <div id="watchw">${watchHTML()}</div>
     </section>
-    ${D.ans ? `<section class="layer" aria-labelledby="hq-ans-h"><div class="fig hq-ans"><div class="fig-h"><h2 id="hq-ans-h">${esc(D.ans.q)}</h2></div><div class="fig-b">${D.ans.a.map((x) => Array.isArray(x) ? `<ul class="hq-n">${x.map((n) => `<li><a href="${chainURL(n.id)}">${esc(n.name)}</a>${esc(n.sep)}</li>`).join("")}</ul>` : typeof x === "string" ? `<p>${esc(x)}</p>` : `<p class="note-small">${esc(x.small)}</p>`).join("\n")}<p class="hq-go"><a href="${href("view/")}">${esc(L("ans_go"))}\u00a0→</a><span class="hq-go-sep" aria-hidden="true"> · </span><a href="${href("designers/#sig-sizes")}">${esc(L("ans_sz"))}\u00a0→</a></p></div></div></section>` : ""}
+    ${D.ans ? `<section class="layer" aria-labelledby="hq-ans-h"><div class="fig hq-ans"><div class="fig-h"><h2 id="hq-ans-h">${esc(D.ans.q)}</h2></div><div class="fig-b">${D.ans.a.map((x) => Array.isArray(x) ? `<ul class="hq-n">${x.map((n) => `<li><a href="${chainURL(n.id)}">${esc(n.name)}</a>${esc(n.sep)}</li>`).join("")}</ul>` : typeof x === "string" ? `<p>${esc(x)}</p>` : `<p class="note-small">${esc(x.small)}</p>`).join("\n")}<p class="hq-go"><a href="${href("view/")}">${esc(L("ans_go"))}\u00a0→</a><span class="hq-go-sep" aria-hidden="true"> · </span><a href="${href("designers/#sig-sizes")}">${esc(L("ans_sz"))}\u00a0→</a></p>${ansPages()}</div></div></section>` : ""}
     <section id="charts" class="layer" aria-labelledby="charts-h">
       ${secH("charts", "", L("charts_h"), "")}
       <div id="chartsb">${chartsHTML()}</div>
@@ -3336,7 +3342,7 @@ function renderHome() {
     const vw = e.target.closest("[data-view]");
     if (vw) { reset({ view: vw.dataset.view }); renderTable(true); toTable(); return; }
     const rg = e.target.closest("[data-rng]");
-    if (rg) { mrange = rg.dataset.rng; setHTML(document.getElementById("mbody"), monthsBody(mrange)); document.querySelectorAll("[data-rng]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.rng === mrange))); return; }
+    if (rg) { mrange = rg.dataset.rng; setHTML(document.getElementById("mbody"), monthsBody(mrange)); moSub(); document.querySelectorAll("[data-rng]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.rng === mrange))); return; }
     /* 0.7.8: a stage row of the chart opens its chains under it, in place; the page does not move */
     const sr = e.target.closest(".sr-b");
     if (sr) { const open = sr.getAttribute("aria-expanded") !== "true"; sr.setAttribute("aria-expanded", String(open)); document.getElementById(sr.getAttribute("aria-controls")).hidden = !open; return; }
@@ -3709,13 +3715,13 @@ function renderChain() {
     <header class="dhead"><h1>${chainIcon(c, 40)}<span class="dh-n">${esc(name(c))}</span>${lang === "zh" && c.zh_name ? ` <span class="alt">${esc(c.name)}</span>` : ""}${c.formerly ? ` <span class="alt">${esc(L("formerly")(c.formerly))}</span>` : ""}${c.no_team ? " " + noTeam(c) : ""}${newTag(c)}${D.wpage ? " " + wTag() : ""}</h1><div class="meta">${meta}</div><div class="pg-share">${shareMenu({ id: "chain", label: L("sh_page"), url: `${D.site_url}chains/${c.id}/`, date: c.reviewed, embed: D.embed ? embedBody(c, D.embed, lang, true) + `<p class="note-small"><a href="${href("data/")}#embed">${esc(L("emb_more"))} →</a></p>` : "", foot: crdLine(c), make: D.wpage ? "" : `k=chain&c=${c.id}`, ...(D.wpage ? { card: `${D.base}assets/og.png` } : {}) })}</div></header>
     ${D.wpage ? watchNote(c) : listNotes(c)}
     <section class="card answer s${c.stage}" aria-label="${esc(L("q")(name(c)))}"><span class="eyebrow">${esc(L("q")(name(c)))}</span>
-      <p class="claim">${esc(L("answer")(c.reviewed, name(c), c.stage, stageName(c.stage)))}</p>${limHTML(c)}
+      <p class="claim">${esc(L("answer")(c.reviewed, name(c), c.stage, stageName(c.stage)))}</p>${D.lead ? `<p class="basis qlead">${esc(D.lead)}</p>` : ""}${limHTML(c)}
       <dl class="facts"><div><dt>${esc(L("d_algo_h"))}</dt><dd>${algoPre(c) || ssChips(c) || esc(L("v_ns"))}</dd></div><div><dt>${esc(L("d_cov_h"))}</dt><dd>${esc(L("cov")[c.cov])}</dd></div>${expoFact(c)}<div><dt>${esc(L("f_net"))}</dt><dd>${((w) => `<span class="nw">${dotHTML(c)} ${esc(w[0])}</span>${w.length > 1 ? " " + esc(w.slice(1).join(" ")) : ""}`)(stLab(c).split(" "))}</dd></div></dl>${cardSrc(c)}${c.chips.includes("broken") && c.flab && c.flab.broken ? `<p class="note-small facts-note">${esc(T(c.flab.broken))}</p>` : ""}
       <div class="scalebox6"><div class="cap">${badgeTerm(c.stage)}${youngNet(c)}</div>${scale6(c.stage)}</div>
       <details class="dsc why"><summary>${esc(L("why")(c.stage))}${ICON_CHEV}</summary>
       ${(c.basis_parts || []).length ? basisParts(c) : `<p class="basis">${esc(T(c.basis))}${c.basis_more ? `${SEP(T(c.basis))}<a href="${href("method/")}#${c.basis_more.anchor}">${esc(T(c.basis_more.label))} →</a>` : ""}</p>`}
       ${c.basis_src && !(c.basis_parts || []).length ? `<span class="cite-src">${esc(L("answer_src")(c.stage))}${CO()}${srcLink(c.basis_src, c.basis_lbl && T(c.basis_lbl))}${dagger(c.basis_grade)}</span>` : ""}${sinceLine(c)}</details>
-      ${holder}
+      ${holder}${ansMore()}
       ${D.corr ? `<p class="note-small corr-line"><a href="${href(`changes/${D.corr.slug || D.corr.date}/`)}#${esc(c.id)}">${esc(L("cr_line")(D.corr.date === c.reviewed ? "" : fmtDate(D.corr.date), T(D.corr.short)))} →</a></p>` : ""}<!-- 0.7.24 (设计走查 P0-7): the correction sits with the answer it corrects, beside "Report an error" -->
       <div class="appeal"><a class="btn" href="${fixURL(c)}" target="_blank" rel="noopener" title="${esc(L("appeal_def"))}">${esc(L("appeal"))} ↗</a>${noGh()}</div>
       <p class="sc-mark mono" aria-hidden="true">${esc(WM_U)} · ${esc(WM_H)}</p></section>
@@ -4522,7 +4528,7 @@ function renderProse() {
   const toc = heads.length > 2 && d.slug !== "questions" ? tocNav(heads.map((x) => [x.id, x.h])) : ""; /* 0.7.14: nine questions are scanned as headings; no list of them above */
   put("app", () => `<div class="page"><section class="how"><article class="prose">
     <h1>${esc(d.title)}</h1>${d.lede ? `<p class="lede" data-desc>${esc(d.lede)}</p>` : ""}
-    ${d.updated ? `<p class="pg-date">${esc(L("tp_updated")(fmtDate(d.updated)))}</p>` : ""}${toc}
+    ${d.updated ? `<p class="pg-date">${esc(L("tp_updated")(fmtDate(d.updated)))}</p>` : d.checked ? `<p class="pg-date">${esc(d.checked)}</p>` : ""}${toc}
     ${d.sections.map((x) => `${x.h ? `<h2 id="${x.id}">${esc(x.h)}</h2>` : `<div id="${x.id}"></div>`}${x.tl ? `<p class="m-tl">${esc(x.tl)}</p>` : ""}${x.body.map(block).join("")}`).join("")}
     ${d.slug === "questions" ? glossHTML() : ""}
     <p class="note-small"><a href="${href("about/")}">${esc(L("nav_about"))} →</a> · <a href="${href("method/")}">${esc(L("nav_method"))} →</a></p>
@@ -4984,7 +4990,7 @@ function renderMilestones() {
     const rm = e.target.closest("[data-run]");
     if (rm) { const box = document.getElementById("run-rows"), open = !box.classList.contains("all"); box.classList.toggle("all", open); rm.setAttribute("aria-expanded", String(open)); rm.textContent = open ? L("show_less") : L("show_all")(box.querySelectorAll(".rr:not(.ax)").length); VSTEP.set("run", open ? 1 : 0, 0, e); }
     const rg = e.target.closest("[data-rng]");
-    if (rg) { mrange = rg.dataset.rng; setHTML(document.getElementById("mbody"), monthsBody(mrange)); document.querySelectorAll("[data-rng]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.rng === mrange))); VSTEP.set("rng", mrange, "y2", e); }
+    if (rg) { mrange = rg.dataset.rng; setHTML(document.getElementById("mbody"), monthsBody(mrange)); moSub(); document.querySelectorAll("[data-rng]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.rng === mrange))); VSTEP.set("rng", mrange, "y2", e); }
   });
   VSTEP.bind("run", "0", (v) => { const rm = document.querySelector("#app [data-run]"), box = document.getElementById("run-rows"); if (rm && box && box.classList.contains("all") !== (v === "1")) rm.click(); });
   VSTEP.bind("rng", "y2", (v) => { const b = document.querySelector(`#app [data-rng="${CSS.escape(v)}"]`); if (b && b.getAttribute("aria-pressed") !== "true") b.click(); });
@@ -6028,8 +6034,8 @@ const PLACE = (() => {
     requestAnimationFrame(() => { go(); requestAnimationFrame(go); });
     if (document.fonts) document.fonts.ready.then(() => requestAnimationFrame(go));
     if (document.readyState !== "complete") window.addEventListener("load", go, { once: true });
-    [300, 800, 1600].forEach((t) => setTimeout(go, t));
-    setTimeout(() => { stop(); root.classList.remove("pq-cv"); }, 1700);
+    [300, 800, 1600, 2400].forEach((t) => setTimeout(go, t)); /* 0.7.27: once more after the slower sections of a phone have settled */
+    setTimeout(() => { stop(); root.classList.remove("pq-cv"); }, 2500);
   }
   /* saved as the reader scrolls (a pause of 0.2 s), when they follow a link and when the page is left */
   let last = here(), st = 0, left = null, leftT = 0;

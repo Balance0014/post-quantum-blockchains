@@ -642,15 +642,18 @@ test.describe('Home', () => {
     await page.waitForURL(`**/chains/${id}/`);
   });
 
-  test('Milestone page: range buttons on the month chart', async ({ page, phone, u }) => {
+  test('Milestone page: range buttons on the month chart', async ({ page, phone, u, lang }) => {
     await page.goto(u('milestones/'));
     await unfold(page, phone, '#fig-months');
+    // 0.7.27 (独立验收 0.7.26): the caption under the title says the granularity of the range chosen
+    const cap = { all: ['Dated milestones by year.', '按年的带日期进展。'], y2: ['Dated milestones by month.', '按月的带日期进展。'], m3: ['Dated milestones by week.', '按周的带日期进展。'] };
     const n = await page.locator('[data-rng]').count();
     for (let i = n - 1; i >= 0; i--) {
       const b = page.locator('[data-rng]').nth(i);
       await b.click();
       await expect(b).toHaveAttribute('aria-pressed', 'true');
       await expect(page.locator('[data-rng][aria-pressed="true"]')).toHaveCount(1);
+      await expect(page.locator('#mo-sub')).toHaveText(cap[await b.getAttribute('data-rng')][lang === 'zh' ? 1 : 0]);
     }
   });
 
