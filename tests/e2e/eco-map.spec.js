@@ -89,7 +89,7 @@ test.describe('Ecosystem map image', () => {
     await expect(page.locator('#mk-g-f')).toBeHidden(); // nothing of the overview's choices applies
     await expect(page.locator('#mk-scope')).toBeHidden();
     const text = await page.locator('#mk-text').inputValue();
-    expect(text.split('\n')[0]).toMatch(lang === 'zh' ? /^\d+ 条区块链里，\d+ 条的主网已经支持抗量子签名/ : /^\d+ of \d+ blockchains support quantum-resistant signatures on the live network/);
+    expect(text.split('\n')[0]).toMatch(lang === 'zh' ? /^\d+ 条区块链里，\d+ 条的主网已经支持抗量子签名/ : /^\d+ of \d+ blockchains support quantum-resistant signatures on mainnet/);
     expect(text).toContain(await page.evaluate(() => D.site_url));
     await expect(page.locator('#mk-x')).toHaveAttribute('href', /intent\/post/);
     await page.locator('[data-mk="size"][data-v="tg"]').click();

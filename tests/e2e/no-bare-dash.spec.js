@@ -18,7 +18,7 @@ test('the availability column says None yet, with the full sentence as its toolt
   expect(r.d.length).toBeGreaterThan(20);
   expect(r.cells).toBeGreaterThan(0);
   const words = await page.evaluate(() => Object.values(L('cov')));
-  expect(words).toEqual(lang === 'zh' ? ['主网默认', '主网可用', '仅合约钱包', '仅验证节点', '仅测试网', '尚无'] : ['Mainnet default', 'Mainnet, opt-in', 'Contract wallets only', 'Validators only', 'Testnet only', 'None yet']);
+  expect(words).toEqual(lang === 'zh' ? ['主网默认', '主网可选', '仅合约钱包', '仅验证节点', '仅测试网', '尚无'] : ['Mainnet default', 'Mainnet, opt-in', 'Contract wallets only', 'Validators only', 'Testnet only', 'None yet']);
 });
 
 test('every listed chain has exactly one of the six availability values and the filter row sums to the listed total', async ({ page, u }) => {

@@ -141,11 +141,14 @@ for (const pg of PAGES) {
 test('Back rule: a link to another section is an ordinary step and returns to where it was tapped', async ({ page, u }) => {
   await page.goto(u('method/'));
   await page.goto(u('about/'));
+  // the contents: links on a wide screen; at 640 px and below (0.7.25) the same contents as an "On this page" picker
   const toc = page.locator('a[href="#review"]').first();
-  await toc.scrollIntoViewIfNeeded();
+  const pick = !(await toc.isVisible());
+  const ctl = pick ? page.locator('select.tocsel').first() : toc;
+  await ctl.scrollIntoViewIfNeeded();
   await page.waitForTimeout(400);
   const y0 = await page.evaluate(() => scrollY);
-  await toc.click();
+  if (pick) await ctl.selectOption('review'); else await toc.click();
   await expect.poll(() => hash(page)).toBe('#review');
   await page.goBack();
   await expect.poll(() => hash(page)).toBe('');

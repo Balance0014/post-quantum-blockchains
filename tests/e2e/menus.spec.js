@@ -72,4 +72,22 @@ test.describe('Menus: the site\'s own on a desktop, the system picker on a phone
     await opts.nth(1).click();
     await expect(page).toHaveURL(new RegExp('#' + id + '$'));
   });
+
+  // CI 0.7.25: Firefox on Linux reports no hovering pointer ((hover:none), no (pointer:fine)) while a mouse is in use, as a headless
+  // browser can. That is a desktop, not a touch screen (nothing coarse, no touch points): it gets the site menu and the card beside the dot
+  test('a desktop that reports no hovering pointer still gets the site menu and the card beside the dot', async ({ page, u, phone }) => {
+    test.skip(phone, 'a touch screen keeps the system picker and the sheet');
+    await page.addInitScript(() => {
+      const mm = window.matchMedia.bind(window);
+      window.matchMedia = (q) => { const n = q.replace(/\s+/g, ''); return /^\(hover:none\)$|^\(pointer:none\)$/.test(n) ? mm('(min-width:0px)') : /\(hover:hover\)|\(pointer:fine\)/.test(n) ? mm('(max-width:0px)') : mm(q); };
+    });
+    await page.goto(u('designers/'));
+    expect(await page.evaluate(() => matchMedia('(hover:none)').matches && !matchMedia('(pointer:fine)').matches)).toBe(true);
+    await expect(page.locator('#sigsz-choice')).toBeHidden();
+    await expect(page.locator('#sig-sizes .ddsel .dd-btn')).toBeVisible();
+    const pt = page.locator('.sigsz-pt').first();
+    await pt.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    await pt.locator('.sigsz-dot').click({ force: true });
+    await expect(page.locator('#sigsz-sheet')).toHaveClass(/sigsz-pop/);
+  });
 });

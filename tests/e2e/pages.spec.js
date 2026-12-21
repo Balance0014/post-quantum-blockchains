@@ -353,9 +353,14 @@ test.describe('Data page', () => {
 
   test('Embed picker: choosing a chain and a language updates the code', async ({ page }) => {
     const sel = page.locator('#emb-c');
-    await sel.scrollIntoViewIfNeeded();
     const code = page.locator('#emb-b #sn-md');
-    await sel.selectOption('algorand');
+    if (await sel.isVisible()) { await sel.scrollIntoViewIfNeeded(); await sel.selectOption('algorand'); }
+    else { // a desktop (0.7.25): the site's own menu stands in for the select, which keeps the value
+      const i = await sel.evaluate((s) => [...s.options].findIndex((o) => o.value === 'algorand'));
+      await page.locator('#emb-c + .ddsel .dd-btn').click();
+      await page.locator(`#emb-c + .ddsel [role=option][data-i="${i}"]`).click();
+      await expect(sel).toHaveValue('algorand');
+    }
     await expect(code).toContainText('chains/algorand/');
     for (const l of ['zh', 'en']) {
       const b = page.locator(`[data-elang="${l}"]`);
@@ -658,10 +663,12 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     await page.goto(u('official/'));
     await expect(page.locator('.of-today')).toBeAttached();
     await page.locator('details.of-all > summary').click(); // the full timeline sits in "All sources", closed at first
-    const n = page.locator('.of-n').last();
+    // a phone draws the second timeline as a row of year buttons (0.7.25) instead of crowded points: a year opens its files
+    const pt = page.locator('.of-n').last();
+    const n = (await pt.isVisible()) ? pt : page.locator('.of-axis .of-dy').last();
     await n.scrollIntoViewIfNeeded();
     await n.click();
-    await expect(page.locator('#of-panel a[href^="https://"]')).toBeVisible();
+    await expect(page.locator('#of-panel a[href^="https://"]').first()).toBeVisible();
     await expect(page).toHaveURL(/official\/$/);
   });
 

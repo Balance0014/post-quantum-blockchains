@@ -1154,11 +1154,14 @@ test('In-page links then Back (§5.3): back to the place, and what they opened c
   const y = () => page.evaluate(() => scrollY);
   // the about page's contents: a section further down
   await page.goto(u('about/'));
+  // the contents: links on a wide screen; at 640 px and below (0.7.25) the same contents as an "On this page" picker
   const toc = page.locator('a[href="#review"]').first();
-  await toc.scrollIntoViewIfNeeded();
+  const pick = !(await toc.isVisible());
+  const ctl = pick ? page.locator('select.tocsel').first() : toc;
+  await ctl.scrollIntoViewIfNeeded();
   await page.waitForTimeout(400);
   const y0 = await y();
-  await toc.click();
+  if (pick) await ctl.selectOption('review'); else await toc.click();
   await expect.poll(() => new URL(page.url()).hash).toBe('#review');
   await expect.poll(y).not.toBe(y0);
   await page.goBack();

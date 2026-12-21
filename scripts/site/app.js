@@ -2314,7 +2314,11 @@ function initShare() {
   /* a control cut short with an ellipsis (one line only, rule 12-03) shows its full words on hover */
   document.addEventListener("pointerover", (e) => { const c = e.target.closest && e.target.closest(".chip,.btn,.ttag,.nptag,.att-n"); if (c && !c.title && c.scrollWidth > c.clientWidth + 1) c.title = c.textContent.trim(); });
   /* a link to #d-embed opens the menu and its embed section */
-  const emb = () => { const d = location.hash === "#d-embed" && document.getElementById("d-embed"); if (d) { const sh = d.closest(".share"); shareOpen(sh.querySelector(".share-b"), true); d.open = true; sh.scrollIntoView({ block: "center" }); hashOpened(d, () => { d.open = false; shareClose(); }); } };
+  const emb = () => { const d = location.hash === "#d-embed" && document.getElementById("d-embed"); if (d) { const sh = d.closest(".share"); shareOpen(sh.querySelector(".share-b"), true); d.open = true; sh.scrollIntoView({ block: "center" });
+    /* the menu scrolls inside itself: the section is brought into its view, again once the menu's image has loaded above it and pushed it down */
+    const show = () => { if (d.open && location.hash === "#d-embed") d.scrollIntoView({ block: "nearest" }); }, im = sh.querySelector(".sp-img img");
+    show(); requestAnimationFrame(show); setTimeout(show, 400); if (im && !im.complete) im.addEventListener("load", show, { once: true });
+    hashOpened(d, () => { d.open = false; shareClose(); }); } };
   emb(); addEventListener("hashchange", emb);
 }
 const MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -2413,7 +2417,7 @@ const anchorBtn = (id, title) => `<button type="button" class="anchor" data-anch
    phone (0.7.4, 12-09): a row of pills scrolled sideways cut its last label ("Chain fac") at the screen edge */
 const tocNav = (items, cls = "") => { const long = true; /* 0.7.25: every page with contents has the phone's "On this page" menu */
   return `<nav class="toc${cls ? " " + cls : ""}${long ? " long" : ""}" aria-label="${esc(L("toc"))}">${items.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join("")}${long ? `<select class="tocsel" aria-label="${esc(L("toc"))}"><option value="">${esc(L("toc"))}</option>${items.map(([id, t]) => `<option value="${esc(id)}">${esc(t)}</option>`).join("")}</select>` : ""}</nav>`; };
-if (typeof document !== "undefined") document.addEventListener("change", (e) => { const t = e.target; if (t.classList && t.classList.contains("tocsel") && t.value) { location.hash = t.value; t.value = ""; } });
+if (typeof document !== "undefined") document.addEventListener("change", (e) => { const t = e.target; if (t.classList && t.classList.contains("tocsel") && t.value) { if (PLACE.hop) PLACE.hop(); location.hash = t.value; t.value = ""; } });
 const secH = (id, eyebrow, title, lede, after = "") => `<div class="sec-h">${eyebrow ? `<span class="eyebrow">${esc(eyebrow)}</span>` : ""}<div class="h2row"><h2 id="${id}-h">${esc(title)}</h2>${after}${anchorBtn(id, title)}</div>${lede ? `<p>${lede}</p>` : ""}</div>`;
 /* chart 1 (0.7.8, 专页 12-10): how far the largest chains have got. One row per stage, most advanced first: its name, a bar
    and its count, each said once; the title states the answer (worked out from the data) and the line under it the scope.
@@ -2824,7 +2828,10 @@ const menuPlace = (anchor, pop) => {
   pop.style.top = up ? "" : r.bottom + 6 + "px"; pop.style.bottom = up ? vh - r.top + 6 + "px" : "";
   const w = pop.offsetWidth; pop.style.left = Math.max(8, Math.min(r.left, vw - w - 8)) + "px";
 };
-const ddFine = () => matchMedia("(hover:hover) and (pointer:fine)").matches;
+/* a touch screen: nothing hovers and the finger is coarse or there are touch points. Not "no (hover:hover) and (pointer:fine)": Firefox on
+   Linux (and a headless browser) reports no hovering pointer while a mouse is in use, and its reader gets the desktop (as hcFine has it) */
+function touchScreen() { return matchMedia("(hover:none)").matches && (matchMedia("(pointer:coarse)").matches || navigator.maxTouchPoints > 0); }
+const ddFine = () => !touchScreen();
 function ddSelect(sel) {
   if (sel.dataset.dd || sel.multiple) return;
   sel.dataset.dd = "1";
@@ -5074,7 +5081,7 @@ function bindScatter() {
   const phone = () => narrow.matches;
   /* 0.7.25: a clicked point's card opens beside the dot on a desktop (a popover, turned to whichever side has room); on a phone or any
      screen without hover it is a sheet that slides up from the bottom, closed by a swipe down, a tap outside, × or Escape */
-  const asSheet = () => phone() || matchMedia("(hover:none)").matches;
+  const asSheet = () => phone() || touchScreen();
   const stage = root.querySelector(".sigsz-stage"), bg = document.createElement("div");
   bg.className = "sigsz-bg"; bg.hidden = true; stage.appendChild(bg);
   const dotOf = () => [...points()].find((g) => g.dataset.id === locked);
@@ -5960,8 +5967,11 @@ const PLACE = (() => {
   /* 0.7.8 §五.3 (专页 12-10): WebKit also fires popstate when a #section link is followed, after it has jumped, so the jump
      was saved as the place of the address being left and Back "put back" the section. The place saved at the click stays */
   window.addEventListener("scroll", () => { const k = here(); clearTimeout(st); st = setTimeout(() => { if (here() === k && k !== left) save(k); }, 200); }, { passive: true });
+  const hop = () => { left = here(); clearTimeout(leftT); leftT = setTimeout(() => { left = null; }, 1500); };
   document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[href]"); if (a) { clearTimeout(st); save(here());
-    if (a.getAttribute("href").startsWith("#") || (a.hash && a.pathname === location.pathname)) { left = here(); clearTimeout(leftT); leftT = setTimeout(() => { left = null; }, 1500); } } }, true);
+    if (a.getAttribute("href").startsWith("#") || (a.hash && a.pathname === location.pathname)) hop(); } }, true);
+  /* the "On this page" picker (0.7.25: the contents on a phone) jumps as a #section link does: the place is saved the same way */
+  P.hop = () => { clearTimeout(st); save(here()); hop(); };
   window.addEventListener("pagehide", () => { clearTimeout(st); save(here()); });
   /* the language switch: the other page reads the anchors once it has been drawn */
   P.handOver = (to) => { set(LKEY, { to, at: Date.now(), rec: now() }); if (history.state && history.state.pqv) set("pq-view-lang", { to, at: Date.now() }); };
@@ -6050,7 +6060,7 @@ function tableShareOpts() {
   const on = KEYS.filter((k) => state[k] != null), q = state.q.trim(), rows = filtered(), n = rows.length, url = tableShareURL(), o = { id: "tb", date: D.asof, url };
   if (!n || (!on.length && !q)) return { ...o, url: D.site_url, make: "k=overview&s=top20", card: ogOf(D.site_url) };
   const make = `k=overview&s=pick&c=${PQSay.shownIds(rows.map((c) => c.id), 40).join(",")}`;
-  if (on.length === 1 && !q) { const k = on[0], f = { t: "view", slug: VIEW_SLUG(k, state[k]), n, N: D.chain_count, ...(n === 1 ? { c: mini(rows[0]) } : {}), ...ltOf(rows) }; return { ...o, make, card: ogOf(url), say: PQSay.of(f).post }; }
+  if (on.length === 1 && !q) { const k = on[0], f = { t: "view", slug: VIEW_SLUG(k, state[k]), n, N: D.chain_count, ...(n === 1 ? { c: mini(rows[0]) } : {}) }; return { ...o, make, card: ogOf(url), say: PQSay.of(f).post }; }
   const f = { ...listFacts(rows), fig: { k: "grid", ids: PQSay.shownIds(rows.map((c) => c.id), 20), all: n, on: rows.filter((c) => c.stage >= 4).map((c) => c.id) } };
   return { ...o, make, job: { kind: "view", size: "og", path: "view/", f }, say: PQSay.of(f).post };
 }
@@ -6302,7 +6312,9 @@ const mini = (c) => c.card ? { id: c.id, n: name(c), s: c.stage, u: c.card.u, x:
 const ltOf = (cs) => { let b = null; for (const c of cs) { const w = D.nw && D.nw[c.id]; if (w && (!b || w.d > b.d || (w.d === b.d && c.id < b.id))) b = { ...w, n: name(c), id: c.id }; } if (b) delete b.id; return b ? { lt: b } : {}; };
 const postMini = (c) => { const m = mini(c); return m ? { ...m, g: c.category, ...(c.ticker ? { k: c.ticker } : {}), ...(D.sl && D.sl[c.id] ? { v: D.sl[c.id] } : {}), ...(D.nw && D.nw[c.id] ? { nw: D.nw[c.id] } : {}), ...(c.since && c.since.basis === "relaunch" ? { rl: 1 } : {}) } : m; };
 const dzFacts = (n, g, ch) => PQSay.desFacts(n, g, ch);
-const listFacts = (cs) => ({ ...ltOf(cs), t: "list", n: cs.length, k: cs.filter((c) => c.stage >= 4).length, ids: cs.map((c) => c.id), on: cs.filter((c) => c.stage >= 4).map((c) => c.id) });
+/* 0.7.25: a list (a /view/ page or the table shared with filters) carries no "newest news" line: that line goes only where the page is
+   about it (the home page, the milestones, the updates), as scripts/share.py has it; the image maker's own pick of chains keeps it */
+const listFacts = (cs) => ({ t: "list", n: cs.length, k: cs.filter((c) => c.stage >= 4).length, ids: cs.map((c) => c.id), on: cs.filter((c) => c.stage >= 4).map((c) => c.id) });
 /* 0.7.8 §6: the signature designers, [name, affiliation at submission, slug, [[scheme, round, FIPS, published, submitters]],
    chain ids, other spellings]; the default is the one whose schemes the most tracked chains use */
 const mkDz = () => D.dz || [];
@@ -6364,7 +6376,7 @@ function ecoFacts() {
 /* what the chosen image says, as facts for PQSay; the chains of an overview go by market cap */
 function mkFacts(st) {
   const by = (id) => D.chains.find((c) => c.id === id), t20 = top20(), n = D.chain_count, cap = (f) => D.chains.filter(f).sort((a, b) => (a.rank == null) - (b.rank == null) || (a.rank || 0) - (b.rank || 0));
-  const ids = (cs) => cs.map((c) => c.id), v = (slug, cs) => ({ t: "view", slug, n: cs.length, N: n, ids: ids(cs), ...(cs.length === 1 ? { c: mini(cs[0]) } : {}), ...ltOf(cs) });
+  const ids = (cs) => cs.map((c) => c.id), v = (slug, cs) => ({ t: "view", slug, n: cs.length, N: n, ids: ids(cs), ...(cs.length === 1 ? { c: mini(cs[0]) } : {}) });
   const home = { t: "home", n: t20.length, can: t20.filter((c) => c.stage >= 4).map(mini), ids: ids(t20), ...ltOf(D.chains) };
   if (st.k === "chain") return { t: "chain", c: postMini(by(st.c[0])), ...(D.up ? { up: D.up } : {}) };
   if (st.k === "compare") return { t: "cmp", cs: st.c.map(by).map(mini), ...ltOf(st.c.map(by)) };
@@ -6388,7 +6400,7 @@ function mkFacts(st) {
   const steps = st.g === "stage" ? PQSay.onSteps(cs.map(mini)) : null;
   if (st.s === "top20") return { ...home, top: 1, fig: steps };
   if (st.s === "native") return v("cat-native", cs);
-  return cs.length === 1 ? { t: "chain", c: postMini(cs[0]), ...(D.up ? { up: D.up } : {}) } : { ...listFacts(cs), fig: steps };
+  return cs.length === 1 ? { t: "chain", c: postMini(cs[0]), ...(D.up ? { up: D.up } : {}) } : { ...listFacts(cs), ...ltOf(cs), fig: steps };
 }
 const mkJob = (st) => ({ kind: st.k, size: st.z, by: st.by, path: mkLanding(st).slice(D.site_url.length).replace(/#.*$/, ""), f: mkFacts(st) });
 /* the text to post with the image: what the image says, the line that leads to the page, and the link that opens the same view;

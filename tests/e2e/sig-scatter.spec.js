@@ -140,7 +140,8 @@ test.describe('Signature size scatter', () => {
     const svg = page.locator('.sigsz-svg');
     await svg.evaluate((el) => el.scrollIntoView({ block: 'center' }));
     const box = await svg.boundingBox();
-    await page.mouse.click(box.x + 8, box.y + box.height / 2);
+    // a desktop: an empty spot of the chart; a phone: the dimmed page above the sheet (the sheet may cover the chart's middle)
+    if (phone) await page.mouse.click(20, 20); else await page.mouse.click(box.x + 8, box.y + box.height / 2);
     await expect(sheet).toBeHidden();
 
     await pt.focus();
@@ -170,7 +171,8 @@ test.describe('Signature size scatter', () => {
     await expect(sheet).toHaveClass(/sigsz-in/);
     const b = await sheet.boundingBox();
     await sheet.evaluate((el, b) => {
-      const t = (type, y) => el.dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true, touches: type === 'touchend' ? [] : [new Touch({ identifier: 1, target: el, clientX: 100, clientY: y })] }));
+      // WebKit has no Touch constructor: a plain event carrying the touch list the sheet reads
+      const t = (type, y) => { const ev = new Event(type, { bubbles: true, cancelable: true }); Object.defineProperty(ev, 'touches', { value: type === 'touchend' ? [] : [{ identifier: 1, target: el, clientX: 100, clientY: y }] }); el.dispatchEvent(ev); };
       t('touchstart', b.y + 20); t('touchmove', b.y + 20 + b.height / 2); t('touchend', 0);
     }, b);
     await expect(sheet).toBeHidden();
