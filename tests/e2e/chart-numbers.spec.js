@@ -11,7 +11,8 @@ test('The milestones and the chart Share texts agree with the data, in both lang
   const perYear = {}; dated.forEach((c) => { const y = c.pq_mainnet_since.date.slice(0, 4); perYear[y] = (perYear[y] || 0) + 1; });
   const busy = Math.max(...Object.values(perYear)), busyYear = Object.keys(perYear).filter((y) => perYear[y] === busy).sort()[0];
   const [y0, m0, d0] = dated[0].pq_mainnet_since.date.split('-').map(Number), [y1, m1, d1] = ASOF.split('-').map(Number);
-  const runYears = y1 - y0 - (m1 < m0 || (m1 === m0 && d1 < d0) ? 1 : 0);
+  /* 0.7.26: the run chart and its Share text give years to one decimal (8.5 years, as the bars print it) */
+  const runYears = ((Date.UTC(y1, m1 - 1, d1) - Date.UTC(y0, m0 - 1, d0)) / 864e5 / 365.25).toFixed(1);
   const texts = async (path) => { await page.goto(u(path)); return page.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-t]')].map((e) => [(e.closest('[id]') || {}).id, e.getAttribute('data-t')]))); };
   const ms = await texts('milestones/'), home = await texts('');
   const first = (t) => t.split('\n')[0];

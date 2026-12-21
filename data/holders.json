@@ -80,8 +80,8 @@
    "zh": "Solana 协议层暂无抗量子选项；有第三方基于哈希的保险库代码，但不是 Solana 的功能。"
   },
   "signal": {
-   "en": "Watch for SIMD-0759 (post-quantum transaction signers) to merge.",
-   "zh": "关注 SIMD-0759（抗量子交易签名者）是否合并。"
+   "en": "SIMD-0759 (post-quantum transaction signers) was merged on 17 Dec 2026 with status Idea and has no feature gate. Watch for it to reach Review or Accepted with a feature gate, and for the post-quantum public testnet; the Solana Foundation targets February 2027 for post-quantum signatures on mainnet.",
+   "zh": "SIMD-0759（抗量子交易签名者）已于 2026-12-17 以 Idea 状态合并，还没有功能开关。关注它进入评审或获准阶段并拿到功能开关，以及抗量子公开测试网上线；Solana 基金会的目标是 2027 年 2 月在主网上线抗量子签名。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet, so no post-quantum step to take now.",
@@ -455,14 +455,14 @@
    "zh": "协议层没有。第三方、未审计的演示合约 skinnyCAT（Classix 团队）允许持币人在主网把 ETC 锁到 leanSPHINCS 密钥下；它不属于 ETC 协议，不改变阶段。"
   },
   "signal": {
-   "en": "Watch for pull request #592 or #557 being merged as a Draft ECIP.",
-   "zh": "关注 PR #592 或 #557 是否以草案 ECIP 的状态合并。"
+   "en": "Watch for a fork block on the Mordor testnet for the Draft ECIPs merged on 2026-12-19, or a second client implementing them.",
+   "zh": "关注 2026-12-19 合并的草案 ECIP 是否在 Mordor 测试网定下分叉区块，或出现第二个实现它们的客户端。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
   },
-  "stage": 1
+  "stage": 2
  },
  "dash": {
   "today": {

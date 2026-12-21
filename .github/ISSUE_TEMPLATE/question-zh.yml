@@ -1,0 +1,16 @@
+name: 提问（中文）
+description: 关于数据、某条链的阶段或网站用法的问题。回答公开可见。网站或数据流程的安全问题请改用私密报告（Security 页，Report a vulnerability）。
+title: "Question: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        维护者 2 天内在这里公开回复。中英文都可以填。没有 GitHub 账号？发邮件到 zhaoyaxuanhk@gmail.com。
+  - type: textarea
+    id: question
+    attributes:
+      label: 你的问题
+      description: 如果是关于某一条链或某一个数值，写上它的名字，或贴上页面地址。
+    validations:
+      required: true

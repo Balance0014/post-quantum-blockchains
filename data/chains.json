@@ -1158,7 +1158,7 @@
      "label": "EIP-8141"
     }
    ],
-   "last_reviewed": "2026-12-17",
+   "last_reviewed": "2026-12-18",
    "migration": {
     "value": "planned",
     "en": "Ethereum's post-quantum plan moves accounts to post-quantum signatures through account abstraction and signature-verification precompiles; no activation date is set.",
@@ -1360,8 +1360,8 @@
      },
      "source": "https://github.com/ethereum/EIPs/blob/525e7504f285cdcd72c4c516b4708f3ee1cddcb9/EIPS/eip-8141.md#L260",
      "note": {
-      "en": "A built-in verifier in the Frame Transaction (EIP-8141), which EIP-8081 lists as Scheduled for Inclusion in Hegota; still Draft. The repository warns it is under audit and may change.",
-      "zh": "内置在框架交易（EIP-8141）里的验签；EIP-8081 把它列为 Hegota 的“计划纳入”，但仍是草案。代码仓警告它仍在审计，可能修改。"
+      "en": "A built-in verifier in the Frame Transaction (EIP-8141), which EIP-8081 lists as Scheduled for Inclusion in Hegotá; still Draft. The repository warns it is under audit and may change.",
+      "zh": "内置在框架交易（EIP-8141）里的验签；EIP-8081 把它列为 Hegotá 的“计划纳入”，但仍是草案。代码仓警告它仍在审计，可能修改。"
      }
     },
     {
@@ -2222,6 +2222,20 @@
     },
     {
      "date": "2026-12-17",
+     "type": "research",
+     "grade": "official",
+     "name": "Solana Foundation post: core developers now target February 2027 for post-quantum signatures on mainnet, starting with ML-DSA-44, and for post-quantum finality in consensus (SIMD-0772). It lists an Agave post-quantum public testnet cluster and a signature registry for December 2026 as upcoming.",
+     "zh": "Solana 基金会文章：核心开发者把目标提前到 2027 年 2 月，主网上线抗量子签名（先上 ML-DSA-44），并为共识加上抗量子终局性（SIMD-0772）。文中把 Agave 抗量子公开测试集群和签名登记列为 2026 年 12 月即将上线。",
+     "status": {
+      "en": "Target, not live; no feature gate yet",
+      "zh": "目标，尚未上线；还没有功能开关"
+     },
+     "source_url": "https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-12-17",
      "type": "proposal",
      "grade": "primary",
      "name": "SIMD-0759 merged as Idea, with no feature gate.",
@@ -2415,7 +2429,8 @@
     "https://www.anza.xyz/blog/quantumglow-will-solana%E2%80%99s-performance-survive-quantum-computing",
     "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era",
     "https://solana.com/news/post-quantum-update-december-14",
-    "https://github.com/solana-foundation/solana-improvement-documents/pull/759"
+    "https://github.com/solana-foundation/solana-improvement-documents/pull/759",
+    "https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus"
    ],
    "network": {
     "probe": {
@@ -9042,11 +9057,11 @@
    "layer": "L1",
    "coingecko_id": "ethereum-classic",
    "mcap_rank": 73,
-   "stage": 1,
-   "stage_label": "Research",
+   "stage": 2,
+   "stage_label": "Proposal",
    "stage_basis": {
-    "en": "ECIP editor Cody Burns, listed in ECIP-1000, co-authored the open pull request #592, \"A post-quantum path for ETC\"; no post-quantum ECIP is merged.",
-    "zh": "ECIP-1000 列为编辑的 Cody Burns 是开放中的 PR #592「A post-quantum path for ETC」的作者之一；抗量子 ECIP 一份也没合并。"
+    "en": "ECIPs pull request #592 was merged on 2026-12-19, adding Draft ECIP-1131, 1132 and 1133 for a post-quantum account path; no fork block is set; only the fukuii client implements them.",
+    "zh": "ECIPs PR #592 于 2026-12-19 合并，加入草案 ECIP-1131、1132、1133，作为抗量子账户路径；还没定分叉区块，只有 fukuii 客户端实现。"
    },
    "algo": {
     "en": "None",
@@ -9065,8 +9080,8 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "Pull request #592 is ready for review and not merged. Outside contributor GravityLabLLC's #557 is a separate open draft. Even if a draft precompile were adopted, ordinary accounts would still use their existing keys.",
-    "zh": "PR #592 已可供审阅，尚未合并。外部贡献者 GravityLabLLC 的 #557 是另一份未合并草稿。即使预编译草案被采纳，普通账户仍用原有密钥。"
+    "en": "Pull request #592 was merged on 2026-12-19 as three Draft ECIPs. Outside contributor GravityLabLLC's #557 is a separate open draft. Even if a draft precompile were adopted, ordinary accounts would still use their existing keys.",
+    "zh": "PR #592 于 2026-12-19 以三份草案 ECIP 合并。外部贡献者 GravityLabLLC 的 #557 是另一份未合并草稿。即使预编译草案被采纳，普通账户仍用原有密钥。"
    },
    "four": {
     "today": {
@@ -9078,14 +9093,14 @@
      "zh": "目前以太经典上没有抗量子选项。"
     },
     "next": {
-     "en": "Pull request #592 or #557 merged as a Draft ECIP would mean stage 2.",
-     "zh": "PR #592 或 #557 以草案 ECIP 的状态合并，即到阶段 2。"
+     "en": "A fork block set on the Mordor testnet, or a second client implementing the drafts, would be the next step toward stage 3.",
+     "zh": "在 Mordor 测试网定下分叉区块，或出现第二个实现这些草案的客户端，是迈向阶段 3 的下一步。"
     }
    },
    "latest_step": {
-    "date": "2026-12-10",
-    "text": "Classix published its PQETC pathway: a fork 1 targeted for Q1 2027, then post-quantum accounts; pull request #592 with the matching ECIPs is still not merged.",
-    "zh": "Classix 发布 PQETC 路径：第一次分叉目标 2027 年第一季度，之后上抗量子账户；带相应 ECIP 的 PR #592 仍未合并。"
+    "date": "2026-12-19",
+    "text": "Pull request #592 was merged as three Draft ECIPs (1131, 1132, 1133) for a post-quantum account path.",
+    "zh": "PR #592 以三份草案 ECIP（1131、1132、1133）合并，作为抗量子账户路径。"
    },
    "milestones": [
     {
@@ -9123,12 +9138,12 @@
      "name": "ECIPs pull request #592: a post-quantum path for ETC; since 2026-12-15 it holds three Draft ECIPs: 1131 (zero base fee), 1132 (fork 1) and 1133 (fork 2, frame transactions)",
      "zh": "ECIPs PR #592：以太经典的抗量子路径；自 2026-12-15 起包含三份草案 ECIP：1131（零基础费）、1132（第一次分叉）、1133（第二次分叉，框架交易）",
      "status": {
-      "en": "Open, ready for review; not merged",
-      "zh": "已开启，可供审阅；未合并"
+      "en": "Merged as Draft ECIPs on 2026-12-19; not final",
+      "zh": "已于 2026-12-19 以草案 ECIP 合并；尚未定稿"
      },
      "source_url": "https://github.com/ethereumclassic/ECIPs/pull/592",
      "verified": true,
-     "progress": false
+     "progress": true
     },
     {
      "date": "2026-12-10",
@@ -9143,6 +9158,20 @@
      "source_url": "https://classix.dev/pqetc-pathway-proposal",
      "verified": true,
      "progress": false
+    },
+    {
+     "date": "2026-12-19",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "The ECIPs repository merged pull request 592: Draft ECIP-1131, ECIP-1132 and ECIP-1133 for a post-quantum account path.",
+     "zh": "ECIPs 仓库合并第 592 号 PR：草案 ECIP-1131、1132、1133，作为抗量子账户路径。",
+     "status": {
+      "en": "Merged as Draft",
+      "zh": "已作为草案合并"
+     },
+     "source_url": "https://github.com/ethereumclassic/ECIPs/blob/937799b9f7ee8199adcd06f833fffcf1ff1814cd/_specs/ecip-1133.md",
+     "verified": true,
+     "progress": true
     }
    ],
    "unverified": [],
@@ -9213,7 +9242,8 @@
     "https://github.com/classix-dev/skinnyCAT",
     "https://github.com/ethereumclassic/ECIPs/pull/592",
     "https://github.com/ethereumclassic/ECIPs/blob/1a34e3df9c30cc7b451eacec12b19712f0bd570e/_specs/ecip-1000.md",
-    "https://classix.dev/pqetc-pathway-proposal"
+    "https://classix.dev/pqetc-pathway-proposal",
+    "https://github.com/ethereumclassic/ECIPs/blob/937799b9f7ee8199adcd06f833fffcf1ff1814cd/_specs/ecip-1133.md"
    ],
    "network": {
     "probe": {
@@ -9231,7 +9261,7 @@
      "ethereumclassic/core-geth"
     ]
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-21",
    "extra_sources": [
     {
      "label": "skinnyCAT by Classix: unaudited demo contract verifying leanSPHINCS signatures on ETC mainnet (third party)",
@@ -9268,8 +9298,44 @@
      "extra_sources": [
       "https://github.com/ethereumclassic/ECIPs/pull/592"
      ]
+    },
+    {
+     "date": "2026-12-21",
+     "type": "proposal",
+     "grade": "primary",
+     "nothing_found": false,
+     "name": "ECIPs pull request #592 merged on 2026-12-19: ECIP-1133 (Draft) says it enables frame transactions to provide a path to post-quantum account protection",
+     "zh": "ECIPs PR #592 于 2026-12-19 合并：ECIP-1133（草案）称启用框架交易，为抗量子账户保护提供一条路径",
+     "status": {
+      "en": "Merged as Draft; no fork block set",
+      "zh": "已作为草案合并；未定分叉区块"
+     },
+     "source_url": "https://github.com/ethereumclassic/ECIPs/blob/937799b9f7ee8199adcd06f833fffcf1ff1814cd/_specs/ecip-1133.md",
+     "extra_sources": [
+      "https://github.com/ethereumclassic/ECIPs/pull/592"
+     ]
     }
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://github.com/ethereumclassic/ECIPs/blob/937799b9f7ee8199adcd06f833fffcf1ff1814cd/_specs/ecip-1133.md",
+    "label": {
+     "en": "ECIP-1133 text",
+     "zh": "ECIP-1133 正文"
+    },
+    "supports": "ECIP-1133 header: \"status: Draft\"; its Simple Summary says frame transactions are enabled \"to provide a path to post-quantum account protection\"."
+   },
+   "migration": {
+    "value": "unknown",
+    "en": "No way to move funds to post-quantum keys is live; Draft ECIP-1133 describes a path through frame transactions, with no fork block set.",
+    "zh": "还没有可用的把资金转到抗量子密钥的办法；草案 ECIP-1133 描述了一条经框架交易的路径，分叉区块尚未确定。",
+    "source_url": "https://github.com/ethereumclassic/ECIPs/blob/937799b9f7ee8199adcd06f833fffcf1ff1814cd/_specs/ecip-1133.md",
+    "grade": "primary",
+    "date": "2026-12-21",
+    "source_label": {
+     "en": "GitHub · ethereumclassic/ECIPs · ECIP-1133",
+     "zh": "GitHub · ethereumclassic/ECIPs · ECIP-1133"
+    }
+   }
   },
   {
    "id": "dash",
@@ -13538,7 +13604,7 @@
      "canton-foundation/cips"
     ]
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-21",
    "extra_sources": [
     {
      "label": "Canton v3.7.5: the JCE crypto provider lists ML-DSA-65; Ed25519 stays the default",
@@ -19586,7 +19652,7 @@
    "code": {
     "repo": "aptos-labs/aptos-core"
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-21",
    "migration": {
     "value": "testnet",
     "en": "AIP-137 lets an account rotate its authentication key to an SLH-DSA key. The feature is on in the testnet and off on mainnet.",

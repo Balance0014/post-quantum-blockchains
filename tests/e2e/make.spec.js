@@ -436,7 +436,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
 
   test('"Report an error" opens the correction form with the chain, the page and its stage filled in', async ({ page, u, lang }) => {
     await page.goto(u('chains/bitcoin/'));
-    const href = await page.locator('.appeal a:not(.fx-chain)').getAttribute('href');
+    const href = await page.locator('.appeal a.btn:not(.fx-chain)').getAttribute('href');
     const q = new URL(href).searchParams;
     expect(q.get('template')).toBe(lang === 'zh' ? 'correction-zh.yml' : 'correction.yml');
     expect(q.get('project')).toBe('Bitcoin (id: bitcoin)');

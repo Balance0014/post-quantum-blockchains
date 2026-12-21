@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for submitting. You'll get an automatic reply with link and duplicate checks, and a maintainer replies within 2 days; a review decision usually comes within 3 days. Each claim is checked against its sources before anything is listed, and the entry records the date it was checked. Listing is free and isn't for sale. See [what gets listed](https://github.com/Balance0014/post-quantum-blockchains#submit-a-project).
+        Thanks for submitting. You'll get an automatic reply with link and duplicate checks, and a maintainer replies within 2 days; a review decision usually comes within 3 days. No GitHub account? Email zhaoyaxuanhk@gmail.com. Each claim is checked against its sources before anything is listed, and the entry records the date it was checked. Listing is free and isn't for sale. See [what gets listed](https://github.com/Balance0014/post-quantum-blockchains#submit-a-project).
 
         **The rules, in short.** Listing is free, not for sale, and not a recommendation or a rating. Outside the top 200 coins, a project is listed when three tests are met: (1) its mainnet is producing blocks and the block data is public (the project's own explorer counts); (2) its node code is public, so anyone can run a node and check; (3) mainnet has run for 90 days in a row (a relaunch restarts the count). An outside proof, a statement of who is responsible, presale and team coins, and an audit are not required: when one is missing, the chain's page says so in a note. If you are on the project's team, you will get one line to put on the project's website or official code repository, which only decides who may submit. A project that fails a test goes on a public list marked "Pending listing", with what it lacks and the date it can be listed. A project is declined if it promises returns, rewards people for bringing in others, pretends to be another project, has a credible fraud record, or calls our listing a certificate or an endorsement. We only review submissions that meet the bar, and we make no promise to list one. The label on your issue always shows where it stands. [The full rules](https://balance0014.github.io/post-quantum-blockchains/listing/)
   - type: input
@@ -38,7 +38,7 @@ body:
         - Standard, proposal or research
         - Other
     validations:
-      required: false
+      required: true
   - type: dropdown
     id: status
     attributes:
@@ -51,7 +51,7 @@ body:
         - Demo or prototype
         - Planned or proposed
     validations:
-      required: false
+      required: true
   - type: input
     id: scheme
     attributes:

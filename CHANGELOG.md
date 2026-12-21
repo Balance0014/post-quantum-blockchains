@@ -2,6 +2,14 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.26 — December 21, 2026
+
+- One count per claim on the home page: 28 of the 97 chains offer post-quantum signatures on mainnet (16 by default, 12 opt-in); of the 70 major chains that need upgrading, 7 do. Each home chart shares an address of its own whose preview image gives that chart's numbers.
+- Facts first: Solana's next step follows SIMD-0759's merge as an Idea (17 Dec) and the Solana Foundation's February 2027 target; Ethereum Classic's share line is at stage 2; NIST's "disallowed after 2035" is quoted as written; the milestones share names the three chains tied at 8.5 years. Source links carry the page's real title.
+- No GitHub account needed: every "suggest" and "correct" entry offers email too; Chinese pages open Chinese forms; every form promises a reply within 2 days.
+- Phone: larger tap areas, stage names under the chain page's bar, signature-size dots that no longer cover each other, a chain picker one tap from an empty image maker. Back no longer raises a false "Part of this page did not work" bar.
+- Charts and share images: readable axes and labels on attention and milestones, stage names that no longer touch, distinct pictures for the method, data and compare cards. /chains/ opens the chain list.
+
 ## 0.7.25 — December 21, 2026
 
 - One look and one behaviour for every control. On a desktop, every list, search box and "On this page" menu opens the site's own menu (keys, search, groups) instead of the browser's grey one; a phone keeps its own picker. Every expand/collapse is one component with one chevron. One title size, one back link and one date line on every page; the 404 page has the site's header and footer.

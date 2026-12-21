@@ -9,7 +9,7 @@
    - drops a trailing generic word (network, chain, protocol, coin, token, ledger; 链, 币, 网络), also when it has one
      letter wrong, so "Sei Network" and "Sei Netwrok" are Sei;
    - ranks: the ticker, name or id exactly (tier 0); an alias, Chinese name or pinyin exactly (1); the start of a name (2);
-     inside a name (3); one or two letters wrong (5); the algorithm or a label (6); two-letter pinyin initials such as
+     inside a name (3); one or two letters wrong (5); the algorithm or a label (6; only a whole word of it once a name matches); two-letter pinyin initials such as
      "bk", on Chinese pages only and after everything else (7). Within a tier: fewer letters wrong, then market-cap rank.
    - decides Enter: open a chain only when exactly one chain matches exactly, or when nothing matches exactly and exactly
      one chain is one letter away from a whole name (four letters or more, or three Chinese characters). Otherwise Enter
@@ -108,11 +108,13 @@
     chains.forEach(function (c) {
       var best = null;
       var whole1 = false;
+      var lo = false; /* the hit came only from a shortened form of the text (比特币 without 币 is 比特) */
       var take = function (tier, d, gap) {
-        if (!best || tier < best.tier || (tier === best.tier && (d < best.d || (d === best.d && gap < best.gap)))) best = { c: c, tier: tier, d: d, gap: gap };
+        if (!best || tier < best.tier || (tier === best.tier && (d < best.d || (d === best.d && gap < best.gap)))) best = { c: c, tier: tier, d: d, gap: gap, lo: lo };
       };
       keys(c).forEach(function (o) {
-        qs.forEach(function (q) {
+        qs.forEach(function (q, qi) {
+          lo = qi > 0;
           if (o.kind === 7) { if (zh && o.k === q) take(7, 0, 0); return; }
           if (o.k === q) return take(o.kind, 0, 0);
           if (q.length >= (o.ini ? 2 : 1) && o.k.indexOf(q) === 0) return take(2, 0, 0);
@@ -132,10 +134,17 @@
       /* the algorithm and labels, word by word (so "ML-DSA in" is mldsa and in, never "sai"), after every name */
       if (!best && opt.hay) {
         var words = c._hw || (c._hw = fold(opt.hay(c)).split(/[\s|,;:/()（）；，、]+/).map(norm).filter(Boolean));
-        if (qs.some(function (q) { return (q.length >= 2 || CJK.test(q)) && words.some(function (w) { return w.indexOf(q) >= 0; }); })) best = { c: c, tier: 6, d: 0, gap: 0 };
+        if (qs.some(function (q) { return (q.length >= 2 || CJK.test(q)) && words.some(function (w) { return w.indexOf(q) >= 0; }); }))
+          best = { c: c, tier: 6, d: 0, gap: 0, hw: qs.some(function (q) {
+            var parts = c._hp || (c._hp = fold(opt.hay(c)).split(/[\s|,;:/()（）；，、\-\u2010-\u2013]+/).map(norm).filter(Boolean));
+            return words.concat(parts).some(function (w) { return w.indexOf(q) === 0 && !/^(s|es|ed|ing|al|ally|ly)$/.test(w.slice(q.length)); }); }) };
       }
       if (best) { best.whole = whole1; res.push(best); }
     });
+    /* 0.7.26: once a name matches, a label matches only at the start of a word or of a hyphenated word's part, and not as another
+       form of the same word ("classic" finds Ethereum Classic and Terra Classic, not every chain whose notes say "classical
+       signatures"; "quantum" still finds "post-quantum" and Quantumroot) */
+    if (res.some(function (r) { return r.tier <= 3; })) res = res.filter(function (r) { return r.tier !== 6 || r.hw; });
     var exact = res.filter(function (r) { return r.tier <= 1; });
     /* a token that is not a chain (USDT, Tether, SHIB, Chainlink): named exactly, it is that token, not a near miss of some chain.
        opt.tokens: [[name, Chinese name, symbol, reason]] from the data's list of coins left out */
@@ -149,7 +158,7 @@
       if (token) res = res.filter(function (r) { return r.tier <= 2; });
     }
     /* a near miss is only a guess: once a name matches exactly, the guesses go */
-    if (exact.length) res = res.filter(function (r) { return r.tier !== 5; });
+    if (exact.length) res = res.filter(function (r) { return r.tier !== 5 && !(r.lo && r.tier > 1); }); /* A11: 比特币 names Bitcoin; 比特流 (BitTorrent) shares only 比特 */
     var rank = function (r) { return r.c.rank || 9999; };
     res.sort(function (a, b) {
       return a.tier - b.tier || a.d - b.d || a.gap - b.gap || rank(a) - rank(b) || (b.c.stage || 0) - (a.c.stage || 0) || String(a.c.name).localeCompare(String(b.c.name));

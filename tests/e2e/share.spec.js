@@ -163,7 +163,9 @@ test.describe('Share', () => {
     const order = await rowOrder(pop);
     expect(order.slice(0, 3)).toEqual(['img', 'net', 'act']);
     const url = await pop.locator('[data-shu]').getAttribute('data-shu');
-    expect(url).toMatch(new RegExp(`/post-quantum-blockchains/(zh/)?#${id}$`));
+    // 0.7.26: the three home charts share an address of their own, whose preview image is that chart; other charts keep the page anchor
+    const own = { 'fig-stages': 'stages', 'fig-years': 'years', 'fig-algo': 'algorithms' }[id];
+    expect(url).toMatch(own ? new RegExp(`/post-quantum-blockchains/(zh/)?charts/${own}/$`) : new RegExp(`/post-quantum-blockchains/(zh/)?#${id}$`));
     expect(new URL(await pop.locator('a[data-net="x"]').getAttribute('href')).searchParams.get('url')).toBe(url);
   });
 });

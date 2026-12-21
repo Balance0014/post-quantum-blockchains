@@ -27,8 +27,8 @@ import build_site as B  # noqa: E402
 SAY = (ROOT / 'scripts/site/say.js').read_text(encoding='utf-8')
 FIXED = {  # the lines the standard writes itself, with nothing from the data in them
     'en': ['Every account does; nothing to switch on.', 'New accounts have nothing to switch on.', "Real coins can't use them yet.",
-           'An upgrade is proposed but not live.', 'Its developers are researching it; nothing is agreed yet.', 'There is no public plan yet.'],
-    'zh': ['每个账户都是，不用自己开启。', '新账户不用自己开启。', '真币现在还用不上。', '有升级提案，还没上线。', '团队还在研究，方案没定。', '还没有公开的计划。'],
+           'An upgrade is proposed but not live.', 'Its developers are working on it; nothing is live on mainnet yet.', 'There is no public plan yet.'],
+    'zh': ['每个账户都是，不用自己开启。', '新账户不用自己开启。', '真币现在还用不上。', '有升级提案，还没上线。', '团队还在研究，主网还用不上。', '还没有公开的计划。'],
 }
 STAGE_WORDS = re.compile(r'\bstages?\b|阶段|\bopt[- ]?in\b|\bmainnet default\b|阶段\s*\d|主网可选|主网默认|原生抗量子', re.I)
 PRAISE = re.compile(r'\b(safe|secure|safest|best|first-ever|guaranteed)\b|安全|最强|第一名|稳赚', re.I)

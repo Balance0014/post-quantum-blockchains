@@ -281,6 +281,9 @@ def short_n(n, lang):
     return f'{int(float(f"{n:.3g}")):,}'
 
 
+CMP_EXAMPLE = ('bitcoin', 'ethereum', 'solana')  # the comparison page's example (app.js renderCompare): its card shows the same chains
+
+
 def step_pick(t20):
     """The chains the comparison page's card stands on the steps: the two largest, then the largest one on each other step."""
     out = t20[:2]
@@ -342,7 +345,7 @@ def facts(lang, rel, d, ctx):
     elif f['t'] == 'cmp':
         subset = [by[i] for i in d['pick']]
     elif f['t'] == 'cmp0':
-        subset = step_pick(top20(views))
+        subset = [by[i] for i in CMP_EXAMPLE if i in by]
     elif f['t'] == 'ms':
         subset = [v for v in views if v['stage'] >= 4]
     lt = latest_of(subset, ctx.get('asof'), lang) if subset and ctx.get('asof') else None
@@ -376,7 +379,7 @@ def _facts(lang, rel, d, ctx):
     if page == 'view':
         return {'t': 'views', 'n': n}, {}
     if page == 'compare':
-        return ({'t': 'cmp', 'cs': [m(by[i]) for i in d['pick']]} if d.get('pick') else {'t': 'cmp0', 'cs': [m(v) for v in step_pick(t20)]}), {}
+        return ({'t': 'cmp', 'cs': [m(by[i]) for i in d['pick']]} if d.get('pick') else {'t': 'cmp0', 'cs': [m(by[i]) for i in CMP_EXAMPLE if i in by]}), {}
     if page == 'designer':
         return designer_facts(d['card']), {}
     if page == 'milestones':
@@ -424,6 +427,9 @@ def _facts(lang, rel, d, ctx):
             {'w': bars, **({'pk': pk, 'pkd': days[pk]} if pk is not None and len(days) == len(bars) else {})}
     if page == 'archive':
         return {'t': 'archive', 'v': d['arch']['version']}, {}
+    if page == 'data':
+        # B17: the data page's card shows the chains in the files (biggest first), not the same picture as other pages
+        return {'t': 'data', 'n': n}, {'ids': [v['id'] for v in sorted((v for v in views if v['rank'] is not None), key=lambda v: v['rank'])][:GRID_MAX]}
     if page == 'prose':
         return {'t': d['doc'].get('slug') or rel.strip('/'), 'n': sum(1 for s in d['doc']['sections'] if s.get('h'))}, {}
     return {'t': page, 'n': n}, {}
@@ -472,6 +478,9 @@ def sigs_facts(v, lang):
     f = {'t': 'sigs', 'c': chain_mini(v, lang), 'n': len(use), 'std': sum(1 for r in use if r.get('param_std')),
          'brk': sum(1 for r in rows if r.get('break')), 'sch': (default or {}).get('scheme') or '',
          'cb': sum(1 for r in use if r.get('break'))}
+    pre = sum(1 for r in use if r.get('param_tag') == 'pre')  # pre-standard versions (Dilithium round 3 and the like): the page says "pre-standard", never "non-standard"
+    if pre:
+        f['pre'] = pre
     if rows and all(r.get('role') in ('proposed', 'experimental', 'testnet') for r in rows):
         f['nl'] = 1
         if all(r.get('role') == 'proposed' for r in rows):
@@ -496,7 +505,7 @@ def sigs_rows(v, lang):
         bits = [ROLE[lang].get(r.get('role'), r.get('role') or '')]
         if r.get('break'):
             bits.append(_day(r['break'].get('date'), lang))
-        out.append([f"{r.get('scheme', '')} {r.get('params', '')}".strip(), ' · '.join(x for x in bits if x), _dom(r.get('source'))])
+        out.append([f"{r.get('scheme', '')}\n{r.get('params', '')}".strip(), ' · '.join(x for x in bits if x), _dom(r.get('source'))])
     return out
 
 
@@ -508,3 +517,44 @@ def prog_rows(v, lang):
 def scatter_pts(scatter):
     return [{'id': p['id'], 'name': p['name'], 'fam': p['family'], 'pk': p['pk'], 'sig': p['sig'], 'n': p['n_all'],
              'ids': [*p['chains']['mainnet'], *p['chains']['proposal'], *p['chains']['testnet']]} for p in scatter['points']]
+
+
+# 0.7.26 (A4): each home chart shares an address of its own (charts/<slug>/), whose preview image tells the same numbers as the
+# chart's share text (say.js CHART). The numbers are worked out here as the charts on the home page work them out (app.js).
+NFAM = {'en': {'lattice': 'Lattice-based', 'hash': 'Hash-based', 'multivariate': 'Multivariate', 'code': 'Code-based', 'isogeny': 'Isogeny-based',
+               'mpcith': 'MPC-in-the-Head', 'symmetric': 'Symmetric-based', 'other': 'Other'},
+        'zh': {'lattice': '格密码', 'hash': '哈希', 'multivariate': '多变量', 'code': '编码', 'isogeny': '同源', 'mpcith': 'MPC-in-the-Head',
+               'symmetric': '对称', 'other': '其他'}}
+NFAMS = ('lattice', 'hash', 'multivariate', 'code', 'isogeny', 'mpcith', 'symmetric', 'other')
+CHART_PAGES = (('fig-stages', 'charts/stages/'), ('fig-years', 'charts/years/'), ('fig-algo', 'charts/algorithms/'))
+
+
+def chart_facts(cid, views, lang, checked):
+    """(facts, art) of a home chart's preview image: the major chains (the stage chart), the busiest year, the leading family."""
+    if cid == 'fig-stages':
+        maj = majors(views)
+        # 0.7.26 (独立验收 #2): the image says what the title and the share text say: k of n support them (not "n - k do not yet")
+        on = [v['id'] for v in maj if v['stage'] >= 4]
+        return {'t': 'stg', 'n': len(maj), 'k': len(on)}, {'ids': [v['id'] for v in maj], 'on': on}
+    if cid == 'fig-years':
+        dated = sorted((v for v in views if v['stage'] >= 4 and v.get('since')), key=lambda v: v['since']['date'])
+        if not dated:
+            return None, {}
+        y0, y1 = int(dated[0]['since']['date'][:4]), int(checked[:4])
+        years = [[y, sum(1 for v in dated if int(v['since']['date'][:4]) == y)] for y in range(y0, y1 + 1)]
+        big = years[0]
+        for r in years:
+            if r[1] > big[1]:
+                big = r
+        return {'t': 'yrs', 'y0': y0, 'y': big[0], 'k': big[1], 'years': years}, {}
+    if cid == 'fig-algo':
+        cs = [v for v in views if v['stage'] >= 2 and v.get('nist')]
+        n_of = {f: sum(1 for v in cs if any(x['fam'] == f for x in v['nist'])) for f in NFAMS}
+        fams = [f for f in NFAMS if n_of[f]]
+        if not fams:
+            return None, {}
+        lead = sorted(fams, key=lambda f: -n_of[f])[0]
+        big = sorted(cs, key=lambda v: (v['rank'] is None, v['rank'] or 0, v['name']))[:GRID_MAX]
+        return {'t': 'alg', 'n': len(cs), 'f': NFAM[lang][lead], 'k': n_of[lead]}, \
+            {'ids': [v['id'] for v in big], 'on': [v['id'] for v in big if any(x['fam'] == lead for x in v['nist'])]}
+    return None, {}

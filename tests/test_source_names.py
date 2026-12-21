@@ -69,7 +69,9 @@ class SourceNames(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which('node'), 'node not installed')
     def test_every_source_has_a_name_beyond_its_domain(self):
-        js = ('let lang = "en";\n' + function('host') + function('txAt', '(seg)') + function('slugTitle', '(seg)') + function('srcAuto') + function('srcShort', '(u, brief)') +
+        # 0.7.26: a page's real title comes from data/source-titles.json (D.srcT, checked by titleOk); without one, the address's parts
+        js = ('let lang = "en";\nconst D = { srcT: JSON.parse(require("fs").readFileSync(' + json.dumps(str(ROOT / 'data' / 'source-titles.json')) + ', "utf8")).titles };\n' +
+              function('host') + function('txAt', '(seg)') + function('titleOk', '(t)') + function('srcAuto') + function('srcShort', '(u, brief)') +
               'const us = JSON.parse(require("fs").readFileSync(0, "utf8")); const out = {};\n'
               'for (const l of ["en", "zh"]) { lang = l; out[l] = us.flatMap((u) => [[u, srcAuto(u)], [u, srcShort(u)]]); }\n'
               'process.stdout.write(JSON.stringify(out));')

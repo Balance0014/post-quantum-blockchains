@@ -7,6 +7,8 @@ body:
     attributes:
       value: |
         A maintainer replies within 2 days; a review decision usually comes within 3 days. You will get either the change, or a reply with the reasons and sources.
+
+        A typo or a broken page rather than a wrong fact? Use [Report a site problem](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=site-problem.yml) instead. No GitHub account? Email zhaoyaxuanhk@gmail.com.
   - type: input
     id: project
     attributes:
@@ -37,12 +39,12 @@ body:
   - type: dropdown
     id: affiliation
     attributes:
-      label: Your relationship to the project
-      description: Choose all that apply.
+      label: Your relationship to the project (optional)
+      description: Choose all that apply. It helps us weigh the sources; leave it empty if you would rather not say.
       multiple: true
       options:
         - I work on or for this project
         - I hold its token or have another financial interest
         - No affiliation
     validations:
-      required: true
+      required: false

@@ -90,9 +90,9 @@
   "src": "expo.figure"
  },
  "ethereum-classic": {
-  "stage": 1,
-  "en": "Nothing post-quantum in the network itself. A third-party, unaudited contract lets holders lock ETC to a quantum-resistant key.",
-  "zh": "网络本身还没有。有第三方、未经审计的合约，能让持币人把 ETC 锁到抗量子密钥下。",
+  "stage": 2,
+  "en": "Proposals for a quantum-resistant way to hold coins were merged on 19 December. No upgrade date is set yet.",
+  "zh": "抗量子持币方式的提案已于 12 月 19 日合并，还没定升级日期。",
   "src": "hold.today"
  },
  "gate-layer": {
@@ -175,9 +175,9 @@
  },
  "solana": {
   "stage": 1,
-  "en": "A third-party add-on that locks SOL exists, but it is not part of Solana itself.",
-  "zh": "有第三方做的 SOL 锁仓工具，但不是 Solana 自己的功能。",
-  "src": "hold.today, holder"
+  "en": "A proposal for quantum-resistant signers was merged as an early idea on 17 December. The mainnet target is February 2027.",
+  "zh": "抗量子签名提案已于 12 月 17 日作为早期构想合并，主网目标是 2027 年 2 月。",
+  "src": "hold.signal"
  },
  "starknet": {
   "stage": 4,

@@ -29,13 +29,15 @@ test.describe('Home', () => {
     await expect(page.locator('#check-q')).toBeVisible();
     await expect(page.locator('#check-q')).toHaveAccessibleName(lang === 'zh' ? '查一个币' : 'Check a coin'); // the label is there for screen readers, hidden on screen
     const lede = page.locator('.hero .hero-lede');
-    expect((await lede.textContent()).match(/\d+/g), 'the lede gives the three figures').toHaveLength(3);
-    // 0.7.14 (A2): all three numbers are links of one look; one "?" holds the definitions; no dotted words in the sentence
-    await expect(lede.locator('a.v-k')).toHaveCount(3);
+    // 0.7.26 (A5): all listed chains (of them on mainnet: by default, opt-in), then the major chains that need upgrading (of them on mainnet)
+    expect((await lede.textContent()).match(/\d+/g), 'the lede gives the six figures').toHaveLength(6);
+    // 0.7.14 (A2): the numbers are links of one look (all but the count of all chains); one "?" holds the definitions; no dotted words in the sentence
+    await expect(lede.locator('a.v-k')).toHaveCount(5);
     await expect(lede.locator('.term:not(.i)')).toHaveCount(0);
     await expect(lede.locator('.term.i')).toHaveCount(1);
     const sets = await lede.locator('a.v-k').evaluateAll((as) => as.map((a) => [Number(a.textContent), a.getAttribute('href')]));
-    expect(new Set(sets.map((x) => x[1])).size, 'three different sets').toBe(3);
+    expect(new Set(sets.map((x) => x[1])).size, 'five different sets').toBe(5);
+    expect(sets[1][0] + sets[2][0], 'default and opt-in add up to all on mainnet').toBe(sets[0][0]);
     // each number opens the table on exactly that many chains, and the count beside the heading says the same
     for (const [n, h] of sets) {
       await page.goto(page.url().split('#')[0]);
@@ -127,8 +129,8 @@ test.describe('Home', () => {
   test('The latest-progress strip: the three newest timeline events, newest first, each naming its chain, leading to /changes/', async ({ page, phone }) => {
     const li = page.locator('.lp-strip li');
     await expect(li).toHaveCount(3);
-    // on a phone each one is a single line at least 28 px high, and the whole line opens the chain (12-03)
-    if (phone) for (const h of await li.evaluateAll((ls) => ls.map((l) => l.getBoundingClientRect().height))) { expect(h).toBeGreaterThanOrEqual(28); expect(h).toBeLessThan(40); }
+    // on a phone each one is a single line, 44 px high since 0.7.26 (a finger's target; 28 px before), and the whole line opens the chain (12-03)
+    if (phone) for (const h of await li.evaluateAll((ls) => ls.map((l) => l.getBoundingClientRect().height))) { expect(h).toBeGreaterThanOrEqual(43.5); expect(h).toBeLessThan(56); }
     if (phone) { const r = await li.first().boundingBox(); expect(await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y).closest('.lps-c'), [r.x + r.width - 8, r.y + r.height / 2])).toBe(true); }
     const ev = await page.evaluate(() => window.PQ.recent3.map((e) => e.date));
     expect(ev).toEqual([...ev].sort().reverse());

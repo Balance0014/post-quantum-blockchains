@@ -1,0 +1,28 @@
+name: 报告页面问题（中文）
+description: 页面打不开、按钮点了没反应、图表画不出来、错别字。某个数值或阶段写错了，请改用「纠错」。
+title: "Site problem: "
+labels: ["site-problem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        维护者 2 天内回复。中英文都可以填。没有 GitHub 账号？发邮件到 zhaoyaxuanhk@gmail.com。
+  - type: input
+    id: page
+    attributes:
+      label: 页面
+      description: 页面地址，或 balance0014.github.io/post-quantum-blockchains/ 后面的部分
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 你做了什么、本来以为会怎样、实际看到什么。写上浏览器和设备更好。
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: 错误信息（页面捕获到时会自动填好）
+      render: text

@@ -275,6 +275,18 @@
    "q": "瑞波币",
    "go": "xrp-ledger",
    "note": "a retired Chinese name stays a search term (zh_aliases, 12-10)"
+  },
+  {
+   "q": "classic",
+   "go": null,
+   "has": [
+    "ethereum-classic"
+   ],
+   "absent": [
+    "bittensor",
+    "sei"
+   ],
+   "note": "0.7.26 acceptance: a name match keeps label hits to whole words (Bittensor and Sei only say \"classical\" in their notes)"
   }
  ]
 }

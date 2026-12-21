@@ -7,6 +7,8 @@ body:
     attributes:
       value: |
         维护者 2 天内回复，一般 3 天内给出结果：要么改正，要么回复理由和出处。中英文都可以填。
+
+        只是错别字或页面坏了，不是事实写错？请用[报告页面问题](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=site-problem-zh.yml)。没有 GitHub 账号？发邮件到 zhaoyaxuanhk@gmail.com。
   - type: input
     id: project
     attributes:
@@ -37,12 +39,12 @@ body:
   - type: dropdown
     id: affiliation
     attributes:
-      label: 你和这个项目的关系
-      description: 可多选。
+      label: 你和这个项目的关系（选填）
+      description: 可多选。帮助我们判断出处；不想说可以不填。
       multiple: true
       options:
         - 我为这个项目工作
         - 我持有它的代币或有其他经济利益
         - 没有关系
     validations:
-      required: true
+      required: false

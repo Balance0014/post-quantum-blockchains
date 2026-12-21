@@ -100,14 +100,18 @@ test.describe('/x/: the counts follow the other choices; an empty combination sa
 });
 
 test.describe('Charts: crowding, readout, scale break, hover after a pick', () => {
-  test('/designers/ dots sit apart enough to read every count, and a dot never leaves its value', async ({ page, u }) => {
+  test('/designers/ dots never cover each other, and a dot moved off its value is joined to it', async ({ page, u }) => {
     await page.goto(u('designers/#v?sizes=all'));
     await expect(page.locator('[data-sigszm="all"]')).toHaveAttribute('aria-pressed', 'true');
     const r = await page.evaluate(() => [...document.querySelectorAll('.sigsz-dot')].map((c) => ({ x: +c.getAttribute('cx'), y: +c.getAttribute('cy'), r: +c.getAttribute('r'), vx: +c.dataset.vx, vy: +c.dataset.vy })));
-    for (const d of r) expect(Math.hypot(d.x - d.vx, d.y - d.vy)).toBeLessThanOrEqual(d.r * 0.85 + 0.01); // its value stays inside its circle
+    // 0.7.26 (B3): a dot stays near its value; one moved off it is joined to its true point by a line
+    const moved = r.filter((d) => Math.hypot(d.x - d.vx, d.y - d.vy) > d.r * 0.85).length;
+    for (const d of r) expect(Math.hypot(d.x - d.vx, d.y - d.vy)).toBeLessThanOrEqual(d.r * 2.5 + 0.01);
+    await expect(page.locator('.sigsz-lead')).toHaveCount(moved);
+    // and no two dots cover each other
     for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) {
-      const a = r[i], b = r[j], same = Math.hypot(a.vx - b.vx, a.vy - b.vy) < 1;
-      if (!same) expect(Math.hypot(a.x - b.x, a.y - b.y), `dots ${i} and ${j}`).toBeGreaterThanOrEqual(Math.min(a.r, b.r) * 0.9);
+      const a = r[i], b = r[j];
+      expect(Math.hypot(a.x - b.x, a.y - b.y), `dots ${i} and ${j}`).toBeGreaterThanOrEqual((a.r + b.r) * 0.9);
     }
     // big dots under small ones
     const rs = r.map((d) => d.r);

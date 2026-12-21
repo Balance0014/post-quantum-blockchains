@@ -1,0 +1,38 @@
+name: 接入求助（中文）
+description: 读接口、数据文件、徽章或嵌入卡片时卡住了？2 天内回复，会在 issue 里配合调试。
+title: "Integration help: "
+labels: ["integration"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        我们 2 天内回复，并在这个 issue 里公开配合你调试，下一个遇到同样问题的人也能找到答案。中英文都可以填。没有 GitHub 账号？发邮件到 zhaoyaxuanhk@gmail.com。
+
+        开始前可以先看：[接口说明（OpenAPI）](https://balance0014.github.io/post-quantum-blockchains/data/openapi.json)、[单条链文件的结构](https://balance0014.github.io/post-quantum-blockchains/data/schema/chain-v1.json)和[数据页](https://balance0014.github.io/post-quantum-blockchains/zh/data/)，大多数问题都有答案。安全问题请改用私密报告（Security 页，Report a vulnerability）。
+  - type: textarea
+    id: doing
+    attributes:
+      label: 你在做什么？
+      description: 你在做的东西，以及想从数据里拿到什么，比如「钱包里显示每条链阶段的页面」或「回答抗量子问题的 AI 助手」。
+    validations:
+      required: true
+  - type: input
+    id: address
+    attributes:
+      label: 哪个地址或文件？
+      description: 你请求的网址或读取的文件。
+      placeholder: https://balance0014.github.io/post-quantum-blockchains/data/chains/bitcoin.json
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 你预期的结果，和实际发生了什么？
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: 代码或错误信息
+      description: 能复现问题的最短代码，或完整的错误文本。不要贴密钥和令牌。
+      render: text

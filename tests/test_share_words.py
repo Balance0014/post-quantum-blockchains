@@ -146,6 +146,26 @@ site = ROOT / '_site' / 'view'
 for d in sorted(p.name for p in site.iterdir() if p.is_dir()) if site.is_dir() else []:
     check(f'"{d}":' in VIEW or d == 'top-20', f'/view/{d}/ has no words in say.js VIEW')
 
+# 0.7.26 (独立验收 #2): a chart's image says what its share text says, with the same two numbers ("7 of 70 support", not "63 of
+# 70 do not yet" beside it); and the chart's link-preview job prints the chart's own address, not the home page
+checked = max(v['reviewed'] for v in views)
+for lang in ('en', 'zh'):
+    for cid, rel in S.CHART_PAGES:
+        f, art = S.chart_facts(cid, views, lang, checked)
+        if not f:
+            continue
+        o = say(lang, [dict(f, **art)])[0]
+        # the chart page's own share text (what the page's Share button posts: PQSay.chart), against the image's headline
+        js = f'const lang = {json.dumps(lang)};\n{SAY}\nprocess.stdout.write(PQSay.chart({json.dumps(cid)}, {json.dumps(dict(f, **art), ensure_ascii=False)}));'
+        run = subprocess.run(['node', '-e', js], capture_output=True, text=True)
+        page_post = run.stdout
+        check(page_post, f'{lang} {rel}: PQSay.chart gave nothing: {run.stderr[:400]}')
+        nums = lambda t: re.findall(r'\d+', t)
+        # every number on the image is in the page's text, and the stages chart leads with the same one ("7 of 70", both)
+        check(nums(o['plain']) and set(nums(o['plain'])) <= set(nums(page_post)) and (cid != 'fig-stages' or nums(o['plain'])[0] == nums(page_post)[0]),
+              f'{lang} {rel}: the image says {o["plain"]!r}, the page shares {page_post[:120]!r}')
+check("'path': rel, 'f': dict(f, **art)" in src, 'build_site.py: the chart link-preview job does not print the chart\'s own address')
+
 if fails:
     print(f'{len(fails)} fault(s) in share words:')
     print('\n'.join(fails[:60]))
