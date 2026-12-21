@@ -440,7 +440,7 @@ const UI = {
     data_llms: "Pages, data files and every chain's stage", data_cite_h: "How to cite", copy: "Copy", copied: "Copied",
     data_lic: "CC BY 4.0: free to republish with credit.",
     ct_h: "Contact us", ct_lede: "Corrections, listing requests and questions go through GitHub Issues, so every answer stays on the record; a security problem with the site or the data pipeline can be reported privately.",
-    ct: [["Report an error", "GitHub issue, with a primary source"], ["Submit a project", "GitHub issue form"], ["Ask a question", "GitHub issue"], ["Report a vulnerability", "Private, through GitHub"], ["Email us", "No GitHub account? zhaoyaxuanhk@gmail.com"]], f_mail: "Email (no GitHub account)",
+    ct: [["Report an error", "GitHub issue, with a primary source"], ["Submit a project", "GitHub issue form"], ["Ask a question", "GitHub issue"], ["Report a vulnerability", "Private, through GitHub"], ["Email us", "No GitHub account?"]], f_mail: "Email (no GitHub account)",
     ct_reply: "Reply within 2 days; decision usually within 3.",
     any: "Any", group_label: "Group", stage_label: "Stage", fam_label: "Signature family", search_label: "Search",
     fam: { mldsa: "ML-DSA", falcon: "Falcon", slhdsa: "SLH-DSA", hash: "Other hash-based", other: "Custom / other", none: "None yet" },
@@ -510,7 +510,7 @@ const UI = {
   zh: {
     nav_chains: "链列表", nav_changes: "动态", nav_x: "X 上的讨论", nav_method: "方法说明", gh: "数据在 GitHub",
     eyebrow: (d) => `抗量子签名 · 数据截至 ${d}`,
-    verdict: (k, n, m, K = (x) => x, H = {}) => `本站 ${H.all} 条链里，${K(H.use, "all")} 条的主网支持抗量子签名：${K(H.default, "def")} 条默认就用，${K(H.optin, "opt")} 条要自己开启。需要升级的 ${K(n, "top")} 条主流链里，${k === 0 ? "还没有一条" : `有 ${K(k, "use")} 条`}。`, v_what: "这些词是什么意思",
+    verdict: (k, n, m, K = (x) => x, H = {}) => `${H.all} 条链里，${K(H.use, "all")} 条主网支持抗量子签名：${K(H.default, "def")} 条默认就用，${K(H.optin, "opt")} 条要自己开启。需要升级的 ${K(n, "top")} 条主流链里，${k === 0 ? "还没有一条" : `有 ${K(k, "use")} 条`}。`, v_what: "这些词是什么意思",
     major_def: (n) => `主流链：CoinGecko 市值前 ${n} 名中有自己网络的链。`,
     values: ["仅采用原始出处", "数据开放", "阶段不接受付费", "不含价格与预测"],
     cat: { needs_upgrade: "需要升级的链", native: "原生抗量子链", pre_mainnet: "主网未上线" },
@@ -823,7 +823,7 @@ const UI = {
     data_llms: "页面、数据文件和每条链的阶段", data_cite_h: "如何引用", copy: "复制", copied: "已复制",
     data_lic: "CC BY 4.0：注明出处即可转载。",
     ct_h: "联系我们", ct_lede: "纠错、申请收录和提问都走 GitHub Issues，每条回复都留有记录；网站或数据流程的漏洞可以私下报告。",
-    ct: [["提交纠错", "GitHub issue，须附出处"], ["申请收录", "GitHub issue 表单"], ["提问", "GitHub issue"], ["报告漏洞", "通过 GitHub 私下提交"], ["发邮件", "没有 GitHub 账号？zhaoyaxuanhk@gmail.com"]], f_mail: "发邮件（没有 GitHub 账号）",
+    ct: [["提交纠错", "GitHub issue，须附出处"], ["申请收录", "GitHub issue 表单"], ["提问", "GitHub issue"], ["报告漏洞", "通过 GitHub 私下提交"], ["发邮件", "没有 GitHub 账号时用："]], f_mail: "发邮件（没有 GitHub 账号）",
     ct_reply: "2 天内回复；审核结果一般 3 天内给出。",
     any: "全部", group_label: "分组", stage_label: "阶段", fam_label: "签名类别", search_label: "搜索",
     fam: { mldsa: "ML-DSA", falcon: "Falcon", slhdsa: "SLH-DSA", hash: "其他哈希签名", other: "自研 / 其他", none: "尚无" },
@@ -3508,8 +3508,8 @@ const arcLink = (a) => (a ? ` <a class="arc" href="${esc(a.u)}" target="_blank" 
    the item, the repository in the tooltip), never the bare site name (12-10: 39 chain pages showed "github.com") */
 const srcShort = (u, brief) => {
   const zh = lang === "zh", st = titleOk(D.srcT && D.srcT[u]);
-  /* 0.7.26: a page's real title where we have it (data/source-titles.json); a brief link names its site only */
-  if (st) { const h = host(u); return brief ? (zh ? `${h} 网页` : `${h} page`) : zh ? `${h}「${st}」` : `${h}: ${st}`; }
+  /* 0.7.26: a page's real title where we have it (data/source-titles.json); a brief link keeps the name from its address, so two pages of one site stay apart */
+  if (st && !brief) { const h = host(u); return zh ? `${h}「${st}」` : `${h}: ${st}`; }
   try {
     const x = new URL(u), seg = x.pathname.split("/").filter(Boolean).map(decodeURIComponent);
     if (host(u) === "github.com" && seg.length >= 2) {
@@ -4487,7 +4487,7 @@ function renderAbout() {
     ${sec("disclosure", L("ab_disc_h"), `<p>${esc(L("ab_disc"))}</p>`)}
     ${sec("contact", L("ab_contact_h"), `<p>${esc(L("ab_public"))}${SEP(L("ab_public"))}<a href="${href("fix/")}">${esc(L("ab_go_fix"))} →</a> · <a href="${href("changes/")}">${esc(L("lp_h"))} →</a></p>
       <p>${esc(L("ab_private"))}</p>
-      <div class="contacts">${L("ct").map(([h, sub], i) => `<a class="card ct" href="${urls[i]}"${urls[i] === URL_MAIL ? "" : ' target="_blank" rel="noopener"'}><b>${esc(h)}${urls[i] === URL_MAIL ? "" : '\u00a0<span aria-hidden="true">↗</span>'}</b><span>${esc(sub)}</span></a>`).join("")}</div>`)}
+      <div class="contacts">${L("ct").map(([h, sub], i) => `<a class="card ct" href="${urls[i]}"${urls[i] === URL_MAIL ? "" : ' target="_blank" rel="noopener"'}><b>${esc(h)}${urls[i] === URL_MAIL ? "" : '\u00a0<span aria-hidden="true">↗</span>'}</b><span>${esc(sub)}${urls[i] === URL_MAIL ? `${lang === "zh" ? "" : " "}<span translate="no">${MAIL}</span>` : ""}</span></a>`).join("")}</div>`)}
     <p class="note-small"><a href="${href("disclaimer/")}">${esc(L("nav_disc"))} →</a></p>
   </article></section></div>`);
 }

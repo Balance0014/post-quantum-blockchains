@@ -91,9 +91,9 @@
  },
  "ethereum-classic": {
   "stage": 2,
-  "en": "Draft proposals for a quantum-resistant account path were merged on 19 December. No upgrade date is set yet.",
-  "zh": "抗量子账户路径的草案提案已于 12 月 19 日合并，还没定升级日期。",
-  "src": "hold.signal, stage_basis"
+  "en": "Proposals for a quantum-resistant way to hold coins were merged on 19 December. No upgrade date is set yet.",
+  "zh": "抗量子持币方式的提案已于 12 月 19 日合并，还没定升级日期。",
+  "src": "hold.today"
  },
  "gate-layer": {
   "stage": 0,
@@ -175,9 +175,9 @@
  },
  "solana": {
   "stage": 1,
-  "en": "A quantum-resistant signer proposal (SIMD-0759) was merged as an early Idea on 17 December. The mainnet target is February 2027.",
-  "zh": "抗量子交易签名提案 SIMD-0759 已于 12 月 17 日以早期 Idea 状态合并。Solana 的主网目标是 2027 年 2 月。",
-  "src": "hold.signal, milestones 2026-12-17"
+  "en": "A proposal for quantum-resistant signers was merged as an early idea on 17 December. The mainnet target is February 2027.",
+  "zh": "抗量子签名提案已于 12 月 17 日作为早期构想合并，主网目标是 2027 年 2 月。",
+  "src": "hold.signal"
  },
  "starknet": {
   "stage": 4,

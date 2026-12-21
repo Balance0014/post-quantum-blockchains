@@ -81,7 +81,7 @@
   },
   "signal": {
    "en": "SIMD-0759 (post-quantum transaction signers) was merged on 17 Dec 2026 with status Idea and has no feature gate. Watch for it to reach Review or Accepted with a feature gate, and for the post-quantum public testnet; the Solana Foundation targets February 2027 for post-quantum signatures on mainnet.",
-   "zh": "SIMD-0759（抗量子交易签名者）已于 2026-12-17 以 Idea 状态合并，还没有功能开关。关注它进入 Review 或 Accepted 并拿到功能开关，以及抗量子公开测试网上线；Solana 基金会的目标是 2027 年 2 月在主网上线抗量子签名。"
+   "zh": "SIMD-0759（抗量子交易签名者）已于 2026-12-17 以 Idea 状态合并，还没有功能开关。关注它进入评审或获准阶段并拿到功能开关，以及抗量子公开测试网上线；Solana 基金会的目标是 2027 年 2 月在主网上线抗量子签名。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet, so no post-quantum step to take now.",

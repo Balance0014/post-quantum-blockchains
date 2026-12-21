@@ -20,7 +20,7 @@
   "repeated": 4
  },
  "en /chains/aere-network/": {
-  "long": 5,
+  "long": 6,
   "phrases": 3,
   "repeated": 3
  },
@@ -65,7 +65,7 @@
   "repeated": 1
  },
  "en /chains/bitcoin-cash/": {
-  "long": 5,
+  "long": 6,
   "phrases": 7,
   "repeated": 4
  },
@@ -100,7 +100,7 @@
   "repeated": 3
  },
  "en /chains/canton-network/": {
-  "long": 5,
+  "long": 6,
   "phrases": 5,
   "repeated": 2
  },
@@ -306,7 +306,7 @@
  },
  "en /chains/nervos-ckb/": {
   "long": 6,
-  "phrases": 2,
+  "phrases": 3,
   "repeated": 3
  },
  "en /chains/nexus/": {
@@ -456,7 +456,7 @@
  },
  "en /chains/starknet/": {
   "long": 7,
-  "phrases": 6,
+  "phrases": 7,
   "repeated": 4
  },
  "en /chains/stellar/": {
@@ -560,7 +560,7 @@
   "repeated": 0
  },
  "en /designers/": {
-  "long": 57,
+  "long": 58,
   "phrases": 27,
   "repeated": 9
  },
@@ -680,7 +680,7 @@
   "repeated": 0
  },
  "zh /chains/bitcoin-cash/": {
-  "long": 9,
+  "long": 10,
   "phrases": 17,
   "repeated": 1
  },
@@ -715,7 +715,7 @@
   "repeated": 1
  },
  "zh /chains/canton-network/": {
-  "long": 8,
+  "long": 9,
   "phrases": 12,
   "repeated": 0
  },
@@ -750,7 +750,7 @@
   "repeated": 0
  },
  "zh /chains/dash/": {
-  "long": 4,
+  "long": 5,
   "phrases": 10,
   "repeated": 0
  },
@@ -855,7 +855,7 @@
   "repeated": 1
  },
  "zh /chains/kite-2/": {
-  "long": 4,
+  "long": 5,
   "phrases": 5,
   "repeated": 0
  },
@@ -1100,7 +1100,7 @@
   "repeated": 0
  },
  "zh /chains/thorchain/": {
-  "long": 4,
+  "long": 5,
   "phrases": 4,
   "repeated": 1
  },
@@ -1175,7 +1175,7 @@
   "repeated": 0
  },
  "zh /designers/": {
-  "long": 77,
+  "long": 78,
   "phrases": 97,
   "repeated": 8
  },
