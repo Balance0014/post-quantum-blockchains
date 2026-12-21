@@ -376,7 +376,7 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .mc:focus-visible{background:color-mix(in srgb,var(--ink) 6%,transparent);outline:none}@media (hover:hover){.mc:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);outline:none}}
 .mc i{display:block;background:var(--sc);border-radius:2px;flex:none}
 .mx{display:grid;grid-template-columns:repeat(var(--cols,24),minmax(0,1fr));gap:3px;margin-top:var(--sp-2);font:11px/1.2 var(--f-mono);color:var(--ink-3)}
-.mx span{display:flex;justify-content:center;white-space:nowrap}.mx span:last-child{justify-content:flex-end}.mx span:first-child{justify-content:flex-start} /* B12: the end labels stay inside the plot */
+.mx span{display:flex;justify-content:center;white-space:nowrap}@media (max-width:640px){.mx span:last-child{justify-content:flex-end}.mx span:first-child{justify-content:flex-start}} /* B12: on a phone the end labels stay inside the plot (on a wide screen they fit centred, and pushed to the edge they would meet their neighbour at large text) */
 
 /* ---------- home: group cards ---------- */
 .groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3)}

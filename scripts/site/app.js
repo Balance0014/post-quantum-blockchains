@@ -79,6 +79,9 @@ const zhKeep = (h) => window.PQ.lang !== "zh" ? h : h.split(ZH_KEEP_SKIP).map((x
        "ML-" and began "DSA-65" on a phone (12-16); a longer one, a repository or file name, may still break; a name or date that is the whole text of its own element is left (it is
        already set apart there) */
     .replace(HYPHENATED, (_, pre, w) => pre + (w.length > 24 || w === t.trim() ? w : `<span class="nb-w">${w}</span>`))
+    /* a source title's closing 」 (srcShort() puts a word joiner before it) stays on the line of the title's last word: Chrome broke
+       between them where the line was a few pixels short (0.7.26) */
+    .replace(/((?:<span class="nb-w">[^<]*<\/span>)?[^\s\u2060<>"]{0,24})\u2060([」』）])/g, (m, w, p) => w ? `<span class="nb-w">${w}${p}</span>` : m)
     /* a range of two such dates stays one piece: WebKit breaks after the 「至」 when the second date is a span of its own */
     .replace(/<span class="nb-w">([\d-]+)<\/span> 至 <span class="nb-w">([\d-]+)<\/span>/g, '<span class="nb-w">$1\u00a0至\u00a0$2</span>')
     .replace(new RegExp(`([\\d%]) (?=[${ZH_CJK}])`, "g"), "$1\u00a0").replace(new RegExp(`([${ZH_CJK}]) (?=\\d)`, "g"), "$1\u00a0").replace(/ ·(?= )/g, "\u00a0·")).join("")
@@ -3509,7 +3512,7 @@ const arcLink = (a) => (a ? ` <a class="arc" href="${esc(a.u)}" target="_blank" 
 const srcShort = (u, brief) => {
   const zh = lang === "zh", st = titleOk(D.srcT && D.srcT[u]);
   /* 0.7.26: a page's real title where we have it (data/source-titles.json); a brief link keeps the name from its address, so two pages of one site stay apart */
-  if (st && !brief) { const h = host(u); return zh ? `${h}「${st}」` : `${h}: ${st}`; }
+  if (st && !brief) { const h = host(u); return zh ? `${h}「${st}\u2060」` : `${h}: ${st}`; } /* the word joiner keeps 」 on the line of the title's last word */
   try {
     const x = new URL(u), seg = x.pathname.split("/").filter(Boolean).map(decodeURIComponent);
     if (host(u) === "github.com" && seg.length >= 2) {
