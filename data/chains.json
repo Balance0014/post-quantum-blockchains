@@ -854,6 +854,22 @@
    "unverified": [],
    "x_talk": [
     {
+     "date": "2026-12-20",
+     "who": "ethereum.org",
+     "relation": {
+      "en": "Official ethereum.org account",
+      "zh": "ethereum.org 官方号"
+     },
+     "role": "official",
+     "type": "research",
+     "summary": {
+      "zh": "称首场面向应用与钱包的 PQAI 社区会议录像已上线：团队展示了可复用的抗量子智能账户，并讨论限制 ecRecover（EIP-8151）对现有合约的影响；会上没有做出决定。",
+      "en": "Says the first PQAI community call for apps and wallets is online: teams presented a reusable post-quantum smart account and discussed how restricting ecRecover (EIP-8151) would affect them. No decisions were made."
+     },
+     "url": "https://x.com/ethdotorg/status/2134569597466783792",
+     "checked": "2026-12-21"
+    },
+    {
      "date": "2026-12-15",
      "who": "Ethereum Foundation",
      "relation": {
@@ -2232,6 +2248,22 @@
     }
    ],
    "x_talk": [
+    {
+     "date": "2026-12-20",
+     "who": "Solana",
+     "relation": {
+      "en": "Official Solana account",
+      "zh": "Solana 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "zh": "Solana 官方号称核心开发者把主网抗量子签名和抗量子共识的目标定在 2027 年 2 月；并把抗量子 Agave 公开测试网和主网上的抗量子多签（2026 年 12 月）列为已上线。",
+      "en": "Solana says its core developers are targeting February 2027 for post-quantum signatures and post-quantum consensus on mainnet, and lists a post-quantum Agave public testnet and a post-quantum multisig on mainnet (December 2026) as live."
+     },
+     "url": "https://x.com/solana/status/2134683681398612105",
+     "checked": "2026-12-21"
+    },
     {
      "date": "2026-12-18",
      "who": "Anza",
@@ -13354,8 +13386,8 @@
    },
    "agility": "fork",
    "note": {
-    "en": "On 2026-12-19 the Foundation plans an upgrade that makes the global synchronizer require nodes to support ML-DSA-65. Keys stay Ed25519 or elliptic-curve until a holder or node rotates them. We have not confirmed the DevNet (14 Dec) or TestNet (15 Dec) steps.",
-    "zh": "基金会计划 2026-12-19 通过升级让全局同步器要求各节点支持 ML-DSA-65。持有人或节点自己轮换之前，密钥仍是 Ed25519 或椭圆曲线。DevNet（12-14）和 TestNet（12-15）两步我们没有核实。"
+    "en": "On 2026-12-19 the Foundation plans an upgrade that makes the global synchronizer require nodes to support ML-DSA-65. Keys stay Ed25519 or elliptic-curve until a holder or node rotates them. We have not confirmed the DevNet (14 Dec) or TestNet (15 Dec) steps. Canton said on X on 2026-12-20 that the Dec 19 MainNet date was reached; we have not confirmed it elsewhere.",
+    "zh": "基金会计划 2026-12-19 通过升级让全局同步器要求各节点支持 ML-DSA-65。持有人或节点自己轮换之前，密钥仍是 Ed25519 或椭圆曲线。DevNet（12-14）和 TestNet（12-15）两步我们没有核实。Canton 在 2026-12-20 的 X 帖中称已到达 12 月 19 日的主网日期；我们没有在别处核实。"
    },
    "four": {
     "today": {
@@ -13529,6 +13561,22 @@
     }
    ],
    "x_talk": [
+    {
+     "date": "2026-12-20",
+     "who": "Canton Network",
+     "relation": {
+      "en": "Official Canton Network account",
+      "zh": "Canton Network 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "zh": "Canton 官方号称 ML-DSA-65 抗量子签名已到达 12 月 19 日的主网日期。",
+      "en": "Canton says ML-DSA-65 post-quantum signing has reached its Dec 19 MainNet date."
+     },
+     "url": "https://x.com/CantonNetwork/status/2134716463114326263",
+     "checked": "2026-12-21"
+    },
     {
      "date": "2026-12-16",
      "who": "Canton Network",
@@ -19548,6 +19596,22 @@
     "date": "2026-12-09"
    },
    "x_talk": [
+    {
+     "date": "2026-12-20",
+     "who": "Aptos",
+     "relation": {
+      "en": "Official Aptos account",
+      "zh": "Aptos 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "zh": "称 Aptos 账户可以不换地址就更换签名方案；其 CEO Avery Ching 在播客中谈了抗量子签名和共识层的抗量子工作。",
+      "en": "Says an Aptos account can change its signature scheme without changing its address, and that CEO Avery Ching discussed post-quantum signatures and post-quantum work on consensus in a podcast."
+     },
+     "url": "https://x.com/Aptos/status/2134695373583347910",
+     "checked": "2026-12-21"
+    },
     {
      "date": "2026-12-19",
      "who": "Aptos",
