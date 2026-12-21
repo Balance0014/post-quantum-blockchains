@@ -2777,7 +2777,7 @@ def answer_pages(views, head, asof, gov=None):
             {'id': 'opt-in', 'h': {'en': f'Post-quantum signatures as an opt-in on mainnet: {len(d4)} chains', 'zh': f'主网可以自选抗量子签名：{len(d4)} 条'},
              'body': [{'list': [live_item(v) for v in d4]}]},
             {'id': 'largest', 'h': {'en': 'Where the 10 largest coins stand', 'zh': '市值前 10 的链走到哪一步'},
-             'body': [{'list': [{'text': {'en': f"{v['name']} (#{v['rank']}): {stage_l(v['stage'])['en']}", 'zh': f"{nm(v)['zh']}（第 {v['rank']}）：{stage_l(v['stage'])['zh']}"},
+             'body': [{'list': [{'text': {'en': f"{v['name']} (#{v['rank']}): stage {v['stage']} · {STAGE_NAMES['en'][v['stage']]}", 'zh': f"{nm(v)['zh']}（市值第 {v['rank']}）：阶段 {v['stage']} · {STAGE_NAMES['zh'][v['stage']]}"},
                                  'src': src_basis(v)} for v in top10]}]},
             {'id': 'how', 'h': {'en': 'What counts as quantum-resistant here', 'zh': '这里怎样才算抗量子'},
              'body': [{'p': {'en': 'A chain is listed above when holders can sign with a post-quantum scheme on its mainnet today (stage 4 or 5), shown by a primary source: code, a release, chain data or a merged proposal.',
@@ -2791,44 +2791,90 @@ def answer_pages(views, head, asof, gov=None):
         'sf': {'n': total, 'u': use, 'd': dflt, 'o': optin}, 'sf_ids': [v['id'] for v in sorted(d5 + d4, key=lambda v: (v['rank'] or 9999, v['name']))],
     })
 
-    # 2. blockchains using ML-DSA signatures
-    ml = [v for v in views if 'mldsa' in v['fam']]
-    order = lambda vs: sorted(vs, key=lambda v: (-v['stage'], v['rank'] or 9999, v['name'].lower()))
-    ml_live, ml_test, ml_plan = order(v for v in ml if v['stage'] >= 4), order(v for v in ml if v['stage'] == 3), order(v for v in ml if v['stage'] <= 2)
-    ml_var = [v for v in ml if dict(v['schemes']).get('mldsa') == 'var']
+    # 2. blockchains using ML-DSA signatures, grouped by where ML-DSA itself stands on each chain (0.7.27 acceptance): its own
+    # signature sets in the data (sig_sets: an ML-DSA set, FIPS 204 track) and their roles, not the chain's stage, which may come
+    # from another scheme (QRL signs with XMSS, Tidecoin with Falcon); pre-standard Dilithium is not ML-DSA and is listed apart
+    order = lambda vs: sorted(vs, key=lambda v: (v['rank'] or 9999, v['name'].lower()))
+    is_ml = lambda r: bool(re.search(r'ml-dsa', r['scheme'], re.I)) and r.get('track') == 'std'
+    is_dil = lambda r: bool(re.search(r'dilithium', r['scheme'], re.I)) and not is_ml(r)
+    LIVE = ('default', 'selectable', 'validators')
+
+    def ml_status(v):
+        rs = v.get('sig_sets') or []
+        ms = [r for r in rs if is_ml(r)]
+        if v['stage'] >= 4 and any(r['role'] in LIVE for r in ms):
+            return 'live'
+        if any(r['role'] == 'testnet' for r in ms):
+            return 'test'
+        if ms:
+            return 'plan'
+        if v['stage'] >= 4 and any(is_dil(r) and r['role'] in LIVE for r in rs):
+            return 'pre'
+        return 'plan' if 'mldsa' in v['fam'] else None
+    ml_of = {v['id']: ml_status(v) for v in views}
+    grp = lambda k: order(v for v in views if ml_of[v['id']] == k)
+    ml_live, ml_test, ml_plan, ml_pre = grp('live'), grp('test'), grp('plan'), grp('pre')
+    ml = ml_live + ml_test + ml_plan
+    ROLE_W = {'default': ('default', '默认'), 'selectable': ('opt-in', '自选'), 'validators': ('validators', '验证人'), 'testnet': ('testnet', '测试网'),
+              'proposed': ('proposed', '提案'), 'experimental': ('experimental build', '实验版本'), 'verify': ('verification only', '只做验证'), 'legacy': ('legacy', '旧版')}
+    PRE_W = {'pre2': ('NIST round 2', 'NIST 第二轮'), 'pre3': ('NIST round 3', 'NIST 第三轮')}
 
     def ml_item(v):
-        n, a = nm(v), v['algo']
-        text = {'en': f"{n['en']} ({stage_l(v['stage'])['en']}): {a['en']}", 'zh': f"{n['zh']}（{stage_l(v['stage'])['zh']}）：{a.get('zh') or a['en']}"}
-        src = src_basis(v)
-        if not re.search(r'ml-dsa|dilithium', a['en'], re.I):  # the scheme it signs with today is another; the dated step that names ML-DSA says where it comes in
-            t = next((t for t in sorted(v['timeline'], key=lambda t: t.get('date') or '', reverse=True) if re.search(r'ml-dsa|dilithium', t['en'], re.I)), None)
-            if t:
-                text = {'en': text['en'] + f" ML-DSA: {t['en']}", 'zh': text['zh'] + f"ML-DSA：{t.get('zh') or t['en']}"}
-                if t.get('url'):
-                    src = src + [{'href': t['url'], 'text': {'en': 'ML-DSA source', 'zh': 'ML-DSA 出处'}}]
+        n, st, rs = nm(v), ml_of[v['id']], v.get('sig_sets') or []
+        pick = ([r for r in rs if is_ml(r) and r['role'] in LIVE] if st == 'live' else [r for r in rs if is_ml(r) and r['role'] == 'testnet'] if st == 'test' else
+                [r for r in rs if is_dil(r) and r['role'] in LIVE] if st == 'pre' else [r for r in rs if is_ml(r)]) or [r for r in rs if is_ml(r) or is_dil(r)]
+        def piece(r, i):
+            role = ROLE_W.get(r['role'], (r['role'], r['role']))
+            sn = r.get('since') or {}
+            ps = re.sub(r'\s*\([^()]*\)', '', r.get('params') or '').strip() or r['scheme']  # the sizes are on the designers page
+            if is_dil(r) and not ps.lower().startswith('dilithium'):
+                ps = r['scheme']
+            return ' · '.join([ps.replace(', ', '、') if i else ps, role[i]] + ([sn.get('zh') or sn.get('en') if i else sn['en']] if sn.get('en') else []))
+        seen, parts = set(), {'en': [], 'zh': []}
+        for r in pick:
+            k = piece(r, 0)
+            if k not in seen:
+                seen.add(k)
+                parts['en'].append(k)
+                parts['zh'].append(piece(r, 1))
+        text = {'en': f"{n['en']}: " + '; '.join(parts['en']), 'zh': f"{n['zh']}：" + '；'.join(parts['zh'])}
+        others = sorted({r['scheme'] for r in rs if r['role'] in LIVE and not is_ml(r)})
+        if st == 'pre':
+            w = PRE_W.get(pick[0].get('track'), ('pre-standard', '标准之前'))
+            text = {'en': text['en'] + f". Its mainnet signs with Dilithium ({w[0]}), the version before FIPS 204; this is not ML-DSA.",
+                    'zh': text['zh'] + f"。主网用的是 Dilithium（{w[1]}），FIPS 204 之前的版本，不是 ML-DSA。"}
+        elif st != 'live' and v['stage'] >= 4 and others:
+            o = ', '.join(others)
+            text = {'en': text['en'] + f". Its mainnet signs with {o}, not ML-DSA.", 'zh': text['zh'] + f"。主网上用的是 {o}，不是 ML-DSA。"}
+        elif st == 'plan' and any(is_ml(r) and r['role'] == 'verify' for r in rs):
+            text = {'en': text['en'] + '. On mainnet, ML-DSA signatures are only verified (by contracts or for other chains); accounts do not sign with them.',
+                    'zh': text['zh'] + '。主网上只验证 ML-DSA 签名（合约或其他链的签名），账户本身不用它签名。'}
+        src = [{'href': chain_u(v), 'text': {'en': 'chain page', 'zh': '链页面'}}]
+        if pick and pick[0].get('source'):
+            src.append({'href': pick[0]['source'], 'text': {'en': 'source', 'zh': '出处'}})
         return {'text': text, 'src': src}
     pages.append({
         'slug': 'ml-dsa', 'group': 'research', 'foot': 'data', 'menu': False, 'checked': checked_note,
         'nav': {'en': 'Blockchains using ML-DSA signatures', 'zh': '用 ML-DSA 签名的区块链'},
         'title': {'en': f"Which blockchains use ML-DSA signatures? {len(ml)} chains ({month['en']})",
                   'zh': f"哪些区块链用 ML-DSA 签名？{len(ml)} 条链（{month['zh']}）"},
-        'desc': {'en': f'The {len(ml)} blockchains that use or propose ML-DSA (FIPS 204, formerly CRYSTALS-Dilithium), grouped by how far each has got, each with its parameter sets and source.',
-                 'zh': f'用或提议用 ML-DSA（FIPS 204，前身是 CRYSTALS-Dilithium）的 {len(ml)} 条区块链，按进度分组，每条写明参数集和出处。'},
+        'desc': {'en': f'The {len(ml)} blockchains that use or propose ML-DSA (FIPS 204, formerly CRYSTALS-Dilithium), grouped by where ML-DSA stands on each, with its parameter sets and source.',
+                 'zh': f'用或提议用 ML-DSA（FIPS 204，前身是 CRYSTALS-Dilithium）的 {len(ml)} 条区块链，按 ML-DSA 在每条链上走到哪一步分组，每条写明参数集和出处。'},
         'lede': {'en': f"As of {say_date(asof, 'en')}, {len(ml)} of the {total} blockchains we track use or propose ML-DSA, the NIST FIPS 204 signature standard formerly called CRYSTALS-Dilithium. "
-                       f"{len(ml_live)} of them let holders sign with a post-quantum scheme on mainnet today, {len(ml_test)} only on a testnet, and {len(ml_plan)} have proposals or research. "
-                       + (f"{len(ml_var)} use a pre-standard Dilithium version rather than FIPS 204 ML-DSA." if ml_var else ''),
+                       f"On {len(ml_live)} of them, holders can sign with ML-DSA on mainnet today; on {len(ml_test)}, ML-DSA runs only on a testnet; on {len(ml_plan)}, it is proposed, in research or only verified."
+                       + (f" Another {len(ml_pre)} sign on mainnet with a pre-standard Dilithium, not FIPS 204 ML-DSA." if ml_pre else ''),
                  'zh': f"截至 {asof}，本站跟踪的 {total} 条区块链里，有 {len(ml)} 条在用或提议用 ML-DSA（NIST FIPS 204 签名标准）。"
-                       f"其中 {len(ml_live)} 条的持币人今天能在主网上用抗量子方案签名，{len(ml_test)} 条只在测试网上，{len(ml_plan)} 条还在提案或研究阶段。"
-                       + (f"ML-DSA 的前身是 CRYSTALS-Dilithium；有 {len(ml_var)} 条用的是标准之前的 Dilithium 版本，不是 FIPS 204 的 ML-DSA。" if ml_var else '')},
+                       f"其中 {len(ml_live)} 条的持币人今天能在主网上用 ML-DSA 签名，{len(ml_test)} 条的 ML-DSA 只在测试网上，{len(ml_plan)} 条还在提案、研究阶段或只做验证。"
+                       + (f"ML-DSA 的前身是 CRYSTALS-Dilithium；另有 {len(ml_pre)} 条在主网上用的是标准之前的 Dilithium，不是 FIPS 204 的 ML-DSA。" if ml_pre else '')},
         'sections': [
-            {'id': 'mainnet', 'h': {'en': f'On mainnet today (stage 4 or 5): {len(ml_live)} chains', 'zh': f'主网今天能用（阶段 4、5）：{len(ml_live)} 条'},
-             'tl': {'en': 'Each entry names the scheme that is live; on some chains it is not ML-DSA.', 'zh': '每条写明主网上在用的方案；有几条用的不是 ML-DSA。'},
+            {'id': 'mainnet', 'h': {'en': f'ML-DSA signatures live on mainnet: {len(ml_live)} chains', 'zh': f'主网上已能用 ML-DSA 签名：{len(ml_live)} 条'},
              'body': [{'list': [ml_item(v) for v in ml_live]}]},
-            *([{'id': 'testnet', 'h': {'en': f'On a public testnet only (stage 3): {len(ml_test)} chains', 'zh': f'只在公共测试网上（阶段 3）：{len(ml_test)} 条'},
+            *([{'id': 'testnet', 'h': {'en': f'ML-DSA on a testnet only: {len(ml_test)} chains', 'zh': f'ML-DSA 只在测试网上：{len(ml_test)} 条'},
                 'body': [{'list': [ml_item(v) for v in ml_test]}]}] if ml_test else []),
-            {'id': 'proposals', 'h': {'en': f'Proposals and research (stage 1 or 2): {len(ml_plan)} chains', 'zh': f'提案和研究（阶段 1、2）：{len(ml_plan)} 条'},
+            {'id': 'proposals', 'h': {'en': f'ML-DSA proposed, in research or verification only: {len(ml_plan)} chains', 'zh': f'ML-DSA 在提案、研究中或只做验证：{len(ml_plan)} 条'},
              'body': [{'list': [ml_item(v) for v in ml_plan]}]},
+            *([{'id': 'pre-standard', 'h': {'en': f'Not ML-DSA: pre-standard Dilithium on mainnet: {len(ml_pre)} chains', 'zh': f'不是 ML-DSA：主网用标准之前的 Dilithium：{len(ml_pre)} 条'},
+                'body': [{'list': [ml_item(v) for v in ml_pre]}]}] if ml_pre else []),
             {'id': 'about-ml-dsa', 'h': {'en': 'What ML-DSA is', 'zh': 'ML-DSA 是什么'},
              'body': [{'p': {'en': 'ML-DSA is a lattice-based signature that NIST published as FIPS 204 in August 2024, in three parameter sets: ML-DSA-44, ML-DSA-65 and ML-DSA-87.',
                              'zh': 'ML-DSA 是基于格的签名，NIST 于 2024 年 8 月发布为 FIPS 204，有三组参数：ML-DSA-44、ML-DSA-65 和 ML-DSA-87。'}},

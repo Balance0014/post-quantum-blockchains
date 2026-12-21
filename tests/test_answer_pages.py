@@ -139,21 +139,52 @@ class AnswerPages(unittest.TestCase):
                     self.assertTrue(all(li.count('<a ') >= 2 for li in items), 'each item links its chain page and a source')
 
     def test_ml_dsa_numbers(self):
-        ml = [c for c in self.chains if 'mldsa' in B.families(c)]
-        live, test, plan = (sum(1 for c in ml if f(c['stage'])) for f in (lambda s: s >= 4, lambda s: s == 3, lambda s: s <= 2))
-        self.assertGreater(len(ml), 0)
+        """0.7.27 acceptance: grouped by where ML-DSA itself stands on each chain, read here from its signature sets (sig_sets), not
+        from the chain's stage: QRL (XMSS), Tidecoin (Falcon) and Cellframe (round-2 Dilithium) sign with something else on mainnet."""
+        ml = lambda r: 'ml-dsa' in r['scheme'].lower() and r.get('track') == 'std'
+        dil = lambda r: 'dilithium' in r['scheme'].lower() and not ml(r)
+        live_roles = ('default', 'selectable', 'validators')
+        want = {'mainnet': set(), 'testnet': set(), 'proposals': set(), 'pre-standard': set()}
+        for c in self.chains:
+            rs = c.get('sig_sets') or []
+            if c['stage'] >= 4 and any(ml(r) and r['role'] in live_roles for r in rs):
+                want['mainnet'].add(c['id'])
+            elif any(ml(r) and r['role'] == 'testnet' for r in rs):
+                want['testnet'].add(c['id'])
+            elif any(ml(r) for r in rs):
+                want['proposals'].add(c['id'])
+            elif c['stage'] >= 4 and any(dil(r) and r['role'] in live_roles for r in rs):
+                want['pre-standard'].add(c['id'])
+        for cid in ('qrl', 'tidecoin', 'cellframe'):
+            self.assertNotIn(cid, want['mainnet'], f'{cid} does not sign with ML-DSA on mainnet')
+        n = sum(len(want[k]) for k in ('mainnet', 'testnet', 'proposals'))
+        L, T, P, D = (len(want[k]) for k in ('mainnet', 'testnet', 'proposals', 'pre-standard'))
         for lang, pre in LANGS:
             with self.subTest(lang=lang):
                 h = self.page(pre, 'ml-dsa')
                 lede = self.lede(h)
                 if lang == 'en':
-                    self.assertTrue(lede.startswith(f'As of {say(self.asof, "en")}, {len(ml)} of the {len(self.chains)} blockchains we track use or propose ML-DSA'), lede)
-                    self.assertIn(f'{live} of them let holders sign with a post-quantum scheme on mainnet today, {test} only on a testnet, and {plan} have proposals or research.', lede)
+                    self.assertTrue(lede.startswith(f'As of {say(self.asof, "en")}, {n} of the {len(self.chains)} blockchains we track use or propose ML-DSA'), lede)
+                    self.assertIn(f'On {L} of them, holders can sign with ML-DSA on mainnet today; on {T}, ML-DSA runs only on a testnet; on {P}, it is proposed, in research or only verified.', lede)
+                    if D:
+                        self.assertIn(f'Another {D} sign on mainnet with a pre-standard Dilithium, not FIPS 204 ML-DSA.', lede)
                 else:
-                    self.assertTrue(lede.startswith(f'截至 {self.asof}，本站跟踪的 {len(self.chains)} 条区块链里，有 {len(ml)} 条在用或提议用 ML-DSA'), lede)
-                    self.assertIn(f'其中 {live} 条的持币人今天能在主网上用抗量子方案签名，{test} 条只在测试网上，{plan} 条还在提案或研究阶段。', lede)
-                got = sum(len(self.section_items(h, s)) for s in ('mainnet', 'testnet', 'proposals') if f'<h2 id="{s}">' in h)
-                self.assertEqual(got, len(ml))
+                    self.assertTrue(lede.startswith(f'截至 {self.asof}，本站跟踪的 {len(self.chains)} 条区块链里，有 {n} 条在用或提议用 ML-DSA'), lede)
+                    self.assertIn(f'其中 {L} 条的持币人今天能在主网上用 ML-DSA 签名，{T} 条的 ML-DSA 只在测试网上，{P} 条还在提案、研究阶段或只做验证。', lede)
+                self.assertIn(f'{n} ', text_of(re.search(r'<title>(.*?)</title>', h).group(1)))
+                for sec, ids in want.items():
+                    if not ids:
+                        continue
+                    items = self.section_items(h, sec)
+                    got = {m for li in items for m in re.findall(r'/chains/([a-z0-9-]+)/', li)}
+                    self.assertEqual(got, ids, f'{sec}: exactly the chains whose ML-DSA status puts them there')
+                    for li in items:
+                        self.assertNotRegex(text_of(li), r'[(（][^()（）]*[(（]阶段|\(stage', 'no nested brackets around the stage')
+                for cid, other in (('qrl', 'XMSS'), ('tidecoin', 'Falcon')):
+                    li = next(x for x in self.section_items(h, 'testnet') if f'/chains/{cid}/' in x)
+                    self.assertIn(other, text_of(li), f'{cid}: the note names the scheme its mainnet uses')
+                il = next(x for x in self.lds(h) if x['@type'] == 'ItemList')
+                self.assertEqual(il['numberOfItems'], n)
                 self.assertIn(B.FIPS204_URL, h, 'the standard itself is linked')
 
     def test_threat_numbers(self):
