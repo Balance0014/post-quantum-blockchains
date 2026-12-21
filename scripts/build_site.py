@@ -2795,8 +2795,10 @@ def answer_pages(views, head, asof, gov=None):
     # signature sets in the data (sig_sets: an ML-DSA set, FIPS 204 track) and their roles, not the chain's stage, which may come
     # from another scheme (QRL signs with XMSS, Tidecoin with Falcon); pre-standard Dilithium is not ML-DSA and is listed apart
     order = lambda vs: sorted(vs, key=lambda v: (v['rank'] or 9999, v['name'].lower()))
-    is_ml = lambda r: bool(re.search(r'ml-dsa', r['scheme'], re.I)) and r.get('track') == 'std'
-    is_dil = lambda r: bool(re.search(r'dilithium', r['scheme'], re.I)) and not is_ml(r)
+    # a set counts as ML-DSA only when its source shows FIPS 204 ML-DSA itself: a set marked `conformance` (named ML-DSA, not shown
+    # to be it) is a Dilithium-family set like the pre-standard ones
+    is_ml = lambda r: bool(re.search(r'ml-dsa', r['scheme'], re.I)) and r.get('track') == 'std' and not r.get('conformance')
+    is_dil = lambda r: bool(re.search(r'dilithium|ml-dsa', r['scheme'], re.I)) and not is_ml(r)
     LIVE = ('default', 'selectable', 'validators')
 
     def ml_status(v):
@@ -2810,7 +2812,7 @@ def answer_pages(views, head, asof, gov=None):
             return 'plan'
         if v['stage'] >= 4 and any(is_dil(r) and r['role'] in LIVE for r in rs):
             return 'pre'
-        return 'plan' if 'mldsa' in v['fam'] else None
+        return None
     ml_of = {v['id']: ml_status(v) for v in views}
     grp = lambda k: order(v for v in views if ml_of[v['id']] == k)
     ml_live, ml_test, ml_plan, ml_pre = grp('live'), grp('test'), grp('plan'), grp('pre')
@@ -2827,7 +2829,7 @@ def answer_pages(views, head, asof, gov=None):
             role = ROLE_W.get(r['role'], (r['role'], r['role']))
             sn = r.get('since') or {}
             ps = re.sub(r'\s*\([^()]*\)', '', r.get('params') or '').strip() or r['scheme']  # the sizes are on the designers page
-            if is_dil(r) and not ps.lower().startswith('dilithium'):
+            if is_dil(r) and not r.get('conformance') and not ps.lower().startswith('dilithium'):
                 ps = r['scheme']
             return ' · '.join([ps.replace(', ', '、') if i else ps, role[i]] + ([sn.get('zh') or sn.get('en') if i else sn['en']] if sn.get('en') else []))
         seen, parts = set(), {'en': [], 'zh': []}
@@ -2840,9 +2842,9 @@ def answer_pages(views, head, asof, gov=None):
         text = {'en': f"{n['en']}: " + '; '.join(parts['en']), 'zh': f"{n['zh']}：" + '；'.join(parts['zh'])}
         others = sorted({r['scheme'] for r in rs if r['role'] in LIVE and not is_ml(r)})
         if st == 'pre':
-            w = PRE_W.get(pick[0].get('track'), ('pre-standard', '标准之前'))
-            text = {'en': text['en'] + f". Its mainnet signs with Dilithium ({w[0]}), the version before FIPS 204; this is not ML-DSA.",
-                    'zh': text['zh'] + f"。主网用的是 Dilithium（{w[1]}），FIPS 204 之前的版本，不是 ML-DSA。"}
+            r0 = pick[0]
+            w = r0.get('conformance') or dict(zip(('en', 'zh'), (lambda t: (f"{t[0]} Dilithium, the version before FIPS 204", f"{t[1]}的 Dilithium，FIPS 204 之前的版本"))(PRE_W.get(r0.get('track'), ('pre-standard', '标准之前')))))
+            text = {'en': text['en'] + f"; {w['en']}.", 'zh': text['zh'] + f"；{w['zh']}。"}
         elif st != 'live' and v['stage'] >= 4 and others:
             o = ', '.join(others)
             text = {'en': text['en'] + f". Its mainnet signs with {o}, not ML-DSA.", 'zh': text['zh'] + f"。主网上用的是 {o}，不是 ML-DSA。"}
@@ -2862,10 +2864,10 @@ def answer_pages(views, head, asof, gov=None):
                  'zh': f'用或提议用 ML-DSA（FIPS 204，前身是 CRYSTALS-Dilithium）的 {len(ml)} 条区块链，按 ML-DSA 在每条链上走到哪一步分组，每条写明参数集和出处。'},
         'lede': {'en': f"As of {say_date(asof, 'en')}, {len(ml)} of the {total} blockchains we track use or propose ML-DSA, the NIST FIPS 204 signature standard formerly called CRYSTALS-Dilithium. "
                        f"On {len(ml_live)} of them, holders can sign with ML-DSA on mainnet today; on {len(ml_test)}, ML-DSA runs only on a testnet; on {len(ml_plan)}, it is proposed, in research or only verified."
-                       + (f" Another {len(ml_pre)} sign on mainnet with a pre-standard Dilithium, not FIPS 204 ML-DSA." if ml_pre else ''),
+                       + (f" Another {len(ml_pre)} sign on mainnet with Dilithium-family signatures not shown to be FIPS 204 ML-DSA." if ml_pre else ''),
                  'zh': f"截至 {asof}，本站跟踪的 {total} 条区块链里，有 {len(ml)} 条在用或提议用 ML-DSA（NIST FIPS 204 签名标准）。"
                        f"其中 {len(ml_live)} 条的持币人今天能在主网上用 ML-DSA 签名，{len(ml_test)} 条的 ML-DSA 只在测试网上，{len(ml_plan)} 条还在提案、研究阶段或只做验证。"
-                       + (f"ML-DSA 的前身是 CRYSTALS-Dilithium；另有 {len(ml_pre)} 条在主网上用的是标准之前的 Dilithium，不是 FIPS 204 的 ML-DSA。" if ml_pre else '')},
+                       + (f"ML-DSA 的前身是 CRYSTALS-Dilithium；另有 {len(ml_pre)} 条在主网上用 Dilithium 系签名，但没有证据表明是 FIPS 204 的 ML-DSA。" if ml_pre else '')},
         'sections': [
             {'id': 'mainnet', 'h': {'en': f'ML-DSA signatures live on mainnet: {len(ml_live)} chains', 'zh': f'主网上已能用 ML-DSA 签名：{len(ml_live)} 条'},
              'body': [{'list': [ml_item(v) for v in ml_live]}]},
@@ -2873,7 +2875,7 @@ def answer_pages(views, head, asof, gov=None):
                 'body': [{'list': [ml_item(v) for v in ml_test]}]}] if ml_test else []),
             {'id': 'proposals', 'h': {'en': f'ML-DSA proposed, in research or verification only: {len(ml_plan)} chains', 'zh': f'ML-DSA 在提案、研究中或只做验证：{len(ml_plan)} 条'},
              'body': [{'list': [ml_item(v) for v in ml_plan]}]},
-            *([{'id': 'pre-standard', 'h': {'en': f'Not ML-DSA: pre-standard Dilithium on mainnet: {len(ml_pre)} chains', 'zh': f'不是 ML-DSA：主网用标准之前的 Dilithium：{len(ml_pre)} 条'},
+            *([{'id': 'dilithium-family', 'h': {'en': f'Dilithium-family signatures on mainnet, not shown to be FIPS 204 ML-DSA: {len(ml_pre)} chains', 'zh': f'主网用 Dilithium 系签名，但没有证据表明是 FIPS 204 ML-DSA：{len(ml_pre)} 条'},
                 'body': [{'list': [ml_item(v) for v in ml_pre]}]}] if ml_pre else []),
             {'id': 'about-ml-dsa', 'h': {'en': 'What ML-DSA is', 'zh': 'ML-DSA 是什么'},
              'body': [{'p': {'en': 'ML-DSA is a lattice-based signature that NIST published as FIPS 204 in August 2024, in three parameter sets: ML-DSA-44, ML-DSA-65 and ML-DSA-87.',
@@ -2893,8 +2895,9 @@ def answer_pages(views, head, asof, gov=None):
     nist_ms = [x for x in (nist or {}).get('milestones', []) if x.get('verified')]
     btc = next((v for v in views if v['id'] == 'bitcoin'), None)
     can = (btc or {}).get('four') and btc['four'].get('can')
-    exp_item = lambda v: {'text': {'en': f"{v['name']}: {v['expo']['figure']} ({v['expo'].get('publisher', '')}, {say_date(v['expo']['date'], 'en')})" if v['expo'].get('date') else f"{v['name']}: {v['expo']['figure']}",
-                                   'zh': f"{nm(v)['zh']}：{v['expo'].get('figure_zh') or v['expo']['figure']}（{v['expo'].get('publisher_zh') or v['expo'].get('publisher', '')}，{v['expo'].get('date', '')}）"},
+    # (0.7.27 acceptance) figure · who · when, not "figure (who, when)": a publisher's own brackets would sit inside ours
+    exp_item = lambda v: {'text': {'en': ' · '.join(x for x in (f"{v['name']}: {v['expo']['figure']}", v['expo'].get('publisher'), v['expo'].get('date') and say_date(v['expo']['date'], 'en')) if x),
+                                   'zh': ' · '.join(x for x in (f"{nm(v)['zh']}：{v['expo'].get('figure_zh') or v['expo']['figure']}", v['expo'].get('publisher_zh') or v['expo'].get('publisher'), v['expo'].get('date')) if x)},
                           'src': [{'href': chain_u(v), 'text': {'en': 'chain page', 'zh': '链页面'}}, {'href': v['expo']['source_url'], 'text': {'en': 'source', 'zh': '出处'}}]}
     pages.append({
         'slug': 'quantum-threat', 'group': 'research', 'foot': 'data', 'menu': False, 'checked': checked_note,
@@ -2908,7 +2911,7 @@ def answer_pages(views, head, asof, gov=None):
                           'Coins whose public key is already on chain are exposed first.'),
                  'zh': f"截至 {asof}，本站跟踪的 {total} 条区块链里，只有 {use} 条的持币人能在主网上换用抗量子签名。"
                        f"其余的链上，足够大的量子计算机运行 Shor 算法，可以从公钥推出私钥（ECDSA、EdDSA、Schnorr 签名都是这样），再替持币人签名转走币。"
-                       + (f"公钥已经公开在链上的币首当其冲：比特币有 {btc['expo'].get('figure_zh') or btc['expo']['figure']}（{btc['expo'].get('publisher_zh') or btc['expo'].get('publisher')}）。" if btc and (btc.get('expo') or {}).get('figure') else
+                       + (f"公钥已经公开在链上的币首当其冲：比特币有 {btc['expo'].get('figure_zh') or btc['expo']['figure']}，据 {btc['expo'].get('publisher_zh') or btc['expo'].get('publisher')}。" if btc and (btc.get('expo') or {}).get('figure') else
                           '公钥已经公开在链上的币首当其冲。')},
         'sections': [
             {'id': 'exposed', 'h': {'en': 'Coins with a public key already on chain', 'zh': '公钥已经公开在链上的币'},

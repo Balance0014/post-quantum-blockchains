@@ -2204,7 +2204,7 @@ function shareRows(o, say0) {
   const full = sayLink(say, o.url), shown = esc(full.slice(0, full.length - o.url.length)) + citeFmt(o.url);
   const shot = o.img && hasShot(o.img) ? shotURL(o.img, "png") : "", src = o.job ? "" : o.card || shot || ogOf(o.url);
   const rows = [
-    src || o.job ? `<figure class="sp-img"><img alt="${esc(L("sh_img_alt"))}" width="1200" height="630" ${src ? `data-src="${esc(src)}"` : ""}>${o.job ? `<span class="sp-wait" role="status">${esc(L("sh_wait"))}</span>` : ""}${o.imageError ? `<span class="sp-wait sp-error" role="status" hidden></span>` : ""}</figure>` : "",
+    src || o.job ? `<figure class="sp-img" style="aspect-ratio:1200/630"><img alt="${esc(L("sh_img_alt"))}" width="1200" height="630" ${src ? `data-src="${esc(src)}"` : ""}>${o.job ? `<span class="sp-wait" role="status">${esc(L("sh_wait"))}</span>` : ""}${o.imageError ? `<span class="sp-wait sp-error" role="status" hidden></span>` : ""}</figure>` : "",
     `<div class="sp-r sp-net"><div class="sp-n"><button type="button" class="shm sp-sys" data-shs hidden ${rnd(L("sh_more"), ICON_SYS)}</button>${PRE ? "" : shareNets(o.url, say)}</div></div>`,
     `<div class="sp-r sp-act"><button type="button" class="shm" data-cpl ${rnd(L("sh_copy_l"), ICON_COPYLINK)}</button>${src || o.job ? `<button type="button" class="shm" data-sv ${rnd(L("sh_save"), ICON_SAVE)}</button>` : ""}${o.make ? `<a class="shm" data-style href="${esc(makeURL(o.make))}" ${rnd(L("sh_style"), ICON_STYLE)}</a>` : ""}</div>`,
     `<p class="sp-hold note-small" role="status" hidden>${esc(L("sh_hold"))}</p>`,

@@ -141,10 +141,11 @@ class AnswerPages(unittest.TestCase):
     def test_ml_dsa_numbers(self):
         """0.7.27 acceptance: grouped by where ML-DSA itself stands on each chain, read here from its signature sets (sig_sets), not
         from the chain's stage: QRL (XMSS), Tidecoin (Falcon) and Cellframe (round-2 Dilithium) sign with something else on mainnet."""
-        ml = lambda r: 'ml-dsa' in r['scheme'].lower() and r.get('track') == 'std'
-        dil = lambda r: 'dilithium' in r['scheme'].lower() and not ml(r)
+        # a set counts as ML-DSA only when its source shows FIPS 204 ML-DSA itself; `conformance` marks one that is not shown to be (Q-BitX)
+        ml = lambda r: 'ml-dsa' in r['scheme'].lower() and r.get('track') == 'std' and not r.get('conformance')
+        dil = lambda r: ('dilithium' in r['scheme'].lower() or 'ml-dsa' in r['scheme'].lower()) and not ml(r)
         live_roles = ('default', 'selectable', 'validators')
-        want = {'mainnet': set(), 'testnet': set(), 'proposals': set(), 'pre-standard': set()}
+        want = {'mainnet': set(), 'testnet': set(), 'proposals': set(), 'dilithium-family': set()}
         for c in self.chains:
             rs = c.get('sig_sets') or []
             if c['stage'] >= 4 and any(ml(r) and r['role'] in live_roles for r in rs):
@@ -154,11 +155,12 @@ class AnswerPages(unittest.TestCase):
             elif any(ml(r) for r in rs):
                 want['proposals'].add(c['id'])
             elif c['stage'] >= 4 and any(dil(r) and r['role'] in live_roles for r in rs):
-                want['pre-standard'].add(c['id'])
-        for cid in ('qrl', 'tidecoin', 'cellframe'):
+                want['dilithium-family'].add(c['id'])
+        self.assertIn('q-bitx', want['dilithium-family'], 'Q-BitX: ML-DSA-65 by size and interface only, conformance not tested')
+        for cid in ('qrl', 'tidecoin', 'cellframe', 'q-bitx'):
             self.assertNotIn(cid, want['mainnet'], f'{cid} does not sign with ML-DSA on mainnet')
         n = sum(len(want[k]) for k in ('mainnet', 'testnet', 'proposals'))
-        L, T, P, D = (len(want[k]) for k in ('mainnet', 'testnet', 'proposals', 'pre-standard'))
+        L, T, P, D = (len(want[k]) for k in ('mainnet', 'testnet', 'proposals', 'dilithium-family'))
         for lang, pre in LANGS:
             with self.subTest(lang=lang):
                 h = self.page(pre, 'ml-dsa')
@@ -167,10 +169,12 @@ class AnswerPages(unittest.TestCase):
                     self.assertTrue(lede.startswith(f'As of {say(self.asof, "en")}, {n} of the {len(self.chains)} blockchains we track use or propose ML-DSA'), lede)
                     self.assertIn(f'On {L} of them, holders can sign with ML-DSA on mainnet today; on {T}, ML-DSA runs only on a testnet; on {P}, it is proposed, in research or only verified.', lede)
                     if D:
-                        self.assertIn(f'Another {D} sign on mainnet with a pre-standard Dilithium, not FIPS 204 ML-DSA.', lede)
+                        self.assertIn(f'Another {D} sign on mainnet with Dilithium-family signatures not shown to be FIPS 204 ML-DSA.', lede)
                 else:
                     self.assertTrue(lede.startswith(f'截至 {self.asof}，本站跟踪的 {len(self.chains)} 条区块链里，有 {n} 条在用或提议用 ML-DSA'), lede)
                     self.assertIn(f'其中 {L} 条的持币人今天能在主网上用 ML-DSA 签名，{T} 条的 ML-DSA 只在测试网上，{P} 条还在提案、研究阶段或只做验证。', lede)
+                    if D:
+                        self.assertIn(f'另有 {D} 条在主网上用 Dilithium 系签名，但没有证据表明是 FIPS 204 的 ML-DSA。', lede)
                 self.assertIn(f'{n} ', text_of(re.search(r'<title>(.*?)</title>', h).group(1)))
                 for sec, ids in want.items():
                     if not ids:
@@ -180,12 +184,33 @@ class AnswerPages(unittest.TestCase):
                     self.assertEqual(got, ids, f'{sec}: exactly the chains whose ML-DSA status puts them there')
                     for li in items:
                         self.assertNotRegex(text_of(li), r'[(（][^()（）]*[(（]阶段|\(stage', 'no nested brackets around the stage')
+                qb = next(x for x in self.section_items(h, 'dilithium-family') if '/chains/q-bitx/' in x)
+                self.assertIn('compatible by size and interface; conformance not tested' if lang == 'en' else '长度和接口兼容，一致性未测试', text_of(qb), 'the reason, from its data')
                 for cid, other in (('qrl', 'XMSS'), ('tidecoin', 'Falcon')):
                     li = next(x for x in self.section_items(h, 'testnet') if f'/chains/{cid}/' in x)
                     self.assertIn(other, text_of(li), f'{cid}: the note names the scheme its mainnet uses')
                 il = next(x for x in self.lds(h) if x['@type'] == 'ItemList')
                 self.assertEqual(il['numberOfItems'], n)
                 self.assertIn(B.FIPS204_URL, h, 'the standard itself is linked')
+
+    def test_no_bracket_inside_a_bracket(self):
+        """0.7.27 acceptance: no line on an answer page puts a bracket inside a bracket (以太坊（阶段 2（提案））, a publisher's own
+        brackets inside ours): every heading, paragraph and list item of the main content, both languages."""
+        def depth(x):
+            d = top = 0
+            for ch in x:
+                if ch in '(（':
+                    d += 1
+                    top = max(top, d)
+                elif ch in ')）':
+                    d = max(0, d - 1)
+            return top
+        for slug in SLUGS:
+            for lang, pre in LANGS:
+                h = self.page(pre, slug)
+                main = h[h.index('<h1'):h.index('<footer')]
+                for blk in re.findall(r'<(?:p|li|h1|h2)\b[^>]*>(.*?)</(?:p|li|h1|h2)>', main, re.S):
+                    self.assertLess(depth(text_of(blk)), 2, f'{pre}{slug}: {text_of(blk)[:200]}')
 
     def test_threat_numbers(self):
         use, total = self.n[4] + self.n[5], len(self.chains)
