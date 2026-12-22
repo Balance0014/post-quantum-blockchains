@@ -173,9 +173,24 @@ def repeated_phrases(blocks, n, kinds=None):
     return sorted(p for p in found if not any(p != q and p in q for q in found) and not DATE_ONLY.fullmatch(p.strip()))
 
 
+EXT_LINK = re.compile(r'<a [^>]*href="https?://(?!(?:balance0014\.github\.io|github\.com/Balance0014)[/"])[^"]*"')
+SRC_ALONE = re.compile(r'<br>\s*<span class="note-small">\s*(?:Source|出处)')  # a fact's source link that takes a line of its own
+CHIP = re.compile(r'class="chip[ "]')
+
+
+def layout_counts(html):
+    """0.7.29 (12-22 breathing-room review): what makes a page busy without making it long. External links, source links that take
+    their own line, and the most chips on one card. Only reported per page and held to the baseline (it can only shrink)."""
+    cards = html.split('<div class="card')[1:]
+    return {'ext_links': len(EXT_LINK.findall(html)), 'src_alone': len(SRC_ALONE.findall(html)),
+            'chips_card': max((len(CHIP.findall(c.split('<div class="card')[0])) for c in cards), default=0)}
+
+
 def check_page(path, lang):
     p = Page()
-    p.feed(path.read_text(encoding='utf-8', errors='ignore'))
+    raw = path.read_text(encoding='utf-8', errors='ignore')
+    lay = layout_counts(raw[raw.find('<main'):] if '<main' in raw else raw)
+    p.feed(raw)
     p.flush()
     blocks = [t for _, t, _, _ in p.out if not is_template_row(t, lang)]
     explain = [t for tag, t, _, kind in p.out if tag in EXPLAIN and kind != 'post']
@@ -198,7 +213,7 @@ def check_page(path, lang):
         if found:
             judge[w] = [text[max(0, i - 14):i + len(w) + 14].replace('\n', ' ') for i in found]
     return {'blocks': len(blocks), 'chars': sum(map(len, blocks)), 'explain': len(explain), 'long': long, 'repeated': repeated, 'phrases': phrases, 'judge': judge,
-            'posts': len(p.posts), 'post_over': post_over}
+            'posts': len(p.posts), 'post_over': post_over, 'layout': lay}
 
 
 def main():
@@ -244,7 +259,7 @@ def main():
             total_long += len(r['long']); total_rep += len(r['repeated'])
             post_bad += [f'{lang} /{rel}: X post summary of {len(x["text"])} characters is over the limit {XPOST_LIMIT[lang]}: {x["text"][:80]}' for x in r['post_over']]
             over += bool(r['long'] or r['repeated'])
-            counts[f'{lang} /{rel}'] = {'long': len(r['long']), 'repeated': len(r['repeated']), 'phrases': len(r['phrases'])}
+            counts[f'{lang} /{rel}'] = {'long': len(r['long']), 'repeated': len(r['repeated']), 'phrases': len(r['phrases']), **r['layout']}
             found[f'{lang} /{rel}'] = {'long': r['long'], 'repeated': [s for s, _ in r['repeated']], 'phrases': r['phrases']}
             print(f'{("/" + rel):34} {lang:4} {r["blocks"]:>6} {r["chars"]:>6} {len(r["long"]):>5} {len(r["repeated"]):>6} {len(r["phrases"]):>6} {nj:>14}')
             if args.verbose:
@@ -269,7 +284,7 @@ def main():
         return 1
     if base is not None:
         worse = [f'{k}: {kind} {v[kind]} > {base[k][kind]}' for k, v in counts.items() if k in base
-                 for kind in ('long', 'repeated', 'phrases') if v[kind] > base[k].get(kind, v[kind])]
+                 for kind in ('long', 'repeated', 'phrases', 'ext_links', 'src_alone', 'chips_card') if v[kind] > base[k].get(kind, v[kind])]
         for w in worse:
             print('MORE THAN THE BASELINE ' + w)
             k, kind = w.split(': ')[0], w.split(': ')[1].split(' ')[0]
