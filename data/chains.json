@@ -4354,7 +4354,7 @@
      "type": "release",
      "summary": {
       "en": "Says quantum accounts are live on Starknet via third-party Bramble, where an account can switch to SLH-DSA or Falcon-512 in one transaction; the post warns they are early, unaudited and experimental, and the switch cannot be undone.",
-      "zh": "称 Starknet 上已可通过第三方 Bramble 使用量子账户，账户一笔交易即可改用 SLH-DSA 或 Falcon-512；帖子提示其处于早期、未经审计且为实验性，开启后无法改回普通账户。"
+      "zh": "称 Starknet 上已可通过第三方 Bramble 使用抗量子账户，账户一笔交易即可改用 SLH-DSA 或 Falcon-512 签名。帖子提示其处于早期、未经审计且为实验性，开启后无法改回普通账户。"
      },
      "url": "https://x.com/Starknet/status/2135006304959942985",
      "checked": "2026-12-22"
