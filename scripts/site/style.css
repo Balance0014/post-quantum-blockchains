@@ -2099,6 +2099,7 @@ main:focus{outline:none}
 .lp-tab .lp-s a{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom} /* the link is inline-flex by default, where the ellipsis does not apply and the line was cut dead */
 @media (max-width:760px){.lp-tab .lp-s{white-space:normal}.lp-tab .lp-s a{display:inline;overflow-wrap:anywhere}}
 .lp-tab tr.np .lp-t{color:var(--ink-3)}
+.lp-tab .lp-tech{display:block;margin-top:3px;font-size:var(--t-md);line-height:1.6;color:var(--ink-3)}
 .lp-tab .lp-names{display:block;margin-top:4px;font-size:var(--t-xs);line-height:1.7}.lp-tab .lp-names a{color:var(--ink-2)}
 @media (max-width:760px){
   .lp-tab,.lp-tab tbody{display:block}.lp-tab colgroup,.lp-tab thead{display:none}

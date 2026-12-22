@@ -141,7 +141,11 @@
       "zh": "PR 尚未合并"
      },
      "source_url": "https://github.com/bitcoin/bips/pull/2294",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "A Bitcoin quantum-resistance draft sorts coins by how exposed their public keys are; still an open proposal.",
+      "zh": "一份比特币抗量子相关草案按公钥暴露程度给币分级；仍是未合并的提案。"
+     }
     },
     {
      "date": "2026-11-02",
@@ -733,7 +737,11 @@
       "zh": "草案"
      },
      "grade": "primary",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Ethereum proposed quantum-resistant (ML-DSA) signature checks for contracts (EIP-8355, draft).",
+      "zh": "以太坊提出让合约验证抗量子（ML-DSA）签名的方案（EIP-8355，草案）。"
+     }
     },
     {
      "date": "2026-09-07",
@@ -1904,7 +1912,11 @@
       "zh": "实验分支上的原型代码"
      },
      "source_url": "https://github.com/XRPLF/rippled/commit/97d1770e895f616bde3470318c41d0c01d0f5688",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "XRP Ledger added quantum-resistant Dilithium keys to an experimental test branch.",
+      "zh": "XRP Ledger 在实验分支里加入了抗量子的 Dilithium 密钥。"
+     }
     },
     {
      "date": "2026-12-03",
@@ -2301,7 +2313,11 @@
       "zh": "已合并；状态 Idea"
      },
      "source_url": "https://github.com/solana-foundation/solana-improvement-documents/pull/759",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Solana's proposal for quantum-resistant ML-DSA-44 signatures was merged as an early idea (SIMD-0759), not yet live.",
+      "zh": "Solana 的抗量子 ML-DSA-44 签名提案作为初步构想合并（SIMD-0759），尚未上线。"
+     }
     }
    ],
    "unverified": [
@@ -3187,7 +3203,11 @@
       "zh": "草案；通过 PR #1518 合并"
      },
      "source_url": "https://github.com/zcash/zips/blob/16290d82e97e5f447ffc5569293a201aaa74e5ef/zips/zip-0273.md",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Zcash proposed a quantum-resistant protocol for transparent payments (ZIP 273, draft).",
+      "zh": "Zcash 提出了透明支付的抗量子协议（ZIP 273，草案）。"
+     }
     },
     {
      "date": "2026-12-09",
@@ -3200,7 +3220,11 @@
       "zh": "草案；通过 PR #1520 合并"
      },
      "source_url": "https://github.com/zcash/zips/blob/12f2f0ef2d995b878c692744e2cf7e82883a789d/zips/zip-0274.md",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Zcash proposed Bonsai, a hash-based quantum-resistant signature scheme (ZIP 274, draft).",
+      "zh": "Zcash 提出了基于哈希的抗量子签名方案 Bonsai（ZIP 274，草案）。"
+     }
     },
     {
      "date": "2026-12-09",
@@ -3238,7 +3262,11 @@
      "extra_sources": [
       "https://github.com/zcash/zips/blob/770ef5430d617ad78e7fca80e83a396a0445bc5f/zips/zip-0280.md"
      ],
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Zcash's Zebra software released the version that schedules the quantum-resistant NU8 upgrade.",
+      "zh": "Zcash 的 Zebra 软件发布了排定抗量子 NU8 升级的版本。"
+     }
     },
     {
      "date": "2026-12-17",
@@ -6482,7 +6510,11 @@
      },
      "source_url": "https://github.com/tidecoin/tidecoin/releases/tag/v1.0.0rc1",
      "grade": "primary",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Tidecoin released a test version with more quantum-resistant schemes; mainnet still uses Falcon-512.",
+      "zh": "Tidecoin 发布了加入更多抗量子方案的测试版；主网仍用 Falcon-512。"
+     }
     },
     {
      "date": "2026-12-08",
@@ -7665,7 +7697,11 @@
       "zh": "主网已上线，默认"
      },
      "source_url": "https://github.com/Quantus-Network/chain/blob/75fe2ccc8a77f93a016259b9e8772cb386cb23ee/primitives/dilithium-crypto/src/types.rs#L71-L74",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Quantus mainnet accepts quantum-resistant ML-DSA signatures from its launch version.",
+      "zh": "Quantus 主网从上线版本起就接受抗量子的 ML-DSA 签名。"
+     }
     },
     {
      "date": "2026-11-30",
@@ -7962,7 +7998,11 @@
       "zh": "运行中"
      },
      "source_url": "https://superknet.com/block/0",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "XCoin launched its mainnet with quantum-resistant ML-DSA-65 signatures from the first block.",
+      "zh": "XCoin 主网上线，从第一个区块起使用抗量子的 ML-DSA-65 签名。"
+     }
     }
    ],
    "unverified": [],
@@ -8151,7 +8191,11 @@
      "name": "Mainnet v1 starts (genesis block time 23:00 UTC), built from tag v0.1.0.",
      "zh": "主网 v1 启动（创世区块时间 UTC 23:00），基于 v0.1.0 标签构建。",
      "source_url": "https://github.com/qtcchain/qtc/releases/tag/v0.1.0",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "QTC Chain, built on quantum-resistant signatures, started its first mainnet.",
+      "zh": "以抗量子签名为基础的 QTC Chain 启动了第一版主网。"
+     }
     },
     {
      "date": "2026-10-05",
@@ -8160,7 +8204,11 @@
      "name": "The project abandons mainnet v1 and restarts from a new genesis block (v0.2.0); block 1 pays 2,000,000 QTC to the project treasury.",
      "zh": "项目放弃主网 v1，从新的创世区块重启（v0.2.0）；第 1 个区块向项目国库支付 2,000,000 QTC。",
      "source_url": "https://github.com/qtcchain/qtc/releases/tag/v0.2.0",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "QTC Chain, built on quantum-resistant signatures, dropped its first mainnet and restarted from a new start block.",
+      "zh": "以抗量子签名为基础的 QTC Chain 放弃第一版主网，从新的创世区块重启。"
+     }
     }
    ],
    "unverified": [],
@@ -8364,7 +8412,11 @@
       "zh": "运行中"
      },
      "source_url": "https://explorer.soqu.org/block-height/1",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Soqucoin launched its mainnet with quantum-resistant ML-DSA-44 signatures from the first block.",
+      "zh": "Soqucoin 主网上线，从第一个区块起使用抗量子的 ML-DSA-44 签名。"
+     }
     },
     {
      "date": "2026-12-07",
@@ -9288,7 +9340,11 @@
      },
      "source_url": "https://github.com/ethereumclassic/ECIPs/pull/592",
      "verified": true,
-     "progress": true
+     "progress": true,
+     "news": {
+      "en": "Ethereum Classic opened a proposal for a quantum-resistant account path; it is a draft.",
+      "zh": "以太经典提出了一条抗量子账户路径的方案，目前是草案。"
+     }
     },
     {
      "date": "2026-12-10",
@@ -9316,7 +9372,11 @@
      },
      "source_url": "https://github.com/ethereumclassic/ECIPs/blob/937799b9f7ee8199adcd06f833fffcf1ff1814cd/_specs/ecip-1133.md",
      "verified": true,
-     "progress": true
+     "progress": true,
+     "news": {
+      "en": "Ethereum Classic's improvement-proposal list accepted three draft proposals for a quantum-resistant account path (ECIP-1131 to 1133).",
+      "zh": "以太经典的提案库收录了三份抗量子账户路径的草案（ECIP-1131 至 1133）。"
+     }
     }
    ],
    "unverified": [],
@@ -9834,7 +9894,11 @@
      },
      "source_url": "https://github.com/kaspanet/kips/pull/48",
      "verified": true,
-     "progress": true
+     "progress": true,
+     "news": {
+      "en": "A Kaspa developer proposed hiding public keys until spending, a quantum-exposure step, not a quantum-resistant signature (KIP-22, draft).",
+      "zh": "Kaspa 开发者提出花费前隐藏公钥，只减少量子暴露，并非抗量子签名（KIP-22，草案）。"
+     }
     },
     {
      "date": "2026-12-13",
@@ -9861,7 +9925,11 @@
       "zh": "已合并进 pq 分支；未进入 master"
      },
      "source_url": "https://github.com/kaspanet/rusty-kaspa/commit/2cfe2daa322d17cc87ff1409ea9cfc53fb8fc3d0",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Kaspa merged quantum-resistant SPHINCS+ (SLH-DSA) signature code into a test branch, not the main code.",
+      "zh": "Kaspa 把抗量子的 SPHINCS+（SLH-DSA）签名代码合并进测试分支，未进主代码。"
+     }
     }
    ],
    "unverified": [],
@@ -10805,7 +10873,11 @@
       "zh": "已发布；主网已上线"
      },
      "source_url": "https://github.com/near/nearcore/blob/master/core/primitives-core/src/version.rs",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "NEAR released the update that stabilizes Universal Accounts, which can use quantum-resistant keys.",
+      "zh": "NEAR 发布了稳定通用账户的更新，这种账户可使用抗量子密钥。"
+     }
     },
     {
      "date": "2026-11-03",
@@ -12122,7 +12194,11 @@
       "zh": "已发布"
      },
      "source_url": "https://github.com/stellar/stellar-core/releases/tag/v30.0.0",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Stellar released the software for Protocol 30, which lets contracts verify quantum-resistant ML-DSA signatures.",
+      "zh": "Stellar 发布了协议 30 的软件，让合约可验证抗量子的 ML-DSA 签名。"
+     }
     },
     {
      "date": "2026-11-03",
@@ -12818,7 +12894,11 @@
       "zh": "已合并；仅开发网"
      },
      "source_url": "https://github.com/MystenLabs/sui/pull/27810",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Sui merged quantum-resistant ML-DSA-65 account code, running on its development network only.",
+      "zh": "Sui 合并了抗量子 ML-DSA-65 账户代码，仅在开发网运行。"
+     }
     },
     {
      "date": "2026-11-16",
@@ -12831,7 +12911,11 @@
       "zh": "已合并"
      },
      "source_url": "https://github.com/MystenLabs/sui/pull/28530",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Sui merged the change that turns on quantum-resistant ML-DSA-65 accounts on its testnet; mainnet stays off.",
+      "zh": "Sui 合并了在测试网打开抗量子 ML-DSA-65 账户的改动；主网仍关闭。"
+     }
     },
     {
      "date": "2026-11-24",
@@ -12844,7 +12928,11 @@
       "zh": "测试网已上线"
      },
      "source_url": "https://github.com/MystenLabs/sui/releases/tag/testnet-v1.85.1",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Sui's testnet release turned on quantum-resistant ML-DSA-65 accounts on every network except mainnet.",
+      "zh": "Sui 测试网版本在除主网外的所有网络打开了抗量子 ML-DSA-65 账户。"
+     }
     },
     {
      "date": "2026-12-09",
@@ -13728,7 +13816,11 @@
       "zh": "已发布；不是默认方案"
      },
      "source_url": "https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-7-7",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Canton released quantum-resistant ML-DSA-65 signatures as a standard option, not the default.",
+      "zh": "Canton 正式提供抗量子的 ML-DSA-65 签名，作为可选项，不是默认。"
+     }
     },
     {
      "date": "2026-12-08",
@@ -14008,7 +14100,11 @@
       "zh": "已合并"
      },
      "source_url": "https://github.com/RaoFoundation/subtensor/pull/3291",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Bittensor merged the release for its quantum-resistant wallets; the wallet code itself is in another change.",
+      "zh": "Bittensor 合并了抗量子钱包的发布版本；钱包代码在另一处改动里。"
+     }
     },
     {
      "date": "2026-11-05",
@@ -14021,7 +14117,11 @@
       "zh": "已发布"
      },
      "source_url": "https://github.com/RaoFoundation/subtensor/releases/tag/v488",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Bittensor published the version whose notes list its quantum-resistant wallets.",
+      "zh": "Bittensor 发布了发布说明里列有抗量子钱包的版本。"
+     }
     },
     {
      "date": "2026-11-11",
@@ -14034,7 +14134,11 @@
       "zh": "主网已上线"
      },
      "source_url": "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9484619",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Bittensor's mainnet turned on accounts that can use quantum-resistant ML-DSA-65 and Falcon keys.",
+      "zh": "Bittensor 主网打开了可使用抗量子 ML-DSA-65 和 Falcon 密钥的账户。"
+     }
     },
     {
      "date": "2026-12-09",
@@ -16768,7 +16872,11 @@
       "zh": "运行中；此前已多次重置"
      },
      "source_url": "https://github.com/Splendor-Protocol/splendor-quantum-blockchain/blob/ee3e84e2b58399cd5ea2f0e3c69958f06f1d0f39/readme.md#L11-L14",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Splendor Quantum restarted its mainnet with quantum-resistant ML-DSA-65 signing from the first block.",
+      "zh": "Splendor Quantum 主网重新生成创世，从第一个区块起使用抗量子的 ML-DSA-65 签名。"
+     }
     },
     {
      "date": "2026-11-07",
@@ -17813,7 +17921,11 @@
       "zh": "已发布"
      },
      "source_url": "https://github.com/ignotusnemo/parano1d/releases/tag/v2.0.1",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Parano1d released v2.0.1 of its own hash-based quantum-resistant design.",
+      "zh": "Parano1d 发布了其自研的基于哈希的抗量子方案 v2.0.1。"
+     }
     }
    ],
    "unverified": [
@@ -18082,7 +18194,11 @@
       "zh": "草案；未批准"
      },
      "source_url": "https://git.aere.network/aere-network/aere-research/src/commit/6e0f7d6363bfde59f4703c371648aa1bbcd58949/aips/AIP-20.md",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Aere Network drafted quantum-resistant ML-DSA transactions in its own proposal (AIP-20, not approved).",
+      "zh": "Aere Network 在自己的提案库起草了抗量子 ML-DSA 交易（AIP-20，未批准）。"
+     }
     },
     {
      "date": "2026-09-23",
@@ -18095,7 +18211,11 @@
       "zh": "已上线，可选用"
      },
      "source_url": "https://explorer.aere.network/block/19900028",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Aere Network's chain began accepting optional quantum-resistant ML-DSA transactions.",
+      "zh": "Aere Network 的链开始接受可选用的抗量子 ML-DSA 交易。"
+     }
     },
     {
      "date": "2026-10-30",
@@ -18979,7 +19099,11 @@
       "zh": "运行中（项目方运行）"
      },
      "source_url": "https://rpc.quantaureum.com",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Quantaureum, built on quantum-resistant Dilithium signatures, launched its mainnet.",
+      "zh": "以抗量子 Dilithium 签名为基础的 Quantaureum 主网上线。"
+     }
     },
     {
      "date": "2026-09-14",
@@ -18992,7 +19116,11 @@
       "zh": "已公开"
      },
      "source_url": "https://github.com/Quantaureum/qau/blob/b8734aaddda799edbef11955f4f5759ebb959b8f/types/quantum_transaction.go#L159-L183",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Quantaureum published its node code, which signs transactions with quantum-resistant Dilithium3.",
+      "zh": "Quantaureum 公开了节点代码，交易用抗量子的 Dilithium3 签名。"
+     }
     },
     {
      "date": "2026-09",
@@ -19018,7 +19146,11 @@
       "zh": "已发布"
      },
      "source_url": "https://github.com/Quantaureum/qau/releases/tag/v0.1.0",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Quantaureum published its first tagged node release; its mainnet uses quantum-resistant Dilithium3.",
+      "zh": "Quantaureum 发布了首个节点版本；其主网使用抗量子的 Dilithium3。"
+     }
     },
     {
      "date": "2026-12-15",
@@ -19031,7 +19163,11 @@
       "zh": "已上链"
      },
      "source_url": "https://quantaureum.com/explorer/tx/0x609de20344ce2ebb74db8d6523f74f0c578da75b5f47494639257cb9b9a2ac6d/",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Quantaureum's mainnet showed its first transactions signed with quantum-resistant Dilithium3.",
+      "zh": "Quantaureum 主网出现了首批用抗量子 Dilithium3 签名的交易。"
+     }
     }
    ],
    "unverified": [
@@ -20373,7 +20509,11 @@
       "zh": "Proposed；celestia-app 中尚无实现"
      },
      "source_url": "https://github.com/celestiaorg/celestia-app/blob/c280590bfbf7f3226d7a69d5d0839e9a7e359c85/docs/architecture/adr-035-post-quantum-user-accounts.md",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Celestia accepted a design for quantum-resistant user accounts; nothing is built yet (ADR-035).",
+      "zh": "Celestia 接受了抗量子用户账户的设计；尚未实现（ADR-035）。"
+     }
     },
     {
      "date": "2026-12-11",
@@ -20925,7 +21065,11 @@
       "zh": "实验测试网，已上线"
      },
      "source_url": "https://spotlight.tezos.com/introducing-quantumnet/",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Tezos announced Quantumnet, a test network where transactions can use quantum-resistant ML-DSA-44.",
+      "zh": "Tezos 公布了测试网 Quantumnet，交易可使用抗量子的 ML-DSA-44。"
+     }
     },
     {
      "date": "2026-12-04",
@@ -21871,7 +22015,11 @@
       "zh": "通过 PR #118 合并；2026-12-11 起为审阅状态"
      },
      "source_url": "https://github.com/monad-xyz/MIPs/blob/834838f53a14df0a2a83347621b66497ca5a4ee0/MIPs/MIP-24.md",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Monad proposed quantum-resistant SLH-DSA signature checks for contracts (MIP-24, under review).",
+      "zh": "Monad 提出了让合约验证抗量子 SLH-DSA 签名的提案（MIP-24，审阅中）。"
+     }
     },
     {
      "date": "2026-12-14",
@@ -24131,7 +24279,11 @@
       "zh": "运行中"
      },
      "source_url": "https://github.com/genoryn/genoryn/blob/6b985fa038fdfb6f05c98cfe3745b85e74b8460c/docs/launch.md#L3",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Genoryn, built on quantum-resistant hash-based proofs, launched its mainnet.",
+      "zh": "以抗量子的哈希证明为基础的 Genoryn 主网上线。"
+     }
     }
    ],
    "unverified": [
@@ -25223,7 +25375,11 @@
       "zh": "运行中"
      },
      "source_url": "https://github.com/Mercatura-Official/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/src/script/interpreter.cpp#L1776-L1803",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Mercatura launched its mainnet, which checks quantum-resistant ML-DSA-65 signatures.",
+      "zh": "Mercatura 主网上线，共识验证抗量子的 ML-DSA-65 签名。"
+     }
     },
     {
      "date": "2026-12-12",
@@ -25701,7 +25857,11 @@
       "zh": "已公开"
      },
      "source_url": "https://github.com/Retium-Org/retium-sdk/blob/e7ffd7bf2a2d9b5c4ff8db12c9094627866704f1/crates/retium-sdk/src/key.rs#L1-L15",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Retium published its first code: a toolkit that signs with quantum-resistant ML-DSA-44 only.",
+      "zh": "Retium 公开了首批代码：只用抗量子 ML-DSA-44 签名的开发工具包。"
+     }
     },
     {
      "date": null,
@@ -26046,7 +26206,11 @@
       "zh": "已上线，可选用"
      },
      "source_url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/kernel/chainparams_main.cpp#L113-L115",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Q-BitX's mainnet began accepting optional quantum-resistant Dilithium signatures.",
+      "zh": "Q-BitX 主网开始接受可选用的抗量子 Dilithium 签名。"
+     }
     },
     {
      "date": "2026-10-22",
@@ -26059,7 +26223,11 @@
       "zh": "主网已生效"
      },
      "grade": "primary",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Q-BitX let miners be paid to quantum-resistant addresses, now the mining default.",
+      "zh": "Q-BitX 允许把出块奖励付到抗量子地址，现为挖矿默认选项。"
+     }
     }
    ],
    "unverified": [],
@@ -26245,7 +26413,11 @@
       "zh": "运行中"
      },
      "source_url": "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/kernel/chainparams.cpp#L141",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "PQCH, a quantum-resistant chain, launched its mainnet and rejects classical signature types.",
+      "zh": "抗量子链 PQCH 主网上线，拒绝传统签名类型。"
+     }
     }
    ],
    "unverified": [],
@@ -26435,7 +26607,11 @@
       "zh": "已上线，可选用"
      },
      "source_url": "https://rpc.xion-mainnet-1.burnt.com/block?height=24718000",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Verona's mainnet began accepting optional quantum-resistant ML-DSA-65 account keys.",
+      "zh": "Verona 主网开始接受可选用的抗量子 ML-DSA-65 账户密钥。"
+     }
     },
     {
      "date": "2026-12-16",
@@ -26772,7 +26948,11 @@
       "zh": "已上线，可选用"
      },
      "source_url": "https://129-221-199-191.sslip.io/rest/cosmos/tx/v1beta1/txs/C69DB036A01214F6859D8B926F7D687540A0A0F8680DC507F2ED9D496B4F7A04",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Zetaphy's mainnet confirmed its first transfer signed with quantum-resistant ML-DSA-44.",
+      "zh": "Zetaphy 主网确认了首笔用抗量子 ML-DSA-44 签名的转账。"
+     }
     },
     {
      "date": "2026-12-03",
@@ -27063,7 +27243,11 @@
       "zh": "已合并；仅是密钥交换，未进发布版"
      },
      "source_url": "https://github.com/aztec-labs-eng/aztec-node/pull/692",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Aztec merged a registry for quantum-resistant ML-KEM-768 keys; not yet in a release.",
+      "zh": "Aztec 合并了抗量子 ML-KEM-768 密钥的登记合约；尚未进入发布版。"
+     }
     },
     {
      "date": "2026-12-15",
@@ -27286,7 +27470,11 @@
       "zh": "节点代码公开；尚无主网"
      },
      "source_url": "https://github.com/Rezamoradifar/Quantum-Bitcoin/blob/98e3b962ca2f7f99cdb384d9a74a14a657ba63c0/devnet/lab/NETWORK-RULES.md",
-     "verified": true
+     "verified": true,
+     "news": {
+      "en": "Quantum Bitcoin's public code describes quantum-resistant ML-DSA-87 signatures; no mainnet exists yet.",
+      "zh": "Quantum Bitcoin 的公开代码写明使用抗量子 ML-DSA-87 签名；尚无主网。"
+     }
     }
    ],
    "unverified": [],

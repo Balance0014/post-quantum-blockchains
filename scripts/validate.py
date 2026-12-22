@@ -374,6 +374,12 @@ def validate_chains():
                 bilingual(m['status'],f'{w}.status')
             https(m.get('source_url'),w)
             require(isinstance(m.get('progress',True),bool),f'progress is true or false: {w}')
+            if m.get('progress',True) is not False and re.fullmatch(r'\d{4}-\d\d-\d\d',m.get('date') or '') and m['date']>='2026-09-01':  # 0.7.29: the Updates line and /changes/ lead with a plain sentence that says it is about post-quantum work
+                nn=m.get('news') or {}
+                require(nn.get('en') and nn.get('zh'),f'milestone dated 2026-09-01 or later needs news.en and news.zh: {w}')
+                if nn.get('en') and nn.get('zh'):
+                    require(re.search(r'quantum|ML-DSA|SLH-DSA|Falcon|XMSS|Dilithium|SPHINCS|ML-KEM',nn['en'],re.I) is not None,f'news.en must say quantum-resistant or name a scheme: {w}')
+                    require(re.search(r'抗量子|ML-DSA|SLH-DSA|Falcon|XMSS|Dilithium|SPHINCS|ML-KEM',nn['zh'],re.I) is not None,f'news.zh must say 抗量子 or name a scheme: {w}')
             nws=m.get('news')
             if nws is not None:  # 0.7.17: the plain sentence a share text leads with while the event is fresh
                 require(isinstance(nws,dict) and nws.get('en') and nws.get('zh'),f'news has en and zh: {w}')
