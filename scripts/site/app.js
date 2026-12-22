@@ -193,7 +193,7 @@ const UI = {
     rank: (r) => `#${r} by market cap`,
     more: "More", less: "Less",
     blk_t: (t) => `block time ${t}`, checked_on: (d) => `checked on ${d}`,
-    blocks_short: (t) => `Latest block · ${t}`,
+    blocks_short: (t) => `Latest block · ${t}`, blk_old: "Last block read (not current)", blk_ago: (d) => `${d} days before the check`, blocks_old: (t, d) => `Last block read · ${t} (${d} days old, not current)`,
     no_block: "Endpoint did not respond", no_probe: "No public block endpoint", commits: (n) => `${n.toLocaleString("en-US")} commit${n === 1 ? "" : "s"} in 90 days`, no_repo: "No public node repo found",
     threshold: (m) => `Counted as running when, at the check, the newest block was under ${m} min old. With no check in the last 36 hours, no status is shown.`,
     queried: "queried",
@@ -579,7 +579,7 @@ const UI = {
     rank: (r) => `市值第 ${r}`,
     more: "展开", less: "收起",
     blk_t: (t) => `区块时间 ${t}`, checked_on: (d) => `查询于 ${d}`,
-    blocks_short: (t) => `最新区块 · ${t}`,
+    blocks_short: (t) => `最新区块 · ${t}`, blk_old: "最后读到的区块（不是当前状态）", blk_ago: (d) => `比查询早 ${d} 天`, blocks_old: (t, d) => `最后读到的区块 · ${t}（${d} 天前，不是当前状态）`,
     no_block: "接口没有响应", no_probe: "没有公开的出块接口", commits: (n) => `90 天内 ${n.toLocaleString("en-US")} 次提交`, no_repo: "未找到公开的节点代码库",
     threshold: (m) => `查询时最新区块在 ${m} 分钟以内，算正常出块。36 小时内没有查询，就不显示状态。`,
     queried: "查询时间",
@@ -1492,10 +1492,12 @@ const NETS = ["ok", "quiet", "stalled", "unknown", "old"];
 /* 0.7.4 (12-09): a status is only as good as its check. Once a chain's last check is more than 36 hours old, it shows no
    status ("Running" or otherwise), only the day it was checked; counted from now, in the browser and when prerendering */
 const NET_MAX_H = 36;
+/* a chain whose status is "unknown" shows the last block it ever gave as old, never as the latest: days since that block, or 0 when it is under a day old */
+const oldDays = (c) => (c.net.st0 || c.net.status) === "unknown" && c.net.block.ok && c.net.block.age >= 1440 ? Math.floor(c.net.block.age / 1440) : 0;
 const blkT = (t) => t ? t.slice(0, 16).replace("T", " ") + " UTC" : "";
 /* 12-10: counted from the start of the patrol run (net.run), the same moment for every chain, so the home filter's counts
    and every chain page change together; a chain's own check time (q) differs by up to half an hour within one run */
-for (const c of D.chains || []) if (c.net && (c.net.run || c.net.q) && Date.now() - Date.parse(c.net.run || c.net.q) > NET_MAX_H * 36e5) c.net.status = "old";
+for (const c of D.chains || []) if (c.net && (c.net.run || c.net.q) && Date.now() - Date.parse(c.net.run || c.net.q) > NET_MAX_H * 36e5) { c.net.st0 = c.net.status; c.net.status = "old"; }
 /* the prerendered markup was drawn with the build's clock: when the visitor's clock puts the check on the other side of 36
    hours (the site was not rebuilt since), draw the page again instead of keeping a status that no longer holds */
 if (HYD && document.querySelector("#app .sdot") && D.chains.some((c) => c.net && c.net.status === "old") !== !!document.querySelector("#app .sdot.old")) HYD = false;
@@ -1848,7 +1850,7 @@ const dagger = (g, tip) => g === "official" ? `<span class="dg" role="img" aria-
 /* background: a small status dot beside the name; its tooltip says what it counts */
 function dotHTML(c) {
   const n = c.net, b = n.block, code = n.code;
-  const parts = [stLab(c), b.ok ? L("blocks_short")(blkT(b.t)) : (b.url ? L("no_block") : L("no_probe")), L("checked_on")((n.q || "").slice(0, 10))];
+  const parts = [stLab(c), b.ok ? (oldDays(c) ? L("blocks_old")(blkT(b.t), oldDays(c)) : L("blocks_short")(blkT(b.t))) : (b.url ? L("no_block") : L("no_probe")), L("checked_on")((n.q || "").slice(0, 10))];
   if (code && code.c90 != null) parts.push(L("commits2")(code.c90));
   return `<span class="sdot ${n.status}" tabindex="0" role="img" aria-label="${esc(parts.join(" · "))}" data-tip="${esc(parts.join(" · ") + " — " + DF.bg_dot)}"></span>`;
 }
@@ -3518,7 +3520,7 @@ function xchkHTML(c) {
 }
 function blockHTML(c) {
   const b = c.net.block;
-  if (b.ok) return `${esc(L("blk_l"))} <span class="mono">#${b.h.toLocaleString("en-US")}</span> · ${esc(L("blk_t")((b.t || "").slice(0, 10) === (c.net.q || "").slice(0, 10) ? blkT(b.t).slice(11) : blkT(b.t)))}${" · " + esc(L("checked_on")((c.net.q || b.q || "").slice(0, 10)))}${info(L("threshold")(c.net.threshold), L("d_net"))}<br>${netLink(b)}${c.net.own ? `<br><span class="note-small">${esc(L("own_src")[c.net.own])}</span>` : ""}${xchkHTML(c)}`;
+  if (b.ok) return `${esc(oldDays(c) ? L("blk_old") : L("blk_l"))} <span class="mono">#${b.h.toLocaleString("en-US")}</span> · ${esc(L("blk_t")((b.t || "").slice(0, 10) === (c.net.q || "").slice(0, 10) ? blkT(b.t).slice(11) : blkT(b.t)))}${oldDays(c) ? " · " + esc(L("blk_ago")(oldDays(c))) : ""}${" · " + esc(L("checked_on")((c.net.q || b.q || "").slice(0, 10)))}${info(L("threshold")(c.net.threshold), L("d_net"))}<br>${netLink(b)}${c.net.own ? `<br><span class="note-small">${esc(L("own_src")[c.net.own])}</span>` : ""}${xchkHTML(c)}`;
   if (!b.url) return `${esc(L("no_probe"))}${c.net.reason ? `<br><span class="note-small">${esc(T(c.net.reason))}</span>` : ""}${b.view ? `<br><a href="${esc(b.view)}" target="_blank" rel="noopener" title="${esc(host(b.view))}">${esc(L("net_view"))} ↗</a>` : b.noview ? "<br>" + noView(b) : ""}`;
   return `${esc(L("no_block"))}<span class="note-small">${b.q ? PAR(L("queried") + " " + esc(b.q.slice(0, 16).replace("T", " ")) + " UTC") : ""}</span><br>${netLink(b)}`;
 }
