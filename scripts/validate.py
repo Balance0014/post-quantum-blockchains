@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 from export import outputs
 from bitcoin_capacity import serialized as capacity_output
 import patrol
+import stage_triggers
 from rank import TOP_N, PENDING_DAYS, overdue
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -316,6 +317,10 @@ def validate_chains():
     none=read('icons.json').get('none',{})
     require(ids<=set(icons)|set(none),f'every chain has an icon in icons.json or a reason under "none": {sorted(ids-set(icons)-set(none))}')
     require(not set(icons)&set(none),f'icons.json lists a chain both with an icon and under "none": {sorted(set(icons)&set(none))}')
+    # 12-22: every chain at stage 2-4 has a daily probe of the signal for its next stage, or the reason none exists
+    tp=ROOT/'data'/'stage-triggers.json'
+    tbad=stage_triggers.problems(json.loads(tp.read_text(encoding='utf-8')),chains) if tp.exists() else ['data/stage-triggers.json is missing']
+    require(not tbad,'Stage triggers (data/stage-triggers.json):\n'+'\n'.join('  '+x for x in tbad[:40]))
     for cid,i in icons.items():
         require(re.fullmatch(r'[A-Za-z0-9-]+',i.get('github') or '') and (idir/f'{cid}.png').read_bytes()[:8]==b'\x89PNG\r\n\x1a\n',f'icon {cid}: a GitHub organization and a PNG file')
         require(bool(re.fullmatch(r'https://\S+',i.get('src') or '')),f'icon {cid}: src is the https address of the file the icon was copied from')
