@@ -29,6 +29,7 @@ import itertools
 import json
 import re
 import shutil
+import statistics
 import subprocess
 import sys
 import tempfile
@@ -239,8 +240,27 @@ OWN_FAMILY = (('multivariate', ('multivariate', 'rainbow', 'uov')), ('lattice', 
               ('hash', ('hash', 'poseidon', 'stark', 'preimage', 'wots', 'xmss', 'sphincs')))
 
 
+LIVE_ROLES = ('default', 'selectable', 'validators')  # a signature set's roles that mean it is in use on mainnet (proposed, testnet, experimental, verify, legacy do not)
+
+
+def live_families(c):
+    """The families of the chain's signature sets in use on mainnet, or None when the chain is below stage 4 or its sets name none
+    (then nothing is filtered). A chain at stage 4 or 5 is grouped by what it runs, not by what it has proposed or tries on a testnet."""
+    if c['stage'] < 4:
+        return None
+    fams = {s['family'] for s in c.get('sig_sets') or [] if s.get('role') in LIVE_ROLES}
+    return fams or None
+
+
 def nist_map(c):
-    """[{fam, scheme, st, var}] for the algorithm map: one entry per scheme the chain uses or proposes."""
+    """[{fam, scheme, st, var}] for the algorithm map: one entry per scheme the chain uses or proposes (a chain at stage 4 or 5: the
+    families it has in use on mainnet only, see live_families)."""
+    out = _nist_map(c)
+    live = live_families(c)
+    return out if live is None else [n for n in out if n['fam'] == 'other' or n['fam'] in live]
+
+
+def _nist_map(c):
     text = (c['algo'].get('en') or '').lower()
     out = []
     for k, st in schemes(c):
@@ -1430,17 +1450,30 @@ ATT_SVG_TEXT = {
            'sub': lambda l: f"The 7 days to {l['to']}: {l['all']:,} posts, {l['vs_52w_avg_x']} times the weekly average of the 52 weeks before",
            'mark': lambda l: f"7 days to {l['to']}",
            'key': ('English', 'Chinese', 'Other languages', 'Flagged week (spam or unexplained)', 'This week, in progress (day {k} of 7)'),
-           'alt': lambda l: f"Quantum attention: posts on X per week mentioning quantum and crypto keywords since 2018; the 7 days to {l['to']}: {l['all']:,} posts (Post-Quantum Blockchains by @balance0014)",
+           'alt': lambda l: f"Quantum attention: posts on X per week mentioning quantum and crypto keywords; the 7 days to {l['to']}: {l['all']:,} posts (Post-Quantum Blockchains by @balance0014)",
            'foot': lambda a, b: f'Source: X official post counts per day, one public query, reposts left out, {a} to {b}',
            'credit': embeds.CREDIT_EN},
     'zh': {'title': '量子关注度：X 上提到量子和加密关键词的帖子，每周',
            'sub': lambda l: f"截至 {l['to']} 的 7 天：{l['all']:,} 条，是此前 52 周周均的 {l['vs_52w_avg_x']} 倍",
            'mark': lambda l: f"截至 {l['to']} 的 7 天",
            'key': ('英文', '中文', '其他语言', '标记周（垃圾信息或原因未明）', '本周进行中（第 {k}/7 天）'),
-           'alt': lambda l: f"量子关注度：2018 年起 X 上每周提到量子和加密关键词的帖子；截至 {l['to']} 的 7 天 {l['all']:,} 条（抗量子区块链进度表，作者 @balance0014）",
+           'alt': lambda l: f"量子关注度：X 上每周提到量子和加密关键词的帖子；截至 {l['to']} 的 7 天 {l['all']:,} 条（抗量子区块链进度表，作者 @balance0014）",
            'foot': lambda a, b: f'来源：X 官方逐日帖子计数，查询条件公开，不含转帖，{a} 至 {b}',
            'credit': embeds.CREDIT_ZH},
 }
+
+
+ATT_RISE, ATT_SPAN, ATT_LEAD = 0.01, 13, 13  # the saved chart starts 13 weeks before the rise: the first week from which the median of the next 13 weeks is 1% of the highest week
+
+
+def rise_start(rows):
+    """Where the saved chart's axis starts: a little before the rise, not at 2018 (the early years sit on the baseline beside the
+    peaks, a blank half of the picture). A lone early spike does not count as the rise, so it is the first week that opens a sustained
+    run (the median of ATT_SPAN weeks at ATT_RISE of the highest week), less ATT_LEAD weeks, never before row 0."""
+    tot = [r[1] + r[2] + r[3] for r in rows]
+    bar = ATT_RISE * max(tot)
+    first = next((i for i in range(len(tot)) if statistics.median(tot[i:i + ATT_SPAN]) >= bar), 0)
+    return max(0, first - ATT_LEAD)
 
 
 def attention_svg(att, lang):
@@ -1450,7 +1483,7 @@ def attention_svg(att, lang):
     T, C, l7 = ATT_SVG_TEXT[lang], ATT_COL, att['last7']
     W, H, ml, mr, mt, mb = 960, 500, 52, 16, 116, 64
     iw, ih = W - ml - mr, H - mt - mb
-    rows = att['weeks']
+    rows = att['weeks'][rise_start(att['weeks']):]
     tot = [r[1] + r[2] + r[3] for r in rows]
     mx = max(tot)
     raw = mx / 4
