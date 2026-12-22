@@ -111,8 +111,8 @@
      "verified": true,
      "pq": "core",
      "news": {
-      "en": "Bitcoin proposed a new output type, P2MR (BIP-360), that hides public keys while coins sit; it resists only long-exposure quantum attacks; draft.",
-      "zh": "比特币提出新输出类型 P2MR（BIP-360），币存放期间不暴露公钥，抗量子作用只限长时间暴露的攻击；草案。"
+      "en": "Bitcoin proposed P2MR (BIP-360), a new output type that hides public keys from quantum attack while coins sit, not while a payment waits to confirm; draft.",
+      "zh": "比特币提出新输出类型 P2MR（BIP-360）：币存放期间不暴露公钥，有抗量子作用，付款等待确认时没有；草案。"
      }
     },
     {
@@ -728,12 +728,12 @@
     "date": "2026-12-21",
     "text": "EIP-8141 (draft) changes its built-in leanSPHINCS parameters: 40-byte keys, 6,772-byte signatures.",
     "zh": "EIP-8141（草案）调整内置 leanSPHINCS 参数：公钥 40 字节，签名 6,772 字节。",
-    "is_check_date": false,
     "pq": "core",
     "news": {
      "en": "Ethereum's draft frame transaction changed the parameters of its quantum-resistant leanSPHINCS signatures.",
      "zh": "以太坊框架交易草案调整了抗量子 leanSPHINCS 签名的参数。"
-    }
+    },
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -1584,7 +1584,7 @@
     "zh": "Hooke 的 ML-DSA-65 和 SLH-DSA 验签预编译在 Chapel 测试网生效；主网未排期。",
     "pq": "core",
     "news": {
-     "en": "BNB Chain's testnet can now verify quantum-resistant signatures in contracts.",
+     "en": "BNB Chain's testnet began verifying quantum-resistant signatures in contracts.",
      "zh": "BNB Chain 测试网的合约已能验证抗量子签名。"
     }
    },
@@ -1763,7 +1763,7 @@
      ],
      "verified": true,
      "news": {
-      "en": "BNB Chain's testnet can now verify quantum-resistant signatures in contracts.",
+      "en": "BNB Chain's testnet began verifying quantum-resistant signatures in contracts.",
       "zh": "BNB Chain 测试网的合约已能验证抗量子签名。"
      },
      "pq": "core"
@@ -2877,6 +2877,10 @@
     "falcon",
     "fips204"
    ],
+   "algo_label": {
+    "en": "On testnet: Falcon-512. Built, not switched on: ML-DSA-44",
+    "zh": "测试网已启用：Falcon-512；已写好、未启用：ML-DSA-44"
+   },
    "consensus": {
     "en": "Delegated Proof of Stake (DPoS)",
     "zh": "委托权益证明（DPoS）"
@@ -3423,8 +3427,8 @@
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
-    "en": "Yes, if the wallet supports it. Zkool 6.40.1 lists receiving and spending post-quantum coins, and Zodl for Android 3.23.0 (18 Dec 2026) adds post-quantum transparent addresses; Zodl's public iOS code (3.17.1) does not mention them. Coins on older addresses stay under classical signatures.",
-    "zh": "可以，但要看钱包：Zkool 6.40.1 的发布说明列出可收、可花抗量子币；安卓版 Zodl 3.23.0（2026-12-18）加入了抗量子透明地址，Zodl 公开的 iOS 代码（3.17.1）没有提到。旧地址上的币仍由传统签名保护。"
+    "en": "Yes, if the wallet supports it. Zkool 6.40.1 lists receiving and spending post-quantum coins, and Zodl for Android 3.23.0 (18 Dec 2026) adds post-quantum transparent addresses; we could not confirm Zodl for iPhone yet. Coins on older addresses stay under classical signatures.",
+    "zh": "可以，但要看钱包：Zkool 6.40.1 的发布说明列出可收、可花抗量子币；安卓版 Zodl 3.23.0（2026-12-18）加入了抗量子透明地址，iPhone 版 Zodl 还没能核实。旧地址上的币仍由传统签名保护。"
    },
    "agility": "yes",
    "agility_note": {
@@ -3953,8 +3957,8 @@
    ],
    "four": {
     "today": {
-     "en": "Yes, if the wallet supports it. Zkool 6.40.1 lists receiving and spending post-quantum coins, and Zodl for Android 3.23.0 (18 Dec 2026) adds post-quantum transparent addresses; Zodl's public iOS code (3.17.1) does not mention them. Coins on older addresses stay under classical signatures.",
-     "zh": "可以，但要看钱包：Zkool 6.40.1 的发布说明列出可收、可花抗量子币；安卓版 Zodl 3.23.0（2026-12-18）加入了抗量子透明地址，Zodl 公开的 iOS 代码（3.17.1）没有提到。旧地址上的币仍由传统签名保护。"
+     "en": "Yes, if the wallet supports it. Zkool 6.40.1 lists receiving and spending post-quantum coins, and Zodl for Android 3.23.0 (18 Dec 2026) adds post-quantum transparent addresses; we could not confirm Zodl for iPhone yet. Coins on older addresses stay under classical signatures.",
+     "zh": "可以，但要看钱包：Zkool 6.40.1 的发布说明列出可收、可花抗量子币；安卓版 Zodl 3.23.0（2026-12-18）加入了抗量子透明地址，iPhone 版 Zodl 还没能核实。旧地址上的币仍由传统签名保护。"
     },
     "watch": {
      "en": "ZIP 274 says an external audit of Bonsai is in progress. The Zebra-compatible zcashd release that adds these addresses says it was tested on regtest only.",
@@ -3988,7 +3992,8 @@
    },
    "pq_tool": {
     "name": "zcashd (Zebra-compatible build)",
-    "url": "https://github.com/ZcashFoundation/zcashd/releases/tag/zebra-compat-v1.4.0"
+    "url": "https://github.com/ZcashFoundation/zcashd/releases/tag/zebra-compat-v1.4.0",
+    "use": "wallet"
    },
    "sig_sets": [
     {
@@ -4753,7 +4758,8 @@
    "pq_tool": {
     "name": "Nexus node API: profiles/update (scheme falcon)",
     "zh": "Nexus 节点接口 profiles/update（方案 falcon）",
-    "url": "https://github.com/Nexusoft/LLL-TAO/blob/8af9c3387244b4d396c0e00ee81cea78bb9c0177/src/TAO/API/commands/profiles/update.cpp#L42-L44"
+    "url": "https://github.com/Nexusoft/LLL-TAO/blob/8af9c3387244b4d396c0e00ee81cea78bb9c0177/src/TAO/API/commands/profiles/update.cpp#L42-L44",
+    "use": "command"
    },
    "sources": [
     "https://github.com/Nexusoft/LLL-TAO/commit/bb66d7997ca6c005060a0d15ce2102de5d892b84"
@@ -5689,7 +5695,8 @@
    },
    "pq_tool": {
     "name": "algokey pq",
-    "url": "https://github.com/algorand/go-algorand/releases/tag/v5.0.0-stable"
+    "url": "https://github.com/algorand/go-algorand/releases/tag/v5.0.0-stable",
+    "use": "command"
    },
    "basis_cite": {
     "url": "https://lora.algokit.io/mainnet/block/64318659",
@@ -6135,8 +6142,8 @@
     "zh": "社区客户端 Raqcoin v0.1.0 发布，提供各平台版本；共识不变。",
     "pq": "usability",
     "news": {
-     "en": "Raqcoin released community client v0.1.0; consensus unchanged, and new keys still default to Rainbow set 274, which has no public quantum analysis.",
-     "zh": "Raqcoin 发布社区客户端 v0.1.0，共识不变；新密钥仍默认用 Rainbow 配置 274，没有公开的抗量子分析。"
+     "en": "Raqcoin released community client v0.1.0; consensus unchanged, and new keys still default to a Rainbow setting with no public quantum analysis.",
+     "zh": "Raqcoin 发布社区客户端 v0.1.0，共识不变；新密钥仍默认用一组没有公开抗量子分析的 Rainbow 设置。"
     }
    },
    "milestones": [
@@ -6192,8 +6199,8 @@
      "verified": true,
      "pq": "usability",
      "news": {
-      "en": "Raqcoin released community client v0.1.0; consensus unchanged, and new keys still default to Rainbow set 274, which has no public quantum analysis.",
-      "zh": "Raqcoin 发布社区客户端 v0.1.0，共识不变；新密钥仍默认用 Rainbow 配置 274，没有公开的抗量子分析。"
+      "en": "Raqcoin released community client v0.1.0; consensus unchanged, and new keys still default to a Rainbow setting with no public quantum analysis.",
+      "zh": "Raqcoin 发布社区客户端 v0.1.0，共识不变；新密钥仍默认用一组没有公开抗量子分析的 Rainbow 设置。"
      }
     }
    ],
@@ -8105,8 +8112,8 @@
     "zh": "自第 3,426,263 个区块起，验证使用紧凑混合签名：Ed25519 加 ML-DSA，并嵌入 SLH-DSA 公钥。",
     "pq": "core",
     "news": {
-     "en": "QuantumCoin switched to hybrid validation: Ed25519 plus quantum-resistant ML-DSA and SLH-DSA keys.",
-     "zh": "QuantumCoin 改用混合验证：Ed25519 加抗量子的 ML-DSA 和 SLH-DSA 密钥。"
+     "en": "QuantumCoin moved its hybrid validation to Ed25519 plus quantum-resistant ML-DSA with an embedded SLH-DSA key.",
+     "zh": "QuantumCoin 把混合验证换成 Ed25519 加抗量子 ML-DSA，并嵌入 SLH-DSA 公钥。"
     }
    },
    "milestones": [
@@ -8865,8 +8872,8 @@
    ],
    "recent_work": {
     "date": "2026-12-09",
-    "en": "A syncing node no longer finalizes a branch fed by a few peers; nothing visible changes on mainnet.",
-    "zh": "同步中的节点不再把少数对等节点喂来的分叉定为最终；主网上看不出变化。",
+    "en": "A security fix for nodes still catching up with the chain; nothing changes for users.",
+    "zh": "修复仍在追赶链上进度的节点的一个漏洞；用户这边没有变化。",
     "url": "https://github.com/Quantus-Network/chain/releases/tag/v1.0.10"
    }
   },
@@ -9367,8 +9374,8 @@
     "zh": "Soqucoin Core 2.7.0 已发布；其 witness version 6 规则将在主网第 131,000 个区块启用，预计约 2027 年 1 月 13 日。",
     "pq": "core",
     "news": {
-     "en": "Soqucoin released 2.7.0, which switches on quantum-resistant witness version 6 rules at mainnet block 131,000.",
-     "zh": "Soqucoin 发布 2.7.0，将在主网第 131,000 个区块启用抗量子的 witness version 6 规则。"
+     "en": "Soqucoin released 2.7.0, which turns on new quantum-resistant payment rules at block 131,000 (about 13 Jan 2027).",
+     "zh": "Soqucoin 发布 2.7.0，将在主网第 131,000 个区块（约 2027-01-13）启用新的抗量子支付规则。"
     }
    },
    "milestones": [
@@ -9424,8 +9431,8 @@
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "Soqucoin released 2.7.0, which switches on quantum-resistant witness version 6 rules at mainnet block 131,000.",
-      "zh": "Soqucoin 发布 2.7.0，将在主网第 131,000 个区块启用抗量子的 witness version 6 规则。"
+      "en": "Soqucoin released 2.7.0, which turns on new quantum-resistant payment rules at block 131,000 (about 13 Jan 2027).",
+      "zh": "Soqucoin 发布 2.7.0，将在主网第 131,000 个区块（约 2027-01-13）启用新的抗量子支付规则。"
      }
     }
    ],
@@ -9592,8 +9599,8 @@
    ],
    "recent_work": {
     "date": "2026-12-18",
-    "en": "Three witness version 6 deployments switch on at mainnet block 131,000; every node operator must upgrade first.",
-    "zh": "三项 witness version 6 部署将在主网第 131,000 个区块启用，所有节点运营者须提前升级。",
+    "en": "New payment rules start at mainnet block 131,000; every node operator must upgrade first.",
+    "zh": "新的支付规则从主网第 131,000 个区块起生效，所有节点运营者须提前升级。",
     "url": "https://github.com/soqucoin/soqucoin/releases/tag/v2.7.0"
    }
   },
@@ -11464,8 +11471,8 @@
    },
    "agility": "fork",
    "note": {
-    "en": "Whether CIP-0206 gets an implementation; IOG gives no dates and says its timelines are not final.",
-    "zh": "是否有人实现 CIP-0206；IOG 没有给出日期，并说明时间表未定。"
+    "en": "Whether CIP-0206 gets an implementation. IOG's roadmap is a working draft; its broader activation target is March 2028 to January 2029.",
+    "zh": "是否有人实现 CIP-0206。IOG 的路线图还是工作草案，更大范围激活的目标时间是 2028 年 3 月至 2029 年 1 月。"
    },
    "four": {
     "today": {
@@ -11473,8 +11480,8 @@
      "zh": "协议层没有：交易签名用的是 Ed25519。"
     },
     "watch": {
-     "en": "Whether CIP-0206 gets an implementation; IOG gives no dates and says its timelines are not final.",
-     "zh": "是否有人实现 CIP-0206；IOG 没有给出日期，并说明时间表未定。"
+     "en": "Whether CIP-0206 gets an implementation. IOG's roadmap is a working draft; its broader activation target is March 2028 to January 2029.",
+     "zh": "是否有人实现 CIP-0206。IOG 的路线图还是工作草案，更大范围激活的目标时间是 2028 年 3 月至 2029 年 1 月。"
     },
     "can": {
      "en": "No post-quantum option exists on Cardano today.",
@@ -11671,6 +11678,25 @@
      "pq": "core"
     },
     {
+     "date": "2026-12-11",
+     "type": "research",
+     "grade": "primary",
+     "name": "\"A Post-Quantum Migration Roadmap for Cardano\", a working draft by five IOG researchers. Its targets: partial rollout January to April 2027; a minimum post-quantum mode operational in Q4 2027; broader protocol activation March 2028 to January 2029; migration to December 2029.",
+     "zh": "「A Post-Quantum Migration Roadmap for Cardano」，五位 IOG 研究人员的工作草案。草案的目标：2027 年 1–4 月部分上线；2027 年第四季度启用最小抗量子模式；2028 年 3 月至 2029 年 1 月更大范围激活协议；迁移到 2029 年 12 月。",
+     "status": {
+      "en": "Working draft; targets, not a schedule",
+      "zh": "工作草案；是目标，不是排期"
+     },
+     "source_url": "https://github.com/input-output-hk/cardano-pq-explorations/blob/7be03f9e5f132967e2122a25c0f25ed5d2d1a440/reports/pdf/D3.1-cardano-pq-roadmap.pdf",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Researchers at Cardano's developer IOG drafted a quantum-resistance roadmap; it targets a minimum mode in Q4 2027.",
+      "zh": "Cardano 开发方 IOG 的研究人员写出抗量子路线图草案，目标是 2027 年第四季度启用最小模式。"
+     }
+    },
+    {
      "date": "2026-12-14",
      "type": "research",
      "grade": "primary",
@@ -11729,19 +11755,7 @@
      }
     }
    ],
-   "unverified": [
-    {
-     "claim": {
-      "en": "An Input Output roadmap with consensus performance tests, post-quantum credentials in Plutus and an H1 2027 emergency plan (an X post of 15 Dec 2026).",
-      "zh": "Input Output 的路线图：共识性能测试、Plutus 里的抗量子凭证、2027 上半年应急方案（2026-12-15 的 X 帖）。"
-     },
-     "reason": {
-      "en": "No page of iog.io or roadmap.cardano.org that we could read carries it.",
-      "zh": "我们能打开的 iog.io 和 roadmap.cardano.org 页面都没有这份内容。"
-     },
-     "url": "https://iog.io/"
-    }
-   ],
+   "unverified": [],
    "x_talk": [
     {
      "date": "2026-12-15",
@@ -11829,7 +11843,8 @@
     "cardano-foundation/CIPs issues/PRs 'quantum': #413 (closed issue), #441 (closed PR), #1144 and #1175 (merged CPS), #1242 (open), #1300 and #1320 (merged), #1299 (metadata label for a third-party post-quantum evidence service)",
     "IntersectMBO/cardano-node issues/PRs 'quantum' — none; GitHub Discussions org:IntersectMBO 'quantum' — none",
     "iog.io 'Cardano Vision 2026' research program page read",
-    "2026-12-16: cardano-foundation/CIPs pull requests #1341 (CIP-0213 working title, opened 2026-11-28), #1346 (2026-12-07) and #1371 (2026-12-16) are open and not merged; #1300 merged 2026-12-08 as CIP-0206 (Proposed), #1320 merged 2026-12-14"
+    "2026-12-16: cardano-foundation/CIPs pull requests #1341 (CIP-0213 working title, opened 2026-11-28), #1346 (2026-12-07) and #1371 (2026-12-16) are open and not merged; #1300 merged 2026-12-08 as CIP-0206 (Proposed), #1320 merged 2026-12-14",
+    "2026-12-22: input-output-hk/cardano-pq-explorations, reports/pdf/D3.1-cardano-pq-roadmap.pdf (working draft of 2026-12-11), sections 1, 4.1, 4.2.2, 4.2.5 and 4.2.6 read: the targets, the emergency plan and the Plutus scripts that we had only from an X post are in it"
    ],
    "sources": [
     "https://github.com/cardano-foundation/CIPs/pull/441",
@@ -11842,7 +11857,8 @@
     "https://github.com/cardano-foundation/CIPs/pull/1341",
     "https://github.com/cardano-foundation/CIPs/blob/09adeffd14c0d57c9fd6ce0944e9f24be421e634/CIP-0206/README.md",
     "https://github.com/cardano-foundation/CIPs/pull/1346",
-    "https://github.com/cardano-foundation/CIPs/pull/1371"
+    "https://github.com/cardano-foundation/CIPs/pull/1371",
+    "https://github.com/input-output-hk/cardano-pq-explorations/blob/7be03f9e5f132967e2122a25c0f25ed5d2d1a440/reports/pdf/D3.1-cardano-pq-roadmap.pdf"
    ],
    "network": {
     "probe": {
@@ -11932,15 +11948,15 @@
     "supports": "CIP-0206 header: \"Category: Plutus\", \"Status: Proposed\", merged in commit 09adeff."
    },
    "migration": {
-    "value": "unknown",
-    "en": "No migration plan for holder keys is published; CIP-0206 only covers signature checks inside Plutus scripts.",
-    "zh": "没有公布持币人密钥的迁移方案；CIP-0206 只涉及 Plutus 脚本验签。",
-    "source_url": "https://github.com/cardano-foundation/CIPs/blob/09adeffd14c0d57c9fd6ce0944e9f24be421e634/CIP-0206/README.md",
+    "value": "planned",
+    "en": "IOG's roadmap, a working draft, targets opening migration for holders in Q4 2027 in a minimum mode, native post-quantum wallet support in March to April 2028 and a final migration deadline in December 2029. CIP-0206 only covers signature checks inside Plutus scripts.",
+    "zh": "IOG 的路线图（工作草案）的目标：2027 年第四季度以最小模式开放持币人迁移，2028 年 3–4 月钱包原生支持抗量子，2029 年 12 月为迁移最后期限。CIP-0206 只涉及 Plutus 脚本验签。",
+    "source_url": "https://github.com/input-output-hk/cardano-pq-explorations/blob/7be03f9e5f132967e2122a25c0f25ed5d2d1a440/reports/pdf/D3.1-cardano-pq-roadmap.pdf",
     "grade": "primary",
-    "date": "2026-12-08",
+    "date": "2026-12-11",
     "source_label": {
-     "en": "GitHub · cardano-foundation/CIPs · CIP-0206/README.md",
-     "zh": "GitHub · cardano-foundation/CIPs · CIP-0206/README.md"
+     "en": "GitHub · input-output-hk/cardano-pq-explorations · D3.1 roadmap (PDF)",
+     "zh": "GitHub · input-output-hk/cardano-pq-explorations · D3.1 路线图（PDF）"
     }
    },
    "sig_sets": [
@@ -12365,7 +12381,8 @@
    },
    "pq_tool": {
     "name": "near-cli-rs",
-    "url": "https://github.com/near/near-cli-rs/releases/tag/v0.28.0"
+    "url": "https://github.com/near/near-cli-rs/releases/tag/v0.28.0",
+    "use": "command"
    },
    "basis_cite": {
     "url": "https://explorer.near.org/blocks/6ozJyUy6ajdcSKtUSswL3mJU3NvyzP9ZPo8ufqTagNFt",
@@ -14732,7 +14749,8 @@
    "pq_tool": {
     "name": "Sui TypeScript SDK: ML-DSA-65 keypair (keypairs/mldsa65)",
     "zh": "Sui TypeScript SDK：ML-DSA-65 密钥对（keypairs/mldsa65）",
-    "url": "https://github.com/MystenLabs/ts-sdks/tree/9aaaf7e1801b4160bf1231f127785de495895851/packages/sui/src/keypairs/mldsa65"
+    "url": "https://github.com/MystenLabs/ts-sdks/tree/9aaaf7e1801b4160bf1231f127785de495895851/packages/sui/src/keypairs/mldsa65",
+    "use": "command"
    },
    "sig_sets": [
     {
@@ -15300,13 +15318,13 @@
     "zh": "拜占庭容错（BFT） · Global Synchronizer"
    },
    "holder_can_use_today": {
-    "en": "Not confirmed on the public network. An upgrade enabling ML-DSA-65 was scheduled for 19 Dec 2026; with it, a holder who keeps their own key can choose ML-DSA-65 through developer tools. Ed25519 stays the default.",
-    "zh": "公共网络上尚未得到确认。启用 ML-DSA-65 的升级排在 2026-12-19；启用后，自持密钥的持有人可用开发者工具选择 ML-DSA-65。默认仍是 Ed25519。"
+    "en": "Not confirmed on the public network. The Super Validators approved an upgrade enabling ML-DSA-65 for 19 Dec 2026, and Canton Network says it is available. With it, a holder who keeps their own key can choose ML-DSA-65 through developer tools. Ed25519 stays the default.",
+    "zh": "公共网络上尚未得到确认。超级验证者投票通过，把启用 ML-DSA-65 的升级排在 2026-12-19；Canton Network 称已可使用。启用后，自持密钥的持有人可用开发者工具选择 ML-DSA-65。默认仍是 Ed25519。"
    },
    "agility": "fork",
    "note": {
-    "en": "ML-DSA-65 is a choice, not the default: external parties can sign with it and node operators rotate their own keys. The official Wallet Gateway had open tasks for ML-DSA on 22 Dec 2026. The network's data interfaces refused our requests, so we could not read the parameters after the upgrade.",
-    "zh": "ML-DSA-65 是可选项，不是默认：外部参与方可以用它签名，节点运营者自行轮换密钥。2026-12-22 时官方 Wallet Gateway 的 ML-DSA 任务仍未完成。网络的数据接口拒绝了我们的请求，升级后的参数没有读到。"
+    "en": "ML-DSA-65 is a choice, not the default: external parties can sign with it and node operators rotate their own keys. The official Wallet Gateway had open tasks for ML-DSA on 22 Dec 2026. The open network data we could read shows the approved schedule, not whether the upgrade ran.",
+    "zh": "ML-DSA-65 是可选项，不是默认：外部参与方可以用它签名，节点运营者自行轮换密钥。2026-12-22 时官方 Wallet Gateway 的 ML-DSA 任务仍未完成。我们能读到的公开网络数据只有投票通过的排期，看不出升级是否已经完成。"
    },
    "four": {
     "today": {
@@ -15314,8 +15332,8 @@
      "zh": "公共网络上尚未得到确认。持有 CC 的参与方用椭圆曲线密钥签名（默认 Ed25519）；从 3.7.7 起，外部参与方可用 ML-DSA-65 签名。"
     },
     "watch": {
-     "en": "ML-DSA-65 is not the default scheme. The activation dates are the Foundation's schedule, not confirmed by us, and shown without a rating.",
-     "zh": "ML-DSA-65 不是默认方案。激活日期是基金会的排期，我们尚未核实，只展示、不评级。"
+     "en": "ML-DSA-65 is not the default scheme. The validators approved the MainNet upgrade for 19 Dec 2026; we have not confirmed that it ran, and show it without a rating.",
+     "zh": "ML-DSA-65 不是默认方案。验证者投票通过的主网升级排在 2026-12-19；是否完成我们尚未确认，只展示、不评级。"
     },
     "can": {
      "en": "Node operators can use ML-DSA-65 in 3.7.7 deployments. CC holders have nothing to switch on until it is active on the public network.",
@@ -15327,17 +15345,17 @@
     }
    },
    "stage_basis": {
-    "en": "Canton 3.7.7 ships ML-DSA-65 and MainNet scheduled the upgrade that enables it for 19 Dec 2026; we have no reading of the network after that upgrade.",
-    "zh": "Canton 3.7.7 提供 ML-DSA-65，主网把启用它的升级排在 2026-12-19；升级之后的网络状态我们没有读到。"
+    "en": "Canton 3.7.7 ships ML-DSA-65, and the Super Validators approved the MainNet upgrade that enables it for 19 Dec 2026; we have no reading of the network after that upgrade.",
+    "zh": "Canton 3.7.7 提供 ML-DSA-65，超级验证者投票通过，把主网启用它的升级排在 2026-12-19；升级之后的网络状态我们没有读到。"
    },
    "latest_step": {
-    "date": "2026-12-15",
-    "text": "Silence Laboratories published a demonstration of threshold ML-DSA-65 signing on a Canton test network; we did not confirm the DevNet or TestNet activations the Foundation scheduled for 14 and 15 Dec.",
-    "zh": "Silence Laboratories 发布了在 Canton 测试网上用门限 ML-DSA-65 签名的演示；基金会排在 12 月 14 日和 15 日的 DevNet、TestNet 激活，我们没有核实。",
+    "date": "2026-12-19",
+    "text": "Canton Network says post-quantum signing is available on MainNet (its own post, quoted by The Block); we have no reading from the network yet.",
+    "zh": "Canton Network 称主网已可使用抗量子签名（它自己的帖子，由 The Block 引用）；我们还没有从网络上读到。",
     "pq": "core",
     "news": {
-     "en": "A third party showed quantum-resistant ML-DSA-65 keys split into shares signing on a Canton test network.",
-     "zh": "第三方展示了拆分成多份的抗量子 ML-DSA-65 密钥在 Canton 测试网上签名。"
+     "en": "Canton Network says quantum-resistant signing is now available on its MainNet; we have not confirmed it.",
+     "zh": "Canton Network 称主网已可使用抗量子签名；我们还没有核实。"
     }
    },
    "milestones": [
@@ -15474,6 +15492,44 @@
       "en": "A third party showed quantum-resistant ML-DSA-65 keys split into shares signing on a Canton test network.",
       "zh": "第三方展示了拆分成多份的抗量子 ML-DSA-65 密钥在 Canton 测试网上签名。"
      }
+    },
+    {
+     "date": "2026-12-18",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "Super Validator vote \"LSU to enable ML-DSA-65 Post Quantum Cryptography\" accepted at 11:00 UTC with 13 votes in favor. It schedules the MainNet upgrade for 19 Dec 2026, 14:00 UTC.",
+     "zh": "超级验证者投票「LSU to enable ML-DSA-65 Post Quantum Cryptography」于 11:00 UTC 通过，13 票赞成。它把主网升级排在 2026-12-19 14:00 UTC。",
+     "status": {
+      "en": "Accepted; we could not confirm that the upgrade ran",
+      "zh": "已通过；升级是否完成我们还没能确认"
+     },
+     "source_url": "https://api.cantonnodes.com/v0/dso",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Canton's validators voted to turn on quantum-resistant ML-DSA-65 signatures on 19 December.",
+      "zh": "Canton 的验证者投票通过，定于 12 月 19 日启用抗量子签名 ML-DSA-65。"
+     }
+    },
+    {
+     "date": "2026-12-19",
+     "type": "research",
+     "grade": "official",
+     "name": "Canton Network's own post, as quoted by The Block: \"Post-quantum signing is now available for production use on Canton MainNet.\" The approved upgrade time was 14:00 UTC that day.",
+     "zh": "Canton Network 自己的帖子，由 The Block 引用，称抗量子签名现已可在 Canton 主网的生产环境使用。投票通过的升级时间是当天 14:00 UTC。",
+     "status": {
+      "en": "Stated by the project; not confirmed by us",
+      "zh": "项目方声明；我们尚未核实"
+     },
+     "source_url": "https://www.theblock.co/news/ecosystems/2026-12-19-canton-network-activates-post-quantum-signatures-456221",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Canton Network says quantum-resistant signing is now available on its MainNet; we have not confirmed it.",
+      "zh": "Canton Network 称主网已可使用抗量子签名；我们还没有核实。"
+     }
     }
    ],
    "unverified": [],
@@ -15484,7 +15540,8 @@
     "Canton release notes v3.7.0 and v3.6.3: no PQ mention",
     "forum.canton.network: 'DA Position on Post-Quantum Cryptography' (2025-04-14, update 2026-08-26)",
     "Global Synchronizer Scan API (sv-1 on sync.global and digitalasset.com): 403 for unauthenticated requests",
-    "2026-12-16: Canton Foundation schedule page, 3.7.7 release notes (ML-DSA-65 no longer experimental, not the default) and the Silence Laboratories blog of 2026-12-15 read; no confirmation of the DevNet and TestNet activations was found"
+    "2026-12-16: Canton Foundation schedule page, 3.7.7 release notes (ML-DSA-65 no longer experimental, not the default) and the Silence Laboratories blog of 2026-12-15 read; no confirmation of the DevNet and TestNet activations was found",
+    "2026-12-22: open Scan API (POST api.cantonnodes.com/v0/admin/sv/voteresults, GET /v0/dso): the vote \"LSU to enable ML-DSA-65 Post Quantum Cryptography\" accepted 2026-12-18 11:00 UTC, 13 in favor; upgrade time 2026-12-19 14:00 UTC, protocol version 37. No reading of the network after the upgrade. The Foundation's site and forum were read: only the schedule. The Block (2026-12-19) quotes Canton Network's own post that it is available on MainNet. The Block (2026-12-19) quotes Canton Network's own post that it is available on MainNet"
    ],
    "sources": [
     "https://forum.canton.network/t/da-position-on-post-quantum-cryptography/7877",
@@ -15493,7 +15550,9 @@
     "https://github.com/canton-foundation/cips",
     "https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-7-7",
     "https://canton.foundation/accelerating-canton-networks-post-quantum-roadmap-ml-dsa-activation-in-december-2026/",
-    "https://www.silencelaboratories.com/blog/how-canton-is-preparing-for-a-post-quantum-future"
+    "https://www.silencelaboratories.com/blog/how-canton-is-preparing-for-a-post-quantum-future",
+    "https://api.cantonnodes.com/v0/dso",
+    "https://www.theblock.co/news/ecosystems/2026-12-19-canton-network-activates-post-quantum-signatures-456221"
    ],
    "network": {
     "probe": null,
@@ -15625,6 +15684,18 @@
    "agility_note": {
     "en": "Needs a synchronizer upgrade that requires nodes to support it; planned for 2026-12-19.",
     "zh": "需通过同步器升级，要求各节点支持；计划 2026-12-19。"
+   },
+   "algo_label": {
+    "en": "ML-DSA-65 (reported live; not confirmed by us)",
+    "zh": "ML-DSA-65（项目称已上线，我们未核实）"
+   },
+   "status_note": {
+    "en": "Reported live; not confirmed by us",
+    "zh": "项目称已上线，我们未核实"
+   },
+   "avail_note": {
+    "en": "Not confirmed by us",
+    "zh": "我们尚未核实"
    }
   },
   {
@@ -15642,8 +15713,8 @@
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "algo": {
-    "en": "Account level (opt-in): ML-DSA-65 and original Falcon-512/1024. Validator level (live): block and finality signatures use ML-DSA-44. Classical Sr25519/Ed25519 stay the default for accounts.",
-    "zh": "账户层（可选）：ML-DSA-65 和原版 Falcon-512/1024。验证者层（已上线）：区块与终局投票签名用 ML-DSA-44。账户默认仍是 Sr25519/Ed25519。"
+    "en": "Account level (opt-in): ML-DSA-65 and original Falcon-512/1024. Validator level: block and finality signatures use ML-DSA-44, per the project's docs; the block signature is also read by us. Classical Sr25519/Ed25519 stay the default for accounts.",
+    "zh": "账户层（可选）：ML-DSA-65 和原版 Falcon-512/1024。验证者层：据项目文档，区块与终局投票签名用 ML-DSA-44；其中区块签名我们已读到。账户默认仍是 Sr25519/Ed25519。"
    },
    "algo_chips": [
     "fips204",
@@ -15681,8 +15752,8 @@
     }
    },
    "stage_basis": {
-    "en": "Since runtime 488, holders can opt in to ML-DSA-65 or Falcon accounts on mainnet, while Sr25519 and Ed25519 stay the default; validators already sign blocks with ML-DSA-44.",
-    "zh": "自运行时版本 488 起，持币人可以在主网上选用 ML-DSA-65 或 Falcon 账户，默认仍是 Sr25519 和 Ed25519；验证者已用 ML-DSA-44 签区块。"
+    "en": "Since runtime 488, holders can opt in to ML-DSA-65 or Falcon accounts on mainnet; classical keys stay the default. Validators sign blocks with ML-DSA-44, per the project's docs.",
+    "zh": "自运行时版本 488 起，持币人可以在主网上选用 ML-DSA-65 或 Falcon 账户，默认仍是传统密钥；据项目文档，验证者用 ML-DSA-44 签区块。"
    },
    "pq_mainnet_since": {
     "date": "2026-11-11",
@@ -15810,12 +15881,13 @@
      "name": "The post-quantum guide in the subtensor repository (PR #3505, merged 2026-12-18) states that since 17 December 2026 the nodes that produce and finalize Bittensor blocks sign them with ML-DSA-44. Wallets stay classical by default; an emergency brake and `btcli wallet migrate --zk` are the fallback.",
      "zh": "subtensor 代码库里的抗量子指南（PR #3505，2026-12-18 合并）写明：自 2026-12-17 起，Bittensor 出块和最终确认的节点用 ML-DSA-44 签名区块。钱包默认仍是传统签名；紧急刹车和 `btcli wallet migrate --zk` 是后备。",
      "status": {
-      "en": "Stated in the project's docs; block signatures not read by us",
-      "zh": "项目文档所述；区块签名未经我们读取"
+      "en": "Stated in the project's docs; we read the signature on block 9,780,475 (22 Dec 2026); finality votes not read by us",
+      "zh": "项目文档写明；我们读到第 9,780,475 个区块（2026-12-22）的签名；终局投票没有读"
      },
      "source_url": "https://github.com/RaoFoundation/subtensor/pull/3505",
      "extra_sources": [
-      "https://github.com/RaoFoundation/subtensor/blob/main/docs/guides/post-quantum.mdx"
+      "https://github.com/RaoFoundation/subtensor/blob/main/docs/guides/post-quantum.mdx",
+      "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9780475"
      ],
      "verified": true,
      "news": {
@@ -15936,7 +16008,8 @@
     "Mainnet RPC state_getRuntimeVersion (spec 497) and state_getStorage AdminUtils.HashedAccountsEnabled (0x01)",
     "Releases list: v488 (2026-11-05) notes",
     "opentensor/btcli releases (latest listed v9.23.1, 2026-06-25, predates the feature; wallet CLI version that ships it not checked)",
-    "2026-12-16: RaoFoundation/subtensor releases v498 to v507 and pull requests #3389, #3391 and #3397 (merged); mainnet read over the public RPC at block 9,735,000: runtime node-subtensor v507, calls bind_with_commitment and bind_with_ec_signature present, EcFrozen unset, no entries in PqKeys.PqKeyOf or PqKeys.PqCommitmentOf; the consensus-key switch for 17 Dec is in no repository text we read"
+    "2026-12-16: RaoFoundation/subtensor releases v498 to v507 and pull requests #3389, #3391 and #3397 (merged); mainnet read over the public RPC at block 9,735,000: runtime node-subtensor v507, calls bind_with_commitment and bind_with_ec_signature present, EcFrozen unset, no entries in PqKeys.PqKeyOf or PqKeys.PqCommitmentOf; the consensus-key switch for 17 Dec is in no repository text we read",
+    "2026-12-22: chain_getBlock on the public node (entrypoint-finney.opentensor.ai), finalized block 9,780,475 (0xe7f17cba3d42fc50bad0526145cd0c22c6da1ff3c2ffb9eaa127d0c4beebb6f2): its aura seal carries scheme tag 2 (MlDsa44 in primitives/pq-consensus) and a 2,420-byte signature. The signature itself was not verified, and no finality justification was returned"
    ],
    "sources": [
     "https://github.com/RaoFoundation/subtensor/pull/3220",
@@ -16010,7 +16083,8 @@
    ],
    "pq_tool": {
     "name": "btcli",
-    "url": "https://github.com/RaoFoundation/subtensor/blob/b6a81d144078eac18bd25c3af7cb31579bb670f3/sdk/python/bittensor/cli/commands/wallet.py#L86-L88"
+    "url": "https://github.com/RaoFoundation/subtensor/blob/b6a81d144078eac18bd25c3af7cb31579bb670f3/sdk/python/bittensor/cli/commands/wallet.py#L86-L88",
+    "use": "command"
    },
    "basis_cite": {
     "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v488",
@@ -20069,8 +20143,8 @@
     "zh": "AIP-22 E 阶段（第 31,992,200 个区块）：共识消息不再带 ECDSA 签名（验证者层）。",
     "pq": "core",
     "news": {
-     "en": "Aere Network's validators stopped using ECDSA in their messages and use quantum-resistant Falcon-512 seals.",
-     "zh": "Aere Network 的验证者消息不再用 ECDSA，改用抗量子 Falcon-512 封印。"
+     "en": "Aere Network says its validators stopped using ECDSA in their messages and use quantum-resistant Falcon-512 seals; not checkable on chain.",
+     "zh": "Aere Network 称其验证者消息不再用 ECDSA，改用抗量子 Falcon-512 封印；无法从链上核对。"
     }
    },
    "milestones": [
@@ -21053,8 +21127,8 @@
     "zh": "主网上一笔 Dilithium3 签名、转移 1,000 QAU 的交易（区块 535,877，链 ID 1668），2026-12-17 从项目的 RPC 和浏览器读取。",
     "pq": "core",
     "news": {
-     "en": "Quantaureum's mainnet showed its first transactions signed with quantum-resistant Dilithium3.",
-     "zh": "Quantaureum 主网出现了首批用抗量子 Dilithium3 签名的交易。"
+     "en": "Quantaureum's mainnet showed transactions signed with quantum-resistant Dilithium3.",
+     "zh": "Quantaureum 主网出现了用抗量子 Dilithium3 签名的交易。"
     }
    },
    "milestones": [
@@ -22475,7 +22549,8 @@
    },
    "pq_tool": {
     "name": "Aptos TypeScript SDK 8.0 (SLH-DSA-SHA2-128s)",
-    "url": "https://github.com/aptos-labs/aptos-ts-sdk/releases/tag/ts-sdk-v8.0.0"
+    "url": "https://github.com/aptos-labs/aptos-ts-sdk/releases/tag/ts-sdk-v8.0.0",
+    "use": "sdk"
    }
   },
   {
@@ -23637,8 +23712,8 @@
    "stage": 2,
    "stage_label": "Proposal",
    "stage_basis": {
-    "en": "SIP-5 \"Post-Quantum Authorization for EVM Accounts and Validators\" (ML-DSA-44) is Final in the official SIP repository; its validator code is in open pull requests to sei-chain, none merged.",
-    "zh": "SIP-5「EVM 账户和验证者的抗量子授权」（ML-DSA-44）在官方 SIP 库中已定为终稿；验证者部分的代码还在 sei-chain 未合并的 PR 中。"
+    "en": "SIP-5 (ML-DSA-44) is Final in the official SIP repository; none of its code is merged in sei-chain.",
+    "zh": "SIP-5（ML-DSA-44）已在官方 SIP 库定为终稿；相关代码都未合并。"
    },
    "algo": {
     "en": "SIP-5 (Final) specifies ML-DSA-44 (standard parameters) for EVM account authorization and validator consensus keys; SLH-DSA-SHA2-192s/192f are inactive pre-registration only, and classical signatures stay valid until a governance cutoff",
@@ -23652,8 +23727,8 @@
     "zh": "委托权益证明（DPoS）· Twin Turbo"
    },
    "holder_can_use_today": {
-    "en": "Not yet: SIP-5 is Final, but its validator code is still in open pull requests and there is no account code.",
-    "zh": "目前不能：SIP-5 已定为终稿，但验证者代码还在未合并的 PR 中，账户部分还没有代码。"
+    "en": "Not yet: SIP-5 is Final, but none of its code is merged.",
+    "zh": "目前不能：SIP-5 已定为终稿，但代码都还没合并。"
    },
    "agility": "fork",
    "note": {
@@ -23662,8 +23737,8 @@
    },
    "four": {
     "today": {
-     "en": "Not yet: SIP-5 is Final, but its validator code is still in open pull requests and there is no account code.",
-     "zh": "目前不能：SIP-5 已定为终稿，但验证者代码还在未合并的 PR 中，账户部分还没有代码。"
+     "en": "Not yet: SIP-5 is Final, but none of its code is merged.",
+     "zh": "目前不能：SIP-5 已定为终稿，但代码都还没合并。"
     },
     "watch": {
      "en": "SIP-5 alone does not make Sei quantum-resistant: bridges, oracles, governance and more migrate separately.",
@@ -23792,8 +23867,8 @@
      ],
      "verified": true,
      "news": {
-      "en": "Sei marked its quantum-resistant accounts proposal (SIP-5) as Final; no code is merged yet.",
-      "zh": "Sei 把抗量子账户提案（SIP-5）定为终稿；还没有合并的代码。"
+      "en": "Sei finalized its quantum-resistant accounts proposal (SIP-5); no code is merged yet.",
+      "zh": "Sei 的抗量子账户提案（SIP-5）定稿；代码还没合并。"
      },
      "pq": "core",
      "checked": false
@@ -28927,7 +29002,8 @@
    },
    "pq_tool": {
     "name": "qbitx-cli getnewaddress \"\" pq",
-    "url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/README.md#L218-L224"
+    "url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/README.md#L218-L224",
+    "use": "command"
    },
    "algo_note": {
     "en": "A SHA256d proof-of-work chain derived from Bitcoin Core. From block 230,000 (2026-09-24) the check runs on native post-quantum witness outputs (src/script/interpreter.cpp, SCRIPT_VERIFY_PQ_WITNESS); the wallet's default address type is the classical bech32 one.",
@@ -29211,8 +29287,8 @@
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "stage_basis": {
-    "en": "Since the v32 upgrade on 2026-10-28, mainnet accepts ML-DSA-65 account keys (still so on v35), verified by node code, while secp256k1 stays the default, so holders opt in.",
-    "zh": "2026-10-28 的 v32 升级之后，主网接受 ML-DSA-65 账户密钥（现行 v35 仍接受），由节点代码验证；默认仍是 secp256k1，持币人可自选。"
+    "en": "Since the v32 upgrade on 2026-10-28, mainnet accepts ML-DSA-65 account keys, verified by node code, while secp256k1 stays the default, so holders opt in.",
+    "zh": "2026-10-28 的 v32 升级之后，主网接受 ML-DSA-65 账户密钥，由节点代码验证；默认仍是 secp256k1，持币人可自选。"
    },
    "pq_mainnet_since": {
     "date": "2026-10-28",
@@ -29323,8 +29399,8 @@
      "date": "2026-12-18",
      "type": "code",
      "grade": "primary",
-     "name": "Release v35.0.1 and governance proposal 70: the v35 upgrade is set for height 27,328,000 and adds ML-DSA-65 login verification for JWK audiences. Account signatures are unchanged. Mainnet then still ran v34.0.0-sec; the proposal was in voting.",
-     "zh": "v35.0.1 发布，治理提案 70 把 v35 升级定在高度 27,328,000，为 JWK 受众加入 ML-DSA-65 登录验签。账户签名不变。当时主网仍运行 v34.0.0-sec；提案还在投票。",
+     "name": "Release v35.0.1 and governance proposal 70: the v35 upgrade is set for height 27,328,000 and adds ML-DSA-65 login verification for JWK audiences. Mainnet then still ran v34.0.0-sec; the proposal was in voting.",
+     "zh": "v35.0.1 发布，治理提案 70 把 v35 升级定在高度 27,328,000，为 JWK 受众加入 ML-DSA-65 登录验签。当时主网仍运行 v34.0.0-sec；提案还在投票。",
      "status": {
       "en": "Released; applied on mainnet on 22 Dec 2026",
       "zh": "已发布；2026-12-22 已在主网生效"
@@ -29337,8 +29413,8 @@
      ],
      "pq": "core",
      "news": {
-      "en": "Verona put an upgrade to a vote that adds quantum-resistant ML-DSA-65 login checks; account signatures unchanged.",
-      "zh": "Verona 把加入抗量子 ML-DSA-65 登录验证的升级提交表决；账户签名不变。"
+      "en": "Verona put an upgrade to a vote that adds quantum-resistant ML-DSA-65 login checks.",
+      "zh": "Verona 把加入抗量子 ML-DSA-65 登录验证的升级提交表决。"
      }
     },
     {
@@ -29437,8 +29513,8 @@
     }
    ],
    "algo_note": {
-    "en": "Mainnet applied the v34 upgrade at height 26,271,000 (1 Dec 2026, 13:57 UTC); its node reports Cosmos SDK v0.55.2-rc1-xion.1. The public v34.0.0 release builds on burnt-labs/cosmos-sdk v0.55.2-xion.1, whose signature check (x/auth/ante/sigverify.go) still verifies ML-DSA-65, and the chain's auth parameters still include sig_verify_cost_mldsa65 = 750. The v32 upgrade, which turned ML-DSA-65 on, applied at height 24,718,000. On 22 Dec 2026 mainnet applied v35 at height 27,328,000; its node reports v35.0.1 and the auth parameters still include sig_verify_cost_mldsa65 = 750.",
-    "zh": "主网在高度 26,271,000（2026-12-01 13:57 UTC）应用 v34 升级；节点报告的 Cosmos SDK 版本为 v0.55.2-rc1-xion.1。公开的 v34.0.0 版本基于 burnt-labs/cosmos-sdk v0.55.2-xion.1，其签名检查（x/auth/ante/sigverify.go）仍验证 ML-DSA-65，链上 auth 参数里也仍有 sig_verify_cost_mldsa65 = 750。开启 ML-DSA-65 的 v32 升级在高度 24,718,000 生效。2026-12-22 主网在高度 27,328,000 应用 v35；节点报告 v35.0.1，auth 参数里仍有 sig_verify_cost_mldsa65 = 750。"
+    "en": "Mainnet applied the v34 upgrade at height 26,271,000 (1 Dec 2026, 13:57 UTC); its node reports Cosmos SDK v0.55.2-rc1-xion.1. The public v34.0.0 release builds on burnt-labs/cosmos-sdk v0.55.2-xion.1, whose signature check (x/auth/ante/sigverify.go) still verifies ML-DSA-65, and the chain's auth parameters still include sig_verify_cost_mldsa65 = 750. The v32 upgrade, which turned ML-DSA-65 on, applied at height 24,718,000. v35, applied on 22 Dec 2026, keeps that parameter; the node now reports v35.0.1.",
+    "zh": "主网在高度 26,271,000（2026-12-01 13:57 UTC）应用 v34 升级；节点报告的 Cosmos SDK 版本为 v0.55.2-rc1-xion.1。公开的 v34.0.0 版本基于 burnt-labs/cosmos-sdk v0.55.2-xion.1，其签名检查（x/auth/ante/sigverify.go）仍验证 ML-DSA-65，链上 auth 参数里也仍有 sig_verify_cost_mldsa65 = 750。开启 ML-DSA-65 的 v32 升级在高度 24,718,000 生效。2026-12-22 应用的 v35 保留了这一参数；节点现报告 v35.0.1。"
    },
    "basis_cite": {
     "url": "https://github.com/burnt-labs/xion/releases/tag/v32.0.0",
