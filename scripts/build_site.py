@@ -3472,6 +3472,7 @@ def main():
             d['up'] = S.up_of(views)
         if d['page'] == 'make':  # the plain line of each chain's share text, for the image maker only (not on the home page)
             d['sl'] = {v['id']: ln for v in views if (ln := S.line_of(v, lang))}
+            d['bk'] = {v['id']: y for v in views if (y := S.broken_genesis_year(v))}  # a genesis set with a published break (share.py post_of)
             d['nw'] = {v['id']: nw for v in views if (nw := S.fresh_of(v, asof))}  # the freshest news of each chain, for the image maker's texts
         elif d['page'] in ('home', 'compare'):  # the share text of a list or a comparison leads with the newest news among them: the page's own language only
             d['nw'] = {v['id']: {'d': nw['d'], lang: nw[lang]} for v in views if (nw := S.fresh_of(v, asof))}

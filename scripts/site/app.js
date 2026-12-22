@@ -84,7 +84,11 @@ const zhKeep = (h) => window.PQ.lang !== "zh" ? h : h.split(ZH_KEEP_SKIP).map((x
     .replace(/([^\s\u2060<>"&;]{1,2})\u2060([」』）])/g, '<span class="nb-w">$1$2</span>') /* only its last two letters: a whole long word held in one piece ran past a phone at large text */
     /* a range of two such dates stays one piece: WebKit breaks after the 「至」 when the second date is a span of its own */
     .replace(/<span class="nb-w">([\d-]+)<\/span> 至 <span class="nb-w">([\d-]+)<\/span>/g, '<span class="nb-w">$1\u00a0至\u00a0$2</span>')
-    .replace(new RegExp(`([\\d%]) (?=[${ZH_CJK}])`, "g"), "$1\u00a0").replace(new RegExp(`([${ZH_CJK}]) (?=\\d)`, "g"), "$1\u00a0").replace(/ ·(?= )/g, "\u00a0·")).join("")
+    .replace(new RegExp(`([\\d%]) (?=[${ZH_CJK}])`, "g"), "$1\u00a0").replace(new RegExp(`([${ZH_CJK}]) (?=\\d)`, "g"), "$1\u00a0").replace(/ ·(?= )/g, "\u00a0·")
+    /* then a number touching a Chinese word, or followed by a comma and a word ("274，没有"), stays on one line with that word: WebKit
+       broke after the comma, which takes no width at a line end, so the line read "274" and the next began 「没」 (0.7.29); it runs
+       after the no-break spaces above, so it never takes the character one of them holds */
+    .replace(new RegExp(`([${ZH_CJK}])?(\\d+(?:[,.]\\d+)*%?)([，、；：]?[${ZH_CJK}])?`, "g"), (m, l, n, r) => l || r ? `<span class="nb-w">${m}</span>` : m)).join("")
   .replace(new RegExp(`([\\d%])(</(?:a|b|strong|span|em)>) (?=[${ZH_CJK}])`, "g"), "$1$2\u00a0")
   .replace(new RegExp(`([${ZH_CJK}]) (<(?:a|b|strong|span|em)\\b[^>]*>\\d)`, "g"), "$1\u00a0$2")).join("")
   /* the same at the edge of a code element (its inside is left as it is): 写成 <code>1 / 3 / 5</code> */
@@ -6459,7 +6463,7 @@ const mini = (c) => c.card ? { id: c.id, n: name(c), s: c.stage, u: c.card.u, x:
 /* a chain's facts for its share text: mini plus ticker, group, restart and its plain line (D.sl, built for this page only) */
 /* the freshest change among some chains (D.nw, made on the make page only; the same tie rule as share.py latest_of: the later day, then the smaller id) */
 const ltOf = (cs) => { let b = null; for (const c of cs) { const w = D.nw && D.nw[c.id]; if (w && (!b || w.d > b.d || (w.d === b.d && c.id < b.id))) b = { ...w, n: name(c), id: c.id }; } if (b) delete b.id; return b ? { lt: b } : {}; };
-const postMini = (c) => { const m = mini(c); return m ? { ...m, g: c.category, ...(c.ticker ? { k: c.ticker } : {}), ...(D.sl && D.sl[c.id] ? { v: D.sl[c.id] } : {}), ...(D.nw && D.nw[c.id] ? { nw: D.nw[c.id] } : {}), ...(c.since && c.since.basis === "relaunch" ? { rl: 1 } : {}) } : m; };
+const postMini = (c) => { const m = mini(c); return m ? { ...m, g: c.category, ...(c.ticker ? { k: c.ticker } : {}), ...(D.sl && D.sl[c.id] ? { v: D.sl[c.id] } : {}), ...(D.bk && D.bk[c.id] ? { bk: D.bk[c.id] } : {}), ...(D.nw && D.nw[c.id] ? { nw: D.nw[c.id] } : {}), ...(c.since && c.since.basis === "relaunch" ? { rl: 1 } : {}) } : m; };
 const dzFacts = (n, g, ch) => PQSay.desFacts(n, g, ch);
 /* 0.7.25: a list (a /view/ page or the table shared with filters) carries no "newest news" line: that line goes only where the page is
    about it (the home page, the milestones, the updates), as scripts/share.py has it; the image maker's own pick of chains keeps it */
@@ -6531,7 +6535,7 @@ function mkFacts(st) {
   const home = { t: "home", n: t20.length, can: t20.filter((c) => c.stage >= 4).map(mini), ids: ids(t20), ...ltOf(D.chains) };
   if (st.k === "chain") return { t: "chain", c: postMini(by(st.c[0])), ...(D.up ? { up: D.up } : {}) };
   if (st.k === "compare") return { t: "cmp", cs: st.c.map(by).map(mini), ...ltOf(st.c.map(by)) };
-  if (st.k === "flash") { const f = mkFlash().find((x) => x.slug === st.e); return { t: "news", k: f.kind, d: f.date, from: f.from, to: f.to, type: f.type, c: postMini(by(f.id)), tx: { en: f.en, zh: f.zh }, ...(D.up ? { up: D.up } : {}) }; }
+  if (st.k === "flash") { const f = mkFlash().find((x) => x.slug === st.e); return { t: "news", k: f.kind, d: f.date, from: f.from, to: f.to, type: f.type, c: postMini(by(f.id)), tx: { en: f.en, zh: f.zh }, ...(f.news ? { nw: { d: f.date, en: f.news.en, zh: f.news.zh } } : {}), ...(D.up ? { up: D.up } : {}) }; }
   if (st.k === "gov") { const ms = D.gov.find((g) => g.id === "us-nist").ms, y = (k) => Math.max(...ms.filter((m) => m.kind === k).map((m) => m.year)); return { t: "of", y0: y("deprecated"), y: y("disallow"), ...(D.up ? { up: D.up } : {}) }; }
   if (st.k === "designer") { const d = mkDz().find((x) => x[2] === st.p); return dzFacts(d[0], d[3], d[4].length); }
   if (st.k === "attention") return attFacts(st.r, st.i);

@@ -223,7 +223,7 @@
  },
  "verona": {
   "stage": 4,
-  "en": "Accounts can use a quantum-resistant key. Ordinary keys stay the default, and Ledger supports only those.",
+  "en": "Accounts can use a quantum-resistant key. Ledger supports only ordinary keys, the default.",
   "zh": "升级后账户可以用抗量子密钥，普通密钥仍是默认；Ledger 硬件钱包目前只支持普通密钥。",
   "src": "hold.today, hold.signal"
  },
