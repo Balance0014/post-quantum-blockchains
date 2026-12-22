@@ -4,8 +4,8 @@
  "version": "0.7.29",
  "about": "Facts changed in data on 2026-12-21, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Written by hand, not by the patrol.",
  "title": {
-  "en": "Sei's SIP-5 passes an on-chain vote; BNB precompiles live on the testnet",
-  "zh": "Sei 的 SIP-5 通过链上投票；BNB 预编译在测试网生效"
+  "en": "Litecoin publishes a post-quantum plan; Sei's SIP-5 passes an on-chain vote",
+  "zh": "莱特币发布抗量子计划；Sei 的 SIP-5 通过链上投票"
  },
  "chains": [
   {
@@ -19,6 +19,11 @@
      "field": "timeline",
      "en": "Added the 20 Dec 2026 row: text proposal 132 for SIP-5 passed with no votes against. The SIP file is still Draft and no code is in sei-chain, so the stage stays 2.",
      "zh": "补上 2026-12-20 一行：SIP-5 的文本提案 132 获通过，无反对票。SIP 文件仍是草案，sei-chain 里还没有代码，阶段仍为 2。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 16 Dec 2026 row: SIP-5 was expanded to ML-DSA-44 validator keys and optional SLH-DSA backup keys (pull request #22).",
+     "zh": "补上 2026-12-16 一行：SIP-5 扩充为验证者 ML-DSA-44 密钥和可选的 SLH-DSA 备用密钥（PR #22）。"
     },
     {
      "field": "latest",
@@ -110,6 +115,96 @@
      "field": "latest",
      "en": "Now 17 Dec 2026.",
      "zh": "现为 2026-12-17。"
+    }
+   ]
+  },
+  {
+   "chain": "litecoin",
+   "short": {
+    "en": "Developers publish a post-quantum plan; stage 0 to 1",
+    "zh": "开发者发布抗量子计划；阶段 0 升到 1"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Raised from 0 to 1: on 21 Dec 2026 David Burkett published \"Post-Quantum Plan for Litecoin\" and the official Litecoin account shared it as the developers' plan. No LIP and no released code yet.",
+     "zh": "由 0 升到 1：2026-12-21 David Burkett 发布《莱特币抗量子计划》，莱特币官方账号将其作为开发者的计划转发。目前没有 LIP，也没有发布代码。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 12 Dec 2026 row (an outside contributor's test-only proposal; it does not raise the stage) and the 21 Dec 2026 row.",
+     "zh": "补上 2026-12-12 一行（外部贡献者只用于测试的提案，不提高阶段）和 2026-12-21 一行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 21 Dec 2026.",
+     "zh": "现为 2026-12-21。"
+    }
+   ]
+  },
+  {
+   "chain": "hedera",
+   "short": {
+    "en": "Testnet target for ML-DSA-87 keys restated",
+    "zh": "重申 ML-DSA-87 密钥上测试网的目标"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 21 Dec 2026 row: the official account restated the Q1 2027 testnet target; HIP-1594 to 1596 are open and none is merged.",
+     "zh": "补上 2026-12-21 一行：官方账号重申 2027 年第一季度上测试网的目标；HIP-1594 至 1596 均未合并。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 21 Dec 2026.",
+     "zh": "现为 2026-12-21。"
+    }
+   ]
+  },
+  {
+   "chain": "filecoin",
+   "short": {
+    "en": "Draft FIP for f5 post-quantum addresses",
+    "zh": "f5 抗量子地址的 FIP 草稿"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 17 Dec 2026 row (draft FIP pull request #1339) and the 21 Dec 2026 row (the official plan restated).",
+     "zh": "补上 2026-12-17 一行（FIP 草稿 PR #1339）和 2026-12-21 一行（官方重申计划）。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 21 Dec 2026.",
+     "zh": "现为 2026-12-21。"
+    }
+   ]
+  },
+  {
+   "chain": "aptos",
+   "short": {
+    "en": "Official SDK supports SLH-DSA accounts",
+    "zh": "官方 SDK 支持 SLH-DSA 账户"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added the tool holders can use: the official Aptos TypeScript SDK supports SLH-DSA-SHA2-128s accounts from version 8.0 (released 4 Dec 2026).",
+     "zh": "补上持币人可用的工具：Aptos 官方 TypeScript SDK 从 8.0 版（2026-12-04 发布）起支持 SLH-DSA-SHA2-128s 账户。"
+    }
+   ]
+  },
+  {
+   "chain": "quantus",
+   "short": {
+    "en": "SLH-DSA pull request was already merged",
+    "zh": "SLH-DSA 的 PR 其实已合并"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The \"what to watch\" line still said pull request #746 (SLH-DSA) was not merged; it was merged on 16 Dec 2026 and is not yet in a release.",
+     "zh": "「接下来看什么」一句仍写 PR #746（SLH-DSA）未合并；它已于 2026-12-16 合并，尚未进入正式版本。"
     }
    ]
   }

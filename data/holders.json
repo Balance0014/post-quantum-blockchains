@@ -350,8 +350,8 @@
    "zh": "Quantus 主网每笔转账都用 ML-DSA-87 或 ML-DSA-65 签名，自 2026 年 9 月 9 日上线起即为默认。"
   },
   "signal": {
-   "en": "Watch Quantus node releases; the latest, v1.0.10, includes no runtime upgrade. Pull request #746 proposes SLH-DSA but is not merged.",
-   "zh": "关注 Quantus 的节点新版本；最新的 v1.0.10 不含运行时升级。PR #746 提议加入 SLH-DSA，尚未合并。"
+   "en": "Watch Quantus node releases: SLH-DSA support was merged on 16 Dec 2026 (pull request #746) and is not yet in a release.",
+   "zh": "关注 Quantus 节点新版本：SLH-DSA 支持已于 2026-12-16 合并（PR #746），还没进入正式版本。"
   },
   "action": {
    "en": "Nothing to move: ML-DSA has been the default since launch; the app SDK creates ML-DSA-87 accounts and the command-line wallet creates ML-DSA-65 accounts.",
@@ -436,18 +436,18 @@
  },
  "litecoin": {
   "today": {
-   "en": "Litecoin has no post-quantum signature or migration proposal; MWEB still uses elliptic-curve keys and Schnorr signatures.",
-   "zh": "莱特币没有抗量子签名或迁移提案；MWEB 仍用椭圆曲线密钥和 Schnorr 签名。"
+   "en": "Litecoin has no post-quantum signature or migration tool yet; its developers published a plan on 21 Dec 2026. MWEB still uses elliptic-curve keys and Schnorr signatures.",
+   "zh": "莱特币还没有抗量子签名或迁移工具；开发者 2026-12-21 发布了计划。MWEB 仍用椭圆曲线密钥和 Schnorr 签名。"
   },
   "signal": {
-   "en": "A post-quantum LIP or code from the Litecoin core team; a maintainer said in September 2026 that they are looking into it.",
-   "zh": "莱特币核心团队拿出抗量子 LIP 或代码（维护者 2026 年 9 月表示团队在看这个问题）。"
+   "en": "A LIP or released code for the plan, and which scheme Bitcoin settles on.",
+   "zh": "计划对应的 LIP 或已发布的代码，以及比特币最终选哪种方案。"
   },
   "action": {
-   "en": "There is nothing to switch to on mainnet, so there is no post-quantum step to take now; MWEB does not change that.",
-   "zh": "主网上没有可切换的选项，现在没有需要采取的抗量子步骤；MWEB 也不改变这一点。"
+   "en": "There is nothing to switch to on mainnet, so there is no post-quantum step to take now; the plan says MWEB holders need do nothing.",
+   "zh": "主网上没有可切换的选项，现在没有需要采取的抗量子步骤；计划称 MWEB 持币人无需做任何事。"
   },
-  "stage": 0
+  "stage": 1
  },
  "ethereum-classic": {
   "today": {
@@ -1081,8 +1081,8 @@
  },
  "aptos": {
   "today": {
-   "en": "The protocol allows it on mainnet since 2026-12-21: an account can rotate its key to an SLH-DSA key (feature 107). Whether your wallet offers it, we did not check.",
-   "zh": "自 2026-12-21 起主网协议已支持：账户可把密钥轮换为 SLH-DSA 密钥（功能 107）。你的钱包是否提供，我们没有核对。"
+   "en": "The protocol allows it on mainnet since 2026-12-21: an account can rotate its key to an SLH-DSA key (feature 107), and the official Aptos TypeScript SDK supports this from version 8.0. Whether your wallet offers it, we did not check.",
+   "zh": "自 2026-12-21 起主网协议已支持：账户可把密钥轮换为 SLH-DSA 密钥（功能 107），Aptos 官方 TypeScript SDK 从 8.0 版起支持。你的钱包是否提供，我们没有核对。"
   },
   "signal": {
    "en": "Watch for wallets offering SLH-DSA accounts, and for ML-DSA-44 (flag 133) being switched on.",

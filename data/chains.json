@@ -1967,7 +1967,22 @@
    "agility_note": {
     "en": "Needs a hard fork set by a BEP (BEP-736, Hooke fork).",
     "zh": "需通过 BEP 硬分叉启用（BEP-736，Hooke 分叉）。"
-   }
+   },
+   "checks": [
+    {
+     "date": "2026-12-22",
+     "type": "testnet",
+     "grade": "primary",
+     "nothing_found": false,
+     "name": "Chapel testnet read: a gas estimate for a call to 0x71 and to 0x72 is about 9,000 and 30,000 gas above the 21,000 base (30,354 and 51,396 gas for a one-byte call), while a call to 0x73 costs 21,175. The Hooke precompiles answer on the testnet.",
+     "zh": "读取 Chapel 测试网：对 0x71 和 0x72 的调用估算 gas 分别比 21,000 基础值多约 9,000 和 30,000（一字节调用为 30,354 和 51,396），对 0x73 的调用为 21,175。Hooke 预编译在测试网有响应。",
+     "status": {
+      "en": "Precompiles active on testnet",
+      "zh": "预编译在测试网已启用"
+     },
+     "source_url": "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3"
+    }
+   ]
   },
   {
    "id": "xrp-ledger",
@@ -6207,6 +6222,21 @@
      "en": "Only the project-linked explorer was found; no third-party explorer, pool, audit or CoinGecko-tracked exchange market was found.",
      "zh": "只找到项目方关联的区块浏览器，没有找到第三方浏览器、矿池、审计，也没有 CoinGecko 收录交易所上的交易对。"
     }
+   },
+   "intro": {
+    "en": "Raqcoin is a payments coin that describes itself as an experimental digital currency. Its code is built on the ABCMint codebase, and the chain's first block dates from June 2018.",
+    "zh": "Raqcoin 是一种支付型加密货币，自称“实验性数字货币”。其代码基于 ABCMint 代码库，链的创世区块出现于 2018 年 6 月。"
+   },
+   "intro_sources": [
+    "https://github.com/RAQ-coin/Raqcoin/blob/main/README.md",
+    "https://github.com/abcmint/abcmint/blob/master/README.md",
+    "https://github.com/abcmint/abcmint/blob/50594f47b04b1f0119804eafda9fc9d58ad712cb/src/main.cpp#L2836"
+   ],
+   "recent_work": {
+    "date": "2026-12-05",
+    "en": "In the last 30 days only the project description was updated; no code changes.",
+    "zh": "近 30 天只更新了项目说明，没有代码改动。",
+    "url": "https://github.com/RAQ-coin/Raqcoin/commit/91946b74e96fde5eb6362a153c7c830446c71bb3"
    }
   },
   {
@@ -6387,6 +6417,14 @@
       "zh": "一次性：每次花费都要把找零转到新地址。源自 XMSS 参考代码，编码为 Mochimo 专用格式；是否与 RFC 8391 字节兼容未确认。"
      }
     }
+   ],
+   "intro": {
+    "en": "Mochimo is a payments cryptocurrency whose mainnet launched in June 2018. The project's repository describes it as a cryptocurrency network engine that the community may develop and change.",
+    "zh": "Mochimo 是一种支付型加密货币，主网于 2018 年 6 月上线。项目代码库称其为加密货币网络引擎，并允许社区开发和修改代码。"
+   },
+   "intro_sources": [
+    "https://github.com/mochimodev/mochimo/blob/master/README.md",
+    "https://github.com/mochimodev/mochimo/blob/bbbaceabe5c21b5d8a094cf34c050d28e4ae93f4/CHANGELOG.md"
    ]
   },
   {
@@ -6892,7 +6930,21 @@
       "zh": "QRL 2.0 没有主网日期。SPHINCS+-256s 和 Falcon-1024 只是库代码。"
      }
     }
-   ]
+   ],
+   "intro": {
+    "en": "QRL (Quantum Resistant Ledger) is a blockchain for digital assets, with mainnet launched in June 2018. It is run by the QRL Foundation in Zug, Switzerland. Its QRL 2.0 upgrade is in public testnet.",
+    "zh": "QRL（抗量子账本）是一条数字资产区块链，主网于 2018 年 6 月上线，由瑞士楚格的 QRL 基金会运营。其 QRL 2.0 升级已进入公开测试网。"
+   },
+   "intro_sources": [
+    "https://www.theqrl.org/",
+    "https://github.com/theQRL/QRL/blob/master/README.md"
+   ],
+   "recent_work": {
+    "date": "2026-12-19",
+    "en": "Qrysm, the client for QRL's new chain, merged fixes for validator issues.",
+    "zh": "QRL 新链的 Qrysm 客户端合并了几处验证者相关的修复。",
+    "url": "https://github.com/theQRL/qrysm/commit/dbbc3a312d17babd92c977df6b7ae35c575e2498"
+   }
   },
   {
    "id": "tidecoin",
@@ -7217,6 +7269,19 @@
    "agility_note": {
     "en": "The other schemes need the AuxPoW upgrade to switch on.",
     "zh": "其他方案要等 AuxPoW 升级才能开启。"
+   },
+   "intro": {
+    "en": "Tidecoin (TDC) is a payments coin derived from Bitcoin Core and maintained independently. Its project says the network has run since 27 December 2020, with a 21 million coin cap and no premine.",
+    "zh": "Tidecoin（TDC）是基于比特币核心代码的支付型加密货币，由独立团队维护。项目称网络自 2020 年 12 月 27 日起运行，总量上限约 2,100 万枚，无预挖。"
+   },
+   "intro_sources": [
+    "https://github.com/tidecoin/tidecoin/blob/master/README.md"
+   ],
+   "recent_work": {
+    "date": "2026-12-17",
+    "en": "Released v1.0.1: adds export of PQHD wallet master seeds and fixes two wallet issues.",
+    "zh": "发布 v1.0.1：新增导出 PQHD 钱包主种子，并修复两个钱包问题。",
+    "url": "https://github.com/tidecoin/tidecoin/releases/tag/v1.0.1"
    }
   },
   {
@@ -7448,6 +7513,14 @@
       "zh": "不是 NIST 签名算法，也从未提交给 NIST；定义它的论文未确认。PQRingCT 从创世起使用，其交易自第 340,000 个区块起被拒绝。地址的密钥封装用第三轮的 Kyber768。"
      }
     }
+   ],
+   "intro": {
+    "en": "Abelian is a privacy blockchain: private money for individuals and confidential, auditable assets for companies. Its mainnet has been live since 2022.",
+    "zh": "Abelian 是一条隐私区块链：为个人提供隐私转账，为企业提供保密且可审计的资产。主网自 2022 年起运行。"
+   },
+   "intro_sources": [
+    "https://pqabelian.io",
+    "https://github.com/pqabelian/abec/blob/35799bed12f326b10df8227aa93646c563d79cb7/chaincfg/genesis.go#L5101"
    ]
   },
   {
@@ -7709,7 +7782,22 @@
      },
      "param_tag": "pre"
     }
-   ]
+   ],
+   "intro": {
+    "en": "Cellframe is an open-source platform for building and linking blockchains and services that use post-quantum cryptography. Its official channel announced the Backbone mainnet in July 2023.",
+    "zh": "Cellframe 是一个开源平台，用于搭建和连接使用抗量子加密的区块链与服务。官方频道于 2023 年 7 月宣布 Backbone 主网上线。"
+   },
+   "intro_sources": [
+    "https://cellframe.net/",
+    "https://github.com/demlabs-cellframe/cellframe-sdk/blob/master/README.md",
+    "https://t.me/cellframeworld/488"
+   ],
+   "recent_work": {
+    "date": "2026-12-20",
+    "en": "Released node 5.8-48 and 5.8-49, fixing two kinds of node crashes.",
+    "zh": "发布节点 5.8-48 和 5.8-49，修复两类节点崩溃问题。",
+    "url": "https://github.com/demlabs-cellframe/cellframe-node/commit/0afe9fbcca225c01c7c046218395e93f8fbf714b"
+   }
   },
   {
    "id": "quantumcoin",
@@ -7965,7 +8053,21 @@
      },
      "combo": "and"
     }
-   ]
+   ],
+   "intro": {
+    "en": "QuantumCoin (Q) is a proof-of-stake blockchain forked from go-ethereum that uses NIST post-quantum signatures. Its mainnet genesis was on 31 December 2023.",
+    "zh": "QuantumCoin（Q）是从 go-ethereum 分叉出的权益证明区块链，使用 NIST 抗量子签名。主网创世于 2023 年 12 月 31 日。"
+   },
+   "intro_sources": [
+    "https://github.com/quantumcoinproject/quantum-coin-go/blob/main/README.md",
+    "https://quantumscan.com/block/1/txn/page"
+   ],
+   "recent_work": {
+    "date": "2026-12-13",
+    "en": "Released v2.0.83: switches off the ConsensusMalleabilityV1 rule on mainnet and adds a node port check.",
+    "zh": "发布 v2.0.83：在主网关闭 ConsensusMalleabilityV1 规则，并新增节点端口检查。",
+    "url": "https://github.com/quantumcoinproject/quantum-coin-go/releases/tag/v2.0.83"
+   }
   },
   {
    "id": "neptune-cash",
@@ -8151,7 +8253,22 @@
       "zh": "不是签名算法：用 STARK 证明的锁，设计是项目自己的。"
      }
     }
-   ]
+   ],
+   "intro": {
+    "en": "Neptune Cash is a privacy coin with built-in smart contracts, using zero-knowledge proofs on its own chain. Its mainnet relaunched from a new genesis block on 5 August 2025. The site credits 'Neptune Cash Developers'.",
+    "zh": "Neptune Cash 是带内置智能合约的隐私币，在自己的链上使用零知识证明。主网于 2025 年 8 月 5 日从新的创世区块重新启动。官网署名“Neptune Cash Developers”。"
+   },
+   "intro_sources": [
+    "https://neptune.cash/",
+    "https://github.com/Neptune-Crypto/neptune-core/blob/master/README.md",
+    "https://neptune.cash/articles/critical-vulnerability-disclosure"
+   ],
+   "recent_work": {
+    "date": "2026-12-10",
+    "en": "Released v0.21.0 with node performance fixes and stricter handling of invalid fork blocks.",
+    "zh": "发布 v0.21.0：节点性能修复，并更严格地处理分叉中的无效区块。",
+    "url": "https://github.com/Neptune-Crypto/neptune-core/releases/tag/v0.21.0"
+   }
   },
   {
    "id": "quantus",
@@ -8486,6 +8603,21 @@
    "agility_note": {
     "en": "The signature type is an enum: ML-DSA-87 and ML-DSA-65 are live, and SLH-DSA-SHA2-256s is merged on main.",
     "zh": "签名类型是个枚举：ML-DSA-87 和 ML-DSA-65 已在用，SLH-DSA-SHA2-256s 已合并进 main。"
+   },
+   "intro": {
+    "en": "Quantus is a proof-of-work payments coin with a 21 million supply cap, described by the project as privacy-preserving. Its mainnet launched in September 2026.",
+    "zh": "Quantus 是工作量证明的支付型加密货币，供应上限 2,100 万枚，项目称其保护隐私。主网于 2026 年 9 月上线。"
+   },
+   "intro_sources": [
+    "https://www.quantus.com/",
+    "https://github.com/Quantus-Network/chain/blob/main/README.md",
+    "https://docs.quantus.com"
+   ],
+   "recent_work": {
+    "date": "2026-12-09",
+    "en": "Released v1.0.10: blocks finalize only after 5 minutes on the best chain; node resource-exhaustion holes closed.",
+    "zh": "发布 v1.0.10：区块在最优链上满 5 分钟才最终确认，并堵上节点资源耗尽漏洞。",
+    "url": "https://github.com/Quantus-Network/chain/releases/tag/v1.0.10"
    }
   },
   {
@@ -8689,7 +8821,15 @@
    "agility_note": {
     "en": "Script leaf types 0xc0 (ML-DSA-65) and 0xc2 (SLH-DSA) both validate, and the default wallet puts both into each address tree.",
     "zh": "脚本叶类型 0xc0（ML-DSA-65）和 0xc2（SLH-DSA）都能验证，默认钱包把两种都放进每个地址的树里。"
-   }
+   },
+   "intro": {
+    "en": "xCoin (XID) is a proof-of-work payments coin with a fixed supply of 100 million, all of it mined. Mainnet began on 26 September 2026. The site says it is built by Distributed Ledger Technologies Inc.",
+    "zh": "xCoin（XID）是工作量证明的支付型加密货币，总量固定为 1 亿枚，全部靠挖矿产出。主网于 2026 年 9 月 26 日启动。官网称由 Distributed Ledger Technologies Inc. 开发。"
+   },
+   "intro_sources": [
+    "https://github.com/SystemThreat/xCoin/blob/main/README.md",
+    "https://superknet.com"
+   ]
   },
   {
    "id": "qtcchain",
@@ -8914,7 +9054,15 @@
    "agility_note": {
     "en": "Each script leaf is ML-DSA-44 or SLH-DSA-SHAKE-128s, and they can be mixed in a multisig.",
     "zh": "每个脚本叶是 ML-DSA-44 或 SLH-DSA-SHAKE-128s，多签里可以混用。"
-   }
+   },
+   "intro": {
+    "en": "qtcchain (QTC) is a proof-of-work blockchain whose mining uses the same matrix math as AI chips. Mainnet v1 started on 30 September 2026 and was replaced by a restarted v2 on 5 October 2026.",
+    "zh": "qtcchain（QTC）是工作量证明区块链，挖矿用的是和 AI 芯片相同的矩阵运算。主网 v1 于 2026 年 9 月 30 日启动，2026 年 10 月 5 日重启为 v2。"
+   },
+   "intro_sources": [
+    "https://github.com/qtcchain/qtc/blob/main/README.md",
+    "https://github.com/qtcchain/qtc/releases/tag/v0.2.0"
+   ]
   },
   {
    "id": "soqucoin",
@@ -9164,7 +9312,21 @@
       "zh": "脚本和多签输出（witness v6）在此之前不生效，任何人都可以花。启用高度可推迟一次，在区块 121,000 决定。"
      }
     }
-   ]
+   ],
+   "intro": {
+    "en": "Soqucoin (SOQ) is a Scrypt proof-of-work cryptocurrency, merge-mined, that replaces ECDSA for transaction authorization. Its mainnet went live on 13 October 2026.",
+    "zh": "Soqucoin（SOQ）是基于 Scrypt 的工作量证明加密货币，采用合并挖矿，交易授权不再使用 ECDSA。主网于 2026 年 10 月 13 日上线。"
+   },
+   "intro_sources": [
+    "https://github.com/soqucoin/soqucoin/blob/main/README.md",
+    "https://soqu.org"
+   ],
+   "recent_work": {
+    "date": "2026-12-18",
+    "en": "Released v2.7.0: Dilithium signature rules activate on mainnet at block 131,000; node operators must upgrade.",
+    "zh": "发布 v2.7.0：Dilithium 签名规则将在主网 131,000 区块激活，节点运营者须升级。",
+    "url": "https://github.com/soqucoin/soqucoin/releases/tag/v2.7.0"
+   }
   },
   {
    "id": "qanplatform",
@@ -9372,7 +9534,15 @@
    "agility_note": {
     "en": "Not live: the project has only a testnet, and the ML-DSA-87 move is announced only.",
     "zh": "尚未启用：项目只有测试网，升级到 ML-DSA-87 也只是宣布。"
-   }
+   },
+   "intro": {
+    "en": "QANplatform is a smart-contract platform compatible with Ethereum tools, with contracts in several programming languages. It currently runs a public testnet; the site does not announce a native mainnet.",
+    "zh": "QANplatform 是兼容以太坊工具的智能合约平台，合约可用多种编程语言编写。目前运行公开测试网，官网未宣布原生主网。"
+   },
+   "intro_sources": [
+    "https://www.qanplatform.com",
+    "https://testnet.qanscan.com/block/4148845"
+   ]
   },
   {
    "id": "bitcoin-cash",
@@ -9669,15 +9839,15 @@
    "layer": "L1",
    "coingecko_id": "litecoin",
    "mcap_rank": 24,
-   "stage": 0,
-   "stage_label": "No public work",
+   "stage": 1,
+   "stage_label": "Research",
    "stage_basis": {
-    "en": "A maintainer said on 2026-09-09 that the team is looking into it; there is no roadmap, proposal or code.",
-    "zh": "一位维护者 2026-09-09 表示团队在看这个问题；目前没有路线图、提案或代码。"
+    "en": "David Burkett, an MWEB developer, published a post-quantum plan on 2026-12-21 and the official Litecoin account shared it; there is no LIP, date or released code.",
+    "zh": "David Burkett（MWEB 开发者）2026-12-21 发布抗量子计划，莱特币官方账号转发；目前没有 LIP、日期或已发布的代码。"
    },
    "algo": {
-    "en": "None",
-    "zh": "尚无抗量子方案"
+    "en": "None yet (plan: follow the scheme Bitcoin settles on; MWEB switch commitments)",
+    "zh": "暂无（计划：跟随比特币选定的方案，MWEB 用切换承诺）"
    },
    "algo_chips": [
     "none"
@@ -9687,40 +9857,40 @@
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
-    "en": "There is no post-quantum signature or migration proposal. MWEB, sometimes described as quantum resistant, still uses elliptic-curve keys and Schnorr signatures (LIP-0004).",
-    "zh": "没有抗量子签名或迁移提案。MWEB 有时被说成抗量子，但它仍用椭圆曲线密钥和 Schnorr 签名（LIP-0004）。"
+    "en": "No. There is no post-quantum signature, address type or migration tool on Litecoin. MWEB still uses elliptic-curve keys and Schnorr signatures (LIP-0004). The plan's exit-only mode is aimed at counterfeit coins inside MWEB, not at holder keys.",
+    "zh": "不能。莱特币上没有抗量子签名、地址类型或迁移工具。MWEB 仍用椭圆曲线密钥和 Schnorr 签名（LIP-0004）。计划里的只出不进模式针对的是 MWEB 内的伪造币，不是持币人的密钥。"
    },
    "agility": "unknown",
    "note": {
-    "en": "An official Litecoin post in November 2025 called MWEB addresses quantum resistant, but an MWEB address is a pair of elliptic-curve public keys and MWEB inputs are signed with Schnorr.",
-    "zh": "莱特币官方账号 2025 年 11 月称 MWEB 地址抗量子，但 MWEB 地址由两把椭圆曲线公钥组成，MWEB 输入用 Schnorr 签名。"
+    "en": "The plan is a gist by one developer, shared by the official Litecoin account as the developers' plan. Non-MWEB transactions would follow the scheme Bitcoin settles on; MWEB would get an exit-only mode that miners activate only on credible evidence of a threat. It says the exit-only code \"will be released soon but left inactive\". Stage 1 is the most a plan can earn (rule 4). An open pull request by an outside contributor (#1179, a regtest hybrid Schnorr and SHRINCS design) is on the timeline but does not set the stage.",
+    "zh": "这份计划是一位开发者写的 gist，由莱特币官方账号作为开发者的计划转发。非 MWEB 交易将跟随比特币最终选定的方案；MWEB 将增加只出不进模式，仅在有可信的威胁证据时由矿工激活。其中写到，只出不进模式的代码「will be released soon but left inactive」。计划最多评到阶段 1（规则 4）。外部贡献者的未合并 PR（#1179，regtest 上的 Schnorr 与 SHRINCS 混合设计）已列入时间线，但不决定阶段。"
    },
    "four": {
     "today": {
-     "en": "There is no post-quantum signature or migration proposal. MWEB, sometimes described as quantum resistant, still uses elliptic-curve keys and Schnorr signatures (LIP-0004).",
-     "zh": "没有抗量子签名或迁移提案。MWEB 有时被说成抗量子，但它仍用椭圆曲线密钥和 Schnorr 签名（LIP-0004）。"
+     "en": "No. There is no post-quantum signature, address type or migration tool on Litecoin. MWEB still uses elliptic-curve keys and Schnorr signatures (LIP-0004).",
+     "zh": "不能。莱特币上没有抗量子签名、地址类型或迁移工具。MWEB 仍用椭圆曲线密钥和 Schnorr 签名（LIP-0004）。"
     },
     "watch": {
-     "en": "An official Litecoin post in November 2025 called MWEB addresses quantum resistant, but an MWEB address is a pair of elliptic-curve public keys and MWEB inputs are signed with Schnorr.",
-     "zh": "莱特币官方账号 2025 年 11 月称 MWEB 地址抗量子，但 MWEB 地址由两把椭圆曲线公钥组成，MWEB 输入用 Schnorr 签名。"
+     "en": "Whether the plan becomes a LIP with code, and which scheme Bitcoin settles on, since the plan follows it for non-MWEB transactions.",
+     "zh": "计划是否变成带代码的 LIP，以及比特币最终选哪种方案，因为计划让非 MWEB 交易跟随它。"
     },
     "can": {
-     "en": "No post-quantum option exists on Litecoin today.",
-     "zh": "目前莱特币上没有抗量子选项。"
+     "en": "Nothing yet. The plan says holders of MWEB coins need not do anything until a switch is flipped.",
+     "zh": "目前没有可做的。计划称，在开关打开之前，MWEB 持币人不需要做任何事。"
     },
     "next": {
-     "en": "A post-quantum LIP or code from the Litecoin core team (a maintainer said in September 2026 that they are looking into it).",
-     "zh": "莱特币核心团队拿出抗量子 LIP 或代码（维护者 2026 年 9 月表示团队在看这个问题）。"
+     "en": "A LIP or released code that gives holders a post-quantum signature, or Litecoin code for the exit-only mode.",
+     "zh": "拿出让持币人使用抗量子签名的 LIP 或已发布的代码，或只出不进模式的莱特币代码。"
     }
    },
    "latest_step": {
-    "date": "2019-10-21",
-    "text": "LIP-0003 (MWEB) plans an ElGamal switch commitment for amount commitments, to be activated if quantum computers become a threat.",
-    "zh": "LIP-0003（MWEB）计划为金额承诺加入 ElGamal 切换承诺，在量子计算机构成威胁时启用。",
+    "date": "2026-12-21",
+    "text": "David Burkett published \"Post-Quantum Plan for Litecoin\" as a gist, and the official Litecoin account shared it as the developers' plan.",
+    "zh": "David Burkett 以 gist 发布《莱特币抗量子计划》，莱特币官方账号将其作为开发者的计划转发。",
     "pq": "core",
     "news": {
-     "en": "Litecoin's MimbleWimble draft mentions a possible quantum-driven switch for amount commitments; a mention only.",
-     "zh": "莱特币的 MimbleWimble 草案提到，若量子计算成威胁，再做抗量子切换；仅是提及。"
+     "en": "Litecoin's developers published a quantum-resistance plan: ordinary transactions follow Bitcoin's choice, and MWEB gets an exit-only mode.",
+     "zh": "莱特币开发者发布抗量子计划：普通交易跟随比特币选定的方案，MWEB 加入只出不进的模式。"
     }
    },
    "milestones": [
@@ -9741,6 +9911,44 @@
      "news": {
       "en": "Litecoin's MimbleWimble draft mentions a possible quantum-driven switch for amount commitments; a mention only.",
       "zh": "莱特币的 MimbleWimble 草案提到，若量子计算成威胁，再做抗量子切换；仅是提及。"
+     }
+    },
+    {
+     "date": "2026-12-12",
+     "type": "code",
+     "grade": "primary",
+     "name": "Pull request #1179 by an outside contributor (BerkanYildiz), opened as an RFC: a regtest-only design with hybrid Schnorr and SHRINCS signatures. Not by the core team.",
+     "zh": "外部贡献者（BerkanYildiz）提出 PR #1179，标为 RFC：只在 regtest 上的 Schnorr 与 SHRINCS 混合签名设计。不是核心团队提的。",
+     "status": {
+      "en": "Open; not merged; outside contributor",
+      "zh": "未合并；外部贡献者"
+     },
+     "source_url": "https://github.com/litecoin-project/litecoin/pull/1179",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "An outside contributor proposed a test-only design adding quantum-resistant SHRINCS signatures to Litecoin; not from the core team, not merged.",
+      "zh": "外部贡献者提出一个只用于测试的设计，给莱特币加入抗量子 SHRINCS 签名；不是核心团队提的，未合并。"
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "type": "research",
+     "grade": "official",
+     "name": "David Burkett publishes \"Post-Quantum Plan for Litecoin\" as a gist; the official Litecoin account shares it as the developers' plan. Non-MWEB transactions follow the scheme Bitcoin settles on. MWEB gets an exit-only mode through its existing switch commitments, activated by miner signaling on credible evidence of a threat; the code \"will be released soon but left inactive\".",
+     "zh": "David Burkett 以 gist 发布《莱特币抗量子计划》，莱特币官方账号将其作为开发者的计划转发。非 MWEB 交易跟随比特币选定的方案。MWEB 通过已有的切换承诺加入只出不进模式，有可信的威胁证据时由矿工信号激活，代码「will be released soon but left inactive」。",
+     "status": {
+      "en": "Plan; no LIP, no date, code not released",
+      "zh": "计划；没有 LIP、没有日期，代码未发布"
+     },
+     "source_url": "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Litecoin's developers published a quantum-resistance plan: ordinary transactions follow Bitcoin's choice, and MWEB gets an exit-only mode.",
+      "zh": "莱特币开发者发布抗量子计划：普通交易跟随比特币选定的方案，MWEB 加入只出不进的模式。"
      }
     }
    ],
@@ -9763,13 +9971,17 @@
     "litecoin-project/lips LIP-0004 read (MWEB stealth addresses and Schnorr input signatures)",
     "GitHub Discussions in org litecoin-project: 'quantum' — none",
     "Web search for a Litecoin Foundation quantum statement — none found besides the X post above",
-    "2026-12-16: issue #1104 read again (three comments; the newest, 2026-12-07, is an outside contributor's measurements); no commit to lips since 2026-02-27"
+    "2026-12-16: issue #1104 read again (three comments; the newest, 2026-12-07, is an outside contributor's measurements); no commit to lips since 2026-02-27",
+    "2026-12-22: gist post_quantum_litecoin.md by DavidBurkett read in full (created 2026-12-21 14:11 UTC); litecoin-project/litecoin pull request #1179 (outside contributor, open) read; litecoin-project/lips searched again, no post-quantum LIP"
    ],
    "sources": [
     "https://github.com/litecoin-project/lips/blob/master/lip-0003.mediawiki",
     "https://github.com/litecoin-project/litecoin/issues/1104",
     "https://github.com/litecoin-project/lips",
-    "https://github.com/litecoin-project/lips/blob/master/lip-0004.mediawiki"
+    "https://github.com/litecoin-project/lips/blob/master/lip-0004.mediawiki",
+    "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de",
+    "https://github.com/litecoin-project/litecoin/pull/1179",
+    "https://github.com/litecoin-project/litecoin/pull/1084"
    ],
    "network": {
     "probe": {
@@ -9793,6 +10005,10 @@
     {
      "label": "Issue #1104 \"Quantum Security\": a core maintainer says the team is looking into it (9 Sep 2026)",
      "url": "https://github.com/litecoin-project/litecoin/issues/1104"
+    },
+    {
+     "label": "Gist \"Post-Quantum Plan for Litecoin\" by David Burkett (21 Dec 2026), shared by the official Litecoin account",
+     "url": "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de"
     }
    ],
    "checks": [
@@ -9821,22 +10037,35 @@
       "zh": "仍在研究；尚无公开内容"
      },
      "source_url": "https://github.com/litecoin-project/litecoin/issues/1104"
+    },
+    {
+     "date": "2026-12-22",
+     "type": "research",
+     "grade": "primary",
+     "nothing_found": false,
+     "name": "Gist \"Post-Quantum Plan for Litecoin\" read in full; litecoin-project/lips still has no post-quantum LIP.",
+     "zh": "通读 gist《莱特币抗量子计划》；litecoin-project/lips 仍没有抗量子 LIP。",
+     "status": {
+      "en": "Plan published; no LIP or code",
+      "zh": "计划已发布；没有 LIP 或代码"
+     },
+     "source_url": "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de"
     }
    ],
    "basis_parts": [
     {
-     "en": "A maintainer said on 2026-09-09 that the team is looking into it;",
-     "zh": "一位维护者 2026-09-09 表示团队在看这个问题；",
-     "url": "https://github.com/litecoin-project/litecoin/issues/1104",
+     "en": "David Burkett, an MWEB developer, published a post-quantum plan on 2026-12-21 and the official Litecoin account shared it;",
+     "zh": "David Burkett（MWEB 开发者）2026-12-21 发布抗量子计划，莱特币官方账号转发；",
+     "url": "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de",
      "label": {
-      "en": "Litecoin issue #1104",
-      "zh": "莱特币议题 #1104"
+      "en": "Post-Quantum Plan for Litecoin",
+      "zh": "莱特币抗量子计划"
      },
-     "supports": "Maintainer losh11 (MEMBER) replied on 2026-09-09: \"Yes. We're looking into it.\""
+     "supports": "Gist post_quantum_litecoin.md by DavidBurkett, created 2026-12-21: non-MWEB transactions follow Bitcoin's choice; MWEB exit-only mode on credible evidence of a threat."
     },
     {
-     "en": "there is no roadmap, proposal or code.",
-     "zh": "目前没有路线图、提案或代码。",
+     "en": "there is no LIP, date or released code.",
+     "zh": "目前没有 LIP、日期或已发布的代码。",
      "url": "https://github.com/litecoin-project/lips",
      "label": {
       "en": "LIPs repository",
@@ -14303,14 +14532,13 @@
     "zh": "Hedera 官方路线图（2026-12-10）计划 2027 年第一季度在测试网推出抗量子账户密钥（ML-DSA-87）；三份 HIP 草案的 PR 已提出，均未合并。"
    },
    "latest_step": {
-    "date": "2026-12-12",
-    "text": "Hashgraph staff opened three draft HIPs for post-quantum account keys, block proofs and event signatures; none is merged.",
-    "zh": "Hashgraph 员工提出三份抗量子 HIP 草案，涉及账户密钥、区块证明和事件签名；均未合并。",
-    "is_check_date": false,
+    "date": "2026-12-21",
+    "text": "Hedera's official account restated its roadmap: ML-DSA-87 post-quantum account keys are targeted for the testnet in Q1 2027. HIP-1594, HIP-1595 and HIP-1596 are open drafts and none is merged.",
+    "zh": "Hedera 官方账号重申路线图：抗量子账户密钥（ML-DSA-87）目标 2027 年第一季度上测试网。HIP-1594、HIP-1595、HIP-1596 均为未合并的草案。",
     "pq": "core",
     "news": {
-     "en": "Hedera staff opened three draft proposals for quantum-resistant ML-DSA-87 keys and consensus signatures; none merged.",
-     "zh": "Hedera 员工提交三份草案，涉及抗量子 ML-DSA-87 密钥和共识签名；均未合并。"
+     "en": "Hedera restated its target of quantum-resistant ML-DSA-87 account keys on the testnet in Q1 2027; the proposals are not merged.",
+     "zh": "Hedera 重申目标：2027 年第一季度在测试网上线抗量子 ML-DSA-87 账户密钥；相关提案尚未合并。"
     }
    },
    "milestones": [
@@ -14403,6 +14631,30 @@
       "en": "Hedera staff opened three draft proposals for quantum-resistant ML-DSA-87 keys and consensus signatures; none merged.",
       "zh": "Hedera 员工提交三份草案，涉及抗量子 ML-DSA-87 密钥和共识签名；均未合并。"
      }
+    },
+    {
+     "date": "2026-12-21",
+     "type": "research",
+     "grade": "official",
+     "name": "The official Hedera account restates the roadmap of 2026-12-10: post-quantum account keys (ML-DSA-87) are targeted for the testnet in Q1 2027. As of 2026-12-22, HIP-1594, HIP-1595 and HIP-1596 are open pull requests and none is merged.",
+     "zh": "Hedera 官方账号重申 2026-12-10 的路线图：抗量子账户密钥（ML-DSA-87）目标 2027 年第一季度上测试网。截至 2026-12-22，HIP-1594、HIP-1595、HIP-1596 均为未合并的 PR。",
+     "status": {
+      "en": "Plan (testnet target Q1 2027); no HIP merged",
+      "zh": "计划（目标 2027 年第一季度上测试网）；没有 HIP 合并"
+     },
+     "source_url": "https://hedera.com/blog/roadmap-to-post-quantum-cryptography-on-hedera/",
+     "extra_sources": [
+      "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1594",
+      "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1595",
+      "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1596"
+     ],
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Hedera restated its target of quantum-resistant ML-DSA-87 account keys on the testnet in Q1 2027; the proposals are not merged.",
+      "zh": "Hedera 重申目标：2027 年第一季度在测试网上线抗量子 ML-DSA-87 账户密钥；相关提案尚未合并。"
+     }
     }
    ],
    "unverified": [],
@@ -14486,7 +14738,9 @@
     "https://hedera.com/blog/post-quantum-cryptography-and-blockchain",
     "https://github.com/hiero-ledger/hiero-consensus-node/pull/25325",
     "https://hedera.com/blog/roadmap-to-post-quantum-cryptography-on-hedera/",
-    "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1594"
+    "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1594",
+    "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1595",
+    "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1596"
    ],
    "network": {
     "probe": {
@@ -18301,7 +18555,21 @@
       "zh": "由分叉启用的第二密钥，只用于验证者准入；不在主网分叉时间表里，所以没有生效。"
      }
     }
-   ]
+   ],
+   "intro": {
+    "en": "Splendor Quantum is a native layer-1 smart-contract network, separate from the earlier Splendor chain 2691. Its current mainnet was re-minted on 21 September 2026. Official news is published by Splendor Labs SA.",
+    "zh": "Splendor Quantum 是原生一层智能合约网络，独立于早先的 Splendor 2691 链。当前主网于 2026 年 9 月 21 日重新创世。官方新闻由 Splendor Labs SA 发布。"
+   },
+   "intro_sources": [
+    "https://splendor.org/news/introducing-splendor-quantum",
+    "https://github.com/Splendor-Protocol/splendor-quantum-blockchain/blob/main/readme.md"
+   ],
+   "recent_work": {
+    "date": "2026-12-15",
+    "en": "Released v1.6.0 for devnet and testnet: validator keys can switch without a reset; mainnet stays on v1.5.0.",
+    "zh": "发布 v1.6.0（开发网与测试网）：验证者密钥可不重置切换；主网仍为 v1.5.0。",
+    "url": "https://github.com/Splendor-Protocol/splendor-quantum-blockchain/releases/tag/v1.6.0"
+   }
   },
   {
    "id": "qbit",
@@ -18585,6 +18853,14 @@
      },
      "basis": "FIPS 205"
     }
+   ],
+   "intro": {
+    "en": "Qbit (QBT) is a proof-of-work coin built from Bitcoin Core code, mined with SHA-256 hardware and capped at 210 million. It states there was no premine. Mainnet launched in July 2026.",
+    "zh": "Qbit（QBT）是基于比特币核心代码的工作量证明币，使用 SHA-256 算力挖矿，总量上限 2.1 亿枚。项目称没有预挖。主网于 2026 年 7 月上线。"
+   },
+   "intro_sources": [
+    "https://qbit.org",
+    "https://github.com/Qbit-Org/qbit/blob/main/README.md"
    ]
   },
   {
@@ -18820,7 +19096,21 @@
       "zh": "花费签名，另有区块签名；纯模式，空上下文。"
      }
     }
-   ]
+   ],
+   "intro": {
+    "en": "Discrete (XDS) is a standalone proof-of-work payments chain from the CryptoNote family. Mainnet has run since 15 July 2026. Amounts are public in this first phase; hidden amounts are on its roadmap.",
+    "zh": "Discrete（XDS）是独立的工作量证明支付链，源自 CryptoNote 体系。主网自 2026 年 7 月 15 日起运行。第一阶段金额公开，隐藏金额在路线图中。"
+   },
+   "intro_sources": [
+    "https://discrete.cash/",
+    "https://github.com/discretecoin/discrete/blob/main/README.md"
+   ],
+   "recent_work": {
+    "date": "2026-12-19",
+    "en": "Mining software now receives only the derived ML-DSA key, never the wallet seed.",
+    "zh": "挖矿程序现在只拿到派生出的 ML-DSA 密钥，不再接触钱包种子。",
+    "url": "https://github.com/discretecoin/discrete/commit/3e8cdc2c981c93ff5ce036e3cc1c26a10f559698"
+   }
   },
   {
    "id": "dilithion",
@@ -19056,7 +19346,21 @@
       "zh": "代码取自 pq-crystals 参考实现并有项目自己的改动（按种子生成密钥）；源码里没有传统签名路径。项目称其为 CRYSTALS-Dilithium3。"
      }
     }
-   ]
+   ],
+   "intro": {
+    "en": "Dilithion (DIL) is a CPU-mined proof-of-work cryptocurrency that says it had no premine or ICO. Mainnet launched 28 January 2026 as a reset of an earlier version. The site also lists a second chain, DilV.",
+    "zh": "Dilithion（DIL）是可用 CPU 挖矿的工作量证明加密货币，称没有预挖和 ICO。主网于 2026 年 1 月 28 日上线，是对早期版本的重置。官网还列出第二条链 DilV。"
+   },
+   "intro_sources": [
+    "https://dilithion.org/",
+    "https://github.com/dilithion/dilithion/blob/main/README.md"
+   ],
+   "recent_work": {
+    "date": "2026-12-20",
+    "en": "Released v4.6.2: DilV nodes and miners must update before block 312,000 for stricter block reward rules.",
+    "zh": "发布 v4.6.2：DilV 节点和矿工须在 312,000 区块前升级，区块奖励规则将更严格。",
+    "url": "https://github.com/dilithion/dilithion/releases/tag/v4.6.2"
+   }
   },
   {
    "id": "parano1d",
@@ -19325,7 +19629,21 @@
       "zh": "不是签名算法：每次花费都带一份新的 256 位秘密值原像证明。FROST-GKR 和 Poseidon2b 是项目自己的，建立在已发表的部件（sumcheck、GKR、FRI-Binius）上。节点身份只用 Ed25519。"
      }
     }
-   ]
+   ],
+   "intro": {
+    "en": "Parano1d (NOID) is a proof-of-work layer-1 chain that proves ownership with proofs instead of signatures. Mainnet genesis was on 21 August 2026. The README credits its design to 'Ignotus Nemo'.",
+    "zh": "Parano1d（NOID）是工作量证明一层链，用证明代替签名来确认所有权。主网于 2026 年 8 月 21 日创世。代码库自述设计与开发者署名为 “Ignotus Nemo”。"
+   },
+   "intro_sources": [
+    "https://github.com/ignotusnemo/parano1d/blob/main/README.md",
+    "https://parano1d.org"
+   ],
+   "recent_work": {
+    "date": "2026-12-09",
+    "en": "Merged consensus and node network fixes, including restoring pending transactions after a chain reorganization.",
+    "zh": "合并共识和节点网络修复，包括链重组后恢复待确认交易。",
+    "url": "https://github.com/ignotusnemo/parano1d/commit/b8a06b39c29b3860976cbe15caf4cb81041fcdc2"
+   }
   },
   {
    "id": "aere-network",
@@ -20073,7 +20391,21 @@
       "zh": "要和传统签名一起提供。EVM 交易自 v3.2.0（2026-09-20）起才要求；此前 EVM 通道不检查。"
      }
     }
-   ]
+   ],
+   "intro": {
+    "en": "QoreChain (QOR) is a proof-of-stake layer-1 blockchain for building apps with Ethereum, Cosmos and Solana tools. Mainnet block 1 was on 29 June 2026. The project says it is run by QoreChain Association, a Swiss foundation.",
+    "zh": "QoreChain（QOR）是权益证明一层区块链，开发者可使用以太坊、Cosmos 和 Solana 的工具构建应用。主网第 1 个区块出现于 2026 年 6 月 29 日。项目称运营方为瑞士基金会 QoreChain Association。"
+   },
+   "intro_sources": [
+    "https://qorechain.io",
+    "https://github.com/qorechain/qorechain-core/blob/main/README.md"
+   ],
+   "recent_work": {
+    "date": "2026-12-22",
+    "en": "Post-quantum library v0.2.6 now rejects ML-DSA public keys with an invalid structure.",
+    "zh": "抗量子库 v0.2.6 现在会拒绝结构无效的 ML-DSA 公钥。",
+    "url": "https://github.com/qorechain/qorechain-pqc/releases/tag/v0.2.6"
+   }
   },
   {
    "id": "minima",
@@ -20311,6 +20643,14 @@
       "zh": "项目自己在一次性密钥之上设计的密钥树：默认每把密钥可签 262,144 次。"
      }
     }
+   ],
+   "intro": {
+    "en": "Minima is a blockchain built so that every user can run a full node, using a Bitcoin-like coin model. Its website presents it as trust infrastructure for connected machines and payments.",
+    "zh": "Minima 是一条区块链，设计目标是让每位用户都能运行完整节点，采用类似比特币的币模型。官网把它定位为连接设备与支付的信任基础设施。"
+   },
+   "intro_sources": [
+    "https://github.com/minima-global/Minima/blob/master/README.md",
+    "https://minima.global"
    ]
   },
   {
@@ -20582,7 +20922,21 @@
      },
      "param_tag": "pre"
     }
-   ]
+   ],
+   "intro": {
+    "en": "Quantaureum (QAU) is a proof-of-stake blockchain with its own contract virtual machine. Mainnet genesis was on 7 September 2026. The repository says it is maintainer-led, with no foundation, council or DAO.",
+    "zh": "Quantaureum（QAU）是权益证明区块链，带有自研合约虚拟机。主网创世于 2026 年 9 月 7 日。代码库称其由维护者主导，没有基金会、委员会或 DAO。"
+   },
+   "intro_sources": [
+    "https://quantaureum.com",
+    "https://github.com/Quantaureum/qau/blob/acccfdca85f68025bf5fe0cb660be7e7b97d901e/README.md"
+   ],
+   "recent_work": {
+    "date": "2026-12-14",
+    "en": "Published fixes for 19 community-reported vulnerabilities, with three more fixed the next day.",
+    "zh": "发布对 19 个社区报告漏洞的修复，次日又修复了 3 个。",
+    "url": "https://github.com/Quantaureum/qau/releases/tag/ghsa-security-fixes-2026-12-14"
+   }
   },
   {
    "id": "filecoin",
@@ -20631,13 +20985,13 @@
     "zh": "博客给出分阶段计划。两个讨论帖是 GitHub Discussions，不是 FIP，其中日期只是计划，我们只展示、不评级。"
    },
    "latest_step": {
-    "date": "2026-12-14",
-    "text": "Filecoin core developer ZenGround0 opened FIPs discussion #1333, proposing an \"f5\" post-quantum address type, following the 2026-12-11 blog post and discussion #1331.",
-    "zh": "Filecoin 核心开发者 ZenGround0 发起 FIPs 讨论帖 #1333，提议新增「f5」抗量子地址类型；此前已有 2026-12-11 的博客和讨论帖 #1331。",
+    "date": "2026-12-21",
+    "text": "Filecoin's official account restated its plan: Lotus connections already use hybrid post-quantum key exchange (transport only, not signatures) and an opt-in FEVM vault is designed. No FIP is merged.",
+    "zh": "Filecoin 官方账号重申计划：Lotus 连接已用混合抗量子密钥交换（只在传输层，不是签名），可选的 FEVM 金库已设计。尚无 FIP 合并。",
     "pq": "core",
     "news": {
-     "en": "Filecoin opened a community discussion on quantum-resistant accounts.",
-     "zh": "Filecoin 发起了关于抗量子账户的社区讨论。"
+     "en": "Filecoin restated its quantum-resistance plan: node connections already use hybrid key exchange; signatures are not changed yet.",
+     "zh": "Filecoin 重申抗量子计划：节点之间的连接已用混合密钥交换；签名尚未改变。"
     }
    },
    "milestones": [
@@ -20724,6 +21078,44 @@
       "en": "Filecoin opened a community discussion on quantum-resistant accounts.",
       "zh": "Filecoin 发起了关于抗量子账户的社区讨论。"
      }
+    },
+    {
+     "date": "2026-12-17",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "FIPs pull request #1339 \"f5 pq addresses\", opened as a draft stub by core developer ZenGround0: a FIP for native post-quantum f5 signing addresses (follows discussion #1333).",
+     "zh": "FIPs PR #1339「f5 pq addresses」，由核心开发者 ZenGround0 以草稿雏形提出：为原生抗量子 f5 签名地址写的 FIP（承接讨论帖 #1333）。",
+     "status": {
+      "en": "Draft stub; not merged",
+      "zh": "草稿雏形；未合并"
+     },
+     "source_url": "https://github.com/filecoin-project/FIPs/pull/1339",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "A Filecoin core developer opened a draft proposal for quantum-resistant signing addresses (f5); not merged.",
+      "zh": "Filecoin 核心开发者提交了抗量子签名地址（f5）的提案草稿；未合并。"
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "type": "research",
+     "grade": "official",
+     "name": "The official Filecoin account restates its plan: core developers have added hybrid post-quantum key exchange to Lotus connections (a transport-layer change, not a signature), designed an opt-in FEVM vault and built hash-based prototypes. A roadmap is still to come.",
+     "zh": "Filecoin 官方账号重申计划：核心开发者已让 Lotus 连接用上混合抗量子密钥交换（传输层改动，不是签名），设计了可选的 FEVM 金库，并做出哈希原型。路线图待公布。",
+     "status": {
+      "en": "Plan; vault designed, not live; roadmap due January 2027",
+      "zh": "计划；金库已设计、未上线；路线图 2027 年 1 月公布"
+     },
+     "source_url": "https://filecoin.io/blog/filecoins-plan-for-quantum-safety",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Filecoin restated its quantum-resistance plan: node connections already use hybrid key exchange; signatures are not changed yet.",
+      "zh": "Filecoin 重申抗量子计划：节点之间的连接已用混合密钥交换；签名尚未改变。"
+     }
     }
    ],
    "unverified": [],
@@ -20740,7 +21132,8 @@
     "https://github.com/filecoin-project/lotus",
     "https://filecoin.io/blog/filecoins-plan-for-quantum-safety",
     "https://github.com/filecoin-project/FIPs/discussions/1331",
-    "https://github.com/filecoin-project/FIPs/discussions/1333"
+    "https://github.com/filecoin-project/FIPs/discussions/1333",
+    "https://github.com/filecoin-project/FIPs/pull/1339"
    ],
    "network": {
     "probe": {
@@ -21384,13 +21777,37 @@
      "pq": "core"
     }
    ],
-   "unverified": [],
+   "unverified": [
+    {
+     "claim": {
+      "en": "A first SLH-DSA transaction on mainnet.",
+      "zh": "主网上第一笔 SLH-DSA 交易。"
+     },
+     "reason": {
+      "en": "We have not found one yet.",
+      "zh": "我们还没有找到。"
+     },
+     "url": "https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features"
+    },
+    {
+     "claim": {
+      "en": "The public release that mainnet nodes run.",
+      "zh": "主网节点所跑的公开发布版本。"
+     },
+     "reason": {
+      "en": "The mainnet API reports commit 60d1bfb4, named in the notes of aptos-node-v1.50.2-hotfix, which say the source code is not available yet.",
+      "zh": "主网接口报告的提交 60d1bfb4 出自 aptos-node-v1.50.2-hotfix 的说明，该说明写明源码尚未公开。"
+     },
+     "url": "https://github.com/aptos-labs/aptos-core/releases/tag/aptos-node-v1.50.2-hotfix"
+    }
+   ],
    "searched": [
     "aptos-foundation/AIPs (cloned 2026-12-02): grepped quantum, ML-DSA, Dilithium, Falcon, FN-DSA, SLH-DSA, SPHINCS, XMSS, Winternitz, lattice, Lamport — AIP-137 (SLH-DSA, Accepted) and AIP-148 (domain separation, a related informational AIP)",
     "aptos-labs/aptos-core issues/PRs 'SLH-DSA' and 'post-quantum': #18293, #18300, and cherry-picks #18787, #18791 (all closed or merged); feature SLH_DSA_SHA2_128S_SIGNATURE = 107 in aptos_features.rs",
     "aptos-labs org issues/PRs 'quantum': SDK work for SLH-DSA (aptos-rust-sdk #79, aptos-python-sdk #142, aptos-go-sdk #240, japtos #19, all open)",
     "On-chain 0x1::features::Features read on mainnet and testnet via the official REST API: bit 107 not set on either",
-    "2026-12-16: mainnet and testnet 0x1::features::Features read again through the official REST API (feature 107 on in testnet, off on mainnet); aptos-foundation/mainnet-proposals searched, no SLH-DSA proposal; on-chain VotingForum proposal count read"
+    "2026-12-16: mainnet and testnet 0x1::features::Features read again through the official REST API (feature 107 on in testnet, off on mainnet); aptos-foundation/mainnet-proposals searched, no SLH-DSA proposal; on-chain VotingForum proposal count read",
+    "2026-12-22: mainnet 0x1::features::Features read through the official REST API (feature 107 on, 133 off); the mainnet node reports git commit 60d1bfb4, the commit named in the notes of the private hotfix aptos-node-v1.50.2-hotfix; governance proposal 208 read from the on-chain voting table (resolved 2026-12-21 15:22:44 UTC, 30,991,379,182,564,147 yes, 0 no); mainnet-proposals pull request #239 (merged 2026-12-18) and its metadata file read"
    ],
    "sources": [
     "https://github.com/aptos-foundation/AIPs/blob/d21eb9fff5d1dee3936d76ad85a59f97c7d1cc5a/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md",
@@ -21400,7 +21817,11 @@
     "https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
     "https://github.com/aptos-foundation/AIPs/commit/6d5186529c796c724df69524aec2d3e3a94bc70f",
     "https://api.testnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
-    "https://api.testnet.aptoslabs.com/v1/blocks/by_version/862330278"
+    "https://api.testnet.aptoslabs.com/v1/blocks/by_version/862330278",
+    "https://github.com/aptos-foundation/mainnet-proposals/pull/239",
+    "https://github.com/aptos-foundation/mainnet-proposals/blob/db6c64f90f279b48a172dd1fe4e964b56ff8e2e7/metadata/2026-12-16-enable-slh-dsa-sha2-128s/enable-slh-dsa-sha2-128s.json",
+    "https://governance.aptosfoundation.org/proposal/208",
+    "https://github.com/aptos-labs/aptos-core/releases/tag/aptos-node-v1.50.2-hotfix"
    ],
    "network": {
     "probe": {
@@ -21680,6 +22101,27 @@
    "agility_note": {
     "en": "Feature flags turned on by on-chain governance select the signature schemes: SLH-DSA (107) is on, ML-DSA-44 (133) is not.",
     "zh": "由链上治理打开的功能开关决定可用的签名方案：SLH-DSA（107）已打开，ML-DSA-44（133）未打开。"
+   },
+   "audit": {
+    "value": "none_found",
+    "en": "No published audit report of the SLH-DSA implementation was found. The mainnet proposal says audit status is not asserted.",
+    "zh": "没有找到已发布的 SLH-DSA 实现审计报告。主网提案写明未对审计状态作出说明。",
+    "source_url": "https://github.com/aptos-foundation/mainnet-proposals/pull/239",
+    "grade": "primary"
+   },
+   "pq_mainnet_since": {
+    "date": "2026-12-21",
+    "basis": "activation",
+    "event": {
+     "en": "Governance proposal 208 resolved and enabled feature 107.",
+     "zh": "治理提案 208 完成，启用功能 107。"
+    },
+    "source_url": "https://github.com/aptos-foundation/mainnet-proposals/pull/239",
+    "grade": "primary"
+   },
+   "pq_tool": {
+    "name": "Aptos TypeScript SDK 8.0 (SLH-DSA-SHA2-128s)",
+    "url": "https://github.com/aptos-labs/aptos-ts-sdk/releases/tag/ts-sdk-v8.0.0"
    }
   },
   {
@@ -22923,6 +23365,25 @@
      }
     },
     {
+     "date": "2026-12-16",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "SIP-5 is updated (pull request #22) and retitled \"Post-Quantum Authorization for EVM Accounts and Validators\": validators rotate consensus keys from Ed25519 to ML-DSA-44, and users and validators may pre-register SLH-DSA keys that stay inactive.",
+     "zh": "SIP-5 更新（PR #22），标题改为「EVM 账户与验证者的抗量子授权」：验证者把共识密钥从 Ed25519 换成 ML-DSA-44，用户和验证者可预先登记不启用的 SLH-DSA 密钥。",
+     "status": {
+      "en": "Draft",
+      "zh": "草案"
+     },
+     "source_url": "https://github.com/sei-protocol/sips/blob/1e5d7f03ca29bd8b88c5323bde813b5e8ea12705/sips/sip-5.md",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Sei's SIP-5 draft now covers quantum-resistant ML-DSA-44 validator keys and optional SLH-DSA backup keys for users.",
+      "zh": "Sei 的 SIP-5 草案扩充为：验证者改用抗量子 ML-DSA-44 密钥，用户可预先登记备用的 SLH-DSA 密钥。"
+     }
+    },
+    {
      "date": "2026-12-20",
      "type": "proposal",
      "grade": "primary",
@@ -22955,7 +23416,9 @@
     "https://github.com/sei-protocol/sips/blob/676d79f7cf8d8c7f4d72976829acbc2454004eaa/sips/sip-5.md",
     "https://github.com/sei-protocol/sips/pull/14",
     "https://github.com/sei-protocol/sei-chain",
-    "https://github.com/sei-protocol/sei-docs"
+    "https://github.com/sei-protocol/sei-docs",
+    "https://rest.sei-apis.com/cosmos/gov/v1beta1/proposals/132",
+    "https://github.com/sei-protocol/sips/blob/1e5d7f03ca29bd8b88c5323bde813b5e8ea12705/sips/sip-5.md"
    ],
    "network": {
     "probe": {
@@ -25959,7 +26422,21 @@
       "zh": "不是签名算法：花费时证明知道哈希原像，没有签名字段。"
      }
     }
-   ]
+   ],
+   "intro": {
+    "en": "Genoryn Krypton (GNR) is a private proof-of-work cryptocurrency: every transfer is hidden with zero-knowledge proofs. Mainnet launched on 3 November 2026. The site says its creator, 'Zarazi Sokani', is a pseudonym.",
+    "zh": "Genoryn Krypton（GNR）是隐私型工作量证明加密货币，每笔转账都用零知识证明隐藏。主网于 2026 年 11 月 3 日上线。官网称创建者 “Zarazi Sokani” 是化名。"
+   },
+   "intro_sources": [
+    "https://genoryn.io",
+    "https://github.com/genoryn/genoryn/blob/main/README.md"
+   ],
+   "recent_work": {
+    "date": "2026-12-17",
+    "en": "Released v1.0.82: adds an offline cryptographic inventory tool for developers; wallets need no changes.",
+    "zh": "发布 v1.0.82：为开发者新增离线加密清单工具，钱包无需任何改动。",
+    "url": "https://github.com/genoryn/genoryn/releases/tag/v1.0.82"
+   }
   },
   {
    "id": "neptune-privacy",
@@ -26187,7 +26664,21 @@
       "zh": "不是签名算法。Neptune Cash 哈希锁的 192 位强度变体（3 个域元素）。"
      }
     }
-   ]
+   ],
+   "intro": {
+    "en": "Neptune Privacy (XNT) is a privacy-focused digital cash protocol derived from Neptune Cash, with its own genesis on 28 November 2025. Its site describes it as a proof-of-work, community-governed project.",
+    "zh": "Neptune Privacy（XNT）是注重隐私的数字现金协议，派生自 Neptune Cash，有自己的创世区块（2025 年 11 月 28 日）。官网称其为工作量证明、社区治理的项目。"
+   },
+   "intro_sources": [
+    "https://github.com/neptuneprivacy/xnt-core/blob/main/README.md",
+    "https://neptune.io"
+   ],
+   "recent_work": {
+    "date": "2026-12-01",
+    "en": "Added wallet viewing addresses and a public RPC for updating stale transactions (v0.3.3).",
+    "zh": "新增钱包查看地址，以及更新过期交易的公开 RPC（v0.3.3）。",
+    "url": "https://github.com/neptuneprivacy/xnt-core/commit/d4f735480a3957ce14777c966b4e09030a33a323"
+   }
   },
   {
    "id": "stable",
@@ -26850,6 +27341,14 @@
       "zh": "P2QR 输出，单签和多签。代码取自 pq-crystals 参考实现；源码可读，但不是开源许可。"
      }
     }
+   ],
+   "intro": {
+    "en": "Kvanta5 (KV5) is a proof-of-work coin with a 231 million supply cap and 60-second blocks. The README says it targets users, miners, custodians and large settlements. Mainnet block 1 was mined in June 2026.",
+    "zh": "Kvanta5（KV5）是工作量证明币，供应上限 2.31 亿枚，约 60 秒出一个区块。其 README 称面向用户、矿工、托管方和大额结算。主网第 1 个区块于 2026 年 6 月挖出。"
+   },
+   "intro_sources": [
+    "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/main/README.md",
+    "https://kvanta5.live"
    ]
   },
   {
@@ -27139,7 +27638,21 @@
       "zh": "见证版本 3（MercaWeave）：分组所有权，可选地址。"
      }
     }
-   ]
+   ],
+   "intro": {
+    "en": "Mercatura (MCA) is a proof-of-work cryptocurrency built from Bitcoin Core code, with no premine, founder allocation or developer fee. Its public testnet began in October 2026 and mainnet in December 2026.",
+    "zh": "Mercatura（MCA）是基于比特币核心代码的工作量证明加密货币，称没有预挖、创始人份额或开发者费用。公开测试网于 2026 年 10 月开始，主网于 2026 年 12 月上线。"
+   },
+   "intro_sources": [
+    "https://github.com/Mercatura-Official/Mercatura-Core/blob/main/README.md",
+    "https://github.com/Mercatura-Official/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/doc/mainnet-v1.0.0.md#L9"
+   ],
+   "recent_work": {
+    "date": "2026-12-12",
+    "en": "Released v1.0.4: adds export and import of native post-quantum wallet seeds and keys, plus durable recovery.",
+    "zh": "发布 v1.0.4：新增原生抗量子钱包种子和密钥的导出导入，以及持久化钱包恢复。",
+    "url": "https://github.com/Mercatura-Official/Mercatura-Core/releases/tag/v1.0.4"
+   }
   },
   {
    "id": "asentum",
@@ -27390,7 +27903,15 @@
    "agility_note": {
     "en": "Not live: mainnet has not launched, so the project's PQC-only design must ship with it.",
     "zh": "尚未启用：主网还没上线，项目的纯抗量子设计要随主网一起发布。"
-   }
+   },
+   "intro": {
+    "en": "Asentum (ASE) is a layer-1 smart-contract platform where contracts are written in plain JavaScript. Only a public testnet is live; the project's site does not announce a mainnet.",
+    "zh": "Asentum（ASE）是一层智能合约平台，合约用普通 JavaScript 编写。目前只有公开测试网在运行；官网未宣布主网。"
+   },
+   "intro_sources": [
+    "https://www.asentum.com",
+    "https://github.com/asentum-network/social/blob/main/README.md"
+   ]
   },
   {
    "id": "retium",
@@ -27609,7 +28130,15 @@
    "agility_note": {
     "en": "Not live: the project has only a testnet, and no upgrade path is described.",
     "zh": "尚未启用：项目只有测试网，没有描述升级路径。"
-   }
+   },
+   "intro": {
+    "en": "Retium (RTM) is a layer-1 smart-contract blockchain built on prime-number mathematics, which its site says is original code and not a fork. A public testnet is running; mainnet has not been announced.",
+    "zh": "Retium（RTM）是一层智能合约区块链，建立在素数数学之上，官网称代码为原创而非分叉。公开测试网正在运行；主网尚未宣布。"
+   },
+   "intro_sources": [
+    "https://retium.org",
+    "https://docs.retium.org/whitepaper"
+   ]
   },
   {
    "id": "ritual",
@@ -28164,7 +28693,21 @@
       "zh": "恢复路径，可带延迟。"
      }
     }
-   ]
+   ],
+   "intro": {
+    "en": "PQCH (PostQuantum Cash) is an open-source proof-of-work cryptocurrency built on Bitcoin Core code. The project says its main network has been live since 27 November 2026, and that it has no token on other chains.",
+    "zh": "PQCH（PostQuantum Cash）是基于比特币核心代码的开源工作量证明加密货币。项目称主网自 2026 年 11 月 27 日起运行，且在其他公链上没有对应代币。"
+   },
+   "intro_sources": [
+    "https://pqch.org",
+    "https://github.com/pqch-core/pqch/blob/main/README.md"
+   ],
+   "recent_work": {
+    "date": "2026-11-27",
+    "en": "Released v1.0.0, which starts the PQCH main network on 27 November with no premine.",
+    "zh": "发布 v1.0.0：PQCH 主网于 11 月 27 日启动，无预挖。",
+    "url": "https://github.com/pqch-core/pqch/releases/tag/v1.0.0"
+   }
   },
   {
    "id": "verona",
@@ -29264,7 +29807,22 @@
       "zh": "签署带链标识的支付或操作消息。托管网络上只有运营方能提交交易。"
      }
     }
-   ]
+   ],
+   "intro": {
+    "en": "Quantum Bitcoin (QBX) is a research network with its own ledger, separate from Bitcoin. The project says its test network runs on three hosted peers of one operator, and test coins have no monetary value.",
+    "zh": "Quantum Bitcoin（QBX）是一个研究网络，有自己的账本，与比特币无关。项目称其测试网运行在由同一运营方托管的三个节点上，测试币没有货币价值。"
+   },
+   "intro_sources": [
+    "https://qbxchain.org",
+    "https://github.com/Rezamoradifar/Quantum-Bitcoin/blob/main/README.md",
+    "https://github.com/Rezamoradifar/Quantum-Bitcoin/blob/98e3b962ca2f7f99cdb384d9a74a14a657ba63c0/devnet/lab/NETWORK-RULES.md"
+   ],
+   "recent_work": {
+    "date": "2026-12-16",
+    "en": "Published Core 0.7.0 for local development and a bilingual web client; documented as testnet.",
+    "zh": "发布供本地开发的 Core 0.7.0 和中英双语网页客户端；文档标明为测试网。",
+    "url": "https://github.com/Rezamoradifar/Quantum-Bitcoin/commit/b235d51caad67163a2cdfb06a96b83ebbbdb5c4b"
+   }
   },
   {
    "id": "nimiq",
