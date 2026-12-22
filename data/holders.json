@@ -202,8 +202,8 @@
   },
   "stage": 4,
   "answer": {
-   "en": "It depends on the wallet: Zkool supports it, Zodl not yet; older addresses stay classical.",
-   "zh": "要看钱包：Zkool 支持，Zodl 还不支持；旧地址仍是传统签名。"
+   "en": "It depends on the wallet: Zkool and Zodl for Android have it; old addresses are classical.",
+   "zh": "要看钱包：Zkool 和安卓版 Zodl 支持；旧地址仍是传统签名。"
   },
   "signs": {
    "en": "Classical signatures; Bonsai (hash-based) on the new addresses",
@@ -1843,8 +1843,8 @@
   },
   "stage": 2,
   "answer": {
-   "en": "SIP-5 proposes ML-DSA-44 accounts, but it is a draft and there is no code.",
-   "zh": "SIP-5 提议 ML-DSA-44 账户，但还是草案，也没有代码。"
+   "en": "SIP-5 is Final, but its validator code is not merged and there is no account code yet.",
+   "zh": "SIP-5 已定为终稿，但验证者代码还没合并，账户部分还没有代码。"
   }
  },
  "plasma": {

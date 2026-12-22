@@ -889,7 +889,7 @@ def now_texts(c,holders,lines):
     rw=c.get('recent_work') or {}
     add(f'chains.json {cid}.recent_work',{'en':rw.get('en'),'zh':rw.get('zh')})
     h=holders.get(cid) or {}
-    for f in ('today','signal','action','signal_items'): add(f'holders.json {cid}.{f}',h.get(f))
+    for f in ('today','signal','action','signal_items','answer','signs','when'): add(f'holders.json {cid}.{f}',h.get(f))
     ln=lines.get(cid) or {}
     add(f'share-lines.json {cid}',{'en':ln.get('en'),'zh':ln.get('zh')})
     return out
