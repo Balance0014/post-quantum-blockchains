@@ -373,8 +373,8 @@ const UI = {
     grp_mix: (a) => `Stage ${a.map(([s, n]) => `${s}: ${n}`).join(" · ")}`,
     net_label: "Network status", net_all: "Any status",
     th_since: "Post-quantum since", sort_since: "Oldest post-quantum launch first",
-    since_na: "No sourced date yet", since_basis: { genesis: "genesis block", relaunch: "current mainnet's genesis", activation: "upgrade went live", deployment: "first deployed" },
-    d_since: "Post-quantum signatures live on mainnet since", since_missing: "No sourced date yet: the primary sources do not say when this went live on mainnet.",
+    since_na: "Date not yet sourced", since_basis: { genesis: "genesis block", relaunch: "current mainnet's genesis", activation: "upgrade went live", deployment: "first deployed" },
+    d_since: "Post-quantum signatures live on mainnet since", since_missing: "Date not yet sourced: the primary sources do not say when this went live on mainnet.",
     since_own: "Project statement",
     tl_h: "When post-quantum signatures reached mainnet",
     since_title: "Post-quantum signatures on mainnet, by year",
@@ -757,8 +757,8 @@ const UI = {
     grp_mix: (a) => a.map(([s, n]) => `阶段 ${s} ${n}`).join(" · "),
     net_label: "网络状态", net_all: "全部状态",
     th_since: "抗量子启用时间", sort_since: "抗量子启用：早的在前",
-    since_na: "暂无出处日期", since_basis: { genesis: "创世区块", relaunch: "现行主网的创世区块", activation: "升级生效", deployment: "首次部署" },
-    d_since: "主网抗量子签名启用日期", since_missing: "暂无出处日期：原始出处没有说明何时在主网上线。",
+    since_na: "日期尚无出处", since_basis: { genesis: "创世区块", relaunch: "现行主网的创世区块", activation: "升级生效", deployment: "首次部署" },
+    d_since: "主网抗量子签名启用日期", since_missing: "日期尚无出处：原始出处没有说明何时在主网上线。",
     since_own: "项目自述",
     tl_h: "抗量子签名哪天上了主网",
     since_title: "抗量子签名上主网的年份",
@@ -969,7 +969,7 @@ Object.assign(UI.en, {
   dp_not_l: "Not allowed", dp_not: "dropping the credit, presenting our stages as your rating, implying we endorse a project.",
   dp_ai_h: "Give it to your AI", dp_ai_p: "Copy a ready prompt: your AI reads llms.txt and calls the files.", dp_ai_b: "Copy the prompt",
   dp_prompt: (llms, oas, f) => `Read ${llms} and answer from it. For code, call ${f} (replace {id} with a chain id, for example bitcoin; spec: ${oas}). Credit: Post-Quantum Blockchains, github.com/Balance0014/post-quantum-blockchains.`,
-  dp_dl_h: "Download", dp_dl_p: (n, w) => `One row per chain, ${n + w} in all. The site counts ${n}; the other ${w} are pending listing, marked listing = watch in chains.csv and data/chains/index.json. Keep listing = listed to match the site.`, dp_dl_more: "All files",
+  dp_dl_h: "Download", dp_dl_p: (n, w) => `One row per chain, ${n + w} in all. The site counts ${n}; the other ${w} are pending listing, marked `listing = watch` in chains.csv and data/chains/index.json. Keep `listing = listed` to match the site.`, dp_dl_more: "All files",
   dp_code_h: "Call it from code", dp_code_p: "One chain, one line.",
   dp_cr_h: "Credit", dp_cr_p: "Credit is the only condition. Put this line where the data is shown:", dp_cr_ask: "We also ask you to show the check date and keep your copy up to date: a request, not a condition.",
   dp_credit_line: (site, d) => `Data: Post-Quantum Blockchains (${site}) · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014), data as of ${d}`,
@@ -1008,7 +1008,7 @@ Object.assign(UI.zh, {
   dp_not_l: "不能做的", dp_not: "去掉署名转发；把我们的阶段说成你的评级；暗示我们为项目背书。",
   dp_ai_h: "交给你的 AI", dp_ai_p: "复制一段现成的提示：AI 读 llms.txt，再去调用数据文件。", dp_ai_b: "复制提示",
   dp_prompt: (llms, oas, f) => `请读 ${llms} 并据此回答。写代码时调用 ${f}（把 {id} 换成链的 id，例如 bitcoin；接口说明：${oas}）。署名：抗量子区块链进度表，github.com/Balance0014/post-quantum-blockchains。`,
-  dp_dl_h: "下载", dp_dl_p: (n, w) => `每条链一行，共 ${n + w} 条。网站计 ${n} 条；另外 ${w} 条待收录，在 chains.csv 和 data/chains/index.json 里标为 listing = watch。只留 listing = listed，数字就和网站一致。`, dp_dl_more: "全部文件",
+  dp_dl_h: "下载", dp_dl_p: (n, w) => `每条链一行，共 ${n + w} 条。网站计 ${n} 条；另外 ${w} 条待收录，在 chains.csv 和 data/chains/index.json 里标为 `listing = watch`。只留 `listing = listed`，数字就和网站一致。`, dp_dl_more: "全部文件",
   dp_code_h: "用代码调用", dp_code_p: "一条链，一行命令。",
   dp_cr_h: "署名", dp_cr_p: "署名是唯一的条件。在用到数据的地方放上这一行：", dp_cr_ask: "也请标出核对日期并及时更新副本：这是请求，不是条件。",
   dp_credit_line: (site, d) => `出处：抗量子区块链进度表（${site}）· github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014），数据截至 ${d}`,
@@ -1022,7 +1022,7 @@ Object.assign(UI.zh, {
   api_ex: "示例", api_freq: (v) => `网络和 X 数据每天更新，出处每月重核。每个文件都带版本号 ${v} 和核对日期。字段只增加，不改名、不删除（结构第 1 版）。`,
   fields_h: "data/chains/{id}.json 的字段", fields_cols: ["字段", "含义"],
   proj_old: "（旧快照，2026-10-23，留给旧工具读）",
-  csv_h: "data/chains.csv 的列", csv_p: "每条链一行，按市值排名，待收录的链也在其中（见 listing 列）。chains.json 是我们的工作记录，里面 `listing.status` 写 `watch` 的链会比网站没计入的链多几条，筛选请用 chains.csv 或 data/chains/index.json。列只在末尾增加。",
+  csv_h: "data/chains.csv 的列", csv_p: "每条链一行，按市值排名，待收录的链也在其中（见 `listing` 列）。chains.json 是我们的工作记录，里面 `listing.status` 写 `watch` 的链会比网站没计入的链多几条，筛选请用 chains.csv 或 data/chains/index.json。列只在末尾增加。",
   csv_rows: [["id、name、ticker", "链的编号（与页面地址和接口一致）、名称和代币符号"], ["group", "旧分组，为已有用户保留：`top`、`optin`、`native` 或 `early`；应改用 `category`"], ["kind", "`upgrading`（上线时用传统签名）或 `native`（按抗量子设计），即 `chains.json` 里的记录"], ["market_cap_rank", "CoinGecko 市值排名，前 200 名以内才有，否则为空"], ["stage、stage_name", "阶段 0 到 5 和英文阶段名，见方法说明"], ["algorithm", "抗量子签名方案的白话说明，没有则为 `None yet`"], ["default_signature", "阶段 5 的链为 `post-quantum`，其余为 `classical`"], ["standard_status", "每个方案及其状态，写成 `方案=状态`，用 `; ` 分隔：`nist_standard`、`nist_selected`、`stateful_hash_based`、`nist_round3_candidate`、`nist_not_selected`、`variant_not_reviewed`（变体，或已公布的方案用了非标准参数）、`own_construction`；没有方案时为 `none`"], ["security_level", "所用参数的 NIST 安全类别 1 到 5（多组写成 `1 / 3 / 5`），或 `not_stated`、`unassessed`；阶段 3 以下为 `not_applicable`"], ["publicly_broken_parameters", "用过的某组参数已有公开的实际攻破时为 `yes`，否则为空"], ["coverage", "`default`、`optin`、`testnet` 或 `none`：今天谁能用上抗量子签名"], ["migration、migration_source", "已有的币怎样迁移（`native`、`available`、`planned`、`testnet`、`unknown` 或空）及出处"], ["audit、audit_source", "抗量子代码的外部审计：`partial`、`none_found`，不适用时为空，及出处"], ["pq_progress_90d、latest_pq_progress", "近 90 天内已录入的抗量子里程碑条数，以及最近一条的日期"], ["network_status", "每日网络巡查的结果：`ok`、`quiet`（超过预期时间没有新区块）或 `unknown`"], ["pq_mainnet_since、pq_mainnet_since_basis、pq_mainnet_since_source", "抗量子签名在现行主网可用的日期、这个日期的含义（`genesis`、`activation`、`relaunch`、`deployment`）及出处；还没有则为空"], ["stage_basis、stage_source", "阶段依据的那句话及其原始出处"], ["last_reviewed", "人工最近一次复核这条链的日期"], ["page", "这条链在本站的页面"], ["category", "`needs_upgrade`、`native` 或 `pre_mainnet`，见上面的字段说明"], ["credit", "转用这一行时要显示的署名"], ["data_version、data_checked", "数据版本号和数据核对日期"], ["listing", "`listed`（计入网站）或 `watch`（待收录：在文件里，但不计入网站上的任何数字）；只留 `listed`，数字就和网站一致"]],
   fields_rows: [["stage、stage_name", "阶段 0 到 5，见方法说明；中英文阶段名"], ["category", "`needs_upgrade`（主网上线时默认用传统签名）、`native`（从创世起默认抗量子）或 `pre_mainnet`（只有测试网或开发网），见方法说明"], ["group", "旧字段，为已有用户保留，应改用 `category`。取值 `top`、`optin`、`native` 或 `early`"], ["market_cap_rank", "CoinGecko 市值排名，在前 200 名以内才有，否则为 `null`。同一个数在 `chains.json` 里叫 `mcap_rank`，在 `chains.csv` 里叫 `market_cap_rank`；三处来自同一份名单，不一致时生成会直接失败"], ["signature_sets", "可选，只在链接受多种配置时出现：每种配置一个对象，含 `scheme`、`family`、`params`（纯文本，如 `Rainbow(16,72,8,48)`）、`param_std`（true：NIST 发布过的参数集；false：非标准参数）、`track`（状态键）、`role`（`default`、`selectable`、`legacy`、`testnet`、`proposed`）、`since`、`break`（这组参数的公开攻破的日期、出处和说明，为空表示未找到）和 `source`。在 `chains.csv` 里是 `signature_sets` 列：`参数 | standard_parameters 或 non_standard_parameters | NIST 状态 | 角色 | 攻破日期或 none_found`，多行用 ` ; ` 连接"], ["schemes", "每个签名方案及其状态：`std`（NIST 标准）、`sel`（NIST 已选定，标准制定中）、`hash`（有状态哈希签名，NIST SP 800-208）、`round3`（NIST 附加签名第 3 轮候选）、`dropped`（NIST 未选用）、`var`（变体或非标准参数 · 未经外部评估）、`custom`（自研方案）、`none`（尚无）"], ["coverage", "`default`、`optin`、`testnet` 或 `none`：今天谁能用上抗量子签名"], ["migration、audit", "已有的币怎样迁移；抗量子代码有没有外部审计"], ["post_quantum_mainnet_since", "抗量子签名在现行主网上可用的日期，没有则为 `null`"], ["basis、basis_source", "阶段依据的那句话及其原始出处"], ["last_reviewed、data_checked", "人工最近一次复核这条链的日期；读取网络数据的日期"], ["page、badge、card", "中英文页面、徽章和卡片的链接"], ["attribution、license", "要显示的署名和许可"]],
   emb_h: "嵌入实时徽章或卡片", emb_p: "选一条链和一种格式；每段代码都自带署名。",
@@ -4191,7 +4191,7 @@ function renderData() {
   const one = `curl -s ${o}data/chains/bitcoin.json | jq '{name, stage, stage_name: .stage_name.${lang}}'`;
   const credit = L("dp_credit_line")(D.site_url, fmtDate(D.asof));
   const cs = citeSet(D.site_url, D.asof);
-  const card = (h, p, body) => `<div class="card dcard"><div class="dcard-t"><h2>${esc(h)}</h2><p>${esc(p)}</p></div><div class="dcard-b">${body}</div></div>`;
+  const card = (h, p, body) => `<div class="card dcard"><div class="dcard-t"><h2>${esc(h)}</h2><p>${esc(p).replace(/`([^`]+)`/g, "<code>$1</code>")}</p></div><div class="dcard-b">${body}</div></div>`;
   const cards = `<div class="dcards">
     ${card(L("dp_ai_h"), L("dp_ai_p"), `<button type="button" class="btn primary" data-copy="sn-ai">${esc(L("dp_ai_b"))}</button><pre class="mono" id="sn-ai" hidden>${esc(prompt)}</pre><a class="more-l" href="${llms}" target="_blank" rel="noopener">llms.txt →</a>`)}
     ${card(L("dp_dl_h"), L("dp_dl_p")(D.chain_count, D.watch_n || 0), `<span class="row-btns"><a class="btn primary" href="${D.base}data/chains.csv" download>${ICON_DL}CSV</a><a class="btn" href="${D.base}data/chains.json" download>${ICON_DL}JSON</a></span><a class="more-l" href="#files">${esc(L("dp_dl_more"))} →</a>`)}
