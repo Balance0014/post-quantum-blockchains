@@ -21577,8 +21577,8 @@
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "stage_basis": {
-    "en": "Since the epoch change of 2026-12-21 15:22:50 UTC, feature 107 is on in the Aptos mainnet: an account can rotate its key to a post-quantum SLH-DSA key (AIP-137).",
-    "zh": "自 2026-12-21 15:22:50 UTC 的纪元切换起，功能 107 已在 Aptos 主网打开：账户可把密钥轮换为抗量子的 SLH-DSA 密钥（AIP-137）。"
+    "en": "On mainnet since 2026-12-21: accounts can switch to an SLH-DSA key (AIP-137).",
+    "zh": "自 2026-12-21 起主网可用：账户可换成 SLH-DSA 密钥（AIP-137）。"
    },
    "algo": {
     "en": "SLH-DSA-SHA2-128s (FIPS 205) accounts are switched on in mainnet and testnet. ML-DSA-44 (FIPS 204) authenticators are merged in the main code branch behind a separate flag (133), off on testnet and mainnet.",
@@ -21593,8 +21593,8 @@
     "zh": "权益证明（PoS）· AptosBFT"
    },
    "holder_can_use_today": {
-    "en": "An account can rotate its authentication key to an SLH-DSA-SHA2-128s key on mainnet (AIP-137, since 2026-12-21). We did not check which wallets offer it; accounts that do not rotate keep their classical keys.",
-    "zh": "账户可在主网把认证密钥轮换为 SLH-DSA-SHA2-128s 密钥（AIP-137，自 2026-12-21 起）。我们没有核对哪些钱包已支持；不轮换的账户仍用传统密钥。"
+    "en": "Yes: an account can switch to an SLH-DSA-SHA2-128s key (AIP-137). Wallet support not checked.",
+    "zh": "可以：账户可换成 SLH-DSA-SHA2-128s 密钥（AIP-137）；钱包支持未核。"
    },
    "agility": "fork",
    "note": {
