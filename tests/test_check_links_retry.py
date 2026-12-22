@@ -93,6 +93,28 @@ class BotBlocked403(unittest.TestCase):
         broken, _, excused, _ = C.classify({h: (503, '')}, links, {})
         self.assertEqual([r[0] for r in broken], [h])
 
+    def test_the_printed_list_names_a_bot_wall_host_without_crashing(self):
+        # 12-22: classify() excused the host, then the printed list looked it up in the allowlist only and raised
+        # KeyError: 'etc.blockscout.com', so the run died before it named the one broken link
+        h = 'https://etc.blockscout.com/api/v2/stats'
+        a = 'https://medium.com/a'
+        links = {h: ['p'], a: ['p']}
+        allowed = {'medium.com': 'bot protection'}
+        _, _, excused, _ = C.classify({h: (403, ''), a: TIMEOUT}, links, allowed)
+        lines = C.excused_lines(excused, allowed)
+        self.assertTrue(any(h in ln and 'bot wall' in ln and 'found 2026-12-22' in ln for ln in lines), lines)
+        self.assertTrue(any(a in ln and 'bot protection' in ln for ln in lines), lines)
+
+    def test_every_bot_wall_entry_is_dated(self):
+        for host, why in C.BOT_BLOCKS_403.items():
+            self.assertRegex(why, r'found \d{4}-\d{2}-\d{2}', host)
+
+    def test_main_prints_the_excused_through_the_shared_reason(self):
+        src = (ROOT / 'scripts/check_links.py').read_text(encoding='utf-8')
+        body = src[src.index('def main():'):]
+        self.assertIn('excused_lines(excused, allowed)', body)
+        self.assertNotIn('allowed[urlparse', body)
+
 
 if __name__ == '__main__':
     sys.exit(unittest.main(verbosity=2))

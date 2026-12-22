@@ -1004,6 +1004,31 @@ def split_top(sel):
 # how much of a page's HTML counts as its first screen (on the home page: the answer, the figures and the first two charts)
 CRITICAL_CHARS = 26000
 
+# 0.7.29 moved the chain list up to the first screen of the home page, under the answer; the 26000 characters then ended inside
+# the filter sheet (30 KB of chips, a closed sheet on a phone), so the list's own rules (its heading row, the table, the rows)
+# were missing from the inline style: the phone painted the list 12 px low and moved it when the stylesheet arrived (CLS 0.16
+# to 0.20 in CI Lighthouse, home 92 and zh home 89). When the window cuts into the list, it runs on through the list's first
+# FIRST_ROWS rows, so everything a reader sees in the first screen is drawn once, in its place.
+FIRST_ROWS = 8
+
+
+def first_screen(app_html):
+    """The part of a page's app HTML that is its first screen: CRITICAL_CHARS characters, and when those cut into the chain
+    list (#chains), on to the end of its first FIRST_ROWS rows."""
+    end = CRITICAL_CHARS
+    i = app_html.find('id="chains"')
+    if 0 <= i < end:
+        t = app_html.find('<tbody id="tbody"', i)
+        if t >= 0:
+            for _ in range(FIRST_ROWS):
+                n = app_html.find('</tr>', t)
+                if n < 0:
+                    break
+                t = n + 5
+            end = max(end, t)
+    return app_html[:end]
+
+
 # classes the script adds before or right after the first paint; pq-hold and pq-cv are set on <html> by the early script in
 # the page head, so their rules (the page held hidden until the reader's place is back) must be in the inline style: Firefox
 # can lay out and paint before the full stylesheet arrives, and then showed the top for a frame (12-10, CI Firefox)
@@ -3631,7 +3656,7 @@ def main():
         fill['sw'] = '' if args.no_sw else ('<script>if("serviceWorker"in navigator)addEventListener("load",function(){try{navigator.serviceWorker.register("' + base + 'sw.js").catch(function(){})}catch(e){}})</script>')
         fill['fail'] = fail_script(json.dumps([t['fail_t'], t['fail_a'], t['fail_old']], ensure_ascii=False))
         page = re.sub(r'\{\{(\w+)\}\}', lambda m: str(fill[m.group(1)]), page_tpl)
-        crit = critical_css(css_text, page[page.index('<body>'):page.index('<main id="main" tabindex="-1">') + 30] + r['app'][:CRITICAL_CHARS])
+        crit = critical_css(css_text, page[page.index('<body>'):page.index('<main id="main" tabindex="-1">') + 30] + first_screen(r['app']))
         sheet = f'{base}assets/style.css?v={version}'
         css = (f'<style>{crit}</style><link rel="preload" href="{sheet}" as="style" onload="this.onload=null;this.rel=\'stylesheet\'" onerror="pqE(\'css\',this.href)">'
                f'<noscript><link rel="stylesheet" href="{sheet}"></noscript>')

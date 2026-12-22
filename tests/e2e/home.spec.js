@@ -51,13 +51,16 @@ test.describe('Home', () => {
       await expectAtTable(page);
     }
     await page.goto(page.url().split('#')[0]);
-    // the one entry card (the native chains): the eight most recently active native chains, most recent first, each with "N days ago · kind"
+    // the one entry card (the native chains): the eight most recently active native chains, most recent first, each with its date and what it did
     await expect(page.locator('.entries .entry')).toHaveCount(1);
     await expect(page.locator('.entries .entry .en-n b')).toHaveCount(1);
     await expect(page.locator('.entries .en-nat .nat-a')).toHaveCount(8);
-    const act = await page.locator('.entries .en-nat .nat-w').evaluateAll((ws) => ws.map((w) => w.dataset.ago));
+    // 0.7.29 (12-22 review B2): each chain's date sits on its name's line, and what it did lately is shown whole, never cut with an ellipsis
+    const act = await page.locator('.entries .en-nat .nat-d').evaluateAll((ws) => ws.map((w) => w.getAttribute('datetime')));
+    expect(act).toHaveLength(8);
     expect(act, 'most recently active first').toEqual([...act].sort().reverse());
-    for (const w of await page.locator('.entries .en-nat .nat-w').allTextContents()) expect(w).toMatch(/ · /);
+    const cut = await page.locator('.entries .en-nat .nat-w').evaluateAll((ws) => ws.filter((w) => !w.textContent.trim() || w.scrollWidth > w.clientWidth + 1 || getComputedStyle(w).textOverflow === 'ellipsis').map((w) => w.textContent));
+    expect(cut, 'every sentence shown whole').toEqual([]);
     // one card: the 7-day count and its change, linking to the attention page and to the posts on X
     await expect(page.locator('.kpis .kpi')).toHaveCount(1);
     await expect(page.locator('.kpis .kpi .term.i')).toHaveCount(1);

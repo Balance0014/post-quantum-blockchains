@@ -2152,7 +2152,16 @@ html.pq-cv :is(.layer + .layer,.figs,#fig-algo,footer.site){content-visibility:v
 @media (max-width:600px){.nat-a{padding-inline:2px;gap:4px}.nat-n{gap:4px}.nat-n b{font-size:var(--t-xs)}}
 @media (max-width:400px){.nat-n b{white-space:normal;overflow-wrap:anywhere}}
 .nat-n .sdot{width:7px;height:7px}
-.nat-w{font-size:var(--t-xs);color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nat-w{font-size:var(--t-xs);color:var(--ink-3)}
+/* 0.7.29 (12-22 review B2): what each chain did lately is read whole. The name's line carries the date at its end; the sentence
+   wraps under the name, as many lines as it takes, never cut. One column on a phone, columns of at least 300 px from 641 px up. */
+.entries .en-nat .nat-l{grid-template-columns:minmax(0,1fr);gap:4px var(--sp-4)}
+@media (min-width:641px){.entries .en-nat .nat-l{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
+.en-nat .nat-a{align-items:flex-start;padding-block:8px;flex:1 1 auto;width:100%;box-sizing:border-box}.en-nat .nat-a > .cic{margin-top:2px;flex:none}
+.en-nat .nat-t{flex:1 1 auto}
+.en-nat .nat-n b{font-size:var(--t-sm)}
+.en-nat .nat-d{margin-left:auto;padding-left:var(--sp-2);flex:none;font-size:var(--t-xs);color:var(--ink-3);white-space:nowrap}
+.en-nat .nat-w{margin-top:2px;font-size:var(--t-sm);line-height:1.5;color:var(--ink-2);white-space:normal;overflow-wrap:anywhere}
 /* phones (12-03): each milestone is one line (date, chain, what happened, cut with an ellipsis), and the whole line opens the chain */
 @media (max-width:600px){.lp-strip{padding-block:6px;row-gap:2px}.lp-strip ol{gap:0}.lp-strip .when{min-width:4.6em}.lp-strip li{position:relative;align-items:center;min-height:44px}.lp-strip .lps-c{position:static;flex:0 1 auto;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lp-strip .lps-c::after{top:0;bottom:0;left:0;right:0} /* 0.7.26: rows 44px tall, the whole row answers the tap (28px rows shared their hit areas) */.lp-strip .lps-t{flex:1 1 0}.nat-l{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .cu{font-variant-numeric:tabular-nums}
@@ -2737,6 +2746,9 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 @media (max-width:640px){.layer + .layer{padding-top:32px}}
 /* a source link sits on the same line as its fact */
 .kv .v > br{display:none}.kv .v > .note-small{display:inline;margin-left:8px}
+/* the network row is several facts, one per line (status; latest block and where to check it; why it matters): its own line breaks stay,
+   so it never reads 「运行中最新区块」 or leaves 「义。」 alone on a line (12-22 review) */
+.kv .v > .kv-stack{display:block}
 /* the folded sections (chain basics, for project teams): the evidence row's look, with a count */
 .fold-ph>summary h2{font-size:var(--t-xl)}
 .ev-b > .note-small{margin:0 0 8px}

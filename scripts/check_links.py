@@ -191,6 +191,27 @@ BOT_BLOCKS_403 = {
 }
 
 
+def excuse(host, status, allowed):
+    """Why a failed answer from host is excused, or None: the allowlist's reason, or a dated bot-wall entry (403 only).
+    classify() and the printed list both ask here, so a host excused by one is always named by the other (12-22: the
+    printed list read only the allowlist and crashed with KeyError on the first bot-wall host)."""
+    if host in allowed:
+        return allowed[host]
+    if status == 403 and host in BOT_BLOCKS_403:
+        return f'bot wall, {BOT_BLOCKS_403[host]}'
+    return None
+
+
+def excused_lines(excused, allowed):
+    """The printed lines for the excused links, one per link, plus a warning for an allowlisted host that timed out."""
+    out = []
+    for url, status, note, where in excused:
+        if is_transient(status, note):
+            out.append(f'::warning::allowlisted host timed out or refused, not judged: {url} ({status or note})')
+        out.append(f'  allowlisted {status or note}: {url} ({excuse(urlparse(url).netloc, status, allowed)})')
+    return out
+
+
 def classify(results, links, allowed, on_base=None):
     """Sort the answers: (broken, inherited, excused, limited). A link that did not open is broken, unless its host is
     allowlisted (excused), the answer was 429 (limited: not judged, listed), or on_base (the links of the pull request's base
@@ -205,7 +226,7 @@ def classify(results, links, allowed, on_base=None):
             continue
         host = urlparse(url).netloc
         row = (url, status, note, links[url])
-        if host in allowed or (status == 403 and host in BOT_BLOCKS_403):
+        if excuse(host, status, allowed):
             excused.append(row)
         elif on_base is not None and url in on_base:
             inherited.append(row)
@@ -391,10 +412,8 @@ def main():
           f'{len(x_links)} links to X not requested, {len(soft)} explorer pages not judged')
     for url, where in limited:
         print(f'  RATE LIMITED, not judged: {url} (in {where})')
-    for url, status, note, where in excused:
-        if is_transient(status, note):
-            print(f'::warning::allowlisted host timed out or refused, not judged: {url} ({status or note})')
-        print(f'  allowlisted {status or note}: {url} ({allowed[urlparse(url).netloc]})')
+    for line in excused_lines(excused, allowed):
+        print(line)
     for url, status, note, where in inherited:
         print(f'::warning::link already broken on {args.base_rev[:10]}, not changed by this pull request: {url} ({status or note})')
         print(f'  BROKEN BEFORE THIS PULL REQUEST (warning, does not fail it) {status or note}: {url} (in {where})')
