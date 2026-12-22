@@ -2724,3 +2724,25 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 @media (prefers-reduced-motion:reduce){.sigsz-sheet.sigsz-bs{transition:none}}
 /* 0.7.25: on a touch screen every text box is 16px (a smaller one makes an iPhone zoom the page on focus) and a finger's 44px tall */
 @media (pointer:coarse){input[type="text"],input[type="search"],input:not([type]){font-size:16px;min-height:44px}}
+/* 0.7.29 breathing room (12-22 review): the text people read is 15px on a phone and 16px from 641px up; tables, chips and labels keep their sizes.
+   Spacing here uses only 4, 8, 12, 16, 24, 32, 48. */
+.answer .basis,.answer .claim + p,.holder dd,.holder dd p,.holder .hold-list li,.progress-body .ev,.progress-body p,.prose p,.prose li,.dsec > p,.xtalk p{font-size:15px;line-height:1.6}
+@media (min-width:641px){.answer .basis,.answer .claim + p,.holder dd,.holder dd p,.holder .hold-list li,.progress-body .ev,.progress-body p,.prose p,.prose li,.dsec > p,.xtalk p{font-size:16px}}
+.dsec + .dsec,.layer + .layer{margin-top:32px}
+.dsec{gap:16px}
+.holder{padding-top:24px}
+@media (max-width:640px){.layer + .layer{padding-top:32px}}
+/* a source link sits on the same line as its fact */
+.kv .v > br{display:none}.kv .v > .note-small{display:inline;margin-left:8px}
+/* the folded sections (chain basics, for project teams): the evidence row's look, with a count */
+.fold-ph>summary h2{font-size:var(--t-xl)}
+.ev-b > .note-small{margin:0 0 8px}
+/* the attention page: one main number, three lines under it */
+.att-main{display:grid;gap:16px;padding:24px;max-width:860px}
+.att-n{display:grid;gap:4px}.att-n b{font:600 40px var(--f-mono);line-height:1.1}.att-n > span{font-size:15px;color:var(--ink-2)}
+.att-line{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px;color:var(--ink-2)}
+.att-line b,.att-line .chg{font-family:var(--f-mono);font-weight:600;color:var(--ink)}
+@media (max-width:640px){.att-n b{font-size:32px}.att-main{padding:16px}}
+/* compare and answer pages: a source link follows its text instead of taking a line */
+.answer .cite-src,.answer .facts dd > a{display:inline}
+.below-fold{margin-top:32px}

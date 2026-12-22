@@ -243,6 +243,22 @@ OWN_FAMILY = (('multivariate', ('multivariate', 'rainbow', 'uov')), ('lattice', 
 LIVE_ROLES = ('default', 'selectable', 'validators')  # a signature set's roles that mean it is in use on mainnet (proposed, testnet, experimental, verify, legacy do not)
 
 
+SET_KEY = (('ml-dsa', 'mldsa'), ('dilithium', 'mldsa'), ('falcon', 'falcon'), ('slh-dsa', 'slhdsa'), ('sphincs', 'slhdsa'), ('xmss', 'xmss'), ('wots', 'wots'))
+
+
+def scheme_roles(c):
+    """{scheme key: role} for a chain at stage 4 or 5 whose signature set for that scheme is not in use on mainnet ('proposed',
+    'testnet', ...): the chain page lists such a scheme after the ones in use and says what it is. Schemes in use are absent."""
+    if c['stage'] < 4 or not live_families(c):
+        return {}
+    got = {}
+    for s in c.get('sig_sets') or []:
+        k = next((key for w, key in SET_KEY if w in s['scheme'].lower()), None)
+        if k:
+            got.setdefault(k, []).append(s.get('role'))
+    return {k: next((r for r in ('testnet', 'proposed') if r in rs), rs[0]) for k, rs in got.items() if not any(r in LIVE_ROLES for r in rs)}
+
+
 def live_families(c):
     """The families of the chain's signature sets in use on mainnet, or None when the chain is below stage 4 or its sets name none
     (then nothing is filtered). A chain at stage 4 or 5 is grouped by what it runs, not by what it has proposed or tries on a testnet."""
@@ -858,7 +874,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'aliases': (c.get('aliases') or []) + [a for a in c.get('zh_aliases') or [] if a not in (c.get('aliases') or [])], 'pinyin': c.get('pinyin') or [], 'formerly': c.get('formerly'),
         # J3: for stages 0 and 1, where we looked and found nothing (our dated, sourced checks marked nothing_found)
         'looked': [{'date': x.get('date'), 'en': x.get('name'), 'zh': x.get('zh'), 'url': x.get('source_url')} for x in c.get('checks', []) if x.get('nothing_found')] if c['stage'] <= 1 else [],
-        'group': group_of(c, rank), 'category': category_of(c), 'rank': rank, 'stage': c['stage'], 'algo': c['algo'], 'chips': c['algo_chips'], 'fam': families(c), 'sfam': sig_families(c), 'ssf': ss_filter(c),
+        'group': group_of(c, rank), 'category': category_of(c), 'rank': rank, 'stage': c['stage'], 'algo': c['algo'], 'chips': c['algo_chips'], 'fam': families(c), 'sfam': sig_families(c), 'srole': scheme_roles(c), 'ssf': ss_filter(c),
         'consensus': c.get('consensus'), 'holder': c['holder_can_use_today'], 'note': c.get('note'), 'four': c.get('four'),
         'latest': {'date': ls.get('date'), 'en': ls.get('text'), 'zh': ls.get('zh'), 'checked': bool(ls.get('is_check_date'))},
         'checked': (n.get('block', {}).get('queried_at_utc') or net.get('checked_at_utc') or '')[:10] or None,

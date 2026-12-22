@@ -27,6 +27,13 @@ class FamilyInUse(unittest.TestCase):
         self.assertNotIn('lattice', {n['fam'] for n in B.nist_map(c)})
         self.assertNotIn('lattice', B.sig_families(c))
 
+    def test_aptos_chips_say_ml_dsa_is_only_proposed(self):
+        self.assertEqual(B.scheme_roles(chain(4, SETS)), {'mldsa': 'proposed'})
+        self.assertEqual(B.scheme_roles(chain(3, SETS)), {})
+        src = (ROOT / 'scripts' / 'site' / 'app.js').read_text(encoding='utf-8')
+        self.assertIn('(sr[a[0]] ? 1 : 0) - (sr[b[0]] ? 1 : 0)', src)  # the chips put what is in use first
+        self.assertEqual(src.count('role_not_live: {'), 2)
+
     def test_below_stage_4_nothing_is_filtered(self):
         self.assertIsNone(B.live_families(chain(3, SETS)))
 
