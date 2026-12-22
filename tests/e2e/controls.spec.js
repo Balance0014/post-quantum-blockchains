@@ -252,14 +252,19 @@ const zhLines = () => {
   const box = (n) => { let x = n.parentElement; while (x && /^(inline|contents)$/.test(getComputedStyle(x).display)) x = x.parentElement; return x; };
   const main = document.querySelector('main'), groups = new Map();
   const tw = document.createTreeWalker(main, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+  // an element that is its own box (a 44px source link drawn inline-block since 0.7.28, a row of chips) ends the run of text before
+  // it: the text after it is not judged against the text before it (0.7.29: "出处：" at a line's end, then the link on the next
+  // line with "· " beside it, was read as a line starting with "·"; "Falcon-1024", its chips, then "设计者" as a number split
+  // from its word). Text inside the box is judged on its own, as before
+  const own = (e) => e.tagName === 'BR' || (!/^(inline|contents|none)$/.test(getComputedStyle(e).display) && !hidden(e));
   for (let n; (n = tw.nextNode());) {
-    if (n.nodeType === 1 ? n.tagName !== 'BR' : !n.data.trim() || hidden(n.parentElement)) continue;
+    if (n.nodeType === 1 ? !own(n) : !n.data.trim() || hidden(n.parentElement)) continue;
     const c = box(n); if (!groups.has(c)) groups.set(c, []); groups.get(c).push(n);
   }
   for (const [c, nodes] of groups) {
     let prev = null, sp = false;
     for (const n of nodes) {
-      if (n.nodeType === 1) { prev = null; continue; }
+      if (n.nodeType === 1) { prev = null; sp = false; continue; }
       for (let i = 0; i < n.data.length; i++) {
         if (/\s/.test(n.data[i])) { sp = true; continue; }
         const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1);

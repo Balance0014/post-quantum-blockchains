@@ -116,5 +116,32 @@ class BotBlocked403(unittest.TestCase):
         self.assertNotIn('allowed[urlparse', body)
 
 
+class CiTimeouts(unittest.TestCase):
+    """12-22: pqch.org times out from every CI runner on all three tries and answers from elsewhere. Only a timeout (or a refused or
+    reset connection) from a dated CI-timeout host is excused; a 404, a 5xx, a dead host name or a certificate error from it still
+    fails, and a timeout from any other host still fails."""
+    def test_only_a_timeout_from_the_listed_host_is_excused(self):
+        p, q, o = 'https://pqch.org', 'https://pqch.org/', 'https://other.example/'
+        links = {p: ['a'], q: ['b'], o: ['c']}
+        broken, _, excused, _ = C.classify({p: TIMEOUT, q: (0, 'ConnectionRefusedError: [Errno 111] Connection refused'), o: TIMEOUT}, links, {})
+        self.assertEqual(sorted(r[0] for r in excused), [p, q])
+        self.assertEqual([r[0] for r in broken], [o])
+        for bad in ((404, 'Not Found'), (503, ''), (0, 'URLError: <urlopen error [Errno -2] Name or service not known>'),
+                    (0, 'URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed>')):
+            broken, _, excused, _ = C.classify({p: bad}, {p: ['a']}, {})
+            self.assertEqual(([r[0] for r in broken], excused), ([p], []), bad)
+
+    def test_the_printed_list_names_the_reason_and_warns(self):
+        p = 'https://pqch.org'
+        _, _, excused, _ = C.classify({p: TIMEOUT}, {p: ['a']}, {})
+        lines = C.excused_lines(excused, {})
+        self.assertTrue(any(ln.startswith('::warning::') and p in ln for ln in lines), lines)
+        self.assertTrue(any(p in ln and 'times out from CI' in ln and 'found 2026-12-22' in ln for ln in lines), lines)
+
+    def test_every_entry_is_dated(self):
+        for host, why in C.CI_TIMEOUTS.items():
+            self.assertRegex(why, r'found \d{4}-\d{2}-\d{2}', host)
+
+
 if __name__ == '__main__':
     sys.exit(unittest.main(verbosity=2))

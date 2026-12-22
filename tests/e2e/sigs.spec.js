@@ -72,7 +72,10 @@ test('every chain with sig_sets shows its table (or the one line when the list i
     expect(sumM, `${id}: no status sentence`).toBeTruthy();
     const sum = text(sumM[1]);
     if (n === 0) {
-      expect(sum, id).toContain(lang === 'zh' ? '未找到可核实的签名算法实现' : 'No verifiable signature implementation found');
+      // 0.7.29: no post-quantum signature to describe (Nimiq has none, Ozone Chain only claims one), so the one line says so, and the
+      // section offers no share (a share of "0 parameter sets" said a standard and break status, and linked to a page never built)
+      expect(sum, id).toContain(lang === 'zh' ? '未找到可核实的抗量子签名实现' : 'No verifiable post-quantum signature implementation found');
+      expect(html.includes('id="sh-sec-d-sigs"'), `${id}: no share of an empty signature section`).toBe(false);
       continue;
     }
     expect(text((html.match(/<h3[^>]*id="d-sigs"[^>]*>([\s\S]*?)<\/h3>/) || [])[1] || ''), id).toBe(lang === 'zh' ? '签名算法明细' : 'Signature algorithms');

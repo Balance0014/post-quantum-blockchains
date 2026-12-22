@@ -2885,7 +2885,7 @@
     "pq": "core",
     "news": {
      "en": "TRON's proposal added quantum-resistant SLH-DSA signatures, off by default; the code is still open.",
-     "zh": "TRON 提案加入抗量子 SLH-DSA 签名，默认关闭；代码仍在审阅。"
+     "zh": "波场提案加入抗量子 SLH-DSA 签名，默认关闭；代码仍在审阅。"
     }
    },
    "milestones": [
@@ -2959,7 +2959,7 @@
      "pq": "core",
      "news": {
       "en": "TRON's testnet release kept its quantum-resistant Falcon-512 and ML-DSA-44 signatures while updating the base software.",
-      "zh": "TRON 测试网版本在更新基础软件的同时保留了抗量子 Falcon-512 和 ML-DSA-44 签名。"
+      "zh": "波场测试网版本在更新基础软件的同时保留了抗量子 Falcon-512 和 ML-DSA-44 签名。"
      }
     },
     {
@@ -2978,7 +2978,7 @@
      "pq": "core",
      "news": {
       "en": "TRON merged quantum-resistant signature code into a test branch, not its main release.",
-      "zh": "TRON 把抗量子签名代码合并进测试分支，未进主发布版。"
+      "zh": "波场把抗量子签名代码合并进测试分支，未进主发布版。"
      }
     },
     {
@@ -2998,7 +2998,7 @@
      "verified": true,
      "news": {
       "en": "TRON's proposal added quantum-resistant SLH-DSA signatures, off by default; the code is still open.",
-      "zh": "TRON 提案加入抗量子 SLH-DSA 签名，默认关闭；代码仍在审阅。"
+      "zh": "波场提案加入抗量子 SLH-DSA 签名，默认关闭；代码仍在审阅。"
      },
      "pq": "core"
     }
@@ -6941,8 +6941,8 @@
    ],
    "recent_work": {
     "date": "2026-12-19",
-    "en": "Qrysm, the client for QRL's new chain, merged fixes for validator issues.",
-    "zh": "QRL 新链的 Qrysm 客户端合并了几处验证者相关的修复。",
+    "en": "QRL's new-chain client fixed duplicate entries in validators' slashing-protection records.",
+    "zh": "QRL 新链客户端修复了验证者防罚没记录中的重复条目。",
     "url": "https://github.com/theQRL/qrysm/commit/dbbc3a312d17babd92c977df6b7ae35c575e2498"
    }
   },
@@ -7794,8 +7794,8 @@
    ],
    "recent_work": {
     "date": "2026-12-20",
-    "en": "Node updates fix two kinds of node crashes.",
-    "zh": "节点更新修复了两类节点崩溃问题。",
+    "en": "Node update fixes two startup crashes on 32-bit ARM devices.",
+    "zh": "节点更新修复了 32 位 ARM 设备上的两处启动崩溃。",
     "url": "https://github.com/demlabs-cellframe/cellframe-node/commit/0afe9fbcca225c01c7c046218395e93f8fbf714b"
    }
   },
@@ -8265,8 +8265,8 @@
    ],
    "recent_work": {
     "date": "2026-12-10",
-    "en": "Node update makes nodes faster and rejects invalid blocks on forks more strictly.",
-    "zh": "节点更新让节点更快，并更严格地拒绝分叉上的无效区块。",
+    "en": "Node update lets a wallet raise the fee of its pending transaction and makes proof generation faster.",
+    "zh": "节点更新让钱包可以给自己待确认的交易加手续费，证明生成也更快了。",
     "url": "https://github.com/Neptune-Crypto/neptune-core/releases/tag/v0.21.0"
    }
   },
@@ -10497,7 +10497,7 @@
     "pq": "core",
     "news": {
      "en": "Dash merged quantum-resistant upgrade code, switched off for now.",
-     "zh": "Dash 合并了抗量子升级代码，暂时关闭。"
+     "zh": "达世币合并了抗量子升级代码，暂时关闭。"
     }
    },
    "milestones": [
@@ -10518,7 +10518,7 @@
      "pq": "core",
      "news": {
       "en": "Dash merged quantum-resistant ML-DSA-65 identity keys for its Platform layer; not released.",
-      "zh": "Dash 为 Platform 层合并了抗量子 ML-DSA-65 身份密钥；尚未发布。"
+      "zh": "达世币为 Platform 层合并了抗量子 ML-DSA-65 身份密钥；尚未发布。"
      }
     },
     {
@@ -10537,7 +10537,7 @@
      "pq": "core",
      "news": {
       "en": "Dash published a plan: quantum-resistant ML-DSA keys for masternodes by January 2027 and new addresses by February.",
-      "zh": "Dash 公布计划：2027 年 1 月主节点用上抗量子 ML-DSA 密钥，2 月推出新地址类型。"
+      "zh": "达世币公布计划：2027 年 1 月主节点用上抗量子 ML-DSA 密钥，2 月推出新地址类型。"
      }
     },
     {
@@ -10548,7 +10548,7 @@
      "zh": "dashpay/dash PR #8317 合并：加入 pqai 部署，状态为 NEVER_ACTIVE。没有发布版本包含它。",
      "news": {
       "en": "Dash merged quantum-resistant upgrade code, switched off for now.",
-      "zh": "Dash 合并了抗量子升级代码，暂时关闭。"
+      "zh": "达世币合并了抗量子升级代码，暂时关闭。"
      },
      "status": {
       "en": "Merged; not active",
@@ -13018,7 +13018,7 @@
     "pq": "core",
     "news": {
      "en": "One Internet Computer subnet turned on a quantum-resistant key exchange (ML-KEM) for node connections; signatures unchanged.",
-     "zh": "Internet Computer 的一个子网为节点连接开启了抗量子密钥交换（ML-KEM）；签名未变。"
+     "zh": "互联网计算机的一个子网为节点连接开启了抗量子密钥交换（ML-KEM）；签名未变。"
     }
    },
    "milestones": [
@@ -13061,7 +13061,7 @@
      "pq": "core",
      "news": {
       "en": "One Internet Computer subnet turned on a quantum-resistant key exchange (ML-KEM) for node connections; signatures unchanged.",
-      "zh": "Internet Computer 的一个子网为节点连接开启了抗量子密钥交换（ML-KEM）；签名未变。"
+      "zh": "互联网计算机的一个子网为节点连接开启了抗量子密钥交换（ML-KEM）；签名未变。"
      }
     }
    ],
@@ -19640,8 +19640,8 @@
    ],
    "recent_work": {
     "date": "2026-12-09",
-    "en": "Merged consensus and node network fixes, including restoring pending transactions after a chain reorganization.",
-    "zh": "合并共识和节点网络修复，包括链重组后恢复待确认交易。",
+    "en": "A node fix returns transactions dropped by a chain reorganization to the pending queue after checking them again.",
+    "zh": "节点修复：链重组后，被挤出区块的交易重新检查后放回待确认队列。",
     "url": "https://github.com/ignotusnemo/parano1d/commit/b8a06b39c29b3860976cbe15caf4cb81041fcdc2"
    }
   },
@@ -20402,8 +20402,8 @@
    ],
    "recent_work": {
     "date": "2026-12-22",
-    "en": "Its post-quantum code library now rejects malformed ML-DSA public keys.",
-    "zh": "抗量子代码库现在会拒绝格式不对的 ML-DSA 公钥。",
+    "en": "Its post-quantum library rejects malformed ML-KEM-1024 public keys in every language, and malformed ML-DSA-65/87 keys in Go.",
+    "zh": "抗量子代码库在各语言版本中都会拒绝格式不对的 ML-KEM-1024 公钥，Go 版还会拒绝格式不对的 ML-DSA-65/87 公钥。",
     "url": "https://github.com/qorechain/qorechain-pqc/releases/tag/v0.2.6"
    }
   },
@@ -20933,8 +20933,8 @@
    ],
    "recent_work": {
     "date": "2026-12-14",
-    "en": "Published fixes for 19 community-reported vulnerabilities, with three more fixed the next day.",
-    "zh": "发布对 19 个社区报告漏洞的修复，次日又修复了 3 个。",
+    "en": "Fixed 19 vulnerabilities reported privately by the community, one rated critical.",
+    "zh": "修复社区私下报告的 19 个漏洞，其中 1 个为严重级。",
     "url": "https://github.com/Quantaureum/qau/releases/tag/ghsa-security-fixes-2026-12-14"
    }
   },
@@ -25079,7 +25079,7 @@
     "pq": "core",
     "news": {
      "en": "Conflux put a prototype of quantum-resistant signatures on a branch; not in a release.",
-     "zh": "Conflux 在分支上放了抗量子签名的原型；未进发布版。"
+     "zh": "树图链在分支上放了抗量子签名的原型；未进发布版。"
     }
    },
    "milestones": [
@@ -25099,7 +25099,7 @@
      "pq": "core",
      "news": {
       "en": "Conflux put a prototype of quantum-resistant signatures on a branch; not in a release.",
-      "zh": "Conflux 在分支上放了抗量子签名的原型；未进发布版。"
+      "zh": "树图链在分支上放了抗量子签名的原型；未进发布版。"
      }
     }
    ],
@@ -26675,8 +26675,8 @@
    ],
    "recent_work": {
     "date": "2026-12-01",
-    "en": "Wallets can now share view-only addresses and refresh stale transactions.",
-    "zh": "钱包现在可以分享只读查看地址，并能刷新过期交易。",
+    "en": "Wallets add viewing addresses, which show incoming payments but cannot spend, and commands to look up addresses.",
+    "zh": "钱包新增查看地址：能看到收到的款项，但不能花钱；另加查询地址的接口。",
     "url": "https://github.com/neptuneprivacy/xnt-core/commit/d4f735480a3957ce14777c966b4e09030a33a323"
    }
   },
@@ -29819,8 +29819,8 @@
    ],
    "recent_work": {
     "date": "2026-12-16",
-    "en": "Published node software for local testing and a bilingual web client; its docs call it a testnet.",
-    "zh": "发布供本地测试的节点软件和中英双语网页客户端；文档标明为测试网。",
+    "en": "Published a three-node development network for one computer; its docs say no public mainnet is available.",
+    "zh": "发布可在一台电脑上运行三个节点的开发网络；文档写明目前没有公开主网。",
     "url": "https://github.com/Rezamoradifar/Quantum-Bitcoin/commit/b235d51caad67163a2cdfb06a96b83ebbbdb5c4b"
    }
   },

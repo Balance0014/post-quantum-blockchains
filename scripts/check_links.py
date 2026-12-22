@@ -190,15 +190,27 @@ BOT_BLOCKS_403 = {
     'etc.blockscout.com': 'found 2026-12-22: 403 from CI and from curl, /api/v2/stats is the source of the Ethereum Classic block interval',
 }
 
+# 12-22: hosts that time out from every GitHub Actions runner, on every retry, and answer people and plain curl from elsewhere at once.
+# Only a timeout or a refused or reset connection that is still there after the retries (recheck_timeouts) is excused, listed as
+# "excused" with a warning; a 404, a 5xx, a certificate error or a host name that no longer exists still fails, so a site that is
+# really gone is still loud. Each entry has the day it was found; re-check it every quarter.
+CI_TIMEOUTS = {
+    'pqch.org': 'found 2026-12-22: times out from CI runners on all three tries (12-22 main and PR #146) while it answers 302 to its '
+                'explorer from elsewhere; PQCH\'s own site, cited for its intro and listing',
+}
 
-def excuse(host, status, allowed):
-    """Why a failed answer from host is excused, or None: the allowlist's reason, or a dated bot-wall entry (403 only).
-    classify() and the printed list both ask here, so a host excused by one is always named by the other (12-22: the
-    printed list read only the allowlist and crashed with KeyError on the first bot-wall host)."""
+
+def excuse(host, status, allowed, note=''):
+    """Why a failed answer from host is excused, or None: the allowlist's reason, a dated bot-wall entry (403 only) or a dated
+    CI-timeout entry (a timeout or refused connection only). classify() and the printed list both ask here, so a host excused by
+    one is always named by the other (12-22: the printed list read only the allowlist and crashed with KeyError on the first
+    bot-wall host)."""
     if host in allowed:
         return allowed[host]
     if status == 403 and host in BOT_BLOCKS_403:
         return f'bot wall, {BOT_BLOCKS_403[host]}'
+    if host in CI_TIMEOUTS and is_transient(status, note):
+        return f'times out from CI, {CI_TIMEOUTS[host]}'
     return None
 
 
@@ -208,7 +220,7 @@ def excused_lines(excused, allowed):
     for url, status, note, where in excused:
         if is_transient(status, note):
             out.append(f'::warning::allowlisted host timed out or refused, not judged: {url} ({status or note})')
-        out.append(f'  allowlisted {status or note}: {url} ({excuse(urlparse(url).netloc, status, allowed)})')
+        out.append(f'  allowlisted {status or note}: {url} ({excuse(urlparse(url).netloc, status, allowed, note)})')
     return out
 
 
@@ -226,7 +238,7 @@ def classify(results, links, allowed, on_base=None):
             continue
         host = urlparse(url).netloc
         row = (url, status, note, links[url])
-        if excuse(host, status, allowed):
+        if excuse(host, status, allowed, note):
             excused.append(row)
         elif on_base is not None and url in on_base:
             inherited.append(row)

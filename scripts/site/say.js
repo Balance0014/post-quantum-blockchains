@@ -339,6 +339,10 @@ const PQSay = (() => {
       t: z(`你的币签一笔交易，公钥和签名有多大？${f.n} 条链有公开尺寸数据，放在一张图上。`, `How large is your coin's public key and signature? Compare published sizes from ${f.n} chains.`),
       q: z("点开看你的币落在哪：", "See where your coin sits:") }),
     sigs: (f) => { const n = nm(f.c), T = tick(f.c), sch = f.sch || n, k = f.n || 0, std = f.std || 0, cb = f.cb ?? f.brk ?? 0, pre = f.pre || 0, s1 = k === 1 ? "" : "s", old = f.old;
+      /* 0.7.29: a chain with no parameter set (Nimiq, Ozone Chain) gets no share of this section, as no share page is built for it
+         (build_site.py); should one be asked for, it says only that, never "0 sets" with a standard or break tail made for a count */
+      if (!k) { const t0 = z(`${T || n} 持有者：${n} 还没有可核实的抗量子签名实现。`, `Holding ${T || n}? ${n} has no verifiable post-quantum signature implementation yet.`);
+        return { tone: "no", who: f.c.id, h: z(`${n}\n[还没有]抗量子签名`, `${n}:\n[no] post-quantum signature yet`), sub: "", fig: { k: "logo" }, t: t0, q: z("看出处。", "See the sources."), pl: { h: t0, m: [], e: z("看出处。", "See the sources.") } }; }
       /* the same count as the page's own line: none live on mainnet (proposals, a testnet or a default-off branch) is said first; a
          broken set no longer in use (legacy, still accepted) is named apart from the sets in use */
       const all = k === 1 ? z("", "") : z("都", ""), none = k === 1 ? "not live on mainnet" : "none live on mainnet";

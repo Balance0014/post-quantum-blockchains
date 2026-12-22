@@ -31,6 +31,7 @@ python3 -B scripts/credit_check.py --site _site
 python3 -B scripts/attention.py --check
 python3 -B scripts/og_image.py --check
 python3 -B scripts/archive.py --check
+python3 -B scripts/archive.py --release-check _site
 # every link-preview card address ever published is drawn or copied by this build (12-10); the daily patrol runs this
 # with OG_RECORD=1 to add the build's new card addresses to data/og-published.json first
 if [ -n "${OG_RECORD:-}" ]; then python3 -B scripts/og_published.py --record _site; fi

@@ -32,22 +32,18 @@
  },
  "bnb-chain": {
   "today": {
-   "en": "BNB Chain mainnet has no post-quantum option. BEP-736, rewritten on 2026-12-17, adds ML-DSA-65 and SLH-DSA-SHA2-128s verification precompiles for smart contracts; bsc v1.8.3 ships them, and Hooke is set for Chapel on 2026-12-21. BEP-713 is still an open pull request.",
-   "zh": "BNB Chain 主网上没有抗量子选项。BEP-736 于 2026-12-17 改写，为智能合约加入 ML-DSA-65 和 SLH-DSA-SHA2-128s 验签预编译；bsc v1.8.3 已带上这些预编译，Hooke 排在 Chapel 的 2026-12-21。BEP-713 仍是未合并的 PR。"
+   "en": "BNB Chain mainnet has no post-quantum option. BEP-736, rewritten on 2026-12-17, adds ML-DSA-65 and SLH-DSA-SHA2-128s verification precompiles for smart contracts; they went live on the Chapel testnet with the Hooke fork on 2026-12-21, and mainnet is not scheduled. BEP-713 is still an open pull request.",
+   "zh": "BNB Chain 主网上没有抗量子选项。BEP-736 于 2026-12-17 改写，为智能合约加入 ML-DSA-65 和 SLH-DSA-SHA2-128s 验签预编译；这些预编译已随 Hooke 分叉于 2026-12-21 在 Chapel 测试网生效，主网未排期。BEP-713 仍是未合并的 PR。"
   },
   "signal": {
-   "en": "Chapel activation of Hooke on 2026-12-21; a mainnet date; BEP-713 merged.",
-   "zh": "Chapel 在 2026-12-21 启用 Hooke；主网日期；BEP-713 合并。"
+   "en": "A mainnet date for Hooke; BEP-713 merged.",
+   "zh": "Hooke 的主网日期；BEP-713 合并。"
   },
   "action": {
-   "en": "There is no post-quantum step to take now; no post-quantum feature is on BSC testnet or mainnet.",
-   "zh": "目前没有需要采取的抗量子步骤；BSC 的测试网和主网上都没有抗量子功能。"
+   "en": "There is no post-quantum step to take now: the precompiles are on the Chapel testnet only, and BSC mainnet has none.",
+   "zh": "目前没有需要采取的抗量子步骤：这些预编译只在 Chapel 测试网上，BSC 主网还没有。"
   },
   "signal_items": [
-   {
-    "en": "Hooke on the Chapel testnet, 2026-12-21 06:30 UTC (bsc v1.8.3; no mainnet date).",
-    "zh": "Hooke 在 Chapel 测试网启用，时间 2026-12-21 06:30 UTC（bsc v1.8.3；主网日期未公布）。"
-   },
    {
     "en": "A mainnet date for the Hooke precompiles.",
     "zh": "Hooke 预编译的主网日期。"

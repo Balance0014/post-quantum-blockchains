@@ -67,8 +67,13 @@ test.describe('Dates in other time zones', () => {
     const after = await text(browser, o, tz, local('UTC', 1, 0, 5), u('')); // 13:05 in Auckland, the next day in UTC too
     const utcBefore = await text(browser, o, 'UTC', local('UTC', 0, 23, 55), u(''));
     expect(ago(before.t), 'Auckland sees what UTC sees before UTC midnight').toEqual(ago(utcBefore.t));
-    expect(before.t, 'the day moves at UTC midnight, not Auckland midnight').not.toBe(after.t);
-    expect(ago(before.t).every((x) => !/-/.test(x)), 'never a negative count').toBe(true);
+    // 0.7.29 (12-22 review B2): the native-chains card writes each chain's date instead of "N days ago", so the home page may hold no
+    // day count at all; when it holds one, that
+    // count, it moves at UTC midnight ("today" in the page's question, "…withstand a quantum attack today?", is not a count)
+    const counts = (t) => ago(t.split('\n').filter((l) => !/quantum attack today\?|今天扛得住量子攻击/.test(l)).join('\n'));
+    if (counts(before.t).length || counts(after.t).length) expect(before.t, 'the day moves at UTC midnight').not.toBe(after.t);
+    // (that nothing moves at Auckland's own midnight is the test above: every page in Auckland at local 00:05 reads as in UTC)
+    expect([...ago(before.t), ...ago(after.t)].every((x) => !/-/.test(x)), 'never a negative count').toBe(true);
   });
 
   test('/official/: the years to 2035 are the same on both sides of New Year for every reader (counted in UTC)', async ({ browser, u, request }, info) => {

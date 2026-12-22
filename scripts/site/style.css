@@ -995,7 +995,7 @@ tbody.enter tr{animation:rowin 250ms ease both}
 .fl{display:inline-block;font-size:var(--t-xs);line-height:1.3;padding:1px 7px;border-radius:var(--r-full);border:1px solid color-mix(in srgb,var(--warn) 45%,transparent);color:var(--ink-2);background:color-mix(in srgb,var(--warn) 8%,var(--surface))}
 .cap .fls{margin:0 0 0 auto}
 /* narrow phones (up to 440px): the header shows the logo alone, so the site name never wraps or is cut on any page, with or without the search button; the name stays for screen readers */
-@media (max-width:440px){.brand .bn{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}}
+@media (max-width:440px){.brand .bn{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}.brand{min-width:44px}} /* the logo alone is still a 44px tap target */
 /* the browser skips layout and paint for sections far below the first screen until they come near;
    the sizes are placeholders, and "auto" keeps each section's real size once it has been drawn */
 /* a section drawn lazily keeps a placeholder of about its own height until it is drawn, so the scroll bar, jumps to a section and
@@ -1014,10 +1014,11 @@ tbody.enter tr{animation:rowin 250ms ease both}
 #charts{contain-intrinsic-size:auto 700px}
 #fig-algo{contain-intrinsic-size:auto 70px}
 #contact{contain-intrinsic-size:auto 510px}
-.figs{contain-intrinsic-size:auto 580px}
+.figs{contain-intrinsic-size:auto 530px}
 footer.site{contain-intrinsic-size:auto 280px}
 .layer + .layer{contain-intrinsic-size:auto 560px}
 .layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 300px} /* the home answer card: 280 to 330 px tall on a phone (0.7.28: one sentence, the names, "Full list") */
+.layer.below-fold{contain-intrinsic-size:auto 1020px} /* 0.7.29: the progress strip, the native-chains card with each recent-work line whole, the X card: 850 to 1200 px on a phone */
 @media (min-width:641px){
   #chains{contain-intrinsic-size:auto 5300px}
   #chains .fs-b>.filters{grid-template-columns:auto 1fr} /* 0.7.25: the filter rows share one label column, so every row's chips start at one place */
@@ -1027,6 +1028,8 @@ footer.site{contain-intrinsic-size:auto 280px}
   .figs{contain-intrinsic-size:auto 880px}
   #fig-algo{contain-intrinsic-size:auto 400px}
   .layer + .layer{contain-intrinsic-size:auto 410px}
+  .layer.below-fold{contain-intrinsic-size:auto 840px} /* 710 to 1050 px from 641 to 900 */
+  .layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 212px} /* 212 to 236 px from 641 px up */
   footer.site{contain-intrinsic-size:auto 126px}
 }
 @media (min-width:900px){
@@ -1041,6 +1044,7 @@ footer.site{contain-intrinsic-size:auto 280px}
   #fig-algo{contain-intrinsic-size:auto 365px}
   .layer + .layer{contain-intrinsic-size:auto 310px}
   .layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 212px} /* 0.7.28: the home answer card, 212 px */
+  .layer.below-fold{contain-intrinsic-size:auto 720px} /* 680 to 780 px from 901 px up */
 }
 @media (min-width:1000px){
   #chains{contain-intrinsic-size:auto 2550px}
@@ -1094,7 +1098,7 @@ footer.site{contain-intrinsic-size:auto 280px}
 .snip-h{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);padding:6px 6px 6px var(--sp-3);border-bottom:1px solid var(--line);background:var(--surface);font-size:var(--t-sm);color:var(--ink-2)}
 .snip pre{margin:0;padding:10px var(--sp-3);font:var(--t-xs)/1.6 var(--f-mono);color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
 .btn.sm{min-height:32px;padding:4px 12px;font-size:var(--t-xs)}
-.row-btns{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.row-btns{display:flex;flex-wrap:wrap;gap:var(--sp-2)}.row-btns .btn{white-space:normal} /* a label longer than a 320px phone's row wraps inside its button instead of widening the page */
 .row-btns .rb-l{flex-basis:100%;font-size:14px;color:var(--ink-2)}
 .dpage .scale td code{white-space:normal;overflow-wrap:anywhere}
 #check-x .ei{display:grid;gap:var(--sp-2)}
@@ -2159,6 +2163,7 @@ html.pq-cv :is(.layer + .layer,.figs,#fig-algo,footer.site){content-visibility:v
 @media (min-width:641px){.entries .en-nat .nat-l{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
 .en-nat .nat-a{align-items:flex-start;padding-block:8px;flex:1 1 auto;width:100%;box-sizing:border-box}.en-nat .nat-a > .cic{margin-top:2px;flex:none}
 .en-nat .nat-t{flex:1 1 auto}
+@media (max-width:640px){.en-nat .nat-a{padding-block:4px}.entries .en-nat .nat-l{row-gap:0}.en-nat .nat-w{margin-left:-24px}} /* 0.7.29: eight whole lines in one column on a phone; rows stay at least 44px; each line runs under the logo (20px and its 4px gap), so a line of about 90 characters takes two lines, not three */
 .en-nat .nat-n b{font-size:var(--t-sm)}
 .en-nat .nat-d{margin-left:auto;padding-left:var(--sp-2);flex:none;font-size:var(--t-xs);color:var(--ink-3);white-space:nowrap}
 .en-nat .nat-w{margin-top:2px;font-size:var(--t-sm);line-height:1.5;color:var(--ink-2);white-space:normal;overflow-wrap:anywhere}
@@ -2208,7 +2213,7 @@ ul.src li:has(.arc-c){display:list-item} /* (flex took the bullet away from ever
 .vw-d{color:var(--ink-2);max-width:68ch;margin:var(--sp-2) 0 0}
 .vw-none{color:var(--ink-3);padding:var(--sp-5) 0}
 .mk-wrap{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:var(--sp-6);align-items:start;margin-top:var(--sp-5)}
-.mk-f{display:flex;flex-direction:column;gap:var(--sp-5)}
+.mk-f{display:flex;flex-direction:column;gap:var(--sp-5);min-width:0} /* 0.7.29: the "which number" menu shows a long sentence on one line, cut with "…"; the form keeps its column's width, so the page never scrolls sideways */
 .mk-f fieldset{border:0;padding:0;margin:0;min-width:0}
 .mk-f legend,.mk-by>span,.mk-t>span{display:block;font-size:var(--t-xs);letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--ink-3);margin-bottom:var(--sp-2);padding:0}
 .mk-seg{display:flex;flex-wrap:wrap;gap:var(--sp-1);padding:3px;border-radius:10px;background:var(--sunk);border:1px solid var(--line)}
@@ -2432,7 +2437,7 @@ a[href]:active,button:not(:disabled):active,summary:active,[role=button]:active,
   .nmr a,.xc,.timeline .body a,h2>a,.prose p>a:not(.btn),.bp-src{position:relative;z-index:1}
   .nmr a::after,.xc::after,.timeline .body a::after,h2>a::after,.dcard .more-l::after,.prose p>a:not(.btn)::after,.bp-src::after{content:"";position:absolute;left:min(-4px,calc(50% - 22px));right:min(-4px,calc(50% - 22px));top:50%;height:44px;transform:translateY(-50%)}
   .dcard .more-l{position:relative}
-  .lp-strip h2 a,th>a,td>a,th .zh-keep>a,.m-more p>a,.ab-fix .zh-keep>a{display:inline-block;padding:14px 8px;margin:-14px -8px;position:relative;z-index:1;min-width:44px}
+  .lp-strip h2 a,th>a,td>a,th .zh-keep>a,.m-more p>a,.ab-fix .zh-keep>a,.kv-stack>a{display:inline-block;padding:14px 8px;margin:-14px -8px;position:relative;z-index:1;min-width:44px}
   .lp-strip h2 a::after,th>a::after,td>a::after,th .zh-keep>a::after,.m-more p>a::after,.ab-fix .zh-keep>a::after{display:none}
 }
 
@@ -2743,7 +2748,7 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 .dsec + .dsec,.layer + .layer{margin-top:32px}
 .dsec{gap:16px}
 .holder{padding-top:24px}
-@media (max-width:640px){.layer + .layer{padding-top:32px}}
+@media (max-width:640px){.layer + .layer{margin-top:16px;padding-top:24px}} /* 40 between sections on a phone, twice what it was: the home page stays within eight screens (home.spec.js) */
 /* a source link sits on the same line as its fact */
 .kv .v > br{display:none}.kv .v > .note-small{display:inline;margin-left:8px}
 /* the network row is several facts, one per line (status; latest block and where to check it; why it matters): its own line breaks stay,

@@ -1735,7 +1735,7 @@
      },
      "source_url": "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3",
      "extra_sources": [
-      "https://bsc-testnet-dataseed.bnbchain.org"
+      "https://docs.bnbchain.org/bnb-smart-chain/developers/json_rpc/json-rpc-endpoint/"
      ],
      "verified": true,
      "news": {
@@ -2887,7 +2887,7 @@
     "pq": "core",
     "news": {
      "en": "TRON's proposal added quantum-resistant SLH-DSA signatures, off by default; the code is still open.",
-     "zh": "TRON 提案加入抗量子 SLH-DSA 签名，默认关闭；代码仍在审阅。"
+     "zh": "波场提案加入抗量子 SLH-DSA 签名，默认关闭；代码仍在审阅。"
     }
    },
    "milestones": [
@@ -2961,7 +2961,7 @@
      "pq": "core",
      "news": {
       "en": "TRON's testnet release kept its quantum-resistant Falcon-512 and ML-DSA-44 signatures while updating the base software.",
-      "zh": "TRON 测试网版本在更新基础软件的同时保留了抗量子 Falcon-512 和 ML-DSA-44 签名。"
+      "zh": "波场测试网版本在更新基础软件的同时保留了抗量子 Falcon-512 和 ML-DSA-44 签名。"
      }
     },
     {
@@ -2980,7 +2980,7 @@
      "pq": "core",
      "news": {
       "en": "TRON merged quantum-resistant signature code into a test branch, not its main release.",
-      "zh": "TRON 把抗量子签名代码合并进测试分支，未进主发布版。"
+      "zh": "波场把抗量子签名代码合并进测试分支，未进主发布版。"
      }
     },
     {
@@ -3000,7 +3000,7 @@
      "verified": true,
      "news": {
       "en": "TRON's proposal added quantum-resistant SLH-DSA signatures, off by default; the code is still open.",
-      "zh": "TRON 提案加入抗量子 SLH-DSA 签名，默认关闭；代码仍在审阅。"
+      "zh": "波场提案加入抗量子 SLH-DSA 签名，默认关闭；代码仍在审阅。"
      },
      "pq": "core"
     }
@@ -6943,8 +6943,8 @@
    ],
    "recent_work": {
     "date": "2026-12-19",
-    "en": "Qrysm, the client for QRL's new chain, merged fixes for validator issues.",
-    "zh": "QRL 新链的 Qrysm 客户端合并了几处验证者相关的修复。",
+    "en": "QRL's new-chain client fixed duplicate entries in validators' slashing-protection records.",
+    "zh": "QRL 新链客户端修复了验证者防罚没记录中的重复条目。",
     "url": "https://github.com/theQRL/qrysm/commit/dbbc3a312d17babd92c977df6b7ae35c575e2498"
    }
   },
@@ -7281,8 +7281,8 @@
    ],
    "recent_work": {
     "date": "2026-12-17",
-    "en": "Released v1.0.1: adds export of PQHD wallet master seeds and fixes two wallet issues.",
-    "zh": "发布 v1.0.1：新增导出 PQHD 钱包主种子，并修复两个钱包问题。",
+    "en": "Wallets can now export their master seed for backup; two wallet bugs fixed.",
+    "zh": "钱包现在可以导出主种子做备份，并修了两个钱包问题。",
     "url": "https://github.com/tidecoin/tidecoin/releases/tag/v1.0.1"
    }
   },
@@ -7796,8 +7796,8 @@
    ],
    "recent_work": {
     "date": "2026-12-20",
-    "en": "Released node 5.8-48 and 5.8-49, fixing two kinds of node crashes.",
-    "zh": "发布节点 5.8-48 和 5.8-49，修复两类节点崩溃问题。",
+    "en": "Node update fixes two startup crashes on 32-bit ARM devices.",
+    "zh": "节点更新修复了 32 位 ARM 设备上的两处启动崩溃。",
     "url": "https://github.com/demlabs-cellframe/cellframe-node/commit/0afe9fbcca225c01c7c046218395e93f8fbf714b"
    }
   },
@@ -8066,8 +8066,8 @@
    ],
    "recent_work": {
     "date": "2026-12-13",
-    "en": "Released v2.0.83: switches off the ConsensusMalleabilityV1 rule on mainnet and adds a node port check.",
-    "zh": "发布 v2.0.83：在主网关闭 ConsensusMalleabilityV1 规则，并新增节点端口检查。",
+    "en": "Node update turns off one consensus rule on mainnet and adds a network port check.",
+    "zh": "节点更新在主网关闭一条共识规则，并新增网络端口检查。",
     "url": "https://github.com/quantumcoinproject/quantum-coin-go/releases/tag/v2.0.83"
    }
   },
@@ -8267,8 +8267,8 @@
    ],
    "recent_work": {
     "date": "2026-12-10",
-    "en": "Released v0.21.0 with node performance fixes and stricter handling of invalid fork blocks.",
-    "zh": "发布 v0.21.0：节点性能修复，并更严格地处理分叉中的无效区块。",
+    "en": "Node update lets a wallet raise the fee of its pending transaction and makes proof generation faster.",
+    "zh": "节点更新让钱包可以给自己待确认的交易加手续费，证明生成也更快了。",
     "url": "https://github.com/Neptune-Crypto/neptune-core/releases/tag/v0.21.0"
    }
   },
@@ -8617,8 +8617,8 @@
    ],
    "recent_work": {
     "date": "2026-12-09",
-    "en": "Released v1.0.10: blocks finalize only after 5 minutes on the best chain; node resource-exhaustion holes closed.",
-    "zh": "发布 v1.0.10：区块在最优链上满 5 分钟才最终确认，并堵上节点资源耗尽漏洞。",
+    "en": "Blocks now become final only after 5 minutes on the main chain; ways to overload nodes are closed.",
+    "zh": "区块在主链上满 5 分钟才最终确认，并堵上了能拖垮节点的漏洞。",
     "url": "https://github.com/Quantus-Network/chain/releases/tag/v1.0.10"
    }
   },
@@ -9325,8 +9325,8 @@
    ],
    "recent_work": {
     "date": "2026-12-18",
-    "en": "Released v2.7.0: Dilithium signature rules activate on mainnet at block 131,000; node operators must upgrade.",
-    "zh": "发布 v2.7.0：Dilithium 签名规则将在主网 131,000 区块激活，节点运营者须升级。",
+    "en": "Dilithium signature rules switch on at mainnet block 131,000; node operators must upgrade.",
+    "zh": "Dilithium 签名规则将在主网第 131,000 个区块启用，节点运营者须升级。",
     "url": "https://github.com/soqucoin/soqucoin/releases/tag/v2.7.0"
    }
   },
@@ -10499,7 +10499,7 @@
     "pq": "core",
     "news": {
      "en": "Dash merged quantum-resistant upgrade code, switched off for now.",
-     "zh": "Dash 合并了抗量子升级代码，暂时关闭。"
+     "zh": "达世币合并了抗量子升级代码，暂时关闭。"
     }
    },
    "milestones": [
@@ -10520,7 +10520,7 @@
      "pq": "core",
      "news": {
       "en": "Dash merged quantum-resistant ML-DSA-65 identity keys for its Platform layer; not released.",
-      "zh": "Dash 为 Platform 层合并了抗量子 ML-DSA-65 身份密钥；尚未发布。"
+      "zh": "达世币为 Platform 层合并了抗量子 ML-DSA-65 身份密钥；尚未发布。"
      }
     },
     {
@@ -10539,7 +10539,7 @@
      "pq": "core",
      "news": {
       "en": "Dash published a plan: quantum-resistant ML-DSA keys for masternodes by January 2027 and new addresses by February.",
-      "zh": "Dash 公布计划：2027 年 1 月主节点用上抗量子 ML-DSA 密钥，2 月推出新地址类型。"
+      "zh": "达世币公布计划：2027 年 1 月主节点用上抗量子 ML-DSA 密钥，2 月推出新地址类型。"
      }
     },
     {
@@ -10550,7 +10550,7 @@
      "zh": "dashpay/dash PR #8317 合并：加入 pqai 部署，状态为 NEVER_ACTIVE。没有发布版本包含它。",
      "news": {
       "en": "Dash merged quantum-resistant upgrade code, switched off for now.",
-      "zh": "Dash 合并了抗量子升级代码，暂时关闭。"
+      "zh": "达世币合并了抗量子升级代码，暂时关闭。"
      },
      "status": {
       "en": "Merged; not active",
@@ -13020,7 +13020,7 @@
     "pq": "core",
     "news": {
      "en": "One Internet Computer subnet turned on a quantum-resistant key exchange (ML-KEM) for node connections; signatures unchanged.",
-     "zh": "Internet Computer 的一个子网为节点连接开启了抗量子密钥交换（ML-KEM）；签名未变。"
+     "zh": "互联网计算机的一个子网为节点连接开启了抗量子密钥交换（ML-KEM）；签名未变。"
     }
    },
    "milestones": [
@@ -13063,7 +13063,7 @@
      "pq": "core",
      "news": {
       "en": "One Internet Computer subnet turned on a quantum-resistant key exchange (ML-KEM) for node connections; signatures unchanged.",
-      "zh": "Internet Computer 的一个子网为节点连接开启了抗量子密钥交换（ML-KEM）；签名未变。"
+      "zh": "互联网计算机的一个子网为节点连接开启了抗量子密钥交换（ML-KEM）；签名未变。"
      }
     }
    ],
@@ -18568,8 +18568,8 @@
    ],
    "recent_work": {
     "date": "2026-12-15",
-    "en": "Released v1.6.0 for devnet and testnet: validator keys can switch without a reset; mainnet stays on v1.5.0.",
-    "zh": "发布 v1.6.0（开发网与测试网）：验证者密钥可不重置切换；主网仍为 v1.5.0。",
+    "en": "On the test networks, validators can now switch keys without a reset; mainnet is not updated yet.",
+    "zh": "测试网上验证者现在换密钥不用重置；主网还没更新。",
     "url": "https://github.com/Splendor-Protocol/splendor-quantum-blockchain/releases/tag/v1.6.0"
    }
   },
@@ -19359,8 +19359,8 @@
    ],
    "recent_work": {
     "date": "2026-12-20",
-    "en": "Released v4.6.2: DilV nodes and miners must update before block 312,000 for stricter block reward rules.",
-    "zh": "发布 v4.6.2：DilV 节点和矿工须在 312,000 区块前升级，区块奖励规则将更严格。",
+    "en": "Miners and nodes on its second chain, DilV, must update before block 312,000, when reward rules get stricter.",
+    "zh": "第二条链 DilV 的矿工和节点须在第 312,000 个区块前升级，之后区块奖励规则更严格。",
     "url": "https://github.com/dilithion/dilithion/releases/tag/v4.6.2"
    }
   },
@@ -19642,8 +19642,8 @@
    ],
    "recent_work": {
     "date": "2026-12-09",
-    "en": "Merged consensus and node network fixes, including restoring pending transactions after a chain reorganization.",
-    "zh": "合并共识和节点网络修复，包括链重组后恢复待确认交易。",
+    "en": "A node fix returns transactions dropped by a chain reorganization to the pending queue after checking them again.",
+    "zh": "节点修复：链重组后，被挤出区块的交易重新检查后放回待确认队列。",
     "url": "https://github.com/ignotusnemo/parano1d/commit/b8a06b39c29b3860976cbe15caf4cb81041fcdc2"
    }
   },
@@ -20404,8 +20404,8 @@
    ],
    "recent_work": {
     "date": "2026-12-22",
-    "en": "Post-quantum library v0.2.6 now rejects ML-DSA public keys with an invalid structure.",
-    "zh": "抗量子库 v0.2.6 现在会拒绝结构无效的 ML-DSA 公钥。",
+    "en": "Its post-quantum library rejects malformed ML-KEM-1024 public keys in every language, and malformed ML-DSA-65/87 keys in Go.",
+    "zh": "抗量子代码库在各语言版本中都会拒绝格式不对的 ML-KEM-1024 公钥，Go 版还会拒绝格式不对的 ML-DSA-65/87 公钥。",
     "url": "https://github.com/qorechain/qorechain-pqc/releases/tag/v0.2.6"
    }
   },
@@ -20935,8 +20935,8 @@
    ],
    "recent_work": {
     "date": "2026-12-14",
-    "en": "Published fixes for 19 community-reported vulnerabilities, with three more fixed the next day.",
-    "zh": "发布对 19 个社区报告漏洞的修复，次日又修复了 3 个。",
+    "en": "Fixed 19 vulnerabilities reported privately by the community, one rated critical.",
+    "zh": "修复社区私下报告的 19 个漏洞，其中 1 个为严重级。",
     "url": "https://github.com/Quantaureum/qau/releases/tag/ghsa-security-fixes-2026-12-14"
    }
   },
@@ -21579,8 +21579,8 @@
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "stage_basis": {
-    "en": "Since the epoch change of 2026-12-21 15:22:50 UTC, feature 107 is on in the Aptos mainnet: an account can rotate its key to a post-quantum SLH-DSA key (AIP-137).",
-    "zh": "自 2026-12-21 15:22:50 UTC 的纪元切换起，功能 107 已在 Aptos 主网打开：账户可把密钥轮换为抗量子的 SLH-DSA 密钥（AIP-137）。"
+    "en": "Since 2026-12-21 accounts can switch to an SLH-DSA-SHA2-128s key on mainnet (AIP-137).",
+    "zh": "自 2026-12-21 起主网账户可换成 SLH-DSA-SHA2-128s 密钥（AIP-137）。"
    },
    "algo": {
     "en": "SLH-DSA-SHA2-128s (FIPS 205) accounts are switched on in mainnet and testnet. ML-DSA-44 (FIPS 204) authenticators are merged in the main code branch behind a separate flag (133), off on testnet and mainnet.",
@@ -21595,8 +21595,8 @@
     "zh": "权益证明（PoS）· AptosBFT"
    },
    "holder_can_use_today": {
-    "en": "An account can rotate its authentication key to an SLH-DSA-SHA2-128s key on mainnet (AIP-137, since 2026-12-21). We did not check which wallets offer it; accounts that do not rotate keep their classical keys.",
-    "zh": "账户可在主网把认证密钥轮换为 SLH-DSA-SHA2-128s 密钥（AIP-137，自 2026-12-21 起）。我们没有核对哪些钱包已支持；不轮换的账户仍用传统密钥。"
+    "en": "Yes: an account can switch to an SLH-DSA-SHA2-128s key (AIP-137). Wallet support not checked.",
+    "zh": "可以：账户可换成 SLH-DSA-SHA2-128s 密钥（AIP-137）；钱包支持未核。"
    },
    "agility": "fork",
    "note": {
@@ -23282,8 +23282,8 @@
     "zh": "委托权益证明（DPoS）· Twin Turbo"
    },
    "holder_can_use_today": {
-    "en": "Nothing yet: SIP-5 is a Draft, and sei-chain has no ML-DSA code.",
-    "zh": "目前不能：SIP-5 仍是草案，sei-chain 里没有 ML-DSA 代码。"
+    "en": "Not yet: SIP-5 passed an on-chain vote, but it is still a Draft with no ML-DSA code.",
+    "zh": "目前不能：SIP-5 链上投票已通过，仍是草案，无 ML-DSA 代码。"
    },
    "agility": "fork",
    "note": {
@@ -23292,12 +23292,12 @@
    },
    "four": {
     "today": {
-     "en": "Nothing yet: SIP-5 is a Draft, and sei-chain has no ML-DSA code.",
-     "zh": "目前不能：SIP-5 仍是草案，sei-chain 里没有 ML-DSA 代码。"
+     "en": "Not yet: SIP-5 passed an on-chain vote, but it is still a Draft with no ML-DSA code.",
+     "zh": "目前不能：SIP-5 链上投票已通过，仍是草案，无 ML-DSA 代码。"
     },
     "watch": {
-     "en": "SIP-5 says it does not by itself cover consensus keys, which need separate migration plans.",
-     "zh": "SIP-5 说明它本身不涉及共识密钥，那部分要另做迁移方案。"
+     "en": "SIP-5 alone does not make Sei quantum-resistant: bridges, oracles, governance and more migrate separately.",
+     "zh": "SIP-5 不能让 Sei 整体抗量子：桥、预言机、治理等要各自迁移。"
     },
     "can": {
      "en": "No post-quantum option exists on Sei today.",
@@ -23315,7 +23315,7 @@
     "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "Sei's validators approved the quantum-resistant accounts proposal (SIP-5) in an on-chain vote.",
+     "en": "Sei's on-chain vote passed the quantum-resistant accounts proposal (SIP-5).",
      "zh": "Sei 链上投票通过了抗量子账户提案（SIP-5）。"
     }
    },
@@ -23401,7 +23401,7 @@
      ],
      "verified": true,
      "news": {
-      "en": "Sei's validators approved the quantum-resistant accounts proposal (SIP-5) in an on-chain vote.",
+      "en": "Sei's on-chain vote passed the quantum-resistant accounts proposal (SIP-5).",
       "zh": "Sei 链上投票通过了抗量子账户提案（SIP-5）。"
      },
      "pq": "core"
@@ -25081,7 +25081,7 @@
     "pq": "core",
     "news": {
      "en": "Conflux put a prototype of quantum-resistant signatures on a branch; not in a release.",
-     "zh": "Conflux 在分支上放了抗量子签名的原型；未进发布版。"
+     "zh": "树图链在分支上放了抗量子签名的原型；未进发布版。"
     }
    },
    "milestones": [
@@ -25101,7 +25101,7 @@
      "pq": "core",
      "news": {
       "en": "Conflux put a prototype of quantum-resistant signatures on a branch; not in a release.",
-      "zh": "Conflux 在分支上放了抗量子签名的原型；未进发布版。"
+      "zh": "树图链在分支上放了抗量子签名的原型；未进发布版。"
      }
     }
    ],
@@ -26435,8 +26435,8 @@
    ],
    "recent_work": {
     "date": "2026-12-17",
-    "en": "Released v1.0.82: adds an offline cryptographic inventory tool for developers; wallets need no changes.",
-    "zh": "发布 v1.0.82：为开发者新增离线加密清单工具，钱包无需任何改动。",
+    "en": "Adds an offline tool for developers that lists the cryptography a project uses; wallets need no changes.",
+    "zh": "为开发者新增离线工具，列出项目用到的加密算法；钱包无需改动。",
     "url": "https://github.com/genoryn/genoryn/releases/tag/v1.0.82"
    }
   },
@@ -26677,8 +26677,8 @@
    ],
    "recent_work": {
     "date": "2026-12-01",
-    "en": "Added wallet viewing addresses and a public RPC for updating stale transactions (v0.3.3).",
-    "zh": "新增钱包查看地址，以及更新过期交易的公开 RPC（v0.3.3）。",
+    "en": "Wallets add viewing addresses, which show incoming payments but cannot spend, and commands to look up addresses.",
+    "zh": "钱包新增查看地址：能看到收到的款项，但不能花钱；另加查询地址的接口。",
     "url": "https://github.com/neptuneprivacy/xnt-core/commit/d4f735480a3957ce14777c966b4e09030a33a323"
    }
   },
@@ -27651,8 +27651,8 @@
    ],
    "recent_work": {
     "date": "2026-12-12",
-    "en": "Released v1.0.4: adds export and import of native post-quantum wallet seeds and keys, plus durable recovery.",
-    "zh": "发布 v1.0.4：新增原生抗量子钱包种子和密钥的导出导入，以及持久化钱包恢复。",
+    "en": "Added backup and restore of wallet seeds and keys.",
+    "zh": "新增钱包种子和密钥的备份与恢复。",
     "url": "https://github.com/Mercatura-Official/Mercatura-Core/releases/tag/v1.0.4"
    }
   },
@@ -28706,8 +28706,8 @@
    ],
    "recent_work": {
     "date": "2026-11-27",
-    "en": "Released v1.0.0, which starts the PQCH main network on 27 November with no premine.",
-    "zh": "发布 v1.0.0：PQCH 主网于 11 月 27 日启动，无预挖。",
+    "en": "The main network started on 27 November with no premine.",
+    "zh": "主网于 11 月 27 日启动，无预挖。",
     "url": "https://github.com/pqch-core/pqch/releases/tag/v1.0.0"
    }
   },
@@ -29821,8 +29821,8 @@
    ],
    "recent_work": {
     "date": "2026-12-16",
-    "en": "Published Core 0.7.0 for local development and a bilingual web client; documented as testnet.",
-    "zh": "发布供本地开发的 Core 0.7.0 和中英双语网页客户端；文档标明为测试网。",
+    "en": "Published a three-node development network for one computer; its docs say no public mainnet is available.",
+    "zh": "发布可在一台电脑上运行三个节点的开发网络；文档写明目前没有公开主网。",
     "url": "https://github.com/Rezamoradifar/Quantum-Bitcoin/commit/b235d51caad67163a2cdfb06a96b83ebbbdb5c4b"
    }
   },

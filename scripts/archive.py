@@ -9,6 +9,10 @@ Usage:
   python3 scripts/archive.py           render archive/v/<data version>/ (needs Chrome and Node 22+; refuses if it exists)
   python3 scripts/archive.py --check   exit 1 if the current data version has no archive, its images no longer match
                                        the data, or an archived file was changed (no Chrome needed)
+  python3 scripts/archive.py --release-check SITE
+                                       at release time (on the branch release-<version> of data/release.json, or with
+                                       RELEASE_CHECK=1): exit 1 if a data file archived for this version differs from the one
+                                       the build in SITE serves, so the freeze comes after the last data change
 
 When the chart data changes (a stage, a new chain, a milestone, the market-cap order), raise the version in
 data/release.json and CITATION.cff first: a version's images stay as they were published.
@@ -81,6 +85,68 @@ def check():
     if not errors:
         print(f'archive for data version {cur["version"]} is current')
     return 1 if errors else 0
+
+
+def release_branch():
+    """The branch being checked: the pull request's head branch on GitHub Actions, else the local checkout's."""
+    import os
+    if os.environ.get('GITHUB_HEAD_REF'):
+        return os.environ['GITHUB_HEAD_REF']
+    r = subprocess.run(['git', '-C', str(ROOT), 'rev-parse', '--abbrev-ref', 'HEAD'], capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else ''
+
+
+def release_time(release, branch=None, env=None):
+    """A release is being made: the branch is release-<version of data/release.json>, or RELEASE_CHECK=1 says so."""
+    import os
+    env = os.environ if env is None else env
+    if env.get('RELEASE_CHECK') == '1':
+        return True
+    return (release_branch() if branch is None else branch) == f'release-{release}'
+
+
+def data_drift(folder, site):
+    """The archived data files of one version (folder/data/) that differ from the ones a built site serves (site/data/),
+    each with what differs: for chains.json, the chains whose entries are not the same."""
+    out = []
+    for f in DATA_FILES:
+        a, b = folder / 'data' / f, Path(site) / 'data' / f
+        if not a.exists() or not b.exists():
+            out.append(f'{f}: {"not archived" if not a.exists() else "not in the built site"}')
+            continue
+        if a.read_bytes() == b.read_bytes():
+            continue
+        if f == 'chains.json':
+            A, Bj = (json.loads(x.read_text(encoding='utf-8')) for x in (a, b))
+            ca, cb = ({c['id']: c for c in d.get('chains', [])} for d in (A, Bj))
+            ids = sorted(i for i in ca.keys() | cb.keys() if ca.get(i) != cb.get(i))
+            rest = sorted(k for k in A.keys() | Bj.keys() if k != 'chains' and A.get(k) != Bj.get(k))
+            out.append(f'{f}: {len(ids)} chains differ ({", ".join(ids[:8])}{" ..." if len(ids) > 8 else ""})'
+                       + (f'; also {", ".join(rest)}' if rest else ''))
+        else:
+            out.append(f'{f}: differs')
+    return out
+
+
+def release_check(site):
+    """At release time, the archive of the version being released holds the data being released."""
+    cur = current()
+    if not release_time(cur['release']):
+        print(f'not a release (branch {release_branch() or "unknown"} is not release-{cur["release"]}); the archived data is checked on that branch')
+        return 0
+    folder = B.ARCHIVE / cur['version']
+    if not (folder / 'manifest.json').exists():
+        print(f'data version {cur["version"]} has no archive. Run: python3 scripts/archive.py')
+        return 1
+    drift = data_drift(folder, site)
+    for d in drift:
+        print(f'archive/v/{cur["version"]}/data/{d}')
+    if drift:
+        print(f'The data changed after archive/v/{cur["version"]}/ was frozen, and this version is not released yet: freeze it again '
+              f'after the last data change. Delete archive/v/{cur["version"]}/ and run: python3 scripts/archive.py')
+        return 1
+    print(f'archive/v/{cur["version"]}/ holds the data being released')
+    return 0
 
 
 def shrink(folder):
@@ -184,4 +250,6 @@ def render():
 
 
 if __name__ == '__main__':
+    if '--release-check' in sys.argv:
+        sys.exit(release_check(sys.argv[sys.argv.index('--release-check') + 1]))
     sys.exit(check() if '--check' in sys.argv else render())
