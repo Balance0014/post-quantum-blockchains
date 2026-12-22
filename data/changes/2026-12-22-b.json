@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-22",
+ "kind": "corrections",
+ "version": "0.7.29",
+ "about": "Facts changed in data on 2026-12-21, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Written by hand, not by the patrol.",
+ "title": {
+  "en": "Sei's SIP-5 passes an on-chain vote; BNB precompiles live on the testnet",
+  "zh": "Sei 的 SIP-5 通过链上投票；BNB 预编译在测试网生效"
+ },
+ "chains": [
+  {
+   "chain": "sei",
+   "short": {
+    "en": "SIP-5 passed on-chain vote 132",
+    "zh": "SIP-5 通过链上投票 132"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 20 Dec 2026 row: text proposal 132 for SIP-5 passed with no votes against. The SIP file is still Draft and no code is in sei-chain, so the stage stays 2.",
+     "zh": "补上 2026-12-20 一行：SIP-5 的文本提案 132 获通过，无反对票。SIP 文件仍是草案，sei-chain 里还没有代码，阶段仍为 2。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 20 Dec 2026.",
+     "zh": "现为 2026-12-20。"
+    }
+   ]
+  },
+  {
+   "chain": "bnb-chain",
+   "short": {
+    "en": "Hooke precompiles live on the Chapel testnet",
+    "zh": "Hooke 预编译已在 Chapel 测试网生效"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The stage sentence said the testnet had no such feature; since the Hooke upgrade of 21 Dec 2026 the precompiles answer on Chapel (read from the chain). Contracts can verify the signatures; accounts still sign classically, so the stage stays 2.",
+     "zh": "阶段说明原写测试网尚无此功能；自 2026-12-21 Hooke 升级起，预编译已在 Chapel 测试网应答（链上读取）。合约可以验证这类签名，账户仍用传统签名，阶段仍为 2。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 21 Dec 2026 row.",
+     "zh": "补上 2026-12-21 一行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 21 Dec 2026.",
+     "zh": "现为 2026-12-21。"
+    }
+   ]
+  },
+  {
+   "chain": "monad",
+   "short": {
+    "en": "MIP-27 moved to Review",
+    "zh": "MIP-27 转为审阅中"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "MIP-27 is now in Review, not Draft.",
+     "zh": "MIP-27 现为审阅中，不再是草案。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 21 Dec 2026 row.",
+     "zh": "补上 2026-12-21 一行。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 21 Dec 2026.",
+     "zh": "现为 2026-12-21。"
+    }
+   ]
+  },
+  {
+   "chain": "tron",
+   "short": {
+    "en": "SLH-DSA added to TIP-899",
+    "zh": "TIP-899 加入 SLH-DSA"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 18 Dec 2026 row: SLH-DSA joined TIP-899 under its own governance switch, off by default.",
+     "zh": "补上 2026-12-18 一行：TIP-899 加入 SLH-DSA，有单独的治理开关，默认关闭。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 18 Dec 2026.",
+     "zh": "现为 2026-12-18。"
+    }
+   ]
+  },
+  {
+   "chain": "bittensor",
+   "short": {
+    "en": "block signing with ML-DSA-44 recorded",
+    "zh": "补记 ML-DSA-44 区块签名"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 17 Dec 2026 row from the project's docs: block producers and finalizers sign with ML-DSA-44. Not read from the chain by us; the stage stays 4.",
+     "zh": "据项目文档补上 2026-12-17 一行：出块和最终确认节点用 ML-DSA-44 签名。我们未在链上读取；阶段仍为 4。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 17 Dec 2026.",
+     "zh": "现为 2026-12-17。"
+    }
+   ]
+  }
+ ]
+}

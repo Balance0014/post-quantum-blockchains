@@ -1417,8 +1417,8 @@
    "stage": 2,
    "stage_label": "Proposal",
    "stage_basis": {
-    "en": "On 2026-12-03 BEP-736, a Draft for post-quantum signature-verification precompiles, entered the BEPs repository; BSC testnet and mainnet have no such feature yet.",
-    "zh": "2026-12-03，抗量子验签预编译的草案 BEP-736 进入 BEPs 库；BSC 测试网和主网都尚无这项功能。"
+    "en": "BEP-736 (Draft) adds precompiles that let contracts verify ML-DSA-65 and SLH-DSA-SHA2-128s signatures; live on the Chapel testnet since 2026-12-21, not on mainnet. Accounts still sign classically.",
+    "zh": "BEP-736（草案）加入让合约验证 ML-DSA-65 和 SLH-DSA-SHA2-128s 签名的预编译；自 2026-12-21 起已在 Chapel 测试网生效，主网还没有。账户仍用传统签名。"
    },
    "algo": {
     "en": "ML-DSA-65 and SLH-DSA-SHA2-128s verification precompiles (BEP-736 Draft)",
@@ -1442,9 +1442,9 @@
     "zh": "BEP-736 于 2026-12-17 改写，对应代码已进入 bsc v1.8.3。Hooke 的 Chapel 激活日见时间线，主网没有日期。BEP-575（Falcon）在 2026-12-14 关闭且未合并。迁移研究没有说明测试环境。New L1 是另一条链，不是 BSC，我们没有确认其 Devnet-3 上线。"
    },
    "latest_step": {
-    "date": "2026-12-17",
-    "text": "bsc v1.8.3 ships ML-DSA-65 and SLH-DSA precompiles; Hooke is set for the Chapel testnet on 21 Dec 2026, mainnet not scheduled.",
-    "zh": "bsc v1.8.3 发布 ML-DSA-65 与 SLH-DSA 预编译；Chapel 上的 Hooke 启用日为 2026-12-21，主网未定。"
+    "date": "2026-12-21",
+    "text": "The Hooke precompiles for ML-DSA-65 and SLH-DSA signature checks went live on the Chapel testnet; mainnet is not scheduled.",
+    "zh": "Hooke 的 ML-DSA-65 和 SLH-DSA 验签预编译在 Chapel 测试网生效；主网未排期。"
    },
    "milestones": [
     {
@@ -1568,6 +1568,22 @@
      "source_url": "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3",
      "verified": true,
      "progress": false
+    },
+    {
+     "date": "2026-12-21",
+     "type": "testnet",
+     "grade": "primary",
+     "name": "Hooke is live on the BSC Chapel testnet: our call to the ML-DSA-65 precompile at 0x71 returns a 32-byte result there and nothing on mainnet (read 2026-12-22). Contracts can verify these signatures on the testnet; accounts still sign classically.",
+     "zh": "Hooke 已在 BSC Chapel 测试网生效：我们调用 0x71 的 ML-DSA-65 预编译，测试网返回 32 字节结果，主网没有返回（2026-12-22 读取）。测试网上合约可以验证这类签名；账户仍用传统签名。",
+     "status": {
+      "en": "On the testnet; mainnet not scheduled",
+      "zh": "测试网已生效；主网未排期"
+     },
+     "source_url": "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3",
+     "extra_sources": [
+      "https://bsc-testnet-dataseed.bnbchain.org"
+     ],
+     "verified": true
     }
    ],
    "unverified": [],
@@ -1609,7 +1625,7 @@
      "label": "BEP-736"
     }
    ],
-   "last_reviewed": "2026-12-19",
+   "last_reviewed": "2026-12-22",
    "x_talk": [
     {
      "date": "2026-12-21",
@@ -2631,9 +2647,9 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-08",
-    "text": "java-tron merged post-quantum signature support into its release_post_quantum branch (not master); no mainnet release has it. TIP-899 is still a Draft.",
-    "zh": "java-tron 把抗量子签名支持合并进 release_post_quantum 分支（不是 master）；主网版本都还没有。TIP-899 仍是草案。"
+    "date": "2026-12-18",
+    "text": "SLH-DSA (FIPS 205) was added to TIP-899 under a separate governance switch, off by default.",
+    "zh": "TIP-899 加入 SLH-DSA（FIPS 205），由单独的治理开关控制，默认关闭。"
    },
    "milestones": [
     {
@@ -2702,6 +2718,22 @@
      "source_url": "https://github.com/tronprotocol/java-tron/pull/7149",
      "verified": true,
      "progress": false
+    },
+    {
+     "date": "2026-12-18",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "The TIP-899 author added SLH-DSA (FIPS 205) to the proposal: SLH-DSA-SHA2-128s for transactions and TVM verification, SLH-DSA-SHA2-128f for block production, under one governance switch ALLOW_SLH_DSA (1002), off by default. Reference code java-tron#7150 is open, not merged.",
+     "zh": "TIP-899 作者在提案中加入 SLH-DSA（FIPS 205）：交易和 TVM 验签用 SLH-DSA-SHA2-128s，出块用 SLH-DSA-SHA2-128f，共用一个治理开关 ALLOW_SLH_DSA（1002），默认关闭。参考实现 java-tron#7150 尚未合并。",
+     "status": {
+      "en": "Proposal updated; code not merged",
+      "zh": "提案已更新；代码未合并"
+     },
+     "source_url": "https://github.com/tronprotocol/tips/issues/899#issuecomment-7842807369",
+     "extra_sources": [
+      "https://github.com/tronprotocol/java-tron/pull/7150"
+     ],
+     "verified": true
     }
    ],
    "unverified": [],
@@ -2813,7 +2845,7 @@
      "label": "TIP-899"
     }
    ],
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-22",
    "migration": {
     "value": "testnet",
     "en": "On TRON's Nile testnet an account can add Falcon-512 signers and sign with them; mainnet has no post-quantum parameter switched on.",
@@ -3723,7 +3755,7 @@
    "code": {
     "repo": "dogecoin/dogecoin"
    },
-   "last_reviewed": "2026-12-09",
+   "last_reviewed": "2026-12-22",
    "basis_cite": {
     "url": "https://github.com/dogecoinfoundation/libdogecoin/pull/288",
     "label": {
@@ -3814,7 +3846,26 @@
    "agility_note": {
     "en": "Needs a consensus change; there is no BIP or DIP yet, only a draft.",
     "zh": "需通过共识规则变更启用；目前只有草案，还没有 BIP 或 DIP。"
-   }
+   },
+   "checks": [
+    {
+     "date": "2026-12-22",
+     "type": "code",
+     "grade": "primary",
+     "nothing_found": false,
+     "name": "Re-read dogecoin/dogecoin since 2026-12-09: no post-quantum issue, pull request or release. In dogecoinfoundation/libdogecoin, pull requests #465 and #466 (post-quantum commitment carriers, ML-DSA context signing) are open, not merged.",
+     "zh": "复核 dogecoin/dogecoin（2026-12-09 以来）：没有抗量子相关的 issue、PR 或发布。dogecoinfoundation/libdogecoin 的 PR #465、#466（抗量子承诺载体、ML-DSA 上下文签名）仍开着，未合并。",
+     "status": {
+      "en": "Open pull requests only",
+      "zh": "只有未合并的 PR"
+     },
+     "source_url": "https://github.com/dogecoinfoundation/libdogecoin/pull/466",
+     "extra_sources": [
+      "https://github.com/dogecoinfoundation/libdogecoin/pull/465",
+      "https://github.com/dogecoin/dogecoin/pulls"
+     ]
+    }
+   ]
   },
   {
    "id": "monero",
@@ -13919,9 +13970,9 @@
     "grade": "primary"
    },
    "latest_step": {
-    "date": "2026-12-09",
-    "text": "PR #3397 was merged: an existing account can bind an ML-DSA-65 key and keep its address. The call is in mainnet’s runtime; no account had used it by block 9,735,000 (16 Dec 2026).",
-    "zh": "PR #3397 已合并：现有账户可绑定 ML-DSA-65 密钥并保持地址不变。这个功能已在主网运行时里；到区块 9,735,000（2026-12-16）还没有账户用过。"
+    "date": "2026-12-17",
+    "text": "Per the subtensor docs, block producers and finalizers sign blocks with ML-DSA-44 from this date; wallets stay classical by default.",
+    "zh": "据 subtensor 文档，自此日起出块和最终确认节点用 ML-DSA-44 签名区块；钱包默认仍是传统签名。"
    },
    "milestones": [
     {
@@ -13996,6 +14047,22 @@
        "url": "https://github.com/RaoFoundation/subtensor/blob/main/docs/pq-migration/design.md"
       }
      ]
+    },
+    {
+     "date": "2026-12-17",
+     "type": "mainnet",
+     "grade": "official",
+     "name": "The post-quantum guide in the subtensor repository (PR #3505, merged 2026-12-18) states that since 17 December 2026 the nodes that produce and finalize Bittensor blocks sign them with ML-DSA-44. Wallets stay classical by default; an emergency brake and `btcli wallet migrate --zk` are the fallback.",
+     "zh": "subtensor 代码库里的抗量子指南（PR #3505，2026-12-18 合并）写明：自 2026-12-17 起，Bittensor 出块和最终确认的节点用 ML-DSA-44 签名区块。钱包默认仍是传统签名；紧急刹车和 `btcli wallet migrate --zk` 是后备。",
+     "status": {
+      "en": "Stated in the project's docs; block signatures not read by us",
+      "zh": "项目文档所述；区块签名未经我们读取"
+     },
+     "source_url": "https://github.com/RaoFoundation/subtensor/pull/3505",
+     "extra_sources": [
+      "https://github.com/RaoFoundation/subtensor/blob/main/docs/guides/post-quantum.mdx"
+     ],
+     "verified": true
     }
    ],
    "unverified": [
@@ -14137,7 +14204,7 @@
      "opentensor/bittensor"
     ]
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-22",
    "migration": {
     "value": "available",
     "en": "A holder creates an ML-DSA-65 or Falcon account and transfers TAO to it; a new scheme is a new identity. Rotating-key accounts pay a permanent registration deposit, 0.2 TAO by default.",
@@ -21203,9 +21270,9 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-09",
-    "text": "Sei Labs signed the Blockchain Association's joint letter of 2026-12-09, pledging to publish post-quantum roadmaps; a pledge, not a roadmap.",
-    "zh": "Sei Labs 签署了 Blockchain Association 2026-12-09 的联名信，承诺公开发布抗量子路线图；这是承诺，不是路线图。",
+    "date": "2026-12-20",
+    "text": "On-chain text proposal 132 for SIP-5 (post-quantum authorization) passed with no votes against; no code yet.",
+    "zh": "SIP-5（抗量子授权）的链上文本提案 132 获通过，无反对票；尚无代码。",
     "is_check_date": false
    },
    "milestones": [
@@ -21244,6 +21311,22 @@
       "en": "Teams behind {n} chains signed the Blockchain Association's joint letter, pledging to publish post-quantum roadmaps (a pledge, not a roadmap)",
       "zh": "{n} 条链的团队签署 Blockchain Association 联名信，承诺公布抗量子路线图（是承诺，不是路线图）"
      }
+    },
+    {
+     "date": "2026-12-20",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "On-chain text proposal 132, \"SIP-5: Post-Quantum Authorization for EVM Accounts and Validators\", passed when voting closed at 19:11 UTC with no votes against. It approves the direction; the SIP file is still marked Draft and no code is in sei-chain yet.",
+     "zh": "链上文本提案 132「SIP-5：EVM 账户和验证者的抗量子授权」于 19:11 UTC 投票结束时通过，无反对票。它认可这个方向；SIP 文件仍标为草案，sei-chain 里还没有代码。",
+     "status": {
+      "en": "Passed on-chain vote; no code yet",
+      "zh": "链上投票通过；尚无代码"
+     },
+     "source_url": "https://rest.sei-apis.com/cosmos/gov/v1beta1/proposals/132",
+     "extra_sources": [
+      "https://github.com/sei-protocol/sips/blob/main/sips/sip-5.md"
+     ],
+     "verified": true
     }
    ],
    "unverified": [],
@@ -21713,8 +21796,8 @@
    "stage": 2,
    "stage_label": "Proposal",
    "stage_basis": {
-    "en": "Monad's MIP repository merged MIP-24 (SLH-DSA, Review) and MIP-27 (ML-DSA, Draft): precompiles that contracts call to verify signatures. Holders cannot sign transfers with them.",
-    "zh": "Monad 的 MIP 提案库已合并 MIP-24（SLH-DSA，审阅中）和 MIP-27（ML-DSA，草案）：合约可调用的签名验证预编译。持币人不能用它们给转账签名。"
+    "en": "Monad's MIP repository merged MIP-24 (SLH-DSA) and MIP-27 (ML-DSA), both now in Review: precompiles that contracts call to verify signatures. Holders cannot sign transfers with them.",
+    "zh": "Monad 的 MIP 提案库已合并 MIP-24（SLH-DSA）和 MIP-27（ML-DSA），现都在审阅中：合约可调用的签名验证预编译。持币人不能用它们给转账签名。"
    },
    "algo": {
     "en": "SLH-DSA and ML-DSA verification precompiles, proposed",
@@ -21738,9 +21821,9 @@
     "zh": "与其他合约层验证的处理相同：支持阶段 2，不改变持币人的签名方式。此前的 Quantum Cadence 论文只涉及验证者。"
    },
    "latest_step": {
-    "date": "2026-12-14",
-    "text": "MIP-27 (ML-DSA verification precompiles) was merged as a Draft; MIP-24 (SLH-DSA verification precompile) was merged on 2026-11-24 and is now in Review.",
-    "zh": "MIP-27（ML-DSA 验证预编译）以草案状态合并；MIP-24（SLH-DSA 验证预编译）已于 2026-11-24 合并，现处审阅阶段。"
+    "date": "2026-12-21",
+    "text": "MIP-27 (ML-DSA verification precompiles) moved from Draft to Review.",
+    "zh": "MIP-27（ML-DSA 验签预编译）由草案转为审阅中。"
    },
    "milestones": [
     {
@@ -21786,6 +21869,19 @@
      },
      "source_url": "https://github.com/monad-xyz/MIPs/blob/6c90dd9c71d0ba3d1f801d658e261384935eaa87/MIPs/MIP-27.md",
      "verified": true
+    },
+    {
+     "date": "2026-12-21",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "MIP-27 (ML-DSA verification precompiles) moved from Draft to Review (pull request #138).",
+     "zh": "MIP-27（ML-DSA 验签预编译）由草案转为审阅中（PR #138）。",
+     "status": {
+      "en": "Review",
+      "zh": "审阅中"
+     },
+     "source_url": "https://github.com/monad-xyz/MIPs/pull/138",
+     "verified": true
     }
    ],
    "unverified": [],
@@ -21821,7 +21917,7 @@
      "category-labs/monad"
     ]
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-22",
    "x_talk": [
     {
      "date": "2026-10-27",
@@ -28474,6 +28570,17 @@
    "name": "Energy Substantiation WTI Crude Oil",
    "symbol": "WTIC",
    "reason": "fund"
+  },
+  {
+   "coingecko_id": "rollbit-coin",
+   "name": "Rollbit Coin",
+   "symbol": "RLB",
+   "reason": "app",
+   "note": {
+    "en": "RLB is the token of the Rollbit crypto casino and exchange platform; it is an ERC-20 token on Ethereum, not the gas or staking coin of a network of its own.",
+    "zh": "RLB 是 Rollbit 加密赌场与交易平台的代币，是以太坊上的 ERC-20 代币，不是任何独立网络的燃料币或质押币。"
+   },
+   "source": "https://etherscan.io/token/0x046eee2cc3188071c02bfc1745a6b17c656e3f3d"
   }
  ]
 }
