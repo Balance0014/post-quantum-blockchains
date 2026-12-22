@@ -24,8 +24,10 @@ name: Daily patrol
 # with the mainnet class (scripts/release_dates.py), in a second issue. It changes no data.
 on:
   schedule:
-    - cron: '30 4 * * *'
-    - cron: '30 2 * * *'
+    # 12-22: the :30 starts ran 4 to 11 hours late (12-15 to 12-21: 08:14 to 15:35 UTC), past the 06:00 UTC update; GitHub
+    # delays busy minutes, so these are off-peak ones, and the morning shift starts a run by hand when none has published by 03:30
+    - cron: '47 1 * * *'
+    - cron: '13 3 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -130,13 +132,45 @@ jobs:
           done
           # a push made with GITHUB_TOKEN starts no workflow, so start the site build by hand
           gh workflow run pages.yml --ref main
-      - name: Open an issue when the data fails the checks (nothing is published)
+      - name: When the full checks fail, still publish the block data alone (it needs none of the page and text checks)
+        id: netonly
+        if: steps.valid.outputs.ok != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # 12-22: a page-text check that failed (density, a repeated sentence) held back every chain's block data for two
+          # days, and every chain page said "not checked for over 36 hours". The block data goes out on its own, checked by
+          # validate.py alone; the rest waits for the fix named in the issue.
+          set +e
+          w="$RUNNER_TEMP/netonly"
+          git worktree add -q "$w" HEAD
+          cp data/network.json "$w/data/network.json"
+          cd "$w"
+          if git diff --quiet; then echo "published=false" >> "$GITHUB_OUTPUT"; echo "The block data did not change."; exit 0; fi
+          if ! python3 -B scripts/validate.py; then echo "published=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Daily patrol $(date -u +%F): block data only (the full checks failed; see the issue)" data/network.json
+          for i in 1 2 3; do
+            if git pull -q --rebase origin main && git push -q origin HEAD:main; then
+              echo "published=true" >> "$GITHUB_OUTPUT"
+              gh workflow run pages.yml --ref main
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "published=false" >> "$GITHUB_OUTPUT"
+      - name: Open an issue when the data fails the checks (only the block data, if that, is published)
         if: steps.valid.outputs.ok != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           {
-            echo "Today's patrol data failed the pull-request checks (scripts/main_checks.sh), so nothing was published and main and the site keep yesterday's data. Fix the cause in a pull request; the next patrol publishes again."
+            if [ "${{ steps.netonly.outputs.published }}" = true ]; then
+              echo "Today's patrol data failed the pull-request checks (scripts/main_checks.sh). The block data was published on its own; the rest (releases, commits, market-cap ranks, cards) keeps yesterday's data. Fix the cause in a pull request; the next patrol publishes it."
+            else
+              echo "Today's patrol data failed the pull-request checks (scripts/main_checks.sh), and the block data could not be published on its own either, so main and the site keep yesterday's data. Fix the cause in a pull request; the next patrol publishes again."
+            fi
             echo ""
             echo '```'
             tail -n 60 "$RUNNER_TEMP/validate.txt"
@@ -200,6 +234,12 @@ jobs:
           if [ "$(date -u +%d)" -le 7 ] && [ "$(date -u +%u)" = 1 ]; then
             gh issue create --title "Monthly re-check $(date -u +%Y-%m)" --body "Re-check every row of data/chains.json against its sources (rules: docs/stages.md) and update last_reviewed. Classify any coin that the daily patrol lists as new to the market-cap top TOP_N (set in scripts/rank.py): add it to chains.json or to not_listed with a reason. Check that every source link still opens."
           fi
+      - name: Finally, turn the run red when the block data was not published
+        if: always() && steps.valid.outputs.ok != 'true' && steps.netonly.outputs.published != 'true'
+        run: |
+          echo "::error::Nothing was published today: the site keeps yesterday's block data. See the issue opened by this run."
+          exit 1
+
   pr-status:
     if: github.event_name == 'workflow_dispatch' || github.event.schedule == '30 2 * * *'
     runs-on: ubuntu-24.04

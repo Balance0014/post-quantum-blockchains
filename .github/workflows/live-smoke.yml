@@ -5,7 +5,7 @@ name: Live site check
 # When it fails, .github/workflows/ops-alert.yml opens (or updates) an issue labelled "ops"; the next green run closes it.
 on:
   schedule:
-    - cron: '30 6 * * *'
+    - cron: '37 6 * * *'  # off-peak minute (12-22: the :30 start ran up to 9 hours late)
   workflow_dispatch:
     inputs:
       base_url:

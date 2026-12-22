@@ -5,7 +5,7 @@ Each release opens with a short summary; the details follow.
 ## 0.7.28 — December 22, 2026
 
 - Nine chains re-read against their own sources after new official posts (Algorand, Filecoin, Hedera, Litecoin, QuantumCoin, Sei, Starknet, Sui, Zcash). No stage changes: Hedera's ML-DSA-87 accounts are a 2027 testnet target, Sei's SIP-5 is still a draft, and the Algorand, Starknet and Sui wallet announcements build on what each mainnet already allows. Filecoin's signature line now follows its December 11 plan: ML-DSA-65 or SLH-DSA under evaluation, with leanXMSS and leanSPHINCS also considered.
-- Coin icons for 39 more chains, each the project's own mark copied from its GitHub organization (Aptos from the logo file in its own repository, as the organization avatar is a light mark that disappears on the white icon disc). 103 of 111 chains now show their icon; the other 8 have no mark published by the project itself, so they keep the first letter.
+- Coin icons for 39 more chains, each the project's own mark copied from its GitHub organization (Aptos from the logo file in its own repository, as the organization avatar is a light mark that disappears on the white icon disc). 102 of 111 chains now show their icon; the other 9 have no mark the project itself publishes in a usable form, so they keep the first letter, and data/icons.json records why for each. A newly listed chain now needs an icon or that reason before its pull request passes.
 
 ## 0.7.27 — December 21, 2026
 
