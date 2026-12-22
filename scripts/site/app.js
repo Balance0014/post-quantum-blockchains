@@ -498,7 +498,7 @@ const UI = {
     sigs_none_impl: "No verifiable signature implementation found (project claims only)",
     sigs_h: "Signature algorithms", sigs_cols: ["Scheme", "Parameters", "Role", "Since", "Published break", "Source"], sigs_notsig: "Not a signature scheme", sigs_tip_mv: "First number: field size. Then the variable counts.", sigs_tip_and: "One transaction carries both signatures, and both must verify.", sigs_tip_hy: "One transaction carries all the signatures, and all must verify.", sigs_combo: { and: "Composite signature", hy: "Hybrid signature", un: "Combination (verification rule unconfirmed)" }, sigs_tag: { genesis: "Genesis", fork: "Hard fork" }, sigs_src: { code: "Code", paper: "Paper", doc: "Docs" },
     sigs_std: { true: "Standard parameters", false: "Non-standard parameters", pre: "Pre-standard version", r2: "NIST round 2 parameter set" }, sigs_role: { default: "Default for new keys", selectable: "Selectable", legacy: "Legacy, still accepted", testnet: "Testnet", proposed: "Proposal", experimental: "Experimental branch (off by default)", validators: "Validators only", verify: "Verification only" }, sigs_none: "None found",
-    d_algo_h: "Algorithm", d_cov_h: "Availability", d_prog_h: "Progress", d_ev_h: "Evidence", ev_n: (n) => String(n), lk_h: (n) => `Searched, nothing found (${n})`, lk_cols: ["Where we looked", "Checked"], d_bg_h: "Basics", intro_label: "About the project", maintained_l: "Code", maintained_v: "Still maintained: the main code repository had changes in the last 90 days.", net_why: "Post-quantum features only matter while the chain is running.", maint_k: "Maintenance",
+    d_algo_h: "Algorithm", d_cov_h: "Availability", d_prog_h: "Progress", d_ev_h: "Evidence", ev_n: (n) => String(n), lk_h: (n) => `Searched, nothing found (${n})`, lk_cols: ["Where we looked", "Checked"], d_bg_h: "Basics", intro_label: "About the project", recent_l: "Recently", net_why: "Post-quantum features only matter while the chain is running.", maint_k: "Maintenance",
     d_bg_note: "",
     k_status: "Standard status", k_level: "NIST security category", k_sizes: "Reference sizes", k_hybrid: "Hybrid signature", k_audit: "Audit of the post-quantum code", k_ag: "Crypto-agility", k_family: "Signature family", k_detail: "Algorithm details", k_audit_short: "Public audit",
     k_new: "New accounts", k_mig: "Existing coins", k_expo: "Coins with exposed public keys", k_n90: "Recorded milestones in the last 90 days", k_latest: "Latest milestone", k_mcap: "Market-cap rank",
@@ -880,7 +880,7 @@ const UI = {
     sigs_none_impl: "未找到可核实的签名算法实现（只有项目自述）",
     sigs_h: "签名算法明细", sigs_cols: ["算法", "参数集", "角色", "起用", "已公开的攻击", "出处"], sigs_notsig: "不是签名算法", sigs_tip_mv: "第一个数是域的大小，后面是变量个数。", sigs_tip_and: "一笔交易同时带两个签名，两个都通过才有效。", sigs_tip_hy: "一笔交易同时带多个签名，全部通过才有效。", sigs_combo: { and: "复合签名", hy: "混合签名", un: "组合（验证方式未确认）" }, sigs_tag: { genesis: "创世", fork: "硬分叉" }, sigs_src: { code: "代码", paper: "论文", doc: "文档" },
     sigs_std: { true: "标准参数", false: "非标准参数", pre: "标准前版本", r2: "NIST 第 2 轮参数" }, sigs_role: { default: "新密钥默认", selectable: "可选用", legacy: "仍被接受", testnet: "测试网", proposed: "提案", experimental: "实验分支（默认关闭）", validators: "仅验证者", verify: "仅验证" }, sigs_none: "未发现公开攻击",
-    d_algo_h: "算法", d_cov_h: "可用范围", d_prog_h: "进展", d_ev_h: "证据", ev_n: (n) => `${n} 条`, lk_h: (n) => `查过，未找到（${n} 处）`, lk_cols: ["查过的地方", "核对日期"], d_bg_h: "基本情况", intro_label: "项目介绍", maintained_l: "代码", maintained_v: "仍在维护：主代码库近 90 天有更新。", net_why: "抗量子功能要链在运行才有意义。", maint_k: "维护",
+    d_algo_h: "算法", d_cov_h: "可用范围", d_prog_h: "进展", d_ev_h: "证据", ev_n: (n) => `${n} 条`, lk_h: (n) => `查过，未找到（${n} 处）`, lk_cols: ["查过的地方", "核对日期"], d_bg_h: "基本情况", intro_label: "项目介绍", recent_l: "最近在做什么", net_why: "抗量子功能要链在运行才有意义。", maint_k: "维护",
     d_bg_note: "",
     k_status: "标准状态", k_level: "NIST 安全类别", k_sizes: "参考大小", k_hybrid: "混合签名", k_audit: "抗量子代码的审计", k_ag: "密码敏捷性", k_family: "签名类别", k_detail: "算法细节", k_audit_short: "公开审计",
     k_new: "新账户", k_mig: "已有的币", k_expo: "公钥已暴露的币", k_n90: "近 90 天已录入的里程碑", k_latest: "最新里程碑", k_mcap: "市值排名",
@@ -2134,7 +2134,8 @@ const shotURL = (n, ext) => `${D.base}v/${SH.v}/${n}${lang === "zh" ? "-zh" : ""
 const WM_H = "@balance0014", WM_U = "balance0014.github.io/post-quantum-blockchains";
 /* the footer line of a chain-page block that people screenshot: page, author, data version, date checked and the ID that
    /verify/ opens (the chain's share card in this version's archive) */
-const crdLine = (c) => `<p class="crd mono">${esc(`${D.site_url.replace(/^https?:\/\//, "")}chains/${c.id}/`)} · @balance0014 · ${esc(L("crd_v")(D.release.data_version))} · ${esc(L("crd_chk")(c.reviewed))}${hasShot(`cards/${c.id}`) ? ` · ${esc(L("crd_id"))} <a href="${href("verify/")}">v${esc(SH.v)}-${esc(c.id)}</a>` : ""}</p>`;
+/* 0.7.29: no credit line on the card in the page (the address and @balance0014 stay inside the saved and shared images); the image's verify id stays */
+const crdLine = (c) => (hasShot(`cards/${c.id}`) ? `<p class="crd mono">${esc(L("crd_id"))} <a href="${href("verify/")}">v${esc(SH.v)}-${esc(c.id)}</a></p>` : "");
 const ICON_SHARE = `<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V2.5M5 5.5l3-3 3 3M3.5 8.5v4.5h9V8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 /* one "Share" button per chart or chain block; everything else lives in its menu: the link, the citation in three
    formats, the data and the embed code. The images in /v/{version}/ stay for /verify/ and for link previews (og:image). */
@@ -3728,6 +3729,9 @@ function renderChain() {
   /* 0.7.29: "Basics", closed on every screen, below the post-quantum part: the intro slot (shown only when the chain has one, with its sources), rank,
      consensus, issuance, burning (only where it exists), max supply, the network, and one plain line that the code is still maintained.
      No version numbers, commit counts or tokenomics paragraphs. */
+  /* "Recently": what the team shipped or is working on (recent_work, shown while it is at most 45 days old), else the newest post-quantum milestone's news */
+  const rw = c.recent || ((m) => m && { date: m.date, en: m.news.en, zh: m.news.zh, url: m.url })((c.timeline || []).filter((m) => m.date && m.date.length === 10 && m.news).sort((a, b) => b.date.localeCompare(a.date))[0]);
+  const recentRow = rw ? kv(L("recent_l"), `<span class="mono">${esc(fmtDate(rw.date))}</span> · ${esc(T(rw))}${rw.url ? ` <span class="note-small">${srcLink(rw.url)}</span>` : ""}`) : "";
   const introSrc = (c.intro_sources || []).map((u) => srcLink(u)).join(" · ");
   const bg = `<div class="card dcard kvgrid">
     ${c.intro && T(c.intro) ? kv(L("intro_label"), `${esc(T(c.intro))}${introSrc ? `<br><span class="note-small">${esc(L("source"))}${CO()}${introSrc}</span>` : ""}`) : ""}
@@ -3741,7 +3745,7 @@ function renderChain() {
       : (c.consensus ? kv(L("e_consensus"), esc(T(c.consensus))) : "") + kv(L("cap_label"), esc(L("cap_unver")), DF.cap)}
     ${c.supply ? kv(L("k_supply"), `${esc(T(c.supply))}<br><span class="note-small">${esc(L("source"))}${CO()}${srcLink(c.supply.source_url)}${dagger(c.supply.grade)}</span>`, DF.supply) : ""}
     ${kv(L("d_net"), `<span class="dot ${b.status}" style="margin-right:7px"></span>${statusTerm(b.status, c)}<br>${blockHTML(c)}<br><span class="note-small">${esc(L("net_why"))}</span>`, DF.th_net)}
-    ${b.code && b.code.c90 > 0 ? kv(L("maintained_l"), esc(L("maintained_v"))) : ""}
+    ${recentRow}
 </div>`;
   const meta = [`<span class="mono">${esc(c.ticker)}</span>`, c.rank ? `<span>${termRef(esc(L("rank")(c.rank)), "bg_rank", L("k_mcap"))}</span>` : "", `<span class="catm">${termRef(esc(L("cat")[c.category]), "cat." + c.category, L("cat_label"))}${c.category === "needs_upgrade" && c.stage === 5 ? ` · ${esc(L("cat_done"))}` : ""}</span>`,
     `<span>${term(esc(L(D.corr && D.corr.date === c.reviewed ? "e_rev_corr" : "e_reviewed")), L("checked_each")(fmtDate(c.reviewed), fmtDate(c.checked), fmtDate(D.mcap_date), (c.x_talk || []).reduce((a, t) => (t.checked > a ? t.checked : a), "") && fmtDate((c.x_talk || []).reduce((a, t) => (t.checked > a ? t.checked : a), "")), c.econ && c.econ.checked && fmtDate(c.econ.checked)), L("e_reviewed"))} <span class="mono">${esc(fmtDate(c.reviewed))}</span></span>`].filter(Boolean).join('<span aria-hidden="true">·</span>');
@@ -6227,8 +6231,8 @@ function flashCard(items, withNames, fold) {
 /* a ready image taken from /changes/ or a chain page counts as an image made (requirement §5) */
 const initFlash = () => document.querySelectorAll(".fl-dl").forEach((a) => a.addEventListener("click", () => made("flash", "download")));
 /* a section folded behind its heading with a count, closed on a phone and open from 641px up (the evidence block's pattern; initFoldPh opens it) */
-const foldSec = (id, h, n, body, cls = "", closed = false) => `<section class="dsec ${cls}" id="${id}" aria-labelledby="${id}-h"><details class="dsc ev-d${closed ? "" : " fold-ph"}"><summary><h2 id="${id}-h">${esc(h)}</h2><span class="ev-n">${esc(L("ev_n")(n))}</span>${ICON_CHEV}</summary><div class="ev-b">${body}</div></details></section>`;
-const initFoldPh = () => { if (matchMedia("(min-width:641px)").matches) document.querySelectorAll("details.fold-ph").forEach((d) => { d.open = true; }); };
+const foldSec = (id, h, n, body, cls = "", closed = false) => `<section class="dsec ${cls}" id="${id}" aria-labelledby="${id}-h"><details class="dsc ev-d fold-ph${closed ? " fold-closed" : ""}"><summary><h2 id="${id}-h">${esc(h)}</h2><span class="ev-n">${esc(L("ev_n")(n))}</span>${ICON_CHEV}</summary><div class="ev-b">${body}</div></details></section>`;
+const initFoldPh = () => { if (matchMedia("(min-width:641px)").matches) document.querySelectorAll("details.fold-ph:not(.fold-closed)").forEach((d) => { d.open = true; }); };
 /* the project team's block on every chain page (requirement §8, after L2BEAT): the existing badge and its embed code, and the
    chain's latest card in the image maker. Stage names only: never "certified", "secure" or "rated" */
 function teamHTML(c) {

@@ -404,6 +404,13 @@ def validate_chains():
             bilingual(c.get('intro') or {},f'{cid}.intro')
             require(isinstance(c.get('intro_sources'),list) and c['intro_sources'],f'intro needs intro_sources: {cid}')
             for u in c['intro_sources']: https(u,f'{cid}.intro_sources')
+        rw=c.get('recent_work')
+        if rw is not None:  # 0.7.29: what the team shipped or works on lately; the page shows it for 45 days
+            require(DATE_RE.match(rw.get('date') or ''),f'recent_work date: {cid}')
+            bilingual({'en':rw.get('en'),'zh':rw.get('zh')},f'{cid}.recent_work')
+            require(len((rw.get('en') or '').split())<=18,f'recent_work.en is at most 18 words: {cid}')
+            require(rw.get('url'),f'recent_work needs a url: {cid}')
+            https(rw.get('url'),f'{cid}.recent_work')
         errs=basis_errors(c)
         require(not errs,'Stage sentence (0.7.3 rule D):\n  '+'\n  '.join(errs))
         errs=basis_cite_errors(c,projects_by_id,{s["id"]:s for s in read("sources.json")["sources"]})

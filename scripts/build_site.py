@@ -422,7 +422,7 @@ def progress(c, checked):
     y1 = any(0 <= age(m) <= 365 for m in ev)
     last = max(ev, key=lambda m: day_of(m['date']), default=None)
     latest = {'date': last['date'], 'en': last['name'], 'zh': last.get('zh'), 'grade': last.get('grade', 'primary'),
-              'url': last.get('source_url'), 'type': last['type'], 'news': last.get('news')} if last else None
+              'url': last.get('source_url'), 'type': last['type']} if last else None
     # the "Latest milestone" column: the newest dated timeline row, our own checks excepted; a row that is not counted as
     # progress (progress: false) still shows there, marked as not counted
     rows = [m for m in c.get('milestones', []) if m.get('verified', True) and m.get('pq') != 'none' and not m.get('checked') and DATED.match(m.get('date') or '')]
@@ -825,6 +825,19 @@ def holder_lines(c, holders):
     return out
 
 
+def recent_work(c, checked):
+    """What the chain's team shipped or is working on lately (data field recent_work: date, en, zh, url): shown for 45 days, then not at all."""
+    r = c.get('recent_work')
+    if not r or not r.get('date'):
+        return None
+    if (date.fromisoformat(checked) - date.fromisoformat(r['date'])).days > RECENT_WORK_DAYS:
+        return None
+    return {'date': r['date'], 'en': r['en'], 'zh': r['zh'], 'url': r['url']}
+
+
+RECENT_WORK_DAYS = 45
+
+
 def community_count(c):
     """The name-based community count of a chain with no official X account: the days of data/attention/x_community.json inside the 7 days
     that end at the chain's newest counted day (from the first counted day when fewer than 7 are on file). Without daily files, the single count in chains.json."""
@@ -927,6 +940,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'flags': evidence_flags(c, schemes(c), block, xchk, rank),
         'supply': c.get('supply'),
         'intro': c.get('intro'), 'intro_sources': c.get('intro_sources') or [],
+        'recent': recent_work(c, checked),
         'algo_note': c.get('algo_note'),
         'history': stage_history(c, hist) if hist else [],
         # added after the first release: the date it was first listed (drives the NEW badge for 14 days); None for the first release's chains
@@ -1669,7 +1683,12 @@ def home_view(v, lang):
     if h['prog'].get('latest'):
         h['prog'] = dict(h['prog'], latest={'date': h['prog']['latest']['date']})
     if h['prog'].get('last'):
-        h['prog'] = dict(h['prog'], last=one_lang({k: x for k, x in h['prog']['last'].items() if k not in ('url', 'type')}, lang))
+        # 0.7.29: the home column reads the plain news sentence of the row (its technical name is on the chain page and /changes/), which keeps the rows inside the page budget
+        lt = {k: x for k, x in h['prog']['last'].items() if k not in ('url', 'type')}
+        if lt.get('news'):
+            lt['en'], lt['zh'] = lt['news']['en'], lt['news']['zh']
+        lt.pop('news', None)
+        h['prog'] = dict(h['prog'], last=one_lang(lt, lang))
     h['since'] = {k: v['since'][k] for k in ('date', 'basis', 'grade')} if v['since'] else None
     h['net'] = {'status': n['status'], 'q': n.get('q'), 'run': n.get('run'), 'block': {'ok': bool(b.get('ok')), 't': b.get('t'), 'url': bool(b.get('url'))},
                 'code': {'repo': bool(code.get('repo')), 'c90': code.get('c90')} if code else None}
@@ -2579,7 +2598,9 @@ def native_activity(views, checked, n=8):
         if v['category'] != 'native':
             continue
         rows = [m for m in v['timeline'] if m.get('date') and len(m['date']) == 10 and m['date'] <= checked and m.get('news')]
-        if rows:
+        if v.get('recent') and v['recent']['date'] <= checked:
+            d, fact = v['recent']['date'], {'en': v['recent']['en'], 'zh': v['recent']['zh']}
+        elif rows:
             m = max(rows, key=lambda x: x['date'])
             d, fact = m['date'], m['news']
         elif v.get('since') and v['since'].get('date') and v['since']['date'] <= checked:
