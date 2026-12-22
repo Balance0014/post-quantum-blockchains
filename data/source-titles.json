@@ -135,6 +135,7 @@
   "https://api.testnet.aptoslabs.com/v1/blocks/by_version/862330278": "Testnet block at version 862330278 (API)",
   "https://api.xion-mainnet-1.burnt.com/cosmos/auth/v1beta1/params": "Mainnet auth parameters (API)",
   "https://api.xion-mainnet-1.burnt.com/cosmos/gov/v1/proposals/70": "Mainnet governance proposal 70 (API)",
+  "https://api.xion-mainnet-1.burnt.com/cosmos/upgrade/v1beta1/applied_plan/v35": "Mainnet upgrade v35, applied height (API)",
   "https://dev.algorand.co/concepts/accounts/post-quantum/": "Post-Quantum Accounts",
   "https://dev.algorand.co/concepts/accounts/rekeying/": "Rekeying accounts",
   "https://docs.neptune.cash/consensus/mining.html": "Mining",

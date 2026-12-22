@@ -137,7 +137,7 @@ class RuleE(unittest.TestCase):
         c = chain([ms('2026-01-01')], '2026-01-01', stage=4)
         c['holder_can_use_today'] = {'en': 'Yes, as an option: an account can use an ML-DSA-65 key.', 'zh': '可以，可选：账户可以用 ML-DSA-65 密钥。'}
         self.assertTrue(any('pq_tool' in e for e in V.timeline_errors(c)))
-        c['pq_tool'] = {'name': 'near-cli-rs', 'url': 'https://github.com/near/near-cli-rs/releases/tag/v0.28.0'}
+        c['pq_tool'] = {'name': 'near-cli-rs', 'url': 'https://github.com/near/near-cli-rs/releases/tag/v0.28.0', 'use': 'command'}
         self.assertEqual(V.timeline_errors(c), [])
 
     def test_tool_needs_a_source_and_stage_4(self):
