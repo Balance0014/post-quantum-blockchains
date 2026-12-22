@@ -1,13 +1,21 @@
 {
- "about": "Posts on X per day that match a chain's name (not post-quantum posts), reposts left out; counted only, not read. Used for chains with no official account, where this count shows whether anyone still follows the project. Each chain: query, and days [{date, count}] from the daily X files. The chain page sums the last 7 days ending at the newest day here.",
+ "about": "Posts on X per day naming a chain (days) and those that also talk about quantum (quantum_days), reposts left out; counted only, not read. History is kept and only appended (scripts/import_x_counts.py). The chain pages compare the 7 days ending at the newest date with the 7 days before and with 4 weeks earlier.",
  "source": "X API v2 recent counts via the daily X search",
  "chains": {
   "raqcoin": {
    "query": "(raqcoin OR \"RAQ coin\" OR #raqcoin) -is:retweet",
    "days": [
-    {"date": "2026-12-20", "count": 19},
-    {"date": "2026-12-21", "count": 23}
-   ]
+    {
+     "date": "2026-12-20",
+     "count": 19
+    },
+    {
+     "date": "2026-12-21",
+     "count": 23
+    }
+   ],
+   "quantum_query": "",
+   "quantum_days": []
   }
  }
 }

@@ -225,7 +225,7 @@ const UI = {
     c_title: (n, s) => `${n} change${n === 1 ? "" : "s"} logged, ${s === 0 ? "no stage changes" : s + " stage change" + (s === 1 ? "" : "s")}.`,
     c_sub: "Changes since last week, reviewed by a person.",
     cr_sub: (d, v) => `Facts corrected in data version ${v}${d ? ` (${d})` : ""}, one row per change, by chain.`, rel_h: () => "For holders: stage changes and new chains", rated_on: (d) => `(rated ${d})`, lp_h: "Updates", lp_k: "progress only; other entries are on each chain's page", lp_sub: (n) => `Last ${n} days, newest first.`, lp_none: "No timeline event in these days.", lp_n: (n) => `${n} chains`, lp_cols: ["Date", "Chain", "Type", "What happened", "Source"], rel_none: (p) => `No chain changed stage and no chain was added since version ${p}.`, rel_add: "New chain", s90_h: "Stage changes in the last 90 days", s90_none: "No chain changed stage in the last 90 days.", cr_all: (n) => `Site corrections (${n})`, cr_n: (n) => `${n} correction${n === 1 ? "" : "s"}`,
-    cr_line: (d, w) => d ? `Corrected ${d}: ${w}` : `Corrected: ${w}`, e_rev_corr: "Checked", e_next: "Next re-check", arc: "Archived", arc_t: (d) => `Copy on the Internet Archive\u2019s Wayback Machine, saved ${d}`, at_wk_h: "Wikipedia page views per month", at_wk_p: (n, m) => `English article “Post-quantum cryptography”: ${n} views in ${m}, people only.`, at_wk_zh: (n) => `The Chinese article, same month: ${n}.`, at_wk_src: "the article on Wikipedia", at_wk_alt: (a, n) => `Monthly views of the English Wikipedia article Post-quantum cryptography since ${a}; latest month ${n}`, xt_h_comm: "Community discussion on X", xt_count: (n, a, b) => `${n} posts on X matching the chain's name, ${a} to ${b} (reposts left out; counted only, not read; not specific to post-quantum).`, e_next_now: "Re-check under way", e_next_now_l: "", e_next_def: "Every row is re-checked against its sources once a month; the re-check starts on the first Monday of the month.", cr_f: { timeline: "Timeline", latest: "Latest milestone", since: "Post-quantum since", note: "Note", stage: "Stage", source: "Source", data: "Data" },
+    cr_line: (d, w) => d ? `Corrected ${d}: ${w}` : `Corrected: ${w}`, e_rev_corr: "Checked", e_next: "Next re-check", arc: "Archived", arc_t: (d) => `Copy on the Internet Archive\u2019s Wayback Machine, saved ${d}`, at_wk_h: "Wikipedia page views per month", at_wk_p: (n, m) => `English article “Post-quantum cryptography”: ${n} views in ${m}, people only.`, at_wk_zh: (n) => `The Chinese article, same month: ${n}.`, at_wk_src: "the article on Wikipedia", at_wk_alt: (a, n) => `Monthly views of the English Wikipedia article Post-quantum cryptography since ${a}; latest month ${n}`, xt_h_comm: "Community talk on X", xc_week: (n) => `Last 7 days: ${n} posts`, xc_prev: (n) => `last week ${n}`, xc_vs: "vs last week", xc_month: (n) => `same week last month ${n} posts`, xc_q: (n) => `About quantum: ${n} posts`, xc_note: (d) => `Posts counted by the coin's name and ticker, not read, so some may be about something else with the same name. Updated weekly. As of ${d}.`, e_next_now: "Re-check under way", e_next_now_l: "", e_next_def: "Every row is re-checked against its sources once a month; the re-check starts on the first Monday of the month.", cr_f: { timeline: "Timeline", latest: "Latest milestone", since: "Post-quantum since", note: "Note", stage: "Stage", source: "Source", data: "Data" },
     c_empty_h: "Changes, week by week", c_empty_p: "No issues yet.", c_rss: "Follow by RSS",
     c_s1: "stage changes", c_s2: "changes logged", c_s3: "chains checked", c_stage: "Stage", c_older: "Earlier issues", c_all: "Earlier update logs, one per check",
     tracker: "Tracker",
@@ -609,7 +609,7 @@ const UI = {
     c_title: (n, s) => `本期记录 ${n} 条变化，${s === 0 ? "没有链调整阶段" : `${s} 条链调整了阶段`}。`,
     c_sub: "上周以来的变化，经人工核对。",
     cr_sub: (d, v) => `数据版本 ${v}${d ? `（${d}）` : ""}更正过的事实，一处一行，按链分组。`, rel_h: () => "对持币人：阶段变化和新增链", rated_on: (d) => `${d}评定`, lp_h: "动态", lp_k: "只列进展，其他记录见各链页面", lp_sub: (n) => `最近 ${n} 天，新的在前。`, lp_none: "这段时间没有时间线事件。", lp_n: (n) => `${n} 条链`, lp_cols: ["日期", "链", "类型", "事件", "出处"], rel_none: (p) => `与 ${p} 版相比，没有链的阶段变化，也没有新增链。`, rel_add: "新增链", s90_h: "近 90 天阶段变化", s90_none: "近 90 天没有链的阶段变化。", cr_all: (n) => `本站更正（${n} 处）`, cr_n: (n) => `${n} 处更正`,
-    cr_line: (d, w) => d ? `${d} 更正：${w}` : `更正：${w}`, e_rev_corr: "数据核对", e_next: "下次复核", arc: "存档", arc_t: (d) => `互联网档案馆的存档，保存于 ${d}`, at_wk_h: "维基百科词条每月浏览量", at_wk_p: (n, m) => `英文词条 ${m} 浏览 ${n} 次，只算真人。`, at_wk_zh: (n) => `中文词条「后量子密码学」同月 ${n} 次。`, at_wk_src: "维基百科上的词条", at_wk_alt: (a, n) => `英文维基百科「Post-quantum cryptography」词条自 ${a} 起的每月浏览量，最近一个月 ${n} 次`, xt_h_comm: "X 上的社区讨论量", xt_count: (n, a, b) => `${a} 至 ${b}，X 上提到该链名称的帖子 ${n} 条（不含转发；只计数，未逐条阅读；不限于抗量子）。`, e_next_now: "本月进行中", e_next_now_l: "下次复核", e_next_def: "每月按出处把每一行复核一次，复核从每月第一个周一开始。", cr_f: { timeline: "时间线", latest: "最新里程碑", since: "抗量子启用时间", note: "备注", stage: "阶段", source: "出处", data: "数据" },
+    cr_line: (d, w) => d ? `${d} 更正：${w}` : `更正：${w}`, e_rev_corr: "数据核对", e_next: "下次复核", arc: "存档", arc_t: (d) => `互联网档案馆的存档，保存于 ${d}`, at_wk_h: "维基百科词条每月浏览量", at_wk_p: (n, m) => `英文词条 ${m} 浏览 ${n} 次，只算真人。`, at_wk_zh: (n) => `中文词条「后量子密码学」同月 ${n} 次。`, at_wk_src: "维基百科上的词条", at_wk_alt: (a, n) => `英文维基百科「Post-quantum cryptography」词条自 ${a} 起的每月浏览量，最近一个月 ${n} 次`, xt_h_comm: "X 上的社区讨论量", xc_week: (n) => `近 7 天 ${n} 帖`, xc_prev: (n) => `上周 ${n} 帖`, xc_vs: "比上周", xc_month: (n) => `上月同期 ${n} 帖`, xc_q: (n) => `其中谈量子 ${n} 帖`, xc_note: (d) => `按币名和代码数帖子，不读内容，可能含同名；每周一更新 · 截至 ${d}。`, e_next_now: "本月进行中", e_next_now_l: "下次复核", e_next_def: "每月按出处把每一行复核一次，复核从每月第一个周一开始。", cr_f: { timeline: "时间线", latest: "最新里程碑", since: "抗量子启用时间", note: "备注", stage: "阶段", source: "出处", data: "数据" },
     c_empty_h: "变化记录", c_empty_p: "还没有发布过一期。", c_rss: "用 RSS 订阅",
     c_s1: "次阶段调整", c_s2: "条变化", c_s3: "条链已核对", c_stage: "阶段", c_older: "往期", c_all: "以往的更新记录，每次核对一份",
     tracker: "本站",
@@ -3712,8 +3712,8 @@ function renderChain() {
   const watchDup = !!c.expo && /already (show|expose|reveal)[^.]*public key|公钥已暴露/i.test(watch);
   const disclosure = (label, body, kind) => `<details class="dsc progress-disclosure ${kind}"><summary>${esc(label)}${ICON_CHEV}</summary><div class="progress-context">${body}</div></details>`;
   const watchDisclosure = watch && !watchDup ? disclosure(L("d_watch"), `<p>${esc(watch)}</p>`, "prog-watch") : "";
-  const talkNote = (c.x_talk || []).length || c.x_count || c.no_team ? disclosure(!(c.x_talk || []).length && c.x_count ? L("xt_h_comm") : L("xt_h"), xtalkHTML(c), "prog-x") : "";
-  const prog = `<div class="progress-body${tl.length + nodate.length <= 2 ? " compact" : ""}">${timeline}${watchDisclosure}${talkNote}</div>`;
+  const talkNote = (c.x_talk || []).length || c.no_team ? disclosure(L("xt_h"), xtalkHTML(c), "prog-x") : "";
+  const prog = `<div class="progress-body${tl.length + nodate.length <= 2 ? " compact" : ""}">${timeline}${watchDisclosure}${talkNote}${communityBlock(c)}</div>`;
   /* J3: stages 0 and 1 show where we looked and found nothing, each with its date and source */
   const lk = c.looked || [];
   const looked = lk.length ? `<details class="dsc looked"><summary>${esc(L("lk_h")(lk.length))}${ICON_CHEV}</summary><table><thead><tr>${L("lk_cols").map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${lk.map((x) => `<tr><td><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(T(x))}</a></td><td class="mono">${esc(fmtDate(x.date))}</td></tr>`).join("")}</tbody></table></details>` : "";
@@ -3849,11 +3849,20 @@ const expoFact = (c) => { if (!c.expo || !c.expo.figure) return "";
   const v = lang === "zh" ? `${zh[1]} 万 ${zh[2]} · ${zh[3]}` : `${en[1]}M ${en[2]} · ${en[3]}`, sec = c.schemes.some(([k]) => k !== "none") && c.stage > 1 && !(c.stage === 2 && c.cov === "none") ? "d-cov" : "d-algo";
   return `<div><dt>${esc(L("k_expo"))}</dt><dd><a href="#${sec}">${esc(v)}</a></dd></div>`; };
 const noTeam = (c) => c.no_team ? `<span class="nteam">${esc(L("no_team_tag"))}</span>` : "";
+/* 0.7.29: the community count of every chain that has a complete week of data: this week, the arrow against last week (a percentage only when last week
+   had 5 or more posts; equal counts show no arrow), the same week a month ago, and the share that also talks about quantum */
+function communityBlock(c) {
+  const x = c.xc; if (!x) return "";
+  const part = (r) => `${esc(r.pct != null ? `${r.dir === "up" ? "↑" : "↓"} ${r.pct}% ${L("xc_vs")}` : r.prev != null && r.n !== r.prev ? L("xc_prev")(N0(r.prev)) : "")}`;
+  const line = (lead, r, month) => `<p>${esc(lead)}${part(r) ? ` <b class="xc-ch">${part(r)}</b>` : ""}${month && r.month != null ? ` · ${esc(L("xc_month")(N0(r.month)))}` : ""}</p>`;
+  const body = line(L("xc_week")(N0(x.n)), x, true) + (x.q ? line(L("xc_q")(N0(x.q.n)), x.q, false) : "") + `<p class="note-small">${esc(L("xc_note")(fmtDate(x.end)))}</p>`;
+  return `<details class="dsc progress-disclosure prog-xc"><summary>${esc(L("xt_h_comm"))}${ICON_CHEV}</summary><div class="progress-context">${body}</div></details>`;
+}
 function xtalkHTML(c) {
   const talk = c.x_talk || [];
   /* no company and no named developer on X: a note instead of posts */
   /* 0.7.3 O9: the 7-day count of community posts on X, where we have one (counted only; no post is read or listed) */
-  const xc = c.x_count ? `<p class="note-small">${esc(L("xt_count")(N0(c.x_count.n), fmtDate(c.x_count.from), fmtDate(c.x_count.to)))}</p>` : "";
+  const xc = "";
   if (c.no_team) return `<section class="xtalk xnone" aria-labelledby="xt-h"><h3 id="xt-h" class="sr">${esc(L("xt_h"))}</h3><p>${esc(T(c.no_team_note))}</p>${xc}</section>`;
   if (!talk.length) return `<section class="xtalk xnone" aria-labelledby="xt-h"><h3 id="xt-h" class="sr">${esc(L("xt_h"))}</h3><p>${esc(L("xt_empty"))}</p>${xc}</section>`;
   const xl = xList(talk);

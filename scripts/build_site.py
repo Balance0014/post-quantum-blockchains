@@ -34,6 +34,7 @@ import subprocess
 import sys
 import tempfile
 from datetime import date, timedelta
+import xcount as XC
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -838,18 +839,14 @@ def recent_work(c, checked):
 RECENT_WORK_DAYS = 45
 
 
-def community_count(c):
-    """The name-based community count of a chain with no official X account: the days of data/attention/x_community.json inside the 7 days
-    that end at the chain's newest counted day (from the first counted day when fewer than 7 are on file). Without daily files, the single count in chains.json."""
-    days = sorted((load('data/attention/x_community.json', None) or {}).get('chains', {}).get(c['id'], {}).get('days', []), key=lambda x: x['date'])
-    if days:
-        to = days[-1]['date']
-        lo = (date.fromisoformat(to) - timedelta(days=6)).isoformat()
-        win = [x for x in days if lo <= x['date'] <= to]
-        return {'n': sum(x['count'] for x in win), 'from': win[0]['date'], 'to': to}
-    if c.get('x_community_7d'):
-        return {'n': c['x_community_7d'], 'from': c['x_community_7d_window']['start'][:10], 'to': c['x_community_7d_window']['end'][:10]}
-    return None
+_XC_DOC = {}
+
+
+def x_community_doc():
+    k = str(XC.path())
+    if k not in _XC_DOC:
+        _XC_DOC[k] = XC.load()
+    return _XC_DOC[k]
 
 
 def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, holders=None):
@@ -913,7 +910,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'x_talk': sorted(c.get('x_talk') or [], key=lambda t: t['date'], reverse=True),
         # no company or foundation and no named developer on X: the X block shows this note (and the 7-day community count, when there is one)
         'no_team': bool(c.get('no_team')), 'no_team_note': c.get('no_team_note'),
-        'x_count': community_count(c),
+        'xc': XC.of_chain(x_community_doc(), c['id']),  # 0.7.29: community talk on X, the same 7-day windows for every chain
         # 0.7.4 (12-09): a stage sentence may be cut into parts, each with the source that backs it (basis_parts)
         'basis_parts': [{'en': x['en'], 'zh': x['zh'], 'url': x['url'], 'label': x['label']} for x in c.get('basis_parts') or []],
         'basis_src': bsrc, 'basis_lbl': (c.get('basis_cite') or {}).get('label'), 'basis_grade': bgrade, 'basis_more': c.get('stage_basis_more'),
@@ -1735,7 +1732,8 @@ CSV_COLUMNS = ('id', 'name', 'ticker', 'group', 'kind', 'market_cap_rank', 'stag
                'default_signature', 'standard_status', 'security_level', 'publicly_broken_parameters', 'coverage', 'migration', 'migration_source', 'audit', 'audit_source',
                'pq_progress_90d', 'latest_pq_progress', 'network_status', 'pq_mainnet_since', 'pq_mainnet_since_basis',
                'pq_mainnet_since_source', 'stage_basis', 'stage_source', 'last_reviewed', 'page', 'category', 'credit',
-               'data_version', 'data_checked', 'listing', 'signature_sets')  # columns are only added at the end, never moved; listing: listed or watch
+               'data_version', 'data_checked', 'listing', 'signature_sets',
+               'x_posts_7d', 'x_posts_prev_7d', 'x_quantum_7d', 'x_quantum_prev_7d', 'x_window_end')  # columns are only added at the end, never moved; listing: listed or watch
 
 CSV_STATUS = {'std': 'nist_standard', 'sel': 'nist_selected', 'hash': 'stateful_hash_based', 'round3': 'nist_round3_candidate',
               'dropped': 'nist_not_selected', 'var': 'variant_not_reviewed', 'custom': 'own_construction', 'none': 'none'}
@@ -1747,6 +1745,14 @@ def listing_view(c):
     if L.get('notes') is not None:
         L = {**L, 'notes': [LST.NOTES[k] for k in L['notes']]}
     return L if (c.get('listing') or L.get('notes')) else None
+
+
+def xc_csv(v):
+    """x_posts_7d, x_posts_prev_7d, x_quantum_7d, x_quantum_prev_7d, x_window_end: empty where a window is not complete."""
+    x = v.get('xc') or {}
+    q = x.get('q') or {}
+    f = lambda n: '' if n is None else n
+    return [f(x.get('n')), f(x.get('prev')), f(q.get('n')), f(q.get('prev')), x.get('end', '')]
 
 
 def sig_sets_csv(v):
@@ -1886,7 +1892,8 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
                     aud.get('value', ''), aud.get('source_url', ''), prog['n90'], (prog['latest'] or {}).get('date', ''),
                     v['net']['status'], s.get('date', ''), s.get('basis', ''), s.get('source_url', ''),
                     v['basis']['en'], v['basis_src'] or '', v['reviewed'], page(v), v['category'], embeds.CREDIT_EN,  # the credit travels with every row
-                    release['version'], asof, LST.of_view(v)['status'], sig_sets_csv(v)])
+                    release['version'], asof, LST.of_view(v)['status'], sig_sets_csv(v),
+                    *xc_csv(v)])
     (d / 'chains.csv').write_text(buf.getvalue(), encoding='utf-8')
     top = [v for v in views if v['rank'] is not None and v['category'] == 'needs_upgrade']
     by_stage = lambda vs: ', '.join(f'stage {s}: {sum(1 for v in vs if v["stage"] == s)}' for s in range(6))

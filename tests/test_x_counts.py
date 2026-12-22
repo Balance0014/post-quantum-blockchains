@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""0.7.29: community talk on X, per chain: the window and arrow maths, the import (never overwrites a published day) and the page block."""
+import datetime as dt
+import html
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+import import_x_counts as IMP  # noqa: E402
+import xcount as X  # noqa: E402
+
+
+def days(end, counts):
+    """counts[i] is the count i days before `end` (newest first)."""
+    e = dt.date.fromisoformat(end)
+    return [{'date': (e - dt.timedelta(days=i)).isoformat(), 'count': n} for i, n in sorted(enumerate(counts), reverse=True)]
+
+
+class Maths(unittest.TestCase):
+    def test_windows_and_arrows(self):
+        end = '2026-12-21'
+        doc = {'chains': {'a': {'days': days(end, [10] * 7 + [5] * 7 + [0] * 14 + [8] * 7), 'quantum_days': days(end, [1] * 7 + [1] * 7)}}}
+        r = X.of_chain(doc, 'a')
+        self.assertEqual((r['n'], r['prev'], r['pct'], r['dir'], r['month'], r['end']), (70, 35, 100, 'up', 56, end))
+        self.assertEqual((r['q']['n'], r['q']['prev'], r['q']['pct'], r['q']['dir']), (7, 7, None, None))  # equal: no arrow, no percentage
+
+    def test_down_and_small_base(self):
+        self.assertEqual(X.change(60, 100)['dir'], 'down')
+        self.assertEqual(X.change(60, 100)['pct'], 40)
+        c = X.change(9, 4)  # last week under 5 posts: no percentage, the number stays
+        self.assertEqual((c['pct'], c['dir'], c['prev']), (None, None, 4))
+        self.assertEqual(X.change(5, 5)['dir'], None)
+
+    def test_partial_windows_show_nothing(self):
+        end = '2026-12-21'
+        part = {'chains': {'a': {'days': days(end, [3] * 6)}, 'b': {'days': days(end, [3] * 7)}}}
+        self.assertIsNone(X.of_chain(part, 'a'))  # six days: not a week
+        r = X.of_chain(part, 'b')
+        self.assertEqual((r['n'], r['prev'], r['month'], r['q']), (21, None, None, None))  # nothing before it: no comparison, never 0
+        self.assertIsNone(X.of_chain(part, 'zzz'))
+
+    def test_the_week_ends_at_the_newest_date_of_the_file(self):
+        doc = {'chains': {'a': {'days': days('2026-12-21', [1] * 7)}, 'b': {'days': days('2026-12-20', [1] * 7)}}}
+        self.assertEqual(X.of_chain(doc, 'a')['end'], '2026-12-21')
+        self.assertIsNone(X.of_chain(doc, 'b'))  # b is one day behind the newest date: its week is not complete
+
+
+class Import(unittest.TestCase):
+    def test_never_overwrites_and_ignores_unknown_ids(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            data = d / 'x.json'
+            data.write_text(json.dumps({'chains': {'bitcoin': {'query': 'old', 'quantum_query': '', 'days': [{'date': '2026-12-20', 'count': 5}], 'quantum_days': []}}}))
+            grok = d / 'g.json'
+            grok.write_text(json.dumps({'chain_counts': {'run_at': 'now', 'source': 'src', 'chains': {
+                'bitcoin': {'all': [{'date': '2026-12-20', 'count': 99}, {'date': '2026-12-21', 'count': 7}], 'quantum': [{'date': '2026-12-21', 'count': 1}]},
+                'nope': {'all': [{'date': '2026-12-21', 'count': 1}]}}, 'failed': {'ethereum': 'timeout'}}}))
+            tsv = d / 'q.tsv'
+            tsv.write_text('id\tname\tticker\tmcap_rank\tall_query\tquantum_query\nbitcoin\tBitcoin\tBTC\t1\tBTC q\tBTC quantum q\n')
+            out = []
+
+            class Sink:
+                def write(self, s): out.append(s)
+            r = IMP.run(grok, tsv, data, {'bitcoin', 'ethereum'}, out=Sink())
+            doc = json.loads(data.read_text())
+            b = doc['chains']['bitcoin']
+            self.assertEqual(b['days'], [{'date': '2026-12-20', 'count': 5}, {'date': '2026-12-21', 'count': 7}])  # old day kept, new day added
+            self.assertEqual((b['query'], b['quantum_query']), ('BTC q', 'BTC quantum q'))
+            self.assertNotIn('nope', doc['chains'])
+            self.assertEqual((r['updated'], r['added'], r['failed']), (1, 2, 1))
+            self.assertEqual(len(r['warnings']), 1)
+            self.assertEqual(doc['source'], 'src')
+
+
+class Page(unittest.TestCase):
+    def test_block_for_a_chain_with_data_and_nothing_without(self):
+        end = '2026-12-21'
+        fx = {'chains': {'raqcoin': {'query': 'q', 'quantum_query': 'qq',
+                                     'days': days(end, [20] * 7 + [10] * 7 + [10] * 14 + [10] * 7), 'quantum_days': days(end, [2] * 7 + [4] * 7)}}}
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / 'x.json'
+            f.write_text(json.dumps(fx))
+            out = Path(d) / 'post-quantum-blockchains'
+            subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/build_site.py'), '--out', str(out)], check=True, capture_output=True, env=dict(os.environ, PQB_X_COMMUNITY=str(f)))
+
+            def text(rel):
+                return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', (out / rel).read_text(encoding='utf-8'))).replace('\xa0', ' ')).replace(' 2026-12-21 。', ' 2026-12-21。')
+            en, zh = text('chains/raqcoin/index.html'), text('zh/chains/raqcoin/index.html')
+            self.assertIn('Community talk on X', en)
+            self.assertRegex(en, r'Last 7 days: 140 posts\s+↑ 100% vs last week')
+            self.assertIn('same week last month 70 posts', en)
+            self.assertRegex(en, r'About quantum: 14 posts\s+↓ 50% vs last week')
+            self.assertRegex(zh, r'近 7 天 140 帖\s+↑ 100% 比上周')
+            self.assertIn('上月同期 70 帖', zh)
+            self.assertRegex(zh, r'截至 2026-12-21\s*。')
+            self.assertNotIn('Community talk on X', text('chains/bitcoin/index.html'))
+            csvs = (out / 'data/chains.csv').read_text(encoding='utf-8').splitlines()
+            head = csvs[0].split(',')
+            self.assertEqual(head[-5:], ['x_posts_7d', 'x_posts_prev_7d', 'x_quantum_7d', 'x_quantum_prev_7d', 'x_window_end'])
+            row = next(x for x in csvs if x.startswith('raqcoin,'))
+            self.assertTrue(row.endswith(',140,70,14,28,2026-12-21'))
+
+
+if __name__ == '__main__':
+    unittest.main()

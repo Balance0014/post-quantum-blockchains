@@ -703,6 +703,32 @@ def consensus_errors(chains,econ):
     return out
 
 
+def x_community_errors(root=None):
+    """data/attention/x_community.json: dates sorted and unique, counts whole numbers from 0, and a date already published never changes (compared with git HEAD)."""
+    import subprocess
+    root=root or ROOT
+    f=root/'data/attention/x_community.json'
+    if not f.exists(): return []
+    doc=json.loads(f.read_text()); out=[]
+    ids={c['id'] for c in read('chains.json')['chains']}
+    for cid,c in doc.get('chains',{}).items():
+        if cid not in ids: out.append(f'x_community: {cid} is not a chain on the site')
+        for k in ('days','quantum_days'):
+            ds=[x.get('date') for x in c.get(k,[])]
+            if not all(isinstance(d,str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}',d) for d in ds) or ds!=sorted(set(ds)): out.append(f'x_community: {cid}.{k} dates are ISO, sorted and unique')
+            if not all(type(x.get('count')) is int and x['count']>=0 for x in c.get(k,[])): out.append(f'x_community: {cid}.{k} counts are whole numbers from 0')
+    try:
+        old=json.loads(subprocess.run(['git','show','HEAD:data/attention/x_community.json'],cwd=root,capture_output=True,text=True,check=True).stdout)
+    except Exception:
+        return out
+    for cid,c in old.get('chains',{}).items():
+        for k in ('days','quantum_days'):
+            new={x['date']:x['count'] for x in doc.get('chains',{}).get(cid,{}).get(k,[])}
+            for x in c.get(k,[]):
+                if new.get(x['date'])!=x['count']: out.append(f'x_community: {cid}.{k} {x["date"]} was {x["count"]} and may not change or disappear')
+    return out
+
+
 def corrections_errors(chains,root=ROOT):
     """A chain's newest "Now <date>" row (in the newest corrections issue that has one for it) must match the chain's latest
     milestone, so a later data change cannot leave it stale. An older issue's row is the record of that release (0.7.4,
@@ -949,6 +975,8 @@ def validate():
     validate_chains()
     errs=corrections_errors(read('chains.json')['chains'])
     require(not errs,'Corrections out of date:\n  '+'\n  '.join(errs))
+    errs=x_community_errors()
+    require(not errs,'x_community.json:\n  '+'\n  '.join(errs))
     errs=consensus_errors(read('chains.json')['chains'],read('token-economics.json'))
     bad=issuance_errors(read('token-economics.json'))
     require(not bad,'Issuance category contradicts the note:\n'+'\n'.join('  '+x for x in bad))
