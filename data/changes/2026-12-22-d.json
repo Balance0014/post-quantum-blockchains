@@ -11,8 +11,8 @@
   {
    "chain": "dogecoin",
    "short": {
-    "en": "Added: 72.1% of spendable DOGE is behind a visible key",
-    "zh": "新增：72.1% 的可花费 DOGE 公钥已公开"
+    "en": "share of DOGE with a visible public key recorded",
+    "zh": "补记公钥已公开的 DOGE 占比"
    },
    "items": [
     {

@@ -136,7 +136,7 @@ VIEW = SAY[SAY.index('const VIEW = {'):SAY.index('const viewOf')]
 for v in views:
     fig = (v.get('expo') or {}).get('figure')
     for lang in ('en', 'zh'):
-        check(not fig or S.expo_of(v, lang), f'{v["id"]}: exposure figure "{fig}" has a form scripts/share.py expo_of does not read')
+        check(not fig or S.expo_of(v, lang) or S.FIG_PCT.match(fig), f'{v["id"]}: exposure figure "{fig}" has a form scripts/share.py expo_of does not read')
 # nothing about today's data is written into the words: no chain's name
 for v in views:
     if len(v['name']) > 3 and re.search(rf'(?<![\w-]){re.escape(v["name"])}(?![\w-])', re.sub(r'/\*.*?\*/', '', SAY, flags=re.S)):

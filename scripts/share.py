@@ -150,6 +150,9 @@ def use_of(v):
 
 
 _FIG_EN = re.compile(r'^([\d.]+) (million|billion) ([A-Z]{2,6})(?: \(([\d.]+)% of issued supply\)| in the ([\d,]+) largest accounts)$')
+# a share with no amount (0.7.31, Dogecoin: the count of a draft's author, not repeated by us): shown on the pages with its
+# source, kept out of the share image and texts, which have no room for that
+FIG_PCT = re.compile(r'^[\d.]+% of spendable [A-Z]{2,6}$')
 
 
 def expo_of(v, lang):
