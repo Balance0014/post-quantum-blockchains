@@ -825,6 +825,20 @@ def holder_lines(c, holders):
     return out
 
 
+def community_count(c):
+    """The name-based community count of a chain with no official X account: the days of data/attention/x_community.json inside the 7 days
+    that end at the chain's newest counted day (from the first counted day when fewer than 7 are on file). Without daily files, the single count in chains.json."""
+    days = sorted((load('data/attention/x_community.json', None) or {}).get('chains', {}).get(c['id'], {}).get('days', []), key=lambda x: x['date'])
+    if days:
+        to = days[-1]['date']
+        lo = (date.fromisoformat(to) - timedelta(days=6)).isoformat()
+        win = [x for x in days if lo <= x['date'] <= to]
+        return {'n': sum(x['count'] for x in win), 'from': win[0]['date'], 'to': to}
+    if c.get('x_community_7d'):
+        return {'n': c['x_community_7d'], 'from': c['x_community_7d_window']['start'][:10], 'to': c['x_community_7d_window']['end'][:10]}
+    return None
+
+
 def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, holders=None):
     n = net.get('chains', {}).get(c['id'], {})
     b = n.get('block', {})
@@ -886,7 +900,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'x_talk': sorted(c.get('x_talk') or [], key=lambda t: t['date'], reverse=True),
         # no company or foundation and no named developer on X: the X block shows this note (and the 7-day community count, when there is one)
         'no_team': bool(c.get('no_team')), 'no_team_note': c.get('no_team_note'),
-        'x_count': c.get('x_community_7d') and {'n': c['x_community_7d'], 'from': c['x_community_7d_window']['start'][:10], 'to': c['x_community_7d_window']['end'][:10]},
+        'x_count': community_count(c),
         # 0.7.4 (12-09): a stage sentence may be cut into parts, each with the source that backs it (basis_parts)
         'basis_parts': [{'en': x['en'], 'zh': x['zh'], 'url': x['url'], 'label': x['label']} for x in c.get('basis_parts') or []],
         'basis_src': bsrc, 'basis_lbl': (c.get('basis_cite') or {}).get('label'), 'basis_grade': bgrade, 'basis_more': c.get('stage_basis_more'),
