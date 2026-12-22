@@ -203,6 +203,7 @@
   "https://github.com/aptos-foundation/mainnet-proposals/blob/db6c64f90f279b48a172dd1fe4e964b56ff8e2e7/metadata/2026-12-16-enable-slh-dsa-sha2-128s/enable-slh-dsa-sha2-128s.json": "Enable SLH-DSA-SHA2-128s Signatures (AIP-137)",
   "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de": "Post-Quantum Plan for Litecoin",
   "https://rest.sei-apis.com/cosmos/gov/v1beta1/proposals/132": "SIP-5: Post-Quantum Authorization for EVM Accounts and Validators",
-  "https://github.com/sei-protocol/sips/blob/1e5d7f03ca29bd8b88c5323bde813b5e8ea12705/sips/sip-5.md": "SIP-5: Post-Quantum Authorization for EVM Accounts and Validators"
+  "https://github.com/sei-protocol/sips/blob/1e5d7f03ca29bd8b88c5323bde813b5e8ea12705/sips/sip-5.md": "SIP-5: Post-Quantum Authorization for EVM Accounts and Validators",
+  "https://api.xion-mainnet-1.burnt.com/cosmos/upgrade/v1beta1/applied_plan/v35": "Upgrade plan v35, applied on mainnet (API)"
  }
 }
