@@ -3018,7 +3018,7 @@ def recent_events(views, upto, days=90):
     have the same date, the same source and the same group text, when there are two or more: one line with the count and the chains
     by name, made from the data (0.7.11: the 15 chains that signed the same joint letter). Chain pages keep their own rows."""
     lo = (date.fromisoformat(upto) - timedelta(days=days)).isoformat()
-    out = [{'id': v['id'], 'date': t['date'], 'type': t['type'], 'en': t['en'], 'zh': t.get('zh'), 'url': t.get('url'), 'np': t.get('np'), 'grp': t.get('grp'), 'plan': t.get('plan')}
+    out = [{'id': v['id'], 'date': t['date'], 'type': t['type'], 'en': t['en'], 'zh': t.get('zh'), 'url': t.get('url'), 'np': t.get('np'), 'grp': t.get('grp'), 'plan': t.get('plan'), 'news': t.get('news')}
            for v in views for t in v['timeline'] if t.get('date') and len(t['date']) == 10 and lo < t['date'] <= upto]
     sets = {}
     for e in out:
