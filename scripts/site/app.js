@@ -5799,8 +5799,8 @@ function hcShow(el) {
   });
 }
 function hcWant(el, wait, kb) { HC.kb = !!kb; if (HC.el === el && !pop.hidden && pop.classList.contains("hc")) { clearTimeout(HC.h); return; } hcHide(); HC.el = el; if (el.title) { el.dataset.hcT = el.title; el.removeAttribute("title"); } HC.t = setTimeout(() => hcShow(el), wait); }
-document.addEventListener("mouseover", (e) => { if (!hcFine() || pinned) return; const el = hcTrig(e.target); if (el) hcWant(el, 300); else if (e.target.closest("#pop.hc")) { clearTimeout(HC.h); clearTimeout(tipT); } });
-document.addEventListener("mouseout", (e) => { if (HC.el && (hcTrig(e.target) === HC.el || e.target.closest("#pop.hc")) && !(e.relatedTarget && e.relatedTarget.closest && (e.relatedTarget.closest("#pop.hc") || hcTrig(e.relatedTarget) === HC.el))) { clearTimeout(HC.h); HC.h = setTimeout(hcHide, 160); } });
+document.addEventListener("mouseover", (e) => { if (!hcFine() || pinned) return; const el = hcTrig(e.target); if (el) hcWant(el, 300); else if (e.target.closest && e.target.closest("#pop.hc")) { clearTimeout(HC.h); clearTimeout(tipT); } }); /* Firefox can send a mouseover to the document itself, which has no closest() */
+document.addEventListener("mouseout", (e) => { if (HC.el && (hcTrig(e.target) === HC.el || e.target.closest && e.target.closest("#pop.hc")) && !(e.relatedTarget && e.relatedTarget.closest && (e.relatedTarget.closest("#pop.hc") || hcTrig(e.relatedTarget) === HC.el))) { clearTimeout(HC.h); HC.h = setTimeout(hcHide, 160); } });
 document.addEventListener("focusin", (e) => { if (!hcFine() || pinned || touch) return; const el = hcTrig(e.target); if (el && Date.now() - HC.ptr > 400) hcWant(el, 0, true); }); /* focus that no press of the pointer just caused */
 document.addEventListener("pointerdown", () => { HC.ptr = Date.now(); }, true);
 document.addEventListener("focusout", (e) => { if (hcTrig(e.target)) hcHide(); });

@@ -11,6 +11,7 @@ Each release opens with a short summary; the details follow.
 - Daily stage triggers: every day the patrol reads, for each chain at stage 2 to 4, the signal for its next stage (a chain parameter, a proposal file, a release; data/stage-triggers.json) and opens an issue for a person to re-read the chain when one fires; nothing on the site changes by itself.
 - Phone and desktop: fewer items per screen, conclusions first, details folded, larger spacing; the site address line is gone from cards on the pages and stays on downloaded and shared images.
 - A chain with no post-quantum signature parameter set (Nimiq, Ozone Chain) no longer offers a share of its empty signature section, which said "0 signature parameter sets" with a standard and break line and linked to a page that does not exist; its section now reads "No verifiable post-quantum signature implementation found." Recent-work lines for eight chains now say only what their sources say, and the archived 0.7.29 data was frozen again after the last data change (a release-branch check now fails when the archive differs from the data being released).
+- In Firefox, moving the pointer could raise a script error from the chain hover card (Firefox can send a pointer-over event to the page itself); the card now ignores it. The Firefox English browser tests run in two halves, as the Chinese ones do, so they stay within the 30-minute limit.
 
 ## 0.7.28 — December 22, 2026
 
