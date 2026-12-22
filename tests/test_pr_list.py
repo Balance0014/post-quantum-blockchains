@@ -17,10 +17,12 @@ def gh(n, updated, created='2026-12-01T00:00:00Z', merged=None):
 
 class Listing(unittest.TestCase):
     def setUp(self):
-        self.real, self.realhttp, self.paths = patrol.gh, patrol.http, []
+        self.real, self.realhttp, self.realtoken, self.paths = patrol.gh, patrol.http, patrol.TOKEN, []
+        P._ready.clear()
 
     def tearDown(self):
-        patrol.gh, patrol.http = self.real, self.realhttp
+        patrol.gh, patrol.http, patrol.TOKEN = self.real, self.realhttp, self.realtoken
+        P._ready.clear()
 
     def pages(self, *pages):
         def fake(path):
@@ -54,6 +56,41 @@ class Listing(unittest.TestCase):
         p = P.listing('o/r', '2026-12-20')[0]
         self.assertEqual((p['pull_request']['merged_at'], p['base'], p['default_branch'], p['author_association'], p['user']['login'], p['body']),
                          ('2026-12-21T00:00:00Z', 'main', 'main', 'MEMBER', '', ''))
+
+    def batch(self, answer):
+        patrol.TOKEN = 't'
+        def fake(url, method='GET', body=None, headers=None, timeout=0):
+            self.paths.append(body['query'])
+            if isinstance(answer, Exception):
+                raise answer
+            return json.dumps({'data': answer}), {}
+        patrol.http = fake
+
+    @staticmethod
+    def node(n, day, state='OPEN'):
+        return {'url': f'https://github.com/o/r/pull/{n}', 'number': n, 'title': f't{n}', 'state': state, 'isDraft': False, 'createdAt': f'{day}T00:00:00Z', 'updatedAt': f'{day}T00:00:00Z',
+                'closedAt': None, 'mergedAt': f'{day}T00:00:00Z' if state == 'MERGED' else None, 'baseRefName': 'dev', 'authorAssociation': 'MEMBER', 'author': None}
+
+    def test_many_repositories_are_read_in_one_request_and_not_asked_for_again(self):
+        repo = lambda *nodes, more=False: {'defaultBranchRef': {'name': 'dev'}, 'pullRequests': {'pageInfo': {'hasNextPage': more}, 'nodes': list(nodes)}}
+        self.batch({'r0': repo(self.node(2, '2026-12-21', 'MERGED'), self.node(1, '2026-12-01'), more=True), 'r1': repo(), 'r2': repo(self.node(9, '2026-12-22'), more=True), 'r3': None})
+        self.pages([gh(77, '2026-12-22T00:00:00Z'), gh(1, '2026-12-01T00:00:00Z')])
+        P.prefetch(['o/a', 'o/b', 'o/c', 'o/d'])
+        self.assertEqual(len(self.paths), 1)
+        p = P.listing('o/a', '2026-12-20')
+        self.assertEqual([(x['number'], x['state'], x['pull_request']['merged_at'][:10], x['base'], x['default_branch'], x['user']['login']) for x in p], [(2, 'closed', '2026-12-21', 'dev', 'dev', '')])
+        self.assertEqual(P.listing('O/B', '2026-12-20'), [])  # no pull request at all: that is all of them
+        self.assertEqual(len(self.paths), 1)
+        # the newest ones do not reach back to the window's start, or the repository gave nothing: the plain listing is read
+        self.assertEqual([x['number'] for x in P.listing('o/c', '2026-12-20')], [77])
+        self.assertEqual([x['number'] for x in P.listing('o/d', '2026-12-20')], [77])
+        self.assertEqual(len(self.paths), 3)
+
+    def test_a_failed_batch_falls_back_to_the_plain_listing(self):
+        self.batch(RuntimeError('HTTP Error 502'))
+        self.pages([gh(77, '2026-12-22T00:00:00Z')])
+        P.prefetch(['o/a'])
+        self.assertEqual([x['number'] for x in P.listing('o/a', '2026-12-20')], [77])
 
     def test_gitlab_has_the_same_shape(self):
         def fake(url):

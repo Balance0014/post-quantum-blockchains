@@ -148,7 +148,10 @@ def listed(scope, since):
     a term. Raises when a repository could not be read."""
     org = scope.startswith('org:')
     out = []
-    for repo in pr_list.org_repos(scope[4:], since) if org else [scope]:
+    repos = pr_list.org_repos(scope[4:], since) if org else [scope]
+    if org:
+        pr_list.prefetch(repos, 'created')
+    for repo in repos:
         for it in pr_list.listing(repo, since, by='created'):
             if it['created_at'][:10] >= since and MATCH.search(it['title'] if org else f"{it['title']}\n{it['body']}"):
                 out.append(it)
@@ -227,6 +230,8 @@ def main(argv=None, today=None, search_fn=listed, sleep=lambda s: None):
     rv = Path(args.reviewed)
     reviewed = json.loads(rv.read_text(encoding='utf-8')).get('reviewed', {}) if rv.exists() else {}
     known_set = known(json.loads(Path(args.data).read_text(encoding='utf-8'))['chains'], reviewed)
+    if search_fn is listed:
+        pr_list.prefetch([r for r in SCOPES if not r.startswith('org:')], 'created', bodies=True)
     found, failed = find_new(SCOPES, since, known_set, search_fn, sleep)
     print(f'{len(SCOPES)} scopes (repositories and organizations) read since {since}, {len(found)} new pull requests, {len(failed)} not read')
     for repo, it, hits in found:

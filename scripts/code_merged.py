@@ -141,6 +141,8 @@ def main(argv=None, today=None, list_fn=None):
     todo = plan(list(owners), checked, now, only)
     if args.days:
         todo = [(p, (now - timedelta(days=args.days)).strftime('%Y-%m-%d')) for p, _ in todo]
+    if not list_fn:
+        pr_list.prefetch([p[1] for p, _ in todo if not p[0]])
     got, failed = read(todo, list_fn)
     if len(got) >= 20 and not any(got.values()):  # 12-22: the search this replaced returned nothing for days and said so nowhere
         failed.append(((None, 'every repository'), f'{len(got)} repositories answered and none showed a pull request: the listing is not working'))
