@@ -152,7 +152,7 @@ class Pages(unittest.TestCase):
                 self.assertRegex(s, r'^<h2>.+?</h2><div class="hs-b">', k)
                 self.assertGreater(len(text_of(s.split('</h2>')[1])), 4, f'{k}: an answer or a line saying there is none')
             sig = text_of(secs['ha-sig'])
-            self.assertTrue(('signs' in holders[c['id']]) != ('not in our sources' in sig or '出处里没有' in sig), 'the scheme, or a line saying it is not in our sources')
+            self.assertTrue(('signs' in holders[c['id']]) != any(x in sig for x in ('not in our sources', 'our sources do not name', '出处里没有')), 'the scheme, or a line saying it is not in our sources')
             plan = text_of(secs['ha-plan'])
             if c['stage'] < 4:
                 self.assertRegex(plan, r'Timing|时间')

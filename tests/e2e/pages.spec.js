@@ -204,7 +204,7 @@ test.describe('Chain pages', () => {
     const c = all.chains.find((x) => x.no_team);
     test.skip(!c, 'no chain is marked no_team');
     await page.goto(u(`chains/${c.id}/`));
-    await expect(page.locator('.dhead h1 .nteam')).toHaveCount(1);
+    await expect(page.locator('.dhead .meta .nteam')).toHaveCount(1);
     await expect(page.locator('.xtalk.xnone')).toContainText(c.no_team_note[lang]);
     await expect(page.locator('.xtalk li')).toHaveCount(0);
     // 0.7.29: the community count left the note for its own block, "Community talk on X", counted from the daily data (weekly
@@ -771,7 +771,9 @@ test.describe('Chain page top card says each thing once', () => {
       await expect(page.locator('.dhead .share-pop .crd'), 'credit line in the page\'s Share menu').toHaveCount(1);
       // 0.7.28 (老板 12-21): the faint "site · @balance0014" mark at the foot of the card (O8, 12-03) is gone; the credit goes with the Share menu
       await expect(page.locator('.answer > .sc-mark')).toHaveCount(0);
-      const claim = (await page.locator('.answer .claim').innerText()).trim();
+      /* 0.7.30: below stage 3 the answer under the title is the one sentence; the card has none */
+      await expect(page.locator('.answer .claim')).toHaveCount(await page.locator('.answer.s3, .answer.s4, .answer.s5').count());
+      const claim = (await page.locator('.answer .claim, .dhead .ans').last().innerText()).trim();
       const stage = Number(await page.locator('.answer').evaluate((el) => [...el.classList].find((k) => /^s\d$/.test(k)).slice(1)));
       /* stages 3 to 5: the sentence is the stage, with "(stage N on the 0–5 scale)"; it is one sentence and never names the stage twice */
       if (stage >= 3) expect(claim.split(/[.。](?=\s|$)/).filter((x) => x.trim()).length, claim).toBe(1);

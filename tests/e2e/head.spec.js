@@ -12,19 +12,21 @@ test.describe('Page head', () => {
       if (r.status() === 404) test.skip(true, `/${p} is not built`);
       const here = pathOf(page); // /post-quantum-blockchains/zh/method/
       expect(await page.locator('link[rel=canonical]').count(), 'exactly one canonical').toBe(1);
-      expect(await page.locator('link[rel=canonical]').getAttribute('href')).toBe(PUBLIC + here);
+      // 0.7.30: /view/ is a tool; the list page answers its question for search engines, so its canonical is that page
+      const canon = (h) => PUBLIC + h.replace(/\/view\/$/, '/quantum-resistant-blockchains/');
+      expect(await page.locator('link[rel=canonical]').getAttribute('href')).toBe(canon(here));
       const alts = await page.locator('link[rel=alternate][hreflang]').evaluateAll((ls) => Object.fromEntries(ls.map((l) => [l.getAttribute('hreflang'), l.getAttribute('href')])));
       const enPath = here.replace('/post-quantum-blockchains/zh/', '/post-quantum-blockchains/');
       const zhPath = enPath.replace('/post-quantum-blockchains/', '/post-quantum-blockchains/zh/');
-      expect(alts.en).toBe(PUBLIC + enPath);
-      expect(alts['zh-Hans']).toBe(PUBLIC + zhPath);
-      expect(alts['x-default']).toBe(PUBLIC + enPath);
+      expect(alts.en).toBe(canon(enPath));
+      expect(alts['zh-Hans']).toBe(canon(zhPath));
+      expect(alts['x-default']).toBe(canon(enPath));
       // the other language's page exists and points back to this one
       const twin = await request.get(new URL(lang === 'zh' ? enPath : zhPath, page.url()).href);
       expect(twin.status()).toBe(200);
       const html = await twin.text();
-      expect(html).toContain(`<link rel="canonical" href="${PUBLIC}${lang === 'zh' ? enPath : zhPath}">`);
-      expect(html).toContain(`hreflang="${lang === 'zh' ? 'zh-Hans' : 'en'}" href="${PUBLIC}${here}"`);
+      expect(html).toContain(`<link rel="canonical" href="${canon(lang === 'zh' ? enPath : zhPath)}">`);
+      expect(html).toContain(`hreflang="${lang === 'zh' ? 'zh-Hans' : 'en'}" href="${canon(here)}"`);
     });
   }
 

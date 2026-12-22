@@ -2,6 +2,15 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.30 — December 22, 2026
+
+- Every chain page opens with the question people type ("Is Dogecoin (DOGE) quantum resistant?") and its answer: Yes, Partly or Not yet, the reason in one line and the day it was checked. The word follows from the stage and the recorded wallet or command by one written rule (scripts/answer.py; docs/stages.md). Sharing comes after the answer. 15 of the 97 chains read Yes. 8 read Partly: the 7 opt-in chains with an official wallet or command, and Raqcoin, which still accepts keys on publicly broken parameters. The other 74 read Not yet, among them 6 whose mainnet accepts the signature but where no wallet or command for holders is confirmed.
+- Under it, three headings answer from the chain's own record: which signature it uses now, what its plan is and when, and what a holder can do now. Where the record has nothing, the page says so in one short line.
+- One title pattern for every chain page: the question, the answer and the month. The list page has the question "Which cryptocurrencies are quantum resistant?" to itself; the home page and /view/ say what they are instead.
+- The pages about one designer (726) and one pair of chains (30) stay where they are, with every link, and ask search engines not to list them; they are out of the sitemap. The two index pages stay in.
+- The sitemap's dates are each page's own: the day the words on that page last changed (data/page-dates.json), not the day of the build.
+- Aptos: the share text and card say that only a developer tool was found, as the page does.
+
 ## 0.7.29 — December 22, 2026
 
 - Everything on the site now says how it relates to post-quantum work. Every timeline row, the Updates box and the changes page lead with one plain sentence that states the link its source gives (for example, a fork that changed mining but kept the quantum-resistant signatures says so); the technical name follows in smaller type. Every milestone carries a `pq` field (core or usability), and validation requires the sentence in both languages.
