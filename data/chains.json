@@ -1442,9 +1442,9 @@
     "zh": "BEP-736 于 2026-12-17 改写，对应代码已进入 bsc v1.8.3。Hooke 的 Chapel 激活日见时间线，主网没有日期。BEP-575（Falcon）在 2026-12-14 关闭且未合并。迁移研究没有说明测试环境。New L1 是另一条链，不是 BSC，我们没有确认其 Devnet-3 上线。"
    },
    "latest_step": {
-    "date": "2026-12-17",
-    "text": "bsc v1.8.3 ships ML-DSA-65 and SLH-DSA precompiles; Hooke is set for the Chapel testnet on 21 Dec 2026, mainnet not scheduled.",
-    "zh": "bsc v1.8.3 发布 ML-DSA-65 与 SLH-DSA 预编译；Chapel 上的 Hooke 启用日为 2026-12-21，主网未定。"
+    "date": "2026-12-21",
+    "text": "The Hooke fork activated on the Chapel testnet on 2026-12-21 at 06:30 UTC, adding ML-DSA-65 (0x71) and SLH-DSA-SHA2-128s (0x72) verification precompiles. Mainnet is not scheduled.",
+    "zh": "Hooke 分叉 2026-12-21 06:30 UTC 在 Chapel 测试网启用，新增 ML-DSA-65（0x71）和 SLH-DSA-SHA2-128s（0x72）验签预编译。主网未排期。"
    },
    "milestones": [
     {
@@ -1568,6 +1568,26 @@
      "source_url": "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3",
      "verified": true,
      "progress": false
+    },
+    {
+     "date": "2026-12-21",
+     "type": "testnet",
+     "grade": "primary",
+     "name": "Hooke fork activates on the BSC Chapel testnet on 2026-12-21 at 06:30 UTC (bsc v1.8.3, BEP-736, Draft): ML-DSA-65 verification at 0x71 and SLH-DSA-SHA2-128s verification at 0x72. The precompiles let contracts check these signatures; ordinary accounts still sign classically. Mainnet is not scheduled.",
+     "zh": "Hooke 分叉 2026-12-21 06:30 UTC 在 BSC Chapel 测试网启用（bsc v1.8.3，BEP-736，草案）：0x71 验 ML-DSA-65，0x72 验 SLH-DSA-SHA2-128s。预编译让合约能检查这些签名；普通账户仍用传统签名。主网未排期。",
+     "status": {
+      "en": "Active on testnet; mainnet not scheduled",
+      "zh": "测试网已启用；主网未排期"
+     },
+     "source_url": "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3",
+     "extra_sources": [
+      {
+       "label": "BEP-736",
+       "url": "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md"
+      }
+     ],
+     "verified": true,
+     "progress": true
     }
    ],
    "unverified": [],
@@ -1609,7 +1629,7 @@
      "label": "BEP-736"
     }
    ],
-   "last_reviewed": "2026-12-19",
+   "last_reviewed": "2026-12-22",
    "x_talk": [
     {
      "date": "2026-12-21",
@@ -1794,7 +1814,22 @@
    "agility_note": {
     "en": "Needs a hard fork set by a BEP (BEP-736, Hooke fork).",
     "zh": "需通过 BEP 硬分叉启用（BEP-736，Hooke 分叉）。"
-   }
+   },
+   "checks": [
+    {
+     "date": "2026-12-22",
+     "type": "testnet",
+     "grade": "primary",
+     "nothing_found": false,
+     "name": "Chapel testnet read: a gas estimate for a call to 0x71 and to 0x72 is about 9,000 and 30,000 gas above the 21,000 base (30,354 and 51,396 gas for a one-byte call), while a call to 0x73 costs 21,175. The Hooke precompiles answer on the testnet.",
+     "zh": "读取 Chapel 测试网：对 0x71 和 0x72 的调用估算 gas 分别比 21,000 基础值多约 9,000 和 30,000（一字节调用为 30,354 和 51,396），对 0x73 的调用为 21,175。Hooke 预编译在测试网有响应。",
+     "status": {
+      "en": "Precompiles active on testnet",
+      "zh": "预编译在测试网已启用"
+     },
+     "source_url": "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3"
+    }
+   ]
   },
   {
    "id": "xrp-ledger",
@@ -8939,15 +8974,15 @@
    "layer": "L1",
    "coingecko_id": "litecoin",
    "mcap_rank": 23,
-   "stage": 0,
-   "stage_label": "No public work",
+   "stage": 1,
+   "stage_label": "Research",
    "stage_basis": {
-    "en": "A maintainer said on 2026-09-09 that the team is looking into it; there is no roadmap, proposal or code.",
-    "zh": "一位维护者 2026-09-09 表示团队在看这个问题；目前没有路线图、提案或代码。"
+    "en": "David Burkett, an MWEB developer, published a post-quantum plan on 2026-12-21 and the official Litecoin account shared it; there is no LIP, date or released code.",
+    "zh": "David Burkett（MWEB 开发者）2026-12-21 发布抗量子计划，莱特币官方账号转发；目前没有 LIP、日期或已发布的代码。"
    },
    "algo": {
-    "en": "None",
-    "zh": "尚无抗量子方案"
+    "en": "None yet (plan: follow the scheme Bitcoin settles on; MWEB switch commitments)",
+    "zh": "暂无（计划：跟随比特币选定的方案，MWEB 用切换承诺）"
    },
    "algo_chips": [
     "none"
@@ -8957,36 +8992,36 @@
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
-    "en": "There is no post-quantum signature or migration proposal. MWEB, sometimes described as quantum resistant, still uses elliptic-curve keys and Schnorr signatures (LIP-0004).",
-    "zh": "没有抗量子签名或迁移提案。MWEB 有时被说成抗量子，但它仍用椭圆曲线密钥和 Schnorr 签名（LIP-0004）。"
+    "en": "No. There is no post-quantum signature, address type or migration tool on Litecoin. MWEB still uses elliptic-curve keys and Schnorr signatures (LIP-0004). The plan's exit-only mode is aimed at counterfeit coins inside MWEB, not at holder keys.",
+    "zh": "不能。莱特币上没有抗量子签名、地址类型或迁移工具。MWEB 仍用椭圆曲线密钥和 Schnorr 签名（LIP-0004）。计划里的只出不进模式针对的是 MWEB 内的伪造币，不是持币人的密钥。"
    },
    "agility": "unknown",
    "note": {
-    "en": "An official Litecoin post in November 2025 called MWEB addresses quantum resistant, but an MWEB address is a pair of elliptic-curve public keys and MWEB inputs are signed with Schnorr.",
-    "zh": "莱特币官方账号 2025 年 11 月称 MWEB 地址抗量子，但 MWEB 地址由两把椭圆曲线公钥组成，MWEB 输入用 Schnorr 签名。"
+    "en": "The plan is a gist by one developer, shared by the official Litecoin account as the developers' plan. Non-MWEB transactions would follow the scheme Bitcoin settles on; MWEB would get an exit-only mode that miners activate only on credible evidence of a threat. It says the exit-only code \"will be released soon but left inactive\". Stage 1 is the most a plan can earn (rule 4). An open pull request by an outside contributor (#1179, a regtest hybrid Schnorr and SHRINCS design) is on the timeline but does not set the stage.",
+    "zh": "这份计划是一位开发者写的 gist，由莱特币官方账号作为开发者的计划转发。非 MWEB 交易将跟随比特币最终选定的方案；MWEB 将增加只出不进模式，仅在有可信的威胁证据时由矿工激活。其中写到，只出不进模式的代码「will be released soon but left inactive」。计划最多评到阶段 1（规则 4）。外部贡献者的未合并 PR（#1179，regtest 上的 Schnorr 与 SHRINCS 混合设计）已列入时间线，但不决定阶段。"
    },
    "four": {
     "today": {
-     "en": "There is no post-quantum signature or migration proposal. MWEB, sometimes described as quantum resistant, still uses elliptic-curve keys and Schnorr signatures (LIP-0004).",
-     "zh": "没有抗量子签名或迁移提案。MWEB 有时被说成抗量子，但它仍用椭圆曲线密钥和 Schnorr 签名（LIP-0004）。"
+     "en": "No. There is no post-quantum signature, address type or migration tool on Litecoin. MWEB still uses elliptic-curve keys and Schnorr signatures (LIP-0004).",
+     "zh": "不能。莱特币上没有抗量子签名、地址类型或迁移工具。MWEB 仍用椭圆曲线密钥和 Schnorr 签名（LIP-0004）。"
     },
     "watch": {
-     "en": "An official Litecoin post in November 2025 called MWEB addresses quantum resistant, but an MWEB address is a pair of elliptic-curve public keys and MWEB inputs are signed with Schnorr.",
-     "zh": "莱特币官方账号 2025 年 11 月称 MWEB 地址抗量子，但 MWEB 地址由两把椭圆曲线公钥组成，MWEB 输入用 Schnorr 签名。"
+     "en": "Whether the plan becomes a LIP with code, and which scheme Bitcoin settles on, since the plan follows it for non-MWEB transactions.",
+     "zh": "计划是否变成带代码的 LIP，以及比特币最终选哪种方案，因为计划让非 MWEB 交易跟随它。"
     },
     "can": {
-     "en": "No post-quantum option exists on Litecoin today.",
-     "zh": "目前莱特币上没有抗量子选项。"
+     "en": "Nothing yet. The plan says holders of MWEB coins need not do anything until a switch is flipped.",
+     "zh": "目前没有可做的。计划称，在开关打开之前，MWEB 持币人不需要做任何事。"
     },
     "next": {
-     "en": "A post-quantum LIP or code from the Litecoin core team (a maintainer said in September 2026 that they are looking into it).",
-     "zh": "莱特币核心团队拿出抗量子 LIP 或代码（维护者 2026 年 9 月表示团队在看这个问题）。"
+     "en": "A LIP or released code that gives holders a post-quantum signature, or Litecoin code for the exit-only mode.",
+     "zh": "拿出让持币人使用抗量子签名的 LIP 或已发布的代码，或只出不进模式的莱特币代码。"
     }
    },
    "latest_step": {
-    "date": "2019-10-21",
-    "text": "LIP-0003 (MWEB) plans an ElGamal switch commitment for amount commitments, to be activated if quantum computers become a threat.",
-    "zh": "LIP-0003（MWEB）计划为金额承诺加入 ElGamal 切换承诺，在量子计算机构成威胁时启用。"
+    "date": "2026-12-21",
+    "text": "David Burkett published \"Post-Quantum Plan for Litecoin\" as a gist, and the official Litecoin account shared it as the developers' plan.",
+    "zh": "David Burkett 以 gist 发布《莱特币抗量子计划》，莱特币官方账号将其作为开发者的计划转发。"
    },
    "milestones": [
     {
@@ -9000,6 +9035,34 @@
       "zh": "仅提及，不计入阶段"
      },
      "source_url": "https://github.com/litecoin-project/lips/blob/73cb2a6cea05b3891e7986ca215e7ccf4a49cb41/lip-0003.mediawiki#L219-L227",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-12-12",
+     "type": "code",
+     "grade": "primary",
+     "name": "Pull request #1179 by an outside contributor (BerkanYildiz), opened as an RFC: a regtest-only design with hybrid Schnorr and SHRINCS signatures. Not by the core team.",
+     "zh": "外部贡献者（BerkanYildiz）提出 PR #1179，标为 RFC：只在 regtest 上的 Schnorr 与 SHRINCS 混合签名设计。不是核心团队提的。",
+     "status": {
+      "en": "Open; not merged; outside contributor",
+      "zh": "未合并；外部贡献者"
+     },
+     "source_url": "https://github.com/litecoin-project/litecoin/pull/1179",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-12-21",
+     "type": "research",
+     "grade": "official",
+     "name": "David Burkett publishes \"Post-Quantum Plan for Litecoin\" as a gist; the official Litecoin account shares it as the developers' plan. Non-MWEB transactions follow the scheme Bitcoin settles on. MWEB gets an exit-only mode through its existing switch commitments, activated by miner signaling on credible evidence of a threat; the code \"will be released soon but left inactive\".",
+     "zh": "David Burkett 以 gist 发布《莱特币抗量子计划》，莱特币官方账号将其作为开发者的计划转发。非 MWEB 交易跟随比特币选定的方案。MWEB 通过已有的切换承诺加入只出不进模式，有可信的威胁证据时由矿工信号激活，代码「will be released soon but left inactive」。",
+     "status": {
+      "en": "Plan; no LIP, no date, code not released",
+      "zh": "计划；没有 LIP、没有日期，代码未发布"
+     },
+     "source_url": "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de",
      "verified": true,
      "progress": false
     }
@@ -9023,13 +9086,16 @@
     "litecoin-project/lips LIP-0004 read (MWEB stealth addresses and Schnorr input signatures)",
     "GitHub Discussions in org litecoin-project: 'quantum' — none",
     "Web search for a Litecoin Foundation quantum statement — none found besides the X post above",
-    "2026-12-16: issue #1104 read again (three comments; the newest, 2026-12-07, is an outside contributor's measurements); no commit to lips since 2026-02-27"
+    "2026-12-16: issue #1104 read again (three comments; the newest, 2026-12-07, is an outside contributor's measurements); no commit to lips since 2026-02-27",
+    "2026-12-22: gist post_quantum_litecoin.md by DavidBurkett read in full (created 2026-12-21 14:11 UTC); litecoin-project/litecoin pull request #1179 (outside contributor, open) read; litecoin-project/lips searched again, no post-quantum LIP"
    ],
    "sources": [
     "https://github.com/litecoin-project/lips/blob/master/lip-0003.mediawiki",
     "https://github.com/litecoin-project/litecoin/issues/1104",
     "https://github.com/litecoin-project/lips",
-    "https://github.com/litecoin-project/lips/blob/master/lip-0004.mediawiki"
+    "https://github.com/litecoin-project/lips/blob/master/lip-0004.mediawiki",
+    "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de",
+    "https://github.com/litecoin-project/litecoin/pull/1179"
    ],
    "network": {
     "probe": {
@@ -9048,11 +9114,15 @@
    "code": {
     "repo": "litecoin-project/litecoin"
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-22",
    "extra_sources": [
     {
      "label": "Issue #1104 \"Quantum Security\": a core maintainer says the team is looking into it (9 Sep 2026)",
      "url": "https://github.com/litecoin-project/litecoin/issues/1104"
+    },
+    {
+     "label": "Gist \"Post-Quantum Plan for Litecoin\" by David Burkett (21 Dec 2026), shared by the official Litecoin account",
+     "url": "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de"
     }
    ],
    "checks": [
@@ -9081,22 +9151,35 @@
       "zh": "仍在研究；尚无公开内容"
      },
      "source_url": "https://github.com/litecoin-project/litecoin/issues/1104"
+    },
+    {
+     "date": "2026-12-22",
+     "type": "research",
+     "grade": "primary",
+     "nothing_found": false,
+     "name": "Gist \"Post-Quantum Plan for Litecoin\" read in full; litecoin-project/lips still has no post-quantum LIP.",
+     "zh": "通读 gist《莱特币抗量子计划》；litecoin-project/lips 仍没有抗量子 LIP。",
+     "status": {
+      "en": "Plan published; no LIP or code",
+      "zh": "计划已发布；没有 LIP 或代码"
+     },
+     "source_url": "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de"
     }
    ],
    "basis_parts": [
     {
-     "en": "A maintainer said on 2026-09-09 that the team is looking into it;",
-     "zh": "一位维护者 2026-09-09 表示团队在看这个问题；",
-     "url": "https://github.com/litecoin-project/litecoin/issues/1104",
+     "en": "David Burkett, an MWEB developer, published a post-quantum plan on 2026-12-21 and the official Litecoin account shared it;",
+     "zh": "David Burkett（MWEB 开发者）2026-12-21 发布抗量子计划，莱特币官方账号转发；",
+     "url": "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de",
      "label": {
-      "en": "Litecoin issue #1104",
-      "zh": "莱特币议题 #1104"
+      "en": "Post-Quantum Plan for Litecoin",
+      "zh": "莱特币抗量子计划"
      },
-     "supports": "Maintainer losh11 (MEMBER) replied on 2026-09-09: \"Yes. We're looking into it.\""
+     "supports": "Gist post_quantum_litecoin.md by DavidBurkett, created 2026-12-21: non-MWEB transactions follow Bitcoin's choice; MWEB exit-only mode on credible evidence of a threat."
     },
     {
-     "en": "there is no roadmap, proposal or code.",
-     "zh": "目前没有路线图、提案或代码。",
+     "en": "there is no LIP, date or released code.",
+     "zh": "目前没有 LIP、日期或已发布的代码。",
      "url": "https://github.com/litecoin-project/lips",
      "label": {
       "en": "LIPs repository",
@@ -13192,10 +13275,9 @@
     "zh": "Hedera 官方路线图（2026-12-10）计划 2027 年第一季度在测试网推出抗量子账户密钥（ML-DSA-87）；三份 HIP 草案的 PR 已提出，均未合并。"
    },
    "latest_step": {
-    "date": "2026-12-12",
-    "text": "Hashgraph staff opened three draft HIPs for post-quantum account keys, block proofs and event signatures; none is merged.",
-    "zh": "Hashgraph 员工提出三份抗量子 HIP 草案，涉及账户密钥、区块证明和事件签名；均未合并。",
-    "is_check_date": false
+    "date": "2026-12-21",
+    "text": "Hedera's official account restated its roadmap: ML-DSA-87 post-quantum account keys are targeted for the testnet in Q1 2027. HIP-1594, HIP-1595 and HIP-1596 are open drafts and none is merged.",
+    "zh": "Hedera 官方账号重申路线图：抗量子账户密钥（ML-DSA-87）目标 2027 年第一季度上测试网。HIP-1594、HIP-1595、HIP-1596 均为未合并的草案。"
    },
    "milestones": [
     {
@@ -13266,6 +13348,25 @@
      ],
      "verified": true,
      "checked": false,
+     "progress": false
+    },
+    {
+     "date": "2026-12-21",
+     "type": "research",
+     "grade": "official",
+     "name": "The official Hedera account restates the roadmap of 2026-12-10: post-quantum account keys (ML-DSA-87) are targeted for the testnet in Q1 2027. As of 2026-12-22, HIP-1594, HIP-1595 and HIP-1596 are open pull requests and none is merged.",
+     "zh": "Hedera 官方账号重申 2026-12-10 的路线图：抗量子账户密钥（ML-DSA-87）目标 2027 年第一季度上测试网。截至 2026-12-22，HIP-1594、HIP-1595、HIP-1596 均为未合并的 PR。",
+     "status": {
+      "en": "Plan (testnet target Q1 2027); no HIP merged",
+      "zh": "计划（目标 2027 年第一季度上测试网）；没有 HIP 合并"
+     },
+     "source_url": "https://hedera.com/blog/roadmap-to-post-quantum-cryptography-on-hedera/",
+     "extra_sources": [
+      "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1594",
+      "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1595",
+      "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1596"
+     ],
+     "verified": true,
      "progress": false
     }
    ],
@@ -13350,7 +13451,9 @@
     "https://hedera.com/blog/post-quantum-cryptography-and-blockchain",
     "https://github.com/hiero-ledger/hiero-consensus-node/pull/25325",
     "https://hedera.com/blog/roadmap-to-post-quantum-cryptography-on-hedera/",
-    "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1594"
+    "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1594",
+    "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1595",
+    "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1596"
    ],
    "network": {
     "probe": {
@@ -13378,7 +13481,7 @@
      "hiero-ledger/hiero-improvement-proposals"
     ]
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-22",
    "closed_unmerged": [
     {
      "name": "HIP PR #1103",
@@ -19115,9 +19218,9 @@
     "zh": "博客给出分阶段计划。两个讨论帖是 GitHub Discussions，不是 FIP，其中日期只是计划，我们只展示、不评级。"
    },
    "latest_step": {
-    "date": "2026-12-14",
-    "text": "Filecoin core developer ZenGround0 opened FIPs discussion #1333, proposing an \"f5\" post-quantum address type, following the 2026-12-11 blog post and discussion #1331.",
-    "zh": "Filecoin 核心开发者 ZenGround0 发起 FIPs 讨论帖 #1333，提议新增「f5」抗量子地址类型；此前已有 2026-12-11 的博客和讨论帖 #1331。"
+    "date": "2026-12-21",
+    "text": "Filecoin's official account restated its plan: Lotus connections already use hybrid post-quantum key exchange (transport only, not signatures) and an opt-in FEVM vault is designed. No FIP is merged.",
+    "zh": "Filecoin 官方账号重申计划：Lotus 连接已用混合抗量子密钥交换（只在传输层，不是签名），可选的 FEVM 金库已设计。尚无 FIP 合并。"
    },
    "milestones": [
     {
@@ -19183,6 +19286,34 @@
      "source_url": "https://github.com/filecoin-project/FIPs/discussions/1333",
      "verified": true,
      "progress": false
+    },
+    {
+     "date": "2026-12-17",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "FIPs pull request #1339 \"f5 pq addresses\", opened as a draft stub by core developer ZenGround0: a FIP for native post-quantum f5 signing addresses (follows discussion #1333).",
+     "zh": "FIPs PR #1339「f5 pq addresses」，由核心开发者 ZenGround0 以草稿雏形提出：为原生抗量子 f5 签名地址写的 FIP（承接讨论帖 #1333）。",
+     "status": {
+      "en": "Draft stub; not merged",
+      "zh": "草稿雏形；未合并"
+     },
+     "source_url": "https://github.com/filecoin-project/FIPs/pull/1339",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-12-21",
+     "type": "research",
+     "grade": "official",
+     "name": "The official Filecoin account restates its plan: core developers have added hybrid post-quantum key exchange to Lotus connections (a transport-layer change, not a signature), designed an opt-in FEVM vault and built hash-based prototypes. A roadmap is still to come.",
+     "zh": "Filecoin 官方账号重申计划：核心开发者已让 Lotus 连接用上混合抗量子密钥交换（传输层改动，不是签名），设计了可选的 FEVM 金库，并做出哈希原型。路线图待公布。",
+     "status": {
+      "en": "Plan; vault designed, not live; roadmap due January 2027",
+      "zh": "计划；金库已设计、未上线；路线图 2027 年 1 月公布"
+     },
+     "source_url": "https://filecoin.io/blog/filecoins-plan-for-quantum-safety",
+     "verified": true,
+     "progress": false
     }
    ],
    "unverified": [],
@@ -19199,7 +19330,8 @@
     "https://github.com/filecoin-project/lotus",
     "https://filecoin.io/blog/filecoins-plan-for-quantum-safety",
     "https://github.com/filecoin-project/FIPs/discussions/1331",
-    "https://github.com/filecoin-project/FIPs/discussions/1333"
+    "https://github.com/filecoin-project/FIPs/discussions/1333",
+    "https://github.com/filecoin-project/FIPs/pull/1339"
    ],
    "network": {
     "probe": {
@@ -19215,7 +19347,7 @@
    "code": {
     "repo": "filecoin-project/lotus"
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-22",
    "checks": [
     {
      "date": "2026-12-02",
@@ -19624,15 +19756,15 @@
    "layer": "L1",
    "coingecko_id": "aptos",
    "mcap_rank": 116,
-   "stage": 3,
-   "stage_label": "Testnet",
+   "stage": 4,
+   "stage_label": "Mainnet opt-in",
    "stage_basis": {
-    "en": "Feature 107, SLH-DSA-SHA2-128s accounts under AIP-137, is switched on in the Aptos testnet and off on mainnet; no governance proposal to enable it on mainnet exists yet.",
-    "zh": "AIP-137 的 SLH-DSA-SHA2-128s 账户功能（功能 107）已在 Aptos 测试网打开，主网仍关闭；链上尚无在主网启用它的治理提案。"
+    "en": "Feature 107, SLH-DSA-SHA2-128s accounts under AIP-137, is on in the Aptos mainnet feature list (read 2026-12-22), switched on by governance proposal 208. Accounts opt in.",
+    "zh": "AIP-137 的 SLH-DSA-SHA2-128s 账户功能（功能 107）已出现在主网的功能列表中（2026-12-22 读取），由治理提案 208 打开。账户自愿选用。"
    },
    "algo": {
-    "en": "SLH-DSA-SHA2-128s (FIPS 205) accounts are switched on in the testnet. ML-DSA-44 (FIPS 204) authenticators are merged in the main code branch behind a separate flag (133), off on testnet and mainnet.",
-    "zh": "SLH-DSA-SHA2-128s（FIPS 205）账户已在测试网打开。ML-DSA-44（FIPS 204）认证器已合并进主分支，由另一个开关（133 号）控制，测试网和主网均未打开。"
+    "en": "SLH-DSA-SHA2-128s (FIPS 205) accounts are switched on in the mainnet and testnet. ML-DSA-44 (FIPS 204) authenticators are merged in the main code branch behind a separate flag (133), off on testnet and mainnet.",
+    "zh": "SLH-DSA-SHA2-128s（FIPS 205）账户已在主网和测试网打开。ML-DSA-44（FIPS 204）认证器已合并进主分支，由另一个开关（133 号）控制，测试网和主网均未打开。"
    },
    "algo_chips": [
     "fips205",
@@ -19643,36 +19775,36 @@
     "zh": "权益证明（PoS）· AptosBFT"
    },
    "holder_can_use_today": {
-    "en": "Not on mainnet. SLH-DSA accounts (feature 107) can be used on the Aptos testnet, where it is on. On mainnet it is off, and no governance proposal to turn it on has been posted.",
-    "zh": "主网上还不能用。SLH-DSA 账户（功能 107）已在 Aptos 测试网打开，可在测试网使用；主网仍关闭，也还没有提出启用它的治理提案。"
+    "en": "Only by opting in. An Aptos account can rotate its authentication key to an SLH-DSA-SHA2-128s key (AIP-137) and keep its address. We have not yet seen a mainnet transaction signed with SLH-DSA, and we have not checked wallet support.",
+    "zh": "需自行选用。Aptos 账户可以把认证密钥轮换为 SLH-DSA-SHA2-128s 密钥（AIP-137），地址不变。我们还没有看到主网上用 SLH-DSA 签名的交易，也没有核对钱包支持。"
    },
    "agility": "fork",
    "note": {
-    "en": "Stage 3 rests on the testnet feature list we read on 2026-12-16. Mainnet stays off until an on-chain governance proposal enables the feature.",
-    "zh": "阶段 3 依据我们 2026-12-16 读取的测试网功能列表。主网要等链上治理提案启用后才会打开。"
+    "en": "Stage 4 rests on the mainnet feature list we read on 2026-12-22 and on governance proposal 208. Not yet confirmed: a first mainnet transaction signed with SLH-DSA, and which public release the mainnet nodes run, since they report the commit of a private hotfix whose source is not published. Aptos says existing signature schemes keep working and describes SLH-DSA as an opt-in, so this is stage 4, not 5.",
+    "zh": "阶段 4 依据我们 2026-12-22 读取的主网功能列表和治理提案 208。尚未核实：主网上第一笔用 SLH-DSA 签名的交易，以及主网节点对应哪个公开发布版本，因为它们报告的是一个私有热修版本的提交，源码尚未公开。Aptos 称现有签名方案继续可用、SLH-DSA 为自愿选用，所以是阶段 4，不是阶段 5。"
    },
    "four": {
     "today": {
-     "en": "Not on mainnet. SLH-DSA accounts (feature 107) work on the Aptos testnet; on mainnet the feature is off.",
-     "zh": "主网上还不能用。SLH-DSA 账户（功能 107）可在 Aptos 测试网使用；主网该功能关闭。"
+     "en": "Only by opting in: an account can rotate to an SLH-DSA-SHA2-128s key and keep its address. Feature 107 is on in the mainnet feature list.",
+     "zh": "需自行选用：账户可以轮换为 SLH-DSA-SHA2-128s 密钥，地址不变。功能 107 已在主网功能列表中打开。"
     },
     "watch": {
-     "en": "Whether a governance proposal to enable feature 107 on mainnet is posted; none exists yet.",
-     "zh": "是否会提出在主网启用功能 107 的治理提案；目前还没有。"
+     "en": "The first SLH-DSA-signed transaction on mainnet, a public tag for the build mainnet runs, and wallet support.",
+     "zh": "主网上出现第一笔 SLH-DSA 签名的交易、主网所跑版本的公开标签，以及钱包支持。"
     },
     "can": {
-     "en": "Test SLH-DSA accounts on the testnet; mainnet accounts still sign with classical keys.",
-     "zh": "可在测试网试用 SLH-DSA 账户；主网账户仍用传统密钥签名。"
+     "en": "Rotate an Aptos account to an SLH-DSA key with a tool that supports it. The signature is 7,856 bytes, against 64 for Ed25519.",
+     "zh": "用支持它的工具把 Aptos 账户轮换为 SLH-DSA 密钥。签名为 7,856 字节，Ed25519 为 64 字节。"
     },
     "next": {
-     "en": "Feature 107 enabled on mainnet would mean stage 4.",
-     "zh": "主网启用功能 107，即到阶段 4。"
+     "en": "Stage 5 would need new Aptos accounts to be created with post-quantum keys by default, or transfers to require them.",
+     "zh": "到阶段 5，需要新建账户默认使用抗量子密钥，或转账必须使用抗量子签名。"
     }
    },
    "latest_step": {
-    "date": "2026-12-09",
-    "text": "Feature 107 (SLH-DSA-SHA2-128s accounts) was switched on in the Aptos testnet on 2026-12-09 and remains off on mainnet.",
-    "zh": "功能 107（SLH-DSA-SHA2-128s 账户）于 2026-12-09 在 Aptos 测试网打开，主网仍关闭。"
+    "date": "2026-12-21",
+    "text": "Governance proposal 208 resolved on 2026-12-21 and mainnet feature 107 came on with it. Our read of the mainnet feature list on 2026-12-22 shows it on.",
+    "zh": "治理提案 208 于 2026-12-21 完成，主网的功能 107 随之打开。我们 2026-12-22 读取主网功能列表，它已打开。"
    },
    "milestones": [
     {
@@ -19724,8 +19856,8 @@
      "name": "aptos-node v1.41.5 released with SLH-DSA-SHA2-128s transaction authenticators in its notes.",
      "zh": "aptos-node v1.41.5 发布，说明中列有 SLH-DSA-SHA2-128s 交易认证器。",
      "status": {
-      "en": "Released; feature flag 107 off on mainnet and testnet",
-      "zh": "已发布；功能开关 107 在主网和测试网均为关闭"
+      "en": "Released; flag 107 was off on mainnet and testnet at release",
+      "zh": "已发布；发布时功能开关 107 在主网和测试网均为关闭"
      },
      "source_url": "https://github.com/aptos-labs/aptos-core/releases/tag/aptos-node-v1.41.5",
      "verified": true,
@@ -19742,8 +19874,8 @@
       "zh": "Aptos 在测试网打开了抗量子账户类型。"
      },
      "status": {
-      "en": "Enabled on testnet; off on mainnet",
-      "zh": "测试网已启用；主网关闭"
+      "en": "Enabled on testnet; mainnet followed on 2026-12-21",
+      "zh": "测试网已启用；主网 2026-12-21 跟进"
      },
      "source_url": "https://api.testnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
      "extra_sources": [
@@ -19773,15 +19905,62 @@
       "en": "Teams behind {n} chains signed the Blockchain Association's joint letter, pledging to publish post-quantum roadmaps (a pledge, not a roadmap)",
       "zh": "{n} 条链的团队签署 Blockchain Association 联名信，承诺公布抗量子路线图（是承诺，不是路线图）"
      }
+    },
+    {
+     "date": "2026-12-21",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "Governance proposal 208 resolved: feature 107 (SLH-DSA-SHA2-128s accounts, AIP-137) switched on for Aptos mainnet. Proposal metadata: aptos-foundation/mainnet-proposals pull request #239.",
+     "zh": "治理提案 208 完成：为 Aptos 主网打开功能 107（SLH-DSA-SHA2-128s 账户，AIP-137）。提案元数据：aptos-foundation/mainnet-proposals 的 PR #239。",
+     "news": {
+      "en": "Aptos turned on a quantum-resistant account type on its main network.",
+      "zh": "Aptos 在主网打开了抗量子账户类型。"
+     },
+     "status": {
+      "en": "Enabled on mainnet and testnet; opt-in",
+      "zh": "主网和测试网已启用；自愿选用"
+     },
+     "source_url": "https://github.com/aptos-foundation/mainnet-proposals/blob/db6c64f90f279b48a172dd1fe4e964b56ff8e2e7/metadata/2026-12-16-enable-slh-dsa-sha2-128s/enable-slh-dsa-sha2-128s.json",
+     "extra_sources": [
+      "https://github.com/aptos-foundation/mainnet-proposals/pull/239",
+      "https://governance.aptosfoundation.org/proposal/208",
+      "https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features"
+     ],
+     "verified": true,
+     "progress": true
     }
    ],
-   "unverified": [],
+   "unverified": [
+    {
+     "claim": {
+      "en": "A first SLH-DSA transaction on mainnet.",
+      "zh": "主网上第一笔 SLH-DSA 交易。"
+     },
+     "reason": {
+      "en": "We have not found one yet.",
+      "zh": "我们还没有找到。"
+     },
+     "url": "https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features"
+    },
+    {
+     "claim": {
+      "en": "The public release that mainnet nodes run.",
+      "zh": "主网节点所跑的公开发布版本。"
+     },
+     "reason": {
+      "en": "The mainnet API reports commit 60d1bfb4, named in the notes of aptos-node-v1.50.2-hotfix, which say the source code is not available yet.",
+      "zh": "主网接口报告的提交 60d1bfb4 出自 aptos-node-v1.50.2-hotfix 的说明，该说明写明源码尚未公开。"
+     },
+     "url": "https://github.com/aptos-labs/aptos-core/releases/tag/aptos-node-v1.50.2-hotfix"
+    }
+   ],
    "searched": [
     "aptos-foundation/AIPs (cloned 2026-12-02): grepped quantum, ML-DSA, Dilithium, Falcon, FN-DSA, SLH-DSA, SPHINCS, XMSS, Winternitz, lattice, Lamport — AIP-137 (SLH-DSA, Accepted) and AIP-148 (domain separation, a related informational AIP)",
     "aptos-labs/aptos-core issues/PRs 'SLH-DSA' and 'post-quantum': #18293, #18300, and cherry-picks #18787, #18791 (all closed or merged); feature SLH_DSA_SHA2_128S_SIGNATURE = 107 in aptos_features.rs",
     "aptos-labs org issues/PRs 'quantum': SDK work for SLH-DSA (aptos-rust-sdk #79, aptos-python-sdk #142, aptos-go-sdk #240, japtos #19, all open)",
     "On-chain 0x1::features::Features read on mainnet and testnet via the official REST API: bit 107 not set on either",
-    "2026-12-16: mainnet and testnet 0x1::features::Features read again through the official REST API (feature 107 on in testnet, off on mainnet); aptos-foundation/mainnet-proposals searched, no SLH-DSA proposal; on-chain VotingForum proposal count read"
+    "2026-12-16: mainnet and testnet 0x1::features::Features read again through the official REST API (feature 107 on in testnet, off on mainnet); aptos-foundation/mainnet-proposals searched, no SLH-DSA proposal; on-chain VotingForum proposal count read",
+    "2026-12-22: mainnet 0x1::features::Features read through the official REST API (feature 107 on, 133 off); the mainnet node reports git commit 60d1bfb4, the commit named in the notes of the private hotfix aptos-node-v1.50.2-hotfix; governance proposal 208 read from the on-chain voting table (resolved 2026-12-21 15:22:44 UTC, 30,991,379,182,564,147 yes, 0 no); mainnet-proposals pull request #239 (merged 2026-12-18) and its metadata file read"
    ],
    "sources": [
     "https://github.com/aptos-foundation/AIPs/blob/d21eb9fff5d1dee3936d76ad85a59f97c7d1cc5a/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md",
@@ -19791,7 +19970,11 @@
     "https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
     "https://github.com/aptos-foundation/AIPs/commit/6d5186529c796c724df69524aec2d3e3a94bc70f",
     "https://api.testnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
-    "https://api.testnet.aptoslabs.com/v1/blocks/by_version/862330278"
+    "https://api.testnet.aptoslabs.com/v1/blocks/by_version/862330278",
+    "https://github.com/aptos-foundation/mainnet-proposals/pull/239",
+    "https://github.com/aptos-foundation/mainnet-proposals/blob/db6c64f90f279b48a172dd1fe4e964b56ff8e2e7/metadata/2026-12-16-enable-slh-dsa-sha2-128s/enable-slh-dsa-sha2-128s.json",
+    "https://governance.aptosfoundation.org/proposal/208",
+    "https://github.com/aptos-labs/aptos-core/releases/tag/aptos-node-v1.50.2-hotfix"
    ],
    "network": {
     "probe": {
@@ -19818,14 +20001,14 @@
    "code": {
     "repo": "aptos-labs/aptos-core"
    },
-   "last_reviewed": "2026-12-21",
+   "last_reviewed": "2026-12-22",
    "migration": {
-    "value": "testnet",
-    "en": "AIP-137 lets an account rotate its authentication key to an SLH-DSA key. The feature is on in the testnet and off on mainnet.",
-    "zh": "AIP-137 允许账户把认证密钥轮换为 SLH-DSA 密钥。该功能在测试网已打开，主网关闭。",
-    "source_url": "https://api.testnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
+    "value": "available",
+    "en": "An Aptos account can rotate its authentication key to an SLH-DSA-SHA2-128s key (AIP-137) and keep its address. Nothing moves by itself.",
+    "zh": "账户可把认证密钥轮换为 SLH-DSA-SHA2-128s 密钥（AIP-137），地址不变。不会自动迁移。",
+    "source_url": "https://github.com/aptos-foundation/mainnet-proposals/blob/db6c64f90f279b48a172dd1fe4e964b56ff8e2e7/metadata/2026-12-16-enable-slh-dsa-sha2-128s/enable-slh-dsa-sha2-128s.json",
     "grade": "primary",
-    "date": "2026-12-09"
+    "date": "2026-12-21"
    },
    "x_talk": [
     {
@@ -20002,15 +20185,31 @@
      "extra_sources": [
       "https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features"
      ]
+    },
+    {
+     "date": "2026-12-22",
+     "type": "mainnet",
+     "grade": "primary",
+     "nothing_found": false,
+     "name": "Aptos mainnet read: 0x1::features::Features includes feature 107 (SLH_DSA_SHA2_128S_SIGNATURE); feature 133 is not set.",
+     "zh": "读取 Aptos 主网：链上功能列表（features 模块）包含功能 107（SLH_DSA_SHA2_128S_SIGNATURE）；功能 133 未设置。",
+     "status": {
+      "en": "On for mainnet",
+      "zh": "主网已开启"
+     },
+     "source_url": "https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
+     "extra_sources": [
+      "https://github.com/aptos-foundation/mainnet-proposals/pull/239"
+     ]
     }
    ],
    "basis_cite": {
-    "url": "https://api.testnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
+    "url": "https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
     "label": {
-     "en": "Aptos testnet feature list",
-     "zh": "Aptos 测试网功能列表"
+     "en": "Aptos mainnet feature list",
+     "zh": "Aptos 主网功能列表"
     },
-    "supports": "Aptos testnet 0x1::features::Features: feature 107 (SLH_DSA_SHA2_128S_SIGNATURE) is enabled; the same read on mainnet shows it off."
+    "supports": "Aptos mainnet 0x1::features::Features, read 2026-12-22: feature 107 (SLH_DSA_SHA2_128S_SIGNATURE) is enabled; governance proposal 208 resolved on 2026-12-21."
    },
    "sig_sets": [
     {
@@ -20020,17 +20219,18 @@
      "param_std": true,
      "basis": "FIPS 205",
      "track": "std",
-     "role": "testnet",
+     "role": "selectable",
      "since": {
-      "en": "Testnet flag 107, 2026-12-09",
-      "zh": "测试网开关 107，2026-12-09"
+      "en": "Mainnet feature 107, 2026-12-21",
+      "zh": "主网功能 107，2026-12-21"
      },
-     "since_date": "2026-12-09",
+     "since_date": "2026-12-21",
      "source": "https://github.com/aptos-foundation/AIPs/blob/d21eb9fff5d1dee3936d76ad85a59f97c7d1cc5a/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md",
      "note": {
-      "en": "Switched on in the testnet by governance; mainnet off.",
-      "zh": "测试网已由治理打开；主网未打开。"
-     }
+      "en": "Switched on in the mainnet and testnet by governance. Opt-in beside the classical schemes.",
+      "zh": "主网和测试网已由治理打开。与传统方案并存，自愿选用。"
+     },
+     "since_tag": "fork"
     },
     {
      "scheme": "ML-DSA",
@@ -20054,6 +20254,23 @@
    "agility_note": {
     "en": "Needs a feature flag turned on by an on-chain governance proposal (AIP-137).",
     "zh": "需通过链上治理提案打开功能开关（AIP-137）。"
+   },
+   "pq_mainnet_since": {
+    "date": "2026-12-21",
+    "basis": "activation",
+    "event": {
+     "en": "Governance proposal 208 resolved and enabled feature 107.",
+     "zh": "治理提案 208 完成，启用功能 107。"
+    },
+    "source_url": "https://github.com/aptos-foundation/mainnet-proposals/pull/239",
+    "grade": "primary"
+   },
+   "audit": {
+    "value": "none_found",
+    "en": "No published audit report of the SLH-DSA implementation was found. The mainnet proposal says audit status is not asserted.",
+    "zh": "没有找到已发布的 SLH-DSA 实现审计报告。主网提案写明未对审计状态作出说明。",
+    "source_url": "https://github.com/aptos-foundation/mainnet-proposals/pull/239",
+    "grade": "primary"
    }
   },
   {
@@ -21170,10 +21387,9 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-09",
-    "text": "Sei Labs signed the Blockchain Association's joint letter of 2026-12-09, pledging to publish post-quantum roadmaps; a pledge, not a roadmap.",
-    "zh": "Sei Labs 签署了 Blockchain Association 2026-12-09 的联名信，承诺公开发布抗量子路线图；这是承诺，不是路线图。",
-    "is_check_date": false
+    "date": "2026-12-20",
+    "text": "Governance proposal 132 (SIP-5, a text proposal) passed on 2026-12-20 with all votes in favour. SIP-5 is still a Draft and has no code or testnet deployment yet.",
+    "zh": "治理提案 132（SIP-5，文本提案）2026-12-20 通过，全部为赞成票。SIP-5 仍是草案，目前没有代码，也没有测试网部署。"
    },
    "milestones": [
     {
@@ -21211,6 +21427,34 @@
       "en": "Teams behind {n} chains signed the Blockchain Association's joint letter, pledging to publish post-quantum roadmaps (a pledge, not a roadmap)",
       "zh": "{n} 条链的团队签署 Blockchain Association 联名信，承诺公布抗量子路线图（是承诺，不是路线图）"
      }
+    },
+    {
+     "date": "2026-12-16",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "SIP-5 is updated (pull request #22) and retitled \"Post-Quantum Authorization for EVM Accounts and Validators\": validators rotate consensus keys from Ed25519 to ML-DSA-44, and users and validators may pre-register SLH-DSA keys that stay inactive.",
+     "zh": "SIP-5 更新（PR #22），标题改为「EVM 账户与验证者的抗量子授权」：验证者把共识密钥从 Ed25519 换成 ML-DSA-44，用户和验证者可预先登记不启用的 SLH-DSA 密钥。",
+     "status": {
+      "en": "Draft",
+      "zh": "草案"
+     },
+     "source_url": "https://github.com/sei-protocol/sips/blob/1e5d7f03ca29bd8b88c5323bde813b5e8ea12705/sips/sip-5.md",
+     "verified": true,
+     "progress": false
+    },
+    {
+     "date": "2026-12-20",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "Sei mainnet governance proposal 132 (SIP-5, a text proposal) passes with every vote in favour. Voting ended 2026-12-20 19:11 UTC.",
+     "zh": "Sei 主网治理提案 132（SIP-5，文本提案）通过：全部为赞成票。投票 2026-12-20 19:11 UTC 结束。",
+     "status": {
+      "en": "Passed as a text proposal; SIP-5 remains Draft; no code on testnet or mainnet",
+      "zh": "文本提案已通过；SIP-5 仍为草案；测试网和主网均无代码"
+     },
+     "source_url": "https://rest.sei-apis.com/cosmos/gov/v1beta1/proposals/132",
+     "verified": true,
+     "progress": true
     }
    ],
    "unverified": [],
@@ -21224,7 +21468,9 @@
     "https://github.com/sei-protocol/sips/blob/676d79f7cf8d8c7f4d72976829acbc2454004eaa/sips/sip-5.md",
     "https://github.com/sei-protocol/sips/pull/14",
     "https://github.com/sei-protocol/sei-chain",
-    "https://github.com/sei-protocol/sei-docs"
+    "https://github.com/sei-protocol/sei-docs",
+    "https://rest.sei-apis.com/cosmos/gov/v1beta1/proposals/132",
+    "https://github.com/sei-protocol/sips/blob/1e5d7f03ca29bd8b88c5323bde813b5e8ea12705/sips/sip-5.md"
    ],
    "network": {
     "probe": {
@@ -21243,7 +21489,7 @@
      "sei-protocol/sips"
     ]
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-22",
    "migration": {
     "value": "planned",
     "en": "SIP-5 (Draft) would let an address bind an ML-DSA-44 key without changing the address, with a later governance-set cutoff for classical signatures.",
@@ -28441,6 +28687,12 @@
    "name": "Energy Substantiation WTI Crude Oil",
    "symbol": "WTIC",
    "reason": "fund"
+  },
+  {
+   "coingecko_id": "rollbit-coin",
+   "name": "Rollbit Coin",
+   "symbol": "RLB",
+   "reason": "app"
   }
  ]
 }

@@ -436,18 +436,18 @@
  },
  "litecoin": {
   "today": {
-   "en": "Litecoin has no post-quantum signature or migration proposal; MWEB still uses elliptic-curve keys and Schnorr signatures.",
-   "zh": "莱特币没有抗量子签名或迁移提案；MWEB 仍用椭圆曲线密钥和 Schnorr 签名。"
+   "en": "Litecoin has no post-quantum signature or migration tool yet; its developers published a plan on 21 Dec 2026. MWEB still uses elliptic-curve keys and Schnorr signatures.",
+   "zh": "莱特币还没有抗量子签名或迁移工具；开发者 2026-12-21 发布了计划。MWEB 仍用椭圆曲线密钥和 Schnorr 签名。"
   },
   "signal": {
-   "en": "A post-quantum LIP or code from the Litecoin core team; a maintainer said in September 2026 that they are looking into it.",
-   "zh": "莱特币核心团队拿出抗量子 LIP 或代码（维护者 2026 年 9 月表示团队在看这个问题）。"
+   "en": "A LIP or released code for the plan, and which scheme Bitcoin settles on.",
+   "zh": "计划对应的 LIP 或已发布的代码，以及比特币最终选哪种方案。"
   },
   "action": {
-   "en": "There is nothing to switch to on mainnet, so there is no post-quantum step to take now; MWEB does not change that.",
-   "zh": "主网上没有可切换的选项，现在没有需要采取的抗量子步骤；MWEB 也不改变这一点。"
+   "en": "There is nothing to switch to on mainnet, so there is no post-quantum step to take now; the plan says MWEB holders need do nothing.",
+   "zh": "主网上没有可切换的选项，现在没有需要采取的抗量子步骤；计划称 MWEB 持币人无需做任何事。"
   },
-  "stage": 0
+  "stage": 1
  },
  "ethereum-classic": {
   "today": {
@@ -1081,18 +1081,18 @@
  },
  "aptos": {
   "today": {
-   "en": "Not on mainnet. On the Aptos testnet, SLH-DSA accounts (feature 107) are switched on; mainnet accounts still sign with classical keys.",
-   "zh": "主网上还不能用。Aptos 测试网已打开 SLH-DSA 账户（功能 107）；主网账户仍用传统密钥签名。"
+   "en": "Only by opting in: an Aptos account can rotate to an SLH-DSA-SHA2-128s key and keep its address. Feature 107 is on in the mainnet feature list; wallet support has not been verified.",
+   "zh": "需自行选用：Aptos 账户可以轮换为 SLH-DSA-SHA2-128s 密钥，地址不变。功能 107 已在主网功能列表中打开；钱包是否支持本站未核实。"
   },
   "signal": {
-   "en": "Watch for a governance proposal to switch on feature 107 on mainnet.",
-   "zh": "关注在主网打开功能 107 的治理提案。"
+   "en": "A first mainnet transaction signed with SLH-DSA, and wallets adding SLH-DSA accounts.",
+   "zh": "主网上第一笔用 SLH-DSA 签名的交易，以及钱包支持 SLH-DSA 账户。"
   },
   "action": {
-   "en": "There is no post-quantum step to take on mainnet now; SLH-DSA accounts can only be tried on the testnet.",
-   "zh": "主网上目前没有可做的抗量子操作；SLH-DSA 账户只能在测试网试用。"
+   "en": "To use it now, rotate an account to an SLH-DSA key with a tool that supports it; check that your tools can sign for it first.",
+   "zh": "现在要用，就用支持它的工具把账户轮换为 SLH-DSA 密钥；先确认你的工具能为它签名。"
   },
-  "stage": 3
+  "stage": 4
  },
  "provenance": {
   "today": {

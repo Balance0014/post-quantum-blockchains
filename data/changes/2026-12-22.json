@@ -1,0 +1,141 @@
+{
+ "date": "2026-12-22",
+ "kind": "corrections",
+ "version": "0.7.28",
+ "about": "Facts changed in data on 2026-12-22, one row per change, grouped by chain. chain: id in data/chains.json; short: the line on the chain page; field: what the row changes (timeline, latest: the latest change, since: the post-quantum mainnet date, stage, source, data, note). Written by hand, not by the patrol.",
+ "title": {
+  "en": "Aptos reaches stage 4; Litecoin reaches stage 1",
+  "zh": "Aptos 升到阶段 4；莱特币升到阶段 1"
+ },
+ "chains": [
+  {
+   "chain": "aptos",
+   "short": {
+    "en": "stage 3 to 4, SLH-DSA accounts switched on for mainnet",
+    "zh": "阶段 3 升为 4，SLH-DSA 账户已在主网打开"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 3 to 4: governance proposal 208 switched feature 107 (SLH-DSA-SHA2-128s accounts, AIP-137) on for mainnet on 2026-12-21, and our read of the mainnet feature list on 2026-12-22 shows it on. Holders opt in; the page lists two things not yet confirmed: a first mainnet transaction signed with SLH-DSA, and a public release tag for the mainnet build.",
+     "zh": "阶段 3 升为 4：治理提案 208 于 2026-12-21 为主网打开功能 107（SLH-DSA-SHA2-128s 账户，AIP-137），我们 2026-12-22 读取主网功能列表，它已打开。持币人自愿选用；页面列出两件尚未核实的事：主网上第一笔用 SLH-DSA 签名的交易，以及主网版本对应的公开发布标签。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 21 Dec 2026 row for the governance result and the 22 Dec 2026 mainnet read.",
+     "zh": "补上 2026-12-21 治理结果一行和 2026-12-22 主网读数。"
+    },
+    {
+     "field": "since",
+     "en": "Post-quantum mainnet date set to 21 Dec 2026.",
+     "zh": "抗量子主网日期定为 2026-12-21。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 21 Dec 2026.",
+     "zh": "现为 2026-12-21。"
+    }
+   ]
+  },
+  {
+   "chain": "litecoin",
+   "short": {
+    "en": "stage 0 to 1, a post-quantum plan from a developer",
+    "zh": "阶段 0 升为 1，开发者发布抗量子计划"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 0 to 1: David Burkett, an MWEB developer, published a post-quantum plan on 2026-12-21 and the official Litecoin account shared it as the developers' plan. There is no LIP, date or released code.",
+     "zh": "阶段 0 升为 1：MWEB 开发者 David Burkett 2026-12-21 发布抗量子计划，莱特币官方账号将其作为开发者的计划转发。目前没有 LIP、日期或已发布的代码。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added the 21 Dec 2026 plan row and the 12 Dec 2026 row for an outside contributor's pull request #1179, which does not set the stage.",
+     "zh": "补上 2026-12-21 计划一行，以及外部贡献者 PR #1179（2026-12-12）一行，它不决定阶段。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 21 Dec 2026.",
+     "zh": "现为 2026-12-21。"
+    }
+   ]
+  },
+  {
+   "chain": "bnb-chain",
+   "short": {
+    "en": "Hooke active on the Chapel testnet; stage stays 2",
+    "zh": "Hooke 已在 Chapel 测试网启用；阶段仍为 2"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 21 Dec 2026 row: the Hooke fork is active on the Chapel testnet with ML-DSA-65 and SLH-DSA-SHA2-128s verification precompiles. Mainnet is not scheduled.",
+     "zh": "补上 2026-12-21 一行：Hooke 分叉已在 Chapel 测试网启用，带 ML-DSA-65 和 SLH-DSA-SHA2-128s 验签预编译。主网未排期。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 21 Dec 2026.",
+     "zh": "现为 2026-12-21。"
+    }
+   ]
+  },
+  {
+   "chain": "sei",
+   "short": {
+    "en": "governance proposal 132 passed; stage stays 2",
+    "zh": "治理提案 132 已通过；阶段仍为 2"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 16 Dec 2026 row (SIP-5 now covers validators) and the 20 Dec 2026 row (mainnet governance proposal 132, a text proposal, passed). SIP-5 is still a Draft with no code.",
+     "zh": "补上 2026-12-16 一行（SIP-5 扩到验证者）和 2026-12-20 一行（主网治理提案 132，文本提案，已通过）。SIP-5 仍是草案，没有代码。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 20 Dec 2026.",
+     "zh": "现为 2026-12-20。"
+    }
+   ]
+  },
+  {
+   "chain": "hedera",
+   "short": {
+    "en": "roadmap restated; stage stays 1",
+    "zh": "路线图重申；阶段仍为 1"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 21 Dec 2026 row: the official account restates the testnet target of Q1 2027 for post-quantum account keys. HIP-1594 to HIP-1596 are still open.",
+     "zh": "补上 2026-12-21 一行：官方账号重申抗量子账户密钥 2027 年第一季度上测试网的目标。HIP-1594 至 HIP-1596 仍未合并。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 21 Dec 2026.",
+     "zh": "现为 2026-12-21。"
+    }
+   ]
+  },
+  {
+   "chain": "filecoin",
+   "short": {
+    "en": "plan restated, draft FIP pull request added; stage stays 1",
+    "zh": "计划重申，补上 FIP 草稿 PR；阶段仍为 1"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 17 Dec 2026 row (FIPs pull request #1339, a draft stub for post-quantum f5 addresses) and the 21 Dec 2026 row (plan restated; hybrid key exchange in Lotus is a transport-layer change, not a signature).",
+     "zh": "补上 2026-12-17 一行（FIPs PR #1339，抗量子 f5 地址的草稿雏形）和 2026-12-21 一行（计划重申；Lotus 的混合密钥交换是传输层改动，不是签名）。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 21 Dec 2026.",
+     "zh": "现为 2026-12-21。"
+    }
+   ]
+  }
+ ]
+}
