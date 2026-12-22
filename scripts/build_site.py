@@ -392,11 +392,25 @@ def progress(c, checked):
     return {'n90': n90, 'y1': y1, 'latest': latest, 'last': last}
 
 
+GITHUB_LABEL = re.compile(r'^GitHub · (\S+/\S+) · (.+)$')
+
+
+def source_label_zh(label):
+    """A source label the data gives the same in both languages ("GitHub · owner/repo · README.md") reads in Chinese the way the
+    page names a repository elsewhere (「GitHub 代码库 owner/repo」); the file or proposal name after it stays as written."""
+    if isinstance(label, dict) and label.get('en') == label.get('zh'):
+        m = GITHUB_LABEL.match(label['en'])
+        if m:
+            return {'en': label['en'], 'zh': f'GitHub 代码库 {m.group(1)} · {m.group(2)}'}
+    return label
+
+
 def field(c, key):
     """A researched field (migration, audit, exposure) as the page shows it, or None when not recorded."""
     x = c.get(key)
     if not x:
         return None
+    x = dict(x, source_label=source_label_zh(x['source_label'])) if x.get('source_label') else x
     return {k: x.get(k) for k in ('value', 'en', 'zh', 'source_url', 'source_label', 'grade', 'date', 'auditor', 'figure', 'figure_zh', 'publisher', 'publisher_zh', 'explain') if x.get(k) is not None}
 
 
