@@ -2,6 +2,10 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.28 — December 22, 2026
+
+- Nine chains re-read against their own sources after new official posts (Algorand, Filecoin, Hedera, Litecoin, QuantumCoin, Sei, Starknet, Sui, Zcash). No stage changes: Hedera's ML-DSA-87 accounts are a 2027 testnet target, Sei's SIP-5 is still a draft, and the Algorand, Starknet and Sui wallet announcements build on what each mainnet already allows. Filecoin's signature line now follows its December 11 plan: ML-DSA-65 or SLH-DSA under evaluation, with leanXMSS and leanSPHINCS also considered.
+
 ## 0.7.27 — December 21, 2026
 
 - Three answer pages for the questions holders ask search engines and AI assistants, in English and Chinese, every number counted from the data at build time: which cryptocurrencies are quantum-resistant, with the list of the 28 chains where holders can use post-quantum signatures on mainnet (each with its signature, start date and primary source); which blockchains use or propose ML-DSA, grouped by where ML-DSA itself stands on each (live on mainnet, on a testnet only, proposed or verification only; chains whose mainnet signs with another scheme say which, and chains whose mainnet Dilithium-family signatures are not shown to be FIPS 204 ML-DSA are listed apart, each with the reason: a new `conformance` note on a signature set in data/chains.json), with parameter sets; and what a quantum computer threatens for holders (coins with exposed public keys, NIST's dates, what a holder can do today). Each opens with one dated sentence, says when it was checked, and carries FAQ and list structured data. The home answer, the questions page and the chain pages link them.

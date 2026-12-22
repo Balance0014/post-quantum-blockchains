@@ -3476,7 +3476,7 @@
    "code": {
     "repo": "ZcashFoundation/zebra"
    },
-   "last_reviewed": "2026-12-17",
+   "last_reviewed": "2026-12-22",
    "migration": {
     "value": "available",
     "en": "A holder can send ZEC from an older address to a post-quantum transparent output; nothing moves by itself.",
@@ -4505,7 +4505,7 @@
      "eqlabs/pathfinder"
     ]
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-22",
    "migration": {
     "value": "available",
     "en": "A Starknet holder can deploy an account from one of three Falcon-512 account classes declared on mainnet and send funds to it. None of the three is audited, and two are pre-releases.",
@@ -4934,7 +4934,7 @@
    "code": {
     "repo": "algorand/go-algorand"
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-22",
    "migration": {
     "value": "available",
     "en": "Since mainnet moved to consensus version 42 (block 64,318,659), the protocol authorizes transactions signed with Falcon-1024, so a holder can move ALGO to a Falcon-1024 account.",
@@ -7272,7 +7272,7 @@
    "code": {
     "repo": "quantumcoinproject/quantum-coin-go"
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-22",
    "extra_sources": [
     {
      "label": "Switch block 3,426,263 (defaults/config.go)",
@@ -9048,7 +9048,7 @@
    "code": {
     "repo": "litecoin-project/litecoin"
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-22",
    "extra_sources": [
     {
      "label": "Issue #1104 \"Quantum Security\": a core maintainer says the team is looking into it (9 Sep 2026)",
@@ -13014,7 +13014,7 @@
      "sui-foundation/sips"
     ]
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-22",
    "migration": {
     "value": "available",
     "en": "A Sui holder can create an ML-DSA-65 address with the official SDK or command line and move funds to it; wallet support has not been verified.",
@@ -13378,7 +13378,7 @@
      "hiero-ledger/hiero-improvement-proposals"
     ]
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-22",
    "closed_unmerged": [
     {
      "name": "HIP PR #1103",
@@ -19095,8 +19095,8 @@
     "zh": "Filecoin 自己的博客（2026-12-11）发表抗量子计划，称路线图将在 2027 年 1 月公布，两个 FIP 讨论帖概述了方案；尚无 FIP 合并。"
    },
    "algo": {
-    "en": "leanXMSS and leanSPHINCS, proposed",
-    "zh": "leanXMSS 和 leanSPHINCS，提案中"
+    "en": "ML-DSA-65 or SLH-DSA under evaluation (leanXMSS, leanSPHINCS also considered)",
+    "zh": "评估中：ML-DSA-65 或 SLH-DSA（也在考虑 leanXMSS、leanSPHINCS）"
    },
    "algo_chips": [
     "none"
@@ -19215,7 +19215,7 @@
    "code": {
     "repo": "filecoin-project/lotus"
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-22",
    "checks": [
     {
      "date": "2026-12-02",
@@ -21243,7 +21243,7 @@
      "sei-protocol/sips"
     ]
    },
-   "last_reviewed": "2026-12-16",
+   "last_reviewed": "2026-12-22",
    "migration": {
     "value": "planned",
     "en": "SIP-5 (Draft) would let an address bind an ML-DSA-44 key without changing the address, with a later governance-set cutoff for classical signatures.",
