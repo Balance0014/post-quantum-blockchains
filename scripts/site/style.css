@@ -1720,6 +1720,8 @@ body:has(.fsheet.open) .totop{display:none}
 .holder .crd{margin-top:var(--sp-3)}
 @media (max-width:640px){
   .share-b{min-height:44px;padding-inline:14px}
+  /* 0.7.28: a Share that sits in a heading row is the round icon alone (its name is its aria-label) */
+  .share-b.ico{width:44px;padding:0;justify-content:center}.share-b.ico > span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.share-b.ico svg{width:16px;height:16px}
   .wm{font-size:10px}
   .share-pop{position:fixed;left:12px!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto;max-height:86dvh;overscroll-behavior:contain}
   .sp-l .btn,:is(.sp-cite,.sp-txt) .btn,.sp-r > a,.sp-dl > a{min-height:44px;display:inline-flex;align-items:center}
