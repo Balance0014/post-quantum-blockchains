@@ -59,7 +59,7 @@ class Import(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)
             data = d / 'x.json'
-            data.write_text(json.dumps({'chains': {'bitcoin': {'query': 'old', 'quantum_query': '', 'days': [{'date': '2026-12-20', 'count': 5}], 'quantum_days': []}}}))
+            data.write_text(json.dumps({'chains': {'bitcoin': {'query': 'BTC q', 'quantum_query': 'BTC quantum q', 'days': [{'date': '2026-12-20', 'count': 5}], 'quantum_days': []}}}))
             grok = d / 'g.json'
             grok.write_text(json.dumps({'chain_counts': {'run_at': 'now', 'source': 'src', 'chains': {
                 'bitcoin': {'all': [{'date': '2026-12-20', 'count': 99}, {'date': '2026-12-21', 'count': 7}], 'quantum': [{'date': '2026-12-21', 'count': 1}]},
@@ -87,10 +87,10 @@ class Import(unittest.TestCase):
             data = d / 'x.json'
             data.write_text(json.dumps({'chains': {'bitcoin': {'query': 'old', 'quantum_query': 'oq', 'days': [{'date': '2026-12-20', 'count': 5}], 'quantum_days': []}}}))
             grok = d / 'g.json'
-            grok.write_text(json.dumps({'chain_counts': {'run_at': '2026-12-22T11:00:00Z', 'source': 's', 'chains': {'bitcoin': {'all': [
+            grok.write_text(json.dumps({'chain_counts': {'run_at': '2026-12-22T11:00:00Z', 'source': 's', 'chains': {'bitcoin': {'query': 'new', 'quantum_query': 'nq', 'all': [
                 {'date': '2026-12-19', 'count': 40, 'partial': True}, {'date': '2026-12-20', 'count': 50}, {'date': '2026-12-21', 'count': 60}], 'quantum': []}}, 'failed': {}}}))
             tsv = d / 'q.tsv'
-            tsv.write_text('id\tname\tticker\tmcap_rank\tall_query\tquantum_query\tredo\nbitcoin\tBitcoin\tBTC\t1\tnew\tnq\t1\n')
+            tsv.write_text('id\tname\tticker\tmcap_rank\tall_query\tquantum_query\nbitcoin\tBitcoin\tBTC\t1\ttsvq\ttsvqq\n')
             out = []
 
             class Sink:

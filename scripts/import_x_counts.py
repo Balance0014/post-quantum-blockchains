@@ -4,8 +4,9 @@
     python3 scripts/import_x_counts.py <grok.json> <queries.tsv> [--data PATH]
 
 grok.json: {"chain_counts": {"run_at", "source", "chains": {id: {"all": [{date, count}], "quantum": [...]}}, "failed": {id: reason}}}
-queries.tsv: id, name, ticker, mcap_rank, all_query, quantum_query, redo (a header line is skipped; redo=1: the chain's query changed).
-An entry marked "partial": true is a day under 24 hours: it is dropped, and a later run may bring that date in full. A chain with redo=1 gets its whole
+queries.tsv: id, name, ticker, mcap_rank, all_query, quantum_query (a header line is skipped; the list of chains, and the fallback queries).
+The query of a chain is taken from the JSON (chains.<id>.query and .quantum_query) when it is there, else from the tsv.
+An entry marked "partial": true is a day under 24 hours: it is dropped, and a later run may bring that date in full. A chain whose incoming query differs from the stored one gets its whole
 series replaced by the file's; the old query and days stay in the file under `superseded` (history is never thrown away) and the run prints "requeried".
 New dates are added; a date already on file is never overwritten (a different count prints a warning and the old one stays). Ids that are not
 on the site are ignored. The queries and the source are stored."""
@@ -44,13 +45,11 @@ def run(grok, tsv, data, site_ids, out=sys.stdout):
     warns = []
     warn = lambda m: (warns.append(m), print('warning: ' + m, file=sys.stderr))
     cc = json.loads(Path(grok).read_text(encoding='utf-8'))['chain_counts']
-    queries, redo = {}, set()
+    queries = {}
     with open(tsv, encoding='utf-8', newline='') as f:
         for row in csv.reader(f, delimiter='\t'):
             if len(row) >= 6 and row[0] != 'id':
                 queries[row[0]] = (row[4], row[5])
-                if len(row) >= 7 and row[6].strip() in ('1', 'yes', 'true'):
-                    redo.add(row[0])
             elif len(row) == 5 and row[0] != 'id':  # the older sheet without the rank column
                 queries[row[0]] = (row[3], row[4])
     p = Path(data)
@@ -61,15 +60,18 @@ def run(grok, tsv, data, site_ids, out=sys.stdout):
         if cid not in site_ids:
             continue
         c = doc['chains'].setdefault(cid, {'query': '', 'quantum_query': '', 'days': [], 'quantum_days': []})
-        if cid in redo and (c.get('days') or c.get('quantum_days')):
+        q_in = v.get('query') or queries.get(cid, ('', ''))[0]
+        qq_in = v.get('quantum_query') if v.get('quantum_query') is not None else queries.get(cid, ('', ''))[1]
+        changed = bool(c.get('query')) and ((q_in and q_in != c['query']) or (qq_in and c.get('quantum_query') and qq_in != c['quantum_query']))
+        if changed and (c.get('days') or c.get('quantum_days')):
             c.setdefault('superseded', []).append({'query': c.get('query', ''), 'quantum_query': c.get('quantum_query', ''), 'days': c.get('days', []),
                                                    'quantum_days': c.get('quantum_days', []), 'replaced_on': (cc.get('run_at') or '')[:10] or date.today().isoformat()})
             c['days'], c['quantum_days'] = [], []
             requeried.append(cid)
         c['days'], a = merge(c.get('days', []), v.get('all'), cid, 'all', warn)
         c['quantum_days'], b = merge(c.get('quantum_days', []), v.get('quantum'), cid, 'quantum', warn)
-        if cid in queries:
-            c['query'], c['quantum_query'] = queries[cid]
+        if q_in or qq_in:
+            c['query'], c['quantum_query'] = q_in or c.get('query', ''), qq_in or c.get('quantum_query', '')
         updated += 1
         days_added += a + b
     doc['source'] = cc.get('source') or doc.get('source')
