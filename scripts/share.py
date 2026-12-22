@@ -133,7 +133,7 @@ def og_rel(rel):
 def use_of(v):
     """What holders can do, in one word, for the share images (PQSay, CHAIN): default (new accounts use it), switch (an
     official wallet or command for holders is recorded, pq_tool), nowallet (the chain's entry says the official wallet does not support it),
-    notool (on mainnet, no official tool for holders known: none, or a developer library only), test, pre (no mainnet yet), low (stages 0 to 2)."""
+    notool (on mainnet, no official tool known), sdk (on mainnet, the only official tool known is for developers), test, pre (no mainnet yet), low (stages 0 to 2)."""
     if v['category'] == 'pre_mainnet':
         return 'pre'
     if v['stage'] == 5:
@@ -141,6 +141,8 @@ def use_of(v):
     if v['stage'] == 4:
         if (v.get('tool') or {}).get('use') in ANS.HOLDER_TOOLS:
             return 'switch'
+        if v.get('tool'):
+            return 'sdk'
         today = _one((v.get('hold') or {}).get('today') or (v.get('four') or {}).get('today') or v.get('holder'), 'en')
         return 'nowallet' if re.search(r"\bofficial wallet (?:does not|doesn't|cannot|can't) ", today) else 'notool'
     return 'test' if v['stage'] == 3 else 'low'

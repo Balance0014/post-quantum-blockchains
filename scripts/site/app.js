@@ -417,10 +417,10 @@ const UI = {
     vw_back: "All chains", vw_h: (n, N, lab) => `${n} of ${N} chains: ${lab}`, vw_all_h: (n) => `All ${n} chains`,
     vw_top: (k) => k === 0 ? "None of the 20 largest chains lets holders use post-quantum signatures today" : `Only ${k} of the 20 largest chains ${k === 1 ? "lets" : "let"} holders use post-quantum signatures today`,
     vw_top_d: "The 20 largest chains we track, by market cap, with each one's stage and the source behind it.",
-        vw_use_h: () => "Which blockchains can use post-quantum signatures today?",
+        vw_use_h: (n) => `All ${n} chains by post-quantum stage`,
     vw_use_d: (use, N, t3, p2, d) => `As of ${d}, ${use} of ${N} chains offer post-quantum signatures on mainnet. A to Z within each group; not a ranking.`,
     vw_g: ["Nothing public yet", "Research only", "A proposal only, nothing live", "Public testnet only, nothing on mainnet yet", "Holders can opt in to post-quantum signatures on mainnet", "Post-quantum signatures are the default on mainnet"],
-    ans_go: "Which can be used today, which only have a proposal", ans_more: "Related answers", ans_full: "Full list",
+    ans_go: "All chains by stage", ans_more: "Related answers", ans_full: "Full list",
     cmp_pair: (a, b) => `${a} vs ${b}: post-quantum signatures side by side`,
     cmp_pair_d: (a, b) => `${name(a)} (stage ${a.stage}, ${stageName(a.stage)}) and ${name(b)} (stage ${b.stage}, ${stageName(b.stage)}) side by side: whether holders can use post-quantum signatures today, and the scheme.`,
     cmp_sum_h: () => `More of the largest chains`, cmp_pairs: "All pairs of the largest chains",
@@ -801,10 +801,10 @@ const UI = {
     vw_back: "全部链", vw_h: (n, N, lab) => `${N} 条链里 ${n} 条：${lab}`, vw_all_h: (n) => `全部 ${n} 条链`,
     vw_top: (k) => k === 0 ? "市值最大的 20 条链，今天还没有一条能用抗量子签名" : `市值最大的 20 条链里，只有 ${k} 条今天能用抗量子签名`,
     vw_top_d: "我们收录的链里按市值最大的 20 条，每条的阶段和背后的出处。",
-        vw_use_h: () => "哪些区块链今天就能用抗量子签名？",
+        vw_use_h: (n) => `全部 ${n} 条链，按抗量子阶段分组`,
     vw_use_d: (use, N, t3, p2, d) => `截至 ${d}，收录的 ${N} 条链里，${use} 条主网提供抗量子签名。组内按名称 A 到 Z 排，不是排行。`,
     vw_g: ["暂无公开进展", "只有研究", "只有提案，还没有上线", "只在公共测试网上，主网还没有", "主网上持币人可以选用抗量子签名", "主网默认使用抗量子签名"],
-    ans_go: "哪些今天能用，哪些还只有提案", ans_more: "相关问答", ans_full: "完整名单",
+    ans_go: "全部链按阶段分组", ans_more: "相关问答", ans_full: "完整名单",
     cmp_pair: (a, b) => `${a}${/[\x00-\x7f]$/.test(a) ? " " : ""}对比${/^[\x00-\x7f]/.test(b) ? " " : ""}${b}：抗量子签名各走到哪一步`,
     cmp_pair_d: (a, b) => `${name(a)}（阶段 ${a.stage}，${stageName(a.stage)}）和${/^[\x00-\x7f]/.test(name(b)) ? " " : ""}${name(b)}（阶段 ${b.stage}，${stageName(b.stage)}）并排：持币人今天能不能用抗量子签名，用的什么方案。`,
     cmp_sum_h: () => `更多市值最大的链`, cmp_pairs: "最大几条链的两两对比",
@@ -3714,17 +3714,18 @@ function renderChain() {
   /* "Yes, if you opt in" only where an official wallet or tool for post-quantum keys is sourced (rule E) */
   /* three sentences from data/holders.json, the same on every chain page: today and the signal to watch */
   const hold = c.hold || { today: four.today, signal: four.next, action: four.can };
-  /* the lead leaves out "no wallet support confirmed" when the chain's own sentence already says what the wallet does */
-  const lead = L("today_lead")(c.stage, !!c.tool && c.tool.use !== "sdk", /wallet|钱包/i.test(T(hold.today) || ""));
   /* 0.7.30: three short answers under their own headings, each from the chain's own data (data/holders.json, stage_basis): the signature
      used now, the plan with its timing, what a holder can do. A chain with nothing recorded for one says so in a few words.
      A signal of several things to watch is a short list (signal_items), not one long sentence */
   const hs = (id, h, body) => `<section class="hs" id="${id}"><h2>${esc(h)}</h2><div class="hs-b">${body}</div></section>`;
+  /* each sentence is a line of its own: easier to scan than one block */
+  const sents = (x) => (T(x) || "").match(lang === "zh" ? /[^。！？]+[。！？]*/g : /.+?(?:[.!?](?= [A-Z0-9])|$)/g) || [];
+  const lines = (x) => sents(x).map((t) => `<p>${esc(t.trim())}</p>`).join("\n");
   const why = (c.basis_parts || []).length ? basisParts(c) : `<p class="basis">${esc(T(c.basis))}${c.basis_more ? `${SEP(T(c.basis))}<a href="${href("method/")}#${c.basis_more.anchor}">${esc(T(c.basis_more.label))} →</a>` : ""}</p>`;
   const whySrc = c.basis_src && !(c.basis_parts || []).length ? `<p class="cite-src">${esc(L("answer_src")(c.stage))}${CO()}${srcLink(c.basis_src, c.basis_lbl && T(c.basis_lbl))}${dagger(c.basis_grade)}</p>` : "";
-  const next = T(hold.signal) ? `<p class="hs-n"><b>${esc(L("ha_next"))}</b>${(hold.signal_items || []).length ? `</p><ul class="hold-list">${hold.signal_items.map((x) => `<li>${esc(T(x))}</li>`).join("")}</ul>` : ` ${esc(T(hold.signal))}</p>`}` : "";
+  const next = T(hold.signal) ? `<p class="hs-n"><b>${esc(L("ha_next"))}</b>${(hold.signal_items || []).length ? `</p><ul class="hold-list">${hold.signal_items.map((x) => `<li>${esc(T(x))}</li>`).join("")}</ul>` : `</p>\n${lines(hold.signal)}`}` : "";
   /* the question a searcher types ("Is Bitcoin quantum safe?"), answered with facts only (safe_answer in build_site.py) */
-  const holder = `<div class="holder" id="holders">${hs("ha-sig", L("ha_sig")(name(c)), `<p class="hs-k">${hold.signs ? `<b>${esc(T(hold.signs))}</b>` : esc(L("ha_nosig"))}</p>\n<p>${esc(T(hold.today))}</p>`)}${hs("ha-plan", L("ha_plan")(name(c)), `${why}${whySrc}\n${c.stage < 4 ? `<p class="hs-w"><b>${esc(L("ha_when"))}</b> ${esc(hold.when ? T(hold.when) : L("ha_nodate"))}</p>` : sinceLine(c)}\n${next}`)}${hs("ha-act", L("ha_act")(name(c)), `<p><b>${esc(lead)}</b>${SEP(lead)}${esc(hold.noact ? L("ha_noact") : T(hold.action))}</p>`)}${D.sq ? hs("ha-sq", D.sq.q, D.sq.a.map((x) => `<p>${esc(x)}</p>`).join("\n")) : ""}</div>`;
+  const holder = `<div class="holder" id="holders">${hs("ha-sig", L("ha_sig")(name(c)), `<p class="hs-k">${hold.signs ? `<b>${esc(T(hold.signs))}</b>` : esc(L("ha_nosig"))}</p>\n${lines(hold.today)}`)}${hs("ha-plan", L("ha_plan")(name(c)), `${why}${whySrc}\n${c.stage < 4 ? `<p class="hs-w"><b>${esc(L("ha_when"))}</b> ${esc(hold.when ? T(hold.when) : L("ha_nodate"))}</p>` : sinceLine(c)}\n${next}`)}${hs("ha-act", L("ha_act")(name(c)), hold.noact ? `<p>${esc(L("ha_noact"))}</p>` : lines(hold.action))}${D.sq ? hs("ha-sq", D.sq.q, D.sq.a.map((x) => `<p>${esc(x)}</p>`).join("\n")) : ""}</div>`;
   const hist = (c.history || []).slice().reverse();
   const stg = (h) => h.from == null ? badge(h.to) : `${badge(h.from)}<span class="arrow" aria-hidden="true">→</span>${badge(h.to)}`;
   const histHTML = `<div class="scalebox"><table class="scale hist"><thead><tr>${L("hist_cols").map((x) => `<th scope="col">${esc(x)}</th>`).join("")}</tr></thead><tbody>${hist.map((h) => `<tr><td class="mono" data-l="${esc(L("hist_cols")[0])}">${esc(fmtDate(h.date))}</td><td data-l="${esc(L("hist_cols")[1])}"><span class="hstage">${stg(h)}</span></td><td data-l="${esc(L("hist_cols")[2])}">${esc(h.from == null ? L("hist_first")(h.version) : T(h))}</td><td data-l="${esc(L("hist_cols")[3])}">${h.url ? srcLink(h.url) : `<a href="${blob("CHANGELOG.md")}" target="_blank" rel="noopener">CHANGELOG ↗</a>`}</td></tr>`).join("")}</tbody></table></div><p class="note-small"><a href="${href("method/")}#versions">${esc(L("mv_now")(D.method))}</a></p>`;
@@ -3755,7 +3756,7 @@ function renderChain() {
   const introSrc = (c.intro_sources || []).map((u) => srcLink(u)).join(" · ");
   const bg = `<div class="card dcard kvgrid">
     ${c.intro && T(c.intro) ? kv(L("intro_label"), `${esc(T(c.intro))}${introSrc ? `<br><span class="note-small">${esc(L("source"))}${CO()}${introSrc}</span>` : ""}`) : ""}
-    ${kv(L("k_mcap"), c.rank ? esc(L("rank")(c.rank)) + `<br><span class="note-small">${esc((D.mcap_date || "").slice(0, 10) === (c.net.q || "").slice(0, 10) ? L("mcap_same") : L("mcap_src")(fmtDate(D.mcap_date)))}</span>` : "", DF.bg_rank)}
+    ${kv(L("k_mcap"), c.rank ? `<span data-live>${esc(L("rank")(c.rank))}<br><span class="note-small">${esc((D.mcap_date || "").slice(0, 10) === (c.net.q || "").slice(0, 10) ? L("mcap_same") : L("mcap_src")(fmtDate(D.mcap_date)))}</span></span>` : "", DF.bg_rank)}
     ${c.econ ? (c.econ.cons.v === "unverified" ? "" : CONS_OFF.includes(c.econ.cons.v) ? kv(L("cons_label"), `${esc(consName(c) || evDef("consensus", c.econ.cons.v))}${eSrc(c.econ.cons)}`, "") : kv(L("cons_label"), `<b>${esc(evLab("consensus", c.econ.cons.v))}</b>${consName(c) ? ` · ${esc(consName(c))}` : ""}${eSrc(c.econ.cons)}`, evDef("consensus", c.econ.cons.v)))
       + (c.econ.issue.v === "unverified" ? "" : kv(L("issue_label"), `<b>${esc(evLab("issuance", c.econ.issue.v))}</b>${eSrc(c.econ.issue)}`, evDef("issuance", c.econ.issue.v)))
       + (c.econ.burn.v === "unverified" ? "" : kv(L("burn_label"), `${esc(L("burn_kv")[c.econ.burn.v] || evLab("burn", c.econ.burn.v))}${eSrc(c.econ.burn)}`, evDef("burn", c.econ.burn.v)))
@@ -3764,7 +3765,7 @@ function renderChain() {
       + (c.econ.note ? kv(L("econ_note"), esc(T(c.econ.note))) : "")
       : (c.consensus ? kv(L("e_consensus"), esc(T(c.consensus))) : "") + kv(L("cap_label"), esc(L("cap_unver")), DF.cap)}
     ${c.supply ? kv(L("k_supply"), `${esc(T(c.supply))}<br><span class="note-small">${esc(L("source"))}${CO()}${srcLink(c.supply.source_url)}${dagger(c.supply.grade)}</span>`, DF.supply) : ""}
-    ${kv(L("d_net"), `<span class="kv-stack"><span class="dot ${b.status}" style="margin-right:7px"></span>${statusTerm(b.status, c)}<br>${blockHTML(c)}<br><span class="note-small">${esc(L("net_why"))}</span></span>`, DF.th_net)}
+    ${/* data-live: read by a machine every day; it moves without the page's content changing (scripts/page_dates.py) */ kv(L("d_net"), `<span class="kv-stack" data-live><span class="dot ${b.status}" style="margin-right:7px"></span>${statusTerm(b.status, c)}<br>${blockHTML(c)}<br><span class="note-small">${esc(L("net_why"))}</span></span>`, DF.th_net)}
     ${recentRow}
 </div>`;
   const meta = [[c.no_team ? noTeam(c) : "", newTag(c), D.wpage ? wTag() : ""].filter(Boolean).join(" "), lang === "zh" && c.zh_name ? `<span>${esc(c.name)}</span>` : "", c.formerly ? `<span>${esc(L("formerly")(c.formerly))}</span>` : "", `<span class="mono">${esc(c.ticker)}</span>`, c.rank ? `<span>${termRef(esc(L("rank")(c.rank)), "bg_rank", L("k_mcap"))}</span>` : "", `<span class="catm">${termRef(esc(L("cat")[c.category]), "cat." + c.category, L("cat_label"))}${c.category === "needs_upgrade" && c.stage === 5 ? ` · ${esc(L("cat_done"))}` : ""}</span>`,
@@ -3811,7 +3812,7 @@ function renderChain() {
 function chainNav() {
   const N = D.nav; if (!N) return "";
   const chip = (c) => `<a class="cn-c" href="${chainURL(c.id)}">${chainIcon(c, 16)}<span>${esc(L("q")(name(c)))}</span></a>`;
-  const step = (c, k, arrow) => c ? `<a class="cn-s ${k}" href="${chainURL(c.id)}" rel="${k}"><span class="note-small">${esc(L(k === "prev" ? "cn_prev" : "cn_next"))}</span><b>${arrow === "l" ? "← " : ""}${esc(L("q")(name(c)))}${arrow === "r" ? " →" : ""}</b></a>` : "<span></span>";
+  const step = (c, k, arrow) => c ? `<a class="cn-s ${k}" href="${chainURL(c.id)}" rel="${k}"><span class="note-small">${esc(L(k === "prev" ? "cn_prev" : "cn_next"))}</span><b>${arrow === "l" ? "← " : ""}${esc(L("q")(name(c)))}${arrow === "r" ? `${SEP(L("q")(name(c))).replace(" ", "\u00a0")}→` : ""}</b></a>` : "<span></span>";
   return `<nav class="cnav" aria-label="${esc(L("cn_label"))}"><div class="cn-st">${step(N.prev, "prev", "l")}${step(N.next, "next", "r")}</div>${N.rel.length ? `<div class="cn-rel"><span class="note-small">${esc(L("cn_rel"))}</span>${N.rel.map(chip).join("")}</div>` : ""}</nav>`;
 }
 /* a chain's scheme names, each linking to the scheme's card on the designers page */
@@ -6305,7 +6306,7 @@ function renderView() {
   const at = (s) => cs.filter((c) => c.stage === s);
   const groups = () => L("vw_g").map((h, s) => s).reverse().filter((s) => at(s).length).map((s) => `<section class="vw-g" aria-labelledby="vw-g${s}"><h2 id="vw-g${s}">${esc(L("vw_g")[s])} <span class="vw-n">${at(s).length}</span></h2>
       <ul class="vw-list">${at(s).sort((a, b) => a.name.localeCompare(b.name, "en")).map((c) => `<li><a href="${chainURL(c.id)}">${esc(name(c))}</a></li>`).join("")}</ul></section>`).join("");
-  if (LIST) { title = L("vw_use_h")(); def = L("vw_use_d")(at(4).length + at(5).length, D.chain_count, at(3).length, at(2).length, fmtDate(D.asof)); }
+  if (LIST) { title = L("vw_use_h")(D.chain_count); def = L("vw_use_d")(at(4).length + at(5).length, D.chain_count, at(3).length, at(2).length, fmtDate(D.asof)); }
   else if (V && k === "top") { title = L("vw_top")(use); def = L("vw_top_d"); }
   else if (V) { title = L("vw_h")(n, D.chain_count, F[k].lab(v)); def = F[k].def(v) || ""; }
   else if (pk.length) { title = L("vw_h")(n, D.chain_count, cs.map(name).join(" · ")); def = ""; }
@@ -6335,7 +6336,7 @@ function cmpTry() {
   return ex.length ? `<p class="cmp-ex">${esc(L("cmp_try"))}${lang === "zh" ? "" : " "}${ex.map((p) => `<a href="${href("compare/")}?c=${p.map((c) => c.id).join(",")}">${esc(p.map(name).join(lang === "zh" ? " 对比 " : " vs "))}</a>`).join(" · ")}</p>` : "";
 }
 /* the largest chains, each with its stage and today's answer, and a link to every pair among them (the comparison pages that are
-   indexed, build_site.py COMPARE_INDEXED): what /compare/ shows before anyone has picked a chain */
+   linked there, build_site.py COMPARE_TOP): what /compare/ shows before anyone has picked a chain */
 function cmpSummary(skip = []) {
   const all = (D.cmp_ids || []).map((id) => D.chains.find((c) => c.id === id)).filter(Boolean);
   if (all.length < 2) return "";

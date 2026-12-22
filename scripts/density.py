@@ -72,6 +72,10 @@ XPOST_LISTED = {'2127406241932558499', '2127448554340041174', '21278873392635497
 # The "who" line of a post (name, role, relation, type) is a label: the same speaker's label under several posts is not one
 # fact written twice, so those lines stay out of the repeated-phrase check. A post's summary is still compared with our own
 # text: a phrase of the usual length shared by a summary and any of our own blocks counts; one shared only between posts does not.
+# 0.7.30: a chain page opens with its answer in one sentence (p.ans), the summary of what the page then sets out, so sharing words
+# with the detail below is its job: it is left out of the phrase and long-block counts and held to its own limit instead, whatever the
+# baseline says. The signature's name (p.hs-k, "ECDSA") is a label under its heading, not a sentence.
+ANSWER_LIMIT = {'en': 125, 'zh': 65}
 STATUS_HREF = re.compile(r'/status/(\d+)')
 VOID = {'br', 'img', 'input', 'meta', 'link', 'hr', 'source', 'wbr', 'col', 'area', 'base', 'track'}
 
@@ -113,7 +117,8 @@ class Page(HTMLParser):
         if tag == 'a' and self.posts and STATUS_HREF.search(a.get('href') or '') and self.posts[-1]['id'] is None:
             self.posts[-1]['id'] = STATUS_HREF.search(a['href']).group(1)
         if tag in BLOCK:
-            self.start_block(tag, 'post' if tag == 'p' and parent_xb else 'xh' if tag == 'div' and 'xh' in classes else None)
+            self.start_block(tag, 'post' if tag == 'p' and parent_xb else 'xh' if tag == 'div' and 'xh' in classes else
+                             'answer' if tag == 'p' and 'ans' in classes else 'xh' if tag == 'p' and 'hs-k' in classes else None)
 
     def handle_endtag(self, tag):
         while self.stack:
@@ -193,14 +198,15 @@ def check_page(path, lang):
     p.feed(raw)
     p.flush()
     blocks = [t for _, t, _, _ in p.out if not is_template_row(t, lang)]
-    explain = [t for tag, t, _, kind in p.out if tag in EXPLAIN and kind != 'post']
-    ph = [(t, kind) for _, t, wm, kind in p.out if not wm and not is_template_row(t, lang) and kind != 'xh']
+    explain = [t for tag, t, _, kind in p.out if tag in EXPLAIN and kind not in ('post', 'answer')]
+    ph = [(t, kind) for _, t, wm, kind in p.out if not wm and not is_template_row(t, lang) and kind not in ('xh', 'answer')]
     phrases = repeated_phrases([t for t, _ in ph], MIN_PHRASE[lang], [k for _, k in ph])
     post_over = [x for x in p.posts if len(x['text']) > XPOST_LIMIT[lang] and x['id'] not in XPOST_LISTED]
+    post_over += [{'text': t} for _, t, _, kind in p.out if kind == 'answer' and len(t) > ANSWER_LIMIT[lang]]
     if lang == 'zh':  # 0.7.9 (12-16): a chain's Latin name in two lists of a Chinese page ("Akash Network") is a label, not a fact written twice
         phrases = [x for x in phrases if re.search(r'[\u4e00-\u9fff]', x)]
     # the "who" line of a post is a label (see the note above), so it is left out here too
-    sents = collections.Counter(s for _, t, _, kind in p.out if kind != 'xh' and not is_template_row(t, lang)
+    sents = collections.Counter(s for _, t, _, kind in p.out if kind not in ('xh', 'answer') and not is_template_row(t, lang)
                                 for s in sentences(t, lang) if len(s) >= MIN_REPEAT)
     repeated = [(s, n) for s, n in sents.items() if n > 1]
     long = sorted((t for t in explain if len(t) > LIMIT[lang]), key=len, reverse=True)
@@ -257,7 +263,7 @@ def main():
             for w, v in r['judge'].items():
                 jtotal[(lang, w)] += len(v)
             total_long += len(r['long']); total_rep += len(r['repeated'])
-            post_bad += [f'{lang} /{rel}: X post summary of {len(x["text"])} characters is over the limit {XPOST_LIMIT[lang]}: {x["text"][:80]}' for x in r['post_over']]
+            post_bad += [f'{lang} /{rel}: X post summary or answer sentence of {len(x["text"])} characters is over its limit: {x["text"][:80]}' for x in r['post_over']]
             over += bool(r['long'] or r['repeated'])
             counts[f'{lang} /{rel}'] = {'long': len(r['long']), 'repeated': len(r['repeated']), 'phrases': len(r['phrases']), **r['layout']}
             found[f'{lang} /{rel}'] = {'long': r['long'], 'repeated': [s for s, _ in r['repeated']], 'phrases': r['phrases']}
@@ -280,7 +286,7 @@ def main():
         Path(args.write_baseline).write_text(json.dumps(counts, indent=1, sort_keys=True) + '\n', encoding='utf-8')
         print(f'baseline written to {args.write_baseline}')
     if post_bad and (base is not None or args.strict):
-        print(f'FAILED: {len(post_bad)} X post summary(ies) over the hard limit (zh {XPOST_LIMIT["zh"]}, en {XPOST_LIMIT["en"]} characters); shorten them')
+        print(f'FAILED: {len(post_bad)} X post summary(ies) or answer sentence(s) over the hard limit (XPOST_LIMIT, ANSWER_LIMIT); shorten them')
         return 1
     if base is not None:
         worse = [f'{k}: {kind} {v[kind]} > {base[k][kind]}' for k, v in counts.items() if k in base

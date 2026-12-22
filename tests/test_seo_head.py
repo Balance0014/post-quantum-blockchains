@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """What search engines and AI assistants read about each page, on a site built from the real data:
 
-- descriptions: a chain page's is its stage and check date plus the start of its own "Can holders use post-quantum
-  signatures today?" answer, within the length limit, cut only between words and never past what the page says; the
+- descriptions: a chain page's opens with the page's own answer (Yes, Partly or Not yet), the day it was checked and the reason,
+  then the stage, within the length limit and in whole sentences the page itself shows (0.7.30); the
   home page's says what the site is, with the chain count, in 155 characters (80 in Chinese);
-- one date per chain page: the description's "last checked" date, the FAQPage dateModified, the sitemap lastmod and the
-  "Data checked" date in the page header are the same; the home page, its Dataset, llms.txt and llms-full.txt give the
+- one date per chain page: the description's "last checked" date, the FAQPage dateModified, the answer sentence and the
+  "Checked" date in the page header are the same (the sitemap's lastmod is the day the page's words changed: tests/test_page_dates.py); the home page, its Dataset, llms.txt and llms-full.txt give the
   data date the home page shows;
 - structured data: each object in its own script element; WebSite, Dataset and a one-question FAQPage on the home pages;
-  BreadcrumbList and a FAQPage of four questions on every chain page (the last is the searcher's own, "Is Bitcoin quantum
-  safe?", answered with facts: tests/test_search_answers.py), each question and answer written on the page itself;
+  BreadcrumbList and a FAQPage of five questions on every chain page (the first is the page's own, "Is Bitcoin (BTC) quantum
+  resistant?"; the last is "Is Bitcoin quantum safe?", answered with facts), each question and answer written on the page itself;
 - llms-full.txt lists every chain with its stage, basis, check date and page, and carries the credit.
 
 Also the description trimmer (build_site.fit_text) on small cases. Runs without network (Node renders the pages):
@@ -90,6 +90,11 @@ def header_date(page, lang):
     # the date right after the term titled "Checked" (0.7.14 renamed it from "Data checked" and dropped the "Next re-check" date)
     d = re.search(r'data-title="(?:Data checked|Checked|数据核对|最近核对)">[^<]*</span>\s*<span class="mono">([^<]+)</span>', head).group(1)
     return d if lang == 'zh' else datetime.strptime(d, '%d %b %Y').strftime('%Y-%m-%d')
+
+
+def text_after(text, start):
+    """Whether `start` is what follows the page's question (H1), its first question mark."""
+    return re.split(r'[?？]', text, maxsplit=1)[1].strip().startswith(start)
 
 
 def sentences(text):
@@ -178,19 +183,16 @@ class BuiltSite(unittest.TestCase):
             with self.subTest(chain=cid, lang=lang):
                 d = meta(page, 'description')
                 self.assertLessEqual(len(d), B.DESC_MAX[lang], d)
-                head = re.match(r'.*?(?:\(last checked \d{4}-\d{2}-\d{2}\)\.|（最近核对 \d{4}-\d{2}-\d{2}）。)', d)
-                self.assertIsNotNone(head, f'the description starts with the stage and the check date: {d}')
-                rest = d[head.end():].strip()
-                self.assertTrue(rest, f'the description carries the holders answer too: {d}')
-                # what follows the stage is the page's own question and answer, word for word, in whole sentences (12-16: it
-                # was cut in the middle of one): it ends where a sentence of the answer ends and starts where one starts
-                qa = self.faq(page)['mainEntity'][1]
-                answer = f"{qa['name']}{'' if lang == 'zh' else ' '}{qa['acceptedAnswer']['text']}"
+                # 0.7.30: the page's own answer first (the word, the day, the reason), then the stage
+                head = re.match(r'(Yes|Partly|Not yet) \(last checked (\d{4}-\d{2}-\d{2})\)\. ' if lang == 'en' else r'(能|部分能|还不能)（最近核对 (\d{4}-\d{2}-\d{2})）：', d)
+                self.assertIsNotNone(head, f'the description starts with the answer and the check date: {d}')
+                rest = re.sub(r' ?Stage \d on the 0–5 scale: [^.]+\.|阶段 \d（0–5）：[^。]+。', '', d[head.end():]).strip()
+                self.assertTrue(rest, f'the description carries the reason too: {d}')
                 self.assertRegex(rest, r'[。？！]$' if lang == 'zh' else r'[.?!]$', f'ends in the middle of a sentence: {d}')
-                self.assertIn(rest, answer, d)
-                at = answer.index(rest)
-                self.assertRegex(answer[:at], r'(^|[。？！])$' if lang == 'zh' else r'(^|[.?!] )$', f'starts in the middle of a sentence: {d}')
-                self.assertRegex(answer[at + len(rest):], r'^' if lang == 'zh' else r'^($| )', d)
+                text = shown(page)
+                self.assertTrue(text_after(text, f"{head.group(1)}{', checked' if lang == 'en' else '，'}"), f'the page does not open with the same answer: {d}')
+                for s in sentences(rest):
+                    self.assertIn(s.strip(), text, f'{d}: not on the page')
                 self.assertEqual(d, meta(page, 'og:description'))
 
     def test_home_description_says_what_the_site_is(self):
@@ -214,13 +216,12 @@ class BuiltSite(unittest.TestCase):
                     self.assertEqual(header_date(page, lang), reviewed, 'the header shows last_reviewed')
                     self.assertEqual(said, reviewed)
                     self.assertEqual(self.faq(page)['dateModified'], reviewed)
-                    self.assertEqual(self.sitemap[f'{O}{pre}chains/{cid}/'], reviewed)
+                    ans = re.search(r'<p class="ans [^"]*">(.*?)</p>', page, re.S).group(1)
+                    self.assertIn(reviewed if lang == 'zh' else B.say_date(reviewed, 'en'), shown('<main>' + ans + '</main>'))
 
     def test_home_data_and_llms_files_give_the_data_date(self):
         asof = datetime.strptime(re.search(r'data as of (\d{1,2} \w{3} \d{4})', shown(self.home['en'])).group(1), '%d %b %Y').strftime('%Y-%m-%d')
         self.assertIn(f'数据截至 {asof}', shown(self.home['zh']))
-        for pre in ('', 'zh/'):
-            self.assertEqual(self.sitemap[O + pre], asof)
         for lang in ('en', 'zh'):
             self.assertEqual(next(b for b in blocks(self.home[lang]) if b['@type'] == 'Dataset')['dateModified'], asof)
         for name in ('llms.txt', 'llms-full.txt'):
@@ -245,7 +246,7 @@ class BuiltSite(unittest.TestCase):
             self.assertEqual(types['WebSite']['inLanguage'], 'zh-Hans' if lang == 'zh' else 'en')
             self.assertIn('Dataset', types)
 
-    def test_chain_pages_have_breadcrumbs_and_four_questions_written_on_the_page(self):
+    def test_chain_pages_have_breadcrumbs_and_five_questions_written_on_the_page(self):
         for (cid, lang), page in self.pages.items():
             with self.subTest(chain=cid, lang=lang):
                 pre = 'zh/' if lang == 'zh' else ''
@@ -254,15 +255,16 @@ class BuiltSite(unittest.TestCase):
                 self.assertEqual([x['item'] for x in crumbs], [O + pre, f'{O}{pre}chains/{cid}/'])
                 self.assertEqual([x['position'] for x in crumbs], [1, 2])
                 qs = by['FAQPage']['mainEntity']
-                self.assertEqual(len(qs), 4, [q['name'] for q in qs])
+                self.assertEqual(len(qs), 5, [q['name'] for q in qs])
                 text = shown(page)
-                for i, q in enumerate(qs):
+                h1 = shown('<main>' + re.search(r'<h1[^>]*>(.*?)</h1>', page, re.S).group(1) + '</main>').strip()
+                self.assertEqual(qs[0]['name'], h1, 'the first question is the page heading')
+                for q in qs:
                     self.assertIn(q['name'], text)
-                    a = q['acceptedAnswer']['text']
-                    if i:  # "Can holders use…" and "What to watch next": one block each, word for word
-                        self.assertIn(a, text)
-                    for s in sentences(a):
-                        self.assertIn(s, text, f'{q["name"]}: not on the page: {s}')
+                    # word for word; a label that ends its line on the page ("ECDSA", "Timing") gets its full stop or colon here
+                    for s in sentences(q['acceptedAnswer']['text']):
+                        for part in [s] if s.strip() in text else re.split(r'(?<=[:：])', s):
+                            self.assertIn(part.strip().rstrip('.:。：'), text, f'{q["name"]}: not on the page: {s}')
 
     def test_llms_full_lists_every_chain(self):
         text = (self.site / 'llms-full.txt').read_text(encoding='utf-8')

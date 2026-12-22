@@ -572,7 +572,11 @@
    "en": "New keys use ML-DSA-65 by default, and since mainnet began in September 2026 there are no classical-key coins to move.",
    "zh": "新密钥默认用 ML-DSA-65；主网 2026 年 9 月才开始，没有传统密钥下的币需要迁移。"
   },
-  "stage": 5
+  "stage": 5,
+  "answer": {
+   "en": "Transfers use ML-DSA-65 by default; the SLH-DSA fallback must be set up in advance.",
+   "zh": "转账默认用 ML-DSA-65；SLH-DSA 后备方案要提前设置。"
+  }
  },
  "qtcchain": {
   "today": {
@@ -587,7 +591,11 @@
    "en": "New keys use ML-DSA-44 by default, and since the October 2026 v2 genesis there are no classical-key coins to move.",
    "zh": "新密钥默认用 ML-DSA-44；自 2026 年 10 月 v2 创世起，没有传统密钥下的币需要迁移。"
   },
-  "stage": 5
+  "stage": 5,
+  "answer": {
+   "en": "Every mainnet transfer is signed with ML-DSA-44 by default, with SLH-DSA as a fallback.",
+   "zh": "主网每笔转账默认用 ML-DSA-44 签名，SLH-DSA 作后备。"
+  }
  },
  "soqucoin": {
   "today": {
@@ -602,7 +610,11 @@
    "en": "New keys use ML-DSA-44 by default, and ECDSA has been out of transaction authorization since block 0, so there are no classical-key coins to move.",
    "zh": "新密钥默认用 ML-DSA-44；从第 0 个区块起交易授权就不用 ECDSA，没有传统密钥下的币需要迁移。"
   },
-  "stage": 5
+  "stage": 5,
+  "answer": {
+   "en": "Every mainnet transfer is signed with ML-DSA-44 by default.",
+   "zh": "主网每笔转账默认用 ML-DSA-44 签名。"
+  }
  },
  "qanplatform": {
   "today": {
@@ -617,7 +629,11 @@
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的选项，现在没有需要采取的抗量子步骤。"
   },
-  "stage": 2
+  "stage": 2,
+  "answer": {
+   "en": "Mainnet has no post-quantum option; ML-DSA-65 is documented for its testnet only.",
+   "zh": "主网没有抗量子选项；ML-DSA-65 只在测试网文档里。"
+  }
  },
  "bitcoin-cash": {
   "today": {
@@ -1400,7 +1416,11 @@
    "en": "New addresses starting with \"SQ:\" can only use ML-DSA-65, as the chain has no ECDSA account type; SPLD still on legacy EVM chain 2691 is not covered until it is migrated.",
    "zh": "以「SQ:」开头的新地址只能用 ML-DSA-65，这条链没有 ECDSA 账户类型；仍在旧 EVM 链 2691 上的 SPLD 要迁移后才算在内。"
   },
-  "stage": 5
+  "stage": 5,
+  "answer": {
+   "en": "Every address and transfer of native SPLD uses ML-DSA-65 by default.",
+   "zh": "原生 SPLD 的地址和转账默认都用 ML-DSA-65。"
+  }
  },
  "qbit": {
   "today": {
@@ -1530,7 +1550,11 @@
    "en": "Register an ML-DSA-87 key once per account to send hybrid-signed transfers; this is what chain parameters required as of 2026-11-27, and earlier history was not checked.",
    "zh": "每个账户登记一次 ML-DSA-87 密钥即可发混合签名转账；这是截至 2026-11-27 的链上参数要求，更早的历史未核实。"
   },
-  "stage": 5
+  "stage": 5,
+  "answer": {
+   "en": "Cosmos-lane transfers carry ML-DSA-87; EVM transfers can still pass on secp256k1 alone.",
+   "zh": "Cosmos 转账带 ML-DSA-87；EVM 可只用 secp256k1。"
+  }
  },
  "minima": {
   "today": {
@@ -2158,7 +2182,11 @@
    "en": "Nothing to move, as there are no classical-key coins; the recovery phrase is the only backup.",
    "zh": "没有需要迁移的币；恢复短语是唯一的备份。"
   },
-  "stage": 5
+  "stage": 5,
+  "answer": {
+   "en": "By design, transfers are authorized by hash-based zk-STARK proofs, not elliptic curves.",
+   "zh": "按设计，转账靠哈希类 zk-STARK 证明授权，不用椭圆曲线。"
+  }
  },
  "neptune-privacy": {
   "today": {
@@ -2257,7 +2285,11 @@
    "en": "Nothing to move: the wallet makes only P2QR addresses.",
    "zh": "没有需要迁移的币：钱包只生成 P2QR 地址。"
   },
-  "stage": 5
+  "stage": 5,
+  "answer": {
+   "en": "The wallet makes post-quantum addresses by default, signed with ML-DSA-87.",
+   "zh": "钱包默认生成抗量子地址，用 ML-DSA-87 签名。"
+  }
  },
  "mercatura": {
   "today": {
@@ -2272,7 +2304,11 @@
    "en": "Nothing to move, as the chain has no classical-key coins; keep the wallet file private and backed up.",
    "zh": "链上没有传统密钥下的币，不需要迁移；钱包文件要保密并备份。"
   },
-  "stage": 5
+  "stage": 5,
+  "answer": {
+   "en": "Wallets use ML-DSA-65 addresses by default.",
+   "zh": "钱包默认用 ML-DSA-65 地址。"
+  }
  },
  "asentum": {
   "today": {
@@ -2287,7 +2323,11 @@
    "en": "There is no mainnet, so there is no post-quantum step for holders to take now.",
    "zh": "尚无主网，目前持币人没有可做的抗量子操作。"
   },
-  "stage": 2
+  "stage": 2,
+  "answer": {
+   "en": "There is no mainnet yet, and the node code is not public.",
+   "zh": "主网还没上线，节点代码也没有公开。"
+  }
  },
  "retium": {
   "today": {
@@ -2302,7 +2342,11 @@
    "en": "There is no mainnet, so there is no post-quantum step for holders to take now; testnet coins have no value.",
    "zh": "尚无主网，目前持币人没有可做的抗量子操作；测试网的币没有价值。"
   },
-  "stage": 2
+  "stage": 2,
+  "answer": {
+   "en": "There is no mainnet yet; the official SDK signs with ML-DSA-44.",
+   "zh": "主网还没上线；官方 SDK 用 ML-DSA-44 签名。"
+  }
  },
  "ritual": {
   "today": {
@@ -2363,7 +2407,11 @@
    "en": "Nothing to move: PQCH has accepted only post-quantum (or keyless) outputs since its genesis, so there are no classical-key coins.",
    "zh": "没有需要迁移的币：PQCH 自创世起只接受抗量子（或无密钥）输出，没有传统密钥下的币。"
   },
-  "stage": 5
+  "stage": 5,
+  "answer": {
+   "en": "The network accepts only post-quantum P2MR outputs.",
+   "zh": "网络只接受抗量子的 P2MR 输出。"
+  }
  },
  "verona": {
   "today": {
@@ -2401,7 +2449,11 @@
    "en": "Opting in means moving coins to an ML-DSA-44 account or quantum-locking the account; coins under unlocked secp256k1 accounts stay exposed.",
    "zh": "选用方式是把币转到 ML-DSA-44 账户，或给账户加量子锁；没加锁的 secp256k1 账户里的币仍暴露。"
   },
-  "stage": 4
+  "stage": 4,
+  "answer": {
+   "en": "Accounts can opt in to an ML-DSA-44 key; secp256k1 stays the default.",
+   "zh": "账户可以自选 ML-DSA-44 密钥；默认仍是 secp256k1。"
+  }
  },
  "adi": {
   "today": {
@@ -2466,7 +2518,11 @@
    "en": "There is no mainnet coin to hold. Test units on the research network have no monetary value.",
    "zh": "没有可持有的主网币。研究网络上的测试单位没有货币价值。"
   },
-  "stage": 1
+  "stage": 1,
+  "answer": {
+   "en": "There is no mainnet; on the research network only the operator can submit transactions.",
+   "zh": "没有主网；研究网络上只有运营方能提交交易。"
+  }
  },
  "nimiq": {
   "today": {

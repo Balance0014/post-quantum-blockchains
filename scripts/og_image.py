@@ -36,7 +36,7 @@ def load():
     views = B.site_views()[4]
     top = S.majors(views)
     return {"top": [v['id'] for v in top], "can": [v['id'] for v in top if v['stage'] >= 4],
-            "half": [v['id'] for v in top if S.use_of(v) in ('nowallet', 'notool')],  # live, but no official wallet or tool: the card says so
+            "half": [v['id'] for v in top if S.use_of(v) in ('nowallet', 'notool', 'sdk')],  # live, but no official wallet or tool: the card says so
             "chains": {lang: [dict(S.mini(v, lang), ticker=v.get('ticker')) for v in top] for lang in OUT_PNG}}
 
 

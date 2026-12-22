@@ -18,6 +18,7 @@ import og_published as OGP
 import schema_check
 import listing as LST
 import answer as ANS
+import page_dates as PD
 from rank import TOP_N
 import csv
 import io
@@ -478,7 +479,7 @@ KIND_ZH = {
 
 TEXT = {
     'en': {'brand': 'Post-Quantum Blockchains', 'title_tail': '', 'other_lang': '中文', 'other_lang_label': '切换到中文', 'skip': 'Skip to content', 'gh': 'Data on GitHub', 'star': 'Star', 'star_t': 'Follow updates: star the project on GitHub', 'check': 'Find a coin…', 'menu': 'Menu', 'theme': 'Switch to light mode', 'og_locale': 'en_US',
-           'home_title': 'Which Blockchains Are Quantum-Resistant? {live} of {total} on Mainnet',
+           'home_title': 'Post-Quantum Blockchains: {total} chains rated 0 to 5, with sources',
            'home_desc': '{live} of {total} blockchains let holders use post-quantum signatures on mainnet today: {default} by default, {optin} as an opt-in. Each chain is rated 0 to 5, with sources.',
            'chain_title_watch': '{name}{sp}is pending listing: post-quantum status and what is missing',
            'og_alt': 'Post-Quantum Blockchains: {n} chains rated from stage 0 to 5, each checked against primary sources.',
@@ -508,7 +509,7 @@ TEXT = {
            'dzp_title_t': lambda n: f'{n}: NIST post-quantum signatures and the chains using them',
            'of_title_t': 'Government deadlines'},
     'zh': {'brand': '抗量子区块链进度表', 'title_tail': '', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'star': '点星', 'star_t': '在 GitHub 点星，关注更新', 'check': '查一个币…', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
-           'home_title': '哪些区块链抗量子？{total} 条链中 {live} 条主网可用抗量子签名',
+           'home_title': '抗量子区块链进度表：{total} 条链走到哪一步，逐条附出处',
            'home_desc': '{total} 条区块链中，{live} 条已能在主网用抗量子签名：{default} 条默认使用，{optin} 条可选。每条按阶段 0 到 5 评定，逐条附出处。',
            'chain_title_watch': '{name}{sp}待收录：抗量子进展和缺的材料',
            'og_alt': '抗量子区块链进度表：{n} 条链按阶段 0 到 5 评定，每条都对照出处核对。',
@@ -1193,8 +1194,8 @@ def meta_description(desc, lang, rel, asof):
 
 def chain_date(v):
     """The one date a chain page is dated by: "Data checked" in its header, the day a person last checked its claims against
-    their sources (last_reviewed in data/chains.json). Its search description, its structured data (dateModified), its
-    sitemap entry and its share card all give this date."""
+    their sources (last_reviewed in data/chains.json). Its search description, its structured data (dateModified) and its
+    share card all give this date."""
     return v['reviewed']
 
 
@@ -1205,7 +1206,7 @@ def chain_desc(v, lang, card):
     zh, s, a = lang == 'zh', v['stage'], page_answer(v, lang)
     # a chain at stage 0 may have said it is looking into this (2026-12-16): what it lacks is a public plan
     name = STAGE_NAMES[lang][s] if s else '还没有公开计划' if zh else 'No public plan'
-    out = (f"{a['w']}（最近核对 {a['d']}）：{a['r']}阶段 {s}（0–5）：{name}。" if zh else f"{a['w']} (last checked {a['d']}). {a['r']} Stage {s} of 5: {name}.")
+    out = (f"{a['w']}（最近核对 {a['d']}）：{a['r']}阶段 {s}（0–5）：{name}。" if zh else f"{a['w']} (last checked {a['d']}). {a['r']} Stage {s} on the 0–5 scale: {name}.")
     if len(out) > DESC_MAX[lang]:
         out = out[:out.rindex('阶段 ' if zh else ' Stage ')]
     lo, room = META_RANGE[lang][0], DESC_MAX[lang] - len(out) - (not zh)
@@ -1227,6 +1228,10 @@ def chain_card(app_html, where):
     for h, body in re.findall(r'<section class="hs"[^>]*><h2>(.*?)</h2><div class="hs-b">(.*?)</div></section>', app_html, re.S):
         body = re.sub(r'<p class="(?:cite-src|since-line)[^"]*">.*?</p>', '', body, flags=re.S)
         body = re.sub(r'<a class="bp-src"[^>]*>.*?</a>', '', body, flags=re.S)  # a basis in parts (0.7.4) has a ↗ source link after each part
+        # a label ends a line on the page; read as one text it needs its mark: "ECDSA." and "Timing: no date on record"
+        stop, colon = ('。', '：') if re.search(r'[\u4e00-\u9fff]', shown_text(h)) else ('.', ': ')
+        body = re.sub(r'(<p class="hs-k">)(.*?)</p>', lambda m: m.group(1) + m.group(2) + stop + '</p>', body, flags=re.S)
+        body = re.sub(r'(<p class="hs-[wn]"><b>[^<]*)</b>\s*', lambda m: m.group(1) + colon + '</b>', body)
         rows.append((shown_text(h), '\n'.join(x for x in (shown_text(b) for b in re.findall(r'<(?:p|li)\b[^>]*>(.*?)</(?:p|li)>', body, re.S)) if x)))
     if not (q and ans and len(rows) >= 3):
         sys.exit(f'/{where}: the rendered page has no question (h1), answer sentence (p.ans) and three short answers (section.hs in '
@@ -1815,15 +1820,15 @@ def llms_answers(views, head, asof, base, lang):
              (f'数据核对于 {asof}。每个回答都在所链接的页面上，附出处。' if zh else f'Data checked {asof}. Each answer is on the linked page, with its source.'), '']
     lines.append(f'- {hq}{"" if zh else " "}{flat(ha, lang)} [{"全部链" if zh else "All chains"}]({o}) · [{"进度清单" if zh else "Status list"}]({o}view/)')
     for v in two:
-        q, a = safe_answer(v, name(v), lang)
-        lines.append(f'- {q}{"" if zh else " "}{flat(a, lang)} ' + (f'[{name(v)}]({o}chains/{v["id"]}/)，核对于 {v["reviewed"]}' if zh else f'[{name(v)}]({o}chains/{v["id"]}/), checked {v["reviewed"]}'))
+        a = page_answer(v, lang)
+        lines.append(f'- {a["q"]}{"" if zh else " "}{a["w"]}{"。" if zh else ". "}{a["r"]} ' + (f'[{name(v)}]({o}chains/{v["id"]}/)，核对于 {v["reviewed"]}' if zh else f'[{name(v)}]({o}chains/{v["id"]}/), checked {v["reviewed"]}'))
     if zh:
         lines.append(f'- 哪些区块链今天就能用抗量子签名？{len(views)} 条链里，{use} 条主网上持币人今天就能用（{n[5]} 条默认使用，{n[4]} 条需要自己选用）；'
-                     f'{n[3]} 条只在测试网上，{n[2]} 条只有提案，{n[1]} 条只有研究，{n[0]} 条暂无公开进展。按持币人今天能做什么分组，不是排行。[进度清单]({o}view/)')
+                     f'{n[3]} 条只在测试网上，{n[2]} 条只有提案，{n[1]} 条只有研究，{n[0]} 条暂无公开进展。按持币人今天能做什么分组，不是排行。[抗量子币和区块链名单]({o}quantum-resistant-blockchains/)')
     else:
         lines.append(f'- Which blockchains can use post-quantum signatures today? Of {len(views)} chains, {use} let holders use them on mainnet today '
                      f'({n[5]} by default, {n[4]} as an opt-in); {n[3]} are on a public testnet only, {n[2]} have a proposal, {n[1]} are at research and {n[0]} have nothing public. '
-                     f'Grouped by what a holder can do, not a ranking. [Status list]({o}view/)')
+                     f'Grouped by what a holder can do, not a ranking. [The list]({o}quantum-resistant-blockchains/)')
     a, b = two
     lines.append(f'- ' + (f'{name(a)}和{name(b)}对比？{name(a)}处于阶段 {a["stage"]}（{STAGE_NAMES["zh"][a["stage"]]}），{name(b)}处于阶段 {b["stage"]}（{STAGE_NAMES["zh"][b["stage"]]}）。[{name(a)} 对比 {name(b)}]({o}compare/{a["id"]}-vs-{b["id"]}/)'
                  if zh else f'How do {name(a)} and {name(b)} compare? {name(a)} is at stage {a["stage"]} ({STAGE_NAMES["en"][a["stage"]]}) and {name(b)} at stage {b["stage"]} ({STAGE_NAMES["en"][b["stage"]]}). '
@@ -2669,7 +2674,7 @@ def headline(views, checked):
 
 
 MONTHS = ('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')
-COMPARE_INDEXED = 6  # comparison pages are indexed for the pairs among this many largest chains; the rest are made to be shared
+COMPARE_TOP = 6  # /compare/ lists this many of the largest chains, with a link to each pair among them
 
 
 def say_date(d, lang):
@@ -2716,7 +2721,7 @@ def home_answer(views, head, asof, lang):
                 '；'.join(f'{nm(x)}在阶段 {x["stage"]}（{label(x["stage"])}）' for x in big) + '。')
         lines = [f'还在用传统签名的 {top} 条主流链里，{k} 条的主网能用抗量子签名：', names] if names else [f'还在用传统签名的 {top} 条主流链里，还没有一条的主网能用抗量子签名。']
         lines += [f'全部 {n} 条链里共 {use} 条：{d} 条默认，{o} 条自选。']
-        return '哪些区块链抗量子？', lines + [tail, {'small': f'数据截至 {asof}。'}]
+        return '今天有多少条链能用抗量子签名？', lines + [tail, {'small': f'数据截至 {asof}。'}]
     tail = (f'{nm(big[0])} and {nm(big[1])}: stage {st} ({label(st)}), nothing live on mainnet.' if same else
             '; '.join(f'{nm(x)}: stage {x["stage"]} ({label(x["stage"])})' for x in big) + '.')
     # 0.7.24 (设计走查 P0-2): the answer opens with the hero's own figure (k of the top major chains) and gives the all-chains count
@@ -2724,7 +2729,7 @@ def home_answer(views, head, asof, lang):
     lines = [f'Of the {top} major chains still on classical signatures, {k} {"offers" if k == 1 else "offer"} post-quantum signatures on mainnet:', names] if names else \
             [f'None of the {top} major chains still on classical signatures offers post-quantum signatures on mainnet.']
     lines += [f'Counting all {n} chains, {use} {"does" if use == 1 else "do"}: {d} by default, {o} opt-in.']
-    return 'Which blockchains are quantum-resistant?', lines + [tail, {'small': f'Data as of {say_date(asof, lang)}.'}]
+    return 'How many blockchains use post-quantum signatures today?', lines + [tail, {'small': f'Data as of {say_date(asof, lang)}.'}]
 
 
 LINE_MAX = {'en': 90, 'zh': 40}  # the longest visible explanation line (scripts/density.py), so every line of an answer fits it
@@ -2832,7 +2837,9 @@ def answer_pages(views, head, asof, gov=None):
     y, m = int(asof[:4]), int(asof[5:7])
     month = {'en': f'{MONTHS[m - 1]} {y}', 'zh': f'{y} 年 {m} 月'}
     stage_l = lambda s: {'en': f'stage {s}, {STAGE_NAMES["en"][s]}', 'zh': f'阶段 {s}（{STAGE_NAMES["zh"][s]}）'}
-    src_basis = lambda v: [{'href': chain_u(v), 'text': {'en': 'chain page', 'zh': '链页面'}}] + \
+    # a link to a chain page says what is behind it: the question that page answers
+    chain_l = lambda v: {'href': chain_u(v), 'text': {lang: ANS.question(dict(v, ticker=''), lang) for lang in ('en', 'zh')}}
+    src_basis = lambda v: [chain_l(v)] + \
         ([{'href': v['basis_src'], 'text': {'en': 'source', 'zh': '出处'}}] if v.get('basis_src') else [])
     total, use, dflt, optin = len(views), head['use'], head['default'], head['optin']
     major = sorted((v for v in views if is_major(v)), key=lambda v: v['rank'])
@@ -2851,13 +2858,17 @@ def answer_pages(views, head, asof, gov=None):
         if v['since']:
             text = {'en': f"{n['en']} ({v['ticker']}), on mainnet since {say_date(v['since']['date'], 'en')}: {a['en']}",
                     'zh': f"{n['zh']}（{v['ticker']}），{v['since']['date']} 起在主网：{a.get('zh') or a['en']}"}
-            src = [{'href': chain_u(v), 'text': {'en': 'chain page', 'zh': '链页面'}}, {'href': v['since']['source_url'], 'text': {'en': 'source', 'zh': '出处'}}]
+            src = [chain_l(v), {'href': v['since']['source_url'], 'text': {'en': 'source', 'zh': '出处'}}]
         else:
             text = {'en': f"{n['en']} ({v['ticker']}): {a['en']}; mainnet start date not sourced yet", 'zh': f"{n['zh']}（{v['ticker']}）：{a.get('zh') or a['en']}；主网起始日期还没有出处"}
             src = src_basis(v)
+        if v['stage'] == 5 and ANS.of_view(v) != 'yes':  # the default signature, but the chain page's answer is not a plain Yes: its reason goes with it
+            text = {'en': f"{text['en']}. {v['hold']['answer']['en']}", 'zh': f"{text['zh']}。{v['hold']['answer']['zh']}"}
         return {'text': text, 'src': src}
     by_name = lambda vs: sorted(vs, key=lambda v: (v['name'].lower(), v['id']))
     d5, d4 = by_name(v for v in views if v['stage'] == 5), by_name(v for v in views if v['stage'] == 4)
+    # 0.7.30: the opt-in chains as their own pages answer: with a wallet or command a holder can use, or on mainnet with none confirmed
+    d4_use, d4_no = [v for v in d4 if ANS.of_view(v) == 'partly'], [v for v in d4 if ANS.of_view(v) != 'partly']
     top10 = sorted((v for v in views if v['rank'] is not None), key=lambda v: v['rank'])[:10]
     mu = {lang: join([nm(v)[lang] for v in major_use], lang) for lang in ('en', 'zh')}
     same_big = len(big) == 2 and big[0]['stage'] == big[1]['stage']
@@ -2868,8 +2879,8 @@ def answer_pages(views, head, asof, gov=None):
     pages.append({
         'slug': 'quantum-resistant-blockchains', 'group': 'research', 'foot': 'data', 'menu': False, 'checked': checked_note,
         'nav': {'en': 'Quantum-resistant blockchains: the list', 'zh': '抗量子区块链名单'},
-        'title': {'en': f"Which cryptocurrencies are quantum-resistant? List of {use} blockchains ({month['en']})",
-                  'zh': f"抗量子区块链有哪些？{use} 条链的名单（{month['zh']}）"},
+        'title': {'en': f"Which cryptocurrencies are quantum resistant? The list ({ANS.month(asof, 'en')})",
+                  'zh': f"抗量子币和区块链有哪些？名单（{month['zh']}）"},
         'desc': {'en': f'The {use} blockchains where holders can use post-quantum signatures on mainnet today, each with its scheme, start date and primary source.',
                  'zh': f'主网今天就能用抗量子签名的 {use} 条区块链，每条写明方案、起始日期和原始出处。'},
         'lede': {'en': f"As of {say_date(asof, 'en')}, {use} of the {total} blockchains we track let holders use post-quantum (quantum-resistant) signatures on mainnet: "
@@ -2882,12 +2893,14 @@ def answer_pages(views, head, asof, gov=None):
         'sections': [
             {'id': 'default', 'h': {'en': f'Post-quantum signatures by default on mainnet: {len(d5)} chains', 'zh': f'主网默认使用抗量子签名：{len(d5)} 条'},
              'body': [{'list': [live_item(v) for v in d5]}]},
-            {'id': 'opt-in', 'h': {'en': f'Post-quantum signatures as an opt-in on mainnet: {len(d4)} chains', 'zh': f'主网可以自选抗量子签名：{len(d4)} 条'},
-             'body': [{'list': [live_item(v) for v in d4]}]},
+            *([{'id': 'opt-in', 'h': {'en': f'Opt-in on mainnet, with a wallet or command holders can use: {len(d4_use)} chains', 'zh': f'主网可以自选，持币人有钱包或命令可用：{len(d4_use)} 条'},
+                'body': [{'list': [live_item(v) for v in d4_use]}]}] if d4_use else []),
+            *([{'id': 'no-wallet', 'h': {'en': f'On mainnet, but no wallet or command for holders confirmed: {len(d4_no)} chains', 'zh': f'主网已接受，但还没核实到持币人能用的钱包或命令：{len(d4_no)} 条'},
+                'body': [{'list': [live_item(v) for v in d4_no]}]}] if d4_no else []),
             {'id': 'largest', 'h': {'en': 'Where the 10 largest coins stand', 'zh': '市值前 10 的链走到哪一步'},
              'body': [{'list': [{'text': {'en': f"{v['name']} (#{v['rank']}): stage {v['stage']} · {STAGE_NAMES['en'][v['stage']]}", 'zh': f"{nm(v)['zh']}（市值第 {v['rank']}）：阶段 {v['stage']} · {STAGE_NAMES['zh'][v['stage']]}"},
                                  'src': src_basis(v)} for v in top10]}]},
-            {'id': 'how', 'h': {'en': 'What counts as quantum-resistant here', 'zh': '这里怎样才算抗量子'},
+            {'id': 'how', 'h': {'en': 'What counts as quantum resistant here', 'zh': '这里怎样才算抗量子'},
              'body': [{'p': {'en': 'A chain is listed above when holders can sign with a post-quantum scheme on its mainnet today (stage 4 or 5), shown by a primary source: code, a release, chain data or a merged proposal.',
                              'zh': '持币人今天能在主网上用抗量子方案签名（阶段 4 或 5），并且有原始出处证明（代码、发布版本、链上数据或已合并的提案），才列在上面。'}},
                       {'p': not_rating},
@@ -2895,7 +2908,7 @@ def answer_pages(views, head, asof, gov=None):
                                  {'href': site + 'method/#stages', 'text': {'en': 'How stages are set', 'zh': '阶段怎么定'}},
                                  {'href': site + 'data/chains.csv', 'text': {'en': 'Download the data (CSV)', 'zh': '下载数据（CSV）'}}]}]},
         ],
-        'qa': {'q': {'en': 'Which cryptocurrencies are quantum-resistant?', 'zh': '抗量子区块链有哪些？'}, 'ids': [v['id'] for v in d5 + d4]},
+        'qa': {'q': {'en': 'Which cryptocurrencies are quantum resistant?', 'zh': '抗量子币和区块链有哪些？'}, 'ids': [v['id'] for v in d5 + d4]},
         'sf': {'n': total, 'u': use, 'd': dflt, 'o': optin}, 'sf_ids': [v['id'] for v in sorted(d5 + d4, key=lambda v: (v['rank'] or 9999, v['name']))],
     })
 
@@ -2959,7 +2972,7 @@ def answer_pages(views, head, asof, gov=None):
         elif st == 'plan' and any(is_ml(r) and r['role'] == 'verify' for r in rs):
             text = {'en': text['en'] + '. On mainnet, ML-DSA signatures are only verified (by contracts or for other chains); accounts do not sign with them.',
                     'zh': text['zh'] + '。主网上只验证 ML-DSA 签名（合约或其他链的签名），账户本身不用它签名。'}
-        src = [{'href': chain_u(v), 'text': {'en': 'chain page', 'zh': '链页面'}}]
+        src = [chain_l(v)]
         if pick and pick[0].get('source'):
             src.append({'href': pick[0]['source'], 'text': {'en': 'source', 'zh': '出处'}})
         return {'text': text, 'src': src}
@@ -3006,7 +3019,7 @@ def answer_pages(views, head, asof, gov=None):
     # (0.7.27 acceptance) figure · who · when, not "figure (who, when)": a publisher's own brackets would sit inside ours
     exp_item = lambda v: {'text': {'en': ' · '.join(x for x in (f"{v['name']}: {v['expo']['figure']}", v['expo'].get('publisher'), v['expo'].get('date') and say_date(v['expo']['date'], 'en')) if x),
                                    'zh': ' · '.join(x for x in (f"{nm(v)['zh']}：{v['expo'].get('figure_zh') or v['expo']['figure']}", v['expo'].get('publisher_zh') or v['expo'].get('publisher'), v['expo'].get('date')) if x)},
-                          'src': [{'href': chain_u(v), 'text': {'en': 'chain page', 'zh': '链页面'}}, {'href': v['expo']['source_url'], 'text': {'en': 'source', 'zh': '出处'}}]}
+                          'src': [chain_l(v), {'href': v['expo']['source_url'], 'text': {'en': 'source', 'zh': '出处'}}]}
     pages.append({
         'slug': 'quantum-threat', 'group': 'research', 'foot': 'data', 'menu': False, 'checked': checked_note,
         'nav': {'en': 'What a quantum computer threatens', 'zh': '量子计算机威胁的是什么'},
@@ -3033,7 +3046,7 @@ def answer_pages(views, head, asof, gov=None):
                       {'links': [{'href': site + 'official/', 'text': {'en': 'Every government deadline', 'zh': '全部政府期限'}}]}]},
             {'id': 'what-to-do', 'h': {'en': 'What a holder can do today', 'zh': '持币人今天能做什么'},
              'body': [{'list': [{'en': f'On the {use} chains at stage 4 or 5: use the post-quantum signature; each chain page says how.', 'zh': f'阶段 4、5 的 {use} 条链：换用抗量子签名，每条链的页面写着怎么做。'},
-                                *([{'text': {'en': f"On Bitcoin: {can['en']}", 'zh': f"比特币：{can['zh']}"}, 'src': [{'href': chain_u(btc), 'text': {'en': 'Bitcoin page', 'zh': '比特币页面'}}]}] if can else []),
+                                *([{'text': {'en': f"On Bitcoin: {can['en']}", 'zh': f"比特币：{can['zh']}"}, 'src': [chain_l(btc)]}] if can else []),
                                 {'en': 'On the other chains: there is no post-quantum step to take yet; their pages show each dated step.', 'zh': '其他链：还没有可做的抗量子步骤；链页面按日期列出每一步进展。'}]},
                       {'p': not_rating},
                       {'links': [{'href': site + 'quantum-resistant-blockchains/', 'text': {'en': f'The {use} chains with post-quantum signatures', 'zh': f'能用抗量子签名的 {use} 条链'}},
@@ -3109,14 +3122,17 @@ def prerender(datas):
 # 0.7.5: pages that are many near-copies (one per filter value, one per pair of chains) are for sharing, not for search
 # engines: noindex, and left out of the sitemap. The general /view/ page repeats the home table. 0.7.14: so are the version
 # archive pages /v/<version>/ (11,000 px each, no question a searcher asks; /verify/ is the one way to them, the addresses keep working)
-NOINDEX = re.compile(r'^(view/.|v/.|compare/[a-z0-9-]+-vs-[a-z0-9-]+/$)')  # not /view/ itself (the list page, 12-16) nor the indexed pairs: see indexed()
+# 0.7.30: also every page about one designer and every comparison of two chains: near-copies that took the crawl from the chain pages.
+# They keep their addresses, content and links; their index pages (/designers/, /compare/) stay in search. The rule is the kind of
+# page, never a count, so a designer or a pair added later follows it
+NOINDEX = re.compile(r'^(view/.|v/.|compare/.|designers/.)')
+# /view/ groups the same chains as the list page, which owns the question: it points search engines there and stays out of the sitemap
+CANONICAL = {'view/': 'quantum-resistant-blockchains/'}
 
 
-def indexed_pairs(views):
-    """The comparison pages search engines get: every pair among the COMPARE_INDEXED largest chains (the pairs people search for,
-    each with its own title and intro). The other pairs, among the 20 largest, are made to be shared."""
-    ids = [v['id'] for v in S.top20(views)][:COMPARE_INDEXED]
-    return {f'compare/{a}-vs-{b}/' for a, b in itertools.combinations(ids, 2)}
+def in_search(d, rel):
+    """Whether search engines are offered this page: in the sitemap and without a noindex tag (d: the page's data)."""
+    return not (d.get('wpage') or NOINDEX.match(rel) or rel in CANONICAL)
 # 0.7.5: the marker pages the owner counts in Cloudflare Web Analytics (requirement §5): images made, arrivals from X and Telegram
 # 专页 12-10: every way a thing leaves the site counts, by what it is (a maker style, a ready news image, or a page shared from
 # its menu) and how it left: /_/made/<style>/<kind>/
@@ -3281,8 +3297,8 @@ def main():
                 'months': [r[:7] for r in att['months'] if r[5]] + [r[:7] for r in att['months'][-1:] if not r[5]],
                 'end': att['last7']['to']} if att else None
         pages.append((lang, 'make/', dict(common, page='make', chains=list(cv.values()), watch=[{k: h[k] for k in WATCH_KEYS if k in h} for h in (home_view(v, lang) for v in watch)], flash=flash, gov=gov, **({'attc': attc} if attc else {})), ('给你的币做一张抗量子进度图' if lang == 'zh' else "Make a share image of your coin's post-quantum progress"), '', None))  # C22: a title with a reason to click
-        # /compare/ lists the largest chains with a link to each pair among them (the pairs that are indexed, COMPARE_INDEXED)
-        cmp_ids = [v['id'] for v in S.top20(views)][:COMPARE_INDEXED]
+        # /compare/ lists the largest chains with a link to each pair among them (COMPARE_TOP)
+        cmp_ids = [v['id'] for v in S.top20(views)][:COMPARE_TOP]
         pages.append((lang, 'compare/', dict(common, page='compare', chains=list(cv.values()), cmp_ids=cmp_ids), '', '', None))
         for a, b in itertools.combinations([v['id'] for v in S.top20(views)], 2):
             pages.append((lang, f'compare/{a}-vs-{b}/', dict(common, page='compare', chains=[cv[a], cv[b]], pick=[a, b]), '', '', None))
@@ -3572,7 +3588,6 @@ def main():
         c = d['chains'][0]
         return c['zh_name'] if lang == 'zh' and c['zh_name'] else c['name']
 
-    pairs_in = indexed_pairs(views)
     zh_errors = []
     for (lang, rel, d, title, desc, ld), r in zip(pages, rendered):
         t = TEXT[lang]
@@ -3604,7 +3619,7 @@ def main():
                for x in (ld if isinstance(ld, list) else [ld] if ld else [])]
         fill = {
             'html_lang': 'zh-Hans' if lang == 'zh' else 'en', 'title': esc(title), 'meta_description': esc(meta_description(desc, lang, rel, asof)),
-            'canonical': ORIGIN + path_for(lang, rel), 'url_en': ORIGIN + path_for('en', rel), 'url_zh': ORIGIN + path_for('zh', rel),
+            'canonical': ORIGIN + path_for(lang, CANONICAL.get(rel, rel)), 'url_en': ORIGIN + path_for('en', CANONICAL.get(rel, rel)), 'url_zh': ORIGIN + path_for('zh', CANONICAL.get(rel, rel)), 'og_url': ORIGIN + path_for(lang, rel),
             'brand': esc(t['brand']), 'bn_w': ' bn-w' if lang == 'en' else '', 'og_locale': t['og_locale'], 'base': base, 'v': version, 'home': path_for(lang, ''),
             'alt': d['alt'], 'alt_lang': 'zh-Hans' if other == 'zh' else 'en', 'other_lang': t['other_lang'],
             'other_lang_label': t['other_lang_label'], 'skip': esc(t['skip']), 'repo': REPO, 'gh': esc(t['gh']), 'star': esc(t['star']), 'star_t': esc(t['star_t']), 'check': esc(t['check']), 'gh_cls': ' gh-home' if rel == '' else '', 'menu': esc(t['menu']),
@@ -3626,7 +3641,7 @@ def main():
         css = (f'<style>{crit}</style><link rel="preload" href="{sheet}" as="style" onload="this.onload=null;this.rel=\'stylesheet\'" onerror="pqE(\'css\',this.href)">'
                f'<noscript><link rel="stylesheet" href="{sheet}"></noscript>')
         page = page.replace('\x00css\x00', css)
-        if d.get('wpage') or (NOINDEX.match(rel) and rel not in pairs_in):
+        if d.get('wpage') or NOINDEX.match(rel):
             page = page.replace('<meta name="description"', '<meta name="robots" content="noindex, follow"><meta name="description"', 1)
         page = add_csp(page, args.analytics)
         dest = out / ('zh' if lang == 'zh' else '') / rel / 'index.html'
@@ -3805,20 +3820,18 @@ def main():
     nf404 = out / '404.html'
     nf404.write_text(add_csp(nf404.read_text(encoding='utf-8'), args.analytics), encoding='utf-8')
 
-    # sitemap with language alternates. Each page's lastmod is the date the page shows: a chain page its "Data checked" date
-    # (chain_date, as its description and structured data), an issue its date, the attention page its last day, and the home
-    # page and every other page the data date ("Data as of")
-    urls = []
-    lastmod = {f"chains/{v['id']}/": chain_date(v) for v in views} | {f"changes/{c['slug']}/": c['date'] for c in changes}
-    if att:
-        lastmod['attention/'] = att['end']
+    # sitemap with language alternates. Each page's lastmod is the day its own words last changed (0.7.30, scripts/page_dates.py):
+    # the day recorded in data/page-dates.json, so a rebuild, a release or new block heights move no date. A page whose change is
+    # not recorded yet (scripts/page_dates.py --check, in the checks, says so) gives the data date
+    urls, ledger = [], PD.load()
     for lang, rel, d, *_ in pages:
-        if d.get('wpage') or (NOINDEX.match(rel) and rel not in pairs_in):
+        if not in_search(d, rel):
             continue
+        page = path_for(lang, rel)[len(base):]
         alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{ORIGIN + path_for(l, rel)}"/>'
                        for l, h in (('en', 'en'), ('zh', 'zh-Hans'), ('en', 'x-default')))  # as each page's own head says
         urls.append(
-            f'<url><loc>{ORIGIN + path_for(lang, rel)}</loc><lastmod>{lastmod.get(rel, asof)}</lastmod>{alts}</url>')
+            f'<url><loc>{ORIGIN + path_for(lang, rel)}</loc><lastmod>{PD.lastmod(page, (out / page / "index.html").read_text(encoding="utf-8"), ledger, asof)}</lastmod>{alts}</url>')
     # sitemap.xml stays a plain urlset (the index at balance0014.github.io/sitemap.xml points to it, and an index cannot hold an index).
     # 0.7.25: the designers pages are in it too (0.7.18 had put them in a sitemap-designers.xml that no robots.txt or index named, so
     # crawlers never found them although the top menu links them)

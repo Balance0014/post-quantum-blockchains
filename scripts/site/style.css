@@ -2774,7 +2774,7 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 .holder .hs{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:4px var(--sp-4);align-items:start;padding-top:var(--sp-3)}
 .holder .hs + .hs{border-top:1px solid var(--line)}
 .holder .hs h2{font-size:var(--t-base);line-height:1.4}
-.hs-b{display:grid;gap:6px;color:var(--ink-2);font-size:15px;line-height:1.6;min-width:0;overflow-wrap:anywhere}
+.hs-b{display:grid;gap:8px;color:var(--ink-2);font-size:15px;line-height:1.6;min-width:0;overflow-wrap:anywhere}
 .hs-b p,.hs-b ul{margin:0}
 .hs-b b{color:var(--ink)}
 @media (min-width:641px){.hs-b{font-size:16px}}

@@ -81,6 +81,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
         const o = PQSay.of({ t: 'chain', c: mini(c) }), h = PQSay.plain(o.h), u = c.card.u;
         if (u === 'nowallet' && !/official wallet|官方钱包/.test(h)) bad.push(`${c.id}: the headline leaves out the wallet: ${h}`);
         if (u === 'notool' && !/official tool|官方工具/.test(h)) bad.push(`${c.id}: the headline leaves out the tool: ${h}`);
+        if (u === 'sdk' && !/developers|开发/.test(h)) bad.push(`${c.id}: the headline leaves out who the tool is for: ${h}`);
         if (c.stage < 4 && o.tone !== 'no') bad.push(`${c.id}: not orange`);
         if (c.stage >= 4 && o.tone !== 'yes') bad.push(`${c.id}: not green`);
         if (o.fig.at !== c.stage) bad.push(`${c.id}: stands on step ${o.fig.at}, stage ${c.stage}`);

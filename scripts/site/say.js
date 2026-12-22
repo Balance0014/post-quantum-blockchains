@@ -27,7 +27,7 @@ const PQSay = (() => {
   const ROUNDS = () => isZh() ? ["第 1 轮", "第 2 轮", "第 3 轮", "成标准"] : ["Round 1", "Round 2", "Round 3", "Chosen"];
   /* a chain by what its holders can do (share.py use_of): can = today with an official tool or by default; half = the
      network takes the signatures but no official wallet or tool is known */
-  const can = (c) => c.u === "default" || c.u === "switch", half = (c) => c.u === "nowallet" || c.u === "notool";
+  const can = (c) => c.u === "default" || c.u === "switch", half = (c) => ["nowallet", "notool", "sdk"].includes(c.u);
   const stairs = (c) => ({ k: "stairs", at: c.s, id: c.id });
   const date = (d) => isZh() ? `${+d.slice(5, 7)} 月 ${+d.slice(8, 10)} 日` : `${+d.slice(8, 10)} ${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][+d.slice(5, 7) - 1]}`;
 
@@ -64,6 +64,8 @@ const PQSay = (() => {
       h = who(`${n} 的网络已经支持抗量子签名，但官方钱包还不支持。`, `${n}'s network accepts quantum-resistant signatures, but its official wallet doesn't support them yet.`); e = seeTodo;
     } else if (c.u === "notool") {
       h = who(`${n} 的网络已经支持抗量子签名，但还没查到能用它的官方钱包或工具。`, `${n}'s network accepts quantum-resistant signatures, but we found no official wallet or tool for them yet.`); e = seeTodo;
+    } else if (c.u === "sdk") {
+      h = who(`${n} 的网络已经支持抗量子签名，但查到的官方工具只有开发工具包。`, `${n}'s network accepts quantum-resistant signatures, but we found only a developer tool for them.`); e = seeTodo;
     } else if (c.u === "test") {
       h = who(`${n} 的抗量子签名已经在测试网上跑，真币还用不上。`, `Quantum-resistant signatures are running on ${n}'s testnet, but not yet for real coins.`); e = z("看看离上线还差什么。", "See what is left before launch.");
     } else if (c.u === "pre") {
@@ -80,7 +82,7 @@ const PQSay = (() => {
     /* a chain whose page shows the exposed addresses: what that means, and the question the page answers */
     /* only what the page says (A14, A24): no "first at risk" line; a count of the largest accounts only (Ethereum's) does not ask a holder "are yours among them" */
     if (c.x && c.x.b && c.u !== "default") { m = [c.v || x]; e = c.x.top ? z("看看这个数是怎么算出来的。", "See how the figure was worked out.") : z("你的在不在里面？看看哪些地址已经公开。", "Are yours among them? See which addresses are exposed."); }
-    const fr = freshOf(c.nw), ms = m.filter(Boolean), hn = fr && hw && c.u !== "nowallet" && c.u !== "notool" ? z(`${T || n} 持有者：${fr}`, `Holding ${T || n}? ${fr}`) : "";
+    const fr = freshOf(c.nw), ms = m.filter(Boolean), hn = fr && hw && !half(c) ? z(`${T || n} 持有者：${fr}`, `Holding ${T || n}? ${fr}`) : "";
     /* the news: as line 2 where it fits beside the hook, else as the hook itself ("Holding X? On 17 December, ...") with the value lines
        after it (not where the hook is the limit a holder must know: no official wallet or tool); where it fits in neither way it is left out
        (n: the news line, hn: the news as the hook) */
@@ -97,6 +99,8 @@ const PQSay = (() => {
       t: z(`${n}的网络已经支持抗量子签名，但官方钱包还不支持。`, `${n}'s network accepts quantum-resistant signatures, but its official wallet does not support them yet.`), q: z("现在还能怎么用：", "What holders can do for now:") }),
     notool: (n) => ({ tone: "yes", warn: true, h: z("抗量子签名能用了\n[但没查到官方工具]", "Quantum-resistant\nsignatures work,\n[but we found no\nofficial tool]"), sub: z("要自己开启，不是默认", "They are not the default"),
       t: z(`${n}的网络已经支持抗量子签名，但还没查到能用它的官方钱包或工具。`, `${n}'s network accepts quantum-resistant signatures, but we found no official wallet or tool for them yet.`), q: z("现在做到哪一步了：", "Where it stands now:") }),
+    sdk: (n) => ({ tone: "yes", warn: true, h: z("抗量子签名能用了\n[官方工具只有开发包]", "Quantum-resistant\nsignatures work,\n[official tool for\ndevelopers only]"), sub: z("要自己开启，不是默认", "They are not the default"),
+      t: z(`${n}的网络已经支持抗量子签名，但查到的官方工具只有开发工具包。`, `${n}'s network accepts quantum-resistant signatures, but we found only a developer tool for them.`), q: z("现在做到哪一步了：", "Where it stands now:") }),
     test: (n) => ({ tone: "no", h: z("抗量子签名\n[还在测试]", "[Only in testing:]\nquantum-resistant\nsignatures"), sub: z("真币今天还用不上", "Real coins can't use them yet"),
       t: z(`${n}的抗量子签名还只在测试网上，真币今天用不上。`, `${n} has quantum-resistant signatures on a testnet only. Real coins can't use them yet.`), q: z("离上线还差什么：", "What is left before they go live:") }),
     pre: (n) => ({ tone: "no", h: z("[主网还没上线]\n抗量子签名用不上", "[Mainnet\nnot launched yet]"), sub: z("现在还没有真币可用", "Nothing for real coins to use yet"),
@@ -123,7 +127,7 @@ const PQSay = (() => {
   /* ---------- several chains ---------- */
   /* what each chain of a comparison has done, grouped, furthest behind first: "比特币和以太坊还在提案，Solana 还在研究" */
   const DID = (u, s, k) => ({ default: z("默认就用", k > 1 ? "use them by default" : "uses them by default"), switch: z("已经能用了", "can use them today"), nowallet: z("能用，但官方钱包不支持", k > 1 ? "have them, but not in the official wallet" : "has them, but not in the official wallet"),
-    notool: z("能用，但没查到官方工具", k > 1 ? "have them, but we found no official tool" : "has them, but we found no official tool"), test: z("还在测试", k > 1 ? "are still testing" : "is still testing"), pre: z("主网还没上线", k > 1 ? "have not launched" : "has not launched") })[u]
+    notool: z("能用，但没查到官方工具", k > 1 ? "have them, but we found no official tool" : "has them, but we found no official tool"), sdk: z("能用，但官方工具只有开发包", k > 1 ? "have them, but the official tool is for developers" : "has them, but the official tool is for developers"), test: z("还在测试", k > 1 ? "are still testing" : "is still testing"), pre: z("主网还没上线", k > 1 ? "have not launched" : "has not launched") })[u]
     || [z(k > 1 ? "都还没有计划" : "还没有计划", k > 1 ? "have no public plan" : "has no public plan"), z(k > 1 ? "都还在研究" : "还在研究", k > 1 ? "are still studying them" : "is still studying them"), z(k > 1 ? "都还在提案" : "还在提案", k > 1 ? "are at the proposal step" : "is at the proposal step")][s];
   function did(cs) {
     const g = []; for (const c of cs) { const k = CHAIN[c.u] && c.u !== "low" ? c.u : "s" + c.s, e = g.find((x) => x.k === k); e ? e.cs.push(c) : g.push({ k, cs: [c] }); }

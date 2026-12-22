@@ -20,7 +20,7 @@ import share as S  # noqa: E402
 
 SAY = (ROOT / 'scripts/site/say.js').read_text(encoding='utf-8')
 JARGON = re.compile(r'\bstages? ?\d|opt[- ]?in\b|mainnet default|\bsafe|\bsecur|阶段|主网可选|主网默认|原生抗量子|安全', re.I)
-USES = [('low', 0), ('low', 1), ('low', 2), ('test', 3), ('nowallet', 4), ('notool', 4), ('switch', 4), ('default', 5), ('pre', 2)]
+USES = [('low', 0), ('low', 1), ('low', 2), ('test', 3), ('nowallet', 4), ('notool', 4), ('sdk', 4), ('switch', 4), ('default', 5), ('pre', 2)]
 fails = []
 
 
@@ -86,7 +86,7 @@ for lang in ('en', 'zh'):
     # a limit the data records is in the headline and in the first line of the text; colours say what holders can do
     for f, o in zip(facts, say(lang, facts[:len(minis) + len(made)])):
         c, first = f['c'], o['post'].split('\n')[0]
-        need = {'nowallet': r'official wallet|官方钱包', 'notool': r'official tool|官方工具|official wallet or tool'}.get(c['u'])
+        need = {'nowallet': r'official wallet|官方钱包', 'notool': r'official tool|官方工具|official wallet or tool', 'sdk': r'developer|官方工具.*开发'}.get(c['u'])
         if need:
             check(re.search(need, o['plain']) and re.search(need + '|官方钱包或工具', first), f'{lang} {c["id"]}: the limit is missing: {o["plain"]} / {first}')
         check(o['tone'] == ('yes' if c['s'] >= 4 else 'no'), f'{lang} {c["id"]}: colour {o["tone"]} at {c["s"]}')
