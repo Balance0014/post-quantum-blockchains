@@ -151,6 +151,10 @@ def timeline_errors(c):
             out.append(f'{cid}: latest_step date {ls.get("date")} is not the newest milestone date {[m["date"] for m in dated if sort_day(m["date"])==top][0]}')
         if ls.get('is_check_date'):
             out.append(f'{cid}: latest_step is a milestone, not a check date')
+        # 0.7.29: latest_step.news is a copy of its row's news (the download and the home lead read the copy, the timeline the row);
+        # a row corrected without its copy left six chains saying two things, so the copy must equal the news of a row of that date
+        if ls.get('news') and ls['news'] not in [m.get('news') for m in dated if m['date']==ls.get('date')]:
+            out.append(f'{cid}: latest_step.news differs from the news of its {ls.get("date")} row; copy the row\'s news into latest_step')
     elif ls.get('date'):
         last=max([k.get('date') or '' for k in c.get('checks') or []] or [''])
         if not (ls.get('is_check_date') is True and ls['date']==last):

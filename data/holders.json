@@ -189,8 +189,8 @@
  },
  "zcash": {
   "today": {
-   "en": "The protocol allows it since NU8, and it depends on the wallet: Zkool 6.40.1 lists receiving and spending post-quantum coins, and Zodl for Android 3.23.0 adds post-quantum transparent addresses; Zodl's public iOS code does not mention them.",
-   "zh": "NU8 之后协议已支持，能不能用看钱包：Zkool 6.40.1 的发布说明列出可收、可花抗量子币；安卓版 Zodl 3.23.0 加入了抗量子透明地址，Zodl 公开的 iOS 代码没有提到。"
+   "en": "The protocol allows it since NU8, and it depends on the wallet: Zkool 6.40.1 lists receiving and spending post-quantum coins, and Zodl for Android 3.23.0 adds post-quantum transparent addresses; we could not confirm Zodl for iPhone yet.",
+   "zh": "NU8 之后协议已支持，能不能用看钱包：Zkool 6.40.1 的发布说明列出可收、可花抗量子币；安卓版 Zodl 3.23.0 加入了抗量子透明地址，iPhone 版 Zodl 还没能核实。"
   },
   "signal": {
    "en": "Watch for the Bonsai audit report, for more wallets offering these addresses, and for post-quantum shielded payments.",
@@ -603,8 +603,8 @@
    "zh": "Soqucoin 主网每笔转账默认用 ML-DSA-44 签名。"
   },
   "signal": {
-   "en": "It is already at stage 5; release 2.7.0 (18 Dec 2026) switches on witness version 6 rules at mainnet block 131,000.",
-   "zh": "已是阶段 5；2.7.0 版（2026-12-18 发布）将在主网第 131,000 个区块启用 witness version 6 规则。"
+   "en": "It is already at stage 5; release 2.7.0 (18 Dec 2026) turns on new payment rules at mainnet block 131,000.",
+   "zh": "已是阶段 5；2.7.0 版（2026-12-18 发布）从主网第 131,000 个区块起启用新的支付规则。"
   },
   "action": {
    "en": "New keys use ML-DSA-44 by default, and ECDSA has been out of transaction authorization since block 0, so there are no classical-key coins to move.",
@@ -1830,12 +1830,12 @@
  },
  "sei": {
   "today": {
-   "en": "Not yet: SIP-5 is Final, but its validator code is still in open pull requests and there is no account code.",
-   "zh": "目前不能：SIP-5 已定为终稿，但验证者代码还在未合并的 PR 中，账户部分还没有代码。"
+   "en": "Not yet: SIP-5 is Final, but none of its code is merged.",
+   "zh": "目前不能：SIP-5 已定为终稿，但代码都还没合并。"
   },
   "signal": {
-   "en": "Watch for the SIP-5 pull requests to be merged and released in sei-chain, and for ML-DSA-44 account code.",
-   "zh": "关注 SIP-5 的 PR 是否合并并进入 sei-chain 正式版本，以及 ML-DSA-44 账户代码。"
+   "en": "Watch for the SIP-5 pull requests to be merged and released, and for account code.",
+   "zh": "关注 SIP-5 的 PR 合并和发版，以及账户代码。"
   },
   "action": {
    "en": "There is no post-quantum step to take now; SIP-5 is Final, but none of its code is merged or live.",

@@ -173,6 +173,12 @@
   "zh": "可以生成抗量子地址并把币转过去，默认地址仍是普通的。",
   "src": "hold.today"
  },
+ "raqcoin": {
+  "stage": 5,
+  "en": "New keys default to settings that have no public analysis yet.",
+  "zh": "新密钥默认用的设置还没有公开分析。",
+  "src": "hold.today"
+ },
  "solana": {
   "stage": 1,
   "en": "A proposal for quantum-resistant signers was merged as an early idea on 17 December. The mainnet target is February 2027.",
@@ -217,7 +223,7 @@
  },
  "verona": {
   "stage": 4,
-  "en": "Accounts can use a quantum-resistant key. Ordinary is the default; Ledger supports only that.",
+  "en": "Accounts can use a quantum-resistant key. Ordinary keys stay the default, and Ledger supports only those.",
   "zh": "升级后账户可以用抗量子密钥，普通密钥仍是默认；Ledger 硬件钱包目前只支持普通密钥。",
   "src": "hold.today, hold.signal"
  },

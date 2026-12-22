@@ -53,7 +53,11 @@ const PQSay = (() => {
     let h, e, m = [c.v];
     const seeTodo = z("看看你要做什么。", "See what you need to do."), seeLeft = z("看看它还差哪几步。", "See what it still has to do.");
     if (c.u === "default") {
-      if (native) {
+      if (native && c.bk) { /* 0.7.29: the genesis set has a published break (share.py bk): say so, never "quantum-resistant since its first block" */
+        h = who(`${n}从第一个区块起用的签名设置，${c.bk} 年被普通计算机攻破，旧密钥仍然有效。`, `${n}'s signature settings from its first block were broken by an ordinary computer in ${c.bk}, and old keys still work.`);
+        m = [c.v];
+        e = z("看看它和别的链差在哪。", "See how it compares.");
+      } else if (native) {
         h = who(rl ? `${n}从现在这条网络启动起，就用抗量子签名。` : `${n}从第一个区块起就用抗量子签名。`, rl ? `${n} has signed with quantum-resistant keys since its current network started.` : `${n} has signed with quantum-resistant keys since its first block.`);
         m = [up && up.nat ? z(`我们收录的链里，只有 ${up.nat} 条从一开始就用。`, `Only ${up.nat} of the chains we track have had them from the start.`) : "", c.v];
         e = z("看看它和别的链差在哪。", "See how it compares.");
@@ -117,6 +121,7 @@ const PQSay = (() => {
     : z(`${x.b}的公钥已经公开在链上${x.p ? `，占已发行的 ${x.p}` : ""}。`, `${x.b} already have public keys exposed on chain${x.p ? `, ${x.p} of the supply issued` : ""}. `);
   function chain(c, up) {
     const n = nm(c), o = (CHAIN[c.u] || CHAIN.low)(n, c.s), low = !CHAIN[c.u] || c.u === "low";
+    if (c.bk && c.g === "native") o.t = z(`${n}从第一个区块起用的签名设置，${c.bk} 年被普通计算机攻破，旧密钥仍然有效。`, `${n}'s signature settings from its first block were broken by an ordinary computer in ${c.bk}, and old keys still work.`);
     if (low && c.x) { o.sub = expoSub(c.x); o.q = expoT(c.x) + z("升级走到哪了：", "How far the upgrade is:"); }
     /* the picture says who it is for before the plain line under its headline (the standard's hook): "Holding ZEC? Real coins can't use them yet."; the plain line alone is the fallback where it does not fit */
     const T = tick(c), sub = o.sub;

@@ -37,6 +37,19 @@ def check(date, nothing=True):
             'source_url': 'https://example.org/c', 'nothing_found': nothing}
 
 
+class LatestNewsIsTheRowsNews(unittest.TestCase):
+    """0.7.29: latest_step.news repeats the news of its row word for word; a row corrected without its copy fails."""
+    def test_copy_equal_to_the_row_passes_and_a_stale_copy_fails(self):
+        n = {'en': 'X launched a quantum-resistant mainnet.', 'zh': 'X 的抗量子主网上线。'}
+        c = chain([ms('2026-01-01', news=dict(n))], '2026-01-01')
+        c['latest_step']['news'] = dict(n)
+        self.assertFalse([e for e in V.timeline_errors(c) if 'latest_step.news' in e])
+        c['milestones'][0]['news']['en'] = 'X launched its first quantum-resistant mainnet.'
+        self.assertTrue([e for e in V.timeline_errors(c) if 'latest_step.news' in e])
+        c['latest_step'].pop('news')
+        self.assertFalse([e for e in V.timeline_errors(c) if 'latest_step.news' in e])
+
+
 class VersionOnly(unittest.TestCase):
     """0.7.3: a row that is only a version release is not a timeline event."""
     def test_release_rows_fail(self):

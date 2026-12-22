@@ -269,6 +269,11 @@ def post_of(v, lang, asof):
         c['k'] = v['ticker']
     if (v.get('since') or {}).get('basis') == 'relaunch':
         c['rl'] = 1
+    # 0.7.29: a chain whose genesis signature set has a published break (Raqcoin) is never called quantum-resistant "since its first
+    # block"; bk is the year of the break, and the share text says the old keys still work
+    bk = next((r for r in v.get('sig_sets') or [] if r.get('role') == 'legacy' and r.get('break') and r.get('since_tag') == 'genesis'), None)
+    if bk:
+        c['bk'] = int(bk['break']['date'][:4])
     ln = line_of(v, lang)
     if ln:
         c['v'] = ln
