@@ -3315,7 +3315,7 @@ def main():
               'dateModified': asof,  # the data date its citations give, as on the home page
               'distribution': [{'@type': 'DataDownload', 'encodingFormat': enc, 'contentUrl': ORIGIN + base + 'data/' + f}
                                for f, enc in (('chains.csv', 'text/csv'), ('chains.json', 'application/json'))]}
-        pages.append((lang, 'data/', dict(common, page='data', chains=[], pick=pick, origin=ORIGIN, bw=[embed_widths(st) for st in range(6)]), t['data_title'], t['data_desc'], ld))
+        pages.append((lang, 'data/', dict(common, page='data', chains=[], pick=pick, watch_n=len(watch), origin=ORIGIN, bw=[embed_widths(st) for st in range(6)]), t['data_title'], t['data_desc'], ld))
         # the words the chain picker on /x/ searches besides the name: ticker, other spellings, pinyin (only for chains with posts)
         xwords = {v['id']: [w for w in [v.get('ticker'), *(v.get('aliases') or []), *(v.get('pinyin') or [])] if w] for v in views if any(t['chain'] == v['id'] for t in xposts)}
         pages.append((lang, 'x/', dict(common, page='x', chains=[], names=names, xs=xs, xwords=xwords,
