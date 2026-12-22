@@ -142,8 +142,11 @@ for v in views:
     if S.FIG_PCT.match((v.get('expo') or {}).get('figure') or ''):
         check(not S.card_of(v, 'en', '2026-12-22')['expo'], f'{v["id"]}: a share with no amount reached the card')
 # nothing about today's data is written into the words: no chain's name
+# (0.7.32: the address check's two entries are left out: Bitcoin and Ethereum are what that page can read, not a state of theirs)
+TOOL = SAY[SAY.index('"quantum-address-check": () =>'):SAY.index('    listing: () =>')]
+check(TOOL.count('\n') < 14, 'say.js: more than the address check is left out of the chain-name rule')
 for v in views:
-    if len(v['name']) > 3 and re.search(rf'(?<![\w-]){re.escape(v["name"])}(?![\w-])', re.sub(r'/\*.*?\*/', '', SAY, flags=re.S)):
+    if len(v['name']) > 3 and re.search(rf'(?<![\w-]){re.escape(v["name"])}(?![\w-])', re.sub(r'/\*.*?\*/', '', SAY.replace(TOOL, ''), flags=re.S)):
         check(v['name'] in ('Falcon',), f'say.js names {v["name"]}')
 src = (ROOT / 'scripts/build_site.py').read_text(encoding='utf-8')
 site = ROOT / '_site' / 'view'
