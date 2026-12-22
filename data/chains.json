@@ -15698,8 +15698,8 @@
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "algo": {
-    "en": "Account level (opt-in): ML-DSA-65 and original Falcon-512/1024. Validator level (live): block and finality signatures use ML-DSA-44. Classical Sr25519/Ed25519 stay the default for accounts.",
-    "zh": "账户层（可选）：ML-DSA-65 和原版 Falcon-512/1024。验证者层（已上线）：区块与终局投票签名用 ML-DSA-44。账户默认仍是 Sr25519/Ed25519。"
+    "en": "Account level (opt-in): ML-DSA-65 and original Falcon-512/1024. Validator level: block and finality signatures use ML-DSA-44, per the project's docs; the block signature is also read by us. Classical Sr25519/Ed25519 stay the default for accounts.",
+    "zh": "账户层（可选）：ML-DSA-65 和原版 Falcon-512/1024。验证者层：据项目文档，区块与终局投票签名用 ML-DSA-44；其中区块签名我们已读到。账户默认仍是 Sr25519/Ed25519。"
    },
    "algo_chips": [
     "fips204",
@@ -15737,8 +15737,8 @@
     }
    },
    "stage_basis": {
-    "en": "Since runtime 488, holders can opt in to ML-DSA-65 or Falcon accounts on mainnet, while Sr25519 and Ed25519 stay the default; validators already sign blocks with ML-DSA-44.",
-    "zh": "自运行时版本 488 起，持币人可以在主网上选用 ML-DSA-65 或 Falcon 账户，默认仍是 Sr25519 和 Ed25519；验证者已用 ML-DSA-44 签区块。"
+    "en": "Since runtime 488, holders can opt in to ML-DSA-65 or Falcon accounts on mainnet; classical keys stay the default. Validators sign blocks with ML-DSA-44, per the project's docs.",
+    "zh": "自运行时版本 488 起，持币人可以在主网上选用 ML-DSA-65 或 Falcon 账户，默认仍是传统密钥；据项目文档，验证者用 ML-DSA-44 签区块。"
    },
    "pq_mainnet_since": {
     "date": "2026-11-11",
@@ -15866,12 +15866,13 @@
      "name": "The post-quantum guide in the subtensor repository (PR #3505, merged 2026-12-18) states that since 17 December 2026 the nodes that produce and finalize Bittensor blocks sign them with ML-DSA-44. Wallets stay classical by default; an emergency brake and `btcli wallet migrate --zk` are the fallback.",
      "zh": "subtensor 代码库里的抗量子指南（PR #3505，2026-12-18 合并）写明：自 2026-12-17 起，Bittensor 出块和最终确认的节点用 ML-DSA-44 签名区块。钱包默认仍是传统签名；紧急刹车和 `btcli wallet migrate --zk` 是后备。",
      "status": {
-      "en": "Stated in the project's docs; block signatures not read by us",
-      "zh": "项目文档所述；区块签名未经我们读取"
+      "en": "Stated in the project's docs; we read the signature on block 9,780,475 (22 Dec 2026); finality votes not read by us",
+      "zh": "项目文档写明；我们读到第 9,780,475 个区块（2026-12-22）的签名；终局投票没有读"
      },
      "source_url": "https://github.com/RaoFoundation/subtensor/pull/3505",
      "extra_sources": [
-      "https://github.com/RaoFoundation/subtensor/blob/main/docs/guides/post-quantum.mdx"
+      "https://github.com/RaoFoundation/subtensor/blob/main/docs/guides/post-quantum.mdx",
+      "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9780475"
      ],
      "verified": true,
      "news": {
@@ -15992,7 +15993,8 @@
     "Mainnet RPC state_getRuntimeVersion (spec 497) and state_getStorage AdminUtils.HashedAccountsEnabled (0x01)",
     "Releases list: v488 (2026-11-05) notes",
     "opentensor/btcli releases (latest listed v9.23.1, 2026-06-25, predates the feature; wallet CLI version that ships it not checked)",
-    "2026-12-16: RaoFoundation/subtensor releases v498 to v507 and pull requests #3389, #3391 and #3397 (merged); mainnet read over the public RPC at block 9,735,000: runtime node-subtensor v507, calls bind_with_commitment and bind_with_ec_signature present, EcFrozen unset, no entries in PqKeys.PqKeyOf or PqKeys.PqCommitmentOf; the consensus-key switch for 17 Dec is in no repository text we read"
+    "2026-12-16: RaoFoundation/subtensor releases v498 to v507 and pull requests #3389, #3391 and #3397 (merged); mainnet read over the public RPC at block 9,735,000: runtime node-subtensor v507, calls bind_with_commitment and bind_with_ec_signature present, EcFrozen unset, no entries in PqKeys.PqKeyOf or PqKeys.PqCommitmentOf; the consensus-key switch for 17 Dec is in no repository text we read",
+    "2026-12-22: chain_getBlock on the public node (entrypoint-finney.opentensor.ai), finalized block 9,780,475 (0xe7f17cba3d42fc50bad0526145cd0c22c6da1ff3c2ffb9eaa127d0c4beebb6f2): its aura seal carries scheme tag 2 (MlDsa44 in primitives/pq-consensus) and a 2,420-byte signature. The signature itself was not verified, and no finality justification was returned"
    ],
    "sources": [
     "https://github.com/RaoFoundation/subtensor/pull/3220",

@@ -934,6 +934,31 @@ def done_step_errors(chains,holders,lines,today):
                         if mer: out.append(f'{where}: says pull request #{n} is not merged, but the {mer[-1]["date"]} row records the merge: {t[:110]}')
     return out
 
+# 0.7.30: a scheme or parameter set that only milestones we have not read or confirmed name (Bittensor's ML-DSA-44 block signatures:
+# the project's docs) is attributed wherever a sentence about now names it, never stated flatly
+UNREAD=re.compile(r'not (?:yet )?(?:read|confirmed|verified) by us|could not (?:confirm|read|verify)|^Announced; not confirmed',re.I)
+SAID={'en':re.compile(r"\b(?:docs?|documentation|document(?:s|ed)|says?|states?|stated|reports?|reported|per|according|announced|scheduled|approved|confirm(?:ed)?|voted?|ships)\b",re.I),
+      'zh':re.compile(r'文档|称|据|声明|宣布|排期|排在|投票|核实|确认|提供')}
+PARAM=re.compile(r'(?:ML-DSA|SLH-DSA|Falcon|FN-DSA|ML-KEM)-[A-Z0-9]+(?:-[0-9a-z]+)*')
+def unread_claim_errors(chains,holders,today):
+    """A sentence about now that states flatly what only an unread or unconfirmed milestone says."""
+    out=[]
+    for c in chains:
+        read_,unread=set(),set()
+        for m in past_rows(c,today):
+            t=' '.join(str(m.get(k) or '') for k in ('name','zh'))
+            (unread if UNREAD.search((m.get('status') or {}).get('en') or '') else read_).update(PARAM.findall(t))
+        only=unread-read_
+        if not only: continue
+        h=holders.get(c['id']) or {}; four=c.get('four') or {}
+        for where,x in [('chains.json '+k,c.get(k)) for k in ('stage_basis','algo','holder_can_use_today')]+[('chains.json four.'+k,four.get(k)) for k in ('today','can')]+[('holders.json '+k,h.get(k)) for k in ('answer','signs','today','action')]:
+            for lang in ('en','zh'):
+                for clause in re.split(r'[;；。]|\.\s',((x or {}).get(lang) or '') if isinstance(x,dict) else ''):
+                    hit=[p for p in PARAM.findall(clause) if p in only]
+                    if hit and not SAID[lang].search(clause):
+                        out.append(f"{where} {c['id']}.{lang}: states {hit[0]} flatly, but its milestone says we have not read or confirmed it; name who says so: {clause.strip()[:110]}")
+    return out
+
 PROP=re.compile(r'\b(SIP|BEP|EIP|BIP|NEP|CIP|ZIP|HIP|LIP|TIP|MIP|FIP|SIMD|ACP|XLS|KIP|AIP)[- ]?(\d+)\b')
 STATUS_EN=re.compile(r'\b(Draft|Final|Review|Last Call|Living|Stagnant|Withdrawn|Accepted|Implemented|Activated)\b')
 STATUS_ZH={'草案':'Draft','终稿':'Final','审阅中':'Review'}
@@ -1131,6 +1156,8 @@ def validate():
     today=__import__('datetime').datetime.now(__import__('datetime').timezone.utc).strftime('%Y-%m-%d')
     bad=done_step_errors(read('chains.json')['chains'],read('holders.json'),read('share-lines.json'),today)
     require(not bad,'A sentence about now promises a step the timeline records as done (0.7.29):\n'+'\n'.join('  '+x for x in bad))
+    bad=unread_claim_errors(read('chains.json')['chains'],read('holders.json'),today)
+    require(not bad,'A flat statement about something its own milestone says we have not read or confirmed (0.7.30):\n'+'\n'.join('  '+x for x in bad))
     bad=proposal_status_errors(read('chains.json')['chains'],read('holders.json'),read('share-lines.json'),today)
     require(not bad,'Draft or Final for a proposal differs from its latest timeline row (0.7.29):\n'+'\n'.join('  '+x for x in bad))
     bad=review_data_errors(read('chains.json')['chains'],read('stage-history.json'),[('holders.json',read('holders.json'))])

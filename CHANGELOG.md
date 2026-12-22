@@ -17,6 +17,7 @@ Each release opens with a short summary; the details follow.
 - Neural Engine Byte is added as pending listing at stage 4: holders can opt in to post-quantum locks on mainnet; the mainnet is younger than 90 days.
 - Canton (stage 1, unchanged): the validators' vote of 18 December is recorded. It approved the MainNet upgrade that enables ML-DSA-65 for 19 December. Canton Network says it is live (its own post, quoted by The Block); we have no reading from the network yet, and the page says so instead of "not deployed".
 - Every chain names the signature its ordinary accounts use today, with a source. For X Layer, Plasma, Gnosis and Kite the page says it is inferred: the chain is EVM-compatible and Ethereum's client signs with ECDSA.
+- Bittensor: the line on validators' ML-DSA-44 block signatures names its source, the project's docs, and the block we read. A new check stops a flat statement about something its own milestone says we have not read or confirmed.
 - Starknet and Zcash: the first line follows the wallets. Starknet's Bramble wallet offers it, unaudited, and its own documentation says it is not for mainnet funds yet; Zcash's Zodl for Android has it since 3.23.0.
 - The patrol's merged-code search skips repositories hosted outside GitHub.
 - The daily proposal search also watches dogecoin/dips, 18 other official proposal repositories of listed chains and three wallet repositories.

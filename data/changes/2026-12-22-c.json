@@ -182,6 +182,20 @@
      "zh": "现为 2026-12-19。"
     }
    ]
+  },
+  {
+   "chain": "bittensor",
+   "short": {
+    "en": "Block signatures: who says so, and what we read",
+    "zh": "区块签名：写明谁说的、我们读到什么"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The line on validators' ML-DSA-44 block signatures now names its source, the project's docs, and our own reading of one block (9,780,475). We did not read finality votes.",
+     "zh": "验证者用 ML-DSA-44 签区块这一句，现在写明出自项目文档，并写明我们读到的一个区块（9,780,475）。终局投票没有读。"
+    }
+   ]
   }
  ]
 }

@@ -74,6 +74,17 @@ class ProposalStatus(unittest.TestCase):
         self.assertEqual(V.row_status(row('2026-12-14', 'proposal', 'BEPs pull request #743 updates BEP-736; BEP-713 is open.', 'Merged')), {})
 
 
+class UnreadClaims(unittest.TestCase):
+    ROWS = [row('2026-11-11', 'mainnet', 'Mainnet allows ML-DSA-65 accounts.', 'Live on mainnet'),
+            row('2026-12-17', 'mainnet', 'The docs state that validators sign blocks with ML-DSA-44.', "Stated in the project's docs; not read by us")]
+
+    def test_a_flat_statement_needs_who_says_so(self):
+        flat = chain(self.ROWS, stage_basis={'en': 'Holders can opt in to ML-DSA-65; validators already sign blocks with ML-DSA-44.', 'zh': '持币人可选 ML-DSA-65；验证者已用 ML-DSA-44 签区块。'})
+        self.assertEqual(len(V.unread_claim_errors([flat], {}, '2026-12-22')), 2, 'both languages; ML-DSA-65 has a row we read')
+        said = chain(self.ROWS, stage_basis={'en': "Validators sign blocks with ML-DSA-44, per the project's docs.", 'zh': '据项目文档，验证者用 ML-DSA-44 签区块。'})
+        self.assertEqual(V.unread_claim_errors([said], {}, '2026-12-22'), [])
+
+
 class RealData(unittest.TestCase):
     def test_the_data_passes_both_checks(self):
         r = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf-8'))
@@ -81,6 +92,7 @@ class RealData(unittest.TestCase):
         today = __import__('datetime').datetime.now(__import__('datetime').timezone.utc).strftime('%Y-%m-%d')
         self.assertEqual(V.done_step_errors(ch, h, s, today), [])
         self.assertEqual(V.proposal_status_errors(ch, h, s, today), [])
+        self.assertEqual(V.unread_claim_errors(ch, h, today), [])
 
 
 if __name__ == '__main__':
