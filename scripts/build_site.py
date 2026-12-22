@@ -2653,6 +2653,14 @@ def safe_answer(v, nm, lang):
     return (f'Is {nm} quantum safe?' if len(nm) < 19 else f'{nm}: is it quantum safe?'), lines + ['A record of what is live, not a security rating.']
 
 
+def home_card(lines):
+    """0.7.28 (老板 12-21: the home answer card was too dense): the card says the conclusion only, the sentence and the row of
+    the major chains' names that it introduces; the all-chains count is the hero's, and Bitcoin, Ethereum and the date are on the
+    list page the card links to. llms.txt keeps the whole answer (llms_answers)."""
+    k = next((i for i, x in enumerate(lines) if isinstance(x, list)), 0)
+    return lines[:k + 1]
+
+
 def home_faq_ld(q, a, asof, url, lang):
     return {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'zh-Hans' if lang == 'zh' else 'en', 'url': url, 'dateModified': asof,
             'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}}]}
@@ -3143,6 +3151,7 @@ def main():
                             'pages': [dict({'slug': d['slug'], 'group': d['group'], 'foot': d.get('foot', ''), 'nav': page_text(d['nav'], lang)}, **({'menu': False} if d.get('menu') is False else {})) for d in tpages]}, 'econ_vocab': econ_vocab,
                   'gloss': [{'t': x['term'][lang], 'd': x['def'][lang], 'm': x['match'][lang]} for x in gloss]}
         hq, ha = home_answer(views, head, asof, lang)
+        ha = home_card(ha)  # the page shows the conclusion alone, and its FAQPage says the same words
         home_faq = home_faq_ld(hq, flat(ha, lang), asof, ORIGIN + path_for(lang, ''), lang)
         home = dict(common, tokens=tokens, tokr=[r[1 if lang == 'zh' else 0] for r in tok_reasons], page='home', ans={'q': hq, 'a': ha}, xs=xs, head=head, recent3=[e for e in recent if not e['np']], att7=att and dict(att['last7'], spark=att['spark']), chains=[home_view(v, lang) for v in views], watch=[{k: h[k] for k in WATCH_KEYS if k in h} for h in (home_view(v, lang) for v in watch)])
         home['recent3'] = one_per_chain(home['recent3'])

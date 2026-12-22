@@ -417,8 +417,7 @@ const UI = {
         vw_use_h: () => "Which blockchains can use post-quantum signatures today?",
     vw_use_d: (use, N, t3, p2, d) => `As of ${d}, ${use} of ${N} chains offer post-quantum signatures on mainnet. A to Z within each group; not a ranking.`,
     vw_g: ["Nothing public yet", "Research only", "A proposal only, nothing live", "Public testnet only, nothing on mainnet yet", "Holders can opt in to post-quantum signatures on mainnet", "Post-quantum signatures are the default on mainnet"],
-    ans_go: "Which can be used today, which only have a proposal", ans_more: "Related answers",
-    ans_sz: "Compare public key and signature sizes of the schemes",
+    ans_go: "Which can be used today, which only have a proposal", ans_more: "Related answers", ans_full: "Full list",
     cmp_pair: (a, b) => `${a} vs ${b}: post-quantum signatures side by side`,
     cmp_pair_d: (a, b) => `${name(a)} (stage ${a.stage}, ${stageName(a.stage)}) and ${name(b)} (stage ${b.stage}, ${stageName(b.stage)}) side by side: whether holders can use post-quantum signatures today, and the scheme.`,
     cmp_sum_h: () => `More of the largest chains`, cmp_pairs: "All pairs of the largest chains",
@@ -800,8 +799,7 @@ const UI = {
         vw_use_h: () => "哪些区块链今天就能用抗量子签名？",
     vw_use_d: (use, N, t3, p2, d) => `截至 ${d}，收录的 ${N} 条链里，${use} 条主网提供抗量子签名。组内按名称 A 到 Z 排，不是排行。`,
     vw_g: ["暂无公开进展", "只有研究", "只有提案，还没有上线", "只在公共测试网上，主网还没有", "主网上持币人可以选用抗量子签名", "主网默认使用抗量子签名"],
-    ans_go: "哪些今天能用，哪些还只有提案", ans_more: "相关问答",
-    ans_sz: "比较各方案的公钥和签名大小",
+    ans_go: "哪些今天能用，哪些还只有提案", ans_more: "相关问答", ans_full: "完整名单",
     cmp_pair: (a, b) => `${a}${/[\x00-\x7f]$/.test(a) ? " " : ""}对比${/^[\x00-\x7f]/.test(b) ? " " : ""}${b}：抗量子签名各走到哪一步`,
     cmp_pair_d: (a, b) => `${name(a)}（阶段 ${a.stage}，${stageName(a.stage)}）和${/^[\x00-\x7f]/.test(name(b)) ? " " : ""}${name(b)}（阶段 ${b.stage}，${stageName(b.stage)}）并排：持币人今天能不能用抗量子签名，用的什么方案。`,
     cmp_sum_h: () => `更多市值最大的链`, cmp_pairs: "最大几条链的两两对比",
@@ -1431,8 +1429,10 @@ const ICON_SEARCH = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden
 const ICON_GO = `<svg class="go" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 /* text pages from data/pages/*.json (built only when their file exists), by menu group */
-/* 0.7.27: the answer pages (the list with sources, ML-DSA, the threat), one row of links under the home answer */
-const ansPages = () => { const ps = ((D.extra || {}).pages || []).filter((x) => x.menu === false); return ps.length ? `<p class="hq-go">${ps.map((x) => `<a href="${href(x.slug + "/")}">${esc(x.nav)}\u00a0→</a>`).join(`<span class="hq-go-sep" aria-hidden="true"> · </span>`)}</p>` : ""; };
+/* 0.7.28 (老板 12-21: the card was too dense): the home answer ends on one link, the full list with sources; the other answer pages
+   and the status list are linked from the footer, the chain pages and the list page itself */
+const ANS_LIST = "quantum-resistant-blockchains";
+const ansFull = () => ((D.extra || {}).pages || []).some((x) => x.slug === ANS_LIST) ? `<p class="hq-go"><a href="${href(ANS_LIST + "/")}">${esc(L("ans_full"))}\u00a0→</a></p>` : "";
 /* 0.7.27: on a chain page, the answer pages that list this chain (build_site.chain_answer_links) */
 const ansMore = () => { const ps = ((D.extra || {}).pages || []).filter((x) => (D.more || []).includes(x.slug)); return ps.length ? `<nav class="row-btns" aria-label="${esc(L("ans_more"))}">${ps.map((x) => `<a class="btn" href="${href(x.slug + "/")}">${esc(x.nav)} →</a>`).join("")}</nav>` : ""; };
 const tpages = (g) => ((D.extra || {}).pages || []).filter((x) => x.group === g && x.menu !== false); /* 0.7.27: the answer pages stay out of the top menu (footer, home answer and chain pages link them) */
@@ -1476,7 +1476,7 @@ function chrome(view) {
       <details class="dsc fmore"><summary>${esc(L("f_more"))}${ICON_CHEV}</summary>
     <div class="fcols">
       ${col(h1, [loc(href("disclaimer/"), L("nav_disc")), ...tp("about"), ext(URL_X, "X · @balance0014")])}
-      ${col(D.extra && (D.extra.designers || D.extra.official) ? L("f_h2") : h2, [D.extra && D.extra.milestones ? loc(href("milestones/"), L("ng_timeline")) : "", D.extra && D.extra.official ? loc(href("official/"), L("nav_official")) : "", D.extra && D.extra.designers ? loc(href("designers/"), L("nav_designers")) : "", D.extra && D.extra.attention ? loc(href("attention/"), L("nav_att")) : "", `<a href="${D.base}data/chains.csv">${esc(L("f_csv"))}</a>`, `<a href="${D.base}data/stage-history.csv">${esc(L("f_hist"))}</a>`, loc(href("x/"), L("nav_x")), D.has_changes ? loc(href("changes/"), L("nav_changes")) : "", ...tp("data"), `<a href="${D.base}llms.txt">llms.txt</a>`])}
+      ${col(D.extra && (D.extra.designers || D.extra.official) ? L("f_h2") : h2, [D.extra && D.extra.milestones ? loc(href("milestones/"), L("ng_timeline")) : "", D.extra && D.extra.official ? loc(href("official/"), L("nav_official")) : "", D.extra && D.extra.designers ? loc(href("designers/"), L("nav_designers")) : "", D.extra && D.extra.attention ? loc(href("attention/"), L("nav_att")) : "", `<a href="${D.base}data/chains.csv">${esc(L("f_csv"))}</a>`, `<a href="${D.base}data/stage-history.csv">${esc(L("f_hist"))}</a>`, loc(href("x/"), L("nav_x")), D.has_changes ? loc(href("changes/"), L("nav_changes")) : "", ...tp("data"), loc(href("view/"), L("ans_go")), `<a href="${D.base}llms.txt">llms.txt</a>`])}
       ${col(h3, [ext(URL_FIX, L("foot_btn_fix")), ext(URL_SUBMIT, L("foot_btn_submit")), ext(URL_LOG, L("f_fixlog")), ext(URL_ASK, L("ct")[2][0]), ext(URL_INTEGRATE, L("f_integrate")), ext(URL_BUG, L("err_l")), ext(URL_VULN, L("ab_private_l")), `<a href="${URL_MAIL}">${esc(L("f_mail"))}</a>`, ext(REPO, L("f_repo"))])}
       ${col(h4, [...tp("cite"), loc(href("method/") + "#cite", L("foot_cite_link")), loc(href("data/") + "#license", L("f_lic")), loc(href("method/") + "#versions", L("mv_h")), ext(blob("CHANGELOG.md"), L("foot_log"))])}
     </div>
@@ -3067,12 +3067,13 @@ function attCard() {
   const p = `${S.vs_prev7_pct >= 0 ? "+" : "−"}${N0(Math.abs(S.vs_prev7_pct))}%`;
   return `<div class="card kpi xk attk">${infoRef("attk", L("attk_t"), L("attk_sc")(fmtDate(S.from), fmtDate(S.to)))}<span class="v"><span data-n="${S.all}">${N0(S.all)}</span>${sparkSVG(S.spark)}</span><span class="l">${esc(L("attk_l")(fmtDate(S.to)))}</span><a class="xk-go" href="${href("attention/")}">${esc(L("attk_go"))} <span aria-hidden="true">→</span></a><span class="xk-n">${L("attk_n")(`<span class="chg ${S.vs_prev7_pct >= 0 ? "up" : "down"}">${p}</span>`)}</span></div>`;
 }
-/* one home card for quantum talk on X: the 7-day count and its change, linking to the attention page and to the posts */
+/* one home card for quantum talk on X: the 7-day count and its change, linking to the attention page and to the posts. 0.7.28 (老板 12-21):
+   a tap anywhere on the card opens the attention page (its first link covers the card); the posts link and the ⓘ stay on top of it */
 function talkCard() {
   const S = D.att7;
   if (!S) return xCard();
   const p = `${S.vs_prev7_pct >= 0 ? "+" : "−"}${N0(Math.abs(S.vs_prev7_pct))}%`;
-  return `<div class="card kpi xk attk talk"><span class="talk-h">${esc(L("talk_h"))}${infoRef("attk", L("talk_h"), L("attk_sc")(fmtDate(S.from), fmtDate(S.to)))}</span><span class="v"><span data-n="${S.all}">${N0(S.all)}</span>${sparkSVG(S.spark)}</span><span class="l">${esc(L("attk_l")(fmtDate(S.to)))} <span class="xk-n">${L("attk_n")(`<span class="chg ${S.vs_prev7_pct >= 0 ? "up" : "down"}">${p}</span>`)}</span></span><span class="talk-go"><a class="xk-go" href="${href("attention/")}">${esc(L("attk_go"))} <span aria-hidden="true">→</span></a><a class="xk-go" href="${href("x/")}">${esc(L("kpi_x_go"))} <span aria-hidden="true">→</span></a></span></div>`;
+  return `<div class="card kpi xk attk talk"><span class="talk-h">${esc(L("talk_h"))}${infoRef("attk", L("talk_h"), L("attk_sc")(fmtDate(S.from), fmtDate(S.to)))}</span><span class="v"><span data-n="${S.all}">${N0(S.all)}</span>${sparkSVG(S.spark)}</span><span class="l">${esc(L("attk_l")(fmtDate(S.to)))} <span class="xk-n">${L("attk_n")(`<span class="chg ${S.vs_prev7_pct >= 0 ? "up" : "down"}">${p}</span>`)}</span></span><span class="talk-go"><a class="xk-go xk-main" href="${href("attention/")}">${esc(L("attk_go"))} <span aria-hidden="true">→</span></a><a class="xk-go" href="${href("x/")}">${esc(L("kpi_x_go"))} <span aria-hidden="true">→</span></a></span></div>`;
 }
 /* the definitions behind the three home figures' ⓘ, with the numbers of this build */
 function kpiDefs(H) {
@@ -3267,7 +3268,7 @@ function renderHome() {
       <p class="sub-rl"><a href="${href("listing/")}">${esc(L("wl_rules"))}</a></p>
       <div id="watchw">${watchHTML()}</div>
     </section>
-    ${D.ans ? `<section class="layer" aria-labelledby="hq-ans-h"><div class="fig hq-ans"><div class="fig-h"><h2 id="hq-ans-h">${esc(D.ans.q)}</h2></div><div class="fig-b">${D.ans.a.map((x) => Array.isArray(x) ? `<ul class="hq-n">${x.map((n) => `<li><a href="${chainURL(n.id)}">${esc(n.name)}</a>${esc(n.sep)}</li>`).join("")}</ul>` : typeof x === "string" ? `<p>${esc(x)}</p>` : `<p class="note-small">${esc(x.small)}</p>`).join("\n")}<p class="hq-go"><a href="${href("view/")}">${esc(L("ans_go"))}\u00a0→</a><span class="hq-go-sep" aria-hidden="true"> · </span><a href="${href("designers/#sig-sizes")}">${esc(L("ans_sz"))}\u00a0→</a></p>${ansPages()}</div></div></section>` : ""}
+    ${D.ans ? `<section class="layer" aria-labelledby="hq-ans-h"><div class="fig hq-ans"><div class="fig-h"><h2 id="hq-ans-h">${esc(D.ans.q)}</h2></div><div class="fig-b">${D.ans.a.map((x) => Array.isArray(x) ? `<ul class="hq-n">${x.map((n) => `<li><a href="${chainURL(n.id)}">${esc(n.name)}</a>${esc(n.sep)}</li>`).join("")}</ul>` : typeof x === "string" ? `<p>${esc(x)}</p>` : `<p class="note-small">${esc(x.small)}</p>`).join("\n")}${ansFull()}</div></div></section>` : ""}
     <section id="charts" class="layer" aria-labelledby="charts-h">
       ${secH("charts", "", L("charts_h"), "")}
       <div id="chartsb">${chartsHTML()}</div>

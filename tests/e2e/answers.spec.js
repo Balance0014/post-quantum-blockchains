@@ -18,9 +18,11 @@ test.describe('Search answers', () => {
     // the first screen is as it was: the block starts below it
     const top = await block.evaluate((el) => el.getBoundingClientRect().top);
     expect(top).toBeGreaterThan(page.viewportSize().height);
-    // it links to the status list
+    // 0.7.28 (老板 12-21 "做减法"): one sentence, the names and one "Full list" link to the answer page; the other links moved to the footer
+    await expect(block.locator('.hq-go a')).toHaveCount(1);
+    await expect(page.locator('footer a[href$="/view/"]')).toHaveCount(1);
     await block.locator('.hq-go a').first().click();
-    await expect(page).toHaveURL(/\/view\/$/);
+    await expect(page).toHaveURL(/\/quantum-resistant-blockchains\/$/);
     expect(await noSideScroll(page)).toBe(true);
   });
 

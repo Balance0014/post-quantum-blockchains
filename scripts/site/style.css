@@ -1013,8 +1013,7 @@ tbody.enter tr{animation:rowin 250ms ease both}
 .figs{contain-intrinsic-size:auto 580px}
 footer.site{contain-intrinsic-size:auto 280px}
 .layer + .layer{contain-intrinsic-size:auto 560px}
-.layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 540px} /* the home answer card: 500 to 600 px tall on a phone (0.7.27: a row of answer-page links) */
-@media (max-width:440px){.layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 600px}} /* two links under the answer wrap on a narrow phone */
+.layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 300px} /* the home answer card: 280 to 330 px tall on a phone (0.7.28: one sentence, the names, "Full list") */
 @media (min-width:641px){
   #chains{contain-intrinsic-size:auto 5300px}
   #chains .fs-b>.filters{grid-template-columns:auto 1fr} /* 0.7.25: the filter rows share one label column, so every row's chips start at one place */
@@ -1037,7 +1036,7 @@ footer.site{contain-intrinsic-size:auto 280px}
   .figs{contain-intrinsic-size:auto 800px}
   #fig-algo{contain-intrinsic-size:auto 365px}
   .layer + .layer{contain-intrinsic-size:auto 310px}
-  .layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 390px} /* 0.7.27: the home answer card with its answer-page links, 340 to 440 px */
+  .layer[aria-labelledby=hq-ans-h]{contain-intrinsic-size:auto 212px} /* 0.7.28: the home answer card, 212 px */
 }
 @media (min-width:1000px){
   #chains{contain-intrinsic-size:auto 2550px}
@@ -1862,6 +1861,8 @@ footer.site .fcredit > span{display:block;overflow-wrap:anywhere}
 /* home: one card for quantum talk on X (0.7.3), and the lead-in before the chains on mainnet today */
 .kpis:has(> .talk){display:block;max-width:620px;margin-inline:0;padding:0;overflow:visible}
 .kpi.talk{display:grid;gap:6px}
+.xk-main::after{content:"";position:absolute;inset:0}.talk :is(.term,.xk-go+.xk-go){position:relative;z-index:1} /* 0.7.28: the whole card opens the attention page; the keyboard ring stays on its link */
+@media (hover:hover){.talk:has(.xk-main:hover){border-color:var(--ink-3)}}
 .talk-h{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:var(--t-sm)}
 .talk-go{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5)}
 .kpi.talk .xk-n{display:block;margin-top:6px} /* inside the description; on a phone it runs on after it (below) */
