@@ -25,15 +25,17 @@ Rules:
 
 ## The answer on a chain page
 
-A chain page opens with "Is X quantum resistant?" and one word. The word follows from the stage and the recorded tool (`pq_tool`), by one rule for every chain (`scripts/answer.py`; run it to print all of them):
+A chain page opens with "Is X quantum resistant?" and one word. The word follows from the stage, by one rule for every chain (`scripts/answer.py`; run it to print all of them):
 
 | Answer | When |
 | --- | --- |
 | Yes | Stage 5: transfers require a post-quantum signature, or a new wallet gets one by default, and the chain does not still accept keys on publicly broken parameters |
-| Partly | Stage 4, with a sourced official wallet or ready-made command a holder can switch with today (`pq_tool.use` is `wallet` or `command`); coins that are not moved keep the old signature. Also stage 5 where keys on publicly broken parameters are still accepted (Raqcoin) |
-| Not yet | Stages 0 to 3, and stage 4 where the network accepts the signature but no wallet or command for holders is confirmed (none recorded, or a developer library only: `pq_tool.use` is `sdk`) |
+| Partly | Stage 4: mainnet lets holders choose a post-quantum signature, and it is not the default. Also stage 5 where keys on publicly broken parameters are still accepted (Raqcoin) |
+| Not yet | Stages 0 to 3 |
 
-A chain pending listing gets "Not confirmed yet". The word says what an ordinary holder can do, not how strong a scheme is; it is not a security rating. The reason after it, the signature in use and the timing of the plan are the chain's lines in `data/holders.json` (`answer`, `signs`, `when`), and `scripts/validate.py` lets them name only schemes and years the chain's own record already has.
+After "Partly" at stage 4 the reason names what stands in a holder's way: which wallet has it, the command line only, developer tools only, or no wallet or tool confirmed. A wallet whose own documentation says it is not for mainnet funds yet is named with that warning and is not recorded as a tool (`pq_tool`). The list of quantum-resistant chains shows the opt-in chains with a wallet or command (`pq_tool.use` is `wallet` or `command`) apart from those without one.
+
+A chain pending listing gets "Not confirmed yet". The word says what the network offers a holder, not how strong a scheme is; it is not a security rating. The reason, the signature in use and the timing of the plan are the chain's lines in `data/holders.json` (`answer`, `signs`, `when`), and `scripts/validate.py` lets them name only schemes and years the chain's own record already has.
 
 ## What evidence each stage needs
 

@@ -612,9 +612,9 @@ BANNED_EN = re.compile(r'\b(safe|safely|safety|guarantee[sd]?|quantum[- ]proof|u
 # 安全 as a verdict is banned; as part of a name it is not (安全审计 audit, 安全认证 certification, 安全官 officer, 安全评级 a security rating ("not a security rating"), and
 # the agencies and systems named on the official timeline page, among them Canada's 网络安全中心, its Centre for Cyber Security)
 BANNED_ZH = re.compile(r'安全(?!审计|认证|官|类别|评级)|防量子|买入|卖出|目标价|抄底|稳赚|官方提案库')
-# the one place the word may stand unquoted: the question a searcher types ("Is Bitcoin quantum safe?", 比特币量子安全吗？), which a
+# the one place the word may stand unquoted: the question a searcher types ("Is Bitcoin quantum safe?"), which an English
 # chain page's FAQ asks in the searcher's words and answers with facts (safe_answer); never an answer or a verdict
-QUOTED = re.compile(r'quantum safe\?|量子安全吗？|"[^"]*"|“[^”]*”|「[^」]*」|‘[^’]*’|美国国家安全局|国家安全系统|国家安全备忘录|英国国家网络安全中心|网络安全中心|美国网络安全与基础设施安全局')
+QUOTED = re.compile(r'quantum safe\?|"[^"]*"|“[^”]*”|「[^」]*」|‘[^’]*’|美国国家安全局|国家安全系统|国家安全备忘录|英国国家网络安全中心|网络安全中心|美国网络安全与基础设施安全局')
 
 
 # a page's content-security-policy lists its scripts by hash, and base64 can spell a banned word ("sha256-…/buY=" stopped the
@@ -1243,7 +1243,7 @@ def chain_card(app_html, where):
 def chain_ld(v, nm, lang, card, url, home):
     """A chain page's structured data: its place under the home page (BreadcrumbList), and the questions it answers (FAQPage),
     each answer in the page's own words: is the chain quantum resistant (citing the source of its stage), which signature it uses
-    now, its plan, what a holder can do, and the "quantum safe?" question."""
+    now, its plan, what a holder can do, and in English the "quantum safe?" question."""
     crumbs = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': TEXT[lang]['brand'], 'item': home},
         {'@type': 'ListItem', 'position': 2, 'name': nm, 'item': url}]}
@@ -2744,30 +2744,15 @@ def page_answer(v, lang):
     return {'q': ANS.question(v, lang), 'k': k, 'w': ANS.WORDS[k][lang], 'r': r[lang], 'd': chain_date(v), 'm': ANS.MEANS.get(k, {}).get(lang)}
 
 
-def safe_answer(v, nm, lang):
-    """The question a searcher types for a chain ("Is Bitcoin quantum safe?", 比特币量子安全吗？) and an answer made of facts
-    only, from the chain's own data: whether a post-quantum signature is live on its mainnet, where the work stands (stage and
-    name) or, at stage 0, that no public plan has been found, and that this page is a record, not a rating. One short line per
-    sentence (the page shows each in a block of its own; none is longer than LINE_MAX, so a long name splits a Chinese
-    sentence at its comma and drops the opt-in clause of an English one). The exposed-coins figure is in its own row on the
-    page, not written a second time here. Never says the chain is or is not safe. A name of 19 or more characters would make
-    the question and the page's own heading share a run of 30 characters (scripts/density.py), so its question is worded the
-    other way round."""
-    zh, s = lang == 'zh', v['stage']
-    label, sp = STAGE_NAMES[lang][s], ' ' if nm[-1].isascii() else ''
-    if zh:
-        n = f'{nm}{sp}'
-        stage = f'阶段 {s}（{label}）'
-        first = (f'{n}主网还没有抗量子签名，没有查到公开计划。' if s == 0 else f'{n}主网还没有抗量子签名，处于{stage}。' if s < 3 else
-                 f'{n}的抗量子签名只在公共测试网上，主网还没有，处于{stage}。' if s == 3 else
-                 f'{n}主网上持币人可以自选抗量子签名，处于{stage}。' if s == 4 else f'{n}主网默认使用抗量子签名，处于{stage}。')
-        lines = []
-        for x in [first]:
-            while len(x) > LINE_MAX['zh'] and '，' in x[:-1]:  # a long name: split at the last comma that leaves a first line that fits
-                i = max((i for i, ch in enumerate(x) if ch == '，' and i < LINE_MAX['zh']), default=x.index('，'))
-                lines.append(x[:i] + '。'); x = x[i + 1:]
-            lines.append(x)
-        return f'{n}量子安全吗？', lines + ['只记录已上线的内容，不是安全评级。']
+def safe_answer(v, nm):
+    """The question a searcher types for a chain ("Is Bitcoin quantum safe?") and an answer made of facts only, from the chain's
+    own data: whether a post-quantum signature is live on its mainnet, where the work stands (stage and name) or, at stage 0,
+    that no public plan has been found, and that this page is a record, not a rating. One short line per sentence, none longer
+    than LINE_MAX (the page shows each in a block of its own). Never says the chain is or is not safe. A name of 19 or more
+    characters would make the question and the page's own heading share a run of 30 characters (scripts/density.py), so its
+    question is worded the other way round. English only (0.7.30): Chinese pages do not use the word 安全 and nothing shows
+    that people ask it there."""
+    s, label = v['stage'], STAGE_NAMES['en'][v['stage']]
     ps = nm + "'s"
     # 0.7.24 (文字减法 #1): the fact and its stage in one line, then the record-not-rating line; the page's top answer says the rest
     st = f' (stage {s}, {label})'
@@ -2870,8 +2855,8 @@ def answer_pages(views, head, asof, gov=None):
         return {'text': text, 'src': src}
     by_name = lambda vs: sorted(vs, key=lambda v: (v['name'].lower(), v['id']))
     d5, d4 = by_name(v for v in views if v['stage'] == 5), by_name(v for v in views if v['stage'] == 4)
-    # 0.7.30: the opt-in chains as their own pages answer: with a wallet or command a holder can use, or on mainnet with none confirmed
-    d4_use, d4_no = [v for v in d4 if ANS.of_view(v) == 'partly'], [v for v in d4 if ANS.of_view(v) != 'partly']
+    # 0.7.30: the opt-in chains (Partly, on their own pages) in two lists: with a wallet or command a holder can use, or on mainnet with none confirmed
+    d4_use, d4_no = [v for v in d4 if ANS.has_tool(v.get('tool'))], [v for v in d4 if not ANS.has_tool(v.get('tool'))]
     d5_yes, d5_but = [v for v in d5 if ANS.of_view(v) == 'yes'], [v for v in d5 if ANS.of_view(v) != 'yes']
     top10 = sorted((v for v in views if v['rank'] is not None), key=lambda v: v['rank'])[:10]
     same_big = len(big) == 2 and big[0]['stage'] == big[1]['stage']
@@ -2884,8 +2869,8 @@ def answer_pages(views, head, asof, gov=None):
         'nav': {'en': 'Quantum-resistant blockchains: the list', 'zh': '抗量子区块链名单'},
         'title': {'en': f"Which cryptocurrencies are quantum resistant? The list ({ANS.month(asof, 'en')})",
                   'zh': f"抗量子币和区块链有哪些？名单（{month['zh']}）"},
-        'desc': {'en': f'{dflt} blockchains use post-quantum signatures by default and holders can opt in on {len(d4_use)} more. The list, each with its scheme, start date and primary source.',
-                 'zh': f'{dflt} 条区块链默认用抗量子签名，另有 {len(d4_use)} 条持币人可以自选。名单里每条都写明方案、起始日期和原始出处。'},
+        'desc': {'en': f'{dflt} blockchains use post-quantum signatures by default and holders can opt in on {optin} more. The list, each with its scheme, start date and primary source.',
+                 'zh': f'{dflt} 条区块链默认用抗量子签名，另有 {optin} 条持币人可以自选。名单里每条都写明方案、起始日期和原始出处。'},
         # 0.7.30: people ask which coins, so the first sentence names them: the ones whose own page answers Yes, then any whose default
         # signature comes with a caveat (keys on publicly broken parameters still accepted), then the count
         'lede': {'en': f"{join([v['name'] for v in d5_yes], 'en')} use post-quantum (quantum-resistant) signatures by default on mainnet"
@@ -3031,7 +3016,7 @@ def answer_pages(views, head, asof, gov=None):
     nist_ms = [x for x in (nist or {}).get('milestones', []) if x.get('verified')]
     btc = next((v for v in views if v['id'] == 'bitcoin'), None)
     can = (btc or {}).get('four') and btc['four'].get('can')
-    no_use = total - use + len(d4_no)  # chains whose own page does not say a holder can use one today
+    no_use = total - use  # chains whose own page says Not yet
     # (0.7.27 acceptance) figure · who · when, not "figure (who, when)": a publisher's own brackets would sit inside ours
     exp_item = lambda v: {'text': {'en': ' · '.join(x for x in (f"{v['name']}: {v['expo']['figure']}", v['expo'].get('publisher'), v['expo'].get('date') and say_date(v['expo']['date'], 'en')) if x),
                                    'zh': ' · '.join(x for x in (f"{nm(v)['zh']}：{v['expo'].get('figure_zh') or v['expo']['figure']}", v['expo'].get('publisher_zh') or v['expo'].get('publisher'), v['expo'].get('date')) if x)},
@@ -3044,13 +3029,11 @@ def answer_pages(views, head, asof, gov=None):
                  'zh': '现有的量子计算机破解不了比特币的签名。将来足够大的能做什么、哪些币已经暴露、持币人现在能做什么，都附出处。'},
         # 0.7.30: the first sentence answers "will quantum computing break Bitcoin?"; both halves are the two sources of the first section
         'lede': {'en': "Quantum computers cannot break Bitcoin's signatures today, because none powerful enough exists (NIST, October 2026), but a large enough future one could work out a private key from its public key and sign for the coins (BIP-360). "
-                       f"On {'most' if 2 * no_use > total else 'many'} of the {total} chains we list, holders cannot use post-quantum signatures today: {total - use} do not accept them on mainnet"
-                       + (f", and on {len(d4_no)} more no wallet or command for holders is confirmed" if d4_no else '') + f" (as of {say_date(asof, 'en')}). "
+                       f"On {'most' if 2 * no_use > total else 'many'} of the {total} chains we list, holders cannot use post-quantum signatures today: {no_use} do not accept them on mainnet (as of {say_date(asof, 'en')}). "
                        + (f"Coins whose public key is already on chain are exposed first: for Bitcoin, {btc['expo']['figure']}, per {btc['expo'].get('publisher')}." if btc and (btc.get('expo') or {}).get('figure') else
                           'Coins whose public key is already on chain are exposed first.'),
                  'zh': "今天的量子计算机还破解不了比特币的签名，因为足够强的还没造出来（NIST，2026 年 10 月）；但将来足够大的量子计算机，可以从公钥推出私钥，再替持币人签名转走币（BIP-360）。"
-                       f"本站收录的 {total} 条链里，{'大多数' if 2 * no_use > total else '不少'}链的持币人今天还用不上抗量子签名：{total - use} 条主网不接受"
-                       + (f"，另有 {len(d4_no)} 条没核实到持币人能用的钱包或命令" if d4_no else '') + f"（截至 {asof}）。"
+                       f"本站收录的 {total} 条链里，{'大多数' if 2 * no_use > total else '不少'}链的持币人今天还用不上抗量子签名：{no_use} 条主网不接受（截至 {asof}）。"
                        + (f"公钥已经公开在链上的币首当其冲：比特币有 {btc['expo'].get('figure_zh') or btc['expo']['figure']}，据 {btc['expo'].get('publisher_zh') or btc['expo'].get('publisher')}。" if btc and (btc.get('expo') or {}).get('figure') else
                           '公钥已经公开在链上的币首当其冲。')},
         'sections': [
@@ -3342,7 +3325,7 @@ def main():
             sp = ' ' if nm[-1].isascii() else ''
             page_u, badge_u, card_u, short_u = embed_urls(v, base)
             # the description and the structured data are cut from the rendered page (chain_card), after prerendering
-            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], sq=dict(zip(('q', 'a'), safe_answer(v, nm, lang))), nav=nav, corr=corr.get(v['id']), flash=next((f for f in flash if f['id'] == v['id'] and f['fresh']), None), embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u, 'w': embed_widths(v['stage'])},
+            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], sq=dict(zip(('q', 'a'), safe_answer(v, nm))) if lang == 'en' else None, nav=nav, corr=corr.get(v['id']), flash=next((f for f in flash if f['id'] == v['id'] and f['fresh']), None), embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u, 'w': embed_widths(v['stage'])},
                                                                   more=chain_answer_links(v), ans=page_answer(v, lang)),
                           ANS.title(v, lang, chain_date(v), ANS.of_view(v)), '', None))
         # a chain pending listing keeps its page (noindex, no badge, no card of its own, not in the sitemap): the page says what is missing

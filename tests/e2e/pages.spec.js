@@ -1100,9 +1100,10 @@ test.describe('Dates', () => {
   test('A chain page header shows the check date and no re-check schedule (that is on the method page)', async ({ page, u, lang }) => {
     for (const id of ['bitcoin', 'raqcoin']) {
       await page.goto(u(`chains/${id}/`));
-      const meta = await page.locator('.dhead .meta').innerText();
-      expect(meta, `${id}: the check date`).toMatch(lang === 'zh' ? /数据核对\s*\d{4}-\d{2}-\d{2}/ : /Checked\s*\d{1,2} \w{3} \d{4}/);
-      expect(meta).not.toMatch(/Next re-check|Re-check under way|下次复核/);
+      const ans = await page.locator('.dhead .ans').innerText(), meta = await page.locator('.dhead .meta').innerText();
+      expect(ans, `${id}: the check date`).toMatch(lang === 'zh' ? /\d{4}-\d{2}-\d{2} 核对：/ : /, checked \d{1,2} \w{3} \d{4}:/);
+      expect(meta, `${id}: the date is said once`).not.toMatch(/\d{4}/);
+      expect(ans + meta).not.toMatch(/Next re-check|Re-check under way|下次复核/);
     }
     await page.goto(u('method/'));
     await expect(page.locator('main')).toContainText(lang === 'zh' ? /每月/ : /first Monday|every month|once a month/i);
@@ -1111,8 +1112,10 @@ test.describe('Dates', () => {
   test('A chain page shows one "Data checked", whose ⓘ lists each part\'s own date', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));
     await expect(page.locator('main')).not.toContainText(/Network data checked|网络数据核对于|Sources checked|出处核对于/);
-    // on the day a chain is corrected the one label reads "Checked and corrected on" (same date, said once; 0.7.4 B)
-    await expect(page.locator('.dhead .meta').getByText(/^(Data checked|数据核对|Checked|最近核对|Checked and corrected on|数据核对并更正于)$/)).toHaveCount(1);
+    // 0.7.30: the date is in the answer, once; its definition lists each part's own date
+    const day = page.locator('.dhead .ans .term').filter({ hasText: /^(checked \d|\d{4}-\d{2}-\d{2} 核对)/ });
+    await expect(day).toHaveCount(1);
+    await expect(day).toHaveAttribute('data-def', /(Network and code data|网络和代码数据)[:：]/);
   });
   // 12-03 (boss, review 11): every date on a chain page is named for what it is (data checked, corrected, X post checked, site
   // check, supply data checked), and one name never carries two different dates on the same page

@@ -202,8 +202,8 @@
   },
   "stage": 4,
   "answer": {
-   "en": "It works if your wallet supports it; coins on older addresses stay classical.",
-   "zh": "钱包支持就能用；旧地址上的币仍是传统签名。"
+   "en": "It depends on the wallet: Zkool supports it, Zodl not yet; older addresses stay classical.",
+   "zh": "要看钱包：Zkool 支持，Zodl 还不支持；旧地址仍是传统签名。"
   },
   "signs": {
    "en": "Classical signatures; Bonsai (hash-based) on the new addresses",
@@ -275,8 +275,8 @@
   },
   "stage": 4,
   "answer": {
-   "en": "You can switch your signature chain to Falcon-512; new accounts start classical.",
-   "zh": "可以把签名链换成 Falcon-512；新账户默认仍是传统签名。"
+   "en": "So far confirmed only as a node command (Falcon-512); new accounts start classical.",
+   "zh": "只核实到节点命令能换成 Falcon-512；默认仍是传统签名。"
   },
   "signs": {
    "en": "Brainpool P-512 ECDSA by default; Falcon-512 if you switch",
@@ -321,8 +321,8 @@
   },
   "stage": 4,
   "answer": {
-   "en": "Falcon-1024 accounts are live as an opt-in, but Ed25519 stays the default.",
-   "zh": "Falcon-1024 账户已上线，要自己启用；默认仍是 Ed25519。"
+   "en": "Opt-in from the command line (algokey); Ed25519 stays the default.",
+   "zh": "用命令行 algokey 自行启用；默认仍是 Ed25519。"
   },
   "signs": {
    "en": "Ed25519 by default; Falcon-1024 if you opt in",
@@ -344,8 +344,8 @@
   },
   "stage": 4,
   "answer": {
-   "en": "Mainnet has an SLH-DSA lock script, but no wallet support is confirmed.",
-   "zh": "主网有 SLH-DSA 锁定脚本，但还没核实到钱包支持。"
+   "en": "Mainnet has an SLH-DSA lock script, but we confirmed no wallet or tool for holders.",
+   "zh": "主网有 SLH-DSA 锁定脚本，但没核实到持币人能用的钱包或工具。"
   },
   "signs": {
    "en": "secp256k1 by default; SLH-DSA if you opt in",
@@ -823,8 +823,8 @@
   },
   "stage": 4,
   "answer": {
-   "en": "You can add an ML-DSA-65 key with near-cli-rs; classical keys stay the default.",
-   "zh": "可以用 near-cli-rs 添加 ML-DSA-65 密钥；默认是传统密钥。"
+   "en": "So far confirmed only on the command line (near-cli-rs); classical keys stay the default.",
+   "zh": "只核实到命令行工具 near-cli-rs 能用；默认仍是传统密钥。"
   },
   "signs": {
    "en": "Ed25519 or secp256k1 by default; ML-DSA-65 if you add a key",
@@ -1092,8 +1092,8 @@
   },
   "stage": 4,
   "answer": {
-   "en": "You can make a post-quantum wallet with btcli; other accounts stay classical.",
-   "zh": "可以用 btcli 自己创建抗量子钱包；其他账户仍是传统签名。"
+   "en": "So far confirmed only on the command line (btcli); accounts not moved stay classical.",
+   "zh": "只核实到命令行工具 btcli 能用；没换的账户仍是传统签名。"
   },
   "signs": {
    "en": "Sr25519 or Ed25519 by default; ML-DSA-65 or Falcon if you opt in",
@@ -1395,8 +1395,8 @@
   },
   "stage": 4,
   "answer": {
-   "en": "Mainnet accepts XMSS spends, but the official wallet does not support them yet.",
-   "zh": "主网接受 XMSS 花费，但官方钱包还不支持。"
+   "en": "Mainnet accepts XMSS spends, but the official wallet does not; you need your own tools.",
+   "zh": "主网接受 XMSS 花费，但官方钱包还不支持，要用自己的工具。"
   },
   "signs": {
    "en": "Classical P2TR outputs, or P2MR outputs with XMSS",
@@ -1529,8 +1529,8 @@
   },
   "stage": 4,
   "answer": {
-   "en": "Mainnet accepts ML-DSA accounts, but no wallet support is confirmed.",
-   "zh": "主网接受 ML-DSA 账户，但还没核实到钱包支持。"
+   "en": "Mainnet accepts ML-DSA accounts; we confirmed only a developer library, no wallet.",
+   "zh": "主网接受 ML-DSA 账户；只核实到项目的开发库，没核实到钱包。"
   },
   "signs": {
    "en": "secp256k1 by default; ML-DSA if you opt in",
@@ -1686,8 +1686,8 @@
   },
   "stage": 4,
   "answer": {
-   "en": "Mainnet accepts SLH-DSA keys, but we confirmed only a developer SDK, not a wallet.",
-   "zh": "主网接受 SLH-DSA 密钥，但只核实到开发者 SDK，没核实到钱包。"
+   "en": "Mainnet accepts SLH-DSA keys; we confirmed only a developer SDK, no wallet.",
+   "zh": "主网接受 SLH-DSA 密钥；只核实到开发者 SDK，没核实到钱包。"
   },
   "signs": {
    "en": "Classical keys by default; SLH-DSA-SHA2-128s if you switch",
@@ -2386,8 +2386,8 @@
   },
   "stage": 4,
   "answer": {
-   "en": "You can make a Dilithium address yourself; default addresses stay classical.",
-   "zh": "可以自己生成 Dilithium 地址；默认地址仍是传统签名。"
+   "en": "So far confirmed only on the command line (qbitx-cli); default addresses stay classical.",
+   "zh": "只核实到命令行能用；默认地址仍是传统签名。"
   },
   "signs": {
    "en": "ECDSA by default; Dilithium3 if you opt in",
@@ -2428,8 +2428,8 @@
   },
   "stage": 4,
   "answer": {
-   "en": "Mainnet accepts ML-DSA-65 account keys, but no wallet support is confirmed.",
-   "zh": "主网接受 ML-DSA-65 账户密钥，但还没核实到钱包支持。"
+   "en": "Mainnet accepts ML-DSA-65 keys; we confirmed no wallet, and Ledger does not support them.",
+   "zh": "主网接受 ML-DSA-65 密钥；没核实到钱包支持，Ledger 不支持。"
   },
   "signs": {
    "en": "secp256k1 by default; ML-DSA-65 if you opt in",
@@ -2451,8 +2451,8 @@
   },
   "stage": 4,
   "answer": {
-   "en": "Accounts can opt in to an ML-DSA-44 key; secp256k1 stays the default.",
-   "zh": "账户可以自选 ML-DSA-44 密钥；默认仍是 secp256k1。"
+   "en": "Accounts can opt in to an ML-DSA-44 key, but we confirmed no wallet that offers it.",
+   "zh": "账户可以自选 ML-DSA-44 密钥，但没核实到钱包支持。"
   }
  },
  "adi": {

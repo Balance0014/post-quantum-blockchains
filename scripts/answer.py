@@ -4,10 +4,10 @@ One rule decides the word, for every listed chain, from data the page already sh
 
   Yes      stage 5: transfers require a post-quantum signature, or a new wallet gets one by default. Not when the chain still
            accepts keys on parameters that were publicly broken (the `broken` label): that is Partly.
-  Partly   stage 4, and a sourced official wallet or ready-made command (pq_tool with "use": "wallet" or "command") lets a
-           holder switch today. The holder has to do it; coins that are not moved stay on the old signature.
-  Not yet  everything else: stages 0 to 3 (nothing on mainnet), and stage 4 where mainnet accepts the signature but no wallet or
-           command for holders is confirmed (no pq_tool, or only a developer library: "use": "sdk").
+  Partly   stage 4: mainnet lets a holder choose a post-quantum signature, and it is not the default. The reason after the word
+           says what stands in the way: which wallet has it, the command line only, developer tools only, or no tool confirmed
+           (`limited` below; scripts/validate.py stops a stage 4 reason that does not).
+  Not yet  stages 0 to 3: nothing on mainnet.
 
 A chain pending listing gets no verdict: its evidence is incomplete, so the page says that.
 
@@ -15,6 +15,7 @@ The reason after the word is data/holders.json `answer`, written for one stage a
 (scripts/validate.py, holder_stage_errors). `python3 -B scripts/answer.py` prints every chain with its answer (TSV).
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -27,33 +28,44 @@ WORDS = {'yes': {'en': 'Yes', 'zh': '能'}, 'partly': {'en': 'Partly', 'zh': '�
 PENDING = {'en': 'This chain is pending listing, and its evidence is incomplete.', 'zh': '这条链待收录，证据还不完整。'}
 # what each word means, as the pages explain it
 MEANS = {'yes': {'en': 'new accounts use a post-quantum signature by default, or every transfer needs one (stage 5).', 'zh': '新账户默认用抗量子签名，或每笔转账都必须用（阶段 5）。'},
-         'partly': {'en': 'a holder can switch today with an official wallet or command; coins that are not moved keep the old signature (stage 4). Also stage 5 where keys on broken parameters are still accepted.',
-                    'zh': '持币人今天能用官方钱包或命令换过去，没转的币仍用旧签名（阶段 4）；阶段 5 但仍接受已被攻破的旧参数，也算部分能。'},
-         'no': {'en': 'nothing on mainnet yet, or mainnet accepts it but no wallet or command for holders is confirmed.', 'zh': '主网还没有，或主网已接受但还没核实到持币人能用的钱包或命令。'}}
+         'partly': {'en': 'mainnet lets holders choose a post-quantum signature, but it is not the default, and the tools may be limited (stage 4). Also stage 5 where keys on broken parameters are still accepted.',
+                    'zh': '主网允许持币人自选抗量子签名，但不是默认，能用的工具也可能有限（阶段 4）；阶段 5 但仍接受已被攻破的旧参数，也算部分能。'},
+         'no': {'en': 'holders cannot choose a post-quantum signature on mainnet yet (stages 0 to 3).', 'zh': '持币人在主网上还不能选用抗量子签名（阶段 0 到 3）。'}}
 TOOL_USES = ('wallet', 'command', 'sdk')
 HOLDER_TOOLS = ('wallet', 'command')  # what a holder can use without writing code
 MON = ('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')
 
 
-def verdict(stage, broken=False, tool=None, watch=False):
+# what a stage 4 reason has to name: the wallet, the command line or node command, the developer tools, or that none is confirmed
+LIMIT = re.compile(r'(?i)wallet|command|developer|SDK|no tool|钱包|命令|开发|没核实到')
+
+
+def limited(reason):
+    return all(LIMIT.search(reason[lang]) for lang in ('en', 'zh'))
+
+
+def has_tool(tool):
+    """Whether a holder has a sourced wallet or command to switch with, not only a developer library."""
+    return (tool or {}).get('use') in HOLDER_TOOLS
+
+
+def verdict(stage, broken=False, watch=False):
     """The rule above: 'yes', 'partly', 'no' or 'pending'."""
     if watch:
         return 'pending'
     if stage == 5:
         return 'partly' if broken else 'yes'
-    if stage == 4 and (tool or {}).get('use') in HOLDER_TOOLS:
-        return 'partly'
-    return 'no'
+    return 'partly' if stage == 4 else 'no'
 
 
 def of_chain(c):
     """The verdict of an entry of data/chains.json."""
-    return verdict(c['stage'], 'broken' in (c.get('algo_chips') or []), c.get('pq_tool'), LST.is_watch(c))
+    return verdict(c['stage'], 'broken' in (c.get('algo_chips') or []), LST.is_watch(c))
 
 
 def of_view(v):
     """The verdict of a chain as the pages read it (chain_view in scripts/build_site.py)."""
-    return verdict(v['stage'], 'broken' in (v.get('chips') or []), v.get('tool'), LST.is_watch_view(v))
+    return verdict(v['stage'], 'broken' in (v.get('chips') or []), LST.is_watch_view(v))
 
 
 def full_name(c, lang):

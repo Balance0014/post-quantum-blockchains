@@ -131,8 +131,8 @@ class AnswerPages(unittest.TestCase):
                 # 0.7.30: the question this page owns; no count in it ("29 blockchains" read as 29 plain Yes answers, and seven are Partly)
                 self.assertTrue(title.startswith('Which cryptocurrencies are quantum resistant?' if lang == 'en' else '抗量子币和区块链有哪些？'), title)
                 self.assertEqual(text_of(re.search(r'<title>(.*?)</title>', h).group(1)), title)
-                for sec, want in (('default', lambda c: c['stage'] == 5), ('opt-in', lambda c: c['stage'] == 4 and ANS.of_chain(c) == 'partly'),
-                                  ('no-wallet', lambda c: c['stage'] == 4 and ANS.of_chain(c) != 'partly')):
+                for sec, want in (('default', lambda c: c['stage'] == 5), ('opt-in', lambda c: c['stage'] == 4 and ANS.has_tool(c.get('pq_tool'))),
+                                  ('no-wallet', lambda c: c['stage'] == 4 and not ANS.has_tool(c.get('pq_tool')))):
                     items = self.section_items(h, sec)
                     ids = sorted(c['id'] for c in self.chains if want(c))
                     self.assertEqual(len(items), len(ids), sec)

@@ -841,6 +841,8 @@ def answer_errors(chains,holders):
                     out.append(f'{cid}.{k}.{lang}: {len(t)} characters, at most {ANSWER_MAX[lang]}: {t}')
                 if k=='answer' and (OPENS_YES.search(t) or not t.endswith('。' if lang=='zh' else '.')):
                     out.append(f'{cid}.answer.{lang}: give the reason as a sentence, without the word that comes before it: {t}')
+                if k=='answer' and c['stage']==4 and lang=='en' and not ANS.limited(x):  # "Partly" with a vague reason says nothing
+                    out.append(f'{cid}.answer: stage 4 answers "Partly", so the reason names the limit in both languages: the wallet, the command line, developer tools only, or none confirmed: {t}')
                 new=sorted({s for s in SCHEMES.findall(t) if s.lower() not in own.lower()}|{y for y in re.findall(r'20\d\d',t) if y not in own})
                 if new:
                     out.append(f"{cid}.{k}.{lang}: names {', '.join(new)}, which the chain's own record does not: add the sourced fact there first")

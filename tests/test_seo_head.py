@@ -8,8 +8,8 @@
   "Checked" date in the page header are the same (the sitemap's lastmod is the day the page's words changed: tests/test_page_dates.py); the home page, its Dataset, llms.txt and llms-full.txt give the
   data date the home page shows;
 - structured data: each object in its own script element; WebSite, Dataset and a one-question FAQPage on the home pages;
-  BreadcrumbList and a FAQPage of five questions on every chain page (the first is the page's own, "Is Bitcoin (BTC) quantum
-  resistant?"; the last is "Is Bitcoin quantum safe?", answered with facts), each question and answer written on the page itself;
+  BreadcrumbList and a FAQPage of five questions (four in Chinese) on every chain page (the first is the page's own, "Is Bitcoin (BTC) quantum
+  resistant?"; the last, in English only, is "Is Bitcoin quantum safe?", answered with facts), each question and answer written on the page itself;
 - llms-full.txt lists every chain with its stage, basis, check date and page, and carries the credit.
 
 Also the description trimmer (build_site.fit_text) on small cases. Runs without network (Node renders the pages):
@@ -85,11 +85,15 @@ def blocks(page):
 
 
 def header_date(page, lang):
-    """The "Data checked" date in a chain page's header, as YYYY-MM-DD."""
-    head = re.search(r'<header class="dhead">.*?<div class="meta">(.*?)</div>', page, re.S).group(1)
-    # the date right after the term titled "Checked" (0.7.14 renamed it from "Data checked" and dropped the "Next re-check" date)
-    d = re.search(r'data-title="(?:Data checked|Checked|数据核对|最近核对)">[^<]*</span>\s*<span class="mono">([^<]+)</span>', head).group(1)
-    return d if lang == 'zh' else datetime.strptime(d, '%d %b %Y').strftime('%Y-%m-%d')
+    """The day at the top of the page: said once, in the answer sentence (0.7.30)."""
+    top = shown('<main>' + re.sub(r'<div class="pg-share">.*', '', page[page.index('<h1'):page.index('class="card answer')], flags=re.S) + '</main>')
+    if lang == 'en':
+        days = re.findall(r'checked (\d{1,2} \w{3} \d{4})', top)
+        assert len(days) == 1, days
+        return datetime.strptime(days[0], '%d %b %Y').strftime('%Y-%m-%d')
+    days = re.findall(r'(\d{4}-\d{2}-\d{2}) 核对', top)
+    assert len(days) == 1, days
+    return days[0]
 
 
 def text_after(text, start):
@@ -246,7 +250,7 @@ class BuiltSite(unittest.TestCase):
             self.assertEqual(types['WebSite']['inLanguage'], 'zh-Hans' if lang == 'zh' else 'en')
             self.assertIn('Dataset', types)
 
-    def test_chain_pages_have_breadcrumbs_and_five_questions_written_on_the_page(self):
+    def test_chain_pages_have_breadcrumbs_and_questions_written_on_the_page(self):
         for (cid, lang), page in self.pages.items():
             with self.subTest(chain=cid, lang=lang):
                 pre = 'zh/' if lang == 'zh' else ''
@@ -255,7 +259,7 @@ class BuiltSite(unittest.TestCase):
                 self.assertEqual([x['item'] for x in crumbs], [O + pre, f'{O}{pre}chains/{cid}/'])
                 self.assertEqual([x['position'] for x in crumbs], [1, 2])
                 qs = by['FAQPage']['mainEntity']
-                self.assertEqual(len(qs), 5, [q['name'] for q in qs])
+                self.assertEqual(len(qs), 5 if lang == 'en' else 4, [q['name'] for q in qs])  # "quantum safe?" is asked in English only
                 text = shown(page)
                 h1 = shown('<main>' + re.search(r'<h1[^>]*>(.*?)</h1>', page, re.S).group(1) + '</main>').strip()
                 self.assertEqual(qs[0]['name'], h1, 'the first question is the page heading')

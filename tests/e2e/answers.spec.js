@@ -28,13 +28,15 @@ test.describe('Search answers', () => {
 
   test('Chain page: the searcher\'s question is answered with facts, in the page and in its FAQ', async ({ page, u, lang }) => {
     await page.goto(u('chains/bitcoin/'));
-    const q = lang === 'zh' ? '比特币量子安全吗？' : 'Is Bitcoin quantum safe?';
+    // 0.7.30: "quantum safe?" is asked in English only; in Chinese the last question is what a holder can do
+    const q = lang === 'zh' ? '比特币持币人现在能做什么？' : 'Is Bitcoin quantum safe?';
+    if (lang === 'zh') await expect(page.locator('main')).not.toContainText('量子安全');
     const dt = page.locator('.holder .hs h2', { hasText: q });
     await expect(dt).toBeVisible();
     const dd = (await dt.locator('xpath=following-sibling::div[1]').innerText()).replace(/\s+/g, ' ').trim();
     const faq = (await ld(page)).find((j) => j['@type'] === 'FAQPage');
     const item = faq.mainEntity.find((x) => x.name === q);
-    expect(item.acceptedAnswer.text).toBe(dd);
+    expect(item.acceptedAnswer.text.replace(/\s+/g, '')).toBe(dd.replace(/\s+/g, ''));
     expect(dd).not.toMatch(/\b(is|are) (quantum[- ])?safe\b|不安全|(?<!不)是安全/i); // "不是安全评级" (not a safety rating) is the allowed disclaimer (0.7.25 wording)
     expect(await noSideScroll(page)).toBe(true);
   });
@@ -51,7 +53,7 @@ test.describe('Search answers', () => {
       expect(at.bottom, 'the whole answer is on the first screen').toBeLessThan(at.h);
       expect(at.share, 'Share comes after the answer').toBeGreaterThanOrEqual(at.bottom - 1);
       if (id !== 'zetaphy') { // a chain pending listing shows what is missing instead
-        await expect(page.locator('.holder .hs')).toHaveCount(4);
+        await expect(page.locator('.holder .hs')).toHaveCount(lang === 'zh' ? 3 : 4);
         for (const b of await page.locator('.holder .hs .hs-b').all()) expect((await b.innerText()).trim().length).toBeGreaterThan(4);
       }
       expect(await noSideScroll(page)).toBe(true);

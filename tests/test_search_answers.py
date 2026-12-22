@@ -5,7 +5,7 @@
   list page's question, /quantum-resistant-blockchains/; three pages competed for it), one sentence and the names (0.7.28; the
   full answer with the all-chains count, Bitcoin, Ethereum and the date is in llms.txt), and its FAQPage says exactly what that
   block says; every number equals the count of the data;
-- every chain page answers the question a searcher types ("Is Bitcoin quantum safe?", 比特币量子安全吗？) in its FAQ with facts,
+- every chain page answers the question a searcher types ("Is Bitcoin quantum safe?") in its English FAQ with facts,
   word for word as the page shows it, and never calls the chain safe or secure;
 - /view/ is the status list, canonical to the list page and out of the sitemap: its intro opens with the date, every chain once in the group of what a holder can do, no ranking;
 - llms.txt and zh/llms.txt open with short answers whose numbers equal the data, and keep the licence and the citation lines;
@@ -135,17 +135,19 @@ class SearchAnswers(unittest.TestCase):
                 with self.subTest(chain=c['id'], lang=lang):
                     page = read(self.site, f"{pre}chains/{c['id']}")
                     qs = next(b for b in blocks(page) if b['@type'] == 'FAQPage')['mainEntity']
+                    if lang == 'zh':  # 0.7.30: not asked in Chinese; the page does not use the word 安全 for it
+                        self.assertFalse([q for q in qs if '安全' in q['name'] + q['acceptedAnswer']['text']])
+                        continue
                     q = qs[-1]
-                    nm = (c.get('zh_name') if lang == 'zh' and c.get('zh_name') else c['name'])
-                    sp = ' ' if nm[-1].isascii() else ''
-                    # a long English name is put first ("X: is it quantum safe?") so the question and the page heading do not share 30 characters
-                    self.assertIn(q['name'], (f'Is {nm} quantum safe?', f'{nm}: is it quantum safe?') if lang == 'en' else (f'{nm}{sp}量子安全吗？',))
+                    nm = c['name']
+                    # a long name is put first ("X: is it quantum safe?") so the question and the page heading do not share 30 characters
+                    self.assertIn(q['name'], (f'Is {nm} quantum safe?', f'{nm}: is it quantum safe?'))
                     a = q['acceptedAnswer']['text']
                     self.assertIn(a, shown_lines(re.search(r'<h2>' + re.escape(q['name']) + r'</h2>\s*<div class="hs-b">(.*?)</div>', re.sub(r'<span class="nb-w">([^<]*)</span>', r'\1', page.replace('\xa0', ' ')), re.S).group(1), lang, tight=True))
                     if c['stage']:  # stage 0 says that no public plan has been found instead
-                        self.assertIn(f"stage {c['stage']}" if lang == 'en' else f"阶段 {c['stage']}", a)
+                        self.assertIn(f"stage {c['stage']}", a)
                     else:
-                        self.assertIn('no public plan found' if lang == 'en' else '没有查到公开计划', a)
+                        self.assertIn('no public plan found', a)
                     # facts, never a verdict: the word is in the question only (and in the denial "not a security rating")
                     self.assertEqual(B.banned_words(a), [], a)
                     self.assertNotRegex(a.replace("not a security rating", '').replace('不是安全评级', ''), r'(?i)\b(safe|secure|insecure|unsafe)\b|安全|不安全')
@@ -156,8 +158,8 @@ class SearchAnswers(unittest.TestCase):
         self.assertIn('Coins with exposed public keys', en)
         self.assertIn('6.04 million BTC (30.2% of issued supply)', en)
         zh = shown(read(self.site, 'zh/chains/bitcoin'))
-        self.assertIn('比特币主网还没有抗量子签名，处于阶段 2（提案）。', zh)
-        self.assertIn('只记录已上线的内容，不是安全评级。', zh)
+        self.assertIn('还不能', zh)
+        self.assertNotIn('量子安全', zh)
 
     def test_a_chain_page_still_has_one_description_and_title(self):
         for lang, pre in LANGS:

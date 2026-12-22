@@ -43,10 +43,30 @@ class Rule(unittest.TestCase):
     """The written rule, case by case: a wrong or overstated answer is the worst failure of this page."""
 
     def test_the_rule(self):
-        w, c, s = ({'use': u} for u in ('wallet', 'command', 'sdk'))
-        for want, args in (('yes', (5,)), ('partly', (5, True)), ('partly', (4, False, w)), ('partly', (4, False, c)), ('no', (4, False, s)), ('no', (4,)), ('no', (4, False, {})),
-                           ('no', (3,)), ('no', (3, False, w)), ('no', (2,)), ('no', (1,)), ('no', (0,)), ('pending', (5, False, None, True)), ('pending', (4, False, w, True))):
+        for want, args in (('yes', (5,)), ('partly', (5, True)), ('partly', (4,)), ('partly', (4, True)), ('no', (3,)), ('no', (2,)), ('no', (1,)), ('no', (0,)),
+                           ('pending', (5, False, True)), ('pending', (4, False, True))):
             self.assertEqual(ANS.verdict(*args), want, args)
+        self.assertEqual([ANS.has_tool(t) for t in ({'use': 'wallet'}, {'use': 'command'}, {'use': 'sdk'}, {}, None)], [True, True, False, False, False])
+
+    def test_a_partly_reason_names_the_limit(self):
+        """"Partly" alone, or with a vague reason, would oversell: at stage 4 the reason names the wallet, the command line, developer
+        tools only or that none is confirmed, and it fits what is recorded (pq_tool)."""
+        H = json.loads((ROOT / 'data/holders.json').read_text(encoding='utf-8'))
+        for c, k in ANS.rows():
+            a = H[c['id']]['answer']
+            if c['stage'] != 4:
+                continue
+            with self.subTest(chain=c['id']):
+                self.assertEqual(k, 'partly')
+                self.assertTrue(ANS.limited(a), a)
+                use = (c.get('pq_tool') or {}).get('use')
+                if use == 'command':
+                    self.assertRegex(a['en'], r'(?i)command'); self.assertIn('命令', a['zh'])
+                elif use == 'sdk':
+                    self.assertRegex(a['en'], r'(?i)only a developer|SDK'); self.assertRegex(a['zh'], r'只核实到.*(?:SDK|开发)')
+                elif not use:
+                    self.assertRegex(a['en'], r'(?i)\bno wallet|does not|unaudited.*not for mainnet'); self.assertRegex(a['zh'], r'没核实到|不支持|不要用于主网')
+        self.assertFalse(ANS.limited({'en': 'Accounts can opt in; the old key stays the default.', 'zh': '账户可以自选；默认仍是旧密钥。'}))
 
     def test_each_answer_agrees_with_the_data(self):
         for c, k in ANS.rows():
@@ -55,8 +75,6 @@ class Rule(unittest.TestCase):
                     self.assertEqual(c['stage'], 5)
                     self.assertNotIn('broken', c.get('algo_chips') or [])
                 if k == 'partly' and c['stage'] == 4:
-                    self.assertIn(c['pq_tool']['use'], ('wallet', 'command'))
-                    self.assertTrue(c['pq_tool']['url'].startswith('https://'), 'the tool a holder can use has a source')
                     self.assertTrue(c['pq_mainnet_since'], 'live on mainnet since a recorded day')
                 if c['stage'] < 4:
                     self.assertEqual(k, 'no')
@@ -100,8 +118,10 @@ class Pages(unittest.TestCase):
             ans = text_of(m.group(3))
             day = c['last_reviewed'] if lang == 'zh' else B.say_date(c['last_reviewed'], 'en')
             word = ANS.WORDS[k][lang]
-            self.assertTrue(ans.startswith(f'{word} , checked {day}: ' if lang == 'en' else word), ans)
+            self.assertTrue(ans.startswith(f'{word} , checked {day} : ' if lang == 'en' else word), ans)
             self.assertIn(day, ans)
+            head = h[h.index('<h1'):h.index('class="card answer')]
+            self.assertEqual(text_of(re.sub(r'<div class="pg-share">.*', '', head, flags=re.S)).count(day), 1, 'the day it was checked is said once at the top')
             # nothing about sharing before the answer, in the page or in its text
             before = body[:m.end()]
             self.assertNotRegex(before, r'class="[^"]*\b(?:share|share-pop|pg-share|embx|cite)\b')
@@ -147,7 +167,8 @@ class Pages(unittest.TestCase):
         lines = {'en': collections.Counter(), 'zh': collections.Counter()}
         for c, lang, h in self.each():
             secs = dict(re.findall(r'<section class="hs" id="(ha-\w+)">(.*?)</section>', h, re.S))
-            self.assertEqual(list(secs), ['ha-sig', 'ha-plan', 'ha-act', 'ha-sq'])
+            self.assertEqual(list(secs), ['ha-sig', 'ha-plan', 'ha-act'] + ['ha-sq'] * (lang == 'en'))
+            self.assertNotIn('量子安全' if lang == 'zh' else '\0', h, 'the Chinese page does not ask it')
             for k, s in secs.items():
                 self.assertRegex(s, r'^<h2>.+?</h2><div class="hs-b">', k)
                 self.assertGreater(len(text_of(s.split('</h2>')[1])), 4, f'{k}: an answer or a line saying there is none')
@@ -179,7 +200,6 @@ class Pages(unittest.TestCase):
         by = {c['id']: c for c in self.chains}
         yes = [c for c in self.chains if ANS.of_chain(c) == 'yes']
         five, four = [c for c in self.chains if c['stage'] == 5], [c for c in self.chains if c['stage'] == 4]
-        none4 = [c for c in four if ANS.of_chain(c) != 'partly']
         n = len(self.chains)
         page = lambda rel: (self.site / rel / 'index.html').read_text(encoding='utf-8')
         chain = lambda cid: lambda s, lang: self.assertTrue(s[0].startswith(ANS.WORDS[ANS.of_chain(by[cid])][lang]), s[0])
@@ -193,7 +213,7 @@ class Pages(unittest.TestCase):
             self.assertRegex(s[0], rf'\b{len(five)} of the {n} blockchains' if lang == 'en' else rf'{n} 条区块链里共 {len(five)} 条')
             t = ' '.join(s)
             for c in four:
-                (self.assertIn if ANS.of_chain(c) == 'partly' else self.assertNotIn)(name(c), t)
+                (self.assertIn if ANS.has_tool(c.get('pq_tool')) else self.assertNotIn)(name(c), t)
             self.assertIn(f'That makes {len(five) + len(four)} ' if lang == 'en' else f'合计 {len(five) + len(four)} 条', t)
             for c in five:  # a caveat is said where the name is
                 if ANS.of_chain(c) != 'yes':
@@ -203,8 +223,8 @@ class Pages(unittest.TestCase):
             self.assertTrue(s[0].startswith('Quantum computers cannot break Bitcoin\'s signatures today' if lang == 'en' else '今天的量子计算机还破解不了比特币的签名'), s[0])
             self.assertRegex(s[0], r'NIST, October 2026.*large enough future one could.*BIP-360' if lang == 'en' else r'NIST，2026 年 10 月.*将来足够大的量子计算机，可以.*BIP-360')
             no = n - len(five) - len(four)
-            self.assertGreater(2 * (no + len(none4)), n, '"most" is true')
-            self.assertRegex(s[1], rf'^On most of the {n} chains we list, holders cannot use post-quantum signatures today: {no} .*on {len(none4)} more' if lang == 'en' else rf'^本站收录的 {n} 条链里，大多数链的持币人今天还用不上抗量子签名：{no} 条.*另有 {len(none4)} 条')
+            self.assertGreater(2 * no, n, '"most" is true')
+            self.assertRegex(s[1], rf'^On most of the {n} chains we list, holders cannot use post-quantum signatures today: {no} do not accept them on mainnet' if lang == 'en' else rf'^本站收录的 {n} 条链里，大多数链的持币人今天还用不上抗量子签名：{no} 条主网不接受')
             self.assertNotRegex(' '.join(s), r'(?i)\b(?:safe|secure)\b|安全')
             h = page(('zh/' if lang == 'zh' else '') + 'quantum-threat')
             for src in (B.IR8547_URL, B.BIP360_URL):  # both halves of the first sentence have their source on the page
