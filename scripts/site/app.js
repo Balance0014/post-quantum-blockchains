@@ -3595,6 +3595,8 @@ const srcShort = (u, brief) => {
     }
     /* code on another forge (Gitea, GitLab, Codeberg): a file by its name, a commit by its short id, a repository by its name */
     if (/^(git\.|gitea\.|gitlab\.)|^(gitlab\.com|codeberg\.org|bitbucket\.org)$/.test(h) && seg.length >= 2) {
+      const mr = seg.indexOf("merge_requests");
+      if (mr > 0 && seg[mr + 1]) return zh ? `合并请求 #${seg[mr + 1]}` : `Merge request #${seg[mr + 1]}`;
       const k = seg.findIndex((p) => /^(src|blob|tree|raw|-)$/.test(p)), cm = seg.findIndex((p) => /^commits?$/.test(p));
       if (cm >= 0 && seg[cm + 1] && (k < 0 || cm < k)) return zh ? `提交 ${seg[cm + 1].slice(0, 7)}` : `Commit ${seg[cm + 1].slice(0, 7)}`;
       if (k >= 0 && seg.length > k + 2) return zh && !/\./.test(seg[seg.length - 1]) ? `「${seg[seg.length - 1]}」` : seg[seg.length - 1];

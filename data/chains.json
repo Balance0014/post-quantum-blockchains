@@ -14474,7 +14474,7 @@
     },
     "watch": {
      "en": "The Slush wallet's public release, which Sui plans for January 2027. Address aliases, which let an existing address switch keys, launched in March 2026, according to Sui.",
-     "zh": "Slush 钱包的正式版，Sui 计划 2027 年 1 月发布。地址别名可以让现有地址更换密钥，Sui 称已在 2026 年 3 月上线。"
+     "zh": "Sui 计划 2027 年 1 月发布 Slush 钱包正式版。地址别名可以让现有地址更换密钥，Sui 称已在 2026 年 3 月上线。"
     },
     "can": {
      "en": "Create an ML-DSA-65 address with the official TypeScript SDK or the sui keytool, then move SUI to it.",
@@ -25274,7 +25274,7 @@
      "date": "2026-12-03",
      "type": "code",
      "grade": "primary",
-     "name": "thornode merge request !5449: post-quantum accounts",
+     "name": "Post-quantum accounts: thornode merge request !5449",
      "zh": "thornode 第 5449 号合并请求：抗量子账户",
      "status": {
       "en": "Open; stacked on !5448",

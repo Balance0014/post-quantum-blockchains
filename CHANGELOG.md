@@ -18,15 +18,22 @@ Each release opens with a short summary; the details follow.
 - Canton (stage 1, unchanged): the validators' vote of 18 December is recorded. It approved the MainNet upgrade that enables ML-DSA-65 for 19 December. Canton Network says it is live (its own post, quoted by The Block); we have no reading from the network yet, and the page says so instead of "not deployed".
 - Every chain names the signature its ordinary accounts use today, with a source. For X Layer, Plasma, Gnosis and Kite the page says it is inferred: the chain is EVM-compatible and Ethereum's client signs with ECDSA.
 - Bittensor: the line on validators' ML-DSA-44 block signatures names its source, the project's docs, and the block we read. A new check stops a flat statement about something its own milestone says we have not read or confirmed.
-- Starknet and Zcash: the first line follows the wallets. Starknet's Bramble wallet offers it, unaudited, and its own documentation says it is not for mainnet funds yet; Zcash's Zodl for Android has it since 3.23.0.
+- Starknet and Zcash: the first line follows the wallets. Starknet's Bramble wallet offers it, unaudited, and its own documentation says it is not for mainnet funds yet; Zcash's Zodl has it for Android since 3.23.0 and for iPhone since 3.23.1.
 - Cardano: we had said its developer IOG gives no dates. IOG's working draft of 11 December gives targets (a minimum post-quantum mode in Q4 2027, broader activation from March 2028 to January 2029, migration to December 2029); they are now in the timeline, the plan and the holder lines, always as targets in a working draft. Stage unchanged.
 - TRON: the algorithm line says that Falcon-512 is switched on in the testnet and ML-DSA-44 is built but not switched on. A new check compares every stage 3 chain's algorithm line with its signature table.
 - Chain pages on a phone: the contents bar slides away only once it is stuck under the header. Before that it slid up over the card above and covered its buttons.
 - Below stage 3, the "Public audit" box says what post-quantum signature code the chain's record names (only unmerged code, a test branch, merged but not used to sign transactions, third-party or demo code, node code not public, running but not checked), for 28 chains; it had said "no post-quantum code yet" for all of them. A chain whose record names such code must state it.
 - Share texts: Raqcoin's says the chain still accepts old keys; Quantaureum's leaves out a news line that repeated its first one; Canton's says that the network reports it live and that we have not confirmed it. Every news text is tested to fit one post with its news sentence whole.
 - Page dates ignore line-break markup, so a page keeps its date when only the way its lines break changes.
-- The patrol's merged-code search skips repositories hosted outside GitHub.
+- Corrected: eight chain pages said there was no post-quantum code, only a demo, or nothing merged, and the chain's own repository said otherwise. Merged, and used for nothing on a public network yet: Ethereum (leanSPHINCS code in go-ethereum, 14 December), Internet Computer (ML-DSA-65 verification, 14 December), Celestia (ML-DSA-65 accounts, 18 December, switched off), Dash (ML-DSA-65 and SLH-DSA-SHA2-128s, 18 December) and THORChain (node keys, 22 December; accounts are still open). Open pull requests on the node: TON, Stacks and Monad. Every listed or pending chain below stage 4 that has a public code repository was compared with it, 64 in all; nine others have none. No stage changes.
+- Corrected: Sui's three different sentences about its Slush wallet are one, and address aliases are dated March 2026.
+- Corrected, smaller: NEAR (Meteor Wallet), Nervos CKB (a third-party wallet, Quantum Purse), Quantus (ordinary transfers, not every transfer), QuantumCoin (the older Dilithium hybrid is still accepted), Q-BitX (the official wallets make post-quantum addresses), Dogecoin (ML-DSA-87 joined the draft on 12 December), Monad (MIP-24 and MIP-27 are both in Review) and Cardano (a conditional deadline).
+- Below stage 4, the top of a chain page says a fact once or twice instead of four or five times.
+- Share texts name no start date when the page has none.
+- On touch screens the image buttons under "Ready to post" no longer cover their date line.
+- The patrol reads the pull requests of every listed chain's code repository every day, on GitHub and GitLab, and keeps one issue open while a page says none, demo or unmerged and the repository says otherwise. It had used GitHub's search, which returned nothing in the patrol's runs. The proposal search reads the same way.
 - The daily proposal search also watches dogecoin/dips, 18 other official proposal repositories of listed chains and three wallet repositories.
+- The live site check also starts by itself after each completed Website deployment.
 
 ## 0.7.29 — December 22, 2026
 
