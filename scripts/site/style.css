@@ -994,8 +994,8 @@ tbody.enter tr{animation:rowin 250ms ease both}
 .fls{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .fl{display:inline-block;font-size:var(--t-xs);line-height:1.3;padding:1px 7px;border-radius:var(--r-full);border:1px solid color-mix(in srgb,var(--warn) 45%,transparent);color:var(--ink-2);background:color-mix(in srgb,var(--warn) 8%,var(--surface))}
 .cap .fls{margin:0 0 0 auto}
-/* narrow phones: the brand name wraps onto two lines instead of being cut off */
-@media (max-width:440px){.brand .bn{font-size:14px;line-height:1.15;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal;hyphens:manual}}
+/* narrow phones (up to 440px): the header shows the logo alone, so the site name never wraps or is cut on any page, with or without the search button; the name stays for screen readers */
+@media (max-width:440px){.brand .bn{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}}
 /* the browser skips layout and paint for sections far below the first screen until they come near;
    the sizes are placeholders, and "auto" keeps each section's real size once it has been drawn */
 /* a section drawn lazily keeps a placeholder of about its own height until it is drawn, so the scroll bar, jumps to a section and

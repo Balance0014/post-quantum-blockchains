@@ -240,7 +240,7 @@ test.describe('Fits the screen', () => {
       await page.goto(u(''));
       const r = await page.evaluate(() => ({
         multi: [...document.querySelectorAll('header .ng-b, header .ng-a')].filter((e) => e.getClientRects().length > 1 || e.getBoundingClientRect().height > 48).map((e) => e.textContent.trim()),
-        cut: (() => { const b = document.querySelector('.brand .bn'); return !!b && b.scrollWidth > b.clientWidth; })(),
+        cut: (() => { const b = document.querySelector('.brand .bn'); return !!b && getComputedStyle(b).position !== 'absolute' && b.scrollWidth > b.clientWidth; })(), /* up to 440px the name is read by screen readers and the logo alone is drawn */
         split: [...document.querySelectorAll('h1 .term.nb, h2 .term.nb, h3 .term.nb')].filter((e) => e.getClientRects().length > 1).map((e) => e.textContent.trim()),
       }));
       expect(r.multi, 'header links on two lines').toEqual([]);
