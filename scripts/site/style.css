@@ -2437,7 +2437,7 @@ a[href]:active,button:not(:disabled):active,summary:active,[role=button]:active,
   .nmr a,.xc,.timeline .body a,h2>a,.prose p>a:not(.btn),.bp-src{position:relative;z-index:1}
   .nmr a::after,.xc::after,.timeline .body a::after,h2>a::after,.dcard .more-l::after,.prose p>a:not(.btn)::after,.bp-src::after{content:"";position:absolute;left:min(-4px,calc(50% - 22px));right:min(-4px,calc(50% - 22px));top:50%;height:44px;transform:translateY(-50%)}
   .dcard .more-l{position:relative}
-  .lp-strip h2 a,th>a,td>a,th .zh-keep>a,.m-more p>a,.ab-fix .zh-keep>a,.kv-stack>a{display:inline-block;padding:14px 8px;margin:-14px -8px;position:relative;z-index:1;min-width:44px}
+  .lp-strip h2 a,th>a,td>a:where(:not(.btn)) /* a button has its own 44px: with these margins the image buttons on a phone lay over their date line */,th .zh-keep>a,.m-more p>a,.ab-fix .zh-keep>a,.kv-stack>a{display:inline-block;padding:14px 8px;margin:-14px -8px;position:relative;z-index:1;min-width:44px}
   .lp-strip h2 a::after,th>a::after,td>a::after,th .zh-keep>a::after,.m-more p>a::after,.ab-fix .zh-keep>a::after{display:none}
 }
 
