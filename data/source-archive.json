@@ -45,6 +45,10 @@
    "snapshot": "https://web.archive.org/web/20260520103253/https://cellframe.net/blog/ama-with-ceo-dmitry-gerasimov-july-13-2023/",
    "date": "2026-05-20"
   },
+  "https://dashboard.internetcomputer.org/proposal/145697": {
+   "snapshot": "https://web.archive.org/web/20261221130946/https://dashboard.internetcomputer.org/proposal/145697",
+   "date": "2026-12-21"
+  },
   "https://dashboard.internetcomputer.org/proposal/35660": {
    "snapshot": "https://web.archive.org/web/20261204114911/https://dashboard.internetcomputer.org/proposal/35660",
    "date": "2026-12-04"
@@ -453,6 +457,14 @@
    "snapshot": "https://web.archive.org/web/20260331173141/https://github.com/XinFinOrg/XDPoSChain/tree/poc_falcon",
    "date": "2026-03-31"
   },
+  "https://github.com/ZcashFoundation/zcashd/releases/tag/zebra-compat-v1.4.0": {
+   "snapshot": "https://web.archive.org/web/20261221131059/https://github.com/ZcashFoundation/zcashd/releases/tag/zebra-compat-v1.4.0",
+   "date": "2026-12-21"
+  },
+  "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0": {
+   "snapshot": "https://web.archive.org/web/20261221131204/https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0",
+   "date": "2026-12-21"
+  },
   "https://github.com/abcmint/abcmint/blob/50594f47b04b1f0119804eafda9fc9d58ad712cb/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L179": {
    "snapshot": "https://web.archive.org/web/20261204115325/https://github.com/abcmint/abcmint/blob/50594f47b04b1f0119804eafda9fc9d58ad712cb/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L179",
    "date": "2026-12-04"
@@ -465,6 +477,10 @@
    "snapshot": "https://web.archive.org/web/20250120234110/https://github.com/akash-network/AEP",
    "date": "2025-01-20"
   },
+  "https://github.com/akash-network/AEP/blob/7318454abf688503b752a4bcf19a64fbf082ac42/spec/aep-97/README.md": {
+   "snapshot": "https://web.archive.org/web/20261221131304/https://github.com/akash-network/AEP/blob/7318454abf688503b752a4bcf19a64fbf082ac42/spec/aep-97/README.md",
+   "date": "2026-12-21"
+  },
   "https://github.com/akash-network/node": {
    "snapshot": "https://web.archive.org/web/20260722021005/https://github.com/akash-network/node",
    "date": "2026-07-22"
@@ -476,6 +492,10 @@
   "https://github.com/algorand/go-algorand/releases/tag/v5.1.1-stable": {
    "snapshot": "https://web.archive.org/web/20261207112943/https://github.com/algorand/go-algorand/releases/tag/v5.1.1-stable",
    "date": "2026-12-07"
+  },
+  "https://github.com/algorand/go-algorand/releases/tag/v5.1.2-stable": {
+   "snapshot": "https://web.archive.org/web/20261217184317/https://github.com/algorand/go-algorand/releases/tag/v5.1.2-stable",
+   "date": "2026-12-17"
   },
   "https://github.com/anza-xyz/solana-sdk/pull/537": {
    "snapshot": "https://web.archive.org/web/20261205135515/https://github.com/anza-xyz/solana-sdk/pull/537",
@@ -513,6 +533,14 @@
    "snapshot": "https://web.archive.org/web/20261201011324/https://github.com/ava-labs/avalanchego",
    "date": "2026-12-01"
   },
+  "https://github.com/ava-labs/avalanchego/pull/6480": {
+   "snapshot": "https://web.archive.org/web/20261209092024/https://github.com/ava-labs/avalanchego/pull/6480",
+   "date": "2026-12-09"
+  },
+  "https://github.com/ava-labs/libevm/pull/329": {
+   "snapshot": "https://web.archive.org/web/20261209152311/https://github.com/ava-labs/libevm/pull/329",
+   "date": "2026-12-09"
+  },
   "https://github.com/avalanche-foundation/ACPs": {
    "snapshot": "https://web.archive.org/web/20250718064434/https://github.com/avalanche-foundation/ACPs",
    "date": "2025-07-18"
@@ -520,6 +548,14 @@
   "https://github.com/avalanche-foundation/ACPs/pull/278": {
    "snapshot": "https://web.archive.org/web/20261207203933/https://github.com/avalanche-foundation/ACPs/pull/278",
    "date": "2026-12-07"
+  },
+  "https://github.com/aztec-labs-eng/aztec-node/pull/692": {
+   "snapshot": "https://web.archive.org/web/20261222041946/https://github.com/aztec-labs-eng/aztec-node/pull/692",
+   "date": "2026-12-22"
+  },
+  "https://github.com/aztec-labs-eng/aztec-node/pull/852": {
+   "snapshot": "https://web.archive.org/web/20261222051528/https://github.com/aztec-labs-eng/aztec-node/pull/852",
+   "date": "2026-12-22"
   },
   "https://github.com/bitcoin-sv/bitcoin-sv": {
    "snapshot": "https://web.archive.org/web/20260520110331/https://github.com/bitcoin-sv/bitcoin-sv",
@@ -536,6 +572,18 @@
   "https://github.com/bitcoin/bips/pull/2294": {
    "snapshot": "https://web.archive.org/web/20261204170614/https://github.com/bitcoin/bips/pull/2294",
    "date": "2026-12-04"
+  },
+  "https://github.com/bitcoin/bips/pull/2294#event-34936613867": {
+   "snapshot": "https://web.archive.org/web/20261215170840/https://github.com/bitcoin/bips/pull/2294#event-34936613867",
+   "date": "2026-12-15"
+  },
+  "https://github.com/bitcoin/bips/pull/2407": {
+   "snapshot": "https://web.archive.org/web/20261220155837/https://github.com/bitcoin/bips/pull/2407",
+   "date": "2026-12-20"
+  },
+  "https://github.com/bitcoin/bips/pull/2407#issuecomment-7722432012": {
+   "snapshot": "https://web.archive.org/web/20261220155837/https://github.com/bitcoin/bips/pull/2407#issuecomment-7722432012",
+   "date": "2026-12-20"
   },
   "https://github.com/bitcoin/bitcoin/pull/33163": {
    "snapshot": "https://web.archive.org/web/20261202231632/https://github.com/bitcoin/bitcoin/pull/33163",
@@ -568,6 +616,26 @@
   "https://github.com/bnb-chain/BEPs/pull/736": {
    "snapshot": "https://web.archive.org/web/20261207174357/https://github.com/bnb-chain/BEPs/pull/736",
    "date": "2026-12-07"
+  },
+  "https://github.com/bnb-chain/BEPs/pull/743": {
+   "snapshot": "https://web.archive.org/web/20261222042341/https://github.com/bnb-chain/BEPs/pull/743",
+   "date": "2026-12-22"
+  },
+  "https://github.com/bnb-chain/bsc/pull/3917": {
+   "snapshot": "https://web.archive.org/web/20261211021504/https://github.com/bnb-chain/bsc/pull/3917",
+   "date": "2026-12-11"
+  },
+  "https://github.com/bnb-chain/bsc/pull/3927": {
+   "snapshot": "https://web.archive.org/web/20261222051650/https://github.com/bnb-chain/bsc/pull/3927",
+   "date": "2026-12-22"
+  },
+  "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3": {
+   "snapshot": "https://web.archive.org/web/20261222051752/https://github.com/bnb-chain/bsc/releases/tag/v1.8.3",
+   "date": "2026-12-22"
+  },
+  "https://github.com/bnb-chain/erc4337-pqc-wallet-demo": {
+   "snapshot": "https://web.archive.org/web/20261222051855/https://github.com/bnb-chain/erc4337-pqc-wallet-demo",
+   "date": "2026-12-22"
   },
   "https://github.com/bttcprotocol/bttc": {
    "snapshot": "https://web.archive.org/web/20240804151715/https://github.com/bttcprotocol/bttc",
@@ -816,6 +884,9 @@
   "https://github.com/XRPLF/xrpld/pull/8825": "2026-12-20",
   "https://github.com/XinFinOrg/XDPoSChain/commit/a398a1444d8713f86eda6b731bbce38ca71b978a": "2026-12-20",
   "https://github.com/abcmint/abcmint/commit/10a7c34": "2026-12-13",
+  "https://github.com/burnt-labs/cosmos-sdk/blob/6fdd9b6d78ee806a1869b05a551551a7009196b2/x/auth/ante/sigverify.go#L593-L594": "2026-12-22",
+  "https://github.com/burnt-labs/xion/pull/786": "2026-12-22",
+  "https://github.com/burnt-labs/xion/releases/tag/v35.0.1": "2026-12-22",
   "https://github.com/cardano-foundation/CIPs/blob/09adeffd14c0d57c9fd6ce0944e9f24be421e634/CIP-0206/README.md": "2026-12-14",
   "https://github.com/cardano-foundation/CIPs/tree/master/CPS-0027": "2026-12-14",
   "https://github.com/cardano-foundation/CIPs/tree/master/CPS-0030": "2026-12-16",
