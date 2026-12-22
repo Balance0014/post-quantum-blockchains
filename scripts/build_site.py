@@ -338,8 +338,12 @@ def sig_families(c):
 SS_FILTER = STATUSES
 
 
+SCHEME_FAM = {'mldsa': 'lattice', 'falcon': 'lattice', 'slhdsa': 'hash', 'xmss': 'hash', 'wots': 'hash', 'rainbow': 'multivariate', 'uov': 'multivariate'}
+
+
 def ss_filter(c):
-    sts = {st for _, st in schemes(c)}
+    live = live_families(c)  # a chain at stage 4 or 5 filters by the schemes it runs on mainnet, as sig_families does
+    sts = {st for k, st in schemes(c) if live is None or SCHEME_FAM.get(k) in live or k not in SCHEME_FAM}
     return [k for k in SS_FILTER if k in sts]
 
 
