@@ -1100,8 +1100,8 @@
    "zh": "关注主网上能读到的 ML-DSA-65 交易或参数，以及钱包支持。"
   },
   "action": {
-   "en": "There is no post-quantum step for CC holders to take now; the experimental flag is for node operators testing in their own deployments.",
-   "zh": "CC 持币人现在没有需要采取的抗量子步骤；实验开关是给节点运营方在自己的部署里测试用的。"
+   "en": "No post-quantum step is confirmed for CC holders yet; the official Wallet Gateway still had open tasks for ML-DSA on 22 Dec 2026.",
+   "zh": "还没有核实到 CC 持币人可做的抗量子步骤；2026-12-22 时，官方 Wallet Gateway 的 ML-DSA 任务仍未完成。"
   },
   "stage": 1,
   "answer": {

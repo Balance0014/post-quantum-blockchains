@@ -104,16 +104,16 @@ def title(c, lang, day, k):
     return make(dict(c, ticker='')) if pixels(t) > TITLE_PX else t
 
 
-def rows():
-    """(chain, verdict) for every listed chain, in the order of the site's list: stage 5 first, then by name."""
+def rows(pending=False):
+    """(chain, verdict) for every listed chain (or every one pending listing), in the order of the site's list: stage 5 first, then by name."""
     chains = json.loads((ROOT / 'data' / 'chains.json').read_text(encoding='utf-8'))['chains']
-    return [(c, of_chain(c)) for c in sorted(LST.listed(chains), key=lambda c: (-c['stage'], c['name'].lower()))]
+    return [(c, of_chain(c)) for c in sorted([c for c in chains if LST.is_watch(c)] if pending else LST.listed(chains), key=lambda c: (-c['stage'], c['name'].lower()))]
 
 
 if __name__ == '__main__':
     H = json.loads((ROOT / 'data' / 'holders.json').read_text(encoding='utf-8'))
     print('\t'.join(('chain', 'stage', 'answer', 'reason', 'tool', 'checked', 'title', '中文回答', '中文理由', '中文标题')))
-    for c, k in rows():
+    for c, k in rows() + rows(pending=True):
         t, a = c.get('pq_tool') or {}, H[c['id']]['answer']
         print('\t'.join((c['id'], str(c['stage']), WORDS[k]['en'], a['en'], f"{t['name']} ({t['use']})" if t else '', c['last_reviewed'],
                          title(c, 'en', c['last_reviewed'], k), WORDS[k]['zh'], a['zh'], title(c, 'zh', c['last_reviewed'], k))))
