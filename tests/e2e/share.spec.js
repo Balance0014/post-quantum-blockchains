@@ -290,12 +290,21 @@ const sitemapPaths = async (request, lang) => {
 };
 
 for (let part = 0; part < SHARE_PARTS; part++) {
-test(`Every page in the sitemap has "Share" after its title and lede, in one button style, except the maker and the correction form (专页 12-10) (${part + 1}/${SHARE_PARTS})`, async ({ page, request, lang, browserName, isMobile }) => {
+test(`Every page people can share has "Share" after its title and lede, in one button style, except the maker and the correction form (专页 12-10) (${part + 1}/${SHARE_PARTS})`, async ({ page, request, lang, browserName, isMobile }) => {
   test.skip(browserName !== 'chromium' || isMobile, 'one pass per language: the menu is the same markup on every engine and size, tested there by the other share tests');
   test.setTimeout(180000);
   let paths = await sitemapPaths(request, lang);
   expect(paths.length).toBeGreaterThan(100);
-  paths.push(`${lang === 'zh' ? 'zh/' : ''}view/?c=btc,eth,sol`); // a picked overview is not in the sitemap; its buttons were the ones that differed
+  const pre = lang === 'zh' ? 'zh/' : '';
+  // 0.7.30: /view/, the pages about one designer and those about one pair of chains left the sitemap; people still share them
+  paths.push(`${pre}view/`);
+  for (const kind of ['designers', 'compare']) {
+    const html = await (await request.get(`${pre}${kind}/`)).text();
+    const subs = [...new Set([...html.matchAll(new RegExp(`href="[^"]*/${pre}${kind}/([a-z0-9-]+)/"`, 'g'))].map((m) => `${pre}${kind}/${m[1]}/`))];
+    expect(subs.length, `${kind}: the index page links its pages`).toBeGreaterThan(10);
+    paths.push(...subs);
+  }
+  paths.push(`${pre}view/?c=btc,eth,sol`); // a picked overview is not in the sitemap; its buttons were the ones that differed
   if (!fullShare()) {
     test.skip(part > 0, 'PR CI samples one page of each type in the first part; FULL_SHARE=1 walks every page');
     paths = sampleByType(paths);

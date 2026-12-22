@@ -12,6 +12,7 @@ from export import outputs
 from bitcoin_capacity import serialized as capacity_output
 import patrol
 import stage_triggers
+import answer as ANS
 from rank import TOP_N, PENDING_DAYS, overdue
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -182,6 +183,9 @@ def timeline_errors(c):
             out.append(f'{cid}: pq_tool is recorded for stage 4 chains only')
         if not ((t.get('name') or '').strip() and urlsplit(t.get('url') or '').scheme=='https'):
             out.append(f'{cid}: pq_tool needs a name and the https url of the source that shows it')
+        # 0.7.30: who can use it decides whether the page may say "Partly" (scripts/answer.py): a wallet, a command, or a developer library only
+        if t.get('use') not in ANS.TOOL_USES:
+            out.append(f"{cid}: pq_tool.use must say who can use it, one of {', '.join(ANS.TOOL_USES)}")
     elif c.get('stage')==4:
         for where,txt in (('holder_can_use_today',c.get('holder_can_use_today')),('four.today',(c.get('four') or {}).get('today'))):
             if txt and (YES_EN.match(txt.get('en') or '') or YES_ZH.match(txt.get('zh') or '')):
@@ -812,6 +816,37 @@ def restage_errors(chains,history):
                 out.append(f'{cid}: newest check {newest} is older than the last stage change {last[cid]} (re-check the other fields)')
     return out
 
+# 0.7.30: a chain page opens with "Is X quantum resistant?" and its answer (scripts/answer.py). The word comes from the stage and the
+# recorded tool; the reason after it (`answer`), the signature used now (`signs`) and the plan's timing (`when`) are the chain's own
+# data/holders.json lines. Each names only schemes and years that the chain's own record already has, so nothing new enters here.
+ANSWER_MAX={'en':90,'zh':42}
+SCHEMES=re.compile(r'ML-DSA(?:-\d+)?|SLH-DSA|ML-KEM|FN-DSA|Falcon(?:-\d+)?|SPHINCS\+|XMSS|WOTS\+|Dilithium\d?|HAWK|UOV|Rainbow|Lamport|Winternitz|ECDSA|Schnorr|[Ee]d25519|[Ss]r25519|secp256k1|BLS')
+OPENS_YES=re.compile(r'(?i)^(?:yes|no|partly|not yet)\b|^(?:能|不能|还不能|部分能)[，。：]')
+def answer_errors(chains,holders):
+    out=[]
+    for c in chains:
+        cid,h=c['id'],holders.get(c['id']) or {}
+        own=json.dumps(c,ensure_ascii=False)+json.dumps({k:v for k,v in h.items() if k not in ('answer','signs','when')},ensure_ascii=False)
+        for k in ('answer','signs','when'):
+            x=h.get(k)
+            if x is None:
+                if k=='answer':
+                    out.append(f'{cid}.answer: missing: the reason that follows Yes, Partly or Not yet at the top of its page')
+                continue
+            for lang in ('en','zh'):
+                t=(x.get(lang) or '').strip()
+                if not t:
+                    out.append(f'{cid}.{k}.{lang}: empty'); continue
+                if len(t)>ANSWER_MAX[lang]:
+                    out.append(f'{cid}.{k}.{lang}: {len(t)} characters, at most {ANSWER_MAX[lang]}: {t}')
+                if k=='answer' and (OPENS_YES.search(t) or not t.endswith('。' if lang=='zh' else '.')):
+                    out.append(f'{cid}.answer.{lang}: give the reason as a sentence, without the word that comes before it: {t}')
+                new=sorted({s for s in SCHEMES.findall(t) if s.lower() not in own.lower()}|{y for y in re.findall(r'20\d\d',t) if y not in own})
+                if new:
+                    out.append(f"{cid}.{k}.{lang}: names {', '.join(new)}, which the chain's own record does not: add the sourced fact there first")
+    return out
+
+
 def stage_text_errors(chains,holders,edge):
     """Text that names a stage still to come must name one above the chain's stage now, and an edge case about a chain
     (section id = chain id) must show the chain's stage now in its heading."""
@@ -988,6 +1023,8 @@ def validate():
     require(not bad,'/notes/ is withdrawn:\n'+'\n'.join('  '+x for x in bad))
     bad=holder_stage_errors(read('chains.json')['chains'],read('holders.json'))
     require(not bad,'For holders out of date:\n'+'\n'.join('  '+x for x in bad))
+    bad=answer_errors(read('chains.json')['chains'],read('holders.json'))
+    require(not bad,'The answer a chain page opens with (0.7.30):\n'+'\n'.join('  data/holders.json '+x for x in bad))
     bad=stage_text_errors(read('chains.json')['chains'],read('holders.json'),read('pages/edge-cases.json'))
     require(not bad,'Text naming a stage is out of step with the stage (0.7.4):\n'+'\n'.join('  '+x for x in bad))
     bad=review_data_errors(read('chains.json')['chains'],read('stage-history.json'),[('holders.json',read('holders.json'))])

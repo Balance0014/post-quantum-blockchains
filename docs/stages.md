@@ -23,6 +23,18 @@ Rules:
 4. Plans and target dates are shown and never rated. A roadmap or plan that the core developers, the foundation or a main client team publish on their own official channel is enough for stage 1, and never for more; "we are evaluating" or "we are scoping a roadmap" is not a roadmap. A protocol specification from the core team of a chain with no proposal process can support stage 2. A project's own statements can never establish stages 3 to 5; that takes working code or data from the chain.
 5. Only a person changes a stage, and only with a primary-source milestone in `data/chains.json`. The weekly patrol never does.
 
+## The answer on a chain page
+
+A chain page opens with "Is X quantum resistant?" and one word. The word follows from the stage and the recorded tool (`pq_tool`), by one rule for every chain (`scripts/answer.py`; run it to print all of them):
+
+| Answer | When |
+| --- | --- |
+| Yes | Stage 5: transfers require a post-quantum signature, or a new wallet gets one by default, and the chain does not still accept keys on publicly broken parameters |
+| Partly | Stage 4, with a sourced official wallet or ready-made command a holder can switch with today (`pq_tool.use` is `wallet` or `command`); coins that are not moved keep the old signature. Also stage 5 where keys on publicly broken parameters are still accepted (Raqcoin) |
+| Not yet | Stages 0 to 3, and stage 4 where the network accepts the signature but no wallet or command for holders is confirmed (none recorded, or a developer library only: `pq_tool.use` is `sdk`) |
+
+A chain pending listing gets "Not confirmed yet". The word says what an ordinary holder can do, not how strong a scheme is; it is not a security rating. The reason after it, the signature in use and the timing of the plan are the chain's lines in `data/holders.json` (`answer`, `signs`, `when`), and `scripts/validate.py` lets them name only schemes and years the chain's own record already has.
+
 ## What evidence each stage needs
 
 Node code means the software that validates blocks and transactions on the official network: the full node, validator client or runtime. An SDK, wallet library, explorer or document shows how to sign, not what the network accepts, so on its own it cannot confirm a stage 3 to 5 feature.
@@ -153,7 +165,8 @@ The map groups each scheme a chain uses by NIST's mathematical family and colors
 | --- | --- | --- |
 | [`data/chains.json`](../data/chains.json) | People, through pull requests | Stage, milestones, summaries, algorithm labels, the endpoint and repository to check, the top-`TOP_N` coins left out |
 | [`data/network.json`](../data/network.json) | [`scripts/patrol.py`](../scripts/patrol.py), weekly | Newest block, latest release, commits in 90 days, watched proposals, status |
-| [`data/holders.json`](../data/holders.json) | People, through pull requests | Three sentences per chain for the "For holders" block: where a holder stands today, the signal to watch, whether to act now; written only from the chain's record |
+| [`data/holders.json`](../data/holders.json) | People, through pull requests | Three sentences per chain for the "For holders" block: where a holder stands today, the signal to watch, whether to act now; and the reason after Yes, Partly or Not yet (`answer`), the signature in use (`signs`) and the plan's timing (`when`); written only from the chain's record |
+| [`data/page-dates.json`](../data/page-dates.json) | [`scripts/page_dates.py`](../scripts/page_dates.py) `--record`, after a build | For each page in the sitemap, the day its own words last changed (the sitemap's `lastmod`) and a signature of those words; `tests/test_page_dates.py` fails when a change is not recorded |
 | [`data/stage-history.json`](../data/stage-history.json) | People, through pull requests | Method versions with the day each took effect, each chain's first published stage and every stage change since, with reason and source. A chain added after the first release needs its `first` entry (the day it was listed and the release): the "New" tag reads it for 14 days, and `scripts/validate.py` fails a chain without one |
 | [`data/nist-signature-people.json`](../data/nist-signature-people.json) and [`data/nist-signature-labels.json`](../data/nist-signature-labels.json) | People, through pull requests | Every signature scheme submitted to NIST and the people named on it, from NIST's pages, for the signature designers page; the labels file holds the standard names, withdrawals and the Chinese text of each NIST status note |
 | [`data/authority-timeline.json`](../data/authority-timeline.json) and [`data/authority-timeline-labels.json`](../data/authority-timeline-labels.json) | People, through pull requests | Official documents on the move to post-quantum cryptography (date, agency, title, verbatim quote, deadlines) and announced milestones, for the official timeline page; the labels file holds the Chinese text |

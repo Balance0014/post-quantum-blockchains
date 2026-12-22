@@ -184,7 +184,7 @@ class BuiltSite(unittest.TestCase):
                 d = meta(page, 'description')
                 self.assertLessEqual(len(d), B.DESC_MAX[lang], d)
                 # 0.7.30: the page's own answer first (the word, the day, the reason), then the stage
-                head = re.match(r'(Yes|Partly|Not yet) \(last checked (\d{4}-\d{2}-\d{2})\)\. ' if lang == 'en' else r'(能|部分能|还不能)（最近核对 (\d{4}-\d{2}-\d{2})）：', d)
+                head = re.match(r'.+?: (Yes|Partly|Not yet) \(last checked (\d{4}-\d{2}-\d{2})\)\. ' if lang == 'en' else r'.+?：(能|部分能|还不能)（最近核对 (\d{4}-\d{2}-\d{2})）：', d)
                 self.assertIsNotNone(head, f'the description starts with the answer and the check date: {d}')
                 rest = re.sub(r' ?Stage \d on the 0–5 scale: [^.]+\.|阶段 \d（0–5）：[^。]+。', '', d[head.end():]).strip()
                 self.assertTrue(rest, f'the description carries the reason too: {d}')

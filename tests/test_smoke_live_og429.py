@@ -19,7 +19,8 @@ def site(n, image_code):
     xml = ''.join(f'<loc>{u}</loc>' for u in locs)
 
     def get(url, ua=None):
-        return (200, xml) if url.endswith('sitemap.xml') else (200, PAGE.format(url + 'card.png'))
+        kind = next((k for k in ('zh/designers/', 'zh/compare/', 'designers/', 'compare/') if url == BASE + k), '')  # an index page links its pages
+        return (200, xml) if url.endswith('sitemap.xml') else (200, PAGE.format(url + 'card.png') + (f'<a href="/b/{kind}one/">' if kind else ''))
 
     def head(url, ua=None):
         return (image_code(url), 'image/png')
@@ -42,6 +43,12 @@ class OgImage429(unittest.TestCase):
     def test_a_404_still_fails(self):
         S.get, S.head = site(100, lambda u: 404 if u.startswith(BASE + 'p1/') else 200)
         self.assertEqual(len(S.og_image_problems(BASE)), 2)
+
+    def test_pages_out_of_the_sitemap_are_sampled(self):
+        """0.7.30: designer and pair pages, and /view/, left the sitemap and are still shared."""
+        for rel in ('designers/one/', 'zh/compare/one/', 'zh/view/'):
+            S.get, S.head = site(5, lambda u: 404 if u.startswith(BASE + rel) else 200)
+            self.assertEqual(len(S.og_image_problems(BASE)), 2, rel)
 
     def test_mostly_429_fails_as_unchecked(self):
         S.get, S.head = site(20, lambda u: 429)

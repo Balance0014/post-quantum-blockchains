@@ -33,8 +33,10 @@ ABOUT = ('For each page in the sitemap: the day its own words last changed, and 
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 NOT_TEXT = {'script', 'style', 'svg', 'template', 'noscript'}
 # share panel and citations · counts of posts on X (chain page, home cards) · neighbouring chains · downloads of recent news ·
-# "Checked on <data date>" · chains with nothing new for a year · the coins left out, by today's rank
-SKIP = {'share', 'pg-share', 'cite', 'snips', 'prog-xc', 'talk', 'xk', 'cnav', 'flash', 'fl-fold', 'pg-date', 'q-quiet', 'left'}
+# "Checked on <data date>" · chains with nothing new for a year · the coins left out, by today's rank · the furniture many pages share
+# (breadcrumb, contents list, how to reach us, how to follow updates)
+SKIP = {'share', 'pg-share', 'cite', 'snips', 'prog-xc', 'talk', 'xk', 'cnav', 'flash', 'fl-fold', 'pg-date', 'q-quiet', 'left',
+        'crumb', 'toc', 'subbox', 'nogh', 'contacts'}
 SKIP_ID = {'fig-run', 'cite'}  # days on mainnet so far; the citation block of the data page
 SKIP_REF = {'bg_rank'}  # a chain's market-cap rank
 # an element marked data-live in scripts/site/app.js holds what a machine reads every day (block height and time, market cap)

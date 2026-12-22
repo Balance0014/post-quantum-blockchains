@@ -1206,7 +1206,8 @@ def chain_desc(v, lang, card):
     zh, s, a = lang == 'zh', v['stage'], page_answer(v, lang)
     # a chain at stage 0 may have said it is looking into this (2026-12-16): what it lacks is a public plan
     name = STAGE_NAMES[lang][s] if s else '还没有公开计划' if zh else 'No public plan'
-    out = (f"{a['w']}（最近核对 {a['d']}）：{a['r']}阶段 {s}（0–5）：{name}。" if zh else f"{a['w']} (last checked {a['d']}). {a['r']} Stage {s} on the 0–5 scale: {name}.")
+    nm = v['zh_name'] if zh and v['zh_name'] else v['name']  # two chains may give the same reason: the name keeps each description its own
+    out = (f"{nm}：{a['w']}（最近核对 {a['d']}）：{a['r']}阶段 {s}（0–5）：{name}。" if zh else f"{nm}: {a['w']} (last checked {a['d']}). {a['r']} Stage {s} on the 0–5 scale: {name}.")
     if len(out) > DESC_MAX[lang]:
         out = out[:out.rindex('阶段 ' if zh else ' Stage ')]
     lo, room = META_RANGE[lang][0], DESC_MAX[lang] - len(out) - (not zh)
@@ -2740,7 +2741,7 @@ def page_answer(v, lang):
     the chain was last checked."""
     k = ANS.of_view(v)
     r = ANS.PENDING if k == 'pending' else v['hold']['answer']
-    return {'q': ANS.question(v, lang), 'k': k, 'w': ANS.WORDS[k][lang], 'r': r[lang], 'd': chain_date(v)}
+    return {'q': ANS.question(v, lang), 'k': k, 'w': ANS.WORDS[k][lang], 'r': r[lang], 'd': chain_date(v), 'm': ANS.MEANS.get(k, {}).get(lang)}
 
 
 def safe_answer(v, nm, lang):
@@ -2885,9 +2886,11 @@ def answer_pages(views, head, asof, gov=None):
                  'zh': f'主网今天就能用抗量子签名的 {use} 条区块链，每条写明方案、起始日期和原始出处。'},
         'lede': {'en': f"As of {say_date(asof, 'en')}, {use} of the {total} blockchains we track let holders use post-quantum (quantum-resistant) signatures on mainnet: "
                        f"{dflt} by default and {optin} as an opt-in. "
+                       + (f"For {len(d4_no)} of the opt-in ones, no wallet or command for holders is confirmed. " if d4_no else '')
                        + (f"Of the {len(major)} major chains still on classical signatures, {len(major_use)} {'offers' if len(major_use) == 1 else 'offer'} them: {mu['en']}. " if major_use else
                           f"None of the {len(major)} major chains still on classical signatures offers them yet. ") + big_en,
                  'zh': f"截至 {asof}，本站跟踪的 {total} 条区块链里，有 {use} 条的主网能用抗量子签名：{dflt} 条默认使用，{optin} 条由持币人自选。"
+                       + (f"自选的链里有 {len(d4_no)} 条还没核实到持币人能用的钱包或命令。" if d4_no else '')
                        + (f"还在用传统签名的 {len(major)} 条主流链里，{len(major_use)} 条已经能用：{mu['zh']}。" if major_use else
                           f"还在用传统签名的 {len(major)} 条主流链里，还没有一条能用。") + big_zh},
         'sections': [
@@ -2901,7 +2904,8 @@ def answer_pages(views, head, asof, gov=None):
              'body': [{'list': [{'text': {'en': f"{v['name']} (#{v['rank']}): stage {v['stage']} · {STAGE_NAMES['en'][v['stage']]}", 'zh': f"{nm(v)['zh']}（市值第 {v['rank']}）：阶段 {v['stage']} · {STAGE_NAMES['zh'][v['stage']]}"},
                                  'src': src_basis(v)} for v in top10]}]},
             {'id': 'how', 'h': {'en': 'What counts as quantum resistant here', 'zh': '这里怎样才算抗量子'},
-             'body': [{'p': {'en': 'A chain is listed above when holders can sign with a post-quantum scheme on its mainnet today (stage 4 or 5), shown by a primary source: code, a release, chain data or a merged proposal.',
+             'body': [{'list': [{lang: f"{ANS.WORDS[k][lang]}{'：' if lang == 'zh' else ': '}{ANS.MEANS[k][lang]}" for lang in ('en', 'zh')} for k in ('yes', 'partly', 'no')]},
+                      {'p': {'en': 'A chain is listed above when holders can sign with a post-quantum scheme on its mainnet today (stage 4 or 5), shown by a primary source: code, a release, chain data or a merged proposal.',
                              'zh': '持币人今天能在主网上用抗量子方案签名（阶段 4 或 5），并且有原始出处证明（代码、发布版本、链上数据或已合并的提案），才列在上面。'}},
                       {'p': not_rating},
                       {'links': [{'href': site + 'view/', 'text': {'en': f'All {total} chains by stage', 'zh': f'全部 {total} 条链按阶段分组'}},
