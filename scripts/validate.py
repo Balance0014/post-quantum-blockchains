@@ -400,6 +400,10 @@ def validate_chains():
                 require(len(nws['en'])<=170 and len(nws['zh'])<=80,f'news is one or two short sentences: {w}')
                 require(re.search(r'(moved up a step|had new code|new proposal|was revised|往前走了一步|有新提案|有新代码|进度有调整)',nws['en']+nws['zh'],re.I) is None,f'news must say what happened, not that something moved: {w}')
                 require(m.get('source_url'),f'news needs a source: {w}')
+        if c.get('intro') is not None or c.get('intro_sources') is not None:  # 0.7.29: the project introduction of the Basics block
+            bilingual(c.get('intro') or {},f'{cid}.intro')
+            require(isinstance(c.get('intro_sources'),list) and c['intro_sources'],f'intro needs intro_sources: {cid}')
+            for u in c['intro_sources']: https(u,f'{cid}.intro_sources')
         errs=basis_errors(c)
         require(not errs,'Stage sentence (0.7.3 rule D):\n  '+'\n  '.join(errs))
         errs=basis_cite_errors(c,projects_by_id,{s["id"]:s for s in read("sources.json")["sources"]})

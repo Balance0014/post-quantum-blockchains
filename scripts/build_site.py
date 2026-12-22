@@ -416,19 +416,19 @@ def progress(c, checked):
     (not our own checks, and not entries marked progress: false, such as ordinary releases, comments or target dates).
     n90 counts those with a primary source in the 90 days to the check date; latest is the newest of any grade."""
     today = date.fromisoformat(checked)
-    ev = [m for m in c.get('milestones', []) if m.get('verified', True) and not m.get('checked') and m.get('progress', True) and DATED.match(m.get('date') or '')]
+    ev = [m for m in c.get('milestones', []) if m.get('verified', True) and m.get('pq') != 'none' and not m.get('checked') and m.get('progress', True) and DATED.match(m.get('date') or '')]
     age = lambda m: (today - date.fromisoformat(day_of(m['date']))).days
     n90 = sum(1 for m in ev if m.get('grade', 'primary') == 'primary' and 0 <= age(m) <= 90)
     y1 = any(0 <= age(m) <= 365 for m in ev)
     last = max(ev, key=lambda m: day_of(m['date']), default=None)
     latest = {'date': last['date'], 'en': last['name'], 'zh': last.get('zh'), 'grade': last.get('grade', 'primary'),
-              'url': last.get('source_url'), 'type': last['type']} if last else None
+              'url': last.get('source_url'), 'type': last['type'], 'news': last.get('news')} if last else None
     # the "Latest milestone" column: the newest dated timeline row, our own checks excepted; a row that is not counted as
     # progress (progress: false) still shows there, marked as not counted
-    rows = [m for m in c.get('milestones', []) if m.get('verified', True) and not m.get('checked') and DATED.match(m.get('date') or '')]
+    rows = [m for m in c.get('milestones', []) if m.get('verified', True) and m.get('pq') != 'none' and not m.get('checked') and DATED.match(m.get('date') or '')]
     row = max(rows, key=lambda m: day_of(m['date']), default=None)
     last = {'date': row['date'], 'en': row['name'], 'zh': row.get('zh'), 'grade': row.get('grade', 'primary'),
-            'url': row.get('source_url'), 'type': row['type'], 'np': row.get('progress') is False} if row else None
+            'url': row.get('source_url'), 'type': row['type'], 'news': row.get('news'), 'np': row.get('progress') is False} if row else None
     return {'n90': n90, 'y1': y1, 'latest': latest, 'last': last}
 
 
@@ -783,7 +783,7 @@ def basis_source(c, projects, sources):
     if ranked:
         return min(ranked, key=lambda s: SOURCE_ORDER.index(s['source_type']))['url']
     basis = words(c['stage_basis']['en'])
-    ms = [m for m in c.get('milestones', []) if m.get('verified', True) and m.get('source_url')
+    ms = [m for m in c.get('milestones', []) if m.get('verified', True) and m.get('pq') != 'none' and m.get('source_url')
           and m.get('grade', 'primary') in ('primary', 'official') and not NODE_ENDPOINT.search(m['source_url'])]
     best = lambda xs: max(xs, key=lambda m: (len(words(m['name']) & basis), m.get('grade', 'primary') == 'primary', m.get('date') or ''))
     hits = [m for m in ms if m['type'] in BASIS_TYPES.get(c['stage'], ())]
@@ -880,7 +880,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'looked': [{'date': x.get('date'), 'en': x.get('name'), 'zh': x.get('zh'), 'url': x.get('source_url')} for x in c.get('checks', []) if x.get('nothing_found')] if c['stage'] <= 1 else [],
         'group': group_of(c, rank), 'category': category_of(c), 'rank': rank, 'stage': c['stage'], 'algo': c['algo'], 'chips': c['algo_chips'], 'fam': families(c), 'sfam': sig_families(c), 'srole': scheme_roles(c), 'ssf': ss_filter(c),
         'consensus': c.get('consensus'), 'holder': c['holder_can_use_today'], 'note': c.get('note'), 'four': c.get('four'),
-        'latest': {'date': ls.get('date'), 'en': ls.get('text'), 'zh': ls.get('zh'), 'checked': bool(ls.get('is_check_date'))},
+        'latest': {'date': ls.get('date'), 'en': ls.get('text'), 'zh': ls.get('zh'), 'news': ls.get('news'), 'checked': bool(ls.get('is_check_date'))},
         'checked': (n.get('block', {}).get('queried_at_utc') or net.get('checked_at_utc') or '')[:10] or None,
         'reviewed': c['last_reviewed'], 'basis': c['stage_basis'],
         'x_talk': sorted(c.get('x_talk') or [], key=lambda t: t['date'], reverse=True),
@@ -905,13 +905,14 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
                       'grp': m.get('group'),
                       # 0.7.14 (A8): a mainnet step of a chain whose mainnet has no post-quantum signatures yet is a plan, and is tagged "Planned"
                       'plan': m['type'] == 'mainnet' and c['stage'] < 4}
-                     for m in c.get('milestones', []) if m.get('verified', True)],
+                     for m in c.get('milestones', []) if m.get('verified', True) and m.get('pq') != 'none'],
         'closed': [{'date': x.get('date'), 'en': x['name'], 'zh': x.get('zh'), 'url': x.get('url')} for x in c.get('closed_unmerged') or []],
         'nothing': c.get('nothing_public'), 'tool': c.get('pq_tool'),
         'unverified': c.get('unverified', []),
         'sources': srcs,
         'flags': evidence_flags(c, schemes(c), block, xchk, rank),
         'supply': c.get('supply'),
+        'intro': c.get('intro'), 'intro_sources': c.get('intro_sources') or [],
         'algo_note': c.get('algo_note'),
         'history': stage_history(c, hist) if hist else [],
         # added after the first release: the date it was first listed (drives the NEW badge for 14 days); None for the first release's chains
@@ -2556,25 +2557,22 @@ FEATURED_NATIVE = tuple(json.loads(re.search(r'FEATURED_NATIVE = (\[[^\]]*\])', 
 
 
 def native_activity(views, checked, n=8):
-    """The latest activity of each post-quantum native chain, newest first: the newest of its latest dated timeline event, its
-    latest post on X by the project's official account, and its latest code release or commit (from the weekly network check).
-    On the same day an event outranks a post, a post a release, a release a commit. Only dates up to the check date count."""
-    rank = {'tl': 0, 'x': 1, 'rel': 2, 'commit': 3}
+    """0.7.29: the post-quantum fact of each post-quantum native chain, newest first: its newest post-quantum milestone (the plain
+    news sentence of that row, which the build only has for milestones that are about post-quantum work), else the date its
+    post-quantum signatures became the default on mainnet. No commit or release counts, no ordering by them. Only dates up to the check date."""
     out = []
     for v in views:
         if v['category'] != 'native':
             continue
-        cand = [(m['date'], 'tl') for m in v['timeline'] if m.get('date') and len(m['date']) == 10 and m['date'] <= checked]
-        cand += [(t['date'], 'x') for t in v['x_talk'] if t.get('role') == 'official' and t['date'] <= checked]
-        code = (v['net'] or {}).get('code') or {}
-        if code.get('rel_date') and code['rel_date'][:10] <= checked:
-            cand.append((code['rel_date'][:10], 'rel'))
-        if code.get('last') and code['last'][:10] <= checked:
-            cand.append((code['last'][:10], 'commit'))
-        if not cand:
+        rows = [m for m in v['timeline'] if m.get('date') and len(m['date']) == 10 and m['date'] <= checked and m.get('news')]
+        if rows:
+            m = max(rows, key=lambda x: x['date'])
+            d, fact = m['date'], m['news']
+        elif v.get('since') and v['since'].get('date') and v['since']['date'] <= checked:
+            d, fact = v['since']['date'], {'en': 'Quantum-resistant signatures on mainnet by default', 'zh': '主网默认使用抗量子签名'}
+        else:
             continue
-        d, k = max(cand, key=lambda x: (x[0], -rank[x[1]]))
-        out.append({'id': v['id'], 'en': v['name'], 'zh': v['zh_name'] or v['name'], 'date': d, 'kind': k, 'live': (v['net'] or {}).get('status') in ('ok', 'quiet')})
+        out.append({'id': v['id'], 'en': v['name'], 'zh': v['zh_name'] or v['name'], 'date': d, 'fact': fact, 'live': (v['net'] or {}).get('status') in ('ok', 'quiet')})
     out = sorted(out, key=lambda x: (x['date'], x['id']), reverse=True)
     shown = out[:n]
     for f in FEATURED_NATIVE:  # the owner's rule: a featured chain is always among the shown ones, in place of the least recent (never QRL)

@@ -5511,7 +5511,7 @@
     "pq": "core",
     "news": {
      "en": "Nervos CKB deployed a quantum-resistant SPHINCS+ lock script on mainnet, covering all 12 parameter sets.",
-     "zh": "Nervos CKB 在主网部署了抗量子 SPHINCS+ 锁脚本，覆盖全部 12 个参数集。"
+     "zh": "Nervos CKB 在主网部署了抗量子 SPHINCS+ 脚本（lock script），覆盖全部 12 个参数集。"
     }
    },
    "milestones": [
@@ -5526,7 +5526,7 @@
      "pq": "core",
      "news": {
       "en": "Nervos CKB deployed a quantum-resistant SPHINCS+ lock script on mainnet, covering all 12 parameter sets.",
-      "zh": "Nervos CKB 在主网部署了抗量子 SPHINCS+ 锁脚本，覆盖全部 12 个参数集。"
+      "zh": "Nervos CKB 在主网部署了抗量子 SPHINCS+ 脚本（lock script），覆盖全部 12 个参数集。"
      }
     }
    ],
@@ -28544,7 +28544,7 @@
     "pq": "core",
     "news": {
      "en": "Zetaphy's validator operator account was locked to a quantum-resistant ML-DSA-44 key.",
-     "zh": "Zetaphy 验证者运营账户被锁定到抗量子 ML-DSA-44 密钥。"
+     "zh": "Zetaphy 验证者运营账户绑定到了抗量子 ML-DSA-44 密钥。"
     }
    },
    "milestones": [
@@ -28601,7 +28601,7 @@
      "pq": "core",
      "news": {
       "en": "Zetaphy's validator operator account was locked to a quantum-resistant ML-DSA-44 key.",
-      "zh": "Zetaphy 验证者运营账户被锁定到抗量子 ML-DSA-44 密钥。"
+      "zh": "Zetaphy 验证者运营账户绑定到了抗量子 ML-DSA-44 密钥。"
      }
     }
    ],
