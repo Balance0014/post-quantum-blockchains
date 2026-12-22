@@ -21577,7 +21577,7 @@
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "stage_basis": {
-    "en": "On mainnet since 2026-12-21: accounts can switch to an SLH-DSA key (AIP-137).",
+    "en": "Post-quantum since 2026-12-21: accounts can switch to an SLH-DSA key (AIP-137).",
     "zh": "自 2026-12-21 起主网可用：账户可换成 SLH-DSA 密钥（AIP-137）。"
    },
    "algo": {
