@@ -20,7 +20,7 @@ async function middle(page) {
     /* (a page under three screens long, such as the milestones page on a phone with its charts folded, has no such heading) */
     const low = document.documentElement.scrollHeight > 3 * innerHeight ? 1.3 * innerHeight : 0;
     let i = -1, best = Infinity;
-    hs.forEach((h, j) => { const t = h.getBoundingClientRect().top; if (h.getClientRects().length && !h.closest('details:not([open])') && t + scrollY > low && Math.abs(t - innerHeight / 2) < best) { best = Math.abs(t - innerHeight / 2); i = j; } });
+    hs.forEach((h, j) => { const t = h.getBoundingClientRect().top; if (h.getClientRects().length && !h.closest('details:not([open]), #ha-sq') && t + scrollY > low && Math.abs(t - innerHeight / 2) < best) { best = Math.abs(t - innerHeight / 2); i = j; } });
     if (i >= 0) window.scrollBy(0, hs[i].getBoundingClientRect().top - 0.4 * innerHeight);
     return i;
   }, HEADS);
@@ -30,16 +30,30 @@ async function middle(page) {
   return i;
 }
 
+// The same heading in the other language: the nearest id at or above it, and its number among the headings under that id. (Until
+// 0.7.30 it was its number on the page; an English chain page now has one question more than the Chinese one, "Is it quantum safe?",
+// so every heading after it was compared with its neighbour.) middle() never picks that question, which has no twin.
+const nameOf = (page, i) => page.evaluate(([sel, i]) => {
+  const h = document.querySelectorAll(sel)[i], box = h.closest('[id]');
+  return { id: box.id, n: [...box.querySelectorAll(sel)].indexOf(h) };
+}, [HEADS, i]);
+const indexOf = (page, k) => page.evaluate(([sel, k]) => {
+  const box = document.getElementById(k.id), h = box && (k.n < 0 ? box : box.querySelectorAll(sel)[k.n]);
+  return h ? [...document.querySelectorAll(sel)].indexOf(h) : -1;
+}, [HEADS, k]);
+
 test.describe('The reader keeps their place', () => {
-  for (const path of ['', 'chains/bitcoin/', 'x/', 'milestones/', 'method/']) {
+  for (const path of ['', 'chains/bitcoin/', 'chains/tron/', 'chains/zcash/', 'x/', 'milestones/', 'method/']) {
     test(`The language switch keeps the place: /${path}`, async ({ page, u, lang }) => {
       await page.goto(u(path));
-      const i = await middle(page);
-      const text = await page.locator(HEADS).nth(i).innerText();
+      const from0 = await middle(page), key = await nameOf(page, from0);
+      const text = await page.locator(HEADS).nth(from0).innerText();
       const from = pathOf(page);
       await page.locator('#lang').click();
       await page.waitForURL((url) => url.pathname === other(lang, from));
       await settled(page);
+      const i = await indexOf(page, key);
+      expect(i, `"${text}" (#${key.id}) is on the page in the other language`).toBeGreaterThanOrEqual(0);
       await expect(page.locator(HEADS).nth(i), `"${text}" is still on screen in the other language`).toBeInViewport();
     });
   }
