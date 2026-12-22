@@ -133,7 +133,7 @@ def site_summary_zh():
 
 def summary_en(projects):
     g, n = groups(projects), len(projects)
-    out = [f'**The chains and projects list** covers {n} projects that already use post-quantum cryptography (data as of {long_date(as_of(projects))}):', '']
+    out = [f'**The chains and projects list** ([docs/projects.md](docs/projects.md)) is the {long_date(as_of(projects))} list of {n} projects that already use post-quantum cryptography. It is kept for tools that read it and is not updated daily; for the current list, see [the website]({SITE}).', '']
     if g['default']:
         k = len(g['default'])
         out.append(f"- **{k} of the {n}** {'uses' if k == 1 else 'use'} a post-quantum scheme on {'its' if k == 1 else 'their'} default transaction path.")
@@ -149,7 +149,7 @@ def summary_en(projects):
 def summary_zh(projects):
     g, n = groups(projects), len(projects)
     d = date.fromisoformat(as_of(projects))
-    out = [f'**链与项目清单**收录了 {n} 个已经用上抗量子密码的项目（数据截至 {d.year} 年 {d.month} 月 {d.day} 日）：', '']
+    out = [f'**链与项目清单**（[docs/projects.md](docs/projects.md)）是 {d.year} 年 {d.month} 月 {d.day} 日的清单，收录 {n} 个已经用上抗量子密码的项目，留给读取它的工具使用，不每天更新；当前清单请看[网站]({SITE}zh/)。', '']
     if g['default']:
         out.append(f"- **{n} 个里有 {len(g['default'])} 个**，日常交易默认就走抗量子方案。")
     if g['optin']:
