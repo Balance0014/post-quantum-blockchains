@@ -49,7 +49,7 @@ test.describe('Search answers', () => {
       expect(await asks.count()).toBeGreaterThanOrEqual(3);
       for (const a of await asks.all()) {
         await expect(a.locator('h3')).toHaveText(lang === 'zh' ? /？$/ : /\?$/);
-        await expect(a.locator('p')).toBeVisible();
+        await expect(a.locator('p').first()).toBeVisible();
         expect(await a.locator('.ask-src a[href^="https://"]').count()).toBeGreaterThan(0);
         const s = a.locator('.ask-src a').first();
         expect((await s.getAttribute('aria-label')).length, 'the arrow says which source it opens').toBeGreaterThan(5);
