@@ -103,7 +103,9 @@ const tplZh = (u) => lang === "zh" ? String(u).replace(/([?&]template=)(new-proj
 const URL_FIX = REPO + `/issues/new?template=correction${lang === "zh" ? "-zh" : ""}.yml`;
 const URL_SUBMIT = REPO + `/issues/new?template=new-project${lang === "zh" ? "-zh" : ""}.yml`;
 const href = (p) => D.base + (lang === "zh" ? "zh/" : "") + p;
-/* 0.7.26: every "suggest / correct" entry point also offers plain email, for readers without a GitHub account */
+/* 0.7.26: every "suggest / correct" entry point also offers plain email, for readers without a GitHub account.
+   0.7.28: the site's one contact address is this constant; the issue forms (.github/ISSUE_TEMPLATE, plain YAML) repeat it, and
+   tests/test_contact_mail.py fails when any of them, or any other file of the site, names a different one */
 const MAIL = "zhaoyaxuanhk@gmail.com", URL_MAIL = `mailto:${MAIL}`;
 const noGh = () => `<div class="note-small nogh">${esc(L("no_gh"))} <a href="${URL_MAIL}">${MAIL}</a></div>`;
 const chainURL = (id) => href(`chains/${id}/`);
