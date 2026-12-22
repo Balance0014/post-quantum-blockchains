@@ -322,6 +322,7 @@ def fetch(url):
 # refused connections at web.archive.org) is not a broken link. Only these get the second round; a 404, a certificate or
 # DNS error is judged at once, and a link that fails the same way twice is still broken.
 RECHECK_WAIT = 45
+RECHECK_ROUNDS = 2  # a one-off timeout is asked up to twice more before it is judged (12-22: a red main for one pqch.org timeout)
 
 
 TRANSIENT = ('timed out', 'connection refused', 'connection reset', 'connectionrefusederror', 'connectionreseterror')
@@ -332,15 +333,20 @@ def is_transient(status, note):
     return status == 0 and (any(t in n for t in TRANSIENT) or note.startswith(('TimeoutError', 'timeout')))
 
 
-def recheck_timeouts(results, fetch_one=None, wait=RECHECK_WAIT):
-    """Ask the links whose first round ended in a timeout or a refused or reset connection once more, after wait seconds;
-    returns the URLs asked again."""
-    again = [u for u, (s, n) in results.items() if is_transient(s, n)]
-    if again:
+def recheck_timeouts(results, fetch_one=None, wait=RECHECK_WAIT, rounds=RECHECK_ROUNDS):
+    """Ask the links whose answer was a timeout or a refused or reset connection again, up to `rounds` more times, after wait seconds
+    each; a link that answers stops being asked. Returns the URLs asked again (at least once). A 404 or a certificate error is
+    never asked again."""
+    asked = []
+    for _ in range(rounds):
+        again = [u for u, (s, n) in results.items() if is_transient(s, n)]
+        if not again:
+            break
         time.sleep(wait)
         with ThreadPoolExecutor(max_workers=8) as pool:
             results.update(zip(again, pool.map(fetch_one or fetch, again)))
-    return again
+        asked += [u for u in again if u not in asked]
+    return asked
 
 
 def main():
@@ -357,7 +363,7 @@ def main():
         results = dict(zip(links, pool.map(fetch, links)))
     again = recheck_timeouts(results)
     if again:
-        print(f'{len(again)} links timed out or were refused, asked again after {RECHECK_WAIT} s')
+        print(f'{len(again)} links timed out or were refused, asked again (up to {RECHECK_ROUNDS} more times, {RECHECK_WAIT} s apart)')
     soft = take_soft(results, view_only())
     entering = []
     if args.state:
@@ -378,6 +384,8 @@ def main():
     for url, where in limited:
         print(f'  RATE LIMITED, not judged: {url} (in {where})')
     for url, status, note, where in excused:
+        if is_transient(status, note):
+            print(f'::warning::allowlisted host timed out or refused, not judged: {url} ({status or note})')
         print(f'  allowlisted {status or note}: {url} ({allowed[urlparse(url).netloc]})')
     for url, status, note, where in inherited:
         print(f'::warning::link already broken on {args.base_rev[:10]}, not changed by this pull request: {url} ({status or note})')
