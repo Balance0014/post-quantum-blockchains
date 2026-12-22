@@ -3928,7 +3928,8 @@
    },
    "pq_tool": {
     "name": "zcashd (Zebra-compatible build)",
-    "url": "https://github.com/ZcashFoundation/zcashd/releases/tag/zebra-compat-v1.4.0"
+    "url": "https://github.com/ZcashFoundation/zcashd/releases/tag/zebra-compat-v1.4.0",
+    "use": "wallet"
    },
    "sig_sets": [
     {
@@ -4592,7 +4593,8 @@
    "pq_tool": {
     "name": "Nexus node API: profiles/update (scheme falcon)",
     "zh": "Nexus 节点接口 profiles/update（方案 falcon）",
-    "url": "https://github.com/Nexusoft/LLL-TAO/blob/8af9c3387244b4d396c0e00ee81cea78bb9c0177/src/TAO/API/commands/profiles/update.cpp#L42-L44"
+    "url": "https://github.com/Nexusoft/LLL-TAO/blob/8af9c3387244b4d396c0e00ee81cea78bb9c0177/src/TAO/API/commands/profiles/update.cpp#L42-L44",
+    "use": "command"
    },
    "sources": [
     "https://github.com/Nexusoft/LLL-TAO/commit/bb66d7997ca6c005060a0d15ce2102de5d892b84"
@@ -5443,7 +5445,8 @@
    },
    "pq_tool": {
     "name": "algokey pq",
-    "url": "https://github.com/algorand/go-algorand/releases/tag/v5.0.0-stable"
+    "url": "https://github.com/algorand/go-algorand/releases/tag/v5.0.0-stable",
+    "use": "command"
    },
    "basis_cite": {
     "url": "https://lora.algokit.io/mainnet/block/64318659",
@@ -12076,7 +12079,8 @@
    },
    "pq_tool": {
     "name": "near-cli-rs",
-    "url": "https://github.com/near/near-cli-rs/releases/tag/v0.28.0"
+    "url": "https://github.com/near/near-cli-rs/releases/tag/v0.28.0",
+    "use": "command"
    },
    "basis_cite": {
     "url": "https://explorer.near.org/blocks/6ozJyUy6ajdcSKtUSswL3mJU3NvyzP9ZPo8ufqTagNFt",
@@ -14433,7 +14437,8 @@
    "pq_tool": {
     "name": "Sui TypeScript SDK: ML-DSA-65 keypair (keypairs/mldsa65)",
     "zh": "Sui TypeScript SDK：ML-DSA-65 密钥对（keypairs/mldsa65）",
-    "url": "https://github.com/MystenLabs/ts-sdks/tree/9aaaf7e1801b4160bf1231f127785de495895851/packages/sui/src/keypairs/mldsa65"
+    "url": "https://github.com/MystenLabs/ts-sdks/tree/9aaaf7e1801b4160bf1231f127785de495895851/packages/sui/src/keypairs/mldsa65",
+    "use": "command"
    },
    "sig_sets": [
     {
@@ -15679,7 +15684,8 @@
    ],
    "pq_tool": {
     "name": "btcli",
-    "url": "https://github.com/RaoFoundation/subtensor/blob/b6a81d144078eac18bd25c3af7cb31579bb670f3/sdk/python/bittensor/cli/commands/wallet.py#L86-L88"
+    "url": "https://github.com/RaoFoundation/subtensor/blob/b6a81d144078eac18bd25c3af7cb31579bb670f3/sdk/python/bittensor/cli/commands/wallet.py#L86-L88",
+    "use": "command"
    },
    "basis_cite": {
     "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v488",
@@ -22121,7 +22127,8 @@
    },
    "pq_tool": {
     "name": "Aptos TypeScript SDK 8.0 (SLH-DSA-SHA2-128s)",
-    "url": "https://github.com/aptos-labs/aptos-ts-sdk/releases/tag/ts-sdk-v8.0.0"
+    "url": "https://github.com/aptos-labs/aptos-ts-sdk/releases/tag/ts-sdk-v8.0.0",
+    "use": "sdk"
    }
   },
   {
@@ -28443,7 +28450,8 @@
    },
    "pq_tool": {
     "name": "qbitx-cli getnewaddress \"\" pq",
-    "url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/README.md#L218-L224"
+    "url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/README.md#L218-L224",
+    "use": "command"
    },
    "algo_note": {
     "en": "A SHA256d proof-of-work chain derived from Bitcoin Core. From block 230,000 (2026-09-24) the check runs on native post-quantum witness outputs (src/script/interpreter.cpp, SCRIPT_VERIFY_PQ_WITNESS); the wallet's default address type is the classical bech32 one.",

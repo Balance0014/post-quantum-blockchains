@@ -17,6 +17,7 @@ import share as S
 import og_published as OGP
 import schema_check
 import listing as LST
+import answer as ANS
 from rank import TOP_N
 import csv
 import io
@@ -479,7 +480,6 @@ TEXT = {
     'en': {'brand': 'Post-Quantum Blockchains', 'title_tail': '', 'other_lang': '中文', 'other_lang_label': '切换到中文', 'skip': 'Skip to content', 'gh': 'Data on GitHub', 'star': 'Star', 'star_t': 'Follow updates: star the project on GitHub', 'check': 'Find a coin…', 'menu': 'Menu', 'theme': 'Switch to light mode', 'og_locale': 'en_US',
            'home_title': 'Which Blockchains Are Quantum-Resistant? {live} of {total} on Mainnet',
            'home_desc': '{live} of {total} blockchains let holders use post-quantum signatures on mainnet today: {default} by default, {optin} as an opt-in. Each chain is rated 0 to 5, with sources.',
-           'chain_title': 'Is {name}{sp}quantum-resistant? Stage {stage}, {stage_name} · {date}',
            'chain_title_watch': '{name}{sp}is pending listing: post-quantum status and what is missing',
            'og_alt': 'Post-Quantum Blockchains: {n} chains rated from stage 0 to 5, each checked against primary sources.',
            'method_title': 'Method: how a blockchain\'s quantum-resistance stage (0–5) is decided',
@@ -510,7 +510,6 @@ TEXT = {
     'zh': {'brand': '抗量子区块链进度表', 'title_tail': '', 'other_lang': 'English', 'other_lang_label': 'Switch to English', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'star': '点星', 'star_t': '在 GitHub 点星，关注更新', 'check': '查一个币…', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
            'home_title': '哪些区块链抗量子？{total} 条链中 {live} 条主网可用抗量子签名',
            'home_desc': '{total} 条区块链中，{live} 条已能在主网用抗量子签名：{default} 条默认使用，{optin} 条可选。每条按阶段 0 到 5 评定，逐条附出处。',
-           'chain_title': '{name}{sp}能抗量子吗？阶段 {stage}：{stage_name} · {date} 核对',
            'chain_title_watch': '{name}{sp}待收录：抗量子进展和缺的材料',
            'og_alt': '抗量子区块链进度表：{n} 条链按阶段 0 到 5 评定，每条都对照出处核对。',
            'method_title': '方法说明：区块链抗量子阶段（0–5）怎么判定',
@@ -821,8 +820,14 @@ def holder_lines(c, holders):
     if missing:
         sys.exit(f"data/holders.json: {c['id']} is missing {', '.join(missing)}")
     out = {k: h[k] for k in HOLDER_KEYS}
-    if h.get('signal_items'):
-        out['signal_items'] = h['signal_items']
+    for k in ('signal_items', 'answer', 'signs', 'when'):
+        if h.get(k):
+            out[k] = h[k]
+    if not (h.get('answer') or LST.is_watch(c)):
+        sys.exit(f"data/holders.json: {c['id']} is missing answer (the line after Yes / Partly / Not yet at the top of its page)")
+    # an action line written word for word for several chains says only that there is nothing to do: the page says so briefly
+    if sum(1 for k, x in holders.items() if k != 'about' and x['action']['en'] == h['action']['en']) > 1:
+        out['noact'] = True
     return out
 
 
@@ -1193,72 +1198,50 @@ def chain_date(v):
     return v['reviewed']
 
 
-def chain_desc(v, nm, lang, row, claim=''):
-    """A chain page's search description and link-preview text, in whole sentences only (12-16: the one for Bitcoin ended in
-    the middle of one): its stage and check date (scripts/lang_purity.py reads this "last checked" date), then as many
-    sentences as fit in DESC_MAX of the page's own answer to "Can holders use post-quantum signatures today?" (row: the
-    question, the answer, the answer after its bold lead). Where not even its first sentence fits, the opening leaves out the
-    scale; where it still does not fit, the description gives the question with the answer's lead ("Yes, by default."), or
-    the lead alone when it says what it is about. An answer is never cut at a comma or colon: what follows one is often the
-    limit ("wallet support has not been verified")."""
-    s, d, zh = v['stage'], chain_date(v), lang == 'zh'
+def chain_desc(v, lang, card):
+    """A chain page's search description and link-preview text, in whole sentences only: the page's own answer (the word and its
+    reason, as under the H1), the day it was checked (scripts/lang_purity.py reads this "last checked" date) and the stage. Under
+    META_RANGE it goes on with whole sentences of the page's next answer (which signature the chain uses now)."""
+    zh, s, a = lang == 'zh', v['stage'], page_answer(v, lang)
     # a chain at stage 0 may have said it is looking into this (2026-12-16): what it lacks is a public plan
     name = STAGE_NAMES[lang][s] if s else '还没有公开计划' if zh else 'No public plan'
-    # 0.7.16: the description opens with the page's own first sentence (its answer to "is it quantum-resistant?"), then the stage
-    # and the check date; a page whose claim leaves no room for the holders answer keeps the older form without it
-    head = (lambda scale, pre='': f"{pre}{nm}{' ' if nm[-1].isascii() else ''}处于阶段 {s}{'（0–5 共六个阶段）' if scale else ''}：{name}（最近核对 {d}）。") if zh else \
-           (lambda scale, pre='': f"{pre}{nm} is at stage {s}{' on the 0–5 scale' if scale else ''}: {name} (last checked {d}). ")
-    q, full, rest = row
-    lead = full[:len(full) - len(rest)].strip() if rest and full.endswith(rest) else ''
-    if rest[:1].islower():  # the answer runs on from its lead: the two are one sentence
-        rest, lead = full, ''
-    lo = META_RANGE[lang][0]
-
-    def longer(got, pre):  # 0.7.18: under the minimum, the answer's next whole sentences (as the page's FAQ says them)
-        room = DESC_MAX[lang] - len(head(False, pre))
-        more = fit_text(f"{q}{'' if zh else ' '}{full}", room, lang)
-        return more if len(head(False, pre)) + len(got) < lo and len(more) > len(got) and not more.endswith('…') else got
-    ask = [f"{q}{'' if zh else ' '}{lead}"] + [lead] * (len(lead) >= (9 if zh else 40)) if lead else []
-    for pre in ((claim if zh else claim + ' ') if claim else '', ''):
-      for text in [rest, *ask]:
-        for scale in ((False,) if pre else (True, False)):
-            room = DESC_MAX[lang] - len(head(scale, pre))
-            got = fit_text(text, room, lang) if text is rest else text if len(text) <= room else ''
-            if got and not got.endswith('…'):
-                return head(scale, pre) + longer(got, pre)
-    return head(True).strip()
+    out = (f"{a['w']}（最近核对 {a['d']}）：{a['r']}阶段 {s}（0–5）：{name}。" if zh else f"{a['w']} (last checked {a['d']}). {a['r']} Stage {s} of 5: {name}.")
+    if len(out) > DESC_MAX[lang]:
+        out = out[:out.rindex('阶段 ' if zh else ' Stage ')]
+    lo, room = META_RANGE[lang][0], DESC_MAX[lang] - len(out) - (not zh)
+    if len(out) < lo:
+        for text in [card['rows'][0][1].split('\n')[-1], card['rows'][1][1]]:
+            more = fit_text(text, room, lang)
+            if more and not more.endswith('…') and len(out) + len(more) >= lo - 1:
+                return out + ('' if zh else ' ') + more
+    return out
 
 
 def chain_card(app_html, where):
-    """What a rendered chain page's answer card says, as the reader sees it: the question it answers, the stage sentence,
-    the basis sentence (without the link after it) and each row of "For holders" as (label, text, text after its bold
-    lead). The page's description and FAQ structured data are cut from these, so they say only what the page shows."""
-    sec = re.search(r'<section class="card answer\b.*?</section>', app_html, re.S)
-    part = lambda rx: (lambda m: m.group(1) if m else '')(re.search(rx, sec.group(0), re.S)) if sec else ''
-    q, claim, basis = part(r'<span class="eyebrow">(.*?)</span>'), part(r'<p class="claim">(.*?)</p>'), part(r'<p class="basis(?: bparts)?">(.*?)</p>')
-    lead = part(r'<p class="basis qlead">(.*?)</p>')  # 0.7.27: the dated line some chain pages open with (chain_answer_links)
-    if not (q and claim and basis):
-        sys.exit(f'/{where}: the rendered page has no answer card with its question, stage sentence and basis sentence (eyebrow, claim '
-                 'and basis in renderChain, scripts/site/app.js); the page description and structured data are cut from them')
-    # a basis in parts (0.7.4, basis_parts) has a ↗ source link after each part: the sentences are the text, the links are not
-    basis = re.sub(r'<a class="bp-src"[^>]*>.*?</a>', '', basis, flags=re.S)
-    basis = re.sub(r'(?:\s*<a\b[^>]*>.*?</a>)+\s*$', '', basis, flags=re.S)  # a link after the sentence ("What each stage needs →")
-    rows = [(shown_text(dt), shown_text(dd), shown_text(re.sub(r'^\s*<b>.*?</b>', '', dd, flags=re.S)))
-            for dt, dd in re.findall(r'<dt>(.*?)</dt>\s*<dd>(.*?)</dd>', part(r'<div class="holder"[^>]*>(.*?)</dl>'), re.S)]
-    return {'q': shown_text(q), 'claim': shown_text(claim), 'basis': shown_text(basis), 'rows': rows, 'lead': shown_text(lead)}
+    """What a rendered chain page says at its top, as the reader sees it: the question (H1), the answer sentence under it, and each
+    short answer of the card as (heading, text). The page's structured data and description are cut from these, so they say only
+    what the page shows. A source link or a date row is not part of an answer's text."""
+    part = lambda rx, t: (lambda m: m.group(1) if m else '')(re.search(rx, t, re.S))
+    q, ans = part(r'<h1[^>]*>(.*?)</h1>', app_html), part(r'<p class="ans [^"]*">(.*?)</p>', app_html)
+    rows = []
+    for h, body in re.findall(r'<section class="hs"[^>]*><h2>(.*?)</h2><div class="hs-b">(.*?)</div></section>', app_html, re.S):
+        body = re.sub(r'<p class="(?:cite-src|since-line)[^"]*">.*?</p>', '', body, flags=re.S)
+        body = re.sub(r'<a class="bp-src"[^>]*>.*?</a>', '', body, flags=re.S)  # a basis in parts (0.7.4) has a ↗ source link after each part
+        rows.append((shown_text(h), '\n'.join(x for x in (shown_text(b) for b in re.findall(r'<(?:p|li)\b[^>]*>(.*?)</(?:p|li)>', body, re.S)) if x)))
+    if not (q and ans and len(rows) >= 3):
+        sys.exit(f'/{where}: the rendered page has no question (h1), answer sentence (p.ans) and three short answers (section.hs in '
+                 'renderChain, scripts/site/app.js); the page description and structured data are cut from them')
+    return {'q': shown_text(q), 'ans': shown_text(ans), 'rows': rows}
 
 
 def chain_ld(v, nm, lang, card, url, home):
-    """A chain page's structured data: its place under the home page (BreadcrumbList), and the questions its answer card
-    answers (FAQPage), each answer word for word as the page shows it: is the chain quantum-resistant (the stage sentence and
-    its basis, citing the basis source), can holders use post-quantum signatures today, and what to watch next."""
+    """A chain page's structured data: its place under the home page (BreadcrumbList), and the questions it answers (FAQPage),
+    each answer in the page's own words: is the chain quantum resistant (citing the source of its stage), which signature it uses
+    now, its plan, what a holder can do, and the "quantum safe?" question."""
     crumbs = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': TEXT[lang]['brand'], 'item': home},
         {'@type': 'ListItem', 'position': 2, 'name': nm, 'item': url}]}
-    first = card['claim'] + ('' if re.search(r'[。，：；！？、]$', card['claim']) else ' ') + card['basis']  # as SEP in app.js
-    if card.get('lead'):  # the dated line the card opens with comes first
-        first = card['lead'] + ('' if lang == 'zh' else ' ') + first
-    qa = [(card['q'], first, v['basis_src'])] + [(dt, dd, None) for dt, dd, _ in card['rows']]
+    qa = [(card['q'], card['ans'], v['basis_src'])] + [(q, a.replace('\n', '' if lang == 'zh' else ' '), None) for q, a in card['rows']]
     faq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'zh-Hans' if lang == 'zh' else 'en',
            'dateModified': chain_date(v), 'url': url,
            'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': dict({'@type': 'Answer', 'text': a}, **({'citation': c} if c else {}))}
@@ -2747,6 +2730,14 @@ def home_answer(views, head, asof, lang):
 LINE_MAX = {'en': 90, 'zh': 40}  # the longest visible explanation line (scripts/density.py), so every line of an answer fits it
 
 
+def page_answer(v, lang):
+    """What a chain page opens with (scripts/answer.py): the question (its H1), the answer word, the one-line reason and the day
+    the chain was last checked."""
+    k = ANS.of_view(v)
+    r = ANS.PENDING if k == 'pending' else v['hold']['answer']
+    return {'q': ANS.question(v, lang), 'k': k, 'w': ANS.WORDS[k][lang], 'r': r[lang], 'd': chain_date(v)}
+
+
 def safe_answer(v, nm, lang):
     """The question a searcher types for a chain ("Is Bitcoin quantum safe?", 比特币量子安全吗？) and an answer made of facts
     only, from the chain's own data: whether a post-quantum signature is live on its mainnet, where the work stands (stage and
@@ -2825,36 +2816,10 @@ MONTHS_LONG = ('January', 'February', 'March', 'April', 'May', 'June', 'July', '
 FIPS204_URL = 'https://csrc.nist.gov/pubs/fips/204/final'
 
 
-# 0.7.27: the three large chains whose own question is searched in other words ("ethereum post-quantum roadmap", "solana quantum
-# resistance") get a title in those words; the page itself is the same
-CHAIN_TITLES = {'ethereum': {'en': '{name} post-quantum roadmap: stage {stage}, {stage_name} · {date}'},
-                'solana': {'en': '{name} quantum resistance: stage {stage}, {stage_name} · {date}'}}
-QUERY_LEADS = ('bitcoin', 'ethereum', 'solana')  # chain pages whose answer card opens with a dated line in the searched words
-
-
-def chain_answer_links(v, lang, nm):
-    """What a chain page adds for the answer pages: 'more', the answer pages that list it (every chain is on the list page's
-    count; ML-DSA chains on the ML-DSA page; chains with an exposed-key figure on the threat page), and for QUERY_LEADS 'lead',
-    one short dated line (at most LINE_MAX characters) answering the question as it is searched, from the chain's stage."""
-    more = ['quantum-resistant-blockchains'] + (['ml-dsa'] if 'mldsa' in v['fam'] else []) + (['quantum-threat'] if (v.get('expo') or {}).get('figure') else [])
-    out = {'more': more}
-    if v['id'] in QUERY_LEADS:
-        s, d, zh = v['stage'], chain_date(v), lang == 'zh'
-        lab = STAGE_NAMES[lang][s]
-        if zh:
-            sp = ' ' if nm[-1].isascii() else ''
-            lead = {'bitcoin': f'截至 {d}，{nm}{"还不能抗量子" if s < 4 else "主网能用抗量子签名"}：阶段 {s}，{lab}。',
-                    'ethereum': f'{nm}{sp}抗量子路线图，截至 {d}：阶段 {s}，{lab}。',
-                    'solana': f'{nm}{sp}抗量子进度，截至 {d}：阶段 {s}，{lab}。'}[v['id']]
-        else:
-            day = say_date(d, 'en')
-            lead = {'bitcoin': f'As of {day}, {nm} is {"not quantum-resistant yet" if s < 4 else "quantum-resistant on mainnet"}: stage {s}, {lab}.',
-                    'ethereum': f"{nm}'s post-quantum roadmap as of {day}: stage {s}, {lab}.",
-                    'solana': f"{nm}'s quantum resistance as of {day}: stage {s}, {lab}."}[v['id']]
-        if len(lead) > LINE_MAX[lang]:
-            sys.exit(f"chains/{v['id']}/: the dated answer line is over {LINE_MAX[lang]} characters: {lead}")
-        out['lead'] = lead
-    return out
+def chain_answer_links(v):
+    """What a chain page adds for the answer pages: the ones that list it (every chain is on the list page's count; ML-DSA chains
+    on the ML-DSA page; chains with an exposed-key figure on the threat page)."""
+    return ['quantum-resistant-blockchains'] + (['ml-dsa'] if 'mldsa' in v['fam'] else []) + (['quantum-threat'] if (v.get('expo') or {}).get('figure') else [])
 
 
 def answer_pages(views, head, asof, gov=None):
@@ -3335,13 +3300,13 @@ def main():
             page_u, badge_u, card_u, short_u = embed_urls(v, base)
             # the description and the structured data are cut from the rendered page (chain_card), after prerendering
             pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], sq=dict(zip(('q', 'a'), safe_answer(v, nm, lang))), nav=nav, corr=corr.get(v['id']), flash=next((f for f in flash if f['id'] == v['id'] and f['fresh']), None), embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u, 'w': embed_widths(v['stage'])},
-                                                                  **chain_answer_links(v, lang, nm)),
-                          CHAIN_TITLES.get(v['id'], {}).get(lang, t['chain_title']).format(name=nm, sp=sp, stage=v['stage'], stage_name=STAGE_NAMES[lang][v['stage']] if v['stage'] else ('还没有公开计划' if lang == 'zh' else 'no public plan'), date=(lambda d: f"{int(d[8:])} {['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][int(d[5:7]) - 1]} {d[:4]}" if lang == 'en' else d)(chain_date(v))), '', None))
+                                                                  more=chain_answer_links(v), ans=page_answer(v, lang)),
+                          ANS.title(v, lang, chain_date(v), ANS.of_view(v)), '', None))
         # a chain pending listing keeps its page (noindex, no badge, no card of its own, not in the sitemap): the page says what is missing
         for v in watch:
             nm = v['zh_name'] if lang == 'zh' and v['zh_name'] else v['name']
             sp = ' ' if nm[-1].isascii() else ''
-            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], wpage=True), t['chain_title_watch'].format(name=nm, sp=sp), '', None))
+            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], wpage=True, ans=page_answer(v, lang)), t['chain_title_watch'].format(name=nm, sp=sp), '', None))
         # a project moved out for good (data/removed.json): its old address answers with a page that says so, never a 404
         for r in removed:
             rd = {'slug': 'removed', 'title': {'en': f"{r['name']} was removed from the tracker", 'zh': f"{r['name']} 已移出本站"},
@@ -3617,9 +3582,9 @@ def main():
             h1 = shown_text(re.search(r'<h1[^>]*>(.*?)</h1>', r['app'], re.S).group(1)).strip()
             title = h1 + (t['title_tail'].lstrip() if h1[-1:] in '。，：；！？、' else t['title_tail'])  # no space after full-width punctuation
         lead = page_lead(r['app'])
-        if d['page'] == 'chain':  # a chain page's description and structured data say what its answer card says
+        if d['page'] == 'chain' and not d.get('wpage'):  # a chain page's description and structured data say what the page answers
             card = chain_card(r['app'], path_for(lang, rel))
-            ld = None if d.get('wpage') else chain_ld(d['chains'][0], nm_of(d, lang), lang, card, ORIGIN + path_for(lang, rel), ORIGIN + path_for(lang, ''))
+            ld = chain_ld(d['chains'][0], nm_of(d, lang), lang, card, ORIGIN + path_for(lang, rel), ORIGIN + path_for(lang, ''))
         if lead:  # one source: the page's own intro, word for word (intros are short; search engines trim what they show)
             desc = lead
         elif d['page'] == 'chain' and d.get('wpage'):
@@ -3628,7 +3593,7 @@ def main():
             desc = (f"{nw} 待收录，还没有评定阶段。本页列出它在抗量子签名上已公开的材料，以及收录前还缺什么。" if lang == 'zh' else
                     f"{nw} is pending listing and has no stage yet. This page lists what it has published on post-quantum signatures and what is still missing before it can be listed.")
         elif d['page'] == 'chain':
-            desc = chain_desc(d['chains'][0], nm_of(d, lang), lang, card['rows'][0] if card['rows'] else ('', '', ''), card['claim'])
+            desc = chain_desc(d['chains'][0], lang, card)
         # 12-10: X shows at most 200 characters of og:description and cuts the rest mid-word, so a longer intro gives its
         # whole sentences that fit (fit_text: a long first sentence is cut at a clause, never saying more than the intro)
         desc = fit_text(desc, OG_DESC_MAX, lang) if desc else ''

@@ -2766,3 +2766,16 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 /* compare and answer pages: a source link follows its text instead of taking a line */
 .answer .cite-src,.answer .facts dd > a{display:inline}
 .below-fold{margin-top:32px}
+/* 0.7.30: a chain page opens with the question people type (h1) and its answer in one sentence; Share comes after the answer. In the
+   card, three short answers with their own headings: on a wide screen the heading sits beside its text, on a phone above it */
+.dhead h1 > .dh-n{flex:1;min-width:0}
+.dhead .ans{margin:0;max-width:75ch;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--ink);text-wrap:pretty}
+.dhead .ans b{font-weight:700}
+.holder .hs{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:4px var(--sp-4);align-items:start;padding-top:var(--sp-3)}
+.holder .hs + .hs{border-top:1px solid var(--line)}
+.holder .hs h2{font-size:var(--t-base);line-height:1.4}
+.hs-b{display:grid;gap:6px;color:var(--ink-2);font-size:15px;line-height:1.6;min-width:0;overflow-wrap:anywhere}
+.hs-b p,.hs-b ul{margin:0}
+.hs-b b{color:var(--ink)}
+@media (min-width:641px){.hs-b{font-size:16px}}
+@media (max-width:760px){.holder .hs{grid-template-columns:minmax(0,1fr)}}

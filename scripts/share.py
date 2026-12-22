@@ -15,6 +15,7 @@ import re
 from datetime import date, timedelta
 from pathlib import Path
 
+import answer as ANS
 import attention
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -55,7 +56,7 @@ def card_of(v, lang, asof):
         'expo': ex and {'fig': (ex.get('figure_zh') if lang == 'zh' and ex.get('figure_zh') else ex.get('figure')),
                         'what': _first_sentence(_one(ex, lang), lang), 'url': ex.get('source_url'),
                         'pub': (ex.get('publisher_zh') if lang == 'zh' and ex.get('publisher_zh') else ex.get('publisher'))},
-        'tool': (v.get('tool') or {}).get('url'), 'src': v.get('basis_src'), 'up30': up30(v, asof), 'u': use_of(v), 'x': expo_of(v, lang),
+        'tool': (v.get('tool') or {}).get('url') if (v.get('tool') or {}).get('use') in ANS.HOLDER_TOOLS else None, 'src': v.get('basis_src'), 'up30': up30(v, asof), 'u': use_of(v), 'x': expo_of(v, lang),
     }
 
 
@@ -131,14 +132,14 @@ def og_rel(rel):
 
 def use_of(v):
     """What holders can do, in one word, for the share images (PQSay, CHAIN): default (new accounts use it), switch (an
-    official wallet or tool is recorded, pq_tool), nowallet (the chain's entry says the official wallet does not support it),
-    notool (on mainnet, no official tool known), test, pre (no mainnet yet), low (stages 0 to 2)."""
+    official wallet or command for holders is recorded, pq_tool), nowallet (the chain's entry says the official wallet does not support it),
+    notool (on mainnet, no official tool for holders known: none, or a developer library only), test, pre (no mainnet yet), low (stages 0 to 2)."""
     if v['category'] == 'pre_mainnet':
         return 'pre'
     if v['stage'] == 5:
         return 'default'
     if v['stage'] == 4:
-        if v.get('tool'):
+        if (v.get('tool') or {}).get('use') in ANS.HOLDER_TOOLS:
             return 'switch'
         today = _one((v.get('hold') or {}).get('today') or (v.get('four') or {}).get('today') or v.get('holder'), 'en')
         return 'nowallet' if re.search(r"\bofficial wallet (?:does not|doesn't|cannot|can't) ", today) else 'notool'
