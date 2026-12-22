@@ -868,6 +868,59 @@ def answer_errors(chains,holders):
     return out
 
 
+# 0.7.31: the questions a holder really asks (`asks` in data/holders.json), each answered in one or two short sentences with its source.
+# A date belongs in `when`, which calls it a target (or says it is proposed or approved): an answer with a year in it goes stale unseen.
+ASK_KEYS=('exposed','later','enough','private','past')
+ASK_LINE={'en':90,'zh':40}
+ASK_BAN={'en':re.compile(r'\b(?:safe|secure|quantum[- ]proof|unbreakable|buy|sell|invest\w*|price)\b',re.I),'zh':re.compile(r'安全|后量子|投资|价格|买入|卖出')}
+WHEN_DATE=re.compile(r'20\d\d')
+WHEN_SAID={'en':re.compile(r'\b(?:targets?|intend\w*|proposed|approved|mentions)\b',re.I),'zh':re.compile(r'目标|打算|提议|投票通过|提到')}
+def ask_sentences(t,lang):
+    return [x.strip() for x in re.findall(r'[^。！？]+[。！？]*' if lang=='zh' else r'.+?(?:[.!?](?= [A-Z0-9])|$)',t) if x.strip()]
+def asks_errors(chains,holders):
+    out=[]
+    for c in chains:
+        cid,h=c['id'],holders.get(c['id']) or {}
+        when=h.get('when') or {}
+        for lang in ('en','zh'):
+            if WHEN_DATE.search(when.get(lang) or '') and not WHEN_SAID[lang].search(when[lang]):
+                out.append(f'{cid}.when.{lang}: gives a date without calling it a target: {when[lang]}')
+        asks=h.get('asks')
+        if asks is None: continue
+        keys=[a.get('k') for a in asks]
+        if not keys or any(k not in ASK_KEYS for k in keys) or keys!=sorted(set(keys),key=ASK_KEYS.index):
+            out.append(f'{cid}.asks: each of {", ".join(ASK_KEYS)} at most once, in this order: {keys}')
+        own=json.dumps(c,ensure_ascii=False)+json.dumps({k:v for k,v in h.items() if k!='asks'},ensure_ascii=False)
+        for a in asks:
+            w=f"{cid}.asks.{a.get('k')}"
+            for lang in ('en','zh'):
+                t=(a.get(lang) or '').strip()
+                if not t:
+                    out.append(f'{w}.{lang}: empty'); continue
+                ss=ask_sentences(t,lang)
+                if len(ss)>3 or any(len(x)>ASK_LINE[lang] for x in ss):
+                    out.append(f'{w}.{lang}: at most 3 sentences of {ASK_LINE[lang]} characters: {t}')
+                if not t.endswith('。' if lang=='zh' else '.'):
+                    out.append(f'{w}.{lang}: whole sentences: {t}')
+                if ASK_BAN[lang].search(t):
+                    out.append(f'{w}.{lang}: "{ASK_BAN[lang].search(t).group(0)}" is a verdict or advice, not a fact: {t}')
+                if WHEN_DATE.search(t):
+                    out.append(f'{w}.{lang}: a date goes in `when`, as a target: {t}')
+                new=sorted({s for s in SCHEMES.findall(t) if s.lower() not in own.lower()})
+                if new:
+                    out.append(f"{w}.{lang}: names {', '.join(new)}, which the chain's own record does not")
+            src=a.get('src') or []
+            if not src:
+                out.append(f'{w}: no source')
+            for s in src:
+                u=s.get('url') or ''
+                if not u.startswith('https://') or not s.get('en') or not s.get('zh'):
+                    out.append(f'{w}: a source has an https address and a name in both languages: {s}')
+                if re.match(r'https://(?:[\w-]+\.)*(?:x|twitter)\.com(?:/|$)',u):
+                    out.append(f'{w}: rests on an X post: {u}')
+    return out
+
+
 def stage_text_errors(chains,holders,edge):
     """Text that names a stage still to come must name one above the chain's stage now, and an edge case about a chain
     (section id = chain id) must show the chain's stage now in its heading."""
@@ -909,6 +962,7 @@ def now_texts(c,holders,lines):
     add(f'chains.json {cid}.recent_work',{'en':rw.get('en'),'zh':rw.get('zh')})
     h=holders.get(cid) or {}
     for f in ('today','signal','action','signal_items','answer','signs','when'): add(f'holders.json {cid}.{f}',h.get(f))
+    add(f'holders.json {cid}.asks',[{'en':a.get('en'),'zh':a.get('zh')} for a in h.get('asks') or []])
     ln=lines.get(cid) or {}
     add(f'share-lines.json {cid}',{'en':ln.get('en'),'zh':ln.get('zh')})
     return out
@@ -1161,6 +1215,8 @@ def validate():
     require(not bad,'For holders out of date:\n'+'\n'.join('  '+x for x in bad))
     bad=answer_errors(read('chains.json')['chains'],read('holders.json'))
     require(not bad,'The answer a chain page opens with (0.7.30):\n'+'\n'.join('  data/holders.json '+x for x in bad))
+    bad=asks_errors(read('chains.json')['chains'],read('holders.json'))
+    require(not bad,'Holder questions and plan timing (0.7.31):\n'+'\n'.join('  data/holders.json '+x for x in bad))
     bad=stage_text_errors(read('chains.json')['chains'],read('holders.json'),read('pages/edge-cases.json'))
     require(not bad,'Text naming a stage is out of step with the stage (0.7.4):\n'+'\n'.join('  '+x for x in bad))
     today=__import__('datetime').datetime.now(__import__('datetime').timezone.utc).strftime('%Y-%m-%d')

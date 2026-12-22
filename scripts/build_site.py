@@ -821,7 +821,7 @@ def holder_lines(c, holders):
     if missing:
         sys.exit(f"data/holders.json: {c['id']} is missing {', '.join(missing)}")
     out = {k: h[k] for k in HOLDER_KEYS}
-    for k in ('signal_items', 'answer', 'signs', 'when'):
+    for k in ('signal_items', 'answer', 'signs', 'when', 'asks'):
         if h.get(k):
             out[k] = h[k]
     if not (h.get('answer') or LST.is_watch(c)):
@@ -1228,6 +1228,7 @@ def chain_card(app_html, where):
     rows = []
     for h, body in re.findall(r'<section class="hs"[^>]*><h2>(.*?)</h2><div class="hs-b">(.*?)</div></section>', app_html, re.S):
         body = re.sub(r'<p class="(?:cite-src|since-line)[^"]*">.*?</p>', '', body, flags=re.S)
+        body = re.sub(r'<span class="ask-src">.*?</span>', '', body, flags=re.S)  # a holder question (0.7.31) ends on its source links
         body = re.sub(r'<a class="bp-src"[^>]*>.*?</a>', '', body, flags=re.S)  # a basis in parts (0.7.4) has a ↗ source link after each part
         # a label ends a line on the page; read as one text it needs its mark: "ECDSA." and "Timing: no date on record"
         stop, colon = ('。', '：') if re.search(r'[\u4e00-\u9fff]', shown_text(h)) else ('.', ': ')

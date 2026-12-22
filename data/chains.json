@@ -2902,8 +2902,8 @@
      "zh": "截至 2026-12-02，在收录的市值前 10 条链里，只有波场在公共测试网上有抗量子签名：Nile 测试网已启用 Falcon-512。"
     },
     "watch": {
-     "en": "The latest mainnet release has no post-quantum switch, and the code is merged only on the unreleased release_post_quantum branch. TIP-899 is still a Draft.",
-     "zh": "最新主网版本没有抗量子开关，代码只合并在未发布的 release_post_quantum 分支上。TIP-899 仍是草案。"
+     "en": "The code is merged only on the unreleased release_post_quantum branch. TIP-899 is still a Draft.",
+     "zh": "代码只合并在未发布的 release_post_quantum 分支上。TIP-899 仍是草案。"
     },
     "can": {
      "en": "Falcon-512 accounts are switched on only in the Nile testnet. Mainnet holders have no post-quantum option yet.",
@@ -4366,7 +4366,18 @@
       "https://github.com/dogecoinfoundation/libdogecoin/pull/466"
      ]
     }
-   ]
+   ],
+   "exposure": {
+    "figure": "72.1% of spendable DOGE",
+    "figure_zh": "可花费 DOGE 的 72.1%",
+    "en": "DOGE behind a public key or script already on chain, counted by the author of an unmerged draft proposal at block 6,467,423. The other 27.9% is at addresses never spent from. We have not repeated the count.",
+    "zh": "指公钥或脚本已在链上公开的 DOGE，由一份未合并提案草案的作者在第 6,467,423 个区块统计。其余 27.9% 在从未花过的地址里。我们没有重算。",
+    "publisher": "Draft Dogecoin proposal, dogecoin/dips #14",
+    "publisher_zh": "狗狗币提案草案，dogecoin/dips #14",
+    "date": "2026-12-18",
+    "source_url": "https://github.com/dogecoin/dips/blob/442d8e60cbc7d33705f29fcc161ba4d209c64277/dip-xanimo-pqrescue.mediawiki",
+    "grade": "primary"
+   }
   },
   {
    "id": "monero",
@@ -4543,7 +4554,7 @@
      "date": "2026-12-11",
      "who": "Monero",
      "relation": {
-      "en": "Official Monero project's main X account account",
+      "en": "Official Monero project's main X account",
       "zh": "Monero project's main X account 官方号"
      },
      "role": "community",
@@ -11031,8 +11042,8 @@
      "zh": "协议层没有。Kaspa 标准地址里直接就是 32 字节的 Schnorr 公钥，地址公开在哪里，公钥就公开在哪里。钱包现在就能用 P2SH 地址把公钥藏到花费时，但这不是抗量子签名。"
     },
     "watch": {
-     "en": "Pay-to-public-key addresses expose keys from the start. KIP-22 (Draft, open PR #48) would standardize a hashed-key wallet convention with no consensus change; spends still reveal the key, from which a quantum computer could still derive the private key. An older, different \"KIP22\" P2MR pull request (#37, outside contributor) is also open.",
-     "zh": "直接付款给公钥的地址从一开始就暴露公钥。KIP-22（草案，PR #48）要把「哈希公钥」钱包做法标准化，不改共识；花费时仍会暴露公钥，量子计算机仍可由公钥算出私钥。另有一个外部贡献者提交的、内容不同的旧「KIP22」P2MR PR（#37）也未合并。"
+     "en": "KIP-22 (Draft, open PR #48) would standardize a hashed-key wallet convention with no consensus change; spends still reveal the key, from which a quantum computer could still derive the private key. An older, different \"KIP22\" P2MR pull request (#37, outside contributor) is also open.",
+     "zh": "KIP-22（草案，PR #48）要把「哈希公钥」钱包做法标准化，不改共识；花费时仍会暴露公钥，量子计算机仍可由公钥算出私钥。另有一个外部贡献者提交的、内容不同的旧「KIP22」P2MR PR（#37）也未合并。"
     },
     "can": {
      "en": "No post-quantum option. A wallet can use P2SH addresses that hide the key until spending, the convention KIP-22 (#48) would standardize; the key is still revealed when coins move.",
@@ -13583,8 +13594,8 @@
      "zh": "主网上，Soroban 合约账户现在可以要求 ML-DSA 签名，因为协议版本 30 加入了 ML-DSA 验证。普通账户（以 G 开头的地址）和所有交易信封仍用 Ed25519 签名。"
     },
     "watch": {
-     "en": "Protection exists only inside a custom contract account that someone has to write and deploy; no official ML-DSA account contract was found. An address starting with G is the Ed25519 public key itself, so classic accounts stay exposed until post-quantum signers can be added.",
-     "zh": "保护只存在于自定义合约账户里，合约得有人编写和部署，目前未找到官方的 ML-DSA 账户合约。以 G 开头的地址本身就是 Ed25519 公钥，在加入抗量子签名者之前，经典账户的公钥始终暴露在链上。"
+     "en": "Protection exists only inside a custom contract account that someone has to write and deploy; no official ML-DSA account contract was found.",
+     "zh": "保护只存在于自定义合约账户里，合约得有人编写和部署，目前未找到官方的 ML-DSA 账户合约。"
     },
     "can": {
      "en": "Developers and wallets can build a Soroban custom account that checks ML-DSA signatures and hold XLM in it on mainnet. Ordinary users have no built-in option yet.",

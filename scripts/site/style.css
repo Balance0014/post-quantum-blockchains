@@ -2777,5 +2777,7 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 .hs-b{display:grid;gap:8px;color:var(--ink-2);font-size:15px;line-height:1.6;min-width:0;overflow-wrap:anywhere}
 .hs-b p,.hs-b ul{margin:0}
 .hs-b b{color:var(--ink)}
+.ask h3{margin:0;font-size:inherit;line-height:inherit;font-weight:600;color:var(--ink)} /* 0.7.31: a holder's question, its answer and source */
+.ask-src{font-size:var(--t-md);color:var(--ink-3)}
 @media (min-width:641px){.hs-b{font-size:16px}}
 @media (max-width:760px){.holder .hs{grid-template-columns:minmax(0,1fr)}}
