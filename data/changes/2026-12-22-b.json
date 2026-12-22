@@ -241,8 +241,8 @@
    "items": [
     {
      "field": "timeline",
-     "en": "Added the 22 Dec 2026 row: the v35 upgrade was applied at height 27,328,000; it adds ML-DSA-65 login checks, account keys are unchanged, so the stage stays 4. The 18 Dec row no longer says mainnet still runs v34.",
-     "zh": "补上 2026-12-22 一行：v35 升级在高度 27,328,000 生效，加入 ML-DSA-65 登录验签，账户密钥不变，阶段仍为 4。2026-12-18 一行不再写主网仍运行 v34。"
+     "en": "Added the 22 Dec 2026 row: the v35 upgrade was applied at height 27,328,000; it adds ML-DSA-65 login checks, account keys are unchanged, so the stage stays 4. The 18 Dec row no longer says mainnet still runs v34. The signature notes now say mainnet runs v35 and still accepts ML-DSA-65.",
+     "zh": "补上 2026-12-22 一行：v35 升级在高度 27,328,000 生效，加入 ML-DSA-65 登录验签，账户密钥不变，阶段仍为 4。2026-12-18 一行不再写主网仍运行 v34。签名说明改为主网现为 v35，仍接受 ML-DSA-65。"
     },
     {
      "field": "latest",
