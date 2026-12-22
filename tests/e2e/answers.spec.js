@@ -47,7 +47,7 @@ test.describe('Search answers', () => {
       await page.goto(u(`chains/${id}/`));
       await expect(page.locator('h1')).toContainText(lang === 'zh' ? '能抗量子吗？' : 'quantum resistant?');
       const ans = page.locator('.dhead .ans');
-      await expect(ans).toHaveText(lang === 'zh' ? /^(能|部分能|还不能|尚未确认)，\d{4}-\d{2}-\d{2} 核对：.+/ : /^(Yes|Partly|Not yet|Not confirmed yet), checked \d{1,2} \w{3} \d{4}: .+/);
+      await expect(ans).toHaveText(lang === 'zh' ? /^(能|部分能|还不能|尚未确认)，\d{4}-\d{2}-\d{2}\s核对：.+/ : /^(Yes|Partly|Not yet|Not confirmed yet), checked \d{1,2} \w{3} \d{4}: .+/);
       const at = await page.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(); return { h1: r('h1').bottom, top: r('.dhead .ans').top, bottom: r('.dhead .ans').bottom, share: r('.dhead .share-b').top, h: innerHeight }; });
       expect(at.top).toBeGreaterThanOrEqual(at.h1 - 1);
       expect(at.bottom, 'the whole answer is on the first screen').toBeLessThan(at.h);

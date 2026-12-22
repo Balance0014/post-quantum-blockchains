@@ -1101,7 +1101,7 @@ test.describe('Dates', () => {
     for (const id of ['bitcoin', 'raqcoin']) {
       await page.goto(u(`chains/${id}/`));
       const ans = await page.locator('.dhead .ans').innerText(), meta = await page.locator('.dhead .meta').innerText();
-      expect(ans, `${id}: the check date`).toMatch(lang === 'zh' ? /\d{4}-\d{2}-\d{2} 核对：/ : /, checked \d{1,2} \w{3} \d{4}:/);
+      expect(ans, `${id}: the check date`).toMatch(lang === 'zh' ? /\d{4}-\d{2}-\d{2}\s核对：/ : /, checked \d{1,2} \w{3} \d{4}:/);
       expect(meta, `${id}: the date is said once`).not.toMatch(/\d{4}/);
       expect(ans + meta).not.toMatch(/Next re-check|Re-check under way|下次复核/);
     }
@@ -1113,7 +1113,7 @@ test.describe('Dates', () => {
     await page.goto(u('chains/bitcoin/'));
     await expect(page.locator('main')).not.toContainText(/Network data checked|网络数据核对于|Sources checked|出处核对于/);
     // 0.7.30: the date is in the answer, once; its definition lists each part's own date
-    const day = page.locator('.dhead .ans .term').filter({ hasText: /^(checked \d|\d{4}-\d{2}-\d{2} 核对)/ });
+    const day = page.locator('.dhead .ans .term').filter({ hasText: /^(checked \d|\d{4}-\d{2}-\d{2}\s核对)/ });
     await expect(day).toHaveCount(1);
     await expect(day).toHaveAttribute('data-def', /(Network and code data|网络和代码数据)[:：]/);
   });
