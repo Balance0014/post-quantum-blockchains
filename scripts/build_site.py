@@ -1869,7 +1869,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
     asof = asof or checked
     d = out / 'data'
     d.mkdir()
-    for name in ('network.json', 'projects.json', 'sources.json'):
+    for name in ('network.json', 'projects.json', 'sources.json', 'release.json'):  # 12-22: release.json too, so scripts read the live version, not main
         shutil.copyfile(ROOT / 'data' / name, d / name)
     if (ROOT / 'data' / 'source-archive.json').exists():  # §6.6: the web-archive copies of the sources, published as found
         shutil.copyfile(ROOT / 'data' / 'source-archive.json', d / 'source-archive.json')

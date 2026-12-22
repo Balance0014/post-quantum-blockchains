@@ -6,6 +6,9 @@ name: Live site check
 on:
   schedule:
     - cron: '37 6 * * *'  # off-peak minute (12-22: the :30 start ran up to 9 hours late)
+    # 12-22: GitHub drops or delays scheduled runs (12-14 and 12-22 06:37Z never started; others ran 6 to 17 hours late). A second start
+    # twelve hours later means one dropped run leaves a gap of about a day, not two. Same job, same concurrency group.
+    - cron: '47 18 * * *'
   workflow_dispatch:
     inputs:
       base_url:
