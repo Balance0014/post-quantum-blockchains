@@ -105,6 +105,10 @@ NEGATIVE_STATUS=re.compile(r'^\s*(closed\b|not on\b|not in\b|not released|nothin
 YES_EN=re.compile(r'^\s*yes\b',re.I)
 YES_ZH=re.compile(r'^\s*(可以|能)[，,：:]')
 
+PQ_CLASSES=('core','usability','none')
+PQ_EN=r'quantum|ML-DSA|SLH-DSA|Falcon|XMSS|Dilithium|SPHINCS|ML-KEM'
+PQ_ZH=r'抗量子|ML-DSA|SLH-DSA|Falcon|XMSS|Dilithium|SPHINCS|ML-KEM'
+
 def sort_day(d):
     """A sortable day for a milestone date: a month counts as its 15th, a quarter as the 15th of its middle month
     (the convention of build_site.day_of and sortKey in app.js)."""
@@ -139,7 +143,7 @@ def timeline_errors(c):
             out.append(f'{w}: status {status!r} marks a negative statement or a closed-without-merge item: delete the row, fold it into its proposal row, or use closed_unmerged')
     # latest_step is the newest dated milestone; without one it has no date, or it is the date of our last check
     ls=c.get('latest_step') or {}
-    dated=[m for m in ms if m.get('date')]
+    dated=[m for m in ms if m.get('date') and m.get('pq')!='none']
     if dated:
         top=max(sort_day(m['date']) for m in dated)
         if ls.get('date') not in {m['date'] for m in dated if sort_day(m['date'])==top}:
@@ -362,6 +366,12 @@ def validate_chains():
         ls=c['latest_step']
         require(ls.get('date') is None or DATE_RE.match(ls['date']),f'Latest step date: {cid}')
         bilingual({'en':ls.get('text'),'zh':ls.get('zh')},f'{cid}.latest_step')
+        require(ls.get('pq') in ('core','usability'),f'latest_step needs pq core or usability: {cid}')
+        ln=ls.get('news') or {}
+        if ln:
+            require(ln.get('en') and ln.get('zh') and re.search(PQ_EN,ln['en'],re.I) and re.search(PQ_ZH,ln['zh']),f'latest_step news must be bilingual and say quantum-resistant: {cid}')
+        else:  # a check or a one-line statement: its own text has to say it
+            require(re.search(PQ_EN,ls.get('text') or '',re.I) and re.search(PQ_ZH,ls.get('zh') or ''),f'latest_step without news must itself say post-quantum in both languages: {cid}')
         # A date on the review day is either our own check or a project event that happened that day: say which.
         require(ls.get('date')!=c['last_reviewed'] or isinstance(ls.get('is_check_date'),bool),f'Latest step dated on the review day needs is_check_date true or false: {cid}')
         for i,m in enumerate(c['milestones']):
@@ -374,18 +384,22 @@ def validate_chains():
                 bilingual(m['status'],f'{w}.status')
             https(m.get('source_url'),w)
             require(isinstance(m.get('progress',True),bool),f'progress is true or false: {w}')
-            if m.get('progress',True) is not False and re.fullmatch(r'\d{4}-\d\d-\d\d',m.get('date') or '') and m['date']>='2026-09-01':  # 0.7.29: the Updates line and /changes/ lead with a plain sentence that says it is about post-quantum work
+            # 0.7.29: every milestone says how it relates to post-quantum: core (the work itself), usability (decides whether post-quantum features can be used) or none (kept in the data, shown nowhere)
+            require(m.get('pq') in PQ_CLASSES,f'milestone needs pq core, usability or none: {w}')
+            if m.get('pq') in ('core','usability'):
                 nn=m.get('news') or {}
-                require(nn.get('en') and nn.get('zh'),f'milestone dated 2026-09-01 or later needs news.en and news.zh: {w}')
+                require(nn.get('en') and nn.get('zh'),f'milestone with pq {m.get("pq")} needs news.en and news.zh: {w}')
                 if nn.get('en') and nn.get('zh'):
-                    require(re.search(r'quantum|ML-DSA|SLH-DSA|Falcon|XMSS|Dilithium|SPHINCS|ML-KEM',nn['en'],re.I) is not None,f'news.en must say quantum-resistant or name a scheme: {w}')
-                    require(re.search(r'抗量子|ML-DSA|SLH-DSA|Falcon|XMSS|Dilithium|SPHINCS|ML-KEM',nn['zh'],re.I) is not None,f'news.zh must say 抗量子 or name a scheme: {w}')
+                    require(re.search(PQ_EN,nn['en'],re.I) is not None,f'news.en must say quantum-resistant or name a scheme: {w}')
+                    require(re.search(PQ_ZH,nn['zh'],re.I) is not None,f'news.zh must say 抗量子 or name a scheme: {w}')
+            else:
+                require(not m.get('news'),f'a milestone with pq none has no news: {w}')
             nws=m.get('news')
             if nws is not None:  # 0.7.17: the plain sentence a share text leads with while the event is fresh
                 require(isinstance(nws,dict) and nws.get('en') and nws.get('zh'),f'news has en and zh: {w}')
                 require(len(nws['en'])<=170 and len(nws['zh'])<=80,f'news is one or two short sentences: {w}')
                 require(re.search(r'(moved up a step|had new code|new proposal|was revised|往前走了一步|有新提案|有新代码|进度有调整)',nws['en']+nws['zh'],re.I) is None,f'news must say what happened, not that something moved: {w}')
-                require(len(m.get('date',''))==10 and m.get('source_url') and m.get('progress',True),f'news needs a day and a source: {w}')
+                require(m.get('source_url'),f'news needs a source: {w}')
         errs=basis_errors(c)
         require(not errs,'Stage sentence (0.7.3 rule D):\n  '+'\n  '.join(errs))
         errs=basis_cite_errors(c,projects_by_id,{s["id"]:s for s in read("sources.json")["sources"]})
