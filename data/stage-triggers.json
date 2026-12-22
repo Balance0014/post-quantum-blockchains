@@ -463,15 +463,15 @@
      "type": "github_file",
      "repo": "sei-protocol/sips",
      "path": "sips/sip-5.md",
-     "pattern": "^\\|\\s*Status\\s*\\|\\s*(?!Draft)\\w+",
-     "label": "SIP-5 status leaves Draft",
-     "next": "still stage 2; SIP-5 accepted or final, implementation expected"
+     "pattern": "^\\|\\s*Status\\s*\\|\\s*(?!Draft|Final)\\w+",
+     "label": "SIP-5 status moves on from Final (Sei marks a shipped SIP Implemented or Activated)",
+     "next": "stage 3 candidate if a sei-chain release carries SIP-5; check which network it activates on"
     },
     {
      "type": "github_release",
      "repo": "sei-protocol/sei-chain",
      "pattern": "ML-?DSA|post-quantum|SIP-?5\\b",
-     "since": "2026-12-21",
+     "since": "2026-12-22",
      "label": "sei-chain release whose notes name ML-DSA, post-quantum or SIP-5",
      "next": "stage 3 candidate: node release with SIP-5; check which network it activates on"
     }

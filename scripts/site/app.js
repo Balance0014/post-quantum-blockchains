@@ -492,7 +492,7 @@ const UI = {
     wk: (d) => `week of ${d}`,
     run_title: "How long post-quantum signatures have run on mainnet", run_note: (d) => `Years on mainnet, to ${d}.`,
     run_len: (days) => days >= 30 ? `${(days / 365.25).toFixed(1)} years` : plural(days, "day", "days"), /* one unit on the chart (B13): years to one decimal, days only under a month */ run_ax: (y) => `${y} yr`,
-    am_title: "Algorithm map", am_note2: (n, two) => two ? `${n} chains at stage 2 or higher. Some use two families, so the rows add up to more than ${n}.` : `${n} chains at stage 2 or higher, counted by signature family and stage.`, am_fam: "Family", am_all: "Chains", am_cell: (n, f, st) => `${n} ${n === 1 ? "chain" : "chains"}: ${f}, ${st}`, am_key: "Tap a number to list its chains.", am_note: (n) => `The ${n} chains at stage 2 or higher, by signature family; color shows NIST status.`,
+    am_title: "Algorithm map", am_note2: (n, two, all) => `${n === all ? `${n} chains at stage 2 or higher` : `${n} of the ${all} chains at stage 2 or higher name a signature family`}${two ? `. Some use two families, so the rows add up to more than ${n}.` : `, counted by family and stage.`}`, am_fam: "Family", am_all: "Chains", am_cell: (n, f, st) => `${n} ${n === 1 ? "chain" : "chains"}: ${f}, ${st}`, am_key: "Tap a number to list its chains.", am_note: (n) => `The ${n} chains at stage 2 or higher that name a signature family, by family; color shows NIST status.`,
     sh_sec: "Share", v_none: "None yet", v_ns: "Not stated",
     sigs_pre: { rb: "The same attack weakened the other Rainbow parameter sets too; no attack on the parameter sets RAQ uses now has been published.", dil: "NIST based ML-DSA (FIPS 204) on CRYSTALS-Dilithium. This version predates the standard and is not interoperable with ML-DSA.", fal: "NIST is basing FN-DSA (FIPS 206) on Falcon. This version predates the standard and is not interoperable with FN-DSA.", sph: "NIST based SLH-DSA (FIPS 205) on SPHINCS+. This version predates the standard and is not interoperable with SLH-DSA." }, sigs_pre_sum: (n) => `All ${n} current parameter sets are pre-standard versions, not compatible with the NIST standards`,
     sigs_none_impl: "No verifiable post-quantum signature implementation found.",
@@ -874,7 +874,7 @@ const UI = {
     wk: (d) => `${d} 当周`,
     run_title: "抗量子签名在主网上运行了多久", run_note: (d) => `上线主网的年数，截至 ${d}。`,
     run_len: (days) => days >= 30 ? `${(days / 365.25).toFixed(1)} 年` : `${days} 天`, run_ax: (y) => `${y} 年`,
-    am_title: "算法版图", am_note2: (n, two) => two ? `阶段 2 及以上 ${n} 条链。有的链两族都用，所以各行相加多于 ${n}。` : `阶段 2 及以上的 ${n} 条链，按签名家族和阶段计数。`, am_fam: "家族", am_all: "链数", am_cell: (n, f, st) => `${n} 条链：${f}，${st}`, am_key: "点数字看是哪些链。", am_note: (n) => `阶段 2 及以上的 ${n} 条链，按签名家族分行，颜色为 NIST 状态。`,
+    am_title: "算法版图", am_note2: (n, two, all) => `${n === all ? `阶段 2 及以上 ${n} 条链` : `阶段 2 及以上的 ${all} 条链中，${n} 条写明了签名家族`}${two ? `。有的链两族都用，所以各行相加多于 ${n}。` : `，按家族和阶段计数。`}`, am_fam: "家族", am_all: "链数", am_cell: (n, f, st) => `${n} 条链：${f}，${st}`, am_key: "点数字看是哪些链。", am_note: (n) => `阶段 2 及以上、写明签名家族的 ${n} 条链，按家族分行，颜色为 NIST 状态。`,
     sh_sec: "分享", v_none: "尚无", v_ns: "未说明",
     sigs_pre: { rb: "这项攻击也削弱了 Rainbow 的其他参数集，但针对 RAQ 现用参数的攻击尚未公开。", dil: "NIST 以 CRYSTALS-Dilithium 为基础制定了 ML-DSA（FIPS 204）。这个版本早于标准，与 ML-DSA 不兼容。", fal: "NIST 正以 Falcon 为基础制定 FN-DSA（FIPS 206）。这个版本早于标准，与 FN-DSA 不兼容。", sph: "NIST 以 SPHINCS+ 为基础制定了 SLH-DSA（FIPS 205）。这个版本早于标准，与 SLH-DSA 不兼容。" }, sigs_pre_sum: (n) => `现用的 ${n} 个参数集都是标准前版本，与 NIST 正式标准不兼容`,
     sigs_none_impl: "未找到可核实的抗量子签名实现。",
@@ -2639,6 +2639,7 @@ const NIST_SRC = {
 function algoMapHTML() {
   /* F1: a small matrix, signature family by stage (2 to 5); each cell counts the chains, and a tap lists them below.
      No colour, dash or dot codes: the stage badges head the columns and the one-line key says what a number means */
+  const all = D.chains.filter((c) => c.stage >= 2).length; /* 0.7.29: the line beside the total says how many of these name a family, not that they are all the chains at stage 2 or higher */
   const cs = D.chains.filter((c) => c.stage >= 2 && c.nist && c.nist.length);
   const ST = [2, 3, 4, 5];
   const cell = (f, s) => [...new Map(cs.filter((c) => c.stage === s && c.nist.some((n) => n.fam === f)).map((c) => [c.id, c])).values()]
@@ -2657,7 +2658,7 @@ function algoMapHTML() {
   /* 0.7.8: the title answers "which kind of algorithm": the family most chains use, worked out from the rows */
   const famN = (f) => new Set(ST.flatMap((s) => cell(f, s).map((c) => c.id))).size;
   const lead = fams.slice().sort((a, b) => famN(b) - famN(a))[0];
-  return fig({ id: "fig-algo", say: { n: cs.length, f: lead ? L("nfam")[lead] : "", k: lead ? famN(lead) : 0 }, h: "h3", csv: "chart-algorithm-map.csv", title: lead ? L("am_title2")(L("nfam")[lead], famN(lead) * 2 > cs.length) : L("am_title"), sub: esc(L("am_note2")(cs.length, rowSum > cs.length)), src: `${SRC_CHAINS} · <a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener">NIST ↗</a>`,
+  return fig({ id: "fig-algo", say: { n: cs.length, f: lead ? L("nfam")[lead] : "", k: lead ? famN(lead) : 0 }, h: "h3", csv: "chart-algorithm-map.csv", title: lead ? L("am_title2")(L("nfam")[lead], famN(lead) * 2 > all) : L("am_title"), sub: esc(L("am_note2")(cs.length, rowSum > cs.length, all)), src: `${SRC_CHAINS} · <a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener">NIST ↗</a>`,
     hint: L("am_key"), body: `<div class="amx-w"><table class="amx" id="amap"><thead>${head}</thead><tbody>${body}</tbody></table></div><div class="am-list" id="am-list" hidden>${lists}</div>` });
 }
 /* layer 2: the five questions a holder asks; each card states its rule and opens the matching table */
@@ -4307,7 +4308,7 @@ const METHOD = {
       "Every chart on the home page is drawn from the same data as the table, when the site is built. Nothing in them is typed by hand.",
       `Stages of the chains in the CoinGecko top ${D.top_n} that need upgrading: the coins in that list with a network of their own, counted by stage; the post-quantum native chains are counted apart, under the chart.`,
       "Post-quantum mainnet launches over time: a step line of the chains at stage 4 or 5 with a sourced start date, one step per chain on that day, from the start of the first year with a dated chain to the check date; the axis is not broken. Steps before the current year are named; the rest show their name on hover.",
-      "Algorithm map: every chain at stage 2 or higher, in the row of each signature family it uses or proposes, colored by its standard status.",
+      "Algorithm map: every chain at stage 2 or higher that names a signature family, in the row of each family it uses or proposes, colored by its standard status.",
       "How long post-quantum signatures have run on mainnet: one bar per dated chain, from its start date to the check date, on the same time axis.",
       "Milestones over time: dated proposal, testnet and mainnet milestones (primary sources and projects' own claims), counted by year for all years, by month for the last two years, or by week for the last three months. Empty periods keep their place. Entries that record our own checks, and entries dated only to a quarter, are left out.",
       "Post-quantum signatures on mainnet, by year: every chain at stage 4 or 5, placed by the day its current mainnet first offered post-quantum signatures: the genesis block for a post-quantum native chain, the day the upgrade or account type went live for the others. Chains without a sourced date are listed apart, not guessed.",
@@ -4386,7 +4387,7 @@ const METHOD = {
       "首页的每张图和表格用同一份数据，在构建网站时生成，没有手写的数字。",
       `CoinGecko 前 ${D.top_n} 里需要升级的链阶段分布：其中有自己网络的币，按阶段计数；原生抗量子链在图下另计。`,
       "抗量子主网上线时间线：阶段 4、5 中有带出处起始日期的链画成阶梯线，每条链在那一天上一级；横轴从第一条链所在年份的年初到核对日，不截断。今年以前的台阶标出链名，其余悬停可见。",
-      "算法版图：阶段 2 及以上的每条链，放进它所用或提议的每个签名家族那一行，颜色表示标准状态。",
+      "算法版图：阶段 2 及以上、写明了签名家族的每条链，放进它所用或提议的每个家族那一行，颜色表示标准状态。",
       "抗量子签名在主网上运行了多久：每条有日期的链一根条，从起始日期到核对日，和上一张图用同一条时间轴。",
       "里程碑数量：带日期的提案、测试网和主网进展（原始出处和项目自述），可按年看全部年份、按月看近两年，或按周看近三个月。没有进展的时段也留着位置。我们自己的核查记录和只精确到季度的条目不计入。",
       "抗量子签名上主网的年份：阶段 4、5 的每条链，按抗量子签名在其现行主网上可用的日期排列：原生抗量子链取创世区块，其他链取升级或新账户类型上线当天。找不到出处的链单独列出，不做推测。",
