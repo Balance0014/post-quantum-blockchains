@@ -25,7 +25,7 @@ name: Daily patrol
 on:
   schedule:
     # 12-22: the :30 starts ran 4 to 11 hours late (12-15 to 12-21: 08:14 to 15:35 UTC), past the 06:00 UTC update; GitHub
-    # delays busy minutes, so these are off-peak ones, and the morning shift starts a run by hand when none has published by 03:30
+    # delays busy minutes, so these are off-peak ones; the morning shift (02:30 UTC) starts a run by hand when the block data is over 26 hours old
     - cron: '47 1 * * *'
     - cron: '13 3 * * *'
   workflow_dispatch:

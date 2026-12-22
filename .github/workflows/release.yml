@@ -7,7 +7,7 @@ on:
   push:
     tags: ['v*']
 permissions:
-  contents: read
+  contents: write  # the release page
   actions: write
 concurrency:
   group: release
@@ -26,3 +26,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main -f ref="$GITHUB_REF_NAME"
+      - name: Publish the release page with the version's changelog entry (12-22 audit - 0.7.8, 0.7.23, 0.7.24 and 0.7.26 had a tag but no release page, as the page was made by hand)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then echo "The release page exists."; exit 0; fi
+          v="${GITHUB_REF_NAME#v}"
+          awk -v h="## $v " 'index($0,h)==1{f=1;next} /^## /{if(f)exit} f' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          [ -s "$RUNNER_TEMP/notes.md" ] || { echo "::error::CHANGELOG.md has no entry for $v"; exit 1; }
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$v" --notes-file "$RUNNER_TEMP/notes.md"
