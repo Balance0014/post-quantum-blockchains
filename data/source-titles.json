@@ -210,6 +210,7 @@
   "https://www.theblock.co/news/ecosystems/2026-12-19-canton-network-activates-post-quantum-signatures-456221": "Canton Network activates post-quantum signatures 11 days after fast-tracking rollout",
   "https://api.cantonnodes.com/v0/dso": "Canton MainNet network rules (Scan API)",
   "https://docs.canton.network/global-synchronizer/release-notes/splice": "Splice release notes",
-  "https://api.xion-mainnet-1.burnt.com/cosmos/upgrade/v1beta1/applied_plan/v35": "Mainnet record of the v35 upgrade"
+  "https://api.xion-mainnet-1.burnt.com/cosmos/upgrade/v1beta1/applied_plan/v35": "Mainnet record of the v35 upgrade",
+  "https://github.com/input-output-hk/cardano-pq-explorations/blob/7be03f9e5f132967e2122a25c0f25ed5d2d1a440/reports/pdf/D3.1-cardano-pq-roadmap.pdf": "A Post-Quantum Migration Roadmap for Cardano"
  }
 }

@@ -19,6 +19,8 @@ Each release opens with a short summary; the details follow.
 - Every chain names the signature its ordinary accounts use today, with a source. For X Layer, Plasma, Gnosis and Kite the page says it is inferred: the chain is EVM-compatible and Ethereum's client signs with ECDSA.
 - Bittensor: the line on validators' ML-DSA-44 block signatures names its source, the project's docs, and the block we read. A new check stops a flat statement about something its own milestone says we have not read or confirmed.
 - Starknet and Zcash: the first line follows the wallets. Starknet's Bramble wallet offers it, unaudited, and its own documentation says it is not for mainnet funds yet; Zcash's Zodl for Android has it since 3.23.0.
+- Cardano: we had said its developer IOG gives no dates. IOG's working draft of 11 December gives targets (a minimum post-quantum mode in Q4 2027, broader activation from March 2028 to January 2029, migration to December 2029); they are now in the timeline, the plan and the holder lines, always as targets in a working draft. Stage unchanged.
+- TRON: the algorithm line says that Falcon-512 is switched on in the testnet and ML-DSA-44 is built but not switched on. A new check compares every stage 3 chain's algorithm line with its signature table.
 - The patrol's merged-code search skips repositories hosted outside GitHub.
 - The daily proposal search also watches dogecoin/dips, 18 other official proposal repositories of listed chains and three wallet repositories.
 

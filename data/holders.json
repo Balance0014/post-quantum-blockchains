@@ -827,8 +827,8 @@
    "zh": "CIP-0206 在公开测试网上运行，即到阶段 3。"
   },
   "action": {
-   "en": "There is no post-quantum step to take now: CIP-0206 is merged but has no implementation yet, and IOG gives no dates.",
-   "zh": "现在没有需要采取的抗量子步骤：CIP-0206 已合并但尚无实现，IOG 没有给出日期。"
+   "en": "There is no post-quantum step to take now: CIP-0206 has no implementation yet. IOG's roadmap is a working draft.",
+   "zh": "现在没有需要采取的抗量子步骤：CIP-0206 尚无实现。IOG 的路线图是工作草案。"
   },
   "stage": 2,
   "answer": {
@@ -840,8 +840,8 @@
    "zh": "Ed25519"
   },
   "when": {
-   "en": "Its developer IOG gives no dates.",
-   "zh": "开发方 IOG 没有给出日期。"
+   "en": "Targets in IOG's working draft: a minimum mode in Q4 2027, migration to December 2029.",
+   "zh": "IOG 工作草案的目标：2027 年四季度启用最小模式，2029 年 12 月迁完。"
   }
  },
  "near": {

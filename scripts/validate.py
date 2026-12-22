@@ -363,6 +363,10 @@ def validate_chains():
             bilingual(c['note'],f'{cid}.note')
         if c.get('algo_label'):  # replaces the stage's algorithm wording on the chain page (12-03, stellar)
             bilingual(c['algo_label'],f'{cid}.algo_label')
+        elif c['stage']==3:  # the page writes "On testnet: <every scheme>", so each one must be on a testnet (12-23: TRON's ML-DSA-44 was only built)
+            for chip,words in (('fips204',('ml-dsa','dilithium')),('falcon',('falcon','fn-dsa')),('fips205',('slh-dsa','sphincs'))):
+                roles={s['role'] for s in c.get('sig_sets') or [] if any(w in s['scheme'].lower() for w in words)}
+                require(chip not in c['algo_chips'] or not roles or roles&{'testnet','default','selectable'},f'{cid}: the page would say "On testnet" for {chip}, but its signature table says {sorted(roles)}; write algo_label')
         # an optional link from the stage text to a section of the method page
         if c.get('stage_basis_more'):
             require(re.fullmatch(r'[a-z0-9-]+',c['stage_basis_more'].get('anchor') or ''),f'stage_basis_more.anchor is a lowercase heading id: {cid}')

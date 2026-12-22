@@ -67,8 +67,8 @@
  },
  "cardano": {
   "stage": 2,
-  "en": "Transactions still use ordinary signatures. A proposal exists, but its team gives no dates.",
-  "zh": "交易仍用普通签名。已有提案，但团队没给时间表。",
+  "en": "Transactions still use ordinary signatures. A working draft targets a minimum quantum-resistant mode in Q4 2027.",
+  "zh": "交易仍用普通签名。工作草案的目标：2027 年第四季度启用最小抗量子模式。",
   "src": "hold.today, four.watch"
  },
  "cronos": {

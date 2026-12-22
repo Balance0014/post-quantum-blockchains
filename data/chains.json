@@ -2875,6 +2875,10 @@
     "falcon",
     "fips204"
    ],
+   "algo_label": {
+    "en": "On testnet: Falcon-512. Built, not switched on: ML-DSA-44",
+    "zh": "测试网已启用：Falcon-512；已写好、未启用：ML-DSA-44"
+   },
    "consensus": {
     "en": "Delegated Proof of Stake (DPoS)",
     "zh": "委托权益证明（DPoS）"
@@ -11465,8 +11469,8 @@
    },
    "agility": "fork",
    "note": {
-    "en": "Whether CIP-0206 gets an implementation; IOG gives no dates and says its timelines are not final.",
-    "zh": "是否有人实现 CIP-0206；IOG 没有给出日期，并说明时间表未定。"
+    "en": "Whether CIP-0206 gets an implementation. IOG's roadmap is a working draft; its broader activation target is March 2028 to January 2029.",
+    "zh": "是否有人实现 CIP-0206。IOG 的路线图还是工作草案，更大范围激活的目标时间是 2028 年 3 月至 2029 年 1 月。"
    },
    "four": {
     "today": {
@@ -11474,8 +11478,8 @@
      "zh": "协议层没有：交易签名用的是 Ed25519。"
     },
     "watch": {
-     "en": "Whether CIP-0206 gets an implementation; IOG gives no dates and says its timelines are not final.",
-     "zh": "是否有人实现 CIP-0206；IOG 没有给出日期，并说明时间表未定。"
+     "en": "Whether CIP-0206 gets an implementation. IOG's roadmap is a working draft; its broader activation target is March 2028 to January 2029.",
+     "zh": "是否有人实现 CIP-0206。IOG 的路线图还是工作草案，更大范围激活的目标时间是 2028 年 3 月至 2029 年 1 月。"
     },
     "can": {
      "en": "No post-quantum option exists on Cardano today.",
@@ -11672,6 +11676,25 @@
      "pq": "core"
     },
     {
+     "date": "2026-12-11",
+     "type": "research",
+     "grade": "primary",
+     "name": "\"A Post-Quantum Migration Roadmap for Cardano\", a working draft by five IOG researchers. Its targets: partial rollout January to April 2027; a minimum post-quantum mode operational in Q4 2027; broader protocol activation March 2028 to January 2029; migration to December 2029.",
+     "zh": "「A Post-Quantum Migration Roadmap for Cardano」，五位 IOG 研究人员的工作草案。草案的目标：2027 年 1–4 月部分上线；2027 年第四季度启用最小抗量子模式；2028 年 3 月至 2029 年 1 月更大范围激活协议；迁移到 2029 年 12 月。",
+     "status": {
+      "en": "Working draft; targets, not a schedule",
+      "zh": "工作草案；是目标，不是排期"
+     },
+     "source_url": "https://github.com/input-output-hk/cardano-pq-explorations/blob/7be03f9e5f132967e2122a25c0f25ed5d2d1a440/reports/pdf/D3.1-cardano-pq-roadmap.pdf",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Researchers at Cardano's developer IOG drafted a quantum-resistance roadmap; it targets a minimum mode in Q4 2027.",
+      "zh": "Cardano 开发方 IOG 的研究人员写出抗量子路线图草案，目标是 2027 年第四季度启用最小模式。"
+     }
+    },
+    {
      "date": "2026-12-14",
      "type": "research",
      "grade": "primary",
@@ -11730,19 +11753,7 @@
      }
     }
    ],
-   "unverified": [
-    {
-     "claim": {
-      "en": "An Input Output roadmap with consensus performance tests, post-quantum credentials in Plutus and an H1 2027 emergency plan (an X post of 15 Dec 2026).",
-      "zh": "Input Output 的路线图：共识性能测试、Plutus 里的抗量子凭证、2027 上半年应急方案（2026-12-15 的 X 帖）。"
-     },
-     "reason": {
-      "en": "No page of iog.io or roadmap.cardano.org that we could read carries it.",
-      "zh": "我们能打开的 iog.io 和 roadmap.cardano.org 页面都没有这份内容。"
-     },
-     "url": "https://iog.io/"
-    }
-   ],
+   "unverified": [],
    "x_talk": [
     {
      "date": "2026-12-15",
@@ -11830,7 +11841,8 @@
     "cardano-foundation/CIPs issues/PRs 'quantum': #413 (closed issue), #441 (closed PR), #1144 and #1175 (merged CPS), #1242 (open), #1300 and #1320 (merged), #1299 (metadata label for a third-party post-quantum evidence service)",
     "IntersectMBO/cardano-node issues/PRs 'quantum' — none; GitHub Discussions org:IntersectMBO 'quantum' — none",
     "iog.io 'Cardano Vision 2026' research program page read",
-    "2026-12-16: cardano-foundation/CIPs pull requests #1341 (CIP-0213 working title, opened 2026-11-28), #1346 (2026-12-07) and #1371 (2026-12-16) are open and not merged; #1300 merged 2026-12-08 as CIP-0206 (Proposed), #1320 merged 2026-12-14"
+    "2026-12-16: cardano-foundation/CIPs pull requests #1341 (CIP-0213 working title, opened 2026-11-28), #1346 (2026-12-07) and #1371 (2026-12-16) are open and not merged; #1300 merged 2026-12-08 as CIP-0206 (Proposed), #1320 merged 2026-12-14",
+    "2026-12-22: input-output-hk/cardano-pq-explorations, reports/pdf/D3.1-cardano-pq-roadmap.pdf (working draft of 2026-12-11), sections 1, 4.1, 4.2.2, 4.2.5 and 4.2.6 read: the targets, the emergency plan and the Plutus scripts that we had only from an X post are in it"
    ],
    "sources": [
     "https://github.com/cardano-foundation/CIPs/pull/441",
@@ -11843,7 +11855,8 @@
     "https://github.com/cardano-foundation/CIPs/pull/1341",
     "https://github.com/cardano-foundation/CIPs/blob/09adeffd14c0d57c9fd6ce0944e9f24be421e634/CIP-0206/README.md",
     "https://github.com/cardano-foundation/CIPs/pull/1346",
-    "https://github.com/cardano-foundation/CIPs/pull/1371"
+    "https://github.com/cardano-foundation/CIPs/pull/1371",
+    "https://github.com/input-output-hk/cardano-pq-explorations/blob/7be03f9e5f132967e2122a25c0f25ed5d2d1a440/reports/pdf/D3.1-cardano-pq-roadmap.pdf"
    ],
    "network": {
     "probe": {
@@ -11933,15 +11946,15 @@
     "supports": "CIP-0206 header: \"Category: Plutus\", \"Status: Proposed\", merged in commit 09adeff."
    },
    "migration": {
-    "value": "unknown",
-    "en": "No migration plan for holder keys is published; CIP-0206 only covers signature checks inside Plutus scripts.",
-    "zh": "没有公布持币人密钥的迁移方案；CIP-0206 只涉及 Plutus 脚本验签。",
-    "source_url": "https://github.com/cardano-foundation/CIPs/blob/09adeffd14c0d57c9fd6ce0944e9f24be421e634/CIP-0206/README.md",
+    "value": "planned",
+    "en": "IOG's roadmap, a working draft, targets opening migration for holders in Q4 2027 in a minimum mode, native post-quantum wallet support in March to April 2028 and a final migration deadline in December 2029. CIP-0206 only covers signature checks inside Plutus scripts.",
+    "zh": "IOG 的路线图（工作草案）的目标：2027 年第四季度以最小模式开放持币人迁移，2028 年 3–4 月钱包原生支持抗量子，2029 年 12 月为迁移最后期限。CIP-0206 只涉及 Plutus 脚本验签。",
+    "source_url": "https://github.com/input-output-hk/cardano-pq-explorations/blob/7be03f9e5f132967e2122a25c0f25ed5d2d1a440/reports/pdf/D3.1-cardano-pq-roadmap.pdf",
     "grade": "primary",
-    "date": "2026-12-08",
+    "date": "2026-12-11",
     "source_label": {
-     "en": "GitHub · cardano-foundation/CIPs · CIP-0206/README.md",
-     "zh": "GitHub · cardano-foundation/CIPs · CIP-0206/README.md"
+     "en": "GitHub · input-output-hk/cardano-pq-explorations · D3.1 roadmap (PDF)",
+     "zh": "GitHub · input-output-hk/cardano-pq-explorations · D3.1 路线图（PDF）"
     }
    },
    "sig_sets": [

@@ -161,6 +161,11 @@
      "field": "data",
      "en": "The note now names the latest mainnet release, v4.8.3, read on 22 Dec 2026.",
      "zh": "备注改为最新主网版本 v4.8.3（2026-12-22 读取）。"
+    },
+    {
+     "field": "data",
+     "en": "The algorithm line now says that Falcon-512 is switched on in the testnet and that ML-DSA-44 is built but not switched on.",
+     "zh": "算法一行现在写明：测试网启用的是 Falcon-512；ML-DSA-44 已写好、未启用。"
     }
    ]
   },
@@ -194,6 +199,20 @@
      "field": "data",
      "en": "The line on validators' ML-DSA-44 block signatures now names its source, the project's docs, and our own reading of one block (9,780,475). We did not read finality votes.",
      "zh": "验证者用 ML-DSA-44 签区块这一句，现在写明出自项目文档，并写明我们读到的一个区块（9,780,475）。终局投票没有读。"
+    }
+   ]
+  },
+  {
+   "chain": "cardano",
+   "short": {
+    "en": "IOG's draft roadmap has target dates",
+    "zh": "IOG 路线图草案写了目标时间"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "We had said that IOG gives no dates. Its working draft of 11 Dec 2026 gives targets: a minimum post-quantum mode in Q4 2027, broader activation from March 2028 to January 2029 and migration to December 2029. Added to the timeline.",
+     "zh": "之前写「IOG 没有给出日期」是错的。它 2026-12-11 的工作草案写了目标：2027 年第四季度启用最小抗量子模式，2028 年 3 月至 2029 年 1 月更大范围激活，2029 年 12 月前迁移。已补进时间线。"
     }
    ]
   }
