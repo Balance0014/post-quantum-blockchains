@@ -26,7 +26,8 @@ import re
 import new_proposals
 
 SCHEME = re.compile(r'ML[-_ ]?DSA|MlDsa|Dilithium|SLH[-_ ]?DSA|SlhDsa|SPHINCS|XMSS|SHRINCS|FN[-_ ]?DSA|Falcon[-_ ]?(?:512|1024)|\bfalcon\b[^,;:]{0,30}\b(?:sig|key|verif|precompile)', re.I)
-GENERAL = re.compile(r'post[-_ ]?quantum|quantum[- ](?:resist|safe|secur|proof)|hash-based sig|\bPQC?\b|\bpq(?:ai|c|account|sig)', re.I)
+GENERAL = re.compile(r'post[-_ ]?quantum|quantum[- ](?:resist|safe|secur|proof)|hash-based sig|\bPQC\b|\bpq(?:ai|c|account|sig)', re.I)
+PQ = re.compile(r'\bPQ\b')
 GENERAL_CASED = re.compile(r'\bpq\b')  # "pq" in small letters is a priority queue as often as it is post-quantum
 EXCHANGE = re.compile(r'ML[-_ ]?KEM|Kyber|key[- ]?exchange|\bKEX\b|\bTLS\b|handshake|rustls|MLKEM', re.I)
 UPKEEP = re.compile(r'^(?:revert\b|docs?\b[(:!]|(?:chore|build)\(deps|bump\b|\[?dependabot)', re.I)
@@ -54,7 +55,7 @@ def is_signature_work(title):
         return False
     if SCHEME.search(title):
         return True
-    return bool(GENERAL.search(title) or GENERAL_CASED.search(title) and re.search(r'sign|key|account|crypt', title, re.I)) and not EXCHANGE.search(title)
+    return bool(GENERAL.search(title) or PQ.search(title) or GENERAL_CASED.search(title) and re.search(r'sign|key|account|crypt', title, re.I)) and not EXCHANGE.search(title)
 
 
 def says(chain, holders):
@@ -90,7 +91,9 @@ def contradicts(level, sentences, pr):
     if merged:
         main = pr.get('base') == pr.get('default_branch') or pr.get('base') in MAIN_LINES
         if level in ('merged', 'running'):  # "none is merged" on such a page is about proposals: only a sentence about code counts
-            sentences = [s for s in sentences if re.search(r'code|implement|account|key|signature', s, re.I)]
+            # and "accounts are not merged" is contradicted by account work, not by a node key (THORChain, 12-22)
+            sentences = [s for s in sentences if re.search(r'code|implement|key|signature', s, re.I)
+                         or re.search(r'account', s, re.I) and re.search(r'account|address|transaction|\btx|wallet|\bante\b', pr['title'], re.I)]
         if main and (level in ('none', 'demo', 'unmerged', 'branch', 'closed') or sentences):
             return 'merged into the main line'
         if not main and level in ('none', 'demo', 'unmerged'):

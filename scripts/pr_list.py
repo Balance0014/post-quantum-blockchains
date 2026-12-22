@@ -21,8 +21,8 @@ PER_PAGE = 100
 MAX_PAGES = 12  # 1,200 pull requests touched since the last check is more than any tracked repository has
 
 
-def _github(repo, page):
-    items, _ = patrol.gh(f'repos/{repo}/pulls?state=all&sort=updated&direction=desc&per_page={PER_PAGE}&page={page}')
+def _github(repo, page, by='updated'):
+    items, _ = patrol.gh(f'repos/{repo}/pulls?state=all&sort={by}&direction=desc&per_page={PER_PAGE}&page={page}')
     return [{'html_url': p['html_url'], 'number': p['number'], 'title': p.get('title') or '', 'body': p.get('body') or '', 'state': p['state'],
              'draft': bool(p.get('draft')), 'created_at': p['created_at'], 'updated_at': p['updated_at'], 'closed_at': p.get('closed_at'),
              'user': {'login': (p.get('user') or {}).get('login') or ''}, 'pull_request': {'merged_at': p.get('merged_at')},
@@ -55,17 +55,18 @@ def _gitea(host, repo, page):
              'author_association': ''} for p in items]
 
 
-def listing(repo, since, host=None):
-    """Every pull request touched on or after `since` (YYYY-MM-DD), newest first. Raises when the listing did not complete."""
+def listing(repo, since, host=None, by='updated'):
+    """Every pull request touched (by='created', GitHub only: opened) on or after `since` (YYYY-MM-DD), newest first. Raises when
+    the listing did not complete."""
     out, seen = [], set()
-    read = (lambda page: _github(repo, page)) if not host else \
+    read = (lambda page: _github(repo, page, by)) if not host else \
         (lambda page: _gitlab(host, repo, page)) if 'gitlab' in host else (lambda page: _gitea(host, repo, page))
     for page in range(1, MAX_PAGES + 1):
         items = read(page)
         if not items:
             return out
         for it in items:
-            if it['updated_at'][:10] < since:
+            if it['created_at' if by == 'created' and not host else 'updated_at'][:10] < since:
                 return out
             if it['html_url'] not in seen:  # a pull request touched while the pages were read moves to the front
                 seen.add(it['html_url'])
@@ -76,8 +77,8 @@ def listing(repo, since, host=None):
 
 
 def org_repos(org, since):
-    """The repositories of an organization that were pushed to on or after `since`: a pull request opened from a branch pushes
-    nothing to the target, so its creation date is not read from here; only quiet repositories with no push at all are skipped."""
+    """The repositories of an organization that GitHub shows as pushed to or updated on or after `since`, forks and archived ones
+    left out: the others are quiet, and reading each would cost a request a day."""
     out = []
     for page in range(1, 6):
         items, _ = patrol.gh(f'orgs/{org}/repos?type=public&sort=updated&direction=desc&per_page=100&page={page}')

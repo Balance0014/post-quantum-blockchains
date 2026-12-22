@@ -149,7 +149,7 @@ def listed(scope, since):
     org = scope.startswith('org:')
     out = []
     for repo in pr_list.org_repos(scope[4:], since) if org else [scope]:
-        for it in pr_list.listing(repo, since):
+        for it in pr_list.listing(repo, since, by='created'):
             if it['created_at'][:10] >= since and MATCH.search(it['title'] if org else f"{it['title']}\n{it['body']}"):
                 out.append(it)
     return out
