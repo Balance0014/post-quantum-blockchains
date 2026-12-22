@@ -1,5 +1,5 @@
 {
- "about": "Each chain icon is the project's own mark in its own colors, 64 px, copied into scripts/site/icons/ on the date below and served from this site. src is the exact file it was copied from: the avatar of the project's own GitHub organization (https://github.com/<github>.png), or, where that avatar is not the coin's mark, a logo file the project publishes in its own repository or documentation. A chain whose icon has no clear source from the project itself gets no icon and no placeholder. Each icon is the project's own mark; its copyright stays with the project.",
+ "about": "Each chain icon is the project's own mark in its own colors, 64 px, copied into scripts/site/icons/ on the date below (entries added later were copied on 2026-12-22) and served from this site. src is the exact file it was copied from: the avatar of the project's own GitHub organization (https://github.com/<github>.png), or, where that avatar is not the coin's mark, a logo file the project publishes in its own repository or documentation. A chain whose icon has no clear source from the project itself gets no icon and no placeholder. Each icon is the project's own mark; its copyright stays with the project.",
  "fetched": "2026-11-28",
  "icons": {
   "bitcoin": {
@@ -253,6 +253,162 @@
   "adi": {
    "github": "ADI-Foundation-Labs",
    "src": "https://github.com/ADI-Foundation-Labs.png"
+  },
+  "akash": {
+   "github": "akash-network",
+   "src": "https://github.com/akash-network.png"
+  },
+  "aptos": {
+   "github": "aptos-labs",
+   "src": "https://raw.githubusercontent.com/aptos-labs/governance/main/src/assets/svg/aptos_logo_icon.svg"
+  },
+  "arweave": {
+   "github": "ArweaveTeam",
+   "src": "https://github.com/ArweaveTeam.png"
+  },
+  "asentum": {
+   "github": "asentum-network",
+   "src": "https://github.com/asentum-network.png"
+  },
+  "aztec": {
+   "github": "AztecProtocol",
+   "src": "https://github.com/AztecProtocol.png"
+  },
+  "beam": {
+   "github": "BuildOnBeam",
+   "src": "https://github.com/BuildOnBeam.png"
+  },
+  "bitcoin-sv": {
+   "github": "bitcoin-sv",
+   "src": "https://github.com/bitcoin-sv.png"
+  },
+  "bittorrent-chain": {
+   "github": "bttcprotocol",
+   "src": "https://github.com/bttcprotocol.png"
+  },
+  "celestia": {
+   "github": "celestiaorg",
+   "src": "https://github.com/celestiaorg.png"
+  },
+  "conflux": {
+   "github": "Conflux-Chain",
+   "src": "https://github.com/Conflux-Chain.png"
+  },
+  "cronos": {
+   "github": "crypto-org-chain",
+   "src": "https://github.com/crypto-org-chain.png"
+  },
+  "decred": {
+   "github": "decred",
+   "src": "https://github.com/decred.png"
+  },
+  "fetch-ai": {
+   "github": "fetchai",
+   "src": "https://github.com/fetchai.png"
+  },
+  "filecoin": {
+   "github": "filecoin-project",
+   "src": "https://github.com/filecoin-project.png"
+  },
+  "flare": {
+   "github": "flare-foundation",
+   "src": "https://github.com/flare-foundation.png"
+  },
+  "genoryn": {
+   "github": "genoryn",
+   "src": "https://github.com/genoryn.png"
+  },
+  "gnosis": {
+   "github": "gnosischain",
+   "src": "https://github.com/gnosischain.png"
+  },
+  "iota": {
+   "github": "iotaledger",
+   "src": "https://github.com/iotaledger.png"
+  },
+  "kaia": {
+   "github": "kaiachain",
+   "src": "https://github.com/kaiachain.png"
+  },
+  "kite-2": {
+   "github": "gokite-ai",
+   "src": "https://github.com/gokite-ai.png"
+  },
+  "kvanta5": {
+   "github": "Kvanta-Organization",
+   "src": "https://github.com/Kvanta-Organization.png"
+  },
+  "mercatura": {
+   "github": "Mercatura-Official",
+   "src": "https://github.com/Mercatura-Official.png"
+  },
+  "monad": {
+   "github": "monad-xyz",
+   "src": "https://github.com/monad-xyz.png"
+  },
+  "neptune-privacy": {
+   "github": "neptuneprivacy",
+   "src": "https://github.com/neptuneprivacy.png"
+  },
+  "nimiq": {
+   "github": "nimiq",
+   "src": "https://github.com/nimiq.png"
+  },
+  "pqch": {
+   "github": "pqch-core",
+   "src": "https://github.com/pqch-core.png"
+  },
+  "provenance": {
+   "github": "provenance-io",
+   "src": "https://github.com/provenance-io.png"
+  },
+  "q-bitx": {
+   "github": "q-bitx",
+   "src": "https://github.com/q-bitx.png"
+  },
+  "quantaureum": {
+   "github": "Quantaureum",
+   "src": "https://github.com/Quantaureum.png"
+  },
+  "retium": {
+   "github": "Retium-Org",
+   "src": "https://github.com/Retium-Org.png"
+  },
+  "ritual": {
+   "github": "ritual-net",
+   "src": "https://github.com/ritual-net.png"
+  },
+  "sei": {
+   "github": "sei-protocol",
+   "src": "https://github.com/sei-protocol.png"
+  },
+  "soon": {
+   "github": "soonlabs",
+   "src": "https://github.com/soonlabs.png"
+  },
+  "stable": {
+   "github": "stablelabs",
+   "src": "https://github.com/stablelabs.png"
+  },
+  "terra-classic": {
+   "github": "classic-terra",
+   "src": "https://github.com/classic-terra.png"
+  },
+  "tezos": {
+   "github": "tezos",
+   "src": "https://github.com/tezos.png"
+  },
+  "theta": {
+   "github": "thetatoken",
+   "src": "https://github.com/thetatoken.png"
+  },
+  "thorchain": {
+   "github": "thorchain",
+   "src": "https://github.com/thorchain.png"
+  },
+  "vechain": {
+   "github": "vechain",
+   "src": "https://github.com/vechain.png"
   }
  },
  "fetched_note": "Copied 2026-11-28; re-checked 2026-12-02 against each chain's records (Cronos left out: its avatar came from an organization with no name or website and its file from a community registry)."
